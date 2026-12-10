@@ -1,0 +1,655 @@
+% ============================================================================
+% supermath-core.tex — 《超级数学》全六卷统一瑞士网格双栏学术排版内核
+% 引擎要求：XeLaTeX (\documentclass[UTF8,fontset=none,twocolumn,openany]{ctexbook})
+% 兼容双模开关：\catcompact=1（或 \smcompact=1）为 8pt 双栏速查版；=0 为单栏精读版
+% ============================================================================
+
+% --- 字号与版面几何 ---
+\ifdefined\catcompact\else
+  \ifdefined\smcompact
+    \let\catcompact\smcompact
+  \else
+    \def\catcompact{1}
+  \fi
+\fi
+\ifnum\catcompact=1
+  \usepackage[fontsize=8pt]{scrextend}
+  \usepackage[
+    a4paper,
+    top=1.35cm,
+    bottom=1.3cm,
+    left=0.8cm,
+    right=0.8cm,
+    headheight=14pt,
+    headsep=2.8mm,
+    footskip=16pt,
+    columnsep=5.5mm
+  ]{geometry}
+  \setlength{\columnseprule}{0pt}
+\else
+  \usepackage[
+    a4paper,
+    top=2.2cm,
+    bottom=2.2cm,
+    left=2.3cm,
+    right=2.3cm,
+    headheight=15pt,
+    footskip=20pt
+  ]{geometry}
+\fi
+
+% --- 现代中英文字体配置（Noto Serif/Sans CJK SC + 霞鹜文楷 + Libertinus） ---
+\usepackage{fontspec}
+\setmainfont{Libertinus Serif}
+\setsansfont{Libertinus Sans}
+\setmonofont{Libertinus Mono}[Scale=0.90]
+
+\setCJKmainfont{Noto Serif CJK SC}[
+  BoldFont = Noto Serif CJK SC Bold,
+  ItalicFont = LXGW WenKai,
+  BoldItalicFont = Noto Serif CJK SC Bold
+]
+\setCJKsansfont{Noto Sans CJK SC}[
+  BoldFont = Noto Sans CJK SC Bold
+]
+\setCJKmonofont{Noto Sans CJK SC}[Scale=0.90]
+\setCJKfamilyfont{zhsong}{Noto Serif CJK SC}[BoldFont = Noto Serif CJK SC Bold]
+\setCJKfamilyfont{zhhei}{Noto Sans CJK SC}[BoldFont = Noto Sans CJK SC Bold]
+\setCJKfamilyfont{zhkai}{LXGW WenKai}[BoldFont = LXGW WenKai Medium]
+\providecommand{\songti}{\CJKfamily{zhsong}}
+\providecommand{\heiti}{\CJKfamily{zhhei}}
+\providecommand{\kaishu}{\CJKfamily{zhkai}}
+
+% --- 数学宏包与现代 OpenType 数学字体（Libertinus Math，不加载 amssymb/mathrsfs/stmaryrd/bm） ---
+\usepackage{amsmath, amsthm, mathtools}
+\allowdisplaybreaks[3]
+\usepackage{unicode-math}
+\setmathfont{Libertinus Math}
+\providecommand{\bm}[1]{\symbf{#1}}
+
+\AtBeginDocument{%
+  \renewcommand{\leq}{\leqslant}%
+  \renewcommand{\geq}{\geqslant}%
+  \renewcommand{\le}{\leqslant}%
+  \renewcommand{\ge}{\geqslant}%
+  \renewcommand{\emptyset}{\varnothing}%
+  \providecommand{\square}{\mdlgwhtsquare}%
+  \renewcommand{\Box}{\mdlgwhtsquare}%
+  \renewcommand{\Diamond}{\mdlgwhtdiamond}%
+  \providecommand{\blacksquare}{\mdlgblksquare}%
+  \providecommand{\nleqslant}{\nleq}%
+  \providecommand{\ngeqslant}{\ngeq}%
+  \providecommand{\llbracket}{\lBrack}%
+  \providecommand{\rrbracket}{\rBrack}%
+  \providecommand{\dashrightarrow}{\rightdasharrow}%
+  \providecommand{\dashleftarrow}{\leftdasharrow}%
+  \renewcommand{\checkmark}{\text{\tikz[scale=0.13,baseline=-0.15ex]\draw[line width=0.65pt,line cap=round,line join=round](0,0.45)--(0.38,0)--(1.1,1.05);}}%
+  \renewcommand{\pitchfork}{\mathrel{\mathchoice{\text{\tikz[scale=0.125,baseline=-0.15ex]\draw[line width=0.55pt,line cap=round](0,0)--(0,1.35)(-0.58,1.35)..controls(-0.58,0.52)and(0.58,0.52)..(0.58,1.35);}}{\text{\tikz[scale=0.125,baseline=-0.15ex]\draw[line width=0.55pt,line cap=round](0,0)--(0,1.35)(-0.58,1.35)..controls(-0.58,0.52)and(0.58,0.52)..(0.58,1.35);}}{\text{\tikz[scale=0.09,baseline=-0.1ex]\draw[line width=0.45pt,line cap=round](0,0)--(0,1.35)(-0.58,1.35)..controls(-0.58,0.52)and(0.58,0.52)..(0.58,1.35);}}{\text{\tikz[scale=0.075,baseline=-0.1ex]\draw[line width=0.4pt,line cap=round](0,0)--(0,1.35)(-0.58,1.35)..controls(-0.58,0.52)and(0.58,0.52)..(0.58,1.35);}}}}%
+}
+\usepackage{extarrows}
+\usepackage{cancel}
+
+% Unicode 安全兜底（防止原著引文混入裸 Unicode 数学字符缺字）
+\usepackage{newunicodechar}
+\newunicodechar{¬}{\ensuremath{\neg}}
+\newunicodechar{∧}{\ensuremath{\wedge}}
+\newunicodechar{∨}{\ensuremath{\vee}}
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\newunicodechar{⇒}{\ensuremath{\Rightarrow}}
+\newunicodechar{⇔}{\ensuremath{\Leftrightarrow}}
+\newunicodechar{∀}{\ensuremath{\forall}}
+\newunicodechar{∃}{\ensuremath{\exists}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{∉}{\ensuremath{\notin}}
+\newunicodechar{⊆}{\ensuremath{\subseteq}}
+\newunicodechar{⊂}{\ensuremath{\subset}}
+\newunicodechar{∪}{\ensuremath{\cup}}
+\newunicodechar{∩}{\ensuremath{\cap}}
+\newunicodechar{∅}{\ensuremath{\varnothing}}
+\newunicodechar{≠}{\ensuremath{\neq}}
+\newunicodechar{≤}{\ensuremath{\leqslant}}
+\newunicodechar{≥}{\ensuremath{\geqslant}}
+\newunicodechar{⩽}{\ensuremath{\leqslant}}
+\newunicodechar{⩾}{\ensuremath{\geqslant}}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{∘}{\ensuremath{\circ}}
+\newunicodechar{⊕}{\ensuremath{\oplus}}
+\newunicodechar{⊗}{\ensuremath{\otimes}}
+\newunicodechar{⊣}{\ensuremath{\dashv}}
+\newunicodechar{≅}{\ensuremath{\cong}}
+\newunicodechar{≃}{\ensuremath{\simeq}}
+\newunicodechar{∞}{\ensuremath{\infty}}
+\newunicodechar{⟨}{\ensuremath{\langle}}
+\newunicodechar{⟩}{\ensuremath{\rangle}}
+\newunicodechar{λ}{\ensuremath{\lambda}}
+\newunicodechar{α}{\ensuremath{\alpha}}
+\newunicodechar{β}{\ensuremath{\beta}}
+\newunicodechar{γ}{\ensuremath{\gamma}}
+\newunicodechar{δ}{\ensuremath{\delta}}
+\newunicodechar{ε}{\ensuremath{\varepsilon}}
+\newunicodechar{η}{\ensuremath{\eta}}
+\newunicodechar{μ}{\ensuremath{\mu}}
+\newunicodechar{π}{\ensuremath{\pi}}
+\newunicodechar{σ}{\ensuremath{\sigma}}
+\newunicodechar{φ}{\ensuremath{\varphi}}
+\newunicodechar{ψ}{\ensuremath{\psi}}
+\newunicodechar{ω}{\ensuremath{\omega}}
+\newunicodechar{Δ}{\ensuremath{\Delta}}
+\newunicodechar{Σ}{\ensuremath{\Sigma}}
+\newunicodechar{Ω}{\ensuremath{\Omega}}
+
+% --- 克制沉稳的学术配色方案 ---
+\usepackage[dvipsnames, svgnames, x11names]{xcolor}
+\definecolor{PrimaryNavy}{RGB}{22, 52, 92}
+\definecolor{AccentTeal}{RGB}{18, 108, 102}
+\definecolor{AccentIndigo}{RGB}{62, 72, 138}
+\definecolor{AccentAmber}{RGB}{168, 92, 18}
+\definecolor{SoftNavyBg}{RGB}{246, 248, 252}
+\definecolor{SoftTealBg}{RGB}{244, 250, 249}
+\definecolor{SoftAmberBg}{RGB}{253, 249, 242}
+\definecolor{SoftIndigoBg}{RGB}{247, 247, 252}
+\definecolor{SoftGrayBg}{RGB}{248, 249, 250}
+\definecolor{RuleGray}{RGB}{204, 212, 224}
+\definecolor{MutedText}{RGB}{92, 104, 122}
+
+% 兼容别名（保障旧章节引用无缝编译）
+\colorlet{catNavy}{PrimaryNavy}
+\colorlet{catBlue}{PrimaryNavy!85!blue}
+\colorlet{catTeal}{AccentTeal}
+\colorlet{catAmber}{AccentAmber}
+\colorlet{catPlum}{AccentIndigo}
+\colorlet{catSlate}{PrimaryNavy!75!black}
+\colorlet{catGray}{MutedText}
+\colorlet{catBorder}{RuleGray}
+\colorlet{catBgDef}{SoftNavyBg}
+\colorlet{catBgThm}{SoftNavyBg}
+\colorlet{catBgTeal}{SoftTealBg}
+\colorlet{catBgAmber}{SoftAmberBg}
+\colorlet{catBgPlum}{SoftIndigoBg}
+\colorlet{catBgCode}{SoftGrayBg}
+
+% --- 表格、多栏、图表防溢出与交换图 ---
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{multicol}
+\usepackage{colortbl}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{float}
+\usepackage{etoolbox}
+\usepackage{needspace}
+\renewcommand{\arraystretch}{1.16}
+
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\dbltopfraction}{0.88}
+\renewcommand{\dblfloatpagefraction}{0.75}
+
+\usepackage{caption}
+\usepackage{subcaption}
+\captionsetup{
+  font=footnotesize,
+  labelfont={bf, color=PrimaryNavy},
+  labelsep=quad,
+  skip=3pt
+}
+
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usetikzlibrary{
+  arrows.meta,
+  backgrounds,
+  calc,
+  decorations.markings,
+  decorations.pathmorphing,
+  decorations.pathreplacing,
+  fit,
+  matrix,
+  positioning,
+  shapes.geometric
+}
+\tikzcdset{
+  arrow style=tikz,
+  diagrams={>={Stealth[round,length=4.5pt,width=3.5pt]}},
+  column sep=2.0em,
+  row sep=1.8em
+}
+
+% --- 段落与列表（双模自适应） ---
+\ifnum\catcompact=1
+  \linespread{1.08}
+  \setlength{\parskip}{1.2pt plus 0.8pt minus 0.4pt}
+  \setlength{\parindent}{2\ccwd}
+  \setlength{\emergencystretch}{2.5em}
+  \usepackage{enumitem}
+  \setlist{itemsep=1.2pt, parsep=0.3pt, topsep=2pt, partopsep=0pt}
+\else
+  \linespread{1.24}
+  \setlength{\parskip}{2.8pt plus 1.0pt minus 0.4pt}
+  \setlength{\parindent}{2\ccwd}
+  \setlength{\emergencystretch}{2.0em}
+  \usepackage{enumitem}
+  \setlist{itemsep=2.2pt, parsep=0.5pt, topsep=3.5pt, partopsep=0pt}
+\fi
+
+% --- 章节标题与编号（瑞士克制风格） ---
+\ctexset{
+  part = {
+    name = {第,编},
+    number = \chinese{part},
+    format = \centering\Huge\bfseries\color{PrimaryNavy},
+    pagestyle = empty
+  },
+  chapter = {
+    name = {第,章},
+    number = \arabic{chapter},
+    format = \centering\Large\bfseries\color{PrimaryNavy},
+    beforeskip = 4pt,
+    afterskip = 9pt,
+    pagestyle = plain
+  },
+  section = {
+    format = \centering\large\bfseries\color{PrimaryNavy},
+    aftername = \enskip,
+    beforeskip = 9pt plus 3pt minus 1pt,
+    afterskip = 4pt plus 1pt
+  },
+  subsection = {
+    format = \normalsize\bfseries\color{PrimaryNavy!90},
+    aftername = \enskip,
+    beforeskip = 6pt plus 2pt,
+    afterskip = 2pt
+  }
+}
+
+\numberwithin{figure}{chapter}
+\numberwithin{table}{chapter}
+\numberwithin{equation}{chapter}
+
+% --- 篇首导言通栏卡片 Hook：自动附着于紧随其后的首章标题上方，不单独占页 ---
+\makeatletter
+\newif\if@catpendingpart
+\newcommand{\@catparttitle}{}
+\newcommand{\@catpartintro}{}
+\newcommand{\partpage}[2]{%
+  \gdef\@catparttitle{#1}%
+  \long\gdef\@catpartintro{#2}%
+  \global\@catpendingparttrue
+}
+\newcommand{\cat@renderpartbanner}[2]{%
+  \begin{tcolorbox}[
+    enhanced,
+    colback=SoftNavyBg,
+    colframe=PrimaryNavy,
+    boxrule=0.4pt,
+    toprule=1.6pt,
+    bottomrule=0.6pt,
+    leftrule=0pt,
+    rightrule=0pt,
+    arc=0pt,
+    left=10pt, right=10pt, top=5pt, bottom=6pt,
+    before skip=0pt, after skip=8pt
+  ]
+    {\centering
+      {\small\bfseries\color{MutedText} 第\,\chinese{part}\,编}%
+      \hspace{0.7em}{\color{PrimaryNavy!45}\textbar}\hspace{0.7em}%
+      {\large\bfseries\color{PrimaryNavy} #1}\par}
+    \vspace{4pt}
+    {\color{RuleGray}\hrule height 0.4pt}
+    \vspace{4.5pt}
+    {\setlength{\parindent}{2\ccwd}\linespread{1.14}\selectfont
+      \indent #2\par}
+  \end{tcolorbox}%
+}
+\AtBeginDocument{%
+  \let\cat@orig@chapter\@chapter
+  \def\@chapter[#1]#2{%
+    \if@catpendingpart
+      \refstepcounter{part}%
+      \addcontentsline{toc}{part}{第\chinese{part}编\texorpdfstring{\quad}{ }\@catparttitle}%
+    \fi
+    \cat@orig@chapter[{#1}]{#2}%
+  }%
+  \let\cat@orig@makechapterhead\@makechapterhead
+  \renewcommand{\@makechapterhead}[1]{%
+    \if@catpendingpart
+      \global\@catpendingpartfalse
+      \cat@renderpartbanner{\@catparttitle}{\@catpartintro}%
+    \fi
+    \cat@orig@makechapterhead{#1}%
+  }%
+}
+\makeatother
+
+% --- 页眉页脚 ---
+\usepackage{fancyhdr}
+\fancypagestyle{fancy}{%
+  \fancyhf{}%
+  \ifnum\catcompact=1
+    \fancyhead[LE]{\footnotesize\color{MutedText}\nouppercase{\leftmark}}%
+    \fancyhead[RO]{\footnotesize\color{MutedText}\nouppercase{\rightmark}}%
+  \else
+    \fancyhead[L]{\small\color{MutedText}\nouppercase{\leftmark}}%
+    \fancyhead[R]{\small\color{MutedText}\nouppercase{\rightmark}}%
+  \fi
+  \fancyfoot[C]{\small\color{MutedText}—\;\thepage\;—}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+  \renewcommand{\headrule}{\vskip -1pt{\color{RuleGray}\hrule height \headrulewidth width \headwidth}\vskip-\headrulewidth}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+\pagestyle{fancy}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedText}—\;\thepage\;—}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- 学术环境卡片（tcolorbox：克制左 2pt 色条，支持跨页断开，避免 1--2 行孤条） ---
+\usepackage[most]{tcolorbox}
+\tcbset{lines before break=3}
+
+% 统一按章共享计数器（清晰紧凑：定义 1.1、定理 1.2 ...）
+\newcounter{catitem}[chapter]
+\renewcommand{\thecatitem}{\thechapter.\arabic{catitem}}
+
+\newenvironment{definition}[1][]{%
+  \refstepcounter{catitem}%
+  \begin{tcolorbox}[
+    enhanced, breakable,
+    colback=SoftNavyBg, colframe=PrimaryNavy,
+    boxrule=0pt, leftrule=2.0pt, arc=0pt,
+    left=6pt, right=5pt, top=3.5pt, bottom=3.5pt,
+    before skip=4pt, after skip=4pt
+  ]
+  \textbf{\color{PrimaryNavy}定义~\thecatitem}%
+  \if\relax\detokenize{#1}\relax\else\;\textbf{\color{PrimaryNavy}（#1）}\fi
+  \quad\ignorespaces
+}{%
+  \end{tcolorbox}%
+}
+
+\newenvironment{theorem}[1][]{%
+  \refstepcounter{catitem}%
+  \begin{tcolorbox}[
+    enhanced, breakable,
+    colback=SoftNavyBg, colframe=PrimaryNavy!90!black,
+    boxrule=0.35pt, leftrule=2.0pt, arc=1pt,
+    left=6pt, right=5pt, top=3.5pt, bottom=3.5pt,
+    before skip=4pt, after skip=4pt
+  ]
+  \textbf{\color{PrimaryNavy}定理~\thecatitem}%
+  \if\relax\detokenize{#1}\relax\else\;\textbf{\color{PrimaryNavy}（#1）}\fi
+  \quad\ignorespaces
+}{%
+  \end{tcolorbox}%
+}
+
+\newenvironment{proposition}[1][]{%
+  \refstepcounter{catitem}%
+  \begin{tcolorbox}[
+    enhanced, breakable,
+    colback=SoftNavyBg!70!white, colframe=PrimaryNavy!80,
+    boxrule=0pt, leftrule=1.8pt, arc=0pt,
+    left=6pt, right=5pt, top=3pt, bottom=3pt,
+    before skip=4pt, after skip=4pt
+  ]
+  \textbf{\color{PrimaryNavy}命题~\thecatitem}%
+  \if\relax\detokenize{#1}\relax\else\;\textbf{\color{PrimaryNavy}（#1）}\fi
+  \quad\ignorespaces
+}{%
+  \end{tcolorbox}%
+}
+
+\newenvironment{lemma}[1][]{%
+  \refstepcounter{catitem}%
+  \begin{tcolorbox}[
+    enhanced, breakable,
+    colback=SoftGrayBg, colframe=PrimaryNavy!70,
+    boxrule=0pt, leftrule=1.8pt, arc=0pt,
+    left=6pt, right=5pt, top=3pt, bottom=3pt,
+    before skip=4pt, after skip=4pt
+  ]
+  \textbf{\color{PrimaryNavy}引理~\thecatitem}%
+  \if\relax\detokenize{#1}\relax\else\;\textbf{\color{PrimaryNavy}（#1）}\fi
+  \quad\ignorespaces
+}{%
+  \end{tcolorbox}%
+}
+
+\newenvironment{corollary}[1][]{%
+  \refstepcounter{catitem}%
+  \begin{tcolorbox}[
+    enhanced, breakable,
+    colback=SoftGrayBg, colframe=AccentTeal!85,
+    boxrule=0pt, leftrule=1.8pt, arc=0pt,
+    left=6pt, right=5pt, top=3pt, bottom=3pt,
+    before skip=4pt, after skip=4pt
+  ]
+  \textbf{\color{AccentTeal}推论~\thecatitem}%
+  \if\relax\detokenize{#1}\relax\else\;\textbf{\color{AccentTeal}（#1）}\fi
+  \quad\ignorespaces
+}{%
+  \end{tcolorbox}%
+}
+
+% 例题、注、证明与解答（无框紧致层次）
+\newenvironment{example}[1][]{%
+  \refstepcounter{catitem}%
+  \par\needspace{3\baselineskip}\addvspace{5pt}%
+  \noindent\textbf{\color{AccentTeal}例~\thecatitem}%
+  \if\relax\detokenize{#1}\relax\else\;\textbf{\color{AccentTeal}（#1）}\fi
+  \quad\ignorespaces
+}{%
+  \par\addvspace{4pt}%
+}
+
+\newenvironment{remark}[1][]{%
+  \refstepcounter{catitem}%
+  \par\addvspace{3.5pt}%
+  \noindent\textbf{\color{AccentAmber}注~\thecatitem}%
+  \if\relax\detokenize{#1}\relax\else\;\textbf{\color{AccentAmber}（#1）}\fi
+  \textbf{\color{AccentAmber}：}\ignorespaces
+}{%
+  \par\addvspace{3.5pt}%
+}
+
+\renewenvironment{proof}[1][证明]{%
+  \par\pushQED{\qed}\noindent\textbf{\color{PrimaryNavy!85}#1}\quad\ignorespaces
+}{%
+  \popQED\par\addvspace{4pt}%
+}
+
+\newenvironment{solution}[1][解]{%
+  \par\noindent\textbf{\color{AccentTeal}#1}\quad\ignorespaces
+}{%
+  \par\addvspace{4pt}%
+}
+
+% 四大特色教学盒（纯左竖线 + 极浅底色，无上下右边框，双栏更通透）
+\newenvironment{intuition}[1][]{%
+  \begin{tcolorbox}[
+    enhanced, breakable,
+    colback=SoftTealBg, colframe=AccentTeal,
+    boxrule=0pt, leftrule=2.0pt, arc=0pt,
+    left=6pt, right=5pt, top=3.5pt, bottom=3.5pt,
+    before skip=4.5pt, after skip=4.5pt
+  ]
+  \if\relax\detokenize{#1}\relax\else
+    \textbf{\color{AccentTeal}#1}\par\vspace{1.5pt}%
+  \fi
+  \noindent\ignorespaces
+}{%
+  \end{tcolorbox}%
+}
+
+\newenvironment{codemirror}[1][]{%
+  \par\needspace{5\baselineskip}%
+  \begin{tcolorbox}[
+    enhanced, breakable,
+    colback=SoftGrayBg, colframe=PrimaryNavy!65!black,
+    boxrule=0pt, leftrule=2.0pt, arc=0pt,
+    left=6pt, right=5pt, top=3.5pt, bottom=3.5pt,
+    before skip=4.5pt, after skip=4.5pt
+  ]
+  \textbf{\color{PrimaryNavy}代码与类型镜像}%
+  \if\relax\detokenize{#1}\relax\else\;\textbf{\color{PrimaryNavy}·\;#1}\fi
+  \par\vspace{1.5pt}\noindent\ignorespaces
+}{%
+  \end{tcolorbox}%
+}
+
+\newenvironment{pitfall}[1][]{%
+  \begin{tcolorbox}[
+    enhanced, breakable,
+    colback=SoftAmberBg, colframe=AccentAmber,
+    boxrule=0pt, leftrule=2.0pt, arc=0pt,
+    left=6pt, right=5pt, top=3.5pt, bottom=3.5pt,
+    before skip=4.5pt, after skip=4.5pt
+  ]
+  \if\relax\detokenize{#1}\relax\else
+    \textbf{\color{AccentAmber}#1}\par\vspace{1.5pt}%
+  \fi
+  \noindent\ignorespaces
+}{%
+  \end{tcolorbox}%
+}
+
+\newenvironment{masterbox}[1][]{%
+  \begin{tcolorbox}[
+    enhanced, breakable,
+    colback=SoftIndigoBg, colframe=AccentIndigo,
+    boxrule=0pt, leftrule=2.0pt, arc=0pt,
+    left=6pt, right=5pt, top=3.5pt, bottom=3.5pt,
+    before skip=4.5pt, after skip=4.5pt
+  ]
+  \if\relax\detokenize{#1}\relax\else
+    \textbf{\color{AccentIndigo}#1}\par\vspace{1.5pt}%
+  \fi
+  \noindent\ignorespaces
+}{%
+  \end{tcolorbox}%
+}
+
+% --- 习题环境与难度标记 ---
+\newcommand{\easy}{\mbox{\textcolor{AccentTeal}{\textbf{[基础]}}}\,}
+\newcommand{\med}{\mbox{\textcolor{PrimaryNavy}{\textbf{[进阶]}}}\,}
+\newcommand{\hard}{\mbox{\textcolor{AccentIndigo}{\textbf{[挑战]}}}\,}
+\newcommand{\codeex}{\mbox{\textcolor{AccentAmber}{\textbf{[编程]}}}\,}
+
+\newenvironment{exercises}{%
+  \par\addvspace{7pt}%
+  \noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par\nopagebreak
+  \vspace{2pt}\noindent{\small\bfseries\color{AccentIndigo}本章习题}\par\nopagebreak
+  \addcontentsline{toc}{section}{本章习题}%
+  \vspace{1.5pt}\footnotesize
+  \begin{enumerate}[label=\textbf{\thechapter.\arabic*}, leftmargin=2.2em, itemsep=2pt, parsep=0.5pt]%
+}{%
+  \end{enumerate}%
+  \par\addvspace{4pt}%
+}
+
+% --- 代码高亮配置（全六卷代码镜像语言：Haskell / TypeScript / Python / Julia / Lean 4 / Rust） ---
+\usepackage{listings}
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  backgroundcolor=\color{white},
+  frame=single,
+  rulecolor=\color{RuleGray},
+  frameround=tttt,
+  breaklines=true,
+  breakatwhitespace=true,
+  tabsize=2,
+  columns=flexible,
+  keepspaces=true,
+  showstringspaces=false,
+  xleftmargin=0.35em,
+  xrightmargin=0.35em,
+  aboveskip=4pt,
+  belowskip=4pt,
+  keywordstyle=\color{PrimaryNavy}\bfseries,
+  commentstyle=\color{MutedText}\itshape,
+  stringstyle=\color{AccentTeal},
+  texcl=true
+}
+
+\lstdefinelanguage{HaskellCustom}{
+  morekeywords={data, type, newtype, class, instance, where, let, in, do, case, of, if, then, else, module, import, forall, deriving, infixr, infixl},
+  sensitive=true,
+  morecomment=[l]{--},
+  morecomment=[n]{\{-}{-\}},
+  morestring=[b]"
+}
+
+\lstdefinelanguage{TypeScriptCustom}{
+  morekeywords={type, interface, function, const, let, return, class, implements, extends, readonly, export, import, from, if, else, switch, case, never, unknown, void, boolean, number, string},
+  sensitive=true,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]",
+  morestring=[b]'
+}
+
+\lstdefinelanguage{PythonCustom}{
+  morekeywords={def, class, return, yield, import, from, as, if, elif, else, for, while, in, not, and, or, is, None, True, False, lambda, with, try, except, raise, assert, pass, break, continue, async, await},
+  sensitive=true,
+  morecomment=[l]{\#},
+  morestring=[b]",
+  morestring=[b]'
+}
+
+\lstdefinelanguage{JuliaCustom}{
+  morekeywords={function, end, struct, mutable, abstract, primitive, type, module, using, import, export, if, elseif, else, for, while, in, return, let, do, begin, try, catch, finally, const, local, global, true, false, nothing, where},
+  sensitive=true,
+  morecomment=[l]{\#},
+  morecomment=[n]{\#=}{=\#},
+  morestring=[b]"
+}
+
+\lstdefinelanguage{LeanCustom}{
+  morekeywords={theorem, lemma, def, structure, class, instance, inductive, namespace, open, import, variable, section, end, where, by, exact, intro, intros, apply, rw, simp, calc, have, show, fun, match, with, if, then, else, let, in, forall, Type, Prop, Sort, example, abbrev, noncomputable, private},
+  sensitive=true,
+  morecomment=[l]{--},
+  morecomment=[n]{/-}{-/},
+  morestring=[b]"
+}
+
+\lstdefinelanguage{RustCustom}{
+  morekeywords={fn, let, mut, const, struct, enum, trait, impl, for, while, loop, if, else, match, return, pub, mod, use, crate, super, self, Self, where, type, as, in, ref, move, unsafe, async, await, true, false},
+  sensitive=true,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]"
+}
+
+\lstnewenvironment{haskellcode}[1][]{\lstset{language=HaskellCustom,#1}}{}
+\lstnewenvironment{tscode}[1][]{\lstset{language=TypeScriptCustom,#1}}{}
+\lstnewenvironment{pythoncode}[1][]{\lstset{language=PythonCustom,#1}}{}
+\lstnewenvironment{juliacode}[1][]{\lstset{language=JuliaCustom,#1}}{}
+\lstnewenvironment{leancode}[1][]{\lstset{language=LeanCustom,#1}}{}
+\lstnewenvironment{rustcode}[1][]{\lstset{language=RustCustom,#1}}{}
+
+% --- 术语强调与书末可点击索引锚点 ---
+\newcommand{\term}[1]{\textbf{\color{PrimaryNavy}#1}}
+\newcommand{\idxtarget}[1]{\phantomsection\label{#1}}
+
+% --- 超链接与 PDF 书签基础配置（各卷 preamble.tex 须通过 \hypersetup 设定 pdftitle/pdfsubject） ---
+\usepackage{hyperref}
+\usepackage{bookmark}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=PrimaryNavy,
+  citecolor=AccentTeal,
+  urlcolor=PrimaryNavy!80!blue,
+  pdfborder={0 0 0},
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  bookmarksopenlevel=1
+}

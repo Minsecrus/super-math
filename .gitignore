@@ -1,0 +1,53 @@
+# ============================================================================
+# .gitignore — 《超级数学》六卷本 monorepo 忽略规则
+# ============================================================================
+
+# --- LaTeX 编译中间产物 ---
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+*.xdv
+texput.log
+
+# --- 各卷 latex/ 内临时输出 PDF（成品 PDF 由 build.ps1 拷贝至各卷根目录） ---
+volumes/*/latex/*.pdf
+
+# --- 第三方开源原典 PDF 与全文提取纯文本（大体积，不入 Git 历史） ---
+# 注：各卷 sources/MANIFEST.md 与 sources_txt/INDEX.md 会被 Git 保留追踪
+volumes/*/sources/*.pdf
+volumes/*/sources/*.epub
+volumes/*/sources/*.djvu
+volumes/*/sources_txt/*.txt
+
+# --- Python 与虚拟环境 ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# --- 编辑器与系统临时文件 ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

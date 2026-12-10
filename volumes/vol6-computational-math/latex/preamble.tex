@@ -1,0 +1,22 @@
+% ============================================================================
+% preamble.tex — 第六卷《超级计算数学》排版与宏配置（骨架就绪）
+% ============================================================================
+
+\input{../../../shared/latex/supermath-core.tex}
+\input{../../../shared/latex/macros-common.tex}
+
+% --- 第六卷专用数值分析、优化与统计学习宏 ---
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\prox}{\operatorname{prox}}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cond}{\kappa}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+
+\hypersetup{
+  pdftitle={超级计算数学：自动微分、数值线代与 PDE、现代优化、采样与最优传输},
+  pdfauthor={汇集诸家原著综合编订},
+  pdfsubject={自动微分, 数值线性代数, Krylov 子空间, 函数逼近, 有限元, 辛积分器, 凸优化, 黎曼优化, 高维概率, MCMC, Langevin 采样, 最优传输, Sinkhorn}
+}
