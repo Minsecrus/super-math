@@ -1,0 +1,587 @@
+\chapter{阿贝尔范畴与同调代数导引}
+\label{ch:10}
+
+\begin{intuition}[为什么需要阿贝尔范畴？“构造与检验”的抽象框架]
+  在前九章中，我们建立了一套适用于几乎所有数学宇宙的通用语言——极限、伴随、单子与 Kan 扩张。然而，当你真正走入代数拓扑、代数几何与交换代数的核心腹地时，会反复遭遇一种特殊的线性与“抵消”世界：在阿贝尔群 $\Ab$、环 $R$ 上的左模 $\Mod_R$、向量空间 $\Vect_k$ 以及拓扑空间上的阿贝尔群层 $\Sh_{\Ab}(X)$ 中，态射可以\textbf{相加与相减}，并且每一个态射都有精确的\textbf{核（kernel）}与\textbf{余核（cokernel）}。
+
+  理解同调代数有一个极为精妙的“构造与检验”心智模型：给定两个代数结构之间的同态 $\varphi : X \to Y$，我们可以从双重角度看待它——其像 $\Img(\varphi) \subseteq Y$ 代表“$\varphi$ 能够\textbf{构造}出的元素”，而其核 $\Ker(\varphi) \subseteq X$ 则代表“能够通过 $\varphi(x)=0$ 这一\textbf{检验}的元素”。例如在序列
+  \[
+    \Z \xrightarrow{\;\psi(n)=2n\;} \Z \xrightarrow{\;\phi(n)=[n]_2\;} \Z/2\Z
+  \]
+  中，$\psi$ 构造出所有偶数，$\phi$ 检验一个整数是否被 $2$ 整除，此时恰好满足 $\Img(\psi) = \Ker(\phi)$（即所谓\textbf{正合}）。而若将 $\psi$ 换为 $n \mapsto 6n$、将 $\phi$ 换为模 $3$ 映射 $\Z \to \Z/3\Z$，则所有 $6$ 的倍数确实能通过“被 $3$ 整除”的检验（$\phi \circ \psi = 0$，即 $\Img(\psi) \subseteq \Ker(\phi)$），但构造并不完美，漏掉了奇数倍的 $3$；商群 $\Ker(\phi)/\Img(\psi) \iso \Z/2\Z$ 便精确度量了构造偏离检验的“缺口”——这正是\textbf{同调群（homology）}的本质。
+
+  20 世纪 50 年代，Buchsbaum 与 Grothendieck（在著名的 \emph{Tôhoku} 论文中）提出了一个深刻的问题：究竟需要哪些最少的公理，就能在一个抽象范畴里开展同调代数，从而把模范畴、链复形范畴与层范畴的上同调理论一网打尽？对此有一个最直白而精准的一句话刻画：
+  \emph{“阿贝尔范畴就是满足刚好足够多公理、使得蛇引理（Snake Lemma）得以成立的范畴。”}
+\end{intuition}
+
+% ============================================================================
+\section{预加性范畴、加性范畴与双积}
+\label{sec:ch10-additive}
+
+要让态射可以“相减”并谈论“零态射”，第一步是将态射集从普通集合升级为阿贝尔群。用第 13 章将系统介绍的语言来说，这就是在 $(\Ab, \otimes_\Z, \Z)$ 上做\textbf{丰富化（enrichment）}。
+
+\begin{definition}[预加性范畴与加性函子]
+  \label{def:ch10-preadditive}
+  \idxtarget{idx:preadditive_cat}称一个局部小范畴 $\cat{A}$ 为\textbf{预加性范畴（preadditive category，又称 $\Ab$-丰富范畴）}，如果对任意一对对象 $x, y \in \Obj(\cat{A})$，态射集 $\Hom_{\cat{A}}(x, y)$ 都赋予了一个阿贝尔群结构（加法记为 $+$，单位元记为零态射 $0_{x,y}$），并且态射的复合映射
+  \[
+    \circ : \Hom_{\cat{A}}(y, z) \times \Hom_{\cat{A}}(x, y) \longrightarrow \Hom_{\cat{A}}(x, z)
+  \]
+  是\textbf{双线性（bilinear）}的，即对任意可复合态射均满足左右分配律：
+  \[
+    (g_1 + g_2) \circ f = g_1 \circ f + g_2 \circ f, \qquad
+    g \circ (f_1 + f_2) = g \circ f_1 + g \circ f_2.
+  \]
+  \idxtarget{idx:additive_functor}设 $\cat{A}, \cat{B}$ 为预加性范畴。称函子 $F : \cat{A} \to \cat{B}$ 为\textbf{加性函子（additive functor）}，如果对所有对象 $x, y \in \Obj(\cat{A})$，诱导映射 $F : \Hom_{\cat{A}}(x, y) \to \Hom_{\cat{B}}(F(x), F(y))$ 都是阿贝尔群同态，即 $F(f + g) = F(f) + F(g)$。
+\end{definition}
+
+由双线性性立刻推知，零态射在复合下具有吸收律：$0 \circ f = 0$ 且 $g \circ 0 = 0$。更加奇妙的是，在预加性范畴中，始对象与终对象自动合二为一。
+
+\begin{lemma}[零对象的等价刻画]
+  \label{lem:ch10-zero-object}
+  设 $\cat{A}$ 是预加性范畴，$x \in \Obj(\cat{A})$。以下三个条件等价：
+  \begin{enumerate}[leftmargin=2em]
+    \item $x$ 是 $\cat{A}$ 的始对象；
+    \item $x$ 是 $\cat{A}$ 的终对象；
+    \item 在阿贝尔群 $\Hom_{\cat{A}}(x, x)$ 中有 $\id_x = 0$。
+  \end{enumerate}
+  \idxtarget{idx:zero_object}满足上述等价条件的对象称为\textbf{零对象（zero object）}，记作 $0$。此时，态射 $\alpha : y \to z$ 等于零态射 $0_{y,z}$，当且仅当 $\alpha$ 通过 $0$ 分解（即 $\alpha = (0 \to z) \circ (y \to 0)$）。
+\end{lemma}
+
+\begin{proof}
+  若 (1) 或 (2) 成立，则 $\Hom_{\cat{A}}(x, x)$ 是只含唯一元素的平凡阿贝尔群，因此其中的恒等态射 $\id_x$ 必与零元 $0$ 重合，故 (3) 成立。
+
+  反之，假设 $\id_x = 0 \in \Hom_{\cat{A}}(x, x)$。任取对象 $y \in \Obj(\cat{A})$ 及任意态射 $f \in \Hom_{\cat{A}}(x, y)$，利用复合的双线性性可得
+  \[
+    f = f \circ \id_x = f \circ 0 = 0,
+  \]
+  这说明 $\Hom_{\cat{A}}(x, y) = \{0\}$ 为单点集，故 $x$ 是始对象。同理对任意 $g \in \Hom_{\cat{A}}(y, x)$ 有 $g = \id_x \circ g = 0 \circ g = 0$，故 $x$ 也是终对象。最后，若 $\alpha$ 通过 $0$ 分解，则 $\alpha = u \circ v$ 且 $v \in \Hom_{\cat{A}}(y, 0) = \{0\}$，故 $\alpha = u \circ 0 = 0$；反之，零态射总等于唯一分解 $y \to 0 \to z$。
+\end{proof}
+
+线性代数告诉我们：有限个向量空间的直积与直和是同构的。在预加性范畴中，这一现象并非偶然，而是双线性加法的必然逻辑推论！
+
+\begin{proposition}[预加性范畴中有限积与余积的重合——双积]
+  \label{prop:ch10-biproduct}
+  \idxtarget{idx:biproduct}设 $\cat{A}$ 为预加性范畴，$x, y \in \Obj(\cat{A})$。则积 $x \times y$ 存在当且仅当余积 $x \amalg y$ 存在，且此时它们典范同构：$x \times y \iso x \amalg y$。这一共同对象称为 $x$ 与 $y$ 的\textbf{双积（biproduct）}或\textbf{直和（direct sum）}，记为 $x \oplus y$。
+
+  更进一步，对象 $z$ 连同四个态射 $i : x \to z$、$j : y \to z$、$p : z \to x$、$q : z \to y$ 构成 $x \oplus y$，当且仅当满足下列五条\textbf{双积等式}：
+  \[
+    p \circ i = \id_x, \quad q \circ j = \id_y, \quad p \circ j = 0, \quad q \circ i = 0, \quad i \circ p + j \circ q = \id_z.
+  \]
+\end{proposition}
+
+\begin{proof}
+  假设积 $(z = x \times y, p : z \to x, q : z \to y)$ 存在。利用积的泛性质，分别由态射对 $(\id_x, 0)$ 和 $(0, \id_y)$ 诱导唯一态射 $i : x \to z$ 与 $j : y \to z$，使其满足如下交换关系（对角复合均为零）：
+  \[
+  \begin{adjustbox}{max width=\linewidth}
+\begin{tikzcd}
+    x \ar[rr, "\id_x"] \ar[dr, "i"'] & & x \\
+    & z \ar[ur, "p"'] \ar[dr, "q"] & \\
+    y \ar[rr, "\id_y"'] \ar[ur, "j"] & & y
+  \end{tikzcd}
+\end{adjustbox}
+  \]
+  即 $p \circ i = \id_x$，$q \circ i = 0$，$p \circ j = 0$，$q \circ j = \id_y$。考察态射 $e = i \circ p + j \circ q : z \to z$，由分配律计算其与投影的复合：
+  \[
+    p \circ (i \circ p + j \circ q) = (p \circ i) \circ p + (p \circ j) \circ q = \id_x \circ p + 0 = p = p \circ \id_z,
+  \]
+  同理 $q \circ (i \circ p + j \circ q) = q = q \circ \id_z$。由积的泛性质中的唯一性立得 $i \circ p + j \circ q = \id_z$。
+
+  现在验证 $(z, i, j)$ 满足余积的泛性质：给定任意对象 $w$ 及态射 $a : x \to w$、$b : y \to w$，构造 $h = a \circ p + b \circ q : z \to w$。立刻验证 $h \circ i = a \circ p \circ i + b \circ q \circ i = a$ 及 $h \circ j = b$。反之，若任意 $h' : z \to w$ 满足 $h' \circ i = a$ 与 $h' \circ j = b$，则
+  \[
+    h' = h' \circ \id_z = h' \circ (i \circ p + j \circ q) = (h' \circ i) \circ p + (h' \circ j) \circ q = a \circ p + b \circ q = h,
+  \]
+  故存在性、唯一性俱全，$z$ 同时是余积 $x \amalg y$。反之，给定满足五条等式的 $(z, i, j, p, q)$，上述同一计算即证明它既是积又是余积；而由余积出发构造积的证明完全对偶。
+\end{proof}
+
+\begin{definition}[加性范畴]
+  \label{def:ch10-additive}
+  \idxtarget{idx:additive_cat}称一个预加性范畴 $\cat{A}$ 为\textbf{加性范畴（additive category）}，如果它存在所有有限积（等价地，存在零对象 $0$ 与任意二元直和 $x \oplus y$）。
+\end{definition}
+
+由于双积完全由有限条纯等式刻画，任何加性函子都自动保持直和与零对象。令人惊叹的是，反过来也成立：在加性范畴之间，“保持双积”就足以迫使函子保持态射加法！
+
+\begin{proposition}[加性函子的纯范畴刻画]
+  \label{prop:ch10-additive-functor-char}
+  设 $F : \cat{A} \to \cat{B}$ 是加性范畴之间的函子。以下条件等价：
+  \begin{enumerate}[leftmargin=2em]
+    \item $F$ 是加性函子（对所有 $f, g$ 有 $F(f + g) = F(f) + F(g)$）；
+    \item 对所有 $A, B \in \Obj(\cat{A})$，典范态射 $F(A) \oplus F(B) \to F(A \oplus B)$ 是同构；
+    \item 对所有 $A, B \in \Obj(\cat{A})$，典范态射 $F(A \oplus B) \to F(A) \oplus F(B)$ 是同构。
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  $(1) \Rightarrow (2), (3)$：加性函子保持五条双积等式，故将双积映为双积。
+
+  若 $(2)$ 成立，取 $A = B = 0$，由 $F(0) \oplus F(0) \iso F(0 \oplus 0) \iso F(0)$ 及米田引理可知对任意 $C$，对角映射 $\Hom_{\cat{B}}(F(0), C) \to \Hom_{\cat{B}}(F(0), C)^{\oplus 2}$ 为双射，从而 $\Hom_{\cat{B}}(F(0), C) = \{0\}$，即 $F(0) \iso 0$，且 $F$ 将零态射映为零态射。从而 $(2) \Leftrightarrow (3)$。
+
+  当 $(2), (3)$ 成立时，任取 $f, g : A \to B$。注意在任意加性范畴中，和态射 $f + g$ 可以纯由对角态射 $\Delta_A = (\id_A, \id_A)^T : A \to A \oplus A$、余对角态射 $\nabla_B = (\id_B, \id_B) : B \oplus B \to B$ 与分块对角态射 $f \oplus g$ 复合表示：
+  \[
+    f + g = \nabla_B \circ (f \oplus g) \circ \Delta_A : A \longrightarrow A \oplus A \longrightarrow B \oplus B \longrightarrow B.
+  \]
+  对其作用函子 $F$ 并利用同构 $F(A \oplus A) \iso F(A) \oplus F(A)$ 与 $F(B \oplus B) \iso F(B) \oplus F(B)$，可得交换图
+  \[
+  \begin{adjustbox}{max width=\linewidth}
+\begin{tikzcd}[column sep=3.4em]
+    F(A) \ar[r, "F(\Delta_A)"] \ar[dr, "\Delta_{F(A)}"'] & F(A \oplus A) \ar[r, "F(f \oplus g)"] & F(B \oplus B) \ar[r, "F(\nabla_B)"] \ar[d, "\iso"] & F(B) \\
+    & F(A) \oplus F(A) \ar[u, "\iso"] \ar[r, "F(f) \oplus F(g)"'] & F(B) \oplus F(B) \ar[ur, "\nabla_{F(B)}"'] &
+  \end{tikzcd}
+\end{adjustbox}
+  \]
+  其中央方框逐分量验证即交换，左右三角亦由泛性质交换。沿底路复合恰为 $F(f) + F(g)$，故 $F(f + g) = F(f) + F(g)$。
+\end{proof}
+
+这一证明揭示了一个深刻事实：\textbf{在加性范畴中，态射集的阿贝尔群加法并非外加的“额外数据”，而是由有限双积唯一决定的内在性质}！更具体地，给定任意直和分解 $x_1 \oplus \dots \oplus x_n \to y_1 \oplus \dots \oplus y_m$，其中的态射完全对应于 $m \times n$ 矩阵 $(f_{rs})$，态射复合恰好就是矩阵乘法。
+
+\begin{example}[加性范畴与非加性范畴的对比]
+  \label{ex:ch10-additive-examples}
+  \begin{itemize}[leftmargin=1.8em]
+    \item $\Ab$（阿贝尔群）、$\Mod_R$（环 $R$ 上的左模）、$\Vect_k$（域 $k$ 上的向量空间）与 $\Mat_k$（自然数与 $k$-矩阵范畴）都是加性范畴；任意带单位元环 $R$ 视为单对象预加性范畴（态射集为 $R$，复合为乘法），但一般不具备非平凡直和，故未必是加性范畴。
+    \item $\Grp$（所有群）虽有零对象 $\{e\}$，但二元积 $G \times H$ 与二元余积（自由积 $G * H$）并不同构，且两个群同态之和未必是群同态，因此 $\Grp$ \textbf{不是}加性范畴。
+    \item 有限生成自由 $R$-模范畴 $\mathbf{Free}_R^{\mathrm{fg}}$ 是加性范畴，但当 $R$ 不是域时它一般缺少核或余核（例如在主理想整环 $\Z$ 上，虽有全部核，但映射 $\Z \xrightarrow{\cdot 2} \Z$ 的余核 $\Z/2\Z$ 不是自由模）。
+  \end{itemize}
+\end{example}
+
+% ============================================================================
+\section{核、余核与阿贝尔范畴公理}
+\label{sec:ch10-abelian}
+
+加性范畴提供了线性结构，但尚不能保证每个态射都有核、余核与像，更不能保证“第一同构定理”（$X/\Ker(f) \iso \Img(f)$）成立。这正是阿贝尔范畴登场的时刻。
+
+\begin{definition}[核、余核、像与余像]
+  \label{def:ch10-ker-coker}
+  设 $\cat{A}$ 为预加性范畴，$f : x \to y$ 为其中态射。
+  \begin{enumerate}[leftmargin=2em]
+    \item \idxtarget{idx:kernel}$f$ 的\textbf{核（kernel）}是一个态射 $i : \Ker(f) \to x$，满足 $f \circ i = 0$，且对任意满足 $f \circ i' = 0$ 的态射 $i' : z \to x$，存在唯一态射 $g : z \to \Ker(f)$ 使得 $i' = i \circ g$。等价地，$\Ker(f)$ 就是平行对 $(f, 0)$ 的等化子（equalizer）。
+    \item \idxtarget{idx:cokernel}$f$ 的\textbf{余核（cokernel）}是一个态射 $p : y \to \Coker(f)$，满足 $p \circ f = 0$，且对任意满足 $p' \circ f = 0$ 的态射 $p' : y \to w$，存在唯一态射 $g : \Coker(f) \to w$ 使得 $p' = g \circ p$。等价地，$\Coker(f)$ 是 $(f, 0)$ 的余等化子。
+    \item \idxtarget{idx:coimage}若核存在，定义 $f$ 的\textbf{余像（coimage）}为核态射的余核：$\Coim(f) = \Coker(\Ker(f) \to x)$。
+    \item \idxtarget{idx:image}若余核存在，定义 $f$ 的\textbf{像（image）}为余核态射的核：$\Img(f) = \Ker(y \to \Coker(f))$。
+  \end{enumerate}
+\end{definition}
+
+注意上述定义在 $\Mod_R$ 中与经典代数完全一致：余核是自然投射 $\gamma : y \to y/f(x)$，而 $\gamma$ 的核恰好是子模嵌入 $f(x) \hookrightarrow y$；同时 $\Coim(f) = x/\Ker(f)$。在任何具备核、余核、像与余像的预加性范畴中，核必为单态射，余核必为满态射，而且由于复合 $\Ker(f) \to x \xrightarrow{f} y$ 为零，泛性质诱导出唯一态射 $\Coim(f) \to y$；又因 $\Coim(f) \to y \to \Coker(f)$ 在满态射 $x \to \Coim(f)$ 后复合为零，故该态射本身为零，从而唯一分解通过 $\Img(f) \to y$。于是我们得到如下\textbf{典范分解}：
+\[
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzcd}
+  \Ker(f) \ar[r, hook] & x \ar[rr, "f"] \ar[dr, two heads] & & y \ar[r, two heads] & \Coker(f) \\
+  & & \Coim(f) \ar[r, dashed, "\bar{f}"'] & \Img(f) \ar[ur, hook] &
+\end{tikzcd}
+\end{adjustbox}
+\]
+
+\begin{definition}[阿贝尔范畴]
+  \label{def:ch10-abelian}
+  \idxtarget{idx:abelian_cat}称范畴 $\cat{A}$ 为\textbf{阿贝尔范畴（abelian category）}，如果满足以下三条公理：
+  \begin{enumerate}[leftmargin=2em]
+    \item[(AB1)] $\cat{A}$ 是加性范畴；
+    \item[(AB2)] $\cat{A}$ 中每个态射都存在核与余核；
+    \item[(AB3)] 对 $\cat{A}$ 中每个态射 $f : x \to y$，典范态射 $\bar{f} : \Coim(f) \to \Img(f)$ 都是同构。
+  \end{enumerate}
+\end{definition}
+
+\begin{remark}[阿贝尔范畴的等价纯范畴公理与自对偶性]
+  \label{rem:ch10-abelian-equiv}
+  阿贝尔范畴还存在一个不预先假设 $\Hom$ 群结构的等价纯范畴公理体系：具有零对象、二元积与余积、所有核与余核，且\textbf{每个单态射都是某个态射的核，每个满态射都是某个态射的余核}。更进一步，Peter Freyd 指出条件可以更加节俭——只需存在有限积（或余积），且每个态射都存在“正规分解（一个余核接一个核）”！此外，由于上述公理体系在反转所有箭头后完全不变，立刻得到极其强大的\textbf{对偶原理}：$\cat{A}$ 是阿贝尔范畴当且仅当其反范畴 $\cat{A}\op$ 是阿贝尔范畴。
+\end{remark}
+
+\begin{pitfall}[加性 + 核与余核存在 $\not\Rightarrow$ 阿贝尔范畴！]
+  初学者常误以为“只要一个加性范畴里所有态射都有核和余核，它就是阿贝尔范畴”，忘记了关键公理 (AB3)：$\Coim(f) \xrightarrow{\iso} \Img(f)$。
+  \begin{enumerate}[leftmargin=1.8em]
+    \item \textbf{滤过向量空间范畴}：设 $k$ 为域，取 $V = W = k$，赋以递降滤过 $F^i V = V\ (i<0),\ 0\ (i\ge 0)$ 及 $F^i W = W\ (i\le 0),\ 0\ (i>0)$。底层为恒等映射的滤过态射 $f : V \to W$ 满足 $\Ker(f) = 0$ 且 $\Coker(f) = 0$，于是 $\Coim(f) = V$、$\Img(f) = W$，但 $f$ 的逆不保持滤过，因而 $f$ \textbf{不是同构}！
+    \item \textbf{拓扑阿贝尔群范畴 $\mathbf{TopAb}$}：考虑连续双射 $\id : \R_{\mathrm{disc}} \to \R_{\mathrm{std}}$（从离散实数群到通常拓扑实数群）。它的核与余核都是 $0$，既是单态射又是满态射，但不是同胚（同构），故 $\mathbf{TopAb}$ 不是阿贝尔范畴。
+    \item \textbf{非凝聚环上的有限表示模}：取域 $K$ 上添加无穷多变元并令 $X_i X_j = 0$ 所得的环 $R$，则在有限表示 $R$-模范畴中，乘 $X_1$ 映射的核不是有限生成的，从而在范畴内根本不存在核，违背 (AB2)。
+  \end{enumerate}
+\end{pitfall}
+
+一旦进入阿贝尔范畴，单态射、满态射、同构以及所有有限极限与余极限都获得了极为干净的代数刻画。
+
+\begin{proposition}[阿贝尔范畴的平衡性与有限（余）完备性]
+  \label{prop:ch10-abelian-props}
+  设 $\cat{A}$ 为阿贝尔范畴，$f : x \to y$ 为其中态射。则：
+  \begin{enumerate}[leftmargin=2em]
+    \item $f$ 是单态射 $\iff \Ker(f) = 0$；$f$ 是满态射 $\iff \Coker(f) = 0$；
+    \item \idxtarget{idx:balanced_cat}\textbf{平衡性（balancedness）}：$f$ 是同构 $\iff f$ 既是单态射又是满态射；
+    \item $\cat{A}$ 存在所有有限极限与有限余极限。具体地，平行对 $a, b : x \rightrightarrows y$ 的等化子为 $\Ker(a - b)$，余等化子为 $\Coker(a - b)$；拉回与推出由精确公式给出：
+    \[
+      x \times_y z \iso \Ker\bigl((a, -b) : x \oplus z \to y\bigr), \qquad
+      x \amalg_y z \iso \Coker\bigl((a, -b)^T : y \to x \oplus z\bigr).
+    \]
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  (1) 由核的泛性质，$\Ker(f)$ 表出函子 $z \mapsto \Ker\bigl(\Hom_{\cat{A}}(z, x) \to \Hom_{\cat{A}}(z, y)\bigr)$。因此 $\Ker(f) = 0$ 当且仅当对一切 $z$，群同态 $f_* : \Hom_{\cat{A}}(z, x) \to \Hom_{\cat{A}}(z, y)$ 为单射，这正是 $f$ 为单态射的定义。第二句由对偶性即得。
+
+  (2) 同构显然既是单态射又是满态射。反之，若 $f$ 同时为单、满态射，则由 (1) 得 $\Ker(f) = 0$ 且 $\Coker(f) = 0$。于是 $x \to \Coim(f) = \Coker(0 \to x)$ 是同构，且 $\Img(f) = \Ker(y \to 0) \to y$ 是同构；再结合公理 (AB3) 即 $\bar{f} : \Coim(f) \xrightarrow{\iso} \Img(f)$，知复合 $f : x \xrightarrow{\iso} \Coim(f) \xrightarrow{\iso} \Img(f) \xrightarrow{\iso} y$ 为同构。
+
+  (3) 由第 5 章极限构造定理，具有有限积与等化子的范畴具有一切有限极限。$\cat{A}$ 已具有限积，而对任意态射 $h : w \to x$，条件 $a \circ h = b \circ h$ 等价于 $(a - b) \circ h = 0$，故 $\Ker(a - b)$ 正是 $(a, b)$ 的等化子。同理，在拉回定义中要求 $u : w \to x$、$v : w \to z$ 满足 $a \circ u = b \circ v$，等价于 $(u, v)^T : w \to x \oplus z$ 满足 $(a, -b) \circ (u, v)^T = a \circ u - b \circ v = 0$，恰即 $\Ker(a, -b)$。有限余极限与推出由对偶性立得。
+\end{proof}
+
+% ============================================================================
+\section{正合列、五引理与蛇引理}
+\label{sec:ch10-exact-snake}
+
+借助像与核，我们可以在任意阿贝尔范畴里定义“构造恰好等于检验”的正合性。
+
+\begin{definition}[正合列与短正合列]
+  \label{def:ch10-exact-seq}
+  \idxtarget{idx:exact_sequence}设 $\cat{A}$ 为阿贝尔范畴。称可复合态射列 $x \xrightarrow{f} y \xrightarrow{g} z$ 为\textbf{复形}，如果 $g \circ f = 0$（等价地，子对象 $\Img(f) \subseteq \Ker(g)$）。称该列\textbf{在 $y$ 处正合（exact at $y$）}，如果作为 $y$ 的子对象有 $\Img(f) = \Ker(g)$。若一列态射在每个中间对象处皆正合，则称其为\textbf{正合列（exact sequence）}。特别地，形如
+  \[
+    0 \longrightarrow A \xrightarrow{\;i\;} B \xrightarrow{\;q\;} C \longrightarrow 0
+  \]
+  的正合列称为\textbf{短正合列（short exact sequence）}，它等价于：$i$ 为单态射，$q$ 为满态射，且 $\Img(i) = \Ker(q)$（从而 $i = \Ker(q)$ 且 $q = \Coker(i)$，亦即 $C \iso B/A$）。
+\end{definition}
+
+\begin{example}[分裂与非分裂短正合列]
+  \label{ex:ch10-ses}
+  称短正合列 $0 \to A \xrightarrow{i} B \xrightarrow{q} C \to 0$ 是\textbf{分裂（split）}的，如果它同构于典范直和短正合列 $0 \to A \to A \oplus C \to C \to 0$。由\textbf{分裂引理（Splitting Lemma）}可知，这等价于存在截面 $s : C \to B$ 使 $q \circ s = \id_C$，亦等价于存在收缩 $\pi : B \to A$ 使 $\pi \circ i = \id_A$（利用幂等态射 $s \circ q$ 的核即得唯一配对）。
+  \begin{itemize}[leftmargin=1.8em]
+    \item 在 $\Ab$ 中，$0 \to \Z/2\Z \xrightarrow{\cdot 3} \Z/6\Z \xrightarrow{\bmod 3} \Z/3\Z \to 0$ 是分裂的（因为 $\Z/6\Z \iso \Z/2\Z \oplus \Z/3\Z$）；
+    \item 相反，$0 \to \Z \xrightarrow{\cdot 2} \Z \to \Z/2\Z \to 0$ 是\textbf{非分裂}的，因为 $\Z$ 中没有 $2$ 阶非零元，不存在满足 $q \circ s = \id_{\Z/2\Z}$ 的同态 $s : \Z/2\Z \to \Z$。同理 $0 \to \Z/2\Z \to \Z/4\Z \to \Z/2\Z \to 0$ 也不分裂。
+  \end{itemize}
+\end{example}
+
+在证明阿贝尔范畴最核心的“图追踪（diagram chasing）”定理之前，先记下两枚利器：一是\textbf{拉回保持满态射、推出保持单态射}：若交换方框
+\[
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzcd}
+  w \ar[r, "f"] \ar[d, "g"'] & y \ar[d, "h"] \\
+  x \ar[r, "k"'] & z
+\end{tikzcd}
+\end{adjustbox}
+\]
+是笛卡尔方框（拉回）且 $k$ 为满态射，则它同时是余笛卡尔方框（推出）且 $f$ 为满态射（证明只需观察精确刻画 $0 \to w \xrightarrow{(g,f)} x \oplus y \xrightarrow{(k,-h)} z \to 0$ 为短正合列）；二是\textbf{无元素的正合性判准}：$x \xrightarrow{f} y \xrightarrow{g} z$（已满足 $gf=0$）正合，当且仅当对任意满足 $g \circ h = 0$ 的广义元素 $h : w \to y$，都存在满态射 $k : v \twoheadrightarrow w$ 与态射 $l : v \to x$ 使得 $h \circ k = f \circ l$。这实质上就是用“可局部提升的广义元素”替代集合论中的点！
+
+下面我们迎来整章的皇冠明珠——\textbf{蛇引理（Snake Lemma）}，我们将同时呈现其直观的元素追踪图像与适用于任意阿贝尔范畴的严格纯范畴证明。
+
+\begin{theorem}[蛇引理（Snake Lemma）]
+  \label{thm:ch10-snake}
+  \idxtarget{idx:snake_lemma}设 $\cat{A}$ 为阿贝尔范畴，给定如下行正合的交换图：
+  \[
+  \begin{adjustbox}{max width=\linewidth}
+\begin{tikzcd}
+    & x \ar[r, "f"] \ar[d, "\alpha"] & y \ar[r, "g"] \ar[d, "\beta"] & z \ar[r] \ar[d, "\gamma"] & 0 \\
+    0 \ar[r] & u \ar[r, "k"'] & v \ar[r, "l"'] & w &
+  \end{tikzcd}
+\end{adjustbox}
+  \]
+  则存在典范的\textbf{连接态射（connecting morphism）} $\delta : \Ker(\gamma) \to \Coker(\alpha)$，使得诱导六项序列
+  \[
+    \Ker(\alpha) \xrightarrow{\;f'\;} \Ker(\beta) \xrightarrow{\;g'\;} \Ker(\gamma)
+    \xrightarrow{\;\delta\;} \Coker(\alpha) \xrightarrow{\;k'\;} \Coker(\beta) \xrightarrow{\;l'\;} \Coker(\gamma)
+  \]
+  是正合列（形如一条由右上蜿蜒至左下的“蛇”）。并且：若 $f$ 为单态射，则 $f'$ 亦为单态射；若 $l$ 为满态射，则 $l'$ 亦为满态射。此外，$\delta$ 关于行正合交换图的态射是自然的。
+\end{theorem}
+
+\begin{proof}
+  我们先点明在模范畴 $\Mod_R$ 中的经典元素追踪直觉：取 $c \in \Ker(\gamma) \subseteq z$；因 $g$ 满，存在 $y_0 \in y$ 使 $g(y_0) = c$；再落入 $\beta(y_0) \in v$，由于 $l(\beta(y_0)) = \gamma(g(y_0)) = \gamma(c) = 0$，由下排正合存在唯一 $u_0 \in u$ 使 $k(u_0) = \beta(y_0)$；最终将 $u_0$ 投影到余核 $\Coker(\alpha) = u/\Img(\alpha)$ 中，记 $\delta(c) = [u_0]$。容易验证这与 $y_0$ 的选取无关（差值落在 $\Ker(g)=\Img(f)$，经 $\beta$ 映入 $k(\Img(\alpha))$，在 $\Coker(\alpha)$ 中消去），故形象写作 $\delta = \pi'' \circ k^{-1} \circ \beta \circ g^{-1}$。
+
+  下面给出适用于\textbf{任意阿贝尔范畴}、不依赖元素的严格范畴证明：
+  \begin{enumerate}[leftmargin=2em]
+    \item \textbf{构造辅助拉回与推出}：令 $p = y \times_z \Ker(\gamma)$（伴随投影 $\pi' : p \to y$ 与 $\pi : p \to \Ker(\gamma)$），并令 $q = \Coker(\alpha) \amalg_u v$（伴随余投影 $\iota : \Coker(\alpha) \to q$ 与 $\iota' : v \to q$）。记 $i : \Ker(\gamma) \hookrightarrow z$、$h : \Ker(\beta) \hookrightarrow y$、$j : \Ker(\pi) \hookrightarrow p$ 为核嵌入，$\pi'' : u \twoheadrightarrow \Coker(\alpha)$ 为余核投影。因 $g$ 满且 $k$ 单，由拉回/推出保持满/单性知 $\pi$ 为满态射且 $\iota$ 为单态射，得到如下行正合的扩展交换图：
+    \[
+    \begin{adjustbox}{max width=\linewidth}
+\begin{tikzcd}
+      0 \ar[r] & \Ker(\pi) \ar[r, "j"] & p \ar[r, "\pi"] \ar[d, "\pi'"'] & \Ker(\gamma) \ar[r] \ar[d, "i"] & 0 \\
+      & x \ar[r, "f"] \ar[d, "\alpha"'] & y \ar[r, "g"] \ar[d, "\beta"] & z \ar[r] \ar[d, "\gamma"] & 0 \\
+      0 \ar[r] & u \ar[r, "k"] \ar[d, "\pi''"'] & v \ar[r, "l"] \ar[d, "\iota'"] & w & \\
+      0 \ar[r] & \Coker(\alpha) \ar[r, "\iota"'] & q & &
+    \end{tikzcd}
+\end{adjustbox}
+    \]
+    \item \textbf{唯一构造连接态射 $\delta$}：由于 $l \circ \beta \circ \pi' = \gamma \circ g \circ \pi' = \gamma \circ i \circ \pi = 0$，且第三行正合（$k = \Ker(l)$），存在唯一态射 $a : p \to u$ 使 $k \circ a = \beta \circ \pi'$。又因右上拉回方框诱导核同构 $\Ker(\pi) \xrightarrow{\iso} \Ker(g) = \Img(f)$，故存在满态射 $b : x \twoheadrightarrow \Ker(\pi)$ 使 $\pi' \circ j \circ b = f$。计算得
+    \[
+      k \circ a \circ j \circ b = \beta \circ \pi' \circ j \circ b = \beta \circ f = k \circ \alpha,
+    \]
+    因 $k$ 单故 $a \circ j \circ b = \alpha$，从而 $\pi'' \circ a \circ j \circ b = \pi'' \circ \alpha = 0$。再由 $b$ 满推得 $\pi'' \circ a \circ j = 0$。因第一行正合（$\pi = \Coker(j)$），存在唯一态射 $\delta : \Ker(\gamma) \to \Coker(\alpha)$ 使 $\delta \circ \pi = \pi'' \circ a$。此时立刻有 $\iota \circ \delta \circ \pi = \iota \circ \pi'' \circ a = \iota' \circ k \circ a = \iota' \circ \beta \circ \pi'$。
+    \item \textbf{验证在 $\Ker(\gamma)$ 处正合}：由拉回泛性质存在 $c : \Ker(\beta) \to p$ 使 $\pi' \circ c = h$ 且 $\pi \circ c = g'$，于是 $\iota \circ \delta \circ g' = \iota \circ \delta \circ \pi \circ c = \iota' \circ \beta \circ h = 0$；因 $\iota$ 单，故 $\delta \circ g' = 0$。
+
+    反之，使用无元素正合性判准，任取广义元素 $d : r \to \Ker(\gamma)$ 使 $\delta \circ d = 0$。由于 $\pi : p \twoheadrightarrow \Ker(\gamma)$ 为满态射，可对余跨度 $p \xrightarrow{\pi} \Ker(\gamma) \xleftarrow{d} r$ 取拉回得满态射 $m : s \twoheadrightarrow r$ 与 $n : s \to p$ 使 $\pi \circ n = d \circ m$。此时 $\pi'' \circ a \circ n = \delta \circ \pi \circ n = \delta \circ d \circ m = 0$；再对正合列 $x \xrightarrow{\alpha} u \xrightarrow{\pi''} \Coker(\alpha)$ 使用判准，得满态射 $\varepsilon : t \twoheadrightarrow s$ 与 $\zeta : t \to x$ 使 $a \circ n \circ \varepsilon = \alpha \circ \zeta$。令 $\eta = \pi' \circ n \circ \varepsilon - f \circ \zeta : t \to y$，则
+    \[
+      \beta \circ \eta = \beta \circ \pi' \circ n \circ \varepsilon - \beta \circ f \circ \zeta = k \circ a \circ n \circ \varepsilon - k \circ \alpha \circ \zeta = 0,
+    \]
+    故存在 $\vartheta : t \to \Ker(\beta)$ 使 $\eta = h \circ \vartheta$。进一步验证
+    \[
+      i \circ g' \circ \vartheta = g \circ h \circ \vartheta = g \circ \pi' \circ n \circ \varepsilon - g \circ f \circ \zeta = i \circ \pi \circ n \circ \varepsilon = i \circ d \circ (m \circ \varepsilon),
+    \]
+    由 $i$ 单得 $g' \circ \vartheta = d \circ (m \circ \varepsilon)$，而 $m \circ \varepsilon$ 为满态射，故在 $\Ker(\gamma)$ 处正合！
+    \item \textbf{其余位置与对偶性}：在 $\Ker(\beta)$ 处的正合性由同一广义元素技巧直接得到；在 $\Coker(\alpha)$ 与 $\Coker(\beta)$ 处的正合性则完全是对偶范畴 $\cat{A}\op$ 中的对应结论！最后，若 $f$ 单，则 $f'$ 与单态射复合仍单；若 $l$ 满，则由对偶性 $l'$ 满。
+  \end{enumerate}
+\end{proof}
+
+有了蛇引理这一瑞士军刀，同调代数中另一大基本检测工具——\textbf{四引理与五引理（Four Lemma \& Five Lemma）}几乎瞬间水到渠成。
+
+\begin{theorem}[四引理与五引理]
+  \label{thm:ch10-five-lemma}
+  设 $\cat{A}$ 为阿贝尔范畴，给定如下两行均正合的交换图：
+  \[
+  \begin{adjustbox}{max width=\linewidth}
+\begin{tikzcd}
+    v \ar[r] \ar[d, "\alpha"'] & w \ar[r] \ar[d, "\beta"'] & x \ar[r] \ar[d, "\gamma"] & y \ar[r] \ar[d, "\delta"] & z \ar[d, "\epsilon"] \\
+    v' \ar[r] & w' \ar[r] & x' \ar[r] & y' \ar[r] & z'
+  \end{tikzcd}
+\end{adjustbox}
+  \]
+  \begin{enumerate}[leftmargin=2em]
+    \item \textbf{四引理（左/右四列）}：若 $\alpha, \gamma$ 满且 $\delta$ 单，则 $\beta$ 满（对偶地，若 $\beta, \delta$ 单且 $\alpha$ 满，则 $\gamma$ 单）。
+    \item \idxtarget{idx:five_lemma}\textbf{五引理（Five Lemma）}：若 $\beta, \delta$ 为同构，$\alpha$ 为满态射且 $\epsilon$ 为单态射，则 $\gamma$ 必为同构。
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  只需证四引理的前半部分（针对前四列 $v \to w \to x \to y$ 与下排 $v' \to w' \to x' \to y'$，设 $\alpha : v \to v'$、$\gamma : x \to x'$ 满而 $\delta : y \to y'$ 单，欲证 $\beta : w \to w'$ 满），其余部分由对偶性与平衡性（命题~\ref{prop:ch10-abelian-props}(2)）立即得出。
+
+  分别将 $v'$ 替换为 $\Img(v' \to w')$（不改变 $v \twoheadrightarrow v'$ 的满性）、将 $y$ 替换为 $\Img(x \to y)$（不改变 $y \hookrightarrow y'$ 的单性），从而不妨设 $v' \to w'$ 为单态射且 $x \to y$ 为满态射。先对右侧两行正合图
+  \[
+  \begin{adjustbox}{max width=\linewidth}
+\begin{tikzcd}
+    & \Ker(x \to y) \ar[r] \ar[d] & x \ar[r] \ar[d, "\gamma"] & y \ar[r] \ar[d, "\delta"] & 0 \\
+    0 \ar[r] & \Ker(x' \to y') \ar[r] & x' \ar[r] & y' &
+  \end{tikzcd}
+\end{adjustbox}
+  \]
+  应用蛇引理，得正合列 $\Ker(\delta) \to \Coker(\Ker(x\to y)\to \Ker(x'\to y')) \to \Coker(\gamma)$。因 $\delta$ 单且 $\gamma$ 满，两端皆为 $0$，故 $\Ker(x \to y) \to \Ker(x' \to y')$ 为满态射。再对左侧两行正合图
+  \[
+  \begin{adjustbox}{max width=\linewidth}
+\begin{tikzcd}
+    & v \ar[r] \ar[d, "\alpha"] & w \ar[r] \ar[d, "\beta"] & \Ker(x \to y) \ar[r] \ar[d] & 0 \\
+    0 \ar[r] & v' \ar[r] & w' \ar[r] & \Ker(x' \to y') &
+  \end{tikzcd}
+\end{adjustbox}
+  \]
+  应用蛇引理，得正合列 $\Coker(\alpha) \to \Coker(\beta) \to \Coker(\Ker(x\to y)\to \Ker(x'\to y'))$。两端皆为 $0$，故 $\Coker(\beta) = 0$，即 $\beta$ 为满态射！
+
+  对五引理而言：对前四列应用四引理（对偶版）知 $\gamma$ 单；对后四列应用四引理知 $\gamma$ 满；由阿贝尔范畴平衡性即得 $\gamma$ 为同构。
+\end{proof}
+
+细心的读者或许已经感叹：在阿贝尔范畴里做无元素图追踪虽然无比优雅，却也颇费周章；能否直接把抽象阿贝尔范畴里的对象当作“有元素的模”来做图追踪呢？以下经典嵌入定理给出了肯定回答。
+
+\begin{theorem}[Freyd--Mitchell 嵌入定理]
+  \label{thm:ch10-freyd-mitchell}
+  \idxtarget{idx:freyd_mitchell}对任意\textbf{小}阿贝尔范畴 $\cat{A}$，存在一个带单位元结合环 $R$（未必交换）以及一个\textbf{正合、满忠实}的嵌入函子
+  \[
+    E : \cat{A} \hookrightarrow \Mod_R,
+  \]
+  它将 $\cat{A}$ 嵌入为左 $R$-模范畴 $\Mod_R$ 的一个满子范畴，且精确保持核、余核与一切正合列。
+\end{theorem}
+
+\begin{masterbox}[Freyd--Mitchell 嵌入定理的深层意涵]
+  由于任何有限图追踪只涉及有限个对象与态射，总可将其放入某个小阿贝尔满子范畴中，故 Freyd--Mitchell 定理确实允许我们将蛇引理、五引理等有限图性质直接退化到 $R$-模上用元素追踪证明。然而，Peter Johnstone 曾提出过一句耐人寻味的著名反诘：
+  \emph{“人们常将 Freyd--Mitchell 嵌入定理误解为‘要证明阿贝尔范畴的定理，不妨直接假定它是模范畴’；但我相信它真正的启示恰恰相反：‘\textbf{要证明模范畴的定理，不妨直接在一般阿贝尔范畴中工作}’——嵌入定理保证你的证明在该一般性下成立，而忘掉模的显式元素结构，恰恰能迫使你聚焦于问题的本质。”}
+  此外，该定理还有两处极微妙的技术前提值得谨记：其一，定理要求 $\cat{A}$ 是\textbf{小}范畴（对大阿贝尔范畴，例如稳定同伦范畴所嵌入的“Freyd 范畴”，甚至不存在任何向 $\Set$ 的忠实嵌入）；其二，若只要求正合嵌入到 $\Ab$（而不必满），则存在无需选择公理且典范自然的嵌入构造。
+\end{masterbox}
+
+% ============================================================================
+\section{正合函子、链复形与导出函子初探}
+\label{sec:ch10-homology-derived}
+
+在阿贝尔范畴之间，并非所有加性函子都保持短正合列；恰恰是“破坏正合性的程度”，催生了整个现代同调代数——导出函子（derived functors）的诞生。
+
+\begin{definition}[左正合、右正合与正合函子]
+  \label{def:ch10-exact-functor}
+  设 $F : \cat{A} \to \cat{B}$ 是阿贝尔范畴之间的加性函子。对任意短正合列 $0 \to A \to B \to C \to 0$：
+  \begin{itemize}[leftmargin=1.8em]
+    \item \idxtarget{idx:exact_functor}若 $0 \to F(A) \to F(B) \to F(C)$ 总正合，称 $F$ 为\textbf{左正合（left exact）}的（等价地，$F$ 保持有限极限）；
+    \item 若 $F(A) \to F(B) \to F(C) \to 0$ 总正合，称 $F$ 为\textbf{右正合（right exact）}的（等价地，$F$ 保持有限余极限）；
+    \item 若 $0 \to F(A) \to F(B) \to F(C) \to 0$ 总正合，称 $F$ 为\textbf{正合（exact）}的。
+  \end{itemize}
+\end{definition}
+
+立即结合第 6 章的 RAPL 定理（右伴随保持极限，左伴随保持余极限），我们获得一条横扫整个代数学的超级推论：\textbf{在阿贝尔范畴间的任意伴随对 $L \adj R$ 中，左伴随 $L$ 自动右正合，右伴随 $R$ 自动左正合}！例如在交换环 $R$ 上，张量--$\Hom$ 伴随 $(M \otimes_R -) \adj \Hom_R(M, -)$ 立刻证明：
+\begin{itemize}[leftmargin=1.8em]
+  \item 张量函子 $M \otimes_R -$ 是\textbf{右正合}的（一般不左正合：用 $\Z/2\Z \otimes_\Z -$ 作用在 $0 \to \Z \xrightarrow{\cdot 2} \Z \to \Z/2\Z \to 0$ 上，首映射变为零映射 $\Z/2\Z \xrightarrow{0} \Z/2\Z$）；
+  \item 协变 $\Hom$ 函子 $\Hom_R(M, -)$ 与逆变函子 $\Hom_R(-, N) : \Mod_R\op \to \Ab$ 都是\textbf{左正合}的（一般不右正合）。
+\end{itemize}
+
+为了系统追踪这类正合性缺口，我们把复形本身组织成新的阿贝尔范畴。
+
+\begin{definition}[链复形、同调与链同伦]
+  \label{def:ch10-chain-complex}
+  \idxtarget{idx:chain_complex}\idxtarget{idx:homology}阿贝尔范畴 $\cat{A}$ 中的\textbf{链复形（chain complex）} $(A_\bullet, d)$ 是一族对象 $\{A_n\}_{n \in \Z}$ 连同边界态射 $d_n : A_n \to A_{n-1}$，满足 $d_{n-1} \circ d_n = 0$。链复形间的\textbf{链映射} $f : A_\bullet \to B_\bullet$ 是一族满足 $d_n^B \circ f_n = f_{n-1} \circ d_n^A$ 的态射，由此构成的新范畴 $\Ch(\cat{A})$ 依然是阿贝尔范畴（核、余核与正合性均逐度计算）。
+  \begin{itemize}[leftmargin=1.8em]
+    \item $A_\bullet$ 的第 $n$ \textbf{同调对象}定义为 $H_n(A_\bullet) = \Ker(d_n)/\Img(d_{n+1})$（对偶地，上链复形 $d^n : A^n \to A^{n+1}$ 定义上同调 $H^n(A^\bullet) = \Ker(d^n)/\Img(d^{n-1})$）。每个 $H_n : \Ch(\cat{A}) \to \cat{A}$ 都是加性函子。
+    \item 若链映射 $f : A_\bullet \to B_\bullet$ 在所有次数上都诱导同构 $H_n(f) : H_n(A_\bullet) \xrightarrow{\iso} H_n(B_\bullet)$，称 $f$ 为\textbf{拟同构（quasi-isomorphism）}。
+    \item 若存在一族态射 $h_n : A_n \to B_{n+1}$ 满足 $f_n - g_n = d_{n+1}^B \circ h_n + h_{n-1} \circ d_n^A$，称 $f$ 与 $g$ \textbf{链同伦（chain homotopic）}，此时必有 $H_n(f) = H_n(g)$。
+  \end{itemize}
+\end{definition}
+
+\begin{theorem}[同调长正合列]
+  \label{thm:ch10-les}
+  设 $0 \to A_\bullet \xrightarrow{f} B_\bullet \xrightarrow{g} C_\bullet \to 0$ 是 $\Ch(\cat{A})$ 中的短正合列。则存在自然的连接态射 $\partial_n : H_n(C_\bullet) \to H_{n-1}(A_\bullet)$，将各阶同调拼成长正合列：
+  \[
+  \begin{adjustbox}{max width=\linewidth}
+\begin{tikzcd}[row sep=2.6em]
+    \cdots \ar[r] & H_n(A_\bullet) \ar[r, "H_n(f)"] & H_n(B_\bullet) \ar[r, "H_n(g)"] & H_n(C_\bullet) \ar[lld, "\partial_n" {description, fill=SoftNavyBg, inner sep=1pt}] \\
+    & H_{n-1}(A_\bullet) \ar[r, "H_{n-1}(f)"'] & H_{n-1}(B_\bullet) \ar[r, "H_{n-1}(g)"'] & H_{n-1}(C_\bullet) \ar[r] & \cdots
+  \end{tikzcd}
+\end{adjustbox}
+  \]
+\end{theorem}
+
+\begin{proof}
+  对每个整数 $n$，将边界态射 $d_n$ 诱导到商与核上，构造交换图：
+  \[
+  \begin{adjustbox}{max width=\linewidth}
+\begin{tikzcd}[column sep=2.2em]
+    & A_n/\Img(d_{n+1}^A) \ar[r] \ar[d, "\bar{d}_n^A"'] & B_n/\Img(d_{n+1}^B) \ar[r] \ar[d, "\bar{d}_n^B"] & C_n/\Img(d_{n+1}^C) \ar[r] \ar[d, "\bar{d}_n^C"] & 0 \\
+    0 \ar[r] & \Ker(d_{n-1}^A) \ar[r] & \Ker(d_{n-1}^B) \ar[r] & \Ker(d_{n-1}^C) &
+  \end{tikzcd}
+\end{adjustbox}
+  \]
+  由 $0 \to A_k \to B_k \to C_k \to 0$ 的正合性与蛇引理对 $d_{n+1}, d_{n-1}$ 的初级应用易验上下两行皆正合。仔细观察竖直态射的核与余核：
+  \begin{align*}
+    \Ker(\bar{d}_n^A) &= \Ker(d_n^A)/\Img(d_{n+1}^A) = H_n(A_\bullet), \\
+    \Coker(\bar{d}_n^A) &= \Ker(d_{n-1}^A)/\Img(d_n^A) = H_{n-1}(A_\bullet),
+  \end{align*}
+  $B_\bullet, C_\bullet$ 亦然。因此直接对该图应用蛇引理（定理~\ref{thm:ch10-snake}），其六项正合列恰好拼接成上述同调长正合列！
+\end{proof}
+
+现在我们终于可以回答“如何修复左/右正合函子所丢失的正合性”。关键在于先寻找那些“不会引发障碍”的良性对象。
+
+\begin{definition}[投射对象、内射对象与分解]
+  \label{def:ch10-proj-inj}
+  设 $\cat{A}$ 为阿贝尔范畴。
+  \begin{itemize}[leftmargin=1.8em]
+    \item \idxtarget{idx:injective_obj}称对象 $P \in \Obj(\cat{A})$ 为\textbf{投射对象（projective object）}，如果对任意满态射 $e : M \twoheadrightarrow N$ 与态射 $f : P \to N$，都存在提升 $\tilde{f} : P \to M$ 使 $e \circ \tilde{f} = f$。等价地，$\Hom_{\cat{A}}(P, -)$ 是正合函子，或每个形如 $0 \to A \to B \to P \to 0$ 的短正合列都分裂。
+    \item 对偶地，称 $I \in \Obj(\cat{A})$ 为\textbf{内射对象（injective object）}，如果 $\Hom_{\cat{A}}(-, I)$ 正合（对任意单态射 $A \hookrightarrow B$，态射 $A \to I$ 总可延拓至 $B \to I$）。
+    \item 若对每个对象 $M$ 都存在满态射 $P \twoheadrightarrow M$（其中 $P$ 投射），称 $\cat{A}$ \textbf{有足够多投射对象}。反复取核并覆盖，便得到 $M$ 的\textbf{投射分解（projective resolution）}——正合列 $\cdots \to P_2 \to P_1 \to P_0 \to M \to 0$（对偶地，由足够多内射对象可构造\textbf{内射分解} $0 \to M \to I^0 \to I^1 \to \cdots$）。
+  \end{itemize}
+\end{definition}
+
+在 $\Mod_R$ 中，所有自由模都是投射模，而一般投射模恰好是自由模的直和项，例如 $\Z/3\Z$ 是非自由的投射 $\Z/6\Z$-模；而 $\Z/2\Z$ 作为 $\Z$-模拥有有限投射分解 $0 \to \Z \xrightarrow{\cdot 2} \Z \to \Z/2\Z \to 0$，作为 $\Z/4\Z$-模则只有无穷周期投射分解 $\cdots \xrightarrow{\cdot 2} \Z/4\Z \xrightarrow{\cdot 2} \Z/4\Z \to \Z/2\Z \to 0$。
+
+\begin{definition}[左导出函子 $\operatorname{Tor}$ 与右导出函子 $\operatorname{Ext}$]
+  \label{def:ch10-derived-functors}
+  \begin{enumerate}[leftmargin=2em]
+    \item \idxtarget{idx:derived_functor}设 $F : \cat{A} \to \cat{B}$ 是右正合加性函子，且 $\cat{A}$ 有足够多投射对象。任取 $M$ 的投射分解 $P_\bullet \to M \to 0$，去掉 $M$ 后作用 $F$ 得链复形 $F(P_\bullet)$，定义 $F$ 的第 $i$ \textbf{左导出函子}为 $L_i F(M) = H_i(F(P_\bullet))$（由比较定理，它在链同伦意义下唯一，不依赖 $P_\bullet$ 的选取；且 $L_0 F \iso F$）。取 $F = M \otimes_R -$，即得\textbf{挠积函子} $\operatorname{Tor}_i^R(M, N) = L_i(M \otimes_R -)(N)$。
+    \item 对偶地，对左正合函子 $G : \cat{A} \to \cat{B}$，取内射分解 $0 \to N \to I^\bullet$，定义第 $i$ \textbf{右导出函子} $R^i G(N) = H^i(G(I^\bullet))$。取 $G = \Hom_R(M, -)$（或对第一变元取投射分解后作用 $\Hom_R(-, N)$），即得\textbf{扩张函子} $\operatorname{Ext}_R^i(M, N)$。特别地，$\operatorname{Ext}_{\cat{A}}^1(B, A)$ 在\textbf{Baer 和}下典范同构于 $B$ 被 $A$ 的短正合扩张等价类群。
+  \end{enumerate}
+\end{definition}
+
+由马蹄引理与同调长正合列，任意短正合列 $0 \to A \to B \to C \to 0$ 都会通过右导出函子诱导出经典长正合列
+\[
+  0 \to G(A) \to G(B) \to G(C) \xrightarrow{\;\delta\;} R^1 G(A) \to R^1 G(B) \to R^1 G(C) \to R^2 G(A) \to \cdots
+\]
+（构成 Grothendieck 意义下的\textbf{泛 $\delta$-函子}）；对左导出函子 $L_i F$ 亦然。
+
+\begin{example}[为什么 $\operatorname{Tor}$ 叫“挠（Torsion）”？]
+  \label{ex:ch10-tor-calc}
+  设 $R$ 为交换环，$x \in R$ 不是零因子。则 $0 \to R \xrightarrow{\cdot x} R \to R/(x) \to 0$ 是 $R/(x)$ 的投射分解。将其删去 $R/(x)$ 后与任意 $R$-模 $M$ 做张量，利用 $R \otimes_R M \iso M$ 得到复形 $0 \to M \xrightarrow{\cdot x} M \to 0$。立刻算出
+  \[
+    \operatorname{Tor}_1^R(R/(x), M) \iso \Ker(M \xrightarrow{\cdot x} M) = \{m \in M \mid xm = 0\},
+  \]
+  这恰好是 $M$ 中的\textbf{$x$-挠子模}！更一般地，对 $R$ 的任意两个理想 $I, J$，把 $R/I \otimes_R -$ 作用到短正合列 $0 \to J \to R \to R/J \to 0$ 上并取 $\operatorname{Tor}$ 长正合列（由于 $R$ 投射故 $\operatorname{Tor}_1^R(R/I, R) = 0$），即得经典公式
+  \[
+    \operatorname{Tor}_1^R(R/I, R/J) \iso \Ker(J/IJ \to R/I) \iso (I \cap J)/IJ.
+  \]
+\end{example}
+
+\begin{remark}[通往现代视界：导出范畴 $D(\cat{A})$ 与 Kan 扩张]
+  \label{rem:ch10-derived-cat}
+  Grothendieck 与 Verdier 在 1960 年代意识到一个更彻底的观念革命：既然投射/内射分解只是把对象 $M$ 替换成一个与之\textbf{拟同构}的复形，为何不直接把 $\Ch(\cat{A})$ 中所有拟同构形式上“求逆”（范畴局部化）？这样得到的\textbf{导出范畴（derived category）} $D(\cat{A})$ 不再是阿贝尔范畴，而是一个\textbf{三角范畴（triangulated category）}（其中的基本结构是平移函子 $[1]$ 与特异三角形 $A \to B \to C \to A[1]$，它把短正合列与连接态射统一打包）。更令人拍案叫绝的是，正如第 8 章所揭示的那样：全左导出函子 $\mathbb{L}F : D(\cat{A}) \to D(\cat{B})$ 在本质上正是沿着局部化函子的\textbf{右 Kan 扩张}，全右导出函子 $\mathbb{R}G$ 则是\textbf{左 Kan 扩张}——同调代数由此彻底汇入了范畴论大一统的主干！
+\end{remark}
+
+\begin{codemirror}[加性结构、线性映射与有限链复形同调的计算实现]
+  尽管编程语言中的通用类型范畴 $\Hask$ 并非加性范畴，但我们完全可以在其中精确建模\textbf{有限维向量空间范畴 $\FdVect_\Q$ 及其链复形 $\Ch(\FdVect_\Q)$}：对象是维度 $n$，态射是矩阵，直和是块对角矩阵，而同调维数（Betti 数 $b_k = \dim H_k = \dim\Ker(d_k) - \dim\Img(d_{k+1})$）可通过有理数域上的高斯消元秩公式精确计算，从而真正用程序“数出”几何形状在各维度的空洞个数！
+
+  \textbf{Haskell 实现}（阿贝尔群类型类与链复形公理校验）：
+\begin{haskellcode}
+import Data.Ratio (Rational)
+
+-- 预加性结构核心: Hom 集上的阿贝尔群
+class AbGroup a where
+  zero :: a
+  add  :: a -> a -> a
+  neg  :: a -> a
+
+-- 矩阵作为 FdVect\_Q 的态射 (行列表表示 m x n 矩阵)
+type Matrix = [[Rational]]
+
+matMul :: Matrix -> Matrix -> Matrix
+matMul a b = [[sum (zipWith (*) row col) | col <- transpose b] | row <- a]
+  where
+    transpose []     = []
+    transpose ([]:_) = []
+    transpose x      = map head x : transpose (map tail x)
+
+isZeroMat :: Matrix -> Bool
+isZeroMat = all (all (== 0))
+
+-- 链复形: 边界矩阵列表 [d\_1, d\_2, ...], d\_k : C\_k -> C\_{k-1}
+-- 校验核心公理: 对所有 k 有 d\_k . d\_{k+1} == 0
+verifyComplex :: [Matrix] -> Bool
+verifyComplex ds = all (\(dk, dkp1) -> isZeroMat (matMul dk dkp1))
+                       (zip ds (tail ds))
+\end{haskellcode}
+
+  \textbf{TypeScript 实现}（用秩-零化度定理计算空心三角形 $S^1$ 与实心三角形 $D^2$ 的 Betti 数）：
+\begin{tscode}
+// 有限维 Q-链复形: dims[k] = dim(C\_k), boundaries[k] 表示 d\_{k+1}: C\_{k+1} -> C\_k
+interface ChainComplex {
+  readonly dims: number[];
+  readonly boundaries: number[][][];
+}
+
+function matMul(A: number[][], B: number[][]): number[][] {
+  return A.map(row =>
+    B[0].map((_, j) => row.reduce((s, a, k) => s + a * B[k][j], 0))
+  );
+}
+
+// 高斯消元求矩阵秩 (精确适用于小整数/有理矩阵)
+function matrixRank(M: number[][]): number {
+  const A = M.map(r => r.slice());
+  const rows = A.length, cols = rows ? A[0].length : 0;
+  let r = 0;
+  for (let c = 0; c < cols && r < rows; c++) {
+    let piv = r;
+    while (piv < rows && Math.abs(A[piv][c]) < 1e-9) piv++;
+    if (piv === rows) continue;
+    [A[r], A[piv]] = [A[piv], A[r]];
+    for (let i = r + 1; i < rows; i++) {
+      const f = A[i][c] / A[r][c];
+      for (let j = c; j < cols; j++) A[i][j] -= f * A[r][j];
+    }
+    r++;
+  }
+  return r;
+}
+
+// 计算各阶 Betti 数: b\_k = dim(ker d\_k) - dim(im d\_{k+1})
+function bettiNumbers(C: ChainComplex): number[] {
+  return C.dims.map((dimK, k) => {
+    const rankDk   = k === 0 ? 0 : matrixRank(C.boundaries[k - 1]);
+    const rankDkp1 = k >= C.boundaries.length ? 0 : matrixRank(C.boundaries[k]);
+    const nullityDk = dimK - rankDk; // 秩-零化度定理
+    return nullityDk - rankDkp1;
+  });
+}
+
+// 实例: 空心三角形 (3顶点, 3条定向边, 0个面) -> Betti 数 [1, 1] (1个连通分支, 1个一维洞)
+const hollowTriangle: ChainComplex = {
+  dims: [3, 3],
+  boundaries: [[[-1, 0, 1], [1, -1, 0], [0, 1, -1]]]
+};
+// 若再补入 1 个二维三角形面 d\_2 = [[1], [1], [1]] (满足 d\_1 * d\_2 = 0),
+// 则 Betti 数变为 [1, 0, 0] —— 空洞被填平!
+\end{tscode}
+\end{codemirror}
+
+% ============================================================================
+\begin{exercises}
+  \item \easy \textbf{阿贝尔范畴中的单/满态射与平衡性}：在任意阿贝尔范畴 $\cat{A}$ 中，直接利用预加性与核/余核定义证明：（1）$f : A \to B$ 为单态射，当且仅当对一切 $g : Z \to A$，只要 $f \circ g = 0$ 就有 $g = 0$；（2）若 $f$ 既是单态射又是满态射，则 $f$ 为同构。
+  \item \easy \textbf{短五引理（Short Five Lemma）}：设阿贝尔范畴中有如下两行均为短正合列的交换图：
+  \[
+  \begin{adjustbox}{max width=\linewidth}
+\begin{tikzcd}
+    0 \ar[r] & A \ar[r, "f"] \ar[d, "a"'] & B \ar[r, "g"] \ar[d, "b"] & C \ar[r] \ar[d, "c"] & 0 \\
+    0 \ar[r] & A' \ar[r, "f'"'] & B' \ar[r, "g'"'] & C' \ar[r] & 0
+  \end{tikzcd}
+\end{adjustbox}
+  \]
+  请利用蛇引理证明：若 $a$ 与 $c$ 同时为单态射（或满态射、同构），则 $b$ 也必为单态射（或满态射、同构）。
+  \item \med \textbf{为什么群范畴 $\Grp$ 不是阿贝尔范畴？} 证明：（1）$\Grp$ 中存在零对象、所有核与余核（提示：态射 $f : G \to H$ 的余核是 $H$ 商去 $f(G)$ 在 $H$ 中生成的正规闭包）；（2）在 $\Grp$ 中并非每个单态射都是某个群同态的核（提示：考察非正规子群的嵌入 $S_2 \hookrightarrow S_3$）。
+  \item \med \textbf{显式计算 $\operatorname{Tor}$ 与 $\operatorname{Ext}$}：对正整数 $m, n$，利用 $\Z/m\Z$ 在 $\Z$ 上的投射分解 $0 \to \Z \xrightarrow{\cdot m} \Z \to \Z/m\Z \to 0$，计算所有次数 $i \ge 0$ 的 $\operatorname{Tor}_i^\Z(\Z/m\Z, \Z/n\Z)$ 与 $\operatorname{Ext}_\Z^i(\Z/m\Z, \Z/n\Z)$，并验证当 $i \ge 2$ 时两者皆为零。
+  \item \hard \textbf{同调长正合列证明的完整细节}：在定理~\ref{thm:ch10-les} 的证明中，给出短正合列 $0 \to A_\bullet \to B_\bullet \to C_\bullet \to 0$ 后，请严格证明辅助图中的上下两行 $A_n/\Img(d_{n+1}^A) \to B_n/\Img(d_{n+1}^B) \to C_n/\Img(d_{n+1}^C) \to 0$ 与 $0 \to \Ker(d_{n-1}^A) \to \Ker(d_{n-1}^B) \to \Ker(d_{n-1}^C)$ 都是正合列，从而使蛇引理的适用前提完全闭合。
+  \item \codeex \textbf{编程验证二维球面的同调（$S^2$）}：基于本章代码镜像中的 Haskell 或 TypeScript 链复形结构，构造空心四面体表面（4 个顶点、6 条定向边、4 个定向三角形面）的边界矩阵 $d_1, d_2$，编程验证 $d_1 \circ d_2 = 0$，并计算其 Betti 数 $(b_0, b_1, b_2)$，确认输出为 $(1, 0, 1)$（对应 1 个连通分支、0 个一维环洞、1 个二维空腔）。
+\end{exercises}

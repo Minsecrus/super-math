@@ -1,0 +1,498 @@
+\chapter{丰富范畴论、加权极限与 \texorpdfstring{$\mathbf{SVect}$}{SVect}-超范畴}\label{ch:13}
+
+\begin{intuition}[从普通态射集到丰富宇宙与超范畴]
+  回头审视第~\ref{ch:1}~章给出的普通局部小范畴定义：对象间的态射组成集合 $\cat{C}(x, y) \in \Set$，而复合 $\cat{C}(y, z) \times \cat{C}(x, y) \to \cat{C}(x, z)$ 与恒等选取 $1 \to \cat{C}(x, x)$ 全部发生在对称幺半范畴 $(\Set, \times, 1)$ 之中！借助第~\ref{ch:12}~章的幺半范畴语言，一个极其自然的飞跃呼之欲出：\textbf{何不把基范畴 $\Set$ 替换为任意一个幺半范畴 $(\cat{V}, \otimes, I)$？}
+
+  这一替换瞬间打开了 Max Kelly 奠基的\textbf{丰富范畴论（enriched category theory）}：选 $\cat{V} = \mathbf{Cost}$ 就得到广义度量空间，选 $\cat{V} = \Ab$ 就重获预加性范畴（阿贝尔范畴的基石），选 $\cat{V} = \Cat$ 就跨入 2-范畴，普通极限也随之升级为更普适的\textbf{加权极限}。而在当代代数与理论物理中，选 $\cat{V} = \SVect_k$（超向量空间范畴）则得到严格意义下的\textbf{超范畴（supercategory）}：伴随 Koszul 符号律登场，超弦图中的奇方框彼此滑过会产生负号 $(-1)$，紧闭迹自动成为超迹，为费米子物理、李超代数表示论与高阶范畴化奠定代数基础。
+\end{intuition}
+
+% ============================================================================
+\section{\texorpdfstring{$\cat{V}$}{V}-丰富范畴、\texorpdfstring{$\cat{V}$}{V}-函子与基变换}\label{sec:ch13-enriched-basics}
+
+设 $(\cat{V}, \otimes, I, \alpha, \lambda, \rho)$ 为给定的幺半范畴（称\textbf{丰富基}）。将普通范畴定义中的“集合、笛卡尔积、单点集”替换为“$\cat{V}$ 中对象、$\otimes$、$I$”，便得丰富范畴的公理体系。
+
+\begin{definition}[$\cat{V}$-丰富范畴]\label{def:ch13-vcat}
+  \idxtarget{idx:enriched_cat}一个\textbf{$\cat{V}$-丰富范畴（$\cat{V}$-category）} $\cat{C}$ 由以下数据构成：对象类 $\Obj(\cat{C})$；对每对对象 $x, y$，一个 $\cat{V}$ 中的\textbf{态射对象} $\cat{C}(x, y) \in \Obj(\cat{V})$；对每三元组有\textbf{复合态射} $m_{x,y,z} : \cat{C}(y, z) \otimes \cat{C}(x, y) \to \cat{C}(x, z)$，对每个 $x$ 有\textbf{单位态射} $j_x : I \to \cat{C}(x, x)$，满足结合律五边形与左右单位三角形在 $\cat{V}$ 中交换（简记 $C_{ab} = \cat{C}(a, b)$）：
+  \[
+  \begin{adjustbox}{max width=\linewidth}
+  \begin{tikzcd}[column sep=1.1em, row sep=1.7em]
+    {(C_{zw} \otimes C_{yz}) \otimes C_{xy}} \ar[r, "{\alpha}"] \ar[d, "{m_{y,z,w} \otimes \id}"'] & {C_{zw} \otimes (C_{yz} \otimes C_{xy})} \ar[d, "{\id \otimes m_{x,y,z}}"] \\
+    {C_{yw} \otimes C_{xy}} \ar[dr, "{m_{x,y,w}}"'] & {C_{zw} \otimes C_{xz}} \ar[d, "{m_{x,z,w}}"] \\
+    & {C_{xw}}
+  \end{tikzcd}
+  \end{adjustbox}
+  \]
+  \[
+  \begin{adjustbox}{max width=\linewidth}
+  \begin{tikzcd}[column sep=2.0em, row sep=1.8em]
+    {I \otimes C_{xy}} \ar[r, "{j_y \otimes \id}"] \ar[dr, "{\lambda}"'] & {C_{yy} \otimes C_{xy}} \ar[d, "{m_{x,y,y}}"] \\
+    & {C_{xy}}
+  \end{tikzcd}
+  \qquad
+  \begin{tikzcd}[column sep=2.0em, row sep=1.8em]
+    {C_{xy} \otimes I} \ar[r, "{\id \otimes j_x}"] \ar[dr, "{\rho}"'] & {C_{xy} \otimes C_{xx}} \ar[d, "{m_{x,x,y}}"] \\
+    & {C_{xy}}
+  \end{tikzcd}
+  \end{adjustbox}
+  \]
+\end{definition}
+
+当 $\cat{C}$ 只有一个对象时，定义~\ref{def:ch13-vcat}~与第~\ref{ch:12}~章的内部幺半群对象（定义~\ref{def:ch12-monoid-object}）完全重合：\textbf{单对象 $\cat{V}$-范畴就是 $\cat{V}$ 中的幺半群对象}。
+
+\begin{definition}[$\cat{V}$-函子、$\cat{V}$-自然变换与基础普通范畴]\label{def:ch13-vfun-vnat}
+  设 $\cat{C}, \cat{D}$ 为 $\cat{V}$-范畴。
+  \begin{enumerate}[leftmargin=2em]
+    \item \textbf{$\cat{V}$-函子} $F : \cat{C} \to \cat{D}$ 由对象映射 $x \mapsto Fx$ 与态射族 $F_{x,y} : \cat{C}(x, y) \to \cat{D}(Fx, Fy)$ 构成，满足 $F_{x,x} \circ j_x = j_{Fx}$ 与 $F_{x,z} \circ m_{x,y,z} = m_{Fx,Fy,Fz} \circ (F_{y,z} \otimes F_{x,y})$。
+    \item \textbf{$\cat{V}$-自然变换} $\alpha : F \Rightarrow G$ 是态射族 $\alpha_x : I \to \cat{D}(Fx, Gx)$，使下述\textbf{$\cat{V}$-自然性方块}对所有 $x, y$ 交换：
+    \par\vspace{2pt}\noindent
+    \begin{adjustbox}{max width=\linewidth,center}
+    \begin{tikzcd}[column sep=2.8em, row sep=2.1em]
+      {\cat{C}(x, y)} \ar[r, "{\lambda^{-1}}"] \ar[d, "{\rho^{-1}}"'] & {I \otimes \cat{C}(x, y)} \ar[r, "{\alpha_y \otimes F_{x,y}}"] & {\cat{D}(Fy, Gy) \otimes \cat{D}(Fx, Fy)} \ar[d, "{m}"] \\
+      {\cat{C}(x, y) \otimes I} \ar[r, "{G_{x,y} \otimes \alpha_x}"'] & {\cat{D}(Gx, Gy) \otimes \cat{D}(Fx, Gx)} \ar[r, "{m}"'] & {\cat{D}(Fx, Gy)}
+    \end{tikzcd}
+    \end{adjustbox}
+    \par\vspace{2pt}
+    \item \textbf{基础普通范畴} $\cat{C}_0$ 具有相同对象类，态射集为 $\cat{C}_0(x, y) := \cat{V}(I, \cat{C}(x, y))$，恒等为 $j_x$，复合由 $m \circ (g \otimes f) \circ \lambda_I^{-1}$ 给出。
+  \end{enumerate}
+\end{definition}
+
+下表展示了八大数学分支如何在同一个丰富框架下实现大一统：
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize\setlength{\tabcolsep}{3pt}
+  \caption{八大丰富基下的丰富范畴大一统}
+  \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    丰富基 $(\cat{V}, \otimes, I)$ & 态射对象 $\cat{C}(x, y)$ & 复合律的本来面目 & 对应数学结构 \\
+    \midrule
+    $(\mathbf{Bool}, \land, \mathrm{true})$ & 真值 $\mathrm{true}/\mathrm{false}$ & $(x \le y) \land (y \le z) \Rightarrow x \le z$ & 预序集（Preorders） \\
+    $(\mathbf{Cost}, +, 0)$（序 $\ge$） & 广义距离 $d(x, y) \in [0,\infty]$ & $d(x, y) + d(y, z) \ge d(x, z)$ & Lawvere 度量空间 \\
+    $(\Set, \times, 1)$ & 态射集合 $\Hom(x, y)$ & 结合函数复合 $g \circ f$ & 局部小 1-范畴 \\
+    $(\Ab, \otimes_\Z, \Z)$ & 阿贝尔群 $\Hom(x, y)$ & 双线性复合 & 预加性范畴（第 10 章） \\
+    $(\Vect_k, \otimes_k, k)$ & $k$-向量空间 & $k$-双线性复合 & $k$-线性范畴 \\
+    $(\SVect_k, \otimes_k, k)$ & $\Z/2\Z$-分次超空间 & 保奇偶复合（带 Koszul 符号） & \textbf{超范畴}（Super\-categories） \\
+    $(\Cat, \times, \mathbf{1})$ & 态射范畴 $\cat{C}(x, y)$ & 水平复合函子（含 2-态射） & 严格 2-范畴 \\
+    $(\sSet, \times, \Delta[0])$ & 单纯集映射空间 & 单纯复合映射 & 单纯范畴 / $\infty$-范畴模型 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{proposition}[基变换定理 Change of Base]\label{prop:ch13-change-of-base}
+  \idxtarget{idx:change_of_base}设 $(F, \phi, \phi_0) : (\cat{V}, \otimes, I) \to (\cat{W}, \otimes', I')$ 为 Lax 幺半函子，则 $F$ 典范诱导 2-函子 $F_* : \cat{V}\text{-}\Cat \to \cat{W}\text{-}\Cat$：对每个 $\cat{V}$-范畴 $\cat{C}$，令 $\Obj(F_*\cat{C}) = \Obj(\cat{C})$，$(F_*\cat{C})(x, y) := F(\cat{C}(x, y))$，且
+  \[
+    j'_x := F(j_x) \circ \phi_0, \qquad
+    m'_{x,y,z} := F(m_{x,y,z}) \circ \phi_{\cat{C}(y,z), \cat{C}(x,y)}.
+  \]
+\end{proposition}
+
+\begin{proof}
+  简记 $C_{ab} = \cat{C}(a, b)$。依次用 $\phi$ 的自然性、$\cat{C}$ 的结合律、$F$ 的结合相干六边形（定义~\ref{def:ch12-monoidal-functor}）及 $\phi$ 的自然性：
+  \begin{align*}
+    &\; m'_{x,y,w} \circ (m'_{y,z,w} \otimes' \id) \\
+    &= F\bigl(m_{x,y,w} \circ (m_{y,z,w} \otimes \id)\bigr) \\
+    &\quad \circ \phi_{C_{zw} \otimes C_{yz}, C_{xy}} \circ (\phi_{C_{zw}, C_{yz}} \otimes' \id) \\
+    &= F\bigl(m_{x,z,w} \circ (\id \otimes m_{x,y,z}) \circ \alpha\bigr) \\
+    &\quad \circ \phi_{C_{zw} \otimes C_{yz}, C_{xy}} \circ (\phi_{C_{zw}, C_{yz}} \otimes' \id) \\
+    &= F(m_{x,z,w}) \circ F(\id \otimes m_{x,y,z}) \\
+    &\quad \circ \phi_{C_{zw}, C_{yz} \otimes C_{xy}} \circ (\id \otimes' \phi_{C_{yz}, C_{xy}}) \circ \alpha' \\
+    &= m'_{x,z,w} \circ (\id \otimes' m'_{x,y,z}) \circ \alpha'.
+  \end{align*}
+  左单位律（右单位律对称）由 $\phi$ 自然性、$\cat{C}$ 单位律与 $F$ 左单位方块立得：
+  \begin{align*}
+    m'_{x,y,y} \circ (j'_y \otimes' \id)
+    &= F\bigl(m_{x,y,y} \circ (j_y \otimes \id)\bigr) \circ \phi_{I, C_{xy}} \circ (\phi_0 \otimes' \id) \\
+    &= F(\lambda_{C_{xy}}) \circ \phi_{I, C_{xy}} \circ (\phi_0 \otimes' \id) = \lambda'_{F(C_{xy})}.
+  \end{align*}
+  对 $\cat{V}$-函子 $H$ 令 $(F_*H)_{x,y} = F(H_{x,y})$，对 $\cat{V}$-自然变换 $\alpha$ 令 $(F_*\alpha)_x = F(\alpha_x) \circ \phi_0$，由 $F$ 的函子性与 $\phi, \phi_0$ 的相干律即得 2-函子性。（单对象情形恰退化为命题~\ref{prop:ch12-lax-preserves-monoids}！）
+\end{proof}
+
+\begin{example}[基变换的四大实例]\label{ex:ch13-change-of-base}
+  \begin{enumerate}[leftmargin=2em]
+    \item \textbf{基础普通范畴}：可表 Lax 幺半函子 $V = \cat{V}(I, -) : \cat{V} \to \Set$ 诱导 $V_*(\cat{C}) = \cat{C}_0$；
+    \item \textbf{度量到预序}：强幺半函子 $F : \mathbf{Cost} \to \mathbf{Bool}$（$0 \mapsto \mathrm{true},\; r > 0 \mapsto \mathrm{false}$）把 Lawvere 度量空间映至其零距离预序（$x \le y \Leftrightarrow d(x, y) = 0$）；
+    \item \textbf{单纯范畴到同伦范畴}：连通分支强幺半函子 $\pi_0 : \sSet \to \Set$ 诱导 $(\pi_0)_* : \sSet\text{-}\Cat \to \Cat$，抽出单纯丰富范畴的同伦范畴 $\Ho(\cat{C})$；
+    \item \textbf{超范畴到线性范畴}：取偶部 Lax 幺半函子 $(-)_{\bar{0}} : \SVect_k \to \Vect_k$ 抽出任意超范畴的偶态射线性子范畴。
+  \end{enumerate}
+\end{example}
+
+% ============================================================================
+\section{丰富预序、Quantale 与 Lawvere 度量空间}\label{sec:ch13-lawvere-metric}
+
+当丰富基退化为对称幺半预序 $(V, \le, \otimes, I)$ 时，所有交换图自动成立，公理化简为 $I \le \cat{C}(x, x)$ 与 $\cat{C}(y, z) \otimes \cat{C}(x, y) \le \cat{C}(x, z)$。
+
+\begin{definition}[Quantale]\label{def:ch13-quantale}
+  \idxtarget{idx:quantale}\textbf{交换 Quantale（量格）} $(Q, \le, \otimes, I)$ 是同时为完备格的对称幺半预序，要求 $\otimes$ 对每个分量保持任意并 $\bigvee$。于是它自动闭，其内部态射对象（\textbf{剩余}）为 $[a, b] := \bigvee \{c \in Q \mid c \otimes a \le b\}$。
+\end{definition}
+
+除 $\mathbf{Bool}$ 与概率/模糊 Quantale $([0, 1], \le, \cdot, 1)$ 外，最负盛名的是 1973 年 Lawvere 对度量空间的范畴重塑：
+
+\begin{theorem}[Lawvere 度量空间即 $\mathbf{Cost}$-丰富范畴]\label{thm:ch13-lawvere-metric}
+  \idxtarget{idx:lawvere_metric}取 Quantale $\mathbf{Cost} = ([0, \infty], \ge, +, 0)$（序取\textbf{大于等于 $\ge$}，$a \to b$ 意为 $a \ge b$，上确界为 $\inf$）。则：
+  \begin{enumerate}[leftmargin=2em]
+    \item $\mathbf{Cost}$-丰富范畴 $(X, d)$ 精确等价于\textbf{Lawvere 度量空间}：满足 $d(x, x) = 0$（来自 $0 \ge d(x, x)$）与三角不等式 $d(x, y) + d(y, z) \ge d(x, z)$（即态射复合）；
+    \item $\mathbf{Cost}$-函子 $f : (X, d_X) \to (Y, d_Y)$ 恰为\textbf{非扩张（1-Lipschitz）映射}：$d_X(x, x') \ge d_Y(f(x), f(x'))$；
+    \item $\mathbf{Cost}$ 的内部态射对象为截断减法 $[a, b] = \max(b - a, 0)$（约定 $[\infty, \infty] = 0$，与 $\inf\{c \ge 0 \mid c + a \ge b\}$ 一致；满足 $c + a \ge b \iff c \ge [a, b]$），使 $\mathbf{Cost}$ 自丰富为有向距离空间。
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  在 $\mathbf{Cost}$ 中 $I = 0$，单位公理 $0 \ge d(x, x)$ 结合非负性即 $d(x, x) = 0$；复合公理 $d(y, z) + d(x, y) \ge d(x, z)$ 即三角不等式；函子条件即 $d_X(x, x') \ge d_Y(f(x), f(x'))$；剩余 $[a, b] = \inf\{c \ge 0 \mid c + a \ge b\} = \max(b - a, 0)$（约定 $[\infty, \infty] = 0$）。
+\end{proof}
+
+\begin{example}[带权有向图与热带矩阵最短路]\label{ex:ch13-tropical-graph}
+  Lawvere 度量特意放宽对称性与有限性以适配单行道耗时、登山能耗与不可达点（$d = \infty$）。任意非负边权有向图 $G$ 均经最短路径自由生成 Lawvere 度量空间：取邻接矩阵 $M_G$（对角元 $0$、无边处 $\infty$），在\textbf{热带半环（min-plus）}上做矩阵乘法 $(A \star B)_{ij} := \min_k (A_{ik} + B_{kj})$，反复平方有限步即收敛至精确距离矩阵 $d_G$。例如三顶点有向图 $Y$（$x \xrightarrow{4} y,\; x \xrightarrow{3} z,\; y \xrightarrow{3} x,\; z \xrightarrow{4} y$）：
+  \[
+    M_Y = \begin{pmatrix} 0 & 4 & 3 \\ 3 & 0 & \infty \\ \infty & 4 & 0 \end{pmatrix}
+    \quad\Longrightarrow\quad
+    d_Y = M_Y \star M_Y = \begin{pmatrix} 0 & 4 & 3 \\ 3 & 0 & 6 \\ 7 & 4 & 0 \end{pmatrix}.
+  \]
+\end{example}
+
+Lawvere 更进一步将分析学的\textbf{柯西完备性}纯范畴化！对 $\cat{V}$-范畴 $\cat{C}, \cat{D}$，一个\textbf{$\cat{V}$-副函子（distributor）} $\Phi : \cat{C} \nrightarrow \cat{D}$ 是 $\cat{V}$-函子 $\Phi : \cat{D}\op \otimes \cat{C} \to \cat{V}$。在 $\mathbf{Cost}$ 上，$\Phi : X \nrightarrow Y$ 满足 $d_Y(y', y) + \Phi(y, x) + d_X(x, x') \ge \Phi(y', x')$，副函子复合恰为热带乘法 $(\Psi \odot \Phi)(z, x) = \inf_y (\Psi(z, y) + \Phi(y, x))$。每个点 $x \in X$（视为 $x : \mathbf{1} \to X$）诱导一对伴随副函子 $x_* = d(-, x) : \mathbf{1} \nrightarrow X$ 与 $x^* = d(x, -) : X \nrightarrow \mathbf{1}$。
+
+\begin{theorem}[Lawvere 柯西完备性定理]\label{thm:ch13-cauchy-complete}
+  对称经典度量空间 $(X, d)$ \textbf{柯西完备}，当且仅当每一对伴随 $\mathbf{Cost}$-副函子 $\Phi : \mathbf{1} \nrightarrow X$ 与 $\Psi : X \nrightarrow \mathbf{1}$（满足单位 $0 \ge \inf_y (\Psi(y) + \Phi(y))$ 与余单位 $\Phi(y) + \Psi(z) \ge d(y, z)$）都由某个点 $x \in X$ 表出（$\Phi = x_*,\; \Psi = x^*$）。
+\end{theorem}
+
+直观上，任意柯西列 $(x_n)$ 均通过极限给出伴随副函子 $\Phi(y) := \lim_n d(y, x_n)$ 与 $\Psi(y) := \lim_n d(x_n, y)$，而它由 $x \in X$ 表出恰等价于 $\lim_n d(x_n, x) = 0$——\textbf{极限点就是表出伴随副函子的对象}！
+
+% ============================================================================
+\section{超范畴：\texorpdfstring{$\mathbf{SVect}_k$}{SVect}-丰富范畴与 Koszul 符号律}\label{sec:ch13-supercategories}
+
+本节固定域 $k$ 且假定特征 $\mathrm{char}(k) \neq 2$。
+
+\begin{definition}[超向量空间范畴 $\SVect_k$ 与 Koszul 符号编织]\label{def:ch13-svect}
+  \textbf{超向量空间}是 $\Z/2\Z$-分次 $k$-向量空间 $V = V_{\bar{0}} \oplus V_{\bar{1}}$（偶部 $V_{\bar{0}}$、奇部 $V_{\bar{1}}$）；齐次非零元素 $v \in V_p$ 的\textbf{奇偶度}记作 $|v| = p \in \Z/2\Z = \{\bar{0}, \bar{1}\}$。范畴 $\SVect_k$ 以超向量空间为对象、\textbf{偶（保奇偶）线性映射} $f : V \to W$（$f(V_p) \subseteq W_p$）为态射，配备：
+  \begin{enumerate}[leftmargin=2em]
+    \item 张量积 $(V \otimes W)_p := \bigoplus_{a+b=p} (V_a \otimes_k W_b)$，单位 $k = k_{\bar{0}} \oplus 0$；
+    \item 内部态射超空间 $\underline{\Hom}(V, W) = \underline{\Hom}(V, W)_{\bar{0}} \oplus \underline{\Hom}(V, W)_{\bar{1}}$（偶映射保奇偶、奇映射翻转奇偶 $f(V_p) \subseteq W_{p+\bar{1}}$）；
+    \item \textbf{Koszul 符号编织} $\sigma_{V,W} : V \otimes W \xrightarrow{\iso} W \otimes V$，在齐次元素上定义为
+    \[
+      \sigma_{V,W}(v \otimes w) := (-1)^{|v||w|} w \otimes v.
+    \]
+  \end{enumerate}
+\end{definition}
+
+易验证 $\sigma_{W,V} \circ \sigma_{V,W} = \id$ 且满足六边形公理，故 $(\SVect_k, \otimes_k, k, \sigma)$ 是\textbf{对称闭幺半范畴}，且与无符号交换的普通 $\Z/2\Z$-分次向量空间在对称幺半意义下不等价——正是 $(-1)^{|v||w|}$ 刻画了费米子统计、外微分反交换律与超对称！
+
+\begin{definition}[超范畴、超函子与齐次超自然变换]\label{def:ch13-supercategory}
+  \begin{enumerate}[leftmargin=2em]
+    \item \idxtarget{idx:supercategory}\textbf{超范畴（supercategory）}即 $\SVect_k$-丰富范畴 $\cat{C}$：每个 $\cat{C}(x, y) = \cat{C}(x, y)_{\bar{0}} \oplus \cat{C}(x, y)_{\bar{1}}$ 为超向量空间，$\id_x$ 为偶态射，复合 $m$ 为偶线性映射（$|g \circ f| = |g| + |f| \pmod 2$）。
+    \item \textbf{超函子} $F : \cat{C} \to \cat{D}$ 即 $\SVect_k$-函子（保奇偶线性且尊重复合与恒等）。
+    \item 奇偶度为 $p \in \Z/2\Z$ 的\textbf{齐次超自然变换} $\alpha : F \Rightarrow G$ 是分量族 $\alpha_x \in \cat{D}(Fx, Gx)_p$，对任意齐次态射 $f \in \cat{C}(x, y)$ 满足 Koszul 自然性：
+    \[
+      \alpha_y \circ F(f) = (-1)^{p|f|} G(f) \circ \alpha_x.
+    \]
+    （$p = \bar{0}$ 即标准 $\SVect_k$-自然变换 $k \to [\cat{C}, \cat{D}](F, G)$；$p = \bar{1}$ 对应 $\SVect_k$ 中的（偶）态射 $k^{\bar{1}} \to [\cat{C}, \cat{D}](F, G)$，等价于奇线性映射 $k \to [\cat{C}, \cat{D}](F, G)$。）
+  \end{enumerate}
+\end{definition}
+
+\begin{theorem}[超互换律 Super-Interchange Law]\label{thm:ch13-super-interchange}
+  \idxtarget{idx:koszul_sign_rule}设 $\cat{C}, \cat{D}$ 为超范畴。其 $\SVect_k$-丰富张量积 $\cat{C} \boxtimes \cat{D}$ 以 $\Obj(\cat{C}) \times \Obj(\cat{D})$ 为对象，态射超空间为 $\cat{C}(x, x') \otimes_k \cat{D}(y, y')$，复合由 Koszul 编织定义为 $m_{\cat{C} \boxtimes \cat{D}} := (m_{\cat{C}} \otimes m_{\cat{D}}) \circ (\id \otimes \sigma \otimes \id)$。于是在 $\cat{C} \boxtimes \cat{D}$ 及任意\textbf{幺半超范畴}（配备幺半超函子 $\otimes : \cat{C} \boxtimes \cat{C} \to \cat{C}$）中，对任意齐次态射 $f, g, h, \ell$ 均成立\textbf{超互换律}：
+  \[
+    (f \otimes g) \circ (h \otimes \ell) = (-1)^{|g||h|} (f \circ h) \otimes (g \circ \ell).
+  \]
+\end{theorem}
+
+\begin{proof}
+  直接计算 $m_{\cat{C} \boxtimes \cat{D}}$ 在齐次元素 $(f \otimes g) \otimes (h \otimes \ell)$ 上的作用：
+  \begin{align*}
+    m_{\cat{C} \boxtimes \cat{D}}\big((f \otimes g) \otimes (h \otimes \ell)\big)
+    &= (m_{\cat{C}} \otimes m_{\cat{D}}) \circ (\id \otimes \sigma \otimes \id)\big(f \otimes g \otimes h \otimes \ell\big) \\
+    &= (m_{\cat{C}} \otimes m_{\cat{D}})\big((-1)^{|g||h|}\, f \otimes h \otimes g \otimes \ell\big) \\
+    &= (-1)^{|g||h|}\, (f \circ h) \otimes (g \circ \ell).
+  \end{align*}
+  因 $m_{\cat{C}}, m_{\cat{D}}$ 为偶线性映射，唯一符号 $(-1)^{|g||h|}$ 全源自 $\sigma$ 将 $g$ 越过 $h$。对幺半超范畴，在等式两边施加保复合的超函子 $\otimes : \cat{C} \boxtimes \cat{C} \to \cat{C}$ 立得结论。
+\end{proof}
+
+在\textbf{超弦图}中，这带来极具戏剧性的几何后果：将两个奇态射方框（$|g|=|h|=\bar{1}$）错位滑过彼此的水平高度时，\textbf{必须附带负号 $(-1)$}！唯有偶态射可以无代价滑动。
+
+% @md-diagram-start
+% ```mermaid
+% flowchart LR
+%     L["左侧超弦图: (id ⊗ g) ∘ (h ⊗ id)<br/>奇态射 h 在左, 奇态射 g 在右"]
+%     R["右侧超弦图: (h ⊗ id) ∘ (id ⊗ g)<br/>滑动奇态射越过彼此"]
+%     L ---|"= (-1)^{|g||h|} = -1 (当 |g|=|h|=1)"| R
+% ```
+% @md-diagram-end
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[>=Stealth, thick,
+  oddbox/.style={draw=catAmber, fill=catBgAmber, rounded corners=3pt, minimum width=0.84cm, minimum height=0.56cm, font=\small\bfseries}]
+  \node[oddbox] (hL) at (0.20, 0.62) {$h$};
+  \node[oddbox] (gL) at (1.65, -0.62) {$g$};
+  \draw[catSlate] (-0.75, 0.62) node[left] {$A$} -- (hL.west);
+  \draw[catSlate] (hL.east) -- (2.60, 0.62) node[right] {$B$};
+  \draw[catSlate] (-0.75, -0.62) node[left] {$C$} -- (gL.west);
+  \draw[catSlate] (gL.east) -- (2.60, -0.62) node[right] {$D$};
+  \node[above=1pt, font=\tiny\color{catAmber}] at (hL.north) {$|h|=\bar{1}$};
+  \node[below=1pt, font=\tiny\color{catAmber}] at (gL.south) {$|g|=\bar{1}$};
+  \node[font=\footnotesize\color{catSlate}] at (0.92, -1.48) {$(\id_B \otimes g) \circ (h \otimes \id_C)$};
+  \node[font=\Large\bfseries, catNavy] at (3.78, 0.0) {$=\;\textcolor{AccentAmber}{\mathbf{-}}$};
+  \node[oddbox] (gR) at (5.65, -0.62) {$g$};
+  \node[oddbox] (hR) at (7.10, 0.62) {$h$};
+  \draw[catSlate] (4.70, 0.62) node[left] {$A$} -- (hR.west);
+  \draw[catSlate] (hR.east) -- (8.05, 0.62) node[right] {$B$};
+  \draw[catSlate] (4.70, -0.62) node[left] {$C$} -- (gR.west);
+  \draw[catSlate] (gR.east) -- (8.05, -0.62) node[right] {$D$};
+  \node[above=1pt, font=\tiny\color{catAmber}] at (hR.north) {$|h|=\bar{1}$};
+  \node[below=1pt, font=\tiny\color{catAmber}] at (gR.south) {$|g|=\bar{1}$};
+  \node[font=\footnotesize\color{catSlate}] at (6.38, -1.48) {$-(h \otimes \id_D) \circ (\id_A \otimes g)$};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
+\begin{example}[超代数、奇偶移位函子与紧闭超迹]\label{ex:ch13-super-examples}
+  \begin{enumerate}[leftmargin=2em]
+    \item \textbf{超代数与 Clifford 代数 $Cl_n$}：$\SVect_k$ 中的幺半群对象即\textbf{超代数}，等价于单对象超范畴 $\mathbf{B}A$，如外代数 $\Lambda(V)$ 与由奇生成元 $e_i e_j + e_j e_i = -2\delta_{ij}$ 生成的 Clifford 代数 $Cl_n$。
+    \item \textbf{奇偶移位超函子 $\Pi$}：定义 $\Pi V := k^{\bar{1}} \otimes V$（互换偶奇部），由超互换律在齐次态射上自然附带符号 $\Pi(f) = (-1)^{|f|} f$。尽管 $\Pi V$ 与 $V$ 一般无偶同构，但存在典范\textbf{奇同构} $\pi_V : V \xrightarrow{\iso} \Pi V$（构成奇超自然变换 $\id \Rightarrow \Pi$）。
+    \item \idxtarget{idx:supertrace}\textbf{紧闭超迹 $\operatorname{str}$ 与超维数}：在紧闭超范畴 $\mathbf{FdSVect}_k$ 中，把命题~\ref{prop:ch12-categorical-trace}~的范畴迹改用 Koszul 编织 $\sigma_{V, V^*}$ 计算（取齐次基 $\{e_i\}$ 与对偶基 $\{e^i\}$，$|e^i| = |e_i|$），对任意偶自态射 $f = f_{\bar{0}} \oplus f_{\bar{1}}$ 有（对奇自态射自然延拓为 $\operatorname{str}(f) = 0$）：
+    \begin{align*}
+      \Tr_{\SVect}(f)
+      &= \varepsilon_V \circ \sigma_{V, V^*} \circ (f \otimes \id_{V^*})\Big(\sum_i e_i \otimes e^i\Big) \\
+      &= \sum_i (-1)^{|e_i|^2} e^i(f(e_i))
+       = \Tr(f_{\bar{0}}) - \Tr(f_{\bar{1}}) =: \operatorname{str}(f)!
+    \end{align*}
+    由此自动导出\textbf{超维数} $\operatorname{sdim}(V) = \dim V_{\bar{0}} - \dim V_{\bar{1}}$（如 $\operatorname{sdim}(k^{1|1}) = 1 - 1 = 0$，精确刻画玻色--费米自由度相消），成为 Lie 超代数表示论、费米子 TQFT 与 Khovanov--Lauda 奇范畴化的核心不变量。
+  \end{enumerate}
+\end{example}
+
+% ============================================================================
+\section{丰富米田引理、加权极限与 Day 卷积}\label{sec:ch13-weighted-day}
+
+以下设 $(\cat{V}, \otimes, I, [-,-])$ 为完备余完备对称闭幺半范畴（Bénabou 宇宙）。由张量--Hom 伴随，$\cat{V}$ \textbf{自丰富}为 $\cat{V}$-范畴（$\cat{V}(X, Y) := [X, Y]$）。对小 $\cat{V}$-范畴 $\cat{C}$，函子 $\cat{V}$-范畴 $[\cat{C}, \cat{V}]$ 的态射对象由第~\ref{ch:8}~章端概念的丰富推广（$\cat{V}$-丰富端）定义：$[\cat{C}, \cat{V}](F, G) := \int_{c \in \cat{C}} [F(c), G(c)] \in \Obj(\cat{V})$，其基础集 $\cat{V}(I, [\cat{C}, \cat{V}](F, G))$ 恰为 $\cat{V}\text{-}\Nat(F, G)$。
+
+\begin{theorem}[丰富米田引理 Enriched Yoneda Lemma]\label{thm:ch13-enriched-yoneda}
+  \idxtarget{idx:enriched_yoneda}设 $\cat{C}$ 为小 $\cat{V}$-范畴，$a \in \Obj(\cat{C})$，$F : \cat{C} \to \cat{V}$ 为 $\cat{V}$-函子。则在 $\cat{V}$ 中存在关于 $a, F$ 自然的同构：
+  \[
+    [\cat{C}, \cat{V}](\cat{C}(a, -), F) \;=\; \int_{c \in \cat{C}} [\cat{C}(a, c), F(c)] \;\iso\; F(a).
+  \]
+  特别地，丰富米田嵌入 $\yon : \cat{C}\op \to [\cat{C}, \cat{V}]$ 是\textbf{$\cat{V}$-全忠实}的。
+\end{theorem}
+
+\begin{proof}
+  对任意探测对象 $V \in \Obj(\cat{V})$，由端与张量--Hom 伴随，$\cat{V}(V, \int_c [\cat{C}(a, c), Fc])$ 一一对应于外自然楔族 $\theta_c : V \otimes \cat{C}(a, c) \to Fc$。定义双向对应：
+  \begin{itemize}[leftmargin=1.8em]
+    \item 正向：给定 $v : V \to F(a)$，令 $\Phi(v)_c := \ev \circ \gamma \circ (v \otimes F_{a,c}) : V \otimes \cat{C}(a, c) \to F(a) \otimes [F(a), F(c)] \to F(c)$（$F$ 保持复合保证其为楔）；
+    \item 反向：给定楔 $\theta$，令 $\Psi(\theta) := \theta_a \circ (\id_V \otimes j_a) \circ \rho_V^{-1} : V \to F(a)$。
+  \end{itemize}
+  由 $F_{a,a} \circ j_a = j_{F(a)}$ 立得 $\Psi(\Phi(v)) = v$；反之对楔 $\theta$ 沿复合 $m_{a,a,c}$ 与单位 $j_a$ 使用外自然性立得 $\Phi(\Psi(\theta))_c = \theta_c$。由普通米田引理，两端在 $\cat{V}$ 中自然同构。
+\end{proof}
+
+在一般 $\cat{V}$-范畴中，仅靠常值权 $I$ 定义的\textbf{普通锥形极限不再够用}！例如，即使指标 $\cat{J} = \mathbf{I}$ 只有单对象，我们仍需要用任意 $V \in \cat{V}$ 缩放对象 $X \in \cat{C}$——即\textbf{余张量 / 幂（cotensor / power）} $X^V$（文献中亦常记作 $\{V, X\}$）与\textbf{张量 / 余幂（tensor / copower）} $V \odot X$：
+\[
+  \cat{C}(A, X^V) \iso [V, \cat{C}(A, X)], \qquad
+  \cat{C}(V \odot X, A) \iso [V, \cat{C}(X, A)].
+\]
+在 2-范畴（$\Cat$-丰富）中，逗号对象、插入子（inserters）与等化 2-胞（equifiers）同样无法写成锥形极限，却全部统一于\textbf{加权极限}：
+
+\begin{definition}[加权极限与加权余极限]\label{def:ch13-weighted-limit}
+  \idxtarget{idx:weighted_limit}设 $D : \cat{J} \to \cat{C}$ 为小 $\cat{V}$-图式，$W : \cat{J} \to \cat{V}$ 为\textbf{权（weight）}。$D$ 关于 $W$ 的\textbf{加权极限} $\lim^W D$ 与（对 $W : \cat{J}\op \to \cat{V}$ 的）\textbf{加权余极限} $\Colim^W D$ 分别由 $\cat{V}$-自然同构刻画：
+  \begin{align*}
+    \cat{C}(X, \lim\nolimits^W D) &\;\iso\; [\cat{J}, \cat{V}]\big(W,\; \cat{C}(X, D(-))\big), \\
+    \cat{C}(\Colim^W D, X) &\;\iso\; [\cat{J}\op, \cat{V}]\big(W,\; \cat{C}(D(-), X)\big).
+  \end{align*}
+  若 $\cat{C}$ 具幂/余幂与锥形端/余端，则有优美的端公式：
+  \[
+    \lim\nolimits^W D \;\iso\; \int_{j \in \cat{J}} D(j)^{W(j)}, \qquad
+    \Colim^W D \;\iso\; \int^{j \in \cat{J}} W(j) \odot D(j)
+  \]
+  （在 $\cat{C} = \cat{V}$ 中即为 $\int_j [W(j), D(j)]$ 与 $\int^j W(j) \otimes D(j)$）。特例囊括：$\cat{V} = \Set,\; W = \Delta 1$ 恢复第~\ref{ch:5}~章普通锥形极限；$\cat{J} = \mathbf{I},\; W(*) = V$ 给出幂 $X^V$ 与张量 $V \odot X$；$\cat{V} = \Cat$ 给出 2-范畴插入子、等化 2-胞与同伦拉回；预层 $F \in [\cat{C}\op, \cat{V}]$ 对协变米田嵌入 $\yon_{\mathrm{co}} : \cat{C} \to [\cat{C}\op, \cat{V}]$ 的密度公式写为 $F \iso \Colim^F \yon_{\mathrm{co}}$（对偶地，对 $F \in [\cat{C}, \cat{V}]$ 与 $\yon : \cat{C}\op \to [\cat{C}, \cat{V}]$ 亦有 $F \iso \Colim^F \yon$）。
+\end{definition}
+
+最后，Brian Day 于 1970 年用加权余极限（余端）将第~\ref{ch:12}~章的 \texttt{Applicative} 与本章的丰富米田引理融为一体！
+
+\begin{theorem}[Day 卷积与 Lax 幺半函子的幺半群刻画]\label{thm:ch13-day-convolution}
+  \idxtarget{idx:day_convolution}设 $(\cat{C}, \otimes_{\cat{C}}, I_{\cat{C}})$ 为小（对称）幺半 $\cat{V}$-范畴。对 $F, G \in [\cat{C}, \cat{V}]$，定义\textbf{Day 卷积}与单位 $J_{\mathrm{Day}} := \cat{C}(I_{\cat{C}}, -)$：
+  \[
+    (F \otimes_{\mathrm{Day}} G)(c) := \int^{x, y \in \cat{C}} \cat{C}(x \otimes_{\cat{C}} y, c) \otimes F(x) \otimes G(y).
+  \]
+  则：
+  \begin{enumerate}[leftmargin=2em]
+    \item $([\cat{C}, \cat{V}], \otimes_{\mathrm{Day}}, J_{\mathrm{Day}})$ 为（对称）\textbf{闭幺半 $\cat{V}$-范畴}，内部 Hom 为 $[G, H]_{\mathrm{Day}}(x) \iso \int_{y \in \cat{C}} [G(y), H(x \otimes_{\cat{C}} y)]$；
+    \item 反变米田嵌入 $\yon : \cat{C}\op \to [\cat{C}, \cat{V}]$ 是\textbf{强幺半函子}：$\yon(a) \otimes_{\mathrm{Day}} \yon(b) \iso \yon(a \otimes_{\cat{C}} b)$；
+    \item $([\cat{C}, \cat{V}], \otimes_{\mathrm{Day}}, J_{\mathrm{Day}})$ 中的\textbf{幺半群对象}一一对应于 \textbf{Lax 幺半 $\cat{V}$-函子} $(F, \phi, \phi_0) : \cat{C} \to \cat{V}$！
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  （1）结合律与单位律由余端 Fubini 定理与余米田约化立得；闭结构由余端与丰富米田引理（定理~\ref{thm:ch13-enriched-yoneda}）直接推出：
+  \begin{align*}
+    [\cat{C}, \cat{V}](F \otimes_{\mathrm{Day}} G, H)
+    &\iso \int_{x, y} \Big[Fx \otimes Gy,\; \int_c [\cat{C}(x \otimes_{\cat{C}} y, c), Hc]\Big] \\
+    &\iso \int_{x, y} \big[Fx,\; [Gy, H(x \otimes_{\cat{C}} y)]\big]
+     \iso [\cat{C}, \cat{V}]\big(F,\; [G, H]_{\mathrm{Day}}\big).
+  \end{align*}
+  （2）对 $\yon(a) = \cat{C}(a, -)$ 与 $\yon(b) = \cat{C}(b, -)$ 连续两次余米田约化：
+  \[
+    (\yon(a) \otimes_{\mathrm{Day}} \yon(b))(c)
+    = \int^{x,y} \cat{C}(x \otimes_{\cat{C}} y, c) \otimes \cat{C}(a, x) \otimes \cat{C}(b, y)
+    \iso \cat{C}(a \otimes_{\cat{C}} b, c).
+  \]
+  （3）在（1）中令 $G = H = F$，乘法 $\mu : F \otimes_{\mathrm{Day}} F \to F$ 精确对应于自然族 $\phi_{x,y} : Fx \otimes Fy \to F(x \otimes_{\cat{C}} y)$；由丰富米田引理，单位 $\eta : \cat{C}(I_{\cat{C}}, -) \to F$ 精确对应于 $\phi_0 : I \to F(I_{\cat{C}})$；而 $\mu, \eta$ 的幺半群结合律与单位律逐项翻译为定义~\ref{def:ch12-monoidal-functor}~的相干图！
+\end{proof}
+
+联结第~\ref{ch:12}~章与本章，在理想化函数式编程范畴 $\Hask$ 上我们得到终极对称画卷：
+\begin{align*}
+  \texttt{Monad} &\;\equiv\; ([\Hask, \Hask],\; \circ,\; \mathrm{Id}) \text{ 中的幺半群对象}, \\
+  \texttt{Applicative} &\;\equiv\; ([\Hask, \Hask],\; \otimes_{\mathrm{Day}},\; \mathrm{Id}) \text{ 中的幺半群对象}!
+\end{align*}
+
+\begin{pitfall}[丰富化中的三大暗礁：锥形极限、奇偶符号与特征 2]
+  \begin{enumerate}[leftmargin=2em]
+    \item \textbf{误将锥形极限当成全部极限}：$\cat{V}$-完备性同时需要锥形极限与所有幂 $X^V$（Kelly 完备性定理），否则将遗漏 2-范畴插入子等核心构造。
+    \item \textbf{混淆 $\SVect_k$ 中的偶态射与奇超自然变换}：基础普通范畴 $(\cat{C})_0$ 仅留偶态射，丰富态射超空间则含偶、奇两部；奇超自然变换（如 $\pi : \id \Rightarrow \Pi$）的自然性必须附带 Koszul 符号 $(-1)^{|f|}$。
+    \item \textbf{忽略 $\mathrm{char}(k) \neq 2$}：特征 $2$ 下 $-1 = +1$，Koszul 符号编织退化，超互换律与超迹的负号随之消失。
+  \end{enumerate}
+\end{pitfall}
+
+\begin{masterbox}[Kelly 丰富范畴论的统一图景]
+  Max Kelly 的丰富范畴论证明：预序、度量、线性代数、同调代数、超代数、2-范畴与同伦论本质上都是同一套米田引理、加权极限与 Day 卷积在不同丰富基 $\cat{V}$ 上的投影。特别是选定 $\cat{V} = \SVect_k$ 时，对称编织中的 Koszul 符号 $(-1)^{|v||w|}$ 自动推导出超互换律、超弦图错位负号与紧闭超迹，展示了丰富化框架将底层对称结构无损提升至高阶图形演算的强大威力。
+\end{masterbox}
+
+\newpage
+\begin{codemirror}[热带最短路、$\SVect_\R$ 超互换律验证与 Haskell \texttt{Day} 卷积]
+  \textbf{TypeScript 实现}（Lawvere 热带最短路 + $\SVect_\R$ 超张量、超迹与超互换律数值校验）：
+\begin{tscode}
+// 第一部分: Cost-丰富范畴 / 热带矩阵乘法求 Lawvere 距离
+type CostMat = number[][];
+function tropicalMul(A: CostMat, B: CostMat): CostMat {
+  const n = A.length;
+  return Array.from({ length: n }, (_, i) =>
+    Array.from({ length: n }, (_, j) => {
+      let best = Infinity;
+      for (let k = 0; k < n; k++) {
+        const c = A[i][k] + B[k][j];
+        if (c < best) best = c;
+      }
+      return best;
+    })
+  );
+}
+function toLawvereMetric(M: CostMat): CostMat {
+  let cur = M.map(r => r.slice());
+  for (let s = 1; s < M.length - 1; s *= 2) {
+    cur = tropicalMul(cur, cur);
+  }
+  return cur;
+}
+
+// 第二部分: SVect 齐次超矩阵、超迹与超互换律校验
+interface SuperMap {
+  parity: 0 | 1;         // 0 为偶态射, 1 为奇态射
+  domPar: (0 | 1)[];     // 定义域各基向量奇偶度
+  codPar: (0 | 1)[];     // 值域各基向量奇偶度
+  mat: number[][];
+}
+
+function superCompose(f: SuperMap, g: SuperMap): SuperMap {
+  const m = f.mat.length, k = g.mat.length, n = g.mat[0].length;
+  const mat = Array.from({ length: m }, (_, i) =>
+    Array.from({ length: n }, (_, j) => {
+      let s = 0;
+      for (let t = 0; t < k; t++) s += f.mat[i][t] * g.mat[t][j];
+      return s;
+    })
+  );
+  const parity = ((f.parity + g.parity) % 2) as 0 | 1;
+  return { parity, domPar: g.domPar, codPar: f.codPar, mat };
+}
+
+// Koszul 符号张量积: 按定义域基向量奇偶度附带 (-1) 符号
+function superTensor(f: SuperMap, g: SuperMap): SuperMap {
+  const rF = f.mat.length, cF = f.mat[0].length;
+  const rG = g.mat.length, cG = g.mat[0].length;
+  const mat = Array.from({ length: rF * rG }, () =>
+    Array(cF * cG).fill(0)
+  );
+  for (let i = 0; i < rF; i++)
+    for (let j = 0; j < cF; j++) {
+      const sgn = (g.parity & f.domPar[j]) ? -1 : 1;
+      for (let p = 0; p < rG; p++)
+        for (let q = 0; q < cG; q++)
+          mat[i * rG + p][j * cG + q] =
+            sgn * f.mat[i][j] * g.mat[p][q];
+    }
+  const domPar: (0 | 1)[] = [], codPar: (0 | 1)[] = [];
+  for (const a of f.domPar)
+    for (const b of g.domPar) domPar.push(((a + b) % 2) as 0 | 1);
+  for (const a of f.codPar)
+    for (const b of g.codPar) codPar.push(((a + b) % 2) as 0 | 1);
+  const parity = ((f.parity + g.parity) % 2) as 0 | 1;
+  return { parity, domPar, codPar, mat };
+}
+
+function superTrace(f: SuperMap): number {
+  let tr = 0;
+  for (let i = 0; i < f.mat.length; i++)
+    tr += (f.domPar[i] === 0 ? 1 : -1) * f.mat[i][i];
+  return tr;
+}
+
+// 在 R(1|1) 上验证奇态射超互换律产生负号 (-1) 且 sdim = 0
+const p11: (0 | 1)[] = [0, 1];
+const mk11 = (p: 0 | 1, mat: number[][]): SuperMap =>
+  ({ parity: p, domPar: p11, codPar: p11, mat });
+const id11 = mk11(0, [[1, 0], [0, 1]]);
+const oddH = mk11(1, [[0, 1], [1, 0]]);
+const oddG = mk11(1, [[0, -1], [1, 0]]);
+const lhs = superCompose(
+  superTensor(id11, oddG), superTensor(oddH, id11)
+);
+const rhs = superCompose(
+  superTensor(oddH, id11), superTensor(id11, oddG)
+);
+// 校验: lhs.mat[i][j] === -rhs.mat[i][j], superTrace(id11) === 0!
+\end{tscode}
+
+  \newpage
+  \noindent\textbf{Haskell 实现}（\texttt{Day} 卷积余端编码：证明 Day 幺半群即 \texttt{Applicative}）：
+\begin{haskellcode}
+{-# LANGUAGE GADTs #-}
+
+newtype Identity a = Identity { runIdentity :: a }
+
+-- Day 卷积 (F x G)(c) = exists a b. (a -> b -> c) x F a x G b
+data Day f g c where
+  Day :: f a -> g b -> (a -> b -> c) -> Day f g c
+
+instance Functor (Day f g) where
+  fmap k (Day fa gb combine) = Day fa gb (\a b -> k (combine a b))
+
+class Functor f => DayMonoid f where
+  dUnit :: Identity a -> f a
+  dMult :: Day f f a -> f a
+
+-- 由 DayMonoid 直接导出标准 Applicative 操作
+pureFromDay :: DayMonoid f => a -> f a
+pureFromDay a = dUnit (Identity a)
+
+apFromDay :: DayMonoid f => f (a -> b) -> f a -> f b
+apFromDay ff fa = dMult (Day ff fa (\f a -> f a))
+
+instance DayMonoid Maybe where
+  dUnit (Identity a) = Just a
+  dMult (Day (Just a) (Just b) h) = Just (h a b)
+  dMult _                         = Nothing
+\end{haskellcode}
+\end{codemirror}
+
+% ============================================================================
+\begin{exercises}
+  \item \easy \textbf{加权有向图与 Lawvere 度量空间的非扩张映射}：考虑四顶点 $\{A, B, C, D\}$ 的 $\mathbf{Cost}$-加权有向图 $X$，有向边权为 $A \xrightarrow{3} B$、$B \xrightarrow{2} A$、$B \xrightarrow{5} C$、$C \xrightarrow{3} D$、$D \xrightarrow{3} B$、$A \xrightarrow{4} D$。（1）写出邻接矩阵 $M_X$ 与通过热带矩阵乘法收敛后的距离矩阵 $d_X$；（2）给定映射 $f : \{A, B, C, D\} \to \mathbf{Cost}$ 定义为 $f(A)=0,\; f(B)=2,\; f(C)=5,\; f(D)=4$，检验 $f$ 是否构成 $\mathbf{Cost}$-函子（即对所有顶点对 $u, v$ 满足 $d_X(u, v) \ge \max(f(v) - f(u), 0)$）。
+
+  \item \easy \textbf{基变换函子的检验与偶部函子非强性}：设 $(F, \phi, \phi_0) : \cat{V} \to \cat{W}$ 为 Lax 幺半函子。（1）补全命题~\ref{prop:ch13-change-of-base}~的细节：验证基变换 $F_*$ 保持 $\cat{V}$-函子的复合与恒等，并检验 $(F_*\alpha)_x = F(\alpha_x) \circ \phi_0$ 确满足 $\cat{W}$-自然性方块；（2）证明取偶部函子 $(-)_{\bar{0}} : \SVect_k \to \Vect_k$ 是对称 Lax 幺半函子，但构造具体超向量空间 $V, W$ 证明它\textbf{不是}强幺半函子（$(V \otimes W)_{\bar{0}} \neq V_{\bar{0}} \otimes W_{\bar{0}}$）。
+
+  \item \med \textbf{奇偶移位超函子 $\Pi$ 与奇超自然变换}：在 $\SVect_k$（$\mathrm{char}(k) \neq 2$）中定义奇偶移位超函子 $\Pi V := k^{\bar{1}} \otimes V$，在齐次线性映射 $f : V \to W$ 上由超互换律给出 $\Pi(f)(e \otimes v) = (-1)^{|f|} e \otimes f(v)$（$e$ 为 $k^{\bar{1}}$ 的非零基元）。（1）验证 $\Pi$ 是 $\SVect_k$-丰富函子（特别检验复合律 $\Pi(g \circ f) = \Pi(g) \circ \Pi(f)$ 的符号）；（2）构造典范奇同构族 $\pi_V : V \to \Pi V,\; v \mapsto e \otimes v$，验证其满足奇超自然性 $\pi_W \circ f = (-1)^{|f|} \Pi(f) \circ \pi_V$；（3）讨论同构 $\Pi(V \otimes W) \iso (\Pi V) \otimes W \iso V \otimes (\Pi W)$ 中第二个同构所必须附带的 Koszul 符号。
+
+  \item \med \textbf{超迹的符号循环性与超维数乘法性}：在紧闭超范畴 $\mathbf{FdSVect}_k$ 中，设齐次线性映射 $f : V \to W$ 与 $g : W \to V$ 满足 $|f| + |g| = \bar{0}$（故 $g \circ f$ 与 $f \circ g$ 皆为偶态射）。（1）通过块矩阵展开或直接借助 $\SVect_k$ 的 Koszul 编织 $\sigma$ 证明\textbf{超迹的符号循环性}：
+  \[
+    \operatorname{str}(g \circ f) = (-1)^{|f||g|} \operatorname{str}(f \circ g),
+  \]
+  并解释为何当 $f, g$ 均为奇态射时出现负号；（2）对任意偶态射 $f : V \to V$ 与 $g : W \to W$，证明 $\operatorname{str}(f \otimes g) = \operatorname{str}(f)\operatorname{str}(g)$，由此推出 $\operatorname{sdim}(V \otimes W) = \operatorname{sdim}(V)\operatorname{sdim}(W)$。
+
+  \item \hard \textbf{Day 卷积的单位律、对称性与幺半群结合律证明}：设 $(\cat{C}, \otimes_{\cat{C}}, I_{\cat{C}}, \gamma)$ 为小对称幺半 $\cat{V}$-范畴（$\cat{V}$ 为完备余完备对称闭幺半范畴）。（1）利用丰富余端与丰富米田引理完整证明 Day 卷积的左单位同构 $J_{\mathrm{Day}} \otimes_{\mathrm{Day}} F \iso F$ 与对称同构 $F \otimes_{\mathrm{Day}} G \iso G \otimes_{\mathrm{Day}} F$；（2）给出证明定理~\ref{thm:ch13-day-convolution}(3)~时，乘法 $\mu : F \otimes_{\mathrm{Day}} F \to F$ 的结合律如何精确等价于 Lax 幺半函子 $(F, \phi, \phi_0)$ 的结合相干六边形。
+
+  \item \codeex \textbf{Clifford 超代数 $Cl_2$ 数值实验与 Haskell \texttt{Day} 卷积}：（1）在 TypeScript 中基于本章 \texttt{SuperMap} 引擎，在 $\R^{2|2}$ 上构造 Clifford 超代数 $Cl_2$ 的两个奇生成元 $e_1, e_2$（满足 $e_1^2 = e_2^2 = -I_4$ 且 $e_1 e_2 = -e_2 e_1$），计算 $\operatorname{str}(e_1), \operatorname{str}(e_2), \operatorname{str}(e_1 e_2)$ 并编程验证超互换律 $(e_1 \otimes e_2) \circ (e_2 \otimes e_1) = -(e_1 e_2) \otimes (e_2 e_1)$；（2）在 Haskell 中为 \texttt{ZipList} 实现本章的 \texttt{DayMonoid} 实例，验证由此导出的 \texttt{pureFromDay} 与 \texttt{apFromDay} 与标准按位拉链应用函子完全一致，并实现 Day 卷积的对称同构 \texttt{swapDay :: Day f g a -> Day g f a} 与左单位消除 \texttt{elimLeft :: Functor f => Day Identity f a -> f a}。
+\end{exercises}

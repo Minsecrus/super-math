@@ -1,0 +1,511 @@
+\chapter{代数理论、算畴、正则范畴与局部可表示范畴}
+\label{ch:14}
+
+\begin{intuition}[从泛代数语法到良态范畴骨架：四重结构交响]
+  经过前十三章的探索，我们在 $\Set$、$\Grp$、$\Mod_R$、$\Ab$ 与 $\Sh(\cat{C}, J)$ 等具体范畴中反复目睹同样的奇迹：代数结构总有自由对象与满--单像分解，伴随函子似乎信手拈来，而 $\Top$ 却屡屡“不合群”。这背后隐藏着怎样的统一骨架？本章揭示支撑现代泛代数与良态范畴论的四根顶梁柱：
+  \begin{enumerate}[leftmargin=2em]
+    \item \textbf{Lawvere 理论与草图}：摆脱繁琐的生成元与等式表示，把一整套代数运算封装为保有限积范畴 $\cat{T}$，让模型化作保积函子，并与有限元单子建立精确等价；
+    \item \textbf{多范畴与算畴（Operads）}：当张量积不再允许随意复制或丢弃变量（如线性代数、李代数与拓扑环路空间），用带多个输入槽的树状运算接管舞台；
+    \item \textbf{正交分解系统、正则与 Barr-正合范畴}：提炼“像分解”与“按等价关系作商”的最小公理，把代数簇、阿贝尔范畴与 Topos 收归同一底座；
+    \item \textbf{过滤余极限与局部可表示范畴}：刻画“万物皆由有限可表示砖块粘成”的良态宇宙，使伴随函子定理摆脱解集检验，并彻底看清 $\Top$ 为何与众不同。
+  \end{enumerate}
+\end{intuition}
+
+% ============================================================================
+\section{Lawvere 理论与有限积草图}
+\label{sec:ch14-lawvere}
+
+在经典 Birkhoff 泛代数中，一个代数理论由“运算符号集（signature）+ 等式公理集”给出。然而，同一个群理论既可以用 $(m, e, i)$ 表示，也可以只用一个二元除法 $x/y = xy^{-1}$ 表示——宛如用不同坐标系描述同一几何流形。1963 年，F.~William Lawvere 在其博士论文中实现了泛代数的“无坐标革命”：\textbf{代数理论本身就是一个具有有限积的范畴，而代数模型不过是保有限积函子（函子语义，functorial semantics）！}
+
+\begin{definition}[Lawvere 理论与模型范畴]
+  \label{def:ch14-lawvere-theory}
+  记 $\FinSet_{\mathrm{sk}}$ 为有限集范畴的骨架，其对象为 $\mathbf{n} = \{1, \dots, n\}$（$n \in \N$）。因 $\FinSet_{\mathrm{sk}}$ 中 $\mathbf{n} = \coprod_{i=1}^n \mathbf{1}$，对偶范畴 $\FinSet_{\mathrm{sk}}\op$ 正是由单个对象 $1$ 自由生成的有限积范畴（对象 $n$ 即 $n$ 重积 $1^n$）。
+
+  \idxtarget{idx:lawvere_theory}一个\textbf{（单类）Lawvere 理论（Lawvere theory）}是小范畴 $\cat{T}$ 配备对象恒等且严格保有限积的函子 $I : \FinSet_{\mathrm{sk}}\op \to \cat{T}$。由此 $\Obj(\cat{T}) = \N$，$n \iso 1^n$ 带典范投影 $\pi_1, \dots, \pi_n : n \to 1$：
+  \begin{itemize}[leftmargin=1.8em]
+    \item 态射 $\omega \in \cat{T}(n, 1)$ 代表\textbf{$n$ 元导出运算}（模去等式公理后的 $n$ 变量项）；
+    \item 态射 $\langle \omega_1, \dots, \omega_m \rangle \in \cat{T}(n, m) \iso \cat{T}(n, 1)^m$ 代表 $m$ 个 $n$ 元运算的元组，态射复合正是\textbf{项的代入（substitution）}。
+  \end{itemize}
+  对任意具有限积的范畴 $\cat{E}$，一个\textbf{$\cat{E}$ 中的 $\cat{T}$-模型}是保有限积函子 $M : \cat{T} \to \cat{E}$；模型态射是自然变换，组成满子范畴 $\Mod(\cat{T}, \cat{E}) = \mathrm{FP}(\cat{T}, \cat{E}) \subseteq [\cat{T}, \cat{E}]$。当 $\cat{E} = \Set$ 时简记 $\Mod(\cat{T}) := \Mod(\cat{T}, \Set)$，其遗忘函子为 $U_{\cat{T}} : \Mod(\cat{T}) \to \Set,\; M \mapsto M(1)$。
+\end{definition}
+
+一个 $\cat{T}$-模型 $M : \cat{T} \to \cat{E}$ 将对象 $1$ 映为载体 $X = M(1)$，因保积而自动给出 $M(n) \iso X^n$，并将抽象运算 $\omega : n \to 1$ 解释为 $M(\omega) : X^n \to X$，函子复合性自动强制所有等式成立。更换目标范畴 $\cat{E}$ 立刻催生跨领域对象：$\Mod(\cat{T}_{\Grp}, \Top)$ 是\textbf{拓扑群}，$\Mod(\cat{T}_{\Grp}, \mathbf{Diff})$ 是\textbf{李群}，而由 Eckmann--Hilton 论证可知 $\Mod(\cat{T}_{\Grp}, \Grp) \eqv \Ab$（群中的群对象恰为阿贝尔群）！
+
+\begin{example}[六类经典 Lawvere 理论]
+  \label{ex:ch14-lawvere-examples}
+  一般地，若 $\cat{V}$ 为等式代数簇，其 Lawvere 理论等价于有限生成自由代数满子范畴的对偶 $\cat{T} \eqv (\cat{V}_{\mathrm{fg,free}})\op$（满足 $\cat{T}(n, 1) \iso F(n)$）：
+  \begin{enumerate}[leftmargin=2em]
+    \item \textbf{幺半群 $\cat{T}_{\Mon}$}：$\cat{T}_{\Mon}(n, 1)$ 为 $\{x_1, \dots, x_n\}$ 上的自由幺半群（所有有限字），$0 \to 1$ 对应空字；
+    \item \textbf{群 $\cat{T}_{\Grp}$}：$\cat{T}_{\Grp}(n, 1) \iso F_{\Grp}(x_1, \dots, x_n)$（既约字），复合即代入并约化；
+    \item \textbf{环与交换环 $\cat{T}_{\Ring}, \cat{T}_{\CRing}$}：$\cat{T}_{\Ring}(n, 1) \iso \Z\langle x_1, \dots, x_n \rangle$，$\cat{T}_{\CRing}(n, 1) \iso \Z[x_1, \dots, x_n]$；
+    \item \textbf{左 $R$-模 $\cat{T}_{\Mod_R}$}：对环 $R$，$\cat{T}_{\Mod_R}(n, 1) \iso R^n$，故 $\cat{T}_{\Mod_R}(n, m) \iso \Mat_{m \times n}(R)$（复合即矩阵乘法）！保积函子 $\Mat_R \to \Set$ 恰好赋予载体左 $R$-模结构；
+    \item \textbf{布尔代数 $\cat{T}_{\mathbf{Bool}}$}：$n$ 元自由布尔代数有 $2^{2^n}$ 个元素（所有布尔函数 $\{0,1\}^n \to \{0,1\}$），故 $\cat{T}_{\mathbf{Bool}}(n, m) \iso \Set(2^n, 2^m)$，等价于 $\FinSet$ 中幂集对象 $2^n$ 所成满子范畴；
+    \item \textbf{带基点集合 $\cat{T}_{\Set_*}$}：$\cat{T}_{\Set_*}(n, 1) \iso \{*, x_1, \dots, x_n\}$（$0$-元常数 $*$ 与 $n$ 个投影）。
+  \end{enumerate}
+\end{example}
+
+第 7 章用\textbf{单子}与 Eilenberg--Moore 代数刻画代数结构，而 Lawvere 理论仅允许\textbf{有限元}运算（排除紧 Hausdorff 空间对应的无穷元超滤子单子 $\beta$）。只要把单子限制为\textbf{有限元单子}，两大框架便精确等价！
+
+\begin{theorem}[Linton--Lawvere 对应定理]
+  \label{thm:ch14-linton-lawvere}
+  \idxtarget{idx:filtered_colimit}称 $\Set$ 上的单子 $(T, \eta, \mu)$ 为\textbf{有限元单子（finitary monad）}，若 $T : \Set \to \Set$ 保持所有过滤余极限（见第~\ref{sec:ch14-lpa}~节，等价于 $TX \iso \Colim_{S \subseteq_{\mathrm{fin}} X} TS$）。记 $\mathbf{Law}$ 为 Lawvere 理论及严格与结构函子交换的函子 $H : \cat{T}_1 \to \cat{T}_2$（即满足 $H \circ I_1 = I_2$，从而自动在对象上恒等并严格保持典范有限积）所成范畴，$\mathbf{Mnd}_{\mathrm{fin}}(\Set)$ 为 $\Set$ 上有限元单子及单子态射所成范畴，则存在范畴等价
+  \begin{align*}
+    \mathbf{Law} &\;\eqv\; \mathbf{Mnd}_{\mathrm{fin}}(\Set), \\
+    \Mod(\cat{T}, \Set) &\;\eqv\; \Set^{T_{\cat{T}}},
+  \end{align*}
+  其中后者在遗忘至 $\Set$ 上严格相容。
+\end{theorem}
+
+\begin{proof}
+  分三步构造互逆等价并验证单子性：
+  \begin{enumerate}[leftmargin=1.8em]
+    \item \textbf{单子 $\to$ 理论（$\Phi$）}：给定有限元单子 $T$，取其 Kleisli 范畴 $\Set_T$ 限制在有限集骨架 $\FinSet_{\mathrm{sk}}$ 上的满子范畴的对偶 $\cat{T}_T := (\Set_T|_{\FinSet_{\mathrm{sk}}})\op$，则 $\cat{T}_T(n, m) = \Set(\mathbf{m}, T\mathbf{n}) \iso (T\mathbf{n})^m$。因自由函子 $F_T : \Set \to \Set_T$ 保余积，对偶后诱导 $I : \FinSet_{\mathrm{sk}}\op \to \cat{T}_T$ 严格保有限积，故 $\cat{T}_T$ 为 Lawvere 理论。
+    \item \textbf{理论 $\to$ 单子（$\Psi$）}：给定 $\cat{T}$，先造遗忘函子 $U_{\cat{T}} : \Mod(\cat{T}) \to \Set$ 的左伴随 $F_{\cat{T}}$。对有限集 $\mathbf{n}$，可表函子 $\cat{T}(n, -)$ 自动保有限积，由米田引理对任意 $M \in \Mod(\cat{T})$ 有自然双射
+    \begin{align*}
+      \Mod(\cat{T})(\cat{T}(n, -), M) &\iso M(n) \iso M(1)^n \\
+      &\iso \Set(\mathbf{n}, U_{\cat{T}} M),
+    \end{align*}
+    故 $F_{\cat{T}}(\mathbf{n}) = \cat{T}(n, -)$。对一般集合 $X = \Colim_{S \subseteq_{\mathrm{fin}} X} S$，在 $[\cat{T}, \Set]$ 中逐点定义 $F_{\cat{T}}(X) := \Colim_{S \subseteq_{\mathrm{fin}} X} \cat{T}(|S|, -)$。由定理~\ref{thm:ch14-finlim-filtered}，\textbf{$\Set$ 中有限积与过滤余极限可交换}，故 $F_{\cat{T}}(X)$ 仍保有限积且 $F_{\cat{T}} \adj U_{\cat{T}}$！诱导单子 $T_{\cat{T}} := U_{\cat{T}} F_{\cat{T}}$ 满足 $T_{\cat{T}}(X) \iso \Colim_{S \subseteq_{\mathrm{fin}} X} \cat{T}(|S|, 1)$，自动为有限元单子。
+    \item \textbf{单子性与互逆}：检验第 7 章 Beck 单子性定理：（a）若自然变换 $\alpha : M \Rightarrow N$ 的分量 $\alpha_1$ 双射，由 $M(n) \iso M(1)^n$ 知全部 $\alpha_n$ 双射，故 $U_{\cat{T}}$ 反射同构；（b）分裂余等化子是绝对余极限，自动被 $\Set$ 中的有限幂函子 $(-)^n$ 保持，故 $U_{\cat{T}}$ 创造 $U_{\cat{T}}$-分裂余等化子，得 $\Mod(\cat{T}) \eqv \Set^{T_{\cat{T}}}$。最后，$\cat{T}_{T_{\cat{T}}}(n, 1) = T_{\cat{T}}(\mathbf{n}) = \cat{T}(n, 1)$ 给出 $\Phi\Psi(\cat{T}) \iso \cat{T}$；由 $T$ 保过滤余极限得 $T(X) \iso \Colim_{S \subseteq_{\mathrm{fin}} X} TS = T_{\cat{T}_T}(X)$，即 $\Psi\Phi(T) \iso T$。\qedhere
+  \end{enumerate}
+\end{proof}
+
+Lawvere 理论要求一切运算皆\textbf{全定义（total）}；若运算只定义在由等式约束切出的拉回子集上（如\textbf{小范畴}中的复合 $\circ$），则需 Ehresmann 的\textbf{草图（sketches）}：
+
+\begin{definition}[有限积草图与有限极限草图（Ehresmann）]
+  \label{def:ch14-sketches}
+  \idxtarget{idx:sketch}一个\textbf{草图（sketch）}为三元组 $\cat{S} = (\cat{A}, \mathcal{L}, \mathcal{K})$，其中 $\cat{A}$ 为小范畴，$\mathcal{L}$ 为 $\cat{A}$ 中一族指定锥，$\mathcal{K}$ 为一族指定余锥。模型 $M : \cat{A} \to \cat{E}$ 是将 $\mathcal{L}$ 中锥映为极限锥、将 $\mathcal{K}$ 中余锥映为余极限余锥的函子。
+  \begin{itemize}[leftmargin=1.8em]
+    \item 若 $\mathcal{K} = \emptyset$ 且 $\mathcal{L}$ 仅含有限离散锥，称\textbf{有限积草图（FP-sketch）}（多类代数理论）；
+    \item 若 $\mathcal{K} = \emptyset$ 且 $\mathcal{L}$ 仅含有限锥，称\textbf{有限极限草图（FL-sketch / 实质代数理论）}，能用拉回或等化子刻画偏定义运算的定义域！
+  \end{itemize}
+\end{definition}
+
+\begin{example}[小范畴是有限极限草图的模型，却不是 Lawvere 理论的模型]
+  \label{ex:ch14-cat-sketch}
+  构造有限极限草图 $\cat{S}_{\Cat} = (\cat{A}, \mathcal{L}, \emptyset)$：在 $\cat{A}$ 中放入对象 $C_0$（对象）、$C_1$（态射）、$C_2$（可复合对）、$C_3$（可复合三元组），态射 $d_0, d_1 : C_1 \to C_0$、$i : C_0 \to C_1$ 与 $m : C_2 \to C_1$，在 $\mathcal{L}$ 中指定拉回锥 $C_2 = C_1 \times_{C_0} C_1$ 与 $C_3 = C_1 \times_{C_0} C_1 \times_{C_0} C_1$，并施加结合律与单位律等式。则 $\Mod(\cat{S}_{\Cat}, \Set) \eqv \Cat$，且对任意具有限极限范畴 $\cat{E}$，$\Mod(\cat{S}_{\Cat}, \cat{E})$ 恰为\textbf{内部范畴}！因为 $m$ 的定义域本质依赖拉回 $C_2$，$\Cat$ 无法被任何 Lawvere 理论刻画。
+\end{example}
+
+% ============================================================================
+\section{多范畴与算畴（Operads）}
+\label{sec:ch14-operads}
+
+Lawvere 理论依赖笛卡尔积，从而隐含变量\textbf{复制}（$\Delta : X \to X \times X$）与\textbf{丢弃}（$! : X \to 1$）。但在向量空间张量积 $(\Vect_k, \otimes_k, k)$、链复形或拓扑空间中，对角与丢弃不复存在，此时需要仅刻画“\textbf{多输入单输出复合树}”的语言——Lambek（1969）的\textbf{多范畴}与 May（1972）的\textbf{算畴（operad）}。
+
+\begin{definition}[多范畴与算畴（平面与对称）]
+  \label{def:ch14-multicat-operad}
+  \idxtarget{idx:multicategory}一个\textbf{多范畴（multicategory）} $\cat{M}$ 包含对象（颜色）类 $\Obj(\cat{M})$、对任意有限输入列表 $(A_1, \dots, A_n)$（$n \ge 0$）与输出 $B$ 的\textbf{多态射}集 $\cat{M}(A_1, \dots, A_n; B)$（记作 $f : A_1, \dots, A_n \to B$）、恒等多态射 $1_A \in \cat{M}(A; A)$，以及\textbf{算畴复合（树状嫁接）}：对 $g : B_1, \dots, B_k \to C$ 与 $f_i : A_{i,1}, \dots, A_{i,n_i} \to B_i$（$1 \le i \le k$），给出
+  \[
+    \gamma(g; f_1, \dots, f_k) : A_{1,1}, \dots, A_{k,n_k} \longrightarrow C,
+  \]
+  满足\textbf{结合律}（三层平面树的两种嫁接次序相等）与\textbf{单位律} $\gamma(1_B; f) = f$、$\gamma(g; 1_{B_1}, \dots, 1_{B_k}) = g$。
+
+  一个\textbf{平面算畴（plain operad）} $\cat{O}$ 即\textbf{单对象多范畴}：由 $n$-元运算对象 $\cat{O}(n)$（$n \ge 0$）、单位 $\eta : I \to \cat{O}(1)$ 及复合
+  \begin{align*}
+    \gamma : \cat{O}(k) \otimes \cat{O}(n_1) &\otimes \dots \otimes \cat{O}(n_k) \\
+    &\longrightarrow \cat{O}(n_1 + \dots + n_k)
+  \end{align*}
+  构成（取丰富于任意对称幺半范畴 $(\cat{V}, \otimes, I)$，如 $\Set, \Vect_k, \Top, \Ch_k$）。若每个 $\cat{O}(n)$ 还配备与 $\gamma$ 等变的对称群 $S_n$ 右作用（重排输入槽），则称为\textbf{对称算畴（symmetric operad）}。
+\end{definition}
+
+算畴复合 $\gamma(g; f_1, f_2)$ 的几何本质一目了然——将子树 $f_1, f_2$ 的树根嫁接到 $g$ 的输入叶子上形成一棵更大的树：
+
+% @md-diagram-start
+% ```mermaid
+% flowchart TD
+%     A1((A1)) --> f1["f1"]
+%     A2((A2)) --> f1
+%     A3((A3)) --> f2["f2"]
+%     A4((A4)) --> f2
+%     A5((A5)) --> f2
+%     f1 -->|"B1"| g["g"]
+%     f2 -->|"B2"| g
+%     g --> C((C))
+% ```
+% @md-diagram-end
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[>=Stealth, thick,
+  opnode/.style={draw=catNavy, fill=catBgThm, rounded corners=3pt, minimum width=0.95cm, minimum height=0.52cm, font=\small\bfseries}]
+  \node[opnode] (f1) at (0, 1.3) {$f_1$};
+  \node[opnode] (f2) at (2.4, 1.3) {$f_2$};
+  \node[opnode] (g)  at (1.2, 0.0) {$g$};
+  \draw[catSlate] (-0.55, 2.1) node[above, font=\scriptsize] {$A_{1,1}$} -- (f1.130);
+  \draw[catSlate] (0.55, 2.1) node[above, font=\scriptsize] {$A_{1,2}$} -- (f1.50);
+  \draw[catSlate] (1.65, 2.1) node[above, font=\scriptsize] {$A_{2,1}$} -- (f2.135);
+  \draw[catSlate] (2.4, 2.1) node[above, font=\scriptsize] {$A_{2,2}$} -- (f2.90);
+  \draw[catSlate] (3.15, 2.1) node[above, font=\scriptsize] {$A_{2,3}$} -- (f2.45);
+  \draw[catNavy, ->] (f1.south) -- node[below left=1pt, fill=white, inner sep=1pt, font=\scriptsize] {$B_1$} (g.135);
+  \draw[catNavy, ->] (f2.south) -- node[below right=1pt, fill=white, inner sep=1pt, font=\scriptsize] {$B_2$} (g.45);
+  \draw[catNavy, ->] (g.south) -- (1.2, -0.85) node[below, font=\scriptsize] {$C$};
+  \node[font=\large\bfseries, catTeal] at (4.2, 0.6) {$\longmapsto$};
+  \node[opnode, minimum width=2.2cm] (comp) at (6.5, 0.6) {$\gamma(g; f_1, f_2)$};
+  \draw[catSlate] (5.3, 1.9) node[above, font=\scriptsize] {$A_{1,1}$} -- (comp.155);
+  \draw[catSlate] (5.9, 1.9) node[above, font=\scriptsize] {$A_{1,2}$} -- (comp.125);
+  \draw[catSlate] (6.5, 1.9) node[above, font=\scriptsize] {$A_{2,1}$} -- (comp.90);
+  \draw[catSlate] (7.1, 1.9) node[above, font=\scriptsize] {$A_{2,2}$} -- (comp.55);
+  \draw[catSlate] (7.7, 1.9) node[above, font=\scriptsize] {$A_{2,3}$} -- (comp.25);
+  \draw[catNavy, ->] (comp.south) -- (6.5, -0.8) node[below, font=\scriptsize] {$C$};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
+\begin{proposition}[幺半范畴诱导可表多范畴]
+  \label{prop:ch14-monoidal-multicat}
+  任意幺半范畴 $(\cat{C}, \otimes, I, \alpha, \lambda, \rho)$ 皆诱导一个底多范畴 $\cat{M}_{\cat{C}}$：对象与 $\cat{C}$ 相同，多态射集为
+  \[
+    \cat{M}_{\cat{C}}(A_1, \dots, A_n; B) \;:=\; \cat{C}(A_1 \otimes \dots \otimes A_n, B)
+  \]
+  （空张量积取 $I$，多重张量积按左结合加括号）。若 $\cat{C}$ 对称，则 $\cat{M}_{\cat{C}}$ 亦具兼容对称群作用。
+\end{proposition}
+
+\begin{proof}
+  令 $1_A := \id_A$。对 $g : B_1 \otimes \dots \otimes B_k \to C$ 及 $f_i : A_{i,1} \otimes \dots \otimes A_{i,n_i} \to B_i$，由第 12 章 Mac Lane 相干定理，存在唯一由 $\alpha, \lambda, \rho$ 及其逆生成的典范重括号同构
+  \[
+    \alpha_{\mathrm{can}} : A_{1,1} \otimes \dots \otimes A_{k,n_k} \xrightarrow{\;\iso\;} \bigotimes_{i=1}^k \Big(\bigotimes_{j=1}^{n_i} A_{i,j}\Big),
+  \]
+  据此定义 $\gamma(g; f_1, \dots, f_k) := g \circ (f_1 \otimes \dots \otimes f_k) \circ \alpha_{\mathrm{can}}$。左右单位律由 $\id_B \circ f = f$、$g \circ (\id_{B_1} \otimes \dots \otimes \id_{B_k}) = g$ 及 $\alpha_{\mathrm{can}}$ 唯一性立得。对三层复合，利用 $\otimes$ 的双函子互换律与 $\alpha_{\mathrm{can}}$ 的自然性将所有相干同构推至最右端，再由 Mac Lane 相干定理知两条路径合成的典范重括号同构必然相等，故结合律严格成立。
+\end{proof}
+
+反之并非所有多范畴都来自幺半范畴（无需预先存在张量积对象来“表出”多态射）；正因如此，多范畴是比幺半范畴更灵活的框架。
+
+\begin{example}[算畴的四大典范世界]
+  \label{ex:ch14-operad-examples}
+  \begin{enumerate}[leftmargin=2em]
+    \item \textbf{自同态算畴与算畴代数}：对闭对称幺半范畴 $\cat{V}$ 中对象 $X$，定义其\textbf{$\cat{V}$-自同态算畴} $\mathcal{E}\mathrm{nd}_X(n) := [X^{\otimes n}, X]$（其底 $\Set$-算畴为 $\cat{V}(X^{\otimes n}, X)$，复合由普通复合与张量积给出，$S_n$ 置换因子）。对象 $X$ 上的\textbf{$\cat{O}$-代数}结构正是一条算畴态射 $\cat{O} \to \mathcal{E}\mathrm{nd}_X$（类比群表示 $G \to \Aut(V)$）！
+    \item \textbf{三大经典线性算畴（丰富于 $\Vect_k$）}：\textbf{结合算畴} $\mathsf{Ass}(n) = k[S_n]$（平面版 $\mathsf{Ass}(n) = k$），代数为结合幺代数；\textbf{交换算畴} $\mathsf{Com}(n) = k$（平凡 $S_n$-作用），代数为交换代数；\textbf{李算畴} $\mathsf{Lie}$ 由反对称括号 $[-,-]$ 模去 Jacobi 恒等式生成，满足 $\mathsf{Lie}(0) = 0$ 且对 $n \ge 1$ 有 $\dim_k \mathsf{Lie}(n) = (n-1)!$，代数为李代数！
+    \item \textbf{小 $n$-圆盘算畴 $E_n$（Boardman--Vogt \& May）}：在 $\Top$ 中，$E_n(k)$ 是 $k$ 个内部互不相交的 $n$ 维圆盘 $D^n$ 沿保定向平移缩放嵌入外层 $D^n$ 的构型空间，$\gamma$ 即套娃式圆盘嵌套！$E_1$（小区间）刻画\textbf{$A_\infty$-空间}，其群状（grouplike）代数识别一重环路空间 $\Omega X$；$E_2(k)$（小 2-圆盘）的基本群是纯辫群 $P_k$，模去 $S_k$ 对称作用后的 $E_2(k)/S_k$ 基本群为辫群 $B_k$，刻画\textbf{辫幺半结构}与二重环路空间 $\Omega^2 X$；$E_\infty = \Colim_n E_n$ 刻画\textbf{同伦交换代数}，其群状代数识别无穷环路空间（May 识别定理）！
+    \item \textbf{抽象语法树（AST）与接线图}：多元构造子签名自由生成的算畴恰由\textbf{有根平面树（AST）}组成，$\gamma$ 即子树替换（宏展开）；应用范畴论中开放动力系统的\textbf{接线图（wiring diagrams）}也构成彩色算畴，其代数即具体动力学方程。
+  \end{enumerate}
+\end{example}
+
+% ============================================================================
+\section{正交分解系统与正则 / Barr-正合范畴}
+\label{sec:ch14-regular-exact}
+
+在 $\Set$ 中任意映射皆分解为满射接单射；在阿贝尔范畴（第 10 章）中总有 $\Coim(f) \iso \Img(f)$。背后的纯范畴核心正是\textbf{正交分解系统}与\textbf{正则范畴}。
+
+\begin{definition}[正交分解系统（OFS）]
+  \label{def:ch14-ofs}
+  \idxtarget{idx:ofs}在范畴 $\cat{C}$ 中，称态射 $e : A \to B$ \textbf{左正交}于 $m : X \to Y$（记 $e \perp m$），若对任意交换方框 $m \circ u = v \circ e$，皆存在\textbf{唯一}对角提升 $d : B \to X$ 使两个三角形同时交换：
+  \[
+  \begin{adjustbox}{max width=\linewidth}
+  \begin{tikzcd}[column sep=2.5em, row sep=2.0em]
+    A \ar[r, "u"] \ar[d, "e"'] & X \ar[d, "m"] \\
+    B \ar[r, "v"'] \ar[ur, dashed, "{\exists!\, d}"{description, fill=white, inner sep=1pt}] & Y
+  \end{tikzcd}
+  \end{adjustbox}
+  \]
+  称态射类对 $(\mathcal{E}, \mathcal{M})$ 为 $\cat{C}$ 上的\textbf{正交分解系统（OFS）}，若：（1）$\mathcal{E}, \mathcal{M}$ 均含全部同构且各自对复合封闭；（2）每条态射 $f$ 皆可分解为 $f = m \circ e$（$e \in \mathcal{E},\; m \in \mathcal{M}$）；（3）对一切 $e \in \mathcal{E},\; m \in \mathcal{M}$ 恒有 $e \perp m$。
+\end{definition}
+
+正交提升的唯一性带来高度刚性（习题~14.2）：必有 $\mathcal{E} \cap \mathcal{M} = \mathrm{Iso}(\cat{C})$；两类互相唯一决定（$\mathcal{E} = {}^\perp\mathcal{M},\; \mathcal{M} = \mathcal{E}^\perp$）；分解在\textbf{唯一同构}意义下唯一；$\mathcal{M}$ 对拉回与极限封闭，$\mathcal{E}$ 对推出与余极限封闭。
+
+\begin{example}[四类经典正交分解系统]
+  \label{ex:ch14-ofs-examples}
+  \begin{itemize}[leftmargin=1.8em]
+    \item $\Set$ 中的 $(\mathrm{Surj}, \mathrm{Inj})$（满射，单射）；
+    \item $\Grp$、任意 Lawvere 模型范畴 $\Mod(\cat{T})$ 与初等 Topos（第 11 章）中的 $(\mathrm{RegEpi}, \mathrm{Mono})$（正则满态射，单态射）；
+    \item 任意阿贝尔范畴（第 10 章）中的 $(\mathrm{Epi}, \mathrm{Mono})$（因每个满态射都是其核的余核，自动正则）；
+    \item $\Cat$ 中的 $(\mathrm{BO}, \mathrm{FF})$（对象上双射的函子，满忠实函子）——任意函子 $F : \cat{C} \to \cat{D}$ 皆可典范分解为 $\cat{C} \xrightarrow{\mathrm{BO}} \cat{I}_F \xrightarrow{\mathrm{FF}} \cat{D}$！
+  \end{itemize}
+\end{example}
+
+\begin{definition}[正则范畴（Regular Category）]
+  \label{def:ch14-regular}
+  \idxtarget{idx:regular_cat}回忆\textbf{正则满态射}即某对平行态射的余等化子；态射 $f : A \to B$ 的\textbf{核对（kernel pair）}是 $f$ 沿自身的拉回 $k_1, k_2 : R_f = A \times_B A \rightrightarrows A$。称范畴 $\cat{C}$ 为\textbf{正则范畴（regular category）}，若：
+  \begin{enumerate}[leftmargin=2em]
+    \item $\cat{C}$ 具有所有有限极限（故每条态射皆有核对）；
+    \item 每条核对 $(k_1, k_2)$ 都存在余等化子；
+    \item 正则满态射\textbf{对拉回稳定}：任意正则满态射沿任意态射的拉回仍是正则满态射。
+  \end{enumerate}
+\end{definition}
+
+\begin{theorem}[正则范畴中的像分解定理]
+  \label{thm:ch14-regular-image}
+  在任意正则范畴 $\cat{C}$ 中，$(\mathrm{RegEpi}, \mathrm{Mono})$ 构成\textbf{拉回稳定的正交分解系统}。特别地，每条态射 $f : A \to B$ 皆有唯一同构意义下唯一的\textbf{像分解} $A \xrightarrow{e} \Img(f) \xrightarrow{m} B$（$e \in \mathrm{RegEpi},\; m \in \mathrm{Mono}$），其中 $e$ 是 $f$ 的核对的余等化子。
+\end{theorem}
+
+\begin{proof}
+  分三步严格证明：
+  \begin{enumerate}[leftmargin=1.8em]
+    \item \textbf{正交性 $\mathrm{RegEpi} \perp \mathrm{Mono}$}：设 $e : A \twoheadrightarrow B$ 是 $p_1, p_2 : K \rightrightarrows A$ 的余等化子，$m : X \hookrightarrow Y$ 单且 $m \circ u = v \circ e$。则 $m \circ u \circ p_1 = v \circ e \circ p_1 = v \circ e \circ p_2 = m \circ u \circ p_2$；因 $m$ 单得 $u \circ p_1 = u \circ p_2$。由余等化子泛性质得唯一 $d : B \to X$ 使 $d \circ e = u$；又 $m \circ d \circ e = m \circ u = v \circ e$，由 $e$ 满消去 $e$ 即得 $m \circ d = v$。
+    \item \textbf{像分解存在且 $m$ 单}：给定 $f : A \to B$，取核对 $k_1, k_2 : R_f \rightrightarrows A$ 及其余等化子 $e : A \twoheadrightarrow I$。因 $f \circ k_1 = f \circ k_2$ 得唯一 $m : I \to B$ 使 $f = m \circ e$。为证 $m$ 单，取 $m$ 的核对 $r_1, r_2 : P \rightrightarrows I$，只需证 $r_1 = r_2$。利用正则满态射的拉回稳定性做两次拉回（先沿 $r_1$ 拉回 $e$ 得 $q_1 : Q_1 \twoheadrightarrow P$ 与 $a_1 : Q_1 \to A$，再沿 $r_2 \circ q_1$ 拉回 $e$ 得 $q_2 : Q_2 \twoheadrightarrow Q_1$ 与 $a_2 : Q_2 \to A$）：
+    \[
+    \begin{adjustbox}{max width=\linewidth}
+    \begin{tikzcd}[column sep=2.2em, row sep=1.8em]
+      Q_1 \ar[r, "a_1"] \ar[d, two heads, "q_1"'] & A \ar[d, two heads, "e"] \\
+      P \ar[r, "r_1"'] & I
+    \end{tikzcd}
+    \end{adjustbox}
+    \]
+    \[
+    \begin{adjustbox}{max width=\linewidth}
+    \begin{tikzcd}[column sep=2.4em, row sep=1.8em]
+      Q_2 \ar[r, "a_2"] \ar[d, two heads, "q_2"'] & A \ar[d, two heads, "e"] \\
+      Q_1 \ar[r, "{r_2 \circ q_1}"'] & I
+    \end{tikzcd}
+    \end{adjustbox}
+    \]
+    于是 $f \circ a_1 \circ q_2 = m \circ e \circ a_1 \circ q_2 = m \circ r_1 \circ q_1 \circ q_2 = m \circ r_2 \circ q_1 \circ q_2 = m \circ e \circ a_2 = f \circ a_2$。由核对 $(R_f, k_1, k_2)$ 的泛性质，存在唯一 $h : Q_2 \to R_f$ 使 $k_1 \circ h = a_1 \circ q_2$ 且 $k_2 \circ h = a_2$。两边左复合 $e$（因 $e \circ k_1 = e \circ k_2$）得
+    \begin{align*}
+      r_1 \circ q_1 \circ q_2 &= e \circ a_1 \circ q_2 = e \circ k_1 \circ h \\
+      &= e \circ k_2 \circ h = e \circ a_2 = r_2 \circ q_1 \circ q_2.
+    \end{align*}
+    因 $q_2, q_1$ 皆为正则满态射（故为满态射），依次右消去即得 $r_1 = r_2$，从而 $m$ 是单态射！
+    \item \textbf{$\mathrm{RegEpi}$ 对复合封闭}：设 $e_1 : A \twoheadrightarrow B$ 与 $e_2 : B \twoheadrightarrow C$ 为正则满态射，按第 2 步分解 $e_2 \circ e_1 = m \circ e$（$e \in \mathrm{RegEpi},\; m \in \mathrm{Mono}$）。由 $m \circ e = e_2 \circ e_1$ 与 $e_1 \perp m$ 得 $d_1 : B \to I$ 使 $d_1 \circ e_1 = e,\; m \circ d_1 = e_2$；再由 $m \circ d_1 = \id_C \circ e_2$ 与 $e_2 \perp m$ 得 $d_2 : C \to I$ 使 $d_2 \circ e_2 = d_1,\; m \circ d_2 = \id_C$。因 $m$ 单且 $m \circ (d_2 \circ m) = m$，故 $d_2 \circ m = \id_I$，$m$ 为同构，于是 $e_2 \circ e_1 = m \circ e$ 仍是正则满态射。
+  \end{enumerate}
+  单态射天然对复合与拉回封闭，而正则满态射按定义对拉回稳定，证毕。
+\end{proof}
+
+\begin{definition}[内部等价关系与 Barr-正合范畴]
+  \label{def:ch14-barr-exact}
+  \idxtarget{idx:barr_exact_cat}在具有限极限的范畴 $\cat{C}$ 中，单态射 $\langle r_1, r_2 \rangle : R \hookrightarrow A \times A$ 称为\textbf{内部等价关系}，若对任意对象 $X$，子集 $\cat{C}(X, R) \subseteq \cat{C}(X, A)^2$ 是等价关系。若该关系恰好是某条态射的核对（在正则范畴中等价于它是其余等化子的核对），则称其为\textbf{有效等价关系}。\textbf{Barr-正合范畴（Barr-exact category）}是指\textbf{所有内部等价关系都有效的正则范畴}。
+\end{definition}
+
+正则与 Barr-正合范畴构成了代数簇、阿贝尔范畴（Tierney 定理：阿贝尔 $\iff$ Barr-正合 + 加性）与 Grothendieck Topos（第 11 章 Giraud 定理：Barr-正合 + 不交泛余积 + 小生成集）的精确公共底座：
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \caption{正则与 Barr-正合范畴：横跨三大数学世界的公共底座}
+  \label{tab:ch14-regular-exact-map}
+  \begin{tabularx}{\linewidth}{@{}>{\hsize=0.88\hsize\raggedright\arraybackslash}X c c >{\hsize=1.12\hsize\raggedright\arraybackslash}X@{}}
+    \toprule
+    范畴家族 & 正则？ & Barr-正合？ & 刻画该家族的附加特征公理 \\
+    \midrule
+    Lawvere 代数簇 $\Mod(\cat{T})$ & 是 & 是 & 余完备 + 存在单个有限可表示正则投射生成元 \\
+    阿贝尔范畴（第 10 章） & 是 & 是 & \textbf{Tierney 定理}：Barr-正合 + 加性（$\Ab$-丰富） \\
+    初等 / Grothendieck Topos（第 11 章） & 是 & 是 & 不交拉回稳定余积 + 子对象分类子 / 小生成集 \\
+    偏序集 $\Pos$ / 拓扑空间 $\Top$ & 否 & 否 & 正则满态射（商映射）对拉回不稳定 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ============================================================================
+\section{过滤余极限与局部可表示 / 可及范畴}
+\label{sec:ch14-lpa}
+
+在代数中，任意群都是有限表示群的定向并（过滤余极限）。本节建立过滤余极限与局部可表示范畴理论，既完成定理~\ref{thm:ch14-linton-lawvere} 的关键拼图，又将第 6 章的伴随函子定理提炼至极致简洁。
+
+\begin{definition}[过滤范畴与过滤余极限]
+  \label{def:ch14-filtered}
+  称小范畴 $\cat{J}$ 为\textbf{过滤范畴（filtered category）}，若：（1）$\cat{J}$ 非空；（2）对任意对象 $j, j'$ 存在 $j \to k \leftarrow j'$；（3）对任意平行对 $u, v : j \rightrightarrows j'$ 存在 $w : j' \to k$ 使 $w \circ u = w \circ v$。特例：偏序集为过滤范畴当且仅当它是\textbf{有向偏序集}。以过滤范畴为指标的余极限称为\textbf{过滤余极限}。更一般地，对正则基数 $\lambda$，若任意态射数 $< \lambda$ 的图表 $D : \cat{K} \to \cat{J}$ 皆在 $\cat{J}$ 中有余锥，则称 $\cat{J}$ 为\textbf{$\lambda$-过滤范畴}（普通过滤即 $\aleph_0$-过滤）。
+\end{definition}
+
+在 $\Set$ 中，过滤余极限 $\Colim_{\cat{J}} F$ 等于不交并 $\coprod_{j} F(j)$ 模去关系 $(j, x) \sim (j', x') \iff \exists (j \xrightarrow{u} k \xleftarrow{v} j'),\; Fu(x) = Fv(x')$（过滤公理 2 与 3 自动保证传递性！）。由此导出集合范畴中最核心的交换定理：
+
+\begin{theorem}[$\Set$ 中有限极限与过滤余极限可交换]
+  \label{thm:ch14-finlim-filtered}
+  对任意有限范畴 $\cat{I}$、小过滤范畴 $\cat{J}$ 及函子 $D : \cat{I} \times \cat{J} \to \Set$，典范映射
+  \[
+    \Phi : \Colim_{j \in \cat{J}} \lim_{i \in \cat{I}} D(i, j) \xrightarrow{\;\iso\;} \lim_{i \in \cat{I}} \Colim_{j \in \cat{J}} D(i, j)
+  \]
+  是双射。
+\end{theorem}
+
+\begin{proof}
+  由第 5 章“积与等化子造极限定理”，只需对终对象、二元积与等化子三种形状分别验证 $\Phi$ 为双射：
+  \begin{enumerate}[leftmargin=1.8em]
+    \item \textbf{终对象（$\cat{I} = \emptyset$）}：因 $\cat{J}$ 非空且连通（公理 1、2），$\Colim_{\cat{J}} 1 \iso \pi_0(\cat{J}) \iso 1$。
+    \item \textbf{二元积（$\cat{I} = \{1, 2\}$）}：对 $F, G : \cat{J} \to \Set$，$\Phi([(j, (x, y))]) = ([(j, x)], [(j, y)])$。
+    \emph{满射性}：对 $([(j_1, x)], [(j_2, y)])$，由公理 2 取 $u_1 : j_1 \to k,\; u_2 : j_2 \to k$，即得原像 $[(k, (Fu_1(x), Gu_2(y)))]$。
+    \emph{单射性}：若 $[(j, x)] = [(j', x')]$ 且 $[(j, y)] = [(j', y')]$，取跨度 $j \xrightarrow{u_1} k_1 \xleftarrow{v_1} j'$（使 $Fu_1(x) = Fv_1(x')$）与 $j \xrightarrow{u_2} k_2 \xleftarrow{v_2} j'$（使 $Gu_2(y) = Gv_2(y')$）；由公理 2 取 $w_1 : k_1 \to k,\; w_2 : k_2 \to k$；对 $w_1 u_1, w_2 u_2 : j \rightrightarrows k$ 用公理 3 取 $t_1 : k \to k'$ 使之相等；再对 $t_1 w_1 v_1, t_1 w_2 v_2 : j' \rightrightarrows k'$ 用公理 3 取 $t_2 : k' \to k''$ 使之相等。令 $a = t_2 t_1 w_1 u_1,\; b = t_2 t_1 w_1 v_1$，即同时有 $Fa(x) = Fb(x')$ 与 $Ga(y) = Gb(y')$，故 $[(j, (x,y))] = [(j', (x',y'))]$！
+    \item \textbf{等化子（$\cat{I} = (\bullet \rightrightarrows \bullet)$）}：对 $\alpha, \beta : F \Rightarrow G$，记 $E(j) = \{x \in F(j) \mid \alpha_j(x) = \beta_j(x)\}$。
+    \emph{单射性}：若 $Fu(x) = Fv(x')$，因 $Fu, Fv$ 限制到 $E(j), E(j')$ 即为 $Eu, Ev$，故在 $\Colim E$ 中亦相等。
+    \emph{满射性}：若 $[(j, x)] \in \Colim F$ 满足 $[(j, \alpha_j(x))] = [(j, \beta_j(x))]$，则存在 $u, v : j \rightrightarrows k$ 使 $Gu(\alpha_j(x)) = Gv(\beta_j(x))$。由公理 3 取 $w : k \to k'$ 使 $wu = wv$，记 $t := wu = wv : j \to k'$。由自然性得
+    \begin{align*}
+      \alpha_{k'}(Ft(x)) &= Gt(\alpha_j(x)) = G(wu)(\alpha_j(x)) \\
+      &= G(wv)(\beta_j(x)) = Gt(\beta_j(x)) = \beta_{k'}(Ft(x)),
+    \end{align*}
+    故 $Ft(x) \in E(k')$，且 $\Phi([(k', Ft(x))]) = [(j, x)]$！\qedhere
+  \end{enumerate}
+\end{proof}
+
+\begin{remark}[有限极限一般\textbf{不}与普通余极限交换！]
+  \label{rem:ch14-nonfiltered-counter}
+  一旦丢掉过滤性，定理~\ref{thm:ch14-finlim-filtered} 立时失效：取二元积 $\cat{I} = \{1, 2\}$、离散二元余积 $\cat{J} = \{a, b\}$ 与常值单点函子 $D(i, j) = 1$，则
+  \begin{align*}
+    \Colim_j \lim_i D(i,j) &= (1 \times 1) \amalg (1 \times 1) \iso 2, \\
+    \lim_i \Colim_j D(i,j) &= (1 \amalg 1) \times (1 \amalg 1) \iso 4 \not\iso 2.
+  \end{align*}
+\end{remark}
+
+\begin{definition}[$\lambda$-可表示对象、可及范畴与局部可表示范畴]
+  \label{def:ch14-lpa}
+  \idxtarget{idx:locally_presentable_cat}设 $\lambda$ 为正则基数，$\cat{C}$ 为局部小范畴：
+  \begin{enumerate}[leftmargin=2em]
+    \item 若 $\cat{C}(X, -) : \cat{C} \to \Set$ 保持所有 $\lambda$-过滤余极限，称 $X$ 为\textbf{$\lambda$-可表示对象}（$\lambda = \aleph_0$ 时称\textbf{有限可表示 / 紧对象}）；
+    \item 若 $\cat{C}$ 具有一切 $\lambda$-过滤余极限，且存在小集合 $\cat{G}$ 的 $\lambda$-可表示对象使 $\cat{C}$ 中每对象皆为 $\cat{G}$ 中对象的 $\lambda$-过滤余极限，称 $\cat{C}$ 为\textbf{$\lambda$-可及范畴}（对某 $\lambda$ 成立即称\textbf{可及范畴}）；
+    \item 若 $\cat{C}$ 既为 $\lambda$-可及范畴又\textbf{余完备}，称 $\cat{C}$ 为\textbf{局部 $\lambda$-可表示范畴（LP）}（可证局部可表示范畴自动\textbf{完备}且\textbf{良幂}！）。
+  \end{enumerate}
+\end{definition}
+
+\begin{example}[局部可表示范畴全景与反例 $\Top$]
+  \label{ex:ch14-lpa-examples}
+  $\Set$（有限可表示对象 = 有限集）、$\Grp$、$\Mod_R$、$\Ring$ 及任意 Lawvere 理论或 FL-草图的模型范畴（有限可表示对象 = 有限生成且有限关系表示的代数）、$\Cat$ 与 $\Pos$ 皆为\textbf{局部有限可表示（lfp）}范畴；所有\textbf{Grothendieck Topos $\Sh(\cat{C}, J)$}（第 11 章 Giraud 定理）皆为局部可表示范畴（预层范畴为 lfp，层化反射对充分大 $\lambda$ 保 $\lambda$-过滤余极限）。然而\textbf{$\Top$ 绝非局部可表示范畴}（见下方误区警示）！
+\end{example}
+
+\begin{theorem}[Gabriel--Ulmer 对偶与局部可表示范畴伴随函子定理]
+  \label{thm:ch14-gu-aft}
+  \begin{enumerate}[leftmargin=2em]
+    \item \textbf{（Gabriel--Ulmer 定理）}范畴 $\cat{C}$ 为局部 $\lambda$-可表示范畴，当且仅当 $\cat{C} \eqv \mathrm{Lex}_\lambda(\cat{A}, \Set)$（其中 $\cat{A}$ 为 $\lambda$-可表示对象满子范畴对偶 $(\cat{C}_\lambda)\op$ 的一个小骨架，具备 $\lambda$-小极限）。对 $\lambda = \aleph_0$，lfp 范畴恰为有限极限草图的模型范畴。
+    \item \textbf{（伴随函子定理）}设 $F : \cat{C} \to \cat{D}$ 为局部可表示范畴间的函子，则：
+    \begin{itemize}[leftmargin=1.4em]
+      \item $F$ 是\textbf{左伴随} $\iff$ $F$ 保持所有小余极限；
+      \item $F$ 是\textbf{右伴随} $\iff$ $F$ 保持所有小极限\textbf{且是可及函子}（对某 $\lambda$ 保持 $\lambda$-过滤余极限）。
+    \end{itemize}
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}[核心证明（第 2 部分）]
+  \textbf{左伴随判定}：由 Gabriel--Ulmer 定理认同 $\cat{C} \eqv \mathrm{Lex}_\lambda(\cat{A}, \Set)$，其中 $y : \cat{A}\op \hookrightarrow \cat{C}$ 为小骨架包含，保 $\lambda$-小余极限。若 $F : \cat{C} \to \cat{D}$ 保所有小余极限，对任意 $D \in \cat{D}$ 令 $G(D) : \cat{A} \xrightarrow{y\op} \cat{C}\op \xrightarrow{F\op} \cat{D}\op \xrightarrow{\cat{D}(-, D)} \Set$，则 $G(D)$ 自动保 $\lambda$-小极限，从而落在 $\mathrm{Lex}_\lambda(\cat{A}, \Set) \eqv \cat{C}$ 中！将任意 $C \in \cat{C}$ 写为 $\lambda$-可表示对象的典范余极限 $C \iso \Colim_k y(A_k)$，由米田引理得
+  \begin{align*}
+    \cat{D}(FC, D) &\iso \lim_k \cat{D}(F(yA_k), D) = \lim_k G(D)(A_k) \\
+    &\iso \lim_k \cat{C}(yA_k, G(D)) \iso \cat{C}(C, G(D)),
+  \end{align*}
+  即 $F \adj G$！
+
+  \textbf{右伴随判定}：若 $L \adj R$，因 $\cat{D}$ 的生成集 $\cat{G}_{\cat{D}}$ 为小集合，可取充分大正则基数 $\mu$ 使 $\cat{C}, \cat{D}$ 皆局部 $\mu$-可表示且 $L(\cat{G}_{\cat{D}}) \subseteq \cat{C}_\mu$。对任意 $\mu$-过滤图表 $(C_i)$ 及 $G \in \cat{G}_{\cat{D}}$：
+  \begin{align*}
+    \cat{D}(G, R(\Colim C_i)) &\iso \cat{C}(LG, \Colim C_i) \iso \Colim \cat{C}(LG, C_i) \\
+    &\iso \Colim \cat{D}(G, RC_i) \iso \cat{D}(G, \Colim RC_i),
+  \end{align*}
+  由 $\cat{G}_{\cat{D}}$ 稠密得 $R(\Colim C_i) \iso \Colim R(C_i)$，故 $R$ 可及。反之，设 $\cat{C}$ 局部 $\lambda_{\cat{C}}$-可表示、$R$ 保小极限且 $\lambda$-可及，对任意 $D \in \cat{D}$ 取正则基数 $\mu \ge \max(\lambda, \lambda_{\cat{C}})$ 使 $D \in \cat{D}_\mu$（此时 $\cat{C}$ 亦局部 $\mu$-可表示）；因任一 $C = \Colim C_k$（$C_k \in \cat{C}_\mu$ 的 $\mu$-过滤余极限）满足 $RC \iso \Colim R(C_k)$，任何态射 $D \to RC$ 必穿过某个 $R(C_k)$ 分解，故本质小范畴 $\cat{C}_\mu$ 的小骨架自动提供第 6 章 Freyd 定理所需的\textbf{解集}，从而存在左伴随 $L \adj R$！
+\end{proof}
+
+\begin{pitfall}[代数结构与良态范畴中的三大陷阱]
+  \begin{enumerate}[leftmargin=1.8em]
+    \item \textbf{为何 $\Top$ 不是局部可表示范畴？} 对任意正则基数 $\lambda$，$\Top$ 中的 $\lambda$-可表示对象必为\textbf{离散空间}！以 Sierpinski 空间 $\mathbb{S} = \{0, 1\}$（仅 $\{1\}$ 开）为例：构造 Hausdorff 空间 $Y_0 = \lambda \cup \{a, b\}$（$\lambda \cup \{b\}$ 孤立，$a$ 的开邻域补集基数 $< \lambda$），对每个基数 $< \lambda$ 的子集 $A \subseteq \lambda$ 作商空间 $Y_A$ 将 $A \cup \{b\}$ 粘为一点 $[b]_A$。此时 $\{Y_A\}$ 构成 $\lambda$-有向图表且每个 $Y_A$ 皆为 Hausdorff 空间（故任意连续映射 $\mathbb{S} \to Y_A$ 必常值），但其过滤余极限 $\Colim_A Y_A$ 将整个 $\lambda \cup \{b\}$ 粘成一点，恰好同胚于 $\mathbb{S}$！因此 $\id_{\mathbb{S}}$ 无法通过任何 $Y_A$ 分解。由于离散空间对一切余极限封闭，非离散空间绝不能表为可表示对象的余极限！且 $\Top$ 中商映射对拉回不稳定，故 $\Top$ 连正则范畴都不是。
+    \item \textbf{为何 $(\mathrm{Epi}, \mathrm{Mono})$ 在 $\Ring$ 与 $\Top$ 中不是 OFS？} 任何 OFS 必满足 $\mathcal{E} \cap \mathcal{M} = \mathrm{Iso}$。然而在 $\Ring$ 中，包含 $\Z \hookrightarrow \Q$ 既是单态射又是满态射（任意环同态 $\Q \to R$ 由其在 $\Z$ 上取值唯一决定）却非同构！故 $(\mathrm{Epi}, \mathrm{Mono})$ 非 OFS（正确 OFS 是 $(\mathrm{RegEpi}, \mathrm{Mono}) = (\mathrm{Surj}, \mathrm{Inj})$）。同理，$\Top$ 中连续双射 $X_{\mathrm{disc}} \to X$ 同为满、单态射却非同胚。
+    \item \textbf{Lawvere 理论 vs 有限极限草图}：切勿试图用 Lawvere 理论刻画偏定义运算（如 $\Cat$ 的复合，需升至 FL-草图）或带析取公理的结构（如域论 $x=0 \lor \exists y.\, xy=1$，需升至几何草图与一般可及范畴）。
+  \end{enumerate}
+\end{pitfall}
+
+\begin{masterbox}[大师视界：从泛代数到 Topos 与高阶代数的统一架构]
+  \begin{itemize}[leftmargin=1.8em]
+    \item \textbf{横向统一}：代数簇 $\Mod(\cat{T})$、阿贝尔范畴（第 10 章）与 Grothendieck Topos（第 11 章）全部共享 Barr-正合性与局部可表示性；只需“保余极限即左伴随”，便能一键获得层化函子、自由代数函子与张量--Hom 伴随！
+    \item \textbf{纵向升维}：把 $\Set$-算畴换作拓扑/单纯算畴，即通往 Jacob Lurie《Higher Algebra》的\textbf{$\infty$-算畴}（$E_n$-代数统一结合、交换与同伦环路代数）；把局部可表示范畴升维为\textbf{可表示 $\infty$-范畴 $\mathrm{Pr}^L$}，定理~\ref{thm:ch14-gu-aft} 的伴随函子定理一字不差地继续成立！
+  \end{itemize}
+\end{masterbox}
+
+\begin{codemirror}[算畴表达式树与正则像分解实战（Haskell \& TypeScript）]
+  \textbf{Haskell 实现}（自由算畴作为多叉表达式树、树嫁接复合 \texttt{gamma} 与算畴代数求值）：
+\begin{haskellcode}
+-- 多叉有根树: 自由算畴中的 n-元导出运算 (叶子为输入槽)
+data OpTree op a = Slot a | Node op [OpTree op a]
+  deriving (Show, Eq)
+
+-- 算畴复合 gamma: 按输入槽编号将子树列表嫁接到外层树 g
+gamma :: OpTree op Int -> [OpTree op a] -> OpTree op a
+gamma (Slot i)    fs = fs !! i
+gamma (Node o ts) fs = Node o (map (`gamma` fs) ts)
+
+-- 算畴代数 O -> End(v): 用算符解释 alg 递归折叠求值
+evalAlg :: (op -> [v] -> v) -> OpTree op v -> v
+evalAlg _   (Slot v)    = v
+evalAlg alg (Node o ts) = alg o (map (evalAlg alg) ts)
+
+mapTree :: (a -> b) -> OpTree op a -> OpTree op b
+mapTree h (Slot x)    = Slot (h x)
+mapTree h (Node o ts) = Node o (map (mapTree h) ts)
+
+data Arith = Add | Mul deriving (Show, Eq)
+
+arithAlg :: Arith -> [Int] -> Int
+arithAlg Add xs = sum xs
+arithAlg Mul xs = product xs
+
+-- 外层 g(b0, b1) = b0 * b1; f0 = x0+x1, f1 = x2+x3
+-- 嫁接后在 [2, 3, 4, 5] 上求值: (2+3)*(4+5) = 45
+runDemo :: Int
+runDemo = evalAlg arithAlg (mapTree ([2, 3, 4, 5] !!) comp)
+  where g    = Node Mul [Slot 0, Slot 1]
+        f0   = Node Add [Slot 0, Slot 1]
+        f1   = Node Add [Slot 2, Slot 3]
+        comp = gamma g [f0, f1]
+\end{haskellcode}
+
+  \textbf{TypeScript 实现}（有限映射的 $(\mathrm{RegEpi}, \mathrm{Mono})$ 像分解、正交对角提升检验与有向过滤余极限）：
+\begin{tscode}
+// 有限映射 f: 0..dom-1 -> 0..cod-1 的正则像分解 A ->> Im(f) >-> B
+interface FinMap {
+  dom: number; cod: number; fn: (x: number) => number;
+}
+
+function imageFactorize(f: FinMap): { epi: FinMap; mono: FinMap } {
+  const valToCls = new Map<number, number>();
+  const repVal: number[] = [];
+  const epiTab: number[] = [];
+  for (let a = 0; a < f.dom; a++) {
+    const b = f.fn(a);
+    let cls = valToCls.get(b);
+    if (cls === undefined) {
+      cls = repVal.length; valToCls.set(b, cls); repVal.push(b);
+    }
+    epiTab.push(cls);
+  }
+  const k = repVal.length;
+  return {
+    epi:  { dom: f.dom, cod: k, fn: (a) => epiTab[a] },
+    mono: { dom: k, cod: f.cod, fn: (i) => repVal[i] }
+  };
+}
+
+// 正交提升 e perp m: 已知 m o u = v o e, 唯一构造对角 d: B -> X
+function diagonalLift(
+  e: FinMap, m: FinMap, u: FinMap, v: FinMap
+): FinMap {
+  const mInv = new Map<number, number>();
+  for (let x = 0; x < m.dom; x++) mInv.set(m.fn(x), x);
+  const dTab = new Array<number>(e.cod);
+  for (let b = 0; b < e.cod; b++) {
+    const x = mInv.get(v.fn(b));
+    if (x === undefined) throw new Error("Not orthogonal");
+    dTab[b] = x;
+  }
+  for (let a = 0; a < e.dom; a++) {
+    if (dTab[e.fn(a)] !== u.fn(a)) throw new Error("Mismatch");
+  }
+  return { dom: e.cod, cod: m.dom, fn: (b) => dTab[b] };
+}
+
+// 有向图表的过滤余极限: 不交并按过渡映射做并查集合并
+type Edge = {
+  src: number; dst: number; map: (x: number) => number;
+};
+function filteredColimit(
+  sizes: number[], edges: Edge[]
+): number[][] {
+  const off: number[] = [];
+  let total = 0;
+  for (const s of sizes) { off.push(total); total += s; }
+  const par = Array.from({ length: total }, (_, i) => i);
+  const find = (i: number): number =>
+    par[i] === i ? i : (par[i] = find(par[i]));
+  for (const ed of edges) {
+    for (let x = 0; x < sizes[ed.src]; x++) {
+      par[find(off[ed.src] + x)] = find(off[ed.dst] + ed.map(x));
+    }
+  }
+  const grp = new Map<number, number[]>();
+  for (let id = 0; id < total; id++) {
+    const r = find(id);
+    if (!grp.has(r)) grp.set(r, []);
+    grp.get(r)!.push(id);
+  }
+  return Array.from(grp.values());
+}
+\end{tscode}
+\end{codemirror}
+
+% ============================================================================
+\begin{exercises}
+  \item \easy \textbf{矩阵范畴即 $R$-模的 Lawvere 理论}：设 $R$ 为带单位元的环，$\cat{T} = \Mat_R$ 为对象为自然数 $n \in \N$、态射 $n \to m$ 为 $R$ 上 $m \times n$ 矩阵、复合为矩阵乘法的范畴。验证 $\cat{T}$ 是 Lawvere 理论，并详细证明保有限积函子范畴 $\mathrm{FP}(\Mat_R, \Set)$ 等价于左 $R$-模范畴 $\Mod_R$。
+  \item \easy \textbf{正交分解系统的基本刚性性质}：设 $(\mathcal{E}, \mathcal{M})$ 为范畴 $\cat{C}$ 上的正交分解系统（定义~\ref{def:ch14-ofs}）。证明：（1）$\mathcal{E} \cap \mathcal{M} = \mathrm{Iso}(\cat{C})$；（2）若 $f = m_1 \circ e_1 = m_2 \circ e_2$ 为两条 $(\mathcal{E}, \mathcal{M})$-分解，则存在唯一同构 $\varphi$ 使 $\varphi \circ e_1 = e_2$ 且 $m_2 \circ \varphi = m_1$；（3）若 $\cat{C}$ 有拉回，则 $\mathcal{M}$ 对拉回封闭。
+  \item \med \textbf{有限极限草图刻画偏序集与小范畴}：仿照例~\ref{ex:ch14-cat-sketch} 构造有限极限草图 $\cat{S}_{\Pos}$，使得 $\Mod(\cat{S}_{\Pos}, \Set) \eqv \Pos$（提示：取两个对象 $P$ 与 $R$，利用拉回把单射 $\langle r_1, r_2 \rangle : R \hookrightarrow P \times P$ 表达为“核对投影相等”，再用拉回表述自反、反对称与传递公理）。说明为何 $\Pos$ 不能被任何单类 Lawvere 理论刻画。
+  \item \med \textbf{正则范畴中的满--单同构与强满态射}：设 $\cat{C}$ 为正则范畴。（1）利用定理~\ref{thm:ch14-regular-image} 证明：$\cat{C}$ 中一条态射是同构，当且仅当它既是正则满态射又是单态射；（2）证明 $\cat{C}$ 中的正则满态射恰好等于\textbf{强满态射}（即对所有单态射左正交的态射：$\mathrm{RegEpi} = {}^\perp\mathrm{Mono}$）。
+  \item \hard \textbf{无穷积不与过滤余极限交换，及 $\Grp$ 中有限可表示对象的刻画}：（1）在 $\Set$ 中构造一个可数离散索引集 $\cat{I} = \N$（可数无穷积）与有向偏序集 $\cat{J} = (\N, \le)$ 上的图表 $D : \cat{I} \times \cat{J} \to \Set$，明确证明 $\Colim_j \prod_i D(i, j) \not\iso \prod_i \Colim_j D(i, j)$；（2）利用定义~\ref{def:ch14-lpa} 证明：在群范畴 $\Grp$ 中，一个群 $G$ 是有限可表示对象（$\aleph_0$-可表示）当且仅当 $G$ 可由有限个生成元与有限条关系给出（即经典意义下的有限表示群）。
+  \item \codeex \textbf{算畴树复合与正则像分解编程实验}：（1）扩展本章 Haskell 代码，为 \texttt{OpTree} 实现对称群置换作用及树嫁接结合律的自动化性质测试（验证三层算畴树两种嫁接次序得到完全相同的树与求值结果）；（2）运行本章 TypeScript 的 \texttt{imageFactorize} 与 \texttt{diagonalLift}，构造一对具体的有限映射交换方框并验证唯一对角填充，同时用 \texttt{filteredColimit} 计算嵌套有限集链 $X_n = \{0, \dots, n\}$ 模去 $x \sim x+2$ 尾映射的过滤余极限。
+\end{exercises}

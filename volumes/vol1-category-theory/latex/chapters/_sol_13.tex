@@ -1,0 +1,605 @@
+% ============================================================================
+\section*{第 13 章}
+
+\begin{solution}[13.1]
+\textbf{（1）邻接矩阵 $M_X$ 与热带收敛距离矩阵 $d_X$：}
+按顶点顺序 $(A, B, C, D)$ 编号为 $(1, 2, 3, 4)$。依有向边权 $A \xrightarrow{3} B$、$B \xrightarrow{2} A$、$B \xrightarrow{5} C$、$C \xrightarrow{3} D$、$D \xrightarrow{3} B$、$A \xrightarrow{4} D$，写出邻接矩阵 $M_X$（对角元置 $0$，无直接边处为 $\infty$）：
+\[
+  M_X = \begin{pmatrix}
+    0 & 3 & \infty & 4 \\
+    2 & 0 & 5 & \infty \\
+    \infty & \infty & 0 & 3 \\
+    \infty & 3 & \infty & 0
+  \end{pmatrix}.
+\]
+在热带半环 $\mathbf{Cost} = ([0, \infty], \ge, +, 0)$ 上按公式 $(U \star V)_{ij} = \min_k (U_{ik} + V_{kj})$（例~\ref{ex:ch13-tropical-graph}）迭代求最短路：
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{计算 $M_X^{\star 2} = M_X \star M_X$（至多 2 条边）}：
+  \begin{itemize}[leftmargin=1.5em]
+    \item 第 1 行（自 $A$ 出发）：$(A, C) = 3 + 5 = 8$（$A \to B \to C$），得 $[0, 3, 8, 4]$；
+    \item 第 2 行（自 $B$ 出发）：$(B, D) = \min(2 + 4,\; 5 + 3) = 6$（$B \to A \to D$），得 $[2, 0, 5, 6]$；
+    \item 第 3 行（自 $C$ 出发）：$(C, B) = 3 + 3 = 6$（$C \to D \to B$），得 $[\infty, 6, 0, 3]$；
+    \item 第 4 行（自 $D$ 出发）：$(D, A) = 3 + 2 = 5$（$D \to B \to A$），$(D, C) = 3 + 5 = 8$（$D \to B \to C$），得 $[5, 3, 8, 0]$。
+  \end{itemize}
+  \item \textbf{计算 $M_X^{\star 3} = M_X^{\star 2} \star M_X$（4 顶点图的简单路至多 3 条边，故必收敛）}：唯一更新的元为
+  \[
+    (M_X^{\star 3})_{CA} = \min(\infty + 0,\; 6 + 2,\; 0 + \infty,\; 3 + \infty) = 8
+  \]
+  （最短路 $C \xrightarrow{3} D \xrightarrow{3} B \xrightarrow{2} A$）。核验 $M_X^{\star 3} \star M_X = M_X^{\star 3}$ 已达不动点，故
+  \begin{align*}
+    M_X^{\star 2} &= \begin{pmatrix}
+      0 & 3 & 8 & 4 \\
+      2 & 0 & 5 & 6 \\
+      \infty & 6 & 0 & 3 \\
+      5 & 3 & 8 & 0
+    \end{pmatrix}, \\
+    d_X = M_X^{\star 3} &= \begin{pmatrix}
+      0 & 3 & 8 & 4 \\
+      2 & 0 & 5 & 6 \\
+      8 & 6 & 0 & 3 \\
+      5 & 3 & 8 & 0
+    \end{pmatrix}.
+  \end{align*}
+\end{itemize}
+
+\textbf{（2）检验 $f : (X, d_X) \to \mathbf{Cost}$ 是否为 $\mathbf{Cost}$-函子：}
+由定理~\ref{thm:ch13-lawvere-metric}(3)，$\mathbf{Cost}$ 的自丰富距离为截断减法 $[a, b] = \max(b - a, 0)$。映射 $f(A)=0,\; f(B)=2,\; f(C)=5,\; f(D)=4$ 为 $\mathbf{Cost}$-函子，当且仅当对所有 $u, v \in \{A, B, C, D\}$ 均有 $d_X(u, v) \ge \max(f(v) - f(u), 0)$。
+
+当 $f(v) \le f(u)$ 时，右端为 $0 \le d_X(u, v)$ 自动成立。只需逐一检验满足 $f(v) > f(u)$ 的全部 6 对顶点（按 $f(A) < f(B) < f(D) < f(C)$）：
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}cccc@{}}
+  \toprule
+  顶点对 $(u, v)$ & $\max(f(v)-f(u), 0)$ & $d_X(u, v)$ & 比较结果 \\
+  \midrule
+  $(A, B)$ & $2 - 0 = 2$ & $3$ & $2 \le 3$ \\
+  $(A, D)$ & $4 - 0 = 4$ & $4$ & $4 \le 4$ \\
+  $(A, C)$ & $5 - 0 = 5$ & $8$ & $5 \le 8$ \\
+  $(B, D)$ & $4 - 2 = 2$ & $6$ & $2 \le 6$ \\
+  $(B, C)$ & $5 - 2 = 3$ & $5$ & $3 \le 5$ \\
+  $(D, C)$ & $5 - 4 = 1$ & $8$ & $1 \le 8$ \\
+  \bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{center}
+写成矩阵逐项对照亦一目了然：
+\[
+\begin{adjustbox}{max width=\linewidth}
+  $\bigl([f(u), f(v)]\bigr) = \begin{pmatrix}
+    0 & 2 & 5 & 4 \\
+    0 & 0 & 3 & 2 \\
+    0 & 0 & 0 & 0 \\
+    0 & 0 & 1 & 0
+  \end{pmatrix}
+  \;\le_{\text{逐项}}\;
+  \begin{pmatrix}
+    0 & 3 & 8 & 4 \\
+    2 & 0 & 5 & 6 \\
+    8 & 6 & 0 & 3 \\
+    5 & 3 & 8 & 0
+  \end{pmatrix} = d_X.$
+\end{adjustbox}
+\]
+（等价地，由于 $d_X$ 由有向边最短路生成且 $\mathbf{Cost}$ 满足三角不等式，只需核验 6 条有向边上均满足 $f(v) - f(u) \le w(u \to v)$，全部成立。）因此，\textbf{$f$ 确实构成 $\mathbf{Cost}$-函子（非扩张映射）}。
+\end{solution}
+
+\begin{solution}[13.2]
+\textbf{（1）补全基变换 $F_* : \cat{V}\text{-}\Cat \to \cat{W}\text{-}\Cat$（命题~\ref{prop:ch13-change-of-base}）的验证：}
+简记 $C_{xy} = \cat{C}(x, y)$、$D_{ab} = \cat{D}(a, b)$，并记 $F_*\cat{C}$ 的结构态射为 $j'_x = F(j_x) \circ \phi_0$ 与 $m'_{x,y,z} = F(m_{x,y,z}) \circ \phi_{C_{yz}, C_{xy}}$。
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{$F_* H$ 为 $\cat{W}$-函子，且 $F_*$ 保持恒等与复合}：
+  对任意 $\cat{V}$-函子 $H : \cat{C} \to \cat{D}$，$(F_* H)(x) = Hx$ 且 $(F_* H)_{x,y} = F(H_{x,y})$。首先验证 $F_* H$ 满足定义~\ref{def:ch13-vfun-vnat}(1)：
+  \[
+    F(H_{x,x}) \circ j'_x = F(H_{x,x} \circ j_x) \circ \phi_0 = F(j_{Hx}) \circ \phi_0 = j'_{Hx},
+  \]
+  且由 $\phi$ 的自然性：
+  \begin{align*}
+    F(H_{x,z}) \circ m'_{x,y,z}
+    &= F\bigl(m^{\cat{D}} \circ (H_{y,z} \otimes H_{x,y})\bigr) \circ \phi_{C_{yz}, C_{xy}} \\
+    &= F(m^{\cat{D}}) \circ \phi_{D_{Hy,Hz}, D_{Hx,Hy}} \circ \bigl(F(H_{y,z}) \otimes' F(H_{x,y})\bigr) \\
+    &= (m^{\cat{D}})' \circ \bigl((F_* H)_{y,z} \otimes' (F_* H)_{x,y}\bigr).
+  \end{align*}
+  进而检验 $F_*$ 保持 $\cat{V}$-函子的恒等与复合：
+  \begin{itemize}[leftmargin=1.5em]
+    \item \emph{恒等}：$(F_* \id_{\cat{C}})(x) = x$，$(F_* \id_{\cat{C}})_{x,y} = F(\id_{C_{xy}}) = \id_{F(C_{xy})} = (\id_{F_* \cat{C}})_{x,y}$，故 $F_*(\id_{\cat{C}}) = \id_{F_* \cat{C}}$。
+    \item \emph{复合}：对 $H : \cat{C} \to \cat{D}$ 与 $K : \cat{D} \to \cat{E}$，对象上 $(F_*(K \circ H))(x) = K(Hx) = (F_* K)((F_* H)(x))$，态射对象上
+    \begin{align*}
+      \bigl(F_*(K \circ H)\bigr)_{x,y}
+      &= F(K_{Hx,Hy} \circ H_{x,y}) \\
+      &= F(K_{Hx,Hy}) \circ F(H_{x,y})
+       = (F_* K \circ F_* H)_{x,y},
+    \end{align*}
+    故 $F_*(K \circ H) = F_* K \circ F_* H$。
+  \end{itemize}
+
+  \item \textbf{验证 $(F_*\alpha)_x = F(\alpha_x) \circ \phi_0$ 满足 $\cat{W}$-自然性方块}：
+  设 $\alpha : H \Rightarrow K$ 是 $\cat{V}$-自然变换，按定义~\ref{def:ch13-vfun-vnat}(2) 满足
+  \[
+    m^{\cat{D}} \circ (\alpha_y \otimes H_{x,y}) \circ \lambda_{C_{xy}}^{-1}
+    = m^{\cat{D}} \circ (K_{x,y} \otimes \alpha_x) \circ \rho_{C_{xy}}^{-1}.
+  \]
+  回忆 Lax 幺半函子 $(F, \phi, \phi_0)$ 的左右单位相干方块（定义~\ref{def:ch12-monoidal-functor}）：$F(\lambda_A) \circ \phi_{I, A} \circ (\phi_0 \otimes' \id_{FA}) = \lambda'_{FA}$ 及 $F(\rho_A) \circ \phi_{A, I} \circ (\id_{FA} \otimes' \phi_0) = \rho'_{FA}$。两端分别乘以同构的逆，改写为：
+  \begin{align*}
+    \phi_{I, A} \circ (\phi_0 \otimes' \id_{FA}) \circ (\lambda'_{FA})^{-1} &= F(\lambda_A^{-1}), \\
+    \phi_{A, I} \circ (\id_{FA} \otimes' \phi_0) \circ (\rho'_{FA})^{-1} &= F(\rho_A^{-1}).
+  \end{align*}
+  据此计算 $F_*\alpha$ 的 $\cat{W}$-自然性方块的上右路径：
+  \begin{align*}
+    &\;(m^{\cat{D}})' \circ \bigl((F_*\alpha)_y \otimes' F(H_{x,y})\bigr) \circ (\lambda'_{F(C_{xy})})^{-1} \\
+    &= F(m^{\cat{D}}) \circ \phi_{D_{Hy,Ky}, D_{Hx,Hy}} \circ \bigl(F(\alpha_y) \otimes' F(H_{x,y})\bigr) \\
+    &\quad \circ (\phi_0 \otimes' \id_{F(C_{xy})}) \circ (\lambda'_{F(C_{xy})})^{-1} \\
+    &= F\bigl(m^{\cat{D}} \circ (\alpha_y \otimes H_{x,y})\bigr) \circ \phi_{I, C_{xy}}
+       \circ (\phi_0 \otimes' \id_{F(C_{xy})}) \circ (\lambda'_{F(C_{xy})})^{-1} \\
+    &= F\bigl(m^{\cat{D}} \circ (\alpha_y \otimes H_{x,y}) \circ \lambda_{C_{xy}}^{-1}\bigr),
+  \end{align*}
+  其中第二步用 $\phi$ 的自然性，第三步用左单位方块。完全对称地，下左路径化为
+  \begin{align*}
+    &\;(m^{\cat{D}})' \circ \bigl(F(K_{x,y}) \otimes' (F_*\alpha)_x\bigr) \circ (\rho'_{F(C_{xy})})^{-1} \\
+    &= F\bigl(m^{\cat{D}} \circ (K_{x,y} \otimes \alpha_x)\bigr) \circ \phi_{C_{xy}, I}
+       \circ (\id_{F(C_{xy})} \otimes' \phi_0) \circ (\rho'_{F(C_{xy})})^{-1} \\
+    &= F\bigl(m^{\cat{D}} \circ (K_{x,y} \otimes \alpha_x) \circ \rho_{C_{xy}}^{-1}\bigr).
+  \end{align*}
+  由 $\alpha$ 的 $\cat{V}$-自然性，两条路径中 $F$ 作用的态射完全相同，故 $\cat{W}$-自然性方块严格交换！
+\end{enumerate}
+
+\textbf{（2）取偶部函子 $E \coloneqq (-)_{\bar{0}} : \SVect_k \to \Vect_k$ 是对称 Lax 幺半函子但非强幺半函子：}
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{函子性与 Lax 幺半结构}：$\SVect_k$ 中的态射皆为偶线性映射 $f : V \to W$（$f(V_{\bar{0}}) \subseteq W_{\bar{0}}$），故 $E(V) = V_{\bar{0}},\; E(f) = f|_{V_{\bar{0}}}$ 良定义且为函子。回忆 $(V \otimes_k W)_{\bar{0}} = (V_{\bar{0}} \otimes_k W_{\bar{0}}) \oplus (V_{\bar{1}} \otimes_k W_{\bar{1}})$，定义单位态射与自然乘法态射：
+  \begin{align*}
+    \phi_0 &\coloneqq \id_k : k \longrightarrow k_{\bar{0}} = k, \\
+    \phi_{V,W} &: V_{\bar{0}} \otimes_k W_{\bar{0}}
+      \hookrightarrow (V_{\bar{0}} \otimes_k W_{\bar{0}}) \oplus (V_{\bar{1}} \otimes_k W_{\bar{1}}) \\
+      &\quad = (V \otimes_k W)_{\bar{0}},
+  \end{align*}
+  即 $\phi_{V,W}(v \otimes w) = v \otimes w$（典范直和项嵌入）。显然 $\phi_{V,W}$ 关于偶线性映射 $f, g$ 自然，且在偶元素 $u \in U_{\bar{0}}, v \in V_{\bar{0}}, w \in W_{\bar{0}}$ 上逐点保持结合子 $(u \otimes v) \otimes w \mapsto u \otimes (v \otimes w)$ 与左右标量单位子 $c \otimes v \mapsto cv$，故结合相干六边形与左右单位方块自动交换。
+
+  \item \textbf{对称相容性}：对任意 $v \in V_{\bar{0}}$ 与 $w \in W_{\bar{0}}$，有 $|v| = |w| = \bar{0}$，Koszul 编织（定义~\ref{def:ch13-svect}）的符号因子退化为 $(-1)^{0 \cdot 0} = +1$，故
+  \begin{align*}
+    \bigl(E(\sigma_{V,W}) \circ \phi_{V,W}\bigr)(v \otimes w)
+    &= \sigma_{V,W}(v \otimes w) = (-1)^{0 \cdot 0}\, w \otimes v \\
+    &= \phi_{W,V}\bigl(\gamma_{V_{\bar{0}}, W_{\bar{0}}}(v \otimes w)\bigr).
+  \end{align*}
+  因此 $(-)_{\bar{0}}$ 是\textbf{对称 Lax 幺半函子}。
+
+  \item \textbf{非强幺半性反例}：取纯粹奇的一维超向量空间 $V = W = k^{\bar{1}} = 0 \oplus k$（其中 $V_{\bar{0}} = W_{\bar{0}} = 0,\; V_{\bar{1}} = W_{\bar{1}} = k$）。于是：
+  \[
+    V_{\bar{0}} \otimes_k W_{\bar{0}} = 0 \otimes_k 0 = 0 \quad (\dim = 0),
+  \]
+  而
+  \[
+    (V \otimes_k W)_{\bar{0}}
+    = (V_{\bar{0}} \otimes_k W_{\bar{0}}) \oplus (V_{\bar{1}} \otimes_k W_{\bar{1}})
+    = 0 \oplus (k \otimes_k k) \iso k \quad (\dim = 1).
+  \]
+  因而 $\phi_{k^{\bar{1}}, k^{\bar{1}}} : 0 \to k$ 不是满射（且维数 $0 \neq 1$，根本不存在任何同构）。故 $(-)_{\bar{0}}$ \textbf{不是}强幺半函子（一般地，只要 $V_{\bar{1}} \neq 0$ 且 $W_{\bar{1}} \neq 0$，“奇 $\otimes$ 奇 $=$ 偶”就会产生落在 $V_{\bar{0}} \otimes_k W_{\bar{0}}$ 之外的偶张量）。
+\end{itemize}
+\end{solution}
+
+\begin{solution}[13.3]
+设 $e$ 为 $k^{\bar{1}} = 0 \oplus k e$ 的非零奇基元（$|e| = \bar{1}$），则 $\Pi V = k^{\bar{1}} \otimes V$ 的每个齐次元形如 $e \otimes v$，奇偶度为 $|e \otimes v| = \bar{1} + |v| \pmod 2$。按张量映射的超互换规则（定理~\ref{thm:ch13-super-interchange}），$\Pi(f) = \id_{k^{\bar{1}}} \otimes f$ 在齐次线性映射 $f \in \underline{\Hom}(V, W)$ 上作用为 $\Pi(f)(e \otimes v) = (-1)^{|f||e|}\, e \otimes f(v) = (-1)^{|f|}\, e \otimes f(v)$。
+
+\textbf{（1）验证 $\Pi$ 是 $\SVect_k$-丰富函子（超函子）：}
+对任意 $V, W \in \SVect_k$，将上述公式线性扩张为映射 $\Pi_{V,W} : \underline{\Hom}(V, W) \to \underline{\Hom}(\Pi V, \Pi W)$。依定义~\ref{def:ch13-vfun-vnat}(1) 与定义~\ref{def:ch13-supercategory}(2) 逐条检验：
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{偶线性性（$\Pi_{V,W}$ 为 $\SVect_k$ 中的态射）}：$\Pi_{V,W}$ 显然 $k$-线性。对齐次映射 $f$ 与齐次元 $v \in V$，
+  \[
+    |\Pi(f)(e \otimes v)| = |e \otimes f(v)| = \bar{1} + |f| + |v| = |f| + |e \otimes v|,
+  \]
+  故 $|\Pi(f)| = |f| \pmod 2$，即 $\Pi_{V,W}$ 保持奇偶度（把偶映射映为偶映射、奇映射映为奇映射）。
+  \item \textbf{保持恒等}：因 $|\id_V| = \bar{0}$，故 $\Pi(\id_V)(e \otimes v) = (-1)^0\, e \otimes v = \id_{\Pi V}(e \otimes v)$。
+  \item \textbf{保持复合}：对任意齐次映射 $f \in \underline{\Hom}(U, V)$ 与 $g \in \underline{\Hom}(V, W)$，有 $|g \circ f| = |g| + |f| \pmod 2$。在任意基元 $e \otimes u \in \Pi U$ 上比对两端：
+  \begin{align*}
+    \Pi(g \circ f)(e \otimes u)
+    &= (-1)^{|g \circ f|}\, e \otimes g(f(u))
+     = (-1)^{|g| + |f|}\, e \otimes g(f(u)), \\
+    \bigl(\Pi(g) \circ \Pi(f)\bigr)(e \otimes u)
+    &= \Pi(g)\bigl((-1)^{|f|}\, e \otimes f(u)\bigr) \\
+    &= (-1)^{|f|}\, (-1)^{|g|}\, e \otimes g(f(u)) \\
+    &= (-1)^{|g| + |f|}\, e \otimes g(f(u)).
+  \end{align*}
+  由双线性性，在 $\underline{\Hom}(V, W) \otimes_k \underline{\Hom}(U, V)$ 上恒有 $\Pi(g \circ f) = \Pi(g) \circ \Pi(f)$。故 $\Pi$ 是 $\SVect_k$-丰富函子。
+\end{itemize}
+
+\textbf{（2）典范奇同构族 $\pi_V$ 与奇超自然性：}
+定义 $k$-线性映射 $\pi_V : V \to \Pi V,\; v \mapsto e \otimes v$。
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{奇同构性}：由于 $\{e\}$ 是 $k^{\bar{1}}$ 的基，$\pi_V$ 有显式 $k$-线性逆 $\pi_V^{-1}(e \otimes v) = v$；且对齐次元 $v \in V$ 有 $|\pi_V(v)| = |e \otimes v| = \bar{1} + |v|$，故 $\pi_V \in \underline{\Hom}(V, \Pi V)_{\bar{1}}$（及 $\pi_V^{-1}$）为\textbf{奇同构}。
+  \item \textbf{奇超自然性（$p = \bar{1}$）}：对任意齐次 $f \in \underline{\Hom}(V, W)$ 与 $v \in V$：
+  \begin{align*}
+    (\pi_W \circ f)(v) &= e \otimes f(v), \\
+    \bigl((-1)^{|f|}\, \Pi(f) \circ \pi_V\bigr)(v)
+    &= (-1)^{|f|}\, \Pi(f)(e \otimes v) \\
+    &= (-1)^{|f|} \cdot (-1)^{|f|}\, e \otimes f(v)
+     = e \otimes f(v).
+  \end{align*}
+  因此 $\pi_W \circ f = (-1)^{|f|}\, \Pi(f) \circ \pi_V$，精确满足定义~\ref{def:ch13-supercategory}(3) 中奇偶度 $p = \bar{1}$ 的 Koszul 超自然性（当 $f$ 为奇映射时出现非平凡负号 $\pi_W \circ f = -\Pi(f) \circ \pi_V$）。
+\end{itemize}
+
+\textbf{（3）同构 $\Pi(V \otimes W) \iso (\Pi V) \otimes W \iso V \otimes (\Pi W)$ 与必需的 Koszul 符号：}
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{第一个同构 $\phi^L_{V,W} : \Pi(V \otimes W) \xrightarrow{\iso} (\Pi V) \otimes W$} 直接由结合子 $\alpha^{-1}_{k^{\bar{1}}, V, W}$ 给出：
+  \[
+    \phi^L_{V,W}\bigl(e \otimes (v \otimes w)\bigr) = (e \otimes v) \otimes w.
+  \]
+  此处奇基元 $e$ 始终位于最左端，未跨越任何因子，故\textbf{无符号因子}，且直接检验可知对任意齐次 $f, g$ 均满足偶自然性 $\phi^L \circ \Pi(f \otimes g) = (\Pi(f) \otimes g) \circ \phi^L$。
+
+  \item \textbf{第二个同构 $\phi^R_{V,W} : (\Pi V) \otimes W \xrightarrow{\iso} V \otimes (\Pi W)$} 需要把奇因子 $k^{\bar{1}}$ 越过 $V$，因此必须借由 Koszul 编织定义为
+  \[
+    \phi^R_{V,W} \coloneqq \alpha_{V, k^{\bar{1}}, W} \circ (\sigma_{k^{\bar{1}}, V} \otimes \id_W),
+  \]
+  对齐次元 $v \in V,\; w \in W$ 显式给出带 Koszul 符号的偶同构：
+  \begin{align*}
+    \phi^R_{V,W}\bigl((e \otimes v) \otimes w\bigr)
+    &= (-1)^{|e||v|}\, v \otimes (e \otimes w) \\
+    &= (-1)^{|v|}\, v \otimes (e \otimes w).
+  \end{align*}
+
+  \item \textbf{为何符号 $(-1)^{|v|}$ 必不可少？} 检验 $\phi^R$ 对任意齐次映射 $f : V \to V'$ 与 $g : W \to W'$ 的 $\SVect_k$-自然性 $\phi^R_{V',W'} \circ (\Pi(f) \otimes g) = (f \otimes \Pi(g)) \circ \phi^R_{V,W}$：在 $(e \otimes v) \otimes w$ 上（记 $|e \otimes v| = 1 + |v|$，$|f(v)| = |f| + |v|$），
+  \begin{align*}
+    &\;\phi^R_{V',W'}\Bigl((\Pi(f) \otimes g)\bigl((e \otimes v) \otimes w\bigr)\Bigr) \\
+    &= \phi^R_{V',W'}\Bigl((-1)^{|g|(1+|v|) + |f|}\, \bigl(e \otimes f(v)\bigr) \otimes g(w)\Bigr) \\
+    &= (-1)^{|g| + |g||v| + |f| + (|f|+|v|)}\, f(v) \otimes \bigl(e \otimes g(w)\bigr) \\
+    &= (-1)^{|g| + |g||v| + |v|}\, f(v) \otimes \bigl(e \otimes g(w)\bigr),
+  \end{align*}
+  而右端为
+  \begin{align*}
+    &\;(f \otimes \Pi(g))\Bigl(\phi^R_{V,W}\bigl((e \otimes v) \otimes w\bigr)\Bigr) \\
+    &= (f \otimes \Pi(g))\Bigl((-1)^{|v|}\, v \otimes (e \otimes w)\Bigr) \\
+    &= (-1)^{|v| + |g||v| + |g|}\, f(v) \otimes \bigl(e \otimes g(w)\bigr).
+  \end{align*}
+  两端符号精准吻合！反之，若删去 $(-1)^{|v|}$ 而取朴素映射 $\tilde{\phi}((e \otimes v) \otimes w) = v \otimes (e \otimes w)$，取任意非零奇映射 $f : V \to V'$（$|f| = \bar{1}$）与 $g = \id_W$，左端产生 $-f(v) \otimes (e \otimes w)$ 而右端产生 $+f(v) \otimes (e \otimes w)$；在 $\mathrm{char}(k) \neq 2$ 下二者不等，破坏 $\SVect_k$-自然性！（同时，该符号也恰好使 $\phi^R_{V,W} \circ (\pi_V \otimes \id_W) = \id_V \otimes \pi_W$ 成立，因右侧张量 $\id_V \otimes \pi_W$ 在 $v \otimes w$ 上正附带符号 $(-1)^{|\pi_W||v|} = (-1)^{|v|}$。）
+\end{enumerate}
+\end{solution}
+
+\begin{solution}[13.4]
+\textbf{（1）超迹的符号循环性 $\operatorname{str}(g \circ f) = (-1)^{|f||g|} \operatorname{str}(f \circ g)$：}
+
+\emph{证法一（块矩阵分情况直接展开）}：记 $V = V_{\bar{0}} \oplus V_{\bar{1}}$ 与 $W = W_{\bar{0}} \oplus W_{\bar{1}}$。因 $|f| + |g| = \bar{0} \pmod 2$，分两种情形：
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{情形 1（$|f| = |g| = \bar{0}$，二者皆偶）}：在偶奇直和分解下，$f, g$ 为分块对角矩阵
+  \[
+    f = \begin{pmatrix} A & 0 \\ 0 & D \end{pmatrix}, \qquad
+    g = \begin{pmatrix} P & 0 \\ 0 & S \end{pmatrix},
+  \]
+  于是 $g \circ f = \operatorname{diag}(PA, SD)$、$f \circ g = \operatorname{diag}(AP, DS)$。由普通矩阵迹的循环性：
+  \begin{align*}
+    \operatorname{str}(g \circ f)
+    &= \Tr(PA) - \Tr(SD) \\
+    &= \Tr(AP) - \Tr(DS) = \operatorname{str}(f \circ g).
+  \end{align*}
+
+  \item \textbf{情形 2（$|f| = |g| = \bar{1}$，二者皆奇）}：$f, g$ 互换偶部与奇部，故为分块反对角矩阵
+  \[
+    f = \begin{pmatrix} 0 & B \\ C & 0 \end{pmatrix}, \qquad
+    g = \begin{pmatrix} 0 & Q \\ R & 0 \end{pmatrix},
+  \]
+  其中 $B : V_{\bar{1}} \to W_{\bar{0}},\; C : V_{\bar{0}} \to W_{\bar{1}},\; Q : W_{\bar{1}} \to V_{\bar{0}},\; R : W_{\bar{0}} \to V_{\bar{1}}$。矩阵相乘得：
+  \[
+    g \circ f = \begin{pmatrix} QC & 0 \\ 0 & RB \end{pmatrix}, \qquad
+    f \circ g = \begin{pmatrix} BR & 0 \\ 0 & CQ \end{pmatrix}.
+  \]
+  再次用普通迹循环性 $\Tr(QC) = \Tr(CQ)$ 与 $\Tr(RB) = \Tr(BR)$：
+  \begin{align*}
+    \operatorname{str}(g \circ f)
+    &= \Tr(QC) - \Tr(RB) = \Tr(CQ) - \Tr(BR) \\
+    &= -\bigl(\Tr(BR) - \Tr(CQ)\bigr) = -\operatorname{str}(f \circ g).
+  \end{align*}
+\end{itemize}
+合并两情形即得 $\operatorname{str}(g \circ f) = (-1)^{|f||g|} \operatorname{str}(f \circ g)$！
+
+\emph{证法二与负号的本质解释（Koszul 编织与超互换）}：从块结构看，奇映射翻转奇偶性，使得闭合回路 $V_{\bar{0}} \xrightarrow{f} W_{\bar{1}} \xrightarrow{g} V_{\bar{0}}$ 在 $g \circ f$ 中落入\textbf{偶部}（带 $+$ 号），在 $f \circ g$ 中却落入\textbf{奇部}（带 $-$ 号），偶奇角色整体倒置从而翻号。从紧闭超范畴与 Koszul 编织 $\sigma$ 的视角看，定义超对偶映射 $f^* : W^* \to V^*$ 为 $f^*(\psi)(v) = (-1)^{|f||\psi|}\psi(f(v))$（则 $|f^*| = |f|$ 且杯帽滑动引理严格无额外符号地成立）。将命题~\ref{prop:ch12-categorical-trace} 的循环性证明搬到 $\mathbf{FdSVect}_k$ 中，关键一步是用 Koszul 编织 $\sigma_{V,V^*}$ 交换两个齐次态射 $g$ 与 $f^*$，直接在齐次元 $w \otimes \psi$ 上核验即得带 Koszul 符号的编织自然性：
+\[
+  \sigma_{V, V^*} \circ (g \otimes f^*) = (-1)^{|f||g|}\, (f^* \otimes g) \circ \sigma_{W, W^*}.
+\]
+由此一路推导（且因 $f \circ g$ 为偶，最后一步无符号）：
+\begin{align*}
+  \operatorname{str}(g \circ f)
+  &= \varepsilon_V \circ \sigma_{V, V^*} \circ (g \otimes \id_{V^*}) \circ (f \otimes \id_{V^*}) \circ \eta_V \\
+  &= \varepsilon_V \circ \sigma_{V, V^*} \circ (g \otimes f^*) \circ \eta_W \\
+  &= (-1)^{|f||g|}\, \varepsilon_V \circ (f^* \otimes g) \circ \sigma_{W, W^*} \circ \eta_W \\
+  &= (-1)^{|f||g|}\, \varepsilon_W \circ \bigl(\id_{W^*} \otimes (f \circ g)\bigr) \circ \sigma_{W, W^*} \circ \eta_W \\
+  &= (-1)^{|f||g|}\, \operatorname{str}(f \circ g).
+\end{align*}
+可见，负号正是两个奇方框在超迹闭环上经 Koszul 编织彼此滑过（定理~\ref{thm:ch13-super-interchange}）留下的拓扑印记。
+
+\textbf{（2）证明超迹与超维数的乘法性：}
+设 $f = f_{\bar{0}} \oplus f_{\bar{1}} : V \to V$ 与 $g = g_{\bar{0}} \oplus g_{\bar{1}} : W \to W$ 为偶自态射（$|f| = |g| = \bar{0}$）。按定义~\ref{def:ch13-svect}(1)，张量积 $V \otimes_k W$ 的偶部与奇部分别为
+\[
+  (V \otimes W)_{\bar{0}} = (V_{\bar{0}} \otimes W_{\bar{0}}) \oplus (V_{\bar{1}} \otimes W_{\bar{1}}),
+\]
+\[
+  (V \otimes W)_{\bar{1}} = (V_{\bar{0}} \otimes W_{\bar{1}}) \oplus (V_{\bar{1}} \otimes W_{\bar{0}}).
+\]
+因 $f, g$ 均为偶映射，$(f \otimes g)(v \otimes w) = f(v) \otimes g(w)$ 不产生 Koszul 符号，且在偶部与奇部上的限制分别为 $(f_{\bar{0}} \otimes g_{\bar{0}}) \oplus (f_{\bar{1}} \otimes g_{\bar{1}})$ 与 $(f_{\bar{0}} \otimes g_{\bar{1}}) \oplus (f_{\bar{1}} \otimes g_{\bar{0}})$。利用普通线性映射迹的直和可加性与张量积乘法性 $\Tr(A \otimes B) = \Tr(A)\Tr(B)$：
+\begin{align*}
+  \operatorname{str}(f \otimes g)
+  &= \Tr\bigl((f \otimes g)|_{(V \otimes W)_{\bar{0}}}\bigr) - \Tr\bigl((f \otimes g)|_{(V \otimes W)_{\bar{1}}}\bigr) \\
+  &= \bigl(\Tr(f_{\bar{0}})\Tr(g_{\bar{0}}) + \Tr(f_{\bar{1}})\Tr(g_{\bar{1}})\bigr) \\
+  &\quad - \bigl(\Tr(f_{\bar{0}})\Tr(g_{\bar{1}}) + \Tr(f_{\bar{1}})\Tr(g_{\bar{0}})\bigr) \\
+  &= \bigl(\Tr(f_{\bar{0}}) - \Tr(f_{\bar{1}})\bigr)\bigl(\Tr(g_{\bar{0}}) - \Tr(g_{\bar{1}})\bigr) \\
+  &= \operatorname{str}(f)\operatorname{str}(g).
+\end{align*}
+（从范畴角度看，这亦是习题 12.5(1) 应用于紧闭对称幺半范畴 $\mathbf{FdSVect}_k$ 与例~\ref{ex:ch13-super-examples}(3) 的直接特例。）最后令 $f = \id_V,\; g = \id_W$，立得超维数乘法性：
+\[
+  \operatorname{sdim}(V \otimes W)
+  = \operatorname{str}(\id_V \otimes \id_W)
+  = \operatorname{str}(\id_V)\operatorname{str}(\id_W)
+  = \operatorname{sdim}(V)\operatorname{sdim}(W).
+\]
+\end{solution}
+
+\begin{solution}[13.5]
+\textbf{预备引理（丰富余米田约化）：}
+设 $H : \cat{C}\op \to \cat{V}$ 为 $\cat{V}$-函子，$a \in \Obj(\cat{C})$。对任意探测对象 $V \in \Obj(\cat{V})$，在 $\cat{V}$ 内部依次运用 $\cat{V}(A, V) \iso \cat{V}(I, [A, V])$、丰富余端的泛性质（$[\int^x T(x,x), V] \iso \int_x [T(x,x), V]$）、对称闭张量--Hom 伴随与丰富米田引理（定理~\ref{thm:ch13-enriched-yoneda}，应用于协变 $\cat{V}$-函子 $x \mapsto [H(x), V]$）：
+\begin{align*}
+  &\;\cat{V}\Bigl(\int^{x \in \cat{C}} H(x) \otimes \cat{C}(a, x),\; V\Bigr) \\
+  &\iso \cat{V}\Bigl(I,\; \Bigl[\int^{x \in \cat{C}} H(x) \otimes \cat{C}(a, x),\; V\Bigr]\Bigr) \\
+  &\iso \cat{V}\Bigl(I,\; \int_{x \in \cat{C}} \bigl[H(x) \otimes \cat{C}(a, x),\, V\bigr]\Bigr) \\
+  &\iso \cat{V}\Bigl(I,\; \int_{x \in \cat{C}} \bigl[\cat{C}(a, x),\, [H(x), V]\bigr]\Bigr) \\
+  &\iso \cat{V}\bigl(I,\, [H(a), V]\bigr) \iso \cat{V}\bigl(H(a),\, V\bigr).
+\end{align*}
+由普通米田引理，在 $\cat{V}$ 中有关于 $a, H$ 自然的同构 $\int^{x \in \cat{C}} H(x) \otimes \cat{C}(a, x) \iso H(a)$。以 $\cat{C}\op$ 替换 $\cat{C}$ 即得对偶形式：对任意协变 $\cat{V}$-函子 $F : \cat{C} \to \cat{V}$ 与 $c \in \Obj(\cat{C})$，有自然同构 $\int^{y \in \cat{C}} \cat{C}(y, c) \otimes F(y) \iso F(c)$。
+
+\textbf{（1）完整证明左单位同构 $J_{\mathrm{Day}} \otimes_{\mathrm{Day}} F \iso F$ 与对称同构 $F \otimes_{\mathrm{Day}} G \iso G \otimes_{\mathrm{Day}} F$：}
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{左单位同构}：回忆 $J_{\mathrm{Day}} = \cat{C}(I_{\cat{C}}, -)$。因 $\cat{V}$ 为闭幺半范畴，$- \otimes F(y)$ 是左伴随因而保持余端。对任意 $c \in \Obj(\cat{C})$，依次运用余端 Fubini 定理、余米田约化（取 $H(x) = \cat{C}(x \otimes_{\cat{C}} y, c)$）、$\cat{C}$ 的左单位子同构 $\lambda^{\cat{C}}_y : I_{\cat{C}} \otimes_{\cat{C}} y \xrightarrow{\iso} y$ 及协变余米田约化：
+  \begin{align*}
+    &\;(J_{\mathrm{Day}} \otimes_{\mathrm{Day}} F)(c) \\
+    &= \int^{x, y \in \cat{C}} \cat{C}(x \otimes_{\cat{C}} y, c) \otimes \cat{C}(I_{\cat{C}}, x) \otimes F(y) \\
+    &\iso \int^{y \in \cat{C}} \Bigl(\int^{x \in \cat{C}} \cat{C}(x \otimes_{\cat{C}} y, c)
+       \otimes \cat{C}(I_{\cat{C}}, x)\Bigr) \otimes F(y) \\
+    &\iso \int^{y \in \cat{C}} \cat{C}(I_{\cat{C}} \otimes_{\cat{C}} y, c) \otimes F(y) \\
+    &\iso \int^{y \in \cat{C}} \cat{C}(y, c) \otimes F(y) \iso F(c).
+  \end{align*}
+  每一步均关于 $c \in \cat{C}$ 与 $F \in [\cat{C}, \cat{V}]$ 满足 $\cat{V}$-自然性，从而给出 $\cat{V}$-自然同构 $\lambda^{\mathrm{Day}}_F : J_{\mathrm{Day}} \otimes_{\mathrm{Day}} F \xrightarrow{\iso} F$。
+
+  \item \textbf{对称同构}：利用 $\cat{C}$ 的对称同构 $\gamma^{\cat{C}}_{y, x} : y \otimes_{\cat{C}} x \xrightarrow{\iso} x \otimes_{\cat{C}} y$ 与 $\cat{V}$ 的对称同构 $\gamma^{\cat{V}}_{F(x), G(y)} : F(x) \otimes G(y) \xrightarrow{\iso} G(y) \otimes F(x)$，对所有 $x, y, c$ 构造被积项的 $\cat{V}$-自然同构：
+  \begin{align*}
+    \cat{C}(\gamma^{\cat{C}}_{y, x}, c) \otimes \gamma^{\cat{V}}_{F(x), G(y)} :\;
+    &\cat{C}(x \otimes_{\cat{C}} y, c) \otimes F(x) \otimes G(y) \\
+    &\xrightarrow{\;\iso\;}\;
+    \cat{C}(y \otimes_{\cat{C}} x, c) \otimes G(y) \otimes F(x).
+  \end{align*}
+  对 $(x, y)$ 取余端，再由余端 Fubini 定理交换指标次序 $(x, y) \leftrightarrow (y, x)$：
+  \begin{align*}
+    &\;(F \otimes_{\mathrm{Day}} G)(c) \\
+    &= \int^{x, y \in \cat{C}} \cat{C}(x \otimes_{\cat{C}} y, c) \otimes F(x) \otimes G(y) \\
+    &\iso \int^{x, y \in \cat{C}} \cat{C}(y \otimes_{\cat{C}} x, c) \otimes G(y) \otimes F(x) \\
+    &\iso \int^{y, x \in \cat{C}} \cat{C}(y \otimes_{\cat{C}} x, c) \otimes G(y) \otimes F(x)
+     = (G \otimes_{\mathrm{Day}} F)(c).
+  \end{align*}
+  因 $\gamma^{\cat{C}}_{y, x} \circ \gamma^{\cat{C}}_{x, y} = \id$ 且 $\gamma^{\cat{V}}_{G(y), F(x)} \circ \gamma^{\cat{V}}_{F(x), G(y)} = \id$，所得自然同构 $\gamma^{\mathrm{Day}}_{F, G} : F \otimes_{\mathrm{Day}} G \xrightarrow{\iso} G \otimes_{\mathrm{Day}} F$ 显然满足对合律 $\gamma^{\mathrm{Day}}_{G, F} \circ \gamma^{\mathrm{Day}}_{F, G} = \id$。
+\end{itemize}
+
+\textbf{（2）证明 $\mu : F \otimes_{\mathrm{Day}} F \to F$ 的结合律与 Lax 幺半结合六边形的精确等价：}
+记余端典范余投影为 $\iota_{x,y;c} : \cat{C}(x \otimes_{\cat{C}} y, c) \otimes Fx \otimes Fy \to (F \otimes_{\mathrm{Day}} F)(c)$。按定理~\ref{thm:ch13-day-convolution}(1)(3) 的双射，乘法 $\mu : F \otimes_{\mathrm{Day}} F \to F$ 与 $\cat{V}$-自然族 $\phi_{x,y} : Fx \otimes Fy \to F(x \otimes_{\cat{C}} y)$ 相互唯一确定：
+\begin{align*}
+  \phi_{x,y}
+  &= \mu_{x \otimes_{\cat{C}} y} \circ \iota_{x, y;\, x \otimes_{\cat{C}} y}
+     \circ (j_{x \otimes_{\cat{C}} y} \otimes \id_{Fx \otimes Fy}) \circ \lambda_{Fx \otimes Fy}^{-1}, \\
+  \mu_c \circ \iota_{x,y;c}
+  &= \ev \circ (F_{x \otimes_{\cat{C}} y, c} \otimes \phi_{x,y}).
+\end{align*}
+
+现将三重 Day 卷积用 Fubini 与余米田约化展开（令 $A \coloneqq (x \otimes_{\cat{C}} y) \otimes_{\cat{C}} z$、$B \coloneqq x \otimes_{\cat{C}} (y \otimes_{\cat{C}} z)$）：
+\begin{align*}
+  &\;\bigl((F \otimes_{\mathrm{Day}} F) \otimes_{\mathrm{Day}} F\bigr)(c) \\
+  &\iso \int^{x,y,z} \Bigl(\int^u \cat{C}(u \otimes_{\cat{C}} z, c) \otimes \cat{C}(x \otimes_{\cat{C}} y, u)\Bigr) \\
+  &\qquad\quad \otimes (Fx \otimes Fy) \otimes Fz \\
+  &\iso \int^{x,y,z} \cat{C}(A, c) \otimes (Fx \otimes Fy) \otimes Fz, \\[3pt]
+  &\;\bigl(F \otimes_{\mathrm{Day}} (F \otimes_{\mathrm{Day}} F)\bigr)(c) \\
+  &\iso \int^{x,y,z} \cat{C}(B, c) \otimes Fx \otimes (Fy \otimes Fz).
+\end{align*}
+在此展开下，Day 卷积的结合子 $\alpha^{\mathrm{Day}}_{F,F,F} : (F \otimes_{\mathrm{Day}} F) \otimes_{\mathrm{Day}} F \xrightarrow{\iso} F \otimes_{\mathrm{Day}} (F \otimes_{\mathrm{Day}} F)$ 在 $(x, y, z; c)$ 分量上由
+\[
+  \cat{C}\bigl((\alpha^{\cat{C}}_{x,y,z})^{-1},\, c\bigr) \otimes \alpha^{\cat{V}}_{Fx, Fy, Fz}
+\]
+诱导（注意 $\cat{C}(-, c)$ 逆变，故从 $\cat{C}(A, c)$ 映至 $\cat{C}(B, c)$ 用 $(\alpha^{\cat{C}}_{x,y,z})^{-1}$）。
+
+由丰富余端泛性质、对称闭张量--Hom 伴随与丰富米田引理，两个从 $(F \otimes_{\mathrm{Day}} F) \otimes_{\mathrm{Day}} F$ 到 $F$ 的 $\cat{V}$-自然变换相等，当且仅当它们在双射
+\begin{align*}
+  &\;[\cat{C}, \cat{V}]_0\bigl((F \otimes_{\mathrm{Day}} F) \otimes_{\mathrm{Day}} F,\; F\bigr) \\
+  &\iso \cat{V}\Bigl(I,\, \int_{x,y,z} \Bigl[(Fx \otimes Fy) \otimes Fz,\, \int_c [\cat{C}(A, c), F(c)]\Bigr]\Bigr) \\
+  &\iso \cat{V}\Bigl(I,\, \int_{x,y,z} \bigl[(Fx \otimes Fy) \otimes Fz,\, F(A)\bigr]\Bigr) \\
+  &\xrightarrow{\;\iso\;}\; \cat{V}\Bigl(I,\, \int_{x,y,z} \bigl[(Fx \otimes Fy) \otimes Fz,\, F(B)\bigr]\Bigr)
+\end{align*}
+下映为同一族态射（末步由同构 $F(\alpha^{\cat{C}}_{x,y,z}) : F(A) \xrightarrow{\iso} F(B)$ 后复合诱导，等价于在 $c = B$ 处沿 $\alpha^{\cat{C}}_{x,y,z} : I \to \cat{C}(A, B)$ 求值）。逐一追踪 Day 幺半群结合律等式
+\[
+  \mu \circ (\mu \otimes_{\mathrm{Day}} \id_F)
+  = \mu \circ (\id_F \otimes_{\mathrm{Day}} \mu) \circ \alpha^{\mathrm{Day}}_{F, F, F}
+\]
+两端在上述双射下的像：
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{左端 $\mu \circ (\mu \otimes_{\mathrm{Day}} \id_F)$}：在 $(x, y, z; c)$ 分量上，内层 $\mu \otimes_{\mathrm{Day}} \id_F$ 将 $(j_{x \otimes_{\cat{C}} y}, Fx \otimes Fy)$ 经 $\phi_{x,y}$ 映入 $F(x \otimes_{\cat{C}} y)$，外层 $\mu_c$ 再作用 $\ev \circ (F_{A, c} \otimes \phi_{x \otimes_{\cat{C}} y, z})$。于是在 $c = B$ 处沿 $\alpha^{\cat{C}}_{x,y,z} : I \to \cat{C}(A, B)$ 求值，精确得到
+  \[
+    F(\alpha^{\cat{C}}_{x,y,z}) \circ \phi_{x \otimes_{\cat{C}} y, z} \circ (\phi_{x, y} \otimes \id_{Fz}).
+  \]
+
+  \item \textbf{右端 $\mu \circ (\id_F \otimes_{\mathrm{Day}} \mu) \circ \alpha^{\mathrm{Day}}_{F,F,F}$}：先在 $c = B$ 处对 $\alpha^{\cat{C}}_{x,y,z} : I \to \cat{C}(A, B)$ 施加 $\cat{C}((\alpha^{\cat{C}}_{x,y,z})^{-1}, B)$，恰将其化为单位 $j_B = \alpha^{\cat{C}}_{x,y,z} \circ (\alpha^{\cat{C}}_{x,y,z})^{-1} : I \to \cat{C}(B, B)$，同时在 $F$-因子上施加 $\alpha^{\cat{V}}_{Fx, Fy, Fz}$；继而 $\id_F \otimes_{\mathrm{Day}} \mu$ 作用 $\id_{Fx} \otimes \phi_{y, z}$；最后外层 $\mu_B$ 在单位 $j_B$ 处作用 $\phi_{x, y \otimes_{\cat{C}} z}$。于是右端精确映为
+  \[
+    \phi_{x, y \otimes_{\cat{C}} z} \circ (\id_{Fx} \otimes \phi_{y, z}) \circ \alpha^{\cat{V}}_{Fx, Fy, Fz}.
+  \]
+\end{enumerate}
+因该对应为双射，Day 卷积乘法 $\mu$ 的结合律严格充要等价于：对一切 $x, y, z \in \Obj(\cat{C})$，
+\begin{align*}
+  &F(\alpha^{\cat{C}}_{x,y,z}) \circ \phi_{x \otimes_{\cat{C}} y, z} \circ (\phi_{x, y} \otimes \id_{Fz}) \\
+  &= \phi_{x, y \otimes_{\cat{C}} z} \circ (\id_{Fx} \otimes \phi_{y, z}) \circ \alpha^{\cat{V}}_{Fx, Fy, Fz},
+\end{align*}
+这正是定义~\ref{def:ch12-monoidal-functor} 中 Lax 幺半函子的结合相干六边形！
+\end{solution}
+
+\begin{solution}[13.6]
+\textbf{（1）TypeScript 构造 $\R^{2|2}$ 上的 Clifford 超代数 $Cl_2$ 并验证超互换律：}
+
+在 $\R^{2|2}$ 上取齐次基（前两维偶、后两维奇，奇偶度向量 \texttt{[0, 0, 1, 1]}）。令 $J = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$（满足 $J^2 = -I_2$），构造两个分块反对角（从而严格为奇态射）的 $4 \times 4$ 矩阵：
+\[
+  e_1 = \begin{pmatrix} 0 & I_2 \\ -I_2 & 0 \end{pmatrix}, \qquad
+  e_2 = \begin{pmatrix} 0 & J \\ J & 0 \end{pmatrix}.
+\]
+易见 $e_1^2 = e_2^2 = -I_4$，且 $e_1 e_2 = \operatorname{diag}(J, -J) = -e_2 e_1$（另外，在实域 $\R$ 上 $(e_1 e_2)^2 = -I_4$ 的特征值必成共轭对 $\pm i$，故其偶、奇两块的普通迹均为 $0$，从而 $\operatorname{str}(e_1 e_2) = 0$）。在 \texttt{SuperMap} 引擎中编程验证全部关系及定理~\ref{thm:ch13-super-interchange} 的超互换律：
+
+\begin{tscode}
+interface SuperMap {
+  parity: 0 | 1;
+  domPar: (0 | 1)[];
+  codPar: (0 | 1)[];
+  mat: number[][];
+}
+
+function superCompose(f: SuperMap, g: SuperMap): SuperMap {
+  const m = f.mat.length, k = g.mat.length, n = g.mat[0].length;
+  const mat = Array.from({ length: m }, (_, i) =>
+    Array.from({ length: n }, (_, j) => {
+      let s = 0;
+      for (let t = 0; t < k; t++) s += f.mat[i][t] * g.mat[t][j];
+      return s;
+    })
+  );
+  const parity = ((f.parity + g.parity) % 2) as 0 | 1;
+  return { parity, domPar: g.domPar, codPar: f.codPar, mat };
+}
+
+function superTensor(f: SuperMap, g: SuperMap): SuperMap {
+  const rF = f.mat.length, cF = f.mat[0].length;
+  const rG = g.mat.length, cG = g.mat[0].length;
+  const mat = Array.from({ length: rF * rG }, () =>
+    Array(cF * cG).fill(0)
+  );
+  for (let i = 0; i < rF; i++)
+    for (let j = 0; j < cF; j++) {
+      const sgn = (g.parity & f.domPar[j]) ? -1 : 1;
+      for (let p = 0; p < rG; p++)
+        for (let q = 0; q < cG; q++)
+          mat[i * rG + p][j * cG + q] =
+            sgn * f.mat[i][j] * g.mat[p][q];
+    }
+  const domPar: (0 | 1)[] = [], codPar: (0 | 1)[] = [];
+  for (const a of f.domPar)
+    for (const b of g.domPar) domPar.push(((a + b) % 2) as 0 | 1);
+  for (const a of f.codPar)
+    for (const b of g.codPar) codPar.push(((a + b) % 2) as 0 | 1);
+  const parity = ((f.parity + g.parity) % 2) as 0 | 1;
+  return { parity, domPar, codPar, mat };
+}
+
+function superTrace(f: SuperMap): number {
+  let tr = 0;
+  for (let i = 0; i < f.mat.length; i++) {
+    tr += (f.domPar[i] === 0 ? 1 : -1) * f.mat[i][i];
+  }
+  return tr;
+}
+
+const eqScaled = (A: number[][], B: number[][], s = 1): boolean =>
+  A.every((r, i) => r.every((x, j) => x === s * B[i][j]));
+
+// 在 R(2|2) 上构造 Cl2 两个奇生成元 e1, e2
+const p22: (0 | 1)[] = [0, 0, 1, 1];
+const mk22 = (p: 0 | 1, mat: number[][]): SuperMap =>
+  ({ parity: p, domPar: p22, codPar: p22, mat });
+
+const I4 = [
+  [1, 0, 0, 0], [0, 1, 0, 0],
+  [0, 0, 1, 0], [0, 0, 0, 1],
+];
+const e1 = mk22(1, [
+  [ 0,  0, 1, 0],
+  [ 0,  0, 0, 1],
+  [-1,  0, 0, 0],
+  [ 0, -1, 0, 0],
+]);
+const e2 = mk22(1, [
+  [ 0,  0, 0, -1],
+  [ 0,  0, 1,  0],
+  [ 0, -1, 0,  0],
+  [ 1,  0, 0,  0],
+]);
+
+// 1. 验证 Clifford 关系: e1*e1 = e2*e2 = -I4 且 e1*e2 = -e2*e1
+const e1sq = superCompose(e1, e1);
+const e2sq = superCompose(e2, e2);
+const e12  = superCompose(e1, e2);
+const e21  = superCompose(e2, e1);
+if (!eqScaled(e1sq.mat, I4, -1) || !eqScaled(e2sq.mat, I4, -1)) {
+  throw new Error("Clifford square relation failed");
+}
+if (!eqScaled(e12.mat, e21.mat, -1)) {
+  throw new Error("Clifford anticommutation failed");
+}
+
+// 2. 计算超迹 str(e1), str(e2), str(e1*e2)
+const strE1  = superTrace(e1);
+const strE2  = superTrace(e2);
+const strE12 = superTrace(e12);
+
+// 3. 验证超互换律: (e1 x e2) o (e2 x e1) = -(e1*e2) x (e2*e1)
+const lhs = superCompose(
+  superTensor(e1, e2), superTensor(e2, e1)
+);
+const rhs = superTensor(e12, e21);
+if (!eqScaled(lhs.mat, rhs.mat, -1)) {
+  throw new Error("Super-interchange law failed");
+}
+console.log("Verified Cl2:", { strE1, strE2, strE12 });
+\end{tscode}
+
+\textbf{数值结果}：程序断言全部通过，输出 \texttt{strE1 = 0}、\texttt{strE2 = 0}、\texttt{strE12 = 0}，且 $16 \times 16$ 张量矩阵逐项精确满足 $(e_1 \otimes e_2) \circ (e_2 \otimes e_1) = -(e_1 e_2) \otimes (e_2 e_1)$（全部 256 个矩阵元均因 $|e_2||e_2| = 1$ 而精确取反号）。
+
+\medskip
+\noindent\textbf{（2）Haskell \texttt{ZipList} 的 \texttt{DayMonoid} 实例与 Day 卷积对称 / 左单位同构：}
+
+下面依据定理~\ref{thm:ch13-day-convolution} 的存在类型编码实现 \texttt{DayMonoid ZipList}，并实现 \texttt{swapDay} 与 \texttt{elimLeft}（对应习题 13.5(1) 的对称同构与左单位消去同构）：
+
+\begin{haskellcode}
+{-# LANGUAGE GADTs #-}
+
+newtype Identity a = Identity { runIdentity :: a }
+  deriving (Show, Eq)
+
+data Day f g c where
+  Day :: f a -> g b -> (a -> b -> c) -> Day f g c
+
+instance Functor (Day f g) where
+  fmap k (Day fa gb h) = Day fa gb (\a b -> k (h a b))
+
+class Functor f => DayMonoid f where
+  dUnit :: Identity a -> f a
+  dMult :: Day f f a -> f a
+
+pureFromDay :: DayMonoid f => a -> f a
+pureFromDay a = dUnit (Identity a)
+apFromDay :: DayMonoid f => f (a -> b) -> f a -> f b
+apFromDay ff fa = dMult (Day ff fa (\f a -> f a))
+
+-- ZipList 的 DayMonoid 实例: 按位并行拉链合并
+newtype ZipList a = ZipList { getZip :: [a] }
+  deriving (Show, Eq)
+instance Functor ZipList where
+  fmap g (ZipList xs) = ZipList (map g xs)
+instance DayMonoid ZipList where
+  dUnit (Identity a) = ZipList (repeat a)
+  dMult (Day (ZipList xs) (ZipList ys) h) =
+    ZipList (zipWith h xs ys)
+
+-- Day 卷积对称同构: 交换两因子并翻转结合函数参数次序
+swapDay :: Day f g a -> Day g f a
+swapDay (Day fa gb h) = Day gb fa (\b a -> h a b)
+
+-- Day 卷积左单位消除 (及其逆左单位引入)
+elimLeft :: Functor f => Day Identity f a -> f a
+elimLeft (Day (Identity x) fb h) = fmap (h x) fb
+introLeft :: f a -> Day Identity f a
+introLeft fa = Day (Identity ()) fa (\_ a -> a)
+
+-- 验证结果:
+-- pureFromDay a == ZipList (repeat a)
+-- apFromDay (ZipList fs) (ZipList xs) == ZipList (zipWith id fs xs)
+-- apFromDay (ZipList [(+1), (*10), (+100)]) (ZipList [2, 3, 4])
+--   == ZipList [3, 30, 104]
+-- elimLeft (Day (Identity 10) (Just 5) (+)) == Just 15
+-- elimLeft (swapDay (Day (Just 5) (Identity 10) (-)))
+--   == Just (-5)
+\end{haskellcode}
+
+\textbf{等价性验证}：展开定义立得 \texttt{pureFromDay a = dUnit (Identity a) = ZipList (repeat a)}，且 \texttt{apFromDay (ZipList fs) (ZipList xs) = ZipList (zipWith id fs xs)}（即按位施加函数 \texttt{zipWith (\$)}），与标准按位拉链应用函子 \texttt{ZipList} 逐项完全一致；同时 \texttt{elimLeft (introLeft fa) = fmap id fa = fa} 与 \texttt{swapDay (swapDay d)} 在余端意义下均恒等。
+\end{solution}

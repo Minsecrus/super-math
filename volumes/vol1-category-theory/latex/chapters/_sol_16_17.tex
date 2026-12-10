@@ -1,0 +1,976 @@
+% ============================================================================
+% _sol_16_17.tex — 第 16–17 章习题完整参考解答
+% ============================================================================
+
+\section*{第 16 章}
+
+% ----------------------------------------------------------------------------
+\begin{solution}[16.1]
+设 $\cat{B}, \cat{F}$ 为任意两个范畴，第一投影函子 $\pi_1 : \cat{B} \times \cat{F} \to \cat{B}$ 将对象 $(I, X)$ 映至 $I$，将态射 $(u, \varphi) : (I, X) \to (J, Y)$ 映至 $u : I \to J$。
+
+\textbf{1. 笛卡尔态射的完整刻画。}
+断言：态射 $(u, \varphi) : (I, X) \to (J, Y)$ 是 $\pi_1$-笛卡尔态射，\textbf{当且仅当} $\varphi : X \to Y$ 是 $\cat{F}$ 中的同构。
+
+\emph{充分性（$\Leftarrow$）}：设 $\varphi : X \xrightarrow{\iso} Y$ 在 $\cat{F}$ 中同构，逆态射为 $\varphi^{-1} : Y \to X$。任给对象 $(K, Z) \in \cat{B} \times \cat{F}$、位于 $w : K \to J$ 之上的态射 $(w, \psi) : (K, Z) \to (J, Y)$ 以及满足 $u \circ v = w$ 的底态射 $v : K \to I$。位于 $v$ 之上的态射 $(v, \theta) : (K, Z) \to (I, X)$ 满足复合方程 $(u, \varphi) \circ (v, \theta) = (w, \psi)$，当且仅当
+\[
+  (u \circ v,\; \varphi \circ \theta) = (w, \psi)
+  \;\iff\;
+  \varphi \circ \theta = \psi.
+\]
+因 $\varphi$ 可逆，该方程在 $\cat{F}$ 中存在唯一解 $\theta = \varphi^{-1} \circ \psi : Z \to X$。于是 $(v, \varphi^{-1} \circ \psi)$ 是唯一位于 $v$ 之上且满足复合条件的态射，故 $(u, \varphi)$ 为 $\pi_1$-笛卡尔态射。
+
+\emph{必要性（$\Rightarrow$）}：设 $(u, \varphi) : (I, X) \to (J, Y)$ 是 $\pi_1$-笛卡尔态射。首先取测试态射 $(u, \id_Y) : (I, Y) \to (J, Y)$ 与 $v = \id_I$（满足 $u \circ \id_I = u$），由笛卡尔性存在唯一位于 $\id_I$ 之上的态射 $(\id_I, \theta) : (I, Y) \to (I, X)$ 使 $(u, \varphi) \circ (\id_I, \theta) = (u, \id_Y)$，比较第二分量即得
+\[
+  \varphi \circ \theta = \id_Y.
+\]
+其次取测试态射 $(u, \varphi) : (I, X) \to (J, Y)$ 与 $v = \id_I$。注意到位于 $\id_I$ 之上的两条态射 $(\id_I, \theta \circ \varphi)$ 与 $(\id_I, \id_X)$ 均满足
+\begin{align*}
+  (u, \varphi) \circ (\id_I, \theta \circ \varphi)
+  &= (u,\; (\varphi \circ \theta) \circ \varphi) \\
+  &= (u, \varphi) = (u, \varphi) \circ (\id_I, \id_X).
+\end{align*}
+由笛卡尔提升因子分解的唯一性立得 $\theta \circ \varphi = \id_X$。故 $\varphi$ 在 $\cat{F}$ 中同构（也可直接利用命题~\ref{prop:ch16-cartesian-props}(1)，将 $(u, \varphi)$ 与笛卡尔提升 $(u, \id_Y)$ 比较得竖直同构 $(\id_I, \varphi)$）。
+
+\textbf{2. 余笛卡尔态射的完整刻画。}
+按定义~\ref{def:ch16-cartesian-fibration}(4)，$(u, \varphi) : (I, X) \to (J, Y)$ 是 $\pi_1$-余笛卡尔态射，当且仅当 $(u\op, \varphi\op)$ 是对偶投影
+\[
+  \pi_1\op : (\cat{B} \times \cat{F})\op \iso \cat{B}\op \times \cat{F}\op \to \cat{B}\op
+\]
+的笛卡尔态射。将第 1 步的结论应用于 $(\cat{B}\op, \cat{F}\op)$，这等价于 $\varphi\op$ 在 $\cat{F}\op$ 中同构，即\textbf{$\varphi : X \to Y$ 是 $\cat{F}$ 中的同构}。直接检验亦然：对任意 $(w, \psi) : (I, X) \to (K, Z)$ 与满足 $v \circ u = w$ 的 $v : J \to K$，方程 $(v, \theta) \circ (u, \varphi) = (w, \psi)$ 等价于 $\theta \circ \varphi = \psi$，在 $\varphi$ 可逆时恰有唯一解 $\theta = \psi \circ \varphi^{-1}$。
+
+由此可见，在平凡乘积投影中，笛卡尔态射类与余笛卡尔态射类\textbf{完全重合}，均为 $\{(u, \varphi) \mid \varphi \in \mathrm{Iso}(\cat{F})\}$。
+
+\textbf{3. 验证 $\pi_1$ 是分裂双纤维化。}\par\nopagebreak
+\begin{itemize}[leftmargin=1.8em, beginpenalty=10000]
+  \item \textbf{分裂纤维化}：对每个 $u : I \to J$ 与 $(J, Y) \in \cat{B} \times \cat{F}$，选定重索引对象 $u^*(J, Y) := (I, Y)$ 与提升
+  \[
+    \tilde{u}_{(J, Y)} := (u, \id_Y) : (I, Y) \to (J, Y).
+  \]
+  因 $\id_Y$ 是同构，由第 1 步知 $\tilde{u}_{(J, Y)}$ 为笛卡尔提升。检验定义~\ref{def:ch16-cartesian-fibration}(3) 的严格分裂律：
+  \[
+    \widetilde{\id_J}_{(J, Y)} = (\id_J, \id_Y) = \id_{(J, Y)},
+  \]
+  且对任意 $I \xrightarrow{u} J \xrightarrow{v} K$ 与 $(K, Z)$，有 $v^*(K, Z) = (J, Z)$，从而
+  \begin{align*}
+    \tilde{v}_{(K, Z)} \circ \tilde{u}_{v^*(K, Z)}
+    &= (v, \id_Z) \circ (u, \id_Z) \\
+    &= (v \circ u, \id_Z) = \widetilde{v \circ u}_{(K, Z)}.
+  \end{align*}
+  故 $\pi_1$ 是分裂纤维化（对应常值严格索引范畴 $I \mapsto \cat{F},\; u^* = \id_{\cat{F}}$）。
+  \item \textbf{分裂余纤维化}：对每个 $u : I \to J$ 与 $(I, X)$，选定前推对象 $u_!(I, X) := (J, X)$ 与余笛卡尔提升
+  \[
+    \hat{u}_{(I, X)} := (u, \id_X) : (I, X) \to (J, X).
+  \]
+  由第 2 步知其确为余笛卡尔提升，且严格满足 $\widehat{\id_I}_{(I, X)} = \id_{(I, X)}$ 以及
+  \begin{align*}
+    \hat{v}_{u_!(I, X)} \circ \hat{u}_{(I, X)}
+    &= (v, \id_X) \circ (u, \id_X) \\
+    &= (v \circ u, \id_X) = \widehat{v \circ u}_{(I, X)}.
+  \end{align*}
+\end{itemize}
+综上所述，$\pi_1 : \cat{B} \times \cat{F} \to \cat{B}$ 是一个分裂双纤维化。
+\end{solution}
+
+% ----------------------------------------------------------------------------
+\begin{solution}[16.2]
+已知 $I = \{1, 2, 3\}$，$J = \{a, b\}$，$f(1) = f(2) = a$，$f(3) = b$。先列出 $f$ 在 $J$ 各点上的纤维：
+\[
+  f^{-1}(\{a\}) = \{1, 2\}, \qquad f^{-1}(\{b\}) = \{3\}.
+\]
+在子对象超教义 $\Sub(\Set) \to \Set$ 中，对任意 $A \subseteq I$，存在像与全称像的显式公式为：
+\begin{align*}
+  \exists_f(A) &= \{j \in J \mid f^{-1}(\{j\}) \cap A \neq \emptyset\} = f(A), \\
+  \forall_f(A) &= \{j \in J \mid f^{-1}(\{j\}) \subseteq A\}.
+\end{align*}
+
+\textbf{1. 对 $A_1 = \{1\}$ 的计算。}
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{存在像 $\exists_f(A_1)$}：因 $f(1) = a$，有 $f^{-1}(\{a\}) \cap A_1 = \{1\} \neq \emptyset$ 且 $f^{-1}(\{b\}) \cap A_1 = \emptyset$，故
+  \[
+    \exists_f(A_1) = \{a\}.
+  \]
+  \item \textbf{全称像 $\forall_f(A_1)$}：检验 $J$ 中每个元素：
+  \begin{itemize}[leftmargin=1.5em]
+    \item 对 $j = a$：纤维 $f^{-1}(\{a\}) = \{1, 2\}$ 含元素 $2 \notin A_1$，故 $f^{-1}(\{a\})$ 不包含于 $A_1$，从而 $a \notin \forall_f(A_1)$；
+    \item 对 $j = b$：纤维 $f^{-1}(\{b\}) = \{3\}$ 含元素 $3 \notin A_1$，故 $b \notin \forall_f(A_1)$。
+  \end{itemize}
+  因此
+  \[
+    \forall_f(A_1) = \emptyset.
+  \]
+  （可验证伴随性 $f^{-1}(S) \subseteq \{1\} \iff S = \emptyset$，与 $\forall_f(A_1) = \emptyset$ 吻合。）
+\end{itemize}
+
+\textbf{2. 对 $A_2 = \{1, 2\}$ 的计算。}
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{存在像 $\exists_f(A_2)$}：$f(\{1, 2\}) = \{a\}$，故
+  \[
+    \exists_f(A_2) = \{a\}.
+  \]
+  \item \textbf{全称像 $\forall_f(A_2)$}：
+  \begin{itemize}[leftmargin=1.5em]
+    \item 对 $j = a$：纤维 $f^{-1}(\{a\}) = \{1, 2\} \subseteq A_2$，故 $a \in \forall_f(A_2)$；
+    \item 对 $j = b$：纤维 $f^{-1}(\{b\}) = \{3\}$ 不包含于 $A_2$，故 $b \notin \forall_f(A_2)$。
+  \end{itemize}
+  因此
+  \[
+    \forall_f(A_2) = \{a\}.
+  \]
+  （对比可见：$A_1$ 在 $a$ 的纤维上不饱和，致使 $\forall_f(A_1) = \emptyset \neq \{a\} = \exists_f(A_1)$；而 $A_2 = f^{-1}(\{a\})$ 恰为饱和子集，故 $\forall_f(A_2) = \exists_f(A_2) = \{a\}$。）
+\end{itemize}
+
+\textbf{3. 验证 Frobenius 互反律（命题~\ref{prop:ch16-frobenius}）。}
+取 $B = \{a\} \subseteq J$，先求逆像 $f^{-1}(B) = \{1, 2\}$。分别计算等式两端：
+\begin{align*}
+  \text{左端} &= \exists_f\bigl(A_1 \cap f^{-1}(B)\bigr)
+  = \exists_f\bigl(\{1\} \cap \{1, 2\}\bigr) \\
+  &= \exists_f(\{1\}) = \{a\}, \\
+  \text{右端} &= \exists_f(A_1) \cap B
+  = \{a\} \cap \{a\} = \{a\}.
+\end{align*}
+两端严格相等，即 $\exists_f(A_1 \cap f^{-1}(B)) = \exists_f(A_1) \cap B$ 成立。（同理，若另取 $B' = \{b\}$，则 $f^{-1}(B') = \{3\}$，左端 $\exists_f(\{1\} \cap \{3\}) = \emptyset$，右端 $\{a\} \cap \{b\} = \emptyset$，亦相等。）
+\end{solution}
+
+% ----------------------------------------------------------------------------
+\begin{solution}[16.3]
+设 $p : \cat{E} \to \cat{B}$ 是 Grothendieck 纤维化。为每对 $(u : I \to J,\; Y \in \cat{E}_J)$ 选定一个笛卡尔提升 $\tilde{u}_Y : u^*(Y) \to Y$，从而得到重索引函子 $u^* : \cat{E}_J \to \cat{E}_I$（对竖直态射 $k : Y \to Y'$，$u^*(k)$ 由 $\tilde{u}_{Y'} \circ u^*(k) = k \circ \tilde{u}_Y$ 唯一确定）。
+
+先记一个核心辅助事实：对任意底态射 $u : I \to J$、$X \in \cat{E}_I$ 与 $Y \in \cat{E}_J$，记 $\Hom_u(X, Y) := \{g \in \Hom_{\cat{E}}(X, Y) \mid p(g) = u\}$。由 $\tilde{u}_Y$ 的笛卡尔泛性质（取底分解 $u = u \circ \id_I$），后复合 $\tilde{u}_Y$ 诱导双射
+\begin{align*}
+  \Phi_{X, Y} : \Hom_{\cat{E}_I}(X, u^*(Y)) &\xrightarrow{\;\iso\;} \Hom_u(X, Y), \\
+  \alpha &\longmapsto \tilde{u}_Y \circ \alpha.
+\end{align*}
+对任意竖直态射 $k : Y \to Y'$，由 $k \circ (\tilde{u}_Y \circ \alpha) = \tilde{u}_{Y'} \circ (u^*(k) \circ \alpha)$ 知 $\Phi_{X, Y}$ 关于 $Y \in \cat{E}_J$ 自然。
+
+\textbf{必要性（$\Rightarrow$）}：设 $p : \cat{E} \to \cat{B}$ 是双纤维化（即同时为余纤维化）。固定 $u : I \to J$ 与 $X \in \cat{E}_I$，取 $u$ 在 $X$ 处的余笛卡尔提升 $c : X \to u_!(X)$（其中 $u_!(X) \in \cat{E}_J$，$p(c) = u$）。对任意 $Y \in \cat{E}_J$ 与任意 $g \in \Hom_u(X, Y)$，由于 $p(g) = u = \id_J \circ u$，由 $c$ 的余笛卡尔泛性质，存在唯一位于 $\id_J$ 之上的竖直态射 $h \in \Hom_{\cat{E}_J}(u_!(X), Y)$ 使 $h \circ c = g$。因此预复合 $c$ 给出关于 $Y \in \cat{E}_J$ 自然的双射
+\begin{align*}
+  \Psi_{X, Y} : \Hom_{\cat{E}_J}(u_!(X), Y) &\xrightarrow{\;\iso\;} \Hom_u(X, Y), \\
+  h &\longmapsto h \circ c.
+\end{align*}
+复合 $\Phi_{X, Y}^{-1} \circ \Psi_{X, Y}$ 即得关于 $Y \in \cat{E}_J$ 自然的双射
+\[
+  \Hom_{\cat{E}_J}(u_!(X), Y) \;\iso\; \Hom_u(X, Y) \;\iso\; \Hom_{\cat{E}_I}(X, u^*(Y)).
+\]
+即对每个 $X \in \cat{E}_I$，函子 $Y \mapsto \Hom_{\cat{E}_I}(X, u^*(Y))$ 皆由 $u_!(X) \in \cat{E}_J$ 表示（泛元素为 $\eta_X := \Phi_{X, u_!(X)}^{-1}(c) : X \to u^*(u_!(X))$）。由伴随的逐点可表刻画（第 6 章），$X \mapsto u_!(X)$ 唯一延拓为函子 $u_! : \cat{E}_I \to \cat{E}_J$ 且满足 $u_! \adj u^*$。
+
+\textbf{充分性（$\Leftarrow$）}：设对 $\cat{B}$ 中每个态射 $u : I \to J$，重索引函子 $u^* : \cat{E}_J \to \cat{E}_I$ 皆存在左伴随 $u_! : \cat{E}_I \to \cat{E}_J$，记其单位自然变换为 $\eta^u : \id_{\cat{E}_I} \Rightarrow u^* u_!$。
+
+固定 $u : I \to J$ 与 $X \in \cat{E}_I$，构造位于 $u$ 之上的候选态射
+\[
+  c := \tilde{u}_{u_!(X)} \circ \eta^u_X :
+  X \xrightarrow{\;\eta^u_X\;} u^*(u_!(X)) \xrightarrow{\;\tilde{u}_{u_!(X)}\;} u_!(X).
+\]
+显然 $p(c) = u \circ \id_I = u$。为证 $p$ 是余纤维化，必须严格验证 $c$ 是\textbf{强余笛卡尔态射}（不仅对竖直目标，而是对任意底态射 $v : J \to K$ 均满足泛性质！）：
+
+任取 $Z \in \cat{E}_K$、位于 $w = p(g) : I \to K$ 之上的态射 $g : X \to Z$，以及满足 $v \circ u = w$ 的底态射 $v : J \to K$：
+\[
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzcd}[column sep=2.2em, row sep=1.5em]
+  X \ar[r, "\eta^u_X"] \ar[dr, bend right=14, "c"'] &
+  u^*(u_!(X)) \ar[d, "\tilde{u}_{u_!(X)}"'] \ar[r, "u^*(\bar{h})"] &
+  u^*(v^*(Z)) \ar[d, "\tilde{u}_{v^*(Z)}"] \\
+  & u_!(X) \ar[r, dashed, "\bar{h}"'] \ar[dr, dashed, "h"'] &
+  v^*(Z) \ar[d, "\tilde{v}_Z"] \\
+  & & Z
+\end{tikzcd}
+\end{adjustbox}
+\]
+\begin{enumerate}[leftmargin=1.8em]
+  \item 由 $\tilde{v}_Z : v^*(Z) \to Z$ 的笛卡尔性，位于 $v$ 之上的态射 $h : u_!(X) \to Z$ 与竖直态射 $\bar{h} : u_!(X) \to v^*(Z)$ 经 $h = \tilde{v}_Z \circ \bar{h}$ 一一对应。
+  \item 由命题~\ref{prop:ch16-cartesian-props}(3)（笛卡尔态射对复合封闭），复合态射
+  \[
+    \tilde{v}_Z \circ \tilde{u}_{v^*(Z)} : u^*(v^*(Z)) \to Z
+  \]
+  是位于 $v \circ u = w$ 之上的笛卡尔态射。因 $g : X \to Z$ 位于 $w = w \circ \id_I$ 之上，存在\textbf{唯一}竖直态射 $\alpha : X \to u^*(v^*(Z))$ 使
+  \[
+    g = \tilde{v}_Z \circ \tilde{u}_{v^*(Z)} \circ \alpha.
+  \]
+  \item 对任意位于 $v$ 之上的 $h = \tilde{v}_Z \circ \bar{h}$，利用重索引函子定义式 $\bar{h} \circ \tilde{u}_{u_!(X)} = \tilde{u}_{v^*(Z)} \circ u^*(\bar{h})$，计算得
+  \begin{align*}
+    h \circ c
+    &= \tilde{v}_Z \circ \bar{h} \circ \tilde{u}_{u_!(X)} \circ \eta^u_X \\
+    &= \bigl(\tilde{v}_Z \circ \tilde{u}_{v^*(Z)}\bigr) \circ \bigl(u^*(\bar{h}) \circ \eta^u_X\bigr).
+  \end{align*}
+  \item 因为 $u^*(\bar{h}) \circ \eta^u_X$ 与 $\alpha$ 皆为 $\cat{E}_I$ 中的竖直态射，且 $\tilde{v}_Z \circ \tilde{u}_{v^*(Z)}$ 笛卡尔，由笛卡尔因子分解的唯一性立得
+  \[
+    h \circ c = g \;\iff\; u^*(\bar{h}) \circ \eta^u_X = \alpha.
+  \]
+  \item 由伴随 $u_! \adj u^*$ 单位 $\eta^u_X$ 的泛性质，对给定的 $\alpha \in \Hom_{\cat{E}_I}(X, u^*(v^*(Z)))$，存在\textbf{唯一}竖直态射 $\bar{h} \in \Hom_{\cat{E}_J}(u_!(X), v^*(Z))$ 使 $u^*(\bar{h}) \circ \eta^u_X = \alpha$。
+\end{enumerate}
+综合第 1、4、5 步，存在\textbf{唯一}位于 $v$ 之上的态射 $h = \tilde{v}_Z \circ \bar{h} : u_!(X) \to Z$ 满足 $h \circ c = g$。故 $c$ 是 $u$ 在 $X$ 处的余笛卡尔提升，从而 $p$ 是余纤维化，即双纤维化。
+\end{solution}
+
+% ----------------------------------------------------------------------------
+\begin{solution}[16.4]
+按例~\ref{ex:ch16-sub-discrete}(2)，$p : \cat{E} \to \cat{B}$ 为离散纤维化，是指 $p$ 是 Grothendieck 纤维化且对每个 $I \in \cat{B}$，纤维范畴 $\cat{E}_I = p^{-1}(I)$ 都是离散范畴（即 $\cat{E}$ 中仅有的竖直态射为各对象的恒等态射 $\id_X$）。
+
+\textbf{（1）证明 $\cat{E}$ 中的每个态射都是笛卡尔态射。}
+任取 $\cat{E}$ 中态射 $f : X \to Y$，记 $u := p(f) : I \to J$（其中 $I = p(X)$，$J = p(Y)$）。因 $p$ 为纤维化，存在 $u : I \to J$ 在 $Y$ 处的笛卡尔提升 $f' : X' \to Y$（其中 $X' \in \cat{E}_I$，$p(f') = u$）。因为 $p(f) = u = u \circ \id_I$，由 $f'$ 的笛卡尔性，存在唯一竖直态射 $h : X \to X'$（$p(h) = \id_I$）使 $f' \circ h = f$。由于纤维 $\cat{E}_I$ 是离散范畴，其中唯一的态射是恒等态射，故必有 $X = X'$ 且 $h = \id_X$，从而
+\[
+  f = f' \circ \id_X = f'.
+\]
+因此 $f$ 本身就是笛卡尔态射！
+
+由此立刻导出离散纤维化的\textbf{严格唯一提升性质}：对任意 $Y \in \cat{E}$ 与底态射 $u : I \to p(Y)$，不仅存在位于 $u$ 之上、以 $Y$ 为余域的态射 $\tilde{u}_Y : u^*(Y) \to Y$，而且若 $f_1 : X_1 \to Y$ 与 $f_2 : X_2 \to Y$ 皆位于 $u$ 之上，则由上述结论两者皆为笛卡尔提升；按命题~\ref{prop:ch16-cartesian-props}(1) 存在竖直同构 $\theta : X_1 \xrightarrow{\iso} X_2$ 使 $f_2 \circ \theta = f_1$，再由 $\cat{E}_I$ 离散必得 $X_1 = X_2$、$\theta = \id_{X_1}$ 与 $f_1 = f_2$。
+
+\textbf{（2）证明 $\cat{E}$ 有终对象 $\iff$ 对应预层 $F : \cat{B}\op \to \Set$ 可表。}
+在推论~\ref{cor:ch16-discrete-fib} 的等价下，对应预层 $F : \cat{B}\op \to \Set$ 定义为：
+\begin{align*}
+  F(I) &:= \Obj(\cat{E}_I), \\
+  F(u)(Y) &:= u^*(Y) \qquad (u : I \to J,\; Y \in F(J)),
+\end{align*}
+其中 $u^*(Y)$ 是上述严格唯一提升 $\tilde{u}_Y : u^*(Y) \to Y$ 的定义域。因提升严格唯一，故 $\id_I^*(Y) = Y$ 与 $(v \circ u)^*(Z) = u^*(v^*(Z))$ 严格成立，$F$ 确为逆变函子且 $\cat{E} \iso \int_{\cat{B}} F$。
+
+\emph{必要性（$\Rightarrow$）}：设 $T \in \Obj(\cat{E})$ 是 $\cat{E}$ 的终对象，记 $C := p(T) \in \Obj(\cat{B})$，对每个 $X \in \cat{E}$ 记唯一态射为 $!_X : X \to T$。对每个 $I \in \cat{B}$，构造一对映射
+\begin{align*}
+  \varphi_I : F(I) &\to \Hom_{\cat{B}}(I, C), & X &\mapsto p(!_X), \\
+  \psi_I : \Hom_{\cat{B}}(I, C) &\to F(I), & u &\mapsto u^*(T) = F(u)(T).
+\end{align*}
+检验 $\varphi_I$ 与 $\psi_I$ 互逆：
+\begin{itemize}[leftmargin=1.8em]
+  \item 对任意 $X \in F(I)$，记 $u = p(!_X) : I \to C$。则 $!_X : X \to T$ 位于 $u$ 之上且余域为 $T$，由严格唯一提升性质必有 $X = u^*(T) = \psi_I(\varphi_I(X))$；
+  \item 对任意 $u \in \Hom_{\cat{B}}(I, C)$，唯一提升 $\tilde{u}_T : u^*(T) \to T$ 是 $\cat{E}$ 中射向终对象 $T$ 的态射，故 $\tilde{u}_T = !_{u^*(T)}$，从而 $\varphi_I(\psi_I(u)) = p(!_{u^*(T)}) = p(\tilde{u}_T) = u$。
+\end{itemize}
+检验 $\psi$ 的自然性：对任意 $v : K \to I$ 与 $u \in \Hom_{\cat{B}}(I, C)$，有
+\[
+  \psi_K(u \circ v) = (u \circ v)^*(T) = v^*(u^*(T)) = F(v)(\psi_I(u)).
+\]
+于是 $\psi : \Hom_{\cat{B}}(-, C) \xrightarrow{\iso} F$ 为自然同构，故 $F$ 是可表预层。
+
+\emph{充分性（$\Leftarrow$）}：设 $F$ 可表，即存在 $C \in \Obj(\cat{B})$ 与自然同构 $\theta : \Hom_{\cat{B}}(-, C) \xrightarrow{\iso} F$。令
+\[
+  T := \theta_C(\id_C) \in F(C) = \Obj(\cat{E}_C).
+\]
+由 $\theta$ 的自然性（米田公式），对任意底态射 $u : I \to C$ 均有
+\[
+  \theta_I(u) = \theta_I(\id_C \circ u) = F(u)(\theta_C(\id_C)) = u^*(T).
+\]
+下面验证 $T$ 是 $\cat{E}$ 的终对象。任取 $X \in \Obj(\cat{E})$，记 $I := p(X)$，则 $X \in F(I)$：
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{存在性}：因 $\theta_I : \Hom_{\cat{B}}(I, C) \to F(I)$ 是双射，取 $u := \theta_I^{-1}(X) : I \to C$，则 $u^*(T) = \theta_I(u) = X$，故 $u$ 在 $T$ 处的唯一提升 $\tilde{u}_T : X \to T$ 给出了从 $X$ 到 $T$ 的态射；
+  \item \textbf{唯一性}：若 $g : X \to T$ 是 $\cat{E}$ 中任意态射，记 $v := p(g) : I \to C$。由严格唯一提升性质知 $X = v^*(T) = \theta_I(v)$ 且 $g = \tilde{v}_T$。由于 $\theta_I$ 为单射且 $\theta_I(v) = X = \theta_I(u)$，立得 $v = u$，进而 $g = \tilde{v}_T = \tilde{u}_T$。
+\end{itemize}
+故 $T$ 是 $\cat{E}$ 的终对象，证毕。
+\end{solution}
+
+% ----------------------------------------------------------------------------
+\begin{solution}[16.5]
+设 $\cat{C}$ 为局部笛卡尔闭范畴（定义~\ref{def:ch16-lccc}）。
+
+\textbf{（1）$f^*$ 同时保持所有存在的极限与余极限。}
+由定理~\ref{thm:ch16-lccc-triple}，对任意态射 $f : I \to J$，拉回函子 $f^* : \cat{C}/J \to \cat{C}/I$ 同时具有左伴随 $\Sigma_f$ 与右伴随 $\Pi_f$，即构成伴随三元组 $\Sigma_f \adj f^* \adj \Pi_f$。
+\begin{itemize}[leftmargin=1.8em]
+  \item 因 $f^*$ 是 $\Sigma_f$ 的\textbf{右伴随}，由第 6 章右伴随保极限定理（RAPL），$f^*$ 保持 $\cat{C}/J$ 中所有存在的极限；
+  \item 因 $f^*$ 同时是 $\Pi_f$ 的\textbf{左伴随}，由第 6 章左伴随保余极限定理（LAPC），$f^*$ 保持 $\cat{C}/J$ 中所有存在的余极限。
+\end{itemize}
+
+\textbf{（2）两个高阶 Beck--Chevalley 自然同构。}
+设给定 $\cat{C}$ 中的拉回方块 $g \circ f' = f \circ g'$（底边 $f : I \to J$，右边 $g : J' \to J$，顶边 $f' : I' \to J'$，左边 $g' : I' \to I$）。
+
+\textbf{第一步：证 $\Sigma_{g'} \circ (f')^* \iso f^* \circ \Sigma_g$（拉回拼接引理）。}
+对任意对象 $q : A \to J'$（属于 $\cat{C}/J'$），作 $q$ 沿 $f'$ 的拉回方块（上方方块），与原拉回方块（下方方块）纵向拼接如下：
+\[
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzcd}[column sep=2.4em, row sep=1.6em]
+  P \ar[r, "k"] \ar[d, "p'"'] & A \ar[d, "q"] \\
+  I' \ar[r, "f'"] \ar[d, "g'"'] & J' \ar[d, "g"] \\
+  I \ar[r, "f"'] & J
+\end{tikzcd}
+\end{adjustbox}
+\]
+其中 $(P \xrightarrow{p'} I') = (f')^*(q)$，故 $\Sigma_{g'}((f')^*(q)) = (P \xrightarrow{g' \circ p'} I)$；而 $\Sigma_g(q) = (A \xrightarrow{g \circ q} J)$。下面直接验证外围大矩形是拉回方块（即拉回拼接引理）：
+
+任给锥 $x : X \to I$ 与 $y : X \to A$ 满足 $f \circ x = (g \circ q) \circ y = g \circ (q \circ y)$。
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{存在性}：由下方拉回方块，存在唯一 $z : X \to I'$ 使 $g' \circ z = x$ 且 $f' \circ z = q \circ y$；再由上方拉回方块，存在唯一 $w : X \to P$ 使 $p' \circ w = z$ 且 $k \circ w = y$。于是 $(g' \circ p') \circ w = g' \circ z = x$ 且 $k \circ w = y$。
+  \item \textbf{唯一性}：若另有 $w' : X \to P$ 满足 $(g' \circ p') \circ w' = x$ 与 $k \circ w' = y$，则 $f' \circ (p' \circ w') = q \circ k \circ w' = q \circ y$。先由下方拉回唯一性得 $p' \circ w' = z$，再由上方拉回唯一性得 $w' = w$。
+\end{itemize}
+因此外围大矩形是 $g \circ q = \Sigma_g(q)$ 沿 $f$ 的拉回方块。记所选定的 $f^*(\Sigma_g(q))$ 为拉回对象 $Q \xrightarrow{r} I$（配第二投影 $\tilde{k} : Q \to A$）。由拉回泛性质的唯一同构，存在唯一态射 $\beta_q : P \xrightarrow{\iso} Q$ 使 $r \circ \beta_q = g' \circ p'$（即 $\beta_q$ 为 $\cat{C}/I$ 中的同构 $\Sigma_{g'}((f')^*(q)) \xrightarrow{\iso} f^*(\Sigma_g(q))$）且 $\tilde{k} \circ \beta_q = k$。
+
+\emph{自然性检验}：设 $\alpha : (q_1 : A_1 \to J') \to (q_2 : A_2 \to J')$ 是 $\cat{C}/J'$ 中态射（$q_2 \circ \alpha = q_1$）。比较两条 $\cat{C}/I$ 中态射
+\[
+  \beta_{q_2} \circ \Sigma_{g'}((f')^*(\alpha)), \quad
+  f^*(\Sigma_g(\alpha)) \circ \beta_{q_1} : P_1 \to Q_2.
+\]
+两者皆为 $\cat{C}/I$ 中态射，故经 $r_2 : Q_2 \to I$ 复合相等；又经 $\tilde{k}_2 : Q_2 \to A_2$ 复合时，按拉回诱导态射的定义分别有
+\begin{align*}
+  \tilde{k}_2 \circ \beta_{q_2} \circ (f')^*(\alpha) &= k_2 \circ (f')^*(\alpha) = \alpha \circ k_1, \\
+  \tilde{k}_2 \circ f^*(\Sigma_g(\alpha)) \circ \beta_{q_1} &= \alpha \circ \tilde{k}_1 \circ \beta_{q_1} = \alpha \circ k_1.
+\end{align*}
+由拉回 $Q_2$ 的唯一性即得两态射相等，从而 $\beta : \Sigma_{g'} \circ (f')^* \xrightarrow{\iso} f^* \circ \Sigma_g$ 是自然同构！
+
+\textbf{第二步：证 $\Pi_{g'} \circ (f')^* \iso f^* \circ \Pi_g$（转置拉回方块 + 右伴随唯一性）。}
+注意到拉回方块关于主对角线完全对称：将 $(f, f')$ 与 $(g, g')$ 互换，方块 $f \circ g' = g \circ f'$ 仍是 $\cat{C}$ 中的拉回方块。因此对转置后的拉回方块直接应用第一步的结论，立得对称的自然同构：
+\[
+  \Sigma_{f'} \circ (g')^* \;\iso\; g^* \circ \Sigma_f : \cat{C}/I \to \cat{C}/J'.
+\]
+现在对等式两端分别计算右伴随（利用伴随复合法则：$L_1 \adj R_1$ 且 $L_2 \adj R_2 \implies L_1 \circ L_2 \adj R_2 \circ R_1$）：
+\begin{itemize}[leftmargin=1.8em]
+  \item 由 $\Sigma_{f'} \adj (f')^*$ 与 $(g')^* \adj \Pi_{g'}$，左端的右伴随为 $\Pi_{g'} \circ (f')^*$；
+  \item 由 $g^* \adj \Pi_g$ 与 $\Sigma_f \adj f^*$，右端的右伴随为 $f^* \circ \Pi_g$。
+\end{itemize}
+具体地，对任意 $p \in \cat{C}/I$ 与 $q \in \cat{C}/J'$，有关于 $(p, q)$ 自然的双射链：
+\begin{align*}
+  \Hom_{\cat{C}/I}\bigl(p,\; \Pi_{g'}((f')^*(q))\bigr)
+  &\iso \Hom_{\cat{C}/I'}\bigl((g')^*(p),\; (f')^*(q)\bigr) \\
+  &\iso \Hom_{\cat{C}/J'}\bigl(\Sigma_{f'}((g')^*(p)),\; q\bigr) \\
+  &\iso \Hom_{\cat{C}/J'}\bigl(g^*(\Sigma_f(p)),\; q\bigr) \\
+  &\iso \Hom_{\cat{C}/J}\bigl(\Sigma_f(p),\; \Pi_g(q)\bigr) \\
+  &\iso \Hom_{\cat{C}/I}\bigl(p,\; f^*(\Pi_g(q))\bigr).
+\end{align*}
+由右伴随在唯一自然同构意义下的唯一性（米田引理），即得自然同构
+\[
+  \Pi_{g'} \circ (f')^* \;\iso\; f^* \circ \Pi_g : \cat{C}/J' \to \cat{C}/I.
+\]
+\end{solution}
+
+% ----------------------------------------------------------------------------
+\begin{solution}[16.6]
+在 JavaScript/TypeScript 中，普通 \texttt{Set<[number, number]>} 按对象引用而非值相等性判重。为此我们以承载类型 \texttt{FinSetObj<T>}（配备元素列表与规范字符串键 \texttt{key}）表示有限集，用键集合 \texttt{ReadonlySet<string>} 表示子对象；由此安全、精确地实现 $\Sub(\FinSet)$ 上的交 $\land$、Heyting 蕴含 $\Rightarrow$、重索引 $f^*$、存在像 $\exists_f$ 与全称像 $\forall_f$，并穷举验证三元集 $X = \{0, 1, 2\}$ 上的 Lawvere 等词自反性、全部 $2^3 = 8$ 个谓词的 Leibniz 代换律及其 Heyting 转置形式。
+
+\begin{tscode}
+// 有限集承载对象: 元素列表与规范字符串键 (避免元组引用比较陷阱)
+interface FinSetObj<T> {
+  readonly elems: readonly T[];
+  readonly key: (x: T) => string;
+}
+type SubSet = ReadonlySet<string>;
+
+const top = <T>(I: FinSetObj<T>): SubSet =>
+  new Set(I.elems.map(I.key));
+
+const meet = (A: SubSet, B: SubSet): SubSet =>
+  new Set([...A].filter(k => B.has(k)));
+
+// Heyting 蕴含: A => B 等于 (I 减 A) 并 B
+const implies = <T>(
+  I: FinSetObj<T>, A: SubSet, B: SubSet
+): SubSet =>
+  new Set(
+    I.elems.map(I.key).filter(k => !A.has(k) || B.has(k))
+  );
+
+const leq = (A: SubSet, B: SubSet): boolean =>
+  [...A].every(k => B.has(k));
+
+// 重索引 f*, 存在像 exists f 与全称像 forall f
+function preImg<I, J>(
+  dom: FinSetObj<I>, cod: FinSetObj<J>,
+  f: (i: I) => J, B: SubSet
+): SubSet {
+  return new Set(
+    dom.elems
+      .filter(i => B.has(cod.key(f(i))))
+      .map(dom.key)
+  );
+}
+
+function existsImg<I, J>(
+  dom: FinSetObj<I>, cod: FinSetObj<J>,
+  f: (i: I) => J, A: SubSet
+): SubSet {
+  return new Set(
+    dom.elems
+      .filter(i => A.has(dom.key(i)))
+      .map(i => cod.key(f(i)))
+  );
+}
+
+function forallImg<I, J>(
+  dom: FinSetObj<I>, cod: FinSetObj<J>,
+  f: (i: I) => J, A: SubSet
+): SubSet {
+  return new Set(
+    cod.elems
+      .filter(j => {
+        const kj = cod.key(j);
+        return dom.elems.every(
+          i => cod.key(f(i)) !== kj || A.has(dom.key(i))
+        );
+      })
+      .map(cod.key)
+  );
+}
+
+// 1. 构造三元集 X = [0, 1, 2], 积 X x X, 对角线与两投影
+const X: FinSetObj<number> = {
+  elems: [0, 1, 2], key: n => String(n)
+};
+const pairs: [number, number][] = [];
+for (const x of X.elems)
+  for (const y of X.elems) pairs.push([x, y]);
+const XX: FinSetObj<[number, number]> = {
+  elems: pairs, key: p => p[0] + "," + p[1]
+};
+const diag = (x: number): [number, number] => [x, x];
+const pi1 = (p: [number, number]): number => p[0];
+const pi2 = (p: [number, number]): number => p[1];
+
+// 2. 按 Lawvere 等词公式构造 EqX = exists diag (top X)
+const EqX = existsImg(X, XX, diag, top(X));
+
+// 3. 验证自反性: top X <= diag*(EqX)
+const reflOk = leq(top(X), preImg(X, XX, diag, EqX));
+
+// 4. 遍历 X 上全部 8 个谓词, 验证 Leibniz 代换律与 Heyting 转置
+const allSubsX: SubSet[] = [];
+for (let mask = 0; mask < 8; mask++) {
+  allSubsX.push(new Set(
+    X.elems
+      .filter((_, idx) => (mask & (1 << idx)) !== 0)
+      .map(X.key)
+  ));
+}
+
+let leibnizOk = true;
+let heytingOk = true;
+for (const psi of allSubsX) {
+  const p1 = preImg(XX, X, pi1, psi);
+  const p2 = preImg(XX, X, pi2, psi);
+  // Leibniz 代换律: EqX cap pi1*(psi) <= pi2*(psi)
+  if (!leq(meet(EqX, p1), p2)) leibnizOk = false;
+  // Heyting 转置检验: top X <= diag*(phi) 且 EqX <= phi
+  const phi = implies(XX, p1, p2);
+  const diagOk = leq(top(X), preImg(X, XX, diag, phi));
+  if (!diagOk || !leq(EqX, phi)) heytingOk = false;
+}
+
+// 5. 检验全称像右伴随律: pi1*(B) <= A 当且仅当 B <= forall pi1 (A)
+const sampleA: SubSet = new Set(["0,0", "0,1", "0,2", "1,1"]);
+const fa = forallImg(XX, X, pi1, sampleA);
+const forallAdjOk = allSubsX.every(
+  B => leq(preImg(XX, X, pi1, B), sampleA) === leq(B, fa)
+);
+
+console.log({
+  eqElems: [...EqX],       // ["0,0", "1,1", "2,2"]
+  forallSample: [...fa],   // ["0"]
+  reflOk,                  // true
+  leibnizOk,               // true
+  heytingOk,               // true
+  forallAdjOk              // true
+});
+\end{tscode}
+
+\textbf{运行结果分析}：代码输出 \texttt{eqElems = ["0,0", "1,1", "2,2"]}，恰好恢复三元集上的对角相等关系 $\{(0,0), (1,1), (2,2)\}$；\texttt{reflOk}、\texttt{leibnizOk}、\texttt{heytingOk} 与 \texttt{forallAdjOk} 全部返回 \texttt{true}，严格验证了命题~\ref{prop:ch16-lawvere-equality} 中的自反性、Leibniz 代换律与伴随结构。
+\end{solution}
+
+% ============================================================================
+\section*{第 17 章}
+
+% ----------------------------------------------------------------------------
+\begin{solution}[17.1]
+将（交换或非交换）幺半群 $(M, \cdot, 1)$ 视为单对象范畴 $\cat{B}M$：唯一对象记作 $\bullet$，态射集 $\Hom_{\cat{B}M}(\bullet, \bullet) = M$，恒等态射 $\id_\bullet = 1$，复合 $g \circ f := g \cdot f$。令待求逆态射类 $W := S \subseteq M$。
+
+\textbf{1. 右分式演算公理 (RF1)–(RF3) 的代数翻译。}
+将定义~\ref{def:ch17-calculus-fractions} 逐条代入单对象范畴 $\cat{B}M$：
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{(RF1)}：$W$ 含恒等态射 $\id_\bullet$ 且对复合封闭，恰好化为 $1 \in S$ 且对任意 $s_1, s_2 \in S$ 有 $s_1 s_2 \in S$，即 $S$ 是 $M$ 含单位元的子幺半群（乘法闭集），与题设完全吻合。
+  \item \textbf{(RF2)（右 Ore 条件）}：任意图 $\bullet \xrightarrow{f} \bullet \xleftarrow{t} \bullet$（$f \in M,\; t \in S$）存在 $s \in S$ 与 $g \in M$ 使 $f \circ s = t \circ g$，恰好化为经典代数学中的\textbf{右 Ore 条件}：
+  \[
+    \forall\, f \in M,\; \forall\, t \in S,\quad
+    \exists\, s \in S,\; \exists\, g \in M \text{ 使得 } fs = tg
+  \]
+  （直观即 $t^{-1} f = g s^{-1}$，总能将左分式化为右分式；当 $M$ 交换时取 $s = t,\; g = f$ 自动成立）。
+  \item \textbf{(RF3)（右消去律）}：若 $f, g \in M$ 存在 $t \in S$ 使 $t \circ f = t \circ g$，则存在 $s \in S$ 使 $f \circ s = g \circ s$，恰好化为经典\textbf{右 Ore 消去律}：
+  \[
+    \forall\, f, g \in M,\; \forall\, t \in S,\quad
+    tf = tg \implies \exists\, s \in S \text{ 使得 } fs = gs
+  \]
+  （当 $M$ 交换时取 $s = t$ 自动成立；当 $S$ 由左可消元构成时亦自动成立）。
+\end{itemize}
+
+\textbf{2. 屋顶模型精准复现经典分式幺半群 $M[S^{-1}]$。}
+局部化范畴 $\cat{B}M[S^{-1}]$ 仍是单对象范畴，其自同态幺半群 $\End_{\cat{B}M[S^{-1}]}(\bullet)$ 按定理~\ref{thm:ch17-roof-model} 逐项对照如下：
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{元素（右分式）}：屋顶 $\bullet \xleftarrow{s} \bullet \xrightarrow{f} \bullet$ 即序对 $(s, f) \in S \times M$，对应形式右分式 $f s^{-1}$。
+  \item \textbf{等价关系}：$(s_1, f_1) \sim (s_2, f_2)$ 当且仅当存在 $u_1, u_2 \in M$ 使 $s_1 u_1 = s_2 u_2 \in S$ 且 $f_1 u_1 = f_2 u_2$。在非交换情形下，这正是右乘 $u_1, u_2$ 化为公共右分母 $r = s_1 u_1 = s_2 u_2 \in S$ 后比较分子的经典 Ore 等价定义。
+
+  特别地，当 $M$ 为\textbf{交换幺半群}时，上述条件等价于经典的交叉相乘关系
+  \[
+    \exists\, t \in S \text{ 使得 } t f_1 s_2 = t f_2 s_1.
+  \]
+  证明如下：（$\Rightarrow$）若 $s_1 u_1 = s_2 u_2 =: r \in S$ 且 $f_1 u_1 = f_2 u_2$，利用交换律有
+  \begin{align*}
+    r f_1 s_2 &= (s_1 u_1) f_1 s_2 = s_1 (f_1 u_1) s_2 \\
+              &= s_1 (f_2 u_2) s_2 = (s_2 u_2) f_2 s_1 = r f_2 s_1,
+  \end{align*}
+  取 $t := r \in S$ 即可。（$\Leftarrow$）若存在 $t \in S$ 使 $t f_1 s_2 = t f_2 s_1$，取 $u_1 := t s_2,\; u_2 := t s_1$，则 $s_1 u_1 = t s_1 s_2 = s_2 u_2 \in S$ 且 $f_1 u_1 = t f_1 s_2 = t f_2 s_1 = f_2 u_2$。
+  \item \textbf{乘法（屋顶复合）}：给定 $[(s, f)]$（代表 $f s^{-1}$）与 $[(t, g)]$（代表 $g t^{-1}$），由 (RF2) 为 $(f, t)$ 选取 Ore 对 $(s', f') \in S \times M$ 使 $f s' = t f'$，屋顶复合给出
+  \[
+    [(t, g)] \circ [(s, f)] = [(s s',\; g f')].
+  \]
+  以形式分式记之，恰是借助 $t^{-1} f = f' (s')^{-1}$ 完成换位后的乘积：
+  \[
+    (g t^{-1})(f s^{-1})
+    = g (t^{-1} f) s^{-1}
+    = g \bigl(f' (s')^{-1}\bigr) s^{-1}
+    = (g f')(s s')^{-1}.
+  \]
+  当 $M$ 交换时可取 $s' = t,\; f' = f$，立即还原为 $(g t^{-1})(f s^{-1}) = (g f)(s t)^{-1}$。
+  \item \textbf{单位元与泛性质}：单位元为 $[(1, 1)] = 1 \cdot 1^{-1}$，典范同态 $\gamma : M \to M[S^{-1}]$ 送 $f$ 至 $[(1, f)] = f \cdot 1^{-1}$，每个 $s \in S$ 均具双边逆 $[(s, 1)] = 1 \cdot s^{-1}$。将局部化泛性质（定义~\ref{def:ch17-localization}）应用于任意单对象目标范畴 $\cat{B}N$，即精准复现经典分式幺半群 $M[S^{-1}]$ 的泛性质：任何将 $S$ 映入 $N^\times$ 的幺半群同态 $M \to N$ 都唯一分解通过 $\gamma : M \to M[S^{-1}]$。
+\end{itemize}
+\end{solution}
+
+% ----------------------------------------------------------------------------
+\begin{solution}[17.2]
+设 $\cat{A}$ 为阿贝尔范畴，$f : X^\bullet \to Y^\bullet$ 为上链映射。回忆平移复形 $X^\bullet[1]^n = X^{n+1}$、$d_{X[1]}^n = -d_X^{n+1}$，映射锥 $\Cone(f)^n = X^{n+1} \oplus Y^n$ 及微分矩阵 $d_{\Cone(f)}^n : X^{n+1} \oplus Y^n \to X^{n+2} \oplus Y^{n+1}$：
+\[
+  d_{\Cone(f)}^n = \begin{pmatrix} -d_X^{n+1} & 0 \\ f^{n+1} & d_Y^n \end{pmatrix}.
+\]
+
+\textbf{（1）验证微分公理 $d_{\Cone(f)}^{n+1} \circ d_{\Cone(f)}^n = 0$。}
+利用加性范畴中双积态射的分块矩阵乘法计算：
+\begin{align*}
+  d_{\Cone(f)}^{n+1} \circ d_{\Cone(f)}^n
+  &= \begin{pmatrix} -d_X^{n+2} & 0 \\ f^{n+2} & d_Y^{n+1} \end{pmatrix}
+     \begin{pmatrix} -d_X^{n+1} & 0 \\ f^{n+1} & d_Y^n \end{pmatrix} \\
+  &= \begin{pmatrix}
+       d_X^{n+2} d_X^{n+1} & 0 \\
+       -f^{n+2} d_X^{n+1} + d_Y^{n+1} f^{n+1} & d_Y^{n+1} d_Y^n
+     \end{pmatrix}.
+\end{align*}
+逐项检查四个矩阵元：
+\begin{itemize}[leftmargin=1.8em]
+  \item $(1,1)$ 元：$d_X^{n+2} \circ d_X^{n+1} = 0$（$X^\bullet$ 的微分公理）；
+  \item $(1,2)$ 元：$0$；
+  \item $(2,1)$ 元：因 $f$ 是链映射，有 $d_Y^{n+1} \circ f^{n+1} = f^{n+2} \circ d_X^{n+1}$，故 $-f^{n+2} d_X^{n+1} + d_Y^{n+1} f^{n+1} = 0$；
+  \item $(2,2)$ 元：$d_Y^{n+1} \circ d_Y^n = 0$（$Y^\bullet$ 的微分公理）。
+\end{itemize}
+因此 $d_{\Cone(f)}^{n+1} \circ d_{\Cone(f)}^n = 0$，即 $\Cone(f)$ 是 $\Ch(\cat{A})$ 中的良定义上链复形。
+
+\textbf{（2）验证 $\iota, \pi$ 为链映射且构成逐次分裂短正合列。}
+自然包含与自然投影以矩阵写作
+\begin{align*}
+  \iota^n &= \begin{pmatrix} 0 \\ \id_{Y^n} \end{pmatrix} : Y^n \to X^{n+1} \oplus Y^n, \\
+  \pi^n &= \begin{pmatrix} \id_{X^{n+1}} & 0 \end{pmatrix} : X^{n+1} \oplus Y^n \to X^{n+1}.
+\end{align*}
+分别检验链映射交换条件：
+\begin{align*}
+  d_{\Cone(f)}^n \circ \iota^n
+  &= \begin{pmatrix} -d_X^{n+1} & 0 \\ f^{n+1} & d_Y^n \end{pmatrix}
+     \begin{pmatrix} 0 \\ \id_{Y^n} \end{pmatrix}
+  = \begin{pmatrix} 0 \\ d_Y^n \end{pmatrix}
+  = \iota^{n+1} \circ d_Y^n, \\
+  \pi^{n+1} \circ d_{\Cone(f)}^n
+  &= \begin{pmatrix} \id_{X^{n+2}} & 0 \end{pmatrix}
+     \begin{pmatrix} -d_X^{n+1} & 0 \\ f^{n+1} & d_Y^n \end{pmatrix}
+  = \begin{pmatrix} -d_X^{n+1} & 0 \end{pmatrix}
+  = d_{X[1]}^n \circ \pi^n.
+\end{align*}
+故 $\iota : Y^\bullet \to \Cone(f)$ 与 $\pi : \Cone(f) \to X^\bullet[1]$ 都是链映射。在每个固定次数 $n \in \Z$ 处，
+\[
+  0 \longrightarrow Y^n \xrightarrow{\;\iota^n\;} X^{n+1} \oplus Y^n \xrightarrow{\;\pi^n\;} X^{n+1} \longrightarrow 0
+\]
+是阿贝尔范畴 $\cat{A}$ 中的标准双积直和短正合列，配备分裂截面 $s^n = \binom{\id_{X^{n+1}}}{0}$ 与缩回 $r^n = (0,\; \id_{Y^n})$（满足 $\pi^n s^n = \id_{X^{n+1}}$、$r^n \iota^n = \id_{Y^n}$、$\pi^n \iota^n = 0$ 及 $s^n \pi^n + \iota^n r^n = \id_{\Cone(f)^n}$）。因 $\Ch(\cat{A})$ 中的正合性逐阶定义，故 $0 \to Y^\bullet \xrightarrow{\iota} \Cone(f) \xrightarrow{\pi} X^\bullet[1] \to 0$ 是逐次分裂短正合列。（注：截面 $s^n$ 一般\textbf{不是}链映射，因 $d_{\Cone(f)}^n s^n - s^{n+1} d_{X[1]}^n = \binom{0}{f^{n+1}}$。）
+
+\textbf{（3）计算长正合上同调序列中的连接态射。}
+先注意 $H^{n-1}(X^\bullet[1])$ 与 $H^n(X^\bullet)$ 典范等同：因 $d_{X[1]}^k = -d_X^{k+1}$，两者的核与像完全一致，故 $H^{n-1}(X^\bullet[1]) = H^n(X^\bullet)$。
+
+借助 Freyd--Mitchell 嵌入定理（第 10 章），可在模范畴中对蛇引理诱导的连接态射 $\delta^{n-1} : H^{n-1}(X^\bullet[1]) = H^n(X^\bullet) \to H^n(Y^\bullet)$ 进行三步元素追踪。任取上循环 $[x] \in H^n(X^\bullet)$（$x \in X^n = (X^\bullet[1])^{n-1}$ 满足 $d_X^n(x) = 0$）：
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{沿 $\pi^{n-1}$ 提升}：选取原像 $\binom{x}{0} \in X^n \oplus Y^{n-1} = \Cone(f)^{n-1}$，显然 $\pi^{n-1}\binom{x}{0} = x$；
+  \item \textbf{施加微分 $d_{\Cone(f)}^{n-1}$}：
+  \begin{align*}
+    d_{\Cone(f)}^{n-1} \begin{pmatrix} x \\ 0 \end{pmatrix}
+    &= \begin{pmatrix} -d_X^n(x) \\ f^n(x) + d_Y^{n-1}(0) \end{pmatrix} \\
+    &= \begin{pmatrix} 0 \\ f^n(x) \end{pmatrix}
+    \in X^{n+1} \oplus Y^n;
+  \end{align*}
+  \item \textbf{沿 $\iota^n$ 拉回}：因 $\iota^n(f^n(x)) = \binom{0}{f^n(x)}$，拉回得到的上循环恰为 $f^n(x) \in \Ker(d_Y^n)$。
+\end{enumerate}
+因此在正文所采用的矩阵符号约定下，连接态射恰好等于
+\[
+  \delta^{n-1}([x]) = [f^n(x)] = H^n(f)([x])
+\]
+（在 $n$ 阶相应为 $\delta^n : H^{n+1}(X^\bullet) \to H^{n+1}(Y^\bullet)$ 等于 $+H^{n+1}(f)$；若采用另一常见约定 $d_{\Cone(f)}^n = \bigl(\begin{smallmatrix}-d_X^{n+1} & 0 \\ -f^{n+1} & d_Y^n\end{smallmatrix}\bigr)$ 或将 $\pi$ 换为 $-\pi$，则连接态射相应变为 $-H^n(f)$，亦与公理 (TR2) 旋转三角形 $Y \to \Cone(f) \to X[1] \xrightarrow{-f[1]} Y[1]$ 中的负号相互呼应）。
+\end{solution}
+
+% ----------------------------------------------------------------------------
+\begin{solution}[17.3]
+对任意测试对象 $W \in \cat{T}$，记可表上同调函子 $H_W(-) := \Hom_{\cat{T}}(W, -) : \cat{T} \to \Ab$（定理~\ref{thm:ch17-triangulated-les}(2)）。由定理~\ref{thm:ch17-triangulated-les}(1)，任意特异三角形 $X \xrightarrow{u} Y \xrightarrow{v} Z \xrightarrow{w} X[1]$ 经反复旋转 (TR2) 后被 $H_W$ 映为阿贝尔群中的长正合列：
+\begin{align*}
+  \cdots &\to H_W(X) \xrightarrow{u_*} H_W(Y) \xrightarrow{v_*} H_W(Z) \\
+  &\xrightarrow{w_*} H_W(X[1]) \xrightarrow{(-u[1])_*} H_W(Y[1]) \\
+  &\xrightarrow{(-v[1])_*} H_W(Z[1]) \to \cdots
+\end{align*}
+
+\textbf{（1）同构判据：$u$ 为同构 $\iff$ $Z \iso 0$。}
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{必要性（$\Rightarrow$）}：设 $u : X \xrightarrow{\iso} Y$ 是同构，则函子 $[1]$ 将其映为同构 $u[1] : X[1] \xrightarrow{\iso} Y[1]$。对任意 $W \in \cat{T}$，上述长正合列中 $u_* : H_W(X) \to H_W(Y)$ 与 $(-u[1])_* : H_W(X[1]) \to H_W(Y[1])$ 皆为同构。由正合性：
+  \begin{itemize}[leftmargin=1.5em]
+    \item $u_*$ 满 $\implies \Ker(v_*) = \Img(u_*) = H_W(Y) \implies v_* = 0 \implies \Ker(w_*) = \Img(v_*) = 0$；
+    \item $(-u[1])_*$ 单 $\implies \Img(w_*) = \Ker((-u[1])_*) = 0 \implies w_* = 0$。
+  \end{itemize}
+  两式合起来得 $H_W(Z) = \Ker(w_*) = 0 = H_W(0)$。因自然同构 $\Hom_{\cat{T}}(-, Z) \iso \Hom_{\cat{T}}(-, 0)$ 对一切 $W \in \cat{T}$ 成立，由米田引理立得 $Z \iso 0$（亦可直接取 $W = Z$ 得 $\id_Z = 0$）。
+
+  \item \textbf{充分性（$\Leftarrow$）}：设 $Z \iso 0$。因 $[1]$ 为加性等价，有 $Z[1] \iso 0$。对任意 $W \in \cat{T}$，长正合列中相邻四项化为
+  \begin{align*}
+    0 = H_W(Z) &\xrightarrow{w_*} H_W(X[1]) \xrightarrow{(-u[1])_*} H_W(Y[1]) \\
+    &\xrightarrow{(-v[1])_*} H_W(Z[1]) = 0.
+  \end{align*}
+  由此立知 $(-u[1])_* : \Hom_{\cat{T}}(W, X[1]) \xrightarrow{\iso} \Hom_{\cat{T}}(W, Y[1])$ 对所有 $W \in \cat{T}$ 皆为自然双射。由米田引理（米田嵌入全忠实并反射同构），$-u[1] : X[1] \to Y[1]$ 是 $\cat{T}$ 中的同构，故 $u[1]$ 是同构。再因自等价 $[1] : \cat{T} \xrightarrow{\eqv} \cat{T}$ 必全忠实从而反射同构，立得 $u : X \to Y$ 是同构！
+\end{itemize}
+
+\textbf{（2）三角五引理。}
+给定两特异三角形间的态射 $(f, g, h)$：
+\[
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzcd}[column sep=2.0em, row sep=1.5em]
+  X \ar[r, "u"] \ar[d, "f"'] & Y \ar[r, "v"] \ar[d, "g"] & Z \ar[r, "w"] \ar[d, "h"] & {X[1]} \ar[d, "{f[1]}"] \\
+  X' \ar[r, "u'"'] & Y' \ar[r, "v'"'] & Z' \ar[r, "w'"'] & {X'[1]}
+\end{tikzcd}
+\end{adjustbox}
+\]
+\textbf{第一步（归约到 $f, g$ 为同构）}：
+\begin{itemize}[leftmargin=1.8em]
+  \item 若 $g, h$ 为同构，对上下两行同时应用旋转公理 (TR2) 向左旋转一次，得态射 $(g, h, f[1])$（右方块交换性由 $g[1] \circ (-u[1]) = -(g u)[1] = -(u' f)[1] = (-u'[1]) \circ f[1]$ 保证）。若已证前两个同构蕴含第三个同构，则 $f[1]$ 同构，由 $[1]$ 为等价即得 $f$ 同构。
+  \item 若 $h, f$ 为同构，再旋转一次得态射 $(h, f[1], g[1])$，其中 $h$ 与 $f[1]$ 皆同构，同理导出 $g[1]$ 同构，进而 $g$ 同构。
+\end{itemize}
+故不失一般性，只需证：$f, g$ 为同构 $\implies$ $h$ 为同构。
+
+\textbf{第二步（阿贝尔五引理 + 米田引理）}：设 $f, g$ 为同构，从而 $f[1], g[1]$ 亦为同构。对任意 $W \in \cat{T}$ 施加协变上同调函子 $H_W = \Hom_{\cat{T}}(W, -) : \cat{T} \to \Ab$，得如下五列交换图（上下两行皆为阿贝尔群中的正合列）：
+\[
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzcd}[column sep=2.5em, row sep=1.7em]
+  H_W(X) \ar[r, "u_*"] \ar[d, "f_*"', "\iso"] &
+  H_W(Y) \ar[r, "v_*"] \ar[d, "g_*"', "\iso"] &
+  H_W(Z) \ar[r, "w_*"] \ar[d, "h_*"] &
+  H_W(X{[1]}) \ar[r, "{(-u[1])_*}"] \ar[d, "{f[1]_*}"', "\iso"] &
+  H_W(Y{[1]}) \ar[d, "{g[1]_*}"', "\iso"] \\
+  H_W(X') \ar[r, "u'_*"'] &
+  H_W(Y') \ar[r, "v'_*"'] &
+  H_W(Z') \ar[r, "w'_*"'] &
+  H_W(X'{[1]}) \ar[r, "{(-u'[1])_*}"'] &
+  H_W(Y'{[1]})
+\end{tikzcd}
+\end{adjustbox}
+\]
+由第 10 章阿贝尔范畴中的经典\textbf{五引理}，因左右四条竖直态射 $f_*, g_*, f[1]_*, g[1]_*$ 皆为同构，中间的群同态
+\[
+  h_* = \Hom_{\cat{T}}(W, h) : \Hom_{\cat{T}}(W, Z) \xrightarrow{\;\iso\;} \Hom_{\cat{T}}(W, Z')
+\]
+必为同构（双射）。因 $h_*$ 关于 $W \in \cat{T}$ 自然，诱导可表函子自然同构 $\Hom_{\cat{T}}(-, Z) \xrightarrow{\iso} \Hom_{\cat{T}}(-, Z')$，由米田引理立得 $h : Z \to Z'$ 是 $\cat{T}$ 中的同构！
+\end{solution}
+
+% ----------------------------------------------------------------------------
+\begin{solution}[17.4]
+按题意列出两上链复形各阶分量与微分：
+\begin{itemize}[leftmargin=1.8em]
+  \item $P^{-1} = \Z$，$P^0 = \Z$，其余 $P^n = 0$；唯一非零微分 $d_P^{-1} : \Z \to \Z$ 为 $m \mapsto 2m$。
+  \item $Q^0 = \Z/2\Z$，其余 $Q^n = 0$；所有微分 $d_Q^n = 0$。
+\end{itemize}
+
+\textbf{显式构造典范链映射 $\pi : P^\bullet \to Q^\bullet$}：
+定义 $\pi^0 : \Z \twoheadrightarrow \Z/2\Z$ 为自然商同态 $m \mapsto m \bmod 2$，对所有 $n \neq 0$ 定义 $\pi^n := 0$。检验链映射交换条件 $\pi^{n+1} \circ d_P^n = d_Q^n \circ \pi^n$：
+\begin{itemize}[leftmargin=1.8em]
+  \item 当 $n = -1$ 时，对任意 $m \in \Z$ 有
+  \begin{align*}
+    \pi^0\bigl(d_P^{-1}(m)\bigr) &= \pi^0(2m) = 2m \bmod 2 \\
+    &= 0 = d_Q^{-1}\bigl(\pi^{-1}(m)\bigr);
+  \end{align*}
+  \item 当 $n \neq -1$ 时，两端均经过零对象，平凡相等。
+\end{itemize}
+故 $\pi : P^\bullet \to Q^\bullet$ 是良定义的链映射，对应如下交换图：
+\[
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzcd}[column sep=2.4em, row sep=1.6em]
+  0 \ar[r] & \Z \ar[r, "\cdot 2"] \ar[d, "0"'] & \Z \ar[r] \ar[d, two heads, "\pi^0"] & 0 \\
+  0 \ar[r] & 0 \ar[r] & \Z/2\Z \ar[r] & 0
+\end{tikzcd}
+\end{adjustbox}
+\]
+
+\textbf{（1）$\pi$ 是拟同构，从而在 $D(\Ab)$ 中是同构。}
+分别计算两复形的所有上同调群：
+\begin{itemize}[leftmargin=1.8em]
+  \item 对 $P^\bullet$：$n \neq -1, 0$ 时 $H^n(P^\bullet) = 0$；在 $n = -1$ 处因 $\cdot 2 : \Z \to \Z$ 为单射，故 $H^{-1}(P^\bullet) = \Ker(d_P^{-1}) = 0$；在 $n = 0$ 处因 $d_P^0 = 0$ 且 $\Img(d_P^{-1}) = 2\Z$，故 $H^0(P^\bullet) = \Z/2\Z$。
+  \item 对 $Q^\bullet$：所有微分为零，故 $H^0(Q^\bullet) = \Z/2\Z$，且对一切 $n \neq 0$ 有 $H^n(Q^\bullet) = 0$。
+\end{itemize}
+检查诱导上同调映射 $H^n(\pi) : H^n(P^\bullet) \to H^n(Q^\bullet)$：当 $n \neq 0$ 时为 $0 \to 0$ 的平凡同构；当 $n = 0$ 时，$H^0(\pi) : \Z/2\Z \to \Z/2\Z$ 将陪集 $m + 2\Z$ 映至 $\pi^0(m) = m \bmod 2$，正是恒等同构 $\id_{\Z/2\Z}$。因此 $\pi \in \mathrm{Qis}$ 是拟同构。按定理~\ref{thm:ch17-derived-cat}，导出范畴 $D(\Ab) = K(\Ab)[\mathrm{Qis}^{-1}]$ 形式求逆一切拟同构，故 $\pi$ 在 $D(\Ab)$ 中是同构。
+
+\textbf{（2）$\Hom_{\Ch(\Ab)}(Q^\bullet, P^\bullet) = 0$，故 $\pi$ 在 $K(\Ab)$ 中不是同构。}
+任取链映射 $\psi : Q^\bullet \to P^\bullet$：
+\begin{itemize}[leftmargin=1.8em]
+  \item 对所有 $n \neq 0$，因 $Q^n = 0$，必有 $\psi^n = 0$；
+  \item 在 $n = 0$ 处，$\psi^0 : \Z/2\Z \to \Z$ 为阿贝尔群同态。对生成元 $\bar{1} \in \Z/2\Z$ 有
+  \[
+    2\,\psi^0(\bar{1}) = \psi^0(\bar{1} + \bar{1}) = \psi^0(\bar{0}) = 0 \in \Z.
+  \]
+  因整数加群 $\Z$ 无挠，必有 $\psi^0(\bar{1}) = 0$，故 $\psi^0 = 0$。
+\end{itemize}
+因此 $\psi = 0$，即 $\Hom_{\Ch(\Ab)}(Q^\bullet, P^\bullet) = 0$。取链同伦商后仍有
+\[
+  \Hom_{K(\Ab)}(Q^\bullet, P^\bullet) = \Hom_{\Ch(\Ab)}(Q^\bullet, P^\bullet)/\!\sim_{\mathrm{htpy}} = 0.
+\]
+反证：若 $[\pi]$ 在 $K(\Ab)$ 中存在逆态射 $[\psi] \in \Hom_{K(\Ab)}(Q^\bullet, P^\bullet)$，则必有 $[\psi] = [0]$，进而在 $\Hom_{K(\Ab)}(Q^\bullet, Q^\bullet)$ 中有
+\[
+  [\id_{Q^\bullet}] = [\pi] \circ [\psi] = [\pi] \circ [0] = [0].
+\]
+对两端取 $0$ 阶上同调函子 $H^0$（链同伦态射诱导相同上同调映射），得 $\id_{\Z/2\Z} = H^0(\id_{Q^\bullet}) = H^0(0) = 0$，即 $\Z/2\Z = 0$，矛盾！（亦可直接验证：$Q^\bullet$ 仅在 $0$ 阶非零，任意链同伦 $h^n : Q^n \to Q^{n-1}$ 必全为零，故 $\id_{Q^\bullet}$ 绝不零同伦。）从而 $\pi$ 在 $K(\Ab)$ 中不是同构。
+\end{solution}
+
+% ----------------------------------------------------------------------------
+\begin{solution}[17.5]
+\textbf{第一部分：严格证明提升对偶性 $L(i) \pitchfork p \iff i \pitchfork R(p)$。}
+设 $i : A \to B$ 为 $\cat{M}$ 中态射，$p : X \to Y$ 为 $\cat{N}$ 中态射。由伴随 $L \adj R$，存在关于 $(M, N) \in \cat{M} \times \cat{N}$ 自然的伴随转置双射
+\begin{align*}
+  \Phi_{M, N} : \Hom_{\cat{N}}(L(M), N) &\xrightarrow{\;\iso\;} \Hom_{\cat{M}}(M, R(N)), \\
+  f &\longmapsto \tilde{f}.
+\end{align*}
+由自然性，对任意 $a : M' \to M$（在 $\cat{M}$ 中）、$f : L(M) \to N$ 与 $b : N \to N'$（在 $\cat{N}$ 中），成立自然性转置公式：
+\[
+  \widetilde{b \circ f \circ L(a)} = R(b) \circ \tilde{f} \circ a.
+\]
+考察 $\cat{N}$ 与 $\cat{M}$ 中的一对提升方块：
+\[
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzcd}[column sep=2.0em, row sep=1.6em]
+  L(A) \ar[r, "u"] \ar[d, "L(i)"'] & X \ar[d, "p"] \\
+  L(B) \ar[r, "v"'] \ar[ur, dashed, "h"] & Y
+\end{tikzcd}
+\quad$\Longleftrightarrow$\quad
+\begin{tikzcd}[column sep=2.0em, row sep=1.6em]
+  A \ar[r, "\tilde{u}"] \ar[d, "i"'] & R(X) \ar[d, "R(p)"] \\
+  B \ar[r, "\tilde{v}"'] \ar[ur, dashed, "\tilde{h}"] & R(Y)
+\end{tikzcd}
+\end{adjustbox}
+\]
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{交换方块的一一对应}：给定任意 $(u : L(A) \to X,\; v : L(B) \to Y)$ 及其转置 $(\tilde{u} : A \to R(X),\; \tilde{v} : B \to R(Y))$，应用自然性转置公式得
+  \[
+    \widetilde{p \circ u} = R(p) \circ \tilde{u}, \qquad
+    \widetilde{v \circ L(i)} = \tilde{v} \circ i.
+  \]
+  因 $\Phi_{A, Y}$ 是双射，故
+  \[
+    p \circ u = v \circ L(i) \;\iff\; R(p) \circ \tilde{u} = \tilde{v} \circ i.
+  \]
+  因此左图中的实线交换方块与右图中的实线交换方块经 $(u, v) \leftrightarrow (\tilde{u}, \tilde{v})$ 构成精确双射。
+  \item \textbf{对角提升的一一对应}：对任意对角态射 $h : L(B) \to X$ 及其转置 $\tilde{h} : B \to R(X)$，再次应用自然性转置公式得
+  \[
+    \widetilde{h \circ L(i)} = \tilde{h} \circ i, \qquad
+    \widetilde{p \circ h} = R(p) \circ \tilde{h}.
+  \]
+  因 $\Phi_{A, X}$ 与 $\Phi_{B, Y}$ 均为双射，立得
+  \begin{align*}
+    &\bigl(h \circ L(i) = u \text{ 且 } p \circ h = v\bigr) \\
+    \iff\;& \bigl(\tilde{h} \circ i = \tilde{u} \text{ 且 } R(p) \circ \tilde{h} = \tilde{v}\bigr).
+  \end{align*}
+\end{enumerate}
+由此可知，左图中每个交换方块存在对角提升 $h$，当且仅当右图中每个交换方块存在对角提升 $\tilde{h}$。于是
+\[
+  L(i) \pitchfork p \;\iff\; i \pitchfork R(p).
+\]
+
+\textbf{第二部分：证明定义~\ref{def:ch17-quillen-adjunction} 中 (a)、(b)、(c) 两两等价。}
+记模型范畴 $\cat{M}, \cat{N}$ 的三类态射分别为 $(\mathcal{W}_{\cat{M}}, \mathcal{C}_{\cat{M}}, \mathcal{F}_{\cat{M}})$ 与 $(\mathcal{W}_{\cat{N}}, \mathcal{C}_{\cat{N}}, \mathcal{F}_{\cat{N}})$。由模型范畴公理 (MC2)（定义~\ref{def:ch17-model-category}），$(\mathcal{C} \cap \mathcal{W}, \mathcal{F})$ 与 $(\mathcal{C}, \mathcal{F} \cap \mathcal{W})$ 均为弱分解系统，故在 $\cat{M}$ 与 $\cat{N}$ 中皆成立四条提升刻画（定义~\ref{def:ch17-wfs}(2)）：
+\begin{align*}
+  \mathcal{C} &= {}^{\pitchfork}(\mathcal{F} \cap \mathcal{W}), &
+  \mathcal{F} \cap \mathcal{W} &= \mathcal{C}^{\pitchfork}, \\
+  \mathcal{C} \cap \mathcal{W} &= {}^{\pitchfork}\mathcal{F}, &
+  \mathcal{F} &= (\mathcal{C} \cap \mathcal{W})^{\pitchfork}.
+\end{align*}
+
+结合第一部分的提升对偶性，立得两条基础等价关系：
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{等价式 I}：$L(\mathcal{C}_{\cat{M}}) \subseteq \mathcal{C}_{\cat{N}} \iff R(\mathcal{F}_{\cat{N}} \cap \mathcal{W}_{\cat{N}}) \subseteq \mathcal{F}_{\cat{M}} \cap \mathcal{W}_{\cat{M}}$。推导如下：
+  \begin{align*}
+    &L(\mathcal{C}_{\cat{M}}) \subseteq \mathcal{C}_{\cat{N}} = {}^{\pitchfork}(\mathcal{F}_{\cat{N}} \cap \mathcal{W}_{\cat{N}}) \\
+    \iff\;& \forall\, i \in \mathcal{C}_{\cat{M}},\; \forall\, p \in \mathcal{F}_{\cat{N}} \cap \mathcal{W}_{\cat{N}},\; L(i) \pitchfork p \\
+    \iff\;& \forall\, i \in \mathcal{C}_{\cat{M}},\; \forall\, p \in \mathcal{F}_{\cat{N}} \cap \mathcal{W}_{\cat{N}},\; i \pitchfork R(p) \\
+    \iff\;& R(\mathcal{F}_{\cat{N}} \cap \mathcal{W}_{\cat{N}}) \subseteq (\mathcal{C}_{\cat{M}})^{\pitchfork} = \mathcal{F}_{\cat{M}} \cap \mathcal{W}_{\cat{M}}.
+  \end{align*}
+  \item \textbf{等价式 II}：$L(\mathcal{C}_{\cat{M}} \cap \mathcal{W}_{\cat{M}}) \subseteq \mathcal{C}_{\cat{N}} \cap \mathcal{W}_{\cat{N}} \iff R(\mathcal{F}_{\cat{N}}) \subseteq \mathcal{F}_{\cat{M}}$。推导如下：
+  \begin{align*}
+    &L(\mathcal{C}_{\cat{M}} \cap \mathcal{W}_{\cat{M}}) \subseteq \mathcal{C}_{\cat{N}} \cap \mathcal{W}_{\cat{N}} = {}^{\pitchfork}\mathcal{F}_{\cat{N}} \\
+    \iff\;& \forall\, i \in \mathcal{C}_{\cat{M}} \cap \mathcal{W}_{\cat{M}},\; \forall\, p \in \mathcal{F}_{\cat{N}},\; L(i) \pitchfork p \\
+    \iff\;& \forall\, i \in \mathcal{C}_{\cat{M}} \cap \mathcal{W}_{\cat{M}},\; \forall\, p \in \mathcal{F}_{\cat{N}},\; i \pitchfork R(p) \\
+    \iff\;& R(\mathcal{F}_{\cat{N}}) \subseteq (\mathcal{C}_{\cat{M}} \cap \mathcal{W}_{\cat{M}})^{\pitchfork} = \mathcal{F}_{\cat{M}}.
+  \end{align*}
+\end{itemize}
+对照定义~\ref{def:ch17-quillen-adjunction} 的三条条件：
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{(a)}：$L(\mathcal{C}_{\cat{M}}) \subseteq \mathcal{C}_{\cat{N}}$ 且 $L(\mathcal{C}_{\cat{M}} \cap \mathcal{W}_{\cat{M}}) \subseteq \mathcal{C}_{\cat{N}} \cap \mathcal{W}_{\cat{N}}$；
+  \item \textbf{(b)}：$R(\mathcal{F}_{\cat{N}}) \subseteq \mathcal{F}_{\cat{M}}$ 且 $R(\mathcal{F}_{\cat{N}} \cap \mathcal{W}_{\cat{N}}) \subseteq \mathcal{F}_{\cat{M}} \cap \mathcal{W}_{\cat{M}}$；
+  \item \textbf{(c)}：$L(\mathcal{C}_{\cat{M}}) \subseteq \mathcal{C}_{\cat{N}}$ 且 $R(\mathcal{F}_{\cat{N}}) \subseteq \mathcal{F}_{\cat{M}}$。
+\end{itemize}
+同时用等价式 I、II 置换 (a) 的两条子条件立得 (a) $\iff$ (b)；仅用等价式 II 置换 (a) 的第二条子条件立得 (a) $\iff$ (c)。故 (a)、(b)、(c) 两两等价！
+\end{solution}
+
+% ----------------------------------------------------------------------------
+\begin{solution}[17.6]
+\textbf{第一步：先手算 $H^\bullet(P^\bullet)$ 以确定目标复形 $Q^\bullet$。}
+给定 $3$-项上链复形 $P^\bullet$（处于 $0, 1, 2$ 阶）：
+\[
+  0 \longrightarrow \Q \xrightarrow{\;d_P^0 = \binom{1}{0}\;} \Q^2 \xrightarrow{\;d_P^1 = (0,\; 1)\;} \Q \longrightarrow 0.
+\]
+先验证微分平方为零：$d_P^1 d_P^0 = (0, 1)\binom{1}{0} = 0$。再逐阶计算上同调：
+\begin{itemize}[leftmargin=1.8em]
+  \item $0$ 阶：$d_P^0(x) = \binom{x}{0}$ 单射，$\Ker(d_P^0) = 0 \implies H^0(P^\bullet) = 0$；
+  \item $1$ 阶：$\Ker(d_P^1) = \operatorname{span}\{\binom{1}{0}\} = \Img(d_P^0) \implies H^1(P^\bullet) = 0$；
+  \item $2$ 阶：$d_P^1$ 满射，$\Img(d_P^1) = \Q = \Ker(d_P^2) \implies H^2(P^\bullet) = 0$。
+\end{itemize}
+因此 $P^\bullet$ 是\textbf{无环复形}（Betti 数为 $[0, 0, 0]$；事实上它还具有收缩链同伦 $h^1 = (1, 0),\, h^2 = \binom{0}{1}$ 满足 $h^1 d_P^0 = \id_\Q$、$d_P^0 h^1 + h^2 d_P^1 = I_2$、$d_P^1 h^2 = \id_\Q$）。由此我们构造三组测试映射：
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{典范目标（零复形 $Q_0^\bullet = 0$）}：零映射 $f_0 = 0 : P^\bullet \to Q_0^\bullet$ 为拟同构，$\Cone(f_0) = P^\bullet[1]$ 的 Betti 数全为 $0$；
+  \item \textbf{非平凡无环目标（$Q_1^\bullet : 0 \to \Q \xrightarrow{\id} \Q$）}：链映射 $f_1^0 = 0,\, f_1^1 = (0, 1),\, f_1^2 = (1)$ 同时激活映射锥中 $-d_P, f_1, d_{Q_1}$ 三块非零子阵，仍为拟同构；
+  \item \textbf{负对照（$Q_2^\bullet = \Q[-1]$，即 $H^1(Q_2^\bullet) \iso \Q$）}：零映射 $f_2 = 0 : P^\bullet \to Q_2^\bullet$ 不是拟同构，$\Cone(f_2)$ 必现非零 Betti 数。
+\end{enumerate}
+
+\textbf{第二步：完整的 TypeScript 验证程序。}
+注意为正确处理 $0$ 行或 $0$ 列的退化矩阵乘法，下面在 \texttt{matMul} 中补充可选列数参数 \texttt{outCols}，并增加链映射校验 \texttt{isChainMap} 与 $d^2 = 0$ 校验 \texttt{isSquareZero}：
+
+\begin{tscode}
+interface CochainComplex {
+  readonly dims: number[];
+  readonly diffs: number[][][];
+}
+type ChainMap = number[][][];
+
+function zeros(r: number, c: number): number[][] {
+  return Array.from({ length: r }, () => Array(c).fill(0));
+}
+
+function matMul(
+  A: number[][], B: number[][], outCols?: number
+): number[][] {
+  const r = A.length;
+  const c = outCols ?? (B[0]?.length ?? 0);
+  const m = B.length;
+  const out = zeros(r, c);
+  for (let i = 0; i < r; i++)
+    for (let j = 0; j < c; j++)
+      for (let k = 0; k < m; k++) out[i][j] += A[i][k] * B[k][j];
+  return out;
+}
+
+function matEqual(A: number[][], B: number[][]): boolean {
+  if (A.length !== B.length) return false;
+  return A.every((row, i) =>
+    row.length === B[i].length &&
+    row.every((v, j) => Math.abs(v - B[i][j]) < 1e-9)
+  );
+}
+
+function matrixRank(M: number[][]): number {
+  const A = M.map(r => r.slice());
+  const rows = A.length, cols = rows ? A[0].length : 0;
+  let r = 0;
+  for (let c = 0; c < cols && r < rows; c++) {
+    let p = r;
+    while (p < rows && Math.abs(A[p][c]) < 1e-9) p++;
+    if (p === rows) continue;
+    [A[r], A[p]] = [A[p], A[r]];
+    for (let i = r + 1; i < rows; i++) {
+      const s = A[i][c] / A[r][c];
+      for (let j = c; j < cols; j++) A[i][j] -= s * A[r][j];
+    }
+    r++;
+  }
+  return r;
+}
+
+function isSquareZero(C: CochainComplex): boolean {
+  return C.diffs.slice(0, -1).every((dk, k) => {
+    const prod = matMul(C.diffs[k + 1], dk, C.dims[k]);
+    return prod.every(r => r.every(v => Math.abs(v) < 1e-9));
+  });
+}
+
+function isChainMap(
+  X: CochainComplex, Y: CochainComplex, f: ChainMap
+): boolean {
+  return X.diffs.every((dXk, k) => {
+    const lhs = matMul(Y.diffs[k], f[k], X.dims[k]);
+    const rhs = matMul(f[k + 1], dXk, X.dims[k]);
+    return matEqual(lhs, rhs);
+  });
+}
+
+// 映射锥: 第 k 槽存放 deg k-1 即 X(k) + Y(k-1)
+function mappingCone(
+  X: CochainComplex, Y: CochainComplex, f: ChainMap
+): CochainComplex {
+  const N = Math.max(X.dims.length, Y.dims.length);
+  const dx = (k: number) =>
+    k >= 0 && k < X.dims.length ? X.dims[k] : 0;
+  const dy = (k: number) =>
+    k >= 0 && k < Y.dims.length ? Y.dims[k] : 0;
+  const dims: number[] = [];
+  for (let k = 0; k <= N; k++) dims.push(dx(k) + dy(k - 1));
+  const diffs: number[][][] = [];
+  for (let k = 0; k < N; k++) {
+    const rX = dx(k + 1), cX = dx(k);
+    const rY = dy(k), cY = dy(k - 1);
+    const M = zeros(rX + rY, cX + cY);
+    const dXk = X.diffs[k] ?? zeros(rX, cX);
+    const fk  = f[k]       ?? zeros(rY, cX);
+    const dY  = k > 0 && Y.diffs[k - 1]
+      ? Y.diffs[k - 1] : zeros(rY, cY);
+    for (let i = 0; i < rX; i++)
+      for (let j = 0; j < cX; j++) M[i][j] = -dXk[i][j];
+    for (let i = 0; i < rY; i++)
+      for (let j = 0; j < cX; j++) M[rX + i][j] = fk[i][j];
+    for (let i = 0; i < rY; i++)
+      for (let j = 0; j < cY; j++) M[rX + i][cX + j] = dY[i][j];
+    diffs.push(M);
+  }
+  return { dims, diffs };
+}
+
+function cohomBetti(C: CochainComplex): number[] {
+  return C.dims.map((dimK, k) => {
+    const rkOut = k < C.diffs.length ? matrixRank(C.diffs[k]) : 0;
+    const rkIn  = k > 0 ? matrixRank(C.diffs[k - 1]) : 0;
+    return (dimK - rkOut) - rkIn;
+  });
+}
+
+// 构造题目复形 P: Q -> Q2 -> Q (处于 0, 1, 2 阶)
+const P: CochainComplex = {
+  dims: [1, 2, 1],
+  diffs: [[[1], [0]], [[0, 1]]]
+};
+
+// 方案 1: 到零复形 Q0 的零映射 f0 (拟同构)
+const Q0: CochainComplex = { dims: [0, 0, 0], diffs: [[], []] };
+const f0: ChainMap = [[], [], []];
+
+// 方案 2: 到非零无环复形 Q1 (0 -> Q -id-> Q) 的链映射 f1 (拟同构)
+const Q1: CochainComplex = {
+  dims: [0, 1, 1],
+  diffs: [[[]], [[1]]]
+};
+const f1: ChainMap = [[], [[0, 1]], [[1]]];
+
+// 负对照: 到非无环复形 Q2 (0 -> Q -> 0) 的零映射 f2 (非拟同构)
+const Q2: CochainComplex = {
+  dims: [0, 1, 0],
+  diffs: [[[]], []]
+};
+const f2: ChainMap = [[], [[0, 0]], []];
+
+function inspect(name: string, Q: CochainComplex, f: ChainMap) {
+  const cone = mappingCone(P, Q, f);
+  const betti = cohomBetti(cone);
+  const sqZero = isSquareZero(cone);
+  const qis = isChainMap(P, Q, f) && sqZero &&
+    betti.every(b => b === 0);
+  console.log({ name, coneDims: cone.dims, sqZero, betti, qis });
+}
+
+console.log("P sqZero/betti:", isSquareZero(P), cohomBetti(P));
+inspect("f0: P -> 0",  Q0, f0);
+inspect("f1: P -> Q1", Q1, f1);
+inspect("f2: P -> Q2", Q2, f2);
+\end{tscode}
+
+\textbf{运行结果分析}：
+\begin{itemize}[leftmargin=1.8em]
+  \item $P^\bullet$ 本身满足 \texttt{isSquareZero(P) === true} 且 \texttt{cohomBetti(P) = [0, 0, 0]}，确认无环。
+  \item 方案 1（$f_0 : P^\bullet \to 0$）：\texttt{coneDims = [1, 2, 1, 0]}，\texttt{sqZero = true}，\texttt{betti = [0, 0, 0, 0]}，\texttt{qis = true}。
+  \item 方案 2（$f_1 : P^\bullet \to Q_1^\bullet$）：\texttt{coneDims = [1, 2, 2, 1]}，映射锥微分分块阵依次为 $\binom{-1}{0}$、$\bigl(\begin{smallmatrix} 0 & -1 \\ 0 & 1 \end{smallmatrix}\bigr)$ 与 $(1,\; 1)$，满足 \texttt{sqZero = true}、\texttt{betti = [0, 0, 0, 0]}，\texttt{qis = true}。
+  \item 负对照（$f_2 : P^\bullet \to Q_2^\bullet$）：\texttt{coneDims = [1, 2, 2, 0]}，\texttt{sqZero = true}，但 \texttt{betti = [0, 0, 1, 0]}（反映 $H^1(Q_2^\bullet) \iso \Q$），准确判定 \texttt{qis = false}！
+\end{itemize}
+\end{solution}

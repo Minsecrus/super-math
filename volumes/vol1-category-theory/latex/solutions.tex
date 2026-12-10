@@ -1,0 +1,155 @@
+% ============================================================================
+% solutions.tex — 《超级范畴论：习题全解手册》独立配套册主控文档
+% 依赖：须先编译 main.tex 生成 main.aux，供 xr-hyper 自动解析主书全部交叉引用
+% ============================================================================
+\ifdefined\catcompact\else\def\catcompact{1}\fi
+\ifnum\catcompact=1
+  \documentclass[UTF8,fontset=none,twocolumn,openany]{ctexbook}
+\else
+  \documentclass[UTF8,fontset=none,oneside,openany,zihao=5]{ctexbook}
+\fi
+
+\usepackage{xr-hyper}
+\input{preamble}
+\externaldocument{main}
+
+\hypersetup{
+  pdftitle={超级范畴论·习题全解（第 1--18 章全 108 题）},
+  pdfauthor={汇集诸家原著综合编订},
+  pdfsubject={范畴论, 习题全解, 完整证明, Haskell, TypeScript}
+}
+
+\begin{document}
+
+% ============================================================================
+% 配套册封面页（与主书呼应的瑞士极简黑白几何设计）
+% ============================================================================
+\frontmatter
+\onecolumn
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[white] (current page.south west) rectangle (current page.north east);
+    % 左侧瑞士建筑感黑条
+    \fill[black] (current page.south west) rectangle ([xshift=0.55cm]current page.north west);
+
+    % 极克制网格辅助线
+    \draw[black!12, line width=0.35pt]
+      ([xshift=2.2cm, yshift=-1.6cm]current page.north west) -- ([xshift=2.2cm, yshift=1.8cm]current page.south west);
+    \draw[black!12, line width=0.35pt]
+      ([xshift=10.5cm, yshift=-1.6cm]current page.north west) -- ([xshift=10.5cm, yshift=1.8cm]current page.south west);
+    \draw[black!12, line width=0.35pt]
+      ([xshift=18.8cm, yshift=-1.6cm]current page.north west) -- ([xshift=18.8cm, yshift=1.8cm]current page.south west);
+
+    % 极简几何徽记：对偶交换方框与证毕实心方块隐喻
+    \begin{scope}[shift={([xshift=13.5cm, yshift=-9.2cm]current page.north west)}]
+      \draw[black!14, line width=0.45pt] (0,0) circle (4.4cm);
+      \draw[black!10, line width=0.35pt, dashed] (0,0) circle (2.8cm);
+      \draw[black!11, line width=0.35pt] (-5.0,0) -- (5.0,0);
+      \draw[black!11, line width=0.35pt] (0,-5.0) -- (0,5.0);
+
+      \coordinate (A) at (-2.4, 2.4);
+      \coordinate (B) at (2.4, 2.4);
+      \coordinate (C) at (-2.4, -2.4);
+      \coordinate (D) at (2.4, -2.4);
+
+      \draw[black, line width=1.1pt, -{Stealth[length=6.5pt,width=4.5pt]}] (A) -- (B);
+      \draw[black, line width=1.1pt, -{Stealth[length=6.5pt,width=4.5pt]}] (A) -- (C);
+      \draw[black, line width=1.8pt, -{Stealth[length=7pt,width=4.8pt]}] (B) -- (D);
+      \draw[black, line width=1.8pt, -{Stealth[length=7pt,width=4.8pt]}] (C) -- (D);
+      \draw[black!55, line width=0.9pt, dashed, -{Stealth[length=6.5pt,width=4.5pt]}] (C) -- (B);
+
+      \fill[black] (A) circle (3.2pt);
+      \draw[black, fill=white, line width=1.2pt] (B) circle (3.2pt);
+      \draw[black, fill=white, line width=1.2pt] (C) circle (3.2pt);
+      \fill[black] (D) circle (3.8pt);
+
+      % 右下角极简证毕黑块
+      \fill[black] (2.9,-3.8) rectangle (4.1,-3.5);
+    \end{scope}
+
+    % 底部主标题区
+    \draw[black, line width=2.2pt]
+      ([xshift=2.2cm, yshift=8.9cm]current page.south west) -- ([xshift=6.8cm, yshift=8.9cm]current page.south west);
+
+    \node[anchor=west, inner sep=0pt, font=\heiti\fontsize{42}{50}\selectfont\bfseries, text=black]
+      at ([xshift=2.2cm, yshift=7.2cm]current page.south west)
+      {超\kern0.08em 级\kern0.08em 范\kern0.08em 畴\kern0.08em 论};
+
+    \node[anchor=west, inner sep=0pt, font=\heiti\fontsize{22}{26}\selectfont\bfseries, text=black!85]
+      at ([xshift=2.2cm, yshift=5.65cm]current page.south west)
+      {习\kern0.10em 题\kern0.10em 全\kern0.10em 解};
+
+    \draw[black!35, line width=0.5pt]
+      ([xshift=2.2cm, yshift=2.55cm]current page.south west) -- ([xshift=-2.2cm, yshift=2.55cm]current page.south east);
+  \end{tikzpicture}
+  \null
+\end{titlepage}
+
+% ============================================================================
+% 配套册使用说明与紧凑双栏目录（合置一页）
+% ============================================================================
+\clearpage
+\pagestyle{plain}
+\vspace*{0.1cm}
+\noindent{\color{PrimaryNavy}\rule{\linewidth}{1.6pt}}\par
+\vspace{6pt}
+\noindent{\heiti\fontsize{18}{22}\selectfont\bfseries\color{PrimaryNavy} 习题全解目录}%
+\hfill{\sffamily\fontsize{9}{11}\selectfont\color{MutedText} SOLUTIONS CONTENTS}\par
+\vspace{4pt}
+\noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par
+\vspace{7pt}
+
+\begin{tcolorbox}[
+  enhanced,
+  colback=SoftNavyBg, colframe=PrimaryNavy,
+  boxrule=0pt, leftrule=2.2pt, arc=0pt,
+  left=9pt, right=9pt, top=5pt, bottom=5pt,
+  before skip=0pt, after skip=8pt
+]
+  \noindent 本手册为《超级范畴论：结构、计算与高阶综合》（第 1--18 章）的独立配套解答册，收录全书全部 \textbf{108 道分层习题}（每章 6 题，涵盖基础、进阶、挑战与编程实验）的完整推导证明与可运行 Haskell / TypeScript 代码。文中所有“定义 / 定理 / 命题 / 习题”交叉编号均与主书精确同步；建议独立思考并手绘交换图后再翻阅对照。
+\end{tcolorbox}
+
+\makeatletter
+\setlength{\columnsep}{7mm}
+\begin{multicols}{2}
+  \small
+  \@starttoc{toc}
+\end{multicols}
+\clearpage
+\makeatother
+
+% ============================================================================
+% 解答正文（与主书一致的 8pt 双栏，自动将 \section*{第 X 章} 接入书签、目录与页眉）
+% ============================================================================
+\makeatletter
+\ifnum\catcompact=1
+  \twocolumn
+\else
+  \onecolumn
+\fi
+\@mainmattertrue
+\pagenumbering{arabic}
+\let\cat@orig@section\section
+\renewcommand{\section}{\@ifstar\cat@sol@chap\cat@orig@section}
+\newcommand{\cat@sol@chap}[1]{%
+  \par\addvspace{9pt plus 3pt minus 2pt}%
+  \needspace{4\baselineskip}%
+  \phantomsection
+  \addcontentsline{toc}{section}{#1 参考解答}%
+  \markboth{#1 参考解答}{#1 参考解答}%
+  {\centering\large\bfseries\color{PrimaryNavy} #1\quad 参考解答\par}%
+  \nopagebreak\vspace{2pt}%
+  \noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par\nopagebreak\vspace{4pt}%
+}
+\makeatother
+\pagestyle{fancy}
+
+\IfFileExists{chapters/_sol_1_6.tex}{\input{chapters/_sol_1_6}}{}
+\IfFileExists{chapters/_sol_7_12.tex}{\input{chapters/_sol_7_12}}{}
+\IfFileExists{chapters/_sol_13.tex}{\input{chapters/_sol_13}}{}
+\IfFileExists{chapters/_sol_14_15.tex}{\input{chapters/_sol_14_15}}{}
+\IfFileExists{chapters/_sol_16_17.tex}{\input{chapters/_sol_16_17}}{}
+\IfFileExists{chapters/_sol_18.tex}{\input{chapters/_sol_18}}{}
+
+\end{document}

@@ -1,0 +1,224 @@
+% ============================================================================
+% main.tex — 《超级范畴论：结构、计算与高阶综合》瑞士网格双栏版主文档
+% 编译命令：xelatex main.tex && xelatex main.tex
+% ============================================================================
+\ifdefined\catcompact\else\def\catcompact{1}\fi
+\ifnum\catcompact=1
+  \documentclass[UTF8,fontset=none,twocolumn,openany]{ctexbook}
+\else
+  \documentclass[UTF8,fontset=none,oneside,openany,zihao=5]{ctexbook}
+\fi
+
+\input{preamble}
+
+\begin{document}
+
+% ============================================================================
+% 封面页（单栏：瑞士极简黑白几何设计）
+% ============================================================================
+\frontmatter
+\onecolumn
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{tikzpicture}[remember picture, overlay]
+    % 纯白底色
+    \fill[white] (current page.south west) rectangle (current page.north east);
+
+    % 左侧极简建筑感黑条（高对比锚点）
+    \fill[black] (current page.south west) rectangle ([xshift=0.55cm]current page.north west);
+
+    % 瑞士网格辅助细线（极克制低对比）
+    \draw[black!12, line width=0.35pt]
+      ([xshift=2.2cm, yshift=-1.6cm]current page.north west) -- ([xshift=2.2cm, yshift=1.8cm]current page.south west);
+    \draw[black!12, line width=0.35pt]
+      ([xshift=10.5cm, yshift=-1.6cm]current page.north west) -- ([xshift=10.5cm, yshift=1.8cm]current page.south west);
+    \draw[black!12, line width=0.35pt]
+      ([xshift=18.8cm, yshift=-1.6cm]current page.north west) -- ([xshift=18.8cm, yshift=1.8cm]current page.south west);
+
+    % 核心视觉图形：极简黑白三维交换立方体与 Kan 扩张普遍锥（纯几何矢量）
+    \begin{scope}[shift={([xshift=13.1cm, yshift=-10.0cm]current page.north west)}]
+      % 背景构造同心圆与十字准线
+      \draw[black!14, line width=0.45pt] (0,0) circle (5.3cm);
+      \draw[black!10, line width=0.35pt, dashed] (0,0) circle (3.5cm);
+      \draw[black!14, line width=0.45pt] (0,0) circle (1.75cm);
+      \draw[black!11, line width=0.35pt] (-5.9,0) -- (5.7,0);
+      \draw[black!11, line width=0.35pt] (0,-5.7) -- (0,5.7);
+
+      % 右下角负空间黑色几何块（打破严格对称）
+      \fill[black] (2.45,-4.85) rectangle (4.85,-4.55);
+
+      % 外层正六边形（交换立方体的六个外顶点）
+      \foreach \i in {0,...,5} {
+        \pgfmathsetmacro{\ang}{90 + \i*60}
+        \coordinate (H\i) at (\ang:4.35cm);
+        \coordinate (M\i) at (\ang:2.25cm);
+      }
+      \coordinate (C) at (0,0);
+
+      % 立方体底面与顶面细辅助骨架
+      \foreach \i in {0,...,5} {
+        \pgfmathtruncatemacro{\next}{mod(\i+1,6)}
+        \pgfmathtruncatemacro{\opp}{mod(\i+2,6)}
+        \draw[black!22, line width=0.45pt] (H\i) -- (H\opp);
+        \draw[black, line width=0.8pt] (H\i) -- (H\next);
+        \draw[black!55, line width=0.55pt] (M\i) -- (M\next);
+      }
+
+      % 中心放射态射（构成三维交换立方体的内棱）
+      \draw[black, line width=0.95pt, -{Stealth[length=6pt,width=4.2pt]}] (C) -- (H0);
+      \draw[black, line width=0.95pt, -{Stealth[length=6pt,width=4.2pt]}] (C) -- (H2);
+      \draw[black, line width=0.95pt, -{Stealth[length=6pt,width=4.2pt]}] (C) -- (H4);
+      \draw[black!40, line width=0.6pt, dashed, -{Stealth[length=5.5pt,width=3.8pt]}] (C) -- (H1);
+      \draw[black!40, line width=0.6pt, dashed, -{Stealth[length=5.5pt,width=3.8pt]}] (C) -- (H3);
+      \draw[black!40, line width=0.6pt, dashed, -{Stealth[length=5.5pt,width=3.8pt]}] (C) -- (H5);
+
+      % 2-态射双线弧（自然变换与伴随三角恒等式隐喻）
+      \draw[black, line width=0.7pt, double, double distance=1.6pt, -{Implies[length=5pt,width=5pt]}]
+        (M0) to[bend left=22] (M1);
+      \draw[black, line width=0.7pt, double, double distance=1.6pt, -{Implies[length=5pt,width=5pt]}]
+        (M2) to[bend left=22] (M3);
+      \draw[black, line width=0.7pt, double, double distance=1.6pt, -{Implies[length=5pt,width=5pt]}]
+        (M4) to[bend left=22] (M5);
+
+      % 粗黑核心态射复合路径（突出交换性主路径）
+      \draw[black, line width=2.1pt, -{Stealth[length=7.5pt,width=5pt]}] (H3) -- (H4);
+      \draw[black, line width=2.1pt, -{Stealth[length=7.5pt,width=5pt]}] (H4) -- (H5);
+      \draw[black, line width=2.1pt, -{Stealth[length=7.5pt,width=5pt]}] (H5) -- (H0);
+
+      % 顶点：实心与空心交替（对象与对偶对象）
+      \foreach \i in {0,2,4} {
+        \fill[black] (H\i) circle (3.3pt);
+        \draw[black, fill=white, line width=1.0pt] (M\i) circle (2.5pt);
+      }
+      \foreach \i in {1,3,5} {
+        \draw[black, fill=white, line width=1.1pt] (H\i) circle (3.3pt);
+        \fill[black] (M\i) circle (2.4pt);
+      }
+      % 中心泛对象
+      \draw[black, fill=white, line width=1.4pt] (C) circle (5.4pt);
+      \fill[black] (C) circle (2.0pt);
+    \end{scope}
+
+    % 左侧纵列微小范畴符号序列
+    \node[anchor=north west, align=left, font=\fontsize{8.5}{15}\selectfont, text=black!42]
+      at ([xshift=2.2cm, yshift=-4.4cm]current page.north west)
+      {$\cat{C}\;\cat{D}\;\cat{C}\op$\\$\circ\;\id\;\cong\;\simeq$\\$\Rightarrow\;\dashv\;\yon$\\$\lim\;\Colim$\\$\Lan\;\Ran\;\int_c\;\int^c$\\$\Omega\;\otimes\;\infty$};
+
+    % 底部主标题区（左对齐超大黑体，强烈字重对比）
+    \draw[black, line width=2.2pt]
+      ([xshift=2.2cm, yshift=8.6cm]current page.south west) -- ([xshift=6.8cm, yshift=8.6cm]current page.south west);
+
+    \node[anchor=west, font=\heiti\fontsize{50}{58}\selectfont\bfseries, text=black]
+      at ([xshift=2.12cm, yshift=6.85cm]current page.south west)
+      {超\kern0.10em 级\kern0.10em 范\kern0.10em 畴\kern0.10em 论};
+
+    \node[anchor=west, font=\heiti\fontsize{16}{20}\selectfont, text=black!80]
+      at ([xshift=2.20cm, yshift=5.35cm]current page.south west)
+      {结构、计算与高阶综合};
+
+    \node[anchor=west, font=\sffamily\fontsize{10.5}{13}\selectfont, text=black!50]
+      at ([xshift=2.22cm, yshift=4.35cm]current page.south west)
+      {SUPER CATEGORY THEORY:\; STRUCTURE, COMPUTATION, AND HIGHER SYNTHESIS};
+
+    % 页脚极简细线与公式标识
+    \draw[black!35, line width=0.5pt]
+      ([xshift=2.2cm, yshift=2.55cm]current page.south west) -- ([xshift=-2.2cm, yshift=2.55cm]current page.south east);
+
+    \node[anchor=east, font=\ttfamily\fontsize{8.5}{10}\selectfont, text=black!72]
+      at ([xshift=-2.2cm, yshift=2.05cm]current page.south east)
+      {$F \adj G \;\cdot\; \Hom_{\cat{D}}(FA, B) \cong \Hom_{\cat{C}}(A, GB)$};
+  \end{tikzpicture}
+  \null
+\end{titlepage}
+
+% ============================================================================
+% 前言（单栏精读）与双栏紧凑目录
+% ============================================================================
+\clearpage
+\pagestyle{plain}
+\input{chapters/00_preface}
+
+\clearpage
+\makeatletter
+\begin{multicols}{2}[\chapter*{\contentsname}\markboth{\contentsname}{\contentsname}]
+  \small
+  \@starttoc{toc}
+\end{multicols}
+\clearpage
+\makeatother
+
+% ============================================================================
+% 正文部分（8pt 双栏，展开 \mainmatter 避免 \cleardoublepage 空白页）
+% ============================================================================
+\makeatletter
+\ifnum\catcompact=1
+  \twocolumn
+\else
+  \onecolumn
+\fi
+\@mainmattertrue
+\pagenumbering{arabic}
+\makeatother
+\pagestyle{fancy}
+
+% --- 第一编 ---
+\partpage{范畴的语言与结构思维}{%
+  范畴论是一场视角的哥白尼革命：我们不再拆开数学对象的内部去数它的元素，而是通过它与外部世界的一切态射来刻画它的本质。本编建立范畴、对偶、泛性质、代数数据类型、函子、自然变换与范畴等价的完整语言体系。%
+}
+\input{chapters/01_categories}
+\input{chapters/02_universal_properties}
+\input{chapters/03_functors_natural_transformations}
+
+% --- 第二编 ---
+\partpage{范畴论的三大支柱}{%
+  米田引理、极限与余极限、伴随函子并称经典范畴论的三大支柱。本编系统展开可表函子、米田嵌入、积与等化子造极限定理以及右伴随保极限（RAPL）等核心定理，并在纯数学实例与函数式类型系统之间建立精确对照。%
+}
+\input{chapters/04_yoneda}
+\input{chapters/05_limits_colimits}
+\input{chapters/06_adjunctions}
+
+% --- 第三编 ---
+\partpage{计算、效应与普适综合}{%
+  如果说前两编搭建了静态结构，第三编则揭示了范畴论如何驾驭“计算与普适构造”。本编系统展开单子、余单子、$F$-代数与 Lambek 引理，最终登上“一切概念皆 Kan 扩张”与端/余端演算的理论制高点。%
+}
+\input{chapters/07_monads_comonads_algebras}
+\input{chapters/08_kan_extensions}
+
+% --- 第四编 ---
+\partpage{类型、同调、Topos 与张量丰富宇宙}{%
+  从经典范畴论出发，五座宏伟殿堂通往当代数学、物理与计算机科学的核心腹地：连接类型论与 $\lambda$ 演算的\textbf{笛卡尔闭范畴}、连接代数拓扑与代数几何的\textbf{阿贝尔范畴}、统一集合论与直觉主义逻辑的\textbf{Topos 理论}，以及突破一维串行与集合边界的\textbf{幺半、线性、量子与丰富/超范畴宇宙}。%
+}
+\input{chapters/09_ccc_type_theory}
+\input{chapters/10_abelian_categories}
+\input{chapters/11_topos_theory}
+\input{chapters/12_monoidal_linear_quantum}
+\input{chapters/13_enriched_supercategories}
+
+% --- 第五编 ---
+\partpage{现代代数、纤维化、同伦与高阶综合}{%
+  迈入 21 世纪范畴论的深水区，本编打通五大现代前沿支柱：统摄泛代数与良好范畴结构的\textbf{代数理论、算畴、正则与局部可表示范畴}；驾驭计算模块化与开放系统的\textbf{单子复合、代数效应、超图与双向光学/多项式函子}；支撑依赖类型与下降理论的\textbf{Grothendieck 纤维化与 LCCC}；衔接同调代数与同伦论的\textbf{局部化、导出、三角与模型范畴}；最终登顶\textbf{2-范畴、二重范畴、$(\infty, 1)$-范畴与同伦类型论}的壮丽高峰。%
+}
+\input{chapters/14_algebraic_theories_regular_lpa}
+\input{chapters/15_monad_composition_effects_act}
+\input{chapters/16_fibrations_dependent_types}
+\input{chapters/17_localization_derived_model}
+\input{chapters/18_higher_categories_hott}
+
+% ============================================================================
+% 附录与书末可点击索引（附录 A/B 宽表用单栏；习题全解独立成册 solutions.tex）
+% ============================================================================
+\onecolumn
+\appendix
+\ctexset{
+  chapter = {
+    name = {附录\texorpdfstring{\,}{ },},
+    number = \Alph{chapter},
+  }
+}
+\input{chapters/app_a_glossary}
+\input{chapters/app_c_reading_guide}
+
+\backmatter
+\input{chapters/app_d_index}
+
+\end{document}

@@ -1,0 +1,1187 @@
+% ============================================================================
+\section*{第 14 章}
+
+\begin{solution}[14.1]
+设 $R$ 为带乘法单位元 $1_R$ 的环，$\cat{T} = \Mat_R$ 的对象为自然数 $n \in \N$，态射 $A \colon n \to m$ 为 $R$ 上 $m \times n$ 矩阵，复合为矩阵乘法 $B \circ A \coloneqq BA$，恒等态射为 $n \times n$ 单位矩阵 $I_n$（当 $n=0$ 或 $m=0$ 时，存在唯一的空矩阵 $0_{m \times n}$）。
+
+\medskip
+\noindent\textbf{第一步：验证 $\Mat_R$ 是 Lawvere 理论（定义~\ref{def:ch14-lawvere-theory}）。}
+
+构造对象恒等函子 $I \colon \FinSet_{\mathrm{sk}}\op \to \Mat_R$：在对象上令 $I(n) \coloneqq n$；对 $\FinSet_{\mathrm{sk}}$ 中映射 $\alpha \colon \mathbf{m} \to \mathbf{n}$（在 $\FinSet_{\mathrm{sk}}\op$ 中为态射 $\alpha\op \colon n \to m$），定义 $m \times n$ 矩阵 $I(\alpha\op)$ 为
+\[
+  \bigl(I(\alpha\op)\bigr)_{ij} \coloneqq
+  \begin{cases}
+    1_R, & \alpha(i) = j, \\
+    0_R, & \alpha(i) \neq j
+  \end{cases}
+  \quad (1 \le i \le m,\; 1 \le j \le n).
+\]
+易验 $I(\id_{\mathbf{n}}\op) = I_n$；对可复合映射 $\mathbf{k} \xrightarrow{\beta} \mathbf{m} \xrightarrow{\alpha} \mathbf{n}$，在 $\FinSet_{\mathrm{sk}}\op$ 中复合为 $(\alpha \circ \beta)\op = \beta\op \circ_{\op} \alpha\op$，而矩阵乘积逐元满足
+\begin{align*}
+  \bigl(I(\beta\op)\, I(\alpha\op)\bigr)_{ij}
+  &= \sum_{l=1}^{m} \delta_{\beta(i),\, l}\,\delta_{\alpha(l),\, j} \\
+  &= \delta_{\alpha(\beta(i)),\, j} = \bigl(I((\alpha \circ \beta)\op)\bigr)_{ij},
+\end{align*}
+故 $I$ 为函子。进一步验证 $I$ 严格保持有限积：
+\begin{itemize}[leftmargin=1.8em]
+  \item \emph{终对象}：对任意 $k \in \N$，$\Mat_R(k, 0)$ 仅含唯一 $0 \times k$ 空矩阵 $0_{0 \times k}$，故 $0 = I(0)$ 是 $\Mat_R$ 的终对象。
+  \item \emph{$n$ 重积}：记 $\iota_j \colon \mathbf{1} \to \mathbf{n}$ 为 $1 \mapsto j$，则 $\pi_j \coloneqq I(\iota_j\op) = e_j \colon n \to 1$ 是第 $j$ 位为 $1_R$、其余位为 $0_R$ 的 $1 \times n$ 行向量。对任意 $k \in \N$ 与 $n$ 条态射（即 $1 \times k$ 行向量）$v_1, \dots, v_n \colon k \to 1$，矩阵乘法 $e_j A$ 恰取出 $n \times k$ 矩阵 $A$ 的第 $j$ 行；因此满足 $\pi_j \circ A = v_j$（$\forall j = 1, \dots, n$）的态射 $A \colon k \to n$ 存在且唯一，恰是以 $v_1, \dots, v_n$ 为各行叠成的 $n \times k$ 矩阵。
+  \item \emph{二元积}：在 $\FinSet_{\mathrm{sk}}\op$ 中 $m \times n = m + n$，余积注入的对偶经 $I$ 映为分块矩阵 $P_1 = [I_m \;\; 0_{m \times n}]$ 与 $P_2 = [0_{n \times m} \;\; I_n]$，将 $m \times k$ 与 $n \times k$ 矩阵上下拼接即得唯一诱导的 $(m+n) \times k$ 矩阵。
+\end{itemize}
+因此 $(\Mat_R, I)$ 是 Lawvere 理论。
+
+\medskip
+\noindent\textbf{第二步：构造互逆等价 $\Phi \colon \mathrm{FP}(\Mat_R, \Set) \rightleftarrows \Mod_R \colon \Psi$。}
+
+\emph{1. 构造 $\Phi \colon \mathrm{FP}(\Mat_R, \Set) \to \Mod_R$。}
+给定保有限积函子 $M \colon \Mat_R \to \Set$，取底集合 $X \coloneqq M(1)$。因 $M$ 保有限积，对每个 $n \in \N$ 典范映射
+\[
+  \theta_n^M \coloneqq \langle M(\pi_1), \dots, M(\pi_n) \rangle \colon M(n) \xrightarrow{\;\iso\;} X^n
+\]
+为双射（$n=0$ 时 $M(0) \iso \{*\} = X^0$）。对任意 $m \times n$ 矩阵 $A$，定义传递映射
+\[
+  \widetilde{M}(A) \coloneqq \theta_m^M \circ M(A) \circ (\theta_n^M)^{-1} \colon X^n \longrightarrow X^m.
+\]
+显然 $\widetilde{M}(BA) = \widetilde{M}(B) \circ \widetilde{M}(A)$、$\widetilde{M}(I_n) = \id_{X^n}$；若 $A$ 的各行为 $v_1, \dots, v_m \colon n \to 1$，由 $\pi_i \circ A = v_i$ 知 $\widetilde{M}(A)$ 的第 $i$ 个分量恰为 $\widetilde{M}(v_i)$，特别是 $\widetilde{M}(\pi_j)(x_1, \dots, x_n) = x_j$。
+
+据此在 $X$ 上定义左 $R$-模运算：
+\begin{itemize}[leftmargin=1.8em]
+  \item 零元 $0_X \coloneqq \widetilde{M}(0_{1 \times 0})(*) \in X$；
+  \item 加法 $x + y \coloneqq \widetilde{M}([1_R \;\; 1_R])(x, y)$；
+  \item 负元 $-x \coloneqq \widetilde{M}([-1_R])(x)$；
+  \item 左数乘 $r \cdot x \coloneqq \widetilde{M}([r])(x)$（$r \in R$）。
+\end{itemize}
+利用 $\widetilde{M}$ 的函子性与逐行求值性质，逐条将左 $R$-模公理归约为矩阵恒等式：
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{加法结合律与交换律}：
+  \begin{align*}
+    [1\; 1]\begin{pmatrix} 1 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}
+    &= [1\; 1\; 1] \\
+    &= [1\; 1]\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 1 \end{pmatrix}, \\
+    [1\; 1]\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}
+    &= [1\; 1],
+  \end{align*}
+  立刻给出 $(x+y)+z = x+(y+z)$ 与 $x+y = y+x$。
+  \item \emph{零元与负元}：由 $0_{1 \times 1} = 0_{1 \times 0} \circ 0_{0 \times 1}$ 知 $\widetilde{M}([0_R])(x) = 0_X$，从而矩阵等式
+  \[
+    [1\; 1]\begin{pmatrix} 1 \\ 0 \end{pmatrix} = [1], \qquad
+    [1\; 1]\begin{pmatrix} 1 \\ -1 \end{pmatrix} = [0]
+  \]
+  给出 $x + 0_X = x$ 与 $x + (-x) = 0_X$。
+  \item \emph{左 $R$-作用公理}：
+  \begin{align*}
+    [1_R] = I_1 &\implies 1_R \cdot x = x, \\
+    [r][s] = [rs] &\implies r \cdot (s \cdot x) = (rs) \cdot x, \\
+    [r][1\; 1] = [1\; 1]\begin{pmatrix} r & 0 \\ 0 & r \end{pmatrix}
+      &\implies r \cdot (x+y) = r \cdot x + r \cdot y, \\
+    [r+s] = [1\; 1]\begin{pmatrix} r \\ s \end{pmatrix}
+      &\implies (r+s) \cdot x = r \cdot x + s \cdot x.
+  \end{align*}
+\end{enumerate}
+由此 $\Phi(M) \coloneqq X$ 成为左 $R$-模！进一步对任意行矩阵 $v = [r_1, \dots, r_n]$ 对 $n$ 归纳：当 $n=0$ 为 $0_X$；当 $n=1$ 为 $r_1 \cdot x_1$；当 $n \ge 2$ 利用分解
+\[
+  [r_1, \dots, r_n] = [1\; 1]
+  \begin{pmatrix}
+    r_1 & \dots & r_{n-1} & 0 \\
+    0   & \dots & 0       & r_n
+  \end{pmatrix}
+\]
+得 $\widetilde{M}(v)(x_1, \dots, x_n) = \sum_{j=1}^{n} r_j \cdot x_j$。故对任意 $m \times n$ 矩阵 $A = (a_{ij})$，必有显式公式
+\begin{align*}
+  \widetilde{M}(A)(x_1, \dots, x_n)
+  = \Bigl(\sum_{j=1}^{n} a_{1j} \cdot x_j,\; &\dots, \\
+    \sum_{j=1}^{n} &a_{mj} \cdot x_j\Bigr).
+\end{align*}
+在态射上，对自然变换 $\tau \colon M \Rightarrow N$ 令 $\Phi(\tau) \coloneqq \tau_1 \colon M(1) \to N(1)$。由 $\tau$ 在 $\pi_1, \dots, \pi_n$ 上的自然性得 $\theta_n^N \circ \tau_n = (\tau_1)^n \circ \theta_n^M$；再由 $\tau$ 在 $[1\; 1]$ 与 $[r]$ 上的自然性即得 $\tau_1(x+y) = \tau_1(x)+\tau_1(y)$ 与 $\tau_1(r\cdot x) = r\cdot \tau_1(x)$，故 $\tau_1$ 为左 $R$-模同态。显然 $\Phi$ 保复合与恒等。
+
+\emph{2. 构造 $\Psi \colon \Mod_R \to \mathrm{FP}(\Mat_R, \Set)$。}
+给定左 $R$-模 $X$，令 $\Psi(X)(n) \coloneqq X^n$（$X^0 = \{*\}$），对 $m \times n$ 矩阵 $A = (a_{ij})$ 定义
+\begin{align*}
+  \Psi(X)(A)(x_1, \dots, x_n)
+  \coloneqq \Bigl(\sum_{j=1}^{n} a_{1j} x_j,\; &\dots, \\
+    \sum_{j=1}^{n} &a_{mj} x_j\Bigr)
+\end{align*}
+（空和取 $0_X$，$m=0$ 时为映至 $\{*\}$ 的唯一映射）。由左 $R$-模结合律与分配律，对 $B = (b_{il}) \colon m \to k$ 有
+\begin{align*}
+  \sum_{l=1}^{m} b_{il}\Bigl(\sum_{j=1}^{n} a_{lj} x_j\Bigr)
+  = \sum_{j=1}^{n}\Bigl(\sum_{l=1}^{m} b_{il} a_{lj}\Bigr) x_j,
+\end{align*}
+故 $\Psi(X)(BA) = \Psi(X)(B) \circ \Psi(X)(A)$ 且 $\Psi(X)(I_n) = \id_{X^n}$。又 $\Psi(X)(\pi_j)(x_1, \dots, x_n) = x_j$ 为标准积投影且 $\Psi(X)(0) = \{*\}$，故 $\Psi(X) \in \mathrm{FP}(\Mat_R, \Set)$。对左 $R$-模同态 $f \colon X \to Y$，令 $\Psi(f)_n \coloneqq f^n \colon X^n \to Y^n$，因 $f$ 保有限 $R$-线性组合而自然。
+
+\emph{3. 验证 $\Phi \circ \Psi \iso \id_{\Mod_R}$ 与 $\Psi \circ \Phi \iso \id_{\mathrm{FP}(\Mat_R, \Set)}$。}
+\begin{itemize}[leftmargin=1.8em]
+  \item 对任意左 $R$-模 $X$，$\Phi(\Psi(X))$ 的底集为 $X^1 = X$，$\theta_n^{\Psi(X)} = \id_{X^n}$，诱导的加法、零元与左数乘与 $X$ 完全一致，且 $\Phi(\Psi(f)) = f$，故 $\Phi \circ \Psi = \id_{\Mod_R}$。
+  \item 对任意 $M \in \mathrm{FP}(\Mat_R, \Set)$，上述矩阵求值公式说明双射族 $\theta_n^M \colon M(n) \xrightarrow{\iso} M(1)^n = (\Psi(\Phi(M)))(n)$ 满足
+  \begin{align*}
+    \theta_m^M \circ M(A)
+    &= \widetilde{M}(A) \circ \theta_n^M \\
+    &= \Psi(\Phi(M))(A) \circ \theta_n^M,
+  \end{align*}
+  故 $\theta^M \colon M \xrightarrow{\iso} \Psi(\Phi(M))$ 为 $\mathrm{FP}(\Mat_R, \Set)$ 中的自然同构；且对任意 $\tau \colon M \Rightarrow N$ 有 $\theta_n^N \circ \tau_n = (\tau_1)^n \circ \theta_n^M = \Psi(\Phi(\tau))_n \circ \theta_n^M$，故 $\theta \colon \id \xrightarrow{\iso} \Psi \circ \Phi$ 关于 $M$ 自然。
+\end{itemize}
+综上，$\mathrm{FP}(\Mat_R, \Set) \eqv \Mod_R$。
+\end{solution}
+
+\begin{solution}[14.2]
+设 $(\mathcal{E}, \mathcal{M})$ 为范畴 $\cat{C}$ 上的正交分解系统（定义~\ref{def:ch14-ofs}）。
+
+\medskip
+\noindent\textbf{（1）证明 $\mathcal{E} \cap \mathcal{M} = \mathrm{Iso}(\cat{C})$。}
+由定义~\ref{def:ch14-ofs}~(1)，$\mathcal{E}$ 与 $\mathcal{M}$ 均包含全体同构，故 $\mathrm{Iso}(\cat{C}) \subseteq \mathcal{E} \cap \mathcal{M}$。反之，若 $f \colon A \to B$ 同时属于 $\mathcal{E}$ 与 $\mathcal{M}$，则由公理~(3) 有 $f \perp f$。考察交换方框 $f \circ \id_A = \id_B \circ f$：
+\[
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzcd}[column sep=2.2em, row sep=1.8em]
+  A \ar[r, "\id_A"] \ar[d, "f"'] & A \ar[d, "f"] \\
+  B \ar[r, "\id_B"'] \ar[ur, dashed, "{\exists!\, g}" description] & B
+\end{tikzcd}
+\end{adjustbox}
+\]
+由 $f \perp f$ 存在唯一对角态射 $g \colon B \to A$ 满足 $g \circ f = \id_A$ 且 $f \circ g = \id_B$，故 $f \in \mathrm{Iso}(\cat{C})$。
+
+\medskip
+\noindent\textbf{（2）证明 $(\mathcal{E}, \mathcal{M})$-分解在唯一同构意义下唯一。}
+设 $f = m_1 \circ e_1 = m_2 \circ e_2 \colon A \to B$，其中 $e_i \colon A \to I_i$ 属于 $\mathcal{E}$，$m_i \colon I_i \to B$ 属于 $\mathcal{M}$（$i = 1, 2$）。
+\begin{itemize}[leftmargin=1.8em]
+  \item 在交换方框 $m_2 \circ e_2 = m_1 \circ e_1$ 中（左侧 $e_1 \in \mathcal{E}$，右侧 $m_2 \in \mathcal{M}$），由 $e_1 \perp m_2$ 存在\textbf{唯一}态射 $\varphi \colon I_1 \to I_2$ 满足 $\varphi \circ e_1 = e_2$ 与 $m_2 \circ \varphi = m_1$：
+  \[
+  \begin{adjustbox}{max width=\linewidth}
+  \begin{tikzcd}[column sep=2.4em, row sep=1.8em]
+    A \ar[r, "e_2"] \ar[d, "e_1"'] & I_2 \ar[d, "m_2"] \\
+    I_1 \ar[r, "m_1"'] \ar[ur, dashed, "{\exists!\, \varphi}" description] & B
+  \end{tikzcd}
+  \end{adjustbox}
+  \]
+  \item 对称地，在方框 $m_1 \circ e_1 = m_2 \circ e_2$ 中由 $e_2 \perp m_1$ 存在唯一态射 $\psi \colon I_2 \to I_1$ 满足 $\psi \circ e_2 = e_1$ 与 $m_1 \circ \psi = m_2$。
+  \item 考察方框 $m_1 \circ e_1 = m_1 \circ e_1$（左侧 $e_1 \in \mathcal{E}$，右侧 $m_1 \in \mathcal{M}$）：复合态射 $\psi \circ \varphi$ 满足
+  \begin{align*}
+    (\psi \circ \varphi) \circ e_1 &= \psi \circ e_2 = e_1 = \id_{I_1} \circ e_1, \\
+    m_1 \circ (\psi \circ \varphi) &= m_2 \circ \varphi = m_1 = m_1 \circ \id_{I_1}.
+  \end{align*}
+  故 $\psi \circ \varphi$ 与 $\id_{I_1}$ 皆为该方框的对角提升；由 $e_1 \perp m_1$ 的唯一性得 $\psi \circ \varphi = \id_{I_1}$。完全对称地，由 $e_2 \perp m_2$ 得 $\varphi \circ \psi = \id_{I_2}$。
+\end{itemize}
+因此 $\varphi \colon I_1 \xrightarrow{\iso} I_2$ 是满足条件的唯一同构。
+
+\medskip
+\noindent\textbf{（3）证明 $\mathcal{M}$ 对拉回封闭。}
+先证引理：$\mathcal{M} = \mathcal{E}^\perp \coloneqq \{g \mid \forall e \in \mathcal{E},\; e \perp g\}$。公理~(3) 给出 $\mathcal{M} \subseteq \mathcal{E}^\perp$。反之，设 $g \colon X \to Y$ 属于 $\mathcal{E}^\perp$，按公理~(2) 分解为 $g = m \circ e$（$e \colon X \to Z$ 属 $\mathcal{E}$，$m \colon Z \to Y$ 属 $\mathcal{M}$）。对交换方框 $g \circ \id_X = m \circ e$，由 $e \perp g$ 得唯一 $d \colon Z \to X$ 使 $d \circ e = \id_X$ 且 $g \circ d = m$。此时在方框 $m \circ e = m \circ e$ 中，$e \circ d$ 与 $\id_Z$ 均满足 $(e \circ d) \circ e = e$ 与 $m \circ (e \circ d) = g \circ d = m$，故由 $e \perp m$ 的唯一性得 $e \circ d = \id_Z$，即 $e \in \mathrm{Iso}(\cat{C}) \subseteq \mathcal{M}$。由 $\mathcal{M}$ 对复合封闭得 $g = m \circ e \in \mathcal{M}$，引理证毕。
+
+现设下图右侧方框为拉回且 $m \in \mathcal{M}$；对任意 $e \colon A \to B$ 属 $\mathcal{E}$ 与交换方框 $m' \circ u = v \circ e$，拼接得外层交换方框：
+\[
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzcd}[column sep=2.5em, row sep=2.1em]
+  A \ar[r, "u"] \ar[d, "e"'] & P \ar[r, "p_X"] \ar[d, "m'"'] & X \ar[d, "m"] \\
+  B \ar[r, "v"'] \ar[ur, dashed, "d" description]
+    \ar[urr, dashed, bend right=16, "k"{swap, pos=0.72}] & W \ar[r, "g"'] & Y
+\end{tikzcd}
+\end{adjustbox}
+\]
+由 $m \circ (p_X \circ u) = g \circ m' \circ u = (g \circ v) \circ e$ 与 $e \perp m$，存在唯一 $k \colon B \to X$ 使 $k \circ e = p_X \circ u$ 且 $m \circ k = g \circ v$。因为 $(P, m', p_X)$ 为拉回且 $g \circ v = m \circ k$，存在唯一 $d \colon B \to P$ 使 $m' \circ d = v$ 且 $p_X \circ d = k$。验证上三角 $d \circ e = u$：
+\begin{align*}
+  m' \circ (d \circ e) &= v \circ e = m' \circ u, \\
+  p_X \circ (d \circ e) &= k \circ e = p_X \circ u,
+\end{align*}
+由拉回的泛唯一性即得 $d \circ e = u$。再证 $d$ 的唯一性：若 $d' \colon B \to P$ 满足 $d' \circ e = u$ 且 $m' \circ d' = v$，则 $k' \coloneqq p_X \circ d'$ 满足 $k' \circ e = p_X \circ u$ 与 $m \circ k' = g \circ m' \circ d' = g \circ v$，由 $e \perp m$ 的唯一性必有 $p_X \circ d' = k = p_X \circ d$，配合 $m' \circ d' = v = m' \circ d$ 及拉回唯一性即得 $d' = d$。故对一切 $e \in \mathcal{E}$ 恒有 $e \perp m'$，即 $m' \in \mathcal{E}^\perp = \mathcal{M}$。
+\end{solution}
+
+\begin{solution}[14.3]
+\textbf{第一部分：构造有限极限草图 $\cat{S}_{\Pos} = (\cat{A}, \mathcal{L}, \emptyset)$ 并证明 $\Mod(\cat{S}_{\Pos}, \Set) \eqv \Pos$。}
+
+构造小范畴 $\cat{A}$：其对象集为 $\{P, P_2, R, K, A, T\}$（分别直观对应底集 $P$、积 $P \times P$、偏序关系子集 $R \subseteq P \times P$、核对 $R \times_{P_2} R$、对称交 $R \cap R\op$ 与可复合对 $R \times_P R$），由以下生成态射与关系自由生成：
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{二元积与关系嵌入数据}：态射 $\pi_1, \pi_2 \colon P_2 \to P$，$r_1, r_2 \colon R \to P$，$m, m^{\mathrm{op}} \colon R \to P_2$，满足关系
+  \begin{align*}
+    \pi_1 \circ m &= r_1, & \pi_2 \circ m &= r_2, \\
+    \pi_1 \circ m^{\mathrm{op}} &= r_2, & \pi_2 \circ m^{\mathrm{op}} &= r_1.
+  \end{align*}
+  在 $\mathcal{L}$ 中指定二元积锥 $(P_2,\; \pi_1, \pi_2)$。
+  \item \emph{单射性（核对投影相等）}：态射 $k_1, k_2 \colon K \to R$，满足关系 $k_1 = k_2$（从而自动有 $m \circ k_1 = m \circ k_2$）。在 $\mathcal{L}$ 中指定拉回锥 $(K, k_1, k_2)$ 于余跨度 $R \xrightarrow{m} P_2 \xleftarrow{m} R$ 之上（等价地，可直接指定 $(R, \id_R, \id_R)$ 为 $(m, m)$ 的拉回锥）。
+  \item \emph{自反性}：态射 $\rho \colon P \to R$，满足关系
+  \[
+    r_1 \circ \rho = \id_P, \qquad r_2 \circ \rho = \id_P.
+  \]
+  \item \emph{反对称性}：态射 $a_1, a_2 \colon A \to R$，满足关系 $m \circ a_1 = m^{\mathrm{op}} \circ a_2$ 与
+  \[
+    r_1 \circ a_1 = r_2 \circ a_1.
+  \]
+  在 $\mathcal{L}$ 中指定拉回锥 $(A, a_1, a_2)$ 于余跨度 $R \xrightarrow{m} P_2 \xleftarrow{m^{\mathrm{op}}} R$ 之上。
+  \item \emph{传递性}：态射 $p_1, p_2 \colon T \to R$ 与 $c \colon T \to R$，满足关系 $r_2 \circ p_1 = r_1 \circ p_2$ 与
+  \[
+    r_1 \circ c = r_1 \circ p_1, \qquad r_2 \circ c = r_2 \circ p_2.
+  \]
+  在 $\mathcal{L}$ 中指定拉回锥 $(T, p_1, p_2)$ 于余跨度 $R \xrightarrow{r_2} P \xleftarrow{r_1} R$ 之上。
+\end{enumerate}
+
+\noindent\textbf{验证 $\Mod(\cat{S}_{\Pos}, \Set) \eqv \Pos$：}
+设 $M \colon \cat{A} \to \Set$ 为 $\cat{S}_{\Pos}$-模型，记 $X \coloneqq M(P)$。
+\begin{itemize}[leftmargin=1.8em]
+  \item 因 $M$ 将 $(P_2, \pi_1, \pi_2)$ 映为积，故 $M(P_2) \iso X \times X$，且在此认同下 $M(m) = \langle M(r_1), M(r_2) \rangle$、$M(m^{\mathrm{op}}) = \langle M(r_2), M(r_1) \rangle$。
+  \item 因 $(M(K), M(k_1), M(k_2))$ 为 $M(m)$ 沿自身的拉回（即 $M(m)$ 的核对），集合上 $M(K) \iso \{(u, v) \in M(R)^2 \mid M(m)(u) = M(m)(v)\}$；关系 $k_1 = k_2$ 给出 $M(k_1) = M(k_2)$，即 $M(m)(u) = M(m)(v) \implies u = v$，故 $M(m)$ 为单射！于是可定义二元关系
+  \[
+    x \le_M y \iff (x, y) \in \Img(M(m)) \subseteq X \times X.
+  \]
+  \item \emph{自反性}：对任意 $x \in X$，$M(m)(M(\rho)(x)) = (x, x)$，故 $x \le_M x$。
+  \item \emph{反对称性}：拉回 $M(A) \iso \{(u, v) \in M(R)^2 \mid M(m)(u) = M(m^{\mathrm{op}})(v)\}$ 精确双射于 $\{(x, y) \in X^2 \mid x \le_M y \text{ 且 } y \le_M x\}$；关系 $r_1 \circ a_1 = r_2 \circ a_1$ 迫使任意此类 $(x, y)$ 满足 $x = y$。
+  \item \emph{传递性}：拉回 $M(T)$ 双射于 $\{(x, y, z) \in X^3 \mid x \le_M y \text{ 且 } y \le_M z\}$；对每组 $(x, y, z)$，像 $M(c)(u, v) \in M(R)$ 在 $M(m)$ 下映为 $(x, z)$，故 $x \le_M z$。
+\end{itemize}
+由此 $F(M) \coloneqq (M(P), \le_M)$ 为偏序集。对任意模型态射（自然变换）$\alpha \colon M \Rightarrow N$，$\alpha_R$ 的存在与自然性蕴含 $(x, y) \in \Img(M(m)) \implies (\alpha_P(x), \alpha_P(y)) \in \Img(N(m))$，故 $F(\alpha) \coloneqq \alpha_P$ 保序。
+
+反之，任意偏序集 $(X, \le)$ 显然给出模型 $M_X$（取 $M_X(P) = X$，$M_X(R) = \{(x, y) \mid x \le y\}$，$M_X(\rho)(x) = (x, x)$，$M_X(c)((x, y), (y, z)) = (x, z)$，各拉回取标准集合拉回），使 $F(M_X) = (X, \le)$，故 $F$ 本质满。对任意保序映射 $f \colon F(M) \to F(N)$，因 $N(m)$ 单射，存在唯一 $\alpha_R \colon M(R) \to N(R)$ 与 $f \times f$ 兼容，进而由积与拉回泛性质唯一决定 $\alpha_{P_2}, \alpha_K, \alpha_A, \alpha_T$，并借助 $N(m)$ 单射性自动与 $\rho, c$ 交换；故 $F$ 满忠实，从而 $\Mod(\cat{S}_{\Pos}, \Set) \eqv \Pos$。
+
+\medskip
+\noindent\textbf{第二部分：为何 $\Pos$ 不能被任何单类 Lawvere 理论刻画？}
+
+我们给出两个层面的严格证明（前者完全不依赖遗忘函子的选取，排除了任意抽象等价 $\Pos \eqv \Mod(\cat{T}, \Set)$ 的可能）：
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{本质范畴障碍（$\Pos$ 不是正则范畴）}：对任意 Lawvere 理论 $\cat{T}$，由定理~\ref{thm:ch14-linton-lawvere}，$\Mod(\cat{T}, \Set) \eqv \Set^{T_{\cat{T}}}$。遗忘函子 $U_{\cat{T}}$ 创造所有极限及 $U_{\cat{T}}$-分裂余等化子：一方面，在 $\Set$ 中每个满射 $q$ 皆有截面 $s$，从而 $q$ 是其核对的绝对分裂余等化子（取 $t(a) = (a, s(q(a)))$），故底层满射必为正则满态射；反之，若 $q \colon M \to N$ 是 $(u, v)$ 的余等化子，则集合论像 $\Img(U_{\cat{T}} q) \subseteq U_{\cat{T}} N$ 对所有 $\cat{T}$-运算封闭，构成子模型分解 $M \xrightarrow{\bar{q}} I \xrightarrow{\iota} N$（$\iota$ 为单态射），由 $\iota \circ \bar{q} \circ u = \iota \circ \bar{q} \circ v$ 得 $\bar{q} \circ u = \bar{q} \circ v$，余等化子泛性质给出 $r \colon N \to I$ 使 $r \circ q = \bar{q}$，从而 $\iota \circ r = \id_N$ 迫使单态射 $\iota$ 为同构，即 $U_{\cat{T}} q$ 必为满射。因此 $\Mod(\cat{T})$ 中态射为正则满态射当且仅当底层映射为满射。因 $\Set$ 中满射对拉回稳定，故任意 $\Mod(\cat{T})$ 必为\textbf{正则范畴}（表~\ref{tab:ch14-regular-exact-map}）。
+
+  然而 $\Pos$ 中正则满态射\textbf{不对拉回稳定}！取四元偏序集
+  \[
+    X \coloneqq \{a_0 < a_1\} \amalg \{b_0 < b_1\}
+  \]
+  与三元链 $Y \coloneqq \{0 < 1 < 2\}$，定义保序满射 $e \colon X \to Y$ 为 $e(a_0)=0,\; e(a_1)=e(b_0)=1,\; e(b_1)=2$。易验 $e$ 是 $f, g \colon \{*\} \rightrightarrows X$（$f(*)=a_1, g(*)=b_0$）在 $\Pos$ 中的余等化子（若保序映射 $h \colon X \to W$ 满足 $h(a_1)=h(b_0)$，由传递性有 $h(a_0) \le h(a_1) = h(b_0) \le h(b_1)$，故 $h$ 唯一穿过 $e$ 分解），因此 $e$ 是正则满态射。将 $e$ 沿子偏序集包含 $i \colon Z \coloneqq \{0 < 2\} \hookrightarrow Y$ 拉回，得
+  \[
+    P = Z \times_Y X = \{(0, a_0),\; (2, b_1)\}.
+  \]
+  因 $X$ 中 $a_0 \not\le b_1$，故 $P$ 上诱导偏序为\textbf{离散偏序}，拉回态射 $e' \colon P \to Z$ 是双射（特别地是单态射）却非序同构。在任意范畴中，若态射 $e'$ 既是某对 $(u, v)$ 的余等化子又是单态射，则 $e'u = e'v \implies u = v$，迫使 $e'$ 与 $\id_P$ 同构；故 $e'$ \textbf{不是正则满态射}！于是 $\Pos$ 非正则范畴，不可能等价于任何 $\Mod(\cat{T}, \Set)$。
+  \item \emph{具体遗忘函子与结构障碍}：标准遗忘函子 $U \colon \Pos \to \Set$ 不反射同构（离散二元集 $\{0, 1\} \to \{0 < 1\}$ 底层双射却非序同构），而定理~\ref{thm:ch14-linton-lawvere} 证明了任意 Lawvere 模型的遗忘函子 $U_{\cat{T}}$ 必反射同构。直觉上，偏序 $\le$ 是\textbf{关系}而非全定义代数运算 $P^n \to P$，必须借助拉回表达子对象 $R \hookrightarrow P \times P$，故需升格至 FL-草图。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}[14.4]
+设 $\cat{C}$ 为正则范畴。由定理~\ref{thm:ch14-regular-image}，$(\mathrm{RegEpi}, \mathrm{Mono})$ 是 $\cat{C}$ 上的正交分解系统（OFS）。
+
+\medskip
+\noindent\textbf{（1）证明 $f \in \mathrm{Iso}(\cat{C}) \iff f \in \mathrm{RegEpi} \cap \mathrm{Mono}$。}
+直接将习题~14.2~(1) 应用于 OFS $(\mathrm{RegEpi}, \mathrm{Mono})$ 即得 $\mathrm{RegEpi} \cap \mathrm{Mono} = \mathrm{Iso}(\cat{C})$。亦可自包含地显式检验两方向：
+\begin{itemize}[leftmargin=1.8em]
+  \item （$\Rightarrow$）若 $f \colon A \to B$ 为同构（逆为 $f^{-1}$），则 $f$ 显然为单态射；又对任意 $h \colon A \to C$，$h \circ f^{-1}$ 是唯一满足 $(h \circ f^{-1}) \circ f = h$ 的态射，故 $f$ 是 $(\id_A, \id_A)$ 的余等化子，即正则满态射。
+  \item （$\Leftarrow$）若 $f \in \mathrm{RegEpi} \cap \mathrm{Mono}$，由定理~\ref{thm:ch14-regular-image} 的正交性有 $f \perp f$，对交换方框 $f \circ \id_A = \id_B \circ f$ 取唯一对角提升 $g \colon B \to A$，即得 $g \circ f = \id_A$ 且 $f \circ g = \id_B$，故 $f$ 为同构。
+\end{itemize}
+
+\medskip
+\noindent\textbf{（2）证明 $\mathrm{RegEpi} = {}^\perp\mathrm{Mono}$。}
+\begin{itemize}[leftmargin=1.8em]
+  \item \emph{包含 $\mathrm{RegEpi} \subseteq {}^\perp\mathrm{Mono}$}：由定理~\ref{thm:ch14-regular-image}，$(\mathrm{RegEpi}, \mathrm{Mono})$ 为 OFS，故对一切 $e \in \mathrm{RegEpi}$ 与 $m \in \mathrm{Mono}$ 恒有 $e \perp m$，即 $\mathrm{RegEpi} \subseteq {}^\perp\mathrm{Mono}$。
+  \item \emph{包含 ${}^\perp\mathrm{Mono} \subseteq \mathrm{RegEpi}$}：任取 $f \colon A \to B$ 满足 $f \in {}^\perp\mathrm{Mono}$。由定理~\ref{thm:ch14-regular-image}，作像分解 $f = m \circ e$，其中 $e \colon A \twoheadrightarrow I$ 为正则满态射，$m \colon I \hookrightarrow B$ 为单态射。考察交换方框 $m \circ e = \id_B \circ f$：
+  \[
+  \begin{adjustbox}{max width=\linewidth}
+  \begin{tikzcd}[column sep=2.2em, row sep=1.8em]
+    A \ar[r, "e"] \ar[d, "f"'] & I \ar[d, "m"] \\
+    B \ar[r, "\id_B"'] \ar[ur, dashed, "{\exists!\, d}" description] & B
+  \end{tikzcd}
+  \end{adjustbox}
+  \]
+  因 $f \in {}^\perp\mathrm{Mono}$ 且 $m \in \mathrm{Mono}$，由 $f \perp m$ 得唯一对角态射 $d \colon B \to I$ 满足 $d \circ f = e$ 与 $m \circ d = \id_B$。此时
+  \[
+    m \circ (d \circ m) = (m \circ d) \circ m = \id_B \circ m = m \circ \id_I;
+  \]
+  因 $m$ 为单态射，左消去 $m$ 得 $d \circ m = \id_I$（也可由 $m \circ d = \id_B$ 推出 $m$ 为分裂满态射从而正则满，再由（1）直接得 $m$ 为同构）。于是 $m \in \mathrm{Iso}(\cat{C})$。若 $e$ 是平行对 $(u, v)$ 的余等化子，则与同构复合得到的 $f = m \circ e$ 同样是 $(u, v)$ 的余等化子，故 $f \in \mathrm{RegEpi}$！
+\end{itemize}
+（注：这一证明实际上正是任意 OFS 满足 $\mathcal{E} = {}^\perp\mathcal{M}$ 的特例；且可见在正则范畴中，条件 $f \in {}^\perp\mathrm{Mono}$ 已自动蕴含 $f \in \mathrm{RegEpi} \subseteq \mathrm{Epi}$。）
+\end{solution}
+
+\begin{solution}[14.5]
+\textbf{（1）可数无穷积与过滤余极限不交换的反例。}
+
+取可数离散索引集 $\cat{I} = \N$、有向偏序集 $\cat{J} = (\N, \le)$，定义函子 $D \colon \cat{I} \times \cat{J} \to \Set$ 为
+\[
+  D(i, j) \coloneqq
+  \begin{cases}
+    \{*\}, & i \le j, \\
+    \emptyset, & i > j,
+  \end{cases}
+\]
+对 $j \le j'$，过渡映射 $D(i, j) \to D(i, j')$ 取唯一映射（$\emptyset \to \emptyset$、$\emptyset \to \{*\}$ 或 $\id_{\{*\}}$），显然满足函子性。分别计算两端：
+\begin{itemize}[leftmargin=1.8em]
+  \item \emph{先无穷积，后过滤余极限}：对每个固定 $j \in \N$，取 $i = j + 1 > j$ 则有 $D(j+1, j) = \emptyset$，故乘积 $\prod_{i \in \N} D(i, j) = \emptyset$。因此
+  \[
+    \Colim_{j \in \N} \prod_{i \in \N} D(i, j) = \Colim_{j \in \N} \emptyset = \emptyset.
+  \]
+  \item \emph{先过滤余极限，后无穷积}：对每个固定 $i \in \N$，只要 $j \ge i$ 恒有 $D(i, j) = \{*\}$ 且过渡映射为恒等，故 $\Colim_{j \in \N} D(i, j) \iso \{*\}$。因此
+  \[
+    \prod_{i \in \N} \Colim_{j \in \N} D(i, j) \iso \prod_{i \in \N} \{*\} \iso \{*\}.
+  \]
+\end{itemize}
+因 $|\emptyset| = 0 \neq 1 = |\{*\}|$，故 $\Colim_{j} \prod_{i} D(i, j) \not\iso \prod_{i} \Colim_{j} D(i, j)$！（若偏好非空集合反例，可取 $D(i, j) = \{0, 1\}$（$i \le j$）与 $\{0\}$（$i > j$），过渡为包含映射；则左端为最终全零的二进制序列集、基数 $\aleph_0$，右端为 $\{0, 1\}^{\N}$、基数 $2^{\aleph_0} > \aleph_0$，亦严格不同构。）
+
+\medskip
+\noindent\textbf{（2）刻画 $\Grp$ 中的有限可表示对象。}
+
+先建立基础引理：\textbf{遗忘函子 $U \colon \Grp \to \Set$ 创造并保持一切过滤余极限。}设 $D \colon \cat{J} \to \Grp$ 为过滤图表，在 $\Set$ 中取 $C \coloneqq \Colim_{j \in \cat{J}} U(D_j)$ 及余极限注入 $\iota_j \colon U(D_j) \to C$。由定理~\ref{thm:ch14-finlim-filtered}，有限积与过滤余极限在 $\Set$ 中可交换，故 $C \times C \iso \Colim_j (U(D_j) \times U(D_j))$ 且 $1 \iso \Colim_j 1$。各 $D_j$ 的群乘法、逆元与单位元由此唯一诱导 $C$ 上的群运算，使每条 $\iota_j$ 成为群同态；任意有限个元素的群公理检验可在过滤指标的某个公共对象 $D_k$ 中完成，泛性质亦直接继承自 $\Set$。
+
+现分两方向证明等价性：
+
+\emph{方向一（$\Leftarrow$）：若 $G$ 有限表示，则 $G$ 是 $\aleph_0$-可表示对象。}
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{有限生成自由群 $F_n = F(\mathbf{n})$ 是 $\aleph_0$-可表示的}：对任意过滤图表 $D \colon \cat{J} \to \Grp$，利用伴随 $F \adj U$、$U$ 保过滤余极限及定理~\ref{thm:ch14-finlim-filtered}（有限积与过滤余极限交换），得典范双射
+  \begin{align*}
+    \Grp\bigl(F_n,\; \Colim_j D_j\bigr)
+    &\iso \Set\bigl(\mathbf{n},\; U(\Colim_j D_j)\bigr) \\
+    &\iso \bigl(\Colim_j U(D_j)\bigr)^n
+     \iso \Colim_j \bigl(U(D_j)^n\bigr) \\
+    &\iso \Colim_j \Grp(F_n, D_j).
+  \end{align*}
+  \item \emph{一般有限表示群 $G = \langle x_1, \dots, x_n \mid r_1 = 1, \dots, r_m = 1 \rangle$}：令 $F_m = F(\{y_1, \dots, y_m\})$，定义群同态 $\alpha, \beta \colon F_m \rightrightarrows F_n$ 为 $\alpha(y_k) = r_k$、$\beta(y_k) = 1$。对任意群 $H$，同态 $\varphi \colon F_n \to H$ 满足 $\varphi \circ \alpha = \varphi \circ \beta$ 当且仅当 $\varphi(r_k) = 1_H$（$\forall k$），当且仅当 $\varphi$ 唯一穿过 $q \colon F_n \twoheadrightarrow F_n / \langle\!\langle r_1, \dots, r_m \rangle\!\rangle \iso G$ 分解；故 $G$ 是 $(\alpha, \beta)$ 在 $\Grp$ 中的余等化子。因为 $\Grp(-, H)$ 将余极限变为 $\Set$ 中极限，结合定理~\ref{thm:ch14-finlim-filtered}（等化子与过滤余极限交换）得
+  \begin{align*}
+    \Grp\bigl(G,\; &\Colim_j D_j\bigr) \\
+    &\iso \mathrm{Eq}\bigl(\Grp(F_n, \Colim_j D_j)
+          \rightrightarrows \Grp(F_m, \Colim_j D_j)\bigr) \\
+    &\iso \mathrm{Eq}\bigl(\Colim_j \Grp(F_n, D_j)
+          \rightrightarrows \Colim_j \Grp(F_m, D_j)\bigr) \\
+    &\iso \Colim_j \mathrm{Eq}\bigl(\Grp(F_n, D_j)
+          \rightrightarrows \Grp(F_m, D_j)\bigr) \\
+    &\iso \Colim_j \Grp(G, D_j).
+  \end{align*}
+  该复合双射与典范比较映射一致，故 $\Grp(G, -)$ 保持所有过滤余极限，即 $G$ 有限可表示。
+\end{enumerate}
+
+\emph{方向二（$\Rightarrow$）：若 $G$ 是 $\aleph_0$-可表示对象，则 $G$ 有限生成且有限关系。}
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{$G$ 有限生成}：令 $\cat{I}$ 为 $G$ 的全体有限生成子群按包含关系构成的有向偏序集（非空因 $\{1\} \in \cat{I}$；对 $H_1, H_2 \in \cat{I}$ 有 $\langle H_1 \cup H_2 \rangle \in \cat{I}$）。因 $U$ 创造过滤余极限且任意 $g \in G$ 属 $\langle g \rangle \in \cat{I}$，故 $G = \Colim_{H \in \cat{I}} H$。由 $G$ 的 $\aleph_0$-可表示性，
+  \[
+    \Grp(G, G) \iso \Colim_{H \in \cat{I}} \Grp(G, H),
+  \]
+  于是 $\id_G$ 必穿过某个包含 $\iota_H \colon H \hookrightarrow G$ 分解，即存在 $s \colon G \to H$ 使 $\iota_H \circ s = \id_G$。从而 $\iota_H$ 满射，$G = H$ 有限生成！
+  \item \emph{$G$ 有限关系}：取有限生成集 $\{g_1, \dots, g_n\}$ 及满同态 $\pi \colon F_n \twoheadrightarrow G$（$x_k \mapsto g_k$），记正规子群 $N \coloneqq \Ker(\pi)$，故 $G \iso F_n / N$。令 $\cat{K}$ 为 $N$ 的全体\textbf{有限子集} $R \subseteq N$ 按包含构成的有向偏序集；对每个 $R \in \cat{K}$，记其在 $F_n$ 中的正规闭包为 $N_R \coloneqq \langle\!\langle R \rangle\!\rangle_{F_n}$，商群为 $G_R \coloneqq F_n / N_R$，并配典范满同态 $\pi_R \colon F_n \twoheadrightarrow G_R$、$q_{R, R'} \colon G_R \twoheadrightarrow G_{R'}$（$R \subseteq R'$）及 $q_R \colon G_R \twoheadrightarrow F_n / N \iso G$。
+
+  先验证 $\Colim_{R \in \cat{K}} G_R \iso G$：诱导同态 $\psi \colon \Colim_R G_R \to G$ 显然满射；若 $w_1 N_{R_1}$ 与 $w_2 N_{R_2}$ 映为 $G$ 中同元，则 $w_1^{-1} w_2 \in N$，取有限集 $R \coloneqq R_1 \cup R_2 \cup \{w_1^{-1} w_2\} \in \cat{K}$ 即有 $w_1 N_R = w_2 N_R$，故二者在过滤余极限中相等，即 $\psi$ 单射，从而 $\psi$ 为群同构。
+
+  再由 $G$ 的 $\aleph_0$-可表示性，$\id_G \in \Grp(G, \Colim_R G_R) \iso \Colim_R \Grp(G, G_R)$ 必穿过某个有限子集 $R_0 \in \cat{K}$ 分解：存在同态 $\sigma \colon G \to G_{R_0}$ 满足 $q_{R_0} \circ \sigma = \id_G$。对每个生成元 $x_k$（$1 \le k \le n$），在 $F_n$ 中选取代表字 $w_k$ 使 $\sigma(\pi(x_k)) = \pi_{R_0}(w_k)$；则
+  \[
+    \pi(w_k) = q_{R_0}(\pi_{R_0}(w_k)) = q_{R_0}(\sigma(\pi(x_k))) = \pi(x_k),
+  \]
+  故 $x_k^{-1} w_k \in \Ker(\pi) = N$。扩大为仍有限的子集
+  \[
+    R_1 \coloneqq R_0 \cup \{x_1^{-1} w_1, \dots, x_n^{-1} w_n\} \subseteq N,
+  \]
+  并令 $\sigma_1 \coloneqq q_{R_0, R_1} \circ \sigma \colon G \to G_{R_1}$。一方面 $q_{R_1} \circ \sigma_1 = q_{R_0} \circ \sigma = \id_G$；另一方面，因 $x_k^{-1} w_k \in N_{R_1}$，对每个生成元 $\pi_{R_1}(x_k)$ 均有
+  \begin{align*}
+    (\sigma_1 \circ q_{R_1})(\pi_{R_1}(x_k))
+    &= q_{R_0, R_1}(\pi_{R_0}(w_k)) \\
+    &= \pi_{R_1}(w_k) = \pi_{R_1}(x_k).
+  \end{align*}
+  因 $\{\pi_{R_1}(x_1), \dots, \pi_{R_1}(x_n)\}$ 生成 $G_{R_1}$，故 $\sigma_1 \circ q_{R_1} = \id_{G_{R_1}}$，从而 $q_{R_1} \colon G_{R_1} \xrightarrow{\iso} G$ 为同构！于是 $G \iso F_n / \langle\!\langle R_1 \rangle\!\rangle_{F_n}$ 恰由有限生成元 $\{x_1, \dots, x_n\}$ 与有限关系集 $R_1$ 表示。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}[14.6]
+\textbf{（1）Haskell 算畴对称群作用、等变律与三层嫁接结合律测试：}
+
+为严格表出对称算畴 $\cat{O}(n)$ 中的局部槽位编号 $0, \dots, n-1$，我们在本章 \texttt{OpTree} 基础上封装带显式元数的 \texttt{OpElem}，并实现自动偏移槽位的算畴复合 \texttt{gammaOp}、逆置换 \texttt{invPerm}、对称群右作用 \texttt{actPerm}（将槽位 $i$ 映为 $p^{-1}(i)$，从而满足 $(t \cdot p) \cdot q = t \cdot (p \circ q)$）、块置换 \texttt{blockPerm} 与直和置换 \texttt{sumPerm}。代数中引入非交换减法 \texttt{Sub} 以显式区分输入顺序：
+\begin{haskellcode}
+-- 复用第 14 章 OpTree, gamma, mapTree, evalAlg
+data OpTree op a = Slot a | Node op [OpTree op a]
+  deriving (Show, Eq)
+
+gamma :: OpTree op Int -> [OpTree op a] -> OpTree op a
+gamma (Slot i)    fs = fs !! i
+gamma (Node o ts) fs = Node o (map (`gamma` fs) ts)
+
+mapTree :: (a -> b) -> OpTree op a -> OpTree op b
+mapTree h (Slot x)    = Slot (h x)
+mapTree h (Node o ts) = Node o (map (mapTree h) ts)
+
+evalAlg :: (op -> [v] -> v) -> OpTree op v -> v
+evalAlg _   (Slot v)    = v
+evalAlg alg (Node o ts) = alg o (map (evalAlg alg) ts)
+
+-- 带显式元数 n 的算畴元素 (局部槽位为 0..n-1)
+data OpElem op = OpElem
+  { arity :: Int
+  , tree  :: OpTree op Int
+  } deriving (Show, Eq)
+
+-- 标准算畴复合: 按各子树元数累加平移槽位后嫁接
+gammaOp :: OpElem op -> [OpElem op] -> OpElem op
+gammaOp g fs =
+  let offs = scanl (+) 0 (map arity fs)
+      sh o f = mapTree (+ o) (tree f)
+      shifted = zipWith sh offs fs
+  in OpElem (sum (map arity fs)) (gamma (tree g) shifted)
+
+-- 对称群 Sn 的逆置换、置换复合 (q o p) 与右作用
+invPerm :: [Int] -> [Int]
+invPerm p =
+  let idx = [0 .. length p - 1]
+  in [i | j <- idx, i <- idx, p !! i == j]
+
+compPerm :: [Int] -> [Int] -> [Int]
+compPerm q p = map (q !!) p
+
+actPerm :: [Int] -> OpElem op -> OpElem op
+actPerm p (OpElem n t) = OpElem n (mapTree (invPerm p !!) t)
+
+-- 外层置换诱导的块置换与内层置换直和
+blockPerm :: [Int] -> [Int] -> [Int]
+blockPerm p ns =
+  let offs = scanl (+) 0 ns
+      blk i = [offs !! i .. offs !! i + ns !! i - 1]
+  in invPerm (concatMap blk (invPerm p))
+
+sumPerm :: [[Int]] -> [Int]
+sumPerm qs =
+  let offs = scanl (+) 0 (map length qs)
+  in concat (zipWith (\o q -> map (+ o) q) offs qs)
+
+-- 含非交换减法 Sub 的算术代数
+data Arith = Add | Sub | Mul deriving (Show, Eq)
+
+arithAlg :: Arith -> [Int] -> Int
+arithAlg Add xs     = sum xs
+arithAlg Mul xs     = product xs
+arithAlg Sub []     = 0
+arithAlg Sub (x:xs) = foldl (-) x xs
+
+evalElem :: (op -> [v] -> v) -> [v] -> OpElem op -> v
+evalElem alg vs e = evalAlg alg (mapTree (vs !!) (tree e))
+
+-- 三层算畴树结合律与求值一致性性质测试
+propAssoc :: [Int] -> OpElem Arith -> [OpElem Arith]
+          -> [[OpElem Arith]] -> Bool
+propAssoc vs h gs fss =
+  let lhs = gammaOp (gammaOp h gs) (concat fss)
+      rhs = gammaOp h (zipWith gammaOp gs fss)
+  in lhs == rhs
+     && evalElem arithAlg vs lhs == evalElem arithAlg vs rhs
+
+runTests :: (Bool, Bool, Bool, Bool)
+runTests =
+  let h   = OpElem 2 (Node Sub [Slot 0, Slot 1])
+      g0  = OpElem 2 (Node Add [Slot 0, Slot 1])
+      g1  = OpElem 2 (Node Mul [Slot 0, Slot 1])
+      f00 = OpElem 2 (Node Sub [Slot 0, Slot 1])
+      f01 = OpElem 1 (Slot 0)
+      f10 = OpElem 1 (Slot 0)
+      f11 = OpElem 2 (Node Add [Slot 0, Slot 1])
+      vs  = [9, 2, 5, 3, 4, 6]
+      okAssoc = propAssoc vs h [g0, g1] [[f00, f01], [f10, f11]]
+      -- 检验 S3 非交换右作用律及非对合 3-轮换等变律 (元数 1,2,3)
+      t3 = OpElem 3 (Node Sub [Slot 0, Node Add [Slot 1, Slot 2]])
+      p3 = [1, 2, 0]; q3 = [0, 2, 1]
+      okAct = actPerm q3 (actPerm p3 t3)
+              == actPerm (compPerm p3 q3) t3
+      fs = [f01, f00, t3]
+      ns = map arity fs
+      chkOut p =
+        let bp = blockPerm p ns
+            fsP = map (fs !!) (invPerm p)
+        in gammaOp (actPerm p t3) fs
+           == actPerm bp (gammaOp t3 fsP)
+      okOut = chkOut [1, 2, 0] && chkOut [2, 0, 1]
+      qs = [[0], [1, 0], [1, 2, 0]]
+      okIn = gammaOp t3 (zipWith actPerm qs fs)
+             == actPerm (sumPerm qs) (gammaOp t3 fs)
+  in (okAssoc, okAct, okOut, okIn)
+\end{haskellcode}
+\textbf{结果分析}：\texttt{runTests} 返回 \texttt{(True, True, True, True)}；三层树两种嫁接次序得到完全相同的 6 元语法树，在 \texttt{[9, 2, 5, 3, 4, 6]} 上均求得 $((9-2)+5) - 3 \cdot (4+6) = -18$。
+
+\medskip
+\noindent\textbf{（2）TypeScript 正则像分解、唯一对角提升与嵌套链过滤余极限实验：}
+
+对有限映射链 $X_n = \{0, \dots, n\}$，过渡尾映射定义为 $t_n(x) = x - 2$（$x \ge 2$）与 $t_n(x) = x$（$x < 2$）。在无穷链 $X_0 \to X_1 \to \cdots$ 中，每个 $x \in X_n$ 经 $\lfloor x/2 \rfloor$ 步必折叠至 $x \bmod 2 \in \{0, 1\}$，故过滤余极限 $\Colim_{n \in \N} X_n \iso \{[0], [1]\} \iso \Z/2\Z$。在有限截断 $n = 0, \dots, N$ 中，于末层 $X_N$ 附加尾折叠映射 $X_N \to X_N$ 以模拟后续无穷链：
+\begin{tscode}
+// 直接复用第 14 章的 FinMap, imageFactorize, diagonalLift
+// 以及 filteredColimit 函数与 Edge 类型
+const tabMap = (tab: number[], cod: number): FinMap => ({
+  dom: tab.length, cod, fn: (i) => tab[i]
+});
+
+// 1. 正则像分解 f: 6 -> 5 与正交提升唯一性验证
+const f = tabMap([2, 4, 2, 0, 4, 2], 5);
+const { epi, mono } = imageFactorize(f);
+// epi: 6 ->> 3 ([0,1,0,2,1,0]), mono: 3 >-> 5 ([2,4,0])
+for (let a = 0; a < f.dom; a++) {
+  if (mono.fn(epi.fn(a)) !== f.fn(a)) throw new Error("Fact err");
+}
+
+// 构造交换方框 mPrime o u = v o epi (mPrime: 4 >-> 6 单射)
+const mPrime = tabMap([1, 3, 5, 0], 6);
+const u = tabMap([2, 0, 2, 3, 0, 2], 4);
+const v = tabMap([5, 1, 0], 6);
+for (let a = 0; a < epi.dom; a++) {
+  if (mPrime.fn(u.fn(a)) !== v.fn(epi.fn(a))) {
+    throw new Error("Square not commutative");
+  }
+}
+const d = diagonalLift(epi, mPrime, u, v);
+// 穷举全部 64 个映射 3 -> 4, 验证 d = [2, 0, 3] 严格唯一
+let liftCount = 0;
+for (let d0 = 0; d0 < 4; d0++) {
+  for (let d1 = 0; d1 < 4; d1++) {
+    for (let d2 = 0; d2 < 4; d2++) {
+      const cand = [d0, d1, d2];
+      let ok = true;
+      for (let a = 0; a < epi.dom; a++) {
+        if (cand[epi.fn(a)] !== u.fn(a)) ok = false;
+      }
+      for (let b = 0; b < epi.cod; b++) {
+        if (mPrime.fn(cand[b]) !== v.fn(b)) ok = false;
+      }
+      if (ok) liftCount++;
+    }
+  }
+}
+// [d.fn(0), d.fn(1), d.fn(2)] === [2, 0, 3], liftCount === 1
+
+// 2. 链 Xn = 0..n 模去 x 与 x+2 尾映射的过滤余极限 (N = 4)
+const N = 4;
+const sizes = Array.from({ length: N + 1 }, (_, n) => n + 1);
+const foldTail = (x: number): number => (x >= 2 ? x - 2 : x);
+const edges: Edge[] = [];
+for (let n = 0; n < N; n++) {
+  edges.push({ src: n, dst: n + 1, map: foldTail });
+}
+// 末层附加尾折叠自映射, 模拟后续无穷尾链 XN -> X(N+1) -> ...
+edges.push({ src: N, dst: N, map: foldTail });
+const classes = filteredColimit(sizes, edges);
+// classes.length === 2: 偶数类 (9 元素) 与奇数类 (6 元素)
+\end{tscode}
+\textbf{结果分析}：（a）\texttt{imageFactorize(f)} 将 $6 \to 5$ 分解为满射 $6 \twoheadrightarrow 3$ 与单射 $3 \hookrightarrow 5$，且 64 选 1 穷举确认 \texttt{diagonalLift} 给出的 $[2, 0, 3]$ 为唯一对角填充；（b）\texttt{filteredColimit} 将 15 个总元素精确合并为 2 个等价类（偶类 9 元、奇类 6 元），印证 $\Colim_{n} X_n \iso \Z/2\Z$。
+\end{solution}
+
+% ============================================================================
+\section*{第 15 章}
+
+\begin{solution}[15.1]
+记自由幺半群单子 $S = \mathrm{Free}_{\Mon}$：$S(X) = \coprod_{n \ge 0} X^n$（元素记作有限元组 $(w_1, \dots, w_n)$，空字记作 $()$），单位 $\eta^S_X(x) = (x)$，乘法 $\mu^S_X$ 为字的拼接。记自由阿贝尔群单子 $T = \mathrm{Free}_{\Ab}$：$T(X) = \bigoplus_{x \in X} \Z \cdot x$（形式有限 $\Z$-线性组合），单位 $\eta^T_X(x) = 1 \cdot x$，乘法 $\mu^T_X$ 为展开线性组合的线性组合。
+
+\medskip
+\noindent\textbf{1. 分配律 $\lambda \colon ST \Rightarrow TS$ 的显式公式：}
+对 $S(T(X))$ 中的任意 $n$ 元组（每个分量为 $T(X)$ 中的形式和），定义 $\lambda_X \colon S(T(X)) \to T(S(X))$ 为多线性展开：
+\begin{align*}
+  \lambda_X\Bigl(&\sum_{i_1} a_{1, i_1} x_{1, i_1},\; \dots,\; \sum_{i_n} a_{n, i_n} x_{n, i_n}\Bigr) \\
+  &\coloneqq \sum_{i_1, \dots, i_n} \Bigl(\prod_{r=1}^{n} a_{r, i_r}\Bigr)
+    \cdot (x_{1, i_1}, \dots, x_{n, i_n}).
+\end{align*}
+特例：当 $n=0$ 时，空字 $() \in S(T(X))$ 映为 $1 \cdot () \in T(S(X))$；若任一分量为零和 $0 \in T(X)$，求和指标为空，故映为 $0 \in T(S(X))$。显然 $\lambda_X$ 关于 $X$ 自然，且直接验得两条单位律：
+\begin{align*}
+  (\lambda_X \circ \eta^S_{TX})\Bigl(\sum_i a_i x_i\Bigr)
+  &= \sum_i a_i (x_i) = (T\eta^S_X)\Bigl(\sum_i a_i x_i\Bigr), \\
+  (\lambda_X \circ S\eta^T_X)(x_1, \dots, x_n)
+  &= 1 \cdot (x_1, \dots, x_n) = \eta^T_{SX}(x_1, \dots, x_n).
+\end{align*}
+
+\medskip
+\noindent\textbf{2. 在 $\omega = \bigl((x+y),\, (u+v)\bigr) \in SST(X)$ 上验证第一条乘法五边形：}
+此处 $\omega$ 是外层长度为 $2$ 的元组，两个分量各为 $S(T(X))$ 中长度为 $1$ 的字 $(x+y)$ 与 $(u+v)$。定义~\ref{def:ch15-distributive-law} 第一条乘法五边形要求两条从 $SST(X)$ 到 $TS(X)$ 的复合路径相等：
+\[
+  (T\mu^S_X) \circ \lambda_{SX} \circ (S\lambda_X) \;=\; \lambda_X \circ \mu^S_{TX}.
+\]
+分别沿两条路径追踪 $\omega = \bigl((x+y),\, (u+v)\bigr)$：
+\begin{itemize}[leftmargin=1.8em]
+  \item \emph{左下方路径 $\lambda_X \circ \mu^S_{TX}$}：
+  \begin{enumerate}[leftmargin=1.8em]
+    \item 施以 $\mu^S_{TX}$（拼接两个长度为 $1$ 的字），得长度为 $2$ 的字
+    \[
+      \mu^S_{TX}\bigl((x+y),\, (u+v)\bigr) = (x+y,\; u+v) \in ST(X);
+    \]
+    \item 施以 $\lambda_X$ 展开乘积，得
+    \[
+      \lambda_X(x+y,\; u+v) = (x,u) + (x,v) + (y,u) + (y,v) \in TS(X).
+    \]
+  \end{enumerate}
+  \item \emph{右上方路径 $(T\mu^S_X) \circ \lambda_{SX} \circ (S\lambda_X)$}：
+  \begin{enumerate}[leftmargin=1.8em]
+    \item 施以 $S\lambda_X$（逐分量对内层字施以 $\lambda_X$）：因 $\lambda_X((x+y)) = (x) + (y)$ 与 $\lambda_X((u+v)) = (u) + (v)$，得
+    \[
+      (S\lambda_X)(\omega) = \bigl((x)+(y),\; (u)+(v)\bigr) \in STS(X);
+    \]
+    \item 施以 $\lambda_{SX}$（对 $SX$ 上的形式和作分配展开），得
+    \begin{align*}
+      \lambda_{SX}&\bigl((x)+(y),\; (u)+(v)\bigr) \\
+      &= \bigl((x),(u)\bigr) + \bigl((x),(v)\bigr)
+       + \bigl((y),(u)\bigr) + \bigl((y),(v)\bigr)
+    \end{align*}
+    属于 $TSS(X)$；
+    \item 施以 $T\mu^S_X$（线性地将每个字对拼接为长度 $2$ 的字），得
+    \[
+      (x,u) + (x,v) + (y,u) + (y,v) \in TS(X).
+    \]
+  \end{enumerate}
+\end{itemize}
+两条路径在 $TS(X)$ 中严格一致：
+\[
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzcd}[column sep=1.4em, row sep=1.9em]
+  \bigl((x{+}y),(u{+}v)\bigr)
+    \ar[r, mapsto, "{S\lambda_X}"] \ar[d, mapsto, "{\mu^S_{TX}}"']
+  & \bigl((x){+}(y),(u){+}(v)\bigr)
+    \ar[r, mapsto, "{\lambda_{SX}}"]
+  & \sum_{a \in \{x,y\},\, b \in \{u,v\}} \bigl((a),(b)\bigr)
+    \ar[d, mapsto, "{T\mu^S_X}"] \\
+  (x{+}y,\, u{+}v) \ar[rr, mapsto, "{\lambda_X}"']
+  & & (x,u){+}(x,v){+}(y,u){+}(y,v)
+\end{tikzcd}
+\end{adjustbox}
+\]
+一般地，两条乘法五边形分别对应“多因子乘积展开与拼接结合律兼容”以及“$\Z$ 中乘法对加法的分配律与结合律”，故 $\lambda$ 确为 Beck 分配律。
+\end{solution}
+
+\begin{solution}[15.2]
+\textbf{（1）对比两种单子变换器组合顺序的运行结果：}
+
+考察程序 \texttt{prog = modify (+1) >> throwError "err"}，记初始状态为 $s_0 \in \Z$（例如 $s_0 = 10$）。
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{事务回滚组合} \texttt{StateT Int (Either String) a}，其底层函数类型为
+  \[
+    \texttt{Int} \longrightarrow \texttt{Either}\;\texttt{String}\;(a,\; \texttt{Int}).
+  \]
+  \begin{itemize}[leftmargin=1.4em]
+    \item 状态加 $1$：$\texttt{inc}_1(s) = \texttt{Right}\,((),\; s+1)$；
+    \item 抛出异常：$\texttt{err}(\texttt{\_}) = \texttt{Left "err"}$；
+    \item 按 \texttt{StateT} 绑定执行 $\texttt{prog}(s_0)$：先由 $\texttt{inc}_1(s_0)$ 得 $\texttt{Right}\,((),\; s_0+1)$，再经 \texttt{Either} 绑定将新状态 $s_0+1$ 传入 $\texttt{err}$，最终返回
+    \[
+      \texttt{Left "err"}.
+    \]
+    可见新状态 $s_0+1$ 连同返回值一并被丢弃，呈现\textbf{事务回滚语义}。
+  \end{itemize}
+  \item \textbf{持久状态组合} \texttt{ExceptT String (State Int) a}，其底层函数类型为
+  \[
+    \texttt{Int} \longrightarrow (\texttt{Either}\;\texttt{String}\;a,\; \texttt{Int}).
+  \]
+  \begin{itemize}[leftmargin=1.4em]
+    \item 状态加 $1$（经 \texttt{lift} 提升）：$\texttt{inc}_1(s) = (\texttt{Right}\,(),\; s+1)$；
+    \item 抛出异常：$\texttt{err}(s) = (\texttt{Left "err"},\; s)$；
+    \item 按 \texttt{ExceptT} 绑定执行 $\texttt{prog}(s_0)$：先得 $(\texttt{Right}\,(),\; s_0+1)$，再将新状态 $s_0+1$ 传给 $\texttt{err}$，最终返回
+    \[
+      (\texttt{Left "err"},\; s_0+1)
+    \]
+    （当 $s_0 = 10$ 时为 $(\texttt{Left "err"},\; 11)$）。可见异常抛出后，此前对状态的修改仍被保留，呈现\textbf{持久状态语义}。
+  \end{itemize}
+\end{itemize}
+
+\medskip
+\noindent\textbf{（2）验证 $\lambda_X \colon MX + 1 \to M(X + 1)$ 满足全部四条 Beck 分配律：}
+
+设 $(M, \eta^M, \mu^M)$ 为任意具有二元余积与终对象 $1$ 的范畴上的单子，异常单子 $E(X) = X + 1$ 配余积注入 $\mathrm{inl}_X \colon X \to X + 1$、$\mathrm{inr}_X \colon 1 \to X + 1$，态射作用 $E(f) = f + \id_1$，单位 $\eta^E_X = \mathrm{inl}_X$，乘法 $\mu^E_X = [\id_{X+1},\; \mathrm{inr}_X] \colon (X+1)+1 \to X+1$。此处在定义~\ref{def:ch15-distributive-law} 中取 $S = E$、$T = M$，自然变换 $\lambda \colon EM \Rightarrow ME$ 由余配对 $\lambda_X \colon MX + 1 \to M(X+1)$ 给出：
+\[
+  \lambda_X \coloneqq \bigl[M(\mathrm{inl}_X),\; \eta^M_{X+1} \circ \mathrm{inr}_X\bigr].
+\]
+（在 $\Set$ 中即 $\lambda_X(\mathrm{inl}(m)) = M(\mathrm{inl})(m)$、$\lambda_X(\mathrm{inr}(*)) = \eta^M(\mathrm{inr}(*))$。）
+
+\emph{自然性}：对任意 $f \colon X \to Y$，分别在 $MX$ 与 $1$ 两分量检验 $M(f + \id_1) \circ \lambda_X = \lambda_Y \circ (Mf + \id_1)$：
+\begin{align*}
+  M(f + \id_1) \circ M(\mathrm{inl}_X)
+  &= M(\mathrm{inl}_Y \circ f) = M(\mathrm{inl}_Y) \circ Mf, \\
+  M(f + \id_1) \circ \eta^M_{X+1} \circ \mathrm{inr}_X
+  &= \eta^M_{Y+1} \circ (f + \id_1) \circ \mathrm{inr}_X
+   = \eta^M_{Y+1} \circ \mathrm{inr}_Y
+\end{align*}
+（第二式用 $\eta^M$ 的自然性），故 $\lambda$ 自然。现逐一验证四条 Beck 公理：
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{单位三角形 1（$\lambda_X \circ \eta^E_{MX} = M\eta^E_X$）}：
+  \[
+    \lambda_X \circ \eta^E_{MX} = \lambda_X \circ \mathrm{inl}_{MX} = M(\mathrm{inl}_X) = M(\eta^E_X).
+  \]
+  \item \emph{单位三角形 2（$\lambda_X \circ E\eta^M_X = \eta^M_{EX}$）}：分两分量检验（用 $\eta^M$ 自然性）：
+  \begin{align*}
+    \lambda_X \circ (\eta^M_X + \id_1) \circ \mathrm{inl}_X
+    &= M(\mathrm{inl}_X) \circ \eta^M_X = \eta^M_{X+1} \circ \mathrm{inl}_X, \\
+    \lambda_X \circ (\eta^M_X + \id_1) \circ \mathrm{inr}_X
+    &= \lambda_X \circ \mathrm{inr}_{MX} = \eta^M_{X+1} \circ \mathrm{inr}_X.
+  \end{align*}
+  两分量均与 $\eta^M_{X+1} = \eta^M_{EX}$ 一致。
+  \item \emph{乘法五边形 1（$M\mu^E_X \circ \lambda_{EX} \circ E\lambda_X = \lambda_X \circ \mu^E_{MX}$）}：在 $(MX + 1) + 1$ 的三个直和项（$\mathrm{inl}\circ\mathrm{inl}$、$\mathrm{inl}\circ\mathrm{inr}$、$\mathrm{inr}$）上逐项对比：
+  \begin{itemize}[leftmargin=1.4em]
+    \item 在 $MX$ 上：左端为 $M(\mu^E_X) \circ M(\mathrm{inl}_{X+1}) \circ M(\mathrm{inl}_X) = M(\id_{X+1} \circ \mathrm{inl}_X) = M(\mathrm{inl}_X)$；右端为 $\lambda_X \circ \mathrm{inl}_{MX} = M(\mathrm{inl}_X)$。
+    \item 在内层 $1$ 上：左端为
+    \begin{align*}
+      M(\mu^E_X) &\circ M(\mathrm{inl}_{X+1}) \circ \eta^M_{X+1} \circ \mathrm{inr}_X \\
+      &= M(\id_{X+1}) \circ \eta^M_{X+1} \circ \mathrm{inr}_X
+       = \eta^M_{X+1} \circ \mathrm{inr}_X;
+    \end{align*}
+    右端为 $\lambda_X \circ \mathrm{inr}_{MX} = \eta^M_{X+1} \circ \mathrm{inr}_X$。
+    \item 在外层 $1$ 上：由 $\eta^M$ 自然性，左端为
+    \begin{align*}
+      M(\mu^E_X) &\circ \eta^M_{(X+1)+1} \circ \mathrm{inr}_{X+1} \\
+      &= \eta^M_{X+1} \circ \mu^E_X \circ \mathrm{inr}_{X+1}
+       = \eta^M_{X+1} \circ \mathrm{inr}_X;
+    \end{align*}
+    右端为 $\lambda_X \circ \mathrm{inr}_{MX} = \eta^M_{X+1} \circ \mathrm{inr}_X$。
+  \end{itemize}
+  \item \emph{乘法五边形 2（$\mu^M_{EX} \circ M\lambda_X \circ \lambda_{MX} = \lambda_X \circ E\mu^M_X$）}：在 $M^2 X + 1$ 的两直和项上逐项对比：
+  \begin{itemize}[leftmargin=1.4em]
+    \item 在 $M^2 X$ 上：由 $\mu^M$ 自然性，左端为
+    \begin{align*}
+      \mu^M_{X+1} &\circ M(\lambda_X) \circ M(\mathrm{inl}_{MX}) \\
+      &= \mu^M_{X+1} \circ M^2(\mathrm{inl}_X)
+       = M(\mathrm{inl}_X) \circ \mu^M_X;
+    \end{align*}
+    右端为 $\lambda_X \circ \mathrm{inl}_{MX} \circ \mu^M_X = M(\mathrm{inl}_X) \circ \mu^M_X$。
+    \item 在 $1$ 上：由 $\eta^M$ 自然性与单子 $M$ 的左单位律，左端为
+    \begin{align*}
+      \mu^M_{X+1} &\circ M(\lambda_X) \circ \eta^M_{MX+1} \circ \mathrm{inr}_{MX} \\
+      &= \mu^M_{X+1} \circ \eta^M_{M(X+1)} \circ \lambda_X \circ \mathrm{inr}_{MX} \\
+      &= \id_{M(X+1)} \circ \eta^M_{X+1} \circ \mathrm{inr}_X
+       = \eta^M_{X+1} \circ \mathrm{inr}_X;
+    \end{align*}
+    右端为 $\lambda_X \circ \mathrm{inr}_{MX} = \eta^M_{X+1} \circ \mathrm{inr}_X$。
+  \end{itemize}
+\end{enumerate}
+由此由定理~\ref{thm:ch15-beck-dist}，$ME(X) = M(X+1)$（同理将 $1$ 换为任意错误类型 $e$ 得 $M(X+e)$）自动获赋复合单子结构，且 $\mathrm{lift} = M\eta^E = M(\mathrm{inl})$ 为单子态射——这正是 \texttt{ExceptT} 变换器的范畴论本质！
+\end{solution}
+
+\begin{solution}[15.3]
+\textbf{（1）补全同构 $\cat{C}^{F^*} \iso \Alg(F)$ 的完整证明：}
+
+回忆定理~\ref{thm:ch15-free-monad}：$F^* A = \mu X.\, (A + FX)$ 配初始代数结构 $[\eta_A, \mathrm{roll}_A] \colon A + F(F^* A) \xrightarrow{\iso} F^* A$；对任意 $f \colon A \to C$ 与 $\alpha \colon FC \to C$，$\mathrm{fold}(f, \alpha) \colon F^* A \to C$ 是唯一满足 $\mathrm{fold}(f, \alpha) \circ \eta_A = f$ 与 $\mathrm{fold}(f, \alpha) \circ \mathrm{roll}_A = \alpha \circ F(\mathrm{fold}(f, \alpha))$ 的态射；且 $F^*(g) = \mathrm{fold}(\eta_B \circ g, \mathrm{roll}_B)$，$\mu_A = \mathrm{fold}(\id_{F^* A}, \mathrm{roll}_A)$。
+
+\emph{1. 构造函子 $\Phi \colon \Alg(F) \to \cat{C}^{F^*}$。}
+对 $F$-代数 $(C, \alpha \colon FC \to C)$，令 $h_\alpha \coloneqq \mathrm{fold}(\id_C, \alpha) \colon F^* C \to C$。验证 $(C, h_\alpha) \in \cat{C}^{F^*}$：
+\begin{itemize}[leftmargin=1.8em]
+  \item \emph{单位律}：$h_\alpha \circ \eta_C = \id_C$（$\mathrm{fold}$ 定义直接给出）。
+  \item \emph{结合律} $h_\alpha \circ \mu_C = h_\alpha \circ F^*(h_\alpha) \colon F^*(F^* C) \to C$：验证两边皆为从初始 $(F^* C + F(-))$-代数 $F^*(F^* C)$ 到 $(C, [h_\alpha, \alpha])$ 的代数态射。对左端 $L \coloneqq h_\alpha \circ \mu_C$：
+  \begin{align*}
+    L \circ \eta_{F^* C} &= h_\alpha \circ \id_{F^* C} = h_\alpha, \\
+    L \circ \mathrm{roll}_{F^* C}
+    &= h_\alpha \circ \mathrm{roll}_C \circ F(\mu_C) \\
+    &= \alpha \circ F(h_\alpha) \circ F(\mu_C) = \alpha \circ F(L).
+  \end{align*}
+  对右端 $R \coloneqq h_\alpha \circ F^*(h_\alpha)$：
+  \begin{align*}
+    R \circ \eta_{F^* C} &= h_\alpha \circ \eta_C \circ h_\alpha = \id_C \circ h_\alpha = h_\alpha, \\
+    R \circ \mathrm{roll}_{F^* C}
+    &= h_\alpha \circ \mathrm{roll}_C \circ F(F^*(h_\alpha)) \\
+    &= \alpha \circ F(h_\alpha) \circ F(F^*(h_\alpha)) = \alpha \circ F(R).
+  \end{align*}
+  由初始性唯一性得 $L = R$。
+  \item \emph{态射映射}：设 $f \colon (C, \alpha) \to (D, \beta)$ 为 $F$-代数态射（$f \circ \alpha = \beta \circ F(f)$），令 $\Phi(f) \coloneqq f$。在 $(C + F(-))$-代数 $(D, [f, \beta])$ 中：
+  \begin{align*}
+    (f \circ h_\alpha) \circ \eta_C &= f, \\
+    (f \circ h_\alpha) \circ \mathrm{roll}_C &= \beta \circ F(f \circ h_\alpha), \\
+    (h_\beta \circ F^*(f)) \circ \eta_C &= f, \\
+    (h_\beta \circ F^*(f)) \circ \mathrm{roll}_C &= \beta \circ F(h_\beta \circ F^*(f)),
+  \end{align*}
+  由 $F^* C$ 初始性得 $f \circ h_\alpha = h_\beta \circ F^*(f)$，故 $\Phi(f)$ 为 $F^*$-代数态射。显然 $\Phi$ 函子。
+\end{itemize}
+
+\emph{2. 构造函子 $\Psi \colon \cat{C}^{F^*} \to \Alg(F)$。}
+对 $F^*$-代数 $(C, h \colon F^* C \to C)$，令 $\alpha_h \coloneqq h \circ \mathrm{roll}_C \circ F(\eta_C) \colon FC \to C$。对 $F^*$-代数态射 $f \colon (C, h) \to (D, k)$（即 $f \circ h = k \circ F^*(f)$），令 $\Psi(f) \coloneqq f$，则
+\begin{align*}
+  f \circ \alpha_h
+  &= f \circ h \circ \mathrm{roll}_C \circ F(\eta_C) \\
+  &= k \circ F^*(f) \circ \mathrm{roll}_C \circ F(\eta_C) \\
+  &= k \circ \mathrm{roll}_D \circ F(F^*(f) \circ \eta_C) \\
+  &= k \circ \mathrm{roll}_D \circ F(\eta_D \circ f) = \alpha_k \circ F(f),
+\end{align*}
+故 $\Psi(f)$ 为 $F$-代数态射，显然 $\Psi$ 函子。
+
+\emph{3. 验证 $\Psi \circ \Phi = \id_{\Alg(F)}$ 与 $\Phi \circ \Psi = \id_{\cat{C}^{F^*}}$。}
+\begin{itemize}[leftmargin=1.8em]
+  \item 对任意 $(C, \alpha) \in \Alg(F)$：
+  \begin{align*}
+    \alpha_{h_\alpha}
+    &= h_\alpha \circ \mathrm{roll}_C \circ F(\eta_C) \\
+    &= \alpha \circ F(h_\alpha \circ \eta_C)
+     = \alpha \circ F(\id_C) = \alpha.
+  \end{align*}
+  \item 对任意 $(C, h) \in \cat{C}^{F^*}$：先注意到
+  \begin{align*}
+    \mathrm{roll}_C
+    &= \mathrm{roll}_C \circ F(\mu_C \circ \eta_{F^* C}) \\
+    &= \mu_C \circ \mathrm{roll}_{F^* C} \circ F(\eta_{F^* C}),
+  \end{align*}
+  两边左复合 $h$ 并利用 $h \circ \mu_C = h \circ F^*(h)$ 得
+  \begin{align*}
+    h \circ \mathrm{roll}_C
+    &= h \circ \mu_C \circ \mathrm{roll}_{F^* C} \circ F(\eta_{F^* C}) \\
+    &= h \circ F^*(h) \circ \mathrm{roll}_{F^* C} \circ F(\eta_{F^* C}) \\
+    &= h \circ \mathrm{roll}_C \circ F(F^*(h) \circ \eta_{F^* C}) \\
+    &= h \circ \mathrm{roll}_C \circ F(\eta_C \circ h) = \alpha_h \circ F(h).
+  \end{align*}
+  配合 $h \circ \eta_C = \id_C$，由 $F^* C$ 初始性唯一性得 $h = \mathrm{fold}(\id_C, \alpha_h) = h_{\alpha_h}$。
+  \item 在态射上 $\Phi$ 与 $\Psi$ 均保持底层态射 $f \colon C \to D$ 不变，故自动给出态射集间的一一双射，从而 $\cat{C}^{F^*} \iso \Alg(F)$ 为严格范畴同构！
+\end{itemize}
+
+\medskip
+\noindent\textbf{（2）对偶构造余自由余单子 $F^\infty$ 及 Haskell 惰性流实例：}
+
+设 $\cat{C}$ 具二元积且对每个 $A \in \cat{C}$ 存在终 $(A \times F(-))$-余代数 $F^\infty A \coloneqq \nu X.\, (A \times FX)$，记其 Lambek 同构为
+\[
+  \langle \varepsilon_A, \mathrm{unroll}_A \rangle \colon F^\infty A \xrightarrow{\;\iso\;} A \times F(F^\infty A).
+\]
+对任意 $f \colon C \to A$ 与 $F$-余代数 $\gamma \colon C \to FC$，终余代数泛性质给出唯一态射 $\mathrm{unfold}(f, \gamma) \colon C \to F^\infty A$，满足
+\begin{align*}
+  \varepsilon_A \circ \mathrm{unfold}(f, \gamma) &= f, \\
+  \mathrm{unroll}_A \circ \mathrm{unfold}(f, \gamma) &= F(\mathrm{unfold}(f, \gamma)) \circ \gamma.
+\end{align*}
+据此定义余单子数据：
+\begin{itemize}[leftmargin=1.8em]
+  \item 函子作用：对 $g \colon A \to B$，令 $F^\infty(g) \coloneqq \mathrm{unfold}(g \circ \varepsilon_A,\; \mathrm{unroll}_A)$；
+  \item 余单位：即第一投影 $\varepsilon_A \colon F^\infty A \to A$；
+  \item 余乘法：$\delta_A \coloneqq \mathrm{unfold}(\id_{F^\infty A},\; \mathrm{unroll}_A) \colon F^\infty A \to F^\infty(F^\infty A)$，唯一刻画为 $\varepsilon_{F^\infty A} \circ \delta_A = \id_{F^\infty A}$ 与 $\mathrm{unroll}_{F^\infty A} \circ \delta_A = F(\delta_A) \circ \mathrm{unroll}_A$。
+\end{itemize}
+由终余代数态射唯一性直接验得三条余单子公理：左余单位律 $\varepsilon_{F^\infty A} \circ \delta_A = \id_{F^\infty A}$ 显然；对右余单位律，$F^\infty(\varepsilon_A) \circ \delta_A$ 与 $\id_{F^\infty A}$ 在 $\varepsilon_A$ 与 $\mathrm{unroll}_A$ 下均给出 $\varepsilon_A$ 与 $F(-)\circ\mathrm{unroll}_A$，故相等；对余结合律，$\delta_{F^\infty A} \circ \delta_A$ 与 $F^\infty(\delta_A) \circ \delta_A$ 皆是从 $(F^\infty A, \langle \delta_A, \mathrm{unroll}_A \rangle)$ 映入终余代数 $F^\infty(F^\infty(F^\infty A))$ 的余代数态射，故严格相等！
+
+\emph{Haskell 惰性流实例（取 $F = \mathrm{Id}$）：}此时 $F^\infty(A) = \nu X.\, (A \times X)$ 即无穷流 \texttt{Stream a}，余单位 \texttt{extract} 取流首，余乘法 \texttt{duplicate} 产生所有后缀组成的流：
+\begin{haskellcode}
+{-# LANGUAGE DeriveFunctor #-}
+
+data Cofree f a = a :< f (Cofree f a) deriving Functor
+
+class Functor w => Comonad w where
+  extract   :: w a -> a
+  duplicate :: w a -> w (w a)
+  extend    :: (w a -> b) -> w a -> w b
+  extend g  = fmap g . duplicate
+
+instance Functor f => Comonad (Cofree f) where
+  extract (a :< _)      = a
+  duplicate w@(_ :< fw) = w :< fmap duplicate fw
+
+-- 特化 F = Id 即得无穷惰性流 Stream a = nu X. (a * X)
+newtype Id a = Id { runId :: a } deriving Functor
+type Stream a = Cofree Id a
+
+natsFrom :: Int -> Stream Int
+natsFrom n = n :< Id (natsFrom (n + 1))
+
+takeS :: Int -> Stream a -> [a]
+takeS 0 _           = []
+takeS k (a :< Id s) = a : takeS (k - 1) s
+
+-- 利用 extend 对所有后缀计算滑动窗口两项和
+pairSum :: Stream Int -> Int
+pairSum (x :< Id (y :< _)) = x + y
+
+-- takeS 4 (extend pairSum (natsFrom 1)) == [3, 5, 7, 9]
+\end{haskellcode}
+\end{solution}
+
+\begin{solution}[15.4]
+记 $(X, \mu, \eta, \delta, \varepsilon)$ 为对称幺半范畴中的交换 Frobenius 幺半群（定义~\ref{def:ch15-frobenius-hypergraph}），$(2, 2)$-蜘蛛为 $s_{2,2} \coloneqq \delta \circ \mu \colon X \otimes X \to X \otimes X$（由 Frobenius 律亦等于 $(\id_X \otimes \mu) \circ (\delta \otimes \id_X) = (\mu \otimes \id_X) \circ (\id_X \otimes \delta)$）。
+
+\medskip
+\noindent\textbf{（1）含特殊律 $\mu \circ \delta = \id_X$ 时证明 $s_{2,2} \circ s_{2,2} = s_{2,2}$：}
+按定义~\ref{def:ch15-frobenius-hypergraph} 与态射复合结合律直接计算：
+\begin{align*}
+  s_{2,2} \circ s_{2,2}
+  &= (\delta \circ \mu) \circ (\delta \circ \mu)
+     && \text{（$s_{2,2}$ 定义）} \\
+  &= \delta \circ (\mu \circ \delta) \circ \mu
+     && \text{（复合结合律）} \\
+  &= \delta \circ \id_X \circ \mu
+     && \text{（特殊律 $\mu \circ \delta = \id_X$）} \\
+  &= \delta \circ \mu = s_{2,2}.
+     && \text{（单位态射与定义）}
+\end{align*}
+若从 Frobenius 等价形式出发（例如 $s_{2,2} = (\id_X \otimes \mu) \circ (\delta \otimes \id_X)$），只需先以 Frobenius 律将其化为 $\delta \circ \mu$ 再应用上式；即使两根中间导线发生对称交叉 $\gamma$，由交换律 $\mu \circ \gamma = \mu$ 同样有
+\begin{align*}
+  s_{2,2} \circ \gamma \circ s_{2,2}
+  &= \delta \circ (\mu \circ \gamma) \circ \delta \circ \mu \\
+  &= \delta \circ (\mu \circ \delta) \circ \mu = s_{2,2}.
+\end{align*}
+（附注：若两只 $s_{2,2}$ 仅沿\textbf{单根}导线相连，即 $(\id_X \otimes s_{2,2}) \circ (s_{2,2} \otimes \id_X)$，则无需特殊律，仅靠双函子互换律、Frobenius 律与（余）结合律即可融合成 $s_{3,3} = ((\id_X \otimes \delta) \circ \delta) \circ (\mu \circ (\mu \otimes \id_X))$。）
+
+\medskip
+\noindent\textbf{（2）去掉特殊律：亏格柄 $h \coloneqq \mu \circ \delta$ 的中心性与 $s_{2,2} \circ s_{2,2}$ 的计算：}
+
+先证中心性 $h \circ \mu = \mu \circ (\id_X \otimes h) = \mu \circ (h \otimes \id_X)$：
+\begin{itemize}[leftmargin=1.8em]
+  \item \emph{右腿中心性}：依次使用 Frobenius 律右端、乘法结合律与 $\otimes$ 双函子互换律：
+  \begin{align*}
+    h \circ \mu
+    &= \mu \circ (\delta \circ \mu) \\
+    &= \mu \circ (\mu \otimes \id_X) \circ (\id_X \otimes \delta) \\
+    &= \mu \circ (\id_X \otimes \mu) \circ (\id_X \otimes \delta) \\
+    &= \mu \circ \bigl(\id_X \otimes (\mu \circ \delta)\bigr) \\
+    &= \mu \circ (\id_X \otimes h).
+  \end{align*}
+  \item \emph{左腿中心性}：对称地使用 Frobenius 律左端、乘法结合律与互换律：
+  \begin{align*}
+    h \circ \mu
+    &= \mu \circ (\delta \circ \mu) \\
+    &= \mu \circ (\id_X \otimes \mu) \circ (\delta \otimes \id_X) \\
+    &= \mu \circ (\mu \otimes \id_X) \circ (\delta \otimes \id_X) \\
+    &= \mu \circ \bigl((\mu \circ \delta) \otimes \id_X\bigr) \\
+    &= \mu \circ (h \otimes \id_X).
+  \end{align*}
+\end{itemize}
+完全对偶地（用 Frobenius 律与余结合律），亦有余中心性：
+\begin{align*}
+  \delta \circ h
+  &= (\delta \circ \mu) \circ \delta
+   = (\id_X \otimes \mu) \circ (\delta \otimes \id_X) \circ \delta \\
+  &= (\id_X \otimes \mu) \circ (\id_X \otimes \delta) \circ \delta
+   = (\id_X \otimes h) \circ \delta \\
+  &= (h \otimes \id_X) \circ \delta.
+\end{align*}
+
+据此计算无特殊律时的 $s_{2,2} \circ s_{2,2}$：
+\begin{align*}
+  s_{2,2} \circ s_{2,2}
+  &= \delta \circ (\mu \circ \delta) \circ \mu
+   = \delta \circ h \circ \mu \\
+  &= \delta \circ \mu \circ (h \otimes \id_X)
+   = s_{2,2} \circ (h \otimes \id_X) \\
+  &= s_{2,2} \circ (\id_X \otimes h)
+   = (h \otimes \id_X) \circ s_{2,2} \\
+  &= (\id_X \otimes h) \circ s_{2,2}.
+\end{align*}
+几何含义（2D TQFT）：在 $\mathbf{2Cob}$ 中，$s_{2,2}$ 是带 $2$ 入 $2$ 出的零亏格球面，沿两根中间圆周粘合 $s_{2,2} \circ s_{2,2}$ 恰好形成一个\textbf{亏格为 $1$ 的环面柄 $h$}；中心性表明这个亏格柄可以沿连通曲面自由滑动至任意入口或出口腿上！
+\end{solution}
+
+\begin{solution}[15.5]
+\textbf{（1）米田引理证明 $\Poly(p, q)$ 双射并验证依值透镜复合：}
+
+设 $p(y) = \sum_{i \in p(1)} y^{p[i]}$、$q(y) = \sum_{j \in q(1)} y^{q[j]}$，其中 $y^A \coloneqq \Set(A, -)$ 为可表函子。由于函子范畴 $[\Set, \Set]$ 中的余积逐点计算，故
+\begin{align*}
+  \Poly(p, q)
+  &= \Nat\Bigl(\sum_{i \in p(1)} y^{p[i]},\; q\Bigr) \\
+  &\iso \prod_{i \in p(1)} \Nat\bigl(\Set(p[i], -),\; q\bigr).
+\end{align*}
+对每个 $i \in p(1)$ 应用米田引理，自然变换 $\varphi^{(i)} \colon \Set(p[i], -) \Rightarrow q$ 与元素
+\[
+  \varphi^{(i)}_{p[i]}(\id_{p[i]}) \in q(p[i]) = \sum_{j \in q(1)} \Set(q[j], p[i])
+\]
+一一对应。记该元素为 $(\varphi_1(i),\; \varphi^\#_i)$（其中 $\varphi_1(i) \in q(1)$，$\varphi^\#_i \colon q[\varphi_1(i)] \to p[i]$），对所有 $i \in p(1)$ 取积即得双射
+\[
+  \Poly(p, q) \;\iso\; \prod_{i \in p(1)} \sum_{j \in q(1)} \Set(q[j], p[i]).
+\]
+由米田引理显式逆构造，给定依值透镜 $(\varphi_1, \varphi^\#)$，相应自然变换 $\varphi \colon p \Rightarrow q$ 在任意集合 $X$ 与元素 $(i, \alpha) \in \sum_{i \in p(1)} \Set(p[i], X)$ 上的取值为
+\begin{align*}
+  \varphi_X(i, \alpha)
+  &= q(\alpha)\bigl(\varphi_1(i),\; \varphi^\#_i\bigr) \\
+  &= \bigl(\varphi_1(i),\; \alpha \circ \varphi^\#_i\bigr).
+\end{align*}
+（取 $X = 1$ 即见 $\varphi_1 \colon p(1) \to q(1)$ 恰为 $\varphi$ 在终对象 $1$ 上的分量。）
+
+现设 $\varphi = (\varphi_1, \varphi^\#) \colon p \Rightarrow q$ 与 $\psi = (\psi_1, \psi^\#) \colon q \Rightarrow r$。计算自然变换竖直复合 $(\psi \circ \varphi)_X$ 在 $(i, \alpha) \in p(X)$ 上的取值：
+\begin{align*}
+  (\psi \circ \varphi)_X(i, \alpha)
+  &= \psi_X\bigl(\varphi_1(i),\; \alpha \circ \varphi^\#_i\bigr) \\
+  &= \bigl(\psi_1(\varphi_1(i)),\; (\alpha \circ \varphi^\#_i) \circ \psi^\#_{\varphi_1(i)}\bigr) \\
+  &= \bigl((\psi_1 \circ \varphi_1)(i),\; \alpha \circ (\varphi^\#_i \circ \psi^\#_{\varphi_1(i)})\bigr).
+\end{align*}
+取 $X = p[i]$ 与 $\alpha = \id_{p[i]}$ 读出对应的依值透镜：
+\begin{align*}
+  (\psi \circ \varphi)_1 &= \psi_1 \circ \varphi_1, \\
+  (\psi \circ \varphi)^\#_i &= \varphi^\#_i \circ \psi^\#_{\varphi_1(i)},
+\end{align*}
+与依值透镜复合公式完全一致（恒等自然变换 $\id_p$ 对应 $(\id_{p(1)},\; \{\id_{p[i]}\})$）。
+
+\medskip
+\noindent\textbf{（2）Ahman--Uustalu 定理：$(\Poly, \triangleleft, y)$ 中余幺半群 $\equiv$ 小范畴。}
+
+先由自然变换水平复合 $(\varphi \triangleleft \psi)_X = \varphi_{q'(X)} \circ p(\psi_X)$ 读出张量积 $\triangleleft$ 在依值透镜 $\varphi \colon p \to p'$、$\psi \colon q \to q'$ 上的作用。在 $(p \triangleleft q)(1) = \sum_{i \in p(1)} \Set(p[i], q(1))$ 上，位置与方向分量分别为
+\begin{align*}
+  (\varphi \triangleleft \psi)_1(i, f)
+  &= \bigl(\varphi_1(i),\; \psi_1 \circ f \circ \varphi^\#_i\bigr), \\
+  (\varphi \triangleleft \psi)^\#_{(i, f)}(d', e')
+  &= \bigl(\varphi^\#_i(d'),\; \psi^\#_{f(\varphi^\#_i(d'))}(e')\bigr),
+\end{align*}
+其中 $d' \in p'[\varphi_1(i)]$、$e' \in q'[\psi_1(f(\varphi^\#_i(d')))]$。
+
+现设 $(c,\; \varepsilon \colon c \to y,\; \delta \colon c \to c \triangleleft c)$ 为 $(\Poly, \triangleleft, y)$ 中的余幺半群（其中 $y(1) = \{*\}$、$y[*] = \{*\}$）。逐项解码其数据与三条余幺半群公理：
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{底多项式 $c$}：取对象集 $\Obj(\cat{C}) \coloneqq c(1)$；对每个 $i \in c(1)$，将方向集 $c[i]$ 解释为\textbf{以 $i$ 为定义域的全体态射集}。
+  \item \emph{余单位 $\varepsilon \colon c \to y$}：位置映射 $\varepsilon_1 \colon c(1) \to \{*\}$ 平凡唯一；反向映射 $\varepsilon^\#_i \colon \{*\} \to c[i]$ 为每个对象 $i \in c(1)$ 指定一条方向（恒等态射）
+  \[
+    \id_i \coloneqq \varepsilon^\#_i(*) \in c[i].
+  \]
+  \item \emph{余乘法 $\delta \colon c \to c \triangleleft c$}：位置映射 $\delta_1(i) = \bigl(\delta^{(0)}(i),\; \cod_i\bigr)$ 给出对象 $\delta^{(0)}(i) \in c(1)$ 及映射 $\cod_i \colon c[\delta^{(0)}(i)] \to c(1)$；反向映射为
+  \[
+    \delta^\#_i \colon \sum_{f \in c[\delta^{(0)}(i)]} c[\cod_i(f)] \longrightarrow c[i].
+  \]
+  \item \emph{右余单位律 $(\id_c \triangleleft \varepsilon) \circ \delta = \rho_c^{-1} \colon c \to c \triangleleft y$}（认同 $c \triangleleft y \iso c$ 经 $(i, !_i) \leftrightarrow i$ 与 $(f, *) \leftrightarrow f$）：
+  \begin{itemize}[leftmargin=1.4em]
+    \item \emph{位置分量}：$(\id_c \triangleleft \varepsilon)_1\bigl(\delta^{(0)}(i), \cod_i\bigr) = (\delta^{(0)}(i), !)$ 必须等于 $(i, !)$，故对一切 $i \in c(1)$ 必有
+    \[
+      \delta^{(0)}(i) = i!
+    \]
+    于是 $\cod_i \colon c[i] \to c(1)$ 为每条 $f \in c[i]$ 赋予\textbf{余域} $\cod(f) \coloneqq \cod_i(f)$。据此定义态射集
+    \[
+      \cat{C}(i, j) \coloneqq \{f \in c[i] \mid \cod_i(f) = j\},
+    \]
+    而 $\delta^\#_i$ 恰在任意可复合对 $(f \in \cat{C}(i, j),\; g \in \cat{C}(j, k))$ 上定义复合态射 $g \circ f \coloneqq \delta^\#_i(f, g) \in c[i]$！
+    \item \emph{方向分量}：对 $f \in c[i]$，
+    \begin{align*}
+      \bigl((\id_c \triangleleft \varepsilon) \circ \delta\bigr)^\#_i(f)
+      &= \delta^\#_i\bigl(f,\; \varepsilon^\#_{\cod_i(f)}(*)\bigr) \\
+      &= \id_{\cod(f)} \circ f,
+    \end{align*}
+    与 $\id^\#_i(f) = f$ 相等，恰为\textbf{左单位律} $\id_{\cod(f)} \circ f = f$。
+  \end{itemize}
+  \item \emph{左余单位律 $(\varepsilon \triangleleft \id_c) \circ \delta = \lambda_c^{-1} \colon c \to y \triangleleft c$}（认同 $y \triangleleft c \iso c$ 经 $(*, * \mapsto i) \leftrightarrow i$ 与 $(*, g) \leftrightarrow g$）：
+  \begin{itemize}[leftmargin=1.4em]
+    \item \emph{位置分量}：$(\varepsilon \triangleleft \id_c)_1(i, \cod_i) = (*,\; * \mapsto \cod_i(\varepsilon^\#_i(*)))$ 等于 $(*,\; * \mapsto i)$，恰给出
+    \[
+      \cod(\id_i) = i, \qquad \text{即 } \id_i \in \cat{C}(i, i)!
+    \]
+    \item \emph{方向分量}：对 $g \in c[i]$，
+    \begin{align*}
+      \bigl((\varepsilon \triangleleft \id_c) \circ \delta\bigr)^\#_i(g)
+      &= \delta^\#_i\bigl(\varepsilon^\#_i(*),\; g\bigr) \\
+      &= g \circ \id_i = g,
+    \end{align*}
+    恰为\textbf{右单位律} $g \circ \id_i = g$。
+  \end{itemize}
+  \item \emph{余结合律 $(\delta \triangleleft \id_c) \circ \delta = (\id_c \triangleleft \delta) \circ \delta \colon c \to c \triangleleft c \triangleleft c$}（经典范结合子认同 $((c \triangleleft c) \triangleleft c)(1) \iso (c \triangleleft (c \triangleleft c))(1)$，对应柯里化 $\beta(f, g) = \beta_f(g)$ 与 $((f, g), h) \leftrightarrow (f, (g, h))$）：
+  \begin{itemize}[leftmargin=1.4em]
+    \item \emph{位置分量}：左端为
+    \begin{align*}
+      (\delta \triangleleft \id_c)_1(i, \cod_i)
+      = \bigl(&(i, \cod_i), \\
+        &(f, g) \mapsto \cod_i(\delta^\#_i(f, g))\bigr),
+    \end{align*}
+    右端经结合子对应 $\bigl((i, \cod_i),\; (f, g) \mapsto \cod_{\cod_i(f)}(g)\bigr)$。二者相等恰等价于\textbf{复合态射的余域匹配律}：
+    \[
+      \cod(g \circ f) = \cod(g) \quad (\text{即 } g \circ f \in \cat{C}(i, k))!
+    \]
+    \item \emph{方向分量}：对任意可复合三元组 $(f, g, h)$（$f \in \cat{C}(i, j)$、$g \in \cat{C}(j, k)$、$h \in \cat{C}(k, l)$），左端算得
+    \begin{align*}
+      \bigl((\delta \triangleleft \id_c) \circ \delta\bigr)^\#_i\bigl((f, g), h\bigr)
+      &= \delta^\#_i\bigl(\delta^\#_i(f, g),\; h\bigr) \\
+      &= h \circ (g \circ f);
+    \end{align*}
+    右端算得
+    \begin{align*}
+      \bigl((\id_c \triangleleft \delta) \circ \delta\bigr)^\#_i\bigl(f, (g, h)\bigr)
+      &= \delta^\#_i\bigl(f,\; \delta^\#_{\cod(f)}(g, h)\bigr) \\
+      &= (h \circ g) \circ f.
+    \end{align*}
+    二者相等恰等价于\textbf{复合结合律} $h \circ (g \circ f) = (h \circ g) \circ f$！
+  \end{itemize}
+\end{enumerate}
+
+反之，给定任意小范畴 $\cat{C}$，令 $c_{\cat{C}}(y) \coloneqq \sum_{i \in \Obj(\cat{C})} y^{\coprod_j \cat{C}(i, j)}$、$\varepsilon^\#_i(*) = \id_i$、$\delta_1(i) = (i, \cod)$ 与 $\delta^\#_i(f, g) = g \circ f$，将上述所有推导逆向阅读即得 $(\Poly, \triangleleft, y)$ 中的余幺半群。这一对应是严格双射，证毕！（进一步地，$\Poly$ 中的余幺半群同态精确对应小范畴间的\textbf{余函子（cofunctors）}。）
+\end{solution}
+
+\begin{solution}[15.6]
+\textbf{（1）Haskell 代数效应签名余积 \texttt{StateF s :+: LogF :+: AbortF e} 与双处理器实验：}
+
+通过右结合余积 \texttt{:+:} 并入异常签名 \texttt{AbortF e}，使同一份纯语法树程序 \texttt{demoProg} 无需修改任何业务代码，即可分别在“事务回滚”与“保留状态及日志”两种处理器下解释：
+\begin{haskellcode}
+{-# LANGUAGE DeriveFunctor, TypeOperators #-}
+
+-- 复用第 15 章 Free, StateF, LogF 并扩展异常效应 AbortF
+data Free f a = Pure a | Roll (f (Free f a)) deriving Functor
+instance Functor f => Applicative (Free f) where
+  pure = Pure
+  Pure g <*> x = fmap g x
+  Roll h <*> x = Roll (fmap (<*> x) h)
+instance Functor f => Monad (Free f) where
+  Pure a >>= k = k a
+  Roll h >>= k = Roll (fmap (>>= k) h)
+
+infixr 6 :+:
+data (f :+: g) a = InL (f a) | InR (g a) deriving Functor
+data StateF s k  = Get (s -> k) | Put s k deriving Functor
+data LogF k      = Tell String k          deriving Functor
+data AbortF e k  = Abort e                deriving Functor
+
+type Eff s e = Free (StateF s :+: LogF :+: AbortF e)
+
+getE :: Eff s e s
+getE = Roll (InL (Get Pure))
+
+putE :: s -> Eff s e ()
+putE s = Roll (InL (Put s (Pure ())))
+
+tellE :: String -> Eff s e ()
+tellE m = Roll (InR (InL (Tell m (Pure ()))))
+
+abortE :: e -> Eff s e a
+abortE err = Roll (InR (InR (Abort err)))
+
+-- 处理器 1: 异常时回滚状态与日志 (事务语义)
+handleRollback :: Eff s e a -> s -> Either e (a, s, [String])
+handleRollback (Pure a) s = Right (a, s, [])
+handleRollback (Roll (InL (Get k))) s =
+  handleRollback (k s) s
+handleRollback (Roll (InL (Put s' k))) _ =
+  handleRollback k s'
+handleRollback (Roll (InR (InL (Tell m k)))) s =
+  case handleRollback k s of
+    Left e           -> Left e
+    Right (a, s', l) -> Right (a, s', m : l)
+handleRollback (Roll (InR (InR (Abort e)))) _ = Left e
+
+-- 处理器 2: 异常时保留已修改状态与审计日志 (持久语义)
+handlePersist :: Eff s e a -> s -> (Either e a, s, [String])
+handlePersist (Pure a) s = (Right a, s, [])
+handlePersist (Roll (InL (Get k))) s =
+  handlePersist (k s) s
+handlePersist (Roll (InL (Put s' k))) _ =
+  handlePersist k s'
+handlePersist (Roll (InR (InL (Tell m k)))) s =
+  let (r, s', l) = handlePersist k s in (r, s', m : l)
+handlePersist (Roll (InR (InR (Abort e)))) s = (Left e, s, [])
+
+-- 同一段计算树在两套处理器下的对比测试
+demoProg :: Eff Int String Int
+demoProg = do
+  x <- getE
+  putE (x + 1)
+  tellE "step1: inc"
+  abortE "boom"
+  putE (x + 100)
+  return x
+
+-- handleRollback demoProg 10 == Left "boom"
+-- handlePersist  demoProg 10 == (Left "boom", 11, ["step1: inc"])
+\end{haskellcode}
+\textbf{运行结果分析}：\texttt{abortE "boom"} 的处理器子句均丢弃续体（故 \texttt{putE (x + 100)} 永不执行）；\texttt{handleRollback} 返回 \texttt{Left "boom"}（彻底回滚状态与日志），而 \texttt{handlePersist} 返回 \texttt{(Left "boom", 11, ["step1: inc"])}（完整保留异常前的状态更新 $10 \mapsto 11$ 与审计日志）。
+
+\medskip
+\noindent\textbf{（2）TypeScript 三段 Moore 状态机流水线与 \texttt{composeDepLens} 范畴公理验证：}
+\begin{tscode}
+// 复用第 15 章已定义的 DepLens, composeDepLens, Moore 及仿真函数
+function idDepLens<P, D>(): DepLens<P, D, P, D> {
+  return { onPos: (i) => i, onDir: (_, d) => d };
+}
+
+// 1. 三段串联 Moore 流水线: 限幅器 -> 累加器 -> 阈值报警器
+const clamp: Moore<number, number, number> = {
+  onPos: (s) => s,
+  onDir: (_, x) => Math.max(0, Math.min(10, x))
+};
+const accum: Moore<number, number, number> = {
+  onPos: (s) => s,
+  onDir: (s, x) => s + x
+};
+const alarm: Moore<number, number, string> = {
+  onPos: (s) => (s >= 10 ? "HIGH" : "OK"),
+  onDir: (_, x) => x
+};
+const pipe3 = seriesMoore(seriesMoore(clamp, accum), alarm);
+const out = runMoore(pipe3, [[0, 0], 0], [4, 15, 3, 2, 1]);
+// out === ["OK", "OK", "OK", "OK", "HIGH"] (精确 3 拍 Moore 延迟)
+
+// 2. 验证 composeDepLens 满足严格结合律与左右单位律
+const f: DepLens<number, number, string, number> = {
+  onPos: (i) => (i % 2 === 0 ? "E" : "O"),
+  onDir: (i, d) => i + d
+};
+const g: DepLens<string, number, boolean, number> = {
+  onPos: (s) => s === "E",
+  onDir: (s, d) => (s === "E" ? 2 * d : 3 * d + 1)
+};
+const h: DepLens<boolean, number, number, number> = {
+  onPos: (b) => (b ? 1 : 0),
+  onDir: (b, d) => (b ? d + 5 : d * d)
+};
+
+const lhs = composeDepLens(composeDepLens(f, g), h);
+const rhs = composeDepLens(f, composeDepLens(g, h));
+const idL = composeDepLens(idDepLens<number, number>(), f);
+const idR = composeDepLens(f, idDepLens<string, number>());
+
+for (let i = 0; i < 10; i++) {
+  if (lhs.onPos(i) !== rhs.onPos(i)) throw new Error("Assoc pos");
+  if (idL.onPos(i) !== f.onPos(i) || idR.onPos(i) !== f.onPos(i)) {
+    throw new Error("Id pos");
+  }
+  for (let d = 0; d < 10; d++) {
+    if (lhs.onDir(i, d) !== rhs.onDir(i, d)) {
+      throw new Error("Assoc dir");
+    }
+    if (idL.onDir(i, d) !== f.onDir(i, d)
+        || idR.onDir(i, d) !== f.onDir(i, d)) {
+      throw new Error("Id dir");
+    }
+  }
+}
+\end{tscode}
+\textbf{运行结果分析}：输入 \texttt{[4, 15, 3, 2, 1]} 经 \texttt{clamp} 限幅为 $4, 10, \dots$，第 2 拍末累加器达 $14 \ge 10$，经 3 级 Moore 寄存器在第 4 拍输出 \texttt{"HIGH"}，全序列为 \texttt{["OK", "OK", "OK", "OK", "HIGH"]}；全部 $10 \times 10 = 100$ 组 $(i, d)$ 测试均无异常通过，验证了 $\Poly$ 中依值透镜复合的严格结合律与左右单位律。
+\end{solution}

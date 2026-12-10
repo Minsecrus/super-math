@@ -1,0 +1,110 @@
+% ============================================================================
+% 00_preface.tex — 前言（瑞士网格单页平衡版式：顶部报头 + 中段双栏 + 底栏路线与铁律）
+% ============================================================================
+\phantomsection
+\addcontentsline{toc}{chapter}{前言}
+\markboth{前言}{前言}
+
+\vspace*{0.1cm}
+\noindent{\color{PrimaryNavy}\rule{\linewidth}{1.6pt}}\par
+\vspace{6pt}
+\noindent{\heiti\fontsize{19}{22}\selectfont\bfseries\color{PrimaryNavy} 前\kern0.25em 言}%
+\hfill{\sffamily\fontsize{9}{11}\selectfont\color{MutedText} PREFACE}\par
+\vspace{4pt}
+\noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par
+\vspace{8pt}
+
+% --- 顶部通栏导语卡片 ---
+\begin{tcolorbox}[
+  enhanced,
+  colback=SoftNavyBg, colframe=PrimaryNavy,
+  boxrule=0pt, leftrule=2.2pt, arc=0pt,
+  left=9pt, right=9pt, top=6pt, bottom=6pt,
+  before skip=0pt, after skip=8pt
+]
+  \noindent 范畴论常被称为“数学的数学”，却也在教学中长期存在一道断层：纯数学名著格局宏阔、证明严密，但往往默认读者熟稔代数拓扑与同调代数；偏计算与编程的读物生动直观，却常常止步于概念类比而略去极限、伴随、Kan 扩张、阿贝尔范畴与 Topos 的严格推导。本书熔冶经典数学教材与函数式计算文献的精华，在同一套记号与连贯叙事下将数学的严谨与计算的鲜活融为一册；正文力求行文纯粹流畅，相关原典文献与进阶阅读指引统一汇集于书末附录~B，便于按需溯源。
+\end{tcolorbox}
+
+% --- 中段双栏编辑网格（适配 9.4cm 黄金行宽，消除单栏超长折行疲劳） ---
+\setlength{\columnsep}{7mm}
+\begin{multicols}{2}
+
+\subsection*{一、原著蓝本与结构骨架}
+
+\begin{itemize}[leftmargin=1.4em, itemsep=2.2pt]
+  \item \textbf{基础骨架与鲜活实例}：综合 \textbf{Tom Leinster}（\emph{Basic Category Theory}）的明快主线与证明，以及 \textbf{Paolo Perrone}（\emph{Notes on Category Theory}）贯穿群、偏序、线性代数与度量的初等实例，构成第~1--6 章地基。
+  \item \textbf{现代语境与普适综合}：吸收 \textbf{Emily Riehl}（\emph{Category Theory in Context}）的现代数学语境、单子性定理与“一切概念皆 Kan 扩张”，辅以 \textbf{Fosco Loregian}（\emph{Coend Calculus}）的端/余端演算（第~4--8 章）。
+  \item \textbf{计算、效应与类型论}：结合 \textbf{Bartosz Milewski}（\emph{Category Theory for Programmers}）的函数式编程直觉与代码，及 \textbf{Barr \& Wells}（\emph{Category Theory for Computing Science}）的笛卡尔闭范畴与简单类型 $\lambda$ 演算（第~1--9 章）。
+  \item \textbf{同调代数与 Topos 理论}：依托 \textbf{The Stacks Project}（Ch.~12）、\textbf{Peter Freyd}（\emph{Abelian Categories}）、\textbf{Eskenazi 等}、\textbf{Leinster}（Topos 导论）与 \textbf{Barr \& Wells}（\emph{TTT}），系统展开第~10--11 章。
+  \item \textbf{应用、丰富与高阶视野}：汲取 \textbf{Fong \& Spivak}、\textbf{Kelly}、\textbf{Jacobs} 与 \textbf{Riehl--Verity} 的精髓，系统展开幺半/线性/量子、丰富与 $\SVect$-超范畴、算畴/正则/局部可表示、代数效应/$\Poly$、纤维化/依值类型、导出/模型范畴及高阶 $\infty$-范畴与 HoTT（第~12--18 章）。
+\end{itemize}
+
+\subsection*{二、色条卡片与每章结构}
+
+\begin{enumerate}[leftmargin=1.5em, itemsep=1.8pt]
+  \item \textbf{墨绿卡片（直觉与动机）}：在抛出形式化公理前，先厘清抽象背后的几何与计算图像。
+  \item \textbf{藏青卡片（定义与定理）}：给出严格定义、完整证明与交换图，把代数等式化为一眼可见的路径。
+  \item \textbf{灰底卡片（代码与类型镜像）}：以 \textbf{Haskell} 为主、\textbf{TypeScript} 为辅，把抽象定理落地为可验证的类型与代码法则。
+  \item \textbf{琥珀与藏靛卡片（误区与视角）}：琥珀卡片点破高频陷阱，藏靛卡片凝练不同数学/计算视角的贯通图景。
+  \item \textbf{分层习题与全解}：每章末附 6 道分层习题（\easy{}、\med{}、\hard{}、\codeex{}），全书 18 章共 108 题均于独立配套册《\textbf{超级范畴论·习题全解}》提供完整参考解答。
+\end{enumerate}
+
+\columnbreak
+
+\subsection*{三、记号与交换图约定}
+
+\begin{itemize}[leftmargin=1.4em, itemsep=2.2pt]
+  \item \textbf{范畴记号}：一般范畴记为花体 $\cat{C}, \cat{D}, \cat{E}$；常见具体范畴记为粗体，如 $\Set, \Pos, \Grp, \Vect_k, \Top, \Hask$。
+  \item \textbf{态射集}：从对象 $A$ 到 $B$ 的态射集记作 $\cat{C}(A, B)$ 或 $\Hom_{\cat{C}}(A, B)$，恒等态射记作 $\id_A$。
+  \item \textbf{复合方向}：默认采用与函数一致的\textbf{自右向左}复合 $g \circ f : A \to C$（$f : A \to B,\; g : B \to C$）；讨论编程流水线时偶用自左向右记号 $f \mathbin{;} g$ 并明确说明。
+  \item \textbf{交换图}：图中任意起止点间的不同有向路径复合结果完全相等；虚线箭头 $\dashrightarrow$ 惯例表示由泛性质保证存在（通常唯一）的诱导态射。
+\end{itemize}
+
+\subsection*{四、贯穿全书的六大“试水宇宙”}
+
+\vspace{2pt}
+\noindent
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \textbf{范畴} & \textbf{对象（Objects）} & \textbf{态射（Morphisms）} \\
+  \midrule
+  $\Set$ & 集合 & 函数 \\
+  $\Pos / \Preord$ & 偏序集 / 预序集（或单个元素） & 保序映射（或偏序关系 $\le$） \\
+  $\Mon / \Grp$ & 幺半群 / 群（或单对象 $BM, BG$） & 同态（或群元） \\
+  $\Vect_k$ & 域 $k$ 上向量空间 & $k$-线性映射 \\
+  $\Top / \Met$ & 拓扑空间 / 度量空间 & 连续映射 / 非扩张映射 \\
+  $\Hask / \Type$ & 程序数据类型 & 纯函数 / 类型推导项 \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{5pt}
+\subsection*{五、版式与工具说明}
+
+\noindent 本书同步提供 \textbf{\LaTeX{} 矢量排版}（支持 8pt 紧凑双栏与单栏精读双模编译）与 \textbf{Markdown 电子书}双版本；书末\textbf{附录~A} 收录中英双语及数学--代码速查词典，\textbf{名词索引}支持点击页码直达正文首次定义处。
+
+\end{multicols}
+
+\vspace{3pt}
+\noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par
+\vspace{6pt}
+
+% --- 底栏通栏推荐阅读路线表 ---
+\noindent{\normalsize\bfseries\color{PrimaryNavy} 三套推荐阅读路线}\par
+\vspace{3pt}
+\noindent
+\begin{tabularx}{\linewidth}{@{}l l >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \textbf{读者定位} & \textbf{推荐路径} & \textbf{核心收获} \\
+  \midrule
+  数学与编程双修（全书主线） & 第 1--8 章 $\to$ 按兴趣选读第 9--18 章 & 彻底打通范畴核心、现代代数、效应与高阶前沿 \\
+  程序员 / 类型论优先 & 第 1--4、6--9 章 $\to$ 第 12、15--16、18 章 & 掌握 ADT、Monad、CCC、线性/依值类型、效应与 Optics \\
+  纯数学 / 研究生进阶 & 第 1--6、8 章 $\to$ 第 10--14、16--18 章 & 衔接同调代数、层论、超范畴、纤维化、模型与 $\infty$-范畴 \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{6pt}
+
+% --- 底部收束卡片 ---
+\begin{masterbox}[如何真正学会范畴论？]
+  阅读范畴论有一条铁律：\textbf{永远不要在头脑中空转定义，永远拿你最熟悉的两个具体范畴去“试水”}。每逢新概念，立刻追问三个问题：它在 $\Set$ 里是什么？在偏序集 $\Pos$ 里是什么？在编程语言 $\Hask/\Type$ 里是什么？只要这三个问题答清楚了，再抽象的定理都会瞬间落地生根。
+\end{masterbox}

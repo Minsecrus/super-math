@@ -1,0 +1,537 @@
+\chapter{高阶范畴论与同伦类型论——2-范畴、二重范畴与 \texorpdfstring{$(\infty, 1)$}{(∞, 1)}-范畴}\label{ch:18}
+
+\begin{intuition}[从一维箭头到无穷维同伦：攀登高阶范畴的垂直天梯]
+  回望前十七章的航程，我们从第~\ref{ch:1}--\ref{ch:8}~章的 1-范畴支柱（泛性质、米田引理、极限、伴随、单子与 Kan 扩张）出发，跨越第~\ref{ch:9}--\ref{ch:11}~章的笛卡尔闭范畴、阿贝尔范畴与 Topos 桥梁，在第~\ref{ch:12}--\ref{ch:15}~章领略幺半弦图、丰富范畴、算畴、超范畴与应用范畴论，又在第~\ref{ch:16}--\ref{ch:17}~章经由 Grothendieck 纤维化、依值类型、导出范畴与 Quillen 模型范畴，首次直面“弱等价取代同构、同伦取代严格等式”的深层震撼。现在，我们在全书终章完成\textbf{垂直维度的终极跃升}：
+  \begin{enumerate}[leftmargin=2em]
+    \item \textbf{严格 2-范畴与双范畴}：平行态射 $f, g : a \to b$ 由\textbf{2-胞} $\alpha : f \Rightarrow g$ 连接，复合结合律松弛为相干可逆 2-胞；
+    \item \textbf{二重范畴与虚拟装备}：为对象同时保留紧态射（同态/函子）与松态射（跨度/副函子/双模），以二维方框重构形式范畴论；
+    \item \textbf{$(\infty, 1)$-范畴}：借单纯集与内号角填补封装无穷阶同伦相干性，以 $\infty$-宇宙与稳定 $\infty$-范畴彻底修复三角范畴的映射锥缺陷；
+    \item \textbf{同伦类型论（HoTT）}：将类型诠释为 $\infty$-群胚、等式诠释为路径，借 Voevodsky 的\textbf{单价公理}使“等价即相等”成为形式逻辑的内建定理。
+  \end{enumerate}
+  正如数学物理学家 Dan Freed 的名言：一位数学家的“\textbf{范畴数（category number）}”是他连续思考 $n$-范畴半小时而不偏头痛的最大整数 $n$。本章带你稳健驾驭 $n=2$，从容迈入 $n=\infty$，在同伦类型论的穹顶下俯瞰整座范畴论大厦。
+\end{intuition}
+
+% ============================================================================
+\section{严格 2-范畴、双范畴与形式范畴论}\label{sec:ch18-2cat}
+
+在第~\ref{ch:13}~章的丰富范畴论框架下，将丰富基选为 $(\Cat, \times, \mathbf{1})$，态射集升维为态射范畴，范畴论正式跨入二维世界。
+
+\begin{definition}[严格 2-范畴、须饰与中四互换律]\label{def:ch18-2cat}
+  \idxtarget{idx:two_category}一个\textbf{严格 2-范畴（strict 2-category）} $\cat{K}$ 即是一个 $\Cat$-丰富范畴。显式展开包含三层数据：一类对象（\textbf{0-胞} $a, b, c, \dots$）；对每对 0-胞有态射范畴 $\cat{K}(a, b)$——对象称\textbf{1-胞} $f, g, h : a \to b$，态射称\textbf{2-胞} $\alpha : f \Rightarrow g$；以及恒等 1-胞 $\id_a \in \cat{K}(a, a)$ 与严格结合且有单位的水平复合双函子 $*_{a,b,c} : \cat{K}(b, c) \times \cat{K}(a, b) \to \cat{K}(a, c)$（1-胞上常简记为 $j f := j * f$）。2-胞配备两种复合：
+  \begin{enumerate}[leftmargin=2em]
+    \item \textbf{竖直复合}：对 $f \xRightarrow{\alpha} g \xRightarrow{\beta} h$，在 $\cat{K}(a, b)$ 中复合得 $\beta \cdot \alpha : f \Rightarrow h$，单位为 $\id_f : f \Rightarrow f$；
+    \item \textbf{水平复合}：对 $a \xrightarrow{f, g} b \xrightarrow{j, k} c$ 间的 $\alpha : f \Rightarrow g$ 与 $\gamma : j \Rightarrow k$，给出 $\gamma * \alpha : j f \Rightarrow k g$；特例\textbf{须饰（whiskering）}定义为 $j * \alpha := \id_j * \alpha$ 与 $\gamma * f := \gamma * \id_f$。
+  \end{enumerate}
+  水平复合是双函子的充要条件是\textbf{中四互换律（Middle-Four Interchange Law）}：对两列可竖直复合的 2-胞 $\alpha : f \Rightarrow g$、$\beta : g \Rightarrow h$ 与 $\gamma : j \Rightarrow k$、$\delta : k \Rightarrow l$，均有
+  \begin{equation}\label{eq:ch18-interchange}
+    (\delta * \beta) \cdot (\gamma * \alpha) = (\delta \cdot \gamma) * (\beta \cdot \alpha),
+  \end{equation}
+  且 $\id_j * \id_f = \id_{jf}$。由~\eqref{eq:ch18-interchange} 可见水平复合总可由竖直复合与须饰唯一还原：$\gamma * \alpha = (\gamma * g) \cdot (j * \alpha) = (k * \alpha) \cdot (\gamma * f)$。
+% @md-diagram-start
+% ```mermaid
+% flowchart LR
+%     a((a)) -->|"f (α⇒g, β⇒h)"| b((b))
+%     b -->|"j (γ⇒k, δ⇒l)"| c((c))
+% ```
+% @md-diagram-end
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[>=Stealth, thick]
+  \node (a) at (0,0) {$a$}; \node (b) at (3.2,0) {$b$}; \node (c) at (6.4,0) {$c$};
+  \draw[->, bend left=46] (a) to node[above, font=\small] {$f$} (b);
+  \draw[->] (a) to node[fill=catBgDef, inner sep=1.2pt, font=\small] {$g$} (b);
+  \draw[->, bend right=46] (a) to node[below, font=\small] {$h$} (b);
+  \draw[->, bend left=46] (b) to node[above, font=\small] {$j$} (c);
+  \draw[->] (b) to node[fill=catBgDef, inner sep=1.2pt, font=\small] {$k$} (c);
+  \draw[->, bend right=46] (b) to node[below, font=\small] {$l$} (c);
+  \node[font=\footnotesize, catNavy] at (1.6, 0.44) {$\Downarrow \alpha$}; \node[font=\footnotesize, catNavy] at (1.6, -0.44) {$\Downarrow \beta$};
+  \node[font=\footnotesize, catNavy] at (4.8, 0.44) {$\Downarrow \gamma$}; \node[font=\footnotesize, catNavy] at (4.8, -0.44) {$\Downarrow \delta$};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+\end{definition}
+
+原型严格 2-范畴是 $\Cat$（小范畴、函子、自然变换）；此外，$\Pos$（逐点偏序 $f \le g$ 作唯一 2-胞）与丰富范畴的 2-范畴 $\Cat_{\cat{V}}$ 均是严格 2-范畴。中四互换律孕育了高阶代数与拓扑中最精妙的定理之一。
+
+\begin{theorem}[Eckmann--Hilton 论证]\label{thm:ch18-eckmann-hilton}
+  \idxtarget{idx:eckmann_hilton}设 $\cat{K}$ 为严格 2-范畴，$x \in \Obj(\cat{K})$ 为任意 0-胞。考察恒等 1-胞 $\id_x : x \to x$ 的自 2-态射集合 $M := \End_{\cat{K}(x,x)}(\id_x)$。则在 $M$ 上竖直复合 $\cdot$ 与水平复合 $*$ 完全重合，且 $(M, \cdot, \id_{\id_x})$ 是一个\textbf{交换幺半群}。
+\end{theorem}
+
+\begin{proof}
+  记 $e := \id_{\id_x} \in M$。一方面 $e$ 是 $\cat{K}(x, x)$ 中对象 $\id_x$ 的恒等态射，故为竖直复合 $\cdot$ 的双边单位元；另一方面水平复合以 $\id_x$ 为严格单位，对任意 $\alpha \in M$ 有 $e * \alpha = \id_{\id_x} * \alpha = \alpha = \alpha * \id_{\id_x} = \alpha * e$，故 $e$ 亦是 $*$ 的双边单位元。任取 $\alpha, \beta \in M$，两次应用互换律~\eqref{eq:ch18-interchange}：
+  \begin{align*}
+    \alpha \cdot \beta
+    &= (\alpha * e) \cdot (e * \beta)
+     = (\alpha \cdot e) * (e \cdot \beta) = \alpha * \beta, \\
+    \alpha * \beta
+    &= (e \cdot \alpha) * (\beta \cdot e)
+     = (e * \beta) \cdot (\alpha * e) = \beta \cdot \alpha = \beta * \alpha.
+  \end{align*}
+  第一式证明 $\cdot$ 与 $*$ 重合，第二式证明交换律；因竖直复合在 $\cat{K}(x, x)$ 中已满足结合律且以 $e$ 为单位元，故 $(M, \cdot, e)$ 为交换幺半群。
+\end{proof}
+
+\begin{remark}[高阶同伦群 $\pi_n(X)$（$n \ge 2$）为何自动交换？]\label{rem:ch18-pi-abelian}
+  在带基点空间 $(X, x_0)$ 的基本 2-群胚中，0-胞为点、1-胞为道路、2-胞为定端点道路同伦类（使用 Moore 道路使其严格化，或在同伦类层面直接具严格单位与互换律）。常值道路 $\id_{x_0}$ 的自 2-胞集恰为二阶同伦群 $\pi_2(X, x_0)$，两种拼接满足互换律，故由定理~\ref{thm:ch18-eckmann-hilton} 及迭代环路 $\pi_n(X, x_0) \iso \pi_2(\Omega^{n-2} X)$ 可知一切 $n \ge 2$ 阶同伦群自动阿贝尔！
+\end{remark}
+
+自然界中更多二维结构的 1-胞复合只在可逆 2-胞意义下结合，由此引出 Jean Bénabou（1967）的弱 2-范畴。
+
+\begin{definition}[双范畴 / 弱 2-范畴]\label{def:ch18-bicat}
+  \idxtarget{idx:bicategory}一个\textbf{双范畴（bicategory / 弱 2-范畴）} $\cat{B}$ 包含：0-胞类 $\Obj(\cat{B})$；态射范畴 $\cat{B}(a, b)$；水平复合双函子 $\circ : \cat{B}(b, c) \times \cat{B}(a, b) \to \cat{B}(a, c)$（2-胞水平复合与须饰仍记作 $*$，竖直复合记作 $\cdot$）与单位 1-胞 $1_a \in \cat{B}(a, a)$；以及对任意可复合 1-胞 $f : a \to b,\; g : b \to c,\; h : c \to d,\; k : d \to e$ 配备的三族\textbf{可逆 2-胞}（自然同构）——结合子 $\alpha_{h,g,f} : (h \circ g) \circ f \xRightarrow{\sim} h \circ (g \circ f)$ 与左、右单位子 $\lambda_f : 1_b \circ f \xRightarrow{\sim} f$、$\rho_f : f \circ 1_a \xRightarrow{\sim} f$——满足与第~\ref{ch:12}~章幺半范畴平行的\textbf{五边形公理}与\textbf{三角形公理}：
+  \begin{align*}
+    (k * \alpha_{h,g,f}) \cdot \alpha_{k, h \circ g, f} \cdot (\alpha_{k,h,g} * f)
+    &= \alpha_{k, h, g \circ f} \cdot \alpha_{k \circ h, g, f}, \\
+    (g * \lambda_f) \cdot \alpha_{g, 1_b, f} &= \rho_g * f.
+  \end{align*}
+\end{definition}
+
+\begin{example}[双范畴的经典实例与去环路化对应]\label{ex:ch18-bicat-examples}
+  \begin{itemize}[leftmargin=1.8em]
+    \item \textbf{去环路化对应（Delooping）}：若双范畴 $\cat{B}$ 仅有唯一 0-胞 $\star$，记 $\cat{C} := \cat{B}(\star, \star)$，把水平复合读作 $\otimes$、$1_\star$ 读作 $I$，则五边形与三角形公理逐字退化为第~\ref{ch:12}~章的幺半范畴公理！故\textbf{单对象双范畴 $\equiv$ 幺半范畴}，而 Bénabou--Mac Lane--Paré 相干定理保证每个双范畴均双等价于某个严格 2-范畴。
+    \item \textbf{跨度双范畴 $\Span(\Set)$}：0-胞为集合，1-胞 $A \to B$ 为跨度 $A \leftarrow S \to B$，2-胞为跨度态射，复合由\textbf{拉回}给出（仅在典范同构意义下结合）。
+    \item \textbf{副函子双范畴 $\Prof$}：0-胞为小范畴，1-胞 $P : \cat{C} \dashrightarrow \cat{D}$ 取靶范畴反变约定 $P : \cat{D}\op \times \cat{C} \to \Set$（同 Shulman 与 Riehl--Verity，使下文 $F_* \adj F^*$ 成立），2-胞为自然变换，按图序（先 $P$ 后 $Q$）以第~\ref{ch:8}~章的\textbf{余端}复合：$(P \odot Q)(e, c) = \int^{d \in \cat{D}} Q(e, d) \times P(d, c)$。
+    \item \textbf{双模双范畴 $\Bimod$}：0-胞为环 $R, S, T$，1-胞 $R \to S$ 为 $(S, R)$-双模 ${}_S M_R$，2-胞为双模同态，水平复合为相对张量积 $N \otimes_S M$（仅在同构意义下结合）。
+  \end{itemize}
+\end{example}
+
+\subsection{2-范畴内部的形式范畴论：内部伴随、单子与配偶演算}\label{subsec:ch18-formal-ct}
+
+\textbf{形式范畴论（formal category theory）}的精髓在于：无需打开 0-胞内部，仅凭 1-胞与 2-胞的纯等式演算，即可在任意 2-范畴 $\cat{K}$ 中重写伴随、单子与 Kan 扩张的全部骨架。
+
+\begin{definition}[内部伴随与内部单子]\label{def:ch18-internal-adj}
+  设 $\cat{K}$ 为严格 2-范畴。（1）一对 1-胞 $l : a \to b$、$r : b \to a$ 称为构成\textbf{内部伴随}（记 $l \adj r$），若存在 2-胞 $\eta : \id_a \Rightarrow r l$ 与 $\varepsilon : l r \Rightarrow \id_b$ 满足\textbf{三角恒等式}：
+  \begin{equation}\label{eq:ch18-tri}
+    (\varepsilon * l) \cdot (l * \eta) = \id_l, \qquad
+    (r * \varepsilon) \cdot (\eta * r) = \id_r.
+  \end{equation}
+  （2）0-胞 $a$ 上的\textbf{内部单子}是 $(t : a \to a,\; \eta : \id_a \Rightarrow t,\; \mu : t^2 \Rightarrow t)$，满足 $\mu \cdot (\mu * t) = \mu \cdot (t * \mu)$ 与 $\mu \cdot (\eta * t) = \id_t = \mu \cdot (t * \eta)$。每个内部伴随 $l \adj r$ 自动诱导内部单子 $(r l,\; \eta,\; r * \varepsilon * l)$。
+\end{definition}
+
+由于~\eqref{eq:ch18-tri} 是纯 2-胞等式，\textbf{任意 2-函子自动保持内部伴随与内部单子}！当两对伴随由 1-胞方框相连时，Kelly--Street 的\textbf{配偶演算（Calculus of Mates）}给出 2-胞的双向转置律。
+
+\begin{theorem}[配偶对应定理（Mate Correspondence）]\label{thm:ch18-mates}
+  \idxtarget{idx:mate_correspondence}设 $\cat{K}$ 为严格 2-范畴，给定内部伴随 $l \adj r$（$l : a \to b$，结构 $\eta, \varepsilon$）、$l' \adj r'$（$l' : a' \to b'$，结构 $\eta', \varepsilon'$）以及 1-胞 $g : a' \to a$、$f : b' \to b$。则存在典范双射
+  \[
+    \Phi : \cat{K}(a', b)(l g,\; f l') \;\xrightarrow{\;\iso\;}\; \cat{K}(b', a)(g r',\; r f),
+  \]
+  将 $\alpha : l g \Rightarrow f l'$ 映至其\textbf{配偶（mate）} $\Phi(\alpha)$，逆映射 $\Psi$ 将 $\beta : g r' \Rightarrow r f$ 映回 $l g \Rightarrow f l'$：
+  \begin{align*}
+    \Phi(\alpha) &:= (r f * \varepsilon') \cdot (r * \alpha * r') \cdot (\eta * g r'), \\
+    \Psi(\beta)  &:= (\varepsilon * f l') \cdot (l * \beta * l') \cdot (l g * \eta').
+  \end{align*}
+% @md-diagram-start
+% ```mermaid
+% flowchart LR
+%     ap1((a')) -->|g| a1((a))
+%     ap1 -->|l'| bp1((b'))
+%     a1 -->|l| b1((b))
+%     bp1 -->|f| b1
+% ```
+% @md-diagram-end
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+  \begin{tikzcd}[column sep=2.2em, row sep=1.8em]
+    a' \ar[r, "g"] \ar[d, "l'"'] & a \ar[d, "l"] \\
+    b' \ar[r, "f"'] & b
+    \ar[from=1-2, to=2-1, Rightarrow, shorten <=6pt, shorten >=6pt, "\alpha"']
+  \end{tikzcd}
+  \qquad$\longleftrightarrow$\qquad
+  \begin{tikzcd}[column sep=2.2em, row sep=1.8em]
+    a' \ar[r, "g"] & a \\
+    b' \ar[u, "r'"] \ar[r, "f"'] & b \ar[u, "r"']
+    \ar[from=1-1, to=2-2, Rightarrow, shorten <=6pt, shorten >=6pt, "\beta"]
+  \end{tikzcd}
+\end{adjustbox}
+\end{center}
+\end{theorem}
+
+\begin{proof}
+  首先 $\eta * g r' :\allowbreak g r' \Rightarrow r l g r'$、$r * \alpha * r' :\allowbreak r l g r' \Rightarrow r f l' r'$、$r f * \varepsilon' :\allowbreak r f l' r' \Rightarrow r f$ 依次可复合，故 $\Phi(\alpha)$ 与同理的 $\Psi(\beta)$ 皆良定义。展开 $\Psi(\Phi(\alpha))$：
+  \begin{align*}
+    \Psi(\Phi(\alpha))
+    &= (\varepsilon * f l') \cdot (l r f * \varepsilon' * l') \cdot (l r * \alpha * r' l') \\
+    &\quad \cdot (l * \eta * g r' l') \cdot (l g * \eta').
+  \end{align*}
+  两次应用互换律将 $\varepsilon : l r \Rightarrow \id_b$ 滑过 $f * \varepsilon' * l'$ 与 $\alpha * r' l'$，前部化为 $(f * \varepsilon' * l') \cdot (\alpha * r' l') \cdot (\varepsilon * l g r' l')$；中间相邻两项合并为 $l \adj r$ 的第一三角恒等式 $\bigl((\varepsilon * l) \cdot (l * \eta)\bigr) * g r' l' = \id_{l g r' l'}$ 而消去。余下三项再由互换律 $(\alpha * r' l') \cdot (l g * \eta') = (f l' * \eta') \cdot \alpha$ 与 $l' \adj r'$ 的第一三角恒等式即得
+  \[
+    \Psi(\Phi(\alpha)) = \bigl(f * \bigl[(\varepsilon' * l') \cdot (l' * \eta')\bigr]\bigr) \cdot \alpha = \alpha.
+  \]
+  对称地展开 $\Phi(\Psi(\beta))$，用互换律把 $\eta$ 滑过 $g * \eta' * r'$ 与 $\beta * l' r'$，借助 $(r * \varepsilon) \cdot (\eta * r) = \id_r$ 与 $(r' * \varepsilon') \cdot (\eta' * r') = \id_{r'}$ 消去，立得 $\Phi(\Psi(\beta)) = \beta$。
+\end{proof}
+
+在代数几何与第~\ref{ch:16}~章的纤维化基变换中，当左伴随方框以同构 $\alpha$ 交换时，断言其配偶 $\Phi(\alpha) : g r' \Rightarrow r f$ 亦为可逆 2-胞，正是著名的\textbf{Beck--Chevalley 条件}！
+
+% ============================================================================
+\section{二重范畴与虚拟装备}\label{sec:ch18-double-cat}
+
+中文文献中常将\textbf{双范畴（bicategory）}与\textbf{二重范畴（double category）}混为一谈，必须清晰区分：双范畴只是弱 2-范畴（仅有一类 1-胞与球形二角 2-胞）；而由 Ehresmann（1963）引入、经 Grandis--Paré 与 Shulman 现代化发展的\textbf{二重范畴}，为对象同时配备\textbf{两类不同的 1-态射}与四边围成的\textbf{二维方框（square）}。
+
+\begin{definition}[二重范畴与伪二重范畴]\label{def:ch18-double-cat}
+  \idxtarget{idx:double_cat}一个\textbf{严格二重范畴} $\mathbb{D}$ 是 $\Cat$ 中的\textbf{内部范畴}：由对象与紧态射的范畴 $\mathbb{D}_0$、松态射与 2-方框的范畴 $\mathbb{D}_1$，以及源靶函子 $S, T : \mathbb{D}_1 \to \mathbb{D}_0$、单位函子 $U : \mathbb{D}_0 \to \mathbb{D}_1$ 与复合函子 $\odot : \mathbb{D}_1 \times_{\mathbb{D}_0} \mathbb{D}_1 \to \mathbb{D}_1$ 构成。更常见的\textbf{伪二重范畴}（简称二重范畴）保持竖直严格、仅允许水平复合在竖直可逆球形 2-胞意义下结合与有单位，显式包含：
+  \begin{enumerate}[leftmargin=2em]
+    \item \textbf{对象} $A, B, C, D, \dots$ 与构成严格 1-范畴 $\mathbb{D}_0$ 的\textbf{紧态射（tight / vertical）} $f : A \to C$；
+    \item \textbf{松态射（loose / horizontal，又称 proarrows）} $p : A \dashrightarrow B$，配备水平单位 $1_A : A \dashrightarrow A$ 与图序弱结合水平复合 $p \odot q : A \dashrightarrow C$；
+    \item \textbf{2-方框（squares）} $\alpha$，填充上底 $p$、下底 $q$、左边 $f$、右边 $g$ 围成的矩形边界，配备严格竖直复合 $\beta \circ \alpha$ 与水平复合 $\alpha \odot \gamma$，满足\textbf{二重互换律} $(\beta \odot \delta) \circ (\alpha \odot \gamma) = (\beta \circ \alpha) \odot (\delta \circ \gamma)$。
+  \end{enumerate}
+% @md-diagram-start
+% ```mermaid
+% flowchart LR
+%     A((A)) -.->|"p"| B((B))
+%     C((C)) -.->|"q"| D((D))
+%     A -->|"f"| C
+%     B -->|"g"| D
+% ```
+% @md-diagram-end
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[>=Stealth, thick,
+  loose/.style={->, postaction={decorate},
+    decoration={markings, mark=at position 0.5 with {\draw[-, thick] (0,-2.6pt)--(0,2.6pt);}}}]
+  \fill[SoftNavyBg] (0,0) rectangle (2.1,1.45);
+  \node (A) at (0,1.45) {$A$}; \node (B) at (2.1,1.45) {$B$};
+  \node (C) at (0,0) {$C$};   \node (D) at (2.1,0) {$D$};
+  \draw[loose] (A) -- node[above, font=\small] {$p$} (B);
+  \draw[loose] (C) -- node[below, font=\small] {$q$} (D);
+  \draw[->] (A) -- node[left, font=\small] {$f$} (C);
+  \draw[->] (B) -- node[right, font=\small] {$g$} (D);
+  \node[catNavy, font=\small] at (1.05,0.72) {$\alpha$};
+  \begin{scope}[xshift=3.4cm]
+    \fill[SoftTealBg] (0,0) rectangle (3.4,1.45);
+    \foreach \i/\x in {0/0, 1/1.7, 2/3.4}
+      \foreach \j/\y in {0/1.45, 1/0.72, 2/0}
+        \node (n\i\j) at (\x,\y) {$\bullet$};
+    \foreach \j in {0,1,2} { \draw[loose] (n0\j)--(n1\j); \draw[loose] (n1\j)--(n2\j); }
+    \foreach \i in {0,1,2} { \draw[->] (n\i0)--(n\i1); \draw[->] (n\i1)--(n\i2); }
+    \node[catNavy, font=\footnotesize] at (0.85,1.08) {$\alpha$}; \node[catNavy, font=\footnotesize] at (2.55,1.08) {$\gamma$};
+    \node[catNavy, font=\footnotesize] at (0.85,0.36) {$\beta$};  \node[catNavy, font=\footnotesize] at (2.55,0.36) {$\delta$};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+\end{definition}
+
+为什么当代纯数学与应用范畴论（ACT）认为二重范畴严格优于双范畴？因为现实对象天然拥有\textbf{两类地位平等的态射}——结构同态（紧态射）与关系/双模/开放连接（松态射）；强行压扁成双范畴会丢失紧方向与大量泛性质（见表~\ref{tab:ch18-double-examples}）。
+
+\begin{table}[htbp]
+  \centering
+  \caption{四大经典二重范畴的结构对照}\label{tab:ch18-double-examples}
+  \footnotesize\setlength{\tabcolsep}{3.5pt}
+  \begin{tabularx}{\linewidth}{@{}lll>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    二重范畴 & 对象 & 紧态射（竖直） & 松态射（水平） \\
+    \midrule
+    $\mathbb{S}\mathbf{pan}(\cat{E})$ & $\cat{E}$ 中对象 & 普通态射 $f : A \to C$ & 跨度 $A \leftarrow S \to B$ \\
+    $\mathbb{C}\mathbf{ospan}(\cat{E})$ & $\cat{E}$ 中对象 & 普通态射 $f : A \to C$ & 余跨度 $A \to S \leftarrow B$ \\
+    $\mathbb{P}\mathbf{rof}$ & 小范畴 $\cat{A}$ & 函子 $F : \cat{A} \to \cat{C}$ & 副函子 $P : \cat{B}\op \times \cat{A} \to \Set$ \\
+    $\mathbb{R}\mathbf{ing}$ & 环 $R$ & 环同态 $\varphi : R \to R'$ & 双模 ${}_S M_R$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+在 $\mathbb{P}\mathbf{rof}$ 中，2-方框即自然变换族 $\alpha_{b,a} : P(b, a) \to Q(Gb, Fa)$；在 $\mathbb{C}\mathbf{ospan}(\Set)$ 中，余跨度刻画带开放端口的电路、Petri 网与动力系统，紧态射刻画系统同态。限制到左右紧边均为恒等的球形 2-方框，即回收\textbf{水平双范畴} $\mathbf{H}(\mathbb{D})$。为了把每条紧态射典范地转化为一对松态射，Shulman（2008）发展了\textbf{标架双范畴（装备）}与\textbf{虚拟装备}理论。
+
+\begin{definition}[伴侣、共轭与标架双范畴 / 虚拟装备]\label{def:ch18-companion-conjoint}
+  \idxtarget{idx:virtual_equipment}设 $f : A \to B$ 为二重范畴 $\mathbb{D}$ 中的紧态射。（1）松态射 $f_* : A \dashrightarrow B$ 称为 $f$ 的\textbf{伴侣（companion）}，若存在绑定 2-方框 $\eta_f$（顶 $1_A$、底 $f_*$、左 $\id_A$、右 $f$）与 $\varepsilon_f$（顶 $f_*$、底 $1_B$、左 $f$、右 $\id_B$），满足竖直复合 $\varepsilon_f \circ \eta_f = U_f$（$f$ 上的水平单位方框）及沿 $f$ 的水平复合 $\rho_{f_*} \circ (\eta_f \odot \varepsilon_f) \circ \lambda_{f_*}^{-1} = \id_{f_*}$。（2）对偶地，松态射 $f^* : B \dashrightarrow A$ 称为 $f$ 的\textbf{共轭（conjoint）}，若存在绑定 2-方框 $\tilde{\varepsilon}_f$（顶 $f^*$、底 $1_B$、左 $\id_B$、右 $f$）与 $\tilde{\eta}_f$（顶 $1_A$、底 $f^*$、左 $f$、右 $\id_A$），满足 $\tilde{\varepsilon}_f \circ \tilde{\eta}_f = U_f$ 与 $\lambda_{f^*} \circ (\tilde{\varepsilon}_f \odot \tilde{\eta}_f) \circ \rho_{f^*}^{-1} = \id_{f^*}$（严格二重范畴中简化为直接等式 $\eta_f \odot \varepsilon_f = \id_{f_*}$ 与 $\tilde{\varepsilon}_f \odot \tilde{\eta}_f = \id_{f^*}$）。
+
+  若每条紧态射均同时拥有伴侣与共轭，则称 $\mathbb{D}$ 为\textbf{标架双范畴（framed bicategory）}或\textbf{装备}（等价于 $(S, T) : \mathbb{D}_1 \to \mathbb{D}_0 \times \mathbb{D}_0$ 是第~\ref{ch:16}~章的 Grothendieck 纤维化！）。若进一步取消二元水平复合的存在性要求、改以多元水平源 $(p_1, \dots, p_n) \Rightarrow q$ 的方框、笛卡尔限制及单位方框来公理化，即得\textbf{虚拟装备（virtual equipment）}。
+\end{definition}
+
+\begin{example}[$\mathbb{P}\mathbf{rof}$ 中的可表副函子与自动伴随]\label{ex:ch18-prof-equipment}
+  在 $\mathbb{P}\mathbf{rof}$ 中，任意函子 $F : \cat{A} \to \cat{B}$ 的伴侣与共轭正是一对\textbf{可表副函子}：$F_*(b, a) := \cat{B}(b, F a)$ 与 $F^*(a, b) := \cat{B}(F a, b)$。更普遍地，在任意标架双范畴 $\mathbb{D}$ 中，沿 $f$ 水平拼接 $\eta_f \odot \tilde{\eta}_f$ 得单位 $1_A \Rightarrow f_* \odot f^*$（图序：先 $f_*$ 后 $f^*$），拼接 $\tilde{\varepsilon}_f \odot \varepsilon_f$ 得余单位 $f^* \odot f_* \Rightarrow 1_B$，它们自动满足三角恒等式，使 $f_* \adj f^*$ 成为 $\mathbf{H}(\mathbb{D})$ 中的内部伴随！而在虚拟装备框架下，即使余端不存在（如大范畴或 $\infty$-范畴中的双边离散纤维化模块），仍可统一建立加权极限、逐点 Kan 扩张与米田引理。
+\end{example}
+
+% ============================================================================
+\section{单纯集、Kan 复形与拟范畴（\texorpdfstring{$(\infty, 1)$}{(∞, 1)}-范畴）}\label{sec:ch18-quasicat}
+
+将“等式弱化为可逆高阶胞腔”推向无穷维，即得\textbf{$(\infty, 1)$-范畴}（简称 $\infty$-范畴）：它拥有任意 $k \ge 0$ 维态射，且所有 $k \ge 2$ 维态射在弱意义下可逆，从而映射空间不再是集合而是\textbf{$\infty$-群胚}。Boardman--Vogt、Joyal 与 Lurie 开创的组合模型——\textbf{拟范畴}——以一条简洁的几何填补条件，将无穷多层相干公理一举封装！
+
+\begin{definition}[单纯形范畴、单纯集与号角]\label{def:ch18-sset}
+  \idxtarget{idx:simplicial_set}记\textbf{单纯形范畴} $\symbf{\Delta}$ 为非空有限全序集 $[n] = \{0 < 1 < \dots < n\}$（$n \ge 0$）与保序映射的范畴，由\textbf{余面映射} $\delta^i : [n-1] \to [n]$（跳过 $i$）与\textbf{余退化映射} $\sigma^j : [n+1] \to [n]$（重复 $j$）生成。预层范畴 $\sSet := [\symbf{\Delta}\op, \Set]$ 中的对象称\textbf{单纯集}：$X$ 由集合族 $\{X_n\}_{n \ge 0}$ 及\textbf{面映射} $d_i = X(\delta^i) : X_n \to X_{n-1}$、\textbf{退化映射} $s_j = X(\sigma^j) : X_n \to X_{n+1}$ 构成，满足\textbf{单纯恒等式}：
+  \begin{align*}
+    d_i d_j &= d_{j-1} d_i \;\; (i < j), \qquad
+    s_i s_j = s_{j+1} s_i \;\; (i \le j), \\
+    d_i s_j &= \begin{cases}
+      s_{j-1} d_i & (i < j), \\
+      \id & (i = j,\; j+1), \\
+      s_j d_{i-1} & (i > j+1).
+    \end{cases}
+  \end{align*}
+  记可表预层 $\Delta[n] := \yon([n])$ 为\textbf{标准 $n$-单纯形}，由米田引理有自然双射 $\Hom_{\sSet}(\Delta[n], X) \iso X_n$；其\textbf{边界} $\partial\Delta[n] \subset \Delta[n]$ 是全部 $(n-1)$-面之并，删去内部与第 $k$ 面所得子单纯集称为\textbf{$k$-号角} $\Lambda^k[n] \subset \Delta[n]$（$0 < k < n$ 为\textbf{内号角}，$k = 0, n$ 为\textbf{外号角}）。
+\end{definition}
+
+视每个 $[n]$ 为偏序范畴 $0 \to 1 \to \dots \to n$，即得嵌入 $\symbf{\Delta} \hookrightarrow \Cat$ 与\textbf{神经函子} $N : \Cat \to \sSet$：$N(\cat{C})_n := \Fun([n], \cat{C}) = \{c_0 \xrightarrow{f_1} \dots \xrightarrow{f_n} c_n\}$，其中 $d_0, d_n$ 删去首尾对象，内面 $d_i$ 复合 $f_{i+1} \circ f_i$，$s_j$ 插入 $\id_{c_j}$。
+
+\begin{proposition}[神经函子的全忠实性与唯一内号角刻画]\label{prop:ch18-nerve}
+  神经函子 $N : \Cat \to \sSet$ 是\textbf{全忠实的}。进一步，单纯集 $X \in \sSet$ 落入 $N$ 的本质像（$X \iso N(\cat{C})$），当且仅当对所有 $n \ge 2$ 及内号角 $0 < k < n$，任意映射 $\Lambda^k[n] \to X$ 均存在\textbf{唯一}填补 $\Delta[n] \to X$。
+\end{proposition}
+
+\begin{proof}
+  \textbf{全忠实性}：单纯映射 $\alpha : N(\cat{C}) \to N(\cat{D})$ 的 $\alpha_0, \alpha_1$ 因与 $d_0, d_1, s_0$ 交换而保持源、靶与恒等态射。对可复合对 $(f, g) \in N(\cat{C})_2$，其三面为 $(d_2, d_0, d_1) = (f, g, g \circ f)$；由于 $N(\cat{D})_2$ 中以 $(\alpha_1(f), \alpha_1(g))$ 为 $(d_2, d_0)$-面的 2-单纯形唯一且其 $d_1$-面为 $\alpha_1(g) \circ \alpha_1(f)$，与 $d_1$ 交换迫使 $\alpha_1(g \circ f) = \alpha_1(g) \circ \alpha_1(f)$。因 $N(\cat{D})_n$ 完全由 $n$ 条脊柱边决定，故 $\alpha = N(F)$ 对唯一函子 $F$ 成立。
+
+  \textbf{必要性（$\Rightarrow$）}：设 $X = N(\cat{C})$ 且给定 $\varphi : \Lambda^k[n] \to N(\cat{C})$（$0 < k < n$）。$n=2, k=1$ 时，$\varphi$ 为可复合对 $(f, g)$，在 $N(\cat{C})_2$ 中恰有唯一填补 $(f, g)$（底边 $g \circ f$）。$n \ge 3$ 时，对每条脊柱边 $(i, i+1)$，因 $n+1 \ge 4 > |\{i, i+1, k\}|$，必存在 $m \notin \{i, i+1, k\}$ 使该边落在 $d_m \subset \Lambda^k[n]$ 中，故 $\varphi$ 唯一确定 $n$-链 $\sigma = (f_1, \dots, f_n) \in N(\cat{C})_n$。验证 $d_m(\sigma) = \varphi|_{d_m}$（$m \neq k$）只需核对 $d_m$ 的脊柱边：唯一新边为 $(m-1 \to m+1)$（$0 < m < n$），而 2-面 $(m-1, m, m+1)$ 在 $n \ge 4$ 时含于某个 $d_r$（$r \notin \{m-1, m, m+1, k\}$），在 $n=3$ 时为 $d_0$ 或 $d_3$（因 $0 < k < 3$ 均属于 $\Lambda^k[3]$），故该边必等于 $f_{m+1} \circ f_m$，与 $d_m(\sigma)$ 吻合。
+
+  \textbf{充分性（$\Leftarrow$）}：设 $X$ 有唯一内号角填补。令 $\Obj(\cat{C}) := X_0$，$\Mor(\cat{C}) := X_1$，$\dom = d_1$，$\cod = d_0$，$\id_x := s_0(x)$；对可复合对 $(f, g)$，记 $\sigma_{g, f} \in X_2$ 为 $\Lambda^1[2]$-号角 $(f, g)$ 的唯一填补，定义 $g \circ f := d_1(\sigma_{g,f})$。由单纯恒等式，$s_0(f)$ 的三面为 $(\id_x, f, f)$，故 $f \circ \id_x = f$；同理 $s_1(f)$ 给出 $\id_y \circ f = f$。对 $x \xrightarrow{f} y \xrightarrow{g} z \xrightarrow{h} w$，拼装相容的 $\Lambda^1[3]$-号角 $(d_3 = \sigma_{g, f},\; d_0 = \sigma_{h, g},\; d_2 = \sigma_{h \circ g, f})$，其唯一填补 $\tau \in X_3$ 的缺面 $d_1(\tau)$ 满足 $(d_2, d_0, d_1)(d_1 \tau) = (g \circ f,\; h,\; (h \circ g) \circ f)$；由 $(g \circ f, h)$ 填补的唯一性必有 $d_1(\tau) = \sigma_{h, g \circ f}$，故 $h \circ (g \circ f) = (h \circ g) \circ f$。最后令 $\theta : X \to N(\cat{C})$ 将 $\sigma \in X_n$ 映至其脊柱边 $n$-链：对 $0 < i < n$，子 2-单纯形 $(i-1, i, i+1)$ 是相邻脊柱边的 $\Lambda^1[2]$-填补，故 $\theta$ 是单纯映射且在 $0, 1$ 维为双射；对 $n \ge 2$ 归纳，由 $\Hom(\Lambda^1[n], X) \iso \Hom(\Lambda^1[n], N(\cat{C}))$ 及两侧各自的唯一 $\Lambda^1[n]$-填补双射即得 $\theta_n$ 为双射，从而 $X \iso N(\cat{C})$。
+\end{proof}
+
+将命题~\ref{prop:ch18-nerve} 中的“\textbf{唯一}填补”放松为“\textbf{至少一个}填补”，1-范畴便舒展为无穷维的 $(\infty, 1)$-范畴！
+
+\begin{definition}[拟范畴与 Kan 复形]\label{def:ch18-quasicat}
+  \idxtarget{idx:infinity_cat}\idxtarget{idx:kan_complex}设 $\cat{C}$ 为单纯集。若对所有 $n \ge 2$ 及\textbf{内号角} $0 < k < n$，任意 $\Lambda^k[n] \to \cat{C}$ 都\textbf{至少存在一个}填补 $\Delta[n] \to \cat{C}$（下左图），则称 $\cat{C}$ 为\textbf{拟范畴（quasi-category / $\infty$-范畴）}；若对所有 $n \ge 2$ 及\textbf{全部号角} $0 \le k \le n$（含外号角 $k = 0, n$）均存在填补，则称 $\cat{C}$ 为\textbf{Kan 复形}（$\infty$-群胚的模型）。
+% @md-diagram-start
+% ```mermaid
+% flowchart LR
+%     H["Λ^k[n]"] -->|"给定号角"| C["C"]
+%     H -->|"包含"| D["Δ[n]"]
+%     D -.->|"存在填补"| C
+% ```
+% @md-diagram-end
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[>=Stealth, thick]
+  \node (L) at (0, 1.35) {$\Lambda^k[n]$}; \node (C) at (2.2, 1.35) {$\cat{C}$}; \node (D) at (0, 0) {$\Delta[n]$};
+  \draw[->] (L) -- (C);
+  \draw[{Hooks[right]}-Stealth] (L) -- (D);
+  \draw[->, dashed, catNavy] (D) -- node[below right, font=\footnotesize] {$\exists$} (C);
+  \begin{scope}[xshift=3.8cm]
+    \fill[SoftNavyBg] (0,0) -- (1.1,1.35) -- (2.2,0) -- cycle;
+    \node (v0) at (0,0) {$0$}; \node (v1) at (1.1,1.35) {$1$}; \node (v2) at (2.2,0) {$2$};
+    \draw[->] (v0) -- node[left, font=\small] {$f$} (v1);
+    \draw[->] (v1) -- node[right, font=\small] {$g$} (v2);
+    \draw[->, dashed, AccentTeal] (v0) -- node[below, font=\small] {$h \simeq g \circ f$} (v2);
+    \node[catNavy, font=\footnotesize] at (1.1,0.46) {$\sigma$};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+\end{definition}
+
+在拟范畴中，填补 $\Lambda^1[2]$ 的底边 $h$ 是候选复合，实心三角形 $\sigma \in \cat{C}_2$ 则是见证 $h \simeq g \circ f$ 的 2-胞同伦；高维内号角填补把无穷阶同伦相干性一举打包。对任意拓扑空间 $T$，奇异单纯集 $\mathrm{Sing}(T)_n := \Hom_{\Top}(|\Delta^n|, T)$ 皆为 Kan 复形；第~\ref{ch:17}~章的 Quillen 等价 $|\cdot| : \sSet \adj \Top : \mathrm{Sing}$ 实现了 Grothendieck 的\textbf{同伦假设（Homotopy Hypothesis）}：$\infty$-群胚等价于弱同伦型意义下的拓扑空间！
+
+\begin{proposition}[拟范畴的同伦范畴 $h\cat{C}$]\label{prop:ch18-homotopy-cat}
+  设 $\cat{C}$ 为拟范畴。称端点相同的 1-单纯形 $f, g : x \to y$ \textbf{同伦}（记 $f \simeq g$），若存在 $\sigma \in \cat{C}_2$ 使 $(d_2, d_1, d_0)(\sigma) = (f, g, s_0(y))$。则 $\simeq$ 是等价关系，且对象为 $\cat{C}_0$、态射为同伦类 $[f]$、复合定义为 $[g] \circ [f] := [d_1(\sigma)]$（$\sigma$ 为 $(f, g)$ 的任意 $\Lambda^1[2]$-填补）构成良定义的 1-范畴，称\textbf{同伦范畴} $h\cat{C}$。
+\end{proposition}
+
+\begin{proof}
+  \textbf{等价关系}：自反性由 $s_1(f)$ 见证。若 $\sigma$ 见证 $f \simeq g$、$\tau$ 见证 $f \simeq h$，构造相容的 $\Lambda^1[3]$-号角 $(d_3 = \sigma,\; d_2 = \tau,\; d_0 = s_0(s_0(y)))$，任意填补 $\Theta \in \cat{C}_3$ 的缺面 $d_1(\Theta)$ 满足 $(d_2, d_1, d_0)(d_1\Theta) = (g, h, s_0(y))$，见证 $g \simeq h$！取 $h = f$ 得对称性，一般情形结合对称性即得传递性。
+
+  \textbf{良定义性}：（1）若 $\sigma, \tau$ 均填补 $(f, g)$ 且底边为 $h, h'$，填补 $\Lambda^1[3]$-号角 $(d_3 = \sigma,\; d_2 = \tau,\; d_0 = s_1(g))$，其 $d_1$-面直接见证 $h \simeq h'$。（2）若 $\alpha$ 见证 $f \simeq f'$ 且 $\sigma$ 见证 $h \simeq g \circ f$，填补 $\Lambda^1[3]$-号角 $(d_3 = \alpha,\; d_2 = \sigma,\; d_0 = s_0(g))$ 得 $d_1$-面见证 $h$ 亦为 $(f', g)$ 之复合；若 $\beta$ 见证 $g \simeq g'$，填补 $\Lambda^2[3]$-号角 $(d_3 = \sigma,\; d_0 = \beta,\; d_1 = s_1(h))$（公共棱 $g, h, s_0(z)$）得 $d_2$-面见证 $h$ 亦为 $(f, g')$ 之复合。
+
+  \textbf{单位律与结合律}：与命题~\ref{prop:ch18-nerve} 完全平行——$s_0(f), s_1(f)$ 见证单位律；填补 $\Lambda^1[3]$-号角 $(d_3 = \sigma_{g,f},\; d_0 = \sigma_{h,g},\; d_2 = \sigma_{h\circ g, f})$ 得 $d_1$-面以 $(g \circ f, h)$ 为腰、$(h \circ g) \circ f$ 为底，由良定义性立得 $[h] \circ ([g] \circ [f]) = ([h] \circ [g]) \circ [f]$。
+\end{proof}
+
+由此立得拟范畴的两大基本概念：（1）\textbf{映射空间} $\mathrm{Map}_{\cat{C}}(x, y) \in \sSet$，其 $n$-单纯形为满足 $\sigma(0) = x$ 且 $\sigma|_{\Delta[\{1,\dots,n+1\}]} = \mathrm{const}_y$ 的映射 $\Delta[n+1] \to \cat{C}$——Joyal 证明它恒为 Kan 复形且 $\pi_0(\mathrm{Map}_{\cat{C}}(x, y)) \iso \Hom_{h\cat{C}}(x, y)$；（2）\textbf{等价}，即在 $h\cat{C}$ 中为同构的 1-单纯形（等价于具有同伦相干逆）。而在第~\ref{ch:16}~章 Grothendieck 构造的无穷维推广中，Lurie 建立了几何纤维化与高阶函子的核心桥梁。
+
+\begin{theorem}[Lurie 拉直/去拉直定理（Straightening--Unstraightening）]\label{thm:ch18-straightening}
+  \idxtarget{idx:straightening}设 $B$ 为单纯集。称内纤维化 $p : E \to B$ 为\textbf{笛卡尔纤维化}，若对 $B$ 中任意 1-单纯形 $f : b \to b'$ 及任意 $y \in E$（$p(y) = b'$），皆存在以 $y$ 为终点的 $p$-笛卡尔提升 $e : x \to y$（即对所有 $n \ge 2$，凡将末棱 $\Delta[\{n-1, n\}]$ 映至 $e$ 的外号角 $\Lambda^n[n] \to E$ 皆存在与 $\Delta[n] \to B$ 相容的相对填补 $\Delta[n] \to E$）。则存在 $\infty$-范畴的等价（由 Quillen 等价诱导）：
+  \[
+    \mathbf{Cart}(B) \;\eqv\; \Fun(B\op, \Cat_\infty),
+  \]
+  及对偶的 $\mathbf{coCart}(B) \eqv \Fun(B, \Cat_\infty)$；当纤维限制为 Kan 复形（空间 $\infty$-范畴 $\mathcal{S}$）时，特化为右纤维化与 $\infty$-预层的等价 $\mathbf{RFib}(B) \eqv \Fun(B\op, \mathcal{S})$。
+\end{theorem}
+
+借此定理，构造无穷阶相干的 $\infty$-函子 $B\op \to \Cat_\infty$ 只需几何地给出笛卡尔纤维化 $E \to B$，彻底驯服了高阶米田嵌入、极限与 Kan 扩张的构造难题。
+
+% ============================================================================
+\section{\texorpdfstring{$\infty$}{∞}-宇宙、稳定 \texorpdfstring{$\infty$}{∞}-范畴与同伦类型论（HoTT）}\label{sec:ch18-cosmos-hott}
+
+拟范畴之外还有完备 Segal 空间、Segal 范畴等诸多 $(\infty, 1)$-范畴模型。Riehl 与 Verity 的\textbf{$\infty$-宇宙}公理体系，让我们用第~\ref{sec:ch18-2cat}--\ref{sec:ch18-double-cat}~节的 2-范畴与虚拟装备语言，一次性建立\textbf{模型无关}的综合 $\infty$-范畴论。
+
+\begin{definition}[$\infty$-宇宙（$\infty$-Cosmos，Riehl--Verity）]\label{def:ch18-cosmos}
+  \idxtarget{idx:infty_cosmos}一个\textbf{$\infty$-宇宙} $\cat{K}$ 是以拟范畴为映射空间的单纯丰富范畴（每个 $\Fun_{\cat{K}}(A, B)$ 为拟范畴），配备一类\textbf{等纤维化（isofibrations）} $A \twoheadrightarrow B$，满足：（1）具有终对象、积、等纤维化拉回、可数等纤维化塔极限及被任意单纯集 $S$ 余张量的幂对象 $A^S$（皆为单纯丰富极限）；（2）等纤维化包含一切同构与到终对象的态射，在复合、拉回、积、可数塔极限及对单纯集单态射的 Leibniz 余张量下封闭，且对任意对象 $X$，协变映射空间函子 $\Fun_{\cat{K}}(X, -) : \cat{K} \to \mathbf{qCat}$ 将等纤维化映为拟范畴的等纤维化。
+\end{definition}
+
+$\mathbf{qCat}$、$\mathbf{CSS}$、Segal 范畴与笛卡尔纤维化宇宙全部满足定义~\ref{def:ch18-cosmos}！对每个映射拟范畴取 $h\Fun_{\cat{K}}(A, B)$，便得到严格 2-范畴——\textbf{同伦 2-范畴} $h_*\cat{K}$。Riehl--Verity 证明：$\infty$-范畴间的\textbf{伴随}精确等价于 $h_*\cat{K}$ 中的\textbf{内部伴随}（定义~\ref{def:ch18-internal-adj}）；再借 $A^{\Delta[1]}$ 与拉回构造逗号 $\infty$-范畴，$\cat{K}$ 自动生成模块的\textbf{虚拟装备}（定义~\ref{def:ch18-companion-conjoint}），使 $\infty$-米田引理、极限与逐点 Kan 扩张一举证毕！
+
+\subsection{稳定 \texorpdfstring{$\infty$}{∞}-范畴：为同调代数与导出范畴画上圆满句号}\label{subsec:ch18-stable}
+
+回想第~\ref{ch:10}~章的阿贝尔范畴与第~\ref{ch:17}~章的导出范畴：在经典 Verdier 三角范畴 $D(\Mod_R)$ 中，映射锥 $\Cone(f)$ 仅在非典范同构意义下存在，导致取映射锥\textbf{不是函子性的}！\textbf{稳定 $\infty$-范畴}彻底消除了这一半个世纪的顽疾。
+
+\begin{definition}[稳定 $\infty$-范畴（Lurie）]\label{def:ch18-stable-infty}
+  \idxtarget{idx:stable_infty_cat}称 $\infty$-范畴 $\cat{C}$ 为\textbf{稳定的（stable）}，若：（1）$\cat{C}$ 带基点（有零对象 $0$）；（2）任意态射 $f : X \to Y$ 均存在\textbf{纤维} $\mathrm{fib}(f)$（沿 $0 \to Y$ 拉回）与\textbf{余纤维} $\mathrm{cofib}(f)$（沿 $X \to 0$ 推出）；（3）交换方框是\textbf{拉回方框}当且仅当它是\textbf{推出方框}。等价地，$\cat{C}$ 带基点、有有限极限与余极限，且悬垂函子 $\Sigma$（$0 \leftarrow X \to 0$ 之推出）与环路函子 $\Omega$（$0 \to Y \leftarrow 0$ 之拉回）互为等价：$\Sigma : \cat{C} \eqv \cat{C} : \Omega$。
+\end{definition}
+
+\begin{theorem}[稳定 $\infty$-范畴的同伦范畴是三角范畴]\label{thm:ch18-stable-triangulated}
+  若 $\cat{C}$ 为稳定 $\infty$-范畴，则其同伦范畴 $h\cat{C}$ 典范地是\textbf{三角范畴}：平移自等价为 $[1] := h\Sigma$，特异三角形由余纤维序列 $X \xrightarrow{f} Y \to \mathrm{cofib}(f) \to \Sigma X$ 诱导。且在 $\cat{C}$ 中，取映射锥（余纤维）成为典范的 $\infty$-函子 $\mathrm{cofib} : \Fun(\Delta[1], \cat{C}) \to \cat{C}$。
+\end{theorem}
+
+因为 $\cat{C}$ 保留了见证复合为零的同伦 2-胞，余纤维作为真正的同伦推出在可缩选择空间意义下唯一！链复形的导出 $\infty$-范畴 $\cat{D}(R)$（其同伦范畴即经典 $D(\Mod_R)$）与代数拓扑的\textbf{谱 $\infty$-范畴 $\mathbf{Sp}$}（$\mathcal{S}_*$ 的泛稳定化）正是稳定 $\infty$-范畴的两大丰碑。
+
+\subsection{同伦类型论（HoTT）、单价公理与高阶归纳类型}\label{subsec:ch18-hott}
+
+第~\ref{ch:9}~章的 Curry--Howard--Lambek 对应打通了简单类型论与笛卡尔闭范畴，第~\ref{ch:16}~章将依值类型接入纤维化。Awodey--Warren 与 Vladimir Voevodsky 发现的\textbf{同伦类型论（HoTT）}更进一步：Martin-Löf 依值类型论中的\textbf{等式类型}天然就是 $\infty$-群胚的合成语言！
+
+\begin{definition}[Martin-Löf 等式类型、路径归纳与输运]\label{def:ch18-id-type}
+  对类型 $A : \mathcal{U}$ 与 $x, y : A$，有\textbf{等式类型（路径类型）} $\mathrm{Id}_A(x, y)$（简记 $x =_A y$），配备构造子 $\mathrm{refl}_x : x =_A x$ 及\textbf{路径归纳（$J$-消去子）}：对任意族 $C : \prod_{x, y : A} (x =_A y) \to \mathcal{U}$ 与 $c : \prod_{x : A} C(x, x, \mathrm{refl}_x)$，存在项
+  \[
+    J(C, c) : \prod_{x, y : A}\prod_{p : x =_A y} C(x, y, p),
+    \qquad J(C, c)(x, x, \mathrm{refl}_x) \equiv c(x).
+  \]
+  特取 $C(x, y, p) := P(x) \to P(y)$ 与 $c(x) := \id_{P(x)}$（对任意 $P : A \to \mathcal{U}$），立得\textbf{输运（transport）}算子 $\mathrm{transport}^P : (x =_A y) \to P(x) \to P(y)$，满足 $\mathrm{transport}^P(\mathrm{refl}_x) \equiv \id_{P(x)}$。
+\end{definition}
+
+在同伦诠释下，类型 $A$ 是 $\infty$-群胚，元素是点，$p : x =_A y$ 是\textbf{道路}，高阶等式 $\alpha : p = q$ 是道路间\textbf{同伦}；类型族 $P : A \to \mathcal{U}$ 是纤维化，$\mathrm{transport}^P$ 即道路提升！仅凭 $J$-规则（不假定 UIP），即可定义道路逆 $p^{-1}$ 与串联 $p \cdot q$ 并在高阶路径意义下证明群胚定律——每个类型自动成为弱 $\infty$-群胚（见表~\ref{tab:ch18-hott-rosetta}）。
+
+\begin{table}[htbp]
+  \centering
+  \caption{同伦类型论（HoTT）的“罗塞塔石碑”对照表}\label{tab:ch18-hott-rosetta}
+  \begin{adjustbox}{max width=\linewidth}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    依值类型论 & 拓扑与同伦论 & 高阶范畴论 \\
+    \midrule
+    类型 $A : \mathcal{U}$ & 拓扑空间 / 弱同伦型 & $\infty$-群胚（Kan 复形） \\
+    元素 $x : A$ & 空间中的点 & 0-单纯形（对象） \\
+    等式 $p : x =_A y$ & 从 $x$ 到 $y$ 的道路 & 可逆 1-态射 \\
+    高阶等式 $\alpha : p = q$ & 道路间的同伦 & 2-态射（依此类推） \\
+    类型族 $P : A \to \mathcal{U}$ & 纤维化 $E \to A$ & 函子 $A \to \mathcal{S}$ \\
+    $\mathrm{transport}^P(p)$ & 纤维化道路提升 & 纤维间的等价转移 \\
+    $\sum_{x:A} P(x)$ / $\prod_{x:A} P(x)$ & 全空间 / 截面空间 & Grothendieck 构造 / 极限 \\
+    \bottomrule
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+对宇宙 $\mathcal{U}$ 中任意类型 $A, B : \mathcal{U}$，路径归纳给出典范映射 $\mathrm{idtoeqv}_{A,B} : (A =_{\mathcal{U}} B) \to (A \eqv B)$（$\mathrm{refl}_A \mapsto \id_A$）。
+
+\begin{definition}[Voevodsky 单价公理（Univalence Axiom）]\label{def:ch18-univalence}
+  \idxtarget{idx:hott_univalence}对任意 $A, B : \mathcal{U}$，映射 $\mathrm{idtoeqv}_{A, B} : (A =_{\mathcal{U}} B) \to (A \eqv B)$ 本身是\textbf{等价}，记其逆为 $\mathrm{ua} : (A \eqv B) \to (A =_{\mathcal{U}} B)$，即 $(A =_{\mathcal{U}} B) \eqv (A \eqv B)$。
+\end{definition}
+
+由此对任意性质 $P : \mathcal{U} \to \mathcal{U}$ 与等价 $e : A \eqv B$，经由 $\mathrm{transport}^P(\mathrm{ua}(e))$ 立得 $P(A) \eqv P(B)$！\textbf{“等价结构完全不可区分”首次成为形式定理}，一切“恶”性质在基础层被彻底封印。再引入允许自由生成点与高阶路径的\textbf{高阶归纳类型（HITs）}——如由基点 $\mathrm{base} : S^1$ 与环路 $\mathrm{loop} : \mathrm{base} =_{S^1} \mathrm{base}$ 生成的圆周 $S^1$——结合单价公理构造万有覆叠纤维化（$\mathrm{base} \mapsto \Z$、$\mathrm{loop} \mapsto \mathrm{ua}(\mathrm{succ}_\Z)$），无需实数或点集拓扑即可在纯类型论中严格证出 $\Omega(S^1, \mathrm{base}) := (\mathrm{base} =_{S^1} \mathrm{base}) \eqv \Z$（因 $\Z$ 为 0-类型／集合，取 0-截断即得基本群 $\pi_1(S^1, \mathrm{base}) := \|\Omega(S^1, \mathrm{base})\|_0 \eqv \Z$）！
+
+\begin{pitfall}[高阶范畴论三大认知陷阱]
+  \begin{enumerate}[leftmargin=2em]
+    \item \textbf{“恶（Evil）”性质与等价不变性}：在 2-与 $\infty$-范畴中，\textbf{0-胞只谈等价，1-胞只谈可逆 2-胞}。断言“对象恰有 1 个”或“两函子严格相等”皆属等价下不保持的\textbf{“恶（evil）”性质}；合法高阶定义必具等价不变性，单价公理则从基础层封印了“恶”性质。
+    \item \textbf{混淆“双范畴”与“二重范畴”}：双范畴（bicategory）是仅有一类 1-胞与球形 2-胞的弱 2-范畴；二重范畴（double category）同时拥有紧/松两类 1-胞与方形 2-胞。在 $\mathbb{S}\mathbf{pan}$、$\mathbb{C}\mathbf{ospan}$、$\mathbb{P}\mathbf{rof}$ 与 $\mathbb{R}\mathbf{ing}$ 中压扁成双范畴会丢失普通态射与装备结构。
+    \item \textbf{内号角与外号角的本质分野}：$\Lambda^1[2]$ 给定 $f, g$，填补仅给出复合 $h \simeq g \circ f$；而外号角 $\Lambda^0[2]$ 取 $0 \to 1$ 为 $f : x \to y$、$0 \to 2$ 为 $\id_x$，填补必给出左逆 $g$ 使 $g \circ f \simeq \id_x$（$\Lambda^2[2]$ 给出右逆）。故\textbf{仅填内号角得 $(\infty, 1)$-范畴，放开外号角则令一切 1-态射可逆而坍缩为 Kan 复形}。
+  \end{enumerate}
+\end{pitfall}
+
+\begin{codemirror}[单纯神经检测器（TS）与路径归纳（Haskell）]
+  用 TypeScript 实现二维单纯集校验、有限范畴神经构造与 $\Lambda^1[2]$ 内号角分类：
+\begin{tscode}
+// 二维截断单纯集: d1(0,e)=cod, d1(1,e)=dom
+interface SimplicialSet2 {
+  readonly s0: readonly string[]; readonly s1: readonly string[];
+  readonly s2: readonly string[];
+  d1(i: 0 | 1, e: string): string;
+  d2(i: 0 | 1 | 2, t: string): string;
+  deg0(v: string): string; deg1(j: 0 | 1, e: string): string;
+}
+// 检验低维单纯恒等式
+function verifySimplicial2(X: SimplicialSet2): boolean {
+  for (const v of X.s0) {
+    const idv = X.deg0(v);
+    if (X.d1(0, idv) !== v || X.d1(1, idv) !== v) return false;
+    if (X.deg1(0, idv) !== X.deg1(1, idv)) return false;
+  }
+  for (const e of X.s1) {
+    const t0 = X.deg1(0, e), t1 = X.deg1(1, e);
+    if (X.d2(0, t0) !== e || X.d2(1, t0) !== e) return false;
+    if (X.d2(2, t0) !== X.deg0(X.d1(1, e))) return false;
+    if (X.d2(0, t1) !== X.deg0(X.d1(0, e))) return false;
+    if (X.d2(1, t1) !== e || X.d2(2, t1) !== e) return false;
+  }
+  for (const t of X.s2) {
+    if (X.d1(0, X.d2(1, t)) !== X.d1(0, X.d2(0, t))) return false;
+    if (X.d1(0, X.d2(2, t)) !== X.d1(1, X.d2(0, t))) return false;
+    if (X.d1(1, X.d2(2, t)) !== X.d1(1, X.d2(1, t))) return false;
+  }
+  return true;
+}
+interface FinCat {
+  readonly objs: readonly string[];
+  readonly mors: readonly string[];
+  src(f: string): string;  tgt(f: string): string;
+  idOf(a: string): string; comp(g: string, f: string): string;
+}
+// 构造有限 1-范畴的二维神经 N(C) 并检测内号角 Lambda1[2] 填补
+function nerve2(C: FinCat): SimplicialSet2 {
+  const s2: string[] = [];
+  for (const f of C.mors) for (const g of C.mors)
+    if (C.tgt(f) === C.src(g)) s2.push(`${f};${g}`);
+  return {
+    s0: C.objs, s1: C.mors, s2,
+    d1: (i, e) => (i === 0 ? C.tgt(e) : C.src(e)),
+    d2: (i, t) => {
+      const [f, g] = t.split(";");
+      return i === 2 ? f : i === 0 ? g : C.comp(g, f);
+    },
+    deg0: (v) => C.idOf(v),
+    deg1: (j, e) => (j === 0 ? `${C.idOf(C.src(e))};${e}`
+                             : `${e};${C.idOf(C.tgt(e))}`),
+  };
+}
+function innerHornFillers(X: SimplicialSet2, f: string, g: string) {
+  if (X.d1(0, f) !== X.d1(1, g)) return [];
+  return X.s2.filter((t) => X.d2(2, t) === f && X.d2(0, t) === g);
+}
+function classifyInnerHorns(X: SimplicialSet2) {
+  let allUnique = true;
+  for (const f of X.s1) for (const g of X.s1) {
+    if (X.d1(0, f) !== X.d1(1, g)) continue;
+    const n = innerHornFillers(X, f, g).length;
+    if (n === 0) return "incomplete";
+    if (n > 1) allUnique = false;
+  }
+  return allUnique ? "nerve-unique" : "quasicat-exists";
+}
+\end{tscode}
+  再用 Haskell GADT 编码 \texttt{Id a b} 与 \texttt{elimJ}，导出输运、Leibniz 等式、逆、串联与群胚律：
+\begin{haskellcode}
+{-# LANGUAGE GADTs, RankNTypes #-}
+-- 等式类型 (路径类型) 与路径归纳 (J 消去子)
+data Id a b where Refl :: Id a a
+instance Eq (Id a b) where Refl == Refl = True
+elimJ :: (forall x. c x x) -> Id a b -> c a b
+elimJ base Refl = base
+-- 输运 transport / subst 与 Leibniz 等式等价
+newtype Lift f a b = Lift { unLift :: f a -> f b }
+transport, subst :: Id a b -> f a -> f b
+transport p = unLift (elimJ (Lift id) p)
+subst = transport
+newtype EqL a b = EqL { runEqL :: forall f. f a -> f b }
+toLeibniz :: Id a b -> EqL a b
+toLeibniz p = EqL (transport p)
+fromLeibniz :: EqL a b -> Id a b
+fromLeibniz (EqL h) = h Refl
+-- 仅由 elimJ 导出道路逆 (对称性) 与串联 (传递性)
+newtype FlipId a b = FlipId { unFlip :: Id b a }
+inv :: Id a b -> Id b a
+inv p = unFlip (elimJ (FlipId Refl) p)
+newtype Comp c a b = Comp { unComp :: Id b c -> Id a c }
+concatP :: Id a b -> Id b c -> Id a c
+concatP p = unComp (elimJ (Comp id) p)
+-- 群胚定律检验 (单位律、结合律、左右逆律)
+lawLeftUnit, lawRightUnit, lawLeftInv, lawRightInv
+  :: Id a b -> Bool
+lawLeftUnit  p = concatP Refl p == p
+lawRightUnit p = concatP p Refl == p
+lawLeftInv   p = concatP (inv p) p == Refl
+lawRightInv  p = concatP p (inv p) == Refl
+lawAssoc :: Id a b -> Id b c -> Id c d -> Bool
+lawAssoc p q r = concatP (concatP p q) r == concatP p (concatP q r)
+\end{haskellcode}
+  注：Haskell GADT 隐含 UIP（$K$-公理），使 \texttt{Id a a} 仅有 \texttt{Refl}；HoTT 舍弃 $K$-公理并引入单价与 HITs，才涌现如 $\pi_1(S^1) \eqv \Z$ 的高阶同伦群！
+\end{codemirror}
+
+\begin{masterbox}[全书终章寄语：带上你的范畴论“四维罗盘”]
+  合上十八章《超级范畴论》，你带走的不是孤立定义，而是穿越数学、物理与计算机的\textbf{“四维罗盘”}：
+  \begin{enumerate}[leftmargin=2em]
+    \item \textbf{第一维（普遍性与骨架：第~\ref{ch:1}--\ref{ch:5}~章）}：以泛性质、函子、自然变换、米田引理与（余）极限透视构造背后的唯一骨架；
+    \item \textbf{第二维（伴随、计算与逻辑：第~\ref{ch:6}--\ref{ch:9}~章、第~\ref{ch:11}~章）}：以伴随、单子/余单子、Kan 扩张、CCC 与 Topos 连接函数式抽象与直觉主义逻辑；
+    \item \textbf{第三维（代数、张量与超范畴：第~\ref{ch:10}~章、第~\ref{ch:12}--\ref{ch:15}~章）}：以阿贝尔范畴、幺半弦图、丰富/超范畴、算畴与 ACT 衔接同调、量子与开放系统；
+    \item \textbf{第四维（纤维化、同伦与高阶：第~\ref{ch:16}--\ref{ch:18}~章）}：沿纤维化、依值类型、导出与模型范畴升维，在二重/$\infty$-范畴与单价 HoTT 中将“等价即相等”铸成基石。
+  \end{enumerate}
+  范畴论不是抽象壁垒，而是洞察万物联系的“X 光眼睛”。愿你重返代数、几何、拓扑、物理或编程语言时，伴随、极限、纤维化与高阶同伦皆清晰浮现——这正是你的崭新起点！
+\end{masterbox}
+
+% ============================================================================
+\begin{exercises}
+  \item \easy \textbf{配偶对应的粘贴函子性与 Beck--Chevalley 2-胞}：设 $\cat{K}$ 为严格 2-范畴，给定三对内部伴随 $l_i \adj r_i$（$l_i : a_i \to b_i$，$i = 1, 2, 3$）及两张可水平拼接的方框 $\alpha : l_2 g_1 \Rightarrow f_1 l_1$ 与 $\alpha' : l_3 g_2 \Rightarrow f_2 l_2$（$g_1 : a_1 \to a_2, g_2 : a_2 \to a_3$，$f_1 : b_1 \to b_2, f_2 : b_2 \to b_3$）。（1）证明定理~\ref{thm:ch18-mates} 保持水平粘贴：$\Phi\bigl((f_2 * \alpha) \cdot (\alpha' * g_1)\bigr) = (\Phi(\alpha') * f_1) \cdot (g_2 * \Phi(\alpha))$；（2）在 $\Cat$ 中，设集合拉回方框满足 $f \circ q = g \circ p$（$p : P \to B,\; q : P \to A,\; f : A \to C,\; g : B \to C$），利用切片范畴上的伴随 $\Sigma_q \adj q^*$ 与 $\Sigma_g \adj g^*$，对典范同构 $\alpha : \Sigma_g \Sigma_p \xRightarrow{\iso} \Sigma_f \Sigma_q$ 写出其配偶（Beck--Chevalley 2-胞）$\Phi(\alpha) : \Sigma_p q^* \Rightarrow g^* \Sigma_f$，并由拉回粘贴引理证明它必为自然同构。
+  \item \easy \textbf{跨度二重范畴中的伴侣与共轭}：在二重范畴 $\mathbb{S}\mathbf{pan}(\Set)$ 中，紧态射为函数 $f : A \to B$，松态射为跨度 $A \leftarrow S \to B$。（1）对任意函数 $f : A \to B$，显式构造其伴侣跨度 $f_* : A \dashrightarrow B$（提示：$A \xleftarrow{\id_A} A \xrightarrow{f} B$）与共轭跨度 $f^* : B \dashrightarrow A$，写出全部四个绑定 2-方框并验证定义~\ref{def:ch18-companion-conjoint} 的竖直与水平粘贴恒等式；（2）直接用跨度拉回复合验证 $f_* \adj f^*$ 是水平双范畴 $\Span(\Set)$ 中的内部伴随。
+  \item \med \textbf{拟范畴的左同伦与同伦范畴左伴随 $h \adj N$}：设 $\cat{C}$ 为拟范畴。（1）称两 1-单纯形 $f, g : x \to y$ \textbf{左同伦}（记作 $f \simeq_L g$），若存在 $\tau \in \cat{C}_2$ 满足 $(d_2, d_1, d_0)(\tau) = (s_0(x), g, f)$。分别利用内号角 $\Lambda^2[3]$ 与 $\Lambda^1[3]$ 证明 $f \simeq_L g$ 当且仅当命题~\ref{prop:ch18-homotopy-cat} 中的 $f \simeq g$；（2）证明任意单纯映射 $F : \cat{C} \to \cat{D}$ 诱导良定义的函子 $hF : h\cat{C} \to h\cat{D}$，并验证对任意小范畴 $\cat{A}$ 存在自然双射 $\Fun(h\cat{C}, \cat{A}) \iso \Hom_{\sSet}(\cat{C}, N(\cat{A}))$（即 $h \adj N$）。
+  \item \med \textbf{神经的 $\Lambda^2[3]$ 结合律与 Kan 复形群胚判定}：（1）在命题~\ref{prop:ch18-nerve} 的充分性证明中，改用内号角 $\Lambda^2[3]$（保留 $d_0, d_1, d_3$ 面而缺失 $d_2$ 面）给出结合律 $h \circ (g \circ f) = (h \circ g) \circ f$ 的另一条完整证明；（2）设 $\cat{C}$ 为小范畴，证明其神经 $N(\cat{C})$ 是 Kan 复形（即全部外号角 $\Lambda^0[n], \Lambda^n[n]$ 亦皆可填补），当且仅当 $\cat{C}$ 是一个\textbf{群胚}（每条态射均可逆）。
+  \item \hard \textbf{仅用路径归纳证明等式类型的群胚定律}：在 Martin-Löf 依值类型论中（不假设 UIP / $K$-公理），仅使用 $\mathrm{refl}$ 与路径归纳规则 $J$（定义~\ref{def:ch18-id-type}）：（1）显式构造道路逆 $\mathrm{inv} : \prod_{x,y:A} (x =_A y) \to (y =_A x)$ 与串联 $\cdot : \prod_{x,y,z:A} (x =_A y) \to (y =_A z) \to (x =_A z)$；（2）构造高阶路径证明单位律 $\mathrm{refl}_x \cdot p = p = p \cdot \mathrm{refl}_y$、结合律 $(p \cdot q) \cdot r = p \cdot (q \cdot r)$ 及逆元律 $p \cdot p^{-1} = \mathrm{refl}_x$、$p^{-1} \cdot p = \mathrm{refl}_y$；（3）令 $\Omega(A, x_0) := (x_0 =_A x_0)$、$\Omega^2(A, x_0) :=\allowbreak (\mathrm{refl}_{x_0} =_{\Omega(A, x_0)} \mathrm{refl}_{x_0})$，仿照定理~\ref{thm:ch18-eckmann-hilton} 说明 $\Omega^2(A, x_0)$ 上复合满足路径同伦意义下的交换律。
+  \item \codeex \textbf{单纯神经外号角实验与路径函子性验证}：（1）扩展本章 TypeScript 代码，分别构造三元偏序范畴 $[2] = (0 \to 1 \to 2)$ 与二阶循环群（单对象群胚）$\Z/2\Z$ 的二维神经，运行 \texttt{verifySimplicial2} 与 \texttt{classifyInnerHorns}；再编写外号角 $\Lambda^0[2]$、$\Lambda^2[2]$ 的填补检测函数，实证检验习题 18.4（2）——$N([2])$ 存在无解外号角，而 $N(\Z/2\Z)$ 所有外号角皆有解；（2）在 Haskell 代码中仅用 \texttt{elimJ} 实现同余映射 \texttt{cong :: Id a b -> Id (f a) (f b)}，并编写断言检验函子性定律 \texttt{cong (concatP p q) == concatP (cong p) (cong q)} 与输运复合律 \texttt{transport (concatP p q) == transport q . transport p}（提示：可借 \texttt{Proxy f} 消歧并逐元比较）。
+\end{exercises}

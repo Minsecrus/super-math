@@ -1,0 +1,801 @@
+% ============================================================================
+\section*{第 18 章}
+
+\begin{solution}[18.1]
+\textbf{（1）配偶对应保持水平粘贴：}
+设三对内部伴随 $l_i \adj r_i$（$l_i : a_i \to b_i$，$r_i : b_i \to a_i$）的单位与余单位分别为 $\eta_i : \id_{a_i} \Rightarrow r_i l_i$ 与 $\varepsilon_i : l_i r_i \Rightarrow \id_{b_i}$（$i = 1, 2, 3$），满足三角恒等式~\eqref{eq:ch18-tri}。水平粘贴的两个方框及其配偶方框如下所示：
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+  \begin{tikzcd}[column sep=2.2em, row sep=2.3em]
+    a_1 \ar[r, "g_1"] \ar[d, "l_1"'] & a_2 \ar[r, "g_2"] \ar[d, "l_2" description] & a_3 \ar[d, "l_3"] \\
+    b_1 \ar[r, "f_1"'] & b_2 \ar[r, "f_2"'] & b_3
+    \ar[from=1-2, to=2-1, Rightarrow, shorten <=6pt, shorten >=6pt, "\alpha"']
+    \ar[from=1-3, to=2-2, Rightarrow, shorten <=6pt, shorten >=6pt, "\alpha'"']
+  \end{tikzcd}
+  \;$\xrightarrow{\;\Phi\;}$\;
+  \begin{tikzcd}[column sep=3.4em, row sep=2.4em]
+    a_1 \ar[r, "g_1"] & a_2 \ar[r, "g_2"] & a_3 \\
+    b_1 \ar[u, "r_1"] \ar[r, "f_1"'] & b_2 \ar[u, "r_2" description] \ar[r, "f_2"'] & b_3 \ar[u, "r_3"']
+    \ar[from=1-1, to=2-2, Rightarrow, shorten <=8pt, shorten >=8pt, "\Phi(\alpha)"' {pos=0.56, inner sep=1.5pt}]
+    \ar[from=1-2, to=2-3, Rightarrow, shorten <=8pt, shorten >=8pt, "\Phi(\alpha')"' {pos=0.56, inner sep=1.5pt}]
+  \end{tikzcd}
+\end{adjustbox}
+\end{center}
+由定理~\ref{thm:ch18-mates}，两张方框的配偶 $\Phi(\alpha) : g_1 r_1 \Rightarrow r_2 f_1$ 与 $\Phi(\alpha') : g_2 r_2 \Rightarrow r_3 f_2$ 分别为
+\begin{align*}
+  \Phi(\alpha)
+  &= (r_2 f_1 * \varepsilon_1) \cdot (r_2 * \alpha * r_1) \\
+  &\quad \cdot (\eta_2 * g_1 r_1), \\
+  \Phi(\alpha')
+  &= (r_3 f_2 * \varepsilon_2) \cdot (r_3 * \alpha' * r_2) \\
+  &\quad \cdot (\eta_3 * g_2 r_2).
+\end{align*}
+为简化记号，令 $\delta := (f_1 * \varepsilon_1) \cdot (\alpha * r_1) : l_2 g_1 r_1 \Rightarrow f_1$，则由须饰的函子性立得
+\[
+  \Phi(\alpha) = (r_2 * \delta) \cdot (\eta_2 * g_1 r_1).
+\]
+从等式右端 $(\Phi(\alpha') * f_1) \cdot (g_2 * \Phi(\alpha)) : g_2 g_1 r_1 \Rightarrow r_3 f_2 f_1$ 出发，逐步应用严格 2-范畴的中四互换律~\eqref{eq:ch18-interchange} 与 $l_2 \adj r_2$ 的三角恒等式~\eqref{eq:ch18-tri}：
+\begin{align*}
+  &(\Phi(\alpha') * f_1) \cdot (g_2 * \Phi(\alpha)) \\
+  &\quad = (r_3 f_2 * \varepsilon_2 * f_1) \cdot (r_3 * \alpha' * r_2 f_1) \\
+  &\qquad \cdot (\eta_3 * g_2 r_2 f_1) \cdot (g_2 * \Phi(\alpha)) \\
+  &\quad \stackrel{(1)}{=} (r_3 f_2 * \varepsilon_2 * f_1) \cdot (r_3 * \alpha' * r_2 f_1) \\
+  &\qquad \cdot (r_3 l_3 g_2 * \Phi(\alpha)) \cdot (\eta_3 * g_2 g_1 r_1) \\
+  &\quad \stackrel{(2)}{=} (r_3 f_2 * \varepsilon_2 * f_1) \cdot (r_3 f_2 l_2 * \Phi(\alpha)) \\
+  &\qquad \cdot (r_3 * \alpha' * g_1 r_1) \cdot (\eta_3 * g_2 g_1 r_1) \\
+  &\quad \stackrel{(3)}{=} (r_3 f_2 * \varepsilon_2 * f_1) \cdot (r_3 f_2 l_2 r_2 * \delta) \\
+  &\qquad \cdot (r_3 f_2 l_2 * \eta_2 * g_1 r_1) \\
+  &\qquad \cdot (r_3 * \alpha' * g_1 r_1) \cdot (\eta_3 * g_2 g_1 r_1) \\
+  &\quad \stackrel{(4)}{=} (r_3 f_2 * \delta) \cdot (r_3 f_2 * \varepsilon_2 * l_2 g_1 r_1) \\
+  &\qquad \cdot (r_3 f_2 l_2 * \eta_2 * g_1 r_1) \\
+  &\qquad \cdot (r_3 * \alpha' * g_1 r_1) \cdot (\eta_3 * g_2 g_1 r_1) \\
+  &\quad \stackrel{(5)}{=} (r_3 f_2 * \delta) \\
+  &\qquad \cdot (r_3 * \alpha' * g_1 r_1) \cdot (\eta_3 * g_2 g_1 r_1).
+\end{align*}
+各步依据如下：
+\begin{itemize}[leftmargin=1.8em]
+  \item 第~(1)~步对 $\eta_3 : \id_{a_3} \Rightarrow r_3 l_3$ 与 $g_2 * \Phi(\alpha) : g_2 g_1 r_1 \Rightarrow g_2 r_2 f_1$ 用互换律；
+  \item 第~(2)~步对 $r_3 * \alpha' : r_3 l_3 g_2 \Rightarrow r_3 f_2 l_2$ 与 $\Phi(\alpha) : g_1 r_1 \Rightarrow r_2 f_1$ 用互换律；
+  \item 第~(3)~步展开 $r_3 f_2 l_2 * \Phi(\alpha) = (r_3 f_2 l_2 r_2 * \delta) \cdot (r_3 f_2 l_2 * \eta_2 * g_1 r_1)$；
+  \item 第~(4)~步对 $\varepsilon_2 : l_2 r_2 \Rightarrow \id_{b_2}$ 与 $\delta : l_2 g_1 r_1 \Rightarrow f_1$ 用互换律并左须饰 $r_3 f_2$；
+  \item 第~(5)~步将中间两项合并为 $r_3 f_2 * \bigl((\varepsilon_2 * l_2) \cdot (l_2 * \eta_2)\bigr) * g_1 r_1 = \id_{r_3 f_2 l_2 g_1 r_1}$（$l_2 \adj r_2$ 的第一三角恒等式）并消去。
+\end{itemize}
+最后代回 $\delta = (f_1 * \varepsilon_1) \cdot (\alpha * r_1)$，由须饰对竖直复合的分配律得
+\begin{align*}
+  &(\Phi(\alpha') * f_1) \cdot (g_2 * \Phi(\alpha)) \\
+  &\quad = (r_3 f_2 f_1 * \varepsilon_1) \cdot (r_3 f_2 * \alpha * r_1) \\
+  &\qquad \cdot (r_3 * \alpha' * g_1 r_1) \cdot (\eta_3 * g_2 g_1 r_1) \\
+  &\quad = (r_3 f_2 f_1 * \varepsilon_1) \\
+  &\qquad \cdot \bigl(r_3 * \bigl[(f_2 * \alpha) \cdot (\alpha' * g_1)\bigr] * r_1\bigr) \\
+  &\qquad \cdot (\eta_3 * g_2 g_1 r_1) \\
+  &\quad = \Phi\bigl((f_2 * \alpha) \cdot (\alpha' * g_1)\bigr).
+\end{align*}
+（顺带可见，对恒等方框 $\id_l : l * \id_a \Rightarrow \id_b * l$ 有 $\Phi(\id_l) = (r * \varepsilon) \cdot (\eta * r) = \id_r$，故配偶对应是方框水平复合的严格函子。）
+
+\textbf{（2）集合拉回方框的 Beck--Chevalley 2-胞与同构性：}
+在 $\Set$ 中给定拉回方框 $f \circ q = g \circ p$（$p : P \to B,\; q : P \to A,\; f : A \to C,\; g : B \to C$）。对任意函数 $u : X \to Y$，切片范畴间的后复合函子 $\Sigma_u : \Set/X \to \Set/Y$ 将 $(E \xrightarrow{h} X)$ 映至 $(E \xrightarrow{u \circ h} Y)$，拉回（基变换）函子 $u^* : \Set/Y \to \Set/X$ 将 $(D \xrightarrow{m} Y)$ 映至 $(X \times_Y D \xrightarrow{\pi_1} X)$。伴随 $\Sigma_u \adj u^*$ 的单位与余单位显式为：
+\begin{itemize}[leftmargin=1.8em]
+  \item 单位 $\eta^u_h : E \to X \times_Y E$，$e \mapsto (h(e), e)$（由 $h$ 与 $\id_E$ 诱导的拉回中介态射）；
+  \item 余单位 $\varepsilon^u_m : X \times_Y D \to D$，$(x, d) \mapsto d$（第二投影 $\pi_2$，满足 $m \circ \pi_2 = u \circ \pi_1$）。
+\end{itemize}
+
+在 2-范畴 $\Cat$ 中，取定理~\ref{thm:ch18-mates} 中的两对伴随为 $\Sigma_q \adj q^*$（$\Set/P \rightleftarrows \Set/A$）与 $\Sigma_g \adj g^*$（$\Set/B \rightleftarrows \Set/C$），上下水平 1-胞分别取 $\Sigma_p : \Set/P \to \Set/B$ 与 $\Sigma_f : \Set/A \to \Set/C$。因 $g \circ p = f \circ q$，典范自然同构 $\alpha : \Sigma_g \Sigma_p \xRightarrow{\iso} \Sigma_f \Sigma_q$ 对任意 $(k : E \to P) \in \Set/P$ 在底层集合上均为恒等映射 $\alpha_k = \id_E$。其配偶（Beck--Chevalley 2-胞）$\Phi(\alpha) : \Sigma_p q^* \Rightarrow g^* \Sigma_f$ 为
+\begin{align*}
+  \Phi(\alpha)
+  &= (g^* \Sigma_f * \varepsilon^q) \cdot (g^* * \alpha * q^*) \\
+  &\quad \cdot (\eta^g * \Sigma_p q^*).
+\end{align*}
+对切片范畴 $\Set/A$ 中任意对象 $(h : E \to A)$，我们有
+\begin{align*}
+  \Sigma_p(q^* h) &= \bigl(P \times_A E \xrightarrow{\;p \circ \pi_1\;} B\bigr), \\
+  g^*(\Sigma_f h) &= \bigl(B \times_C E \xrightarrow{\;\pi'_1\;} B\bigr),
+\end{align*}
+其中 $P \times_A E = \{(z, e) \in P \times E \mid q(z) = h(e)\}$、$B \times_C E = \{(b, e) \in B \times E \mid g(b) = f(h(e))\}$，且 $g^*(\Sigma_f h)$ 的第二投影记作 $\pi'_2 : B \times_C E \to E$。逐层追踪 $\Phi(\alpha)_h : P \times_A E \to B \times_C E$ 在任意元素 $(z, e) \in P \times_A E$ 上的作用：
+\begin{align*}
+  (z, e)
+  &\xrightarrow{\;\eta^g_{\Sigma_p q^* h}\;} \bigl(p(z),\, (z, e)\bigr)
+   \xrightarrow{\;g^*(\alpha_{q^* h})\;} \bigl(p(z),\, (z, e)\bigr) \\
+  &\xrightarrow{\;g^*(\Sigma_f \varepsilon^q_h)\;} \bigl(p(z),\, \varepsilon^q_h(z, e)\bigr)
+   = \bigl(p(z),\, e\bigr).
+\end{align*}
+由此可见 $\Phi(\alpha)_h$ 满足两个投影恒等式
+\[
+  \pi'_1 \circ \Phi(\alpha)_h = p \circ \pi_1, \qquad
+  \pi'_2 \circ \Phi(\alpha)_h = \pi_2 = \varepsilon^q_h.
+\]
+考察上下拼接的两个交换方框：
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+  \begin{tikzcd}[column sep=2.6em, row sep=1.7em]
+    P \times_A E \ar[r, "\pi_2 = \varepsilon^q_h"] \ar[d, "\pi_1"'] & E \ar[d, "h"] \\
+    P \ar[r, "q"] \ar[d, "p"'] & A \ar[d, "f"] \\
+    B \ar[r, "g"'] & C
+  \end{tikzcd}
+\end{adjustbox}
+\end{center}
+上方框是 $q^*(h)$ 的定义拉回，下方框按题设是已知拉回。由第~\ref{ch:5}~章的\textbf{拉回粘贴引理}，拼接后的外围大矩形亦为余跨度 $B \xrightarrow{g} C \xleftarrow{f \circ h} E$ 的拉回方框！另一方面，$(B \times_C E,\; \pi'_1,\; \pi'_2)$ 正是同一余跨度的拉回；而 $\Phi(\alpha)_h : P \times_A E \to B \times_C E$ 恰好是满足 $\pi'_1 \circ \Phi(\alpha)_h = p \circ \pi_1$ 与 $\pi'_2 \circ \Phi(\alpha)_h = \pi_2$ 的唯一中介态射。由拉回泛性质的唯一性，两个拉回对象之间的唯一中介态射必为 $\Set$ 中的同构（且因 $\pi'_1 \circ \Phi(\alpha)_h = p \circ \pi_1$，它正是切片范畴 $\Set/B$ 中的同构）。因为对所有 $h \in \Obj(\Set/A)$ 均成立，故 Beck--Chevalley 2-胞 $\Phi(\alpha) : \Sigma_p q^* \xRightarrow{\iso} g^* \Sigma_f$ 必为自然同构。（注：此论证仅依赖拉回粘贴引理，对任意具有拉回的范畴 $\cat{E}$ 均普遍成立。）
+\end{solution}
+
+\begin{solution}[18.2]
+\textbf{（1）$\mathbb{S}\mathbf{pan}(\Set)$ 中 $f_*$ 与 $f^*$ 的显式构造及绑定方框验证：}
+先明确二重范畴 $\mathbb{S}\mathbf{pan}(\Set)$ 的基本数据：对象 $A$ 的水平单位跨度为 $1_A := (A \xleftarrow{\id_A} A \xrightarrow{\id_A} A)$；两跨度 $S = (A \xleftarrow{s_1} S \xrightarrow{s_2} B)$ 与 $T = (B \xleftarrow{t_1} T \xrightarrow{t_2} C)$ 的图序水平复合为拉回跨度
+\[
+  S \odot T := \bigl(A \xleftarrow{\;s_1 \circ \pi_1\;} S \times_B T \xrightarrow{\;t_2 \circ \pi_2\;} C\bigr),
+\]
+其中 $S \times_B T = \{(x, y) \in S \times T \mid s_2(x) = t_1(y)\}$。顶 $S$、底 $T$、左 $u : A \to C$、右 $v : B \to D$ 的 2-方框是满足 $t_1 \circ \alpha = u \circ s_1$ 与 $t_2 \circ \alpha = v \circ s_2$ 的函数 $\alpha : S \to T$；竖直复合为函数复合，水平复合为拉回诱导映射 $(\alpha \odot \gamma)(x, y) = (\alpha(x), \gamma(y))$；紧态射 $f : A \to B$ 上的水平单位方框 $U_f$（顶 $1_A$、底 $1_B$、左右皆为 $f$）由函数 $f : A \to B$ 给出。对任意跨度 $S : A \dashrightarrow B$，典范左、右单位子为
+\begin{align*}
+  \lambda_S &: 1_A \odot S = A \times_A S \xrightarrow{\;\iso\;} S,
+  \quad (s_1(x), x) \mapsto x, \\
+  \rho_S &: S \odot 1_B = S \times_B B \xrightarrow{\;\iso\;} S,
+  \quad (x, s_2(x)) \mapsto x.
+\end{align*}
+
+对任意函数 $f : A \to B$，定义其\textbf{伴侣跨度} $f_* : A \dashrightarrow B$ 与\textbf{共轭跨度} $f^* : B \dashrightarrow A$ 分别为
+\begin{align*}
+  f_* &:= \bigl(A \xleftarrow{\;\id_A\;} A \xrightarrow{\;f\;} B\bigr), \\
+  f^* &:= \bigl(B \xleftarrow{\;f\;} A \xrightarrow{\;\id_A\;} A\bigr).
+\end{align*}
+按定义~\ref{def:ch18-companion-conjoint}，构造全部四个绑定 2-方框如下（方框内部写出顶点集合上的映射）：
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+  \begin{tikzcd}[column sep=3.6em, row sep=2.2em]
+    A \ar[r, dashed, "1_A"] \ar[d, "\id_A"'] & A \ar[d, "f"] \\
+    A \ar[r, dashed, "f_*"'] & B
+    \ar[from=1-1, to=2-2, phantom, "\scriptstyle \eta_f = \id_A"]
+  \end{tikzcd}
+  \quad
+  \begin{tikzcd}[column sep=3.6em, row sep=2.2em]
+    A \ar[r, dashed, "f_*"] \ar[d, "f"'] & B \ar[d, "\id_B"] \\
+    B \ar[r, dashed, "1_B"'] & B
+    \ar[from=1-1, to=2-2, phantom, "\scriptstyle \varepsilon_f = f"]
+  \end{tikzcd}
+\end{adjustbox}
+\end{center}
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+  \begin{tikzcd}[column sep=3.6em, row sep=2.2em]
+    A \ar[r, dashed, "1_A"] \ar[d, "f"'] & A \ar[d, "\id_A"] \\
+    B \ar[r, dashed, "f^*"'] & A
+    \ar[from=1-1, to=2-2, phantom, "\scriptstyle \tilde{\eta}_f = \id_A"]
+  \end{tikzcd}
+  \quad
+  \begin{tikzcd}[column sep=3.6em, row sep=2.2em]
+    B \ar[r, dashed, "f^*"] \ar[d, "\id_B"'] & A \ar[d, "f"] \\
+    B \ar[r, dashed, "1_B"'] & B
+    \ar[from=1-1, to=2-2, phantom, "\scriptstyle \tilde{\varepsilon}_f = f"]
+  \end{tikzcd}
+\end{adjustbox}
+\end{center}
+先核验四张方框均与跨度双腿交换：
+\begin{itemize}[leftmargin=1.8em]
+  \item $\eta_f = \id_A : A \to A$：左腿 $\id_A \circ \id_A = \id_A \circ \id_A$，右腿 $f \circ \id_A = f \circ \id_A$；
+  \item $\varepsilon_f = f : A \to B$：左腿 $\id_B \circ f = f \circ \id_A$，右腿 $\id_B \circ f = \id_B \circ f$；
+  \item $\tilde{\eta}_f = \id_A : A \to A$：左腿 $f \circ \id_A = f \circ \id_A$，右腿 $\id_A \circ \id_A = \id_A \circ \id_A$；
+  \item $\tilde{\varepsilon}_f = f : A \to B$：左腿 $\id_B \circ f = \id_B \circ f$，右腿 $\id_B \circ f = f \circ \id_A$。
+\end{itemize}
+再验证定义~\ref{def:ch18-companion-conjoint} 的全部粘贴恒等式：
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{伴侣的竖直与水平粘贴}：
+  竖直复合 $\varepsilon_f \circ \eta_f$ 顶为 $1_A$、底为 $1_B$、左右皆为 $f$，顶点映射为 $f \circ \id_A = f = U_f$。
+  沿公共紧边 $f$ 水平复合 $\eta_f \odot \varepsilon_f$，顶为 $1_A \odot f_* = A \times_A A = \{(a, a) \mid a \in A\}$，底为 $f_* \odot 1_B = A \times_B B = \{(a, f(a)) \mid a \in A\}$，映射为
+  \begin{align*}
+    (\eta_f \odot \varepsilon_f)(a, a)
+    &= \bigl(\eta_f(a), \varepsilon_f(a)\bigr) = \bigl(a, f(a)\bigr).
+  \end{align*}
+  经由典范单位子 $\lambda_{f_*}^{-1}(a) = (a, a)$ 与 $\rho_{f_*}(a, f(a)) = a$，有
+  \begin{align*}
+    &\bigl(\rho_{f_*} \circ (\eta_f \odot \varepsilon_f) \circ \lambda_{f_*}^{-1}\bigr)(a) \\
+    &\quad = \rho_{f_*}(a, f(a)) = a = \id_{f_*}(a),
+  \end{align*}
+  即 $\rho_{f_*} \circ (\eta_f \odot \varepsilon_f) \circ \lambda_{f_*}^{-1} = \id_{f_*}$。
+
+  \item \textbf{共轭的竖直与水平粘贴}：
+  竖直复合 $\tilde{\varepsilon}_f \circ \tilde{\eta}_f$ 顶为 $1_A$、底为 $1_B$、左为 $\id_B \circ f = f$、右为 $f \circ \id_A = f$，顶点映射为 $f \circ \id_A = f = U_f$。
+  沿公共紧边 $f$ 水平复合 $\tilde{\varepsilon}_f \odot \tilde{\eta}_f$，顶为 $f^* \odot 1_A = A \times_A A = \{(a, a) \mid a \in A\}$，底为 $1_B \odot f^* = B \times_B A = \{(f(a), a) \mid a \in A\}$，映射为
+  \begin{align*}
+    (\tilde{\varepsilon}_f \odot \tilde{\eta}_f)(a, a)
+    &= \bigl(\tilde{\varepsilon}_f(a), \tilde{\eta}_f(a)\bigr)
+     = \bigl(f(a), a\bigr).
+  \end{align*}
+  经由典范单位子 $\rho_{f^*}^{-1}(a) = (a, a)$ 与 $\lambda_{f^*}(f(a), a) = a$，有
+  \begin{align*}
+    &\bigl(\lambda_{f^*} \circ (\tilde{\varepsilon}_f \odot \tilde{\eta}_f) \circ \rho_{f^*}^{-1}\bigr)(a) \\
+    &\quad = \lambda_{f^*}(f(a), a) = a = \id_{f^*}(a),
+  \end{align*}
+  即 $\lambda_{f^*} \circ (\tilde{\varepsilon}_f \odot \tilde{\eta}_f) \circ \rho_{f^*}^{-1} = \id_{f^*}$。
+\end{enumerate}
+
+\textbf{（2）在水平双范畴 $\Span(\Set)$ 中直接验证内部伴随 $f_* \adj f^*$：}
+在图序复合 $\odot$ 下，计算两个拉回跨度复合：
+\begin{align*}
+  f_* \odot f^* &= \bigl(A \xleftarrow{\;\pi_1\;} A \times_B A \xrightarrow{\;\pi_2\;} A\bigr), \\
+  f^* \odot f_* &= \bigl(B \xleftarrow{\;f \circ \pi_1\;} A \times_A A \xrightarrow{\;f \circ \pi_2\;} B\bigr),
+\end{align*}
+其中核对 $A \times_B A = \{(a_1, a_2) \in A \times A \mid f(a_1) = f(a_2)\}$，而 $A \times_A A = \{(a, a) \mid a \in A\}$。按例~\ref{ex:ch18-prof-equipment} 的拼接构造，直接定义跨度态射（球形 2-胞）作为单位 $\eta : 1_A \Rightarrow f_* \odot f^*$ 与余单位 $\varepsilon : f^* \odot f_* \Rightarrow 1_B$：
+\begin{align*}
+  \eta &: A \to A \times_B A, & \eta(a) &= (a, a), \\
+  \varepsilon &: A \times_A A \to B, & \varepsilon(a, a) &= f(a).
+\end{align*}
+二者均为良定义的跨度态射：$\pi_1(\eta(a)) = a = \id_A(a) = \pi_2(\eta(a))$，且 $\id_B(\varepsilon(a, a)) = f(a) = (f \circ \pi_1)(a, a) = (f \circ \pi_2)(a, a)$。
+
+下面计入双范畴 $\Span(\Set)$ 的结合子 $\alpha((x, y), z) = (x, (y, z))$ 与单位子 $\lambda, \rho$，逐元验证两条双范畴三角恒等式（对应定义~\ref{def:ch18-internal-adj} 的图序版本）：
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{第一三角恒等式（作用在 $f_*$ 上）}：考察复合 2-胞
+  \begin{align*}
+    f_*
+    &\xrightarrow{\;\lambda_{f_*}^{-1}\;} 1_A \odot f_*
+     \xrightarrow{\;\eta \odot \id_{f_*}\;} (f_* \odot f^*) \odot f_* \\
+    &\xrightarrow{\;\alpha_{f_*, f^*, f_*}\;} f_* \odot (f^* \odot f_*)
+     \xrightarrow{\;\id_{f_*} \odot \varepsilon\;} f_* \odot 1_B
+     \xrightarrow{\;\rho_{f_*}\;} f_*.
+  \end{align*}
+  对任意 $a \in A$ 追踪像元：
+  \begin{align*}
+    a &\xrightarrow{\;\lambda_{f_*}^{-1}\;} (a, a)
+       \xrightarrow{\;\eta \odot \id_{f_*}\;} \bigl((a, a), a\bigr) \\
+      &\xrightarrow{\;\alpha\;} \bigl(a, (a, a)\bigr)
+       \xrightarrow{\;\id_{f_*} \odot \varepsilon\;} \bigl(a, f(a)\bigr)
+       \xrightarrow{\;\rho_{f_*}\;} a,
+  \end{align*}
+  故整条复合严格等于 $\id_{f_*}$。
+
+  \item \textbf{第二三角恒等式（作用在 $f^*$ 上）}：考察复合 2-胞
+  \begin{align*}
+    f^*
+    &\xrightarrow{\;\rho_{f^*}^{-1}\;} f^* \odot 1_A
+     \xrightarrow{\;\id_{f^*} \odot \eta\;} f^* \odot (f_* \odot f^*) \\
+    &\xrightarrow{\;\alpha_{f^*, f_*, f^*}^{-1}\;} (f^* \odot f_*) \odot f^*
+     \xrightarrow{\;\varepsilon \odot \id_{f^*}\;} 1_B \odot f^*
+     \xrightarrow{\;\lambda_{f^*}\;} f^*.
+  \end{align*}
+  对任意 $a \in A$ 追踪像元：
+  \begin{align*}
+    a &\xrightarrow{\;\rho_{f^*}^{-1}\;} (a, a)
+       \xrightarrow{\;\id_{f^*} \odot \eta\;} \bigl(a, (a, a)\bigr) \\
+      &\xrightarrow{\;\alpha^{-1}\;} \bigl((a, a), a\bigr)
+       \xrightarrow{\;\varepsilon \odot \id_{f^*}\;} \bigl(f(a), a\bigr)
+       \xrightarrow{\;\lambda_{f^*}\;} a,
+  \end{align*}
+  故整条复合严格等于 $\id_{f^*}$。
+\end{itemize}
+因此 $(\eta, \varepsilon)$ 使 $f_* \adj f^*$ 成为水平双范畴 $\Span(\Set)$ 中的内部伴随（也表明 $\mathbb{S}\mathbf{pan}(\Set)$ 是标架双范畴／装备）。
+\end{solution}
+
+\begin{solution}[18.3]
+\textbf{（1）左同伦 $\simeq_L$ 与右同伦 $\simeq$ 的等价性：}
+先由单纯恒等式（定义~\ref{def:ch18-sset}）记下对任意 1-单纯形 $f : x \to y$（即 $d_1 f = x,\; d_0 f = y$）两个退化 2-单纯形的三面：
+\begin{align*}
+  (d_2, d_1, d_0)(s_0 f) &= \bigl(s_0(x),\, f,\, f\bigr), \\
+  (d_2, d_1, d_0)(s_1 f) &= \bigl(f,\, f,\, s_0(y)\bigr).
+\end{align*}
+在顶点标号为 $(0, 1, 2, 3) = (x, x, y, y)$ 的四面体 $\Delta[3]$ 中，$d_0, d_1$ 面的顶点均为 $(x, y, y)$（右同伦面），$d_2, d_3$ 面的顶点均为 $(x, x, y)$（左同伦面）。
+
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{充分性（$f \simeq g \implies f \simeq_L g$，用单个 $\Lambda^2[3]$-号角）}：
+  设 $\sigma \in \cat{C}_2$ 见证 $f \simeq g$，即 $(d_2, d_1, d_0)(\sigma) = (f, g, s_0(y))$。在 $\cat{C}$ 中指定三个 2-单纯形构成 $\Lambda^2[3]$-号角（缺失 $d_2$ 面）：
+  \[
+    \alpha_0 := s_1(f), \qquad
+    \alpha_1 := \sigma, \qquad
+    \alpha_3 := s_0(f).
+  \]
+  逐条核验 $\Lambda^2[3]$ 所需的全部三条面相容条件（对应 $d_i d_j = d_{j-1} d_i$，$i < j$）：
+  \begin{align*}
+    d_0(\alpha_1) &= d_0(\sigma) = s_0(y) = d_0(s_1 f) = d_0(\alpha_0), \\
+    d_0(\alpha_3) &= d_0(s_0 f) = f = d_2(s_1 f) = d_2(\alpha_0), \\
+    d_1(\alpha_3) &= d_1(s_0 f) = f = d_2(\sigma) = d_2(\alpha_1).
+  \end{align*}
+  因 $\cat{C}$ 为拟范畴，该内号角 $\Lambda^2[3] \to \cat{C}$ 存在填补 $\Theta \in \cat{C}_3$ 满足 $(d_0, d_1, d_3)(\Theta) = (\alpha_0, \alpha_1, \alpha_3)$。令 $\tau := d_2(\Theta) \in \cat{C}_2$，由单纯恒等式计算其三面：
+  \begin{align*}
+    d_2(\tau) &= d_2(d_2\Theta) = d_2(d_3\Theta) = d_2(s_0 f) = s_0(x), \\
+    d_1(\tau) &= d_1(d_2\Theta) = d_1(d_1\Theta) = d_1(\sigma) = g, \\
+    d_0(\tau) &= d_0(d_2\Theta) = d_1(d_0\Theta) = d_1(s_1 f) = f.
+  \end{align*}
+  于是 $(d_2, d_1, d_0)(\tau) = (s_0(x), g, f)$，直接见证 $f \simeq_L g$！
+
+  \item \textbf{必要性（$f \simeq_L g \implies f \simeq g$，对偶用单个 $\Lambda^1[3]$-号角）}：
+  设 $\tau \in \cat{C}_2$ 见证 $f \simeq_L g$，即 $(d_2, d_1, d_0)(\tau) = (s_0(x), g, f)$。在同一个 $(x, x, y, y)$ 四面体中改取内号角 $\Lambda^1[3]$（保留 $d_0, d_2, d_3$ 面而缺失 $d_1$ 面）：
+  \[
+    \alpha_0 := s_1(f), \qquad
+    \alpha_2 := \tau, \qquad
+    \alpha_3 := s_0(f).
+  \]
+  核验全部三条相容条件：
+  \begin{align*}
+    d_0(\alpha_2) &= d_0(\tau) = f = d_1(s_1 f) = d_1(\alpha_0), \\
+    d_0(\alpha_3) &= d_0(s_0 f) = f = d_2(s_1 f) = d_2(\alpha_0), \\
+    d_2(\alpha_3) &= d_2(s_0 f) = s_0(x) = d_2(\tau) = d_2(\alpha_2).
+  \end{align*}
+  取任意填补 $\Theta' \in \cat{C}_3$ 并令 $\sigma := d_1(\Theta') \in \cat{C}_2$，则
+  \begin{align*}
+    d_2(\sigma) &= d_2(d_1\Theta') = d_1(d_3\Theta') = d_1(s_0 f) = f, \\
+    d_1(\sigma) &= d_1(d_1\Theta') = d_1(d_2\Theta') = d_1(\tau) = g, \\
+    d_0(\sigma) &= d_0(d_1\Theta') = d_0(d_0\Theta') = d_0(s_1 f) = s_0(y).
+  \end{align*}
+  于是 $(d_2, d_1, d_0)(\sigma) = (f, g, s_0(y))$，直接见证 $f \simeq g$！
+\end{itemize}
+（注：由于四面体 $(x, x, y, y)$ 中 $d_2$ 为左同伦面、$d_1$ 为右同伦面，故从右同伦推出左同伦使用 $\Lambda^2[3]$，而逆方向对称地使用另一内号角 $\Lambda^1[3]$。）
+
+\textbf{（2）诱导函子 $hF$ 与伴随 $h \adj N$：}
+设 $F : \cat{C} \to \cat{D}$ 为拟范畴间的单纯映射。定义 $hF : h\cat{C} \to h\cat{D}$ 在对象上为 $(hF)(x) := F_0(x)$，在态射上为 $(hF)([f]) := [F_1(f)]$。
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{良定义与函子性}：
+  若 $\sigma \in \cat{C}_2$ 见证 $f \simeq g$，因单纯映射 $F$ 与全部面和退化映射交换，故
+  \begin{align*}
+    (d_2, d_1, d_0)(F_2\sigma)
+    &= \bigl(F_1(d_2\sigma),\, F_1(d_1\sigma),\, F_1(d_0\sigma)\bigr) \\
+    &= \bigl(F_1(f),\, F_1(g),\, F_1(s_0 y)\bigr) \\
+    &= \bigl(F_1(f),\, F_1(g),\, s_0(F_0 y)\bigr),
+  \end{align*}
+  即 $F_2(\sigma)$ 见证 $F_1(f) \simeq F_1(g)$，因此 $[F_1(f)] = [F_1(g)]$，映射良定义。对恒等态射，
+  \[
+    (hF)(\id_x) = [F_1(s_0 x)] = [s_0(F_0 x)] = \id_{(hF)(x)}.
+  \]
+  若 $[g] \circ [f] = [h]$ 由 $\sigma \in \cat{C}_2$（$(d_2, d_1, d_0)(\sigma) = (f, h, g)$）见证，则 $(d_2, d_1, d_0)(F_2\sigma) = (F_1 f, F_1 h, F_1 g)$，从而 $F_2(\sigma)$ 是 $(F_1 f, F_1 g)$ 在 $\cat{D}$ 中的 $\Lambda^1[2]$-填补，故
+  \begin{align*}
+    (hF)([g] \circ [f])
+    &= [F_1(h)] = [F_1(g)] \circ [F_1(f)] \\
+    &= (hF)([g]) \circ (hF)([f]).
+  \end{align*}
+  此外显然 $h(\id_{\cat{C}}) = \id_{h\cat{C}}$ 且 $h(G \circ F) = hG \circ hF$，故 $h$ 是拟范畴范畴到 $\Cat$ 的函子。
+
+  \item \textbf{单位映射 $\eta_{\cat{C}} : \cat{C} \to N(h\cat{C})$ 的构造}：
+  对每个 $n \ge 0$ 与 $0 \le i \le j \le n$，记 $\iota_{ij} : [1] \to [n]$ 为保序映射 $0 \mapsto i,\; 1 \mapsto j$，对 $\sigma \in \cat{C}_n$ 简记其棱 $\sigma|_{ij} := \cat{C}(\iota_{ij})(\sigma) \in \cat{C}_1$（当 $i = j$ 时 $\sigma|_{ii} = s_0(\sigma(i))$）。定义 $(\eta_{\cat{C}})_0(x) := x$，并对 $n \ge 1$ 令 $(\eta_{\cat{C}})_n(\sigma) \in N(h\cat{C})_n = \Fun([n], h\cat{C})$ 为脊柱链
+  \[
+    (\eta_{\cat{C}})_n(\sigma)
+    := \bigl([\sigma|_{0,1}],\; [\sigma|_{1,2}],\; \dots,\; [\sigma|_{n-1,n}]\bigr).
+  \]
+  对任意 $0 \le i < j < k \le n$，子 2-单纯形 $\sigma|_{ijk} \in \cat{C}_2$ 满足 $(d_2, d_1, d_0)(\sigma|_{ijk}) = (\sigma|_{ij}, \sigma|_{ik}, \sigma|_{jk})$，故在 $h\cat{C}$ 中有 $[\sigma|_{jk}] \circ [\sigma|_{ij}] = [\sigma|_{ik}]$。对 $j - i$ 归纳立知，函子 $(\eta_{\cat{C}})_n(\sigma) : [n] \to h\cat{C}$ 将 $[n]$ 中任意箭 $(i \le j)$ 均映至 $[\sigma|_{ij}]$。于是对 $\symbf{\Delta}$ 中任意保序映射 $\theta : [m] \to [n]$，复合函子 $(\eta_{\cat{C}})_n(\sigma) \circ \theta : [m] \to h\cat{C}$ 将边 $(r \to r+1)$ 映至
+  \[
+    \bigl[\sigma|_{\theta(r),\,\theta(r+1)}\bigr]
+    = \bigl[(\cat{C}(\theta)\sigma)|_{r, r+1}\bigr],
+  \]
+  恰等于 $(\eta_{\cat{C}})_m(\cat{C}(\theta)\sigma)$！因此 $\eta_{\cat{C}}$ 是单纯映射，且对任意 $F : \cat{C} \to \cat{D}$ 显然满足自然性 $N(hF) \circ \eta_{\cat{C}} = \eta_{\cat{D}} \circ F$。
+
+  \item \textbf{自然双射 $\Fun(h\cat{C}, \cat{A}) \iso \Hom_{\sSet}(\cat{C}, N(\cat{A}))$}：
+  对任意小范畴 $\cat{A}$，由命题~\ref{prop:ch18-nerve} 知 $N(\cat{A})$ 是拟范畴。若 $\sigma \in N(\cat{A})_2$ 见证 $f \simeq g$，则 $(d_2, d_1, d_0)(\sigma) = (f, g, \id_y)$，按神经定义必有 $g = d_1(\sigma) = \id_y \circ f = f$，故同伦类均为单点集；由此得典范范畴同构 $\varepsilon_{\cat{A}} : h(N(\cat{A})) \xrightarrow{\iso} \cat{A}$，$x \mapsto x,\; [f] \mapsto f$。
+
+  定义一对互逆映射：
+  \begin{align*}
+    \Phi &: \Fun(h\cat{C}, \cat{A}) \to \Hom_{\sSet}(\cat{C}, N(\cat{A})), \\
+         &\quad \Phi(G) := N(G) \circ \eta_{\cat{C}}; \\
+    \Psi &: \Hom_{\sSet}(\cat{C}, N(\cat{A})) \to \Fun(h\cat{C}, \cat{A}), \\
+         &\quad \Psi(F) := \varepsilon_{\cat{A}} \circ hF.
+  \end{align*}
+  检验互逆：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 对任意函子 $G : h\cat{C} \to \cat{A}$，有 $\Psi(\Phi(G))(x) = (N(G)_0 \circ (\eta_{\cat{C}})_0)(x) = G(x)$，且 $\Psi(\Phi(G))([f]) = (N(G)_1 \circ (\eta_{\cat{C}})_1)(f) = G([f])$，故 $\Psi(\Phi(G)) = G$。
+    \item 对任意单纯映射 $F : \cat{C} \to N(\cat{A})$ 与 $\sigma \in \cat{C}_n$，$\Phi(\Psi(F))_n(\sigma) = N(\Psi(F))_n((\eta_{\cat{C}})_n(\sigma))$ 的 $n$ 条脊柱边为
+    \begin{align*}
+      &\bigl(\Psi(F)([\sigma|_{0,1}]),\; \dots,\; \Psi(F)([\sigma|_{n-1,n}])\bigr) \\
+      &\quad = \bigl(F_1(\sigma|_{0,1}),\; \dots,\; F_1(\sigma|_{n-1,n})\bigr).
+    \end{align*}
+    另一方面，因 $F$ 为单纯映射，$F_n(\sigma) \in N(\cat{A})_n$ 的第 $i$ 条脊柱边恰为 $(F_n\sigma)|_{i,i+1} = F_1(\sigma|_{i,i+1})$。由于神经 $N(\cat{A})_n$ 中的 $n$-单纯形由其 $n$ 条脊柱边唯一决定，必有 $\Phi(\Psi(F))_n(\sigma) = F_n(\sigma)$，即 $\Phi(\Psi(F)) = F$。
+  \end{itemize}
+  最后验证自然性：对任意单纯映射 $u : \cat{C}' \to \cat{C}$、函子 $v : \cat{A} \to \cat{A}'$ 与 $G : h\cat{C} \to \cat{A}$，利用 $N$ 的函子性与 $\eta$ 的自然性得
+  \begin{align*}
+    \Phi(v \circ G \circ hu)
+    &= N(v \circ G \circ hu) \circ \eta_{\cat{C}'} \\
+    &= N(v) \circ N(G) \circ N(hu) \circ \eta_{\cat{C}'} \\
+    &= N(v) \circ N(G) \circ \eta_{\cat{C}} \circ u
+     = N(v) \circ \Phi(G) \circ u.
+  \end{align*}
+  故 $\Phi$ 在 $\cat{C}$ 与 $\cat{A}$ 中均自然，从而 $h \adj N$ 成立！
+\end{enumerate}
+\end{solution}
+
+\begin{solution}[18.4]
+\textbf{（1）用内号角 $\Lambda^2[3]$ 证明神经复合的结合律：}
+沿用命题~\ref{prop:ch18-nerve} 充分性证明的记号：单纯集 $X$ 对所有内号角存在唯一填补；对可复合对 $a \xrightarrow{u} b \xrightarrow{v} c$，$\sigma_{v, u} \in X_2$ 为 $(d_2, d_0)(\sigma_{v,u}) = (u, v)$ 的唯一 $\Lambda^1[2]$-填补，且定义 $v \circ u := d_1(\sigma_{v, u})$。
+
+任取三条可复合 1-单纯形 $x \xrightarrow{f} y \xrightarrow{g} z \xrightarrow{h} w$。在顶点 $(0, 1, 2, 3) = (x, y, z, w)$ 上构造 $\Lambda^2[3]$-号角（给定 $d_0, d_1, d_3$ 面而缺失 $d_2$ 面）：
+\begin{align*}
+  \alpha_0 &:= \sigma_{h, g}, &
+  \alpha_1 &:= \sigma_{h,\, g \circ f}, &
+  \alpha_3 &:= \sigma_{g, f},
+\end{align*}
+它们的三面 $(d_2, d_1, d_0)$ 依次为
+\begin{align*}
+  (d_2, d_1, d_0)(\alpha_0) &= \bigl(g,\; h \circ g,\; h\bigr), \\
+  (d_2, d_1, d_0)(\alpha_1) &= \bigl(g \circ f,\; h \circ (g \circ f),\; h\bigr), \\
+  (d_2, d_1, d_0)(\alpha_3) &= \bigl(f,\; g \circ f,\; g\bigr).
+\end{align*}
+核验 $\Lambda^2[3]$ 的全部三条公共棱相容条件：
+\begin{align*}
+  d_0(\alpha_1) &= h = d_0(\alpha_0) && (\text{棱 } 23), \\
+  d_0(\alpha_3) &= g = d_2(\alpha_0) && (\text{棱 } 12), \\
+  d_1(\alpha_3) &= g \circ f = d_2(\alpha_1) && (\text{棱 } 02).
+\end{align*}
+由 $X$ 的唯一 $\Lambda^2[3]$-填补性质，存在唯一 3-单纯形 $\tau \in X_3$ 使 $(d_0, d_1, d_3)(\tau) = (\alpha_0, \alpha_1, \alpha_3)$。由单纯恒等式计算缺面 $d_2(\tau) \in X_2$ 的三条边：
+\begin{align*}
+  d_2(d_2\tau) &= d_2(d_3\tau) = d_2(\sigma_{g, f}) = f, \\
+  d_0(d_2\tau) &= d_1(d_0\tau) = d_1(\sigma_{h, g}) = h \circ g, \\
+  d_1(d_2\tau) &= d_1(d_1\tau) = d_1(\sigma_{h,\, g \circ f}) = h \circ (g \circ f).
+\end{align*}
+前两式表明 $d_2(\tau)$ 是以 $(f,\; h \circ g)$ 为 $(d_2, d_0)$-面的 $\Lambda^1[2]$-填补；由 $\Lambda^1[2]$-填补的唯一性必有 $d_2(\tau) = \sigma_{h \circ g, f}$。比较两侧的 $d_1$-面即得结合律：
+\begin{align*}
+  h \circ (g \circ f)
+  &= d_1(d_2\tau) = d_1(\sigma_{h \circ g, f}) \\
+  &= (h \circ g) \circ f.
+\end{align*}
+
+\textbf{（2）神经 $N(\cat{C})$ 为 Kan 复形当且仅当 $\cat{C}$ 为群胚：}
+
+\textbf{必要性（$\Rightarrow$）：}
+设 $N(\cat{C})$ 是 Kan 复形，任取 $\cat{C}$ 中态射 $f : x \to y$。
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{用 $\Lambda^0[2]$ 构造左逆}：指定 $d_2$-面为 $f : x \to y$（棱 $0 \to 1$）、$d_1$-面为 $\id_x : x \to x$（棱 $0 \to 2$）。因 $d_1(f) = x = d_1(\id_x)$（公共顶点 $0 = x$），此数据定义外号角 $\Lambda^0[2] \to N(\cat{C})$。取填补 $\sigma \in N(\cat{C})_2$ 并令 $g := d_0(\sigma) : y \to x$，由神经定义有
+  \[
+    g \circ f = d_0(\sigma) \circ d_2(\sigma) = d_1(\sigma) = \id_x.
+  \]
+  \item \textbf{用 $\Lambda^2[2]$ 构造右逆}：对称地指定 $d_0$-面为 $f : x \to y$（棱 $1 \to 2$）、$d_1$-面为 $\id_y : y \to y$（棱 $0 \to 2$）。因 $d_0(f) = y = d_0(\id_y)$（公共顶点 $2 = y$），此数据定义外号角 $\Lambda^2[2] \to N(\cat{C})$。取填补 $\tau \in N(\cat{C})_2$ 并令 $r := d_2(\tau) : y \to x$，则
+  \[
+    f \circ r = d_0(\tau) \circ d_2(\tau) = d_1(\tau) = \id_y.
+  \]
+\end{itemize}
+由结合律立得 $g = g \circ (f \circ r) = (g \circ f) \circ r = r$，故 $f$ 可逆。因 $f$ 任意，$\cat{C}$ 为群胚。
+
+\textbf{充分性（$\Leftarrow$）：}
+设 $\cat{C}$ 为群胚。由命题~\ref{prop:ch18-nerve}，$N(\cat{C})$ 对全部内号角 $\Lambda^k[n]$（$n \ge 2,\; 0 < k < n$）已有唯一填补，现证全部外号角 $\Lambda^0[n]$ 与 $\Lambda^n[n]$（$n \ge 2$）亦存在唯一填补。
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{情形 $n = 2$}：
+  对 $\Lambda^0[2] \to N(\cat{C})$，给定公共起点的 $d_2 = (f : x \to y)$ 与 $d_1 = (h : x \to z)$。令 $g := h \circ f^{-1} : y \to z$，则 $g \circ f = h$，故 $\sigma := (f, g) \in N(\cat{C})_2$ 给出唯一填补。对 $\Lambda^2[2] \to N(\cat{C})$，给定公共终点的 $d_0 = (g : y \to z)$ 与 $d_1 = (h : x \to z)$，令 $f := g^{-1} \circ h : x \to y$，则 $\sigma := (f, g) \in N(\cat{C})_2$ 给出唯一填补。
+
+  \item \textbf{情形 $n \ge 3$ 的 $\Lambda^0[n]$}：
+  设 $\varphi : \Lambda^0[n] \to N(\cat{C})$ 给定了全部面 $d_m$（$m \in \{1, \dots, n\}$）。首先每条脊柱边 $(i \to i+1)$（$0 \le i \le n-1$）皆落入某个给定面 $d_m$：$i = 0$ 时落入 $d_2$；$i = 1$ 时落入 $d_3$；$i \ge 2$ 时落入 $d_1$。记 $f_{i+1} := \varphi|_{i, i+1}$，则 $\varphi$ 唯一确定候选 $n$-链 $\sigma := (f_1, \dots, f_n) \in N(\cat{C})_n$。
+
+  检验 $d_m(\sigma) = \varphi|_{d_m}$（$1 \le m \le n$）只需核对 $d_m$ 的全部脊柱边。当 $m = n$ 时，$d_n$ 的脊柱边即为 $(0,1),\dots,(n-2, n-1)$，自动吻合。当 $1 \le m \le n-1$ 时，唯一非原脊柱的新边是 $(m-1 \to m+1)$，需证 $\varphi|_{m-1, m+1} = f_{m+1} \circ f_m$：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 若 $n \ge 4$，由于 $|\{1, \dots, n\} \setminus \{m-1, m, m+1\}| \ge n - 3 \ge 1$，存在 $r \in \{1, \dots, n\}$ 使子 2-单纯形 $(m-1, m, m+1)$ 完整落入 $d_r \subset \Lambda^0[n]$，故在 $N(\cat{C})_2$ 中必有 $\varphi|_{m-1, m+1} = f_{m+1} \circ f_m$；
+    \item 若 $n = 3$，对 $m = 1$，2-单纯形 $(0, 1, 2)$ 即为 $d_3 \subset \Lambda^0[3]$，立得 $\varphi|_{02} = f_2 \circ f_1$（继而由 $d_1$ 面得 $\varphi|_{03} = f_3 \circ \varphi|_{02} = f_3 \circ f_2 \circ f_1$）。对 $m = 2$，在 $d_2$ 面（顶点 $0, 1, 3$）中满足 $\varphi|_{13} \circ \varphi|_{01} = \varphi|_{03}$，即
+    \[
+      \varphi|_{13} \circ f_1 = f_3 \circ f_2 \circ f_1.
+    \]
+    因 $\cat{C}$ 为群胚，右乘 $f_1^{-1}$ 消去 $f_1$ 即得 $\varphi|_{13} = f_3 \circ f_2$！
+  \end{itemize}
+  从而对全部 $m \in \{1, \dots, n\}$ 皆有 $d_m(\sigma) = \varphi|_{d_m}$，故 $\sigma$ 是 $\Lambda^0[n]$ 的唯一填补。
+
+  \item \textbf{情形 $n \ge 3$ 的 $\Lambda^n[n]$}：
+  完全对偶（等价于对对偶群胚 $\cat{C}\op$ 的神经 $N(\cat{C}\op) \iso N(\cat{C})\op$ 应用 $\Lambda^0[n]$）：全部脊柱边均含于 $\{d_0, \dots, d_{n-1}\}$（$i = 0$ 在 $d_2$ 中，$i \ge 1$ 在 $d_0$ 中），确定唯一候选 $\sigma = (f_1, \dots, f_n)$；核验 $d_m(\sigma) = \varphi|_{d_m}$ 时，除 $n = 3,\; m = 1$ 外其余 2-面 $(m-1, m, m+1)$ 皆落入某 $d_r$（$0 \le r \le n-1$）；而在 $n = 3,\; m = 1$ 时，$d_0$ 给出 $\varphi|_{13} = f_3 \circ f_2$，$d_2$ 给出 $\varphi|_{03} = f_3 \circ f_2 \circ f_1$，$d_1$ 给出 $f_3 \circ \varphi|_{02} = \varphi|_{03} = f_3 \circ f_2 \circ f_1$，左乘 $f_3^{-1}$ 即得 $\varphi|_{02} = f_2 \circ f_1$。
+\end{enumerate}
+综上，$N(\cat{C})$ 是 Kan 复形当且仅当 $\cat{C}$ 是群胚。
+\end{solution}
+
+\begin{solution}[18.5]
+全题严格限定在 Martin-Löf 依值类型论中，仅使用 $\mathrm{refl}$ 与路径归纳规则 $J$（定义~\ref{def:ch18-id-type}），绝不假定 UIP 或 $K$-公理；每次调用 $J$ 时被消去路径的两个端点均保持为自由变量。
+
+\textbf{（1）道路逆 $\mathrm{inv}$ 与串联 $\cdot$ 的显式构造：}\nopagebreak
+\begin{itemize}[leftmargin=1.8em, beginpenalty=10000]
+  \item \textbf{道路逆 $\mathrm{inv}$}：取类型族 $C_{\mathrm{inv}}(x, y, p) := (y =_A x)$ 与基准项 $c_{\mathrm{inv}}(x) := \mathrm{refl}_x : x =_A x$，定义
+  \begin{align*}
+    \mathrm{inv}
+    &:= J(C_{\mathrm{inv}}, c_{\mathrm{inv}}) \\
+    &\phantom{:=} : \prod_{x, y : A} (x =_A y) \to (y =_A x),
+  \end{align*}
+  记 $p^{-1} := \mathrm{inv}_{x, y}(p)$。由 $J$ 的计算规则，有判断等式 $(\mathrm{refl}_x)^{-1} \equiv \mathrm{refl}_x$。
+
+  \item \textbf{道路串联 $\cdot$}：对第一条路径 $p$ 施单重路径归纳，取类型族
+  \[
+    C_{\mathrm{cat}}(x, y, p) := \prod_{z : A} (y =_A z) \to (x =_A z)
+  \]
+  与基准项 $c_{\mathrm{cat}}(x) := \lambda (z : A).\, \lambda (q : x =_A z).\, q$，定义
+  \begin{align*}
+    \mathrm{concat}
+    &:= J(C_{\mathrm{cat}}, c_{\mathrm{cat}}) \\
+    &\phantom{:=} : \prod_{x, y : A} (x =_A y) \to \prod_{z : A} (y =_A z) \to (x =_A z),
+  \end{align*}
+  记 $p \cdot q := \mathrm{concat}_{x, y}(p, z, q)$。由 $J$ 的计算规则，对任意 $x, z : A$ 与 $q : x =_A z$ 成立判断等式
+  \[
+    \mathrm{refl}_x \cdot q \equiv q.
+  \]
+\end{itemize}
+
+\textbf{（2）群胚定律的高阶路径证明：}
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{左单位律} $\mathrm{lu} : \prod_{x, y : A}\prod_{p : x =_A y} (\mathrm{refl}_x \cdot p = p)$：
+  因 $\mathrm{refl}_x \cdot p \equiv p$ 为判断等式，直接取 $\mathrm{lu}_{x, y}(p) := \mathrm{refl}_p$。
+
+  \item \textbf{右单位律} $\mathrm{ru} : \prod_{x, y : A}\prod_{p : x =_A y} (p \cdot \mathrm{refl}_y = p)$：
+  对 $p : x =_A y$ 施 $J$，取 $C_{\mathrm{ru}}(x, y, p) := (p \cdot \mathrm{refl}_y =_{x =_A y} p)$。当 $y \equiv x,\; p \equiv \mathrm{refl}_x$ 时，因 $\mathrm{refl}_x \cdot \mathrm{refl}_x \equiv \mathrm{refl}_x$，取基准项 $c_{\mathrm{ru}}(x) := \mathrm{refl}_{\mathrm{refl}_x}$。令 $\mathrm{ru} := J(C_{\mathrm{ru}}, c_{\mathrm{ru}})$，且有判断等式 $\mathrm{ru}(\mathrm{refl}_x) \equiv \mathrm{refl}_{\mathrm{refl}_x}$。结合 $\mathrm{lu}$ 即得 $\mathrm{refl}_x \cdot p = p = p \cdot \mathrm{refl}_y$。
+
+  \item \textbf{结合律}：构造 $\mathrm{assoc}$ 见证 $(p \cdot q) \cdot r = p \cdot (q \cdot r)$。仅对 $p : w =_A x$ 施 $J$，取类型族
+  \begin{align*}
+    C_{\mathrm{assoc}}(w, x, p)
+    &:= \prod_{y, z : A}\;\prod_{q : x =_A y}\;\prod_{r : y =_A z} \\
+    &\qquad \bigl((p \cdot q) \cdot r =_{w =_A z} p \cdot (q \cdot r)\bigr).
+  \end{align*}
+  当 $x \equiv w,\; p \equiv \mathrm{refl}_w$ 时，两端均判断归约为同一项：
+  \[
+    (\mathrm{refl}_w \cdot q) \cdot r \equiv q \cdot r \equiv \mathrm{refl}_w \cdot (q \cdot r),
+  \]
+  故取 $c_{\mathrm{assoc}}(w) := \lambda y\, z\, q\, r.\, \mathrm{refl}_{q \cdot r}$，令 $\mathrm{assoc} := J(C_{\mathrm{assoc}}, c_{\mathrm{assoc}})$。
+
+  \item \textbf{右逆元律} $\mathrm{rinv} : \prod_{x, y : A}\prod_{p : x =_A y} (p \cdot p^{-1} = \mathrm{refl}_x)$：
+  对 $p$ 施 $J$，取 $C_{\mathrm{rinv}}(x, y, p) := (p \cdot p^{-1} =_{x =_A x} \mathrm{refl}_x)$。当 $p \equiv \mathrm{refl}_x$ 时，$\mathrm{refl}_x \cdot (\mathrm{refl}_x)^{-1} \equiv \mathrm{refl}_x \cdot \mathrm{refl}_x \equiv \mathrm{refl}_x$，取 $c_{\mathrm{rinv}}(x) := \mathrm{refl}_{\mathrm{refl}_x}$，令 $\mathrm{rinv} := J(C_{\mathrm{rinv}}, c_{\mathrm{rinv}})$。
+
+  \item \textbf{左逆元律} $\mathrm{linv} : \prod_{x, y : A}\prod_{p : x =_A y} (p^{-1} \cdot p = \mathrm{refl}_y)$：
+  对 $p$ 施 $J$，取 $C_{\mathrm{linv}}(x, y, p) := (p^{-1} \cdot p =_{y =_A y} \mathrm{refl}_y)$。当 $p \equiv \mathrm{refl}_x$ 时，$(\mathrm{refl}_x)^{-1} \cdot \mathrm{refl}_x \equiv \mathrm{refl}_x$，取 $c_{\mathrm{linv}}(x) := \mathrm{refl}_{\mathrm{refl}_x}$，令 $\mathrm{linv} := J(C_{\mathrm{linv}}, c_{\mathrm{linv}})$。
+\end{enumerate}
+
+\textbf{（3）$\Omega^2(A, x_0)$ 上复合的 Eckmann--Hilton 交换律：}
+由于 $\Omega^2(A, x_0) = (\mathrm{refl}_{x_0} =_{\Omega(A, x_0)} \mathrm{refl}_{x_0})$ 中路径端点固定，须先对自由端点的一般 2-路径建立须饰与弱互换律，再特化到 $\mathrm{refl}_{x_0}$：
+
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{2-路径的左右须饰}：对任意 $x, y, z : A$、$p, q : x =_A y$、$r, s : y =_A z$ 与 2-路径 $\alpha : p = q$、$\beta : r = s$：
+  \begin{itemize}[leftmargin=1.6em]
+    \item \textbf{右须饰} $\alpha \cdot_R r : (p \cdot r = q \cdot r)$：对自由路径 $r : y =_A z$ 施 $J$，基准情形（$z \equiv y,\; r \equiv \mathrm{refl}_y$）定义为
+    \begin{align*}
+      \alpha \cdot_R \mathrm{refl}_y
+      &:= \bigl(\mathrm{ru}(p) \cdot \alpha\bigr) \cdot \mathrm{ru}(q)^{-1} \\
+      &\phantom{:=} : p \cdot \mathrm{refl}_y = q \cdot \mathrm{refl}_y;
+    \end{align*}
+    \item \textbf{左须饰} $p \cdot_L \beta : (p \cdot r = p \cdot s)$：对自由路径 $p : x =_A y$ 施 $J$，基准情形（$y \equiv x,\; p \equiv \mathrm{refl}_x$）因 $\mathrm{refl}_x \cdot r \equiv r$ 与 $\mathrm{refl}_x \cdot s \equiv s$ 直接定义为
+    \[
+      \mathrm{refl}_x \cdot_L \beta := \beta : \mathrm{refl}_x \cdot r = \mathrm{refl}_x \cdot s.
+    \]
+  \end{itemize}
+
+  \item \textbf{水平复合与弱互换律}：定义两种 2-路径水平复合（类型均为 $p \cdot r = q \cdot s$）：
+  \begin{align*}
+    \alpha \star \beta &:= (\alpha \cdot_R r) \cdot (q \cdot_L \beta), \\
+    \alpha \star' \beta &:= (p \cdot_L \beta) \cdot (\alpha \cdot_R s).
+  \end{align*}
+  声称存在 3-路径 $\mathrm{ich}(\alpha, \beta) : (\alpha \star \beta = \alpha \star' \beta)$。证明采用四重 $J$ 归纳：先对自由 2-路径 $\alpha : p = q$ 与 $\beta : r = s$ 依次施 $J$，化归为 $q \equiv p,\; \alpha \equiv \mathrm{refl}_p$ 与 $s \equiv r,\; \beta \equiv \mathrm{refl}_r$；再对自由 1-路径 $p : x =_A y$ 与 $r : y =_A z$ 依次施 $J$，化归为 $p \equiv r \equiv \mathrm{refl}_x$。此时由计算规则 $\mathrm{ru}(\mathrm{refl}_x) \equiv \mathrm{refl}_{\mathrm{refl}_x}$ 得
+  \begin{align*}
+    \mathrm{refl}_{\mathrm{refl}_x} \cdot_R \mathrm{refl}_x
+    &\equiv (\mathrm{refl}_{\mathrm{refl}_x} \cdot \mathrm{refl}_{\mathrm{refl}_x})
+            \cdot (\mathrm{refl}_{\mathrm{refl}_x})^{-1} \\
+    &\equiv \mathrm{refl}_{\mathrm{refl}_x}, \\
+    \mathrm{refl}_x \cdot_L \mathrm{refl}_{\mathrm{refl}_x}
+    &\equiv \mathrm{refl}_{\mathrm{refl}_x},
+  \end{align*}
+  故 $\mathrm{refl}_{\mathrm{refl}_x} \star \mathrm{refl}_{\mathrm{refl}_x}$ 与 $\mathrm{refl}_{\mathrm{refl}_x} \star' \mathrm{refl}_{\mathrm{refl}_x}$ 均判断归约为 $\mathrm{refl}_{\mathrm{refl}_x}$，直接由 $\mathrm{refl}_{\mathrm{refl}_{\mathrm{refl}_x}}$ 见证！
+
+  \item \textbf{特化到 $\Omega^2(A, x_0)$}：任取 $\alpha, \beta : \Omega^2(A, x_0)$（即 $p = q = r = s = \mathrm{refl}_{x_0}$）。一方面 $\mathrm{refl}_{x_0} \cdot_L \beta \equiv \beta$；另一方面由 $\mathrm{ru}(\mathrm{refl}_{x_0}) \equiv \mathrm{refl}_{\mathrm{refl}_{x_0}}$ 与判断左单位律，
+  \begin{align*}
+    \alpha \cdot_R \mathrm{refl}_{x_0}
+    &\equiv (\mathrm{refl}_{\mathrm{refl}_{x_0}} \cdot \alpha) \cdot \mathrm{refl}_{\mathrm{refl}_{x_0}} \\
+    &\equiv \alpha \cdot \mathrm{refl}_{\mathrm{refl}_{x_0}}.
+  \end{align*}
+  在类型 $\Omega(A, x_0)$ 上应用第（2）问已证的右单位律，得 3-路径
+  \begin{align*}
+    u_\alpha &:= \mathrm{ru}_{\Omega(A, x_0)}(\alpha) \\
+    &\phantom{:=} : (\alpha \cdot_R \mathrm{refl}_{x_0}) =_{\Omega^2(A, x_0)} \alpha.
+  \end{align*}
+  将 3-路径 $u_\alpha$ 分别右须饰与左须饰 $\beta$（即在类型 $\Omega(A, x_0)$ 的 2-路径上应用第~1~步的须饰构造）；注意 $\alpha \star \beta \equiv (\alpha \cdot_R \mathrm{refl}_{x_0}) \cdot \beta$ 且 $\alpha \star' \beta \equiv \beta \cdot (\alpha \cdot_R \mathrm{refl}_{x_0})$，故得两条 3-路径：
+  \begin{align*}
+    u_\alpha \cdot_R \beta &: \alpha \star \beta = \alpha \cdot \beta, \\
+    \beta \cdot_L u_\alpha &: \alpha \star' \beta = \beta \cdot \alpha.
+  \end{align*}
+  最终依次拼接三条 3-路径即得 Eckmann--Hilton 交换同伦：
+  \begin{align*}
+    \alpha \cdot \beta
+    &\xlongequal{\;(u_\alpha \cdot_R \beta)^{-1}\;} \alpha \star \beta
+     \xlongequal{\;\mathrm{ich}(\alpha, \beta)\;} \alpha \star' \beta \\
+    &\xlongequal{\;\beta \cdot_L u_\alpha\;} \beta \cdot \alpha.
+  \end{align*}
+\end{enumerate}
+由此仅凭 $J$-规则（仿照定理~\ref{thm:ch18-eckmann-hilton}）即证明 $\Omega^2(A, x_0)$ 上的路径串联在 3-路径（同伦）意义下满足交换律。
+\end{solution}
+
+\begin{solution}[18.6]
+\textbf{（1）TypeScript 外号角填补检测与 $N([2])$、$N(\Z/2\Z)$ 对比实验：}
+下面给出完整的 TypeScript 实现：沿用本章 \texttt{SimplicialSet2} 与 \texttt{FinCat} 接口，新增外号角 $\Lambda^0[2]$（给定公共起点的 $d_2 = f,\; d_1 = h$）与 $\Lambda^2[2]$（给定公共终点的 $d_0 = g,\; d_1 = h$）填补检测函数，并对 $[2] = (0 \to 1 \to 2)$ 与 $\Z/2\Z$ 运行实证对比：
+\begin{tscode}
+// 二维截断单纯集与有限范畴骨架 (续本章定义)
+interface SimplicialSet2 {
+  readonly s0: readonly string[];
+  readonly s1: readonly string[];
+  readonly s2: readonly string[];
+  d1(i: 0 | 1, e: string): string;
+  d2(i: 0 | 1 | 2, t: string): string;
+  deg0(v: string): string;
+  deg1(j: 0 | 1, e: string): string;
+}
+interface FinCat {
+  readonly objs: readonly string[];
+  readonly mors: readonly string[];
+  src(f: string): string;
+  tgt(f: string): string;
+  idOf(a: string): string;
+  comp(g: string, f: string): string;
+}
+
+function verifySimplicial2(X: SimplicialSet2): boolean {
+  for (const v of X.s0) {
+    const idv = X.deg0(v);
+    if (X.d1(0, idv) !== v || X.d1(1, idv) !== v) return false;
+    if (X.deg1(0, idv) !== X.deg1(1, idv)) return false;
+  }
+  for (const e of X.s1) {
+    const t0 = X.deg1(0, e);
+    const t1 = X.deg1(1, e);
+    if (X.d2(0, t0) !== e || X.d2(1, t0) !== e) return false;
+    if (X.d2(2, t0) !== X.deg0(X.d1(1, e))) return false;
+    if (X.d2(0, t1) !== X.deg0(X.d1(0, e))) return false;
+    if (X.d2(1, t1) !== e || X.d2(2, t1) !== e) return false;
+  }
+  for (const t of X.s2) {
+    if (X.d1(0, X.d2(1, t)) !== X.d1(0, X.d2(0, t))) return false;
+    if (X.d1(0, X.d2(2, t)) !== X.d1(1, X.d2(0, t))) return false;
+    if (X.d1(1, X.d2(2, t)) !== X.d1(1, X.d2(1, t))) return false;
+  }
+  return true;
+}
+
+function nerve2(C: FinCat): SimplicialSet2 {
+  const s2: string[] = [];
+  for (const f of C.mors) {
+    for (const g of C.mors) {
+      if (C.tgt(f) === C.src(g)) s2.push(`${f};${g}`);
+    }
+  }
+  return {
+    s0: C.objs, s1: C.mors, s2,
+    d1: (i, e) => (i === 0 ? C.tgt(e) : C.src(e)),
+    d2: (i, t) => {
+      const [f, g] = t.split(";");
+      return i === 2 ? f : i === 0 ? g : C.comp(g, f);
+    },
+    deg0: (v) => C.idOf(v),
+    deg1: (j, e) =>
+      j === 0 ? `${C.idOf(C.src(e))};${e}`
+              : `${e};${C.idOf(C.tgt(e))}`,
+  };
+}
+
+function classifyInnerHorns(X: SimplicialSet2): string {
+  let allUnique = true;
+  for (const f of X.s1) {
+    for (const g of X.s1) {
+      if (X.d1(0, f) !== X.d1(1, g)) continue;
+      const n = X.s2.filter(
+        (t) => X.d2(2, t) === f && X.d2(0, t) === g
+      ).length;
+      if (n === 0) return "incomplete";
+      if (n > 1) allUnique = false;
+    }
+  }
+  return allUnique ? "nerve-unique" : "quasicat-exists";
+}
+
+// 外号角 Lambda0[2] (给 d2=f, d1=h) 与 Lambda2[2] (给 d0=g, d1=h)
+function outerHorn0Fillers(
+  X: SimplicialSet2, f: string, h: string
+): string[] {
+  if (X.d1(1, f) !== X.d1(1, h)) return [];
+  return X.s2.filter(
+    (t) => X.d2(2, t) === f && X.d2(1, t) === h
+  );
+}
+
+function outerHorn2Fillers(
+  X: SimplicialSet2, g: string, h: string
+): string[] {
+  if (X.d1(0, g) !== X.d1(0, h)) return [];
+  return X.s2.filter(
+    (t) => X.d2(0, t) === g && X.d2(1, t) === h
+  );
+}
+
+function inspectOuterHorns(X: SimplicialSet2) {
+  const missing0: string[] = [];
+  const missing2: string[] = [];
+  for (const e of X.s1) {
+    for (const h of X.s1) {
+      if (X.d1(1, e) === X.d1(1, h)) {
+        if (outerHorn0Fillers(X, e, h).length === 0)
+          missing0.push(`(${e},${h})`);
+      }
+      if (X.d1(0, e) === X.d1(0, h)) {
+        if (outerHorn2Fillers(X, e, h).length === 0)
+          missing2.push(`(${e},${h})`);
+      }
+    }
+  }
+  return {
+    kanOuterOk: missing0.length === 0 && missing2.length === 0,
+    missing0,
+    missing2,
+  };
+}
+
+// 1. 三元偏序范畴 [2] = (0 -> 1 -> 2)
+const catPoset2: FinCat = {
+  objs: ["0", "1", "2"],
+  mors: ["00", "11", "22", "01", "12", "02"],
+  src: (e) => e[0],
+  tgt: (e) => e[1],
+  idOf: (a) => a + a,
+  comp: (g, f) => f[0] + g[1],
+};
+
+// 2. 二阶循环群 Z/2Z (单对象群胚)
+const catZ2: FinCat = {
+  objs: ["*"],
+  mors: ["e", "a"],
+  src: () => "*",
+  tgt: () => "*",
+  idOf: () => "e",
+  comp: (g, f) => (g === f ? "e" : "a"),
+};
+
+for (const [name, C] of [
+  ["N([2])", catPoset2],
+  ["N(Z/2Z)", catZ2],
+] as const) {
+  const N = nerve2(C);
+  console.log({
+    name,
+    valid: verifySimplicial2(N),
+    inner: classifyInnerHorns(N),
+    ...inspectOuterHorns(N),
+  });
+}
+\end{tscode}
+\textbf{实验输出与理论印证}：
+{\raggedright
+\begin{itemize}[leftmargin=1.8em]
+  \item $N([2])$ 含 10 个 2-单纯形，\texttt{verifySimplicial2} 为 \texttt{true}，\texttt{classifyInnerHorns} 返回 \texttt{"nerve-unique"}；但 \texttt{kanOuterOk} 为 \texttt{false}，存在 4 个无解 $\Lambda^0[2]$-号角 \texttt{(01,00)}, \texttt{(12,11)}, \texttt{(02,00)}, \texttt{(02,01)}（如 $0 \to 1$ 无左逆）及 4 个无解 $\Lambda^2[2]$-号角 \texttt{(01,11)}, \texttt{(12,22)}, \texttt{(02,22)}, \texttt{(02,12)}（无右逆）。
+  \item $N(\Z/2\Z)$ 含 4 个 2-单纯形，\texttt{verifySimplicial2} 为 \texttt{true}，\texttt{classifyInnerHorns} 为 \texttt{"nerve-unique"}，且 \texttt{kanOuterOk} 为 \texttt{true}（\texttt{missing0} 与 \texttt{missing2} 皆空），因每个非单位元 $a$ 皆以自身为逆，与习题~18.4（2）完全吻合。
+\end{itemize}}
+
+\textbf{（2）Haskell 中仅用 \texttt{elimJ} 实现 \texttt{cong} 及函子性／输运复合律断言：}
+\begin{haskellcode}
+{-# LANGUAGE GADTs, RankNTypes #-}
+import Data.Proxy (Proxy(..))
+
+-- 等式类型、路径归纳、输运与路径串联 (续本章定义)
+data Id a b where Refl :: Id a a
+instance Eq (Id a b) where Refl == Refl = True
+
+elimJ :: (forall x. c x x) -> Id a b -> c a b
+elimJ base Refl = base
+
+newtype Lift f a b = Lift { unLift :: f a -> f b }
+transport :: Id a b -> f a -> f b
+transport p = unLift (elimJ (Lift id) p)
+
+newtype Comp c a b = Comp { unComp :: Id b c -> Id a c }
+concatP :: Id a b -> Id b c -> Id a c
+concatP p = unComp (elimJ (Comp id) p)
+
+-- 仅用 elimJ 实现同余映射 cong (类型构造子对路径的作用)
+newtype Cong f a b = Cong { unCong :: Id (f a) (f b) }
+cong :: Id a b -> Id (f a) (f b)
+cong p = unCong (elimJ (Cong Refl) p)
+
+-- 借 Proxy 显式绑定类型构造子 f 以消除多态歧义
+congAs :: Proxy f -> Id a b -> Id (f a) (f b)
+congAs _ = cong
+
+-- 函子性断言: 保恒等路径与保串联
+lawCongId :: Proxy f -> Id a a -> Bool
+lawCongId pf p = congAs pf (asTypeOf Refl p) == Refl
+
+lawCongComp :: Proxy f -> Id a b -> Id b c -> Bool
+lawCongComp pf p q =
+  congAs pf (concatP p q)
+    == concatP (congAs pf p) (congAs pf q)
+
+-- 输运律断言: 单位律与复合律 (外延求值比较)
+lawTransportId :: Eq (f a) => f a -> Bool
+lawTransportId x = transport Refl x == x
+
+lawTransportComp
+  :: Eq (f c) => Id a b -> Id b c -> f a -> Bool
+lawTransportComp p q x =
+  transport (concatP p q) x == (transport q . transport p) x
+
+main :: IO ()
+main = do
+  let r = Refl :: Id Int Int
+  let pM = Proxy :: Proxy Maybe
+  let pL = Proxy :: Proxy []
+  print (lawCongId pM r, lawCongComp pM r r)
+  print (lawCongId pL r, lawCongComp pL r r)
+  print (lawTransportId (Just (42 :: Int)))
+  print (lawTransportComp r r (Just 42))
+  print (lawTransportComp r r [1, 2, 3])
+\end{haskellcode}
+\textbf{运行结果与类型论阐释}：\texttt{main} 的五组断言全部输出 \texttt{True}。更深层地，即使在舍弃 UIP 的完整 HoTT 中，对自由路径 $p$ 施路径归纳 $J$（令 $p \equiv \mathrm{refl}$），两定律亦判断归约为 $\mathrm{cong}(q) \equiv \mathrm{refl} \cdot \mathrm{cong}(q)$ 与 $\mathrm{transport}(q, x) \equiv \mathrm{transport}(q, \id(x))$，表明类型族对路径的同余与输运作用天然是 $\infty$-群胚间的函子！
+\end{solution}

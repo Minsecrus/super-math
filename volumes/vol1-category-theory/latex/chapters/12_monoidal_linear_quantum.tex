@@ -1,0 +1,542 @@
+\chapter{幺半范畴、弦图演算、线性逻辑与量子过程}\label{ch:12}
+
+\begin{intuition}[从一维串行到二维并行：张量、资源与图形演算]
+  回顾前十一章的旅程，我们几乎一直在一维时间轴上工作：态射只能首尾相接地串行复合（$g \circ f$），而当需要同时打包多个对象时，我们依赖的总是具有投影与复制能力的笛卡尔积 $(A \times B, 1)$。然而，一旦走出集合与经典逻辑的舒适区，无论是在线性代数（向量空间的张量积 $V \otimes_k W$）、资源敏感编程（Rust 的所有权与移动语义），还是在量子物理（不可克隆的量子态与纠缠电路）中，系统都要求我们同时具备\textbf{串行复合 $\circ$}与\textbf{并行张量 $\otimes$}，却又严禁随意“免费复制或丢弃”数据！
+
+  这正是\textbf{幺半范畴（monoidal category）}登场的时刻：它把“并行组合”抽象为公理化的张量双函子，借助 Mac Lane 相干定理催生了如电路般直观的\textbf{弦图（string diagrams）}；进一步添上闭结构、编织、对偶与匕首对合后，我们便在同一个范畴框架内一举贯通函数式编程的 \texttt{Applicative}、Girard 线性逻辑、Rust 线性类型与量子隐形传态协议。
+\end{intuition}
+
+% ============================================================================
+\section{幺半范畴、Mac Lane 相干定理与弦图演算}\label{sec:ch12-monoidal}
+
+在普通集合或第~\ref{ch:9}~章的笛卡尔闭范畴中，我们常使用笛卡尔积 $(A \times B, 1)$ 来表述群、幺半群等代数结构。但仔细审视便会发现：定义幺半群的结合律与单位律根本不需要投影 $\pi_1, \pi_2$ 或对角复制 $\Delta$，只需要一个在同构意义下满足结合律与单位律的“并行配对”双函子 $\otimes$。
+
+\begin{definition}[幺半范畴与对称幺半范畴]\label{def:ch12-monoidal}
+  \idxtarget{idx:monoidal_cat}一个\textbf{幺半范畴（monoidal category）} $(\cat{C}, \otimes, I, \alpha, \lambda, \rho)$ 由以下数据构成：
+  \begin{itemize}[leftmargin=1.8em]
+    \item 范畴 $\cat{C}$、双函子 $\otimes : \cat{C} \times \cat{C} \to \cat{C}$（\textbf{张量积}）及单位对象 $I \in \Obj(\cat{C})$；
+    \item 三族自然同构——\textbf{结合子} $\alpha_{A,B,C} : (A \otimes B) \otimes C \xrightarrow{\iso} A \otimes (B \otimes C)$ 与\textbf{左、右单位子} $\lambda_A : I \otimes A \xrightarrow{\iso} A$、$\rho_A : A \otimes I \xrightarrow{\iso} A$，
+  \end{itemize}
+  满足\textbf{五边形公理（Pentagon Axiom）}与\textbf{三角形公理（Triangle Axiom）}：
+  \[
+  \begin{adjustbox}{max width=\linewidth}
+  \begin{tikzcd}[column sep=1.1em, row sep=2.0em]
+    & {((A \otimes B) \otimes C) \otimes D} \ar[dl, "{\alpha_{A,B,C} \otimes \id_D}"'] \ar[dr, "{\alpha_{A\otimes B, C, D}}"] & \\
+    {(A \otimes (B \otimes C)) \otimes D} \ar[d, "{\alpha_{A, B\otimes C, D}}"'] & & {(A \otimes B) \otimes (C \otimes D)} \ar[d, "{\alpha_{A, B, C\otimes D}}"] \\
+    {A \otimes ((B \otimes C) \otimes D)} \ar[rr, "{\id_A \otimes \alpha_{B,C,D}}"'] & & {A \otimes (B \otimes (C \otimes D))}
+  \end{tikzcd}
+  \end{adjustbox}
+  \]
+  \[
+  \begin{adjustbox}{max width=\linewidth}
+  \begin{tikzcd}[column sep=2.2em]
+    {(A \otimes I) \otimes B} \ar[rr, "{\alpha_{A,I,B}}"] \ar[dr, "{\rho_A \otimes \id_B}"'] & & {A \otimes (I \otimes B)} \ar[dl, "{\id_A \otimes \lambda_B}"] \\
+    & {A \otimes B} &
+  \end{tikzcd}
+  \end{adjustbox}
+  \]
+  若 $\alpha, \lambda, \rho$ 皆为恒等态射，称其为\textbf{严格幺半范畴}。若还配备自然同构 $\gamma_{A,B} : A \otimes B \xrightarrow{\iso} B \otimes A$ 满足对合律 $\gamma_{B,A} \circ \gamma_{A,B} = \id_{A \otimes B}$、单位相容 $\lambda_A \circ \gamma_{A,I} = \rho_A$ 与六边形公理（见第~\ref{sec:ch12-rigid-quantum}~节），则称为\textbf{对称幺半范畴（SMC）}。
+\end{definition}
+
+\begin{definition}[内部幺半群对象与余幺半群对象]\label{def:ch12-monoid-object}
+  在幺半范畴 $(\cat{C}, \otimes, I, \alpha, \lambda, \rho)$ 中，一个\textbf{幺半群对象（monoid object）}是三元组 $(M, \mu : M \otimes M \to M,\; \eta : I \to M)$，满足结合律与单位律：
+  \begin{align*}
+    \mu \circ (\mu \otimes \id_M) &= \mu \circ (\id_M \otimes \mu) \circ \alpha_{M,M,M}, \\
+    \mu \circ (\eta \otimes \id_M) &= \lambda_M, \qquad \mu \circ (\id_M \otimes \eta) = \rho_M.
+  \end{align*}
+  幺半群同态 $h : M \to M'$ 满足 $h \circ \mu = \mu' \circ (h \otimes h)$ 与 $h \circ \eta = \eta'$。对偶地，\textbf{余幺半群对象} $(C, \Delta : C \to C \otimes C,\; \varepsilon : C \to I)$ 即 $\cat{C}\op$ 中的幺半群对象。
+\end{definition}
+
+\begin{example}[经典幺半范畴与“单子即自函子范畴中的幺半群”]\label{ex:ch12-monoidal-examples}
+  \begin{enumerate}[leftmargin=2em]
+    \item \textbf{笛卡尔与余笛卡尔幺半范畴}：任意具有限积的范畴 $(\cat{C}, \times, 1)$（如 $\Set, \Top, \Cat$）及具有限余积的 $(\cat{C}, \amalg, 0)$ 都是对称幺半范畴。$(\Set, \times, 1)$ 中的幺半群对象即普通幺半群，$(\Top, \times, 1)$ 中是拓扑幺半群，$(\Cat, \times, \mathbf{1})$ 中是严格幺半范畴。
+    \item \textbf{线性张量积}：$(\Vect_k, \otimes_k, k)$ 与对交换环 $R$ 的 $(\Mod_R, \otimes_R, R)$ 是非笛卡尔的对称幺半范畴；其内部幺半群对象分别是结合有单位的\textbf{$k$-代数}与\textbf{$R$-代数}（在 $(\Ab, \otimes_\Z, \Z)$ 中即有单位环）。
+    \item \textbf{自函子范畴与单子}：对任意范畴 $\cat{C}$，自函子范畴 $([\cat{C}, \cat{C}], \circ, \id_{\cat{C}})$ 以函子复合 $\circ$ 为张量积（态射上即水平复合 $*$）、以 $\id_{\cat{C}}$ 为单位对象，构成\textbf{严格非对称}幺半范畴。将定义~\ref{def:ch12-monoid-object}~套入其中：自函子 $T : \cat{C} \to \cat{C}$ 配备自然变换 $\mu : T \circ T \Rightarrow T$ 与 $\eta : \id_{\cat{C}} \Rightarrow T$，满足
+    \[
+      \mu \cdot (\mu * \id_T) = \mu \cdot (\id_T * \mu), \qquad
+      \mu \cdot (\eta * \id_T) = \id_T = \mu \cdot (\id_T * \eta).
+    \]
+    在分量 $X \in \cat{C}$ 上恰为 $\mu_X \circ \mu_{TX} = \mu_X \circ T(\mu_X)$ 与 $\mu_X \circ \eta_{TX} = \id_{TX} = \mu_X \circ T(\eta_X)$——这正是第~\ref{ch:7}~章的\textbf{单子（monad）}！由此得证 Mac Lane 的传世名言：\textbf{单子不过是自函子范畴中的幺半群对象}。
+  \end{enumerate}
+\end{example}
+
+四重张量有 5 种加括号方式，五边形公理保证两条路径相等；那 5 个、100 个对象加括号与消去 $I$ 时，会不会冒出无穷多条新相干公理？1963 年 Mac Lane 与 Kelly 给出了堪称解放的回答。
+
+\begin{theorem}[Mac Lane--Kelly 相干定理]\label{thm:ch12-maclane-coherence}
+  \idxtarget{idx:coherence_thm}在任意幺半范畴中，凡是由结合子 $\alpha$、单位子 $\lambda, \rho$ 及其逆经 $\otimes$ 与 $\circ$ 构造出来的“形式交换图”必然自动交换。等价地，\textbf{每一个幺半范畴 $\cat{C}$ 都幺半等价于一个严格幺半范畴 $\cat{C}^{\mathrm{st}}$}。
+\end{theorem}
+
+\begin{proof}[核心证明思路（米田式严格化）]
+  将群论的 Cayley 嵌入 $m \mapsto (m \cdot -)$ 提升一维，考察\textbf{右 $\cat{C}$-模自函子}范畴 $\End_{\cat{C}}(\cat{C})$：对象为配对 $(F, \theta)$，其中 $F : \cat{C} \to \cat{C}$ 为函子，$\theta_{Y,Z} : F(Y) \otimes Z \xrightarrow{\iso} F(Y \otimes Z)$ 为自然同构，满足模结合相干图 $\theta_{Y, Z\otimes W} \circ \alpha_{FY,Z,W} = F(\alpha_{Y,Z,W}) \circ \theta_{Y\otimes Z, W} \circ (\theta_{Y,Z} \otimes \id_W)$。复合 $(F, \theta) \circ (G, \psi) := (F \circ G,\; F(\psi) \circ \theta_{G-, -})$ 满足\textbf{严格结合律与严格单位律}，故 $\End_{\cat{C}}(\cat{C})$ 为严格幺半范畴。
+
+  定义左张量函子 $L : \cat{C} \to \End_{\cat{C}}(\cat{C})$，$L_X := (X \otimes -,\; \alpha_{X,-,-})$。五边形公理保证 $\alpha_{X,-,-}$ 满足模结合相干条件，且诱导强幺半结构：$\phi_{X,Y} = \alpha_{X,Y,-}^{-1} : L_X \circ L_Y \xrightarrow{\iso} L_{X \otimes Y}$（由五边形公理验证其为模态射并满足结合相干）以及 $\phi_0 = \lambda^{-1} : \id_{\cat{C}} \xrightarrow{\iso} L_I$（由五边形与三角形公理共同导出的 $\lambda_{Y\otimes Z}\circ\alpha_{I,Y,Z}=\lambda_Y\otimes\id_Z$ 保证模相容）。更关键的是 $L$ \textbf{全忠实}：任给模自然变换 $\tau : L_X \Rightarrow L_Y$，在 $I$ 处求值即得唯一态射 $f = \rho_Y \circ \tau_I \circ \rho_X^{-1} : X \to Y$，并由模自然性反推 $\tau_Z = f \otimes \id_Z$。取 $L$ 的本质像作为严格幺半子范畴 $\cat{C}^{\mathrm{st}} \subseteq \End_{\cat{C}}(\cat{C})$，便得强幺半等价 $\cat{C} \eqv \cat{C}^{\mathrm{st}}$。由于 $\cat{C}^{\mathrm{st}}$ 中一切形式结构图皆由恒等态射组成从而平凡交换，经由全忠实强幺半等价映回 $\cat{C}$，任意形式结构图必然交换。
+\end{proof}
+
+\idxtarget{idx:string_diagram}得益于相干定理，我们可以安全省去多重括号，自由书写 $A \otimes B \otimes C$，并引入普通交换图的 Poincaré 对偶——\textbf{弦图（string diagrams）}：\textbf{对象画成导线，态射画成方框，单位对象 $I$ 画成空白，复合 $\circ$ 画成左右串联，张量积 $\otimes$ 画成上下并联}。此时双函子互换律
+\[
+  (g_1 \otimes g_2) \circ (f_1 \otimes f_2) = (g_1 \circ f_1) \otimes (g_2 \circ f_2)
+\]
+化为极简的拓扑直觉：\textbf{沿导线左右滑动互不相连的方框，保持拓扑连通性不变，即得完全相等的态射}。
+
+% @md-diagram-start
+% ```mermaid
+% flowchart LR
+%     inA((A)) --> f1["f1"]
+%     f1 -->|"B"| g1["g1"]
+%     g1 --> outC((C))
+%     inD((D)) --> f2["f2"]
+%     f2 -->|"E"| g2["g2"]
+%     g2 --> outF((F))
+% ```
+% @md-diagram-end
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[>=Stealth, thick, box/.style={draw=catNavy, fill=catBgThm, rounded corners=3pt, minimum width=0.88cm, minimum height=0.56cm, font=\small\bfseries}]
+  \draw[dashed, catTeal] (0.90, 1.20) -- (0.90, -1.20);
+  \node[box] (f1) at (0, 0.62) {$f_1$};
+  \node[box] (f2) at (0, -0.62) {$f_2$};
+  \node[box] (g1) at (1.80, 0.62) {$g_1$};
+  \node[box] (g2) at (1.80, -0.62) {$g_2$};
+  \draw[catSlate] (-0.85, 0.62) node[left] {$A$} -- (f1.west);
+  \draw[catSlate] (f1.east) -- node[above=2pt, font=\scriptsize, fill=white, inner sep=1pt] {$B$} (g1.west);
+  \draw[catSlate] (g1.east) -- (2.65, 0.62) node[right] {$C$};
+  \draw[catSlate] (-0.85, -0.62) node[left] {$D$} -- (f2.west);
+  \draw[catSlate] (f2.east) -- node[below=2pt, font=\scriptsize, fill=white, inner sep=1pt] {$E$} (g2.west);
+  \draw[catSlate] (g2.east) -- (2.65, -0.62) node[right] {$F$};
+  \node[font=\footnotesize\color{catTeal}] at (0.90, -1.46) {先并联再串联：$(g_1 \otimes g_2) \circ (f_1 \otimes f_2)$};
+  \node[font=\Large\bfseries, catNavy] at (3.62, 0) {$=$};
+  \draw[dashed, catAmber] (4.40, 0) -- (8.05, 0);
+  \node[box] (f1r) at (5.32, 0.62) {$f_1$};
+  \node[box] (g1r) at (7.12, 0.62) {$g_1$};
+  \node[box] (f2r) at (5.32, -0.62) {$f_2$};
+  \node[box] (g2r) at (7.12, -0.62) {$g_2$};
+  \draw[catSlate] (4.47, 0.62) node[left] {$A$} -- (f1r.west);
+  \draw[catSlate] (f1r.east) -- node[above=2pt, font=\scriptsize] {$B$} (g1r.west);
+  \draw[catSlate] (g1r.east) -- (7.97, 0.62) node[right] {$C$};
+  \draw[catSlate] (4.47, -0.62) node[left] {$D$} -- (f2r.west);
+  \draw[catSlate] (f2r.east) -- node[below=2pt, font=\scriptsize] {$E$} (g2r.west);
+  \draw[catSlate] (g2r.east) -- (7.97, -0.62) node[right] {$F$};
+  \node[font=\footnotesize\color{catAmber}] at (6.22, -1.46) {先串联再并联：$(g_1 \circ f_1) \otimes (g_2 \circ f_2)$};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
+% ============================================================================
+\section{幺半函子与 \texorpdfstring{\texttt{Applicative}}{Applicative} 应用函子}\label{sec:ch12-monoidal-functors}
+
+幺半范畴之间保持张量结构的态射称为\textbf{幺半函子}。将结构同构放宽为单向态射所得的 \textbf{Lax 幺半函子}，竟然在函数式编程中化身为人尽皆知的 \texttt{Applicative}！
+
+\begin{definition}[Lax、Oplax、强幺半函子与幺半自然变换]\label{def:ch12-monoidal-functor}
+  \idxtarget{idx:lax_monoidal_functor}设 $(\cat{C}, \otimes, I, \alpha, \lambda, \rho)$ 与 $(\cat{D}, \otimes', I', \alpha', \lambda', \rho')$ 为幺半范畴。一个\textbf{Lax 幺半函子} $(F, \phi, \phi_0) : \cat{C} \to \cat{D}$ 由函子 $F : \cat{C} \to \cat{D}$、单位态射 $\phi_0 : I' \to F(I)$ 与自然变换族 $\phi_{A,B} : F(A) \otimes' F(B) \to F(A \otimes B)$ 构成，满足结合相干六边形与左右单位相干方块：
+  \[
+  \begin{adjustbox}{max width=\linewidth}
+  \begin{tikzcd}[column sep=3.4em, row sep=1.5em]
+    {(FA \otimes' FB) \otimes' FC} \ar[r, "{\alpha'_{FA,FB,FC}}"] \ar[d, "{\phi_{A,B} \otimes' \id_{FC}}"'] & {FA \otimes' (FB \otimes' FC)} \ar[d, "{\id_{FA} \otimes' \phi_{B,C}}"] \\
+    {F(A \otimes B) \otimes' FC} \ar[d, "{\phi_{A\otimes B, C}}"'] & {FA \otimes' F(B \otimes C)} \ar[d, "{\phi_{A, B\otimes C}}"] \\
+    {F((A \otimes B) \otimes C)} \ar[r, "{F(\alpha_{A,B,C})}"'] & {F(A \otimes (B \otimes C))}
+  \end{tikzcd}
+  \end{adjustbox}
+  \]
+  \vspace{-5pt}
+  \[
+  \begin{adjustbox}{max width=\linewidth}
+  \begin{tikzcd}[column sep=3.0em, row sep=1.4em]
+    {I' \otimes' FA} \ar[r, "{\phi_0 \otimes' \id}"] \ar[d, "{\lambda'_{FA}}"'] & {F(I) \otimes' FA} \ar[d, "{\phi_{I,A}}"] \\
+    {FA} & {F(I \otimes A)} \ar[l, "{F(\lambda_A)}"]
+  \end{tikzcd}
+  \hspace{2.2em}
+  \begin{tikzcd}[column sep=3.0em, row sep=1.4em]
+    {FA \otimes' I'} \ar[r, "{\id \otimes' \phi_0}"] \ar[d, "{\rho'_{FA}}"'] & {FA \otimes' F(I)} \ar[d, "{\phi_{A,I}}"] \\
+    {FA} & {F(A \otimes I)} \ar[l, "{F(\rho_A)}"]
+  \end{tikzcd}
+  \end{adjustbox}
+  \]
+  若 $\phi_0, \phi_{A,B}$ 反向（$F(I) \to I'$、$F(A \otimes B) \to FA \otimes' FB$），称为 \textbf{Oplax 幺半函子}；若皆为同构，称为\textbf{强幺半函子}；若皆为恒等，称为\textbf{严格幺半函子}。对称情形下若满足 $\phi_{B,A} \circ \gamma'_{FA,FB} = F(\gamma_{A,B}) \circ \phi_{A,B}$，则称\textbf{对称 Lax 幺半函子}。两个 Lax 幺半函子间的\textbf{幺半自然变换} $\tau : F \Rightarrow G$ 要求 $\tau_I \circ \phi_0 = \psi_0$ 与 $\tau_{A\otimes B} \circ \phi_{A,B} = \psi_{A,B} \circ (\tau_A \otimes' \tau_B)$。
+\end{definition}
+
+\begin{proposition}[Lax 幺半函子保持内部幺半群对象]\label{prop:ch12-lax-preserves-monoids}
+  设 $(F, \phi, \phi_0) : \cat{C} \to \cat{D}$ 为 Lax 幺半函子。若 $(M, \mu, \eta)$ 是 $\cat{C}$ 中的幺半群对象，则 $(F(M), \mu_F, \eta_F)$ 是 $\cat{D}$ 中的幺半群对象，其中 $\mu_F := F(\mu) \circ \phi_{M,M}$、$\eta_F := F(\eta) \circ \phi_0$；且 $F$ 保持幺半群同态，诱导函子 $\Mon(F) : \Mon(\cat{C}) \to \Mon(\cat{D})$。
+\end{proposition}
+
+\begin{proof}
+  依次利用 $\phi$ 的自然性、$M$ 的结合律、$F$ 的结合相干六边形及 $\phi$ 的自然性验证结合律：
+  \begin{align*}
+    \mu_F \circ (\mu_F \otimes' \id_{FM})
+    &= F(\mu \circ (\mu \otimes \id_M)) \circ \phi_{M\otimes M, M} \circ (\phi_{M,M} \otimes' \id_{FM}) \\
+    &= F(\mu \circ (\id_M \otimes \mu) \circ \alpha_{M,M,M}) \circ \phi_{M\otimes M, M} \circ (\phi_{M,M} \otimes' \id_{FM}) \\
+    &= F(\mu) \circ F(\id_M \otimes \mu) \circ \phi_{M, M\otimes M} \circ (\id_{FM} \otimes' \phi_{M,M}) \circ \alpha' \\
+    &= F(\mu) \circ \phi_{M,M} \circ (\id_{FM} \otimes' F(\mu)) \circ (\id_{FM} \otimes' \phi_{M,M}) \circ \alpha' \\
+    &= \mu_F \circ (\id_{FM} \otimes' \mu_F) \circ \alpha'_{FM,FM,FM}.
+  \end{align*}
+  左单位律（右单位律对称）由 $\phi$ 的自然性、$M$ 的左单位律与 $F$ 的左单位方块立得：
+  \begin{align*}
+    \mu_F \circ (\eta_F \otimes' \id_{FM})
+    &= F(\mu \circ (\eta \otimes \id_M)) \circ \phi_{I,M} \circ (\phi_0 \otimes' \id_{FM}) \\
+    &= F(\lambda_M) \circ \phi_{I,M} \circ (\phi_0 \otimes' \id_{FM}) = \lambda'_{FM}.
+  \end{align*}
+  对幺半群同态 $h : M \to M'$，由 $\phi$ 的自然性得 $F(h) \circ \mu_F = F(\mu' \circ (h \otimes h)) \circ \phi_{M,M} = \mu'_F \circ (Fh \otimes' Fh)$ 及 $F(h) \circ \eta_F = F(h \circ \eta) \circ \phi_0 = \eta'_F$。
+\end{proof}
+
+由此立刻看到：代数拓扑中带 Künneth 映射的同调函子自动把微分分次代数映为分次代数，而 Haskell 中的任意 \texttt{Applicative}（如 \texttt{Maybe}、\texttt{IO}）都能自动把 \texttt{Monoid a} 提升为 \texttt{Monoid (f a)}！背后正是下述核心定理。
+
+\begin{theorem}[应用函子 \texttt{Applicative} 与（张量强）Lax 幺半函子的等价]\label{thm:ch12-applicative-lax}
+  \idxtarget{idx:applicative_functor}在笛卡尔闭范畴 $(\Set, \times, 1)$（及理想化类型范畴 $\Hask$）中，以下两种赋予自函子 $F : \Set \to \Set$ 的结构\textbf{一一对应且完全等价}：
+  \begin{enumerate}[leftmargin=2em]
+    \item \textbf{Lax 幺半结构} $(\mathrm{unit} : 1 \to F(1),\; \mathrm{mult}_{A,B} : FA \times FB \to F(A \times B))$，满足定义~\ref{def:ch12-monoidal-functor}~的结合律与左右单位律；
+    \item \textbf{应用函子（\texttt{Applicative}）结构} $(\mathrm{pure}_A : A \to FA,\; \circledast_{A,B} : F(B^A) \times FA \to FB)$，满足函子相容律 $F(f)(v) = \mathrm{pure}(f) \circledast v$（等价于 $\mathrm{pure}$ 的自然性与 $\circledast$ 的自然/双自然性）及四条应用法则（记 $\circledast$ 左结合）：
+    \begin{itemize}[leftmargin=1.6em]
+      \item 恒等律 $\mathrm{pure}(\id_A) \circledast v = v$，\quad 同态律 $\mathrm{pure}(f) \circledast \mathrm{pure}(a) = \mathrm{pure}(f(a))$；
+      \item 互换律 $u \circledast \mathrm{pure}(a) = \mathrm{pure}(\lambda f.\, f(a)) \circledast u$；
+      \item 复合律 $\mathrm{pure}(\circ) \circledast u \circledast v \circledast w = u \circledast (v \circledast w)$。
+    \end{itemize}
+  \end{enumerate}
+  \idxtarget{idx:closed_monoidal_cat}（注：在一般对称闭幺半范畴 $\cat{V}$ 中，对应对象是\textbf{张量强 Lax 幺半函子}；在 $\Set$ 中，每个函子自动携带唯一张量强度 $\mathrm{st}_{A,B}(a, fb) = F(\lambda b.\,(a, b))(fb)$。）
+\end{theorem}
+
+\begin{proof}
+  记 $\mathrm{const}_a : 1 \to A$ 为 $* \mapsto a$，$\ev : B^A \times A \to B$ 为 $(f, a) \mapsto f(a)$，$\mathrm{pair} : A \to (A \times B)^B$ 为 $a \mapsto (\lambda b.\, (a, b))$。建立显式双向转换：
+  \begin{align*}
+    \mathrm{pure}_A(a) &:= F(\mathrm{const}_a)(\mathrm{unit}(*)), &
+    ff \circledast fa &:= F(\ev)(\mathrm{mult}(ff, fa)); \\
+    \mathrm{unit}(*) &:= \mathrm{pure}_1(*), &
+    \mathrm{mult}(fa, fb) &:= (\mathrm{pure}(\mathrm{pair}) \circledast fa) \circledast fb.
+  \end{align*}
+  由函子相容律 $\mathrm{pure}(f) \circledast fa = F(f)(fa)$，立得 $\mathrm{mult}(fa, fb) = F(\mathrm{pair})(fa) \circledast fb$，且结合同态律与复合/互换律自动推出 $\mathrm{pure}$ 与 $\mathrm{mult}$ 的自然性。
+
+  \textbf{第一步：互逆性。}由 $(\mathrm{unit}, \mathrm{mult})$ 转 $(\mathrm{pure}, \circledast)$ 再转回：$\mathrm{unit}'(*) = F(\id_1)(\mathrm{unit}(*)) = \mathrm{unit}(*)$；又由 $\mathrm{mult}$ 的自然性与 $\ev \circ (\mathrm{pair} \times \id_B) = \id_{A \times B}$：
+  \[
+    \mathrm{mult}'(fa, fb) = F(\ev \circ (\mathrm{pair} \times \id_B))(\mathrm{mult}(fa, fb)) = \mathrm{mult}(fa, fb).
+  \]
+  反之，由 $(\mathrm{pure}, \circledast)$ 转回：由 $\mathrm{pure}$ 自然性得 $\mathrm{pure}'(a) = F(\mathrm{const}_a)(\mathrm{pure}_1(*)) = \mathrm{pure}_A(a)$；结合 $F(g)(x) = \mathrm{pure}(g) \circledast x$ 与复合律，
+  \begin{align*}
+    ff \circledast' fa
+    &= \mathrm{pure}(\ev) \circledast (\mathrm{pure}(\mathrm{pair}) \circledast ff \circledast fa) \\
+    &= \mathrm{pure}(\lambda f.\,\lambda a.\, \ev(f, a)) \circledast ff \circledast fa
+     = \mathrm{pure}(\id_{B^A}) \circledast ff \circledast fa = ff \circledast fa.
+  \end{align*}
+
+  \textbf{第二步：法则等价性。}记 $u_0 = \mathrm{unit}(*)$。由 Lax 幺半法则推 \texttt{Applicative}：
+  \begin{itemize}[leftmargin=1.6em]
+    \item \emph{恒等律}：
+    \begin{align*}
+      \mathrm{pure}(\id_A) \circledast v
+      &= F\bigl(\ev \circ (\mathrm{const}_{\id_A} \times \id_A)\bigr)\bigl(\mathrm{mult}(u_0, v)\bigr) \\
+      &= F(\lambda_A)\bigl(\mathrm{mult}(u_0, v)\bigr) = v;
+    \end{align*}
+    \item \emph{同态律}：
+    \begin{align*}
+      \mathrm{pure}(f) \circledast \mathrm{pure}(a)
+      &= F(\mathrm{const}_{f(a)} \circ \lambda_1)\bigl(\mathrm{mult}(u_0, u_0)\bigr) \\
+      &= F(\mathrm{const}_{f(a)})(u_0) = \mathrm{pure}(f(a));
+    \end{align*}
+    \item \emph{函子相容律}、\emph{互换律}与\emph{复合律}分别直接由左右单位方块与结合六边形推出（详验见习题 12.3）。
+  \end{itemize}
+  反向地，由 \texttt{Applicative} 推 Lax 幺半法则：例如左单位律为
+  \begin{align*}
+    F(\lambda_A)(\mathrm{mult}(\mathrm{pure}(*), fa))
+    &= F(\lambda_A)(\mathrm{pure}(\lambda a.\,(*, a)) \circledast fa) \\
+    &= F(\lambda_A \circ (\lambda a.\,(*, a)))(fa) = fa,
+  \end{align*}
+  右单位律由互换律推出，结合六边形由复合律反复展开即得。
+\end{proof}
+
+这一等价道破了 \texttt{Applicative} 的本质：相比需要动态依赖前一步结果的 \texttt{Monad}，\texttt{Applicative} 捕捉的正是\textbf{静态可并行的效应张量汇总}（$\mathrm{mult} : FA \times FB \to F(A \times B)$）！
+
+% ============================================================================
+\section{闭幺半范畴、线性逻辑与资源敏感类型}\label{sec:ch12-closed-linear}
+
+把第~\ref{ch:9}~章笛卡尔闭范畴中的积 $\times$ 替换为一般对称张量积 $\otimes$，便迈入\textbf{闭幺半范畴}与\textbf{线性逻辑}的疆域。
+
+\begin{definition}[对称闭幺半范畴]\label{def:ch12-closed-monoidal}
+  称对称幺半范畴 $(\cat{C}, \otimes, I, \gamma)$ 为\textbf{对称闭幺半范畴}，若对每个对象 $A \in \Obj(\cat{C})$，函子 $(- \otimes A) : \cat{C} \to \cat{C}$ 均存在右伴随 $[A, -] : \cat{C} \to \cat{C}$（\textbf{内部态射对象 internal hom}），即存在关于 $X, B$ 自然的\textbf{张量--Hom 伴随}双射：
+  \[
+    \cat{C}(X \otimes A, B) \;\iso\; \cat{C}(X, [A, B]).
+  \]
+  该伴随的余单位称为\textbf{内部求值态射} $\ev_{A,B} : [A, B] \otimes A \to B$，转置态射 $\curry(f) : X \to [A, B]$ 称\textbf{线性柯里化}。（非对称情形下左右张量可分别配备左、右内部 Hom。）
+\end{definition}
+
+\begin{example}[四大经典闭幺半范畴与“非笛卡尔性”]\label{ex:ch12-closed-examples}
+  \begin{enumerate}[leftmargin=2em]
+    \item \textbf{向量空间范畴 $(\Vect_k, \otimes_k, k, \Hom_k(-,-))$}：双线性映射 $U \times V \to W$ 同时对应线性映射 $U \otimes_k V \to W$ 与 $U \to \Hom_k(V, W)$，构成原型张量--Hom 伴随。
+    \item \textbf{阿贝尔群与模范畴}：$(\Ab, \otimes_\Z, \Z, \Hom_\Z)$ 以及交换环 $R$ 上的模范畴 $(\Mod_R, \otimes_R, R, \Hom_R)$ 皆为对称闭幺半范畴。
+    \item \textbf{链复形范畴 $(\Ch_R, \otimes_R, R, \underline{\Hom}_R)$（对交换环 $R$）}：第~\ref{ch:10}~章同调代数与导出函子 $\otimes^{\mathbb{L}}, \mathbb{R}\Hom$ 的舞台。
+    \item \textbf{笛卡尔闭范畴}：$\otimes = \times$ 且 $I = 1$ 时的特例（第~\ref{ch:9}~章）。
+  \end{enumerate}
+  请留意 $(\Vect_k, \otimes_k, k)$ 与 CCC 的鸿沟：在 $\Vect_k$ 中\textbf{不存在}满足余单位律的自然对角复制 $\Delta_V : V \to V \otimes_k V$（因 $v \mapsto v \otimes v$ 是\textbf{二次映射而非线性映射}：$(\lambda v) \otimes (\lambda v) = \lambda^2(v \otimes v) \neq \lambda(v \otimes v)$），也\textbf{不存在}满足 $!_k = \id_k$ 的自然丢弃 $!_V : V \to k$。
+\end{example}
+
+1976 年 Thomas Fox 证明了一条深刻的刚性定理：一旦允许自然复制与丢弃，张量积就被迫退化为笛卡尔积！
+
+\begin{proposition}[Fox 定理：自然余幺半群迫使张量退化为积]\label{prop:ch12-fox-theorem}
+  \idxtarget{idx:fox_theorem}设 $(\cat{C}, \otimes, I, \gamma)$ 为对称幺半范畴。则 $\otimes$ 为范畴积且 $I$ 为终对象，当且仅当每个对象 $A \in \cat{C}$ 均配备余交换余幺半群结构 $(A, \Delta_A : A \to A \otimes A,\; !_A : A \to I)$，满足：
+  \begin{enumerate}[leftmargin=2em]
+    \item \textbf{自然性}：任意态射 $f : A \to B$ 皆满足 $\Delta_B \circ f = (f \otimes f) \circ \Delta_A$ 与 $!_B \circ f = !_A$；
+    \item \textbf{幺半相容性}：$!_I = \id_I$、$!_{A\otimes B} = \lambda_I \circ (!_A \otimes !_B)$，且 $\Delta_{A \otimes B} = (\id_A \otimes \gamma_{A,B} \otimes \id_B) \circ (\Delta_A \otimes \Delta_B)$。
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  ($\Rightarrow$) 当 $\otimes = \times,\; I = 1$ 时，$\Delta_A = \langle \id_A, \id_A \rangle$ 与唯一态射 $!_A : A \to 1$ 由泛性质自动满足上述条件。
+
+  ($\Leftarrow$) 先证 $I$ 为终对象：对任意 $f : A \to I$，由 $!$ 自然性与 $!_I = \id_I$ 得 $f = !_I \circ f = !_A$，故唯一。定义投影 $\pi_1 := \rho_A \circ (\id_A \otimes !_B) : A \otimes B \to A$ 与 $\pi_2 := \lambda_B \circ (!_A \otimes \id_B) : A \otimes B \to B$。任给 $f : X \to A$、$g : X \to B$，令 $\langle f, g \rangle := (f \otimes g) \circ \Delta_X$。由 $!$ 与 $\rho$ 的自然性及右余单位律：
+  \begin{align*}
+    \pi_1 \circ \langle f, g \rangle
+    &= \rho_A \circ (f \otimes (!_B \circ g)) \circ \Delta_X
+     = \rho_A \circ (f \otimes !_X) \circ \Delta_X \\
+    &= f \circ \rho_X \circ (\id_X \otimes !_X) \circ \Delta_X = f,
+  \end{align*}
+  对称得 $\pi_2 \circ \langle f, g \rangle = g$。再证唯一性：若 $h : X \to A \otimes B$ 满足 $\pi_1 \circ h = f$ 与 $\pi_2 \circ h = g$，先由 $\Delta_{A\otimes B}$ 的幺半相容性与两个分量的余单位律（由 $\gamma$ 自然性与 $\gamma_{I,I}=\id_{I\otimes I}$ 得 $(!_B \otimes !_A)\circ\gamma_{A,B} = !_A \otimes !_B$）算出
+  \begin{align*}
+    (\pi_1 \otimes \pi_2) \circ \Delta_{A \otimes B}
+    &= (\rho_A \circ (\id_A \otimes !_A) \circ \Delta_A) \otimes (\lambda_B \circ (!_B \otimes \id_B) \circ \Delta_B) \\
+    &= \id_A \otimes \id_B = \id_{A \otimes B},
+  \end{align*}
+  于是借助 $\Delta$ 的自然性 $\Delta_{A\otimes B} \circ h = (h \otimes h) \circ \Delta_X$ 立得
+  \[
+    \langle f, g \rangle = ((\pi_1 \circ h) \otimes (\pi_2 \circ h)) \circ \Delta_X = (\pi_1 \otimes \pi_2) \circ \Delta_{A\otimes B} \circ h = h.
+  \]
+  故 $(A \otimes B, \pi_1, \pi_2)$ 确为 $A$ 与 $B$ 的范畴积。
+\end{proof}
+
+\idxtarget{idx:linear_logic}Fox 定理直击逻辑与类型系统的核心：在直觉主义逻辑中，\textbf{紧缩规则（$\Delta$）}允许随意复制前提，\textbf{弱化规则（$!$）}允许随意丢弃前提。1987 年 Girard 创立\textbf{线性逻辑（Linear Logic）}，删去无约束的紧缩与弱化，把命题重塑为\textbf{必须精确消费一次的资源}：
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{乘法连接词}：并行资源张量 $A \otimes B$、\textbf{线性蕴含 $A \mathrel{-\mkern-4.5mu\circ} B$}（即闭幺半范畴的内部态射对象 $[A, B]$：精确消耗一份 $A$ 产出一份 $B$）与单位 $I$；
+  \item \textbf{加法连接词}：积 $A \mathbin{\&} B$（外部选择：任选其一消费，不可兼得）与余积 $A \oplus B$（内部选择）；
+  \item \textbf{指数模态（Of-course 余单子）$!A$}：线性逻辑模型中的对称幺半余单子，使每个 $!A$ 携带典范余幺半群结构 $(\Delta : {!A} \to {!A} \otimes {!A},\; \varepsilon : {!A} \to I)$，对可复用数据\textbf{有控制地重启复制与丢弃}。Girard 翻译将直觉主义蕴含分解为 $(A \Rightarrow B) \equiv ({!A}) \mathrel{-\mkern-4.5mu\circ} B$（即 $!$ 的余 Kleisli 范畴重回笛卡尔闭范畴）。
+\end{itemize}
+这一理论在现代编程语言中直接落地：\textbf{Rust 所有权与移动语义}将默认非 \texttt{Copy} 值（如 \texttt{String}、\texttt{File}）建模为仿射线性资源（传值即消费所有权，编译期根除二次释放与悬垂指针），而显式的 \texttt{Copy}/\texttt{Clone} 扮演受控余单子 $!$；\textbf{Linear Haskell（\texttt{-XLinearTypes}）}则把线性函数箭头 \texttt{a \%1 -> b}（即 $A \mathrel{-\mkern-4.5mu\circ} B$）与无约束包装 \texttt{Ur a}（即 $!A$）直接写进类型系统！
+
+% ============================================================================
+\section{辫幺半范畴、刚性/紧闭范畴、匕首范畴与量子过程}\label{sec:ch12-rigid-quantum}
+
+当弦图导线进入三维空间，交叉需区分“上跨”与“下穿”，进而允许导线 U 形掉头与共轭转置，我们便步入辫幺半范畴、紧闭范畴与范畴量子力学。
+
+\begin{definition}[辫幺半范畴]\label{def:ch12-braided}
+  \idxtarget{idx:braided_monoidal_cat}\textbf{辫幺半范畴（braided monoidal category）}是配备自然同构族（\textbf{编织}）$\sigma_{A,B} : A \otimes B \xrightarrow{\iso} B \otimes A$ 的幺半范畴，满足两条\textbf{六边形公理（Hexagon Axioms）}：
+  \[
+  \begin{adjustbox}{max width=\linewidth}
+  \begin{tikzcd}[column sep=4.0em, row sep=1.6em]
+    {(A \otimes B) \otimes C} \ar[r, "{\alpha_{A,B,C}}"] \ar[d, "{\sigma_{A,B} \otimes \id_C}"'] & {A \otimes (B \otimes C)} \ar[d, "{\sigma_{A, B\otimes C}}"] \\
+    {(B \otimes A) \otimes C} \ar[d, "{\alpha_{B,A,C}}"'] & {(B \otimes C) \otimes A} \ar[d, "{\alpha_{B,C,A}}"] \\
+    {B \otimes (A \otimes C)} \ar[r, "{\id_B \otimes \sigma_{A,C}}"'] & {B \otimes (C \otimes A)}
+  \end{tikzcd}
+  \end{adjustbox}
+  \]
+  以及对偶六边形公理 $\alpha^{-1}_{C,A,B} \circ \sigma_{A \otimes B, C} \circ \alpha^{-1}_{A,B,C} = (\sigma_{A,C} \otimes \id_B) \circ \alpha^{-1}_{A,C,B} \circ (\id_A \otimes \sigma_{B,C})$。
+\end{definition}
+
+一般地 $\sigma_{B,A} \circ \sigma_{A,B} \neq \id_{A \otimes B}$，$n$ 股导线的编织生成满足 Yang--Baxter 方程（习题 12.4）的 Artin \textbf{辫群 $B_n$}，是纽结不变量、量子群表示与拓扑任意子（anyons）的代数骨架。仅当 $\sigma_{B,A} \circ \sigma_{A,B} = \id$ 时两条六边形重合，退化为\textbf{对称幺半范畴}（对称群 $S_n$）。
+
+\begin{definition}[对偶对象、刚性范畴与紧闭范畴]\label{def:ch12-rigid-compact}
+  在对称幺半范畴 $(\cat{C}, \otimes, I, \gamma)$ 中，对象 $A$ 的\textbf{对偶对象}是三元组 $(A^*, \eta_A, \varepsilon_A)$，包含\textbf{杯（cup）} $\eta_A : I \to A \otimes A^*$ 与\textbf{帽（cap）} $\varepsilon_A : A^* \otimes A \to I$，满足两条\textbf{蛇形等式（snake / yanking equations）}：
+  \[
+    (\id_A \otimes \varepsilon_A) \circ (\eta_A \otimes \id_A) = \id_A, \qquad
+    (\varepsilon_A \otimes \id_{A^*}) \circ (\id_{A^*} \otimes \eta_A) = \id_{A^*}.
+  \]
+  \idxtarget{idx:compact_closed_cat}若每个对象皆有对偶，称 $\cat{C}$ 为\textbf{紧闭范畴（compact closed category）}（非对称情形区分左右对偶，皆存在则称\textbf{刚性 / 自治范畴}）。
+\end{definition}
+
+紧闭范畴自动闭且 $[A, B] \iso A^* \otimes B$。经典实例包括：\textbf{$\FdVect_k$}（$V^* = \Hom_k(V, k)$，$\eta_V(1) = \sum_i e_i \otimes e^i$，$\varepsilon_V(\varphi \otimes v) = \varphi(v)$；注意无穷维 $\Vect_k$ 非紧闭！）、\textbf{$(\Rel, \times, 1)$}（$X^* = X$，杯帽皆为对角关系），以及 $n$-维\textbf{配边范畴 $\mathbf{Cob}_n$}（其到 $\FdVect_k$ 的对称幺半函子即拓扑量子场论 TQFT）。在弦图中，蛇形等式就是把 S 形导线一拉就直：
+
+% @md-diagram-start
+% ```mermaid
+% flowchart LR
+%     inA((A)) --> bend1["杯 η_A (I → A⊗A*)"]
+%     bend1 -->|"A*"| bend2["帽 ε_A (A*⊗A → I)"]
+%     bend2 --> outA((A))
+%     eq["等价于拉直"] --- idA["id_A : A → A"]
+% ```
+% @md-diagram-end
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[>=Stealth, thick]
+  \draw[catNavy, line width=1.1pt]
+    (-0.2, -0.75) node[left, font=\small] {$A$} -- (2.2, -0.75)
+    arc (-90:90:0.375) -- (1.2, 0.0)
+    arc (270:90:0.375) -- (3.6, 0.75) node[right, font=\small] {$A$};
+  \fill[catTeal] (0.825, 0.375) circle (2.2pt);
+  \node[left=3pt, font=\scriptsize\color{catTeal}] at (0.825, 0.375) {$\eta_A$};
+  \fill[catAmber] (2.575, -0.375) circle (2.2pt);
+  \node[right=3pt, font=\scriptsize\color{catAmber}] at (2.575, -0.375) {$\varepsilon_A$};
+  \node[above=1pt, font=\scriptsize\color{catSlate}] at (1.7, 0.0) {$A^*$};
+  \node[font=\footnotesize\color{catSlate}] at (1.7, -1.25) {$(\id_A \otimes \varepsilon_A) \circ (\eta_A \otimes \id_A)$};
+  \node[font=\Large\bfseries, catNavy] at (4.55, 0.0) {$=$};
+  \draw[catNavy, line width=1.1pt]
+    (5.5, 0.0) node[left, font=\small] {$A$} -- (8.1, 0.0) node[right, font=\small] {$A$};
+  \node[font=\footnotesize\color{catSlate}] at (6.8, -1.25) {$\id_A$（拉直蛇形线）};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
+\begin{proposition}[范畴迹、范畴维数与迹的循环性]\label{prop:ch12-categorical-trace}
+  \idxtarget{idx:categorical_trace}在紧闭范畴 $(\cat{C}, \otimes, I, \gamma)$ 中，对任意自态射 $f : A \to A$，定义其\textbf{范畴迹} $\Tr(f) \in \cat{C}(I, I)$ 与对象\textbf{范畴维数} $\dim(A)$ 为：
+  \[
+    \Tr(f) := \varepsilon_A \circ \gamma_{A, A^*} \circ (f \otimes \id_{A^*}) \circ \eta_A, \qquad
+    \dim(A) := \Tr(\id_A).
+  \]
+  （在 $\FdVect_k$ 中，$\Tr(f) = \sum_i f_{ii}$ 且 $\dim(V) = \dim_k V \in k$。）对任意 $f : A \to B$ 与 $g : B \to A$，均成立\textbf{循环不变性} $\Tr(g \circ f) = \Tr(f \circ g)$。
+\end{proposition}
+
+\begin{proof}
+  为任意 $f : A \to B$ 定义其对偶态射 $f^* := (\varepsilon_B \otimes \id_{A^*}) \circ (\id_{B^*} \otimes f \otimes \id_{A^*}) \circ (\id_{B^*} \otimes \eta_A) : B^* \to A^*$。借助互换律与蛇形等式可立得两条\textbf{滑动引理}：（1）\emph{帽滑动} $\varepsilon_A \circ (f^* \otimes \id_A) = \varepsilon_B \circ (\id_{B^*} \otimes f)$（因 $f$ 与 $\varepsilon_A$ 作用于不相交因子，换序后消去 $(\id_A \otimes \varepsilon_A) \circ (\eta_A \otimes \id_A) = \id_A$）；（2）\emph{杯滑动} $(\id_B \otimes f^*) \circ \eta_B = (f \otimes \id_{A^*}) \circ \eta_A$（换序后消去 $B$ 的蛇形等式）。据此精确推导：
+  \begin{align*}
+    \Tr(g \circ f)
+    &= \varepsilon_A \circ \gamma_{A, A^*} \circ (g \otimes \id_{A^*}) \circ (f \otimes \id_{A^*}) \circ \eta_A \\
+    &= \varepsilon_A \circ \gamma_{A, A^*} \circ (g \otimes \id_{A^*}) \circ (\id_B \otimes f^*) \circ \eta_B \\
+    &= \varepsilon_A \circ (f^* \otimes \id_A) \circ (\id_{B^*} \otimes g) \circ \gamma_{B, B^*} \circ \eta_B \\
+    &= \varepsilon_B \circ (\id_{B^*} \otimes (f \circ g)) \circ \gamma_{B, B^*} \circ \eta_B \\
+    &= \varepsilon_B \circ \gamma_{B, B^*} \circ ((f \circ g) \otimes \id_{B^*}) \circ \eta_B = \Tr(f \circ g),
+  \end{align*}
+  其中第二步用杯滑动，第三、五步用 $\gamma$ 的自然性，第四步用帽滑动（弦图上即把 $f$ 沿封闭迹环绕过杯帽滑到 $g$ 的另一侧）。
+\end{proof}
+
+\begin{definition}[匕首对称幺半范畴与 $\dagger$-紧闭范畴]\label{def:ch12-dagger-smc}
+  \idxtarget{idx:dagger_smc}\textbf{匕首对称幺半范畴（$\dagger$-SMC）}是配备恒等于对象的对合反变函子 $(-)^\dagger : \cat{C}\op \to \cat{C}$（$(f^\dagger)^\dagger = f$、$(g \circ f)^\dagger = f^\dagger \circ g^\dagger$）的对称幺半范畴，要求 $(f \otimes g)^\dagger = f^\dagger \otimes g^\dagger$ 且 $\alpha, \lambda, \rho, \gamma$ 皆为幺正态射（$u^\dagger = u^{-1}$）。若它还紧闭且 $\varepsilon_A = \eta_A^\dagger \circ \gamma_{A^*, A}$，则称\textbf{$\dagger$-紧闭范畴}。
+\end{definition}
+
+有限维复希尔伯特空间范畴 $\mathbf{FHilb}$ 是原型 $\dagger$-紧闭范畴：$f^\dagger$ 为共轭转置，态 $|\psi\rangle : \C \to H$，效应 $\langle \varphi| = |\varphi\rangle^\dagger : H \to \C$，内积即 $\langle \varphi | \psi \rangle \in \C$。
+
+\begin{example}[弦图一秒看穿量子隐形传态协议与 ZX-演算]\label{ex:ch12-teleportation}
+  在 $\mathbf{FHilb}$ 中，对单量子比特 $H = \C^2$ 取计算基 $\{|0\rangle, |1\rangle\}$（$H^* \iso H$）。杯 $\eta = |00\rangle + |11\rangle : \C \to H \otimes H$ 是最大纠缠 Bell 态 $|\Phi^+\rangle$，帽 $\varepsilon = \eta^\dagger = \langle 00| + \langle 11|$ 是 Bell 投影测量。
+
+  在\textbf{量子隐形传态}中，Alice 手持未知态 $|\psi\rangle : \C \to H$ 并与 Bob 共享归一化 Bell 态 $\frac{1}{\sqrt{2}}\eta$。Alice 实施 4 组 Bell 基联合测量，对应 4 个 Pauli 幺正门 $U_k \in \{I, X, Z, XZ\}$ 扭转的帽效应 $\frac{1}{\sqrt{2}}\varepsilon \circ (U_k \otimes \id_H)$。一旦测得结果 $k$（等概率 $1/4$），由蛇形等式，Bob 端状态立刻化为：
+  \begin{align*}
+    &\;\tfrac{1}{2}(\varepsilon \otimes \id_H) \circ (U_k \otimes \id_H \otimes \id_H) \circ (|\psi\rangle \otimes \eta) \\
+    &= \tfrac{1}{2}\big((\varepsilon \otimes \id_H) \circ (\id_H \otimes \eta)\big) \circ U_k \circ |\psi\rangle = \tfrac{1}{2} U_k |\psi\rangle.
+  \end{align*}
+  Alice 经经典信道告知 2 比特结果 $k$，Bob 施加幺正校正 $U_k^\dagger$ 即精确还原 $U_k^\dagger U_k |\psi\rangle = |\psi\rangle$！进一步，Coecke 与 Duncan 在紧闭弦图上引入一对互补的 Frobenius 蜘蛛代数（绿 $Z$-蜘蛛与红 $X$-蜘蛛），建立完备的\textbf{ZX-演算}，成为当代量子线路化简与纠错编译的核心形式系统。
+\end{example}
+
+\begin{pitfall}[笛卡尔幻觉与“并非每个 \texttt{Applicative} 都是 \texttt{Monad}”]
+  \begin{enumerate}[leftmargin=2em]
+    \item \textbf{把 $\otimes$ 误当成笛卡尔积 $\times$}：一般幺半范畴并无投影 $A \otimes B \to A$ 或复制 $\Delta : A \to A \otimes A$；Fox 定理表明，一旦所有对象拥有自然余幺半群，张量积便强制塌缩为积。
+    \item \textbf{混淆 \texttt{Applicative} 与 \texttt{Monad}}：任意 \texttt{Monad} 皆导出 \texttt{Applicative}，但反之不然！典型反例是按位配对的 \texttt{ZipList}（无法配备与其 \texttt{Applicative} 相容的 \texttt{Monad} 实例）以及当 $|W| \ge 2$ 时累积幺半群日志的 \texttt{Const w}（根本不存在任何满足单子定律的 \texttt{join}）：它们都是合法的 Lax 幺半函子，却不可提升为相容的单子。
+  \end{enumerate}
+\end{pitfall}
+
+\begin{masterbox}[幺半结构的阶梯：一张蓝图统摄代数、逻辑、编程与物理]
+  \textbf{幺半范畴}（弦图、内部幺半群、单子与 \texttt{Applicative}）$\longrightarrow$ \textbf{辫 / 对称幺半范畴}（辫群 $B_n$、Yang--Baxter 方程）$\longrightarrow$ \textbf{对称闭幺半范畴}（$A \mathrel{-\mkern-4.5mu\circ} B$、线性逻辑、Rust 所有权与 Linear Haskell）$\longrightarrow$ \textbf{紧闭与 $\dagger$-紧闭范畴}（范畴迹、TQFT、量子隐形传态与 ZX-演算）；若反向加入自然余幺半群 $(\Delta, !)$，则由 Fox 定理回到\textbf{笛卡尔闭范畴}与无约束 $\lambda$ 演算。
+\end{masterbox}
+
+\begin{codemirror}[\texttt{Applicative} 与 Lax 幺半函子等价、紧闭迹与量子隐形传态]
+  \textbf{Haskell 实现}（Lax 幺半函子与 \texttt{Applicative} 双向转换及非单子实例）：
+\begin{haskellcode}
+class Functor f => LaxMonoidal f where
+  unit :: f ()
+  mult :: (f a, f b) -> f (a, b)
+
+-- 方向一: LaxMonoidal 导出 Applicative (pure, ap)
+pureFromLax :: LaxMonoidal f => a -> f a
+pureFromLax a = fmap (const a) unit
+
+apFromLax :: LaxMonoidal f => f (a -> b) -> f a -> f b
+apFromLax ff fa = fmap (\(f, a) -> f a) (mult (ff, fa))
+
+-- 方向二: Applicative 导出 LaxMonoidal (unit, mult)
+unitFromApp :: Applicative f => f ()
+unitFromApp = pure ()
+
+multFromApp :: Applicative f => (f a, f b) -> f (a, b)
+multFromApp (fa, fb) = (,) <$> fa <*> fb
+
+-- 非 Monad 的 Lax 幺半函子 1: Const w (累积幺半群日志)
+newtype Const w a = Const { getConst :: w } deriving (Show, Eq)
+instance Functor (Const w) where fmap _ (Const w) = Const w
+instance Monoid w => LaxMonoidal (Const w) where
+  unit = Const mempty
+  mult (Const w1, Const w2) = Const (w1 <> w2)
+
+-- 非 Monad 的 Lax 幺半函子 2: ZipList (按位并行拉链)
+newtype ZipList a = ZipList { getZip :: [a] } deriving (Show, Eq)
+instance Functor ZipList where
+  fmap g (ZipList xs) = ZipList (map g xs)
+instance LaxMonoidal ZipList where
+  unit = ZipList (repeat ())
+  mult (ZipList xs, ZipList ys) = ZipList (zip xs ys)
+\end{haskellcode}
+
+  \textbf{TypeScript 实现}（$\mathbf{FHilb}$ 紧闭杯/帽、蛇形等式、范畴迹与量子隐形传态）：
+\begin{tscode}
+type Mat = number[][];
+function matMul(A: Mat, B: Mat): Mat {
+  const m = A.length, k = B.length, n = B[0].length;
+  return Array.from({ length: m }, (_, i) =>
+    Array.from({ length: n }, (_, j) => {
+      let s = 0;
+      for (let t = 0; t < k; t++) s += A[i][t] * B[t][j];
+      return s;
+    })
+  );
+}
+function kron(A: Mat, B: Mat): Mat {
+  const rA = A.length, cA = A[0].length;
+  const rB = B.length, cB = B[0].length;
+  const out: Mat = Array.from({ length: rA * rB }, () =>
+    Array(cA * cB).fill(0)
+  );
+  for (let i = 0; i < rA; i++)
+    for (let j = 0; j < cA; j++)
+      for (let p = 0; p < rB; p++)
+        for (let q = 0; q < cB; q++)
+          out[i * rB + p][j * cB + q] = A[i][j] * B[p][q];
+  return out;
+}
+const eye = (d: number): Mat =>
+  Array.from({ length: d }, (_, i) =>
+    Array.from({ length: d }, (_, j) => (i === j ? 1 : 0))
+  );
+
+// 紧闭结构: 杯 eta, 帽 eps, 对称 swap
+function cup(d: number): Mat {
+  const v: Mat = Array.from({ length: d * d }, () => [0]);
+  for (let i = 0; i < d; i++) v[i * d + i][0] = 1;
+  return v;
+}
+const cap = (d: number): Mat => [cup(d).map(r => r[0])];
+function swap(d: number): Mat {
+  const S: Mat = Array.from({ length: d * d }, () =>
+    Array(d * d).fill(0)
+  );
+  for (let i = 0; i < d; i++)
+    for (let j = 0; j < d; j++) S[j * d + i][i * d + j] = 1;
+  return S;
+}
+
+// 1. 验证蛇形等式: (id x eps) o (eta x id) == id
+const snake2 = matMul(kron(eye(2), cap(2)), kron(cup(2), eye(2)));
+// 2. 范畴迹: Tr(f) = eps o swap o (f x id) o eta
+function categoricalTrace(f: Mat): number {
+  const d = f.length;
+  const s1 = matMul(kron(f, eye(d)), cup(d));
+  return matMul(cap(d), matMul(swap(d), s1))[0][0];
+}
+// 3. 量子隐形传态 (以 Pauli-Z 测量分支为例)
+const psi: Mat = [[0.6], [0.8]]; // 待传送量子态 |psi>
+const Z: Mat = [[1, 0], [0, -1]];
+const rawBob = matMul(
+  kron(cap(2), eye(2)),
+  matMul(kron(kron(Z, eye(2)), eye(2)), kron(psi, cup(2)))
+);
+const recovered = matMul(Z, rawBob); // 幺正校正后精确恢复 [[0.6],[0.8]]
+\end{tscode}
+\end{codemirror}
+
+% ============================================================================
+\begin{exercises}
+  \item \easy \textbf{有限积诱导对称幺半范畴}：设范畴 $\cat{C}$ 具有终对象 $1$ 与所有二元积。利用积的泛性质典范构造自然同构 $\alpha_{A,B,C} : (A \times B) \times C \xrightarrow{\iso} A \times (B \times C)$、$\lambda_A : 1 \times A \xrightarrow{\iso} A$、$\rho_A : A \times 1 \xrightarrow{\iso} A$ 与 $\gamma_{A,B} : A \times B \xrightarrow{\iso} B \times A$，并验证五边形公理与三角形公理。
+
+  \item \easy \textbf{对称闭幺半范畴中的内部复合与指数律}：在对称闭幺半范畴 $(\cat{C}, \otimes, I, [-,-])$ 中，仅利用伴随 $(- \otimes A) \adj [A, -]$ 与余单位 $\ev_{A,B} : [A, B] \otimes A \to B$，典范构造内部复合态射 $\mathrm{comp}_{A,B,C} : [B, C] \otimes [A, B] \to [A, C]$ 与内部恒等 $u_A : I \to [A, A]$，并利用米田引理证明自然同构 $[I, A] \iso A$ 与 $[A \otimes B, C] \iso [A, [B, C]]$。
+
+  \item \med \textbf{Lax 幺半函子与 \texttt{Applicative} 的法则深检}：设 $(F, \mathrm{unit}, \mathrm{mult})$ 是 $(\Set, \times, 1)$ 上的 Lax 幺半函子，按定理~\ref{thm:ch12-applicative-lax}~定义 $(\mathrm{pure}, \circledast)$。（1）详细验证 \texttt{Applicative} 的互换律 $u \circledast \mathrm{pure}(a) = \mathrm{pure}(\lambda f.\, f(a)) \circledast u$ 与复合律 $\mathrm{pure}(\circ) \circledast u \circledast v \circledast w = u \circledast (v \circledast w)$；（2）设 $W$ 为至少含两个元素的幺半群，证明对常值函子 $\mathrm{Const}_W(A) = W$ 不可能定义出满足单子单位律（特别是 $\mathrm{join}_A \circ \eta_{TA} = \id_{TA}$）的 $\mathrm{join}_A : \mathrm{Const}_W(\mathrm{Const}_W(A)) \to \mathrm{Const}_W(A)$。
+
+  \item \med \textbf{Yang--Baxter 方程与非克隆刚性}：（1）在严格辫幺半范畴中，仅用编织 $\sigma$ 的自然性与两条六边形公理（定义~\ref{def:ch12-braided}），证明对任意对象 $A, B, C$ 成立 Yang--Baxter 方程：
+  \[
+    (\sigma_{B,C} \otimes \id_A) \circ (\id_B \otimes \sigma_{A,C}) \circ (\sigma_{A,B} \otimes \id_C)
+    = (\id_C \otimes \sigma_{A,B}) \circ (\sigma_{A,C} \otimes \id_B) \circ (\id_A \otimes \sigma_{B,C}).
+  \]
+  （2）利用 Fox 定理（命题~\ref{prop:ch12-fox-theorem}）解释为何 $(\Vect_k, \otimes_k, k)$ 上不存在满足全部自然性与幺半相容条件的余幺半群结构 $(\Delta_V, !_V)$。
+
+  \item \hard \textbf{紧闭范畴的迹乘法性与对偶不变性}：设 $(\cat{C}, \otimes, I, \gamma)$ 为紧闭范畴，范畴迹与维数如命题~\ref{prop:ch12-categorical-trace}~所定义。首先证明 $(A \otimes B)^* \iso B^* \otimes A^*$（给出杯与帽的显式构造并验证蛇形等式），进而证明：（1）对任意 $f : A \to A$ 与 $g : B \to B$，成立 $\Tr(f \otimes g) = \Tr(f) \circ \Tr(g)$（在 $\cat{C}(I,I)$ 的复合乘法下），从而 $\dim(A \otimes B) = \dim(A) \cdot \dim(B)$；（2）对任意 $f : A \to A$ 成立 $\Tr(f^*) = \Tr(f)$，且任意同构 $h : A \xrightarrow{\iso} B$ 满足共轭不变性 $\Tr(h \circ f \circ h^{-1}) = \Tr(f)$。
+
+  \item \codeex \textbf{并集错误验证器与完整量子隐形传态仿真}：（1）在 Haskell 中为 \texttt{data Validation e a = Failure e | Success a}（要求 \texttt{Semigroup e} 或 \texttt{Monoid e}）实现 \texttt{LaxMonoidal} 实例，并通过本章 \texttt{pureFromLax}/\texttt{apFromLax} 自动导出 \texttt{Applicative} 实例，演示它如何在表单校验中一次并行收集多个错误（与 \texttt{Either e} 的单子短路对比）；（2）在 TypeScript 中将本章的紧闭矩阵引擎扩展到复数矩阵，验证全部 4 组 Pauli 测量分支 $\{I, X, Z, XZ\}$ 下的量子隐形传态都能精确恢复任意复量子比特 $|\psi\rangle = \alpha|0\rangle + \beta|1\rangle$，并编写自动测试断言蛇形等式与迹的循环性 $\Tr(AB) = \Tr(BA)$。
+\end{exercises}
