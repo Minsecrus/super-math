@@ -556,7 +556,7 @@
   \par\addvspace{4pt}%
 }
 
-% --- 代码高亮配置（全六卷代码镜像语言：Haskell / TypeScript / Python / Julia / Lean 4 / Rust） ---
+% --- 代码高亮配置（全六卷代码镜像语言：Haskell / TypeScript / Python / Lean 4 / Rust） ---
 \usepackage{listings}
 \lstset{
   basicstyle=\ttfamily\scriptsize,
@@ -605,14 +605,6 @@
   morestring=[b]'
 }
 
-\lstdefinelanguage{JuliaCustom}{
-  morekeywords={function, end, struct, mutable, abstract, primitive, type, module, using, import, export, if, elseif, else, for, while, in, return, let, do, begin, try, catch, finally, const, local, global, true, false, nothing, where},
-  sensitive=true,
-  morecomment=[l]{\#},
-  morecomment=[n]{\#=}{=\#},
-  morestring=[b]"
-}
-
 \lstdefinelanguage{LeanCustom}{
   morekeywords={theorem, lemma, def, structure, class, instance, inductive, namespace, open, import, variable, section, end, where, by, exact, intro, intros, apply, rw, simp, calc, have, show, fun, match, with, if, then, else, let, in, forall, Type, Prop, Sort, example, abbrev, noncomputable, private},
   sensitive=true,
@@ -632,7 +624,6 @@
 \lstnewenvironment{haskellcode}[1][]{\lstset{language=HaskellCustom,#1}}{}
 \lstnewenvironment{tscode}[1][]{\lstset{language=TypeScriptCustom,#1}}{}
 \lstnewenvironment{pythoncode}[1][]{\lstset{language=PythonCustom,#1}}{}
-\lstnewenvironment{juliacode}[1][]{\lstset{language=JuliaCustom,#1}}{}
 \lstnewenvironment{leancode}[1][]{\lstset{language=LeanCustom,#1}}{}
 \lstnewenvironment{rustcode}[1][]{\lstset{language=RustCustom,#1}}{}
 

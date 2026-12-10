@@ -1,0 +1,161 @@
+% ============================================================================
+% cover.tex — 第三卷《超级代数学》主书封面（瑞士极简黑白几何设计）
+% 用法：
+%   1) 独立预览编译：xelatex cover.tex && xelatex cover.tex
+%   2) 主书引用：在 main.tex 的 \frontmatter\onecolumn 后 \input{cover}
+% ============================================================================
+\ifdefined\term\else
+  \def\smcoverstandalone{1}%
+  \ifdefined\catcompact\else\def\catcompact{1}\fi
+  \documentclass[UTF8,fontset=none,twocolumn,openany]{ctexbook}
+  \input{preamble}
+  \begin{document}
+  \frontmatter
+  \onecolumn
+\fi
+
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{tikzpicture}[remember picture, overlay]
+    % 纯白底色
+    \fill[white] (current page.south west) rectangle (current page.north east);
+
+    % 左侧极简建筑感黑条（系列统一高对比锚点）
+    \fill[black] (current page.south west) rectangle ([xshift=0.55cm]current page.north west);
+
+    % 瑞士网格辅助细线（极克制低对比）
+    \draw[black!12, line width=0.35pt]
+      ([xshift=2.2cm, yshift=-1.6cm]current page.north west) -- ([xshift=2.2cm, yshift=1.8cm]current page.south west);
+    \draw[black!12, line width=0.35pt]
+      ([xshift=10.5cm, yshift=-1.6cm]current page.north west) -- ([xshift=10.5cm, yshift=1.8cm]current page.south west);
+    \draw[black!12, line width=0.35pt]
+      ([xshift=18.8cm, yshift=-1.6cm]current page.north west) -- ([xshift=18.8cm, yshift=1.8cm]current page.south west);
+
+    % 核心视觉图形：椭圆曲线群律（弦切加法 P+Q、倍点切线 2S 与复周期格点 C/Λ）
+    \begin{scope}[shift={([xshift=13.1cm, yshift=-10.0cm]current page.north west)}]
+      % 背景构造同心圆与十字准线
+      \draw[black!14, line width=0.45pt] (0,0) circle (5.3cm);
+      \draw[black!10, line width=0.35pt, dashed] (0,0) circle (3.5cm);
+      \draw[black!14, line width=0.45pt] (0,0) circle (1.75cm);
+      \draw[black!11, line width=0.35pt] (-5.9,0) -- (5.7,0);
+      \draw[black!11, line width=0.35pt] (0,-5.7) -- (0,5.7);
+
+      % 右下角负空间黑色几何块（系列统一视觉印记）
+      \fill[black] (2.45,-4.85) rectangle (4.85,-4.55);
+
+      % 背景极克制复周期格 Λ = Z*ω1 + Z*ω2（裁剪于内盘，呼应 E(C) ≅ C/Λ）
+      \begin{scope}
+        \clip (0,0) circle (4.65cm);
+        % 周期基本平行四边形（原点锚定，极浅灰底）
+        \fill[black!4] (0,0) -- (1.40,0) -- (1.92,1.25) -- (0.52,1.25) -- cycle;
+        \draw[black!22, line width=0.45pt] (0,0) -- (1.40,0) -- (1.92,1.25) -- (0.52,1.25) -- cycle;
+        \foreach \j in {-3,...,3} {
+          \draw[black!9, line width=0.32pt]
+            ({-4.5*1.40 + \j*0.52}, {\j*1.25}) -- ({4.5*1.40 + \j*0.52}, {\j*1.25});
+        }
+        \foreach \i in {-4,...,4} {
+          \draw[black!9, line width=0.32pt]
+            ({\i*1.40 - 4*0.52}, {-4*1.25}) -- ({\i*1.40 + 4*0.52}, {4*1.25});
+        }
+        \foreach \i in {-3,...,3} {
+          \foreach \j in {-3,...,3} {
+            \fill[black!22] ({\i*1.40 + \j*0.52}, {\j*1.25}) circle (0.95pt);
+          }
+        }
+      \end{scope}
+
+      % 椭圆曲线本体：y^2 = 0.42 (x + 3.45)(x + 0.75)(x - 0.85)
+      % 左支闭卵形（精确余弦参数化，两端竖直切线处 C^\infty 光滑无缝）
+      \draw[black, line width=1.45pt, domain=0:360, samples=144, smooth]
+        plot ({-2.10 + 1.35*cos(\x)},
+              {1.35*sin(\x)*sqrt(0.42*(2.95 - 1.35*cos(\x)))});
+
+      % 右支无限双臂（精确二次参数化 x = 0.85 + t^2，顶点 (0.85,0) 处绝对光滑）
+      \draw[black, line width=1.45pt, domain=-1.36:1.36, samples=140, smooth]
+        plot ({0.85 + \x*\x},
+              {\x*sqrt(0.42*(4.30 + \x*\x)*(1.60 + \x*\x))});
+
+      % 精确群律关键点坐标
+      \coordinate (P)  at (-3.200,  1.021);
+      \coordinate (Q)  at (-1.900,  1.435);
+      \coordinate (R)  at ( 1.992,  2.675);
+      \coordinate (PQ) at ( 1.992, -2.675);
+
+      % 辅助倍点切线（S -> T = -(2S) -> 2S，展现切线倍点构造）
+      \coordinate (S)  at (-1.350, -1.079);
+      \coordinate (T)  at ( 1.225,  1.207);
+      \coordinate (S2) at ( 1.225, -1.207);
+      \draw[black!48, line width=0.68pt, -{Stealth[length=5.5pt,width=3.8pt]}]
+        (-2.22, -1.851) -- (T);
+      \draw[black!42, line width=0.6pt, dashed, -{Stealth[length=5.2pt,width=3.6pt]}]
+        (T) -- (S2);
+
+      % 粗黑核心割线加法：P -> Q -> R = -(P+Q) 与竖直反射 R -> P+Q
+      \draw[black!35, line width=0.65pt] (-3.95, 0.782) -- (P);
+      \draw[black!35, line width=0.65pt] (R) -- (2.85, 2.948);
+      \draw[black, line width=2.15pt, -{Stealth[length=7.5pt,width=5pt]}] (P) -- (Q);
+      \draw[black, line width=2.15pt, -{Stealth[length=7.5pt,width=5pt]}] (Q) -- (R);
+      \draw[black, line width=1.65pt, densely dashed, -{Stealth[length=7pt,width=4.8pt]}]
+        (R) -- (PQ);
+
+      % 曲线上的 2-挠点（与 x 轴三个交点，空心小环标示）
+      \foreach \ex in {-3.45, -0.75, 0.85} {
+        \draw[black, fill=white, line width=0.95pt] (\ex, 0) circle (2.4pt);
+      }
+
+      % 切线倍点节点
+      \fill[black!75] (S) circle (2.6pt);
+      \draw[black!75, fill=white, line width=0.95pt] (T) circle (2.6pt);
+      \fill[black!75] (S2) circle (2.6pt);
+
+      % 割线加法主节点（实心 P, Q -> 空心 R -> 靶心 P+Q）
+      \fill[black] (P) circle (3.4pt);
+      \fill[black] (Q) circle (3.4pt);
+      \draw[black, fill=white, line width=1.25pt] (R) circle (3.4pt);
+
+      % 群和 P+Q 靶心焦聚点
+      \draw[black, fill=white, line width=1.4pt] (PQ) circle (5.4pt);
+      \fill[black] (PQ) circle (2.0pt);
+
+      % 准线原点微弱格基锚点
+      \draw[black!60, fill=white, line width=0.85pt] (0,0) circle (2.2pt);
+    \end{scope}
+
+    % 左侧纵列微小代数符号序列
+    \node[anchor=north west, align=left, font=\fontsize{8.5}{15}\selectfont, text=black!42]
+      at ([xshift=2.2cm, yshift=-4.4cm]current page.north west)
+      {$G/N\;\Gal(L/K)\;\Aut$\\$R/\mathfrak{p}\;\Spec(A)\;\mathcal{O}_X$\\$\Tor_n^R\;\Ext_R^n\;\Cl(V,q)$\\$\mathfrak{g}\;\Delta\;\mathrm{Weyl}\;U_q(\mathfrak{g})$\\$E(\Q)\;\C/\Lambda\;\Q_p\;\Br(K)$\\$\langle S \mid R \rangle\;\oplus\;\otimes_R$};
+
+    % 底部主标题区
+    \draw[black, line width=2.2pt]
+      ([xshift=2.2cm, yshift=8.6cm]current page.south west) -- ([xshift=6.8cm, yshift=8.6cm]current page.south west);
+
+    \node[anchor=west, font=\heiti\fontsize{50}{58}\selectfont\bfseries, text=black]
+      at ([xshift=2.12cm, yshift=6.85cm]current page.south west)
+      {超\kern0.10em 级\kern0.10em 代\kern0.10em 数\kern0.10em 学};
+
+    \node[anchor=west, font=\heiti\fontsize{16}{20}\selectfont, text=black!80]
+      at ([xshift=2.20cm, yshift=5.35cm]current page.south west)
+      {对称、分类、几何对偶与算术前沿};
+
+    \node[anchor=west, font=\sffamily\fontsize{10.5}{13}\selectfont, text=black!50]
+      at ([xshift=2.22cm, yshift=4.35cm]current page.south west)
+      {SUPER ALGEBRA:\; SYMMETRY, CLASSIFICATION,};
+    \node[anchor=west, font=\sffamily\fontsize{10.5}{13}\selectfont, text=black!50]
+      at ([xshift=2.22cm, yshift=3.85cm]current page.south west)
+      {GEOMETRIC DUALITY, AND ARITHMETIC FRONTIERS};
+
+    % 页脚极简细线与公式标识
+    \draw[black!35, line width=0.5pt]
+      ([xshift=2.2cm, yshift=2.55cm]current page.south west) -- ([xshift=-2.2cm, yshift=2.55cm]current page.south east);
+
+    \node[anchor=east, font=\ttfamily\fontsize{8.5}{10}\selectfont, text=black!72]
+      at ([xshift=-2.2cm, yshift=2.05cm]current page.south east)
+      {$G/\ker\varphi \cong \Img\varphi \;\cdot\; y^2 = x^3 + ax + b \;\cdot\; E(\C) \cong \C/\Lambda$};
+  \end{tikzpicture}
+  \null
+\end{titlepage}
+
+\ifdefined\smcoverstandalone
+  \end{document}
+\fi

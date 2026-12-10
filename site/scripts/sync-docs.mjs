@@ -29,45 +29,45 @@ const VOLUMES = [
     dir: 'vol2-analysis',
     num: '第二卷',
     name: '超级分析学',
-    subtitle: '实复调和、泛函谱论、PDE 与随机分析综合',
-    lang: 'Python / Julia',
-    status: '规划骨架就绪'
+    subtitle: '正则性、对偶、算子与随机演化',
+    lang: 'Python (SciPy / JAX)',
+    status: '细目定稿 · 六编 21 章'
   },
   {
     key: 'vol3',
     dir: 'vol3-algebra',
     num: '第三卷',
     name: '超级代数学',
-    subtitle: '群环模域、交换代数与概形、李理论与算术前沿',
+    subtitle: '对称、分类、几何对偶与算术前沿',
     lang: 'Lean 4 (+ SymPy)',
-    status: '规划骨架就绪'
+    status: '细目定稿 · 六编 20 章'
   },
   {
     key: 'vol4',
     dir: 'vol4-geometry',
     num: '第四卷',
     name: '超级几何学',
-    subtitle: '光滑流形、黎曼与辛几何、代数拓扑、规范场与指标定理',
-    lang: 'Python / Julia',
-    status: '规划骨架就绪'
+    subtitle: '流形、曲率、同伦与规范场',
+    lang: 'Python',
+    status: '细目定稿 · 五编 20 章'
   },
   {
     key: 'vol5',
     dir: 'vol5-computation-theory',
     num: '第五卷',
     name: '超级计算理论',
-    subtitle: '组合图论、优化博弈、数理逻辑、复杂度与现代密码学',
+    subtitle: '组合、逻辑、复杂度与现代密码',
     lang: 'Rust / Python',
-    status: '规划骨架就绪'
+    status: '细目定稿 · 六编 20 章'
   },
   {
     key: 'vol6',
     dir: 'vol6-computational-math',
     num: '第六卷',
     name: '超级计算数学',
-    subtitle: '自动微分、数值线代与 PDE、现代优化、采样与最优传输',
-    lang: 'Julia / Python (JAX)',
-    status: '规划骨架就绪'
+    subtitle: '逼近、数值、优化与高维随机',
+    lang: 'Python (JAX / SciPy)',
+    status: '细目定稿 · 五编 20 章'
   }
 ]
 
@@ -401,25 +401,25 @@ features:
     link: /vol1/
     linkText: 进入第一卷
   - title: 第二卷《超级分析学》
-    details: 规划骨架就绪。涵盖集合拓扑、测度与 L^p 插值、复分析与调和分析、泛函谱论与算子代数、PDE/变分/微局部、概率遍历与随机分析/粗糙路径；Python / Julia 镜像。
+    details: 细目定稿（六编 21 章）。正则性、对偶、算子与随机演化：完备性与非线性分析、测度/GMT 与 L^p 插值、单/多复变与解析数论/现代调和、泛函/Fréchet/谱论与算子代数、ODE 动力系统/Sobolev/线性与非线性 PDE/微局部、概率/Markov-Lévy/鞅论/SDE 滤波控制与粗糙路径；Python (SciPy / JAX) 镜像。
     link: /vol2/
-    linkText: 查看规划与原典
+    linkText: 查看细目与原典
   - title: 第三卷《超级代数学》
-    details: 规划骨架就绪。涵盖高等与多重线代/Clifford、有限群表示、环模与同调计算、Galois、交换代数/代数数论/概形、李理论与量子群、算术与计算代数前沿；Lean 4 / SymPy 镜像。
+    details: 细目定稿（六编 20 章）。对称、分类、几何对偶与算术前沿：高等与多重线代/Clifford、有限/自由/几何群论与 S_n/模表示、环模/箭图/Stone 对偶与同调、Galois 与实闭域、交换/同调交换代数/数论/仿射与射影概形/平展上同调、李理论/约化代数群与量子群、同伦代数/椭圆曲线/Gröbner 与 Lean 4 架构；Lean 4 / SymPy 镜像。
     link: /vol3/
-    linkText: 查看规划与原典
+    linkText: 查看细目与原典
   - title: 第四卷《超级几何学》
-    details: 规划骨架就绪。涵盖光滑流形与外微积分、Riemann/伪 Riemann/辛几何、代数拓扑与 K-理论、纤维丛/规范场/Spin-Dirac、Hodge/Morse/指标定理与 DEC/TDA；Python / Julia 镜像。
+    details: 细目定稿（五编 20 章）。流形、曲率、同伦与规范场：光滑流形与 de Rham、Riemann/极小曲面/Ricci-MCF 流/Lorentz/度量几何 CD(K,N)/现代辛拓扑与 Floer、代数拓扑/谱/有理同伦/低维拓扑与纽结、主丛/Yang–Mills/示性类/Spin-Dirac、Hodge/Morse/Kähler-Calabi–Yau/指标定理与计算几何/DEC/TDA；Python 镜像。
     link: /vol4/
-    linkText: 查看规划与原典
+    linkText: 查看细目与原典
   - title: 第五卷《超级计算理论》
-    details: 规划骨架就绪。涵盖计数与解析组合、极值/谱图论与概率方法、组合优化/拟阵/算法博弈、一阶逻辑与 Gödel 不完备、计算复杂度谱系、编码与 ZK/格密码；Rust / Python 镜像。
+    details: 细目定稿（六编 20 章）。组合、逻辑、复杂度与现代密码：生成函数与解析组合、极值/概率/加性组合/布尔分析/性质检测/谱图扩图、网络流/拟阵/次模/近似/算法博弈机制设计与分布式共识、一阶逻辑/证明论/SMT/时序逻辑/可计算性、时间空间/描述/电路通信证明/细粒度与 FPT/#P/VP/IP/PCP/量子信息与纠错、NTT/编码/密码基石与 MPC-ZK/LWE 与 FHE；Rust / Python 镜像。
     link: /vol5/
-    linkText: 查看规划与原典
+    linkText: 查看细目与原典
   - title: 第六卷《超级计算数学》
-    details: 规划骨架就绪。涵盖自动微分与数值线代、逼近与快速变换、数值 PDE 与辛几何积分、凸分析与现代/黎曼优化、高维概率、Langevin/JKO 采样与 Sinkhorn 最优传输；Julia / JAX 镜像。
+    details: 细目定稿（五编 20 章）。逼近、数值、优化与高维随机：浮点/AD/LU-QR-SVD 与非线性求解/稀疏 Krylov-多重网格-BEM-FMM/RandNLA 与张量、多项式与有理逼近/小波/RKHS/压缩感知、刚性 ODE-DAE-数值 SDE/辛积分/FDM-FVM-FEM-AMR-DG-谱方法/伴随法/高维积分 QMC-MLMC 与 UQ、凸分析-单纯形-SDP-SOS-MILP/现代与黎曼优化/最优控制-老虎机-RL、高维集中与 RMT/MCMC-VI/Sinkhorn OT 与扩散流匹配/统计推断与信息几何/极小极大下界与深度学习科学 ML 理论；Python (JAX / SciPy) 镜像。
     link: /vol6/
-    linkText: 查看规划与原典
+    linkText: 查看细目与原典
 ---
 
 ## 成品矢量 PDF 直链下载

@@ -1,0 +1,168 @@
+% ============================================================================
+% cover.tex — 第六卷《超级计算数学》主书封面（瑞士极简黑白几何设计）
+% 用法：
+%   1) 独立预览编译：xelatex cover.tex && xelatex cover.tex
+%   2) 主书引用：在 main.tex 的 \frontmatter\onecolumn 后 \input{cover}
+% ============================================================================
+\ifdefined\term\else
+  \def\smcoverstandalone{1}%
+  \ifdefined\catcompact\else\def\catcompact{1}\fi
+  \documentclass[UTF8,fontset=none,twocolumn,openany]{ctexbook}
+  \input{preamble}
+  \begin{document}
+  \frontmatter
+  \onecolumn
+\fi
+
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{tikzpicture}[remember picture, overlay]
+    % 纯白底色
+    \fill[white] (current page.south west) rectangle (current page.north east);
+
+    % 左侧极简建筑感黑条（系列统一高对比锚点）
+    \fill[black] (current page.south west) rectangle ([xshift=0.55cm]current page.north west);
+
+    % 瑞士网格辅助细线（极克制低对比）
+    \draw[black!12, line width=0.35pt]
+      ([xshift=2.2cm, yshift=-1.6cm]current page.north west) -- ([xshift=2.2cm, yshift=1.8cm]current page.south west);
+    \draw[black!12, line width=0.35pt]
+      ([xshift=10.5cm, yshift=-1.6cm]current page.north west) -- ([xshift=10.5cm, yshift=1.8cm]current page.south west);
+    \draw[black!12, line width=0.35pt]
+      ([xshift=18.8cm, yshift=-1.6cm]current page.north west) -- ([xshift=18.8cm, yshift=1.8cm]current page.south west);
+
+    % 核心视觉图形：各向异性凸优化等高线、自适应有限元加密扇区、最优传输流线与迭代收敛轨迹
+    \begin{scope}[shift={([xshift=13.1cm, yshift=-10.0cm]current page.north west)}]
+      % 背景构造同心圆与十字准线
+      \draw[black!14, line width=0.45pt] (0,0) circle (5.3cm);
+      \draw[black!10, line width=0.35pt, dashed] (0,0) circle (3.5cm);
+      \draw[black!14, line width=0.45pt] (0,0) circle (1.75cm);
+      \draw[black!11, line width=0.35pt] (-5.9,0) -- (5.7,0);
+      \draw[black!11, line width=0.35pt] (0,-5.7) -- (0,5.7);
+
+      % 右下角负空间黑色几何块（系列统一视觉印记）
+      \fill[black] (2.45,-4.85) rectangle (4.85,-4.55);
+
+      % 右下象限：自适应有限元 (FEM) 逐级加密三角剖分扇区（向极小点逐级细化）
+      \coordinate (F0) at (0,0);
+      \coordinate (F1) at (1.55,-0.55);
+      \coordinate (F2) at (1.05,-1.55);
+      \coordinate (F3) at (0.30,-2.05);
+      \coordinate (F4) at (2.85,-1.10);
+      \coordinate (F5) at (2.10,-2.35);
+      \coordinate (F6) at (0.95,-3.25);
+      \coordinate (F7) at (4.10,-1.85);
+      \coordinate (F8) at (3.05,-3.35);
+      \coordinate (F9) at (1.55,-4.15);
+      \foreach \p/\q in {F0/F1, F0/F2, F0/F3} {
+        \draw[black!16, line width=0.38pt] (\p) -- (\q);
+      }
+      \foreach \p/\q in {F1/F2, F2/F3, F1/F4, F2/F4, F2/F5, F3/F5, F3/F6,
+                         F4/F5, F5/F6, F4/F7, F5/F7, F5/F8, F6/F8, F6/F9,
+                         F7/F8, F8/F9} {
+        \draw[black!28, line width=0.46pt] (\p) -- (\q);
+      }
+      \foreach \p in {F1, F2, F3, F4, F5, F6, F7, F8, F9} {
+        \draw[black!55, fill=white, line width=0.7pt] (\p) circle (1.7pt);
+      }
+
+      % 上半区：最优传输 (Wasserstein / Sinkhorn) 流线（空心源分布 -> 实心目标分布）
+      \coordinate (S1) at (-3.70, 2.35);
+      \coordinate (S2) at (-3.05, 3.15);
+      \coordinate (S3) at (-2.15, 3.72);
+      \coordinate (T1) at (2.35, 3.55);
+      \coordinate (T2) at (3.25, 2.90);
+      \coordinate (T3) at (3.92, 2.02);
+
+      \draw[black!62, line width=0.72pt, -{Stealth[length=5.8pt,width=4pt]}]
+        (S1) .. controls (-1.15, 3.15) and (1.35, 2.95) .. (T3);
+      \draw[black!78, line width=0.88pt, -{Stealth[length=6pt,width=4.2pt]}]
+        (S2) .. controls (-0.80, 3.85) and (1.10, 3.62) .. (T2);
+      \draw[black!48, line width=0.62pt, dashed, -{Stealth[length=5.5pt,width=3.8pt]}]
+        (S3) .. controls (-0.35, 4.32) and (0.90, 4.18) .. (T1);
+
+      \foreach \p in {S1, S2, S3} {
+        \draw[black, fill=white, line width=1.05pt] (\p) circle (2.8pt);
+      }
+      \foreach \p in {T1, T2, T3} {
+        \fill[black] (\p) circle (2.8pt);
+      }
+
+      % 倾斜 26° 主特征坐标系：各向异性凸目标函数等高线族与最优迭代收敛轨迹
+      \begin{scope}[rotate=26]
+        % 五层嵌套椭圆等高线（条件数 κ > 1 的狭长凸谷）
+        \draw[black!22, line width=0.45pt] (0,0) ellipse (4.65cm and 2.52cm);
+        \draw[black!40, line width=0.58pt] (0,0) ellipse (3.75cm and 2.03cm);
+        \draw[black!78, line width=0.88pt] (0,0) ellipse (2.85cm and 1.54cm);
+        \draw[black!48, line width=0.62pt, dashed] (0,0) ellipse (1.95cm and 1.06cm);
+        \draw[black!70, line width=0.78pt] (0,0) ellipse (1.05cm and 0.57cm);
+
+        % 支撑超平面 / Fenchel 对偶切线（与第三层等高线相切）
+        \draw[black!50, line width=0.65pt, densely dashed] (-3.10, 1.54) -- (3.30, 1.54);
+        \fill[black] (0, 1.54) circle (2.4pt);
+
+        % 主特征轴微弱引导线
+        \draw[black!18, line width=0.4pt] (-5.05, 0) -- (5.05, 0);
+
+        % 粗黑核心收敛轨迹：梯度 / 近端加速迭代穿过狭长凸谷直抵全局极小点 x*
+        \coordinate (X0) at (-3.95, 1.34);
+        \coordinate (X1) at (-2.72, -1.04);
+        \coordinate (X2) at (-1.78, 0.64);
+        \coordinate (X3) at (-0.94, -0.32);
+        \coordinate (X4) at (0, 0);
+
+        \draw[black, line width=2.1pt, -{Stealth[length=7.2pt,width=4.8pt]}] (X0) -- (X1);
+        \draw[black, line width=2.1pt, -{Stealth[length=7.2pt,width=4.8pt]}] (X1) -- (X2);
+        \draw[black, line width=2.1pt, -{Stealth[length=6.8pt,width=4.6pt]}] (X2) -- (X3);
+        \draw[black, line width=2.1pt, -{Stealth[length=6.5pt,width=4.4pt]}] (X3) -- (X4);
+
+        % 迭代点：实心与空心交替
+        \fill[black] (X0) circle (3.5pt);
+        \draw[black, fill=white, line width=1.15pt] (X1) circle (3.2pt);
+        \fill[black] (X2) circle (3.1pt);
+        \draw[black, fill=white, line width=1.1pt] (X3) circle (2.8pt);
+      \end{scope}
+
+      % 中心全局极小点 x* 靶心
+      \draw[black, fill=white, line width=1.4pt] (0,0) circle (5.4pt);
+      \fill[black] (0,0) circle (2.0pt);
+    \end{scope}
+
+    % 左侧纵列微小计算数学符号序列
+    \node[anchor=north west, align=left, font=\fontsize{8.5}{15}\selectfont, text=black!42]
+      at ([xshift=2.2cm, yshift=-4.4cm]current page.north west)
+      {$\cond(A)\;\nabla f\;\mathrm{AD}$\\$A = U\Sigma V^\top\;\mathcal{K}_m$\\$T_n(x)\;\mathrm{FEM}\;\mathrm{CFL}$\\$\argmin\;f^*\;\prox_{\gamma f}$\\$W_2(\mu,\nu)\;\KL(\rho\|\pi)$\\$\mathrm{d}X_t = -\nabla V\,\mathrm{d}t$};
+
+    % 底部主标题区
+    \draw[black, line width=2.2pt]
+      ([xshift=2.2cm, yshift=8.6cm]current page.south west) -- ([xshift=6.8cm, yshift=8.6cm]current page.south west);
+
+    \node[anchor=west, font=\heiti\fontsize{50}{58}\selectfont\bfseries, text=black]
+      at ([xshift=2.12cm, yshift=6.85cm]current page.south west)
+      {超\kern0.10em 级\kern0.10em 计\kern0.10em 算\kern0.10em 数\kern0.10em 学};
+
+    \node[anchor=west, font=\heiti\fontsize{16}{20}\selectfont, text=black!80]
+      at ([xshift=2.20cm, yshift=5.35cm]current page.south west)
+      {逼近、数值、优化与高维随机};
+
+    \node[anchor=west, font=\sffamily\fontsize{10.5}{13}\selectfont, text=black!50]
+      at ([xshift=2.22cm, yshift=4.35cm]current page.south west)
+      {SUPER COMPUTATIONAL MATHEMATICS:};
+    \node[anchor=west, font=\sffamily\fontsize{10.5}{13}\selectfont, text=black!50]
+      at ([xshift=2.22cm, yshift=3.85cm]current page.south west)
+      {APPROXIMATION, NUMERICS, OPTIMIZATION, AND HIGH-DIMENSIONAL PROBABILITY};
+
+    % 页脚极简细线与公式标识
+    \draw[black!35, line width=0.5pt]
+      ([xshift=2.2cm, yshift=2.55cm]current page.south west) -- ([xshift=-2.2cm, yshift=2.55cm]current page.south east);
+
+    \node[anchor=east, font=\ttfamily\fontsize{8.5}{10}\selectfont, text=black!72]
+      at ([xshift=-2.2cm, yshift=2.05cm]current page.south east)
+      {$x_{k+1} = \prox_{\eta g}(x_k - \eta \nabla f(x_k)) \;\cdot\; W_2^2(\mu,\nu) = \inf_\pi \int \|x-y\|^2\,\mathrm{d}\pi$};
+  \end{tikzpicture}
+  \null
+\end{titlepage}
+
+\ifdefined\smcoverstandalone
+  \end{document}
+\fi

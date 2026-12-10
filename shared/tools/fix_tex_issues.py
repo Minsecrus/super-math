@@ -111,7 +111,7 @@ def fix_code_comments(text: str) -> tuple[str, int]:
     lines = text.splitlines()
     in_code = False
     out = []
-    code_envs = r"haskellcode|tscode|pythoncode|juliacode|leancode|rustcode"
+    code_envs = r"haskellcode|tscode|pythoncode|leancode|rustcode"
     for ln in lines:
         if re.search(rf"\\begin\{{({code_envs})\}}", ln):
             in_code = True

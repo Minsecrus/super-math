@@ -1,0 +1,189 @@
+% ============================================================================
+% cover.tex — 第四卷《超级几何学》主书封面（瑞士极简黑白几何设计）
+% 用法：
+%   1) 独立预览编译：xelatex cover.tex && xelatex cover.tex
+%   2) 主书引用：在 main.tex 的 \frontmatter\onecolumn 后 \input{cover}
+% ============================================================================
+\ifdefined\term\else
+  \def\smcoverstandalone{1}%
+  \ifdefined\catcompact\else\def\catcompact{1}\fi
+  \documentclass[UTF8,fontset=none,twocolumn,openany]{ctexbook}
+  \input{preamble}
+  \begin{document}
+  \frontmatter
+  \onecolumn
+\fi
+
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{tikzpicture}[remember picture, overlay]
+    % 纯白底色
+    \fill[white] (current page.south west) rectangle (current page.north east);
+
+    % 左侧极简建筑感黑条（系列统一高对比锚点）
+    \fill[black] (current page.south west) rectangle ([xshift=0.55cm]current page.north west);
+
+    % 瑞士网格辅助细线（极克制低对比）
+    \draw[black!12, line width=0.35pt]
+      ([xshift=2.2cm, yshift=-1.6cm]current page.north west) -- ([xshift=2.2cm, yshift=1.8cm]current page.south west);
+    \draw[black!12, line width=0.35pt]
+      ([xshift=10.5cm, yshift=-1.6cm]current page.north west) -- ([xshift=10.5cm, yshift=1.8cm]current page.south west);
+    \draw[black!12, line width=0.35pt]
+      ([xshift=18.8cm, yshift=-1.6cm]current page.north west) -- ([xshift=18.8cm, yshift=1.8cm]current page.south west);
+
+    % 核心视觉图形：三维正交投影环面测地网格、同调生成元 (α, β) 与切平面纤维丛
+    \begin{scope}[shift={([xshift=13.1cm, yshift=-10.0cm]current page.north west)}]
+      % 背景构造同心圆与十字准线
+      \draw[black!14, line width=0.45pt] (0,0) circle (5.3cm);
+      \draw[black!10, line width=0.35pt, dashed] (0,0) circle (3.5cm);
+      \draw[black!14, line width=0.45pt] (0,0) circle (1.75cm);
+      \draw[black!11, line width=0.35pt] (-5.9,0) -- (5.7,0);
+      \draw[black!11, line width=0.35pt] (0,-5.7) -- (0,5.7);
+
+      % 右下角负空间黑色几何块（系列统一视觉印记）
+      \fill[black] (2.45,-4.85) rectangle (4.85,-4.55);
+
+      % 倾斜 -16° 呈现更具雕塑动势的环面流形（R=3.10, r=1.22, 仰角 φ=40°）
+      \begin{scope}[rotate=-16]
+        % 辅助常量：sin(40)=0.64279, cos(40)=0.76604, cot(40)=1.19175
+        % 背面纬线（下半环面，极浅虚线）
+        \foreach \vv in {200, 235, 270, 305, 340} {
+          \draw[black!18, line width=0.4pt, dashed, domain=0:360, samples=72, smooth]
+            plot ({(3.10 + 1.22*cos(\vv))*cos(\x)},
+                  {0.64279*(3.10 + 1.22*cos(\vv))*sin(\x) + 0.76604*1.22*sin(\vv)});
+        }
+
+        % 16 条经线：按精确轮廓角 v0(u) = atan(cot(40°)*sin(u)) 切分正面实线与背面虚线
+        \foreach \uu in {0, 22.5, 45, 67.5, 90, 112.5, 135, 157.5, 180, 202.5, 225, 247.5, 270, 292.5, 315, 337.5} {
+          \pgfmathsetmacro{\vzero}{atan(1.19175*sin(\uu))}
+          \pgfmathsetmacro{\vmid}{\vzero + 180}
+          \pgfmathsetmacro{\vend}{\vzero + 360}
+          \draw[black!16, line width=0.36pt, dashed, domain=\vmid:\vend, samples=30, smooth]
+            plot ({(3.10 + 1.22*cos(\x))*cos(\uu)},
+                  {0.64279*(3.10 + 1.22*cos(\x))*sin(\uu) + 0.76604*1.22*sin(\x)});
+          \draw[black!52, line width=0.55pt, domain=\vzero:\vmid, samples=30, smooth]
+            plot ({(3.10 + 1.22*cos(\x))*cos(\uu)},
+                  {0.64279*(3.10 + 1.22*cos(\x))*sin(\uu) + 0.76604*1.22*sin(\x)});
+        }
+
+        % 正面纬线（上半环面可见测地族）
+        \foreach \vv in {0, 32, 65, 100, 135, 168} {
+          \draw[black!62, line width=0.6pt, domain=0:360, samples=80, smooth]
+            plot ({(3.10 + 1.22*cos(\vv))*cos(\x)},
+                  {0.64279*(3.10 + 1.22*cos(\vv))*sin(\x) + 0.76604*1.22*sin(\vv)});
+        }
+
+        % 精确解析外轮廓线（v_out(u) = atan(cot(40°)*sin(u))）与内环洞轮廓线（v_in = 180° + v_out）
+        \draw[black, line width=1.05pt, domain=0:360, samples=120, smooth]
+          plot ({(3.10 + 1.22*cos(atan(1.19175*sin(\x))))*cos(\x)},
+                {0.64279*(3.10 + 1.22*cos(atan(1.19175*sin(\x))))*sin(\x)
+                 + 0.76604*1.22*sin(atan(1.19175*sin(\x)))});
+        \draw[black, line width=1.0pt, domain=38:142, samples=60, smooth]
+          plot ({(3.10 - 1.22*cos(atan(1.19175*sin(\x))))*cos(\x)},
+                {0.64279*(3.10 - 1.22*cos(atan(1.19175*sin(\x))))*sin(\x)
+                 - 0.76604*1.22*sin(atan(1.19175*sin(\x)))});
+        \draw[black, line width=1.0pt, domain=218:322, samples=60, smooth]
+          plot ({(3.10 - 1.22*cos(atan(1.19175*sin(\x))))*cos(\x)},
+                {0.64279*(3.10 - 1.22*cos(atan(1.19175*sin(\x))))*sin(\x)
+                 - 0.76604*1.22*sin(atan(1.19175*sin(\x)))});
+
+        % 粗黑同调生成元 β（纵向环路 v=65°）与定向箭头
+        \draw[black, line width=2.05pt, domain=0:360, samples=96, smooth]
+          plot ({(3.10 + 1.22*cos(65))*cos(\x)},
+                {0.64279*(3.10 + 1.22*cos(65))*sin(\x) + 0.76604*1.22*sin(65)});
+        \draw[black, line width=2.1pt, -{Stealth[length=7.5pt,width=5pt]}]
+          plot[domain=-108:-76, samples=16, smooth]
+            ({(3.10 + 1.22*cos(65))*cos(\x)},
+             {0.64279*(3.10 + 1.22*cos(65))*sin(\x) + 0.76604*1.22*sin(65)});
+
+        % 粗黑同调生成元 α（子午环路 u=-32°，按精确可见角切分正面粗实线 + 背面虚线）
+        \pgfmathsetmacro{\valpha}{atan(1.19175*sin(-32))}
+        \pgfmathsetmacro{\valphamid}{\valpha + 180}
+        \pgfmathsetmacro{\valphaend}{\valpha + 360}
+        \draw[black!55, line width=0.95pt, dashed, domain=\valphamid:\valphaend, samples=36, smooth]
+          plot ({(3.10 + 1.22*cos(\x))*cos(-32)},
+                {0.64279*(3.10 + 1.22*cos(\x))*sin(-32) + 0.76604*1.22*sin(\x)});
+        \draw[black, line width=2.15pt, domain=\valpha:\valphamid, samples=42, smooth]
+          plot ({(3.10 + 1.22*cos(\x))*cos(-32)},
+                {0.64279*(3.10 + 1.22*cos(\x))*sin(-32) + 0.76604*1.22*sin(\x)});
+        \draw[black, line width=2.15pt, -{Stealth[length=7.5pt,width=5pt]}]
+          plot[domain=14:52, samples=14, smooth]
+            ({(3.10 + 1.22*cos(\x))*cos(-32)},
+             {0.64279*(3.10 + 1.22*cos(\x))*sin(-32) + 0.76604*1.22*sin(\x)});
+
+        % 基点 P（α ∩ β 横截交点）与对偶点
+        \coordinate (Pbase) at ({(3.10 + 1.22*cos(65))*cos(-32)},
+                                {0.64279*(3.10 + 1.22*cos(65))*sin(-32) + 0.76604*1.22*sin(65)});
+        \coordinate (Pdual) at ({(3.10 + 1.22*cos(65))*cos(148)},
+                                {0.64279*(3.10 + 1.22*cos(65))*sin(148) + 0.76604*1.22*sin(65)});
+
+        % 切空间 T_q M 与纤维丛切片（精确贴合于环面上脊 q: u=102°, v=84°）
+        \coordinate (Qpt) at ({(3.10 + 1.22*cos(84))*cos(102)},
+                              {0.64279*(3.10 + 1.22*cos(84))*sin(102) + 0.76604*1.22*sin(84)});
+        \coordinate (Tu) at (-1.38, -0.18);
+        \coordinate (Tv) at (0.28, 0.76);
+        \fill[white, fill opacity=0.90]
+          ($(Qpt) - 0.85*(Tu) - 0.65*(Tv)$) --
+          ($(Qpt) + 0.92*(Tu) - 0.65*(Tv)$) --
+          ($(Qpt) + 0.92*(Tu) + 0.85*(Tv)$) --
+          ($(Qpt) - 0.85*(Tu) + 0.85*(Tv)$) -- cycle;
+        \draw[black, line width=0.95pt]
+          ($(Qpt) - 0.85*(Tu) - 0.65*(Tv)$) --
+          ($(Qpt) + 0.92*(Tu) - 0.65*(Tv)$) --
+          ($(Qpt) + 0.92*(Tu) + 0.85*(Tv)$) --
+          ($(Qpt) - 0.85*(Tu) + 0.85*(Tv)$) -- cycle;
+        % 切基向量与法向纤维投影
+        \draw[black, line width=1.15pt, -{Stealth[length=5.5pt,width=3.8pt]}] (Qpt) -- ($(Qpt) + 0.78*(Tu)$);
+        \draw[black, line width=1.15pt, -{Stealth[length=5.5pt,width=3.8pt]}] (Qpt) -- ($(Qpt) + 0.74*(Tv)$);
+        \draw[black!55, line width=0.72pt, dashed] (Qpt) -- ($(Qpt) + (0.24, 1.55)$);
+        \fill[black] ($(Qpt) + (0.24, 1.55)$) circle (3.0pt);
+        \draw[black, fill=white, line width=1.1pt] (Qpt) circle (3.1pt);
+
+        % 节点标注：横截基点靶心与对称空心/实心标记
+        \draw[black, fill=white, line width=1.1pt] (Pdual) circle (3.2pt);
+        \fill[black] ({(3.10 + 1.22)*cos(0)}, 0) circle (3.0pt);
+        \draw[black, fill=white, line width=1.05pt] ({(3.10 + 1.22)*cos(180)}, 0) circle (3.0pt);
+
+        \draw[black, fill=white, line width=1.4pt] (Pbase) circle (5.4pt);
+        \fill[black] (Pbase) circle (2.0pt);
+      \end{scope}
+
+      % 准线中心极简环洞锚点
+      \draw[black!60, fill=white, line width=0.85pt] (0,0) circle (2.4pt);
+    \end{scope}
+
+    % 左侧纵列微小几何拓扑符号序列
+    \node[anchor=north west, align=left, font=\fontsize{8.5}{15}\selectfont, text=black!42]
+      at ([xshift=2.2cm, yshift=-4.4cm]current page.north west)
+      {$M\;T_pM\;\Omega^k(M)$\\$\mathrm{d}\;\int_M\!\mathrm{d}\omega\;H^k_{\dR}$\\$\nabla_X Y\;R_{ijkl}\;\Ric$\\$\pi_n(X)\;H_*(X)\;K(X)$\\$P\!\to\!M\;F_A\;c_k(E)$\\$\hat{A}(M)\;\ch(E)\;\ind(D)$};
+
+    % 底部主标题区
+    \draw[black, line width=2.2pt]
+      ([xshift=2.2cm, yshift=8.6cm]current page.south west) -- ([xshift=6.8cm, yshift=8.6cm]current page.south west);
+
+    \node[anchor=west, font=\heiti\fontsize{50}{58}\selectfont\bfseries, text=black]
+      at ([xshift=2.12cm, yshift=6.85cm]current page.south west)
+      {超\kern0.10em 级\kern0.10em 几\kern0.10em 何\kern0.10em 学};
+
+    \node[anchor=west, font=\heiti\fontsize{16}{20}\selectfont, text=black!80]
+      at ([xshift=2.20cm, yshift=5.35cm]current page.south west)
+      {流形、曲率、同伦与规范场};
+
+    \node[anchor=west, font=\sffamily\fontsize{10.5}{13}\selectfont, text=black!50]
+      at ([xshift=2.22cm, yshift=4.35cm]current page.south west)
+      {SUPER GEOMETRY:\; MANIFOLDS, CURVATURE, HOMOTOPY, AND GAUGE FIELDS};
+
+    % 页脚极简细线与公式标识
+    \draw[black!35, line width=0.5pt]
+      ([xshift=2.2cm, yshift=2.55cm]current page.south west) -- ([xshift=-2.2cm, yshift=2.55cm]current page.south east);
+
+    \node[anchor=east, font=\ttfamily\fontsize{8.5}{10}\selectfont, text=black!72]
+      at ([xshift=-2.2cm, yshift=2.05cm]current page.south east)
+      {$\int_M \mathrm{d}\omega = \int_{\partial M} \omega \;\cdot\; \ind(D) = \int_M \hat{A}(TM)\,\ch(E)$};
+  \end{tikzpicture}
+  \null
+\end{titlepage}
+
+\ifdefined\smcoverstandalone
+  \end{document}
+\fi

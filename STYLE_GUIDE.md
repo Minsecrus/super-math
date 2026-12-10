@@ -25,10 +25,10 @@
   - `\begin{masterbox}[标题] ... \end{masterbox}`（百家之长大师旁白 / 原典溯源）
 - **六卷代码镜像环境**（定义于 `shared/latex/supermath-core.tex`，开启 `texcl=true` 支持中文注释；代码主体保持纯 ASCII，注释避免裸 `_ ^ # % &`）：
   - 卷一：`\begin{haskellcode}` / `\begin{tscode}`
-  - 卷二、卷四：`\begin{pythoncode}` / `\begin{juliacode}`
+  - 卷二、卷四：`\begin{pythoncode}`（卷二 `SciPy`/`JAX`；卷四 `PyDEC`/`Gudhi`/`Geomstats`）
   - 卷三：`\begin{leancode}` / `\begin{pythoncode}`（SymPy）
   - 卷五：`\begin{rustcode}` / `\begin{pythoncode}`
-  - 卷六：`\begin{juliacode}` / `\begin{pythoncode}`（JAX）
+  - 卷六：`\begin{pythoncode}`（`JAX`/`Optax`/`OTT-JAX`/`PyManopt`）
 - **习题环境**：`\begin{exercises} \item \easy ... \item \med ... \item \hard ... \item \codeex ... \end{exercises}`，每章 5–6 题，与独立配套册《习题全解》（`solutions.tex`）一一对应。
 
 ---

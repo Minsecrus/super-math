@@ -7,22 +7,22 @@
 
 ## 六卷总览与工程进度
 
-| 卷次 | 书名 | 定位与核心职责 | 代码 / 形式化镜像 | 路径 | 当前状态 |
-| :---: | :--- | :--- | :--- | :--- | :---: |
-| **第一卷** | **《超级范畴论》** | 全书元语言与结构内核（泛性质、三大支柱、单子/Kan 扩张、CCC/阿贝尔/Topos/幺半/丰富/纤维化/导出/模型/高阶范畴） | Haskell / TypeScript | [`volumes/vol1-category-theory/`](./volumes/vol1-category-theory/) | **已完成**（18 章 + 108 题全解） |
-| **第二卷** | **《超级分析学》** | 集合拓扑地基、测度与 $L^p$、复分析与调和分析、泛函/谱论/算子代数、PDE/变分/微局部、概率/遍历/随机分析与粗糙路径 | Python / Julia | [`volumes/vol2-analysis/`](./volumes/vol2-analysis/) | 骨架就绪 · 待细化目录 |
-| **第三卷** | **《超级代数学》** | 高等线代/多重线代/Clifford、有限群与表示、环模同调计算、Galois、交换代数/代数数论/概形、李理论/代数群/量子群、同伦与算术前沿 | Lean 4 (+ SymPy) | [`volumes/vol3-algebra/`](./volumes/vol3-algebra/) | 骨架就绪 · 待细化目录 |
-| **第四卷** | **《超级几何学》** | 光滑流形与外微积分、Riemann/伪 Riemann/辛几何、代数拓扑骨架、纤维丛/规范场/示性类/Spin-Dirac、整体几何与计算几何拓扑 | Python / Julia | [`volumes/vol4-geometry/`](./volumes/vol4-geometry/) | 骨架就绪 · 待细化目录 |
-| **第五卷** | **《超级计算理论》** | 计数与解析组合、极值/谱图论与概率方法、组合优化/拟阵/算法博弈、数理逻辑/可计算性、计算复杂度谱系、代数算法/编码/密码学 | Rust / Python | [`volumes/vol5-computation-theory/`](./volumes/vol5-computation-theory/) | 骨架就绪 · 待细化目录 |
-| **第六卷** | **《超级计算数学》** | 误差/自动微分/数值线代、逼近与快速变换、数值 PDE 与辛几何积分、凸分析与现代优化、高维概率/采样/最优传输/统计信息极限 | Julia / Python (JAX) | [`volumes/vol6-computational-math/`](./volumes/vol6-computational-math/) | 骨架就绪 · 待细化目录 |
+| 卷次 | 书名 | 规格 | 核心职责 | 代码 / 形式化镜像 | 路径 | 当前状态 |
+| :---: | :--- | :---: | :--- | :--- | :--- | :---: |
+| **第一卷** | **《超级范畴论》**<br/>结构、计算与高阶综合 | 五编 18 章 | 全书元语言与结构内核（泛性质、三大支柱、单子/Kan 扩张、CCC/阿贝尔/Topos/幺半/丰富/算畴/纤维化/导出/模型/高阶范畴） | Haskell / TypeScript | [`volumes/vol1-category-theory/`](./volumes/vol1-category-theory/) | **已完成**（82 页 + 108 题全解） |
+| **第二卷** | **《超级分析学》**<br/>正则性、对偶、算子与随机演化 | 六编 21 章 | 完备性/拓扑与非线性分析、测度/GMT 与 $L^p$ 插值、单/多复变与解析数论/现代调和、泛函/Fréchet/谱论/算子代数、ODE 动力系统/Sobolev/线性与非线性 PDE/微局部、概率/Markov-Lévy/鞅论/SDE 滤波控制与粗糙路径 | Python (SciPy / JAX) | [`volumes/vol2-analysis/`](./volumes/vol2-analysis/) | 细目定稿 · 待开写 |
+| **第三卷** | **《超级代数学》**<br/>对称、分类、几何对偶与算术前沿 | 六编 20 章 | 高等/多重线代与 Clifford、有限/自由/几何群论与 $S_n$/模表示、环模/箭图/Stone 对偶与同调、Galois 与实闭域、交换/同调交换代数/数论/仿射与射影概形/平展上同调、李理论/约化代数群/量子群、同伦代数/椭圆曲线/Langlands/Gröbner 与 Lean 4 架构 | Lean 4 (+ SymPy) | [`volumes/vol3-algebra/`](./volumes/vol3-algebra/) | 细目定稿 · 待开写 |
+| **第四卷** | **《超级几何学》**<br/>流形、曲率、同伦与规范场 | 五编 20 章 | 光滑流形/外微积分/de Rham、Riemann/极小曲面/Ricci-MCF 流/Lorentz/度量几何 $\mathrm{CD}(K,N)$/现代辛拓扑与 Floer、代数拓扑/谱/有理同伦/低维拓扑与纽结、主丛/Yang–Mills/示性类/Spin-Dirac、Hodge/Morse/Kähler-Calabi–Yau/指标定理与计算几何/DEC/TDA | Python | [`volumes/vol4-geometry/`](./volumes/vol4-geometry/) | 细目定稿 · 待开写 |
+| **第五卷** | **《超级计算理论》**<br/>组合、逻辑、复杂度与现代密码 | 六编 20 章 | 生成函数与解析组合、极值/概率/加性组合/布尔函数 Fourier/性质检测/谱图扩图、网络流/拟阵/次模/近似/算法博弈机制设计与分布式共识、一阶逻辑/证明论/SMT/时序逻辑/可计算性、时间空间/描述/电路通信证明/细粒度与 FPT/$\#\mathrm{P}$/$\mathrm{VP}$/IP/PCP/量子信息与纠错、NTT/编码/密码基石与 MPC-ZK/LWE 与 FHE | Rust / Python | [`volumes/vol5-computation-theory/`](./volumes/vol5-computation-theory/) | 细目定稿 · 待开写 |
+| **第六卷** | **《超级计算数学》**<br/>逼近、数值、优化与高维随机 | 五编 20 章 | 浮点/AD/LU-QR-SVD 与非线性求根/稀疏 Krylov-区域分解-多重网格-BEM-FMM/RandNLA 与张量、多项式与有理逼近/小波/RKHS/压缩感知、刚性 ODE-DAE-数值 SDE/辛积分/FDM-FVM-FEM-AMR-DG-谱方法/伴随法/高维积分 QMC-MLMC 与 UQ、凸分析-单纯形-SDP-SOS-MILP/一二阶分裂在线/非凸黎曼零阶/最优控制-老虎机-RL、高维集中与 RMT/MCMC-Langevin-VI/Sinkhorn OT 与扩散流匹配/统计推断与信息几何/极小极大下界与深度学习科学 ML 理论 | Python (JAX / SciPy) | [`volumes/vol6-computational-math/`](./volumes/vol6-computational-math/) | 细目定稿 · 待开写 |
 
 ---
 
 ## 全书统筹文档
 
-- **[`ROADMAP.md`](./ROADMAP.md)**：六卷完整知识点蓝图、跨卷依赖图（Mermaid）、5 处知识断层补齐说明与“卷一作核、后五卷调用”的 600–680 页合订策略。
+- **[`ROADMAP.md`](./ROADMAP.md)**：完备精装版全六卷 119 章完整编/章/节细目、跨卷依赖图（Mermaid）、定制四色教学卡规格与“卷一作核、后五卷调用”的深度完整撰写策略。
 - **[`SOURCES.md`](./SOURCES.md)**：全六卷原典总库（每卷精选 10–14 部官方开放获取 OA 原典 + 传世出版标杆 + 代码镜像生态）。
-- **[`STYLE_GUIDE.md`](./STYLE_GUIDE.md)**：全六卷统一的 LaTeX 宏体系、6 种镜像语言代码环境、跨卷引用规范、6 项日志质量门禁与 Git 协作约定。
+- **[`STYLE_GUIDE.md`](./STYLE_GUIDE.md)**：全六卷统一的 LaTeX 宏体系、5 种镜像语言代码环境、跨卷引用规范、6 项日志质量门禁与 Git 协作约定。
 
 ---
 
@@ -39,7 +39,7 @@ super-math/
 ├── .gitattributes                         # 统一换行符与二进制文件策略
 ├── shared/
 │   ├── latex/
-│   │   ├── supermath-core.tex             # 全六卷共享瑞士网格双栏引擎 + 6 种代码高亮环境
+│   │   ├── supermath-core.tex             # 全六卷共享瑞士网格双栏引擎 + 5 种代码高亮环境
 │   │   └── macros-common.tex              # 全书共享数系与卷一范畴元语言基础宏
 │   └── tools/
 │       ├── check_tex_log.py               # 通用 6 项 XeLaTeX 日志质量门禁

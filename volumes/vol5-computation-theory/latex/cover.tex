@@ -1,0 +1,172 @@
+% ============================================================================
+% cover.tex — 第五卷《超级计算理论》主书封面（瑞士极简黑白几何设计）
+% 用法：
+%   1) 独立预览编译：xelatex cover.tex && xelatex cover.tex
+%   2) 主书引用：在 main.tex 的 \frontmatter\onecolumn 后 \input{cover}
+% ============================================================================
+\ifdefined\term\else
+  \def\smcoverstandalone{1}%
+  \ifdefined\catcompact\else\def\catcompact{1}\fi
+  \documentclass[UTF8,fontset=none,twocolumn,openany]{ctexbook}
+  \input{preamble}
+  \begin{document}
+  \frontmatter
+  \onecolumn
+\fi
+
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{tikzpicture}[remember picture, overlay]
+    % 纯白底色
+    \fill[white] (current page.south west) rectangle (current page.north east);
+
+    % 左侧极简建筑感黑条（系列统一高对比锚点）
+    \fill[black] (current page.south west) rectangle ([xshift=0.55cm]current page.north west);
+
+    % 瑞士网格辅助细线（极克制低对比）
+    \draw[black!12, line width=0.35pt]
+      ([xshift=2.2cm, yshift=-1.6cm]current page.north west) -- ([xshift=2.2cm, yshift=1.8cm]current page.south west);
+    \draw[black!12, line width=0.35pt]
+      ([xshift=10.5cm, yshift=-1.6cm]current page.north west) -- ([xshift=10.5cm, yshift=1.8cm]current page.south west);
+    \draw[black!12, line width=0.35pt]
+      ([xshift=18.8cm, yshift=-1.6cm]current page.north west) -- ([xshift=18.8cm, yshift=1.8cm]current page.south west);
+
+    % 核心视觉图形：四阶蝶形扩图电路、偏心复杂度包含谱系、对角线割与多项式归约主路
+    \begin{scope}[shift={([xshift=13.1cm, yshift=-10.0cm]current page.north west)}]
+      % 背景构造同心圆与十字准线
+      \draw[black!14, line width=0.45pt] (0,0) circle (5.3cm);
+      \draw[black!10, line width=0.35pt, dashed] (0,0) circle (3.5cm);
+      \draw[black!14, line width=0.45pt] (0,0) circle (1.75cm);
+      \draw[black!11, line width=0.35pt] (-5.9,0) -- (5.7,0);
+      \draw[black!11, line width=0.35pt] (0,-5.7) -- (0,5.7);
+
+      % 右下角负空间黑色几何块（系列统一视觉印记）
+      \fill[black] (2.45,-4.85) rectangle (4.85,-4.55);
+
+      % 偏心嵌套复杂度谱系环（P ⊂ NP ⊂ PH ⊂ PSPACE，左切于 x=-3.90）
+      \draw[black!22, line width=0.52pt] (-0.80,0) circle (3.10cm);
+      \draw[black!32, line width=0.58pt, dashed] (-1.75,0) circle (2.15cm);
+      \draw[black!42, line width=0.65pt] (-2.65,0) circle (1.25cm);
+
+      % 四阶蝶形 / 扩图计算网络坐标（4 列 × 4 行，外包络半径 4.29cm 呼应第一卷 4.35cm）
+      \foreach \c/\cx in {0/-3.45, 1/-1.15, 2/1.15, 3/3.45} {
+        \foreach \r/\ry in {0/2.55, 1/0.85, 2/-0.85, 3/-2.55} {
+          \coordinate (N\c\r) at (\cx, \ry);
+        }
+      }
+
+      % 阶段竖向细标线（电路深度层级）
+      \foreach \cx in {-3.45, -1.15, 1.15, 3.45} {
+        \draw[black!14, line width=0.38pt] (\cx, -3.25) -- (\cx, 3.25);
+      }
+
+      % Stage 0 -> 1：跨距-2 蝶形互联（FFT / 开关网络结构）
+      \foreach \r in {0,1,2,3} {
+        \pgfmathtruncatemacro{\rc}{mod(\r+2,4)}
+        \draw[black!42, line width=0.55pt] (N0\r) -- (N1\r);
+        \draw[black!24, line width=0.45pt] (N0\r) -- (N1\rc);
+      }
+
+      % Stage 1 -> 2：邻接对换 + 中心长程扩图弦
+      \foreach \r in {0,1,2,3} {
+        \draw[black!48, line width=0.6pt] (N1\r) -- (N2\r);
+      }
+      \draw[black, line width=0.8pt] (N10) -- (N21);
+      \draw[black, line width=0.8pt] (N11) -- (N20);
+      \draw[black, line width=0.8pt] (N12) -- (N23);
+      \draw[black, line width=0.8pt] (N13) -- (N22);
+      \draw[black!25, line width=0.48pt] (N10) -- (N23);
+      \draw[black!25, line width=0.48pt] (N13) -- (N20);
+      \draw[black!35, line width=0.52pt] (N11) -- (N22);
+      \draw[black!35, line width=0.52pt] (N12) -- (N21);
+
+      % Stage 2 -> 3：全混合蝶形与输出聚合
+      \foreach \r in {0,1,2,3} {
+        \pgfmathtruncatemacro{\rc}{mod(\r+2,4)}
+        \draw[black!42, line width=0.55pt] (N2\r) -- (N3\r);
+        \draw[black!26, line width=0.45pt] (N2\r) -- (N3\rc);
+      }
+      \draw[black, line width=0.8pt] (N20) -- (N31);
+      \draw[black, line width=0.8pt] (N22) -- (N31);
+      \draw[black, line width=0.75pt] (N21) -- (N32);
+      \draw[black, line width=0.75pt] (N23) -- (N32);
+
+      % Gödel / Cantor 对角线割（贯穿中心并切分流/割对偶）
+      \draw[black!52, line width=0.72pt, densely dashed] (-4.15, -3.10) -- (4.15, 3.10);
+
+      % 粗黑核心路径：多项式归约 / 交互证明接受路径与见证回路
+      \draw[black, line width=2.1pt, -{Stealth[length=7.5pt,width=5pt]}] (N03) -- (N11);
+      \draw[black, line width=2.1pt, -{Stealth[length=7.5pt,width=5pt]}] (N11) -- (N20);
+      \draw[black, line width=2.1pt, -{Stealth[length=7.5pt,width=5pt]}] (N20) -- (N31);
+      \draw[black, line width=1.45pt, -{Stealth[length=6.2pt,width=4.2pt]}] (N11) -- (N22);
+      \draw[black, line width=1.45pt, -{Stealth[length=6.2pt,width=4.2pt]}] (N22) -- (N31);
+
+      % 离散节点：输入/输出采用二进制方格寄存器，中间层采用圆点逻辑门（实心与空心交替）
+      \foreach \r/\fillflag in {0/0, 1/1, 2/0, 3/1} {
+        \ifnum\fillflag=1
+          \fill[black] ($(N0\r)+(-2.8pt,-2.8pt)$) rectangle ($(N0\r)+(2.8pt,2.8pt)$);
+          \draw[black, fill=white, line width=1.05pt] ($(N3\r)+(-2.8pt,-2.8pt)$) rectangle ($(N3\r)+(2.8pt,2.8pt)$);
+        \else
+          \draw[black, fill=white, line width=1.05pt] ($(N0\r)+(-2.8pt,-2.8pt)$) rectangle ($(N0\r)+(2.8pt,2.8pt)$);
+          \fill[black] ($(N3\r)+(-2.8pt,-2.8pt)$) rectangle ($(N3\r)+(2.8pt,2.8pt)$);
+        \fi
+      }
+      % 突出接受输出寄存器
+      \fill[black] ($(N31)+(-3.4pt,-3.4pt)$) rectangle ($(N31)+(3.4pt,3.4pt)$);
+
+      \foreach \r/\fillflag in {0/1, 1/0, 2/1, 3/0} {
+        \ifnum\fillflag=1
+          \fill[black] (N1\r) circle (3.0pt);
+          \draw[black, fill=white, line width=1.1pt] (N2\r) circle (3.0pt);
+        \else
+          \draw[black, fill=white, line width=1.1pt] (N1\r) circle (3.0pt);
+          \fill[black] (N2\r) circle (3.0pt);
+        \fi
+      }
+      % 强调主归约顶点
+      \fill[black] (N11) circle (3.5pt);
+      \fill[black] (N20) circle (3.4pt);
+
+      % 中心预言机 / 扩图交叉枢纽靶心
+      \draw[black, fill=white, line width=1.4pt] (0,0) circle (5.4pt);
+      \fill[black] (0,0) circle (2.0pt);
+    \end{scope}
+
+    % 左侧纵列微小计算理论符号序列
+    \node[anchor=north west, align=left, font=\fontsize{8.5}{15}\selectfont, text=black!42]
+      at ([xshift=2.2cm, yshift=-4.4cm]current page.north west)
+      {$[z^n]F(z)\;\lambda_2(G)\;h(G)$\\$\vdash\;\models\;\lceil\varphi\rceil$\\$\cP\subseteq\cNP\subseteq\cPSPACE$\\$\cIP=\cPSPACE\;\cBQP$\\$\mathbf{A}\mathbf{s}+\mathbf{e}\;\Lambda(\mathbf{B})$\\$\{0,1\}^*\;\mathrm{negl}(\lambda)\;\le_p$};
+
+    % 底部主标题区
+    \draw[black, line width=2.2pt]
+      ([xshift=2.2cm, yshift=8.6cm]current page.south west) -- ([xshift=6.8cm, yshift=8.6cm]current page.south west);
+
+    \node[anchor=west, font=\heiti\fontsize{50}{58}\selectfont\bfseries, text=black]
+      at ([xshift=2.12cm, yshift=6.85cm]current page.south west)
+      {超\kern0.10em 级\kern0.10em 计\kern0.10em 算\kern0.10em 理\kern0.10em 论};
+
+    \node[anchor=west, font=\heiti\fontsize{16}{20}\selectfont, text=black!80]
+      at ([xshift=2.20cm, yshift=5.35cm]current page.south west)
+      {组合、逻辑、复杂度与现代密码};
+
+    \node[anchor=west, font=\sffamily\fontsize{10.5}{13}\selectfont, text=black!50]
+      at ([xshift=2.22cm, yshift=4.35cm]current page.south west)
+      {SUPER THEORY OF COMPUTATION:};
+    \node[anchor=west, font=\sffamily\fontsize{10.5}{13}\selectfont, text=black!50]
+      at ([xshift=2.22cm, yshift=3.85cm]current page.south west)
+      {COMBINATORICS, LOGIC, COMPLEXITY, AND CRYPTOGRAPHY};
+
+    % 页脚极简细线与公式标识
+    \draw[black!35, line width=0.5pt]
+      ([xshift=2.2cm, yshift=2.55cm]current page.south west) -- ([xshift=-2.2cm, yshift=2.55cm]current page.south east);
+
+    \node[anchor=east, font=\ttfamily\fontsize{8.5}{10}\selectfont, text=black!72]
+      at ([xshift=-2.2cm, yshift=2.05cm]current page.south east)
+      {$\cP \subseteq \cNP \subseteq \cPH \subseteq \cPSPACE = \cIP \;\cdot\; \lambda_2 \ge h(G)^2/2$};
+  \end{tikzpicture}
+  \null
+\end{titlepage}
+
+\ifdefined\smcoverstandalone
+  \end{document}
+\fi
