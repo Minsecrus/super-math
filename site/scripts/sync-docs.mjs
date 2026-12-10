@@ -30,8 +30,8 @@ const VOLUMES = [
     num: '第二卷',
     name: '超级分析学',
     subtitle: '正则性、对偶、算子与随机演化',
-    lang: 'Python (SciPy / JAX)',
-    status: '细目定稿 · 六编 21 章'
+    lang: 'Python (NumPy / SciPy)',
+    status: '已完成 · 21 章 + 126 题全解'
   },
   {
     key: 'vol3',
@@ -73,6 +73,32 @@ const VOLUMES = [
 
 // 展开 tex_to_md.py 因 \b 与下划线毗邻而未展开的自定义数学宏
 const MATH_MACROS = [
+  ['esssup', '\\operatorname*{ess\\,sup}'],
+  ['cHaus', '\\mathbf{cHaus}'],
+  ['Hilb', '\\mathbf{Hilb}'],
+  ['Prob', '\\mathbb{P}'],
+  ['Unif', '\\mathbf{Unif}'],
+  ['diam', '\\operatorname{diam}'],
+  ['dist', '\\operatorname{dist}'],
+  ['intr', '\\operatorname{int}'],
+  ['supp', '\\operatorname{supp}'],
+  ['BMO', '\\mathrm{BMO}'],
+  ['Ban', '\\mathbf{Ban}'],
+  ['Cov', '\\operatorname{Cov}'],
+  ['Lip', '\\operatorname{Lip}'],
+  ['Loc', '\\mathrm{loc}'],
+  ['Sch', '\\mathcal{S}'],
+  ['Var', '\\operatorname{Var}'],
+  ['osc', '\\operatorname{osc}'],
+  ['BV', '\\mathrm{BV}'],
+  ['WF', '\\operatorname{WF}'],
+  ['cl', '\\operatorname{cl}'],
+  ['fint', '\\overline{\\int}'],
+  ['Subset', '\\subset\\subset'],
+  ['dd', '\\mathrm{d}'],
+  ['T', '\\mathbb{T}'],
+  ['K', '\\mathbb{K}'],
+  ['E', '\\mathbb{E}'],
   ['Cospan', '\\mathbf{Cospan}'],
   ['FdVect', '\\mathbf{FdVect}'],
   ['FinSet', '\\mathbf{FinSet}'],
@@ -371,11 +397,33 @@ function copyVolumePdfs(vol) {
   return pdfFiles
 }
 
-function writeHomePage(volPdfMap) {
-  const vol1Pdfs = volPdfMap.get('vol1') || []
-  const pdfLinks = vol1Pdfs
-    .map((f) => `- [${f}](/pdfs/vol1/${encodeURIComponent(f)}){target="_blank"}`)
-    .join('\n')
+function copyBookPdfs() {
+  const pdfFiles = fs
+    .readdirSync(REPO_ROOT)
+    .filter((f) => f.toLowerCase().endsWith('.pdf') && f.startsWith('超级数学'))
+    .sort()
+
+  if (pdfFiles.length === 0) return []
+  const destDir = path.join(PUBLIC_PDF_DIR, 'book')
+  ensureDir(destDir)
+  for (const pdf of pdfFiles) {
+    fs.copyFileSync(path.join(REPO_ROOT, pdf), path.join(destDir, pdf))
+  }
+  return pdfFiles
+}
+
+function writeHomePage(bookPdfs, volPdfMap) {
+  const allPdfLines = []
+  for (const f of bookPdfs) {
+    allPdfLines.push(`- **全书合订本**：[${f}](/pdfs/book/${encodeURIComponent(f)}){target="_blank"}`)
+  }
+  for (const vol of VOLUMES) {
+    const pdfs = volPdfMap.get(vol.key) || []
+    for (const f of pdfs) {
+      allPdfLines.push(`- ${vol.num}：[${f}](/pdfs/${vol.key}/${encodeURIComponent(f)}){target="_blank"}`)
+    }
+  }
+  const pdfLinks = allPdfLines.join('\n')
 
   const home = `---
 layout: home
@@ -386,8 +434,14 @@ hero:
   tagline: "以第一卷范畴论为元语言与结构内核，贯通分析、代数、几何、计算理论与计算数学的现代数学与代码双修在线全书"
   actions:
     - theme: brand
+      text: 阅读总前言
+      link: /guide/preface
+    - theme: alt
       text: 阅读第一卷《超级范畴论》
       link: /vol1/00-preface
+    - theme: alt
+      text: 阅读第二卷《超级分析学》
+      link: /vol2/00-preface
     - theme: alt
       text: 六卷蓝图与依赖图
       link: /guide/roadmap
@@ -401,9 +455,9 @@ features:
     link: /vol1/
     linkText: 进入第一卷
   - title: 第二卷《超级分析学》
-    details: 细目定稿（六编 21 章）。正则性、对偶、算子与随机演化：完备性与非线性分析、测度/GMT 与 L^p 插值、单/多复变与解析数论/现代调和、泛函/Fréchet/谱论与算子代数、ODE 动力系统/Sobolev/线性与非线性 PDE/微局部、概率/Markov-Lévy/鞅论/SDE 滤波控制与粗糙路径；Python (SciPy / JAX) 镜像。
+    details: 已完成（21 章 + 126 题全解）。正则性、对偶、算子与随机演化：完备性与非线性分析、测度/GMT 与 L^p 插值、单/多复变与解析数论/现代调和、泛函/Fréchet/谱论与算子代数、ODE 动力系统/Sobolev/线性与非线性 PDE/微局部、概率/Markov-Lévy/鞅论/SDE 滤波控制与粗糙路径；Python (NumPy / SciPy) 镜像。
     link: /vol2/
-    linkText: 查看细目与原典
+    linkText: 进入第二卷
   - title: 第三卷《超级代数学》
     details: 细目定稿（六编 20 章）。对称、分类、几何对偶与算术前沿：高等与多重线代/Clifford、有限/自由/几何群论与 S_n/模表示、环模/箭图/Stone 对偶与同调、Galois 与实闭域、交换/同调交换代数/数论/仿射与射影概形/平展上同调、李理论/约化代数群与量子群、同伦代数/椭圆曲线/Gröbner 与 Lean 4 架构；Lean 4 / SymPy 镜像。
     link: /vol3/
@@ -434,6 +488,7 @@ function syncGuideDocs(sidebar) {
   ensureDir(guideDir)
 
   const guideFiles = [
+    { src: 'PREFACE.md', out: 'preface.md', title: '总前言' },
     { src: 'ROADMAP.md', out: 'roadmap.md', title: '六卷蓝图与跨卷依赖图' },
     { src: 'SOURCES.md', out: 'sources.md', title: '全六卷原典参考总库' },
     { src: 'STYLE_GUIDE.md', out: 'style-guide.md', title: '全六卷统一写作与排版规范' }
@@ -639,11 +694,12 @@ function main() {
 
   const sidebar = {}
   syncGuideDocs(sidebar)
+  const bookPdfs = copyBookPdfs()
   const { volPdfMap, totalMd } = syncVolumes(sidebar)
-  writeHomePage(volPdfMap)
+  writeHomePage(bookPdfs, volPdfMap)
 
   fs.writeFileSync(SIDEBAR_OUT, JSON.stringify(sidebar, null, 2) + '\n', 'utf-8')
-  console.log(`[sync-docs] OK: synced ${totalMd + 4} Markdown pages + sidebar into site/docs/`)
+  console.log(`[sync-docs] OK: synced ${totalMd + 5} Markdown pages + sidebar into site/docs/`)
 }
 
 main()

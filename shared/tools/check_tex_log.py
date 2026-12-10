@@ -22,7 +22,7 @@ for m in re.finditer(r"Overfull \\hbox \(([0-9.]+)pt too wide\).*", log):
         src = src_files[-1] if src_files else "?"
         overfull.append((pt, src, m.group(0)))
 
-pages = re.findall(r"Output written on .*?\((\d+) pages", log)
+pages = re.findall(r"Output written on .*?\((\d+) pages?", log)
 pstr = pages[-1] if pages else "FAIL"
 print(
     f"Pages={pstr} | Errors={len(errors)} | UndefRef={len(undef_ref)} | "

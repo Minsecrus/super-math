@@ -25,8 +25,9 @@
 *.xdv
 texput.log
 
-# --- 各卷 latex/ 内临时输出 PDF（成品 PDF 由 build.ps1 拷贝至各卷根目录） ---
+# --- 各卷 latex/ 与整书合订临时构建产物（成品 PDF 位于仓库或各卷根目录） ---
 volumes/*/latex/*.pdf
+shared/latex/_book_build/
 
 # --- 第三方开源原典与全文提取文件（大体积，不入 Git 历史） ---
 # 注：仅保留各卷 sources/MANIFEST.md、sources_txt/INDEX.md 与 .gitkeep

@@ -1,0 +1,200 @@
+% ============================================================================
+% cover_solutions.tex — 《超级数学·习题全解》全六卷配套册总封面
+% 设计语言：与 shared/latex/cover.tex 同源的瑞士极简黑白几何 × 对偶极性反转 × 证毕方构
+% 用法：
+%   1) 独立编译预览：cd shared/latex && xelatex cover_solutions.tex && xelatex cover_solutions.tex
+%   2) 合订本引用：在主文档 \frontmatter\onecolumn 后 \input{../cover_solutions.tex}
+% ============================================================================
+\ifdefined\term\else
+  \def\smseriessolcoverstandalone{1}%
+  \ifdefined\catcompact\else\def\catcompact{1}\fi
+  \documentclass[UTF8,fontset=none,twocolumn,openany]{ctexbook}
+  \input{supermath-core.tex}
+  \input{macros-common.tex}
+  \hypersetup{
+    pdftitle={超级数学·习题全解（Super Math Solutions）全六卷总封面},
+    pdfauthor={汇集诸家原著综合编订},
+    pdfsubject={超级数学, 习题全解, 完整证明, 代码镜像}
+  }
+  \begin{document}
+  \frontmatter
+  \onecolumn
+\fi
+
+% ----------------------------------------------------------------------------
+% 可复用宏：\smDrawSeriesSolutionsCosmos{<ink>}{<paper>}{<pFaint>}{<pMid>}{<pStrong>}
+% 在枢轴 O(10.5cm, 10.6cm) 下绘制对偶交换方框、证明路径与证毕方构星盘。
+% ----------------------------------------------------------------------------
+\providecommand{\smDrawSeriesSolutionsCosmos}[5]{%
+  % #1 = 主墨色 (black / white)
+  % #2 = 背景纸色 (white / black)
+  % #3 = 极淡构造线色 (black!12 / white!13)
+  % #4 = 中等几何线色 (black!46 / white!50)
+  % #5 = 次强几何线色 (black!74 / white!80)
+
+  % === 第零层：与总封面完全同心同径的瑞士精密星盘轨道 ===
+  \draw[#3, line width=0.38pt] (0,0) circle (8.30cm);
+  \draw[#3, line width=0.45pt] (0,0) circle (6.72cm);
+  \draw[#3, line width=0.38pt, dashed] (0,0) circle (3.95cm);
+  \draw[#3, line width=0.42pt] (0,0) circle (1.88cm);
+
+  \foreach \deg in {0,10,...,350} {
+    \pgfmathtruncatemacro{\ismajor}{mod(\deg,30)==0 ? 1 : 0}
+    \ifnum\ismajor=1
+      \draw[#4, line width=0.48pt] (\deg:6.54cm) -- (\deg:6.90cm);
+    \else
+      \draw[#3, line width=0.32pt] (\deg:6.63cm) -- (\deg:6.81cm);
+    \fi
+  }
+
+  % === 第一层：内外嵌套对偶正方形（命题 ↔ 证明 / 理论 ↔ 计算镜像） ===
+  \coordinate (S0) at (-4.10,  4.10);
+  \coordinate (S1) at ( 4.10,  4.10);
+  \coordinate (S2) at ( 4.10, -4.10);
+  \coordinate (S3) at (-4.10, -4.10);
+
+  \coordinate (D0) at ( 0.00,  5.80);
+  \coordinate (D1) at ( 5.80,  0.00);
+  \coordinate (D2) at ( 0.00, -5.80);
+  \coordinate (D3) at (-5.80,  0.00);
+
+  \coordinate (I0) at (-2.15,  2.15);
+  \coordinate (I1) at ( 2.15,  2.15);
+  \coordinate (I2) at ( 2.15, -2.15);
+  \coordinate (I3) at (-2.15, -2.15);
+  \coordinate (O)  at (0, 0);
+
+  % 外接菱形辅助骨架与正交对角线
+  \draw[#3, line width=0.45pt] (D0) -- (D1) -- (D2) -- (D3) -- cycle;
+  \draw[#3, line width=0.42pt] (S0) -- (S2);
+  \draw[#3, line width=0.42pt] (S1) -- (S3);
+  \draw[#4, line width=0.55pt, dashed] (I0) -- (I1) -- (I2) -- (I3) -- cycle;
+
+  % 主交换方框边界态射
+  \draw[#5, line width=0.95pt, -{Stealth[length=6.2pt,width=4.2pt]}] (S0) -- (S1);
+  \draw[#5, line width=0.95pt, -{Stealth[length=6.2pt,width=4.2pt]}] (S0) -- (S3);
+  \draw[#1, line width=1.15pt, -{Stealth[length=6.4pt,width=4.4pt]}] (S1) -- (S2);
+  \draw[#1, line width=1.15pt, -{Stealth[length=6.4pt,width=4.4pt]}] (S3) -- (S2);
+
+  % 对偶提升虚线箭矢（存在唯一解答/提升结构）
+  \draw[#4, line width=0.80pt, densely dashed, -{Stealth[length=6.0pt,width=4.0pt]}] (S3) -- (S1);
+
+  % 2-态射校验双线弧（证明等价性与代码验证闭环）
+  \draw[#1, line width=0.72pt, double=#2, double distance=1.65pt, -{Implies[length=5.0pt,width=5.0pt]}]
+    (I0) to[bend left=18] (I1);
+  \draw[#1, line width=0.72pt, double=#2, double distance=1.65pt, -{Implies[length=5.0pt,width=5.0pt]}]
+    (I2) to[bend left=18] (I3);
+
+  % === 第二层（视觉英雄层）：2.25pt 粗演绎主路径（条件 → 引理 → 证毕） ===
+  \draw[#1, line width=2.25pt, -{Stealth[length=7.8pt,width=5.2pt]}] (S3) -- (I3);
+  \draw[#1, line width=2.25pt, shorten >=7.5pt, -{Stealth[length=7.8pt,width=5.2pt]}] (I3) -- (O);
+  \draw[#1, line width=2.25pt, shorten <=7.5pt, -{Stealth[length=7.8pt,width=5.2pt]}] (O) -- (I1);
+  \draw[#1, line width=2.25pt, -{Stealth[length=7.8pt,width=5.2pt]}] (I1) -- (S1);
+
+  % === 节点语法：实心与空心交替（条件/结论与代码验证节点） ===
+  \fill[#1] (S0) circle (3.6pt);
+  \fill[#1] (S1) circle (3.8pt);
+  \draw[#1, fill=#2, line width=1.25pt] (S2) circle (3.8pt);
+  \draw[#1, fill=#2, line width=1.25pt] (S3) circle (3.6pt);
+
+  \foreach \P in {D0,D1,D2,D3} {
+    \draw[#4, fill=#2, line width=0.95pt] (\P) circle (2.3pt);
+  }
+  \fill[#1] ($(I1)+(-3.0pt,-3.0pt)$) rectangle ($(I1)+(3.0pt,3.0pt)$);
+  \fill[#1] ($(I3)+(-3.0pt,-3.0pt)$) rectangle ($(I3)+(3.0pt,3.0pt)$);
+  \draw[#1, fill=#2, line width=1.10pt] ($(I0)+(-3.0pt,-3.0pt)$) rectangle ($(I0)+(3.0pt,3.0pt)$);
+  \draw[#1, fill=#2, line width=1.10pt] ($(I2)+(-3.0pt,-3.0pt)$) rectangle ($(I2)+(3.0pt,3.0pt)$);
+
+  % 中心 QED 证毕双层正方形靶心（坐落于黑白极性交点，1/4 反白 + 3/4 墨黑）
+  \draw[#1, fill=#2, line width=1.55pt] (-0.28,-0.28) rectangle (0.28,0.28);
+  \fill[#1] (-0.11,-0.11) rectangle (0.11,0.11);
+}
+
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{tikzpicture}[remember picture, overlay]
+    \begin{scope}[shift={(current page.south west)}]
+
+      % ======================================================================
+      % 第一遍：纯白画廊基底 + 瑞士网格 + 正极性证毕星盘
+      % ======================================================================
+      \fill[white] (0,0) rectangle (21.0,29.7);
+
+      \draw[black!12, line width=0.35pt] (2.2, 1.85) -- (2.2, 27.72);
+      \draw[black!12, line width=0.35pt] (10.5, 0.55) -- (10.5, 29.70);
+      \draw[black!12, line width=0.35pt] (18.8, 1.85) -- (18.8, 27.72);
+      \draw[black!14, line width=0.38pt] (0, 10.60) -- (21.0, 10.60);
+      \draw[black!14, line width=0.38pt] (2.2, 23.55) -- (10.5, 23.55);
+
+      \begin{scope}[shift={(10.5, 10.60)}]
+        \smDrawSeriesSolutionsCosmos{black}{white}{black!12}{black!46}{black!74}
+      \end{scope}
+
+      % ======================================================================
+      % 第二遍：第一象限黑曜石巨构（与总封面严丝合缝的姊妹册对偶）
+      % ======================================================================
+      \begin{scope}
+        \clip (10.5, 10.60) rectangle (21.0, 29.7);
+        \fill[black] (10.5, 10.60) rectangle (21.0, 29.7);
+
+        \draw[white!13, line width=0.35pt] (18.8, 10.60) -- (18.8, 27.72);
+        \draw[white!15, line width=0.38pt] (10.5, 23.55) -- (18.8, 23.55);
+
+        \begin{scope}[shift={(10.5, 10.60)}]
+          \smDrawSeriesSolutionsCosmos{white}{black}{white!13}{white!50}{white!80}
+        \end{scope}
+
+        % 系列负空间反白印记（QED 方块加宽变体）
+        \fill[white] (16.4, 18.55) rectangle (18.8, 18.85);
+
+        % 右上黑域英文标识
+        \node[anchor=east, inner sep=0pt, font=\sffamily\fontsize{9.5}{11}\selectfont, text=white!66]
+          at (18.8, 28.18)
+          {S\kern0.12em U\kern0.12em P\kern0.12em E\kern0.12em R\kern0.45em M\kern0.12em A\kern0.12em T\kern0.12em H\kern0.45em $\cdot$\kern0.45em S\kern0.12em O\kern0.12em L\kern0.12em U\kern0.12em T\kern0.12em I\kern0.12em O\kern0.12em N\kern0.12em S};
+
+        % 黑域粗白短横锚点
+        \draw[white, line width=2.6pt] (11.93, 24.08) -- (15.13, 24.08);
+
+        % 跨裂隙主标题下半部：「数 学」
+        \node[anchor=east, inner sep=0pt, font=\heiti\fontsize{96}{102}\selectfont\bfseries, text=white]
+          at (18.94, 21.65)
+          {数\kern0.14em 学};
+      \end{scope}
+
+      % ======================================================================
+      % 白域极简排版与配套册「习题全解」标识（与右半幅「数学」光学平衡）
+      % ======================================================================
+      \fill[black] (0, 0) rectangle (10.5, 0.55);
+
+      % 跨裂隙铰链双极菱形
+      \fill[black] (10.5, 23.55) -- (10.32, 23.55) -- (10.5, 23.73) -- cycle;
+      \fill[black] (10.5, 23.55) -- (10.32, 23.55) -- (10.5, 23.37) -- cycle;
+      \fill[white] (10.5, 23.55) -- (10.68, 23.55) -- (10.5, 23.73) -- cycle;
+      \fill[white] (10.5, 23.55) -- (10.68, 23.55) -- (10.5, 23.37) -- cycle;
+
+      % 白域粗黑短横锚点与主标题上半部：「超 级」
+      \draw[black, line width=2.6pt] (2.2, 27.72) -- (5.4, 27.72);
+      \node[anchor=west, inner sep=0pt, font=\heiti\fontsize{96}{102}\selectfont\bfseries, text=black]
+        at (2.06, 25.35)
+        {超\kern0.14em 级};
+
+      % 左侧白域配套册副标题：「习 题 全 解」（避开星盘外圈 y=18.90cm，与右侧「数学」跨裂隙对峙）
+      \fill[black] (2.2, 22.15) rectangle (2.55, 20.42);
+      \node[anchor=west, inner sep=0pt, font=\heiti\fontsize{25}{28}\selectfont\bfseries, text=black]
+        at (2.92, 21.65)
+        {习\kern0.16em 题\kern0.16em 全\kern0.16em 解};
+      \node[anchor=west, inner sep=0pt, font=\sffamily\fontsize{8.5}{10}\selectfont, text=black!56]
+        at (2.94, 20.62)
+        {COMPLETE SOLUTIONS MANUAL};
+
+      % 页脚极简建筑基线
+      \draw[black!35, line width=0.5pt] (2.2, 1.85) -- (18.8, 1.85);
+
+    \end{scope}
+  \end{tikzpicture}
+  \null
+\end{titlepage}
+
+\ifdefined\smseriessolcoverstandalone
+  \end{document}
+\fi

@@ -3,10 +3,11 @@
 #   .\build.ps1                     # 默认构建第一卷（vol1）
 #   .\build.ps1 -Volume vol1        # 构建指定卷（vol1..vol6）
 #   .\build.ps1 -Volume all         # 构建所有已具备 latex/main.tex 的卷
+#   .\build.ps1 -Volume book        # 构建整本《超级数学》合订本（调用 build-book.ps1）
 #   .\build.ps1 -SingleColumn       # 输出单栏精读版 PDF
 #   .\build.ps1 -SoftGate           # 忽略轻度日志告警继续执行
 param(
-  [ValidateSet('vol1', 'vol2', 'vol3', 'vol4', 'vol5', 'vol6', 'all')]
+  [ValidateSet('vol1', 'vol2', 'vol3', 'vol4', 'vol5', 'vol6', 'all', 'book')]
   [string]$Volume = 'vol1',
   [switch]$SingleColumn,
   [switch]$SoftGate
@@ -14,6 +15,15 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
+
+if ($Volume -eq 'book') {
+  $bookBuild = Join-Path $repoRoot 'build-book.ps1'
+  $invokeParams = @{}
+  if ($SingleColumn) { $invokeParams['SingleColumn'] = $true }
+  if ($SoftGate)     { $invokeParams['SoftGate'] = $true }
+  & $bookBuild @invokeParams
+  return
+}
 
 $volumeMap = [ordered]@{
   'vol1' = @{ Dir = 'volumes\vol1-category-theory';   Title = '第一卷《超级范畴论》' }
