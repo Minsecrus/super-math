@@ -1,0 +1,387 @@
+% ============================================================================
+% _sol_19_21.tex — 第六编（第 19 至第 21 章）全部 18 道习题完整参考解答
+% ============================================================================
+
+\section*{第 19 章}
+
+\begin{solution}[19.1]
+  对任意 $\varepsilon > 0$，分别考察事件列 $A_n \coloneqq \{X_n > (1 + \varepsilon)\ln n\}$ 与 $B_n \coloneqq \{X_n \ge \ln n\}$（$n \ge 2$）。
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item 由 $\Prob(X_n > x) = e^{-x}$ 得 $\Prob(A_n) = e^{-(1+\varepsilon)\ln n} = n^{-(1+\varepsilon)}$，故 $\sum_{n=2}^\infty \Prob(A_n) < \infty$。由第一 Borel--Cantelli 引理（引理~\ref{lem:ch19-borel-cantelli}(1)）知 $\Prob(A_n \text{ i.o.}) = 0$，即几乎必然有 $\limsup_{n\to\infty} \frac{X_n}{\ln n} \le 1 + \varepsilon$。沿 $\varepsilon = 1/m$ 取可数交即得 $\limsup_{n\to\infty}\frac{X_n}{\ln n} \le 1$ a.s.。
+    \item 另一方面，事件列 $\{B_n\}$ 相互独立且 $\Prob(B_n) = e^{-\ln n} = \frac{1}{n}$，满足 $\sum_{n=2}^\infty \Prob(B_n) = \infty$。由第二 Borel--Cantelli 引理（引理~\ref{lem:ch19-borel-cantelli}(2)）知 $\Prob(B_n \text{ i.o.}) = 1$，故 $\limsup_{n\to\infty}\frac{X_n}{\ln n} \ge 1$ a.s.。
+  \end{enumerate}
+  合并上下界即证 $\limsup_{n\to\infty} \frac{X_n}{\ln n} = 1$ a.s.。
+\end{solution}
+
+\begin{solution}[19.2]
+  设 $t \ge 0$，在复上半平面沿半圆围道 $[-R, R] \cup \{Re^{i\theta} \mid \theta \in [0, \pi]\}$ 积分 $g(z) = \frac{e^{itz}}{\pi(z^2 + 1)}$。围道内仅有单极点 $z = i$，其留数为 $\operatorname{Res}_{z=i} g(z) = \frac{e^{it\cdot i}}{\pi(2i)} = \frac{e^{-t}}{2\pi i}$。由 Jordan 引理，当 $R \to \infty$ 时半圆弧积分趋于 $0$，留数定理给出
+  \[
+    \varphi_X(t) = \int_{-\infty}^{\infty} \frac{e^{itx}}{\pi(1 + x^2)}\,\dd x = 2\pi i \cdot \frac{e^{-t}}{2\pi i} = e^{-t}, \qquad t \ge 0.
+  \]
+  因 $f$ 偶对称，$\varphi_X(-t) = \varphi_X(t)$，故对一切 $t \in \R$ 均有 $\varphi_X(t) = e^{-|t|}$。若 $X_1, \dots, X_n$ 独立同分布于标准 Cauchy，则样本均值 $\bar{X}_n = \frac{1}{n}\sum_{k=1}^n X_k$ 的特征函数为
+  \[
+    \varphi_{\bar{X}_n}(t) = \prod_{k=1}^n \varphi_{X_k}\!\left(\frac{t}{n}\right) = \bigl(e^{-|t|/n}\bigr)^n = e^{-|t|} = \varphi_{X_1}(t).
+  \]
+  由特征函数唯一性知 $\bar{X}_n \stackrel{d}{=} X_1$（分布随 $n$ 丝毫不收缩），故 $\bar{X}_n$ 不依概率收敛于任何常数，大数定律彻底失效（对应 $\E|X_1| = \infty$）。
+\end{solution}
+
+\begin{solution}[19.3]
+  \textbf{(a) $\mathrm{Exp}(1)$}：当 $\theta < 1$ 时 $\Lambda(\theta) = \ln \int_0^\infty e^{(\theta-1)x}\,\dd x = -\ln(1 - \theta)$（$\theta \ge 1$ 时 $+\infty$）。对 $a > 0$，最大化 $g(\theta) = \theta a + \ln(1 - \theta)$：令 $g'(\theta) = a - \frac{1}{1-\theta} = 0$ 得唯一驻点 $\theta^* = 1 - \frac{1}{a} < 1$（且 $g''(\theta) = -(1-\theta)^{-2} < 0$），代入得
+  \[
+    I(a) = \left(1 - \frac{1}{a}\right)a + \ln\frac{1}{a} = a - 1 - \ln a, \qquad a > 0.
+  \]
+
+  \textbf{(b) $\mathrm{Bernoulli}(p)$}：对一切 $\theta \in \R$，$\Lambda(\theta) = \ln(1 - p + p e^\theta)$。对 $a \in (0, 1)$，令 $\frac{\dd}{\dd\theta}(\theta a - \Lambda(\theta)) = a - \frac{p e^\theta}{1 - p + p e^\theta} = 0$，解得 $e^{\theta^*} = \frac{a(1-p)}{(1-a)p}$ 与 $1 - p + p e^{\theta^*} = \frac{1-p}{1-a}$。代回即得二元相对熵：
+  \[
+    I(a) = a \ln\frac{a}{p} + (1 - a)\ln\frac{1 - a}{1 - p} = D_{\mathrm{KL}}\bigl(\mathrm{Ber}(a) \,\|\, \mathrm{Ber}(p)\bigr).
+  \]
+
+  \textbf{(c) 均值处的二阶局域展开}：因 $\Lambda$ 严格凸（$\Lambda'' > 0$）且 $\Lambda(0) = 0,\, \Lambda'(0) = \mu,\, \Lambda''(0) = \sigma^2 > 0$，方程 $\Lambda'(\theta(a)) = a$ 由反函数定理（定理~\ref{thm:ch3-ift}）在 $\mu$ 附近确定光滑隐函数 $\theta(a)$，满足 $\theta(\mu) = 0$ 与 $\theta'(a) = \frac{1}{\Lambda''(\theta(a))}$。于是 $I(a) = \theta(a)a - \Lambda(\theta(a))$ 满足：
+  \[
+    I(\mu) = 0, \qquad I'(a) = \theta'(a)a + \theta(a) - \Lambda'(\theta(a))\theta'(a) = \theta(a) \implies I'(\mu) = 0,
+  \]
+  \[
+    I''(a) = \theta'(a) = \frac{1}{\Lambda''(\theta(a))} \implies I''(\mu) = \frac{1}{\Lambda''(0)} = \frac{1}{\sigma^2}.
+  \]
+  从而当 $a = \mu + \frac{x}{\sqrt{n}}$ 时，$e^{-n I(a)} \approx \exp\bigl(-n \cdot \frac{1}{2\sigma^2}\frac{x^2}{n}\bigr) = e^{-x^2/(2\sigma^2)}$，精确退化为中心极限定理的高斯尾部！
+\end{solution}
+
+\begin{solution}[19.4]
+  \textbf{(a) 遍历性}：设 $A \in \mathcal{B}(\T)$ 为 $T_\alpha$-不变集，记 $f = \mathbf{1}_A \in L^2(\T)$，其 Fourier 级数展开为 $f(x) \sim \sum_{k \in \Z} c_k e^{2\pi i k x}$。由 $f(x + \alpha) = f(x)$ a.e. 对比第 $k$ 个 Fourier 系数：
+  \[
+    c_k = \int_\T f(x + \alpha) e^{-2\pi i k x}\,\dd x = e^{2\pi i k \alpha} c_k \implies \bigl(1 - e^{2\pi i k\alpha}\bigr) c_k = 0, \quad \forall k \in \Z.
+  \]
+  因 $\alpha \notin \Q$，对一切 $k \neq 0$ 均有 $k\alpha \notin \Z$，故 $1 - e^{2\pi i k\alpha} \neq 0$，迫使 $c_k = 0$（$\forall k \neq 0$）！由 Parseval 恒等式知 $f = c_0$ 几乎处处为常数。因 $f = \mathbf{1}_A$ 只取 $0$ 或 $1$，必有 $\mu(A) \in \{0, 1\}$，即 $T_\alpha$ 遍历。
+
+  \textbf{(b) 非强混合性}：由 Dirichlet 逼近定理（或鸽巢原理），存在严格递增正整数列 $n_k \to \infty$ 使 $d_\T(n_k \alpha, 0) \to 0$。取区间 $A = [0, 1/2) \subset \T$，则 $\mu(A) = 1/2$，但因 $T_\alpha^{-n_k} A = [0 - n_k\alpha, 1/2 - n_k\alpha) \bmod 1$ 与 $A$ 的对称差测度趋于 $0$，立得
+  \[
+    \lim_{k\to\infty} \mu\bigl(A \cap T_\alpha^{-n_k} A\bigr) = \mu(A) = \frac{1}{2} \neq \frac{1}{4} = \mu(A)^2.
+  \]
+  因此 $T_\alpha$ 不是强混合的。
+\end{solution}
+
+\begin{solution}[19.5]
+  \textbf{(a) 强混合性与遍历性}：先验保测性：对任意区间 $[a, b) \subseteq [0, 1)$，$T^{-1}([a, b)) = [a/2, b/2) \cup [(a+1)/2, (b+1)/2)$，总长度为 $b - a$，故 $T$ 保 Lebesgue 测度 $\lambda$。在 $L^2([0, 1))$ 中取标准正交基 $e_k(x) = e^{2\pi i k x}$（$k \in \Z$）。注意 $(e_k \circ T^n)(x) = e^{2\pi i (2^n k) x} = e_{2^n k}(x)$，故
+  \[
+    \langle e_k \circ T^n, e_\ell \rangle = \delta_{2^n k,\, \ell}.
+  \]
+  若 $k = 0$，上式恒等于 $\delta_{0, \ell} = \langle 1, 1\rangle \langle 1, e_\ell\rangle$；若 $k \neq 0$，由于 $|2^n k| \to \infty$，对一切充分大的 $n$ 必有 $2^n k \neq \ell$，故 $\langle e_k \circ T^n, e_\ell\rangle = 0 = \langle e_k, 1\rangle \langle 1, e_\ell\rangle$！因三角多项式在 $L^2([0, 1))$ 中稠密且 $f \mapsto f \circ T^n$ 为等距算子，三角不等式立得对一切 $f, g \in L^2$ 均有 $\langle f \circ T^n, g\rangle \to \langle f, 1\rangle \langle 1, g\rangle$（取 $f = \mathbf{1}_A, g = \mathbf{1}_B$ 即 $\lambda(T^{-n}A \cap B) \to \lambda(A)\lambda(B)$，故强混合）。若 $A$ 为 $T$-不变集，取 $B = A$ 得 $\lambda(A) = \lambda(A)^2 \implies \lambda(A) \in \{0, 1\}$，故 $T$ 遍历！
+
+  \textbf{(b) Borel 正规数定理}：去掉可数个二进有理点（零测集），每个 $x \in [0, 1)$ 具有唯一二进制展开 $x = \sum_{j=1}^\infty \omega_j(x) 2^{-j}$（$\omega_j \in \{0, 1\}$）。二倍映射 $T$ 恰把二进制小数点左移一位，从而第 $n+1$ 位数字精准满足 $\omega_{n+1}(x) = \mathbf{1}_{[1/2, 1)}(T^n x)$！对 $f = \mathbf{1}_{[1/2, 1)} \in L^1([0, 1))$ 应用 Birkhoff 逐点遍历定理（定理~\ref{thm:ch19-birkhoff}），立得对 Lebesgue 几乎所有 $x \in [0, 1)$，
+  \[
+    \lim_{n\to\infty} \frac{1}{n}\sum_{j=1}^n \omega_j(x) = \lim_{n\to\infty} \frac{1}{n}\sum_{k=0}^{n-1} f(T^k x) = \int_0^1 \mathbf{1}_{[1/2, 1)}\,\dd\lambda = \frac{1}{2}.
+  \]
+\end{solution}
+
+\begin{solution}[19.6]
+  下面给出完整的 Python 验证代码：
+\begin{pythoncode}
+import numpy as np
+from scipy import stats
+
+def demo_bernoulli_ldp() -> None:
+    rng = np.random.default_rng(19)
+    p0, a, M = 0.2, 0.5, 40000
+    rate = a * np.log(a / p0) + (1.0 - a) * np.log((1.0 - a) / (1.0 - p0))
+    theta = np.log((a * (1.0 - p0)) / ((1.0 - a) * p0))
+    lam = np.log(1.0 - p0 + p0 * np.exp(theta))
+    for n in [20, 40, 80]:
+        exact = float(stats.binom.sf(int(np.ceil(n * a)) - 1, n, p0))
+        S = rng.binomial(n, a, size=M)
+        lr = np.exp(-theta * S + n * lam)
+        est = float(np.mean(lr * (S >= n * a)))
+        br = exact * np.exp(n * rate) * np.sqrt(n)
+        print(f"n={n:2d}: ex={exact:.3e}, IS={est:.3e}, BR={br:.4f}")
+
+def demo_cat_vs_rotation_mixing() -> None:
+    N = 200
+    u = (np.arange(N) + 0.5) / N
+    X, Y = np.meshgrid(u, u)
+    g0 = ((X < 0.5) & (Y < 0.5)).astype(float) - 0.25
+    Xc, Yc = X.copy(), Y.copy()
+    cat_c = []
+    for _ in range(6):
+        Xc, Yc = (2.0 * Xc + Yc) % 1.0, (Xc + Yc) % 1.0
+        fk = ((Xc < 0.5) & (Yc < 0.5)).astype(float) - 0.25
+        cat_c.append(round(float(np.mean(fk * g0)), 4))
+    f0 = (u < 0.5).astype(float) - 0.5
+    rot_c = [
+        round(float(np.mean((((u + k * np.sqrt(2.0)) % 1.0 < 0.5)
+                             .astype(float) - 0.5) * f0)), 4)
+        for k in range(1, 7)
+    ]
+    print("Cat map mixing corr:", cat_c)
+    print("Rotation non-mixing:", rot_c)
+
+if __name__ == "__main__":
+    demo_bernoulli_ldp()
+    demo_cat_vs_rotation_mixing()
+\end{pythoncode}
+  运行结果显示：对 $\mathrm{Bernoulli}(0.2)$ 于 $a = 0.5$，当 $n = 80$ 时精确尾概率低至 $2.068 \times 10^{-9}$，指数倾移重要抽样给出 $2.102 \times 10^{-9}$，且 Bahadur--Rao 预因子稳步逼近常数（$1.0065 \to 1.0321 \to 1.0470$）；同时，Arnold 猫映射的自相关函数在步数 $k = 1 \dots 6$ 瞬间衰落至零（绝对值 $< 0.003$），而无理旋转的自相关始终在 $[-0.235, 0.180]$ 间持续振荡不衰减。
+\end{solution}
+
+% ============================================================================
+\section*{第 20 章}
+
+\begin{solution}[20.1]
+  记 $Y \coloneqq \E[X \mid \mathcal{G}]$、$\mu \coloneqq \E[X] = \E[Y]$。将偏差分解为 $X - \mu = (X - Y) + (Y - \mu)$。因 $Y - \mu$ 是 $\mathcal{G}$-可测且 $\E[X - Y \mid \mathcal{G}] = 0$，由塔性质与取出已知量性质得交叉内积为零：
+  \[
+    \E\bigl[(X - Y)(Y - \mu)\bigr] = \E\Bigl[(Y - \mu)\,\E[X - Y \mid \mathcal{G}]\Bigr] = 0.
+  \]
+  于是展开方差即得全方差公式：
+  \[
+    \Var(X) = \E\bigl[(X - Y)^2\bigr] + \E\bigl[(Y - \mu)^2\bigr] = \E\bigl[\Var(X \mid \mathcal{G})\bigr] + \Var\bigl(\E[X \mid \mathcal{G}]\bigr).
+  \]
+  \textbf{几何意义}：在 Hilbert 空间 $L^2(\Omega, \mathcal{F}, \Prob)$ 中，$Y - \mu$ 是向量 $X - \mu$ 在闭子空间 $L^2(\mathcal{G})$ 上的正交投影，而 $X - Y$ 落在正交补 $L^2(\mathcal{G})^\perp$ 中，故上式正是勾股定理 $\|X - \mu\|_2^2 = \|X - Y\|_2^2 + \|Y - \mu\|_2^2$！
+\end{solution}
+
+\begin{solution}[20.2]
+  显然 $M_n = S_n^2 - V_n$ 是 $\mathcal{F}_n$-可测且 $\E|M_n| \le \E[S_n^2] + V_n = 2V_n < \infty$。利用 $S_n = S_{n-1} + X_n$、$S_{n-1} \in \mathcal{F}_{n-1}$ 以及 $X_n \perp \mathcal{F}_{n-1}$：
+  \begin{align*}
+    \E\bigl[S_n^2 \mid \mathcal{F}_{n-1}\bigr]
+    &= \E\bigl[S_{n-1}^2 + 2 S_{n-1} X_n + X_n^2 \mid \mathcal{F}_{n-1}\bigr] \\
+    &= S_{n-1}^2 + 2 S_{n-1}\E[X_n] + \E[X_n^2] = S_{n-1}^2 + \sigma_n^2.
+  \end{align*}
+  两端同时减去确定数 $V_n = V_{n-1} + \sigma_n^2$，立得 $\E[M_n \mid \mathcal{F}_{n-1}] = S_{n-1}^2 - V_{n-1} = M_{n-1}$，故 $(M_n)$ 为鞅。由于 $V_n$ 为确定性（从而可预测）递增过程且 $V_0 = M_0 = 0$，下鞅 $S_n^2$ 的唯一离散 Doob 分解（定理~\ref{thm:ch20-doob-meyer}(1)）正是 $S_n^2 = M_n + V_n$。
+\end{solution}
+
+\begin{solution}[20.3]
+  记 $r \coloneqq q/p \neq 1$。因 $\xi_n \perp \mathcal{F}_{n-1}$，有 $\E[r^{\xi_n} \mid \mathcal{F}_{n-1}] = p r + q r^{-1} = q + p = 1$，故
+  \[
+    \E\bigl[Z_n \mid \mathcal{F}_{n-1}\bigr] = Z_{n-1}\,\E[r^{\xi_n} \mid \mathcal{F}_{n-1}] = Z_{n-1}, \qquad Z_0 = 1,
+  \]
+  即 $Z_n = r^{S_n}$ 是鞅。对于双边界停时 $\tau$，先证 $\Prob(\tau < \infty) = 1$：在任意连续 $m = a + b$ 步内全取 $+1$ 必越过 $b$，概率 $\ge p^m > 0$，故 $\Prob(\tau > k m) \le (1 - p^m)^k \to 0$（$\tau$ 具指数尾）。再考察停止鞅 $Z_{n \wedge \tau}$：因在停时之前恒有 $-a \le S_{n \wedge \tau} \le b$，故 $|Z_{n \wedge \tau}| \le \max(r^{-a}, r^b) < \infty$ 一致有界！由有界停时可选停时定理（定理~\ref{thm:ch20-optional-stopping}(1)）得 $\E[Z_{n \wedge \tau}] = Z_0 = 1$；令 $n \to \infty$ 并应用控制收敛定理（因一致有界且 $\tau < \infty$ a.s.），得
+  \[
+    1 = \E[Z_\tau] = r^b\,\Prob(S_\tau = b) + r^{-a}\bigl(1 - \Prob(S_\tau = b)\bigr).
+  \]
+  解出 $\Prob(S_\tau = b) = \frac{1 - r^{-a}}{r^b - r^{-a}} = \frac{r^a - 1}{r^{a+b} - 1} = \frac{1 - (q/p)^a}{1 - (q/p)^{a+b}}$。当 $p \to 1/2$ 时 $r = q/p \to 1$，由 L'H\^opital 法则立得极限为 $\lim_{r\to 1}\frac{-a r^{a-1}}{-(a+b)r^{a+b-1}} = \frac{a}{a+b}$。
+\end{solution}
+
+\begin{solution}[20.4]
+  \textbf{(a)} 因 $M_n \ge 0$ 是鞅（亦为非负上鞅），$\sup_n \E[M_n^+] = \sup_n \E[M_n] = 1 < \infty$。由 Doob 鞅收敛定理（定理~\ref{thm:ch20-mart-convergence}），存在 $M_\infty \in L^1$ 使 $M_n \to M_\infty$ a.s.；由 Fatou 引理得 $\E[M_\infty] \le \liminf_{n\to\infty}\E[M_n] = 1$。
+
+  \textbf{(b)} 取对数得 $\ln M_n = \sum_{k=1}^n \ln Y_k$。由于函数 $x \mapsto \ln x$ 在 $(0, \infty)$ 上严格凹且 $Y_1$ 不几乎必然等于常数 $1$，严格 Jensen 不等式给出
+  \[
+    \E[\ln Y_1] < \ln \E[Y_1] = \ln 1 = 0
+  \]
+  （当 $\E[(\ln Y_1)^-] = \infty$ 时该式理解为 $-\infty < 0$，可截断 $\ln(Y_k \vee \varepsilon)$ 处理：对充分小 $\varepsilon > 0$ 仍有 $\E[\ln(Y_1 \vee \varepsilon)] < 0$）。由强大数定律（定理~\ref{thm:ch19-slln}），$\frac{1}{n}\sum_{k=1}^n \ln(Y_k \vee \varepsilon) \to \E[\ln(Y_1 \vee \varepsilon)] < 0$ a.s.，从而 $\ln M_n \le \sum_{k=1}^n \ln(Y_k \vee \varepsilon) \to -\infty$ a.s.，即 $M_n \to 0$ a.s.！但 $\E[M_n] \equiv 1 \not\to 0 = \E[M_\infty]$，由一致可积鞅收敛定理（定理~\ref{thm:ch20-ui-martingale}）知 $\{M_n\}$ 绝非一致可积。
+\end{solution}
+
+\begin{solution}[20.5]
+  \textbf{(a) 条件 Hoeffding 引理}：固定 $\lambda \in \R$。对任意 $x \in [-c, c]$，写成凸组合 $x = \frac{c + x}{2c}\cdot c + \frac{c - x}{2c}\cdot(-c)$。由 $x \mapsto e^{\lambda x}$ 凸性得
+  \[
+    e^{\lambda x} \le \frac{c + x}{2c} e^{\lambda c} + \frac{c - x}{2c} e^{-\lambda c} = \cosh(\lambda c) + \frac{x}{c}\sinh(\lambda c).
+  \]
+  将 $x = D$ 代入并取条件期望 $\E[\cdot \mid \mathcal{G}]$，利用 $\E[D \mid \mathcal{G}] = 0$ 消去线性项：
+  \[
+    \E\bigl[e^{\lambda D} \mid \mathcal{G}\bigr] \le \cosh(\lambda c) = \sum_{m=0}^\infty \frac{(\lambda c)^{2m}}{(2m)!} \le \sum_{m=0}^\infty \frac{(\lambda c)^{2m}}{2^m m!} = e^{\lambda^2 c^2 / 2},
+  \]
+  其中用到了 $(2m)! \ge 2^m m!$（对一切 $m \ge 0$ 成立）。
+
+  \textbf{(b) Azuma--Hoeffding 界}：记 $D_k \coloneqq M_k - M_{k-1}$，则 $\E[D_k \mid \mathcal{F}_{k-1}] = 0$ 且 $|D_k| \le c_k$ a.s.。对任意 $\lambda > 0$，由塔性质与 (a) 递推：
+  \begin{align*}
+    \E\bigl[e^{\lambda(M_n - M_0)}\bigr]
+    &= \E\!\left[e^{\lambda(M_{n-1} - M_0)}\,\E\bigl[e^{\lambda D_n} \mid \mathcal{F}_{n-1}\bigr]\right] \\
+    &\le e^{\lambda^2 c_n^2 / 2}\,\E\bigl[e^{\lambda(M_{n-1} - M_0)}\bigr]
+     \le \exp\!\left(\frac{\lambda^2}{2}\sum_{k=1}^n c_k^2\right).
+  \end{align*}
+  由 Chernoff 上界，记 $V \coloneqq \sum_{k=1}^n c_k^2$，对一切 $\lambda > 0$ 有
+  \[
+    \Prob(M_n - M_0 \ge t) \le e^{-\lambda t} \E\bigl[e^{\lambda(M_n - M_0)}\bigr] \le \exp\!\left(-\lambda t + \frac{\lambda^2}{2} V\right).
+  \]
+  选取最优点 $\lambda = t / V > 0$ 得 $\Prob(M_n - M_0 \ge t) \le \exp(-t^2 / (2V))$。对对称鞅 $-M_n$ 重复即得下尾界，两式相加证毕！
+\end{solution}
+
+\begin{solution}[20.6]
+  下面给出完整的 Python 验证代码：
+\begin{pythoncode}
+import numpy as np
+
+def demo_azuma_and_unbounded_stop() -> None:
+    rng = np.random.default_rng(20)
+    # (a) 历史状态调制的非独立鞅差和 vs Azuma-Hoeffding 界
+    n_az, M_az = 100, 100000
+    D = rng.choice([-1.0, 1.0], size=(M_az, n_az))
+    S_az = np.zeros(M_az)
+    for k in range(n_az):
+        sgn = np.where(S_az >= 0.0, 1.0, -1.0)
+        S_az += sgn * D[:, k]
+    for t in [10.0, 20.0, 30.0]:
+        emp = float(np.mean(np.abs(S_az) >= t))
+        bnd = float(2.0 * np.exp(-t * t / (2.0 * n_az)))
+        print(f"Azuma t={t:4.1f}: emp={emp:.3e} <= bound={bnd:.3e}")
+
+    # (b) 无界停时首达 1 在截断上限下的守恒与发散
+    N_rw = 10000
+    for T_max in [100, 1000, 10000]:
+        steps = rng.choice([-1, 1], size=(N_rw, T_max))
+        S = np.cumsum(steps, axis=1)
+        hit = np.any(S == 1, axis=1)
+        idx = np.argmax(S == 1, axis=1) + 1
+        tau_c = np.where(hit, idx, T_max)
+        S_st = np.where(hit, 1, S[:, -1])
+        print(f"T={T_max:5d}: hit={hit.mean():.4f}, "
+              f"E[tau^T]={tau_c.mean():.2f}, E[S_stop]={S_st.mean():.4f}")
+
+if __name__ == "__main__":
+    demo_azuma_and_unbounded_stop()
+\end{pythoncode}
+  实验结果清晰印证：(a) 在 $t = 10, 20, 30$ 处，实证尾概率 $0.370,\, 0.0571,\, 3.42 \times 10^{-3}$ 严格落于 Azuma--Hoeffding 理论界 $1.21,\, 0.271,\, 2.22 \times 10^{-2}$ 之内；(b) 随着截断上限 $T_{\max}$ 按 $10$ 倍扩增（$10^2 \to 10^3 \to 10^4$），命中 $+1$ 比例趋近 $1$（$0.9194 \to 0.9764 \to 0.9927$），截断平均停时按 $\sqrt{10} \approx 3.16$ 倍发散（$15.25 \to 47.67 \to 148.87$），而极少数未命中轨道的深幅回撤精确抵消了 $+1$ 盈利，使 $\E[S_{\tau \wedge T_{\max}}] \approx 0$ 始终守恒！
+\end{solution}
+
+% ============================================================================
+\section*{第 21 章}
+
+\begin{solution}[21.1]
+  \textbf{(a) 几何布朗运动}：记 $Y_t = \ln X_t$（由停时局部化或直接验证下方显式解恒正）。套用 It\^o 公式（$f(x) = \ln x,\, f'(x) = 1/x,\, f''(x) = -1/x^2$）：
+  \[
+    \dd(\ln X_t) = \frac{1}{X_t}\dd X_t - \frac{1}{2 X_t^2}(\sigma X_t)^2\,\dd t
+    = \left(\mu - \frac{1}{2}\sigma^2\right)\dd t + \sigma\,\dd B_t.
+  \]
+  两端积分并取指数即得唯一强解 $X_t = x_0 \exp\bigl((\mu - \frac{1}{2}\sigma^2)t + \sigma B_t\bigr)$。
+
+  \textbf{(b) Ornstein--Uhlenbeck 过程}：对 $f(t, u) = e^{\theta t} u$ 用 It\^o 公式（$\partial_{uu} f = 0$）：
+  \[
+    \dd(e^{\theta t} U_t) = \theta e^{\theta t} U_t\,\dd t + e^{\theta t}(-\theta U_t\,\dd t + \sigma\,\dd B_t) = \sigma e^{\theta t}\,\dd B_t.
+  \]
+  两端积分并同乘 $e^{-\theta t}$ 得显式解 $U_t = e^{-\theta t} u_0 + \sigma \int_0^t e^{-\theta(t-s)}\,\dd B_s$。确定性被积函数的 It\^o 积分为高斯变量，由 It\^o 等距立得
+  \[
+    U_t \sim \mathcal{N}\!\left(e^{-\theta t} u_0,\; \sigma^2\int_0^t e^{-2\theta(t-s)}\,\dd s\right)
+    = \mathcal{N}\!\left(e^{-\theta t} u_0,\; \frac{\sigma^2}{2\theta}\bigl(1 - e^{-2\theta t}\bigr)\right).
+  \]
+  当 $t \to \infty$ 时，$U_t$ 弱收敛于平稳高斯分布 $\mathcal{N}\bigl(0, \frac{\sigma^2}{2\theta}\bigr)$。
+\end{solution}
+
+\begin{solution}[21.2]
+  对 $f(t, x) = x^3 - 3tx$ 应用 It\^o 公式：$\partial_t f = -3x,\, \partial_x f = 3x^2 - 3t,\, \partial_{xx} f = 6x$，于是漂移系数 $\partial_t f + \frac{1}{2}\partial_{xx} f = -3x + 3x \equiv 0$，故 $M_t = \int_0^t 3(B_s^2 - s)\,\dd B_s$。因 $\E\bigl[\int_0^T (B_s^2 - s)^2\,\dd s\bigr] < \infty$，由定理~\ref{thm:ch21-ito-integral} 知 $M_t$ 是真鞅。同理对 $g(t, x) = \exp(\lambda x - \frac{1}{2}\lambda^2 t)$ 有 $\partial_t g + \frac{1}{2}\partial_{xx} g = (-\frac{1}{2}\lambda^2 + \frac{1}{2}\lambda^2)g \equiv 0$，且 $\E\bigl[\int_0^T g(s, B_s)^2\,\dd s\bigr] = \int_0^T e^{\lambda^2 s}\,\dd s < \infty$，故 $N_t(\lambda)$ 为真鞅。按 $\lambda$ 展开（Hermite 生成函数）：
+  \begin{align*}
+    N_t(\lambda)
+    &= 1 + \lambda B_t + \frac{\lambda^2}{2!}(B_t^2 - t) + \frac{\lambda^3}{3!}(B_t^3 - 3t B_t) \\
+    &\quad + \frac{\lambda^4}{4!}(B_t^4 - 6t B_t^2 + 3t^2) + \cdots.
+  \end{align*}
+  因对一切 $\lambda \in \R$ 均有 $\E[N_t(\lambda) \mid \mathcal{F}_s] = N_s(\lambda)$，逐阶求导（由控制收敛允许导数与条件期望交换）即得前四阶 Hermite 多项式鞅：$H_1 = B_t$、$H_2 = B_t^2 - t$、$H_3 = B_t^3 - 3t B_t$、$H_4 = B_t^4 - 6t B_t^2 + 3t^2$。
+\end{solution}
+
+\begin{solution}[21.3]
+  取常值过程 $\theta_s \equiv \mu$，显见满足 Novikov 条件。由 Girsanov 定理（定理~\ref{thm:ch21-girsanov}），定义测度 $\dd\mathbb{Q} \coloneqq \exp(-\mu B_T - \frac{1}{2}\mu^2 T)\,\dd\Prob$，则 $X_t = B_t + \mu t$ 在 $\mathbb{Q}$ 下为标准布朗运动，且反演密度为
+  \[
+    \frac{\dd\Prob}{\dd\mathbb{Q}}\Big|_{\mathcal{F}_T} = \exp\!\left(\mu B_T + \frac{1}{2}\mu^2 T\right) = \exp\!\left(\mu X_T - \frac{1}{2}\mu^2 T\right).
+  \]
+  拆分事件 $\{M_T \ge a\} = \{X_T \ge a\} \sqcup \{M_T \ge a,\, X_T < a\}$。第一块由 $X_T \sim \mathcal{N}(\mu T, T)$（在 $\Prob$ 下）直接给出
+  \[
+    \Prob(X_T \ge a) = \Prob\!\left(\frac{X_T - \mu T}{\sqrt{T}} \ge \frac{a - \mu T}{\sqrt{T}}\right) = \Phi\!\left(\frac{-a + \mu T}{\sqrt{T}}\right).
+  \]
+  第二块借 $\mathbb{Q}$ 测度与反射原理 $\mathbb{Q}(M_T \ge a,\, X_T \in \dd x) = \frac{1}{\sqrt{2\pi T}} e^{-(2a-x)^2/(2T)}\,\dd x$（$x < a$）计算：
+  \begin{align*}
+    \Prob(M_T \ge a,\, X_T < a)
+    &= \int_{-\infty}^{a} e^{\mu x - \frac{1}{2}\mu^2 T}\,\frac{1}{\sqrt{2\pi T}} e^{-(2a - x)^2 / (2T)}\,\dd x \\
+    &= e^{2\mu a}\int_{-\infty}^{a} \frac{1}{\sqrt{2\pi T}}\exp\!\left(-\frac{(x - 2a - \mu T)^2}{2T}\right)\dd x \\
+    &= e^{2\mu a}\,\Phi\!\left(\frac{a - (2a + \mu T)}{\sqrt{T}}\right) = e^{2\mu a}\,\Phi\!\left(\frac{-a - \mu T}{\sqrt{T}}\right).
+  \end{align*}
+  两式相加即证所求公式（注：对 $T$ 求导即得带漂移布朗运动首次击中 $a > 0$ 的逆高斯密度）。
+\end{solution}
+
+\begin{solution}[21.4]
+  受控生成元为 $\mathcal{L}^a W = a \partial_x W + \frac{1}{2}\sigma^2 \partial_{xx} W$，HJB 方程为
+  \[
+    \partial_t W + \frac{1}{2}\sigma^2 \partial_{xx} W + \inf_{a \in \R}\bigl(a\,\partial_x W + r a^2\bigr) + q x^2 = 0, \qquad W(T, x) = c x^2.
+  \]
+  对 $a$ 求极小，唯一驻点为 $a^* = -\frac{\partial_x W}{2r}$，最小值为 $-\frac{(\partial_x W)^2}{4r}$。代入猜测 $W(t, x) = \alpha(t) x^2 + \beta(t)$（$\partial_x W = 2\alpha x,\, \partial_{xx} W = 2\alpha$），合并 $x^2$ 项与常数项：
+  \[
+    \bigl(\dot{\alpha}(t) - \frac{\alpha(t)^2}{r} + q\bigr) x^2 + \bigl(\dot{\beta}(t) + \sigma^2 \alpha(t)\bigr) = 0,
+  \]
+  匹配终值 $\alpha(T) = c,\, \beta(T) = 0$，解耦得到标量 Riccati ODE 与噪声成本积分：
+  \[
+    \dot{\alpha}(t) = \frac{\alpha(t)^2}{r} - q \quad (\alpha(T) = c), \qquad
+    \beta(t) = \sigma^2 \int_t^T \alpha(s)\,\dd s.
+  \]
+  容易验证 $\alpha(t) > 0$ 在 $[0, T]$ 上光滑有界（因 $q > 0, c \ge 0$ 阻止有限时间爆破）。最优反馈策略为线性反馈 $u^*(t, x) = -\frac{\alpha(t)}{r} x$；闭环系统 $\dd X_s^* = -\frac{\alpha(s)}{r} X_s^*\,\dd s + \sigma\,\dd B_s$ 是线性高斯 SDE，满足 $\E[\int_0^T |X_s^*|^2\,\dd s] < \infty$，故 $\int_t^\cdot 2\alpha(s) X_s^* \sigma\,\dd B_s$ 为真鞅（$u^* \in \mathcal{K}$）。由验证定理~\ref{thm:ch21-hjb-verification}，$W(t, x) = \alpha(t)x^2 + \beta(t)$ 恰为值函数且 $u^*$ 全局最优！
+\end{solution}
+
+\begin{solution}[21.5]
+  \textbf{(a) Chen 恒等式}：对 $0 \le s \le u \le t \le T$，拆分积分区间 $[s, t] = [s, u] \cup [u, t]$，并在后段写入 $X_r - X_s = (X_r - X_u) + (X_u - X_s)$：
+  \begin{align*}
+    X^2_{s,t}
+    &= \int_s^u (X_r - X_s) \otimes \dd X_r + \int_u^t (X_r - X_u) \otimes \dd X_r
+       + (X_u - X_s) \otimes \int_u^t \dd X_r \\
+    &= X^2_{s,u} + X^2_{u,t} + X^1_{s,u} \otimes X^1_{u,t}.
+  \end{align*}
+
+  \textbf{(b) 洗牌积对称部与 L\'evy 面积}：对光滑分量函数 $(X^i_r - X^i_s)(X^j_r - X^j_s)$ 在 $[s, t]$ 上作经典分部积分：
+  \begin{align*}
+    X^{1; i}_{s,t} X^{1; j}_{s,t}
+    &= \bigl[(X^i_r - X^i_s)(X^j_r - X^j_s)\bigr]_{r=s}^{r=t} \\
+    &= \int_s^t (X^i_r - X^i_s)\,\dd X^j_r + \int_s^t (X^j_r - X^j_s)\,\dd X^i_r
+     = X^{2; i,j}_{s,t} + X^{2; j,i}_{s,t},
+  \end{align*}
+  此即二阶洗牌积恒等式。对反对称部，在 $d = 2$ 时不妨平移使 $X_s = (0, 0)$，记闭曲线 $\Gamma$ 为路径 $X|_{[s,t]}$ 接上从 $X_t$ 回到原点的直弦 $L$。直弦满足 $x^1 \dd x^2 - x^2 \dd x^1 \equiv 0$（沿径向直线参数化 $(1-\tau)X_t$ 验证立得），故由平面 Green 公式，
+  \[
+    A^{1,2}_{s,t} = \frac{1}{2}\int_s^t \bigl(X^1_r\,\dd X^2_r - X^2_r\,\dd X^1_r\bigr)
+    = \frac{1}{2}\oint_\Gamma \bigl(x^1\,\dd x^2 - x^2\,\dd x^1\bigr)
+    = \iint_{\mathrm{int}(\Gamma)} \dd x^1\,\dd x^2,
+  \]
+  精确等于路径与首尾弦围成的有向 L\'evy 面积！
+\end{solution}
+
+\begin{solution}[21.6]
+  下面给出完整的 Python 验证代码：
+\begin{pythoncode}
+import numpy as np
+
+def demo_lqr_and_ito_strat_sig() -> None:
+    rng = np.random.default_rng(21)
+    # (a) 逆时 RK4 解 LQR Riccati 方程并作 Monte Carlo 验证
+    q, r_c, c_term, sig, T, x0 = 2.0, 0.5, 0.2, 0.8, 1.5, 1.2
+    N_t = 1500
+    dt = T / N_t
+    alp = np.zeros(N_t + 1)
+    alp[-1] = c_term
+    f_ric = lambda val: q - (val * val) / r_c
+    for k in range(N_t - 1, -1, -1):
+        a_k = alp[k + 1]
+        k1 = f_ric(a_k)
+        k2 = f_ric(a_k + 0.5 * dt * k1)
+        k3 = f_ric(a_k + 0.5 * dt * k2)
+        k4 = f_ric(a_k + dt * k3)
+        alp[k] = a_k + (dt / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4)
+    beta0 = sig * sig * float(np.trapezoid(alp, dx=dt))
+    V0 = alp[0] * x0 * x0 + beta0
+
+    M = 6000
+    dB = rng.normal(0.0, np.sqrt(dt), size=(M, N_t))
+    def eval_ctrl(gain_fn) -> float:
+        X = np.full(M, x0)
+        cost = np.zeros(M)
+        for k in range(N_t):
+            u = -gain_fn(k) * X
+            cost += (q * X * X + r_c * u * u) * dt
+            X = X + u * dt + sig * dB[:, k]
+        return float(np.mean(cost + c_term * X * X))
+
+    J_opt = eval_ctrl(lambda k: alp[k] / r_c)
+    J_sub = eval_ctrl(lambda k: 0.5)
+    print(f"LQR: V0={V0:.4f}, opt={J_opt:.4f}, const0.5={J_sub:.4f}")
+
+    # (b) 二维布朗路径 Ito vs Stratonovich 二阶面积矩阵对比
+    N_s, M_s = 4000, 400
+    dt_s = 1.0 / N_s
+    diff_sym = np.zeros((2, 2))
+    max_anti_diff = 0.0
+    for _ in range(M_s):
+        inc = rng.normal(0.0, np.sqrt(dt_s), size=(N_s, 2))
+        B = np.vstack([np.zeros((1, 2)), np.cumsum(inc, axis=0)])
+        X2_ito = B[:-1].T @ inc
+        X2_str = (0.5 * (B[:-1] + B[1:])).T @ inc
+        d = X2_str - X2_ito
+        diff_sym += 0.5 * (d + d.T) / M_s
+        a_i = 0.5 * (X2_ito[0, 1] - X2_ito[1, 0])
+        a_s = 0.5 * (X2_str[0, 1] - X2_str[1, 0])
+        max_anti_diff = max(max_anti_diff, abs(a_s - a_i))
+    print("Mean (Strat-Ito) sym:", np.round(diff_sym, 4).tolist())
+    print(f"Max |Levy_strat - Levy_ito| = {max_anti_diff:.2e}")
+
+if __name__ == "__main__":
+    demo_lqr_and_ito_strat_sig()
+\end{pythoncode}
+  数值实验印证：(a) Riccati 方程从 $\alpha(T) = 0.2$ 逆时演化至 $\alpha(0) = 0.9967$，叠加噪声成本 $\beta(0) = 0.7971$ 给出精确值函数 $V(0, 1.2) = 2.2323$；最优线性反馈控制的实证期望成本为 $2.2502$，远低于非最优常数增益控制的 $3.5679$；(b) Stratonovich 与 It\^o 二阶矩阵对称部之差均值精准收敛于 $\frac{1}{2} I_2$（实测对角 $0.4993, 0.4998$，非对角 $0.0002$），而反对称 L\'evy 面积逐路径差不超过 $1.78 \times 10^{-15}$——在代码层面彻底证伪了“随机积分选型会改变反对称面积”的误解！
+\end{solution}

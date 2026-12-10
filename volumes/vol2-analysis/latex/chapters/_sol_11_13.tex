@@ -1,0 +1,369 @@
+% ============================================================================
+% _sol_11_13.tex — 第四编（第 11 至第 13 章）全部 18 道习题完整参考解答
+% ============================================================================
+
+\section*{第 11 章}
+
+\begin{solution}[11.1]
+  \textbf{(a) $X^*$ 恒为 Banach 空间。}
+  设 $(\varphi_n) \subseteq X^*$ 为 Cauchy 列。对每个固定的 $x \in X$，有 $|\varphi_n(x) - \varphi_m(x)| \le \|\varphi_n - \varphi_m\|_{X^*}\|x\|_X \to 0$，由标量域 $\K$ 完备，逐点极限 $\varphi(x) \coloneqq \lim_{n\to\infty}\varphi_n(x)$ 存在且显然线性。任给 $\varepsilon > 0$，取 $N$ 使当 $n, m \ge N$ 时 $\|\varphi_n - \varphi_m\|_{X^*} \le \varepsilon$，即 $|\varphi_n(x) - \varphi_m(x)| \le \varepsilon\|x\|_X$（$\forall x \in X$）。令 $m \to \infty$ 得 $|\varphi_n(x) - \varphi(x)| \le \varepsilon\|x\|_X$（$\forall n \ge N,\, \forall x \in X$）。于是 $\varphi - \varphi_N \in X^*$（从而 $\varphi = \varphi_N + (\varphi - \varphi_N) \in X^*$）且 $\|\varphi_n - \varphi\|_{X^*} \le \varepsilon$（$\forall n \ge N$），故 $\varphi_n \to \varphi$ 于 $X^*$。
+
+  \textbf{(b) $X^*$ 可分 $\implies X$ 可分。}
+  因 $X^*$ 可分，其度量闭子集——单位球面 $S_{X^*} = \{\varphi \in X^* \mid \|\varphi\| = 1\}$ 亦必可分：取可数稠密子集 $\{\varphi_n\}_{n=1}^\infty \subseteq S_{X^*}$。由范数定义，对每个 $n$ 选取 $x_n \in X$ 使 $\|x_n\| = 1$ 且 $|\varphi_n(x_n)| \ge 1/2$。令闭子空间 $M \coloneqq \overline{\operatorname{span}}\{x_n \mid n \ge 1\}$，显然 $M$ 可分（所有以有理数或高斯有理数为系数的有限线性组合在 $M$ 中稠密）。断言 $M = X$：反证，若 $M \subsetneq X$，由 Hahn--Banach 推论~\ref{cor:ch11-hb-norm}(4) 存在 $\psi \in S_{X^*}$ 使 $\psi|_M = 0$。则对一切 $n \ge 1$ 均有
+  \[
+    \|\psi - \varphi_n\|_{X^*} \ge |(\psi - \varphi_n)(x_n)| = |\varphi_n(x_n)| \ge \frac{1}{2},
+  \]
+  与 $\{\varphi_n\}$ 在 $S_{X^*}$ 中稠密矛盾！故 $X = M$ 可分。
+
+  \textbf{逆命题反例}：取 $X = \ell^1(\N)$，有限支撑有理序列在其中稠密故 $X$ 可分；但其对偶 $(\ell^1)^* \cong \ell^\infty(\N)$ 不可分（全部 $\{0, 1\}$-序列构成基数为 $\mathfrak{c}$ 的集合，任意两不同成员间距恒为 $1$）。
+\end{solution}
+
+\begin{solution}[11.2]
+  按闭图像定理（定理~\ref{thm:ch11-closed-graph}），只需验证图像 $\Gamma(T) \subseteq H \times H$ 闭。设序列 $(x_n) \subseteq H$ 满足 $x_n \to x$ 且 $T x_n \to y$（于 $H$ 中）。对任意 $z \in H$，利用内积连续性与 $T$ 的对称性：
+  \begin{align*}
+    \langle z, y\rangle
+    &= \lim_{n\to\infty} \langle z, T x_n\rangle
+     = \lim_{n\to\infty} \langle T z, x_n\rangle \\
+    &= \langle T z, x\rangle = \langle z, T x\rangle.
+  \end{align*}
+  因 $z \in H$ 任意，取 $z = y - Tx$ 立得 $\|y - Tx\|^2 = 0$，即 $y = Tx$。故 $\Gamma(T)$ 闭，由闭图像定理知 $T \in \mathcal{B}(H)$。
+\end{solution}
+
+\begin{solution}[11.3]
+  \textbf{(a) 证 $\operatorname{ext}(B_{c_0}) = \emptyset$。}
+  任取 $x = (x_1, x_2, \dots) \in B_{c_0}$，则 $\|x\|_\infty \le 1$ 且 $\lim_{k\to\infty} x_k = 0$。故必存在下标 $N \ge 1$ 使 $|x_N| \le 1/2$。令 $y \coloneqq x + \frac{1}{2} e_N$、$z \coloneqq x - \frac{1}{2} e_N$（其中 $e_N$ 为第 $N$ 标准基向量）。显然 $y, z \in c_0$、$y \neq z$，且第 $N$ 分量满足 $|x_N \pm 1/2| \le |x_N| + 1/2 \le 1$，其余分量同 $x$，故 $y, z \in B_{c_0}$。又 $x = \frac{1}{2}(y + z)$，表明 $x$ 不是极点。因 $x$ 任意，得 $\operatorname{ext}(B_{c_0}) = \emptyset$。
+
+  \textbf{(b) $c_0$ 不是任何 Banach 空间的对偶。}
+  反证：假设存在 Banach 空间 $Y$ 与线性等距同构 $\Phi : Y^* \xrightarrow{\sim} c_0$。由 Banach--Alaoglu 定理（定理~\ref{thm:ch11-banach-alaoglu}），$B_{Y^*}$ 在 Hausdorff 局部凸空间 $(Y^*, \sigma(Y^*, Y))$ 中是非空紧致凸集。由 Krein--Milman 定理（定理~\ref{thm:ch11-krein-milman}），$\operatorname{ext}(B_{Y^*}) \neq \emptyset$。因线性等距双射将 $B_{Y^*}$ 映为 $B_{c_0}$ 并保持凸组合，故 $\Phi(\operatorname{ext}(B_{Y^*})) = \operatorname{ext}(B_{c_0}) \neq \emptyset$，与 (a) 矛盾！
+\end{solution}
+
+\begin{solution}[11.4]
+  \textbf{(a) 弱收敛序列必范数有界。}
+  考虑二次对偶中的有界线性泛函族 $\{J x_n\}_{n=1}^\infty \subseteq \mathcal{B}(X^*, \K) = X^{**}$。对任意固定 $\varphi \in X^*$，因 $x_n \rightharpoonup x$ 故数列 $(Jx_n)(\varphi) = \varphi(x_n)$ 收敛于 $\varphi(x)$，特别地有界：$\sup_n |(Jx_n)(\varphi)| < \infty$。由习题~11.1(a) 知 $X^*$ 是 Banach 空间，施以一致有界性原理（定理~\ref{thm:ch11-ubp}）并调用推论~\ref{cor:ch11-hb-norm}(3) 的等距性，立得
+  \[
+    \sup_{n \ge 1} \|x_n\|_X = \sup_{n \ge 1} \|J x_n\|_{X^{**}} < \infty.
+  \]
+
+  \textbf{(b) 范数的弱下半连续性。}
+  若 $x = 0$ 则结论平凡；若 $x \neq 0$，由推论~\ref{cor:ch11-hb-norm}(2) 存在 $\varphi \in X^*$ 满足 $\|\varphi\|_{X^*} = 1$ 且 $\varphi(x) = \|x\|_X$。于是
+  \begin{align*}
+    \|x\|_X &= \varphi(x) = \lim_{n\to\infty} \varphi(x_n) = \liminf_{n\to\infty} |\varphi(x_n)| \\
+            &\le \liminf_{n\to\infty} \|\varphi\|_{X^*}\|x_n\|_X = \liminf_{n\to\infty} \|x_n\|_X.
+  \end{align*}
+  \textbf{严格不等实例}：在 $L^2(0, 1)$ 中取 $e_n(x) = \sqrt{2}\sin(n\pi x)$（或在 $\ell^2(\N)$ 中取标准正交基 $e_n$），由第~11.4 节或 Bessel 不等式知 $e_n \rightharpoonup 0$，但 $\|0\| = 0 < 1 = \liminf_{n\to\infty}\|e_n\|$。
+\end{solution}
+
+\begin{solution}[11.5]
+  先验证 $p(x) = \limsup_{n\to\infty} \frac{1}{n}\sum_{k=1}^n x_k$ 是实向量空间 $\ell^\infty(\N, \R)$ 上的次线性泛函：对任意 $x, y \in \ell^\infty$ 与 $\lambda \ge 0$，由上极限次可加性与正齐次性立得 $p(x + y) \le p(x) + p(y)$ 与 $p(\lambda x) = \lambda p(x)$，且显然满足
+  \[
+    \inf_k x_k \le \liminf_{n\to\infty} \frac{1}{n}\sum_{k=1}^n x_k = -p(-x) \le p(x) \le \sup_k x_k.
+  \]
+  在常值序列子空间 $M = \R \mathbf{1}$ 上定义 $f_0(c \mathbf{1}) \coloneqq c$，显然 $f_0(c\mathbf{1}) = p(c\mathbf{1})$。由实 Hahn--Banach 定理（定理~\ref{thm:ch11-hb-analytic}(1)），存在线性延拓 $\mathrm{LIM} : \ell^\infty(\N, \R) \to \R$ 使 $\mathrm{LIM}(x) \le p(x)$ 对一切 $x \in \ell^\infty$ 成立。以 $-x$ 代入并取负号，立即得到核心夹逼不等式：
+  \[
+    -p(-x) \le \mathrm{LIM}(x) \le p(x) \qquad (\forall x \in \ell^\infty(\N, \R)).
+  \]
+  逐条验证三条性质：
+  \begin{enumerate}[leftmargin=2.0em, label=(\roman*)]
+    \item \textbf{正性与单位范数}：若 $x_k \ge 0$，则 $-p(-x) \ge \inf_k x_k \ge 0$，故 $\mathrm{LIM}(x) \ge 0$。又 $|\mathrm{LIM}(x)| \le \max(|p(x)|, |p(-x)|) \le \|x\|_\infty$ 且 $\mathrm{LIM}(\mathbf{1}) = 1$，故 $\mathrm{LIM}$ 连续且 $\|\mathrm{LIM}\| = 1$。
+    \item \textbf{延拓通常极限}：若 $x_k \to a$，则 Ces\`aro 平均 $\frac{1}{n}\sum_{k=1}^n x_k \to a$，故 $-p(-x) = p(x) = a$，由夹逼不等式立得 $\mathrm{LIM}(x) = a$。
+    \item \textbf{平移不变性}：对任意 $x \in \ell^\infty$，记 $y \coloneqq Sx - x$，则其前 $n$ 项平均发生伸缩相消：
+    \[
+      \Bigl|\frac{1}{n}\sum_{k=1}^{n} (x_{k+1} - x_k)\Bigr| = \frac{|x_{n+1} - x_1|}{n} \le \frac{2\|x\|_\infty}{n} \xrightarrow{n\to\infty} 0.
+    \]
+    故 $p(y) = p(-y) = 0$，夹逼不等式给出 $0 \le \mathrm{LIM}(Sx - x) \le 0$，即 $\mathrm{LIM}(Sx) = \mathrm{LIM}(x)$。
+  \end{enumerate}
+\end{solution}
+
+\begin{solution}[11.6]
+  完整可运行的 Python 数值实验代码如下：
+\begin{pythoncode}
+import numpy as np
+from scipy.optimize import linprog
+
+def dirichlet_l1_norms() -> None:
+    print("Dirichlet kernel L1 norms vs (4/pi^2)*ln(N):")
+    for N in [4, 8, 16, 32, 64, 128, 256]:
+        M = 200 * N
+        t = np.linspace(0.0, 0.5, M + 1)
+        dt = t[1] - t[0]
+        vals = np.empty_like(t)
+        vals[0] = 2 * N + 1
+        vals[1:] = np.abs(
+            np.sin((2 * N + 1) * np.pi * t[1:]) / np.sin(np.pi * t[1:])
+        )
+        w = np.full_like(t, dt)
+        w[0] *= 0.5
+        w[-1] *= 0.5
+        l1 = 2.0 * float(np.sum(w * vals))
+        asymp = (4.0 / (np.pi ** 2)) * np.log(N)
+        print(f"  N={N:3d}: ||D_N||1={l1:.5f}, diff={l1 - asymp:.5f}")
+
+def basis_pursuit_sparsity() -> None:
+    rng = np.random.default_rng(116)
+    m, d = 5, 20
+    A = rng.standard_normal((m, d))
+    b = rng.standard_normal(m)
+    res = linprog(np.ones(2 * d), A_eq=np.hstack([A, -A]),
+                  b_eq=b, bounds=(0.0, None))
+    x_l1 = res.x[:d] - res.x[d:]
+    nnz = int(np.sum(np.abs(x_l1) > 1e-8))
+    resid = float(np.linalg.norm(A @ x_l1 - b))
+    print(f"L1 min (m={m}, d={d}): nnz={nnz} (<= m={m}), "
+          f"||Ax-b||2={resid:.2e}")
+
+if __name__ == "__main__":
+    dirichlet_l1_norms()
+    basis_pursuit_sparsity()
+\end{pythoncode}
+  运行结果表明：$\|D_N\|_{L^1(\T)}$ 从 $N=4$ 时的 $1.88008$ 单调发散至 $N=256$ 时的 $3.51852$，且差值 $\|D_N\|_{L^1(\T)} - \frac{4}{\pi^2}\ln N$ 稳步收敛至约 $1.270$，精确印证一致有界性原理中 Fourier 泛函族范数按对数发散；而在 $5 \times 20$ 随机欠定系统中，$\ell^1$ 极小化最优解自动停在至多含 $5$ 个非零坐标的极点面上（$\mathrm{nnz} \le m = 5$）。
+\end{solution}
+
+% ============================================================================
+\section*{第 12 章}
+
+\begin{solution}[12.1]
+  若范数 $\|\cdot\|$ 由某个内积诱导，则它必对一切 $x, y$ 满足平行四边形法则~\eqref{eq:ch12-parallelogram}：$\|x+y\|^2 + \|x-y\|^2 = 2\|x\|^2 + 2\|y\|^2$。
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{空间 $(C([0,1]), \|\cdot\|_\infty)$}：取 $f(t) = t$ 与 $g(t) = 1 - t$，则 $\|f\|_\infty = \|g\|_\infty = 1$，$f + g \equiv 1$ 故 $\|f+g\|_\infty = 1$，而 $f(t) - g(t) = 2t - 1$ 故 $\|f-g\|_\infty = 1$。代入法则得左端 $1^2 + 1^2 = 2 \neq 4 = 2(1^2 + 1^2)$，违背平行四边形法则！
+    \item \textbf{空间 $\ell^p(\N)$（$p \neq 2$）}：取前两个标准基向量 $e_1 = (1, 0, \dots)$ 与 $e_2 = (0, 1, 0, \dots)$，有 $\|e_1\|_p = \|e_2\|_p = 1$ 及 $\|e_1 \pm e_2\|_p = 2^{1/p}$（$p = \infty$ 时为 $1$）。左端为 $2 \cdot 2^{2/p} = 2^{1 + 2/p}$（$p = \infty$ 时为 $2$），右端为 $4 = 2^2$；二者相等当且仅当 $1 + 2/p = 2 \iff p = 2$。故 $p \neq 2$ 时范数绝不由内积诱导。
+  \end{enumerate}
+\end{solution}
+
+\begin{solution}[12.2]
+  因 $\|S\| = \|S^*\| = 1$，二者的谱均含于闭单位圆盘 $\overline{\mathbb{D}} = \{\lambda \in \C \mid |\lambda| \le 1\}$。
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{右移位 $S$}：若 $S x = \lambda x$，逐分量比较得 $0 = \lambda x_1$ 与 $x_k = \lambda x_{k+1}$（$k \ge 1$），无论 $\lambda = 0$ 或 $\lambda \neq 0$ 均推出 $x = 0$，故\textbf{点谱 $\sigma_p(S) = \emptyset$}。求 $(S - \lambda I)$ 值域的正交补：$\operatorname{ran}(S - \lambda I)^\perp = \ker(S^* - \bar\lambda I)$。方程 $S^* y = \bar\lambda y$ 即 $y_{k+1} = \bar\lambda y_k$，通解为 $y = c(1, \bar\lambda, \bar\lambda^2, \dots)$，其落入 $\ell^2(\N)$ 当且仅当 $\sum_{k=0}^\infty |\lambda|^{2k} < \infty \iff |\lambda| < 1$！因此当 $|\lambda| < 1$ 时值域不稠密，得\textbf{剩余谱 $\sigma_r(S) = \mathbb{D}$}。因 $\sigma(S)$ 为闭集，必含圆周 $S^1 = \partial\mathbb{D}$；而在 $|\lambda| = 1$ 上既非特征值又值域稠密（$\ker(S^* - \bar\lambda I) = \{0\}$），故\textbf{连续谱 $\sigma_c(S) = S^1$}。
+    \item \textbf{左移位 $S^*$}：上述求解已表明\textbf{点谱 $\sigma_p(S^*) = \mathbb{D}$}，且 $S^1 \cap \sigma_p(S^*) = \emptyset$。对 $|\lambda| = 1$，$\operatorname{ran}(S^* - \lambda I)^\perp = \ker(S - \bar\lambda I) = \{0\}$，故\textbf{剩余谱 $\sigma_r(S^*) = \emptyset$}；又因 $\sigma(S^*)$ 闭且含 $\mathbb{D}$，立得\textbf{连续谱 $\sigma_c(S^*) = S^1$}。
+    \item \textbf{指标验证}：$S^k(x_1, x_2, \dots) = (0, \dots, 0, x_1, x_2, \dots)$ 是等距算子，故 $\ker S^k = \{0\}$ 且值域 $\{y \in \ell^2 \mid y_1 = \cdots = y_k = 0\}$ 闭、余维数为 $k$，于是 $\operatorname{ind}(S^k) = 0 - k = -k$（亦与定理~\ref{thm:ch12-fredholm-index}(2) 的 $\operatorname{ind}(S^k) = k\operatorname{ind}(S) = -k$ 一致）。
+  \end{enumerate}
+\end{solution}
+
+\begin{solution}[12.3]
+  考察算子 $A \coloneqq K^* K \in \mathcal{K}(H_1)$。因 $\mathcal{K}$ 为双边 $*$-理想，$A$ 为紧自伴算子且满足正定性 $\langle x, Ax\rangle = \|Kx\|^2 \ge 0$，故其全部非零特征值必严格为正：$\mu_1 \ge \mu_2 \ge \cdots > 0$（若无穷个则 $\mu_n \to 0$）。由紧自伴谱定理（定理~\ref{thm:ch12-compact-spectral}），存在相应标准正交特征向量族 $\{e_n\} \subseteq H_1$ 使 $H_1 = \ker A \oplus \overline{\operatorname{span}}\{e_n\}$。注意 $x \in \ker A \iff \|Kx\|^2 = \langle x, K^* K x\rangle = 0 \iff x \in \ker K$。
+
+  令奇异值 $s_n \coloneqq \sqrt{\mu_n} > 0$（$s_n \to 0$）并定义向量 $f_n \coloneqq s_n^{-1} K e_n \in H_2$。检验 $\{f_n\}$ 标准正交：
+  \begin{align*}
+    \langle f_m, f_n\rangle_{H_2}
+    &= \frac{1}{s_m s_n}\langle K e_m, K e_n\rangle
+     = \frac{1}{s_m s_n}\langle e_m, A e_n\rangle \\
+    &= \frac{s_n^2}{s_m s_n}\delta_{mn} = \delta_{mn}.
+  \end{align*}
+  任取 $x \in H_1$，分解 $x = x_0 + \sum_n \langle e_n, x\rangle e_n$（$x_0 \in \ker K$），由 $K$ 连续性即得 $Kx = \sum_n \langle e_n, x\rangle K e_n = \sum_n s_n \langle e_n, x\rangle f_n$。定义有限秩截断 $K_N x \coloneqq \sum_{n=1}^N s_n \langle e_n, x\rangle f_n$；由 $\{f_n\}$ 正交性与 Bessel 不等式，
+  \begin{align*}
+    \|(K - K_N)x\|^2
+    &= \sum_{n > N} s_n^2 |\langle e_n, x\rangle|^2 \\
+    &\le s_{N+1}^2 \sum_{n > N} |\langle e_n, x\rangle|^2 \le s_{N+1}^2 \|x\|^2.
+  \end{align*}
+  故 $\|K - K_N\|_{\mathcal{B}(H_1, H_2)} \le s_{N+1} \to 0$，即奇异值展开在算子范数意义下收敛。
+\end{solution}
+
+\begin{solution}[12.4]
+  \textbf{(a) 位置算子 $Q$ 的自伴性、纯连续谱与谱测度。}
+  因 $C_c^\infty(\R) \subseteq \mathcal{D}(Q)$，$Q$ 稠定，且显然满足 $\langle \phi, Q\psi\rangle = \int_\R x\,\overline{\phi(x)}\psi(x)\,\dd x = \langle Q\phi, \psi\rangle$（对称）。任取 $\phi \in \mathcal{D}(Q^*)$ 并记 $\eta \coloneqq Q^* \phi \in L^2(\R)$；对一切 $\psi \in C_c^\infty(\R)$ 有 $\int_\R \overline{(x\phi(x) - \eta(x))}\psi(x)\,\dd x = 0$，故 $x\phi(x) = \eta(x)$ 几乎处处成立，从而 $x\phi \in L^2(\R)$，即 $\phi \in \mathcal{D}(Q)$！因此 $Q = Q^*$ 自伴。
+
+  若 $Q\psi = \lambda\psi$，则 $(x - \lambda)\psi(x) = 0$ a.e.，因单点集 $\{\lambda\}$ 零测故 $\psi = 0$ a.e.，从而 $\sigma_p(Q) = \emptyset$。由命题~\ref{prop:ch12-sa-spectrum} 知 $\sigma_r(Q) = \emptyset$ 且 $\sigma(Q) \subseteq \R$。对任意 $\lambda \in \R$，构造归一化集中波包 $\psi_n \coloneqq \sqrt{n/2}\,\mathbf{1}_{[\lambda - 1/n, \lambda + 1/n]} \in \mathcal{D}(Q)$，有 $\|\psi_n\|_2 = 1$ 而 $\|(Q - \lambda I)\psi_n\|_2 \le 1/n \to 0$，故 $Q - \lambda I$ 无有界逆，即 $\sigma(Q) = \sigma_c(Q) = \R$。易验其投影值测度即为指示函数乘法 $(E(\Delta)\psi)(x) = \mathbf{1}_\Delta(x)\psi(x)$，对应 Stone 酉群为 $(e^{-itQ}\psi)(x) = e^{-itx}\psi(x)$。
+
+  \textbf{(b) 经 Fourier 变换推导动量算子 $P$。}
+  由第~9 章 Plancherel 定理，Fourier 变换 $\mathcal{F} : L^2(\R) \to L^2(\R)$ 是酉算子。在归一化 $\widehat{\psi}(\xi) = \int_\R \psi(x) e^{-2\pi i x\xi}\,\dd x$ 下，对光滑速降函数分部积分得 $\mathcal{F}(-i\psi')(\xi) = 2\pi\xi\,\widehat{\psi}(\xi)$，且由定义 $\psi \in H^1(\R) \iff \xi\widehat{\psi}(\xi) \in L^2(\R) \iff \widehat{\psi} \in \mathcal{D}(Q)$。因此 $P = \mathcal{F}^*(2\pi Q)\mathcal{F}$ 精确酉等价于自伴算子 $2\pi Q$，故 $P$ 自伴且 $\sigma(P) = \sigma_c(P) = \R$。
+\end{solution}
+
+\begin{solution}[12.5]
+  因 $A, B$ 对称且 $\mathcal{D}(A) \subseteq \mathcal{D}(B)$，算子 $T \coloneqq A + B$ 在稠密定义域 $\mathcal{D}(A)$ 上对称。对任意 $\mu > 0$ 与 $x \in \mathcal{D}(A)$，由自伴算子 $A$ 的毕达哥拉斯等式
+  \[
+    \|(A \pm i\mu I)x\|^2 = \|Ax\|^2 + \mu^2\|x\|^2,
+  \]
+  立得两个先验界 $\|Ax\| \le \|(A \pm i\mu I)x\|$ 与 $\|x\| \le \mu^{-1}\|(A \pm i\mu I)x\|$。因 $A$ 自伴，$\pm i\mu \in \rho(A)$，将 $x = (A \pm i\mu I)^{-1} y$（任意 $y \in H$）代入题设相对有界不等式，有
+  \begin{align*}
+    \bigl\|B(A \pm i\mu I)^{-1} y\bigr\|
+    &\le a\,\bigl\|A(A \pm i\mu I)^{-1} y\bigr\|
+       + b\,\bigl\|(A \pm i\mu I)^{-1} y\bigr\| \\
+    &\le \Bigl(a + \frac{b}{\mu}\Bigr)\|y\|.
+  \end{align*}
+  由于 $0 \le a < 1$，可选取充分大的 $\mu > 0$ 使 $q \coloneqq a + b/\mu < 1$，于是有界算子 $K_\pm \coloneqq B(A \pm i\mu I)^{-1} \in \mathcal{B}(H)$ 满足 $\|K_\pm\| \le q < 1$。由 Neumann 级数（引理~\ref{lem:ch3-neumann}），$I + K_\pm$ 在 $\mathcal{B}(H)$ 中可逆（特别是满射）。在 $\mathcal{D}(A)$ 上分解：
+  \[
+    A + B \pm i\mu I = \bigl(I + B(A \pm i\mu I)^{-1}\bigr)(A \pm i\mu I).
+  \]
+  因为 $A \pm i\mu I : \mathcal{D}(A) \to H$ 与 $I + K_\pm : H \to H$ 均为满射，故 $\operatorname{ran}(A + B \pm i\mu I) = H$。由与定理~\ref{thm:ch12-von-neumann}(1) 相同的自伴基本判准（将 $i$ 伸缩为 $i\mu$，亦即检验 $y \in \mathcal{D}(T^*)$ 必属 $\mathcal{D}(A)$），立得 $A + B$ 在 $\mathcal{D}(A)$ 上自伴！
+\end{solution}
+
+\begin{solution}[12.6]
+  完整可运行的 Python 数值实验脚本如下：
+\begin{pythoncode}
+import numpy as np
+from scipy.linalg import svdvals
+
+def green_compact_spectrum() -> None:
+    M = 200
+    h = 1.0 / M
+    x = (np.arange(M) + 0.5) * h
+    K = np.minimum(x[:, None], x[None, :]) - np.outer(x, x)
+    evals = np.linalg.eigvalsh(h * K)[::-1]
+    print("Green operator K(x,y)=min(x,y)-xy top 5 eigenvalues:")
+    for k in range(1, 6):
+        exact = 1.0 / ((k * np.pi) ** 2)
+        rel = abs(evals[k - 1] - exact) / exact
+        print(f"  k={k}: num={evals[k-1]:.6f}, "
+              f"exact={exact:.6f}, rel={rel:.2e}")
+
+def conv_diff_pseudospectrum() -> None:
+    N = 40
+    h = 1.0 / (N + 1)
+    nu = 0.01
+    # 非正规一维对流扩散阵 A = -nu * u'' + u' (中心差分)
+    A = np.zeros((N, N))
+    for i in range(N):
+        A[i, i] = 2.0 * nu / (h ** 2)
+        if i > 0:
+            A[i, i - 1] = -nu / (h ** 2) - 0.5 / h
+        if i < N - 1:
+            A[i, i + 1] = -nu / (h ** 2) + 0.5 / h
+    # 对称纯扩散阵 S = -nu * u''
+    S = 0.5 * (A + A.T)
+    z = 10.0 + 15.0j
+    dist_A = float(np.min(np.abs(z - np.linalg.eigvals(A))))
+    dist_S = float(np.min(np.abs(z - np.linalg.eigvalsh(S))))
+    res_A = 1.0 / svdvals(z * np.eye(N) - A)[-1]
+    res_S = 1.0 / svdvals(z * np.eye(N) - S)[-1]
+    print(f"Non-normal A: ||R||2={res_A:.3e}, 1/dist={1/dist_A:.3e}, "
+          f"ratio={res_A * dist_A:.1f}")
+    print(f"Hermitian  S: ||R||2={res_S:.3e}, 1/dist={1/dist_S:.3e}, "
+          f"ratio={res_S * dist_S:.4f}")
+
+if __name__ == "__main__":
+    green_compact_spectrum()
+    conv_diff_pseudospectrum()
+\end{pythoncode}
+  数值结果验证：紧自伴 Green 算子离散特征值与 $(k\pi)^{-2}$ 吻合至 $2.06\times 10^{-5}$--$5.14\times 10^{-4}$ 量级；而在 $z = 10 + 15i$ 处，非正规对流扩散矩阵的预解范数高达 $1/\dist(z, \sigma(A))$ 的 $4704.4$ 倍，而对称扩散阵的比值严格等于 $1.0000$。
+\end{solution}
+
+% ============================================================================
+\section*{第 13 章}
+
+\begin{solution}[13.1]
+  \textbf{(a)} 由 $C^*$-恒等式与次乘性得 $\|a\|^2 = \|a^* a\| \le \|a^*\|\,\|a\|$，当 $a \neq 0$ 时同除 $\|a\|$ 得 $\|a\| \le \|a^*\|$；以 $a^*$ 代 $a$ 得反向不等式 $\|a^*\| \le \|a\|$，故 $\|a^*\| = \|a\|$。又因 $1^* = 1^* \cdot 1 = (1^* \cdot 1)^* = 1$，故 $\|1\|^2 = \|1^* 1\| = \|1\|$；若 $A \neq \{0\}$ 则 $1 \neq 0$，必有 $\|1\| = 1$。
+
+  \textbf{(b)} 对任意 $x \in A$，若 $\lambda 1_A - x$ 可逆，则 $\Phi(\lambda 1_A - x) = \lambda 1_B - \Phi(x)$ 在 $B$ 中亦可逆（逆为 $\Phi((\lambda 1_A - x)^{-1})$），故 $\sigma_B(\Phi(x)) \subseteq \sigma_A(x)$，从而谱半径满足 $r_B(\Phi(x)) \le r_A(x)$。回忆定理~\ref{thm:ch13-gelfand-naimark} 第二步：任意自伴元 $h = h^*$ 均满足 $\|h\| = r(h)$。对任意 $a \in A$，令 $h = a^* a$（自伴，且 $\Phi(h) = \Phi(a)^*\Phi(a)$ 亦自伴），立得
+  \begin{align*}
+    \|\Phi(a)\|_B^2 &= \|\Phi(a)^*\Phi(a)\|_B = r_B(\Phi(a^* a)) \\
+                    &\le r_A(a^* a) = \|a^* a\|_A = \|a\|_A^2,
+  \end{align*}
+  故 $\|\Phi(a)\|_B \le \|a\|_A$（自动压缩）。
+
+  下证若 $\Phi$ 单射则必等距：只需证对所有自伴元 $h = h^* \in A$ 有 $\|\Phi(h)\|_B = \|h\|_A$（一般元再用 $\|\Phi(a)\|_B^2 = \|\Phi(a^* a)\|_B = \|a^* a\|_A = \|a\|_A^2$）。反证：若某自伴元 $h$ 满足 $\|\Phi(h)\|_B < \|h\|_A$，则因谱半径等于范数，紧子集 $\sigma_B(\Phi(h))$ 严格真含于 $\sigma_A(h)$！选取非零连续函数 $f \in C(\sigma_A(h))$ 使其在 $\sigma_B(\Phi(h))$ 上恒为零，但在 $\sigma_A(h) \setminus \sigma_B(\Phi(h))$ 某点处非零。由连续函数演算（推论~\ref{cor:ch13-cont-fc}），$f(h) \neq 0$；另一方面，取多项式列 $p_n \to f$ 一致收敛于 $\sigma_A(h)$，因 $\Phi$ 连续且保多项式，有 $\Phi(f(h)) = \lim \Phi(p_n(h)) = \lim p_n(\Phi(h)) = f(\Phi(h)) = 0$，与 $\Phi$ 单射矛盾！故 $\Phi$ 必等距。
+\end{solution}
+
+\begin{solution}[13.2]
+  令单位右移序列 $u \coloneqq \delta_1 \in \ell^1(\Z)$，其在卷积下可逆（逆元 $u^{-1} = \delta_{-1}$），且 $\|u\|_1 = \|u^{-1}\|_1 = 1$。任一 $f \in \ell^1(\Z)$ 均按 $\ell^1$-范数绝对收敛地展开为 $f = \sum_{n\in\Z} f(n) u^n$。
+
+  任取特征标 $\chi \in \Delta(\ell^1(\Z))$，令 $z \coloneqq \chi(u) \in \C$。因 $\|\chi\| = 1$，既有 $|z| = |\chi(u)| \le \|u\|_1 = 1$，又有 $|z|^{-1} = |\chi(u^{-1})| \le \|u^{-1}\|_1 = 1$，故必有 $|z| = 1$（即 $z \in S^1$），再由连续性立得 $\chi(f) = \sum_{n\in\Z} f(n) z^n$。反之对每个 $z \in S^1$，$\chi_z(f) \coloneqq \sum_{n\in\Z} f(n) z^n$ 显然是 $\Delta(\ell^1(\Z))$ 中的非零代数同态。映射 $\Psi : \Delta(\ell^1(\Z)) \to S^1,\, \chi \mapsto \chi(u)$ 是从紧致空间到 Hausdorff 空间的连续双射，故为同胚（见习题~2.1），且在此等同下 Gelfand 变换即为 $\widehat{f}(z) = \sum_{n\in\Z} f(n) z^n$。
+
+  \textbf{Wiener $1/f$ 定理}：若 $\widehat{f}(z) \neq 0$（$\forall z \in S^1$），则 $0 \notin \widehat{f}(\Delta(\ell^1(\Z))) = \sigma_{\ell^1(\Z)}(f)$，故 $f$ 在 $\ell^1(\Z)$ 中可逆！即存在 $g \in \ell^1(\Z)$ 使 $f * g = \delta_0$，取 Gelfand 变换立得 $\widehat{g}(z) = 1/\widehat{f}(z)$，亦即 $1/\widehat{f}$ 展开为绝对收敛的 Fourier 级数 $\sum_{n\in\Z} g(n) z^n$！
+\end{solution}
+
+\begin{solution}[13.3]
+  \textbf{(a) 交换情形 $A = C(K)$、$\omega_\mu(f) = \int_K f\,\dd\mu$。}
+  左核理想为 $N_{\omega_\mu} = \{f \in C(K) \mid \int_K |f|^2\,\dd\mu = 0\} = \{f \in C(K) \mid f = 0\;\mu\text{-a.e.}\}$。商空间 $C(K)/N_{\omega_\mu}$ 上的内积 $\langle [f], [g]\rangle = \int_K \bar{f} g\,\dd\mu$ 恰为 $L^2(K, \mu)$ 内积；因连续函数在 Radon 测度空间 $L^2(K, \mu)$ 中稠密，完备化即得 $\mathcal{H}_{\omega_\mu} = L^2(K, \mu)$。左乘表示即为函数乘法算子 $(\pi_{\omega_\mu}(f) u)(x) = f(x) u(x)$，循环向量为常函数 $\Omega_{\omega_\mu} = \mathbf{1}$。
+
+  \textbf{(b) 非交换迹情形 $A = M_n(\C)$、$\tau(X) = \frac{1}{n}\operatorname{Tr}(X)$。}
+  因 $\operatorname{Tr}(X^* X) = \sum_{i,j}|X_{ij}|^2 = 0 \iff X = 0$，故左核 $N_\tau = \{0\}$（迹忠实）。于是 GNS 空间就是整个有限维空间 $\mathcal{H}_\tau = M_n(\C)$，配备归一化 Hilbert--Schmidt 内积 $\langle X, Y\rangle = \frac{1}{n}\operatorname{Tr}(X^* Y)$；表示为左乘 $\pi_\tau(X)(Y) = X Y$，循环向量为 $\Omega_\tau = I_n$。
+
+  求交换子 $\pi_\tau(A)'$：若线性算子 $T \in \mathcal{B}(M_n(\C))$ 与一切左乘算子交换，即 $T(XY) = X\,T(Y)$（$\forall X, Y \in M_n(\C)$），取 $Y = I_n$ 并记 $B \coloneqq T(I_n) \in M_n(\C)$，立得 $T(X) = X B$（右乘算子 $R_B$）。反之显然每个右乘算子 $R_B$ 都与所有左乘算子交换，故 $\pi_\tau(A)' = \{R_B \mid B \in M_n(\C)\} \cong M_n(\C)\op$。
+\end{solution}
+
+\begin{solution}[13.4]
+  因 $L^\infty([0,1])$ 交换，显然 $M \subseteq M'$。下证反向包含 $M' \subseteq M$：任取 $T \in M'$，令 $g \coloneqq T(\mathbf{1}) \in L^2([0,1])$。对任意 $f \in L^\infty([0,1])$，由 $T M_f = M_f T$ 立得
+  \[
+    T(f) = T(M_f \mathbf{1}) = M_f(T\mathbf{1}) = g f.
+  \]
+  先证 $g \in L^\infty([0,1])$ 且 $\|g\|_\infty \le \|T\|$：任取常数 $c > \|T\|$，令可测集 $E_c \coloneqq \{x \in [0,1] \mid |g(x)| \ge c\}$，将 $f = \mathbf{1}_{E_c} \in L^\infty([0,1])$ 代入上式并取 $L^2$-范数平方：
+  \begin{align*}
+    c^2 \mu(E_c) &\le \int_{E_c} |g(x)|^2\,\dd x = \|g \mathbf{1}_{E_c}\|_2^2 \\
+                 &= \|T(\mathbf{1}_{E_c})\|_2^2 \le \|T\|^2 \|\mathbf{1}_{E_c}\|_2^2 = \|T\|^2 \mu(E_c).
+  \end{align*}
+  因 $c^2 > \|T\|^2$，只能有 $\mu(E_c) = 0$！由 $c > \|T\|$ 任意性，得 $\|g\|_\infty \le \|T\| < \infty$，从而 $M_g \in M$ 是有界算子。最后，有界算子 $T$ 与 $M_g$ 在 $L^2([0,1])$ 的稠密子空间 $L^\infty([0,1])$ 上处处相等，故 $T = M_g \in M$。因此 $M' = M$，进而 $M'' = M' = M$ 为交换 von Neumann 代数。
+\end{solution}
+
+\begin{solution}[13.5]
+  \textbf{(a) $\mathcal{B}(\ell^2(\N))$ 上不存在任何迹态。}
+  把 $\ell^2(\N)$ 按奇偶坐标拆成两个同构子空间，定义两个等距算子 $V_1, V_2 \in \mathcal{B}(\ell^2(\N))$：
+  \[
+    V_1(x_1, x_2, \dots) = (x_1, 0, x_2, 0, \dots), \qquad V_2(x_1, x_2, \dots) = (0, x_1, 0, x_2, \dots).
+  \]
+  易验 $V_1^* V_1 = V_2^* V_2 = I$，而 $V_1 V_1^*$ 与 $V_2 V_2^*$ 分别是到奇下标与偶下标子空间的正交投影，故 $V_1 V_1^* + V_2 V_2^* = I$。反证：若存在迹态 $\tau$ 满足 $\tau(I) = 1$ 与 $\tau(XY) = \tau(YX)$，则
+  \begin{align*}
+    1 &= \tau(I) = \tau(V_1 V_1^* + V_2 V_2^*) \\
+      &= \tau(V_1^* V_1) + \tau(V_2^* V_2) = \tau(I) + \tau(I) = 2,
+  \end{align*}
+  矛盾！故 $\mathcal{B}(\ell^2(\N))$ 无迹态。
+
+  \textbf{(b) 超有限 $\mathrm{II}_1$ 型因子的唯一迹态构造。}
+  对每个 $k \ge 0$，嵌入 $\iota_k : M_{2^k}(\C) \hookrightarrow M_{2^{k+1}}(\C),\, X \mapsto \operatorname{diag}(X, X)$ 是单射保单位 $*$-同态，由习题~13.1(b) 自动等距；而且归一化迹完全相容：
+  \begin{align*}
+    \tau_{k+1}\bigl(\iota_k(X)\bigr)
+    &= \frac{1}{2^{k+1}}\operatorname{Tr}\operatorname{diag}(X, X) \\
+    &= \frac{2\operatorname{Tr}(X)}{2^{k+1}} = \tau_k(X).
+  \end{align*}
+  因此在递增并集 $A_0 = \bigcup_{k=0}^\infty M_{2^k}(\C)$ 上拼成唯一良定义的正线性泛函 $\tau$，满足 $|\tau(X)| \le \|X\|$、$\tau(I) = 1$ 与 $\tau(XY) = \tau(YX)$，从而唯一连续延拓为 $A = \overline{A_0}$ 上的迹态。唯一性：任何 $A$ 上的迹态限制到每个单矩阵代数 $M_{2^k}(\C)$ 上必为唯一归一化迹 $\tau_k$（因矩阵单位满足 $E_{ij} = [E_{i1}, E_{1j}]$ 对 $i \neq j$ 迹为零，且 $\tau(E_{ii}) = \tau(E_{i1} E_{1i}) = \tau(E_{11})$），故必在稠密子代数 $A_0$ 及全空间 $A$ 上等于 $\tau$。在 GNS 表示下，向量态 $\tau(T) = \langle \Omega_\tau, T\Omega_\tau\rangle$ 给出了强闭包 $R \coloneqq \pi_\tau(A)''$ 上的忠实正规迹态（故 $I$ 为有限投影）；由迹唯一性可得中心平凡 $Z(R) = \C I$（若存在非平凡中心投影 $p \in Z(R)$，则 $\tau_p(X) = \tau(pX)/\tau(p)$ 将诱导 $A$ 上不同于 $\tau$ 的迹态，矛盾！）；又对任意二进有理数 $m/2^k \in [0, 1]$，$M_{2^k}(\C)$ 中均含迹为 $m/2^k$ 的投影，取递增强极限即得投影迹像集布满整个连续闭区间 $[0, 1]$ 且无极小投影，故 $R$ 是典范的 $\mathrm{II}_1$ 型因子！
+\end{solution}
+
+\begin{solution}[13.6]
+  完整可运行的 Python 数值实验脚本如下：
+\begin{pythoncode}
+import numpy as np
+
+def commutant_basis(mats: list, tol: float = 1e-11) -> list:
+    n = mats[0].shape[0]
+    I_n = np.eye(n, dtype=complex)
+    # 线性方程 X M - M X = 0 化为 Kronecker 矩阵的右零空间
+    blocks = [np.kron(I_n, M) - np.kron(M.T, I_n) for M in mats]
+    L = np.vstack(blocks)
+    _, s, vh = np.linalg.svd(L)
+    rank = int(np.sum(s > tol))
+    return [v.reshape((n, n), order="F") for v in vh[rank:]]
+
+def demo_double_commutant_and_shifts() -> None:
+    # M = {diag(A, A, b) : A in M2(C), b in C}, 复维数为 5
+    gens_M = []
+    for i in range(2):
+        for j in range(2):
+            B = np.zeros((5, 5), dtype=complex)
+            B[i, j] = 1.0
+            B[i + 2, j + 2] = 1.0
+            gens_M.append(B)
+    B5 = np.zeros((5, 5), dtype=complex)
+    B5[4, 4] = 1.0
+    gens_M.append(B5)
+
+    M_p = commutant_basis(gens_M)
+    M_pp = commutant_basis(M_p)
+    cols = np.column_stack([m.reshape(-1) for m in gens_M])
+    Q_M, _ = np.linalg.qr(cols)
+    errs = []
+    for m in M_pp:
+        v = m.reshape(-1)
+        errs.append(float(np.linalg.norm(v - Q_M @ (Q_M.conj().T @ v))))
+    err = max(errs)
+    print(f"dim(M)={len(gens_M)}, dim(M')={len(M_p)}, "
+          f"dim(M'')={len(M_pp)}, subspace_err={err:.2e}")
+
+    # 截断移位算子对比 SOT 与 WOT 收敛
+    N = 200
+    S = np.diag(np.ones(N - 1), -1)
+    idx = np.arange(1, N + 1)
+    x = 1.0 / (idx ** 1.5)
+    x /= np.linalg.norm(x)
+    y = 1.0 / (idx ** 1.2)
+    y /= np.linalg.norm(y)
+    print("Truncated shift SOT vs WOT (N=200):")
+    for k in [1, 5, 20, 60]:
+        Sk = np.linalg.matrix_power(S, k)
+        Ssk = np.linalg.matrix_power(S.T, k)
+        print(f"  k={k:2d}: ||(S*)^k x||={np.linalg.norm(Ssk @ x):.5f}, "
+              f"||S^k x||={np.linalg.norm(Sk @ x):.5f}, "
+              f"|<y, S^k x>|={abs(np.dot(y, Sk @ x)):.5f}")
+
+if __name__ == "__main__":
+    demo_double_commutant_and_shifts()
+\end{pythoncode}
+  数值结果确认：$\dim M = \dim M' = \dim M'' = 5$ 且 $M''$ 与 $M$ 的子空间正交投影残差仅 $5.32\times 10^{-16}$（精确验证双交换子定理）；同时在截断移位实验中，$\|(S^\top)^k x\|_2$ 由 $0.40998$ 迅速衰减至 $0.01016$（SOT 趋零），而 $\|S^k x\|_2$ 恒维持在 $1.00000$（SOT 不收敛），但 $|\langle y, S^k x\rangle|$ 从 $0.48335$ 骤降至 $0.01240$（WOT 趋零），与理论完全吻合。
+\end{solution}

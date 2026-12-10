@@ -1,0 +1,571 @@
+% ============================================================================
+% 09_fourier_schwartz_distributions.tex — 第 9 章 Fourier 变换、Schwartz 空间与缓增分布
+% ============================================================================
+\chapter{Fourier 变换、Schwartz 空间与缓增分布}\label{ch:9}
+
+\begin{intuition}[频率对角化与奇性测试：从三角级数到缓增分布]
+  平移不变微分算子在物理空间中往往错综复杂，但在\textbf{频率空间}中却惊人地简单：Fourier 变换把微分 $\partial^\alpha$ 彻底对角化为多项式乘法 $(2\pi i\xi)^\alpha$，把卷积 $f * g$ 化为逐点乘积 $\widehat{f}\widehat{g}$。这一对偶视角背后横亘着分析学最核心的一对张力：
+  \begin{itemize}[leftmargin=1.6em]
+    \item \textbf{光滑性与衰减性的镜像对偶}：函数越光滑，其 Fourier 变换在高频处衰减越快；反之，函数具有紧支集时，其变换必延拓为全平面整函数（\textbf{Paley--Wiener 定理}），而时空双侧同时极度局域化的企图则被 \textbf{Heisenberg 不确定性原理}牢牢封死。
+    \item \textbf{奇性测试与广义求导}：面对阶跃函数、点电荷 $\delta$ 或奇异核 $\operatorname{p.v.}(1/x)$，经典导数彻底失灵。只需将运算通过分部积分转移到光滑速降的 \textbf{Schwartz 测试函数空间} $\Sch(\R^n)$ 上，便在对偶空间 $\Sch'(\R^n)$ 中让一切缓增分布无穷次可微且可作 Fourier 变换，从而一举解出 $-\Delta G = \delta$ 等常系数偏微分方程的基本解。
+  \end{itemize}
+\end{intuition}
+
+% ============================================================================
+\section{环面上的 Fourier 级数、Dirichlet 核与发散现象}\label{sec:ch9-torus-fourier}
+% ============================================================================
+
+\subsection{Fourier 系数、Dirichlet 核与 Fej\'er 一致逼近}
+
+记 $n$ 维环面 $\T^n \coloneqq (\R/\Z)^n$，典范等同于配备归一化 Lebesgue 测度（总测度为 $1$）的立方体 $[-\frac{1}{2}, \frac{1}{2}]^n$（对边粘合）。对 $f \in L^1(\T^n)$ 与整数频矢 $k \in \Z^n$，定义第 $k$ 个 \textbf{Fourier 系数}为
+\[
+  \widehat{f}(k) \coloneqq \int_{\T^n} f(x)\,e^{-2\pi i k \cdot x}\,\dd x.
+\]
+显然 $|\widehat{f}(k)| \le \|f\|_{L^1(\T^n)}$；由平移变换 $x \mapsto x - \frac{k}{2|k|^2}$（$k \neq 0$）使 $e^{-2\pi i k \cdot x}$ 反号，可得 $2|\widehat{f}(k)| \le \|f - f(\cdot - \frac{k}{2|k|^2})\|_{L^1(\T^n)} \to 0$（$|k| \to \infty$），即 \textbf{Riemann--Lebesgue 引理}：$\widehat{f} \in c_0(\Z^n)$。
+
+在一维环面 $\T = \R/\Z$ 上，考察对称部分和
+\begin{align*}
+  S_N f(x) &\coloneqq \sum_{k=-N}^{N} \widehat{f}(k)\,e^{2\pi i k x} \\
+  &= (f * D_N)(x) = \int_{-1/2}^{1/2} f(x - y)\,D_N(y)\,\dd y,
+\end{align*}
+其中卷积核 $D_N$ 是如下振荡核：
+
+\begin{definition}[Dirichlet 核与 Fej\'er 核]\label{def:ch9-dirichlet-fejer}
+  \idxtarget{idx:dirichlet_kernel}\idxtarget{idx:fejer_kernel}对整数 $N \ge 0$，定义 $\T$ 上的 \textbf{Dirichlet 核}为
+  \begin{align*}
+    D_N(x) &\coloneqq \sum_{k=-N}^{N} e^{2\pi i k x} = \frac{\sin\bigl((2N+1)\pi x\bigr)}{\sin(\pi x)} \quad (x \notin \Z),
+  \end{align*}
+  且 $D_N(0) = 2N + 1$。对正整数 $N \ge 1$，定义前 $N$ 阶 Dirichlet 核的 Ces\`aro 算术平均为 \textbf{Fej\'er 核}：
+  \begin{align*}
+    F_N(x) &\coloneqq \frac{1}{N}\sum_{n=0}^{N-1} D_n(x) = \sum_{|k|<N}\left(1 - \frac{|k|}{N}\right) e^{2\pi i k x} \\
+    &= \frac{1}{N}\left(\frac{\sin(N\pi x)}{\sin(\pi x)}\right)^2 \quad (x \notin \Z),
+  \end{align*}
+  其中 $F_N(0) = N$。对应的 \textbf{Ces\`aro 平均}记为 $\sigma_N f \coloneqq \frac{1}{N}\sum_{n=0}^{N-1} S_n f = f * F_N$。
+\end{definition}
+
+\noindent 校验 Fej\'er 核闭式仅需两行三角积化和差：
+\begin{align*}
+  \sum_{n=0}^{N-1} \sin\bigl((2n+1)\pi x\bigr)\sin(\pi x)
+  &= \frac{1}{2}\sum_{n=0}^{N-1} \bigl(\cos(2n\pi x) - \cos(2(n+1)\pi x)\bigr) \\
+  &= \frac{1 - \cos(2N\pi x)}{2} = \sin^2(N\pi x),
+\end{align*}
+两端同除 $N\sin^2(\pi x)$ 即得 $F_N(x)$。两者表面仅差一次算术平均，但在 $L^1(\T)$ 几何中命运截然相反：
+
+\begin{proposition}[Dirichlet 核的对数增长与 Fej\'er 核的正性]\label{prop:ch9-kernel-norms}
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item $D_N$ 剧烈变号，其 $L^1(\T)$ 范数（Lebesgue 常数）满足双侧精确渐近：
+    \[
+      \frac{4}{\pi^2}\ln(N+1) \le \|D_N\|_{L^1(\T)} = \frac{4}{\pi^2}\ln N + O(1) \xrightarrow{N \to \infty} +\infty.
+    \]
+    \item $F_N$ 是典型的\textbf{良核（近似恒等元）}：满足非负性 $F_N(x) \ge 0$、归一化 $\int_{-1/2}^{1/2} F_N(x)\,\dd x = 1$，且对任意 $\delta \in (0, 1/2)$ 均有尾部集中性
+    \[
+      \int_{\delta \le |x| \le 1/2} F_N(x)\,\dd x \le \frac{1}{N\sin^2(\pi\delta)} \xrightarrow{N \to \infty} 0.
+    \]
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  (1) 由偶对称性，$\|D_N\|_{L^1(\T)} = 2\int_0^{1/2} \frac{|\sin((2N+1)\pi x)|}{\sin(\pi x)}\,\dd x$。在 $(0, 1/2]$ 上恒有 $0 < \sin(\pi x) \le \pi x$，且差值 $\frac{1}{\sin(\pi x)} - \frac{1}{\pi x} \in [0, 1 - \frac{2}{\pi}]$ 一致有界。作换元 $u = (2N+1)\pi x$，得
+  \[
+    \|D_N\|_{L^1(\T)} = \frac{2}{\pi}\int_0^{(N+1/2)\pi} \frac{|\sin u|}{u}\,\dd u + O(1),
+  \]
+  且精确下界略去非负余项亦成立。将 $[0, N\pi]$ 拆分为 $N$ 段 $[(m-1)\pi, m\pi]$（$1 \le m \le N$）；利用 $\int_{(m-1)\pi}^{m\pi} |\sin u|\,\dd u = 2$，对每段有
+  \[
+    \frac{2}{m\pi} \le \int_{(m-1)\pi}^{m\pi} \frac{|\sin u|}{u}\,\dd u \le \frac{2}{(m-1)\pi} \quad (m \ge 2),
+  \]
+  而 $m=1$ 段与末端 $[N\pi, (N+\frac{1}{2})\pi]$ 之和为 $O(1)$。累加调和级数 $H_N = \sum_{m=1}^N \frac{1}{m} = \ln N + O(1) \ge \ln(N+1)$ 并乘 $\frac{2}{\pi}$，立得双侧估计。
+
+  (2) $F_N \ge 0$ 显然；因 $\int_{-1/2}^{1/2} D_n = 1$，平均仍为 $1$；当 $\delta \le |x| \le 1/2$ 时 $\sin^2(\pi x) \ge \sin^2(\pi\delta)$ 且 $\sin^2(N\pi x) \le 1$，直接给出尾部上界。
+\end{proof}
+
+\begin{theorem}[Fej\'er Ces\`aro 一致逼近定理]\label{thm:ch9-fejer}
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item 若 $f \in C(\T)$，则 $\sigma_N f \to f$ 在 $\T$ 上\textbf{一致收敛}；
+    \item 若 $f \in L^p(\T)$（$1 \le p < \infty$），则 $\|\sigma_N f - f\|_{L^p(\T)} \to 0$。
+  \end{enumerate}
+  特别地，三角多项式在 $C(\T)$ 与 $L^p(\T)$（$1 \le p < \infty$）中稠密，且 Fourier 系数唯一决定 $L^1(\T)$ 函数（$\widehat{f}(k)=0\ \forall k \implies f=0$ a.e.）。
+\end{theorem}
+
+\begin{proof}
+  (1) 任取 $\varepsilon > 0$。由紧致性，$f \in C(\T)$ 一致连续，存在 $\delta \in (0, 1/2)$ 使 $|y| < \delta \implies |f(x-y) - f(x)| < \varepsilon/2$ 对一切 $x \in \T$ 成立。利用 $\int_{-1/2}^{1/2} F_N = 1$ 与 $F_N \ge 0$：
+  \begin{align*}
+    |\sigma_N f(x) - f(x)|
+    &= \left|\int_{-1/2}^{1/2} \bigl(f(x-y) - f(x)\bigr) F_N(y)\,\dd y\right| \\
+    &\le \frac{\varepsilon}{2}\int_{|y|<\delta} F_N(y)\,\dd y \\
+    &\quad + 2\|f\|_\infty \int_{\delta \le |y| \le 1/2} F_N(y)\,\dd y \\
+    &\le \frac{\varepsilon}{2} + \frac{2\|f\|_\infty}{N\sin^2(\pi\delta)}.
+  \end{align*}
+  取 $N > 4\|f\|_\infty / (\varepsilon \sin^2(\pi\delta))$ 即得 $\|\sigma_N f - f\|_\infty < \varepsilon$。
+
+  (2) 对 $f \in L^p(\T)$，由第~6 章 Minkowski 积分不等式，
+  \[
+    \|\sigma_N f - f\|_{L^p} \le \int_{-1/2}^{1/2} \|f(\cdot - y) - f\|_{L^p}\,F_N(y)\,\dd y.
+  \]
+  因平移在 $L^p(\T)$（$1\le p<\infty$）中连续（$\lim_{y\to 0}\|f(\cdot-y)-f\|_{L^p}=0$），沿完全相同的 $\delta$-分割即证 $\|\sigma_N f - f\|_{L^p} \to 0$。若 $f \in L^1(\T)$ 满足 $\widehat{f} \equiv 0$，则 $\sigma_N f \equiv 0$，故 $\|f\|_{L^1} = \lim_{N\to\infty}\|\sigma_N f - f\|_{L^1} = 0$。
+\end{proof}
+
+推广到 $n$ 维环面 $\T^n$ 时，只需取张量积 Fej\'er 核 $F_N^{(n)}(x) \coloneqq \prod_{j=1}^n F_N(x_j)$，立得三角多项式在 $C(\T^n)$ 与 $L^p(\T^n)$ 中稠密。特别在 Hilbert 空间 $L^2(\T^n)$ 中，特征标族 $\{e_k(x) = e^{2\pi i k\cdot x}\}_{k\in\Z^n}$ 满足正交归一化 $\langle e_k, e_m\rangle = \delta_{km}$，再由稠密性立刻成为完备标准正交基，给出 \textbf{Parseval 恒等式}：
+
+\begin{theorem}[环面 $L^2(\T^n)$ Parseval 恒等式]\label{thm:ch9-parseval}
+  \idxtarget{idx:parseval_identity}映射 $f \mapsto (\widehat{f}(k))_{k\in\Z^n}$ 是 $L^2(\T^n) \xrightarrow{\sim} \ell^2(\Z^n)$ 的等距同构。对任意 $f, g \in L^2(\T^n)$，有
+  \begin{align*}
+    \|f\|_{L^2(\T^n)}^2 &= \sum_{k\in\Z^n} |\widehat{f}(k)|^2, \\
+    \langle f, g\rangle_{L^2(\T^n)} &= \sum_{k\in\Z^n} \widehat{f}(k)\overline{\widehat{g}(k)},
+  \end{align*}
+  且方阵部分和 $S_N f = \sum_{|k|_\infty \le N} \widehat{f}(k) e_k$ 在 $L^2(\T^n)$ 中强收敛于 $f$。
+\end{theorem}
+
+\subsection{连续函数 Fourier 级数的发散与 \texorpdfstring{$L^1$}{L1} 病态}
+
+与 Fej\'er 平均的一致收敛形成鲜明对比，直接截断部分和 $S_N f$ 即便对连续函数也可能发散——其罪魁祸首正是命题~\ref{prop:ch9-kernel-norms}(1) 中 $\|D_N\|_{L^1(\T)} \to \infty$ 的对数爆破！
+
+\begin{theorem}[$C(\T)$ 中存在某点 Fourier 级数发散的残差稠密集]\label{thm:ch9-ct-divergence}
+  集合 $G \coloneqq \{f \in C(\T) \mid \sup_{N \ge 0} |S_N f(0)| = +\infty\}$ 在完备 Banach 空间 $(C(\T), \|\cdot\|_\infty)$ 中是稠密 $G_\delta$ 集；特别地，存在连续函数 $f \in C(\T)$ 使其 Fourier 级数在 $x = 0$ 处发散。
+\end{theorem}
+
+\begin{proof}
+  考察连续线性泛函 $\Lambda_N : C(\T) \to \C$，定义为 $\Lambda_N(f) \coloneqq S_N f(0) = \int_{-1/2}^{1/2} f(y) D_N(y)\,\dd y$（因 $D_N$ 为偶函数）。显然 $\|\Lambda_N\| \le \|D_N\|_{L^1(\T)}$。反过来，因 $D_N$ 在 $[-1/2, 1/2]$ 上仅有有限个零点，在每个零点的微小邻域内将阶梯函数 $\operatorname{sgn}(D_N)$ 线性磨光为连续函数 $f_\varepsilon \in C(\T)$（满足 $\|f_\varepsilon\|_\infty \le 1$），可得 $\Lambda_N(f_\varepsilon) \to \|D_N\|_{L^1(\T)}$，故精确算子范数为
+  \[
+    \|\Lambda_N\|_{C(\T)^*} = \|D_N\|_{L^1(\T)} \ge \frac{4}{\pi^2}\ln(N+1) \xrightarrow{N \to \infty} +\infty.
+  \]
+  对每个 $M \in \N$，令 $U_M \coloneqq \{f \in C(\T) \mid \sup_N |\Lambda_N(f)| > M\} = \bigcup_{N=0}^\infty \{f \mid |\Lambda_N(f)| > M\}$，显然 $U_M$ 是开集。断言 $U_M$ 在 $C(\T)$ 中稠密：若不然，存在闭球 $\overline{B}_r(f_0)$ 与 $U_M$ 不交，则对一切 $\|h\|_\infty \le r$ 与 $N \ge 0$ 均有
+  \[
+    |\Lambda_N(h)| = |\Lambda_N(f_0 + h) - \Lambda_N(f_0)| \le 2M \implies \|\Lambda_N\| \le \frac{2M}{r},
+  \]
+  与 $\|\Lambda_N\| \to \infty$ 矛盾！由第~2 章 Baire 纲定理（定理~\ref{thm:ch2-baire}；第~11 章将提炼为一致有界性原理），$G = \bigcap_{M=1}^\infty U_M$ 必为 $C(\T)$ 中的稠密 $G_\delta$ 集。
+\end{proof}
+
+\begin{pitfall}[Fourier 级数逐点收敛的完整疆界与 Gibbs 过冲]
+  \begin{enumerate}[leftmargin=1.6em, label=(\arabic*)]
+    \item \textbf{Kolmogorov 的 $L^1(\T)$ 处处发散反例}：定理~\ref{thm:ch9-ct-divergence} 仅给出某一点发散的连续函数；而在 $L^1(\T)$ 边界上，存在可积函数 $f \in L^1(\T)$，其 Fourier 部分和 $S_N f(x)$ 在环面 $\T$ 的\textbf{每一点}均无界发散！与之相对，\textbf{Carleson--Hunt 定理}证明：只要进入 $L^p(\T)$（$1 < p \le \infty$），$S_N f(x) \to f(x)$ 便几乎处处成立（且当 $1 < p < \infty$ 时在 $L^p$ 范数下亦收敛，见第~10 章 Hilbert 变换）。
+    \item \textbf{Gibbs 现象}：对具有跳跃间断点的分段光滑函数（如方波 $f(x) = \operatorname{sgn}(\sin(2\pi x))$，跃变高度 $J = 2$），尽管 $S_N f$ 在连续点逐点收敛，但在间断点两侧始终残留一个不可消除的过冲峰，其相对跃变高度的极限比值为
+    \begin{align*}
+      \lim_{N\to\infty} \frac{\max S_N f - 1}{2}
+      &= \frac{1}{\pi}\int_0^\pi \frac{\sin t}{t}\,\dd t - \frac{1}{2} \\
+      &\approx 0.08949 \quad (8.95\%).
+    \end{align*}
+    根源在于 Dirichlet 核 $D_N$ 存在负旁瓣；换用非负的 Fej\'er 核 $F_N$ 后，由极大值原理 $\sigma_N f$ 严格落在 $[-1, 1]$ 之内，过冲彻底消失。
+  \end{enumerate}
+\end{pitfall}
+
+% ============================================================================
+\section{Schwartz 空间、Fourier 逆转、Plancherel 与 Poisson 求和}\label{sec:ch9-schwartz-fourier}
+% ============================================================================
+
+从紧环面 $\T^n$ 过渡到非紧欧氏空间 $\R^n$，离散频谱 $\Z^n$ 化为连续频谱 $\R^n$。为了规避积分收敛与求导换序的反复纠缠，我们首先选定一个在微分、多项式乘法与 Fourier 变换下完全自封的“黄金舞台”——Schwartz 速降空间。
+
+\begin{definition}[Schwartz 速降函数空间]\label{def:ch9-schwartz}
+  \idxtarget{idx:schwartz_space}记 $\N_0 \coloneqq \{0, 1, 2, \dots\}$。对多重指标 $\alpha, \beta \in \N_0^n$，令 $x^\alpha = x_1^{\alpha_1}\cdots x_n^{\alpha_n}$、$\partial^\beta = \partial_{x_1}^{\beta_1}\cdots \partial_{x_n}^{\beta_n}$。定义 \textbf{Schwartz 空间}为
+  \begin{align*}
+    \Sch(\R^n) \coloneqq \Bigl\{f \in C^\infty(\R^n, \C) \;\Big|\;
+    \|f\|_{\alpha,\beta} &\coloneqq \sup_{x\in\R^n} |x^\alpha \partial^\beta f(x)| < \infty, \\
+    &\qquad \forall \alpha,\beta\in\N_0^n\Bigr\}.
+  \end{align*}
+  称序列 $f_k \to f$ 于 $\Sch(\R^n)$，若对一切 $\alpha, \beta \in \N_0^n$ 均有 $\|f_k - f\|_{\alpha,\beta} \to 0$。
+\end{definition}
+
+可数族半范数 $\{\|\cdot\|_{\alpha,\beta}\}$ 在 $\Sch(\R^n)$ 上诱导完备可度量化局部凸拓扑（Fr\'echet 空间，见第~11 章），其等价刻画为对一切 $N \in \N_0, \beta \in \N_0^n$ 均有 $\sup_x (1+|x|)^N |\partial^\beta f(x)| < \infty$。显然 $C_c^\infty(\R^n) \subsetneq \Sch(\R^n) \subsetneq L^p(\R^n)$（$1 \le p \le \infty$），高斯函数 $e^{-\pi|x|^2} \in \Sch(\R^n) \setminus C_c^\infty(\R^n)$，且 $C_c^\infty(\R^n)$ 在 $\Sch(\R^n)$ 与 $L^p(\R^n)$（$1\le p<\infty$）中均稠密（借截断函数 $\chi(x/R)f(x)$）。须留意：仅函数自身速降远不足以落入 $\Sch(\R^n)$——例如 $f(x) = e^{-x^2}\sin(e^{x^2})$ 虽然超指数衰减，但导数 $f'(x) = 2x\cos(e^{x^2}) - 2x e^{-x^2}\sin(e^{x^2})$ 在无穷远处无界振荡，故 $f \notin \Sch(\R)$！
+
+\begin{definition}[$\R^n$ 上的 Fourier 变换]\label{def:ch9-fourier}
+  \idxtarget{idx:fourier_transform}对 $f \in L^1(\R^n)$，采用全卷统一的酉归一化约定，定义其 \textbf{Fourier 变换}与\textbf{逆变换候选项}为
+  \begin{align*}
+    \mathcal{F}f(\xi) = \widehat{f}(\xi) &\coloneqq \int_{\R^n} f(x)\,e^{-2\pi i x \cdot \xi}\,\dd x, \\
+    \mathcal{F}^\vee g(x) &\coloneqq \int_{\R^n} g(\xi)\,e^{2\pi i x \cdot \xi}\,\dd\xi.
+  \end{align*}
+\end{definition}
+
+\begin{proposition}[Fourier 运算律与 Schwartz 自同态]\label{prop:ch9-fourier-ops}
+  设 $f, g \in \Sch(\R^n)$，$h, a \in \R^n$，$\lambda > 0$。记平移 $(\tau_h f)(x) = f(x-h)$、伸缩 $f_\lambda(x) = f(\lambda x)$。则：
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{平移--调制与伸缩}：$\widehat{\tau_h f}(\xi) = e^{-2\pi i h\cdot\xi}\widehat{f}(\xi)$，$\widehat{e^{2\pi i a\cdot x} f}(\xi) = \widehat{f}(\xi - a)$，$\widehat{f_\lambda}(\xi) = \lambda^{-n}\widehat{f}(\xi/\lambda)$；
+    \item \textbf{卷积定理}：$\widehat{f * g}(\xi) = \widehat{f}(\xi)\widehat{g}(\xi)$；
+    \item \textbf{微分--乘法对偶}：对任意多重指标 $\alpha \in \N_0^n$，
+    \begin{align*}
+      \widehat{\partial^\alpha f}(\xi) &= (2\pi i \xi)^\alpha \widehat{f}(\xi), \\
+      \partial^\alpha \widehat{f}(\xi) &= \widehat{(-2\pi i x)^\alpha f}(\xi);
+    \end{align*}
+    \item \textbf{乘法对偶恒等式}：$\int_{\R^n} \widehat{f}(x) g(x)\,\dd x = \int_{\R^n} f(y)\widehat{g}(y)\,\dd y$；
+    \item \textbf{连续自映射}：$\mathcal{F} : \Sch(\R^n) \to \Sch(\R^n)$ 是连续线性映射。
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  (1) 与 (2)、(4) 均由平移不变性与 Fubini 定理（第~4 章）直接验证。(3) 第一式通过逐坐标分部积分获得（由于 $f \in \Sch(\R^n)$，无穷远边界项为零）：
+  \begin{align*}
+    \int_{\R^n} (\partial_{x_j} f)(x)\,e^{-2\pi i x\cdot\xi}\,\dd x
+    &= -\int_{\R^n} f(x)(-2\pi i \xi_j) e^{-2\pi i x\cdot\xi}\,\dd x \\
+    &= 2\pi i \xi_j \widehat{f}(\xi),
+  \end{align*}
+  归纳即得任意 $\alpha$；第二式因 $|x^\alpha f(x)| \in L^1(\R^n)$，由控制收敛定理允许积分号下对 $\xi$ 逐阶求导。
+
+  (5) 综合 (3) 两式，对任意 $\alpha, \beta \in \N_0^n$ 有
+  \[
+    (2\pi i\xi)^\alpha \partial^\beta \widehat{f}(\xi) = \mathcal{F}\!\left[\partial^\alpha\bigl((-2\pi i x)^\beta f\bigr)\right](\xi).
+  \]
+  用 Leibniz 展开右端函数 $h_{\alpha,\beta} \coloneqq \partial^\alpha((-2\pi i x)^\beta f) \in \Sch(\R^n)$，并借 $(1+|x|)^{-n-1} \in L^1(\R^n)$ 估计 $|\widehat{h}_{\alpha,\beta}(\xi)| \le \|(1+|x|)^{n+1} h_{\alpha,\beta}\|_\infty \int_{\R^n} (1+|x|)^{-n-1}\,\dd x$，即见 $\|\widehat{f}\|_{\alpha,\beta}$ 被有限个 $\|f\|_{\delta,\gamma}$ 线性控制，故 $\mathcal{F}$ 连续映 $\Sch(\R^n)$ 入自身。
+\end{proof}
+
+\begin{lemma}[高斯核自对偶]\label{lem:ch9-gaussian}
+  设 $g(x) \coloneqq e^{-\pi|x|^2}$（$x \in \R^n$）。则 $\widehat{g}(\xi) = e^{-\pi|\xi|^2}$。
+\end{lemma}
+
+\begin{proof}
+  由 Fubini 分离变量归约至 $n = 1$：$g_1(x) = e^{-\pi x^2} \in \Sch(\R)$ 满足一阶常微分方程 $g_1'(x) + 2\pi x g_1(x) = 0$。两边取 Fourier 变换，调用命题~\ref{prop:ch9-fourier-ops}(3)（注意 $\widehat{2\pi x g_1} = i\frac{\dd}{\dd\xi}\widehat{g_1}$）：
+  \[
+    2\pi i \xi \widehat{g_1}(\xi) + i\,\widehat{g_1}'(\xi) = 0 \implies \widehat{g_1}'(\xi) + 2\pi\xi\widehat{g_1}(\xi) = 0.
+  \]
+  于是 $\frac{\dd}{\dd\xi}\bigl(e^{\pi\xi^2}\widehat{g_1}(\xi)\bigr) = 0$，即 $\widehat{g_1}(\xi) = \widehat{g_1}(0)\,e^{-\pi\xi^2}$。极坐标计算知 $\widehat{g_1}(0) = \int_\R e^{-\pi x^2}\,\dd x = 1$，故 $\widehat{g_1}(\xi) = e^{-\pi\xi^2}$，各坐标相乘得证。
+\end{proof}
+
+\begin{theorem}[Fourier 逆转定理]\label{thm:ch9-inversion}
+  \idxtarget{idx:fourier_inversion}对任意 $f \in \Sch(\R^n)$ 与 $x \in \R^n$，恒有
+  \[
+    f(x) = \int_{\R^n} \widehat{f}(\xi)\,e^{2\pi i x\cdot\xi}\,\dd\xi = (\mathcal{F}^\vee \mathcal{F} f)(x).
+  \]
+  因此 $\mathcal{F} : \Sch(\R^n) \xrightarrow{\sim} \Sch(\R^n)$ 是拓扑线性同构，逆映射为 $(\mathcal{F}^{-1}g)(x) = \widehat{g}(-x)$，且满足四阶周期 $\mathcal{F}^4 = \id$。
+\end{theorem}
+
+\begin{proof}
+  固定 $x \in \R^n$ 与 $\varepsilon > 0$，构造调制高斯函数 $h_\varepsilon(\xi) \coloneqq e^{-\pi\varepsilon^2|\xi|^2} e^{2\pi i x\cdot\xi} \in \Sch(\R^n)$。由引理~\ref{lem:ch9-gaussian} 与命题~\ref{prop:ch9-fourier-ops}(1)，
+  \begin{align*}
+    \widehat{h_\varepsilon}(y)
+    &= \int_{\R^n} e^{-\pi\varepsilon^2|\xi|^2} e^{-2\pi i (y-x)\cdot\xi}\,\dd\xi \\
+    &= \varepsilon^{-n} e^{-\pi|y-x|^2/\varepsilon^2}.
+  \end{align*}
+  将 $f$ 与 $h_\varepsilon$ 代入乘法对偶恒等式（命题~\ref{prop:ch9-fourier-ops}(4)）并作变量替换 $y = x + \varepsilon z$：
+  \[
+    \int_{\R^n} \widehat{f}(\xi)\,e^{-\pi\varepsilon^2|\xi|^2} e^{2\pi i x\cdot\xi}\,\dd\xi
+    = \int_{\R^n} f(x + \varepsilon z)\,e^{-\pi|z|^2}\,\dd z.
+  \]
+  令 $\varepsilon \to 0^+$：左端被积函数模受控于 $|\widehat{f}(\xi)| \in L^1(\R^n)$，右端受控于 $\|f\|_\infty e^{-\pi|z|^2} \in L^1(\R^n)$ 且逐点趋于 $f(x) e^{-\pi|z|^2}$。两端同用控制收敛定理即得
+  \[
+    \int_{\R^n} \widehat{f}(\xi)\,e^{2\pi i x\cdot\xi}\,\dd\xi = f(x)\int_{\R^n} e^{-\pi|z|^2}\,\dd z = f(x).
+  \]
+  注意到 $(\mathcal{F}^\vee g)(x) = \widehat{g}(-x)$，故 $\mathcal{F}^\vee : \Sch(\R^n) \to \Sch(\R^n)$ 亦连续；同理 $\mathcal{F}\mathcal{F}^\vee = \id$，因此 $\mathcal{F}$ 为同构且 $(\mathcal{F}^2 f)(x) = f(-x)$，从而 $\mathcal{F}^4 = \id$。
+\end{proof}
+
+\noindent （上述证明实际上对任何满足 $f \in L^1(\R^n)$ 且 $\widehat{f} \in L^1(\R^n)$ 的函数均有效，在 $f$ 的一切连续点处给出精确逆转。）
+
+\begin{theorem}[Plancherel 酉等距定理]\label{thm:ch9-plancherel}
+  \idxtarget{idx:plancherel_theorem}对任意 $f, g \in \Sch(\R^n)$，有
+  \begin{align*}
+    \langle \widehat{f}, \widehat{g}\rangle_{L^2(\R^n)} &= \langle f, g\rangle_{L^2(\R^n)}, \\
+    \|\widehat{f}\|_{L^2(\R^n)} &= \|f\|_{L^2(\R^n)}.
+  \end{align*}
+  因而 $\mathcal{F}$ 唯一连续延拓为 $L^2(\R^n)$ 上的\textbf{酉算子} $\mathcal{F} : L^2(\R^n) \xrightarrow{\sim} L^2(\R^n)$，满足 $\mathcal{F}^* = \mathcal{F}^{-1}$。
+\end{theorem}
+
+\begin{proof}
+  对 $f, g \in \Sch(\R^n)$，置 $h(x) \coloneqq \overline{\widehat{g}(x)} \in \Sch(\R^n)$。由定理~\ref{thm:ch9-inversion}，
+  \begin{align*}
+    \widehat{h}(y)
+    &= \int_{\R^n} \overline{\widehat{g}(x)}\,e^{-2\pi i x\cdot y}\,\dd x \\
+    &= \overline{\int_{\R^n} \widehat{g}(x)\,e^{2\pi i x\cdot y}\,\dd x} = \overline{g(y)}.
+  \end{align*}
+  调用命题~\ref{prop:ch9-fourier-ops}(4)：
+  \begin{align*}
+    \int_{\R^n} \widehat{f}(x)\overline{\widehat{g}(x)}\,\dd x
+    &= \int_{\R^n} \widehat{f}(x) h(x)\,\dd x \\
+    &= \int_{\R^n} f(y)\widehat{h}(y)\,\dd y = \int_{\R^n} f(y)\overline{g(y)}\,\dd y.
+  \end{align*}
+  令 $g = f$ 得 $\|\widehat{f}\|_{L^2} = \|f\|_{L^2}$。因 $\Sch(\R^n)$ 在完备空间 $L^2(\R^n)$ 中稠密，$\mathcal{F}$ 与 $\mathcal{F}^{-1}$ 均唯一延拓为 $L^2(\R^n)$ 上的有界线性等距，且在稠密子空间上 $\mathcal{F}\mathcal{F}^{-1} = \mathcal{F}^{-1}\mathcal{F} = I$，故延拓至全空间仍互逆，即 $\mathcal{F}$ 为酉同构。
+\end{proof}
+
+\noindent 将 $\|\widehat{f}\|_{L^\infty} \le \|f\|_{L^1}$ 与 Plancherel 等距 $\|\widehat{f}\|_{L^2} = \|f\|_{L^2}$ 接入第~6 章 Riesz--Thorin 复插值定理，立即收获 \textbf{Hausdorff--Young 不等式}：对一切 $1 \le p \le 2$ 与共轭指数 $p' = \frac{p}{p-1}$，恒有 $\|\widehat{f}\|_{L^{p'}(\R^n)} \le \|f\|_{L^p(\R^n)}$。
+
+\begin{theorem}[Poisson 求和公式]\label{thm:ch9-poisson-sum}
+  \idxtarget{idx:poisson_summation}对任意 $f \in \Sch(\R^n)$ 与 $x \in \R^n$，恒有
+  \[
+    \sum_{k\in\Z^n} f(x + k) = \sum_{m\in\Z^n} \widehat{f}(m)\,e^{2\pi i m\cdot x};
+  \]
+  特别在 $x = 0$ 处有 $\displaystyle\sum_{k\in\Z^n} f(k) = \sum_{m\in\Z^n} \widehat{f}(m)$。
+\end{theorem}
+
+\begin{proof}
+  定义周期化函数 $F(x) \coloneqq \sum_{k\in\Z^n} f(x + k)$。因 $f \in \Sch(\R^n)$，对 $x \in [0, 1]^n$ 有一致控制 $|f(x+k)| \le C(1+|k|)^{-n-1}$（一切偏导数亦然），故该级数绝对一致收敛于光滑周期函数 $F \in C^\infty(\T^n)$。计算 $F$ 在 $\T^n$ 上的第 $m$ 个 Fourier 系数（由 $\sum_k \int_{[0,1]^n} |f(x+k)|\,\dd x = \|f\|_{L^1(\R^n)} < \infty$ 合法交换求和与积分）：
+  \begin{align*}
+    \widehat{F}(m)
+    &= \int_{[0,1]^n} \left(\sum_{k\in\Z^n} f(x+k)\right) e^{-2\pi i m\cdot x}\,\dd x \\
+    &= \sum_{k\in\Z^n} \int_{[0,1]^n} f(x+k)\,e^{-2\pi i m\cdot(x+k)}\,\dd x \\
+    &= \int_{\R^n} f(y)\,e^{-2\pi i m\cdot y}\,\dd y = \widehat{f}(m).
+  \end{align*}
+  由于 $\widehat{f} \in \Sch(\R^n)$，级数 $G(x) \coloneqq \sum_{m\in\Z^n} \widehat{f}(m) e^{2\pi i m\cdot x}$ 亦绝对一致收敛于连续周期函数 $G \in C(\T^n)$，且显然满足 $\widehat{G}(m) = \widehat{f}(m) = \widehat{F}(m)$。由定理~\ref{thm:ch9-fejer} 的 Fourier 系数唯一性，$F \equiv G$，证毕。（由同一论证立即看到，只需满足衰减条件 $|f(x)| + |\widehat{f}(x)| \le C(1+|x|)^{-n-\delta}$（$\delta > 0$）且 $f$ 连续，Poisson 求和公式即严格成立。）
+\end{proof}
+
+\begin{remark}[从 Poisson 求和到数论、调和位势与采样]\label{rem:ch9-poisson-links}
+  对一维高斯核 $f(x) = e^{-\pi t x^2}$（$t > 0$）施用定理~\ref{thm:ch9-poisson-sum}，即得 Jacobi $\theta$ 模变换 $\sum_{k\in\Z} e^{-\pi t k^2} = t^{-1/2}\sum_{m\in\Z} e^{-\pi m^2/t}$，这正是第~8 章证明 Riemann $\zeta(s)$ 函数方程的核心支点；此外，$\R$ 上的 Poisson 核 $P_y(x) = \frac{1}{\pi}\frac{y}{x^2+y^2}$ 满足 $\widehat{P_y}(\xi) = e^{-2\pi y|\xi|}$（习题~9.2），其周期化 $\sum_{k\in\Z} P_y(x+k)$ 恰好恢复第~7 章单位圆盘上的调和 Poisson 核！
+\end{remark}
+
+% ============================================================================
+\section{缓增分布、基本解、Paley--Wiener 与不确定性原理}\label{sec:ch9-distributions}
+% ============================================================================
+
+\subsection{缓增分布 \texorpdfstring{$\Sch'(\R^n)$}{S'(Rn)}、广义导数与分布 Fourier 变换}
+
+记 $\mathcal{D}(\R^n)$ 为赋予紧支一致收敛拓扑的 $C_c^\infty(\R^n)$，其连续对偶 $\mathcal{D}'(\R^n)$ 为一般\textbf{分布空间}。为了同时拥有无障碍的 Fourier 变换，我们把测试空间放宽为 $\Sch(\R^n)$，从而对偶空间相应收紧为“无穷远处多项式缓增”的分布：
+
+\begin{definition}[缓增分布、广义导数与分布 Fourier 变换]\label{def:ch9-tempered}
+  \idxtarget{idx:tempered_distribution}连续线性泛函 $u : \Sch(\R^n) \to \C$ 称为 \textbf{缓增分布（tempered distribution）}，全体记为 $\Sch'(\R^n)$（记号 $\langle u, \varphi\rangle \coloneqq u(\varphi)$）。连续性等价于：存在 $C > 0$ 与 $N \in \N_0$ 使
+  \[
+    |\langle u, \varphi\rangle| \le C \sum_{|\alpha|\le N,\; |\beta|\le N} \|\varphi\|_{\alpha,\beta}, \qquad \forall \varphi \in \Sch(\R^n).
+  \]
+  对 $u \in \Sch'(\R^n)$，通过伴随对偶定义其\textbf{广义偏导数}与\textbf{分布 Fourier 变换}：
+  \begin{align*}
+    \langle \partial^\alpha u, \varphi\rangle &\coloneqq (-1)^{|\alpha|}\langle u, \partial^\alpha \varphi\rangle, \\
+    \langle \widehat{u}, \varphi\rangle &\coloneqq \langle u, \widehat{\varphi}\rangle \qquad (\forall \varphi \in \Sch(\R^n)).
+  \end{align*}
+\end{definition}
+
+由于 $\mathcal{F}$ 与 $\partial^\alpha$ 均为 $\Sch(\R^n)$ 上的连续线性算子，上述对偶运算良定义，且 $\mathcal{F} : \Sch'(\R^n) \xrightarrow{\sim} \Sch'(\R^n)$ 仍是同构，完整继承 $\widehat{\partial^\alpha u} = (2\pi i \xi)^\alpha \widehat{u}$ 与 $\mathcal{F}^{-1}\mathcal{F} u = u$！每一局部可积的多项式增长函数 $f$（含一切 $L^p(\R^n)$，$1\le p\le\infty$）均典范嵌入为正则分布 $\langle u_f, \varphi\rangle = \int_{\R^n} f\varphi\,\dd x$；更一般地，任何慢增 Radon 测度 $\mu$ 也定义 $\langle u_\mu, \varphi\rangle = \int \varphi\,\dd\mu$（正则当且仅当 $\mu \ll \dd x$，见第~5 章 Radon--Nikodym 定理）。
+
+\begin{example}[三类标志性奇异缓增分布]\label{ex:ch9-key-dists}
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{Dirac $\delta$ 分布}：\idxtarget{idx:dirac_delta}$\langle \delta_a, \varphi\rangle \coloneqq \varphi(a)$（记 $\delta = \delta_0$）。一维 Heaviside 阶跃函数 $H = \mathbf{1}_{(0,\infty)}$ 满足 $\langle H', \varphi\rangle = -\int_0^\infty \varphi' = \varphi(0)$，即 $H' = \delta$。Fourier 变换立得
+    \begin{align*}
+      \langle \widehat{\delta}, \varphi\rangle &= \widehat{\varphi}(0) = \int_{\R^n} \varphi = \langle 1, \varphi\rangle \\
+      &\implies \widehat{\delta} = 1, \quad \widehat{1} = \delta.
+    \end{align*}
+    \item \textbf{Cauchy 主值分布 $\operatorname{p.v.}(1/x)$}：\idxtarget{idx:principal_value}在 $\R$ 上 $1/x \notin L^1_{\Loc}(\R)$，但对称抵消极限
+    \[
+      \left\langle \operatorname{p.v.}\frac{1}{x},\, \varphi\right\rangle \coloneqq \lim_{\varepsilon \to 0^+} \int_{|x| > \varepsilon} \frac{\varphi(x)}{x}\,\dd x
+    \]
+    良定义于 $\Sch'(\R)$：拆成 $\int_{\varepsilon<|x|<1}\frac{\varphi(x)-\varphi(0)}{x}\,\dd x + \int_{|x|\ge 1}\frac{\varphi(x)}{x}\,\dd x$，极限模受控于 $2\|\varphi'\|_\infty + C\|(1+|x|)\varphi\|_\infty$。进一步计算其 Fourier 变换：对 $\varphi \in \Sch(\R)$，利用对称截断与 Fubini 得
+    \begin{align*}
+      \left\langle \widehat{\operatorname{p.v.}\frac{1}{x}},\, \varphi\right\rangle
+      &= \lim_{\varepsilon \to 0^+} \int_\R \varphi(\xi) \\
+      &\quad \cdot \left(-2i\int_\varepsilon^{1/\varepsilon} \frac{\sin(2\pi x\xi)}{x}\,\dd x\right)\dd\xi.
+    \end{align*}
+    因 Dirichlet 积分 $\int_\varepsilon^{1/\varepsilon} \frac{\sin(2\pi x\xi)}{x}\,\dd x$ 一致有界且逐点趋于 $\frac{\pi}{2}\operatorname{sgn}(\xi)$（$\xi \neq 0$），控制收敛立得
+    \[
+      \widehat{\operatorname{p.v.}\frac{1}{x}}(\xi) = -i\pi\,\operatorname{sgn}(\xi).
+    \]
+    这一恒等式将在第~10 章瞬间导出 Hilbert 变换的 $L^2$ 等距性！
+    \item \textbf{快振荡的指数增长函数仍是缓增分布}：函数 $e^{|x|^2} \in \mathcal{D}'(\R) \setminus \Sch'(\R)$ 因超多项式正增长无法作用于高斯函数；然而 $f(x) = e^x \cos(e^x)$ 尽管振幅指数爆破，却恰是 $L^\infty$ 函数 $g(x) = \sin(e^x)$ 的导数，从而 $\langle f, \varphi\rangle = -\int_\R \sin(e^x)\varphi'(x)\,\dd x$ 属于 $\Sch'(\R)$！弱意义下的振荡抵消足以驯服逐点增长。
+  \end{enumerate}
+\end{example}
+
+\subsection{常系数线性 PDE 基本解与 \texorpdfstring{$-\Delta G = \delta$}{-Delta G = delta} 的 Green 函数}
+
+对常系数线性微分算子 $P(\partial) = \sum_{|\alpha|\le m} c_\alpha \partial^\alpha$，若分布 $G \in \mathcal{D}'(\R^n)$ 满足
+\[
+  P(\partial) G = \delta,
+\]
+\idxtarget{idx:fundamental_solution}称 $G$ 为 $P(\partial)$ 的\textbf{基本解（fundamental solution / 自由空间 Green 函数）}。于是对任意紧支源项 $f \in C_c^\infty(\R^n)$，卷积 $u \coloneqq G * f$ 自动满足 $P(\partial) u = (P(\partial)G) * f = \delta * f = f$！Fourier 变换将方程化为代数方程 $P(2\pi i \xi)\widehat{G}(\xi) = 1$；对椭圆算子 $-\Delta$，特征多项式 $4\pi^2|\xi|^2$ 仅在原点为零，我们用 Green 恒等式直接严格导出全维数牛顿/对数位势：
+
+\begin{theorem}[Laplace 算子 $-\Delta$ 在 $\R^n$ 中的基本解]\label{thm:ch9-laplace-green}
+  记单位球面 $S^{n-1} \subset \R^n$ 的面积为 $\omega_{n-1} = \frac{2\pi^{n/2}}{\Gamma(n/2)}$。定义局部可积缓增分布 $G \in L^1_{\Loc}(\R^n) \cap \Sch'(\R^n)$ 为
+  \[
+    G(x) \coloneqq
+    \begin{cases}
+      -\dfrac{1}{2}|x|, & n = 1, \\[6pt]
+      -\dfrac{1}{2\pi}\ln|x|, & n = 2, \\[8pt]
+      \dfrac{1}{(n-2)\omega_{n-1}}\,|x|^{2-n}, & n \ge 3.
+    \end{cases}
+  \]
+  则在 $\Sch'(\R^n)$ 意义下恒有 $-\Delta G = \delta$。
+\end{theorem}
+
+\begin{proof}
+  $n = 1$ 时 $(-G)'' = (\frac{1}{2}\operatorname{sgn})' = \delta$ 显然。下设 $n \ge 2$。极坐标检验立知 $G \in L^1_{\Loc}(\R^n)$ 且至多对数增长，故 $G \in \Sch'(\R^n)$。在 $\R^n \setminus \{0\}$ 上直接径向求导：
+  \begin{align*}
+    \nabla G(x) &= -\frac{1}{\omega_{n-1}}\frac{x}{|x|^n}, \\
+    \Delta G(x) &= -\frac{1}{\omega_{n-1}}\left(\frac{n}{|x|^n} - \frac{n|x|^2}{|x|^{n+2}}\right) = 0,
+  \end{align*}
+  （注意 $n = 2$ 时 $\omega_1 = 2\pi$，两式完全统一！）。任取 $\varphi \in \Sch(\R^n)$。由于 $G\Delta\varphi \in L^1(\R^n)$，由控制收敛定理，
+  \begin{align*}
+    \langle -\Delta G, \varphi\rangle
+    &= -\int_{\R^n} G(x)\Delta\varphi(x)\,\dd x \\
+    &= -\lim_{\varepsilon \to 0^+}\lim_{R\to\infty}\int_{\varepsilon < |x| < R} G\Delta\varphi\,\dd x.
+  \end{align*}
+  在球壳 $A_{\varepsilon, R} = \{\varepsilon < |x| < R\}$ 上，因 $\Delta G = 0$，Green 第二恒等式给出
+  \[
+    -\int_{A_{\varepsilon, R}} G\Delta\varphi\,\dd x
+    = \int_{\partial A_{\varepsilon, R}} \left(\varphi\frac{\partial G}{\partial\nu} - G\frac{\partial\varphi}{\partial\nu}\right)\dd S,
+  \]
+  其中 $\nu$ 为 $A_{\varepsilon, R}$ 的外单位法向量。当 $R \to \infty$ 时，因 $\varphi, \nabla\varphi \in \Sch(\R^n)$ 速降而 $G, \nabla G$ 至多对数增长，外球面 $|x| = R$ 上的积分趋于 $0$。在内球面 $|x| = \varepsilon$ 上，外法向指向原点：$\nu = -\frac{x}{\varepsilon}$，故法向导数恰为
+  \[
+    \left.\frac{\partial G}{\partial\nu}\right|_{|x|=\varepsilon} = -\nabla G(x)\cdot\frac{x}{\varepsilon} = +\frac{1}{\omega_{n-1}\varepsilon^{n-1}}.
+  \]
+  于是剩余两项中，第二项满足
+  \begin{align*}
+    \left|\int_{|x|=\varepsilon} G\frac{\partial\varphi}{\partial\nu}\,\dd S\right|
+    &\le \|\nabla\varphi\|_\infty\,\omega_{n-1}\varepsilon^{n-1}|G(\varepsilon)| \\
+    &\xrightarrow{\varepsilon\to 0^+} 0
+  \end{align*}
+  （$n=2$ 为 $O(\varepsilon|\ln\varepsilon|)$，$n\ge 3$ 为 $O(\varepsilon)$）；第一项恰为 $\varphi$ 在半径 $\varepsilon$ 球面上的均值：
+  \begin{align*}
+    \int_{|x|=\varepsilon} \varphi(x)\,\frac{1}{\omega_{n-1}\varepsilon^{n-1}}\,\dd S(x)
+    &\xrightarrow{\varepsilon\to 0^+} \varphi(0) = \langle \delta, \varphi\rangle.
+  \end{align*}
+  汇总得 $\langle -\Delta G, \varphi\rangle = \langle \delta, \varphi\rangle$，即 $-\Delta G = \delta$。
+\end{proof}
+
+\noindent 在频率空间中，当 $n \ge 3$ 时 $\frac{1}{4\pi^2|\xi|^2} \in L^1_{\Loc}(\R^n) \cap \Sch'(\R^n)$ 正是 $\widehat{G}(\xi)$；而 $n=2$ 时 $|\xi|^{-2}$ 在原点不可积，需经有限部正则化，与空间域中对数位势的无穷远增长遥相呼应。该基本解既是第~16 章椭圆 PDE 表示公式的基石，也是第~18 章微局部参量构造（Parametrix）的零阶模型。
+
+\subsection{Paley--Wiener 紧支集定理与 Heisenberg 不确定性原理}
+
+\begin{theorem}[Paley--Wiener--Schwartz 紧支集定理]\label{thm:ch9-paley-wiener}
+  \idxtarget{idx:paley_wiener}设 $R > 0$。整函数 $F : \C^n \to \C$ 是某个支集含于闭球 $\overline{B}_R(0)$ 的光滑函数 $f \in C_c^\infty(\R^n)$ 的 Fourier--Laplace 变换 $F(\zeta) = \int_{\R^n} f(x) e^{-2\pi i x\cdot\zeta}\,\dd x$，当且仅当对任意 $N \in \N_0$ 均存在 $C_N > 0$ 使得
+  \[
+    |F(\zeta)| \le C_N (1 + |\zeta|)^{-N} e^{2\pi R |\operatorname{Im}\zeta|}, \qquad \forall \zeta \in \C^n.
+  \]
+  （若将 $(1+|\zeta|)^{-N}$ 放宽为某个多项式增长 $(1+|\zeta|)^M$，则恰刻画支集含于 $\overline{B}_R(0)$ 的紧支分布 $u \in \mathcal{E}'(\R^n)$！）
+\end{theorem}
+
+\begin{proof}
+  \textbf{必要性}：设 $f \in C_c^\infty(\overline{B}_R(0))$。由紧区间积分号下求复导，知 $F$ 为 $\C^n$ 上整函数。对任意多重指标 $\alpha$，分部积分给出 $(2\pi i \zeta)^\alpha F(\zeta) = \int_{\overline{B}_R(0)} (\partial^\alpha f)(x) e^{-2\pi i x\cdot\zeta}\,\dd x$。由于 $|x| \le R$ 时 $|e^{-2\pi i x\cdot\zeta}| = e^{2\pi x\cdot\operatorname{Im}\zeta} \le e^{2\pi R|\operatorname{Im}\zeta|}$，取模即得所需速降指数界。
+
+  \textbf{充分性}：在实子空间 $\R^n$ 上 $|F(\xi)| \le C_N(1+|\xi|)^{-N}$ 表明 $F|_{\R^n}$ 及其一切阶乘积皆可积，定义 $f(x) \coloneqq \int_{\R^n} F(\xi) e^{2\pi i x\cdot\xi}\,\dd\xi \in C^\infty(\R^n)$，由逆转定理知 $\widehat{f} = F|_{\R^n}$。任取 $|x| > R$ 与任意参数 $t > 0$，令方向向量 $\eta = t \frac{x}{|x|} \in \R^n$。因 $F$ 整且沿水平实方向超多项式衰减，调用第~7 章 Cauchy 围道平移定理将积分路径从 $\R^n$ 平移至 $\R^n + i\eta$：
+  \begin{align*}
+    f(x) &= \int_{\R^n} F(\xi + i\eta)\,e^{2\pi i x\cdot(\xi + i\eta)}\,\dd\xi \\
+    &= e^{-2\pi t |x|} \int_{\R^n} F(\xi + i\eta)\,e^{2\pi i x\cdot\xi}\,\dd\xi.
+  \end{align*}
+  取 $N = n + 1$ 代入题设上界（注意 $|\operatorname{Im}(\xi+i\eta)| = t$ 且 $1 + |\xi + i\eta| \ge 1 + |\xi|$）：
+  \[
+    |f(x)| \le C_{n+1}\,e^{-2\pi t(|x| - R)} \int_{\R^n} (1 + |\xi|)^{-n-1}\,\dd\xi \xrightarrow{t \to +\infty} 0.
+  \]
+  因此 $|x| > R$ 时 $f(x) = 0$，即 $\supp f \subseteq \overline{B}_R(0)$。
+\end{proof}
+
+由此立刻可见一个惊人的刚性推论：非零函数 $f$ 与 $\widehat{f}$ \textbf{绝不可能同时具有紧支集}（若 $f$ 紧支则 $\widehat{f}$ 为整函数，不可能在非空开集上恒为零！）。以下定理将这一“时频互斥律”精确量化为二阶矩下界：
+
+\begin{theorem}[Heisenberg 不确定性原理]\label{thm:ch9-heisenberg}
+  \idxtarget{idx:heisenberg_uncertainty}对任意 $f \in \Sch(\R)$（及更一般地一切 $x f, \xi\widehat{f} \in L^2(\R)$）与任意中心点 $x_0, \xi_0 \in \R$，恒有
+  \[
+    \|(x - x_0) f\|_{L^2(\R)}\,\|(\xi - \xi_0)\widehat{f}\|_{L^2(\R)} \ge \frac{1}{4\pi}\|f\|_{L^2(\R)}^2.
+  \]
+  对非零函数，等号成立当且仅当 $f$ 为调制平移高斯波包 $f(x) = c\,e^{2\pi i \xi_0 x} e^{-\alpha(x-x_0)^2}$（$\alpha > 0,\, c \in \C\setminus\{0\}$）。在高维 $\R^n$ 中，相应下界为 $\||x - x_0| f\|_{L^2}\||\xi - \xi_0|\widehat{f}\|_{L^2} \ge \frac{n}{4\pi}\|f\|_{L^2}^2$。
+\end{theorem}
+
+\begin{proof}
+  借平移 $x \mapsto x - x_0$ 与调制 $e^{-2\pi i \xi_0 x}$（两者均不改变 $L^2$ 范数），不妨设 $x_0 = \xi_0 = 0$。对 $f \in \Sch(\R)$ 分部积分（无穷远边界项为零）：
+  \begin{align*}
+    \|f\|_{L^2}^2 &= \int_\R |f(x)|^2\cdot 1\,\dd x = -\int_\R x\,\frac{\dd}{\dd x}\bigl(|f(x)|^2\bigr)\,\dd x \\
+    &= -2\operatorname{Re}\int_\R x f(x)\,\overline{f'(x)}\,\dd x.
+  \end{align*}
+  由 Cauchy--Schwarz 不等式与 Plancherel 等距（定理~\ref{thm:ch9-plancherel}）及微分对偶 $\widehat{f'}(\xi) = 2\pi i \xi\widehat{f}(\xi)$：
+  \begin{align*}
+    \|f\|_{L^2}^2 &\le 2\,\|x f\|_{L^2}\,\|f'\|_{L^2} \\
+    &= 2\,\|x f\|_{L^2}\,\|\widehat{f'}\|_{L^2} = 4\pi\,\|x f\|_{L^2}\,\|\xi\widehat{f}\|_{L^2},
+  \end{align*}
+  即得 $\|x f\|_{L^2}\|\xi\widehat{f}\|_{L^2} \ge \frac{1}{4\pi}\|f\|_{L^2}^2$。等号成立当且仅当 $f'$ 与 $-x f$ 同向共线，即存在 $\alpha > 0$ 使 $f'(x) = -2\alpha x f(x)$，解此常微分方程唯一得 $f(x) = c\,e^{-\alpha x^2}$。高维情形将 $1$ 替换为 $\frac{1}{n}\operatorname{div}(x)$ 重复完全相同的散度分部积分即得系数 $\frac{n}{4\pi}$。
+\end{proof}
+
+% ============================================================================
+\section{数值镜像：FFT 频谱泄漏、Gibbs 过冲与不确定性下界}\label{sec:ch9-code}
+% ============================================================================
+
+在离散计算中，快速 Fourier 变换（FFT）是连续变换在周期网格上的精确代数镜像；但在有限窗口截断非整周期信号时，矩形窗的隐式卷积正对应 Dirichlet 核的旁瓣，引发显著的\textbf{频谱泄漏}，而施加平滑窗（如 Hann 窗）则相当于频率平滑衰减旁瓣。
+
+\begin{codemirror}[Python / NumPy / SciPy：FFT 频谱泄漏、Gibbs 常数与 Heisenberg 下界]
+  下方脚本依次验证：(1) 非整周期正弦波 $\sin(2\pi\cdot 12.37\,t)$ 的离散 Parseval 能量守恒，以及矩形窗与 Hann 窗的远端旁瓣抑制比；(2) 方波 Fourier 部分和 $S_N f$ 逼近 Wilbraham--Gibbs 过冲常数 $\frac{1}{\pi}\mathrm{Si}(\pi)-\frac{1}{2} \approx 0.08949$，对照 Fej\'er 平均 $\sigma_N f$ 的零过冲单调逼近；(3) 高斯波包、双指数波包与平滑矩形波包的时频不确定性乘积 $\Delta x\cdot\Delta\xi$ 与理论下界 $\frac{1}{4\pi} \approx 0.07958$ 之比。
+
+\begin{pythoncode}
+import numpy as np
+from scipy.special import sici
+
+def demo_fft_leakage() -> None:
+    N = 256
+    t = np.arange(N) / N
+    f = np.sin(2.0 * np.pi * 12.37 * t)
+    win = np.hanning(N)
+    # 离散 Parseval 能量验证与加窗旁瓣对比
+    e_time = np.mean(f ** 2)
+    e_freq = np.sum(np.abs(np.fft.fft(f) / N) ** 2)
+    F_rect = np.fft.rfft(f) / N
+    F_hann = np.fft.rfft(f * win) / (np.sum(win) / 2.0)
+    mask = np.abs(np.arange(len(F_rect)) - 12) >= 10
+    sl_rect = np.max(np.abs(F_rect[mask])) / np.max(np.abs(F_rect))
+    sl_hann = np.max(np.abs(F_hann[mask])) / np.max(np.abs(F_hann))
+    print(f"Parseval diff: {abs(e_time - e_freq):.2e}")
+    print(f"Sidelobe rect: {sl_rect:.4e} ({20*np.log10(sl_rect):.1f} dB)")
+    print(f"Sidelobe Hann: {sl_hann:.4e} ({20*np.log10(sl_hann):.1f} dB)")
+
+def demo_gibbs_vs_fejer() -> None:
+    # 方波 f(x) = sgn(sin(2 pi x)), 跃变高度 J = 2
+    x = np.linspace(0.0, 0.5, 40001)
+    si_pi, _ = sici(np.pi)
+    wilbraham = si_pi / np.pi - 0.5
+    print(f"Theory Gibbs overshoot/J: {wilbraham:.6f}")
+    for N in [20, 80, 320]:
+        ks = np.arange(1, N + 1, 2)
+        sines = np.sin(2.0 * np.pi * np.outer(ks, x))
+        S_N = (4.0 / np.pi) * np.sum(sines / ks[:, None], axis=0)
+        w = 1.0 - ks / (N + 1.0)
+        sig_N = (4.0 / np.pi) * np.sum((w / ks)[:, None] * sines, axis=0)
+        ov_dir = (np.max(S_N) - 1.0) / 2.0
+        fmax = np.max(sig_N)
+        print(f"N={N:3d}: Dir ov/J={ov_dir:.6f}, Fejer max={fmax:.6f}")
+
+def demo_heisenberg() -> None:
+    M, L = 16384, 40.0
+    dx = 2.0 * L / M
+    x = -L + np.arange(M) * dx
+    xi = np.fft.fftfreq(M, d=dx)
+    dxi = 1.0 / (2.0 * L)
+    waves = [
+        ("Gaussian", np.exp(-np.pi * x ** 2)),
+        ("Laplace", np.exp(-2.0 * np.abs(x))),
+        ("SmoothBox", 0.5 * (np.tanh((0.5 - np.abs(x)) / 0.05) + 1.0)),
+    ]
+    bound = 1.0 / (4.0 * np.pi)
+    print(f"Heisenberg bound 1/(4 pi) = {bound:.6f}")
+    for name, f in waves:
+        f_hat = np.fft.fft(np.fft.ifftshift(f)) * dx
+        n2 = np.sum(np.abs(f) ** 2) * dx
+        sx = np.sqrt(np.sum((x ** 2) * np.abs(f) ** 2) * dx / n2)
+        sxi = np.sqrt(np.sum((xi ** 2) * np.abs(f_hat) ** 2) * dxi / n2)
+        prod = sx * sxi
+        print(f"{name:10s}: dx*dxi={prod:.6f} (ratio={prod / bound:.4f})")
+
+if __name__ == "__main__":
+    demo_fft_leakage()
+    demo_gibbs_vs_fejer()
+    demo_heisenberg()
+\end{pythoncode}
+
+  \textbf{现象解读}：离散 Parseval 误差仅 $1.11 \times 10^{-16}$（触及双精度机器极限）；非整周期采样下矩形窗远端旁瓣高达 $-25.7\,\mathrm{dB}$，施加 Hann 窗后瞬间压低至 $-68.4\,\mathrm{dB}$（光滑度提升 2 阶换取高频 $O(|\xi|^{-3})$ 衰减）。方波在 $N=20, 80, 320$ 阶的 Dirichlet 相对过冲分别为 $0.089907,\, 0.089516,\, 0.089491$，死死钉在理论极限 $0.089490$（占总跃变高度 $2$ 的 $8.95\%$）；而 Fej\'er 平均最大值依次为 $0.9708,\, 0.9922,\, 0.9980$，全程零过冲。在时频不确定性实验中，高斯波包精确取达下界 $0.079577$（比值 $1.0000$），尖顶的 Laplace 波包增至 $1.4182$ 倍，陡边平滑矩形波包则飙升至 $2.0740$ 倍！
+\end{codemirror}
+
+\begin{masterbox}[多维视角贯通：Fourier 分析的对称与对偶之网]
+  \begin{itemize}[leftmargin=1.6em]
+    \item \textbf{群对偶视角（直连卷一与第~13 章）}：环面 $\T^n$ 与整格 $\Z^n$、欧氏空间 $\R^n$ 与自身均为局部紧阿贝尔群的 Pontryagin 对偶；Parseval 与 Plancherel 定理分别是紧群与非紧群上的酉特征标展开。
+    \item \textbf{PDE 与微局部接口（直供第~15--18 章）}：Schwartz 空间与缓增分布把微分算子化为符号乘法；$-\Delta G = \delta$ 的基本解是椭圆正则性与 Green 表示公式的原型，而 Paley--Wiener 指数衰减与不确定性原理正是第~18 章波前集和相空间微局部化的前奏。
+    \item \textbf{复分析与数论桥梁（衔接第~7--8 章）}：Paley--Wiener 充分性借助复平面围道平移，Poisson 求和导出 Jacobi $\theta$ 函数模变换与 $\zeta(s)$ 对称方程，主值分布的变换则无缝铺设通往第~10 章 Hilbert 变换的大道。
+  \end{itemize}
+\end{masterbox}
+
+% ============================================================================
+\begin{exercises}
+  \item \easy
+    （\textbf{Riemann--Lebesgue 引理的平移证法}）设 $f \in L^1(\R^n)$。利用平移不变性证明：对任意 $\xi \in \R^n \setminus \{0\}$，有
+    \begin{align*}
+      \widehat{f}(\xi) = \frac{1}{2}\int_{\R^n}
+      &\left(f(x) - f\!\left(x - \frac{\xi}{2|\xi|^2}\right)\right) \\
+      &\cdot e^{-2\pi i x\cdot\xi}\,\dd x,
+    \end{align*}
+    并由此结合 $L^1(\R^n)$ 中平移的连续性证明 $\lim_{|\xi|\to\infty} \widehat{f}(\xi) = 0$。
+
+  \item \easy
+    计算 $\R$ 上双指数函数 $f_a(x) = e^{-a|x|}$（$a > 0$）的 Fourier 变换 $\widehat{f_a}(\xi)$。由此利用 Fourier 逆转定理求出 Poisson 核 $P_y(x) = \frac{1}{\pi}\frac{y}{x^2 + y^2}$（$y > 0$）的 Fourier 变换 $\widehat{P_y}(\xi) = e^{-2\pi y|\xi|}$，并立即验证卷积半群律 $P_s * P_t = P_{s+t}$（$s, t > 0$）。
+
+  \item \med
+    对高斯函数 $f(x) = e^{-\pi t x^2}$（$t > 0$）与双指数函数 $g(x) = e^{-2\pi a|x|}$（$a > 0$）分别应用 Poisson 求和公式（定理~\ref{thm:ch9-poisson-sum}），严格推导：
+    \begin{enumerate}[leftmargin=2.0em, label=(\alph*)]
+      \item Jacobi $\theta$ 变换：$\displaystyle\sum_{k\in\Z} e^{-\pi t k^2} = t^{-1/2}\sum_{m\in\Z} e^{-\pi m^2 / t}$；
+      \item 精确无穷级数求和：$\displaystyle\sum_{k\in\Z} \frac{1}{k^2 + a^2} = \frac{\pi}{a}\coth(\pi a)$。
+    \end{enumerate}
+
+  \item \med
+    设 $u \in \Sch'(\R)$ 满足缓增分布方程 $x u = 0$（即对一切 $\varphi \in \Sch(\R)$ 有 $\langle u, x\varphi\rangle = 0$）。取固定截断函数 $\chi \in C_c^\infty(\R)$ 满足 $\chi(0) = 1$，令 $g(x) \coloneqq \varphi(x) - \varphi(0)\chi(x)$，将任意 $\varphi \in \Sch(\R)$ 写成 $\varphi(x) = \varphi(0)\chi(x) + x\psi(x)$（其中 $\psi(x) = \int_0^1 g'(tx)\,\dd t$），先验证 $\psi \in \Sch(\R)$，再证明必存在常数 $c \in \C$ 使 $u = c\,\delta$。进一步归纳证明：$x^m u = 0$（$m \in \N$）在 $\Sch'(\R)$ 中的通解为 $u = \sum_{j=0}^{m-1} c_j \delta^{(j)}$。
+
+  \item \hard
+    （\textbf{Shannon--Whittaker 带限采样定理}）设 $f \in L^2(\R) \cap C(\R)$ 为带宽 $B > 0$ 的带限信号，即 $\supp\widehat{f} \subseteq [-B, B]$（从而 $\widehat{f} \in L^1(\R)$）。将 $\widehat{f}$ 在区间 $[-B, B]$ 上展开为 $L^2([-B, B])$ Fourier 级数，再代回 Fourier 逆转公式，证明精确采样重构恒等式
+    \[
+      f(x) = \sum_{k\in\Z} f\!\left(\frac{k}{2B}\right) \frac{\sin\bigl(\pi(2Bx - k)\bigr)}{\pi(2Bx - k)},
+    \]
+    且该级数同时在 $L^2(\R)$ 范数意义下及 $\R$ 上\textbf{一致}收敛于 $f$。
+
+  \item \codeex
+    编写 Python 脚本：(a) 对 $t \in \{0.01, 0.1, 1.0, 10.0\}$ 数值验证习题~9.3(a) 中的高斯 Poisson 求和恒等式，并比较仅取 $|k| \le 3$ 与 $|m| \le 3$ 截断项时空间域求和与频率域求和的指数加速差异；(b) 构造带限测试信号 $f(x) = \operatorname{sinc}(2x)^2 + \frac{1}{2}\operatorname{sinc}\bigl(3(x - 0.3)\bigr)$（带宽 $B = 2$，其中 $\operatorname{sinc}(u) = \frac{\sin(\pi u)}{\pi u}$），对比 Nyquist 临界采样 $f_s = 2B = 4$、过采样 $f_s = 5$ 与欠采样 $f_s = 2.5$ 的重构最大误差，亲眼见证混叠（aliasing）失真。
+\end{exercises}

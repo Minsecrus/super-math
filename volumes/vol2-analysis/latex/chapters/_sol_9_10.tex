@@ -1,0 +1,305 @@
+% ============================================================================
+% _sol_9_10.tex — 第三编后半（第 9 至第 10 章）全部 12 道习题完整参考解答
+% ============================================================================
+
+\section*{第 9 章}
+
+\begin{solution}[9.1]
+  任取 $\xi \in \R^n \setminus \{0\}$，令平移向量 $h \coloneqq \frac{\xi}{2|\xi|^2}$。此时 $2\pi h\cdot\xi = \pi$，从而 $e^{-2\pi i h\cdot\xi} = -1$。利用 Lebesgue 测度的平移不变性作换元 $y = x - h$：
+  \begin{align*}
+    \widehat{f}(\xi)
+    &= \int_{\R^n} f(x - h)\,e^{-2\pi i (x-h)\cdot\xi}\,\dd x \\
+    &= -\int_{\R^n} f(x - h)\,e^{-2\pi i x\cdot\xi}\,\dd x.
+  \end{align*}
+  将此式与 $\widehat{f}(\xi)$ 原定义相加除以 $2$，得
+  \[
+    \widehat{f}(\xi) = \frac{1}{2}\int_{\R^n} \bigl(f(x) - f(x - h)\bigr) e^{-2\pi i x\cdot\xi}\,\dd x,
+  \]
+  取模即得 $|\widehat{f}(\xi)| \le \frac{1}{2}\|f - \tau_h f\|_{L^1(\R^n)}$。当 $|\xi| \to \infty$ 时，$|h| = \frac{1}{2|\xi|} \to 0$。对任意 $\varepsilon > 0$，由 $C_c(\R^n)$ 在 $L^1(\R^n)$ 中稠密，取 $g \in C_c(\R^n)$ 使 $\|f - g\|_{L^1} < \varepsilon/2$。因 $g$ 一致连续且紧支，当 $|h|$ 充分小时有 $\|g - \tau_h g\|_{L^1} < \varepsilon$，从而
+  \[
+    \|f - \tau_h f\|_{L^1} \le 2\|f - g\|_{L^1} + \|g - \tau_h g\|_{L^1} < 2\varepsilon,
+  \]
+  即 $|\widehat{f}(\xi)| < \varepsilon$，证得 $\lim_{|\xi|\to\infty} \widehat{f}(\xi) = 0$。
+\end{solution}
+
+\begin{solution}[9.2]
+  对 $a > 0$，将积分在原点拆分为左右两支直接计算：
+  \begin{align*}
+    \widehat{f_a}(\xi)
+    &= \int_0^\infty e^{-(a + 2\pi i\xi)x}\,\dd x + \int_{-\infty}^0 e^{(a - 2\pi i\xi)x}\,\dd x \\
+    &= \frac{1}{a + 2\pi i\xi} + \frac{1}{a - 2\pi i\xi} = \frac{2a}{a^2 + 4\pi^2\xi^2}.
+  \end{align*}
+  取 $a = 2\pi y$（$y > 0$），立见
+  \[
+    \widehat{f_{2\pi y}}(\xi) = \frac{4\pi y}{4\pi^2 y^2 + 4\pi^2\xi^2} = \frac{1}{\pi}\frac{y}{y^2 + \xi^2} = P_y(\xi).
+  \]
+  由于 $f_{2\pi y}, P_y \in L^1(\R) \cap C(\R)$ 且 $P_y$ 为偶函数，直接应用 Fourier 逆转定理（定理~\ref{thm:ch9-inversion} 之后的 $L^1$ 推论）：
+  \[
+    \widehat{P_y}(\xi) = \int_\R \widehat{f_{2\pi y}}(x)\,e^{2\pi i (-\xi)x}\,\dd x = f_{2\pi y}(-\xi) = e^{-2\pi y|\xi|}.
+  \]
+  进而对任意 $s, t > 0$，由卷积定理（命题~\ref{prop:ch9-fourier-ops}(2)）：
+  \[
+    \widehat{P_s * P_t}(\xi) = \widehat{P_s}(\xi)\widehat{P_t}(\xi) = e^{-2\pi(s+t)|\xi|} = \widehat{P_{s+t}}(\xi).
+  \]
+  因两端皆为连续 $L^1(\R)$ 函数且 Fourier 变换可积，由逆转唯一性立得半群律 $P_s * P_t = P_{s+t}$。
+\end{solution}
+
+\begin{solution}[9.3]
+  \textbf{(a)} 令 $f(x) = e^{-\pi t x^2} = g(\sqrt{t}\,x) \in \Sch(\R)$（其中 $g(x) = e^{-\pi x^2}$）。由引理~\ref{lem:ch9-gaussian} 与伸缩律（命题~\ref{prop:ch9-fourier-ops}(1)），$\widehat{f}(\xi) = t^{-1/2} e^{-\pi\xi^2/t}$。将其代入 $x = 0$ 处的 Poisson 求和公式（定理~\ref{thm:ch9-poisson-sum}），立即得到
+  \[
+    \sum_{k\in\Z} e^{-\pi t k^2} = t^{-1/2}\sum_{m\in\Z} e^{-\pi m^2 / t}.
+  \]
+
+  \textbf{(b)} 取连续函数 $g(x) = e^{-2\pi a|x|}$（$a > 0$）。由习题~9.2，$\widehat{g}(\xi) = \frac{a}{\pi(\xi^2 + a^2)}$。显然 $|g(x)| + |\widehat{g}(x)| \le C(1+|x|)^{-2}$，满足定理~\ref{thm:ch9-poisson-sum} 末尾指出的多项式衰减条件，故 Poisson 求和成立：
+  \[
+    \sum_{k\in\Z} e^{-2\pi a|k|} = \sum_{m\in\Z} \frac{a}{\pi(m^2 + a^2)}.
+  \]
+  左端按等比级数显式求和：
+  \[
+    1 + 2\sum_{k=1}^{\infty} e^{-2\pi a k} = 1 + \frac{2 e^{-2\pi a}}{1 - e^{-2\pi a}} = \frac{e^{\pi a} + e^{-\pi a}}{e^{\pi a} - e^{-\pi a}} = \coth(\pi a).
+  \]
+  两端同乘 $\frac{\pi}{a}$ 即得 $\sum_{m\in\Z} \frac{1}{m^2 + a^2} = \frac{\pi}{a}\coth(\pi a)$。
+\end{solution}
+
+\begin{solution}[9.4]
+  先证 $\psi \in \Sch(\R)$。因 $g(x) = \varphi(x) - \varphi(0)\chi(x) \in \Sch(\R)$ 满足 $g(0) = 0$，微积分基本定理给出
+  \[
+    g(x) = \int_0^1 \frac{\dd}{\dd t}\bigl[g(tx)\bigr]\,\dd t = x\int_0^1 g'(tx)\,\dd t = x\psi(x).
+  \]
+  在 $|x| < 2$ 上，对紧区间 $[0, 1]$ 积分号下逐阶求导知 $\psi \in C^\infty((-2, 2))$，且 $\psi^{(k)}(x) = \int_0^1 t^k g^{(k+1)}(tx)\,\dd t$；在 $|x| \ge 1$ 上，直接写作 $\psi(x) = g(x)/x$，由 $g \in \Sch(\R)$ 及 $(1/x)^{(k)}$ 在 $|x|\ge 1$ 上有界，Leibniz 法则立证 $\sup_{|x|\ge 1} |x^\alpha \psi^{(\beta)}(x)| < \infty$（$\forall \alpha, \beta \in \N_0$）。因此 $\psi \in \Sch(\R)$。
+
+  \textbf{基步（$m = 1$）}：若 $xu = 0$，则 $\langle u, x\psi\rangle = 0$，故对任意 $\varphi \in \Sch(\R)$ 有
+  \[
+    \langle u, \varphi\rangle = \varphi(0)\langle u, \chi\rangle + \langle u, x\psi\rangle = c\,\varphi(0) = \langle c\,\delta, \varphi\rangle,
+  \]
+  其中 $c \coloneqq \langle u, \chi\rangle$，即 $u = c\,\delta$。
+
+  \textbf{归纳步（$m \ge 2$）}：先算 $x\delta^{(k)}$（$k \ge 1$）：对任意 $\varphi \in \Sch(\R)$，
+  \begin{align*}
+    \langle x\delta^{(k)}, \varphi\rangle
+    &= (-1)^k \left.\frac{\dd^k}{\dd x^k}\bigl(x\varphi(x)\bigr)\right|_{x=0} \\
+    &= (-1)^k k\,\varphi^{(k-1)}(0) = -k\,\langle \delta^{(k-1)}, \varphi\rangle,
+  \end{align*}
+  即 $x\delta^{(k)} = -k\delta^{(k-1)}$。设结论对 $m - 1$ 成立，现 $x^m u = x^{m-1}(xu) = 0$，由归纳假设存在 $a_0, \dots, a_{m-2} \in \C$ 使 $xu = \sum_{j=0}^{m-2} a_j \delta^{(j)}$。置 $v \coloneqq u + \sum_{j=0}^{m-2} \frac{a_j}{j+1}\delta^{(j+1)}$，则
+  \[
+    xv = xu - \sum_{j=0}^{m-2} a_j \delta^{(j)} = 0.
+  \]
+  由 $m = 1$ 情形得 $v = c_0\delta$，于是 $u = c_0\delta - \sum_{j=0}^{m-2} \frac{a_j}{j+1}\delta^{(j+1)} = \sum_{j=0}^{m-1} c_j\delta^{(j)}$。反之对任意 $0 \le j \le m - 1$，因 $(x^m\varphi)^{(j)}(0) = 0$，显然 $x^m \delta^{(j)} = 0$。
+\end{solution}
+
+\begin{solution}[9.5]
+  因 $\widehat{f} \in L^2(\R)$ 且支集含于 $[-B, B]$，由 Cauchy--Schwarz 知 $\widehat{f} \in L^1([-B, B])$。在 Hilbert 空间 $L^2([-B, B], \dd\xi)$ 上，函数族
+  \[
+    e_k(\xi) \coloneqq \frac{1}{\sqrt{2B}}\,e^{-2\pi i \frac{k}{2B}\xi} \qquad (k \in \Z)
+  \]
+  构成完备标准正交基（定理~\ref{thm:ch9-parseval} 经伸缩变换至 $[-B, B]$）。由连续函数 $f$ 的 Fourier 逆转公式，第 $k$ 个展开系数为
+  \[
+    c_k = \int_{-B}^{B} \widehat{f}(\xi)\,\overline{e_k(\xi)}\,\dd\xi = \frac{1}{\sqrt{2B}}\int_{-B}^{B} \widehat{f}(\xi)\,e^{2\pi i \frac{k}{2B}\xi}\,\dd\xi = \frac{1}{\sqrt{2B}}\,f\!\left(\frac{k}{2B}\right).
+  \]
+  于是部分和 $g_N(\xi) \coloneqq \sum_{|k|\le N} c_k e_k(\xi)\mathbf{1}_{[-B, B]}(\xi)$ 在 $L^2(\R)$ 中强收敛于 $\widehat{f}$。计算每个基函数的逆 Fourier 变换：
+  \begin{align*}
+    \phi_k(x) &\coloneqq \frac{1}{2B}\int_{-B}^{B} e^{2\pi i(x - \frac{k}{2B})\xi}\,\dd\xi \\
+    &= \frac{e^{i\pi(2Bx-k)} - e^{-i\pi(2Bx-k)}}{2\pi i(2Bx - k)} = \frac{\sin\bigl(\pi(2Bx - k)\bigr)}{\pi(2Bx - k)}.
+  \end{align*}
+  记重构部分和 $S_N(x) \coloneqq (\mathcal{F}^{-1} g_N)(x) = \sum_{|k|\le N} f(\frac{k}{2B})\phi_k(x)$。
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{$L^2(\R)$ 收敛}：由 Plancherel 酉等距（定理~\ref{thm:ch9-plancherel}），$\|f - S_N\|_{L^2(\R)} = \|\widehat{f} - g_N\|_{L^2([-B, B])} \to 0$。
+    \item \textbf{$\R$ 上一致收敛}：由逆转公式与 Cauchy--Schwarz，对一切 $x \in \R$ 均有
+    \begin{align*}
+      |f(x) - S_N(x)| &= \left|\int_{-B}^{B} \bigl(\widehat{f}(\xi) - g_N(\xi)\bigr) e^{2\pi i x\xi}\,\dd\xi\right| \\
+      &\le \sqrt{2B}\,\|\widehat{f} - g_N\|_{L^2([-B, B])} \xrightarrow{N\to\infty} 0,
+    \end{align*}
+    右端与 $x$ 无关，故级数在 $\R$ 上一致收敛于 $f(x)$。
+  \end{enumerate}
+\end{solution}
+
+\begin{solution}[9.6]
+  完整可运行的 Python 数值验证脚本如下：
+\begin{pythoncode}
+import numpy as np
+
+def demo_poisson_speedup() -> None:
+    # 验证 sum exp(-pi t k**2) = t**(-1/2) sum exp(-pi m**2 / t)
+    ks_full = np.arange(-100, 101)
+    ks_3 = np.arange(-3, 4)
+    for t in [0.01, 0.1, 1.0, 10.0]:
+        lhs = np.sum(np.exp(-np.pi * t * ks_full ** 2))
+        rhs = np.sum(np.exp(-np.pi * ks_full ** 2 / t)) / np.sqrt(t)
+        lhs3 = np.sum(np.exp(-np.pi * t * ks_3 ** 2))
+        rhs3 = np.sum(np.exp(-np.pi * ks_3 ** 2 / t)) / np.sqrt(t)
+        print(f"t={t:5.2f}: diff={abs(lhs-rhs):.1e}, "
+              f"err_x(|k|<=3)={abs(lhs3-rhs):.2e}, "
+              f"err_xi(|m|<=3)={abs(rhs3-rhs):.2e}")
+
+def demo_sampling_aliasing() -> None:
+    # 带宽 B = 2.0 (sinc(2x)**2 频谱支集 [-2, 2])
+    def f_band(x: np.ndarray) -> np.ndarray:
+        return np.sinc(2.0 * x) ** 2 + 0.5 * np.sinc(3.0 * (x - 0.3))
+    x_eval = np.linspace(-2.0, 2.0, 401)
+    y_true = f_band(x_eval)
+    ks = np.arange(-200, 201)
+    for fs, tag in [(4.0, "Nyquist=4.0"), (5.0, "Over=5.0"),
+                    (2.5, "Aliased=2.5")]:
+        tk = ks / fs
+        s = f_band(tk)
+        ker = np.sinc(fs * (x_eval[None, :] - tk[:, None]))
+        y_rec = np.sum(s[:, None] * ker, axis=0)
+        err = np.max(np.abs(y_rec - y_true))
+        print(f"{tag:12s}: max recon err = {err:.3e}")
+
+if __name__ == "__main__":
+    demo_poisson_speedup()
+    demo_sampling_aliasing()
+\end{pythoncode}
+  运行结果验证：(a) 在 $t \in \{0.01, 0.1, 1.0, 10.0\}$ 上左右全和误差均为 $0.0 \times 10^0$（机器精度一致）；当 $t = 0.01$ 时空间域仅取 $|k|\le 3$ 的误差高达 $3.79$，而切换至对偶频域仅取 $|m|\le 3$ 误差瞬间降至 $0.00$（$t=10.0$ 则完全对偶反转），直观展现了 Poisson 求和（以及 Ewald 求和）的指数加速威力；(b) 在 Nyquist 采样率 $f_s = 4.0$ 与过采样 $f_s = 5.0$ 下，有限截断重构最大误差分别仅 $6.32 \times 10^{-7}$ 与 $7.97 \times 10^{-7}$，而欠采样 $f_s = 2.5 < 2B$ 时误差骤增至 $1.89 \times 10^{-1}$，出现不可逆的频谱混叠失真。
+\end{solution}
+
+% ============================================================================
+\section*{第 10 章}
+
+\begin{solution}[10.1]
+  因 $f \in L^1(\R^n)$ 且 $\|f\|_{L^1} > 0$，由单调收敛定理 $\lim_{R\to\infty} \int_{B_R(0)} |f(y)|\,\dd y = \|f\|_{L^1} > 0$，故存在 $R > 0$ 使 $I_0 \coloneqq \int_{B_R(0)} |f(y)|\,\dd y \ge \frac{1}{2}\|f\|_{L^1} > 0$。
+
+  对任意满足 $|x| \ge R$ 的点 $x \in \R^n$，考察球 $B_{2|x|}(x)$：对一切 $y \in B_R(0)$，三角不等式给出 $|y - x| \le |y| + |x| < R + |x| \le 2|x|$，即 $B_R(0) \subseteq B_{2|x|}(x)$。记单位球体积 $\alpha_n = |B_1(0)|$，于是
+  \[
+    Mf(x) \ge \frac{1}{|B_{2|x|}(x)|}\int_{B_{2|x|}(x)} |f(y)|\,\dd y \ge \frac{I_0}{\alpha_n (2|x|)^n} = \frac{c}{|x|^n},
+  \]
+  其中 $c \coloneqq \frac{I_0}{2^n \alpha_n} > 0$。在区域 $|x| \ge R$ 上改用极坐标积分：
+  \[
+    \int_{\R^n} Mf(x)\,\dd x \ge c\,\omega_{n-1}\int_R^\infty r^{-n}\cdot r^{n-1}\,\dd r = c\,\omega_{n-1}\int_R^\infty \frac{\dd r}{r} = +\infty,
+  \]
+  故 $Mf \notin L^1(\R^n)$，证毕。
+\end{solution}
+
+\begin{solution}[10.2]
+  对任意 $x \notin \{a, b\}$ 计算 $H(\mathbf{1}_{[a, b]})(x) = \frac{1}{\pi}\operatorname{p.v.}\int_a^b \frac{\dd y}{x-y}$：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 若 $x < a$ 或 $x > b$，被积函数在 $[a, b]$ 上无奇点，直接积分得
+    \[
+      H(\mathbf{1}_{[a, b]})(x) = \frac{1}{\pi}\bigl[-\ln|x - y|\bigr]_a^b = \frac{1}{\pi}\ln\left|\frac{x - a}{x - b}\right|.
+    \]
+    \item 若 $a < x < b$，对充分小的 $\varepsilon > 0$ 挖去 $(x - \varepsilon, x + \varepsilon)$：
+    \begin{align*}
+      \int_a^{x-\varepsilon}\frac{\dd y}{x-y} + \int_{x+\varepsilon}^b \frac{\dd y}{x-y}
+      &= \bigl(\ln(x-a) - \ln\varepsilon\bigr) + \bigl(\ln\varepsilon - \ln(b-x)\bigr) \\
+      &= \ln\frac{x - a}{b - x}.
+    \end{align*}
+  \end{itemize}
+  合并两种情形，对一切 $x \neq a, b$ 皆有 $H(\mathbf{1}_{[a, b]})(x) = \frac{1}{\pi}\ln\left|\frac{x-a}{x-b}\right|$。当 $x \to a$ 或 $x \to b$ 时该函数对数爆破至 $\pm\infty$，故不在 $L^\infty(\R)$ 中；当 $|x| \to \infty$ 时有渐近 $H(\mathbf{1}_{[a, b]})(x) = \frac{b-a}{\pi x} + O(x^{-2})$，因 $|x|^{-1}$ 在无穷远不可积，故亦不在 $L^1(\R)$ 中。然而 $\mathbf{1}_{[a, b]} \in L^\infty(\R)$，且 Hilbert 变换 $H$ 是 Calder\'on--Zygmund 奇异积分算子，由命题~\ref{prop:ch10-linfty-bmo}（或由习题~10.3(a) 中 $\ln|x| \in \BMO(\R)$ 的平移线性组合）即得 $H(\mathbf{1}_{[a, b]}) \in \BMO(\R)$。
+\end{solution}
+
+\begin{solution}[10.3]
+  \textbf{(a) 证明 $\ln|x| \in \BMO(\R^n)$。}采用等价的球面定义：只需证明存在常数 $C_n$ 使对任意球 $B = B_r(x_0)$ 均存在常数 $c_B$ 满足 $\frac{1}{|B|}\int_B |\ln|x| - c_B|\,\dd x \le C_n$（三角不等式随即保证均值偏离 $\le 2C_n$）。分两类讨论：
+  \begin{enumerate}[leftmargin=2.0em, label=(\roman*)]
+    \item \textbf{靠近原点（$|x_0| \le 2r$）}：此时 $B \subseteq B_{3r}(0)$。取 $c_B \coloneqq \ln(3r)$ 并作缩放换元 $x = 3r\,y$：
+    \begin{align*}
+      \frac{1}{|B|}\int_B |\ln|x| - \ln(3r)|\,\dd x
+      &\le \frac{3^n}{|B_{3r}(0)|}\int_{B_{3r}(0)} \ln\frac{3r}{|x|}\,\dd x \\
+      &= \frac{3^n}{\alpha_n}\int_{B_1(0)} \ln\frac{1}{|y|}\,\dd y = \frac{3^n}{n}.
+    \end{align*}
+    \item \textbf{远离原点（$|x_0| > 2r$）}：对一切 $x \in B_r(x_0)$，三角不等式保证 $\frac{1}{2}|x_0| \le |x| \le \frac{3}{2}|x_0|$。取 $c_B \coloneqq \ln|x_0|$，则逐点有 $|\ln|x| - \ln|x_0|| = \bigl|\ln\frac{|x|}{|x_0|}\bigr| \le \ln 2$，平均亦 $\le \ln 2$。
+  \end{enumerate}
+  综合两类即知 $\|\ln|x|\|_{\BMO} \le 2\max(3^n/n, \ln 2) < \infty$。
+
+  \textbf{(b) 证明 $g(x) = \operatorname{sgn}(x)\ln|x| \notin \BMO(\R)$。}考察对称区间 $I_\varepsilon \coloneqq [-\varepsilon, \varepsilon]$（$0 < \varepsilon < 1$）。由于 $g$ 是奇函数，其在 $I_\varepsilon$ 上的均值为 $g_{I_\varepsilon} = 0$。直接计算平均振荡：
+  \[
+    \frac{1}{|I_\varepsilon|}\int_{-\varepsilon}^{\varepsilon} |g(x) - g_{I_\varepsilon}|\,\dd x
+    = \frac{1}{\varepsilon}\int_0^\varepsilon (-\ln x)\,\dd x
+    = 1 + \ln\frac{1}{\varepsilon} \xrightarrow{\varepsilon \to 0^+} +\infty,
+  \]
+  故 $g \notin \BMO(\R)$。
+\end{solution}
+
+\begin{solution}[10.4]
+  \textbf{(a)} 设 $u \in C_c^\infty(\R^n) \subset \Sch(\R^n)$。由例~\ref{ex:ch10-riesz}，二阶偏导数与 Laplacian 满足算子恒等式 $\partial_j \partial_k u = -R_j R_k(\Delta u)$。因为每个 Riesz 变换 $R_j$ 都是定理~\ref{thm:ch10-cz-sio} 所涵盖的 Calder\'on--Zygmund 奇异积分算子，对任意 $1 < p < \infty$ 均存在 $M_{n,p} > 0$ 使 $\|R_j f\|_{L^p} \le M_{n,p}\|f\|_{L^p}$。复合两次得 $\|\partial_j\partial_k u\|_{L^p} \le M_{n,p}^2 \|\Delta u\|_{L^p}$，对 $1 \le j, k \le n$ 求和即得所求估计（$C_{n,p} = n^2 M_{n,p}^2$）。
+
+  \textbf{(b)} 当 $p = 2$ 时，由 Plancherel 定理（定理~\ref{thm:ch9-plancherel}）与微分--乘法对偶 $\widehat{\partial_j\partial_k u}(\xi) = -4\pi^2\xi_j\xi_k\widehat{u}(\xi)$、$\widehat{\Delta u}(\xi) = -4\pi^2|\xi|^2\widehat{u}(\xi)$：
+  \begin{align*}
+    \sum_{j,k=1}^{n} \|\partial_j\partial_k u\|_{L^2}^2
+    &= \sum_{j,k=1}^{n} \int_{\R^n} 16\pi^4 \xi_j^2 \xi_k^2 |\widehat{u}(\xi)|^2\,\dd\xi \\
+    &= \int_{\R^n} 16\pi^4 \left(\sum_{j=1}^n \xi_j^2\right)^2 |\widehat{u}(\xi)|^2\,\dd\xi = \|\Delta u\|_{L^2}^2.
+  \end{align*}
+\end{solution}
+
+\begin{solution}[10.5]
+  对任意截断半径 $M > 1$ 与 $R \ge 1$，记 $\lambda \coloneqq R^{3/2} \ge 1$、$\phi(u) \coloneqq \frac{u^3}{3} - u$，则 $\phi'(u) = u^2 - 1$、$\phi''(u) = 2u$。将积分区间 $[-M, M]$ 拆为四段分别估计：
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{中段 $[-1/2, 0]$ 与 $[0, 1/2]$}：在两段上均有 $|\phi'(u)| = 1 - u^2 \ge \frac{3}{4}$，且 $\phi'$ 在 $[-1/2, 0]$ 上单调减、在 $[0, 1/2]$ 上单调增。将相位缩放为 $\frac{4}{3}\phi$（等效参数 $\frac{3}{4}\lambda$）调用引理~\ref{lem:ch10-vdc}（$k = 1,\, c_1 = 3$）：
+    \[
+      \left|\int_{-1/2}^{1/2} e^{i\lambda\phi(u)}\,\dd u\right| \le 2\cdot\frac{3}{(3/4)\lambda} = \frac{8}{\lambda} = 8 R^{-3/2}.
+    \]
+    \item \textbf{左右尾段 $[1/2, M]$ 与 $[-M, -1/2]$}：在两段上均有 $|\phi''(u)| = 2|u| \ge 1$。直接施用引理~\ref{lem:ch10-vdc}（$k = 2,\, c_2 = 8$）得到与 $M$ 无关的一致界：
+    \[
+      \left|\int_{1/2}^{M} e^{i\lambda\phi(u)}\,\dd u\right| \le 8\lambda^{-1/2}, \qquad
+      \left|\int_{-M}^{-1/2} e^{i\lambda\phi(u)}\,\dd u\right| \le 8\lambda^{-1/2}.
+    \]
+    （同时对任意 $M_2 > M_1 > 2$，因 $[M_1, M_2]$ 上 $\phi'(u) \ge M_1^2 - 1$ 单调增，$k = 1$ 给出 $|\int_{M_1}^{M_2} e^{i\lambda\phi}\,\dd u| \le \frac{3}{\lambda(M_1^2-1)} \to 0$，严格保证反常积分在 $M \to \infty$ 时收敛！）
+  \end{enumerate}
+  合并四段并乘 $\frac{R^{1/2}}{2\pi}$，注意到 $R \ge 1 \implies R^{-3/2} \le R^{-3/4}$：
+  \[
+    |\operatorname{Ai}(-R)| \le \frac{R^{1/2}}{2\pi}\bigl(8 R^{-3/2} + 16 R^{-3/4}\bigr) \le \frac{12}{\pi}\,R^{-1/4}.
+  \]
+\end{solution}
+
+\begin{solution}[10.6]
+  完整可运行的 Python 数值实验脚本如下：
+\begin{pythoncode}
+import numpy as np
+from scipy.special import airy
+
+def demo_riesz_2d() -> None:
+    N, L = 256, 8.0
+    dx = 2.0 * L / N
+    x = -L + np.arange(N) * dx
+    X, Y = np.meshgrid(x, x, indexing="ij")
+    u = (X * Y + 0.5 * X ** 2) * np.exp(-0.5 * (X ** 2 + Y ** 2))
+    k = np.fft.fftfreq(N, d=dx)
+    KX, KY = np.meshgrid(k, k, indexing="ij")
+    K2 = KX ** 2 + KY ** 2
+    Kabs = np.sqrt(K2)
+    U_hat = np.fft.fft2(u)
+    lap_hat = -4.0 * (np.pi ** 2) * K2 * U_hat
+    uxx = np.real(np.fft.ifft2(-4.0 * np.pi ** 2 * KX ** 2 * U_hat))
+    uyy = np.real(np.fft.ifft2(-4.0 * np.pi ** 2 * KY ** 2 * U_hat))
+    uxy = np.real(np.fft.ifft2(-4.0 * np.pi ** 2 * KX * KY * U_hat))
+    lap = np.real(np.fft.ifft2(lap_hat))
+    # 构造二维 Riesz 乘子 -i k / |k|
+    m1 = np.divide(-1j * KX, Kabs, out=np.zeros_like(KX, complex),
+                   where=Kabs > 0)
+    m2 = np.divide(-1j * KY, Kabs, out=np.zeros_like(KY, complex),
+                   where=Kabs > 0)
+    r_uxy = np.real(np.fft.ifft2(-m1 * m2 * lap_hat))
+    hess2 = np.sum(uxx ** 2 + 2.0 * uxy ** 2 + uyy ** 2) * dx * dx
+    lap2 = np.sum(lap ** 2) * dx * dx
+    err_r = np.max(np.abs(uxy - r_uxy))
+    rel_l2 = abs(hess2 - lap2) / lap2
+    print(f"max |u_xy + R1 R2 Delta u| = {err_r:.2e}")
+    print(f"||D2 u||2^2={hess2:.8f}, rel diff={rel_l2:.2e}")
+
+def demo_airy_decay() -> None:
+    # 数值积分 vs scipy.special.airy vs 稳相渐近公式
+    for R in [4.0, 16.0, 25.0, 49.0]:
+        ai_ref = airy(-R)[0]
+        asym = (R ** -0.25 / np.sqrt(np.pi)) * np.sin(
+            (2.0 / 3.0) * (R ** 1.5) + np.pi / 4.0
+        )
+        T = 4.0 * np.sqrt(R) + 12.0
+        ts = np.linspace(0.0, T, 40000)
+        win = 0.5 * (1.0 - np.tanh((ts - 0.85 * T) / (0.04 * T)))
+        ai_num = np.trapezoid(np.cos(ts ** 3 / 3.0 - R * ts) * win, ts)
+        ai_num /= np.pi
+        print(f"R={R:4.1f}: ref={ai_ref:+.6f}, num={ai_num:+.6f}, "
+              f"asym={asym:+.6f}")
+    # 检验最大包络 max R**(1/4) |Ai(-R)| 收敛于 1/sqrt(pi)
+    for a, b in [(2, 10), (10, 25), (25, 50), (50, 100)]:
+        Rs = np.linspace(a, b, 2000)
+        env = np.max((Rs ** 0.25) * np.abs(airy(-Rs)[0]))
+        print(f"Window [{a:2d},{b:3d}]: max env={env:.5f} "
+              f"(1/sqrt(pi)={1.0/np.sqrt(np.pi):.5f})")
+
+if __name__ == "__main__":
+    demo_riesz_2d()
+    demo_airy_decay()
+\end{pythoncode}
+  运行结果验证：(a) 二维 Riesz 变换恒等式 $|\partial_x\partial_y u + R_1 R_2\Delta u|_\infty = 2.22 \times 10^{-16}$，且 Hessian $L^2$ 等距相对误差仅 $1.33 \times 10^{-16}$（均为 $13.35176878$），双双达到双精度机器极限；(b) 截断振荡积分在 $R = 4, 16, 25, 49$ 处与 \texttt{scipy.special.airy} 吻合至 6 位有效数字，且各区间 $[2,10], [10,25], [25,50], [50,100]$ 内的最大标度包络依次为 $0.56413,\, 0.56418,\, 0.56419,\, 0.56419$，精确逼近稳相理论极限 $\pi^{-1/2} \approx 0.56419$！
+\end{solution}

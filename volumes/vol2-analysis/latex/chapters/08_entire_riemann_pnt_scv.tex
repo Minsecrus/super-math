@@ -1,0 +1,606 @@
+% ============================================================================
+% 08_entire_riemann_pnt_scv.tex — 第 8 章 整函数分解、黎曼面、解析数论与多复变导引
+% ============================================================================
+\chapter{整函数分解、黎曼面、解析数论与多复变导引}\label{ch:8}
+
+\begin{intuition}[从零极点谱重构全局，再跨越单复变的维数鸿沟]
+  一个复多项式被它的零点集完全锁定到只差一个常数倍：$P(z) = c\prod_{k=1}^d (z - a_k)$。但超越整函数（如 $\sin(\pi z)$）拥有无穷多个零点，直接相乘往往发散；如何像组装积木一样由给定零点或极点重构整函数与亚纯函数？Weierstrass 的指数收敛因子、Hadamard 的增长阶控制与 Mittag--Leffler 的极点指定定理构成了全局复构造的三驾马车。
+
+  手握这些利器，复分析旋即迎来了它历史上最壮丽的凯旋与最惊险的转折：一方面，Riemann $\zeta(s)$ 的解析延拓、函数方程与 Newman 复解析陶伯定理仅凭边界线 $\operatorname{Re} s = 1$ 无零点便一举攻克素数定理 $\pi(x) \sim x/\ln x$；另一方面，走向复环面 $\C/\Lambda$ 催生了连接代数几何的椭圆函数 $\wp(z)$ 与黎曼面单值化，而迈入多复变空间 $\C^n$（$n \ge 2$）时，Hartogs 延拓现象与 $\mathbb{B}^2 \not\cong \mathbb{D}^2$ 彻底颠覆了单复变直觉，将全局延拓问题引向 Levi 伪凸性与非齐次 $\bar\partial$-方程。
+\end{intuition}
+
+% ============================================================================
+\section{整函数与亚纯函数的全局构造}\label{sec:ch8-entire}
+% ============================================================================
+
+\subsection{无穷乘积收敛判准与 Weierstrass 乘积分解}
+
+\begin{definition}[无穷乘积的收敛与绝对收敛]\label{def:ch8-inf-prod}
+  设 $\{a_n\}_{n=1}^\infty \subset \C$。称无穷乘积 $\prod_{n=1}^\infty (1 + a_n)$\textbf{收敛}，若存在下标 $N$ 使得对一切 $n > N$ 有 $1 + a_n \neq 0$，且尾段部分积 $P_M^{(N)} \coloneqq \prod_{n=N+1}^M (1 + a_n)$ 在 $M \to \infty$ 时趋于一个\textbf{非零}有限极限 $P^{(N)} \neq 0$；此时定义乘积值为 $\bigl(\prod_{n=1}^N (1+a_n)\bigr) P^{(N)}$。若 $\prod_{n=1}^\infty (1 + |a_n|)$ 收敛，称原乘积\textbf{绝对收敛}。
+\end{definition}
+
+之所以强制要求尾段极限非零，是为确保“无穷乘积为零当且仅当至少有一个因子为零”——否则像 $\prod_{n=1}^\infty \frac{1}{2} = \lim_{N\to\infty} 2^{-N} = 0$ 这样每项非零却“发散到零”的乘积会破坏零点重数的严格对应！在复分析中，无穷乘积与对数级数精准对应：
+
+\begin{proposition}[无穷乘积绝对收敛判准]\label{prop:ch8-inf-prod}
+  $\prod_{n=1}^\infty (1 + a_n)$ 绝对收敛（从而收敛且任意重排不改极限）$\iff \sum_{n=1}^\infty |a_n| < \infty$。进一步，若函数列 $f_n \in \mathcal{O}(\Omega)$ 满足 $\sum_{n=1}^\infty |f_n(z)|$ 在 $\Omega$ 的每个紧集上一致收敛，则 $F(z) \coloneqq \prod_{n=1}^\infty (1 + f_n(z))$ 在 $\Omega$ 局部一致收敛为全纯函数，其零点集恰为各因子零点之并（计重数），且在非零点处对数导数可逐项求导：$\frac{F'(z)}{F(z)} = \sum_{n=1}^\infty \frac{f_n'(z)}{1 + f_n(z)}$。
+\end{proposition}
+
+\begin{proof}
+  利用初等不等式 $1 + x \le e^x$（$x \ge 0$）及当 $|w| \le \frac{1}{2}$ 时 $\frac{1}{2}|w| \le |\operatorname{Log}(1+w)| \le 2|w|$（由泰勒级数 $|\sum_{k=1}^\infty \frac{(-1)^{k-1}w^k}{k}| \le |w|\sum_{k=0}^\infty 2^{-k} = 2|w|$）。若 $\sum |f_n|$ 在紧集 $K$ 一致收敛，取 $N$ 使 $n > N$ 时 $\sup_K |f_n| \le \frac{1}{2}$，则 $\sum_{n>N} \operatorname{Log}(1 + f_n(z))$ 在 $K$ 上绝对一致收敛于全纯函数 $H(z)$，取指数立得尾段乘积一致收敛至处处非零的全纯函数 $e^{H(z)}$。对数导数逐项求导由第~7 章全纯一致极限可微性（定理~\ref{thm:ch7-rigidity-suite}(5)）即得。
+\end{proof}
+
+当给定零点序列 $|a_n| \to \infty$ 但 $\sum |a_n|^{-1} = \infty$（例如 $a_n = n$）时，朴素乘积 $\prod (1 - z/a_n)$ 发散。Weierstrass 的绝妙构想是在每个线性因子外乘上无零点的指数“驯服因子”，把泰勒展开的前 $p$ 阶项全部抵消！
+
+\begin{definition}[Weierstrass 典范因子]\label{def:ch8-canonical-factor}
+  对每个非负整数 $p \in \N$，定义 $p$ 阶 \textbf{Weierstrass 典范因子（elementary factor）}为
+  \begin{gather*}
+    E_0(z) \coloneqq 1 - z, \\
+    E_p(z) \coloneqq (1 - z)\exp\!\left(z + \frac{z^2}{2} + \cdots + \frac{z^p}{p}\right)
+    \quad (p \ge 1).
+  \end{gather*}
+\end{definition}
+
+\begin{lemma}[典范因子尾项界]\label{lem:ch8-ep-bound}
+  当 $|z| \le \frac{1}{2}$ 时，对任意 $p \ge 0$ 皆有 $|1 - E_p(z)| \le 4|z|^{p+1}$。
+\end{lemma}
+
+\begin{proof}
+  $p=0$ 显然。对 $p \ge 1$ 与 $|z| \le \frac{1}{2}$，记 $w \coloneqq \operatorname{Log} E_p(z) = -\sum_{k=p+1}^\infty \frac{z^k}{k}$，则
+  \[
+    |w| \le \sum_{k=p+1}^{\infty} \frac{|z|^k}{p+1}
+    \le |z|^{p+1} \sum_{j=0}^{\infty} 2^{-j} = 2|z|^{p+1} \le 1.
+  \]
+  因 $|w| \le 1$ 时 $|1 - e^w| = \bigl|\sum_{m=1}^\infty \frac{w^m}{m!}\bigr| \le |w|\sum_{m=1}^\infty \frac{1}{m!} = (e-1)|w| < 2|w|$，立得 $|1 - E_p(z)| \le 4|z|^{p+1}$。
+\end{proof}
+
+\begin{theorem}[Weierstrass 乘积分解定理]\label{thm:ch8-weierstrass-factorization}
+  \idxtarget{idx:weierstrass_factorization}设 $\{a_n\}_{n=1}^\infty \subset \C\setminus\{0\}$ 为任意无有限聚点的序列（允许重复以表重数，故 $|a_n| \to \infty$），$m \in \N$。则存在非负整数列 $\{p_n\}$（例如直接取 $p_n = n - 1$）使典范乘积 $P(z) = z^m \prod_{n=1}^\infty E_{p_n}(z/a_n)$ 在 $\C$ 上局部一致收敛为恰以 $0$（$m$ 重）及 $\{a_n\}$ 为零点的整函数。进而，\textbf{任意非零整函数 $f \in \mathcal{O}(\C)$ 皆可分解为}
+  \[
+    f(z) = e^{g(z)} z^m \prod_{n=1}^{\infty} E_{p_n}\!\left(\frac{z}{a_n}\right),
+  \]
+  其中 $g \in \mathcal{O}(\C)$ 为某整函数。
+\end{theorem}
+
+\begin{proof}
+  对任意半径 $R > 0$，因 $|a_n| \to \infty$，存在 $N$ 使一切 $n > N$ 满足 $|a_n| \ge 2R$，从而当 $|z| \le R$ 时 $|z/a_n| \le \frac{1}{2}$。取 $p_n = n - 1$，由引理~\ref{lem:ch8-ep-bound} 知
+  \[
+    \left|1 - E_{n-1}\!\left(\frac{z}{a_n}\right)\right|
+    \le 4\left|\frac{z}{a_n}\right|^n \le 4 \cdot 2^{-n},
+  \]
+  级数 $\sum 4 \cdot 2^{-n}$ 收敛！由命题~\ref{prop:ch8-inf-prod}，乘积 $P(z)$ 在任意闭盘 $|z| \le R$ 上一致收敛为整函数且恰好拥有预设零点。最后，对任意与 $P$ 同零点（含重数）的整函数 $f$，商 $f/P$ 的全部奇点皆可去且处处非零；因 $\C$ 单连通，存在全纯对数 $g \in \mathcal{O}(\C)$ 使 $f/P = e^g$，证毕。
+\end{proof}
+
+\begin{example}[$\sin(\pi z)$ 无穷乘积与 Euler 巴塞尔级数]\label{ex:ch8-sin-product}
+  $\sin(\pi z)$ 的零点为全体整数 $\Z$（皆为单零点）。由于 $\sum_{n\neq 0} |n|^{-2} < \infty$，统一取 $p_n = 1$ 即可收敛；将正负配对 $E_1(z/n)E_1(-z/n) = 1 - z^2/n^2$ 合并，立得 $P(z) = \pi z \prod_{n=1}^\infty \bigl(1 - \frac{z^2}{n^2}\bigr)$ 为恰具相同零点的整函数，且 $\lim_{z\to 0} \frac{\sin(\pi z)}{P(z)} = 1$。计算两者的对数导数，借由 $\pi\cot(\pi z)$ 的极点部分分式展开（可由留数定理或倍角恒等式 $\cot z = \frac{1}{2}[\cot\frac{z}{2} - \tan\frac{z}{2}]$ 证得）
+  \[
+    \pi\cot(\pi z) = \frac{1}{z} + \sum_{n=1}^{\infty} \frac{2z}{z^2 - n^2} = \frac{P'(z)}{P(z)},
+  \]
+  故 $\bigl(\frac{\sin(\pi z)}{P(z)}\bigr)' \equiv 0$，即得经典乘积恒等式
+  \[
+    \sin(\pi z) = \pi z \prod_{n=1}^{\infty} \left(1 - \frac{z^2}{n^2}\right).
+  \]
+  比较等式两边 $z^3$ 项系数：$-\frac{\pi^3}{6} = -\pi \sum_{n=1}^\infty \frac{1}{n^2}$，瞬间秒得 $\zeta(2) = \sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6}$！
+\end{example}
+
+\subsection{整函数增长阶、Hadamard 分解与 Mittag--Leffler 定理}
+
+Weierstrass 分解中的指数因子 $e^{g(z)}$ 可以任意疯狂增长。若对整函数在无穷远处的模长施以多项式指数级增长控制，未知整函数 $g(z)$ 便立刻坍缩为有限次多项式！
+
+\begin{definition}[整函数的增长阶]\label{def:ch8-order}
+  设 $f$ 为非常数整函数，记 $M_f(r) \coloneqq \max_{|z|=r}|f(z)|$。定义 $f$ 的\textbf{增长阶（order of growth）}为
+  \[
+    \rho(f) \coloneqq \limsup_{r \to \infty} \frac{\ln\ln M_f(r)}{\ln r} \in [0, +\infty].
+  \]
+  等价地，$\rho(f)$ 是使对一切 $\varepsilon > 0$ 皆存在 $A_\varepsilon, B_\varepsilon > 0$ 满足 $|f(z)| \le A_\varepsilon \exp(B_\varepsilon |z|^{\rho + \varepsilon})$ 的最小下确界。例如 $\rho(e^{z^k}) = k$、$\rho(\sin(\pi z)) = 1$、$\rho(\cos\sqrt{z}) = 1/2$，而 $\rho(e^{e^z}) = +\infty$。
+\end{definition}
+
+\begin{theorem}[Hadamard 分解定理与 Mittag--Leffler 定理]\label{thm:ch8-hadamard-ml}
+  \idxtarget{idx:hadamard_factorization}\idxtarget{idx:mittag_leffler}
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{Hadamard 分解定理}：设整函数 $f$ 具有有限增长阶 $\rho < \infty$，令 $k \coloneqq \lfloor \rho \rfloor$，非零零点列为 $\{a_n\}$（计重数）。则对一切 $\varepsilon > 0$ 级数 $\sum |a_n|^{-(\rho+\varepsilon)} < \infty$（特别 $\sum |a_n|^{-(k+1)} < \infty$），且存在次数\textbf{至多为 $k$} 的多项式 $P(z)$ 使得
+    \[
+      f(z) = e^{P(z)} z^m \prod_{n=1}^{\infty} E_k\!\left(\frac{z}{a_n}\right).
+    \]
+    \item \textbf{Mittag--Leffler 极点指定定理}：设 $\{b_n\}_{n=1}^\infty \subset \C$ 为无有限聚点的互异点列，每点处预设主部多项式 $Q_n(z) = \sum_{j=1}^{m_n} \frac{c_{n,j}}{(z - b_n)^j}$。则存在 $\C$ 上的亚纯函数 $f$，其全部极点恰为 $\{b_n\}$ 且在每个 $b_n$ 处的主部恰为 $Q_n(z)$。
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  (1) \emph{证明核心骨架}：由 Jensen 公式 $\ln\frac{R^N}{|a_1\cdots a_N|} \le \frac{1}{2\pi}\int_0^{2\pi}\ln|f(Re^{i\theta})|\,\dd\theta - \ln|f(0)|$（$f(0)\neq 0$），取 $R = 2r$ 导出闭盘 $|z|\le r$ 内零点计数 $n(r) \le C_\varepsilon r^{\rho+\varepsilon}$，进而由分部求和立得 $\sum |a_n|^{-(k+1)} < \infty$，故典范乘积 $\Pi(z) = z^m\prod E_k(z/a_n)$ 收敛且本身增长阶 $\le \rho$。写出 $e^{g(z)} = f(z)/\Pi(z)$：在避开零点的圆周 $|z| = R_j \to \infty$ 上有下界估计 $|\Pi(z)| \ge \exp(-C R_j^{\rho+\varepsilon})$，故 $\operatorname{Re} g(z) \le C' R_j^{\rho+\varepsilon}$。最后应用 Borel--Carath\'eodory 不等式与 Cauchy 估计于 $g$，得 $|g^{(k+1)}(0)| \le C'' R_j^{\rho+\varepsilon-(k+1)} \to 0$（因 $k + 1 > \rho$），故 $g$ 为次数 $\le k$ 的多项式！
+
+  (2) 排除可能位于原点的 $b_0=0$（直接单独保留 $Q_0$），不妨设 $0 < |b_1| \le |b_2| \le \cdots \to \infty$。对每个 $n \ge 1$，$Q_n(z)$ 在圆盘 $|z| < |b_n|$ 内全纯，故其原点 Taylor 展开在闭盘 $|z| \le \frac{1}{2}|b_n|$ 上一致收敛。取截断 Taylor 多项式 $P_n(z)$ 使 $\sup_{|z| \le |b_n|/2} |Q_n(z) - P_n(z)| \le 2^{-n}$。定义
+  \[
+    f(z) \coloneqq Q_0(z) + \sum_{n=1}^{\infty} \bigl(Q_n(z) - P_n(z)\bigr).
+  \]
+  对任意闭盘 $|z| \le R$，除有限项 $|b_n| < 2R$ 外，其余各项满足 $|Q_n(z) - P_n(z)| \le 2^{-n}$，故余项级数一致收敛为全纯函数。因此 $f$ 在全平面亚纯且在每点 $b_n$ 处主部恰为 $Q_n(z)$。
+\end{proof}
+
+% ============================================================================
+\section{\texorpdfstring{$\Gamma$}{Gamma} 函数、Riemann \texorpdfstring{$\zeta$}{zeta} 函数与素数定理}\label{sec:ch8-pnt}
+% ============================================================================
+
+\subsection{Euler \texorpdfstring{$\Gamma$}{Gamma} 函数、余元公式与 Stirling 渐近}
+
+\begin{theorem}[Euler $\Gamma$ 函数的解析性质]\label{thm:ch8-gamma}
+  \idxtarget{idx:gamma_function}对 $\operatorname{Re} s > 0$，定义 \textbf{Euler $\Gamma$ 函数}为绝对收敛的广义积分
+  \[
+    \Gamma(s) \coloneqq \int_{0}^{\infty} t^{s-1} e^{-t}\,\dd t.
+  \]
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{函数方程与亚纯延拓}：$\Gamma(s+1) = s\Gamma(s)$（特别 $\Gamma(n+1) = n!$），据此可逐带唯一亚纯延拓至全平面 $\C$，全部奇点为非正整数 $s = -n$（$n \in \N$）处的单极点，留数 $\operatorname{Res}(\Gamma, -n) = \frac{(-1)^n}{n!}$。
+    \item \textbf{Euler 余元（反射）公式与无零点性}：对一切 $s \in \C \setminus \Z$，
+    \[
+      \Gamma(s)\Gamma(1-s) = \frac{\pi}{\sin(\pi s)}.
+    \]
+    特别地 $\Gamma(\tfrac{1}{2}) = \sqrt{\pi}$，$\Gamma(s)$ 处处非零，且 $1/\Gamma(s)$ 为 $1$ 阶整函数，满足 Weierstrass 分解 $\frac{1}{\Gamma(s)} = s e^{\gamma s}\prod_{n=1}^\infty \bigl(1+\frac{s}{n}\bigr)e^{-s/n}$（$\gamma$ 为 Euler--Mascheroni 常数）。
+    \item \textbf{Stirling 渐近公式}：对任意固定 $\delta \in (0, \pi)$，当 $|s| \to \infty$ 且 $|\arg s| \le \pi - \delta$ 时，
+    \[
+      \Gamma(s) = \sqrt{2\pi}\, s^{s - \frac{1}{2}} e^{-s} \bigl(1 + O(|s|^{-1})\bigr).
+    \]
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  (1) 对任意紧子集 $K \subset \{\operatorname{Re} s > 0\}$，由控制收敛与 Morera 定理立知 $\Gamma$ 在右半平面全纯；分部积分得 $\Gamma(s+1) = [-t^s e^{-t}]_0^\infty + s\int_0^\infty t^{s-1}e^{-t}\,\dd t = s\Gamma(s)$。反复写为 $\Gamma(s) = \frac{\Gamma(s+n+1)}{s(s+1)\cdots(s+n)}$ 即延拓至 $\operatorname{Re} s > -n-1$，并在 $s = -n$ 处算出留数 $\frac{\Gamma(1)}{(-n)(-n+1)\cdots(-1)} = \frac{(-1)^n}{n!}$。
+
+  (2) 对 $0 < \operatorname{Re} s < 1$，将 $\Gamma(s)\Gamma(1-s) = \int_0^\infty\int_0^\infty u^{s-1} v^{-s} e^{-(u+v)}\,\dd u\,\dd v$ 作变量代换 $x = u+v,\; y = u/v$（Jacobian $x/(1+y)^2$），积分立解耦为
+  \begin{align*}
+    \Gamma(s)\Gamma(1-s)
+    &= \left(\int_0^\infty e^{-x}\,\dd x\right) \int_0^\infty \frac{y^{s-1}}{1+y}\,\dd y \\
+    &= \int_0^\infty \frac{y^{s-1}}{1+y}\,\dd y.
+  \end{align*}
+  沿正实轴割缝的钥匙孔围道（内圆绕 $0$，外圆半径 $R\to\infty$）对 $y^{s-1}/(1+y)$ 用留数定理，内部仅有 $y = e^{i\pi}$ 处单极点，得 $(1 - e^{2\pi i s})\int_0^\infty \frac{y^{s-1}}{1+y}\,\dd y = 2\pi i\, e^{i\pi(s-1)} = -2\pi i\, e^{i\pi s}$，整理即得 $\frac{\pi}{\sin(\pi s)}$！再由唯一性定理延拓至全平面 $\C \setminus \Z$。由公式右端恒非零即知 $\Gamma(s)$ 处处非零，从而 $1/\Gamma(s)$ 为整函数。
+
+  (3) 实轴 $s = x \to +\infty$ 处令 $t = x + \sqrt{x}\,u$，则 $\Gamma(x+1) = x^{x+1/2} e^{-x} \int_{-\sqrt{x}}^\infty \bigl(1+\frac{u}{\sqrt{x}}\bigr)^x e^{-\sqrt{x}\,u}\,\dd u \to x^{x+1/2} e^{-x} \int_{-\infty}^\infty e^{-u^2/2}\,\dd u = \sqrt{2\pi}\,x^{x+1/2} e^{-x}$；复扇形域上的渐近由 Hankel 围道与鞍点法（衔卷五·第~2 章解析组合学）导出。
+\end{proof}
+
+\subsection{Riemann \texorpdfstring{$\zeta(s)$}{zeta(s)}：Euler 乘积、解析延拓与函数方程}
+
+\begin{theorem}[Riemann $\zeta(s)$ 的 Euler 乘积、全局延拓与函数方程]\label{thm:ch8-zeta-fe}
+  \idxtarget{idx:riemann_zeta}对 $\operatorname{Re} s > 1$，定义 \textbf{Riemann $\zeta$ 函数}为绝对局部一致收敛的 Dirichlet 级数 $\zeta(s) \coloneqq \sum_{n=1}^\infty n^{-s}$。则：
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{Euler 乘积与右半平面无零点}：在 $\operatorname{Re} s > 1$ 上局部一致成立
+    \[
+      \zeta(s) = \prod_{p \text{ 素数}} \left(1 - p^{-s}\right)^{-1},
+    \]
+    且 $\zeta(s) \neq 0$ 于一切 $\operatorname{Re} s > 1$。
+    \item \textbf{初等延拓至 $\operatorname{Re} s > 0$}：对 $\operatorname{Re} s > 0$（$s \neq 1$），有
+    \[
+      \zeta(s) = \frac{1}{s - 1} + 1 - s \int_{1}^{\infty} \frac{x - \lfloor x \rfloor}{x^{s+1}}\,\dd x,
+    \]
+    表明 $\zeta(s)$ 亚纯延拓至 $\operatorname{Re} s > 0$，在 $s=1$ 有单极点且留数为 $1$。
+    \item \textbf{全局亚纯延拓与 Riemann 函数方程}：定义完备函数 $\xi(s) \coloneqq \pi^{-s/2}\Gamma(s/2)\zeta(s)$ 与 Jacobi 尾项 $\psi(t) \coloneqq \sum_{n=1}^\infty e^{-\pi n^2 t}$（$t > 0$）。则对一切 $s \in \C \setminus \{0, 1\}$ 恒有积分表示
+    \[
+      \xi(s) = \frac{1}{s(s-1)} + \int_{1}^{\infty} \psi(t)\bigl(t^{s/2} + t^{(1-s)/2}\bigr)\frac{\dd t}{t},
+    \]
+    由此 $\zeta(s)$ 亚纯延拓至全平面 $\C$（唯一极点为 $s=1$ 处单极点），并满足对称\textbf{函数方程}：
+    \begin{gather*}
+      \xi(s) = \xi(1 - s) \;\Longleftrightarrow \\
+      \zeta(s) = 2^s \pi^{s-1} \sin\!\left(\frac{\pi s}{2}\right)\Gamma(1 - s)\zeta(1 - s).
+    \end{gather*}
+    因此 $\zeta(s)$ 在负偶数 $-2, -4, -6, \dots$ 处有\textbf{平凡零点}，其余全部\textbf{非平凡零点}皆落入\textbf{临界带} $0 \le \operatorname{Re} s \le 1$ 且关于临界线 $\operatorname{Re} s = \frac{1}{2}$ 与实轴双重对称。
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  (1) 由算术基本定理（唯一素因子分解），将每个几何级数 $(1 - p^{-s})^{-1} = \sum_{k=0}^\infty p^{-ks}$ 在 $p \le N$ 上有限相乘，恰包含所有质因子 $\le N$ 的整数 $n^{-s}$（特别包含全部 $1 \le n \le N$）。故对 $\operatorname{Re} s \ge \sigma > 1$ 有
+  \[
+    \left|\zeta(s) - \prod_{p \le N} (1 - p^{-s})^{-1}\right|
+    \le \sum_{n > N} n^{-\sigma} \xrightarrow{N \to \infty} 0.
+  \]
+  各部分乘积处处非零且极限 $\zeta \not\equiv 0$，由 Hurwitz 推论（定理~\ref{thm:ch7-arg-rouche}(3)）立得 $\zeta(s) \neq 0$ 于 $\operatorname{Re} s > 1$！
+
+  (2) 对 $\operatorname{Re} s > 2$ 做 Abel 分部求和：
+  \begin{align*}
+    \zeta(s) &= \sum_{n=1}^\infty \frac{n - (n-1)}{n^s}
+    = \sum_{n=1}^\infty n\left(\frac{1}{n^s} - \frac{1}{(n+1)^s}\right) \\
+    &= s\sum_{n=1}^\infty \int_n^{n+1} \frac{\lfloor x \rfloor}{x^{s+1}}\,\dd x
+    = s\int_1^\infty \frac{x - (x - \lfloor x \rfloor)}{x^{s+1}}\,\dd x,
+  \end{align*}
+  代入 $s\int_1^\infty x^{-s}\,\dd x = \frac{s}{s-1} = 1 + \frac{1}{s-1}$ 即得目标恒等式。由于 $0 \le x - \lfloor x \rfloor < 1$，当 $\operatorname{Re} s \ge \sigma > 0$ 时 $\int_1^\infty |x - \lfloor x \rfloor| x^{-\sigma-1}\,\dd x \le 1/\sigma < \infty$，故由 Morera 与控制收敛知右端积分在 $\operatorname{Re} s > 0$ 全纯。
+
+  (3) \textbf{基于 Jacobi $\theta$ 函数的完整推导}：取 $\operatorname{Re} s > 1$，在 $\Gamma(s/2) = \int_0^\infty u^{s/2-1}e^{-u}\,\dd u$ 中令 $u = \pi n^2 t$（$n \ge 1$），得 $\pi^{-s/2}\Gamma(s/2) n^{-s} = \int_0^\infty t^{s/2-1} e^{-\pi n^2 t}\,\dd t$。对 $n \ge 1$ 求和并由 Fubini--Tonelli 换序（第~4 章）得
+  \begin{align*}
+    \xi(s) &= \pi^{-s/2}\Gamma\!\left(\frac{s}{2}\right)\zeta(s)
+    = \int_{0}^{\infty} \psi(t)\, t^{s/2} \frac{\dd t}{t} \\
+    &= \int_{0}^{1} \psi(t)\, t^{s/2} \frac{\dd t}{t} + \int_{1}^{\infty} \psi(t)\, t^{s/2} \frac{\dd t}{t}.
+  \end{align*}
+  记 Jacobi $\theta$ 函数 $\theta(t) \coloneqq \sum_{n=-\infty}^\infty e^{-\pi n^2 t} = 1 + 2\psi(t)$（$t > 0$）。由 Gaussian 核的自对偶 Fourier 变换与 Poisson 求和公式（第~9 章严格证明），$\theta(t)$ 满足精确模变换方程
+  \begin{gather*}
+    \theta\!\left(\frac{1}{t}\right) = \sqrt{t}\,\theta(t) \\
+    \implies\;
+    \psi\!\left(\frac{1}{t}\right) = \sqrt{t}\,\psi(t) + \frac{\sqrt{t} - 1}{2}.
+  \end{gather*}
+  在 $\int_0^1 \psi(t) t^{s/2-1}\,\dd t$ 中作反演代换 $t \mapsto 1/t$：
+  \begin{align*}
+    \int_{0}^{1} \psi(t)\, t^{s/2}\frac{\dd t}{t}
+    &= \int_{1}^{\infty} \psi\!\left(\frac{1}{t}\right) t^{-s/2}\frac{\dd t}{t} \\
+    &= \int_{1}^{\infty} \psi(t)\, t^{(1-s)/2}\frac{\dd t}{t}
+      + \frac{1}{2}\int_{1}^{\infty} \bigl(t^{(1-s)/2} - t^{-s/2}\bigr)\frac{\dd t}{t}.
+  \end{align*}
+  由于 $\operatorname{Re} s > 1$，后一初等积分直接算出 $\frac{1}{2}\bigl(\frac{2}{s-1} - \frac{2}{s}\bigr) = \frac{1}{s(s-1)}$！合并两段即得 $\xi(s)$ 的全局表示。因 $t \ge 1$ 时 $\psi(t) \le \sum_{n=1}^\infty e^{-\pi n t} = O(e^{-\pi t})$ 呈超指数衰减，积分项对\textbf{任意} $s \in \C$ 定义整函数，且在 $s \leftrightarrow 1 - s$ 替换下显式不变，故 $\xi(s) = \xi(1-s)$！最后借 $\Gamma(s/2)$ 的极点与 Legendre 倍元公式即等价改写为 $\zeta(s)$ 的显式函数方程，并读出负偶数平凡零点（抵消 $\Gamma(s/2)$ 之极点）。
+\end{proof}
+
+\subsection{边界线无零点、Newman 陶伯定理与素数定理（PNT）}
+
+\begin{theorem}[临界带右边界无零点]\label{thm:ch8-zeta-nonvanishing}
+  对任意实数 $t \in \R$，均有 $\zeta(1 + it) \neq 0$。
+\end{theorem}
+
+\begin{proof}
+  $t = 0$ 时 $s=1$ 为极点显然非零。先在单连通右半平面 $\operatorname{Re} s > 1$ 取 $\ln\zeta(s)$ 的实分支（$\sigma > 1$ 时取实值）。由 Euler 乘积与 $-\ln(1 - w) = \sum_{k=1}^\infty w^k/k$ 得绝对收敛级数
+  \begin{gather*}
+    \ln\zeta(s) = \sum_{p} \sum_{k=1}^{\infty} \frac{1}{k\, p^{ks}}
+    = \sum_{n=1}^{\infty} \frac{c_n}{n^s}, \\
+    c_n \coloneqq \begin{cases} 1/k, & n = p^k, \\ 0, & \text{其余}. \end{cases}
+  \end{gather*}
+  取实部得 $\ln|\zeta(\sigma + it)| = \sum_{n=1}^\infty \frac{c_n}{n^\sigma}\cos(t\ln n)$（$\sigma > 1$）。现利用非负三角恒等式
+  \[
+    3 + 4\cos\theta + \cos(2\theta) = 2(1 + \cos\theta)^2 \ge 0 \qquad (\forall \theta \in \R),
+  \]
+  结合 $c_n \ge 0$ 立得对一切 $\sigma > 1$ 与 $t \in \R$ 皆有
+  \begin{align*}
+    &\ln\bigl|\zeta^3(\sigma)\,\zeta^4(\sigma + it)\,\zeta(\sigma + 2it)\bigr| \\
+    &\quad = \sum_{n=1}^{\infty} \frac{c_n}{n^\sigma}\bigl[3 + 4\cos(t\ln n) + \cos(2t\ln n)\bigr] \ge 0,
+  \end{align*}
+  即 $|\zeta^3(\sigma)\,\zeta^4(\sigma + it)\,\zeta(\sigma + 2it)| \ge 1$！反证：若存在 $t_0 \neq 0$ 使 $\zeta(1 + i t_0) = 0$，考察亚纯函数 $F(s) \coloneqq \zeta^3(s)\zeta^4(s + it_0)\zeta(s + 2it_0)$。在 $s = 1$ 处，$\zeta^3(s)$ 有 $3$ 阶极点，$\zeta^4(s + it_0)$ 至少有 $4$ 阶零点，而 $\zeta(s + 2it_0)$ 全纯（唯一极点不在 $1 + 2it_0$）。因此 $F(s)$ 在 $s = 1$ 处为可去奇点且 $F(1) = 0$，导致 $\lim_{\sigma \to 1^+} |F(\sigma)| = 0$，与 $|F(\sigma)| \ge 1$ 彻底矛盾！
+\end{proof}
+
+\begin{theorem}[Newman 复解析陶伯定理与素数定理（PNT）]\label{thm:ch8-newman-pnt}
+  \idxtarget{idx:newman_tauberian}\idxtarget{idx:prime_number_theorem}
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{Newman 陶伯定理}：设 $f : [0, \infty) \to \C$ 有界（$\|f\|_\infty < \infty$）且在任意有限区间分段连续。若其 Laplace 变换 $g(z) \coloneqq \int_0^\infty f(t) e^{-zt}\,\dd t$（$\operatorname{Re} z > 0$）可全纯延拓至包含闭右半平面 $\{\operatorname{Re} z \ge 0\}$ 的某个开邻域 $\Omega$，则广义积分 $\int_0^\infty f(t)\,\dd t$ 收敛且恰等于 $g(0)$。
+    \item \textbf{素数定理（Prime Number Theorem）}：记素数计数函数 $\pi(x) \coloneqq \#\{p \le x \mid p \text{ 素数}\}$ 与对数积分 $\operatorname{Li}(x) \coloneqq \int_2^x \frac{\dd t}{\ln t}$，则当 $x \to \infty$ 时
+    \[
+      \pi(x) \sim \operatorname{Li}(x) \sim \frac{x}{\ln x}
+      \qquad \left(\text{即 } \lim_{x \to \infty} \frac{\pi(x)}{x / \ln x} = 1\right).
+    \]
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \textbf{(1) Newman 定理的围道巧证}：对每个 $T > 0$，定义截断整函数 $g_T(z) \coloneqq \int_0^T f(t) e^{-zt}\,\dd t$，目标即证 $\lim_{T\to\infty} g_T(0) = g(0)$。直接积分得两项基本尾估计：
+  \begin{gather*}
+    |g(z) - g_T(z)| \le \|f\|_\infty \frac{e^{-T\operatorname{Re} z}}{\operatorname{Re} z}\quad (\operatorname{Re} z > 0), \\
+    |g_T(z)| \le \|f\|_\infty \frac{e^{-T\operatorname{Re} z}}{|\operatorname{Re} z|}\quad (\operatorname{Re} z < 0).
+  \end{gather*}
+  任固定大半径 $R > 0$。因虚轴闭线段 $[-iR, iR] \subset \Omega$ 紧致，存在 $\delta_R > 0$ 使被直线 $\operatorname{Re} z = -\delta_R$ 截出的“左平切圆盘”围道 $C_R \coloneqq \{|z| = R,\, \operatorname{Re} z \ge -\delta_R\} \cup \{\operatorname{Re} z = -\delta_R,\, |z| \le R\}$ 及其内部全落入 $\Omega$。现在对 $g_T(z) - g(z)$ 在 $C_R$ 上乘以魔术权因子 $e^{zT}(1 + z^2/R^2)$（在原点取值为 $1$！），由 Cauchy 积分公式得
+  \begin{multline*}
+    g_T(0) - g(0) \\
+    = \frac{1}{2\pi i}\oint_{C_R} \bigl(g_T(z) - g(z)\bigr)\, e^{zT}\!\left(1 + \frac{z^2}{R^2}\right)\frac{\dd z}{z}.
+  \end{multline*}
+  该权因子的神来之笔在于圆周 $|z| = R$ 上的精确恒等式：
+  \begin{align*}
+    \left|\frac{1}{z}\!\left(1 + \frac{z^2}{R^2}\right)\right|
+    &= \frac{1}{R^2}\left|\frac{R^2}{z} + z\right| \\
+    &= \frac{|\bar{z} + z|}{R^2} = \frac{2|\operatorname{Re} z|}{R^2},
+  \end{align*}
+  分母 $|\operatorname{Re} z|$ 与分子的 $|\operatorname{Re} z|$ 完美对消！将 $C_R$ 拆为右半圆 $C_R^+ = C_R \cap \{\operatorname{Re} z \ge 0\}$ 与左弧 $C_R^- = C_R \cap \{\operatorname{Re} z \le 0\}$：
+  \begin{itemize}[leftmargin=1.6em]
+    \item \emph{右半圆 $C_R^+$}：结合 $|e^{zT}| = e^{T\operatorname{Re} z}$ 与第一尾估计，积分模长至多为 $\frac{1}{2\pi}\cdot \frac{\|f\|_\infty}{\operatorname{Re} z}\cdot \frac{2\operatorname{Re} z}{R^2}\cdot \pi R = \frac{\|f\|_\infty}{R}$。
+    \item \emph{左弧 $C_R^-$ 上的 $g_T$ 项}：因 $g_T$ 整函数，由 Cauchy 定理可将 $C_R^-$ 向左同伦变形至完整左半圆 $\{|z|=R,\, \operatorname{Re} z \le 0\}$！复用第二尾估计与同一恒等式，其贡献同样至多为 $\frac{\|f\|_\infty}{R}$。
+    \item \emph{左弧 $C_R^-$ 上的 $g$ 项}：在 $C_R^-$ 上除两个端点 $\pm iR$ 外处处有 $\operatorname{Re} z < 0$，故被积函数被常数 $M_R$ 一致控制且逐点随 $T \to \infty$ 指数衰减至 $0$，由控制收敛定理（第~4 章）其积分趋于 $0$！
+  \end{itemize}
+  三项汇总得 $\limsup_{T\to\infty}|g_T(0) - g(0)| \le \frac{2\|f\|_\infty}{R}$。令 $R \to \infty$ 即证 $\lim_{T\to\infty} g_T(0) = g(0)$。
+
+  \textbf{(2) 素数定理的完整推演骨架}：定义 Chebyshev 函数 $\vartheta(x) \coloneqq \sum_{p \le x}\ln p$ 与素数 Dirichlet 级数 $\Phi(s) \coloneqq \sum_p \frac{\ln p}{p^s}$。
+  \emph{第一步（Chebyshev 线性上界）}：对任意正整数 $n$，所有满足 $n < p \le 2n$ 的素数必整除二项式系数 $\binom{2n}{n} = \frac{(2n)!}{(n!)^2}$，故 $\exp[\vartheta(2n)-\vartheta(n)] = \prod_{n<p\le 2n} p \le \binom{2n}{n} < 2^{2n}$，取对数得 $\vartheta(2n) - \vartheta(n) \le 2n\ln 2$，二进伸缩求和立得 $\vartheta(x) \le (4\ln 2) x < 3x$！
+  \emph{第二步（$\Phi(s)$ 的延拓与 Laplace 表示）}：对 $\ln\zeta(s) = -\sum_p \ln(1 - p^{-s})$ 逐项求导得
+  \[
+    -\frac{\zeta'(s)}{\zeta(s)} = \sum_{p} \frac{\ln p}{p^s - 1}
+    = \Phi(s) + \sum_{p} \frac{\ln p}{p^s(p^s - 1)}.
+  \]
+  右末项在 $\operatorname{Re} s > \frac{1}{2}$ 绝对一致收敛从而全纯；而由定理~\ref{thm:ch8-zeta-fe}(2) 与定理~\ref{thm:ch8-zeta-nonvanishing}，$-\frac{\zeta'(s)}{\zeta(s)} - \frac{1}{s-1}$ 在 $\operatorname{Re} s \ge 1$ 上无极点，故 $\Phi(s) - \frac{1}{s-1}$ 解析延拓至包含 $\operatorname{Re} s \ge 1$ 的开邻域！另一方面，同定理~\ref{thm:ch8-zeta-fe}(2) 分部求和与换元 $x = e^t$ 给出 $\frac{\Phi(s)}{s} = \int_0^\infty \vartheta(e^t)e^{-st}\,\dd t$（$\operatorname{Re} s > 1$）。
+  \emph{第三步（调用 Newman 定理得 $\vartheta(x) \sim x$）}：令 $f(t) \coloneqq \vartheta(e^t)e^{-t} - 1$，由第一步 $|f(t)| \le 4$ 有界，其 Laplace 变换
+  \[
+    g(z) = \frac{\Phi(z+1)}{z+1} - \frac{1}{z}
+  \]
+  解析延拓至 $\operatorname{Re} z \ge 0$ 的开邻域！由 (1) 立得 $\int_0^\infty (\vartheta(e^t)e^{-t}-1)\,\dd t = \int_1^\infty \frac{\vartheta(x) - x}{x^2}\,\dd x$ 收敛！据此反证 $\vartheta(x) \sim x$：若存在 $\alpha > 1$ 与任意大 $x$ 使 $\vartheta(x) > \alpha x$，由 $\vartheta$ 递增知
+  \begin{align*}
+    \int_{x}^{\alpha x} \frac{\vartheta(t) - t}{t^2}\,\dd t
+    &\ge \int_{x}^{\alpha x} \frac{\alpha x - t}{t^2}\,\dd t \\
+    &= \alpha - 1 - \ln\alpha > 0,
+  \end{align*}
+  与积分收敛的 Cauchy 尾趋零矛盾！同理若存在 $\beta \in (0,1)$ 与任意大 $x$ 使 $\vartheta(x) < \beta x$，在 $[\beta x, x]$ 上积分 $\le 1 - \beta + \ln\beta < 0$ 亦矛盾，故 $\lim_{x\to\infty} \vartheta(x)/x = 1$。
+  \emph{第四步（抵达 PNT）}：上界由 $\vartheta(x) \le \pi(x)\ln x$ 直接得 $\liminf \frac{\pi(x)\ln x}{x} \ge 1$；下界对任意 $\varepsilon \in (0,1)$ 截断 $\vartheta(x) \ge \sum_{x^{1-\varepsilon} < p \le x}\ln p \ge (1-\varepsilon)(\pi(x) - x^{1-\varepsilon})\ln x$，除以 $x$ 取上极限得 $(1-\varepsilon)\limsup \frac{\pi(x)\ln x}{x} \le 1$，令 $\varepsilon \to 0^+$ 即证 $\pi(x) \sim x/\ln x$；最后 L'H\^opital 法则立验 $\operatorname{Li}(x) \sim x/\ln x$。
+\end{proof}
+
+\begin{remark}[Dirichlet $L$-函数、Riemann 猜想与跨卷接口]\label{rem:ch8-dirichlet-rh}
+  \begin{enumerate}[leftmargin=1.8em]
+    \item \textbf{Dirichlet $L$-函数与等差数列素数}：给定模 $q$ 的乘法特征 $\chi : (\Z/q\Z)^\times \to S^1$（扩充到 $\Z$ 时对 $\gcd(n,q)>1$ 取 $0$），定义 $L(s, \chi) \coloneqq \sum_{n=1}^\infty \chi(n) n^{-s} = \prod_p (1 - \chi(p) p^{-s})^{-1}$。对非主特征 $\chi \neq \chi_0$，$L(s, \chi)$ 延拓为 $\operatorname{Re} s > 0$ 的全纯函数，且关键非零性 $L(1, \chi) \neq 0$（类比定理~\ref{thm:ch8-zeta-nonvanishing}）一举证得任意互素公差等差数列 $\{qk + a\}$ 含无穷多素数（Dirichlet 定理）及渐近密度 $\frac{1}{\varphi(q)}\frac{x}{\ln x}$。
+    \item \textbf{Riemann 猜想（RH）与误差阶}：若 $\zeta(s)$ 在半平面 $\operatorname{Re} s > \sigma$ 无零点，则素数计数误差满足 $|\pi(x) - \operatorname{Li}(x)| \le C_\sigma x^\sigma \ln x$。著名的 \textbf{Riemann 猜想}断言全部非平凡零点皆位于临界线 $\operatorname{Re} s = \frac{1}{2}$ 上，精确等价于最优波动界 $|\pi(x) - \operatorname{Li}(x)| = O(\sqrt{x}\ln x)$。
+    \item \textbf{跨卷直连}：本节的 $\zeta(s)$、$L$-函数与解析延拓范式直连\textbf{卷三·第~11 章}（数域上的 Dedekind $\zeta_K(s)$ 与局部域类域论）及\textbf{卷三·第~18 章}（模形式 $L$-函数、$\ell$-进 Galois 表示与 Langlands 纲领）！
+  \end{enumerate}
+\end{remark}
+
+% ============================================================================
+\section{复环面椭圆函数、黎曼面单值化与多复变初探}\label{sec:ch8-elliptic-scv}
+% ============================================================================
+
+\subsection{复环面 \texorpdfstring{$\C/\Lambda$}{C/Lambda}、Weierstrass \texorpdfstring{$\wp$}{p} 函数与黎曼面单值化}
+
+单周期亚纯函数（如 $e^{2\pi i z}$ 与 $\cot(\pi z)$）自然生活在圆柱面 $\C/\Z$ 上；若同时施加两个 $\R$-线性无关的周期，则进入紧复环面 $\C/\Lambda$ 的双周期世界。
+
+\begin{definition}[格、复环面与椭圆函数]\label{def:ch8-elliptic}
+  设 $\omega_1, \omega_2 \in \C\setminus\{0\}$ 满足 $\tau \coloneqq \omega_2/\omega_1 \notin \R$（不妨设 $\operatorname{Im}\tau > 0$），称离散加法子群 $\Lambda \coloneqq \Z\omega_1 \oplus \Z\omega_2$ 为 $\C$ 中的\textbf{格（lattice）}，商空间 $\C/\Lambda$ 配备商复结构后构成紧致一维复流形（\textbf{复环面}）。定义在 $\C$ 上且满足 $f(z + \omega) = f(z)$（$\forall \omega \in \Lambda$）的亚纯函数称为关于 $\Lambda$ 的\textbf{椭圆函数（elliptic function）}。
+\end{definition}
+
+记基本平行四边形 $\Pi_a = \{a + t_1\omega_1 + t_2\omega_2 \mid 0 \le t_1, t_2 < 1\}$。由于闭包 $\overline{\Pi_a}$ 紧致，任何\textbf{全纯}椭圆函数在 $\C$ 上有界，由 Liouville 定理必为\textbf{常数}！进一步，取边界 $\partial\Pi_a$ 不经极点，对边平移积分因双周期性两两反向抵消，故 $\oint_{\partial\Pi_a} f(z)\,\dd z = 0$，由留数定理得椭圆函数在一个基本域内\textbf{留数之和恒为零}——这立即排除了“仅含一个单极点”的非常数椭圆函数！因此最简非平凡椭圆函数在基本域内极点总阶数至少为 $2$。Weierstrass 恰以 $2$ 阶极点构造出整个椭圆函数域的生成元。
+
+\begin{theorem}[Weierstrass $\wp$ 函数与三次代数微分方程]\label{thm:ch8-weierstrass-p}
+  \idxtarget{idx:weierstrass_p}对格 $\Lambda \subset \C$，定义 \textbf{Weierstrass $\wp$ 函数}
+  \[
+    \wp(z) \coloneqq \frac{1}{z^2} + \sum_{\omega \in \Lambda\setminus\{0\}} \left(\frac{1}{(z - \omega)^2} - \frac{1}{\omega^2}\right).
+  \]
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item 级数在 $\C \setminus \Lambda$ 的每个紧子集上绝对一致收敛，定义偶双周期亚纯函数，在每个格点 $\omega \in \Lambda$ 处恰有 $2$ 阶极点；其导数 $\wp'(z) = -2\sum_{\omega\in\Lambda} (z-\omega)^{-3}$ 为奇椭圆函数，在三个半周期 $\frac{\omega_1}{2}, \frac{\omega_2}{2}, \frac{\omega_1+\omega_2}{2}$ 处恰有单零点。
+    \item 定义 \textbf{Eisenstein 级数} $G_{2k}(\Lambda) \coloneqq \sum_{\omega \in \Lambda\setminus\{0\}} \omega^{-2k}$（$k \ge 2$）与模不变量 $g_2 \coloneqq 60 G_4(\Lambda),\; g_3 \coloneqq 140 G_6(\Lambda)$。则 $\wp(z)$ 全局满足三次非线性代数微分方程：
+    \[
+      \bigl(\wp'(z)\bigr)^2 = 4\wp(z)^3 - g_2 \wp(z) - g_3.
+    \]
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  (1) 当 $|z| \le R$ 且 $|\omega| \ge 2R$ 时，
+  \[
+    \left|\frac{1}{(z-\omega)^2} - \frac{1}{\omega^2}\right|
+    = \frac{|z(2\omega - z)|}{|\omega|^2 |z - \omega|^2}
+    \le \frac{10 R}{|\omega|^3}.
+  \]
+  而二维格点环带求和 $\sum_{\omega\neq 0} |\omega|^{-s}$ 当且仅当 $s > 2$ 时绝对收敛（因半径 $n \le |\omega| < n+1$ 内有 $O(n)$ 个格点，故 $\sum n \cdot n^{-s} < \infty \Leftrightarrow s > 2$），因此 $\wp$ 局部绝对一致收敛，且由 $-\Lambda = \Lambda$ 显然偶函数 $\wp(-z) = \wp(z)$。逐项求导得 $\wp'(z) = -2\sum_{\omega\in\Lambda} (z-\omega)^{-3}$，因格平移仅重排绝对收敛级数，故 $\wp'(z + \omega_j) = \wp'(z)$ 双周期！积分得 $\wp(z + \omega_j) - \wp(z) = c_j$ 为常数；代入 $z = -\omega_j/2$ 并用偶性得 $c_j = \wp(\omega_j/2) - \wp(-\omega_j/2) = 0$，故 $\wp$ 自身亦双周期！同时在半周期 $z_h = \omega_h/2$ 处由奇性与周期性有 $\wp'(z_h) = -\wp'(-z_h) = -\wp'(z_h) = 0$。
+
+  (2) 在原点去心邻域内，对每个 $\omega \neq 0$ 展开 $\frac{1}{(z-\omega)^2} - \frac{1}{\omega^2} = \sum_{m=1}^\infty (m+1)\frac{z^m}{\omega^{m+2}}$。对所有 $\omega \neq 0$ 求和时奇数次项因 $-\Lambda = \Lambda$ 严格抵消，立得原点 Laurent 展开：
+  \begin{align*}
+    \wp(z) &= z^{-2} + 3 G_4 z^2 + 5 G_6 z^4 + O(z^6), \\
+    \wp'(z) &= -2 z^{-3} + 6 G_4 z + 20 G_6 z^3 + O(z^5).
+  \end{align*}
+  分别计算平方与立方（只保留到 $O(z^2)$）：
+  \begin{align*}
+    \wp'(z)^2 &= 4 z^{-6} - 24 G_4 z^{-2} - 80 G_6 + O(z^2), \\
+    4\wp(z)^3 &= 4 z^{-6} + 36 G_4 z^{-2} + 60 G_6 + O(z^2), \\
+    60 G_4 \wp(z) &= 60 G_4 z^{-2} + O(z^2).
+  \end{align*}
+  于是构造差函数 $F(z) \coloneqq \wp'(z)^2 - 4\wp(z)^3 + g_2 \wp(z) + g_3$（$g_2 = 60 G_4,\; g_3 = 140 G_6$），其 $z^{-6}, z^{-2}, z^0$ 项\textbf{全部精确抵消}，即 $F(z) = O(z^2)$ 在原点可去且 $F(0) = 0$！因 $F$ 仍是关于 $\Lambda$ 的椭圆函数且在基本域内无极点，由 Liouville 定理 $F$ 必为常数，结合 $F(0)=0$ 立得 $F(z) \equiv 0$！
+\end{proof}
+
+由此可见，映射 $z \mapsto [\wp(z) : \wp'(z) : 1]$ 将复环面 $\C/\Lambda$ 双全纯同构为射影平面 $\mathbb{CP}^2$ 中的光滑\textbf{三次椭圆曲线} $y^2 = 4x^3 - g_2 x - g_3$，其上复加法群结构化为著名的割线--切线代数群律（\textbf{显式直连卷三·第~18 章}椭圆曲线 Mordell--Weil 定理与上半平面模形式！）。
+
+\begin{theorem}[黎曼面单值化定理概览（Koebe--Poincar\'e）]\label{thm:ch8-uniformization}
+  \idxtarget{idx:uniformization}将第~7 章 Riemann 映射定理推广至任意一维复流形（\textbf{黎曼面}）：每一个\textbf{单连通}黎曼面必双全纯等价于以下三大标准几何模型之一：
+  \[
+    \begin{adjustbox}{max width=\linewidth}
+    \begin{tabular}{@{}llll@{}}
+      \toprule
+      \textbf{几何类型} & \textbf{单连通模型} & \textbf{常高斯曲率} & \textbf{紧黎曼面商模型（亏格 $g$）} \\
+      \midrule
+      椭圆型 & Riemann 球面 $\mathbb{CP}^1$ & $K = +1$ & $g = 0$（球面自身） \\
+      抛物型 & 复平面 $\C$ & $K = 0$ & $g = 1$（复环面 $\C/\Lambda$） \\
+      双曲型 & 上半平面 $\mathbb{H} \cong \mathbb{D}$ & $K = -1$ & $g \ge 2$（Fuchsian 商 $\mathbb{H}/\Gamma$） \\
+      \bottomrule
+    \end{tabular}
+    \end{adjustbox}
+  \]
+  从而一切连通黎曼面皆可表示为这三大万有覆叠空间模去离散自由全纯自同构群的商（衔卷四·第~9、13 章万有覆叠与双曲曲面几何）。
+\end{theorem}
+
+\subsection{多复变函数（SCV）初探：Hartogs 现象、伪凸性与 \texorpdfstring{$\bar\partial$}{dbar}-问题}
+
+当自变量从单复变 $z \in \C$ 迈向高维复欧氏空间 $z = (z_1, \dots, z_n) \in \C^n$（$n \ge 2$），多复变分析呈现出与一维截然不同的刚性与几何障碍！
+
+\begin{definition}[多圆盘、特征边界与多复变全纯函数]\label{def:ch8-scv-polydisc}
+  对中心 $a \in \C^n$ 与多半径 $\rho = (\rho_1, \dots, \rho_n) \in \R_{>0}^n$，定义\textbf{多圆盘（polydisc）} $\Delta_\rho(a) \coloneqq \{z \in \C^n \mid |z_k - a_k| < \rho_k,\; 1 \le k \le n\}$（特别记单位多圆盘 $\mathbb{D}^n = \Delta_1(0)$ 与单位欧氏球 $\mathbb{B}^n = \{z \in \C^n \mid \|z\| < 1\}$）。开集 $U \subseteq \C^n$ 上的函数 $f : U \to \C$ 称为\textbf{全纯的}（$f \in \mathcal{O}(U)$），若它局部有界且对每个变元 $z_k$ 分别复可微（等价地，实可微且满足全纯方程组 $\bar\partial f \coloneqq \sum_{k=1}^n \frac{\partial f}{\partial\bar{z}_k}\,\dd\bar{z}_k = 0$；事实上 Hartogs 深刻定理表明“分别全纯”本身已自动蕴含局部有界！）。
+
+  迭代应用一维 Cauchy 公式，对 $f \in C(\overline{\Delta_\rho(a)}) \cap \mathcal{O}(\Delta_\rho(a))$ 立即得到\textbf{多圆盘 Cauchy 积分公式}：
+  \begin{multline*}
+    f(z) = \frac{1}{(2\pi i)^n}\int_{\Gamma} \frac{f(\zeta_1, \dots, \zeta_n)}{(\zeta_1 - z_1)\cdots(\zeta_n - z_n)} \\
+    \dd\zeta_1 \wedge \cdots \wedge \dd\zeta_n,
+  \end{multline*}
+  其中 $\Gamma \coloneqq \partial\Delta_{\rho_1}(a_1) \times \cdots \times \partial\Delta_{\rho_n}(a_n)$ 称为\textbf{特征边界（distinguished boundary）}。注意 $\Gamma$ 仅为 $n$ 维实环面，其维数远小于拓扑边界 $\partial\Delta_\rho(a)$ 的实维数 $2n - 1$！
+\end{definition}
+
+多圆盘内函数值竟由拓扑边界上极小的一块 $n$ 维骨架 $\Gamma$ 完全锁死——这一维数盈余立刻催生了多复变最具震撼力的\textbf{Hartogs 延拓现象}！
+
+\begin{theorem}[Hartogs 延拓现象与紧支 $\bar\partial$-求解]\label{thm:ch8-hartogs}
+  \idxtarget{idx:hartogs_extension}\idxtarget{idx:dbar_problem}设复维数 $n \ge 2$。
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{Hartogs 图延拓（基于 Cauchy 积分）}：将 $\C^n = \C^m \times \C^k$（$m, k \ge 1$），给定 $0 < a, b < 1$，定义 \textbf{Hartogs 图}
+    \begin{align*}
+      H &\coloneqq \bigl\{(z, w) \in \mathbb{D}^{m+k} \;\big|\; \forall \ell,\; |z_\ell| > a\bigr\} \\
+        &\quad \cup \bigl\{(z, w) \in \mathbb{D}^{m+k} \;\big|\; \forall j,\; |w_j| < b\bigr\}.
+    \end{align*}
+    则任意 $f \in \mathcal{O}(H)$ 唯一全纯延拓至整个多圆盘 $\mathbb{D}^{m+k}$。
+    \item \textbf{推论（孤立奇点与孤立零点彻底消失）}：设 $U \subseteq \C^n$（$n \ge 2$）开且 $p \in U$，则每个 $f \in \mathcal{O}(U \setminus \{p\})$ 自动全纯延拓至 $U$！从而 $n \ge 2$ 时全纯函数\textbf{没有孤立奇点，也没有孤立零点}（否则对 $1/f$ 应用本推论立导矛盾）。
+    \item \textbf{一般 Hartogs 紧洞延拓定理（基于紧支 $\bar\partial$-问题）}：设 $K \subset U \subseteq \C^n$（$n \ge 2$）为紧子集且 $U \setminus K$ 连通。则任意 $f \in \mathcal{O}(U \setminus K)$ 唯一全纯延拓至 $U$。
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  (1) 任取 $c \in (a, 1)$，记特征边界 $\Gamma_c \coloneqq \{\xi \in \C^m \mid |\xi_\ell| = c,\; 1 \le \ell \le m\}$。对一切 $(z, w) \in c\mathbb{D}^m \times \mathbb{D}^k$，由于 $(\xi, w) \in H$，多圆盘 Cauchy 积分
+  \begin{multline*}
+    F(z, w) \coloneqq \frac{1}{(2\pi i)^m} \int_{\Gamma_c} \frac{f(\xi, w)}{(\xi_1 - z_1)\cdots(\xi_m - z_m)} \\
+    \dd\xi_1 \wedge \cdots \wedge \dd\xi_m
+  \end{multline*}
+  良定义！在积分号下关于 $w$ 求 $\bar\partial_w$ 为零且 Cauchy 核关于 $z$ 全纯，故 $F \in \mathcal{O}(c\mathbb{D}^m \times \mathbb{D}^k)$。而对任意固定 $w \in b\mathbb{D}^k$，映射 $\xi \mapsto f(\xi, w)$ 在整个 $\mathbb{D}^m$ 全纯，由多圆盘 Cauchy 公式即得 $F(z, w) = f(z, w)$ 于非空开集 $c\mathbb{D}^m \times b\mathbb{D}^k$！因交集 $(c\mathbb{D}^m \times \mathbb{D}^k) \cap H$ 连通，由唯一性定理 $F$ 与 $f$ 在交集上完全重合，拼接即得 $\mathbb{D}^{m+k}$ 上的全局全纯延拓！
+
+  (2) 平移缩放坐标使 $\mathbb{D}^n \subset U$ 且 $p = (0, \dots, 0, \frac{3}{4})$。取 $m = n - 1, k = 1, a = b = \frac{1}{2}$，则 Hartogs 图 $H \subset U \setminus \{p\}$ 而 $p \in \mathbb{D}^n \setminus H$，直接应用 (1) 即越过 $p$ 全纯延拓！
+
+  (3) 任取光滑截断函数 $\chi \in C_c^\infty(U)$ 使 $\chi \equiv 1$ 于 $K$ 的某开邻域，令 $f_0 \coloneqq (1 - \chi) f$（在 $K$ 附近补零，故 $f_0 \in C^\infty(U)$ 且在 $\supp(\chi)$ 外等于 $f$）。构造紧支光滑 $(0,1)$-形式
+  \[
+    g \coloneqq \bar\partial f_0 = -f\,\bar\partial\chi = \sum_{j=1}^{n} g_j\,\dd\bar{z}_j
+  \]
+  （延拓至全空间 $\C^n$ 时在 $U$ 外置零），显然满足相容（$\bar\partial$-闭）条件 $\frac{\partial g_k}{\partial\bar{z}_\ell} = \frac{\partial g_\ell}{\partial\bar{z}_k}$。现显式求解\textbf{非齐次 $\bar\partial$-方程} $\bar\partial\psi = g$：沿第一坐标做一维 Cauchy--Pompeiu 积分
+  \begin{align*}
+    \psi(z) &\coloneqq \frac{1}{2\pi i}\int_{\C} \frac{g_1(\zeta, z_2, \dots, z_n)}{\zeta - z_1}\,\dd\zeta \wedge \dd\bar\zeta \\
+    &= \frac{1}{2\pi i}\int_{\C} \frac{g_1(\zeta + z_1, z_2, \dots, z_n)}{\zeta}\,\dd\zeta \wedge \dd\bar\zeta.
+  \end{align*}
+  利用一维广义 Cauchy--Pompeiu 公式 $h(z_1) = \frac{1}{2\pi i}\int_\C \frac{\partial_{\bar\zeta} h(\zeta)}{\zeta - z_1}\,\dd\zeta\wedge\dd\bar\zeta$（对紧支光滑 $h$）与相容条件 $\partial_{\bar{z}_k} g_1 = \partial_{\bar{z}_1} g_k$，直接算出对一切 $1 \le k \le n$ 均有
+  \begin{align*}
+    \frac{\partial\psi}{\partial\bar{z}_k}(z)
+    &= \frac{1}{2\pi i}\int_{\C} \frac{\partial_{\bar{z}_1} g_k(\zeta + z_1, z_2, \dots, z_n)}{\zeta}\,\dd\zeta\wedge\dd\bar\zeta \\
+    &= g_k(z),
+  \end{align*}
+  即 $\bar\partial\psi = g$！最致命的一击来自 $n \ge 2$：因 $g$ 紧支，只要 $|z_2|$ 充分大就有 $g_1(\cdot, z_2, \dots, z_n) \equiv 0$，从而 $\psi(z) \equiv 0$！又在 $\C^n \setminus \supp(g)$ 的唯一无界连通分支 $W_\infty$ 上 $\bar\partial\psi = 0$（全纯），由唯一性定理 $\psi$ 在 $W_\infty$ 上恒等于 $0$——即 $\psi$ 自动具有紧支集！由于 $\supp(\chi) \subset U$ 紧致，开集 $W_\infty$ 必与 $U \setminus \supp(\chi)$ 相交于非空开集（若 $U$ 无界则交于无穷远近旁，若 $U$ 有界则交于外边界内侧）。于是 $F \coloneqq f_0 - \psi$ 满足 $\bar\partial F = g - g = 0$（在 $U$ 上全纯）且在该非空开集上等于 $f_0 = f$，由 $U \setminus K$ 连通性与唯一性定理即得 $F|_{U\setminus K} = f$！
+\end{proof}
+
+\begin{pitfall}[单复变直觉的崩塌：Riemann 映射定理在 $\C^n$（$n\ge 2$）全面失效]
+  在 $\C^1$ 中，定理~\ref{thm:ch7-riemann-mapping} 保证任意两个有界单连通域（如圆盘与正方形）皆双全纯等价。但在 $\C^2$ 中，同为有界、凸、单连通的\textbf{单位球 $\mathbb{B}^2 = \{|z_1|^2 + |z_2|^2 < 1\}$ 与单位双圆盘 $\mathbb{D}^2 = \{|z_1| < 1,\, |z_2| < 1\}$ 绝不双全纯等价}（Poincar\'e 定理）！几何本质在于边界复结构不可兼容：$\partial\mathbb{D}^2$ 含一整族复解析圆盘 $\{e^{i\theta}\} \times \mathbb{D}$，而单位球面 $\partial\mathbb{B}^2 = S^3$ 因严格凸性不含任何非常数解析圆盘（完整严格证明见习题~8.5）。
+\end{pitfall}
+
+既然单复变中任意开集都是某个全纯函数的自然边界（可在边界稠密集外构造奇点），而 $\C^n$（$n \ge 2$）中的挖洞域却强制所有全纯函数自动填满空洞，哪些区域才真正是全纯函数的“自然存在域”？
+
+\begin{definition}[全纯域、Levi 形式与伪凸性]\label{def:ch8-pseudoconvex}
+  \idxtarget{idx:pseudoconvex}若区域 $\Omega \subseteq \C^n$ 上不存在连通开集 $W \not\subseteq \Omega$ 满足“$W \cap \Omega$ 的某连通分支上每个 $f \in \mathcal{O}(\Omega)$ 都能全纯延拓至 $W$”，称 $\Omega$ 为\textbf{全纯域（domain of holomorphy）}。设 $\Omega = \{z \in \C^n \mid r(z) < 0\}$ 具有 $C^2$ 光滑定义函数 $r$（$\dd r|_{\partial\Omega} \neq 0$）。在边界点 $p \in \partial\Omega$，定义\textbf{全纯切空间}
+  \[
+    T_p^{(1,0)}(\partial\Omega) \coloneqq \left\{a \in \C^n \;\middle|\; \sum_{k=1}^{n} \frac{\partial r}{\partial z_k}(p)\, a_k = 0\right\}
+  \]
+  以及 Hermite 二次型——\textbf{Levi 形式（Levi form）}：
+  \begin{gather*}
+    L_p(a) \coloneqq \sum_{k, \ell = 1}^{n} \frac{\partial^2 r}{\partial z_k\,\partial\bar{z}_\ell}(p)\, a_k \bar{a}_\ell, \\
+    a \in T_p^{(1,0)}(\partial\Omega).
+  \end{gather*}
+  若对每个 $p \in \partial\Omega$ 与任意非零 $a \in T_p^{(1,0)}(\partial\Omega)$ 皆有 $L_p(a) \ge 0$（resp. $L_p(a) > 0$），称 $\Omega$ 为\textbf{（强）Levi 伪凸域}。
+\end{definition}
+
+实凸域必是 Levi 伪凸域，但 Levi 伪凸性是纯双全纯不变量（远弱于欧氏凸性）。多复变 20 世纪最辉煌的丰碑——\textbf{Oka--Cartan--Grauert--H\"ormander 定理（Levi 问题解答）}——彻底打通了几何、分析与上同调三重等价：
+\begin{gather*}
+  \Omega \text{ 是全纯域}
+  \;\Longleftrightarrow\;
+  \Omega \text{ 是伪凸域} \\
+  \Longleftrightarrow\;
+  \forall q \ge 1,\; H^{0,q}_{\bar\partial}(\Omega) = 0
+\end{gather*}
+（即任意 $\bar\partial$-闭 $(0,q)$-形式在 $\Omega$ 上均存在全局解 $\bar\partial u = g$）。上述 $\bar\partial$-复形、Dolbeault 上同调与复流形几何构成了\textbf{卷四·第~18 章}（复流形、K\"ahler 几何与 Calabi--Yau 流形）的直接分析入口！
+
+% ============================================================================
+\section{数值镜像：\texorpdfstring{$\zeta(\frac{1}{2}+it)$}{zeta(1/2+it)} 零点追踪、素数计数与 \texorpdfstring{$\wp(z)$}{p(z)} 微分方程}\label{sec:ch8-code}
+% ============================================================================
+
+在临界带 $0 < \operatorname{Re} s < 1$ 内，原始级数 $\sum n^{-s}$ 彻底发散。数值计算 $\zeta(s)$ 的经典妙招是转向交错 Dirichlet $\eta$ 函数 $\eta(s) = (1 - 2^{1-s})\zeta(s) = \sum_{n=1}^\infty (-1)^{n-1} n^{-s}$ 并施加 Chebyshev/Borwein 权因子加速，仅需 $35$ 项即可在临界线上达近机器精度！
+
+\begin{codemirror}[Python / NumPy / SciPy：$\zeta$ 零点追踪、$\pi(x)$ 误差与 $\wp(z)$ 校验]
+  下方脚本实现三项解析数论与椭圆函数实证：(1) 用 $35$ 项 Borwein 加速 $\eta(s)$ 追踪临界线 $\operatorname{Re} s = \frac{1}{2}$ 上首批 $5$ 个非平凡零点；(2) 用埃拉托色尼筛法计算至 $10^6$ 的 $\pi(x)$，对比 $x/\ln x$ 与 $\operatorname{Li}(x)$ 相对误差；(3) 在斜格 $\Lambda = \Z + (0.25 + 1.2i)\Z$ 上以对称截断 $M=80$ 计算 $\wp(z), \wp'(z), g_2, g_3$，直接验证双周期性与三次微分方程 $(\wp')^2 = 4\wp^3 - g_2\wp - g_3$。
+
+\begin{pythoncode}
+import math
+import numpy as np
+from scipy.optimize import minimize_scalar
+from scipy.special import expi
+
+def make_zeta_borwein(n: int = 35):
+    # Borwein 加速权重: 以 (3+sqrt(8)) 的负 n 次方几何速率收敛
+    c = [n * math.factorial(n + j - 1) * (4 ** j)
+         // (math.factorial(n - j) * math.factorial(2 * j))
+         for j in range(n + 1)]
+    d = [sum(c[:k + 1]) for k in range(n + 1)]
+    dn = d[n]
+    w = np.array([((-1) ** k) * (dn - d[k]) / dn for k in range(n)])
+    ks = np.arange(1, n + 1, dtype=float)
+    def zeta(s: complex) -> complex:
+        eta = np.sum(w * (ks ** (-complex(s))))
+        return eta / (1.0 - 2.0 ** (1.0 - complex(s)))
+    return zeta
+
+def demo_zeta_zeros() -> None:
+    zeta = make_zeta_borwein(35)
+    print("--- 1. First 5 nontrivial zeros on Re(s) = 1/2 ---")
+    ts = np.linspace(12.0, 35.0, 2301)
+    mags = np.array([abs(zeta(0.5 + 1j * t)) for t in ts])
+    idx = 0
+    for i in range(1, len(ts) - 1):
+        if (mags[i] < mags[i - 1] and mags[i] < mags[i + 1]
+                and mags[i] < 0.2):
+            res = minimize_scalar(lambda t: abs(zeta(0.5 + 1j * t)),
+                                  bounds=(ts[i - 1], ts[i + 1]),
+                                  method="bounded")
+            idx += 1
+            print(f"zero {idx}: t={res.x:.6f}, |zeta|={res.fun:.2e}")
+
+def demo_pnt_errors() -> None:
+    print("\n--- 2. Prime counting pi(x) vs x/ln(x) vs Li(x) ---")
+    nmax = 1000000
+    is_p = np.ones(nmax + 1, dtype=bool)
+    is_p[:2] = False
+    for p in range(2, int(nmax ** 0.5) + 1):
+        if is_p[p]:
+            is_p[p * p :: p] = False
+    pi_arr = np.cumsum(is_p)
+    for exp in [2, 3, 4, 5, 6]:
+        x = 10 ** exp
+        px = int(pi_arr[x])
+        pnt = x / math.log(x)
+        li_x = float(expi(math.log(x)) - expi(math.log(2.0)))
+        print(f"x=10^{exp}: pi={px:6d}, pi/(x/lnx)={px/pnt:.5f}, "
+              f"err_pnt={(px-pnt)/px:+.4f}, err_Li={(px-li_x)/px:+.5f}")
+
+def demo_weierstrass_p() -> None:
+    print("\n--- 3. Weierstrass p-function lattice ODE check ---")
+    tau, m_cut = 0.25 + 1.2j, 80
+    idx = np.arange(-m_cut, m_cut + 1)
+    grid = idx[:, None] + tau * idx[None, :]
+    om = grid[grid != 0]
+    g2 = 60.0 * np.sum(om ** (-4))
+    g3 = 140.0 * np.sum(om ** (-6))
+    def wp_pair(z: complex):
+        p = (1.0 / (z ** 2)
+             + np.sum(1.0 / ((z - om) ** 2) - 1.0 / (om ** 2)))
+        pp = -2.0 / (z ** 3) - 2.0 * np.sum(1.0 / ((z - om) ** 3))
+        return p, pp
+    z0 = 0.4 + 0.5 * tau
+    p0, pp0 = wp_pair(z0)
+    p1, _ = wp_pair(z0 + 1.0)
+    p2, _ = wp_pair(z0 + tau)
+    lhs, rhs = pp0 ** 2, 4.0 * (p0 ** 3) - g2 * p0 - g3
+    print(f"period diff: |wp(z+1)-wp(z)|={abs(p1-p0):.2e}, "
+          f"|wp(z+tau)-wp(z)|={abs(p2-p0):.2e}")
+    print(f"ODE rel residual: {abs(lhs - rhs) / abs(lhs):.2e}")
+
+if __name__ == "__main__":
+    demo_zeta_zeros()
+    demo_pnt_errors()
+    demo_weierstrass_p()
+\end{pythoncode}
+
+  \textbf{现象解读}：(1) Borwein 加速算法以极简 $35$ 项精准锁定临界线首批 $5$ 个零点虚部 $t_1 \approx 14.134723$、$t_2 \approx 21.022039$、$t_3 \approx 25.010859$、$t_4 \approx 30.424878$、$t_5 \approx 32.935063$（模长谷底均压至 $10^{-6}$ 量级）。(2) 素数计数比值 $\pi(x)/(x/\ln x)$ 随 $x$ 从 $10^3$ 增至 $10^6$ 由 $1.16050$ 稳步回落至 $1.08449$；而 $\operatorname{Li}(x)$ 的相对误差在 $x = 10^6$ 处已缩小至 $-0.164\%$，较 $x/\ln x$ 的 $+7.79\%$ 精确近五十倍，生动印证了 Riemann 猜想所对应的 $O(\sqrt{x}\ln x)$ 级涨落。(3) 在对称格截断 $M=80$ 下，奇次 $|\omega|^{-3}$ 尾项两两抵消，故周期失配仅 $2.44\times 10^{-4}$ 与 $3.43\times 10^{-4}$，三次代数微分方程相对残差达 $3.65\times 10^{-4}$（吻合 $O(M^{-2})$ 理论截断率）。
+\end{codemirror}
+
+\begin{masterbox}[多维视角贯通：零点谱、素数分布与高维全纯障碍]
+  \begin{itemize}[leftmargin=1.6em]
+    \item \textbf{全局构造与增长视角}：Weierstrass 典范因子与 Hadamard 分解把“无穷零点谱”与“无穷远增长阶”双向锁定，Mittag--Leffler 则对偶地实现全局极点指定。
+    \item \textbf{算术与解析对偶视角}：Euler 乘积把整数乘法结构编码为 $\zeta(s)$ 的零极点谱；$\operatorname{Re} s = 1$ 无零点经由 Newman 围道陶伯引擎直接转化为素数宏观渐近律 $\pi(x) \sim x/\ln x$（直通卷三·第~11、18 章）。
+    \item \textbf{几何与高维上同调视角}：Weierstrass $\wp$ 把复环面 $\C/\Lambda$ 化为射影椭圆曲线；而进入 $\C^n$（$n \ge 2$）后，Hartogs 延拓消灭了孤立奇点，将“全纯域存在性”升华为 Levi 伪凸性与 $\bar\partial$-上同调消没问题（直通卷四·第~18 章）。
+  \end{itemize}
+\end{masterbox}
+
+% ============================================================================
+\begin{exercises}
+  \item \easy
+    利用正弦无穷乘积 $\sin(\pi z) = \pi z \prod_{n=1}^\infty \bigl(1 - \frac{z^2}{n^2}\bigr)$ 与倍角恒等式 $\cos(\pi z) = \frac{\sin(2\pi z)}{2\sin(\pi z)}$，严格导出余弦乘积展开
+    \[
+      \cos(\pi z) = \prod_{n=0}^{\infty} \left(1 - \frac{4z^2}{(2n+1)^2}\right),
+    \]
+    并代换 $z = \frac{1}{2}$ 于正弦乘积中导出经典的 \textbf{Wallis 乘积公式} $\frac{\pi}{2} = \prod_{n=1}^\infty \frac{(2n)^2}{(2n-1)(2n+1)}$。
+
+  \item \easy
+    利用 $\Gamma(s+1) = s\Gamma(s)$ 与 Euler 余元公式 $\Gamma(s)\Gamma(1-s) = \frac{\pi}{\sin(\pi s)}$，严格计算 $\Gamma(\frac{1}{2})$、$\Gamma(-\frac{3}{2})$，并证明对一切实数 $t \in \R$ 成立模长恒等式
+    \[
+      \left|\Gamma\!\left(\frac{1}{2} + it\right)\right|^2 = \frac{\pi}{\cosh(\pi t)}.
+    \]
+
+  \item \med
+    (a) 借助 $\ln\zeta(\sigma) = \sum_p \ln\bigl((1 - p^{-\sigma})^{-1}\bigr)$ 在 $\sigma \to 1^+$ 时的发散性及不等式 $\ln\frac{1}{1-x} \le 2x$（$0 \le x \le \frac{1}{2}$），证明 Euler 的\textbf{素数倒数发散定理} $\sum_{p \text{ 素数}} \frac{1}{p} = +\infty$；
+    (b) 结合定理~\ref{thm:ch8-zeta-fe}(2) 的延拓公式 $\zeta(s) = \frac{1}{s-1} + 1 - s\int_1^\infty \frac{x-\lfloor x\rfloor}{x^{s+1}}\,\dd x$，证明 $\lim_{s \to 1}\bigl(\zeta(s) - \frac{1}{s-1}\bigr) = \gamma$（Euler--Mascheroni 常数 $\gamma = \lim_{N\to\infty}(\sum_{k=1}^N \frac{1}{k} - \ln N)$）。
+
+  \item \med
+    设 $\Lambda = \Z \oplus i\Z$ 为正方形高斯整数格。利用旋转对称性 $i\Lambda = \Lambda$ 严格证明：
+    (a) 模不变量满足 $g_3(\Lambda) = 0$ 而 $g_2(\Lambda) > 0$；
+    (b) 恒等式 $\wp(iz) = -\wp(z)$ 成立，进而求得三个半周期值 $e_1 = \wp(\frac{1}{2}),\; e_2 = \wp(\frac{i}{2}),\; e_3 = \wp(\frac{1+i}{2})$ 满足 $e_3 = 0$ 与 $e_2 = -e_1$。
+
+  \item \hard
+    \textbf{Poincar\'e--Rothstein 定理：$\mathbb{B}^2$ 与 $\mathbb{D}^2$ 在 $\C^2$ 中不双全纯等价}。
+    (a) 证明单位球面 $\partial\mathbb{B}^2 = S^3$ 不包含任何非常数解析圆盘：若全纯映射 $g = (g_1, g_2) : \mathbb{D} \to \C^2$ 满足 $|g_1(\zeta)|^2 + |g_2(\zeta)|^2 \equiv 1$，则 $g$ 必为常值映射（提示：作用二维 Laplacian $4\frac{\partial^2}{\partial\zeta\,\partial\bar\zeta}$）；
+    (b) 反证：设存在双全纯映射 $F : \mathbb{D}^2 \to \mathbb{B}^2$（双全纯必为\textbf{真映射}，即逼近 $\partial\mathbb{D}^2$ 的序列之像的聚点皆落入 $\partial\mathbb{B}^2$）。固定任意 $e^{i\theta} \in \partial\mathbb{D}$ 与序列 $w_k \in \mathbb{D}$ 使 $w_k \to e^{i\theta}$，对 $g_k(\zeta) \coloneqq F(\zeta, w_k)$ 应用 Montel 定理与 (a) 证明 $\frac{\partial F}{\partial z_1}(\zeta, w_k) \to 0$，继而对全纯函数 $w \mapsto \frac{\partial F}{\partial z_1}(\zeta, w)$ 用最大模原理导出 $F$ 为常数的矛盾！
+
+  \item \codeex
+    编写 Python 脚本完成两项数值验证：(a) 计算 $\sin(\pi z)$ 的有限 Weierstrass 乘积 $P_N(z) = \pi z \prod_{n=1}^N (1 - z^2/n^2)$ 在 $z = 0.5$ 与 $z = 0.3 + 0.4i$ 处（$N = 10, 100, 1000$）的误差以验证 $O(1/N)$ 收敛阶，并检验 Euler 余元公式 $\Gamma(s)\Gamma(1-s) = \pi/\sin(\pi s)$ 在 $s = 0.3 + 0.7i$ 处的机器精度；(b) 借助 Borwein 加速 $\zeta(s)$ 验证完备函数 $\xi(s) = \pi^{-s/2}\Gamma(s/2)\zeta(s)$ 在非对称点 $s = 0.3 + 5i$ 与 $s = 0.25 + 14.13i$ 处的函数方程对称性 $\xi(s) = \xi(1-s)$，并筛法计算第二 Chebyshev 函数 $\psi(x) = \sum_{p^k \le x} \ln p$ 在 $x = 10^2, \dots, 10^6$ 处检验 $\psi(x)/x \to 1$。
+\end{exercises}

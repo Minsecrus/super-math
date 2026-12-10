@@ -1,0 +1,355 @@
+% ============================================================================
+% _sol_7_8.tex — 第三编前半（第 7 至第 8 章）全部 12 道习题完整参考解答
+% ============================================================================
+
+\section*{第 7 章}
+
+\begin{solution}[7.1]
+  记 $u(x, y) = e^x(x\cos y - y\sin y)$，逐项求一、二阶偏导数：
+  \begin{align*}
+    u_x &= e^x\bigl((x+1)\cos y - y\sin y\bigr), &
+    u_{xx} &= e^x\bigl((x+2)\cos y - y\sin y\bigr), \\
+    u_y &= e^x\bigl(-(x+1)\sin y - y\cos y\bigr), &
+    u_{yy} &= e^x\bigl(-(x+2)\cos y + y\sin y\bigr).
+  \end{align*}
+  两式相加立即得 $\Delta u = u_{xx} + u_{yy} \equiv 0$，故 $u$ 在全平面 $\R^2$ 上调和。
+
+  为求共轭调和函数 $v(x, y)$，利用 Cauchy--Riemann 方程的第一式 $v_y = u_x = e^x\bigl((x+1)\cos y - y\sin y\bigr)$ 关于 $y$ 不定积分（注意 $\int (-y\sin y)\,\dd y = y\cos y - \sin y$）：
+  \[
+    v(x, y) = e^x\bigl((x+1)\sin y + y\cos y - \sin y\bigr) + \phi(x)
+    = e^x(x\sin y + y\cos y) + \phi(x),
+  \]
+  其中 $\phi(x)$ 为仅依赖 $x$ 的光滑实函数。再代入第二式 $v_x = -u_y$：
+  \[
+    e^x\bigl((x+1)\sin y + y\cos y\bigr) + \phi'(x)
+    = e^x\bigl((x+1)\sin y + y\cos y\bigr),
+  \]
+  故 $\phi'(x) \equiv 0$，即 $\phi(x) \equiv C \in \R$ 为任意实常数。因此全体共轭调和函数为 $v(x, y) = e^x(x\sin y + y\cos y) + C$，合并成全纯函数：
+  \[
+    f(z) = u + iv = e^x(x + iy)(\cos y + i\sin y) + iC = z e^z + iC.
+  \]
+\end{solution}
+
+\begin{solution}[7.2]
+  被积函数为偶函数，故 $I \coloneqq \int_0^\infty \frac{\dd x}{1+x^4} = \frac{1}{2}\int_{-\infty}^\infty \frac{\dd x}{1+x^4}$。考虑亚纯函数 $f(z) = \frac{1}{1+z^4}$ 沿上半平面正向半圆围道 $\gamma_R = [-R, R] \cup C_R$（$C_R = \{R e^{i\theta} \mid 0 \le \theta \le \pi\},\; R > 1$）的积分。
+
+  方程 $z^4 = -1 = e^{i\pi}$ 的四个根为 $e^{i(\pi+2k\pi)/4}$（$k=0,1,2,3$），落入上半平面的单极点为 $z_1 = e^{i\pi/4}$ 与 $z_2 = e^{3i\pi/4}$。利用单极点留数速算公式（定理~\ref{thm:ch7-residue}）及 $z_k^4 = -1$：
+  \[
+    \operatorname{Res}(f, z_k) = \frac{1}{4 z_k^3} = \frac{z_k}{4 z_k^4} = -\frac{z_k}{4}
+    \qquad (k = 1, 2).
+  \]
+  两留数之和为
+  \begin{align*}
+    \operatorname{Res}(f, z_1) + \operatorname{Res}(f, z_2)
+    &= -\frac{1}{4}\!\left(\frac{1+i}{\sqrt{2}} + \frac{-1+i}{\sqrt{2}}\right) \\
+    &= -\frac{i}{2\sqrt{2}}.
+  \end{align*}
+  在圆弧 $C_R$ 上，由反三角不等式 $|1 + z^4| \ge R^4 - 1$，故
+  \[
+    \left|\int_{C_R} \frac{\dd z}{1 + z^4}\right| \le \frac{\pi R}{R^4 - 1} \xrightarrow{R \to \infty} 0.
+  \]
+  由 Cauchy 留数定理令 $R \to \infty$ 得 $\int_{-\infty}^\infty \frac{\dd x}{1+x^4} = 2\pi i \bigl(-\frac{i}{2\sqrt{2}}\bigr) = \frac{\pi}{\sqrt{2}}$，除以 $2$ 即得
+  \[
+    \int_{0}^{\infty} \frac{\dd x}{1 + x^4} = \frac{\pi}{2\sqrt{2}}.
+  \]
+\end{solution}
+
+\begin{solution}[7.3]
+  设 $p(z) = z^4 - 6z + 3$。
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{在圆周 $|z| = 1$ 上}：拆分 $f_1(z) = -6z$ 与 $g_1(z) = z^4 + 3$。沿 $|z| = 1$ 恒有
+    \[
+      |g_1(z)| \le |z|^4 + 3 = 4 < 6 = |f_1(z)|.
+    \]
+    由 Rouch\'e 定理（定理~\ref{thm:ch7-arg-rouche}(2)），$p = f_1 + g_1$ 在 $|z| < 1$ 内与 $f_1(z) = -6z$ 具有相同零点数，即恰有 $1$ 个零点，且 $|z| = 1$ 上无零点。
+    \item \textbf{在圆周 $|z| = 2$ 上}：拆分 $f_2(z) = z^4$ 与 $g_2(z) = -6z + 3$。沿 $|z| = 2$ 恒有
+    \[
+      |g_2(z)| \le 6|z| + 3 = 15 < 16 = |f_2(z)|.
+    \]
+    由 Rouch\'e 定理，$p$ 在 $|z| < 2$ 内与 $f_2(z) = z^4$ 具有相同零点数，即全部 $4$ 个零点均落于 $|z| < 2$ 内。减去 $|z| < 1$ 内的 $1$ 个零点（边界 $|z|=1$ 无根），圆环 $\{1 < |z| < 2\}$ 内精确包含 $4 - 1 = 3$ 个零点。
+    \item \textbf{全部为单根}：反证。若 $z_0 \in \C$ 为重根，则同时满足 $p(z_0) = 0$ 与 $p'(z_0) = 4 z_0^3 - 6 = 0$，后者给出 $z_0^3 = \frac{3}{2}$。代入 $p(z_0) = z_0 \cdot z_0^3 - 6z_0 + 3 = -\frac{9}{2} z_0 + 3 = 0$ 解得 $z_0 = \frac{2}{3}$；但 $(\frac{2}{3})^3 = \frac{8}{27} \neq \frac{3}{2}$，矛盾！故四个复根两两互异，皆为单根。
+  \end{enumerate}
+\end{solution}
+
+\begin{solution}[7.4]
+  固定任意 $z_0 \in \mathbb{D}$，记 $w_0 \coloneqq f(z_0) \in \mathbb{D}$。利用定理~\ref{thm:ch7-schwarz}(3) 中的单位圆盘自同构 $\psi_a(z) = \frac{z-a}{1-\bar{a}z}$（其逆为 $\psi_{-a}$，将 $0$ 映至 $a$），构造复合全纯自映射
+  \[
+    g \coloneqq \psi_{w_0} \circ f \circ \psi_{-z_0} : \mathbb{D} \to \mathbb{D}.
+  \]
+  显然 $g(0) = \psi_{w_0}(f(z_0)) = \psi_{w_0}(w_0) = 0$，满足 Schwarz 引理条件。直接求导得
+  \[
+    \psi_a'(z) = \frac{(1 - \bar{a}z) + \bar{a}(z - a)}{(1 - \bar{a}z)^2} = \frac{1 - |a|^2}{(1 - \bar{a}z)^2},
+  \]
+  故 $\psi_{w_0}'(w_0) = \frac{1}{1 - |w_0|^2}$ 与 $\psi_{-z_0}'(0) = 1 - |z_0|^2$。由链式法则算出
+  \[
+    g'(0) = \psi_{w_0}'(w_0)\, f'(z_0)\, \psi_{-z_0}'(0)
+    = \frac{1 - |z_0|^2}{1 - |f(z_0)|^2}\, f'(z_0).
+  \]
+  对 $g$ 应用 Schwarz 引理（定理~\ref{thm:ch7-schwarz}(1)），立得 $|g'(0)| \le 1$，移项即证
+  \[
+    \frac{|f'(z_0)|}{1 - |f(z_0)|^2} \le \frac{1}{1 - |z_0|^2}.
+  \]
+  等号在 $z_0$ 成立 $\iff |g'(0)| = 1 \iff$ 存在旋转常数 $e^{i\theta}$ 使 $g(z) = e^{i\theta} z$（定理~\ref{thm:ch7-schwarz}(2)）$\iff f(z) = \psi_{-w_0}\bigl(e^{i\theta}\psi_{z_0}(z)\bigr) \in \Aut(\mathbb{D})$。
+\end{solution}
+
+\begin{solution}[7.5]
+  若 $f \equiv 0$，不等式平凡成立。以下设 $f \not\equiv 0$，由唯一性定理知 $M(r_1) > 0$ 与 $M(r_2) > 0$。
+
+  任取有理数 $p/q \in \Q$（$p \in \Z,\; q \in \Z_{>0}$）。因指数为整数，辅助函数 $h(z) \coloneqq z^p f(z)^q$ 是闭圆环 $A = \{r_1 \le |z| \le r_2\}$ 邻域上的\textbf{单值全纯函数}（无需割缝取分支）。对 $h$ 在有界区域 $A$ 上应用最大模原理（定理~\ref{thm:ch7-max-mod}(2)），对一切满足 $|z| = r \in [r_1, r_2]$ 的点有
+  \[
+    r^p |f(z)|^q = |h(z)| \le \max\bigl\{r_1^p M(r_1)^q,\; r_2^p M(r_2)^q\bigr\}.
+  \]
+  两边先取 $q$ 次正实根再对 $|z| = r$ 取最大值，得
+  \[
+    r^{p/q} M(r) \le \max\bigl\{r_1^{p/q} M(r_1),\; r_2^{p/q} M(r_2)\bigr\}.
+  \]
+  由有理数集 $\Q$ 在 $\R$ 中稠密以及实函数 $\alpha \mapsto r^\alpha$ 连续，上述不等式对\textbf{一切实数} $\alpha \in \R$ 成立：
+  \[
+    r^\alpha M(r) \le \max\bigl\{r_1^\alpha M(r_1),\; r_2^\alpha M(r_2)\bigr\}.
+  \]
+  现选取唯一实数 $\alpha$ 平衡右端两项，使 $r_1^\alpha M(r_1) = r_2^\alpha M(r_2)$，即
+  \[
+    \alpha \coloneqq -\frac{\ln M(r_2) - \ln M(r_1)}{\ln r_2 - \ln r_1}.
+  \]
+  代入不等式并取对数，整理得
+  \begin{align*}
+    \ln M(r) &\le \ln M(r_1) + \alpha(\ln r_1 - \ln r) \\
+    &= \ln M(r_1) + \frac{\ln(r/r_1)}{\ln(r_2/r_1)}\bigl(\ln M(r_2) - \ln M(r_1)\bigr) \\
+    &= (1 - \theta)\ln M(r_1) + \theta\ln M(r_2),
+  \end{align*}
+  两边取指数即证 $M(r) \le M(r_1)^{1-\theta} M(r_2)^\theta$。
+\end{solution}
+
+\begin{solution}[7.6]
+  对 $f(z) = e^z - 3z^2$，在单位圆周 $|z| = 1$ 上有 $|e^z| = e^{\operatorname{Re} z} \le e < 3 = |-3z^2|$，由 Rouch\'e 定理知 $f$ 在 $|z| < 1$ 内恰有 $2$ 个零点 $z_1, z_2$。对数导数 $f'/f$ 在各零点处留数为 $1$，故 $z^k f'(z)/f(z)$ 的留数为 $z_j^k$，由留数定理得幂和 $S_k = z_1^k + z_2^k = \frac{1}{2\pi i}\oint_{|z|=1} z^k \frac{f'(z)}{f(z)}\,\dd z$；再由 Newton 恒等式 $e_1 = S_1,\; e_2 = \frac{1}{2}(S_1^2 - S_2)$ 直接还原二次方程 $z^2 - e_1 z + e_2 = 0$。完整可运行脚本如下：
+\begin{pythoncode}
+import numpy as np
+
+def delves_lyness_demo() -> None:
+    # Delves-Lyness 围道求根法: 求解 exp(z) - 3*z*z = 0 于单位圆盘内
+    n = 512
+    th = 2.0 * np.pi * np.arange(n) / n
+    z = np.exp(1j * th)
+    f = np.exp(z) - 3.0 * (z ** 2)
+    fp = np.exp(z) - 6.0 * z
+    # 沿单位圆周 (1/(2pi i)) g(z) dz = z g(z) dtheta/(2pi)
+    weight = z * fp / f
+    cnt = np.mean(weight)
+    s1 = np.mean(z * weight)
+    s2 = np.mean((z ** 2) * weight)
+    e1, e2 = s1, 0.5 * (s1 ** 2 - s2)
+    roots = np.roots([1.0, -e1, e2])
+    print(f"Zero count N = {cnt.real:.12f}")
+    for idx, r in enumerate(roots, 1):
+        res = abs(np.exp(r) - 3.0 * (r ** 2))
+        print(f"root {idx}: z={r.real:+.12f}{r.imag:+.2e}j, "
+              f"|f(z)|={res:.2e}")
+
+def poisson_step_boundary_demo() -> None:
+    # 阶跃边值 h(phi) = 1 (0 < phi < pi), 0 (pi < phi < 2pi)
+    m = 512
+    phi = 2.0 * np.pi * (np.arange(m) + 0.5) / m
+    h_step = (phi < np.pi).astype(float)
+    th = np.linspace(0.15, np.pi - 0.15, 50)
+    print("\n--- Step boundary Poisson error vs radius r ---")
+    for r in [0.5, 0.9, 0.99]:
+        diff = th[:, None] - phi[None, :]
+        kernel = (1.0 - r ** 2) / (1.0 - 2.0 * r * np.cos(diff) + r ** 2)
+        u_num = np.mean(kernel * h_step[None, :], axis=1)
+        u_ex = (0.5
+                + np.arctan(2.0 * r * np.sin(th) / (1.0 - r ** 2))
+                / np.pi)
+        err = np.max(np.abs(u_num - u_ex))
+        print(f"r={r:.2f}, M={m}: max_err={err:.3e}")
+
+if __name__ == "__main__":
+    delves_lyness_demo()
+    poisson_step_boundary_demo()
+\end{pythoncode}
+  运行结果显示：(a) 围道积分精准还原两个实根 $z_1 \approx 0.910007572489$ 与 $z_2 \approx -0.458962267537$，残差 $|f(z_j)|$ 均达到 $10^{-15}$ 机器精度；(b) 对不连续阶跃边值，固定 $M=512$ 节点时，随着半径 $r$ 逼近边界（$0.5 \to 0.9 \to 0.99$），Poisson 核峰宽缩小为 $O(1-r)$，数值最大误差从 $2.75\times 10^{-6}$、$5.59\times 10^{-5}$ 激增至 $1.16\times 10^{-2}$，鲜明展现了近边界层奇性对离散求积分辨率的严苛要求。
+\end{solution}
+
+% ============================================================================
+\section*{第 8 章}
+
+\begin{solution}[8.1]
+  记 $S_M(w) \coloneqq \pi w \prod_{m=1}^M \bigl(1 - \frac{w^2}{m^2}\bigr)$，由例~\ref{ex:ch8-sin-product} 知 $S_M(w) \to \sin(\pi w)$。对任意非整数 $z \notin \frac{1}{2}\Z$，将 $S_{2N}(2z)$ 中的偶指标 $m = 2k$（$1 \le k \le N$）与奇指标 $m = 2n + 1$（$0 \le n \le N - 1$）分离：
+  \begin{align*}
+    \frac{S_{2N}(2z)}{2 S_N(z)}
+    &= \frac{2\pi z \prod_{k=1}^N \bigl(1 - \frac{z^2}{k^2}\bigr)\prod_{n=0}^{N-1}\bigl(1 - \frac{4z^2}{(2n+1)^2}\bigr)}{2\pi z \prod_{k=1}^N \bigl(1 - \frac{z^2}{k^2}\bigr)} \\
+    &= \prod_{n=0}^{N-1}\left(1 - \frac{4z^2}{(2n+1)^2}\right).
+  \end{align*}
+  令 $N \to \infty$，左端收敛至 $\frac{\sin(2\pi z)}{2\sin(\pi z)} = \cos(\pi z)$，再由连续性延拓至全体 $z \in \C$ 即证
+  \[
+    \cos(\pi z) = \prod_{n=0}^{\infty} \left(1 - \frac{4z^2}{(2n+1)^2}\right).
+  \]
+  在 $\sin(\pi z) = \pi z \prod_{n=1}^\infty \bigl(1 - \frac{z^2}{n^2}\bigr)$ 中代入 $z = \frac{1}{2}$：
+  \begin{align*}
+    1 &= \sin\frac{\pi}{2}
+    = \frac{\pi}{2}\prod_{n=1}^{\infty}\left(1 - \frac{1}{4n^2}\right) \\
+    &= \frac{\pi}{2}\prod_{n=1}^{\infty}\frac{(2n-1)(2n+1)}{(2n)^2},
+  \end{align*}
+  两边取倒数即得 Wallis 乘积公式 $\frac{\pi}{2} = \prod_{n=1}^\infty \frac{(2n)^2}{(2n-1)(2n+1)}$。
+\end{solution}
+
+\begin{solution}[8.2]
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item 在 Euler 余元公式 $\Gamma(s)\Gamma(1-s) = \frac{\pi}{\sin(\pi s)}$ 中令 $s = \frac{1}{2}$，得 $\Gamma(\frac{1}{2})^2 = \pi$。由定义 $\Gamma(\frac{1}{2}) = \int_0^\infty t^{-1/2}e^{-t}\,\dd t > 0$，故 $\Gamma(\frac{1}{2}) = \sqrt{\pi}$。
+    \item 连续两次调用 $\Gamma(s) = \Gamma(s+1)/s$：
+    \[
+      \Gamma\!\left(-\frac{3}{2}\right)
+      = \frac{\Gamma(-1/2)}{-3/2}
+      = \frac{\Gamma(1/2)}{(-3/2)(-1/2)}
+      = \frac{4}{3}\sqrt{\pi}.
+    \]
+    \item 对 $\operatorname{Re} s > 0$，取积分共轭直接得 $\overline{\Gamma(s)} = \Gamma(\bar{s})$（由唯一性定理延拓至全平面）。特别对 $s = \frac{1}{2} + it$（$t \in \R$），$1 - s = \frac{1}{2} - it = \bar{s}$，故
+    \begin{align*}
+      \left|\Gamma\!\left(\frac{1}{2} + it\right)\right|^2
+      &= \Gamma\!\left(\frac{1}{2} + it\right)\Gamma\!\left(\frac{1}{2} - it\right) \\
+      &= \frac{\pi}{\sin\bigl(\frac{\pi}{2} + i\pi t\bigr)}
+      = \frac{\pi}{\cos(i\pi t)}
+      = \frac{\pi}{\cosh(\pi t)}.
+    \end{align*}
+  \end{enumerate}
+\end{solution}
+
+\begin{solution}[8.3]
+  \textbf{(a) 证明 $\sum_p \frac{1}{p} = +\infty$}：对 $0 \le x \le \frac{1}{2}$，由幂级数展开有
+  \[
+    \ln\frac{1}{1 - x} = \sum_{k=1}^{\infty} \frac{x^k}{k}
+    \le \sum_{k=1}^{\infty} x^k = \frac{x}{1 - x} \le 2x.
+  \]
+  对任意实数 $\sigma > 1$ 及素数 $p \ge 2$，均有 $p^{-\sigma} < \frac{1}{2}$，从而由 Euler 乘积取对数得
+  \[
+    \ln\zeta(\sigma) = \sum_{p} \ln\frac{1}{1 - p^{-\sigma}}
+    \le 2\sum_{p} p^{-\sigma} \le 2\sum_{p} \frac{1}{p}.
+  \]
+  令 $\sigma \to 1^+$，因 $\zeta(\sigma) \ge \frac{1}{\sigma - 1} \to +\infty$，左端 $\ln\zeta(\sigma) \to +\infty$，迫使 $\sum_p \frac{1}{p} = +\infty$。
+
+  \textbf{(b) 证明 $\lim_{s\to 1}\bigl(\zeta(s) - \frac{1}{s-1}\bigr) = \gamma$}：由定理~\ref{thm:ch8-zeta-fe}(2)，积分 $I(s) = \int_1^\infty \frac{x-\lfloor x\rfloor}{x^{s+1}}\,\dd x$ 在 $\operatorname{Re} s > 0$ 全纯连续，故
+  \[
+    \lim_{s \to 1}\left(\zeta(s) - \frac{1}{s - 1}\right)
+    = 1 - \int_{1}^{\infty} \frac{x - \lfloor x \rfloor}{x^2}\,\dd x.
+  \]
+  对任意整数 $N \ge 2$ 计算有限区间积分：
+  \begin{align*}
+    \int_{1}^{N} \frac{x - \lfloor x \rfloor}{x^2}\,\dd x
+    &= \ln N - \sum_{k=1}^{N-1} k \int_{k}^{k+1} \frac{\dd x}{x^2}
+    = \ln N - \sum_{k=1}^{N-1} k\left(\frac{1}{k} - \frac{1}{k+1}\right) \\
+    &= \ln N - \sum_{k=1}^{N-1} \frac{1}{k+1}
+    = 1 - \left(\sum_{k=1}^{N} \frac{1}{k} - \ln N\right).
+  \end{align*}
+  移项得 $1 - \int_1^N \frac{x-\lfloor x\rfloor}{x^2}\,\dd x = \sum_{k=1}^N \frac{1}{k} - \ln N \xrightarrow{N\to\infty} \gamma$，证毕。
+\end{solution}
+
+\begin{solution}[8.4]
+  设 $\Lambda = \Z \oplus i\Z$，注意到 $i\Lambda = \Lambda$ 且复共轭保持格不变 $\overline{\Lambda} = \Lambda$。
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{证明 $g_3(\Lambda) = 0$ 与 $\wp(iz) = -\wp(z)$}：因 $i\Lambda = \Lambda$，在绝对收敛级数中作双射换元 $\omega = i\omega'$：
+    \[
+      G_6(\Lambda) = \sum_{\omega \neq 0} \omega^{-6}
+      = \sum_{\omega' \neq 0} (i\omega')^{-6}
+      = i^{-6} G_6(\Lambda) = -G_6(\Lambda),
+    \]
+    立得 $G_6(\Lambda) = 0$，从而 $g_3(\Lambda) = 140 G_6(\Lambda) = 0$。同理代入定义式：
+    \[
+      \wp(iz) = \frac{1}{(iz)^2} + \sum_{\omega' \neq 0}\left(\frac{1}{(iz - i\omega')^2} - \frac{1}{(i\omega')^2}\right)
+      = -\wp(z).
+    \]
+    \item \textbf{半周期值 $e_1, e_2, e_3$ 关系}：由 $\wp(iz) = -\wp(z)$ 与 $\Lambda$-周期性立即算出：
+    \begin{align*}
+      e_2 &= \wp\!\left(\frac{i}{2}\right) = -\wp\!\left(\frac{1}{2}\right) = -e_1, \\
+      e_3 &= \wp\!\left(\frac{1+i}{2}\right)
+      = \wp\!\left(i\cdot\frac{1-i}{2}\right)
+      = -\wp\!\left(\frac{1-i}{2}\right)
+      = -\wp\!\left(\frac{1+i}{2} - i\right) = -e_3,
+    \end{align*}
+    故 $e_3 = 0$ 且 $e_2 = -e_1$。
+    \item \textbf{证明 $g_2(\Lambda) > 0$}：对任意常数 $c \in \C$，由辐角原理与基本平行四边形对边双周期抵消，$\wp(z) - c$ 在基本域内恰有 $2$ 个零点（计重数，等于极点阶数 $2$）。对三个半周期 $w_1 = \frac{1}{2}, w_2 = \frac{i}{2}, w_3 = \frac{1+i}{2}$，因 $\wp'(w_j) = 0$，$\wp(z) - e_j$ 在 $w_j$ 处已占满 $2$ 重零点，故不会在其他半周期再取到 $e_j$——这表明 $e_1, e_2, e_3$ 两两互异！特别地 $e_1 \neq e_3 = 0$。另一方面，由 $\overline{\Lambda} = \Lambda$ 逐项取共轭得 $\overline{\wp(z)} = \wp(\bar{z})$，故 $e_1 = \wp(\frac{1}{2}) \in \R \setminus \{0\}$。将 $\wp'(w_j) = 0$ 代入微分方程 $(\wp')^2 = 4\wp^3 - g_2\wp$ 知 $e_1, -e_1, 0$ 是三次方程 $4x^3 - g_2 x = 0$ 的三根，比较系数立得 $g_2(\Lambda) = 4 e_1^2 > 0$！
+  \end{enumerate}
+\end{solution}
+
+\begin{solution}[8.5]
+  \textbf{(a) 单位球面 $S^3$ 不含非常数解析圆盘}：设全纯映射 $g = (g_1, g_2) : \mathbb{D} \to \C^2$ 满足 $|g_1(\zeta)|^2 + |g_2(\zeta)|^2 \equiv 1$。用 Wirtinger 算子（定义~\ref{def:ch7-wirtinger}）作用 $\frac{\partial^2}{\partial\zeta\,\partial\bar\zeta}$ 于恒等式两边，利用 $\frac{\partial g_j}{\partial\bar\zeta} = 0$ 与 $\frac{\partial\bar{g}_j}{\partial\zeta} = 0$：
+  \begin{align*}
+    0 &= \frac{\partial^2}{\partial\zeta\,\partial\bar\zeta}\bigl(g_1\bar{g}_1 + g_2\bar{g}_2\bigr) \\
+    &= \frac{\partial}{\partial\zeta}\bigl(g_1\overline{g_1'} + g_2\overline{g_2'}\bigr)
+    = |g_1'(\zeta)|^2 + |g_2'(\zeta)|^2.
+  \end{align*}
+  故 $g_1'(\zeta) \equiv 0$ 且 $g_2'(\zeta) \equiv 0$ 于 $\mathbb{D}$，即 $g$ 必为常值映射！
+
+  \textbf{(b) 证明不存在双全纯映射 $F : \mathbb{D}^2 \xrightarrow{\sim} \mathbb{B}^2$}：反证。设 $F = (F_1, F_2) : \mathbb{D}^2 \xrightarrow{\sim} \mathbb{B}^2$ 为双全纯同构，则 $F$ 为同胚从而必为\textbf{真映射}（任意紧集 $K \subset \mathbb{B}^2$ 之原像 $F^{-1}(K)$ 紧致），由此立知若点列 $p_k \in \mathbb{D}^2$ 趋于边界点 $p \in \partial\mathbb{D}^2$，则 $\{F(p_k)\}$ 的全部聚点必落入 $\partial\mathbb{B}^2 = S^3$（否则若有子列收敛至内点 $q \in \mathbb{B}^2$，则该子列落入某紧球 $K \subset \mathbb{B}^2$，从而原像有收敛至 $\mathbb{D}^2$ 内点的子列，与 $p_k \to \partial\mathbb{D}^2$ 矛盾）。
+
+  任固定边界点 $e^{i\theta} \in \partial\mathbb{D}$ 与任意趋近序列 $w_k \in \mathbb{D}$ 满足 $w_k \to e^{i\theta}$。考虑全纯映射列 $g_k(\zeta) \coloneqq F(\zeta, w_k) : \mathbb{D} \to \mathbb{B}^2$。因各分量满足 $|F_j| < 1$ 一致有界，由 Montel 定理（定理~\ref{thm:ch7-riemann-mapping}(1)）存在子列 $g_{k_\ell}$ 在 $\mathbb{D}$ 上局部一致收敛于全纯映射 $g : \mathbb{D} \to \overline{\mathbb{B}^2}$。因对每个 $\zeta \in \mathbb{D}$ 有 $(\zeta, w_{k_\ell}) \to (\zeta, e^{i\theta}) \in \partial\mathbb{D}^2$，由真映射性得 $g(\zeta) \in \partial\mathbb{B}^2 = S^3$ 对一切 $\zeta \in \mathbb{D}$ 成立！由 (a)，$g$ 必为常值映射，故 $g'(\zeta) \equiv 0$。
+
+  由 Cauchy 导数积分公式，局部一致收敛蕴含导数收敛，即对任意固定 $\zeta \in \mathbb{D}$ 有
+  \[
+    \frac{\partial F}{\partial z_1}(\zeta, w_{k_\ell}) = g_{k_\ell}'(\zeta) \xrightarrow{\ell \to \infty} g'(\zeta) = 0.
+  \]
+  因\textbf{任意}趋向 $e^{i\theta}$ 的序列 $\{w_k\}$ 都存在子列使 $\frac{\partial F}{\partial z_1}(\zeta, w_{k_\ell}) \to 0$，必有完整极限 $\lim_{w \to e^{i\theta}} \frac{\partial F}{\partial z_1}(\zeta, w) = 0$（对一切 $e^{i\theta} \in \partial\mathbb{D}$）！因此单复变全纯函数 $w \mapsto \frac{\partial F}{\partial z_1}(\zeta, w)$ 可连续延拓至闭圆盘 $\overline{\mathbb{D}}$ 且在圆周 $\partial\mathbb{D}$ 恒为零。由最大模原理（定理~\ref{thm:ch7-max-mod}(2)），$\frac{\partial F}{\partial z_1}(\zeta, w) \equiv 0$ 于 $\mathbb{D}^2$。由变量对称性同样证得 $\frac{\partial F}{\partial z_2} \equiv 0$，故 $F$ 为常值映射，与双全纯（单射）彻底矛盾！
+\end{solution}
+
+\begin{solution}[8.6]
+  下面给出完整可运行的 Python 数值验证脚本：
+\begin{pythoncode}
+import math
+import numpy as np
+from scipy.special import gamma
+
+def make_zeta_borwein(n: int = 35):
+    c = [n * math.factorial(n + j - 1) * (4 ** j)
+         // (math.factorial(n - j) * math.factorial(2 * j))
+         for j in range(n + 1)]
+    d = [sum(c[:k + 1]) for k in range(n + 1)]
+    dn = d[n]
+    w = np.array([((-1) ** k) * (dn - d[k]) / dn for k in range(n)])
+    ks = np.arange(1, n + 1, dtype=float)
+    def zeta(s: complex) -> complex:
+        eta = np.sum(w * (ks ** (-complex(s))))
+        return eta / (1.0 - 2.0 ** (1.0 - complex(s)))
+    return zeta
+
+def demo_part_a() -> None:
+    print("--- (a) Weierstrass product for sin(pi z) and Gamma ---")
+    for z in [0.5, 0.3 + 0.4j]:
+        exact = np.sin(np.pi * z)
+        for n in [10, 100, 1000]:
+            ns = np.arange(1, n + 1, dtype=float)
+            prod = np.pi * z * np.prod(1.0 - (z / ns) ** 2)
+            print(f"z={z}, N={n:4d}: err={abs(prod - exact):.3e}")
+    s = 0.3 + 0.7j
+    err_ref = abs(gamma(s) * gamma(1.0 - s) - np.pi / np.sin(np.pi * s))
+    print(f"Euler reflection err at {s}: {err_ref:.2e}")
+
+def demo_part_b() -> None:
+    print("\n--- (b) xi(s) = xi(1-s) symmetry and Chebyshev psi(x)/x ---")
+    zeta = make_zeta_borwein(35)
+    def xi(s: complex) -> complex:
+        return (np.pi ** (-0.5 * s)) * gamma(0.5 * s) * zeta(s)
+    for s in [0.3 + 5.0j, 0.25 + 14.13j]:
+        rel = abs(xi(s) - xi(1.0 - s)) / abs(xi(s))
+        print(f"s={s}: |xi(s)-xi(1-s)|/|xi(s)| = {rel:.2e}")
+
+    nmax = 1000000
+    is_p = np.ones(nmax + 1, dtype=bool)
+    is_p[:2] = False
+    for p in range(2, int(nmax ** 0.5) + 1):
+        if is_p[p]:
+            is_p[p * p :: p] = False
+    psi = np.zeros(nmax + 1)
+    for p in np.nonzero(is_p)[0]:
+        pk, lp = int(p), math.log(int(p))
+        while pk <= nmax:
+            psi[pk] += lp
+            pk *= int(p)
+    psi = np.cumsum(psi)
+    for exp in [2, 3, 4, 5, 6]:
+        x = 10 ** exp
+        print(f"x=10^{exp}: psi(x)/x = {psi[x] / x:.6f}")
+
+if __name__ == "__main__":
+    demo_part_a()
+    demo_part_b()
+\end{pythoncode}
+  运行结果显示：(a) Weierstrass 有限乘积在 $N$ 每次放大 $10$ 倍时误差精准缩小 $10$ 倍（$z=0.5$ 处依次为 $2.41\times 10^{-2},\; 2.49\times 10^{-3},\; 2.50\times 10^{-4}$），严格验证尾项 $\sum_{n>N} n^{-2} \sim 1/N$ 的 $O(1/N)$ 收敛阶；Euler 余元公式误差为 $6.28\times 10^{-16}$。(b) 完备函数方程 $\xi(s) = \xi(1-s)$ 在 $0.3+5i$ 与 $0.25+14.13i$ 处的相对误差分别为 $2.52\times 10^{-15}$ 与 $1.53\times 10^{-14}$；第二 Chebyshev 函数比值 $\psi(x)/x$ 在 $x=10^2, 10^3, 10^4, 10^5, 10^6$ 依次为 $0.940453,\; 0.996681,\; 1.001340,\; 1.000516,\; 0.999587$，围绕 $1$ 剧烈收窄振荡，直观印证素数定理的等价形式 $\psi(x) \sim x$。
+\end{solution}

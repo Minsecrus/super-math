@@ -1,0 +1,453 @@
+% ============================================================================
+% _sol_17_18.tex — 第五编后半（第 17 至第 18 章）全部 12 道习题完整参考解答
+% ============================================================================
+
+\section*{第 17 章}
+
+\begin{solution}[17.1]
+  对无粘 Burgers 方程 $f(u) = \frac{1}{2}u^2$，有 $f''(u) \equiv 1$，由定理~\ref{thm:ch17-blowup}，精确梯度爆破时间为 $T^* = -1 / \inf_{x_0\in\R} u_0'(x_0)$。
+  \begin{enumerate}[leftmargin=2.0em, label=(\alph*)]
+    \item 对 $u_0(x) = (1 + x^2)^{-1}$，求一阶与二阶导数：
+    \[
+      u_0'(x) = \frac{-2x}{(1 + x^2)^2}, \qquad
+      u_0''(x) = \frac{6x^2 - 2}{(1 + x^2)^3}.
+    \]
+    临界点为 $x = \pm 1/\sqrt{3}$。当 $x > 0$ 时 $u_0'(x) < 0$ 且 $\lim_{x\to\infty} u_0'(x) = 0$，故 $u_0'$ 在 $x_0^* = \frac{1}{\sqrt{3}}$ 处取到唯一全局极小值：
+    \[
+      u_0'\!\left(\frac{1}{\sqrt{3}}\right) = \frac{-2/\sqrt{3}}{(4/3)^2} = -\frac{3\sqrt{3}}{8}.
+    \]
+    由此得首次激波形成时刻 $T^* = \frac{8}{3\sqrt{3}} = \frac{8\sqrt{3}}{9}$，起始特征点 $x_0^* = \frac{1}{\sqrt{3}}$。
+    \item 对 $u_0(x) = -\arctan x$，一阶导数 $u_0'(x) = -(1 + x^2)^{-1}$ 显然在 $x_0^* = 0$ 处达到全局极小值 $-1$，故 $T^* = 1$，激波首次在从 $x_0^* = 0$ 出发的特征线上形成。
+  \end{enumerate}
+\end{solution}
+
+\begin{solution}[17.2]
+  \textbf{第一步：写出唯一 Kruzhkov 熵解。}
+  \begin{itemize}[leftmargin=1.6em]
+    \item 若 $u_L > u_R$（压缩激波）：特征速度 $f'(u_L) = u_L > s \coloneqq \frac{u_L + u_R}{2} > u_R = f'(u_R)$ 满足 Lax 熵条件，唯一熵解为行进激波
+    \[
+      u(x, t) = u_L\,\mathbf{1}_{x < st} + u_R\,\mathbf{1}_{x > st}, \qquad s = \frac{u_L + u_R}{2}.
+    \]
+    \item 若 $u_L \le u_R$（中心稀疏波）：唯一熵解为连续分段光滑函数
+    \[
+      u(x, t) =
+      \begin{cases}
+        u_L, & x \le u_L t, \\
+        x / t, & u_L t < x < u_R t, \\
+        u_R, & x \ge u_R t.
+      \end{cases}
+    \]
+  \end{itemize}
+
+  \textbf{第二步：计算二次熵 $\eta(u) = \frac{1}{2}u^2$、$q(u) = \frac{1}{3}u^3$ 的分布熵产生率。}
+  在激波情形 $u_L > u_R$ 下，任取非负 $\varphi \in C_c^\infty(\R \times (0, \infty))$。如同定理~\ref{thm:ch17-rh} 在左右常值区域 $\Omega_L = \{x < st\}$ 与 $\Omega_R = \{x > st\}$ 应用散度定理（两侧 $\eta_t + q_x = 0$）：
+  \begin{align*}
+    \langle \partial_t \eta(u) + \partial_x q(u),\, \varphi \rangle
+    &= -\iint_{\R\times(0,\infty)} \bigl(\eta(u)\varphi_t + q(u)\varphi_x\bigr)\,\dd x\,\dd t \\
+    &= \int_0^\infty \Bigl(\bigl(q(u_R) - q(u_L)\bigr) - s\bigl(\eta(u_R) - \eta(u_L)\bigr)\Bigr)\varphi(st, t)\,\dd t.
+  \end{align*}
+  将 $s = \frac{u_L + u_R}{2}$、$[\eta] = \frac{1}{2}(u_R^2 - u_L^2)$ 与 $[q] = \frac{1}{3}(u_R^3 - u_L^3)$ 代入括号：
+  \begin{align*}
+    [q] - s[\eta]
+    &= (u_R - u_L)\left(\frac{u_R^2 + u_R u_L + u_L^2}{3} - \frac{(u_R + u_L)^2}{4}\right) \\
+    &= \frac{(u_R - u_L)^3}{12} = -\frac{(u_L - u_R)^3}{12} < 0.
+  \end{align*}
+  因此在分布意义下精确成立 $\partial_t\eta(u) + \partial_x q(u) = -\frac{1}{12}(u_L - u_R)^3\,\delta(x - st) < 0$（激波严格耗散动能！）。而在稀疏波情形 $u_L \le u_R$ 下，$u$ 连续且分段 $C^1$，跨过扇形边界 $x = u_L t, u_R t$ 无跳跃项，且各分片内逐点有 $\eta(u)_t + q(u)_x = u(u_t + u u_x) = 0$，故分布熵产生率恒为零。
+\end{solution}
+
+\begin{solution}[17.3]
+  \textbf{(a) 证明 $u_1(x) = 1 - |x|$ 是 $|u'| - 1 = 0$ 的粘性解。}
+  在 $x_0 \in (-1, 1) \setminus \{0\}$ 处，$u_1$ 光滑且 $|u_1'(x_0)| = 1$；任何在此处与 $u_1$ 相切的 $C^1$ 测试函数 $\varphi$ 均满足 $\varphi'(x_0) = u_1'(x_0) = \pm 1$，从而 $|\varphi'(x_0)| - 1 = 0$，同时满足子解与超解不等式。
+  关键检验折角点 $x_0 = 0$：
+  \begin{itemize}[leftmargin=1.6em]
+    \item \emph{粘性子解}：设 $\varphi \in C^1(-1, 1)$ 使 $u_1 - \varphi$ 在 $0$ 取局部极大值，即在 $0$ 附近恒有 $1 - |x| - \varphi(x) \le 1 - \varphi(0)$，等价于 $\varphi(x) - \varphi(0) \ge -|x|$。分别取 $x \to 0^+$ 与 $x \to 0^-$ 除以 $x$ 得
+    \[
+      \varphi'(0) = \lim_{x\to 0^+}\frac{\varphi(x) - \varphi(0)}{x} \ge -1, \qquad
+      \varphi'(0) = \lim_{x\to 0^-}\frac{\varphi(x) - \varphi(0)}{x} \le +1.
+    \]
+    于是 $|\varphi'(0)| \le 1$，即 $|\varphi'(0)| - 1 \le 0$，粘性子解条件成立！
+    \item \emph{粘性超解}：若存在 $\varphi \in C^1$ 使 $u_1 - \varphi$ 在 $0$ 取局部极小值，则 $\varphi(x) - \varphi(0) \le -|x|$，同理推得 $\varphi'(0) \le -1$（由 $x \to 0^+$）且 $\varphi'(0) \ge +1$（由 $x \to 0^-$），矛盾！因此不存在从下方相切于 $u_1$ 的 $C^1$ 函数，超解条件在 $x_0 = 0$ 处空真成立。
+  \end{itemize}
+
+  \textbf{(b) 检验 $u_2(x) = |x| - 1$。}
+  在 $x_0 \neq 0$ 处同理满足方程；在 $x_0 = 0$ 处，由对称论证不存在使 $u_2 - \varphi$ 取局部极大值的 $C^1$ 函数（迫使 $+1 \le \varphi'(0) \le -1$ 矛盾），故 $u_2$ 确为粘性子解。但取常值测试函数 $\varphi(x) \equiv -1 \in C^1$，则 $u_2(x) - \varphi(x) = |x|$ 在 $x_0 = 0$ 取严格局部极小值，而 $|\varphi'(0)| - 1 = 0 - 1 = -1 < 0$，严格违反粘性超解要求 $\ge 0$！故 $u_2$ 不是粘性解。
+\end{solution}
+
+\begin{solution}[17.4]
+  \textbf{(a) 直接验证 Hopf--Lax 半群性质。}
+  先证关于任意向量 $a, b \in \R^n$ 与正数 $s, t > 0$ 的初等凸性恒等式：
+  \[
+    \frac{|a|^2}{s} + \frac{|b|^2}{t} - \frac{|a + b|^2}{t + s}
+    = \frac{|t a - s b|^2}{s t (t + s)} \ge 0,
+  \]
+  且等号成立当且仅当 $t a = s b$。
+  \begin{itemize}[leftmargin=1.6em]
+    \item 任取 $z, y \in \R^n$，令 $a = x - z,\; b = z - y$，得
+    \[
+      u(x, t + s) \le g(y) + \frac{|x - y|^2}{2(t + s)} \le g(y) + \frac{|z - y|^2}{2t} + \frac{|x - z|^2}{2s}.
+    \]
+    先对 $y$ 取下确界得 $u(x, t + s) \le u(z, t) + \frac{|x - z|^2}{2s}$，再对 $z$ 取下确界即证 $u(x, t+s) \le \inf_z\{u(z, t) + \frac{|x-z|^2}{2s}\}$。
+    \item 反之，任取 $y \in \R^n$，选定分点 $z_* \coloneqq \frac{t x + s y}{t + s}$，此时 $t(x - z_*) = s(z_* - y)$，上述恒等式精确取等！于是
+    \begin{align*}
+      \inf_{z\in\R^n}\left\{u(z, t) + \frac{|x - z|^2}{2s}\right\}
+      &\le u(z_*, t) + \frac{|x - z_*|^2}{2s} \\
+      &\le g(y) + \frac{|z_* - y|^2}{2t} + \frac{|x - z_*|^2}{2s} \\
+      &= g(y) + \frac{|x - y|^2}{2(t + s)}.
+    \end{align*}
+    对 $y \in \R^n$ 取下确界即得反向不等式，半群性质证毕。
+  \end{itemize}
+
+  \textbf{(b) 计算 $g(x) = |x|$ 的粘性解并验证 Burgers 稀疏波。}
+  固定 $x \in \R,\, t > 0$，极小化 $h(y) \coloneqq |y| + \frac{(x - y)^2}{2t}$：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 当 $x > t$ 时，$h'(y) = 1 - \frac{x-y}{t}$ 在 $y = x - t > 0$ 处为零（且 $y < 0$ 时 $h' < 0$），故全局极小点 $y_* = x - t$，得 $u(x, t) = (x - t) + \frac{t^2}{2t} = x - \frac{t}{2}$；
+    \item 当 $x < -t$ 时，对称地在 $y_* = x + t < 0$ 取极小值，得 $u(x, t) = -x - \frac{t}{2}$；
+    \item 当 $|x| \le t$ 时，$y > 0$ 恒有 $h'(y) > 0$，$y < 0$ 恒有 $h'(y) < 0$，故唯一极小点为 $y_* = 0$，得 $u(x, t) = \frac{x^2}{2t}$。
+  \end{itemize}
+  对 $u(x, t)$ 关于 $x$ 求导得 $u_x(x, t) = -1$（$x \le -t$）、$x / t$（$|x| < t$）、$+1$（$x \ge t$），恰好是无粘 Burgers 方程对初值 $g'(x) = \operatorname{sgn}(x)$ 的唯一物理中心稀疏波！
+\end{solution}
+
+\begin{solution}[17.5]
+  \textbf{(a) 推导维里恒等式。}
+  由 $i u_t = -\Delta u - |u|^2 u$，得 $u_t = i\Delta u + i|u|^2 u$。先算密度演化律：
+  \[
+    \partial_t(|u|^2) = 2\operatorname{Re}(\overline{u}\, u_t) = 2\operatorname{Re}\bigl(i\overline{u}\Delta u + i|u|^4\bigr) = -2\operatorname{Im}(\overline{u}\Delta u) = -2\nabla\cdot\operatorname{Im}(\overline{u}\nabla u).
+  \]
+  乘以 $|x|^2$ 并对全空间分部积分（$u \in \Sch(\R^n)$ 保证边界项为零）：
+  \[
+    V'(t) = -2\int_{\R^n} |x|^2\,\nabla\cdot\operatorname{Im}(\overline{u}\nabla u)\,\dd x
+    = 4\operatorname{Im}\int_{\R^n} (x \cdot \nabla u)\,\overline{u}\,\dd x \eqqcolon 4 M(t).
+  \]
+  再对 $M(t)$ 求导，并对含 $\nabla u_t$ 的第二项分部积分（$\partial_j(x_j \overline{u}) = n\overline{u} + x\cdot\nabla\overline{u}$）：
+  \begin{align*}
+    M'(t) &= \operatorname{Im}\int_{\R^n} \bigl(\overline{u}_t (x\cdot\nabla u) + \overline{u}(x\cdot\nabla u_t)\bigr)\,\dd x \\
+    &= \operatorname{Im}\int_{\R^n} \bigl(\overline{u}_t (x\cdot\nabla u) - (x\cdot\nabla\overline{u}) u_t - n\,\overline{u}\, u_t\bigr)\,\dd x \\
+    &= \operatorname{Im}\int_{\R^n} \bigl(-2(x\cdot\nabla\overline{u}) u_t - n\,\overline{u}\, u_t\bigr)\,\dd x,
+  \end{align*}
+  其中利用了 $\operatorname{Im}(\bar{z}) = -\operatorname{Im}(z)$ 将前两项合并。代入 $u_t = i(\Delta u + |u|^2 u)$ 得
+  \[
+    M'(t) = -2\operatorname{Re}\int_{\R^n}(x\cdot\nabla\overline{u})(\Delta u + |u|^2 u)\,\dd x
+            - n\operatorname{Re}\int_{\R^n}\overline{u}(\Delta u + |u|^2 u)\,\dd x.
+  \]
+  分别化简线性（$\Delta u$）与非线性（$|u|^2 u$）两部分（采用爱因斯坦求和约定）：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 线性部分：$-n\operatorname{Re}\int \overline{u}\Delta u = n\int|\nabla u|^2$；另对 $-2\operatorname{Re}\int x_j (\partial_j\overline{u})\partial_k^2 u$ 关于 $x_k$ 分部积分得
+    \[
+      2\operatorname{Re}\int \partial_k(x_j\partial_j\overline{u})\partial_k u = 2\int |\nabla u|^2 + \int x_j\,\partial_j(|\nabla u|^2) = (2 - n)\int |\nabla u|^2.
+    \]
+    两项相加恰消去 $n$，净得 $2\int_{\R^n} |\nabla u|^2\,\dd x$！
+    \item 非线性部分：$-n\int |u|^4$ 加上 $-2\operatorname{Re}\int x_j (\partial_j\overline{u})|u|^2 u = -\frac{1}{2}\int x_j\,\partial_j(|u|^4) = \frac{n}{2}\int |u|^4$，净得 $-\frac{n}{2}\int_{\R^n} |u|^4\,\dd x$！
+  \end{itemize}
+  将 $M'(t)$ 乘以 $4$，并结合 $E[u] = \frac{1}{2}\int|\nabla u|^2 - \frac{1}{4}\int|u|^4$，立即得出
+  \[
+    V''(t) = 8\int_{\R^n}|\nabla u|^2\,\dd x - 2n\int_{\R^n}|u|^4\,\dd x = 16\,E[u] - 2(n - 2)\int_{\R^n}|u|^4\,\dd x.
+  \]
+
+  \textbf{(b) 证明 Glassey 有限时间爆破定理。}
+  反证假设存在全局速降解 $u \in C^1([0, \infty); \Sch(\R^n))$。由于能量守恒 $E[u(t)] \equiv E[u_0] < 0$ 且 $n \ge 2$，由 (a) 立得对一切 $t \ge 0$ 有
+  \[
+    V''(t) \le 16\,E[u_0] < 0.
+  \]
+  对时间两次积分得 $V(t) \le V(0) + V'(0)\,t + 8\,E[u_0]\,t^2$。由于二次项系数 $8 E[u_0] < 0$，存在有限时刻 $T_1 > 0$ 使右端严格小于零，与非负定义 $V(t) = \int |x|^2 |u(x,t)|^2\,\dd x \ge 0$ 矛盾！故光滑解必在有限时间内爆破。
+\end{solution}
+
+\begin{solution}[17.6]
+  下面给出完整的自包含 Python 验证脚本：
+\begin{pythoncode}
+import numpy as np
+
+def demo_kruzhkov_contraction() -> None:
+    N = 400
+    dx = 2.0 / N
+    x = np.linspace(-1.0, 1.0, N, endpoint=False) + 0.5 * dx
+    u = -np.sin(np.pi * x)
+    v = -np.sin(np.pi * x) + 0.25 * np.sin(2.0 * np.pi * x)
+    d0 = float(np.sum(np.abs(u - v)) * dx)
+    T, t = 0.6, 0.0  # 越过爆破时间 T* = 1/pi 约 0.3183
+    while t < T - 1e-12:
+        amax = max(float(np.max(np.abs(u))), float(np.max(np.abs(v))))
+        dt = min(0.45 * dx / max(amax, 1e-6), T - t)
+        def godunov_step(w: np.ndarray) -> np.ndarray:
+            wR = np.roll(w, -1)
+            pos = np.maximum(w, 0.0) ** 2
+            neg = np.minimum(wR, 0.0) ** 2
+            F = 0.5 * np.maximum(pos, neg)
+            return w - (dt / dx) * (F - np.roll(F, 1))
+        u, v = godunov_step(u), godunov_step(v)
+        t += dt
+    dT = float(np.sum(np.abs(u - v)) * dx)
+    print(f"Kruzhkov L1: d0={d0:.5f}, dT={dT:.5f} (ratio={dT/d0:.3f})")
+
+def demo_two_soliton_collision() -> None:
+    N, L = 512, 40.0
+    dx = L / N
+    x = np.linspace(-L / 2.0, L / 2.0, N, endpoint=False)
+    k = 2.0 * np.pi * np.fft.fftfreq(N, d=dx)
+    # 两支孤子分别以速度 +2 与 -2 相向运动, t=2.5 处发生弹性碰撞
+    u = ((np.sqrt(2.0) / np.cosh(x + 5.0)) * np.exp(1j * x)
+         + (np.sqrt(2.0) / np.cosh(x - 5.0)) * np.exp(-1j * x))
+    def invariants(w: np.ndarray):
+        M = float(np.sum(np.abs(w) ** 2) * dx)
+        wx = np.fft.ifft(1j * k * np.fft.fft(w))
+        kin, pot = 0.5 * np.abs(wx) ** 2, 0.25 * np.abs(w) ** 4
+        return M, float(np.sum(kin - pot) * dx)
+    M0, E0 = invariants(u)
+    dt, steps = 0.005, 1000
+    lin = np.exp(-1j * (k ** 2) * dt)
+    for _ in range(steps):
+        u *= np.exp(0.5j * (np.abs(u) ** 2) * dt)
+        u = np.fft.ifft(np.fft.fft(u) * lin)
+        u *= np.exp(0.5j * (np.abs(u) ** 2) * dt)
+    M1, E1 = invariants(u)
+    peak = float(np.max(np.abs(u)))
+    print(f"2-soliton T=5: dM={abs(M1-M0):.2e}, dE={abs(E1-E0):.2e}")
+    print(f"  post-collision peak |u|={peak:.4f}")
+
+if __name__ == "__main__":
+    demo_kruzhkov_contraction()
+    demo_two_soliton_collision()
+\end{pythoncode}
+  运行结果验证：(a) 越过爆破时间后，Godunov 格式中变号扰动的 $L^1$ 距离由 $0.31832$ 严格收缩至 $0.13882$（缩减约 $56\%$），直观众证激波吸收特征信息带来的 $L^1$ 耗散；(b) 两支 NLS 孤子于 $t = 2.5$ 穿越彼此后完美复原各自峰值 $\sqrt{2} \approx 1.4142$，全程质量漂移仅 $1.69 \times 10^{-12}$，哈密顿能量漂移仅 $3.51 \times 10^{-9}$。
+\end{solution}
+
+% ============================================================================
+\section*{第 18 章}
+
+\begin{solution}[18.1]
+  \textbf{(a) 左量子化的非自伴性。}
+  对任意 $u, v \in \Sch(\R^n)$，由 $D_{x_j} = \frac{1}{2\pi i}\partial_{x_j}$ 与分部积分计算 $L^2$ 内积：
+  \begin{align*}
+    \langle x_j D_{x_j} u,\, v \rangle_{L^2}
+    &= \int_{\R^n} \frac{1}{2\pi i}(\partial_{x_j} u)(x)\, x_j\overline{v(x)}\,\dd x
+    = -\frac{1}{2\pi i}\int_{\R^n} u(x)\,\partial_{x_j}\bigl(x_j \overline{v(x)}\bigr)\,\dd x \\
+    &= \int_{\R^n} u(x)\,\overline{\frac{1}{2\pi i}\partial_{x_j}\bigl(x_j v(x)\bigr)}\,\dd x
+    = \bigl\langle u,\, D_{x_j}(x_j v) \bigr\rangle_{L^2}.
+  \end{align*}
+  于是 $\operatorname{Op}(x_j\xi_j)^* v = D_{x_j}(x_j v) = x_j D_{x_j} v + \frac{1}{2\pi i} v \neq \operatorname{Op}(x_j\xi_j) v$（恰与定理~\ref{thm:ch18-composition}(1) 的形式伴随符号 $a^* = x_j\xi_j + \partial_{\xi_j} D_{x_j}(x_j\xi_j) = x_j\xi_j + \frac{1}{2\pi i}$ 吻合）。
+
+  \textbf{(b) Weyl 量子化的对称性。}
+  直接展开定义~\eqref{eq:ch18-op-weyl} 中 $a(\frac{x+y}{2}, \xi) = \frac{1}{2}x_j \xi_j + \frac{1}{2}y_j \xi_j$：
+  \begin{align*}
+    \operatorname{Op}^w(x_j\xi_j) u(x)
+    &= \frac{1}{2} x_j \iint e^{2\pi i(x-y)\cdot\xi}\xi_j u(y)\,\dd y\,\dd\xi
+     + \frac{1}{2}\iint e^{2\pi i(x-y)\cdot\xi}\xi_j \bigl(y_j u(y)\bigr)\,\dd y\,\dd\xi \\
+    &= \frac{1}{2}\bigl(x_j D_{x_j} u(x) + D_{x_j}(x_j u)(x)\bigr).
+  \end{align*}
+  由 (a) 知 $(x_j D_{x_j})^* = D_{x_j} x_j$ 与 $(D_{x_j} x_j)^* = x_j D_{x_j}$，故 $\bigl(\operatorname{Op}^w(x_j\xi_j)\bigr)^* = \frac{1}{2}(D_{x_j} x_j + x_j D_{x_j}) = \operatorname{Op}^w(x_j\xi_j)$，严格形式自伴。
+\end{solution}
+
+\begin{solution}[18.2]
+  \begin{enumerate}[leftmargin=2.0em, label=(\alph*)]
+    \item $u_1(x_1, x_2) = \delta(x_1)$ 是光滑超曲面（直线）$\Sigma_1 = \{x_1 = 0\}$ 上的面测度。由例~\ref{ex:ch18-wf-examples}(4)，其波前集为 $\Sigma_1$ 的非零余法丛：
+    \[
+      \WF\bigl(\delta(x_1)\bigr) = \bigl\{(0, x_2;\, \xi_1, 0) \;\big|\; x_2 \in \R,\; \xi_1 \neq 0\bigr\}.
+    \]
+    \item 同理，$\WF(\delta(x_2)) = \{(x_1, 0;\, 0, \xi_2) \mid x_1 \in \R,\; \xi_2 \neq 0\}$。两者的空间投影仅在原点 $(0, 0)$ 相交；而在原点处，任意 $(\xi_1, 0) \in \WF_0(\delta(x_1))$ 与 $(0, \xi_2) \in \WF_0(\delta(x_2))$ 之和 $(\xi_1, \xi_2)$ 必非零（因 $\xi_1 \neq 0$ 且 $\xi_2 \neq 0$）！从而满足 H\"ormander 乘法准则（定理~\ref{thm:ch18-wf-product}），乘积 $u_2 = \delta(x_1)\cdot\delta(x_2) = \delta_{(0,0)}$ 合法，且由定理~\ref{thm:ch18-wf-product}（及例~\ref{ex:ch18-wf-examples}(1)）精确得出
+    \[
+      \WF\bigl(\delta_{(0,0)}\bigr) = \bigl\{(0, 0;\, \xi_1, \xi_2) \;\big|\; (\xi_1, \xi_2) \neq (0, 0)\bigr\}.
+    \]
+    \item $u_3 = \mathbf{1}_{B_1(0)}$ 在单位圆周 $S^1 = \{|x| = 1\}$ 以外局部常值光滑，故 $\operatorname{sing\,supp}(u_3) = S^1$。在任意边界点 $x_0 \in S^1$ 附近，局部光滑微分同胚（如极坐标 $(r, \theta) \mapsto (1 - r, \theta)$）把 $B_1(0)$ 映为半空间 $\{y_1 > 0\}$，$u_3$ 拉回为阶跃函数 $H(y_1)$。因余法丛在微分同胚余切拉回下保持不变，而 $S^1$ 在点 $x$ 处的法向量恰为径向向量 $\lambda x$（$\lambda \neq 0$），故
+    \[
+      \WF\bigl(\mathbf{1}_{B_1(0)}\bigr) = N^* S^1 \setminus 0 = \bigl\{(x,\, \lambda x) \;\big|\; x \in S^1,\; \lambda \in \R \setminus \{0\}\bigr\}.
+    \]
+  \end{enumerate}
+\end{solution}
+
+\begin{solution}[18.3]
+  记主符号 $a_2(\xi) \coloneqq 4\pi^2|\xi|^2 \in S^2$ 与零阶势项 $a_0(x) \coloneqq V(x) \in S^0$，则 $a(x, \xi) = a_2(\xi) + a_0(x)$。关键观察：$a_2(\xi)$ 与 $x$ 无关，故对一切 $|\alpha| \ge 1$ 均有 $D_x^\alpha a = D_x^\alpha V \in S^0$！
+
+  取光滑截断 $\psi(\xi) \in C^\infty(\R^n)$ 使 $|\xi| \le \frac{1}{2}$ 时 $\psi = 0$、$|\xi| \ge 1$ 时 $\psi = 1$。在高频区 $|\xi| \ge 1$ 上，按 Kohn--Nirenberg 复合展开~\eqref{eq:ch18-kn-comp} 逐阶匹配 $(b_0 + b_1 + b_2) \# a \equiv 1 \pmod{S^{-3}}$：
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{零阶项（$S^0$）}：$b_0 a_2 = 1$，立得
+    \[
+      b_0(x, \xi) = \frac{\psi(\xi)}{4\pi^2|\xi|^2} \in S^{-2}.
+    \]
+    \item \textbf{负一阶项（$S^{-1}$）}：检查 $b_0 \# a - 1$ 的余项，展开为
+    \[
+      b_0 \# a - 1 = \underbrace{b_0 V}_{\in S^{-2}} + \underbrace{\sum_{j=1}^n (\partial_{\xi_j} b_0)(D_{x_j} V)}_{\in S^{-3}} + \cdots \in S^{-2} \qquad (|\xi| \ge 1).
+    \]
+    因不存在任何 $S^{-1} \setminus S^{-2}$ 阶误差项，故 $b_1 a_2 = 0$，即
+    \[
+      b_1(x, \xi) \equiv 0 \in S^{-3}.
+    \]
+    \item \textbf{负二阶项（$S^{-2}$）}：令 $b_2 a_2 + b_0 V = 0$，立得
+    \[
+      b_2(x, \xi) = -\frac{\psi(\xi)\, V(x)}{16\pi^4|\xi|^4} \in S^{-4}.
+    \]
+  \end{enumerate}
+  回代检验复合残差（在 $|\xi| \ge 1$ 上）：
+  \begin{align*}
+    (b_0 + b_1 + b_2) \# a - 1
+    &= \sum_{j=1}^n (\partial_{\xi_j} b_0)(D_{x_j} V) + b_2 V \\
+    &\quad + \sum_{|\alpha|\ge 2}\frac{1}{\alpha!}(\partial_\xi^\alpha b_0)(D_x^\alpha V)
+           + \sum_{|\alpha|\ge 1}\frac{1}{\alpha!}(\partial_\xi^\alpha b_2)(D_x^\alpha V),
+  \end{align*}
+  其中首项属 $S^{-3}$，其余各项皆属 $S^{-4}$ 或更低阶，故精确满足 $(b_0 + b_1 + b_2) \# a - 1 \in S^{-3}$！（注：若继续求 $b_3 \in S^{-5}$，则由 $b_3 a_2 + \sum_j (\partial_{\xi_j} b_0)(D_{x_j} V) = 0$ 得出 $b_3(x, \xi) = \frac{\psi(\xi)\,\xi\cdot\nabla V(x)}{16\pi^5 i\,|\xi|^6}$。）
+\end{solution}
+
+\begin{solution}[18.4]
+  \textbf{(a) 两条边缘恒等式。}
+  记 $F(x, v) \coloneqq u(x + \frac{v}{2})\overline{u(x - \frac{v}{2})} \in \Sch(\R^2)$，则 $W_u(x, \xi) = (\mathcal{F}_v F)(x, \xi)$。
+  \begin{itemize}[leftmargin=1.6em]
+    \item 固定 $x$，对 $\xi$ 积分即是在 $v = 0$ 处应用 Fourier 逆转公式：
+    \[
+      \int_\R W_u(x, \xi)\,\dd\xi = \int_\R e^{2\pi i \cdot 0 \cdot \xi} (\mathcal{F}_v F)(x, \xi)\,\dd\xi = F(x, 0) = |u(x)|^2.
+    \]
+    \item 固定 $\xi$，对 $x$ 积分并作保面积线性换元 $r = x + \frac{v}{2},\; s = x - \frac{v}{2}$（$v = r - s$，雅可比行列式 $|\det\frac{\partial(x,v)}{\partial(r,s)}| = 1$）：
+    \begin{align*}
+      \int_\R W_u(x, \xi)\,\dd x
+      &= \iint_{\R^2} e^{-2\pi i(r - s)\xi} u(r)\overline{u(s)}\,\dd r\,\dd s \\
+      &= \left(\int_\R e^{-2\pi i r\xi} u(r)\,\dd r\right)
+         \overline{\left(\int_\R e^{-2\pi i s\xi} u(s)\,\dd s\right)}
+       = |\widehat{u}(\xi)|^2.
+    \end{align*}
+  \end{itemize}
+
+  \textbf{(b) 谐振子 Wigner 分布的精确 Liouville 输运方程。}
+  方程化为 $u_t = \frac{i}{2} u_{xx} - \frac{i}{2} x^2 u$ 与 $\overline{u}_t = -\frac{i}{2}\overline{u}_{xx} + \frac{i}{2} x^2 \overline{u}$。记 $u_\pm \coloneqq u(x \pm \frac{v}{2}, t)$，求 $\partial_t F(x, v, t)$：
+  \[
+    \partial_t F = \underbrace{\frac{i}{2}\bigl(u''_+ \overline{u_-} - u_+ \overline{u''_-}\bigr)}_{\text{动能项}}
+                 \underbrace{-\frac{i}{2}\left[\left(x + \frac{v}{2}\right)^2 - \left(x - \frac{v}{2}\right)^2\right] F}_{\text{势能项}}.
+  \]
+  直接展开混合偏导验证 $\partial_x\partial_v F = \frac{1}{2}(u''_+\overline{u_-} - u_+\overline{u''_-})$，故动能项恰等于 $i\,\partial_x\partial_v F$；势能项中平方差精确化简为 $2 x v$，故势能项等于 $-i x v F$（正是因为势能为二次多项式，高阶奇数次 $v^3, v^5, \dots$ 全部消失！）。两边乘 $e^{-2\pi i v\xi}$ 对 $v$ 积分：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 动能项分部积分：$i\,\partial_x \int_\R e^{-2\pi i v\xi} \partial_v F\,\dd v = i\,\partial_x \int_\R (2\pi i\xi) e^{-2\pi i v\xi} F\,\dd v = -2\pi\xi\,\partial_x W_u$；
+    \item 势能项利用 $v e^{-2\pi i v\xi} = -\frac{1}{2\pi i}\partial_\xi(e^{-2\pi i v\xi})$：
+    \[
+      \int_\R e^{-2\pi i v\xi}(-i x v F)\,\dd v = \frac{i x}{2\pi i}\partial_\xi \int_\R e^{-2\pi i v\xi} F\,\dd v = \frac{x}{2\pi}\partial_\xi W_u.
+    \]
+  \end{itemize}
+  移项即得精确经典 Liouville 方程 $\partial_t W_u + 2\pi\xi\,\partial_x W_u - \frac{x}{2\pi}\partial_\xi W_u = 0$。
+\end{solution}
+
+\begin{solution}[18.5]
+  \textbf{(a) anti-Wick 量子化的严格非负性。}
+  在定义中令 $v = u$，因 $a(q, p) \ge 0$ 与 $|\langle u, \phi_{q,p}^h\rangle_{L^2}|^2 \ge 0$ 处处非负，立得
+  \[
+    \bigl\langle \operatorname{Op}_h^{\mathrm{AW}}(a) u,\, u\bigr\rangle_{L^2}
+    = h^{-n}\iint_{\R^{2n}} a(q, p)\,\bigl|\langle u, \phi_{q,p}^h\rangle_{L^2}\bigr|^2\,\dd q\,\dd p \ge 0.
+  \]
+
+  \textbf{(b) 验证 $\operatorname{Op}_h^{\mathrm{AW}}(a) = \operatorname{Op}_h^w(a * G_h)$。}
+  引入半经典 Wigner 分布 $W_u^h(X, \eta) \coloneqq h^{-n}\int_{\R^n} e^{-\frac{2\pi i}{h}v\cdot\eta} u(X + \frac{v}{2})\overline{u(X - \frac{v}{2})}\,\dd v$。如同换元 $X = \frac{x+y}{2},\; v = y - x$，有精确对偶 $\langle \operatorname{Op}_h^w(b) u, u\rangle_{L^2} = \iint b(X, \eta) W_u^h(X, \eta)\,\dd X\,\dd\eta$ 及 \textbf{Moyal 正交恒等式}：
+  \[
+    \iint_{\R^{2n}} W_u^h(X, \eta)\, W_w^h(X, \eta)\,\dd X\,\dd\eta = h^{-n}\bigl|\langle u, w\rangle_{L^2}\bigr|^2.
+  \]
+  （证明：对 $\eta$ 积分出 $h^n\delta(v_1 + v_2)$，再作保体积换元 $r = X + v_1/2,\; s = X - v_1/2$ 即得。）
+
+  现计算相干态 $w = \phi_{q,p}^h$ 的半经典 Wigner 分布。注意到
+  \[
+    \phi_{q,p}^h\!\left(X + \frac{v}{2}\right)\overline{\phi_{q,p}^h\!\left(X - \frac{v}{2}\right)}
+    = \left(\frac{2}{h}\right)^{n/2} \exp\!\left(-\frac{2\pi}{h}|X - q|^2 - \frac{\pi}{2h}|v|^2 + \frac{2\pi i}{h}v\cdot p\right).
+  \]
+  乘以 $h^{-n} e^{-\frac{2\pi i}{h}v\cdot\eta}$ 对 $v \in \R^n$ 做高斯积分（由 $\int_{\R^n} e^{-\pi\alpha|v|^2 - 2\pi i v\cdot\zeta}\,\dd v = \alpha^{-n/2} e^{-\pi|\zeta|^2/\alpha}$，取 $\alpha = \frac{1}{2h}$、$\zeta = \frac{\eta - p}{h}$）：
+  \[
+    W_{\phi_{q,p}^h}^h(X, \eta)
+    = h^{-n}\left(\frac{2}{h}\right)^{n/2}(2h)^{n/2} \exp\!\left(-\frac{2\pi}{h}\bigl(|X - q|^2 + |\eta - p|^2\bigr)\right)
+    = G_h(X - q,\, \eta - p).
+  \]
+  将 Moyal 恒等式代入 (a) 并利用 Fubini 换序与 $G_h$ 偶对称性：
+  \begin{align*}
+    \bigl\langle \operatorname{Op}_h^{\mathrm{AW}}(a) u,\, u\bigr\rangle_{L^2}
+    &= \iint_{\R^{2n}} a(q, p)\!\iint_{\R^{2n}} W_u^h(X, \eta) \\
+    &\quad \cdot G_h(X - q, \eta - p)\,\dd X\,\dd\eta\,\dd q\,\dd p \\
+    &= \iint_{\R^{2n}} (a * G_h)(X, \eta)\, W_u^h(X, \eta)\,\dd X\,\dd\eta \\
+    &= \bigl\langle \operatorname{Op}_h^w(a * G_h) u,\, u\bigr\rangle_{L^2}.
+  \end{align*}
+  由极化恒等式即证 $\operatorname{Op}_h^{\mathrm{AW}}(a) = \operatorname{Op}_h^w(a * G_h)$。
+
+  \textbf{(c) 导出半经典锐 G\aa rding 不等式。}
+  因为 $\int_{\R^{2n}} G_h(z)\,\dd z = 1$ 且 $G_h(-z) = G_h(z)$ 为偶函数，对 $a(Z - z)$（记 $Z = (X, \eta)$）作二阶积分余项 Taylor 展开时一阶奇次项严格积分为零：
+  \begin{align*}
+    r_h(Z) &\coloneqq (a * G_h)(Z) - a(Z) \\
+    &= \int_{\R^{2n}}\!\int_0^1 (1 - \theta)\bigl\langle D^2 a(Z - \theta z) z, z\bigr\rangle G_h(z)\,\dd\theta\,\dd z.
+  \end{align*}
+  令 $z = \sqrt{h}\, w$，因 $G_h(\sqrt{h}\, w)\,\dd z = 2^n e^{-2\pi|w|^2}\,\dd w$ 与 $h$ 无关，且 $|z|^2 = h|w|^2$，对任意多重指标 $\gamma$ 逐项微分（将导数作用在 $D^2 a$ 上）立得 $h^{-1} r_h$ 在 $S^0_{0,0}$ 中关于 $h \in (0, 1]$ 一致有界！套用半经典 Calder\'on--Vaillancourt 定理（定理~\ref{thm:ch18-cv}(1)），存在常数 $C > 0$ 使 $\|\operatorname{Op}_h^w(r_h)\|_{\mathcal{B}(L^2)} \le C h$。最后结合 (a) 与 (b) 一步得出
+  \begin{align*}
+    \bigl\langle \operatorname{Op}_h^w(a) u,\, u\bigr\rangle_{L^2}
+    &= \bigl\langle \operatorname{Op}_h^{\mathrm{AW}}(a) u,\, u\bigr\rangle_{L^2}
+       - \bigl\langle \operatorname{Op}_h^w(r_h) u,\, u\bigr\rangle_{L^2} \\
+    &\ge -C h\,\|u\|_{L^2}^2.
+  \end{align*}
+\end{solution}
+
+\begin{solution}[18.6]
+  下面给出完整的自包含 Python 验证脚本：
+\begin{pythoncode}
+import numpy as np
+
+def demo_quantization_and_poisson() -> None:
+    N = 128
+    x = np.arange(N) / N
+    xi = np.fft.fftfreq(N, d=1.0 / N)
+    F_fwd = np.exp(-2j * np.pi * (x[:, None] * xi[None, :])).T / N
+    F_inv = np.exp(2j * np.pi * (x[:, None] * xi[None, :]))
+
+    def op_left(fn, h: float) -> np.ndarray:
+        return (F_inv * fn(x[:, None], h * xi[None, :])) @ F_fwd
+
+    def op_weyl(fn, h: float) -> np.ndarray:
+        xm = 0.5 * (x[:, None] + x[None, :])
+        dx_m = x[:, None] - x[None, :]
+        K = np.zeros((N, N), dtype=complex)
+        for xik in xi:
+            K += np.exp(2j * np.pi * dx_m * xik) * fn(xm, h * xik)
+        return K / N
+
+    def a_fn(xx, e):
+        num = 1.0 + 0.5 * np.cos(4.0 * np.pi * xx)
+        return num / np.sqrt(1.0 + e ** 2)
+
+    def b_fn(xx, e):
+        return np.sin(4.0 * np.pi * xx) * e / (1.0 + e ** 2)
+
+    def pb_fn(xx, e):
+        c4, s4 = np.cos(4.0 * np.pi * xx), np.sin(4.0 * np.pi * xx)
+        g2 = 1.0 + e ** 2
+        da_de = -(1.0 + 0.5 * c4) * e / (g2 ** 1.5)
+        da_dx = -2.0 * np.pi * s4 / np.sqrt(g2)
+        db_dx = 4.0 * np.pi * c4 * e / g2
+        db_de = s4 * (1.0 - e ** 2) / (g2 ** 2)
+        return da_de * db_dx - da_dx * db_de
+
+    AL, AW = op_left(a_fn, 0.1), op_weyl(a_fn, 0.1)
+    dl = np.linalg.norm(AL - AL.conj().T, 2)
+    dw = np.linalg.norm(AW - AW.conj().T, 2)
+    print(f"Hermitian defect: left={dl:.3e}, Weyl={dw:.3e}")
+    for h in [0.1, 0.05, 0.025]:
+        A, B, PB = op_left(a_fn, h), op_left(b_fn, h), op_left(pb_fn, h)
+        # 光滑振荡测试态 (避开 Nyquist 混叠频率边界)
+        osc = np.exp(2j * np.pi * int(0.8 / h) * x)
+        u = np.exp(np.cos(2.0 * np.pi * x)) * osc
+        u /= np.linalg.norm(u)
+        comm_u = (2j * np.pi / h) * (A @ (B @ u) - B @ (A @ u))
+        err = float(np.linalg.norm(comm_u - PB @ u))
+        print(f"h={h:.3f}: err={err:.4e}, err/h={err/h:.3f}")
+
+def demo_wave_four_branches() -> None:
+    N, L = 256, 20.0
+    dx = L / N
+    x = np.linspace(-L / 2.0, L / 2.0, N, endpoint=False)
+    xi = np.fft.fftfreq(N, d=dx)
+    c, xi0, sig, T = 2.0, 1.5, 0.6, 2.0
+    u0 = np.exp(-0.5 * (x / sig) ** 2) * np.cos(2.0 * np.pi * xi0 * x)
+    # 精确频域演化 u(x, T) = F-inv(cos(2*pi*c*|xi|*T) * uhat0)
+    mult = np.cos(2.0 * np.pi * c * np.abs(xi) * T)
+    uT = np.real(np.fft.ifft(np.fft.fft(u0) * mult))
+    diff = (x[None, :] - x[:, None] + 0.5 * L) % L - 0.5 * L
+    G = np.exp(-0.5 * (diff / 0.7) ** 2)
+    spec = np.abs(np.fft.fft(uT[None, :] * G, axis=1) * dx) ** 2
+    peaks = []
+    for sx, sxi in [(1, 1), (1, -1), (-1, 1), (-1, -1)]:
+        mask = (sx * x[:, None] > 0) & (sxi * xi[None, :] > 0)
+        masked = np.where(mask, spec, -1.0)
+        ix, ik = np.unravel_index(np.argmax(masked), spec.shape)
+        peaks.append((round(float(x[ix]), 2), round(float(xi[ik]), 2)))
+    print(f"Wave T=2 STFT 4 peaks (theory +-4.0, +-1.5): {peaks}")
+
+if __name__ == "__main__":
+    demo_quantization_and_poisson()
+    demo_wave_four_branches()
+\end{pythoncode}
+  运行结果验证：(a) 左量子化矩阵与自身共轭转置的谱范数差为 $3.287 \times 10^{-2}$，而 Weyl 对称量子化矩阵精确自伴（误差 $0.000 \times 10^0$）；在 $h = 0.1, 0.05, 0.025$ 下，交换子与 Poisson 括号算子之差依次为 $1.727 \times 10^{-1}$、$8.573 \times 10^{-2}$、$4.281 \times 10^{-2}$，比值 $\text{err}/h \approx 1.71$ 稳定恒定，精准验证 $O(h)$ 一阶半经典展开；(b) 一维波动方程的余弦波包在 $T = 2.0$ 时于 Gabor STFT 相空间中精准分裂为四支峰值 $(\pm 3.98, \pm 1.50)$，与理论双特征光锥支路 $(\pm 4.00, \pm 1.50)$ 完全一致！
+\end{solution}

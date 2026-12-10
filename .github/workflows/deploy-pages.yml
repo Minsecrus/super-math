@@ -41,7 +41,7 @@ jobs:
       - name: Aggregate Markdown and build VitePress site
         working-directory: site
         env:
-          NODE_OPTIONS: --max-old-space-size=4096
+          NODE_OPTIONS: --max-old-space-size=6144
         run: npm run build
 
       - name: Upload Pages artifact

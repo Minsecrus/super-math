@@ -9,7 +9,7 @@
 | 卷次 | 书名 | 编 / 章规格 | 参考篇幅 | 配套代码与形式化镜像 |
 | :---: | :--- | :---: | :---: | :--- |
 | **第一卷** | 《超级范畴论：结构、计算与高阶综合》 | 五编 18 章（已完成） | 82 页 | Haskell / TypeScript |
-| **第二卷** | 《超级分析学：正则性、对偶、算子与随机演化》 | 六编 21 章 | ~146 页 | Python（NumPy / SciPy / JAX / Diffrax / iisignature） |
+| **第二卷** | 《超级分析学：正则性、对偶、算子与随机演化》 | 六编 21 章（已完成） | 101 页 + 23 页全解 | Python（NumPy / SciPy / JAX / Diffrax / iisignature） |
 | **第三卷** | 《超级代数学：对称、分类、几何对偶与算术前沿》 | 六编 20 章 | ~138 页 | Lean 4 (+ Python / SymPy) |
 | **第四卷** | 《超级几何学：流形、曲率、同伦与规范场》 | 五编 20 章 | ~138 页 | Python（NumPy / SciPy / PyDEC / Ripser / Gudhi / Geomstats） |
 | **第五卷** | 《超级计算理论：组合、逻辑、复杂度与现代密码》 | 六编 20 章 | ~132 页 | Rust / Python（`arkworks-rs` / `petgraph` / `fpylll` / `Z3`） |
@@ -58,7 +58,7 @@ flowchart TB
 
 ---
 
-## 第二卷：《超级分析学：正则性、对偶、算子与随机演化》（细目定稿 · 六编 21 章）
+## 第二卷：《超级分析学：正则性、对偶、算子与随机演化》（已完成 · 101 页 + 126 题全解 · 六编 21 章）
 
 **SUPER ANALYSIS: REGULARITY, DUALITY, OPERATORS, AND STOCHASTIC EVOLUTION**
 

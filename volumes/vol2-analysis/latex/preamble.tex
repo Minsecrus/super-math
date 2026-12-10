@@ -1,22 +1,51 @@
 % ============================================================================
-% preamble.tex — 第二卷《超级分析学》排版与宏配置（骨架就绪）
+% preamble.tex — 第二卷《超级分析学》排版与宏配置
 % ============================================================================
 
 \input{../../../shared/latex/supermath-core.tex}
 \input{../../../shared/latex/macros-common.tex}
 
-% --- 第二卷专用分析与概率宏 ---
-\newcommand{\Prob}{\mathbb{P}}
-\newcommand{\E}{\mathbb{E}}
+% --- 第二卷专用分析、拓扑、PDE 与概率宏（外层加花括号防 unicode-math 下标冲突） ---
+\newcommand{\T}{{\mathbb{T}}}
+\newcommand{\K}{{\mathbb{K}}}
+\newcommand{\Prob}{{\mathbb{P}}}
+\newcommand{\E}{{\mathbb{E}}}
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\Cov}{\operatorname{Cov}}
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\esssup}{\operatorname*{ess\,sup}}
 \newcommand{\WF}{\operatorname{WF}}
 \newcommand{\Loc}{\mathrm{loc}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\intr}{\operatorname{int}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\BV}{\mathrm{BV}}
+\newcommand{\BMO}{\mathrm{BMO}}
+\newcommand{\Sch}{{\mathcal{S}}}
+\newcommand{\cHaus}{{\mathbf{cHaus}}}
+\newcommand{\Unif}{{\mathbf{Unif}}}
+\newcommand{\Ban}{{\mathbf{Ban}}}
+\newcommand{\Hilb}{{\mathbf{Hilb}}}
+
+% Libertinus Math 缺 \Subset (U+22D0) 与 \fint (U+2A0F) 字形，统一以标准矢量组合渲染
+\def\smXint#1{\mathchoice
+  {\smXXint\displaystyle\textstyle{#1}}%
+  {\smXXint\textstyle\scriptstyle{#1}}%
+  {\smXXint\scriptstyle\scriptscriptstyle{#1}}%
+  {\smXXint\scriptscriptstyle\scriptscriptstyle{#1}}%
+  \!\int}
+\def\smXXint#1#2#3{{\setbox0=\hbox{$#1{#2#3}{\int}$}\vcenter{\hbox{$#2#3$}}\kern-.52\wd0}}
+\AtBeginDocument{%
+  \renewcommand{\Subset}{\mathrel{\subset\subset}}%
+  \renewcommand{\fint}{\smXint-}%
+}
 
 \hypersetup{
   pdftitle={超级分析学：正则性、对偶、算子与随机演化},
   pdfauthor={汇集诸家原著综合编订},
-  pdfsubject={实分析, 测度论, 复分析, 调和分析, 泛函分析, 谱理论, 算子代数, 偏微分方程, 微局部分析, 概率论, 遍历论, 随机分析, 粗糙路径}
+  pdfsubject={实分析, 点集拓扑, 非线性分析, 测度论, 几何测度论, 复分析, 调和分析, 泛函分析, 谱理论, 算子代数, 动力系统, 偏微分方程, 微局部分析, 概率论, 遍历论, 随机分析, 粗糙路径}
 }

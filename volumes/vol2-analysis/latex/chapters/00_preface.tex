@@ -1,0 +1,113 @@
+% ============================================================================
+% 00_preface.tex — 第二卷《超级分析学》前言（瑞士网格单页平衡版式）
+% ============================================================================
+\phantomsection
+\addcontentsline{toc}{chapter}{前言}
+\markboth{前言}{前言}
+
+\vspace*{0.1cm}
+\noindent{\color{PrimaryNavy}\rule{\linewidth}{1.6pt}}\par
+\vspace{6pt}
+\noindent{\heiti\fontsize{19}{22}\selectfont\bfseries\color{PrimaryNavy} 前\kern0.25em 言}%
+\hfill{\sffamily\fontsize{9}{11}\selectfont\color{MutedText} PREFACE}\par
+\vspace{4pt}
+\noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par
+\vspace{8pt}
+
+% --- 顶部通栏导语卡片 ---
+\begin{tcolorbox}[
+  enhanced,
+  colback=SoftNavyBg, colframe=PrimaryNavy,
+  boxrule=0pt, leftrule=2.2pt, arc=0pt,
+  left=9pt, right=9pt, top=6pt, bottom=6pt,
+  before skip=0pt, after skip=8pt
+]
+  \noindent 现代分析学常被视为数学大厦中最“硬核”却也最容易迷失森林的疆域：传统实分析与泛函分析教材重公理推导而轻标度直觉，常使读者困于 $\varepsilon$--$\delta$ 细枝末节；偏应用与物理的偏微分方程或随机分析读物则善用形式计算，却往往绕开测度收敛、算子定义域、弱解正则性与鞅局部化等致命关隘。作为《超级数学》第二卷，本书在直接调用第一卷《超级范畴论》的泛性质、伴随与对偶语言的基础上，熔冶 24 部开放获取经典原著之长，将\textbf{软分析}（拓扑、紧致、对偶）与\textbf{硬分析}（定量估计、标度临界、奇性传播）统一于连贯叙事，并配以可运行的 Python 数值仿真镜像；全部原典出处与跨卷调用接口汇集于附录~B，便于随时溯源。
+\end{tcolorbox}
+
+% --- 中段双栏编辑网格 ---
+\setlength{\columnsep}{7mm}
+\begin{multicols}{2}
+
+\subsection*{一、原著蓝本与结构骨架}
+
+\begin{itemize}[leftmargin=1.4em, itemsep=2.0pt]
+  \item \textbf{完备性、拓扑与非线性地基（第~1--3 章）}：综合 \textbf{Open Logic Project}（集合与超限）、\textbf{Allen Hatcher}（点集拓扑）及 \textbf{Hunter \& Nachtergaele}（\emph{Applied Analysis}）的度量不动点与 Fr\'echet 微分框架。
+  \item \textbf{测度、几何测度与 $L^p$ 插值（第~4--6 章）}：融合 \textbf{Sheldon Axler}（\emph{MIRA}）、\textbf{Terence Tao}（\emph{Measure Theory}）与 \textbf{Leon Simon}（\emph{GMT}），系统贯通 Lebesgue 引擎、有限周长集与 Riesz--Thorin / Marcinkiewicz 插值。
+  \item \textbf{复变、多复变与现代调和（第~7--10 章）}：结合 \textbf{Beck 等}、\textbf{Garcia}（素数定理）、\textbf{Ji\v{r}\'i Lebl}（多复变）与 \textbf{Terence Tao}（UCLA 247A/B 调和分析），打通全纯刚性、缓增分布、奇异积分与振荡积分。
+  \item \textbf{泛函、谱论与算子代数（第~11--13 章）}：依托 \textbf{Gerald Teschl}（量子力学数学方法）与 \textbf{Vaughan Jones / Jesse Peterson}（von Neumann 代数），直面无界自伴算子谱测度、Gelfand 对偶与 GNS 构造。
+  \item \textbf{动力系统、变分、PDE 与微局部（第~14--18 章）}：整合 \textbf{Teschl}（ODE）、\textbf{Peter Olver}（变分）、\textbf{John Hunter}（PDE）、\textbf{Crandall--Ishii--Lions}（粘性解）及 \textbf{Zworski / Melrose}（拟微分算子与波前集）。
+  \item \textbf{概率、遍历、随机分析与粗糙路径（第~19--21 章）}：汇集 \textbf{Rick Durrett}、\textbf{Ramon van Handel}（滤波与随机控制）、\textbf{Chevyrev--Kormilitzin}（Signature）与 \textbf{Martin Hairer}（正则性结构）。
+\end{itemize}
+
+\subsection*{二、四色卡片与每章结构}
+
+\begin{enumerate}[leftmargin=1.5em, itemsep=1.7pt]
+  \item \textbf{墨绿卡片（量纲标度与直觉）}：先以伸缩对称、能量尺度与几何图像破冰，再展开严格公理。
+  \item \textbf{藏青卡片（软硬双轨定理与证明）}：兼顾抽象结构证明与定量误差界，不省略关键逻辑链条。
+  \item \textbf{灰底卡片（Python 数值仿真镜像）}：基于 \texttt{NumPy}/\texttt{SciPy}/\texttt{JAX}/\texttt{Diffrax}，把收敛率、奇性与反例化为可复现实验。
+  \item \textbf{琥珀与藏靛卡片（病理反例与大师旁白）}：琥珀卡片构成“病理反例博物馆”，精准标注每条定理的失效边界；藏靛卡片提炼多维贯通与原典脉络。
+  \item \textbf{分层习题与全解}：每章末配 6 道分层习题（\easy{}、\med{}、\hard{}、\codeex{}），完整解答独立成册《\textbf{超级分析学·习题全解}》。
+\end{enumerate}
+
+\columnbreak
+
+\subsection*{三、记号与 Fourier 归一化约定}
+
+\begin{itemize}[leftmargin=1.4em, itemsep=2.0pt]
+  \item \textbf{数域与微元}：$\K \in \{\R, \C\}$ 表示实或复标量域；$\T^n = (\R/\Z)^n$ 为 $n$ 维环面；微分算子微元统一采用正体 $\dd x, \dd\mu$；$B_r(x)$ 与 $\overline{B}_r(x)$ 分别表开/闭球。
+  \item \textbf{Fourier 变换归一化}：全卷统一采用“无 $2\pi$ 杂因子”酉约定
+  \[
+    \widehat{f}(\xi) = \int_{\R^n} f(x)\,e^{-2\pi i x\cdot\xi}\,\dd x, \quad f(x) = \int_{\R^n} \widehat{f}(\xi)\,e^{2\pi i x\cdot\xi}\,\dd\xi,
+  \]
+  使 Plancherel 等距 $\|\widehat{f}\|_{L^2} = \|f\|_{L^2}$ 与卷积定理 $\widehat{f*g} = \widehat{f}\widehat{g}$ 保持最简形式。
+  \item \textbf{函数空间与渐近}：$L^p(\Omega, \mu)$ 范数记为 $\|f\|_{L^p}$；$C_c^\infty(\Omega)$ 表紧支光滑测试函数；$A \lesssim B$ 表存在与主要参数无关的常数 $C > 0$ 使 $A \le C B$。
+  \item \textbf{跨卷调用约定}：凡直接调用第一卷概念（如超滤子单子、Gelfand 对偶、伴随反射子）之处，正文均以“（见卷一·第 $X$ 章）”显式标明，避免重复铺陈。
+\end{itemize}
+
+\subsection*{四、贯穿全卷的四大“试水函数空间”}
+
+\vspace{2pt}
+\noindent
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \textbf{空间} & \textbf{拓扑 / 度量骨架} & \textbf{标志性分析现象} \\
+  \midrule
+  $\R^n$ & 欧氏完备度量与伸缩群 & 标度齐次、Lebesgue 测度、Sobolev 临界嵌入 \\
+  $\T^n$ & 紧阿贝尔群 $(\R/\Z)^n$ & 离散频率谱、Fourier 级数与 Dirichlet 核发散 \\
+  $\ell^p$ & 序列 Banach 空间（$1\le p\le\infty$） & 无限维单位球非紧、$\ell^1 \subsetneq (\ell^\infty)^*$ 非自反 \\
+  $C([0,1])$ & 一致范数 $\|f\|_\infty$ 完备代数 & 处处不可微函数为残差稠密集、Arzel\`a--Ascoli 紧性 \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{4pt}
+\subsection*{五、版式与跨卷输出}
+
+\noindent 本卷同步输出 \textbf{\LaTeX{} 双栏/单栏矢量 PDF} 与 \textbf{Markdown 电子书}，向下为卷三（$\zeta(s)$、$\wp$ 函数）、卷四（多复变 $\bar\partial$、Fredholm 指标、热核）、卷五（鞍点奇点渐近）与卷六（隐式微分、熵解/粘性解、SDE）提供严格分析引擎。
+
+\end{multicols}
+
+\vspace{2pt}
+\noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par
+\vspace{5pt}
+
+% --- 底栏通栏推荐阅读路线表 ---
+\noindent{\normalsize\bfseries\color{PrimaryNavy} 三套推荐阅读路线}\par
+\vspace{3pt}
+\noindent
+\begin{tabularx}{\linewidth}{@{}l l >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \textbf{读者定位} & \textbf{推荐路径} & \textbf{核心收获} \\
+  \midrule
+  分析与计算双修（全卷主线） & 第 1--6 章 $\to$ 第 7、9、11--12 章 $\to$ 第 15--16、19--21 章 & 贯通实分析、复分析、泛函谱论、PDE 与随机分析主干 \\
+  PDE、物理与建模优先 & 第 3--6 章 $\to$ 第 9--12 章 $\to$ 第 14--18 章 & 掌握压缩映射、Fourier/分布、自伴算子谱、Sobolev、线性/非线性 PDE 与微局部 \\
+  纯数学与随机前沿进阶 & 第 1--2、4--5、8、10、13、18--21 章 & 深入 GMT、素数定理与多复变、奇异积分、von Neumann 代数、波前集与粗糙路径 \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{5pt}
+
+% --- 底部收束卡片 ---
+\begin{masterbox}[如何真正学会现代分析学？——分析学家的三把试金石]
+  面对任何一条看似繁复的分析学定理，永远先做三项快速体检：\textbf{(1) 标度伸缩体检}：将 $x \mapsto \lambda x$ 或 $f \mapsto \lambda f$ 代入不等式，检验两端齐次次幂是否平衡；\textbf{(2) 试水空间体检}：把定理丢进 $\R^n$、$\T^n$、$\ell^p$ 与 $C([0,1])$，看它在有限维与无限维之间如何分叉；\textbf{(3) 病理边界体检}：去掉紧致性、完备性或光滑性中的任意一条，构造一个最简振荡/逃逸/集中反例，亲眼见证定理在哪一步崩塌。
+\end{masterbox}

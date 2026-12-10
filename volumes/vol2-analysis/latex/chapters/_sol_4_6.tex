@@ -1,0 +1,425 @@
+% ============================================================================
+% _sol_4_6.tex — 第二编（第 4 至第 6 章）全部 18 道习题完整参考解答
+% ============================================================================
+
+\section*{第 4 章}
+
+\begin{solution}[4.1]
+  对每个正整数 $N \ge 1$，令尾部并集 $B_N \coloneqq \bigcup_{n=N}^\infty A_n \in \mathcal{F}$。显然 $B_1 \supseteq B_2 \supseteq \cdots$ 且 $\limsup_{n\to\infty} A_n = \bigcap_{N=1}^\infty B_N$。由测度的可数次可加性（命题~\ref{prop:ch4-measure-continuity}(1)）与题设级数收敛，有
+  \[
+    \mu(B_1) \le \sum_{n=1}^{\infty} \mu(A_n) < \infty.
+  \]
+  因此满足测度上连续性（命题~\ref{prop:ch4-measure-continuity}(3)）的有限前提，故
+  \[
+    \mu\Bigl(\limsup_{n\to\infty} A_n\Bigr) = \lim_{N\to\infty} \mu(B_N) \le \lim_{N\to\infty} \sum_{n=N}^{\infty} \mu(A_n) = 0,
+  \]
+  最后一步源自收敛正项级数的余项趋于零。
+\end{solution}
+
+\begin{solution}[4.2]
+  \textbf{第一部分（积分号下求导）}。固定 $t \in (a, b)$，任取非零序列 $h_n \to 0$ 使 $t + h_n \in (a, b)$。对每个 $x \in X$，由微分中值定理存在介于 $t$ 与 $t + h_n$ 之间的 $\xi_n(x)$，使差商满足
+  \[
+    \left|\frac{f(x, t + h_n) - f(x, t)}{h_n}\right| = \bigl|\partial_t f(x, \xi_n(x))\bigr| \le g(x) \in L^1(\mu).
+  \]
+  当 $n \to \infty$ 时，差商逐点收敛于 $\partial_t f(x, t)$（从而后者可测）。由控制收敛定理~\ref{thm:ch4-dct}，
+  \[
+    \lim_{n\to\infty} \frac{F(t + h_n) - F(t)}{h_n} = \int_X \partial_t f(x, t)\,\dd\mu(x).
+  \]
+  因 $\{h_n\}$ 任意，即证 $F'(t) = \int_X \partial_t f(x, t)\,\dd\mu(x)$。
+
+  \textbf{第二部分（计算 Frullani 积分）}。给定 $0 < \alpha < \beta$，固定 $a = \alpha / 2 > 0$，对 $t \in (a, +\infty)$ 定义 $f(x, t) \coloneqq \frac{e^{-\alpha x} - e^{-tx}}{x}$（$x > 0$）。对每个 $t > a$，在 $(0, 1]$ 上由中值定理 $|f(x, t)| \le |t - \alpha|$，在 $[1, \infty)$ 上 $|f(x, t)| \le e^{-\alpha x} + e^{-tx} \in L^1$，故 $f(\cdot, t) \in L^1(0, \infty)$。偏导数满足
+  \[
+    \bigl|\partial_t f(x, t)\bigr| = e^{-tx} \le e^{-ax} \in L^1(0, \infty).
+  \]
+  应用第一部分，对一切 $t > a$ 有 $F'(t) = \int_0^\infty e^{-tx}\,\dd x = \frac{1}{t}$。结合初值 $F(\alpha) = 0$，积分得
+  \[
+    \int_0^{\infty} \frac{e^{-\alpha x} - e^{-\beta x}}{x}\,\dd x = F(\beta) - F(\alpha) = \int_\alpha^\beta \frac{\dd t}{t} = \ln\frac{\beta}{\alpha}.
+  \]
+\end{solution}
+
+\begin{solution}[4.3]
+  令 $g_n \coloneqq (f - f_n)^+ = \max(f - f_n, 0)$。因 $f_n \ge 0$ 且 $f \ge 0$，恒有
+  \[
+    0 \le g_n(x) \le f(x) \in L^1(\mu),
+  \]
+  且由 $f_n \to f$ $\mu$-a.e. 知 $g_n \to 0$ $\mu$-a.e.。对序列 $\{g_n\}$ 应用控制收敛定理~\ref{thm:ch4-dct}（控制函数为 $f$），立即得到
+  \[
+    \lim_{n\to\infty} \int_X (f - f_n)^+\,\dd\mu = 0.
+  \]
+  再利用实数恒等式 $|u| = u^+ + u^- = 2 u^+ - u$ 于 $u = f - f_n$ 并逐项积分：
+  \[
+    \int_X |f - f_n|\,\dd\mu = 2\int_X (f - f_n)^+\,\dd\mu - \Bigl(\int_X f\,\dd\mu - \int_X f_n\,\dd\mu\Bigr).
+  \]
+  令 $n \to \infty$，右端第一项由上式趋于 $0$，第二项由题设 $\int f_n \to \int f$ 亦趋于 $0$，故 $\lim_{n\to\infty} \int_X |f_n - f|\,\dd\mu = 0$。
+\end{solution}
+
+\begin{solution}[4.4]
+  \textbf{(a) 无限测度空间上 Egorov 定理失效}。在 $(\R, \mathcal{L}(\R), m)$ 上取 $f_n \coloneqq \mathbf{1}_{[n, n+1]}$，则 $f_n(x) \to 0$ 处处成立。反设存在可测集 $E \subseteq \R$ 使 $m(\R \setminus E) < 1/2$ 且 $f_n \to 0$ 在 $E$ 上一致收敛。对每个 $n \ge 1$，有
+  \[
+    m\bigl(E \cap [n, n+1]\bigr) = 1 - m\bigl([n, n+1] \setminus E\bigr) \ge 1 - m(\R \setminus E) > \frac{1}{2} > 0,
+  \]
+  故每个 $E \cap [n, n+1]$ 皆非空！从而 $\sup_{x \in E} |f_n(x) - 0| = 1 \not\to 0$，矛盾！
+
+  \textbf{(b) 胖 Cantor 集 $C_{\text{fat}}$ 的 Riemann 与 Lebesgue 可积性对照}。设 $F_0 = [0, 1]$，第 $k$ 步从 $F_{k-1}$ 的 $2^{k-1}$ 段等长闭区间中心各挖去长为 $4^{-k}$ 的开区间得 $F_k$，令 $C_{\text{fat}} = \bigcap_{k=0}^\infty F_k$。所有被挖开区间两两不交，总测度为 $\sum_{k=1}^\infty 2^{k-1} 4^{-k} = \frac{1}{4}\sum_{j=0}^\infty 2^{-j} = \frac{1}{2}$，由测度上连续性得 $m(C_{\text{fat}}) = \lim_{k\to\infty} m(F_k) = 1 - \frac{1}{2} = \frac{1}{2}$。
+
+  由于 $F_k$ 由 $2^k$ 段等长闭区间构成，每段长度为 $\ell_k = m(F_k)/2^k = 2^{-(k+1)} + 4^{-(k+1)} \to 0$，故 $C_{\text{fat}}$ 不含任何非空开区间（内点为空）。由此对 $[0, 1]$ 的任意分划 $P$，每个子区间 $I_i$ 必含 $C_{\text{fat}}^c$ 中的点，故 $\inf_{I_i} \mathbf{1}_{C_{\text{fat}}} = 0$，下 Darboux 积分恒为 $0$。另一方面，对任意分划 $P$，所有与 $C_{\text{fat}}$ 相交的子区间之并覆盖 $C_{\text{fat}}$，故上和 $U(\mathbf{1}_{C_{\text{fat}}}, P) \ge m(C_{\text{fat}}) = 1/2$；而取 $F_k$ 全部端点作分划 $P_k$ 时，被挖去开区间上的 $\sup$ 均为 $0$，恰得 $U(\mathbf{1}_{C_{\text{fat}}}, P_k) = m(F_k) = \frac{1}{2} + 2^{-(k+1)} \to \frac{1}{2}$。故上 Darboux 积分为 $1/2 \neq 0$，$\mathbf{1}_{C_{\text{fat}}}$ Riemann 不可积，但其 Lebesgue 积分恰等于 $m(C_{\text{fat}}) = 1/2$。
+\end{solution}
+
+\begin{solution}[4.5]
+  先证 $\frac{\sin x}{x} \notin L^1(0, \infty)$：逐段拆分并缩减分母，
+  \begin{align*}
+    \int_0^{\infty} \frac{|\sin x|}{x}\,\dd x
+    &= \sum_{k=0}^{\infty} \int_{k\pi}^{(k+1)\pi} \frac{|\sin x|}{x}\,\dd x \\
+    &\ge \sum_{k=0}^{\infty} \frac{1}{(k+1)\pi} \int_0^\pi \sin u\,\dd u = \frac{2}{\pi}\sum_{k=1}^{\infty} \frac{1}{k} = +\infty.
+  \end{align*}
+
+  \textbf{(a) 有限区间上的 Fubini 恒等式}。固定 $R > 0$，在乘积空间 $[0, R] \times (0, \infty)$ 上考察 $h(x, y) \coloneqq e^{-xy}\sin x$。由 $|\sin x| \le x$（$x \ge 0$）与 Tonelli 定理~\ref{thm:ch4-fubini-tonelli}(1)：
+  \begin{align*}
+    \int_0^R \int_0^{\infty} |e^{-xy}\sin x|\,\dd y\,\dd x
+    &\le \int_0^R x\Bigl(\int_0^{\infty} e^{-xy}\,\dd y\Bigr)\dd x \\
+    &= \int_0^R 1\,\dd x = R < \infty.
+  \end{align*}
+  故 $h \in L^1([0, R] \times (0, \infty))$！由 Fubini 定理~\ref{thm:ch4-fubini-tonelli}(2) 合法交换积分次序，并两次分部积分求得内层积分：
+  \begin{align*}
+    \int_0^R \frac{\sin x}{x}\,\dd x
+    &= \int_0^{\infty} \Bigl(\int_0^R e^{-xy}\sin x\,\dd x\Bigr)\dd y \\
+    &= \int_0^{\infty} \frac{1 - e^{-Ry}(y\sin R + \cos R)}{1 + y^2}\,\dd y \\
+    &= \frac{\pi}{2} - \int_0^{\infty} e^{-Ry}\,\frac{y\sin R + \cos R}{1 + y^2}\,\dd y.
+  \end{align*}
+
+  \textbf{(b) DCT 收敛至 $\pi/2$}。当 $R \ge 1$ 时，由 Cauchy--Schwarz 得 $|y\sin R + \cos R| \le \sqrt{y^2 + 1}$，故被积函数受一致可积函数控制：
+  \[
+    \left|e^{-Ry}\,\frac{y\sin R + \cos R}{1 + y^2}\right| \le \frac{e^{-Ry}}{\sqrt{1 + y^2}} \le e^{-y} \in L^1(0, \infty).
+  \]
+  且对每个 $y > 0$ 当 $R \to \infty$ 时被积函数趋于 $0$。由控制收敛定理~\ref{thm:ch4-dct}，余项极限为 $0$，从而 $\lim_{R\to\infty} \int_0^R \frac{\sin x}{x}\,\dd x = \frac{\pi}{2}$。
+\end{solution}
+
+\begin{solution}[4.6]
+  完整可运行的 Python 验证代码如下：
+\begin{pythoncode}
+import numpy as np
+from scipy import integrate
+
+def demo_fatou_vs_scheffe() -> None:
+    x = np.linspace(0.0, 1.0, 100001)
+    for n in [10, 100, 1000]:
+        # Fatou 严格空隙列: 尖峰质量恒为 1, 逐点极限为 0
+        fn = np.where((x > 0.0) & (x < 1.0 / n), float(n), 0.0)
+        int_spike = float(np.trapezoid(fn, x))
+        # Scheffe 强收敛列: 逐点趋于 1 且积分恒为 1
+        gn = (1.0 + 1.0 / n) * (x ** (1.0 / n))
+        l1_err = float(np.trapezoid(np.abs(gn - 1.0), x))
+        print(
+            f"n={n:4d}: spike={int_spike:.4f} (lim 0), "
+            f"Scheffe L1={l1_err:.5f}"
+        )
+
+def demo_dirichlet_fubini() -> None:
+    for R in [10.0, 50.0, 200.0]:
+        lhs, _ = integrate.quad(
+            lambda t: np.sin(t) / t, 0.0, R, limit=400
+        )
+        rem, _ = integrate.quad(
+            lambda y: np.exp(-R * y)
+            * (y * np.sin(R) + np.cos(R))
+            / (1.0 + y * y),
+            0.0, np.inf, limit=200,
+        )
+        rhs = 0.5 * np.pi - rem
+        diff = abs(lhs - rhs)
+        print(
+            f"R={R:5.1f}: lhs={lhs:.8f}, "
+            f"rhs={rhs:.8f}, diff={diff:.2e}"
+        )
+
+if __name__ == "__main__":
+    demo_fatou_vs_scheffe()
+    demo_dirichlet_fubini()
+\end{pythoncode}
+  实验输出显示：尖峰列积分停留在 $1.0$ 附近（体现 Fatou 严格空隙 $0 < 1$），而满足 Scheff\'e 条件的 $g_n$ 其 $L^1$ 误差按 $0.07010 \to 0.00733 \to 0.00074$ 严格收敛至 $0$；对 $R = 10, 50, 200$，Dirichlet 积分的 Fubini 恒等式左右两端吻合至 $4.44 \times 10^{-16} \sim 1.78 \times 10^{-15}$，达到双精度机器极限。
+\end{solution}
+
+% ============================================================================
+\section*{第 5 章}
+
+\begin{solution}[5.1]
+  设 $X = P \sqcup N$ 为 $\nu$ 的 Hahn 分解，$\nu = \nu^+ - \nu^-$ 且 $|\nu| = \nu^+ + \nu^-$（定理~\ref{thm:ch5-hahn-jordan}）。对任意满足 $|f(x)| \le 1$ 的可测函数 $f$，有
+  \[
+    \int_X f\,\dd\nu = \int_X f\,\dd\nu^+ - \int_X f\,\dd\nu^- \le \int_X 1\,\dd\nu^+ + \int_X 1\,\dd\nu^- = \nu^+(X) + \nu^-(X) = |\nu|(X),
+  \]
+  故上确界不超过 $|\nu|(X)$。反过来，取可测函数 $f^* \coloneqq \mathbf{1}_P - \mathbf{1}_N$，显然 $|f^*| \equiv 1$，且
+  \[
+    \int_X f^*\,\dd\nu = \nu(P) - \nu(N) = \nu^+(X) + \nu^-(X) = |\nu|(X).
+  \]
+  因此上确界精确等于 $|\nu|(X)$ 且可达到。
+\end{solution}
+
+\begin{solution}[5.2]
+  若 $\mu(E) = 0$，由 $\nu \ll \mu$ 得 $\nu(E) = 0$，再由 $\lambda \ll \nu$ 得 $\lambda(E) = 0$，故 $\lambda \ll \mu$。记非负可测导数 $g \coloneqq \frac{\dd\lambda}{\dd\nu}$ 与 $h \coloneqq \frac{\dd\nu}{\dd\mu}$。先验证换元公式：对一切非负可测函数 $\varphi : X \to [0, \infty]$，均有
+  \[
+    \int_X \varphi\,\dd\nu = \int_X \varphi\,h\,\dd\mu.
+  \]
+  事实上，当 $\varphi = \mathbf{1}_A$ 时即为 $\nu(A) = \int_A h\,\dd\mu$；由线性性推广至一切非负简单函数；对一般 $\varphi \ge 0$，取简单列 $0 \le \varphi_n \uparrow \varphi$ 并对两端同用 MCT（定理~\ref{thm:ch4-mct}）即证！现在对任意 $E \in \mathcal{F}$，取 $\varphi = \mathbf{1}_E g \ge 0$ 代入上式，得
+  \[
+    \lambda(E) = \int_E g\,\dd\nu = \int_X (\mathbf{1}_E g)\,\dd\nu = \int_X \mathbf{1}_E g h\,\dd\mu = \int_E g h\,\dd\mu.
+  \]
+  由 Radon--Nikodym 导数的 $\mu$-a.e. 唯一性（定理~\ref{thm:ch5-radon-nikodym}），即得 $\frac{\dd\lambda}{\dd\mu} = gh = \frac{\dd\lambda}{\dd\nu}\frac{\dd\nu}{\dd\mu}$ $\mu$-a.e.。
+
+  特别地，若 $\nu \ll \mu$ 与 $\mu \ll \nu$ 互为绝对连续，取 $\lambda = \mu$ 得 $1 = \frac{\dd\mu}{\dd\mu} = \frac{\dd\mu}{\dd\nu}\frac{\dd\nu}{\dd\mu}$ $\mu$-a.e.，这表明 $\frac{\dd\nu}{\dd\mu} > 0$ $\mu$-a.e. 且 $\frac{\dd\mu}{\dd\nu} = \bigl(\frac{\dd\nu}{\dd\mu}\bigr)^{-1}$ $\mu$-a.e.。
+\end{solution}
+
+\begin{solution}[5.3]
+  令 $s \coloneqq \frac{\ln 3}{\ln 2}$，满足 $3 \cdot 2^{-s} = 1$。
+
+  \textbf{上界}：第 $k$ 步剩余集 $S_k$ 由 $3^k$ 个边长（即直径）为 $2^{-k}$ 的闭等边三角形组成，构成 $S$ 的一个 $2^{-k}$-覆盖。于是
+  \[
+    \mathcal{H}^s_{2^{-k}}(S) \le 3^k \omega_s \Bigl(\frac{2^{-k}}{2}\Bigr)^s = \frac{\omega_s}{2^s} \bigl(3 \cdot 2^{-s}\bigr)^k = \frac{\omega_s}{2^s}.
+  \]
+  令 $k \to \infty$ 得 $\mathcal{H}^s(S) \le \omega_s 2^{-s} < \infty$，故 $\dim_{\mathcal{H}}(S) \le s$。
+
+  \textbf{下界（自相似测度与面积堆积）}：在 $S$ 上构造唯一自相似 Borel 概率测度 $\mu$，使其赋予每个 $k$ 阶子三角形 $T_\sigma$ 相等质量 $\mu(T_\sigma) = 3^{-k}$（可由将 $S$ 映射自符号空间 $\{1,2,3\}^\N$ 上 $(1/3,1/3,1/3)$ 乘积测度的推前获得）。任取覆盖集 $U \subseteq \R^2$ 满足 $0 < \diam U < 1$，取唯一整数 $k \ge 0$ 使 $2^{-(k+1)} < \diam U \le 2^{-k}$。若 $U \cap S \neq \emptyset$，任取一点 $x_0 \in U \cap S$。任何与 $U$ 相交的 $k$ 阶子三角形 $T_\sigma$（直径 $2^{-k}$）皆完全落入圆盘 $B_{2 \cdot 2^{-k}}(x_0)$ 内！因为所有 $k$ 阶子三角形内部两两不交且各自面积为 $\frac{\sqrt{3}}{4} 4^{-k}$，而该圆盘面积为 $4\pi \cdot 4^{-k}$，故与 $U$ 相交的 $k$ 阶子三角形个数至多为常数 $M \coloneqq \lfloor \frac{16\pi}{\sqrt{3}} \rfloor = 29$（完全独立于 $k$！）。由此立得质量分布界：
+  \[
+    \mu(U) \le M \cdot 3^{-k} = 3M \cdot 3^{-(k+1)} = 3M\,\bigl(2^{-(k+1)}\bigr)^s \le 3M\,(\diam U)^s.
+  \]
+  对 $S$ 的任意 $\delta$-覆盖 $\{U_j\}$ 求和：$1 = \mu(S) \le \sum_j \mu(U_j) \le 3M \sum_j (\diam U_j)^s$，故 $\mathcal{H}^s(S) \ge \frac{\omega_s}{3M 2^s} > 0$。综上 $\dim_{\mathcal{H}}(S) = \frac{\ln 3}{\ln 2}$。
+\end{solution}
+
+\begin{solution}[5.4]
+  记 $C_n \coloneqq \frac{1}{n\omega_n^{1/n}}$ 与 $p^* \coloneqq \frac{n}{n-1}$。对非负函数 $u \in C_c^\infty(\R^n)$，分布函数 $V(t) \coloneqq m^n(\{u > t\})$ 单调不增且在 $t > \|u\|_\infty$ 时为零。定义绝对连续函数
+  \[
+    F(t) \coloneqq \int_0^t V(s)^{\frac{n-1}{n}}\,\dd s.
+  \]
+  因 $V$ 单调不增，对一切 $s \in [0, t]$ 有 $V(s) \ge V(t)$，故 $F(t) \ge t\,V(t)^{(n-1)/n}$。对函数 $F(t)^{p^*}$ 关于 $t$ 求导（几乎处处成立）：
+  \begin{align*}
+    \frac{\dd}{\dd t}\bigl(F(t)^{\frac{n}{n-1}}\bigr)
+    &= \frac{n}{n-1} F(t)^{\frac{1}{n-1}} V(t)^{\frac{n-1}{n}} \\
+    &\ge \frac{n}{n-1} \bigl(t\,V(t)^{\frac{n-1}{n}}\bigr)^{\frac{1}{n-1}} V(t)^{\frac{n-1}{n}} \\
+    &= \frac{n}{n-1}\, t^{\frac{1}{n-1}} V(t).
+  \end{align*}
+  注意到 $F(0) = 0$，将两端对 $t$ 从 $0$ 积到 $\infty$，并结合层蛋糕公式（命题~\ref{prop:ch6-layer-cake} 取 $p = \frac{n}{n-1}$）：
+  \begin{align*}
+    \Bigl(\int_0^{\infty} V(t)^{\frac{n-1}{n}}\,\dd t\Bigr)^{\frac{n}{n-1}}
+    &\ge \frac{n}{n-1} \int_0^{\infty} t^{\frac{1}{n-1}} V(t)\,\dd t \\
+    &= \int_{\R^n} u(x)^{\frac{n}{n-1}}\,\dd x.
+  \end{align*}
+  两边取 $\frac{n-1}{n}$ 次方，随后依次使用整体等周不等式（定理~\ref{thm:ch5-isoperimetric}(1)）与余面积公式（定理~\ref{thm:ch5-area-coarea}(2)，以及对光滑 $u$ 的正则值 $P(\{u>t\}; \R^n) = \mathcal{H}^{n-1}(u^{-1}(t))$ a.e. $t$）：
+  \begin{align*}
+    \|u\|_{L^{\frac{n}{n-1}}(\R^n)}
+    &\le \int_0^{\infty} V(t)^{\frac{n-1}{n}}\,\dd t \\
+    &\le C_n \int_0^{\infty} \mathcal{H}^{n-1}\bigl(u^{-1}(t)\bigr)\,\dd t \\
+    &= \frac{1}{n\,\omega_n^{1/n}} \int_{\R^n} |\nabla u(x)|\,\dd x.
+  \end{align*}
+\end{solution}
+
+\begin{solution}[5.5]
+  \textbf{(a) 弱收敛与分布函数连续点收敛等价}。
+  \begin{itemize}[leftmargin=1.8em]
+    \item \textbf{必要性（$\Rightarrow$）}：设 $x$ 为 $F$ 的连续点，则 $\mu(\{x\}) = F(x) - F(x^-) = 0$。令 $A = (-\infty, x]$，其边界 $\partial A = \{x\}$ 满足 $\mu(\partial A) = 0$，由 Portmanteau 定理~\ref{thm:ch5-portmanteau}(v) 立得 $F_n(x) = \mu_n(A) \to \mu(A) = F(x)$。
+    \item \textbf{充分性（$\Leftarrow$）}：依 Portmanteau 定理~\ref{thm:ch5-portmanteau}(iv)，只需对任意开集 $G \subseteq \R$ 证明 $\liminf_{n\to\infty} \mu_n(G) \ge \mu(G)$。将 $G$ 唯一分解为至多可数个两两不交开区间之并 $G = \bigsqcup_{k=1}^\infty (a_k, b_k)$。因单调函数 $F$ 的间断点至多可数，其连续点集 $D_F$ 在 $\R$ 中稠密！任给 $\varepsilon > 0$，先取有限项 $K$ 使 $\sum_{k=1}^K \mu((a_k, b_k)) > \mu(G) - \varepsilon$；再由测度下连续性与 $D_F$ 的稠密性，在每段 $(a_k, b_k)$ 内取连续点 $c_k < d_k$（$c_k, d_k \in D_F$）使 $\mu((c_k, d_k]) > \mu((a_k, b_k)) - \varepsilon 2^{-k}$。则
+    \[
+      \mu_n(G) \ge \sum_{k=1}^K \mu_n\bigl((c_k, d_k]\bigr) = \sum_{k=1}^K \bigl(F_n(d_k) - F_n(c_k)\bigr).
+    \]
+    两边令 $n \to \infty$ 取下极限，利用 $c_k, d_k \in D_F$ 处收敛性得
+    \[
+      \liminf_{n\to\infty} \mu_n(G) \ge \sum_{k=1}^K \bigl(F(d_k) - F(c_k)\bigr) = \sum_{k=1}^K \mu\bigl((c_k, d_k]\bigr) > \mu(G) - 2\varepsilon.
+    \]
+    由 $\varepsilon > 0$ 任意性证毕。
+  \end{itemize}
+
+  \textbf{(b) 一致矩界蕴含胎紧与弱收敛子列}。任给 $\varepsilon > 0$，选取 $R > (M / \varepsilon)^{1/p}$ 并取紧区间 $K = [-R, R]$。由 Markov 不等式，对一切 $n \ge 1$ 均有
+  \[
+    \mu_n(\R \setminus K) = \mu_n\bigl(\{|x| > R\}\bigr) \le \frac{1}{R^p} \int_\R |x|^p\,\dd\mu_n(x) \le \frac{M}{R^p} < \varepsilon.
+  \]
+  故 $\{\mu_n\}$ 胎紧。因 $\R$ 为完备可分度量（Polish）空间，由 Prokhorov 定理~\ref{thm:ch5-prokhorov} 立得 $\{\mu_n\}$ 必含弱收敛子列。
+\end{solution}
+
+\begin{solution}[5.6]
+  由 Cantor 测度自相似律（例~\ref{ex:ch5-cantor-measure}(iii)），对任意有界 Borel 函数 $g$ 有 $\int_0^1 g(x)\,\dd\mu_\varphi(x) = \frac{1}{2}\int_0^1 g(\frac{x}{3})\,\dd\mu_\varphi + \frac{1}{2}\int_0^1 g(\frac{x+2}{3})\,\dd\mu_\varphi$。代入 $g(x) = x^m$ 并二项展开，整理得精确递推公式（$M_0 = 1$）：
+  \[
+    M_m = \frac{1}{2(1 - 3^{-m})} \sum_{j=0}^{m-1} \binom{m}{j} \Bigl(\frac{2}{3}\Bigr)^{m-j} \Bigl(\frac{1}{3}\Bigr)^j M_j.
+  \]
+  完整 Python 验证脚本如下：
+\begin{pythoncode}
+from math import comb
+import numpy as np
+
+def demo_cantor_moments() -> None:
+    M = [1.0]
+    for m in range(1, 7):
+        rhs = 0.5 * sum(
+            comb(m, j) * ((2.0 / 3.0) ** (m - j))
+            * ((1.0 / 3.0) ** j) * M[j]
+            for j in range(m)
+        )
+        M.append(rhs / (1.0 - (1.0 / 3.0) ** m))
+    # 构造 12 阶 Cantor 区间中点作对称原子逼近
+    pts = np.array([0.0])
+    for _ in range(12):
+        pts = np.concatenate([pts / 3.0, pts / 3.0 + 2.0 / 3.0])
+    pts = pts + 0.5 * (3.0 ** (-12))
+    for m in range(1, 7):
+        est = float(np.mean(pts ** m))
+        err = abs(M[m] - est)
+        print(f"m={m}: exact={M[m]:.8f}, atomic={est:.8f}, err={err:.2e}")
+
+def demo_exp_w1_rate() -> None:
+    rng = np.random.default_rng(7)
+    u = np.linspace(1e-4, 1.0 - 1e-4, 20000)
+    q_true = -np.log(1.0 - u)
+    for n in [100, 400, 1600, 6400]:
+        w1_list = []
+        for _ in range(30):
+            samp = np.sort(rng.exponential(1.0, size=n))
+            idx = np.clip((u * n).astype(int), 0, n - 1)
+            dist = float(np.trapezoid(np.abs(samp[idx] - q_true), u))
+            w1_list.append(dist)
+        avg = float(np.mean(w1_list))
+        scaled = np.sqrt(n) * avg
+        print(f"N={n:4d}: avg W1={avg:.5f}, sqrt(N)*W1={scaled:.3f}")
+
+if __name__ == "__main__":
+    demo_cantor_moments()
+    demo_exp_w1_rate()
+\end{pythoncode}
+  数值结果显示：Cantor 测度前六阶矩分别为 $0.50000000$、$0.37500000$、$0.31250000$、$0.27187500$、$0.24218750$ 与 $0.21924365$，$k=12$ 阶中点原子逼近误差全部低于 $1.8 \times 10^{-12}$；而 $\mathrm{Exp}(1)$ 经验测度的 $\sqrt{N}\,W_1$ 在 $N = 100 \sim 6400$ 跨度内稳定在 $1.15 \sim 1.31$ 附近，精确确认 $O(N^{-1/2})$ 收敛率。
+\end{solution}
+
+% ============================================================================
+\section*{第 6 章}
+
+\begin{solution}[6.1]
+  \textbf{第一步（Lyapunov 对数凸性）}。若 $p_1 = \infty$，则 $\frac{1}{p} = \frac{1-\theta}{p_0}$，即 $p_0 = (1-\theta)p$ 且 $p - p_0 = \theta p$，故
+  \[
+    \int_X |f|^p\,\dd\mu = \int_X |f|^{p_0} |f|^{p - p_0}\,\dd\mu \le \|f\|_\infty^{\theta p} \|f\|_{p_0}^{(1-\theta)p},
+  \]
+  两边开 $p$ 次方即得。若 $p_1 < \infty$，将 $|f|^p$ 拆为 $|f|^{(1-\theta)p} \cdot |f|^{\theta p}$。注意到指标 $r \coloneqq \frac{p_0}{(1-\theta)p} > 1$ 与 $r' \coloneqq \frac{p_1}{\theta p} > 1$ 满足 $\frac{1}{r} + \frac{1}{r'} = p\bigl(\frac{1-\theta}{p_0} + \frac{\theta}{p_1}\bigr) = 1$！应用 H\"older 不等式（定理~\ref{thm:ch6-holder-minkowski}(1)）：
+  \begin{align*}
+    \int_X |f|^p\,\dd\mu
+    &\le \Bigl(\int_X |f|^{p_0}\,\dd\mu\Bigr)^{\frac{(1-\theta)p}{p_0}} \Bigl(\int_X |f|^{p_1}\,\dd\mu\Bigr)^{\frac{\theta p}{p_1}} \\
+    &= \|f\|_{p_0}^{(1-\theta)p} \|f\|_{p_1}^{\theta p},
+  \end{align*}
+  两边开 $p$ 次方即证！
+
+  \textbf{第二步（$\lim_{p\to\infty} \|f\|_p = \|f\|_\infty$）}。若 $\|f\|_\infty = 0$ 则恒为零，显然成立；若 $M \coloneqq \|f\|_\infty > 0$ 且 $0 < \mu(X) < \infty$，一方面有上界 $\|f\|_p \le \mu(X)^{1/p} M$，故 $\limsup_{p\to\infty} \|f\|_p \le M$。另一方面，任给 $\varepsilon \in (0, M)$，集合 $E_\varepsilon \coloneqq \{|f| \ge M - \varepsilon\}$ 必满足 $\mu(E_\varepsilon) > 0$，于是
+  \[
+    \|f\|_p \ge \Bigl(\int_{E_\varepsilon} (M - \varepsilon)^p\,\dd\mu\Bigr)^{1/p} = (M - \varepsilon)\,\mu(E_\varepsilon)^{1/p}.
+  \]
+  令 $p \to \infty$ 得 $\liminf_{p\to\infty} \|f\|_p \ge M - \varepsilon$；由 $\varepsilon$ 任意性得 $\lim_{p\to\infty} \|f\|_p = M = \|f\|_\infty$。
+\end{solution}
+
+\begin{solution}[6.2]
+  \textbf{(a) 凹次加性与完备度量}。若 $a = 0$ 或 $b = 0$ 显然；若 $a, b > 0$，令 $u = \frac{a}{a+b} \in (0, 1)$ 与 $v = \frac{b}{a+b} \in (0, 1)$。因 $0 < p < 1$，有 $u^p \ge u$ 且 $v^p \ge v$，相加得 $u^p + v^p \ge u + v = 1$，乘回 $(a+b)^p$ 即得 $(a+b)^p \le a^p + b^p$。据此 $d_p(f, h) = \int |f - h|^p\,\dd\mu \le \int |f - g|^p\,\dd\mu + \int |g - h|^p\,\dd\mu = d_p(f, g) + d_p(g, h)$，结合非负性与对称性即证 $d_p$ 为度量。完备性证明与定理~\ref{thm:ch6-riesz-fischer} 平行：对 $d_p$-Cauchy 列抽子列使 $d_p(f_{n_{k+1}}, f_{n_k}) < 2^{-k}$，令 $g_k = f_{n_{k+1}} - f_{n_k}$，由 $\int \sum_{k=1}^\infty |g_k|^p\,\dd\mu < \infty$（MCT）知 $\sum |g_k|^p < \infty$ a.e.，进而 $|g_k| \to 0$ 且 $\sum |g_k| \le (\sum |g_k|^p)^{1/p} < \infty$ a.e.（利用 $(\sum |g_k|)^p \le \sum |g_k|^p$！），故 $f_{n_k} \to f$ a.e.，再对 $|f - f_{n_k}|^p \le \sum_{j\ge k} |g_j|^p \le \sum_{j=1}^\infty |g_j|^p \in L^1$ 用 DCT 得 $d_p(f_{n_k}, f) \to 0$，从而全列收敛。
+
+  \textbf{(b) 最优拟三角常数}。因 $1/p > 1$，函数 $t \mapsto t^{1/p}$ 凸，故对任意 $u, v \ge 0$ 有 $\bigl(\frac{u+v}{2}\bigr)^{1/p} \le \frac{u^{1/p} + v^{1/p}}{2}$，即 $(u+v)^{1/p} \le 2^{\frac{1}{p}-1}(u^{1/p} + v^{1/p})$。代入 $u = \|f\|_p^p,\; v = \|g\|_p^p$ 并用 (a) 得
+  \[
+    \|f + g\|_p \le \bigl(\|f\|_p^p + \|g\|_p^p\bigr)^{1/p} \le 2^{\frac{1}{p}-1}\bigl(\|f\|_p + \|g\|_p\bigr).
+  \]
+  在 $[0, 1]$ 上取不交半区间示性函数 $f = \mathbf{1}_{[0, 1/2]}$ 与 $g = \mathbf{1}_{(1/2, 1]}$，则 $\|f\|_p = \|g\|_p = 2^{-1/p}$，而 $\|f+g\|_p = \|\mathbf{1}_{[0,1]}\|_p = 1 = 2^{\frac{1}{p}-1} (2 \cdot 2^{-1/p})$，精确取等！
+\end{solution}
+
+\begin{solution}[6.3]
+  \textbf{证法一（直接 H\"older 拆核）}。当 $p = 1$ 时由 Tonelli 得
+  \[
+    \|Tf\|_1 \le \int_Y |f(y)| \Bigl(\int_X |K(x,y)|\,\dd\mu(x)\Bigr)\dd\nu(y) \le B\,\|f\|_1;
+  \]
+  当 $p = \infty$ 时直接得 $|(Tf)(x)| \le \|f\|_\infty \int_Y |K(x,y)|\,\dd\nu(y) \le A\,\|f\|_\infty$。对 $1 < p < \infty$，拆核 $|K(x,y)||f(y)| = |K(x,y)|^{1/p'} \cdot \bigl(|K(x,y)|^{1/p}|f(y)|\bigr)$，先对 $y$ 用 H\"older 不等式：
+  \begin{align*}
+    |(Tf)(x)|
+    &\le \Bigl(\int_Y |K(x,y)|\,\dd\nu(y)\Bigr)^{\frac{1}{p'}} \Bigl(\int_Y |K(x,y)|\,|f(y)|^p\,\dd\nu(y)\Bigr)^{\frac{1}{p}} \\
+    &\le A^{\frac{1}{p'}} \Bigl(\int_Y |K(x,y)|\,|f(y)|^p\,\dd\nu(y)\Bigr)^{\frac{1}{p}}.
+  \end{align*}
+  两边取 $p$ 次方、对 $x$ 积分并应用 Tonelli 定理~\ref{thm:ch4-fubini-tonelli}(1)：
+  \[
+    \|Tf\|_p^p \le A^{\frac{p}{p'}} \int_Y |f(y)|^p \Bigl(\int_X |K(x,y)|\,\dd\mu(x)\Bigr)\dd\nu(y) \le A^{p - 1} B\,\|f\|_p^p,
+  \]
+  开 $p$ 次方立得 $\|Tf\|_p \le A^{1 - 1/p} B^{1/p} \|f\|_p$。
+
+  \textbf{证法二（Riesz--Thorin 插值一键秒杀）}。由上述两端估计已知 $\|T\|_{L^\infty \to L^\infty} \le A$（$p_0 = q_0 = \infty, M_0 = A$）与 $\|T\|_{L^1 \to L^1} \le B$（$p_1 = q_1 = 1, M_1 = B$）。对任意 $p \in (1, \infty)$，取 $\theta = 1/p \in (0, 1)$，满足 $\frac{1}{p_\theta} = \frac{1-\theta}{\infty} + \frac{\theta}{1} = \frac{1}{p}$ 且 $q_\theta = p$。直接套用 Riesz--Thorin 复插值定理~\ref{thm:ch6-riesz-thorin} 即得 $\|T\|_{L^p \to L^p} \le A^{1 - 1/p} B^{1/p}$！
+\end{solution}
+
+\begin{solution}[6.4]
+  \textbf{(a) $L^\infty([0, 1])$ 不可分}。对每个 $t \in (0, 1)$ 定义 $f_t \coloneqq \mathbf{1}_{[0, t]} \in L^\infty([0, 1])$。对任意 $0 < s < t < 1$，差函数 $|f_t - f_s| = \mathbf{1}_{(s, t]}$ 在正测度区间 $(s, t]$ 上恒取 $1$，故 $\|f_t - f_s\|_\infty = 1$！由此以 $f_t$ 为心、$1/2$ 为半径的开球族 $\{B_{1/2}(f_t)\}_{t \in (0,1)}$ 构成不可数个两两不相交的非空开集。任何稠密子集 $D \subseteq L^\infty([0, 1])$ 必在每个球内至少含有一点，故 $|D| \ge |(0, 1)| = 2^{\aleph_0}$，不可能是可数集。
+
+  \textbf{(b) $L^1([0, 1]) \subsetneq (L^\infty([0, 1]))^*$}。反设存在 $h \in L^1([0, 1])$ 使得对一切 $g \in C([0, 1])$ 有 $\int_0^1 g(x) h(x)\,\dd x = g(0)$。考察连续分段线性“帐篷”序列
+  \[
+    g_n(x) \coloneqq \max(0,\, 1 - nx) \in C([0, 1]), \qquad n = 1, 2, \dots.
+  \]
+  显然对一切 $n$ 有 $g_n(0) = 1$，而在一切 $x \in (0, 1]$ 上有 $\lim_{n\to\infty} g_n(x) = 0$（即 $g_n h \to 0$ a.e.），且 $|g_n(x) h(x)| \le |h(x)| \in L^1([0, 1])$。应用控制收敛定理~\ref{thm:ch4-dct}，立得矛盾：
+  \[
+    1 = \lim_{n\to\infty} g_n(0) = \lim_{n\to\infty} \int_0^1 g_n(x) h(x)\,\dd x = \int_0^1 0\,\dd x = 0!
+  \]
+  故 $\delta_0$ 的 Hahn--Banach 延拓 $\Lambda \in (L^\infty([0, 1]))^*$ 不能由任何 $L^1$ 函数表示。
+\end{solution}
+
+\begin{solution}[6.5]
+  \textbf{(a) 尖锐 Hardy 不等式}。在 $(Hf)(x) = \frac{1}{x}\int_0^x f(t)\,\dd t$ 中作代换 $t = s x$（$\dd t = x\,\dd s$），改写为 $(Hf)(x) = \int_0^1 f(s x)\,\dd s$。应用 Minkowski 积分不等式（定理~\ref{thm:ch6-holder-minkowski}(3)）及换元 $u = sx$（$\dd x = s^{-1}\,\dd u$）：
+  \begin{align*}
+    \|Hf\|_{L^p(0,\infty)}
+    &= \Bigl\|\int_0^1 f(s\,\cdot)\,\dd s\Bigr\|_{L^p(0,\infty)} \le \int_0^1 \|f(s\,\cdot)\|_{L^p(0,\infty)}\,\dd s \\
+    &= \int_0^1 s^{-1/p}\|f\|_{L^p(0,\infty)}\,\dd s = \frac{1}{1 - 1/p}\|f\|_{L^p(0,\infty)} = \frac{p}{p-1}\|f\|_{L^p(0,\infty)}.
+  \end{align*}
+
+  \textbf{(b) 端点性质与 Marcinkiewicz 常数渐近对比}。在 $L^1(0, \infty)$ 上取 $f = \mathbf{1}_{(0, 1]}$，当 $x > 1$ 时 $(Hf)(x) = 1/x$，故 $\int_0^\infty (Hf)(x)\,\dd x \ge \int_1^\infty \frac{\dd x}{x} = +\infty$，$H$ 不在 $L^1$ 上有界！但对任意 $f \in L^1(0,\infty)$ 与 $\alpha > 0$，恒有 $(Hf)(x) \le \frac{\|f\|_1}{x}$，故 $\{x > 0 \mid (Hf)(x) > \alpha\} \subseteq (0, \|f\|_1 / \alpha)$，立得弱型 $(1,1)$ 界
+  \[
+    m\bigl(\{Hf > \alpha\}\bigr) \le \frac{\|f\|_1}{\alpha} \implies \|Hf\|_{L^{1,\infty}} \le \|f\|_{L^1} \quad (A_0 = 1).
+  \]
+  又显然 $|(Hf)(x)| \le \frac{1}{x}\int_0^x \|f\|_\infty\,\dd t = \|f\|_\infty$（强型 $(\infty, \infty)$，$A_1 = 1$）。代入 Marcinkiewicz 定理~\ref{thm:ch6-marcinkiewicz}（$p_0=1, p_1=\infty$）得 $\|Hf\|_p \le C_{\mathrm{M}}(p)\,\|f\|_p$，其中 $C_{\mathrm{M}}(p) = 2\bigl(\frac{p}{p-1}\bigr)^{1/p}$。对比尖锐常数 $C_{\mathrm{sharp}}(p) = \frac{p}{p-1}$：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 当 $p \to 1^+$ 时，因 $\lim_{p\to 1^+} (p-1)^{1 - 1/p} = \lim_{p\to 1^+} e^{\frac{p-1}{p}\ln(p-1)} = 1$，有 $C_{\mathrm{M}}(p) / C_{\mathrm{sharp}}(p) = 2\bigl(\frac{p-1}{p}\bigr)^{1 - 1/p} \to 2$！两者具有\textbf{完全相同的奇异发散阶 $O((p-1)^{-1})$}，实插值仅多出一个普遍因子 $2$；
+    \item 当 $p \to \infty$ 时，$C_{\mathrm{sharp}}(p) \to 1$ 而 $C_{\mathrm{M}}(p) \to 2$（同样仅差截断分裂因子 $2$）。
+  \end{itemize}
+\end{solution}
+
+\begin{solution}[6.6]
+  完整可运行的 Python 数值验证脚本如下：
+\begin{pythoncode}
+import numpy as np
+from scipy import integrate
+
+def demo_sharp_hardy_constant() -> None:
+    # 对数网格 x = exp(s), s in [-200, 0], dx = x ds
+    s = np.linspace(-200.0, 0.0, 20001)
+    t = np.exp(s)
+    for p in [1.5, 2.0, 3.0]:
+        sharp = p / (p - 1.0)
+        ratios = []
+        for eps in [0.2, 0.05, 0.01]:
+            alpha = -1.0 / p + eps
+            f = t ** alpha
+            cum = integrate.cumulative_trapezoid(f * t, s, initial=0.0)
+            hf = cum / t
+            norm_f = (np.trapezoid((f ** p) * t, s)) ** (1.0 / p)
+            norm_hf = (np.trapezoid((hf ** p) * t, s)) ** (1.0 / p)
+            ratios.append(norm_hf / norm_f)
+        vals = ", ".join(f"{v:.4f}" for v in ratios)
+        print(f"p={p:.1f} (sharp={sharp:.4f}): {vals}")
+
+def demo_dft_riesz_thorin() -> None:
+    n = 16
+    k = np.arange(n)
+    F = np.exp(-2j * np.pi * np.outer(k, k) / n) / np.sqrt(n)
+    rng = np.random.default_rng(123)
+    e0 = np.zeros(n)
+    e0[0] = 1.0
+    for p in [1.0, 1.25, 1.5, 1.75, 2.0]:
+        q = np.inf if p == 1.0 else p / (p - 1.0)
+        rt_bound = n ** (0.5 - 1.0 / p)
+        best = 0.0
+        for _ in range(2000):
+            v = rng.standard_normal(n) + 1j * rng.standard_normal(n)
+            num = np.linalg.norm(F @ v, ord=q)
+            den = np.linalg.norm(v, ord=p)
+            best = max(best, float(num / den))
+        e0_num = np.linalg.norm(F @ e0, ord=q)
+        e0_ratio = float(e0_num / np.linalg.norm(e0, ord=p))
+        print(
+            f"p={p:.2f}, q={q:5.2f}: rand={best:.4f}, "
+            f"e0={e0_ratio:.4f}, RT={rt_bound:.4f}"
+        )
+
+if __name__ == "__main__":
+    demo_sharp_hardy_constant()
+    demo_dft_riesz_thorin()
+\end{pythoncode}
+  实验结果清晰证实：(a) 随 $\varepsilon = 0.2, 0.05, 0.01$ 递降，测试族 $f_\varepsilon(x) = x^{-1/p + \varepsilon}$ 的 Hardy 范数比单调逼近解析尖锐常数 $p/(p-1)$（$p=1.5$：$1.8750 \to 2.6087 \to 2.9066 \uparrow 3.0$；$p=2$：$1.4286 \to 1.8182 \to 1.9597 \uparrow 2.0$；$p=3$：$1.1539 \to 1.3954 \to 1.4777 \uparrow 1.5$）；(b) 归一化 DFT 矩阵 $F_{16}$ 满足两端界 $\|F_{16}\|_{1\to\infty} = 0.25$ 与 $\|F_{16}\|_{2\to 2} = 1.0$，所有中间指标随机向量的比值均严格落入 Riesz--Thorin 上界 $16^{\frac{1}{2}-\frac{1}{p}}$（依次为 $0.2500, 0.4353, 0.6300, 0.8203, 1.0000$）之下，且标准基向量 $e_0$ 精确取达等号（离散 Hausdorff--Young 极值性）。
+\end{solution}

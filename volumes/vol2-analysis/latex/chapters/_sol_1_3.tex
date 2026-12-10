@@ -1,0 +1,352 @@
+% ============================================================================
+% _sol_1_3.tex — 第一编（第 1 至第 3 章）全部 18 道习题完整参考解答
+% ============================================================================
+
+\section*{第 1 章}
+
+\begin{solution}[1.1]
+  设 $R \neq \{0\}$ 为交换幺环，故 $1 \neq 0$。考察由 $R$ 的全部\textbf{真理想}构成的偏序集
+  \[
+    \mathcal{I} \coloneqq \{I \trianglelefteq R \mid I \neq R\} = \{I \trianglelefteq R \mid 1 \notin I\},
+  \]
+  赋予集合包含偏序 $\subseteq$。
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{非空性}：因 $1 \neq 0$，零理想 $\{0\} \neq R$，故 $\{0\} \in \mathcal{I}$。
+    \item \textbf{链的上界}：设 $\mathcal{C} = \{I_\alpha\}_{\alpha \in \Lambda} \subseteq \mathcal{I}$ 为任意非空全序链，令 $I^* \coloneqq \bigcup_{\alpha \in \Lambda} I_\alpha$。任取 $x, y \in I^*$ 与 $r \in R$，因 $\mathcal{C}$ 全序，存在公共下标 $\gamma$ 使 $x, y \in I_\gamma$，从而 $x - y \in I_\gamma \subseteq I^*$ 且 $rx \in I_\gamma \subseteq I^*$，故 $I^*$ 为 $R$ 的理想。关键步骤是验证 $I^*$ 为真理想：若 $1 \in I^*$，则存在某个 $\alpha_0$ 使 $1 \in I_{\alpha_0}$，导致 $I_{\alpha_0} = R$，与 $I_{\alpha_0} \in \mathcal{I}$ 矛盾！因此 $1 \notin I^*$，即 $I^* \in \mathcal{I}$ 是链 $\mathcal{C}$ 的上界。
+  \end{enumerate}
+  由 Zorn 引理（定理~\ref{thm:ch1-ac-zorn-wo}），$\mathcal{I}$ 至少存在一个极大元 $\mathfrak{m}$，即为 $R$ 的极大理想。
+\end{solution}
+
+\begin{solution}[1.2]
+  设 $\mathcal{U}$ 为闭区间 $[a, b]$（$a \le b$）的任意开覆盖。定义集合
+  \[
+    E \coloneqq \bigl\{x \in [a, b] \;\big|\; [a, x] \text{ 可被 } \mathcal{U} \text{ 的有限子族覆盖}\bigr\}.
+  \]
+  由于 $a \in U_a$（某 $U_a \in \mathcal{U}$），故 $a \in E$；且 $E$ 有上界 $b$。由确界原理 (LUB)，存在 $c \coloneqq \sup E \in [a, b]$。取开集 $U_0 \in \mathcal{U}$ 使 $c \in U_0$，再取 $\delta > 0$ 使 $(c - \delta, c + \delta) \subseteq U_0$。
+  \begin{itemize}[leftmargin=1.8em]
+    \item 若 $c > a$，则 $c - \delta$ 不是 $E$ 的上界，存在 $x_0 \in E$ 使 $\max(a, c - \delta) < x_0 \le c$。取覆盖 $[a, x_0]$ 的有限子族 $\mathcal{F}_0 \subseteq \mathcal{U}$，则有限族 $\mathcal{F}_0 \cup \{U_0\}$ 覆盖 $[a, c]$，故 $c \in E$。若 $c = a$，则 $\{U_0\}$ 覆盖 $[a, a]$，同样有 $c \in E$。
+    \item 若 $c < b$，令 $x_1 \coloneqq \min(b, c + \delta/2) > c$。上述有限族 $\mathcal{F}_0 \cup \{U_0\}$（或 $\{U_0\}$）一并覆盖 $[a, x_1]$，故 $x_1 \in E$，与 $c = \sup E$ 矛盾！
+  \end{itemize}
+  因此必有 $c = b \in E$，即 $[a, b]$ 存在有限子覆盖。
+\end{solution}
+
+\begin{solution}[1.3]
+  先由可加性 $f(x+y)=f(x)+f(y)$ 归纳得：对一切 $n \in \Z$ 有 $f(nx) = n f(x)$，进而对任意 $q = m/n \in \Q$ 有 $n f(\frac{m}{n}x) = f(mx) = m f(x)$，即 $f(qx) = q f(x)$。令 $c \coloneqq f(1)$ 并记残差函数 $g(x) \coloneqq f(x) - c x$，则 $g$ 仍满足 Cauchy 方程且对一切 $q \in \Q$ 有 $g(q) = 0$。
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{若 $f$ 在一点 $x_0$ 连续}：对任意 $x \in \R$ 与 $h \to 0$，有 $f(x+h) - f(x) = f(h) = f(x_0+h) - f(x_0) \to 0$，故 $f$（从而 $g$）处处连续。任取 $x \in \R$，取有理列 $q_n \to x$，由连续性得 $g(x) = \lim_{n\to\infty} g(q_n) = 0$，即 $f(x) = cx$。
+    \item \textbf{若 $f$ 在 $(a, b)$ 上有上界 $M$}：令 $m = (a+b)/2,\, \delta = (b-a)/2 > 0$。对任意 $h \in (-\delta, \delta)$ 有 $m + h \in (a, b)$，故 $f(h) = f(m+h) - f(m) \le M - f(m) \eqqcolon K$。以 $-h$ 代 $h$ 得 $-f(h) = f(-h) \le K$，从而 $|f(h)| \le K$，进而 $|g(h)| \le K + |c|\delta \eqqcolon K'$ 对一切 $h \in (-\delta, \delta)$ 成立。反证：若存在 $x_0 \in \R$ 使 $g(x_0) \neq 0$，任取整数 $N > K' / |g(x_0)|$。由 $\Q$ 在 $\R$ 中稠密，存在 $q \in \Q$ 使 $y \coloneqq N x_0 - q \in (-\delta, \delta)$。然而因 $g(q) = 0$，有
+    \[
+      |g(y)| = |g(N x_0 - q)| = N\,|g(x_0)| > K',
+    \]
+    矛盾！故 $g \equiv 0$，即 $f(x) = cx$。
+  \end{enumerate}
+\end{solution}
+
+\begin{solution}[1.4]
+  因 $\mathcal{C} \subseteq [0, 1]$，显然 $\mathcal{C} + \mathcal{C} \subseteq [0, 2]$。反过来任取 $t \in [0, 2]$，则 $t/2 \in [0, 1]$，故存在标准三进制展开
+  \[
+    \frac{t}{2} = \sum_{j=1}^{\infty} \frac{c_j}{3^j}, \qquad c_j \in \{0, 1, 2\}.
+  \]
+  对每个 $j \ge 1$，按如下确定规则将 $2 c_j \in \{0, 2, 4\}$ 拆分为两个属于 $\{0, 2\}$ 的数字之和 $2 c_j = a_j + b_j$：
+  \[
+    (a_j, b_j) \coloneqq
+    \begin{cases}
+      (0, 0), & c_j = 0, \\
+      (0, 2), & c_j = 1, \\
+      (2, 2), & c_j = 2.
+    \end{cases}
+  \]
+  令 $x \coloneqq \sum_{j=1}^\infty a_j 3^{-j}$ 与 $y \coloneqq \sum_{j=1}^\infty b_j 3^{-j}$。由定理~\ref{thm:ch1-cantor-props}(1) 知 $x, y \in \mathcal{C}$，且逐项相加得
+  \[
+    x + y = \sum_{j=1}^{\infty} \frac{a_j + b_j}{3^j} = \sum_{j=1}^{\infty} \frac{2 c_j}{3^j} = 2 \cdot \frac{t}{2} = t.
+  \]
+  故 $[0, 2] \subseteq \mathcal{C} + \mathcal{C}$，证毕。
+\end{solution}
+
+\begin{solution}[1.5]
+  \textbf{(a) 证明 $|\varphi(x) - \varphi(y)| \le 2\,|x - y|^\alpha$（$\alpha = \ln 2 / \ln 3$）。}
+  不妨设 $0 \le x < y \le 1$。若 $y - x = 1$ 则 $|\varphi(1) - \varphi(0)| = 1 \le 2 \cdot 1^\alpha$。对 $0 < y - x < 1$，取唯一非负整数 $k \ge 0$ 使
+  \[
+    3^{-(k+1)} < y - x \le 3^{-k}.
+  \]
+  回想 $C_k$ 由 $2^k$ 个长度为 $3^{-k}$ 的闭区间组成，且任意两个不同闭区间之间至少被一个长度 $\ge 3^{-k}$ 的开间隙隔开；同时 $\varphi$ 在 $C_k$ 的每个闭区间上增量恰为 $2^{-k}$，而在所有被挖开的间隙上恒为常数。由于 $y - x \le 3^{-k}$，开区间 $(x, y)$ 至多与 $C_k$ 中的\textbf{一个}闭区间内部相交（即使 $x, y$ 恰为某间隙两端点，$\varphi(y) - \varphi(x) = 0$）。故由 $\varphi$ 的单调性必有
+  \[
+    0 \le \varphi(y) - \varphi(x) \le 2^{-k} = 2 \cdot 2^{-(k+1)} = 2 \cdot \bigl(3^{-(k+1)}\bigr)^{\alpha} < 2\,|y - x|^{\alpha}.
+  \]
+
+  \textbf{(b) 临界指数最优性与 $\mathcal{C}$ 上处处不可微。}
+  任取 $x \in \mathcal{C}$。对每个 $k \ge 1$，$x$ 落入 $C_k$ 的唯一闭区间 $I_k = [a_k, b_k]$ 中，满足 $b_k - a_k = 3^{-k}$ 且 $\varphi(b_k) - \varphi(a_k) = 2^{-k}$。由三角不等式，$|\varphi(b_k) - \varphi(x)| + |\varphi(x) - \varphi(a_k)| = 2^{-k}$，故至少存在一端点 $y_k \in \{a_k, b_k\} \setminus \{x\}$ 使 $0 < |y_k - x| \le 3^{-k}$ 且 $|\varphi(y_k) - \varphi(x)| \ge 2^{-(k+1)}$。对任意 $\beta > \alpha = \ln 2 / \ln 3$，有 $3^\beta > 2$，于是
+  \[
+    \frac{|\varphi(y_k) - \varphi(x)|}{|y_k - x|^\beta} \ge \frac{2^{-(k+1)}}{3^{-\beta k}} = \frac{1}{2}\left(\frac{3^\beta}{2}\right)^k \xrightarrow{k \to \infty} +\infty.
+  \]
+  因此 $\varphi$ 对任意 $\beta > \alpha$ 均非 $\beta$-H\"older 连续；特别取 $\beta = 1$（注意 $\alpha < 1$），即知 $\varphi$ 在 $\mathcal{C}$ 的每一点处差商均无界，故不可有限可微。
+\end{solution}
+
+\begin{solution}[1.6]
+  下面给出完整可运行的 Python 数值实验脚本：
+\begin{pythoncode}
+import numpy as np
+
+def fat_cantor_length(steps: int = 15) -> None:
+    # Smith-Volterra-Cantor 集: 第 k 步从 2\^{}(k-1) 段各挖长 4\^{}(-k)
+    remaining = 1.0
+    for k in range(1, steps + 1):
+        removed = (2 ** (k - 1)) * (4.0 ** (-k))
+        remaining -= removed
+    print(f"Fat Cantor remaining length after {steps} steps: {remaining:.8f} (limit 0.5)")
+
+def cantor_devil(x: float, depth: int = 60) -> float:
+    if x <= 0.0:
+        return 0.0
+    if x >= 1.0:
+        return 1.0
+    y, w, cur = 0.0, 0.5, float(x)
+    for _ in range(depth):
+        cur *= 3.0
+        d = int(cur)
+        if d == 1:
+            return y + w
+        if d == 2:
+            y += w
+        cur -= d
+        w *= 0.5
+    return y
+
+if __name__ == "__main__":
+    fat_cantor_length()
+    alpha = np.log(2.0) / np.log(3.0)
+    xs = np.linspace(0.0, 1.0, 10001)
+    ys = np.array([cantor_devil(t) for t in xs])
+    # 沿多尺度步长检验 max |phi(x+h)-phi(x)| / h\^{}beta
+    for beta, name in [(alpha, "alpha=log2/log3"), (0.8, "beta=0.8 > alpha")]:
+        max_ratio = 0.0
+        for stride in [1, 3, 9, 27, 81, 243]:
+            dx = xs[stride] - xs[0]
+            ratio = np.max(np.abs(ys[stride:] - ys[:-stride])) / (dx ** beta)
+            max_ratio = max(max_ratio, ratio)
+        print(f"Max Holder ratio ({name}): {max_ratio:.4f}")
+\end{pythoncode}
+  运行结果表明：胖 Cantor 集剩余长度指数逼近 $1 - \sum_{k=1}^\infty 2^{k-1} 4^{-k} = 1 - \frac{1}{2} = 0.5$；而在 $\alpha = \ln 2 / \ln 3$ 处 H\"older 比值稳定受限于 $1.0 \le 2.0$，一旦取 $\beta = 0.8 > \alpha$，细网格上的比值便随步长缩小迅速飙升。
+\end{solution}
+
+% ============================================================================
+\section*{第 2 章}
+
+\begin{solution}[2.1]
+  \textbf{证明 $f$ 是同胚}：只需证 $f$ 为闭映射（即任意闭集 $F \subseteq X$ 的像 $f(F)$ 在 $Y$ 中闭，等价于 $(f^{-1})^{-1}(F)$ 闭，从而 $f^{-1}$ 连续）。设 $F \subseteq X$ 为闭集。因 $X$ 紧致，闭子集 $F$ 亦紧致（任意开覆盖补上 $X \setminus F$ 得 $X$ 的开覆盖，抽有限子覆盖后去掉 $X \setminus F$）。因 $f$ 连续，紧集之像 $f(F)$ 在 $Y$ 中紧致。最后，因 $Y$ 是 Hausdorff 空间，紧子集 $f(F)$ 必为闭集（对任一 $y \notin f(F)$，用 Hausdorff 分离 $y$ 与 $f(F)$ 中每一点，借紧性取有限交即得 $y$ 的不交开邻域）。因此 $f^{-1}$ 连续，$f$ 是同胚。
+
+  \textbf{反例}：(1) 去掉“$X$ 紧致”：半开区间到圆周的连续双射 $e : [0, 1) \to S^1,\, t \mapsto e^{2\pi i t}$ 逆映射在 $z=1$ 处不连续（见卷一·例~1.12）。(2) 去掉“$Y$ 是 Hausdorff”：取含两点的有限集 $X = \{0, 1\}$，源赋予离散拓扑（有限故紧致），目标赋予平凡拓扑 $\{\emptyset, X\}$（非 Hausdorff），恒等映射 $\id_X$ 为连续双射但逆不连续。
+\end{solution}
+
+\begin{solution}[2.2]
+  反证。假设对任意 $n \ge 1$ 均存在子集 $A_n \subseteq K$ 满足 $\diam(A_n) < 1/n$ 且 $A_n$ 不含于 $\mathcal{U}$ 中任何一个开集。任选点 $x_n \in A_n$。因 $(K, d)$ 为紧致度量空间（等价于序列紧致），存在收敛子列 $x_{n_k} \to x^* \in K$。因 $\mathcal{U}$ 覆盖 $K$，存在开集 $U_0 \in \mathcal{U}$ 使 $x^* \in U_0$，进而存在半径 $r > 0$ 使开球 $B_r(x^*) \subseteq U_0$。选取充分大的 $k$ 使 $d(x_{n_k}, x^*) < r/2$ 且 $1/n_k < r/2$。则对任意 $y \in A_{n_k}$，有
+  \[
+    d(y, x^*) \le d(y, x_{n_k}) + d(x_{n_k}, x^*) < \frac{1}{n_k} + \frac{r}{2} < r,
+  \]
+  从而 $A_{n_k} \subseteq B_r(x^*) \subseteq U_0$，与 $A_{n_k}$ 的选取矛盾！故必存在 Lebesgue 数 $\delta > 0$。
+\end{solution}
+
+\begin{solution}[2.3]
+  反证。假设非空无孤立点的完备度量空间 $(X, d)$ 是可数集，枚举为 $X = \{x_1, x_2, \dots\}$。对每个 $n \ge 1$，单点集 $\{x_n\}$ 是闭集，故 $U_n \coloneqq X \setminus \{x_n\}$ 是开集。又因为 $x_n$ 不是孤立点，任何包含 $x_n$ 的非空开球都必含异于 $x_n$ 的点，因此 $U_n$ 在 $X$ 中稠密！由 Baire 纲定理（定理~\ref{thm:ch2-baire}），可数个稠密开集之交 $\bigcap_{n=1}^\infty U_n$ 必须在 $X$ 中稠密（特别地非空）。然而
+  \[
+    \bigcap_{n=1}^{\infty} U_n = X \setminus \bigcup_{n=1}^{\infty} \{x_n\} = \emptyset,
+  \]
+  与 $X \neq \emptyset$ 矛盾！故 $X$ 必不可数。
+\end{solution}
+
+\begin{solution}[2.4]
+  我们逐条检验 Arzel\`a--Ascoli 定理（定理~\ref{thm:ch2-arzela-ascoli}）在紧致度量空间 $K = [0, 1]$ 上的两个条件：
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{一致有界}：由题设直接有 $\sup_n \|f_n\|_\infty \le M < \infty$。
+    \item \textbf{一致等度连续}：对任意 $n \ge 1$ 与任意 $x, y \in [0, 1]$（不妨设 $y \le x$），利用微积分基本定理与 Cauchy--Schwarz 不等式估算：
+    \[
+      |f_n(x) - f_n(y)| = \left|\int_y^x f_n'(t)\,\dd t\right| \le \left(\int_y^x 1^2\,\dd t\right)^{1/2} \left(\int_y^x |f_n'(t)|^2\,\dd t\right)^{1/2} \le \sqrt{C}\,|x - y|^{1/2}.
+    \]
+    故对任意 $\varepsilon > 0$，取 $\delta \coloneqq \varepsilon^2 / (C + 1) > 0$（完全与 $n$ 及 $x, y$ 无关），只要 $|x - y| < \delta$ 即有 $|f_n(x) - f_n(y)| < \varepsilon$。
+  \end{enumerate}
+  由定理~\ref{thm:ch2-arzela-ascoli}，族 $\{f_n\}$ 在 $C([0, 1], \R)$ 中相对紧，因而必含一致收敛子列。
+\end{solution}
+
+\begin{solution}[2.5]
+  \textbf{(a) 三角多项式在 $C(\T, \C)$ 中的稠密性。}
+  将一维环面 $\T = \R/\Z$ 同胚等同于紧致 Hausdorff 空间 $S^1 = \{z \in \C \mid |z| = 1\}$（借助 $[x] \mapsto e^{2\pi i x}$）。三角多项式集合 $\mathcal{A} = \operatorname{span}_\C\{e^{2\pi i k x} \mid k \in \Z\}$ 显然包含常函数 $1$（$k=0$），且由 $e^{2\pi i k x} e^{2\pi i \ell x} = e^{2\pi i (k+\ell)x}$ 构成复子代数。若 $x, y \in \T$ 不等，则 $e^{2\pi i x} \neq e^{2\pi i y}$，故 $\mathcal{A}$ 分离点。最关键地，对任意 $\sum c_k e^{2\pi i k x} \in \mathcal{A}$，其复共轭 $\sum \overline{c_k} e^{2\pi i (-k) x}$ 仍属 $\mathcal{A}$，即 $\mathcal{A}$ \textbf{对复共轭封闭}！按复数版 Stone--Weierstrass 定理（拆分为实部与虚部应用定理~\ref{thm:ch2-stone-weierstrass}），立得 $\overline{\mathcal{A}} = C(\T, \C)$。
+
+  \textbf{(b) Hausdorff 矩唯一性。}
+  由线性性，题设蕴含对一切实多项式 $p(x)$ 均有 $\int_0^1 p(x) f(x)\,\dd x = 0$。由 Weierstrass 逼近定理（定理~\ref{thm:ch2-stone-weierstrass} 在 $K = [0, 1]$ 上取多项式代数），存在多项式列 $(p_n)$ 在 $[0, 1]$ 上一致收敛于 $f$。于是
+  \[
+    \int_0^1 f(x)^2\,\dd x = \lim_{n\to\infty} \int_0^1 p_n(x) f(x)\,\dd x = 0.
+  \]
+  因 $f^2 \ge 0$ 连续，若存在 $x_0 \in [0, 1]$ 使 $f(x_0)^2 > 0$，则由连续性在某非空子区间上 $f(x)^2 \ge \frac{1}{2}f(x_0)^2 > 0$，积分必严格大于 $0$，矛盾！故 $f \equiv 0$。
+\end{solution}
+
+\begin{solution}[2.6]
+  下面给出完整的 Python 验证代码：
+\begin{pythoncode}
+import numpy as np
+from math import comb
+
+def bernstein_sin_rate() -> None:
+    xs = np.linspace(0.0, 1.0, 1001)
+    g = lambda t: np.sin(np.pi * t)
+    y_true = g(xs)
+    for n in [10, 20, 40, 80]:
+        bn = sum(
+            g(k / n) * comb(n, k) * (xs ** k) * ((1.0 - xs) ** (n - k))
+            for k in range(n + 1)
+        )
+        err = np.max(np.abs(bn - y_true))
+        # Voronovskaya 定理预测误差约 |g''(0.5)|/(8n) = pi\^{}2 / (8n)
+        print(f"n={n:2d}: err={err:.5f}, n*err={n * err:.4f} (pred {np.pi**2/8:.4f})")
+
+def compact_integral_operator_smoothing() -> None:
+    rng = np.random.default_rng(42)
+    m = 201
+    x = np.linspace(0.0, 1.0, m)
+    dx = x[1] - x[0]
+    K = np.exp(-np.abs(x[:, None] - x[None, :]))
+    # 梯形求积权重
+    w = np.full(m, dx)
+    w[0] *= 0.5
+    w[-1] *= 0.5
+    max_lip = 0.0
+    for _ in range(50):
+        # 随机粗糙有界函数 f, ||f||\_inf <= 1
+        f = rng.choice([-1.0, 1.0], size=m)
+        Tf = K @ (w * f)
+        lip = np.max(np.abs(np.diff(Tf))) / dx
+        max_lip = max(max_lip, lip)
+    print(f"Empirical max Lipschitz constant of Tf over 50 rough inputs: {max_lip:.4f} (<= 1.0)")
+
+if __name__ == "__main__":
+    bernstein_sin_rate()
+    compact_integral_operator_smoothing()
+\end{pythoncode}
+  数值实验印证：$n \cdot \|B_n(\sin\pi x) - \sin\pi x\|_\infty \to \pi^2/8 \approx 1.2337$（严格 $O(n^{-1})$ 收敛）；且对一切满足 $\|f\|_\infty \le 1$ 的任意粗糙函数，由核函数满足 $|e^{-|x_1-y|} - e^{-|x_2-y|}| \le |x_1 - x_2|$，积分像 $Tf$ 自动满足一致 $1$-Lipschitz 等度连续性，构成 Arzel\`a--Ascoli 相对紧集。
+\end{solution}
+
+% ============================================================================
+\section*{第 3 章}
+
+\begin{solution}[3.1]
+  设 $S \coloneqq T^m$ 是压缩映射。因 $(X, d)$ 非空完备，由 Banach 压缩映射原理（定理~\ref{thm:ch3-banach-fp}），$S$ 在 $X$ 中存在唯一不动点 $x^* \in X$，即 $T^m(x^*) = x^*$。考察点 $T(x^*)$：
+  \[
+    S\bigl(T(x^*)\bigr) = T^m\bigl(T(x^*)\bigr) = T\bigl(T^m(x^*)\bigr) = T(x^*),
+  \]
+  故 $T(x^*)$ 也是 $S = T^m$ 的不动点！由 $S$ 的不动点唯一性，立得 $T(x^*) = x^*$，即 $x^*$ 是 $T$ 的不动点。最后，若 $y^*$ 是 $T$ 的任意不动点，则反复作用 $T$ 得 $T^m(y^*) = y^*$，即 $y^*$ 必为 $S$ 的不动点，从而 $y^* = x^*$。故 $T$ 有唯一不动点。
+\end{solution}
+
+\begin{solution}[3.2]
+  在 $X \times X$ 上赋予乘积范数 $\|(h, k)\| \coloneqq \|h\|_X + \|k\|_X$。对任意 $(u, v), (h, k) \in X \times X$，展开双线性映射 $B$ 得
+  \[
+    B(u + h, v + k) - B(u, v) = \underbrace{B(u, k) + B(h, v)}_{A_{u,v}(h, k)} + B(h, k).
+  \]
+  显然 $A_{u,v}(h, k) \coloneqq B(u, k) + B(h, v)$ 关于 $(h, k)$ 线性，且 $\|A_{u,v}(h, k)\|_Y \le C(\|u\|_X + \|v\|_X)\|(h, k)\|$，故 $A_{u,v} \in \mathcal{B}(X \times X, Y)$。余项满足
+  \[
+    \|B(h, k)\|_Y \le C \|h\|_X \|k\|_X \le C \|(h, k)\|^2 = o\bigl(\|(h, k)\|\bigr),
+  \]
+  故 $B$ 处处 Fr\'echet 可微且 $DB(u, v)[h, k] = B(u, k) + B(h, v)$。
+
+  进一步观察映射 $(u, v) \mapsto DB(u, v)$ 本身是 $X \times X \to \mathcal{B}(X \times X, Y)$ 的\textbf{有界线性映射}！有界线性算子的 Fr\'echet 导数恒等于其自身，因此对任意方向 $(h_1, k_1), (h_2, k_2) \in X \times X$ 有常值对称二阶导数
+  \[
+    D^2 B(u, v)\bigl[(h_1, k_1),\, (h_2, k_2)\bigr] = B(h_1, k_2) + B(h_2, k_1).
+  \]
+  因 $D^2 B$ 与 $(u, v)$ 无关，其导数 $D^3 B \equiv 0$（所有更高阶导数亦恒为零），故 $B \in C^\infty(X \times X, Y)$。
+\end{solution}
+
+\begin{solution}[3.3]
+  在 Banach 空间 $C([0, 1])$ 上定义 Volterra 积分算子
+  \[
+    (Tu)(t) \coloneqq g(t) + \mu \int_0^t k(t, s)\,u(s)\,\dd s.
+  \]
+  记 $M \coloneqq \sup_{(t,s)\in[0,1]^2} |k(t, s)| < \infty$。任给 $\mu \in \R$，选取加权参数 $\lambda \coloneqq 2|\mu|M + 1 > 0$，并在 $C([0, 1])$ 上赋予等价完备 Bielecki 范数 $\|u\|_\lambda \coloneqq \sup_{t \in [0, 1]} e^{-\lambda t} |u(t)|$。对任意 $u, v \in C([0, 1])$ 与 $t \in [0, 1]$，有
+  \begin{align*}
+    |(Tu)(t) - (Tv)(t)|
+    &\le |\mu| M \int_0^t |u(s) - v(s)|\,\dd s \\
+    &\le |\mu| M \|u - v\|_\lambda \int_0^t e^{\lambda s}\,\dd s
+    = \frac{|\mu| M}{\lambda}\bigl(e^{\lambda t} - 1\bigr)\|u - v\|_\lambda \\
+    &\le \frac{|\mu| M}{2|\mu|M + 1} e^{\lambda t} \|u - v\|_\lambda \le \frac{1}{2} e^{\lambda t} \|u - v\|_\lambda.
+  \end{align*}
+  两边同乘 $e^{-\lambda t}$ 并对 $t \in [0, 1]$ 取上确界，得 $\|Tu - Tv\|_\lambda \le \frac{1}{2}\|u - v\|_\lambda$。由 Banach 压缩映射原理（定理~\ref{thm:ch3-banach-fp}），方程 $u = Tu$ 对任意 $\mu \in \R$ 均存在唯一连续解。
+\end{solution}
+
+\begin{solution}[3.4]
+  任取 $y \in C$。因 $C$ 凸，对任意 $t \in (0, 1]$ 点 $x_t \coloneqq (1-t)x_0 + t y = x_0 + t(y - x_0)$ 均落入 $C$ 中。由 $x_0$ 为 $f|_C$ 的局部极小点，存在 $\delta > 0$ 使当 $t \in (0, \delta)$ 时 $\|x_t - x_0\| = t\|y - x_0\|$ 充分小且 $f(x_0 + t(y - x_0)) \ge f(x_0)$。两边除以 $t > 0$ 并利用 Fr\'echet 可微性令 $t \to 0^+$：
+  \[
+    Df(x_0)[y - x_0] = \lim_{t \to 0^+} \frac{f(x_0 + t(y - x_0)) - f(x_0)}{t} \ge 0.
+  \]
+  特别地，若 $x_0 \in \intr(C)$，则存在 $r > 0$ 使 $B_r(x_0) \subseteq C$。对任意 $h \in X \setminus \{0\}$，令 $\varepsilon = \frac{r}{2\|h\|}$，则 $y_\pm \coloneqq x_0 \pm \varepsilon h \in C$。分别代入变分不等式得 $\pm \varepsilon Df(x_0)[h] \ge 0$，从而 $Df(x_0)[h] = 0$ 对一切 $h \in X$ 成立，即 $Df(x_0) = 0$。
+\end{solution}
+
+\begin{solution}[3.5]
+  对称矩阵空间 $\mathrm{Sym}_n(\R)$ 是有限维欧氏空间，映射 $F(A, v, \lambda) = (Av - \lambda v,\; \|v\|_2^2 - 1)$ 为二次多项式映射，显然 $C^\infty$ 且 $F(A_0, v_0, \lambda_0) = (0, 0)$。
+
+  \textbf{第一步：检验偏导数 $D_{(v,\lambda)} F(A_0, v_0, \lambda_0)$ 可逆。}
+  对增量 $(w, \mu) \in \R^n \times \R$，计算得线性算子
+  \[
+    L(w, \mu) \coloneqq D_{(v,\lambda)} F(A_0, v_0, \lambda_0)[w, \mu] = \bigl((A_0 - \lambda_0 I)w - \mu v_0,\; 2 v_0^\top w\bigr).
+  \]
+  因 $L$ 是有限维空间 $\R^n \times \R$ 到自身的线性映射，只需证 $\ker L = \{0\}$。设 $L(w, \mu) = (0, 0)$，即 $(A_0 - \lambda_0 I)w = \mu v_0$ 且 $v_0^\top w = 0$。将第一式左乘 $v_0^\top$，由 $A_0^\top = A_0$ 与 $A_0 v_0 = \lambda_0 v_0$ 得 $v_0^\top (A_0 - \lambda_0 I) = 0$，从而
+  \[
+    0 = v_0^\top(A_0 - \lambda_0 I)w = \mu\, v_0^\top v_0 = \mu \implies \mu = 0.
+  \]
+  代回得 $(A_0 - \lambda_0 I)w = 0$。因为 $\lambda_0$ 是\textbf{单特征值}，$\ker(A_0 - \lambda_0 I) = \operatorname{span}\{v_0\}$，故 $w = c v_0$；再结合 $0 = v_0^\top w = c \|v_0\|_2^2 = c$，立得 $w = 0$！于是 $L \in \mathrm{GL}(\R^n \times \R)$。
+
+  \textbf{第二步：应用隐函数定理与推导 Hellmann--Feynman 公式。}
+  由隐函数定理（定理~\ref{thm:ch3-implicit} 及其 $C^\infty$ 推广），在 $A_0$ 的某邻域内存在唯一的 $C^\infty$ 隐映射 $A \mapsto (v(A), \lambda(A))$ 满足 $A v(A) = \lambda(A) v(A)$ 与 $\|v(A)\|_2 = 1$。对恒等式 $A v(A) = \lambda(A) v(A)$ 在 $A_0$ 处沿对称方向 $H \in \mathrm{Sym}_n(\R)$ 取 Fr\'echet 导数：
+  \[
+    H v_0 + A_0\, Dv(A_0)[H] = \bigl(D\lambda(A_0)[H]\bigr) v_0 + \lambda_0\, Dv(A_0)[H].
+  \]
+  移项整理为 $H v_0 + (A_0 - \lambda_0 I) Dv(A_0)[H] = (D\lambda(A_0)[H]) v_0$，两边左乘 $v_0^\top$ 并再次利用 $v_0^\top (A_0 - \lambda_0 I) = 0$ 与 $v_0^\top v_0 = 1$，立即消去未知的特征向量导数项 $Dv(A_0)[H]$，得出
+  \[
+    D\lambda(A_0)[H] = v_0^\top H v_0.
+  \]
+\end{solution}
+
+\begin{solution}[3.6]
+  下面给出完整的 Python 验证脚本：
+\begin{pythoncode}
+import numpy as np
+
+def demo_hellmann_feynman() -> None:
+    rng = np.random.default_rng(2026)
+    M = rng.standard_normal((5, 5))
+    A0 = 0.5 * (M + M.T)
+    P = rng.standard_normal((5, 5))
+    H = 0.5 * (P + P.T)
+    evals, evecs = np.linalg.eigh(A0)
+    v0 = evecs[:, -1]  # 最大特征值对应单位特征向量
+    hf_deriv = float(v0 @ H @ v0)
+    eps = 1e-6
+    lam_plus = np.linalg.eigvalsh(A0 + eps * H)[-1]
+    lam_minus = np.linalg.eigvalsh(A0 - eps * H)[-1]
+    fd_deriv = (lam_plus - lam_minus) / (2.0 * eps)
+    print(f"Hellmann-Feynman: {hf_deriv:.12f}, FD: {fd_deriv:.12f}, diff={abs(hf_deriv-fd_deriv):.2e}")
+
+def demo_newton_fractal_stats() -> None:
+    roots = np.exp(2j * np.pi * np.arange(3) / 3.0)
+    grid = np.linspace(-1.5, 1.5, 121)
+    X, Y = np.meshgrid(grid, grid)
+    Z = X + 1j * Y
+    iters = np.zeros(Z.shape, dtype=int)
+    active = np.ones(Z.shape, dtype=bool)
+    for k in range(1, 35):
+        z_cur = Z[active]
+        # 避开导数为零的原点奇点
+        safe = np.abs(z_cur) > 1e-12
+        z_next = z_cur.copy()
+        z_next[safe] = z_cur[safe] - (z_cur[safe] ** 3 - 1.0) / (3.0 * z_cur[safe] ** 2)
+        Z[active] = z_next
+        dist = np.min(np.abs(Z[..., None] - roots[None, None, :]), axis=-1)
+        newly_done = active & (dist < 1e-8)
+        iters[newly_done] = k
+        active &= ~newly_done
+    basin = np.argmin(np.abs(Z[..., None] - roots[None, None, :]), axis=-1)
+    counts = [int(np.sum((basin == r) & (iters > 0))) for r in range(3)]
+    print(f"Basin counts (3 roots): {counts}, avg iters={iters[iters>0].mean():.2f}, max={iters.max()}")
+
+if __name__ == "__main__":
+    demo_hellmann_feynman()
+    demo_newton_fractal_stats()
+\end{pythoncode}
+  实验结果表明：Hellmann--Feynman 隐式微分公式与中心差分在 $\varepsilon = 10^{-6}$ 下吻合至 $10^{-11}$ 量级（无需任何特征向量求导！）；而在 $z^3 - 1 = 0$ 的复平面 Newton 迭代中，三块收敛吸引域按三重旋转对称均分网格，但在任意两块吸引域交界处总紧邻第三块吸引域（Wada 湖分形边界），迭代步数在边界附近剧烈发散。
+\end{solution}

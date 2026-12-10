@@ -81,6 +81,32 @@ const KATEX_MACROS: Record<string, string> = {
   '\\Q': '\\mathbb{Q}',
   '\\R': '\\mathbb{R}',
   '\\C': '\\mathbb{C}',
+  '\\T': '\\mathbb{T}',
+  '\\K': '\\mathbb{K}',
+  '\\E': '\\mathbb{E}',
+  '\\Prob': '\\mathbb{P}',
+  '\\Var': '\\operatorname{Var}',
+  '\\Cov': '\\operatorname{Cov}',
+  '\\supp': '\\operatorname{supp}',
+  '\\esssup': '\\operatorname*{ess\\,sup}',
+  '\\WF': '\\operatorname{WF}',
+  '\\Loc': '\\mathrm{loc}',
+  '\\dd': '\\mathrm{d}',
+  '\\diam': '\\operatorname{diam}',
+  '\\dist': '\\operatorname{dist}',
+  '\\osc': '\\operatorname{osc}',
+  '\\cl': '\\operatorname{cl}',
+  '\\intr': '\\operatorname{int}',
+  '\\Lip': '\\operatorname{Lip}',
+  '\\BV': '\\mathrm{BV}',
+  '\\BMO': '\\mathrm{BMO}',
+  '\\Sch': '\\mathcal{S}',
+  '\\cHaus': '\\mathbf{cHaus}',
+  '\\Unif': '\\mathbf{Unif}',
+  '\\Ban': '\\mathbf{Ban}',
+  '\\Hilb': '\\mathbf{Hilb}',
+  '\\fint': '\\overline{\\int}',
+  '\\Subset': '\\subset\\subset',
   '\\xlongequal': '\\overset{#1}{=}',
   '\\qedhere': ''
 }
@@ -118,6 +144,7 @@ export default defineConfig({
       // 使用 KaTeX 渲染公式，并在外层加 v-pre 避免 Vue 模板编译器遍历巨量数学 DOM 节点
       md.use(katex, {
         delimiters: 'dollars',
+        output: 'html',
         throwOnError: false,
         strict: false,
         macros: KATEX_MACROS
@@ -160,16 +187,17 @@ export default defineConfig({
       {
         text: '全书统筹',
         items: [
+          { text: '总前言', link: '/guide/preface' },
           { text: '六卷蓝图与依赖图', link: '/guide/roadmap' },
           { text: '全六卷原典总库', link: '/guide/sources' },
           { text: '写作与排版规范', link: '/guide/style-guide' }
         ]
       },
       { text: '第一卷·范畴论', link: '/vol1/' },
+      { text: '第二卷·分析学', link: '/vol2/' },
       {
-        text: '后五卷蓝本',
+        text: '后四卷蓝本',
         items: [
-          { text: '第二卷·超级分析学', link: '/vol2/' },
           { text: '第三卷·超级代数学', link: '/vol3/' },
           { text: '第四卷·超级几何学', link: '/vol4/' },
           { text: '第五卷·超级计算理论', link: '/vol5/' },
