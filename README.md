@@ -69,3 +69,14 @@ super-math/
 # 输出单栏精读版 PDF
 .\build.ps1 -Volume vol1 -SingleColumn
 ```
+
+## 在线阅读站点（VitePress + GitHub Pages）
+
+仓库内置 [`site/`](./site/) 静态文档工程，由 [`site/scripts/sync-docs.mjs`](./site/scripts/sync-docs.mjs) 自动汇总全书统筹文档、六卷 `markdown/` 正文与成品 PDF（不向 Git 提交重复副本），推送 `main` 后由 [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml) 自动构建并发布至 GitHub Pages（`https://minsecrus.github.io/super-math/`）。
+
+```powershell
+cd site
+npm install
+npm run dev      # 自动汇总六卷 Markdown 并启动本地预览
+npm run build    # 构建生产站点至 site/.vitepress/dist
+```
