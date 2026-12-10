@@ -1,8 +1,8 @@
 # 第四卷《超级几何学》开放获取原典归档清单（MANIFEST）
 
-> 说明：为控制 Git 仓库体积并尊重第三方版权边界，`sources/*.pdf` 与 `sources_txt/*.txt` 已加入根目录 `.gitignore`。本清单记录本卷已归档的 **18 部官方开放获取原典**（共 4,325 页，64.5 MB，覆盖全部清单条目并已提取全文索引至 [`../sources_txt/INDEX.md`](../sources_txt/INDEX.md)），便于在任意机器复现本地参考库。
+> 说明：为控制 Git 仓库体积并尊重第三方版权边界，`sources/*.pdf` 与 `sources_txt/*.txt` 已加入根目录 `.gitignore`。本清单记录本卷已归档的 **23 部官方开放获取原典**（共 5,259 页，83.9 MB，覆盖全部清单条目并已提取全文索引至 [`../sources_txt/INDEX.md`](../sources_txt/INDEX.md)），便于在任意机器复现本地参考库。
 
-## 已归档主干原典（18 部）
+## 已归档主干原典（23 部）
 
 | 本地文件名 | 作者与书名 | 页数 / 体积 | 官方开放获取来源 |
 | :--- | :--- | :---: | :--- |
@@ -24,3 +24,8 @@
 | `demailly_complex_analytic_geometry.pdf` | Jean-Pierre Demailly — *Complex Analytic and Differential Geometry* | 455 pp / 3.39 MB | [Institut Fourier Open Content Book](https://www-fourier.univ-grenoble-alpes.fr/~demailly/manuscripts/agbook.pdf)（经 Wayback 镜像核校） |
 | `crane_discrete_differential_geometry.pdf` | Keenan Crane — *Discrete Differential Geometry: An Applied Introduction* | 174 pp / 3.64 MB | [CMU 作者主页](https://www.cs.cmu.edu/~kmcrane/Projects/DDG/paper.pdf) |
 | `dey_wang_computational_topology.pdf` | Tamal K. Dey & Yusu Wang — *Computational Topology for Data Analysis* | 375 pp / 18.83 MB | [Purdue 作者主页](https://www.cs.purdue.edu/homes/tamaldey/book/CTDAbook/CTDAbook.pdf) |
+| `alexander_kapovitch_petrunin_alexandrov.pdf` | Stephanie Alexander, Vitali Kapovitch & Anton Petrunin — *Alexandrov Geometry: Foundations* (AMS GSM 236) | 301 pp / 2.69 MB | [`arXiv:1903.08539`](https://arxiv.org/pdf/1903.08539) |
+| `lott_villani_ricci_ot.pdf` | John Lott & Cédric Villani — *Ricci Curvature for Metric-Measure Spaces via Optimal Transport* | 81 pp / 0.82 MB | [`arXiv:math/0412127`](https://arxiv.org/pdf/math/0412127) |
+| `hess_rational_homotopy.pdf` | Kathryn Hess — *Rational Homotopy Theory: A Brief Introduction* | 28 pp / 0.31 MB | [`arXiv:math/0604626`](https://arxiv.org/pdf/math/0604626) |
+| `martelli_geometric_topology.pdf` | Bruno Martelli — *An Introduction to Geometric Topology* | 494 pp / 15.29 MB | [`arXiv:1610.02592`](https://arxiv.org/pdf/1610.02592) |
+| `hom_heegaard_floer.pdf` | Jennifer Hom — *Lecture Notes on Heegaard Floer Homology* (PCMI 2019) | 30 pp / 0.34 MB | [`arXiv:2008.01836`](https://arxiv.org/pdf/2008.01836) |

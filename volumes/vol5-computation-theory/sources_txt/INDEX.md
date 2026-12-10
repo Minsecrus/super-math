@@ -274,6 +274,63 @@
     L14024: Borůvka’s Algorithm (p.279)
     L14115: Jarník’s (“Prim’s”) Algorithm (p.281)
 
+## evans_kolesnikov_rosulek_mpc.txt (6985 lines)
+
+  L180: Introduction (p.6)
+    L203: Outsourced Computation (p.7)
+    L241: Multi-Party Computation (p.8)
+    L278: MPC Applications (p.9)
+    L507: Overview (p.15)
+  L542: Defining Multi-Party Computation (p.16)
+    L542: Notations and Conventions (p.16)
+    L602: Basic Primitives (p.18)
+    L683: Security of Multi-Party Computation (p.20)
+    L1017: Specific Functionalities of Interest (p.29)
+    L1120: Further Reading (p.32)
+  L1156: Fundamental MPC Protocols (p.33)
+    L1195: Yao's Garbled Circuits Protocol (p.34)
+    L1387: Goldreich-Micali-Wigderson (GMW) Protocol (p.38)
+    L1637: BGW protocol (p.43)
+    L1726: MPC From Preprocessed Multiplication Triples (p.45)
+    L1834: Constant-Round Multi-Party Computation: BMR (p.48)
+    L1996: Information-Theoretic Garbled Circuits (p.51)
+    L2161: Oblivious Transfer (p.55)
+    L2353: Custom Protocols (p.60)
+    L2502: Further Reading (p.64)
+  L2567: Implementation Techniques (p.66)
+    L2590: Less Expensive Garbling (p.67)
+    L2961: Optimizing Circuits (p.75)
+    L3143: Protocol Execution (p.80)
+    L3295: Programming Tools (p.84)
+    L3370: Further Reading (p.86)
+  L3463: Oblivious Data Structures (p.88)
+    L3486: Tailored Oblivious Data Structures (p.89)
+    L3687: RAM-Based MPC (p.93)
+    L3724: Tree-Based RAM-MPC (p.94)
+    L3838: Square-Root RAM-MPC (p.97)
+    L3916: Floram (p.99)
+    L4047: Further Reading (p.102)
+  L4069: Malicious Security (p.103)
+    L4069: Cut-and-Choose (p.103)
+    L4256: Input Recovery Technique (p.108)
+    L4329: Batched Cut-and-Choose (p.110)
+    L4363: Gate-level Cut-and-Choose: LEGO (p.111)
+    L4490: Zero-Knowledge Proofs (p.114)
+    L4598: Authenticated Secret Sharing: BDOZ and SPDZ (p.117)
+    L4799: Authenticated Garbling (p.122)
+    L4967: Further Reading (p.125)
+  L5037: Alternative Threat Models (p.127)
+    L5059: Honest Majority (p.128)
+    L5211: Asymmetric Trust (p.132)
+    L5284: Covert Security (p.134)
+    L5444: Publicly Verifiable Covert (PVC) Security (p.138)
+    L5596: Reducing Communication in Cut-and-Choose Protocols (p.142)
+    L5634: Trading Off Leakage for Efficiency (p.143)
+    L5748: Further Reading (p.146)
+  L5839: Conclusion (p.149)
+  L5937: Acknowledgements (p.152)
+  L6025: References (p.155)
+
 ## flajolet_sedgewick_analytic_combinatorics.txt (60293 lines)
 
   L11: 78153 Le Chesnay
@@ -282,6 +339,97 @@
   L370: Appendix B.
   L397: Appendix C.
   L423: Preface
+
+## goldreich_property_testing.txt (23938 lines)
+
+  L10: Preface
+  L156: 5.2 Dictator
+  L161: 5.3 Junta
+  L198: Chapter 1: The Main Themes (Approximate Decision and Sub-linear Complexity).
+  L215: Chapter 2: Testing Linearity (Group Homomorphism).
+  L227: Chapter 3:
+  L241: Chapter 4: Testing Monotonicity.
+  L258: Chapter 5: Testing Dictatorships, Juntas, and Monomials.
+  L275: Chapter 6: Testing by Implicit Sampling.
+  L282: Chapter 7: Lower Bounds Techniques.
+  L307: Chapter 8: Testing Graph Properties in the Dense Graph Model.
+  L321: Chapter 9:
+  L339: Chapter 10: Testing Graph Properties in the General Graph Model.
+  L366: Chapter 11: Testing Properties of Distributions.
+  L380: Chapter 12: Ramiﬁcations and related topics.
+  L387: Chapter 13: Locally Testable Codes and Proofs.
+  L402: Appendix A: Probabilistic Preliminaries.
+  L407: Appendix B: A Mini-Compendium of General Results.
+  L412: Appendix C: An Index of Speciﬁc Results.
+  L522: Contents
+  L525: Chapter Summaries
+  L907: 10 Testing Graph Properties in the General Graph Model
+  L923: 10.4 Using adjacency queries: the case of Bipartiteness
+  L932: 11 Testing Properties of Distributions
+  L958: 11.4 On the complexity of testing properties of distributions
+  L982: 13 Locally Testable Codes and Proofs
+  L1047: Bibliography
+  L1049: Index
+  L1110: 13.2 Concatenated codes
+  L1115: Chapter 1
+  L1131: Introduction
+  L2572: Part 2 holds even if the tested function is guaranteed to be a permutation.
+  L2785: Chapter 2
+  L3135: Chapter 3
+  L4334: Chapter 4
+  L4652: Part 1]). For example, for f(x) = 1 −x1 it holds that δM(f) = 0.5 and ρ(f) = 1/ℓ.
+  L5554: Chapter 5
+  L6885: Chapter 6
+  L7517: Chapter 7
+  L8858: Chapter 8
+  L11444: Chapter 9
+  L14370: Chapter 10
+  L16190: Chapter 11
+  L18780: Chapter 12
+  L19756: Chapter 13
+  L21690: Appendix A
+  L22777: Appendix B
+  L22902: Appendix C
+
+## gottesman_qec.txt (19410 lines)
+
+  L7: Contents
+  L154: 10 Everyone Makes Mistakes: Basics Of Fault Tolerance
+  L161: 11 If Only It Were So Easy: Transversal Gates
+  L166: 11.3 Transversal Gates for the 7-Qubit Code
+  L173: 12.2 Shor Error Correction
+  L191: 14.1 Adversarial Errors
+  L198: 14.7 Concatenation and the Threshold Theorem
+  L200: 15 Now Hold On Just a Second: Assumptions Re-Examined
+  L206: 15.5 Parallelism and Timing
+  L215: 16.2 Fault Tolerance for Polynomial Codes
+  L217: 16.3 More General Notions of Fault Tolerance
+  L219: 16.4 Upper Bounds on Fault Tolerance
+  L232: 17.6 Error Mitigation
+  L234: 18 Wholesale Error Correction: Channel Capacity
+  L241: 20 It Certainly Helps If You Look At Things The Right Way: Graph States
+  L243: 21 Uijt Dibqufs Jt B Tfdsfu:Quantum Error Correction and Quantum Cryptography
+  L245: 21.1 Quantum Key Distribution
+  L247: 21.2 Quantum Authentication
+  L265: Part I
+  L271: Chapter 1
+  L1475: Chapter 2
+  L2465: Chapter 3
+  L3475: Chapter 4
+  L4487: Chapter 5
+  L5146: Chapter 6
+  L6795: Chapter 7
+  L7967: Chapter 8
+  L9013: Chapter 9
+  L10158: Part II
+  L10164: Chapter 10
+  L10180: Part II is devoted to developing the theory of
+  L11128: Chapter 11
+  L12080: Chapter 12
+  L13771: Chapter 13
+  L14831: Chapter 14
+  L16777: Chapter 15
+  L19395: Chapter 16
 
 ## grs_essential_coding_theory.txt (28514 lines)
 
@@ -443,6 +591,95 @@
   L36728: 9780521872829c28_p699-716.pdf (p.720)
   L37688: 9780521872829c29_p717-736.pdf (p.738)
   L38710: 9780521872829-Ind_p737-754.pdf (p.758)
+
+## odonnell_boolean_functions.txt (24767 lines)
+
+  L284: Prefaces (p.9)
+  L395: List of Notation (p.13)
+  L829: Chapter 1. Boolean functions and the Fourier expansion (p.19)
+    L829: 1.1. On analysis of Boolean functions (p.19)
+    L859: 1.2. The ``Fourier expansion'': functions as multilinear polynomials (p.20)
+    L1075: 1.3. The orthonormal basis of parity functions (p.23)
+    L1245: 1.4. Basic Fourier formulas (p.25)
+    L1418: 1.5. Probability densities and convolution (p.28)
+    L1624: 1.6. Highlight: Almost linear functions and the BLR Test (p.31)
+    L1751: 1.7. Exercises and notes (p.33)
+  L2201: Chapter 2. Basic concepts and social choice (p.43)
+    L2201: 2.1. Social choice functions (p.43)
+    L2314: 2.2. Influences and derivatives (p.46)
+    L2459: 2.3. Total influence (p.49)
+    L2692: 2.4. Noise stability (p.53)
+    L2938: 2.5. Highlight: Arrow's Theorem (p.57)
+    L3186: 2.6. Exercises and notes (p.61)
+  L3666: Chapter 3. Spectral structure and learning (p.69)
+    L3666: 3.1. Low-degree spectral concentration (p.69)
+    L3747: 3.2. Subspaces and decision trees (p.71)
+    L3923: 3.3. Restrictions (p.74)
+    L4161: 3.4. Learning theory (p.78)
+    L4379: 3.5. Highlight: the Goldreich–Levin Algorithm (p.82)
+    L4525: 3.6. Exercises and notes (p.85)
+  L4923: Chapter 4. DNF formulas and small-depth circuits (p.93)
+    L4923: 4.1. DNF formulas (p.93)
+    L5035: 4.2. Tribes (p.96)
+    L5139: 4.3. Random restrictions (p.98)
+    L5247: 4.4. Håstad's Switching Lemma and the spectrum of DNFs (p.100)
+    L5430: 4.5. Highlight: LMN's work on constant-depth circuits (p.103)
+    L5597: 4.6. Exercises and notes (p.107)
+  L5827: Chapter 5. Majority and threshold functions (p.113)
+    L5827: 5.1. Linear threshold functions and polynomial threshold functions (p.113)
+    L6080: 5.2. Majority, and the Central Limit Theorem (p.118)
+    L6336: 5.3. The Fourier coefficients of Majority (p.121)
+    L6621: 5.4. Degree-1 weight (p.124)
+    L7061: 5.5. Highlight: Peres's Theorem and uniform noise stability (p.130)
+    L7288: 5.6. Exercises and notes (p.134)
+  L7765: Chapter 6. Pseudorandomness and F2-polynomials (p.143)
+    L7765: 6.1. Notions of pseudorandomness (p.143)
+    L8012: 6.2. F2-polynomials (p.148)
+    L8161: 6.3. Constructions of various pseudorandom functions (p.151)
+    L8448: 6.4. Applications in learning and testing (p.155)
+    L8727: 6.5. Highlight: Fooling F2-polynomials (p.160)
+    L9006: 6.6. Exercises and notes (p.163)
+  L9575: Chapter 7. Property testing, PCPPs, and CSPs (p.173)
+    L9575: 7.1. Dictator testing (p.173)
+    L9779: 7.2. Probabilistically Checkable Proofs of Proximity (p.178)
+    L10007: 7.3. CSPs and computational complexity (p.183)
+    L10322: 7.4. Highlight: Håstad's hardness theorems (p.190)
+    L10590: 7.5. Exercises and notes (p.195)
+  L11180: Chapter 8. Generalized domains (p.207)
+    L11180: 8.1. Fourier bases for product spaces (p.207)
+    L11398: 8.2. Generalized Fourier formulas (p.211)
+    L11757: 8.3. Orthogonal decomposition (p.216)
+    L11990: 8.4. p-biased analysis (p.220)
+    L12438: 8.5. Abelian groups (p.227)
+    L12540: 8.6. Highlight: Randomized decision tree complexity (p.229)
+    L12886: 8.7. Exercises and notes (p.235)
+  L13551: Chapter 9. Basics of hypercontractivity (p.247)
+    L13588: 9.1. Low-degree polynomials are reasonable (p.248)
+    L13809: 9.2. Small subsets of the hypercube are noise-sensitive (p.252)
+    L14105: 9.3. (2,q)- and (p,2)-hypercontractivity for a single bit (p.256)
+    L14312: 9.4. Two-function hypercontractivity and induction (p.259)
+    L14488: 9.5. Applications of hypercontractivity (p.262)
+    L14650: 9.6. Highlight: The Kahn–Kalai–Linial Theorem (p.264)
+    L14982: 9.7. Exercises and notes (p.270)
+  L15829: Chapter 10. Advanced hypercontractivity (p.283)
+    L15829: 10.1. The Hypercontractivity Theorem for uniformly random bits (p.283)
+    L16023: 10.2. Hypercontractivity of general random variables (p.287)
+    L16410: 10.3. Applications of general hypercontractivity (p.292)
+    L16746: 10.4. More on randomization/symmetrization (p.297)
+    L17284: 10.5. Highlight: General sharp threshold theorems (p.304)
+    L17857: 10.6. Exercises and notes (p.312)
+  L18625: Chapter 11. Gaussian space and Invariance Principles (p.327)
+    L18656: 11.1. Gaussian space and the Gaussian noise operator (p.328)
+    L19140: 11.2. Hermite polynomials (p.336)
+    L19448: 11.3. Borell's Isoperimetric Theorem (p.340)
+    L19613: 11.4. Gaussian surface area and Bobkov's Inequality (p.343)
+    L20092: 11.5. The Berry–Esseen Theorem (p.350)
+    L20514: 11.6. The Invariance Principle (p.357)
+    L20968: 11.7. Highlight: Majority Is Stablest Theorem (p.364)
+    L21414: 11.8. Exercises and notes (p.370)
+  L22654: Some tips (p.389)
+  L22689: Bibliography (p.391)
+  L24149: Index (p.413)
 
 ## openlogic_incompleteness_computability.txt (11985 lines)
 
@@ -665,6 +902,72 @@
     L15440: 10.2 The Miller--Rabin test (p.325)
     L15713: 10.3 Generating random primes using the Miller--Rabin test (p.329)
     L16164: 10.4 Factoring and computing Euler's phi function (p.338)
+
+## shpilka_yehudayoff_arithmetic_circuits.txt (6342 lines)
+
+  L246: Introduction (p.6)
+    L281: Basic Definitions (p.7)
+    L324: Arithmetic Complexity (p.8)
+    L464: Arithmetic Circuit Classes (p.11)
+    L516: Road Map (p.12)
+      L516: Structural Results (p.12)
+      L558: Lower Bounds for Arithmetic Circuits (p.13)
+      L608: Polynomial Identity Testing (p.14)
+      L608: Reconstruction of Arithmetic Circuits (p.14)
+    L653: Additional Reading (p.15)
+  L676: Structural Results (p.16)
+    L676: Universal Circuits (p.16)
+    L749: Homogenization (p.18)
+      L799: Multilinearization (p.19)
+    L853: Partial Derivatives (p.20)
+    L892: Depth Reduction (p.21)
+    L1152: Coping with Division Gates (p.26)
+    L1262: Discussion (p.28)
+  L1311: Lower Bounds (p.29)
+    L1311: Existence of Hard Zero-One Polynomials (p.29)
+    L1347: General Circuits and Formulas (p.30)
+    L1459: Monotone Circuits (p.32)
+    L1515: Noncommutative Computation (p.33)
+    L1611: Constant Depth Circuits (p.35)
+    L1955: Multilinear Circuits and Formulas (p.41)
+    L2362: Circuits with Bounded Coefficients (p.49)
+    L2406: Approaches for Proving Lower Bounds (p.50)
+      L2406: Rigidity (p.50)
+      L2447: Tensor Rank (p.51)
+      L2539: Elusive Functions (p.53)
+      L2598: Geometric Complexity Theory (p.54)
+      L2598: Sum-of-Squares Problem (p.54)
+    L2656: Natural Proofs for Arithmetic Circuits? (p.55)
+    L2702: Meta Lower Bounds (p.56)
+  L2789: Polynomial Identity Testing (p.58)
+    L2874: Generators and Hitting Sets (p.60)
+    L2912: Randomized Algorithms (p.61)
+      L2954: The Schwartz-Zippel Algorithm (p.62)
+      L2954: Time-Error Tradeoff (p.62)
+      L3085: The Agrawal-Biswass Algorithm (p.64)
+    L3179: PIT and Lower Bounds: Hardness-Randomness Tradeoffs (p.65)
+    L3405: Sparse Polynomials (p.70)
+    L3510: Noncommutative Formulas (p.72)
+      L3661: Randomized Noncommutative PIT Algorithms (p.74)
+    L3788: Depth-3 Circuits (p.76)
+      L3829: White-Box Algorithms (p.77)
+      L3892: Black-Box Algorithms (p.78)
+    L4086: Depth-4 Circuits (p.82)
+      L4140: Diagonal Circuits (p.83)
+      L4287: Multilinear (k) Circuits (p.84)
+    L4693: Read-Once Formulas (p.90)
+    L5036: Relation to Other Problems (p.96)
+      L5036: Polynomial Factorization (p.96)
+      L5166: Read-Once Testing (p.99)
+    L5208: Concluding remarks (p.100)
+  L5246: Reconstruction of Arithmetic Circuits (p.101)
+    L5279: Hardness of Reconstruction (p.102)
+    L5368: Interpolation of Sparse Polynomials (p.104)
+    L5415: Learning via Partial Derivative (p.105)
+    L5508: Reconstruction of Depth-3 Circuits (p.107)
+      L5549: The Case k=2 (p.108)
+      L5645: The Case of General k (p.110)
+    L5701: Concluding Remarks (p.111)
 
 ## smith_godels_theorems.txt (17974 lines)
 

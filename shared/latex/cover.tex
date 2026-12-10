@@ -1,0 +1,271 @@
+% ============================================================================
+% cover.tex — 《超级数学》（Super Math）全六卷总封面
+% 设计语言：瑞士极简黑白几何 × 对偶极性反转（C ↔ C^op）× 跨裂隙巨构排版
+% 用法：
+%   1) 独立编译预览：cd shared/latex && xelatex cover.tex && xelatex cover.tex
+%   2) 合订本引用：在主文档 \frontmatter\onecolumn 后 \input{shared/latex/cover}
+% ============================================================================
+\ifdefined\term\else
+  \def\smseriescoverstandalone{1}%
+  \ifdefined\catcompact\else\def\catcompact{1}\fi
+  \documentclass[UTF8,fontset=none,twocolumn,openany]{ctexbook}
+  \input{supermath-core.tex}
+  \input{macros-common.tex}
+  \hypersetup{
+    pdftitle={超级数学（Super Math）全六卷总封面},
+    pdfauthor={汇集诸家原著综合编订},
+    pdfsubject={超级数学, 范畴论, 分析学, 代数学, 几何学, 计算理论, 计算数学}
+  }
+  \begin{document}
+  \frontmatter
+  \onecolumn
+\fi
+
+% ----------------------------------------------------------------------------
+% 可复用宏：\smDrawSeriesCosmos{<ink>}{<paper>}{<pFaint>}{<pTexture>}{<pMid>}{<pStrong>}
+% 在局部坐标系 (0,0) = 构造枢轴 O(10.5cm, 10.6cm) 下绘制六卷统一星盘；
+% 通过正反两遍裁剪调用，在第一象限黑曜石巨构内实现亚像素级黑白极性反转。
+% ----------------------------------------------------------------------------
+\newcommand{\smDrawSeriesCosmos}[6]{%
+  % #1 = 主墨色 (black / white)
+  % #2 = 背景纸色 (white / black)
+  % #3 = 极淡构造线色 (black!12 / white!13)
+  % #4 = 扇区织体线色 (black!16 / white!17)
+  % #5 = 中等几何线色 (black!46 / white!50)
+  % #6 = 次强几何线色 (black!74 / white!80)
+
+  % === 第零层：完整精密星盘同心构造轨道 ===
+  % 外层网格相切大圆 r = 8.30cm（精确相切 2.2cm 与 18.8cm 瑞士纵线，完整闭合且零干涉大字与页脚）
+  \draw[#3, line width=0.38pt] (0,0) circle (8.30cm);
+  \draw[#3, line width=0.45pt] (0,0) circle (6.72cm);
+  \draw[#3, line width=0.38pt, dashed] (0,0) circle (3.95cm);
+  \draw[#3, line width=0.42pt] (0,0) circle (1.88cm);
+
+  % 瑞士精密星盘刻度环（r = 6.72cm，每 10° 细刻，每 30° 稍长）
+  \foreach \deg in {0,10,...,350} {
+    \pgfmathtruncatemacro{\ismajor}{mod(\deg,30)==0 ? 1 : 0}
+    \ifnum\ismajor=1
+      \draw[#5, line width=0.48pt] (\deg:6.54cm) -- (\deg:6.90cm);
+    \else
+      \draw[#3, line width=0.32pt] (\deg:6.63cm) -- (\deg:6.81cm);
+    \fi
+  }
+
+  % === 第一层：对角扇区双织体（卷三复周期格 Λ ↔ 卷六自适应有限元 FEM 网格） ===
+  % 右下扇区 [-60°, 0°] 环带 r ∈ [3.95, 5.80]：卷三复周期格 Λ = Zω₁ + Zω₂
+  \begin{scope}
+    \clip (0:3.95cm) arc (0:-60:3.95cm) -- (-60:5.80cm) arc (-60:0:5.80cm) -- cycle;
+    \foreach \j in {-7,...,2} {
+      \draw[#4, line width=0.36pt]
+        ({-1.0 + \j*0.40}, {\j*0.84}) -- ({8.0 + \j*0.40}, {\j*0.84});
+    }
+    \foreach \i in {0,...,9} {
+      \draw[#4, line width=0.36pt]
+        ({\i*0.94 - 3.0}, {-6.4}) -- ({\i*0.94 + 1.4}, {2.6});
+    }
+    \foreach \i in {1,...,8} {
+      \foreach \j in {-7,...,0} {
+        \fill[#5] ({\i*0.94 + \j*0.40}, {\j*0.84}) circle (0.95pt);
+      }
+    }
+  \end{scope}
+
+  % 左上对偶扇区 [120°, 180°] 环带 r ∈ [3.95, 5.80]：卷六自适应有限元逐级加密三角剖分
+  \begin{scope}
+    \clip (120:3.95cm) arc (120:180:3.95cm) -- (180:5.80cm) arc (180:120:5.80cm) -- cycle;
+    \foreach \angA/\angB in {120/135, 135/150, 150/165, 165/180} {
+      \draw[#4, line width=0.40pt] (\angA:3.95cm) -- (\angB:4.88cm) -- (\angA:5.80cm);
+      \draw[#4, line width=0.40pt] (\angB:3.95cm) -- (\angA:4.88cm) -- (\angB:5.80cm);
+      \draw[#4, line width=0.38pt] (\angA:3.95cm) -- (\angA:5.80cm);
+      \draw[#4, line width=0.38pt] (\angA:4.88cm) -- (\angB:4.88cm);
+    }
+    \foreach \angA/\angB in {135/142.5, 142.5/150, 150/157.5, 157.5/165} {
+      \draw[#5, line width=0.38pt] (\angA:3.95cm) -- (\angB:4.42cm) -- (\angA:4.88cm);
+    }
+    \foreach \ang in {120,135,150,165,180} {
+      \draw[#5, fill=#2, line width=0.65pt] (\ang:4.88cm) circle (1.6pt);
+    }
+  \end{scope}
+
+  % === 第二层：卷四三维倾角测地球面（R = 5.80cm，-15° 雕塑动势） ===
+  \begin{scope}[rotate=-15]
+    \draw[#1, line width=1.02pt] (0,0) circle (5.80cm);
+    \draw[#3, line width=0.46pt, dashed] (5.80,0) arc (0:180:5.80cm and 1.82cm);
+    \draw[#6, line width=0.70pt] (-5.80,0) arc (180:360:5.80cm and 1.82cm);
+    \draw[#3, line width=0.44pt, dashed] (5.80,0) arc (0:180:5.80cm and 3.90cm);
+    \draw[#5, line width=0.60pt] (-5.80,0) arc (180:360:5.80cm and 3.90cm);
+    \draw[#3, line width=0.46pt, dashed] (0,-5.80) arc (-90:90:2.08cm and 5.80cm);
+    \draw[#6, line width=0.70pt] (0,5.80) arc (90:270:2.08cm and 5.80cm);
+
+    % === 第三层：卷二调和波包（穿越赤道与黑白极性裂隙） ===
+    \draw[#3, line width=0.44pt, dashed, domain=-5.55:5.55, samples=120, smooth]
+      plot (\x, {2.38*exp(-0.084*\x*\x)});
+    \draw[#3, line width=0.44pt, dashed, domain=-5.55:5.55, samples=120, smooth]
+      plot (\x, {-2.38*exp(-0.084*\x*\x)});
+    \draw[#1, line width=1.35pt, domain=-5.60:5.60, samples=180, smooth]
+      plot (\x, {2.38*exp(-0.084*\x*\x)*sin(deg(1.38*\x + 0.32))});
+  \end{scope}
+
+  % 卷二复平面极点与定向留数环（悬于第一象限黑曜石中发光显现）
+  \coordinate (Pole) at (2.78, 3.14);
+  \draw[#5, line width=0.65pt, dashed] (Pole) circle (0.68cm);
+  \draw[#1, line width=1.10pt, -{Stealth[length=5.5pt,width=3.8pt]}]
+    ([shift=(24:0.68cm)]Pole) arc (24:176:0.68cm);
+  \fill[#1] (Pole) circle (2.8pt);
+
+  % === 第四层：卷一六重对偶超六边形与高阶单纯骨架（旋转 15° 避开裂隙） ===
+  \foreach \i/\ang in {0/75, 1/15, 2/-45, 3/-105, 4/-165, 5/135} {
+    \coordinate (H\i) at (\ang:5.80cm);
+  }
+  \foreach \i/\ang in {0/45, 1/-15, 2/-75, 3/-135, 4/165, 5/105} {
+    \coordinate (M\i) at (\ang:3.02cm);
+  }
+  \coordinate (Origin) at (0,0);
+
+  \foreach \i in {0,...,5} {
+    \pgfmathtruncatemacro{\next}{mod(\i+1,6)}
+    \pgfmathtruncatemacro{\opp}{mod(\i+2,6)}
+    \draw[#3, line width=0.44pt] (H\i) -- (H\opp);
+    \draw[#1, line width=0.88pt] (H\i) -- (H\next);
+    \draw[#5, line width=0.60pt] (M\i) -- (M\next);
+    \draw[#3, line width=0.42pt] (M\i) -- (H\i);
+    \draw[#3, line width=0.42pt] (M\i) -- (H\next);
+  }
+
+  % 中心放射态射（三维交换立方体 / Kan 普遍锥隐喻）
+  \draw[#1, line width=0.95pt, shorten <=6.6pt, -{Stealth[length=6.0pt,width=4.2pt]}] (Origin) -- (H0);
+  \draw[#1, line width=0.95pt, shorten <=6.6pt, -{Stealth[length=6.0pt,width=4.2pt]}] (Origin) -- (H2);
+  \draw[#1, line width=0.95pt, shorten <=6.6pt, -{Stealth[length=6.0pt,width=4.2pt]}] (Origin) -- (H4);
+  \draw[#5, line width=0.60pt, dashed, shorten <=6.6pt, -{Stealth[length=5.6pt,width=3.8pt]}] (Origin) -- (H1);
+  \draw[#5, line width=0.60pt, dashed, shorten <=6.6pt, -{Stealth[length=5.6pt,width=3.8pt]}] (Origin) -- (H3);
+  \draw[#5, line width=0.60pt, dashed, shorten <=6.6pt, -{Stealth[length=5.6pt,width=3.8pt]}] (Origin) -- (H5);
+
+  % 2-态射双线弧（显式指定 double=#2，使黑域内双线箭芯呈现通透纯黑）
+  \draw[#1, line width=0.72pt, double=#2, double distance=1.65pt, -{Implies[length=5.0pt,width=5.0pt]}]
+    (M0) to[bend left=22] (M1);
+  \draw[#1, line width=0.72pt, double=#2, double distance=1.65pt, -{Implies[length=5.0pt,width=5.0pt]}]
+    (M2) to[bend left=22] (M3);
+  \draw[#1, line width=0.72pt, double=#2, double distance=1.65pt, -{Implies[length=5.0pt,width=5.0pt]}]
+    (M4) to[bend left=22] (M5);
+
+  % === 第五层：卷五 Gödel / Cantor 对角线割（贯穿原点并反转极性） ===
+  \draw[#5, line width=0.72pt, densely dashed] (-6.65, -4.83) -- (6.65, 4.83);
+
+  % === 第六层（视觉英雄层）：2.25pt 粗主路径 —— 贯通黑白双界的综合演化流 ===
+  \draw[#1, line width=2.25pt, -{Stealth[length=7.8pt,width=5.2pt]}] (H3) -- (M3);
+  \draw[#1, line width=2.25pt, -{Stealth[length=7.8pt,width=5.2pt]}] (M3) -- (H4);
+  \draw[#1, line width=2.25pt, shorten >=6.8pt, -{Stealth[length=7.8pt,width=5.2pt]}] (H4) -- (Origin);
+  \draw[#1, line width=2.25pt, shorten <=6.8pt, -{Stealth[length=7.8pt,width=5.2pt]}] (Origin) -- (M0);
+  \draw[#1, line width=2.25pt, -{Stealth[length=7.8pt,width=5.2pt]}] (M0) -- (H0);
+  \draw[#1, line width=2.25pt, -{Stealth[length=7.8pt,width=5.2pt]}] (H0) -- (H1);
+
+  % === 节点语法：连续圆点 vs 离散二进制方格寄存器（实心与空心交替） ===
+  \fill[#1] (H0) circle (3.8pt);
+  \fill[#1] (H2) circle (3.7pt);
+  \draw[#1, fill=#2, line width=1.25pt] (H4) circle (3.7pt);
+  \draw[#1, fill=#2, line width=1.20pt] ($(H1)+(-3.3pt,-3.3pt)$) rectangle ($(H1)+(3.3pt,3.3pt)$);
+  \fill[#1] ($(H3)+(-3.3pt,-3.3pt)$) rectangle ($(H3)+(3.3pt,3.3pt)$);
+  \draw[#1, fill=#2, line width=1.20pt] ($(H5)+(-3.3pt,-3.3pt)$) rectangle ($(H5)+(3.3pt,3.3pt)$);
+
+  \foreach \i in {0,2,4} {
+    \draw[#1, fill=#2, line width=1.12pt] (M\i) circle (2.8pt);
+  }
+  \foreach \i in {1,3,5} {
+    \fill[#1] (M\i) circle (2.7pt);
+  }
+
+  % 中心泛对象靶心（坐落于黑白构造交点，1/4 反白 + 3/4 墨黑）
+  \draw[#1, fill=#2, line width=1.55pt] (Origin) circle (6.4pt);
+  \fill[#1] (Origin) circle (2.4pt);
+}
+
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{tikzpicture}[remember picture, overlay]
+    % 建立以纸张左下角为 (0,0)、单位 1cm 的绝对坐标锚点（A4 = 21.0cm × 29.7cm）
+    \begin{scope}[shift={(current page.south west)}]
+
+      % ======================================================================
+      % 第一遍：纯白画廊基底 + 瑞士网格 + 正极性六卷统一星盘
+      % ======================================================================
+      \fill[white] (0,0) rectangle (21.0,29.7);
+
+      % 瑞士建筑网格（沿用全六卷 2.2 / 10.5 / 18.8cm 黄金纵线，精准止于顶横与页脚细线，零穿越文字）
+      \draw[black!12, line width=0.35pt] (2.2, 1.85) -- (2.2, 27.72);
+      \draw[black!12, line width=0.35pt] (10.5, 0.55) -- (10.5, 29.70);
+      \draw[black!12, line width=0.35pt] (18.8, 1.85) -- (18.8, 27.72);
+      % 枢轴水平线 y = 10.60cm（黑曜石底沿向左侧白域的自然延伸）
+      \draw[black!14, line width=0.38pt] (0, 10.60) -- (21.0, 10.60);
+      % 跨裂隙标题水平基准线 y = 23.55cm
+      \draw[black!14, line width=0.38pt] (2.2, 23.55) -- (10.5, 23.55);
+
+      % 绘制正极性（白底黑墨）六卷统一星盘，枢轴 O = (10.5, 10.60)
+      \begin{scope}[shift={(10.5, 10.60)}]
+        \smDrawSeriesCosmos{black}{white}{black!12}{black!16}{black!46}{black!74}
+      \end{scope}
+
+      % ======================================================================
+      % 第二遍：第一象限黑曜石巨构（x ∈ [10.5, 21.0], y ∈ [10.60, 29.7]）
+      % 严格裁剪并重绘反极性（黑底白墨）网格与星盘，构成 C ↔ C^op 视觉对偶
+      % ======================================================================
+      \begin{scope}
+        \clip (10.5, 10.60) rectangle (21.0, 29.7);
+        \fill[black] (10.5, 10.60) rectangle (21.0, 29.7);
+
+        % 黑域内反白瑞士网格线（精准止于 y = 27.72 顶横基准，绝不穿越英文末字母）
+        \draw[white!13, line width=0.35pt] (18.8, 10.60) -- (18.8, 27.72);
+        \draw[white!15, line width=0.38pt] (10.5, 23.55) -- (18.8, 23.55);
+
+        % 反极性六卷统一星盘（与白域亚像素级精准对接）
+        \begin{scope}[shift={(10.5, 10.60)}]
+          \smDrawSeriesCosmos{white}{black}{white!13}{white!17}{white!50}{white!80}
+        \end{scope}
+
+        % 系列标志性负空间几何黑块在此反转为纯白印记（精准对齐右纵线 18.8cm，2.4×0.3cm）
+        \fill[white] (16.4, 18.55) rectangle (18.8, 18.85);
+
+        % 唯一英文标识：右上黑域极简一行（悬于顶横基准上方，右缘光学齐平 18.8cm）
+        \node[anchor=east, inner sep=0pt, font=\sffamily\fontsize{10.5}{12}\selectfont, text=white!64]
+          at (18.8, 28.18)
+          {S\kern0.14em U\kern0.14em P\kern0.14em E\kern0.14em R\kern0.55em M\kern0.14em A\kern0.14em T\kern0.14em H\kern0.14em E\kern0.14em M\kern0.14em A\kern0.14em T\kern0.14em I\kern0.14em C\kern0.14em S};
+
+        % 黑域粗白短横锚点（左缘光学齐平「数」字左缘 11.93cm，与白域粗黑短横等长 3.2cm）
+        \draw[white, line width=2.6pt] (11.93, 24.08) -- (15.13, 24.08);
+
+        % 跨裂隙巨构主标题下半部：「数 学」（96pt 极粗黑体，右缘光学齐平 18.8cm 瑞士纵线）
+        \node[anchor=east, inner sep=0pt, font=\heiti\fontsize{96}{102}\selectfont\bfseries, text=white]
+          at (18.94, 21.65)
+          {数\kern0.14em 学};
+      \end{scope}
+
+      % ======================================================================
+      % 白域极简排版与建筑锚点（纯净留白，零冗余文案）
+      % ======================================================================
+      % 底部左半幅 0.55cm 建筑黑条（将分卷左侧 0.55cm 黑脊旋转 90° 落于底缘，与右上黑曜石形成对角平衡）
+      \fill[black] (0, 0) rectangle (10.5, 0.55);
+
+      % 跨裂隙排版铰链双极菱形（坐落于 x=10.5, y=23.55，将「超级」与「数学」力学锁合）
+      \fill[black] (10.5, 23.55) -- (10.32, 23.55) -- (10.5, 23.73) -- cycle;
+      \fill[black] (10.5, 23.55) -- (10.32, 23.55) -- (10.5, 23.37) -- cycle;
+      \fill[white] (10.5, 23.55) -- (10.68, 23.55) -- (10.5, 23.73) -- cycle;
+      \fill[white] (10.5, 23.55) -- (10.68, 23.55) -- (10.5, 23.37) -- cycle;
+
+      % 白域粗黑短横锚点
+      \draw[black, line width=2.6pt] (2.2, 27.72) -- (5.4, 27.72);
+
+      % 跨裂隙巨构主标题上半部：「超 级」（96pt 极粗黑体，左缘光学齐平 2.2cm 瑞士纵线）
+      \node[anchor=west, inner sep=0pt, font=\heiti\fontsize{96}{102}\selectfont\bfseries, text=black]
+        at (2.06, 25.35)
+        {超\kern0.14em 级};
+
+      % 页脚极简建筑基线（承接左右瑞士纵线，极度纯净留白）
+      \draw[black!35, line width=0.5pt] (2.2, 1.85) -- (18.8, 1.85);
+
+    \end{scope}
+  \end{tikzpicture}
+  \null
+\end{titlepage}
+
+\ifdefined\smseriescoverstandalone
+  \end{document}
+\fi

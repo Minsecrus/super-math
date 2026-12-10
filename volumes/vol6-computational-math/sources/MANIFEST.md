@@ -1,8 +1,8 @@
 # 第六卷《超级计算数学》开放获取原典归档清单（MANIFEST）
 
-> 说明：为控制 Git 仓库体积并尊重第三方版权边界，`sources/*.pdf` 与 `sources_txt/*.txt` 已加入根目录 `.gitignore`。本清单记录本卷已归档的 **26 部官方开放获取原典**（共 8,105 页，187.4 MB，覆盖全部清单条目并已提取全文索引至 [`../sources_txt/INDEX.md`](../sources_txt/INDEX.md)），便于在任意机器复现本地参考库。
+> 说明：为控制 Git 仓库体积并尊重第三方版权边界，`sources/*.pdf` 与 `sources_txt/*.txt` 已加入根目录 `.gitignore`。本清单记录本卷已归档的 **37 部官方开放获取原典**（共 11,410 页，339.2 MB，覆盖全部清单条目并已提取全文索引至 [`../sources_txt/INDEX.md`](../sources_txt/INDEX.md)），便于在任意机器复现本地参考库。
 
-## 已归档主干原典（26 部）
+## 已归档主干原典（37 部）
 
 | 本地文件名 | 作者与书名 | 页数 / 体积 | 官方开放获取来源 |
 | :--- | :--- | :---: | :--- |
@@ -32,3 +32,14 @@
 | `duchi_stats_info_theory.pdf` | John Duchi — *Information Theory, Learning, and Statistics* | 658 pp / 3.99 MB | [斯坦福作者主页](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf) |
 | `bach_learning_theory.pdf` | Francis Bach — *Learning Theory from First Principles* | 488 pp / 11.91 MB | [ENS / Inria 作者主页](https://www.di.ens.fr/~fbach/ltfp_book.pdf) |
 | `shalev_shwartz_uml.pdf` | Shai Shalev-Shwartz & Shai Ben-David — *Understanding Machine Learning* | 449 pp / 2.48 MB | [HUJI 作者主页](https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf) |
+| `owen_monte_carlo.pdf` | Art B. Owen — *Monte Carlo Theory, Methods and Examples* | 560 pp / 7.02 MB | [Stanford 作者主页](https://artowen.su.domains/mc/)（11 章官方 PDF 合并） |
+| `owen_practical_qmc.pdf` | Art B. Owen — *Practical Quasi-Monte Carlo Integration* | 197 pp / 4.99 MB | [Stanford 作者主页](https://artowen.su.domains/mc/practicalqmc.pdf) |
+| `giles_mlmc.pdf` | Michael B. Giles — *Multilevel Monte Carlo Methods* (*Acta Numerica* 2015) | 70 pp / 0.48 MB | [牛津数学研究所作者主页](https://people.maths.ox.ac.uk/gilesm/files/acta15.pdf) |
+| `sarkka_bayesian_filtering.pdf` | Simo Särkkä & Lennart Svensson — *Bayesian Filtering and Smoothing* (2nd ed., 2023) | 436 pp / 10.84 MB | [阿尔托大学作者主页 OA](https://users.aalto.fi/~ssarkka/pub/bfs_book_2023_online.pdf) |
+| `rasmussen_williams_gpml.pdf` | Carl Edward Rasmussen & Christopher K. I. Williams — *Gaussian Processes for Machine Learning* | 266 pp / 3.86 MB | [gaussianprocess.org](https://gaussianprocess.org/gpml/chapters/RW.pdf) |
+| `lattimore_szepesvari_bandits.pdf` | Tor Lattimore & Csaba Szepesvári — *Bandit Algorithms* | 597 pp / 5.15 MB | [tor-lattimore.com](https://tor-lattimore.com/downloads/book/book.pdf) |
+| `sutton_barto_rl_2e.pdf` | Richard S. Sutton & Andrew G. Barto — *Reinforcement Learning: An Introduction* (2nd ed.) | 548 pp / 69.74 MB | [incompleteideas.net](http://incompleteideas.net/book/RLbook2020.pdf) |
+| `blei_variational_inference.pdf` | David M. Blei, Alp Kucukelbir & Jon D. McAuliffe — *Variational Inference: A Review for Statisticians* | 41 pp / 1.74 MB | [`arXiv:1601.00670`](https://arxiv.org/pdf/1601.00670) |
+| `song_score_sde.pdf` | Yang Song et al. — *Score-Based Generative Modeling through Stochastic Differential Equations* | 36 pp / 25.67 MB | [`arXiv:2011.13456`](https://arxiv.org/pdf/2011.13456) |
+| `lipman_flow_matching_guide.pdf` | Yaron Lipman et al. — *Flow Matching Guide and Code* | 83 pp / 17.71 MB | [`arXiv:2412.06264`](https://arxiv.org/pdf/2412.06264) |
+| `roberts_yaida_hanin_pdlt.pdf` | Daniel A. Roberts, Sho Yaida & Boris Hanin — *The Principles of Deep Learning Theory* | 471 pp / 4.56 MB | [`arXiv:2106.10165`](https://arxiv.org/pdf/2106.10165) |

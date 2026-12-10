@@ -1,8 +1,8 @@
 # 第二卷《超级分析学》开放获取原典归档清单（MANIFEST）
 
-> 说明：为控制 Git 仓库体积并尊重第三方版权边界，`sources/*.pdf` 与 `sources_txt/*.txt` 已加入根目录 `.gitignore`。本清单记录本卷已归档的 **18 部官方开放获取原典**（共 5,063 页，54.7 MB，均已提取全文索引至 [`../sources_txt/INDEX.md`](../sources_txt/INDEX.md)），便于在任意机器复现本地参考库。
+> 说明：为控制 Git 仓库体积并尊重第三方版权边界，`sources/*.pdf` 与 `sources_txt/*.txt` 已加入根目录 `.gitignore`。本清单记录本卷已归档的 **24 部官方开放获取原典**（共 5,925 页，62.7 MB，均已提取全文索引至 [`../sources_txt/INDEX.md`](../sources_txt/INDEX.md)），便于在任意机器复现本地参考库。
 
-## 已归档主干原典（18 部）
+## 已归档主干原典（24 部）
 
 | 本地文件名 | 作者与书名 | 页数 / 体积 | 官方开放获取来源 |
 | :--- | :--- | :---: | :--- |
@@ -24,6 +24,12 @@
 | `durrett_probability_5e.pdf` | Rick Durrett — *Probability: Theory and Examples* (5th ed.) | 490 pp / 2.09 MB | [杜克大学作者主页](https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf) |
 | `van_handel_stochastic_calculus.pdf` | Ramon van Handel — *Stochastic Calculus, Filtering, and Stochastic Control* | 265 pp / 2.87 MB | [普林斯顿公开讲义](https://web.math.princeton.edu/~rvan/acm217/ACM217.pdf) |
 | `chevyrev_kormilitzin_signature_primer.pdf` | Ilya Chevyrev & Andrey Kormilitzin — *A Primer on the Signature Method in Machine Learning* | 61 pp / 1.29 MB | [`arXiv:1603.03788`](https://arxiv.org/pdf/1603.03788) |
+| `simon_gmt.pdf` | Leon Simon — *Introduction to Geometric Measure Theory* | 122 pp / 1.06 MB | [Stanford Math 285 OA](https://web.stanford.edu/class/math285/ts-gmt.pdf) |
+| `lebl_scv.pdf` | Jiří Lebl — *Tasty Bits of Several Complex Variables* | 248 pp / 1.59 MB | [jirka.org/scv](https://www.jirka.org/scv/scv.pdf) (CC BY-NC-SA) |
+| `pnt_complex_analysis_capstone.pdf` | Stephan Ramon Garcia — *The Prime Number Theorem as a Capstone in a Complex Analysis Course* | 26 pp / 0.46 MB | [`arXiv:2005.12694`](https://arxiv.org/pdf/2005.12694) |
+| `teschl_ode_dynamical_systems.pdf` | Gerald Teschl — *Ordinary Differential Equations and Dynamical Systems* (AMS GSM 140) | 364 pp / 3.94 MB | [维也纳大学作者主页](https://www.mat.univie.ac.at/~gerald/ftp/book-ode/ode.pdf)（AMS 授权 OA） |
+| `crandall_ishii_lions_viscosity.pdf` | Michael G. Crandall, Hitoshi Ishii & Pierre-Louis Lions — *User's Guide to Viscosity Solutions of Second Order PDEs* | 69 pp / 0.57 MB | [`arXiv:math/9207212`](https://arxiv.org/pdf/math/9207212)（*Bull. AMS*） |
+| `hairer_regularity_structures.pdf` | Martin Hairer — *Introduction to Regularity Structures* | 33 pp / 0.30 MB | [`arXiv:1401.3014`](https://arxiv.org/pdf/1401.3014) |
 
 ## 说明与暂不可直链入库项
 

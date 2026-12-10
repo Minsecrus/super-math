@@ -1,8 +1,8 @@
 # 第五卷《超级计算理论》开放获取原典归档清单（MANIFEST）
 
-> 说明：为控制 Git 仓库体积并尊重第三方版权边界，`sources/*.pdf` 与 `sources_txt/*.txt` 已加入根目录 `.gitignore`。本清单记录本卷已归档的 **24 部官方开放获取原典**（共 10,655 页，141.7 MB，覆盖全部清单条目并已提取全文索引至 [`../sources_txt/INDEX.md`](../sources_txt/INDEX.md)），便于在任意机器复现本地参考库。
+> 说明：为控制 Git 仓库体积并尊重第三方版权边界，`sources/*.pdf` 与 `sources_txt/*.txt` 已加入根目录 `.gitignore`。本清单记录本卷已归档的 **29 部官方开放获取原典**（共 12,166 页，155.0 MB，覆盖全部清单条目并已提取全文索引至 [`../sources_txt/INDEX.md`](../sources_txt/INDEX.md)），便于在任意机器复现本地参考库。
 
-## 已归档主干原典（24 部）
+## 已归档主干原典（29 部）
 
 | 本地文件名 | 作者与书名 | 页数 / 体积 | 官方开放获取来源 |
 | :--- | :--- | :---: | :--- |
@@ -30,6 +30,11 @@
 | `thaler_proofs_args_zk.pdf` | Justin Thaler — *Proofs, Arguments, and Zero-Knowledge* | 329 pp / 5.13 MB | [乔治城作者主页](https://people.cs.georgetown.edu/jthaler/ProofsArgsAndZK.pdf) |
 | `peikert_decade_lattice_crypto.pdf` | Chris Peikert — *A Decade of Lattice Cryptography* (IACR ePrint 2015/939) | 90 pp / 0.67 MB | [密歇根大学作者主页](https://web.eecs.umich.edu/~cpeikert/pubs/lattice-survey.pdf) |
 | `regev_lattices_in_cs.pdf` | Oded Regev — *Lattices in Computer Science* (12 Lectures) | 76 pp / 1.29 MB | [NYU Courant 讲义](https://cims.nyu.edu/~regev/teaching/lattices_fall_2009/)（12 讲合并） |
+| `odonnell_boolean_functions.pdf` | Ryan O'Donnell — *Analysis of Boolean Functions* | 419 pp / 3.62 MB | [`arXiv:2105.10386`](https://arxiv.org/pdf/2105.10386) |
+| `goldreich_property_testing.pdf` | Oded Goldreich — *Introduction to Property Testing* (v3 完整草稿) | 466 pp / 3.77 MB | [Weizmann 作者主页](https://www.wisdom.weizmann.ac.il/~oded/PDF/pt-v3.pdf) |
+| `shpilka_yehudayoff_arithmetic_circuits.pdf` | Amir Shpilka & Amir Yehudayoff — *Arithmetic Circuits: A Survey of Recent Results and Open Questions* | 123 pp / 1.17 MB | [特拉维夫大学作者主页](https://www.cs.tau.ac.il/~shpilka/publications/SY10.pdf)（*FnT TCS*） |
+| `gottesman_qec.pdf` | Daniel Gottesman — *Surviving as a Quantum Computer in a Classical World* (2024 Draft) | 322 pp / 3.49 MB | [马里兰大学作者主页](https://www.cs.umd.edu/~dgottesm/QECCbook-2024.pdf) |
+| `evans_kolesnikov_rosulek_mpc.pdf` | David Evans, Vladimir Kolesnikov & Mike Rosulek — *A Pragmatic Introduction to Secure Multi-Party Computation* | 181 pp / 1.21 MB | [securecomputation.org](https://securecomputation.org/docs/pragmaticmpc.pdf) |
 
 ## 说明（无官方完整免费 PDF 项）
 

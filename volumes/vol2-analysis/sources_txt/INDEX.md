@@ -138,6 +138,14 @@
   L1: A Primer on the Signature Method in Machine Learning (p.1)
     L1: Ilya Chevyrev and Andrey Kormilitzin (p.1)
 
+## crandall_ishii_lions_viscosity.txt (4413 lines)
+
+  L15: Introduction
+  L133: Contents
+  L160: APPENDIX The proof of Theorem 3.2
+  L3979: References
+  L4286: Part 1: The dynamic programming principle and applications and Part 2: Viscosity so-
+
 ## durrett_probability_5e.txt (30061 lines)
 
   L9: Preface
@@ -169,6 +177,16 @@
     L32286: Appendix E. Semiclassical analysis (p.543)
     L37755: Bibliography (p.621)
     L38560: Index (p.637)
+
+## hairer_regularity_structures.txt (1847 lines)
+
+  L1: 1 Introduction (p.1)
+  L154: 2 Definitions and the reconstruction operator (p.4)
+  L570: 3 Examples of regularity structures (p.10)
+  L786: 4 Products and composition by smooth functions (p.14)
+  L945: 5 Schauder estimates and admissible models (p.17)
+  L1135: 6 Application of the theory to semilinear SPDEs (p.21)
+  L1282: 7 Renormalisation of the dynamical 43 model (p.24)
 
 ## hatcher_point_set_topology.txt (2142 lines)
 
@@ -269,6 +287,62 @@
 ## jones_von_neumann_algebras.txt (6166 lines)
 
   (No embedded TOC; 6166 lines extracted)
+
+## lebl_scv.txt (16295 lines)
+
+  L1: Title Page (p.1)
+  L213: Introduction (p.5)
+    L213: Motivation, single variable, and Cauchy's formula (p.5)
+  L859: Holomorphic Functions in Several Variables (p.13)
+    L859: Onto several variables (p.13)
+    L1179: Power series representation (p.18)
+    L1874: Derivatives (p.28)
+    L2280: Inequivalence of ball and polydisc (p.32)
+    L2535: Cartan's uniqueness theorem (p.37)
+    L2739: Riemann extension, zero sets, and injective maps (p.40)
+  L3053: Convexity and Pseudoconvexity (p.47)
+    L3053: Domains of holomorphy & holomorphic extension (p.47)
+    L3345: Tangent vectors, the Hessian, and convexity (p.53)
+    L3976: Holomorphic vectors, Levi form, pseudoconvexity (p.62)
+    L5583: From harmonic to plurisubharmonic functions (p.78)
+    L6240: Hartogs pseudoconvexity (p.89)
+    L7093: Holomorphic convexity (p.98)
+  L7476: CR Functions (p.104)
+    L7476: Real-analytic functions and complexification (p.104)
+    L7783: CR functions (p.110)
+    L8185: Approximation of CR functions (p.117)
+    L8804: Extension of CR functions (p.125)
+  L9077: The dbar-problem (p.130)
+    L9077: The generalized Cauchy integral formula (p.130)
+    L9209: Compactly supported dbar-problem (p.132)
+    L9370: The general Hartogs phenomenon (p.134)
+    L9502: Solvability of the dbar-problem in the polydisc (p.137)
+    L10021: Extension from an affine subspace (p.145)
+    L10278: The Cousin problems (p.151)
+  L10501: Integral Kernels (p.157)
+    L10501: The Bochner–Martinelli kernel (p.157)
+    L10781: The Bergman kernel (p.160)
+    L11142: The Szegő kernel (p.165)
+  L11226: Complex Analytic Varieties (p.167)
+    L11226: The ring of germs (p.167)
+    L11293: Weierstrass preparation and division theorems (p.169)
+    L11661: The dependence of zeros on parameters (p.176)
+    L11890: Properties of the ring of germs (p.180)
+    L11982: Varieties (p.182)
+    L12289: Hypervarieties (p.187)
+    L12603: Irreducibility, local parametrization, and Puiseux (p.193)
+    L12785: Segre varieties and CR geometry (p.197)
+  L13059: Basic Notation and Terminology (p.203)
+  L13088: Results from One Complex Variable (p.204)
+  L13774: Differential Forms and Stokes' Theorem (p.216)
+  L14412: Basic Terminology and Results from Algebra (p.225)
+  L14530: Results From Real Analysis (p.229)
+    L14530: Measure theory review (p.229)
+    L14812: Classical convexity (p.233)
+    L14879: Smooth bump functions and partitions of unity (p.234)
+  L14953: Further Reading (p.236)
+  L14995: Index (p.238)
+  L15926: List of Notation (p.245)
 
 ## melrose_microlocal_analysis.txt (19638 lines)
 
@@ -371,6 +445,78 @@
     L5731: Functions of conditionally negative type (p.115)
     L5984: Kazhdan's property (T) (p.119)
 
+## pnt_complex_analysis_capstone.txt (2456 lines)
+
+  L1: 1. Introduction (p.1)
+  L94: 2. Prime Number Theorem (p.3)
+  L234: 3. The Riemann zeta function (p.5)
+  L488: 4. Analytic Continuation of the Zeta Function (p.7)
+  L738: 5. The logarithm of (s) (p.9)
+  L892: 6. Nonvanishing of (s) on Re s = 1 (p.11)
+  L998: 7. Chebyshev Theta Function (p.12)
+  L1094: 8. The Function (p.13)
+  L1303: 9. Laplace Transforms (p.15)
+  L1425: 10. Newman's Tauberian Theorem (p.16)
+  L1954: 11. An Improper Integral (p.21)
+  L2049: 12. Asymptotic Behavior of (x) (p.22)
+  L2170: 13. Completion of the Proof (p.23)
+  L2358: References (p.25)
+
+## simon_gmt.txt (15589 lines)
+
+  L7: Contents
+  L8: 1 Preliminary Measure Theory
+  L22: 2 Some Further Preliminaries from Analysis
+  L76: 5 The Allard Regularity Theorem
+  L99: 6 Currents
+  L125: 7 Area Minimizing Currents
+  L142: 8 Theory of General Varifolds
+  L217: Chapter 1
+  L255: Chapter 1: Preliminary Measure Theory
+  L285: 2 S whenever
+  L441: 1.11 Remark: There is a close relationship between Borel regular outer measures
+  L723: 2.3 Remarks: (1) Since diam Cj D diam S
+  L1212: 3.11 Remarks: (1)
+  L2462: Chapter 2
+  L2498: Chapter 2: Some Further Preliminaries from Analysis
+  L2536: 1.3 Remark: Observe that the above proof has a geometric interpretation: the
+  L3629: 2 TyM the direc-
+  L3697: 2 TyM W
+  L3775: 2 TyM:
+  L3899: 2 TyM with j
+  L4080: 2 Zx C O
+  L4119: 2 TxM )
+  L4236: 1 C x D 1 C 1
+  L4634: 6.7 Remarks: (1) Notice that the above formulae enable us to bound the Hk mea-
+  L4717: Chapter 3
+  L4761: Chapter 3: Countably n-Rectiﬁable Sets
+  L5791: Chapter 4
+  L5841: Chapter 4: Rectiﬁable n-Varifolds
+  L6558: 4.10 Remarks: (1) In the case of H 2 Lp
+  L7280: Chapter 5
+  L7327: Chapter 5: The Allard Regularity Theorem
+  L8746: 5.3 Remark: We shall prove in the next section a slight improvement on the above
+  L9239: 7.4 Remark: It is an open question whether on not sing V has Hn-measure zero
+  L9256: Chapter 6
+  L9304: Chapter 6: Currents
+  L10744: 2 TxMt:
+  L12674: Chapter 7
+  L12710: Chapter 7: Area Minimizing Currents
+  L13062: 3.4 Remark: Given an integer multiplicity current S 2 Dn
+  L13375: 4.6 Remark: The reader will see that the theorem here is actually valid with any
+  L13463: Chapter 6.
+  L13568: 5.6 Remark: The proof given here is independent of the general tangent cone Ex-
+  L13664: 5.12 Remark: Notice that this means we can write
+  L13780: Chapter 8
+  L13830: Chapter 8: Theory of General Varifolds
+  L14331: 4.2 Remarks: (1) Notice in particular this implies ( S
+  L14949: Appendix A
+  L14979: Appendix A: A General Regularity Theorem
+  L15127: Appendix B
+  L15161: Appendix B: Non-existence of Stable Minimal Cones, n  6
+  L15220: Appendix B: Non-existence of Stable Minimal Hypercones n  6
+  L15495: Bibliography
+
 ## tao_247ab_harmonic_analysis.txt (14020 lines)
 
   (No embedded TOC; 14020 lines extracted)
@@ -388,6 +534,30 @@
   L205: Preface
   L321: Preface
   L461: Preface
+
+## teschl_ode_dynamical_systems.txt (21391 lines)
+
+  L316: Preface (p.8)
+  L417: Part 1. Classical theory (p.12)
+    L423: Chapter 1. Introduction (p.14)
+    L2170: Chapter 2. Initial value problems (p.44)
+    L3707: Chapter 3. Linear equations (p.70)
+    L7223: Chapter 4. Differential equations in the complex domain (p.122)
+    L9370: Chapter 5. Boundary value problems (p.152)
+  L12125: Part 2. Dynamical systems (p.196)
+    L12131: Chapter 6. Dynamical systems (p.198)
+    L13205: Chapter 7. Planar dynamical systems (p.220)
+    L14406: Chapter 8. Higher dimensional dynamical systems (p.240)
+    L15848: Chapter 9. Local behavior near fixed points (p.264)
+  L17069: Part 3. Chaos (p.288)
+    L17075: Chapter 10. Discrete dynamical systems (p.290)
+    L17593: Chapter 11. Discrete dynamical systems in one dimension (p.302)
+    L18953: Chapter 12. Periodic solutions (p.326)
+    L19827: Chapter 13. Chaos in higher dimensional systems (p.342)
+    L20561: Bibliographical notes (p.350)
+    L20649: Bibliography (p.354)
+    L20750: Glossary of notation (p.358)
+    L20875: Index (p.360)
 
 ## teschl_quantum_mechanics.txt (21370 lines)
 

@@ -1,8 +1,8 @@
 # 第三卷《超级代数学》开放获取原典归档清单（MANIFEST）
 
-> 说明：为控制 Git 仓库体积并尊重第三方版权边界，`sources/*.pdf` 与 `sources_txt/*.txt` 已加入根目录 `.gitignore`。本清单记录本卷已归档的 **37 部官方开放获取原典**（共 6,100 页，51.6 MB，均已提取全文索引至 [`../sources_txt/INDEX.md`](../sources_txt/INDEX.md)），便于在任意机器复现本地参考库。
+> 说明：为控制 Git 仓库体积并尊重第三方版权边界，`sources/*.pdf` 与 `sources_txt/*.txt` 已加入根目录 `.gitignore`。本清单记录本卷已归档的 **40 部官方开放获取原典**（共 6,644 页，54.3 MB，均已提取全文索引至 [`../sources_txt/INDEX.md`](../sources_txt/INDEX.md)），便于在任意机器复现本地参考库。
 
-## 已归档主干原典（37 部）
+## 已归档主干原典（40 部）
 
 | 本地文件名 | 作者与书名 | 页数 / 体积 | 官方开放获取来源 |
 | :--- | :--- | :---: | :--- |
@@ -43,6 +43,9 @@
 | `stein_modular_forms.pdf` | William A. Stein — *Modular Forms, a Computational Approach* | 282 pp / 2.43 MB | [wstein.org OA](https://wstein.org/books/modform/stein-modform.pdf) |
 | `frenkel_langlands_program.pdf` | Edward Frenkel — *Langlands Program, Trace Formulas, and their Geometrization* | 66 pp / 0.64 MB | [`arXiv:1202.2110`](https://arxiv.org/pdf/1202.2110)（AMS Colloquium Lectures OA） |
 | `avigad_massot_mathematics_in_lean.pdf` | Jeremy Avigad & Patrick Massot — *Mathematics in Lean* (Lean 4) | 216 pp / 1.19 MB | [Lean 4 社区官方 OA](https://leanprover-community.github.io/mathematics_in_lean/mathematics_in_lean.pdf) |
+| `belolipetsky_paula_ggt.pdf` | Mikhail Belolipetsky & Gisele Teixeira Paula — *An Introduction to Geometric Group Theory* | 304 pp / 1.24 MB | [`arXiv:2409.17797`](https://arxiv.org/pdf/2409.17797) |
+| `crawley_boevey_quivers.pdf` | William Crawley-Boevey — *Lectures on Representations of Quivers* | 38 pp / 0.11 MB | [Bielefeld 作者主页](https://www.math.uni-bielefeld.de/~wcrawley/quivlecs.pdf) |
+| `milne_etale_cohomology.pdf` | J.S. Milne — *Lectures on Étale Cohomology* | 202 pp / 1.44 MB | [jmilne.org](https://www.jmilne.org/math/CourseNotes/LEC.pdf) |
 
 ## 说明与可选手动补强项
 

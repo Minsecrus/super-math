@@ -1,5 +1,29 @@
 # Downloaded Original Books TOC & Line Index
 
+## alexander_kapovitch_petrunin_alexandrov.txt (16290 lines)
+
+  L339: I Preliminaries (p.13)
+    L345: Model plane (p.15)
+    L577: Metric spaces (p.19)
+    L1173: Maps and functions (p.33)
+    L1587: Ultralimits (p.43)
+    L1944: Space of spaces (p.51)
+    L2441: The ghost of Euclid (p.61)
+    L3177: Dimension theory (p.75)
+  L3303: II Fundamentals (p.79)
+    L3309: Fundamentals of curvature bounded below (p.81)
+    L5245: Fundamentals of curvature bounded above (p.111)
+    L8244: Kirszbraun revisited (p.153)
+    L9426: Warped products (p.169)
+    L9761: Polyhedral spaces (p.177)
+  L10226: III Structure and tools (p.185)
+    L10232: First order differentiation (p.187)
+    L11217: Dimension of CAT spaces (p.209)
+    L11995: Dimension of CBB spaces (p.225)
+    L12746: Gradient flow (p.239)
+    L14369: Semisolutions (p.269)
+    L15724: Bibliography (p.295)
+
 ## cannas_symplectic_geometry.txt (12817 lines)
 
   L49: Contents
@@ -331,10 +355,101 @@
   L60: Chapter 4. The J–Homomorphism
   L70: Preface
 
+## hess_rational_homotopy.txt (1917 lines)
+
+  L10: Contents
+  L11: Introduction
+  L18: References
+
 ## hitchin_differentiable_manifolds.txt (4223 lines)
 
   L7: Contents
   L114: 10 APPENDIX: Technical results
+
+## hom_heegaard_floer.txt (1452 lines)
+
+  L1: Heegaard splittings and diagrams (p.1)
+  L293: Heegaard Floer homology (p.9)
+  L645: Knot Floer homology (p.16)
+  L956: Heegaard Floer homology of knot surgery (p.22)
+
+## lott_villani_ricci_ot.txt (6287 lines)
+
+  L471: 1. Notation and basic definitions (p.8)
+    L471: 1.1. Convex analysis (p.8)
+    L471: 1.2. Geometry of metric spaces (p.8)
+    L616: 1.3. Optimal transport: basic definitions (p.10)
+  L690: 2. Geometry of the Wasserstein space (p.11)
+    L690: 2.1. Displacement interpolations (p.11)
+    L746: 2.2. The Wasserstein space as a length space (p.12)
+    L803: 2.3. Wasserstein geodesics as displacement interpolations (p.13)
+    L959: 2.4. Optimal transport on Riemannian manifolds (p.15)
+  L959: 3. Functionals on the Wasserstein space (p.15)
+    L959: 3.1. Weak displacement convexity (p.15)
+    L1227: 3.2. Important examples (p.19)
+    L1310: 3.3. HWI inequalities (p.20)
+  L1487: 4. Weak displacement convexity and measured Gromov--Hausdorff limits (p.22)
+    L1571: 4.1. Gromov--Hausdorff convergence of the Wasserstein space (p.23)
+    L1656: 4.2. Stability of weak displacement convexity (p.24)
+  L1828: 5. N-Ricci curvature for measured length spaces (p.26)
+    L1828: 5.1. Displacement convex classes (p.26)
+    L1874: 5.2. Ricci curvature via weak displacement convexity (p.27)
+    L2011: 5.3. Preservation of N-Ricci curvature bounds (p.29)
+    L2011: 5.4. Bishop--Gromov inequality (p.29)
+    L2202: 5.5. Compact group actions (p.31)
+    L2412: 5.6. Uniform integrability and absolute continuity (p.34)
+  L2544: 6. Log Sobolev, Talagrand and Poincaré inequalities (p.36)
+    L2544: 6.1. The general inequalities (p.36)
+    L2598: 6.2. The case N = (p.37)
+    L2773: 6.3. The case N < (p.39)
+    L2868: 6.4. Weak Bonnet--Myers theorem (p.40)
+  L2868: 7. The case of Riemannian manifolds (p.40)
+    L2943: 7.1. Formulation of N-Ricci curvature in classical terms (p.41)
+    L3438: 7.2. Geometric corollaries (p.47)
+  L3643: Appendix A. The Wasserstein space as an Alexandrov space (p.50)
+    L3643: A.1. Lipschitz functions and optimal transport (p.50)
+    L3771: A.2. The case of nonnegatively curved manifolds (p.51)
+    L4060: A.3. Application to the geometric description of P2(M) (p.54)
+  L4270: Appendix B. Some properties of the functionals U (p.56)
+    L4270: B.1. The functional U via Legendre transform (p.56)
+    L4643: B.2. Lower semicontinuity and contraction (p.60)
+  L4718: Appendix C. Approximation in P2(X) (p.61)
+    L4718: C.1. Mollifiers (p.61)
+    L4783: C.2. Approximation by continuous densities (p.62)
+  L4994: Appendix D. Hessian calculations (p.64)
+  L5392: Appendix E. The noncompact case (p.68)
+    L5392: E.1. Pointed spaces (p.68)
+    L5454: E.2. Wasserstein space (p.69)
+    L5583: E.3. Functionals (p.71)
+    L5635: E.4. Approximation arguments (p.72)
+    L5818: E.5. Stability of N-Ricci curvature bounds (p.74)
+    L6047: E.6. Tangent Cones (p.77)
+  L6120: Appendix F. Bibliographic notes on optimal transport (p.78)
+  L6166: References (p.79)
+
+## martelli_geometric_topology.txt (23689 lines)
+
+  L287: Introduction (p.9)
+  L433: Part 1. Hyperbolic geometry (p.13)
+    L438: Chapter 1. Preliminaries (p.15)
+    L2083: Chapter 2. Hyperbolic space (p.53)
+    L3443: Chapter 3. Hyperbolic manifolds (p.81)
+    L4929: Chapter 4. Thick-thin decomposition (p.117)
+    L6070: Chapter 5. The sphere at infinity (p.143)
+  L6769: Part 2. Surfaces (p.159)
+    L6774: Chapter 6. Surfaces (p.161)
+    L8563: Chapter 7. Teichmüller space (p.199)
+    L9846: Chapter 8. Surface diffeomorphisms (p.227)
+  L12021: Part 3. Three-manifolds (p.275)
+    L12026: Chapter 9. Topology of three-manifolds (p.277)
+    L13409: Chapter 10. Seifert manifolds (p.311)
+    L15515: Chapter 11. Constructions of three-manifolds (p.351)
+    L16676: Chapter 12. The eight geometries (p.377)
+    L18841: Chapter 13. Mostow rigidity theorem (p.413)
+    L19937: Chapter 14. Hyperbolic three-manifolds (p.429)
+    L21085: Chapter 15. Hyperbolic Dehn filling (p.451)
+    L23134: Bibliography (p.487)
+    L23309: Index (p.491)
 
 ## may_concise_algebraic_topology.txt (13683 lines)
 
