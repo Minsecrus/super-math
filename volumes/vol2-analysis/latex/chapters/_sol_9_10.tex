@@ -5,7 +5,7 @@
 \section*{第 9 章}
 
 \begin{solution}[9.1]
-  任取 $\xi \in \R^n \setminus \{0\}$，令平移向量 $h \coloneqq \frac{\xi}{2|\xi|^2}$。此时 $2\pi h\cdot\xi = \pi$，从而 $e^{-2\pi i h\cdot\xi} = -1$。利用 Lebesgue 测度的平移不变性作换元 $y = x - h$：
+  任取 $\xi \in \R^n \setminus \{0\}$，令平移向量 $h \coloneqq \frac{\xi}{2|\xi|^2}$。此时 $2\pi h\cdot\xi = \pi$，从而 $e^{-2\pi i h\cdot\xi} = -1$。利用 Lebesgue 测度的平移不变性作变量替换 $x \mapsto x - h$：
   \begin{align*}
     \widehat{f}(\xi)
     &= \int_{\R^n} f(x - h)\,e^{-2\pi i (x-h)\cdot\xi}\,\dd x \\
@@ -92,7 +92,7 @@
   \[
     e_k(\xi) \coloneqq \frac{1}{\sqrt{2B}}\,e^{-2\pi i \frac{k}{2B}\xi} \qquad (k \in \Z)
   \]
-  构成完备标准正交基（定理~\ref{thm:ch9-parseval} 经伸缩变换至 $[-B, B]$）。由连续函数 $f$ 的 Fourier 逆转公式，第 $k$ 个展开系数为
+  构成完备标准正交基（定理~\ref{thm:ch9-parseval} 经伸缩变换至 $[-B, B]$）。因 $f \in L^2(\R) \cap C(\R)$ 且 $\widehat{f} \in L^1([-B, B])$，由 Plancherel 逆转知 $f(x)$ 与连续函数 $\int_{-B}^{B} \widehat{f}(\xi)e^{2\pi i x\xi}\,\dd\xi$ 几乎处处相等，从而处处相等；于是第 $k$ 个展开系数为
   \[
     c_k = \int_{-B}^{B} \widehat{f}(\xi)\,\overline{e_k(\xi)}\,\dd\xi = \frac{1}{\sqrt{2B}}\int_{-B}^{B} \widehat{f}(\xi)\,e^{2\pi i \frac{k}{2B}\xi}\,\dd\xi = \frac{1}{\sqrt{2B}}\,f\!\left(\frac{k}{2B}\right).
   \]
@@ -151,7 +151,7 @@ if __name__ == "__main__":
     demo_poisson_speedup()
     demo_sampling_aliasing()
 \end{pythoncode}
-  运行结果验证：(a) 在 $t \in \{0.01, 0.1, 1.0, 10.0\}$ 上左右全和误差均为 $0.0 \times 10^0$（机器精度一致）；当 $t = 0.01$ 时空间域仅取 $|k|\le 3$ 的误差高达 $3.79$，而切换至对偶频域仅取 $|m|\le 3$ 误差瞬间降至 $0.00$（$t=10.0$ 则完全对偶反转），直观展现了 Poisson 求和（以及 Ewald 求和）的指数加速威力；(b) 在 Nyquist 采样率 $f_s = 4.0$ 与过采样 $f_s = 5.0$ 下，有限截断重构最大误差分别仅 $6.32 \times 10^{-7}$ 与 $7.97 \times 10^{-7}$，而欠采样 $f_s = 2.5 < 2B$ 时误差骤增至 $1.89 \times 10^{-1}$，出现不可逆的频谱混叠失真。
+  运行结果验证：(a) 在 $t \in \{0.01, 0.1, 1.0, 10.0\}$ 上左右全和误差均为 $0.0 \times 10^0$（机器精度一致）；当 $t = 0.01$ 时空间域仅取 $|k|\le 3$ 的误差高达 $3.79$，而切换至对偶频域仅取 $|m|\le 3$ 误差降至 $0.00$（$t=10.0$ 时两者角色互换），直观体现了 Poisson 求和（及 Ewald 求和）的指数加速效果；(b) 在 Nyquist 采样率 $f_s = 4.0$ 与过采样 $f_s = 5.0$ 下，有限截断重构最大误差分别仅 $6.32 \times 10^{-7}$ 与 $7.97 \times 10^{-7}$，而欠采样 $f_s = 2.5 < 2B$ 时误差骤增至 $1.89 \times 10^{-1}$，出现不可逆的频谱混叠失真。
 \end{solution}
 
 % ============================================================================
@@ -185,7 +185,7 @@ if __name__ == "__main__":
       &= \ln\frac{x - a}{b - x}.
     \end{align*}
   \end{itemize}
-  合并两种情形，对一切 $x \neq a, b$ 皆有 $H(\mathbf{1}_{[a, b]})(x) = \frac{1}{\pi}\ln\left|\frac{x-a}{x-b}\right|$。当 $x \to a$ 或 $x \to b$ 时该函数对数爆破至 $\pm\infty$，故不在 $L^\infty(\R)$ 中；当 $|x| \to \infty$ 时有渐近 $H(\mathbf{1}_{[a, b]})(x) = \frac{b-a}{\pi x} + O(x^{-2})$，因 $|x|^{-1}$ 在无穷远不可积，故亦不在 $L^1(\R)$ 中。然而 $\mathbf{1}_{[a, b]} \in L^\infty(\R)$，且 Hilbert 变换 $H$ 是 Calder\'on--Zygmund 奇异积分算子，由命题~\ref{prop:ch10-linfty-bmo}（或由习题~10.3(a) 中 $\ln|x| \in \BMO(\R)$ 的平移线性组合）即得 $H(\mathbf{1}_{[a, b]}) \in \BMO(\R)$。
+  合并两种情形，对一切 $x \neq a, b$ 皆有 $H(\mathbf{1}_{[a, b]})(x) = \frac{1}{\pi}\ln\left|\frac{x-a}{x-b}\right|$。当 $x \to a$ 或 $x \to b$ 时该函数呈对数发散至 $\pm\infty$，故不在 $L^\infty(\R)$ 中；当 $|x| \to \infty$ 时有渐近 $H(\mathbf{1}_{[a, b]})(x) = \frac{b-a}{\pi x} + O(x^{-2})$，因 $|x|^{-1}$ 在无穷远不可积，故亦不在 $L^1(\R)$ 中。然而 $\mathbf{1}_{[a, b]} \in L^\infty(\R)$，且 Hilbert 变换 $H$ 是 Calder\'on--Zygmund 奇异积分算子，由命题~\ref{prop:ch10-linfty-bmo}（或由习题~10.3(a) 中 $\ln|x| \in \BMO(\R)$ 的平移线性组合）即得 $H(\mathbf{1}_{[a, b]}) \in \BMO(\R)$。
 \end{solution}
 
 \begin{solution}[10.3]
@@ -199,7 +199,7 @@ if __name__ == "__main__":
     \end{align*}
     \item \textbf{远离原点（$|x_0| > 2r$）}：对一切 $x \in B_r(x_0)$，三角不等式保证 $\frac{1}{2}|x_0| \le |x| \le \frac{3}{2}|x_0|$。取 $c_B \coloneqq \ln|x_0|$，则逐点有 $|\ln|x| - \ln|x_0|| = \bigl|\ln\frac{|x|}{|x_0|}\bigr| \le \ln 2$，平均亦 $\le \ln 2$。
   \end{enumerate}
-  综合两类即知 $\|\ln|x|\|_{\BMO} \le 2\max(3^n/n, \ln 2) < \infty$。
+  综合两类即知 $\ln|x|$ 的球面 $\BMO$ 范数不超过 $2\max(3^n/n, \ln 2) < \infty$，从而 $\ln|x| \in \BMO(\R^n)$。
 
   \textbf{(b) 证明 $g(x) = \operatorname{sgn}(x)\ln|x| \notin \BMO(\R)$。}考察对称区间 $I_\varepsilon \coloneqq [-\varepsilon, \varepsilon]$（$0 < \varepsilon < 1$）。由于 $g$ 是奇函数，其在 $I_\varepsilon$ 上的均值为 $g_{I_\varepsilon} = 0$。直接计算平均振荡：
   \[
@@ -233,7 +233,7 @@ if __name__ == "__main__":
       \left|\int_{1/2}^{M} e^{i\lambda\phi(u)}\,\dd u\right| \le 8\lambda^{-1/2}, \qquad
       \left|\int_{-M}^{-1/2} e^{i\lambda\phi(u)}\,\dd u\right| \le 8\lambda^{-1/2}.
     \]
-    （同时对任意 $M_2 > M_1 > 2$，因 $[M_1, M_2]$ 上 $\phi'(u) \ge M_1^2 - 1$ 单调增，$k = 1$ 给出 $|\int_{M_1}^{M_2} e^{i\lambda\phi}\,\dd u| \le \frac{3}{\lambda(M_1^2-1)} \to 0$，严格保证反常积分在 $M \to \infty$ 时收敛！）
+    （同时对任意 $M_2 > M_1 > 2$，因 $[M_1, M_2]$ 上 $\phi'(u) \ge M_1^2 - 1$ 单调增，$k = 1$ 给出 $|\int_{M_1}^{M_2} e^{i\lambda\phi}\,\dd u| \le \frac{3}{\lambda(M_1^2-1)} \to 0$，从而保证反常积分在 $M \to \infty$ 时收敛。）
   \end{enumerate}
   合并四段并乘 $\frac{R^{1/2}}{2\pi}$，注意到 $R \ge 1 \implies R^{-3/2} \le R^{-3/4}$：
   \[
@@ -301,5 +301,5 @@ if __name__ == "__main__":
     demo_riesz_2d()
     demo_airy_decay()
 \end{pythoncode}
-  运行结果验证：(a) 二维 Riesz 变换恒等式 $|\partial_x\partial_y u + R_1 R_2\Delta u|_\infty = 2.22 \times 10^{-16}$，且 Hessian $L^2$ 等距相对误差仅 $1.33 \times 10^{-16}$（均为 $13.35176878$），双双达到双精度机器极限；(b) 截断振荡积分在 $R = 4, 16, 25, 49$ 处与 \texttt{scipy.special.airy} 吻合至 6 位有效数字，且各区间 $[2,10], [10,25], [25,50], [50,100]$ 内的最大标度包络依次为 $0.56413,\, 0.56418,\, 0.56419,\, 0.56419$，精确逼近稳相理论极限 $\pi^{-1/2} \approx 0.56419$！
+  运行结果验证：(a) 二维 Riesz 变换恒等式 $|\partial_x\partial_y u + R_1 R_2\Delta u|_\infty = 2.22 \times 10^{-16}$，且 Hessian $L^2$ 等距相对误差仅 $1.33 \times 10^{-16}$（均为 $13.35176878$），均达到双精度浮点精度；(b) 截断振荡积分在 $R = 4, 16, 25, 49$ 处与 \texttt{scipy.special.airy} 吻合至 6 位有效数字，且各区间 $[2,10], [10,25], [25,50], [50,100]$ 内的最大标度包络依次为 $0.56413,\, 0.56418,\, 0.56419,\, 0.56419$，逼近稳相理论极限 $\pi^{-1/2} \approx 0.56419$。
 \end{solution}

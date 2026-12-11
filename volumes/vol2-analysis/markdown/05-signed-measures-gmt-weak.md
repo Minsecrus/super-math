@@ -1,9 +1,9 @@
 # 第 5 章 符号测度、几何测度论与测度弱收敛
 
-> [!TIP] 测度的三种纵深跃迁：求导、分形几何与弱极限
-> 第 4 章构造了非负测度与 Lebesgue 积分引擎，但现实分析对象远不止“非负体积”：电荷分布有正有负，阶跃函数的广义导数是 Dirac 脉冲，自然界海岸线与分形尘埃的“维数”甚至不是整数，而概率论与最优传输则追问“一列离散经验测度 $\frac{1}{N}\sum_{i=1}^N \delta_{X_i}$ 何时收敛到连续分布”。
+> [!TIP] 测度论的三个拓展方向：求导、几何测度与弱收敛
+> 第 4 章建立了非负测度与 Lebesgue 积分理论，但分析中的许多对象并不限于非负体积：电荷分布有正有负，阶跃函数的广义导数是 Dirac 脉冲，分形集合的维数往往不是整数，而概率论与最优传输则关注一列离散经验测度 $\frac{1}{N}\sum_{i=1}^N \delta_{X_i}$ 何时收敛到连续分布。
 >
->   本章沿三条纵轴把测度论推向现代分析的核心腹地：(1) **符号测度与求导**——借助 Hahn–Jordan 分解与 Radon–Nikodym 定理，精确刻画“一个测度何时拥有关于另一测度的密度函数”；(2) **几何测度论（GMT）**——借 Hausdorff 测度、Rademacher 可微性、面积/余面积公式与有限周长集，把微积分的弧长、面积与等周不等式延拓到非光滑与分形世界；(3) **对偶与弱收敛**——通过 Riesz–Markov–Kakutani 表示将测度视作连续函数空间的对偶元，以 Portmanteau 与 Prokhorov 定理奠定现代概率论（第 19–21 章）与最优传输（卷六）的拓扑基石。
+>   本章沿三条主线拓展测度理论：(1) **符号测度与求导**——借助 Hahn–Jordan 分解与 Radon–Nikodym 定理，精确刻画“一个测度何时拥有关于另一测度的密度函数”；(2) **几何测度论（GMT）**——借 Hausdorff 测度、Rademacher 可微性、面积/余面积公式与有限周长集，把微积分的弧长、面积与等周不等式延拓到非光滑与分形情形；(3) **对偶与弱收敛**——通过 Riesz–Markov–Kakutani 表示将测度视作连续函数空间的对偶元，以 Portmanteau 与 Prokhorov 定理奠定现代概率论（第 19–21 章）与最优传输（卷六）的拓扑基础。
 
 ## 5.1 符号测度、Radon–Nikodym 分解、$\mathrm{BV}$ 与 Lebesgue 微分
 
@@ -21,7 +21,7 @@
 > |\nu|(E) \coloneqq \sup\Bigl\{\sum_{j=1}^m |\nu(E_j)| \;\Big|\; E = \bigsqcup_{j=1}^m E_j,\; E_j \in \mathcal{F}\Bigr\}.
 > $$
 
-两个正测度 $\mu_1, \mu_2$ 称为**互相奇异（mutually singular）**，记作 $\mu_1 \perp \mu_2$，若存在分划 $X = A \sqcup B$（$A, B \in \mathcal{F}$）使 $\mu_1(B) = 0$ 且 $\mu_2(A) = 0$。下面的经典分解表明：任何符号测度都将空间干净利落地切分为“纯正区域”与“纯负区域”。
+两个正测度 $\mu_1, \mu_2$ 称为**互相奇异（mutually singular）**，记作 $\mu_1 \perp \mu_2$，若存在分划 $X = A \sqcup B$（$A, B \in \mathcal{F}$）使 $\mu_1(B) = 0$ 且 $\mu_2(A) = 0$。下面的经典分解表明：任何符号测度都将空间划分为正集与负集两部分。
 
 > [!IMPORTANT] 定理 5.2（Hahn–Jordan 分解定理）
 > 设 $\nu$ 为 $(X, \mathcal{F})$ 上的符号测度。
@@ -35,9 +35,9 @@
 
 **证明.** 不妨设 $\nu$ 不取 $+\infty$（否则考察 $-\nu$）。
 
-  **(1) 构造正集 $P$**。先证核心引理：若 $A \in \mathcal{F}$ 满足 $0 < \nu(A) < \infty$，则 $A$ 必含一个正子集 $A^* \subseteq A$ 满足 $\nu(A^*) \ge \nu(A) > 0$。事实上，若 $A$ 本身不是正集，取最小正整数 $n_1$ 使存在 $B_1 \subseteq A$ 满足 $\nu(B_1) \le -1/n_1$；归纳地，若 $A \setminus \bigcup_{j=1}^{k-1} B_j$ 仍非正集，取最小正整数 $n_k$ 使存在 $B_k \subseteq A \setminus \bigcup_{j=1}^{k-1} B_j$ 满足 $\nu(B_k) \le -1/n_k$。若过程在有限步停止则已获正子集；若无穷进行，令 $A^* \coloneqq A \setminus \bigsqcup_{k=1}^\infty B_k$。因 $\nu(A) < \infty$ 且 $\nu$ 不取 $+\infty$，由 $\nu(A) = \nu(A^*) + \sum_{k=1}^\infty \nu(B_k)$ 知级数收敛，故 $\sum_{k=1}^\infty (-1/n_k) > -\infty$，从而 $n_k \to \infty$！若 $A^*$ 尚含子集 $C$ 使 $\nu(C) < 0$，取足够大的 $k$ 使 $\nu(C) \le -1/(n_k - 1)$，与 $n_k$ 的最小性矛盾！故 $A^*$ 为正集且 $\nu(A^*) = \nu(A) - \sum \nu(B_k) \ge \nu(A) > 0$。
+  **(1) 构造正集 $P$**。先证核心引理：若 $A \in \mathcal{F}$ 满足 $0 < \nu(A) < \infty$，则 $A$ 必含一个正子集 $A^* \subseteq A$ 满足 $\nu(A^*) \ge \nu(A) > 0$。事实上，若 $A$ 本身不是正集，取最小正整数 $n_1$ 使存在 $B_1 \subseteq A$ 满足 $\nu(B_1) \le -1/n_1$；归纳地，若 $A \setminus \bigcup_{j=1}^{k-1} B_j$ 仍非正集，取最小正整数 $n_k$ 使存在 $B_k \subseteq A \setminus \bigcup_{j=1}^{k-1} B_j$ 满足 $\nu(B_k) \le -1/n_k$。若过程在有限步停止则已获正子集；若无穷进行，令 $A^* \coloneqq A \setminus \bigsqcup_{k=1}^\infty B_k$。因 $\nu(A) < \infty$ 且 $\nu$ 不取 $+\infty$，由 $\nu(A) = \nu(A^*) + \sum_{k=1}^\infty \nu(B_k)$ 知级数收敛，故 $\sum_{k=1}^\infty (-1/n_k) > -\infty$，从而 $n_k \to \infty$。若 $A^*$ 尚含子集 $C$ 使 $\nu(C) < 0$，取足够大的 $k$ 使 $\nu(C) \le -1/(n_k - 1)$，与 $n_k$ 的最小性矛盾。故 $A^*$ 为正集且 $\nu(A^*) = \nu(A) - \sum \nu(B_k) \ge \nu(A) > 0$。
 
-  现在令 $\alpha \coloneqq \sup\{\nu(E) \mid E \in \mathcal{F} \text{ 为正集}\} \ge 0$。取正集列 $\{P_k\}$ 使 $\nu(P_k) \to \alpha$，令 $P \coloneqq \bigcup_{k=1}^\infty P_k$。容易验证正集的可数并仍为正集（拆成不交并 $P_k \setminus \bigcup_{j<k} P_j$），且对每个 $k$ 有 $\nu(P) = \nu(P_k) + \nu(P \setminus P_k) \ge \nu(P_k)$，故 $\nu(P) = \alpha < \infty$（因 $\nu$ 不取 $+\infty$）。令 $N \coloneqq X \setminus P$。若 $N$ 非负集，则存在 $A \subseteq N$ 使 $\nu(A) > 0$；由前述引理，$A$ 含正子集 $A^*$ 使 $\nu(A^*) > 0$，于是 $P \sqcup A^*$ 为正集且 $\nu(P \sqcup A^*) = \alpha + \nu(A^*) > \alpha$，与 $\alpha$ 的上确界定义矛盾！故 $N$ 为负集。唯一性立即可见：若 $X = P' \sqcup N'$ 亦为 Hahn 分解，则 $P \setminus P' \subseteq P \cap N'$ 既是正集又是负集，必为零集。
+  现在令 $\alpha \coloneqq \sup\{\nu(E) \mid E \in \mathcal{F} \text{ 为正集}\} \ge 0$。取正集列 $\{P_k\}$ 使 $\nu(P_k) \to \alpha$，令 $P \coloneqq \bigcup_{k=1}^\infty P_k$。容易验证正集的可数并仍为正集（拆成不交并 $P_k \setminus \bigcup_{j<k} P_j$），且对每个 $k$ 有 $\nu(P) = \nu(P_k) + \nu(P \setminus P_k) \ge \nu(P_k)$，故 $\nu(P) = \alpha < \infty$（因 $\nu$ 不取 $+\infty$）。令 $N \coloneqq X \setminus P$。若 $N$ 非负集，则存在 $A \subseteq N$ 使 $\nu(A) > 0$；由前述引理，$A$ 含正子集 $A^*$ 使 $\nu(A^*) > 0$，于是 $P \sqcup A^*$ 为正集且 $\nu(P \sqcup A^*) = \alpha + \nu(A^*) > \alpha$，与 $\alpha$ 的上确界定义矛盾。故 $N$ 为负集。唯一性立即可见：若 $X = P' \sqcup N'$ 亦为 Hahn 分解，则 $P \setminus P' \subseteq P \cap N'$ 既是正集又是负集，必为零集。
 
   **(2) Jordan 分解与全变差**。定义 $\nu^+(E) \coloneqq \nu(E \cap P)$ 与 $\nu^-(E) \coloneqq -\nu(E \cap N)$，显然 $\nu^+, \nu^-$ 为正测度、$\nu^+ \perp \nu^-$、$\nu = \nu^+ - \nu^-$。若另有 $\nu = \lambda_1 - \lambda_2$ 且 $\lambda_1 \perp \lambda_2$（支集分划 $X = A \sqcup B$），则 $A$ 为正集、$B$ 为负集，由 Hahn 分解唯一性得 $\lambda_1 = \nu^+, \lambda_2 = \nu^-$。最后，对 $E$ 的任意分划 $E = \bigsqcup E_j$ 有 $\sum |\nu(E_j)| \le \sum (\nu^+(E_j) + \nu^-(E_j)) = \nu^+(E) + \nu^-(E)$，且在分划 $\{E \cap P,\, E \cap N\}$ 上取等，故 $|\nu| = \nu^+ + \nu^-$。 $\blacksquare$
 
@@ -46,7 +46,7 @@
 > [!NOTE] 定义 5.3（绝对连续与奇异）
 > 设 $\mu$ 为 $(X, \mathcal{F})$ 上的正测度，$\nu$ 为符号（或复）测度。称 $\nu$ 关于 $\mu$ **绝对连续（absolutely continuous）**，记作 $\nu \ll \mu$，若对一切 $E \in \mathcal{F}$ 满足 $\mu(E) = 0 \implies \nu(E) = 0$。当 $\nu$ 为有限符号测度时，$\nu \ll \mu$ 等价于“$\varepsilon$-$\delta$ 刻画”：$\forall \varepsilon > 0,\; \exists \delta > 0$ 使 $\mu(E) < \delta \implies |\nu|(E) < \varepsilon$。称 $\nu \perp \mu$，若 $|\nu| \perp \mu$。
 
-绝对连续与互相奇异是两种截然对立的极端：若 $\nu \ll \mu$ 且 $\nu \perp \mu$，则必有 $\nu \equiv 0$。下面的核心定理不仅把任意测度唯一地拆成这两大极端，而且利用 Hilbert 空间的正交几何（von Neumann 技巧）以惊人的简洁度证明了“广义导数”的存在性！
+绝对连续与互相奇异是两种截然对立的极端：若 $\nu \ll \mu$ 且 $\nu \perp \mu$，则必有 $\nu \equiv 0$。下面的核心定理不仅把任意测度唯一地拆成这两大极端，而且利用 Hilbert 空间的正交几何（von Neumann 技巧）简洁地证明了广义导数的存在性。
 
 > [!IMPORTANT] 定理 5.4（Lebesgue–Radon–Nikodym 分解定理）
 > 设 $(X, \mathcal{F})$ 上 $\mu$ 为 $\sigma$-有限正测度，$\nu$ 为 $\sigma$-有限符号测度。则存在唯一分解 $\nu = \nu_a + \nu_s$，满足 $\nu_a \ll \mu$、$\nu_s \perp \mu$；且存在在 $\mu$-a.e. 意义下唯一的可测函数 $f \coloneqq \frac{\mathrm{d}\nu_a}{\mathrm{d}\mu}$（称为 **Radon–Nikodym 导数**），使得
@@ -80,7 +80,7 @@ $$
 A \coloneqq \{x \in X \mid 0 \le h(x) < 1\}, \qquad B \coloneqq \{x \in X \mid h(x) = 1\}.
 $$
 
-  将 (定理 5.4) 改写为 $\int_X g(1 - h)\,\mathrm{d}\nu = \int_X g h\,\mathrm{d}\mu$（对一切有界可测函数 $g$ 成立）。首先取 $g = \mathbf{1}_B$，左端为 $0$ 而右端为 $\mu(B)$，故 $\mu(B) = 0$！定义 $\nu_s(E) \coloneqq \nu(E \cap B)$ 与 $\nu_a(E) \coloneqq \nu(E \cap A)$，立得 $\nu = \nu_a + \nu_s$ 且 $\nu_s \perp \mu$。
+  将 (定理 5.4) 改写为 $\int_X g(1 - h)\,\mathrm{d}\nu = \int_X g h\,\mathrm{d}\mu$（对一切有界可测函数 $g$ 成立）。首先取 $g = \mathbf{1}_B$，左端为 $0$ 而右端为 $\mu(B)$，故 $\mu(B) = 0$。定义 $\nu_s(E) \coloneqq \nu(E \cap B)$ 与 $\nu_a(E) \coloneqq \nu(E \cap A)$，立得 $\nu = \nu_a + \nu_s$ 且 $\nu_s \perp \mu$。
 
   其次，对任意 $E \in \mathcal{F}$ 与整数 $N \ge 1$，取有界可测函数 $g_N \coloneqq \mathbf{1}_E \sum_{k=0}^{N-1} h^k$ 代入上式，利用裂项 $(1-h)\sum_{k=0}^{N-1} h^k = 1 - h^N$ 得
   
@@ -106,9 +106,9 @@ $$
 V_a^b(F) \coloneqq \sup \sum_{j=1}^m |F(t_j) - F(t_{j-1})|.
 $$
 
-若 $V_a^b(F) < \infty$，称 $F \in \mathrm{BV}([a, b])$。Jordan 分解的经典函数版本指出：$F \in \mathrm{BV}([a, b])$ 当且仅当 $F$ 可表为两个单调不减函数之差 $F = F_1 - F_2$（如取 $F_1(x) = V_a^x(F)$）。每个右连续单调不减函数 $F$ 借助预测度 $\mu_F((a, b]) = F(b) - F(a)$ 经 Hahn–Kolmogorov 扩张诱导唯一的 **Lebesgue–Stieltjes 正测度** $\mu_F$，进而每个右连续 $\mathrm{BV}$ 函数对应唯一有限符号测度 $\mathrm{d} F$。
+若 $V_a^b(F) < \infty$，称 $F \in \mathrm{BV}([a, b])$。Jordan 分解的经典函数版本指出：$F \in \mathrm{BV}([a, b])$ 当且仅当 $F$ 可表为两个单调不减函数之差 $F = F_1 - F_2$（如取 $F_1(x) = V_a^x(F)$）。每个右连续单调不减函数 $F$ 借助预测度 $\mu_F((s, t]) = F(t) - F(s)$ 经 Hahn–Kolmogorov 扩张诱导唯一的 **Lebesgue–Stieltjes 正测度** $\mu_F$，进而每个右连续 $\mathrm{BV}$ 函数对应唯一有限符号测度 $\mathrm{d} F$。
 
-实分析微积分基本定理的完整图景由下面定理收官（高维证明依赖 Vitali 覆盖与 Hardy–Littlewood 极大函数弱 $(1,1)$ 估计，将于第 10 章完整展开）：
+实分析中的微积分基本定理可归结为如下结果（高维证明依赖 Vitali 覆盖与 Hardy–Littlewood 极大函数弱 $(1,1)$ 估计，将于第 10 章完整展开）：
 
 > [!IMPORTANT] 定理 5.5（Lebesgue 微分定理与绝对连续微积分基本定理）
 > 1. 若 $f \in L^1_{\mathrm{loc}}(\mathbb{R}^d)$，则对 $m$-a.e. $x \in \mathbb{R}^d$（称为 $f$ 的 **Lebesgue 点**），均有
@@ -124,25 +124,25 @@ $$
 > F(x) - F(a) = \int_a^x F'(t)\,\mathrm{d} t \qquad (\forall x \in [a, b])
 > $$
 >
->     成立，当且仅当 $F$ 是**绝对连续函数**（$\forall \varepsilon > 0,\; \exists \delta > 0$ 使任意不交开区间族 $\sum (b_j - a_j) < \delta \implies \sum |F(b_j) - F(a_j)| < \varepsilon$），等价于其 Lebesgue–Stieltjes 测度 $\mathrm{d} F \ll m$。
+>     成立，当且仅当 $F$ 是**绝对连续函数**（$\forall \varepsilon > 0,\; \exists \delta > 0$ 使任意不交开区间族 $\sum (b_j - a_j) < \delta \implies \sum |F(b_j) - F(a_j)| < \varepsilon$）；在右连续 $\mathrm{BV}([a, b])$ 函数类中，这等价于其 Lebesgue–Stieltjes 测度 $\mathrm{d} F \ll m$。
 
 #### 例 5.6（奇异连续测度的教科书标本：Cantor 魔鬼测度 $\mu_\varphi$）
 
   回顾第 1 章例 1.11 中的 Cantor 魔鬼楼梯函数 $\varphi : [0, 1] \to [0, 1]$。因 $\varphi$ 单调不减且连续，其诱导的 Lebesgue–Stieltjes 概率测度 $\mu_\varphi$ 满足：
   
 1. **无原子（连续性）**：对一切单点 $x \in [0, 1]$，$\mu_\varphi(\{x\}) = \varphi(x^+) - \varphi(x^-) = 0$；
-2. **奇异性**：在被挖去的全部开区间上 $\varphi$ 局部常值，故 $\mu_\varphi([0, 1] \setminus \mathcal{C}) = 0$，即 $\mu_\varphi$ 完全支集于零测 Cantor 集 $\mathcal{C}$（$m(\mathcal{C})=0$），从而 $\mu_\varphi \perp m$！
+2. **奇异性**：在被挖去的全部开区间上 $\varphi$ 局部常值，故 $\mu_\varphi([0, 1] \setminus \mathcal{C}) = 0$，即 $\mu_\varphi$ 完全支集于零测 Cantor 集 $\mathcal{C}$（$m(\mathcal{C})=0$），从而 $\mu_\varphi \perp m$；
 3. **自相似标度律**：由 $\varphi(x/3) = \frac{1}{2}\varphi(x)$，对任意 Borel 集 $E \subseteq [0, 1]$ 有
     
 $$
 \mu_\varphi\Bigl(\frac{1}{3}E\Bigr) = \mu_\varphi\Bigl(\frac{1}{3}E + \frac{2}{3}\Bigr) = \frac{1}{2}\mu_\varphi(E).
 $$
 
-  因此，在 Lebesgue 分解 $\mu = \mu_{\mathrm{ac}} + \mu_{\mathrm{pp}} + \mu_{\mathrm{sc}}$（绝对连续 + 纯点原子 + 奇异连续）的三分天下中，$\mu_\varphi$ 恰是纯奇异连续谱的典范标本——它同时也是第 12 章量子谱理论奇异连续谱的原型！
+  因此，在 Lebesgue 分解 $\mu = \mu_{\mathrm{ac}} + \mu_{\mathrm{pp}} + \mu_{\mathrm{sc}}$（绝对连续 + 纯点原子 + 奇异连续）的分解中，$\mu_\varphi$ 是纯奇异连续测度的典型例子，它也对应第 12 章谱理论中奇异连续谱的原型。
 
 ## 5.2 几何测度论核心：Hausdorff 测度、面积/余面积与有限周长集
 
-在 $\mathbb{R}^n$ 中，一条光滑曲线、一张二维曲面或一个分形尘埃的 $n$ 维 Lebesgue 测度全都是 $0$。几何测度论（GMT）用**连续参数 $s \ge 0$ 维的 Hausdorff 测度**作为精密显微镜，在恰当维度上还原它们的真实尺度。
+在 $\mathbb{R}^n$ 中，一条光滑曲线、一张二维曲面或一个分形尘埃的 $n$ 维 Lebesgue 测度全都是 $0$。几何测度论（GMT）用**连续参数 $s \ge 0$ 维的 Hausdorff 测度**在不同维数上刻画其几何测度。
 
 ### 5.4.4 度量外测度、Hausdorff 测度与分形维数
 
@@ -171,7 +171,7 @@ $$
 > \dim_{\mathcal{H}}(E) \coloneqq \inf\{s \ge 0 \mid \mathcal{H}^s(E) = 0\} = \sup\{s \ge 0 \mid \mathcal{H}^s(E) = \infty\}.
 > $$
 
-在 $\mathbb{R}^n$ 中，$\mathcal{H}^0$ 即计数测度，$\mathcal{H}^1$ 与光滑曲线弧长一致；借助**等径不等式（Isodiametric Inequality）**——给定直径 $d$ 的 $\mathbb{R}^n$ 子集以直径 $d$ 的球体体积最大，即 $m^n(A) \le \omega_n (\frac{\operatorname{diam} A}{2})^n$——可以严格证明**顶维一致性**：$\mathcal{H}^n = m^n$！下面用第 5.1 节的 Cantor 测度精准算出 Cantor 集的分形维数。
+在 $\mathbb{R}^n$ 中，$\mathcal{H}^0$ 即计数测度，$\mathcal{H}^1$ 与光滑曲线弧长一致；借助**等径不等式（Isodiametric Inequality）**——给定直径 $d$ 的 $\mathbb{R}^n$ 子集以直径 $d$ 的球体体积最大，即 $m^n(A) \le \omega_n (\frac{\operatorname{diam} A}{2})^n$——可以严格证明**顶维一致性**：$\mathcal{H}^n = m^n$。下面用第 5.1 节的 Cantor 测度计算 Cantor 集的分形维数。
 
 #### 例 5.8（精确计算 $\dim_{\mathcal{H}}(\mathcal{C}) = \ln 2 / \ln 3$）
 
@@ -190,17 +190,17 @@ $$
 \mu_\varphi(U) \le 2 \cdot 2^{-k} = 4 \cdot 2^{-(k+1)} = 4\,\bigl(3^{-(k+1)}\bigr)^s \le 4\,(\operatorname{diam} U)^s.
 $$
 
-    于是对 $\mathcal{C}$ 的任意 $\delta$-覆盖 $\{U_j\}$，均有
+    于是对 $\mathcal{C}$ 的任意 $\delta$-覆盖 $\{U_j\}$（$0 < \delta < 1$），均有
     
 $$
 1 = \mu_\varphi(\mathcal{C}) \le \sum_{j=1}^{\infty} \mu_\varphi(U_j) \le 4 \sum_{j=1}^{\infty} (\operatorname{diam} U_j)^s,
 $$
 
-    从而 $\mathcal{H}^s(\mathcal{C}) \ge \frac{\omega_s}{4 \cdot 2^s} > 0$。结合上下界，严格证得 $\dim_{\mathcal{H}}(\mathcal{C}) = \frac{\ln 2}{\ln 3} \approx 0.630930$！
+    从而 $\mathcal{H}^s(\mathcal{C}) \ge \frac{\omega_s}{4 \cdot 2^s} > 0$。结合上下界，严格证得 $\dim_{\mathcal{H}}(\mathcal{C}) = \frac{\ln 2}{\ln 3} \approx 0.630930$。
 
 ### 5.4.5 Rademacher 定理、面积公式与余面积公式
 
-微积分换元公式要求映射 $C^1$ 光滑，而几何测度论将舞台拓宽至**Lipschitz 映射**（$|f(x) - f(y)| \le L |x - y|$），其奠基石便是 Rademacher 定理。
+微积分换元公式要求映射 $C^1$ 光滑，而几何测度论将适用范围推广至**Lipschitz 映射**（$|f(x) - f(y)| \le L |x - y|$），其奠基石便是 Rademacher 定理。
 
 > [!IMPORTANT] 定理 5.9（Rademacher 几乎处处可微定理）
 > 若 $f : \mathbb{R}^n \to \mathbb{R}^m$ 局部 Lipschitz 连续，则 $f$ 在 $m^n$-几乎处处意义下 Fréchet 可微。
@@ -211,9 +211,9 @@ $$
 \int_{\mathbb{R}^n} (D_v f)\,\psi\,\mathrm{d} x = -\int_{\mathbb{R}^n} f\,(D_v \psi)\,\mathrm{d} x = \int_{\mathbb{R}^n} (\nabla f \cdot v)\,\psi\,\mathrm{d} x,
 $$
 
-  其中 $\nabla f = (\partial_1 f, \dots, \partial_n f)$。于是对每个固定 $v$，有 $D_v f(x) = \nabla f(x) \cdot v$ $m^n$-a.e.。(3) 在紧球面 $S^{n-1}$ 上取可数稠密子集 $\{v_k\}_{k=1}^\infty$，避开可数个零测集之并后，在余集上 $D_{v_k} f(x) = \nabla f(x) \cdot v_k$ 对一切 $k$ 同时成立。对任意方向 $u \in S^{n-1}$ 选取距之不超过 $\varepsilon$ 的 $v_k$，借助 Lipschitz 常数 $L$ 控制误差 $\frac{|f(x+tu) - f(x+tv_k)|}{|t|} \le L |u - v_k| \le L\varepsilon$，立即升级为全 Fréchet 可微性！ $\blacksquare$
+  其中 $\nabla f = (\partial_1 f, \dots, \partial_n f)$。于是对每个固定 $v$，有 $D_v f(x) = \nabla f(x) \cdot v$ $m^n$-a.e.。(3) 在紧球面 $S^{n-1}$ 上取可数稠密子集 $\{v_k\}_{k=1}^\infty$，避开可数个零测集之并后，在余集上 $D_{v_k} f(x) = \nabla f(x) \cdot v_k$ 对一切 $k$ 同时成立。对任意方向 $u \in S^{n-1}$，由 $S^{n-1}$ 的紧性取有限 $\varepsilon$-网并选取距 $u$ 不超过 $\varepsilon$ 的 $v_k$，借助 Lipschitz 常数 $L$ 控制误差 $\frac{|f(x+tu) - f(x+tv_k)|}{|t|} \le L |u - v_k| \le L\varepsilon$，即可得到全 Fréchet 可微性。 $\blacksquare$
 
-有了几乎处处存在的切映射 $Df(x) : \mathbb{R}^n \to \mathbb{R}^m$，高维微积分中“低维嵌入高维求面积”与“高维投影低维沿等值面切片积分”统合为一对璀璨对偶公式：
+有了几乎处处存在的切映射 $Df(x) : \mathbb{R}^n \to \mathbb{R}^m$，高维微积分中“低维嵌入高维求面积”与“高维投影低维沿等值面切片积分”可统一为如下两个公式：
 
 > [!IMPORTANT] 定理 5.10（面积公式与余面积公式）
 > 设 $f : \mathbb{R}^n \to \mathbb{R}^m$ 为 Lipschitz 映射，$A \subseteq \mathbb{R}^n$ 为 Lebesgue 可测集。
@@ -231,7 +231,7 @@ $$
 > \int_A J^* f(x)\,\mathrm{d} x = \int_{\mathbb{R}^m} \mathcal{H}^{n-m}\bigl(A \cap f^{-1}(y)\bigr)\,\mathrm{d} y.
 > $$
 >
->     更一般地，对任意非负可测函数 $g \ge 0$ 及 $m=1$，有极富威力的**水平集切片公式**：
+>     更一般地，对任意非负可测函数 $g \ge 0$ 及 $m=1$，有**水平集切片公式**：
 >
 > $$
 > \int_{\mathbb{R}^n} g(x)\,|\nabla f(x)|\,\mathrm{d} x = \int_{-\infty}^{\infty} \Bigl(\int_{f^{-1}(t)} g(x)\,\mathrm{d}\mathcal{H}^{n-1}(x)\Bigr)\mathrm{d} t.
@@ -247,13 +247,13 @@ m^n(A) = m^n(q(A))
 \end{aligned}
 $$
 
-  作换元 $z = \tau y$（$\mathrm{d} z = |\det \tau|\,\mathrm{d} y$），并观察 $\Lambda \Lambda^\top = \tau (p q q^\top p^\top) \tau^\top = \tau \tau^\top$，故 $|\det \tau| = \sqrt{\det(\Lambda\Lambda^\top)} = J^*\Lambda$，即刻立得线性余面积公式 $J^*\Lambda\,m^n(A) = \int_{\mathbb{R}^m} \mathcal{H}^k(A \cap \Lambda^{-1}(z))\,\mathrm{d} z$！面积公式的线性版本则通过极分解 $\Lambda = Q \circ S$（$S = \sqrt{\Lambda^\top\Lambda}$ 对称正定，$Q$ 等距嵌入 $\mathbb{R}^n \hookrightarrow \mathbb{R}^m$）以完全对称的方式得出。 $\blacksquare$
+  作换元 $z = \tau y$（$\mathrm{d} z = |\det \tau|\,\mathrm{d} y$），并观察 $\Lambda \Lambda^\top = \tau (p q q^\top p^\top) \tau^\top = \tau \tau^\top$，故 $|\det \tau| = \sqrt{\det(\Lambda\Lambda^\top)} = J^*\Lambda$，即得线性余面积公式 $J^*\Lambda\,m^n(A) = \int_{\mathbb{R}^m} \mathcal{H}^k(A \cap \Lambda^{-1}(z))\,\mathrm{d} z$。面积公式的线性版本则通过极分解 $\Lambda = Q \circ S$（$S = \sqrt{\Lambda^\top\Lambda}$ 对称正定，$Q$ 等距嵌入 $\mathbb{R}^n \hookrightarrow \mathbb{R}^m$）以完全对称的方式得出。 $\blacksquare$
 
-在余面积公式中取 $f(x) = |x|$（$|\nabla f| = 1$），便瞬间推出 $\mathbb{R}^n$ 的**极坐标积分公式** $\int_{\mathbb{R}^n} g\,\mathrm{d} x = \int_0^\infty (\int_{\partial B_r(0)} g\,\mathrm{d}\mathcal{H}^{n-1})\,\mathrm{d} r$！
+在余面积公式中取 $f(x) = |x|$（$|\nabla f| = 1$），即可得到 $\mathbb{R}^n$ 的**极坐标积分公式** $\int_{\mathbb{R}^n} g\,\mathrm{d} x = \int_0^\infty (\int_{\partial B_r(0)} g\,\mathrm{d}\mathcal{H}^{n-1})\,\mathrm{d} r$。
 
 ### 5.4.6 高维 $\mathrm{BV}(\Omega)$、有限周长集与等周不等式
 
-如何为边界高度锯齿化甚至处处不光滑的区域定义“周长”？Caccioppoli 与 De Giorgi 的绝妙创举是**用分部积分对偶定义分布意义下的全变差**！
+如何为边界高度锯齿化甚至处处不光滑的区域定义“周长”？Caccioppoli 与 De Giorgi 的方法是**利用分部积分对偶定义分布意义下的全变差**。
 
 > [!NOTE] 定义 5.11（高维 $\mathrm{BV}(\Omega)$ 与有限周长集（Caccioppoli 集））
 > 设 $\Omega \subseteq \mathbb{R}^n$ 为开集，$u \in L^1(\Omega)$。定义 $u$ 在 $\Omega$ 中的**变差（分布梯度全变差）**为
@@ -266,7 +266,7 @@ $$
 > \end{aligned}
 > $$
 >
->   若 $|Du|(\Omega) < \infty$，称 $u \in \mathrm{BV}(\Omega)$；由下节 Riesz–Markov–Kakutani 表示，分布梯度 $Du$ 恰是一个 $\mathbb{R}^n$-值有限 Radon 测度，其全变差测度为 $|Du|$。对可测集 $E \subseteq \mathbb{R}^n$，称 $E$ 在 $\Omega$ 中为**有限周长集（Caccioppoli 集）**，若 $\mathbf{1}_E \in \mathrm{BV}(\Omega)$，并定义其**周长**为 $P(E; \Omega) \coloneqq |D\mathbf{1}_E|(\Omega)$。
+>   若 $|Du|(\Omega) < \infty$，称 $u \in \mathrm{BV}(\Omega)$；由下节 Riesz–Markov–Kakutani 表示，分布梯度 $Du$ 恰是一个 $\mathbb{R}^n$-值有限 Radon 测度，其全变差测度为 $|Du|$。对可测集 $E \subseteq \mathbb{R}^n$，称 $E$ 在 $\Omega$ 中为**有限周长集（Caccioppoli 集）**，若 $|D\mathbf{1}_E|(\Omega) < \infty$（当 $m^n(E \cap \Omega) < \infty$ 时等价于 $\mathbf{1}_E \in \mathrm{BV}(\Omega)$），并定义其**周长**为 $P(E; \Omega) \coloneqq |D\mathbf{1}_E|(\Omega)$。
 
 当 $E$ 具有 $C^1$ 边界时，由散度定理立知 $P(E; \Omega) = \mathcal{H}^{n-1}(\partial E \cap \Omega)$；对一般有限周长集，De Giorgi 结构定理进一步证明存在测度论**约化边界（reduced boundary）** $\partial^* E$（在其每点处存在测度论外单位法向），使得 $P(E; \Omega) = \mathcal{H}^{n-1}(\partial^* E \cap \Omega)$，且 $u \in \mathrm{BV}(\Omega)$ 满足 **BV 余面积公式**：
 
@@ -290,7 +290,7 @@ $$
 > \min\bigl\{m^n(E \cap B_r(x)),\; m^n(B_r(x) \setminus E)\bigr\}^{\frac{n-1}{n}} \le C_n\, P\bigl(E; B_r(x)\bigr).
 > $$
 
-借由 BV 余面积公式，整体等周不等式在常数层面竟与第 15 章的 $L^1$ Gagliardo–Nirenberg–Sobolev 不等式 $\|u\|_{L^{n/(n-1)}(\mathbb{R}^n)} \le \frac{1}{n\omega_n^{1/n}} |Du|(\mathbb{R}^n)$ 完全等价（详见习题 5.4）！这正是几何测度论与偏微分方程变分理论（极小曲面、图像去噪 ROF 全变差模型）水乳交融的绝佳写照。
+借由 BV 余面积公式，整体等周不等式在最佳常数层面与第 15 章的 $L^1$ Gagliardo–Nirenberg–Sobolev 不等式 $\|u\|_{L^{n/(n-1)}(\mathbb{R}^n)} \le \frac{1}{n\omega_n^{1/n}} |Du|(\mathbb{R}^n)$ 等价（详见习题 5.4）。这也体现了几何测度论与偏微分方程变分理论（如极小曲面、全变差图像去噪模型）之间的紧密联系。
 
 ## 5.3 Riesz–Markov–Kakutani 表示、测度弱收敛与 Prokhorov 紧性
 
@@ -312,7 +312,7 @@ $$
 > \lim_{n\to\infty} \int_S f\,\mathrm{d}\mu_n = \int_S f\,\mathrm{d}\mu.
 > $$
 
-注意术语辨析：对非紧空间如 $\mathbb{R}$，$C_0(\mathbb{R}) \subsetneq C_b(\mathbb{R})$；弱收敛 $\mu_n \Rightarrow \mu$ 检验的是更大的空间 $C_b(\mathbb{R})$（防止总质量在无穷远处丢失！），在泛函分析中常特称为“窄收敛”以区分 $C_0(\mathbb{R})^*$ 上的弱$^*$ 收敛（见第 11 章）。下面的 Portmanteau 定理给出验证弱收敛的五把等价钥匙。
+注意术语辨析：对非紧空间如 $\mathbb{R}$，$C_0(\mathbb{R}) \subsetneq C_b(\mathbb{R})$；弱收敛 $\mu_n \Rightarrow \mu$ 检验的是更大的空间 $C_b(\mathbb{R})$（防止总质量在无穷远处丢失），在泛函分析中常特称为“窄收敛”以区分 $C_0(\mathbb{R})^*$ 上的弱$^*$ 收敛（见第 11 章）。下面的 Portmanteau 定理给出了刻画弱收敛的五条等价条件。
 
 > [!IMPORTANT] 定理 5.15（Portmanteau 等价定理）
 > 设 $(S, d)$ 为度量空间，$\mu_n, \mu \in \mathcal{P}(S)$ 为概率测度，则以下五条两两等价：
@@ -347,9 +347,9 @@ $$
 
   故 $\lim_{n\to\infty} \mu_n(A) = \mu(A)$。
 
-  **(v) $\Rightarrow$ (i)**：任取 $f \in C_b(S)$，平移伸缩不妨设 $0 < f < 1$。注意到集合 $\{t \in (0, 1) \mid \mu(\{f = t\}) > 0\}$ 至多可数（因 $\mu(S) = 1$）。因 $\partial\{f > t\} \subseteq \{f = t\}$，对任意 $\varepsilon > 0$ 可选分划 $0 = t_0 < t_1 < \cdots < t_m = 1$ 使 $t_k - t_{k-1} < \varepsilon$ 且每个 $A_k \coloneqq \{t_{k-1} < f \le t_k\}$ 满足 $\mu(\partial A_k) = 0$。作简单夹逼 $\sum_{k=1}^m t_{k-1}\mathbf{1}_{A_k} \le f \le \sum_{k=1}^m t_k \mathbf{1}_{A_k}$ 并分别积分：由 (v) 知 $\mu_n(A_k) \to \mu(A_k)$，从而 $\limsup |\int f\,\mathrm{d}\mu_n - \int f\,\mathrm{d}\mu| \le \varepsilon$，由 $\varepsilon$ 任意性证毕！ $\blacksquare$
+  **(v) $\Rightarrow$ (i)**：任取 $f \in C_b(S)$，平移伸缩不妨设 $0 < f < 1$。注意到集合 $\{t \in (0, 1) \mid \mu(\{f = t\}) > 0\}$ 至多可数（因 $\mu(S) = 1$）。因 $\partial\{f > t\} \subseteq \{f = t\}$，对任意 $\varepsilon > 0$ 可选分划 $0 = t_0 < t_1 < \cdots < t_m = 1$ 使 $t_k - t_{k-1} < \varepsilon$ 且每个 $A_k \coloneqq \{t_{k-1} < f \le t_k\}$ 满足 $\mu(\partial A_k) = 0$。作简单夹逼 $\sum_{k=1}^m t_{k-1}\mathbf{1}_{A_k} \le f \le \sum_{k=1}^m t_k \mathbf{1}_{A_k}$ 并分别积分：由 (v) 知 $\mu_n(A_k) \to \mu(A_k)$，从而 $\limsup |\int f\,\mathrm{d}\mu_n - \int f\,\mathrm{d}\mu| \le \varepsilon$，由 $\varepsilon$ 任意性证毕。 $\blacksquare$
 
-在紧空间上，Riesz 表示配合第 11 章 Banach–Alaoglu 定理立得概率测度空间 $\mathcal{P}(X)$ 紧致；但在非紧度量空间（如 $\mathbb{R}^d$ 或连续路径空间 $C([0,1])$）上，质量可能逃逸到无穷远处。下面概念精确锁死了“质量不逃逸”。
+在紧空间上，Riesz 表示配合第 11 章 Banach–Alaoglu 定理立得概率测度空间 $\mathcal{P}(X)$ 紧致；但在非紧度量空间（如 $\mathbb{R}^d$ 或连续路径空间 $C([0,1])$）上，质量可能逃逸到无穷远处。下面这一概念刻画了测度族的质量不向无穷远处逃逸的性质。
 
 > [!NOTE] 定义 5.16（胎紧性（Tightness））
 > 称度量空间 $S$ 上一族概率测度 $\Gamma \subseteq \mathcal{P}(S)$ 是**胎紧的（tight）**，若对任意 $\varepsilon > 0$，均存在**紧子集** $K_\varepsilon \subseteq S$ 使得
@@ -361,12 +361,12 @@ $$
 > [!IMPORTANT] 定理 5.17（Prokhorov 紧性定理）
 > 设 $(S, d)$ 为 **Polish 空间**（完备可分度量空间）。则概率测度族 $\Gamma \subseteq \mathcal{P}(S)$ 在弱收敛拓扑下相对紧（即任意序列 $\{\mu_n\} \subseteq \Gamma$ 均含弱收敛子列 $\mu_{n_k} \Rightarrow \mu \in \mathcal{P}(S)$），当且仅当 $\Gamma$ 是**胎紧的**。
 
-在 $S = \mathbb{R}$ 上，Prokhorov 定理退化为经典的 **Helly 选择定理**（从分布函数列中抽取出在连续点收敛的子列，胎紧性确保极限仍是总质量为 $1$ 的分布函数）；在 $S = C([0,1])$ 上，结合 Arzelà–Ascoli 定理（第 2 章定理 2.12），Prokhorov 定理直接驱动了第 21 章布朗运动的 Donsker 不变性构造，并成为卷六最优传输理论中 Wasserstein 空间测地线存在性的核心引擎！
+在 $S = \mathbb{R}$ 上，Prokhorov 定理退化为经典的 **Helly 选择定理**（从分布函数列中抽取出在连续点收敛的子列，胎紧性确保极限仍是总质量为 $1$ 的分布函数）；在 $S = C([0,1])$ 上，结合 Arzelà–Ascoli 定理（第 2 章定理 2.12），Prokhorov 定理直接驱动了第 21 章布朗运动的 Donsker 不变性构造，并成为卷六最优传输理论中 Wasserstein 空间测地线存在性的关键工具。
 
-> [!WARNING] 测度弱收敛的三大高频陷阱
-> 1. **质量逃向无穷**：在 $\mathbb{R}$ 上取点质量列 $\mu_n = \delta_n$。对任意 $f \in C_0(\mathbb{R})$ 有 $\int f\,\mathrm{d}\delta_n = f(n) \to 0$，故在 $C_0(\mathbb{R})^*$ 中弱$^*$ 收敛于零测度 $0$；但对常数函数 $1 \in C_b(\mathbb{R})$ 有 $\int 1\,\mathrm{d}\delta_n = 1 \not\to 0$，故 $\{\delta_n\}$ **不胎紧**且无弱收敛子列！
-> 2. **非连续集上的骤跳失效**：令 $\mu_n = \delta_{1/n} \Rightarrow \delta_0$。考察半开区间 $A = (0, 1]$，有 $\mu_n(A) = 1 \not\to 0 = \delta_0(A)$——原因正是 $0 \in \partial A$ 带有原子质量 $\delta_0(\partial A) = 1 > 0$，不满足 Portmanteau 定理 5.15(v)！
-> 3. **弱收敛 $\nRightarrow$ 全变差收敛**：离散均匀经验测度 $\mu_N = \frac{1}{N}\sum_{k=1}^N \delta_{k/N}$ 弱收敛于 $[0,1]$ 上的 Lebesgue 测度 $m$；然而 $\mu_N$ 支集在有限集上故 $\mu_N \perp m$，全变差距离恒为 $\|\mu_N - m\|_{\mathrm{TV}} = 2$，毫不趋近于 $0$！衡量弱收敛的定量距离应取 **Wasserstein-1 距离** $W_1(\mu, \nu) = \sup_{\|f\|_{\operatorname{Lip}}\le 1} |\int f\,\mathrm{d}(\mu-\nu)|$（一维情形恰等于分布函数 $L^1$ 距离 $\int_\mathbb{R} |F_\mu(x) - F_\nu(x)|\,\mathrm{d} x$）。
+> [!WARNING] 测度弱收敛的三个常见误区
+> 1. **质量逃向无穷**：在 $\mathbb{R}$ 上取点质量列 $\mu_n = \delta_n$。对任意 $f \in C_0(\mathbb{R})$ 有 $\int f\,\mathrm{d}\delta_n = f(n) \to 0$，故在 $C_0(\mathbb{R})^*$ 中弱$^*$ 收敛于零测度 $0$；但对常数函数 $1 \in C_b(\mathbb{R})$ 有 $\int 1\,\mathrm{d}\delta_n = 1 \not\to 0$，故 $\{\delta_n\}$ **不胎紧**且无弱收敛子列。
+> 2. **非连续集上的骤跳失效**：令 $\mu_n = \delta_{1/n} \Rightarrow \delta_0$。考察半开区间 $A = (0, 1]$，有 $\mu_n(A) = 1 \not\to 0 = \delta_0(A)$——原因正是 $0 \in \partial A$ 带有原子质量 $\delta_0(\partial A) = 1 > 0$，不满足 Portmanteau 定理 5.15(v)。
+> 3. **弱收敛 $\nRightarrow$ 全变差收敛**：离散均匀经验测度 $\mu_N = \frac{1}{N}\sum_{k=1}^N \delta_{k/N}$ 弱收敛于 $[0,1]$ 上的 Lebesgue 测度 $m$；然而 $\mu_N$ 支集在有限集上故 $\mu_N \perp m$，全变差距离恒为 $\|\mu_N - m\|_{\mathrm{TV}} = 2$，并不趋于 $0$。衡量弱收敛的定量距离应取 **Wasserstein-1 距离** $W_1(\mu, \nu) = \sup_{\|f\|_{\operatorname{Lip}}\le 1} |\int f\,\mathrm{d}(\mu-\nu)|$（一维情形恰等于分布函数 $L^1$ 距离 $\int_\mathbb{R} |F_\mu(x) - F_\nu(x)|\,\mathrm{d} x$）。
 
 ## 5.4 数值镜像：Cantor 维数估计、奇异测度与经验分布弱收敛
 
@@ -436,14 +436,14 @@ if __name__ == "__main__":
     demo_empirical_weak_convergence()
 ```
 
-  **现象解读**：在三进尺度下盒维数精确命中 $\ln 2 / \ln 3 \approx 0.630930$，在非对齐的二进尺度下回归斜率为 $0.617822$（微弱偏差源自二进网格切分三进间隙的周期振荡，即所谓“Minkowski 可测性”振荡现象）；$12$ 阶对称中点原子测度给出的 Cantor 一阶矩与二阶矩均精确吻合理论值 $0.5$ 与 $0.375$ 至 $10^{-12}$ 量级！最后，虽然经验测度 $\hat{\mu}_N$ 与正态测度的全变差距离永远停留在 $2.0$，其 $W_1$ 距离却严格按 $O(N^{-1/2})$ 速率从 $0.09840$ 骤降至 $0.01587$，生动印证了弱收敛与 Wasserstein 几何的契合。
+  **现象解读**：在三进尺度下盒维数精确等于 $\ln 2 / \ln 3 \approx 0.630930$，在非对齐的二进尺度下回归斜率为 $0.617822$（微弱偏差源自二进网格切分三进间隙的周期振荡，即所谓“Minkowski 可测性”振荡现象）；$12$ 阶对称中点原子测度给出的 Cantor 一阶矩与二阶矩均吻合理论值 $0.5$ 与 $0.375$ 至 $10^{-12}$ 量级。最后，虽然经验测度 $\hat{\mu}_N$ 与正态测度的全变差距离永远停留在 $2.0$，其 $W_1$ 距离却按 $O(N^{-1/2})$ 速率从 $0.09840$ 降至 $0.01587$，直观反映了弱收敛与 Wasserstein 几何的契合。
 
 ——
 
-> [!NOTE] 多维视角贯通：微分、几何与对偶的三位一体
+> [!NOTE] 多维视角贯通：测度微分、几何测度与对偶拓扑
 > - **测度求导与概率条件化**：Radon–Nikodym 定理不仅统一了实分析微积分基本定理与分布密度，在第 20 章中它更直接定义了一般 $\sigma$-代数上的**条件期望** $\mathbb{E}[X \mid \mathcal{G}]$，并在第 21 章驱动 Girsanov 测度变换。
-> - **非光滑几何与 PDE**：Hausdorff 测度、面积/余面积公式与 $\mathrm{BV}$ 有限周长集突破了光滑流形的束缚（呼应卷四·第 5 章极小曲面与第 15 章 Sobolev 嵌入），让水平集方法与全变差变分法获得严密分析地基。
-> - **对偶与紧致性引擎**：Riesz–Markov–Kakutani 表示将测度接入 Banach 对偶框架（第 11 章），而 Portmanteau 与 Prokhorov 定理为概率极限定理（第 19 章）及最优传输理论（卷六）提供了必不可少的弱紧性机器。
+> - **非光滑几何与 PDE**：Hausdorff 测度、面积/余面积公式与 $\mathrm{BV}$ 有限周长集将微分几何方法推广到非光滑对象（呼应卷四·第 5 章极小曲面与第 15 章 Sobolev 嵌入），让水平集方法与全变差变分法获得严格的理论基础。
+> - **对偶与弱紧性框架**：Riesz–Markov–Kakutani 表示将测度接入 Banach 对偶框架（第 11 章），而 Portmanteau 与 Prokhorov 定理为概率极限定理（第 19 章）及最优传输理论（卷六）提供了必不可少的弱紧性工具。
 
 ## 本章习题
 

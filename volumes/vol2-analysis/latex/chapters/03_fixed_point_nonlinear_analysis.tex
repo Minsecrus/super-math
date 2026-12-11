@@ -3,11 +3,11 @@
 % ============================================================================
 \chapter{度量不动点、拓扑度与经典非线性分析}\label{ch:3}
 
-\begin{intuition}[驯服非线性世界的两把重剑：不动点与局部线性化]
-  线性方程 $Ax = b$ 拥有优雅的齐次叠加律与消元法则，然而物理、几何与优化中绝大多数真实问题——从非线性常微分方程 $u' = f(t, u)$、极小曲面方程到隐式约束优化——全都是\textbf{非线性}的。面对形如 $F(x) = 0$ 的无穷维非线性方程，分析学家锻造了两把互相配合的重剑：
+\begin{intuition}[非线性分析的两类基本方法：不动点与局部线性化]
+  线性方程 $Ax = b$ 具有齐次叠加律与消元法则，然而物理、几何与优化中的绝大多数问题——从非线性常微分方程 $u' = f(t, u)$、极小曲面方程到隐式约束优化——都是\textbf{非线性}的。面对形如 $F(x) = 0$ 的无穷维非线性方程，分析学发展出两类互补的基本工具：
   \begin{itemize}[leftmargin=1.6em]
-    \item \textbf{不动点引擎}：把方程改写为 $x = T(x)$。若 $T$ 严格压缩距离，\textbf{Banach 压缩映射原理}在任何完备度量空间中同时交付存在性、唯一性与几何级数收敛算法；若 $T$ 不压缩但把有界集映入相对紧集，\textbf{Schauder 与 Leray--Schauder 定理}则用拓扑度把“先验能量界”直接转化为解的存在性。
-    \item \textbf{局部线性化引擎}：在 Banach 空间上以有界线性算子 $DF(x_0)$ 逼近非线性映射（\textbf{Fr\'echet 微分}），再用压缩映射把 $DF(x_0)$ 的可逆性提升为 $F$ 自身的局部可逆性——这便是\textbf{反函数与隐函数定理}的深层骨架。
+    \item \textbf{不动点方法}：把方程改写为 $x = T(x)$。若 $T$ 严格压缩距离，\textbf{Banach 压缩映射原理}在任何完备度量空间中同时给出存在性、唯一性与几何速率收敛的迭代算法；若 $T$ 不压缩但把有界集映入相对紧集，\textbf{Schauder 与 Leray--Schauder 定理}则借助拓扑度将一致先验界转化为解的存在性。
+    \item \textbf{局部线性化方法}：在 Banach 空间上以有界线性算子 $DF(x_0)$ 逼近非线性映射（\textbf{Fr\'echet 微分}），再用压缩映射把 $DF(x_0)$ 的可逆性提升为 $F$ 自身的局部可逆性——这便是\textbf{反函数与隐函数定理}的核心思想。
   \end{itemize}
 \end{intuition}
 
@@ -43,14 +43,14 @@
   因 $q \in [0, 1)$，$(x_n)$ 是 Cauchy 序列。由 $X$ 完备，存在极限 $x^* = \lim_{n\to\infty} x_n$。因为 $T$ 显然连续，在 $x_{n+1} = Tx_n$ 两端令 $n \to \infty$ 即得 $x^* = Tx^*$。若另有不动点 $y^* = Ty^*$，则 $d(x^*, y^*) = d(Tx^*, Ty^*) \le q\,d(x^*, y^*)$，由 $q < 1$ 迫使 $d(x^*, y^*) = 0$。在上方不等式中令 $m \to \infty$ 得先验界；类似地对 $m > n \ge 1$ 写 $d(x_m, x_n) \le \sum_{j=1}^{m-n} q^j d(x_n, x_{n-1}) \le \frac{q}{1-q} d(x_n, x_{n-1})$ 再令 $m \to \infty$ 即得后验界。
 \end{proof}
 
-\begin{pitfall}[仅满足 $d(Tx, Ty) < d(x, y)$ 绝不保证不动点存在！]
-  压缩常数 $q$ 必须\textbf{严格一致地小于 $1$}。考察完备空间 $X = [0, +\infty)$ 上的光滑映射 $T(x) = \sqrt{x^2 + 1}$（或 $\R$ 上的 $T(x) = x + (1+e^x)^{-1}$）：对一切 $x \neq y$，由微分中值定理存在 $\xi$ 使 $|Tx - Ty| = |T'(\xi)|\,|x - y| = \frac{\xi}{\sqrt{\xi^2+1}}|x - y| < |x - y|$，然而 $\sqrt{x^2+1} > x$ 恒成立，\textbf{无任何不动点}！原因在于当 $x \to +\infty$ 时局部收缩率 $T'(x) \to 1$，且空间非紧（若 $X$ 紧致，则可由连续函数 $x \mapsto d(x, Tx)$ 取达最小值补救）。
+\begin{pitfall}[仅满足 $d(Tx, Ty) < d(x, y)$ 不足以保证不动点存在]
+  压缩常数 $q$ 必须\textbf{严格一致地小于 $1$}。考察完备空间 $X = [0, +\infty)$ 上的光滑映射 $T(x) = \sqrt{x^2 + 1}$（或 $\R$ 上的 $T(x) = x + (1+e^x)^{-1}$）：对一切 $x \neq y$，由微分中值定理存在 $\xi$ 使 $|Tx - Ty| = |T'(\xi)|\,|x - y| = \frac{\xi}{\sqrt{\xi^2+1}}|x - y| < |x - y|$，然而 $\sqrt{x^2+1} > x$ 恒成立，\textbf{无任何不动点}。原因在于当 $x \to +\infty$ 时局部收缩率 $T'(x) \to 1$，且空间非紧（若 $X$ 紧致，则可由连续函数 $x \mapsto d(x, Tx)$ 取达最小值补救）。
 \end{pitfall}
 
 \subsection{Picard--Lindel\"of 常微分方程适定性与 Bielecki 加权范数}
 
 \begin{theorem}[Picard--Lindel\"of 局部存在唯一性定理]\label{thm:ch3-picard-lindelof}
-  \idxtarget{idx:picard_lindelof}设矩形区域 $R = [t_0 - a, t_0 + a] \times \overline{B}_r(u_0) \subset \R \times \R^d$，$f : R \to \R^d$ 连续且关于第二变量满足一致 Lipschitz 条件：
+  \idxtarget{idx:picard_lindelof}设矩形区域 $R = [t_0 - a, t_0 + a] \times \overline{B}_r(u_0) \subset \R \times \R^d$，$f : R \to \R^d$ 连续，存在常数 $L \ge 0$ 与 $M > 0$ 使 $f$ 关于第二变量满足一致 Lipschitz 条件与有界条件：
   \[
     \|f(t, u) - f(t, v)\| \le L \|u - v\|, \qquad \|f(t, u)\| \le M \quad (\forall (t,u),(t,v)\in R).
   \]
@@ -70,7 +70,7 @@
   \[
     \|(\Phi u)(t) - u_0\| \le \left|\int_{t_0}^t \|f(s, u(s))\|\,\dd s\right| \le M h \le r,
   \]
-  故 $\Phi$ 将 $X$ 映入自身。若用标准一致范数，需限制 $L h < 1$；为一次性覆盖整个区间 $[t_0-h, t_0+h]$，引入 \textbf{Bielecki 加权等价范数}（取 $\lambda = 2L$）：
+  故 $\Phi$ 将 $X$ 映入自身。若用标准一致范数，需限制 $L h < 1$；为一次性覆盖整个区间 $[t_0-h, t_0+h]$，引入 \textbf{Bielecki 加权等价范数}（取 $\lambda = 2L + 1 > 0$）：
   \[
     \|u\|_\lambda \coloneqq \sup_{t \in I} e^{-\lambda |t - t_0|} \|u(t)\|.
   \]
@@ -78,19 +78,19 @@
   \begin{align*}
     \|(\Phi u)(t) - (\Phi v)(t)\|
     &\le L \int_{t_0}^{t} e^{\lambda(s - t_0)} \|u - v\|_\lambda\,\dd s \\
-    &= \frac{L}{\lambda}\bigl(e^{\lambda(t-t_0)} - 1\bigr)\|u - v\|_\lambda
+    &= \frac{L}{2L + 1}\bigl(e^{\lambda(t-t_0)} - 1\bigr)\|u - v\|_\lambda
     \le \frac{1}{2} e^{\lambda(t - t_0)} \|u - v\|_\lambda.
   \end{align*}
-  两边乘 $e^{-\lambda(t - t_0)}$ 取上确界，立得 $\|\Phi u - \Phi v\|_\lambda \le \frac{1}{2}\|u - v\|_\lambda$！由定理~\ref{thm:ch3-banach-fp}，存在唯一连续不动点 $u \in X$，再由积分表达式右端连续即知 $u \in C^1$。
+  两边乘 $e^{-\lambda(t - t_0)}$ 取上确界，立得 $\|\Phi u - \Phi v\|_\lambda \le \frac{1}{2}\|u - v\|_\lambda$。由定理~\ref{thm:ch3-banach-fp}，存在唯一连续不动点 $u \in X$，再由积分表达式右端连续即知 $u \in C^1$。
 \end{proof}
 
 \begin{remark}[无 Lipschitz 条件时的 Peano 非唯一性反例]\label{rem:ch3-peano}
-  若仅假设 $f$ 连续，Peano 定理（借助第~2 章 Arzel\`a--Ascoli 或下方 Schauder 定理）仍保证局部解存在，但\textbf{唯一性彻底崩塌}！例如 $u' = 2\sqrt{|u|},\; u(0) = 0$ 除平凡解 $u \equiv 0$ 外，对任意滞后时刻 $c \ge 0$ 均有连续可微解 $u_c(t) = (t - c)^2\,\mathbf{1}_{t \ge c}$。
+  若仅假设 $f$ 连续，Peano 定理（借助第~2 章 Arzel\`a--Ascoli 或下方 Schauder 定理）仍保证局部解存在，但\textbf{唯一性不再成立}。例如 $u' = 2\sqrt{|u|},\; u(0) = 0$ 除平凡解 $u \equiv 0$ 外，对任意滞后时刻 $c \ge 0$ 均有连续可微解 $u_c(t) = (t - c)^2\,\mathbf{1}_{t \ge c}$。
 \end{remark}
 
 \subsection{Schauder 与 Leray--Schauder 不动点定理}
 
-当算子 $T$ 不再压缩距离，我们转向拓扑与紧致性。卷一·定理~3.3 已用基本群 $\pi_1$ 函子性证出二维 Brouwer 不动点定理；一般维数中，任意紧凸体 $D^n$ 上的连续自映射 $T : D^n \to D^n$ 必有不动点（高维映射度证明见卷四·第~1 章）。Julius Schauder 用有限维逼近将其推向无穷维 Banach 空间！
+当算子 $T$ 不再压缩距离，我们转向拓扑与紧致性。卷一·定理~3.3 已用基本群 $\pi_1$ 函子性证出二维 Brouwer 不动点定理；一般维数中，任意紧凸体 $D^n$ 上的连续自映射 $T : D^n \to D^n$ 必有不动点（高维映射度证明见卷四·第~1 章）。Julius Schauder 用有限维逼近将其推广到无穷维 Banach 空间。
 
 \begin{theorem}[Schauder 不动点定理]\label{thm:ch3-schauder}
   \idxtarget{idx:schauder_fixed_point}设 $X$ 为 Banach 空间，$K \subseteq X$ 为非空\textbf{紧致凸}子集，$T : K \to K$ 连续。则 $T$ 在 $K$ 中至少存在一个不动点。
@@ -108,7 +108,7 @@
   因 $K$ 紧致，$(x_n)$ 存在收敛子列 $x_{n_k} \to x^* \in K$；由 $T$ 连续，令 $k \to \infty$ 立得 $\|Tx^* - x^*\| = 0$，即 $Tx^* = x^*$。
 \end{proof}
 
-实际 PDE 中很难凭空猜出一个满足 $T(K) \subseteq K$ 的紧凸不变集 $K$。Jean Leray 与 Julius Schauder 在 1934 年用无穷维紧微扰算子 $I - K$ 的\textbf{拓扑度（Leray--Schauder degree）} $\deg(I - K, \Omega, 0)$ 建立了著名的同伦延拓判准：若沿着同伦族 $I - \lambda K$（$\lambda \in [0, 1]$）在边界 $\partial\Omega$ 上永不出现零点，则拓扑度守恒 $\deg(I - K, \Omega, 0) = \deg(I, \Omega, 0) = 1 \neq 0$，从而必有解！这导出了现代非线性 PDE 存在性理论的黄金准则：
+实际 PDE 中很难凭空猜出一个满足 $T(K) \subseteq K$ 的紧凸不变集 $K$。Jean Leray 与 Julius Schauder 在 1934 年用无穷维紧微扰算子 $I - K$ 的\textbf{拓扑度（Leray--Schauder degree）} $\deg(I - K, \Omega, 0)$ 建立了著名的同伦延拓判准：设 $0 \in \Omega$，若沿着同伦族 $I - \lambda K$（$\lambda \in [0, 1]$）在边界 $\partial\Omega$ 上始终不出现零点，则拓扑度守恒 $\deg(I - K, \Omega, 0) = \deg(I, \Omega, 0) = 1 \neq 0$，从而必有解。由此得到非线性分析中常用的先验估计判准：
 
 \begin{theorem}[Leray--Schauder / Schaefer 择一定理]\label{thm:ch3-leray-schauder}
   \idxtarget{idx:leray_schauder}设 $X$ 为 Banach 空间，$K : X \to X$ 为\textbf{全连续（紧）映射}（即连续且将任意有界集映入相对紧集）。则以下两件事必居其一：
@@ -118,7 +118,7 @@
   \end{enumerate}
 \end{theorem}
 
-\noindent 换言之，\textbf{“一致先验估计（$\|x\| \le M$）$\Longrightarrow$ 非线性解存在”}！我们在第~16--17 章求解拟线性椭圆 PDE 时将深刻体会这一威力。
+\noindent 换言之，只要对 $\mathcal{S}$ 建立一致先验估计 $\|x\| \le M$，即可推出非线性方程 $x = K(x)$ 存在解。我们在第~16--17 章求解拟线性椭圆 PDE 时将频繁使用这一方法。
 
 % ============================================================================
 \section{Banach 空间中的 Fr\'echet 微分与高阶变分}\label{sec:ch3-frechet}
@@ -146,7 +146,7 @@
   \end{enumerate}
 \end{definition}
 
-显然 Fr\'echet 可微必蕴含在 $x$ 处连续且沿一切方向 G\^ateaux 可微（且 $\delta F(x; h) = DF(x)h$）。但反之远非如此：即使在 $\R^2$ 上，函数 $f(x, y) = \frac{x^2 y}{x^4 + y^2}$（$(x,y)\neq(0,0)$）、$f(0,0)=0$ 沿所有直线方向的 G\^ateaux 导数均存在，然而沿抛物线 $y = x^2$ 有 $f(x, x^2) = 1/2 \not\to 0$，连连续性都不成立！
+显然 Fr\'echet 可微必蕴含在 $x$ 处连续且沿一切方向 G\^ateaux 可微（且 $\delta F(x; h) = DF(x)h$）。但反之远非如此：即使在 $\R^2$ 上，函数 $f(x, y) = \frac{x^2 y}{x^4 + y^2}$（$(x,y)\neq(0,0)$）、$f(0,0)=0$ 沿所有直线方向的 G\^ateaux 导数均存在，然而沿抛物线 $y = x^2$ 有 $f(x, x^2) = 1/2 \not\to 0$，连连续性都不成立。
 
 \begin{proposition}[链式法则与 Banach 空间中值不等式]\label{prop:ch3-chain-mvt}
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
@@ -173,7 +173,7 @@
   \[
     \|F(x + sv) - F(x + t^* v)\|_Y \le \bigl(\|DF(z^*)\| + \varepsilon\bigr)(s - t^*)\|v\|_X \le (M + \varepsilon)(s - t^*)\|v\|_X.
   \]
-  叠加 $t^*$ 处不等式即得 $t^* + \delta' \in E_\varepsilon$，与 $t^* = \sup E_\varepsilon$ 矛盾！故 $t^* = 1$，即 $\|F(y) - F(x)\|_Y \le (M + \varepsilon)\|y - x\|_X + \varepsilon$。令 $\varepsilon \to 0^+$ 得证。
+  叠加 $t^*$ 处不等式即得 $t^* + \delta' \in E_\varepsilon$，与 $t^* = \sup E_\varepsilon$ 矛盾。故 $t^* = 1$，即 $\|F(y) - F(x)\|_Y \le (M + \varepsilon)\|y - x\|_X + \varepsilon$。令 $\varepsilon \to 0^+$ 得证。
 \end{proof}
 
 进一步，若 $DF : U \to \mathcal{B}(X, Y)$ 本身在 $x$ 处 Fr\'echet 可微，其导数 $D^2 F(x) \in \mathcal{B}(X, \mathcal{B}(X, Y)) \iso \mathcal{B}_2(X \times X, Y)$ 典范等同于连续双线性映射；当 $F \in C^2(U, Y)$ 时，Schwarz 混合偏导对称性依然成立：$D^2 F(x)[h, k] = D^2 F(x)[k, h]$。
@@ -236,7 +236,7 @@
     \|G_y(x) - x_0\| &\le \|G_y(x) - G_y(x_0)\| + \|A^{-1}(y - y_0)\| \\
     &< \frac{1}{2}r + \|A^{-1}\|\cdot\frac{r}{2\|A^{-1}\|} = r.
   \end{align*}
-  故 $G_y$ 是完备闭球 $\overline{B}_r(x_0)$ 上的 $\frac{1}{2}$-压缩自映射，且其唯一不动点 $x = F^{-1}(y)$ 严格落入开球 $B_r(x_0)$！令 $W \coloneqq B_\delta(y_0)$，$V \coloneqq B_r(x_0) \cap F^{-1}(W)$，则 $V, W$ 皆开且 $F|_V : V \to W$ 是双射。
+  故 $G_y$ 是完备闭球 $\overline{B}_r(x_0)$ 上的 $\frac{1}{2}$-压缩自映射，且其唯一不动点 $x = F^{-1}(y)$ 严格落入开球 $B_r(x_0)$。令 $W \coloneqq B_\delta(y_0)$，$V \coloneqq B_r(x_0) \cap F^{-1}(W)$，则 $V, W$ 皆开且 $F|_V : V \to W$ 是双射。
 
   \textbf{第三步：逆映射的 Lipschitz 连续性与 $C^1$ 可微性。} 对任意 $y_1, y_2 \in W$，设 $x_i = F^{-1}(y_i) \in V$。由 $x_1 - x_2 = G_{y_1}(x_1) - G_{y_2}(x_2) = (G_{y_1}(x_1) - G_{y_1}(x_2)) + A^{-1}(y_1 - y_2)$，得
   \[
@@ -279,16 +279,16 @@
   \]
 \end{theorem}
 
-\noindent \textbf{证明要点}：不妨设 $x_0 = 0,\, F(0) = 0$ 且 $DF(0)$ 左上 $r \times r$ 子块可逆。将坐标拆分 $x = (x', x'') \in \R^r \times \R^{n-r}$、$F = (F', F'') \in \R^r \times \R^{m-r}$。先对 $(x', x'') \mapsto (F'(x', x''), x'')$ 应用反函数定理将其拉直为 $\widetilde{F}(u', u'') = (u', h(u', u''))$。由于 $\operatorname{rank} D\widetilde{F} \equiv r$ 而左上块已是 $I_r$，迫使 $\frac{\partial h}{\partial u''} \equiv 0$，即 $h$ 仅依赖 $u'$！最后令 $\psi(y', y'') = (y', y'' - h(y'))$ 即彻底消去 $h$。此定理是卷四·第~1 章浸入、淹没与正则子流形理论的直接分析地基。
+\noindent \textbf{证明要点}：不妨设 $x_0 = 0,\, F(0) = 0$ 且 $DF(0)$ 左上 $r \times r$ 子块可逆。将坐标拆分 $x = (x', x'') \in \R^r \times \R^{n-r}$、$F = (F', F'') \in \R^r \times \R^{m-r}$。先对 $(x', x'') \mapsto (F'(x', x''), x'')$ 应用反函数定理将其拉直为 $\widetilde{F}(u', u'') = (u', h(u', u''))$。由于 $\operatorname{rank} D\widetilde{F} \equiv r$ 而左上块已是 $I_r$，迫使 $\frac{\partial h}{\partial u''} \equiv 0$，即在凸邻域上 $h$ 仅依赖 $u'$。最后令 $\psi(y', y'') = (y', y'' - h(y'))$ 即消去 $h$。此定理是卷四·第~1 章浸入、淹没与正则子流形理论的直接分析地基。
 
 % ============================================================================
 \section{数值镜像：不动点收缩率与 Newton--Kantorovich 收敛域}\label{sec:ch3-code}
 % ============================================================================
 
-反函数定理证明中所用的固定斜率迭代 $G_y(x) = x + [DF(x_0)]^{-1}(y - F(x))$（简化 Newton 法）呈现\textbf{线性收敛}；若在每一步动态更新导数逆 $[DF(x_k)]^{-1}$，便得到 \textbf{Newton--Kantorovich 迭代} $x_{k+1} = x_k - [DF(x_k)]^{-1} F(x_k)$，在满秩解附近实现惊人的\textbf{局部二次收敛}（每步有效数字翻倍）！
+反函数定理证明中所用的固定斜率迭代 $G_y(x) = x + [DF(x_0)]^{-1}(y - F(x))$（简化 Newton 法）呈现\textbf{线性收敛}；若在每一步动态更新导数逆 $[DF(x_k)]^{-1}$，便得到 \textbf{Newton--Kantorovich 迭代} $x_{k+1} = x_k - [DF(x_k)]^{-1} F(x_k)$，在满秩解附近具有\textbf{局部二次收敛}（每步有效数字大致翻倍）。
 
 \begin{codemirror}[Python / NumPy：线性压缩迭代 vs Newton--Kantorovich 二次收敛与 ODE 爆破]
-  下方脚本在二维非线性方程组 $F(x, y) = (x^2 + y^2 - 1,\; y - e^x + 1) = 0$ 上对比固定 Jacobian 压缩映射（反函数定理构造）与完整 Newton--Kantorovich 迭代的收敛速度，并检查 Kantorovich 充分收敛判据 $h_0 = \|[DF(x_0)]^{-1}\|\,\|x_1 - x_0\|\,L \le 1/2$；随后演示初值问题 $u' = u^2,\, u(0) = 1$ 的 Picard 迭代在安全区间 $[0, 0.4]$ 上指数收敛，但在接近有限时间爆破点 $T = 1$ 时发散。
+  下方脚本在二维非线性方程组 $F(x, y) = (x^2 + y^2 - 1,\; y - e^x + 1) = 0$ 上对比固定 Jacobian 压缩映射（反函数定理构造）与完整 Newton--Kantorovich 迭代的收敛速度，并检查 Kantorovich 充分收敛判据 $h_0 = \|[DF(x_0)]^{-1}\|\,\|x_1 - x_0\|\,L \le 1/2$；随后演示初值问题 $u' = u^2,\, u(0) = 1$ 的 Picard 迭代在 $[0, 0.4]$ 上快速收敛，但在接近有限时间爆破点 $T = 1$（如 $[0, 0.85]$）时收敛显著变慢。
 
 \begin{pythoncode}
 import numpy as np
@@ -333,7 +333,7 @@ def demo_fixed_point_vs_newton() -> None:
     print(f"Kantorovich h0 = beta * eta * L = {beta * eta * L_est:.4f} (<= 0.5 certifies conv)")
 
 def demo_picard_ode() -> None:
-    # u' = u\^{}2, u(0) = 1 => 精确解 u(t) = 1 / (1 - t), 在 t = 1 有限时间爆破!
+    # u' = u\^{}2, u(0) = 1 => 精确解 u(t) = 1 / (1 - t), 在 t = 1 有限时间爆破
     for T in [0.4, 0.85]:
         t = np.linspace(0.0, T, 401)
         u = np.ones_like(t)
@@ -351,37 +351,37 @@ if __name__ == "__main__":
     demo_picard_ode()
 \end{pythoncode}
 
-  \textbf{现象解读}：在 $z_0 = (0.6, 0.8)$ 处，Kantorovich 无量纲数 $h_0 \approx 0.017 < 0.5$ 严格认证了收敛域存在；固定斜率 Banach 迭代每步误差按常数因子衰减（6 步才降至 $4.4 \times 10^{-15}$），而 Newton 迭代仅需 3 步即触底双精度机器极限 $1.6 \times 10^{-16}$。同时，Picard 迭代对 $u' = u^2$ 在 $[0, 0.4]$ 上迅速逼近 $(1-t)^{-1}$（误差 $7.2 \times 10^{-7}$），而在 $[0, 0.85]$ 上因局部 Lipschitz 常数 $2\|u\|_\infty$ 逼近爆破奇点而误差扩大至 $1.7 \times 10^{-1}$——直观揭示了“局部 Lipschitz 只保局部存在，全局存在需额外增长控制”的硬分析法则。
+  \textbf{现象解读}：在 $z_0 = (0.6, 0.8)$ 处，Kantorovich 无量纲数 $h_0 \approx 0.017 < 0.5$ 满足收敛充分条件；固定斜率 Banach 迭代每步误差按常数因子衰减（6 步才降至 $4.4 \times 10^{-15}$），而 Newton 迭代仅需 3 步即达到双精度机器精度 $1.6 \times 10^{-16}$。同时，Picard 迭代对 $u' = u^2$ 在 $[0, 0.4]$ 上迅速逼近 $(1-t)^{-1}$（误差 $7.2 \times 10^{-7}$），而在 $[0, 0.85]$ 上因局部 Lipschitz 常数 $2\|u\|_\infty$ 逼近爆破奇点而误差扩大至 $1.7 \times 10^{-1}$——直观揭示了“局部 Lipschitz 只保局部存在，全局存在需额外增长控制”的硬分析法则。
 \end{codemirror}
 
 \begin{masterbox}[多维视角贯通：非线性分析的三大支点]
   \begin{itemize}[leftmargin=1.6em]
     \item \textbf{硬分析与定量算法视角}：Banach 压缩映射不仅证明存在唯一性，更给出显式几何收敛速率与 Bielecki 指数加权范数技巧；Neumann 级数则把线性扰动的定量逆界直接注入反函数定理。
-    \item \textbf{软分析与拓扑度视角}：当压缩性缺失时，Schauder 投影把无穷维紧凸映射压回有限维 Brouwer 定理，而 Leray--Schauder 择一将非线性 PDE 的存在性问题彻底转化为寻找一致先验估计的艺术。
-    \item \textbf{几何与优化接口（卷四 Ch.~1 / 卷六 Ch.~13）}：Fr\'echet 微分、隐函数微分公式 $Dg = -(D_y F)^{-1} D_x F$ 与常秩定理无缝输出至流形几何的正则子流形刻画，以及科学计算中的隐式自动微分与伴随灵敏度法。
+    \item \textbf{软分析与拓扑度视角}：当压缩性缺失时，Schauder 投影把无穷维紧凸映射化归为有限维 Brouwer 定理，而 Leray--Schauder 择一将非线性 PDE 的存在性问题转化为建立一致先验估计。
+    \item \textbf{几何与优化接口（卷四 Ch.~1 / 卷六 Ch.~13）}：Fr\'echet 微分、隐函数微分公式 $Dg = -(D_y F)^{-1} D_x F$ 与常秩定理直接应用于流形几何的正则子流形刻画，以及科学计算中的隐式自动微分与伴随灵敏度法。
   \end{itemize}
 \end{masterbox}
 
 % ============================================================================
 \begin{exercises}
   \item \easy
-    设 $(X, d)$ 为完备度量空间，$T : X \to X$ 满足：存在正整数 $m \ge 1$ 使得 $m$ 次迭代 $T^m$ 是压缩映射（但 $T$ 本身未必是压缩映射）。证明 $T$ 仍在 $X$ 中存在唯一不动点（提示：若 $T^m(x^*) = x^*$，验证 $T(x^*)$ 亦为 $T^m$ 的不动点）。
+    设 $(X, d)$ 为非空完备度量空间，$T : X \to X$ 满足：存在正整数 $m \ge 1$ 使得 $m$ 次迭代 $T^m$ 是压缩映射（但 $T$ 本身未必是压缩映射）。证明 $T$ 仍在 $X$ 中存在唯一不动点（提示：若 $T^m(x^*) = x^*$，验证 $T(x^*)$ 亦为 $T^m$ 的不动点）。
 
   \item \easy
-    设 $X$ 为 Banach 空间，$B : X \times X \to Y$ 为连续双线性映射（即 $\|B(u, v)\|_Y \le C\|u\|_X \|v\|_X$）。证明 $B$ 在任意点 $(u, v) \in X \times X$ 处无穷次 Fr\'echet 可微，并显式写出 $DB(u, v)[h, k]$、$D^2 B(u, v)$ 与 $D^3 B(u, v)$。
+    设 $X, Y$ 为 Banach 空间，$B : X \times X \to Y$ 为连续双线性映射（即 $\|B(u, v)\|_Y \le C\|u\|_X \|v\|_X$）。证明 $B$ 在任意点 $(u, v) \in X \times X$ 处无穷次 Fr\'echet 可微，并显式写出 $DB(u, v)[h, k]$、$D^2 B(u, v)$ 与 $D^3 B(u, v)$。
 
   \item \med
-    利用定理~\ref{thm:ch3-banach-fp} 与 Bielecki 加权范数证明：若 $k \in C([0, 1] \times [0, 1])$ 为连续核函数，$g \in C([0, 1])$，则对\textbf{任意}实参数 $\mu \in \R$（无论 $|\mu|$ 多大！），Volterra 第二类积分方程
+    利用定理~\ref{thm:ch3-banach-fp} 与 Bielecki 加权范数证明：若 $k \in C([0, 1] \times [0, 1])$ 为连续核函数，$g \in C([0, 1])$，则对\textbf{任意}实参数 $\mu \in \R$（无论 $|\mu|$ 多大），Volterra 第二类积分方程
     \[
       u(t) - \mu \int_0^t k(t, s)\,u(s)\,\dd s = g(t), \qquad t \in [0, 1]
     \]
-    在 $C([0, 1])$ 中恒有唯一连续解（对比 Fredholm 积分方程 $\int_0^1$ 会出现特征值奇异，体会因果下三角结构如何消灭谱！）。
+    在 $C([0, 1])$ 中恒有唯一连续解（对比 Fredholm 积分方程可能存在非零特征值，可见 Volterra 算子的下三角结构消除了非零谱）。
 
   \item \med
-    设 $X$ 为 Banach 空间，$f \in C^1(X, \R)$。证明：\textbf{若 $x_0 \in X$ 是 $f$ 在闭凸约束集 $C \subseteq X$ 上的局部极小点}，则满足变分不等式 $Df(x_0)[y - x_0] \ge 0$（$\forall y \in C$）；特别地，当 $x_0 \in \intr(C)$ 时必有 $Df(x_0) = 0$。
+    设 $X$ 为 Banach 空间，$f \in C^1(X, \R)$。证明：\textbf{若 $x_0 \in C$ 是 $f$ 在闭凸约束集 $C \subseteq X$ 上的局部极小点}，则满足变分不等式 $Df(x_0)[y - x_0] \ge 0$（$\forall y \in C$）；特别地，当 $x_0 \in \intr(C)$ 时必有 $Df(x_0) = 0$。
 
   \item \hard
-    （\textbf{光滑映射的隐式特征值微扰}）设 $A_0 \in M_n(\R)$ 为实对称矩阵，$\lambda_0 \in \R$ 是 $A_0$ 的单特征值（重数为 $1$），对应单位特征向量 $v_0 \in \R^n$（$\|v_0\|_2 = 1$）。构造映射 $F : \mathrm{Sym}_n(\R) \times (\R^n \times \R) \to \R^n \times \R$ 为 $F(A, v, \lambda) = (Av - \lambda v,\, \|v\|_2^2 - 1)$。利用隐函数定理证明：在 $A_0$ 的某邻域内存在唯一的 $C^\infty$ 映射 $A \mapsto (v(A), \lambda(A))$，并推导著名的 \textbf{Hellmann--Feynman 一阶特征值微扰公式}：
+    （\textbf{光滑映射的隐式特征值微扰}）设 $A_0 \in M_n(\R)$ 为实对称矩阵，$\lambda_0 \in \R$ 是 $A_0$ 的单特征值（重数为 $1$），对应单位特征向量 $v_0 \in \R^n$（$\|v_0\|_2 = 1$）。构造映射 $F : \mathrm{Sym}_n(\R) \times (\R^n \times \R) \to \R^n \times \R$ 为 $F(A, v, \lambda) = (Av - \lambda v,\, \|v\|_2^2 - 1)$。利用隐函数定理证明：在 $A_0$ 的某邻域内存在唯一的 $C^\infty$ 映射 $A \mapsto (v(A), \lambda(A))$，满足 $A v(A) = \lambda(A) v(A)$、$\|v(A)\|_2 = 1$ 且 $(v(A_0), \lambda(A_0)) = (v_0, \lambda_0)$，并推导著名的 \textbf{Hellmann--Feynman 一阶特征值微扰公式}：
     \[
       D\lambda(A_0)[H] = v_0^\top H v_0.
     \]

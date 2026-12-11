@@ -26,7 +26,7 @@
     Tychonoff 定理 & Tychonoff's Theorem & 任意紧致空间族的乘积在乘积拓扑下紧致（超滤子八行证明） & Banach--Alaoglu 弱$^*$ 紧性（第~11 章）的直接源头 \\
     Stone--\v{C}ech 紧化 & Stone--\v{C}ech Compactification & 泛紧化 $\beta X$；左伴随反射子 $\beta \adj U : \cHaus \hookrightarrow \Top$ & 与 Alexandroff 一点紧化分居最大/最小紧化两端 \\
     Baire 纲定理 & Baire Category Theorem & 完备度量空间中可数个稠密开集之交仍稠密 & 证 $C([0,1])$ 中处处不可微函数构成残差稠密集 \\
-    Arzel\`a--Ascoli 定理 & Arzel\`a--Ascoli Theorem & 紧度量空间上 $\mathcal{F}\subseteq C(K)$ 相对紧 $\iff$ 一致有界且等度连续 & 反例 $\sin(2^n\pi x)$；紧积分算子将粗糙族熨平 \\
+    Arzel\`a--Ascoli 定理 & Arzel\`a--Ascoli Theorem & 紧度量空间上 $\mathcal{F}\subseteq C(K)$ 相对紧 $\iff$ 一致有界且等度连续 & 反例 $\sin(2^n\pi x)$；紧积分算子具有平滑紧化效应 \\
     Stone--Weierstrass & Stone--Weierstrass Theorem & 紧 Hausdorff 空间上含常、分点（复情形自共轭）子代数一致稠密 & Bernstein / Chebyshev 逼近；复圆盘 $\bar{z}$ 反例 \\
     Banach 压缩映射 & Banach Contraction Principle & $d(Tx,Ty)\le q d(x,y)$（$q<1$）$\implies$ 唯一不动点与几何收敛界 & 须严格 $q<1$；Bielecki 加权范数证 ODE/Volterra 适定 \\
     Schauder / Leray--Schauder & Schauder / Leray--Schauder & 紧凸自映射有不动点；紧算子一致先验界 $\implies$ 解存在 & Schauder 有限维投影化归 Brouwer；非线性 PDE 核心 \\
@@ -49,7 +49,7 @@
     中文术语 & English Term & 数学定义 / 关键定量核心 & 数值镜像与反例提示 \\
     \midrule
     Carath\'eodory 外测度扩张 & Carath\'eodory Extension & 切分准则 $\mu^*(A)=\mu^*(A\cap E)+\mu^*(A\setminus E)$ 筛出完备测度空间 & Vitali 集证明不可将平移不变可数可加测度扩至 $\mathcal{P}(\R)$ \\
-    三大收敛定理 & MCT / Fatou / DCT & 单调递增无损、非负下极限防塌缩、$L^1$ 控制锁死极限换序 & $n\mathbf{1}_{(0,1/n)}$ 触发 Fatou 严格空隙 $0 < 1$ \\
+    三大收敛定理 & MCT / Fatou / DCT & 单调递增保极限、非负下极限不等式、$L^1$ 控制保证极限与积分交换 & $n\mathbf{1}_{(0,1/n)}$ 给出 Fatou 严格不等号 $0 < 1$ \\
     Egorov 与 Lusin 定理 & Egorov \& Lusin Theorems & 有限测度下逐点收敛近乎一致、可测函数近乎紧集连续 & 无限测度 $\mathbf{1}_{[n,n+1]}$ 破坏 Egorov；Dirichlet 挖 $\Q$ 后连续 \\
     Fubini--Tonelli 定理 & Fubini--Tonelli Theorem & $\sigma$-有限乘积空间上非负或 $L^1$ 函数可交换累次积分 & $(x^2-y^2)/(x^2+y^2)^2$ 在 $[0,1]^2$ 换序给出 $\pm\pi/4$（$L^1$ 发散） \\
     Hahn--Jordan 分解 & Hahn--Jordan Decomposition & 符号测度切分正负集 $\nu=\nu^+-\nu^-$，全变差 $|\nu|=\nu^++\nu^-$ & 离散经验测度与连续测度全变差恒为 $2$，须用弱收敛 \\
@@ -139,7 +139,7 @@
     正交投影与 Riesz 表示 & Orthog. Proj. \& Riesz Rep. & 平行四边形法则给出闭凸集唯一最佳逼近；$H^*\cong H$ 共轭等距 & $C([0,1])$ 与 $\ell^p$（$p\neq 2$）违背平行四边形法则 \\
     紧算子谱与 Fredholm 指标 & Compact Spectral / Fredholm & $Kx=\sum\lambda_n\langle e_n,x\rangle e_n$；$\operatorname{ind}(T)=\dim\ker T-\dim\operatorname{coker} T$ & 单边移位 $\operatorname{ind}(S^k)=-k$；直供卷四 Ch.~19 指标定理 \\
     无界自伴与亏指数 & Unbounded Self-Adjoint & $T=T^*$ 须定义域严等；$n_\pm=\dim\ker(T^*\mp iI)$ 分类自伴扩张 & $-i\frac{\dd}{\dd x}$ 四种边条件陷阱：半轴无自伴扩张 \\
-    谱测度与 Stone 酉群 & Spectral Thm. \& Stone's Thm. & $T=\int\lambda\,\dd E(\lambda)$（Cayley 变换）；强连续酉群 $U(t)=e^{-itH}$ & 非正规 Toeplitz 伪谱炸裂（$10^{15}$）vs 谐振子酉演化守恒 \\
+    谱测度与 Stone 酉群 & Spectral Thm. \& Stone's Thm. & $T=\int\lambda\,\dd E(\lambda)$（Cayley 变换）；强连续酉群 $U(t)=e^{-itH}$ & 非正规 Toeplitz 伪谱剧烈敏感（$10^{15}$）vs 谐振子酉演化守恒 \\
     Gelfand--Mazur 与谱半径 & Gelfand--Mazur / Spec. Rad. & 复 Banach 除环 $\cong \C$；$r(a)=\lim\|a^n\|^{1/n}$ & 交换 $\ell^1(\Z)$ 极大理想空间 $S^1$ 推出 Wiener $1/f$ 定理 \\
     交换 Gelfand--Naimark & Comm. Gelfand--Naimark & 交换幺 $C^*$-代数 $A\cong C(\Delta(A))$；$\mathbf{CommC^*_1}\op \simeq \cHaus$ & 连续函数演算 $C(\sigma(a))\cong C^*(1,a)$；调用卷一 Ch.~3 \\
     态与 GNS 表示构造 & State \& GNS Construction & 商去左核 $N_\omega=\{a\mid\omega(a^*a)=0\}$ 得循环表示 $\omega(a)=\langle\Omega,\pi(a)\Omega\rangle$ & $M_3(\C)$ 数值 GNS 验证 $\dim\mathcal{H}_\omega=3\operatorname{rank}(\rho)$ 与态纯化 \\
@@ -168,10 +168,10 @@
     Smale 马蹄、Anosov 与 KAM & Horseshoe / Anosov / KAM & 移位 $(\Sigma_2,\sigma)$ 共轭混沌；猫映射 $\chi=\ln\frac{3+\sqrt{5}}{2}$；Diophantine 保环面 & Lorenz Benettin QR 算得 $\chi_1\approx 0.903$；呼应卷四 Ch.~8 \\
     弱导数与 Sobolev 迹 & Weak Deriv. \& Trace Thm. & $\int u D^\alpha\varphi=(-1)^{|\alpha|}\int (D^\alpha u)\varphi$；$T:W^{1,p}\to L^p(\partial\Omega)$ & $|x|\in W^{1,\infty}$ 而阶跃不可弱微；$L^1$ 边界赋值无界反例 \\
     GNS 与 Morrey 嵌入 & GNS \& Morrey Embeddings & 标度锁定 $p^*=\frac{np}{n-p}$；$p<n\Rightarrow W^{1,p}\hookrightarrow L^{p^*}$；$p>n\Rightarrow C^{0,1-n/p}$ & 临界 $W^{1,n}\not\hookrightarrow L^\infty$（$\ln\ln(1+1/|x|)$ 反例） \\
-    Poincar\'e 与 Rellich--Kondrachov & Poincar\'e \& Rellich--Kondr. & 有界域 $W^{1,p}(\Omega)\Subset L^q(\Omega)$（$q<p^*$）；$\|u\|_p\le C\|\nabla u\|_p$ & 3D 临界泡 $k^{1/2}\varphi(kx)$ 在 $L^6$ 守恒而弱趋零，紧性崩塌 \\
+    Poincar\'e 与 Rellich--Kondrachov & Poincar\'e \& Rellich--Kondr. & 有界域 $W^{1,p}(\Omega)\Subset L^q(\Omega)$（$q<p^*$）；$\|u\|_p\le C\|\nabla u\|_p$ & 3D 临界泡 $k^{1/2}\varphi(kx)$ 在 $L^6$ 守恒而弱趋零，紧性失效 \\
     变分直接法与山路引理 & Direct Method \& Mountain Pass & 自反+强制+弱下半连续 $\Rightarrow$ 极小元；$(\mathrm{PS})_c$+山路几何 $\Rightarrow$ 鞍点 & Bolza 非凸锯齿反例；2D FEM 极小元与双井势 NEB 搜鞍 \\
     Lax--Milgram 与椭圆正则 & Lax--Milgram \& DGNM Reg. & 强制双线性型唯一弱解；差分商 $H^2$、Schauder $C^{2,\alpha}$、DGNM $C^\alpha$ & 间断系数 $a\in\{1,4\}$ 弱解 $u'$ 跳 4 倍却保持连续 \\
-    双曲有限传播与 Huygens & Finite Speed \& Huygens & 光锥局部能量 $e'(t)\le 0$ 证有限速度 $c$；3D 无尾迹 vs 2D 有尾迹 & 1D 跳蛙 $\nu=1$ 精配光锥，$\nu=1.05$ 违背 CFL 指数炸裂 \\
+    双曲有限传播与 Huygens & Finite Speed \& Huygens & 光锥局部能量 $e'(t)\le 0$ 证有限速度 $c$；3D 无尾迹 vs 2D 有尾迹 & 1D 跳蛙 $\nu=1$ 精配光锥，$\nu=1.05$ 违背 CFL 指数失稳 \\
     热核与 Hille--Yosida 半群 & Heat Kernel \& Hille--Yosida & $K_t=(4\pi t)^{-n/2}e^{-|x|^2/(4t)}$ 瞬时平滑；$\|(\lambda I-A)^{-1}\|\le\lambda^{-1}$ & 逆热方程 $k=20$ 误差放大 $7.2\times 10^6$ 倍；连第~19 章 Feller \\
     \bottomrule
   \end{tabularx}
@@ -214,8 +214,8 @@
     Feller 半群与 L\'evy--Khintchine & Feller \& L\'evy--Khintchine & $\psi(u)=ibu-\frac{1}{2}\sigma^2 u^2+\int(e^{iuy}-1-iuy\mathbf{1}_{|y|<1})\nu(\dd y)$ & CMS 模拟 $\alpha$-稳定重尾跳跃（max/med $>10^3$）对比高斯 \\
     条件期望与滤子 & Cond. Expectation \& Filtration & $L^2$ 正交投影与 $L^1$ Radon--Nikodym 存在唯一；塔性质与条件 Jensen & 全方差公式即勾股定理；非线性滤波 $\pi_t(f)=\E[f(X_t)\mid\mathcal{Y}_t]$ \\
     Doob 极大与鞅收敛定理 & Doob Maximal \& Convergence & $\|X_n^*\|_{L^p}\le \frac{p}{p-1}\|X_n\|_{L^p}$；上穿引理证 $L^1$ 有界下鞅 a.s. 收敛 & 乘性随机游走 $\E[M_n]\equiv 1$ 却 $M_n\to 0$ a.s.（非 UI 质量逃逸） \\
-    可选停时与 Doob--Meyer & Optional Stopping / Doob--Meyer & 有界停时或 UI 鞅保 $\E[M_\tau]=\E[M_0]$；类 $(\mathrm{DL})$ 拆为局部鞅+可预测 $A_t$ & 对称游走首达 $+1$ 得 $\E[S_\tau]=1\neq 0$；$\langle M\rangle_t$ 孕育二次变差 \\
-    布朗运动与二次变差 & Brownian Motion \& Quad. Var. & Haar/Schauder 小波一致收敛构造；$C^{1/2-\varepsilon}$ 处处不可微；$[B]_t=t$ & 加密网格验证 $Q_\Pi\to 1$ 而全变差按 $\sqrt{2N/\pi}$ 飙升 \\
+    可选停时与 Doob--Meyer & Optional Stopping / Doob--Meyer & 有界停时或 UI 鞅保 $\E[M_\tau]=\E[M_0]$；类 $(\mathrm{DL})$ 拆为局部鞅+可预测 $A_t$ & 对称游走首达 $+1$ 得 $\E[S_\tau]=1\neq 0$；$\langle M\rangle_t$ 为可预测二次变差 \\
+    布朗运动与二次变差 & Brownian Motion \& Quad. Var. & Haar/Schauder 小波一致收敛构造；$C^{1/2-\varepsilon}$ 处处不可微；$[B]_t=t$ & 加密网格验证 $Q_\Pi\to 1$ 而全变差按 $\sqrt{2N/\pi}$ 增长 \\
     It\^o 积分与 It\^o 公式 & It\^o Integral \& It\^o Formula & $\E[(\int H\,\dd B)^2]=\E[\int H^2\,\dd s]$；二阶漂移修正 $\frac{1}{2}\sigma^2 f''\,\dd t$ & GBM 上 Milstein ($O(\Delta t)$) 胜 Euler--Maruyama ($O(\Delta t^{1/2})$) \\
     Girsanov 与 Feynman--Kac & Girsanov \& Feynman--Kac & Novikov 指数鞅消除漂移；后向 PDE $\partial_t u+\mathcal{L}u-Vu=0$ 对偶 Fokker--Planck & 衔接第~16 章抛物 PDE 并直供卷六扩散生成模型 \\
     Kalman--Bucy 与 HJB 验证 & Kalman--Bucy \& HJB Verif. & Kallianpur--Striebel 线性高斯化为 Riccati ODE；HJB 光滑解给出全局最优反馈 & OU 隐信号追踪验稳态根 $P_\infty$；1D LQR 逆时 RK4 校验 \\

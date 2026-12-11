@@ -12,7 +12,7 @@
   赋予集合包含偏序 $\subseteq$。
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
     \item \textbf{非空性}：因 $1 \neq 0$，零理想 $\{0\} \neq R$，故 $\{0\} \in \mathcal{I}$。
-    \item \textbf{链的上界}：设 $\mathcal{C} = \{I_\alpha\}_{\alpha \in \Lambda} \subseteq \mathcal{I}$ 为任意非空全序链，令 $I^* \coloneqq \bigcup_{\alpha \in \Lambda} I_\alpha$。任取 $x, y \in I^*$ 与 $r \in R$，因 $\mathcal{C}$ 全序，存在公共下标 $\gamma$ 使 $x, y \in I_\gamma$，从而 $x - y \in I_\gamma \subseteq I^*$ 且 $rx \in I_\gamma \subseteq I^*$，故 $I^*$ 为 $R$ 的理想。关键步骤是验证 $I^*$ 为真理想：若 $1 \in I^*$，则存在某个 $\alpha_0$ 使 $1 \in I_{\alpha_0}$，导致 $I_{\alpha_0} = R$，与 $I_{\alpha_0} \in \mathcal{I}$ 矛盾！因此 $1 \notin I^*$，即 $I^* \in \mathcal{I}$ 是链 $\mathcal{C}$ 的上界。
+    \item \textbf{链的上界}：设 $\mathcal{C} = \{I_\alpha\}_{\alpha \in \Lambda} \subseteq \mathcal{I}$ 为任意非空全序链，令 $I^* \coloneqq \bigcup_{\alpha \in \Lambda} I_\alpha$。任取 $x, y \in I^*$ 与 $r \in R$，因 $\mathcal{C}$ 全序，存在公共下标 $\gamma$ 使 $x, y \in I_\gamma$，从而 $x - y \in I_\gamma \subseteq I^*$ 且 $rx \in I_\gamma \subseteq I^*$，故 $I^*$ 为 $R$ 的理想。关键步骤是验证 $I^*$ 为真理想：若 $1 \in I^*$，则存在某个 $\alpha_0$ 使 $1 \in I_{\alpha_0}$，导致 $I_{\alpha_0} = R$，与 $I_{\alpha_0} \in \mathcal{I}$ 矛盾。因此 $1 \notin I^*$，即 $I^* \in \mathcal{I}$ 是链 $\mathcal{C}$ 的上界。
   \end{enumerate}
   由 Zorn 引理（定理~\ref{thm:ch1-ac-zorn-wo}），$\mathcal{I}$ 至少存在一个极大元 $\mathfrak{m}$，即为 $R$ 的极大理想。
 \end{solution}
@@ -25,7 +25,7 @@
   由于 $a \in U_a$（某 $U_a \in \mathcal{U}$），故 $a \in E$；且 $E$ 有上界 $b$。由确界原理 (LUB)，存在 $c \coloneqq \sup E \in [a, b]$。取开集 $U_0 \in \mathcal{U}$ 使 $c \in U_0$，再取 $\delta > 0$ 使 $(c - \delta, c + \delta) \subseteq U_0$。
   \begin{itemize}[leftmargin=1.8em]
     \item 若 $c > a$，则 $c - \delta$ 不是 $E$ 的上界，存在 $x_0 \in E$ 使 $\max(a, c - \delta) < x_0 \le c$。取覆盖 $[a, x_0]$ 的有限子族 $\mathcal{F}_0 \subseteq \mathcal{U}$，则有限族 $\mathcal{F}_0 \cup \{U_0\}$ 覆盖 $[a, c]$，故 $c \in E$。若 $c = a$，则 $\{U_0\}$ 覆盖 $[a, a]$，同样有 $c \in E$。
-    \item 若 $c < b$，令 $x_1 \coloneqq \min(b, c + \delta/2) > c$。上述有限族 $\mathcal{F}_0 \cup \{U_0\}$（或 $\{U_0\}$）一并覆盖 $[a, x_1]$，故 $x_1 \in E$，与 $c = \sup E$ 矛盾！
+    \item 若 $c < b$，令 $x_1 \coloneqq \min(b, c + \delta/2) > c$。上述有限族 $\mathcal{F}_0 \cup \{U_0\}$（或 $\{U_0\}$）一并覆盖 $[a, x_1]$，故 $x_1 \in E$，与 $c = \sup E$ 矛盾。
   \end{itemize}
   因此必有 $c = b \in E$，即 $[a, b]$ 存在有限子覆盖。
 \end{solution}
@@ -38,7 +38,7 @@
     \[
       |g(y)| = |g(N x_0 - q)| = N\,|g(x_0)| > K',
     \]
-    矛盾！故 $g \equiv 0$，即 $f(x) = cx$。
+    矛盾。故 $g \equiv 0$，即 $f(x) = cx$。
   \end{enumerate}
 \end{solution}
 
@@ -75,7 +75,7 @@
   \]
 
   \textbf{(b) 临界指数最优性与 $\mathcal{C}$ 上处处不可微。}
-  任取 $x \in \mathcal{C}$。对每个 $k \ge 1$，$x$ 落入 $C_k$ 的唯一闭区间 $I_k = [a_k, b_k]$ 中，满足 $b_k - a_k = 3^{-k}$ 且 $\varphi(b_k) - \varphi(a_k) = 2^{-k}$。由三角不等式，$|\varphi(b_k) - \varphi(x)| + |\varphi(x) - \varphi(a_k)| = 2^{-k}$，故至少存在一端点 $y_k \in \{a_k, b_k\} \setminus \{x\}$ 使 $0 < |y_k - x| \le 3^{-k}$ 且 $|\varphi(y_k) - \varphi(x)| \ge 2^{-(k+1)}$。对任意 $\beta > \alpha = \ln 2 / \ln 3$，有 $3^\beta > 2$，于是
+  任取 $x \in \mathcal{C}$。对每个 $k \ge 1$，$x$ 落入 $C_k$ 的唯一闭区间 $I_k = [a_k, b_k]$ 中，满足 $b_k - a_k = 3^{-k}$ 且 $\varphi(b_k) - \varphi(a_k) = 2^{-k}$。由 $\varphi$ 的单调性，$|\varphi(b_k) - \varphi(x)| + |\varphi(x) - \varphi(a_k)| = 2^{-k}$，故至少存在一端点 $y_k \in \{a_k, b_k\} \setminus \{x\}$ 使 $0 < |y_k - x| \le 3^{-k}$ 且 $|\varphi(y_k) - \varphi(x)| \ge 2^{-(k+1)}$。对任意 $\beta > \alpha = \ln 2 / \ln 3$，有 $3^\beta > 2$，于是
   \[
     \frac{|\varphi(y_k) - \varphi(x)|}{|y_k - x|^\beta} \ge \frac{2^{-(k+1)}}{3^{-\beta k}} = \frac{1}{2}\left(\frac{3^\beta}{2}\right)^k \xrightarrow{k \to \infty} +\infty.
   \]
@@ -126,7 +126,7 @@ if __name__ == "__main__":
             max_ratio = max(max_ratio, ratio)
         print(f"Max Holder ratio ({name}): {max_ratio:.4f}")
 \end{pythoncode}
-  运行结果表明：胖 Cantor 集剩余长度指数逼近 $1 - \sum_{k=1}^\infty 2^{k-1} 4^{-k} = 1 - \frac{1}{2} = 0.5$；而在 $\alpha = \ln 2 / \ln 3$ 处 H\"older 比值稳定受限于 $1.0 \le 2.0$，一旦取 $\beta = 0.8 > \alpha$，细网格上的比值便随步长缩小迅速飙升。
+  运行结果表明：胖 Cantor 集剩余长度指数逼近 $1 - \sum_{k=1}^\infty 2^{k-1} 4^{-k} = 1 - \frac{1}{2} = 0.5$；而在 $\alpha = \ln 2 / \ln 3$ 处 H\"older 比值稳定受限于 $1.0 \le 2.0$，一旦取 $\beta = 0.8 > \alpha$，细网格上的比值便随步长缩小迅速增大。
 \end{solution}
 
 % ============================================================================
@@ -143,15 +143,15 @@ if __name__ == "__main__":
   \[
     d(y, x^*) \le d(y, x_{n_k}) + d(x_{n_k}, x^*) < \frac{1}{n_k} + \frac{r}{2} < r,
   \]
-  从而 $A_{n_k} \subseteq B_r(x^*) \subseteq U_0$，与 $A_{n_k}$ 的选取矛盾！故必存在 Lebesgue 数 $\delta > 0$。
+  从而 $A_{n_k} \subseteq B_r(x^*) \subseteq U_0$，与 $A_{n_k}$ 的选取矛盾。故必存在 Lebesgue 数 $\delta > 0$。
 \end{solution}
 
 \begin{solution}[2.3]
-  反证。假设非空无孤立点的完备度量空间 $(X, d)$ 是可数集，枚举为 $X = \{x_1, x_2, \dots\}$。对每个 $n \ge 1$，单点集 $\{x_n\}$ 是闭集，故 $U_n \coloneqq X \setminus \{x_n\}$ 是开集。又因为 $x_n$ 不是孤立点，任何包含 $x_n$ 的非空开球都必含异于 $x_n$ 的点，因此 $U_n$ 在 $X$ 中稠密！由 Baire 纲定理（定理~\ref{thm:ch2-baire}），可数个稠密开集之交 $\bigcap_{n=1}^\infty U_n$ 必须在 $X$ 中稠密（特别地非空）。然而
+  反证。假设非空无孤立点的完备度量空间 $(X, d)$ 是可数集，枚举为 $X = \{x_1, x_2, \dots\}$。对每个 $n \ge 1$，单点集 $\{x_n\}$ 是闭集，故 $U_n \coloneqq X \setminus \{x_n\}$ 是开集。又因为 $x_n$ 不是孤立点，任何包含 $x_n$ 的非空开球都必含异于 $x_n$ 的点，因此 $U_n$ 在 $X$ 中稠密。由 Baire 纲定理（定理~\ref{thm:ch2-baire}），可数个稠密开集之交 $\bigcap_{n=1}^\infty U_n$ 必须在 $X$ 中稠密（特别地非空）。然而
   \[
     \bigcap_{n=1}^{\infty} U_n = X \setminus \bigcup_{n=1}^{\infty} \{x_n\} = \emptyset,
   \]
-  与 $X \neq \emptyset$ 矛盾！故 $X$ 必不可数。
+  与 $X \neq \emptyset$ 矛盾。故 $X$ 必不可数。
 \end{solution}
 
 \begin{solution}[2.4]
@@ -169,14 +169,14 @@ if __name__ == "__main__":
 
 \begin{solution}[2.5]
   \textbf{(a) 三角多项式在 $C(\T, \C)$ 中的稠密性。}
-  将一维环面 $\T = \R/\Z$ 同胚等同于紧致 Hausdorff 空间 $S^1 = \{z \in \C \mid |z| = 1\}$（借助 $[x] \mapsto e^{2\pi i x}$）。三角多项式集合 $\mathcal{A} = \operatorname{span}_\C\{e^{2\pi i k x} \mid k \in \Z\}$ 显然包含常函数 $1$（$k=0$），且由 $e^{2\pi i k x} e^{2\pi i \ell x} = e^{2\pi i (k+\ell)x}$ 构成复子代数。若 $x, y \in \T$ 不等，则 $e^{2\pi i x} \neq e^{2\pi i y}$，故 $\mathcal{A}$ 分离点。最关键地，对任意 $\sum c_k e^{2\pi i k x} \in \mathcal{A}$，其复共轭 $\sum \overline{c_k} e^{2\pi i (-k) x}$ 仍属 $\mathcal{A}$，即 $\mathcal{A}$ \textbf{对复共轭封闭}！按复数版 Stone--Weierstrass 定理（拆分为实部与虚部应用定理~\ref{thm:ch2-stone-weierstrass}），立得 $\overline{\mathcal{A}} = C(\T, \C)$。
+  将一维环面 $\T = \R/\Z$ 同胚等同于紧致 Hausdorff 空间 $S^1 = \{z \in \C \mid |z| = 1\}$（借助 $[x] \mapsto e^{2\pi i x}$）。三角多项式集合 $\mathcal{A} = \operatorname{span}_\C\{e^{2\pi i k x} \mid k \in \Z\}$ 显然包含常函数 $1$（$k=0$），且由 $e^{2\pi i k x} e^{2\pi i \ell x} = e^{2\pi i (k+\ell)x}$ 构成复子代数。若 $x, y \in \T$ 不等，则 $e^{2\pi i x} \neq e^{2\pi i y}$，故 $\mathcal{A}$ 分离点。最关键地，对任意 $\sum c_k e^{2\pi i k x} \in \mathcal{A}$，其复共轭 $\sum \overline{c_k} e^{2\pi i (-k) x}$ 仍属 $\mathcal{A}$，即 $\mathcal{A}$ \textbf{对复共轭封闭}。按复数版 Stone--Weierstrass 定理（拆分为实部与虚部应用定理~\ref{thm:ch2-stone-weierstrass}），立得 $\overline{\mathcal{A}} = C(\T, \C)$。
 
   \textbf{(b) Hausdorff 矩唯一性。}
   由线性性，题设蕴含对一切实多项式 $p(x)$ 均有 $\int_0^1 p(x) f(x)\,\dd x = 0$。由 Weierstrass 逼近定理（定理~\ref{thm:ch2-stone-weierstrass} 在 $K = [0, 1]$ 上取多项式代数），存在多项式列 $(p_n)$ 在 $[0, 1]$ 上一致收敛于 $f$。于是
   \[
     \int_0^1 f(x)^2\,\dd x = \lim_{n\to\infty} \int_0^1 p_n(x) f(x)\,\dd x = 0.
   \]
-  因 $f^2 \ge 0$ 连续，若存在 $x_0 \in [0, 1]$ 使 $f(x_0)^2 > 0$，则由连续性在某非空子区间上 $f(x)^2 \ge \frac{1}{2}f(x_0)^2 > 0$，积分必严格大于 $0$，矛盾！故 $f \equiv 0$。
+  因 $f^2 \ge 0$ 连续，若存在 $x_0 \in [0, 1]$ 使 $f(x_0)^2 > 0$，则由连续性在某非空子区间上 $f(x)^2 \ge \frac{1}{2}f(x_0)^2 > 0$，积分必严格大于 $0$，矛盾。故 $f \equiv 0$。
 \end{solution}
 
 \begin{solution}[2.6]
@@ -232,7 +232,7 @@ if __name__ == "__main__":
   \[
     S\bigl(T(x^*)\bigr) = T^m\bigl(T(x^*)\bigr) = T\bigl(T^m(x^*)\bigr) = T(x^*),
   \]
-  故 $T(x^*)$ 也是 $S = T^m$ 的不动点！由 $S$ 的不动点唯一性，立得 $T(x^*) = x^*$，即 $x^*$ 是 $T$ 的不动点。最后，若 $y^*$ 是 $T$ 的任意不动点，则反复作用 $T$ 得 $T^m(y^*) = y^*$，即 $y^*$ 必为 $S$ 的不动点，从而 $y^* = x^*$。故 $T$ 有唯一不动点。
+  故 $T(x^*)$ 也是 $S = T^m$ 的不动点。由 $S$ 的不动点唯一性，立得 $T(x^*) = x^*$，即 $x^*$ 是 $T$ 的不动点。最后，若 $y^*$ 是 $T$ 的任意不动点，则反复作用 $T$ 得 $T^m(y^*) = y^*$，即 $y^*$ 必为 $S$ 的不动点，从而 $y^* = x^*$。故 $T$ 有唯一不动点。
 \end{solution}
 
 \begin{solution}[3.2]
@@ -246,7 +246,7 @@ if __name__ == "__main__":
   \]
   故 $B$ 处处 Fr\'echet 可微且 $DB(u, v)[h, k] = B(u, k) + B(h, v)$。
 
-  进一步观察映射 $(u, v) \mapsto DB(u, v)$ 本身是 $X \times X \to \mathcal{B}(X \times X, Y)$ 的\textbf{有界线性映射}！有界线性算子的 Fr\'echet 导数恒等于其自身，因此对任意方向 $(h_1, k_1), (h_2, k_2) \in X \times X$ 有常值对称二阶导数
+  进一步观察映射 $(u, v) \mapsto DB(u, v)$ 本身是 $X \times X \to \mathcal{B}(X \times X, Y)$ 的\textbf{有界线性映射}。有界线性算子的 Fr\'echet 导数恒等于其自身，因此对任意方向 $(h_1, k_1), (h_2, k_2) \in X \times X$ 有常值对称二阶导数
   \[
     D^2 B(u, v)\bigl[(h_1, k_1),\, (h_2, k_2)\bigr] = B(h_1, k_2) + B(h_2, k_1).
   \]
@@ -270,7 +270,7 @@ if __name__ == "__main__":
 \end{solution}
 
 \begin{solution}[3.4]
-  任取 $y \in C$。因 $C$ 凸，对任意 $t \in (0, 1]$ 点 $x_t \coloneqq (1-t)x_0 + t y = x_0 + t(y - x_0)$ 均落入 $C$ 中。由 $x_0$ 为 $f|_C$ 的局部极小点，存在 $\delta > 0$ 使当 $t \in (0, \delta)$ 时 $\|x_t - x_0\| = t\|y - x_0\|$ 充分小且 $f(x_0 + t(y - x_0)) \ge f(x_0)$。两边除以 $t > 0$ 并利用 Fr\'echet 可微性令 $t \to 0^+$：
+  任取 $y \in C$。因 $C$ 凸，对任意 $t \in (0, 1]$ 点 $x_t \coloneqq (1-t)x_0 + t y = x_0 + t(y - x_0)$ 均落入 $C$ 中。由 $x_0$ 为 $f|_C$ 的局部极小点，存在 $\delta \in (0, 1]$ 使当 $t \in (0, \delta)$ 时 $\|x_t - x_0\| = t\|y - x_0\|$ 充分小且 $f(x_0 + t(y - x_0)) \ge f(x_0)$。两边除以 $t > 0$ 并利用 Fr\'echet 可微性令 $t \to 0^+$：
   \[
     Df(x_0)[y - x_0] = \lim_{t \to 0^+} \frac{f(x_0 + t(y - x_0)) - f(x_0)}{t} \ge 0.
   \]
@@ -289,10 +289,10 @@ if __name__ == "__main__":
   \[
     0 = v_0^\top(A_0 - \lambda_0 I)w = \mu\, v_0^\top v_0 = \mu \implies \mu = 0.
   \]
-  代回得 $(A_0 - \lambda_0 I)w = 0$。因为 $\lambda_0$ 是\textbf{单特征值}，$\ker(A_0 - \lambda_0 I) = \operatorname{span}\{v_0\}$，故 $w = c v_0$；再结合 $0 = v_0^\top w = c \|v_0\|_2^2 = c$，立得 $w = 0$！于是 $L \in \mathrm{GL}(\R^n \times \R)$。
+  代回得 $(A_0 - \lambda_0 I)w = 0$。因为 $\lambda_0$ 是\textbf{单特征值}，$\ker(A_0 - \lambda_0 I) = \operatorname{span}\{v_0\}$，故 $w = c v_0$；再结合 $0 = v_0^\top w = c \|v_0\|_2^2 = c$，立得 $w = 0$。于是 $L \in \mathrm{GL}(\R^n \times \R)$。
 
   \textbf{第二步：应用隐函数定理与推导 Hellmann--Feynman 公式。}
-  由隐函数定理（定理~\ref{thm:ch3-implicit} 及其 $C^\infty$ 推广），在 $A_0$ 的某邻域内存在唯一的 $C^\infty$ 隐映射 $A \mapsto (v(A), \lambda(A))$ 满足 $A v(A) = \lambda(A) v(A)$ 与 $\|v(A)\|_2 = 1$。对恒等式 $A v(A) = \lambda(A) v(A)$ 在 $A_0$ 处沿对称方向 $H \in \mathrm{Sym}_n(\R)$ 取 Fr\'echet 导数：
+  由隐函数定理（定理~\ref{thm:ch3-implicit} 及其 $C^\infty$ 推广），在 $A_0$ 的某邻域内存在唯一的 $C^\infty$ 隐映射 $A \mapsto (v(A), \lambda(A))$ 满足 $A v(A) = \lambda(A) v(A)$、$\|v(A)\|_2 = 1$ 且 $(v(A_0), \lambda(A_0)) = (v_0, \lambda_0)$。对恒等式 $A v(A) = \lambda(A) v(A)$ 在 $A_0$ 处沿对称方向 $H \in \mathrm{Sym}_n(\R)$ 取 Fr\'echet 导数：
   \[
     H v_0 + A_0\, Dv(A_0)[H] = \bigl(D\lambda(A_0)[H]\bigr) v_0 + \lambda_0\, Dv(A_0)[H].
   \]
@@ -348,5 +348,5 @@ if __name__ == "__main__":
     demo_hellmann_feynman()
     demo_newton_fractal_stats()
 \end{pythoncode}
-  实验结果表明：Hellmann--Feynman 隐式微分公式与中心差分在 $\varepsilon = 10^{-6}$ 下吻合至 $10^{-11}$ 量级（无需任何特征向量求导！）；而在 $z^3 - 1 = 0$ 的复平面 Newton 迭代中，三块收敛吸引域按三重旋转对称均分网格，但在任意两块吸引域交界处总紧邻第三块吸引域（Wada 湖分形边界），迭代步数在边界附近剧烈发散。
+  实验结果表明：Hellmann--Feynman 隐式微分公式与中心差分在 $\varepsilon = 10^{-6}$ 下吻合至 $10^{-11}$ 量级（无需任何特征向量求导）；而在 $z^3 - 1 = 0$ 的复平面 Newton 迭代中，三块收敛吸引域按三重旋转对称均分网格，但在任意两块吸引域交界处总紧邻第三块吸引域（Wada 湖分形边界），迭代步数在边界附近显著增大。
 \end{solution}

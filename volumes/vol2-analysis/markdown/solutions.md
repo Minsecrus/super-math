@@ -13,7 +13,7 @@ $$
   赋予集合包含偏序 $\subseteq$。
   
 1. **非空性**：因 $1 \neq 0$，零理想 $\{0\} \neq R$，故 $\{0\} \in \mathcal{I}$。
-2. **链的上界**：设 $\mathcal{C} = \{I_\alpha\}_{\alpha \in \Lambda} \subseteq \mathcal{I}$ 为任意非空全序链，令 $I^* \coloneqq \bigcup_{\alpha \in \Lambda} I_\alpha$。任取 $x, y \in I^*$ 与 $r \in R$，因 $\mathcal{C}$ 全序，存在公共下标 $\gamma$ 使 $x, y \in I_\gamma$，从而 $x - y \in I_\gamma \subseteq I^*$ 且 $rx \in I_\gamma \subseteq I^*$，故 $I^*$ 为 $R$ 的理想。关键步骤是验证 $I^*$ 为真理想：若 $1 \in I^*$，则存在某个 $\alpha_0$ 使 $1 \in I_{\alpha_0}$，导致 $I_{\alpha_0} = R$，与 $I_{\alpha_0} \in \mathcal{I}$ 矛盾！因此 $1 \notin I^*$，即 $I^* \in \mathcal{I}$ 是链 $\mathcal{C}$ 的上界。
+2. **链的上界**：设 $\mathcal{C} = \{I_\alpha\}_{\alpha \in \Lambda} \subseteq \mathcal{I}$ 为任意非空全序链，令 $I^* \coloneqq \bigcup_{\alpha \in \Lambda} I_\alpha$。任取 $x, y \in I^*$ 与 $r \in R$，因 $\mathcal{C}$ 全序，存在公共下标 $\gamma$ 使 $x, y \in I_\gamma$，从而 $x - y \in I_\gamma \subseteq I^*$ 且 $rx \in I_\gamma \subseteq I^*$，故 $I^*$ 为 $R$ 的理想。关键步骤是验证 $I^*$ 为真理想：若 $1 \in I^*$，则存在某个 $\alpha_0$ 使 $1 \in I_{\alpha_0}$，导致 $I_{\alpha_0} = R$，与 $I_{\alpha_0} \in \mathcal{I}$ 矛盾。因此 $1 \notin I^*$，即 $I^* \in \mathcal{I}$ 是链 $\mathcal{C}$ 的上界。
 
   由 Zorn 引理（定理 1.4），$\mathcal{I}$ 至少存在一个极大元 $\mathfrak{m}$，即为 $R$ 的极大理想。
 
@@ -26,7 +26,7 @@ $$
   由于 $a \in U_a$（某 $U_a \in \mathcal{U}$），故 $a \in E$；且 $E$ 有上界 $b$。由确界原理 (LUB)，存在 $c \coloneqq \sup E \in [a, b]$。取开集 $U_0 \in \mathcal{U}$ 使 $c \in U_0$，再取 $\delta > 0$ 使 $(c - \delta, c + \delta) \subseteq U_0$。
   
 - 若 $c > a$，则 $c - \delta$ 不是 $E$ 的上界，存在 $x_0 \in E$ 使 $\max(a, c - \delta) < x_0 \le c$。取覆盖 $[a, x_0]$ 的有限子族 $\mathcal{F}_0 \subseteq \mathcal{U}$，则有限族 $\mathcal{F}_0 \cup \{U_0\}$ 覆盖 $[a, c]$，故 $c \in E$。若 $c = a$，则 $\{U_0\}$ 覆盖 $[a, a]$，同样有 $c \in E$。
-- 若 $c < b$，令 $x_1 \coloneqq \min(b, c + \delta/2) > c$。上述有限族 $\mathcal{F}_0 \cup \{U_0\}$（或 $\{U_0\}$）一并覆盖 $[a, x_1]$，故 $x_1 \in E$，与 $c = \sup E$ 矛盾！
+- 若 $c < b$，令 $x_1 \coloneqq \min(b, c + \delta/2) > c$。上述有限族 $\mathcal{F}_0 \cup \{U_0\}$（或 $\{U_0\}$）一并覆盖 $[a, x_1]$，故 $x_1 \in E$，与 $c = \sup E$ 矛盾。
 
   因此必有 $c = b \in E$，即 $[a, b]$ 存在有限子覆盖。
 
@@ -39,7 +39,7 @@ $$
 |g(y)| = |g(N x_0 - q)| = N\,|g(x_0)| > K',
 $$
 
-    矛盾！故 $g \equiv 0$，即 $f(x) = cx$。
+    矛盾。故 $g \equiv 0$，即 $f(x) = cx$。
 
 **1.4.** 因 $\mathcal{C} \subseteq [0, 1]$，显然 $\mathcal{C} + \mathcal{C} \subseteq [0, 2]$。反过来任取 $t \in [0, 2]$，则 $t/2 \in [0, 1]$，故存在标准三进制展开
   
@@ -80,7 +80,7 @@ $$
 $$
 
   **(b) 临界指数最优性与 $\mathcal{C}$ 上处处不可微。**
-  任取 $x \in \mathcal{C}$。对每个 $k \ge 1$，$x$ 落入 $C_k$ 的唯一闭区间 $I_k = [a_k, b_k]$ 中，满足 $b_k - a_k = 3^{-k}$ 且 $\varphi(b_k) - \varphi(a_k) = 2^{-k}$。由三角不等式，$|\varphi(b_k) - \varphi(x)| + |\varphi(x) - \varphi(a_k)| = 2^{-k}$，故至少存在一端点 $y_k \in \{a_k, b_k\} \setminus \{x\}$ 使 $0 < |y_k - x| \le 3^{-k}$ 且 $|\varphi(y_k) - \varphi(x)| \ge 2^{-(k+1)}$。对任意 $\beta > \alpha = \ln 2 / \ln 3$，有 $3^\beta > 2$，于是
+  任取 $x \in \mathcal{C}$。对每个 $k \ge 1$，$x$ 落入 $C_k$ 的唯一闭区间 $I_k = [a_k, b_k]$ 中，满足 $b_k - a_k = 3^{-k}$ 且 $\varphi(b_k) - \varphi(a_k) = 2^{-k}$。由 $\varphi$ 的单调性，$|\varphi(b_k) - \varphi(x)| + |\varphi(x) - \varphi(a_k)| = 2^{-k}$，故至少存在一端点 $y_k \in \{a_k, b_k\} \setminus \{x\}$ 使 $0 < |y_k - x| \le 3^{-k}$ 且 $|\varphi(y_k) - \varphi(x)| \ge 2^{-(k+1)}$。对任意 $\beta > \alpha = \ln 2 / \ln 3$，有 $3^\beta > 2$，于是
   
 $$
 \frac{|\varphi(y_k) - \varphi(x)|}{|y_k - x|^\beta} \ge \frac{2^{-(k+1)}}{3^{-\beta k}} = \frac{1}{2}\left(\frac{3^\beta}{2}\right)^k \xrightarrow{k \to \infty} +\infty.
@@ -133,7 +133,7 @@ if __name__ == "__main__":
         print(f"Max Holder ratio ({name}): {max_ratio:.4f}")
 ```
 
-  运行结果表明：胖 Cantor 集剩余长度指数逼近 $1 - \sum_{k=1}^\infty 2^{k-1} 4^{-k} = 1 - \frac{1}{2} = 0.5$；而在 $\alpha = \ln 2 / \ln 3$ 处 Hölder 比值稳定受限于 $1.0 \le 2.0$，一旦取 $\beta = 0.8 > \alpha$，细网格上的比值便随步长缩小迅速飙升。
+  运行结果表明：胖 Cantor 集剩余长度指数逼近 $1 - \sum_{k=1}^\infty 2^{k-1} 4^{-k} = 1 - \frac{1}{2} = 0.5$；而在 $\alpha = \ln 2 / \ln 3$ 处 Hölder 比值稳定受限于 $1.0 \le 2.0$，一旦取 $\beta = 0.8 > \alpha$，细网格上的比值便随步长缩小迅速增大。
 
 ## 第 2 章
 
@@ -147,15 +147,15 @@ $$
 d(y, x^*) \le d(y, x_{n_k}) + d(x_{n_k}, x^*) < \frac{1}{n_k} + \frac{r}{2} < r,
 $$
 
-  从而 $A_{n_k} \subseteq B_r(x^*) \subseteq U_0$，与 $A_{n_k}$ 的选取矛盾！故必存在 Lebesgue 数 $\delta > 0$。
+  从而 $A_{n_k} \subseteq B_r(x^*) \subseteq U_0$，与 $A_{n_k}$ 的选取矛盾。故必存在 Lebesgue 数 $\delta > 0$。
 
-**2.3.** 反证。假设非空无孤立点的完备度量空间 $(X, d)$ 是可数集，枚举为 $X = \{x_1, x_2, \dots\}$。对每个 $n \ge 1$，单点集 $\{x_n\}$ 是闭集，故 $U_n \coloneqq X \setminus \{x_n\}$ 是开集。又因为 $x_n$ 不是孤立点，任何包含 $x_n$ 的非空开球都必含异于 $x_n$ 的点，因此 $U_n$ 在 $X$ 中稠密！由 Baire 纲定理（定理 2.9），可数个稠密开集之交 $\bigcap_{n=1}^\infty U_n$ 必须在 $X$ 中稠密（特别地非空）。然而
+**2.3.** 反证。假设非空无孤立点的完备度量空间 $(X, d)$ 是可数集，枚举为 $X = \{x_1, x_2, \dots\}$。对每个 $n \ge 1$，单点集 $\{x_n\}$ 是闭集，故 $U_n \coloneqq X \setminus \{x_n\}$ 是开集。又因为 $x_n$ 不是孤立点，任何包含 $x_n$ 的非空开球都必含异于 $x_n$ 的点，因此 $U_n$ 在 $X$ 中稠密。由 Baire 纲定理（定理 2.9），可数个稠密开集之交 $\bigcap_{n=1}^\infty U_n$ 必须在 $X$ 中稠密（特别地非空）。然而
   
 $$
 \bigcap_{n=1}^{\infty} U_n = X \setminus \bigcup_{n=1}^{\infty} \{x_n\} = \emptyset,
 $$
 
-  与 $X \neq \emptyset$ 矛盾！故 $X$ 必不可数。
+  与 $X \neq \emptyset$ 矛盾。故 $X$ 必不可数。
 
 **2.4.** 我们逐条检验 Arzelà–Ascoli 定理（定理 2.12）在紧致度量空间 $K = [0, 1]$ 上的两个条件：
   
@@ -171,7 +171,7 @@ $$
   由定理 2.12，族 $\{f_n\}$ 在 $C([0, 1], \mathbb{R})$ 中相对紧，因而必含一致收敛子列。
 
 **2.5.** **(a) 三角多项式在 $C(\mathbb{T}, \mathbb{C})$ 中的稠密性。**
-  将一维环面 $\mathbb{T} = \mathbb{R}/\mathbb{Z}$ 同胚等同于紧致 Hausdorff 空间 $S^1 = \{z \in \mathbb{C} \mid |z| = 1\}$（借助 $[x] \mapsto e^{2\pi i x}$）。三角多项式集合 $\mathcal{A} = \operatorname{span}_\mathbb{C}\{e^{2\pi i k x} \mid k \in \mathbb{Z}\}$ 显然包含常函数 $1$（$k=0$），且由 $e^{2\pi i k x} e^{2\pi i \ell x} = e^{2\pi i (k+\ell)x}$ 构成复子代数。若 $x, y \in \mathbb{T}$ 不等，则 $e^{2\pi i x} \neq e^{2\pi i y}$，故 $\mathcal{A}$ 分离点。最关键地，对任意 $\sum c_k e^{2\pi i k x} \in \mathcal{A}$，其复共轭 $\sum \overline{c_k} e^{2\pi i (-k) x}$ 仍属 $\mathcal{A}$，即 $\mathcal{A}$ **对复共轭封闭**！按复数版 Stone–Weierstrass 定理（拆分为实部与虚部应用定理 2.13），立得 $\overline{\mathcal{A}} = C(\mathbb{T}, \mathbb{C})$。
+  将一维环面 $\mathbb{T} = \mathbb{R}/\mathbb{Z}$ 同胚等同于紧致 Hausdorff 空间 $S^1 = \{z \in \mathbb{C} \mid |z| = 1\}$（借助 $[x] \mapsto e^{2\pi i x}$）。三角多项式集合 $\mathcal{A} = \operatorname{span}_\mathbb{C}\{e^{2\pi i k x} \mid k \in \mathbb{Z}\}$ 显然包含常函数 $1$（$k=0$），且由 $e^{2\pi i k x} e^{2\pi i \ell x} = e^{2\pi i (k+\ell)x}$ 构成复子代数。若 $x, y \in \mathbb{T}$ 不等，则 $e^{2\pi i x} \neq e^{2\pi i y}$，故 $\mathcal{A}$ 分离点。最关键地，对任意 $\sum c_k e^{2\pi i k x} \in \mathcal{A}$，其复共轭 $\sum \overline{c_k} e^{2\pi i (-k) x}$ 仍属 $\mathcal{A}$，即 $\mathcal{A}$ **对复共轭封闭**。按复数版 Stone–Weierstrass 定理（拆分为实部与虚部应用定理 2.13），立得 $\overline{\mathcal{A}} = C(\mathbb{T}, \mathbb{C})$。
 
   **(b) Hausdorff 矩唯一性。**
   由线性性，题设蕴含对一切实多项式 $p(x)$ 均有 $\int_0^1 p(x) f(x)\,\mathrm{d} x = 0$。由 Weierstrass 逼近定理（定理 2.13 在 $K = [0, 1]$ 上取多项式代数），存在多项式列 $(p_n)$ 在 $[0, 1]$ 上一致收敛于 $f$。于是
@@ -180,7 +180,7 @@ $$
 \int_0^1 f(x)^2\,\mathrm{d} x = \lim_{n\to\infty} \int_0^1 p_n(x) f(x)\,\mathrm{d} x = 0.
 $$
 
-  因 $f^2 \ge 0$ 连续，若存在 $x_0 \in [0, 1]$ 使 $f(x_0)^2 > 0$，则由连续性在某非空子区间上 $f(x)^2 \ge \frac{1}{2}f(x_0)^2 > 0$，积分必严格大于 $0$，矛盾！故 $f \equiv 0$。
+  因 $f^2 \ge 0$ 连续，若存在 $x_0 \in [0, 1]$ 使 $f(x_0)^2 > 0$，则由连续性在某非空子区间上 $f(x)^2 \ge \frac{1}{2}f(x_0)^2 > 0$，积分必严格大于 $0$，矛盾。故 $f \equiv 0$。
 
 **2.6.** 下面给出完整的 Python 验证代码：
 
@@ -235,7 +235,7 @@ $$
 S\bigl(T(x^*)\bigr) = T^m\bigl(T(x^*)\bigr) = T\bigl(T^m(x^*)\bigr) = T(x^*),
 $$
 
-  故 $T(x^*)$ 也是 $S = T^m$ 的不动点！由 $S$ 的不动点唯一性，立得 $T(x^*) = x^*$，即 $x^*$ 是 $T$ 的不动点。最后，若 $y^*$ 是 $T$ 的任意不动点，则反复作用 $T$ 得 $T^m(y^*) = y^*$，即 $y^*$ 必为 $S$ 的不动点，从而 $y^* = x^*$。故 $T$ 有唯一不动点。
+  故 $T(x^*)$ 也是 $S = T^m$ 的不动点。由 $S$ 的不动点唯一性，立得 $T(x^*) = x^*$，即 $x^*$ 是 $T$ 的不动点。最后，若 $y^*$ 是 $T$ 的任意不动点，则反复作用 $T$ 得 $T^m(y^*) = y^*$，即 $y^*$ 必为 $S$ 的不动点，从而 $y^* = x^*$。故 $T$ 有唯一不动点。
 
 **3.2.** 在 $X \times X$ 上赋予乘积范数 $\|(h, k)\| \coloneqq \|h\|_X + \|k\|_X$。对任意 $(u, v), (h, k) \in X \times X$，展开双线性映射 $B$ 得
   
@@ -251,7 +251,7 @@ $$
 
   故 $B$ 处处 Fréchet 可微且 $DB(u, v)[h, k] = B(u, k) + B(h, v)$。
 
-  进一步观察映射 $(u, v) \mapsto DB(u, v)$ 本身是 $X \times X \to \mathcal{B}(X \times X, Y)$ 的**有界线性映射**！有界线性算子的 Fréchet 导数恒等于其自身，因此对任意方向 $(h_1, k_1), (h_2, k_2) \in X \times X$ 有常值对称二阶导数
+  进一步观察映射 $(u, v) \mapsto DB(u, v)$ 本身是 $X \times X \to \mathcal{B}(X \times X, Y)$ 的**有界线性映射**。有界线性算子的 Fréchet 导数恒等于其自身，因此对任意方向 $(h_1, k_1), (h_2, k_2) \in X \times X$ 有常值对称二阶导数
   
 $$
 D^2 B(u, v)\bigl[(h_1, k_1),\, (h_2, k_2)\bigr] = B(h_1, k_2) + B(h_2, k_1).
@@ -279,7 +279,7 @@ $$
 
   两边同乘 $e^{-\lambda t}$ 并对 $t \in [0, 1]$ 取上确界，得 $\|Tu - Tv\|_\lambda \le \frac{1}{2}\|u - v\|_\lambda$。由 Banach 压缩映射原理（定理 3.2），方程 $u = Tu$ 对任意 $\mu \in \mathbb{R}$ 均存在唯一连续解。
 
-**3.4.** 任取 $y \in C$。因 $C$ 凸，对任意 $t \in (0, 1]$ 点 $x_t \coloneqq (1-t)x_0 + t y = x_0 + t(y - x_0)$ 均落入 $C$ 中。由 $x_0$ 为 $f|_C$ 的局部极小点，存在 $\delta > 0$ 使当 $t \in (0, \delta)$ 时 $\|x_t - x_0\| = t\|y - x_0\|$ 充分小且 $f(x_0 + t(y - x_0)) \ge f(x_0)$。两边除以 $t > 0$ 并利用 Fréchet 可微性令 $t \to 0^+$：
+**3.4.** 任取 $y \in C$。因 $C$ 凸，对任意 $t \in (0, 1]$ 点 $x_t \coloneqq (1-t)x_0 + t y = x_0 + t(y - x_0)$ 均落入 $C$ 中。由 $x_0$ 为 $f|_C$ 的局部极小点，存在 $\delta \in (0, 1]$ 使当 $t \in (0, \delta)$ 时 $\|x_t - x_0\| = t\|y - x_0\|$ 充分小且 $f(x_0 + t(y - x_0)) \ge f(x_0)$。两边除以 $t > 0$ 并利用 Fréchet 可微性令 $t \to 0^+$：
   
 $$
 Df(x_0)[y - x_0] = \lim_{t \to 0^+} \frac{f(x_0 + t(y - x_0)) - f(x_0)}{t} \ge 0.
@@ -302,10 +302,10 @@ $$
 0 = v_0^\top(A_0 - \lambda_0 I)w = \mu\, v_0^\top v_0 = \mu \implies \mu = 0.
 $$
 
-  代回得 $(A_0 - \lambda_0 I)w = 0$。因为 $\lambda_0$ 是**单特征值**，$\ker(A_0 - \lambda_0 I) = \operatorname{span}\{v_0\}$，故 $w = c v_0$；再结合 $0 = v_0^\top w = c \|v_0\|_2^2 = c$，立得 $w = 0$！于是 $L \in \mathrm{GL}(\mathbb{R}^n \times \mathbb{R})$。
+  代回得 $(A_0 - \lambda_0 I)w = 0$。因为 $\lambda_0$ 是**单特征值**，$\ker(A_0 - \lambda_0 I) = \operatorname{span}\{v_0\}$，故 $w = c v_0$；再结合 $0 = v_0^\top w = c \|v_0\|_2^2 = c$，立得 $w = 0$。于是 $L \in \mathrm{GL}(\mathbb{R}^n \times \mathbb{R})$。
 
   **第二步：应用隐函数定理与推导 Hellmann–Feynman 公式。**
-  由隐函数定理（定理 3.12 及其 $C^\infty$ 推广），在 $A_0$ 的某邻域内存在唯一的 $C^\infty$ 隐映射 $A \mapsto (v(A), \lambda(A))$ 满足 $A v(A) = \lambda(A) v(A)$ 与 $\|v(A)\|_2 = 1$。对恒等式 $A v(A) = \lambda(A) v(A)$ 在 $A_0$ 处沿对称方向 $H \in \mathrm{Sym}_n(\mathbb{R})$ 取 Fréchet 导数：
+  由隐函数定理（定理 3.12 及其 $C^\infty$ 推广），在 $A_0$ 的某邻域内存在唯一的 $C^\infty$ 隐映射 $A \mapsto (v(A), \lambda(A))$ 满足 $A v(A) = \lambda(A) v(A)$、$\|v(A)\|_2 = 1$ 且 $(v(A_0), \lambda(A_0)) = (v_0, \lambda_0)$。对恒等式 $A v(A) = \lambda(A) v(A)$ 在 $A_0$ 处沿对称方向 $H \in \mathrm{Sym}_n(\mathbb{R})$ 取 Fréchet 导数：
   
 $$
 H v_0 + A_0\, Dv(A_0)[H] = \bigl(D\lambda(A_0)[H]\bigr) v_0 + \lambda_0\, Dv(A_0)[H].
@@ -364,7 +364,7 @@ if __name__ == "__main__":
     demo_newton_fractal_stats()
 ```
 
-  实验结果表明：Hellmann–Feynman 隐式微分公式与中心差分在 $\varepsilon = 10^{-6}$ 下吻合至 $10^{-11}$ 量级（无需任何特征向量求导！）；而在 $z^3 - 1 = 0$ 的复平面 Newton 迭代中，三块收敛吸引域按三重旋转对称均分网格，但在任意两块吸引域交界处总紧邻第三块吸引域（Wada 湖分形边界），迭代步数在边界附近剧烈发散。
+  实验结果表明：Hellmann–Feynman 隐式微分公式与中心差分在 $\varepsilon = 10^{-6}$ 下吻合至 $10^{-11}$ 量级（无需任何特征向量求导）；而在 $z^3 - 1 = 0$ 的复平面 Newton 迭代中，三块收敛吸引域按三重旋转对称均分网格，但在任意两块吸引域交界处总紧邻第三块吸引域（Wada 湖分形边界），迭代步数在边界附近显著增大。
 
 }{}
 \IfFileExists{chapters/_sol_4_6.tex}{
@@ -437,11 +437,11 @@ $$
 m\bigl(E \cap [n, n+1]\bigr) = 1 - m\bigl([n, n+1] \setminus E\bigr) \ge 1 - m(\mathbb{R} \setminus E) > \frac{1}{2} > 0,
 $$
 
-  故每个 $E \cap [n, n+1]$ 皆非空！从而 $\sup_{x \in E} |f_n(x) - 0| = 1 \not\to 0$，矛盾！
+  故每个 $E \cap [n, n+1]$ 皆非空，从而 $\sup_{x \in E} |f_n(x) - 0| = 1 \not\to 0$，矛盾。
 
   **(b) 胖 Cantor 集 $C_{\text{fat}}$ 的 Riemann 与 Lebesgue 可积性对照**。设 $F_0 = [0, 1]$，第 $k$ 步从 $F_{k-1}$ 的 $2^{k-1}$ 段等长闭区间中心各挖去长为 $4^{-k}$ 的开区间得 $F_k$，令 $C_{\text{fat}} = \bigcap_{k=0}^\infty F_k$。所有被挖开区间两两不交，总测度为 $\sum_{k=1}^\infty 2^{k-1} 4^{-k} = \frac{1}{4}\sum_{j=0}^\infty 2^{-j} = \frac{1}{2}$，由测度上连续性得 $m(C_{\text{fat}}) = \lim_{k\to\infty} m(F_k) = 1 - \frac{1}{2} = \frac{1}{2}$。
 
-  由于 $F_k$ 由 $2^k$ 段等长闭区间构成，每段长度为 $\ell_k = m(F_k)/2^k = 2^{-(k+1)} + 4^{-(k+1)} \to 0$，故 $C_{\text{fat}}$ 不含任何非空开区间（内点为空）。由此对 $[0, 1]$ 的任意分划 $P$，每个子区间 $I_i$ 必含 $C_{\text{fat}}^c$ 中的点，故 $\inf_{I_i} \mathbf{1}_{C_{\text{fat}}} = 0$，下 Darboux 积分恒为 $0$。另一方面，对任意分划 $P$，所有与 $C_{\text{fat}}$ 相交的子区间之并覆盖 $C_{\text{fat}}$，故上和 $U(\mathbf{1}_{C_{\text{fat}}}, P) \ge m(C_{\text{fat}}) = 1/2$；而取 $F_k$ 全部端点作分划 $P_k$ 时，被挖去开区间上的 $\sup$ 均为 $0$，恰得 $U(\mathbf{1}_{C_{\text{fat}}}, P_k) = m(F_k) = \frac{1}{2} + 2^{-(k+1)} \to \frac{1}{2}$。故上 Darboux 积分为 $1/2 \neq 0$，$\mathbf{1}_{C_{\text{fat}}}$ Riemann 不可积，但其 Lebesgue 积分恰等于 $m(C_{\text{fat}}) = 1/2$。
+  由于 $F_k$ 由 $2^k$ 段等长闭区间构成，每段长度为 $\ell_k = m(F_k)/2^k = 2^{-(k+1)} + 2^{-(2k+1)} \to 0$，故 $C_{\text{fat}}$ 不含任何非空开区间（内点为空）。由此对 $[0, 1]$ 的任意分划 $P$，每个子区间 $I_i$ 必含 $C_{\text{fat}}^c$ 中的点，故 $\inf_{I_i} \mathbf{1}_{C_{\text{fat}}} = 0$，下 Darboux 积分恒为 $0$。另一方面，对任意分划 $P$，所有与 $C_{\text{fat}}$ 相交的子区间之并覆盖 $C_{\text{fat}}$，故上和 $U(\mathbf{1}_{C_{\text{fat}}}, P) \ge m(C_{\text{fat}}) = 1/2$；而取 $F_k$ 全部端点作分划 $P_k$ 时，被挖去开区间上的 $\sup$ 均为 $0$，恰得 $U(\mathbf{1}_{C_{\text{fat}}}, P_k) = m(F_k) = \frac{1}{2} + 2^{-(k+1)} \to \frac{1}{2}$。故上 Darboux 积分为 $1/2 \neq 0$，$\mathbf{1}_{C_{\text{fat}}}$ Riemann 不可积，但其 Lebesgue 积分恰等于 $m(C_{\text{fat}}) = 1/2$。
 
 **4.5.** 先证 $\frac{\sin x}{x} \notin L^1(0, \infty)$：逐段拆分并缩减分母，
   
@@ -463,7 +463,7 @@ $$
 \end{aligned}
 $$
 
-  故 $h \in L^1([0, R] \times (0, \infty))$！由 Fubini 定理 4.16(2) 合法交换积分次序，并两次分部积分求得内层积分：
+  故 $h \in L^1([0, R] \times (0, \infty))$。由 Fubini 定理 4.16(2) 合法交换积分次序，并两次分部积分求得内层积分：
   
 $$
 \begin{aligned}
@@ -549,7 +549,7 @@ $$
 \int_X \varphi\,\mathrm{d}\nu = \int_X \varphi\,h\,\mathrm{d}\mu.
 $$
 
-  事实上，当 $\varphi = \mathbf{1}_A$ 时即为 $\nu(A) = \int_A h\,\mathrm{d}\mu$；由线性性推广至一切非负简单函数；对一般 $\varphi \ge 0$，取简单列 $0 \le \varphi_n \uparrow \varphi$ 并对两端同用 MCT（定理 4.9）即证！现在对任意 $E \in \mathcal{F}$，取 $\varphi = \mathbf{1}_E g \ge 0$ 代入上式，得
+  事实上，当 $\varphi = \mathbf{1}_A$ 时即为 $\nu(A) = \int_A h\,\mathrm{d}\mu$；由线性性推广至一切非负简单函数；对一般 $\varphi \ge 0$，取简单列 $0 \le \varphi_n \uparrow \varphi$ 并对两端同用 MCT（定理 4.9）即证。现在对任意 $E \in \mathcal{F}$，取 $\varphi = \mathbf{1}_E g \ge 0$ 代入上式，得
   
 $$
 \lambda(E) = \int_E g\,\mathrm{d}\nu = \int_X (\mathbf{1}_E g)\,\mathrm{d}\nu = \int_X \mathbf{1}_E g h\,\mathrm{d}\mu = \int_E g h\,\mathrm{d}\mu.
@@ -569,7 +569,7 @@ $$
 
   令 $k \to \infty$ 得 $\mathcal{H}^s(S) \le \omega_s 2^{-s} < \infty$，故 $\dim_{\mathcal{H}}(S) \le s$。
 
-  **下界（自相似测度与面积堆积）**：在 $S$ 上构造唯一自相似 Borel 概率测度 $\mu$，使其赋予每个 $k$ 阶子三角形 $T_\sigma$ 相等质量 $\mu(T_\sigma) = 3^{-k}$（可由将 $S$ 映射自符号空间 $\{1,2,3\}^\mathbb{N}$ 上 $(1/3,1/3,1/3)$ 乘积测度的推前获得）。任取覆盖集 $U \subseteq \mathbb{R}^2$ 满足 $0 < \operatorname{diam} U < 1$，取唯一整数 $k \ge 0$ 使 $2^{-(k+1)} < \operatorname{diam} U \le 2^{-k}$。若 $U \cap S \neq \emptyset$，任取一点 $x_0 \in U \cap S$。任何与 $U$ 相交的 $k$ 阶子三角形 $T_\sigma$（直径 $2^{-k}$）皆完全落入圆盘 $B_{2 \cdot 2^{-k}}(x_0)$ 内！因为所有 $k$ 阶子三角形内部两两不交且各自面积为 $\frac{\sqrt{3}}{4} 4^{-k}$，而该圆盘面积为 $4\pi \cdot 4^{-k}$，故与 $U$ 相交的 $k$ 阶子三角形个数至多为常数 $M \coloneqq \lfloor \frac{16\pi}{\sqrt{3}} \rfloor = 29$（完全独立于 $k$！）。由此立得质量分布界：
+  **下界（自相似测度与面积堆积）**：在 $S$ 上构造唯一自相似 Borel 概率测度 $\mu$，使其赋予每个 $k$ 阶子三角形 $T_\sigma$ 相等质量 $\mu(T_\sigma) = 3^{-k}$（可由将 $S$ 映射自符号空间 $\{1,2,3\}^\mathbb{N}$ 上 $(1/3,1/3,1/3)$ 乘积测度的推前获得）。任取覆盖集 $U \subseteq \mathbb{R}^2$ 满足 $0 < \operatorname{diam} U < 1$，取唯一整数 $k \ge 0$ 使 $2^{-(k+1)} < \operatorname{diam} U \le 2^{-k}$。若 $U \cap S \neq \emptyset$，任取一点 $x_0 \in U \cap S$。任何与 $U$ 相交的 $k$ 阶子三角形 $T_\sigma$（直径 $2^{-k}$）皆完全落入圆盘 $B_{2 \cdot 2^{-k}}(x_0)$ 内。因为所有 $k$ 阶子三角形内部两两不交且各自面积为 $\frac{\sqrt{3}}{4} 4^{-k}$，而该圆盘面积为 $4\pi \cdot 4^{-k}$，故与 $U$ 相交的 $k$ 阶子三角形个数至多为常数 $M \coloneqq \lfloor \frac{16\pi}{\sqrt{3}} \rfloor = 29$（完全独立于 $k$）。由此立得质量分布界：
   
 $$
 \mu(U) \le M \cdot 3^{-k} = 3M \cdot 3^{-(k+1)} = 3M\,\bigl(2^{-(k+1)}\bigr)^s \le 3M\,(\operatorname{diam} U)^s.
@@ -618,7 +618,7 @@ $$
 **5.5.** **(a) 弱收敛与分布函数连续点收敛等价**。
   
 - **必要性（$\Rightarrow$）**：设 $x$ 为 $F$ 的连续点，则 $\mu(\{x\}) = F(x) - F(x^-) = 0$。令 $A = (-\infty, x]$，其边界 $\partial A = \{x\}$ 满足 $\mu(\partial A) = 0$，由 Portmanteau 定理 5.15(v) 立得 $F_n(x) = \mu_n(A) \to \mu(A) = F(x)$。
-- **充分性（$\Leftarrow$）**：依 Portmanteau 定理 5.15(iv)，只需对任意开集 $G \subseteq \mathbb{R}$ 证明 $\liminf_{n\to\infty} \mu_n(G) \ge \mu(G)$。将 $G$ 唯一分解为至多可数个两两不交开区间之并 $G = \bigsqcup_{k=1}^\infty (a_k, b_k)$。因单调函数 $F$ 的间断点至多可数，其连续点集 $D_F$ 在 $\mathbb{R}$ 中稠密！任给 $\varepsilon > 0$，先取有限项 $K$ 使 $\sum_{k=1}^K \mu((a_k, b_k)) > \mu(G) - \varepsilon$；再由测度下连续性与 $D_F$ 的稠密性，在每段 $(a_k, b_k)$ 内取连续点 $c_k < d_k$（$c_k, d_k \in D_F$）使 $\mu((c_k, d_k]) > \mu((a_k, b_k)) - \varepsilon 2^{-k}$。则
+- **充分性（$\Leftarrow$）**：依 Portmanteau 定理 5.15(iv)，只需对任意开集 $G \subseteq \mathbb{R}$ 证明 $\liminf_{n\to\infty} \mu_n(G) \ge \mu(G)$。将 $G$ 唯一分解为至多可数个两两不交开区间之并 $G = \bigsqcup_{k \ge 1} (a_k, b_k)$。因单调函数 $F$ 的间断点至多可数，其连续点集 $D_F$ 在 $\mathbb{R}$ 中稠密。任给 $\varepsilon > 0$，先取有限项 $K$ 使 $\sum_{k=1}^K \mu((a_k, b_k)) > \mu(G) - \varepsilon$；再由测度下连续性与 $D_F$ 的稠密性，在每段 $(a_k, b_k)$ 内取连续点 $c_k < d_k$（$c_k, d_k \in D_F$）使 $\mu((c_k, d_k]) > \mu((a_k, b_k)) - \varepsilon 2^{-k}$。则
     
 $$
 \mu_n(G) \ge \sum_{k=1}^K \mu_n\bigl((c_k, d_k]\bigr) = \sum_{k=1}^K \bigl(F_n(d_k) - F_n(c_k)\bigr).
@@ -701,7 +701,7 @@ $$
 \int_X |f|^p\,\mathrm{d}\mu = \int_X |f|^{p_0} |f|^{p - p_0}\,\mathrm{d}\mu \le \|f\|_\infty^{\theta p} \|f\|_{p_0}^{(1-\theta)p},
 $$
 
-  两边开 $p$ 次方即得。若 $p_1 < \infty$，将 $|f|^p$ 拆为 $|f|^{(1-\theta)p} \cdot |f|^{\theta p}$。注意到指标 $r \coloneqq \frac{p_0}{(1-\theta)p} > 1$ 与 $r' \coloneqq \frac{p_1}{\theta p} > 1$ 满足 $\frac{1}{r} + \frac{1}{r'} = p\bigl(\frac{1-\theta}{p_0} + \frac{\theta}{p_1}\bigr) = 1$！应用 Hölder 不等式（定理 6.2(1)）：
+  两边开 $p$ 次方即得。若 $p_1 < \infty$，将 $|f|^p$ 拆为 $|f|^{(1-\theta)p} \cdot |f|^{\theta p}$。注意到指标 $r \coloneqq \frac{p_0}{(1-\theta)p} > 1$ 与 $r' \coloneqq \frac{p_1}{\theta p} > 1$ 满足 $\frac{1}{r} + \frac{1}{r'} = p\bigl(\frac{1-\theta}{p_0} + \frac{\theta}{p_1}\bigr) = 1$。应用 Hölder 不等式（定理 6.2(1)）：
   
 $$
 \begin{aligned}
@@ -711,7 +711,7 @@ $$
 \end{aligned}
 $$
 
-  两边开 $p$ 次方即证！
+  两边开 $p$ 次方即证。
 
   **第二步（$\lim_{p\to\infty} \|f\|_p = \|f\|_\infty$）**。若 $\|f\|_\infty = 0$ 则恒为零，显然成立；若 $M \coloneqq \|f\|_\infty > 0$ 且 $0 < \mu(X) < \infty$，一方面有上界 $\|f\|_p \le \mu(X)^{1/p} M$，故 $\limsup_{p\to\infty} \|f\|_p \le M$。另一方面，任给 $\varepsilon \in (0, M)$，集合 $E_\varepsilon \coloneqq \{|f| \ge M - \varepsilon\}$ 必满足 $\mu(E_\varepsilon) > 0$，于是
   
@@ -721,7 +721,7 @@ $$
 
   令 $p \to \infty$ 得 $\liminf_{p\to\infty} \|f\|_p \ge M - \varepsilon$；由 $\varepsilon$ 任意性得 $\lim_{p\to\infty} \|f\|_p = M = \|f\|_\infty$。
 
-**6.2.** **(a) 凹次加性与完备度量**。若 $a = 0$ 或 $b = 0$ 显然；若 $a, b > 0$，令 $u = \frac{a}{a+b} \in (0, 1)$ 与 $v = \frac{b}{a+b} \in (0, 1)$。因 $0 < p < 1$，有 $u^p \ge u$ 且 $v^p \ge v$，相加得 $u^p + v^p \ge u + v = 1$，乘回 $(a+b)^p$ 即得 $(a+b)^p \le a^p + b^p$。据此 $d_p(f, h) = \int |f - h|^p\,\mathrm{d}\mu \le \int |f - g|^p\,\mathrm{d}\mu + \int |g - h|^p\,\mathrm{d}\mu = d_p(f, g) + d_p(g, h)$，结合非负性与对称性即证 $d_p$ 为度量。完备性证明与定理 6.5 平行：对 $d_p$-Cauchy 列抽子列使 $d_p(f_{n_{k+1}}, f_{n_k}) < 2^{-k}$，令 $g_k = f_{n_{k+1}} - f_{n_k}$，由 $\int \sum_{k=1}^\infty |g_k|^p\,\mathrm{d}\mu < \infty$（MCT）知 $\sum |g_k|^p < \infty$ a.e.，进而 $|g_k| \to 0$ 且 $\sum |g_k| \le (\sum |g_k|^p)^{1/p} < \infty$ a.e.（利用 $(\sum |g_k|)^p \le \sum |g_k|^p$！），故 $f_{n_k} \to f$ a.e.，再对 $|f - f_{n_k}|^p \le \sum_{j\ge k} |g_j|^p \le \sum_{j=1}^\infty |g_j|^p \in L^1$ 用 DCT 得 $d_p(f_{n_k}, f) \to 0$，从而全列收敛。
+**6.2.** **(a) 凹次加性与完备度量**。若 $a = 0$ 或 $b = 0$ 显然；若 $a, b > 0$，令 $u = \frac{a}{a+b} \in (0, 1)$ 与 $v = \frac{b}{a+b} \in (0, 1)$。因 $0 < p < 1$，有 $u^p \ge u$ 且 $v^p \ge v$，相加得 $u^p + v^p \ge u + v = 1$，乘回 $(a+b)^p$ 即得 $(a+b)^p \le a^p + b^p$。据此 $d_p(f, h) = \int |f - h|^p\,\mathrm{d}\mu \le \int |f - g|^p\,\mathrm{d}\mu + \int |g - h|^p\,\mathrm{d}\mu = d_p(f, g) + d_p(g, h)$，结合非负性与对称性即证 $d_p$ 为度量。完备性证明与定理 6.5 平行：对 $d_p$-Cauchy 列抽子列使 $d_p(f_{n_{k+1}}, f_{n_k}) < 2^{-k}$，令 $g_k = f_{n_{k+1}} - f_{n_k}$，由 $\int \sum_{k=1}^\infty |g_k|^p\,\mathrm{d}\mu < \infty$（MCT）知 $\sum |g_k|^p < \infty$ a.e.，进而 $|g_k| \to 0$ 且 $\sum |g_k| \le (\sum |g_k|^p)^{1/p} < \infty$ a.e.（利用 $(\sum |g_k|)^p \le \sum |g_k|^p$），故 $f_{n_k} \to f$ a.e.，再对 $|f - f_{n_k}|^p \le \sum_{j\ge k} |g_j|^p \le \sum_{j=1}^\infty |g_j|^p \in L^1$ 用 DCT 得 $d_p(f_{n_k}, f) \to 0$，从而全列收敛。
 
   **(b) 最优拟三角常数**。因 $1/p > 1$，函数 $t \mapsto t^{1/p}$ 凸，故对任意 $u, v \ge 0$ 有 $\bigl(\frac{u+v}{2}\bigr)^{1/p} \le \frac{u^{1/p} + v^{1/p}}{2}$，即 $(u+v)^{1/p} \le 2^{\frac{1}{p}-1}(u^{1/p} + v^{1/p})$。代入 $u = \|f\|_p^p,\; v = \|g\|_p^p$ 并用 (a) 得
   
@@ -729,7 +729,7 @@ $$
 \|f + g\|_p \le \bigl(\|f\|_p^p + \|g\|_p^p\bigr)^{1/p} \le 2^{\frac{1}{p}-1}\bigl(\|f\|_p + \|g\|_p\bigr).
 $$
 
-  在 $[0, 1]$ 上取不交半区间示性函数 $f = \mathbf{1}_{[0, 1/2]}$ 与 $g = \mathbf{1}_{(1/2, 1]}$，则 $\|f\|_p = \|g\|_p = 2^{-1/p}$，而 $\|f+g\|_p = \|\mathbf{1}_{[0,1]}\|_p = 1 = 2^{\frac{1}{p}-1} (2 \cdot 2^{-1/p})$，精确取等！
+  在 $[0, 1]$ 上取不交半区间示性函数 $f = \mathbf{1}_{[0, 1/2]}$ 与 $g = \mathbf{1}_{(1/2, 1]}$，则 $\|f\|_p = \|g\|_p = 2^{-1/p}$，而 $\|f+g\|_p = \|\mathbf{1}_{[0,1]}\|_p = 1 = 2^{\frac{1}{p}-1} (2 \cdot 2^{-1/p})$，精确取等。
 
 **6.3.** **证法一（直接 Hölder 拆核）**。当 $p = 1$ 时由 Tonelli 得
   
@@ -755,9 +755,9 @@ $$
 
   开 $p$ 次方立得 $\|Tf\|_p \le A^{1 - 1/p} B^{1/p} \|f\|_p$。
 
-  **证法二（Riesz–Thorin 插值一键秒杀）**。由上述两端估计已知 $\|T\|_{L^\infty \to L^\infty} \le A$（$p_0 = q_0 = \infty, M_0 = A$）与 $\|T\|_{L^1 \to L^1} \le B$（$p_1 = q_1 = 1, M_1 = B$）。对任意 $p \in (1, \infty)$，取 $\theta = 1/p \in (0, 1)$，满足 $\frac{1}{p_\theta} = \frac{1-\theta}{\infty} + \frac{\theta}{1} = \frac{1}{p}$ 且 $q_\theta = p$。直接套用 Riesz–Thorin 复插值定理 6.11 即得 $\|T\|_{L^p \to L^p} \le A^{1 - 1/p} B^{1/p}$！
+  **证法二（Riesz–Thorin 插值法）**。由上述两端估计已知 $\|T\|_{L^\infty \to L^\infty} \le A$（$p_0 = q_0 = \infty, M_0 = A$）与 $\|T\|_{L^1 \to L^1} \le B$（$p_1 = q_1 = 1, M_1 = B$）。对任意 $p \in (1, \infty)$，取 $\theta = 1/p \in (0, 1)$，满足 $\frac{1}{p_\theta} = \frac{1-\theta}{\infty} + \frac{\theta}{1} = \frac{1}{p}$ 且 $q_\theta = p$。直接套用 Riesz–Thorin 复插值定理 6.11 即得 $\|T\|_{L^p \to L^p} \le A^{1 - 1/p} B^{1/p}$。
 
-**6.4.** **(a) $L^\infty([0, 1])$ 不可分**。对每个 $t \in (0, 1)$ 定义 $f_t \coloneqq \mathbf{1}_{[0, t]} \in L^\infty([0, 1])$。对任意 $0 < s < t < 1$，差函数 $|f_t - f_s| = \mathbf{1}_{(s, t]}$ 在正测度区间 $(s, t]$ 上恒取 $1$，故 $\|f_t - f_s\|_\infty = 1$！由此以 $f_t$ 为心、$1/2$ 为半径的开球族 $\{B_{1/2}(f_t)\}_{t \in (0,1)}$ 构成不可数个两两不相交的非空开集。任何稠密子集 $D \subseteq L^\infty([0, 1])$ 必在每个球内至少含有一点，故 $|D| \ge |(0, 1)| = 2^{\aleph_0}$，不可能是可数集。
+**6.4.** **(a) $L^\infty([0, 1])$ 不可分**。对每个 $t \in (0, 1)$ 定义 $f_t \coloneqq \mathbf{1}_{[0, t]} \in L^\infty([0, 1])$。对任意 $0 < s < t < 1$，差函数 $|f_t - f_s| = \mathbf{1}_{(s, t]}$ 在正测度区间 $(s, t]$ 上恒取 $1$，故 $\|f_t - f_s\|_\infty = 1$。由此以 $f_t$ 为心、$1/2$ 为半径的开球族 $\{B_{1/2}(f_t)\}_{t \in (0,1)}$ 构成不可数个两两不相交的非空开集。任何稠密子集 $D \subseteq L^\infty([0, 1])$ 必在每个球内至少含有一点，故 $|D| \ge |(0, 1)| = 2^{\aleph_0}$，不可能是可数集。
 
   **(b) $L^1([0, 1]) \subsetneq (L^\infty([0, 1]))^*$**。反设存在 $h \in L^1([0, 1])$ 使得对一切 $g \in C([0, 1])$ 有 $\int_0^1 g(x) h(x)\,\mathrm{d} x = g(0)$。考察连续分段线性“帐篷”序列
   
@@ -768,7 +768,7 @@ $$
   显然对一切 $n$ 有 $g_n(0) = 1$，而在一切 $x \in (0, 1]$ 上有 $\lim_{n\to\infty} g_n(x) = 0$（即 $g_n h \to 0$ a.e.），且 $|g_n(x) h(x)| \le |h(x)| \in L^1([0, 1])$。应用控制收敛定理 4.11，立得矛盾：
   
 $$
-1 = \lim_{n\to\infty} g_n(0) = \lim_{n\to\infty} \int_0^1 g_n(x) h(x)\,\mathrm{d} x = \int_0^1 0\,\mathrm{d} x = 0!
+1 = \lim_{n\to\infty} g_n(0) = \lim_{n\to\infty} \int_0^1 g_n(x) h(x)\,\mathrm{d} x = \int_0^1 0\,\mathrm{d} x = 0.
 $$
 
   故 $\delta_0$ 的 Hahn–Banach 延拓 $\Lambda \in (L^\infty([0, 1]))^*$ 不能由任何 $L^1$ 函数表示。
@@ -783,7 +783,7 @@ $$
 \end{aligned}
 $$
 
-  **(b) 端点性质与 Marcinkiewicz 常数渐近对比**。在 $L^1(0, \infty)$ 上取 $f = \mathbf{1}_{(0, 1]}$，当 $x > 1$ 时 $(Hf)(x) = 1/x$，故 $\int_0^\infty (Hf)(x)\,\mathrm{d} x \ge \int_1^\infty \frac{\mathrm{d} x}{x} = +\infty$，$H$ 不在 $L^1$ 上有界！但对任意 $f \in L^1(0,\infty)$ 与 $\alpha > 0$，恒有 $(Hf)(x) \le \frac{\|f\|_1}{x}$，故 $\{x > 0 \mid (Hf)(x) > \alpha\} \subseteq (0, \|f\|_1 / \alpha)$，立得弱型 $(1,1)$ 界
+  **(b) 端点性质与 Marcinkiewicz 常数渐近对比**。在 $L^1(0, \infty)$ 上取 $f = \mathbf{1}_{(0, 1]}$，当 $x > 1$ 时 $(Hf)(x) = 1/x$，故 $\int_0^\infty (Hf)(x)\,\mathrm{d} x \ge \int_1^\infty \frac{\mathrm{d} x}{x} = +\infty$，$H$ 不在 $L^1$ 上有界。但对任意 $f \in L^1(0,\infty)$ 与 $\alpha > 0$，恒有 $(Hf)(x) \le \frac{\|f\|_1}{x}$，故 $\{x > 0 \mid (Hf)(x) > \alpha\} \subseteq (0, \|f\|_1 / \alpha)$，立得弱型 $(1,1)$ 界
   
 $$
 m\bigl(\{Hf > \alpha\}\bigr) \le \frac{\|f\|_1}{\alpha} \implies \|Hf\|_{L^{1,\infty}} \le \|f\|_{L^1} \quad (A_0 = 1).
@@ -791,7 +791,7 @@ $$
 
   又显然 $|(Hf)(x)| \le \frac{1}{x}\int_0^x \|f\|_\infty\,\mathrm{d} t = \|f\|_\infty$（强型 $(\infty, \infty)$，$A_1 = 1$）。代入 Marcinkiewicz 定理 6.12（$p_0=1, p_1=\infty$）得 $\|Hf\|_p \le C_{\mathrm{M}}(p)\,\|f\|_p$，其中 $C_{\mathrm{M}}(p) = 2\bigl(\frac{p}{p-1}\bigr)^{1/p}$。对比尖锐常数 $C_{\mathrm{sharp}}(p) = \frac{p}{p-1}$：
   
-- 当 $p \to 1^+$ 时，因 $\lim_{p\to 1^+} (p-1)^{1 - 1/p} = \lim_{p\to 1^+} e^{\frac{p-1}{p}\ln(p-1)} = 1$，有 $C_{\mathrm{M}}(p) / C_{\mathrm{sharp}}(p) = 2\bigl(\frac{p-1}{p}\bigr)^{1 - 1/p} \to 2$！两者具有**完全相同的奇异发散阶 $O((p-1)^{-1})$**，实插值仅多出一个普遍因子 $2$；
+- 当 $p \to 1^+$ 时，因 $\lim_{p\to 1^+} (p-1)^{1 - 1/p} = \lim_{p\to 1^+} e^{\frac{p-1}{p}\ln(p-1)} = 1$，有 $C_{\mathrm{M}}(p) / C_{\mathrm{sharp}}(p) = 2\bigl(\frac{p-1}{p}\bigr)^{1 - 1/p} \to 2$，两者具有**完全相同的奇异发散阶 $O((p-1)^{-1})$**，实插值仅多出一个普遍因子 $2$；
 - 当 $p \to \infty$ 时，$C_{\mathrm{sharp}}(p) \to 1$ 而 $C_{\mathrm{M}}(p) \to 2$（同样仅差截断分裂因子 $2$）。
 
 **6.6.** 完整可运行的 Python 数值验证脚本如下：
@@ -933,7 +933,7 @@ $$
 $$
 
     由 Rouché 定理，$p$ 在 $|z| < 2$ 内与 $f_2(z) = z^4$ 具有相同零点数，即全部 $4$ 个零点均落于 $|z| < 2$ 内。减去 $|z| < 1$ 内的 $1$ 个零点（边界 $|z|=1$ 无根），圆环 $\{1 < |z| < 2\}$ 内精确包含 $4 - 1 = 3$ 个零点。
-3. **全部为单根**：反证。若 $z_0 \in \mathbb{C}$ 为重根，则同时满足 $p(z_0) = 0$ 与 $p'(z_0) = 4 z_0^3 - 6 = 0$，后者给出 $z_0^3 = \frac{3}{2}$。代入 $p(z_0) = z_0 \cdot z_0^3 - 6z_0 + 3 = -\frac{9}{2} z_0 + 3 = 0$ 解得 $z_0 = \frac{2}{3}$；但 $(\frac{2}{3})^3 = \frac{8}{27} \neq \frac{3}{2}$，矛盾！故四个复根两两互异，皆为单根。
+3. **全部为单根**：反证。若 $z_0 \in \mathbb{C}$ 为重根，则同时满足 $p(z_0) = 0$ 与 $p'(z_0) = 4 z_0^3 - 6 = 0$，后者给出 $z_0^3 = \frac{3}{2}$。代入 $p(z_0) = z_0 \cdot z_0^3 - 6z_0 + 3 = -\frac{9}{2} z_0 + 3 = 0$ 解得 $z_0 = \frac{2}{3}$；但 $(\frac{2}{3})^3 = \frac{8}{27} \neq \frac{3}{2}$，矛盾。故四个复根两两互异，皆为单根。
 
 **7.4.** 固定任意 $z_0 \in \mathbb{D}$，记 $w_0 \coloneqq f(z_0) \in \mathbb{D}$。利用定理 7.15(3) 中的单位圆盘自同构 $\psi_a(z) = \frac{z-a}{1-\bar{a}z}$（其逆为 $\psi_{-a}$，将 $0$ 映至 $a$），构造复合全纯自映射
   
@@ -1000,7 +1000,7 @@ $$
 
   两边取指数即证 $M(r) \le M(r_1)^{1-\theta} M(r_2)^\theta$。
 
-**7.6.** 对 $f(z) = e^z - 3z^2$，在单位圆周 $|z| = 1$ 上有 $|e^z| = e^{\operatorname{Re} z} \le e < 3 = |-3z^2|$，由 Rouché 定理知 $f$ 在 $|z| < 1$ 内恰有 $2$ 个零点 $z_1, z_2$。对数导数 $f'/f$ 在各零点处留数为 $1$，故 $z^k f'(z)/f(z)$ 的留数为 $z_j^k$，由留数定理得幂和 $S_k = z_1^k + z_2^k = \frac{1}{2\pi i}\oint_{|z|=1} z^k \frac{f'(z)}{f(z)}\,\mathrm{d} z$；再由 Newton 恒等式 $e_1 = S_1,\; e_2 = \frac{1}{2}(S_1^2 - S_2)$ 直接还原二次方程 $z^2 - e_1 z + e_2 = 0$。完整可运行脚本如下：
+**7.6.** 对 $f(z) = e^z - 3z^2$，在单位圆周 $|z| = 1$ 上有 $|e^z| = e^{\operatorname{Re} z} \le e < 3 = |-3z^2|$，由 Rouché 定理知 $f$ 在 $|z| < 1$ 内恰有 $2$ 个零点 $z_1, z_2$（计重数）。对数导数 $f'/f$ 在 $m$ 重零点 $z_j$ 处留数为 $m$，故 $z^k f'(z)/f(z)$ 的留数为 $m z_j^k$，由留数定理得幂和 $S_k = z_1^k + z_2^k = \frac{1}{2\pi i}\oint_{|z|=1} z^k \frac{f'(z)}{f(z)}\,\mathrm{d} z$；再由 Newton 恒等式 $e_1 = S_1,\; e_2 = \frac{1}{2}(S_1^2 - S_2)$ 直接还原二次方程 $z^2 - e_1 z + e_2 = 0$。完整可运行脚本如下：
 
 ```python
 import numpy as np
@@ -1047,7 +1047,7 @@ if __name__ == "__main__":
     poisson_step_boundary_demo()
 ```
 
-  运行结果显示：(a) 围道积分精准还原两个实根 $z_1 \approx 0.910007572489$ 与 $z_2 \approx -0.458962267537$，残差 $|f(z_j)|$ 均达到 $10^{-15}$ 机器精度；(b) 对不连续阶跃边值，固定 $M=512$ 节点时，随着半径 $r$ 逼近边界（$0.5 \to 0.9 \to 0.99$），Poisson 核峰宽缩小为 $O(1-r)$，数值最大误差从 $2.75\times 10^{-6}$、$5.59\times 10^{-5}$ 激增至 $1.16\times 10^{-2}$，鲜明展现了近边界层奇性对离散求积分辨率的严苛要求。
+  运行结果显示：(a) 围道积分准确还原两个实根 $z_1 \approx 0.910007572489$ 与 $z_2 \approx -0.458962267537$，残差 $|f(z_j)|$ 均达到 $10^{-15}$ 机器精度；(b) 对不连续阶跃边值，固定 $M=512$ 节点时，随着半径 $r$ 逼近边界（$0.5 \to 0.9 \to 0.99$），Poisson 核峰宽缩小为 $O(1-r)$，数值最大误差从 $2.75\times 10^{-6}$、$5.59\times 10^{-5}$ 增至 $1.16\times 10^{-2}$，反映了近边界层奇性对离散求积分辨率的更高要求。
 
 ## 第 8 章
 
@@ -1166,7 +1166,7 @@ e_2 &= \wp\!\left(\frac{i}{2}\right) = -\wp\!\left(\frac{1}{2}\right) = -e_1, \\
 $$
 
     故 $e_3 = 0$ 且 $e_2 = -e_1$。
-3. **证明 $g_2(\Lambda) > 0$**：对任意常数 $c \in \mathbb{C}$，由辐角原理与基本平行四边形对边双周期抵消，$\wp(z) - c$ 在基本域内恰有 $2$ 个零点（计重数，等于极点阶数 $2$）。对三个半周期 $w_1 = \frac{1}{2}, w_2 = \frac{i}{2}, w_3 = \frac{1+i}{2}$，因 $\wp'(w_j) = 0$，$\wp(z) - e_j$ 在 $w_j$ 处已占满 $2$ 重零点，故不会在其他半周期再取到 $e_j$——这表明 $e_1, e_2, e_3$ 两两互异！特别地 $e_1 \neq e_3 = 0$。另一方面，由 $\overline{\Lambda} = \Lambda$ 逐项取共轭得 $\overline{\wp(z)} = \wp(\bar{z})$，故 $e_1 = \wp(\frac{1}{2}) \in \mathbb{R} \setminus \{0\}$。将 $\wp'(w_j) = 0$ 代入微分方程 $(\wp')^2 = 4\wp^3 - g_2\wp$ 知 $e_1, -e_1, 0$ 是三次方程 $4x^3 - g_2 x = 0$ 的三根，比较系数立得 $g_2(\Lambda) = 4 e_1^2 > 0$！
+3. **证明 $g_2(\Lambda) > 0$**：对任意常数 $c \in \mathbb{C}$，由辐角原理与基本平行四边形对边双周期抵消，$\wp(z) - c$ 在基本域内恰有 $2$ 个零点（计重数，等于极点阶数 $2$）。对三个半周期 $w_1 = \frac{1}{2}, w_2 = \frac{i}{2}, w_3 = \frac{1+i}{2}$，因 $\wp'(w_j) = 0$，$\wp(z) - e_j$ 在 $w_j$ 处已占满 $2$ 重零点，故不会在其他半周期再取到 $e_j$——这表明 $e_1, e_2, e_3$ 两两互异。特别地 $e_1 \neq e_3 = 0$。另一方面，由 $\overline{\Lambda} = \Lambda$ 逐项取共轭得 $\overline{\wp(z)} = \wp(\bar{z})$，故 $e_1 = \wp(\frac{1}{2}) \in \mathbb{R} \setminus \{0\}$。将 $\wp'(w_j) = 0$ 代入微分方程 $(\wp')^2 = 4\wp^3 - g_2\wp$ 知 $e_1, -e_1, 0$ 是三次方程 $4x^3 - g_2 x = 0$ 的三根，比较系数立得 $g_2(\Lambda) = 4 e_1^2 > 0$。
 
 **8.5.** **(a) 单位球面 $S^3$ 不含非常数解析圆盘**：设全纯映射 $g = (g_1, g_2) : \mathbb{D} \to \mathbb{C}^2$ 满足 $|g_1(\zeta)|^2 + |g_2(\zeta)|^2 \equiv 1$。用 Wirtinger 算子（定义 7.2）作用 $\frac{\partial^2}{\partial\zeta\,\partial\bar\zeta}$ 于恒等式两边，利用 $\frac{\partial g_j}{\partial\bar\zeta} = 0$ 与 $\frac{\partial\bar{g}_j}{\partial\zeta} = 0$：
   
@@ -1178,11 +1178,11 @@ $$
 \end{aligned}
 $$
 
-  故 $g_1'(\zeta) \equiv 0$ 且 $g_2'(\zeta) \equiv 0$ 于 $\mathbb{D}$，即 $g$ 必为常值映射！
+  故 $g_1'(\zeta) \equiv 0$ 且 $g_2'(\zeta) \equiv 0$ 于 $\mathbb{D}$，即 $g$ 必为常值映射。
 
   **(b) 证明不存在双全纯映射 $F : \mathbb{D}^2 \xrightarrow{\sim} \mathbb{B}^2$**：反证。设 $F = (F_1, F_2) : \mathbb{D}^2 \xrightarrow{\sim} \mathbb{B}^2$ 为双全纯同构，则 $F$ 为同胚从而必为**真映射**（任意紧集 $K \subset \mathbb{B}^2$ 之原像 $F^{-1}(K)$ 紧致），由此立知若点列 $p_k \in \mathbb{D}^2$ 趋于边界点 $p \in \partial\mathbb{D}^2$，则 $\{F(p_k)\}$ 的全部聚点必落入 $\partial\mathbb{B}^2 = S^3$（否则若有子列收敛至内点 $q \in \mathbb{B}^2$，则该子列落入某紧球 $K \subset \mathbb{B}^2$，从而原像有收敛至 $\mathbb{D}^2$ 内点的子列，与 $p_k \to \partial\mathbb{D}^2$ 矛盾）。
 
-  任固定边界点 $e^{i\theta} \in \partial\mathbb{D}$ 与任意趋近序列 $w_k \in \mathbb{D}$ 满足 $w_k \to e^{i\theta}$。考虑全纯映射列 $g_k(\zeta) \coloneqq F(\zeta, w_k) : \mathbb{D} \to \mathbb{B}^2$。因各分量满足 $|F_j| < 1$ 一致有界，由 Montel 定理（定理 7.16(1)）存在子列 $g_{k_\ell}$ 在 $\mathbb{D}$ 上局部一致收敛于全纯映射 $g : \mathbb{D} \to \overline{\mathbb{B}^2}$。因对每个 $\zeta \in \mathbb{D}$ 有 $(\zeta, w_{k_\ell}) \to (\zeta, e^{i\theta}) \in \partial\mathbb{D}^2$，由真映射性得 $g(\zeta) \in \partial\mathbb{B}^2 = S^3$ 对一切 $\zeta \in \mathbb{D}$ 成立！由 (a)，$g$ 必为常值映射，故 $g'(\zeta) \equiv 0$。
+  任固定边界点 $e^{i\theta} \in \partial\mathbb{D}$ 与任意趋近序列 $w_k \in \mathbb{D}$ 满足 $w_k \to e^{i\theta}$。考虑全纯映射列 $g_k(\zeta) \coloneqq F(\zeta, w_k) : \mathbb{D} \to \mathbb{B}^2$。因各分量满足 $|F_j| < 1$ 一致有界，由 Montel 定理（定理 7.16(1)）存在子列 $g_{k_\ell}$ 在 $\mathbb{D}$ 上局部一致收敛于全纯映射 $g : \mathbb{D} \to \overline{\mathbb{B}^2}$。因对每个 $\zeta \in \mathbb{D}$ 有 $(\zeta, w_{k_\ell}) \to (\zeta, e^{i\theta}) \in \partial\mathbb{D}^2$，由真映射性得 $g(\zeta) \in \partial\mathbb{B}^2 = S^3$ 对一切 $\zeta \in \mathbb{D}$ 成立。由 (a)，$g$ 必为常值映射，故 $g'(\zeta) \equiv 0$。
 
   由 Cauchy 导数积分公式，局部一致收敛蕴含导数收敛，即对任意固定 $\zeta \in \mathbb{D}$ 有
   
@@ -1190,7 +1190,7 @@ $$
 \frac{\partial F}{\partial z_1}(\zeta, w_{k_\ell}) = g_{k_\ell}'(\zeta) \xrightarrow{\ell \to \infty} g'(\zeta) = 0.
 $$
 
-  因**任意**趋向 $e^{i\theta}$ 的序列 $\{w_k\}$ 都存在子列使 $\frac{\partial F}{\partial z_1}(\zeta, w_{k_\ell}) \to 0$，必有完整极限 $\lim_{w \to e^{i\theta}} \frac{\partial F}{\partial z_1}(\zeta, w) = 0$（对一切 $e^{i\theta} \in \partial\mathbb{D}$）！因此单复变全纯函数 $w \mapsto \frac{\partial F}{\partial z_1}(\zeta, w)$ 可连续延拓至闭圆盘 $\overline{\mathbb{D}}$ 且在圆周 $\partial\mathbb{D}$ 恒为零。由最大模原理（定理 7.14(2)），$\frac{\partial F}{\partial z_1}(\zeta, w) \equiv 0$ 于 $\mathbb{D}^2$。由变量对称性同样证得 $\frac{\partial F}{\partial z_2} \equiv 0$，故 $F$ 为常值映射，与双全纯（单射）彻底矛盾！
+  因**任意**趋向 $e^{i\theta}$ 的序列 $\{w_k\}$ 都存在子列使 $\frac{\partial F}{\partial z_1}(\zeta, w_{k_\ell}) \to 0$，必有完整极限 $\lim_{w \to e^{i\theta}} \frac{\partial F}{\partial z_1}(\zeta, w) = 0$（对一切 $e^{i\theta} \in \partial\mathbb{D}$）。因此单复变全纯函数 $w \mapsto \frac{\partial F}{\partial z_1}(\zeta, w)$ 的两分量均可连续延拓至闭圆盘 $\overline{\mathbb{D}}$ 且在圆周 $\partial\mathbb{D}$ 恒为零。由最大模原理（定理 7.14(2)），$\frac{\partial F}{\partial z_1}(\zeta, w) \equiv 0$ 于 $\mathbb{D}^2$。由变量对称性同样证得 $\frac{\partial F}{\partial z_2} \equiv 0$，故 $F$ 为常值映射，与双全纯（单射）矛盾。
 
 **8.6.** 下面给出完整可运行的 Python 数值验证脚本：
 
@@ -1255,14 +1255,14 @@ if __name__ == "__main__":
     demo_part_b()
 ```
 
-  运行结果显示：(a) Weierstrass 有限乘积在 $N$ 每次放大 $10$ 倍时误差精准缩小 $10$ 倍（$z=0.5$ 处依次为 $2.41\times 10^{-2},\; 2.49\times 10^{-3},\; 2.50\times 10^{-4}$），严格验证尾项 $\sum_{n>N} n^{-2} \sim 1/N$ 的 $O(1/N)$ 收敛阶；Euler 余元公式误差为 $6.28\times 10^{-16}$。(b) 完备函数方程 $\xi(s) = \xi(1-s)$ 在 $0.3+5i$ 与 $0.25+14.13i$ 处的相对误差分别为 $2.52\times 10^{-15}$ 与 $1.53\times 10^{-14}$；第二 Chebyshev 函数比值 $\psi(x)/x$ 在 $x=10^2, 10^3, 10^4, 10^5, 10^6$ 依次为 $0.940453,\; 0.996681,\; 1.001340,\; 1.000516,\; 0.999587$，围绕 $1$ 剧烈收窄振荡，直观印证素数定理的等价形式 $\psi(x) \sim x$。
+  运行结果显示：(a) Weierstrass 有限乘积在 $N$ 每次放大 $10$ 倍时误差约缩小 $10$ 倍（$z=0.5$ 处依次为 $2.41\times 10^{-2},\; 2.49\times 10^{-3},\; 2.50\times 10^{-4}$），验证尾项 $\sum_{n>N} n^{-2} \sim 1/N$ 的 $O(1/N)$ 收敛阶；Euler 余元公式误差为 $6.28\times 10^{-16}$。(b) 完备函数方程 $\xi(s) = \xi(1-s)$ 在 $0.3+5i$ 与 $0.25+14.13i$ 处的相对误差分别为 $2.52\times 10^{-15}$ 与 $1.53\times 10^{-14}$；第二 Chebyshev 函数比值 $\psi(x)/x$ 在 $x=10^2, 10^3, 10^4, 10^5, 10^6$ 依次为 $0.940453,\; 0.996681,\; 1.001340,\; 1.000516,\; 0.999587$，围绕 $1$ 逐渐收敛，数值印证素数定理的等价形式 $\psi(x) \sim x$。
 
 }{}
 \IfFileExists{chapters/_sol_9_10.tex}{
 
 ## 第 9 章
 
-**9.1.** 任取 $\xi \in \mathbb{R}^n \setminus \{0\}$，令平移向量 $h \coloneqq \frac{\xi}{2|\xi|^2}$。此时 $2\pi h\cdot\xi = \pi$，从而 $e^{-2\pi i h\cdot\xi} = -1$。利用 Lebesgue 测度的平移不变性作换元 $y = x - h$：
+**9.1.** 任取 $\xi \in \mathbb{R}^n \setminus \{0\}$，令平移向量 $h \coloneqq \frac{\xi}{2|\xi|^2}$。此时 $2\pi h\cdot\xi = \pi$，从而 $e^{-2\pi i h\cdot\xi} = -1$。利用 Lebesgue 测度的平移不变性作变量替换 $x \mapsto x - h$：
   
 $$
 \begin{aligned}
@@ -1376,7 +1376,7 @@ $$
 e_k(\xi) \coloneqq \frac{1}{\sqrt{2B}}\,e^{-2\pi i \frac{k}{2B}\xi} \qquad (k \in \mathbb{Z})
 $$
 
-  构成完备标准正交基（定理 9.4 经伸缩变换至 $[-B, B]$）。由连续函数 $f$ 的 Fourier 逆转公式，第 $k$ 个展开系数为
+  构成完备标准正交基（定理 9.4 经伸缩变换至 $[-B, B]$）。因 $f \in L^2(\mathbb{R}) \cap C(\mathbb{R})$ 且 $\widehat{f} \in L^1([-B, B])$，由 Plancherel 逆转知 $f(x)$ 与连续函数 $\int_{-B}^{B} \widehat{f}(\xi)e^{2\pi i x\xi}\,\mathrm{d}\xi$ 几乎处处相等，从而处处相等；于是第 $k$ 个展开系数为
   
 $$
 c_k = \int_{-B}^{B} \widehat{f}(\xi)\,\overline{e_k(\xi)}\,\mathrm{d}\xi = \frac{1}{\sqrt{2B}}\int_{-B}^{B} \widehat{f}(\xi)\,e^{2\pi i \frac{k}{2B}\xi}\,\mathrm{d}\xi = \frac{1}{\sqrt{2B}}\,f\!\left(\frac{k}{2B}\right).
@@ -1444,7 +1444,7 @@ if __name__ == "__main__":
     demo_sampling_aliasing()
 ```
 
-  运行结果验证：(a) 在 $t \in \{0.01, 0.1, 1.0, 10.0\}$ 上左右全和误差均为 $0.0 \times 10^0$（机器精度一致）；当 $t = 0.01$ 时空间域仅取 $|k|\le 3$ 的误差高达 $3.79$，而切换至对偶频域仅取 $|m|\le 3$ 误差瞬间降至 $0.00$（$t=10.0$ 则完全对偶反转），直观展现了 Poisson 求和（以及 Ewald 求和）的指数加速威力；(b) 在 Nyquist 采样率 $f_s = 4.0$ 与过采样 $f_s = 5.0$ 下，有限截断重构最大误差分别仅 $6.32 \times 10^{-7}$ 与 $7.97 \times 10^{-7}$，而欠采样 $f_s = 2.5 < 2B$ 时误差骤增至 $1.89 \times 10^{-1}$，出现不可逆的频谱混叠失真。
+  运行结果验证：(a) 在 $t \in \{0.01, 0.1, 1.0, 10.0\}$ 上左右全和误差均为 $0.0 \times 10^0$（机器精度一致）；当 $t = 0.01$ 时空间域仅取 $|k|\le 3$ 的误差高达 $3.79$，而切换至对偶频域仅取 $|m|\le 3$ 误差降至 $0.00$（$t=10.0$ 时两者角色互换），直观体现了 Poisson 求和（及 Ewald 求和）的指数加速效果；(b) 在 Nyquist 采样率 $f_s = 4.0$ 与过采样 $f_s = 5.0$ 下，有限截断重构最大误差分别仅 $6.32 \times 10^{-7}$ 与 $7.97 \times 10^{-7}$，而欠采样 $f_s = 2.5 < 2B$ 时误差骤增至 $1.89 \times 10^{-1}$，出现不可逆的频谱混叠失真。
 
 ## 第 10 章
 
@@ -1481,7 +1481,7 @@ $$
 \end{aligned}
 $$
 
-  合并两种情形，对一切 $x \neq a, b$ 皆有 $H(\mathbf{1}_{[a, b]})(x) = \frac{1}{\pi}\ln\left|\frac{x-a}{x-b}\right|$。当 $x \to a$ 或 $x \to b$ 时该函数对数爆破至 $\pm\infty$，故不在 $L^\infty(\mathbb{R})$ 中；当 $|x| \to \infty$ 时有渐近 $H(\mathbf{1}_{[a, b]})(x) = \frac{b-a}{\pi x} + O(x^{-2})$，因 $|x|^{-1}$ 在无穷远不可积，故亦不在 $L^1(\mathbb{R})$ 中。然而 $\mathbf{1}_{[a, b]} \in L^\infty(\mathbb{R})$，且 Hilbert 变换 $H$ 是 Calder\'on–Zygmund 奇异积分算子，由命题 10.11（或由习题 10.3(a) 中 $\ln|x| \in \mathrm{BMO}(\mathbb{R})$ 的平移线性组合）即得 $H(\mathbf{1}_{[a, b]}) \in \mathrm{BMO}(\mathbb{R})$。
+  合并两种情形，对一切 $x \neq a, b$ 皆有 $H(\mathbf{1}_{[a, b]})(x) = \frac{1}{\pi}\ln\left|\frac{x-a}{x-b}\right|$。当 $x \to a$ 或 $x \to b$ 时该函数呈对数发散至 $\pm\infty$，故不在 $L^\infty(\mathbb{R})$ 中；当 $|x| \to \infty$ 时有渐近 $H(\mathbf{1}_{[a, b]})(x) = \frac{b-a}{\pi x} + O(x^{-2})$，因 $|x|^{-1}$ 在无穷远不可积，故亦不在 $L^1(\mathbb{R})$ 中。然而 $\mathbf{1}_{[a, b]} \in L^\infty(\mathbb{R})$，且 Hilbert 变换 $H$ 是 Calder\'on–Zygmund 奇异积分算子，由命题 10.11（或由习题 10.3(a) 中 $\ln|x| \in \mathrm{BMO}(\mathbb{R})$ 的平移线性组合）即得 $H(\mathbf{1}_{[a, b]}) \in \mathrm{BMO}(\mathbb{R})$。
 
 **10.3.** **(a) 证明 $\ln|x| \in \mathrm{BMO}(\mathbb{R}^n)$。**采用等价的球面定义：只需证明存在常数 $C_n$ 使对任意球 $B = B_r(x_0)$ 均存在常数 $c_B$ 满足 $\frac{1}{|B|}\int_B |\ln|x| - c_B|\,\mathrm{d} x \le C_n$（三角不等式随即保证均值偏离 $\le 2C_n$）。分两类讨论：
   
@@ -1496,7 +1496,7 @@ $$
 $$
 2. **远离原点（$|x_0| > 2r$）**：对一切 $x \in B_r(x_0)$，三角不等式保证 $\frac{1}{2}|x_0| \le |x| \le \frac{3}{2}|x_0|$。取 $c_B \coloneqq \ln|x_0|$，则逐点有 $|\ln|x| - \ln|x_0|| = \bigl|\ln\frac{|x|}{|x_0|}\bigr| \le \ln 2$，平均亦 $\le \ln 2$。
 
-  综合两类即知 $\|\ln|x|\|_{\mathrm{BMO}} \le 2\max(3^n/n, \ln 2) < \infty$。
+  综合两类即知 $\ln|x|$ 的球面 $\mathrm{BMO}$ 范数不超过 $2\max(3^n/n, \ln 2) < \infty$，从而 $\ln|x| \in \mathrm{BMO}(\mathbb{R}^n)$。
 
   **(b) 证明 $g(x) = \operatorname{sgn}(x)\ln|x| \notin \mathrm{BMO}(\mathbb{R})$。**考察对称区间 $I_\varepsilon \coloneqq [-\varepsilon, \varepsilon]$（$0 < \varepsilon < 1$）。由于 $g$ 是奇函数，其在 $I_\varepsilon$ 上的均值为 $g_{I_\varepsilon} = 0$。直接计算平均振荡：
   
@@ -1534,7 +1534,7 @@ $$
       \left|\int_{-M}^{-1/2} e^{i\lambda\phi(u)}\,\mathrm{d} u\right| \le 8\lambda^{-1/2}.
 $$
 
-    （同时对任意 $M_2 > M_1 > 2$，因 $[M_1, M_2]$ 上 $\phi'(u) \ge M_1^2 - 1$ 单调增，$k = 1$ 给出 $|\int_{M_1}^{M_2} e^{i\lambda\phi}\,\mathrm{d} u| \le \frac{3}{\lambda(M_1^2-1)} \to 0$，严格保证反常积分在 $M \to \infty$ 时收敛！）
+    （同时对任意 $M_2 > M_1 > 2$，因 $[M_1, M_2]$ 上 $\phi'(u) \ge M_1^2 - 1$ 单调增，$k = 1$ 给出 $|\int_{M_1}^{M_2} e^{i\lambda\phi}\,\mathrm{d} u| \le \frac{3}{\lambda(M_1^2-1)} \to 0$，从而保证反常积分在 $M \to \infty$ 时收敛。）
 
   合并四段并乘 $\frac{R^{1/2}}{2\pi}$，注意到 $R \ge 1 \implies R^{-3/2} \le R^{-3/4}$：
   
@@ -1603,7 +1603,7 @@ if __name__ == "__main__":
     demo_airy_decay()
 ```
 
-  运行结果验证：(a) 二维 Riesz 变换恒等式 $|\partial_x\partial_y u + R_1 R_2\Delta u|_\infty = 2.22 \times 10^{-16}$，且 Hessian $L^2$ 等距相对误差仅 $1.33 \times 10^{-16}$（均为 $13.35176878$），双双达到双精度机器极限；(b) 截断振荡积分在 $R = 4, 16, 25, 49$ 处与 `scipy.special.airy` 吻合至 6 位有效数字，且各区间 $[2,10], [10,25], [25,50], [50,100]$ 内的最大标度包络依次为 $0.56413,\, 0.56418,\, 0.56419,\, 0.56419$，精确逼近稳相理论极限 $\pi^{-1/2} \approx 0.56419$！
+  运行结果验证：(a) 二维 Riesz 变换恒等式 $|\partial_x\partial_y u + R_1 R_2\Delta u|_\infty = 2.22 \times 10^{-16}$，且 Hessian $L^2$ 等距相对误差仅 $1.33 \times 10^{-16}$（均为 $13.35176878$），均达到双精度浮点精度；(b) 截断振荡积分在 $R = 4, 16, 25, 49$ 处与 `scipy.special.airy` 吻合至 6 位有效数字，且各区间 $[2,10], [10,25], [25,50], [50,100]$ 内的最大标度包络依次为 $0.56413,\, 0.56418,\, 0.56419,\, 0.56419$，逼近稳相理论极限 $\pi^{-1/2} \approx 0.56419$。
 
 }{}
 \IfFileExists{chapters/_sol_11_13.tex}{
@@ -1620,7 +1620,7 @@ $$
 \|\psi - \varphi_n\|_{X^*} \ge |(\psi - \varphi_n)(x_n)| = |\varphi_n(x_n)| \ge \frac{1}{2},
 $$
 
-  与 $\{\varphi_n\}$ 在 $S_{X^*}$ 中稠密矛盾！故 $X = M$ 可分。
+  与 $\{\varphi_n\}$ 在 $S_{X^*}$ 中稠密矛盾。故 $X = M$ 可分。
 
   **逆命题反例**：取 $X = \ell^1(\mathbb{N})$，有限支撑有理序列在其中稠密故 $X$ 可分；但其对偶 $(\ell^1)^* \cong \ell^\infty(\mathbb{N})$ 不可分（全部 $\{0, 1\}$-序列构成基数为 $\mathfrak{c}$ 的集合，任意两不同成员间距恒为 $1$）。
 
@@ -1641,7 +1641,7 @@ $$
   任取 $x = (x_1, x_2, \dots) \in B_{c_0}$，则 $\|x\|_\infty \le 1$ 且 $\lim_{k\to\infty} x_k = 0$。故必存在下标 $N \ge 1$ 使 $|x_N| \le 1/2$。令 $y \coloneqq x + \frac{1}{2} e_N$、$z \coloneqq x - \frac{1}{2} e_N$（其中 $e_N$ 为第 $N$ 标准基向量）。显然 $y, z \in c_0$、$y \neq z$，且第 $N$ 分量满足 $|x_N \pm 1/2| \le |x_N| + 1/2 \le 1$，其余分量同 $x$，故 $y, z \in B_{c_0}$。又 $x = \frac{1}{2}(y + z)$，表明 $x$ 不是极点。因 $x$ 任意，得 $\operatorname{ext}(B_{c_0}) = \emptyset$。
 
   **(b) $c_0$ 不是任何 Banach 空间的对偶。**
-  反证：假设存在 Banach 空间 $Y$ 与线性等距同构 $\Phi : Y^* \xrightarrow{\sim} c_0$。由 Banach–Alaoglu 定理（定理 11.11），$B_{Y^*}$ 在 Hausdorff 局部凸空间 $(Y^*, \sigma(Y^*, Y))$ 中是非空紧致凸集。由 Krein–Milman 定理（定理 11.16），$\operatorname{ext}(B_{Y^*}) \neq \emptyset$。因线性等距双射将 $B_{Y^*}$ 映为 $B_{c_0}$ 并保持凸组合，故 $\Phi(\operatorname{ext}(B_{Y^*})) = \operatorname{ext}(B_{c_0}) \neq \emptyset$，与 (a) 矛盾！
+  反证：假设存在 Banach 空间 $Y$ 与线性等距同构 $\Phi : Y^* \xrightarrow{\sim} c_0$。由 Banach–Alaoglu 定理（定理 11.11），$B_{Y^*}$ 在 Hausdorff 局部凸空间 $(Y^*, \sigma(Y^*, Y))$ 中是非空紧致凸集。由 Krein–Milman 定理（定理 11.16），$\operatorname{ext}(B_{Y^*}) \neq \emptyset$。因线性等距双射将 $B_{Y^*}$ 映为 $B_{c_0}$ 并保持凸组合，故 $\Phi(\operatorname{ext}(B_{Y^*})) = \operatorname{ext}(B_{c_0}) \neq \emptyset$，与 (a) 矛盾。
 
 **11.4.** **(a) 弱收敛序列必范数有界。**
   考虑二次对偶中的有界线性泛函族 $\{J x_n\}_{n=1}^\infty \subseteq \mathcal{B}(X^*, \mathbb{K}) = X^{**}$。对任意固定 $\varphi \in X^*$，因 $x_n \rightharpoonup x$ 故数列 $(Jx_n)(\varphi) = \varphi(x_n)$ 收敛于 $\varphi(x)$，特别地有界：$\sup_n |(Jx_n)(\varphi)| < \infty$。由习题 11.1(a) 知 $X^*$ 是 Banach 空间，施以一致有界性原理（定理 11.5）并调用推论 11.3(3) 的等距性，立得
@@ -1734,16 +1734,16 @@ if __name__ == "__main__":
 
 **12.1.** 若范数 $\|\cdot\|$ 由某个内积诱导，则它必对一切 $x, y$ 满足平行四边形法则 (定义 12.1)：$\|x+y\|^2 + \|x-y\|^2 = 2\|x\|^2 + 2\|y\|^2$。
   
-1. **空间 $(C([0,1]), \|\cdot\|_\infty)$**：取 $f(t) = t$ 与 $g(t) = 1 - t$，则 $\|f\|_\infty = \|g\|_\infty = 1$，$f + g \equiv 1$ 故 $\|f+g\|_\infty = 1$，而 $f(t) - g(t) = 2t - 1$ 故 $\|f-g\|_\infty = 1$。代入法则得左端 $1^2 + 1^2 = 2 \neq 4 = 2(1^2 + 1^2)$，违背平行四边形法则！
+1. **空间 $(C([0,1]), \|\cdot\|_\infty)$**：取 $f(t) = t$ 与 $g(t) = 1 - t$，则 $\|f\|_\infty = \|g\|_\infty = 1$，$f + g \equiv 1$ 故 $\|f+g\|_\infty = 1$，而 $f(t) - g(t) = 2t - 1$ 故 $\|f-g\|_\infty = 1$。代入法则得左端 $1^2 + 1^2 = 2 \neq 4 = 2(1^2 + 1^2)$，违背平行四边形法则。
 2. **空间 $\ell^p(\mathbb{N})$（$p \neq 2$）**：取前两个标准基向量 $e_1 = (1, 0, \dots)$ 与 $e_2 = (0, 1, 0, \dots)$，有 $\|e_1\|_p = \|e_2\|_p = 1$ 及 $\|e_1 \pm e_2\|_p = 2^{1/p}$（$p = \infty$ 时为 $1$）。左端为 $2 \cdot 2^{2/p} = 2^{1 + 2/p}$（$p = \infty$ 时为 $2$），右端为 $4 = 2^2$；二者相等当且仅当 $1 + 2/p = 2 \iff p = 2$。故 $p \neq 2$ 时范数绝不由内积诱导。
 
 **12.2.** 因 $\|S\| = \|S^*\| = 1$，二者的谱均含于闭单位圆盘 $\overline{\mathbb{D}} = \{\lambda \in \mathbb{C} \mid |\lambda| \le 1\}$。
   
-1. **右移位 $S$**：若 $S x = \lambda x$，逐分量比较得 $0 = \lambda x_1$ 与 $x_k = \lambda x_{k+1}$（$k \ge 1$），无论 $\lambda = 0$ 或 $\lambda \neq 0$ 均推出 $x = 0$，故**点谱 $\sigma_p(S) = \emptyset$**。求 $(S - \lambda I)$ 值域的正交补：$\operatorname{ran}(S - \lambda I)^\perp = \ker(S^* - \bar\lambda I)$。方程 $S^* y = \bar\lambda y$ 即 $y_{k+1} = \bar\lambda y_k$，通解为 $y = c(1, \bar\lambda, \bar\lambda^2, \dots)$，其落入 $\ell^2(\mathbb{N})$ 当且仅当 $\sum_{k=0}^\infty |\lambda|^{2k} < \infty \iff |\lambda| < 1$！因此当 $|\lambda| < 1$ 时值域不稠密，得**剩余谱 $\sigma_r(S) = \mathbb{D}$**。因 $\sigma(S)$ 为闭集，必含圆周 $S^1 = \partial\mathbb{D}$；而在 $|\lambda| = 1$ 上既非特征值又值域稠密（$\ker(S^* - \bar\lambda I) = \{0\}$），故**连续谱 $\sigma_c(S) = S^1$**。
+1. **右移位 $S$**：若 $S x = \lambda x$，逐分量比较得 $0 = \lambda x_1$ 与 $x_k = \lambda x_{k+1}$（$k \ge 1$），无论 $\lambda = 0$ 或 $\lambda \neq 0$ 均推出 $x = 0$，故**点谱 $\sigma_p(S) = \emptyset$**。求 $(S - \lambda I)$ 值域的正交补：$\operatorname{ran}(S - \lambda I)^\perp = \ker(S^* - \bar\lambda I)$。方程 $S^* y = \bar\lambda y$ 即 $y_{k+1} = \bar\lambda y_k$，通解为 $y = c(1, \bar\lambda, \bar\lambda^2, \dots)$，其落入 $\ell^2(\mathbb{N})$ 当且仅当 $\sum_{k=0}^\infty |\lambda|^{2k} < \infty \iff |\lambda| < 1$。因此当 $|\lambda| < 1$ 时值域不稠密，得**剩余谱 $\sigma_r(S) = \mathbb{D}$**。因 $\sigma(S)$ 为闭集，必含圆周 $S^1 = \partial\mathbb{D}$；而在 $|\lambda| = 1$ 上既非特征值又值域稠密（$\ker(S^* - \bar\lambda I) = \{0\}$），故**连续谱 $\sigma_c(S) = S^1$**。
 2. **左移位 $S^*$**：上述求解已表明**点谱 $\sigma_p(S^*) = \mathbb{D}$**，且 $S^1 \cap \sigma_p(S^*) = \emptyset$。对 $|\lambda| = 1$，$\operatorname{ran}(S^* - \lambda I)^\perp = \ker(S - \bar\lambda I) = \{0\}$，故**剩余谱 $\sigma_r(S^*) = \emptyset$**；又因 $\sigma(S^*)$ 闭且含 $\mathbb{D}$，立得**连续谱 $\sigma_c(S^*) = S^1$**。
 3. **指标验证**：$S^k(x_1, x_2, \dots) = (0, \dots, 0, x_1, x_2, \dots)$ 是等距算子，故 $\ker S^k = \{0\}$ 且值域 $\{y \in \ell^2 \mid y_1 = \cdots = y_k = 0\}$ 闭、余维数为 $k$，于是 $\operatorname{ind}(S^k) = 0 - k = -k$（亦与定理 12.6(2) 的 $\operatorname{ind}(S^k) = k\operatorname{ind}(S) = -k$ 一致）。
 
-**12.3.** 考察算子 $A \coloneqq K^* K \in \mathcal{K}(H_1)$。因 $\mathcal{K}$ 为双边 $*$-理想，$A$ 为紧自伴算子且满足正定性 $\langle x, Ax\rangle = \|Kx\|^2 \ge 0$，故其全部非零特征值必严格为正：$\mu_1 \ge \mu_2 \ge \cdots > 0$（若无穷个则 $\mu_n \to 0$）。由紧自伴谱定理（定理 12.4），存在相应标准正交特征向量族 $\{e_n\} \subseteq H_1$ 使 $H_1 = \ker A \oplus \overline{\operatorname{span}}\{e_n\}$。注意 $x \in \ker A \iff \|Kx\|^2 = \langle x, K^* K x\rangle = 0 \iff x \in \ker K$。
+**12.3.** 考察算子 $A \coloneqq K^* K \in \mathcal{K}(H_1)$。因 $\mathcal{K}$ 为双边 $*$-理想，$A$ 为紧自伴算子且满足非负性 $\langle x, Ax\rangle = \|Kx\|^2 \ge 0$，故其全部非零特征值必严格为正：$\mu_1 \ge \mu_2 \ge \cdots > 0$（若无穷个则 $\mu_n \to 0$）。由紧自伴谱定理（定理 12.4），存在相应标准正交特征向量族 $\{e_n\} \subseteq H_1$ 使 $H_1 = \ker A \oplus \overline{\operatorname{span}}\{e_n\}$。注意 $x \in \ker A \iff \|Kx\|^2 = \langle x, K^* K x\rangle = 0 \iff x \in \ker K$。
 
   令奇异值 $s_n \coloneqq \sqrt{\mu_n} > 0$（$s_n \to 0$）并定义向量 $f_n \coloneqq s_n^{-1} K e_n \in H_2$。检验 $\{f_n\}$ 标准正交：
   
@@ -1769,7 +1769,7 @@ $$
   故 $\|K - K_N\|_{\mathcal{B}(H_1, H_2)} \le s_{N+1} \to 0$，即奇异值展开在算子范数意义下收敛。
 
 **12.4.** **(a) 位置算子 $Q$ 的自伴性、纯连续谱与谱测度。**
-  因 $C_c^\infty(\mathbb{R}) \subseteq \mathcal{D}(Q)$，$Q$ 稠定，且显然满足 $\langle \phi, Q\psi\rangle = \int_\mathbb{R} x\,\overline{\phi(x)}\psi(x)\,\mathrm{d} x = \langle Q\phi, \psi\rangle$（对称）。任取 $\phi \in \mathcal{D}(Q^*)$ 并记 $\eta \coloneqq Q^* \phi \in L^2(\mathbb{R})$；对一切 $\psi \in C_c^\infty(\mathbb{R})$ 有 $\int_\mathbb{R} \overline{(x\phi(x) - \eta(x))}\psi(x)\,\mathrm{d} x = 0$，故 $x\phi(x) = \eta(x)$ 几乎处处成立，从而 $x\phi \in L^2(\mathbb{R})$，即 $\phi \in \mathcal{D}(Q)$！因此 $Q = Q^*$ 自伴。
+  因 $C_c^\infty(\mathbb{R}) \subseteq \mathcal{D}(Q)$，$Q$ 稠定，且显然满足 $\langle \phi, Q\psi\rangle = \int_\mathbb{R} x\,\overline{\phi(x)}\psi(x)\,\mathrm{d} x = \langle Q\phi, \psi\rangle$（对称）。任取 $\phi \in \mathcal{D}(Q^*)$ 并记 $\eta \coloneqq Q^* \phi \in L^2(\mathbb{R})$；对一切 $\psi \in C_c^\infty(\mathbb{R})$ 有 $\int_\mathbb{R} \overline{(x\phi(x) - \eta(x))}\psi(x)\,\mathrm{d} x = 0$，故 $x\phi(x) = \eta(x)$ 几乎处处成立，从而 $x\phi \in L^2(\mathbb{R})$，即 $\phi \in \mathcal{D}(Q)$。因此 $Q = Q^*$ 自伴。
 
   若 $Q\psi = \lambda\psi$，则 $(x - \lambda)\psi(x) = 0$ a.e.，因单点集 $\{\lambda\}$ 零测故 $\psi = 0$ a.e.，从而 $\sigma_p(Q) = \emptyset$。由命题 12.11 知 $\sigma_r(Q) = \emptyset$ 且 $\sigma(Q) \subseteq \mathbb{R}$。对任意 $\lambda \in \mathbb{R}$，构造归一化集中波包 $\psi_n \coloneqq \sqrt{n/2}\,\mathbf{1}_{[\lambda - 1/n, \lambda + 1/n]} \in \mathcal{D}(Q)$，有 $\|\psi_n\|_2 = 1$ 而 $\|(Q - \lambda I)\psi_n\|_2 \le 1/n \to 0$，故 $Q - \lambda I$ 无有界逆，即 $\sigma(Q) = \sigma_c(Q) = \mathbb{R}$。易验其投影值测度即为指示函数乘法 $(E(\Delta)\psi)(x) = \mathbf{1}_\Delta(x)\psi(x)$，对应 Stone 酉群为 $(e^{-itQ}\psi)(x) = e^{-itx}\psi(x)$。
 
@@ -1799,7 +1799,7 @@ $$
 A + B \pm i\mu I = \bigl(I + B(A \pm i\mu I)^{-1}\bigr)(A \pm i\mu I).
 $$
 
-  因为 $A \pm i\mu I : \mathcal{D}(A) \to H$ 与 $I + K_\pm : H \to H$ 均为满射，故 $\operatorname{ran}(A + B \pm i\mu I) = H$。由与定理 12.9(1) 相同的自伴基本判准（将 $i$ 伸缩为 $i\mu$，亦即检验 $y \in \mathcal{D}(T^*)$ 必属 $\mathcal{D}(A)$），立得 $A + B$ 在 $\mathcal{D}(A)$ 上自伴！
+  因为 $A \pm i\mu I : \mathcal{D}(A) \to H$ 与 $I + K_\pm : H \to H$ 均为满射，故 $\operatorname{ran}(A + B \pm i\mu I) = H$。由与定理 12.9(1) 相同的自伴基本判准（将 $i$ 伸缩为 $i\mu$，亦即检验 $y \in \mathcal{D}(T^*)$ 必属 $\mathcal{D}(A)$），立得 $A + B$ 在 $\mathcal{D}(A)$ 上自伴。
 
 **12.6.** 完整可运行的 Python 数值实验脚本如下：
 
@@ -1866,13 +1866,13 @@ $$
 
   故 $\|\Phi(a)\|_B \le \|a\|_A$（自动压缩）。
 
-  下证若 $\Phi$ 单射则必等距：只需证对所有自伴元 $h = h^* \in A$ 有 $\|\Phi(h)\|_B = \|h\|_A$（一般元再用 $\|\Phi(a)\|_B^2 = \|\Phi(a^* a)\|_B = \|a^* a\|_A = \|a\|_A^2$）。反证：若某自伴元 $h$ 满足 $\|\Phi(h)\|_B < \|h\|_A$，则因谱半径等于范数，紧子集 $\sigma_B(\Phi(h))$ 严格真含于 $\sigma_A(h)$！选取非零连续函数 $f \in C(\sigma_A(h))$ 使其在 $\sigma_B(\Phi(h))$ 上恒为零，但在 $\sigma_A(h) \setminus \sigma_B(\Phi(h))$ 某点处非零。由连续函数演算（推论 13.4），$f(h) \neq 0$；另一方面，取多项式列 $p_n \to f$ 一致收敛于 $\sigma_A(h)$，因 $\Phi$ 连续且保多项式，有 $\Phi(f(h)) = \lim \Phi(p_n(h)) = \lim p_n(\Phi(h)) = f(\Phi(h)) = 0$，与 $\Phi$ 单射矛盾！故 $\Phi$ 必等距。
+  下证若 $\Phi$ 单射则必等距：只需证对所有自伴元 $h = h^* \in A$ 有 $\|\Phi(h)\|_B = \|h\|_A$（一般元再用 $\|\Phi(a)\|_B^2 = \|\Phi(a^* a)\|_B = \|a^* a\|_A = \|a\|_A^2$）。反证：若某自伴元 $h$ 满足 $\|\Phi(h)\|_B < \|h\|_A$，则因谱半径等于范数，紧子集 $\sigma_B(\Phi(h))$ 严格真含于 $\sigma_A(h)$。选取非零连续函数 $f \in C(\sigma_A(h))$ 使其在 $\sigma_B(\Phi(h))$ 上恒为零，但在 $\sigma_A(h) \setminus \sigma_B(\Phi(h))$ 某点处非零。由连续函数演算（推论 13.4），$f(h) \neq 0$；另一方面，取多项式列 $p_n \to f$ 一致收敛于 $\sigma_A(h)$，因 $\Phi$ 连续且保多项式，有 $\Phi(f(h)) = \lim \Phi(p_n(h)) = \lim p_n(\Phi(h)) = f(\Phi(h)) = 0$，与 $\Phi$ 单射矛盾。故 $\Phi$ 必等距。
 
 **13.2.** 令单位右移序列 $u \coloneqq \delta_1 \in \ell^1(\mathbb{Z})$，其在卷积下可逆（逆元 $u^{-1} = \delta_{-1}$），且 $\|u\|_1 = \|u^{-1}\|_1 = 1$。任一 $f \in \ell^1(\mathbb{Z})$ 均按 $\ell^1$-范数绝对收敛地展开为 $f = \sum_{n\in\mathbb{Z}} f(n) u^n$。
 
   任取特征标 $\chi \in \Delta(\ell^1(\mathbb{Z}))$，令 $z \coloneqq \chi(u) \in \mathbb{C}$。因 $\|\chi\| = 1$，既有 $|z| = |\chi(u)| \le \|u\|_1 = 1$，又有 $|z|^{-1} = |\chi(u^{-1})| \le \|u^{-1}\|_1 = 1$，故必有 $|z| = 1$（即 $z \in S^1$），再由连续性立得 $\chi(f) = \sum_{n\in\mathbb{Z}} f(n) z^n$。反之对每个 $z \in S^1$，$\chi_z(f) \coloneqq \sum_{n\in\mathbb{Z}} f(n) z^n$ 显然是 $\Delta(\ell^1(\mathbb{Z}))$ 中的非零代数同态。映射 $\Psi : \Delta(\ell^1(\mathbb{Z})) \to S^1,\, \chi \mapsto \chi(u)$ 是从紧致空间到 Hausdorff 空间的连续双射，故为同胚（见习题 2.1），且在此等同下 Gelfand 变换即为 $\widehat{f}(z) = \sum_{n\in\mathbb{Z}} f(n) z^n$。
 
-  **Wiener $1/f$ 定理**：若 $\widehat{f}(z) \neq 0$（$\forall z \in S^1$），则 $0 \notin \widehat{f}(\Delta(\ell^1(\mathbb{Z}))) = \sigma_{\ell^1(\mathbb{Z})}(f)$，故 $f$ 在 $\ell^1(\mathbb{Z})$ 中可逆！即存在 $g \in \ell^1(\mathbb{Z})$ 使 $f * g = \delta_0$，取 Gelfand 变换立得 $\widehat{g}(z) = 1/\widehat{f}(z)$，亦即 $1/\widehat{f}$ 展开为绝对收敛的 Fourier 级数 $\sum_{n\in\mathbb{Z}} g(n) z^n$！
+  **Wiener $1/f$ 定理**：若 $\widehat{f}(z) \neq 0$（$\forall z \in S^1$），则 $0 \notin \widehat{f}(\Delta(\ell^1(\mathbb{Z}))) = \sigma_{\ell^1(\mathbb{Z})}(f)$，故 $f$ 在 $\ell^1(\mathbb{Z})$ 中可逆。即存在 $g \in \ell^1(\mathbb{Z})$ 使 $f * g = \delta_0$，取 Gelfand 变换立得 $\widehat{g}(z) = 1/\widehat{f}(z)$，亦即 $1/\widehat{f}$ 展开为绝对收敛的 Fourier 级数 $\sum_{n\in\mathbb{Z}} g(n) z^n$。
 
 **13.3.** **(a) 交换情形 $A = C(K)$、$\omega_\mu(f) = \int_K f\,\mathrm{d}\mu$。**
   左核理想为 $N_{\omega_\mu} = \{f \in C(K) \mid \int_K |f|^2\,\mathrm{d}\mu = 0\} = \{f \in C(K) \mid f = 0\;\mu\text{-a.e.}\}$。商空间 $C(K)/N_{\omega_\mu}$ 上的内积 $\langle [f], [g]\rangle = \int_K \bar{f} g\,\mathrm{d}\mu$ 恰为 $L^2(K, \mu)$ 内积；因连续函数在 Radon 测度空间 $L^2(K, \mu)$ 中稠密，完备化即得 $\mathcal{H}_{\omega_\mu} = L^2(K, \mu)$。左乘表示即为函数乘法算子 $(\pi_{\omega_\mu}(f) u)(x) = f(x) u(x)$，循环向量为常函数 $\Omega_{\omega_\mu} = \mathbf{1}$。
@@ -1897,7 +1897,7 @@ c^2 \mu(E_c) &\le \int_{E_c} |g(x)|^2\,\mathrm{d} x = \|g \mathbf{1}_{E_c}\|_2^2
 \end{aligned}
 $$
 
-  因 $c^2 > \|T\|^2$，只能有 $\mu(E_c) = 0$！由 $c > \|T\|$ 任意性，得 $\|g\|_\infty \le \|T\| < \infty$，从而 $M_g \in M$ 是有界算子。最后，有界算子 $T$ 与 $M_g$ 在 $L^2([0,1])$ 的稠密子空间 $L^\infty([0,1])$ 上处处相等，故 $T = M_g \in M$。因此 $M' = M$，进而 $M'' = M' = M$ 为交换 von Neumann 代数。
+  因 $c^2 > \|T\|^2$，只能有 $\mu(E_c) = 0$。由 $c > \|T\|$ 任意性，得 $\|g\|_\infty \le \|T\| < \infty$，从而 $M_g \in M$ 是有界算子。最后，有界算子 $T$ 与 $M_g$ 在 $L^2([0,1])$ 的稠密子空间 $L^\infty([0,1])$ 上处处相等，故 $T = M_g \in M$。因此 $M' = M$，进而 $M'' = M' = M$ 为交换 von Neumann 代数。
 
 **13.5.** **(a) $\mathcal{B}(\ell^2(\mathbb{N}))$ 上不存在任何迹态。**
   把 $\ell^2(\mathbb{N})$ 按奇偶坐标拆成两个同构子空间，定义两个等距算子 $V_1, V_2 \in \mathcal{B}(\ell^2(\mathbb{N}))$：
@@ -1915,7 +1915,7 @@ $$
 \end{aligned}
 $$
 
-  矛盾！故 $\mathcal{B}(\ell^2(\mathbb{N}))$ 无迹态。
+  矛盾。故 $\mathcal{B}(\ell^2(\mathbb{N}))$ 无迹态。
 
   **(b) 超有限 $\mathrm{II}_1$ 型因子的唯一迹态构造。**
   对每个 $k \ge 0$，嵌入 $\iota_k : M_{2^k}(\mathbb{C}) \hookrightarrow M_{2^{k+1}}(\mathbb{C}),\, X \mapsto \operatorname{diag}(X, X)$ 是单射保单位 $*$-同态，由习题 13.1(b) 自动等距；而且归一化迹完全相容：
@@ -1928,7 +1928,7 @@ $$
 \end{aligned}
 $$
 
-  因此在递增并集 $A_0 = \bigcup_{k=0}^\infty M_{2^k}(\mathbb{C})$ 上拼成唯一良定义的正线性泛函 $\tau$，满足 $|\tau(X)| \le \|X\|$、$\tau(I) = 1$ 与 $\tau(XY) = \tau(YX)$，从而唯一连续延拓为 $A = \overline{A_0}$ 上的迹态。唯一性：任何 $A$ 上的迹态限制到每个单矩阵代数 $M_{2^k}(\mathbb{C})$ 上必为唯一归一化迹 $\tau_k$（因矩阵单位满足 $E_{ij} = [E_{i1}, E_{1j}]$ 对 $i \neq j$ 迹为零，且 $\tau(E_{ii}) = \tau(E_{i1} E_{1i}) = \tau(E_{11})$），故必在稠密子代数 $A_0$ 及全空间 $A$ 上等于 $\tau$。在 GNS 表示下，向量态 $\tau(T) = \langle \Omega_\tau, T\Omega_\tau\rangle$ 给出了强闭包 $R \coloneqq \pi_\tau(A)''$ 上的忠实正规迹态（故 $I$ 为有限投影）；由迹唯一性可得中心平凡 $Z(R) = \mathbb{C} I$（若存在非平凡中心投影 $p \in Z(R)$，则 $\tau_p(X) = \tau(pX)/\tau(p)$ 将诱导 $A$ 上不同于 $\tau$ 的迹态，矛盾！）；又对任意二进有理数 $m/2^k \in [0, 1]$，$M_{2^k}(\mathbb{C})$ 中均含迹为 $m/2^k$ 的投影，取递增强极限即得投影迹像集布满整个连续闭区间 $[0, 1]$ 且无极小投影，故 $R$ 是典范的 $\mathrm{II}_1$ 型因子！
+  因此在递增并集 $A_0 = \bigcup_{k=0}^\infty M_{2^k}(\mathbb{C})$ 上拼成唯一良定义的正线性泛函 $\tau$，满足 $|\tau(X)| \le \|X\|$、$\tau(I) = 1$ 与 $\tau(XY) = \tau(YX)$，从而唯一连续延拓为 $A = \overline{A_0}$ 上的迹态。唯一性：任何 $A$ 上的迹态限制到每个单矩阵代数 $M_{2^k}(\mathbb{C})$ 上必为唯一归一化迹 $\tau_k$（因矩阵单位满足 $E_{ij} = [E_{i1}, E_{1j}]$ 对 $i \neq j$ 迹为零，且 $\tau(E_{ii}) = \tau(E_{i1} E_{1i}) = \tau(E_{11})$），故必在稠密子代数 $A_0$ 及全空间 $A$ 上等于 $\tau$。在 GNS 表示下，向量态 $\tau(T) = \langle \Omega_\tau, T\Omega_\tau\rangle$ 给出了强闭包 $R \coloneqq \pi_\tau(A)''$ 上的忠实正规迹态（故 $I$ 为有限投影）；由迹唯一性可得中心平凡 $Z(R) = \mathbb{C} I$（若存在非平凡中心投影 $p \in Z(R)$，则 $0 < \tau(p) < 1$，且 $\tau_p(X) = \tau(p\,\pi_\tau(X))/\tau(p)$ 给出 $A$ 上的迹态，由唯一性得 $\tau(p\,\pi_\tau(X)) = \tau(p)\tau(\pi_\tau(X))$，按 SOT 连续性延拓至 $R$ 并取 $T = p$ 得 $\tau(p) = \tau(p)^2$，矛盾）；又对任意二进有理数 $m/2^k \in [0, 1]$，$M_{2^k}(\mathbb{C})$ 中均含迹为 $m/2^k$ 的投影，取递增强极限即得投影迹像集布满整个连续闭区间 $[0, 1]$ 且无极小投影，故 $R$ 是 $\mathrm{II}_1$ 型因子。
 
 **13.6.** 完整可运行的 Python 数值实验脚本如下：
 
@@ -1943,7 +1943,7 @@ def commutant_basis(mats: list, tol: float = 1e-11) -> list:
     L = np.vstack(blocks)
     _, s, vh = np.linalg.svd(L)
     rank = int(np.sum(s > tol))
-    return [v.reshape((n, n), order="F") for v in vh[rank:]]
+    return [v.conj().reshape((n, n), order="F") for v in vh[rank:]]
 
 def demo_double_commutant_and_shifts() -> None:
     # M = {diag(A, A, b) : A in M2(C), b in C}, 复维数为 5
@@ -1990,7 +1990,7 @@ if __name__ == "__main__":
     demo_double_commutant_and_shifts()
 ```
 
-  数值结果确认：$\dim M = \dim M' = \dim M'' = 5$ 且 $M''$ 与 $M$ 的子空间正交投影残差仅 $5.32\times 10^{-16}$（精确验证双交换子定理）；同时在截断移位实验中，$\|(S^\top)^k x\|_2$ 由 $0.40998$ 迅速衰减至 $0.01016$（SOT 趋零），而 $\|S^k x\|_2$ 恒维持在 $1.00000$（SOT 不收敛），但 $|\langle y, S^k x\rangle|$ 从 $0.48335$ 骤降至 $0.01240$（WOT 趋零），与理论完全吻合。
+  数值结果确认：$\dim M = \dim M' = \dim M'' = 5$ 且 $M''$ 与 $M$ 的子空间正交投影残差仅 $5.32\times 10^{-16}$（精确验证双交换子定理）；同时在截断移位实验中，$\|(S^\top)^k x\|_2$ 由 $0.40998$ 迅速衰减至 $0.01016$（SOT 趋零），而 $\|S^k x\|_2$ 保持在 $1.00000$（SOT 不收敛），但 $|\langle y, S^k x\rangle|$ 从 $0.48335$ 降至 $0.01240$（WOT 趋零），与理论完全吻合。
 
 }{}
 \IfFileExists{chapters/_sol_14_16.tex}{
@@ -2030,11 +2030,11 @@ $$
 \lambda \int_0^1 u(x)^2\,\mathrm{d} x = u(1)^2 + \int_0^1 u'(x)^2\,\mathrm{d} x \ge 0.
 $$
 
-  若 $\lambda = 0$，则必有 $u'(x) \equiv 0$，结合 $u(0) = 0$ 迫使 $u \equiv 0$，矛盾！故所有特征值必严格满足 $\lambda > 0$。
+  若 $\lambda = 0$，则必有 $u'(x) \equiv 0$，结合 $u(0) = 0$ 迫使 $u \equiv 0$，矛盾。故所有特征值必严格满足 $\lambda > 0$。
 
   **(b) 超越方程与渐近公式。** 令 $k = \sqrt{\lambda} > 0$。方程 $-u'' = k^2 u$ 满足 $u(0) = 0$ 的非零通解为 $u(x) = C\sin(kx)$（$C \neq 0$）。代入右端 Robin 条件 $u'(1) + u(1) = 0$ 得 $k\cos k + \sin k = 0$。注意若 $\cos k = 0$ 则 $\sin k = \pm 1 \neq 0$ 不满足方程，故 $\cos k \neq 0$，两边除 $\cos k$ 得超越方程 $\tan k = -k$，即 $\tan\sqrt{\lambda} = -\sqrt{\lambda}$。
 
-  考察 $y = \tan k$ 与直线 $y = -k$ 在区间 $I_n \coloneqq \bigl((n - \frac{1}{2})\pi,\; n\pi\bigr)$（$n \ge 1$）上的交点：在每个 $I_n$ 上 $\tan k$ 从 $-\infty$ 严格单调递增至 $0$，而 $-k < 0$ 严格递减，故每支区间内有且仅有唯一根 $k_n \in \bigl((n-\frac{1}{2})\pi, n\pi\bigr)$。记 $k_n = (n - \frac{1}{2})\pi + \delta_n$（$\delta_n \in (0, \frac{\pi}{2})$），则 $-\cot\delta_n = \tan k_n = -k_n \implies \tan\delta_n = \frac{1}{k_n} \in \bigl(0, \frac{1}{(n-1/2)\pi}\bigr)$，因此 $\delta_n = \frac{1}{(n-1/2)\pi} + O(n^{-3})$！平方即得
+  考察 $y = \tan k$ 与直线 $y = -k$ 在区间 $I_n \coloneqq \bigl((n - \frac{1}{2})\pi,\; n\pi\bigr)$（$n \ge 1$）上的交点：在每个 $I_n$ 上 $\tan k$ 从 $-\infty$ 严格单调递增至 $0$，而 $-k < 0$ 严格递减，故每支区间内有且仅有唯一根 $k_n \in \bigl((n-\frac{1}{2})\pi, n\pi\bigr)$。记 $k_n = (n - \frac{1}{2})\pi + \delta_n$（$\delta_n \in (0, \frac{\pi}{2})$），则 $-\cot\delta_n = \tan k_n = -k_n \implies \tan\delta_n = \frac{1}{k_n} \in \bigl(0, \frac{1}{(n-1/2)\pi}\bigr)$，因此 $\delta_n = \frac{1}{(n-1/2)\pi} + O(n^{-3})$。平方即得
   
 $$
 \begin{aligned}
@@ -2045,7 +2045,7 @@ $$
 
 **14.3.** 改写方程为一阶平面自治系统 $x' = v,\; v' = -g(v) - h(x)$，显然 $(0, 0)$ 为唯一平衡点（$v = 0 \implies h(x) = 0 \implies x = 0$）。考察能量函数 $V(x, v) \coloneqq \frac{1}{2}v^2 + H(x) \in C^2(\mathbb{R}^2)$：
   
-1. **全局正定性与径向无界性**：因 $x h(x) > 0$（$x \neq 0$），$H(0) = 0$ 且对一切 $x \neq 0$ 有 $H(x) > 0$；故 $V(0, 0) = 0$ 且在 $\mathbb{R}^2 \setminus \{(0, 0)\}$ 上严格 $V > 0$。同时由 $\lim_{|x|\to\infty} H(x) = +\infty$ 知，对任意 $c > 0$，下水平集 $\Omega_c \coloneqq \{(x, v) \in \mathbb{R}^2 \mid V(x, v) \le c\}$ 均是紧集！
+1. **全局正定性与径向无界性**：因 $x h(x) > 0$（$x \neq 0$），$H(0) = 0$ 且对一切 $x \neq 0$ 有 $H(x) > 0$；故 $V(0, 0) = 0$ 且在 $\mathbb{R}^2 \setminus \{(0, 0)\}$ 上严格 $V > 0$。同时由 $\lim_{|x|\to\infty} H(x) = +\infty$ 知，对任意 $c > 0$，下水平集 $\Omega_c \coloneqq \{(x, v) \in \mathbb{R}^2 \mid V(x, v) \le c\}$ 均是紧集。
 2. **轨道导数半负定**：沿轨线直接求导得
     
 $$
@@ -2053,7 +2053,7 @@ $$
 $$
 
     故由定理 14.9(1)，原点 Lyapunov 稳定，且任一初值 $(x_0, v_0)$ 均留于紧正不变集 $\Omega_{V(x_0, v_0)}$ 内，正半轨全局存在且有界。
-3. **LaSalle 不变性原理锁定全局吸引**：零耗散集为 $E = \{(x, v) \mid \dot{V}(x, v) = 0\} = \{(x, 0) \mid x \in \mathbb{R}\}$。设 $(x(t), v(t))$ 是一条完全滞留于 $E$ 内的不变轨线，则 $v(t) \equiv 0$，从而 $0 \equiv v'(t) = -g(0) - h(x(t)) = -h(x(t))$（注意 $g$ 连续且 $v g(v) > 0$ 必有 $g(0) = 0$）。由 $x h(x) > 0$（$x \neq 0$）迫使 $x(t) \equiv 0$！因此 $E$ 中最大不变子集仅为单点 $\{(0, 0)\}$。由注 14.10 的 LaSalle 原理，任意轨线均满足 $(x(t), v(t)) \to (0, 0)$（$t \to +\infty$），故原点全局渐近稳定。
+3. **LaSalle 不变性原理证明全局吸引**：零耗散集为 $E = \{(x, v) \mid \dot{V}(x, v) = 0\} = \{(x, 0) \mid x \in \mathbb{R}\}$。设 $(x(t), v(t))$ 是一条完全滞留于 $E$ 内的不变轨线，则 $v(t) \equiv 0$，从而 $0 \equiv v'(t) = -g(0) - h(x(t)) = -h(x(t))$（注意 $g$ 连续且 $v g(v) > 0$ 必有 $g(0) = 0$）。由 $x h(x) > 0$（$x \neq 0$）迫使 $x(t) \equiv 0$。因此 $E$ 中最大不变子集仅为单点 $\{(0, 0)\}$。由注 14.10 的 LaSalle 原理，任意轨线均满足 $(x(t), v(t)) \to (0, 0)$（$t \to +\infty$），故原点全局渐近稳定。
 
 **14.4.** **(a) Bendixson 判准。** 反证假设存在非常值周期轨道 $\gamma \subset U$（简单闭曲线）。因 $U$ 单连通，$\gamma$ 所围有界闭区域 $D$ 完全含于 $U$ 内。对向量场 $f = (P, Q)$ 沿 $\gamma$ 运用平面 Green 公式（$f$ 切于 $\gamma$，故 $P\,\mathrm{d} y - Q\,\mathrm{d} x = (P Q - Q P)\,\mathrm{d} t \equiv 0$）：
   
@@ -2061,7 +2061,7 @@ $$
 \iint_D \operatorname{div} f\,\mathrm{d} x\,\mathrm{d} y = \oint_{\partial D} \bigl(P\,\mathrm{d} y - Q\,\mathrm{d} x\bigr) = 0.
 $$
 
-  然而 $\operatorname{div} f$ 在非空开域 $\operatorname{int}(D)$ 上严格保号，二重积分必严格非零，矛盾！对系统 $x' = y,\; y' = -x - (1 + x^2)y$，在全平面 $\mathbb{R}^2$ 上算得 $\operatorname{div} f(x, y) = 0 - (1 + x^2) \le -1 < 0$ 恒严格负，故绝无非常值周期轨道（无极限环）。
+  然而 $\operatorname{div} f$ 在非空开域 $\operatorname{int}(D)$ 上严格保号，二重积分必严格非零，矛盾。对系统 $x' = y,\; y' = -x - (1 + x^2)y$，在全平面 $\mathbb{R}^2$ 上算得 $\operatorname{div} f(x, y) = 0 - (1 + x^2) \le -1 < 0$ 恒严格负，故不存在非常值周期轨道（无极限环）。
 
   **(b) 极坐标求解超临界 Hopf 分岔。** 令 $x = r\cos\theta,\; y = r\sin\theta$，则 $r r' = x x' + y y' = \mu(x^2+y^2) - (x^2+y^2)^2 = \mu r^2 - r^4$，而 $r^2 \theta' = x y' - y x' = x^2 + y^2 = r^2$。故极坐标精确方程为
   
@@ -2086,7 +2086,7 @@ $$
   **(b)** 两个 Floquet 乘子 $\mu_1, \mu_2$ 满足 $\mu_1 + \mu_2 = \Delta$ 且 $\mu_1 \mu_2 = 1$：
   
 - **情形 $|\Delta| > 2$**：判别式 $\Delta^2 - 4 > 0$，故 $\mu_1, \mu_2$ 为互异实数且 $\mu_1\mu_2 = 1$，从而必有一个乘子满足 $|\mu_1| > 1$（另一乘子 $|\mu_2| = |\mu_1|^{-1} < 1$）。取对应特征向量 $v_1 \neq 0$（$M v_1 = \mu_1 v_1$），则初值 $x(0) = v_1$ 的解满足 $x(kT) = \Phi(kT)v_1 = M^k v_1 = \mu_1^k v_1$，故 $\|x(kT)\| = |\mu_1|^k \|v_1\| \to +\infty$（指数增长失稳）。
-- **情形 $|\Delta| < 2$**：判别式 $\Delta^2 - 4 < 0$，故两乘子为共轭非实复数 $\mu_{1,2} = \frac{\Delta \pm i\sqrt{4 - \Delta^2}}{2} = e^{\pm i\theta}$（$\theta = \arccos(\Delta/2) \in (0, \pi)$），互不相等！因此 $M$ 在 $\mathbb{C}^2$ 上可对角化：$M = S\operatorname{diag}(e^{i\theta}, e^{-i\theta})S^{-1}$。取常矩阵 $B = S\operatorname{diag}(i\theta/T, -i\theta/T)S^{-1}$，由 Floquet 定理（定理 14.2）得 $\Phi(t) = P(t)e^{tB}$，其中 $P(t)$ 连续 $T$-周期从而全局有界，且 $\|e^{tB}\| \le \|S\|\,\|S^{-1}\|$ 对一切 $t \in \mathbb{R}$ 一致有界！故一切解 $x(t) = \Phi(t)x_0$ 在全实轴 $\mathbb{R}$ 上均一致有界。
+- **情形 $|\Delta| < 2$**：判别式 $\Delta^2 - 4 < 0$，故两乘子为共轭非实复数 $\mu_{1,2} = \frac{\Delta \pm i\sqrt{4 - \Delta^2}}{2} = e^{\pm i\theta}$（$\theta = \arccos(\Delta/2) \in (0, \pi)$），互不相等。因此 $M$ 在 $\mathbb{C}^2$ 上可对角化：$M = S\operatorname{diag}(e^{i\theta}, e^{-i\theta})S^{-1}$。取常矩阵 $B = S\operatorname{diag}(i\theta/T, -i\theta/T)S^{-1}$，由 Floquet 定理（定理 14.2）得 $\Phi(t) = P(t)e^{tB}$，其中 $P(t)$ 连续 $T$-周期从而全局有界，且 $\|e^{tB}\| \le \|S\|\,\|S^{-1}\|$ 对一切 $t \in \mathbb{R}$ 一致有界。故一切解 $x(t) = \Phi(t)x_0$ 在全实轴 $\mathbb{R}$ 上均一致有界。
 
 **14.6.** 下面给出完整的 Python 验证代码：
 
@@ -2146,14 +2146,14 @@ $$
 
   注意 $\alpha < \frac{n-p}{p}$ 自动蕴含 $\alpha p < n - p < n$，故 $u \in L^p(B_1(0))$ 亦自动成立。
 
-  最后验证 $\nabla u$ 确为**整个球** $B_1(0)$ 上的弱导数（原点不产生 Dirac 奇性！）：任取 $\varphi \in C_c^\infty(B_1(0))$，在挖去小球 $B_\varepsilon(0)$ 的区域上应用散度定理：
+  最后验证 $\nabla u$ 确为**整个球** $B_1(0)$ 上的弱导数（原点不产生奇性分布）：任取 $\varphi \in C_c^\infty(B_1(0))$，在挖去小球 $B_\varepsilon(0)$ 的区域上应用散度定理：
   
 $$
 \int_{B_1 \setminus B_\varepsilon} u\,\partial_i \varphi\,\mathrm{d} x
     = -\int_{B_1 \setminus B_\varepsilon} (\partial_i u)\,\varphi\,\mathrm{d} x - \int_{\partial B_\varepsilon} u\,\varphi\,\frac{x_i}{\varepsilon}\,\mathrm{d} S.
 $$
 
-  估算球面边界项：$\left|\int_{\partial B_\varepsilon} u\varphi\frac{x_i}{\varepsilon}\,\mathrm{d} S\right| \le \|\varphi\|_\infty \omega_{n-1} \varepsilon^{n - 1 - \alpha}$。因为 $\alpha < \frac{n-p}{p} \le n - 1$（$p \ge 1$），有 $n - 1 - \alpha > 0$，故令 $\varepsilon \to 0^+$ 时边界项趋于零！由控制收敛定理即证 $D_i u = -\alpha x_i |x|^{-\alpha-2} \in L^p(B_1)$，即 $u \in W^{1,p}(B_1)$ 当且仅当 $\alpha < \frac{n-p}{p}$。当 $1 \le p < n$ 时 $\frac{n-p}{p} > 0$，任取 $\alpha \in (0, \frac{n-p}{p})$ 即得无界的 $W^{1,p}$ 函数。
+  估算球面边界项：$\left|\int_{\partial B_\varepsilon} u\varphi\frac{x_i}{\varepsilon}\,\mathrm{d} S\right| \le \|\varphi\|_\infty \omega_{n-1} \varepsilon^{n - 1 - \alpha}$。因为 $\alpha < \frac{n-p}{p} \le n - 1$（$p \ge 1$），有 $n - 1 - \alpha > 0$，故令 $\varepsilon \to 0^+$ 时边界项趋于零。由控制收敛定理即证 $D_i u = -\alpha x_i |x|^{-\alpha-2} \in L^p(B_1)$，即 $u \in W^{1,p}(B_1)$ 当且仅当 $\alpha < \frac{n-p}{p}$。当 $1 \le p < n$ 时 $\frac{n-p}{p} > 0$，任取 $\alpha \in (0, \frac{n-p}{p})$ 即得无界的 $W^{1,p}$ 函数。
 
 **15.2.** **(a) 一维 Hölder 嵌入。** 由定理 15.4 先对 $u \in C^\infty((0, 1)) \cap H^1(0, 1)$ 证明：对任意 $0 < y < x < 1$，微积分基本定理与 Cauchy–Schwarz 给出
   
@@ -2181,7 +2181,7 @@ $$
     = \frac{1}{r(1 + r)\ln(1 + r^{-1})} \le \frac{1}{r \ln(1/r)}.
 $$
 
-  转入球坐标计算 $L^n$ 积分（关键在于 $n \ge 2$ 时 $r^{-n}\cdot r^{n-1} = r^{-1}$！）：
+  转入球坐标计算 $L^n$ 积分（关键在于 $n \ge 2$ 时 $r^{-n}\cdot r^{n-1} = r^{-1}$）：
   
 $$
 \int_{B_{1/2}(0)} |\nabla u|^n\,\mathrm{d} x
@@ -2190,7 +2190,7 @@ $$
     = \frac{\omega_{n-1}}{(n - 1)(\ln 2)^{n-1}} < \infty
 $$
 
-  （做代换 $s = \ln(1/r),\; \mathrm{d} s = -\mathrm{d} r/r$，因 $n \ge 2$ 故 $\int s^{-n}\,\mathrm{d} s$ 收敛！）。最后检验弱导数在原点无奇性：在挖去 $B_\varepsilon(0)$ 上分部积分产生的球面边界项受控于 $\varepsilon^{n-1} \ln\ln(1 + \varepsilon^{-1}) \to 0$（因 $n \ge 2$），故 $u \in W^{1,n}(B_{1/2}(0)) \setminus L^\infty(B_{1/2}(0))$。
+  （做代换 $s = \ln(1/r),\; \mathrm{d} s = -\mathrm{d} r/r$，因 $n \ge 2$ 故 $\int s^{-n}\,\mathrm{d} s$ 收敛）。最后检验弱导数在原点无奇性：在挖去 $B_\varepsilon(0)$ 上分部积分产生的球面边界项受控于 $\varepsilon^{n-1} \ln\ln(1 + \varepsilon^{-1}) \to 0$（因 $n \ge 2$），故 $u \in W^{1,n}(B_{1/2}(0)) \setminus L^\infty(B_{1/2}(0))$。
 
 **15.4.** 设 $X \coloneqq W_0^{1,p}(\Omega)$（$1 < p < \infty$），由定理 15.3 知 $X$ 为**自反 Banach 空间**，且由 Poincaré 不等式（定理 15.8）可用 $\|\nabla u\|_{L^p}$ 作为等价范数。逐条核验定理 15.10 条件：
   
@@ -2200,16 +2200,16 @@ $$
 J(u) \ge \frac{1}{p}\|\nabla u\|_p^p - C_P\|f\|_{p'}\|\nabla u\|_p
       \ge \frac{1}{2p}\|\nabla u\|_p^p - C\|f\|_{p'}^{p'} \xrightarrow{\|\nabla u\|_p \to \infty} +\infty.
 $$
-2. **严格凸性与弱下半连续性**：因为 $1 < p < \infty$，标量函数 $\xi \mapsto \frac{1}{p}|\xi|^p$ 严格凸，故 $J$ 在 $X$ 上严格凸且强连续。由 Mazur 引理，强连续凸泛函必弱序列下半连续！
+2. **严格凸性与弱下半连续性**：因为 $1 < p < \infty$，标量函数 $\xi \mapsto \frac{1}{p}|\xi|^p$ 严格凸，故 $J$ 在 $X$ 上严格凸且强连续。由 Mazur 引理，强连续凸泛函必弱序列下半连续。
 
-  按定理 15.10，$J$ 在 $W_0^{1,p}(\Omega)$ 上存在全局极小元 $u^*$；再由严格凸性立得 $u^*$ **唯一**！对任意 $v \in W_0^{1,p}(\Omega)$，因 $t \mapsto \frac{1}{p}|\nabla u^* + t\nabla v|^p$ 的导数被 $C(|\nabla u^*|^{p-1} + |\nabla v|^{p-1})|\nabla v| \in L^1(\Omega)$ 控制，由控制收敛定理允许积分号下求导，得
+  按定理 15.10，$J$ 在 $W_0^{1,p}(\Omega)$ 上存在全局极小元 $u^*$；再由严格凸性即得 $u^*$ **唯一**。对任意 $v \in W_0^{1,p}(\Omega)$，因 $t \mapsto \frac{1}{p}|\nabla u^* + t\nabla v|^p$ 的导数被 $C(|\nabla u^*|^{p-1} + |\nabla v|^{p-1})|\nabla v| \in L^1(\Omega)$ 控制，由控制收敛定理允许积分号下求导，得
   
 $$
 0 = \left.\frac{\mathrm{d}}{\mathrm{d} t}\right|_{t=0} J(u^* + tv)
     = \int_\Omega |\nabla u^*|^{p-2} \nabla u^* \cdot \nabla v\,\mathrm{d} x - \int_\Omega f v\,\mathrm{d} x,
 $$
 
-  此即非线性 $p$-Laplace 方程 $-\nabla\cdot(|\nabla u|^{p-2}\nabla u) = f$ 的弱形式！
+  此即非线性 $p$-Laplace 方程 $-\nabla\cdot(|\nabla u|^{p-2}\nabla u) = f$ 的弱形式。
 
 **15.5.** **第一步：证明精确不等式。** 由密度只需对 $u \in C_c^1(\mathbb{R})$ 证明（实值与复值同理，以下对实值写出，复值仅加绝对值）。对任意 $x \in \mathbb{R}$，分别从 $-\infty$ 与 $+\infty$ 积分 $(u^2)' = 2 u u'$：
   
@@ -2239,7 +2239,7 @@ $$
     \|u'\|_{L^2(\mathbb{R})}^2 = 2\alpha^2 \int_0^\infty e^{-2\alpha x}\,\mathrm{d} x = \alpha,
 $$
 
-  故 $\|u\|_{L^2(\mathbb{R})}\|u'\|_{L^2(\mathbb{R})} = \alpha^{-1/2}\cdot\alpha^{1/2} = 1 = \|u\|_{L^\infty(\mathbb{R})}^2$，精确取达等号！（顺带注记：若将定义域改为半直线 $\mathbb{R}_+ = (0, \infty)$，单侧积分给出最佳常数 $2$，等号由 $e^{-\alpha x}$ 取达。）
+  故 $\|u\|_{L^2(\mathbb{R})}\|u'\|_{L^2(\mathbb{R})} = \alpha^{-1/2}\cdot\alpha^{1/2} = 1 = \|u\|_{L^\infty(\mathbb{R})}^2$，精确取达等号。（顺带注记：若将定义域改为半直线 $\mathbb{R}_+ = (0, \infty)$，单侧积分给出最佳常数 $2$，等号由 $e^{-\alpha x}$ 取达。）
 
   **第二步：标度唯一性。** 考察形式不等式 $\|u\|_{L^\infty(\mathbb{R})} \le C\|u\|_{L^2(\mathbb{R})}^\theta \|u'\|_{L^2(\mathbb{R})}^{1-\theta}$。代入伸缩函数 $u_\lambda(x) = u(\lambda x)$（$\lambda > 0$），三项范数分别伸缩为 $\|u_\lambda\|_\infty = \|u\|_\infty$、$\|u_\lambda\|_2 = \lambda^{-1/2}\|u\|_2$、$\|u_\lambda'\|_2 = \lambda^{1/2}\|u'\|_2$。两端 $\lambda$-幂次必须相等：
   
@@ -2308,7 +2308,7 @@ $$
 $$
 |B[u, v]| \le \bigl(\|A\|_\infty + \|c\|_\infty + C_T^2 \|\beta\|_{L^\infty(\partial\Omega)}\bigr)\,\|u\|_{H^1}\,\|v\|_{H^1}.
 $$
-2. **强制性**：由一致椭圆性、$c \ge c_0 > 0$ 与 $\beta \ge 0$（边界项非负！），
+2. **强制性**：由一致椭圆性、$c \ge c_0 > 0$ 与 $\beta \ge 0$（边界项非负），
     
 $$
 B[u, u] \ge \theta\|\nabla u\|_{L^2}^2 + c_0\|u\|_{L^2}^2 + \int_{\partial\Omega}\beta(Tu)^2\,\mathrm{d} S
@@ -2326,7 +2326,7 @@ u_t(x, t) &= \frac{c}{2}\bigl(g'(x+ct) - g'(x-ct)\bigr) + \frac{1}{2}\bigl(h(x+c
 \end{aligned}
 $$
 
-  定义右行波与左行波轮廓 $F_\pm(s) \coloneqq \frac{1}{2}\bigl(c g'(s) \pm h(s)\bigr)$，则两者支集均含于 $[-R, R]$，且
+  定义左行波与右行波轮廓 $F_\pm(s) \coloneqq \frac{1}{2}\bigl(c g'(s) \pm h(s)\bigr)$，则两者支集均含于 $[-R, R]$，且
   
 $$
 u_t(x, t) = F_+(x + ct) - F_-(x - ct), \qquad c u_x(x, t) = F_+(x + ct) + F_-(x - ct).
@@ -2339,7 +2339,7 @@ $$
     = -2\int_{\mathbb{R}} F_+(x + ct)\,F_-(x - ct)\,\mathrm{d} x.
 $$
 
-  观察两因子的支集：$F_+(x+ct)$ 非零仅在 $x \in [-R - ct,\, R - ct]$，而 $F_-(x-ct)$ 非零仅在 $x \in [-R + ct,\, R + ct]$。一旦 $t > R/c$，有 $R - ct < -R + ct$，两个支集彻底不相交！故交叉积分恒为零，即动能与势能严格相等；再由总能量守恒 $E(t) = E(0)$ 即知两者各占 $\frac{1}{2}E(0)$。
+  观察两因子的支集：$F_+(x+ct)$ 非零仅在 $x \in [-R - ct,\, R - ct]$，而 $F_-(x-ct)$ 非零仅在 $x \in [-R + ct,\, R + ct]$。一旦 $t > R/c$，有 $R - ct < -R + ct$，两个支集互不相交。故交叉积分恒为零，即动能与势能严格相等；再由总能量守恒 $E(t) = E(0)$ 即知两者各占 $\frac{1}{2}E(0)$。
 
 **16.3.** 置 $\tilde{x} = (x_1, x_2, 0) \in \mathbb{R}^3$，视 $h(y_1, y_2)$ 为与 $y_3$ 无关的三维函数。在半径 $R = ct$ 的球面 $\partial B_R(\tilde{x})$（面积 $4\pi R^2$）上，球面由上下两半球 $y_3 = \pm\sqrt{R^2 - |y - x|^2}$（$y = (y_1, y_2) \in B_R(x) \subset \mathbb{R}^2$）组成。每个半球的面积微元满足
   
@@ -2355,9 +2355,9 @@ t\overline{\int}_{\partial B_{ct}(\tilde{x})} h\,\mathrm{d} S
     = \frac{1}{2\pi c}\int_{B_{ct}(x)} \frac{h(y)\,\mathrm{d} y}{\sqrt{c^2 t^2 - |y - x|^2}}.
 $$
 
-  对第一项中的 $g(y)$ 做完全相同替换再求 $\partial_t$，立得二维 Poisson 波动公式！
+  对第一项中的 $g(y)$ 做完全相同替换再求 $\partial_t$，立得二维 Poisson 波动公式。
 
-  若 $g \equiv 0$ 且 $h \ge 0$ 连续紧支于 $B_a(0)$、不恒为零，则固定任意空间点 $x \in \mathbb{R}^2$，只要 $t > (|x| + a)/c$，整个支集 $B_a(0)$ 便完全落入开圆盘 $B_{ct}(x)$ 内部，被积函数处处非负且非恒零，从而 $u(x, t) \ge \frac{1}{2\pi c^2 t}\int_{\mathbb{R}^2} h(y)\,\mathrm{d} y > 0$ 对一切大时刻 $t$ 永不熄灭——二维波必定拖曳 $O(t^{-1})$ 衰减尾迹，强 Huygens 原理失效！
+  若 $g \equiv 0$ 且 $h \ge 0$ 连续紧支于 $B_a(0)$、不恒为零，则固定任意空间点 $x \in \mathbb{R}^2$，只要 $t > (|x| + a)/c$，整个支集 $B_a(0)$ 便完全落入开圆盘 $B_{ct}(x)$ 内部，被积函数处处非负且非恒零，从而 $u(x, t) \ge \frac{1}{2\pi c^2 t}\int_{\mathbb{R}^2} h(y)\,\mathrm{d} y > 0$ 对一切充分大时刻 $t$ 恒为正，表明二维波具有 $O(t^{-1})$ 衰减尾迹，强 Huygens 原理失效。
 
 **16.4.** 取指数 $r \in [1, \infty]$ 使 $1 + \frac{1}{q} = \frac{1}{r} + \frac{1}{p}$（由 $p \le q$ 知 $\frac{1}{r} = 1 - (\frac{1}{p} - \frac{1}{q}) \in [0, 1]$）。由第 6 章 Young 卷积不等式，$\|K_t * g\|_{L^q} \le \|K_t\|_{L^r}\|g\|_{L^p}$。直接计算热核的 $L^r$ 范数（当 $r < \infty$ 时作换元 $y = \sqrt{r/(4t)}\,x$）：
   
@@ -2369,7 +2369,7 @@ $$
 \end{aligned}
 $$
 
-  （利用 $r \ge 1 \implies r^{-\frac{n}{2r}} \le 1$；当 $r = \infty$ 即 $p=1, q=\infty$ 时直接有 $\|K_t\|_{L^\infty} = (4\pi t)^{-n/2}$）。即证第一式！
+  （利用 $r \ge 1 \implies r^{-\frac{n}{2r}} \le 1$；当 $r = \infty$ 即 $p=1, q=\infty$ 时直接有 $\|K_t\|_{L^\infty} = (4\pi t)^{-n/2}$）。即证第一式。
 
   再证梯度平滑界：$\nabla(K_t * g) = (\nabla K_t) * g$，由 Young 不等式 $\|\nabla e^{t\Delta} g\|_{L^p} \le \|\nabla K_t\|_{L^1}\|g\|_{L^p}$。直接换元 $z = x / (2\sqrt{t})$ 计算 $\|\nabla K_t\|_{L^1}$：
   
@@ -2382,7 +2382,7 @@ $$
 
   由此立得 $\|\nabla e^{t\Delta} g\|_{L^p(\mathbb{R}^n)} \le C_n t^{-1/2}\|g\|_{L^p(\mathbb{R}^n)}$。
 
-**16.5.** **(a) 压缩 $C_0$-半群。** 显然 $T(0) = I$，$T(t)T(s)f(x) = f(x+t+s) = T(t+s)f(x)$，且 $\|T(t)f\|_\infty = \sup_{x \ge 0}|f(x+t)| \le \|f\|_\infty$（压缩界 $\le 1$）。强连续性：因 $f \in C_0([0, \infty))$ 在无穷远处趋零，易证 $f$ 在 $[0, \infty)$ 上**一致连续**！故对任意 $\varepsilon > 0$ 存在 $\delta > 0$ 使 $0 \le t < \delta \implies \sup_{x \ge 0}|f(x+t) - f(x)| < \varepsilon$，即 $\|T(t)f - f\|_\infty \to 0$。
+**16.5.** **(a) 压缩 $C_0$-半群。** 显然 $T(0) = I$，$T(t)T(s)f(x) = f(x+t+s) = T(t+s)f(x)$，且 $\|T(t)f\|_\infty = \sup_{x \ge 0}|f(x+t)| \le \|f\|_\infty$（压缩界 $\le 1$）。强连续性：因 $f \in C_0([0, \infty))$ 在无穷远处趋零，易证 $f$ 在 $[0, \infty)$ 上**一致连续**。故对任意 $\varepsilon > 0$ 存在 $\delta > 0$ 使 $0 \le t < \delta \implies \sup_{x \ge 0}|f(x+t) - f(x)| < \varepsilon$，即 $\|T(t)f - f\|_\infty \to 0$。
 
   **(b) 无穷小生成元与精确定义域。** 若 $f \in D(A)$ 且 $Af = g \in C_0([0, \infty))$，则逐点极限表明 $f$ 处处有右导数 $f'_+(x) = g(x)$；对任意 $x \ge 0$ 积分恒等式 $T(h)f(x) - f(x) = \int_0^h T(s)g(x)\,\mathrm{d} s$（或由连续右导数蕴含经典 $C^1$ 可微）得 $f(x+h) - f(x) = \int_x^{x+h} g(s)\,\mathrm{d} s$，故 $f \in C^1([0, \infty))$ 且 $f' = g \in C_0([0, \infty))$。反之，若 $f \in C^1 \cap C_0$ 且 $f' \in C_0$，则 $f'$ 在 $[0, \infty)$ 上一致连续，由中值定理
   
@@ -2411,7 +2411,7 @@ $$
 \bigl|(R(\lambda, A)g)(x)\bigr| \le \|g\|_\infty \int_0^\infty e^{-\lambda \tau}\,\mathrm{d}\tau = \frac{1}{\lambda}\|g\|_\infty,
 $$
 
-  从而 $\|R(\lambda, A)\|_{\mathcal{B}(X)} \le \lambda^{-1}$，完美印证定理 16.9！
+  从而 $\|R(\lambda, A)\|_{\mathcal{B}(X)} \le \lambda^{-1}$，符合定理 16.9。
 
 **16.6.** 下面给出完整的 Python 验证代码：
 
@@ -2422,7 +2422,7 @@ def demo_wave_cfl() -> None:
     c, L, nx = 1.0, 2.0, 201
     x = np.linspace(-L, L, nx)
     g = np.exp(-25.0 * (x ** 2))
-    # 对比 CFL 数 nu = 0.8, 1.0 (稳定) 与 1.05 (越界炸裂)
+    # 对比 CFL 数 nu = 0.8, 1.0 (稳定) 与 1.05 (越界发散)
     for nu in [0.8, 1.0, 1.05]:
         u0 = g.copy()
         u1 = u0.copy()
@@ -2457,7 +2457,7 @@ if __name__ == "__main__":
     demo_heat_l1_linf()
 ```
 
-  运行结果验证：(a) 1D 波动跳蛙格式在 $\nu = 0.80, 1.00$ 下 120 步后振幅稳定在 $0.260$ 与 $0.500$，而仅将步长微调越界至 $\nu = 1.05$（数值依赖域窄于物理特征光锥！），振幅便飙升至 $8.73 \times 10^{15}$，剧烈发散；(b) 一维热方程实测峰值 $\|u(\cdot, t)\|_\infty$ 在 $t = 0.05, 0.20, 0.80$ 依次为 $1.18333, 0.62102, 0.31439$，始终严格低于理论界 $(4\pi t)^{-1/2}\|g\|_{L^1}$（$1.26280, 0.63140, 0.31570$），且随时间增大迅速渐近贴合该最优常数！
+  运行结果验证：(a) 1D 波动跳蛙格式在 $\nu = 0.80, 1.00$ 下 120 步后振幅稳定在 $0.260$ 与 $0.500$，而仅将步长越界至 $\nu = 1.05$（数值依赖域窄于物理特征光锥），振幅便增至 $8.73 \times 10^{15}$，迅速发散；(b) 一维热方程实测峰值 $\|u(\cdot, t)\|_\infty$ 在 $t = 0.05, 0.20, 0.80$ 依次为 $1.18333, 0.62102, 0.31439$，始终严格低于理论界 $(4\pi t)^{-1/2}\|g\|_{L^1}$（$1.26280, 0.63140, 0.31570$），且随时间增大迅速渐近贴合该最优常数。
 
 }{}
 \IfFileExists{chapters/_sol_17_18.tex}{
@@ -2521,7 +2521,7 @@ $$
 \end{aligned}
 $$
 
-  因此在分布意义下精确成立 $\partial_t\eta(u) + \partial_x q(u) = -\frac{1}{12}(u_L - u_R)^3\,\delta(x - st) < 0$（激波严格耗散动能！）。而在稀疏波情形 $u_L \le u_R$ 下，$u$ 连续且分段 $C^1$，跨过扇形边界 $x = u_L t, u_R t$ 无跳跃项，且各分片内逐点有 $\eta(u)_t + q(u)_x = u(u_t + u u_x) = 0$，故分布熵产生率恒为零。
+  因此在分布意义下精确成立 $\partial_t\eta(u) + \partial_x q(u) = -\frac{1}{12}(u_L - u_R)^3\,\delta(x - st) < 0$（激波严格耗散动能）。而在稀疏波情形 $u_L \le u_R$ 下，$u$ 连续且分段 $C^1$，跨过扇形边界 $x = u_L t, u_R t$ 无跳跃项，且各分片内逐点有 $\eta(u)_t + q(u)_x = u(u_t + u u_x) = 0$，故分布熵产生率恒为零。
 
 **17.3.** **(a) 证明 $u_1(x) = 1 - |x|$ 是 $|u'| - 1 = 0$ 的粘性解。**
   在 $x_0 \in (-1, 1) \setminus \{0\}$ 处，$u_1$ 光滑且 $|u_1'(x_0)| = 1$；任何在此处与 $u_1$ 相切的 $C^1$ 测试函数 $\varphi$ 均满足 $\varphi'(x_0) = u_1'(x_0) = \pm 1$，从而 $|\varphi'(x_0)| - 1 = 0$，同时满足子解与超解不等式。
@@ -2534,11 +2534,11 @@ $$
       \varphi'(0) = \lim_{x\to 0^-}\frac{\varphi(x) - \varphi(0)}{x} \le +1.
 $$
 
-    于是 $|\varphi'(0)| \le 1$，即 $|\varphi'(0)| - 1 \le 0$，粘性子解条件成立！
-- *粘性超解*：若存在 $\varphi \in C^1$ 使 $u_1 - \varphi$ 在 $0$ 取局部极小值，则 $\varphi(x) - \varphi(0) \le -|x|$，同理推得 $\varphi'(0) \le -1$（由 $x \to 0^+$）且 $\varphi'(0) \ge +1$（由 $x \to 0^-$），矛盾！因此不存在从下方相切于 $u_1$ 的 $C^1$ 函数，超解条件在 $x_0 = 0$ 处空真成立。
+    于是 $|\varphi'(0)| \le 1$，即 $|\varphi'(0)| - 1 \le 0$，粘性子解条件成立。
+- *粘性超解*：若存在 $\varphi \in C^1$ 使 $u_1 - \varphi$ 在 $0$ 取局部极小值，则 $\varphi(x) - \varphi(0) \le -|x|$，同理推得 $\varphi'(0) \le -1$（由 $x \to 0^+$）且 $\varphi'(0) \ge +1$（由 $x \to 0^-$），矛盾。因此不存在从下方相切于 $u_1$ 的 $C^1$ 函数，超解条件在 $x_0 = 0$ 处空真成立。
 
   **(b) 检验 $u_2(x) = |x| - 1$。**
-  在 $x_0 \neq 0$ 处同理满足方程；在 $x_0 = 0$ 处，由对称论证不存在使 $u_2 - \varphi$ 取局部极大值的 $C^1$ 函数（迫使 $+1 \le \varphi'(0) \le -1$ 矛盾），故 $u_2$ 确为粘性子解。但取常值测试函数 $\varphi(x) \equiv -1 \in C^1$，则 $u_2(x) - \varphi(x) = |x|$ 在 $x_0 = 0$ 取严格局部极小值，而 $|\varphi'(0)| - 1 = 0 - 1 = -1 < 0$，严格违反粘性超解要求 $\ge 0$！故 $u_2$ 不是粘性解。
+  在 $x_0 \neq 0$ 处同理满足方程；在 $x_0 = 0$ 处，由对称论证不存在使 $u_2 - \varphi$ 取局部极大值的 $C^1$ 函数（迫使 $+1 \le \varphi'(0) \le -1$ 矛盾），故 $u_2$ 确为粘性子解。但取常值测试函数 $\varphi(x) \equiv -1 \in C^1$，则 $u_2(x) - \varphi(x) = |x|$ 在 $x_0 = 0$ 取严格局部极小值，而 $|\varphi'(0)| - 1 = 0 - 1 = -1 < 0$，违反粘性超解要求 $\ge 0$。故 $u_2$ 不是粘性解。
 
 **17.4.** **(a) 直接验证 Hopf–Lax 半群性质。**
   先证关于任意向量 $a, b \in \mathbb{R}^n$ 与正数 $s, t > 0$ 的初等凸性恒等式：
@@ -2557,7 +2557,7 @@ u(x, t + s) \le g(y) + \frac{|x - y|^2}{2(t + s)} \le g(y) + \frac{|z - y|^2}{2t
 $$
 
     先对 $y$ 取下确界得 $u(x, t + s) \le u(z, t) + \frac{|x - z|^2}{2s}$，再对 $z$ 取下确界即证 $u(x, t+s) \le \inf_z\{u(z, t) + \frac{|x-z|^2}{2s}\}$。
-- 反之，任取 $y \in \mathbb{R}^n$，选定分点 $z_* \coloneqq \frac{t x + s y}{t + s}$，此时 $t(x - z_*) = s(z_* - y)$，上述恒等式精确取等！于是
+- 反之，任取 $y \in \mathbb{R}^n$，选定分点 $z_* \coloneqq \frac{t x + s y}{t + s}$，此时 $t(x - z_*) = s(z_* - y)$，上述恒等式精确取等。于是
     
 $$
 \begin{aligned}
@@ -2577,7 +2577,7 @@ $$
 - 当 $x < -t$ 时，对称地在 $y_* = x + t < 0$ 取极小值，得 $u(x, t) = -x - \frac{t}{2}$；
 - 当 $|x| \le t$ 时，$y > 0$ 恒有 $h'(y) > 0$，$y < 0$ 恒有 $h'(y) < 0$，故唯一极小点为 $y_* = 0$，得 $u(x, t) = \frac{x^2}{2t}$。
 
-  对 $u(x, t)$ 关于 $x$ 求导得 $u_x(x, t) = -1$（$x \le -t$）、$x / t$（$|x| < t$）、$+1$（$x \ge t$），恰好是无粘 Burgers 方程对初值 $g'(x) = \operatorname{sgn}(x)$ 的唯一物理中心稀疏波！
+  对 $u(x, t)$ 关于 $x$ 求导得 $u_x(x, t) = -1$（$x \le -t$）、$x / t$（$|x| < t$）、$+1$（$x \ge t$），恰好是无粘 Burgers 方程对初值 $g'(x) = \operatorname{sgn}(x)$ 的唯一物理中心稀疏波。
 
 **17.5.** **(a) 推导维里恒等式。**
   由 $i u_t = -\Delta u - |u|^2 u$，得 $u_t = i\Delta u + i|u|^2 u$。先算密度演化律：
@@ -2618,8 +2618,8 @@ $$
 2\operatorname{Re}\int \partial_k(x_j\partial_j\overline{u})\partial_k u = 2\int |\nabla u|^2 + \int x_j\,\partial_j(|\nabla u|^2) = (2 - n)\int |\nabla u|^2.
 $$
 
-    两项相加恰消去 $n$，净得 $2\int_{\mathbb{R}^n} |\nabla u|^2\,\mathrm{d} x$！
-- 非线性部分：$-n\int |u|^4$ 加上 $-2\operatorname{Re}\int x_j (\partial_j\overline{u})|u|^2 u = -\frac{1}{2}\int x_j\,\partial_j(|u|^4) = \frac{n}{2}\int |u|^4$，净得 $-\frac{n}{2}\int_{\mathbb{R}^n} |u|^4\,\mathrm{d} x$！
+    两项相加恰消去 $n$，净得 $2\int_{\mathbb{R}^n} |\nabla u|^2\,\mathrm{d} x$。
+- 非线性部分：$-n\int |u|^4$ 加上 $-2\operatorname{Re}\int x_j (\partial_j\overline{u})|u|^2 u = -\frac{1}{2}\int x_j\,\partial_j(|u|^4) = \frac{n}{2}\int |u|^4$，净得 $-\frac{n}{2}\int_{\mathbb{R}^n} |u|^4\,\mathrm{d} x$。
 
   将 $M'(t)$ 乘以 $4$，并结合 $E[u] = \frac{1}{2}\int|\nabla u|^2 - \frac{1}{4}\int|u|^4$，立即得出
   
@@ -2634,7 +2634,7 @@ $$
 V''(t) \le 16\,E[u_0] < 0.
 $$
 
-  对时间两次积分得 $V(t) \le V(0) + V'(0)\,t + 8\,E[u_0]\,t^2$。由于二次项系数 $8 E[u_0] < 0$，存在有限时刻 $T_1 > 0$ 使右端严格小于零，与非负定义 $V(t) = \int |x|^2 |u(x,t)|^2\,\mathrm{d} x \ge 0$ 矛盾！故光滑解必在有限时间内爆破。
+  对时间两次积分得 $V(t) \le V(0) + V'(0)\,t + 8\,E[u_0]\,t^2$。由于二次项系数 $8 E[u_0] < 0$，存在有限时刻 $T_1 > 0$ 使右端严格小于零，与非负定义 $V(t) = \int |x|^2 |u(x,t)|^2\,\mathrm{d} x \ge 0$ 矛盾。故光滑解必在有限时间内爆破。
 
 **17.6.** 下面给出完整的自包含 Python 验证脚本：
 
@@ -2693,7 +2693,7 @@ if __name__ == "__main__":
     demo_two_soliton_collision()
 ```
 
-  运行结果验证：(a) 越过爆破时间后，Godunov 格式中变号扰动的 $L^1$ 距离由 $0.31832$ 严格收缩至 $0.13882$（缩减约 $56\%$），直观众证激波吸收特征信息带来的 $L^1$ 耗散；(b) 两支 NLS 孤子于 $t = 2.5$ 穿越彼此后完美复原各自峰值 $\sqrt{2} \approx 1.4142$，全程质量漂移仅 $1.69 \times 10^{-12}$，哈密顿能量漂移仅 $3.51 \times 10^{-9}$。
+  运行结果验证：(a) 越过爆破时间后，Godunov 格式中变号扰动的 $L^1$ 距离由 $0.31832$ 严格收缩至 $0.13882$（缩减约 $56\%$），直观验证了激波吸收特征信息带来的 $L^1$ 耗散；(b) 两支 NLS 孤子于 $t = 2.5$ 穿越彼此后保持各自峰值 $\sqrt{2} \approx 1.4142$，全程质量漂移为 $1.69 \times 10^{-12}$，哈密顿能量漂移为 $3.51 \times 10^{-9}$。
 
 ## 第 18 章
 
@@ -2731,7 +2731,7 @@ $$
 $$
 \operatorname{WF}\bigl(\delta(x_1)\bigr) = \bigl\{(0, x_2;\, \xi_1, 0) \;\big|\; x_2 \in \mathbb{R},\; \xi_1 \neq 0\bigr\}.
 $$
-2. 同理，$\operatorname{WF}(\delta(x_2)) = \{(x_1, 0;\, 0, \xi_2) \mid x_1 \in \mathbb{R},\; \xi_2 \neq 0\}$。两者的空间投影仅在原点 $(0, 0)$ 相交；而在原点处，任意 $(\xi_1, 0) \in \operatorname{WF}_0(\delta(x_1))$ 与 $(0, \xi_2) \in \operatorname{WF}_0(\delta(x_2))$ 之和 $(\xi_1, \xi_2)$ 必非零（因 $\xi_1 \neq 0$ 且 $\xi_2 \neq 0$）！从而满足 Hörmander 乘法准则（定理 18.13），乘积 $u_2 = \delta(x_1)\cdot\delta(x_2) = \delta_{(0,0)}$ 合法，且由定理 18.13（及例 18.12(1)）精确得出
+2. 同理，$\operatorname{WF}(\delta(x_2)) = \{(x_1, 0;\, 0, \xi_2) \mid x_1 \in \mathbb{R},\; \xi_2 \neq 0\}$。两者的空间投影仅在原点 $(0, 0)$ 相交；而在原点处，任意 $(\xi_1, 0) \in \operatorname{WF}_0(\delta(x_1))$ 与 $(0, \xi_2) \in \operatorname{WF}_0(\delta(x_2))$ 之和 $(\xi_1, \xi_2)$ 必非零（因 $\xi_1 \neq 0$ 且 $\xi_2 \neq 0$）。从而满足 Hörmander 乘法准则（定理 18.13），乘积 $u_2 = \delta(x_1)\cdot\delta(x_2) = \delta_{(0,0)}$ 合法，且由定理 18.13（及例 18.12(1)）得出
     
 $$
 \operatorname{WF}\bigl(\delta_{(0,0)}\bigr) = \bigl\{(0, 0;\, \xi_1, \xi_2) \;\big|\; (\xi_1, \xi_2) \neq (0, 0)\bigr\}.
@@ -2742,7 +2742,7 @@ $$
 \operatorname{WF}\bigl(\mathbf{1}_{B_1(0)}\bigr) = N^* S^1 \setminus 0 = \bigl\{(x,\, \lambda x) \;\big|\; x \in S^1,\; \lambda \in \mathbb{R} \setminus \{0\}\bigr\}.
 $$
 
-**18.3.** 记主符号 $a_2(\xi) \coloneqq 4\pi^2|\xi|^2 \in S^2$ 与零阶势项 $a_0(x) \coloneqq V(x) \in S^0$，则 $a(x, \xi) = a_2(\xi) + a_0(x)$。关键观察：$a_2(\xi)$ 与 $x$ 无关，故对一切 $|\alpha| \ge 1$ 均有 $D_x^\alpha a = D_x^\alpha V \in S^0$！
+**18.3.** 记主符号 $a_2(\xi) \coloneqq 4\pi^2|\xi|^2 \in S^2$ 与零阶势项 $a_0(x) \coloneqq V(x) \in S^0$，则 $a(x, \xi) = a_2(\xi) + a_0(x)$。关键观察：$a_2(\xi)$ 与 $x$ 无关，故对一切 $|\alpha| \ge 1$ 均有 $D_x^\alpha a = D_x^\alpha V \in S^0$。
 
   取光滑截断 $\psi(\xi) \in C^\infty(\mathbb{R}^n)$ 使 $|\xi| \le \frac{1}{2}$ 时 $\psi = 0$、$|\xi| \ge 1$ 时 $\psi = 1$。在高频区 $|\xi| \ge 1$ 上，按 Kohn–Nirenberg 复合展开 (定理 18.4) 逐阶匹配 $(b_0 + b_1 + b_2) \# a \equiv 1 \pmod{S^{-3}}$：
   
@@ -2779,7 +2779,7 @@ $$
 \end{aligned}
 $$
 
-  其中首项属 $S^{-3}$，其余各项皆属 $S^{-4}$ 或更低阶，故精确满足 $(b_0 + b_1 + b_2) \# a - 1 \in S^{-3}$！（注：若继续求 $b_3 \in S^{-5}$，则由 $b_3 a_2 + \sum_j (\partial_{\xi_j} b_0)(D_{x_j} V) = 0$ 得出 $b_3(x, \xi) = \frac{\psi(\xi)\,\xi\cdot\nabla V(x)}{16\pi^5 i\,|\xi|^6}$。）
+  其中首项属 $S^{-3}$，其余各项皆属 $S^{-4}$ 或更低阶，故满足 $(b_0 + b_1 + b_2) \# a - 1 \in S^{-3}$。（注：若继续求 $b_3 \in S^{-5}$，则由 $b_3 a_2 + \sum_j (\partial_{\xi_j} b_0)(D_{x_j} V) = 0$ 得出 $b_3(x, \xi) = \frac{\psi(\xi)\,\xi\cdot\nabla V(x)}{16\pi^5 i\,|\xi|^6}$。）
 
 **18.4.** **(a) 两条边缘恒等式。**
   记 $F(x, v) \coloneqq u(x + \frac{v}{2})\overline{u(x - \frac{v}{2})} \in \mathcal{S}(\mathbb{R}^2)$，则 $W_u(x, \xi) = (\mathcal{F}_v F)(x, \xi)$。
@@ -2809,7 +2809,7 @@ $$
                  \underbrace{-\frac{i}{2}\left[\left(x + \frac{v}{2}\right)^2 - \left(x - \frac{v}{2}\right)^2\right] F}_{\text{势能项}}.
 $$
 
-  直接展开混合偏导验证 $\partial_x\partial_v F = \frac{1}{2}(u''_+\overline{u_-} - u_+\overline{u''_-})$，故动能项恰等于 $i\,\partial_x\partial_v F$；势能项中平方差精确化简为 $2 x v$，故势能项等于 $-i x v F$（正是因为势能为二次多项式，高阶奇数次 $v^3, v^5, \dots$ 全部消失！）。两边乘 $e^{-2\pi i v\xi}$ 对 $v$ 积分：
+  直接展开混合偏导验证 $\partial_x\partial_v F = \frac{1}{2}(u''_+\overline{u_-} - u_+\overline{u''_-})$，故动能项恰等于 $i\,\partial_x\partial_v F$；势能项中平方差化简为 $2 x v$，故势能项等于 $-i x v F$（因为势能为二次多项式，高阶奇数次 $v^3, v^5, \dots$ 均消失）。两边乘 $e^{-2\pi i v\xi}$ 对 $v$ 积分：
   
 - 动能项分部积分：$i\,\partial_x \int_\mathbb{R} e^{-2\pi i v\xi} \partial_v F\,\mathrm{d} v = i\,\partial_x \int_\mathbb{R} (2\pi i\xi) e^{-2\pi i v\xi} F\,\mathrm{d} v = -2\pi\xi\,\partial_x W_u$；
 - 势能项利用 $v e^{-2\pi i v\xi} = -\frac{1}{2\pi i}\partial_\xi(e^{-2\pi i v\xi})$：
@@ -2876,7 +2876,7 @@ r_h(Z) &\coloneqq (a * G_h)(Z) - a(Z) \\
 \end{aligned}
 $$
 
-  令 $z = \sqrt{h}\, w$，因 $G_h(\sqrt{h}\, w)\,\mathrm{d} z = 2^n e^{-2\pi|w|^2}\,\mathrm{d} w$ 与 $h$ 无关，且 $|z|^2 = h|w|^2$，对任意多重指标 $\gamma$ 逐项微分（将导数作用在 $D^2 a$ 上）立得 $h^{-1} r_h$ 在 $S^0_{0,0}$ 中关于 $h \in (0, 1]$ 一致有界！套用半经典 Calder\'on–Vaillancourt 定理（定理 18.5(1)），存在常数 $C > 0$ 使 $\|\operatorname{Op}_h^w(r_h)\|_{\mathcal{B}(L^2)} \le C h$。最后结合 (a) 与 (b) 一步得出
+  令 $z = \sqrt{h}\, w$，因 $G_h(\sqrt{h}\, w)\,\mathrm{d} z = 2^n e^{-2\pi|w|^2}\,\mathrm{d} w$ 与 $h$ 无关，且 $|z|^2 = h|w|^2$，对任意多重指标 $\gamma$ 逐项微分（将导数作用在 $D^2 a$ 上）立得 $h^{-1} r_h$ 在 $S^0_{0,0}$ 中关于 $h \in (0, 1]$ 一致有界。套用半经典 Calder\'on–Vaillancourt 定理（定理 18.5(1)），存在常数 $C > 0$ 使 $\|\operatorname{Op}_h^w(r_h)\|_{\mathcal{B}(L^2)} \le C h$。最后结合 (a) 与 (b) 得出
   
 $$
 \begin{aligned}
@@ -2966,7 +2966,7 @@ if __name__ == "__main__":
     demo_wave_four_branches()
 ```
 
-  运行结果验证：(a) 左量子化矩阵与自身共轭转置的谱范数差为 $3.287 \times 10^{-2}$，而 Weyl 对称量子化矩阵精确自伴（误差 $0.000 \times 10^0$）；在 $h = 0.1, 0.05, 0.025$ 下，交换子与 Poisson 括号算子之差依次为 $1.727 \times 10^{-1}$、$8.573 \times 10^{-2}$、$4.281 \times 10^{-2}$，比值 $\text{err}/h \approx 1.71$ 稳定恒定，精准验证 $O(h)$ 一阶半经典展开；(b) 一维波动方程的余弦波包在 $T = 2.0$ 时于 Gabor STFT 相空间中精准分裂为四支峰值 $(\pm 3.98, \pm 1.50)$，与理论双特征光锥支路 $(\pm 4.00, \pm 1.50)$ 完全一致！
+  运行结果验证：(a) 左量子化矩阵与自身共轭转置的谱范数差为 $3.287 \times 10^{-2}$，而 Weyl 对称量子化矩阵精确自伴（误差 $0.000 \times 10^0$）；在 $h = 0.1, 0.05, 0.025$ 下，交换子与 Poisson 括号算子之差依次为 $1.727 \times 10^{-1}$、$8.573 \times 10^{-2}$、$4.281 \times 10^{-2}$，比值 $\text{err}/h \approx 1.71$ 稳定恒定，验证了 $O(h)$ 一阶半经典展开；(b) 一维波动方程的余弦波包在 $T = 2.0$ 时于 Gabor STFT 相空间中分裂为四支峰值 $(\pm 3.98, \pm 1.50)$，与理论双特征光锥支路 $(\pm 4.00, \pm 1.50)$ 一致。
 
 }{}
 \IfFileExists{chapters/_sol_19_21.tex}{
@@ -2980,10 +2980,10 @@ if __name__ == "__main__":
 
   合并上下界即证 $\limsup_{n\to\infty} \frac{X_n}{\ln n} = 1$ a.s.。
 
-**19.2.** 设 $t \ge 0$，在复上半平面沿半圆围道 $[-R, R] \cup \{Re^{i\theta} \mid \theta \in [0, \pi]\}$ 积分 $g(z) = \frac{e^{itz}}{\pi(z^2 + 1)}$。围道内仅有单极点 $z = i$，其留数为 $\operatorname{Res}_{z=i} g(z) = \frac{e^{it\cdot i}}{\pi(2i)} = \frac{e^{-t}}{2\pi i}$。由 Jordan 引理，当 $R \to \infty$ 时半圆弧积分趋于 $0$，留数定理给出
+**19.2.** 对 $t = 0$，显然 $\varphi_X(0) = 1$。设 $t > 0$，在复上半平面沿半圆围道 $[-R, R] \cup \{Re^{i\theta} \mid \theta \in [0, \pi]\}$ 积分 $g(z) = \frac{e^{itz}}{\pi(z^2 + 1)}$。围道内仅有单极点 $z = i$，其留数为 $\operatorname{Res}_{z=i} g(z) = \frac{e^{it\cdot i}}{\pi(2i)} = \frac{e^{-t}}{2\pi i}$。由 Jordan 引理，当 $R \to \infty$ 时半圆弧积分趋于 $0$，留数定理给出
   
 $$
-\varphi_X(t) = \int_{-\infty}^{\infty} \frac{e^{itx}}{\pi(1 + x^2)}\,\mathrm{d} x = 2\pi i \cdot \frac{e^{-t}}{2\pi i} = e^{-t}, \qquad t \ge 0.
+\varphi_X(t) = \int_{-\infty}^{\infty} \frac{e^{itx}}{\pi(1 + x^2)}\,\mathrm{d} x = 2\pi i \cdot \frac{e^{-t}}{2\pi i} = e^{-t}, \qquad t > 0.
 $$
 
   因 $f$ 偶对称，$\varphi_X(-t) = \varphi_X(t)$，故对一切 $t \in \mathbb{R}$ 均有 $\varphi_X(t) = e^{-|t|}$。若 $X_1, \dots, X_n$ 独立同分布于标准 Cauchy，则样本均值 $\bar{X}_n = \frac{1}{n}\sum_{k=1}^n X_k$ 的特征函数为
@@ -2992,7 +2992,7 @@ $$
 \varphi_{\bar{X}_n}(t) = \prod_{k=1}^n \varphi_{X_k}\!\left(\frac{t}{n}\right) = \bigl(e^{-|t|/n}\bigr)^n = e^{-|t|} = \varphi_{X_1}(t).
 $$
 
-  由特征函数唯一性知 $\bar{X}_n \stackrel{d}{=} X_1$（分布随 $n$ 丝毫不收缩），故 $\bar{X}_n$ 不依概率收敛于任何常数，大数定律彻底失效（对应 $\mathbb{E}|X_1| = \infty$）。
+  由特征函数唯一性知 $\bar{X}_n \stackrel{d}{=} X_1$（分布不随 $n$ 收缩），故 $\bar{X}_n$ 不依概率收敛于任何常数，大数定律失效（对应 $\mathbb{E}|X_1| = \infty$）。
 
 **19.3.** **(a) $\mathrm{Exp}(1)$**：当 $\theta < 1$ 时 $\Lambda(\theta) = \ln \int_0^\infty e^{(\theta-1)x}\,\mathrm{d} x = -\ln(1 - \theta)$（$\theta \ge 1$ 时 $+\infty$）。对 $a > 0$，最大化 $g(\theta) = \theta a + \ln(1 - \theta)$：令 $g'(\theta) = a - \frac{1}{1-\theta} = 0$ 得唯一驻点 $\theta^* = 1 - \frac{1}{a} < 1$（且 $g''(\theta) = -(1-\theta)^{-2} < 0$），代入得
   
@@ -3017,7 +3017,7 @@ $$
 I''(a) = \theta'(a) = \frac{1}{\Lambda''(\theta(a))} \implies I''(\mu) = \frac{1}{\Lambda''(0)} = \frac{1}{\sigma^2}.
 $$
 
-  从而当 $a = \mu + \frac{x}{\sqrt{n}}$ 时，$e^{-n I(a)} \approx \exp\bigl(-n \cdot \frac{1}{2\sigma^2}\frac{x^2}{n}\bigr) = e^{-x^2/(2\sigma^2)}$，精确退化为中心极限定理的高斯尾部！
+  从而当 $a = \mu + \frac{x}{\sqrt{n}}$ 时，$e^{-n I(a)} \approx \exp\bigl(-n \cdot \frac{1}{2\sigma^2}\frac{x^2}{n}\bigr) = e^{-x^2/(2\sigma^2)}$，精确退化为中心极限定理的高斯尾部。
 
 **19.4.** **(a) 遍历性**：设 $A \in \mathcal{B}(\mathbb{T})$ 为 $T_\alpha$-不变集，记 $f = \mathbf{1}_A \in L^2(\mathbb{T})$，其 Fourier 级数展开为 $f(x) \sim \sum_{k \in \mathbb{Z}} c_k e^{2\pi i k x}$。由 $f(x + \alpha) = f(x)$ a.e. 对比第 $k$ 个 Fourier 系数：
   
@@ -3025,7 +3025,7 @@ $$
 c_k = \int_\mathbb{T} f(x + \alpha) e^{-2\pi i k x}\,\mathrm{d} x = e^{2\pi i k \alpha} c_k \implies \bigl(1 - e^{2\pi i k\alpha}\bigr) c_k = 0, \quad \forall k \in \mathbb{Z}.
 $$
 
-  因 $\alpha \notin \mathbb{Q}$，对一切 $k \neq 0$ 均有 $k\alpha \notin \mathbb{Z}$，故 $1 - e^{2\pi i k\alpha} \neq 0$，迫使 $c_k = 0$（$\forall k \neq 0$）！由 Parseval 恒等式知 $f = c_0$ 几乎处处为常数。因 $f = \mathbf{1}_A$ 只取 $0$ 或 $1$，必有 $\mu(A) \in \{0, 1\}$，即 $T_\alpha$ 遍历。
+  因 $\alpha \notin \mathbb{Q}$，对一切 $k \neq 0$ 均有 $k\alpha \notin \mathbb{Z}$，故 $1 - e^{2\pi i k\alpha} \neq 0$，迫使 $c_k = 0$（$\forall k \neq 0$）。由 Parseval 恒等式知 $f = c_0$ 几乎处处为常数。因 $f = \mathbf{1}_A$ 只取 $0$ 或 $1$，必有 $\mu(A) \in \{0, 1\}$，即 $T_\alpha$ 遍历。
 
   **(b) 非强混合性**：由 Dirichlet 逼近定理（或鸽巢原理），存在严格递增正整数列 $n_k \to \infty$ 使 $d_\mathbb{T}(n_k \alpha, 0) \to 0$。取区间 $A = [0, 1/2) \subset \mathbb{T}$，则 $\mu(A) = 1/2$，但因 $T_\alpha^{-n_k} A = [0 - n_k\alpha, 1/2 - n_k\alpha) \bmod 1$ 与 $A$ 的对称差测度趋于 $0$，立得
   
@@ -3041,9 +3041,9 @@ $$
 \langle e_k \circ T^n, e_\ell \rangle = \delta_{2^n k,\, \ell}.
 $$
 
-  若 $k = 0$，上式恒等于 $\delta_{0, \ell} = \langle 1, 1\rangle \langle 1, e_\ell\rangle$；若 $k \neq 0$，由于 $|2^n k| \to \infty$，对一切充分大的 $n$ 必有 $2^n k \neq \ell$，故 $\langle e_k \circ T^n, e_\ell\rangle = 0 = \langle e_k, 1\rangle \langle 1, e_\ell\rangle$！因三角多项式在 $L^2([0, 1))$ 中稠密且 $f \mapsto f \circ T^n$ 为等距算子，三角不等式立得对一切 $f, g \in L^2$ 均有 $\langle f \circ T^n, g\rangle \to \langle f, 1\rangle \langle 1, g\rangle$（取 $f = \mathbf{1}_A, g = \mathbf{1}_B$ 即 $\lambda(T^{-n}A \cap B) \to \lambda(A)\lambda(B)$，故强混合）。若 $A$ 为 $T$-不变集，取 $B = A$ 得 $\lambda(A) = \lambda(A)^2 \implies \lambda(A) \in \{0, 1\}$，故 $T$ 遍历！
+  若 $k = 0$，上式恒等于 $\delta_{0, \ell} = \langle 1, 1\rangle \langle 1, e_\ell\rangle$；若 $k \neq 0$，由于 $|2^n k| \to \infty$，对一切充分大的 $n$ 必有 $2^n k \neq \ell$，故 $\langle e_k \circ T^n, e_\ell\rangle = 0 = \langle e_k, 1\rangle \langle 1, e_\ell\rangle$。因三角多项式在 $L^2([0, 1))$ 中稠密且 $f \mapsto f \circ T^n$ 为等距算子，三角不等式立得对一切 $f, g \in L^2$ 均有 $\langle f \circ T^n, g\rangle \to \langle f, 1\rangle \langle 1, g\rangle$（取 $f = \mathbf{1}_A, g = \mathbf{1}_B$ 即 $\lambda(T^{-n}A \cap B) \to \lambda(A)\lambda(B)$，故强混合）。若 $A$ 为 $T$-不变集，取 $B = A$ 得 $\lambda(A) = \lambda(A)^2 \implies \lambda(A) \in \{0, 1\}$，故 $T$ 遍历。
 
-  **(b) Borel 正规数定理**：去掉可数个二进有理点（零测集），每个 $x \in [0, 1)$ 具有唯一二进制展开 $x = \sum_{j=1}^\infty \omega_j(x) 2^{-j}$（$\omega_j \in \{0, 1\}$）。二倍映射 $T$ 恰把二进制小数点左移一位，从而第 $n+1$ 位数字精准满足 $\omega_{n+1}(x) = \mathbf{1}_{[1/2, 1)}(T^n x)$！对 $f = \mathbf{1}_{[1/2, 1)} \in L^1([0, 1))$ 应用 Birkhoff 逐点遍历定理（定理 19.11），立得对 Lebesgue 几乎所有 $x \in [0, 1)$，
+  **(b) Borel 正规数定理**：去掉可数个二进有理点（零测集），每个 $x \in [0, 1)$ 具有唯一二进制展开 $x = \sum_{j=1}^\infty \omega_j(x) 2^{-j}$（$\omega_j \in \{0, 1\}$）。二倍映射 $T$ 恰把二进制小数点左移一位，从而第 $n+1$ 位数字满足 $\omega_{n+1}(x) = \mathbf{1}_{[1/2, 1)}(T^n x)$。对 $f = \mathbf{1}_{[1/2, 1)} \in L^1([0, 1))$ 应用 Birkhoff 逐点遍历定理（定理 19.11），立得对 Lebesgue 几乎所有 $x \in [0, 1)$，
   
 $$
 \lim_{n\to\infty} \frac{1}{n}\sum_{j=1}^n \omega_j(x) = \lim_{n\to\infty} \frac{1}{n}\sum_{k=0}^{n-1} f(T^k x) = \int_0^1 \mathbf{1}_{[1/2, 1)}\,\mathrm{d}\lambda = \frac{1}{2}.
@@ -3094,7 +3094,7 @@ if __name__ == "__main__":
     demo_cat_vs_rotation_mixing()
 ```
 
-  运行结果显示：对 $\mathrm{Bernoulli}(0.2)$ 于 $a = 0.5$，当 $n = 80$ 时精确尾概率低至 $2.068 \times 10^{-9}$，指数倾移重要抽样给出 $2.102 \times 10^{-9}$，且 Bahadur–Rao 预因子稳步逼近常数（$1.0065 \to 1.0321 \to 1.0470$）；同时，Arnold 猫映射的自相关函数在步数 $k = 1 \dots 6$ 瞬间衰落至零（绝对值 $< 0.003$），而无理旋转的自相关始终在 $[-0.235, 0.180]$ 间持续振荡不衰减。
+  运行结果显示：对 $\mathrm{Bernoulli}(0.2)$ 于 $a = 0.5$，当 $n = 80$ 时精确尾概率低至 $2.068 \times 10^{-9}$，指数倾移重要抽样给出 $2.102 \times 10^{-9}$，且 Bahadur–Rao 预因子稳步逼近常数（$1.0065 \to 1.0321 \to 1.0470$）；同时，Arnold 猫映射的自相关函数在步数 $k = 1 \dots 6$ 迅速衰减至接近零（绝对值 $< 0.003$），而无理旋转的自相关始终在 $[-0.235, 0.180]$ 间持续振荡不衰减。
 
 ## 第 20 章
 
@@ -3110,7 +3110,7 @@ $$
 \operatorname{Var}(X) = \mathbb{E}\bigl[(X - Y)^2\bigr] + \mathbb{E}\bigl[(Y - \mu)^2\bigr] = \mathbb{E}\bigl[\operatorname{Var}(X \mid \mathcal{G})\bigr] + \operatorname{Var}\bigl(\mathbb{E}[X \mid \mathcal{G}]\bigr).
 $$
 
-  **几何意义**：在 Hilbert 空间 $L^2(\Omega, \mathcal{F}, \mathbb{P})$ 中，$Y - \mu$ 是向量 $X - \mu$ 在闭子空间 $L^2(\mathcal{G})$ 上的正交投影，而 $X - Y$ 落在正交补 $L^2(\mathcal{G})^\perp$ 中，故上式正是勾股定理 $\|X - \mu\|_2^2 = \|X - Y\|_2^2 + \|Y - \mu\|_2^2$！
+  **几何意义**：在 Hilbert 空间 $L^2(\Omega, \mathcal{F}, \mathbb{P})$ 中，$Y - \mu$ 是向量 $X - \mu$ 在闭子空间 $L^2(\mathcal{G})$ 上的正交投影，而 $X - Y$ 落在正交补 $L^2(\mathcal{G})^\perp$ 中，故上式正是勾股定理 $\|X - \mu\|_2^2 = \|X - Y\|_2^2 + \|Y - \mu\|_2^2$。
 
 **20.2.** 显然 $M_n = S_n^2 - V_n$ 是 $\mathcal{F}_n$-可测且 $\mathbb{E}|M_n| \le \mathbb{E}[S_n^2] + V_n = 2V_n < \infty$。利用 $S_n = S_{n-1} + X_n$、$S_{n-1} \in \mathcal{F}_{n-1}$ 以及 $X_n \perp \mathcal{F}_{n-1}$：
   
@@ -3130,7 +3130,7 @@ $$
 \mathbb{E}\bigl[Z_n \mid \mathcal{F}_{n-1}\bigr] = Z_{n-1}\,\mathbb{E}[r^{\xi_n} \mid \mathcal{F}_{n-1}] = Z_{n-1}, \qquad Z_0 = 1,
 $$
 
-  即 $Z_n = r^{S_n}$ 是鞅。对于双边界停时 $\tau$，先证 $\mathbb{P}(\tau < \infty) = 1$：在任意连续 $m = a + b$ 步内全取 $+1$ 必越过 $b$，概率 $\ge p^m > 0$，故 $\mathbb{P}(\tau > k m) \le (1 - p^m)^k \to 0$（$\tau$ 具指数尾）。再考察停止鞅 $Z_{n \wedge \tau}$：因在停时之前恒有 $-a \le S_{n \wedge \tau} \le b$，故 $|Z_{n \wedge \tau}| \le \max(r^{-a}, r^b) < \infty$ 一致有界！由有界停时可选停时定理（定理 20.11(1)）得 $\mathbb{E}[Z_{n \wedge \tau}] = Z_0 = 1$；令 $n \to \infty$ 并应用控制收敛定理（因一致有界且 $\tau < \infty$ a.s.），得
+  即 $Z_n = r^{S_n}$ 是鞅。对于双边界停时 $\tau$，先证 $\mathbb{P}(\tau < \infty) = 1$：在任意连续 $m = a + b$ 步内全取 $+1$ 必越过 $b$，概率 $\ge p^m > 0$，故 $\mathbb{P}(\tau > k m) \le (1 - p^m)^k \to 0$（$\tau$ 具指数尾）。再考察停止鞅 $Z_{n \wedge \tau}$：因在停时之前恒有 $-a \le S_{n \wedge \tau} \le b$，故 $|Z_{n \wedge \tau}| \le \max(r^{-a}, r^b) < \infty$ 一致有界。由有界停时可选停时定理（定理 20.11(1)）得 $\mathbb{E}[Z_{n \wedge \tau}] = Z_0 = 1$；令 $n \to \infty$ 并应用控制收敛定理（因一致有界且 $\tau < \infty$ a.s.），得
   
 $$
 1 = \mathbb{E}[Z_\tau] = r^b\,\mathbb{P}(S_\tau = b) + r^{-a}\bigl(1 - \mathbb{P}(S_\tau = b)\bigr).
@@ -3146,7 +3146,7 @@ $$
 \mathbb{E}[\ln Y_1] < \ln \mathbb{E}[Y_1] = \ln 1 = 0
 $$
 
-  （当 $\mathbb{E}[(\ln Y_1)^-] = \infty$ 时该式理解为 $-\infty < 0$，可截断 $\ln(Y_k \vee \varepsilon)$ 处理：对充分小 $\varepsilon > 0$ 仍有 $\mathbb{E}[\ln(Y_1 \vee \varepsilon)] < 0$）。由强大数定律（定理 19.4），$\frac{1}{n}\sum_{k=1}^n \ln(Y_k \vee \varepsilon) \to \mathbb{E}[\ln(Y_1 \vee \varepsilon)] < 0$ a.s.，从而 $\ln M_n \le \sum_{k=1}^n \ln(Y_k \vee \varepsilon) \to -\infty$ a.s.，即 $M_n \to 0$ a.s.！但 $\mathbb{E}[M_n] \equiv 1 \not\to 0 = \mathbb{E}[M_\infty]$，由一致可积鞅收敛定理（定理 20.9）知 $\{M_n\}$ 绝非一致可积。
+  （当 $\mathbb{E}[(\ln Y_1)^-] = \infty$ 时该式理解为 $-\infty < 0$，可截断 $\ln(Y_k \vee \varepsilon)$ 处理：对充分小 $\varepsilon > 0$ 仍有 $\mathbb{E}[\ln(Y_1 \vee \varepsilon)] < 0$）。由强大数定律（定理 19.4），$\frac{1}{n}\sum_{k=1}^n \ln(Y_k \vee \varepsilon) \to \mathbb{E}[\ln(Y_1 \vee \varepsilon)] < 0$ a.s.，从而 $\ln M_n \le \sum_{k=1}^n \ln(Y_k \vee \varepsilon) \to -\infty$ a.s.，即 $M_n \to 0$ a.s.。但 $\mathbb{E}[M_n] \equiv 1 \not\to 0 = \mathbb{E}[M_\infty]$，由一致可积鞅收敛定理（定理 20.9）知 $\{M_n\}$ 非一致可积。
 
 **20.5.** **(a) 条件 Hoeffding 引理**：固定 $\lambda \in \mathbb{R}$。对任意 $x \in [-c, c]$，写成凸组合 $x = \frac{c + x}{2c}\cdot c + \frac{c - x}{2c}\cdot(-c)$。由 $x \mapsto e^{\lambda x}$ 凸性得
   
@@ -3179,7 +3179,7 @@ $$
 \mathbb{P}(M_n - M_0 \ge t) \le e^{-\lambda t} \mathbb{E}\bigl[e^{\lambda(M_n - M_0)}\bigr] \le \exp\!\left(-\lambda t + \frac{\lambda^2}{2} V\right).
 $$
 
-  选取最优点 $\lambda = t / V > 0$ 得 $\mathbb{P}(M_n - M_0 \ge t) \le \exp(-t^2 / (2V))$。对对称鞅 $-M_n$ 重复即得下尾界，两式相加证毕！
+  选取最优点 $\lambda = t / V > 0$ 得 $\mathbb{P}(M_n - M_0 \ge t) \le \exp(-t^2 / (2V))$。对对称鞅 $-M_n$ 重复即得下尾界，两式相加证毕。
 
 **20.6.** 下面给出完整的 Python 验证代码：
 
@@ -3216,7 +3216,7 @@ if __name__ == "__main__":
     demo_azuma_and_unbounded_stop()
 ```
 
-  实验结果清晰印证：(a) 在 $t = 10, 20, 30$ 处，实证尾概率 $0.370,\, 0.0571,\, 3.42 \times 10^{-3}$ 严格落于 Azuma–Hoeffding 理论界 $1.21,\, 0.271,\, 2.22 \times 10^{-2}$ 之内；(b) 随着截断上限 $T_{\max}$ 按 $10$ 倍扩增（$10^2 \to 10^3 \to 10^4$），命中 $+1$ 比例趋近 $1$（$0.9194 \to 0.9764 \to 0.9927$），截断平均停时按 $\sqrt{10} \approx 3.16$ 倍发散（$15.25 \to 47.67 \to 148.87$），而极少数未命中轨道的深幅回撤精确抵消了 $+1$ 盈利，使 $\mathbb{E}[S_{\tau \wedge T_{\max}}] \approx 0$ 始终守恒！
+  实验结果清晰印证：(a) 在 $t = 10, 20, 30$ 处，实证尾概率 $0.370,\, 0.0571,\, 3.42 \times 10^{-3}$ 严格落于 Azuma–Hoeffding 理论界 $1.21,\, 0.271,\, 2.22 \times 10^{-2}$ 之内；(b) 随着截断上限 $T_{\max}$ 按 $10$ 倍扩增（$10^2 \to 10^3 \to 10^4$），命中 $+1$ 比例趋近 $1$（$0.9194 \to 0.9764 \to 0.9927$），截断平均停时按 $\sqrt{10} \approx 3.16$ 倍发散（$15.25 \to 47.67 \to 148.87$），而极少数未命中轨道的深幅回撤精确抵消了 $+1$ 盈利，使 $\mathbb{E}[S_{\tau \wedge T_{\max}}] \approx 0$ 始终守恒。
 
 ## 第 21 章
 
@@ -3300,7 +3300,7 @@ $$
     \beta(t) = \sigma^2 \int_t^T \alpha(s)\,\mathrm{d} s.
 $$
 
-  容易验证 $\alpha(t) > 0$ 在 $[0, T]$ 上光滑有界（因 $q > 0, c \ge 0$ 阻止有限时间爆破）。最优反馈策略为线性反馈 $u^*(t, x) = -\frac{\alpha(t)}{r} x$；闭环系统 $\mathrm{d} X_s^* = -\frac{\alpha(s)}{r} X_s^*\,\mathrm{d} s + \sigma\,\mathrm{d} B_s$ 是线性高斯 SDE，满足 $\mathbb{E}[\int_0^T |X_s^*|^2\,\mathrm{d} s] < \infty$，故 $\int_t^\cdot 2\alpha(s) X_s^* \sigma\,\mathrm{d} B_s$ 为真鞅（$u^* \in \mathcal{K}$）。由验证定理 21.11，$W(t, x) = \alpha(t)x^2 + \beta(t)$ 恰为值函数且 $u^*$ 全局最优！
+  容易验证 $\alpha(t) \ge 0$ 在 $[0, T]$ 上光滑有界（在 $[0, T)$ 上严格为正，因 $q > 0, c \ge 0$ 阻止有限时间爆破）。最优反馈策略为线性反馈 $u^*(t, x) = -\frac{\alpha(t)}{r} x$；闭环系统 $\mathrm{d} X_s^* = -\frac{\alpha(s)}{r} X_s^*\,\mathrm{d} s + \sigma\,\mathrm{d} B_s$ 是线性高斯 SDE，满足 $\mathbb{E}[\int_0^T |X_s^*|^2\,\mathrm{d} s] < \infty$，故 $\int_t^\cdot 2\alpha(s) X_s^* \sigma\,\mathrm{d} B_s$ 为真鞅（$u^* \in \mathcal{K}$）。由验证定理 21.11，$W(t, x) = \alpha(t)x^2 + \beta(t)$ 恰为值函数且 $u^*$ 全局最优。
 
 **21.5.** **(a) Chen 恒等式**：对 $0 \le s \le u \le t \le T$，拆分积分区间 $[s, t] = [s, u] \cup [u, t]$，并在后段写入 $X_r - X_s = (X_r - X_u) + (X_u - X_s)$：
   
@@ -3332,7 +3332,7 @@ A^{1,2}_{s,t} = \frac{1}{2}\int_s^t \bigl(X^1_r\,\mathrm{d} X^2_r - X^2_r\,\math
     = \iint_{\mathrm{int}(\Gamma)} \mathrm{d} x^1\,\mathrm{d} x^2,
 $$
 
-  精确等于路径与首尾弦围成的有向 Lévy 面积！
+  精确等于路径与首尾弦围成的有向 Lévy 面积。
 
 **21.6.** 下面给出完整的 Python 验证代码：
 
@@ -3395,6 +3395,6 @@ if __name__ == "__main__":
     demo_lqr_and_ito_strat_sig()
 ```
 
-  数值实验印证：(a) Riccati 方程从 $\alpha(T) = 0.2$ 逆时演化至 $\alpha(0) = 0.9967$，叠加噪声成本 $\beta(0) = 0.7971$ 给出精确值函数 $V(0, 1.2) = 2.2323$；最优线性反馈控制的实证期望成本为 $2.2502$，远低于非最优常数增益控制的 $3.5679$；(b) Stratonovich 与 It\^o 二阶矩阵对称部之差均值精准收敛于 $\frac{1}{2} I_2$（实测对角 $0.4993, 0.4998$，非对角 $0.0002$），而反对称 Lévy 面积逐路径差不超过 $1.78 \times 10^{-15}$——在代码层面彻底证伪了“随机积分选型会改变反对称面积”的误解！
+  数值实验印证：(a) Riccati 方程从 $\alpha(T) = 0.2$ 逆时演化至 $\alpha(0) = 0.9967$，叠加噪声成本 $\beta(0) = 0.7971$ 给出精确值函数 $V(0, 1.2) = 2.2323$；最优线性反馈控制的实证期望成本为 $2.2502$，远低于非最优常数增益控制的 $3.5679$；(b) Stratonovich 与 It\^o 二阶矩阵对称部之差均值精准收敛于 $\frac{1}{2} I_2$（实测对角 $0.4993, 0.4998$，非对角 $0.0002$），而反对称 Lévy 面积逐路径差不超过 $1.78 \times 10^{-15}$，验证了两种积分约定下反对称 Lévy 面积一致。
 
 }{}

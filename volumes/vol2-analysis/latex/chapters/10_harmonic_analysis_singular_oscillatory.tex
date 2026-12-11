@@ -3,12 +3,12 @@
 % ============================================================================
 \chapter{现代调和分析：奇异积分、频率分解与振荡积分}\label{ch:10}
 
-\begin{intuition}[驯服奇性与振荡：覆盖、抵消与相干干涉]
-  第~9 章的 Plancherel 定理在 $L^2(\R^n)$ 上赐予我们近乎完美的等距代数，但一旦离开 $p = 2$，Fourier 变换不再保范数，许多来自偏微分方程的卷积核（如 $\frac{1}{x}$ 与 $\partial_j\partial_k G(x) \sim |x|^{-n}$）恰好卡在局部可积的临界奇异指数 $-n$ 上，Young 卷积不等式彻底失效。现代调和分析用三套精密引擎突破了这一壁垒：
+\begin{intuition}[奇异积分与振荡积分：覆盖、抵消与相干干涉]
+  第~9 章的 Plancherel 定理给出了 $L^2(\R^n)$ 上的等距性质，但当 $p \neq 2$ 时，Fourier 变换不再保范数；同时许多来自偏微分方程的卷积核（如 $\frac{1}{x}$ 与 $\partial_j\partial_k G(x) \sim |x|^{-n}$）处于局部可积的临界奇异指数 $-n$ 上，Young 卷积不等式不再适用。现代调和分析围绕以下三个核心工具处理这类问题：
   \begin{itemize}[leftmargin=1.6em]
     \item \textbf{几何覆盖与停时分解}：\textbf{Vitali 覆盖引理}与 \textbf{Calder\'on--Zygmund 立方体分解}把函数切分为“有界好部”与“零均值坏部”，通过弱 $(1,1)$ 估计与第~6 章 Marcinkiewicz 实插值恢复整个开区间 $1 < p < \infty$ 的有界性。
-    \item \textbf{奇异抵消与端点替代}：\textbf{Calder\'on--Zygmund 奇异积分算子}（以 Hilbert 与 Riesz 变换为代表）凭借核的奇对称抵消与 H\"ormander 光滑性在 $1 < p < \infty$ 保持有界；而在崩塌的端点 $p = 1, \infty$，\textbf{实变 Hardy 空间 $H^1$} 与 \textbf{有界平均振荡空间 $\BMO$} 以 Fefferman 对偶 $(H^1)^* \cong \BMO$ 接过权杖。
-    \item \textbf{二进频率与相位干涉}：\textbf{Littlewood--Paley 分解}把信号按二进频壳拆解为近正交平方和；\textbf{van der Corput 引理与稳相法}则定量刻画高速振荡 $e^{i\lambda\phi(x)}$ 的相消衰减，为第~17 章色散 PDE 与第~18 章微局部分析铸造核心工具。
+    \item \textbf{奇异抵消与端点替代}：\textbf{Calder\'on--Zygmund 奇异积分算子}（以 Hilbert 与 Riesz 变换为代表）凭借核的奇对称抵消与 H\"ormander 光滑性在 $1 < p < \infty$ 保持有界；而在强有界性失效的端点 $p = 1, \infty$，\textbf{实变 Hardy 空间 $H^1$} 与 \textbf{有界平均振荡空间 $\BMO$} 通过 Fefferman 对偶 $(H^1)^* \cong \BMO$ 构成合适的替代空间。
+    \item \textbf{二进频率与相位干涉}：\textbf{Littlewood--Paley 分解}把信号按二进频壳拆解为近正交平方和；\textbf{van der Corput 引理与稳相法}则定量刻画高速振荡 $e^{i\lambda\phi(x)}$ 的相消衰减，为第~17 章色散 PDE 与第~18 章微局部分析提供核心工具。
   \end{itemize}
 \end{intuition}
 
@@ -39,7 +39,7 @@
   即 $B_j \subseteq 3 B_{i_l}$。对并集取测度并利用 $|3B| = 3^n|B|$ 即得测度界。
 \end{proof}
 
-\noindent （若面对无穷族有界半径球，因未必存在最大半径，可改取半径超过剩余上确界一半的球，此时放大因子由 $3$ 变为 $5$；而在测度内正则性配合下，上述有限 $3B$ 引理已足以攻克极大函数估计。）
+\noindent （若面对无穷族有界半径球，因未必存在最大半径，可改取半径超过剩余上确界一半的球，此时放大因子由 $3$ 变为 $5$；而在测度内正则性配合下，上述有限 $3B$ 引理已足以建立极大函数估计。）
 
 \begin{definition}[Hardy--Littlewood 极大函数]\label{def:ch10-hl-maximal}
   \idxtarget{idx:hl_maximal}对局部可积函数 $f \in L^1_{\Loc}(\R^n)$，定义其中心 \textbf{Hardy--Littlewood 极大函数}为
@@ -71,14 +71,14 @@
   \end{align*}
   由 Lebesgue 测度的内正则性（第~4 章），对一切紧子集 $K \subseteq E_\lambda$ 取上确界即得 $|E_\lambda| \le \frac{3^n}{\lambda}\|f\|_{L^1(\R^n)}$。
 
-  (2) 端点 $p = \infty$ 显然有 $\|Mf\|_{L^\infty} \le \|f\|_{L^\infty}$。因 $M$ 次线性，且同时具弱 $(1,1)$ 型与强 $(\infty, \infty)$ 型，直接调用第~6 章 \textbf{Marcinkiewicz 实插值定理}即得对一切 $1 < p < \infty$ 均强 $(p,p)$ 有界！具体地，将 $f$ 截断为 $f_1 = f\mathbf{1}_{|f|>\lambda/2}$ 与 $f_2 = f\mathbf{1}_{|f|\le \lambda/2}$，由 $Mf_2 \le \lambda/2$ 推出 $\{Mf > \lambda\} \subseteq \{Mf_1 > \lambda/2\}$，经层蛋糕公式积分可得显式常数 $C_{n,p} = 2\bigl(\frac{3^n p}{p-1}\bigr)^{1/p}$，清晰标示出 $p \to 1^+$ 时的 $(p-1)^{-1}$ 奇性。
+  (2) 端点 $p = \infty$ 显然有 $\|Mf\|_{L^\infty} \le \|f\|_{L^\infty}$。因 $M$ 次线性，且同时具弱 $(1,1)$ 型与强 $(\infty, \infty)$ 型，直接调用第~6 章 \textbf{Marcinkiewicz 实插值定理}即得对一切 $1 < p < \infty$ 均强 $(p,p)$ 有界。具体地，将 $f$ 截断为 $f_1 = f\mathbf{1}_{|f|>\lambda/2}$ 与 $f_2 = f\mathbf{1}_{|f|\le \lambda/2}$，由 $Mf_2 \le \lambda/2$ 推出 $\{Mf > \lambda\} \subseteq \{Mf_1 > \lambda/2\}$，经层蛋糕公式积分可得显式常数 $C_{n,p} = 2\bigl(\frac{3^n p}{p-1}\bigr)^{1/p}$，清晰标示出 $p \to 1^+$ 时的 $(p-1)^{-1}$ 奇性。
 \end{proof}
 
-\begin{pitfall}[$M$ 在 $L^1(\R^n)$ 上永不有界！]
-  若 $f \in L^1(\R^n)$ 非几乎处处为零，则当 $|x|$ 充分大时，取半径 $r = 2|x|$ 的球涵盖固定紧支撑质量，立得 $Mf(x) \ge c_f |x|^{-n}$（习题~10.1）。由于 $|x|^{-n}$ 在无穷远处不可积，\textbf{没有任何非零 $L^1$ 函数的极大函数落在 $L^1(\R^n)$ 中}！因此弱 $(1,1)$ 估计已是 $p = 1$ 处的最佳可能结果。
+\begin{pitfall}[$M$ 在 $L^1(\R^n)$ 上无界]
+  若 $f \in L^1(\R^n)$ 非几乎处处为零，则当 $|x|$ 充分大时，取半径 $r = 2|x|$ 的球涵盖固定紧支撑质量，立得 $Mf(x) \ge c_f |x|^{-n}$（习题~10.1）。由于 $|x|^{-n}$ 在无穷远处不可积，\textbf{没有任何非零 $L^1$ 函数的极大函数属于 $L^1(\R^n)$}。因此弱 $(1,1)$ 估计已是 $p = 1$ 处的最佳可能结果。
 \end{pitfall}
 
-借弱 $(1,1)$ 估计与稠密光滑逼近的“振荡泛函法”，可瞬间重建第~5 章的 \textbf{Lebesgue 微分定理}：
+借弱 $(1,1)$ 估计与稠密光滑逼近的“振荡泛函法”，可直接导出第~5 章的 \textbf{Lebesgue 微分定理}：
 
 \begin{corollary}[以极大函数导出 Lebesgue 微分定理]\label{cor:ch10-lebesgue-diff}
   对任意 $f \in L^1_{\Loc}(\R^n)$，几乎处处有
@@ -104,7 +104,7 @@
 
 \subsection{Calder\'on--Zygmund 立方体分解定理}
 
-当面对带有符号抵消的奇异积分算子时，仅靠极大函数还不够，我们需要一种“外科手术式”的尺阶拆分，把 $L^1$ 函数精确解剖为有界的好部与局部零均值的坏部：
+当面对带有符号抵消的奇异积分算子时，仅靠极大函数还不够，我们需要一种按尺度进行的函数拆分，将 $L^1$ 函数分解为有界的“好部”与局部零均值的“坏部”：
 
 \begin{theorem}[Calder\'on--Zygmund 立方体分解]\label{thm:ch10-cz-decomp}
   \idxtarget{idx:calderon_zygmund_decomp}设 $f \in L^1(\R^n)$ 且高度阈值 $\alpha > 0$。则存在可数族两两不相交的半开二进立方体 $\{Q_j\}_{j \ge 1}$ 以及分解 $f = g + b = g + \sum_{j \ge 1} b_j$，满足：
@@ -116,7 +116,7 @@
 \end{theorem}
 
 \begin{proof}
-  将 $\R^n$ 剖分为边长 $L$ 充分大的半开全等立方体网格，使 $L^{-n}\|f\|_{L^1} \le \alpha$，从而每个初始立方体均满足均值 $\frac{1}{|Q|}\int_Q |f| \le \alpha$。对所有未选中的立方体迭代执行\textbf{停时二等分算法}：将其各边二等分为 $2^n$ 个半边长子立方体 $Q'$；
+  将 $\R^n$ 剖分为边长 $L = 2^m$ 充分大的半开二进立方体网格，使 $L^{-n}\|f\|_{L^1} \le \alpha$，从而每个初始立方体均满足均值 $\frac{1}{|Q|}\int_Q |f| \le \alpha$。对所有未选中的立方体迭代执行\textbf{停时二等分算法}：将其各边二等分为 $2^n$ 个半边长子立方体 $Q'$；
   \begin{itemize}[leftmargin=1.6em]
     \item 若 $\frac{1}{|Q'|}\int_{Q'} |f| > \alpha$，则\textbf{停止细分}并将 $Q'$ 收录为选中族 $\{Q_j\}$ 的成员；
     \item 否则继续对 $Q'$ 执行下一轮二等分。
@@ -174,7 +174,7 @@
     |\Omega^*| &\le (2\sqrt{n})^n \sum_j |Q_j| \\
     &\le \frac{(2\sqrt{n})^n}{\gamma}\|f\|_{L^1} = \frac{(2\sqrt{n})^n A}{\alpha}\|f\|_{L^1}.
   \end{align*}
-  另一方面，对任意 $x \notin Q_j^*$ 与 $y \in Q_j$，几何关系保证 $|x - c_j| \ge \sqrt{n}\,\ell_j \ge 2|y - c_j|$。此时\textbf{零均值条件 $\int_{Q_j} b_j = 0$ 发挥神效}——可在核中免费减去常数 $K(x - c_j)$：
+  另一方面，对任意 $x \notin Q_j^*$ 与 $y \in Q_j$，几何关系保证 $|x - c_j| \ge \sqrt{n}\,\ell_j \ge 2|y - c_j|$。此时利用\textbf{零均值条件 $\int_{Q_j} b_j = 0$}，可在核中减去常数 $K(x - c_j)$：
   \[
     Tb_j(x) = \int_{Q_j} \bigl(K(x - y) - K(x - c_j)\bigr) b_j(y)\,\dd y \qquad (x \notin Q_j^*).
   \]
@@ -189,10 +189,10 @@
     \bigl|\{|Tf| > \alpha\}\bigr| \le \frac{\bigl(2^{n+2} + (2\sqrt{n})^n\bigr)A + 4B}{\alpha}\|f\|_{L^1}.
   \]
 
-  \textbf{第三步：插值与对偶通达 $1 < p < \infty$。}对 $1 < p < 2$，在弱 $(1,1)$ 与强 $(2,2)$ 之间施用第~6 章 Marcinkiewicz 实插值定理即得 $\|Tf\|_{L^p} \le C_{n,p}(A+B)\|f\|_{L^p}$。对 $2 < p < \infty$，考察 $L^2$-伴随算子 $T^*$：其核 $K^*(x) = \overline{K(-x)}$ 满足完全相同的 H\"ormander 条件且 $\|T^*\|_{L^2\to L^2} \le A$，故 $T^*$ 在共轭空间 $L^{p'}(\R^n)$（$1 < p' < 2$）上有界；由 $L^p$--$L^{p'}$ 对偶（第~6 章）立即得 $\|T\|_{L^p\to L^p} = \|T^*\|_{L^{p'}\to L^{p'}}$，证毕！
+  \textbf{第三步：插值与对偶通达 $1 < p < \infty$。}对 $1 < p < 2$，在弱 $(1,1)$ 与强 $(2,2)$ 之间施用第~6 章 Marcinkiewicz 实插值定理即得 $\|Tf\|_{L^p} \le C_{n,p}(A+B)\|f\|_{L^p}$。对 $2 < p < \infty$，考察 $L^2$-伴随算子 $T^*$：其核 $K^*(x) = \overline{K(-x)}$ 满足完全相同的 H\"ormander 条件且 $\|T^*\|_{L^2\to L^2} \le A$，故 $T^*$ 在共轭空间 $L^{p'}(\R^n)$（$1 < p' < 2$）上有界；由 $L^p$--$L^{p'}$ 对偶（第~6 章）立即得 $\|T\|_{L^p\to L^p} = \|T^*\|_{L^{p'}\to L^{p'}}$，证毕。
 \end{proof}
 
-\subsection{两大典范算子：Hilbert 变换与 Riesz 变换}
+\subsection{两类基本算子：Hilbert 变换与 Riesz 变换}
 
 \begin{example}[Hilbert 变换的 $L^p$ 有界性与 Fourier 级数 $L^p$ 收敛]\label{ex:ch10-hilbert}
   \idxtarget{idx:hilbert_transform}在一维实直线 $\R$ 上，定义 \textbf{Hilbert 变换}为与 Cauchy 主值核的卷积：
@@ -204,9 +204,9 @@
   \[
     \widehat{Hf}(\xi) = -i\operatorname{sgn}(\xi)\,\widehat{f}(\xi).
   \]
-  因 $|-i\operatorname{sgn}(\xi)| = 1$ a.e.，Plancherel 定理瞬间交付\textbf{精确 $L^2$ 等距} $\|Hf\|_{L^2(\R)} = \|f\|_{L^2(\R)}$ 与反演律 $H^2 = -I$！再检查核 $K(x) = \frac{1}{\pi x}$：$|K'(x)| = \frac{1}{\pi x^2}$ 满足 H\"ormander 条件，故定理~\ref{thm:ch10-cz-sio} 立刻宣告 \textbf{M. Riesz 定理}：$H$ 是弱 $(1,1)$ 型且对一切 $1 < p < \infty$ 在 $L^p(\R)$ 上有界！
+  因 $|-i\operatorname{sgn}(\xi)| = 1$ a.e.，由 Plancherel 定理立得\textbf{$L^2$ 等距性} $\|Hf\|_{L^2(\R)} = \|f\|_{L^2(\R)}$ 与反演关系 $H^2 = -I$。又核 $K(x) = \frac{1}{\pi x}$ 满足 $|K'(x)| = \frac{1}{\pi x^2}$，从而满足 H\"ormander 条件，故定理~\ref{thm:ch10-cz-sio} 直接给出 \textbf{M. Riesz 定理}：$H$ 是弱 $(1,1)$ 型算子，且对一切 $1 < p < \infty$ 在 $L^p(\R)$ 上有界。
 
-  这一有界性在环面 $\T$ 上立显神威：注意到频率截断示性函数 $\mathbf{1}_{[-N, N]}(\xi) = \frac{1}{2}\bigl(\operatorname{sgn}(\xi + N) - \operatorname{sgn}(\xi - N)\bigr)$ 恰可由调制后的 Hilbert 变换线性拼出，由此导出环面 Fourier 部分和算子 $S_N$ 对一切 $1 < p < \infty$ 满足一致界 $\|S_N f\|_{L^p(\T)} \le C_p \|f\|_{L^p(\T)}$，继而由三角多项式稠密性证得\textbf{所有 $1 < p < \infty$ 中均有 $\|S_N f - f\|_{L^p(\T)} \to 0$}（与第~9 章 $p = 1$ 处的发散惨状形成戏剧反差！）。
+  这一有界性可直接用于环面 $\T$：注意到频率截断示性函数 $\mathbf{1}_{[-N, N]}(\xi) = \frac{1}{2}\bigl(\operatorname{sgn}(\xi + N) - \operatorname{sgn}(\xi - N)\bigr)$（在端点外）可由调制后的 Hilbert 变换线性组合表示，由此可导出环面 Fourier 部分和算子 $S_N$ 对一切 $1 < p < \infty$ 满足一致界 $\|S_N f\|_{L^p(\T)} \le C_p \|f\|_{L^p(\T)}$，继而由三角多项式稠密性证得\textbf{对一切 $1 < p < \infty$ 均有 $\|S_N f - f\|_{L^p(\T)} \to 0$}（这与第~9 章 $p = 1$ 处的发散情形形成鲜明对比）。
 \end{example}
 
 \begin{example}[高维 Riesz 变换与椭圆 PDE 的 Calder\'on--Zygmund 估计]\label{ex:ch10-riesz}
@@ -215,14 +215,14 @@
     \widehat{R_j f}(\xi) &\coloneqq -i\frac{\xi_j}{|\xi|}\,\widehat{f}(\xi), \\
     R_j f(x) &= c_n \operatorname{p.v.}\int_{\R^n} \frac{x_j - y_j}{|x - y|^{n+1}}\,f(y)\,\dd y,
   \end{align*}
-  其中 $c_n = \frac{\Gamma((n+1)/2)}{\pi^{(n+1)/2}}$。当 $n = 1$ 时 $R_1 = H$。因乘子模 $\le 1$，$R_j$ 在 $L^2(\R^n)$ 上有界（且 $\sum_{j=1}^n R_j^2 = -I$）；核 $K_j(x) = c_n x_j |x|^{-n-1}$ 齐次度为 $-n$ 且满足 $|\nabla K_j(x)| \lesssim |x|^{-n-1}$，故定理~\ref{thm:ch10-cz-sio} 保证 $R_j$ 在一切 $L^p(\R^n)$（$1 < p < \infty$）上有界！
+  其中 $c_n = \frac{\Gamma((n+1)/2)}{\pi^{(n+1)/2}}$。当 $n = 1$ 时 $R_1 = H$。因乘子模 $\le 1$，$R_j$ 在 $L^2(\R^n)$ 上有界（且 $\sum_{j=1}^n R_j^2 = -I$）；核 $K_j(x) = c_n x_j |x|^{-n-1}$ 齐次度为 $-n$ 且满足 $|\nabla K_j(x)| \lesssim |x|^{-n-1}$，故定理~\ref{thm:ch10-cz-sio} 保证 $R_j$ 在一切 $L^p(\R^n)$（$1 < p < \infty$）上有界。
 
   现在考虑第~9 章的 Poisson 方程 $-\Delta u = f$（$u \in \Sch(\R^n)$）。在频率空间直接对比二阶偏导与 Laplacian（注意 $\widehat{-\Delta u}(\xi) = 4\pi^2|\xi|^2 \widehat{u}(\xi)$）：
   \begin{align*}
     \widehat{\partial_j \partial_k u}(\xi) &= -4\pi^2 \xi_j \xi_k \widehat{u}(\xi) \\
     &= \left(-i\frac{\xi_j}{|\xi|}\right)\left(-i\frac{\xi_k}{|\xi|}\right)\widehat{(-\Delta u)}(\xi),
   \end{align*}
-  亦即精确算子恒等式 $\partial_j \partial_k u = -R_j R_k(\Delta u)$（在空间域显式写作 $\partial_j\partial_k u = \operatorname{p.v.} K_{jk} * \Delta u + \frac{1}{n}\delta_{jk}\Delta u$，其中 $K_{jk}(x) = \frac{1}{\omega_{n-1}|x|^n}(\delta_{jk} - n\frac{x_j x_k}{|x|^2})$ 球面平均为零！）。复合有界性立得椭圆 PDE 正则性的基石——\textbf{Calder\'on--Zygmund $L^p$ 先验估计}（直供第~15--16 章）：
+  亦即精确算子恒等式 $\partial_j \partial_k u = -R_j R_k(\Delta u)$（在空间域显式写作 $\partial_j\partial_k u = \operatorname{p.v.} K_{jk} * \Delta u + \frac{1}{n}\delta_{jk}\Delta u$，其中 $K_{jk}(x) = \frac{1}{\omega_{n-1}|x|^n}(\delta_{jk} - n\frac{x_j x_k}{|x|^2})$ 球面平均为零）。复合有界性立得椭圆 PDE 正则性的基石——\textbf{Calder\'on--Zygmund $L^p$ 先验估计}（直供第~15--16 章）：
   \[
     \|\partial_j \partial_k u\|_{L^p(\R^n)} \le C_{n,p}\|\Delta u\|_{L^p(\R^n)}, \qquad \forall 1 < p < \infty.
   \]
@@ -257,7 +257,7 @@
   \[
     |\nabla K_\varepsilon(x)| \le \sum_{j \in \Z} 2^{j(n+1)} \frac{C}{(1 + 2^j |x|)^{n+2}} \lesssim_n |x|^{-n-1},
   \]
-  从而一致满足 H\"ormander 条件！由定理~\ref{thm:ch10-cz-sio}，存在与 $\varepsilon$ 无关的常数使 $\|T_\varepsilon f\|_{L^p}^p \le C_{n,p}^p \|f\|_{L^p}^p$。对随机符号 $\varepsilon$ 取数学期望并用 Fubini 换序，再对每个 $x$ 调用经典 \textbf{Khintchine 不等式} $\E_\varepsilon \bigl|\sum_j \varepsilon_j a_j\bigr|^p \asymp_p \bigl(\sum_j |a_j|^2\bigr)^{p/2}$，立得 $\|Sf\|_{L^p} \lesssim_{n,p} \|f\|_{L^p}$。
+  从而一致满足 H\"ormander 条件。由定理~\ref{thm:ch10-cz-sio}，存在与 $\varepsilon$ 无关的常数使 $\|T_\varepsilon f\|_{L^p}^p \le C_{n,p}^p \|f\|_{L^p}^p$。对随机符号 $\varepsilon$ 取数学期望并用 Fubini 换序，再对每个 $x$ 调用经典 \textbf{Khintchine 不等式} $\E_\varepsilon \bigl|\sum_j \varepsilon_j a_j\bigr|^p \asymp_p \bigl(\sum_j |a_j|^2\bigr)^{p/2}$，立得 $\|Sf\|_{L^p} \lesssim_{n,p} \|f\|_{L^p}$。
 
   \textbf{下界（对偶论证）}：令 $\widetilde{\psi}_j \coloneqq \psi_{j-1} + \psi_j + \psi_{j+1}$ 及 $\widetilde{P}_j f = \mathcal{F}^{-1}(\widetilde{\psi}_j \widehat{f})$，则 $\widetilde{\psi}_j \psi_j = \psi_j$。对任意 $h \in \Sch(\R^n)$，利用 Plancherel、Cauchy--Schwarz 与 H\"older 不等式，结合已证的 $\widetilde{S}$ 上界：
   \begin{align*}
@@ -268,11 +268,11 @@
   对 $\|h\|_{L^{p'}} \le 1$ 取上确界即得 $\|f\|_{L^p} \lesssim_{n,p} \|Sf\|_{L^p}$。
 \end{proof}
 
-\noindent 频率局域化的最大红利在于\textbf{导数等价于尺度乘法}（\textbf{Bernstein 不等式}）：因 $\widehat{P_j f}$ 支集在 $|\xi| \asymp 2^j$，Young 卷积不等式给出 $\|\partial^\alpha P_j f\|_{L^q} \lesssim 2^{j(|\alpha| + n(\frac{1}{p}-\frac{1}{q}))}\|P_j f\|_{L^p}$（$1 \le p \le q \le \infty$），这是第~15 章 Sobolev/Besov 嵌入与第~17 章非线性 PDE 频率分析的看家武器。
+\noindent 频率局域化的核心优势在于\textbf{导数等价于尺度乘法}（\textbf{Bernstein 不等式}）：因 $\widehat{P_j f}$ 支集在 $|\xi| \asymp 2^j$，Young 卷积不等式给出 $\|\partial^\alpha P_j f\|_{L^q} \lesssim 2^{j(|\alpha| + n(\frac{1}{p}-\frac{1}{q}))}\|P_j f\|_{L^p}$（$1 \le p \le q \le \infty$），这是第~15 章 Sobolev/Besov 嵌入与第~17 章非线性 PDE 频率分析的基本工具。
 
 \subsection{端点空间 \texorpdfstring{$H^1(\R^n)$}{H1(Rn)} 与 \texorpdfstring{$\BMO(\R^n)$}{BMO(Rn)} 及其 Fefferman 对偶}
 
-奇异积分算子在 $p = 1$ 与 $p = \infty$ 双双失效——例如 $H(\mathbf{1}_{[0,1]})(x) = \frac{1}{\pi}\ln\left|\frac{x}{x-1}\right|$ 既无界又不可积！现代分析学家用两个精妙空间完美接管了这两个端点：
+奇异积分算子在 $p = 1$ 与 $p = \infty$ 端点处均不再强有界，例如 $H(\mathbf{1}_{[0,1]})(x) = \frac{1}{\pi}\ln\left|\frac{x}{x-1}\right|$ 既无界又不可积。为此，现代调和分析引入以下两个端点替代空间：
 
 \begin{definition}[有界平均振荡空间 $\BMO(\R^n)$ 与实变 Hardy 空间 $H^1(\R^n)$]\label{def:ch10-bmo-h1}
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
@@ -294,7 +294,7 @@
 \end{proposition}
 
 \begin{proof}
-  任取球 $B = B_r(x_0)$，只需寻找常数 $c_B$ 使 $\frac{1}{|B|}\int_B |Tf - c_B| \lesssim (A+B)\|f\|_\infty$（三角不等式随即给出 $\frac{1}{|B|}\int_B |Tf - (Tf)_B| \le \frac{2}{|B|}\int_B |Tf - c_B|$）。将 $f$ 拆为近部 $f_1 \coloneqq f\mathbf{1}_{2B}$ 与远部 $f_2 \coloneqq f\mathbf{1}_{\R^n\setminus 2B}$。对近部由 Cauchy--Schwarz 与 $L^2$ 有界性：
+  采用等价的球面 $\BMO$ 范数：任取球 $B = B_r(x_0)$，只需寻找常数 $c_B$ 使 $\frac{1}{|B|}\int_B |Tf - c_B| \lesssim (A+B)\|f\|_\infty$（三角不等式随即给出 $\frac{1}{|B|}\int_B |Tf - (Tf)_B| \le \frac{2}{|B|}\int_B |Tf - c_B|$）。将 $f$ 拆为近部 $f_1 \coloneqq f\mathbf{1}_{2B}$ 与远部 $f_2 \coloneqq f\mathbf{1}_{\R^n\setminus 2B}$。对近部由 Cauchy--Schwarz 与 $L^2$ 有界性：
   \begin{align*}
     \frac{1}{|B|}\int_B |Tf_1| &\le \frac{\|Tf_1\|_{L^2}}{|B|^{1/2}} \\
     &\le \frac{A\|f_1\|_{L^2}}{|B|^{1/2}} \le 2^{n/2} A\|f\|_{L^\infty}.
@@ -305,7 +305,7 @@
     &\le \int_{|x_0-y|\ge 2|x-x_0|} |K(x-y) - K(x_0-y)|\,\|f\|_{L^\infty}\,\dd y \\
     &\le B\|f\|_{L^\infty}.
   \end{align*}
-  在 $B$ 上取平均并与近部相加即证 $\|Tf\|_{\BMO} \le 2(2^{n/2}A + B)\|f\|_{L^\infty}$。
+  在 $B$ 上取平均并与近部相加，得球面平均振荡不超过 $2(2^{n/2}A + B)\|f\|_{L^\infty}$，从而 $\|Tf\|_{\BMO} \le C_n(A + B)\|f\|_{L^\infty}$。
 \end{proof}
 
 \begin{theorem}[John--Nirenberg 指数衰减与 Fefferman 对偶定理]\label{thm:ch10-jn-fefferman}
@@ -314,7 +314,7 @@
     \[
       \bigl|\{x \in Q \mid |f(x) - f_Q| > \lambda\}\bigr| \le c_1 |Q|\,\exp\!\left(-\frac{c_2 \lambda}{\|f\|_{\BMO}}\right).
     \]
-    （这说明 $\BMO$ 函数的局部偏离呈指数尾衰减，对数奇性 $\ln|x|$ 已是 $\BMO$ 中最剧烈的奇性！）
+    （这说明 $\BMO$ 函数的局部偏离呈指数尾衰减，对数奇性 $\ln|x|$ 是 $\BMO$ 所能允许的临界奇性。）
     \item \textbf{Fefferman 对偶定理}：\idxtarget{idx:fefferman_duality}$H^1(\R^n)$ 的连续对偶空间典范同构于 $\BMO(\R^n)$：
     \[
       \bigl(H^1(\R^n)\bigr)^* \cong \BMO(\R^n).
@@ -322,7 +322,7 @@
   \end{enumerate}
 \end{theorem}
 
-\noindent 在原子分解下，Fefferman 对偶的“简单方向”一目了然：对支集在 $Q$ 上且零均值的 $H^1$-原子 $a$，有 $|\int f a| = |\int_Q (f - f_Q) a| \le |Q|^{-1}\int_Q |f - f_Q| \le \|f\|_{\BMO}$；由此借助命题~\ref{prop:ch10-linfty-bmo} 的对偶性立见 Calder\'on--Zygmund 算子同样有界地将 $H^1(\R^n)$ 映入 $L^1(\R^n)$（乃至 $H^1(\R^n)$），彻底补全了端点谱系：
+\noindent 在原子分解下，Fefferman 对偶的“简单方向”一目了然：对支集在 $Q$ 上且零均值的 $H^1$-原子 $a$，有 $|\int f a| = |\int_Q (f - f_Q) a| \le |Q|^{-1}\int_Q |f - f_Q| \le \|f\|_{\BMO}$；由此借助命题~\ref{prop:ch10-linfty-bmo} 的对偶性立见 Calder\'on--Zygmund 算子同样有界地将 $H^1(\R^n)$ 映入 $L^1(\R^n)$（乃至 $H^1(\R^n)$），补全了端点谱系：
 
 \begin{center}
 \begin{adjustbox}{max width=\linewidth}
@@ -344,7 +344,7 @@
 \[
   I(\lambda) \coloneqq \int_{\R^n} e^{i\lambda \phi(x)}\,a(x)\,\dd x,
 \]
-其中实相位 $\phi \in C^\infty(\R^n, \R)$，振幅 $a \in C_c^\infty(\R^n, \C)$。当 $\lambda \to +\infty$ 时，复指数 $e^{i\lambda\phi(x)}$ 高速旋转，除非相位停驻（$\nabla\phi = 0$），相邻贡献将剧烈相消！
+其中实相位 $\phi \in C^\infty(\R^n, \R)$，振幅 $a \in C_c^\infty(\R^n, \C)$。当 $\lambda \to +\infty$ 时，复指数 $e^{i\lambda\phi(x)}$ 高速旋转，除非相位停驻（$\nabla\phi = 0$），相邻贡献将相互抵消。
 
 \begin{proposition}[非驻相快速衰减原理]\label{prop:ch10-nonstationary}
   若对一切 $x \in \supp a$ 均有 $\nabla\phi(x) \neq 0$，则对任意整数 $N \ge 0$ 存在 $C_N > 0$ 使 $|I(\lambda)| \le C_N (1 + \lambda)^{-N}$（$\forall \lambda > 0$）。
@@ -361,7 +361,7 @@
 若相位存在驻点（$\phi'(x_0) = 0$），相消速度就取决于相位在驻点处“有多弯曲”（高阶导数非零阶数 $k$）。一维定量估计的基石是如下引理：
 
 \begin{lemma}[van der Corput 引理（$k = 1, 2$ 完整证明）]\label{lem:ch10-vdc}
-  \idxtarget{idx:van_der_corput}设实函数 $\phi \in C^k([a, b], \R)$（$k \in \{1, 2\}$）满足 $|\phi^{(k)}(x)| \ge 1$（$\forall x \in [a, b]$）；当 $k = 1$ 时额外假设 $\phi'$ 在 $[a, b]$ 上单调。则对一切 $\lambda > 0$，有与区间长度无关的一致界：
+  \idxtarget{idx:van_der_corput}设实函数 $\phi \in C^2([a, b], \R)$，$k \in \{1, 2\}$，满足 $|\phi^{(k)}(x)| \ge 1$（$\forall x \in [a, b]$）；当 $k = 1$ 时额外假设 $\phi'$ 在 $[a, b]$ 上单调。则对一切 $\lambda > 0$，有与区间长度无关的一致界：
   \[
     \left|\int_a^b e^{i\lambda\phi(x)}\,\dd x\right| \le c_k\,\lambda^{-1/k} \qquad (c_1 = 3,\; c_2 = 8).
   \]
@@ -395,7 +395,7 @@
       &\le \frac{3}{\lambda\delta} + \frac{3}{\lambda\delta} = \frac{6}{\lambda\delta}.
     \end{align*}
   \end{itemize}
-  合并并选取最佳平衡尺度 $\delta = \lambda^{-1/2}$，立得 $\left|\int_a^b e^{i\lambda\phi}\,\dd x\right| \le 2\delta + \frac{6}{\lambda\delta} = 8\lambda^{-1/2}$！
+  合并并选取最佳平衡尺度 $\delta = \lambda^{-1/2}$，立得 $\left|\int_a^b e^{i\lambda\phi}\,\dd x\right| \le 2\delta + \frac{6}{\lambda\delta} = 8\lambda^{-1/2}$。
 
   \textbf{含振幅 $\psi$ 的推广}：令 $F(x) \coloneqq \int_a^x e^{i\lambda\phi(t)}\,\dd t$，则 $|F(x)| \le c_k \lambda^{-1/k}$ 且 $F(a) = 0$。分部积分 $\int_a^b F'\psi = F(b)\psi(b) - \int_a^b F\psi'$ 后取模即证。
 \end{proof}
@@ -419,10 +419,10 @@
   &= \sqrt{\frac{2\pi}{\lambda|\mu|}}\,e^{i\frac{\pi}{4}\operatorname{sgn}(\mu)} \\
   &\quad \cdot \int_\R e^{-i\frac{2\pi^2}{\lambda\mu}\xi^2}\,\widehat{b}(\xi)\,\dd\xi,
 \end{align*}
-将右端指数按 $\lambda^{-1}$ Taylor 展开，首项 $\int \widehat{b}(\xi)\,\dd\xi = b(0)$ 恰给出主项系数，次项为 $O(\lambda^{-3/2})$，逐维相乘即得定理公式！
+将右端指数按 $\lambda^{-1}$ Taylor 展开，首项 $\int \widehat{b}(\xi)\,\dd\xi = b(0)$ 恰给出主项系数，次项为 $O(\lambda^{-3/2})$，逐维相乘即得定理公式。
 
-\begin{remark}[通往第~17 章色散 PDE 与第~18 章微局部分析的直通桥]\label{rem:ch10-dispersive-bridge}
-  自由 Schr\"odinger 方程 $i\partial_t u + \Delta u = 0$ 的解由卷积核 $K_t(x) = \int_{\R^n} e^{2\pi i x\cdot\xi - 4\pi^2 i t|\xi|^2}\,\dd\xi$ 给出。相位对 $\xi$ 的 Hessian 恰为 $-8\pi^2 t I_n$，由稳相/Fresnel 公式立即读出关键的\textbf{色散衰减估计} $\|e^{it\Delta}f\|_{L^\infty(\R^n)} \le (4\pi|t|)^{-n/2}\|f\|_{L^1(\R^n)}$——它将与第~6 章插值结合，在第~17 章孕育出 Strichartz 估计；同时，稳相展开也正是第~18 章拟微分算子复合符号渐近展开的计算核心！
+\begin{remark}[与第~17 章色散 PDE 及第~18 章微局部分析的联系]\label{rem:ch10-dispersive-bridge}
+  自由 Schr\"odinger 方程 $i\partial_t u + \Delta u = 0$ 的解由卷积核 $K_t(x) = \int_{\R^n} e^{2\pi i x\cdot\xi - 4\pi^2 i t|\xi|^2}\,\dd\xi$ 给出。相位对 $\xi$ 的 Hessian 恰为 $-8\pi^2 t I_n$，由稳相/Fresnel 公式立即读出关键的\textbf{色散衰减估计} $\|e^{it\Delta}f\|_{L^\infty(\R^n)} \le (4\pi|t|)^{-n/2}\|f\|_{L^1(\R^n)}$——它将与第~6 章插值结合，在第~17 章导出 Strichartz 估计；同时，稳相展开也是第~18 章拟微分算子复合符号渐近展开的计算核心。
 \end{remark}
 
 % ============================================================================
@@ -515,27 +515,27 @@ if __name__ == "__main__":
     demo_stationary_phase()
 \end{pythoncode}
 
-  \textbf{现象解读}：对零均值测试函数 $f(x) = \frac{1-x^2}{(1+x^2)^2}$，FFT 乘子法与交错半网格离散主值卷积在 $[-8, 8]$ 上的最大误差分别低至 $1.36 \times 10^{-5}$ 与 $6.54 \times 10^{-6}$，$L^2$ 范数等距偏差仅 $4.30 \times 10^{-6}$（提示：若函数均值非零，离散 FFT 的 $\xi = 0$ 截断会剔除直流分量，这恰是 $H^1$ 零均值结构的数值映照）。Littlewood--Paley 频带重构误差为 $8.88 \times 10^{-16}$，且 $\|Sf\|_{L^p}/\|f\|_{L^p}$ 在 $p = 1.5, 2.0, 4.0$ 上稳定保持在 $0.9228,\, 0.8728,\, 0.7702$。在振荡积分实验中，$\lambda^{1/2}|I(\lambda)|$ 从 $\lambda=20$ 处的 $1.79846$ 收敛至 $\lambda=1280$ 处的 $1.76679$（理论值 $\sqrt{\pi} \approx 1.77245$），相位 $\arg I(\lambda)$ 收敛至 $0.78986$（理论值 $\pi/4 \approx 0.78540$），双对数回归斜率为 $-0.5036$，与稳相标度律 $\lambda^{-1/2}$ 高度吻合！
+  \textbf{现象解读}：对零均值测试函数 $f(x) = \frac{1-x^2}{(1+x^2)^2}$，FFT 乘子法与交错半网格离散主值卷积在 $[-8, 8]$ 上的最大误差分别低至 $1.36 \times 10^{-5}$ 与 $6.54 \times 10^{-6}$，$L^2$ 范数等距偏差仅 $4.30 \times 10^{-6}$（提示：若函数均值非零，离散 FFT 的 $\xi = 0$ 截断会剔除直流分量，这恰是 $H^1$ 零均值结构的数值映照）。Littlewood--Paley 频带重构误差为 $8.88 \times 10^{-16}$，且 $\|Sf\|_{L^p}/\|f\|_{L^p}$ 在 $p = 1.5, 2.0, 4.0$ 上稳定保持在 $0.9228,\, 0.8728,\, 0.7702$。在振荡积分实验中，$\lambda^{1/2}|I(\lambda)|$ 从 $\lambda=20$ 处的 $1.79846$ 收敛至 $\lambda=1280$ 处的 $1.76679$（理论值 $\sqrt{\pi} \approx 1.77245$），相位 $\arg I(\lambda)$ 收敛至 $0.78986$（理论值 $\pi/4 \approx 0.78540$），双对数回归斜率为 $-0.5036$，与稳相标度律 $\lambda^{-1/2}$ 一致。
 \end{codemirror}
 
-\begin{masterbox}[多维视角贯通：现代调和分析的标度与分解哲学]
+\begin{masterbox}[多维视角：现代调和分析的标度与分解方法]
   \begin{itemize}[leftmargin=1.6em]
-    \item \textbf{软硬双轨合流}：Calder\'on--Zygmund 理论将几何覆盖（软/组合）与 $L^2$ Fourier 乘子（硬/能量）及 Marcinkiewicz 插值（第~6 章）熔于一炉，把难以直攻的 $L^p$ 奇异积分降维为弱 $(1,1)$ 与 $L^2$ 两项检查。
-    \item \textbf{椭圆与色散 PDE 双引擎}：Riesz 变换直接输出椭圆二阶导数 $L^p$ 估计（第~16 章），Littlewood--Paley 二进块定义现代 Sobolev/Besov 正则尺度（第~15 章），而 van der Corput 与稳相渐近直接驱动色散方程衰减（第~17 章）及微局部拟微分演算（第~18 章）。
-    \item \textbf{端点对偶美学}：$H^1 \subsetneq L^1 \cdots L^\infty \subsetneq \BMO$ 的对称结构揭示了分析学中“以零均值约束换取奇异积分闭合性、以平均振荡替代逐点有界性”的深刻对偶智慧。
+    \item \textbf{几何与频域结合}：Calder\'on--Zygmund 理论将几何覆盖、$L^2$ Fourier 乘子与 Marcinkiewicz 插值（第~6 章）结合起来，把 $L^p$ 奇异积分有界性归结为弱 $(1,1)$ 与 $L^2$ 两项估计。
+    \item \textbf{与椭圆及色散 PDE 的接口}：Riesz 变换直接给出椭圆二阶导数 $L^p$ 估计（第~16 章），Littlewood--Paley 二进块用于刻画现代 Sobolev/Besov 正则空间（第~15 章），而 van der Corput 引理与稳相渐近则是色散方程衰减估计（第~17 章）与微局部拟微分演算（第~18 章）的基础。
+    \item \textbf{端点对偶结构}：$H^1 \subsetneq L^1$ 与 $L^\infty \subsetneq \BMO$ 的对偶结构表明，通过零均值条件可保持奇异积分的闭合性，而以平均振荡替代逐点有界性则可刻画其对偶端点空间。
   \end{itemize}
 \end{masterbox}
 
 % ============================================================================
 \begin{exercises}
   \item \easy
-    设 $f \in L^1(\R^n)$ 满足 $\|f\|_{L^1(\R^n)} > 0$。证明存在常数 $c > 0$ 与 $R > 0$，使得对一切 $|x| \ge R$ 均有 $Mf(x) \ge c|x|^{-n}$，由此严格推出 $Mf \notin L^1(\R^n)$（故 Hardy--Littlewood 极大算子绝不在 $L^1(\R^n)$ 上有界）。
+    设 $f \in L^1(\R^n)$ 满足 $\|f\|_{L^1(\R^n)} > 0$。证明存在常数 $c > 0$ 与 $R > 0$，使得对一切 $|x| \ge R$ 均有 $Mf(x) \ge c|x|^{-n}$，由此严格推出 $Mf \notin L^1(\R^n)$（故 Hardy--Littlewood 极大算子不在 $L^1(\R^n)$ 上有界）。
 
   \item \easy
     显式计算区间示性函数 $\mathbf{1}_{[a, b]}$（$a < b$）的 Hilbert 变换 $H(\mathbf{1}_{[a, b]})(x)$，验证其既不属于 $L^1(\R)$ 也不属于 $L^\infty(\R)$，并直接利用命题~\ref{prop:ch10-linfty-bmo}（或直接计算）说明 $H(\mathbf{1}_{[a, b]}) \in \BMO(\R)$。
 
   \item \med
-    证明：(a) 对任意维数 $n \ge 1$，无界函数 $f(x) = \ln|x|$ 属于 $\BMO(\R^n)$（提示：利用伸缩与平移不变性将所有球分为“靠近原点”与“远离原点”两类）；(b) 与之相反，在一维实直线上，函数 $g(x) = \operatorname{sgn}(x)\ln|x|$ \textbf{不属于} $\BMO(\R)$！（体会符号翻转如何破坏对数奇性的均值抵消！）
+    证明：(a) 对任意维数 $n \ge 1$，无界函数 $f(x) = \ln|x|$ 属于 $\BMO(\R^n)$（提示：利用伸缩与平移不变性将所有球分为“靠近原点”与“远离原点”两类）；(b) 与之相反，在一维实直线上，函数 $g(x) = \operatorname{sgn}(x)\ln|x|$ \textbf{不属于} $\BMO(\R)$（说明符号翻转会破坏对数奇性的均值抵消）。
 
   \item \med
     对任意 $u \in C_c^\infty(\R^n)$，利用例~\ref{ex:ch10-riesz} 中的 Riesz 变换恒等式 $\partial_j \partial_k u = -R_j R_k(\Delta u)$，证明：(a) 对每个 $1 < p < \infty$ 均有 Calder\'on--Zygmund 估计 $\sum_{j,k=1}^n \|\partial_j\partial_k u\|_{L^p(\R^n)} \le C_{n,p}\|\Delta u\|_{L^p(\R^n)}$；(b) 在 $p = 2$ 时借助 Plancherel 定理证明精确的 \textbf{Hessian $L^2$ 等距恒等式}：
@@ -549,7 +549,7 @@ if __name__ == "__main__":
       \operatorname{Ai}(-R) &= \frac{R^{1/2}}{2\pi}\int_{-\infty}^{\infty} e^{i\lambda\phi(u)}\,\dd u, \\
       \lambda &= R^{3/2}, \qquad \phi(u) = \frac{u^3}{3} - u.
     \end{align*}
-    将积分轴拆分为中段 $[-1/2, 0] \cup [0, 1/2]$（满足 $|\phi'(u)| \ge \frac{3}{4}$ 且 $\phi'$ 在两半段各自单调）与两侧 $|u| \ge \frac{1}{2}$（含两驻点 $u = \pm 1$，满足 $|\phi''(u)| = 2|u| \ge 1$），直接施用 van der Corput 引理（引理~\ref{lem:ch10-vdc}，在无穷远处取截断极限）证明一致衰减界 $|\operatorname{Ai}(-R)| \lesssim R^{-1/4}$（$\forall R \ge 1$）！
+    将积分轴拆分为中段 $[-1/2, 0] \cup [0, 1/2]$（满足 $|\phi'(u)| \ge \frac{3}{4}$ 且 $\phi'$ 在两半段各自单调）与两侧 $|u| \ge \frac{1}{2}$（含两驻点 $u = \pm 1$，满足 $|\phi''(u)| = 2|u| \ge 1$），直接施用 van der Corput 引理（引理~\ref{lem:ch10-vdc}，在无穷远处取截断极限）证明一致衰减界 $|\operatorname{Ai}(-R)| \lesssim R^{-1/4}$（$\forall R \ge 1$）。
 
   \item \codeex
     编写 Python 脚本：(a) 在二维周期网格 $[-8, 8]^2$ 上通过 2D FFT 构造 Riesz 乘子 $R_1, R_2$，对测试函数 $u(x, y) = (xy + \frac{1}{2}x^2)e^{-\frac{1}{2}(x^2+y^2)}$ 数值验证恒等式 $\partial_x\partial_y u = -R_1 R_2(\Delta u)$ 及习题~10.4(b) 中的 Hessian $L^2$ 等距 $\sum_{j,k}\|\partial_j\partial_k u\|_2^2 = \|\Delta u\|_2^2$；(b) 对 $R \in [2, 100]$ 比较 Airy 函数 $\operatorname{Ai}(-R)$（调用 \texttt{scipy.special.airy}）、截断振荡积分数值计算与稳相渐近公式 $\pi^{-1/2} R^{-1/4}\sin(\frac{2}{3}R^{3/2} + \frac{\pi}{4})$，检验各窗口内最大包络 $\max R^{1/4}|\operatorname{Ai}(-R)|$ 精确逼近 $\pi^{-1/2} \approx 0.56419$。

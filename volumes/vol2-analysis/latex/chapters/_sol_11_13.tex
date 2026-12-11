@@ -13,7 +13,7 @@
   \[
     \|\psi - \varphi_n\|_{X^*} \ge |(\psi - \varphi_n)(x_n)| = |\varphi_n(x_n)| \ge \frac{1}{2},
   \]
-  与 $\{\varphi_n\}$ 在 $S_{X^*}$ 中稠密矛盾！故 $X = M$ 可分。
+  与 $\{\varphi_n\}$ 在 $S_{X^*}$ 中稠密矛盾。故 $X = M$ 可分。
 
   \textbf{逆命题反例}：取 $X = \ell^1(\N)$，有限支撑有理序列在其中稠密故 $X$ 可分；但其对偶 $(\ell^1)^* \cong \ell^\infty(\N)$ 不可分（全部 $\{0, 1\}$-序列构成基数为 $\mathfrak{c}$ 的集合，任意两不同成员间距恒为 $1$）。
 \end{solution}
@@ -34,7 +34,7 @@
   任取 $x = (x_1, x_2, \dots) \in B_{c_0}$，则 $\|x\|_\infty \le 1$ 且 $\lim_{k\to\infty} x_k = 0$。故必存在下标 $N \ge 1$ 使 $|x_N| \le 1/2$。令 $y \coloneqq x + \frac{1}{2} e_N$、$z \coloneqq x - \frac{1}{2} e_N$（其中 $e_N$ 为第 $N$ 标准基向量）。显然 $y, z \in c_0$、$y \neq z$，且第 $N$ 分量满足 $|x_N \pm 1/2| \le |x_N| + 1/2 \le 1$，其余分量同 $x$，故 $y, z \in B_{c_0}$。又 $x = \frac{1}{2}(y + z)$，表明 $x$ 不是极点。因 $x$ 任意，得 $\operatorname{ext}(B_{c_0}) = \emptyset$。
 
   \textbf{(b) $c_0$ 不是任何 Banach 空间的对偶。}
-  反证：假设存在 Banach 空间 $Y$ 与线性等距同构 $\Phi : Y^* \xrightarrow{\sim} c_0$。由 Banach--Alaoglu 定理（定理~\ref{thm:ch11-banach-alaoglu}），$B_{Y^*}$ 在 Hausdorff 局部凸空间 $(Y^*, \sigma(Y^*, Y))$ 中是非空紧致凸集。由 Krein--Milman 定理（定理~\ref{thm:ch11-krein-milman}），$\operatorname{ext}(B_{Y^*}) \neq \emptyset$。因线性等距双射将 $B_{Y^*}$ 映为 $B_{c_0}$ 并保持凸组合，故 $\Phi(\operatorname{ext}(B_{Y^*})) = \operatorname{ext}(B_{c_0}) \neq \emptyset$，与 (a) 矛盾！
+  反证：假设存在 Banach 空间 $Y$ 与线性等距同构 $\Phi : Y^* \xrightarrow{\sim} c_0$。由 Banach--Alaoglu 定理（定理~\ref{thm:ch11-banach-alaoglu}），$B_{Y^*}$ 在 Hausdorff 局部凸空间 $(Y^*, \sigma(Y^*, Y))$ 中是非空紧致凸集。由 Krein--Milman 定理（定理~\ref{thm:ch11-krein-milman}），$\operatorname{ext}(B_{Y^*}) \neq \emptyset$。因线性等距双射将 $B_{Y^*}$ 映为 $B_{c_0}$ 并保持凸组合，故 $\Phi(\operatorname{ext}(B_{Y^*})) = \operatorname{ext}(B_{c_0}) \neq \emptyset$，与 (a) 矛盾。
 \end{solution}
 
 \begin{solution}[11.4]
@@ -124,7 +124,7 @@ if __name__ == "__main__":
 \begin{solution}[12.1]
   若范数 $\|\cdot\|$ 由某个内积诱导，则它必对一切 $x, y$ 满足平行四边形法则~\eqref{eq:ch12-parallelogram}：$\|x+y\|^2 + \|x-y\|^2 = 2\|x\|^2 + 2\|y\|^2$。
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
-    \item \textbf{空间 $(C([0,1]), \|\cdot\|_\infty)$}：取 $f(t) = t$ 与 $g(t) = 1 - t$，则 $\|f\|_\infty = \|g\|_\infty = 1$，$f + g \equiv 1$ 故 $\|f+g\|_\infty = 1$，而 $f(t) - g(t) = 2t - 1$ 故 $\|f-g\|_\infty = 1$。代入法则得左端 $1^2 + 1^2 = 2 \neq 4 = 2(1^2 + 1^2)$，违背平行四边形法则！
+    \item \textbf{空间 $(C([0,1]), \|\cdot\|_\infty)$}：取 $f(t) = t$ 与 $g(t) = 1 - t$，则 $\|f\|_\infty = \|g\|_\infty = 1$，$f + g \equiv 1$ 故 $\|f+g\|_\infty = 1$，而 $f(t) - g(t) = 2t - 1$ 故 $\|f-g\|_\infty = 1$。代入法则得左端 $1^2 + 1^2 = 2 \neq 4 = 2(1^2 + 1^2)$，违背平行四边形法则。
     \item \textbf{空间 $\ell^p(\N)$（$p \neq 2$）}：取前两个标准基向量 $e_1 = (1, 0, \dots)$ 与 $e_2 = (0, 1, 0, \dots)$，有 $\|e_1\|_p = \|e_2\|_p = 1$ 及 $\|e_1 \pm e_2\|_p = 2^{1/p}$（$p = \infty$ 时为 $1$）。左端为 $2 \cdot 2^{2/p} = 2^{1 + 2/p}$（$p = \infty$ 时为 $2$），右端为 $4 = 2^2$；二者相等当且仅当 $1 + 2/p = 2 \iff p = 2$。故 $p \neq 2$ 时范数绝不由内积诱导。
   \end{enumerate}
 \end{solution}
@@ -132,14 +132,14 @@ if __name__ == "__main__":
 \begin{solution}[12.2]
   因 $\|S\| = \|S^*\| = 1$，二者的谱均含于闭单位圆盘 $\overline{\mathbb{D}} = \{\lambda \in \C \mid |\lambda| \le 1\}$。
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
-    \item \textbf{右移位 $S$}：若 $S x = \lambda x$，逐分量比较得 $0 = \lambda x_1$ 与 $x_k = \lambda x_{k+1}$（$k \ge 1$），无论 $\lambda = 0$ 或 $\lambda \neq 0$ 均推出 $x = 0$，故\textbf{点谱 $\sigma_p(S) = \emptyset$}。求 $(S - \lambda I)$ 值域的正交补：$\operatorname{ran}(S - \lambda I)^\perp = \ker(S^* - \bar\lambda I)$。方程 $S^* y = \bar\lambda y$ 即 $y_{k+1} = \bar\lambda y_k$，通解为 $y = c(1, \bar\lambda, \bar\lambda^2, \dots)$，其落入 $\ell^2(\N)$ 当且仅当 $\sum_{k=0}^\infty |\lambda|^{2k} < \infty \iff |\lambda| < 1$！因此当 $|\lambda| < 1$ 时值域不稠密，得\textbf{剩余谱 $\sigma_r(S) = \mathbb{D}$}。因 $\sigma(S)$ 为闭集，必含圆周 $S^1 = \partial\mathbb{D}$；而在 $|\lambda| = 1$ 上既非特征值又值域稠密（$\ker(S^* - \bar\lambda I) = \{0\}$），故\textbf{连续谱 $\sigma_c(S) = S^1$}。
+    \item \textbf{右移位 $S$}：若 $S x = \lambda x$，逐分量比较得 $0 = \lambda x_1$ 与 $x_k = \lambda x_{k+1}$（$k \ge 1$），无论 $\lambda = 0$ 或 $\lambda \neq 0$ 均推出 $x = 0$，故\textbf{点谱 $\sigma_p(S) = \emptyset$}。求 $(S - \lambda I)$ 值域的正交补：$\operatorname{ran}(S - \lambda I)^\perp = \ker(S^* - \bar\lambda I)$。方程 $S^* y = \bar\lambda y$ 即 $y_{k+1} = \bar\lambda y_k$，通解为 $y = c(1, \bar\lambda, \bar\lambda^2, \dots)$，其落入 $\ell^2(\N)$ 当且仅当 $\sum_{k=0}^\infty |\lambda|^{2k} < \infty \iff |\lambda| < 1$。因此当 $|\lambda| < 1$ 时值域不稠密，得\textbf{剩余谱 $\sigma_r(S) = \mathbb{D}$}。因 $\sigma(S)$ 为闭集，必含圆周 $S^1 = \partial\mathbb{D}$；而在 $|\lambda| = 1$ 上既非特征值又值域稠密（$\ker(S^* - \bar\lambda I) = \{0\}$），故\textbf{连续谱 $\sigma_c(S) = S^1$}。
     \item \textbf{左移位 $S^*$}：上述求解已表明\textbf{点谱 $\sigma_p(S^*) = \mathbb{D}$}，且 $S^1 \cap \sigma_p(S^*) = \emptyset$。对 $|\lambda| = 1$，$\operatorname{ran}(S^* - \lambda I)^\perp = \ker(S - \bar\lambda I) = \{0\}$，故\textbf{剩余谱 $\sigma_r(S^*) = \emptyset$}；又因 $\sigma(S^*)$ 闭且含 $\mathbb{D}$，立得\textbf{连续谱 $\sigma_c(S^*) = S^1$}。
     \item \textbf{指标验证}：$S^k(x_1, x_2, \dots) = (0, \dots, 0, x_1, x_2, \dots)$ 是等距算子，故 $\ker S^k = \{0\}$ 且值域 $\{y \in \ell^2 \mid y_1 = \cdots = y_k = 0\}$ 闭、余维数为 $k$，于是 $\operatorname{ind}(S^k) = 0 - k = -k$（亦与定理~\ref{thm:ch12-fredholm-index}(2) 的 $\operatorname{ind}(S^k) = k\operatorname{ind}(S) = -k$ 一致）。
   \end{enumerate}
 \end{solution}
 
 \begin{solution}[12.3]
-  考察算子 $A \coloneqq K^* K \in \mathcal{K}(H_1)$。因 $\mathcal{K}$ 为双边 $*$-理想，$A$ 为紧自伴算子且满足正定性 $\langle x, Ax\rangle = \|Kx\|^2 \ge 0$，故其全部非零特征值必严格为正：$\mu_1 \ge \mu_2 \ge \cdots > 0$（若无穷个则 $\mu_n \to 0$）。由紧自伴谱定理（定理~\ref{thm:ch12-compact-spectral}），存在相应标准正交特征向量族 $\{e_n\} \subseteq H_1$ 使 $H_1 = \ker A \oplus \overline{\operatorname{span}}\{e_n\}$。注意 $x \in \ker A \iff \|Kx\|^2 = \langle x, K^* K x\rangle = 0 \iff x \in \ker K$。
+  考察算子 $A \coloneqq K^* K \in \mathcal{K}(H_1)$。因 $\mathcal{K}$ 为双边 $*$-理想，$A$ 为紧自伴算子且满足非负性 $\langle x, Ax\rangle = \|Kx\|^2 \ge 0$，故其全部非零特征值必严格为正：$\mu_1 \ge \mu_2 \ge \cdots > 0$（若无穷个则 $\mu_n \to 0$）。由紧自伴谱定理（定理~\ref{thm:ch12-compact-spectral}），存在相应标准正交特征向量族 $\{e_n\} \subseteq H_1$ 使 $H_1 = \ker A \oplus \overline{\operatorname{span}}\{e_n\}$。注意 $x \in \ker A \iff \|Kx\|^2 = \langle x, K^* K x\rangle = 0 \iff x \in \ker K$。
 
   令奇异值 $s_n \coloneqq \sqrt{\mu_n} > 0$（$s_n \to 0$）并定义向量 $f_n \coloneqq s_n^{-1} K e_n \in H_2$。检验 $\{f_n\}$ 标准正交：
   \begin{align*}
@@ -159,7 +159,7 @@ if __name__ == "__main__":
 
 \begin{solution}[12.4]
   \textbf{(a) 位置算子 $Q$ 的自伴性、纯连续谱与谱测度。}
-  因 $C_c^\infty(\R) \subseteq \mathcal{D}(Q)$，$Q$ 稠定，且显然满足 $\langle \phi, Q\psi\rangle = \int_\R x\,\overline{\phi(x)}\psi(x)\,\dd x = \langle Q\phi, \psi\rangle$（对称）。任取 $\phi \in \mathcal{D}(Q^*)$ 并记 $\eta \coloneqq Q^* \phi \in L^2(\R)$；对一切 $\psi \in C_c^\infty(\R)$ 有 $\int_\R \overline{(x\phi(x) - \eta(x))}\psi(x)\,\dd x = 0$，故 $x\phi(x) = \eta(x)$ 几乎处处成立，从而 $x\phi \in L^2(\R)$，即 $\phi \in \mathcal{D}(Q)$！因此 $Q = Q^*$ 自伴。
+  因 $C_c^\infty(\R) \subseteq \mathcal{D}(Q)$，$Q$ 稠定，且显然满足 $\langle \phi, Q\psi\rangle = \int_\R x\,\overline{\phi(x)}\psi(x)\,\dd x = \langle Q\phi, \psi\rangle$（对称）。任取 $\phi \in \mathcal{D}(Q^*)$ 并记 $\eta \coloneqq Q^* \phi \in L^2(\R)$；对一切 $\psi \in C_c^\infty(\R)$ 有 $\int_\R \overline{(x\phi(x) - \eta(x))}\psi(x)\,\dd x = 0$，故 $x\phi(x) = \eta(x)$ 几乎处处成立，从而 $x\phi \in L^2(\R)$，即 $\phi \in \mathcal{D}(Q)$。因此 $Q = Q^*$ 自伴。
 
   若 $Q\psi = \lambda\psi$，则 $(x - \lambda)\psi(x) = 0$ a.e.，因单点集 $\{\lambda\}$ 零测故 $\psi = 0$ a.e.，从而 $\sigma_p(Q) = \emptyset$。由命题~\ref{prop:ch12-sa-spectrum} 知 $\sigma_r(Q) = \emptyset$ 且 $\sigma(Q) \subseteq \R$。对任意 $\lambda \in \R$，构造归一化集中波包 $\psi_n \coloneqq \sqrt{n/2}\,\mathbf{1}_{[\lambda - 1/n, \lambda + 1/n]} \in \mathcal{D}(Q)$，有 $\|\psi_n\|_2 = 1$ 而 $\|(Q - \lambda I)\psi_n\|_2 \le 1/n \to 0$，故 $Q - \lambda I$ 无有界逆，即 $\sigma(Q) = \sigma_c(Q) = \R$。易验其投影值测度即为指示函数乘法 $(E(\Delta)\psi)(x) = \mathbf{1}_\Delta(x)\psi(x)$，对应 Stone 酉群为 $(e^{-itQ}\psi)(x) = e^{-itx}\psi(x)$。
 
@@ -183,7 +183,7 @@ if __name__ == "__main__":
   \[
     A + B \pm i\mu I = \bigl(I + B(A \pm i\mu I)^{-1}\bigr)(A \pm i\mu I).
   \]
-  因为 $A \pm i\mu I : \mathcal{D}(A) \to H$ 与 $I + K_\pm : H \to H$ 均为满射，故 $\operatorname{ran}(A + B \pm i\mu I) = H$。由与定理~\ref{thm:ch12-von-neumann}(1) 相同的自伴基本判准（将 $i$ 伸缩为 $i\mu$，亦即检验 $y \in \mathcal{D}(T^*)$ 必属 $\mathcal{D}(A)$），立得 $A + B$ 在 $\mathcal{D}(A)$ 上自伴！
+  因为 $A \pm i\mu I : \mathcal{D}(A) \to H$ 与 $I + K_\pm : H \to H$ 均为满射，故 $\operatorname{ran}(A + B \pm i\mu I) = H$。由与定理~\ref{thm:ch12-von-neumann}(1) 相同的自伴基本判准（将 $i$ 伸缩为 $i\mu$，亦即检验 $y \in \mathcal{D}(T^*)$ 必属 $\mathcal{D}(A)$），立得 $A + B$ 在 $\mathcal{D}(A)$ 上自伴。
 \end{solution}
 
 \begin{solution}[12.6]
@@ -249,7 +249,7 @@ if __name__ == "__main__":
   \end{align*}
   故 $\|\Phi(a)\|_B \le \|a\|_A$（自动压缩）。
 
-  下证若 $\Phi$ 单射则必等距：只需证对所有自伴元 $h = h^* \in A$ 有 $\|\Phi(h)\|_B = \|h\|_A$（一般元再用 $\|\Phi(a)\|_B^2 = \|\Phi(a^* a)\|_B = \|a^* a\|_A = \|a\|_A^2$）。反证：若某自伴元 $h$ 满足 $\|\Phi(h)\|_B < \|h\|_A$，则因谱半径等于范数，紧子集 $\sigma_B(\Phi(h))$ 严格真含于 $\sigma_A(h)$！选取非零连续函数 $f \in C(\sigma_A(h))$ 使其在 $\sigma_B(\Phi(h))$ 上恒为零，但在 $\sigma_A(h) \setminus \sigma_B(\Phi(h))$ 某点处非零。由连续函数演算（推论~\ref{cor:ch13-cont-fc}），$f(h) \neq 0$；另一方面，取多项式列 $p_n \to f$ 一致收敛于 $\sigma_A(h)$，因 $\Phi$ 连续且保多项式，有 $\Phi(f(h)) = \lim \Phi(p_n(h)) = \lim p_n(\Phi(h)) = f(\Phi(h)) = 0$，与 $\Phi$ 单射矛盾！故 $\Phi$ 必等距。
+  下证若 $\Phi$ 单射则必等距：只需证对所有自伴元 $h = h^* \in A$ 有 $\|\Phi(h)\|_B = \|h\|_A$（一般元再用 $\|\Phi(a)\|_B^2 = \|\Phi(a^* a)\|_B = \|a^* a\|_A = \|a\|_A^2$）。反证：若某自伴元 $h$ 满足 $\|\Phi(h)\|_B < \|h\|_A$，则因谱半径等于范数，紧子集 $\sigma_B(\Phi(h))$ 严格真含于 $\sigma_A(h)$。选取非零连续函数 $f \in C(\sigma_A(h))$ 使其在 $\sigma_B(\Phi(h))$ 上恒为零，但在 $\sigma_A(h) \setminus \sigma_B(\Phi(h))$ 某点处非零。由连续函数演算（推论~\ref{cor:ch13-cont-fc}），$f(h) \neq 0$；另一方面，取多项式列 $p_n \to f$ 一致收敛于 $\sigma_A(h)$，因 $\Phi$ 连续且保多项式，有 $\Phi(f(h)) = \lim \Phi(p_n(h)) = \lim p_n(\Phi(h)) = f(\Phi(h)) = 0$，与 $\Phi$ 单射矛盾。故 $\Phi$ 必等距。
 \end{solution}
 
 \begin{solution}[13.2]
@@ -257,7 +257,7 @@ if __name__ == "__main__":
 
   任取特征标 $\chi \in \Delta(\ell^1(\Z))$，令 $z \coloneqq \chi(u) \in \C$。因 $\|\chi\| = 1$，既有 $|z| = |\chi(u)| \le \|u\|_1 = 1$，又有 $|z|^{-1} = |\chi(u^{-1})| \le \|u^{-1}\|_1 = 1$，故必有 $|z| = 1$（即 $z \in S^1$），再由连续性立得 $\chi(f) = \sum_{n\in\Z} f(n) z^n$。反之对每个 $z \in S^1$，$\chi_z(f) \coloneqq \sum_{n\in\Z} f(n) z^n$ 显然是 $\Delta(\ell^1(\Z))$ 中的非零代数同态。映射 $\Psi : \Delta(\ell^1(\Z)) \to S^1,\, \chi \mapsto \chi(u)$ 是从紧致空间到 Hausdorff 空间的连续双射，故为同胚（见习题~2.1），且在此等同下 Gelfand 变换即为 $\widehat{f}(z) = \sum_{n\in\Z} f(n) z^n$。
 
-  \textbf{Wiener $1/f$ 定理}：若 $\widehat{f}(z) \neq 0$（$\forall z \in S^1$），则 $0 \notin \widehat{f}(\Delta(\ell^1(\Z))) = \sigma_{\ell^1(\Z)}(f)$，故 $f$ 在 $\ell^1(\Z)$ 中可逆！即存在 $g \in \ell^1(\Z)$ 使 $f * g = \delta_0$，取 Gelfand 变换立得 $\widehat{g}(z) = 1/\widehat{f}(z)$，亦即 $1/\widehat{f}$ 展开为绝对收敛的 Fourier 级数 $\sum_{n\in\Z} g(n) z^n$！
+  \textbf{Wiener $1/f$ 定理}：若 $\widehat{f}(z) \neq 0$（$\forall z \in S^1$），则 $0 \notin \widehat{f}(\Delta(\ell^1(\Z))) = \sigma_{\ell^1(\Z)}(f)$，故 $f$ 在 $\ell^1(\Z)$ 中可逆。即存在 $g \in \ell^1(\Z)$ 使 $f * g = \delta_0$，取 Gelfand 变换立得 $\widehat{g}(z) = 1/\widehat{f}(z)$，亦即 $1/\widehat{f}$ 展开为绝对收敛的 Fourier 级数 $\sum_{n\in\Z} g(n) z^n$。
 \end{solution}
 
 \begin{solution}[13.3]
@@ -280,7 +280,7 @@ if __name__ == "__main__":
     c^2 \mu(E_c) &\le \int_{E_c} |g(x)|^2\,\dd x = \|g \mathbf{1}_{E_c}\|_2^2 \\
                  &= \|T(\mathbf{1}_{E_c})\|_2^2 \le \|T\|^2 \|\mathbf{1}_{E_c}\|_2^2 = \|T\|^2 \mu(E_c).
   \end{align*}
-  因 $c^2 > \|T\|^2$，只能有 $\mu(E_c) = 0$！由 $c > \|T\|$ 任意性，得 $\|g\|_\infty \le \|T\| < \infty$，从而 $M_g \in M$ 是有界算子。最后，有界算子 $T$ 与 $M_g$ 在 $L^2([0,1])$ 的稠密子空间 $L^\infty([0,1])$ 上处处相等，故 $T = M_g \in M$。因此 $M' = M$，进而 $M'' = M' = M$ 为交换 von Neumann 代数。
+  因 $c^2 > \|T\|^2$，只能有 $\mu(E_c) = 0$。由 $c > \|T\|$ 任意性，得 $\|g\|_\infty \le \|T\| < \infty$，从而 $M_g \in M$ 是有界算子。最后，有界算子 $T$ 与 $M_g$ 在 $L^2([0,1])$ 的稠密子空间 $L^\infty([0,1])$ 上处处相等，故 $T = M_g \in M$。因此 $M' = M$，进而 $M'' = M' = M$ 为交换 von Neumann 代数。
 \end{solution}
 
 \begin{solution}[13.5]
@@ -294,7 +294,7 @@ if __name__ == "__main__":
     1 &= \tau(I) = \tau(V_1 V_1^* + V_2 V_2^*) \\
       &= \tau(V_1^* V_1) + \tau(V_2^* V_2) = \tau(I) + \tau(I) = 2,
   \end{align*}
-  矛盾！故 $\mathcal{B}(\ell^2(\N))$ 无迹态。
+  矛盾。故 $\mathcal{B}(\ell^2(\N))$ 无迹态。
 
   \textbf{(b) 超有限 $\mathrm{II}_1$ 型因子的唯一迹态构造。}
   对每个 $k \ge 0$，嵌入 $\iota_k : M_{2^k}(\C) \hookrightarrow M_{2^{k+1}}(\C),\, X \mapsto \operatorname{diag}(X, X)$ 是单射保单位 $*$-同态，由习题~13.1(b) 自动等距；而且归一化迹完全相容：
@@ -303,7 +303,7 @@ if __name__ == "__main__":
     &= \frac{1}{2^{k+1}}\operatorname{Tr}\operatorname{diag}(X, X) \\
     &= \frac{2\operatorname{Tr}(X)}{2^{k+1}} = \tau_k(X).
   \end{align*}
-  因此在递增并集 $A_0 = \bigcup_{k=0}^\infty M_{2^k}(\C)$ 上拼成唯一良定义的正线性泛函 $\tau$，满足 $|\tau(X)| \le \|X\|$、$\tau(I) = 1$ 与 $\tau(XY) = \tau(YX)$，从而唯一连续延拓为 $A = \overline{A_0}$ 上的迹态。唯一性：任何 $A$ 上的迹态限制到每个单矩阵代数 $M_{2^k}(\C)$ 上必为唯一归一化迹 $\tau_k$（因矩阵单位满足 $E_{ij} = [E_{i1}, E_{1j}]$ 对 $i \neq j$ 迹为零，且 $\tau(E_{ii}) = \tau(E_{i1} E_{1i}) = \tau(E_{11})$），故必在稠密子代数 $A_0$ 及全空间 $A$ 上等于 $\tau$。在 GNS 表示下，向量态 $\tau(T) = \langle \Omega_\tau, T\Omega_\tau\rangle$ 给出了强闭包 $R \coloneqq \pi_\tau(A)''$ 上的忠实正规迹态（故 $I$ 为有限投影）；由迹唯一性可得中心平凡 $Z(R) = \C I$（若存在非平凡中心投影 $p \in Z(R)$，则 $\tau_p(X) = \tau(pX)/\tau(p)$ 将诱导 $A$ 上不同于 $\tau$ 的迹态，矛盾！）；又对任意二进有理数 $m/2^k \in [0, 1]$，$M_{2^k}(\C)$ 中均含迹为 $m/2^k$ 的投影，取递增强极限即得投影迹像集布满整个连续闭区间 $[0, 1]$ 且无极小投影，故 $R$ 是典范的 $\mathrm{II}_1$ 型因子！
+  因此在递增并集 $A_0 = \bigcup_{k=0}^\infty M_{2^k}(\C)$ 上拼成唯一良定义的正线性泛函 $\tau$，满足 $|\tau(X)| \le \|X\|$、$\tau(I) = 1$ 与 $\tau(XY) = \tau(YX)$，从而唯一连续延拓为 $A = \overline{A_0}$ 上的迹态。唯一性：任何 $A$ 上的迹态限制到每个单矩阵代数 $M_{2^k}(\C)$ 上必为唯一归一化迹 $\tau_k$（因矩阵单位满足 $E_{ij} = [E_{i1}, E_{1j}]$ 对 $i \neq j$ 迹为零，且 $\tau(E_{ii}) = \tau(E_{i1} E_{1i}) = \tau(E_{11})$），故必在稠密子代数 $A_0$ 及全空间 $A$ 上等于 $\tau$。在 GNS 表示下，向量态 $\tau(T) = \langle \Omega_\tau, T\Omega_\tau\rangle$ 给出了强闭包 $R \coloneqq \pi_\tau(A)''$ 上的忠实正规迹态（故 $I$ 为有限投影）；由迹唯一性可得中心平凡 $Z(R) = \C I$（若存在非平凡中心投影 $p \in Z(R)$，则 $0 < \tau(p) < 1$，且 $\tau_p(X) = \tau(p\,\pi_\tau(X))/\tau(p)$ 给出 $A$ 上的迹态，由唯一性得 $\tau(p\,\pi_\tau(X)) = \tau(p)\tau(\pi_\tau(X))$，按 SOT 连续性延拓至 $R$ 并取 $T = p$ 得 $\tau(p) = \tau(p)^2$，矛盾）；又对任意二进有理数 $m/2^k \in [0, 1]$，$M_{2^k}(\C)$ 中均含迹为 $m/2^k$ 的投影，取递增强极限即得投影迹像集布满整个连续闭区间 $[0, 1]$ 且无极小投影，故 $R$ 是 $\mathrm{II}_1$ 型因子。
 \end{solution}
 
 \begin{solution}[13.6]
@@ -319,7 +319,7 @@ def commutant_basis(mats: list, tol: float = 1e-11) -> list:
     L = np.vstack(blocks)
     _, s, vh = np.linalg.svd(L)
     rank = int(np.sum(s > tol))
-    return [v.reshape((n, n), order="F") for v in vh[rank:]]
+    return [v.conj().reshape((n, n), order="F") for v in vh[rank:]]
 
 def demo_double_commutant_and_shifts() -> None:
     # M = {diag(A, A, b) : A in M2(C), b in C}, 复维数为 5
@@ -365,5 +365,5 @@ def demo_double_commutant_and_shifts() -> None:
 if __name__ == "__main__":
     demo_double_commutant_and_shifts()
 \end{pythoncode}
-  数值结果确认：$\dim M = \dim M' = \dim M'' = 5$ 且 $M''$ 与 $M$ 的子空间正交投影残差仅 $5.32\times 10^{-16}$（精确验证双交换子定理）；同时在截断移位实验中，$\|(S^\top)^k x\|_2$ 由 $0.40998$ 迅速衰减至 $0.01016$（SOT 趋零），而 $\|S^k x\|_2$ 恒维持在 $1.00000$（SOT 不收敛），但 $|\langle y, S^k x\rangle|$ 从 $0.48335$ 骤降至 $0.01240$（WOT 趋零），与理论完全吻合。
+  数值结果确认：$\dim M = \dim M' = \dim M'' = 5$ 且 $M''$ 与 $M$ 的子空间正交投影残差仅 $5.32\times 10^{-16}$（精确验证双交换子定理）；同时在截断移位实验中，$\|(S^\top)^k x\|_2$ 由 $0.40998$ 迅速衰减至 $0.01016$（SOT 趋零），而 $\|S^k x\|_2$ 保持在 $1.00000$（SOT 不收敛），但 $|\langle y, S^k x\rangle|$ 从 $0.48335$ 降至 $0.01240$（WOT 趋零），与理论完全吻合。
 \end{solution}

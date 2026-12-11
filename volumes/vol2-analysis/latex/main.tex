@@ -52,7 +52,7 @@
 
 % --- 第一编（第 1--3 章） ---
 \partpage{完备性、拓扑与非线性分析地基}{%
-  分析学不是公式的堆砌，而是一门关于“逼近、极限与稳定性”的精密科学。一切收敛定理与存在性定理背后，都矗立着两大看不见的承重柱：\textbf{完备性}（Cauchy 序列不会逃出空间）与\textbf{紧致性}（无穷过程可抽出收敛子列）。本编从 ZFC 公理与实数完备性的七大等价环出发，经由网、滤子、一致空间与 Tychonoff/Baire/Arzelà--Ascoli/Stone--Weierstrass 紧性与逼近引擎，最终在 Banach 空间上建立压缩映射、Fr\'echet 微分与反/隐函数定理，为全卷的非线性演化分析打下坚不可摧的地基。%
+  分析学研究逼近、极限与稳定性，其收敛与存在性定理的核心依赖两大结构：\textbf{完备性}（Cauchy 序列在空间内收敛）与\textbf{紧致性}（可从无穷过程抽出收敛子列或子网）。本编从 ZFC 公理与实数完备性的七大等价命题出发，经由网、滤子、一致空间及 Tychonoff、Baire、Arzel\`a--Ascoli 与 Stone--Weierstrass 定理，在 Banach 空间上建立压缩映射、Fr\'echet 微分与反/隐函数定理，为后续非线性分析奠定基础。%
 }
 \input{chapters/01_sets_reals_completeness}
 \input{chapters/02_topology_uniform_compactness}
@@ -61,7 +61,7 @@
 % --- 第二编（第 4--6 章） ---
 \IfFileExists{chapters/04_measure_lebesgue.tex}{%
 \partpage{测度论、几何测度论与 \texorpdfstring{$L^p$}{Lp} 几何}{%
-  Riemann 积分在逐点极限与函数空间完备化面前的脆裂，催生了 20 世纪最伟大的分析基础设施——Lebesgue 测度与积分。本编经由 Carath\'eodory 外测度扩张、三大收敛定理、Fubini--Tonelli 换序、Radon--Nikodym 微分与几何测度论（Hausdorff 测度、面积/余面积公式与有限周长集），抵达经典不等式的标度齐次引擎与 Riesz--Thorin/Marcinkiewicz 算子插值理论。%
+  Riemann 积分在逐点极限与函数空间完备化下的局限，促成了 Lebesgue 测度与积分理论的建立。本编经由 Carath\'eodory 外测度扩张、三大收敛定理、Fubini--Tonelli 定理、Radon--Nikodym 定理与几何测度论（Hausdorff 测度、面积/余面积公式与有限周长集），进而讨论经典分析不等式的标度齐次性与 Riesz--Thorin、Marcinkiewicz 算子插值理论。%
 }%
 \input{chapters/04_measure_lebesgue}%
 \IfFileExists{chapters/05_signed_measures_gmt_weak.tex}{\input{chapters/05_signed_measures_gmt_weak}}{}%
@@ -71,7 +71,7 @@
 % --- 第三编（第 7--10 章） ---
 \IfFileExists{chapters/07_holomorphic_cauchy_potential.tex}{%
 \partpage{复分析、多复变与现代调和分析}{%
-  从实变量迈向复变量，一次复可微即触发无穷次可微、幂级数展开与唯一延拓的惊人刚性；从空间域迈向频率域，Fourier 变换把微分算子对角化为多项式乘法。本编贯通 Cauchy 积分与调和位势、整函数分解与素数定理、椭圆函数与多复变 $\bar\partial$ 初探、Schwartz 缓增分布，并深入 Calderón--Zygmund 奇异积分、Littlewood--Paley 频率分解与振荡积分稳相法。%
+  从实变量转向复变量，开集上的复可微性即蕴含无穷次可微、幂级数展开与解析延拓唯一性；从空间域转向频率域，Fourier 变换将常系数微分算子转化为多项式乘法。本编涵盖 Cauchy 积分与调和位势、整函数分解与素数定理、椭圆函数与多复变 $\bar\partial$-问题导引、Schwartz 缓增分布，以及 Calder\'on--Zygmund 奇异积分、Littlewood--Paley 分解与振荡积分稳相法。%
 }%
 \input{chapters/07_holomorphic_cauchy_potential}%
 \IfFileExists{chapters/08_entire_riemann_pnt_scv.tex}{\input{chapters/08_entire_riemann_pnt_scv}}{}%
@@ -82,7 +82,7 @@
 % --- 第四编（第 11--13 章） ---
 \IfFileExists{chapters/11_banach_lcs_weak_compactness.tex}{%
 \partpage{泛函分析、谱理论与算子代数}{%
-  当函数本身成为无穷维向量空间中的点，微分与积分便化身为线性算子。本编完整展开 Banach 空间四大基石、弱与弱$^*$ 紧性、局部凸/Fr\'echet 空间与 Schwartz 核定理；随后在 Hilbert 空间中跨越有限维边界，直面无界闭算子的定义域陷阱、亏指数与谱测度定理，最终通过 Gelfand--Naimark 对偶、GNS 构造与 von Neumann 双交换子定理步入非交换几何与量子数学的殿堂。%
+  将函数视为无穷维向量空间中的元素后，微分与积分可统一为线性算子。本编系统介绍 Banach 空间四大基本定理、弱与弱$^*$ 紧性、局部凸/Fr\'echet 空间与 Schwartz 核定理；随后在 Hilbert 空间中讨论无界闭算子的定义域问题、亏指数与谱测度定理，并通过 Gelfand--Naimark 对偶、GNS 构造与 von Neumann 双交换子定理引入算子代数基础。%
 }%
 \input{chapters/11_banach_lcs_weak_compactness}%
 \IfFileExists{chapters/12_hilbert_fredholm_spectral.tex}{\input{chapters/12_hilbert_fredholm_spectral}}{}%
@@ -92,7 +92,7 @@
 % --- 第五编（第 14--18 章） ---
 \IfFileExists{chapters/14_ode_sturm_liouville_dynamics.tex}{%
 \partpage{动力系统、变分法、偏微分方程与微局部分析}{%
-  微分方程是自然律的语言，而正则性则是衡量方程解“有多光滑”的标尺。本编从常微分方程定性理论、Sturm--Liouville 谱与混沌动力系统出发，构建 Sobolev 空间、紧嵌入与非凸变分山路引理；进而统揽椭圆、双曲与抛物三大线性 PDE 范式，跃迁至非线性双曲守恒律熵解、Hamilton--Jacobi 粘性解与色散方程，最终在相空间中借由拟微分算子与波前集洞察奇性的传播法则。%
+  本编系统讨论常微分方程、变分法与偏微分方程的适定性与正则性理论：从常微分方程定性理论、Sturm--Liouville 谱与光滑动力系统出发，建立 Sobolev 空间、紧嵌入与变分山路引理；进而讨论椭圆、双曲与抛物三类线性 PDE，转向非线性双曲守恒律熵解、Hamilton--Jacobi 粘性解与色散方程，并在相空间中通过拟微分算子与波前集刻画奇性传播。%
 }%
 \input{chapters/14_ode_sturm_liouville_dynamics}%
 \IfFileExists{chapters/15_sobolev_variational_methods.tex}{\input{chapters/15_sobolev_variational_methods}}{}%
@@ -104,7 +104,7 @@
 % --- 第六编（第 19--21 章） ---
 \IfFileExists{chapters/19_probability_ergodic_markov_levy.tex}{%
 \partpage{概率论、遍历论、随机分析与控制}{%
-  当确定性演化叠加上无穷维白噪声，经典微积分的链式法则因二次变差不再为零而轰然改写。本编以测度论概率为基，打通大偏差原理、Birkhoff 遍历定理与 Markov/L\'evy 半群；继而展开条件期望、鞅论与 Doob--Meyer 分解，最终直抵布朗运动、It\^o 随机微积分、Kalman--Bucy 滤波、HJB 随机最优控制，以及突破半鞅疆界的 Lyons 粗糙路径与 Hairer 正则性结构。%
+  引入布朗运动驱动的随机扰动后，因路径二次变差非零，经典微积分链式法则需修正为 It\^o 公式。本编以测度论概率为基础，依次讨论大偏差原理、Birkhoff 遍历定理与 Markov/L\'evy 半群，条件期望、鞅论与 Doob--Meyer 分解，进而展开布朗运动、It\^o 随机微积分、Kalman--Bucy 滤波、HJB 随机最优控制，以及超越半鞅框架的 Lyons 粗糙路径与 Hairer 正则性结构。%
 }%
 \input{chapters/19_probability_ergodic_markov_levy}%
 \IfFileExists{chapters/20_conditional_expectation_martingales.tex}{\input{chapters/20_conditional_expectation_martingales}}{}%

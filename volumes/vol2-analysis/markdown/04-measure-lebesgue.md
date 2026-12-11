@@ -1,13 +1,13 @@
 # 第 4 章 测度构造与 Lebesgue 积分引擎
 
-> [!TIP] 为何必须重写微积分的积分地基？
-> Riemann 积分把定义域 $[a,b]$ 切成细小区间，用每段上的极值夹逼面积。面对光滑或仅有有限个间断点的函数，这套机械运转流畅；可一旦踏入“逐点极限”与“函数空间完备化”的现代战场，它便轰然碎裂：将 $[0,1]\cap\mathbb{Q}$ 枚举为 $\{q_1,q_2,\dots\}$，令 $f_n = \mathbf{1}_{\{q_1,\dots,q_n\}}$。每个 $f_n$ 仅有有限个间断点，Riemann 可积且 $\int_0^1 f_n\,\mathrm{d} x = 0$；然而单调递增极限 $f_n \uparrow \mathbf{1}_{[0,1]\cap\mathbb{Q}}$ 是第 1 章例 1.12 中的 Dirichlet 函数，Riemann 根本不可积！更致命的是，配备 $L^1$ 距离 $\int |f-g|\,\mathrm{d} x$ 的 Riemann 可积函数空间并不完备。
+> [!TIP] 为何需要重构积分理论？
+> Riemann 积分把定义域 $[a,b]$ 切成细小区间，用每段上的极值夹逼面积。面对光滑或仅有有限个间断点的函数，这套机制运转良好；但在处理逐点极限与函数空间完备化时却会失效：将 $[0,1]\cap\mathbb{Q}$ 枚举为 $\{q_1,q_2,\dots\}$，令 $f_n = \mathbf{1}_{\{q_1,\dots,q_n\}}$。每个 $f_n$ 仅有有限个间断点，Riemann 可积且 $\int_0^1 f_n\,\mathrm{d} x = 0$；然而单调递增极限 $f_n \uparrow \mathbf{1}_{[0,1]\cap\mathbb{Q}}$ 是第 1 章例 1.12 中的 Dirichlet 函数，Riemann 不可积。更重要的是，配备 $L^1$ 距离 $\int |f-g|\,\mathrm{d} x$ 的 Riemann 可积函数空间并不完备。
 >
->   Lebesgue 的革命性翻转在于**从剖分自变量轴改为剖分值域轴**：与其把横轴切碎再问函数值落在何处，不如把纵轴切出窄带 $[y_k, y_{k+1})$，再称量对应水平集 $\{x \mid y_k \le f(x) < y_{k+1}\}$ 的“广义长度”。只要能够给足够丰富的集合族赋予可数可加的测度，逐点极限、极限与积分换序以及 $L^p$ 空间的完备性便一举贯通。
+>   Lebesgue 的关键思路在于**从剖分自变量轴改为剖分值域轴**：与其把横轴切碎再问函数值落在何处，不如把纵轴切出窄带 $[y_k, y_{k+1})$，再称量对应水平集 $\{x \mid y_k \le f(x) < y_{k+1}\}$ 的“广义长度”。只要能够给足够丰富的集合族赋予可数可加的测度，逐点极限、极限与积分换序以及 $L^p$ 空间的完备性便得以统一建立。
 
 ## 4.1 $\sigma$-代数、Carathéodory 外测度扩张与 Lebesgue 测度
 
-要同时保持平移不变性与可数可加性，我们无法对 $\mathbb{R}^d$ 的*全部*子集都赋予合理的体积（见下文 Vitali 不可测集）。因此必须先划定“允许被测量”的合法集合疆界。
+要同时保持平移不变性与可数可加性，我们无法对 $\mathbb{R}^d$ 的*全部*子集都赋予合理的体积（见下文 Vitali 不可测集）。因此必须先限定可测集合的范围。
 
 > [!NOTE] 定义 4.1（$\sigma$-代数、Borel 集与测度空间）
 > 设 $X$ 为非空集合。称子集族 $\mathcal{F} \subseteq \mathcal{P}(X)$ 为 $X$ 上的一个 **$\sigma$-代数（$\sigma$-algebra）**，若满足：
@@ -41,11 +41,11 @@
 
   (3) 令 $B_n = A_1 \setminus A_n$，则 $B_1 \subseteq B_2 \subseteq \cdots$ 且 $\bigcup B_n = A_1 \setminus \bigcap A_n$。由 (2) 得 $\mu(A_1 \setminus \bigcap A_n) = \lim_{n\to\infty} \mu(A_1 \setminus A_n)$。因 $\mu(A_1) < \infty$，有限值可合法相减：$\mu(A_1) - \mu(\bigcap A_n) = \lim_{n\to\infty} (\mu(A_1) - \mu(A_n))$，消去 $\mu(A_1)$ 即证。 $\blacksquare$
 
-注意上连续性中 $\mu(A_1) < \infty$ 缺一不可：在 $\mathbb{R}$ 上取 $A_n = [n, +\infty)$，则 $\bigcap A_n = \emptyset$（测度 $0$），却恒有 $m(A_n) = +\infty$。
+注意上连续性中 $\mu(A_1) < \infty$ 不可或缺：在 $\mathbb{R}$ 上取 $A_n = [n, +\infty)$，则 $\bigcap A_n = \emptyset$（测度 $0$），却恒有 $m(A_n) = +\infty$。
 
 ### 4.4.1 Carathéodory 外测度扩张定理
 
-直接在一整个 $\sigma$-代数上验证可数可加性极其困难；Carathéodory 的天才策略是“先松后紧”：先在全体幂集 $\mathcal{P}(X)$ 上定义只要求次可加的**外测度**，再用一条代数切分准则筛出使之严格可加的极大 $\sigma$-代数。
+直接在一整个 $\sigma$-代数上验证可数可加性较为困难；Carathéodory 的构造策略分为两步：先在全体幂集 $\mathcal{P}(X)$ 上定义只要求次可加的**外测度**，再用一条代数切分准则筛出使之严格可加的极大 $\sigma$-代数。
 
 > [!NOTE] 定义 4.3（外测度与 Carathéodory 可测性）
 > 称映射 $\mu^* : \mathcal{P}(X) \to [0, \infty]$ 为 $X$ 上的**外测度（outer measure）**，若满足：
@@ -54,7 +54,7 @@
 > 2. **单调性**：$A \subseteq B \implies \mu^*(A) \le \mu^*(B)$；
 > 3. **可数次可加性**：$\mu^*\bigl(\bigcup_{n=1}^\infty A_n\bigr) \le \sum_{n=1}^\infty \mu^*(A_n)$。
 >
->   称子集 $E \subseteq X$ 是 **Carathéodory $\mu^*$-可测的**，若它能将**任意**测试集 $A \subseteq X$ 无损切分：
+>   称子集 $E \subseteq X$ 是 **Carathéodory $\mu^*$-可测的**，若它对**任意**测试集 $A \subseteq X$ 满足可加切分条件：
 >
 > $$
 >
@@ -112,7 +112,7 @@ $$
 \end{aligned}
 $$
 
-  令 $n \to \infty$，结合外测度的可数次可加性，连串不等式被完美夹紧：
+  令 $n \to \infty$，结合外测度的可数次可加性，可得不等式链：
   
 $$
 \begin{aligned}
@@ -122,7 +122,7 @@ $$
 \end{aligned}
 $$
 
-  于是中间所有不等号皆取等！其一，$\mu^*(A) = \mu^*(A \cap E) + \mu^*(A \setminus E)$ 证明了 $E \in \mathcal{M}(\mu^*)$；其二，在上式取测试集 $A = E$，即得可数可加性
+  于是中间所有不等号皆取等。其一，$\mu^*(A) = \mu^*(A \cap E) + \mu^*(A \setminus E)$ 证明了 $E \in \mathcal{M}(\mu^*)$；其二，在上式取测试集 $A = E$，即得可数可加性
   
 $$
 \mu^*(E) = \sum_{k=1}^{\infty} \mu^*(E_k).
@@ -166,9 +166,9 @@ $$
 >
 >     特别地，每个 Lebesgue 可测集皆可表为一个 $F_\sigma$ 集并一个零测集（或一个 $G_\delta$ 集挖去一个零测集）。
 
-为何 $\mathcal{B}(\mathbb{R}^d) \subsetneq \mathcal{L}(\mathbb{R}^d)$ 是真包含？从第 1 章定理 1.10 可知，Cantor 三分集 $\mathcal{C} \subset [0,1]$ 测度为零却有连续统势 $|\mathcal{C}| = 2^{\aleph_0}$。因 $m$ 完备，$\mathcal{C}$ 的全部 $2^{2^{\aleph_0}}$ 个子集皆属 $\mathcal{L}(\mathbb{R})$；而由超限递归生成 Borel 层次（沿首个不可数序数 $\omega_1$ 递推）可证 $|\mathcal{B}(\mathbb{R})| = 2^{\aleph_0} < 2^{2^{\aleph_0}} = |\mathcal{L}(\mathbb{R})|$！
+为何 $\mathcal{B}(\mathbb{R}^d) \subsetneq \mathcal{L}(\mathbb{R}^d)$ 是真包含？从第 1 章定理 1.10 可知，Cantor 三分集 $\mathcal{C} \subset [0,1]$ 测度为零却有连续统势 $|\mathcal{C}| = 2^{\aleph_0}$。因 $m$ 完备，$\mathcal{C}$ 的全部 $2^{2^{\aleph_0}}$ 个子集皆属 $\mathcal{L}(\mathbb{R})$；而由超限递归生成 Borel 层次（沿首个不可数序数 $\omega_1$ 递推）可证 $|\mathcal{B}(\mathbb{R})| = 2^{\aleph_0} < 2^{2^{\aleph_0}} = |\mathcal{L}(\mathbb{R})|$。
 
-那么 $\mathcal{L}(\mathbb{R})$ 能否涵盖整个 $\mathcal{P}(\mathbb{R})$？选择公理（第 1 章定理 1.4）给出了响亮的否定答案。
+那么 $\mathcal{L}(\mathbb{R})$ 能否涵盖整个 $\mathcal{P}(\mathbb{R})$？选择公理（第 1 章定理 1.4）给出了否定答案。
 
 > [!IMPORTANT] 定理 4.6（Vitali 不可测集的存在性）
 > 在 ZFC 公理下，存在子集 $V \subseteq [0, 1]$ 使得 $V \notin \mathcal{L}(\mathbb{R})$。更一般地，任何具有正 Lebesgue 外测度的集合均包含不可测子集。
@@ -189,13 +189,13 @@ $$
 1 = m([0, 1]) \le \sum_{k=1}^{\infty} m(V_k) = \sum_{k=1}^{\infty} m(V) \le m([-1, 2]) = 3.
 $$
 
-  然而无穷个相同非负数之和只能取 $0$（当 $m(V) = 0$）或 $+\infty$（当 $m(V) > 0$），绝无可能落入 $[1, 3]$！矛盾表明 $V \notin \mathcal{L}(\mathbb{R})$。 $\blacksquare$
+  然而无穷个相同非负数之和只能取 $0$（当 $m(V) = 0$）或 $+\infty$（当 $m(V) > 0$），不可能落入 $[1, 3]$。矛盾表明 $V \notin \mathcal{L}(\mathbb{R})$。 $\blacksquare$
 
 ## 4.2 可测函数、Lebesgue 积分与三大收敛定理
 
 ### 4.4.3 可测函数与简单函数逼近
 
-设 $(X, \mathcal{F})$ 为可测空间。函数 $f : X \to [-\infty, \infty]$ 称为**$\mathcal{F}$-可测函数**，若对一切 $a \in \mathbb{R}$ 均有 $\{x \in X \mid f(x) > a\} \in \mathcal{F}$（等价地，对实值函数，任意 Borel 集原像皆属 $\mathcal{F}$）。可测函数类对四则运算、逐点上下确界、上下极限以及与 Borel 函数复合全部封闭——这正是它碾压 Riemann 可积函数类的根源。
+设 $(X, \mathcal{F})$ 为可测空间。函数 $f : X \to [-\infty, \infty]$ 称为**$\mathcal{F}$-可测函数**，若对一切 $a \in \mathbb{R}$ 均有 $\{x \in X \mid f(x) > a\} \in \mathcal{F}$（等价地，对实值函数，任意 Borel 集原像皆属 $\mathcal{F}$）。可测函数类对逐点上下确界与上下极限封闭，实值可测函数还对四则运算（分母非零）及与 Borel 函数复合封闭——这也是它优于 Riemann 可积函数类的重要原因。
 
 若可测函数仅取有限个非负实值，即 $\varphi = \sum_{k=1}^m c_k \mathbf{1}_{E_k}$（$c_k \ge 0,\; E_k \in \mathcal{F}$ 两两不交），称为**非负简单函数**。下面的二进水平集截断把任意非负可测函数纳入简单函数的单调阶梯之中。
 
@@ -226,7 +226,7 @@ $$
 
 ### 4.4.4 三大收敛定理：MCT、Fatou 引理与 DCT
 
-Lebesgue 积分真正的杀手锏并非它能算多少特殊函数的面积，而是以下三条环环相扣的极限换序铁律。
+Lebesgue 积分的核心优势不仅在于扩大了可积函数类，更在于以下三条系统的极限与积分换序定理。
 
 > [!IMPORTANT] 定理 4.9（单调收敛定理（MCT / Beppo Levi））
 > 设 $\{f_n\}_{n=1}^\infty$ 为 $X$ 上满足 $0 \le f_1 \le f_2 \le \cdots$ 的非负可测函数列，逐点极限记为 $f(x) \coloneqq \lim_{n\to\infty} f_n(x)$。则
@@ -253,7 +253,7 @@ $$
 
   先令 $n \to \infty$ 得 $L \ge c \int_X \varphi\,\mathrm{d}\mu$；再令 $c \uparrow 1$ 得 $L \ge \int_X \varphi\,\mathrm{d}\mu$；最后对一切满足 $0 \le \varphi \le f$ 的简单函数取上确界，立得 $L \ge \int_X f\,\mathrm{d}\mu$。 $\blacksquare$
 
-由定理 4.9 与命题 4.7 立即推得：非负可测函数积分满足可加性 $\int (f+g) = \int f + \int g$，以及非负级数逐项积分恒等式 $\int_X \sum_{n=1}^\infty g_n\,\mathrm{d}\mu = \sum_{n=1}^\infty \int_X g_n\,\mathrm{d}\mu$。当单调性不成立时，能量或质量只可能向无穷远处“逃逸”或向零测集“塌缩”，绝不会无中生有——这便是 Fatou 引理的物理内涵。
+由定理 4.9 与命题 4.7 立即推得：非负可测函数积分满足可加性 $\int (f+g) = \int f + \int g$，以及非负级数逐项积分恒等式 $\int_X \sum_{n=1}^\infty g_n\,\mathrm{d}\mu = \sum_{n=1}^\infty \int_X g_n\,\mathrm{d}\mu$。当单调性不成立时，积分质量可能在极限过程中向无穷远处逃逸或向零测集集中，但不会凭空增加，这正是 Fatou 引理的直观含义。
 
 > [!IMPORTANT] 引理 4.10（Fatou 引理）
 > 设 $\{f_n\}_{n=1}^\infty$ 为任意非负可测函数列，则
@@ -268,7 +268,7 @@ $$
 \int_X \liminf_{n\to\infty} f_n\,\mathrm{d}\mu = \lim_{k\to\infty} \int_X g_k\,\mathrm{d}\mu \le \liminf_{n\to\infty} \int_X f_n\,\mathrm{d}\mu. \qedhere
 $$ $\blacksquare$
 
-严格不等号极易发生：取 $f_n = \mathbf{1}_{[n, n+1]}$（质量逃向无穷）或 $f_n = n\,\mathbf{1}_{(0, 1/n)}$（质量塌缩为尖峰），均有 $f_n \to 0$ 处处成立，但 $0 = \int \liminf f_n < \liminf \int f_n = 1$。要彻底锁死“质量逃逸与塌缩”，只需一个可积的“天花板”函数 $g$。
+严格不等号极易发生：取 $f_n = \mathbf{1}_{[n, n+1]}$（质量逃向无穷）或 $f_n = n\,\mathbf{1}_{(0, 1/n)}$（质量塌缩为尖峰），均有 $f_n \to 0$ 处处成立，但 $0 = \int \liminf f_n < \liminf \int f_n = 1$。为排除质量逃逸与集中现象，只需给出一个可积的控制函数 $g$。
 
 > [!IMPORTANT] 定理 4.11（Lebesgue 控制收敛定理（DCT））
 > 设 $\{f_n\}_{n=1}^\infty$ 为可测函数列，满足 $f_n \to f$ $\mu$-a.e.，且存在非负可积函数 $g \in L^1(X, \mu)$ 使 $|f_n| \le g$ $\mu$-a.e. 对一切 $n$ 成立。则 $f \in L^1(X, \mu)$，且
@@ -292,7 +292,7 @@ $$
 
 ### 4.4.5 Littlewood 三原则：Egorov 与 Lusin 定理
 
-Littlewood 曾精辟总结测度论的几何直觉：在有限测度空间上，*几乎每个可测集近乎有限个区间之并，几乎每个可测函数近乎连续函数，几乎每个逐点收敛序列近乎一致收敛*。后两条正是下面两座丰碑。
+Littlewood 曾精辟总结测度论的几何直觉：在有限测度空间上，*几乎每个可测集近乎有限个区间之并，几乎每个可测函数近乎连续函数，几乎每个逐点收敛序列近乎一致收敛*。后两条分别对应下面的 Egorov 定理与 Lusin 定理。
 
 > [!IMPORTANT] 定理 4.12（Egorov 定理）
 > 设 $(X, \mathcal{F}, \mu)$ 为**有限测度空间**（$\mu(X) < \infty$），实/复值可测函数列 $f_n \to f$ $\mu$-a.e.。则对任意 $\varepsilon > 0$，存在可测集 $E \in \mathcal{F}$ 满足 $\mu(X \setminus E) < \varepsilon$，使得 $f_n \to f$ 在 $E$ 上**一致收敛**。
@@ -314,9 +314,9 @@ $$
 > [!IMPORTANT] 定理 4.13（Lusin 定理）
 > 设 $E \in \mathcal{L}(\mathbb{R}^d)$ 满足 $m(E) < \infty$，$f : E \to \mathbb{R}$ 为 Lebesgue 可测函数（几乎处处有限）。则对任意 $\varepsilon > 0$，存在紧子集 $K \subseteq E$ 使得 $m(E \setminus K) < \varepsilon$，且限制函数 $f|_K : K \to \mathbb{R}$ 在子空间拓扑下**连续**。
 
-**证明.** **第一步（简单函数情形）**。设 $\varphi = \sum_{j=1}^m c_j \mathbf{1}_{A_j}$，其中 $E = \bigsqcup_{j=1}^m A_j$ 为可测分划。由 Lebesgue 测度的内紧正则性（命题 4.5(3)），对每个 $j$ 取紧集 $K_j \subseteq A_j$ 使 $m(A_j \setminus K_j) < \varepsilon / m$。令 $K = \bigcup_{j=1}^m K_j$，则 $K$ 紧致且 $m(E \setminus K) < \varepsilon$。因两两不交的有限族紧集间具有严格正距离，$\varphi$ 在 $K$ 的每个点附近局部常值，故 $\varphi|_K$ 连续。
+**证明.** **第一步（简单函数情形）**。设 $\varphi = \sum_{j=1}^N c_j \mathbf{1}_{A_j}$，其中 $E = \bigsqcup_{j=1}^N A_j$ 为可测分划。由 Lebesgue 测度的内紧正则性（命题 4.5(3)），对每个 $j$ 取紧集 $K_j \subseteq A_j$ 使 $m(A_j \setminus K_j) < \varepsilon / N$。令 $K = \bigcup_{j=1}^N K_j$，则 $K$ 紧致且 $m(E \setminus K) < \varepsilon$。因两两不交的有限族紧集间具有严格正距离，$\varphi$ 在 $K$ 的每个点附近局部常值，故 $\varphi|_K$ 连续。
 
-  **第二步（一般可测函数）**。按 $f = f^+ - f^-$ 与命题 4.7，存在简单函数列 $\varphi_n \to f$ $\mu$-a.e.。对每个 $n \ge 1$ 应用第一步，取紧集 $K_n \subseteq E$ 使 $m(E \setminus K_n) < \varepsilon / 2^{n+1}$ 且 $\varphi_n|_{K_n}$ 连续。再由 Egorov 定理 4.12，存在可测集 $B \subseteq E$ 使 $m(E \setminus B) < \varepsilon / 4$ 且 $\varphi_n \to f$ 在 $B$ 上一致收敛；最后取紧集 $K_0 \subseteq B$ 使 $m(B \setminus K_0) < \varepsilon / 4$。令
+  **第二步（一般可测函数）**。按 $f = f^+ - f^-$ 与命题 4.7，存在简单函数列 $\varphi_n \to f$ $m$-a.e.。对每个 $n \ge 1$ 应用第一步，取紧集 $K_n \subseteq E$ 使 $m(E \setminus K_n) < \varepsilon / 2^{n+1}$ 且 $\varphi_n|_{K_n}$ 连续。再由 Egorov 定理 4.12，存在可测集 $B \subseteq E$ 使 $m(E \setminus B) < \varepsilon / 4$ 且 $\varphi_n \to f$ 在 $B$ 上一致收敛；最后取紧集 $K_0 \subseteq B$ 使 $m(B \setminus K_0) < \varepsilon / 4$。令
   
 $$
 K \coloneqq K_0 \cap \bigcap_{n=1}^{\infty} K_n.
@@ -328,20 +328,20 @@ $$
 m(E \setminus K) \le m(E \setminus K_0) + \sum_{n=1}^{\infty} m(E \setminus K_n) < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
 $$
 
-  在 $K$ 上，连续函数列 $\varphi_n|_K$ 一致收敛于 $f|_K$，故 $f|_K$ 连续！ $\blacksquare$
+  在 $K$ 上，连续函数列 $\varphi_n|_K$ 一致收敛于 $f|_K$，故 $f|_K$ 连续。 $\blacksquare$
 
-注意 Lusin 定理断言的是*限制* $f|_K$ 连续，而非 $f$ 在 $K$ 中各点作为 $\mathbb{R}^d$ 上函数连续：例如 Dirichlet 函数 $D = \mathbf{1}_\mathbb{Q}$ 处处不连续，但挖去零测集 $\mathbb{Q}$ 后 $D|_{\mathbb{R}\setminus\mathbb{Q}} \equiv 0$ 连续！结合 Tietze 延拓定理，甚至可构造全局连续函数 $g \in C(\mathbb{R}^d)$ 使 $m(\{f \neq g\}) < \varepsilon$。
+注意 Lusin 定理断言的是*限制* $f|_K$ 连续，而非 $f$ 在 $K$ 中各点作为 $\mathbb{R}^d$ 上函数连续：例如 Dirichlet 函数 $D = \mathbf{1}_\mathbb{Q}$ 处处不连续，但挖去零测集 $\mathbb{Q}$ 后 $D|_{\mathbb{R}\setminus\mathbb{Q}} \equiv 0$ 连续。结合 Tietze 延拓定理，甚至可构造全局连续函数 $g \in C(\mathbb{R}^d)$ 使 $m(\{f \neq g\}) < \varepsilon$。
 
 ## 4.3 乘积测度、单调类思路与 Fubini–Tonelli 换序定理
 
 微积分中的重积分化累次积分在一般测度空间上如何严密化？设 $(X, \mathcal{F}_1, \mu)$ 与 $(Y, \mathcal{F}_2, \nu)$ 为两个测度空间。在笛卡尔积 $X \times Y$ 上，定义**乘积 $\sigma$-代数** $\mathcal{F}_1 \otimes \mathcal{F}_2$ 为全体可测矩形 $\{A \times B \mid A \in \mathcal{F}_1,\, B \in \mathcal{F}_2\}$ 生成的 $\sigma$-代数（按卷一·第 5 章视角，它是使两个坐标投影均成为可测态射的最粗 $\sigma$-代数）。对 $E \subseteq X \times Y$ 与 $x \in X, y \in Y$，定义**截面** $E_x \coloneqq \{y \in Y \mid (x, y) \in E\}$ 与 $E^y \coloneqq \{x \in X \mid (x, y) \in E\}$。
 
-为将矩形上的性质推广到整个 $\mathcal{F}_1 \otimes \mathcal{F}_2$，我们需要测度论中最优雅的“集合归纳引擎”——Dynkin $\pi$-$\lambda$ 定理（与 Halmos 单调类定理等价）。
+为将矩形上的性质推广到整个 $\mathcal{F}_1 \otimes \mathcal{F}_2$，我们需要测度论中常用的集合归纳工具——Dynkin $\pi$-$\lambda$ 定理（与 Halmos 单调类定理等价）。
 
 > [!IMPORTANT] 引理 4.14（Dynkin $\pi$-$\lambda$ 定理）
 > 设 $\mathcal{P} \subseteq \mathcal{P}(\Omega)$ 是对有限交封闭的**$\pi$-系**，$\mathcal{D} \subseteq \mathcal{P}(\Omega)$ 是包含 $\Omega$、对真差（$A \subseteq B \Rightarrow B \setminus A \in \mathcal{D}$）及递增可数并封闭的**$\lambda$-系（Dynkin 系）**。若 $\mathcal{P} \subseteq \mathcal{D}$，则必有 $\sigma(\mathcal{P}) \subseteq \mathcal{D}$。
 
-**证明.** 令 $\mathcal{D}_0$ 为包含 $\mathcal{P}$ 的最小 $\lambda$-系。只需证明 $\mathcal{D}_0$ 对有限交封闭，因为既对有限交封闭又对补与递增并封闭的集族必是 $\sigma$-代数！对任一 $A \in \mathcal{D}_0$，考察 $\mathcal{D}_A \coloneqq \{B \in \mathcal{D}_0 \mid A \cap B \in \mathcal{D}_0\}$，容易逐条验证 $\mathcal{D}_A$ 仍是 $\lambda$-系。若 $A \in \mathcal{P}$，因 $\mathcal{P}$ 是 $\pi$-系故 $\mathcal{P} \subseteq \mathcal{D}_A$，由最小性得 $\mathcal{D}_0 \subseteq \mathcal{D}_A$。由此反推：对任意 $B \in \mathcal{D}_0$ 皆有 $\mathcal{P} \subseteq \mathcal{D}_B$，再由最小性得 $\mathcal{D}_0 \subseteq \mathcal{D}_B$，即 $\mathcal{D}_0$ 对有限交封闭！故 $\sigma(\mathcal{P}) \subseteq \mathcal{D}_0 \subseteq \mathcal{D}$。 $\blacksquare$
+**证明.** 令 $\mathcal{D}_0$ 为包含 $\mathcal{P}$ 的最小 $\lambda$-系。只需证明 $\mathcal{D}_0$ 对有限交封闭，因为既对有限交封闭又对补与递增并封闭的集族必是 $\sigma$-代数。对任一 $A \in \mathcal{D}_0$，考察 $\mathcal{D}_A \coloneqq \{B \in \mathcal{D}_0 \mid A \cap B \in \mathcal{D}_0\}$，容易逐条验证 $\mathcal{D}_A$ 仍是 $\lambda$-系。若 $A \in \mathcal{P}$，因 $\mathcal{P}$ 是 $\pi$-系故 $\mathcal{P} \subseteq \mathcal{D}_A$，由最小性得 $\mathcal{D}_0 \subseteq \mathcal{D}_A$。由此反推：对任意 $B \in \mathcal{D}_0$ 皆有 $\mathcal{P} \subseteq \mathcal{D}_B$，再由最小性得 $\mathcal{D}_0 \subseteq \mathcal{D}_B$，即 $\mathcal{D}_0$ 对有限交封闭。故 $\sigma(\mathcal{P}) \subseteq \mathcal{D}_0 \subseteq \mathcal{D}$。 $\blacksquare$
 
 > [!IMPORTANT] 定理 4.15（乘积测度的存在唯一性）
 > 设 $(X, \mathcal{F}_1, \mu)$ 与 $(Y, \mathcal{F}_2, \nu)$ 为**$\sigma$-有限测度空间**。则对任意 $E \in \mathcal{F}_1 \otimes \mathcal{F}_2$：
@@ -353,9 +353,9 @@ $$
 > (\mu \times \nu)(E) = \int_X \nu(E_x)\,\mathrm{d}\mu(x) = \int_Y \mu(E^y)\,\mathrm{d}\nu(y).
 > $$
 
-**证明梗概.** 先设 $\mu(X) < \infty, \nu(Y) < \infty$。令 $\mathcal{D}$ 为满足 $x \mapsto \nu(E_x)$、$y \mapsto \mu(E^y)$ 可测且 $\int_X \nu(E_x)\,\mathrm{d}\mu(x) = \int_Y \mu(E^y)\,\mathrm{d}\nu(y)$ 的全部集合 $E \in \mathcal{F}_1 \otimes \mathcal{F}_2$。显然矩形族 $\mathcal{P} = \{A \times B\}$ 是 $\pi$-系且 $\mathcal{P} \subseteq \mathcal{D}$；利用有限测度下集差可减性与单调收敛定理，立知 $\mathcal{D}$ 是 $\lambda$-系，故由引理 4.14 得 $\mathcal{D} = \mathcal{F}_1 \otimes \mathcal{F}_2$！定义 $(\mu\times\nu)(E) \coloneqq \int_X \nu(E_x)\,\mathrm{d}\mu(x)$，由 MCT 验得其为测度；若另一测度 $\pi$ 在矩形上与 $\mu\times\nu$ 一致，则 $\{\pi(E)=(\mu\times\nu)(E)\}$ 亦构成包含 $\mathcal{P}$ 的 $\lambda$-系，从而 $\pi = \mu \times \nu$。对一般 $\sigma$-有限空间，取递增有限测度耗尽 $X_k \uparrow X,\; Y_k \uparrow Y$，限制在 $X_k \times Y_k$ 上应用有限情形再令 $k \to \infty$ 借 MCT 过渡即证。 $\blacksquare$
+**证明梗概.** 先设 $\mu(X) < \infty, \nu(Y) < \infty$。令 $\mathcal{D}$ 为满足 $x \mapsto \nu(E_x)$、$y \mapsto \mu(E^y)$ 可测且 $\int_X \nu(E_x)\,\mathrm{d}\mu(x) = \int_Y \mu(E^y)\,\mathrm{d}\nu(y)$ 的全部集合 $E \in \mathcal{F}_1 \otimes \mathcal{F}_2$。显然矩形族 $\mathcal{P} = \{A \times B\}$ 是 $\pi$-系且 $\mathcal{P} \subseteq \mathcal{D}$；利用有限测度下集差可减性与单调收敛定理，立知 $\mathcal{D}$ 是 $\lambda$-系，故由引理 4.14 得 $\mathcal{D} = \mathcal{F}_1 \otimes \mathcal{F}_2$。定义 $(\mu\times\nu)(E) \coloneqq \int_X \nu(E_x)\,\mathrm{d}\mu(x)$，由 MCT 验得其为测度；若另一测度 $\pi$ 在矩形上与 $\mu\times\nu$ 一致，则 $\{\pi(E)=(\mu\times\nu)(E)\}$ 亦构成包含 $\mathcal{P}$ 的 $\lambda$-系，从而 $\pi = \mu \times \nu$。对一般 $\sigma$-有限空间，取递增有限测度耗尽 $X_k \uparrow X,\; Y_k \uparrow Y$，限制在 $X_k \times Y_k$ 上应用有限情形再令 $k \to \infty$ 借 MCT 过渡即证。 $\blacksquare$
 
-乘积测度配合测度论的“标准逼近机器”（指示函数 $\to$ 简单函数 $\to$ 非负可测函数 $\to$ $L^1$ 函数），瞬间推出重积分换序的终极定理：
+由乘积测度出发，沿“指示函数 $\to$ 简单函数 $\to$ 非负可测函数 $\to$ $L^1$ 函数”的标准逼近路径，即可得到重积分换序的基本定理：
 
 ```mermaid
 flowchart LR
@@ -380,19 +380,19 @@ flowchart LR
 >       &= \int_Y \Bigl(\int_X f(x,y)\,\mathrm{d}\mu(x)\Bigr)\mathrm{d}\nu(y).
 > \end{aligned}
 > $$
-> 2. **（Fubini 定理，可积情形）** 若 $f \in L^1(\mu \times \nu)$（实践中常先对 $|f|$ 应用 Tonelli 判定任一累次积分有限！），则对 $\mu$-a.e. $x$ 有 $f(x,\cdot) \in L^1(\nu)$，对 $\nu$-a.e. $y$ 有 $f(\cdot,y) \in L^1(\mu)$，两累次积分函数分属 $L^1(\mu)$ 与 $L^1(\nu)$，且上式等号精确成立。
+> 2. **（Fubini 定理，可积情形）** 若 $f \in L^1(\mu \times \nu)$（实践中常先对 $|f|$ 应用 Tonelli 判定任一累次积分有限），则对 $\mu$-a.e. $x$ 有 $f(x,\cdot) \in L^1(\nu)$，对 $\nu$-a.e. $y$ 有 $f(\cdot,y) \in L^1(\mu)$，两累次积分函数分属 $L^1(\mu)$ 与 $L^1(\nu)$，且上式等号精确成立。
 
 **证明.** (1) 当 $f = \mathbf{1}_E$ 时即为定理 4.15(2)；由积分线性性立即推广至一切非负简单函数。对一般 $f \ge 0$，取单调逼近简单函数列 $0 \le \varphi_n \uparrow f$（命题 4.7），对固定 $x$ 有 $\varphi_n(x, \cdot) \uparrow f(x, \cdot)$，由 MCT 得 $g_n(x) \coloneqq \int_Y \varphi_n(x, y)\,\mathrm{d}\nu(y) \uparrow \int_Y f(x,y)\,\mathrm{d}\nu(y)$（从而后者可测），再对外层积分用一次 MCT 即得 Tonelli 恒等式。
 
   (2) 将 $f = f^+ - f^-$ 拆为正负部。因 $f^\pm \le |f| \in L^1(\mu \times \nu)$，对 $f^+$ 与 $f^-$ 应用 (1) 知 $\int_X (\int_Y f^\pm\,\mathrm{d}\nu)\,\mathrm{d}\mu < \infty$，从而使内层积分为 $+\infty$ 的 $x$ 构成 $\mu$-零测集。在此零测集外 $f(x, \cdot) \in L^1(\nu)$ 且 $\int_Y f = \int_Y f^+ - \int_Y f^-$，将 $f^+$ 与 $f^-$ 的 Tonelli 恒等式相减即得 Fubini 恒等式。 $\blacksquare$
 
-特别提醒：在 $\mathbb{R}^{d_1} \times \mathbb{R}^{d_2}$ 上，$\mathcal{L}(\mathbb{R}^{d_1}) \otimes \mathcal{L}(\mathbb{R}^{d_2}) \subsetneq \mathcal{L}(\mathbb{R}^{d_1+d_2})$（例如 $\{0\} \times V$ 是 $\mathbb{R}^2$ 的零测集因而是 Lebesgue 可测集，但其 $x=0$ 截面为 Vitali 不可测集 $V$！），完备化 $\overline{m_{d_1} \times m_{d_2}}$ 才给出完整的 $m_{d_1+d_2}$，相应版本下“截面可测”仅需在几乎处处意义下成立，定理 4.16 依然成立。此外，作为 Tonelli 定理的几何特例，对非负可测函数 $f$ 考察图下区域 $U_f = \{(x, t) \in X \times (0, \infty) \mid t < f(x)\}$，立得**层蛋糕公式**（第 6 章命题 6.8 的基石）：
+特别提醒：在 $\mathbb{R}^{d_1} \times \mathbb{R}^{d_2}$ 上，$\mathcal{L}(\mathbb{R}^{d_1}) \otimes \mathcal{L}(\mathbb{R}^{d_2}) \subsetneq \mathcal{L}(\mathbb{R}^{d_1+d_2})$（例如 $\{0\} \times V$ 是 $\mathbb{R}^2$ 的零测集因而是 Lebesgue 可测集，但其 $x=0$ 截面为 Vitali 不可测集 $V$），完备化 $\overline{m_{d_1} \times m_{d_2}}$ 才给出完整的 $m_{d_1+d_2}$，相应版本下“截面可测”仅需在几乎处处意义下成立，定理 4.16 依然成立。此外，作为 Tonelli 定理的几何特例，对非负可测函数 $f$ 考察图下区域 $U_f = \{(x, t) \in X \times (0, \infty) \mid t < f(x)\}$，立得**层蛋糕公式**（第 6 章命题 6.8 的基石）：
 
 $$
 \int_X f\,\mathrm{d}\mu = \int_0^{\infty} \mu\bigl(\{x \in X \mid f(x) > t\}\bigr)\,\mathrm{d} t.
 $$
 
-> [!WARNING] Fubini 换序的两大死穴：绝对可积性与 $\sigma$-有限性
+> [!WARNING] Fubini 换序的两个关键前提：绝对可积性与 $\sigma$-有限性
 > 1. **丢失 $L^1$ 绝对可积条件**：在单位正方形 $[0, 1]^2$ 上考察奇异核函数
 >
 > $$
@@ -405,14 +405,14 @@ $$
 > \int_0^1 \Bigl(\int_0^1 \frac{x^2 - y^2}{(x^2+y^2)^2}\,\mathrm{d} y\Bigr)\mathrm{d} x = \int_0^1 \frac{\mathrm{d} x}{1 + x^2} = \frac{\pi}{4}.
 > $$
 >
->     然而由反对称性 $f(y, x) = -f(x, y)$，交换次序竟得相反数：
+>     然而由反对称性 $f(y, x) = -f(x, y)$，交换次序却得相反数：
 >
 > $$
-> \int_0^1 \Bigl(\int_0^1 \frac{x^2 - y^2}{(x^2+y^2)^2}\,\mathrm{d} x\Bigr)\mathrm{d} y = -\frac{\pi}{4} \neq \frac{\pi}{4}!
+> \int_0^1 \Bigl(\int_0^1 \frac{x^2 - y^2}{(x^2+y^2)^2}\,\mathrm{d} x\Bigr)\mathrm{d} y = -\frac{\pi}{4} \neq \frac{\pi}{4}.
 > $$
 >
->     病因在于极坐标下 $|f(r\cos\theta, r\sin\theta)| = r^{-2}|\cos 2\theta|$，从而 $\iint_{[0,1]^2} |f|\,\mathrm{d} x\,\mathrm{d} y \ge \int_0^1 r^{-2} \cdot r\,\mathrm{d} r \int_0^{\pi/2}|\cos 2\theta|\,\mathrm{d}\theta = +\infty$，正负奇异质量在原点处对数发散且彼此抵消，绝不可跳过 Tonelli 检验强行换序！
-> 2. **丢失 $\sigma$-有限条件**：在 $[0,1] \times [0,1]$ 上令 $\mu = m$（Lebesgue 测度）、$\nu = \#$（不可数集上的计数测度，**非 $\sigma$-有限**），取对角线示性函数 $f(x,y) = \mathbf{1}_{\{x=y\}}$。则 $\int_0^1 (\int_0^1 f\,\mathrm{d}\nu(y))\,\mathrm{d}\mu(x) = \int_0^1 1\,\mathrm{d} x = 1$，而 $\int_0^1 (\int_0^1 f\,\mathrm{d}\mu(x))\,\mathrm{d}\nu(y) = \int_0^1 0\,\mathrm{d}\#(y) = 0$，即便 $f \ge 0$ 亦无法换序！
+>     原因在于极坐标下 $|f(r\cos\theta, r\sin\theta)| = r^{-2}|\cos 2\theta|$，从而 $\iint_{[0,1]^2} |f|\,\mathrm{d} x\,\mathrm{d} y \ge \int_0^1 r^{-2} \cdot r\,\mathrm{d} r \int_0^{\pi/2}|\cos 2\theta|\,\mathrm{d}\theta = +\infty$，正负奇异质量在原点处对数发散且彼此抵消，因此不可跳过对 $|f|$ 的 Tonelli 可积性检验而直接换序。
+> 2. **丢失 $\sigma$-有限条件**：在 $[0,1] \times [0,1]$ 上令 $\mu = m$（Lebesgue 测度）、$\nu = \#$（不可数集上的计数测度，**非 $\sigma$-有限**），取对角线示性函数 $f(x,y) = \mathbf{1}_{\{x=y\}}$。则 $\int_0^1 (\int_0^1 f\,\mathrm{d}\nu(y))\,\mathrm{d}\mu(x) = \int_0^1 1\,\mathrm{d} x = 1$，而 $\int_0^1 (\int_0^1 f\,\mathrm{d}\mu(x))\,\mathrm{d}\nu(y) = \int_0^1 0\,\mathrm{d}\#(y) = 0$，即使 $f \ge 0$ 也不能交换积分次序。
 
 ## 4.4 数值镜像：胖 Cantor 集可积性对照与 Fubini 奇异核检验
 
@@ -483,14 +483,14 @@ if __name__ == "__main__":
     demo_fubini_counterexample()
 ```
 
-  **现象解读**：在 $10$ 阶胖 Cantor 集上，上 Darboux 和为 $0.500488$、下 Darboux 和恒为 $0$（Riemann 积分上下界裂隙高达 $1/2$），而 $2 \times 10^5$ 次独立均匀采样给出的 Lebesgue 积分估计为 $0.500715$，精确锁定测度值 $1/2$。在 Fubini 反例中，随截断 $\varepsilon = 10^{-1}, 10^{-2}, 10^{-3}$ 递降，两次累次积分分别单调趋于 $+0.784398 \to +\pi/4 \approx 0.785398$ 与 $-0.784398 \to -\pi/4$，而绝对积分 $\iint_{[\varepsilon,1]^2} |f|$ 则按对数律 $0.9311 \to 3.0544 \to 5.3390$ 稳步发散（每缩小 $10$ 倍增幅约 $\ln 10 \approx 2.30$），直观暴露了 Tonelli 可积条件破产的几何根源。
+  **现象解读**：在 $10$ 阶胖 Cantor 集上，上 Darboux 和为 $0.500488$、下 Darboux 和恒为 $0$（Riemann 积分上下界之差达 $1/2$），而 $2 \times 10^5$ 次独立均匀采样给出的 Lebesgue 积分估计为 $0.500715$，接近理论测度值 $1/2$。在 Fubini 反例中，随截断 $\varepsilon = 10^{-1}, 10^{-2}, 10^{-3}$ 递降，两次累次积分分别单调逼近 $+\pi/4 \approx 0.785398$（$\varepsilon = 10^{-3}$ 时为 $+0.784398$）与 $-\pi/4$（$-0.784398$），而绝对积分 $\iint_{[\varepsilon,1]^2} |f|$ 则按对数律 $0.9311 \to 3.0544 \to 5.3390$ 发散（每缩小 $10$ 倍增幅约 $\ln 10 \approx 2.30$），直观反映了 Tonelli 可积条件不成立的原因。
 
 ——
 
 > [!NOTE] 多维视角贯通：构造扩张、极限引擎与下游接口
-> - **软硬分析交汇视角**：Carathéodory 扩张用极简切分公理一举奠定一般测度构造（第 5 章 Hausdorff 测度与 Lebesgue–Stieltjes 测度皆为特例），而 Vitali 反例精准划定了选择公理与平移不变可数可加性的兼容边界。
-> - **收敛引擎视角**：MCT、Fatou 与 DCT 构成了后续全部函数空间分析（第 6 章 Riesz–Fischer、第 9 章 Fourier 变换、第 15 章 Sobolev 弱收敛）的底层引擎；Egorov 与 Lusin 则将抽象可测性还原为紧集上的一致收敛与连续性。
-> - **概率与计算接口**：Dynkin $\pi$-$\lambda$ 引理是第 19 章概率独立性与分布唯一性的总开关；Fubini–Tonelli 则直接驱动第 6 章卷积估计与层蛋糕公式，并为卷六高维 Monte Carlo 积分提供测度理论基石。
+> - **软硬分析交汇视角**：Carathéodory 扩张用简洁的切分公理奠定了一般测度构造的基础（第 5 章 Hausdorff 测度与 Lebesgue–Stieltjes 测度皆为特例），而 Vitali 反例明确界定了选择公理与平移不变可数可加性的兼容边界。
+> - **收敛引擎视角**：MCT、Fatou 与 DCT 构成了后续全部函数空间分析（第 6 章 Riesz–Fischer、第 9 章 Fourier 变换、第 15 章 Sobolev 弱收敛）的核心工具；Egorov 与 Lusin 则将抽象可测性还原为紧集上的一致收敛与连续性。
+> - **概率与计算接口**：Dynkin $\pi$-$\lambda$ 引理是第 19 章概率独立性与分布唯一性的关键工具；Fubini–Tonelli 则直接驱动第 6 章卷积估计与层蛋糕公式，并为卷六高维 Monte Carlo 积分提供测度理论基石。
 
 ## 本章习题
 
@@ -503,7 +503,7 @@ $$
 \int_0^{\infty} \frac{e^{-\alpha x} - e^{-\beta x}}{x}\,\mathrm{d} x = \ln\frac{\beta}{\alpha}.
 $$
 3. **4.3** **[进阶]** 
-    **（Scheffé 引理）** 设 $\{f_n\}_{n=1}^\infty$ 与 $f$ 均为 $(X, \mathcal{F}, \mu)$ 上的非负可积函数，满足 $f_n \to f$ $\mu$-a.e. 且 $\lim_{n\to\infty} \int_X f_n\,\mathrm{d}\mu = \int_X f\,\mathrm{d}\mu$。证明 $f_n \to f$ 在 $L^1(\mu)$ 中强收敛：$\lim_{n\to\infty} \int_X |f_n - f|\,\mathrm{d}\mu = 0$（提示：考察 $g_n \coloneqq (f - f_n)^+ = \max(f - f_n, 0)$，利用 $|f - f_n| = 2(f - f_n)^+ - (f - f_n)$ 与 DCT！）。
+    **（Scheffé 引理）** 设 $\{f_n\}_{n=1}^\infty$ 与 $f$ 均为 $(X, \mathcal{F}, \mu)$ 上的非负可积函数，满足 $f_n \to f$ $\mu$-a.e. 且 $\lim_{n\to\infty} \int_X f_n\,\mathrm{d}\mu = \int_X f\,\mathrm{d}\mu$。证明 $f_n \to f$ 在 $L^1(\mu)$ 中强收敛：$\lim_{n\to\infty} \int_X |f_n - f|\,\mathrm{d}\mu = 0$（提示：考察 $g_n \coloneqq (f - f_n)^+ = \max(f - f_n, 0)$，利用 $|f - f_n| = 2(f - f_n)^+ - (f - f_n)$ 与 DCT）。
 4. **4.4** **[进阶]** 
     (a) 给出反例证明 Egorov 定理 4.12 中“$\mu(X) < \infty$”不可或缺；
     (b) 严格证明胖 Cantor 集（Smith–Volterra–Cantor 集）$C_{\text{fat}} \subset [0, 1]$ 满足 $m(C_{\text{fat}}) = 1/2$ 且其内点为空，进而证明示性函数 $\mathbf{1}_{C_{\text{fat}}}$ 的下 Darboux 积分为 $0$、上 Darboux 积分为 $1/2$（故 Riemann 不可积），但 Lebesgue 积分为 $1/2$。

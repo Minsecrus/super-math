@@ -1,10 +1,10 @@
 # 第 9 章 Fourier 变换、Schwartz 空间与缓增分布
 
 > [!TIP] 频率对角化与奇性测试：从三角级数到缓增分布
-> 平移不变微分算子在物理空间中往往错综复杂，但在**频率空间**中却惊人地简单：Fourier 变换把微分 $\partial^\alpha$ 彻底对角化为多项式乘法 $(2\pi i\xi)^\alpha$，把卷积 $f * g$ 化为逐点乘积 $\widehat{f}\widehat{g}$。这一对偶视角背后横亘着分析学最核心的一对张力：
+> 平移不变微分算子在物理空间中较为复杂，但在**频率空间**中结构清晰：Fourier 变换将微分 $\partial^\alpha$ 转化为多项式乘法 $(2\pi i\xi)^\alpha$，将卷积 $f * g$ 转化为逐点乘积 $\widehat{f}\widehat{g}$。这一对偶视角集中体现为以下两条基本原则：
 >
-> - **光滑性与衰减性的镜像对偶**：函数越光滑，其 Fourier 变换在高频处衰减越快；反之，函数具有紧支集时，其变换必延拓为全平面整函数（**Paley–Wiener 定理**），而时空双侧同时极度局域化的企图则被 **Heisenberg 不确定性原理**牢牢封死。
-> - **奇性测试与广义求导**：面对阶跃函数、点电荷 $\delta$ 或奇异核 $\operatorname{p.v.}(1/x)$，经典导数彻底失灵。只需将运算通过分部积分转移到光滑速降的 **Schwartz 测试函数空间** $\mathcal{S}(\mathbb{R}^n)$ 上，便在对偶空间 $\mathcal{S}'(\mathbb{R}^n)$ 中让一切缓增分布无穷次可微且可作 Fourier 变换，从而一举解出 $-\Delta G = \delta$ 等常系数偏微分方程的基本解。
+> - **光滑性与衰减性的对偶**：函数越光滑，其 Fourier 变换在高频处衰减越快；反之，函数具有紧支集时，其变换延拓为整函数（**Paley–Wiener 定理**），而函数与其 Fourier 变换不能同时在局部高度集中（**Heisenberg 不确定性原理**）。
+> - **奇性测试与广义求导**：面对阶跃函数、点电荷 $\delta$ 或奇异核 $\operatorname{p.v.}(1/x)$，经典导数不再适用。通过分部积分将运算转移到光滑速降的 **Schwartz 测试函数空间** $\mathcal{S}(\mathbb{R}^n)$ 上，便可在对偶空间 $\mathcal{S}'(\mathbb{R}^n)$ 中对缓增分布进行任意阶求导和 Fourier 变换，进而求出 $-\Delta G = \delta$ 等常系数偏微分方程的基本解。
 
 ## 9.1 环面上的 Fourier 级数、Dirichlet 核与发散现象
 
@@ -59,10 +59,10 @@ $$
 \end{aligned}
 $$
 
-两端同除 $N\sin^2(\pi x)$ 即得 $F_N(x)$。两者表面仅差一次算术平均，但在 $L^1(\mathbb{T})$ 几何中命运截然相反：
+两端同除 $N\sin^2(\pi x)$ 即得 $F_N(x)$。两者仅差一次算术平均，但在 $L^1(\mathbb{T})$ 范数性质上差别显著：
 
 > [!IMPORTANT] 命题 9.2（Dirichlet 核的对数增长与 Fejér 核的正性）
-> 1. $D_N$ 剧烈变号，其 $L^1(\mathbb{T})$ 范数（Lebesgue 常数）满足双侧精确渐近：
+> 1. $D_N$ 频繁变号，其 $L^1(\mathbb{T})$ 范数（Lebesgue 常数）满足双侧精确渐近：
 >
 > $$
 > \frac{4}{\pi^2}\ln(N+1) \le \|D_N\|_{L^1(\mathbb{T})} = \frac{4}{\pi^2}\ln N + O(1) \xrightarrow{N \to \infty} +\infty.
@@ -129,11 +129,11 @@ $$
 > \end{aligned}
 > $$
 >
->   且方阵部分和 $S_N f = \sum_{|k|_\infty \le N} \widehat{f}(k) e_k$ 在 $L^2(\mathbb{T}^n)$ 中强收敛于 $f$。
+>   且方形部分和 $S_N f = \sum_{|k|_\infty \le N} \widehat{f}(k) e_k$ 在 $L^2(\mathbb{T}^n)$ 中强收敛于 $f$。
 
 ### 9.4.2 连续函数 Fourier 级数的发散与 $L^1$ 病态
 
-与 Fejér 平均的一致收敛形成鲜明对比，直接截断部分和 $S_N f$ 即便对连续函数也可能发散——其罪魁祸首正是命题 9.2(1) 中 $\|D_N\|_{L^1(\mathbb{T})} \to \infty$ 的对数爆破！
+与 Fejér 平均的一致收敛不同，直接截断部分和 $S_N f$ 即便对连续函数也可能发散，其根源在于命题 9.2(1) 中 $\|D_N\|_{L^1(\mathbb{T})} \to \infty$ 的对数增长。
 
 > [!IMPORTANT] 定理 9.5（$C(\mathbb{T})$ 中存在某点 Fourier 级数发散的残差稠密集）
 > 集合 $G \coloneqq \{f \in C(\mathbb{T}) \mid \sup_{N \ge 0} |S_N f(0)| = +\infty\}$ 在完备 Banach 空间 $(C(\mathbb{T}), \|\cdot\|_\infty)$ 中是稠密 $G_\delta$ 集；特别地，存在连续函数 $f \in C(\mathbb{T})$ 使其 Fourier 级数在 $x = 0$ 处发散。
@@ -150,10 +150,10 @@ $$
 |\Lambda_N(h)| = |\Lambda_N(f_0 + h) - \Lambda_N(f_0)| \le 2M \implies \|\Lambda_N\| \le \frac{2M}{r},
 $$
 
-  与 $\|\Lambda_N\| \to \infty$ 矛盾！由第 2 章 Baire 纲定理（定理 2.9；第 11 章将提炼为一致有界性原理），$G = \bigcap_{M=1}^\infty U_M$ 必为 $C(\mathbb{T})$ 中的稠密 $G_\delta$ 集。 $\blacksquare$
+  与 $\|\Lambda_N\| \to \infty$ 矛盾。由第 2 章 Baire 纲定理（定理 2.9；第 11 章将提炼为一致有界性原理），$G = \bigcap_{M=1}^\infty U_M$ 必为 $C(\mathbb{T})$ 中的稠密 $G_\delta$ 集。 $\blacksquare$
 
-> [!WARNING] Fourier 级数逐点收敛的完整疆界与 Gibbs 过冲
-> 1. **Kolmogorov 的 $L^1(\mathbb{T})$ 处处发散反例**：定理 9.5 仅给出某一点发散的连续函数；而在 $L^1(\mathbb{T})$ 边界上，存在可积函数 $f \in L^1(\mathbb{T})$，其 Fourier 部分和 $S_N f(x)$ 在环面 $\mathbb{T}$ 的**每一点**均无界发散！与之相对，**Carleson–Hunt 定理**证明：只要进入 $L^p(\mathbb{T})$（$1 < p \le \infty$），$S_N f(x) \to f(x)$ 便几乎处处成立（且当 $1 < p < \infty$ 时在 $L^p$ 范数下亦收敛，见第 10 章 Hilbert 变换）。
+> [!WARNING] Fourier 级数的逐点收敛范围与 Gibbs 现象
+> 1. **Kolmogorov 的 $L^1(\mathbb{T})$ 处处发散反例**：定理 9.5 仅给出某一点发散的连续函数；而在 $L^1(\mathbb{T})$ 边界上，存在可积函数 $f \in L^1(\mathbb{T})$，其 Fourier 部分和 $S_N f(x)$ 在环面 $\mathbb{T}$ 的**每一点**均无界发散。与之相对，**Carleson–Hunt 定理**证明：只要进入 $L^p(\mathbb{T})$（$1 < p \le \infty$），$S_N f(x) \to f(x)$ 便几乎处处成立（且当 $1 < p < \infty$ 时在 $L^p$ 范数下亦收敛，见第 10 章 Hilbert 变换）。
 > 2. **Gibbs 现象**：对具有跳跃间断点的分段光滑函数（如方波 $f(x) = \operatorname{sgn}(\sin(2\pi x))$，跃变高度 $J = 2$），尽管 $S_N f$ 在连续点逐点收敛，但在间断点两侧始终残留一个不可消除的过冲峰，其相对跃变高度的极限比值为
 >
 > $$
@@ -168,7 +168,7 @@ $$
 
 ## 9.2 Schwartz 空间、Fourier 逆转、Plancherel 与 Poisson 求和
 
-从紧环面 $\mathbb{T}^n$ 过渡到非紧欧氏空间 $\mathbb{R}^n$，离散频谱 $\mathbb{Z}^n$ 化为连续频谱 $\mathbb{R}^n$。为了规避积分收敛与求导换序的反复纠缠，我们首先选定一个在微分、多项式乘法与 Fourier 变换下完全自封的“黄金舞台”——Schwartz 速降空间。
+从紧环面 $\mathbb{T}^n$ 过渡到非紧欧氏空间 $\mathbb{R}^n$，离散频谱 $\mathbb{Z}^n$ 化为连续频谱 $\mathbb{R}^n$。为了避免反复检验积分收敛与微分换序条件，我们先引入在微分、多项式乘法与 Fourier 变换下保持封闭的 Schwartz 速降函数空间。
 
 > [!NOTE] 定义 9.6（Schwartz 速降函数空间）
 > 记 $\mathbb{N}_0 \coloneqq \{0, 1, 2, \dots\}$。对多重指标 $\alpha, \beta \in \mathbb{N}_0^n$，令 $x^\alpha = x_1^{\alpha_1}\cdots x_n^{\alpha_n}$、$\partial^\beta = \partial_{x_1}^{\beta_1}\cdots \partial_{x_n}^{\beta_n}$。定义 **Schwartz 空间**为
@@ -183,7 +183,7 @@ $$
 >
 >   称序列 $f_k \to f$ 于 $\mathcal{S}(\mathbb{R}^n)$，若对一切 $\alpha, \beta \in \mathbb{N}_0^n$ 均有 $\|f_k - f\|_{\alpha,\beta} \to 0$。
 
-可数族半范数 $\{\|\cdot\|_{\alpha,\beta}\}$ 在 $\mathcal{S}(\mathbb{R}^n)$ 上诱导完备可度量化局部凸拓扑（Fréchet 空间，见第 11 章），其等价刻画为对一切 $N \in \mathbb{N}_0, \beta \in \mathbb{N}_0^n$ 均有 $\sup_x (1+|x|)^N |\partial^\beta f(x)| < \infty$。显然 $C_c^\infty(\mathbb{R}^n) \subsetneq \mathcal{S}(\mathbb{R}^n) \subsetneq L^p(\mathbb{R}^n)$（$1 \le p \le \infty$），高斯函数 $e^{-\pi|x|^2} \in \mathcal{S}(\mathbb{R}^n) \setminus C_c^\infty(\mathbb{R}^n)$，且 $C_c^\infty(\mathbb{R}^n)$ 在 $\mathcal{S}(\mathbb{R}^n)$ 与 $L^p(\mathbb{R}^n)$（$1\le p<\infty$）中均稠密（借截断函数 $\chi(x/R)f(x)$）。须留意：仅函数自身速降远不足以落入 $\mathcal{S}(\mathbb{R}^n)$——例如 $f(x) = e^{-x^2}\sin(e^{x^2})$ 虽然超指数衰减，但导数 $f'(x) = 2x\cos(e^{x^2}) - 2x e^{-x^2}\sin(e^{x^2})$ 在无穷远处无界振荡，故 $f \notin \mathcal{S}(\mathbb{R})$！
+可数族半范数 $\{\|\cdot\|_{\alpha,\beta}\}$ 在 $\mathcal{S}(\mathbb{R}^n)$ 上诱导完备可度量化局部凸拓扑（Fréchet 空间，见第 11 章），其等价刻画为对一切 $N \in \mathbb{N}_0, \beta \in \mathbb{N}_0^n$ 均有 $\sup_x (1+|x|)^N |\partial^\beta f(x)| < \infty$。显然 $C_c^\infty(\mathbb{R}^n) \subsetneq \mathcal{S}(\mathbb{R}^n) \subsetneq L^p(\mathbb{R}^n)$（$1 \le p \le \infty$），高斯函数 $e^{-\pi|x|^2} \in \mathcal{S}(\mathbb{R}^n) \setminus C_c^\infty(\mathbb{R}^n)$，且 $C_c^\infty(\mathbb{R}^n)$ 在 $\mathcal{S}(\mathbb{R}^n)$ 与 $L^p(\mathbb{R}^n)$（$1\le p<\infty$）中均稠密（借截断函数 $\chi(x/R)f(x)$）。须留意：仅函数自身速降远不足以落入 $\mathcal{S}(\mathbb{R}^n)$——例如 $f(x) = e^{-x^2}\sin(e^{x^2})$ 虽然超指数衰减，但导数 $f'(x) = 2x\cos(e^{x^2}) - 2x e^{-x^2}\sin(e^{x^2})$ 在无穷远处无界振荡，故 $f \notin \mathcal{S}(\mathbb{R})$。
 
 > [!NOTE] 定义 9.7（$\mathbb{R}^n$ 上的 Fourier 变换）
 > 对 $f \in L^1(\mathbb{R}^n)$，采用全卷统一的酉归一化约定，定义其 **Fourier 变换**与**逆变换候选项**为
@@ -312,7 +312,7 @@ $$
 
   令 $g = f$ 得 $\|\widehat{f}\|_{L^2} = \|f\|_{L^2}$。因 $\mathcal{S}(\mathbb{R}^n)$ 在完备空间 $L^2(\mathbb{R}^n)$ 中稠密，$\mathcal{F}$ 与 $\mathcal{F}^{-1}$ 均唯一延拓为 $L^2(\mathbb{R}^n)$ 上的有界线性等距，且在稠密子空间上 $\mathcal{F}\mathcal{F}^{-1} = \mathcal{F}^{-1}\mathcal{F} = I$，故延拓至全空间仍互逆，即 $\mathcal{F}$ 为酉同构。 $\blacksquare$
 
- 将 $\|\widehat{f}\|_{L^\infty} \le \|f\|_{L^1}$ 与 Plancherel 等距 $\|\widehat{f}\|_{L^2} = \|f\|_{L^2}$ 接入第 6 章 Riesz–Thorin 复插值定理，立即收获 **Hausdorff–Young 不等式**：对一切 $1 \le p \le 2$ 与共轭指数 $p' = \frac{p}{p-1}$，恒有 $\|\widehat{f}\|_{L^{p'}(\mathbb{R}^n)} \le \|f\|_{L^p(\mathbb{R}^n)}$。
+ 将 $\|\widehat{f}\|_{L^\infty} \le \|f\|_{L^1}$ 与 Plancherel 等距 $\|\widehat{f}\|_{L^2} = \|f\|_{L^2}$ 结合第 6 章 Riesz–Thorin 复插值定理，即得 **Hausdorff–Young 不等式**：对一切 $1 \le p \le 2$ 与共轭指数 $p' = \frac{p}{p-1}$，恒有 $\|\widehat{f}\|_{L^{p'}(\mathbb{R}^n)} \le \|f\|_{L^p(\mathbb{R}^n)}$。
 
 > [!IMPORTANT] 定理 9.12（Poisson 求和公式）
 > 对任意 $f \in \mathcal{S}(\mathbb{R}^n)$ 与 $x \in \mathbb{R}^n$，恒有
@@ -337,13 +337,13 @@ $$
   由于 $\widehat{f} \in \mathcal{S}(\mathbb{R}^n)$，级数 $G(x) \coloneqq \sum_{m\in\mathbb{Z}^n} \widehat{f}(m) e^{2\pi i m\cdot x}$ 亦绝对一致收敛于连续周期函数 $G \in C(\mathbb{T}^n)$，且显然满足 $\widehat{G}(m) = \widehat{f}(m) = \widehat{F}(m)$。由定理 9.3 的 Fourier 系数唯一性，$F \equiv G$，证毕。（由同一论证立即看到，只需满足衰减条件 $|f(x)| + |\widehat{f}(x)| \le C(1+|x|)^{-n-\delta}$（$\delta > 0$）且 $f$ 连续，Poisson 求和公式即严格成立。） $\blacksquare$
 
 > **注 9.13（从 Poisson 求和到数论、调和位势与采样）**：
-  对一维高斯核 $f(x) = e^{-\pi t x^2}$（$t > 0$）施用定理 9.12，即得 Jacobi $\theta$ 模变换 $\sum_{k\in\mathbb{Z}} e^{-\pi t k^2} = t^{-1/2}\sum_{m\in\mathbb{Z}} e^{-\pi m^2/t}$，这正是第 8 章证明 Riemann $\zeta(s)$ 函数方程的核心支点；此外，$\mathbb{R}$ 上的 Poisson 核 $P_y(x) = \frac{1}{\pi}\frac{y}{x^2+y^2}$ 满足 $\widehat{P_y}(\xi) = e^{-2\pi y|\xi|}$（习题 9.2），其周期化 $\sum_{k\in\mathbb{Z}} P_y(x+k)$ 恰好恢复第 7 章单位圆盘上的调和 Poisson 核！
+  对一维高斯核 $f(x) = e^{-\pi t x^2}$（$t > 0$）施用定理 9.12，即得 Jacobi $\theta$ 模变换 $\sum_{k\in\mathbb{Z}} e^{-\pi t k^2} = t^{-1/2}\sum_{m\in\mathbb{Z}} e^{-\pi m^2/t}$，这正是第 8 章证明 Riemann $\zeta(s)$ 函数方程的关键工具；此外，$\mathbb{R}$ 上的 Poisson 核 $P_y(x) = \frac{1}{\pi}\frac{y}{x^2+y^2}$ 满足 $\widehat{P_y}(\xi) = e^{-2\pi y|\xi|}$（习题 9.2），其周期化 $\sum_{k\in\mathbb{Z}} P_y(x+k)$ 恰好得到第 7 章单位圆盘上的调和 Poisson 核。
 
 ## 9.3 缓增分布、基本解、Paley–Wiener 与不确定性原理
 
 ### 9.4.3 缓增分布 $\mathcal{S}'(\mathbb{R}^n)$、广义导数与分布 Fourier 变换
 
-记 $\mathcal{D}(\mathbb{R}^n)$ 为赋予紧支一致收敛拓扑的 $C_c^\infty(\mathbb{R}^n)$，其连续对偶 $\mathcal{D}'(\mathbb{R}^n)$ 为一般**分布空间**。为了同时拥有无障碍的 Fourier 变换，我们把测试空间放宽为 $\mathcal{S}(\mathbb{R}^n)$，从而对偶空间相应收紧为“无穷远处多项式缓增”的分布：
+记 $\mathcal{D}(\mathbb{R}^n)$ 为赋予紧支一致收敛拓扑的 $C_c^\infty(\mathbb{R}^n)$，其连续对偶 $\mathcal{D}'(\mathbb{R}^n)$ 为一般**分布空间**。为了在其上自然地定义 Fourier 变换，我们把测试空间放宽为 $\mathcal{S}(\mathbb{R}^n)$，从而对偶空间相应收紧为“无穷远处多项式缓增”的分布：
 
 > [!NOTE] 定义 9.14（缓增分布、广义导数与分布 Fourier 变换）
 > 连续线性泛函 $u : \mathcal{S}(\mathbb{R}^n) \to \mathbb{C}$ 称为 **缓增分布（tempered distribution）**，全体记为 $\mathcal{S}'(\mathbb{R}^n)$（记号 $\langle u, \varphi\rangle \coloneqq u(\varphi)$）。连续性等价于：存在 $C > 0$ 与 $N \in \mathbb{N}_0$ 使
@@ -361,9 +361,9 @@ $$
 > \end{aligned}
 > $$
 
-由于 $\mathcal{F}$ 与 $\partial^\alpha$ 均为 $\mathcal{S}(\mathbb{R}^n)$ 上的连续线性算子，上述对偶运算良定义，且 $\mathcal{F} : \mathcal{S}'(\mathbb{R}^n) \xrightarrow{\sim} \mathcal{S}'(\mathbb{R}^n)$ 仍是同构，完整继承 $\widehat{\partial^\alpha u} = (2\pi i \xi)^\alpha \widehat{u}$ 与 $\mathcal{F}^{-1}\mathcal{F} u = u$！每一局部可积的多项式增长函数 $f$（含一切 $L^p(\mathbb{R}^n)$，$1\le p\le\infty$）均典范嵌入为正则分布 $\langle u_f, \varphi\rangle = \int_{\mathbb{R}^n} f\varphi\,\mathrm{d} x$；更一般地，任何慢增 Radon 测度 $\mu$ 也定义 $\langle u_\mu, \varphi\rangle = \int \varphi\,\mathrm{d}\mu$（正则当且仅当 $\mu \ll \mathrm{d} x$，见第 5 章 Radon–Nikodym 定理）。
+由于 $\mathcal{F}$ 与 $\partial^\alpha$ 均为 $\mathcal{S}(\mathbb{R}^n)$ 上的连续线性算子，上述对偶运算良定义，且 $\mathcal{F} : \mathcal{S}'(\mathbb{R}^n) \xrightarrow{\sim} \mathcal{S}'(\mathbb{R}^n)$ 仍是同构，满足 $\widehat{\partial^\alpha u} = (2\pi i \xi)^\alpha \widehat{u}$ 与 $\mathcal{F}^{-1}\mathcal{F} u = u$。每一局部可积的多项式增长函数 $f$（含一切 $L^p(\mathbb{R}^n)$，$1\le p\le\infty$）均典范嵌入为正则分布 $\langle u_f, \varphi\rangle = \int_{\mathbb{R}^n} f\varphi\,\mathrm{d} x$；更一般地，任何缓增 Radon 测度 $\mu$ 也定义 $\langle u_\mu, \varphi\rangle = \int \varphi\,\mathrm{d}\mu$（正则当且仅当 $\mu \ll \mathrm{d} x$，见第 5 章 Radon–Nikodym 定理）。
 
-#### 例 9.15（三类标志性奇异缓增分布）
+#### 例 9.15（三类典型缓增分布）
 
   
 1. **Dirac $\delta$ 分布**：$\langle \delta_a, \varphi\rangle \coloneqq \varphi(a)$（记 $\delta = \delta_0$）。一维 Heaviside 阶跃函数 $H = \mathbf{1}_{(0,\infty)}$ 满足 $\langle H', \varphi\rangle = -\int_0^\infty \varphi' = \varphi(0)$，即 $H' = \delta$。Fourier 变换立得
@@ -396,8 +396,8 @@ $$
 \widehat{\operatorname{p.v.}\frac{1}{x}}(\xi) = -i\pi\,\operatorname{sgn}(\xi).
 $$
 
-    这一恒等式将在第 10 章瞬间导出 Hilbert 变换的 $L^2$ 等距性！
-3. **快振荡的指数增长函数仍是缓增分布**：函数 $e^{|x|^2} \in \mathcal{D}'(\mathbb{R}) \setminus \mathcal{S}'(\mathbb{R})$ 因超多项式正增长无法作用于高斯函数；然而 $f(x) = e^x \cos(e^x)$ 尽管振幅指数爆破，却恰是 $L^\infty$ 函数 $g(x) = \sin(e^x)$ 的导数，从而 $\langle f, \varphi\rangle = -\int_\mathbb{R} \sin(e^x)\varphi'(x)\,\mathrm{d} x$ 属于 $\mathcal{S}'(\mathbb{R})$！弱意义下的振荡抵消足以驯服逐点增长。
+    这一恒等式将在第 10 章直接导出 Hilbert 变换的 $L^2$ 等距性。
+3. **快振荡的指数增长函数仍是缓增分布**：函数 $e^{|x|^2} \in \mathcal{D}'(\mathbb{R}) \setminus \mathcal{S}'(\mathbb{R})$ 因超多项式增长而无法作用于所有测试函数（例如 $\varphi(x) = e^{-x^2/2} \in \mathcal{S}(\mathbb{R})$）；然而 $f(x) = e^x \cos(e^x)$ 尽管逐点呈指数增长，却是有界函数 $g(x) = \sin(e^x) \in L^\infty(\mathbb{R})$ 的导数，因此作为 $g'$ 定义的 $\langle f, \varphi\rangle = -\int_\mathbb{R} \sin(e^x)\varphi'(x)\,\mathrm{d} x$ 属于 $\mathcal{S}'(\mathbb{R})$。弱意义下的振荡抵消可使逐点快速增长的函数仍定义缓增分布。
 
 ### 9.4.4 常系数线性 PDE 基本解与 $-\Delta G = \delta$ 的 Green 函数
 
@@ -407,7 +407,7 @@ $$
 P(\partial) G = \delta,
 $$
 
-称 $G$ 为 $P(\partial)$ 的**基本解（fundamental solution / 自由空间 Green 函数）**。于是对任意紧支源项 $f \in C_c^\infty(\mathbb{R}^n)$，卷积 $u \coloneqq G * f$ 自动满足 $P(\partial) u = (P(\partial)G) * f = \delta * f = f$！Fourier 变换将方程化为代数方程 $P(2\pi i \xi)\widehat{G}(\xi) = 1$；对椭圆算子 $-\Delta$，特征多项式 $4\pi^2|\xi|^2$ 仅在原点为零，我们用 Green 恒等式直接严格导出全维数牛顿/对数位势：
+称 $G$ 为 $P(\partial)$ 的**基本解（fundamental solution / 自由空间 Green 函数）**。于是对任意紧支源项 $f \in C_c^\infty(\mathbb{R}^n)$，卷积 $u \coloneqq G * f$ 满足 $P(\partial) u = (P(\partial)G) * f = \delta * f = f$。Fourier 变换将方程化为代数方程 $P(2\pi i \xi)\widehat{G}(\xi) = 1$；对椭圆算子 $-\Delta$，特征多项式 $4\pi^2|\xi|^2$ 仅在原点为零，我们用 Green 恒等式直接严格导出全维数牛顿/对数位势：
 
 > [!IMPORTANT] 定理 9.16（Laplace 算子 $-\Delta$ 在 $\mathbb{R}^n$ 中的基本解）
 > 记单位球面 $S^{n-1} \subset \mathbb{R}^n$ 的面积为 $\omega_{n-1} = \frac{2\pi^{n/2}}{\Gamma(n/2)}$。定义局部可积缓增分布 $G \in L^1_{\mathrm{loc}}(\mathbb{R}^n) \cap \mathcal{S}'(\mathbb{R}^n)$ 为
@@ -432,7 +432,7 @@ $$
 \end{aligned}
 $$
 
-  （注意 $n = 2$ 时 $\omega_1 = 2\pi$，两式完全统一！）。任取 $\varphi \in \mathcal{S}(\mathbb{R}^n)$。由于 $G\Delta\varphi \in L^1(\mathbb{R}^n)$，由控制收敛定理，
+  （$n = 2$ 时 $\omega_1 = 2\pi$，两式同样成立）。任取 $\varphi \in \mathcal{S}(\mathbb{R}^n)$。由于 $G\Delta\varphi \in L^1(\mathbb{R}^n)$，由控制收敛定理，
   
 $$
 \begin{aligned}
@@ -476,7 +476,7 @@ $$
 
   汇总得 $\langle -\Delta G, \varphi\rangle = \langle \delta, \varphi\rangle$，即 $-\Delta G = \delta$。 $\blacksquare$
 
- 在频率空间中，当 $n \ge 3$ 时 $\frac{1}{4\pi^2|\xi|^2} \in L^1_{\mathrm{loc}}(\mathbb{R}^n) \cap \mathcal{S}'(\mathbb{R}^n)$ 正是 $\widehat{G}(\xi)$；而 $n=2$ 时 $|\xi|^{-2}$ 在原点不可积，需经有限部正则化，与空间域中对数位势的无穷远增长遥相呼应。该基本解既是第 16 章椭圆 PDE 表示公式的基石，也是第 18 章微局部参量构造（Parametrix）的零阶模型。
+ 在频率空间中，当 $n \ge 3$ 时 $\frac{1}{4\pi^2|\xi|^2} \in L^1_{\mathrm{loc}}(\mathbb{R}^n) \cap \mathcal{S}'(\mathbb{R}^n)$ 正是 $\widehat{G}(\xi)$；而 $n=2$ 时 $|\xi|^{-2}$ 在原点不可积，需经有限部正则化，这与空间域中对数位势在无穷远处的增长相对应。该基本解既是第 16 章椭圆 PDE 表示公式的基石，也是第 18 章微局部参量构造（Parametrix）的零阶模型。
 
 ### 9.4.5 Paley–Wiener 紧支集定理与 Heisenberg 不确定性原理
 
@@ -487,7 +487,7 @@ $$
 > |F(\zeta)| \le C_N (1 + |\zeta|)^{-N} e^{2\pi R |\operatorname{Im}\zeta|}, \qquad \forall \zeta \in \mathbb{C}^n.
 > $$
 >
->   （若将 $(1+|\zeta|)^{-N}$ 放宽为某个多项式增长 $(1+|\zeta|)^M$，则恰刻画支集含于 $\overline{B}_R(0)$ 的紧支分布 $u \in \mathcal{E}'(\mathbb{R}^n)$！）
+>   （若将 $(1+|\zeta|)^{-N}$ 放宽为某个多项式增长 $(1+|\zeta|)^M$，则恰刻画支集含于 $\overline{B}_R(0)$ 的紧支分布 $u \in \mathcal{E}'(\mathbb{R}^n)$。）
 
 **证明.** **必要性**：设 $f \in C_c^\infty(\overline{B}_R(0))$。由紧区间积分号下求复导，知 $F$ 为 $\mathbb{C}^n$ 上整函数。对任意多重指标 $\alpha$，分部积分给出 $(2\pi i \zeta)^\alpha F(\zeta) = \int_{\overline{B}_R(0)} (\partial^\alpha f)(x) e^{-2\pi i x\cdot\zeta}\,\mathrm{d} x$。由于 $|x| \le R$ 时 $|e^{-2\pi i x\cdot\zeta}| = e^{2\pi x\cdot\operatorname{Im}\zeta} \le e^{2\pi R|\operatorname{Im}\zeta|}$，取模即得所需速降指数界。
 
@@ -508,10 +508,10 @@ $$
 
   因此 $|x| > R$ 时 $f(x) = 0$，即 $\operatorname{supp} f \subseteq \overline{B}_R(0)$。 $\blacksquare$
 
-由此立刻可见一个惊人的刚性推论：非零函数 $f$ 与 $\widehat{f}$ **绝不可能同时具有紧支集**（若 $f$ 紧支则 $\widehat{f}$ 为整函数，不可能在非空开集上恒为零！）。以下定理将这一“时频互斥律”精确量化为二阶矩下界：
+由此直接得到一个重要推论：非零函数 $f$ 与 $\widehat{f}$ 不能同时具有紧支集（若 $f$ 紧支，则 $\widehat{f}$ 为整函数，不可能在非空开集上恒为零）。以下定理将这一限制定量表述为二阶矩下界：
 
 > [!IMPORTANT] 定理 9.18（Heisenberg 不确定性原理）
-> 对任意 $f \in \mathcal{S}(\mathbb{R})$（及更一般地一切 $x f, \xi\widehat{f} \in L^2(\mathbb{R})$）与任意中心点 $x_0, \xi_0 \in \mathbb{R}$，恒有
+> 对任意 $f \in \mathcal{S}(\mathbb{R})$（及更一般地一切满足 $f, x f, \xi\widehat{f} \in L^2(\mathbb{R})$ 的函数）与任意中心点 $x_0, \xi_0 \in \mathbb{R}$，恒有
 >
 > $$
 > \|(x - x_0) f\|_{L^2(\mathbb{R})}\,\|(\xi - \xi_0)\widehat{f}\|_{L^2(\mathbb{R})} \ge \frac{1}{4\pi}\|f\|_{L^2(\mathbb{R})}^2.
@@ -547,7 +547,7 @@ $$
 
 #### 数值与代码镜像：Python / NumPy / SciPy：FFT 频谱泄漏、Gibbs 常数与 Heisenberg 下界
 
-下方脚本依次验证：(1) 非整周期正弦波 $\sin(2\pi\cdot 12.37\,t)$ 的离散 Parseval 能量守恒，以及矩形窗与 Hann 窗的远端旁瓣抑制比；(2) 方波 Fourier 部分和 $S_N f$ 逼近 Wilbraham–Gibbs 过冲常数 $\frac{1}{\pi}\mathrm{Si}(\pi)-\frac{1}{2} \approx 0.08949$，对照 Fejér 平均 $\sigma_N f$ 的零过冲单调逼近；(3) 高斯波包、双指数波包与平滑矩形波包的时频不确定性乘积 $\Delta x\cdot\Delta\xi$ 与理论下界 $\frac{1}{4\pi} \approx 0.07958$ 之比。
+下方脚本依次验证：(1) 非整周期正弦波 $\sin(2\pi\cdot 12.37\,t)$ 的离散 Parseval 能量守恒，以及矩形窗与 Hann 窗的远端旁瓣抑制比；(2) 方波 Fourier 部分和 $S_N f$ 逼近 Wilbraham–Gibbs 过冲常数 $\frac{1}{\pi}\mathrm{Si}(\pi)-\frac{1}{2} \approx 0.08949$，对照 Fejér 平均 $\sigma_N f$ 的零过冲逼近；(3) 高斯波包、双指数波包与平滑矩形波包的时频不确定性乘积 $\Delta x\cdot\Delta\xi$ 与理论下界 $\frac{1}{4\pi} \approx 0.07958$ 之比。
 
 ```python
 import numpy as np
@@ -613,14 +613,14 @@ if __name__ == "__main__":
     demo_heisenberg()
 ```
 
-  **现象解读**：离散 Parseval 误差仅 $1.11 \times 10^{-16}$（触及双精度机器极限）；非整周期采样下矩形窗远端旁瓣高达 $-25.7\,\mathrm{dB}$，施加 Hann 窗后瞬间压低至 $-68.4\,\mathrm{dB}$（光滑度提升 2 阶换取高频 $O(|\xi|^{-3})$ 衰减）。方波在 $N=20, 80, 320$ 阶的 Dirichlet 相对过冲分别为 $0.089907,\, 0.089516,\, 0.089491$，死死钉在理论极限 $0.089490$（占总跃变高度 $2$ 的 $8.95\%$）；而 Fejér 平均最大值依次为 $0.9708,\, 0.9922,\, 0.9980$，全程零过冲。在时频不确定性实验中，高斯波包精确取达下界 $0.079577$（比值 $1.0000$），尖顶的 Laplace 波包增至 $1.4182$ 倍，陡边平滑矩形波包则飙升至 $2.0740$ 倍！
+  **现象解读**：离散 Parseval 误差为 $1.11 \times 10^{-16}$（接近双精度浮点精度）；非整周期采样下矩形窗远端旁瓣为 $-25.7\,\mathrm{dB}$，施加 Hann 窗后降至 $-68.4\,\mathrm{dB}$（光滑度提高 2 阶换取高频 $O(|\xi|^{-3})$ 衰减）。方波在 $N=20, 80, 320$ 阶的 Dirichlet 相对过冲分别为 $0.089907,\, 0.089516,\, 0.089491$，趋近理论极限 $0.089490$（占总跃变高度 $2$ 的 $8.95\%$）；而 Fejér 平均最大值依次为 $0.9708,\, 0.9922,\, 0.9980$，无过冲现象。在时频不确定性实验中，高斯波包取到下界 $0.079577$（比值 $1.0000$），尖顶的 Laplace 波包增至 $1.4182$ 倍，陡边平滑矩形波包为 $2.0740$ 倍。
 
 ——
 
-> [!NOTE] 多维视角贯通：Fourier 分析的对称与对偶之网
+> [!NOTE] 多维视角：Fourier 分析的对偶结构与跨章联系
 > - **群对偶视角（直连卷一与第 13 章）**：环面 $\mathbb{T}^n$ 与整格 $\mathbb{Z}^n$、欧氏空间 $\mathbb{R}^n$ 与自身均为局部紧阿贝尔群的 Pontryagin 对偶；Parseval 与 Plancherel 定理分别是紧群与非紧群上的酉特征标展开。
 > - **PDE 与微局部接口（直供第 15–18 章）**：Schwartz 空间与缓增分布把微分算子化为符号乘法；$-\Delta G = \delta$ 的基本解是椭圆正则性与 Green 表示公式的原型，而 Paley–Wiener 指数衰减与不确定性原理正是第 18 章波前集和相空间微局部化的前奏。
-> - **复分析与数论桥梁（衔接第 7–8 章）**：Paley–Wiener 充分性借助复平面围道平移，Poisson 求和导出 Jacobi $\theta$ 函数模变换与 $\zeta(s)$ 对称方程，主值分布的变换则无缝铺设通往第 10 章 Hilbert 变换的大道。
+> - **复分析与数论桥梁（衔接第 7–8 章）**：Paley–Wiener 充分性借助复平面围道平移，Poisson 求和导出 Jacobi $\theta$ 函数模变换与 $\zeta(s)$ 对称方程，主值分布的变换则直接导向第 10 章的 Hilbert 变换。
 
 ## 本章习题
 
@@ -655,4 +655,4 @@ $$
 
     且该级数同时在 $L^2(\mathbb{R})$ 范数意义下及 $\mathbb{R}$ 上**一致**收敛于 $f$。
 8. **9.8** **[编程]** 
-    编写 Python 脚本：(a) 对 $t \in \{0.01, 0.1, 1.0, 10.0\}$ 数值验证习题 9.3(a) 中的高斯 Poisson 求和恒等式，并比较仅取 $|k| \le 3$ 与 $|m| \le 3$ 截断项时空间域求和与频率域求和的指数加速差异；(b) 构造带限测试信号 $f(x) = \operatorname{sinc}(2x)^2 + \frac{1}{2}\operatorname{sinc}\bigl(3(x - 0.3)\bigr)$（带宽 $B = 2$，其中 $\operatorname{sinc}(u) = \frac{\sin(\pi u)}{\pi u}$），对比 Nyquist 临界采样 $f_s = 2B = 4$、过采样 $f_s = 5$ 与欠采样 $f_s = 2.5$ 的重构最大误差，亲眼见证混叠（aliasing）失真。
+    编写 Python 脚本：(a) 对 $t \in \{0.01, 0.1, 1.0, 10.0\}$ 数值验证习题 9.3(a) 中的高斯 Poisson 求和恒等式，并比较仅取 $|k| \le 3$ 与 $|m| \le 3$ 截断项时空间域求和与频率域求和的指数加速差异；(b) 构造带限测试信号 $f(x) = \operatorname{sinc}(2x)^2 + \frac{1}{2}\operatorname{sinc}\bigl(3(x - 0.3)\bigr)$（带宽 $B = 2$，其中 $\operatorname{sinc}(u) = \frac{\sin(\pi u)}{\pi u}$），对比 Nyquist 临界采样 $f_s = 2B = 4$、过采样 $f_s = 5$ 与欠采样 $f_s = 2.5$ 的重构最大误差，观察混叠（aliasing）失真现象。

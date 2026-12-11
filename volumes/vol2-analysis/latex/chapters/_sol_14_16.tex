@@ -30,11 +30,11 @@
   \[
     \lambda \int_0^1 u(x)^2\,\dd x = u(1)^2 + \int_0^1 u'(x)^2\,\dd x \ge 0.
   \]
-  若 $\lambda = 0$，则必有 $u'(x) \equiv 0$，结合 $u(0) = 0$ 迫使 $u \equiv 0$，矛盾！故所有特征值必严格满足 $\lambda > 0$。
+  若 $\lambda = 0$，则必有 $u'(x) \equiv 0$，结合 $u(0) = 0$ 迫使 $u \equiv 0$，矛盾。故所有特征值必严格满足 $\lambda > 0$。
 
   \textbf{(b) 超越方程与渐近公式。} 令 $k = \sqrt{\lambda} > 0$。方程 $-u'' = k^2 u$ 满足 $u(0) = 0$ 的非零通解为 $u(x) = C\sin(kx)$（$C \neq 0$）。代入右端 Robin 条件 $u'(1) + u(1) = 0$ 得 $k\cos k + \sin k = 0$。注意若 $\cos k = 0$ 则 $\sin k = \pm 1 \neq 0$ 不满足方程，故 $\cos k \neq 0$，两边除 $\cos k$ 得超越方程 $\tan k = -k$，即 $\tan\sqrt{\lambda} = -\sqrt{\lambda}$。
 
-  考察 $y = \tan k$ 与直线 $y = -k$ 在区间 $I_n \coloneqq \bigl((n - \frac{1}{2})\pi,\; n\pi\bigr)$（$n \ge 1$）上的交点：在每个 $I_n$ 上 $\tan k$ 从 $-\infty$ 严格单调递增至 $0$，而 $-k < 0$ 严格递减，故每支区间内有且仅有唯一根 $k_n \in \bigl((n-\frac{1}{2})\pi, n\pi\bigr)$。记 $k_n = (n - \frac{1}{2})\pi + \delta_n$（$\delta_n \in (0, \frac{\pi}{2})$），则 $-\cot\delta_n = \tan k_n = -k_n \implies \tan\delta_n = \frac{1}{k_n} \in \bigl(0, \frac{1}{(n-1/2)\pi}\bigr)$，因此 $\delta_n = \frac{1}{(n-1/2)\pi} + O(n^{-3})$！平方即得
+  考察 $y = \tan k$ 与直线 $y = -k$ 在区间 $I_n \coloneqq \bigl((n - \frac{1}{2})\pi,\; n\pi\bigr)$（$n \ge 1$）上的交点：在每个 $I_n$ 上 $\tan k$ 从 $-\infty$ 严格单调递增至 $0$，而 $-k < 0$ 严格递减，故每支区间内有且仅有唯一根 $k_n \in \bigl((n-\frac{1}{2})\pi, n\pi\bigr)$。记 $k_n = (n - \frac{1}{2})\pi + \delta_n$（$\delta_n \in (0, \frac{\pi}{2})$），则 $-\cot\delta_n = \tan k_n = -k_n \implies \tan\delta_n = \frac{1}{k_n} \in \bigl(0, \frac{1}{(n-1/2)\pi}\bigr)$，因此 $\delta_n = \frac{1}{(n-1/2)\pi} + O(n^{-3})$。平方即得
   \begin{align*}
     \lambda_n = k_n^2 &= \left(n - \frac{1}{2}\right)^2\pi^2 + 2\left(n - \frac{1}{2}\right)\pi\delta_n + \delta_n^2 \\
     &= \left(n - \frac{1}{2}\right)^2\pi^2 + 2 + O(n^{-2}).
@@ -44,13 +44,13 @@
 \begin{solution}[14.3]
   改写方程为一阶平面自治系统 $x' = v,\; v' = -g(v) - h(x)$，显然 $(0, 0)$ 为唯一平衡点（$v = 0 \implies h(x) = 0 \implies x = 0$）。考察能量函数 $V(x, v) \coloneqq \frac{1}{2}v^2 + H(x) \in C^2(\R^2)$：
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
-    \item \textbf{全局正定性与径向无界性}：因 $x h(x) > 0$（$x \neq 0$），$H(0) = 0$ 且对一切 $x \neq 0$ 有 $H(x) > 0$；故 $V(0, 0) = 0$ 且在 $\R^2 \setminus \{(0, 0)\}$ 上严格 $V > 0$。同时由 $\lim_{|x|\to\infty} H(x) = +\infty$ 知，对任意 $c > 0$，下水平集 $\Omega_c \coloneqq \{(x, v) \in \R^2 \mid V(x, v) \le c\}$ 均是紧集！
+    \item \textbf{全局正定性与径向无界性}：因 $x h(x) > 0$（$x \neq 0$），$H(0) = 0$ 且对一切 $x \neq 0$ 有 $H(x) > 0$；故 $V(0, 0) = 0$ 且在 $\R^2 \setminus \{(0, 0)\}$ 上严格 $V > 0$。同时由 $\lim_{|x|\to\infty} H(x) = +\infty$ 知，对任意 $c > 0$，下水平集 $\Omega_c \coloneqq \{(x, v) \in \R^2 \mid V(x, v) \le c\}$ 均是紧集。
     \item \textbf{轨道导数半负定}：沿轨线直接求导得
     \[
       \dot{V}(x, v) = v\bigl(-g(v) - h(x)\bigr) + h(x)v = -v\,g(v) \le 0.
     \]
     故由定理~\ref{thm:ch14-lyapunov}(1)，原点 Lyapunov 稳定，且任一初值 $(x_0, v_0)$ 均留于紧正不变集 $\Omega_{V(x_0, v_0)}$ 内，正半轨全局存在且有界。
-    \item \textbf{LaSalle 不变性原理锁定全局吸引}：零耗散集为 $E = \{(x, v) \mid \dot{V}(x, v) = 0\} = \{(x, 0) \mid x \in \R\}$。设 $(x(t), v(t))$ 是一条完全滞留于 $E$ 内的不变轨线，则 $v(t) \equiv 0$，从而 $0 \equiv v'(t) = -g(0) - h(x(t)) = -h(x(t))$（注意 $g$ 连续且 $v g(v) > 0$ 必有 $g(0) = 0$）。由 $x h(x) > 0$（$x \neq 0$）迫使 $x(t) \equiv 0$！因此 $E$ 中最大不变子集仅为单点 $\{(0, 0)\}$。由注~\ref{rem:ch14-lasalle} 的 LaSalle 原理，任意轨线均满足 $(x(t), v(t)) \to (0, 0)$（$t \to +\infty$），故原点全局渐近稳定。
+    \item \textbf{LaSalle 不变性原理证明全局吸引}：零耗散集为 $E = \{(x, v) \mid \dot{V}(x, v) = 0\} = \{(x, 0) \mid x \in \R\}$。设 $(x(t), v(t))$ 是一条完全滞留于 $E$ 内的不变轨线，则 $v(t) \equiv 0$，从而 $0 \equiv v'(t) = -g(0) - h(x(t)) = -h(x(t))$（注意 $g$ 连续且 $v g(v) > 0$ 必有 $g(0) = 0$）。由 $x h(x) > 0$（$x \neq 0$）迫使 $x(t) \equiv 0$。因此 $E$ 中最大不变子集仅为单点 $\{(0, 0)\}$。由注~\ref{rem:ch14-lasalle} 的 LaSalle 原理，任意轨线均满足 $(x(t), v(t)) \to (0, 0)$（$t \to +\infty$），故原点全局渐近稳定。
   \end{enumerate}
 \end{solution}
 
@@ -59,7 +59,7 @@
   \[
     \iint_D \operatorname{div} f\,\dd x\,\dd y = \oint_{\partial D} \bigl(P\,\dd y - Q\,\dd x\bigr) = 0.
   \]
-  然而 $\operatorname{div} f$ 在非空开域 $\intr(D)$ 上严格保号，二重积分必严格非零，矛盾！对系统 $x' = y,\; y' = -x - (1 + x^2)y$，在全平面 $\R^2$ 上算得 $\operatorname{div} f(x, y) = 0 - (1 + x^2) \le -1 < 0$ 恒严格负，故绝无非常值周期轨道（无极限环）。
+  然而 $\operatorname{div} f$ 在非空开域 $\intr(D)$ 上严格保号，二重积分必严格非零，矛盾。对系统 $x' = y,\; y' = -x - (1 + x^2)y$，在全平面 $\R^2$ 上算得 $\operatorname{div} f(x, y) = 0 - (1 + x^2) \le -1 < 0$ 恒严格负，故不存在非常值周期轨道（无极限环）。
 
   \textbf{(b) 极坐标求解超临界 Hopf 分岔。} 令 $x = r\cos\theta,\; y = r\sin\theta$，则 $r r' = x x' + y y' = \mu(x^2+y^2) - (x^2+y^2)^2 = \mu r^2 - r^4$，而 $r^2 \theta' = x y' - y x' = x^2 + y^2 = r^2$。故极坐标精确方程为
   \[
@@ -81,7 +81,7 @@
   \textbf{(b)} 两个 Floquet 乘子 $\mu_1, \mu_2$ 满足 $\mu_1 + \mu_2 = \Delta$ 且 $\mu_1 \mu_2 = 1$：
   \begin{itemize}[leftmargin=1.8em]
     \item \textbf{情形 $|\Delta| > 2$}：判别式 $\Delta^2 - 4 > 0$，故 $\mu_1, \mu_2$ 为互异实数且 $\mu_1\mu_2 = 1$，从而必有一个乘子满足 $|\mu_1| > 1$（另一乘子 $|\mu_2| = |\mu_1|^{-1} < 1$）。取对应特征向量 $v_1 \neq 0$（$M v_1 = \mu_1 v_1$），则初值 $x(0) = v_1$ 的解满足 $x(kT) = \Phi(kT)v_1 = M^k v_1 = \mu_1^k v_1$，故 $\|x(kT)\| = |\mu_1|^k \|v_1\| \to +\infty$（指数增长失稳）。
-    \item \textbf{情形 $|\Delta| < 2$}：判别式 $\Delta^2 - 4 < 0$，故两乘子为共轭非实复数 $\mu_{1,2} = \frac{\Delta \pm i\sqrt{4 - \Delta^2}}{2} = e^{\pm i\theta}$（$\theta = \arccos(\Delta/2) \in (0, \pi)$），互不相等！因此 $M$ 在 $\C^2$ 上可对角化：$M = S\operatorname{diag}(e^{i\theta}, e^{-i\theta})S^{-1}$。取常矩阵 $B = S\operatorname{diag}(i\theta/T, -i\theta/T)S^{-1}$，由 Floquet 定理（定理~\ref{thm:ch14-floquet}）得 $\Phi(t) = P(t)e^{tB}$，其中 $P(t)$ 连续 $T$-周期从而全局有界，且 $\|e^{tB}\| \le \|S\|\,\|S^{-1}\|$ 对一切 $t \in \R$ 一致有界！故一切解 $x(t) = \Phi(t)x_0$ 在全实轴 $\R$ 上均一致有界。
+    \item \textbf{情形 $|\Delta| < 2$}：判别式 $\Delta^2 - 4 < 0$，故两乘子为共轭非实复数 $\mu_{1,2} = \frac{\Delta \pm i\sqrt{4 - \Delta^2}}{2} = e^{\pm i\theta}$（$\theta = \arccos(\Delta/2) \in (0, \pi)$），互不相等。因此 $M$ 在 $\C^2$ 上可对角化：$M = S\operatorname{diag}(e^{i\theta}, e^{-i\theta})S^{-1}$。取常矩阵 $B = S\operatorname{diag}(i\theta/T, -i\theta/T)S^{-1}$，由 Floquet 定理（定理~\ref{thm:ch14-floquet}）得 $\Phi(t) = P(t)e^{tB}$，其中 $P(t)$ 连续 $T$-周期从而全局有界，且 $\|e^{tB}\| \le \|S\|\,\|S^{-1}\|$ 对一切 $t \in \R$ 一致有界。故一切解 $x(t) = \Phi(t)x_0$ 在全实轴 $\R$ 上均一致有界。
   \end{itemize}
 \end{solution}
 
@@ -141,12 +141,12 @@ if __name__ == "__main__":
   \end{align*}
   注意 $\alpha < \frac{n-p}{p}$ 自动蕴含 $\alpha p < n - p < n$，故 $u \in L^p(B_1(0))$ 亦自动成立。
 
-  最后验证 $\nabla u$ 确为\textbf{整个球} $B_1(0)$ 上的弱导数（原点不产生 Dirac 奇性！）：任取 $\varphi \in C_c^\infty(B_1(0))$，在挖去小球 $B_\varepsilon(0)$ 的区域上应用散度定理：
+  最后验证 $\nabla u$ 确为\textbf{整个球} $B_1(0)$ 上的弱导数（原点不产生奇性分布）：任取 $\varphi \in C_c^\infty(B_1(0))$，在挖去小球 $B_\varepsilon(0)$ 的区域上应用散度定理：
   \[
     \int_{B_1 \setminus B_\varepsilon} u\,\partial_i \varphi\,\dd x
     = -\int_{B_1 \setminus B_\varepsilon} (\partial_i u)\,\varphi\,\dd x - \int_{\partial B_\varepsilon} u\,\varphi\,\frac{x_i}{\varepsilon}\,\dd S.
   \]
-  估算球面边界项：$\left|\int_{\partial B_\varepsilon} u\varphi\frac{x_i}{\varepsilon}\,\dd S\right| \le \|\varphi\|_\infty \omega_{n-1} \varepsilon^{n - 1 - \alpha}$。因为 $\alpha < \frac{n-p}{p} \le n - 1$（$p \ge 1$），有 $n - 1 - \alpha > 0$，故令 $\varepsilon \to 0^+$ 时边界项趋于零！由控制收敛定理即证 $D_i u = -\alpha x_i |x|^{-\alpha-2} \in L^p(B_1)$，即 $u \in W^{1,p}(B_1)$ 当且仅当 $\alpha < \frac{n-p}{p}$。当 $1 \le p < n$ 时 $\frac{n-p}{p} > 0$，任取 $\alpha \in (0, \frac{n-p}{p})$ 即得无界的 $W^{1,p}$ 函数。
+  估算球面边界项：$\left|\int_{\partial B_\varepsilon} u\varphi\frac{x_i}{\varepsilon}\,\dd S\right| \le \|\varphi\|_\infty \omega_{n-1} \varepsilon^{n - 1 - \alpha}$。因为 $\alpha < \frac{n-p}{p} \le n - 1$（$p \ge 1$），有 $n - 1 - \alpha > 0$，故令 $\varepsilon \to 0^+$ 时边界项趋于零。由控制收敛定理即证 $D_i u = -\alpha x_i |x|^{-\alpha-2} \in L^p(B_1)$，即 $u \in W^{1,p}(B_1)$ 当且仅当 $\alpha < \frac{n-p}{p}$。当 $1 \le p < n$ 时 $\frac{n-p}{p} > 0$，任取 $\alpha \in (0, \frac{n-p}{p})$ 即得无界的 $W^{1,p}$ 函数。
 \end{solution}
 
 \begin{solution}[15.2]
@@ -172,14 +172,14 @@ if __name__ == "__main__":
     |\nabla u(x)| = \frac{1}{\ln(1 + r^{-1})} \cdot \frac{1}{1 + r^{-1}} \cdot \frac{1}{r^2}
     = \frac{1}{r(1 + r)\ln(1 + r^{-1})} \le \frac{1}{r \ln(1/r)}.
   \]
-  转入球坐标计算 $L^n$ 积分（关键在于 $n \ge 2$ 时 $r^{-n}\cdot r^{n-1} = r^{-1}$！）：
+  转入球坐标计算 $L^n$ 积分（关键在于 $n \ge 2$ 时 $r^{-n}\cdot r^{n-1} = r^{-1}$）：
   \[
     \int_{B_{1/2}(0)} |\nabla u|^n\,\dd x
     \le \omega_{n-1} \int_0^{1/2} \frac{r^{n-1}\,\dd r}{r^n (\ln(1/r))^n}
     = \omega_{n-1} \int_{\ln 2}^{\infty} \frac{\dd s}{s^n}
     = \frac{\omega_{n-1}}{(n - 1)(\ln 2)^{n-1}} < \infty
   \]
-  （做代换 $s = \ln(1/r),\; \dd s = -\dd r/r$，因 $n \ge 2$ 故 $\int s^{-n}\,\dd s$ 收敛！）。最后检验弱导数在原点无奇性：在挖去 $B_\varepsilon(0)$ 上分部积分产生的球面边界项受控于 $\varepsilon^{n-1} \ln\ln(1 + \varepsilon^{-1}) \to 0$（因 $n \ge 2$），故 $u \in W^{1,n}(B_{1/2}(0)) \setminus L^\infty(B_{1/2}(0))$。
+  （做代换 $s = \ln(1/r),\; \dd s = -\dd r/r$，因 $n \ge 2$ 故 $\int s^{-n}\,\dd s$ 收敛）。最后检验弱导数在原点无奇性：在挖去 $B_\varepsilon(0)$ 上分部积分产生的球面边界项受控于 $\varepsilon^{n-1} \ln\ln(1 + \varepsilon^{-1}) \to 0$（因 $n \ge 2$），故 $u \in W^{1,n}(B_{1/2}(0)) \setminus L^\infty(B_{1/2}(0))$。
 \end{solution}
 
 \begin{solution}[15.4]
@@ -190,14 +190,14 @@ if __name__ == "__main__":
       J(u) \ge \frac{1}{p}\|\nabla u\|_p^p - C_P\|f\|_{p'}\|\nabla u\|_p
       \ge \frac{1}{2p}\|\nabla u\|_p^p - C\|f\|_{p'}^{p'} \xrightarrow{\|\nabla u\|_p \to \infty} +\infty.
     \]
-    \item \textbf{严格凸性与弱下半连续性}：因为 $1 < p < \infty$，标量函数 $\xi \mapsto \frac{1}{p}|\xi|^p$ 严格凸，故 $J$ 在 $X$ 上严格凸且强连续。由 Mazur 引理，强连续凸泛函必弱序列下半连续！
+    \item \textbf{严格凸性与弱下半连续性}：因为 $1 < p < \infty$，标量函数 $\xi \mapsto \frac{1}{p}|\xi|^p$ 严格凸，故 $J$ 在 $X$ 上严格凸且强连续。由 Mazur 引理，强连续凸泛函必弱序列下半连续。
   \end{enumerate}
-  按定理~\ref{thm:ch15-direct-method}，$J$ 在 $W_0^{1,p}(\Omega)$ 上存在全局极小元 $u^*$；再由严格凸性立得 $u^*$ \textbf{唯一}！对任意 $v \in W_0^{1,p}(\Omega)$，因 $t \mapsto \frac{1}{p}|\nabla u^* + t\nabla v|^p$ 的导数被 $C(|\nabla u^*|^{p-1} + |\nabla v|^{p-1})|\nabla v| \in L^1(\Omega)$ 控制，由控制收敛定理允许积分号下求导，得
+  按定理~\ref{thm:ch15-direct-method}，$J$ 在 $W_0^{1,p}(\Omega)$ 上存在全局极小元 $u^*$；再由严格凸性即得 $u^*$ \textbf{唯一}。对任意 $v \in W_0^{1,p}(\Omega)$，因 $t \mapsto \frac{1}{p}|\nabla u^* + t\nabla v|^p$ 的导数被 $C(|\nabla u^*|^{p-1} + |\nabla v|^{p-1})|\nabla v| \in L^1(\Omega)$ 控制，由控制收敛定理允许积分号下求导，得
   \[
     0 = \left.\frac{\dd}{\dd t}\right|_{t=0} J(u^* + tv)
     = \int_\Omega |\nabla u^*|^{p-2} \nabla u^* \cdot \nabla v\,\dd x - \int_\Omega f v\,\dd x,
   \]
-  此即非线性 $p$-Laplace 方程 $-\nabla\cdot(|\nabla u|^{p-2}\nabla u) = f$ 的弱形式！
+  此即非线性 $p$-Laplace 方程 $-\nabla\cdot(|\nabla u|^{p-2}\nabla u) = f$ 的弱形式。
 \end{solution}
 
 \begin{solution}[15.5]
@@ -221,7 +221,7 @@ if __name__ == "__main__":
     \|u\|_{L^2(\R)}^2 = 2\int_0^\infty e^{-2\alpha x}\,\dd x = \frac{1}{\alpha}, \qquad
     \|u'\|_{L^2(\R)}^2 = 2\alpha^2 \int_0^\infty e^{-2\alpha x}\,\dd x = \alpha,
   \]
-  故 $\|u\|_{L^2(\R)}\|u'\|_{L^2(\R)} = \alpha^{-1/2}\cdot\alpha^{1/2} = 1 = \|u\|_{L^\infty(\R)}^2$，精确取达等号！（顺带注记：若将定义域改为半直线 $\R_+ = (0, \infty)$，单侧积分给出最佳常数 $2$，等号由 $e^{-\alpha x}$ 取达。）
+  故 $\|u\|_{L^2(\R)}\|u'\|_{L^2(\R)} = \alpha^{-1/2}\cdot\alpha^{1/2} = 1 = \|u\|_{L^\infty(\R)}^2$，精确取达等号。（顺带注记：若将定义域改为半直线 $\R_+ = (0, \infty)$，单侧积分给出最佳常数 $2$，等号由 $e^{-\alpha x}$ 取达。）
 
   \textbf{第二步：标度唯一性。} 考察形式不等式 $\|u\|_{L^\infty(\R)} \le C\|u\|_{L^2(\R)}^\theta \|u'\|_{L^2(\R)}^{1-\theta}$。代入伸缩函数 $u_\lambda(x) = u(\lambda x)$（$\lambda > 0$），三项范数分别伸缩为 $\|u_\lambda\|_\infty = \|u\|_\infty$、$\|u_\lambda\|_2 = \lambda^{-1/2}\|u\|_2$、$\|u_\lambda'\|_2 = \lambda^{1/2}\|u'\|_2$。两端 $\lambda$-幂次必须相等：
   \[
@@ -289,7 +289,7 @@ if __name__ == "__main__":
     \[
       |B[u, v]| \le \bigl(\|A\|_\infty + \|c\|_\infty + C_T^2 \|\beta\|_{L^\infty(\partial\Omega)}\bigr)\,\|u\|_{H^1}\,\|v\|_{H^1}.
     \]
-    \item \textbf{强制性}：由一致椭圆性、$c \ge c_0 > 0$ 与 $\beta \ge 0$（边界项非负！），
+    \item \textbf{强制性}：由一致椭圆性、$c \ge c_0 > 0$ 与 $\beta \ge 0$（边界项非负），
     \[
       B[u, u] \ge \theta\|\nabla u\|_{L^2}^2 + c_0\|u\|_{L^2}^2 + \int_{\partial\Omega}\beta(Tu)^2\,\dd S
       \ge \min(\theta, c_0)\,\|u\|_{H^1(\Omega)}^2.
@@ -304,7 +304,7 @@ if __name__ == "__main__":
     u_t(x, t) &= \frac{c}{2}\bigl(g'(x+ct) - g'(x-ct)\bigr) + \frac{1}{2}\bigl(h(x+ct) + h(x-ct)\bigr), \\
     c u_x(x, t) &= \frac{c}{2}\bigl(g'(x+ct) + g'(x-ct)\bigr) + \frac{1}{2}\bigl(h(x+ct) - h(x-ct)\bigr).
   \end{align*}
-  定义右行波与左行波轮廓 $F_\pm(s) \coloneqq \frac{1}{2}\bigl(c g'(s) \pm h(s)\bigr)$，则两者支集均含于 $[-R, R]$，且
+  定义左行波与右行波轮廓 $F_\pm(s) \coloneqq \frac{1}{2}\bigl(c g'(s) \pm h(s)\bigr)$，则两者支集均含于 $[-R, R]$，且
   \[
     u_t(x, t) = F_+(x + ct) - F_-(x - ct), \qquad c u_x(x, t) = F_+(x + ct) + F_-(x - ct).
   \]
@@ -313,7 +313,7 @@ if __name__ == "__main__":
     \frac{1}{2}\int_{\R} \bigl(u_t^2 - c^2 u_x^2\bigr)\,\dd x
     = -2\int_{\R} F_+(x + ct)\,F_-(x - ct)\,\dd x.
   \]
-  观察两因子的支集：$F_+(x+ct)$ 非零仅在 $x \in [-R - ct,\, R - ct]$，而 $F_-(x-ct)$ 非零仅在 $x \in [-R + ct,\, R + ct]$。一旦 $t > R/c$，有 $R - ct < -R + ct$，两个支集彻底不相交！故交叉积分恒为零，即动能与势能严格相等；再由总能量守恒 $E(t) = E(0)$ 即知两者各占 $\frac{1}{2}E(0)$。
+  观察两因子的支集：$F_+(x+ct)$ 非零仅在 $x \in [-R - ct,\, R - ct]$，而 $F_-(x-ct)$ 非零仅在 $x \in [-R + ct,\, R + ct]$。一旦 $t > R/c$，有 $R - ct < -R + ct$，两个支集互不相交。故交叉积分恒为零，即动能与势能严格相等；再由总能量守恒 $E(t) = E(0)$ 即知两者各占 $\frac{1}{2}E(0)$。
 \end{solution}
 
 \begin{solution}[16.3]
@@ -327,9 +327,9 @@ if __name__ == "__main__":
     = \frac{t}{4\pi (ct)^2}\cdot 2\int_{B_{ct}(x)} h(y)\frac{ct}{\sqrt{c^2 t^2 - |y - x|^2}}\,\dd y
     = \frac{1}{2\pi c}\int_{B_{ct}(x)} \frac{h(y)\,\dd y}{\sqrt{c^2 t^2 - |y - x|^2}}.
   \]
-  对第一项中的 $g(y)$ 做完全相同替换再求 $\partial_t$，立得二维 Poisson 波动公式！
+  对第一项中的 $g(y)$ 做完全相同替换再求 $\partial_t$，立得二维 Poisson 波动公式。
 
-  若 $g \equiv 0$ 且 $h \ge 0$ 连续紧支于 $B_a(0)$、不恒为零，则固定任意空间点 $x \in \R^2$，只要 $t > (|x| + a)/c$，整个支集 $B_a(0)$ 便完全落入开圆盘 $B_{ct}(x)$ 内部，被积函数处处非负且非恒零，从而 $u(x, t) \ge \frac{1}{2\pi c^2 t}\int_{\R^2} h(y)\,\dd y > 0$ 对一切大时刻 $t$ 永不熄灭——二维波必定拖曳 $O(t^{-1})$ 衰减尾迹，强 Huygens 原理失效！
+  若 $g \equiv 0$ 且 $h \ge 0$ 连续紧支于 $B_a(0)$、不恒为零，则固定任意空间点 $x \in \R^2$，只要 $t > (|x| + a)/c$，整个支集 $B_a(0)$ 便完全落入开圆盘 $B_{ct}(x)$ 内部，被积函数处处非负且非恒零，从而 $u(x, t) \ge \frac{1}{2\pi c^2 t}\int_{\R^2} h(y)\,\dd y > 0$ 对一切充分大时刻 $t$ 恒为正，表明二维波具有 $O(t^{-1})$ 衰减尾迹，强 Huygens 原理失效。
 \end{solution}
 
 \begin{solution}[16.4]
@@ -339,7 +339,7 @@ if __name__ == "__main__":
     = (4\pi t)^{-n/2} \left(\frac{4\pi t}{r}\right)^{\frac{n}{2r}} \\
     &= r^{-\frac{n}{2r}} (4\pi t)^{-\frac{n}{2}(1 - \frac{1}{r})} \le (4\pi t)^{-\frac{n}{2}(\frac{1}{p} - \frac{1}{q})}
   \end{align*}
-  （利用 $r \ge 1 \implies r^{-\frac{n}{2r}} \le 1$；当 $r = \infty$ 即 $p=1, q=\infty$ 时直接有 $\|K_t\|_{L^\infty} = (4\pi t)^{-n/2}$）。即证第一式！
+  （利用 $r \ge 1 \implies r^{-\frac{n}{2r}} \le 1$；当 $r = \infty$ 即 $p=1, q=\infty$ 时直接有 $\|K_t\|_{L^\infty} = (4\pi t)^{-n/2}$）。即证第一式。
 
   再证梯度平滑界：$\nabla(K_t * g) = (\nabla K_t) * g$，由 Young 不等式 $\|\nabla e^{t\Delta} g\|_{L^p} \le \|\nabla K_t\|_{L^1}\|g\|_{L^p}$。直接换元 $z = x / (2\sqrt{t})$ 计算 $\|\nabla K_t\|_{L^1}$：
   \[
@@ -352,7 +352,7 @@ if __name__ == "__main__":
 \end{solution}
 
 \begin{solution}[16.5]
-  \textbf{(a) 压缩 $C_0$-半群。} 显然 $T(0) = I$，$T(t)T(s)f(x) = f(x+t+s) = T(t+s)f(x)$，且 $\|T(t)f\|_\infty = \sup_{x \ge 0}|f(x+t)| \le \|f\|_\infty$（压缩界 $\le 1$）。强连续性：因 $f \in C_0([0, \infty))$ 在无穷远处趋零，易证 $f$ 在 $[0, \infty)$ 上\textbf{一致连续}！故对任意 $\varepsilon > 0$ 存在 $\delta > 0$ 使 $0 \le t < \delta \implies \sup_{x \ge 0}|f(x+t) - f(x)| < \varepsilon$，即 $\|T(t)f - f\|_\infty \to 0$。
+  \textbf{(a) 压缩 $C_0$-半群。} 显然 $T(0) = I$，$T(t)T(s)f(x) = f(x+t+s) = T(t+s)f(x)$，且 $\|T(t)f\|_\infty = \sup_{x \ge 0}|f(x+t)| \le \|f\|_\infty$（压缩界 $\le 1$）。强连续性：因 $f \in C_0([0, \infty))$ 在无穷远处趋零，易证 $f$ 在 $[0, \infty)$ 上\textbf{一致连续}。故对任意 $\varepsilon > 0$ 存在 $\delta > 0$ 使 $0 \le t < \delta \implies \sup_{x \ge 0}|f(x+t) - f(x)| < \varepsilon$，即 $\|T(t)f - f\|_\infty \to 0$。
 
   \textbf{(b) 无穷小生成元与精确定义域。} 若 $f \in D(A)$ 且 $Af = g \in C_0([0, \infty))$，则逐点极限表明 $f$ 处处有右导数 $f'_+(x) = g(x)$；对任意 $x \ge 0$ 积分恒等式 $T(h)f(x) - f(x) = \int_0^h T(s)g(x)\,\dd s$（或由连续右导数蕴含经典 $C^1$ 可微）得 $f(x+h) - f(x) = \int_x^{x+h} g(s)\,\dd s$，故 $f \in C^1([0, \infty))$ 且 $f' = g \in C_0([0, \infty))$。反之，若 $f \in C^1 \cap C_0$ 且 $f' \in C_0$，则 $f'$ 在 $[0, \infty)$ 上一致连续，由中值定理
   \begin{align*}
@@ -371,7 +371,7 @@ if __name__ == "__main__":
   \[
     \bigl|(R(\lambda, A)g)(x)\bigr| \le \|g\|_\infty \int_0^\infty e^{-\lambda \tau}\,\dd\tau = \frac{1}{\lambda}\|g\|_\infty,
   \]
-  从而 $\|R(\lambda, A)\|_{\mathcal{B}(X)} \le \lambda^{-1}$，完美印证定理~\ref{thm:ch16-hille-yosida}！
+  从而 $\|R(\lambda, A)\|_{\mathcal{B}(X)} \le \lambda^{-1}$，符合定理~\ref{thm:ch16-hille-yosida}。
 \end{solution}
 
 \begin{solution}[16.6]
@@ -383,7 +383,7 @@ def demo_wave_cfl() -> None:
     c, L, nx = 1.0, 2.0, 201
     x = np.linspace(-L, L, nx)
     g = np.exp(-25.0 * (x ** 2))
-    # 对比 CFL 数 nu = 0.8, 1.0 (稳定) 与 1.05 (越界炸裂)
+    # 对比 CFL 数 nu = 0.8, 1.0 (稳定) 与 1.05 (越界发散)
     for nu in [0.8, 1.0, 1.05]:
         u0 = g.copy()
         u1 = u0.copy()
@@ -417,5 +417,5 @@ if __name__ == "__main__":
     demo_wave_cfl()
     demo_heat_l1_linf()
 \end{pythoncode}
-  运行结果验证：(a) 1D 波动跳蛙格式在 $\nu = 0.80, 1.00$ 下 120 步后振幅稳定在 $0.260$ 与 $0.500$，而仅将步长微调越界至 $\nu = 1.05$（数值依赖域窄于物理特征光锥！），振幅便飙升至 $8.73 \times 10^{15}$，剧烈发散；(b) 一维热方程实测峰值 $\|u(\cdot, t)\|_\infty$ 在 $t = 0.05, 0.20, 0.80$ 依次为 $1.18333, 0.62102, 0.31439$，始终严格低于理论界 $(4\pi t)^{-1/2}\|g\|_{L^1}$（$1.26280, 0.63140, 0.31570$），且随时间增大迅速渐近贴合该最优常数！
+  运行结果验证：(a) 1D 波动跳蛙格式在 $\nu = 0.80, 1.00$ 下 120 步后振幅稳定在 $0.260$ 与 $0.500$，而仅将步长越界至 $\nu = 1.05$（数值依赖域窄于物理特征光锥），振幅便增至 $8.73 \times 10^{15}$，迅速发散；(b) 一维热方程实测峰值 $\|u(\cdot, t)\|_\infty$ 在 $t = 0.05, 0.20, 0.80$ 依次为 $1.18333, 0.62102, 0.31439$，始终严格低于理论界 $(4\pi t)^{-1/2}\|g\|_{L^1}$（$1.26280, 0.63140, 0.31570$），且随时间增大迅速渐近贴合该最优常数。
 \end{solution}

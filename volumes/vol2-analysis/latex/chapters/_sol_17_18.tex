@@ -52,7 +52,7 @@
     &= (u_R - u_L)\left(\frac{u_R^2 + u_R u_L + u_L^2}{3} - \frac{(u_R + u_L)^2}{4}\right) \\
     &= \frac{(u_R - u_L)^3}{12} = -\frac{(u_L - u_R)^3}{12} < 0.
   \end{align*}
-  因此在分布意义下精确成立 $\partial_t\eta(u) + \partial_x q(u) = -\frac{1}{12}(u_L - u_R)^3\,\delta(x - st) < 0$（激波严格耗散动能！）。而在稀疏波情形 $u_L \le u_R$ 下，$u$ 连续且分段 $C^1$，跨过扇形边界 $x = u_L t, u_R t$ 无跳跃项，且各分片内逐点有 $\eta(u)_t + q(u)_x = u(u_t + u u_x) = 0$，故分布熵产生率恒为零。
+  因此在分布意义下精确成立 $\partial_t\eta(u) + \partial_x q(u) = -\frac{1}{12}(u_L - u_R)^3\,\delta(x - st) < 0$（激波严格耗散动能）。而在稀疏波情形 $u_L \le u_R$ 下，$u$ 连续且分段 $C^1$，跨过扇形边界 $x = u_L t, u_R t$ 无跳跃项，且各分片内逐点有 $\eta(u)_t + q(u)_x = u(u_t + u u_x) = 0$，故分布熵产生率恒为零。
 \end{solution}
 
 \begin{solution}[17.3]
@@ -65,12 +65,12 @@
       \varphi'(0) = \lim_{x\to 0^+}\frac{\varphi(x) - \varphi(0)}{x} \ge -1, \qquad
       \varphi'(0) = \lim_{x\to 0^-}\frac{\varphi(x) - \varphi(0)}{x} \le +1.
     \]
-    于是 $|\varphi'(0)| \le 1$，即 $|\varphi'(0)| - 1 \le 0$，粘性子解条件成立！
-    \item \emph{粘性超解}：若存在 $\varphi \in C^1$ 使 $u_1 - \varphi$ 在 $0$ 取局部极小值，则 $\varphi(x) - \varphi(0) \le -|x|$，同理推得 $\varphi'(0) \le -1$（由 $x \to 0^+$）且 $\varphi'(0) \ge +1$（由 $x \to 0^-$），矛盾！因此不存在从下方相切于 $u_1$ 的 $C^1$ 函数，超解条件在 $x_0 = 0$ 处空真成立。
+    于是 $|\varphi'(0)| \le 1$，即 $|\varphi'(0)| - 1 \le 0$，粘性子解条件成立。
+    \item \emph{粘性超解}：若存在 $\varphi \in C^1$ 使 $u_1 - \varphi$ 在 $0$ 取局部极小值，则 $\varphi(x) - \varphi(0) \le -|x|$，同理推得 $\varphi'(0) \le -1$（由 $x \to 0^+$）且 $\varphi'(0) \ge +1$（由 $x \to 0^-$），矛盾。因此不存在从下方相切于 $u_1$ 的 $C^1$ 函数，超解条件在 $x_0 = 0$ 处空真成立。
   \end{itemize}
 
   \textbf{(b) 检验 $u_2(x) = |x| - 1$。}
-  在 $x_0 \neq 0$ 处同理满足方程；在 $x_0 = 0$ 处，由对称论证不存在使 $u_2 - \varphi$ 取局部极大值的 $C^1$ 函数（迫使 $+1 \le \varphi'(0) \le -1$ 矛盾），故 $u_2$ 确为粘性子解。但取常值测试函数 $\varphi(x) \equiv -1 \in C^1$，则 $u_2(x) - \varphi(x) = |x|$ 在 $x_0 = 0$ 取严格局部极小值，而 $|\varphi'(0)| - 1 = 0 - 1 = -1 < 0$，严格违反粘性超解要求 $\ge 0$！故 $u_2$ 不是粘性解。
+  在 $x_0 \neq 0$ 处同理满足方程；在 $x_0 = 0$ 处，由对称论证不存在使 $u_2 - \varphi$ 取局部极大值的 $C^1$ 函数（迫使 $+1 \le \varphi'(0) \le -1$ 矛盾），故 $u_2$ 确为粘性子解。但取常值测试函数 $\varphi(x) \equiv -1 \in C^1$，则 $u_2(x) - \varphi(x) = |x|$ 在 $x_0 = 0$ 取严格局部极小值，而 $|\varphi'(0)| - 1 = 0 - 1 = -1 < 0$，违反粘性超解要求 $\ge 0$。故 $u_2$ 不是粘性解。
 \end{solution}
 
 \begin{solution}[17.4]
@@ -87,7 +87,7 @@
       u(x, t + s) \le g(y) + \frac{|x - y|^2}{2(t + s)} \le g(y) + \frac{|z - y|^2}{2t} + \frac{|x - z|^2}{2s}.
     \]
     先对 $y$ 取下确界得 $u(x, t + s) \le u(z, t) + \frac{|x - z|^2}{2s}$，再对 $z$ 取下确界即证 $u(x, t+s) \le \inf_z\{u(z, t) + \frac{|x-z|^2}{2s}\}$。
-    \item 反之，任取 $y \in \R^n$，选定分点 $z_* \coloneqq \frac{t x + s y}{t + s}$，此时 $t(x - z_*) = s(z_* - y)$，上述恒等式精确取等！于是
+    \item 反之，任取 $y \in \R^n$，选定分点 $z_* \coloneqq \frac{t x + s y}{t + s}$，此时 $t(x - z_*) = s(z_* - y)$，上述恒等式精确取等。于是
     \begin{align*}
       \inf_{z\in\R^n}\left\{u(z, t) + \frac{|x - z|^2}{2s}\right\}
       &\le u(z_*, t) + \frac{|x - z_*|^2}{2s} \\
@@ -104,7 +104,7 @@
     \item 当 $x < -t$ 时，对称地在 $y_* = x + t < 0$ 取极小值，得 $u(x, t) = -x - \frac{t}{2}$；
     \item 当 $|x| \le t$ 时，$y > 0$ 恒有 $h'(y) > 0$，$y < 0$ 恒有 $h'(y) < 0$，故唯一极小点为 $y_* = 0$，得 $u(x, t) = \frac{x^2}{2t}$。
   \end{itemize}
-  对 $u(x, t)$ 关于 $x$ 求导得 $u_x(x, t) = -1$（$x \le -t$）、$x / t$（$|x| < t$）、$+1$（$x \ge t$），恰好是无粘 Burgers 方程对初值 $g'(x) = \operatorname{sgn}(x)$ 的唯一物理中心稀疏波！
+  对 $u(x, t)$ 关于 $x$ 求导得 $u_x(x, t) = -1$（$x \le -t$）、$x / t$（$|x| < t$）、$+1$（$x \ge t$），恰好是无粘 Burgers 方程对初值 $g'(x) = \operatorname{sgn}(x)$ 的唯一物理中心稀疏波。
 \end{solution}
 
 \begin{solution}[17.5]
@@ -135,8 +135,8 @@
     \[
       2\operatorname{Re}\int \partial_k(x_j\partial_j\overline{u})\partial_k u = 2\int |\nabla u|^2 + \int x_j\,\partial_j(|\nabla u|^2) = (2 - n)\int |\nabla u|^2.
     \]
-    两项相加恰消去 $n$，净得 $2\int_{\R^n} |\nabla u|^2\,\dd x$！
-    \item 非线性部分：$-n\int |u|^4$ 加上 $-2\operatorname{Re}\int x_j (\partial_j\overline{u})|u|^2 u = -\frac{1}{2}\int x_j\,\partial_j(|u|^4) = \frac{n}{2}\int |u|^4$，净得 $-\frac{n}{2}\int_{\R^n} |u|^4\,\dd x$！
+    两项相加恰消去 $n$，净得 $2\int_{\R^n} |\nabla u|^2\,\dd x$。
+    \item 非线性部分：$-n\int |u|^4$ 加上 $-2\operatorname{Re}\int x_j (\partial_j\overline{u})|u|^2 u = -\frac{1}{2}\int x_j\,\partial_j(|u|^4) = \frac{n}{2}\int |u|^4$，净得 $-\frac{n}{2}\int_{\R^n} |u|^4\,\dd x$。
   \end{itemize}
   将 $M'(t)$ 乘以 $4$，并结合 $E[u] = \frac{1}{2}\int|\nabla u|^2 - \frac{1}{4}\int|u|^4$，立即得出
   \[
@@ -148,7 +148,7 @@
   \[
     V''(t) \le 16\,E[u_0] < 0.
   \]
-  对时间两次积分得 $V(t) \le V(0) + V'(0)\,t + 8\,E[u_0]\,t^2$。由于二次项系数 $8 E[u_0] < 0$，存在有限时刻 $T_1 > 0$ 使右端严格小于零，与非负定义 $V(t) = \int |x|^2 |u(x,t)|^2\,\dd x \ge 0$ 矛盾！故光滑解必在有限时间内爆破。
+  对时间两次积分得 $V(t) \le V(0) + V'(0)\,t + 8\,E[u_0]\,t^2$。由于二次项系数 $8 E[u_0] < 0$，存在有限时刻 $T_1 > 0$ 使右端严格小于零，与非负定义 $V(t) = \int |x|^2 |u(x,t)|^2\,\dd x \ge 0$ 矛盾。故光滑解必在有限时间内爆破。
 \end{solution}
 
 \begin{solution}[17.6]
@@ -207,7 +207,7 @@ if __name__ == "__main__":
     demo_kruzhkov_contraction()
     demo_two_soliton_collision()
 \end{pythoncode}
-  运行结果验证：(a) 越过爆破时间后，Godunov 格式中变号扰动的 $L^1$ 距离由 $0.31832$ 严格收缩至 $0.13882$（缩减约 $56\%$），直观众证激波吸收特征信息带来的 $L^1$ 耗散；(b) 两支 NLS 孤子于 $t = 2.5$ 穿越彼此后完美复原各自峰值 $\sqrt{2} \approx 1.4142$，全程质量漂移仅 $1.69 \times 10^{-12}$，哈密顿能量漂移仅 $3.51 \times 10^{-9}$。
+  运行结果验证：(a) 越过爆破时间后，Godunov 格式中变号扰动的 $L^1$ 距离由 $0.31832$ 严格收缩至 $0.13882$（缩减约 $56\%$），直观验证了激波吸收特征信息带来的 $L^1$ 耗散；(b) 两支 NLS 孤子于 $t = 2.5$ 穿越彼此后保持各自峰值 $\sqrt{2} \approx 1.4142$，全程质量漂移为 $1.69 \times 10^{-12}$，哈密顿能量漂移为 $3.51 \times 10^{-9}$。
 \end{solution}
 
 % ============================================================================
@@ -242,7 +242,7 @@ if __name__ == "__main__":
     \[
       \WF\bigl(\delta(x_1)\bigr) = \bigl\{(0, x_2;\, \xi_1, 0) \;\big|\; x_2 \in \R,\; \xi_1 \neq 0\bigr\}.
     \]
-    \item 同理，$\WF(\delta(x_2)) = \{(x_1, 0;\, 0, \xi_2) \mid x_1 \in \R,\; \xi_2 \neq 0\}$。两者的空间投影仅在原点 $(0, 0)$ 相交；而在原点处，任意 $(\xi_1, 0) \in \WF_0(\delta(x_1))$ 与 $(0, \xi_2) \in \WF_0(\delta(x_2))$ 之和 $(\xi_1, \xi_2)$ 必非零（因 $\xi_1 \neq 0$ 且 $\xi_2 \neq 0$）！从而满足 H\"ormander 乘法准则（定理~\ref{thm:ch18-wf-product}），乘积 $u_2 = \delta(x_1)\cdot\delta(x_2) = \delta_{(0,0)}$ 合法，且由定理~\ref{thm:ch18-wf-product}（及例~\ref{ex:ch18-wf-examples}(1)）精确得出
+    \item 同理，$\WF(\delta(x_2)) = \{(x_1, 0;\, 0, \xi_2) \mid x_1 \in \R,\; \xi_2 \neq 0\}$。两者的空间投影仅在原点 $(0, 0)$ 相交；而在原点处，任意 $(\xi_1, 0) \in \WF_0(\delta(x_1))$ 与 $(0, \xi_2) \in \WF_0(\delta(x_2))$ 之和 $(\xi_1, \xi_2)$ 必非零（因 $\xi_1 \neq 0$ 且 $\xi_2 \neq 0$）。从而满足 H\"ormander 乘法准则（定理~\ref{thm:ch18-wf-product}），乘积 $u_2 = \delta(x_1)\cdot\delta(x_2) = \delta_{(0,0)}$ 合法，且由定理~\ref{thm:ch18-wf-product}（及例~\ref{ex:ch18-wf-examples}(1)）得出
     \[
       \WF\bigl(\delta_{(0,0)}\bigr) = \bigl\{(0, 0;\, \xi_1, \xi_2) \;\big|\; (\xi_1, \xi_2) \neq (0, 0)\bigr\}.
     \]
@@ -254,7 +254,7 @@ if __name__ == "__main__":
 \end{solution}
 
 \begin{solution}[18.3]
-  记主符号 $a_2(\xi) \coloneqq 4\pi^2|\xi|^2 \in S^2$ 与零阶势项 $a_0(x) \coloneqq V(x) \in S^0$，则 $a(x, \xi) = a_2(\xi) + a_0(x)$。关键观察：$a_2(\xi)$ 与 $x$ 无关，故对一切 $|\alpha| \ge 1$ 均有 $D_x^\alpha a = D_x^\alpha V \in S^0$！
+  记主符号 $a_2(\xi) \coloneqq 4\pi^2|\xi|^2 \in S^2$ 与零阶势项 $a_0(x) \coloneqq V(x) \in S^0$，则 $a(x, \xi) = a_2(\xi) + a_0(x)$。关键观察：$a_2(\xi)$ 与 $x$ 无关，故对一切 $|\alpha| \ge 1$ 均有 $D_x^\alpha a = D_x^\alpha V \in S^0$。
 
   取光滑截断 $\psi(\xi) \in C^\infty(\R^n)$ 使 $|\xi| \le \frac{1}{2}$ 时 $\psi = 0$、$|\xi| \ge 1$ 时 $\psi = 1$。在高频区 $|\xi| \ge 1$ 上，按 Kohn--Nirenberg 复合展开~\eqref{eq:ch18-kn-comp} 逐阶匹配 $(b_0 + b_1 + b_2) \# a \equiv 1 \pmod{S^{-3}}$：
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
@@ -282,7 +282,7 @@ if __name__ == "__main__":
     &\quad + \sum_{|\alpha|\ge 2}\frac{1}{\alpha!}(\partial_\xi^\alpha b_0)(D_x^\alpha V)
            + \sum_{|\alpha|\ge 1}\frac{1}{\alpha!}(\partial_\xi^\alpha b_2)(D_x^\alpha V),
   \end{align*}
-  其中首项属 $S^{-3}$，其余各项皆属 $S^{-4}$ 或更低阶，故精确满足 $(b_0 + b_1 + b_2) \# a - 1 \in S^{-3}$！（注：若继续求 $b_3 \in S^{-5}$，则由 $b_3 a_2 + \sum_j (\partial_{\xi_j} b_0)(D_{x_j} V) = 0$ 得出 $b_3(x, \xi) = \frac{\psi(\xi)\,\xi\cdot\nabla V(x)}{16\pi^5 i\,|\xi|^6}$。）
+  其中首项属 $S^{-3}$，其余各项皆属 $S^{-4}$ 或更低阶，故满足 $(b_0 + b_1 + b_2) \# a - 1 \in S^{-3}$。（注：若继续求 $b_3 \in S^{-5}$，则由 $b_3 a_2 + \sum_j (\partial_{\xi_j} b_0)(D_{x_j} V) = 0$ 得出 $b_3(x, \xi) = \frac{\psi(\xi)\,\xi\cdot\nabla V(x)}{16\pi^5 i\,|\xi|^6}$。）
 \end{solution}
 
 \begin{solution}[18.4]
@@ -309,7 +309,7 @@ if __name__ == "__main__":
     \partial_t F = \underbrace{\frac{i}{2}\bigl(u''_+ \overline{u_-} - u_+ \overline{u''_-}\bigr)}_{\text{动能项}}
                  \underbrace{-\frac{i}{2}\left[\left(x + \frac{v}{2}\right)^2 - \left(x - \frac{v}{2}\right)^2\right] F}_{\text{势能项}}.
   \]
-  直接展开混合偏导验证 $\partial_x\partial_v F = \frac{1}{2}(u''_+\overline{u_-} - u_+\overline{u''_-})$，故动能项恰等于 $i\,\partial_x\partial_v F$；势能项中平方差精确化简为 $2 x v$，故势能项等于 $-i x v F$（正是因为势能为二次多项式，高阶奇数次 $v^3, v^5, \dots$ 全部消失！）。两边乘 $e^{-2\pi i v\xi}$ 对 $v$ 积分：
+  直接展开混合偏导验证 $\partial_x\partial_v F = \frac{1}{2}(u''_+\overline{u_-} - u_+\overline{u''_-})$，故动能项恰等于 $i\,\partial_x\partial_v F$；势能项中平方差化简为 $2 x v$，故势能项等于 $-i x v F$（因为势能为二次多项式，高阶奇数次 $v^3, v^5, \dots$ 均消失）。两边乘 $e^{-2\pi i v\xi}$ 对 $v$ 积分：
   \begin{itemize}[leftmargin=1.6em]
     \item 动能项分部积分：$i\,\partial_x \int_\R e^{-2\pi i v\xi} \partial_v F\,\dd v = i\,\partial_x \int_\R (2\pi i\xi) e^{-2\pi i v\xi} F\,\dd v = -2\pi\xi\,\partial_x W_u$；
     \item 势能项利用 $v e^{-2\pi i v\xi} = -\frac{1}{2\pi i}\partial_\xi(e^{-2\pi i v\xi})$：
@@ -362,7 +362,7 @@ if __name__ == "__main__":
     r_h(Z) &\coloneqq (a * G_h)(Z) - a(Z) \\
     &= \int_{\R^{2n}}\!\int_0^1 (1 - \theta)\bigl\langle D^2 a(Z - \theta z) z, z\bigr\rangle G_h(z)\,\dd\theta\,\dd z.
   \end{align*}
-  令 $z = \sqrt{h}\, w$，因 $G_h(\sqrt{h}\, w)\,\dd z = 2^n e^{-2\pi|w|^2}\,\dd w$ 与 $h$ 无关，且 $|z|^2 = h|w|^2$，对任意多重指标 $\gamma$ 逐项微分（将导数作用在 $D^2 a$ 上）立得 $h^{-1} r_h$ 在 $S^0_{0,0}$ 中关于 $h \in (0, 1]$ 一致有界！套用半经典 Calder\'on--Vaillancourt 定理（定理~\ref{thm:ch18-cv}(1)），存在常数 $C > 0$ 使 $\|\operatorname{Op}_h^w(r_h)\|_{\mathcal{B}(L^2)} \le C h$。最后结合 (a) 与 (b) 一步得出
+  令 $z = \sqrt{h}\, w$，因 $G_h(\sqrt{h}\, w)\,\dd z = 2^n e^{-2\pi|w|^2}\,\dd w$ 与 $h$ 无关，且 $|z|^2 = h|w|^2$，对任意多重指标 $\gamma$ 逐项微分（将导数作用在 $D^2 a$ 上）立得 $h^{-1} r_h$ 在 $S^0_{0,0}$ 中关于 $h \in (0, 1]$ 一致有界。套用半经典 Calder\'on--Vaillancourt 定理（定理~\ref{thm:ch18-cv}(1)），存在常数 $C > 0$ 使 $\|\operatorname{Op}_h^w(r_h)\|_{\mathcal{B}(L^2)} \le C h$。最后结合 (a) 与 (b) 得出
   \begin{align*}
     \bigl\langle \operatorname{Op}_h^w(a) u,\, u\bigr\rangle_{L^2}
     &= \bigl\langle \operatorname{Op}_h^{\mathrm{AW}}(a) u,\, u\bigr\rangle_{L^2}
@@ -449,5 +449,5 @@ if __name__ == "__main__":
     demo_quantization_and_poisson()
     demo_wave_four_branches()
 \end{pythoncode}
-  运行结果验证：(a) 左量子化矩阵与自身共轭转置的谱范数差为 $3.287 \times 10^{-2}$，而 Weyl 对称量子化矩阵精确自伴（误差 $0.000 \times 10^0$）；在 $h = 0.1, 0.05, 0.025$ 下，交换子与 Poisson 括号算子之差依次为 $1.727 \times 10^{-1}$、$8.573 \times 10^{-2}$、$4.281 \times 10^{-2}$，比值 $\text{err}/h \approx 1.71$ 稳定恒定，精准验证 $O(h)$ 一阶半经典展开；(b) 一维波动方程的余弦波包在 $T = 2.0$ 时于 Gabor STFT 相空间中精准分裂为四支峰值 $(\pm 3.98, \pm 1.50)$，与理论双特征光锥支路 $(\pm 4.00, \pm 1.50)$ 完全一致！
+  运行结果验证：(a) 左量子化矩阵与自身共轭转置的谱范数差为 $3.287 \times 10^{-2}$，而 Weyl 对称量子化矩阵精确自伴（误差 $0.000 \times 10^0$）；在 $h = 0.1, 0.05, 0.025$ 下，交换子与 Poisson 括号算子之差依次为 $1.727 \times 10^{-1}$、$8.573 \times 10^{-2}$、$4.281 \times 10^{-2}$，比值 $\text{err}/h \approx 1.71$ 稳定恒定，验证了 $O(h)$ 一阶半经典展开；(b) 一维波动方程的余弦波包在 $T = 2.0$ 时于 Gabor STFT 相空间中分裂为四支峰值 $(\pm 3.98, \pm 1.50)$，与理论双特征光锥支路 $(\pm 4.00, \pm 1.50)$ 一致。
 \end{solution}

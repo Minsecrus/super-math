@@ -4,7 +4,7 @@
 \chapter{原著蓝本定位与跨卷接口溯源表}
 \label{app:c}
 
-本卷坚持“以原典为骨、博取百家之长、正文绝对纯粹、溯源统一归口”的编纂准则：全卷六编 21 章直接研读并综合自以下\textbf{二十四部官方开放获取（Open Access）的分析学、拓扑学、微分方程与随机分析经典原著与权威讲义}，并显式标明每章与第一卷及后续各卷的理论接口，方便读者按需顺藤摸瓜直探原著。
+本卷遵循“以原典为本、正文纯粹、溯源集中”的编纂原则：全卷六编 21 章综合参考了以下\textbf{二十四部开放获取（Open Access）的分析学、拓扑学、微分方程与随机分析经典原著与讲义}，并标明每章与第一卷及后续各卷的理论接口，便于读者查阅原著。
 
 % ============================================================================
 \section{本卷直接综合的二十四部开放获取原典清单}
@@ -45,7 +45,7 @@
     \toprule
     本卷章节 & 主要数学原著定位 & 数值镜像与反例亮点 & 跨卷接口（向上调用 / 向下输出） \\
     \midrule
-    第 1 章 集合公理与实数完备性 & OLP Ch.~1--4；Axler MIRA §2D；Tao Measure §1.1--1.2 & IEEE-754 浮点非结合律与灾难性抵消、$\R((t))$ 反例、Cantor 魔鬼函数递归 & 承接卷一 Ch.~1 宇宙/偏序/选择公理；为全卷筑牢完备性闭环 \\
+    第 1 章 集合公理与实数完备性 & OLP Ch.~1--4；Axler MIRA §2D；Tao Measure §1.1--1.2 & IEEE-754 浮点非结合律与灾难性抵消、$\R((t))$ 反例、Cantor 魔鬼函数递归 & 承接卷一 Ch.~1 宇宙/偏序/选择公理；为全卷建立完备性基础 \\
     第 2 章 点集拓扑与紧致性引擎 & Hatcher Top Ch.~1--3；Hunter--Nachtergaele Ch.~1--2；Axler MIRA §6E & $\{0,1\}^{[0,1]}$ 序列失灵、复圆盘 $\bar{z}$ 反例、Bernstein/Chebyshev vs Runge & 调用卷一 Ch.~6--8 伴随反射子与超滤子单子 $\cHaus \eqv \Set^\beta$ \\
     第 3 章 度量不动点与非线性分析 & Hunter--Nachtergaele Ch.~3, 5；Teschl ODE Ch.~2；Olver CoV Ch.~1--2 & 线性压缩 vs Newton--Kantorovich 二次收敛、$u'=u^2$ 有限时间爆破、Hellmann--Feynman & 调用卷一 Thm.~3.3 Brouwer；输出至卷四 Ch.~1 常秩流形与卷六 Ch.~13 隐式微分 \\
     第 4 章 测度构造与 Lebesgue 积分 & Axler MIRA Ch.~1B--3B, 5A--5B；Tao Measure §1.1--1.4, §1.7 & Vitali 不可测集、Fatou 严空隙、Fubini $\pm\pi/4$ 奇异核换序、胖 Cantor 采样 & 向下驱动全卷 Ch.~5--6, 9--10, 15, 19 及卷六 Monte Carlo 积分 \\
@@ -68,7 +68,7 @@
     第 9 章 Fourier 与缓增分布 & Axler MIRA §11A--11C；Hunter PDE §2.6, §3.3, §5.A--5.B & Dirichlet 对数发散、Gibbs $8.95\%$ 过冲 vs Fej\'er、FFT 加窗、Heisenberg 高斯极值 & 承接 Ch.~2/6--8；向 Ch.~10, 15--18 输出 $-\Delta G=\delta$ 基本解与分布框架 \\
     第 10 章 现代调和分析 & Tao 247A/B（Vitali、极大函数、C--Z、Hilbert、LP、$H^1$/BMO、稳相）；Hunter PDE §2.8 & 交错半网格 Hilbert 主值、1D LP 机器精度重构、2D Riesz 等距与 Airy $R^{-1/4}$ 包络 & 调用 Ch.~6 Marcinkiewicz；输出椭圆 C--Z 估计（Ch.~16）、色散（Ch.~17）与微局部（Ch.~18） \\
     第 11 章 Banach 空间与弱紧性 & Axler MIRA Ch.~6（6C--6E）；Teschl QM Ch.~0；Zworski §2.2（Schwartz 核） & Hamel 基不连续泛函、$\ell^1$ 极点稀疏重构、振荡列弱趋零 vs Mazur 强收敛 & 调用 Ch.~1--2 Zorn/Tychonoff/Baire；输出至 Ch.~15/18 与卷六稀疏优化 \\
-    第 12 章 Hilbert、Fredholm 与谱论 & Axler MIRA Ch.~8, 10C--10D；Teschl QM Ch.~1--3, 5--6（动量算子、亏指数、Stone） & 动量算子四类边条件陷阱、非正规 Toeplitz 伪谱炸裂（$10^{15}$）、谐振子酉演化 & 输出至 Ch.~16 椭圆谱/半群与\textbf{卷四 Ch.~19 Atiyah--Singer 指标定理} \\
+    第 12 章 Hilbert、Fredholm 与谱论 & Axler MIRA Ch.~8, 10C--10D；Teschl QM Ch.~1--3, 5--6（动量算子、亏指数、Stone） & 动量算子四类边条件陷阱、非正规 Toeplitz 伪谱敏感性（$10^{15}$）、谐振子酉演化 & 输出至 Ch.~16 椭圆谱/半群与\textbf{卷四 Ch.~19 Atiyah--Singer 指标定理} \\
     第 13 章 算子代数导引 & Peterson vNA Ch.~1--3；Jones vNA Ch.~3, 5, 6（GNS、双交换子、$\mathrm{II}_1$ 因子） & $M_3(\C)$ 数值 GNS 与量子纯化、移位 SOT 对合不连续反例、$M_5(\C)$ 双交换子检验 & 调用\textbf{卷一 Ch.~3 范畴对偶}；输出至\textbf{卷四 Ch.~13 Jones 纽结多项式} \\
     \bottomrule
   \end{tabularx}
@@ -83,13 +83,13 @@
     本卷章节 & 主要数学原著定位 & 数值镜像与反例亮点 & 跨卷接口（向上调用 / 向下输出） \\
     \midrule
     第 14 章 ODE 动力系统与混沌 & Teschl ODE Ch.~3, 5, 6--9, 13（Floquet、SL 谱、Lyapunov、P--B、不变流形、马蹄） & 冻结负特征值爆破反例、Van der Pol 极限环、Lorenz QR Lyapunov 谱、Mathieu 单值阵 & 衔接 Ch.~3/12/19；输出至卷四 Ch.~8 辛力学与卷六 Ch.~7 辛积分器 \\
-    第 15 章 Sobolev 与现代变分法 & Hunter PDE Ch.~3, §4.2, §4.4；Olver CoV §3, §11（Bolza 反例、Euler--Lagrange） & Bolza 非凸锯齿、3D 临界泡紧性崩塌、2D Dirichlet 有限元与双井势 NEB 山路鞍点 & 输出至 Ch.~16--17 PDE、卷四 Ch.~17 Morse 理论与卷六 Ch.~9--10 FEM/优化 \\
-    第 16 章 经典线性 PDE 三大范式 & Hunter PDE Ch.~2, Ch.~4（§4.6--4.11）, Ch.~5（§5.1, §5.4 热核与 Hille--Yosida） & 逆热方程 Hadamard 炸裂、间断系数 $a\in\{1,4\}$ 弱解、1D 波动精确光锥与 CFL 失稳 & 输出至 Ch.~17--19、卷四 Ch.~17/19 Hodge 与热核指标、卷六 Ch.~8--9 \\
+    第 15 章 Sobolev 与现代变分法 & Hunter PDE Ch.~3, §4.2, §4.4；Olver CoV §3, §11（Bolza 反例、Euler--Lagrange） & Bolza 非凸锯齿、3D 临界泡紧性失效、2D Dirichlet 有限元与双井势 NEB 山路鞍点 & 输出至 Ch.~16--17 PDE、卷四 Ch.~17 Morse 理论与卷六 Ch.~9--10 FEM/优化 \\
+    第 16 章 经典线性 PDE 三大范式 & Hunter PDE Ch.~2, Ch.~4（§4.6--4.11）, Ch.~5（§5.1, §5.4 热核与 Hille--Yosida） & 逆热方程 Hadamard 病态性、间断系数 $a\in\{1,4\}$ 弱解、1D 波动精确光锥与 CFL 失稳 & 输出至 Ch.~17--19、卷四 Ch.~17/19 Hodge 与热核指标、卷六 Ch.~8--9 \\
     第 17 章 非线性 PDE & CIL Viscosity §§1--3（粘性解与双变量比较）；Hunter PDE §5.6（NLS）, §6.7（NS） & Burgers 激波/稀疏波 Godunov vs LF、Kruzhkov $L^1$ 收缩、分裂步长 NLS 孤子碰撞 & 粘性解衔接 Ch.~21 HJB 控制；直供卷六 Ch.~8 有限体积法与 Ch.~14 最优控制 \\
     第 18 章 微局部分析 & Zworski Lectures 2--7, 10--11, 18--19；Melrose Ch.~5；Dyatlov--Zworski App.~E & 左 vs Weyl 自伴误差、半经典 $O(h)$ 交换子--Poisson 括号、STFT 与 Wigner 相空间追踪 & 承接 Ch.~9--10/16；直供卷四 Ch.~8 辛几何与 Ch.~19 Atiyah--Singer 指标定理 \\
     第 19 章 概率极限定理与遍历论 & Durrett PTE §2.1--2.4, §2.7（Cram\'er）, §3.3--3.8（CLT/L\'evy）, §6.1--6.2（Birkhoff） & 指数倾移罕见尾重要抽样、无理旋转 vs 猫映射混合、CMS $\alpha$-稳定重尾跳跃模拟 & 衔接 Ch.~4--5, 9, 12, 14, 16.3；直供卷五 Ch.~4 概率方法与卷六 MCMC \\
     第 20 章 条件期望与鞅论 & Durrett PTE §4.1--4.4, §4.8；van Handel Ch.~2（$L^2$ 投影、Doob 分解、连续时间修正） & 赌徒破产停时与期望验证、非 UI 乘性鞅质量逃逸、Azuma 集中界实测 & 调用 Ch.~5 Radon--Nikodym 与 Ch.~12 正交投影；直供 Ch.~21 随机分析与卷六集中界 \\
-    第 21 章 随机分析、控制与粗糙路径 & van Handel Ch.~3--7（Wiener、It\^o、Girsanov、HJB、Kalman--Bucy）；Chevyrev--Kormilitzin；Hairer & 二次变差 vs 全变差、GBM Milstein vs EM、OU Kalman--Bucy、2D Signature/L\'evy 面积 & 总收束全卷 Ch.~2--3, 12, 16--17；输出至卷四随机微分几何与卷六 Ch.~14/17 扩散与控制 \\
+    第 21 章 随机分析、控制与粗糙路径 & van Handel Ch.~3--7（Wiener、It\^o、Girsanov、HJB、Kalman--Bucy）；Chevyrev--Kormilitzin；Hairer & 二次变差 vs 全变差、GBM Milstein vs EM、OU Kalman--Bucy、2D Signature/L\'evy 面积 & 汇合全卷 Ch.~2--3, 12, 16--17；输出至卷四随机微分几何与卷六 Ch.~14/17 扩散与控制 \\
     \bottomrule
   \end{tabularx}
 \end{table}

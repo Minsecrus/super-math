@@ -67,7 +67,7 @@
       |g_2(z)| \le 6|z| + 3 = 15 < 16 = |f_2(z)|.
     \]
     由 Rouch\'e 定理，$p$ 在 $|z| < 2$ 内与 $f_2(z) = z^4$ 具有相同零点数，即全部 $4$ 个零点均落于 $|z| < 2$ 内。减去 $|z| < 1$ 内的 $1$ 个零点（边界 $|z|=1$ 无根），圆环 $\{1 < |z| < 2\}$ 内精确包含 $4 - 1 = 3$ 个零点。
-    \item \textbf{全部为单根}：反证。若 $z_0 \in \C$ 为重根，则同时满足 $p(z_0) = 0$ 与 $p'(z_0) = 4 z_0^3 - 6 = 0$，后者给出 $z_0^3 = \frac{3}{2}$。代入 $p(z_0) = z_0 \cdot z_0^3 - 6z_0 + 3 = -\frac{9}{2} z_0 + 3 = 0$ 解得 $z_0 = \frac{2}{3}$；但 $(\frac{2}{3})^3 = \frac{8}{27} \neq \frac{3}{2}$，矛盾！故四个复根两两互异，皆为单根。
+    \item \textbf{全部为单根}：反证。若 $z_0 \in \C$ 为重根，则同时满足 $p(z_0) = 0$ 与 $p'(z_0) = 4 z_0^3 - 6 = 0$，后者给出 $z_0^3 = \frac{3}{2}$。代入 $p(z_0) = z_0 \cdot z_0^3 - 6z_0 + 3 = -\frac{9}{2} z_0 + 3 = 0$ 解得 $z_0 = \frac{2}{3}$；但 $(\frac{2}{3})^3 = \frac{8}{27} \neq \frac{3}{2}$，矛盾。故四个复根两两互异，皆为单根。
   \end{enumerate}
 \end{solution}
 
@@ -121,7 +121,7 @@
 \end{solution}
 
 \begin{solution}[7.6]
-  对 $f(z) = e^z - 3z^2$，在单位圆周 $|z| = 1$ 上有 $|e^z| = e^{\operatorname{Re} z} \le e < 3 = |-3z^2|$，由 Rouch\'e 定理知 $f$ 在 $|z| < 1$ 内恰有 $2$ 个零点 $z_1, z_2$。对数导数 $f'/f$ 在各零点处留数为 $1$，故 $z^k f'(z)/f(z)$ 的留数为 $z_j^k$，由留数定理得幂和 $S_k = z_1^k + z_2^k = \frac{1}{2\pi i}\oint_{|z|=1} z^k \frac{f'(z)}{f(z)}\,\dd z$；再由 Newton 恒等式 $e_1 = S_1,\; e_2 = \frac{1}{2}(S_1^2 - S_2)$ 直接还原二次方程 $z^2 - e_1 z + e_2 = 0$。完整可运行脚本如下：
+  对 $f(z) = e^z - 3z^2$，在单位圆周 $|z| = 1$ 上有 $|e^z| = e^{\operatorname{Re} z} \le e < 3 = |-3z^2|$，由 Rouch\'e 定理知 $f$ 在 $|z| < 1$ 内恰有 $2$ 个零点 $z_1, z_2$（计重数）。对数导数 $f'/f$ 在 $m$ 重零点 $z_j$ 处留数为 $m$，故 $z^k f'(z)/f(z)$ 的留数为 $m z_j^k$，由留数定理得幂和 $S_k = z_1^k + z_2^k = \frac{1}{2\pi i}\oint_{|z|=1} z^k \frac{f'(z)}{f(z)}\,\dd z$；再由 Newton 恒等式 $e_1 = S_1,\; e_2 = \frac{1}{2}(S_1^2 - S_2)$ 直接还原二次方程 $z^2 - e_1 z + e_2 = 0$。完整可运行脚本如下：
 \begin{pythoncode}
 import numpy as np
 
@@ -166,7 +166,7 @@ if __name__ == "__main__":
     delves_lyness_demo()
     poisson_step_boundary_demo()
 \end{pythoncode}
-  运行结果显示：(a) 围道积分精准还原两个实根 $z_1 \approx 0.910007572489$ 与 $z_2 \approx -0.458962267537$，残差 $|f(z_j)|$ 均达到 $10^{-15}$ 机器精度；(b) 对不连续阶跃边值，固定 $M=512$ 节点时，随着半径 $r$ 逼近边界（$0.5 \to 0.9 \to 0.99$），Poisson 核峰宽缩小为 $O(1-r)$，数值最大误差从 $2.75\times 10^{-6}$、$5.59\times 10^{-5}$ 激增至 $1.16\times 10^{-2}$，鲜明展现了近边界层奇性对离散求积分辨率的严苛要求。
+  运行结果显示：(a) 围道积分准确还原两个实根 $z_1 \approx 0.910007572489$ 与 $z_2 \approx -0.458962267537$，残差 $|f(z_j)|$ 均达到 $10^{-15}$ 机器精度；(b) 对不连续阶跃边值，固定 $M=512$ 节点时，随着半径 $r$ 逼近边界（$0.5 \to 0.9 \to 0.99$），Poisson 核峰宽缩小为 $O(1-r)$，数值最大误差从 $2.75\times 10^{-6}$、$5.59\times 10^{-5}$ 增至 $1.16\times 10^{-2}$，反映了近边界层奇性对离散求积分辨率的更高要求。
 \end{solution}
 
 % ============================================================================
@@ -265,7 +265,7 @@ if __name__ == "__main__":
       = -\wp\!\left(\frac{1+i}{2} - i\right) = -e_3,
     \end{align*}
     故 $e_3 = 0$ 且 $e_2 = -e_1$。
-    \item \textbf{证明 $g_2(\Lambda) > 0$}：对任意常数 $c \in \C$，由辐角原理与基本平行四边形对边双周期抵消，$\wp(z) - c$ 在基本域内恰有 $2$ 个零点（计重数，等于极点阶数 $2$）。对三个半周期 $w_1 = \frac{1}{2}, w_2 = \frac{i}{2}, w_3 = \frac{1+i}{2}$，因 $\wp'(w_j) = 0$，$\wp(z) - e_j$ 在 $w_j$ 处已占满 $2$ 重零点，故不会在其他半周期再取到 $e_j$——这表明 $e_1, e_2, e_3$ 两两互异！特别地 $e_1 \neq e_3 = 0$。另一方面，由 $\overline{\Lambda} = \Lambda$ 逐项取共轭得 $\overline{\wp(z)} = \wp(\bar{z})$，故 $e_1 = \wp(\frac{1}{2}) \in \R \setminus \{0\}$。将 $\wp'(w_j) = 0$ 代入微分方程 $(\wp')^2 = 4\wp^3 - g_2\wp$ 知 $e_1, -e_1, 0$ 是三次方程 $4x^3 - g_2 x = 0$ 的三根，比较系数立得 $g_2(\Lambda) = 4 e_1^2 > 0$！
+    \item \textbf{证明 $g_2(\Lambda) > 0$}：对任意常数 $c \in \C$，由辐角原理与基本平行四边形对边双周期抵消，$\wp(z) - c$ 在基本域内恰有 $2$ 个零点（计重数，等于极点阶数 $2$）。对三个半周期 $w_1 = \frac{1}{2}, w_2 = \frac{i}{2}, w_3 = \frac{1+i}{2}$，因 $\wp'(w_j) = 0$，$\wp(z) - e_j$ 在 $w_j$ 处已占满 $2$ 重零点，故不会在其他半周期再取到 $e_j$——这表明 $e_1, e_2, e_3$ 两两互异。特别地 $e_1 \neq e_3 = 0$。另一方面，由 $\overline{\Lambda} = \Lambda$ 逐项取共轭得 $\overline{\wp(z)} = \wp(\bar{z})$，故 $e_1 = \wp(\frac{1}{2}) \in \R \setminus \{0\}$。将 $\wp'(w_j) = 0$ 代入微分方程 $(\wp')^2 = 4\wp^3 - g_2\wp$ 知 $e_1, -e_1, 0$ 是三次方程 $4x^3 - g_2 x = 0$ 的三根，比较系数立得 $g_2(\Lambda) = 4 e_1^2 > 0$。
   \end{enumerate}
 \end{solution}
 
@@ -276,17 +276,17 @@ if __name__ == "__main__":
     &= \frac{\partial}{\partial\zeta}\bigl(g_1\overline{g_1'} + g_2\overline{g_2'}\bigr)
     = |g_1'(\zeta)|^2 + |g_2'(\zeta)|^2.
   \end{align*}
-  故 $g_1'(\zeta) \equiv 0$ 且 $g_2'(\zeta) \equiv 0$ 于 $\mathbb{D}$，即 $g$ 必为常值映射！
+  故 $g_1'(\zeta) \equiv 0$ 且 $g_2'(\zeta) \equiv 0$ 于 $\mathbb{D}$，即 $g$ 必为常值映射。
 
   \textbf{(b) 证明不存在双全纯映射 $F : \mathbb{D}^2 \xrightarrow{\sim} \mathbb{B}^2$}：反证。设 $F = (F_1, F_2) : \mathbb{D}^2 \xrightarrow{\sim} \mathbb{B}^2$ 为双全纯同构，则 $F$ 为同胚从而必为\textbf{真映射}（任意紧集 $K \subset \mathbb{B}^2$ 之原像 $F^{-1}(K)$ 紧致），由此立知若点列 $p_k \in \mathbb{D}^2$ 趋于边界点 $p \in \partial\mathbb{D}^2$，则 $\{F(p_k)\}$ 的全部聚点必落入 $\partial\mathbb{B}^2 = S^3$（否则若有子列收敛至内点 $q \in \mathbb{B}^2$，则该子列落入某紧球 $K \subset \mathbb{B}^2$，从而原像有收敛至 $\mathbb{D}^2$ 内点的子列，与 $p_k \to \partial\mathbb{D}^2$ 矛盾）。
 
-  任固定边界点 $e^{i\theta} \in \partial\mathbb{D}$ 与任意趋近序列 $w_k \in \mathbb{D}$ 满足 $w_k \to e^{i\theta}$。考虑全纯映射列 $g_k(\zeta) \coloneqq F(\zeta, w_k) : \mathbb{D} \to \mathbb{B}^2$。因各分量满足 $|F_j| < 1$ 一致有界，由 Montel 定理（定理~\ref{thm:ch7-riemann-mapping}(1)）存在子列 $g_{k_\ell}$ 在 $\mathbb{D}$ 上局部一致收敛于全纯映射 $g : \mathbb{D} \to \overline{\mathbb{B}^2}$。因对每个 $\zeta \in \mathbb{D}$ 有 $(\zeta, w_{k_\ell}) \to (\zeta, e^{i\theta}) \in \partial\mathbb{D}^2$，由真映射性得 $g(\zeta) \in \partial\mathbb{B}^2 = S^3$ 对一切 $\zeta \in \mathbb{D}$ 成立！由 (a)，$g$ 必为常值映射，故 $g'(\zeta) \equiv 0$。
+  任固定边界点 $e^{i\theta} \in \partial\mathbb{D}$ 与任意趋近序列 $w_k \in \mathbb{D}$ 满足 $w_k \to e^{i\theta}$。考虑全纯映射列 $g_k(\zeta) \coloneqq F(\zeta, w_k) : \mathbb{D} \to \mathbb{B}^2$。因各分量满足 $|F_j| < 1$ 一致有界，由 Montel 定理（定理~\ref{thm:ch7-riemann-mapping}(1)）存在子列 $g_{k_\ell}$ 在 $\mathbb{D}$ 上局部一致收敛于全纯映射 $g : \mathbb{D} \to \overline{\mathbb{B}^2}$。因对每个 $\zeta \in \mathbb{D}$ 有 $(\zeta, w_{k_\ell}) \to (\zeta, e^{i\theta}) \in \partial\mathbb{D}^2$，由真映射性得 $g(\zeta) \in \partial\mathbb{B}^2 = S^3$ 对一切 $\zeta \in \mathbb{D}$ 成立。由 (a)，$g$ 必为常值映射，故 $g'(\zeta) \equiv 0$。
 
   由 Cauchy 导数积分公式，局部一致收敛蕴含导数收敛，即对任意固定 $\zeta \in \mathbb{D}$ 有
   \[
     \frac{\partial F}{\partial z_1}(\zeta, w_{k_\ell}) = g_{k_\ell}'(\zeta) \xrightarrow{\ell \to \infty} g'(\zeta) = 0.
   \]
-  因\textbf{任意}趋向 $e^{i\theta}$ 的序列 $\{w_k\}$ 都存在子列使 $\frac{\partial F}{\partial z_1}(\zeta, w_{k_\ell}) \to 0$，必有完整极限 $\lim_{w \to e^{i\theta}} \frac{\partial F}{\partial z_1}(\zeta, w) = 0$（对一切 $e^{i\theta} \in \partial\mathbb{D}$）！因此单复变全纯函数 $w \mapsto \frac{\partial F}{\partial z_1}(\zeta, w)$ 可连续延拓至闭圆盘 $\overline{\mathbb{D}}$ 且在圆周 $\partial\mathbb{D}$ 恒为零。由最大模原理（定理~\ref{thm:ch7-max-mod}(2)），$\frac{\partial F}{\partial z_1}(\zeta, w) \equiv 0$ 于 $\mathbb{D}^2$。由变量对称性同样证得 $\frac{\partial F}{\partial z_2} \equiv 0$，故 $F$ 为常值映射，与双全纯（单射）彻底矛盾！
+  因\textbf{任意}趋向 $e^{i\theta}$ 的序列 $\{w_k\}$ 都存在子列使 $\frac{\partial F}{\partial z_1}(\zeta, w_{k_\ell}) \to 0$，必有完整极限 $\lim_{w \to e^{i\theta}} \frac{\partial F}{\partial z_1}(\zeta, w) = 0$（对一切 $e^{i\theta} \in \partial\mathbb{D}$）。因此单复变全纯函数 $w \mapsto \frac{\partial F}{\partial z_1}(\zeta, w)$ 的两分量均可连续延拓至闭圆盘 $\overline{\mathbb{D}}$ 且在圆周 $\partial\mathbb{D}$ 恒为零。由最大模原理（定理~\ref{thm:ch7-max-mod}(2)），$\frac{\partial F}{\partial z_1}(\zeta, w) \equiv 0$ 于 $\mathbb{D}^2$。由变量对称性同样证得 $\frac{\partial F}{\partial z_2} \equiv 0$，故 $F$ 为常值映射，与双全纯（单射）矛盾。
 \end{solution}
 
 \begin{solution}[8.6]
@@ -351,5 +351,5 @@ if __name__ == "__main__":
     demo_part_a()
     demo_part_b()
 \end{pythoncode}
-  运行结果显示：(a) Weierstrass 有限乘积在 $N$ 每次放大 $10$ 倍时误差精准缩小 $10$ 倍（$z=0.5$ 处依次为 $2.41\times 10^{-2},\; 2.49\times 10^{-3},\; 2.50\times 10^{-4}$），严格验证尾项 $\sum_{n>N} n^{-2} \sim 1/N$ 的 $O(1/N)$ 收敛阶；Euler 余元公式误差为 $6.28\times 10^{-16}$。(b) 完备函数方程 $\xi(s) = \xi(1-s)$ 在 $0.3+5i$ 与 $0.25+14.13i$ 处的相对误差分别为 $2.52\times 10^{-15}$ 与 $1.53\times 10^{-14}$；第二 Chebyshev 函数比值 $\psi(x)/x$ 在 $x=10^2, 10^3, 10^4, 10^5, 10^6$ 依次为 $0.940453,\; 0.996681,\; 1.001340,\; 1.000516,\; 0.999587$，围绕 $1$ 剧烈收窄振荡，直观印证素数定理的等价形式 $\psi(x) \sim x$。
+  运行结果显示：(a) Weierstrass 有限乘积在 $N$ 每次放大 $10$ 倍时误差约缩小 $10$ 倍（$z=0.5$ 处依次为 $2.41\times 10^{-2},\; 2.49\times 10^{-3},\; 2.50\times 10^{-4}$），验证尾项 $\sum_{n>N} n^{-2} \sim 1/N$ 的 $O(1/N)$ 收敛阶；Euler 余元公式误差为 $6.28\times 10^{-16}$。(b) 完备函数方程 $\xi(s) = \xi(1-s)$ 在 $0.3+5i$ 与 $0.25+14.13i$ 处的相对误差分别为 $2.52\times 10^{-15}$ 与 $1.53\times 10^{-14}$；第二 Chebyshev 函数比值 $\psi(x)/x$ 在 $x=10^2, 10^3, 10^4, 10^5, 10^6$ 依次为 $0.940453,\; 0.996681,\; 1.001340,\; 1.000516,\; 0.999587$，围绕 $1$ 逐渐收敛，数值印证素数定理的等价形式 $\psi(x) \sim x$。
 \end{solution}

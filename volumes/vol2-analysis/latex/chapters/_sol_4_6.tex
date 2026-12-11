@@ -58,11 +58,11 @@
   \[
     m\bigl(E \cap [n, n+1]\bigr) = 1 - m\bigl([n, n+1] \setminus E\bigr) \ge 1 - m(\R \setminus E) > \frac{1}{2} > 0,
   \]
-  故每个 $E \cap [n, n+1]$ 皆非空！从而 $\sup_{x \in E} |f_n(x) - 0| = 1 \not\to 0$，矛盾！
+  故每个 $E \cap [n, n+1]$ 皆非空，从而 $\sup_{x \in E} |f_n(x) - 0| = 1 \not\to 0$，矛盾。
 
   \textbf{(b) 胖 Cantor 集 $C_{\text{fat}}$ 的 Riemann 与 Lebesgue 可积性对照}。设 $F_0 = [0, 1]$，第 $k$ 步从 $F_{k-1}$ 的 $2^{k-1}$ 段等长闭区间中心各挖去长为 $4^{-k}$ 的开区间得 $F_k$，令 $C_{\text{fat}} = \bigcap_{k=0}^\infty F_k$。所有被挖开区间两两不交，总测度为 $\sum_{k=1}^\infty 2^{k-1} 4^{-k} = \frac{1}{4}\sum_{j=0}^\infty 2^{-j} = \frac{1}{2}$，由测度上连续性得 $m(C_{\text{fat}}) = \lim_{k\to\infty} m(F_k) = 1 - \frac{1}{2} = \frac{1}{2}$。
 
-  由于 $F_k$ 由 $2^k$ 段等长闭区间构成，每段长度为 $\ell_k = m(F_k)/2^k = 2^{-(k+1)} + 4^{-(k+1)} \to 0$，故 $C_{\text{fat}}$ 不含任何非空开区间（内点为空）。由此对 $[0, 1]$ 的任意分划 $P$，每个子区间 $I_i$ 必含 $C_{\text{fat}}^c$ 中的点，故 $\inf_{I_i} \mathbf{1}_{C_{\text{fat}}} = 0$，下 Darboux 积分恒为 $0$。另一方面，对任意分划 $P$，所有与 $C_{\text{fat}}$ 相交的子区间之并覆盖 $C_{\text{fat}}$，故上和 $U(\mathbf{1}_{C_{\text{fat}}}, P) \ge m(C_{\text{fat}}) = 1/2$；而取 $F_k$ 全部端点作分划 $P_k$ 时，被挖去开区间上的 $\sup$ 均为 $0$，恰得 $U(\mathbf{1}_{C_{\text{fat}}}, P_k) = m(F_k) = \frac{1}{2} + 2^{-(k+1)} \to \frac{1}{2}$。故上 Darboux 积分为 $1/2 \neq 0$，$\mathbf{1}_{C_{\text{fat}}}$ Riemann 不可积，但其 Lebesgue 积分恰等于 $m(C_{\text{fat}}) = 1/2$。
+  由于 $F_k$ 由 $2^k$ 段等长闭区间构成，每段长度为 $\ell_k = m(F_k)/2^k = 2^{-(k+1)} + 2^{-(2k+1)} \to 0$，故 $C_{\text{fat}}$ 不含任何非空开区间（内点为空）。由此对 $[0, 1]$ 的任意分划 $P$，每个子区间 $I_i$ 必含 $C_{\text{fat}}^c$ 中的点，故 $\inf_{I_i} \mathbf{1}_{C_{\text{fat}}} = 0$，下 Darboux 积分恒为 $0$。另一方面，对任意分划 $P$，所有与 $C_{\text{fat}}$ 相交的子区间之并覆盖 $C_{\text{fat}}$，故上和 $U(\mathbf{1}_{C_{\text{fat}}}, P) \ge m(C_{\text{fat}}) = 1/2$；而取 $F_k$ 全部端点作分划 $P_k$ 时，被挖去开区间上的 $\sup$ 均为 $0$，恰得 $U(\mathbf{1}_{C_{\text{fat}}}, P_k) = m(F_k) = \frac{1}{2} + 2^{-(k+1)} \to \frac{1}{2}$。故上 Darboux 积分为 $1/2 \neq 0$，$\mathbf{1}_{C_{\text{fat}}}$ Riemann 不可积，但其 Lebesgue 积分恰等于 $m(C_{\text{fat}}) = 1/2$。
 \end{solution}
 
 \begin{solution}[4.5]
@@ -79,7 +79,7 @@
     &\le \int_0^R x\Bigl(\int_0^{\infty} e^{-xy}\,\dd y\Bigr)\dd x \\
     &= \int_0^R 1\,\dd x = R < \infty.
   \end{align*}
-  故 $h \in L^1([0, R] \times (0, \infty))$！由 Fubini 定理~\ref{thm:ch4-fubini-tonelli}(2) 合法交换积分次序，并两次分部积分求得内层积分：
+  故 $h \in L^1([0, R] \times (0, \infty))$。由 Fubini 定理~\ref{thm:ch4-fubini-tonelli}(2) 合法交换积分次序，并两次分部积分求得内层积分：
   \begin{align*}
     \int_0^R \frac{\sin x}{x}\,\dd x
     &= \int_0^{\infty} \Bigl(\int_0^R e^{-xy}\sin x\,\dd x\Bigr)\dd y \\
@@ -159,7 +159,7 @@ if __name__ == "__main__":
   \[
     \int_X \varphi\,\dd\nu = \int_X \varphi\,h\,\dd\mu.
   \]
-  事实上，当 $\varphi = \mathbf{1}_A$ 时即为 $\nu(A) = \int_A h\,\dd\mu$；由线性性推广至一切非负简单函数；对一般 $\varphi \ge 0$，取简单列 $0 \le \varphi_n \uparrow \varphi$ 并对两端同用 MCT（定理~\ref{thm:ch4-mct}）即证！现在对任意 $E \in \mathcal{F}$，取 $\varphi = \mathbf{1}_E g \ge 0$ 代入上式，得
+  事实上，当 $\varphi = \mathbf{1}_A$ 时即为 $\nu(A) = \int_A h\,\dd\mu$；由线性性推广至一切非负简单函数；对一般 $\varphi \ge 0$，取简单列 $0 \le \varphi_n \uparrow \varphi$ 并对两端同用 MCT（定理~\ref{thm:ch4-mct}）即证。现在对任意 $E \in \mathcal{F}$，取 $\varphi = \mathbf{1}_E g \ge 0$ 代入上式，得
   \[
     \lambda(E) = \int_E g\,\dd\nu = \int_X (\mathbf{1}_E g)\,\dd\nu = \int_X \mathbf{1}_E g h\,\dd\mu = \int_E g h\,\dd\mu.
   \]
@@ -177,7 +177,7 @@ if __name__ == "__main__":
   \]
   令 $k \to \infty$ 得 $\mathcal{H}^s(S) \le \omega_s 2^{-s} < \infty$，故 $\dim_{\mathcal{H}}(S) \le s$。
 
-  \textbf{下界（自相似测度与面积堆积）}：在 $S$ 上构造唯一自相似 Borel 概率测度 $\mu$，使其赋予每个 $k$ 阶子三角形 $T_\sigma$ 相等质量 $\mu(T_\sigma) = 3^{-k}$（可由将 $S$ 映射自符号空间 $\{1,2,3\}^\N$ 上 $(1/3,1/3,1/3)$ 乘积测度的推前获得）。任取覆盖集 $U \subseteq \R^2$ 满足 $0 < \diam U < 1$，取唯一整数 $k \ge 0$ 使 $2^{-(k+1)} < \diam U \le 2^{-k}$。若 $U \cap S \neq \emptyset$，任取一点 $x_0 \in U \cap S$。任何与 $U$ 相交的 $k$ 阶子三角形 $T_\sigma$（直径 $2^{-k}$）皆完全落入圆盘 $B_{2 \cdot 2^{-k}}(x_0)$ 内！因为所有 $k$ 阶子三角形内部两两不交且各自面积为 $\frac{\sqrt{3}}{4} 4^{-k}$，而该圆盘面积为 $4\pi \cdot 4^{-k}$，故与 $U$ 相交的 $k$ 阶子三角形个数至多为常数 $M \coloneqq \lfloor \frac{16\pi}{\sqrt{3}} \rfloor = 29$（完全独立于 $k$！）。由此立得质量分布界：
+  \textbf{下界（自相似测度与面积堆积）}：在 $S$ 上构造唯一自相似 Borel 概率测度 $\mu$，使其赋予每个 $k$ 阶子三角形 $T_\sigma$ 相等质量 $\mu(T_\sigma) = 3^{-k}$（可由将 $S$ 映射自符号空间 $\{1,2,3\}^\N$ 上 $(1/3,1/3,1/3)$ 乘积测度的推前获得）。任取覆盖集 $U \subseteq \R^2$ 满足 $0 < \diam U < 1$，取唯一整数 $k \ge 0$ 使 $2^{-(k+1)} < \diam U \le 2^{-k}$。若 $U \cap S \neq \emptyset$，任取一点 $x_0 \in U \cap S$。任何与 $U$ 相交的 $k$ 阶子三角形 $T_\sigma$（直径 $2^{-k}$）皆完全落入圆盘 $B_{2 \cdot 2^{-k}}(x_0)$ 内。因为所有 $k$ 阶子三角形内部两两不交且各自面积为 $\frac{\sqrt{3}}{4} 4^{-k}$，而该圆盘面积为 $4\pi \cdot 4^{-k}$，故与 $U$ 相交的 $k$ 阶子三角形个数至多为常数 $M \coloneqq \lfloor \frac{16\pi}{\sqrt{3}} \rfloor = 29$（完全独立于 $k$）。由此立得质量分布界：
   \[
     \mu(U) \le M \cdot 3^{-k} = 3M \cdot 3^{-(k+1)} = 3M\,\bigl(2^{-(k+1)}\bigr)^s \le 3M\,(\diam U)^s.
   \]
@@ -215,7 +215,7 @@ if __name__ == "__main__":
   \textbf{(a) 弱收敛与分布函数连续点收敛等价}。
   \begin{itemize}[leftmargin=1.8em]
     \item \textbf{必要性（$\Rightarrow$）}：设 $x$ 为 $F$ 的连续点，则 $\mu(\{x\}) = F(x) - F(x^-) = 0$。令 $A = (-\infty, x]$，其边界 $\partial A = \{x\}$ 满足 $\mu(\partial A) = 0$，由 Portmanteau 定理~\ref{thm:ch5-portmanteau}(v) 立得 $F_n(x) = \mu_n(A) \to \mu(A) = F(x)$。
-    \item \textbf{充分性（$\Leftarrow$）}：依 Portmanteau 定理~\ref{thm:ch5-portmanteau}(iv)，只需对任意开集 $G \subseteq \R$ 证明 $\liminf_{n\to\infty} \mu_n(G) \ge \mu(G)$。将 $G$ 唯一分解为至多可数个两两不交开区间之并 $G = \bigsqcup_{k=1}^\infty (a_k, b_k)$。因单调函数 $F$ 的间断点至多可数，其连续点集 $D_F$ 在 $\R$ 中稠密！任给 $\varepsilon > 0$，先取有限项 $K$ 使 $\sum_{k=1}^K \mu((a_k, b_k)) > \mu(G) - \varepsilon$；再由测度下连续性与 $D_F$ 的稠密性，在每段 $(a_k, b_k)$ 内取连续点 $c_k < d_k$（$c_k, d_k \in D_F$）使 $\mu((c_k, d_k]) > \mu((a_k, b_k)) - \varepsilon 2^{-k}$。则
+    \item \textbf{充分性（$\Leftarrow$）}：依 Portmanteau 定理~\ref{thm:ch5-portmanteau}(iv)，只需对任意开集 $G \subseteq \R$ 证明 $\liminf_{n\to\infty} \mu_n(G) \ge \mu(G)$。将 $G$ 唯一分解为至多可数个两两不交开区间之并 $G = \bigsqcup_{k \ge 1} (a_k, b_k)$。因单调函数 $F$ 的间断点至多可数，其连续点集 $D_F$ 在 $\R$ 中稠密。任给 $\varepsilon > 0$，先取有限项 $K$ 使 $\sum_{k=1}^K \mu((a_k, b_k)) > \mu(G) - \varepsilon$；再由测度下连续性与 $D_F$ 的稠密性，在每段 $(a_k, b_k)$ 内取连续点 $c_k < d_k$（$c_k, d_k \in D_F$）使 $\mu((c_k, d_k]) > \mu((a_k, b_k)) - \varepsilon 2^{-k}$。则
     \[
       \mu_n(G) \ge \sum_{k=1}^K \mu_n\bigl((c_k, d_k]\bigr) = \sum_{k=1}^K \bigl(F_n(d_k) - F_n(c_k)\bigr).
     \]
@@ -292,13 +292,13 @@ if __name__ == "__main__":
   \[
     \int_X |f|^p\,\dd\mu = \int_X |f|^{p_0} |f|^{p - p_0}\,\dd\mu \le \|f\|_\infty^{\theta p} \|f\|_{p_0}^{(1-\theta)p},
   \]
-  两边开 $p$ 次方即得。若 $p_1 < \infty$，将 $|f|^p$ 拆为 $|f|^{(1-\theta)p} \cdot |f|^{\theta p}$。注意到指标 $r \coloneqq \frac{p_0}{(1-\theta)p} > 1$ 与 $r' \coloneqq \frac{p_1}{\theta p} > 1$ 满足 $\frac{1}{r} + \frac{1}{r'} = p\bigl(\frac{1-\theta}{p_0} + \frac{\theta}{p_1}\bigr) = 1$！应用 H\"older 不等式（定理~\ref{thm:ch6-holder-minkowski}(1)）：
+  两边开 $p$ 次方即得。若 $p_1 < \infty$，将 $|f|^p$ 拆为 $|f|^{(1-\theta)p} \cdot |f|^{\theta p}$。注意到指标 $r \coloneqq \frac{p_0}{(1-\theta)p} > 1$ 与 $r' \coloneqq \frac{p_1}{\theta p} > 1$ 满足 $\frac{1}{r} + \frac{1}{r'} = p\bigl(\frac{1-\theta}{p_0} + \frac{\theta}{p_1}\bigr) = 1$。应用 H\"older 不等式（定理~\ref{thm:ch6-holder-minkowski}(1)）：
   \begin{align*}
     \int_X |f|^p\,\dd\mu
     &\le \Bigl(\int_X |f|^{p_0}\,\dd\mu\Bigr)^{\frac{(1-\theta)p}{p_0}} \Bigl(\int_X |f|^{p_1}\,\dd\mu\Bigr)^{\frac{\theta p}{p_1}} \\
     &= \|f\|_{p_0}^{(1-\theta)p} \|f\|_{p_1}^{\theta p},
   \end{align*}
-  两边开 $p$ 次方即证！
+  两边开 $p$ 次方即证。
 
   \textbf{第二步（$\lim_{p\to\infty} \|f\|_p = \|f\|_\infty$）}。若 $\|f\|_\infty = 0$ 则恒为零，显然成立；若 $M \coloneqq \|f\|_\infty > 0$ 且 $0 < \mu(X) < \infty$，一方面有上界 $\|f\|_p \le \mu(X)^{1/p} M$，故 $\limsup_{p\to\infty} \|f\|_p \le M$。另一方面，任给 $\varepsilon \in (0, M)$，集合 $E_\varepsilon \coloneqq \{|f| \ge M - \varepsilon\}$ 必满足 $\mu(E_\varepsilon) > 0$，于是
   \[
@@ -308,13 +308,13 @@ if __name__ == "__main__":
 \end{solution}
 
 \begin{solution}[6.2]
-  \textbf{(a) 凹次加性与完备度量}。若 $a = 0$ 或 $b = 0$ 显然；若 $a, b > 0$，令 $u = \frac{a}{a+b} \in (0, 1)$ 与 $v = \frac{b}{a+b} \in (0, 1)$。因 $0 < p < 1$，有 $u^p \ge u$ 且 $v^p \ge v$，相加得 $u^p + v^p \ge u + v = 1$，乘回 $(a+b)^p$ 即得 $(a+b)^p \le a^p + b^p$。据此 $d_p(f, h) = \int |f - h|^p\,\dd\mu \le \int |f - g|^p\,\dd\mu + \int |g - h|^p\,\dd\mu = d_p(f, g) + d_p(g, h)$，结合非负性与对称性即证 $d_p$ 为度量。完备性证明与定理~\ref{thm:ch6-riesz-fischer} 平行：对 $d_p$-Cauchy 列抽子列使 $d_p(f_{n_{k+1}}, f_{n_k}) < 2^{-k}$，令 $g_k = f_{n_{k+1}} - f_{n_k}$，由 $\int \sum_{k=1}^\infty |g_k|^p\,\dd\mu < \infty$（MCT）知 $\sum |g_k|^p < \infty$ a.e.，进而 $|g_k| \to 0$ 且 $\sum |g_k| \le (\sum |g_k|^p)^{1/p} < \infty$ a.e.（利用 $(\sum |g_k|)^p \le \sum |g_k|^p$！），故 $f_{n_k} \to f$ a.e.，再对 $|f - f_{n_k}|^p \le \sum_{j\ge k} |g_j|^p \le \sum_{j=1}^\infty |g_j|^p \in L^1$ 用 DCT 得 $d_p(f_{n_k}, f) \to 0$，从而全列收敛。
+  \textbf{(a) 凹次加性与完备度量}。若 $a = 0$ 或 $b = 0$ 显然；若 $a, b > 0$，令 $u = \frac{a}{a+b} \in (0, 1)$ 与 $v = \frac{b}{a+b} \in (0, 1)$。因 $0 < p < 1$，有 $u^p \ge u$ 且 $v^p \ge v$，相加得 $u^p + v^p \ge u + v = 1$，乘回 $(a+b)^p$ 即得 $(a+b)^p \le a^p + b^p$。据此 $d_p(f, h) = \int |f - h|^p\,\dd\mu \le \int |f - g|^p\,\dd\mu + \int |g - h|^p\,\dd\mu = d_p(f, g) + d_p(g, h)$，结合非负性与对称性即证 $d_p$ 为度量。完备性证明与定理~\ref{thm:ch6-riesz-fischer} 平行：对 $d_p$-Cauchy 列抽子列使 $d_p(f_{n_{k+1}}, f_{n_k}) < 2^{-k}$，令 $g_k = f_{n_{k+1}} - f_{n_k}$，由 $\int \sum_{k=1}^\infty |g_k|^p\,\dd\mu < \infty$（MCT）知 $\sum |g_k|^p < \infty$ a.e.，进而 $|g_k| \to 0$ 且 $\sum |g_k| \le (\sum |g_k|^p)^{1/p} < \infty$ a.e.（利用 $(\sum |g_k|)^p \le \sum |g_k|^p$），故 $f_{n_k} \to f$ a.e.，再对 $|f - f_{n_k}|^p \le \sum_{j\ge k} |g_j|^p \le \sum_{j=1}^\infty |g_j|^p \in L^1$ 用 DCT 得 $d_p(f_{n_k}, f) \to 0$，从而全列收敛。
 
   \textbf{(b) 最优拟三角常数}。因 $1/p > 1$，函数 $t \mapsto t^{1/p}$ 凸，故对任意 $u, v \ge 0$ 有 $\bigl(\frac{u+v}{2}\bigr)^{1/p} \le \frac{u^{1/p} + v^{1/p}}{2}$，即 $(u+v)^{1/p} \le 2^{\frac{1}{p}-1}(u^{1/p} + v^{1/p})$。代入 $u = \|f\|_p^p,\; v = \|g\|_p^p$ 并用 (a) 得
   \[
     \|f + g\|_p \le \bigl(\|f\|_p^p + \|g\|_p^p\bigr)^{1/p} \le 2^{\frac{1}{p}-1}\bigl(\|f\|_p + \|g\|_p\bigr).
   \]
-  在 $[0, 1]$ 上取不交半区间示性函数 $f = \mathbf{1}_{[0, 1/2]}$ 与 $g = \mathbf{1}_{(1/2, 1]}$，则 $\|f\|_p = \|g\|_p = 2^{-1/p}$，而 $\|f+g\|_p = \|\mathbf{1}_{[0,1]}\|_p = 1 = 2^{\frac{1}{p}-1} (2 \cdot 2^{-1/p})$，精确取等！
+  在 $[0, 1]$ 上取不交半区间示性函数 $f = \mathbf{1}_{[0, 1/2]}$ 与 $g = \mathbf{1}_{(1/2, 1]}$，则 $\|f\|_p = \|g\|_p = 2^{-1/p}$，而 $\|f+g\|_p = \|\mathbf{1}_{[0,1]}\|_p = 1 = 2^{\frac{1}{p}-1} (2 \cdot 2^{-1/p})$，精确取等。
 \end{solution}
 
 \begin{solution}[6.3]
@@ -334,11 +334,11 @@ if __name__ == "__main__":
   \]
   开 $p$ 次方立得 $\|Tf\|_p \le A^{1 - 1/p} B^{1/p} \|f\|_p$。
 
-  \textbf{证法二（Riesz--Thorin 插值一键秒杀）}。由上述两端估计已知 $\|T\|_{L^\infty \to L^\infty} \le A$（$p_0 = q_0 = \infty, M_0 = A$）与 $\|T\|_{L^1 \to L^1} \le B$（$p_1 = q_1 = 1, M_1 = B$）。对任意 $p \in (1, \infty)$，取 $\theta = 1/p \in (0, 1)$，满足 $\frac{1}{p_\theta} = \frac{1-\theta}{\infty} + \frac{\theta}{1} = \frac{1}{p}$ 且 $q_\theta = p$。直接套用 Riesz--Thorin 复插值定理~\ref{thm:ch6-riesz-thorin} 即得 $\|T\|_{L^p \to L^p} \le A^{1 - 1/p} B^{1/p}$！
+  \textbf{证法二（Riesz--Thorin 插值法）}。由上述两端估计已知 $\|T\|_{L^\infty \to L^\infty} \le A$（$p_0 = q_0 = \infty, M_0 = A$）与 $\|T\|_{L^1 \to L^1} \le B$（$p_1 = q_1 = 1, M_1 = B$）。对任意 $p \in (1, \infty)$，取 $\theta = 1/p \in (0, 1)$，满足 $\frac{1}{p_\theta} = \frac{1-\theta}{\infty} + \frac{\theta}{1} = \frac{1}{p}$ 且 $q_\theta = p$。直接套用 Riesz--Thorin 复插值定理~\ref{thm:ch6-riesz-thorin} 即得 $\|T\|_{L^p \to L^p} \le A^{1 - 1/p} B^{1/p}$。
 \end{solution}
 
 \begin{solution}[6.4]
-  \textbf{(a) $L^\infty([0, 1])$ 不可分}。对每个 $t \in (0, 1)$ 定义 $f_t \coloneqq \mathbf{1}_{[0, t]} \in L^\infty([0, 1])$。对任意 $0 < s < t < 1$，差函数 $|f_t - f_s| = \mathbf{1}_{(s, t]}$ 在正测度区间 $(s, t]$ 上恒取 $1$，故 $\|f_t - f_s\|_\infty = 1$！由此以 $f_t$ 为心、$1/2$ 为半径的开球族 $\{B_{1/2}(f_t)\}_{t \in (0,1)}$ 构成不可数个两两不相交的非空开集。任何稠密子集 $D \subseteq L^\infty([0, 1])$ 必在每个球内至少含有一点，故 $|D| \ge |(0, 1)| = 2^{\aleph_0}$，不可能是可数集。
+  \textbf{(a) $L^\infty([0, 1])$ 不可分}。对每个 $t \in (0, 1)$ 定义 $f_t \coloneqq \mathbf{1}_{[0, t]} \in L^\infty([0, 1])$。对任意 $0 < s < t < 1$，差函数 $|f_t - f_s| = \mathbf{1}_{(s, t]}$ 在正测度区间 $(s, t]$ 上恒取 $1$，故 $\|f_t - f_s\|_\infty = 1$。由此以 $f_t$ 为心、$1/2$ 为半径的开球族 $\{B_{1/2}(f_t)\}_{t \in (0,1)}$ 构成不可数个两两不相交的非空开集。任何稠密子集 $D \subseteq L^\infty([0, 1])$ 必在每个球内至少含有一点，故 $|D| \ge |(0, 1)| = 2^{\aleph_0}$，不可能是可数集。
 
   \textbf{(b) $L^1([0, 1]) \subsetneq (L^\infty([0, 1]))^*$}。反设存在 $h \in L^1([0, 1])$ 使得对一切 $g \in C([0, 1])$ 有 $\int_0^1 g(x) h(x)\,\dd x = g(0)$。考察连续分段线性“帐篷”序列
   \[
@@ -346,7 +346,7 @@ if __name__ == "__main__":
   \]
   显然对一切 $n$ 有 $g_n(0) = 1$，而在一切 $x \in (0, 1]$ 上有 $\lim_{n\to\infty} g_n(x) = 0$（即 $g_n h \to 0$ a.e.），且 $|g_n(x) h(x)| \le |h(x)| \in L^1([0, 1])$。应用控制收敛定理~\ref{thm:ch4-dct}，立得矛盾：
   \[
-    1 = \lim_{n\to\infty} g_n(0) = \lim_{n\to\infty} \int_0^1 g_n(x) h(x)\,\dd x = \int_0^1 0\,\dd x = 0!
+    1 = \lim_{n\to\infty} g_n(0) = \lim_{n\to\infty} \int_0^1 g_n(x) h(x)\,\dd x = \int_0^1 0\,\dd x = 0.
   \]
   故 $\delta_0$ 的 Hahn--Banach 延拓 $\Lambda \in (L^\infty([0, 1]))^*$ 不能由任何 $L^1$ 函数表示。
 \end{solution}
@@ -359,13 +359,13 @@ if __name__ == "__main__":
     &= \int_0^1 s^{-1/p}\|f\|_{L^p(0,\infty)}\,\dd s = \frac{1}{1 - 1/p}\|f\|_{L^p(0,\infty)} = \frac{p}{p-1}\|f\|_{L^p(0,\infty)}.
   \end{align*}
 
-  \textbf{(b) 端点性质与 Marcinkiewicz 常数渐近对比}。在 $L^1(0, \infty)$ 上取 $f = \mathbf{1}_{(0, 1]}$，当 $x > 1$ 时 $(Hf)(x) = 1/x$，故 $\int_0^\infty (Hf)(x)\,\dd x \ge \int_1^\infty \frac{\dd x}{x} = +\infty$，$H$ 不在 $L^1$ 上有界！但对任意 $f \in L^1(0,\infty)$ 与 $\alpha > 0$，恒有 $(Hf)(x) \le \frac{\|f\|_1}{x}$，故 $\{x > 0 \mid (Hf)(x) > \alpha\} \subseteq (0, \|f\|_1 / \alpha)$，立得弱型 $(1,1)$ 界
+  \textbf{(b) 端点性质与 Marcinkiewicz 常数渐近对比}。在 $L^1(0, \infty)$ 上取 $f = \mathbf{1}_{(0, 1]}$，当 $x > 1$ 时 $(Hf)(x) = 1/x$，故 $\int_0^\infty (Hf)(x)\,\dd x \ge \int_1^\infty \frac{\dd x}{x} = +\infty$，$H$ 不在 $L^1$ 上有界。但对任意 $f \in L^1(0,\infty)$ 与 $\alpha > 0$，恒有 $(Hf)(x) \le \frac{\|f\|_1}{x}$，故 $\{x > 0 \mid (Hf)(x) > \alpha\} \subseteq (0, \|f\|_1 / \alpha)$，立得弱型 $(1,1)$ 界
   \[
     m\bigl(\{Hf > \alpha\}\bigr) \le \frac{\|f\|_1}{\alpha} \implies \|Hf\|_{L^{1,\infty}} \le \|f\|_{L^1} \quad (A_0 = 1).
   \]
   又显然 $|(Hf)(x)| \le \frac{1}{x}\int_0^x \|f\|_\infty\,\dd t = \|f\|_\infty$（强型 $(\infty, \infty)$，$A_1 = 1$）。代入 Marcinkiewicz 定理~\ref{thm:ch6-marcinkiewicz}（$p_0=1, p_1=\infty$）得 $\|Hf\|_p \le C_{\mathrm{M}}(p)\,\|f\|_p$，其中 $C_{\mathrm{M}}(p) = 2\bigl(\frac{p}{p-1}\bigr)^{1/p}$。对比尖锐常数 $C_{\mathrm{sharp}}(p) = \frac{p}{p-1}$：
   \begin{itemize}[leftmargin=1.6em]
-    \item 当 $p \to 1^+$ 时，因 $\lim_{p\to 1^+} (p-1)^{1 - 1/p} = \lim_{p\to 1^+} e^{\frac{p-1}{p}\ln(p-1)} = 1$，有 $C_{\mathrm{M}}(p) / C_{\mathrm{sharp}}(p) = 2\bigl(\frac{p-1}{p}\bigr)^{1 - 1/p} \to 2$！两者具有\textbf{完全相同的奇异发散阶 $O((p-1)^{-1})$}，实插值仅多出一个普遍因子 $2$；
+    \item 当 $p \to 1^+$ 时，因 $\lim_{p\to 1^+} (p-1)^{1 - 1/p} = \lim_{p\to 1^+} e^{\frac{p-1}{p}\ln(p-1)} = 1$，有 $C_{\mathrm{M}}(p) / C_{\mathrm{sharp}}(p) = 2\bigl(\frac{p-1}{p}\bigr)^{1 - 1/p} \to 2$，两者具有\textbf{完全相同的奇异发散阶 $O((p-1)^{-1})$}，实插值仅多出一个普遍因子 $2$；
     \item 当 $p \to \infty$ 时，$C_{\mathrm{sharp}}(p) \to 1$ 而 $C_{\mathrm{M}}(p) \to 2$（同样仅差截断分裂因子 $2$）。
   \end{itemize}
 \end{solution}

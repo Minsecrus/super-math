@@ -4,12 +4,12 @@
 % ============================================================================
 \chapter{非线性 PDE：双曲守恒律、粘性解与色散方程}\label{ch:17}
 
-\begin{intuition}[告别线性叠加：奇点自生、折角极值与色散平衡]
-  第~16 章中的线性偏微分方程遵循叠加原理：初值的光滑性决定解的光滑性（热方程瞬间光滑化，波动方程保持奇性阶数沿固定特征锥传播）。一旦进入\textbf{非线性 PDE} 的疆域，波速或扩散率本身开始依赖未知函数 $u$，叠加原理彻底失效，三种截然不同的新现象随之爆发，催生了现代分析学三大核心广义解范式：
+\begin{intuition}[非线性 PDE 的三类基本现象与广义解框架]
+  第~16 章中的线性偏微分方程遵循叠加原理：初值的光滑性决定解的光滑性（热方程瞬时平滑，波动方程保持奇性阶数沿固定特征锥传播）。在\textbf{非线性 PDE} 中，波速或扩散率本身依赖未知函数 $u$，叠加原理不再成立，并引出三类典型的广义解框架：
   \begin{itemize}[leftmargin=1.6em]
-    \item \textbf{双曲守恒律（激波与熵解）}：光滑初值因特征线交汇在有限时间内发生梯度爆破，形成间断\textbf{激波}；分布弱解不再唯一，必须依靠热力学启发的\textbf{熵不等式}锁定唯一物理熵解。
-    \item \textbf{Hamilton--Jacobi 方程（折角与粘性解）}：经典解在焦散处产生梯度跳跃（$u$ 连续但出现尖角），方程无法写成散度形式，分布积分彻底失灵；唯有借光滑测试函数在极值点处“传递微分”的 \textbf{Crandall--Lions 粘性解}能重建比较原理与唯一性。
-    \item \textbf{色散方程与流体（振荡抵消与标度临界）}：线性色散算子（如 $e^{it\Delta}$）不提供逐点平滑，但不同频率以不同群速度散开，在混合时空范数（\textbf{Strichartz 估计}）下产生平均正则性以对抗非线性聚焦；而在三维不可压 \textbf{Navier--Stokes 方程}中，能量守恒与临界标度之间的半阶导数鸿沟构成了当代数学最深邃的悬案之一。
+    \item \textbf{双曲守恒律（激波与熵解）}：光滑初值因特征线相交在有限时间内发生梯度爆破，形成间断\textbf{激波}；分布弱解不再唯一，需借助热力学启发的\textbf{熵不等式}选出唯一物理熵解。
+    \item \textbf{Hamilton--Jacobi 方程（折角与粘性解）}：经典解在焦散处产生梯度跳跃（$u$ 连续但出现尖角），方程无法写成散度形式，分布积分不再适用；借光滑测试函数在极值点处传递微分的 \textbf{Crandall--Lions 粘性解}可恢复比较原理与唯一性。
+    \item \textbf{色散方程与流体（振荡抵消与标度临界）}：线性色散算子（如 $e^{it\Delta}$）不提供逐点平滑，但不同频率以不同群速度散开，在混合时空范数（\textbf{Strichartz 估计}）下产生平均正则性以对抗非线性聚焦；而在三维不可压 \textbf{Navier--Stokes 方程}中，能量估计与临界标度之间存在半阶导数差距，这正是三维全局正则性公开问题的核心困难。
   \end{itemize}
 \end{intuition}
 
@@ -31,7 +31,7 @@
 \begin{equation}\label{eq:ch17-char}
   X(t; x_0) = x_0 + f'\bigl(u_0(x_0)\bigr)\, t, \qquad u\bigl(X(t; x_0), t\bigr) = u_0(x_0).
 \end{equation}
-只要映射 $x_0 \mapsto X(t; x_0)$ 是微分同胚，即可隐式求得唯一 $C^1$ 解 $u(x, t) = u_0\bigl(x - f'(u(x,t)) t\bigr)$。然而，一旦波速较大的后方状态追上波速较小的前方状态，特征线必然相交，单值古典解轰然崩溃！
+只要映射 $x_0 \mapsto X(t; x_0)$ 是微分同胚，即可隐式求得唯一 $C^1$ 解 $u(x, t) = u_0\bigl(x - f'(u(x,t)) t\bigr)$。然而，一旦波速较大的后方状态追上波速较小的前方状态，特征线必然相交，单值古典解不复存在。
 
 \begin{theorem}[特征线相交与有限时间梯度爆破]\label{thm:ch17-blowup}
   \idxtarget{idx:shock_formation}设 $f \in C^2(\R)$，$u_0 \in C^1_b(\R)$，记特征速度斜率为 $a(x_0) \coloneqq \frac{\dd}{\dd x_0} f'\bigl(u_0(x_0)\bigr) = f''\bigl(u_0(x_0)\bigr) u_0'(x_0)$。令 $m \coloneqq \inf_{x_0 \in \R} a(x_0)$。
@@ -41,7 +41,7 @@
     \[
       T^* \coloneqq -\frac{1}{m} = -\frac{1}{\inf_{x_0 \in \R} \bigl(f''(u_0(x_0))\, u_0'(x_0)\bigr)} < \infty,
     \]
-    在 $[0, T^*)$ 上存在唯一 $C^1$ 解，且 $\lim_{t \to (T^*)^-} \|u_x(\cdot, t)\|_{L^\infty(\R)} = +\infty$。特别地，对无粘 Burgers 方程（$f'' \equiv 1$），只要 $u_0$ 非单调递增，便在 $T^* = -1 / \inf u_0'$ 处形成\textbf{激波（shock）}。
+    在 $[0, T^*)$ 上存在唯一 $C^1$ 解，且 $\lim_{t \to (T^*)^-} \|u_x(\cdot, t)\|_{L^\infty(\R)} = +\infty$。特别地，对无粘 Burgers 方程（$f'' \equiv 1$），只要 $u_0$ 非单调不减，便在 $T^* = -1 / \inf u_0'$ 处形成\textbf{激波（shock）}。
   \end{enumerate}
 \end{theorem}
 
@@ -69,13 +69,14 @@
   \end{equation}
 \end{definition}
 
-间断弱解的激波传播速度绝非任意，而是被守恒律严格锁死在如下代数关系中。
+间断弱解的激波传播速度并非任意，而由守恒律决定于如下代数关系。
 
 \begin{theorem}[Rankine--Hugoniot 跳跃条件]\label{thm:ch17-rh}
-  \idxtarget{idx:rankine_hugoniot}设 $\gamma \in C^1([0, T))$ 将时空区域 $\Omega = \R \times (0, T)$ 分割为左右两半 $\Omega_L = \{x < \gamma(t)\}$ 与 $\Omega_R = \{x > \gamma(t)\}$。假设 $u$ 在 $\overline{\Omega}_L$ 与 $\overline{\Omega}_R$ 上分别 $C^1$，沿曲线 $x = \gamma(t)$ 两侧极限为 $u_L(t) \coloneqq u(\gamma(t)^-, t)$ 与 $u_R(t) \coloneqq u(\gamma(t)^+, t)$。则 $u$ 是~\eqref{eq:ch17-claw} 的分布弱解，当且仅当 $u$ 在 $\Omega_L, \Omega_R$ 内满足古典方程，且沿间断线满足 \textbf{Rankine--Hugoniot 跳跃条件}（记 $[g] \coloneqq g_R - g_L$）：
+  \idxtarget{idx:rankine_hugoniot}设 $\gamma \in C^1([0, T))$ 将时空区域 $\Omega = \R \times (0, T)$ 分割为左右两半 $\Omega_L = \{x < \gamma(t)\}$ 与 $\Omega_R = \{x > \gamma(t)\}$。假设 $u \in L^\infty(\Omega)$ 在 $\overline{\Omega}_L$ 与 $\overline{\Omega}_R$ 上分别 $C^1$，沿曲线 $x = \gamma(t)$ 两侧极限为 $u_L(t) \coloneqq u(\gamma(t)^-, t)$ 与 $u_R(t) \coloneqq u(\gamma(t)^+, t)$。则 $u$ 在 $\Omega$ 内为~\eqref{eq:ch17-claw} 的分布弱解（对一切 $\varphi \in C_c^\infty(\Omega)$），当且仅当 $u$ 在 $\Omega_L, \Omega_R$ 内满足古典方程，且沿间断线满足 \textbf{Rankine--Hugoniot 跳跃条件}（记 $[g] \coloneqq g_R - g_L$）：
   \begin{equation}\label{eq:ch17-rh}
-    s(t)\,[u] = [f(u)], \qquad \text{即} \quad s(t) \coloneqq \gamma'(t) = \frac{f(u_R(t)) - f(u_L(t))}{u_R(t) - u_L(t)}.
+    s(t)\,[u] = [f(u)], \qquad \text{当 } u_R(t) \neq u_L(t) \text{ 时即} \quad s(t) \coloneqq \gamma'(t) = \frac{f(u_R(t)) - f(u_L(t))}{u_R(t) - u_L(t)}.
   \end{equation}
+  若同时满足初始条件 $u(\cdot, 0) = u_0$（a.e.），则 $u$ 为 Cauchy 问题~\eqref{eq:ch17-claw} 的分布弱解。
 \end{theorem}
 
 \begin{proof}
@@ -92,10 +93,10 @@
   因 $\varphi(\gamma(t), t)$ 可取任意 $C_c^\infty(0, T)$ 函数，被积括号恒为零，即得~\eqref{eq:ch17-rh}。
 \end{proof}
 
-\begin{pitfall}[分布弱解非唯一性：膨胀激波 vs 稀疏波！]
-  考察无粘 Burgers 方程 $u_t + (\frac{1}{2}u^2)_x = 0$ 的\textbf{上升阶跃 Riemann 初值}：$u_0(x) = 0$（$x < 0$），$u_0(x) = 1$（$x > 0$）。左侧特征线斜率为 $0$，右侧特征线斜率为 $1$，中间扇形区 $0 < x < t$ 没有任何初值特征线抵达，导致至少存在两类截然不同的分布弱解：
+\begin{pitfall}[分布弱解非唯一性：膨胀激波与稀疏波]
+  考察无粘 Burgers 方程 $u_t + (\frac{1}{2}u^2)_x = 0$ 的\textbf{上升阶跃 Riemann 初值}：$u_0(x) = 0$（$x < 0$），$u_0(x) = 1$（$x > 0$）。左侧特征线斜率为 $0$，右侧特征线斜率为 $1$，中间扇形区 $0 < x < t$ 没有任何初值特征线抵达，导致至少存在两类不同的分布弱解：
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
-    \item \textbf{非物理膨胀激波}：$u_1(x, t) = 0$（$x < t/2$），$u_1(x, t) = 1$（$x > t/2$）。激波速度 $s = \frac{1}{2} = \frac{1/2 - 0}{1 - 0}$ 精确满足 Rankine--Hugoniot 条件~\eqref{eq:ch17-rh}，但特征线从间断线两侧\emph{向外涌出}，违背因果决定论！
+    \item \textbf{非物理膨胀激波}：$u_1(x, t) = 0$（$x < t/2$），$u_1(x, t) = 1$（$x > t/2$）。激波速度 $s = \frac{1}{2} = \frac{1/2 - 0}{1 - 0}$ 满足 Rankine--Hugoniot 条件~\eqref{eq:ch17-rh}，但特征线从间断线两侧\emph{向外射出}，违背因果决定性。
     \item \textbf{物理中心稀疏波（rarefaction wave）}：连续分段光滑解
     \[
       u_2(x, t) =
@@ -107,12 +108,12 @@
     \]
     在 $0 < x < t$ 内满足 $(x/t)_t + (x/t)(x/t)_x = -x/t^2 + x/t^2 = 0$，且无间断，自动为弱解。
   \end{enumerate}
-  甚至还可构造无穷多个“混合间断--稀疏”弱解！因此，单靠分布弱解无法恢复适定性。
+  此外还可构造无穷多个“混合间断--稀疏”弱解。因此，仅凭分布弱解条件不足以保证唯一性。
 \end{pitfall}
 
 \subsection{Lax 特征熵条件与 Kruzhkov \texorpdfstring{$L^1$}{L1} 熵解唯一性}
 
-为剔除膨胀激波等非物理解，需追本溯源：真实流体总伴随微小粘性扩散 $\varepsilon u^\varepsilon_{xx}$（$\varepsilon \to 0^+$）。在物理极限中，信息只允许在激波处被耗散（特征线撞入激波），绝不允许无中生有。
+为剔除膨胀激波等非物理解，可考虑粘性消失正则化 $\varepsilon u^\varepsilon_{xx}$（$\varepsilon \to 0^+$）。在物理极限中，信息只在激波处耗散（特征线汇入激波），而不会从间断处向外产生。
 
 \begin{definition}[Lax 熵条件、熵--熵流对与 Kruzhkov 熵解]\label{def:ch17-entropy-sol}
   \idxtarget{idx:lax_entropy_condition}\idxtarget{idx:entropy_solution}
@@ -133,7 +134,7 @@
   \end{enumerate}
 \end{definition}
 
-注：在~\eqref{eq:ch17-kruzhkov-ineq} 中分别取 $k > \|u\|_\infty$ 与 $k < -\|u\|_\infty$ 即可立推 $u$ 自动满足分布弱解等式~\eqref{eq:ch17-weak}！更惊人的是，这族带参数 $k$ 的绝对值熵足以通过“双变量加倍技巧”直接证明 $L^1$ 收缩性与全局唯一性。
+注：在~\eqref{eq:ch17-kruzhkov-ineq} 中分别取 $k > \|u\|_\infty$ 与 $k < -\|u\|_\infty$，并结合 $u(\cdot, 0) = u_0$ 与 $C([0, T); L^1_\Loc)$ 连续性，可推知 $u$ 自动满足分布弱解等式~\eqref{eq:ch17-weak}。进一步地，这族带参数 $k$ 的绝对值熵足以通过“双变量加倍技巧”直接证明 $L^1$ 收缩性与全局唯一性。
 
 \begin{theorem}[Kruzhkov \texorpdfstring{$L^1$}{L1} 收缩与唯一性定理]\label{thm:ch17-kruzhkov}
   \idxtarget{idx:kruzhkov_uniqueness}设 $f \in C^1(\R)$ 局部 Lipschitz，$u, v \in L^\infty(\R \times (0, T)) \cap C\bigl([0, T); L^1_\Loc(\R)\bigr)$ 是~\eqref{eq:ch17-claw} 对应初值 $u_0, v_0$ 的两个 Kruzhkov 熵解，记最大波速 $M \coloneqq \sup_{|w| \le \max(\|u\|_\infty, \|v\|_\infty)} |f'(w)|$。则：
@@ -160,7 +161,7 @@
     (\partial_t + \partial_s)\psi_\delta = \varphi_t\!\left(\tfrac{x+y}{2}, \tfrac{t+s}{2}\right)\rho_\delta\rho_\delta, \quad
     (\partial_x + \partial_y)\psi_\delta = \varphi_x\!\left(\tfrac{x+y}{2}, \tfrac{t+s}{2}\right)\rho_\delta\rho_\delta,
   \]
-  两重积分相加时 $\rho_\delta'$ 的奇异项精确抵消！于是
+  两重积分相加时 $\rho_\delta'$ 的奇异项相互抵消。于是
   \[
     \iiiint \Bigl(|u(x,t) - v(y,s)|\,\varphi_t + q(u(x,t), v(y,s))\,\varphi_x\Bigr)\rho_\delta\!\left(\tfrac{x-y}{2}\right)\rho_\delta\!\left(\tfrac{t-s}{2}\right) \ge 0.
   \]
@@ -189,11 +190,11 @@
 \begin{equation}\label{eq:ch17-hj}
   u_t + H(x, Du) = 0 \quad (x \in \R^n,\; t > 0), \qquad u(x, 0) = g(x).
 \end{equation}
-一维情形中，若 $u$ 满足 $u_t + H(u_x) = 0$，令 $v = u_x$ 形式求导便得守恒律 $v_t + H(v)_x = 0$。这预示着 $Du$ 必然在有限时间内出现激波跳跃——等价于 $u$ 自身在焦散（caustics）处折断形成不可微的尖角！由于 $H(x, Du)$ 一般无法写成散度形式，且几乎处处满足方程的 Lipschitz 解高度不唯一（例如程函方程 $|u'| = 1$ 在 $(-1,1)$ 上满足 $u(\pm 1)=0$ 的几乎处处解既包含帐篷 $1-|x|$，也包含倒尖角 $|x|-1$ 与任意锯齿折线），我们迫切需要一种不依赖分部积分的广义解定义。
+一维情形中，若 $u$ 满足 $u_t + H(u_x) = 0$，令 $v = u_x$ 形式求导便得守恒律 $v_t + H(v)_x = 0$。这表明 $Du$ 可在有限时间内出现激波跳跃——等价于 $u$ 自身在焦散（caustics）处形成不可微的尖角。由于 $H(x, Du)$ 一般无法写成散度形式，且几乎处处满足方程的 Lipschitz 解不唯一（例如程函方程 $|u'| = 1$ 在 $(-1,1)$ 上满足 $u(\pm 1)=0$ 的几乎处处解既包含帐篷 $1-|x|$，也包含倒尖角 $|x|-1$ 与任意锯齿折线），需要一种不依赖分部积分的广义解定义。
 
 \subsection{粘性子解、超解与粘性消失法的稳定性}
 
-核心洞见来自古典极值原理：若光滑函数 $u$ 与 $\varphi$ 在 $(x_0, t_0)$ 处使 $u - \varphi$ 取局部极大值，则在该点必有 $Du(x_0,t_0) = D\varphi(x_0,t_0)$、$u_t = \varphi_t$ 且 $D^2 u \le D^2 \varphi$。Crandall 与 Lions 据此把微分运算彻底转移到光滑测试函数 $\varphi$ 上。
+核心思路来自古典极值原理：若光滑函数 $u$ 与 $\varphi$ 在 $(x_0, t_0)$ 处使 $u - \varphi$ 取局部极大值，则在该点必有 $Du(x_0,t_0) = D\varphi(x_0,t_0)$、$u_t = \varphi_t$ 且 $D^2 u \le D^2 \varphi$。Crandall 与 Lions 据此将微分运算转移到光滑测试函数 $\varphi$ 上。
 
 \begin{definition}[Crandall--Lions 粘性解]\label{def:ch17-viscosity}
   \idxtarget{idx:viscosity_solution}设 $U = \R^n \times (0, T)$，$H \in C(\R^n \times \R^n)$。
@@ -230,11 +231,11 @@
   \[
     (u - \tilde{\varphi})(x_*, t_*) = \lim_{k\to\infty}(u^{\varepsilon_k} - \tilde{\varphi})(x_{\varepsilon_k}, t_{\varepsilon_k}) \ge \lim_{k\to\infty}(u^{\varepsilon_k} - \tilde{\varphi})(x_0, t_0) = (u - \tilde{\varphi})(x_0, t_0),
   \]
-  与严格最大值点矛盾！故对充分小的 $\varepsilon > 0$，$(x_\varepsilon, t_\varepsilon)$ 落于开球内部 $B_r(x_0, t_0)$，构成内点局部极大值。由多元微积分一阶与二阶必要条件，在 $(x_\varepsilon, t_\varepsilon)$ 处必有
+  与严格最大值点矛盾。故对充分小的 $\varepsilon > 0$，$(x_\varepsilon, t_\varepsilon)$ 落于开球内部 $B_r(x_0, t_0)$，构成内点局部极大值。由多元微积分一阶与二阶必要条件，在 $(x_\varepsilon, t_\varepsilon)$ 处必有
   \[
     u^\varepsilon_t = \tilde{\varphi}_t, \qquad Du^\varepsilon = D\tilde{\varphi}, \qquad D^2 u^\varepsilon \le D^2 \tilde{\varphi} \implies \Delta u^\varepsilon \le \Delta \tilde{\varphi}.
   \]
-  代入正则抛物方程（关键地利用了 $\varepsilon > 0$！）：
+  代入正则抛物方程（此处关键用到 $\varepsilon > 0$）：
   \[
     \tilde{\varphi}_t(x_\varepsilon, t_\varepsilon) + H\bigl(x_\varepsilon, D\tilde{\varphi}(x_\varepsilon, t_\varepsilon)\bigr) = \varepsilon\,\Delta u^\varepsilon(x_\varepsilon, t_\varepsilon) \le \varepsilon\,\Delta \tilde{\varphi}(x_\varepsilon, t_\varepsilon).
   \]
@@ -243,10 +244,10 @@
 
 \subsection{比较原理、双变量加倍技巧与 Hopf--Lax 控制公式}
 
-粘性解理论最耀眼的成就是不假定解具有任何可微性，仅靠“双变量加倍与二次惩罚”即可锁定全局比较原理与唯一性。
+粘性解理论的关键性质是不假定解具有可微性，仅靠“双变量加倍与二次惩罚”即可建立全局比较原理与唯一性。
 
 \begin{theorem}[Hamilton--Jacobi 粘性解比较原理]\label{thm:ch17-comparison}
-  \idxtarget{idx:viscosity_comparison}设 $H \in C(\R^n \times \R^n)$ 满足结构连续模条件：存在连续函数 $\omega : [0, \infty) \to [0, \infty)$（$\omega(0) = 0$）使对一切 $x, y, p \in \R^n$ 均有 $|H(x, p) - H(y, p)| \le \omega\bigl(|x - y|(1 + |p|)\bigr)$（例如 $H = H(p)$ 仅依赖梯度，或 $H$ 关于 $x$ 一致 Lipschitz）。设 $u, v \in BUC(\R^n \times [0, T])$（有界一致连续）分别为~\eqref{eq:ch17-hj} 的粘性子解与粘性超解。若 $u(x, 0) \le v(x, 0)$（$\forall x \in \R^n$），则 $u(x, t) \le v(x, t)$ 对一切 $(x, t) \in \R^n \times [0, T]$ 成立。
+  \idxtarget{idx:viscosity_comparison}设 $H \in C(\R^n \times \R^n)$ 在任意 $\R^n \times B_R(0)$ 上一致连续，且满足结构连续模条件：存在连续函数 $\omega : [0, \infty) \to [0, \infty)$（$\omega(0) = 0$）使对一切 $x, y, p \in \R^n$ 均有 $|H(x, p) - H(y, p)| \le \omega\bigl(|x - y|(1 + |p|)\bigr)$（例如 $H = H(p)$ 仅依赖梯度，或 $H$ 关于 $x$ 一致 Lipschitz 且对有界 $p$ 在 $x$ 上一致连续）。设 $u, v \in BUC(\R^n \times [0, T])$（有界一致连续）分别为~\eqref{eq:ch17-hj} 的粘性子解与粘性超解。若 $u(x, 0) \le v(x, 0)$（$\forall x \in \R^n$），则 $u(x, t) \le v(x, t)$ 对一切 $(x, t) \in \R^n \times [0, T]$ 成立。
 \end{theorem}
 
 \begin{proof}
@@ -254,23 +255,22 @@
   \[
     \Phi_{\alpha, \delta}(x, t, y, s) \coloneqq \tilde{u}(x, t) - v(y, s) - \frac{\alpha}{2}\bigl(|x - y|^2 + |t - s|^2\bigr) - \delta(|x|^2 + |y|^2).
   \]
-  因 $\tilde{u}, v$ 上有界，故当 $|x| + |y| \to \infty$ 时 $\Phi_{\alpha,\delta} \to -\infty$，必在某点 $(\hat{x}, \hat{t}, \hat{y}, \hat{s})$ 达到全局极大值 $M_{\alpha,\delta} \ge \sigma / 3$（对充分小 $\delta$）。
-  先固定 $\delta$，考察标准极值衰减性质：记 $M_\alpha \coloneqq M_{\alpha,\delta}$ 则 $\alpha \mapsto M_\alpha$ 单调递减且有下界，故极限存在；又由极值定义
+  因 $\tilde{u}, v$ 上有界，故当 $|x| + |y| \to \infty$ 时 $\Phi_{\alpha,\delta} \to -\infty$，必在某点 $(\hat{x}, \hat{t}, \hat{y}, \hat{s})$ 达到全局极大值 $M_{\alpha,\delta} \ge \sigma / 3$（对充分小 $\delta$）。记 $M_\alpha \coloneqq \sup_{\R^n\times[0,T)\times\R^n\times[0,T]}\bigl(\tilde{u}(x,t)-v(y,s)-\frac{\alpha}{2}(|x-y|^2+|t-s|^2)\bigr)$，则对固定 $\alpha$ 有 $\lim_{\delta\to 0^+} M_{\alpha,\delta} = M_\alpha$，且 $\alpha \mapsto M_\alpha$ 单调递减有下界故极限存在；又由极值定义
   \[
-    M_{\alpha/2} \ge \Phi_{\alpha/2, \delta}(\hat{x}, \hat{t}, \hat{y}, \hat{s}) = M_\alpha + \frac{\alpha}{4}\bigl(|\hat{x}-\hat{y}|^2 + |\hat{t}-\hat{s}|^2\bigr),
+    M_{\alpha/2,\delta} \ge \Phi_{\alpha/2, \delta}(\hat{x}, \hat{t}, \hat{y}, \hat{s}) = M_{\alpha,\delta} + \frac{\alpha}{4}\bigl(|\hat{x}-\hat{y}|^2 + |\hat{t}-\hat{s}|^2\bigr),
   \]
-  立得当 $\alpha \to \infty$ 时关键估计 $\alpha(|\hat{x}-\hat{y}|^2 + |\hat{t}-\hat{s}|^2) \to 0$！同时因 $\delta(|\hat{x}|^2 + |\hat{y}|^2) \le C$ 与 $\delta$ 无关，有 $\delta|\hat{x}|, \delta|\hat{y}| \to 0$（$\delta \to 0$）。
-  若 $\hat{t} = 0$ 或 $\hat{s} = 0$，由 $u, v$ 一致连续性、$u(\cdot, 0) \le v(\cdot, 0)$ 与 $|\hat{x}-\hat{y}| + |\hat{t}-\hat{s}| \to 0$，推出 $M_{\alpha,\delta} \le \tilde{u}(\hat{x},\hat{t}) - v(\hat{y},\hat{s}) \le o(1)$，与 $M_{\alpha,\delta} \ge \sigma/3$ 矛盾！
-  从而对充分大 $\alpha$ 必有 $\hat{t}, \hat{s} \in (0, T)$。此时固定 $(\hat{y}, \hat{s})$，光滑函数 $\varphi_1(x,t) = \frac{\alpha}{2}(|x-\hat{y}|^2 + |t-\hat{s}|^2) + \delta|x|^2$ 使 $\tilde{u} - \varphi_1$ 在 $(\hat{x}, \hat{t})$ 取极大值；固定 $(\hat{x}, \hat{t})$，光滑函数 $\varphi_2(y,s) = -\frac{\alpha}{2}(|\hat{x}-y|^2 + |\hat{t}-s|^2) - \delta|y|^2$ 使 $v - \varphi_2$ 在 $(\hat{y}, \hat{s})$ 取极小值。套用粘性子解与超解定义（记 $p_\alpha \coloneqq \alpha(\hat{x} - \hat{y})$、$\tau_\alpha \coloneqq \alpha(\hat{t} - \hat{s})$）：
+  先令 $\delta \to 0^+$ 再令 $\alpha \to \infty$，立得 $\lim_{\alpha\to\infty}\limsup_{\delta\to 0^+}\alpha(|\hat{x}-\hat{y}|^2 + |\hat{t}-\hat{s}|^2) = 0$。同时由 $\delta(|\hat{x}|^2 + |\hat{y}|^2) \le C$（$C$ 与 $\alpha,\delta$ 无关）知 $\delta|\hat{x}|, \delta|\hat{y}| \to 0$（$\delta \to 0^+$），且对固定 $\alpha$ 有 $|p_\alpha| \coloneqq \alpha|\hat{x}-\hat{y}|$ 关于 $\delta$ 一致有界。
+  若 $\hat{t} = 0$ 或 $\hat{s} = 0$，由 $u, v$ 一致连续性、$u(\cdot, 0) \le v(\cdot, 0)$ 与 $|\hat{x}-\hat{y}| + |\hat{t}-\hat{s}| \to 0$，推出 $M_{\alpha,\delta} \le \tilde{u}(\hat{x},\hat{t}) - v(\hat{y},\hat{s}) \le o(1)$，与 $M_{\alpha,\delta} \ge \sigma/3$ 矛盾。
+  从而对充分大 $\alpha$ 及充分小 $\delta$ 必有 $\hat{t}, \hat{s} \in (0, T)$。此时固定 $(\hat{y}, \hat{s})$，光滑函数 $\varphi_1(x,t) = \frac{\alpha}{2}(|x-\hat{y}|^2 + |t-\hat{s}|^2) + \delta|x|^2$ 使 $\tilde{u} - \varphi_1$ 在 $(\hat{x}, \hat{t})$ 取极大值；固定 $(\hat{x}, \hat{t})$，光滑函数 $\varphi_2(y,s) = -\frac{\alpha}{2}(|\hat{x}-y|^2 + |\hat{t}-s|^2) - \delta|y|^2$ 使 $v - \varphi_2$ 在 $(\hat{y}, \hat{s})$ 取极小值。套用粘性子解与超解定义（记 $p_\alpha \coloneqq \alpha(\hat{x} - \hat{y})$、$\tau_\alpha \coloneqq \alpha(\hat{t} - \hat{s})$）：
   \begin{align*}
     \tau_\alpha + H(\hat{x},\, p_\alpha + 2\delta\hat{x}) &\le -\lambda, \\
     \tau_\alpha + H(\hat{y},\, p_\alpha - 2\delta\hat{y}) &\ge 0.
   \end{align*}
-  两式相减消去 $\tau_\alpha$，先令 $\delta \to 0^+$（因 $\delta\hat{x}, \delta\hat{y} \to 0$）再令 $\alpha \to \infty$，结合结构模条件得
+  两式相减消去 $\tau_\alpha$，利用 $H$ 在 $\R^n \times B_R(0)$ 上的一致连续性与 $\delta\hat{x}, \delta\hat{y} \to 0$，结合结构模条件得
   \[
-    \lambda \le H(\hat{y}, p_\alpha) - H(\hat{x}, p_\alpha) + o_\delta(1) \le \omega\bigl(|\hat{x}-\hat{y}|(1 + \alpha|\hat{x}-\hat{y}|)\bigr) + o_\delta(1) \to 0,
+    \lambda \le H(\hat{y}, p_\alpha) - H(\hat{x}, p_\alpha) + o_\delta(1) \le \omega\bigl(|\hat{x}-\hat{y}|(1 + \alpha|\hat{x}-\hat{y}|)\bigr) + o_\delta(1).
   \]
-  与 $\lambda > 0$ 矛盾！证毕。
+  先令 $\delta \to 0^+$ 再令 $\alpha \to \infty$，右端趋于 $0$，与 $\lambda > 0$ 矛盾。
 \end{proof}
 
 当 $H = H(p)$ 仅依赖梯度且凸超线性增长时，粘性解拥有一个连接变分法与最优控制的显式闭式解。
@@ -291,7 +291,7 @@
   \]
   由此立即验证 $u$ 是粘性解：
   (1) 若 $u - \varphi$ 在 $(x_0, t_0)$ 取局部极大值，则对任意固定速度 $v \in \R^n$ 及小 $h > 0$，取 $z = x_0 - h v$ 得 $\varphi(x_0, t_0) - \varphi(x_0 - h v, t_0 - h) \le u(x_0, t_0) - u(x_0 - h v, t_0 - h) \le h L(v)$。除以 $h$ 并令 $h \to 0^+$ 得 $\varphi_t(x_0, t_0) + v \cdot D\varphi(x_0, t_0) - L(v) \le 0$，对 $v \in \R^n$ 取上确界并利用凸共轭对合 $L^* = H$，即得 $\varphi_t + H(D\varphi) \le 0$。
-  (2) 若 $u - \varphi$ 在 $(x_0, t_0)$ 取局部极小值，反证假设 $\varphi_t(x_0, t_0) + H(D\varphi(x_0, t_0)) = -\theta < 0$；由连续性在 $(x_0, t_0)$ 邻域内恒有 $\varphi_t + p \cdot v - L(v) \le -\theta/2$（$\forall v$），沿任意抵达 $(x_0, t_0)$ 的近最优轨迹 $\gamma$ 对 $\frac{\dd}{\dd s}\varphi(\gamma(s), s)$ 积分并与动态规划原理比较即导矛盾！故 $u$ 为粘性解，再由定理~\ref{thm:ch17-comparison} 唯一。
+  (2) 若 $u - \varphi$ 在 $(x_0, t_0)$ 取局部极小值，反证假设 $\varphi_t(x_0, t_0) + H(D\varphi(x_0, t_0)) = -\theta < 0$；由连续性在 $(x_0, t_0)$ 邻域内恒有 $\varphi_t + p \cdot v - L(v) \le -\theta/2$（$\forall v$），沿任意抵达 $(x_0, t_0)$ 的近最优轨迹 $\gamma$ 对 $\frac{\dd}{\dd s}\varphi(\gamma(s), s)$ 积分并与动态规划原理比较即导矛盾。故 $u$ 为粘性解，再由定理~\ref{thm:ch17-comparison} 唯一。
 \end{proof}
 
 此公式正是确定性最优控制值函数满足动态规划 HJB 方程的原型；在第~21 章引入布朗噪声后，它演化为二阶随机 HJB 方程，并直供卷六·第~14 章动态规划与最优控制数值方法。
@@ -302,7 +302,7 @@
 
 \subsection{NLS 与 KdV 方程的守恒律与孤子平衡}
 
-\textbf{非线性 Schr\"odinger 方程（NLS）}与 \textbf{Korteweg--de Vries（KdV）方程}是色散非线性波的两座灯塔：
+\textbf{非线性 Schr\"odinger 方程（NLS）}与 \textbf{Korteweg--de Vries（KdV）方程}是两类典型的色散非线性波方程：
 \begin{align}
   i u_t + \Delta u &= \mu\, |u|^{p-1} u \qquad (x \in \R^n,\; \mu \in \{\pm 1\},\; p > 1), \label{eq:ch17-nls} \\
   u_t + u_{xxx} + 6 u u_x &= 0 \qquad\qquad\quad (x \in \R). \label{eq:ch17-kdv}
@@ -312,15 +312,15 @@
   M[u] \coloneqq \int_{\R^n} |u|^2\,\dd x, \qquad
   E[u] \coloneqq \frac{1}{2}\int_{\R^n} |\nabla u|^2\,\dd x + \frac{\mu}{p+1}\int_{\R^n} |u|^{p+1}\,\dd x.
 \]
-当线性色散展宽效应与聚焦非线性自吸引达成精确动态平衡时，便诞生形态永不耗散的\textbf{孤子（soliton）}：
+当线性色散展宽效应与聚焦非线性自吸引达成平衡时，可形成保持波形不变的\textbf{孤子（soliton）}：
 \begin{itemize}[leftmargin=1.6em]
   \item 一维聚焦三次 NLS（$i u_t + u_{xx} + |u|^2 u = 0$）存在精确驻波孤子 $u(x, t) = \sqrt{2}\,\operatorname{sech}(x)\,e^{it}$（以及任意 Galilei 助推孤子 $\sqrt{2\omega}\operatorname{sech}(\sqrt{\omega}(x-ct)) e^{i(cx/2 + (\omega - c^2/4)t)}$），其质量 $M[u] = 4$、能量 $E[u] = -2/3$。
-  \item KdV 方程~\eqref{eq:ch17-kdv} 同时守恒 $\int u\,\dd x$、$\frac{1}{2}\int u^2\,\dd x$ 及哈密顿量 $H[u] = \int_\R (\frac{1}{2} u_x^2 - u^3)\,\dd x$（且为无穷维完全可积系统，拥有无穷多守恒律），具有行波孤子 $u(x, t) = \frac{c}{2}\operatorname{sech}^2\!\bigl(\frac{\sqrt{c}}{2}(x - ct)\bigr)$（$c > 0$）：波幅越高、传播越快！
+  \item KdV 方程~\eqref{eq:ch17-kdv} 同时守恒 $\int u\,\dd x$、$\frac{1}{2}\int u^2\,\dd x$ 及哈密顿量 $H[u] = \int_\R (\frac{1}{2} u_x^2 - u^3)\,\dd x$（且为无穷维完全可积系统，拥有无穷多守恒律），具有行波孤子 $u(x, t) = \frac{c}{2}\operatorname{sech}^2\!\bigl(\frac{\sqrt{c}}{2}(x - ct)\bigr)$（$c > 0$）：波幅越高、传播越快。
 \end{itemize}
 
 \subsection{自由 Schr\"odinger 核色散衰减与 Strichartz 估计}
 
-沿用本卷统一的 Fourier 归一化约定 $\widehat{f}(\xi) = \int_{\R^n} f(x) e^{-2\pi i x\cdot\xi}\,\dd x$。对线性 Schr\"odinger 方程 $i u_t + \Delta u = 0$ 取空间 Fourier 变换得 $\widehat{u}(\xi, t) = e^{-i\, 4\pi^2 |\xi|^2 t}\widehat{u}_0(\xi)$。虽然传播算子 $U(t) \coloneqq e^{it\Delta}$ 在 $L^2(\R^n)$ 上严格保距（无任何抛物平滑效应！），但高频波包以更快群速度远离原点，导致振幅在 $L^\infty$ 范数下呈现精确幂律衰减。
+沿用本卷统一的 Fourier 归一化约定 $\widehat{f}(\xi) = \int_{\R^n} f(x) e^{-2\pi i x\cdot\xi}\,\dd x$。对线性 Schr\"odinger 方程 $i u_t + \Delta u = 0$ 取空间 Fourier 变换得 $\widehat{u}(\xi, t) = e^{-i\, 4\pi^2 |\xi|^2 t}\widehat{u}_0(\xi)$。虽然传播算子 $U(t) \coloneqq e^{it\Delta}$ 在 $L^2(\R^n)$ 上严格保距（不具抛物平滑效应），但高频波包以更快群速度远离原点，导致振幅在 $L^\infty$ 范数下呈现幂律衰减。
 
 \begin{proposition}[自由 Schr\"odinger 核与色散衰减估计]\label{prop:ch17-dispersive-decay}
   \idxtarget{idx:dispersive_decay}对任意 $t \neq 0$ 与 $u_0 \in \Sch(\R^n)$，自由传播子可表示为卷积 $(e^{it\Delta} u_0)(x) = (K_t * u_0)(x)$，其中
@@ -334,10 +334,10 @@
 \end{proposition}
 
 \begin{proof}
-  令正则化高斯函数 $g_\varepsilon(\xi) = e^{-\pi(\varepsilon + 4\pi i t)|\xi|^2}$（$\varepsilon > 0$）。由第~9 章高斯 Fourier 逆变换公式 $\mathcal{F}^{-1}(e^{-\pi\beta|\xi|^2})(x) = \beta^{-n/2} e^{-\pi|x|^2/\beta}$（$\operatorname{Re}\beta > 0$），取 $\beta = \varepsilon + 4\pi i t$ 并令 $\varepsilon \to 0^+$，立即得出 $K_t(x) = (4\pi i t)^{-n/2} e^{i|x|^2/(4t)}$（这亦与第~10 章稳相法吻合：振荡相位 $2\pi t(\frac{x}{t}\cdot\xi - 2\pi|\xi|^2)$ 的 Hessian 为非退化矩阵 $-4\pi I_n$，自动贡献 $|t|^{-n/2}$ 衰减）。于是 $\|e^{it\Delta} u_0\|_{L^\infty} \le \|K_t\|_{L^\infty}\|u_0\|_{L^1} = (4\pi|t|)^{-n/2}\|u_0\|_{L^1}$；结合 Plancherel 等距 $\|e^{it\Delta} u_0\|_{L^2} = \|u_0\|_{L^2}$ 应用第~6 章 Riesz--Thorin 复插值定理，即得~\eqref{eq:ch17-disp-decay}。
+  令正则化高斯函数 $g_\varepsilon(\xi) = e^{-\pi(\varepsilon + 4\pi i t)|\xi|^2}$（$\varepsilon > 0$）。由第~9 章高斯 Fourier 逆变换公式 $\mathcal{F}^{-1}(e^{-\pi\beta|\xi|^2})(x) = \beta^{-n/2} e^{-\pi|x|^2/\beta}$（$\operatorname{Re}\beta > 0$），取 $\beta = \varepsilon + 4\pi i t$ 并令 $\varepsilon \to 0^+$，立即得出 $K_t(x) = (4\pi i t)^{-n/2} e^{i|x|^2/(4t)}$（这亦与第~10 章稳相法吻合：振荡相位 $t\phi(\xi) = 2\pi t(\frac{x}{t}\cdot\xi - 2\pi|\xi|^2)$ 中 $\phi$ 的 Hessian 为非退化矩阵 $-8\pi^2 I_n$，贡献 $|t|^{-n/2}$ 衰减）。于是 $\|e^{it\Delta} u_0\|_{L^\infty} \le \|K_t\|_{L^\infty}\|u_0\|_{L^1} = (4\pi|t|)^{-n/2}\|u_0\|_{L^1}$；结合 Plancherel 等距 $\|e^{it\Delta} u_0\|_{L^2} = \|u_0\|_{L^2}$ 应用第~6 章 Riesz--Thorin 复插值定理，即得~\eqref{eq:ch17-disp-decay}。
 \end{proof}
 
-色散衰减估计~\eqref{eq:ch17-disp-decay} 是把 $L^{p'}$ 映到 $L^p$ 的，无法直接与固定时刻的非线性迭代闭环。通过将时间积分纳入考量，Strichartz 发现了惊人的混合时空范数平滑效应。
+色散衰减估计~\eqref{eq:ch17-disp-decay} 将 $L^{p'}$ 映到 $L^p$，无法直接用于固定时刻的非线性迭代闭环。将时间积分纳入考量后，Strichartz 建立了混合时空范数下的平均平滑估计。
 
 \begin{theorem}[Strichartz 混合时空估计]\label{thm:ch17-strichartz}
   \idxtarget{idx:strichartz_estimate}称指标对 $(q, r)$ 为 \textbf{Schr\"odinger 可容许对（admissible pair）}，若满足标度条件与范围限制：
@@ -351,10 +351,10 @@
   \end{align}
 \end{theorem}
 
-\begin{proof}[非端点情形（$q > 2$）的完整 $TT^*$ 证明]
-  先做\textbf{标度检验}：线性解在缩放 $u_\lambda(x, t) = u(\lambda x, \lambda^2 t)$ 下保持不变，而 $\|u_\lambda(0)\|_{L^2} = \lambda^{-n/2}\|u(0)\|_{L^2}$，$\|u_\lambda\|_{L^q_t L^r_x} = \lambda^{-2/q - n/r}\|u\|_{L^q_t L^r_x}$，两者相等恰强迫 $\frac{2}{q} + \frac{n}{r} = \frac{n}{2}$！
+\begin{proof}[非端点情形（$2 < q < \infty$）的完整 $TT^*$ 证明]
+  先做\textbf{标度检验}：线性解在缩放 $u_\lambda(x, t) = u(\lambda x, \lambda^2 t)$ 下保持不变，而 $\|u_\lambda(0)\|_{L^2} = \lambda^{-n/2}\|u(0)\|_{L^2}$，$\|u_\lambda\|_{L^q_t L^r_x} = \lambda^{-2/q - n/r}\|u\|_{L^q_t L^r_x}$，两者相等要求 $\frac{2}{q} + \frac{n}{r} = \frac{n}{2}$。情形 $(q, r) = (\infty, 2)$ 由 Plancherel 恒等式显然成立；下设 $2 < q < \infty$（此时 $n(\frac{1}{2} - \frac{1}{r}) = \frac{2}{q} \in (0, 1)$）。
 
-  记线性算子 $(T u_0)(x, t) \coloneqq (e^{it\Delta} u_0)(x)$，其形式伴随为 $T^* F = \int_{-\infty}^\infty e^{-is\Delta} F(s)\,\dd s$，从而 $(TT^* F)(t) = \int_{-\infty}^\infty e^{i(t-s)\Delta} F(s)\,\dd s$。设 $(q, r)$ 可容许且 $q > 2$（此时 $n(\frac{1}{2} - \frac{1}{r}) = \frac{2}{q} \in (0, 1)$）。对任意 $F \in C_c^\infty(\R; \Sch(\R^n))$，先由 Minkowski 积分不等式与色散衰减~\eqref{eq:ch17-disp-decay} 得
+  记线性算子 $(T u_0)(x, t) \coloneqq (e^{it\Delta} u_0)(x)$，其形式伴随为 $T^* F = \int_{-\infty}^\infty e^{-is\Delta} F(s)\,\dd s$，从而 $(TT^* F)(t) = \int_{-\infty}^\infty e^{i(t-s)\Delta} F(s)\,\dd s$。对任意 $F \in C_c^\infty(\R; \Sch(\R^n))$，先由 Minkowski 积分不等式与色散衰减~\eqref{eq:ch17-disp-decay} 得
   \[
     \|(TT^* F)(t)\|_{L^r_x} \le C \int_{-\infty}^\infty |t - s|^{-2/q}\,\|F(s)\|_{L^{r'}_x}\,\dd s.
   \]
@@ -362,22 +362,22 @@
   \[
     \|TT^* F\|_{L^q_t L^r_x} \le C\,\|F\|_{L^{q'}_t L^{r'}_x}.
   \]
-  由此用对偶性瞬间推出齐次估计~\eqref{eq:ch17-strichartz-hom}：对任意 $F \in C_c^\infty(\R; \Sch)$，
+  由此用对偶性推出齐次估计~\eqref{eq:ch17-strichartz-hom}：对任意 $F \in C_c^\infty(\R; \Sch)$，
   \[
     \|T^* F\|_{L^2_x}^2 = \langle T^* F, T^* F \rangle_{L^2_x} = \langle TT^* F, F \rangle_{L^2_{t,x}} \le \|TT^* F\|_{L^q_t L^r_x} \|F\|_{L^{q'}_t L^{r'}_x} \le C \|F\|_{L^{q'}_t L^{r'}_x}^2,
   \]
-  故 $T^* : L^{q'}_t L^{r'}_x \to L^2_x$ 有界，其伴随 $T : L^2_x \to L^q_t L^r_x$ 必具相同算子范数界，即得~\eqref{eq:ch17-strichartz-hom}！推而广之，对任意两可容许对 $(q, r), (\tilde{q}, \tilde{r})$，因子分解 $T \tilde{T}^* : L^{\tilde{q}'}_t L^{\tilde{r}'}_x \to L^2_x \to L^q_t L^r_x$ 给出全时间积分估计；最后结合延迟截断（对 $q = \tilde{q} > 2$ 同样可直套 HLS，一般情形借 Christ--Kiselev 引理）即得~\eqref{eq:ch17-strichartz-inhom}。（端点情形 $q = 2, r = \frac{2n}{n-2}$ ($n \ge 3$) 由 Keel--Tao 实插值技巧补齐。）
+  故 $T^* : L^{q'}_t L^{r'}_x \to L^2_x$ 有界，其伴随 $T : L^2_x \to L^q_t L^r_x$ 具有相同算子范数界，即得~\eqref{eq:ch17-strichartz-hom}。推而广之，对任意两可容许对 $(q, r), (\tilde{q}, \tilde{r})$，因子分解 $T \tilde{T}^* : L^{\tilde{q}'}_t L^{\tilde{r}'}_x \to L^2_x \to L^q_t L^r_x$ 给出全时间积分估计；最后结合延迟截断（对 $q = \tilde{q} > 2$ 同样可直接套用 HLS，一般情形借 Christ--Kiselev 引理）即得~\eqref{eq:ch17-strichartz-inhom}。（端点情形 $q = 2, r = \frac{2n}{n-2}$ ($n \ge 3$) 由 Keel--Tao 实插值技巧补齐。）
 \end{proof}
 
 \textbf{Duhamel 不动点局部适定性}：将 NLS~\eqref{eq:ch17-nls} 改写为 Duhamel 积分方程
 \[
   (\Phi u)(t) \coloneqq e^{it\Delta} u_0 - i\mu \int_0^t e^{i(t-s)\Delta} \bigl(|u|^{p-1} u\bigr)(s)\,\dd s.
 \]
-在 \textbf{$L^2$-次临界（subcritical）} 区间 $1 < p < 1 + \frac{4}{n}$ 内，取 $r = p + 1$ 与 $q = \frac{4(p+1)}{n(p-1)} > 2$，使 $(q, r)$ 恰为可容许对！此时 $r' = \frac{p+1}{p} = \frac{r}{p}$，故 $\||u|^{p-1} u\|_{L^{r'}_x} = \|u\|_{L^r_x}^p$；在时间方向用 H\"older 不等式提取小时间步长因子 $T^\theta$（$\theta = 1 - \frac{n(p-1)}{4} > 0$）：
+在 \textbf{$L^2$-次临界（subcritical）} 区间 $1 < p < 1 + \frac{4}{n}$ 内，取 $r = p + 1$ 与 $q = \frac{4(p+1)}{n(p-1)} > 2$，使 $(q, r)$ 为可容许对。此时 $r' = \frac{p+1}{p} = \frac{r}{p}$，故 $\||u|^{p-1} u\|_{L^{r'}_x} = \|u\|_{L^r_x}^p$；在时间方向用 H\"older 不等式提取小时间步长因子 $T^\theta$（$\theta = 1 - \frac{n(p-1)}{4} > 0$）：
 \[
   \||u|^{p-1} u\|_{L^{q'}_t([0,T]; L^{r'}_x)} \le T^{\theta} \|u\|_{L^q_t([0,T]; L^r_x)}^p.
 \]
-在 Banach 空间 $X_T = C([0,T]; L^2) \cap L^q([0,T]; L^r)$ 的闭球上，由 Strichartz 估计~\eqref{eq:ch17-strichartz-hom}--\eqref{eq:ch17-strichartz-inhom} 知 $\Phi$ 为压缩映射（见第~3 章 Banach 不动点原理），从而对任意 $u_0 \in L^2(\R^n)$ 存在局部唯一温和解，且生存时间 $T$ 仅依赖 $\|u_0\|_{L^2}$；再结合 $L^2$ 质量守恒 $M[u(t)] = M[u_0]$，便可反复延拓得到\textbf{全局适定性}！更一般地，NLS 在标度变换 $u_\lambda(x,t) = \lambda^{\frac{2}{p-1}} u(\lambda x, \lambda^2 t)$ 下的临界 Sobolev 指数为 $s_c = \frac{n}{2} - \frac{2}{p-1}$（$s_c = 0$ 为质量临界，$s_c = 1$ 为能量临界）；一旦 $s_c \ge 0$ 且处于聚焦情形（$\mu = -1$），负能量初值便可能在有限时间内发生自聚焦爆破（见习题~17.5）。
+在 Banach 空间 $X_T = C([0,T]; L^2) \cap L^q([0,T]; L^r)$ 的闭球上，由 Strichartz 估计~\eqref{eq:ch17-strichartz-hom}--\eqref{eq:ch17-strichartz-inhom} 知 $\Phi$ 为压缩映射（见第~3 章 Banach 不动点原理），从而对任意 $u_0 \in L^2(\R^n)$ 存在局部唯一温和解，且生存时间 $T$ 仅依赖 $\|u_0\|_{L^2}$；再结合 $L^2$ 质量守恒 $M[u(t)] = M[u_0]$，可反复延拓得到\textbf{全局适定性}。更一般地，NLS 在标度变换 $u_\lambda(x,t) = \lambda^{\frac{2}{p-1}} u(\lambda x, \lambda^2 t)$ 下的临界 Sobolev 指数为 $s_c = \frac{n}{2} - \frac{2}{p-1}$（$s_c = 0$ 为质量临界，$s_c = 1$ 为能量临界）；当 $s_c \ge 0$ 且处于聚焦情形（$\mu = -1$）时，负能量初值可能在有限时间内发生自聚焦爆破（见习题~17.5）。
 
 \subsection{三维不可压 Navier--Stokes 方程、Leray--Hopf 弱解与标度缺口}
 
@@ -385,7 +385,7 @@
 \begin{equation}\label{eq:ch17-ns}
   \partial_t u + (u \cdot \nabla) u - \nu \Delta u + \nabla p = 0, \qquad \operatorname{div} u = 0.
 \end{equation}
-记 $L^2_\sigma(\R^3)$ 为 $C_{c,\sigma}^\infty(\R^3; \R^3) = \{v \in C_c^\infty \mid \operatorname{div} v = 0\}$ 在 $L^2$ 中的闭包（Helmholtz 分解 $L^2 = L^2_\sigma \oplus \nabla \dot{H}^1$），正交投影 $\mathbb{P} : L^2 \to L^2_\sigma$ 称为 \textbf{Leray--Helmholtz 投影}，可将压强项 $\nabla p$ 彻底消去（压强本身由椭圆方程 $-\Delta p = \operatorname{div}(u \cdot \nabla u)$ 瞬时决定）。
+记 $L^2_\sigma(\R^3)$ 为 $C_{c,\sigma}^\infty(\R^3; \R^3) = \{v \in C_c^\infty \mid \operatorname{div} v = 0\}$ 在 $L^2$ 中的闭包（Helmholtz 分解 $L^2 = L^2_\sigma \oplus \nabla \dot{H}^1$），正交投影 $\mathbb{P} : L^2 \to L^2_\sigma$ 称为 \textbf{Leray--Helmholtz 投影}，可将压强项 $\nabla p$ 消去（压强本身由椭圆方程 $-\Delta p = \operatorname{div}\bigl((u \cdot \nabla) u\bigr)$ 瞬时决定）。
 
 对光滑解将~\eqref{eq:ch17-ns} 与 $u$ 作 $L^2$ 内积，由不可压条件得对流项 $\int (u\cdot\nabla u)\cdot u = \frac{1}{2}\int u\cdot\nabla(|u|^2) = -\frac{1}{2}\int (\operatorname{div} u)|u|^2 = 0$ 与压强项 $\int \nabla p \cdot u = 0$ 双双精确抵消，产生基本能量恒等式：
 \[
@@ -406,12 +406,12 @@
 \noindent \textbf{构造概览}：将非线性项磨光正则化为 $((J_\varepsilon u^\varepsilon)\cdot\nabla) u^\varepsilon$（或作有限维 Stokes 特征函数 Galerkin 投影）。正则方程保留精确能量恒等式，提供一致界 $u^\varepsilon \in L^\infty_t L^2_x \cap L^2_t \dot{H}^1_x$ 及时间导数界 $\partial_t u^\varepsilon \in L^{4/3}_t H^{-1}_\Loc$。借由第~15 章 Rellich--Kondrachov 紧嵌入与 Aubin--Lions 紧性引理，抽出在 $L^2_t L^2_\Loc$ 中强收敛的子列 $u^{\varepsilon_k} \to u$，从而合法通过二次非线性项 $u^{\varepsilon_k} \otimes u^{\varepsilon_k}$ 的极限；最后由范数的弱下半连续性（第~11 章）得到能量不等式~\eqref{eq:ch17-energy-ineq}（等号可能因小尺度涡旋耗散变为严格不等号）。
 
 \begin{pitfall}[三维 Navier--Stokes 的超临界标度缺口（千禧年难题核心）]
-  Navier--Stokes 方程在缩放 $u_\lambda(x, t) = \lambda\, u(\lambda x, \lambda^2 t)$、$p_\lambda(x, t) = \lambda^2 p(\lambda x, \lambda^2 t)$ 下严格不变。计算守恒能量在三维空间中的缩放律：
+  Navier--Stokes 方程在缩放 $u_\lambda(x, t) = \lambda\, u(\lambda x, \lambda^2 t)$、$p_\lambda(x, t) = \lambda^2 p(\lambda x, \lambda^2 t)$ 下严格不变。计算能量泛函在三维空间中的缩放律：
   \[
     \|u_\lambda(t)\|_{L^2(\R^3)}^2 = \lambda^{-1}\|u(\lambda^2 t)\|_{L^2(\R^3)}^2, \qquad
     \int \|\nabla u_\lambda\|_{L^2(\R^3)}^2\,\dd t = \lambda^{-1}\int \|\nabla u\|_{L^2(\R^3)}^2\,\dd t.
   \]
-  当 $\lambda \to +\infty$（放大假想的局部微尺度奇点！）时，能量约束按 $\lambda^{-1} \to 0$ 彻底失效——换言之，三维能量范数是\textbf{超临界（supercritical）}的！与之对比，标度不变的临界空间是 $L^\infty_t L^3_x$、$L^\infty_t \dot{H}^{1/2}_x$ 或 Serrin 混合类 $L^q_t L^r_x$（$\frac{2}{q} + \frac{3}{r} = 1,\, r > 3$），它比能量控制 $L^\infty_t L^2_x \cap L^2_t \dot{H}^1_x$ 整整高出\textbf{半阶空间导数}。在二维空间中，$\|u_\lambda\|_{L^2(\R^2)}^2 = \|u\|_{L^2(\R^2)}^2$ 恰好临界，因此二维 Leray--Hopf 弱解已知全局唯一且无穷光滑；而跨越三维这半阶导数的临界鸿沟，至今仍是七大千禧年数学难题之一。
+  当 $\lambda \to +\infty$（对应局部微尺度放大）时，能量约束按 $\lambda^{-1} \to 0$ 失去控制——换言之，三维能量范数是\textbf{超临界（supercritical）}的。与之对比，标度不变的临界空间是 $L^\infty_t L^3_x$、$L^\infty_t \dot{H}^{1/2}_x$ 或 Serrin 混合类 $L^q_t L^r_x$（$\frac{2}{q} + \frac{3}{r} = 1,\, r > 3$），它比能量控制 $L^\infty_t L^2_x \cap L^2_t \dot{H}^1_x$ 高出\textbf{半阶空间导数}。在二维空间中，$\|u_\lambda\|_{L^2(\R^2)}^2 = \|u\|_{L^2(\R^2)}^2$ 恰好临界，因此二维 Leray--Hopf 弱解已知全局唯一且无穷光滑；而跨越三维这半阶导数的临界差距，至今仍是七大千禧年数学难题之一。
 \end{pitfall}
 
 % ============================================================================
@@ -499,7 +499,7 @@ if __name__ == "__main__":
     demo_nls_soliton()
 \end{pythoncode}
 
-  \textbf{现象解读}：在 $N = 400$ 网格与 $T = 0.5$ 下，两种单调守恒格式均自动锁定物理稀疏波而非膨胀激波；Godunov 格式凭借精确黎曼求解器极大削减了数值粘性，激波 $L^1$ 误差仅为 $2.49 \times 10^{-3}$（Lax--Friedrichs 为 $1.55 \times 10^{-2}$），稀疏波误差为 $9.06 \times 10^{-3}$（Lax--Friedrichs 为 $3.21 \times 10^{-2}$）。在聚焦三次 NLS 孤子演化中，Strang 分裂步长法对线性酉群与非线性相位旋转分别精确保模，400 步后 $L^2$ 质量误差低至 $2.71 \times 10^{-13}$（机器精度量级），能量漂移仅 $1.77 \times 10^{-9}$（精确值 $M = 4, E = -2/3$），相对解析孤子的全时域 $L^2$ 误差仅为 $7.53 \times 10^{-5}$！
+  \textbf{现象解读}：在 $N = 400$ 网格与 $T = 0.5$ 下，两种单调守恒格式均自动收敛至物理稀疏波而非膨胀激波；Godunov 格式凭借精确黎曼求解器大幅削减了数值粘性，激波 $L^1$ 误差为 $2.49 \times 10^{-3}$（Lax--Friedrichs 为 $1.55 \times 10^{-2}$），稀疏波误差为 $9.06 \times 10^{-3}$（Lax--Friedrichs 为 $3.21 \times 10^{-2}$）。在聚焦三次 NLS 孤子演化中，Strang 分裂步长法对线性酉群与非线性相位旋转分别精确保模，400 步后 $L^2$ 质量误差为 $2.71 \times 10^{-13}$（机器精度量级），能量漂移为 $1.77 \times 10^{-9}$（精确值 $M = 4, E = -2/3$），相对解析孤子的全时域 $L^2$ 误差为 $7.53 \times 10^{-5}$。
 \end{codemirror}
 
 \begin{masterbox}[多维视角贯通：非线性 PDE 的三大广义解范式与跨卷流向]
@@ -533,7 +533,7 @@ if __name__ == "__main__":
   \item \med
     对二次哈密顿量 $H(p) = \frac{1}{2}|p|^2$ 对应的 Hamilton--Jacobi 方程 $u_t + \frac{1}{2}|Du|^2 = 0,\; u(x,0) = g(x)$（$g \in \Lip(\R^n)$），其 Hopf--Lax 公式为 $u(x, t) = \inf_{y \in \R^n}\bigl\{g(y) + \frac{|x-y|^2}{2t}\bigr\}$。
     (a) 直接证明其满足半群性质 $u(x, t + s) = \inf_{z \in \R^n}\bigl\{u(z, t) + \frac{|x-z|^2}{2s}\bigr\}$（$\forall t, s > 0$）；
-    (b) 显式计算一维初值 $g(x) = |x|$ 对应的粘性解 $u(x, t)$，并检验 $u_x(x, t)$ 恰是无粘 Burgers 方程对应初值 $\operatorname{sgn}(x)$ 的物理稀疏波！
+    (b) 显式计算一维初值 $g(x) = |x|$ 对应的粘性解 $u(x, t)$，并检验 $u_x(x, t)$ 恰是无粘 Burgers 方程对应初值 $\operatorname{sgn}(x)$ 的物理稀疏波。
 
   \item \hard
     （\textbf{聚焦三次 NLS 的维里恒等式与 Glassey 有限时间爆破}）设 $n \ge 2$，$u \in C^1\bigl([0, T); \Sch(\R^n)\bigr)$ 是聚焦三次 NLS 方程 $i u_t + \Delta u + |u|^2 u = 0$ 的光滑速降解。定义空间二阶矩（方差）泛函 $V(t) \coloneqq \int_{\R^n} |x|^2 |u(x, t)|^2\,\dd x$。
@@ -543,7 +543,7 @@ if __name__ == "__main__":
       V''(t) = 16\, E[u] - 2(n - 2)\int_{\R^n} |u|^4\,\dd x,
     \]
     其中 $E[u] = \frac{1}{2}\int_{\R^n} |\nabla u|^2\,\dd x - \frac{1}{4}\int_{\R^n} |u|^4\,\dd x$；
-    (b) 由此证明 \textbf{Glassey 爆破定理}：凡满足初值能量 $E[u_0] < 0$（且 $n \ge 2$）的速降初值，绝不存在全局光滑解 $u \in C^1([0, \infty); \Sch(\R^n))$！
+    (b) 由此证明 \textbf{Glassey 爆破定理}：凡满足初值能量 $E[u_0] < 0$（且 $n \ge 2$）的速降初值，不存在全局光滑解 $u \in C^1([0, \infty); \Sch(\R^n))$。
 
   \item \codeex
     编写自包含 Python（NumPy）数值脚本完成两项实验：(a) 在周期区间 $[-1, 1)$ 上用 Godunov 守恒格式求解无粘 Burgers 方程的两组邻近初值 $u_0(x) = -\sin(\pi x)$ 与 $v_0(x) = -\sin(\pi x) + 0.25\sin(2\pi x)$ 越过爆破时间 $T^* = 1/\pi$ 演进至 $T = 0.6$，数值检验 Kruzhkov $L^1$ 严格压缩性质 $\|u(T) - v(T)\|_{L^1} < \|u_0 - v_0\|_{L^1}$；(b) 用 Strang 分裂步长 Fourier 法模拟一维聚焦三次 NLS 两个相向运动的孤子 $u_0(x) = \sqrt{2}\operatorname{sech}(x+5)e^{ix} + \sqrt{2}\operatorname{sech}(x-5)e^{-ix}$ 在 $t \in [0, 5]$ 内的弹性碰撞过程，并检验碰撞前后质量 $M[u]$ 与能量 $E[u]$ 的高精度守恒。

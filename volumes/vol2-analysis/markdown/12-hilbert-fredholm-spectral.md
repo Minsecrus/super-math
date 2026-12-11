@@ -1,13 +1,13 @@
 # 第 12 章 Hilbert 空间、Fredholm 理论与无界自伴算子谱定理
 
-> [!TIP] 从欧氏天堂到无界微分算子的边界惊雷
-> 在一般 Banach 空间里，连“最接近某子空间的点是否存在且唯一”都毫无保证。一旦给向量空间装上内积 $\langle\cdot,\cdot\rangle$ 并要求完备，我们就进入了无穷维的欧氏天堂——**Hilbert 空间**：任意闭凸集都有唯一最佳逼近，对偶空间与自身典范等同，紧自伴算子像有限维对称矩阵一样拥有标准正交特征基，Fredholm 算子更把线性方程的可解性与**拓扑不变的解析指标**融为一体。
+> [!TIP] 从 Hilbert 空间几何到无界自伴算子
+> 在一般 Banach 空间里，连“最接近某子空间的点是否存在且唯一”都毫无保证。一旦给向量空间装上内积 $\langle\cdot,\cdot\rangle$ 并要求完备，就得到了无穷维欧氏几何的自然推广——**Hilbert 空间**：任意闭凸集都有唯一最佳逼近，对偶空间与自身典范等同，紧自伴算子像有限维对称矩阵一样拥有标准正交特征基，Fredholm 算子更把线性方程的可解性与**拓扑不变的解析指标**融为一体。
 >
->   然而真正的物理与偏微分方程世界远比有界算子狂野：量子动量算子 $-i\frac{\mathrm{d}}{\mathrm{d} x}$ 与 Schrödinger 哈密顿量 $-\Delta + V(x)$ 都是**无界算子**——由 Hellinger–Toeplitz 定理（习题 11.2），它们绝不可能定义在整个 Hilbert 空间上！同一个微分表达式配上不同边界条件，可能从对称跃变为自伴，也可能彻底失去实谱。本章将直面**定义域陷阱**，用 von Neumann 亏指数、投影值测度谱定理与 Stone 酉群定理为量子演化与椭圆 PDE 筑起铁血防线。
+>   然而物理与偏微分方程中的基本算子（如量子动量算子 $-i\frac{\mathrm{d}}{\mathrm{d} x}$ 与 Schrödinger 哈密顿量 $-\Delta + V(x)$）大多是**无界算子**。由 Hellinger–Toeplitz 定理（习题 11.2），无界对称算子不可能定义在整个 Hilbert 空间上；同一微分表达式配以不同边界条件，可能自伴，也可能失去实谱。本章系统处理无界算子的**定义域问题**，建立 von Neumann 亏指数理论、投影值测度谱定理与 Stone 酉群定理，为量子演化与椭圆型偏微分方程提供严格基础。
 
 ## 12.1 Hilbert 空间几何、紧算子谱分解与 Fredholm 指标
 
-为与量子力学 Dirac 记号及第 13 章算子代数 GNS 构造无缝统一，本编及后续章节对复内积 $\langle\cdot, \cdot\rangle : H \times H \to \mathbb{C}$ 一律约定：**第一变元共轭线性，第二变元线性**，即 $\langle \alpha x + y, z\rangle = \bar{\alpha}\langle x, z\rangle + \langle y, z\rangle$、$\langle x, \alpha y + z\rangle = \alpha\langle x, y\rangle + \langle x, z\rangle$，且 $\langle y, x\rangle = \overline{\langle x, y\rangle}$、$\langle x, x\rangle > 0$（$x \neq 0$）。实情形共轭即恒等。
+为与量子力学 Dirac 记号及第 13 章算子代数 GNS 构造保持一致，本编及后续章节对复内积 $\langle\cdot, \cdot\rangle : H \times H \to \mathbb{C}$ 一律约定：**第一变元共轭线性，第二变元线性**，即 $\langle \alpha x + y, z\rangle = \bar{\alpha}\langle x, z\rangle + \langle y, z\rangle$、$\langle x, \alpha y + z\rangle = \alpha\langle x, y\rangle + \langle x, z\rangle$，且 $\langle y, x\rangle = \overline{\langle x, y\rangle}$、$\langle x, x\rangle > 0$（$x \neq 0$）。实情形共轭即恒等。
 
 ### 12.4.1 平行四边形法则、最佳逼近与 Riesz 表示定理
 
@@ -22,7 +22,7 @@
 >   且内积可由范数经**极化恒等式**唯一复原：
 >
 > $$
-> \langle x, y\rangle = \frac{1}{4}\sum_{k=0}^{3} i^{-k}\,\|y + i^k x\|^2.
+> \langle x, y\rangle = \frac{1}{4}\sum_{k=0}^{3} i^{-k}\,\|x + i^k y\|^2.
 > $$
 
 > [!IMPORTANT] 定理 12.2（闭凸集最佳逼近、正交投影与 Riesz 表示定理）
@@ -36,7 +36,7 @@
 > \varphi(x) = \langle y_\varphi, x\rangle \quad (\forall x \in H), \qquad \|y_\varphi\|_H = \|\varphi\|_{H^*}.
 > $$
 >
->     映射 $\varphi \mapsto y_\varphi$ 是 $H^* \xrightarrow{\sim} H$ 的等距共轭线性同构（特别地，一切 Hilbert 空间皆自反！）。
+>     映射 $\varphi \mapsto y_\varphi$ 是 $H^* \xrightarrow{\sim} H$ 的等距共轭线性同构（特别地，一切 Hilbert 空间皆自反）。
 
 **证明.** **(1)** 记 $d \coloneqq \inf_{y\in C}\|x - y\|$，取极小化序列 $(y_n) \subseteq C$ 使 $\|x - y_n\| \to d$。因 $C$ 凸，中点 $\frac{1}{2}(y_n + y_m) \in C$，故 $\|x - \frac{1}{2}(y_n + y_m)\| \ge d$。对向量 $u = x - y_n$ 与 $v = x - y_m$ 套用平行四边形法则 (定义 12.1)：
   
@@ -79,7 +79,7 @@ $$
 > [!NOTE] 定义 12.3（紧算子）
 > 算子 $K \in \mathcal{B}(H_1, H_2)$ 称为**紧算子（compact operator）**，记 $K \in \mathcal{K}(H_1, H_2)$，若 $K$ 将 $H_1$ 中任意有界集映为 $H_2$ 中的相对紧集（等价地：任意有界序列 $(x_n)$ 均有子列使 $K x_{n_k}$ 强收敛）。
 
-Hilbert 空间上的紧算子族 $\mathcal{K}(H)$ 是 $\mathcal{B}(H)$ 中的范数闭双边 $*$-理想，且恰等于有限秩算子全体 $\mathcal{F}(H)$ 的范数闭包（由对 $K(B_H)$ 取有限 $\varepsilon$-网并正交投影到其有限维张成空间即得）。例如积分算子 $(Kf)(x) = \int_0^1 k(x,y)f(y)\,\mathrm{d} y$（只要核 $k \in L^2([0,1]^2)$，称为 **Hilbert–Schmidt 算子**）均为紧算子。紧自伴算子享有完美的对角化：
+Hilbert 空间上的紧算子族 $\mathcal{K}(H)$ 是 $\mathcal{B}(H)$ 中的范数闭双边 $*$-理想，且恰等于有限秩算子全体 $\mathcal{F}(H)$ 的范数闭包（由对 $K(B_H)$ 取有限 $\varepsilon$-网并正交投影到其有限维张成空间即得）。例如积分算子 $(Kf)(x) = \int_0^1 k(x,y)f(y)\,\mathrm{d} y$（只要核 $k \in L^2([0,1]^2)$，称为 **Hilbert–Schmidt 算子**）均为紧算子。紧自伴算子具有与有限维对称矩阵类似的标准正交对角化：
 
 > [!IMPORTANT] 定理 12.4（Riesz–Schauder 紧自伴算子谱分解定理）
 > 设 $K \in \mathcal{K}(H)$ 为非零紧**自伴**算子（$K^* = K$）。则：
@@ -102,9 +102,9 @@ $$
 \end{aligned}
 $$
 
-  由 $K$ 紧致，抽子列使 $K f_{n_k} \to g$，再由连续性得 $K^2 f_{n_k} \to Kg$。结合 $(K^2 - \mu^2 I)f_{n_k} \to 0$，立得 $f_{n_k} \to \mu^{-2} K g \eqqcolon h$！由此 $\|h\| = 1$ 且 $K^2 h = \mu^2 h$，即 $(K - \mu I)(K + \mu I)h = 0$。若 $w \coloneqq (K + \mu I)h \neq 0$，则 $Kw = \mu w$（$\mu$ 是特征值）；若 $w = 0$，则 $Kh = -\mu h$（$-\mu$ 是特征值）。
+  由 $K$ 紧致，抽子列使 $K f_{n_k} \to g$，再由连续性得 $K^2 f_{n_k} \to Kg$。结合 $(K^2 - \mu^2 I)f_{n_k} \to 0$，立得 $f_{n_k} \to \mu^{-2} K g \eqqcolon h$。由此 $\|h\| = 1$ 且 $K^2 h = \mu^2 h$，即 $(K - \mu I)(K + \mu I)h = 0$。若 $w \coloneqq (K + \mu I)h \neq 0$，则 $Kw = \mu w$（$\mu$ 是特征值）；若 $w = 0$，则 $Kh = -\mu h$（$-\mu$ 是特征值）。
 
-  **(2)** 若 $Ke_1 = \lambda_1 e_1,\, Ke_2 = \lambda_2 e_2$，自伴性给 $\lambda_1 \langle e_1, e_2\rangle = \langle e_1, K e_2\rangle = \lambda_2 \langle e_1, e_2\rangle$，故实特征值、异值正交。若 $\lambda \neq 0$ 且 $\ker(K - \lambda I)$ 含无限标准正交列 $\{u_k\}$，则 $\|K u_j - K u_k\| = |\lambda|\,\sqrt{2}$ 对 $j \neq k$ 恒大于零，无收敛子列，违背 $K$ 紧性！同理，对任意 $\delta > 0$，满足 $|\lambda| \ge \delta$ 的特征值（计重数）必仅有限个。
+  **(2)** 若 $Ke_1 = \lambda_1 e_1,\, Ke_2 = \lambda_2 e_2$，自伴性给 $\overline{\lambda_1} \langle e_1, e_2\rangle = \langle K e_1, e_2\rangle = \langle e_1, K e_2\rangle = \lambda_2 \langle e_1, e_2\rangle$，取 $e_1 = e_2 \neq 0$ 知特征值为实数，进而 $\lambda_1 \neq \lambda_2$ 时正交。若 $\lambda \neq 0$ 且 $\ker(K - \lambda I)$ 含无限标准正交列 $\{u_k\}$，则 $\|K u_j - K u_k\| = |\lambda|\,\sqrt{2}$ 对 $j \neq k$ 恒大于零，无收敛子列，违背 $K$ 紧性。同理，对任意 $\delta > 0$，满足 $|\lambda| \ge \delta$ 的特征值（计重数）必仅有限个。
 
   **(3)** 递推抽取：令 $H_1 = H$，由 (1) 挑特征值 $|\lambda_1| = \|K\|$ 与单位特征向量 $e_1$。若 $H_k \coloneqq \{e_1, \dots, e_{k-1}\}^\perp$ 上 $K|_{H_k} \neq 0$，因 $K$ 自伴，$H_k$ 是 $K$-不变闭子空间且 $K|_{H_k}$ 仍紧自伴，由 (1) 得 $|\lambda_k| = \|K|_{H_k}\| \le |\lambda_{k-1}|$ 与 $e_k \in H_k$。若过程在有限步后终止于 $K|_{H_{N+1}} = 0$ 则展开已完结；若无限进行，则由 (2) 知 $\lambda_k \to 0$。对任意 $x \in H$，记 $r_N \coloneqq x - \sum_{k=1}^N \langle e_k, x\rangle e_k \in H_{N+1}$，则 $\|r_N\| \le \|x\|$ 且
   
@@ -126,7 +126,7 @@ $$
 > 算子 $T \in \mathcal{B}(H_1, H_2)$ 称为 **Fredholm 算子**，若：
 >
 > 1. $\dim \ker T < \infty$；
-> 2. 值域 $\operatorname{ran} T$ 是 $H_2$ 的闭子空间（注：由开映射定理，有限余维自动蕴含值域闭！）；
+> 2. 值域 $\operatorname{ran} T$ 是 $H_2$ 的闭子空间（注：由开映射定理，有限余维自动蕴含值域闭）；
 > 3. $\dim \operatorname{coker} T \coloneqq \dim(H_2 / \operatorname{ran} T) = \dim \ker T^* < \infty$。
 >
 >   定义其**解析指标（analytic index）**为整数
@@ -138,7 +138,7 @@ $$
 > [!IMPORTANT] 定理 12.6（Atkinson 刻画、Fredholm 择一性与指标稳定性）
 > 设 $H, H_1, H_2, H_3$ 为 Hilbert 空间。
 >
-> 1. **Atkinson 定理（模紧可逆）**：$T \in \mathcal{B}(H_1, H_2)$ 是 Fredholm 算子，当且仅当存在**参量（parametrix）** $S \in \mathcal{B}(H_2, H_1)$ 使 $S T - I_{H_1} \in \mathcal{K}(H_1)$ 且 $T S - I_{H_2} \in \mathcal{K}(H_2)$（等价于 $T$ 在 Calkin 代数 $\mathcal{B}(H)/\mathcal{K}(H)$ 中可逆）。
+> 1. **Atkinson 定理（模紧可逆）**：$T \in \mathcal{B}(H_1, H_2)$ 是 Fredholm 算子，当且仅当存在**参量（parametrix）** $S \in \mathcal{B}(H_2, H_1)$ 使 $S T - I_{H_1} \in \mathcal{K}(H_1)$ 且 $T S - I_{H_2} \in \mathcal{K}(H_2)$（当 $H_1 = H_2 = H$ 时等价于 $T$ 在 Calkin 代数 $\mathcal{B}(H)/\mathcal{K}(H)$ 中可逆）。
 > 2. **指标可加与局部常值（同伦不变性）**：若 $T_1 \in \mathcal{B}(H_2, H_3)$ 与 $T_2 \in \mathcal{B}(H_1, H_2)$ 皆 Fredholm，则 $T_1 T_2$ 亦 Fredholm 且 $\operatorname{ind}(T_1 T_2) = \operatorname{ind}(T_1) + \operatorname{ind}(T_2)$。对任意 Fredholm 算子 $T$，存在 $\varepsilon > 0$ 使当 $\|B\| < \varepsilon$ 时 $T + B$ 仍 Fredholm 且 $\operatorname{ind}(T + B) = \operatorname{ind}(T)$。
 > 3. **紧扰动不变性与 Fredholm 择一性**：若 $T$ 为 Fredholm 算子且 $K \in \mathcal{K}(H_1, H_2)$，则 $T + K$ 仍为 Fredholm 算子且
 >
@@ -148,11 +148,11 @@ $$
 >
 >     特别取 $T = I_H$，对任意紧算子 $K \in \mathcal{K}(H)$，$I - K$ 必为指标 $0$ 的 Fredholm 算子：$\dim \ker(I - K) = \dim \ker(I - K^*)$，从而方程 $(I - K)x = y$ 要么对一切 $y$ 唯一可解（当 $\ker(I-K)=\{0\}$），要么解存在的充要条件是 $y \perp \ker(I - K^*)$。
 
-**证明要点.** (1) 若 $T$ Fredholm，记 $H_1 = \ker T \oplus (\ker T)^\perp$ 与 $H_2 = \operatorname{ran} T \oplus (\operatorname{ran} T)^\perp$。限制 $T_0 : (\ker T)^\perp \to \operatorname{ran} T$ 是有界双射，由有界逆定理（推论 11.8）得 $T_0^{-1} \in \mathcal{B}$；将其在 $(\operatorname{ran} T)^\perp$ 上延拓为零得 $S$，立见 $ST - I = -P_{\ker T}$ 与 $TS - I = -P_{(\operatorname{ran} T)^\perp}$ 皆为有限秩紧算子！反之若 $ST = I + K_1,\, TS = I + K_2$，用 $I + K_1$ 将单位球上的核映为紧球即得 $\dim\ker T < \infty$，对 $T^*$ 同理得 $\dim\ker T^* < \infty$，再由有限余维闭包论证得 $\operatorname{ran} T$ 闭。
+**证明要点.** (1) 若 $T$ Fredholm，记 $H_1 = \ker T \oplus (\ker T)^\perp$ 与 $H_2 = \operatorname{ran} T \oplus (\operatorname{ran} T)^\perp$。限制 $T_0 : (\ker T)^\perp \to \operatorname{ran} T$ 是有界双射，由有界逆定理（推论 11.8）得 $T_0^{-1} \in \mathcal{B}$；将其在 $(\operatorname{ran} T)^\perp$ 上延拓为零得 $S$，立见 $ST - I = -P_{\ker T}$ 与 $TS - I = -P_{(\operatorname{ran} T)^\perp}$ 皆为有限秩紧算子。反之若 $ST = I + K_1,\, TS = I + K_2$，由 $K_1|_{\ker T} = -I$ 将 $\ker T$ 的闭单位球映为紧集得 $\dim\ker T < \infty$；进而在 $(\ker T)^\perp$ 上 $T$ 必下方有界（否则取单位列 $x_n \in (\ker T)^\perp$ 使 $Tx_n \to 0$，由 $x_n + K_1 x_n = ST x_n \to 0$ 抽子列可得非零核元素落入 $(\ker T)^\perp$，矛盾），故 $\operatorname{ran} T$ 闭。对 $S^* T^* = I + K_2^*$ 同理得 $\dim\ker T^* < \infty$，从而 $\dim(H_2/\operatorname{ran} T) = \dim\ker T^* < \infty$。
 
-  (2) 令 $S$ 为 $T$ 的上述广义逆，利用小扰动 $T + B$ 在分块矩阵 $(\ker T \oplus (\ker T)^\perp) \to (\operatorname{ran} T \oplus (\operatorname{ran} T)^\perp)$ 中的 Schur 补（因 $\|B\| < \|T_0^{-1}\|^{-1}$ 时主块仍可逆，由 Neumann 级数引理 3.10），将 $T + B$ 约化为有限维线性映射 $\ker T \to (\operatorname{ran} T)^\perp$，由线性代数秩-零化度定理立得 $\operatorname{ind}(T + B) = \dim\ker T - \dim(\operatorname{ran} T)^\perp = \operatorname{ind}(T)$！乘积公式则借块对角同伦 $\begin{pmatrix} T_1 & 0 \\ 0 & T_2 \end{pmatrix} \sim \begin{pmatrix} T_1 T_2 & 0 \\ 0 & I \end{pmatrix}$ 立见。
+  (2) 令 $S$ 为 $T$ 的上述广义逆，利用小扰动 $T + B$ 在分块矩阵 $(\ker T \oplus (\ker T)^\perp) \to (\operatorname{ran} T \oplus (\operatorname{ran} T)^\perp)$ 中的 Schur 补（因 $\|B\| < \|T_0^{-1}\|^{-1}$ 时主块仍可逆，由 Neumann 级数引理 3.10），将 $T + B$ 约化为有限维线性映射 $\ker T \to (\operatorname{ran} T)^\perp$，由线性代数秩-零化度定理立得 $\operatorname{ind}(T + B) = \dim\ker T - \dim(\operatorname{ran} T)^\perp = \operatorname{ind}(T)$。乘积公式则借块对角同伦 $\begin{pmatrix} T_1 & 0 \\ 0 & T_2 \end{pmatrix} \sim \begin{pmatrix} T_1 T_2 & 0 \\ 0 & I \end{pmatrix}$ 立见。
 
-  (3) 任给紧算子 $K$，连续路径 $t \mapsto T + t K$（$t \in [0, 1]$）在 Calkin 代数中恒与 $T$ 同类，故由 (1) 处处为 Fredholm 算子！连通区间 $[0, 1]$ 上的局部常值整数函数 $\operatorname{ind}(T + tK)$ 必恒为常数，故 $\operatorname{ind}(T + K) = \operatorname{ind}(T)$！ $\blacksquare$
+  (3) 任给紧算子 $K$，连续路径 $t \mapsto T + t K$（$t \in [0, 1]$）在 Calkin 代数中恒与 $T$ 同类，故由 (1) 处处为 Fredholm 算子。连通区间 $[0, 1]$ 上的局部常值整数函数 $\operatorname{ind}(T + tK)$ 必恒为常数，故 $\operatorname{ind}(T + K) = \operatorname{ind}(T)$。 $\blacksquare$
 
 #### 例 12.7（单边移位算子与直供卷四 Atiyah–Singer 指标定理）
 
@@ -162,7 +162,7 @@ $$
 \operatorname{ind}(S) = 0 - 1 = -1, \qquad \operatorname{ind}(S^*) = 1 - 0 = +1, \qquad \operatorname{ind}(S^k) = -k.
 $$
 
-  无穷维世界里 $\operatorname{ind}(T)$ 不必为零，且它对一切紧扰动与连续形变免疫！在闭光滑流形 $M$ 上，椭圆微分算子 $D$（如 Dirac 算子或 de Rham 算子 $d + d^*$）的解析指标 $\operatorname{ind}(D) = \dim\ker D - \dim\operatorname{coker} D$ 正是这里的 Fredholm 指标——**卷四·第 19 章的 Atiyah–Singer 指标定理**将把这一纯分析整数精确等同于曲率示性类的整体拓扑积分！
+  无穷维空间中 $\operatorname{ind}(T)$ 不必为零，且它在紧扰动与连续形变下保持不变。在闭光滑流形 $M$ 上，椭圆微分算子 $D$（如 Dirac 算子或 de Rham 算子 $d + d^*$）的解析指标 $\operatorname{ind}(D) = \dim\ker D - \dim\operatorname{coker} D$ 正是这里的 Fredholm 指标——**卷四·第 19 章的 Atiyah–Singer 指标定理**将把这一纯分析整数精确等同于曲率示性类的整体拓扑积分。
 
 ## 12.2 无界闭算子、定义域陷阱与 von Neumann 亏指数
 
@@ -185,12 +185,12 @@ $$
 > $$
 >
 >     由于 $\mathcal{D}(T)$ 稠密，上述 $z$ 唯一（等价于 $x \mapsto \langle y, Tx\rangle$ 在 $\mathcal{D}(T)$ 上有界再借 Riesz 表示），定义 $T^* y \coloneqq z$。
-> 4. 稠定算子 $T$ 称为：**对称的（symmetric）**，若 $T \subseteq T^*$（即 $\langle y, Tx\rangle = \langle Ty, x\rangle$ 对一切 $x, y \in \mathcal{D}(T)$）；**自伴的（self-adjoint）**，若 $T = T^*$（特别要求**定义域严格相等** $\mathcal{D}(T) = \mathcal{D}(T^*)$！）；**本质自伴的（essentially self-adjoint）**，若 $T$ 对称且其闭包 $\overline{T}$ 自伴（等价于 $T$ 有唯一的自伴扩张，此时称 $\mathcal{D}(T)$ 为 $\overline{T}$ 的**核（core）**）。
+> 4. 稠定算子 $T$ 称为：**对称的（symmetric）**，若 $T \subseteq T^*$（即 $\langle y, Tx\rangle = \langle Ty, x\rangle$ 对一切 $x, y \in \mathcal{D}(T)$）；**自伴的（self-adjoint）**，若 $T = T^*$（特别要求**定义域严格相等** $\mathcal{D}(T) = \mathcal{D}(T^*)$）；**本质自伴的（essentially self-adjoint）**，若 $T$ 对称且其闭包 $\overline{T}$ 自伴（等价于 $T$ 有唯一的自伴扩张，此时称 $\mathcal{D}(T)$ 为 $\overline{T}$ 的**核（core）**）。
 
-注意定义域与伴随之间存在精妙的**反序关系**：$T \subseteq S \implies S^* \subseteq T^*$！同时，$T^*$ 恒为闭算子（因 $\Gamma(T^*) = (V\Gamma(T))^\perp$，其中酉翻转 $V(x,y) = (-y, x)$）；且只要 $T$ 对称，由 $T \subseteq T^*$ 与 $T^*$ 闭立得 $T$ 自动可闭，满足 $T \subseteq \overline{T} = T^{**} \subseteq T^*$。
+注意定义域与伴随之间存在**反序关系**：$T \subseteq S \implies S^* \subseteq T^*$。同时，$T^*$ 恒为闭算子（因 $\Gamma(T^*) = (V\Gamma(T))^\perp$，其中酉翻转 $V(x,y) = (-y, x)$）；且只要 $T$ 对称，由 $T \subseteq T^*$ 与 $T^*$ 闭立得 $T$ 自动可闭，满足 $T \subseteq \overline{T} = T^{**} \subseteq T^*$。
 
-> [!WARNING] 定义域陷阱：同一动量微分式 $-i\frac{\mathrm{d}}{\mathrm{d} x}$ 的四种命运
-> 初学分析与量子力学时最致命的幻觉，是把无界算子仅看作形式微分表达式，忽略其定义域。在 $H = L^2(0, 1)$ 上考察**动量算子**形式表达式 $P = -i\frac{\mathrm{d}}{\mathrm{d} x}$，设 $H^1(0,1) = \{u \in AC([0,1]) \mid u' \in L^2(0,1)\}$ 为一维绝对连续 Sobolev 空间。由分部积分：
+> [!WARNING] 定义域辨析：动量微分式 $-i\frac{\mathrm{d}}{\mathrm{d} x}$ 的四种定义域
+> 处理无界算子时最常见的误区，是只关注形式微分表达式而忽略其定义域。在 $H = L^2(0, 1)$ 上考察**动量算子**形式表达式 $P = -i\frac{\mathrm{d}}{\mathrm{d} x}$，设 $H^1(0,1) = \{u \in AC([0,1]) \mid u' \in L^2(0,1)\}$ 为一维绝对连续 Sobolev 空间。由分部积分：
 >
 > $$
 > \begin{aligned}
@@ -199,18 +199,18 @@ $$
 > \end{aligned}
 > $$
 >
->   对一切 $u, v \in H^1(0,1)$ 成立。比较四种定义域，结果天壤之别：
+>   对一切 $u, v \in H^1(0,1)$ 成立。比较四种定义域，性质截然不同：
 >
-> 1. **过小定义域（齐次 Dirichlet）**：$\mathcal{D}(P_{\min}) = \{u \in H^1(0,1) \mid u(0) = u(1) = 0\}$。边界项恒零，故 $P_{\min}$ 闭且**对称**；但计算伴随表明对 $v \in H^1(0,1)$ 无需任何边界约束，即 $\mathcal{D}(P_{\min}^*) = H^1(0,1) \supsetneq \mathcal{D}(P_{\min})$！因此 $P_{\min}$ **非自伴**——它没有任何特征值，反而整个复平面 $\mathbb{C}$ 都是其剩余谱（$\sigma(P_{\min}) = \mathbb{C}$），根本不能定义实能量谱或量子时间演化！
-> 2. **过大定义域（无边界条件）**：$\mathcal{D}(P_{\max}) = H^1(0,1)$。此时 $P_{\max}^* = P_{\min} \subsetneq P_{\max}$，连对称都不是，且*每一个* $\lambda \in \mathbb{C}$ 都是特征值（$u(x) = e^{i\lambda x}$）！
+> 1. **过小定义域（齐次 Dirichlet）**：$\mathcal{D}(P_{\min}) = \{u \in H^1(0,1) \mid u(0) = u(1) = 0\}$。边界项恒零，故 $P_{\min}$ 闭且**对称**；但计算伴随表明对 $v \in H^1(0,1)$ 无需任何边界约束，即 $\mathcal{D}(P_{\min}^*) = H^1(0,1) \supsetneq \mathcal{D}(P_{\min})$。因此 $P_{\min}$ **非自伴**——它没有任何特征值，反而整个复平面 $\mathbb{C}$ 都是其剩余谱（$\sigma(P_{\min}) = \mathbb{C}$），不能定义实能量谱或量子时间演化。
+> 2. **过大定义域（无边界条件）**：$\mathcal{D}(P_{\max}) = H^1(0,1)$。此时 $P_{\max}^* = P_{\min} \subsetneq P_{\max}$，连对称都不是，且*每一个* $\lambda \in \mathbb{C}$ 都是特征值（$u(x) = e^{i\lambda x}$）。
 > 3. **恰如其分（准周期 / Bloch 边界条件）**：对任意相位 $\theta \in [0, 2\pi)$，令
 >
 > $$
 > \mathcal{D}(P_\theta) \coloneqq \bigl\{u \in H^1(0,1) \;\big|\; u(1) = e^{i\theta} u(0)\bigr\}.
 > $$
 >
->     边界项为零当且仅当 $\overline{v(1)} e^{i\theta} u(0) = \overline{v(0)} u(0)$ 对一切 $u(0)\in\mathbb{C}$ 成立，即 $v(1) = e^{i\theta} v(0)$！于是 $\mathcal{D}(P_\theta^*) = \mathcal{D}(P_\theta)$，**$P_\theta$ 真正自伴**，其谱为纯离散实谱 $\sigma(P_\theta) = \{2\pi k + \theta \mid k \in \mathbb{Z}\}$，对应标准正交特征基 $e_k(x) = e^{i(2\pi k + \theta)x}$（物理上对应穿过量子圆环的 Aharonov–Bohm 磁通相位 $\theta$！）。
-> 4. **半直线上的绝境**：若换成 $L^2(0, +\infty)$ 上 $\mathcal{D}(P_0) = \{u \in H^1(0,\infty) \mid u(0) = 0\}$，则 $P_0$ 对称却**不存在任何自伴扩张**（因下方 von Neumann 亏指数 $n_+ = 1 \neq 0 = n_-$）！
+>     边界项为零当且仅当 $\overline{v(1)} e^{i\theta} u(0) = \overline{v(0)} u(0)$ 对一切 $u(0)\in\mathbb{C}$ 成立，即 $v(1) = e^{i\theta} v(0)$。于是 $\mathcal{D}(P_\theta^*) = \mathcal{D}(P_\theta)$，**$P_\theta$ 真正自伴**，其谱为纯离散实谱 $\sigma(P_\theta) = \{2\pi k + \theta \mid k \in \mathbb{Z}\}$，对应标准正交特征基 $e_k(x) = e^{i(2\pi k + \theta)x}$（物理上对应穿过量子圆环的 Aharonov–Bohm 磁通相位 $\theta$）。
+> 4. **半直线上的情形**：若换成 $L^2(0, +\infty)$ 上 $\mathcal{D}(P_0) = \{u \in H^1(0,\infty) \mid u(0) = 0\}$，则 $P_0$ 对称却**不存在任何自伴扩张**（因下方 von Neumann 亏指数 $n_+ = 1 \neq 0 = n_-$）。
 
 ### 12.4.5 自伴基本判准与 von Neumann 亏指数理论
 
@@ -262,7 +262,7 @@ $$
 (T^* + iI)y = (T + iI)x + 2i\,\phi_+.
 $$
 
-  因 $\phi_+ \in \mathcal{K}_+ = \ker(T^* - iI)$ 满足 $T^*\phi_+ = i\phi_+$，故 $(T^* + iI)\phi_+ = 2i\,\phi_+$。令 $\phi_- \coloneqq y - x - \phi_+$，立即算得 $(T^* + iI)\phi_- = (T^* + iI)y - (T + iI)x - 2i\,\phi_+ = 0$，即 $\phi_- \in \ker(T^* + iI) = \mathcal{K}_-$！从而 $y = x + \phi_+ + \phi_-$。再按图像内积 $\langle u, v\rangle_{T^*} \coloneqq \langle u, v\rangle + \langle T^* u, T^* v\rangle$ 直接校验正交性：由 $\langle (T\pm iI)x, \phi_\pm\rangle = 0$ 知 $\langle Tx, \phi_\pm\rangle = \pm i\langle x, \phi_\pm\rangle$，故 $\langle x, \phi_\pm\rangle_{T^*} = \langle x, \phi_\pm\rangle \pm i\langle Tx, \phi_\pm\rangle = 0$，且 $\langle \phi_+, \phi_-\rangle_{T^*} = \langle \phi_+, \phi_-\rangle + \langle i\phi_+, -i\phi_-\rangle = 0$，直和唯一性随之成立。
+  因 $\phi_+ \in \mathcal{K}_+ = \ker(T^* - iI)$ 满足 $T^*\phi_+ = i\phi_+$，故 $(T^* + iI)\phi_+ = 2i\,\phi_+$。令 $\phi_- \coloneqq y - x - \phi_+$，立即算得 $(T^* + iI)\phi_- = (T^* + iI)y - (T + iI)x - 2i\,\phi_+ = 0$，即 $\phi_- \in \ker(T^* + iI) = \mathcal{K}_-$。从而 $y = x + \phi_+ + \phi_-$。再按图像内积 $\langle u, v\rangle_{T^*} \coloneqq \langle u, v\rangle + \langle T^* u, T^* v\rangle$ 直接校验正交性：由 $\langle (T\pm iI)x, \phi_\pm\rangle = 0$ 知 $\langle Tx, \phi_\pm\rangle = \pm i\langle x, \phi_\pm\rangle$，故 $\langle x, \phi_\pm\rangle_{T^*} = \langle x, \phi_\pm\rangle \pm i\langle Tx, \phi_\pm\rangle = 0$，且 $\langle \phi_+, \phi_-\rangle_{T^*} = \langle \phi_+, \phi_-\rangle + \langle i\phi_+, -i\phi_-\rangle = 0$，直和唯一性随之成立。
 
   **(3)** 任意 $y_j = x_j + \phi_{+,j} + \phi_{-,j} \in \mathcal{D}(T^*)$ 的对称边界面积型经由 (2) 精确算得
   
@@ -273,9 +273,9 @@ $$
 \end{aligned}
 $$
 
-  因此扩张 $T \subseteq S \subseteq T^*$ 对称，当且仅当 $\mathcal{D}(S)/\mathcal{D}(T)$ 是部分等距 $U : \mathcal{K}_+ \to \mathcal{K}_-$ 的图像；而 $S = S^*$ 极大自伴当且仅当 $U$ 为满射酉同构 $\mathcal{K}_+ \xrightarrow{\sim} \mathcal{K}_-$（故 $n_+ = n_-$）。 $\blacksquare$
+  因此扩张 $T \subseteq S \subseteq T^*$ 对称，当且仅当 $\mathcal{D}(S)/\mathcal{D}(T)$ 是从某子空间 $\mathcal{D}(U) \subseteq \mathcal{K}_+$ 到 $\mathcal{K}_-$ 的等距线性映射 $U$ 的图像；而 $S = S^*$ 自伴当且仅当 $\mathcal{D}(U) = \mathcal{K}_+$ 且 $U$ 为满射酉同构 $\mathcal{K}_+ \xrightarrow{\sim} \mathcal{K}_-$（故 $n_+ = n_-$）。 $\blacksquare$
 
-回看动量陷阱立刻豁然开朗：在 $(0, 1)$ 上，$-i v' = \pm i v \implies v_\pm(x) = e^{\mp x} \in L^2(0,1)$，故 $n_+ = n_- = 1$，全部自伴扩张被酉群 $U(1) = \{e^{i\theta}\}$ 参数化，恰为 $P_\theta$ 族！而在半直线 $(0, \infty)$ 上，$e^{-x} \in L^2(0,\infty)$ 但 $e^{+x} \notin L^2(0,\infty)$，故 $n_+ = 1 \neq 0 = n_-$，宣判无任何自伴扩张！
+回看上述动量算子例即可得到统一解释：在 $(0, 1)$ 上，$-i v' = \pm i v \implies v_\pm(x) = e^{\mp x} \in L^2(0,1)$，故 $n_+ = n_- = 1$，全部自伴扩张被酉群 $U(1) = \{e^{i\theta}\}$ 参数化，恰为 $P_\theta$ 族。而在半直线 $(0, \infty)$ 上，$e^{-x} \in L^2(0,\infty)$ 但 $e^{+x} \notin L^2(0,\infty)$，故 $n_+ = 1 \neq 0 = n_-$，故不存在任何自伴扩张。
 
 ## 12.3 谱分解、投影值测度与 Stone 酉群定理
 
@@ -294,9 +294,9 @@ $$
 > 2. **连续谱** $\sigma_c(T) = \{\lambda \in \mathbb{C} \mid T - \lambda I \text{ 单射，值域稠密但非全空间 } H\}$；
 > 3. **剩余谱** $\sigma_r(T) = \{\lambda \in \mathbb{C} \mid T - \lambda I \text{ 单射，值域在 } H \text{ 中不稠密}\}$。
 
-预解算子满足**第一预解恒等式** $R_\lambda(T) - R_\mu(T) = (\lambda - \mu) R_\lambda(T) R_\mu(T)$，故 $\lambda \mapsto R_\lambda(T)$ 在开集 $\rho(T)$ 上全纯。与有界算子（第 13 章，谱必非空紧）截然不同，无界闭算子的谱可以是无界闭集、整个复平面 $\mathbb{C}$，甚至**空集**（例如 $L^2(0,1)$ 上 $Tf = f'$ 配初值条件 $f(0) = 0$，其预解即 Volterra 积分算子，对一切 $\lambda \in \mathbb{C}$ 均有界存在！）。然而一旦 $T$ 自伴，谱立即高度收敛到实轴：
+预解算子满足**第一预解恒等式** $R_\lambda(T) - R_\mu(T) = (\lambda - \mu) R_\lambda(T) R_\mu(T)$，故 $\lambda \mapsto R_\lambda(T)$ 在开集 $\rho(T)$ 上全纯。与有界算子（第 13 章，谱必非空紧）截然不同，无界闭算子的谱可以是无界闭集、整个复平面 $\mathbb{C}$，甚至**空集**（例如 $L^2(0,1)$ 上 $Tf = f'$ 配初值条件 $f(0) = 0$，其预解即 Volterra 积分算子，对一切 $\lambda \in \mathbb{C}$ 均有界存在）。相比之下，自伴算子的谱必然落在实轴上：
 
-> [!IMPORTANT] 命题 12.11（自伴算子谱的刚性）
+> [!IMPORTANT] 命题 12.11（自伴算子谱的基本性质）
 > 设 $(T, \mathcal{D}(T))$ 为自伴算子。则：
 >
 > 1. $\sigma(T) \subseteq \mathbb{R}$，且对任意 $\lambda \in \mathbb{C} \setminus \mathbb{R}$ 有预解界 $\|R_\lambda(T)\| \le |\operatorname{Im}\lambda|^{-1}$；
@@ -307,7 +307,7 @@ $$
 
 ### 12.4.7 投影值测度与无界自伴算子谱测度定理
 
-当自伴算子存在连续谱（如位置算子 $(Q\psi)(x) = x\psi(x)$ 根本没有特征函数！）时，有限和 $\sum \lambda_k P_k$ 必须升级为关于**投影值测度**的 Lebesgue 风格积分。
+当自伴算子存在连续谱（如位置算子 $(Q\psi)(x) = x\psi(x)$ 不存在特征函数）时，有限和 $\sum \lambda_k P_k$ 必须升级为关于**投影值测度**的 Lebesgue 风格积分。
 
 > [!NOTE] 定义 12.12（投影值测度（PVM））
 > 设 $\mathcal{B}(\mathbb{R})$ 为 $\mathbb{R}$ 的 Borel $\sigma$-代数。映射 $E : \mathcal{B}(\mathbb{R}) \to \mathcal{B}(H)$ 称为**投影值测度（projection-valued measure, PVM）**，若：
@@ -346,7 +346,7 @@ $$
 U \coloneqq (T - iI)(T + iI)^{-1} \in \mathcal{B}(H).
 $$
 
-  由等距关系 (第 12.2.2 节)，对任意 $y = (T + iI)x \in H$ 有 $\|Uy\|^2 = \|(T - iI)x\|^2 = \|Tx\|^2 + \|x\|^2 = \|(T + iI)x\|^2 = \|y\|^2$，且 $U$ 满射到 $\operatorname{ran}(T - iI) = H$，故 $U$ 是**酉算子**（$U^* U = U U^* = I$）！同时 $I - U = 2i(T + iI)^{-1}$ 单射（即 $1 \notin \sigma_p(U)$）且值域为 $\mathcal{D}(T)$，反解立得
+  由等距关系 (第 12.2.2 节)，对任意 $y = (T + iI)x \in H$ 有 $\|Uy\|^2 = \|(T - iI)x\|^2 = \|Tx\|^2 + \|x\|^2 = \|(T + iI)x\|^2 = \|y\|^2$，且 $U$ 满射到 $\operatorname{ran}(T - iI) = H$，故 $U$ 是**酉算子**（$U^* U = U U^* = I$）。同时 $I - U = 2i(T + iI)^{-1}$ 单射（即 $1 \notin \sigma_p(U)$）且值域为 $\mathcal{D}(T)$，反解立得
   
 $$
 T = i(I + U)(I - U)^{-1} \qquad \text{于 } \mathcal{D}(T) = \operatorname{ran}(I - U).
@@ -354,11 +354,11 @@ $$
 
   **第二步（有界酉算子的谱测度）**：在 $\mathcal{B}(H)$ 中考虑由 $I, U, U^*$ 生成的交换 $C^*$-代数 $C^*(I, U)$。由第 13 章交换 Gelfand–Naimark 定理（定理 13.3 与推论 13.4），连续函数演算给出等距 $*$-同构 $C(\sigma(U)) \xrightarrow{\sim} C^*(I, U)$（$\sigma(U) \subseteq S^1$）。对任意 $x, y \in H$，有界泛函 $g \mapsto \langle x, g(U)y\rangle$ 由第 5 章 Riesz–Markov 表示定理唯一对应 $S^1$ 上复正则 Borel 测度 $\nu_{x,y}$；再对有界 Borel 函数 $h$ 定义有界半双线性型 $B_h(x, y) = \int_{S^1} h(z)\,\mathrm{d}\nu_{x,y}(z)$，经 Riesz 表示（定理 12.2）即得投影值测度 $E_U(\Omega) \coloneqq \mathbf{1}_\Omega(U)$，满足 $U = \int_{S^1} z\,\mathrm{d} E_U(z)$ 且因 $1 \notin \sigma_p(U)$ 故 $E_U(\{1\}) = 0$。
 
-  **第三步（经 Möbius 映射拉回至实轴）**：映射 $\kappa : \mathbb{R} \xrightarrow{\sim} S^1 \setminus \{1\},\; \kappa(\lambda) = \frac{\lambda - i}{\lambda + i}$ 是同胚，逆映射 $\kappa^{-1}(z) = i\frac{1+z}{1-z}$。定义拉回 PVM：$E(\Delta) \coloneqq E_U(\kappa(\Delta))$（$\Delta \in \mathcal{B}(\mathbb{R})$）。检验 $T = i(I + U)(I - U)^{-1} = \int_{S^1\setminus\{1\}} \kappa^{-1}(z)\,\mathrm{d} E_U(z) = \int_\mathbb{R} \lambda\,\mathrm{d} E(\lambda)$ 及其精确定义域（$x \in \operatorname{ran}(I - U) \iff \int |1-z|^{-2}\,\mathrm{d}\|E_U(z)x\|^2 < \infty \iff \int (1 + \lambda^2)\,\mathrm{d}\|E(\lambda)x\|^2 < \infty$），唯一性则由实轴上预解式 $R_z(T) = \int (\lambda - z)^{-1}\,\mathrm{d} E(\lambda)$ 经 Stieltjes 反演唯一决定测度 $\mu_x$ 保证。 $\blacksquare$
+  **第三步（经 Möbius 映射拉回至实轴）**：映射 $\kappa : \mathbb{R} \xrightarrow{\sim} S^1 \setminus \{1\},\; \kappa(\lambda) = \frac{\lambda - i}{\lambda + i}$ 是同胚，逆映射 $\kappa^{-1}(z) = i\frac{1+z}{1-z}$。定义拉回 PVM：$E(\Delta) \coloneqq E_U(\kappa(\Delta))$（$\Delta \in \mathcal{B}(\mathbb{R})$）。检验 $T = i(I + U)(I - U)^{-1} = \int_{S^1\setminus\{1\}} \kappa^{-1}(z)\,\mathrm{d} E_U(z) = \int_\mathbb{R} \lambda\,\mathrm{d} E(\lambda)$ 及其精确定义域（$x \in \operatorname{ran}(I - U) \iff \int |1-z|^{-2}\,\mathrm{d}\|E_U(z)x\|^2 < \infty \iff \int (1 + \lambda^2)\,\mathrm{d}\|E(\lambda)x\|^2 < \infty$），唯一性则由预解式 $R_z(T) = \int_\mathbb{R} (\lambda - z)^{-1}\,\mathrm{d} E(\lambda)$（$z \in \mathbb{C} \setminus \mathbb{R}$）经 Stieltjes 反演唯一决定测度 $\mu_x$ 保证。 $\blacksquare$
 
 ### 12.4.8 Stone 单参数强连续酉群定理与量子演化
 
-在量子力学中，孤立系统的态矢量 $\psi(t) \in H$ 随时间的演化必须保持总概率 $\|\psi(t)\|^2 = \|\psi(0)\|^2$ 守恒并满足时间平移不变性——这恰好定义了一个**单参数强连续酉群**。Stone 定理揭示了它与自伴哈密顿算子之间铁板钉钉的一一对应：
+在量子力学中，孤立系统的态矢量 $\psi(t) \in H$ 随时间的演化必须保持总概率 $\|\psi(t)\|^2 = \|\psi(0)\|^2$ 守恒并满足时间平移不变性——这恰好定义了一个**单参数强连续酉群**。Stone 定理给出了它与自伴哈密顿算子之间的严格一一对应：
 
 > [!IMPORTANT] 定理 12.14（Stone 单参数强连续酉群定理）
 > 称一族酉算子 $\{U(t)\}_{t \in \mathbb{R}} \subseteq \mathcal{B}(H)$ 为**单参数强连续酉群**，若满足 $U(0) = I$、$U(t + s) = U(t) U(s)$（$\forall t, s \in \mathbb{R}$），且对每个 $x \in H$ 映射 $t \mapsto U(t)x$ 强连续。
@@ -392,7 +392,7 @@ $$
 \end{aligned}
 $$
 
-  故 $x_\tau \in \mathcal{D}(A)$，从而 $\mathcal{D}(A)$ 在 $H$ 中稠密！显然 $U(t)\mathcal{D}(A) = \mathcal{D}(A)$ 且 $U(t)Ax = A U(t)x$；对任意 $x, y \in \mathcal{D}(A)$，由酉性 $\langle U(t)y, x\rangle = \langle y, U(-t)x\rangle$ 在 $t = 0$ 求导得 $\langle -iAy, x\rangle = \langle y, iAx\rangle$，即 $\langle Ay, x\rangle = \langle y, Ax\rangle$，故 $A$ 对称。
+  故 $x_\tau \in \mathcal{D}(A)$，从而 $\mathcal{D}(A)$ 在 $H$ 中稠密。显然 $U(t)\mathcal{D}(A) = \mathcal{D}(A)$ 且 $U(t)Ax = A U(t)x$；对任意 $x, y \in \mathcal{D}(A)$，由酉性 $\langle U(t)y, x\rangle = \langle y, U(-t)x\rangle$ 在 $t = 0$ 求导得 $\langle -iAy, x\rangle = \langle y, iAx\rangle$，即 $\langle Ay, x\rangle = \langle y, Ax\rangle$，故 $A$ 对称。
 
   *第二步（证明本质自伴）*：取任意 $\phi \in \ker(A^* \mp iI)$（即 $A^*\phi = \pm i\phi$）。对一切 $x \in \mathcal{D}(A)$，定义标量函数 $f(t) \coloneqq \langle \phi, U(t)x\rangle$，求导得
   
@@ -404,7 +404,7 @@ f'(t) &= \langle \phi, -i A U(t)x\rangle
 \end{aligned}
 $$
 
-  解得 $f(t) = e^{\mp t} f(0)$。但 $|f(t)| \le \|\phi\|\,\|U(t)x\| = \|\phi\|\,\|x\|$ 对全部 $t \in \mathbb{R}$ 一致有界，指数项却在 $t \to \mp\infty$ 时无界爆炸，迫使 $f(0) = \langle \phi, x\rangle = 0$！由 $\mathcal{D}(A)$ 稠密即 $\phi = 0$，故 $n_\pm(A) = 0$，$A$ 本质自伴。
+  解得 $f(t) = e^{\mp t} f(0)$。但 $|f(t)| \le \|\phi\|\,\|U(t)x\| = \|\phi\|\,\|x\|$ 对全部 $t \in \mathbb{R}$ 一致有界，而指数项在 $t \to \mp\infty$ 时无界增长，迫使 $f(0) = \langle \phi, x\rangle = 0$。由 $\mathcal{D}(A)$ 稠密即 $\phi = 0$，故 $n_\pm(A) = 0$，$A$ 本质自伴。
 
   *第三步（唯一等同于 $e^{-it\overline{A}}$）*：记 $V(t) \coloneqq e^{-it\overline{A}}$。对任意 $x \in \mathcal{D}(A)$，记差轨 $\psi(t) \coloneqq (U(t) - V(t))x \in \mathcal{D}(\overline{A})$。由 (1) 知 $\psi'(t) = -i\overline{A}\psi(t)$，故由 $\overline{A}$ 对称性算得
   
@@ -412,17 +412,17 @@ $$
 \frac{\mathrm{d}}{\mathrm{d} t}\|\psi(t)\|^2 = 2\operatorname{Re}\langle \psi(t), -i\overline{A}\psi(t)\rangle = 0.
 $$
 
-  因 $\psi(0) = 0$，立得 $\psi(t) \equiv 0$，由 $\mathcal{D}(A)$ 稠密即 $U(t) = V(t)$；再对照 (1) 中 $V(t)$ 的精确生成元恰为 $\overline{A}$，得 $A = \overline{A}$ 本身即为自伴算子！ $\blacksquare$
+  因 $\psi(0) = 0$，立得 $\psi(t) \equiv 0$，由 $\mathcal{D}(A)$ 稠密即 $U(t) = V(t)$；再对照 (1) 中 $V(t)$ 的精确生成元恰为 $\overline{A}$，得 $A = \overline{A}$ 本身即为自伴算子。 $\blacksquare$
 
 在量子力学中，Stone 定理为含时 Schrödinger 方程 $i\partial_t \psi(t) = H\psi(t)$（$\hbar = 1$）确立了全局适定性：只要哈密顿算子 $H$ 自伴，酉群 $e^{-itH}$ 就保证概率守恒与能量期望 $\langle \psi(t), H\psi(t)\rangle = \langle \psi_0, H\psi_0\rangle$ 守恒。将酉群推广为非自伴耗散压缩半群 $e^{tA}$（$t \ge 0$），便是第 16.3 节抛物方程的 **Hille–Yosida 半群理论**。
 
-## 12.4 数值镜像：非正规伪谱炸裂与离散 Schrödinger 演化
+## 12.4 数值镜像：非正规伪谱放大与离散 Schrödinger 演化
 
 ——
 
-#### 数值与代码镜像：Python / NumPy / SciPy：非正规算子伪谱炸裂与 1D 量子谐振子酉演化
+#### 数值与代码镜像：Python / NumPy / SciPy：非正规算子伪谱与 1D 量子谐振子酉演化
 
-对于正规（特别是自伴）算子 $H$，预解范数严格服从 $\|(zI - H)^{-1}\|_2 = 1/\operatorname{dist}(z, \sigma(H))$，谱对微扰绝对稳定；但一旦失去正规性，仅靠特征值就会造成灾难性误判——必须监测**$\varepsilon$-伪谱** $\sigma_\varepsilon(A) = \{z \in \mathbb{C} \mid \|(zI - A)^{-1}\|_2 \ge \varepsilon^{-1}\}$！下方脚本对比：(1) 非正规上三角 Toeplitz 矩阵 $A_N$（全部特征值皆为 $0$！）在固定点 $z = 0.7$ 处的预解范数随维数 $N$ 指数炸裂，仅 $10^{-8}$ 的角点微扰就把特征值甩出近 $1.0$，与对称化矩阵 $H_N$ 形成强烈反差；(2) 一维离散量子谐振子 $H = -\frac{1}{2}\Delta_h + \frac{1}{2}x^2$ 的谱分解与 Stone 酉演化 $e^{-itH}\psi_0$，检验能级 $E_n = n + \frac{1}{2}$、概率守恒与 Ehrenfest 质心振荡 $\langle x\rangle(t) = 1.5\cos t$。
+对于正规（特别是自伴）算子 $H$，预解范数严格服从 $\|(zI - H)^{-1}\|_2 = 1/\operatorname{dist}(z, \sigma(H))$，谱对微扰绝对稳定；但一旦失去正规性，仅靠特征值可能产生严重误判，需要考察**$\varepsilon$-伪谱** $\sigma_\varepsilon(A) = \{z \in \mathbb{C} \mid \|(zI - A)^{-1}\|_2 \ge \varepsilon^{-1}\}$。下方脚本对比：(1) 非正规上三角 Toeplitz 矩阵 $A_N$（全部特征值均为 $0$）在固定点 $z = 0.7$ 处的预解范数随维数 $N$ 呈指数增长，仅 $10^{-8}$ 的角点微扰就使特征值偏移至半径近 $1.0$ 处，与对称化矩阵 $H_N$ 形成强烈反差；(2) 一维离散量子谐振子 $H = -\frac{1}{2}\Delta_h + \frac{1}{2}x^2$ 的谱分解与 Stone 酉演化 $e^{-itH}\psi_0$，检验能级 $E_n = n + \frac{1}{2}$、概率守恒与 Ehrenfest 质心振荡 $\langle x\rangle(t) = 1.5\cos t$。
 
 ```python
 import numpy as np
@@ -473,13 +473,13 @@ if __name__ == "__main__":
     demo_schrodinger_evolution()
 ```
 
-  **现象解读**：在非正规实验中，尽管 $A_N$ 的谱仅含单点 $\{0\}$，在距原点 $0.7$ 处的预解范数却从 $N=10$ 时的 $3.70\times 10^2$ 狂飙至 $N=40$ 时的 $2.38\times 10^{10}$、$N=60$ 时的 $3.82\times 10^{15}$；区区 $10^{-8}$ 的左下角微扰便将 $N=60$ 的特征值轰出至半径 $0.9947$！而 Hermite 对称矩阵 $H_N$ 在所有维数下均满足 $\|R_z(H_N)\|_2 = 1/\operatorname{dist}(z, \sigma(H_N))$ 毫无偏差（警示流体转捩与非正规算子稳定性分析中，伪谱远比特征值关键）。在谐振子实验中，前四能级精确逼近 $0.5, 1.5, 2.5, 3.5$（误差仅 $O(h^2)$），酉演化全程将总概率 $\|\psi(t)\|_2^2$ 保持在 $1.000000000000002$（机器精度），波包质心 $\langle x\rangle$ 在 $t = \pi/2, \pi, 2\pi$ 处精准复现简谐振荡 $0.0040, -1.5000, +1.4999$。
+  **现象解读**：在非正规实验中，尽管 $A_N$ 的谱仅含单点 $\{0\}$，在距原点 $0.7$ 处的预解范数却从 $N=10$ 时的 $3.70\times 10^2$ 增至 $N=40$ 时的 $2.38\times 10^{10}$ 与 $N=60$ 时的 $3.82\times 10^{15}$；仅 $10^{-8}$ 的左下角微扰便使 $N=60$ 的特征值移至半径 $0.9947$ 处。而 Hermite 对称矩阵 $H_N$ 在所有维数下均满足 $\|R_z(H_N)\|_2 = 1/\operatorname{dist}(z, \sigma(H_N))$ 毫无偏差（警示流体转捩与非正规算子稳定性分析中，伪谱远比特征值关键）。在谐振子实验中，前四能级精确逼近 $0.5, 1.5, 2.5, 3.5$（误差仅 $O(h^2)$），酉演化全程将总概率 $\|\psi(t)\|_2^2$ 保持在 $1.000000000000002$（机器精度），波包质心 $\langle x\rangle$ 在 $t = \pi/2, \pi, 2\pi$ 处精准复现简谐振荡 $0.0040, -1.5000, +1.4999$。
 
 ——
 
-> [!NOTE] 多维视角贯通：Hilbert 几何、指标与量子谱引擎
+> [!NOTE] 知识脉络与跨章联系：Hilbert 空间、指标与谱理论
 > - **几何与拓扑接口**：平行四边形法则奠定正交投影与 Riesz 自对偶；Fredholm 指标 $\operatorname{ind}(T) = \dim\ker T - \dim\operatorname{coker} T$ 把无穷维线性算子的可解性亏损提炼为同伦/紧扰动不变量，直供第 18 章参量构造与**卷四·第 19 章 Atiyah–Singer 指标定理**。
-> - **无界算子防线**：对称远不等于自伴！定义域边界条件直接决定物理可观测量是否存在实谱，von Neumann 亏指数 $n_\pm$ 给出了所有自伴扩张的完整酉分类。
+> - **无界算子的定义域**：对称不等于自伴。定义域边界条件直接决定物理可观测量是否存在实谱，von Neumann 亏指数 $n_\pm$ 给出了所有自伴扩张的完整酉分类。
 > - **谱测度与演化统一**：Cayley 变换把无界自伴算子拉回有界酉算子（衔接第 13 章 Gelfand–Naimark 连续函数演算与第 5 章 Riesz–Markov 测度），进而通过 Stone 定理使“自伴哈密顿算子”与“守恒量子时间演化群”彻底等价。
 
 ## 本章习题
@@ -498,7 +498,7 @@ $$
     在算子范数意义下收敛（由此立得每个紧算子都是有限秩算子的范数极限）。
 4. **12.4** **[进阶]** 
     在 $H = L^2(\mathbb{R})$ 上考察**位置算子** $(Q\psi)(x) = x\psi(x)$，其定义域为 $\mathcal{D}(Q) = \{\psi \in L^2(\mathbb{R}) \mid x\psi \in L^2(\mathbb{R})\}$。
-    (a) 证明 $Q$ 是自伴算子，具有纯连续谱 $\sigma(Q) = \sigma_c(Q) = \mathbb{R}$（无任何特征值！），并显式写出其投影值测度 $E(\Delta)$ 与 Stone 酉群 $e^{-itQ}$。
+    (a) 证明 $Q$ 是自伴算子，具有纯连续谱 $\sigma(Q) = \sigma_c(Q) = \mathbb{R}$（无特征值），并显式写出其投影值测度 $E(\Delta)$ 与 Stone 酉群 $e^{-itQ}$。
     (b) 借助第 9 章 Plancherel 酉 Fourier 变换 $\widehat{\psi}(\xi) = \int_\mathbb{R} \psi(x) e^{-2\pi i x \xi}\,\mathrm{d} x$，证明动量算子 $P = -i\frac{\mathrm{d}}{\mathrm{d} x}$（定义于一维 Sobolev 空间 $H^1(\mathbb{R})$）酉等价于乘法算子 $2\pi Q$，从而 $P$ 自伴且 $\sigma(P) = \sigma_c(P) = \mathbb{R}$。
 5. **12.5** **[挑战]** 
     （**Kato–Rellich 微扰定理**）设 $(A, \mathcal{D}(A))$ 自伴，$(B, \mathcal{D}(B))$ 对称且满足 $\mathcal{D}(A) \subseteq \mathcal{D}(B)$ 与相对有界估计：存在常数 $0 \le a < 1$ 与 $b \ge 0$，使对一切 $x \in \mathcal{D}(A)$ 有
@@ -507,7 +507,7 @@ $$
 \|Bx\| \le a\,\|Ax\| + b\,\|x\|.
 $$
 
-    证明：和算子 $A + B$ 定义于 $\mathcal{D}(A)$ 上仍是**自伴算子**！（提示：对充分大的 $\mu > 0$，利用 $\|(A \pm i\mu I)x\|^2 = \|Ax\|^2 + \mu^2\|x\|^2$ 证 $\|B(A \pm i\mu I)^{-1}\| < 1$，再结合 Neumann 级数引理 3.10 推出 $\operatorname{ran}(A + B \pm i\mu I) = H$。）
+    证明：和算子 $A + B$ 定义于 $\mathcal{D}(A)$ 上仍是**自伴算子**。（提示：对充分大的 $\mu > 0$，利用 $\|(A \pm i\mu I)x\|^2 = \|Ax\|^2 + \mu^2\|x\|^2$ 证 $\|B(A \pm i\mu I)^{-1}\| < 1$，再结合 Neumann 级数引理 3.10 推出 $\operatorname{ran}(A + B \pm i\mu I) = H$。）
 6. **12.6** **[编程]** 
     编写 Python 脚本完成以下两项实验：
     (a) 离散化 $(0, 1)$ 上一维 Dirichlet 边值问题 $-u'' = f$ 的紧自伴 Green 积分算子 $(Kf)(x) = \int_0^1 (\min(x,y) - xy)f(y)\,\mathrm{d} y$（采用 $M = 200$ 个中点求积节点），数值求其前 $5$ 个最大特征值并与解析精确值 $\lambda_k = (k\pi)^{-2}$ 对比相对误差；

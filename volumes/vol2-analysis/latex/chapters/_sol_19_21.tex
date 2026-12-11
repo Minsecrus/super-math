@@ -14,15 +14,15 @@
 \end{solution}
 
 \begin{solution}[19.2]
-  设 $t \ge 0$，在复上半平面沿半圆围道 $[-R, R] \cup \{Re^{i\theta} \mid \theta \in [0, \pi]\}$ 积分 $g(z) = \frac{e^{itz}}{\pi(z^2 + 1)}$。围道内仅有单极点 $z = i$，其留数为 $\operatorname{Res}_{z=i} g(z) = \frac{e^{it\cdot i}}{\pi(2i)} = \frac{e^{-t}}{2\pi i}$。由 Jordan 引理，当 $R \to \infty$ 时半圆弧积分趋于 $0$，留数定理给出
+  对 $t = 0$，显然 $\varphi_X(0) = 1$。设 $t > 0$，在复上半平面沿半圆围道 $[-R, R] \cup \{Re^{i\theta} \mid \theta \in [0, \pi]\}$ 积分 $g(z) = \frac{e^{itz}}{\pi(z^2 + 1)}$。围道内仅有单极点 $z = i$，其留数为 $\operatorname{Res}_{z=i} g(z) = \frac{e^{it\cdot i}}{\pi(2i)} = \frac{e^{-t}}{2\pi i}$。由 Jordan 引理，当 $R \to \infty$ 时半圆弧积分趋于 $0$，留数定理给出
   \[
-    \varphi_X(t) = \int_{-\infty}^{\infty} \frac{e^{itx}}{\pi(1 + x^2)}\,\dd x = 2\pi i \cdot \frac{e^{-t}}{2\pi i} = e^{-t}, \qquad t \ge 0.
+    \varphi_X(t) = \int_{-\infty}^{\infty} \frac{e^{itx}}{\pi(1 + x^2)}\,\dd x = 2\pi i \cdot \frac{e^{-t}}{2\pi i} = e^{-t}, \qquad t > 0.
   \]
   因 $f$ 偶对称，$\varphi_X(-t) = \varphi_X(t)$，故对一切 $t \in \R$ 均有 $\varphi_X(t) = e^{-|t|}$。若 $X_1, \dots, X_n$ 独立同分布于标准 Cauchy，则样本均值 $\bar{X}_n = \frac{1}{n}\sum_{k=1}^n X_k$ 的特征函数为
   \[
     \varphi_{\bar{X}_n}(t) = \prod_{k=1}^n \varphi_{X_k}\!\left(\frac{t}{n}\right) = \bigl(e^{-|t|/n}\bigr)^n = e^{-|t|} = \varphi_{X_1}(t).
   \]
-  由特征函数唯一性知 $\bar{X}_n \stackrel{d}{=} X_1$（分布随 $n$ 丝毫不收缩），故 $\bar{X}_n$ 不依概率收敛于任何常数，大数定律彻底失效（对应 $\E|X_1| = \infty$）。
+  由特征函数唯一性知 $\bar{X}_n \stackrel{d}{=} X_1$（分布不随 $n$ 收缩），故 $\bar{X}_n$ 不依概率收敛于任何常数，大数定律失效（对应 $\E|X_1| = \infty$）。
 \end{solution}
 
 \begin{solution}[19.3]
@@ -43,7 +43,7 @@
   \[
     I''(a) = \theta'(a) = \frac{1}{\Lambda''(\theta(a))} \implies I''(\mu) = \frac{1}{\Lambda''(0)} = \frac{1}{\sigma^2}.
   \]
-  从而当 $a = \mu + \frac{x}{\sqrt{n}}$ 时，$e^{-n I(a)} \approx \exp\bigl(-n \cdot \frac{1}{2\sigma^2}\frac{x^2}{n}\bigr) = e^{-x^2/(2\sigma^2)}$，精确退化为中心极限定理的高斯尾部！
+  从而当 $a = \mu + \frac{x}{\sqrt{n}}$ 时，$e^{-n I(a)} \approx \exp\bigl(-n \cdot \frac{1}{2\sigma^2}\frac{x^2}{n}\bigr) = e^{-x^2/(2\sigma^2)}$，精确退化为中心极限定理的高斯尾部。
 \end{solution}
 
 \begin{solution}[19.4]
@@ -51,7 +51,7 @@
   \[
     c_k = \int_\T f(x + \alpha) e^{-2\pi i k x}\,\dd x = e^{2\pi i k \alpha} c_k \implies \bigl(1 - e^{2\pi i k\alpha}\bigr) c_k = 0, \quad \forall k \in \Z.
   \]
-  因 $\alpha \notin \Q$，对一切 $k \neq 0$ 均有 $k\alpha \notin \Z$，故 $1 - e^{2\pi i k\alpha} \neq 0$，迫使 $c_k = 0$（$\forall k \neq 0$）！由 Parseval 恒等式知 $f = c_0$ 几乎处处为常数。因 $f = \mathbf{1}_A$ 只取 $0$ 或 $1$，必有 $\mu(A) \in \{0, 1\}$，即 $T_\alpha$ 遍历。
+  因 $\alpha \notin \Q$，对一切 $k \neq 0$ 均有 $k\alpha \notin \Z$，故 $1 - e^{2\pi i k\alpha} \neq 0$，迫使 $c_k = 0$（$\forall k \neq 0$）。由 Parseval 恒等式知 $f = c_0$ 几乎处处为常数。因 $f = \mathbf{1}_A$ 只取 $0$ 或 $1$，必有 $\mu(A) \in \{0, 1\}$，即 $T_\alpha$ 遍历。
 
   \textbf{(b) 非强混合性}：由 Dirichlet 逼近定理（或鸽巢原理），存在严格递增正整数列 $n_k \to \infty$ 使 $d_\T(n_k \alpha, 0) \to 0$。取区间 $A = [0, 1/2) \subset \T$，则 $\mu(A) = 1/2$，但因 $T_\alpha^{-n_k} A = [0 - n_k\alpha, 1/2 - n_k\alpha) \bmod 1$ 与 $A$ 的对称差测度趋于 $0$，立得
   \[
@@ -65,9 +65,9 @@
   \[
     \langle e_k \circ T^n, e_\ell \rangle = \delta_{2^n k,\, \ell}.
   \]
-  若 $k = 0$，上式恒等于 $\delta_{0, \ell} = \langle 1, 1\rangle \langle 1, e_\ell\rangle$；若 $k \neq 0$，由于 $|2^n k| \to \infty$，对一切充分大的 $n$ 必有 $2^n k \neq \ell$，故 $\langle e_k \circ T^n, e_\ell\rangle = 0 = \langle e_k, 1\rangle \langle 1, e_\ell\rangle$！因三角多项式在 $L^2([0, 1))$ 中稠密且 $f \mapsto f \circ T^n$ 为等距算子，三角不等式立得对一切 $f, g \in L^2$ 均有 $\langle f \circ T^n, g\rangle \to \langle f, 1\rangle \langle 1, g\rangle$（取 $f = \mathbf{1}_A, g = \mathbf{1}_B$ 即 $\lambda(T^{-n}A \cap B) \to \lambda(A)\lambda(B)$，故强混合）。若 $A$ 为 $T$-不变集，取 $B = A$ 得 $\lambda(A) = \lambda(A)^2 \implies \lambda(A) \in \{0, 1\}$，故 $T$ 遍历！
+  若 $k = 0$，上式恒等于 $\delta_{0, \ell} = \langle 1, 1\rangle \langle 1, e_\ell\rangle$；若 $k \neq 0$，由于 $|2^n k| \to \infty$，对一切充分大的 $n$ 必有 $2^n k \neq \ell$，故 $\langle e_k \circ T^n, e_\ell\rangle = 0 = \langle e_k, 1\rangle \langle 1, e_\ell\rangle$。因三角多项式在 $L^2([0, 1))$ 中稠密且 $f \mapsto f \circ T^n$ 为等距算子，三角不等式立得对一切 $f, g \in L^2$ 均有 $\langle f \circ T^n, g\rangle \to \langle f, 1\rangle \langle 1, g\rangle$（取 $f = \mathbf{1}_A, g = \mathbf{1}_B$ 即 $\lambda(T^{-n}A \cap B) \to \lambda(A)\lambda(B)$，故强混合）。若 $A$ 为 $T$-不变集，取 $B = A$ 得 $\lambda(A) = \lambda(A)^2 \implies \lambda(A) \in \{0, 1\}$，故 $T$ 遍历。
 
-  \textbf{(b) Borel 正规数定理}：去掉可数个二进有理点（零测集），每个 $x \in [0, 1)$ 具有唯一二进制展开 $x = \sum_{j=1}^\infty \omega_j(x) 2^{-j}$（$\omega_j \in \{0, 1\}$）。二倍映射 $T$ 恰把二进制小数点左移一位，从而第 $n+1$ 位数字精准满足 $\omega_{n+1}(x) = \mathbf{1}_{[1/2, 1)}(T^n x)$！对 $f = \mathbf{1}_{[1/2, 1)} \in L^1([0, 1))$ 应用 Birkhoff 逐点遍历定理（定理~\ref{thm:ch19-birkhoff}），立得对 Lebesgue 几乎所有 $x \in [0, 1)$，
+  \textbf{(b) Borel 正规数定理}：去掉可数个二进有理点（零测集），每个 $x \in [0, 1)$ 具有唯一二进制展开 $x = \sum_{j=1}^\infty \omega_j(x) 2^{-j}$（$\omega_j \in \{0, 1\}$）。二倍映射 $T$ 恰把二进制小数点左移一位，从而第 $n+1$ 位数字满足 $\omega_{n+1}(x) = \mathbf{1}_{[1/2, 1)}(T^n x)$。对 $f = \mathbf{1}_{[1/2, 1)} \in L^1([0, 1))$ 应用 Birkhoff 逐点遍历定理（定理~\ref{thm:ch19-birkhoff}），立得对 Lebesgue 几乎所有 $x \in [0, 1)$，
   \[
     \lim_{n\to\infty} \frac{1}{n}\sum_{j=1}^n \omega_j(x) = \lim_{n\to\infty} \frac{1}{n}\sum_{k=0}^{n-1} f(T^k x) = \int_0^1 \mathbf{1}_{[1/2, 1)}\,\dd\lambda = \frac{1}{2}.
   \]
@@ -117,7 +117,7 @@ if __name__ == "__main__":
     demo_bernoulli_ldp()
     demo_cat_vs_rotation_mixing()
 \end{pythoncode}
-  运行结果显示：对 $\mathrm{Bernoulli}(0.2)$ 于 $a = 0.5$，当 $n = 80$ 时精确尾概率低至 $2.068 \times 10^{-9}$，指数倾移重要抽样给出 $2.102 \times 10^{-9}$，且 Bahadur--Rao 预因子稳步逼近常数（$1.0065 \to 1.0321 \to 1.0470$）；同时，Arnold 猫映射的自相关函数在步数 $k = 1 \dots 6$ 瞬间衰落至零（绝对值 $< 0.003$），而无理旋转的自相关始终在 $[-0.235, 0.180]$ 间持续振荡不衰减。
+  运行结果显示：对 $\mathrm{Bernoulli}(0.2)$ 于 $a = 0.5$，当 $n = 80$ 时精确尾概率低至 $2.068 \times 10^{-9}$，指数倾移重要抽样给出 $2.102 \times 10^{-9}$，且 Bahadur--Rao 预因子稳步逼近常数（$1.0065 \to 1.0321 \to 1.0470$）；同时，Arnold 猫映射的自相关函数在步数 $k = 1 \dots 6$ 迅速衰减至接近零（绝对值 $< 0.003$），而无理旋转的自相关始终在 $[-0.235, 0.180]$ 间持续振荡不衰减。
 \end{solution}
 
 % ============================================================================
@@ -132,7 +132,7 @@ if __name__ == "__main__":
   \[
     \Var(X) = \E\bigl[(X - Y)^2\bigr] + \E\bigl[(Y - \mu)^2\bigr] = \E\bigl[\Var(X \mid \mathcal{G})\bigr] + \Var\bigl(\E[X \mid \mathcal{G}]\bigr).
   \]
-  \textbf{几何意义}：在 Hilbert 空间 $L^2(\Omega, \mathcal{F}, \Prob)$ 中，$Y - \mu$ 是向量 $X - \mu$ 在闭子空间 $L^2(\mathcal{G})$ 上的正交投影，而 $X - Y$ 落在正交补 $L^2(\mathcal{G})^\perp$ 中，故上式正是勾股定理 $\|X - \mu\|_2^2 = \|X - Y\|_2^2 + \|Y - \mu\|_2^2$！
+  \textbf{几何意义}：在 Hilbert 空间 $L^2(\Omega, \mathcal{F}, \Prob)$ 中，$Y - \mu$ 是向量 $X - \mu$ 在闭子空间 $L^2(\mathcal{G})$ 上的正交投影，而 $X - Y$ 落在正交补 $L^2(\mathcal{G})^\perp$ 中，故上式正是勾股定理 $\|X - \mu\|_2^2 = \|X - Y\|_2^2 + \|Y - \mu\|_2^2$。
 \end{solution}
 
 \begin{solution}[20.2]
@@ -150,7 +150,7 @@ if __name__ == "__main__":
   \[
     \E\bigl[Z_n \mid \mathcal{F}_{n-1}\bigr] = Z_{n-1}\,\E[r^{\xi_n} \mid \mathcal{F}_{n-1}] = Z_{n-1}, \qquad Z_0 = 1,
   \]
-  即 $Z_n = r^{S_n}$ 是鞅。对于双边界停时 $\tau$，先证 $\Prob(\tau < \infty) = 1$：在任意连续 $m = a + b$ 步内全取 $+1$ 必越过 $b$，概率 $\ge p^m > 0$，故 $\Prob(\tau > k m) \le (1 - p^m)^k \to 0$（$\tau$ 具指数尾）。再考察停止鞅 $Z_{n \wedge \tau}$：因在停时之前恒有 $-a \le S_{n \wedge \tau} \le b$，故 $|Z_{n \wedge \tau}| \le \max(r^{-a}, r^b) < \infty$ 一致有界！由有界停时可选停时定理（定理~\ref{thm:ch20-optional-stopping}(1)）得 $\E[Z_{n \wedge \tau}] = Z_0 = 1$；令 $n \to \infty$ 并应用控制收敛定理（因一致有界且 $\tau < \infty$ a.s.），得
+  即 $Z_n = r^{S_n}$ 是鞅。对于双边界停时 $\tau$，先证 $\Prob(\tau < \infty) = 1$：在任意连续 $m = a + b$ 步内全取 $+1$ 必越过 $b$，概率 $\ge p^m > 0$，故 $\Prob(\tau > k m) \le (1 - p^m)^k \to 0$（$\tau$ 具指数尾）。再考察停止鞅 $Z_{n \wedge \tau}$：因在停时之前恒有 $-a \le S_{n \wedge \tau} \le b$，故 $|Z_{n \wedge \tau}| \le \max(r^{-a}, r^b) < \infty$ 一致有界。由有界停时可选停时定理（定理~\ref{thm:ch20-optional-stopping}(1)）得 $\E[Z_{n \wedge \tau}] = Z_0 = 1$；令 $n \to \infty$ 并应用控制收敛定理（因一致有界且 $\tau < \infty$ a.s.），得
   \[
     1 = \E[Z_\tau] = r^b\,\Prob(S_\tau = b) + r^{-a}\bigl(1 - \Prob(S_\tau = b)\bigr).
   \]
@@ -164,7 +164,7 @@ if __name__ == "__main__":
   \[
     \E[\ln Y_1] < \ln \E[Y_1] = \ln 1 = 0
   \]
-  （当 $\E[(\ln Y_1)^-] = \infty$ 时该式理解为 $-\infty < 0$，可截断 $\ln(Y_k \vee \varepsilon)$ 处理：对充分小 $\varepsilon > 0$ 仍有 $\E[\ln(Y_1 \vee \varepsilon)] < 0$）。由强大数定律（定理~\ref{thm:ch19-slln}），$\frac{1}{n}\sum_{k=1}^n \ln(Y_k \vee \varepsilon) \to \E[\ln(Y_1 \vee \varepsilon)] < 0$ a.s.，从而 $\ln M_n \le \sum_{k=1}^n \ln(Y_k \vee \varepsilon) \to -\infty$ a.s.，即 $M_n \to 0$ a.s.！但 $\E[M_n] \equiv 1 \not\to 0 = \E[M_\infty]$，由一致可积鞅收敛定理（定理~\ref{thm:ch20-ui-martingale}）知 $\{M_n\}$ 绝非一致可积。
+  （当 $\E[(\ln Y_1)^-] = \infty$ 时该式理解为 $-\infty < 0$，可截断 $\ln(Y_k \vee \varepsilon)$ 处理：对充分小 $\varepsilon > 0$ 仍有 $\E[\ln(Y_1 \vee \varepsilon)] < 0$）。由强大数定律（定理~\ref{thm:ch19-slln}），$\frac{1}{n}\sum_{k=1}^n \ln(Y_k \vee \varepsilon) \to \E[\ln(Y_1 \vee \varepsilon)] < 0$ a.s.，从而 $\ln M_n \le \sum_{k=1}^n \ln(Y_k \vee \varepsilon) \to -\infty$ a.s.，即 $M_n \to 0$ a.s.。但 $\E[M_n] \equiv 1 \not\to 0 = \E[M_\infty]$，由一致可积鞅收敛定理（定理~\ref{thm:ch20-ui-martingale}）知 $\{M_n\}$ 非一致可积。
 \end{solution}
 
 \begin{solution}[20.5]
@@ -189,7 +189,7 @@ if __name__ == "__main__":
   \[
     \Prob(M_n - M_0 \ge t) \le e^{-\lambda t} \E\bigl[e^{\lambda(M_n - M_0)}\bigr] \le \exp\!\left(-\lambda t + \frac{\lambda^2}{2} V\right).
   \]
-  选取最优点 $\lambda = t / V > 0$ 得 $\Prob(M_n - M_0 \ge t) \le \exp(-t^2 / (2V))$。对对称鞅 $-M_n$ 重复即得下尾界，两式相加证毕！
+  选取最优点 $\lambda = t / V > 0$ 得 $\Prob(M_n - M_0 \ge t) \le \exp(-t^2 / (2V))$。对对称鞅 $-M_n$ 重复即得下尾界，两式相加证毕。
 \end{solution}
 
 \begin{solution}[20.6]
@@ -226,7 +226,7 @@ def demo_azuma_and_unbounded_stop() -> None:
 if __name__ == "__main__":
     demo_azuma_and_unbounded_stop()
 \end{pythoncode}
-  实验结果清晰印证：(a) 在 $t = 10, 20, 30$ 处，实证尾概率 $0.370,\, 0.0571,\, 3.42 \times 10^{-3}$ 严格落于 Azuma--Hoeffding 理论界 $1.21,\, 0.271,\, 2.22 \times 10^{-2}$ 之内；(b) 随着截断上限 $T_{\max}$ 按 $10$ 倍扩增（$10^2 \to 10^3 \to 10^4$），命中 $+1$ 比例趋近 $1$（$0.9194 \to 0.9764 \to 0.9927$），截断平均停时按 $\sqrt{10} \approx 3.16$ 倍发散（$15.25 \to 47.67 \to 148.87$），而极少数未命中轨道的深幅回撤精确抵消了 $+1$ 盈利，使 $\E[S_{\tau \wedge T_{\max}}] \approx 0$ 始终守恒！
+  实验结果清晰印证：(a) 在 $t = 10, 20, 30$ 处，实证尾概率 $0.370,\, 0.0571,\, 3.42 \times 10^{-3}$ 严格落于 Azuma--Hoeffding 理论界 $1.21,\, 0.271,\, 2.22 \times 10^{-2}$ 之内；(b) 随着截断上限 $T_{\max}$ 按 $10$ 倍扩增（$10^2 \to 10^3 \to 10^4$），命中 $+1$ 比例趋近 $1$（$0.9194 \to 0.9764 \to 0.9927$），截断平均停时按 $\sqrt{10} \approx 3.16$ 倍发散（$15.25 \to 47.67 \to 148.87$），而极少数未命中轨道的深幅回撤精确抵消了 $+1$ 盈利，使 $\E[S_{\tau \wedge T_{\max}}] \approx 0$ 始终守恒。
 \end{solution}
 
 % ============================================================================
@@ -295,7 +295,7 @@ if __name__ == "__main__":
     \dot{\alpha}(t) = \frac{\alpha(t)^2}{r} - q \quad (\alpha(T) = c), \qquad
     \beta(t) = \sigma^2 \int_t^T \alpha(s)\,\dd s.
   \]
-  容易验证 $\alpha(t) > 0$ 在 $[0, T]$ 上光滑有界（因 $q > 0, c \ge 0$ 阻止有限时间爆破）。最优反馈策略为线性反馈 $u^*(t, x) = -\frac{\alpha(t)}{r} x$；闭环系统 $\dd X_s^* = -\frac{\alpha(s)}{r} X_s^*\,\dd s + \sigma\,\dd B_s$ 是线性高斯 SDE，满足 $\E[\int_0^T |X_s^*|^2\,\dd s] < \infty$，故 $\int_t^\cdot 2\alpha(s) X_s^* \sigma\,\dd B_s$ 为真鞅（$u^* \in \mathcal{K}$）。由验证定理~\ref{thm:ch21-hjb-verification}，$W(t, x) = \alpha(t)x^2 + \beta(t)$ 恰为值函数且 $u^*$ 全局最优！
+  容易验证 $\alpha(t) \ge 0$ 在 $[0, T]$ 上光滑有界（在 $[0, T)$ 上严格为正，因 $q > 0, c \ge 0$ 阻止有限时间爆破）。最优反馈策略为线性反馈 $u^*(t, x) = -\frac{\alpha(t)}{r} x$；闭环系统 $\dd X_s^* = -\frac{\alpha(s)}{r} X_s^*\,\dd s + \sigma\,\dd B_s$ 是线性高斯 SDE，满足 $\E[\int_0^T |X_s^*|^2\,\dd s] < \infty$，故 $\int_t^\cdot 2\alpha(s) X_s^* \sigma\,\dd B_s$ 为真鞅（$u^* \in \mathcal{K}$）。由验证定理~\ref{thm:ch21-hjb-verification}，$W(t, x) = \alpha(t)x^2 + \beta(t)$ 恰为值函数且 $u^*$ 全局最优。
 \end{solution}
 
 \begin{solution}[21.5]
@@ -320,7 +320,7 @@ if __name__ == "__main__":
     = \frac{1}{2}\oint_\Gamma \bigl(x^1\,\dd x^2 - x^2\,\dd x^1\bigr)
     = \iint_{\mathrm{int}(\Gamma)} \dd x^1\,\dd x^2,
   \]
-  精确等于路径与首尾弦围成的有向 L\'evy 面积！
+  精确等于路径与首尾弦围成的有向 L\'evy 面积。
 \end{solution}
 
 \begin{solution}[21.6]
@@ -383,5 +383,5 @@ def demo_lqr_and_ito_strat_sig() -> None:
 if __name__ == "__main__":
     demo_lqr_and_ito_strat_sig()
 \end{pythoncode}
-  数值实验印证：(a) Riccati 方程从 $\alpha(T) = 0.2$ 逆时演化至 $\alpha(0) = 0.9967$，叠加噪声成本 $\beta(0) = 0.7971$ 给出精确值函数 $V(0, 1.2) = 2.2323$；最优线性反馈控制的实证期望成本为 $2.2502$，远低于非最优常数增益控制的 $3.5679$；(b) Stratonovich 与 It\^o 二阶矩阵对称部之差均值精准收敛于 $\frac{1}{2} I_2$（实测对角 $0.4993, 0.4998$，非对角 $0.0002$），而反对称 L\'evy 面积逐路径差不超过 $1.78 \times 10^{-15}$——在代码层面彻底证伪了“随机积分选型会改变反对称面积”的误解！
+  数值实验印证：(a) Riccati 方程从 $\alpha(T) = 0.2$ 逆时演化至 $\alpha(0) = 0.9967$，叠加噪声成本 $\beta(0) = 0.7971$ 给出精确值函数 $V(0, 1.2) = 2.2323$；最优线性反馈控制的实证期望成本为 $2.2502$，远低于非最优常数增益控制的 $3.5679$；(b) Stratonovich 与 It\^o 二阶矩阵对称部之差均值精准收敛于 $\frac{1}{2} I_2$（实测对角 $0.4993, 0.4998$，非对角 $0.0002$），而反对称 L\'evy 面积逐路径差不超过 $1.78 \times 10^{-15}$，验证了两种积分约定下反对称 L\'evy 面积一致。
 \end{solution}

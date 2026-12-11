@@ -1,11 +1,11 @@
 # 第 19 章 现代概率极限定理、遍历论与 Markov/Lévy 过程
 
 > [!TIP] 从测度论到随机演化：独立、平均与无穷可分
-> 在第 4–5 章建立的 Lebesgue 测度框架下，**概率空间**看似只是总测度为 $1$ 的有限测度空间 $(\Omega, \mathcal{F}, \mathbb{P})$；然而赋予概率论独特灵魂的，是纯粹测度论中并不存在的**独立性**与**时间演化结构**。面对海量随机变量的叠加或动力系统的长时轨道，现代分析揭示了三个层层递进的宏观规律：
+> 在第 4–5 章建立的 Lebesgue 测度框架下，**概率空间**看似只是总测度为 $1$ 的有限测度空间 $(\Omega, \mathcal{F}, \mathbb{P})$；然而刻画概率论核心特征的，是纯粹测度论中并不存在的**独立性**与**时间演化结构**。面对大量随机变量的叠加或动力系统的长时轨道，现代分析揭示了三个层层递进的宏观规律：
 >
-> - **三尺度极限定理谱**：独立同分布部分和 $S_n = \sum_{k=1}^n X_k$ 在 $O(n)$ 尺度服从**强大数定律（SLLN）**，在 $O(\sqrt{n})$ 涨落尺度由**中心极限定理（CLT）**锁定为高斯普适类，而在 $O(n)$ 罕见偏离尺度则由 **Cramér 大偏差原理（LDP）**通过凸对偶速率函数刻画指数衰减；
+> - **三尺度极限定理谱**：独立同分布部分和 $S_n = \sum_{k=1}^n X_k$ 在 $O(n)$ 均值尺度服从**强大数定律（SLLN）**，在 $O(\sqrt{n})$ 涨落尺度由**中心极限定理（CLT）**刻画为高斯分布，而在偏离均值 $O(n)$ 尺度的罕见事件上则由 **Cramér 大偏差原理（LDP）**通过凸对偶速率函数刻画指数衰减；
 > - **超越独立性的长时平均**：在保测动力系统 $(X, \mathcal{B}, \mu, T)$ 中，**Poincaré 复现**、**von Neumann $L^2$ 遍历定理**与 **Birkhoff 逐点遍历定理**将独立平均推广为确定性轨道的时间平均，直接呼应第 14 章的光滑动力系统；
-> - **半群与跳跃生成元**：连续时间 **Markov 转移半群**借助第 16 章的 Hille–Yosida 定理化归为无穷小生成元 $\mathcal{L}$，而 **Lévy–Khintchine 公式**则把一切独立平稳增量过程精确拆解为“漂移 + 高斯扩散 + 跳跃测度”三大原子成分。
+> - **半群与跳跃生成元**：连续时间 **Markov 转移半群**借助第 16 章的 Hille–Yosida 定理化归为无穷小生成元 $\mathcal{L}$，而 **Lévy–Khintchine 公式**则把一切独立平稳增量过程精确拆解为“漂移 + 高斯扩散 + 跳跃测度”三个基本成分。
 
 ## 19.1 现代概率极限定理与 Cramér 大偏差原理
 
@@ -39,7 +39,7 @@ $$
 
   因 $\sum_{k=m}^\infty \mathbb{P}(A_k) = \infty$，令 $N \to \infty$ 由测度下连续性即得 $\mathbb{P}\bigl(\bigcap_{k=m}^\infty A_k^c\bigr) = 0$，再对 $m \ge 1$ 取可数并知 $\mathbb{P}\bigl(\bigcup_{m=1}^\infty \bigcap_{k=m}^\infty A_k^c\bigr) = 0$，故 $\mathbb{P}(A_n \text{ i.o.}) = 1$。 $\blacksquare$
 
-对于独立随机变量列 $\{X_n\}_{n=1}^\infty$，定义第 $n$ 阶尾 $\sigma$-代数 $\mathcal{T}_n \coloneqq \sigma(X_{n+1}, X_{n+2}, \dots)$ 与**尾 $\sigma$-代数** $\mathcal{T} \coloneqq \bigcap_{n=1}^\infty \mathcal{T}_n$。诸如“级数 $\sum X_n$ 收敛”“$\limsup S_n / a_n \le c$”等只依赖无穷远行为的事件全属于 $\mathcal{T}$。
+对于独立随机变量列 $\{X_n\}_{n=1}^\infty$，定义第 $n$ 阶尾 $\sigma$-代数 $\mathcal{T}_n \coloneqq \sigma(X_{n+1}, X_{n+2}, \dots)$ 与**尾 $\sigma$-代数** $\mathcal{T} \coloneqq \bigcap_{n=1}^\infty \mathcal{T}_n$。诸如“级数 $\sum X_n$ 收敛”“$\limsup S_n / a_n \le c$（$a_n \to +\infty$）”等只依赖无穷远行为的事件全属于 $\mathcal{T}$。
 
 > [!IMPORTANT] 定理 19.2（Kolmogorov 0–1 律）
 > 若 $\{X_n\}_{n=1}^\infty$ 相互独立，则任意尾事件 $A \in \mathcal{T}$ 必满足 $\mathbb{P}(A) \in \{0, 1\}$。进而，任意 $\mathcal{T}$-可测随机变量几乎必然为常数。
@@ -66,7 +66,7 @@ $$
 \varphi_X(t) \coloneqq \mathbb{E}\bigl[e^{itX}\bigr] = \int_\mathbb{R} e^{itx}\,\mu(\mathrm{d} x), \qquad t \in \mathbb{R}.
 $$
 
-（按第 9 章 Fourier 归一化约定，有 $\varphi_X(t) = \widehat{\mu}(-t / (2\pi))$。）特征函数具有三大基石优势：恒有界（$|\varphi_X(t)| \le 1 = \varphi_X(0)$）且一致连续；独立和的卷积化为逐点乘积 $\varphi_{X+Y}(t) = \varphi_X(t)\varphi_Y(t)$；分布由特征函数唯一确定（Lévy 逆转公式：对连续点 $a < b$，$\mu((a, b]) = \lim_{T\to\infty}\frac{1}{2\pi}\int_{-T}^T \frac{e^{-ita}-e^{-itb}}{it}\varphi_X(t)\,\mathrm{d} t$）。更深刻地，特征函数完全统治第 5 章引入的测度弱收敛 $\mu_n \Rightarrow \mu$：
+（按第 9 章 Fourier 归一化约定，有 $\varphi_X(t) = \widehat{\mu}(-t / (2\pi))$。）特征函数具有三个基本性质：恒有界（$|\varphi_X(t)| \le 1 = \varphi_X(0)$）且一致连续；独立和的卷积化为逐点乘积 $\varphi_{X+Y}(t) = \varphi_X(t)\varphi_Y(t)$；分布由特征函数唯一确定（Lévy 逆转公式：对连续点 $a < b$，$\mu((a, b]) = \lim_{T\to\infty}\frac{1}{2\pi}\int_{-T}^T \frac{e^{-ita}-e^{-itb}}{it}\varphi_X(t)\,\mathrm{d} t$）。更进一步，特征函数完全刻画第 5 章引入的测度弱收敛 $\mu_n \Rightarrow \mu$：
 
 > [!IMPORTANT] 定理 19.3（Lévy 连续性定理）
 > 设 $\{\mu_n\}_{n=1}^\infty$ 为 $\mathbb{R}$ 上概率测度列，对应特征函数为 $\varphi_n(t)$。
@@ -103,7 +103,7 @@ $$
 
   因 $\sum_{n=1}^\infty n^{-2} < \infty$，第一 Borel–Cantelli 引理（引理 19.1(1)）表明 $\mathbb{P}\bigl(|S_n/n - \mu| > \varepsilon \text{ i.o.}\bigr) = 0$。沿 $\varepsilon = 1/m$（$m \in \mathbb{N}_{>0}$）取可数并，即得 $S_n/n \to \mu$ a.s.。
 
-  **情形二（一般 $L^1$ 的 Kolmogorov 截断法要点）**：对一般 $\mathbb{E}|X_1| < \infty$，令 $Y_k \coloneqq X_k \mathbf{1}_{\{|X_k| \le k\}}$。因 $\sum_{k=1}^\infty \mathbb{P}(X_k \neq Y_k) = \sum_{k=1}^\infty \mathbb{P}(|X_1| > k) \le \mathbb{E}|X_1| < \infty$，由第一 Borel–Cantelli 引理只需证 $\frac{1}{n}\sum_{k=1}^n Y_k \to \mu$ a.s.。直接利用层饼公式可验证截断方差满足 $\sum_{k=1}^\infty \frac{\operatorname{Var}(Y_k)}{k^2} \le 2\mathbb{E}|X_1| < \infty$，结合 Kolmogorov 级数收敛定理（详见第 20 章 $L^2$ 鞅收敛）知 $\sum_{k=1}^\infty \frac{Y_k - \mathbb{E}[Y_k]}{k}$ a.s. 收敛；最后由 **Kronecker 引理**（$\sum a_k/k$ 收敛 $\implies \frac{1}{n}\sum_{k=1}^n a_k \to 0$）与 $\mathbb{E}[Y_k] \to \mu$ 即证 $S_n/n \to \mu$ a.s.。（第 19.2 节的 Birkhoff 遍历定理亦将独立交付此一般 $L^1$ 结论。） $\blacksquare$
+  **情形二（一般 $L^1$ 的 Kolmogorov 截断法要点）**：对一般 $\mathbb{E}|X_1| < \infty$，令 $Y_k \coloneqq X_k \mathbf{1}_{\{|X_k| \le k\}}$。因 $\sum_{k=1}^\infty \mathbb{P}(X_k \neq Y_k) = \sum_{k=1}^\infty \mathbb{P}(|X_1| > k) \le \mathbb{E}|X_1| < \infty$，由第一 Borel–Cantelli 引理只需证 $\frac{1}{n}\sum_{k=1}^n Y_k \to \mu$ a.s.。利用 Tonelli 定理交换求和与期望可验证截断方差满足 $\sum_{k=1}^\infty \frac{\operatorname{Var}(Y_k)}{k^2} \le 2\mathbb{E}|X_1| < \infty$，结合 Kolmogorov 级数收敛定理（详见第 20 章 $L^2$ 鞅收敛）知 $\sum_{k=1}^\infty \frac{Y_k - \mathbb{E}[Y_k]}{k}$ a.s. 收敛；最后由 **Kronecker 引理**（$\sum a_k/k$ 收敛 $\implies \frac{1}{n}\sum_{k=1}^n a_k \to 0$）与 $\mathbb{E}[Y_k] \to \mu$ 即证 $S_n/n \to \mu$ a.s.。（第 19.2 节的 Birkhoff 遍历定理亦将独立给出此一般 $L^1$ 结论。） $\blacksquare$
 
 > [!IMPORTANT] 定理 19.5（中心极限定理（CLT））
 > 设 $X_1, X_2, \dots$ 独立同分布，满足 $\mathbb{E}[X_1] = \mu$ 与 $\operatorname{Var}(X_1) = \sigma^2 \in (0, \infty)$。则标准化部分和依分布收敛于标准正态分布：
@@ -118,7 +118,7 @@ $$
 \left|e^{iy} - 1 - iy + \frac{y^2}{2}\right| \le \min\left(\frac{|y|^3}{6},\; y^2\right).
 $$
 
-  （由分部积分 $e^{iy} - 1 - iy = \int_0^y i(e^{is}-1)\,\mathrm{d} s$ 与 $|e^{is}-1| \le \min(|s|, 2)$ 立得。）对任意 $s \in \mathbb{R} \setminus \{0\}$，令 $y = s W_1$ 取期望：
+  （由二重积分 $e^{iy} - 1 - iy + \frac{y^2}{2} = \int_0^y \int_0^s (1 - e^{iu})\,\mathrm{d} u\,\mathrm{d} s$ 与 $|1 - e^{iu}| \le \min(|u|, 2)$ 立得。）对任意 $s \in \mathbb{R} \setminus \{0\}$，令 $y = s W_1$ 取期望：
   
 $$
 \frac{\bigl|\varphi_{W_1}(s) - \bigl(1 - \frac{1}{2}s^2\bigr)\bigr|}{s^2}
@@ -166,16 +166,16 @@ $$
 \mathbb{P}(S_n \ge na) = \mathbb{P}\bigl(e^{\theta S_n} \ge e^{n\theta a}\bigr) \le e^{-n\theta a}\mathbb{E}[e^{\theta S_n}] = e^{-n(\theta a - \Lambda(\theta))}.
 $$
 
-  注意当 $\theta < 0$ 时，由 Jensen 不等式 $\Lambda(\theta) \ge \theta \mathbb{E}[X_1] = \theta\mu$，故 $\theta a - \Lambda(\theta) \le \theta(a - \mu) < 0 = 0\cdot a - \Lambda(0)$。因此 $I(a) = \sup_{\theta \in \mathbb{R}}(\theta a - \Lambda(\theta)) = \sup_{\theta \ge 0}(\theta a - \Lambda(\theta))$！在上界中对 $\theta \ge 0$ 取下确界即得 $\mathbb{P}(\bar{X}_n \ge a) \le e^{-n I(a)}$。
+  注意当 $\theta < 0$ 时，由 Jensen 不等式 $\Lambda(\theta) \ge \theta \mathbb{E}[X_1] = \theta\mu$，故 $\theta a - \Lambda(\theta) \le \theta(a - \mu) < 0 = 0\cdot a - \Lambda(0)$。因此 $I(a) = \sup_{\theta \in \mathbb{R}}(\theta a - \Lambda(\theta)) = \sup_{\theta \ge 0}(\theta a - \Lambda(\theta))$。在上界中对 $\theta \ge 0$ 取下确界即得 $\mathbb{P}(\bar{X}_n \ge a) \le e^{-n I(a)}$。
 
-  **(2) 指数倾移（Exponential Tilting）下界**：因 $a = \Lambda'(\theta_a)$ 且 $\Lambda'$ 在 $(0, \theta_+)$ 上递增，若 $X_1$ 非退化常值则 $\Lambda'' > 0$ 严格递增（退化情形 $a > \mu$ 时上界与下界皆为 $-\infty$）。任取 $\lambda \in (\theta_a, \theta_+)$，记 $\mu_\lambda \coloneqq \Lambda'(\lambda) > \Lambda'(\theta_a) = a$，并任取 $\nu > \mu_\lambda$。对 $X_1$ 的分布 $F$ 引入**指数倾移测度** $\widetilde{\mathbb{P}}_\lambda$：令 $n$ 维联合分布的 Radon–Nikodym 密度为
+  **(2) 指数倾移（Exponential Tilting）下界**：由于 $\Lambda'(\theta_a) = a > \mu = \Lambda'(0)$，$X_1$ 必非几乎必然常值，故在 $(0, \theta_+)$ 上 $\Lambda'' > 0$，$\Lambda'$ 严格递增。任取 $\lambda \in (\theta_a, \theta_+)$，记 $\mu_\lambda \coloneqq \Lambda'(\lambda) > \Lambda'(\theta_a) = a$，并任取 $\nu > \mu_\lambda$。对 $X_1$ 的分布 $F$ 引入**指数倾移测度** $\widetilde{\mathbb{P}}_\lambda$：令 $n$ 维联合分布的 Radon–Nikodym 密度为
   
 $$
 \frac{\mathrm{d} \widetilde{\mathbb{P}}_{\lambda, n}}{\mathrm{d} \mathbb{P}_n}(x_1, \dots, x_n)
     \coloneqq \exp\bigl(\lambda(x_1 + \dots + x_n) - n\Lambda(\lambda)\bigr).
 $$
 
-  直接验证知在 $\widetilde{\mathbb{P}}_{\lambda, n}$ 下，$X_1, \dots, X_n$ 依然独立同分布，且单变量期望恰为 $\widetilde{\mathbb{E}}_\lambda[X_1] = \frac{\mathbb{E}[X_1 e^{\lambda X_1}]}{\mathbb{E}[e^{\lambda X_1}]} = \Lambda'(\lambda) = \mu_\lambda \in (a, \nu)$！反写 Radon–Nikodym 导数 $\frac{\mathrm{d} \mathbb{P}_n}{\mathrm{d} \widetilde{\mathbb{P}}_{\lambda, n}} = e^{-\lambda S_n + n\Lambda(\lambda)}$，缩窄积分域至 $[na, n\nu]$ 得
+  直接验证知在 $\widetilde{\mathbb{P}}_{\lambda, n}$ 下，$X_1, \dots, X_n$ 依然独立同分布，且单变量期望恰为 $\widetilde{\mathbb{E}}_\lambda[X_1] = \frac{\mathbb{E}[X_1 e^{\lambda X_1}]}{\mathbb{E}[e^{\lambda X_1}]} = \Lambda'(\lambda) = \mu_\lambda \in (a, \nu)$。反写 Radon–Nikodym 导数 $\frac{\mathrm{d} \mathbb{P}_n}{\mathrm{d} \widetilde{\mathbb{P}}_{\lambda, n}} = e^{-\lambda S_n + n\Lambda(\lambda)}$，缩窄积分域至 $[na, n\nu]$ 得
   
 $$
 \begin{aligned}
@@ -186,25 +186,25 @@ $$
 \end{aligned}
 $$
 
-  由于在倾移测度 $\widetilde{\mathbb{P}}_{\lambda, n}$ 下经验均值 $\bar{X}_n$ 的真实期望是 $\mu_\lambda \in (a, \nu)$，由大数定律立得 $\widetilde{\mathbb{P}}_{\lambda, n}(a \le \bar{X}_n \le \nu) \to 1$！两边取 $\frac{1}{n}\ln$ 并令 $n \to \infty$，得
+  由于在倾移测度 $\widetilde{\mathbb{P}}_{\lambda, n}$ 下经验均值 $\bar{X}_n$ 的期望是 $\mu_\lambda \in (a, \nu)$，由大数定律立得 $\widetilde{\mathbb{P}}_{\lambda, n}(a \le \bar{X}_n \le \nu) \to 1$。两边取 $\frac{1}{n}\ln$ 并令 $n \to \infty$，得
   
 $$
 \liminf_{n\to\infty} \frac{1}{n}\ln \mathbb{P}(\bar{X}_n \ge a) \ge -\bigl(\lambda\nu - \Lambda(\lambda)\bigr).
 $$
 
-  先后令 $\nu \downarrow \mu_\lambda = \Lambda'(\lambda)$ 与 $\lambda \downarrow \theta_a$（利用 $\Lambda, \Lambda'$ 连续性），右端收敛于 $-(\theta_a a - \Lambda(\theta_a)) = -I(a)$。结合上界 (1) 证毕！ $\blacksquare$
+  先后令 $\nu \downarrow \mu_\lambda = \Lambda'(\lambda)$ 与 $\lambda \downarrow \theta_a$（利用 $\Lambda, \Lambda'$ 连续性），右端收敛于 $-(\theta_a a - \Lambda(\theta_a)) = -I(a)$。结合上界 (1) 证毕。 $\blacksquare$
 
-> [!WARNING] 重尾分布的大偏差坍塌与极限定理失效
-> Cramér 大偏差原理高度依赖指数矩条件 $\Lambda(\theta) < \infty$（$\theta > 0$）。对于**重尾分布**（例如 Pareto 尾部 $\mathbb{P}(X_1 > x) \sim x^{-\alpha}$ 或标准 Cauchy 分布），一切 $\theta > 0$ 均有 $\Lambda(\theta) = +\infty$，于是 $I(a) \equiv 0$：罕见大偏离不再由所有样本“合谋微幅偏大”实现，而是由**单一极端大跳** $\max_{k\le n} X_k \ge na$ 主导（幂律衰减 $\mathbb{P}(\bar{X}_n \ge a) \sim n \mathbb{P}(X_1 \ge na) \propto n^{1-\alpha}$）；当 $\alpha < 2$ 时，标准 CLT 亦被第 19.3 节的 $\alpha$-稳定分布取代！
+> [!WARNING] 重尾分布下的大偏差失效与稳定极限
+> Cramér 大偏差原理高度依赖指数矩条件 $\Lambda(\theta) < \infty$（$\theta > 0$）。对于**重尾分布**（例如 Pareto 尾部 $\mathbb{P}(X_1 > x) \sim x^{-\alpha}$ 或标准 Cauchy 分布），一切 $\theta > 0$ 均有 $\Lambda(\theta) = +\infty$，于是 $I(a) \equiv 0$：罕见大偏离不再由所有样本“共同小幅偏大”实现，而是由**单一极端大跳** $\max_{k\le n} X_k \ge n(a - \mu)$ 主导（$\alpha > 1$ 时呈幂律衰减 $\mathbb{P}(\bar{X}_n \ge a) \sim n \mathbb{P}(X_1 \ge n(a-\mu)) \propto n^{1-\alpha}$）；当 $\alpha < 2$ 时，标准 CLT 亦被第 19.3 节的 $\alpha$-稳定分布取代。
 
 ## 19.2 保测动力系统与遍历定理
 
-当随机观察序列 $X_k = f(T^k x)$ 由确定性动力系统的轨道迭代产生时，独立性彻底消失，取而代之的是**平稳性（保测性）**。设 $(X, \mathcal{B}, \mu)$ 为概率空间。可测映射 $T : X \to X$ 称为**保测变换（measure-preserving）**，若对一切 $A \in \mathcal{B}$ 有 $\mu(T^{-1}A) = \mu(A)$；称四元组 $(X, \mathcal{B}, \mu, T)$ 为**保测动力系统**。
+当随机观察序列 $X_k = f(T^k x)$ 由确定性动力系统的轨道迭代产生时，独立性不再成立，取而代之的是**平稳性（保测性）**。设 $(X, \mathcal{B}, \mu)$ 为概率空间。可测映射 $T : X \to X$ 称为**保测变换（measure-preserving）**，若对一切 $A \in \mathcal{B}$ 有 $\mu(T^{-1}A) = \mu(A)$；称四元组 $(X, \mathcal{B}, \mu, T)$ 为**保测动力系统**。
 
 > [!IMPORTANT] 定理 19.7（Poincaré 复现定理）
 > 设 $(X, \mathcal{B}, \mu, T)$ 为有限保测系统（$\mu(X) < \infty$），$A \in \mathcal{B}$ 满足 $\mu(A) > 0$。则对 $\mu$-几乎所有点 $x \in A$，轨道 $\{T^n x\}_{n=1}^\infty$ 均会**无穷多次**返回集合 $A$。
 
-**证明.** 考察在 $A$ 中永不再返的子集 $B \coloneqq A \setminus \bigcup_{k=1}^\infty T^{-k} A = \{x \in A \mid \forall k \ge 1,\; T^k x \notin A\}$。我们断言原像族 $\{T^{-n} B\}_{n=0}^\infty$ 两两不交：若存在 $0 \le m < n$ 与 $x \in T^{-m} B \cap T^{-n} B$，则 $y \coloneqq T^m x \in B \subseteq A$ 同时满足 $T^{n-m} y = T^n x \in B \subseteq A$，与 $y \in B$ 的永不再返定义矛盾！由保测性与可数可加性，
+**证明.** 考察在 $A$ 中永不再返的子集 $B \coloneqq A \setminus \bigcup_{k=1}^\infty T^{-k} A = \{x \in A \mid \forall k \ge 1,\; T^k x \notin A\}$。我们断言原像族 $\{T^{-n} B\}_{n=0}^\infty$ 两两不交：若存在 $0 \le m < n$ 与 $x \in T^{-m} B \cap T^{-n} B$，则 $y \coloneqq T^m x \in B \subseteq A$ 同时满足 $T^{n-m} y = T^n x \in B \subseteq A$，与 $y \in B$ 的永不再返定义矛盾。由保测性与可数可加性，
   
 $$
 \sum_{n=0}^\infty \mu(B) = \sum_{n=0}^\infty \mu(T^{-n}B) = \mu\!\left(\bigsqcup_{n=0}^\infty T^{-n} B\right) \le \mu(X) < \infty,
@@ -217,7 +217,7 @@ $$
 
 遍历性是动力系统的“不可约性”：系统无法拆成两块互不往来的正测度相空间。呼应第 14 章的光滑动力系统，圆周 $\mathbb{T} = \mathbb{R}/\mathbb{Z}$ 上的**无理旋转** $T_\alpha(x) = (x + \alpha) \bmod 1$（$\alpha \notin \mathbb{Q}$）与二维环面 $\mathbb{T}^2$ 上的双曲 **Arnold 猫映射** $T(x,y) = (2x+y, x+y) \bmod 1$ 均为经典遍历系统；前者仅遍历而不混合，后者则具备指数级强混合性（见习题第 19 章.4 与第 19 章.6）。
 
-记第 $n$ 阶 Birkhoff 时间平均算子 $A_n f(x) \coloneqq \frac{1}{n}\sum_{k=0}^{n-1} f(T^k x)$。我们先在 Hilbert 空间中用第 12 章的正交分解建立 $L^2$ 均方遍历定理，再经极大遍历引理攀登逐点收敛高峰！
+记第 $n$ 阶 Birkhoff 时间平均算子 $A_n f(x) \coloneqq \frac{1}{n}\sum_{k=0}^{n-1} f(T^k x)$。我们先在 Hilbert 空间中用第 12 章的正交分解建立 $L^2$ 均方遍历定理，再借助极大遍历引理证明逐点收敛。
 
 > [!IMPORTANT] 定理 19.9（von Neumann $L^2$ 平均遍历定理）
 > 设 $(X, \mathcal{B}, \mu, T)$ 为保测概率系统，在 $\mathcal{H} \coloneqq L^2(X, \mu)$ 上定义 Koopman 算子 $(Uf)(x) \coloneqq f(Tx)$，记不变子空间 $\mathcal{H}_{\mathrm{inv}} \coloneqq \{f \in \mathcal{H} \mid Uf = f\}$，并记 $P_{\mathrm{inv}}$ 为 $\mathcal{H}$ 到闭子空间 $\mathcal{H}_{\mathrm{inv}}$ 的正交投影。则对任意 $f \in L^2(X, \mu)$，
@@ -243,12 +243,12 @@ $$
 \|A_n(g - Ug)\|_2 = \frac{1}{n}\|g - U^n g\|_2 \le \frac{2}{n}\|g\|_2 \xrightarrow{n\to\infty} 0.
 $$
 
-  因为 $\|A_n\| \le 1$ 一致有界，线性子空间 $\{f \in \mathcal{H} \mid A_n f \to P_{\mathrm{inv}} f\}$ 在 $\mathcal{H}$ 中闭，且已包含稠密直和 $\mathcal{H}_{\mathrm{inv}} \oplus \operatorname{im}(I - U)$，故等于整个 $\mathcal{H}$！ $\blacksquare$
+  因为 $\|A_n\| \le 1$ 一致有界，线性子空间 $\{f \in \mathcal{H} \mid A_n f \to P_{\mathrm{inv}} f\}$ 在 $\mathcal{H}$ 中闭，且已包含稠密直和 $\mathcal{H}_{\mathrm{inv}} \oplus \operatorname{im}(I - U)$，故等于整个 $\mathcal{H}$。 $\blacksquare$
 
-要将 $L^2$ 收敛锐化为 $L^1$ 函数的**几乎处处逐点收敛**，核心引擎是下面这条仅四行证明的惊艳不等式：
+要将 $L^2$ 收敛加强为 $L^1$ 函数的**几乎处处逐点收敛**，关键工具是如下极大遍历引理：
 
 > [!IMPORTANT] 引理 19.10（Garsia 极大遍历引理）
-> 设 $f \in L^1(X, \mu)$，定义部分和 $S_0 f \equiv 0$、$S_k f \coloneqq \sum_{j=0}^{k-1} f \circ T^j$（$k \ge 1$），以及非负极大函数 $M_n f \coloneqq \max_{0 \le k \le n} S_k f$。记事件 $E_n \coloneqq \{x \in X \mid \max_{1 \le k \le n} S_k f(x) > 0\}$。则
+> 设 $f \in L^1(X, \mu)$ 为实值函数，定义部分和 $S_0 f \equiv 0$、$S_k f \coloneqq \sum_{j=0}^{k-1} f \circ T^j$（$k \ge 1$），以及非负极大函数 $M_n f \coloneqq \max_{0 \le k \le n} S_k f$。记事件 $E_n \coloneqq \{x \in X \mid \max_{1 \le k \le n} S_k f(x) > 0\}$。则
 >
 > $$
 > \int_{E_n} f\,\mathrm{d}\mu \ge 0.
@@ -277,15 +277,15 @@ $$ $\blacksquare$
 > \lim_{n\to\infty} \frac{1}{n}\sum_{k=0}^{n-1} f(T^k x) = \int_X f\,\mathrm{d}\mu \qquad \mu\text{-a.e.}
 > $$
 
-**证明.** 令 $\underline{f}(x) \coloneqq \liminf_{n\to\infty} A_n f(x)$ 与 $\overline{f}(x) \coloneqq \limsup_{n\to\infty} A_n f(x)$。由关系式 $\frac{n+1}{n} A_{n+1} f(x) = \frac{1}{n}f(x) + A_n f(Tx)$ 立知 $\underline{f} \circ T = \underline{f}$ 且 $\overline{f} \circ T = \overline{f}$，故二者均 $\mathcal{I}$-可测。
+**证明.** 不妨设 $f$ 取实值（复值情形分实部与虚部处理）。令 $\underline{f}(x) \coloneqq \liminf_{n\to\infty} A_n f(x)$ 与 $\overline{f}(x) \coloneqq \limsup_{n\to\infty} A_n f(x)$。由关系式 $\frac{n+1}{n} A_{n+1} f(x) = \frac{1}{n}f(x) + A_n f(Tx)$ 立知 $\underline{f} \circ T = \underline{f}$ 且 $\overline{f} \circ T = \overline{f}$，故二者均 $\mathcal{I}$-可测。
 
-  **第一步：证明几乎处处收敛（$\underline{f} = \overline{f}$ a.e.）。** 对任意有理数对 $\alpha < \beta$，考察 $T$-不变集 $D_{\alpha,\beta} \coloneqq \{x \in X \mid \underline{f}(x) < \alpha < \beta < \overline{f}(x)\} \in \mathcal{I}$。若 $\mu(D_{\alpha,\beta}) > 0$，将保测系统限制到不变子空间 $D_{\alpha,\beta}$ 上，对函数 $g \coloneqq f - \beta$ 应用极大遍历引理（引理 19.10）：记 $E_n = \{x \in D_{\alpha,\beta} \mid \max_{1\le k \le n} S_k(f - \beta)(x) > 0\}$，则 $\int_{E_n}(f - \beta)\,\mathrm{d}\mu \ge 0$。然而对任意 $x \in D_{\alpha,\beta}$，因 $\overline{f}(x) > \beta$，必存在 $k \ge 1$ 使 $A_k f(x) > \beta \iff S_k(f - \beta)(x) > 0$，故 $E_n \uparrow D_{\alpha,\beta}$！由控制收敛定理得
+  **第一步：证明几乎处处收敛（$\underline{f} = \overline{f}$ a.e.）。** 对任意有理数对 $\alpha < \beta$，考察 $T$-不变集 $D_{\alpha,\beta} \coloneqq \{x \in X \mid \underline{f}(x) < \alpha < \beta < \overline{f}(x)\} \in \mathcal{I}$。若 $\mu(D_{\alpha,\beta}) > 0$，将保测系统限制到不变子空间 $D_{\alpha,\beta}$ 上，对函数 $g \coloneqq f - \beta$ 应用极大遍历引理（引理 19.10）：记 $E_n = \{x \in D_{\alpha,\beta} \mid \max_{1\le k \le n} S_k(f - \beta)(x) > 0\}$，则 $\int_{E_n}(f - \beta)\,\mathrm{d}\mu \ge 0$。然而对任意 $x \in D_{\alpha,\beta}$，因 $\overline{f}(x) > \beta$，必存在 $k \ge 1$ 使 $A_k f(x) > \beta \iff S_k(f - \beta)(x) > 0$，故 $E_n \uparrow D_{\alpha,\beta}$。由控制收敛定理得
   
 $$
 \int_{D_{\alpha,\beta}} (f - \beta)\,\mathrm{d}\mu = \lim_{n\to\infty} \int_{E_n}(f - \beta)\,\mathrm{d}\mu \ge 0.
 $$
 
-  完全对称地，对 $\alpha - f$ 应用极大遍历引理得 $\int_{D_{\alpha,\beta}}(\alpha - f)\,\mathrm{d}\mu \ge 0$。两式相加立得 $(\alpha - \beta)\mu(D_{\alpha,\beta}) \ge 0$，与 $\alpha < \beta$ 及 $\mu(D_{\alpha,\beta}) > 0$ 矛盾！因此 $\mu(D_{\alpha,\beta}) = 0$。对全体有理对 $\alpha < \beta$ 取可数并，知 $\bar{f} \coloneqq \lim_{n\to\infty} A_n f$ 几乎处处存在。
+  完全对称地，对 $\alpha - f$ 应用极大遍历引理得 $\int_{D_{\alpha,\beta}}(\alpha - f)\,\mathrm{d}\mu \ge 0$。两式相加立得 $(\alpha - \beta)\mu(D_{\alpha,\beta}) \ge 0$，与 $\alpha < \beta$ 及 $\mu(D_{\alpha,\beta}) > 0$ 矛盾。因此 $\mu(D_{\alpha,\beta}) = 0$。对全体有理对 $\alpha < \beta$ 取可数并，知 $\bar{f} \coloneqq \lim_{n\to\infty} A_n f$ 几乎处处存在。
 
   **第二步：可积性、$L^1$ 收敛与极限辨识。** 由 Fatou 引理与保测性，$\int_X |\bar{f}|\,\mathrm{d}\mu \le \liminf_{n\to\infty} \int_X |A_n f|\,\mathrm{d}\mu \le \int_X |f|\,\mathrm{d}\mu < \infty$，故 $\bar{f} \in L^1$ 且几乎处处有限。对任意有界函数 $h \in L^\infty \subset L^2$，由控制收敛得 $\|A_n h - \bar{h}\|_1 \to 0$；对一般 $f \in L^1$ 任取 $\varepsilon > 0$ 及 $h \in L^\infty$ 使 $\|f - h\|_1 < \varepsilon/3$，因 $\|A_n(f - h)\|_1 \le \|f - h\|_1$ 且 $\|\bar{f} - \bar{h}\|_1 \le \|f - h\|_1$，三角不等式立得 $\|A_n f - \bar{f}\|_1 \to 0$。于是对任意不变集 $A \in \mathcal{I}$，$\int_A \bar{f}\,\mathrm{d}\mu = \lim_{n\to\infty}\int_A A_n f\,\mathrm{d}\mu = \int_A f\,\mathrm{d}\mu$。当 $T$ 遍历时，不变函数 $\bar{f}$ 几乎处处为常数，取 $A = X$ 即得 $\bar{f} \equiv \int_X f\,\mathrm{d}\mu$ a.e.。 $\blacksquare$
 
@@ -318,7 +318,7 @@ $$
   
 | 过程类型 | 无穷小生成元 $\mathcal{L} f(x)$ | 分析/PDE 对接 |
 | --- | --- | --- |
-| 有限状态连续链 | $\sum_{j} q_{ij} f(j)$（$q_{ij}\ge 0,\, \sum_j q_{ij}=0$） | 矩阵指数 $e^{tQ}$ |
+| 有限状态连续链 | $\sum_{j} q_{ij} f(j)$（$q_{ij}\ge 0\,(j\neq i),\, \sum_j q_{ij}=0$） | 矩阵指数 $e^{tQ}$ |
 | 复合 Poisson 过程 | $\lambda \int_\mathbb{R} \bigl(f(x+y) - f(x)\bigr)\,\mu_Y(\mathrm{d} y)$ | 有界积分算子 |
 | It\^o 扩散过程 | $b(x)\cdot\nabla f + \frac{1}{2}\operatorname{tr}(\sigma\sigma^\top \nabla^2 f)$ | 二阶抛物 PDE（第 16/21 章） |
 | 对称 $\alpha$-稳定过程 | $c_\alpha\,\mathrm{p.v.}\!\int_{\mathbb{R}^d} \frac{f(x+y)-f(x)}{\|y\|^{d+\alpha}}\,\mathrm{d} y$ | 分数阶拉普拉斯 $-(-\Delta)^{\alpha/2}$ |
@@ -333,10 +333,10 @@ $$
 \mathbb{E}\bigl[e^{iu X_t}\bigr] = \sum_{n=0}^\infty e^{-\lambda t}\frac{(\lambda t)^n}{n!}\varphi_Y(u)^n = \exp\!\left(t \lambda \int_\mathbb{R} \bigl(e^{iuy} - 1\bigr)\,\mu_Y(\mathrm{d} y)\right).
 $$
 
-一般 Lévy 过程在任意时刻 $t$ 的分布 $\mu_t$ 皆满足**无穷可分性**（对一切 $n \ge 1$，$\mu_t = (\mu_{t/n})^{*n}$）。全部无穷可分分布与 Lévy 过程的生成结构，由分析概率论中最璀璨的分类定理彻底给出：
+一般 Lévy 过程在任意时刻 $t$ 的分布 $\mu_t$ 皆满足**无穷可分性**（对一切 $n \ge 1$，$\mu_t = (\mu_{t/n})^{*n}$）。全部无穷可分分布与 Lévy 过程的生成结构，由 Lévy–Khintchine 表示定理给出：
 
 > [!IMPORTANT] 定理 19.13（Lévy–Khintchine 表示定理）
-> 实值过程 $(X_t)_{t \ge 0}$ 为 Lévy 过程，当且仅当其特征函数具有形式 $\mathbb{E}[e^{iu X_t}] = e^{t \psi(u)}$（$t \ge 0,\, u \in \mathbb{R}$），其中**特征指数** $\psi(u)$ 由三元组 $(b, \sigma^2, \nu)$ 唯一确定：
+> 若实值过程 $(X_t)_{t \ge 0}$ 为 Lévy 过程，则其特征函数具有形式 $\mathbb{E}[e^{iu X_t}] = e^{t \psi(u)}$（$t \ge 0,\, u \in \mathbb{R}$），其中**特征指数** $\psi(u)$ 由三元组 $(b, \sigma^2, \nu)$ 唯一确定：
 >
 > $$
 >
@@ -348,8 +348,10 @@ $$
 > $$
 > \int_{\mathbb{R} \setminus \{0\}} \min(1, y^2)\,\nu(\mathrm{d} y) < \infty.
 > $$
+>
+>   反之，对任意满足上述条件的三元组 $(b, \sigma^2, \nu)$，存在（依分布）唯一的实值 Lévy 过程，使其特征函数满足 $\mathbb{E}[e^{iu X_t}] = e^{t\psi(u)}$。
 
- **结构解读（Lévy–It\^o 路径分解与拟微分生成元）**：公式 (定理 19.13) 的三项在轨道层面对应四块独立叠加：确定性漂移 $bt$、连续高斯布朗运动 $\sigma B_t$（第 21 章主角）、大跳（$|y| \ge 1$，因 $\nu(|y|\ge 1) < \infty$ 构成有限活动复合 Poisson 过程），以及无穷多小跳（$|y| < 1$，需减去漂移补偿项 $iuy\,\mathbf{1}_{|y|<1}$ 借 $e^{iuy}-1-iuy = O(y^2)$ 保证积分收敛为纯跳跃 $L^2$ 鞅！）。在 Fourier 侧，该 Lévy 过程的 Feller 生成元在 Schwartz 函数 $f \in \mathcal{S}(\mathbb{R})$ 上恰是第 18 章的常系数拟微分算子
+ **结构解读（Lévy–It\^o 路径分解与拟微分生成元）**：公式 (定理 19.13) 的三项在轨道层面对应四块独立叠加：确定性漂移 $bt$、连续高斯布朗运动 $\sigma B_t$（见第 21 章）、大跳（$|y| \ge 1$，因 $\nu(|y|\ge 1) < \infty$ 构成有限活动复合 Poisson 过程），以及无穷多小跳（$|y| < 1$，需减去漂移补偿项 $iuy\,\mathbf{1}_{|y|<1}$ 借 $e^{iuy}-1-iuy = O(y^2)$ 保证积分收敛为纯跳跃 $L^2$ 鞅）。在 Fourier 侧，该 Lévy 过程的 Feller 生成元在 Schwartz 函数 $f \in \mathcal{S}(\mathbb{R})$ 上恰是第 18 章的常系数拟微分算子
 
 $$
 (\mathcal{L} f)(x) = \int_\mathbb{R} \psi(2\pi\xi)\,\widehat{f}(\xi)\,e^{2\pi i x \xi}\,\mathrm{d}\xi.
@@ -429,7 +431,7 @@ if __name__ == "__main__":
     demo_levy_regimes()
 ```
 
-  **现象解读**：在 $n = 40,\, a = 2.0$ 处，精确尾概率为 $2.8087 \times 10^{-7}$，$5 \times 10^4$ 次朴素抽样完全零命中（$0.0000$），而指数倾移重要抽样仅凭同样样本量便给出 $2.7750 \times 10^{-7} \pm 3.43 \times 10^{-9}$ 的高精度无偏估计，与 Cramér 指数速率 $I(2) \approx 0.30685$（含次指数多项式修正使 $-\frac{1}{n}\ln\mathbb{P} \approx 0.37713$）严丝合缝。同时，丢番图无理数 $\sqrt{2}$ 驱动的圆周旋转在 $N = 10^5$ 时误差降至 $3.87 \times 10^{-6}$（呈近似 $O(N^{-1})$ 超快遍历平均收敛，远胜随机采样的 $O(N^{-1/2})$）。最后，万步增量的“最大增量 / 中位增量”比值在高斯布朗运动中仅约 $5.8$，在 $\alpha = 1.2$ 稳定 Lévy 过程中却暴涨至 $1325.9$，而复合 Poisson 仅有 $43$ 次孤立大跳——三种微观路径几何一目了然。
+  **现象解读**：在 $n = 40,\, a = 2.0$ 处，精确尾概率为 $2.8087 \times 10^{-7}$，$5 \times 10^4$ 次朴素抽样完全零命中（$0.0000$），而指数倾移重要抽样在同样样本量下即给出 $2.7750 \times 10^{-7} \pm 3.43 \times 10^{-9}$ 的高精度无偏估计，与 Cramér 指数速率 $I(2) \approx 0.30685$（含次指数多项式修正使 $-\frac{1}{n}\ln\mathbb{P} \approx 0.37713$）相符。同时，丢番图无理数 $\sqrt{2}$ 驱动的圆周旋转在 $N = 10^5$ 时误差降至 $3.87 \times 10^{-6}$（呈近似 $O(N^{-1})$ 的遍历平均收敛，远快于随机采样的 $O(N^{-1/2})$）。最后，万步增量的“最大增量 / 中位增量”比值在高斯布朗运动中仅约 $5.8$，在 $\alpha = 1.2$ 稳定 Lévy 过程中达到 $1325.9$，而复合 Poisson 仅有 $43$ 次孤立大跳，三种微观路径特征对比清晰。
 
 ——
 
@@ -449,10 +451,10 @@ $$
 2. **19.2** **[基础]** 
     设标准 Cauchy 随机变量 $X$ 具有密度 $f(x) = \frac{1}{\pi(1 + x^2)}$（$x \in \mathbb{R}$）。利用第 7 章留数定理（或 Fourier 逆转）验证其特征函数为 $\varphi_X(t) = e^{-|t|}$，并由此证明：若 $X_1, \dots, X_n$ 为独立标准 Cauchy 变量，则样本均值 $\bar{X}_n = \frac{1}{n}\sum_{k=1}^n X_k$ 与 $X_1$ 同分布（故弱/强大数定律均失效）。
 3. **19.3** **[进阶]** 
-    显式计算下列两个分布的 Cramér 速率函数 $I(a) = \sup_{\theta \in \mathbb{R}}(\theta a - \Lambda(\theta))$：(a) $\mathrm{Exp}(1)$（$a > 0$）；(b) $\mathrm{Bernoulli}(p)$（$p \in (0, 1),\, a \in (0, 1)$），并指出后者恰等于二元相对熵 $D_{\mathrm{KL}}(\mathrm{Ber}(a) \,\|\, \mathrm{Ber}(p))$。最后证明对一般满足 $\Lambda$ 光滑且方差 $\sigma^2 > 0$ 的分布，在均值处必有 $I(\mu) = I'(\mu) = 0$ 与 $I''(\mu) = 1/\sigma^2$（阐释 LDP 速率函数在局部如何退化为 CLT 高斯二次指数！）。
+    显式计算下列两个分布的 Cramér 速率函数 $I(a) = \sup_{\theta \in \mathbb{R}}(\theta a - \Lambda(\theta))$：(a) $\mathrm{Exp}(1)$（$a > 0$）；(b) $\mathrm{Bernoulli}(p)$（$p \in (0, 1),\, a \in (0, 1)$），并指出后者恰等于二元相对熵 $D_{\mathrm{KL}}(\mathrm{Ber}(a) \,\|\, \mathrm{Ber}(p))$。最后证明对一般满足 $\Lambda$ 光滑且方差 $\sigma^2 > 0$ 的分布，在均值处必有 $I(\mu) = I'(\mu) = 0$ 与 $I''(\mu) = 1/\sigma^2$（阐释 LDP 速率函数在局部如何退化为 CLT 高斯二次指数）。
 4. **19.4** **[进阶]** 
     设 $\alpha \in \mathbb{R} \setminus \mathbb{Q}$，考察单位圆周 $\mathbb{T} = \mathbb{R}/\mathbb{Z}$ 配 Lebesgue 测度 $\mu$ 上的无理旋转 $T_\alpha(x) = (x + \alpha) \bmod 1$。(a) 利用 $L^2(\mathbb{T})$ 的 Fourier 展开证明 $T_\alpha$ 遍历；(b) 证明 $T_\alpha$ **并非强混合**（即存在可测集 $A$ 使 $\mu(A \cap T_\alpha^{-n} A)$ 不收敛于 $\mu(A)^2$，提示：取一列满足 $n_k \alpha \bmod 1 \to 0$ 的子列）。
 5. **19.5** **[挑战]** 
     （**二倍映射的强混合性与 Borel 正规数定理**）在 $([0, 1), \mathcal{B}, \lambda)$ 上考察保测二倍映射 $T(x) = 2x \bmod 1$。(a) 先验证对一切三角基元 $e_k(x) = e^{2\pi i k x}$ 有 $\langle e_k \circ T^n, e_\ell \rangle \to \langle e_k, 1\rangle \langle 1, e_\ell\rangle$，再由稠密性证明 $T$ 强混合（从而遍历）；(b) 将任意 $x \in [0, 1)$ 的二进制展开 $x = \sum_{j=1}^\infty \omega_j(x) 2^{-j}$ 与轨道 $\{T^n x\}$ 联系起来，应用 Birkhoff 逐点遍历定理证明：对 Lebesgue 几乎所有 $x \in [0, 1)$，数字 $0$ 与 $1$ 出现的渐近频率均为 $1/2$。
 6. **19.6** **[编程]** 
-    编写 Python 脚本：(a) 对 $\mathrm{Bernoulli}(0.2)$ 部分和在 $a = 0.5$ 处（$n = 20, 40, 80$）运行指数倾移重要抽样并与精确二项尾概率比较，同时验证次指数 Bahadur–Rao 修正因子 $\sqrt{n}\,\mathbb{P}(\bar{X}_n \ge a)\,e^{n I(a)}$ 趋近有限正极限；(b) 在 $200 \times 200$ 网格上计算 Arnold 猫映射对示性函数 $\mathbf{1}_{[0, 1/2)^2} - \frac{1}{4}$ 的自相关衰减，并与圆周无理旋转的不衰减振荡做鲜明对照。
+    编写 Python 脚本：(a) 对 $\mathrm{Bernoulli}(0.2)$ 部分和在 $a = 0.5$ 处（$n = 20, 40, 80$）运行指数倾移重要抽样并与精确二项尾概率比较，同时验证次指数 Bahadur–Rao 修正因子 $\sqrt{n}\,\mathbb{P}(\bar{X}_n \ge a)\,e^{n I(a)}$ 趋近有限正极限；(b) 在 $200 \times 200$ 网格上计算 Arnold 猫映射对示性函数 $\mathbf{1}_{[0, 1/2)^2} - \frac{1}{4}$ 的自相关衰减，并与圆周无理旋转的不衰减振荡对照。

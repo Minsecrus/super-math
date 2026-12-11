@@ -3,9 +3,9 @@
 > [!TIP] 信息流、最优预测与公平博弈的守恒律
 > 若第 19 章研究的是“全局一次性观测”下的统计极限，那么现代随机分析真正迈入动态世界的门槛，在于用数学精准刻画**随时间递增的信息流（滤子）**。给定当前掌握的部分信息 $\mathcal{G} \subseteq \mathcal{F}$，对未知随机量 $X$ 的最佳估计是什么？
 >
-> - **条件期望的几何与测度双魂**：在 $L^2$ 中，$\mathbb{E}[X \mid \mathcal{G}]$ 恰是向已知信息子空间 $L^2(\mathcal{G})$ 的**正交投影**（均方最优预测）；在一般 $L^1$ 中，第 5 章的 **Radon–Nikodym 定理**保证了它的绝对存在性与唯一性；
-> - **鞅与停时**：**鞅（martingale）**是“未来条件期望恒等于当下”的公平博弈抽象；**Doob 极大不等式**控制全路径最大振幅，**Doob 上穿引理与鞅收敛定理**把有界鞅推向几乎必然收敛，而**可选停时定理**界定了何时“择机离场”仍无法打破公平律；
-> - **走向随机微积分的桥梁**：**Doob–Meyer 分解**将任意带趋势的下鞅唯一拆解为“纯公平噪声（局部鞅）+ 可预测递增补偿过程”，直接孕育出第 21 章布朗二次变差与 It\^o 积分。
+> - **条件期望的几何与测度刻画**：在 $L^2$ 中，$\mathbb{E}[X \mid \mathcal{G}]$ 恰是向已知信息子空间 $L^2(\mathcal{G})$ 的**正交投影**（均方最优预测）；在一般 $L^1$ 中，第 5 章的 **Radon–Nikodym 定理**保证了它的存在性与唯一性；
+> - **鞅与停时**：**鞅（martingale）**是“未来条件期望恒等于当下”的公平博弈抽象；**Doob 极大不等式**控制全路径最大振幅，**Doob 上穿引理与鞅收敛定理**保证 $L^1$ 有界下鞅几乎必然收敛，而**可选停时定理**界定了何时“择机离场”仍保持期望守恒；
+> - **走向随机微积分的桥梁**：**Doob–Meyer 分解**将任意带趋势的下鞅唯一拆解为“公平噪声（鞅或局部鞅）+ 可预测递增补偿过程”，直接引出第 21 章布朗二次变差与 It\^o 积分。
 
 ## 20.1 滤子空间与条件期望的存在唯一性
 
@@ -63,9 +63,9 @@
 > (H \cdot X)_n \coloneqq \sum_{k=1}^n H_k (X_k - X_{k-1}), \qquad n \ge 1.
 > $$
 
-经典鞅标本随处可见：(i) 独立零均值变量的部分和 $S_n = \sum_{k=1}^n \xi_k$；(ii) 指数鞅 $e^{\theta S_n - n\Lambda(\theta)}$（第 19 章大偏差倾移的动态化！）；(iii) Doob 闭鞅 $M_n = \mathbb{E}[X \mid \mathcal{F}_n]$（随信息递增不断精炼对同一 $X \in L^1$ 的估计）；(iv) 若 $M$ 为鞅且 $\varphi$ 凸（或 $X$ 为下鞅且 $\varphi$ 递增凸），由条件 Jensen 不等式知 $\varphi(M_n)$ 必为下鞅（特别地 $|M_n|^p$ 与 $(X_n - a)^+$ 皆为下鞅）。
+常见的鞅包括：(i) 独立零均值变量的部分和 $S_n = \sum_{k=1}^n \xi_k$；(ii) 指数鞅 $e^{\theta S_n - n\Lambda(\theta)}$（$\Lambda(\theta) < \infty$，即第 19 章大偏差指数倾移的动态形式）；(iii) Doob 闭鞅 $M_n = \mathbb{E}[X \mid \mathcal{F}_n]$（随信息递增不断更新对同一 $X \in L^1$ 的条件估计）；(iv) 若 $M$ 为鞅且 $\varphi$ 凸（或 $X$ 为下鞅且 $\varphi$ 递增凸）且相应复合变量可积，由条件 Jensen 不等式知 $\varphi(M_n)$（或 $\varphi(X_n)$）为下鞅（特别地，当 $p \ge 1$ 且 $M_n \in L^p$ 时 $|M_n|^p$，以及 $(X_n - a)^+$ 皆为下鞅）。
 
-> [!IMPORTANT] 命题 20.5（赌博策略无法战胜公平游戏）
+> [!IMPORTANT] 命题 20.5（鞅变换保持鞅性）
 > 若 $(M_n)$ 为鞅且 $(H_n)$ 有界可预测（$|H_n| \le C_n$），则 $(H \cdot M)_n$ 仍是鞅；若 $(X_n)$ 为下鞅且 $(H_n)$ 非负有界可预测，则 $(H \cdot X)_n$ 仍是下鞅。
 
 **证明.** 由 $H_n$ 的 $\mathcal{F}_{n-1}$-可测性与“取出已知量”性质（命题 20.3(3)），
@@ -102,7 +102,7 @@ $$
     = \int_{\{X_n^* \ge \lambda\}} X_n\,\mathrm{d}\mathbb{P}.
 $$
 
-  **(2)** 为避免除以 $\infty$，先对任意截断常数 $K > 0$ 记 $Y \coloneqq X_n^* \wedge K$（显然 $\|Y\|_{L^p} \le K < \infty$）。借助第 4 章层饼公式与 Fubini–Tonelli 定理，注意到 $\{Y \ge \lambda\} \subseteq \{X_n^* \ge \lambda\}$（对 $\lambda \in (0, K]$）并代入 (1)：
+  **(2)** 为避免除以 $\infty$，先对任意截断常数 $K > 0$ 记 $Y \coloneqq X_n^* \wedge K$（显然 $\|Y\|_{L^p} \le K < \infty$）。借助第 4 章层饼公式与 Fubini–Tonelli 定理，注意到对 $\lambda \in (0, K]$ 有 $\{Y \ge \lambda\} = \{X_n^* \ge \lambda\}$，代入 (1) 得：
   
 $$
 \begin{aligned}
@@ -122,7 +122,7 @@ $$
 
   若 $\mathbb{E}[Y^p] > 0$，两边同除以 $(\mathbb{E}[Y^p])^{(p-1)/p}$ 得 $\|Y\|_{L^p} \le \frac{p}{p-1}\|X_n\|_{L^p}$（$\mathbb{E}[Y^p]=0$ 时平凡成立）。最后令 $K \to \infty$，由单调收敛定理即证 $\|X_n^*\|_{L^p} \le \frac{p}{p-1}\|X_n\|_{L^p}$。 $\blacksquare$
 
-Doob 极大不等式断言：鞅全路径最高峰的 $L^p$ 能量完全受控于**终点时刻**的 $L^p$ 能量！下一步，为了证明 $L^1$ 有界下鞅几乎必然收敛，Doob 构思了基于低买高卖策略的**上穿引理**：
+Doob 极大不等式表明：鞅全路径极大值的 $L^p$ 范数完全受控于**终点时刻**的 $L^p$ 范数。下一步，为了证明 $L^1$ 有界下鞅几乎必然收敛，Doob 引入了基于低买高卖策略的**上穿引理**：
 
 > [!IMPORTANT] 引理 20.7（Doob 上穿引理）
 > 设 $(X_k)_{k=0}^n$ 为下鞅，给定区间 $[a, b]$（$a < b$），记 $U_n([a, b]; X)$ 为序列 $(X_0, \dots, X_n)$ 从 $\le a$ 向上穿越至 $\ge b$ 的完整次数。则
@@ -137,7 +137,7 @@ $$
 H_k \coloneqq \mathbf{1}_{\{H_{k-1} = 1,\, Y_{k-1} < b\}} + \mathbf{1}_{\{H_{k-1} = 0,\, Y_{k-1} \le a\}}, \qquad k \ge 2.
 $$
 
-  显然 $H_k \in \mathcal{F}_{k-1}$ 可预测且取值于 $\{0, 1\}$。每次完整上穿都在 $Y \le a$（实际 $= a$）时买入持有直至 $Y \ge b$ 卖出，净赚至少 $b - a$；即使末段尚处于未完成持仓中，因 $Y_n \ge a$，该段收益 $Y_n - a \ge 0$ 绝不亏损！故恒有 $(b - a) U_n \le (H \cdot Y)_n$。令互补策略 $K_k \coloneqq 1 - H_k \in \{0, 1\}$，它同样非负有界可预测，由命题 20.5 知 $(K \cdot Y)$ 是初值为 $0$ 的下鞅，故 $\mathbb{E}[(K\cdot Y)_n] \ge 0$！又因为 $Y_n - Y_0 = (H\cdot Y)_n + (K\cdot Y)_n$，两边取期望立得
+  显然 $H_k \in \mathcal{F}_{k-1}$ 可预测且取值于 $\{0, 1\}$。每次完整上穿都在 $Y \le a$（实际 $= a$）时买入持有直至 $Y \ge b$ 卖出，净赚至少 $b - a$；即使末段尚处于未完成持仓中，因 $Y_n \ge a$，该段收益 $Y_n - a \ge 0$ 非负。故恒有 $(b - a) U_n \le (H \cdot Y)_n$。令互补策略 $K_k \coloneqq 1 - H_k \in \{0, 1\}$，它同样非负有界可预测，由命题 20.5 知 $(K \cdot Y)$ 是初值为 $0$ 的下鞅，故 $\mathbb{E}[(K\cdot Y)_n] \ge 0$。又因为 $Y_n - Y_0 = (H\cdot Y)_n + (K\cdot Y)_n$，两边取期望立得
   
 $$
 (b - a)\,\mathbb{E}[U_n] \le \mathbb{E}[(H\cdot Y)_n] = \mathbb{E}[Y_n - Y_0] - \mathbb{E}[(K\cdot Y)_n] \le \mathbb{E}[(X_n - a)^+] - \mathbb{E}[(X_0 - a)^+]. \qedhere
@@ -162,9 +162,9 @@ $$
 \end{aligned}
 $$
 
-  后者为可数个零测集之并，概率为 $0$！故极限 $X_\infty \coloneqq \lim_{n\to\infty} X_n$ 几乎必然存在。最后验证 $X_\infty \in L^1$：利用 $|X_n| = 2X_n^+ - X_n$ 及下鞅性 $\mathbb{E}[X_n] \ge \mathbb{E}[X_0]$，有 $\mathbb{E}[|X_n|] \le 2\sup_k \mathbb{E}[X_k^+] - \mathbb{E}[X_0] < \infty$；由 Fatou 引理得 $\mathbb{E}[|X_\infty|] \le \liminf_{n\to\infty}\mathbb{E}[|X_n|] < \infty$，从而 $X_\infty$ 几乎必然有限且可积。对非负上鞅 $Z_n \ge 0$，令 $X_n = -Z_n \le 0$ 满足 $X_n^+ \equiv 0$ 即得推论。 $\blacksquare$
+  后者为可数个零测集之并，概率为 $0$。故极限 $X_\infty \coloneqq \lim_{n\to\infty} X_n$ 几乎必然存在。最后验证 $X_\infty \in L^1$：利用 $|X_n| = 2X_n^+ - X_n$ 及下鞅性 $\mathbb{E}[X_n] \ge \mathbb{E}[X_0]$，有 $\mathbb{E}[|X_n|] \le 2\sup_k \mathbb{E}[X_k^+] - \mathbb{E}[X_0] < \infty$；由 Fatou 引理得 $\mathbb{E}[|X_\infty|] \le \liminf_{n\to\infty}\mathbb{E}[|X_n|] < \infty$，从而 $X_\infty$ 几乎必然有限且可积。对非负上鞅 $Z_n \ge 0$，令 $X_n = -Z_n \le 0$ 满足 $X_n^+ \equiv 0$ 即得推论。 $\blacksquare$
 
-然而，$L^1$ 有界鞅的几乎必然收敛**绝不自动保证 $L^1$ 收敛**！要填平 a.s. 收敛与 $L^1$ 收敛之间的鸿沟，恰需**一致可积性（uniform integrability, UI）**：随机变量族 $\mathcal{C} \subseteq L^1$ 称为一致可积，若 $\lim_{K \to \infty} \sup_{X \in \mathcal{C}} \mathbb{E}[|X|\mathbf{1}_{\{|X| > K\}}] = 0$。（例如 $L^p$ 有界族（$p > 1$）或被单一 $L^1$ 函数控制的族皆自动一致可积。）由 Vitali 收敛定理（$X_n \xrightarrow{\mathbb{P}} X$ 且 UI $\iff X_n \xrightarrow{L^1} X$）立得闭鞅的充要刻画：
+然而，$L^1$ 有界鞅的几乎必然收敛**并不自动保证 $L^1$ 收敛**。要跨越 a.s. 收敛与 $L^1$ 收敛之间的差距，恰需**一致可积性（uniform integrability, UI）**：随机变量族 $\mathcal{C} \subseteq L^1$ 称为一致可积，若 $\lim_{K \to \infty} \sup_{X \in \mathcal{C}} \mathbb{E}[|X|\mathbf{1}_{\{|X| > K\}}] = 0$。（例如 $L^p$ 有界族（$p > 1$）或被单一 $L^1$ 函数控制的族皆自动一致可积。）由 Vitali 收敛定理（$X_n \xrightarrow{\mathbb{P}} X$ 且 UI $\iff X_n \xrightarrow{L^1} X$）立得闭鞅的充要刻画：
 
 > [!IMPORTANT] 定理 20.9（一致可积鞅的 $L^1$ 收敛定理）
 > 设 $(M_n)_{n \ge 0}$ 为鞅，记 $\mathcal{F}_\infty \coloneqq \sigma\bigl(\bigcup_{n=0}^\infty \mathcal{F}_n\bigr)$。以下四条等价：
@@ -174,20 +174,20 @@ $$
 > 3. 存在 $X \in L^1$ 使 $M_n = \mathbb{E}[X \mid \mathcal{F}_n]$（即闭鞅，且此时 $M_\infty = \mathbb{E}[X \mid \mathcal{F}_\infty]$）；
 > 4. $M_n \to M_\infty$ 几乎必然且 $\lim_{n\to\infty}\mathbb{E}[|M_n|] = \mathbb{E}[|M_\infty|] < \infty$。
 
- **证明要点**：$(1) \Rightarrow (2)$：UI 蕴含 $\sup_n \mathbb{E}[|M_n|] < \infty$，由定理 20.8 得 $M_n \to M_\infty$ a.s.，再由 Vitali 收敛定理得 $L^1$ 收敛。$(2) \Rightarrow (3)$：对任意 $A \in \mathcal{F}_n$ 与 $m \ge n$，鞅性给出 $\int_A M_n\,\mathrm{d}\mathbb{P} = \int_A M_m\,\mathrm{d}\mathbb{P} \xrightarrow{m\to\infty} \int_A M_\infty\,\mathrm{d}\mathbb{P}$（因 $L^1$ 收敛），故 $M_n = \mathbb{E}[M_\infty \mid \mathcal{F}_n]$。$(3) \Rightarrow (1)$：由条件 Jensen 不等式，$|M_n| \le \mathbb{E}[|X| \mid \mathcal{F}_n]$；对任意 $\varepsilon > 0$，由 $X \in L^1$ 的绝对连续性取 $\delta > 0$ 使 $\mathbb{P}(A) < \delta \implies \int_A |X|\,\mathrm{d}\mathbb{P} < \varepsilon$，取 $K > \mathbb{E}[|X|]/\delta$ 则 $\mathbb{P}(|M_n|>K) \le \mathbb{E}[|X|]/K < \delta$，从而 $\int_{\{|M_n|>K\}} |M_n|\,\mathrm{d}\mathbb{P} \le \int_{\{|M_n|>K\}} |X|\,\mathrm{d}\mathbb{P} < \varepsilon$ 对一切 $n$ 一致成立！$(2) \Leftrightarrow (4)$ 由 Scheffé 引理直接给出。
+ **证明要点**：$(1) \Rightarrow (2)$：UI 蕴含 $\sup_n \mathbb{E}[|M_n|] < \infty$，由定理 20.8 得 $M_n \to M_\infty$ a.s.，再由 Vitali 收敛定理得 $L^1$ 收敛。$(2) \Rightarrow (3)$：对任意 $A \in \mathcal{F}_n$ 与 $m \ge n$，鞅性给出 $\int_A M_n\,\mathrm{d}\mathbb{P} = \int_A M_m\,\mathrm{d}\mathbb{P} \xrightarrow{m\to\infty} \int_A M_\infty\,\mathrm{d}\mathbb{P}$（因 $L^1$ 收敛），故 $M_n = \mathbb{E}[M_\infty \mid \mathcal{F}_n]$。$(3) \Rightarrow (1)$：由条件 Jensen 不等式，$|M_n| \le \mathbb{E}[|X| \mid \mathcal{F}_n]$；对任意 $\varepsilon > 0$，由 $X \in L^1$ 的绝对连续性取 $\delta > 0$ 使 $\mathbb{P}(A) < \delta \implies \int_A |X|\,\mathrm{d}\mathbb{P} < \varepsilon$，取 $K > \mathbb{E}[|X|]/\delta$ 则 $\mathbb{P}(|M_n|>K) \le \mathbb{E}[|X|]/K < \delta$，从而 $\int_{\{|M_n|>K\}} |M_n|\,\mathrm{d}\mathbb{P} \le \int_{\{|M_n|>K\}} |X|\,\mathrm{d}\mathbb{P} < \varepsilon$ 对一切 $n$ 一致成立。$(2) \Leftrightarrow (4)$ 由 Scheffé 引理直接给出。
 
 ## 20.3 停时、可选停时定理与 Doob–Meyer 分解
 
 > [!NOTE] 定义 20.10（停时与停时 $\sigma$-代数）
-> 设 $(\mathcal{F}_t)_{t \in I}$ 为滤子。随机时刻 $\tau : \Omega \to I \cup \{\infty\}$ 称为**停时（stopping time）**，若对一切 $t \in I$ 均有 $\{\tau \le t\} \in \mathcal{F}_t$（决策“是否在时刻 $t$ 之前停手”仅依赖截至 $t$ 的历史信息，绝不偷看未来）。定义**停时 $\sigma$-代数**为
+> 设 $(\mathcal{F}_t)_{t \in I}$ 为滤子。随机时刻 $\tau : \Omega \to I \cup \{\infty\}$ 称为**停时（stopping time）**，若对一切 $t \in I$ 均有 $\{\tau \le t\} \in \mathcal{F}_t$（决策“是否在时刻 $t$ 之前停止”仅依赖截至 $t$ 的历史信息，不依赖未来信息）。定义**停时 $\sigma$-代数**为
 >
 > $$
 > \mathcal{F}_\tau \coloneqq \bigl\{A \in \mathcal{F}_\infty \;\big|\; \forall t \in I,\; A \cap \{\tau \le t\} \in \mathcal{F}_t\bigr\},
 > $$
 >
->   它精准编码“直至随机时刻 $\tau$ 所获知的全部信息”。给定过程 $X$，称 $X_t^\tau \coloneqq X_{t \wedge \tau}$ 为**停止过程**。
+>   它刻画“直至随机时刻 $\tau$ 所获知的全部信息”。给定过程 $X$，称 $X_t^\tau \coloneqq X_{t \wedge \tau}$ 为**停止过程**。
 
-在离散时间，对任意停时 $\tau$，指示器 $H_k \coloneqq \mathbf{1}_{\{\tau \ge k\}} = 1 - \mathbf{1}_{\{\tau \le k-1\}} \in \mathcal{F}_{k-1}$ 显然非负有界可预测，且 $X_{n \wedge \tau} = X_0 + (H \cdot X)_n$！由命题 20.5 立即推知：**鞅（下鞅）被任意停时截停后仍是鞅（下鞅）**，故 $\mathbb{E}[X_{n \wedge \tau}] = \mathbb{E}[X_0]$（下鞅 $\ge$）对一切确定 $n$ 恒成立。真正微妙的是令 $n \to \infty$ 取极限：
+在离散时间，对任意停时 $\tau$，指示器 $H_k \coloneqq \mathbf{1}_{\{\tau \ge k\}} = 1 - \mathbf{1}_{\{\tau \le k-1\}} \in \mathcal{F}_{k-1}$ 显然非负有界可预测，且 $X_{n \wedge \tau} = X_0 + (H \cdot X)_n$。由命题 20.5 立即推知：**鞅（下鞅）被任意停时截停后仍是鞅（下鞅）**，故 $\mathbb{E}[X_{n \wedge \tau}] = \mathbb{E}[X_0]$（下鞅 $\ge$）对一切确定 $n$ 恒成立。真正微妙的是令 $n \to \infty$ 取极限：
 
 > [!IMPORTANT] 定理 20.11（Doob 可选停时定理（Optional Stopping Theorem））
 > 设 $\sigma \le \tau$ 为离散滤子 $(\mathcal{F}_n)$ 的两个停时。
@@ -196,7 +196,7 @@ $$
 > 2. **一致可积情形**：若 $(M_n)$ 是一致可积鞅（即 $M_n = \mathbb{E}[M_\infty \mid \mathcal{F}_n]$），则对任意停时 $\sigma \le \tau \le \infty$ 皆有 $M_\tau = \mathbb{E}[M_\infty \mid \mathcal{F}_\tau]$、$M_\sigma = \mathbb{E}[M_\tau \mid \mathcal{F}_\sigma]$ 及 $\mathbb{E}[M_\tau] = \mathbb{E}[M_0]$。
 > 3. **实用充分判准**：若 $(M_n)$ 为鞅，$\mathbb{E}[\tau] < \infty$，且存在常数 $C$ 使 $\mathbb{E}[|M_{n+1} - M_n| \mid \mathcal{F}_n] \le C$ a.s.，则 $\{M_{n \wedge \tau}\}$ 一致可积且 $\mathbb{E}[M_\tau] = \mathbb{E}[M_0]$。
 
-**证明.** **(1)** 任取 $A \in \mathcal{F}_\sigma$，考察策略 $H_k \coloneqq \mathbf{1}_A \mathbf{1}_{\{\sigma < k \le \tau\}}$（$1 \le k \le N$）。注意到 $\{H_k = 1\} = (A \cap \{\sigma \le k-1\}) \cap \{\tau \le k-1\}^c \in \mathcal{F}_{k-1}$，故 $(H_k)$ 非负有界可预测！直接求和得 $(H \cdot X)_N = \mathbf{1}_A (X_\tau - X_\sigma)$。由命题 20.5 知 $(H \cdot X)$ 是从 $0$ 出发的下鞅，故 $\mathbb{E}[\mathbf{1}_A (X_\tau - X_\sigma)] = \mathbb{E}[(H\cdot X)_N] \ge 0$，即 $\int_A X_\sigma\,\mathrm{d}\mathbb{P} \le \int_A X_\tau\,\mathrm{d}\mathbb{P}$，从而 $X_\sigma \le \mathbb{E}[X_\tau \mid \mathcal{F}_\sigma]$ a.s.（鞅情形对 $\pm M$ 同时应用即取等号）。
+**证明.** **(1)** 任取 $A \in \mathcal{F}_\sigma$，考察策略 $H_k \coloneqq \mathbf{1}_A \mathbf{1}_{\{\sigma < k \le \tau\}}$（$1 \le k \le N$）。注意到 $\{H_k = 1\} = (A \cap \{\sigma \le k-1\}) \cap \{\tau \le k-1\}^c \in \mathcal{F}_{k-1}$，故 $(H_k)$ 非负有界可预测。直接求和得 $(H \cdot X)_N = \mathbf{1}_A (X_\tau - X_\sigma)$。由命题 20.5 知 $(H \cdot X)$ 是从 $0$ 出发的下鞅，故 $\mathbb{E}[\mathbf{1}_A (X_\tau - X_\sigma)] = \mathbb{E}[(H\cdot X)_N] \ge 0$，即 $\int_A X_\sigma\,\mathrm{d}\mathbb{P} \le \int_A X_\tau\,\mathrm{d}\mathbb{P}$，从而 $X_\sigma \le \mathbb{E}[X_\tau \mid \mathcal{F}_\sigma]$ a.s.（鞅情形对 $\pm M$ 同时应用即取等号）。
 
   **(2)** 只需证对任意停时 $\tau \le \infty$ 有 $M_\tau = \mathbb{E}[M_\infty \mid \mathcal{F}_\tau]$（再对 $\mathcal{F}_\sigma \subseteq \mathcal{F}_\tau$ 用塔性质即得 $M_\sigma = \mathbb{E}[M_\tau \mid \mathcal{F}_\sigma]$）。先检验 $M_\tau \in L^1$：由 $|M_{n\wedge\tau}| \le \mathbb{E}[|M_\infty| \mid \mathcal{F}_{n\wedge\tau}]$（或对有界停时 $\tau \wedge n$ 用 (1) 得 $\mathbb{E}[|M_{\tau \wedge n}|] \le \mathbb{E}[|M_n|] \le \mathbb{E}[|M_\infty|]$），由 Fatou 引理得 $\mathbb{E}[|M_\tau|] \le \mathbb{E}[|M_\infty|] < \infty$。再任取 $A \in \mathcal{F}_\tau$，分解为可数不交并 $A = (A \cap \{\tau = \infty\}) \sqcup \bigsqcup_{n=0}^\infty (A \cap \{\tau = n\})$。因 $A \cap \{\tau = n\} \in \mathcal{F}_n$ 且 $M_n = \mathbb{E}[M_\infty \mid \mathcal{F}_n]$，利用可积性交换求和与积分得
   
@@ -209,7 +209,7 @@ $$
 \end{aligned}
 $$
 
-  加之 $M_\tau$ 显然 $\mathcal{F}_\tau$-可测，故 $M_\tau = \mathbb{E}[M_\infty \mid \mathcal{F}_\tau]$ a.s.！
+  加之 $M_\tau$ 显然 $\mathcal{F}_\tau$-可测，故 $M_\tau = \mathbb{E}[M_\infty \mid \mathcal{F}_\tau]$ a.s.。
 
   **(3)** 记 $Y \coloneqq |M_0| + \sum_{k=1}^\tau |M_k - M_{k-1}|$。显然 $|M_{n \wedge \tau}| \le Y$，且由 Tonelli 定理与 $\{\tau \ge k\} \in \mathcal{F}_{k-1}$ 得
   
@@ -224,10 +224,10 @@ $$
 > 考察从 $S_0 = 0$ 出发的简单对称随机游走 $S_n = \sum_{k=1}^n \xi_k$（$\mathbb{P}(\xi_k = \pm 1) = 1/2$），定义首次盈利停时 $\tau \coloneqq \inf\{n \ge 1 \mid S_n = 1\}$。一维对称随机游走常返，故 $\mathbb{P}(\tau < \infty) = 1$ 且 $S_\tau \equiv 1$，从而
 >
 > $$
-> \mathbb{E}[S_\tau] = 1 \neq 0 = \mathbb{E}[S_0]!
+> \mathbb{E}[S_\tau] = 1 \neq 0 = \mathbb{E}[S_0].
 > $$
 >
->   可选停时定理为何失效？因为 $\mathbb{E}[\tau] = +\infty$，且停止鞅 $M_n = S_{n \wedge \tau}$ 虽几乎必然收敛于 $1$，却**非一致可积**：等价地，令 $X_n = 1 - S_{n \wedge \tau}$ 是初值为 $1$ 的非负鞅，几乎必然趋零而期望恒为 $1$！在触及 $+1$ 之前，路径的潜在回撤深度无界——任何有限本金（加设下吸收壁 $-a$）都会立刻将 $\tau$ 变为可积停时，使 $\mathbb{E}[S_\tau] = 0$ 恢复铁律。
+>   可选停时定理为何失效？因为 $\mathbb{E}[\tau] = +\infty$，且停止鞅 $M_n = S_{n \wedge \tau}$ 虽几乎必然收敛于 $1$，却**非一致可积**：等价地，令 $X_n = 1 - S_{n \wedge \tau}$ 是初值为 $1$ 的非负鞅，几乎必然趋零而期望恒为 $1$。在触及 $+1$ 之前，路径的潜在回撤深度无界——任何有限本金（加设下吸收壁 $-a$）都会立刻将 $\tau$ 变为可积停时，使 $\mathbb{E}[S_\tau] = 0$ 重新成立。
 
 最后，如何将任意带漂移的下鞅拆解为“纯公平鞅 + 可预测趋势”？离散情形立即可构造，连续时间则通向随机微积分的深层结构：
 
@@ -239,7 +239,7 @@ $$
 > X_t = X_0 + M_t + A_t, \qquad M_0 = A_0 = 0,
 > $$
 >
->     其中 $(M_t)$ 为局部鞅，$(A_t)$ 为右连、递增的**可预测补偿过程**。
+>     其中 $(M_t)$ 为鞅，$(A_t)$ 为右连、递增且可积的**可预测补偿过程**（若取消类 $(\mathrm{DL})$ 假定而仅考虑局部下鞅，则 $(M_t)$ 为局部鞅）。
 
 **离散情形完整证明与连续情形核心意义.** (1) 若分解存在，取条件期望 $\mathbb{E}[X_k - X_{k-1} \mid \mathcal{F}_{k-1}] = \mathbb{E}[M_k - M_{k-1} \mid \mathcal{F}_{k-1}] + (A_k - A_{k-1}) = A_k - A_{k-1}$（因 $A_k \in \mathcal{F}_{k-1}$），故唯一解必为
   
@@ -247,9 +247,9 @@ $$
 A_n \coloneqq \sum_{k=1}^n \mathbb{E}\bigl[X_k - X_{k-1} \mid \mathcal{F}_{k-1}\bigr], \qquad M_n \coloneqq X_n - X_0 - A_n.
 $$
 
-  反代立验 $M$ 为鞅、$A$ 可预测，且 $A_k - A_{k-1} \ge 0 \iff \mathbb{E}[X_k - X_{k-1} \mid \mathcal{F}_{k-1}] \ge 0$。特别对平方可积鞅 $M$，下鞅 $M_n^2$ 的递增补偿过程恰是**可预测二次变差** $\langle M \rangle_n \coloneqq \sum_{k=1}^n \mathbb{E}[(M_k - M_{k-1})^2 \mid \mathcal{F}_{k-1}]$！
+  反代立验 $M$ 为鞅、$A$ 可预测，且 $A_k - A_{k-1} \ge 0 \iff \mathbb{E}[X_k - X_{k-1} \mid \mathcal{F}_{k-1}] \ge 0$。特别对平方可积鞅 $M$，下鞅 $M_n^2$ 的递增补偿过程恰是**可预测二次变差** $\langle M \rangle_n \coloneqq \sum_{k=1}^n \mathbb{E}[(M_k - M_{k-1})^2 \mid \mathcal{F}_{k-1}]$。
 
-  (2) 连续时间下无法对“相邻两步”直接求和，需沿二进分划做离散 Doob 分解并借类 $(\mathrm{DL})$ 与弱 $L^1$ 紧性取极限（Meyer 1962）。其最重大的直接推论是：对任意连续平方可积鞅 $(M_t)$，下鞅 $M_t^2$ 自动具有唯一连续递增补偿过程 $\langle M \rangle_t$ 使 $M_t^2 - \langle M \rangle_t$ 成为局部鞅——对第 21 章的标准布朗运动 $B_t$，这恰是 $[B]_t = \langle B \rangle_t = t$，从而奠定一般半鞅随机积分的基石！ $\blacksquare$
+  (2) 连续时间下无法对“相邻两步”直接求和，需沿二进分划做离散 Doob 分解并借类 $(\mathrm{DL})$ 与弱 $L^1$ 紧性取极限。其核心推论是：对任意连续平方可积鞅 $(M_t)$，下鞅 $M_t^2$ 具有唯一连续递增补偿过程 $\langle M \rangle_t$ 使 $M_t^2 - \langle M \rangle_t$ 成为鞅（对一般连续局部鞅则为局部鞅）；对第 21 章的标准布朗运动 $B_t$，这恰给出 $[B]_t = \langle B \rangle_t = t$，为一般半鞅随机积分奠定基础。 $\blacksquare$
 
 ## 20.4 数值镜像：赌徒破产停时与非一致可积鞅反例
 
@@ -257,7 +257,7 @@ $$
 
 #### 数值与代码镜像：Python / NumPy：双边界停时解析核验与乘性非 UI 鞅质量逃逸
 
-下方脚本演示两大核心现象：(1) 带吸收壁 $\{-a, b\}$（$a = 6,\, b = 10$）的随机游走：在对称情形（$p = 0.5$）下，由鞅 $S_n$ 与 $S_n^2 - n$ 应用可选停时定理立得 $\mathbb{P}(S_\tau = b) = \frac{a}{a+b} = 0.375$ 与 $\mathbb{E}[\tau] = ab = 60$；在非对称情形（$p = 0.45$）下，借指数鞅 $((1-p)/p)^{S_n}$ 与 $S_n - (2p-1)n$ 同样给出闭式解，与 $20{,}000$ 条轨迹仿真逐项核对。(2) 构造非负乘性鞅 $M_n = \prod_{k=1}^n \xi_k$（$\mathbb{P}(\xi_k = 0.5) = \mathbb{P}(\xi_k = 1.5) = 1/2$），理论期望恒为 $\mathbb{E}[M_n] \equiv 1$，但因 $\mathbb{E}[\ln \xi_k] = \frac{1}{2}\ln(0.75) < 0$，按 SLLN 几乎所有轨道指数级坠零——直观展示非一致可积鞅的“质量向极端稀有事件逃逸”奇观！
+下方脚本演示两大核心现象：(1) 带吸收壁 $\{-a, b\}$（$a = 6,\, b = 10$）的随机游走：在对称情形（$p = 0.5$）下，由鞅 $S_n$ 与 $S_n^2 - n$ 应用可选停时定理立得 $\mathbb{P}(S_\tau = b) = \frac{a}{a+b} = 0.375$ 与 $\mathbb{E}[\tau] = ab = 60$；在非对称情形（$p = 0.45$）下，借指数鞅 $((1-p)/p)^{S_n}$ 与 $S_n - (2p-1)n$ 同样给出闭式解，与 $20{,}000$ 条轨迹仿真逐项核对。(2) 构造非负乘性鞅 $M_n = \prod_{k=1}^n \xi_k$（$\mathbb{P}(\xi_k = 0.5) = \mathbb{P}(\xi_k = 1.5) = 1/2$），理论期望恒为 $\mathbb{E}[M_n] \equiv 1$，但因 $\mathbb{E}[\ln \xi_k] = \frac{1}{2}\ln(0.75) < 0$，按 SLLN 几乎所有轨道以指数速率趋于零，直观展示非一致可积鞅的概率质量向极端稀有事件集中的现象。
 
 ```python
 import numpy as np
@@ -305,14 +305,14 @@ if __name__ == "__main__":
     demo_non_ui_martingale()
 ```
 
-  **现象解读**：在双边界随机游走中，$p = 0.5$ 时实测胜率 $0.3769$ 与期望停时 $60.40$ 精确逼近解析解 $0.3750$ 与 $60.00$；当胜率微降至 $p = 0.45$，指数鞅公式预测胜率骤跌至 $0.0981$、期望停时 $44.31$，模拟值 $0.0951$ 与 $44.36$ 高度吻合。更为震撼的是非一致可积乘性鞅 $M_n$：至 $n = 50$ 时样本均值维持在 $0.9390$，但中位数已跌至 $7.53 \times 10^{-4}$；至 $n = 150$ 时 $97.06\%$ 的轨道低于 $10^{-4}$（中位数 $4.26 \times 10^{-10}$），样本均值却因极个别巨幅上跳而剧烈波动至 $1.7638$；至 $n = 300$ 时 $99.98\%$ 轨道低于 $10^{-4}$、中位数为 $1.82 \times 10^{-19}$、样本均值骤塌为 $0.0000$——尽管严格数学上 $\mathbb{E}[M_{300}] \equiv 1$，全部概率质量已被压缩进 $50{,}000$ 次采样几乎永难触及的超高峰尾事件之中！
+  **现象解读**：在双边界随机游走中，$p = 0.5$ 时实测胜率 $0.3769$ 与期望停时 $60.40$ 精确逼近解析解 $0.3750$ 与 $60.00$；当胜率微降至 $p = 0.45$，指数鞅公式预测胜率骤跌至 $0.0981$、期望停时 $44.31$，模拟值 $0.0951$ 与 $44.36$ 高度吻合。另一方面，考察非一致可积乘性鞅 $M_n$：至 $n = 50$ 时样本均值维持在 $0.9390$，但中位数已跌至 $7.53 \times 10^{-4}$；至 $n = 150$ 时 $97.06\%$ 的轨道低于 $10^{-4}$（中位数 $4.26 \times 10^{-10}$），样本均值却因极个别大幅上跳而波动至 $1.7638$；至 $n = 300$ 时 $99.98\%$ 轨道低于 $10^{-4}$、中位数为 $1.82 \times 10^{-19}$、样本均值跌至 $0.0000$——尽管严格数学上 $\mathbb{E}[M_{300}] \equiv 1$，全部概率质量已被压缩进 $50{,}000$ 次采样几乎难以触及的极高尾部事件之中。
 
 ——
 
 > [!NOTE] 多维视角贯通：条件期望、鞅论与随机微积分的接口
-> - **Hilbert 几何与测度对偶视角**：条件期望把第 12 章的正交投影（$L^2$ 均方滤波）与第 5 章的 Radon–Nikodym 密度（$L^1$ 一般定义）铸为一体，将在第 21.3 节非线性滤波中化身为贝叶斯最优估计器 $\pi_t(f) = \mathbb{E}[f(X_t)\mid\mathcal{Y}_t]$。
+> - **Hilbert 几何与测度对偶视角**：条件期望把第 12 章的正交投影（$L^2$ 均方滤波）与第 5 章的 Radon–Nikodym 密度（$L^1$ 一般定义）统一起来，将在第 21.3 节非线性滤波中表现为贝叶斯最优估计器 $\pi_t(f) = \mathbb{E}[f(X_t)\mid\mathcal{Y}_t]$。
 > - **极大控制与弱-强跃迁视角**：Doob 极大不等式（恰似第 10 章 Hardy–Littlewood 极大算子的概率镜像）将终点 $L^p$ 控制整条轨迹；一致可积性精准划出几乎必然收敛通往 $L^1$ 收敛与可选停时定理的通行边界。
-> - **半鞅分解接口（直抵第 21 章）**：Doob–Meyer 分解赋予连续鞅以唯一可预测二次变差 $\langle M \rangle_t$，成为 It\^o 随机积分、It\^o 等距与 Girsanov 测度变换的结构脊梁。
+> - **半鞅分解接口（直抵第 21 章）**：Doob–Meyer 分解赋予连续鞅以唯一可预测二次变差 $\langle M \rangle_t$，成为 It\^o 随机积分、It\^o 等距与 Girsanov 测度变换的结构基础。
 
 ## 本章习题
 

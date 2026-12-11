@@ -1,12 +1,12 @@
 # 第 18 章 微局部分析：拟微分算子、半经典与奇性传播
 
-> [!TIP] 在相空间中解剖奇性：为什么局部化与频率必须同时握在手里？
-> 第 9 章的 Fourier 变换揭示了一个深刻对偶：函数光滑等价于其频谱在无穷远处快速衰减；然而 Fourier 变换是*全局*积分，把空间中每一点的奇性全都混在一起。反之，光滑截断后的奇异支集 $\operatorname{sing\,supp}(u)$ 虽能精准锁定奇点发生的*位置* $x_0$，却丢弃了奇点沿哪个*频率方向* $\xi_0$ 振荡的几何信息——例如两条相交激波在交点处具有相同奇异支集，却各自沿不同法方向传播！
+> [!TIP] 相空间视角：位置局部化与频率方向的联合分析
+> 第 9 章的 Fourier 变换给出了光滑性与频域衰减的对应关系：函数光滑等价于其频谱在无穷远处快速衰减；但 Fourier 变换是*全局*积分，无法区分空间中不同位置的奇性。反之，光滑截断后的奇异支集 $\operatorname{sing\,supp}(u)$ 虽能定位奇点发生的*位置* $x_0$，却丢弃了奇点沿哪个*频率方向* $\xi_0$ 振荡的几何信息——例如两条相交激波在交点处具有相同奇异支集，却各自沿不同法方向传播。
 >
->   **微局部分析（Microlocal Analysis）**的革命性创见，是将分析舞台整体抬升至余切丛**相空间** $T^*\mathbb{R}^n = \mathbb{R}^n_x \times \mathbb{R}^n_\xi$：
+>   **微局部分析（Microlocal Analysis）**的核心思想是将分析对象提升至余切丛**相空间** $T^*\mathbb{R}^n = \mathbb{R}^n_x \times \mathbb{R}^n_\xi$：
 >
-> - **算子代数层面**：常系数微分算子的逆（如 $(1 - \Delta)^{-1}$）不再是微分算子，却是频率乘子 $(1 + 4\pi^2|\xi|^2)^{-1}$。将乘子推广为同时依赖位置与动量的符号 $a(x, \xi)$，便构造出闭合的**拟微分算子代数 $\Psi^m$**：乘法主符号直接相乘，交换子主符号化为古典力学的 **Poisson 括号**，而任何椭圆算子均可递归求得近似逆（**参量 Parametrix**）！
-> - **奇性几何层面**：用方向锥中的局部 Fourier 快降定义**波前集 $\operatorname{WF}(u) \subset T^*\mathbb{R}^n \setminus 0$**，它不仅给出了“何时能把两个分布合法相乘”的锐利判准，更借 **Hörmander 奇性传播定理**揭示：PDE 解的奇性绝非无序扩散，而是严格沿着主符号的哈密顿流（**双特征线**）在相空间中巡航！
+> - **算子代数层面**：常系数微分算子的逆（如 $(1 - \Delta)^{-1}$）不再是微分算子，而是频率乘子 $(1 + 4\pi^2|\xi|^2)^{-1}$。将乘子推广为同时依赖位置与动量的符号 $a(x, \xi)$，便构造出闭合的**拟微分算子代数 $\Psi^m$**：复合主符号为符号乘积，交换子主符号对应古典力学的 **Poisson 括号**，而椭圆算子均可递归求得近似逆（**参量 Parametrix**）。
+> - **奇性几何层面**：用方向锥中的局部 Fourier 快降定义**波前集 $\operatorname{WF}(u) \subset T^*\mathbb{R}^n \setminus 0$**，它给出了分布乘积存在的充分条件，并通过 **Hörmander 奇性传播定理**刻画了线性 PDE 解的奇性沿主符号哈密顿流（**双特征线**）的传播规律。
 
 本章全程延续全卷统一的 Fourier 归一化约定 $\widehat{f}(\xi) = \int_{\mathbb{R}^n} f(x) e^{-2\pi i x\cdot\xi}\,\mathrm{d} x$ 与逆变换 $f(x) = \int_{\mathbb{R}^n} \widehat{f}(\xi) e^{2\pi i x\cdot\xi}\,\mathrm{d}\xi$，并记**归一化微分算子**与**日本括号**为
 
@@ -16,7 +16,7 @@ D_{x_j} \coloneqq \frac{1}{2\pi i}\frac{\partial}{\partial x_j}, \qquad
   \langle\xi\rangle \coloneqq (1 + |\xi|^2)^{1/2}.
 $$
 
-在此约定下，平面波特征关系化为无多余常数因子的纯净形式：$D_x^\alpha e^{2\pi i x\cdot\xi} = \xi^\alpha e^{2\pi i x\cdot\xi}$，且 $\widehat{D_x^\alpha u}(\xi) = \xi^\alpha \widehat{u}(\xi)$（例如 $-\Delta = 4\pi^2\sum_{j=1}^n D_{x_j}^2$ 对应的符号为 $4\pi^2|\xi|^2$）。
+在此约定下，平面波特征关系具有简洁形式：$D_x^\alpha e^{2\pi i x\cdot\xi} = \xi^\alpha e^{2\pi i x\cdot\xi}$，且 $\widehat{D_x^\alpha u}(\xi) = \xi^\alpha \widehat{u}(\xi)$（例如 $-\Delta = 4\pi^2\sum_{j=1}^n D_{x_j}^2$ 对应的符号为 $4\pi^2|\xi|^2$）。
 
 ## 18.1 符号类、拟微分算子、Weyl 量子化与复合演算
 
@@ -57,7 +57,7 @@ $$
 a - \sum_{j=0}^{N-1} a_j = \sum_{j=1}^{N-1}\bigl(\chi(\xi/\lambda_j) - 1\bigr) a_j + \sum_{j=N}^{K} \tilde{a}_j + \sum_{j=K+1}^\infty \tilde{a}_j.
 $$
 
-  第一项关于 $\xi$ 紧支，属 $S^{-\infty}$；第二项为有限和，属 $S^{m_N}_{\rho,\delta}$；第三项对所有 $j \ge K+1$ 满足 $|\alpha|+|\beta| \le j$，逐项被 $2^{-j}\langle\xi\rangle^{m_{j-1}-\rho|\alpha|+\delta|\beta|} \le 2^{-j}\langle\xi\rangle^{m_N-\rho|\alpha|+\delta|\beta|}$ 控制，级数绝对一致收敛于 $S^{m_N}_{\rho,\delta}$！若另有 $\tilde{a} \sim \sum a_j$，则 $a - \tilde{a} \in \bigcap_N S^{m_N}_{\rho,\delta} = S^{-\infty}$。 $\blacksquare$
+  第一项关于 $\xi$ 紧支，属 $S^{-\infty}$；第二项为有限和，属 $S^{m_N}_{\rho,\delta}$；第三项对所有 $j \ge K+1$ 满足 $|\alpha|+|\beta| \le j$，逐项被 $2^{-j}\langle\xi\rangle^{m_{j-1}-\rho|\alpha|+\delta|\beta|} \le 2^{-j}\langle\xi\rangle^{m_N-\rho|\alpha|+\delta|\beta|}$ 控制，级数绝对一致收敛于 $S^{m_N}_{\rho,\delta}$。若另有 $\tilde{a} \sim \sum a_j$，则 $a - \tilde{a} \in \bigcap_N S^{m_N}_{\rho,\delta} = S^{-\infty}$。 $\blacksquare$
 
 ### 18.4.2 标准左量子化、Weyl 对称量子化与半经典缩放
 
@@ -92,7 +92,7 @@ $$
 >
 >     半经典 Weyl 量子化 $\operatorname{Op}_h^w(a)$ 只需将上式 $a(x, \eta)$ 替换为 $a(\frac{x+y}{2}, \eta)$。
 
-对每个 $a \in S^m_{\rho,\delta}$，借分部积分易证 $\operatorname{Op}(a)$ 连续映射 $\mathcal{S}(\mathbb{R}^n) \to \mathcal{S}(\mathbb{R}^n)$，并通过形式伴随连续延拓为 $\mathcal{S}'(\mathbb{R}^n) \to \mathcal{S}'(\mathbb{R}^n)$。**Weyl 量子化的几何魅力**在于它对实符号精确保持形式自伴性：在 (定义 18.3) 中直接计算 $L^2$ 内积 $\langle \operatorname{Op}^w(a) u, v \rangle$ 并交换积分变量 $(x, y)$，立得精确恒等式（无任何低阶误差！）
+对每个 $a \in S^m_{\rho,\delta}$，借分部积分易证 $\operatorname{Op}(a)$ 连续映射 $\mathcal{S}(\mathbb{R}^n) \to \mathcal{S}(\mathbb{R}^n)$；当 $\delta < 1$ 时，还可通过形式伴随连续延拓为 $\mathcal{S}'(\mathbb{R}^n) \to \mathcal{S}'(\mathbb{R}^n)$。**Weyl 量子化的重要性质**在于它对实符号精确保持形式自伴性：在 (定义 18.3) 中直接计算 $L^2$ 内积 $\langle \operatorname{Op}^w(a) u, v \rangle$ 并交换积分变量 $(x, y)$，立得精确恒等式（无低阶误差）
 
 $$
 \bigl(\operatorname{Op}^w(a)\bigr)^* = \operatorname{Op}^w(\bar{a}), \qquad
@@ -141,10 +141,10 @@ $$
 a(x, \xi + \zeta) = \sum_{|\alpha| < N} \frac{1}{\alpha!}\bigl(\partial_\xi^\alpha a\bigr)(x, \xi)\,\zeta^\alpha + R_N(x, \xi, \zeta).
 $$
 
-  对每一多项式项，利用恒等式 $\zeta^\alpha e^{-2\pi i z\cdot\zeta} = (-D_z)^\alpha e^{-2\pi i z\cdot\zeta}$ 关于 $z$ 分部积分 $|\alpha|$ 次，把 $D_z^\alpha$ 移到 $b(x + z, \xi)$ 上；再由 Fourier 逆转 $\iint e^{-2\pi i z\cdot\zeta} f(z)\,\mathrm{d} z\,\mathrm{d}\zeta = f(0)$，立得精确展开项 $\frac{1}{\alpha!}(\partial_\xi^\alpha a)(x, \xi)(D_x^\alpha b)(x, \xi)$！
+  对每一多项式项，利用恒等式 $\zeta^\alpha e^{-2\pi i z\cdot\zeta} = (-D_z)^\alpha e^{-2\pi i z\cdot\zeta}$ 关于 $z$ 分部积分 $|\alpha|$ 次，把 $D_z^\alpha$ 移到 $b(x + z, \xi)$ 上；再由 Fourier 逆转 $\iint e^{-2\pi i z\cdot\zeta} f(z)\,\mathrm{d} z\,\mathrm{d}\zeta = f(0)$，立得精确展开项 $\frac{1}{\alpha!}(\partial_\xi^\alpha a)(x, \xi)(D_x^\alpha b)(x, \xi)$。
   余项 $r_N(x, \xi) = \iint e^{-2\pi i z\cdot\zeta} R_N(x, \xi, \zeta) b(x+z, \xi)\,\mathrm{d} z\,\mathrm{d}\zeta$ 借助振荡积分截断：在 $|\zeta| \le \frac{1}{2}\langle\xi\rangle$ 区域内 $\langle\xi + \theta\zeta\rangle \asymp \langle\xi\rangle$，以 $(1 + |z|^2)^{-M}(1 - \frac{1}{4\pi^2}\Delta_\zeta)^M$ 与 $(1 + |\zeta|^2)^{-M}(1 - \frac{1}{4\pi^2}\Delta_z)^M$ 分部积分，在 $|\zeta| \ge \frac{1}{2}\langle\xi\rangle$ 区域吸收足够高次 $|\zeta|^{-2M}$ 后证明 $r_N \in S^{m_1 + m_2 - (\rho-\delta)N}_{\rho,\delta}$。保留 $|\alpha| = 0, 1$ 两项相减，对称项 $ab$ 抵消，立即导出 (定理 18.4)。半经典公式仅需以 $a(x, h\xi)$ 代入并提取 $\partial_\xi^\alpha = h^{|\alpha|}\partial_\eta^\alpha$ 即可。 $\blacksquare$
 
-由此对标准类 $\Psi^m$，主符号映射构成代数短正合列（注意 $S^{m-1}$ 在 $S^m$ 的 Fréchet 拓扑中*不闭*，故商空间仅取纯代数商！）：
+由此对标准类 $\Psi^m$，主符号映射构成代数短正合列（注意 $S^{m-1}$ 在 $S^m$ 的 Fréchet 拓扑中*不闭*，故商空间仅取纯代数商）：
 
 $$
 0 \longrightarrow \Psi^{m-1} \longrightarrow \Psi^m \xrightarrow{\;\sigma_m\;} S^m / S^{m-1} \longrightarrow 0.
@@ -153,12 +153,12 @@ $$
 接下来回答最根本的泛函分析问题：哪些符号生成的拟微分算子在 $L^2(\mathbb{R}^n)$ 上有界？
 
 > [!IMPORTANT] 定理 18.5（零阶算子与 Calder\'on–Vaillancourt $L^2$ 有界性）
-> 1. **Calder\'on–Vaillancourt 定理**：若 $a \in S^0_{0,0}(\mathbb{R}^n \times \mathbb{R}^n)$（即一切偏导 $\partial_x^\beta\partial_\xi^\alpha a$ 均有界），则 $\operatorname{Op}(a)$ 唯一延拓为有界算子 $L^2(\mathbb{R}^n) \to L^2(\mathbb{R}^n)$，且存在仅依赖维数 $n$ 的整数 $k(n)$ 与常数 $C_n$ 使 $\|\operatorname{Op}(a)\|_{\mathcal{B}(L^2)} \le C_n \sup_{|\alpha|+|\beta|\le k(n)} \|\partial_x^\beta\partial_\xi^\alpha a\|_\infty$（对半经典算子 $\operatorname{Op}_h(a)$ 亦关于 $h \in (0, 1]$ 一致成立！）。
+> 1. **Calder\'on–Vaillancourt 定理**：若 $a \in S^0_{0,0}(\mathbb{R}^n \times \mathbb{R}^n)$（即一切偏导 $\partial_x^\beta\partial_\xi^\alpha a$ 均有界），则 $\operatorname{Op}(a)$ 唯一延拓为有界算子 $L^2(\mathbb{R}^n) \to L^2(\mathbb{R}^n)$，且存在仅依赖维数 $n$ 的整数 $k(n)$ 与常数 $C_n$ 使 $\|\operatorname{Op}(a)\|_{\mathcal{B}(L^2)} \le C_n \sup_{|\alpha|+|\beta|\le k(n)} \|\partial_x^\beta\partial_\xi^\alpha a\|_\infty$（对半经典算子 $\operatorname{Op}_h(a)$ 亦关于 $h \in (0, 1]$ 一致成立）。
 > 2. **Sobolev 空间映射性**：对任意 $A \in \Psi^m$（$m \in \mathbb{R}$）与一切 $s \in \mathbb{R}$，$A$ 延拓为有界线性算子 $H^s(\mathbb{R}^n) \to H^{s-m}(\mathbb{R}^n)$。
 
-**$\Psi^0$ 情形的 Hörmander 平方根完整证明与推论.** 先证残余算子 $R \in \Psi^{-\infty}$ 在 $L^2$ 上有界：其 Schwartz 核 $K_R(x, y) = \int e^{2\pi i(x-y)\cdot\xi} r(x, \xi)\,\mathrm{d}\xi$ 通过反复对 $\xi$ 分部积分满足 $|K_R(x, y)| \le C_N \langle x - y \rangle^{-N}$；取 $N > n$，核的行、列 $L^1$ 积分一致有界，由第 6 章 Schur 测试即得 $R \in \mathcal{B}(L^2)$！
+**$\Psi^0$ 情形的 Hörmander 平方根完整证明与推论.** 先证残余算子 $R \in \Psi^{-\infty}$ 在 $L^2$ 上有界：其 Schwartz 核 $K_R(x, y) = \int e^{2\pi i(x-y)\cdot\xi} r(x, \xi)\,\mathrm{d}\xi$ 通过反复对 $\xi$ 分部积分满足 $|K_R(x, y)| \le C_N \langle x - y \rangle^{-N}$；取 $N > n$，核的行、列 $L^1$ 积分一致有界，由第 6 章 Schur 测试即得 $R \in \mathcal{B}(L^2)$。
 
-  现设 $A = \operatorname{Op}(a) \in \Psi^0$，选取常数 $M > 2\sup_{x,\xi} |a(x, \xi)|^2$，则 $M - |a|^2 \ge M/2 > 0$，从而正平方根 $b_0 \coloneqq (M - |a|^2)^{1/2} \in S^0$ 严格有下界。令 $B_0 = \operatorname{Op}(b_0)$，由定理 18.4 得 $M I - A^* A - B_0^* B_0 = R_1 \in \Psi^{-1}$。递归校正：若已造出 $B_0, \dots, B_{k-1}$ 使 $R_k \coloneqq M I - A^* A - (\sum_{j=0}^{k-1} B_j)^*(\sum_{j=0}^{k-1} B_j) \in \Psi^{-k}$，因 $R_k$ 形式自伴，其主符号 $r_k \in S^{-k}$ 为实值，令 $b_k \coloneqq \frac{r_k}{2 b_0} \in S^{-k}$ 与 $B_k = \operatorname{Op}(b_k)$，立得 $R_k - B_k^* B_0 - B_0^* B_k \in \Psi^{-k-1}$！用 Borel 引理 18.2 渐近求和 $B \sim \sum_{j=0}^\infty B_j \in \Psi^0$，便得恒等式
+  现设 $A = \operatorname{Op}(a) \in \Psi^0$，选取常数 $M > 2\sup_{x,\xi} |a(x, \xi)|^2$，则 $M - |a|^2 \ge M/2 > 0$，从而正平方根 $b_0 \coloneqq (M - |a|^2)^{1/2} \in S^0$ 严格有下界。令 $B_0 = \operatorname{Op}(b_0)$，由定理 18.4 得 $M I - A^* A - B_0^* B_0 = R_1 \in \Psi^{-1}$。递归校正：若已造出 $B_0, \dots, B_{k-1}$ 使 $R_k \coloneqq M I - A^* A - (\sum_{j=0}^{k-1} B_j)^*(\sum_{j=0}^{k-1} B_j) \in \Psi^{-k}$，因 $R_k$ 形式自伴，其主符号 $r_k \in S^{-k}$ 为实值，令 $b_k \coloneqq \frac{r_k}{2 b_0} \in S^{-k}$ 与 $B_k = \operatorname{Op}(b_k)$，立得 $R_k - B_k^* B_0 - B_0^* B_k \in \Psi^{-k-1}$。用 Borel 引理 18.2 渐近求和 $B \sim \sum_{j=0}^\infty B_j \in \Psi^0$，便得恒等式
   
 $$
 M I - A^* A - B^* B = R \in \Psi^{-\infty}.
@@ -174,31 +174,31 @@ $$
 
   最后证 (2)：记 Bessel 势算子 $\langle D \rangle^s \coloneqq \operatorname{Op}(\langle\xi\rangle^s) \in \Psi^s$，它是 $H^s(\mathbb{R}^n) \to L^2(\mathbb{R}^n)$ 的等距同构。对 $A \in \Psi^m$，由复合定理 18.4 知共轭算子 $\langle D \rangle^{s-m} A \langle D \rangle^{-s} \in \Psi^0 \subset \mathcal{B}(L^2)$，故 $\|Au\|_{H^{s-m}} = \|\langle D \rangle^{s-m} A \langle D \rangle^{-s} (\langle D \rangle^s u)\|_{L^2} \le C \|u\|_{H^s}$。 $\blacksquare$
 
-> [!WARNING] 禁忌符号类 $S^0_{1,1}$：有界性在 $\rho = \delta = 1$ 处崩塌！
-> Calder\'on–Vaillancourt 定理覆盖所有 $0 \le \delta \le \rho \le 1$ 且 $\delta < 1$ 的零阶符号，但在临界角落 $\rho = \delta = 1$（即 $S^0_{1,1}$）中 $L^2$ 有界性彻底失效！构造 Ching 反例：$a(x, \xi) = \sum_{j=1}^\infty e^{-2\pi i \, 2^j x_1}\,\psi(2^{-j}\xi)$（其中 $\psi \in C_c^\infty$ 支于环带 $1 \le |\xi| \le 2$），每次求 $x$ 导数乘出 $2^j \asymp \langle\xi\rangle$，每次求 $\xi$ 导数乘出 $2^{-j} \asymp \langle\xi\rangle^{-1}$，故 $a \in S^0_{1,1}$；然而它把不同二进频带 $\widehat{u}_j$ 的高频能量全部搬移到零频附近发生相干叠加，$\|\operatorname{Op}(a) u\|_{L^2}$ 相对 $\|u\|_{L^2}$ 无界！
+> [!WARNING] 临界符号类 $S^0_{1,1}$ 的 $L^2$ 有界性失效
+> Calder\'on–Vaillancourt 定理的一般形式覆盖所有 $0 \le \delta \le \rho \le 1$ 且 $\delta < 1$ 的零阶符号，但在临界情形 $\rho = \delta = 1$（即 $S^0_{1,1}$）中 $L^2$ 有界性失效。构造 Ching 反例：$a(x, \xi) = \sum_{j=1}^\infty e^{-2\pi i \, 2^j x_1}\,\psi(2^{-j}\xi)$（其中 $\psi \in C_c^\infty$ 支于环带 $1 \le |\xi| \le 2$），每次求 $x$ 导数乘出 $2^j \asymp \langle\xi\rangle$，每次求 $\xi$ 导数乘出 $2^{-j} \asymp \langle\xi\rangle^{-1}$，故 $a \in S^0_{1,1}$；然而它把不同二进频带 $\widehat{u}_j$ 的高频能量全部搬移到零频附近发生相干叠加，$\|\operatorname{Op}(a) u\|_{L^2}$ 相对 $\|u\|_{L^2}$ 无界。
 
 ## 18.2 拟局部性、椭圆参量构造与椭圆正则性
 
-微分算子完全局部（$\operatorname{supp}(Pu) \subseteq \operatorname{supp}(u)$）。拟微分算子因为带有积分卷积通常不再保持支集，却神奇地**绝不凭空制造新奇点**！
+微分算子完全局部（$\operatorname{supp}(Pu) \subseteq \operatorname{supp}(u)$）。拟微分算子因为带有积分卷积通常不再保持支集，但不会在原奇异支集外产生新奇点。
 
 > [!IMPORTANT] 定理 18.6（拟局部性（Pseudolocality））
-> 设 $A = \operatorname{Op}(a) \in \Psi^m_{\rho,\delta}$ 且 $\rho > 0$。则对任意缓增分布 $u \in \mathcal{S}'(\mathbb{R}^n)$，
+> 设 $A = \operatorname{Op}(a) \in \Psi^m_{\rho,\delta}$ 且 $\rho > 0$、$\delta < 1$。则对任意缓增分布 $u \in \mathcal{S}'(\mathbb{R}^n)$，
 >
 > $$
 > \operatorname{sing\,supp}(Au) \subseteq \operatorname{sing\,supp}(u).
 > $$
 
-**证明.** 我们同时展示**核分部积分**与**符号演算**两条互补机制。考察 $A$ 的分布核 $K_A(x, y) = \int_{\mathbb{R}^n} e^{2\pi i(x-y)\cdot\xi} a(x, \xi)\,\mathrm{d}\xi$。在对角线外部 $x \neq y$，定义频率方向一阶微分算子 $L_\xi \coloneqq \frac{(x - y)\cdot\nabla_\xi}{2\pi i |x - y|^2}$，其精确满足 $L_\xi e^{2\pi i(x-y)\cdot\xi} = e^{2\pi i(x-y)\cdot\xi}$。形式转置 $L_\xi^t = -L_\xi$ 反复分部积分 $N$ 次得
+**证明.** 我们同时展示**核分部积分**与**符号演算**两条互补机制。考察 $A$ 的分布核 $K_A(x, y) = \int_{\mathbb{R}^n} e^{2\pi i(x-y)\cdot\xi} a(x, \xi)\,\mathrm{d}\xi$。在对角线外部 $x \neq y$，定义频率方向一阶微分算子 $L_\xi \coloneqq \frac{(x - y)\cdot\nabla_\xi}{2\pi i |x - y|^2}$，其满足 $L_\xi e^{2\pi i(x-y)\cdot\xi} = e^{2\pi i(x-y)\cdot\xi}$。形式转置 $L_\xi^t = -L_\xi$ 反复分部积分 $N$ 次得
   
 $$
 K_A(x, y) = \int_{\mathbb{R}^n} e^{2\pi i(x-y)\cdot\xi} \left(-\frac{(x - y)\cdot\nabla_\xi}{2\pi i |x - y|^2}\right)^N a(x, \xi)\,\mathrm{d}\xi.
 $$
 
-  因 $a \in S^m_{\rho,\delta}$ 且 $\rho > 0$，被积函数受控于 $C_N |x - y|^{-N} \langle\xi\rangle^{m - \rho N}$。取 $N$ 充分大至 $m - \rho N < -n - k$，即可在积分号下任意求 $k$ 阶 $(x, y)$ 导数，证得 $K_A \in C^\infty(\{(x, y) \mid x \neq y\})$！
+  因 $a \in S^m_{\rho,\delta}$ 且 $\rho > 0$，被积函数受控于 $C_N |x - y|^{-N} \langle\xi\rangle^{m - \rho N}$。取 $N$ 充分大至 $m - \rho N < -n - k$，即可在积分号下任意求 $k$ 阶 $(x, y)$ 导数，证得 $K_A \in C^\infty(\{(x, y) \mid x \neq y\})$。
 
-  现任取 $x_0 \notin \operatorname{sing\,supp}(u)$，选取 $\chi, \tilde{\chi} \in C_c^\infty(\mathbb{R}^n)$ 使 $\chi(x_0) \neq 0$、$\tilde{\chi} \equiv 1$ 于 $\operatorname{supp}\chi$ 的某邻域，且 $\tilde{\chi} u \in C_c^\infty(\mathbb{R}^n)$。拆分 $\chi Au = \chi A(\tilde{\chi} u) + \chi A(1 - \tilde{\chi}) u$：第一项因 $\tilde{\chi} u \in \mathcal{S}$ 且 $A : \mathcal{S} \to \mathcal{S}$ 而光滑；第二项在标准类 $A \in \Psi^m$ 下由复合公式 (定理 18.4) 知 $\sigma(\chi A (1-\tilde{\chi})) \sim \sum_\alpha \frac{1}{\alpha!}\chi(\partial_\xi^\alpha a) D_x^\alpha(1 - \tilde{\chi}) \equiv 0$（因 $\operatorname{supp}\chi \cap \operatorname{supp}(1-\tilde{\chi}) = \emptyset$），故 $\chi A(1 - \tilde{\chi}) \in \Psi^{-\infty}$ 将一切缓增分布映为 $C^\infty$ 函数！因此 $Au$ 在 $x_0$ 附近光滑，即 $x_0 \notin \operatorname{sing\,supp}(Au)$。 $\blacksquare$
+  现任取 $x_0 \notin \operatorname{sing\,supp}(u)$，选取 $\chi, \tilde{\chi} \in C_c^\infty(\mathbb{R}^n)$ 使 $\chi(x_0) \neq 0$、$\tilde{\chi} \equiv 1$ 于 $\operatorname{supp}\chi$ 的某邻域，且 $\tilde{\chi} u \in C_c^\infty(\mathbb{R}^n)$。拆分 $\chi Au = \chi A(\tilde{\chi} u) + \chi A(1 - \tilde{\chi}) u$：第一项因 $\tilde{\chi} u \in \mathcal{S}$ 且 $A : \mathcal{S} \to \mathcal{S}$ 而光滑；第二项在标准类 $A \in \Psi^m$ 下由复合公式 (定理 18.4) 知 $\sigma(\chi A (1-\tilde{\chi})) \sim \sum_\alpha \frac{1}{\alpha!}\chi(\partial_\xi^\alpha a) D_x^\alpha(1 - \tilde{\chi}) \equiv 0$（因 $\operatorname{supp}\chi \cap \operatorname{supp}(1-\tilde{\chi}) = \emptyset$），故 $\chi A(1 - \tilde{\chi}) \in \Psi^{-\infty}$ 将一切缓增分布映为 $C^\infty$ 函数（对一般 $\rho > 0, \delta < 1$ 亦可直接由离对角核光滑且关于 $x - y$ 快降得到）。因此 $Au$ 在 $x_0$ 附近光滑，即 $x_0 \notin \operatorname{sing\,supp}(Au)$。 $\blacksquare$
 
-有了复合演算与渐近求和，我们将第 9 章常系数基本解与第 16 章椭圆 PDE 正则性推升至任意阶变系数椭圆算子的终极高度。
+有了复合演算与渐近求和，可将第 9 章常系数基本解与第 16 章椭圆 PDE 正则性推广至任意阶变系数椭圆算子。
 
 > [!NOTE] 定义 18.7（一致椭圆符号）
 > 称 $a \in S^m$（以及 $A = \operatorname{Op}(a) \in \Psi^m$）为 $m$ 阶**一致椭圆（uniformly elliptic）**的，若存在常数 $c > 0$ 与 $R > 0$ 使得
@@ -226,13 +226,13 @@ $$
 B_0 A = I - E, \qquad E \in \Psi^{-1}.
 $$
 
-  **第二步（递归消去全部低阶误差）**：因为 $E \in \Psi^{-1}$，其幂次满足 $E^j \in \Psi^{-j}$！借助 Borel 引理 18.2 对算子级数作渐近 Neumann 求和，取 $S \in \Psi^{-1}$ 使 $S \sim \sum_{j=1}^\infty E^j$。对任意 $N \ge 1$ 有
+  **第二步（递归消去全部低阶误差）**：因为 $E \in \Psi^{-1}$，其幂次满足 $E^j \in \Psi^{-j}$。借助 Borel 引理 18.2 对算子级数作渐近 Neumann 求和，取 $S \in \Psi^{-1}$ 使 $S \sim \sum_{j=1}^\infty E^j$。对任意 $N \ge 1$ 有
   
 $$
 (I + S)(I - E) - I = -E^{N+1} + \Bigl(S - \sum_{j=1}^N E^j\Bigr)(I - E) \in \Psi^{-N-1},
 $$
 
-  故 $(I + S)(I - E) = I + R_L$（$R_L \in \Psi^{-\infty}$）！令左参量 $B_L \coloneqq (I + S) B_0 \in \Psi^{-m}$，则 $B_L A = I + R_L$。（等价地，也可直接在符号层面递归定义 $b_j \in S^{-m-j}$ 逐阶抵消：
+  故 $(I + S)(I - E) = I + R_L$（$R_L \in \Psi^{-\infty}$）。令左参量 $B_L \coloneqq (I + S) B_0 \in \Psi^{-m}$，则 $B_L A = I + R_L$。（等价地，也可直接在符号层面递归定义 $b_j \in S^{-m-j}$ 逐阶抵消：
   
 $$
 b_j(x, \xi) \coloneqq -b_0(x, \xi)\sum_{k=0}^{j-1}\sum_{|\alpha|=j-k}\frac{1}{\alpha!}\bigl(\partial_\xi^\alpha b_k\bigr)(x, \xi)\bigl(D_x^\alpha a\bigr)(x, \xi) \qquad (j \ge 1),
@@ -243,7 +243,7 @@ $$
   **第三步（双侧一致与唯一性）**：完全对称地构造右参量 $B_R \in \Psi^{-m}$ 使 $A B_R = I + R_R$（$R_R \in \Psi^{-\infty}$）。于是
   
 $$
-B_L - B_R = B_L(A B_R - R_R) - (B_L A - R_L) B_R = R_L B_R - B_L R_R \in \Psi^{-\infty}!
+B_L - B_R = B_L(A B_R - R_R) - (B_L A - R_L) B_R = R_L B_R - B_L R_R \in \Psi^{-\infty}.
 $$
 
   因此 $B \coloneqq B_L$ 同时是左右双侧参量，且任意两个参量之差均落入 $\Psi^{-\infty}$。 $\blacksquare$
@@ -254,9 +254,9 @@ $$
 > 1. $\operatorname{sing\,supp}(u) = \operatorname{sing\,supp}(Au)$；特别地，$Au \in C^\infty(\mathbb{R}^n) \implies u \in C^\infty(\mathbb{R}^n)$（亚椭圆性）。
 > 2. 若 $u \in H^{s_0}(\mathbb{R}^n)$（某 $s_0 \in \mathbb{R}$）且 $Au \in H^s(\mathbb{R}^n)$，则 $u \in H^{s+m}(\mathbb{R}^n)$，且存在常数 $C$ 使 $\|u\|_{H^{s+m}} \le C(\|Au\|_{H^s} + \|u\|_{H^{s_0}})$。
 
-**证明.** 取参量 $B \in \Psi^{-m}$ 使 $BA = I + R_L$（$R_L \in \Psi^{-\infty}$），写出恒等式 $u = B(Au) - R_L u$。由于 $R_L u \in C^\infty$ 且 $B$ 拟局部（定理 18.6），立刻有 $\operatorname{sing\,supp}(u) = \operatorname{sing\,supp}(B(Au)) \subseteq \operatorname{sing\,supp}(Au) \subseteq \operatorname{sing\,supp}(u)$；而由定理 18.5(2)，$B : H^s \to H^{s+m}$ 与 $R_L : H^{s_0} \to H^{s+m}$ 皆有界，一举得证！ $\blacksquare$
+**证明.** 取参量 $B \in \Psi^{-m}$ 使 $BA = I + R_L$（$R_L \in \Psi^{-\infty}$），写出恒等式 $u = B(Au) - R_L u$。由于 $R_L u \in C^\infty$ 且 $B$ 拟局部（定理 18.6），立刻有 $\operatorname{sing\,supp}(u) = \operatorname{sing\,supp}(B(Au)) \subseteq \operatorname{sing\,supp}(Au) \subseteq \operatorname{sing\,supp}(u)$；而由定理 18.5(2)，$B : H^s \to H^{s+m}$ 与 $R_L : H^{s_0} \to H^{s+m}$ 皆有界，由此得证。 $\blacksquare$
 
-注：在**半经典椭圆**情形（$|a(x,\xi)| \ge c\langle\xi\rangle^m$ 对*全部* $(x, \xi)$ 包括有界频率均成立），参量误差 $R_L, R_R \in h^\infty \Psi^{-\infty}$ 不仅光滑化，而且当 $h \to 0^+$ 时算子范数以 $O(h^\infty)$ 趋于零！从而在充分小的 $h < h_1$ 下 $(I + R_L)^{-1}$ 可由真正的收敛 Neumann 级数求逆，直接交付**精确逆算子** $A_h^{-1} = B_h + O(h^\infty)$（与固定 $h=1$ 只能做到模去光滑化误差形成鲜明对比）。
+注：在**半经典椭圆**情形（$|a(x,\xi)| \ge c\langle\xi\rangle^m$ 对*全部* $(x, \xi)$ 包括有界频率均成立），参量误差 $R_L, R_R \in h^\infty \Psi^{-\infty}$ 不仅光滑化，而且当 $h \to 0^+$ 时算子范数以 $O(h^\infty)$ 趋于零。从而在充分小的 $h < h_1$ 下 $(I + R_L)^{-1}$ 可由收敛的 Neumann 级数求逆，直接给出**精确逆算子** $A_h^{-1} = B_h + O(h^\infty)$（与固定 $h=1$ 只能做到模去光滑化误差形成对比）。
 
 ## 18.3 波前集 $\operatorname{WF}(u)$ 与 Hörmander 奇性传播定理
 
@@ -271,21 +271,21 @@ $$
 >
 >   所有不满足该条件的点 $(x_0, \xi_0) \in T^*\mathbb{R}^n \setminus 0$ 构成闭锥子集，称为 $u$ 的**波前集**，记作 $\operatorname{WF}(u)$。
 
-等价地，用零阶拟微分算子可给出完全坐标不变的刻画：$(x_0, \xi_0) \notin \operatorname{WF}(u)$ 当且仅当存在在 $(x_0, \xi_0)$ 处微局部椭圆的 $A \in \Psi^0$ 使 $Au \in C^\infty$，即 $\operatorname{WF}(u) = \bigcap_{A\in\Psi^0,\, Au \in C^\infty} \operatorname{Char}(A)$（其中 $\operatorname{Char}(A)$ 为 $A$ 失去椭圆性的特征集）。
+等价地，对 $u \in \mathcal{S}'(\mathbb{R}^n)$（或恰当支零阶拟微分算子作用于 $u \in \mathcal{D}'(\mathbb{R}^n)$），可给出坐标不变的刻画：$(x_0, \xi_0) \notin \operatorname{WF}(u)$ 当且仅当存在在 $(x_0, \xi_0)$ 处微局部椭圆的 $A \in \Psi^0$ 使 $Au \in C^\infty$，即 $\operatorname{WF}(u) = \bigcap_{A\in\Psi^0,\, Au \in C^\infty} \operatorname{Char}(A)$（其中 $\operatorname{Char}(A)$ 为 $A$ 失去椭圆性的特征集）。
 
 > [!IMPORTANT] 命题 18.11（波前集的投影性质与微局部椭圆正则性）
-> 记自然投影 $\pi : T^*\mathbb{R}^n \setminus 0 \to \mathbb{R}^n,\; (x, \xi) \mapsto x$。对任意 $u \in \mathcal{D}'(\mathbb{R}^n)$ 与 $A \in \Psi^m$：
+> 记自然投影 $\pi : T^*\mathbb{R}^n \setminus 0 \to \mathbb{R}^n,\; (x, \xi) \mapsto x$。对任意 $u \in \mathcal{S}'(\mathbb{R}^n)$（若 $A$ 为恰当支拟微分算子或微分算子，则对任意 $u \in \mathcal{D}'(\mathbb{R}^n)$ 成立）与 $A \in \Psi^m$：
 >
 > 1. $\pi\bigl(\operatorname{WF}(u)\bigr) = \operatorname{sing\,supp}(u)$；特别地，$\operatorname{WF}(u) = \emptyset \iff u \in C^\infty(\mathbb{R}^n)$。
 > 2. **微局部拟局部性与椭圆正则性**：$\operatorname{WF}(Au) \subseteq \operatorname{WF}(u) \subseteq \operatorname{WF}(Au) \cup \operatorname{Char}(A)$。
 
-**证明.** 仅证 (1) 的核心方向 $\operatorname{sing\,supp}(u) \subseteq \pi(\operatorname{WF}(u))$（反向显然：若 $x_0 \notin \operatorname{sing\,supp}(u)$，取 $\varphi u \in C_c^\infty$ 则 $\widehat{\varphi u} \in \mathcal{S}$ 在所有方向快降）。设 $x_0 \notin \pi(\operatorname{WF}(u))$，则对单位球面 $S^{n-1}$ 上的每个方向 $\omega$，均有 $(x_0, \omega) \notin \operatorname{WF}(u)$，故存在截断 $\varphi_\omega$（$\varphi_\omega(x_0) \neq 0$）与开锥 $\Gamma_\omega \ni \omega$ 使 $\widehat{\varphi_\omega u}$ 在 $\Gamma_\omega$ 中快降。由 $S^{n-1}$ 紧致，抽出有限子覆盖 $\{\Gamma_{\omega_j}\}_{j=1}^M$；缩取更小的公共截断 $\chi \in C_c^\infty$（$\chi(x_0) \neq 0$ 且 $\operatorname{supp}\chi \subset \bigcap_j \{\varphi_{\omega_j} \neq 0\}$），借局部化引理知 $\widehat{\chi u}$ 在每个 $\Gamma_{\omega_j}$ 上皆快降，从而在整个 $\mathbb{R}^n$ 上快降！由 Fourier 逆转 $\chi u \in C_c^\infty$，即 $x_0 \notin \operatorname{sing\,supp}(u)$。 $\blacksquare$
+**证明.** 仅证 (1) 的核心方向 $\operatorname{sing\,supp}(u) \subseteq \pi(\operatorname{WF}(u))$（反向显然：若 $x_0 \notin \operatorname{sing\,supp}(u)$，取 $\varphi u \in C_c^\infty$ 则 $\widehat{\varphi u} \in \mathcal{S}$ 在所有方向快降）。设 $x_0 \notin \pi(\operatorname{WF}(u))$，则对单位球面 $S^{n-1}$ 上的每个方向 $\omega$，均有 $(x_0, \omega) \notin \operatorname{WF}(u)$，故存在截断 $\varphi_\omega$（$\varphi_\omega(x_0) \neq 0$）与开锥 $\Gamma_\omega \ni \omega$ 使 $\widehat{\varphi_\omega u}$ 在 $\Gamma_\omega$ 中快降。由 $S^{n-1}$ 紧致，抽出有限子覆盖 $\{\Gamma_{\omega_j}\}_{j=1}^M$；缩取更小的公共截断 $\chi \in C_c^\infty$（$\chi(x_0) \neq 0$ 且 $\operatorname{supp}\chi \subset \bigcap_j \{\varphi_{\omega_j} \neq 0\}$），借局部化引理知 $\widehat{\chi u}$ 在每个 $\Gamma_{\omega_j}$ 上皆快降，从而在整个 $\mathbb{R}^n$ 上快降。由 Fourier 逆转 $\chi u \in C_c^\infty$，即 $x_0 \notin \operatorname{sing\,supp}(u)$。 $\blacksquare$
 
-#### 例 18.12（四大典范分布的波前集精确计算）
+#### 例 18.12（四类典型分布的波前集计算）
 
   
 1. **Dirac 脉冲 $\delta_0$**：任取 $\varphi(0) \neq 0$，$\widehat{\varphi\delta_0}(\xi) = \varphi(0)$ 为非零常数，沿一切方向皆不衰减，故 $\operatorname{WF}(\delta_0) = \{(0, \xi) \mid \xi \neq 0\}$。
-2. **复平面边值分布 $(x - i0)^{-1} \in \mathcal{D}'(\mathbb{R})$**：由 $\mathcal{F}(e^{-\varepsilon x} H(x))(\xi) = (\varepsilon + 2\pi i\xi)^{-1}$ 与 $\mathcal{F}^2 H(\xi) = H(-\xi)$，得 $\widehat{(x-i0)^{-1}}(\xi) = 2\pi i H(-\xi)$。于是 $\widehat{\varphi(x-i0)^{-1}}(\xi) = (\widehat{\varphi} * \widehat{u})(\xi) = 2\pi i \int_\xi^\infty \widehat{\varphi}(\zeta)\,\mathrm{d}\zeta$：当 $\xi \to +\infty$ 时快降，而 $\xi \to -\infty$ 时趋于 $2\pi i\varphi(0) \neq 0$！故 $\operatorname{WF}((x - i0)^{-1}) = \{(0, \xi) \mid \xi < 0\}$——**单侧波前集**，精细区分了 $(x-i0)^{-1}$ 与 $(x+i0)^{-1}$！
+2. **复平面边值分布 $(x - i0)^{-1} \in \mathcal{D}'(\mathbb{R})$**：由 $\mathcal{F}(e^{-\varepsilon x} H(x))(\xi) = (\varepsilon + 2\pi i\xi)^{-1}$ 与 $\mathcal{F}^2 H(\xi) = H(-\xi)$，得 $\widehat{(x-i0)^{-1}}(\xi) = 2\pi i H(-\xi)$。于是 $\widehat{\varphi(x-i0)^{-1}}(\xi) = (\widehat{\varphi} * \widehat{u})(\xi) = 2\pi i \int_\xi^\infty \widehat{\varphi}(\zeta)\,\mathrm{d}\zeta$：当 $\xi \to +\infty$ 时快降，而 $\xi \to -\infty$ 时趋于 $2\pi i\varphi(0) \neq 0$。故 $\operatorname{WF}((x - i0)^{-1}) = \{(0, \xi) \mid \xi < 0\}$，这一**单侧波前集**区分了 $(x-i0)^{-1}$ 与 $(x+i0)^{-1}$。
 3. **超平面阶跃函数 $H(x_1)$（$x = (x_1, x') \in \mathbb{R} \times \mathbb{R}^{n-1}$）**：对 $\varphi \in C_c^\infty(\mathbb{R}^n)$ 在 $x_1 > 0$ 分部积分得
     
 $$
@@ -299,7 +299,7 @@ $$
 \operatorname{WF}(\delta_\Sigma) = N^*\Sigma \setminus 0 \coloneqq \bigl\{(x, \xi) \in T^*\mathbb{R}^n \setminus 0 \;\big|\; x \in \Sigma,\; \xi \perp T_x \Sigma\bigr\}.
 $$
 
-波前集瞬间破解了分布论中“两个广义函数能否相乘”的著名难题（回答第 9 章留下的悬念）：
+波前集给出了分布乘积存在的一个充分条件（回应第 9 章中的问题）：
 
 > [!IMPORTANT] 定理 18.13（Hörmander 分布乘法准则）
 > 设 $u, v \in \mathcal{D}'(\mathbb{R}^n)$ 满足**无反向奇性对消条件**：不存在 $(x, \xi) \in \operatorname{WF}(u)$ 使 $(x, -\xi) \in \operatorname{WF}(v)$，等价地写成
@@ -314,9 +314,9 @@ $$
 > \operatorname{WF}(u \cdot v) \subseteq \operatorname{WF}(u) \cup \operatorname{WF}(v) \cup \bigl(\operatorname{WF}(u) + \operatorname{WF}(v)\bigr).
 > $$
 
- **机制直觉**：对光滑函数，$\widehat{\varphi^2 uv}(\xi) = \int \widehat{\varphi u}(\xi - \eta)\,\widehat{\varphi v}(\eta)\,\mathrm{d}\eta$。当且仅当不存在大频率 $\eta \to \infty$ 同时落入 $\operatorname{WF}(v)$ 的奇异锥且 $-\eta$ 落入 $\operatorname{WF}(u)$ 的奇异锥时，积分中必有一项快速衰减以压制另一项的多项式增长！例如 $\delta_0 \cdot \delta_0$ 因 $\xi + (-\xi) = 0$ 而非法；$(x-i0)^{-1} \cdot (x-i0)^{-1} = (x-i0)^{-2}$ 因两支波前集全在负半轴（$\xi_1 + \xi_2 < 0$ 永不为零）而完全合法；在 $\mathbb{R}^2$ 中 $\delta(x_1) \cdot \delta(x_2) = \delta_{(0,0)}$ 亦因法向量 $(\xi_1, 0)$ 与 $(0, \xi_2)$ 线性无关而完美合法！
+ **机制直觉**：对光滑函数，$\widehat{\varphi^2 uv}(\xi) = \int \widehat{\varphi u}(\xi - \eta)\,\widehat{\varphi v}(\eta)\,\mathrm{d}\eta$。当不存在大频率 $\eta \to \infty$ 同时落入 $\operatorname{WF}(v)$ 的奇异锥且 $-\eta$ 落入 $\operatorname{WF}(u)$ 的奇异锥时，积分中至少有一项快速衰减以控制另一项的多项式增长。例如 $\delta_0 \cdot \delta_0$ 因 $\xi + (-\xi) = 0$ 而无定义；$(x-i0)^{-1} \cdot (x-i0)^{-1} = (x-i0)^{-2}$ 因两支波前集均在负半轴（$\xi_1 + \xi_2 < 0$ 不为零）而良定义；在 $\mathbb{R}^2$ 中 $\delta(x_1) \cdot \delta(x_2) = \delta_{(0,0)}$ 亦因法向量 $(\xi_1, 0)$ 与 $(0, \xi_2)$ 线性无关而良定义。
 
-最后，我们抵达现代线性 PDE 理论的巅峰珠峰——奇性在相空间中如何随时间演化？对任意实值光滑主符号 $p_m(x, \xi)$，定义余切丛 $T^*\mathbb{R}^n$ 上的**哈密顿向量场**（呼应卷四·第 8 章辛几何）：
+下面讨论线性 PDE 解的奇性在相空间中的传播规律。对任意实值光滑主符号 $p_m(x, \xi)$，定义余切丛 $T^*\mathbb{R}^n$ 上的**哈密顿向量场**（呼应卷四·第 8 章辛几何）：
 
 $$
 H_{p_m} \coloneqq \sum_{j=1}^n \left(\frac{\partial p_m}{\partial \xi_j}\frac{\partial}{\partial x_j} - \frac{\partial p_m}{\partial x_j}\frac{\partial}{\partial \xi_j}\right).
@@ -325,14 +325,14 @@ $$
 其积分曲线 $\gamma(s) = (x(s), \xi(s))$ 满足哈密顿正则方程 $\dot{x} = \nabla_\xi p_m(x, \xi),\; \dot{\xi} = -\nabla_x p_m(x, \xi)$；因 $\frac{\mathrm{d}}{\mathrm{d} s} p_m(\gamma(s)) = \{p_m, p_m\} = 0$，落于特征集 $\operatorname{Char}(P) = \{p_m = 0\}$ 内的积分曲线称为**零双特征线（null bicharacteristics）**。
 
 > [!IMPORTANT] 定理 18.14（Hörmander 奇性沿双特征线传播定理）
-> 设 $P \in \Psi^m$ 为**实主型（real principal type）**算子，即其主符号 $p_m(x, \xi)$ 关于 $\xi$ 齐次 $m$ 次、取实值且在特征集 $\operatorname{Char}(P) = \{p_m = 0\}$ 上满足 $\nabla_\xi p_m \neq 0$。若分布 $u \in \mathcal{D}'(\mathbb{R}^n)$ 满足 $Pu \in C^\infty$（更一般地，在 $\operatorname{Char}(P) \setminus \operatorname{WF}(Pu)$ 内），则：
+> 设 $P \in \Psi^m$ 为**实主型（real principal type）**算子，即其主符号 $p_m(x, \xi)$ 关于 $\xi$ 齐次 $m$ 次、取实值且在特征集 $\operatorname{Char}(P) = \{p_m = 0\}$ 上满足 $\nabla_\xi p_m \neq 0$。若分布 $u \in \mathcal{S}'(\mathbb{R}^n)$（当 $P$ 为恰当支拟微分算子或微分算子时，可取任意 $u \in \mathcal{D}'(\mathbb{R}^n)$），则：
 >
 > 1. $\operatorname{WF}(u) \setminus \operatorname{WF}(Pu) \subseteq \operatorname{Char}(P)$；
-> 2. $\operatorname{WF}(u) \setminus \operatorname{WF}(Pu)$ 在哈密顿向量场 $H_{p_m}$ 的双特征流下**保持不变**：若某条零双特征线片断 $\gamma([0, T])$ 与 $\operatorname{WF}(Pu)$ 不交，则只要 $\gamma(0) \in \operatorname{WF}(u)$，整条曲线 $\gamma([0, T])$ 必全落入 $\operatorname{WF}(u)$（反之亦然，只要一点光滑则整条双特征线皆光滑！）。
+> 2. $\operatorname{WF}(u) \setminus \operatorname{WF}(Pu)$ 在哈密顿向量场 $H_{p_m}$ 的双特征流下**保持不变**：若某条零双特征线片断 $\gamma([0, T])$ 与 $\operatorname{WF}(Pu)$ 不交，则只要 $\gamma(0) \in \operatorname{WF}(u)$，整条曲线 $\gamma([0, T])$ 必全落入 $\operatorname{WF}(u)$（反之亦然，只要一点光滑则整条双特征线皆光滑）。
 
-**正交换子逃逸函数证明骨架.** 先借椭圆权重 $\langle D \rangle^{1-m}$ 把阶数约化至 $m = 1$ 且不妨设 $P = P^* \in \Psi^1$（主符号 $p \in S^1$ 实值）。第 (1) 条即命题 18.11(2)。为证第 (2) 条，设在双特征线起点 $\rho_0 = \gamma(0)$ 处 $u$ 微局部落于 $H^s$（受微局部椭圆算子 $B \in \Psi^0$ 控制），且整段 $\gamma([0, T])$ 远离 $\operatorname{WF}(Pu)$。沿流管构造非负紧支光滑**逃逸函数（escape function）** $g \ge 0$ 满足：在终点 $\rho_1 = \gamma(T)$ 附近 $g > 0$，且在 $\operatorname{Ell}(B)$ 外部沿哈密顿流严格递减：$H_p g \le -\beta g$（$\beta > 0$ 充分大）。
+**正交换子逃逸函数证明骨架.** 先借椭圆权重 $\langle D \rangle^{1-m}$ 把阶数约化至 $m = 1$ 且不妨设 $P = P^* \in \Psi^1$（主符号 $p \in S^1$ 实值）。第 (1) 条即命题 18.11(2)。为证第 (2) 条，设在双特征线起点 $\rho_0 = \gamma(0)$ 处 $u$ 微局部落于 $H^s$（受微局部椭圆算子 $B \in \Psi^0$ 控制），且整段 $\gamma([0, T])$ 远离 $\operatorname{WF}(Pu)$。沿流管构造非负光滑**逃逸函数（escape function）** $g \in S^0$（$g \ge 0$）满足：在终点 $\rho_1 = \gamma(T)$ 附近 $g > 0$，且在 $\operatorname{Ell}(B)$ 外部沿哈密顿流严格递减：$H_p g \le -\beta g$（$\beta > 0$ 充分大）。
 
-  取 $G = \operatorname{Op}(g) \in \Psi^0$。利用 $P^* = P$ 写出关键**正交换子能量恒等式**：
+  取 $G = \operatorname{Op}(g) \in \Psi^0$。利用 $P^* = P$ 写出**正交换子能量恒等式**：
   
 $$
 2\operatorname{Im}\langle G Pu,\, G u\rangle_{L^2} = \left\langle \frac{1}{i}\bigl[G^* G,\, P\bigr] u,\, u\right\rangle_{L^2}.
@@ -344,28 +344,28 @@ $$
 \sigma_0\!\left(\frac{1}{i}[G^* G, P]\right) = \frac{1}{i}\cdot\frac{1}{2\pi i}\{g^2, p\} = \frac{1}{\pi}\, g\, (H_p g).
 $$
 
-  在 $\operatorname{Ell}(B)$ 之外有 $-\frac{1}{\pi} g H_p g \ge \frac{\beta}{\pi} g^2 \ge 0$！套用**锐 Gå rding 不等式**（若 $q \in S^0$ 非负则 $\operatorname{Re}\langle \operatorname{Op}(q)u, u\rangle \ge -C\|u\|_{H^{-1/2}}^2$，见习题 18.5 的半经典证明）与 Cauchy–Schwarz 不等式，立得先验传播估计
+  在 $\operatorname{Ell}(B)$ 之外有 $-\frac{1}{\pi} g H_p g \ge \frac{\beta}{\pi} g^2 \ge 0$。套用**锐 Gå rding 不等式**（若 $q \in S^0$ 非负则 $\operatorname{Re}\langle \operatorname{Op}(q)u, u\rangle \ge -C\|u\|_{H^{-1/2}}^2$，见习题 18.5 的半经典证明）与 Cauchy–Schwarz 不等式，立得先验传播估计
   
 $$
 \|Gu\|_{L^2} \le C\bigl(\|Bu\|_{L^2} + \|G Pu\|_{L^2} + \|\chi u\|_{H^{-1/2}}\bigr).
 $$
 
-  由此将微局部正则性每次提升半阶（$H^{s-1/2} \to H^s$），递归递增至任意高阶 Sobolev 空间，即证 $\rho_1 \notin \operatorname{WF}(u)$！对 $-P$ 反向应用即得双向不变性。 $\blacksquare$
+  由此将微局部正则性每次提升半阶（$H^{s-1/2} \to H^s$），递归递增至任意高阶 Sobolev 空间，即证 $\rho_1 \notin \operatorname{WF}(u)$。对 $-P$ 反向应用即得双向不变性。 $\blacksquare$
 
- **波动方程检阅**：对波动算子 $P = D_t^2 - c^2 \sum_{j=1}^n D_{x_j}^2$，主符号为 $p(t, x; \tau, \xi) = \tau^2 - c^2|\xi|^2$，特征集为光锥 $\tau = \pm c|\xi|$。沿 $H_p$ 解得 $\dot{t} = 2\tau$、$\dot{x} = -2c^2\xi$、$\dot{\xi} = 0$，于是空间轨迹速度 $\frac{\mathrm{d} x}{\mathrm{d} t} = -\frac{c^2\xi}{\tau} = \mp c\frac{\xi}{|\xi|}$——**波动方程的奇点精确沿法向光射线以光速 $c$ 传播**！
+ **波动方程示例**：对波动算子 $P = D_t^2 - c^2 \sum_{j=1}^n D_{x_j}^2$，主符号为 $p(t, x; \tau, \xi) = \tau^2 - c^2|\xi|^2$，特征集为光锥 $\tau = \pm c|\xi|$。沿 $H_p$ 解得 $\dot{t} = 2\tau$、$\dot{x} = -2c^2\xi$、$\dot{\xi} = 0$，于是空间轨迹速度 $\frac{\mathrm{d} x}{\mathrm{d} t} = -\frac{c^2\xi}{\tau} = \mp c\frac{\xi}{|\xi|}$，即**波动方程的奇点沿法向光射线以速度 $c$ 传播**。
 
 ## 18.4 数值镜像：STFT 与 Wigner 分布追踪相空间双特征线
 
-要将抽象的波前集 $\operatorname{WF}(u)$ 与双特征线流化为肉眼可见的相空间图像，分析学家发明了两大时频微局部显微镜：
+为在数值上可视化波前集 $\operatorname{WF}(u)$ 与双特征线流，常用两类时频分析工具：
 
 1. **Gabor 短时 Fourier 变换（STFT）频谱图**：$|S_u(x, \xi)|^2 \coloneqq \bigl|\int e^{-2\pi i y\cdot\xi} g(y - x) u(y)\,\mathrm{d} y\bigr|^2 \ge 0$（高斯窗 $g$），严格非负且无交叉干扰；
-2. **Wigner 准概率分布**：$W_u(x, \xi) \coloneqq \int_\mathbb{R} e^{-2\pi i v\xi} u(x + \frac{v}{2})\overline{u(x - \frac{v}{2})}\,\mathrm{d} v$，与 Weyl 量子化精确对偶 $\langle \operatorname{Op}^w(a) u, u \rangle = \iint a(x, \xi) W_u(x, \xi)\,\mathrm{d} x\,\mathrm{d}\xi$，其边缘积分严格还原 $|u(x)|^2$ 与 $|\widehat{u}(\xi)|^2$！
+2. **Wigner 准概率分布**：$W_u(x, \xi) \coloneqq \int_\mathbb{R} e^{-2\pi i v\xi} u(x + \frac{v}{2})\overline{u(x - \frac{v}{2})}\,\mathrm{d} v$，与 Weyl 量子化精确对偶 $\langle \operatorname{Op}^w(a) u, u \rangle = \iint a(x, \xi) W_u(x, \xi)\,\mathrm{d} x\,\mathrm{d}\xi$，其边缘积分严格还原 $|u(x)|^2$ 与 $|\widehat{u}(\xi)|^2$。
 
 ——
 
 #### 数值与代码镜像：Python / NumPy：波包按频率分裂与谐振子弯曲双特征线追踪
 
-下方脚本演示两项相空间微局部实验：(A) 将两个处于**同一初始位置** $x_0 = 0$ 但波数不同（$\xi_1 = +1.2,\; \xi_2 = -0.8$）的高斯波包叠加，在自由色散方程 $i u_t + u_{xx} = 0$ 下演化至 $T = 0.4$，用 Gabor STFT 追踪两支波包按群速度 $v_g(\xi) = 4\pi\xi$ 分离后的相空间峰值，并同时观测 Wigner 分布的双波包量子干涉负值与精确边缘守恒；(B) 对谐振势 Schrödinger 方程 $i u_t = -\frac{1}{2}u_{xx} + \frac{1}{2}x^2 u$ 追踪波包 Wigner 质心沿弯曲哈密顿圆轨道 $(x_0\cos t + k_0\sin t,\, -x_0\sin t + k_0\cos t)$（$k = 2\pi\xi$）的精确巡航。
+下方脚本演示两项相空间微局部实验：(A) 将两个处于**同一初始位置** $x_0 = 0$ 但波数不同（$\xi_1 = +1.2,\; \xi_2 = -0.8$）的高斯波包叠加，在自由色散方程 $i u_t + u_{xx} = 0$ 下演化至 $T = 0.4$，用 Gabor STFT 追踪两支波包按群速度 $v_g(\xi) = 4\pi\xi$ 分离后的相空间峰值，并同时观测 Wigner 分布的双波包量子干涉负值与精确边缘守恒；(B) 对谐振势 Schrödinger 方程 $i u_t = -\frac{1}{2}u_{xx} + \frac{1}{2}x^2 u$ 追踪波包 Wigner 质心沿弯曲哈密顿圆轨道 $(x_0\cos t + k_0\sin t,\, -x_0\sin t + k_0\cos t)$（$k = 2\pi\xi$）的运动。
 
 ```python
 import numpy as np
@@ -448,14 +448,14 @@ if __name__ == "__main__":
     demo_harmonic_bicharacteristic()
 ```
 
-  **现象解读**：在实验 (A) 中，尽管两支波包初始共享完全相同的空间位置 $x_0 = 0$，但因为它们在相空间 $T^*\mathbb{R}$ 中占据不同的频率纤维 $\xi_1 = +1.2$ 与 $\xi_2 = -0.8$，在 $T = 0.4$ 时 Gabor STFT 清晰捕捉到它们沿各自双特征线分裂至 $(+6.000, +1.188)$ 与 $(-4.000, -0.812)$（与理论群速度位置 $(+6.032, +1.200)$、$(-4.021, -0.800)$ 在网格分辨率内完全吻合！）；同时离散 Wigner 分布空间边缘误差低至 $8.33 \times 10^{-17}$，却在两波包中点呈现 $\min W = -1.950 < 0$ 的典型量子相干负条纹。在实验 (B) 中，二次势场的量子修正严格为零，波包的 Wigner 质心 $(2.1160, -1.6651)$ 与经典哈密顿圆轨道理论值 $(2.1160, -1.6651)$ 吻合至四位小数！
+  **现象解读**：在实验 (A) 中，尽管两支波包初始共享相同的空间位置 $x_0 = 0$，但因为它们在相空间 $T^*\mathbb{R}$ 中占据不同的频率纤维 $\xi_1 = +1.2$ 与 $\xi_2 = -0.8$，在 $T = 0.4$ 时 Gabor STFT 捕捉到它们沿各自双特征线分裂至 $(+6.000, +1.188)$ 与 $(-4.000, -0.812)$（与理论群速度位置 $(+6.032, +1.200)$、$(-4.021, -0.800)$ 在网格分辨率内一致）；同时离散 Wigner 分布空间边缘误差为 $8.33 \times 10^{-17}$，并在两波包中点呈现 $\min W = -1.950 < 0$ 的量子相干负条纹。在实验 (B) 中，二次势场的量子修正严格为零，波包的 Wigner 质心 $(2.1160, -1.6651)$ 与经典哈密顿圆轨道理论值 $(2.1160, -1.6651)$ 吻合至四位小数。
 
 ——
 
 > [!NOTE] 多维视角贯通：微局部分析连接调和分析、量子力学与整体几何
-> - **泛函与 PDE 统一（第 9–16 章合流）**：拟微分算子将第 9 章常系数 Fourier 乘子、第 10 章 Calder\'on–Zygmund 奇异积分与第 16 章变系数椭圆正则性熔于一炉——参量构造一步替代繁琐的差商引导。
-> - **量子–经典对应（第 12 章与卷四 Ch. 8 辛几何）**：Weyl 量子化把 $T^*\mathbb{R}^n$ 上的经典可观测量映射为自伴算子，交换子主符号 $\frac{h}{2\pi i}\{a, b\}$ 揭示 Poisson 几何恰是量子算子代数的 $O(h)$ 切极限，而 Hörmander 奇性传播定理正是几何光学与量子半经典对应（Egorov 定理）的严格分析化身。
-> - **迈向指标定理（卷四 Ch. 19）**：在紧流形上，椭圆拟微分算子的参量误差属于 $\Psi^{-\infty}$（从而为紧算子），直接证明任意椭圆算子皆为 Fredholm 算子，为 Atiyah–Singer 指标定理铺就最后一块分析基石！
+> - **泛函与 PDE 统一（第 9–16 章合流）**：拟微分算子将第 9 章常系数 Fourier 乘子、第 10 章 Calder\'on–Zygmund 奇异积分与第 16 章变系数椭圆正则性统一在同一框架内——参量构造可直接推出高阶椭圆正则性。
+> - **量子–经典对应（第 12 章与卷四 Ch. 8 辛几何）**：Weyl 量子化把 $T^*\mathbb{R}^n$ 上的经典可观测量映射为自伴算子，交换子主符号 $\frac{h}{2\pi i}\{a, b\}$ 表明 Poisson 几何是量子算子代数的 $O(h)$ 一阶近似，而 Hörmander 奇性传播定理正是几何光学与量子半经典对应（Egorov 定理）的严格分析表述。
+> - **迈向指标定理（卷四 Ch. 19）**：在紧流形上，椭圆拟微分算子的参量误差属于 $\Psi^{-\infty}$（从而为紧算子），直接证明任意椭圆算子皆为 Fredholm 算子，为 Atiyah–Singer 指标定理提供了核心分析工具。
 
 ## 本章习题
 
@@ -473,7 +473,7 @@ if __name__ == "__main__":
 4. **18.4** **[进阶]** 
     设 $u \in \mathcal{S}(\mathbb{R})$，考察一维 Wigner 分布 $W_u(x, \xi) = \int_\mathbb{R} e^{-2\pi i v\xi} u(x + \frac{v}{2})\overline{u(x - \frac{v}{2})}\,\mathrm{d} v$。
     (a) 严格证明两条边缘分布恒等式：$\int_\mathbb{R} W_u(x, \xi)\,\mathrm{d}\xi = |u(x)|^2$ 与 $\int_\mathbb{R} W_u(x, \xi)\,\mathrm{d} x = |\widehat{u}(\xi)|^2$；
-    (b) 若 $u(x, t)$ 求解谐振子 Schrödinger 方程 $i u_t = -\frac{1}{2}u_{xx} + \frac{1}{2}x^2 u$，直接对 $W_u(x, \xi, t)$ 求时间导数证明它精确满足经典 Liouville 输运方程（无任何高阶量子修正项！）：
+    (b) 若 $u(x, t)$ 求解谐振子 Schrödinger 方程 $i u_t = -\frac{1}{2}u_{xx} + \frac{1}{2}x^2 u$，直接对 $W_u(x, \xi, t)$ 求时间导数证明它精确满足经典 Liouville 输运方程（无高阶量子修正项）：
     
 $$
 \partial_t W_u + 2\pi\xi\,\partial_x W_u - \frac{x}{2\pi}\,\partial_\xi W_u = 0.
@@ -493,6 +493,6 @@ $$
 
     (a) 证明 $\langle \operatorname{Op}_h^{\mathrm{AW}}(a) u, u \rangle_{L^2} \ge 0$ 对一切 $u \in \mathcal{S}(\mathbb{R}^n)$ 恒成立；
     (b) 证明 $\operatorname{Op}_h^{\mathrm{AW}}(a) = \operatorname{Op}_h^w(a * G_h)$，其中光滑高斯核为 $G_h(z) = (2/h)^n e^{-2\pi|z|^2/h}$（$z \in \mathbb{R}^{2n}$）；
-    (c) 展开 $a * G_h - a \in h\, S^0$ 并结合 Calder\'on–Vaillancourt 定理（定理 18.5），一步导出**半经典锐 Gå rding 不等式**：存在常数 $C > 0$ 使 $\langle \operatorname{Op}_h^w(a) u, u\rangle_{L^2} \ge -C h\|u\|_{L^2}^2$！
+    (c) 展开并证明 $h^{-1}(a * G_h - a)$ 在 $S^0_{0,0}$ 中关于 $h \in (0, 1]$ 一致有界，结合 Calder\'on–Vaillancourt 定理（定理 18.5），导出**半经典锐 Gå rding 不等式**：存在常数 $C > 0$ 使 $\langle \operatorname{Op}_h^w(a) u, u\rangle_{L^2} \ge -C h\|u\|_{L^2}^2$。
 6. **18.6** **[编程]** 
-    编写自包含 Python（NumPy）脚本完成两项数值验证：(a) 在周期区间 $[0, 1)$ 的 $N = 128$ 均匀网格上矩阵化构造左量子化 $\operatorname{Op}_h(a)$ 与 Weyl 量子化 $\operatorname{Op}_h^w(a)$（取实符号 $a(x,\eta) = (1 + 0.5\cos 4\pi x)\langle\eta\rangle^{-1}$ 与 $b(x,\eta) = \sin(4\pi x)\,\eta\langle\eta\rangle^{-2}$），检验 $\operatorname{Op}_h^w(a)$ 在机器精度下严格 Hermite 而 $\operatorname{Op}_h(a)$ 非自伴，并取 $h = 0.1, 0.05, 0.025$ 在光滑振荡态上验证 $\frac{2\pi i}{h}[\operatorname{Op}_h(a), \operatorname{Op}_h(b)] - \operatorname{Op}_h(\{a, b\}) = O(h)$ 的精确一阶收敛率；(b) 求解一维波动方程 $u_{tt} = c^2 u_{xx}$（$c = 2$，$u_0(x) = e^{-x^2/(2\cdot 0.6^2)}\cos(2\pi \cdot 1.5 x)$，$u_t(x, 0) = 0$）至 $T = 2.0$，用 Gabor STFT 频谱图验证相空间能量精确分裂至四条双特征支路 $(\pm cT, \pm \xi_0) = (\pm 4.0, \pm 1.5)$！
+    编写自包含 Python（NumPy）脚本完成两项数值验证：(a) 在周期区间 $[0, 1)$ 的 $N = 128$ 均匀网格上矩阵化构造左量子化 $\operatorname{Op}_h(a)$ 与 Weyl 量子化 $\operatorname{Op}_h^w(a)$（取实符号 $a(x,\eta) = (1 + 0.5\cos 4\pi x)\langle\eta\rangle^{-1}$ 与 $b(x,\eta) = \sin(4\pi x)\,\eta\langle\eta\rangle^{-2}$），检验 $\operatorname{Op}_h^w(a)$ 在机器精度下严格 Hermite 而 $\operatorname{Op}_h(a)$ 非自伴，并取 $h = 0.1, 0.05, 0.025$ 在光滑振荡态上验证 $\frac{2\pi i}{h}[\operatorname{Op}_h(a), \operatorname{Op}_h(b)] - \operatorname{Op}_h(\{a, b\}) = O(h)$ 的一阶收敛率；(b) 求解一维波动方程 $u_{tt} = c^2 u_{xx}$（$c = 2$，$u_0(x) = e^{-x^2/(2\cdot 0.6^2)}\cos(2\pi \cdot 1.5 x)$，$u_t(x, 0) = 0$）至 $T = 2.0$，用 Gabor STFT 频谱图验证相空间能量分裂至四条双特征支路 $(\pm cT, \pm \xi_0) = (\pm 4.0, \pm 1.5)$。
