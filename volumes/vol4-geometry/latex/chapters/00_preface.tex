@@ -1,0 +1,110 @@
+% ============================================================================
+% 00_preface.tex — 第四卷《超级几何学》前言（瑞士网格单页平衡版式）
+% ============================================================================
+\phantomsection
+\addcontentsline{toc}{chapter}{前言}
+\markboth{前言}{前言}
+
+\vspace*{0.1cm}
+\noindent{\color{PrimaryNavy}\rule{\linewidth}{1.6pt}}\par
+\vspace{6pt}
+\noindent{\heiti\fontsize{19}{22}\selectfont\bfseries\color{PrimaryNavy} 前\kern0.25em 言}%
+\hfill{\sffamily\fontsize{9}{11}\selectfont\color{MutedText} PREFACE}\par
+\vspace{4pt}
+\noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par
+\vspace{8pt}
+
+% --- 顶部通栏导语卡片 ---
+\begin{tcolorbox}[
+  enhanced,
+  colback=SoftNavyBg, colframe=PrimaryNavy,
+  boxrule=0pt, leftrule=2.2pt, arc=0pt,
+  left=9pt, right=9pt, top=6pt, bottom=6pt,
+  before skip=0pt, after skip=8pt
+]
+  \noindent 几何与拓扑研究的对象是“局部平凡、整体弯曲或扭转”的空间：在每一点附近，流形、向量丛与度量都可以写成坐标与矩阵；而曲率、上同调类、示性类与指标度量的，恰恰是这些局部描述无法拼成整体平凡结构的程度。本卷沿“\textbf{局部微积分 $\to$ 度量与曲率 $\to$ 代数拓扑不变量 $\to$ 纤维丛与规范场 $\to$ 整体定理与离散计算}”的路线组织五编 20 章，综合 23 部开放获取原著，并为每章配以可直接运行的 Python（NumPy / SciPy）计算镜像。作为《超级数学》第四卷，本书调用第一卷的函子、伴随与模型范畴语言，第二卷的反函数定理、常微分方程、Fredholm 与椭圆正则性理论，以及第三卷的外代数、Clifford 代数、李代数与 DGA；全部原典出处与跨卷接口集中于附录~B。
+\end{tcolorbox}
+
+% --- 中段双栏编辑网格 ---
+\setlength{\columnsep}{7mm}
+\begin{multicols}{2}
+
+\subsection*{一、原著蓝本与结构骨架}
+
+\begin{itemize}[leftmargin=1.4em, itemsep=2.0pt]
+  \item \textbf{光滑流形与外微积分（第~1--3 章）}：以 \textbf{Liviu Nicolaescu}（\emph{Lectures on the Geometry of Manifolds}）与 \textbf{Nigel Hitchin}（\emph{Differentiable Manifolds}）为主干，处理图册、切丛、横截性、Lie 导数、Frobenius 定理、Stokes 定理与 de Rham 上同调。
+  \item \textbf{Riemann 几何、几何流、度量几何与辛几何（第~4--8 章）}：综合 \textbf{Wolfgang Ziller} 的 Riemann 几何讲义、\textbf{Peter Topping}（Ricci 流）、\textbf{Sean Carroll}（广义相对论）、\textbf{Alexander--Kapovitch--Petrunin}（Alexandrov 几何）、\textbf{Lott--Villani}（最优传输与 Ricci 曲率）与 \textbf{Ana Cannas da Silva}（辛几何讲义与综述）。
+  \item \textbf{代数拓扑与低维拓扑（第~9--13 章）}：依托 \textbf{Allen Hatcher}（\emph{Algebraic Topology}、谱序列讲义、\emph{Vector Bundles and K-Theory}）、\textbf{J.\,Peter May}（\emph{A Concise Course}）、\textbf{Kathryn Hess}（有理同伦论）、\textbf{Daniel Freed}（配边理论）、\textbf{Bruno Martelli}（几何拓扑）与 \textbf{Jennifer Hom}（Heegaard Floer 同调）。
+  \item \textbf{纤维丛、规范场与示性类（第~14--16 章）}：以 \textbf{Hatcher} 的向量丛讲义、\textbf{Nicolaescu} 的联络与 Chern--Weil 理论和 \textbf{José Figueroa-O'Farrill}（\emph{Spin Geometry}）为主。
+  \item \textbf{整体几何与计算几何拓扑（第~17--20 章）}：融合 \textbf{Nicolaescu}（\emph{An Invitation to Morse Theory}、椭圆算子与 Dirac 算子）、\textbf{Andrei Moroianu}（K\"ahler 几何）、\textbf{Jean-Pierre Demailly}（复解析与微分几何）、\textbf{Keenan Crane}（离散微分几何）与 \textbf{Tamal Dey--Yusu Wang}（面向数据分析的计算拓扑）。
+\end{itemize}
+
+\subsection*{二、四色卡片与每章结构}
+
+\begin{enumerate}[leftmargin=1.5em, itemsep=1.7pt]
+  \item \textbf{墨绿卡片（低维标本卡）}：章首说明问题与动机，并在下文四大试水标本上预演本章的核心现象。
+  \item \textbf{藏青卡片（定义、定理与证明）}：核心定理给出完整证明；超出篇幅的深刻结论给出精确陈述，并明确标注“证明要点”或“证明从略”。
+  \item \textbf{灰底卡片（Python 离散几何与拓扑代码镜像）}：用 NumPy / SciPy 自包含地实现测地线积分、单纯同调、离散外微积分与持续同调等计算，并给出可复现的运行结果。
+  \item \textbf{琥珀卡片（局部$\to$整体障碍诊断）}：收录典型反例，并指出局部成立的性质在整体上失效时由哪个拓扑或几何不变量度量。
+  \item \textbf{藏靛卡片（无坐标 vs 局部坐标）}：并列同一对象的内蕴定义与坐标 / 组合表达，并说明它与其他章节的联系。
+  \item \textbf{分层习题与全解}：每章末配 6 道分层习题（\easy{}、\med{}、\hard{}、\codeex{}），完整解答独立成册《\textbf{超级几何学·习题全解}》。
+\end{enumerate}
+
+\columnbreak
+
+\subsection*{三、记号与约定}
+
+\begin{itemize}[leftmargin=1.4em, itemsep=2.0pt]
+  \item \textbf{流形与张量}：流形默认 Hausdorff、第二可数且光滑；采用 Einstein 求和约定。外积取行列式约定 $(\alpha\wedge\beta)(X, Y) = \alpha(X)\beta(Y) - \alpha(Y)\beta(X)$，从而 $\dd x^1\wedge\cdots\wedge\dd x^n$ 在标准立方体上积分为 $1$。
+  \item \textbf{曲率}：$R(X, Y)Z = \nabla_X\nabla_Y Z - \nabla_Y\nabla_X Z - \nabla_{[X, Y]}Z$，截面曲率 $K(X, Y) = \langle R(X, Y)Y, X\rangle / (|X|^2|Y|^2 - \langle X, Y\rangle^2)$，故单位球面 $K \equiv 1$。主丛联络的曲率取 $F = \dd A + \frac{1}{2}[A\wedge A]$（矩阵群时即 $\dd A + A\wedge A$）。
+  \item \textbf{Laplace 算子与号差}：第~6 章几何流沿用分析约定 $\Delta = \divv\circ\grad$（非正）；第~17--20 章取 Hodge--Laplacian $\Delta = \dd\dd^* + \dd^*\dd$（非负）。Lorentz 度规号差取 $(-, +, +, +)$。
+  \item \textbf{示性类与旋量}：$c(E) = \bigl[\det\bigl(I + \frac{i}{2\pi}F\bigr)\bigr]$；Clifford 关系取 $v\cdot w + w\cdot v = -2g(v, w)$，即卷三·第~1 章的 $\Cliff(V, q)$ 取 $q = -g$。
+  \item \textbf{跨卷调用约定}：凡直接调用第一卷（函子性、余单子、模型范畴、Grothendieck 纤维化）、第二卷（反函数定理、线性常微分方程、Fredholm 与椭圆理论、热核）或第三卷（外代数、Clifford 代数、李代数、DGA）之处，正文以“卷一·第~$X$ 章”等形式标明，不再重复铺陈。
+\end{itemize}
+
+\subsection*{四、贯穿全卷的四大试水标本}
+
+\vspace{2pt}
+\noindent
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \textbf{标本} & \textbf{拓扑骨架} & \textbf{标志性现象} \\
+  \midrule
+  $S^1$ & $\pi_1 = \Z$，$H^1_{\dR} \cong \R$，$\chi = 0$ & $\dd\theta$ 闭而不恰当；覆叠 $\R \to S^1$ \\
+  $S^2$ & 单连通，$\pi_3(S^2) \cong \Z$，$\chi = 2$ & 毛球定理、Gauss--Bonnet 公式、Hopf 纤维化与 Dirac 单极子 \\
+  $T^2$ & $\pi_1 = \Z^2$，平坦且可平行化，$\chi = 0$ & 调和形式 $\dd x, \dd y$；Gromov--Hausdorff 塌缩；Brillouin 区 Chern 数 \\
+  $\RP^n$ & $\pi_1 = \Z/2$（$n \ge 2$），$H^*(\,\cdot\,; \Z/2) = \Z/2[a]/(a^{n+1})$ & 偶数维不可定向；整系数同调的挠；$w(T\RP^n) = (1 + a)^{n+1}$ \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{4pt}
+\subsection*{五、版式与跨卷输出}
+
+\noindent 本卷同步输出 \textbf{\LaTeX{} 双栏/单栏矢量 PDF} 与 \textbf{Markdown 电子书}，向下为卷六提供几何工具：Riemann 流形上的优化与信息几何度规（第~4 章）、综合曲率 $\CD(K, N)$ 与最优传输（第~7 章）与辛积分器（第~8 章）。
+
+\end{multicols}
+
+\vspace{2pt}
+\noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par
+\vspace{5pt}
+
+% --- 底栏通栏推荐阅读路线表 ---
+\noindent{\normalsize\bfseries\color{PrimaryNavy} 三套推荐阅读路线}\par
+\vspace{3pt}
+\noindent
+\begin{tabularx}{\linewidth}{@{}l l >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \textbf{读者定位} & \textbf{推荐路径} & \textbf{核心收获} \\
+  \midrule
+  微分几何主线 & 第 1--5 章 $\to$ 第 14--16 章 $\to$ 第 17--19 章 & 流形与外微积分、联络与曲率、纤维丛与示性类、Hodge 理论与 Atiyah--Singer 指标定理 \\
+  代数拓扑与低维拓扑 & 第 1、3 章 $\to$ 第 9--12 章 $\to$ 第 13、16 章 & 基本群与覆叠、同调与对偶、纤维化与谱序列、$K$-理论与配边、纽结与三/四维流形 \\
+  数学物理与计算 & 第 2--4 章 $\to$ 第 6--8 章 $\to$ 第 15、20 章 & Lie 导数与可积性、Ricci 流与广义相对论、辛力学、规范场的格点化、DEC 与持续同调 \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{5pt}
+
+% --- 底部收束卡片 ---
+\begin{masterbox}[学习几何与拓扑的三个常用检验]
+  面对一个新的几何或拓扑结论，可先做三项检验：\textbf{(1) 标本检验}：在 $S^1, S^2, T^2, \RP^n$ 上逐一验算，区分单连通与非单连通、可定向与不可定向、平坦与弯曲；\textbf{(2) 坐标无关检验}：确认所写的量在换坐标、换标架或规范变换下如何变化，张量与非张量（如 Christoffel 符号、规范势）不可混用；\textbf{(3) 局部$\to$整体障碍检验}：局部总能做到的事（解方程、取截面、平凡化、选定向）在整体上失败时，找出度量这种失败的不变量——de Rham 类、基本群、示性类或指标。
+\end{masterbox}

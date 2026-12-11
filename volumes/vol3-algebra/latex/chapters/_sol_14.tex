@@ -1,0 +1,268 @@
+% _sol_14.tex — 第 14 章《李代数结构、Coxeter 群与 Dynkin 图分类》全部 6 道习题的参考解答
+\section*{第 14 章}
+
+\begin{solution}[14.1]
+  \textbf{(a)} 取基 $(e,h,f)$。由 \eqref{eq:ch14-sl2}，$\ad h=\mathrm{diag}(2,0,-2)$；$\ad e$ 把 $e,h,f$ 依次映为 $0,-2e,h$；$\ad f$ 把 $e,h,f$ 依次映为 $-h,2f,0$。逐对计算迹：
+  \begin{itemize}[leftmargin=1.6em]
+    \item $\ad e\,\ad f$ 把 $e,h,f$ 映为 $2e,2h,0$，故 $K(e,f)=4$；$(\ad h)^2=\mathrm{diag}(4,0,4)$，故 $K(h,h)=8$。
+    \item $(\ad e)^2$ 只把 $f$ 映为 $-2e$，$(\ad f)^2$ 只把 $e$ 映为 $-2f$，$\ad e\,\ad h$ 只把 $f$ 映为 $-2h$，$\ad f\,\ad h$ 只把 $e$ 映为 $-2h$；它们在基 $(e,h,f)$ 下的对角元全为零，故 $K(e,e)=K(f,f)=K(e,h)=K(f,h)=0$。
+  \end{itemize}
+  另一方面 $\tr(ef)=\tr(E_{11})=1$，$\tr(h^2)=2$，而 $\tr(e^2)=\tr(f^2)=\tr(eh)=\tr(fh)=0$。两个对称双线性型 $K$ 与 $4\tr(xy)$ 在全部基元对上取值相同，故相等。$K$ 的 Gram 矩阵为 $\begin{psmallmatrix}0&0&4\\0&8&0\\4&0&0\end{psmallmatrix}$，行列式为 $4\cdot(0-32)=-128\neq0$，$K$ 非退化，由定理~\ref{thm:ch14-cartan-semisimple}，$\fsl_2$ 半单。
+
+  \textbf{(b)} $[h,e]=2e\neq0$，$\fsl_2$ 非交换。设 $\fa$ 为非零理想，$0\neq x=ae+bh+cf\in\fa$。由 (a) 中 $\ad e,\ad f$ 的作用，
+  \[
+    \begin{aligned}
+      (\ad e)x&=-2b\,e+c\,h, & (\ad e)^2x&=-2c\,e,\\
+      (\ad f)x&=-a\,h+2b\,f, & (\ad f)^2x&=-2a\,f,
+    \end{aligned}
+  \]
+  它们都属于 $\fa$。若 $c\neq0$，则 $e\in\fa$，于是 $h=[e,f]\in\fa$，$f=-\tfrac12[h,f]\in\fa$。若 $a\neq0$，则 $f\in\fa$，于是 $h=-[f,e]\in\fa$，$e=\tfrac12[h,e]\in\fa$。若 $a=c=0$，则 $b\neq0$，$h\in\fa$，$e=\tfrac12[h,e]$ 与 $f=-\tfrac12[h,f]$ 都属于 $\fa$。三种情形都有 $\fa=\fsl_2$，故 $\fsl_2$ 是单李代数。
+
+  \textbf{(c)} 由 (a)，$K(e,f/4)=K(h,h/8)=K(f,e/4)=1$，而其余基元配对为零，故 $(e,h,f)$ 关于 $K$ 的对偶基为 $(f/4,\,h/8,\,e/4)$。伴随表示忠实（$\mathfrak{z}(\fsl_2)$ 是理想，由 (b) 且 $\fsl_2$ 非交换知其为零），按第~\ref{subsec:ch14-weyl} 小节，其 Casimir 算子为
+  \[
+    c=\ad e\,\ad\tfrac f4+\ad h\,\ad\tfrac h8+\ad f\,\ad\tfrac e4,
+  \]
+  即题中算子。逐个基元计算：
+  \[
+    \begin{aligned}
+      c(e)&=\tfrac14(2e+0)+\tfrac18\cdot4e=e,\\
+      c(h)&=\tfrac14(2h+2h)+0=h,\\
+      c(f)&=\tfrac14(0+2f)+\tfrac18\cdot4f=f,
+    \end{aligned}
+  \]
+  其中用到 $\ad f\,\ad e$ 把 $e,h,f$ 映为 $0,2h,2f$（例如 $\ad f(\ad e\,h)=\ad f(-2e)=2h$）。所以 $c=\id$。这与命题~\ref{prop:ch14-casimir} 一致：$\Tr c=3=\dim\fsl_2$；又由 (b) 伴随表示不可约，Schur 引理本身已迫使 $c$ 是数乘，迹为 $3$ 则数乘因子为 $1$。对比 $\C^2$ 上以 $\tr(xy)$ 构造的 Casimir 算子 $\tfrac32I$，可见 Casimir 算子依赖于所用的不变型。
+\end{solution}
+
+\begin{solution}[14.2]
+  \textbf{(a)} $\fb_2$ 取基 $a=E_{11}$、$d=E_{22}$、$u=E_{12}$，括号为 $[a,d]=0$、$[a,u]=u$、$[d,u]=-u$。于是 $D^1\fb_2=\C u$，$D^2\fb_2=[\C u,\C u]=0$，$\fb_2$ 可解。又 $C^1\fb_2=\C u$，且若 $C^i\fb_2=\C u$，则 $C^{i+1}\fb_2=[\fb_2,\C u]\ni[a,u]=u$，归纳得 $C^i\fb_2=\C u\neq0$（$i\ge1$），$\fb_2$ 不幂零。
+
+  $\fn_3$ 取基 $x=E_{12}$、$y=E_{23}$、$z=E_{13}$。由 $[E_{ij},E_{kl}]=\delta_{jk}E_{il}-\delta_{li}E_{kj}$ 得 $[x,y]=z$，$[x,z]=[y,z]=0$。于是 $D^1\fn_3=C^1\fn_3=\C z$，$D^2\fn_3=C^2\fn_3=[\fn_3,\C z]=0$，$\fn_3$ 幂零（从而可解），与 $C^{n-1}\fn_n=0$ 相符。
+
+  \textbf{(b)} 在基 $(a,d,u)$ 下 $\ad a=\mathrm{diag}(0,0,1)$，$\ad d=\mathrm{diag}(0,0,-1)$，$\ad u$ 把 $a,d,u$ 映为 $-u,u,0$。对任意 $y\in\fb_2$，$\ad u\,\ad y$ 的像含于 $\C u$，且 $\ad u\,\ad y(u)\in\ad u(\C u)=0$，故 $(\ad u\,\ad y)^2=0$，$K(u,y)=0$。又 $K(a,a)=K(d,d)=1$，$K(a,d)=-1$。所以
+  \[
+    K(x,y)=(x_{11}-x_{22})(y_{11}-y_{22}),
+  \]
+  Gram 矩阵为 $\begin{psmallmatrix}1&-1&0\\-1&1&0\\0&0&0\end{psmallmatrix}$。$[\fb_2,\fb_2]=\C u$ 而 $K(u,\cdot)=0$，故 $K$ 在 $[\fb_2,\fb_2]\times\fb_2$ 上为零，与推论~\ref{cor:ch14-killing-solvable} 一致。$K$ 的核 $\{x\mid K(x,\fb_2)=0\}=\{x\mid x_{11}=x_{22}\}=\C I\oplus\C u$ 是二维的，$K$ 退化；这与定理~\ref{thm:ch14-cartan-semisimple} 相符，因为 $\rad\fb_2=\fb_2\neq0$。
+
+  \textbf{(c)} 标准表示：$E_{12}e_j=\delta_{2j}e_1$，故 $\Ker E_{12}=\mathrm{span}(e_1,e_3)$，同理 $\Ker E_{23}=\Ker E_{13}=\mathrm{span}(e_1,e_2)$，公共零化向量恰为 $\C e_1$ 中的非零向量。基 $e_1,e_2,e_3$ 正是定理~\ref{thm:ch14-engel}(2) 中使 $\fn_3$ 严格上三角的基。
+
+  伴随表示：$\ad\fn_3\subseteq\fgl(\fn_3)$ 是同态 $\ad$ 的像，故为子代数；由 $C^2\fn_3=0$，每个 $(\ad w)^2=0$，因此定理~\ref{thm:ch14-engel}(1) 适用。$\ad x$ 把 $x,y,z$ 映为 $0,z,0$，$\ad y$ 把 $x,y,z$ 映为 $-z,0,0$，$\ad z=0$。对 $v=\alpha x+\beta y+\gamma z$，$(\ad x)v=\beta z$，$(\ad y)v=-\alpha z$，故公共零化向量为 $\C z$ 中的非零向量。按定义，$v$ 被一切 $\ad w$ 零化即 $[\fn_3,v]=0$，即 $v\in\mathfrak{z}(\fn_3)$；所以 $\mathfrak{z}(\fn_3)=\C E_{13}\neq0$。一般地，对幂零李代数 $\fg\neq0$，$\ad\fg$ 由幂零自同态组成，定理~\ref{thm:ch14-engel}(1) 用于伴随表示给出 $\mathfrak{z}(\fg)\neq0$。
+\end{solution}
+
+\begin{solution}[14.3]
+  \textbf{(a)} 先注意 $\Phi=\{v\in\Z^n\mid(v,v)\in\{1,2\}\}$：整向量的长度平方为 $1$ 当且仅当恰有一个坐标为 $\pm1$、其余为零，为 $2$ 当且仅当恰有两个坐标为 $\pm1$、其余为零。(R1) $0\notin\Phi$，且 $\varepsilon_1,\dots,\varepsilon_n\in\Phi$ 张成 $E$。(R2) 若 $\alpha,c\alpha\in\Phi$，二者支集相同且非零坐标都是 $\pm1$，故 $|c|=1$。(R4) 对 $\alpha\in\Phi$，$\alpha^\vee=2\alpha/(\alpha,\alpha)$ 等于 $\alpha$（长根）或 $2\alpha$（短根），属于 $\Z^n$，故对一切 $\lambda\in\Z^n$，特别是 $\lambda\in\Phi$，有 $\langle\lambda,\alpha^\vee\rangle\in\Z$。(R3) 于是 $s_\alpha(\lambda)=\lambda-\langle\lambda,\alpha^\vee\rangle\alpha$ 把 $\Z^n$ 映入 $\Z^n$；$s_\alpha$ 是正交变换，保持长度，故 $s_\alpha(\Phi)\subseteq\Phi$，又 $s_\alpha$ 单射而 $\Phi$ 有限，得 $s_\alpha(\Phi)=\Phi$。具体地，$s_{\varepsilon_i}$ 改变第 $i$ 个坐标的符号，$s_{\varepsilon_i-\varepsilon_j}$ 交换第 $i,j$ 个坐标，$s_{\varepsilon_i+\varepsilon_j}$ 把第 $i,j$ 个坐标 $(\lambda_i,\lambda_j)$ 换成 $(-\lambda_j,-\lambda_i)$。
+
+  \textbf{(b)} $(t,\varepsilon_i)=n+1-i>0$；$i<j$ 时 $(t,\varepsilon_i-\varepsilon_j)=j-i>0$，$(t,\varepsilon_i+\varepsilon_j)>0$。故 $t$ 不与任何根正交，且
+  \[
+    \Phi^+=\{\varepsilon_i\pm\varepsilon_j\mid i<j\}\cup\{\varepsilon_i\mid 1\le i\le n\},
+  \]
+  $|\Phi^+|=2\binom n2+n=n^2$。令 $\alpha_k=\varepsilon_k-\varepsilon_{k+1}$（$k<n$），$\alpha_n=\varepsilon_n$，它们构成 $E$ 的基。对 $i<j$，
+  \[
+    \begin{aligned}
+      \varepsilon_i-\varepsilon_j&=\textstyle\sum_{k=i}^{j-1}\alpha_k,\qquad \varepsilon_i=\sum_{k=i}^{n}\alpha_k,\\
+      \varepsilon_i+\varepsilon_j&=\textstyle\sum_{k=i}^{j-1}\alpha_k+2\sum_{k=j}^{n}\alpha_k ,
+    \end{aligned}
+  \]
+  故每个正根是 $\alpha_1,\dots,\alpha_n$ 的非负整系数组合，其高度 $\mathrm{ht}$（系数和）为正整数且对加法可加。若 $\alpha_k=\beta+\gamma$，$\beta,\gamma\in\Phi^+$，则 $1=\mathrm{ht}\,\beta+\mathrm{ht}\,\gamma\ge2$，矛盾；故每个 $\alpha_k\in\Delta$。由定理~\ref{thm:ch14-simple-roots}(3)，$\Delta$ 是 $E$ 的基，$|\Delta|=n$，所以 $\Delta=\{\alpha_1,\dots,\alpha_n\}$。
+
+  内积为 $(\alpha_k,\alpha_k)=2$（$k<n$），$(\alpha_n,\alpha_n)=1$，$(\alpha_k,\alpha_{k+1})=-1$，其余为零。于是 $a_{k,k+1}=a_{k+1,k}=-1$（$k\le n-2$），而
+  \[
+    a_{n-1,n}=\frac{2\cdot(-1)}{1}=-2,\qquad a_{n,n-1}=\frac{2\cdot(-1)}{2}=-1,
+  \]
+  其余非对角元为零。例如 $A(B_4)=\begin{psmallmatrix}2&-1&0&0\\-1&2&-1&0\\0&-1&2&-2\\0&0&-1&2\end{psmallmatrix}$；$n=2$ 时得到例~\ref{ex:ch14-rank-two} 中的 $\begin{psmallmatrix}2&-2\\-1&2\end{psmallmatrix}$。
+
+  \textbf{(c)} 令 $H$ 为带号置换矩阵（每行每列恰有一个非零元且为 $\pm1$）之集。它对乘法与求逆（即转置）封闭，是群；每个元素唯一地写成 $DP$，$P$ 为置换矩阵（记录非零元的位置），$D$ 为对角元 $\pm1$ 的对角矩阵（记录符号），故 $|H|=2^nn!$。由 (a) 中 $s_\alpha$ 的具体形式，$s_{\varepsilon_i}$、$s_{\varepsilon_i-\varepsilon_j}$、$s_{\varepsilon_i+\varepsilon_j}$ 都属于 $H$，故 $W\subseteq H$。反之，置换矩阵是对换矩阵 $s_{\varepsilon_i-\varepsilon_j}$ 之积，$D$ 是单个变号 $s_{\varepsilon_i}$ 之积，故 $H\subseteq W$。所以 $W=H$，$|W|=2^nn!$。
+
+  \textbf{(d)} 长根 $\alpha=\pm\varepsilon_i\pm\varepsilon_j$ 有 $\alpha^\vee=\alpha$，短根 $\pm\varepsilon_i$ 有 $\alpha^\vee=\pm2\varepsilon_i$，故
+  \[
+    \Phi^\vee=\{\pm\varepsilon_i\pm\varepsilon_j\ (i<j)\}\cup\{\pm2\varepsilon_i\},
+  \]
+  恰是例~\ref{ex:ch14-classical-roots} 中 $\fsp_{2n}$ 的根集，即 $C_n$ 型。$\Phi^\vee$ 满足 (R1)--(R4)：由 $(\alpha^\vee,\alpha^\vee)=4/(\alpha,\alpha)$ 得 $(\alpha^\vee)^\vee=\alpha$；$s_{\alpha^\vee}=s_\alpha$（同一超平面的反射），且 $s_\alpha$ 正交，故 $s_\alpha(\beta^\vee)=(s_\alpha\beta)^\vee\in\Phi^\vee$；又 $\langle\beta^\vee,(\alpha^\vee)^\vee\rangle=(\beta^\vee,\alpha)=\langle\alpha,\beta^\vee\rangle\in\Z$；(R1)(R2) 显然。
+
+  $(t,\alpha^\vee)$ 与 $(t,\alpha)$ 同号，故同一个 $t$ 给出正根系 $\{\alpha^\vee\mid\alpha\in\Phi^+\}$。其中 $\alpha_k^\vee=\alpha_k$（$k<n$），$\alpha_n^\vee=2\varepsilon_n$，并且
+  \[
+    \begin{aligned}
+      2\varepsilon_i&=\textstyle2\sum_{k=i}^{n-1}\alpha_k^\vee+\alpha_n^\vee,\\
+      \varepsilon_i+\varepsilon_j&=\textstyle\sum_{k=i}^{j-1}\alpha_k^\vee+2\sum_{k=j}^{n-1}\alpha_k^\vee+\alpha_n^\vee ,
+    \end{aligned}
+  \]
+  $\varepsilon_i-\varepsilon_j$ 的展开同 (b)。与 (b) 相同的高度论证给出 $\Delta^\vee=\{\alpha_1^\vee,\dots,\alpha_n^\vee\}$。于是
+  \[
+    a^\vee_{ij}=\langle\alpha_i^\vee,(\alpha_j^\vee)^\vee\rangle=(\alpha_i^\vee,\alpha_j)=\frac{2(\alpha_i,\alpha_j)}{(\alpha_i,\alpha_i)}=a_{ji},
+  \]
+  即 $A(\Phi^\vee)=A^{\mathsf T}$。具体地 $a^\vee_{n-1,n}=-1$，$a^\vee_{n,n-1}=-2$：唯一不等长的单根 $\alpha_n^\vee=2\varepsilon_n$ 现在是长根，Dynkin 图的箭头反向。
+\end{solution}
+
+\begin{solution}[14.4]
+  \textbf{准备。}令 $S_n$ 以 $w\varepsilon_i=\varepsilon_{w(i)}$ 作用于 $\R^n$；由 $(\sigma\tau)(i)=\sigma(\tau(i))$，这是单同态 $S_n\to\GL_n(\R)$，它保持 $E=\{\sum x_i=0\}$ 与 $\Phi=\{\varepsilon_i-\varepsilon_j\mid i\neq j\}$；限制到 $E$ 仍是单射，因为固定一切 $\varepsilon_i-\varepsilon_j$ 的置换只有恒等（$n\ge2$）。$s_{\varepsilon_i-\varepsilon_j}$ 交换 $\varepsilon_i,\varepsilon_j$，对应对换 $(i\ j)$；对换生成 $S_n$，反射生成 $W$，故 $S_n\cong W$。取 $t\in E$，$t_i=\tfrac{n+1}2-i$，则 $(t,\varepsilon_i-\varepsilon_j)=j-i$，$\Phi^+=\{\varepsilon_i-\varepsilon_j\mid i<j\}$。由 $\varepsilon_i-\varepsilon_j=\sum_{k=i}^{j-1}\alpha_k$ 与习题~14.3(b) 的高度论证，$\Delta=\{\alpha_i=\varepsilon_i-\varepsilon_{i+1}\}$，而 $s_{\alpha_i}$ 对应 $s_i=(i\ i{+}1)$。同构把生成元对应到生成元，故两边的长度函数相同。
+
+  \textbf{(a)} 由定理~\ref{thm:ch14-exchange}(3)，$\ell(w)=n(w)$。对 $i<j$，$w(\varepsilon_i-\varepsilon_j)=\varepsilon_{w(i)}-\varepsilon_{w(j)}$ 为负根当且仅当 $w(i)>w(j)$，故 $\ell(w)=\#\{i<j\mid w(i)>w(j)\}$。
+
+  \textbf{(b)} 逆序数至多为 $\binom n2$，等号成立当且仅当一切 $i<j$ 都有 $w(i)>w(j)$，即 $w$ 严格递减，$w(i)=n+1-i$。故 $w_0\colon i\mapsto n+1-i$，即 $w_0=(1\ n)(2\ n{-}1)\cdots$，$\ell(w_0)=\binom n2=|\Phi^+|$，且 $w_0\Phi^+=-\Phi^+$，与定理~\ref{thm:ch14-exchange}(4) 一致。例如 $n=3$ 时 $w_0=(1\ 3)=s_1s_2s_1=s_2s_1s_2$。
+
+  \textbf{(c)} 把 $w$ 写成一行记号 $(w(1),\dots,w(n))$，令 $p=w^{-1}(n)$ 为数 $n$ 所在的位置。含位置 $p$ 的数对中，$(p,j)$（$j>p$）都是逆序，共 $n-p$ 个；$(i,p)$（$i<p$）都不是逆序。从一行记号中删去 $n$ 得到 $w'\in S_{n-1}$，删除不改变其余各数的相对次序，故 $\ell(w)=\ell(w')+(n-p)$。$w\mapsto(w',p)$ 是 $S_n\to S_{n-1}\times\{1,\dots,n\}$ 的双射（逆映射为把 $n$ 插入第 $p$ 位）。记 $P_n(q)=\sum_{w\in S_n}q^{\ell(w)}$，则
+  \[
+    P_n(q)=\sum_{w'\in S_{n-1}}\sum_{p=1}^{n}q^{\ell(w')+n-p}=P_{n-1}(q)\,(1+q+\cdots+q^{n-1}).
+  \]
+  由 $P_1=1$ 归纳得 $P_n(q)=\prod_{i=1}^n(1+q+\cdots+q^{i-1})$。核对：$q=1$ 给出 $n!$；次数 $\sum_i(i-1)=\binom n2$ 且首项系数为 $1$，对应 (b) 中唯一的 $w_0$；$n=3$ 时为 $1+2q+2q^2+q^3$。又 $|\GL_n(\F_q)|=q^{\binom n2}\prod_{i=1}^n(q^i-1)$，而上三角可逆矩阵群 $B$ 的阶为 $(q-1)^nq^{\binom n2}$，二者之比恰为 $P_n(q)$，与第~16.1 节的 Bruhat 分解计数一致。
+
+  \textbf{(d)} $w=s_1s_2s_1=(1\ 3)$，$w(\varepsilon_2-\varepsilon_3)=\varepsilon_2-\varepsilon_1\in-\Phi^+$，交换条件适用，其中 $(i_1,i_2,i_3)=(1,2,1)$，$j=2$。按定理~\ref{thm:ch14-exchange}(2) 的证明，
+  \[
+    \begin{aligned}
+      \beta_3&=\alpha_2=\varepsilon_2-\varepsilon_3, & \beta_2&=s_1\beta_3=\varepsilon_1-\varepsilon_3,\\
+      \beta_1&=s_2\beta_2=\varepsilon_1-\varepsilon_2, & \beta_0&=s_1\beta_1=\varepsilon_2-\varepsilon_1 .
+    \end{aligned}
+  \]
+  符号在 $\beta_1>0$、$\beta_0<0$ 处改变，故 $m=1$，且 $\beta_1=\alpha_{i_1}$，预言 $ws_2=s_2s_1$。直接验证：$ws_2=(1\ 3)(2\ 3)$ 把 $1,2,3$ 映为 $3,1,2$，$s_2s_1=(2\ 3)(1\ 2)$ 也把 $1,2,3$ 映为 $3,1,2$，二者相等。删去其他字母不成立：删去 $s_{i_2}$ 得 $s_1s_1=1\neq ws_2$，删去 $s_{i_3}$ 得 $s_1s_2$，它把 $1$ 映为 $2$，而 $ws_2$ 把 $1$ 映为 $3$。长度上，$w$ 的一行记号 $(3,2,1)$ 有 $3$ 个逆序，$ws_2$ 的一行记号 $(3,1,2)$ 有 $2$ 个，与定理~\ref{thm:ch14-exchange}(3) 相符。
+\end{solution}
+
+\begin{solution}[14.5]
+  记 $C_\Gamma=2I-\mathrm{Adj}(\Gamma)$，其中 $\mathrm{Adj}$ 为邻接矩阵。因 $x^{\mathsf T}\mathrm{Adj}(\Gamma)x=2\sum_{\text{边}}x_ix_j$，有 $q_\Gamma(x)=\tfrac12x^{\mathsf T}C_\Gamma x$。若 $C_\Gamma\delta=0$，即对每个顶点 $i$ 有 $2\delta_i=\sum_{j\text{ 与 }i\text{ 相邻}}\delta_j$，则 $q_\Gamma(\delta)=0$。
+
+  \textbf{(a)} 因 $\Gamma$ 为单图，$\tilde A_n$ 要求 $n\ge2$。$\tilde D_n$（$n\ge5$）是链 $c_1-\cdots-c_{n-3}$ 在 $c_1$ 与 $c_{n-3}$ 处各接两个叶子所得的 $n+1$ 个顶点的树；$\tilde D_4$ 是中心接四个叶子。取 $\delta$ 如下，并逐点验证 $2\delta_i=\sum_{j\sim i}\delta_j$：
+  \begin{itemize}[leftmargin=1.6em]
+    \item $\tilde A_n$：全取 $1$。每点两个邻点，$2=1+1$。
+    \item $\tilde D_n$（$n\ge4$）：链上（$\tilde D_4$ 的中心）取 $2$，叶子取 $1$。叶子：$2=2$；$c_1$（$n\ge5$）：$4=1+1+2$；内点：$4=2+2$；$\tilde D_4$ 的中心：$4=1+1+1+1$。
+    \item $\tilde E_6=T_{3,3,3}$：中心 $3$，每臂由近及远 $2,1$。中心 $6=2+2+2$；臂上 $4=3+1$，$2=2$。
+    \item $\tilde E_7=T_{2,4,4}$：中心 $4$，短臂 $2$，两条长臂 $3,2,1$。中心 $8=2+3+3$；短臂 $4=4$；长臂 $6=4+2$，$4=3+1$，$2=2$。
+    \item $\tilde E_8=T_{2,3,6}$：中心 $6$，三臂依次为 $3$；$4,2$；$5,4,3,2,1$。中心 $12=3+4+5$；$6=6$；$8=6+2$，$4=4$；$10=6+4$，$8=5+3$，$6=4+2$，$4=3+1$，$2=2$。
+  \end{itemize}
+  例如对 $\tilde E_8$ 直接计算，$\sum\delta_i^2=120=\sum_{\text{边}}\delta_i\delta_j$。
+
+  \textbf{(b)} 设 $\Gamma'$ 是 $\Gamma$ 的子图，顶点集 $V'$，边集 $E'$ 含于 $\Gamma$ 在 $V'$ 上的边集，且 $\Gamma'$ 是 (a) 中某图，$\delta$ 为其正向量。令 $x$ 在 $V'$ 上取 $\delta$、其余取 $0$。一端在 $V'$ 外的边对 $q_\Gamma(x)$ 贡献为零，于是
+  \[
+    q_\Gamma(x)=q_{\Gamma'}(\delta)-\sum_{\substack{\{i,j\}\subseteq V'\text{ 为 }\Gamma\text{ 的边}\\ \{i,j\}\notin E'}}\delta_i\delta_j\le0 ,
+  \]
+  因为 $\delta$ 的分量全为正。$x\neq0$，故 $q_\Gamma$ 不正定。
+
+  \textbf{(c)} 设 $\Gamma$ 连通且 $q_\Gamma$ 正定，由 (b) 它不含 (a) 中任何图作为子图。
+  \begin{itemize}[leftmargin=1.6em]
+    \item 若 $\Gamma$ 有圈，取一个简单圈，长 $k\ge3$，即子图 $\tilde A_{k-1}$。故 $\Gamma$ 是树。
+    \item 若某顶点有四个邻点，它们与该点构成子图 $\tilde D_4$。故每点度数 $\le3$。
+    \item 若有两个三度点 $u\neq v$，取树中连接它们的路 $u=c_1,\dots,c_m=v$（$m\ge2$），再取 $u$ 不在路上的两个邻点与 $v$ 不在路上的两个邻点。因 $\Gamma$ 是树，这四点互不相同且不在路上（否则产生圈），得到子图 $\tilde D_{m+3}$。故至多一个三度点。
+  \end{itemize}
+  于是 $\Gamma$ 是路 $A_n$，或是 $T_{p,q,r}$（$2\le p\le q\le r$）。截短臂可知：$T_{p,q,r}$ 含 $T_{p',q',r'}$ 作为子图，只要 $p'\le p$，$q'\le q$，$r'\le r$。若 $p\ge3$，则 $\Gamma\supseteq T_{3,3,3}=\tilde E_6$；故 $p=2$。若 $q\ge4$，则 $\Gamma\supseteq T_{2,4,4}=\tilde E_7$；故 $q\in\{2,3\}$。$q=2$ 时 $T_{2,2,r}=D_{r+2}$（$r+2\ge4$）。$q=3$ 时若 $r\ge6$，则 $\Gamma\supseteq T_{2,3,6}=\tilde E_8$；故 $r\in\{3,4,5\}$，分别是 $E_6,E_7,E_8$。
+
+  反之，由定理~\ref{thm:ch14-dynkin}，$A_n,D_n,E_6,E_7,E_8$ 都由根系实现（$A_n,D_n$ 见例~\ref{ex:ch14-classical-roots}，$E_8$ 及其子根系 $E_7,E_6$ 见第~\ref{subsec:ch14-dynkin} 小节分类证明的末段）。设 $\Gamma$ 为其中之一，$\Delta=\{\alpha_1,\dots,\alpha_n\}$ 为相应单根。相邻顶点有 $a_{ij}a_{ji}=1$，故 $a_{ij}=a_{ji}=-1$，而 $a_{ij}/a_{ji}=(\alpha_i,\alpha_i)/(\alpha_j,\alpha_j)$，相邻单根等长；$\Gamma$ 连通，故全体单根等长，可把内积放缩使 $(\alpha_i,\alpha_i)=2$。于是 $(\alpha_i,\alpha_j)=a_{ij}$ 是 $C_\Gamma$ 的 $(i,j)$ 元，
+  \[
+    q_\Gamma(x)=\tfrac12\Bigl(\textstyle\sum_ix_i\alpha_i,\ \sum_ix_i\alpha_i\Bigr).
+  \]
+  由定理~\ref{thm:ch14-simple-roots}(3)，$\alpha_i$ 线性无关；$E$ 上内积正定，故 $x\neq0$ 时 $q_\Gamma(x)>0$。这说明 $C_\Gamma$ 就是 Cartan 矩阵，同一组计算也是第~4.2 节 Gabriel 定理中 Tits 型正定性的判定。
+\end{solution}
+
+\begin{solution}[14.6]
+  脚本沿用第~\ref{subsec:ch14-code-roots} 小节的根串算法与轨道递推，增加 $F_4,E_6,E_7$ 的 Cartan 矩阵、最高根与 Coxeter 数、Coxeter 矩阵及其独立核对。$E_6,E_7$ 采用与 $E_8$ 相同的编号（链 $1$--$3$--$4$--$5$--$6$（--$7$），$2$ 接于 $4$）；$F_4$ 为链 $1$--$2$--$3$--$4$，$\alpha_1,\alpha_2$ 长、$\alpha_3,\alpha_4$ 短，按约定 $a_{23}=2(\alpha_2,\alpha_3)/(\alpha_3,\alpha_3)=-2$，$a_{32}=-1$。
+\begin{pythoncode}
+from math import prod
+from sympy import Matrix, eye
+
+def simply_laced(n, edges):
+    A = 2 * eye(n)
+    for i, j in edges:
+        A[i - 1, j - 1] = A[j - 1, i - 1] = -1
+    return A
+
+def cartan(t):
+    # 约定 a(i,j) 为 alpha i 与 alpha j 之余根的配对
+    E = [(1, 3), (3, 4), (4, 5), (5, 6), (2, 4)]
+    if t == "G2": return Matrix([[2, -1], [-3, 2]])
+    if t == "E6": return simply_laced(6, E)
+    if t == "E7": return simply_laced(7, E + [(6, 7)])
+    A = simply_laced(4, [(1, 2), (2, 3), (3, 4)])
+    A[1, 2] = -2                       # F4：alpha 2 长而 alpha 3 短
+    return A
+
+def positive_roots(A):
+    r = A.shape[0]
+    roots = {tuple(int(i == j) for j in range(r)) for i in range(r)}
+    layer = sorted(roots)
+    while layer:                       # 按高度逐层生成
+        nxt = []
+        for b in layer:
+            for i in range(r):
+                p = sum(b[j] * A[j, i] for j in range(r))
+                down, c = 0, list(b)   # 向下延伸的根串长度
+                while True:
+                    c[i] -= 1
+                    if tuple(c) not in roots: break
+                    down += 1
+                if down - p > 0:       # 向上还能延伸
+                    new = tuple(b[j] + (j == i) for j in range(r))
+                    if new not in roots:
+                        roots.add(new); nxt.append(new)
+        layer = nxt
+    return roots
+
+def orbit(A, lam):                     # 基本权坐标下的 Weyl 轨道
+    r, seen, todo = A.shape[0], {lam}, [lam]
+    while todo:
+        c = todo.pop()
+        for i in range(r):
+            d = tuple(c[j] - c[i] * A[i, j] for j in range(r))
+            if d not in seen:
+                seen.add(d); todo.append(d)
+    return seen
+
+def orbit_chain(A):                    # 逐次删去最后一个顶点
+    sizes = []
+    while A.shape[0] > 0:
+        r = A.shape[0]
+        w = tuple(int(j == r - 1) for j in range(r))
+        sizes.append(len(orbit(A, w)))
+        A = A[:r - 1, :r - 1]
+    return sizes
+
+def refl(A, i):                        # 单反射在基本权坐标下的矩阵
+    S = eye(A.shape[0])
+    for j in range(A.shape[0]):
+        S[j, i] -= A[i, j]
+    return S
+
+def order(M):
+    P, k = M, 1
+    while P != eye(M.shape[0]):
+        P, k = P * M, k + 1
+    return k
+
+def coxeter(A):
+    m = {0: 2, 1: 3, 2: 4, 3: 6}
+    return Matrix(A.shape[0], A.shape[0],
+                  lambda i, j: 1 if i == j else m[A[i, j] * A[j, i]])
+
+for t, W in [("F4", 1152), ("E6", 51840), ("E7", 2903040)]:
+    A = cartan(t)
+    R = positive_roots(A)
+    top = max(sum(b) for b in R)
+    theta = [b for b in R if sum(b) == top]  # 高度最大的全部正根
+    r, h = A.shape[0], top + 1
+    ch = orbit_chain(A)
+    print(t, "|Phi+|", len(R), "theta", theta, "h", h,
+          "r*h", r * h, "|Phi|", 2 * len(R))
+    print("   chain", ch, "|W|", prod(ch), prod(ch) == W)
+print("F4 Cartan", cartan("F4").tolist())
+for t in ["G2", "F4"]:
+    A, M = cartan(t), coxeter(cartan(t))
+    r = A.shape[0]
+    ok = all(order(refl(A, i) * refl(A, j)) == M[i, j]
+             for i in range(r) for j in range(r))
+    print(t, "Coxeter", M.tolist(), "orders match", ok)
+\end{pythoncode}
+  \textbf{运行输出}（每行一项）：
+  {\raggedright
+  \begin{itemize}[leftmargin=1.6em]
+    \item \texttt{F4 |Phi+| 24 theta [(2, 3, 4, 2)] h 12 r*h 48 |Phi| 48}；\texttt{chain [24, 8, 3, 2] |W| 1152 True}。
+    \item \texttt{E6 |Phi+| 36 theta [(1, 2, 2, 3, 2, 1)] h 12 r*h 72 |Phi| 72}；\texttt{chain [27, 16, 10, 3, 2, 2] |W| 51840 True}。
+    \item \texttt{E7 |Phi+| 63 theta [(2, 2, 3, 4, 3, 2, 1)] h 18 r*h 126 |Phi| 126}；\texttt{chain [56, 27, 16, 10, 3, 2, 2] |W| 2903040 True}。
+    \item \texttt{F4 Cartan [[2, -1, 0, 0], [-1, 2, -2, 0], [0, -1, 2, -1], [0, 0, -1, 2]]}。
+    \item \texttt{G2 Coxeter [[1, 6], [6, 1]] orders match True}。
+    \item \texttt{F4 Coxeter [[1, 3, 2, 2], [3, 1, 4, 2], [2, 4, 1, 3], [2, 2, 3, 1]] orders match True}。
+  \end{itemize}\par}
+
+  \textbf{解读。}(a) $E_6,E_7$ 的 Cartan 矩阵对称，非对角元在所列边处为 $-1$；$F_4$ 的矩阵如输出所示，$a_{23}=-2$ 在 $\alpha_3$ 一侧标出短根。三者的正根数 $24,36,63$ 与定理~\ref{thm:ch14-dynkin} 的表一致。
+
+  (b) 每种类型高度最大的正根只有一个，即最高根 $\theta$：$F_4$ 为 $2\alpha_1+3\alpha_2+4\alpha_3+2\alpha_4$，$E_6$ 为 $(1,2,2,3,2,1)$，$E_7$ 为 $(2,2,3,4,3,2,1)$，高度分别为 $11,11,17$，Coxeter 数 $h=12,12,18$，而 $rh=48,72,126$ 恰等于 $|\Phi|=2|\Phi^+|$。
+
+  (c) 由定理~\ref{thm:ch14-exchange}(5)，$\omega_r$ 的稳定子群是删去顶点 $r$ 后的图的 Weyl 群，于是 $|W(\Gamma)|=|W\omega_r|\cdot|W(\Gamma\setminus\{r\})|$，轨道长序列之积即 $|W|$，三者都与 $1152,51840,2903040$ 一致。各项可逐一辨认：$F_4$ 逐次删去末顶点，依次得到 $B_3$（$\alpha_3$ 短）、$A_2$、$A_1$ 与空图，相应的指数为 $24=1152/48$、$8=48/6$、$3=6/2$、$2$；$E_6$ 依次得到 $D_5$、$A_4$、$A_2\times A_1$、$A_1\times A_1$、$A_1$ 与空图，指数为 $27=51840/1920$、$16=1920/120$、$10=120/12$、$3=12/4$、$2$、$2$；$E_7$ 的序列以 $56=|W(E_7)|/|W(E_6)|$ 开头，其余与 $E_6$ 相同，这也与正文中 $E_8$ 的序列 $[240,56,27,\dots]$ 相衔接。
+
+  (d) $m_{ij}$ 按 $a_{ij}a_{ji}=0,1,2,3$ 取 $2,3,4,6$（定理~\ref{thm:ch14-coxeter-general}(3)）。脚本另外在基本权坐标下构造单反射矩阵，求出 $s_is_j$ 的实际阶，与 $m_{ij}$ 全部相符（$W$ 忠实地作用于 $E$，基本权坐标只是 $E$ 的一组坐标，故矩阵的阶就是 $s_is_j$ 在 $W$ 中的阶），这是定理~\ref{thm:ch14-coxeter-general}(3) 中 $m_{ij}$ 与 $a_{ij}a_{ji}$ 对应关系的数值核对。$F_4$ 的 Coxeter 矩阵对称，丢失了 $a_{23}\neq a_{32}$ 所记录的长短根信息，这正是正文误区中 Coxeter 图与 Dynkin 图的区别。
+\end{solution}

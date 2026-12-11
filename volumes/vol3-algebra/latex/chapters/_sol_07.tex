@@ -1,0 +1,182 @@
+% _sol_07.tex — 第 7 章《域扩张、有限域与 Galois 基本定理》全部 6 道习题的参考解答
+\section*{第 7 章}
+
+\begin{solution}[7.1]
+  \textbf{整除性。}由推论~\ref{cor:ch7-embed-count}，$G = \Aut(L/K)$ 是域 $L$ 的有限自同构群。由 Artin 定理（推论~\ref{cor:ch7-artin}），$L/F$ 是 Galois 扩张，$\Gal(L/F) = G$，且 $[L:F] = |G|$。$G$ 的元素固定 $K$，故 $K \subseteq F \subseteq L$；由塔定律（定理~\ref{thm:ch7-tower}），
+  \[
+    [L:K] = [L:F]\,[F:K] = |G|\,[F:K],
+  \]
+  所以 $|G|$ 整除 $[L:K]$。商 $[F:K]$ 等于 $1$ 当且仅当 $L^{\Aut(L/K)} = K$，即 $L/K$ 是 Galois 扩张（定理~\ref{thm:ch7-galois-char}(c)）。
+
+  \textbf{计算。}令 $\theta = \sqrt[4]2 > 0$，$L = \Q(\theta) \subseteq \R$。由 Eisenstein 判别法 $x^4 - 2$ 不可约，$[L:\Q] = 4$。由命题~\ref{prop:ch7-extend}，任一 $\sigma \in \Aut(L/\Q)$ 由 $\sigma(\theta)$ 决定，且 $\sigma(\theta)$ 是 $x^4 - 2$ 在 $L$ 中的根。$x^4 - 2$ 的根为 $\pm\theta, \pm i\theta$，后两个不是实数，故 $\sigma(\theta) \in \{\theta, -\theta\}$。反之，再由命题~\ref{prop:ch7-extend}，存在 $\Q$-同态 $\rho : L \to L$ 使 $\rho(\theta) = -\theta$；$\rho$ 是 $4$ 维 $\Q$-向量空间 $L$ 上的单射线性映射，从而是满射，$\rho \in \Aut(L/\Q)$。所以
+  \[
+    \Aut(\Q(\sqrt[4]2)/\Q) = \{\id, \rho\} \cong \Z/2,
+  \]
+  其阶 $2$ 整除 $4$ 而不等于 $4$。具体地，$\rho(a + b\theta + c\theta^2 + d\theta^3) = a - b\theta + c\theta^2 - d\theta^3$，不动域为 $F = \Q(\theta^2) = \Q(\sqrt2)$，与 $[L:F] = 2 = |G|$、$[F:\Q] = 2$ 相符。在例~\ref{ex:ch7-d4} 的记号下，$\rho$ 是 $r^2$ 在 $\Q(\theta)$ 上的限制（$r^2(\theta) = i^2\theta = -\theta$），这一点在习题~7.3 中得到解释。
+\end{solution}
+
+\begin{solution}[7.2]
+  \textbf{(a)} 由定理~\ref{thm:ch7-finite-field}(4)，$\F_{64}$ 的子域与 $6$ 的正因子 $1, 2, 3, 6$ 一一对应，即 $\F_2, \F_4, \F_8, \F_{64}$，其中 $\F_{2^m}$ 是 $\{a : a^{2^m} = a\}$。对同一 $\F_{64}$ 中的两个子域，$\F_{2^a} \subseteq \F_{2^b}$ 当且仅当 $a \mid b$（对 $\F_{2^b}$ 再用定理~\ref{thm:ch7-finite-field}(4)，或见注~\ref{rem:ch7-fpbar}）。于是包含关系为 $\F_2 \subset \F_4 \subset \F_{64}$ 与 $\F_2 \subset \F_8 \subset \F_{64}$，$\F_4$ 与 $\F_8$ 互不包含，且 $\F_4 \cap \F_8$ 在 $\F_2$ 上的次数同时整除 $2$ 与 $3$，故 $\F_4 \cap \F_8 = \F_2$。连线上标出相邻两域的扩张次数：
+  \[
+    \begin{tikzcd}[row sep=small, column sep=small]
+      & \F_{64} \ar[dl, dash, "3"'] \ar[dr, dash, "2"] & \\
+      \F_4 \ar[dr, dash, "2"'] & & \F_8 \ar[dl, dash, "3"] \\
+      & \F_2 &
+    \end{tikzcd}
+  \]
+
+  \textbf{(b)} $\F_2(\alpha)$ 是 $\F_{64}$ 中包含 $\alpha$ 的最小子域，故 $\F_2(\alpha) = \F_{64}$ 当且仅当 $\alpha$ 不属于任何真子域。由 (a)，每个真子域都含于 $\F_4$ 或 $\F_8$，所以所求个数为
+  \[
+    64 - |\F_4 \cup \F_8| = 64 - (4 + 8 - 2) = 54.
+  \]
+
+  \textbf{(c)} 对 $\alpha \in \F_{64}$，$\F_2(\alpha) = \F_{64}$ 当且仅当 $\deg m_{\alpha,\F_2} = [\F_2(\alpha):\F_2] = 6$（命题~\ref{prop:ch7-simple}(1)）。因此 $\alpha \mapsto m_{\alpha,\F_2}$ 把 (b) 中的 $54$ 个元素映到 $\mathcal P_2(6)$。由定理~\ref{thm:ch7-count}，每个 $f \in \mathcal P_2(6)$ 整除 $x^{64} - x$，而后者在 $\F_{64}$ 上分裂且无重根，故 $f$ 在 $\F_{64}$ 中恰有 $6$ 个互异的根；$f$ 首一不可约，它是其中每个根的极小多项式。于是这个映射是满射，且每个纤维恰有 $6$ 个元素，得 $54 = 6\,N_2(6)$，$N_2(6) = 9$。
+
+  与公式~\eqref{eq:ch7-mobius} 对照：$\mu(1) = 1$，$\mu(2) = \mu(3) = -1$，$\mu(6) = 1$，
+  \[
+    N_2(6) = \tfrac16\bigl(2^6 - 2^3 - 2^2 + 2^1\bigr) = \tfrac{54}{6} = 9.
+  \]
+  括号内恰是 (b) 中的容斥计算：$2^{6/d}$ 是子域 $\F_{2^{6/d}}$ 的元素个数，Möbius 系数对极大真子域 $\F_{2^{6/\ell}}$（$\ell$ 为 $6$ 的素因子）作容斥。一般地，$nN_q(n)$ 等于 $\F_{q^n}$ 中不属于 $\F_{q^n}/\F_q$ 的任何真中间域的元素个数。$q$ 不是素数时不能改成“不属于 $\F_{q^n}$ 的任何真子域”：例如 $q = 4$、$n = 3$ 时 $3N_4(3) = 64 - 4 = 60$，而 $\F_{64}$ 中不属于 $\F_4 \cup \F_8$ 的元素只有 $54$ 个。
+\end{solution}
+
+\begin{solution}[7.3]
+  \textbf{第一步：$\sigma(L) = L \iff \sigma \in N_G(H)$。}由定理~\ref{thm:ch7-fundamental} 的双射，$\Gal(E/L) = H$；由定理~\ref{thm:ch7-fundamental}(2)，对 $\sigma \in G$，中间域 $\sigma(L)$ 对应子群 $\sigma H\sigma^{-1}$。由双射性，$\sigma(L) = L$ 当且仅当 $\sigma H \sigma^{-1} = H$，即 $\sigma \in N_G(H)$。
+
+  \textbf{第二步：限制同态。}对 $\sigma \in N_G(H)$，$\sigma(L) = L$ 且 $\sigma$ 固定 $F$，故 $\sigma|_L \in \Aut(L/F)$；$\operatorname{res} : N_G(H) \to \Aut(L/F)$，$\sigma \mapsto \sigma|_L$ 显然是群同态。其核为 $\{\sigma \in N_G(H) : \sigma|_L = \id\} = N_G(H) \cap \Gal(E/L) = N_G(H) \cap H = H$。
+
+  \textbf{第三步：满射。}由定理~\ref{thm:ch7-galois-char}(a)，$E$ 是某个可分多项式 $f \in F[x]$ 在 $F$ 上的分裂域。$E = F(f \text{ 的根}) = L(f \text{ 的根})$，故 $E$ 也是 $f$ 在 $L$ 上的分裂域。任给 $\varphi \in \Aut(L/F)$，$\varphi$ 固定 $f$ 的系数，$\varphi f = f$。在定理~\ref{thm:ch7-splitting}(2) 中把两个基域都取为本题的 $L$，把域同构取为 $\varphi$，把两个分裂域都取为 $E$，得到延拓 $\varphi$ 的同构 $\tilde\varphi : E \to E$。$\tilde\varphi$ 固定 $F$，故 $\tilde\varphi \in G$；又 $\tilde\varphi(L) = \varphi(L) = L$，由第一步 $\tilde\varphi \in N_G(H)$，且 $\operatorname{res}(\tilde\varphi) = \varphi$。由同态基本定理，$\Aut(L/F) \cong N_G(H)/H$。
+
+  \textbf{推论。}$L/F$ 有限，由定理~\ref{thm:ch7-galois-char}(b)$\Leftrightarrow$(e)，$L/F$ 是 Galois 扩张当且仅当 $|\Aut(L/F)| = [L:F]$。由定理~\ref{thm:ch7-fundamental}(1)，$[L:F] = [G:H] = |G|/|H|$，而 $|\Aut(L/F)| = |N_G(H)|/|H|$；二者相等当且仅当 $|N_G(H)| = |G|$，即 $N_G(H) = G$，即 $H \trianglelefteq G$。
+
+  \textbf{验证。}(i) 取例~\ref{ex:ch7-s3} 中的 $\Q(\sqrt[3]2, \omega)$ 为本题的 $E$，则 $G \cong S_3$，$\Q(\sqrt[3]2) = E^{\langle\tau\rangle}$。由 $\tau\sigma^2 = \sigma\tau$ 得 $\sigma\tau\sigma^{-1} = \sigma\tau\sigma^2 = \sigma^2\tau \ne \tau$，所以 $N_G(\langle\tau\rangle) \ne G$；它包含 $\langle\tau\rangle$，阶整除 $6$ 且为偶数而不等于 $6$，只能是 $2$，故 $N_G(\langle\tau\rangle) = \langle\tau\rangle$，$\Aut(\Q(\sqrt[3]2)/\Q) = 1$，与误区盒中的直接论证一致。(ii) 取例~\ref{ex:ch7-d4} 中的 $\Q(\theta, i)$（$\theta = \sqrt[4]2$）为本题的 $E$，则 $G \cong D_4$，$\Q(\sqrt[4]2) = E^{\langle s\rangle}$。$\langle s\rangle$ 的阶为 $2$，$g$ 正规化它当且仅当 $gsg^{-1} = s$。由 $sr^k = r^{-k}s$ 得
+  \[
+    r^k s r^{-k} = r^{2k}s, \qquad (r^ks)\,s\,(r^ks)^{-1} = r^{2k}s,
+  \]
+  它等于 $s$ 当且仅当 $k$ 为偶数。所以 $N_G(\langle s\rangle) = \{1, r^2, s, r^2s\} = \langle r^2, s\rangle$，$N_G(\langle s\rangle)/\langle s\rangle \cong \Z/2$，由 $r^2$ 的像生成，与习题~7.1 的结果 $\{\id, \rho\}$（$\rho = r^2|_{\Q(\theta)}$）一致。由表中 $\langle r^2, s\rangle \leftrightarrow \Q(\sqrt2)$，也重新得到 $\Q(\theta)^{\Aut(\Q(\theta)/\Q)} = \Q(\sqrt2)$。一般地，$L^{\Aut(L/F)} = E^{N_G(H)}$。
+\end{solution}
+
+\begin{solution}[7.4]
+  \textbf{准备。}由定理~\ref{thm:ch7-cyclo-irred}，$b \mapsto \sigma_b$（$\sigma_b(\zeta) = \zeta^b$）是同构 $(\Z/p)^\times \to G$。$(\Z/p)^\times = \F_p^\times$ 是 $p - 1$ 阶循环群（命题~\ref{prop:ch7-cyclic}），取生成元 $w$；$p - 1$ 为偶数，平方构成的子群 $H = \{w^{2j}\}$ 的指数为 $2$，且 $w^k \in H$ 当且仅当 $k$ 为偶数。对 $a \in (\Z/p)^\times$，令 $\bigl(\tfrac{a}{p}\bigr) = 1$（$a \in H$）或 $-1$（$a \notin H$）；它是以 $H$ 为核的同态 $(\Z/p)^\times \to \{\pm1\}$（商群 $(\Z/p)^\times/H$ 的阶为 $2$），故 $\bigl(\tfrac{ab}{p}\bigr) = \bigl(\tfrac{a}{p}\bigr)\bigl(\tfrac{b}{p}\bigr)$，且 $H$ 与其补集各有 $(p-1)/2$ 个元素，$\sum_a \bigl(\tfrac{a}{p}\bigr) = 0$。
+
+  \textbf{(a)} 对 $b \in (\Z/p)^\times$，$\sigma_b(\eta_0) = \sum_{a \in H}\zeta^{ba} = \sum_{c \in bH}\zeta^c$。若 $b \in H$，则 $bH = H$，$\sigma_b(\eta_0) = \eta_0$；若 $b \notin H$，则 $bH$ 是 $H$ 的另一个陪集，即补集，$\sigma_b(\eta_0) = \eta_1$。同理 $\sigma_b(\eta_1) = \eta_1$（$b \in H$）或 $\eta_0$（$b \notin H$）。又 $\Phi_p(\zeta) = 1 + \zeta + \dots + \zeta^{p-1} = 0$，故 $\eta_0 + \eta_1 = \sum_{a=1}^{p-1}\zeta^a = -1$。
+
+  \textbf{(b)} 由乘法性，$g^2 = \sum_{a,b}\bigl(\tfrac{ab}{p}\bigr)\zeta^{a+b}$，$a, b$ 跑遍 $(\Z/p)^\times$。固定 $a$，令 $b = ac$，则 $c$ 跑遍 $(\Z/p)^\times$，且 $\bigl(\tfrac{a^2c}{p}\bigr) = \bigl(\tfrac{c}{p}\bigr)$。于是
+  \[
+    g^2 = \sum_{c}\Bigl(\frac{c}{p}\Bigr) S(c), \qquad S(c) = \sum_{a}\zeta^{a(1+c)}.
+  \]
+  若 $c = -1$，则 $S(c) = p - 1$；若 $c \ne -1$，则 $1 + c \in (\Z/p)^\times$，$a(1+c)$ 与 $a$ 一起跑遍 $(\Z/p)^\times$，$S(c) = -1$。因此
+  \[
+    \begin{aligned}
+      g^2 &= \Bigl(\frac{-1}{p}\Bigr)(p-1) - \sum_{c \ne -1}\Bigl(\frac{c}{p}\Bigr) \\
+          &= \Bigl(\frac{-1}{p}\Bigr)(p-1) + \Bigl(\frac{-1}{p}\Bigr) = \Bigl(\frac{-1}{p}\Bigr)p .
+    \end{aligned}
+  \]
+
+  \textbf{(c)} $-1$ 是 $(\Z/p)^\times$ 中唯一的 $2$ 阶元，等于 $w^{(p-1)/2}$，故 $\bigl(\tfrac{-1}{p}\bigr) = (-1)^{(p-1)/2}$，$g^2 = p^*$。特别地 $g \ne 0$。由 (a)，$g = \eta_0 - \eta_1$ 被 $H$ 固定，而 $b \notin H$ 时 $\sigma_b(g) = \eta_1 - \eta_0 = -g \ne g$。于是 $g \in \Q(\zeta)^H$，$g \notin \Q(\zeta)^G = \Q$（定理~\ref{thm:ch7-galois-char}(c)）。由定理~\ref{thm:ch7-fundamental}(1)，$[\Q(\zeta)^H:\Q] = [G:H] = 2$，故 $\Q(\zeta)^H = \Q(g) = \Q(\sqrt{p^*})$。二次子域对应 $G$ 的指数 $2$ 子群；$G$ 是 $p - 1$ 阶循环群，对 $p - 1$ 的每个因子恰有一个该阶子群，故指数 $2$ 子群只有 $H$，$\Q(\sqrt{p^*})$ 是唯一的二次子域。
+
+  \textbf{对照。}由 $(\eta_0 - \eta_1)^2 = (\eta_0 + \eta_1)^2 - 4\eta_0\eta_1$ 得 $\eta_0\eta_1 = (1 - p^*)/4$，$\eta_0, \eta_1$ 是 $x^2 + x + (1 - p^*)/4$ 的两根。$p = 7$ 时 $H = \{1, 2, 4\}$，$p^* = -7$，$\eta_0\eta_1 = 2$，与例~\ref{ex:ch7-cyclotomic}(b) 中的 $x^2 + x + 2$ 和 $\Q(\sqrt{-7})$ 相同；$p = 5$ 时 $p^* = 5$，$\eta_0 = \zeta + \zeta^4 = 2\cos(2\pi/5) = (\sqrt5 - 1)/2$。
+\end{solution}
+
+\begin{solution}[7.5]
+  \textbf{(a) 单扩张 $\Rightarrow$ 中间域有限。}设 $L = K(\gamma)$，$f = m_{\gamma,K}$，$M$ 为中间域，$g = m_{\gamma,M}$。$f \in M[x]$ 以 $\gamma$ 为根，由命题~\ref{prop:ch7-simple}(1)，$g$ 在 $M[x]$ 中整除 $f$，从而 $g$ 是 $f$ 在 $L[x]$ 中的首一因子。令 $M_0 \subseteq M$ 为 $g$ 的系数在 $K$ 上生成的域。$g \in M_0[x]$ 在 $M$ 上不可约，故在 $M_0$ 上也不可约（$M_0[x]$ 中的分解也是 $M[x]$ 中的分解），又首一且以 $\gamma$ 为根，所以 $g = m_{\gamma,M_0}$。由 $L = M_0(\gamma) = M(\gamma)$ 与命题~\ref{prop:ch7-simple}(1)，$[L:M_0] = \deg g = [L:M]$，再由塔定律 $[M:M_0] = 1$，即 $M = M_0$。因此 $M \mapsto m_{\gamma,M}$ 是从中间域集合到“$f$ 在 $L[x]$ 中的首一因子”集合的单射。$L[x]$ 是唯一分解整环，写 $f = \prod_i \pi_i^{e_i}$（$\pi_i$ 首一不可约），首一因子只有 $\prod_i \pi_i^{k_i}$（$0 \le k_i \le e_i$）有限个，故中间域有限。
+
+  \textbf{(a) 中间域有限 $\Rightarrow$ 单扩张。}若 $K$ 有限，则 $L$ 有限，$L^\times$ 循环（命题~\ref{prop:ch7-cyclic}），其生成元 $w$ 满足 $L = K(w)$。设 $K$ 无限。先证：对任意 $\alpha, \beta \in L$，存在 $\gamma$ 使 $K(\alpha, \beta) = K(\gamma)$。映射 $c \mapsto K(\alpha + c\beta)$ 把无限集 $K$ 映到有限的中间域集合，故有 $c \ne c'$ 使 $K(\alpha + c\beta) = K(\alpha + c'\beta) =: M$。于是
+  \[
+    \beta = \frac{(\alpha + c\beta) - (\alpha + c'\beta)}{c - c'} \in M, \qquad \alpha = (\alpha + c\beta) - c\beta \in M,
+  \]
+  从而 $K(\alpha, \beta) \subseteq M \subseteq K(\alpha, \beta)$，取 $\gamma = \alpha + c\beta$ 即可。$L/K$ 有限，写 $L = K(\alpha_1, \dots, \alpha_r)$，反复使用这一步把生成元个数逐次减一，得 $L = K(\gamma)$。
+
+  结合 Galois 对应，这给出本原元定理（定理~\ref{thm:ch7-primitive}）中可分情形的另一证明：有限可分扩张 $L/K$ 含于其 Galois 闭包 $N$（命题~\ref{prop:ch7-normal-closure}），$N/K$ 的中间域与有限群 $\Gal(N/K)$ 的子群一一对应，只有有限多个，$L/K$ 的中间域更是如此。
+
+  \textbf{(b)} 在 $K$ 的一个代数闭包中取 $u, v$ 使 $u^p = s$、$v^p = t$，则 $L = K(u, v) = \F_p(u, v)$。$\{s, t\}$ 代数无关且 $L$ 在 $\F_p(s, t)$ 上代数，故它是 $L/\F_p$ 的超越基，$\operatorname{trdeg}_{\F_p} L = 2$。由定理~\ref{thm:ch7-trdeg}(2)(3)，$\{u, v\}$ 含一个恰有两个元素的超越基，故 $u, v$ 在 $\F_p$ 上代数无关，$\F_p[u, v]$ 是二元多项式环，$K = \F_p(u^p, v^p)$。
+
+  先求次数。由命题~\ref{prop:ch7-finite-algebraic}(2)，$[L:K] \le p^2$。设 $\sum_{0 \le i, j < p} c_{ij}u^iv^j = 0$，$c_{ij} \in K$ 不全为零；乘以公分母可设 $c_{ij} \in \F_p[u^p, v^p]$，写 $c_{ij} = \sum_{k,l} a_{ijkl}\,u^{pk}v^{pl}$。代入得 $\sum a_{ijkl}\,u^{pk+i}v^{pl+j} = 0$。由带余除法，$0 \le i, j < p$ 时不同的 $(i, j, k, l)$ 给出不同的指数对 $(pk + i, pl + j)$，而多项式环中不同单项式线性无关，故全部 $a_{ijkl} = 0$，矛盾。所以 $u^iv^j$（$0 \le i, j < p$）是 $L$ 的 $K$-基，$[L:K] = p^2$。
+
+  再证 $L/K$ 不是单扩张。在特征 $p$ 中 $y \mapsto y^p$ 是 $L$ 的环同态，且 $a^p = a$（$a \in \F_p$）。任一 $\gamma \in L$ 可写成 $A(u,v)/B(u,v)$，$A, B \in \F_p[X, Y]$，于是 $\gamma^p = A(u^p, v^p)/B(u^p, v^p) = A(s,t)/B(s,t) \in K$。$\gamma$ 是 $x^p - \gamma^p \in K[x]$ 的根，$[K(\gamma):K] \le p < p^2$，故 $L \ne K(\gamma)$。由 (a)，$L/K$ 有无穷多个中间域。
+
+  最后直接验证中间域无穷。对 $c \in K$ 令 $M_c = K(u + cv)$。若 $c \ne c'$ 而 $M_c = M_{c'}$，则同 (a) 的计算，$u, v \in M_c$，$M_c = L$，与 $[M_c:K] \le p < p^2$ 矛盾。因此 $\{M_c\}_{c \in K}$ 两两不同，而 $K \supseteq \F_p(s)$ 是无限域，这给出无穷多个中间域。障碍在于两个生成元 $u, v$ 都不可分（$x^p - s = (x - u)^p$），而定理~\ref{thm:ch7-primitive} 要求除一个生成元外其余都可分（参看注~\ref{rem:ch7-orbit}）。
+\end{solution}
+
+\begin{solution}[7.6]
+  脚本如下。(a) 由分解直接统计各次数的不可约因子个数 $N_p(d)$，同时检验无重因子、出现的次数恰为 $n$ 的全部因子、$\sum_{d\mid n} dN_p(d) = p^n$ 与公式~\eqref{eq:ch7-mobius}；(b) 检验 $\Phi_n \bmod p$ 没有重因子、每个不可约因子的次数都等于 $\ord_n(p)$、且因子个数为 $\varphi(n)/\ord_n(p)$，这正是定理~\ref{thm:ch7-cyclo-mod} 的预言；(c) 统计 $f = x^4 - 10x^2 + 1$ 模 $p$ 的分解型（因子次数按重数展开），并检验 $2, 3, 6$ 中至少有一个是模 $p$ 的平方；(d) 分别在“任意素数 $p < 1000$”与“$p \nmid n$”两种约定下列出使 $\Phi_n$ 模 $p$ 不可约的 $n$，并与 $(\Z/n)^\times$ 循环的 $n$ 比较。
+\begin{pythoncode}
+from collections import Counter
+from sympy import (Poly, symbols, divisors, factorint, cyclotomic_poly,
+                   n_order, primerange, totient, discriminant)
+
+x = symbols("x")
+
+def mobius(n):
+    e = factorint(n).values()
+    return 0 if any(k > 1 for k in e) else (-1) ** len(e)
+
+# (a) 分解 x 的 p 的 n 次幂减 x，按次数统计首一不可约因子
+for p in [2, 3, 5, 7]:
+    counts, ok, n = [], True, 1
+    while p ** n <= 2500:
+        _, facs = Poly(x ** (p ** n) - x, x, modulus=p).factor_list()
+        N = Counter(g.degree() for g, e in facs)
+        ok &= all(e == 1 for _, e in facs) and set(N) == set(divisors(n))
+        ok &= sum(d * N[d] for d in N) == p ** n
+        ok &= N[n] == sum(mobius(d) * p ** (n // d) for d in divisors(n)) // n
+        counts.append(N[n])
+        n += 1
+    print(f"p={p}: N_p(1..{n - 1}) =", counts, "all checks:", ok)
+
+# (b) 分圆多项式模 p 是互异不可约因子之积，各因子次数都等于 p 模 n 的阶
+def cyclo_ok(n, p):
+    _, facs = Poly(cyclotomic_poly(n, x), x, modulus=p).factor_list()
+    d = n_order(p, n)
+    return (all(e == 1 and g.degree() == d for g, e in facs)
+            and len(facs) == totient(n) // d)
+
+pairs = [(n, p) for n in range(2, 41) for p in primerange(2, 51) if n % p]
+ok = all(cyclo_ok(n, p) for n, p in pairs)
+print("(b) pairs tested:", len(pairs), "theorem holds:", ok)
+
+# (c) 双二次多项式模 p 的分解型（因子次数按重数展开）
+def degs(f, p):
+    _, facs = Poly(f, x, modulus=p).factor_list()
+    return sorted(g.degree() for g, e in facs for _ in range(e))
+
+f = x ** 4 - 10 * x ** 2 + 1
+print("(c) disc =", discriminant(f, x), factorint(discriminant(f, x)))
+pat = Counter(tuple(degs(f, p)) for p in primerange(2, 1000))
+print("    patterns:", dict(pat))
+sq = lambda a, p: any((b * b - a) % p == 0 for b in range(p))
+print("    some of 2, 3, 6 is a square mod every p < 1000:",
+      all(sq(2, p) or sq(3, p) or sq(6, p) for p in primerange(2, 1000)))
+
+# (d) 何时存在素数 p 使分圆多项式模 p 不可约
+def irr(n, coprime_only):
+    return any(Poly(cyclotomic_poly(n, x), x, modulus=p).is_irreducible
+               for p in primerange(2, 1000) if n % p or not coprime_only)
+
+def cyclic(n):
+    if n in (1, 2, 4):
+        return True
+    m = n // 2 if n % 2 == 0 else n
+    return m % 2 == 1 and len(factorint(m)) == 1
+A = [n for n in range(1, 51) if irr(n, False)]
+B = [n for n in range(1, 51) if irr(n, True)]
+C = [n for n in range(1, 51) if cyclic(n)]
+print("(d)", A)
+print("    same with p not dividing n:", A == B, " equals cyclic list:", A == C)
+\end{pythoncode}
+  \textbf{运行结果与解读。}
+
+  (a) 四行输出均以 \texttt{all checks: True} 结尾。打印的 $N_p(1), N_p(2), \dots$ 为：$p = 2$ 时 2, 1, 2, 3, 6, 9, 18, 30, 56, 99, 186（$n \le 11$）；$p = 3$ 时 3, 3, 8, 18, 48, 116, 312（$n \le 7$）；$p = 5$ 时 5, 10, 40, 150；$p = 7$ 时 7, 21, 112, 588。这与定理~\ref{thm:ch7-count} 一致：$x^{p^n} - x$ 无重因子，其不可约因子的次数恰好跑遍 $n$ 的正因子，次数求和为 $p^n$，且 $N_p(n)$ 等于 Möbius 公式的值。
+
+  (b) 输出 \texttt{pairs tested: 525 theorem holds: True}：$525$ 对 $(n, p)$ 中，$\Phi_n \bmod p$ 都是 $\varphi(n)/\ord_n(p)$ 个互异的 $\ord_n(p)$ 次首一不可约因子之积。
+
+  (c) 输出 \texttt{disc = 147456 \{2: 14, 3: 2\}}、\texttt{patterns: \{(1, 1, 1, 1): 37, (2, 2): 131\}} 与 \texttt{True}。$168$ 个素数中 $f$ 模 $p$ 只出现分解型 $(1,1,1,1)$ 与 $(2,2)$，从不不可约，也从不出现 $(1,1,2)$。解释如下。由例~\ref{ex:ch7-biquadratic}，$f$ 的根 $\pm\sqrt2 \pm \sqrt3$ 构成 $G = \Gal(\Q(\sqrt2,\sqrt3)/\Q) \cong \Z/2 \times \Z/2$ 的一条长为 $4$ 的轨道，故 $G$ 在根集上的作用单可迁，每个非单位元是两个不相交对换之积，轨道型为 $(2,2)$。对 $p \ge 5$（$p$ 不整除判别式 $2^{14}3^2$），$f \bmod p$ 可分，其分解型等于 Frobenius 元在根集上的轨道型（见第~7.3 节末的误区盒，证明在第~11 章），只能是 $(1,1,1,1)$ 或 $(2,2)$。不借助第~11 章也可直接证明 $f$ 模每个素数可约。$G$ 的每个元素都落在三个 $2$ 阶子群之一中，这三个子群的不动域是 $\Q(\sqrt2)$、$\Q(\sqrt3)$、$\Q(\sqrt6)$，而 $f$ 在每个二次子域上都分解为两个二次因子之积，对应恒等式
+  \[
+    \begin{aligned}
+      f &= (x^2 - 1)^2 - 8x^2 = (x^2 + 1)^2 - 12x^2 \\
+        &= (x^2 - 5)^2 - 24 .
+    \end{aligned}
+  \]
+  若 $2 \equiv a^2$，则 $f \equiv (x^2 - 2ax - 1)(x^2 + 2ax - 1)$；若 $3 \equiv b^2$，则 $f \equiv (x^2 - 2bx + 1)(x^2 + 2bx + 1)$；若 $6 \equiv c^2$，则 $f \equiv (x^2 - 5 - 2c)(x^2 - 5 + 2c) \pmod p$。$p = 2, 3$ 时 $2$ 或 $3$ 同余于 $0 = 0^2$。$p \ge 5$ 时 $\F_p^\times$ 的平方子群指数为 $2$，两个非平方之积是平方，故 $2, 3, 6$ 中至少有一个是平方。脚本最后一项检验正是这一点；它对一切素数成立，不限于 $p < 1000$。“Frobenius 元落在某个 $2$ 阶子群中”在这里就是“$2, 3, 6$ 中某个 $d$ 是模 $p$ 的平方”。整除判别式的两个素数给出 $f \equiv (x+1)^4 \pmod 2$ 与 $f \equiv (x^2+1)^2 \pmod 3$，分别计入型 $(1,1,1,1)$ 与 $(2,2)$。
+
+  (d) 输出的 $31$ 个 $n$ 为 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 13, 14, 17, 18, 19, 22, 23, 25, 26, 27, 29, 31, 34, 37, 38, 41, 43, 46, 47, 49, 50，且两项比较均为 \texttt{True}：它恰是 $n \le 50$ 中 $n = 1, 2, 4, \ell^k, 2\ell^k$ 的全体，限定 $p \nmid n$ 也不改变结果。理论上，对 $p \nmid n$，由定理~\ref{thm:ch7-cyclo-mod}，$\Phi_n$ 模 $p$ 不可约当且仅当 $p \bmod n$ 生成 $(\Z/n)^\times$，这要求 $(\Z/n)^\times$ 循环；反之若它循环，取生成元 $a$，由 Dirichlet 算术级数定理存在素数 $p \equiv a \pmod n$，脚本对每个这样的 $n$ 都在 $1000$ 以内找到了 $p$。对 $p \mid n$，写 $n = p^km$，$p \nmid m$，$k \ge 1$。在 $\F_p[x]$ 中 $x^n - 1 = (x^m - 1)^{p^k}$，故 $\Phi_n \bmod p$ 的不可约因子都整除某个 $\Phi_e \bmod p$（$e \mid m$），次数为 $\ord_e(p) \le \varphi(e) \le \varphi(m)$。若 $\Phi_n$ 模 $p$ 不可约，则 $\varphi(p^k)\varphi(m) = \varphi(n) \le \varphi(m)$，迫使 $p^k = 2$；此时 $\varphi(m) = \ord_e(2) \le \ord_m(2) \le \varphi(m)$，$2$ 生成 $(\Z/m)^\times$，而 $(\Z/2m)^\times \cong (\Z/m)^\times$ 也循环。例如 $\Phi_6 \equiv x^2 + x + 1 \pmod 2$ 不可约，但 $6$ 已由 $p = 5$ 计入。
+\end{solution}

@@ -1,0 +1,170 @@
+\section*{第 9 章}
+
+\begin{solution}[9.1]
+设 $h_1,h_2$ 是 $X$ 中两条从 $x_0$ 到 $x_1$ 的道路。对任意 $[f]\in\pi_1(X,x_1)$，由命题~\ref{prop:ch9-group-basepoint} 有
+\begin{align*}
+  \beta_{h_1}([f]) &= [h_1\cdot f\cdot\bar h_1]
+  = [h_1\cdot\bar h_2]\,[h_2\cdot f\cdot\bar h_2]\,[h_2\cdot\bar h_1]\\
+  &= [h_1\cdot\bar h_2]\,\beta_{h_2}([f])\,[h_1\cdot\bar h_2]^{-1}.
+\end{align*}
+记 $g=h_1\cdot\bar h_2$，它是基于 $x_0$ 的回路，故 $[g]\in\pi_1(X,x_0)$。
+
+\textbf{充分性}：若 $\pi_1(X,x_0)$ 阿贝尔，则对任意 $[f]$ 有 $[g]\,\beta_{h_2}([f])\,[g]^{-1}=\beta_{h_2}([f])$，即 $\beta_{h_1}=\beta_{h_2}$，与道路选择无关。
+
+\textbf{必要性}：设对任意两点与任意连接道路，$\beta_h$ 均与 $h$ 无关。取 $x_1=x_0$，任取 $[g],[f]\in\pi_1(X,x_0)$。分别取连接 $x_0$ 至 $x_0$ 的道路 $h_1=g$ 与 $h_2=c_{x_0}$，于是
+\[
+  [g][f][g]^{-1}=\beta_g([f])=\beta_{c_{x_0}}([f])=[f],
+\]
+即 $[g][f]=[f][g]$，故 $\pi_1(X,x_0)$ 为阿贝尔群。
+\end{solution}
+
+\begin{solution}[9.2]
+(1) 反设存在连续收缩 $r:\RP^2\to\RP^1$，即 $r\circ i=\id_{\RP^1}$，其中 $i:\RP^1\into\RP^2$ 为标准包含。注意到 $\RP^1\cong S^1$，故由定理~\ref{thm:ch9-pi1-s1} 与例~\ref{ex:ch9-specimens} 有 $\pi_1(\RP^1)\iso\Z$ 且 $\pi_1(\RP^2)\iso\Z/2$。取基本群函子得复合
+\[
+  \Z\xrightarrow{\;i_*\;}\Z/2\xrightarrow{\;r_*\;}\Z
+\]
+满足 $r_*\circ i_*=\id_\Z$。然而任何群同态 $\Z/2\to\Z$ 必将 $2$-挠元映至 $\Z$ 中唯一的有限阶元 $0$，即 $r_*=0$，不可能使 $r_*\circ i_*=\id_\Z$，矛盾。故不存在此类收缩。
+
+(2) 设 $f:\RP^2\to S^1$ 连续，令 $y_0=f(x_0)$，不妨平移 $S^1$ 使 $y_0=1$。考虑万有覆叠 $p:(\R,0)\to(S^1,1)$，其像子群 $p_*\pi_1(\R,0)=\{0\}$。由于 $\pi_1(\RP^2,x_0)\iso\Z/2$ 而 $\pi_1(S^1,1)\iso\Z$ 无非平凡挠元，诱导同态 $f_*:\Z/2\to\Z$ 必为零同态，从而
+\[
+  f_*\bigl(\pi_1(\RP^2,x_0)\bigr)=\{0\}=p_*\bigl(\pi_1(\R,0)\bigr).
+\]
+因 $\RP^2$ 道路连通且局部道路连通，由定理~\ref{thm:ch9-lifting-criterion}(1) 存在连续提升 $\tilde f:\RP^2\to\R$ 满足 $p\circ\tilde f=f$。在可缩空间 $\R$ 中，令 $\tilde H(x,t)=(1-t)\tilde f(x)$，则 $H=p\circ\tilde H:\RP^2\times I\to S^1$ 是从 $f$ 到常映射 $1$ 的连续同伦，故 $f$ 零伦。
+\end{solution}
+
+\begin{solution}[9.3]
+记 $X=S^1\vee S^1$，由推论~\ref{cor:ch9-graphs-spheres} 知 $\pi_1(X,x_0)\iso F_2=\langle a,b\rangle$。由定理~\ref{thm:ch9-classification} 与命题~\ref{prop:ch9-inj-sheets}(2)，$X$ 的 $d$ 叶连通覆叠同构类与 $F_2$ 中指标为 $d$ 的子群共轭类一一对应。等价地，右作用 $H\backslash F_2$ 给出传递同态 $\rho:F_2\to S_d$（由 $(\sigma_a,\sigma_b)\in S_d^2$ 决定），子群共轭类对应传递置换对在 $S_d$ 同时共轭下的轨道。
+
+\textbf{情形 $d=2$}：任意指标 $2$ 子群均正规，故 $H=\Ker(\phi:F_2\onto\Z/2)$。满同态 $\phi:F_2\to\Z/2$ 由非零对 $(\phi(a),\phi(b))\in(\Z/2)^2\setminus\{(0,0)\}$ 唯一确定，共 $2^2-1=3$ 个，且 $\Aut(\Z/2)=1$。因此 $S^1\vee S^1$ 恰有 $3$ 个 $2$ 叶连通覆叠（全部正规），覆叠变换群均为 $\Z/2$。
+
+\textbf{情形 $d=3$}：先求带基点指标 $3$ 子群总数 $N_3$。传递同态 $F_2\to S_3$ 对应于将 $0$ 固定为基点纤维元 $H\cdot 1$ 后其余 $2$ 个纤维元有 $2!=2$ 种标号。在 $|S_3|^2=36$ 对 $(\sigma_a,\sigma_b)$ 中，非传递对分为两类：
+\begin{itemize}
+  \item 轨道分解为 $1+1+1$：仅 $(\id,\id)$，共 $1$ 对；
+  \item 轨道分解为 $2+1$：先选固定点（$3$ 种），其余两点上取 $S_2^2$ 中非 $(\id,\id)$ 的对（$4-1=3$ 种），共 $3\times 3=9$ 对。
+\end{itemize}
+故传递同态共有 $36-1-9=26$ 个，除以 $(3-1)!=2$ 得带基点指标 $3$ 子群数 $N_3=13$。
+
+其中正规子群 $H\trianglelefteq F_2$ 满足 $F_2/H\iso\Z/3$。满同态 $F_2\onto\Z/3$ 有 $3^2-1=8$ 个，而 $|\Aut(\Z/3)|=2$，故恰有 $8/2=4$ 个正规指标 $3$ 子群，每个自成 $1$ 个共轭类，对应 $4$ 个正规 $3$ 叶覆叠，其覆叠变换群均为 $\Z/3$。
+
+其余 $13-4=9$ 个非正规指标 $3$ 子群满足 $H\le N(H)<F_2$；因指标 $3$ 为素数，必有 $N(H)=H$。于是每个非正规子群恰有 $[F_2:N(H)]=3$ 个不同共轭，共形成 $9/3=3$ 个共轭类，对应 $3$ 个非正规 $3$ 叶覆叠，由定理~\ref{thm:ch9-classification}(2) 其覆叠变换群 $N(H)/H$ 均平凡。综上，$3$ 叶连通覆叠共 $4+3=7$ 个同构类（$4$ 个正规、$3$ 个非正规）。
+\end{solution}
+
+\begin{solution}[9.4]
+(a) $X_m=S^1\cup_{\varphi_m} D^2$ 是向 $S^1$ 沿 $\varphi_m(z)=z^m$ 附着单个 $2$-胞腔所得空间。因 $\pi_1(S^1,1)=\langle a\rangle\iso\Z$ 且 $[\varphi_m]=a^m$，由命题~\ref{prop:ch9-attach-2cell} 直接得
+\[
+  \pi_1(X_m)\iso\langle a\mid a^m=1\rangle\iso\Z/m.
+\]
+
+(b) 设 $M_1,M_2$ 为两条闭 M\"obius 带，沿各自边界圆周 $\partial M_1\cong S^1\cong \partial M_2$ 粘合得空间 $K=M_1\cup_{S^1} M_2$。取稍大的开领邻域 $U\supset M_1$、$V\supset M_2$，使 $U$ 形变收缩至 $M_1$ 的中心圆周 $C_1\cong S^1$，$V$ 形变收缩至 $M_2$ 的中心圆周 $C_2\cong S^1$，且 $U\cap V\cong S^1\times(-1,1)$ 形变收缩至粘合圆周 $S^1$。
+
+记 $\pi_1(U)=\langle a\rangle\iso\Z$、$\pi_1(V)=\langle b\rangle\iso\Z$ 及 $\pi_1(U\cap V)=\langle c\rangle\iso\Z$。由于 M\"obius 带的边界圆周沿中心圆周缠绕两圈，包含诱导同态满足 $i_{1*}(c)=a^2$ 与 $i_{2*}(c)=b^2$。由定理~\ref{thm:ch9-svk} 得
+\[
+  \pi_1(K)\iso \langle a\rangle *_{\langle c\rangle}\langle b\rangle
+  \iso \langle a,b\mid a^2=b^2\rangle.
+\]
+最后证 $\langle a,b\mid a^2=b^2\rangle\iso\langle u,v\mid uvu^{-1}v=1\rangle$：定义同态 $\Phi(a)=u$，$\Phi(b)=uv$，及逆方向同态 $\Psi(u)=a$，$\Psi(v)=a^{-1}b$。检验关系保持：由 $uvu^{-1}v=1$ 得 $uvu^{-1}=v^{-1}$，两边以 $u^{-1}(\cdot)u$ 共轭得 $v=u^{-1}v^{-1}u$，取逆得 $u^{-1}vu=v^{-1}$，即 $vu=uv^{-1}$。于是
+\[
+  (uv)^2=u(vu)v=u(uv^{-1})v=u^2,\qquad
+  \Phi(a^2b^{-2})=u^2(uv)^{-2}=1,
+\]
+且
+\[
+  \Psi(uvu^{-1}v)=a(a^{-1}b)a^{-1}(a^{-1}b)=b a^{-2} b = b b^{-2} b = 1.
+\]
+又显然 $\Psi(\Phi(a))=a,\Psi(\Phi(b))=a(a^{-1}b)=b$ 与 $\Phi(\Psi(u))=u,\Phi(\Psi(v))=u^{-1}(uv)=v$，故 $\Phi,\Psi$ 互为群同构。
+\end{solution}
+
+\begin{solution}[9.5]
+取花束 $X=\bigvee_{i=1}^n S^1$，以楔点为基点 $x_0$，则 $\pi_1(X,x_0)\iso F_n$。花束是 $1$ 维 CW 复形，局部可缩（从而局部道路连通且半局部单连通）。由定理~\ref{thm:ch9-univ-exist}，对任意子群 $H\le F_n$ 存在道路连通覆叠空间 $p:(\tilde X,\tilde x_0)\to(X,x_0)$ 满足 $p_*\pi_1(\tilde X,\tilde x_0)=H$，且由命题~\ref{prop:ch9-inj-sheets}(1) 有 $\pi_1(\tilde X,\tilde x_0)\iso H$。
+
+拉回 $X$ 的 $0$-胞腔与 $1$-胞腔结构，可见 $\tilde X$ 是连通图（$1$ 维 CW 复形）：顶点集为 $p^{-1}(x_0)$，边集为开 $1$-胞腔的原像连通分支。按 Zorn 引理，考虑 $\tilde X$ 中所有不含圈的子树（按包含偏序）：任意链之并仍是无圈子图（任何圈紧致，必落在链中某个子树内，矛盾），故存在极大树 $T\subseteq \tilde X$。极大性保证 $T$ 含 $\tilde X$ 全部顶点（否则连通性允许接上一条连接 $T$ 与外部顶点的边而不生圈）。
+
+虽然 $T$ 可能无限，但它仍可缩（任意紧子集落在有限子树内，对 $1$ 维树可在弱拓扑下逐层向根收缩），故对每条非树边 $e_\alpha\in E(\tilde X\setminus T)$ 取 $T\cup e_\alpha$ 的开邻域 $A_\alpha$ 使之形变收缩至 $T\cup e_\alpha\eqv S^1$，任意两重与三重交集形变收缩至单连通的 $T$。对任意无穷多开集族 $\{A_\alpha\}$ 应用定理~\ref{thm:ch9-svk}，立即得出
+\[
+  H\iso\pi_1(\tilde X,\tilde x_0)\iso *_{\alpha}\pi_1(A_\alpha)\iso *_{\alpha}\Z,
+\]
+即为自由群，其自由基与 $\tilde X\setminus T$ 的非树边一一对应。
+
+若 $[F_n:H]=d<\infty$，由命题~\ref{prop:ch9-inj-sheets}(2)，连通图 $\tilde X$ 有 $|V|=d$ 个顶点；每个顶点处恰有 $n$ 条入边与 $n$ 条出边，故总边数 $|E|=dn$。极大树 $T$ 含 $d$ 个顶点故有 $d-1$ 条边，从而非树边数为 $\rank(H)=|E|-(d-1)=dn-d+1=1+d(n-1)$。
+
+特别取 $n=2$：对任意 $m\ge 2$，取 $d=m-1$，则指标 $d$ 子群（如满同态 $F_2\onto\Z/d$ 之核）满足 $\rank(H)=1+(m-1)(2-1)=m$，即 $H\iso F_m$。为得 $F_\infty$，取 $\tilde X$ 为沿水平直线 $\R$ 排列的整数顶点 $\{k\in\Z\}$，水平有向边 $k\to k+1$ 标记为 $a$，每个顶点 $k$ 处附着一条标记为 $b$ 的自环。显然每点恰有 $a,b$ 入出边各一，构成 $S^1\vee S^1$ 的无限叶连通覆叠；极大树 $T$ 为整条水平轴 $\R$，剩余非树边为可数无穷条 $b$-自环（对应基元 $\{a^k b a^{-k}:k\in\Z\}$），故 $p_*\pi_1(\tilde X)\iso F_\infty$。
+\end{solution}
+
+\begin{solution}[9.6]
+利用 \texttt{itertools.permutations} 枚举 $S_d\times S_d$，筛出传递置换对 $(\sigma_a,\sigma_b)$；通过遍历 $g\in S_d$ 取字典序最小共轭对 $(g\sigma_a g^{-1},g\sigma_b g^{-1})$ 归并无基点同构类，并用唯一提升法统计覆叠变换群阶数。完整自包含 Python 代码如下：
+\begin{pythoncode}
+from itertools import permutations
+from math import factorial
+
+def is_connected(sa, sb, d):
+    seen, stack = {0}, [0]
+    while stack:
+        u = stack.pop()
+        for p in (sa, sb):
+            for v in (p[u], p.index(u)):
+                if v not in seen:
+                    seen.add(v)
+                    stack.append(v)
+    return len(seen) == d
+
+def deck_order(sa, sb, d):
+    cnt = 0
+    for t in range(d):
+        phi, stack, ok = {0: t}, [0], True
+        while stack and ok:
+            u = stack.pop()
+            for p in (sa, sb):
+                v, iv = p[u], p[phi[u]]
+                if v in phi:
+                    if phi[v] != iv:
+                        ok = False
+                else:
+                    phi[v] = iv
+                    stack.append(v)
+        if ok and len(set(phi.values())) == d:
+            cnt += 1
+    return cnt
+
+def canon(sa, sb, d, perms):
+    best = None
+    for g in perms:
+        inv = [0] * d
+        for i, gi in enumerate(g):
+            inv[gi] = i
+        ca = tuple(g[sa[inv[i]]] for i in range(d))
+        cb = tuple(g[sb[inv[i]]] for i in range(d))
+        pair = (ca, cb)
+        if best is None or pair < best:
+            best = pair
+    return best
+
+for d in (2, 3, 4):
+    perms = list(permutations(range(d)))
+    classes = {}
+    hom_cnt = 0
+    for sa in perms:
+        for sb in perms:
+            if not is_connected(sa, sb, d):
+                continue
+            hom_cnt += 1
+            rep = canon(sa, sb, d, perms)
+            if rep not in classes:
+                classes[rep] = deck_order(sa, sb, d)
+    n_sub = hom_cnt // factorial(d - 1)
+    n_tot = len(classes)
+    n_norm = sum(1 for v in classes.values() if v == d)
+    print(f'd={d}: subgroups={n_sub}, unbased={n_tot}, '
+          f'normal={n_norm}, non-normal={n_tot-n_norm}, '
+          f'Schreier={1+d}')
+\end{pythoncode}
+
+实际运行输出：
+{\scriptsize
+\begin{verbatim}
+d=2: subgroups=3, unbased=3, normal=3, non-normal=0, Schreier=3
+d=3: subgroups=13, unbased=7, normal=4, non-normal=3, Schreier=4
+d=4: subgroups=71, unbased=26, normal=7, non-normal=19, Schreier=5
+\end{verbatim}
+}
+\noindent\textbf{结果解读}：数值结果对 $d=2,3$ 与习题 9.3 的手算完全一致；对 $d=4$，带基点子群总数 $N_4=71$ 吻合 Hall 递推式 $N_4=4\cdot 4!-(1!N_3+2!N_2+3!N_1)=96-(13+6+6)=71$，且 $7$ 个正规覆叠恰好来自商群 $\Z/4$（$(4^2-2^2)/2=6$ 个）与 Klein 四元群 $\Z/2\times\Z/2$（$|\GL_2(\mathbb{F}_2)|/6=1$ 个）之和；所有 $d$ 叶覆叠的基本群秩均为 $1+d$。
+\end{solution}

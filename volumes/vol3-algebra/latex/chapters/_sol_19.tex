@@ -1,0 +1,195 @@
+% _sol_19.tex — 第 19 章《计算代数：Gröbner 基、实半代数与数域算法》全部 6 道习题的参考解答
+\section*{第 19 章}
+
+\begin{solution}[19.1]
+  下面各恒等式的系数都是整数，故在任意特征下成立。
+
+  \textbf{(a)} 按 $(f_1, f_2)$ 作除法（定理~\ref{thm:ch19-division}）。$\LT(f) = x^2y$ 与随后的首项 $xy^2$ 都被 $\LT(f_1) = xy$ 整除，两次除法步的商为 $x$、$y$，得 $f - (x + y)f_1 = x + y^2 + y$。其首项 $x$ 不被 $xy$、$y^2$ 整除，移入余式；$y^2$ 被 $\LT(f_2)$ 整除，$y^2 + y - f_2 = y + 1$；$y$ 与 $1$ 依次移入余式。于是
+  \[ f = (x + y)f_1 + 1\cdot f_2 + (x + y + 1). \]
+  按 $(f_2, f_1)$：$x^2y$ 不被 $y^2$ 整除而被 $xy$ 整除，$f - xf_1 = xy^2 + x + y^2$；这时 $xy^2$ 先被 $y^2$ 整除，减去 $xf_2$ 得 $2x + y^2$；$2x$ 移入余式，$y^2 - f_2 = 1$ 也移入余式。于是
+  \[ f = x f_1 + (x + 1) f_2 + (2x + 1). \]
+  两个余式 $x + y + 1$ 与 $2x + 1$ 不同（特征为 $2$ 时后者是 $1$，仍不同）。两种情形中各 $a_if_i$ 的多重次数都不超过 $\multideg(f) = (2, 1)$。
+
+  \textbf{(b)} $\lcm(xy, y^2) = xy^2$，$S(f_1, f_2) = yf_1 - xf_2 = x - y$。它的单项式 $x$、$y$ 都不被 $xy$、$y^2$ 整除，故关于 $(f_1, f_2)$ 的余式就是 $x - y \ne 0$，由定理~\ref{thm:ch19-buchberger-criterion} 的 (1)$\Rightarrow$(2)，$\{f_1, f_2\}$ 不是 Gröbner 基。（也可直接看出：$x - y \in I$，而 $\LT(x - y) = x$ 不被 $xy$、$y^2$ 整除。）
+
+  按定理~\ref{thm:ch19-buchberger-algorithm} 加入 $f_3 = x - y$。新的对为
+  \[ \begin{aligned} S(f_1, f_3) &= f_1 - yf_3 = y^2 - 1 = f_2, \\ S(f_2, f_3) &= xf_2 - y^2f_3 = y^3 - x = -f_3 + yf_2, \end{aligned} \]
+  余式都为零（后者的首项是 $-x$，先减去 $-f_3$ 再减去 $yf_2$）；原来的 $S(f_1, f_2) = f_3$ 关于新的组的余式也为零，故 $\{f_1, f_2, f_3\}$ 是 Gröbner 基。$\LM(f_1) = xy$ 被 $\LM(f_3) = x$ 整除，删去 $f_1$ 得极小 Gröbner 基 $\{x - y,\ y^2 - 1\}$；$x - y$ 的单项式 $x, y$ 不被 $y^2$ 整除，$y^2 - 1$ 的单项式 $y^2, 1$ 不被 $x$ 整除，故它已是约化的。由定理~\ref{thm:ch19-reduced}，$(f_1, f_2)$ 的约化 Gröbner 基是
+  \[ G = \{x - y,\ y^2 - 1\}, \qquad f_1 = y(x - y) + (y^2 - 1). \]
+
+  \textbf{(c)} 用 $G$ 除 $f$：$x^2y$ 与 $2xy^2$ 依次被 $x$ 整除，商 $xy + 2y^2$，剩下 $2y^3 + y^2$；再用 $y^2 - 1$ 除，商 $2y + 1$，余式 $2y + 1$：
+  \[ f = (xy + 2y^2)(x - y) + (2y + 1)(y^2 - 1) + (2y + 1). \]
+  正规形 $\overline{f}^G = 2y + 1 \ne 0$，由命题~\ref{prop:ch19-normal-form}，$f \notin (f_1, f_2)$。(a) 中的两个余式满足 $x + y + 1 = (x - y) + (2y + 1)$，$2x + 1 = 2(x - y) + (2y + 1)$，正规形都是 $2y + 1$。这是必然的：两个余式都与 $f$ 模 $I$ 同余，而正规形由同余类唯一确定。
+\end{solution}
+
+\begin{solution}[19.2]
+  \textbf{(a)} 在 $\F_2[x]$ 中 $f' = 5x^4 + 4x^3 = x^4$。$f(0) = 1$，故 $x \nmid f$，$\gcd(f, f') = \gcd(f, x^4) = 1$。由命题~\ref{prop:ch19-squarefree}，$f$ 无平方因子。
+
+  \textbf{(b)} $q = 2$。模 $x^2 + x$ 有 $x^m \equiv x$（$m \ge 1$），故 $f \equiv 1$，$D_1 = \gcd(f, x^2 + x) = 1$（即 $f(0) = f(1) = 1$，$f$ 没有一次因子），$f_1 = f$。模 $x^4 + x$ 有 $x^4 \equiv x$、$x^5 \equiv x^2$，故 $f \equiv x^2 + x + 1$；又 $x^4 + x = x(x + 1)(x^2 + x + 1)$，于是
+  \[ D_2 = \gcd(x^4 + x,\ x^2 + x + 1) = x^2 + x + 1. \]
+  作除法得 $f_2 = f/D_2 = x^3 + x + 1$。$\deg f_2 = 3 < 2(2 + 1)$，由命题~\ref{prop:ch19-ddf}，$f_2$ 不可约。所以 $f = (x^2 + x + 1)(x^3 + x + 1)$ 是不可约分解。
+
+  \textbf{(c)} 第 $i$ 行（$i = 0, \dots, 4$）是 $x^{2i} \bmod f$ 关于 $1, x, \dots, x^4$ 的系数。由 $x^5 \equiv x^4 + 1$ 得 $x^6 \equiv x^5 + x \equiv x^4 + x + 1$，$x^8 = x^2x^6 \equiv x^6 + x^3 + x^2 \equiv x^4 + x^3 + x^2 + x + 1$，故
+  \[ Q = \begin{pmatrix} 1&0&0&0&0 \\ 0&0&1&0&0 \\ 0&0&0&0&1 \\ 1&1&0&0&1 \\ 1&1&1&1&1 \end{pmatrix}. \]
+  $v(Q - I) = 0$ 的五个分量方程依次为 $v_3 + v_4 = 0$，$v_1 + v_3 + v_4 = 0$，$v_1 + v_2 + v_4 = 0$，$v_3 + v_4 = 0$，$v_2 + v_3 = 0$，解为 $v_1 = 0$，$v_2 = v_3 = v_4$，$v_0$ 任意。于是 $\rank(Q - I) = 3$，由定理~\ref{thm:ch19-berlekamp}(1)，$\dim B = 2$，$f$ 恰有两个不可约因子。取 $v = (0, 0, 1, 1, 1)$，即 $h = x^4 + x^3 + x^2$；直接验证 $h^2 = x^8 + x^6 + x^4 \equiv h$。由于
+  \[ h = x^2(x^2 + x + 1), \qquad h + 1 = (x + 1)(x^3 + x + 1), \]
+  且 $x$、$x + 1$ 不整除 $f$，得 $\gcd(f, h) = x^2 + x + 1$，$\gcd(f, h + 1) = x^3 + x + 1$，由定理~\ref{thm:ch19-berlekamp}(2)，$f = (x^2 + x + 1)(x^3 + x + 1)$，与 (b) 一致。在中国剩余定理的分解 $A \cong \F_2[x]/(x^2 + x + 1) \times \F_2[x]/(x^3 + x + 1)$ 下，$h$ 对应于 $(0, 1) \in \F_2^2$。
+\end{solution}
+
+\begin{solution}[19.3]
+  \textbf{(a)} 记 $g_1 = x^2 + y^2 - 5$，$g_2 = xy - 2$。grevlex 下 $x^2 > xy > y^2$，$\LM(g_1) = x^2$，$\LM(g_2) = xy$。$S(g_1, g_2) = yg_1 - xg_2 = y^3 + 2x - 5y$，首项 $y^3$ 不被 $x^2$、$xy$ 整除，令 $g_3 = y^3 + 2x - 5y \in I$。对 $G = \{g_1, g_2, g_3\}$ 检查新的对：
+  \[ \begin{aligned} S(g_1, g_3) &= y^3g_1 - x^2g_3 = (y^2 - 5)g_3 - (2x - 5y)g_1, \\ S(g_2, g_3) &= y^2g_2 - xg_3 = -2x^2 + 5xy - 2y^2 = -2g_1 + 5g_2. \end{aligned} \]
+  第一式两边都等于 $y^5 - 5y^3 - 2x^3 + 5x^2y$，其多重次数为 $y^5$，而右边两项的多重次数分别为 $y^5$ 与 $x^3$；第二式两边的多重次数为 $x^2$，右边两项分别为 $x^2$ 与 $xy$。两者都是标准表示，$S(g_1, g_2) = 1\cdot g_3$ 也是，由定理~\ref{thm:ch19-buchberger-criterion}，$G$ 是 $I$ 的 Gröbner 基。各元素首系数为 $1$；$g_1$ 的单项式 $x^2, y^2, 1$，$g_2$ 的 $xy, 1$，$g_3$ 的 $y^3, x, y$ 都不被其余元素的首单项式整除，故 $G$ 是约化的。不被 $x^2, xy, y^3$ 整除的单项式是 $1, x, y, y^2$，这就是标准单项式，$\dim_\C\C[x, y]/I = 4$。
+
+  \textbf{(b)} 取基 $(b_1, b_2, b_3, b_4) = (1, x, y, y^2)$，$m_x$ 的第 $j$ 列是 $xb_j$ 的正规形的坐标，$m_y$ 同理。由 $x^2 \equiv 5 - y^2$，$xy \equiv 2$，$xy^2 \equiv 2y$，$y^3 \equiv 5y - 2x$，
+  \[ m_x = \begin{pmatrix} 0&5&2&0 \\ 1&0&0&0 \\ 0&0&0&2 \\ 0&-1&0&0 \end{pmatrix}, \quad m_y = \begin{pmatrix} 0&2&0&0 \\ 0&0&0&-2 \\ 1&0&0&5 \\ 0&0&1&0 \end{pmatrix}. \]
+  直接相乘得 $m_xm_y = m_ym_x = 2I$，这正是 $m_xm_y = m_{xy}$ 与 $xy \equiv 2$。同理 $m_x^2 + m_y^2 = m_{x^2 + y^2} = 5I$。按第二行展开得
+  \[ \det(tI - m_x) = t^4 - 5t^2 + 4 = (t^2 - 1)(t^2 - 4), \]
+  故 $m_x$ 的特征值为 $\pm1, \pm2$。由 $m_y = 2m_x^{-1}$，$m_y$ 的特征值为 $2/\lambda$，同样是 $\pm1, \pm2$。
+
+  \textbf{(c)} 由命题~\ref{prop:ch19-eigen} 之后的讨论，对 $p \in V(I)$，赋值泛函 $\ev_p$ 在对偶基下的坐标 $(1, x(p), y(p), y(p)^2)$ 是 $m_x^\top$ 与 $m_y^\top$ 的公共特征向量，特征值分别为 $x(p)$、$y(p)$。解行向量方程 $wm_x = \lambda w$：逐列得 $w_1 = \lambda w_0$，$5w_0 - w_3 = \lambda w_1$，$2w_0 = \lambda w_2$，$2w_2 = \lambda w_3$。$\lambda \ne 0$，若 $w_0 = 0$ 则 $w = 0$，故可取 $w_0 = 1$，
+  \[ w_\lambda = \bigl(1,\ \lambda,\ 2/\lambda,\ 5 - \lambda^2\bigr), \]
+  最后一个方程化为 $\lambda^4 - 5\lambda^2 + 4 = 0$，成立。四个特征值互异，各特征空间一维，故 $\ev_p$ 正是 $\lambda = x(p)$ 时的 $w_\lambda$，且 $y(p) = 2/\lambda$；验证 $w_\lambda m_y = (2/\lambda)w_\lambda$ 同样归结为 $\lambda^4 - 5\lambda^2 + 4 = 0$。由命题~\ref{prop:ch19-eigen}，每个特征值都来自 $V(I)$ 中的点，于是
+  \[ V(I) = \{(1, 2),\ (2, 1),\ (-1, -2),\ (-2, -1)\}. \]
+  核对：$2x + y^3 - 5y = g_3 \in I$，$y^4 - 5y^2 + 4 = yg_3 - 2g_2 \in I$。记 $J$ 为这两个元素生成的理想。lex 下它们的首单项式 $x$ 与 $y^4$ 互素，由乘积判据（习题~19.5(a) 与定理~\ref{thm:ch19-buchberger-criterion}）它们构成 $J$ 的 Gröbner 基，标准单项式为 $1, y, y^2, y^3$；于是 $J \subseteq I$ 且 $\dim_\C\C[x, y]/J = 4 = \dim_\C\C[x, y]/I$，故 $J = I$，题中所给确是 $I$ 的 lex Gröbner 基。由 $y^4 - 5y^2 + 4 = (y^2 - 1)(y^2 - 4)$ 得 $y \in \{\pm1, \pm2\}$，再由 $x = (5y - y^3)/2$ 得 $V(I)$ 含于上面四点之中；而这四点都满足 $x^2 + y^2 = 5$、$xy = 2$，两种方法结果相同。$|V(I)| = 4 = \dim_\C\C[x, y]/I$，与 $I$ 是根理想一致。
+\end{solution}
+
+\begin{solution}[19.4]
+  \textbf{(a)} 由 $\disc(x^3 + ax + b) = -4a^3 - 27b^2$ 得 $\disc(f) = -108 = -2^2\cdot3^3$，只需检查 $p = 2, 3$（式~\eqref{eq:ch19-index}）。$p = 2$：$\bar f = x^3$，$g_1 = x$，$e_1 = 3$，$F = (f - x^3)/2 = -1$，$\bar F = 1$ 不被 $x$ 整除。$p = 3$：$\bar f = x^3 + 1 = (x + 1)^3$，$g_1 = x + 1$，
+  \[ F = \frac{(x^3 - 2) - (x + 1)^3}{3} = -(x^2 + x + 1), \]
+  $\bar F(-1) = -1 \ne 0$，故 $x + 1 \nmid \bar F$。由定理~\ref{thm:ch19-dedekind-criterion}，$\Z[\alpha]$ 是 $2$-极大与 $3$-极大的。又由~\eqref{eq:ch19-index}，$[\OO_K : \Z[\alpha]]^2$ 整除 $108$，其素因子只能是 $2, 3$，所以指数为 $1$，$\OO_K = \Z[\alpha]$，$d_K = \disc(f) = -108$。
+
+  \textbf{(b)} 友矩阵 $C = C_f$ 的三列为 $e_2, e_3, 2e_1$；$C^2$ 是乘以 $\alpha^2$ 的矩阵。由命题~\ref{prop:ch19-norm}，$\beta = a + b\alpha + c\alpha^2$ 的乘法矩阵为
+  \[ M_\beta = aI + bC + cC^2 = \begin{pmatrix} a & 2c & 2b \\ b & a & 2c \\ c & b & a \end{pmatrix}, \]
+  按第一行展开，$\det M_\beta = a(a^2 - 2bc) - 2c(ab - 2c^2) + 2b(b^2 - ac) = a^3 + 2b^3 + 4c^3 - 6abc$，这就是 $\Nm_{K/\Q}(\beta)$。$\OO_K = \Z[\alpha]$ 是以 $1, \alpha, \alpha^2$ 为基的自由 $\Z$-模，$\beta\OO_K$ 是整数矩阵 $M_\beta$ 的像；把 $M_\beta$ 化为 Smith 标准形可知 $|\OO_K/\beta\OO_K| = |\det M_\beta| = |\Nm(\beta)|$（$\beta \ne 0$）。取 $\beta = 1 + \alpha$ 得 $\Nm(1 + \alpha) = 1 + 2 = 3$，故 $\OO_K/(1 + \alpha)$ 是 $3$ 元环，同构于域 $\F_3$，$(1 + \alpha)$ 是范数为 $3$ 的素理想。又
+  \[ \begin{aligned} (1 + \alpha)^3 &= 3 + 3\alpha + 3\alpha^2 = 3(1 + \alpha + \alpha^2), \\ (1 + \alpha + \alpha^2)(\alpha - 1) &= \alpha^3 - 1 = 1, \end{aligned} \]
+  故 $1 + \alpha + \alpha^2$ 是单位，$3\OO_K = (1 + \alpha)^3$：$3$ 完全分歧。这与 Dedekind--Kummer 定理（第~11.2 节）给出的 $3\OO_K = (3, \alpha + 1)^3$ 一致，因为 $3 = (1 + \alpha)^3(\alpha - 1) \in (1 + \alpha)$。
+
+  \textbf{(c)} 由 (a)，$\Z[\alpha] = \OO_K$ 对每个 $p$ 都是 $p$-极大的，故 $p\OO_K$ 的分解由 $\bar f$ 在 $\F_p[x]$ 中的分解读出（第~11.2 节）。
+  \begin{itemize}[leftmargin=1.6em]
+    \item $p = 2$：$\bar f = x^3$，$2\OO_K = (2, \alpha)^3 = (\alpha)^3$，因为 $2 = \alpha^3 \in (\alpha)$；$\Nm(\alpha) = 2$，剩余次数为 $1$，$2$ 完全分歧。
+    \item $p = 5$：$3 \nmid 5 - 1$，立方映射是 $\F_5^\times$ 的双射，$2$ 恰有一个立方根 $3$（$27 \equiv 2$），且 $x^3 - 2 \equiv (x - 3)(x^2 + 3x + 4)$；后者的判别式 $9 - 16 \equiv 3$ 不是模 $5$ 的平方，故不可约。于是 $5\OO_K = \fP_1\fP_2$，$\fP_1 = (5, \alpha - 3)$ 的范数为 $5$，$\fP_2 = (5, \alpha^2 + 3\alpha + 4)$ 的范数为 $25$。由 (b)，$\Nm(1 + \alpha^2) = 1 + 4 = 5$，而 $1 + \alpha^2 = (\alpha - 3)(\alpha + 3) + 10 \in \fP_1$，两个理想的指数都是 $5$，故 $\fP_1 = (1 + \alpha^2)$。
+    \item $p = 31$：$2^{10} = 1024 = 33\cdot31 + 1$，故 $2$ 是模 $31$ 的立方；$4^3 = 64 \equiv 2$，而 $5^3 = 125 \equiv 1$ 是三次单位根，三个立方根为 $4$、$20$、$100 \equiv 7$。于是 $x^3 - 2 \equiv (x - 4)(x - 7)(x - 20) \pmod{31}$，
+    \[ 31\OO_K = (31, \alpha - 4)(31, \alpha - 7)(31, \alpha - 20), \]
+    $31$ 完全分裂为三个范数为 $31$ 的素理想。
+  \end{itemize}
+\end{solution}
+
+\begin{solution}[19.5]
+  \textbf{(a)} 记 $x^\alpha = \LM(f)$，$x^\beta = \LM(g)$。二者互素，$\lcm = x^{\alpha + \beta}$，于是
+  \[ \begin{aligned} S(f, g) &= x^\beta f - x^\alpha g = x^\beta f' - x^\alpha g' \\ &= (g - g')f' - (f - f')g' = f'g - g'f. \end{aligned} \]
+  设 $f', g'$ 都非零，$\gamma = \multideg(f')$，$\delta = \multideg(g')$。若 $\gamma + \beta = \delta + \alpha$，则对每个 $\alpha_i > 0$ 的 $i$ 有 $\beta_i = 0$，从而 $\gamma_i = \delta_i + \alpha_i \ge \alpha_i$，即 $x^\alpha \mid x^\gamma$；由推论~\ref{cor:ch19-wellorder}，$\gamma \ge \alpha$，与 $f'$ 的单项式都小于 $\LM(f)$ 矛盾。所以 $\multideg(f'g) = \gamma + \beta$ 与 $\multideg(g'f) = \delta + \alpha$ 不同，由定义~\ref{def:ch19-leading}，$\multideg S(f, g)$ 等于二者中的较大者，两项的多重次数都不超过它。若 $g' = 0$，则 $S(f, g) = f'g$ 只有一项；$f' = 0$ 时类似；$f' = g' = 0$ 时 $S(f, g) = 0$。各种情形下 $S(f, g) = f'\cdot g + (-g')\cdot f$ 都是关于 $\{f, g\}$ 的标准表示，从而关于任何含 $f, g$ 的有限集也是标准表示。
+
+  \textbf{(b)} 以 $f_i/\LC(f_i)$ 代替 $f_i$ 不改变理想与首单项式，可设 $\LC(f_i) = 1$。$i \ne j$ 时 $x_i^{d_i}$ 与 $x_j^{d_j}$ 互素，由 (a)，每个 $S(f_i, f_j)$ 都有标准表示，由定理~\ref{thm:ch19-buchberger-criterion} 的 (3)$\Rightarrow$(1)，$\{f_1, \dots, f_n\}$ 是 $I$ 的 Gröbner 基。于是 $(\LT(I)) = (x_1^{d_1}, \dots, x_n^{d_n})$，由引理~\ref{lem:ch19-monomial-ideal}(1)，标准单项式恰为 $x^\alpha$（$0 \le \alpha_i < d_i$），共 $d_1\cdots d_n$ 个。由推论~\ref{cor:ch19-standard}，$\dim_kS/I = d_1\cdots d_n$。
+
+  \textbf{(c)} 记 $D = d_1\cdots d_n$。设 $p_1, \dots, p_N \in V(I)$ 互异。$g \in I$ 时 $g(p_j) = 0$，故 $\ev_{p_j} : S/I \to k$，$[g] \mapsto g(p_j)$ 是定义良好的线性泛函。对 $i \ne j$ 取坐标 $l$ 使 $p_{i,l} \ne p_{j,l}$，令
+  \[ \textstyle h_j = \prod_{i \ne j}\dfrac{x_l - p_{i,l}}{p_{j,l} - p_{i,l}}\quad(l = l(i, j)), \]
+  则 $h_j(p_i) = \delta_{ij}$。若 $\sum_jc_j\ev_{p_j} = 0$，作用在 $[h_i]$ 上得 $c_i = 0$。所以 $\ev_{p_1}, \dots, \ev_{p_N}$ 在 $(S/I)^*$ 中线性无关，$N \le \dim_k(S/I)^* = D$。这对 $V(I)$ 的任意有限子集成立，故 $V(I)$ 有限且 $|V(I)| \le D$。论证不用 $k$ 代数闭。由于 $d_i = \deg\LM(f_i) \le \deg f_i$，这在本题情形下证明了第~19.2 节所说的 Bézout 型上界 $\prod_i\deg f_i$（单项式序为分次序时 $d_i = \deg f_i$）。在 $k$ 代数闭的假设下，上界可以达到：$\Char k \nmid d_i$ 时取 $f_i = x_i^{d_i} - 1$，$V(I)$ 由各坐标取遍 $d_i$ 次单位根的 $D$ 个点组成；也可以严格：$d_i$ 不全为 $1$ 时取 $f_i = x_i^{d_i}$，$V(I) = \{0\}$ 只有一个点，此时 $I$ 不是根理想。
+\end{solution}
+
+\begin{solution}[19.6]
+  算法按正文的四步组织。(i) 对首一无平方因子的 $f$，取最小的奇素数 $p \nmid \disc(f)$（(a) 中指定 $p = 3$），此时 $\bar f$ 无平方因子。(ii) 用命题~\ref{prop:ch19-ddf} 与定理~\ref{thm:ch19-cz} 分解 $\bar f = \bar g_1\cdots\bar g_r$。(iii) 系数界：记 $B = \max_i|a_i|$，$f$ 的首一真因子 $G$ 满足 $\bar G = \prod_{i \in S}\bar g_i$，其次数 $m$ 是某个非空真子集 $S$ 的次数和，系数不超过 $\binom mj(1 + B)^j$；取 $C$ 为这些数在全部可能的 $m$ 与 $j$ 上的最大值，$k$ 为使 $p^k > 2C$ 的最小整数。多因子提升：对 $(\bar g_1, \bar g_2\cdots\bar g_r)$ 应用定理~\ref{thm:ch19-hensel}（$\bar f$ 无平方因子保证互素），得 $f \equiv G_1H_1 \pmod{p^k}$，再对 $H_1$ 与 $(\bar g_2, \bar g_3\cdots\bar g_r)$ 重复。(iv) 重组：对当前指标集 $T$，按 $s = 1, 2, \dots$（$2s \le |T|$）取 $s$ 元子集，把乘积的系数取到 $(-p^k/2, p^k/2]$ 中，在 $\Z[x]$ 中试除。只需 $2s \le |T|$：真因子与其余因子中总有一个对应的子集不超过 $|T|/2$。子集 $S$ 在较早的（较大的）$f$ 上试除失败，在当前 $f$ 上也失败，故循环结束时剩下的 $f$ 不可约。
+\begin{pythoncode}
+import random
+from collections import Counter
+from functools import reduce
+from itertools import combinations
+from math import comb
+from operator import mul
+from sympy import symbols, Poly, ZZ, discriminant, factor_list, primerange
+
+x = symbols('x')
+rng = random.Random(19)
+def Fp(e, p): return Poly(e, x, modulus=p)
+def Zx(e): return Poly(e, x, domain=ZZ)
+def show(L): return sorted(str(g.as_expr()) for g in L)
+
+def powmod(a, e, f, p):  # 反复平方
+    r, a = Fp(1, p), a.rem(f)
+    while e:
+        if e & 1: r = (r * a).rem(f)
+        a, e = (a * a).rem(f), e >> 1
+    return r
+
+def ddf(f, p):  # 不同次分解, 返回 (d, Dd) 的列表
+    out, h, d = [], Fp(x, p), 0
+    while f.degree() >= 2 * (d + 1):
+        d += 1
+        h = powmod(h, p, f, p)
+        g = f.gcd(h - Fp(x, p))
+        if g.degree() > 0: out.append((d, g)); f = f.quo(g); h = h.rem(f)
+    if f.degree() > 0: out.append((f.degree(), f))
+    return out
+
+def edf(f, d, p):  # Cantor--Zassenhaus 等次分解
+    n = f.degree()
+    if n == d: return [f.monic()]
+    while True:
+        a = Poly([rng.randrange(p) for _ in range(n)], x, modulus=p)
+        for g in (f.gcd(a), f.gcd(powmod(a, (p**d - 1) // 2, f, p) - Fp(1, p))):
+            if 0 < g.degree() < n:
+                return edf(g.monic(), d, p) + edf(f.quo(g).monic(), d, p)
+
+def factor_mod(e, p): return [g for d, D in ddf(Fp(e, p), p) for g in edf(D, d, p)]
+
+def hensel(f, g, h, p, k):  # 两因子提升: 由模 p 提升到模 p 的 k 次幂
+    gb, hb = Fp(g.as_expr(), p), Fp(h.as_expr(), p)
+    s, t, _ = gb.gcdex(hb)
+    for j in range(1, k):
+        e = Fp((f - g * h).exquo_ground(p**j).as_expr(), p)
+        c, u = (e * t).div(gb)
+        v = e * s + c * hb
+        g = (g + p**j * Zx(u.as_expr())).trunc(p**(j + 1))
+        h = (h + p**j * Zx(v.as_expr())).trunc(p**(j + 1))
+    return g, h
+
+def lift_all(f, fs, p, k):  # 逐个剥离第一个因子
+    if len(fs) == 1: return [f.trunc(p**k)]
+    g, h = hensel(f, Zx(fs[0].as_expr()), Zx(reduce(mul, fs[1:]).as_expr()), p, k)
+    return [g] + lift_all(h, fs[1:], p, k)
+
+def zassenhaus(f, p=None):
+    D, B = discriminant(f.as_expr(), x), max(abs(c) for c in f.all_coeffs()[1:])
+    p = p or next(q for q in primerange(3, 10**4) if D % q)
+    fs = factor_mod(f.as_expr(), p); r = len(fs)
+    ms = {sum(fs[i].degree() for i in S) for s in range(1, r) for S in combinations(range(r), s)}
+    C = max([comb(m, j) * (1 + B)**j for m in ms for j in range(m + 1)], default=1)
+    k = 1
+    while p**k <= 2 * C: k += 1
+    L = lift_all(f, fs, p, k)
+    T, out, s, tried = list(range(r)), [], 1, 0
+    while 2 * s <= len(T):  # 重组: 子集按大小递增
+        for S in combinations(T, s):
+            tried += 1
+            G = reduce(mul, [L[i] for i in S]).trunc(p**k)
+            Q, R = f.div(G)
+            if R.is_zero: out.append(G); f = Q; T = [i for i in T if i not in S]; break
+        else: s += 1
+    print(f"  p={p} r={r} C={C} p^k={p**k} tried={tried}\n  lifts: {show(L)}")
+    return show(out + [f])
+
+def check(e, p=None):
+    mine = zassenhaus(Zx(e), p)
+    print("  factors:", mine, "same as sympy:", mine == show(Zx(g) for g, _ in factor_list(e)[1]))
+
+for e in [x**4 + 1, x**4 + 4]:
+    print(e, "| lifts mod 9:", show(lift_all(Zx(e), factor_mod(e, 3), 3, 2))); check(e, 3)
+for e in [(x**3 + x + 1) * (x**3 - x + 1) * (x**2 + 3), x**4 - 10*x**2 + 1]:
+    print(e.expand(), "| disc =", discriminant(e, x)); check(e)
+f = x**4 - 10*x**2 + 1
+cnt = {p: sum(D.degree() // d for d, D in ddf(Fp(f, p), p)) for p in primerange(5, 200)}
+print("p<200:", dict(Counter(cnt.values())), "| r=4 for p =", [p for p in cnt if cnt[p] == 4])
+check(f, 23)
+\end{pythoncode}
+  \textbf{运行结果与解读。}脚本用 \texttt{random.Random(19)} 固定随机种子，每次运行输出相同；末尾与 \texttt{sympy.factor\_list} 的五次对照都输出 \texttt{same as sympy: True}。
+
+  (a) $x^4 + 1$：模 $9$ 的提升为 $x^2 + 4x - 1$ 与 $x^2 - 4x - 1$；系数界 $C = 4$，$p^k = 9$，与例~\ref{ex:ch19-zassenhaus} 相同；两个单元子集试除都失败（\texttt{tried=2}），输出 $x^4 + 1$ 本身，即它在 $\Z[x]$ 中不可约。$x^4 + 4$：模 $9$ 的提升为 $x^2 \pm 2x + 2$，与例中相同；这里 $B = 4$，$C = \binom22 5^2 = 25$，脚本提升到 $p^k = 81$，所得提升仍是 $x^2 \pm 2x + 2$（它们是 $\Z[x]$ 中的真因子，由提升的唯一性，模 $3^k$ 的提升就是它们模 $3^k$ 的约化，$k \ge 2$ 时取对称代表即为它们本身），第一次试除即成功（\texttt{tried=1}）。
+
+  (b) 八次多项式 $x^8 + 3x^6 + 2x^5 - x^4 + 6x^3 - 2x^2 + 3$ 的判别式为 $-222192612096$，被 $3$ 整除（$x^2 + 3$ 的判别式是 $-12$），脚本取 $p = 5$。模 $5$ 有 $r = 4$ 个因子：$x^2 + 3$ 与 $x^3 + x + 1$ 模 $5$ 仍不可约，而 $x^3 - x + 1 \equiv (x + 2)(x^2 + 3x + 3)$。$C = 7^7 = 823543$，$p^k = 5^9 = 1953125$；后两个模 $5$ 因子的提升为 $x + 942522$ 与 $x^2 - 942522x + 64233$，系数很大，都不是 $\Z[x]$ 中的因子，它们的乘积才给出 $x^3 - x + 1$。共试除 $7$ 次，得到 $(x^2 + 3)(x^3 + x + 1)(x^3 - x + 1)$。对 $x^4 - 10x^2 + 1$，判别式 $147456 = 2^{14}3^2$，$p = 5$，$r = 2$，$C = 121$，$p^k = 625$，提升为 $x^2 + 213$ 与 $x^2 - 223$（乘积 $x^4 - 10x^2 - 47499$，模 $625$ 同余于 $f$），两次试除失败，故 $f$ 不可约。
+
+  (c) 在 $5 \le p < 200$ 的 $44$ 个素数中，模 $p$ 的不可约因子个数为 $2$ 的有 $36$ 个，为 $4$ 的有 $8$ 个（$p = 23, 47, 71, 73, 97, 167, 191, 193$），从未出现 $1$ 或 $3$。原因如下。由恒等式
+  \[ \begin{aligned} f &= (x^2 - 1)^2 - 8x^2 = (x^2 + 1)^2 - 12x^2 \\ &= (x^2 - 5)^2 - 24, \end{aligned} \]
+  只要 $2$、$3$、$6$ 之一是模 $p$ 的平方，$f$ 就分解为两个二次因子之积；而 $\F_p^\times$ 循环，两个非平方之积是平方，所以三者之中必有一个是平方。在 $\F_{p^2}$ 中取 $s^2 = 2$，$t^2 = 3$，$\bar f$ 的根是 $\pm s \pm t$。若某个根属于 $\F_p$，适当改变 $s, t$ 的符号可设它是 $s + t$，则 $t - s = (s + t)^{-1} \in \F_p$，从而 $s, t \in \F_p$；故 $\bar f$ 有一次因子当且仅当 $2$、$3$ 都是模 $p$ 的平方，此时完全分裂。由二次互反律，这等价于 $p \equiv \pm1 \pmod 8$ 且 $p \equiv \pm1 \pmod{12}$，即 $p \equiv \pm1 \pmod{24}$，上面 $8$ 个素数正是如此。在 Galois 群的语言中，$\Gal(\Q(\sqrt2, \sqrt3)/\Q) \cong (\Z/2)^2$ 不含 $4$-轮换，Frobenius 的轮换型只能是 $(1,1,1,1)$ 或 $(2,2)$。
+
+  于是对每个可用的素数，$\bar f$ 都至少有两个因子，而 $f$ 在 $\Z[x]$ 中不可约：模 $p$ 的因子个数不能直接给出整系数分解，提升后的单个因子（如 $x^2 + 213$）也不是整系数因子，只有逐一试除全部可能的子集并全部失败，才能断定不可约。最后一次运行取 $p = 23$，四个一次因子提升到 $p^k = 23^3$ 后，脚本试除了 $4$ 个单元子集与全部 $6$ 个二元子集（\texttt{tried=10}）；互补的两个二元子集中若有一个对应真因子，另一个也对应真因子，故二元子集实际上试 $3$ 个即可。对 $m$ 个互异素数的平方根之和，其极小多项式模每个可用素数至少有 $2^{m-1}$ 个因子，重组的子集数关于次数是指数的，这是格基约化方法要解决的问题。
+\end{solution}

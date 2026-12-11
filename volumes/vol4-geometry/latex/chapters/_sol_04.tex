@@ -1,0 +1,195 @@
+\section*{第 4 章}
+
+\begin{solution}[4.1]
+极坐标下 $g_{rr} = 1, g_{\theta\theta} = r^2, g_{r\theta} = 0$，逆矩阵 $g^{rr} = 1, g^{\theta\theta} = r^{-2}$。唯一非零偏导数为 $\partial_r g_{\theta\theta} = 2r$。代入式~\eqref{eq:ch4-lc-gamma} 得全部非零 Christoffel 符号：
+\begin{align*}
+  \Gamma^r_{\theta\theta} &= \frac{1}{2}g^{rr}(-\partial_r g_{\theta\theta}) = -r, \\
+  \Gamma^\theta_{r\theta} = \Gamma^\theta_{\theta r} &= \frac{1}{2}g^{\theta\theta}(\partial_r g_{\theta\theta}) = \frac{1}{r},
+\end{align*}
+其余皆为零。测地线 ODE 组~\eqref{eq:ch4-geodesic-ode} 写为
+\[
+  \ddot r - r\dot\theta^2 = 0, \qquad \ddot\theta + \frac{2}{r}\dot r\dot\theta = 0.
+\]
+对欧氏直线（距原点垂距 $d > 0$，单位弧长参数 $s$）：取 $x(s) = d\cos\theta_0 - s\sin\theta_0$，$y(s) = d\sin\theta_0 + s\cos\theta_0$，则 $r(s) = \sqrt{d^2 + s^2}$，$\tan(\theta(s) - \theta_0) = s/d$。直接求导得
+\[
+  \dot r = \frac{s}{r}, \quad \ddot r = \frac{d^2}{r^3}, \quad
+  \dot\theta = \frac{d}{r^2}, \quad \ddot\theta = -\frac{2ds}{r^4}.
+\]
+代入方程组：$\ddot r - r\dot\theta^2 = \frac{d^2}{r^3} - r\frac{d^2}{r^4} = 0$，$\ddot\theta + \frac{2}{r}\dot r\dot\theta = -\frac{2ds}{r^4} + \frac{2}{r}\frac{s}{r}\frac{d}{r^2} = 0$。当 $d = 0$（过原点射线）时 $\dot\theta = 0, \ddot r = 0$，亦显然满足。
+\end{solution}
+
+\begin{solution}[4.2]
+(a) 记 $\rho(v) := R + r\cos v > 0$，则 $g_{uu} = \rho^2, g_{vv} = r^2, g_{uv} = 0$，唯一非零度规偏导为 $\partial_v g_{uu} = -2r\rho\sin v$。由式~\eqref{eq:ch4-lc-gamma} 得全部非零 Christoffel 符号：
+\[
+  \Gamma^u_{uv} = \Gamma^u_{vu} = \frac{\partial_v g_{uu}}{2g_{uu}} = -\frac{r\sin v}{R + r\cos v}, \qquad
+  \Gamma^v_{uu} = -\frac{\partial_v g_{uu}}{2g_{vv}} = \frac{(R + r\cos v)\sin v}{r}.
+\]
+故测地线方程组为
+\begin{equation*}
+  \ddot u - \frac{2r\sin v}{R + r\cos v}\,\dot u\,\dot v = 0, \qquad
+  \ddot v + \frac{(R + r\cos v)\sin v}{r}\,\dot u^2 = 0.
+\end{equation*}
+
+(b) 对经线 $u(t) \equiv u_0$（$\dot u = 0$），第一方程恒成立，第二方程退化为 $\ddot v = 0$，故匀速参数化 $v(t) = a t + b$ 给出测地线。对纬圈 $v(t) \equiv v_0$（$\dot v = 0, \ddot v = 0, \dot u \neq 0$），第二方程化为 $\frac{(R + r\cos v_0)\sin v_0}{r}\dot u^2 = 0$；因 $R + r\cos v_0 > 0$，该式成立当且仅当 $\sin v_0 = 0$，即 $v_0 \in \{0, \pi\}$（外、内赤道），其余纬圈均非测地线。
+
+(c) 将第一方程两边同乘 $\rho(v)^2$：
+\[
+  \frac{\dd}{\dd t}\bigl(\rho(v)^2\dot u\bigr)
+  = \rho^2\ddot u + 2\rho(-r\sin v)\dot v\,\dot u
+  = \rho^2\Bigl(\ddot u - \frac{2r\sin v}{\rho}\dot u\dot v\Bigr) = 0,
+\]
+从而 $(R + r\cos v)^2 \dot u = \text{const}$ 沿任意测地线守恒（这是旋转对称 Killing 向量场 $\partial_u$ 对应的 Noether 守恒律）。
+\end{solution}
+
+\begin{solution}[4.3]
+由 $\theta^1 = \dd r$ 与 $\theta^2 = f(r)\dd\theta$ 外微分得
+\[
+  \dd\theta^1 = 0, \qquad \dd\theta^2 = f'(r)\,\dd r \wedge \dd\theta = \frac{f'(r)}{f(r)}\,\theta^1 \wedge \theta^2.
+\]
+设反对称联络 $1$-形式 $\omega^1{}_2 = -\omega^2{}_1$，代入 Cartan 第一结构方程~\eqref{eq:ch4-cartan-1}：
+\begin{align*}
+  \dd\theta^1 + \omega^1{}_2 \wedge \theta^2 &= \omega^1{}_2 \wedge \theta^2 = 0, \\
+  \dd\theta^2 + \omega^2{}_1 \wedge \theta^1 &= f'(r)\,\dd r\wedge\dd\theta - \omega^1{}_2 \wedge \dd r = 0.
+\end{align*}
+由第一式知 $\omega^1{}_2$ 正比于 $\dd\theta$，代入第二式得 $(f'(r)\,\dd\theta + \omega^1{}_2)\wedge\dd r = 0$，故唯一解为
+\[
+  \omega^1{}_2 = -f'(r)\,\dd\theta = -\frac{f'(r)}{f(r)}\,\theta^2.
+\]
+再由 Cartan 第二结构方程~\eqref{eq:ch4-cartan-2}（二维中 $\omega^1{}_k\wedge\omega^k{}_2 = 0$）：
+\[
+  \Omega^1{}_2 = \dd\omega^1{}_2 = -f''(r)\,\dd r \wedge \dd\theta = -\frac{f''(r)}{f(r)}\,\theta^1 \wedge \theta^2.
+\]
+与 $\Omega^1{}_2 = K\,\theta^1 \wedge \theta^2$ 对比，得 $K = -f''(r)/f(r)$。代入三种特例：
+\begin{itemize}
+  \item $f(r) = r$（欧氏平面 $\R^2$）：$K = -0/r = 0$；
+  \item $f(r) = \sin r$（单位球面 $S^2$）：$K = -(-\sin r)/\sin r = +1$；
+  \item $f(r) = \sinh r$（双曲平面 $\Hyp^2$ 测地极坐标）：$K = -\sinh r/\sinh r = -1$。
+\end{itemize}
+\end{solution}
+
+\begin{solution}[4.4]
+(a) 设 $X, Y, Z \in \fg$ 为左不变向量场。由度规左不变性，$g(Y,Z), g(Z,X), g(X,Y)$ 在 $G$ 上均为常数，其方向导数全为零。Koszul 公式~\eqref{eq:ch4-koszul} 简化为
+\[
+  2g(\nabla_X Y, Z) = g([X, Y], Z) - g([Y, Z], X) + g([Z, X], Y).
+\]
+利用右不变性导出的 $\ad$-反对称条件 $g([A, B], C) = -g(B, [A, C])$，分别取 $(A,B,C)=(Y,Z,X)$ 与 $(X,Z,Y)$ 得
+\begin{align*}
+  -g([Y, Z], X) &= g(Z, [Y, X]) = -g([X, Y], Z), \\
+  g([Z, X], Y) &= -g([X, Z], Y) = g(Z, [X, Y]) = g([X, Y], Z).
+\end{align*}
+代入上式得 $2g(\nabla_X Y, Z) = g([X, Y], Z)$。因左不变场逐点张成切空间，故 $\nabla_X Y = \frac{1}{2}[X, Y]$。
+
+(b) 设 $\{E_a\}$ 为 $\fg$ 的一组基，对任意曲线 $\gamma(t)$ 写 $\dot\gamma(t) = \sum_a c^a(t) E_a|_{\gamma(t)}$。由 (a) 与 $[E_a, E_b] = -[E_b, E_a]$，有
+\[
+  D_t\dot\gamma = \sum_a \dot c^a E_a + \frac{1}{2}\sum_{a,b} c^a c^b [E_a, E_b] = \sum_a \dot c^a E_a.
+\]
+因此 $D_t\dot\gamma = 0 \iff \dot c^a \equiv 0$，即 $\dot\gamma(t) = X|_{\gamma(t)}$ 为某左不变向量场的积分曲线。满足 $\gamma(0) = e$ 的唯一积分曲线正是单参数子群 $\gamma(t) = \exp(tX)$。
+
+(c) 将 $\nabla_A B = \frac{1}{2}[A, B]$ 代入曲率定义~\eqref{eq:ch4-curv-op} 并应用 Jacobi 恒等式 $[X,[Y,Z]] - [Y,[X,Z]] = [[X,Y], Z]$：
+\begin{align*}
+  R(X, Y)Z &= \frac{1}{4}[X, [Y, Z]] - \frac{1}{4}[Y, [X, Z]] - \frac{1}{2}[[X, Y], Z] \\
+           &= \frac{1}{4}[[X, Y], Z] - \frac{1}{2}[[X, Y], Z] = -\frac{1}{4}[[X, Y], Z].
+\end{align*}
+再对 $A = Y, B = [X,Y], C = X$ 用 $\ad$-反对称性：
+\begin{align*}
+  g(R(X, Y)Y, X) &= -\frac{1}{4}g([[X, Y], Y], X) = \frac{1}{4}g([Y, [X, Y]], X) \\
+                 &= -\frac{1}{4}g([X, Y], [Y, X]) = \frac{1}{4}|[X, Y]|_g^2 \ge 0.
+\end{align*}
+\end{solution}
+
+\begin{solution}[4.5]
+(a) 将 $\tilde g = e^{2u} g$ 代入 Koszul 公式~\eqref{eq:ch4-koszul}，利用 $X(e^{2u} g(Y,Z)) = e^{2u}\bigl(2X(u)g(Y,Z) + X g(Y,Z)\bigr)$ 及其轮换，消去公因子 $e^{2u}$ 得
+\begin{align*}
+  2g(\tilde\nabla_X Y, Z)
+  &= 2g(\nabla_X Y, Z) + 2X(u)g(Y, Z) + 2Y(u)g(Z, X) - 2Z(u)g(X, Y).
+\end{align*}
+因 $Z(u) = g(\grad_g u, Z)$，两边同除以 $2$ 并由 $g$ 非退化即得
+\[
+  \tilde\nabla_X Y = \nabla_X Y + X(u)\,Y + Y(u)\,X - g(X, Y)\,\grad_g u.
+\]
+
+(b) 在二维流形上设 $\{\theta^1, \theta^2\}$ 为 $g$ 的局部标准正交余标架（对偶标架 $\{e_1, e_2\}$），则 $\tilde\theta^i = e^u \theta^i$ 为 $\tilde g$ 的标准正交余标架。记 $\dd u = u_1\theta^1 + u_2\theta^2$（$u_i = e_i(u)$），利用 $\dd\theta^1 + \omega^1{}_2 \wedge \theta^2 = 0$ 与 $\dd\theta^2 - \omega^1{}_2 \wedge \theta^1 = 0$ 计算 $\dd\tilde\theta^i$：
+\begin{align*}
+  \dd\tilde\theta^1 &= e^u(\dd u \wedge \theta^1 + \dd\theta^1)
+    = e^u(-u_2\theta^1\wedge\theta^2 - \omega^1{}_2\wedge\theta^2)
+    = -(\omega^1{}_2 + u_2\theta^1 - u_1\theta^2)\wedge\tilde\theta^2, \\
+  \dd\tilde\theta^2 &= e^u(\dd u \wedge \theta^2 + \dd\theta^2)
+    = e^u(u_1\theta^1\wedge\theta^2 + \omega^1{}_2\wedge\theta^1)
+    = (\omega^1{}_2 + u_2\theta^1 - u_1\theta^2)\wedge\tilde\theta^1.
+\end{align*}
+由 Cartan 第一结构方程解的唯一性，立得 $\tilde\omega^1{}_2 = \omega^1{}_2 + u_2\theta^1 - u_1\theta^2$。再计算 $\dd(u_2\theta^1 - u_1\theta^2)$：
+\begin{align*}
+  \dd(u_2\theta^1 - u_1\theta^2)
+  &= \dd u_2 \wedge \theta^1 + u_2\dd\theta^1 - \dd u_1 \wedge \theta^2 - u_1\dd\theta^2 \\
+  &= -\bigl(e_1(u_1) + e_2(u_2) + u_1\omega^2{}_1(e_2) + u_2\omega^1{}_2(e_1)\bigr)\theta^1\wedge\theta^2.
+\end{align*}
+注意到对向量场 $W = \grad_g u = u_1 e_1 + u_2 e_2$，其散度为
+\begin{align*}
+  \divv_g W &= g(\nabla_{e_1} W, e_1) + g(\nabla_{e_2} W, e_2) \\
+            &= e_1(u_1) + u_2\omega^1{}_2(e_1) + e_2(u_2) + u_1\omega^2{}_1(e_2).
+\end{align*}
+因此 $\dd(u_2\theta^1 - u_1\theta^2) = -\divv_g(\grad_g u)\,\theta^1\wedge\theta^2$。代入第二结构方程：
+\begin{align*}
+  \tilde\Omega^1{}_2 = \dd\tilde\omega^1{}_2
+  &= \bigl(K - \divv_g(\grad_g u)\bigr)\theta^1\wedge\theta^2 \\
+  &= e^{-2u}\bigl(K - \divv_g(\grad_g u)\bigr)\tilde\theta^1\wedge\tilde\theta^2,
+\end{align*}
+故 $\tilde K = e^{-2u}\bigl(K - \divv_g(\grad_g u)\bigr) = e^{-2u}(K + \Delta_g u)$。
+\end{solution}
+
+\begin{solution}[4.6]
+(a) 沿纬圈 $\gamma(t) = (\varphi_0, t)$，有 $\dot\varphi = 0, \dot\psi = 1$，平行移动方程~\eqref{eq:ch4-cov-curve} 简化为线性常系数 ODE：
+\[
+  \dot v^\varphi = \sin\varphi_0\cos\varphi_0\,v^\psi, \qquad
+  \dot v^\psi = -\cot\varphi_0\,v^\varphi.
+\]
+(b) 对双曲上半平面 $g = y^{-2}(\dd x^2 + \dd y^2)$，由式~\eqref{eq:ch4-lc-gamma} 算得非零 Christoffel 符号为 $\Gamma^x_{xy} = \Gamma^x_{yx} = -\frac{1}{y}$、$\Gamma^y_{xx} = \frac{1}{y}$、$\Gamma^y_{yy} = -\frac{1}{y}$，故测地线方程组为
+\[
+  \ddot x - \frac{2}{y}\dot x\dot y = 0, \qquad \ddot y + \frac{\dot x^2 - \dot y^2}{y} = 0.
+\]
+过 $(0,1)$ 且初切向量 $(0.6, 0.8)$ 的法线过 $x$ 轴上点 $x_c$ 满足 $(0 - x_c)\cdot 0.6 + 1\cdot 0.8 = 0 \implies x_c = \frac{4}{3}$，圆半径为 $\sqrt{(\frac{4}{3})^2 + 1^2} = \frac{5}{3}$。数值验证代码如下：
+
+\begin{pythoncode}
+import numpy as np
+from scipy.integrate import solve_ivp
+
+# (a) 沿球面纬圈数值积分平行移动 ODE 并比对球冠面积
+lats = [('pi/6', np.pi/6), ('pi/4', np.pi/4),
+        ('pi/3', np.pi/3), ('pi/2', np.pi/2)]
+for tag, ph0 in lats:
+    sp, cp = np.sin(ph0), np.cos(ph0)
+    def pt_lat(t, v):
+        return [sp * cp * v[1], -(cp / sp) * v[0]]
+    sol = solve_ivp(pt_lat, [0.0, 2.0*np.pi], [1.0, 0.0],
+                    rtol=1e-12, atol=1e-13)
+    vf = sol.y[:, -1]
+    ang = np.arctan2(sp * vf[1], vf[0]) % (2.0 * np.pi)
+    area = 2.0 * np.pi * (1.0 - cp)
+    diff = abs(((ang - area + np.pi) % (2.0*np.pi)) - np.pi)
+    print(f'Lat {tag}: ang={ang:.10f}, area={area:.10f}, '
+          f'diff={diff:.2e}')
+
+# (b) 双曲上半平面测地线 ODE（检验正交半圆与速率守恒）
+def geo_h2(t, s):
+    x, y, dx, dy = s
+    return [dx, dy, 2.0*dx*dy/y, (dy*dy - dx*dx)/y]
+
+h2 = solve_ivp(geo_h2, [0.0, 2.0], [0.0, 1.0, 0.6, 0.8],
+               rtol=1e-12, atol=1e-13)
+hx, hy, hdx, hdy = h2.y
+c_err = np.max(np.abs(np.hypot(hx - 4.0/3.0, hy) - 5.0/3.0))
+spd = np.hypot(hdx, hdy) / hy
+print(f'H2 geo: circ_err={c_err:.2e}, '
+      f'spd_drift={np.max(np.abs(spd - spd[0])):.2e}')
+\end{pythoncode}
+
+\textbf{实测运行输出}：
+\begin{verbatim}
+Lat pi/6: ang=0.8417872145, area=0.8417872145, diff=1.78e-14
+Lat pi/4: ang=1.8403023690, area=1.8403023690, diff=1.51e-14
+Lat pi/3: ang=3.1415926536, area=3.1415926536, diff=1.02e-14
+Lat pi/2: ang=6.2831853072, area=6.2831853072, diff=8.88e-16
+H2 geo: circ_err=3.78e-13, spd_drift=4.86e-14
+\end{verbatim}
+四条纬圈的数值旋转角与理论球冠面积 $2\pi(1-\cos\varphi_0)$ 均吻合至 $10^{-14}$ 以上（赤道 $\varphi_0 = \frac{\pi}{2}$ 旋转 $2\pi \equiv 0$，恰反映赤道作为测地线的无偏转性）；双曲测地线轨道与正交半圆 $(x - \frac{4}{3})^2 + y^2 = (\frac{5}{3})^2$ 最大偏差仅 $3.78 \times 10^{-13}$，双曲速率 $|\dot\gamma|_g = \sqrt{\dot x^2 + \dot y^2}/y \equiv 1$ 漂移为 $4.86 \times 10^{-14}$。
+\end{solution}

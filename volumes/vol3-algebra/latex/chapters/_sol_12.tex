@@ -1,0 +1,186 @@
+% _sol_12.tex — 第 12 章《概形理论：仿射与射影概形、除子与双有理几何》全部 6 道习题的参考解答
+\section*{第 12 章}
+
+\begin{solution}[12.1]
+  \textbf{(a)} 在 $A$ 中 $e_1 + e_2 = 1$，$e_1e_2 = 0$，$e_i^2 = e_i$。设 $\fp \in \Spec A$。由 $e_1e_2 = 0 \in \fp$，$e_1, e_2$ 中至少有一个属于 $\fp$；由 $e_1 + e_2 = 1 \notin \fp$，二者不同时属于 $\fp$。故 $\fp$ 恰属于 $D(e_1)$、$D(e_2)$ 之一，$\Spec A = D(e_1) \sqcup D(e_2)$，两者都是开集。
+
+  对环 $R$ 与 $f \in R$，开子概形 $(D(f), \OO|_{D(f)})$ 同构于 $\Spec R_f$：同胚 $D(f) \cong \Spec R_f$ 把 $D(fg)$ 对应到 $D(g/1)$，由定理~\ref{thm:ch12-structure-sheaf}，两边在这些主开集上的截面都是 $R_{fg} = (R_f)_g$，限制映射相容，而层由其在拓扑基上的值决定。故只需证 $A_{e_1} \cong A_1$。在 $A_{e_1}$ 中 $e_1/1$ 可逆且是幂等元，故 $e_1/1 = 1$；于是 $a/e_1^m = a/e_1 = a/1$，典范映射 $A \to A_{e_1}$ 是满射。其核为
+  \[
+    \{a \in A : \exists\, m,\ e_1^m a = 0\} = \{a : e_1a = 0\} = 0 \times A_2 ,
+  \]
+  故 $A_{e_1} \cong A/(0 \times A_2) \cong A_1$。同理 $D(e_2) \cong \Spec A_2$。
+
+  \textbf{(b)} 由命题~\ref{prop:ch12-V}，$V(I + J) = V(I) \cap V(J) = \varnothing$，故 $I + J = R$（真理想含于某个极大理想），存在 $a \in I$、$b \in J$ 使 $a + b = 1$。又 $V(IJ) = V(I) \cup V(J) = \Spec R$，故 $IJ$ 含于一切素理想，$IJ \subseteq \nil(R)$；于是 $ab \in IJ$ 幂零，设 $(ab)^N = 0$。
+
+  若素理想 $\fp$ 包含 $a^N$ 与 $b^N$，则 $a, b \in \fp$，$1 = a + b \in \fp$，矛盾；故 $(a^N, b^N) = R$，可写 $1 = ua^N + vb^N$。令 $e = ua^N$，则 $1 - e = vb^N$，
+  \[
+    e(1 - e) = uv\,(ab)^N = 0 ,
+  \]
+  即 $e^2 = e$。又 $e \in I$，$1 - e \in J$：若 $e = 0$，则 $1 \in J$，$V(J) = \varnothing$；若 $e = 1$，则 $1 \in I$，$V(I) = \varnothing$；均与假设矛盾。故 $e$ 是非平凡幂等元。此外 $V(I) \subseteq V(e)$，而 $V(e)$ 与 $V(1 - e) \supseteq V(J)$ 不交，故 $V(e) = V(I)$。由 $(e) + (1 - e) = R$ 与 $(e) \cap (1 - e) = 0$（若 $x = re = r'(1 - e)$，则 $x = xe + x(1 - e) = 0$），中国剩余定理给出 $R \cong R/(e) \times R/(1 - e)$。与 (a) 合起来：$\Spec R$ 不连通当且仅当 $R$ 有非平凡幂等元。
+\end{solution}
+
+\begin{solution}[12.2]
+  \textbf{(a)} 对 $F \in S_m$，$\varphi(F)$ 是 $s, t$ 的 $3m$ 次齐次多项式。若 $F = \sum_m F_m \in I$（$F_m \in S_m$），诸 $\varphi(F_m)$ 位于 $k[s,t]$ 的不同次数分量中，由 $\sum_m \varphi(F_m) = 0$ 得每个 $\varphi(F_m) = 0$。故 $I$ 是齐次理想，且 $(S/I)_m = S_m/I_m \cong \varphi(S_m) \subseteq k[s,t]_{3m}$。
+
+  反之，设 $a + b = 3m$。因 $0 \le b \le 3m$，可把 $b$ 写成 $m$ 个属于 $\{0, 1, 2, 3\}$ 的整数之和 $b = i_1 + \cdots + i_m$：取 $\lfloor b/3 \rfloor$ 个 $3$，余数非零时再添上余数，其余补 $0$；由 $b \le 3m$，所需项数不超过 $m$。于是 $\varphi(x_{i_1} \cdots x_{i_m}) = s^{3m-b}t^b = s^at^b$。所以 $\varphi(S_m) = k[s,t]_{3m}$，
+  \[
+    h_{S/I}(m) = \dim_k k[s,t]_{3m} = 3m + 1 \quad (m \ge 0),
+  \]
+  从而 $P_{S/I}(m) = 3m + 1$。$S/I \cong \varphi(S)$ 是整环，其零理想是齐次素理想，且不含 $(S/I)_+$（$x_0$ 的像 $s^3 \ne 0$），故 $C \ne \varnothing$。由定理~\ref{thm:ch12-hilbert-dim}，$\dim C = \deg P_{S/I} = 1$，首项 $3m = \frac{e}{1!}m$ 给出 $\deg C = 3$。
+
+  \textbf{(b)} 直接代入：
+  \[
+    \begin{aligned}
+      x_0x_2 - x_1^2 &\mapsto s^3 \cdot st^2 - (s^2t)^2 = 0, \\
+      x_1x_3 - x_2^2 &\mapsto s^2t \cdot t^3 - (st^2)^2 = 0, \\
+      x_0x_3 - x_1x_2 &\mapsto s^3t^3 - s^2t \cdot st^2 = 0 .
+    \end{aligned}
+  \]
+  它们恰是 $\left(\begin{smallmatrix} x_0 & x_1 & x_2 \\ x_1 & x_2 & x_3 \end{smallmatrix}\right)$ 的三个 $2$ 阶子式。单项式 $x_0x_2$、$x_1x_3$、$x_0x_3$ 各只出现在其中一个多项式中，故三者线性无关。另一方面 $\dim_k S_2 = \binom{5}{2} = 10$，由 (a)，$\dim_k (S/I)_2 = 7$，故 $\dim_k I_2 = 3$。所以这三个二次型构成 $I_2$ 的一组基。
+\end{solution}
+
+\begin{solution}[12.3]
+  \textbf{(a)} $\PP^n_k$ 是 Noether 正规整概形。由定理~\ref{thm:ch12-cl-pn} 的证明，$g$ 不可约时 $Y = V_+(g)$ 是素除子，$U$ 是其非空开补。由命题~\ref{prop:ch12-excision}(1)，有正合列
+  \[
+    \Z \xrightarrow{1 \mapsto [Y]} \Cl \PP^n_k \to \Cl U \to 0 .
+  \]
+  由定理~\ref{thm:ch12-cl-pn}，$\deg : \Cl \PP^n_k \to \Z$ 是同构，且把 $[Y]$ 送到 $d$。因此 $\Cl U \cong \Z/d\Z$，由任一超平面与 $U$ 之交的类生成。
+
+  \textbf{(b)} $F = x_0^2 + x_1^2$ 在 $\R$ 上不可约，否则其一次因子给出满足 $a^2 + b^2 = 0$ 的实点 $(a{:}b)$。故 $Y = V_+(F)$ 是 $\PP^1_\R$ 的 $2$ 次素除子（一个剩余域为 $\C$ 的闭点），由 (a)，$\Cl U \cong \Z/2$。
+
+  \emph{$U$ 的坐标环。}由引理~\ref{lem:ch12-dplus} 及其后的说明，$U = D_+(F) \cong \Spec S_{(F)}$，$S = \R[x_0, x_1]$。记 $B = \R[u, v]/(u^2 + v^2 - 1)$，令
+  \[
+    \alpha = \frac{x_0^2 - x_1^2}{F}, \qquad \beta = \frac{2x_0x_1}{F} \in S_{(F)} .
+  \]
+  则 $\alpha^2 + \beta^2 = \bigl((x_0^2 - x_1^2)^2 + 4x_0^2x_1^2\bigr)/F^2 = 1$，得 $\R$-代数同态 $\theta : B \to S_{(F)}$，$u \mapsto \alpha$，$v \mapsto \beta$。
+
+  满射：$S_{2m}$ 由 $m$ 个二次单项式之积张成，故 $S_{(F)}$ 作为 $\R$-代数由 $x_0^2/F$、$x_0x_1/F$、$x_1^2/F$ 生成，而它们分别等于 $(1 + \alpha)/2$、$\beta/2$、$(1 - \alpha)/2$。
+
+  单射：由 $v^2 = 1 - u^2$，$B$ 的元素都可写成 $p(u) + v\,q(u)$，$p, q \in \R[u]$。$S$ 是整环，$S_{(F)} \subseteq S_F \subseteq K = \R(x_0, x_1)$。令 $\tau = x_0/x_1 \in K$，它在 $\R$ 上超越，且
+  \[
+    \alpha = \frac{\tau^2 - 1}{\tau^2 + 1}, \qquad \beta = \frac{2\tau}{\tau^2 + 1} \in \R(\tau) .
+  \]
+  由 $\tau^2(\alpha - 1) + (\alpha + 1) = 0$ 且 $\alpha \ne 1$，$\tau$ 在 $\R(\alpha)$ 上代数；若 $\alpha$ 在 $\R$ 上代数，则 $\tau$ 也在 $\R$ 上代数，矛盾。故 $\alpha$ 在 $\R$ 上超越。$\R(\tau)$ 的自同构 $\sigma : \tau \mapsto -\tau$ 满足 $\sigma(\alpha) = \alpha$，$\sigma(\beta) = -\beta$。若 $p(\alpha) + \beta q(\alpha) = 0$，作用 $\sigma$ 得 $p(\alpha) - \beta q(\alpha) = 0$，相加得 $p(\alpha) = 0$，故 $p = 0$；再由 $\beta \ne 0$ 得 $q(\alpha) = 0$，$q = 0$。所以 $\theta$ 是同构，$U \cong \Spec B$。
+
+  \emph{Dedekind 性与类群。}$B$ 是有限生成 $\R$-代数，因而 Noether；它同构于域 $K$ 的子环，因而是整环。$U$ 被 $U \cap D_+(x_0)$ 与 $U \cap D_+(x_1)$ 覆盖，而 $D_+(x_i)$ 同构于主理想整环 $\R[\tau_i]$ 的谱（$\tau_i$ 为另一坐标与 $x_i$ 之比），故 $B$ 在非零素理想处的局部化是 $\R[\tau_i]$ 在非零素理想处的局部化，即离散赋值环。于是 $B$ 的非零素理想高度都是 $1$，$\dim B = 1$；又 $B = \bigcap_\fm B_\fm$ 是一族整闭整环之交，故整闭。所以 $B$ 是 Dedekind 整环（第~11.1 节）。$B$ 的局部环都是唯一分解整环，由定理~\ref{thm:ch12-weil-cartier}(3)，$\Cl U \cong \Pic U$，后者即 $B$ 的理想类群（第~\ref{subsec:ch12-qcoh} 小节末的说明）。因此 $B$ 的理想类群为 $\Z/2$；由命题~\ref{prop:ch12-excision}(2)，$B$ 不是唯一分解整环。
+
+  具体地，点 $P = (1{:}0) \in U$ 对应的极大理想是 $\fm = (u - 1, v)$：赋值 $G/F^m \mapsto G(1, 0)$ 的核含 $\alpha - 1$ 与 $\beta$，而 $B/(u - 1, v) \cong \R$。$P = V_+(x_1)$ 的次数为 $1$，其类生成 $\Cl U$，故 $\fm$ 不是主理想。记 $Q = (0{:}1)$。由 $1 - \alpha = 2x_1^2/F$，$1 + \alpha = 2x_0^2/F$，$\beta = 2x_0x_1/F$，且 $F$ 在 $U$ 上可逆，三者在 $U$ 上的除子依次为 $2P$、$2Q$、$P + Q$；特别地 $\fm^2 = (u - 1)$。在 $v^2 = (1 - u)(1 + u)$ 中，$v$、$1 \mp u$ 都不可约：若其一可分解为两个非单位之积，两个因子的除子都是非零有效除子，其和为 $P + Q$、$2P$ 或 $2Q$，于是 $P$ 或 $Q$ 是主除子，而 $P$、$Q$ 的次数都是 $1$，其类非零。三者的除子 $P + Q$、$2P$、$2Q$ 两两不同，而相伴元的除子相同，故它们互不相伴。这是唯一分解的失效，与 $\Z[\sqrt{-5}]$ 中 $2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5})$ 同型。
+\end{solution}
+
+\begin{solution}[12.4]
+  记 $F = y^2z - x^3$。$x$、$y$ 都不整除 $F$（分别代入 $x = 0$、$y = 0$ 得 $y^2z$、$-x^3$，均非零），Bézout 定理适用，两种情形的重数和都应为 $3 \cdot 1 = 3$。下面使用：$\OO_{\A^2, P}/(f, g)$ 是 $k[x, y]/(f, g)$ 在 $\fm_P$ 处的局部化（局部化正合）；若后者已是以 $\fm_P$ 的像为唯一极大理想的局部环，局部化不改变它。
+
+  \textbf{(a)} \emph{与 $V_+(y)$。}$y = 0$ 时 $x^3 = 0$，唯一交点为 $(0{:}0{:}1)$。在卡 $z = 1$ 中，$k[x, y]/(y^2 - x^3, y) \cong k[x]/(x^3)$ 是局部环，维数为 $3$，故重数为 $3$，总和为 $3$。直线 $y = 0$ 是尖点处的切线。
+
+  \emph{与 $V_+(x)$。}$x = 0$ 时 $y^2z = 0$，交点为 $(0{:}0{:}1)$ 与 $(0{:}1{:}0)$。在 $(0{:}0{:}1)$ 处（卡 $z = 1$），$k[x, y]/(y^2 - x^3, x) \cong k[y]/(y^2)$，重数为 $2$。在 $(0{:}1{:}0)$ 处取卡 $y = 1$，坐标 $(x, z)$，两方程为 $z - x^3$ 与 $x$，$k[x, z]/(z - x^3, x) = k[x,z]/(x, z) \cong k$，重数为 $1$（该点是 $C$ 的光滑点，切线 $z = 0$ 与 $x = 0$ 不同）。总和 $2 + 1 = 3$。两种情形都与定理~\ref{thm:ch12-bezout} 一致。
+
+  \textbf{(b)} 记 $f = y^2 - x^3$。在卡 $y = xt$（坐标 $(x, t)$）与卡 $x = sy$（坐标 $(s, y)$）中分别有
+  \[
+    f = x^2(t^2 - x), \qquad f = y^2(1 - s^3y) .
+  \]
+  由命题~\ref{prop:ch12-blowup}，$E$ 在两卡中分别为 $V(x)$ 与 $V(y)$，故全变换为 $\pi^*C = 2E + \widetilde C$，其中 $\widetilde C$ 在两卡中分别由 $x - t^2$ 与 $1 - s^3y$ 定义。理由如下。对开集 $W$，闭包与 $W$ 之交等于在 $W$ 中取的闭包。在第一卡中 $\pi^{-1}(C \setminus \{0\}) = V(x - t^2) \setminus V(x)$；$V(x - t^2)$ 的坐标环 $k[x, t]/(x - t^2) \cong k[t]$ 是整环，故 $V(x - t^2)$ 不可约，其非空开子集 $V(x - t^2) \setminus V(x)$ 在其中稠密，闭包为 $V(x - t^2)$。在第二卡中 $1 - s^3y = 0$ 蕴含 $y \ne 0$，故 $\pi^{-1}(C \setminus \{0\}) = V(1 - s^3y)$ 已是闭集。
+
+  \emph{$\widetilde C \cong \A^1_k$。}第二卡中不属于第一卡的点满足 $s = 0$，此时 $1 - s^3y = 1 \ne 0$，故 $\widetilde C$ 整个落在第一卡中，$\widetilde C = V(x - t^2) \cong \Spec k[t] = \A^1_k$，光滑，且 $\pi|_{\widetilde C}$ 是 $t \mapsto (t^2, t^3)$。
+
+  \emph{与 $E$ 的交。}在第一卡中 $x = 0$ 与 $x = t^2$ 给出唯一的点 $(x, t) = (0, 0)$，即 $E \cong \PP^1$ 上的 $(u{:}v) = (1{:}0)$，对应尖点处的切方向 $y = 0$；在第二卡中 $V(y) \cap V(1 - s^3y) = \varnothing$。故 $\widetilde C \cap E$ 只有一点。在该点
+  \[
+    \dim_k \OO_{\A^2, 0}/(x - t^2,\, x) = \dim_k k[t]/(t^2) = 2 ,
+  \]
+  即 $\widetilde C$ 与 $E$ 在该点相切。
+
+  与例~\ref{ex:ch12-node-blowup} 对照：结点的严格变换与 $E$ 横截地交于两点，尖点的严格变换与 $E$ 相切于一点。$\pi|_{\widetilde C}$ 在闭点上是双射，但不是同构：坐标环映射 $k[x,y]/(y^2 - x^3) \to k[t]$ 的像是 $k[t^2, t^3]$，不含 $t$。
+\end{solution}
+
+\begin{solution}[12.5]
+  \textbf{(a)} 令 $\psi : k[x, y, z] \to k[s, t]$，$x \mapsto s^n$，$y \mapsto t^n$，$z \mapsto st$。$\psi(xy - z^n) = 0$，故 $\psi$ 诱导满射 $\bar\psi : A \to B = k[s^n, t^n, st]$。在 $A$ 中用 $xy = z^n$ 可把 $x^ay^bz^c$ 化为 $x^{a-j}y^{b-j}z^{c+nj}$，$j = \min(a, b)$，故 $A$ 由 $x^az^c$（$a, c \ge 0$）与 $y^bz^c$（$b \ge 1$，$c \ge 0$）的像张成。它们在 $\bar\psi$ 下分别变为 $s^{na+c}t^c$ 与 $s^ct^{nb+c}$。对所得单项式 $s^\alpha t^\beta$，前者 $\alpha - \beta = na \ge 0$，后者 $\alpha - \beta = -nb < 0$，且 $(a, c)$ 或 $(b, c)$ 可由 $(\alpha, \beta)$ 读出，故这些像是两两不同的单项式，线性无关。张成组被映为线性无关组，故 $\bar\psi$ 是单射，$A \cong B$。同时得到：
+
+  ($\ast$) $B$ 以满足 $\alpha \equiv \beta \pmod n$ 的单项式 $s^\alpha t^\beta$ 为 $k$-基，
+
+  因为这样的单项式恰为 $(s^n)^{(\alpha-\beta)/n}(st)^\beta$（$\alpha \ge \beta$）或 $(t^n)^{(\beta-\alpha)/n}(st)^\alpha$（$\alpha < \beta$）。
+
+  在 $A_x$ 中 $y = z^nx^{-1}$，故 $k[X^{\pm 1}, Z] \to A_x$，$X \mapsto x$，$Z \mapsto z$ 是满射。局部化保持单射，$A_x \cong B_{s^n} \subseteq k[s, t]_s = k[s^{\pm 1}, t]$，复合映射把 $X^aZ^c$（$a \in \Z$，$c \ge 0$）送到两两不同的单项式 $s^{na+c}t^c$，故是单射。所以 $A_x \cong k[x^{\pm 1}, z]$。
+
+  \textbf{(b)} 令 $\fp = (x, z) \subseteq A$。含 $x$ 的素理想含 $z^n = xy$，从而含 $z$，故 $V(x) = V(\fp) = L$。$A/\fp \cong k[x, y, z]/(xy - z^n, x, z) \cong k[y]$ 是整环，故 $\fp$ 是素理想，并且是含 $x$ 的唯一极小素理想；由 Krull 主理想定理（第~9.3 节）与 $x \ne 0$，$\htt \fp = 1$。故 $L$ 是素除子，$A_\fp$ 是离散赋值环。
+
+  $y$ 在 $A/\fp = k[y]$ 中的像非零，故 $y \notin \fp$，在 $A_\fp$ 中可逆，$x = z^ny^{-1}$。于是 $\fp A_\fp = (x, z)A_\fp = zA_\fp$，$z$ 是一致化元：$v_L(z) = 1$，$v_L(x) = n\,v_L(z) - v_L(y) = n$。对其他素除子 $Y = V(\fq)$，$x \in A$ 给出 $v_Y(x) \ge 0$，而 $v_Y(x) > 0$ 当且仅当 $x \in \fq$，即 $\fq \supseteq \fp$，由二者高度均为 $1$ 得 $\fq = \fp$，与 $Y \ne L$ 矛盾。故 $\divv(x) = nL$。
+
+  $X \setminus L = D(x) \cong \Spec A_x \cong \Spec k[x^{\pm 1}, z]$，后者是唯一分解整环 $k[x, z]$ 的局部化，仍是 Noether 唯一分解整环，由命题~\ref{prop:ch12-excision}(2)，$\Cl D(x) = 0$。由命题~\ref{prop:ch12-excision}(1) 的正合列 $\Z \to \Cl X \to \Cl D(x) = 0$，$\Cl X$ 由 $[L]$ 生成，且 $n[L] = [\divv(x)] = 0$。
+
+  \textbf{(c)} 设 $0 < m < n$，$mL = \divv(f)$，$f \in (\Frac A)^\times$。
+
+  \emph{第一步：$f \in A$。}对每个高度 $1$ 素理想 $\fq$，$v_\fq(f) \ge 0$，即 $f \in A_\fq$；由代数 Hartogs 性质（第~\ref{subsec:ch12-divisors} 小节开头），$f \in \bigcap_{\htt \fq = 1} A_\fq = A$。
+
+  \emph{第二步：$s$-进赋值等于 $v_L$。}令 $w$ 为 $k(s, t)$ 上由 $k[s,t]$ 的素元 $s$ 给出的离散赋值，限制到 $\Frac A \subseteq k(s, t)$。$k[s,t]$ 中 $sk[s,t]$ 由 $\alpha \ge 1$ 的单项式张成，故由 ($\ast$)，$A \cap sk[s, t]$ 由满足 $\alpha \ge 1$、$\alpha \equiv \beta \pmod n$ 的单项式张成。这样的单项式在 $\alpha \ge \beta$ 时等于 $x^{(\alpha-\beta)/n}z^\beta$，其中 $\beta \ge 1$ 或 $(\alpha - \beta)/n \ge 1$（若 $\beta = 0$，则 $n \mid \alpha \ge 1$）；在 $\alpha < \beta$ 时等于 $y^{(\beta-\alpha)/n}z^\alpha$，$\alpha \ge 1$。它们都属于 $\fp$；又 $x, z \in sk[s, t]$，故 $A \cap sk[s, t] = \fp$，即 $a \in A \setminus \fp$ 时 $w(a) = 0$。任取 $\gamma \in (\Frac A)^\times$，记 $j = v_L(\gamma)$，则 $\gamma = z^j a/b$，$a, b \in A \setminus \fp$（$a/b$ 是 $A_\fp$ 的单位），于是 $w(\gamma) = j\,w(z) = j\,w(st) = j$。所以 $w = v_L$。这正是提示所说：$w$ 的赋值环包含 $A_\fp$。
+
+  \emph{第三步：$f = cs^m$。}由第二步，$w(f) = v_L(f) = m$，写 $f = s^mg$，$g \in k[s, t]$，$s \nmid g$。若 $g$ 不是常数，取其不可约因子 $h$，它与 $s$ 不相伴。$P = hk[s, t] \cap A$ 是 $A$ 的素理想，含 $f$。$P$ 包含 $(f)$ 的某个极小素理想 $\fq$，由 Krull 主理想定理与 $f \ne 0$，$\htt \fq = 1$。于是 $v_{V(\fq)}(f) \ge 1$，而 $\divv(f) = mL$，故 $V(\fq) = L$，$\fq = \fp$。由此 $st = z \in \fp \subseteq hk[s, t]$，$h$ 整除 $st$，只能与 $t$ 相伴；但 $x = s^n \in \fp \subseteq tk[s, t]$ 不成立，矛盾。所以 $g = c \in k^\times$，$f = cs^m$。
+
+  \emph{第四步：矛盾。}$f = cs^m \in A = B$，但 $s^m$ 的指数 $(m, 0)$ 满足 $m \not\equiv 0 \pmod n$，不在 ($\ast$) 的基中；单项式在 $k[s, t]$ 中线性无关，故 $cs^m \notin B$，矛盾。所以 $0 < m < n$ 时 $m[L] \ne 0$，$[L]$ 的阶恰为 $n$。结合 (b)，$\Cl X \cong \Z/n\Z$。$n = 2$ 时即定理~\ref{thm:ch12-cone}。
+\end{solution}
+
+\begin{solution}[12.6]
+  脚本如下，输出为实际运行所得。字典 \texttt{p} 以下标对 $(i, j)$（$0 \le i < j \le 4$）存放一般 $2 \times 5$ 矩阵的 $2$ 阶子式；\texttt{h(m)} 列出全部 $\binom{m+9}{m}$ 个 $m$ 次 Plücker 单项式，按矩阵元素的单项式展开成系数矩阵，在 $\Q$ 上求秩。
+\begin{pythoncode}
+import itertools
+from sympy import symbols, Matrix, Poly, expand, prod, factorial, QQ
+from sympy.polys.matrices import DomainMatrix
+
+a = symbols('a0:10')
+M = Matrix(2, 5, a)                      # 一般 2 x 5 符号矩阵
+pairs = list(itertools.combinations(range(5), 2))
+p = {(i, j): expand(M[0, i]*M[1, j] - M[0, j]*M[1, i]) for i, j in pairs}
+
+# (a) 五个 Pluecker 关系 p(ij)p(kl) - p(ik)p(jl) + p(il)p(jk)
+for i, j, k, l in itertools.combinations(range(5), 4):
+    rel = expand(p[i, j]*p[k, l] - p[i, k]*p[j, l] + p[i, l]*p[j, k])
+    print("relation", (i+1, j+1, k+1, l+1), "->", rel)
+
+# (b) m 次 Pluecker 单项式在矩阵元素多项式中所张空间的维数
+def h(m):
+    polys = [Poly(prod([p[c] for c in cs]), *a)
+             for cs in itertools.combinations_with_replacement(pairs, m)]
+    mons = sorted({mm for Q in polys for mm in Q.monoms()})
+    col = {mm: s for s, mm in enumerate(mons)}
+    rows = []
+    for Q in polys:
+        r = [QQ(0)]*len(mons)
+        for mm, c in Q.terms():
+            r[col[mm]] = QQ(int(c))
+        rows.append(r)
+    D = DomainMatrix(rows, (len(polys), len(mons)), QQ)
+    return len(polys), D.rank()
+
+t = symbols('t')
+P = Poly((t+1)*(t+2)**2*(t+3)**2*(t+4)/144, t)
+for m in range(4):
+    nmon, r = h(m)
+    print("m =", m, "monomials:", nmon, "h(m) =", r, "formula:", P.eval(m))
+
+# 由 Hilbert 多项式读出维数与次数
+deg = P.degree()
+print("deg P =", deg, "LC =", P.LC(), "LC * deg! =", P.LC()*factorial(deg))
+\end{pythoncode}
+  \textbf{运行输出}：前五行依次为 \texttt{relation (1, 2, 3, 4) -> 0}、\texttt{relation (1, 2, 3, 5) -> 0}、\texttt{relation (1, 2, 4, 5) -> 0}、\texttt{relation (1, 3, 4, 5) -> 0}、\texttt{relation (2, 3, 4, 5) -> 0}；随后四行（如 \texttt{m = 3 monomials: 220 h(m) = 175 formula: 175}）汇总为下表；最后一行为 \texttt{deg P = 6 LC = 1/144 LC * deg! = 5}。
+  \begin{center}
+    \small
+    \begin{tabularx}{\linewidth}{>{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X}
+      \toprule
+      $m$ & 单项式个数 & $h(m)$ & 公式值 \\
+      \midrule
+      $0$ & $1$ & $1$ & $1$ \\
+      $1$ & $10$ & $10$ & $10$ \\
+      $2$ & $55$ & $50$ & $50$ \\
+      $3$ & $220$ & $175$ & $175$ \\
+      \bottomrule
+    \end{tabularx}
+  \end{center}
+
+  \textbf{解读。}(a) 五个关系展开后恒为零，故 $\Gr(2, 5)$ 的 Plücker 像落在它们的公共零点集中。每个关系只涉及第 $i, j, k, l$ 四列，它正是这四列构成的 $2 \times 4$ 子矩阵在定理~\ref{thm:ch12-gr24} 中的二次型 $q$。
+
+  (b) 令 $S = \Q[p_{ij}]$，$\Phi : S \to \Q[a_0, \dots, a_9]$ 把 $p_{ij}$ 送到对应子式，$I = \Ker\Phi$。$\Phi(S_m)$ 由 $2m$ 次齐次多项式组成，与习题 12.2(a) 同理，$I$ 是齐次理想且 $(S/I)_m \cong \Phi(S_m)$，其维数正是脚本计算的 $h(m)$。$h(1) = 10$ 说明 Plücker 像不含于任何超平面。由 $h(2) = 50$ 得 $\dim I_2 = 55 - 50 = 5$；五个关系分别含单项式 $p_{ij}p_{kl}$，而该单项式决定 $\{i, j, k, l\}$，故它们的单项式支集两两不交、线性无关，构成 $I_2$ 的一组基。
+
+  四个数值不足以确定一个 $6$ 次多项式，且 Hilbert 函数只在 $m \gg 0$ 时等于 Hilbert 多项式，所以下面的结论依赖题设的假定（该公式可由标准单项式理论按半标准 Young 表计数证明）。承认之，则 $\Gr(2, 5)$ 的 Hilbert 多项式为
+  \[
+    P(m) = \tfrac{1}{144}(m+1)(m+2)^2(m+3)^2(m+4) = \tfrac{1}{144}m^6 + \cdots .
+  \]
+  Plücker 像非空，由定理~\ref{thm:ch12-hilbert-dim}，$\dim \Gr(2, 5) = \deg P = 6$；首项系数 $\frac{1}{144} = \frac{e}{6!}$ 给出 $\deg \Gr(2, 5) = 720/144 = 5$，与输出 \texttt{LC * deg! = 5} 一致。另一方面，由命题~\ref{prop:ch12-pluecker}(2)，Plücker 像与每个 $D_+(p_J)$ 之交是 $\A^{r(n-r)}_k = \A^{2 \cdot 3}_k = \A^6_k$ 的同构像，维数同为 $6$。
+\end{solution}

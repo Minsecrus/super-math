@@ -1,0 +1,218 @@
+% ============================================================================
+% _sol_01.tex — 第 1 章《高等线性与多重线性代数》6 道习题完整参考解答
+% ============================================================================
+
+\section*{第 1 章}
+
+\begin{solution}[1.1]
+  \textbf{(a)} 由定理~\ref{thm:ch1-smith}，$A \sim B$ 当且仅当二者的不变因子组相同；由定理~\ref{thm:ch1-rational}，不变因子 $d_1 \mid \cdots \mid d_r$ 满足 $d_r = m$，$d_1 \cdots d_r = \chi$。所以相似矩阵的 $\chi$ 与 $m$ 相同。反之设 $n \le 3$，只需说明不变因子组由 $(\chi, m)$ 决定。令 $h = \chi/m = d_1 \cdots d_{r-1}$，则 $\deg h = n - \deg m \le n - 1 \le 2$，且每个 $d_i$（$i < r$）是 $m$ 的非常数因子。
+  \begin{itemize}[leftmargin=1.4em]
+    \item $\deg h = 0$：$r = 1$，不变因子组为 $(m)$。
+    \item $\deg h = 1$：$h$ 不能再分成两个非常数因子之积，故 $r = 2$，不变因子组为 $(h, m)$。
+    \item $\deg h = 2$：$\deg m = n - 2 \le 1$，于是 $\deg m = 1$，$n = 3$。$d_i$（$i < r$）是一次多项式 $m$ 的首一非常数因子，只能等于 $m$，次数相加得 $r - 1 = 2$，不变因子组为 $(m, m, m)$。
+  \end{itemize}
+  三种情形下不变因子组都只依赖于 $\chi$ 与 $m$，故 $A \sim B$。幂零矩阵满足 $\chi = x^n$（第~1.1.2 节），所以 $n \le 3$ 时两个幂零矩阵相似当且仅当最小多项式相同。
+
+  \textbf{(b)} 由定理~\ref{thm:ch1-nilpotent}，幂零 $N \in M_4(k)$ 相似于 $\operatorname{diag}(J_{m_1}(0), \dots, J_{m_r}(0))$，分拆 $m_1 \ge \dots \ge m_r$ 由 \eqref{eq:ch1-block-count} 唯一决定；而 \eqref{eq:ch1-block-count} 右端只涉及 $\dim\Ker N^j$，是相似不变量；反之每个分拆 $(m_1, \dots, m_r)$ 都由幂零矩阵 $\operatorname{diag}(J_{m_1}(0), \dots, J_{m_r}(0))$ 实现。故幂零相似类与 $4$ 的分拆一一对应。$J_m(0)$ 的秩为 $m - 1$，所以 $\rank N = \sum_i (m_i - 1) = 4 - r$。第 $i$ 块是循环子空间 $Z(v_i)$，$m_{N, v_i} = x^{m_i}$，由引理~\ref{lem:ch1-cyclic} 有 $V_N \cong \bigoplus_i k[x]/(x^{m_i})$；按 $x^{m_r} \mid \cdots \mid x^{m_1}$ 排列即为整除链，由定理~\ref{thm:ch1-rational} 的唯一性它就是不变因子组，且 $m_N = x^{m_1}$。列表如下（各类都有 $\chi = x^4$）：
+  \begin{center}
+    \begin{tabularx}{\linewidth}{@{}lccX@{}}
+      \toprule
+      分拆 & 秩 & $m_N$ & 不变因子组 \\
+      \midrule
+      $(4)$ & $3$ & $x^4$ & $(x^4)$ \\
+      $(3,1)$ & $2$ & $x^3$ & $(x, x^3)$ \\
+      $(2,2)$ & $2$ & $x^2$ & $(x^2, x^2)$ \\
+      $(2,1,1)$ & $1$ & $x^2$ & $(x, x, x^2)$ \\
+      $(1,1,1,1)$ & $0$ & $x$ & $(x, x, x, x)$ \\
+      \bottomrule
+    \end{tabularx}
+  \end{center}
+  分拆 $(2,2)$ 与 $(2,1,1)$ 的 $\chi$ 与 $m$ 相同，但秩分别为 $2$ 与 $1$，不相似；这正是 (a) 在 $n = 4$ 时失效的反例。另外 $(3,1)$ 与 $(2,2)$ 秩相同而 $m$ 不同，所以单独的秩也不够；从表中看出，$n = 4$ 的幂零情形中秩与 $m$ 合起来可以区分全部五类。
+\end{solution}
+
+\begin{solution}[1.2]
+  \textbf{(a)} $\beta$ 关于每个变元线性，且 $\tr(AB) = \tr(BA)$，故为对称双线性型。对任意 $A, B$ 有 $\tr(AB^{\mathsf T}) = \sum_{i,j} a_{ij}b_{ij}$。记 $\mathcal{S}$、$\mathcal{K}$ 为对称与反对称矩阵的子空间，$A = \tfrac12(A + A^{\mathsf T}) + \tfrac12(A - A^{\mathsf T})$ 给出 $M_n(\R) = \mathcal{S} \oplus \mathcal{K}$。对 $S \in \mathcal{S}$，$K \in \mathcal{K}$，$\tr(SK) = \tr\bigl((SK)^{\mathsf T}\bigr) = \tr(K^{\mathsf T}S^{\mathsf T}) = -\tr(KS) = -\tr(SK)$，故 $\beta(S, K) = 0$。又
+  \[
+    \beta(S, S') = \sum_{i,j} s_{ij}s'_{ij}, \qquad \beta(K, K') = -\sum_{i,j} k_{ij}k'_{ij}.
+  \]
+  在 $\mathcal{S}$ 中取基 $E_{ii}$（$1 \le i \le n$）与 $(E_{ij} + E_{ji})/\sqrt2$（$i < j$），在 $\mathcal{K}$ 中取基 $(E_{ij} - E_{ji})/\sqrt2$（$i < j$）。同一子空间中不同基元素的支撑不相交，每个基元素的元素平方和为 $1$，因此在合并的基下 $\beta$ 的 Gram 矩阵为 $\operatorname{diag}(I_{n(n+1)/2}, -I_{n(n-1)/2})$。其行列式非零，$\beta$ 非退化；由定理~\ref{thm:ch1-sylvester}，惯性指数为 $\bigl(\tfrac{n(n+1)}2, \tfrac{n(n-1)}2\bigr)$。例如 $n = 2$ 时 $\tr(A^2) = a_{11}^2 + a_{22}^2 + \tfrac12(a_{12} + a_{21})^2 - \tfrac12(a_{12} - a_{21})^2$，惯性指数为 $(3, 1)$。
+
+  \textbf{(b)} 对 $\alpha = u + v\sqrt d$（$u, v \in \Q$）有 $\Tr_{K/\Q}(\alpha) = 2u$。于是 $\Tr(1) = 2$，$\Tr(\sqrt d) = 0$，$\Tr(\sqrt d \cdot \sqrt d) = \Tr(d) = 2d$，迹型在基 $1, \sqrt d$ 下的 Gram 矩阵为 $\operatorname{diag}(2, 2d)$，即迹型 $\cong \langle 2, 2d\rangle$。$d \ne 0$ 故非退化，判别式 $4d \equiv d \pmod{\Q^{\times 2}}$。扩张到 $\R$ 后 $\langle 2, 2d\rangle \cong \langle 1, \sgn d\rangle$：$d > 0$ 时惯性指数为 $(2, 0)$，$d < 0$ 时为 $(1, 1)$。
+
+  范数型 $\langle 1, -d\rangle$（例~\ref{ex:ch1-forms-universes}）的判别式为 $-d$，$d > 0$ 时惯性指数为 $(1, 1)$，$d < 0$ 时为 $(2, 0)$，与迹型恰好相反。由于 $-1$ 不是 $\Q$ 中的平方，判别式类 $d$ 与 $-d$ 不同，两型在 $\Q$ 上不等距。二者的关系如下：记 $\sigma$ 为共轭 $\sqrt d \mapsto -\sqrt d$，$\Nm(\alpha) = \alpha\sigma(\alpha)$ 对应的对称双线性型是 $\beta_{\Nm}(\alpha, \gamma) = \tfrac12\Tr\bigl(\alpha\sigma(\gamma)\bigr)$（它对称，且 $\beta_{\Nm}(\alpha, \alpha) = \tfrac12\Tr(\Nm\alpha) = \Nm\alpha$），所以 $\Tr(\alpha\gamma) = 2\beta_{\Nm}(\alpha, \sigma(\gamma))$；$\sigma$ 在基 $1, \sqrt d$ 下的矩阵为 $\operatorname{diag}(1, -1)$，于是迹型的 Gram 矩阵为 $2\operatorname{diag}(1, -d)\operatorname{diag}(1, -1) = \operatorname{diag}(2, 2d)$。迹型的实惯性指数还可以从例~\ref{ex:ch1-tensor-examples}(2) 读出：$d > 0$ 时 $K \otimes_\Q \R \cong \R \times \R$，迹型为 $\langle 1, 1\rangle$；$d < 0$ 时 $K \otimes_\Q \R \cong \C$，$\Tr_{\C/\R}\bigl((a + bi)^2\bigr) = 2a^2 - 2b^2$，惯性指数为 $(1, 1)$。因此迹型的惯性指数区分实二次域与虚二次域。
+\end{solution}
+
+\begin{solution}[1.3]
+  记 $g = x^2 + 1$，$f = g^2 = x^4 + 2x^2 + 1$。$g$ 在 $\Q$ 中无根（$-1$ 不是有理数的平方），次数为 $2$，故在 $\Q[x]$ 中不可约。
+
+  \textbf{(a)} $B = C(f)$，
+  \[
+    xI - B = \begin{pmatrix} x & 0 & 0 & 1 \\ -1 & x & 0 & 0 \\ 0 & -1 & x & 2 \\ 0 & 0 & -1 & x \end{pmatrix}.
+  \]
+  删去第 $1$ 行与第 $4$ 列所得 $3$ 阶子式是对角元为 $-1$ 的上三角阵的行列式 $-1$，故 $D_3(B) = 1$，从而 $D_1 = D_2 = D_3 = 1$；由引理~\ref{lem:ch1-cyclic}，$D_4 = \det(xI - B) = f$。由定理~\ref{thm:ch1-smith}，$B$ 的不变因子组为 $(g^2)$，初等因子为 $g^2$。
+
+  $xI - A = \operatorname{diag}(M, M)$，$M = \begin{psmallmatrix} x & 1 \\ -1 & x \end{psmallmatrix}$，$\det M = g$。$M$ 有元素 $1$，故 $D_1 = 1$；取第 $1, 3$ 行与第 $2, 4$ 列得子式 $\det I_2 = 1$，故 $D_2 = 1$。对 $3$ 阶子式，设所取的行在两块中各有 $a$、$3 - a$ 个，列各有 $b$、$3 - b$ 个。若 $a \ne b$，不妨 $a > b$，则来自第一块的 $a$ 行只在第一块的 $b$ 列中有非零元，秩至多 $b < a$，子式为 $0$；若 $a = b \in \{1, 2\}$，子式等于 $\det M = g$ 与 $M$ 的某个元素之积。$M$ 的元素有 $1$，故 $D_3 = g$，又 $D_4 = g^2$。于是 $D_j/D_{j-1} = 1, 1, g, g$，$A$ 的不变因子组为 $(g, g)$，初等因子为 $g, g$。
+
+  二者 $\chi = g^2$ 相同，但不变因子组不同，由定理~\ref{thm:ch1-smith} 不相似；等价地，$m_A = g$（$A^2 = -I$）而 $m_B = g^2$。
+
+  \textbf{(b)} 在 $\C[x]$ 中 $g = (x - i)(x + i)$。行列式因子在扩域后不变（推论~\ref{cor:ch1-descent} 的证明），故在 $\C$ 上 $A$ 的初等因子为 $x - i, x - i, x + i, x + i$，$B$ 的初等因子为 $(x - i)^2, (x + i)^2$。由注~\ref{rem:ch1-mutual}，
+  \[
+    A \sim_\C \operatorname{diag}(i, i, -i, -i), \qquad B \sim_\C \operatorname{diag}(J_2(i), J_2(-i)).
+  \]
+  $A$ 在 $\C$ 上可对角化而 $B$ 不能，Jordan 型不同，二者在 $\C$ 上也不相似。推论~\ref{cor:ch1-descent}(2) 说明这不是巧合：在 $\C$ 上相似必在 $\Q$ 上相似，所以 $\Q$ 上的两个相似类在扩域后不会合并。另外，两个矩阵中特征值 $i$ 与 $-i$ 的 Jordan 块大小相同：对实矩阵，复共轭把 $\Ker(A - i)^j$ 共轭线性地双射到 $\Ker(A + i)^j$，由定理~\ref{thm:ch1-jordan} 的计数公式即得。
+
+  \textbf{(c)} 令 $K = \Q(i)$，$\chi_B = (x - i)^2(x + i)^2$ 在 $K$ 上分裂。在 $K$ 上应用定理~\ref{thm:ch1-jordan-chevalley}，得 $S_K, N_K \in M_4(K)$，$S_K$ 在 $K$ 上可对角化，$N_K$ 幂零，二者交换且 $B = S_K + N_K$。把它们看作复矩阵，这些性质仍成立，由 $\C$ 上分解的唯一性，$S = S_K$，$N = N_K$，矩阵元属于 $\Q(i)$。
+
+  对复矩阵 $X$ 记 $\bar X$ 为逐元复共轭，则 $\overline{XY} = \bar X\bar Y$，$\overline{X + Y} = \bar X + \bar Y$。若 $S = PDP^{-1}$，$D$ 对角，则 $\bar S = \bar P\bar D\bar P^{-1}$ 可对角化；$\bar N^m = \overline{N^m} = 0$；$\bar S\bar N = \bar N\bar S$；$\bar S + \bar N = \bar B = B$。由唯一性 $\bar S = S$，$\bar N = N$。$\Q(i)$ 中被共轭固定的元素 $u + vi$ 满足 $v = 0$，故 $S, N \in M_4(\Q)$。
+
+  若 $N = 0$，则 $B = S$ 在 $\C$ 上可对角化，由推论~\ref{cor:ch1-diagonalizable}，$m_B$ 无重根，与 $m_B = (x - i)^2(x + i)^2$ 矛盾，故 $N \ne 0$。由定理~\ref{thm:ch1-jordan-chevalley} 的证明，$N$ 在 $G(\pm i, B)$ 上等于 $B \mp i$；由定理~\ref{thm:ch1-primary}(2)，$B$ 在 $G(\pm i, B)$ 上的最小多项式为 $(x \mp i)^2$，所以 $N^2$ 在两个广义特征空间上都为 $0$，而 $\C^4$ 是二者的直和，故 $N^2 = 0$。
+
+  也可以显式写出分解：令 $s(x) = \tfrac12(3x + x^3)$，则 $s(\pm i) = \pm i$，$s'(x) = \tfrac32(1 + x^2)$ 在 $\pm i$ 处为 $0$，故 $(x \mp i)^2 \mid s(x) \mp i$，$s(B)$ 在 $G(\pm i, B)$ 上等于 $\pm i$。于是 $S = \tfrac12(3B + B^3)$，$N = B - S = -\tfrac12 B(B^2 + I)$，
+  \[
+    N = \frac12\begin{pmatrix} 0 & 1 & 0 & -1 \\ -1 & 0 & 1 & 0 \\ 0 & 1 & 0 & -1 \\ -1 & 0 & 1 & 0 \end{pmatrix},
+  \]
+  确为有理矩阵，$N \ne 0$，且由定理~\ref{thm:ch1-cayley-hamilton}，$N^2 = \tfrac14 B^2 f(B) = 0$。
+\end{solution}
+
+\begin{solution}[1.4]
+  对二维型 $\langle a, b\rangle$ 与 $A$ 中元素 $E_1, E_2$，若 $E_1^2 = a$，$E_2^2 = b$，$E_1E_2 = -E_2E_1$，则对 $v = s e_1 + t e_2$，
+  \[
+    (sE_1 + tE_2)^2 = s^2a + t^2b + st(E_1E_2 + E_2E_1) = q(v),
+  \]
+  由定义~\ref{def:ch1-clifford} 的泛性质得代数同态 $\Phi\colon \Cliff(k^2, \langle a, b\rangle) \to A$，$e_i \mapsto E_i$。
+
+  \textbf{(a)} 对 $x^2 + y^2 = \langle 1, 1\rangle$，取 $E_1 = \begin{psmallmatrix} 1 & 0 \\ 0 & -1 \end{psmallmatrix}$，$E_2 = \begin{psmallmatrix} 0 & 1 \\ 1 & 0 \end{psmallmatrix}$；对 $x^2 - y^2 = \langle 1, -1\rangle$，取同一个 $E_1$ 与 $E_2' = \begin{psmallmatrix} 0 & 1 \\ -1 & 0 \end{psmallmatrix}$。直接计算得 $E_1^2 = E_2^2 = I$，$E_2'^2 = -I$，$E_1E_2 = E_2' = -E_2E_1$，$E_1E_2' = E_2 = -E_2'E_1$。两种情形下 $\Phi$ 的像都含 $I, E_1, E_2, E_2'$，而
+  \[
+    E_{11} = \tfrac12(I + E_1), \quad E_{22} = \tfrac12(I - E_1), \quad E_{12} = \tfrac12(E_2 + E_2'), \quad E_{21} = \tfrac12(E_2 - E_2'),
+  \]
+  故 $\Phi$ 满射到 $M_2(\R)$。由定理~\ref{thm:ch1-clifford-basis}，两个 Clifford 代数的维数都是 $4 = \dim M_2(\R)$，所以 $\Phi$ 是同构。$\Cliff(\R^2, -x^2 - y^2) \cong \mathbb{H}$ 即例~\ref{ex:ch1-clifford-small}(2)。对 $h = u + v\mathbf{i} + w\mathbf{j} + z\mathbf{k}$，令 $\bar h = u - v\mathbf{i} - w\mathbf{j} - z\mathbf{k}$。由 $\mathbf{i}^2 = \mathbf{j}^2 = \mathbf{k}^2 = -1$ 及 $\mathbf{i}, \mathbf{j}, \mathbf{k}$ 两两反交换，$h\bar h$ 中的交叉项两两相消，$h\bar h = u^2 + v^2 + w^2 + z^2$，它在 $h \ne 0$ 时为正实数，故 $h^{-1} = \bar h/(h\bar h)$，$\mathbb{H}$ 是可除代数。$M_2(\R)$ 中 $E_{11}E_{22} = 0$，有零因子，所以前两个代数不同构于 $\mathbb{H}$。
+
+  判别式在 $\R^\times/\R^{\times 2} = \{\pm 1\}$ 中取值：$\disc\langle 1, 1\rangle = \disc\langle -1, -1\rangle = 1$，$\disc\langle 1, -1\rangle = -1$。于是 $\langle 1, 1\rangle$ 与 $\langle -1, -1\rangle$ 判别式相同而 Clifford 代数不同构，$\langle 1, 1\rangle$ 与 $\langle 1, -1\rangle$ 判别式不同而 Clifford 代数同构。可见 Clifford 代数与判别式互不决定。二元型 $\langle a, b\rangle$ 的 Clifford 代数是四元数代数 $(a, b)$（例~\ref{ex:ch1-clifford-small}(3)）；$\R$ 上 $\langle a, b\rangle \cong \langle \sgn a, \sgn b\rangle$，由以上计算，$(a, b)_\R \cong \mathbb{H}$ 当且仅当 $a, b$ 都为负，否则 $(a, b)_\R \cong M_2(\R)$。这一信息由本章不变量账本中的 Hasse 不变量记录，而不由判别式记录。
+
+  \textbf{(b)} 由定理~\ref{thm:ch1-clifford-basis}，$1, e_1, e_2, e_1e_2$ 是 $\Cliff(k^2, \langle a, b\rangle)$ 的基，偶部分 $\Cliff^0 = k \oplus k\,e_1e_2$ 是二维的，且 $(e_1e_2)^2 = -e_1^2e_2^2 = -ab$。代数同态 $k[t] \to \Cliff^0$，$t \mapsto e_1e_2$ 是满射，其核含 $t^2 + ab$；$k[t]/(t^2 + ab)$ 与 $\Cliff^0$ 都是二维的，故 $\Cliff^0 \cong k[t]/(t^2 + ab)$。
+
+  若 $-ab$ 不是平方，则对 $(u, v) \ne (0, 0)$，$(u + vt)(u - vt) = u^2 + ab v^2 \ne 0$（$v \ne 0$ 时否则 $-ab = (u/v)^2$；$v = 0$ 时它等于 $u^2 \ne 0$），于是 $u + vt$ 可逆，$k[t]/(t^2 + ab)$ 是域。若 $-ab = c^2$，则 $c \ne 0$，$(t - c)(t + c) = t^2 + ab = 0$，而 $t \pm c \ne 0$，有零因子，不是域。另一方面，若 $ay_1^2 + by_2^2 = 0$ 且 $(y_1, y_2) \ne (0, 0)$，则 $y_1, y_2$ 都非零（$a, b \ne 0$），$-ab = a^2(y_1/y_2)^2$ 是平方；反之若 $-ab = c^2$，则 $a c^2 + b a^2 = a(c^2 + ab) = 0$，$(c, a)$ 是非零迷向向量。所以 $\langle a, b\rangle$ 各向异性当且仅当 $-ab$ 不是平方，当且仅当 $\Cliff^0$ 是域。对照 (a)：$\langle 1, 1\rangle$ 与 $\langle -1, -1\rangle$ 的偶部分为 $\R[t]/(t^2 + 1) \cong \C$，$\langle 1, -1\rangle$ 的偶部分为 $\R[t]/(t^2 - 1) \cong \R \times \R$，后者对应的型是双曲平面。
+\end{solution}
+
+\begin{solution}[1.5]
+  \textbf{(a)} 若 $AB = BA$，归纳得 $A^jB = BA^j$，从而 $f(A)B = Bf(A)$ 对一切 $f \in k[x]$ 成立，即 $B(f \cdot v) = f \cdot Bv$，$B$ 是 $V_A$ 的 $k[x]$-模自同态；反之 $k[x]$-线性映射与 $x$ 的作用即 $A$ 交换（定义~\ref{def:ch1-invariant}）。故 $\mathcal{C}(A) = \End_{k[x]}(V_A)$ 作为 $\End_k(V)$ 的子代数相等。
+
+  设 $a, b \in k[x]$ 非零。$\varphi \mapsto \varphi(\bar 1)$ 把 $\Hom_{k[x]}(k[x]/(a), M)$ 同构地映到 $\{u \in M : au = 0\}$：$\varphi$ 由 $\varphi(\bar 1)$ 决定，而 $\bar h \mapsto hu$ 良定当且仅当 $au = 0$。取 $M = k[x]/(b)$，令 $g = \gcd(a, b)$，$a = ga'$，$b = gb'$，$\gcd(a', b') = 1$。对 $u \in k[x]$，
+  \[
+    b \mid au \iff b' \mid a'u \iff b' \mid u,
+  \]
+  故被 $a$ 零化的元素构成 $(b')/(b)$。映射 $k[x] \to (b')/(b)$，$w \mapsto \overline{b'w}$ 是满的 $k[x]$-线性映射，其核为 $\{w : gb' \mid b'w\} = (g)$。所以 $\Hom_{k[x]}(k[x]/(a), k[x]/(b)) \cong k[x]/(\gcd(a, b))$，其 $k$-维数为 $\deg\gcd(a, b)$。
+
+  \textbf{(b)} 由定理~\ref{thm:ch1-rational}，$V_A \cong \bigoplus_{i=1}^r M_i$，$M_i = k[x]/(d_i)$。记 $\iota_i, \pi_i$ 为第 $i$ 个直和项的嵌入与投影，则 $\varphi \mapsto (\pi_i\varphi\iota_j)_{i,j}$ 是 $k$-线性同构 $\End_{k[x]}(V_A) \to \bigoplus_{i,j}\Hom_{k[x]}(M_j, M_i)$，逆映射为 $(\varphi_{ij}) \mapsto \sum_{i,j}\iota_i\varphi_{ij}\pi_j$。$i \le j$ 时 $d_i \mid d_j$，故 $\gcd(d_i, d_j) = d_{\min(i,j)}$。由 (a)，
+  \[
+    \dim_k\mathcal{C}(A) = \sum_{i,j=1}^r \deg d_{\min(i,j)}.
+  \]
+  满足 $\min(i, j) = m$ 的有序对 $(i, j)$ 的个数为 $(r - m + 1)^2 - (r - m)^2 = 2r - 2m + 1$，代入即得所证公式。
+
+  \textbf{(c)} 由 $\chi_A = d_1 \cdots d_r$ 得 $n = \sum_i \deg d_i$，于是
+  \[
+    \dim_k\mathcal{C}(A) - n = \sum_{i=1}^r 2(r - i)\deg d_i \ge 0.
+  \]
+  不变因子非常数，故等号成立当且仅当 $i < r$ 的项不存在，即 $r = 1$。$r = 1$ 时 $m_A = d_1 = \chi_A$；反之若 $m_A = \chi_A$，则 $d_1 \cdots d_{r-1} = \chi_A/m_A = 1$，只能 $r = 1$。最后，$k[A] \subseteq \mathcal{C}(A)$ 且 $\dim_k k[A] = \deg m_A$（定义~\ref{def:ch1-minpoly}）。若 $r = 1$，则 $\dim\mathcal{C}(A) = n = \deg m_A = \dim k[A]$，故 $\mathcal{C}(A) = k[A]$。若 $\mathcal{C}(A) = k[A]$，则由定理~\ref{thm:ch1-cayley-hamilton}，$\deg m_A = \dim\mathcal{C}(A) \ge n \ge \deg m_A$，于是 $\dim\mathcal{C}(A) = n$，$r = 1$。
+
+  例：$A = \lambda I_n$ 时 $r = n$，$\deg d_i = 1$，公式给出 $\sum_{i=1}^n (2n - 2i + 1) = n^2$，与 $\mathcal{C}(A) = M_n(k)$ 一致。第~1.1 节误区盒中的 $N_1$（不变因子 $(x^2, x^2)$）与 $N_2$（不变因子 $(x, x, x^2)$）分别有 $\dim\mathcal{C} = 3 \cdot 2 + 1 \cdot 2 = 8$ 与 $5 + 3 + 2 = 10$，这也区分了二者。
+\end{solution}
+
+\begin{solution}[1.6]
+  脚本如下。$P$ 为行列式 $1$ 的整数矩阵，故 $A = PJP^{-1}$ 是整数矩阵；(b) 中二次型 $\sum_{i<j} x_ix_j$ 的 Gram 矩阵为 $G = \tfrac12(\mathbf{1}\mathbf{1}^{\mathsf T} - I)$（约定 $q(v) = \beta(v, v)$），合同对角化沿用第~\ref{sec:ch1-mirror} 节的对称初等变换。
+\begin{pythoncode}
+from itertools import combinations
+from sympy import (Matrix, symbols, eye, diag, gcd, factor, Poly,
+                   Rational, ones, zeros, I, re, im, QQ)
+from sympy.matrices.normalforms import invariant_factors
+
+x = symbols('x')
+def peval(f, M):  # Horner 法求 f(M)
+    R = zeros(M.rows)
+    for c in Poly(f, x).all_coeffs():
+        R = R * M + c * eye(M.rows)
+    return R
+# (a) J = J3(1) + J1(1) + J1(-1)
+J = diag(Matrix([[1, 1, 0], [0, 1, 1], [0, 0, 1]]), 1, -1)
+P = Matrix([[1, 1, 0, 0, 0], [0, 1, 1, 0, 0], [0, 0, 1, 1, 0],
+            [0, 0, 0, 1, 1], [1, 1, 0, 0, 1]])
+A = P * J * P.inv()
+C = x * eye(5) - A
+D = [Poly(1, x)]
+for k in range(1, 6):
+    g = 0
+    for r in combinations(range(5), k):
+        for c in combinations(range(5), k):
+            g = gcd(g, C.extract(list(r), list(c)).det())
+    D.append(Poly(g, x).monic())
+print("det P =", P.det(), " A =", A.tolist())
+print("D_k:", [factor(d.as_expr()) for d in D[1:]])
+print("D_k/D_(k-1):",
+      [factor(D[k].quo(D[k - 1]).as_expr()) for k in range(1, 6)])
+inv = invariant_factors(C, domain=QQ[x])
+print("Smith:", [factor(f.as_expr()) for f in inv])
+dr = D[5].quo(D[4]).as_expr()
+print("d_r(A) = 0:", peval(dr, A) == zeros(5))
+props = [(x - 1)**a * (x + 1)**b for a in range(4) for b in range(2)
+         if (a, b) != (3, 1)]
+print("proper divisors killing A:",
+      [f for f in props if peval(f, A) == zeros(5)])
+print("Jordan:", A.jordan_form()[1].tolist())
+# (b) 全体交叉项之和这一二次型的合同对角化
+def congruence_diag(S):
+    S, n = Matrix(S), S.rows
+    E = eye(n)
+    for i in range(n):
+        if S[i, i] == 0:
+            j = next((j for j in range(i + 1, n)
+                      if S[i, j] != 0), None)
+            if j is None:
+                continue
+            if S[j, j] != 0:
+                S.row_swap(i, j); S.col_swap(i, j)
+                E.col_swap(i, j)
+            else:
+                S[:, i] += S[:, j]; S[i, :] += S[j, :]
+                E[:, i] += E[:, j]
+        for j in range(i + 1, n):
+            t = S[j, i] / S[i, i]
+            S[:, j] -= t * S[:, i]; S[j, :] -= t * S[i, :]
+            E[:, j] -= t * E[:, i]
+    return S, E
+for n in range(2, 9):
+    G = (ones(n, n) - eye(n)) * Rational(1, 2)
+    S, E = congruence_diag(G)
+    d = [S[i, i] for i in range(n)]
+    ok = E.T * G * E == diag(*d) and E.det() != 0
+    p, s = sum(1 for t in d if t > 0), sum(1 for t in d if t < 0)
+    print(n, ok, (p, s), d if n <= 4 else "")
+# (c) Pauli 矩阵与 Clifford 代数
+sg = [Matrix([[0, 1], [1, 0]]), Matrix([[0, -I], [I, 0]]),
+      Matrix([[1, 0], [0, -1]])]
+print("anticomm:", all(sg[i] * sg[j] + sg[j] * sg[i]
+      == 2 * (1 if i == j else 0) * eye(2)
+      for i in range(3) for j in range(3)))
+prods = [eye(2)]
+for k in (1, 2, 3):
+    for T in combinations(range(3), k):
+        M = eye(2)
+        for t in T:
+            M = M * sg[t]
+        prods.append(M)
+R8 = Matrix([[f(z) for z in M for f in (re, im)] for M in prods])
+print("rank over R:", R8.rank(), " s1 s2 s3 =", prods[7].tolist())
+\end{pythoncode}
+
+  \textbf{运行结果}（节选）：
+  \begin{itemize}[leftmargin=1.4em]
+    \item (a) \texttt{det P = 1}，\texttt{A = [[1, 1, 0, 0, 0], [-1, 1, 1, -1, 1], [0, 0, 1, 0, 0], [2, 0, 0, 1, -2], [2, 1, 0, 0, -1]]}；行列式因子 \texttt{[1, 1, 1, x - 1, (x - 1)**4*(x + 1)]}；$D_k/D_{k-1}$ 与 Smith 型都给出 \texttt{[1, 1, 1, x - 1, (x - 1)**3*(x + 1)]}；\texttt{d\_r(A) = 0: True}；\texttt{proper divisors killing A: []}；Jordan 型为 \texttt{[[-1, 0, 0, 0, 0], [0, 1, 1, 0, 0], [0, 0, 1, 1, 0], [0, 0, 0, 1, 0], [0, 0, 0, 0, 1]]}。
+    \item (b) 对 $n = 2, \dots, 8$ 每行都是 \texttt{True}，惯性指数依次为 \texttt{(1, 1)}、\texttt{(1, 2)}、……、\texttt{(1, 7)}；$n = 2, 3, 4$ 时对角元为 \texttt{[1, -1/4]}、\texttt{[1, -1/4, -1]}、\texttt{[1, -1/4, -1, -3/4]}。
+    \item (c) \texttt{anticomm: True}，\texttt{rank over R: 8}，\texttt{s1 s2 s3 = [[I, 0], [0, I]]}。
+  \end{itemize}
+
+  \textbf{解读 (a)}。$J$ 的初等因子为 $(x - 1)^3, x - 1, x + 1$，按“每个不可约因子取最高幂组成 $d_r$，余下的再组成 $d_{r-1}$”得不变因子 $d_1 = x - 1$，$d_2 = (x - 1)^3(x + 1)$，与两种算法的输出一致（定理~\ref{thm:ch1-smith}），且 $d_1d_2 = (x-1)^4(x+1) = D_5 = \chi_A$。$d_2(A) = 0$，而 $d_2$ 的 $7$ 个首一真因子 $(x-1)^a(x+1)^b$ 都不零化 $A$，这验证了 $m_A = d_r$（定理~\ref{thm:ch1-rational}）。\texttt{jordan\_form} 给出的块 $J_1(-1), J_3(1), J_1(1)$ 与三个初等因子一一对应，只是排列次序不同。
+
+  \textbf{解读 (b)}。数据提示：$n \ge 2$ 时 $q_n = \sum_{i<j}x_ix_j$ 在 $\R$ 上的惯性指数为 $(1, n - 1)$，且 $q_n$ 非退化。证明：$2q_n(x) = \bigl(\sum_i x_i\bigr)^2 - \sum_i x_i^2$。在 $n - 1$ 维超平面 $H = \{\sum_i x_i = 0\}$ 上 $q_n = -\tfrac12\sum_i x_i^2$，负定，由定理~\ref{thm:ch1-sylvester} 中 $s$ 的刻画得 $s \ge n - 1$；又 $q_n(1, \dots, 1) = n(n - 1)/2 > 0$，故 $p \ge 1$。由 $p + s + z = n$ 得 $p = 1$，$s = n - 1$，$z = 0$。由于 $E^{\mathsf T}GE$ 是以输出各数为对角元的对角阵，且 $\det E = \pm 1$（$E$ 由单位阵经列互换与“把一列的倍数加到另一列”得到），输出的对角元之积等于 $\det G$，例如 $n = 4$ 时为 $1 \cdot (-\tfrac14)(-1)(-\tfrac34) = -\tfrac{3}{16}$。
+
+  \textbf{解读 (c)}。$\R$-线性映射 $f\colon \R^3 \to M_2(\C)$，$e_j \mapsto \sigma_j$，由反交换关系满足 $f(v)^2 = \sum_j x_j^2\sigma_j^2 + \sum_{i<j}x_ix_j(\sigma_i\sigma_j + \sigma_j\sigma_i) = (x_1^2 + x_2^2 + x_3^2)I$。把 $M_2(\C)$ 看作 $8$ 维 $\R$-代数，由定义~\ref{def:ch1-clifford} 的泛性质得 $\R$-代数同态 $\Phi\colon \Cliff(\R^3, x^2 + y^2 + z^2) \to M_2(\C)$，$\Phi(e_I) = \sigma_I$。秩为 $8$ 说明 $8$ 个 $\sigma_I$ 在 $\R$ 上张成 $M_2(\C)$，$\Phi$ 满射；由定理~\ref{thm:ch1-clifford-basis}，$\dim_\R\Cliff(\R^3, x^2 + y^2 + z^2) = 2^3 = 8$，故 $\Phi$ 是同构。输出 $\sigma_1\sigma_2\sigma_3 = iI$ 说明：$e_1e_2e_3$ 与每个 $e_j$ 交换（与 $e_j$ 交换位置需越过另两个因子，符号为 $+$），因而属于中心，它在同构下对应 $M_2(\C)$ 的中心 $\C I$ 中的 $iI$。
+\end{solution}

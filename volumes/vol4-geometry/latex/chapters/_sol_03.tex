@@ -1,0 +1,153 @@
+\section*{第 3 章}
+
+\begin{solution}[3.1]
+记 $\alpha = P\,\dd x + Q\,\dd y + R\,\dd z$，其中 $P = y^2 z + x$，$Q = 2xyz - z^3$，$R = xy^2 - 3yz^2 + 2z$。按外微分局部公式~\eqref{eq:ch3-d-local} 逐项求偏导：
+\begin{align*}
+  \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} &= 2yz - 2yz = 0, \\
+  \frac{\partial R}{\partial y} - \frac{\partial Q}{\partial z} &= (2xy - 3z^2) - (2xy - 3z^2) = 0, \\
+  \frac{\partial P}{\partial z} - \frac{\partial R}{\partial x} &= y^2 - y^2 = 0.
+\end{align*}
+因此 $\dd\alpha = 0$，显然亦有 $\dd^2\alpha = \dd(0) = 0$。因 $\R^3$ 是星形区域，由 Poincar\'e 引理（推论~\ref{cor:ch3-poincare}）知闭形式 $\alpha$ 必恰当。逐次积分求势函数 $f$：由 $\partial_x f = y^2 z + x$ 得 $f(x,y,z) = xy^2 z + \frac{1}{2}x^2 + g(y,z)$；代入 $\partial_y f = 2xyz + \partial_y g = 2xyz - z^3$ 得 $\partial_y g = -z^3$，故 $g(y,z) = -yz^3 + h(z)$；最后由 $\partial_z f = xy^2 - 3yz^2 + h'(z) = R$ 得 $h'(z) = 2z$，即 $h(z) = z^2 + C$。综上，
+\[
+  f(x,y,z) = xy^2 z + \frac{1}{2}x^2 - yz^3 + z^2 + C \quad (C \in \R)
+\]
+满足 $\dd f = \alpha$。
+\end{solution}
+
+\begin{solution}[3.2]
+(a) 直接外微分得
+\[
+  \dd\omega = \dd x \wedge \dd y \wedge \dd z + \dd y \wedge \dd z \wedge \dd x + \dd z \wedge \dd x \wedge \dd y = 3\,\dd x \wedge \dd y \wedge \dd z.
+\]
+利用内积的反导子律 $\iota_X(\dd y\wedge\dd z) = y\,\dd z - z\,\dd y$ 等，算得
+\begin{align*}
+  \iota_X\omega &= x(y\,\dd z - z\,\dd y) + y(z\,\dd x - x\,\dd z) + z(x\,\dd y - y\,\dd x) = 0.
+\end{align*}
+再算 $\iota_X\dd\omega = 3\,\iota_X(\dd x\wedge\dd y\wedge\dd z) = 3(x\,\dd y\wedge\dd z + y\,\dd z\wedge\dd x + z\,\dd x\wedge\dd y) = 3\omega$。另一方面，$X$ 生成的全局伸缩流为 $\phi_t(x,y,z) = (e^t x, e^t y, e^t z)$，拉回给出 $\phi_t^*\omega = e^{3t}\omega$，在 $t=0$ 处求导得 $\LieL_X\omega = 3\omega$。于是 $\dd(\iota_X\omega) + \iota_X(\dd\omega) = 0 + 3\omega = \LieL_X\omega$，Cartan 魔术公式得证。
+
+(b) 在 (a) 中已算出 $\iota_X(\dd x\wedge\dd y\wedge\dd z) = \omega$。在单位球面 $S^2$ 上任意点 $p$，径向向量 $X_p$ 是 $S^2$ 的单位外法向；若 $(v_1, v_2)$ 是 $T_p S^2$ 的正定向标准正交基，则 $(X_p, v_1, v_2)$ 是 $\R^3$ 的正定向标准正交基，故 $(i^*\omega)_p(v_1, v_2) = (\dd x\wedge\dd y\wedge\dd z)(X_p, v_1, v_2) = 1 > 0$，证明 $i^*\omega$ 是 $S^2$ 上处处非零的面积形式。由广义 Stokes 定理（定理~\ref{thm:ch3-stokes}）应用于单位实心球 $B^3$，有
+\[
+  \int_{S^2} i^*\omega = \int_{B^3} \dd\omega = 3 \int_{B^3} \dd x\wedge\dd y\wedge\dd z = 3 \cdot \frac{4\pi}{3} = 4\pi.
+\]
+\end{solution}
+
+\begin{solution}[3.3]
+(a) 写矩阵元素 $A = (A^i{}_j), B = (B^j{}_k)$，由标量形式的分级交换律得
+\begin{align*}
+  \tr(A \wedge B) &= \sum_{i,j} A^i{}_j \wedge B^j{}_i = \sum_{i,j} (-1)^{pq} B^j{}_i \wedge A^i{}_j = (-1)^{pq}\tr(B \wedge A).
+\end{align*}
+特别地，对偶数个 $1$-形式的楔积，如 $\tr(\theta^{\wedge 4}) = \tr(\theta \wedge \theta^{\wedge 3}) = (-1)^{1 \cdot 3}\tr(\theta^{\wedge 3}\wedge\theta) = -\tr(\theta^{\wedge 4})$，故 $\tr(\theta^{\wedge 4}) = 0$。
+
+(b) 因 $\tr$ 为常系数线性泛函，与 $\dd$ 交换。利用分级 Leibniz 律与 Maurer--Cartan 方程 $\dd\theta = -\theta \wedge \theta$，得
+\begin{align*}
+  \dd\eta &= \tr\bigl(\dd\theta \wedge \theta \wedge \theta - \theta \wedge \dd\theta \wedge \theta + \theta \wedge \theta \wedge \dd\theta\bigr) \\
+  &= \tr\bigl(-\theta^{\wedge 4} + \theta^{\wedge 4} - \theta^{\wedge 4}\bigr) = -\tr(\theta^{\wedge 4}) = 0.
+\end{align*}
+
+(c) 对 $G = \SU(2)$，取李代数 $\fsu(2)$ 的基 $E_1 = \frac{1}{2}\begin{pmatrix} i & 0 \\ 0 & -i \end{pmatrix}$，$E_2 = \frac{1}{2}\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$，$E_3 = \frac{1}{2}\begin{pmatrix} 0 & i \\ i & 0 \end{pmatrix}$，它们满足 $E_1 E_2 = \frac{1}{2}E_3$（循环轮换）及 $E_k^2 = -\frac{1}{4}I$，故 $\tr(E_1 E_2 E_3) = \frac{1}{2}\tr(E_3^2) = -\frac{1}{4}$。在单位元 $e$ 处，由 $\theta_e(E_a) = E_a$ 及 $3$-形式楔积定义（对 $S_3$ 中 6 个置换按符号求和），有
+\[
+  \eta_e(E_1, E_2, E_3) = \sum_{\sigma \in S_3}\sgn(\sigma)\,\tr(E_{\sigma(1)}E_{\sigma(2)}E_{\sigma(3)}).
+\]
+每个偶置换给出 $-\frac{1}{4}$，每个奇置换给出 $+\frac{1}{4}$（因 $E_a E_b = -E_b E_a$ 对 $a \neq b$），故 $\eta_e(E_1, E_2, E_3) = 3(-\frac{1}{4}) - 3(\frac{1}{4}) = -\frac{3}{2} \neq 0$。因为 $\eta$ 左不变，所以 $\eta$ 是 $\SU(2) \cong S^3$ 上处处非零的体积形式；由推论~\ref{cor:ch3-top-brouwer}(1) 知 $\int_{\SU(2)}\eta \neq 0$，因此 $[\eta] \neq 0$ 生成 $H^3_{\dR}(\SU(2)) \cong \R$。
+\end{solution}
+
+\begin{solution}[3.4]
+设 $F : B^n \to B^n$ 光滑且对一切 $x \in B^n$ 均有 $F(x) \neq x$。记 $v(x) := x - F(x) \neq 0$，射线方程为 $p(t) = F(x) + t\,v(x)$（$t \ge 1$）。令 $\|p(t)\|^2 = 1$，展开得关于 $t$ 的二次方程
+\[
+  \|v\|^2 t^2 + 2\langle F(x), v \rangle t + \bigl(\|F(x)\|^2 - 1\bigr) = 0.
+\]
+记 $a = \|v\|^2 > 0$，$b = \langle F(x), v \rangle$，$c = \|F(x)\|^2 - 1 \le 0$，判别式为
+\[
+  \Delta(x) := b^2 - ac = \langle F(x), v \rangle^2 + \|v\|^2\bigl(1 - \|F(x)\|^2\bigr).
+\]
+需证对一切 $x \in B^n$ 严格有 $\Delta(x) > 0$。由于 $\|v\|^2 > 0$ 且 $1 - \|F(x)\|^2 \ge 0$，若 $\Delta(x) = 0$，必同时有 $\|F(x)\| = 1$ 与 $\langle F(x), x - F(x) \rangle = 0$；但后式即 $\langle F(x), x \rangle = \|F(x)\|^2 = 1$，由 Cauchy--Schwarz 不等式 $1 = \langle F(x), x \rangle \le \|F(x)\|\|x\| \le 1$，等号成立迫使 $x = F(x)$，与无不动点假设矛盾！故 $\Delta(x) > 0$ 在紧球 $B^n$ 上恒成立。
+
+于是取正根 $t(x) = \frac{-b + \sqrt{\Delta(x)}}{a}$，因 $a > 0$ 且 $\Delta(x) > 0$，$t(x)$ 在 $B^n$ 上光滑，故 $r(x) := F(x) + t(x)(x - F(x)) \in S^{n-1}$ 处处光滑。最后当 $x \in S^{n-1}$ 时，$\|x\| = 1$，直接代入 $t = 1$ 得 $p(1) = x$ 满足 $\|p(1)\|^2 = 1$；又因 $c \le 0$ 表明方程两根之积 $c/a \le 0$，方程至多有一个正根（若 $c = 0$ 则 $\|F(x)\| = 1$ 且 $b = \langle F(x), x \rangle - 1 < 0$，唯一正根为 $-2b/a > 0$，而 $t=1$ 正满足 $a + 2b = \|x\|^2 - \|F(x)\|^2 = 0$），故 $t(x) \equiv 1$，即 $r(x) = x$ 对一切 $x \in S^{n-1}$ 成立。
+\end{solution}
+
+\begin{solution}[3.5]
+取 $V := \{p \in \R^3 : \dist(p, C) < \frac{1}{2}\}$ 为圆周 $C$ 的开管状邻域，则 $V \cong S^1 \times D^2$，光滑同伦等价于 $S^1$。交集 $M \cap V = V \setminus C \cong S^1 \times (D^2 \setminus \{0\})$ 光滑形变收缩至环面 $S^1 \times S^1 = T^2$。由同伦不变性（定理~\ref{thm:ch3-homotopy}）及例~\ref{ex:ch3-sn-t2}：
+\begin{align*}
+  H^k_{\dR}(V) &\cong H^k_{\dR}(S^1) \cong (\R, \R, 0, 0), \\
+  H^k_{\dR}(M \cap V) &\cong H^k_{\dR}(T^2) \cong (\R, \R^2, \R, 0),
+\end{align*}
+且对 $\R^3 = M \cup V$ 由 Poincar\'e 引理有 $H^0_{\dR}(\R^3) \cong \R$，$H^k_{\dR}(\R^3) = 0$（$k \ge 1$）。将其代入 Mayer--Vietoris 序列~\eqref{eq:ch3-mv}：
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{$k=0$}：$0 \to \R \to H^0(M) \oplus \R \xrightarrow{j_0^*} \R \to H^1(\R^3) = 0$。因 $M$ 显然连通，亦可直接由维数交错和得 $H^0_{\dR}(M) \cong \R$。
+  \item \textbf{$k=1$}：由于 $H^1(\R^3) = H^2(\R^3) = 0$，序列截断为同构
+  \[
+    0 \longrightarrow H^1_{\dR}(M) \oplus H^1_{\dR}(V) \xrightarrow{\;j_1^*\;} H^1_{\dR}(M \cap V) \longrightarrow 0.
+  \]
+  已知 $H^1_{\dR}(V) \cong \R$ 与 $H^1_{\dR}(M \cap V) \cong \R^2$，故由维数公式立得 $H^1_{\dR}(M) \cong \R$。
+  \item \textbf{$k=2$}：由于 $H^2(\R^3) = H^3(\R^3) = 0$ 且 $H^2_{\dR}(V) = 0$，序列截断为同构
+  \[
+    0 \longrightarrow H^2_{\dR}(M) \oplus 0 \xrightarrow{\;j_2^*\;} H^2_{\dR}(M \cap V) \cong \R \longrightarrow 0,
+  \]
+  故 $H^2_{\dR}(M) \cong \R$。
+  \item \textbf{$k=3$}：因 $H^3_{\dR}(V) = H^3_{\dR}(M\cap V) = H^3_{\dR}(\R^3) = 0$（且 $M$ 非紧无顶阶障碍），序列 $0 \to H^3_{\dR}(M) \oplus 0 \to 0$ 给出 $H^3_{\dR}(M) = 0$。
+\end{enumerate}
+综上，$H^0_{\dR}(M) \cong H^1_{\dR}(M) \cong H^2_{\dR}(M) \cong \R$，$H^3_{\dR}(M) = 0$（几何上 $\R^3 \setminus C$ 同伦等价于 $S^1 \vee S^2$）。可显式写出两类非平凡生成元：
+\begin{itemize}
+  \item 对 $H^1_{\dR}(M)$，取光滑映射 $F : \R^3 \setminus C \to \R^2 \setminus \{0\}$，$F(x,y,z) = (x^2+y^2-1, z)$，拉回穿孔平面角形式 $\omega$ 得闭 $1$-形式
+  \[
+    \alpha_1 := F^*\omega
+    = \frac{-2z(x\,\dd x + y\,\dd y) + (x^2+y^2-1)\,\dd z}{(x^2+y^2-1)^2 + z^2}.
+  \]
+  它在整个 $\R^3 \setminus C$（含 $z$ 轴）上处处光滑且闭，沿环绕 $C$ 一周的小经圈 $\gamma(t) = (1+\varepsilon\cos t, 0, \varepsilon\sin t)$ 积分得 $\int_\gamma \alpha_1 = 2\pi \neq 0$，故 $[\alpha_1]$ 生成 $H^1_{\dR}(M)$（测量环路与 $C$ 的环绕数）。
+  \item 对 $H^2_{\dR}(M)$，任取 $p_0 = (1,0,0) \in C$，以 $p_0$ 为中心的立体角闭 $2$-形式
+  \[
+    \eta_{p_0} := \frac{(x-1)\,\dd y\wedge\dd z + y\,\dd z\wedge\dd x + z\,\dd x\wedge\dd y}{\bigl((x-1)^2 + y^2 + z^2\bigr)^{3/2}}
+  \]
+  在 $\R^3 \setminus C \subset \R^3 \setminus \{p_0\}$ 上光滑且闭，沿包围整个圆周 $C$ 的大球面 $S^2_2$（半径 $2$）积分得 $4\pi \neq 0$，故 $[\eta_{p_0}]$ 生成 $H^2_{\dR}(M)$。
+\end{itemize}
+\end{solution}
+
+\begin{solution}[3.6]
+先证 $\eta$ 为闭形式：记 $r = (x^2+y^2+z^2)^{1/2}$，由 $\partial_x(x r^{-3}) = r^{-3} - 3x^2 r^{-5}$ 及其对 $y, z$ 的轮换，得
+\[
+  \dd\eta = \bigl(3r^{-3} - 3(x^2+y^2+z^2)r^{-5}\bigr)\,\dd x\wedge\dd y\wedge\dd z = 0.
+\]
+对椭球面 $(x,y,z) = (c_x + a\sin\phi\cos\theta,\, c_y + b\sin\phi\sin\theta,\, c_z + c\cos\phi)$（$\phi \in [0,\pi], \theta \in [0,2\pi]$），拉回 $\dd y\wedge\dd z$ 等三个面积分量得到外法向面积元 $(n_x, n_y, n_z)\,\dd\phi\dd\theta = (bc\sin^2\phi\cos\theta,\, ac\sin^2\phi\sin\theta,\, ab\sin\phi\cos\phi)\,\dd\phi\dd\theta$。数值验证代码如下：
+
+\begin{pythoncode}
+import numpy as np
+from scipy.integrate import dblquad
+
+# 计算立体角闭 2-形式沿任意椭球面的外法向通量
+def solid_angle_flux(cx, cy, cz, a, b, c):
+    def f(phi, th):
+        sp, cp = np.sin(phi), np.cos(phi)
+        st, ct = np.sin(th), np.cos(th)
+        x = cx + a * sp * ct
+        y = cy + b * sp * st
+        z = cz + c * cp
+        r3 = (x*x + y*y + z*z) ** 1.5
+        nx = b * c * sp * sp * ct
+        ny = a * c * sp * sp * st
+        nz = a * b * sp * cp
+        return (x * nx + y * ny + z * nz) / r3
+    val, _ = dblquad(
+        f, 0.0, 2.0*np.pi, lambda th: 0.0, lambda th: np.pi,
+        epsabs=1e-11, epsrel=1e-11
+    )
+    return val
+
+cases = [
+    ('S2_unit', (0.0, 0.0, 0.0, 1.0, 1.0, 1.0)),
+    ('Ellipsoid', (0.3, -0.2, 0.1, 2.0, 1.5, 1.0)),
+    ('S2_shifted', (3.0, 0.0, 0.0, 1.0, 1.0, 1.0)),
+]
+for name, p in cases:
+    fl = solid_angle_flux(*p)
+    deg = fl / (4.0 * np.pi)
+    print(f'{name:10s}: flux={fl:13.9f}, deg={deg:7.4f}')
+\end{pythoncode}
+
+\textbf{实测运行输出}：
+\begin{verbatim}
+S2_unit   : flux= 12.566370614, deg= 1.0000
+Ellipsoid : flux= 12.566370614, deg= 1.0000
+S2_shifted: flux= -0.000000000, deg=-0.0000
+\end{verbatim}
+单位球面与包围原点的偏心椭球在 $\R^3 \setminus \{0\}$ 中彼此光滑同伦（径向投影即建立同伦），通量均精确等于 $4\pi \approx 12.566370614$，证得 $[\eta] \neq 0 \in H^2_{\dR}(\R^3 \setminus \{0\}) \cong H^2_{\dR}(S^2) \cong \R$；而平移球面所围实心球不含奇点 $0$，由 Stokes 定理 $\int_{\Sigma}\eta = \int_B \dd\eta = 0$，数值输出误差达机器零级。
+\end{solution}

@@ -10,8 +10,8 @@
 | :---: | :--- | :---: | :---: | :--- |
 | **第一卷** | 《超级范畴论：结构、计算与高阶综合》 | 五编 18 章（已完成） | 82 页 | Haskell / TypeScript |
 | **第二卷** | 《超级分析学：正则性、对偶、算子与随机演化》 | 六编 21 章（已完成） | 101 页 + 23 页全解 | Python（NumPy / SciPy / JAX / Diffrax / iisignature） |
-| **第三卷** | 《超级代数学：对称、分类、几何对偶与算术前沿》 | 六编 20 章 | ~138 页 | Lean 4 (+ Python / SymPy) |
-| **第四卷** | 《超级几何学：流形、曲率、同伦与规范场》 | 五编 20 章 | ~138 页 | Python（NumPy / SciPy / PyDEC / Ripser / Gudhi / Geomstats） |
+| **第三卷** | 《超级代数学：对称、分类、几何对偶与算术前沿》 | 六编 20 章（已完成） | 140 页 + 38 页全解 | Lean 4 (+ Python / SymPy) |
+| **第四卷** | 《超级几何学：流形、曲率、同伦与规范场》 | 五编 20 章（已完成） | 110 页 + 28 页全解 | Python（NumPy / SciPy） |
 | **第五卷** | 《超级计算理论：组合、逻辑、复杂度与现代密码》 | 六编 20 章 | ~132 页 | Rust / Python（`arkworks-rs` / `petgraph` / `fpylll` / `Z3`） |
 | **第六卷** | 《超级计算数学：逼近、数值、优化与高维随机》 | 五编 20 章 | ~140 页 | Python（JAX / Optax / OTT-JAX / SciPy / FEniCS / PyManopt / CVXPY） |
 
@@ -22,9 +22,9 @@
 ```mermaid
 flowchart TB
   V1["第一卷《超级范畴论》<br/>五编 18 章（已完成）<br/>Haskell / TypeScript"]
-  V2["第二卷《超级分析学》<br/>六编 21 章<br/>Python (SciPy / JAX)"]
-  V3["第三卷《超级代数学》<br/>六编 20 章<br/>Lean 4 / SymPy"]
-  V4["第四卷《超级几何学》<br/>五编 20 章<br/>Python"]
+  V2["第二卷《超级分析学》<br/>六编 21 章（已完成）<br/>Python (SciPy / JAX)"]
+  V3["第三卷《超级代数学》<br/>六编 20 章（已完成）<br/>Lean 4 / SymPy"]
+  V4["第四卷《超级几何学》<br/>五编 20 章（已完成）<br/>Python"]
   V5["第五卷《超级计算理论》<br/>六编 20 章<br/>Rust / Python"]
   V6["第六卷《超级计算数学》<br/>五编 20 章<br/>Python (JAX / SciPy)"]
 
@@ -94,7 +94,7 @@ flowchart TB
 
 ---
 
-## 第三卷：《超级代数学：对称、分类、几何对偶与算术前沿》（细目定稿 · 六编 20 章）
+## 第三卷：《超级代数学：对称、分类、几何对偶与算术前沿》（已完成 · 140 页 + 120 题全解 · 六编 20 章）
 
 **SUPER ALGEBRA: SYMMETRY, CLASSIFICATION, GEOMETRIC DUALITY, AND ARITHMETIC FRONTIERS**
 
@@ -129,7 +129,7 @@ flowchart TB
 
 ---
 
-## 第四卷：《超级几何学：流形、曲率、同伦与规范场》（细目定稿 · 五编 20 章）
+## 第四卷：《超级几何学：流形、曲率、同伦与规范场》（已完成 · 110 页 + 120 题全解 · 五编 20 章）
 
 **SUPER GEOMETRY: MANIFOLDS, CURVATURE, HOMOTOPY, AND GAUGE FIELDS**
 
@@ -236,9 +236,9 @@ flowchart TB
 
 - [x] **M0**：完成第一卷《超级范畴论》18 章 + 108 题全解双册 PDF & Markdown 同步交付。
 - [x] **M1**：仓库升级为 `super-math` 六卷本 Monorepo，抽离共享 `shared/latex` 排版核与通用门禁工具，完成第 2–6 卷封面设计与**完备精装版全六卷 119 章细目定稿**（5 语言镜像栈：Haskell / TypeScript / Lean 4 / Rust / Python）。
-- [ ] **M2**：第二卷《超级分析学》（六编 21 章）OA 原典核校与逐章编写验证。
-- [ ] **M3**：第三卷《超级代数学》（六编 20 章）OA 原典核校、逐章编写与 Lean 4 / SymPy 镜像验证。
-- [ ] **M4**：第四卷《超级几何学》（五编 20 章）OA 原典核校、逐章编写与 Python DEC/TDA 镜像验证。
+- [x] **M2**：第二卷《超级分析学》（六编 21 章）OA 原典核校与逐章编写验证。
+- [x] **M3**：第三卷《超级代数学》（六编 20 章）OA 原典核校、逐章编写与 Lean 4 / SymPy 镜像验证（全部 Lean 4 代码已对 Mathlib 实际编译通过）。
+- [x] **M4**：第四卷《超级几何学》（五编 20 章）OA 原典核校、逐章编写与 Python DEC/TDA 镜像验证（前言、附录 A/B 与 256 条名词索引已合编整卷）。
 - [ ] **M5**：第五卷《超级计算理论》（六编 20 章）OA 原典核校、逐章编写与 Rust/Python 算法密码镜像验证。
 - [ ] **M6**：第六卷《超级计算数学》（五编 20 章）OA 原典核校、逐章编写与 Python/JAX 镜像验证。
 - [ ] **M7**：全六卷术语索引统合、跨卷交叉引用核校与全套精装总本编译。

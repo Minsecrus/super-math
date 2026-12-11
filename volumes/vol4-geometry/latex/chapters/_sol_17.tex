@@ -1,0 +1,179 @@
+\section*{第 17 章}
+
+\begin{solution}[17.1]
+(1) 当 $n=3$ 时，由命题~\ref{prop:ch17-star-props}(1) 查偶置换 $(1,2,3)$ 得：
+\begin{align*}
+  *1 &= e^1\wedge e^2\wedge e^3, &
+  *(e^1\wedge e^2\wedge e^3) &= 1, \\
+  *e^1 &= e^2\wedge e^3, &
+  *e^2 &= e^3\wedge e^1, &
+  *e^3 &= e^1\wedge e^2, \\
+  *(e^2\wedge e^3) &= e^1, &
+  *(e^3\wedge e^1) &= e^2, &
+  *(e^1\wedge e^2) &= e^3.
+\end{align*}
+对一般定向 $n$ 维流形上的 $1$-形式 $\alpha$ 与向量场 $X=\alpha^\sharp$，有 $\iota_X(\dd\Vol) = *\alpha$（在正交标架 $\{e_i\}$ 及对偶 $\{e^i\}$ 下，$\alpha=\sum \alpha_i e^i$，$X=\sum \alpha_i e_i$，验证 $\iota_{e_i}(e^1\wedge\cdots\wedge e^n)=(-1)^{i-1}e^1\wedge\cdots\widehat{e^i}\cdots\wedge e^n = *e^i$ 即得）。按散度的 Cartan 定义 $\dd(\iota_X\dd\Vol) = (\divv X)\,\dd\Vol$，代入式~\eqref{eq:ch17-codiff-def}（$k=1$ 时符号 $(-1)^{2n+1}=-1$）：
+\[
+  \dd^*\alpha = -*\dd *\alpha = -*\dd(\iota_X\dd\Vol) = -*((\divv X)\,\dd\Vol) = -\divv(X).
+\]
+特别取 $\alpha = \dd f$（其对偶向量场为 $\grad f$），因 $\dd^*|_{\Omega^0}=0$，立得 $\Delta f = \dd^*\dd f = -\divv(\grad f)$。
+
+(2) 设 $f\in\mathcal{H}^0(M)$。因 $M$ 闭定向，由引理~\ref{lem:ch17-harmonic-equiv}(1) 得 $\Delta f = 0 \iff \dd f = 0$。因 $M$ 连通，微分为零的光滑函数必为常数，故 $\mathcal{H}^0(M)=\R\cdot 1$，维数 $b_0(M)=1$。再由推论~\ref{cor:ch17-hodge-iso-pd}(2) 的分析 Poincar\'e 对偶，$b_n(M)=b_0(M)=1$（对应 $\mathcal{H}^n(M)=\R\cdot\dd\Vol$）。
+\end{solution}
+
+\begin{solution}[17.2]
+求偏导得 $\partial_\theta f = -\sin\theta$，$\partial_\phi f = -\sin\phi$。在 $(\R/2\pi\Z)^2$ 上令 $\dd f=0$，得 $\theta,\phi\in\{0,\pi\}$，共有 $4$ 个临界点：
+\[
+  p_1=(\pi,\pi),\quad p_2=(\pi,0),\quad p_3=(0,\pi),\quad p_4=(0,0).
+\]
+在任意点处 Hessian 矩阵为对角阵 $H(\theta,\phi)=\mathrm{diag}(-\cos\theta,-\cos\phi)$。逐点计算：
+\begin{itemize}[leftmargin=1.5em]
+  \item $p_1=(\pi,\pi)$：$f=-2$，$H=\mathrm{diag}(+1,+1)$，非退化，$\lambda(p_1)=0$；
+  \item $p_2=(\pi,0)$：$f=0$，$H=\mathrm{diag}(+1,-1)$，非退化，$\lambda(p_2)=1$；
+  \item $p_3=(0,\pi)$：$f=0$，$H=\mathrm{diag}(-1,+1)$，非退化，$\lambda(p_3)=1$；
+  \item $p_4=(0,0)$：$f=+2$，$H=\mathrm{diag}(-1,-1)$，非退化，$\lambda(p_4)=2$。
+\end{itemize}
+所有临界点均非退化，故 $f$ 是 Morse 函数，临界点计数 $(c_0,c_1,c_2)=(1,2,1)$。由例~\ref{ex:ch17-torus-fourier} 知 $T^2$ 的 Betti 数为 $(b_0,b_1,b_2)=(1,2,1)$。检验强 Morse 不等式：
+\begin{align*}
+  k=0:\quad & c_0 = 1 \ge 1 = b_0; \\
+  k=1:\quad & c_1 - c_0 = 2 - 1 = 1 \ge 1 = b_1 - b_0; \\
+  k=2:\quad & c_2 - c_1 + c_0 = 1 - 2 + 1 = 0 = b_2 - b_1 + b_0 = \chi(T^2).
+\end{align*}
+每项均取等号，故 $f$ 是 $T^2$ 上的完美 Morse 函数。
+\end{solution}
+
+\begin{solution}[17.3]
+(1) 设 $\alpha = h + \dd\mu + \dd^*\nu$ 为定理~\ref{thm:ch17-hodge-decomp} 给出的正交分解（$h=H\alpha$）。若 $\dd\alpha=0$，则因 $\dd h=0$ 且 $\dd^2\mu=0$，有 $\dd(\dd^*\nu)=0$，从而
+\[
+  \|\dd^*\nu\|_{L^2}^2 = \langle\dd^*\nu,\dd^*\nu\rangle_{L^2}
+  = \langle\dd\dd^*\nu,\nu\rangle_{L^2} = 0
+  \implies \dd^*\nu = 0,
+\]
+故 $\alpha = H\alpha + \dd\mu$。对偶地，若 $\dd^*\alpha=0$，则由 $\dd^*h=0$ 与 $(\dd^*)^2\nu=0$ 得 $\dd^*(\dd\mu)=0$，于是 $\|\dd\mu\|_{L^2}^2 = \langle\dd^*\dd\mu,\mu\rangle_{L^2}=0 \implies \dd\mu=0$，故 $\alpha = H\alpha + \dd^*\nu$。
+
+(2) 上同调类 $[\alpha]$ 中的任意闭形式皆形如 $\omega = H\alpha + \dd\eta$（$\eta\in\Omega^{k-1}(M)$）。因 $H\alpha\in\mathcal{H}^k(M)$ 与 $\dd\eta\in\dd\Omega^{k-1}(M)$ 在 $L^2$ 中正交，由勾股定理得
+\[
+  E(\omega) = \|H\alpha + \dd\eta\|_{L^2}^2
+  = \|H\alpha\|_{L^2}^2 + \|\dd\eta\|_{L^2}^2
+  \ge \|H\alpha\|_{L^2}^2 = E(H\alpha).
+\]
+等号成立当且仅当 $\|\dd\eta\|_{L^2}=0$，即 $\dd\eta=0$、$\omega = H\alpha$。因此 $H\alpha$ 是 $E$ 在 $[\alpha]$ 上的严格唯一全局极小值点。
+\end{solution}
+
+\begin{solution}[17.4]
+记全部临界点的指标集合为 $\Lambda := \{\lambda(p)\mid p\in\Crit(f)\}\subset\Z$。空隙条件等价于：若 $k\in\Lambda$，则 $k-1\notin\Lambda$ 且 $k+1\notin\Lambda$。按定理~\ref{thm:ch17-morse-ineq} 证明中的记号，取分离临界值的过滤 $\emptyset=M_0\subset M_1\subset\cdots\subset M_\nu=M$。因 $H_k(M_i,M_{i-1};\mathbb{F}) \cong \bigoplus_{p\in\Crit_i} H_k(D^{\lambda(p)},\partial D^{\lambda(p)};\mathbb{F})$，故每当 $k\notin\Lambda$ 时必有 $H_k(M_i,M_{i-1};\mathbb{F})=0$。
+
+对 $i=0,1,\dots,\nu$ 归纳证明两条命题：
+\begin{enumerate}[label=(\alph*)]
+  \item $(A_i)$：对所有 $k\notin\Lambda$，有 $H_k(M_i;\mathbb{F})=0$；
+  \item $(B_i)$：对所有 $k\ge 0$，连接同态 $\partial\colon H_k(M_i,M_{i-1};\mathbb{F})\to H_{k-1}(M_{i-1};\mathbb{F})$ 为零映射（$i\ge 1$）。
+\end{enumerate}
+当 $i=0$ 时 $M_0=\emptyset$，$(A_0)$ 平凡成立。设 $i\ge 1$ 且 $(A_{i-1})$ 成立。先证 $(B_i)$：若 $k\notin\Lambda$，则定义域 $H_k(M_i,M_{i-1};\mathbb{F})=0$，故 $\partial=0$；若 $k\in\Lambda$，由空隙条件知 $k-1\notin\Lambda$，再由归纳假设 $(A_{i-1})$ 知值域 $H_{k-1}(M_{i-1};\mathbb{F})=0$，故 $\partial$ 仍为零！这就证明了 $(B_i)$。
+
+既然所有连接同态均为零，偶 $(M_i,M_{i-1})$ 的长正合列断裂为短正合列：
+\[
+  0 \longrightarrow H_k(M_{i-1};\mathbb{F})
+    \longrightarrow H_k(M_i;\mathbb{F})
+    \longrightarrow H_k(M_i,M_{i-1};\mathbb{F})
+    \longrightarrow 0.
+\]
+当 $k\notin\Lambda$ 时右端为零，结合 $(A_{i-1})$ 得 $H_k(M_i;\mathbb{F})\cong H_k(M_{i-1};\mathbb{F})=0$，即证 $(A_i)$，完成归纳。同时上述短正合列给出精确的维数可加性
+\[
+  P_{M_i,\mathbb{F}}(t) = P_{M_{i-1},\mathbb{F}}(t) + P_{M_i,M_{i-1},\mathbb{F}}(t).
+\]
+对 $i=1,\dots,\nu$ 求和即得 $P_{M,\mathbb{F}}(t) = \sum_{i=1}^\nu P_{M_i,M_{i-1},\mathbb{F}}(t) = P_f(t)$，故 $f$ 是 $\mathbb{F}$-完美 Morse 函数。
+\end{solution}
+
+\begin{solution}[17.5]
+(1) 用仿射坐标图卡 $U_k = \{[x_0:\cdots:x_n]\in\RP^n \mid x_k\neq 0\}$（$k=0,\dots,n$）覆盖 $\RP^n$，取局部坐标 $u_j = x_j/x_k$（$j\neq k$）。在 $U_k$ 上，
+\[
+  f|_{U_k}(u) = \frac{\lambda_k + \sum_{j\neq k}\lambda_j u_j^2}{1 + \sum_{j\neq k} u_j^2}.
+\]
+对 $u_m$（$m\neq k$）求偏导：
+\[
+  \frac{\partial f}{\partial u_m}
+  = \frac{2u_m\bigl(\lambda_m - f(u)\bigr)}{1+\sum_{j\neq k} u_j^2}.
+\]
+故临界点条件为对所有 $m\neq k$ 有 $u_m=0$ 或 $\lambda_m=f(u)$。若存在两个不同指标 $m_1\neq m_2$ 使 $u_{m_1},u_{m_2}\neq 0$，则得 $\lambda_{m_1}=f(u)=\lambda_{m_2}$，与 $\lambda_j$ 互异矛盾；若恰有一个 $u_m\neq 0$，则 $f(u)=\frac{\lambda_k+\lambda_m u_m^2}{1+u_m^2}$ 严格介于 $\lambda_k$ 与 $\lambda_m$ 之间，不可能等于 $\lambda_m$，仍矛盾！因此 $f$ 在 $U_k$ 中仅有唯一临界点 $p_k$（对应 $u=0$，即第 $k$ 个标准基向量张成的直线 $[e_k]$）。
+
+在 $p_k$ 附近作 Taylor 展开：
+\[
+  f|_{U_k}(u) = \lambda_k + \sum_{j\neq k}(\lambda_j - \lambda_k)u_j^2 + O(|u|^4).
+\]
+由此读出 Hessian 为对角阵 $\mathrm{diag}\bigl(2(\lambda_j-\lambda_k)\bigr)_{j\neq k}$。因 $\lambda_0<\lambda_1<\cdots<\lambda_n$，该阵非退化，且恰当 $j<k$ 时 $\lambda_j-\lambda_k<0$，故 $\lambda(p_k)=k$（$k=0,1,\dots,n$）。因此 $f$ 是 Morse 函数，且 $P_f(t) = \sum_{k=0}^n t^k$。
+
+(2) 回顾第~10 章实射影空间的同调群：
+\[
+  P_{\RP^n,\mathbb{F}_2}(t) = 1 + t + t^2 + \cdots + t^n,
+  \qquad
+  P_{\RP^n,\Q}(t) = \begin{cases}
+    1, & n\text{ 为偶数}, \\
+    1 + t^n, & n\text{ 为奇数}.
+  \end{cases}
+\]
+可见在 $\mathbb{F}_2$ 系数下 $P_f(t) = P_{\RP^n,\mathbb{F}_2}(t)$，故 $f$ 是 $\mathbb{F}_2$-完美 Morse 函数。然而在 $\Q$ 系数下，当 $n\ge 2$ 时 $P_f(t) > P_{\RP^n,\Q}(t)$，故不完美；精确差值为：
+\begin{itemize}[leftmargin=1.5em]
+  \item 当 $n=2m$ 为偶数时：
+  \[
+    P_f(t) - P_{\RP^{2m},\Q}(t) = t + t^2 + \cdots + t^{2m}
+    = (1+t)\bigl(t + t^3 + \cdots + t^{2m-1}\bigr),
+  \]
+  即 $Q(t) = \sum_{r=0}^{m-1} t^{2r+1}$。
+  \item 当 $n=2m+1$ 为奇数时：
+  \[
+    P_f(t) - P_{\RP^{2m+1},\Q}(t) = t + t^2 + \cdots + t^{2m}
+    = (1+t)\bigl(t + t^3 + \cdots + t^{2m-1}\bigr),
+  \]
+  仍有 $Q(t) = \sum_{r=0}^{m-1} t^{2r+1}$。
+\end{itemize}
+所有 $Q(t)$ 均具有非负整系数，清晰印证了定理~\ref{thm:ch17-morse-ineq} 的多项式形式，也直观展示了为何 Morse 复形中 $\Z$-系数附着度为 $\pm 2$ 的胞腔边界在 $\mathbb{F}_2$ 上归零而在 $\Q$ 上两两抵消。
+\end{solution}
+
+\begin{solution}[17.6]
+将 $K\times K$ 周期网格上的 $K^2$ 个顶点编为 $v=iK+j$，$2K^2$ 条有向边分为水平边 $e_h(i,j)=v$（由 $(i,j)$ 至 $(i,j+1)$）与竖直边 $e_v(i,j)=K^2+v$（由 $(i,j)$ 至 $(i+1,j)$），$K^2$ 个方格面取逆时针边界。完整自包含 Python 代码如下：
+
+\begin{pythoncode}
+import numpy as np
+
+K = 12
+nV, nE, nF = K*K, 2*K*K, K*K
+D0 = np.zeros((nE, nV))
+D1 = np.zeros((nF, nE))
+for i in range(K):
+    for j in range(K):
+        v = i*K + j
+        eh, ev = v, K*K + v
+        vr = i*K + (j+1)%K
+        vu = ((i+1)%K)*K + j
+        D0[eh, vr], D0[eh, v] = 1.0, -1.0
+        D0[ev, vu], D0[ev, v] = 1.0, -1.0
+        eh_u = ((i+1)%K)*K + j
+        ev_r = K*K + i*K + (j+1)%K
+        D1[v, eh], D1[v, ev_r] = 1.0, 1.0
+        D1[v, eh_u], D1[v, ev] = -1.0, -1.0
+
+L1 = D0 @ D0.T + D1.T @ D1
+evals = np.linalg.eigvalsh(L1)
+b1 = int(np.sum(evals < 1e-10))
+rng = np.random.default_rng(42)
+om = rng.standard_normal(nE)
+f, _, _, _ = np.linalg.lstsq(D0, om, rcond=None)
+b, _, _, _ = np.linalg.lstsq(D1.T, om, rcond=None)
+ex, co = D0 @ f, D1.T @ b
+ha = om - ex - co
+print(f'||D1 D0||={np.linalg.norm(D1 @ D0):.1e}, b1={b1}')
+print(f'||L1 h||={np.linalg.norm(L1 @ ha):.2e}')
+print(f'<h,df>={np.dot(ha,ex):.2e}')
+print(f'<h,d*b>={np.dot(ha,co):.2e}')
+print(f'<df,d*b>={np.dot(ex,co):.2e}')
+p_err = abs(np.dot(om, om) - np.dot(ha, ha)
+            - np.dot(ex, ex) - np.dot(co, co))
+print(f'Pythagoras err={p_err:.2e}')
+\end{pythoncode}
+
+实测运行输出：
+\begin{itemize}[leftmargin=1.5em]
+  \item 上链复形恒等式与 Betti 数：\texttt{||D1 D0|| = 0.0e+00}，\texttt{b1 = 2}（最小 $5$ 个特征值为 $0, 0, 0.267949, 0.267949, 0.267949$），与环面的连续调和 $1$-形式空间维数 $\dim\mathcal{H}^1(T^2)=2$ 严格吻合。
+  \item 调和性与三项正交检验：\texttt{||L1 h|| = 2.37e-13}，三对内积分别为 $\langle h,\dd f\rangle = 3.44\times 10^{-14}$、$\langle h,\dd^*\beta\rangle = -3.28\times 10^{-15}$、$\langle\dd f,\dd^*\beta\rangle = 3.77\times 10^{-15}$，且勾股能量误差为 $9.95\times 10^{-14}$（三分量范数分别为 $\|h\|=0.6016$、$\|\dd f\|=11.2786$、$\|\dd^*\beta\|=10.9203$）。这在离散组合层面上完整实现了定理~\ref{thm:ch17-hodge-decomp} 的三项正交直和。
+\end{itemize}
+\end{solution}

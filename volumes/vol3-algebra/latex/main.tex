@@ -1,0 +1,132 @@
+% ============================================================================
+% main.tex — 《超级代数学：对称、分类、几何对偶与算术前沿》瑞士网格双栏版主文档
+% 编译命令：xelatex main.tex && xelatex main.tex
+% ============================================================================
+\ifdefined\catcompact\else\def\catcompact{1}\fi
+\ifnum\catcompact=1
+  \documentclass[UTF8,fontset=none,twocolumn,openany]{ctexbook}
+\else
+  \documentclass[UTF8,fontset=none,oneside,openany,zihao=5]{ctexbook}
+\fi
+
+\input{preamble}
+
+\begin{document}
+
+% ============================================================================
+% 封面页（单栏：瑞士极简黑白几何设计，复用 cover.tex）
+% ============================================================================
+\frontmatter
+\onecolumn
+\input{cover}
+
+% ============================================================================
+% 前言（单栏精读）与双栏紧凑目录
+% ============================================================================
+\clearpage
+\pagestyle{plain}
+\IfFileExists{chapters/00_preface.tex}{\input{chapters/00_preface}}{}
+
+\clearpage
+\makeatletter
+\begin{multicols}{2}[\chapter*{\contentsname}\markboth{\contentsname}{\contentsname}]
+  \small
+  \@starttoc{toc}
+\end{multicols}
+\clearpage
+\makeatother
+
+% ============================================================================
+% 正文部分（8pt 双栏，展开 \mainmatter 避免 \cleardoublepage 空白页）
+% ============================================================================
+\makeatletter
+\ifnum\catcompact=1
+  \twocolumn
+\else
+  \onecolumn
+\fi
+\@mainmattertrue
+\pagenumbering{arabic}
+\makeatother
+\pagestyle{fancy}
+
+% --- 第一编（第 1--3 章） ---
+\IfFileExists{chapters/01_linear_multilinear_clifford.tex}{%
+\partpage{线性骨架、群论与表示论}{%
+  代数学的出发点是线性结构与对称性。本编先在域上整理线性算子的标准型、双线性型与二次型的分类以及张量、对称、外与 Clifford 代数的泛性质构造；随后讨论有限群的作用、Sylow 定理与合成列，自由群、群展示与融积，以及 Cayley 图、拟等距与双曲群；最后以群代数为桥梁，建立有限群表示的 Maschke 定理、特征标正交关系、诱导与 Frobenius 互反律，并给出对称群的 Young 表理论与模表示的初步现象。%
+}%
+\input{chapters/01_linear_multilinear_clifford}%
+\IfFileExists{chapters/02_groups_free_geometric.tex}{\input{chapters/02_groups_free_geometric}}{}%
+\IfFileExists{chapters/03_representations_symmetric_modular.tex}{\input{chapters/03_representations_symmetric_modular}}{}%
+}{}
+
+% --- 第二编（第 4--6 章） ---
+\IfFileExists{chapters/04_rings_quivers_lattices.tex}{%
+\partpage{环论、模论、箭图表示与同调代数}{%
+  群在集合上作用，环则在模上作用。本编从理想、因子分解与 Jacobson 根出发，证明半单环的 Artin--Wedderburn 结构定理，引入中心单代数与 Brauer 群，并以路代数与 Gabriel 定理给出箭图有限表示型的 ADE 分类；格论部分以布尔代数的 Stone 对偶收尾。随后建立主理想整环上有限生成模的结构定理，比较投射、内射与平坦三类模，用投射分解计算 $\Tor$ 与 $\Ext$；最后以群上同调、Hochschild 上同调与谱序列说明低阶上同调群如何分类扩张与形变。%
+}%
+\input{chapters/04_rings_quivers_lattices}%
+\IfFileExists{chapters/05_modules_homological_engine.tex}{\input{chapters/05_modules_homological_engine}}{}%
+\IfFileExists{chapters/06_group_hochschild_cohomology_spectral.tex}{\input{chapters/06_group_hochschild_cohomology_spectral}}{}%
+}{}
+
+% --- 第三编（第 7--8 章） ---
+\IfFileExists{chapters/07_fields_finite_galois.tex}{%
+\partpage{域扩张、Galois 理论与实代数基础}{%
+  域扩张的自同构群记录了多项式根之间的全部代数关系。本编依次讨论代数与超越扩张、分裂域、可分性与正规性，证明 Galois 基本定理，并完整刻画有限域与分圆扩张；随后用可解群判定方程的根式可解性，以 Hilbert 定理 90 统一 Kummer 理论与 Artin--Schreier 理论，借 Krull 拓扑把 Galois 对应推广到无限扩张；最后讨论有序域与实闭域、Hilbert 第 17 问题与实 Positivstellensatz。%
+}%
+\input{chapters/07_fields_finite_galois}%
+\IfFileExists{chapters/08_solvability_kummer_profinite_real_closed.tex}{\input{chapters/08_solvability_kummer_profinite_real_closed}}{}%
+}{}
+
+% --- 第四编（第 9--13 章） ---
+\IfFileExists{chapters/09_commutative_localization_dimension.tex}{%
+\partpage{交换代数、代数数论与现代代数几何}{%
+  交换环与几何空间之间存在对偶：多项式环的理想对应仿射簇，素谱把任意交换环转化为几何对象。本编先建立局部化、准素分解、整扩张、Noether 正规化与零点定理以及 Krull 维数理论，再以正则序列、深度与 Cohen--Macaulay 性质给出交换代数的同调刻画；数论部分讨论 Dedekind 整环的理想分解、类群有限性、单位定理与局部域；几何部分从素谱与 $\Proj$ 出发建立概形、除子与 Picard 群，进而讨论层上同调、Serre 对偶、代数曲线的 Riemann--Roch 定理以及平展上同调与 Weil 猜想。%
+}%
+\input{chapters/09_commutative_localization_dimension}%
+\IfFileExists{chapters/10_homological_commutative_cohen_macaulay.tex}{\input{chapters/10_homological_commutative_cohen_macaulay}}{}%
+\IfFileExists{chapters/11_dedekind_local_fields_number_theory.tex}{\input{chapters/11_dedekind_local_fields_number_theory}}{}%
+\IfFileExists{chapters/12_schemes_affine_projective_divisors.tex}{\input{chapters/12_schemes_affine_projective_divisors}}{}%
+\IfFileExists{chapters/13_sheaf_etale_cohomology_curves.tex}{\input{chapters/13_sheaf_etale_cohomology_curves}}{}%
+}{}
+
+% --- 第五编（第 14--16 章） ---
+\IfFileExists{chapters/14_lie_algebras_coxeter_dynkin.tex}{%
+\partpage{李理论、约化代数群与量子对称}{%
+  连续对称由李群描述，其无穷小结构是李代数。本编先证明 Engel 定理、Lie 定理与 Cartan 判准，借 Killing 型与根系把复半单李代数的分类化归为 Dynkin 图；随后讨论李群的指数映射、BCH 公式与李对应，泛包络代数的 PBW 定理、Verma 模与最高权分类，以及 Weyl 特征标公式；最后把代数群视为可表函子，以坐标 Hopf 代数统一群与代数，讨论 Bruhat 分解、Iwahori--Hecke 代数、量子包络代数与 Yang--Baxter 方程。%
+}%
+\input{chapters/14_lie_algebras_coxeter_dynkin}%
+\IfFileExists{chapters/15_lie_groups_enveloping_highest_weight.tex}{\input{chapters/15_lie_groups_enveloping_highest_weight}}{}%
+\IfFileExists{chapters/16_reductive_groups_hopf_hecke_quantum.tex}{\input{chapters/16_reductive_groups_hopf_hecke_quantum}}{}%
+}{}
+
+% --- 第六编（第 17--20 章） ---
+\IfFileExists{chapters/17_homotopical_algebra_dga_koszul.tex}{%
+\partpage{同伦代数、算术几何与计算形式化前沿}{%
+  本编讨论代数学的三个前沿方向。同伦代数部分以微分分次代数、Bar--Cobar 伴随与 Koszul 对偶处理“只在同伦意义下成立”的代数结构，并引入余切复形与 Andr\'e--Quillen 同调；算术部分讨论椭圆曲线的群律与 Mordell--Weil 定理、模形式与 Hecke 算子，并概述 $L$-函数、$\ell$-进 Galois 表示与 Langlands 纲领；计算部分建立 Gr\"obner 基与 Buchberger 算法、数域与有限域上的基本算法，最后讨论依赖类型论中代数层级的形式化设计与 Lean 4 中的自动化策略。%
+}%
+\input{chapters/17_homotopical_algebra_dga_koszul}%
+\IfFileExists{chapters/18_elliptic_curves_modular_forms_langlands.tex}{\input{chapters/18_elliptic_curves_modular_forms_langlands}}{}%
+\IfFileExists{chapters/19_computational_algebra_groebner.tex}{\input{chapters/19_computational_algebra_groebner}}{}%
+\IfFileExists{chapters/20_lean4_typeclass_formalization.tex}{\input{chapters/20_lean4_typeclass_formalization}}{}%
+}{}
+
+% ============================================================================
+% 附录与书末可点击索引（附录 A/B 宽表用单栏；习题全解独立成册 solutions.tex）
+% ============================================================================
+\onecolumn
+\appendix
+\ctexset{
+  chapter = {
+    name = {附录\texorpdfstring{\,}{ },},
+    number = \Alph{chapter},
+  }
+}
+\IfFileExists{chapters/app_a_glossary.tex}{\input{chapters/app_a_glossary}}{}
+\IfFileExists{chapters/app_c_reading_guide.tex}{\input{chapters/app_c_reading_guide}}{}
+
+\backmatter
+\IfFileExists{chapters/app_d_index.tex}{\input{chapters/app_d_index}}{}
+
+\end{document}

@@ -1,0 +1,27 @@
+% chk_app.tex — 前言 / 附录 / 索引独立编译外壳（由 tools/check_chapter.py --app 调用）
+% 需预先定义：\chkfile（文件路径）与 \chkmode（front / app / back）；通过 xr-hyper 引入 main.aux 的全部标签
+\ifdefined\catcompact\else\def\catcompact{1}\fi
+\ifnum\catcompact=1
+  \documentclass[UTF8,fontset=none,twocolumn,openany]{ctexbook}
+\else
+  \documentclass[UTF8,fontset=none,oneside,openany,zihao=5]{ctexbook}
+\fi
+\usepackage{xr-hyper}
+\input{preamble}
+\IfFileExists{main.aux}{\externaldocument{main}}{}
+\begin{document}
+\def\chkfront{front}\def\chkapp{app}\def\chkback{back}
+\ifx\chkmode\chkfront
+  \frontmatter\onecolumn\pagestyle{plain}
+\fi
+\ifx\chkmode\chkapp
+  \onecolumn
+  \appendix
+  \ctexset{chapter = {name = {附录\texorpdfstring{\,}{ },}, number = \Alph{chapter}}}
+  \pagestyle{fancy}
+\fi
+\ifx\chkmode\chkback
+  \onecolumn\backmatter\pagestyle{fancy}
+\fi
+\input{\chkfile}
+\end{document}

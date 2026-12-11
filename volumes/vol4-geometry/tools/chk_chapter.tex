@@ -1,0 +1,18 @@
+% chk_chapter.tex — 单章独立编译外壳（由 tools/check_chapter.py 调用，在 latex/ 目录下运行）
+% 需预先定义：\chkfile（章节文件路径，不含 .tex）与 \chknum（章号）
+\ifdefined\catcompact\else\def\catcompact{1}\fi
+\ifnum\catcompact=1
+  \documentclass[UTF8,fontset=none,twocolumn,openany]{ctexbook}
+\else
+  \documentclass[UTF8,fontset=none,oneside,openany,zihao=5]{ctexbook}
+\fi
+\input{preamble}
+\begin{document}
+\makeatletter
+\@mainmattertrue
+\makeatother
+\pagenumbering{arabic}
+\pagestyle{fancy}
+\setcounter{chapter}{\numexpr\chknum-1\relax}
+\input{\chkfile}
+\end{document}

@@ -1,0 +1,223 @@
+% ============================================================================
+% 第 2 章习题全解
+% ============================================================================
+\section*{第 2 章}
+
+\begin{solution}[2.1]
+(a) 对 $X=x\partial_x+2y\partial_y$，常微分方程组 $\dot{x}=x,\ \dot{y}=2y$ 解得全局流
+\[
+  \Phi_t^X(x,y) = (e^t x,\, e^{2t} y).
+\]
+对 $Y=-y\partial_x+x\partial_y$，方程组 $\dot{x}=-y,\ \dot{y}=x$ 解得平面旋转全局流
+\[
+  \Phi_s^Y(x,y) = (x\cos s - y\sin s,\, x\sin s + y\cos s).
+\]
+利用坐标公式 \eqref{eq:ch2-bracket-coord} 计算 Lie 括号：
+\begin{align*}
+  [X,Y] &= \bigl(x\partial_x(-y)+2y\partial_y(-y) - (-y\partial_x(x)+x\partial_y(x))\bigr)\partial_x \\
+        &\quad + \bigl(x\partial_x(x)+2y\partial_y(x) - (-y\partial_x(2y)+x\partial_y(2y))\bigr)\partial_y \\
+        &= -y\,\partial_x - x\,\partial_y \neq 0.
+\end{align*}
+因 $[X,Y]\neq 0$，由定理~\ref{thm:ch2-commuting-flows} 知两流不可交换。直接检验亦可确认：在点 $(1,0)$ 处取 $s=\pi/2, t=1$，得 $\Phi_1^X(\Phi_{\pi/2}^Y(1,0))=\Phi_1^X(0,1)=(0,e^2)$，而 $\Phi_{\pi/2}^Y(\Phi_1^X(1,0))=\Phi_{\pi/2}^Y(e,0)=(0,e)\neq(0,e^2)$。
+
+(b) 对 $Z=(1+x^2)\partial_x$，分离变量 $\frac{\dd x}{1+x^2}=\dd t$ 积分得 $\arctan x - \arctan x_0 = t$，故极大积分曲线为
+\[
+  \gamma_{x_0}(t) = \tan(t + \arctan x_0),
+\]
+其极大存在区间为 $\bigl(-\tfrac{\pi}{2}-\arctan x_0,\, \tfrac{\pi}{2}-\arctan x_0\bigr)$，长度恒为有限值 $\pi$。故 $Z$ 在 $\R$ 上不完备。
+\end{solution}
+
+\begin{solution}[2.2]
+对坐标 1-形式 $\dd x$，套用 \eqref{eq:ch2-lie-1form} 作用于任意坐标基向量 $\partial_{x^j}$（记 $x^1=x,x^2=y,x^3=z$）：
+\[
+  (\LieL_X\dd x)(\partial_{x^j})
+  = X(\dd x(\partial_{x^j})) - \dd x([X,\partial_{x^j}])
+  = 0 - \dd x\!\left(-\frac{\partial X}{\partial x^j}\right)
+  = \frac{\partial F}{\partial x^j},
+\]
+即 $\LieL_X(\dd x)=\dd F = F_x\dd x + F_y\dd y + F_z\dd z$。同理 $\LieL_X(\dd y)=\dd G$，$\LieL_X(\dd z)=\dd H$。由楔积的 Leibniz 法则及 $\dd x\wedge\dd x=0$ 等交错性质得
+\begin{align*}
+  \LieL_X\mu &= (\LieL_X\dd x)\wedge\dd y\wedge\dd z
+              + \dd x\wedge(\LieL_X\dd y)\wedge\dd z
+              + \dd x\wedge\dd y\wedge(\LieL_X\dd z) \\
+             &= \dd F\wedge\dd y\wedge\dd z
+              + \dd x\wedge\dd G\wedge\dd z
+              + \dd x\wedge\dd y\wedge\dd H \\
+             &= \left(\frac{\partial F}{\partial x}
+                + \frac{\partial G}{\partial y}
+                + \frac{\partial H}{\partial z}\right)
+                \dd x\wedge\dd y\wedge\dd z
+              = (\divv X)\,\mu.
+\end{align*}
+与 \eqref{eq:ch2-flow-deriv} 类似，沿流满足 $\frac{\dd}{\dd t}(\Phi_t^*\mu)=\Phi_t^*(\LieL_X\mu)=\Phi_t^*((\divv X)\mu)$。故若 $\divv X\equiv 0$，则 $\frac{\dd}{\dd t}(\Phi_t^*\mu)\equiv 0$，由 $\Phi_0^*\mu=\mu$ 立得 $\Phi_t^*\mu=\mu$，即局部流保体积。
+\end{solution}
+
+\begin{solution}[2.3]
+(a) 由定理~\ref{thm:ch2-frobenius-ideal}（取 $n-k=1$），$\mathcal{D}=\ker\omega$ 完全可积当且仅当局部存在 1-形式 $\theta$ 使 $\dd\omega=\theta\wedge\omega$。
+
+若 $\dd\omega=\theta\wedge\omega$，则 $\omega\wedge\dd\omega = \omega\wedge\theta\wedge\omega = -\theta\wedge(\omega\wedge\omega) = 0$。
+
+反之，假设 $\omega\wedge\dd\omega = 0$。因 $\omega$ 处处非零，在任意点 $p$ 邻域 $U$ 内可将 $\omega$ 扩充为光滑局部余标架 $\{\omega, \eta^1,\dots,\eta^{n-1}\}$。将 2-形式 $\dd\omega$ 展开为
+\[
+  \dd\omega = \theta\wedge\omega + \sum_{1\le a<b\le n-1} h_{ab}\,\eta^a\wedge\eta^b,
+\]
+其中 $\theta\in\Omega^1(U)$ 汇集一切含 $\omega$ 因子的项。两边左楔 $\omega$ 并利用 $\omega\wedge\omega=0$：
+\[
+  0 = \omega\wedge\dd\omega
+    = \sum_{1\le a<b\le n-1} h_{ab}\,\omega\wedge\eta^a\wedge\eta^b.
+\]
+由于 $\{\omega\wedge\eta^a\wedge\eta^b : 1\le a<b\le n-1\}$ 在 $\bigwedge^3 T^*U$ 中线性无关，必有全部系数 $h_{ab}\equiv 0$，即 $\dd\omega=\theta\wedge\omega$，从而 $\mathcal{D}$ 完全可积。
+
+(b) 对 $\eta = yz\,\dd x + xz\,\dd y + xy\,\dd z$，注意 $\eta = \dd(xyz)$ 是恰当 1-形式，故 $\dd\eta = 0$，从而 $\eta\wedge\dd\eta=0$，所定义分布在 $\eta$ 的非零点集（$\R^3$ 去掉三条坐标轴，坐标轴上 $\eta=0$ 故 $\ker\eta$ 不是 2 维分布）上完全可积！其积分子流形族即水平曲面族 $xyz = c$（$c\in\R$）在该开集中的连通分支。
+
+对 $\alpha=\dd z - y\,\dd x$，有 $\dd\alpha = -\dd y\wedge\dd x = \dd x\wedge\dd y$，计算得
+\[
+  \alpha\wedge\dd\alpha = \dd z\wedge\dd x\wedge\dd y
+  = \dd x\wedge\dd y\wedge\dd z \neq 0,
+\]
+故 $\ker\alpha$ 处处不可积。
+\end{solution}
+
+\begin{solution}[2.4]
+(a) 设 $X,Y\in\fg$，则对任意 $g\in G$ 有 $(L_g)_*X=X$ 与 $(L_g)_*Y=Y$。因 $L_g$ 为微分同胚，由命题~\ref{prop:ch2-lie-bracket}(4) 得
+\[
+  (L_g)_*[X,Y] = [(L_g)_*X, (L_g)_*Y] = [X,Y],
+\]
+故 $[X,Y]\in\fg$，$\fg$ 构成 $\XX(G)$ 的李子代数。
+
+考察线性映射 $\ev_e:\fg\to T_eG,\ X\mapsto X_e$。若 $X_e=0$，则对所有 $g\in G$，有 $X_g = (\dd L_g)_e(X_e)=0$，故 $\ev_e$ 单射。反之，对任意 $v\in T_eG$，定义向量场 $X^v_g := (\dd L_g)_e(v)$。它显然左不变：对任意 $h,g\in G$，由 $L_h\circ L_g=L_{hg}$ 及链式法则得
+\[
+  (\dd L_h)_g(X^v_g) = (\dd L_h)_g(\dd L_g)_e(v) = (\dd L_{hg})_e(v) = X^v_{hg}.
+\]
+又因群乘法 $m:G\times G\to G$ 光滑，$g\mapsto (\dd L_g)_e(v)=\dd m_{(g,e)}(0_g, v)$ 为光滑截面，即 $X^v\in\fg$ 且 $\ev_e(X^v)=v$。故 $\ev_e:\fg\xrightarrow{\sim} T_eG$ 是线性同构。
+
+(b) 设 $X\in\fg$，记过单位元 $e$ 的极大积分曲线为 $\gamma:(a,b)\to G$（含 $0\in(a,b)$）。对任意 $g\in G$，因 $X$ 左不变，曲线 $\sigma_g(t):=L_g(\gamma(t))=g\cdot\gamma(t)$ 满足 $\sigma_g(0)=g$ 且
+\[
+  \dot{\sigma}_g(t) = (\dd L_g)_{\gamma(t)}(\dot{\gamma}(t))
+  = (\dd L_g)_{\gamma(t)}(X_{\gamma(t)}) = X_{g\cdot\gamma(t)} = X_{\sigma_g(t)}.
+\]
+因此 $\sigma_g(t)$ 是 $X$ 过 $g$ 的积分曲线，其存在区间至少包含统一的 $(a,b)$！特别取 $\varepsilon>0$ 使 $(-\varepsilon,\varepsilon)\subseteq(a,b)$，则局部流 $\Phi_t^X(g)=g\cdot\gamma(t)$ 对\textbf{一切} $g\in G$ 与 $|t|<\varepsilon$ 均有定义。与定理~\ref{thm:ch2-flow-completeness}(2) 证明完全相同，利用一致时间步长 $\varepsilon$ 通过有限次复合将 $\Phi_t^X$ 延拓至全部 $\R\times G$，并保持 $\Phi_t^X(g)=g\cdot\Phi_t^X(e)$ 恒成立。故 $X$ 完备。
+\end{solution}
+
+\begin{solution}[2.5]
+引入四元光滑函数
+\[
+  F(s_1,s_2,s_3,s_4) := f\bigl(\Phi_{-s_4}^Y\circ\Phi_{-s_3}^X\circ\Phi_{s_2}^Y\circ\Phi_{s_1}^X(p)\bigr),
+\]
+则 $(f\circ c)(t) = F(t,t,t,t)$。记 $g(t)=(f\circ c)(t)$，由多元链式法则有
+\[
+  g'(0) = \sum_{i=1}^4 \partial_i F(0), \qquad
+  g''(0) = \sum_{i=1}^4 \partial_i^2 F(0)
+         + 2\sum_{1\le i<j\le 4}\partial_i\partial_j F(0).
+\]
+逐项计算各一阶与二阶偏导在原点 $0=(0,0,0,0)$ 处的值。注意对任意光滑函数 $h$，由流的定义 $\left.\frac{\dd}{\dd s}\right|_{s=0}(h\circ\Phi_s^X)=Xh$ 及 $\left.\frac{\dd^2}{\dd s^2}\right|_{s=0}(h\circ\Phi_s^X)=X^2 h$（类似对 $\Phi_{-s}^X$ 给 $-Xh$ 与 $+X^2 h$）：
+\begin{itemize}
+  \item 一阶偏导：$\partial_1 F(0)=X_p f$，$\partial_2 F(0)=Y_p f$，$\partial_3 F(0)=-X_p f$，$\partial_4 F(0)=-Y_p f$。四者之和恰为 $g'(0) = Xf+Yf-Xf-Yf = 0$。
+  \item 纯二阶偏导：$\partial_1^2 F(0)=X_p(Xf)$，$\partial_2^2 F(0)=Y_p(Yf)$，$\partial_3^2 F(0)=X_p(Xf)$，$\partial_4^2 F(0)=Y_p(Yf)$，其和为 $2X^2 f + 2Y^2 f$（在点 $p$ 求值）。
+  \item 混合二阶偏导（对 $i<j$，令其余变量为 $0$，先对后作用的流变量 $s_j$ 求导，再对先作用的流变量 $s_i$ 求导）：
+  \begin{align*}
+    \partial_1\partial_2 F(0) &= \partial_{s_1}|_0\partial_{s_2}|_0 f(\Phi_{s_2}^Y(\Phi_{s_1}^X(p))) = X_p(Yf), \\
+    \partial_1\partial_3 F(0) &= \partial_{s_1}|_0\partial_{s_3}|_0 f(\Phi_{-s_3}^X(\Phi_{s_1}^X(p))) = -X_p(Xf), \\
+    \partial_1\partial_4 F(0) &= \partial_{s_1}|_0\partial_{s_4}|_0 f(\Phi_{-s_4}^Y(\Phi_{s_1}^X(p))) = -X_p(Yf), \\
+    \partial_2\partial_3 F(0) &= \partial_{s_2}|_0\partial_{s_3}|_0 f(\Phi_{-s_3}^X(\Phi_{s_2}^Y(p))) = -Y_p(Xf), \\
+    \partial_2\partial_4 F(0) &= \partial_{s_2}|_0\partial_{s_4}|_0 f(\Phi_{-s_4}^Y(\Phi_{s_2}^Y(p))) = -Y_p(Yf), \\
+    \partial_3\partial_4 F(0) &= \partial_{s_3}|_0\partial_{s_4}|_0 f(\Phi_{-s_4}^Y(\Phi_{-s_3}^X(p))) = +X_p(Yf).
+  \end{align*}
+\end{itemize}
+将六项混合偏导相加，得
+\[
+  \sum_{i<j}\partial_i\partial_j F(0)
+  = (XY - X^2 - XY - YX - Y^2 + XY)f\big|_p
+  = \bigl(XY - YX - X^2 - Y^2\bigr)f\big|_p.
+\]
+代入 $g''(0)$ 公式，所有 $X^2 f$ 与 $Y^2 f$ 项精确抵消：
+\[
+  g''(0) = 2(X^2 + Y^2)f\big|_p + 2(XY - YX - X^2 - Y^2)f\big|_p
+         = 2\,[X,Y]_p(f).
+\]
+在 $p$ 附近局部坐标下，令 $f$ 依次取坐标函数 $x^k$，由 Taylor 展开 $x^k(c(t))=x^k(p)+t g'(0)+\tfrac12 t^2 g''(0)+O(t^3)$ 即得 $c(t) = p + t^2[X,Y]_p + O(t^3)$。
+\end{solution}
+
+\begin{solution}[2.6]
+记 $X_1=(\cos\theta,\sin\theta,\tan\phi,0)$，$X_2=(0,0,0,1)$。解析计算可得：
+\[
+  B_1 = [X_1,X_2] = (0,0,-\sec^2\phi,0), \quad
+  B_2 = [X_1,B_1] = (-\sin\theta\sec^2\phi,\cos\theta\sec^2\phi,0,0).
+\]
+在原点 $q_0=(0,0,0,0)$ 处四向量依次为 $e_1,e_4,-e_3,e_2$，构成满秩矩阵（秩为 $4$），这意味着前轮转向汽车仅靠前进与打方向盘即可到达任意姿态（Chow--Rashevskii 可达性）。
+
+由于侧移 $B_2=[X_1,[X_1,X_2]]$ 属二阶嵌套括号，令一阶交换子 $C(\varepsilon)=\Phi_{X_2}^{-\varepsilon}\Phi_{X_1}^{-\varepsilon}\Phi_{X_2}^{\varepsilon}\Phi_{X_1}^{\varepsilon}$（近似 $\Phi_{B_1}^{\varepsilon^2}$），再构造 10 段嵌套控制环路 $C^{-1}(\varepsilon)\circ\Phi_{X_1}^{-\varepsilon}\circ C(\varepsilon)\circ\Phi_{X_1}^{\varepsilon}(q_0)$，其主导位移恰为 $+\varepsilon^3[X_1,B_1]_{q_0}=(0,+\varepsilon^3,0,0)$。自包含代码如下：
+
+\begin{pythoncode}
+import numpy as np
+
+def num_jac(vf, p, h=1e-6):
+    n = len(p)
+    J = np.zeros((n, n))
+    for j in range(n):
+        e = np.zeros(n)
+        e[j] = h
+        J[:, j] = (vf(p + e) - vf(p - e)) / (2.0 * h)
+    return J
+
+def lie_br(X, Y, p):
+    return num_jac(Y, p) @ X(p) - num_jac(X, p) @ Y(p)
+
+def rk4(vf, y0, T, steps=80):
+    y = np.array(y0, dtype=float)
+    dt = T / steps
+    for _ in range(steps):
+        k1 = vf(y)
+        k2 = vf(y + 0.5 * dt * k1)
+        k3 = vf(y + 0.5 * dt * k2)
+        k4 = vf(y + dt * k3)
+        y = y + (dt / 6.0) * (k1 + 2*k2 + 2*k3 + k4)
+    return y
+
+# 4D 汽车模型: 状态 (x, y, theta, phi)
+XC = lambda p: np.array([np.cos(p[2]), np.sin(p[2]),
+                         np.tan(p[3]), 0.0])
+YC = lambda p: np.array([0.0, 0.0, 0.0, 1.0])
+B1 = lambda p: lie_br(XC, YC, p)
+B2 = lambda p: lie_br(XC, B1, p)
+
+q0 = np.zeros(4)
+M = np.column_stack([XC(q0), YC(q0), B1(q0), B2(q0)])
+print("Lie basis matrix at 0:\n", np.round(M, 6))
+print("Rank =", np.linalg.matrix_rank(M))
+
+def comm(p, e):
+    for vf, sgn in [(XC, 1), (YC, 1), (XC, -1), (YC, -1)]:
+        p = rk4(vf, p, sgn * e)
+    return p
+
+def comm_inv(p, e):
+    for vf, sgn in [(YC, 1), (XC, 1), (YC, -1), (XC, -1)]:
+        p = rk4(vf, p, sgn * e)
+    return p
+
+# 10 段嵌套交换子环路生成三阶侧移
+for eps in [0.4, 0.2, 0.1, 0.05]:
+    p = rk4(XC, q0, eps)
+    p = comm(p, eps)
+    p = rk4(XC, p, -eps)
+    p = comm_inv(p, eps)
+    print(f"eps={eps:.2f}: dy={p[1]:+.8f}, "
+          f"dy/e3={p[1]/eps**3:+.6f}, dth={p[2]:+.2e}")
+\end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+Lie basis matrix at 0:
+ [[ 1.  0.  0.  0.]
+ [ 0.  0.  0.  1.]
+ [ 0.  0. -1.  0.]
+ [ 0.  1.  0.  0.]]
+Rank = 4
+eps=0.40: dy=+0.06732492, dy/e3=+1.051952, dth=+2.08e-17
+eps=0.20: dy=+0.00810618, dy/e3=+1.013273, dth=+7.81e-18
+eps=0.10: dy=+0.00100333, dy/e3=+1.003330, dth=+2.17e-19
+eps=0.05: dy=+0.00012510, dy/e3=+1.000833, dth=+2.17e-19
+\end{verbatim}
+数值结果完全印证理论预测：矩阵满秩为 $4$，10 段闭合环路结束后车头朝向误差 $\Delta\theta$ 与方向盘转角误差 $\Delta\phi$ 均在机器零精度 $10^{-17}$--$10^{-19}$ 量级，而净侧移 $\Delta y$ 严格满足三次方标度律 $\Delta y/\varepsilon^3\to +1$（由 $\varepsilon=0.20$ 到 $0.10$ 再到 $0.05$，高阶误差按 $1/4$ 倍衰减，呈现 $O(\varepsilon^2)$ 修正），从计算层面精确解释了为何实际汽车平行泊车比理想独轮车需要更复杂的三阶“揉库”动作。
+\end{solution}

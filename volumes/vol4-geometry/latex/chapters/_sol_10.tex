@@ -1,0 +1,235 @@
+\section*{第 10 章}
+
+\begin{solution}[10.1]
+(1) \textbf{$S^2\times S^3$}：赋予乘积 CW 结构，它恰有 $1$ 个 $0$-胞腔、$1$ 个 $2$-胞腔、$1$ 个 $3$-胞腔与 $1$ 个 $5$-胞腔（$1,4$ 维无胞腔）。在胞腔链复形中，仅 $d_3:C_3^{\mathrm{CW}}\to C_2^{\mathrm{CW}}$ 可能非零；由于 $3$-胞腔 $e^0\times e^3$ 的贴附映射将边界 $\partial D^3$ 映入 $0$-胞腔 $e^0\times e^0$（不经过 $2$-胞腔），由胞腔边缘公式 \eqref{eq:ch10-cell-bdry} 知 $d_3=0$。因此全部 $d_k=0$，立得
+\[
+  H_i(S^2\times S^3;\Z)\iso
+  \begin{cases}
+    \Z, & i=0,2,3,5,\\
+    0, & \text{其他}.
+  \end{cases}
+\]
+因各同调群均自由，定理~\ref{thm:ch10-uct} 中 $\Ext^1_\Z(H_{i-1},\Z)=0$，故 $H^i(S^2\times S^3;\Z)\iso\Hom_\Z(H_i,\Z)\iso H_i(S^2\times S^3;\Z)$（在 $i=0,2,3,5$ 为 $\Z$，其余为 $0$）。
+
+(2) \textbf{闭不可定向曲面 $N_k$（$k\ge 1$）}：采用正 $2k$ 边形粘合字 $c_1^2c_2^2\cdots c_k^2$ 对应的 CW 结构（$1$ 个 $0$-胞腔、$k$ 个 $1$-胞腔、$1$ 个 $2$-胞腔）。胞腔链复形为
+\[
+  0\to\Z\xrightarrow{\;d_2\;}\Z^k\xrightarrow{\;d_1=0\;}\Z\to 0.
+\]
+每个 $1$-胞腔 $c_j$ 在边界字中以净指数 $+2$ 出现，故由公式 \eqref{eq:ch10-cell-bdry} 有 $d_2(1)=(2,2,\dots,2)$。显然 $d_2$ 单射，故 $H_2(N_k;\Z)=0$。更换 $\Z^k$ 的基，将最后一个基元改为 $v=(1,1,\dots,1)$（其余为标准基 $e_1,\dots,e_{k-1}$），则 $d_2(1)=2v$，于是 $H_1(N_k;\Z)\iso\Z^k/\Z(2v)\iso\Z^{k-1}\oplus\Z/2$，且 $H_0(N_k;\Z)\iso\Z$。
+
+再由定理~\ref{thm:ch10-uct}（$\Ext^1_\Z(\Z,\Z)=0$，$\Ext^1_\Z(\Z/2,\Z)\iso\Z/2$）：
+\begin{align*}
+  H^0(N_k;\Z) &\iso \Hom(\Z,\Z)\iso\Z,\\
+  H^1(N_k;\Z) &\iso \Hom(\Z^{k-1}\oplus\Z/2,\Z)\oplus\Ext^1(\Z,\Z)\iso\Z^{k-1},\\
+  H^2(N_k;\Z) &\iso \Hom(0,\Z)\oplus\Ext^1(\Z^{k-1}\oplus\Z/2,\Z)\iso\Z/2,
+\end{align*}
+其余维数均为 $0$。
+\end{solution}
+
+\begin{solution}[10.2]
+(a) 由推论~\ref{cor:ch10-pd-cor}，$H^*(\CP^{2m};\Z)\iso\Z[\alpha]/(\alpha^{2m+1})$（$|\alpha|=2$）。设 $f:\CP^{2m}\to\CP^{2m}$ 连续，则诱导环同态 $f^*$ 在 $H^2(\CP^{2m};\Z)=\Z\alpha$ 上为 $f^*(\alpha)=d\alpha$（$d\in\Z$）。由环同态性质，对一切 $0\le k\le 2m$ 有 $f^*(\alpha^k)=d^k\alpha^k$。在 $\Q$ 系数下 $H_{2k}(\CP^{2m};\Q)\iso H^{2k}(\CP^{2m};\Q)^*$，矩阵转置不改迹，且奇维数同调为零，故 Lefschetz 数为
+\[
+  L(f)=\sum_{k=0}^{2m}(-1)^{2k}\tr\bigl(f_*|_{H_{2k}(\CP^{2m};\Q)}\bigr)
+  =1+d+d^2+\cdots+d^{2m}.
+\]
+考察整数 $d$：若 $d=1$，则 $L(f)=2m+1\ge 1$；若 $d\ne 1$，则
+\[
+  L(f)=\frac{d^{2m+1}-1}{d-1}>0
+\]
+（因 $d>1$ 时分子分母均正；$d\le 0$ 时分子 $\le -1$ 而分母 $\le -1$，商仍严格为正）。故对一切连续映射 $f$ 恒有 $L(f)\ne 0$，由定理~\ref{thm:ch10-lefschetz} 知 $f$ 必有不动点。
+
+对奇数复维 $\CP^{2m+1}$，在齐次坐标上定义连续映射
+\[
+  g\bigl([z_0:z_1:\cdots:z_{2m}:z_{2m+1}]\bigr)
+  =\bigl[-\bar z_1:\bar z_0:\cdots:-\bar z_{2m+1}:\bar z_{2m}\bigr].
+\]
+若某点 $z$ 为不动点，则存在 $\lambda\in\C\setminus\{0\}$ 使对每个 $j=0,\dots,m$ 均有 $-\bar z_{2j+1}=\lambda z_{2j}$ 且 $\bar z_{2j}=\lambda z_{2j+1}$。取共轭代入得 $z_{2j}=\bar\lambda\bar z_{2j+1}=-|\lambda|^2 z_{2j}$，由于 $1+|\lambda|^2>0$ 迫使 $z_{2j}=0$ 进而 $z_{2j+1}=0$，与齐次坐标不全为零矛盾。故 $g$ 无不动点。
+
+(b) 反设 $S^{2m}$ 存在处处非零连续切向量场 $v(x)$（$v(x)\perp x$）。归一化令 $|v(x)|=1$，定义连续同伦 $F(x,t)=(\cos\pi t)x+(\sin\pi t)v(x)\in S^{2m}$（$t\in[0,1]$），连接 $\id_{S^{2m}}$ 与对径映射 $-\id$。一方面，对径映射无不动点，故由定理~\ref{thm:ch10-lefschetz} 必有 $L(-\id)=0$；另一方面，由同伦不变性 $L(-\id)=L(\id_{S^{2m}})=\chi(S^{2m})=1+(-1)^{2m}=2\ne 0$，矛盾。
+\end{solution}
+
+\begin{solution}[10.3]
+(a) 由推论~\ref{cor:ch10-pd-cor}，$H^*(\CP^2;\Z)\iso\Z[\alpha]/(\alpha^3)$（$|\alpha|=2$），其中 $\alpha$ 生成 $H^2(\CP^2;\Z)\iso\Z$，$\alpha^2$ 生成 $H^4(\CP^2;\Z)\iso\Z$。设 $f:\CP^2\to\CP^2$ 为任意连续映射，记 $f^*(\alpha)=d\alpha$（$d\in\Z$）。因 $f^*$ 是环同态（定理~\ref{thm:ch10-graded-comm}），有
+\[
+  f^*(\alpha^2)=f^*(\alpha)\smile f^*(\alpha)=(d\alpha)\smile(d\alpha)=d^2\alpha^2.
+\]
+于是 $f_*([\CP^2])=d^2[\CP^2]$，映射度 $\deg(f)=d^2\ge 0$ 恒为非负完全平方数，绝不可能等于 $-1$。因而 $\CP^2$ 不存在任何定向反转的同伦等价（更不存在定向反转自同胚）。
+
+(b) 设 $m>n\ge 1$，$f:\RP^m\to\RP^n$ 为连续映射。由推论~\ref{cor:ch10-pd-cor}，有 $H^*(\RP^m;\Z/2)\iso\Z/2[x]/(x^{m+1})$ 与 $H^*(\RP^n;\Z/2)\iso\Z/2[y]/(y^{n+1})$（$|x|=|y|=1$）。因 $f^*:H^1(\RP^n;\Z/2)\to H^1(\RP^m;\Z/2)$ 必映 $y$ 至 $cx$（$c\in\Z/2$），在 $n+1$ 维处利用 $y^{n+1}=0$ 及环同态性质得
+\[
+  0=f^*(y^{n+1})=\bigl(f^*(y)\bigr)^{n+1}=c^{n+1}x^{n+1}.
+\]
+因为 $m\ge n+1$，元 $x^{n+1}\in H^{n+1}(\RP^m;\Z/2)\iso\Z/2$ 非零，故必有 $c^{n+1}=0\in\Z/2$，从而 $c=0$。由此对一切 $k\ge 1$，有 $f^*(y^k)=(cx)^k=0$，即 $f^*$ 在所有正维 $\Z/2$-上同调上均为零同态。
+\end{solution}
+
+\begin{solution}[10.4]
+(a) 因 $M$ 为闭连通可定向 $4$-流形，$H_0(M;\Z)\iso H_4(M;\Z)\iso\Z$，且由定理~\ref{thm:ch10-poincare} 与定理~\ref{thm:ch10-uct}（所有同调群有限生成，记 $H_k=F_k\oplus T_k$，则 $H^k\iso F_k\oplus T_{k-1}$ 且 $H^k\iso H_{4-k}$）：
+\begin{itemize}
+  \item $H_0(M;\Z)\iso\Z$，$H^0(M;\Z)\iso\Z$；
+  \item $H_4(M;\Z)\iso\Z$，$H^4(M;\Z)\iso\Z$（$T_3=0$，故 $H_3$ 无挠）；
+  \item $H_1(M;\Z)\iso\Z^r\oplus T$（已知），故 $H^1(M;\Z)\iso\Hom(\Z^r\oplus T,\Z)\iso\Z^r$；
+  \item 由 $H_3(M;\Z)\iso H^1(M;\Z)$ 得 $H_3(M;\Z)\iso\Z^r$；
+  \item 由 $H^3(M;\Z)\iso H_1(M;\Z)$ 得 $H^3(M;\Z)\iso\Z^r\oplus T$；
+  \item 由 $H^3\iso F_3\oplus T_2$ 得 $T_2\iso T$，故 $H_2(M;\Z)\iso\Z^{b_2}\oplus T$，且 $H^2(M;\Z)\iso H_2(M;\Z)\iso\Z^{b_2}\oplus T$（与 $F_2\oplus T_1=\Z^{b_2}\oplus T$ 自洽）。
+\end{itemize}
+
+(b) 设 $\dim M=4k+2$。考察 $\Q$-双线性配对
+\[
+  \omega:H^{2k+1}(M;\Q)\times H^{2k+1}(M;\Q)\longrightarrow \Q,\qquad
+  \omega(\alpha,\beta)=\langle\alpha\smile\beta,[M]\rangle.
+\]
+因 $2k+1$ 为奇数，由定理~\ref{thm:ch10-graded-comm} 的分级交换性有
+\[
+  \omega(\beta,\alpha)=\langle\beta\smile\alpha,[M]\rangle
+  =(-1)^{(2k+1)^2}\langle\alpha\smile\beta,[M]\rangle=-\omega(\alpha,\beta),
+\]
+即 $\omega$ 反对称。再证非退化：若 $\alpha\in H^{2k+1}(M;\Q)$ 满足对一切 $\beta$ 均有 $\omega(\alpha,\beta)=0$，则由求值伴随律 $\langle\beta,\alpha\frown[M]\rangle=\langle\beta\smile\alpha,[M]\rangle=0$ 对一切 $\beta\in H^{2k+1}(M;\Q)\iso H_{2k+1}(M;\Q)^*$ 成立，故 $\alpha\frown[M]=0$。由定理~\ref{thm:ch10-poincare}，$D_M$ 为同构，必有 $\alpha=0$。
+
+线性代数中，有限维实/有理向量空间上存在非退化反对称双线性形式（可逆斜对称矩阵 $A^T=-A$ 满足 $\det(A)=(-1)^{\dim V}\det(A)\ne 0$）迫使维数为偶数，故 $b_{2k+1}(M)=\dim_\Q H^{2k+1}(M;\Q)$ 必为偶数。由 Poincar\'e 对偶 $b_i(M)=b_{4k+2-i}(M)$，Euler 示性数为
+\[
+  \chi(M)=2\sum_{i=0}^{2k}(-1)^i b_i(M)-b_{2k+1}(M),
+\]
+两项均为偶数，故 $\chi(M)$ 必为偶数。
+\end{solution}
+
+\begin{solution}[10.5]
+考察空间对 $(E,E_0)$ 的整系数上同调长正合列：
+\[
+  \cdots\to H^k(E,E_0)\xrightarrow{\;j^*\;} H^k(E)\xrightarrow{\;i^*\;} H^k(E_0)\xrightarrow{\;\delta\;} H^{k+1}(E,E_0)\to\cdots.
+\]
+做三项标准等同：(1) 因 $\pi:E\to M$ 是同伦等价（逆为零截面 $s_0$），$\pi^*:H^k(M)\xrightarrow{\sim} H^k(E)$ 为同构；(2) 因 $S(E)\into E_0$ 为形变收缩，限制 $H^k(E_0)\xrightarrow{\sim} H^k(S(E))$ 为同构，在此等同下 $i^*\circ\pi^*$ 正是球面丛投影诱导映射 $(\pi|_{S(E)})^*:H^k(M)\to H^k(S(E))$；(3) 由定理~\ref{thm:ch10-thom}，Thom 同构 $\Phi:H^{k-r}(M)\xrightarrow{\sim} H^k(E,E_0)$ 由 $\alpha\mapsto\pi^*(\alpha)\smile u_E$ 给出。
+
+只需计算复合 $s_0^*\circ j^*\circ\Phi:H^{k-r}(M)\to H^k(M)$。利用杯积自然性与 $s_0^*\circ\pi^*=\id$，得
+\begin{align*}
+  s_0^*\bigl(j^*(\Phi(\alpha))\bigr)
+  &= s_0^*\bigl(j^*(\pi^*(\alpha)\smile u_E)\bigr)
+  = s_0^*\bigl(\pi^*(\alpha)\smile j^*(u_E)\bigr)\\
+  &= (s_0^*\pi^*\alpha)\smile s_0^*j^*(u_E)
+  = \alpha\smile e(E).
+\end{align*}
+将上述三项同构代入 $(E,E_0)$ 长正合列，即得 Gysin 长正合列：
+\[
+  \cdots\to H^{k-r}(M)\xrightarrow{\;\smile e(E)\;} H^k(M)\xrightarrow{\;\pi^*\;} H^k(S(E))\to H^{k-r+1}(M)\to\cdots.
+\]
+
+现取 $M=\CP^n$，$E=\gamma^1_n=\{(L,v)\in\CP^n\times\C^{n+1}:v\in L\}$ 为重言复线丛（实秩 $r=2$，复结构赋予自然 $\Z$-定向）。赋 $\C^{n+1}$ 标准 Hermite 度量后，单位球面丛 $S(\gamma^1_n)$ 由单位向量 $v\in S^{2n+1}$ 唯一确定（$L=\C v$），即 $S(\gamma^1_n)=S^{2n+1}$。因 $H^k(S^{2n+1};\Z)$ 仅在 $k=0$ 与 $k=2n+1$ 为 $\Z$、其余皆为零，Gysin 长正合列在 $1\le k\le 2n$ 处给出：
+\begin{itemize}
+  \item 当 $k=1$ 时，$0=H^{-1}(\CP^n)\to H^1(\CP^n)\to H^1(S^{2n+1})=0$，故 $H^1(\CP^n)=0$；
+  \item 当 $2\le k\le 2n$ 时，两端 $H^{k-1}(S^{2n+1})=H^k(S^{2n+1})=0$，故乘法映射
+  \[
+    \smile e(\gamma^1_n): H^{k-2}(\CP^n;\Z)\xrightarrow{\;\sim\;} H^k(\CP^n;\Z)
+  \]
+  是同构！
+\end{itemize}
+令 $\alpha=e(\gamma^1_n)\in H^2(\CP^n;\Z)$。由 $H^0(\CP^n)=\Z\cdot 1$ 与 $H^1(\CP^n)=0$ 沿上述同构每步加 $2$ 递推：所有奇维 $H^{2j+1}(\CP^n)=0$，所有偶维 $H^{2j}(\CP^n)=\Z\cdot\alpha^j$（$0\le j\le n$），且对 $k>2n$ 有 $H^k(\CP^n)=0$（$\CP^n$ 是 $2n$ 维 CW 复形，故 $\alpha^{n+1}=0$）。因此 $H^*(\CP^n;\Z)\iso\Z[\alpha]/(\alpha^{n+1})$。
+\end{solution}
+
+\begin{solution}[10.6]
+利用 $\mathbb{F}_2$ 行化简求零空间与秩，先在 $6$ 顶点单纯 $\RP^2$ 上提取非上边缘 $1$-上循环 $\alpha$ 并验证 $\langle\alpha\smile\alpha,[\RP^2]_2\rangle\equiv 1\pmod 2$，再构造 $3\times 3$ 周期反折网格三角化的 Klein 瓶（右边界 $i=3$ 按 $j\mapsto (3-j)\bmod 3$ 反向粘回 $i=0$）并检验全部边恰属两个三角形且 $\partial_1\partial_2=0$。完整自包含 Python 代码如下：
+\begin{pythoncode}
+import numpy as np
+
+def rref_f2(M):
+    A = (M.copy() % 2).astype(int)
+    rows, cols = A.shape
+    pivs, r = [], 0
+    for c in range(cols):
+        piv = None
+        for i in range(r, rows):
+            if A[i, c] == 1:
+                piv = i
+                break
+        if piv is None:
+            continue
+        A[[r, piv]] = A[[piv, r]]
+        for i in range(rows):
+            if i != r and A[i, c] == 1:
+                A[i] ^= A[r]
+        pivs.append(c)
+        r += 1
+    return A, pivs
+
+def nullspace_f2(M):
+    A, pivs = rref_f2(M)
+    cols = M.shape[1]
+    free = [c for c in range(cols) if c not in pivs]
+    basis = []
+    for f in free:
+        v = np.zeros(cols, dtype=int)
+        v[f] = 1
+        for r, p in enumerate(pivs):
+            v[p] = A[r, f]
+        basis.append(v)
+    return basis
+
+def build(n_verts, tris):
+    pairs = ((0, 1), (0, 2), (1, 2))
+    edges = sorted({tuple(sorted((t[i], t[j])))
+                    for t in tris for i, j in pairs})
+    eidx = {e: i for i, e in enumerate(edges)}
+    faces = sorted(tuple(sorted(t)) for t in tris)
+    d1 = np.zeros((n_verts, len(edges)), dtype=int)
+    for j, (u, v) in enumerate(edges):
+        d1[v, j], d1[u, j] = 1, -1
+    d2 = np.zeros((len(edges), len(faces)), dtype=int)
+    for k, (u, v, w) in enumerate(faces):
+        d2[eidx[(v, w)], k] = 1
+        d2[eidx[(u, w)], k] = -1
+        d2[eidx[(u, v)], k] = 1
+    return edges, eidx, faces, d1, d2
+
+# 1. RP2 上求非恰当 1-上循环并验证模 2 杯积非零
+tris_RP2 = [
+    (0,1,2), (0,2,3), (0,3,4), (0,4,5), (0,5,1),
+    (1,2,4), (2,3,5), (3,4,1), (4,5,2), (5,1,3),
+]
+edges, eidx, faces, d1, d2 = build(6, tris_RP2)
+cocycles = nullspace_f2(d2.T)
+r_cob = len(rref_f2(d1.T)[1])
+alpha = None
+for v in cocycles:
+    if len(rref_f2(np.column_stack([d1.T, v]))[1]) > r_cob:
+        alpha = v
+        break
+assert alpha is not None and np.all((d2.T @ alpha) % 2 == 0)
+cup_sq = sum(alpha[eidx[(v0, v1)]] * alpha[eidx[(v1, v2)]]
+             for v0, v1, v2 in faces) % 2
+print('RP2: dim Z1(F2)=', len(cocycles), 'dim B1(F2)=', r_cob)
+print('RP2: <alpha cup alpha, [RP2]_2> mod 2 =', int(cup_sq))
+
+# 2. Klein 瓶的 3x3 网格三角化与实数及模 2 Betti 数
+def vid_k(i, j):
+    if i == 3:
+        i, j = 0, (3 - j) % 3
+    return 3 * i + (j % 3)
+
+tris_K = []
+for i in range(3):
+    for j in range(3):
+        a, b = vid_k(i, j), vid_k(i + 1, j)
+        c, d = vid_k(i + 1, j + 1), vid_k(i, j + 1)
+        tris_K.extend([(a, b, c), (a, c, d)])
+
+eK, _, fK, d1K, d2K = build(9, tris_K)
+assert np.all(d1K @ d2K == 0)
+assert len(eK) == 27 and len(set(fK)) == 18
+assert np.all(np.sum(np.abs(d2K), axis=1) == 2)
+r1R = int(np.linalg.matrix_rank(d1K.astype(float)))
+r2R = int(np.linalg.matrix_rank(d2K.astype(float)))
+r12 = len(rref_f2(d1K)[1])
+r22 = len(rref_f2(d2K)[1])
+print('Klein: V=9, E=27, F=18')
+print('Klein Betti(R) =', (9 - r1R, 27 - r1R - r2R, 18 - r2R))
+print('Klein Betti(F2)=', (9 - r12, 27 - r12 - r22, 18 - r22))
+\end{pythoncode}
+
+实际运行输出：
+\begin{verbatim}
+RP2: dim Z1(F2)= 6 dim B1(F2)= 5
+RP2: <alpha cup alpha, [RP2]_2> mod 2 = 1
+Klein: V=9, E=27, F=18
+Klein Betti(R) = (1, 1, 0)
+Klein Betti(F2)= (1, 2, 1)
+\end{verbatim}
+\noindent\textbf{结果解读}：在 $\RP^2$ 上，$\dim Z^1(\mathbb{F}_2)=6,\dim B^1(\mathbb{F}_2)=5$ 给出 $H^1(\RP^2;\Z/2)\iso\Z/2$，其唯一非零类 $\alpha$ 的杯积平方在模 $2$ 基本类（全部 $10$ 个三角形之和）上求值为 $1$，直接数值印证 $H^*(\RP^2;\Z/2)\iso\Z/2[\alpha]/(\alpha^3)$。对 Klein 瓶 $N_2$，习题 10.1 给出 $H_*(K;\Z)=(\Z,\Z\oplus\Z/2,0)$，故实系数 Betti 数为 $(1,1,0)$，而在 $\mathbb{F}_2$ 下 $H_1$ 挠部分经 UCT 在 $H_1$ 与 $H_2$ 各贡献一维，变成 $(1,2,1)$，且两侧均满足 $\chi=9-27+18=0$。
+\end{solution}

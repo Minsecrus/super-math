@@ -1,0 +1,31 @@
+% chk_solutions.tex — 单章《习题全解》独立编译外壳（由 tools/check_chapter.py --sol 调用）
+% 需预先定义：\chkfile（解答文件路径）、\chkaux（对应章节检查作业名，供 xr-hyper 解析主书编号）
+\ifdefined\catcompact\else\def\catcompact{1}\fi
+\ifnum\catcompact=1
+  \documentclass[UTF8,fontset=none,twocolumn,openany]{ctexbook}
+\else
+  \documentclass[UTF8,fontset=none,oneside,openany,zihao=5]{ctexbook}
+\fi
+\usepackage{xr-hyper}
+\input{preamble}
+\externaldocument{\chkaux}
+\begin{document}
+\makeatletter
+\@mainmattertrue
+\pagenumbering{arabic}
+\let\cat@orig@section\section
+\renewcommand{\section}{\@ifstar\cat@sol@chap\cat@orig@section}
+\newcommand{\cat@sol@chap}[1]{%
+  \par\addvspace{9pt plus 3pt minus 2pt}%
+  \needspace{4\baselineskip}%
+  \phantomsection
+  \addcontentsline{toc}{section}{#1 参考解答}%
+  \markboth{#1 参考解答}{#1 参考解答}%
+  {\centering\large\bfseries\color{PrimaryNavy} #1\quad 参考解答\par}%
+  \nopagebreak\vspace{2pt}%
+  \noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par\nopagebreak\vspace{4pt}%
+}
+\makeatother
+\pagestyle{fancy}
+\input{\chkfile}
+\end{document}

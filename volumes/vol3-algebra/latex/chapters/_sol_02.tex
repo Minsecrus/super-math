@@ -1,0 +1,186 @@
+% ============================================================================
+% _sol_02.tex — 第 2 章《有限群、自由群与组合/几何群论》6 道习题完整参考解答
+% ============================================================================
+
+\section*{第 2 章}
+
+\begin{solution}[2.1]
+  把正方形的顶点依次记为 $1, 2, 3, 4$。着色是映射 $f \colon \{1, 2, 3, 4\} \to \{1, \dots, k\}$，$D_4$ 按 $(gf)(i) = f(g^{-1}(i))$ 作用于全部 $k^4$ 种着色。$gf = f$ 当且仅当 $f$ 在 $\langle g\rangle$ 的每个轨道上取常值，即在 $g$ 的每个轮换（含不动点）上取常值，所以 $g$ 固定的着色数为 $k^{c(g)}$，$c(g)$ 为 $g$ 的轮换个数。$D_4$ 的 $8$ 个元素作为顶点置换如下：
+  \begin{itemize}[leftmargin=1.4em]
+    \item 恒等：$c(g) = 4$，贡献 $k^4$；
+    \item 转 $90^\circ$ 与 $270^\circ$，即 $(1234)$ 与 $(1432)$：$c(g) = 1$，贡献 $2k$；
+    \item 转 $180^\circ$，即 $(13)(24)$：$c(g) = 2$，贡献 $k^2$；
+    \item 关于两条对角线的反射 $(24)$ 与 $(13)$：$c(g) = 3$，贡献 $2k^3$；
+    \item 关于两组对边中点连线的反射 $(12)(34)$ 与 $(14)(23)$：$c(g) = 2$，贡献 $2k^2$。
+  \end{itemize}
+  由引理~\ref{lem:ch2-burnside}，不同着色的个数为
+  \[
+    \frac{1}{8}\bigl(k^4 + 2k^3 + (1 + 2)k^2 + 2k\bigr) = \frac{1}{8}\bigl(k^4 + 2k^3 + 3k^2 + 2k\bigr).
+  \]
+  $k = 2$ 时得 $(16 + 16 + 12 + 4)/8 = 6$。用黑白两色，按顶点 $1, 2, 3, 4$ 的顺序写出代表元，六个等价类及其所含着色数为：全白 $\mathrm{WWWW}$（$1$）；全黑 $\mathrm{BBBB}$（$1$）；一黑三白 $\mathrm{BWWW}$（$4$）；一白三黑 $\mathrm{WBBB}$（$4$）；两黑相邻 $\mathrm{BBWW}$（$4$）；两黑相对 $\mathrm{BWBW}$（$2$）。这六类两两不等价：黑顶点个数在 $D_4$ 作用下不变，而 $D_4$ 的元素把正方形的边映为边，因此保持两个黑顶点是否相邻。各类所含着色数之和 $1 + 1 + 4 + 4 + 4 + 2 = 16 = 2^4$，与全部着色数一致。
+\end{solution}
+
+\begin{solution}[2.2]
+  $45 = 3^2 \cdot 5$。由定理~\ref{thm:ch2-sylow}(3)，$n_5 \mid 9$ 且 $n_5 \equiv 1 \pmod 5$；$9$ 的因子 $1, 3, 9$ 模 $5$ 分别为 $1, 3, 4$，故 $n_5 = 1$。同样 $n_3 \mid 5$ 且 $n_3 \equiv 1 \pmod 3$；$5$ 的因子 $1, 5$ 模 $3$ 分别为 $1, 2$，故 $n_3 = 1$。Sylow 子群的共轭仍是同阶子群，因而仍是 Sylow 子群，所以唯一的 Sylow $3$-子群 $P$（阶 $9$）与唯一的 Sylow $5$-子群 $Q$（阶 $5$）都正规。由定理~\ref{thm:ch2-nilpotent-sylow}，$G \cong P \times Q$。
+
+  由定理~\ref{thm:ch2-p-group-center}，$P$ 交换且 $P \cong \Z/9$ 或 $(\Z/3)^2$；$Q$ 的阶为素数，由 Lagrange 定理它由任一非单位元生成，$Q \cong \Z/5$。交换群的直积交换，所以 $G$ 交换。
+
+  若 $\gcd(a, b) = 1$，则 $\Z/a \times \Z/b$ 中元素 $(1, 1)$ 的阶为 $\lcm(a, b) = ab$，故 $\Z/a \times \Z/b \cong \Z/ab$。于是
+  \[
+    \begin{aligned}
+      G &\cong \Z/9 \times \Z/5 \cong \Z/45 \quad\text{或} \\
+      G &\cong \Z/3 \times (\Z/3 \times \Z/5) \cong \Z/3 \times \Z/15 .
+    \end{aligned}
+  \]
+  二者不同构：$\Z/45$ 含 $45$ 阶元，而 $\Z/3 \times \Z/15$ 的每个元素 $x$ 满足 $15x = 0$。两个群的阶都是 $45$，所以两种情形都确实出现。
+\end{solution}
+
+\begin{solution}[2.3]
+  取一个双射 $G \cong \{1, \dots, 2m\}$ 把 $\operatorname{Sym}(G)$ 等同于 $S_{2m}$。换一个双射相当于用 $S_{2m}$ 中某个元素共轭，而 $\sgn$ 是到交换群的同态，在共轭下不变，所以 $\operatorname{Sym}(G)$ 上的 $\sgn$ 良定。
+
+  \textbf{(a)} 因 $2 \mid 2m$，由定理~\ref{thm:ch2-cauchy} 存在 $2$ 阶元 $t$。$\lambda(t)$ 是 $g \mapsto tg$。由 $t \ne 1$ 得 $tg \ne g$，所以 $\lambda(t)$ 没有不动点；又 $\lambda(t)^2 = \lambda(t^2) = \id$。因此 $\langle\lambda(t)\rangle$ 的每个轨道恰为两元集 $\{g, tg\}$（即右陪集 $\langle t\rangle g$），这些轨道划分 $G$，共有 $2m/2 = m$ 个，$\lambda(t)$ 在每个轨道上交换两个元素。于是 $\lambda(t)$ 是 $m$ 个不交对换 $(g\ \, tg)$ 之积，$\sgn\lambda(t) = (-1)^m = -1$，因为 $m$ 为奇数。
+
+  \textbf{(b)} $\varepsilon = \sgn \circ \lambda \colon G \to \{\pm 1\}$ 是两个同态的复合，因而是同态；$\varepsilon(t) = -1$ 说明它是满的。于是 $N = \Ker\varepsilon$ 是 $G$ 的正规子群，$G/N \cong \{\pm 1\}$，$[G : N] = 2$，$|N| = m$。由 $m > 1$ 得 $N \ne 1$，由 $[G : N] = 2$ 得 $N \ne G$，所以 $G$ 不是单群。
+
+  条件 $m > 1$ 不可去掉：$m = 1$ 时 $G = \Z/2$ 是单群。作为推论，偶数阶的非交换单群的阶必被 $4$ 整除，例如阶为 $30$、$90$、$126$ 的群都不是单群。
+\end{solution}
+
+\begin{solution}[2.4]
+  \textbf{(a)} 由自由群的泛性质，$\alpha(a_1 \cdots a_n) = \alpha(a_1) + \cdots + \alpha(a_n)$，而 $x^{\pm 1}$ 与 $y^{\pm 1}$ 都映为 $\Z/2$ 的生成元 $1$（在 $\Z/2$ 中 $-1 = 1$），所以对任意字有 $\alpha(a_1 \cdots a_n) \equiv n \pmod 2$。特别地，既约字 $c$ 属于 $\Ker\alpha$ 当且仅当它的长度为偶数。
+
+  令 $u = x^2$，$v = xy$，$w = yx^{-1}$，$H = \langle u, v, w\rangle$。三个生成元长度都是 $2$，故 $H \subseteq \Ker\alpha$。反之，$16$ 种两字母字都属于 $H$：
+  \[
+    \begin{aligned}
+      &xx^{-1} = x^{-1}x = yy^{-1} = y^{-1}y = 1, \\
+      &x^2 = u, \quad x^{-2} = u^{-1}, \quad xy = v, \quad y^{-1}x^{-1} = v^{-1}, \\
+      &yx^{-1} = w, \quad xy^{-1} = w^{-1}, \quad yx = (yx^{-1})x^2 = wu, \\
+      &x^{-1}y^{-1} = (yx)^{-1} = u^{-1}w^{-1}, \quad x^{-1}y = x^{-2}(xy) = u^{-1}v, \\
+      &y^{-1}x = (x^{-1}y)^{-1} = v^{-1}u, \quad y^2 = (yx^{-1})(xy) = wv, \\
+      &y^{-2} = (y^2)^{-1} = v^{-1}w^{-1}.
+    \end{aligned}
+  \]
+  这里列出 $4 + 12 = 16$ 种。若 $c = a_1 a_2 \cdots a_{2r}$ 是偶数长的既约字，则 $c = (a_1a_2)(a_3a_4)\cdots(a_{2r-1}a_{2r}) \in H$。所以 $\Ker\alpha = H$。
+
+  \textbf{(b)} $\alpha$ 是满同态，故 $[F : \Ker\alpha] = |\Z/2| = 2$。由定理~\ref{thm:ch2-nielsen-schreier}，取 $n = 2$、$i = 2$，$\Ker\alpha$ 是秩为 $1 + 2(2 - 1) = 3$ 的自由群；由于自由群的秩是同构不变量，这个秩是确定的。于是秩 $2$ 的自由群 $F$ 含有与 $F_3$ 同构的子群。
+
+  从定理~\ref{thm:ch2-nielsen-schreier} 证明要点中的图的角度看：$F$ 的 Cayley 图是 $4$ 正则树 $T$，商图 $\Ker\alpha\backslash T$ 有 $i = 2$ 个顶点（偶长字与奇长字两类）与 $in = 4$ 条边，其基本群的秩为 $4 - 2 + 1 = 3$。具体地，取右陪集代表系 $\{1, x\}$（它对应商图中由连接两顶点的一条 $x$-边构成的极大树），记 $\overline{g}$ 为 $(\Ker\alpha)\, g$ 的代表元，Schreier 生成元 $t s\,\overline{ts}^{\,-1}$（$t \in \{1, x\}$，$s \in \{x, y\}$）依次为 $1$、$yx^{-1}$、$x^2$、$xy$，平凡的那个对应极大树中的边，非平凡的三个恰是 $w, u, v$，对应不在极大树中的其余三条边；按证明要点中的构造，它们构成 $\Ker\alpha$ 的一组自由基，这与 (a) 中给出的生成元一致，也与秩 $3$ 相符。
+\end{solution}
+
+\begin{solution}[2.5]
+  置换按从右到左复合。对 $\sigma \in S_n$ 记 $\operatorname{Fix}(\sigma) = \{i \mid \sigma(i) = i\}$。先记下共轭公式：对 $g \in S_n$，
+  \begin{equation*}
+    g\,(i_1\ i_2\ \cdots\ i_r)\,g^{-1} = (g(i_1)\ g(i_2)\ \cdots\ g(i_r)),
+  \end{equation*}
+  因为左边把 $g(i_s)$ 映为 $g(i_{s+1})$（下标模 $r$），并固定不形如 $g(i_s)$ 的点。
+
+  \textbf{(a)} 每个置换是对换之积，$A_n = \Ker\sgn$ 中的元素是偶数个对换之积，把这些对换相邻两两分组。两个相同的对换之积为 $1$。恰有一个公共点的两个对换可写成 $(ij)(jk)$，$i, j, k$ 互不相同；它把 $k \mapsto j \mapsto i$，$i \mapsto j$，$j \mapsto k$，所以 $(ij)(jk) = (ijk)$。两个不交的对换满足 $(ij)(kl) = (ijk)(jkl)$：右边把 $i \mapsto i \mapsto j$，$j \mapsto k \mapsto i$，$k \mapsto l \mapsto l$，$l \mapsto j \mapsto k$。因此 $A_n$ 的每个元素是 $3$-轮换之积。反之 $(ijk) = (ij)(jk)$ 是偶置换。所以 $n \ge 3$ 时 $A_n$ 由 $3$-轮换生成。
+
+  \textbf{(b)} 设 $(i\,j\,k)$ 与 $(i'\,j'\,k')$ 是两个 $3$-轮换。取双射 $g$ 使 $g(i) = i'$，$g(j) = j'$，$g(k) = k'$，并把 $\{1, \dots, n\} \setminus \{i, j, k\}$ 任意双射到 $\{1, \dots, n\} \setminus \{i', j', k'\}$，则 $g \in S_n$ 且由共轭公式 $g(ijk)g^{-1} = (i'j'k')$。若 $g$ 是奇置换，因 $n \ge 5$，存在 $\{i', j', k'\}$ 之外的两点 $d \ne e$；$(de)$ 与 $(i'j'k')$ 不交因而可交换。令 $g' = (de)g \in A_n$，则 $g'(ijk)g'^{-1} = (de)(i'j'k')(de)^{-1} = (i'j'k')$。
+
+  \textbf{(c)} 按题设取 $\sigma$，并设 $\sigma$ 不是 $3$-轮换。对 $3$-轮换 $\gamma$ 令 $\tau = \gamma\sigma\gamma^{-1}\sigma^{-1}$。$\gamma \in A_n$ 且 $N \trianglelefteq A_n$，故 $\gamma\sigma\gamma^{-1} \in N$，从而 $\tau \in N$。$\gamma$ 将取为 $(i_3\,i_4\,i_5)$ 的形式，于是有
+  \[
+    x \in \operatorname{Fix}(\sigma) \setminus \{i_3, i_4, i_5\} \implies x \in \operatorname{Fix}(\tau), \tag{$\ast$}
+  \]
+  因为 $\sigma^{\pm 1}$ 与 $\gamma^{\pm 1}$ 都固定 $x$。把 $\sigma$ 写成不交轮换之积，分两种情形。
+
+  \emph{情形 1：$\sigma$ 含长度至少为 $3$ 的轮换。}取其中的 $i_1, i_2, i_3$ 使 $\sigma(i_1) = i_2$，$\sigma(i_2) = i_3$。除 $i_1, i_2, i_3$ 外 $\sigma$ 至少还移动两个点 $i_4, i_5$：若该轮换长度至少为 $5$，取其中后续两点；若长度为 $4$，因 $4$-轮换是奇置换而 $\sigma$ 是偶置换，$\sigma$ 还有别的非平凡轮换，它至少移动两个点；若长度为 $3$，因 $\sigma$ 不是 $3$-轮换，同样还有别的非平凡轮换。令 $\gamma = (i_3\,i_4\,i_5)$。则
+  \[
+    \tau(i_2) = \gamma\sigma\gamma^{-1}(i_1) = \gamma\sigma(i_1) = \gamma(i_2) = i_2 ,
+  \]
+  而 $\sigma(i_2) \ne i_2$。$i_3, i_4, i_5$ 都被 $\sigma$ 移动，由 $(\ast)$ 得 $\operatorname{Fix}(\sigma) \cup \{i_2\} \subseteq \operatorname{Fix}(\tau)$。又 $\gamma\sigma\gamma^{-1}(i_2) = \gamma\sigma(i_2) = \gamma(i_3) = i_4 \ne i_3 = \sigma(i_2)$，故 $\gamma\sigma\gamma^{-1} \ne \sigma$，即 $\tau \ne 1$。
+
+  \emph{情形 2：$\sigma$ 的轮换长度都不超过 $2$。}$\sigma$ 是偶数个不交对换之积且 $\sigma \ne 1$，所以 $\sigma = (i_1\,i_2)(i_3\,i_4)\cdots$。因 $n \ge 5$，取 $i_5 \notin \{i_1, i_2, i_3, i_4\}$，令 $\gamma = (i_3\,i_4\,i_5)$。由于 $\gamma$ 固定 $i_1, i_2$，
+  \[
+    \tau(i_1) = \gamma\sigma(i_2) = \gamma(i_1) = i_1, \qquad \tau(i_2) = \gamma\sigma(i_1) = i_2 .
+  \]
+  由 $(\ast)$ 及 $i_3, i_4 \notin \operatorname{Fix}(\sigma)$，得 $\bigl(\operatorname{Fix}(\sigma) \setminus \{i_5\}\bigr) \cup \{i_1, i_2\} \subseteq \operatorname{Fix}(\tau)$，故 $|\operatorname{Fix}(\tau)| \ge |\operatorname{Fix}(\sigma)| + 1$。又 $\gamma\sigma\gamma^{-1}(i_4) = \gamma\sigma(i_3) = \gamma(i_4) = i_5 \ne i_3 = \sigma(i_4)$，故 $\tau \ne 1$。
+
+  两种情形都得到 $\tau \in N \setminus \{1\}$，其不动点比 $\sigma$ 多，与 $\sigma$ 的选取矛盾。所以 $\sigma$ 是 $3$-轮换。
+
+  \textbf{(d)} 设 $1 \ne N \trianglelefteq A_n$。由 (c)，$N$ 含某个 $3$-轮换；由 (b) 与 $N$ 的正规性，$N$ 含全部 $3$-轮换；由 (a)，$N = A_n$。又 $A_n \ni (123)$ 非平凡，所以 $A_n$ 是单群。
+
+  设 $K \trianglelefteq S_n$。$K \cap A_n$ 正规于 $A_n$，故等于 $1$ 或 $A_n$。若 $K \cap A_n = A_n$，则 $A_n \subseteq K$，而 $[S_n : A_n] = 2$，故 $K = A_n$ 或 $S_n$。若 $K \cap A_n = 1$，则 $K \to S_n/A_n \cong \Z/2$ 是单射，$|K| \le 2$。若 $K = \{1, \kappa\}$，正规性给出 $g\kappa g^{-1} = \kappa$ 对一切 $g \in S_n$ 成立，即 $\kappa \in Z(S_n)$。但 $Z(S_n) = 1$：若 $\kappa(i) = j \ne i$，取 $l \notin \{i, j\}$ 及 $\rho = (j\,l)$，则 $\rho\kappa\rho^{-1}(i) = \rho(j) = l \ne j = \kappa(i)$。故 $K = 1$。所以 $S_n$ 的正规子群只有 $1$、$A_n$、$S_n$。由此 $S_n \trianglerighteq A_n \trianglerighteq 1$ 是 $S_n$ 唯一的合成列：任一合成列的第二项 $G_1$ 是 $S_n$ 的真正规子群且 $S_n/G_1$ 为单群，而 $S_n/1 = S_n$ 不是单群，故 $G_1 = A_n$；$A_n$ 是单群，故下一项只能是 $1$。
+\end{solution}
+
+\begin{solution}[2.6]
+  先说明 (a) 中最后一个群的构造。令 $a = (123)$，$b = (12)(4567)$。由共轭公式 $bab^{-1} = (b(1)\,b(2)\,b(3)) = (213) = a^{-1}$，所以 $\langle a\rangle$ 被 $b$ 正规化，$\langle a\rangle\langle b\rangle$ 是子群；$b$ 的幂 $b, b^2 = (46)(57), b^3$ 都不在 $\langle a\rangle$ 中，故 $\langle a\rangle \cap \langle b\rangle = 1$，$|\langle a, b\rangle| = 3 \cdot 4 = 12$。由命题~\ref{prop:ch2-split}，它是 $\Z/3 \rtimes \Z/4$，其中 $\Z/4$ 的生成元以取逆作用于 $\Z/3$。脚本（SymPy 中点从 $0$ 编号，$D_6$ 取 $12$ 阶二面体群）如下：
+\begin{pythoncode}
+from sympy.combinatorics import Permutation, PermutationGroup
+from sympy.combinatorics.named_groups import CyclicGroup, AlternatingGroup, DihedralGroup
+from sympy.combinatorics.group_constructs import DirectProduct
+# (a) 五个 12 阶群的置换实现
+groups = {
+    "Z12": CyclicGroup(12),
+    "Z2xZ6": DirectProduct(CyclicGroup(2), CyclicGroup(6)),
+    "A4": AlternatingGroup(4),
+    "D6": DihedralGroup(6),
+    "Z3:Z4": PermutationGroup([Permutation(0, 1, 2, size=7),
+                              Permutation(0, 1, size=7) * Permutation(3, 4, 5, 6, size=7)]),
+}
+def sylow_count(G, p):
+    P = G.sylow_subgroup(p)
+    return len({frozenset(y ^ x for y in P.elements) for x in G.elements})
+for name, G in groups.items():
+    cs = [H.order() for H in G.composition_series()]
+    n2, n3 = sylow_count(G, 2), sylow_count(G, 3)
+    inv = sum(1 for g in G.elements if g.order() == 2)
+    mx = max(g.order() for g in G.elements)
+    print(name, "order", G.order(), "n2", n2, "n3", n3,
+          "factors", [cs[i] // cs[i + 1] for i in range(len(cs) - 1)],
+          "nilpotent", G.is_nilpotent, "involutions", inv, "max order", mx,
+          "check", (n2 == 1 or n3 == 1) and (G.is_nilpotent == (n2 == 1 and n3 == 1)))
+# (b) 深度优先枚举既约字，记录等于单位阵的字
+def mul(X, Y):
+    return (X[0] * Y[0] + X[1] * Y[2], X[0] * Y[1] + X[1] * Y[3],
+            X[2] * Y[0] + X[3] * Y[2], X[2] * Y[1] + X[3] * Y[3])
+NAMES, INV = ["g", "G", "h", "H"], [1, 0, 3, 2]
+def trivial_words(k, L):
+    gens = [(1, k, 0, 1), (1, -k, 0, 1), (1, 0, k, 1), (1, 0, -k, 1)]
+    found, count, stack = [], 0, [((1, 0, 0, 1), [])]
+    while stack:
+        M, w = stack.pop()
+        for s in range(4):
+            if w and s == INV[w[-1]]:
+                continue
+            N, v = mul(M, gens[s]), w + [s]
+            count += 1
+            if N == (1, 0, 0, 1):
+                found.append("".join(NAMES[i] for i in v))
+            if len(v) < L:
+                stack.append((N, v))
+    return found, count
+for k in (2, 3):
+    found, count = trivial_words(k, 12)
+    print("k =", k, "reduced words checked:", count, "trivial:", len(found))
+found, count = trivial_words(1, 6)
+print("k = 1 trivial words up to length 6:", sorted(found))
+print("lengths:", sorted(set(len(w) for w in found)), "count:", len(found))
+\end{pythoncode}
+  \textbf{运行结果 (a)}：五行输出的阶都是 $12$，末项都是 \texttt{check True}，其余数据如下表（“合成因子”按 SymPy 给出的合成列自上而下排列，“$2$ 阶元”为 \texttt{involutions}，“最大阶”为 \texttt{max order}）：
+  \begin{center}\small
+  \begin{tabularx}{\linewidth}{@{}X c c c c c c@{}}
+    \toprule
+    群 & $n_2$ & $n_3$ & 合成因子 & 幂零 & $2$ 阶元 & 最大阶 \\
+    \midrule
+    $\Z/12$ & $1$ & $1$ & $2, 2, 3$ & 是 & $1$ & $12$ \\
+    $\Z/2 \times \Z/6$ & $1$ & $1$ & $2, 3, 2$ & 是 & $3$ & $6$ \\
+    $A_4$ & $1$ & $4$ & $3, 2, 2$ & 否 & $3$ & $3$ \\
+    $D_6$ & $3$ & $1$ & $2, 2, 3$ & 否 & $7$ & $6$ \\
+    $\Z/3 \rtimes \Z/4$ & $3$ & $1$ & $2, 2, 3$ & 否 & $1$ & $6$ \\
+    \bottomrule
+  \end{tabularx}
+  \end{center}
+  解读：每个群都有 $n_2 = 1$ 或 $n_3 = 1$，且 $n_3 = 4$ 只出现在 $A_4$ 中、此时 $n_2 = 1$，与命题~\ref{prop:ch2-small-orders} 中阶 $12$ 的论证一致，所以这些群都不是单群。幂零的恰是 $n_2 = n_3 = 1$ 的两个交换群，与定理~\ref{thm:ch2-nilpotent-sylow} 一致：$\Z/12 \cong \Z/4 \times \Z/3$，$\Z/2 \times \Z/6 \cong (\Z/2)^2 \times \Z/3$。五个群的合成因子（计重数）都是 $\{\Z/2, \Z/2, \Z/3\}$，再次说明合成因子不决定群。四元组 $(n_2, n_3, \text{$2$ 阶元个数}, \text{最大阶})$ 依次为 $(1,1,1,12)$、$(1,1,3,6)$、$(1,4,3,3)$、$(3,1,7,6)$、$(3,1,1,6)$，两两不同，而它们都是同构不变量，所以五个群互不同构。
+
+  \textbf{运行结果 (b)}：输出 \texttt{k = 2 reduced words checked: 1062880 trivial: 0} 与 \texttt{k = 3 reduced words checked: 1062880 trivial: 0}。长度为 $l$ 的非空既约字有 $4 \cdot 3^{l-1}$ 个，$\sum_{l=1}^{12} 4 \cdot 3^{l-1} = 2(3^{12} - 1) = 1062880$，所以全部长度不超过 $12$ 的非空既约字都检查过，没有一个等于单位阵。这与乒乓引理相符：对整数 $k \ge 2$，例~\ref{ex:ch2-sanov} 中的估计 $|x + kny| \ge k|y| - |x| > |y|$（$|x| < |y|$，$n \ne 0$）照样成立，故 $\langle g, h\rangle$ 对一切 $k \ge 2$ 都是秩 $2$ 自由群；有限枚举只是检验。
+
+  $k = 1$ 时（大写字母表示逆元，$G = g^{-1}$，$H = h^{-1}$）输出 \texttt{lengths: [6] count: 12}，即长度不超过 $6$ 的平凡既约字恰有 $12$ 个，且都长为 $6$：
+  \[
+    \begin{aligned}
+      &\mathrm{GHgHGh},\ \mathrm{GhGHgH},\ \mathrm{GhgHgh},\ \mathrm{HGhGHg}, \\
+      &\mathrm{HgHGhG},\ \mathrm{HghGhg},\ \mathrm{gHGhGH},\ \mathrm{gHghGh}, \\
+      &\mathrm{ghGhgH},\ \mathrm{hGHgHG},\ \mathrm{hGhgHg},\ \mathrm{hgHghG}.
+    \end{aligned}
+  \]
+  它们恰是例~\ref{ex:ch2-sanov} 中的关系 $r = gh^{-1}ghg^{-1}h$（即 $\mathrm{gHghGh}$）的 $6$ 个循环置换，以及 $r^{-1} = h^{-1}gh^{-1}g^{-1}hg^{-1}$（即 $\mathrm{HgHGhG}$）的 $6$ 个循环置换。循环置换是共轭，故 $r = 1$ 推出这 $12$ 个字都等于 $1$；枚举表明长度 $6$ 的平凡既约字没有其他的。
+\end{solution}

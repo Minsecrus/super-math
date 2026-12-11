@@ -1,0 +1,220 @@
+% _sol_05.tex — 第 5 章《模论与同调计算引擎》全部 6 道习题的参考解答
+\section*{第 5 章}
+
+\begin{solution}[5.1]
+  \textbf{(a)} $72 = 2^3 \cdot 3^2$。由定理~\ref{thm:ch5-structure}，$72$ 阶阿贝尔群的同构类与一对整数分拆（$2$-准素部分指数之和为 $3$，$3$-准素部分指数之和为 $2$）一一对应。$3$ 的分拆为 $3$、$2+1$、$1+1+1$，$2$ 的分拆为 $2$、$1+1$，共 $3 \times 2 = 6$ 类。把各素数的最高次幂相乘得 $a_t$，次高次幂相乘得 $a_{t-1}$，依此类推，即得不变因子形式：
+  \begin{center}
+    \small
+    \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+      \toprule
+      初等因子 & 不变因子形式 \\
+      \midrule
+      $8, 9$ & $\Z/72$ \\
+      $8, 3, 3$ & $\Z/3 \oplus \Z/24$ \\
+      $2, 4, 9$ & $\Z/2 \oplus \Z/36$ \\
+      $2, 4, 3, 3$ & $\Z/6 \oplus \Z/12$ \\
+      $2, 2, 2, 9$ & $\Z/2 \oplus \Z/2 \oplus \Z/18$ \\
+      $2, 2, 2, 3, 3$ & $\Z/2 \oplus \Z/6 \oplus \Z/6$ \\
+      \bottomrule
+    \end{tabularx}
+  \end{center}
+
+  \textbf{(b)} 由中国剩余定理，$\Z/6 \oplus \Z/12 \iso \Z/2 \oplus \Z/3 \oplus \Z/4 \oplus \Z/3$，初等因子为 $2, 4, 3, 3$；而 $\Z/2 \oplus \Z/36 \iso \Z/2 \oplus \Z/4 \oplus \Z/9$，初等因子为 $2, 4, 9$。由定理~\ref{thm:ch5-structure}(3)，二者不同构。记所论群为 $G$，具体的区分不变量是式~\eqref{eq:ch5-conjugate-partition} 中 $p = 3$、$i = 1$ 的一项：$G/3G$ 在前者为 $(\Z/3)^2$，在后者为 $\Z/3$。
+
+  \textbf{(c)} 以关系为列，关系矩阵为 $A = \left(\begin{smallmatrix} 4 & 6 \\ 6 & 4 \end{smallmatrix}\right)$，群为 $G = \Z^2/A\Z^2$。元素的最大公因数为 $2$，故 $\Delta_1 = (2)$；$\det A = 16 - 36 = -20$，故 $\Delta_2 = (20)$。由定理~\ref{thm:ch5-smith}，不变因子为 $d_1 = 2$、$d_2 = 20/2 = 10$，于是由定理~\ref{thm:ch5-structure} 的证明
+  \[
+    G \iso \Z/2 \oplus \Z/10 \iso \Z/2 \oplus \Z/2 \oplus \Z/5,
+  \]
+  其阶 $20 = |\det A|$，与注~\ref{rem:ch5-index-det} 一致。习题 5.6 的脚本给出同一 Smith 标准型。
+\end{solution}
+
+\begin{solution}[5.2]
+  \textbf{(a)} 设 $n \ge 2$，则 $\bar 1 \in \Z/n$ 非零且 $n \cdot \bar 1 = 0$，即 $\Z/n$ 有非零挠元。
+
+  不投射：自由 $\Z$-模无挠（若 $m \ne 0$ 且 $m\sum r_i b_i = 0$，则各 $mr_i = 0$，从而 $r_i = 0$），其子模也无挠。由命题~\ref{prop:ch5-projective-tfae}(d)，投射 $\Z$-模是自由模的直和项，因而无挠，故 $\Z/n$ 不投射。
+
+  不内射：$\Z$ 是整环，由推论~\ref{cor:ch5-divisible}，内射 $\Z$-模可除；而 $n(\Z/n) = 0 \ne \Z/n$。
+
+  不平坦：单射 $\Z \xrightarrow{n} \Z$ 张量 $\Z/n$ 后成为 $\Z/n \xrightarrow{n} \Z/n$，即零映射，而 $\Z/n \ne 0$，它不是单射。这也是推论~\ref{cor:ch5-pid-flat} 的特例。
+
+  \textbf{(b)} 记 $R = \Z/6$，$e = \bar 3$，$f = \bar 4$。在 $R$ 中 $e^2 = \bar 9 = e$，$f^2 = \overline{16} = f$，$e + f = \bar 7 = 1$，$ef = \overline{12} = 0$。$R$ 的理想即 $\Z/6$ 的子群：$0$、$Re = \{0, \bar 3\}$、$Rf = \{0, \bar 2, \bar 4\}$、$R$，它们分别等于 $R\varepsilon$，$\varepsilon = 0, e, f, 1$，每个 $\varepsilon$ 都是幂等元。
+
+  \emph{每个 $R$-模内射。}设 $M$ 为 $R$-模，$\fa = R\varepsilon$ 为理想，$g\colon \fa \to M$ 为 $R$-线性映射。令 $y = g(\varepsilon)$。对 $a = s\varepsilon \in \fa$ 有 $a\varepsilon = s\varepsilon^2 = a$，故 $g(a) = g(a\varepsilon) = a\,g(\varepsilon) = ay$。由 Baer 判准（定理~\ref{thm:ch5-baer}），$M$ 内射。
+
+  \emph{每个 $R$-模投射。}取自由模 $F = R^{(I)}$ 到 $M$ 的满射 $\varphi$，$K = \Ker\varphi$。由上一段 $K$ 内射，把 $\id_K$ 沿包含 $K \subseteq F$ 延拓为 $r\colon F \to K$，$r|_K = \id_K$。对 $x \in F$，$x = r(x) + (x - r(x))$ 且 $r(x - r(x)) = 0$；又 $K \cap \Ker r = 0$。故 $F = K \oplus \Ker r$，而 $\varphi|_{\Ker r}$ 是同构（单：$\Ker r \cap K = 0$；满：$\varphi(x) = \varphi(x - r(x))$）。于是 $M \iso \Ker r$ 是自由模的直和项，由命题~\ref{prop:ch5-projective-tfae} 投射。
+
+  \emph{$\Z/2$ 投射而不自由。}经 $R \to \Z/2$ 视 $\Z/2$ 为 $R$-模，映射 $\Z/2 \to Re$，$\bar x \mapsto \overline{3x}$ 是 $R$-线性双射，而 $R = Re \oplus Rf$（$r = re + rf$；若 $x \in Re \cap Rf$，则 $x = xe$ 且 $xe \in Rfe = 0$）。故 $\Z/2$ 是 $R$ 的直和项，投射（这也包含在上一段中）。非零自由 $R$-模 $R^{(I)}$ 的元素个数为 $6^{|I|}$（$I$ 有限）或无限，而 $|\Z/2| = 2$，故 $\Z/2$ 不自由。这正是例~\ref{ex:ch5-projective-examples}(2) 的情形。
+\end{solution}
+
+\begin{solution}[5.3]
+  \textbf{(a)} 为避免与域 $k$ 混淆，本题用 $j$ 表示子式的阶。对交换环上的任意矩阵 $C$，$C^{\mathsf{T}}$ 位于行集 $I$、列集 $J$ 的子矩阵是 $C$ 位于行集 $J$、列集 $I$ 的子矩阵的转置，行列式相同，故 $C$ 与 $C^{\mathsf{T}}$ 的 $j$ 阶子式全体相同，$\Delta_j(C) = \Delta_j(C^{\mathsf{T}})$。取 $C = xI - A$，则 $C^{\mathsf{T}} = xI - A^{\mathsf{T}}$。$\Delta_n(C) = (\det(xI - A)) \ne 0$，故两者的 Smith 标准型都有 $n$ 个非零对角元。取首一生成元 $g_j$ 使 $\Delta_j(C) = (g_j)$（$g_0 = 1$）。由定理~\ref{thm:ch5-smith}，两者的 Smith 标准型的第 $j$ 个对角元都与 $g_j/g_{j-1}$ 相伴；用可逆对角矩阵消去单位因子，两者都相抵于同一矩阵 $\operatorname{diag}(g_1/g_0, g_2/g_1, \dots, g_n/g_{n-1})$。于是 $xI - A$ 与 $xI - A^{\mathsf{T}}$ 在 $k[x]$ 上相抵，由推论~\ref{cor:ch5-canonical-forms}(1)，$A$ 与 $A^{\mathsf{T}}$ 相似。
+
+  \textbf{(b)} 固定 $1 \le j \le n$，设 $m_1, \dots, m_N \in k[x]$ 为 $xI - A$ 的全部 $j$ 阶子式，$g \in k[x]$ 为 $k[x]$ 中理想 $(m_1, \dots, m_N)$ 的首一生成元。于是存在 $u_i, q_i \in k[x]$ 使
+  \[
+    g = \textstyle\sum_i u_i m_i, \qquad m_i = g q_i \quad (1 \le i \le N).
+  \]
+  这些等式在 $L[x]$ 中同样成立，故 $L[x]$ 中由 $m_1, \dots, m_N$ 生成的理想也等于 $gL[x]$。而 $xI - A$ 作为 $L[x]$ 上的矩阵，其 $j$ 阶子式仍是 $m_1, \dots, m_N$。记此 $g$ 为 $g_j$（$g_0 = 1$）。因此对每个 $j$，$xI - A$ 在 $k[x]$ 与 $L[x]$ 上的 $j$ 阶行列式因子由同一个首一多项式 $g_j$ 生成，首一不变因子 $g_j/g_{j-1}$ 也相同。
+
+  现设 $A, B$ 在 $M_n(L)$ 中相似。对域 $L$ 用推论~\ref{cor:ch5-canonical-forms}(1)，$xI - A$ 与 $xI - B$ 在 $L[x]$ 上的首一不变因子相同；由上一段，它们分别等于在 $k[x]$ 上的首一不变因子。再对域 $k$ 用同一推论，$A$ 与 $B$ 在 $M_n(k)$ 中相似。
+
+  \textbf{(c)} 该矩阵正是 $f = x^3 + 3x^2 + 3x + 1 = (x+1)^3$ 的友矩阵 $C(f)$（基 $1, x, x^2$ 下乘 $x$ 的矩阵，第三列为 $(-1, -3, -3)^{\mathsf{T}}$）。直接验证：
+  \[
+    xI - A = \begin{pmatrix} x & 0 & 1 \\ -1 & x & 3 \\ 0 & -1 & x + 3 \end{pmatrix}.
+  \]
+  它有元素 $-1$，故 $\Delta_1 = (1)$；第 $2, 3$ 行与第 $1, 2$ 列的二阶子式为 $\det\left(\begin{smallmatrix} -1 & x \\ 0 & -1 \end{smallmatrix}\right) = 1$，故 $\Delta_2 = (1)$；按第一行展开，
+  \[
+    \det(xI - A) = x\bigl(x(x+3) + 3\bigr) + 1 = (x+1)^3.
+  \]
+  所以不变因子为 $1, 1, (x+1)^3$，唯一的非平凡不变因子是 $(x+1)^3$，有理标准型就是 $A$ 本身，初等因子为 $(x+1)^3$。$\chi_A$ 在 $\Q$ 上分裂，由推论~\ref{cor:ch5-canonical-forms}(4)，Jordan 标准型为
+  \[
+    J_3(-1) = \begin{pmatrix} -1 & 1 & 0 \\ 0 & -1 & 1 \\ 0 & 0 & -1 \end{pmatrix}.
+  \]
+  作为核对，$(A + I)^2$ 的第一行为 $(1, -1, 1) \ne 0$，最小多项式确为 $(x+1)^3$。
+\end{solution}
+
+\begin{solution}[5.4]
+  \textbf{(a)} 由例~\ref{ex:ch5-tor-ext-z}，$\Ext^1_\Z(\Z/p, \Z/p) \iso (\Z/p)/p(\Z/p) = \Z/p$，由定理~\ref{thm:ch5-ext1-extensions}，扩张恰有 $p$ 个等价类。具体地，取 $P = \Z$，$K = p\Z$，$\iota$ 为包含。$f \mapsto f(p)$ 给出 $\Hom(p\Z, \Z/p) \iso \Z/p$，且对 $h\colon \Z \to \Z/p$ 有 $h(p) = p\,h(1) = 0$，故 $\iota^*\Hom(\Z, \Z/p) = 0$，$\Ext^1 \iso \Hom(p\Z, \Z/p) \iso \Z/p$。
+
+  代表如下。类 $0$：分裂扩张 $0 \to \Z/p \to \Z/p \oplus \Z/p \to \Z/p \to 0$（第一分量的嵌入与第二分量的投影）。对 $c \in \{1, \dots, p-1\}$：
+  \[
+    E_c\colon\ 0 \to \Z/p \xrightarrow{\ \bar 1 \mapsto \overline{cp}\ } \Z/p^2 \xrightarrow{\ \bmod p\ } \Z/p \to 0 .
+  \]
+  它正合：$\overline{cp} \ne 0$ 且 $p\cdot\overline{cp} = 0$，故第一个映射是单射，像为 $p\Z/p^2\Z$，恰为约化映射的核。取提升 $g\colon \Z \to \Z/p^2$，$g(1) = \bar 1$，则 $g(p) = \bar p = \alpha(\overline{c'})$，其中 $c'c \equiv 1 \pmod p$（因 $c'cp \equiv p \pmod{p^2}$）。故 $\Theta(E_c)$ 对应 $c^{-1} \in (\Z/p)^\times$。当 $c$ 跑遍 $1, \dots, p-1$ 时 $c^{-1}$ 跑遍全部非零类，连同分裂扩张，这 $p$ 个扩张恰是全部等价类的代表。
+
+  \textbf{(b)} 设 $0 \to \Z/p \xrightarrow{\alpha} E \xrightarrow{\beta} \Z/p \to 0$ 正合，则 $E/\alpha(\Z/p) \iso \Z/p$，$|E| = p^2$。由定理~\ref{thm:ch5-structure}(2)，有限群 $E$ 同构于 $\bigoplus_j \Z/q_j^{e_j}$，阶为 $\prod q_j^{e_j} = p^2$，故各 $q_j = p$ 且 $\sum e_j = 2$。$2$ 的分拆只有 $2$ 与 $1 + 1$，所以 $E \iso \Z/p^2$ 或 $E \iso \Z/p \oplus \Z/p$，二者都在 (a) 中出现。进一步，若 $E \iso \Z/p \oplus \Z/p$，则 $E$ 是 $\F_p$-向量空间，$\alpha(\Z/p)$ 有补空间 $C$，$\beta|_C$ 是同构，其逆给出截面，扩张分裂。故 $p - 1$ 个非分裂类的中间项都是 $\Z/p^2$。
+
+  \textbf{(c)} 由例~\ref{ex:ch5-tor-ext-z}，$\Ext^1_\Z(\Z/4, \Z/2) \iso (\Z/2)/4(\Z/2) = \Z/2$，恰有两个类。取 $P = \Z$，$K = 4\Z$，同上 $\Hom(4\Z, \Z/2) \iso \Z/2$（$f \mapsto f(4)$），而 $h(4) = 4h(1) = 0$，故非零类由 $f(4) = \bar 1$ 代表。按定理~\ref{thm:ch5-ext1-extensions} 证明中的构造，
+  \[
+    E_f = (\Z/2 \oplus \Z)/\langle (\bar 1, -4) \rangle .
+  \]
+  令 $\Phi\colon \Z/2 \oplus \Z \to \Z/8$，$(\bar a, m) \mapsto \overline{4a + m}$（$a$ 的选取不影响结果，因 $8 \equiv 0$）。$\Phi$ 满，$\Phi(\bar 1, -4) = 0$。反之若 $\Phi(\bar a, m) = 0$：$\bar a = 0$ 时 $m = 8t$，$(0, 8t) = -2t(\bar 1, -4)$；$\bar a = \bar 1$ 时 $m = -4 + 8t$，$(\bar 1, m) = (\bar 1, -4) + (0, 8t)$。故 $\Ker\Phi = \langle(\bar 1, -4)\rangle$，$E_f \iso \Z/8$。在此同构下 $\alpha(\bar 1) = [(\bar 1, 0)] \mapsto \bar 4$，$\beta[(\bar a, m)] = \bar m \in \Z/4$ 对应于模 $4$ 约化。两个类的代表为
+  \begin{align*}
+    &0 \to \Z/2 \to \Z/2 \oplus \Z/4 \to \Z/4 \to 0 \quad (\text{分裂}), \\
+    &0 \to \Z/2 \xrightarrow{\ \bar 1 \mapsto \bar 4\ } \Z/8 \xrightarrow{\ \bmod 4\ } \Z/4 \to 0 .
+  \end{align*}
+  中间项分别为 $\Z/2 \oplus \Z/4$ 与 $\Z/8$；后者有 $8$ 阶元而前者没有，二者不同构，第二个扩张确实不分裂。
+\end{solution}
+
+\begin{solution}[5.5]
+  \textbf{(a)} 记两个满射为 $\pi\colon P \to M$、$\pi'\colon P' \to M$，令 $X = \{(x, x') \in P \oplus P' : \pi(x) = \pi'(x')\}$（拉回）。投影 $X \to P$ 是满射：对 $x \in P$，由 $\pi'$ 满可取 $x'$ 使 $\pi'(x') = \pi(x)$。其核为 $\{(0, x') : \pi'(x') = 0\} \iso K'$。于是 $0 \to K' \to X \to P \to 0$ 正合，$P$ 投射，由命题~\ref{prop:ch5-projective-tfae}(c) 它分裂，$X \iso K' \oplus P$。对称地，投影 $X \to P'$ 满且核同构于 $K$，故 $X \iso K \oplus P'$。所以 $K \oplus P' \iso K' \oplus P$。
+
+  \textbf{(b)} 对 $i \ge 0$，$\Omega^i = \Img(P_i \to P_{i-1})$（$i = 0$ 时为 $P_0 \to M$ 的像），故有正合列 $0 \to \Omega^{i+1} \to P_i \to \Omega^i \to 0$。
+
+  ($\Leftarrow$) 若 $\Omega^n$ 投射，则 $0 \to \Omega^n \to P_{n-1} \to \cdots \to P_0 \to M \to 0$ 是长度为 $n$ 的投射分解，$\pd_R M \le n$。
+
+  ($\Rightarrow$) 对 $n$ 归纳证明：若 $M$ 有长度 $\le n$ 的投射分解 $0 \to Q_n \to \cdots \to Q_0 \to M \to 0$，则对 $M$ 的任一投射分解 $P_\bullet$，$\Omega^n$ 投射。$n = 0$ 时 $M \iso Q_0$ 投射。设 $n \ge 1$，令 $L = \Ker(Q_0 \to M)$。由 (a)，$\Omega^1 \oplus Q_0 \iso L \oplus P_0$。模 $L \oplus P_0$ 有长度 $n - 1$ 的投射分解
+  \[
+    0 \to Q_n \to \cdots \to Q_2 \to Q_1 \oplus P_0 \to L \oplus P_0 \to 0
+  \]
+  （$n = 1$ 时即 $L \oplus P_0 \iso Q_1 \oplus P_0$），而 $N = \Omega^1 \oplus Q_0$ 有投射分解
+  \[
+    \cdots \to P_3 \to P_2 \to P_1 \oplus Q_0 \xrightarrow{(d_1,\ \id)} \Omega^1 \oplus Q_0 \to 0,
+  \]
+  按 (b) 的约定，由该分解得到的模 $\Omega'^j$ 对 $j \ge 1$ 恰为 $\Omega^{j+1}$（例如 $\Ker(P_1 \oplus Q_0 \to N) = \Ker(P_1 \to P_0) = \Omega^2$），而 $\Omega'^0 = N$。由于 $N \iso L \oplus P_0$，对 $N$ 用归纳假设（$n-1$ 的情形）：$n \ge 2$ 时得 $\Omega'^{n-1} = \Omega^n$ 投射；$n = 1$ 时得 $N = \Omega^1 \oplus Q_0$ 投射，$\Omega^1$ 作为投射模的直和项也投射。
+
+  另一证法：沿正合列 $0 \to \Omega^{i+1} \to P_i \to \Omega^i \to 0$ 反复用定理~\ref{thm:ch5-derived-properties}(5)，得 $\Ext^1_R(\Omega^n, -) \iso \Ext^{n+1}_R(M, -)$；若 $\pd_R M \le n$，用长度 $\le n$ 的分解计算知后者为零，再由定理~\ref{thm:ch5-derived-properties}(4)，$\Omega^n$ 投射。
+
+  \textbf{(c)} $A = \Z/4$，$2A = \{0, \bar 2\}$。乘 $2$ 的映射 $A \to A$ 的核与像都是 $2A$，且 $\Z/2 = A/2A$，故
+  \[
+    \cdots \xrightarrow{2} A \xrightarrow{2} A \xrightarrow{2} A \to \Z/2 \to 0
+  \]
+  是周期自由分解。$\Hom_A(A, \Z/2) \iso \Z/2$，$A \otimes_A \Z/2 \iso \Z/2$，乘 $2$ 诱导 $\Z/2$ 上的乘 $2$，即零映射。所以两个复形的微分全为零，对一切 $n \ge 0$
+  \[
+    \Ext^n_A(\Z/2, \Z/2) \iso \Z/2, \qquad \Tor_n^A(\Z/2, \Z/2) \iso \Z/2 .
+  \]
+  在此分解中 $\Omega^n = 2A \iso \Z/2$（$n \ge 1$），$\Omega^0 = \Z/2$。$\Z/2$ 不是投射 $A$-模：否则满射 $A \to \Z/2$ 分裂，$\Z/4 \iso \Z/2 \oplus \Z/2$，而前者有 $4$ 阶元。由 (b)，$\pd_A \Z/2 \le n$ 对任何 $n$ 都不成立，$\pd_A \Z/2 = \infty$；这也与 $\Ext^{n+1}_A(\Z/2, \Z/2) \ne 0$ 相符。
+
+  $A$ 的理想只有 $0$、$2A$、$A$，对应的 $A/\fa$ 为 $A$、$\Z/2$、$0$。$\Ext^1_A(A, A) = \Ext^1_A(0, A) = 0$。用上述分解计算 $\Ext_A(\Z/2, A)$：$\Hom_A(A, A) \iso A$，复形为 $A \xrightarrow{2} A \xrightarrow{2} \cdots$，$n \ge 1$ 次上同调为 $\Ker 2/\Img 2 = 2A/2A = 0$。由定理~\ref{thm:ch5-derived-properties}(4)，$A$ 是内射 $A$-模。也可直接验证 Baer 判准（理想 $0$ 与 $A$ 的情形分别取 $y = 0$ 与 $y = g(\bar 1)$ 即可）：$g\colon 2A \to A$ 满足 $2g(\bar 2) = g(\bar 0) = 0$，故 $g(\bar 2) \in 2A$，写 $g(\bar 2) = 2y$，则 $g(a) = ay$ 对 $a \in 2A$ 成立。与例~\ref{ex:ch5-dual-numbers} 相同，局部环 $\Z/4$ 自身既投射又内射，而剩余域 $\Z/2$ 两者都不是：它不投射已如上述；它不内射，因为对理想 $2A$ 有 $\Ext^1_A(A/2A, \Z/2) \iso \Z/2 \ne 0$，与定理~\ref{thm:ch5-derived-properties}(4) 的判据不符。
+\end{solution}
+
+\begin{solution}[5.6]
+  脚本如下，下文的输出为实际运行所得。\texttt{hom\_and\_ext} 对矩阵 $M = A^{\mathsf{T}}$ 在 $(\Z/n)^3$ 上枚举，返回 $M \bmod n$ 的核与余核的阶。
+\begin{pythoncode}
+from itertools import product
+from math import gcd, prod
+from random import Random
+from sympy import Matrix, ZZ, QQ, Poly, symbols, eye, factor
+from sympy.matrices.normalforms import smith_normal_decomp, invariant_factors
+
+A1 = Matrix([[4, 6], [6, 4]])
+A2 = Matrix([[2, 4, 4], [-6, 6, 12], [10, -4, -16]])
+for name, A in (("A1", A1), ("A2", A2)):
+    D, S, T = smith_normal_decomp(A, domain=ZZ)
+    d = [abs(int(D[i, i])) for i in range(min(A.shape)) if D[i, i] != 0]
+    print(name, "D =", D.tolist(), "| S*A*T == D:", S * A * T == D,
+          "| det S, det T:", S.det(), T.det())
+    print("   S =", S.tolist(), "| T =", T.tolist())
+    print("   det A =", A.det(), "| coker:",
+          " + ".join(f"Z/{a}" for a in d if a != 1),
+          "| free rank:", A.rows - len(d))
+
+# 第二个矩阵：不变因子 d，余核 G 有限当且仅当 A 单
+D, S, T = smith_normal_decomp(A2, domain=ZZ)
+d = [abs(int(D[i, i])) for i in range(3)]
+At = A2.T.tolist()
+
+def image_mod(M, v, n):
+    # 计算矩阵 M 乘列向量 v 再模 n
+    return tuple(sum(a * b for a, b in zip(row, v)) % n for row in M)
+
+def hom_and_ext(M, n):
+    # Hom 为 M 模 n 的核，Ext1 为 M 模 n 的余核
+    vs = list(product(range(n), repeat=len(M[0])))
+    ker = sum(1 for v in vs if not any(image_mod(M, v, n)))
+    img = len({image_mod(M, v, n) for v in vs})
+    return ker, n ** len(M) // img
+
+ok = True
+for n in range(2, 13):
+    formula = prod(gcd(a, n) for a in d)
+    hom, ext = hom_and_ext(At, n)
+    ok = ok and hom == ext == formula
+    if n in (4, 8, 12):
+        print(f"n={n}: |Hom|={hom}, |Ext1|={ext}, prod gcd={formula}")
+print("Hom and Ext1 formula hold for n=2..12:", ok)
+
+# 随机整数矩阵：比较 xI - A 与 xI - A 转置的不变因子
+x = symbols("x")
+rng = Random(2026)
+
+def inv_factors(M):
+    return [Poly(g, x).monic() for g in
+            invariant_factors(x * eye(4) - M, domain=QQ[x])]
+
+def unimodular():
+    # 若干初等整数行变换之积，行列式为 1
+    U = eye(4)
+    for _ in range(6):
+        i, j = rng.sample(range(4), 2)
+        E = eye(4)
+        E[i, j] = rng.choice([-2, -1, 1, 2])
+        U = E * U
+    return U
+
+tests = [Matrix(4, 4, lambda i, j: rng.randint(-3, 3)) for _ in range(6)]
+B = Matrix([[2, 0, 0, 0], [0, 2, 0, 0], [0, 0, 1, 1], [0, 0, 0, 1]])
+U = unimodular()
+tests.append(U * B * U.inv())
+same = [inv_factors(M) == inv_factors(M.T) for M in tests]
+print("transpose test:", same)
+print("number of nontrivial factors:",
+      [sum(g.degree() > 0 for g in inv_factors(M)) for M in tests])
+f = inv_factors(tests[-1])
+print("conjugate of B:", tests[-1].tolist())
+print("   invariant factors:", [factor(g.as_expr()) for g in f])
+\end{pythoncode}
+  \textbf{运行输出}（摘录；原输出同一行中以竖线分隔的各字段在下面分开列出）：
+  {\raggedright
+  \begin{itemize}[leftmargin=1.6em]
+    \item \texttt{A1 D = [[2, 0], [0, 10]]}，\texttt{S*A*T == D: True}，\texttt{det S, det T: -1 1}；\texttt{S = [[-1, 1], [3, -2]]}，\texttt{T = [[1, 1], [0, 1]]}；\texttt{det A = -20}，\texttt{coker: Z/2 + Z/10}，\texttt{free rank: 0}。
+    \item \texttt{A2 D = [[2, 0, 0], [0, 6, 0], [0, 0, 12]]}，\texttt{S*A*T == D: True}，\texttt{det S, det T: -1 1}；\texttt{S = [[1, 0, 0], [2, -1, -1], [3, -4, -3]]}，\texttt{T = [[1, -2, 2], [0, 1, -2], [0, 0, 1]]}；\texttt{det A = -144}，\texttt{coker: Z/2 + Z/6 + Z/12}，\texttt{free rank: 0}。
+    \item \texttt{n=4: |Hom|=16, |Ext1|=16, prod gcd=16}；\texttt{n=8: |Hom|=16, |Ext1|=16, prod gcd=16}；\texttt{n=12: |Hom|=144, |Ext1|=144, prod gcd=144}；随后输出 \texttt{Hom and Ext1 formula hold for n=2..12: True}。
+    \item \texttt{transpose test: [True, True, True, True, True, True, True]}；\texttt{number of nontrivial factors: [1, 1, 1, 1, 1, 1, 2]}；最后一个矩阵为 \texttt{[[-2, 0, -6, 2], [-8, 2, -12, 4], [-2, 0, -1, 1], [-10, 0, -16, 7]]}，其不变因子为 \texttt{[1, 1, x - 2, (x - 2)*(x - 1)**2]}。
+  \end{itemize}\par}
+
+  \textbf{解读。}(a) 两个变换矩阵的行列式为 $\pm 1$，确属 $\GL_2(\Z)$ 与 $\GL_3(\Z)$。第一个矩阵的余核为 $\Z/2 \oplus \Z/10$，与习题 5.1(c) 的手算一致；第二个矩阵的 Smith 标准型为 $\operatorname{diag}(2, 6, 12)$，余核 $G \iso \Z/2 \oplus \Z/6 \oplus \Z/12$，阶 $144 = |\det A|$（注~\ref{rem:ch5-index-det}）。
+
+  (b) $\det A = -144 \ne 0$，故 $A\colon \Z^3 \to \Z^3$ 是单射（$\operatorname{adj}(A)A = (\det A) I$），$0 \to \Z^3 \xrightarrow{A} \Z^3 \to G \to 0$ 是自由分解。用 $\Hom(\Z^3, \Z/n) \iso (\Z/n)^3$ 把与 $A$ 的复合写成乘 $A^{\mathsf{T}}$，得 $\Hom(G, \Z/n) = \Ker(A^{\mathsf{T}} \bmod n)$，$\Ext^1_\Z(G, \Z/n) = \Coker(A^{\mathsf{T}} \bmod n)$。另一方面，由例~\ref{ex:ch5-tor-ext-z} 与可加性，二者都同构于 $\bigoplus_i \Z/\gcd(d_i, n)$，阶为 $\prod_i \gcd(d_i, n)$；例如 $n = 8$ 时为 $2 \cdot 2 \cdot 4 = 16$，$n = 12$ 时为 $2 \cdot 6 \cdot 12 = 144$，与枚举一致。单射条件不可省：若 $A\colon \Z^m \to \Z^k$ 有非零核，$\Ker(A^{\mathsf{T}} \bmod n)$ 仍等于 $\Hom(G, \Z/n)$（只用到 $\Hom$ 的左正合性），但由 $A = S^{-1}DT^{-1}$，$\Coker(A^{\mathsf{T}} \bmod n)$ 比 $\Ext^1_\Z(G, \Z/n)$ 多出因子 $(\Z/n)^{m - s}$，$s$ 为 $A$ 的秩；此时应改用分解 $0 \to A\Z^m \to \Z^k \to G \to 0$。
+
+  (c) 七个矩阵的检验都返回 \texttt{True}。前六个随机矩阵各只有一个非平凡不变因子（即 $xI - A$ 的不变因子为 $1, 1, 1, \chi_A$）；第七个是 $B$ 经整数幺模矩阵共轭所得，不变因子 $x - 2$ 与 $(x-2)(x-1)^2$ 都非平凡，对应初等因子 $x - 2,\ x - 2,\ (x-1)^2$，检验覆盖了非循环的情形。这与习题 5.3(a) 的证明一致；数值检验只是核对，结论由 5.3(a) 的行列式因子论证给出。
+\end{solution}

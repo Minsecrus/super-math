@@ -1,0 +1,201 @@
+\section*{第 15 章}
+
+\begin{solution}[15.1]
+在平凡主丛 $P = M\times G$ 上，右作用为 $R_h(x,g) = (x, gh)$，故基本向量场为 $X^\#_{(x,g)} = (0,\, (L_g)_* X)$。其中 $\theta_L = g^{-1}\dd g$ 为左不变 Maurer--Cartan 形式，满足 $\theta_L((L_g)_*X) = X$ 及 $R_h^*\theta_L = \Ad_{h^{-1}}\theta_L$。
+
+（1）公理 \eqref{eq:ch15-conn-ax1}：因 $\dd\pi(X^\#)=0$，故 $(\pi^*A)(X^\#)=0$，从而
+\[
+  \omega_{(x,g)}(X^\#_{(x,g)}) = \Ad_{g^{-1}}(0) + \theta_L((L_g)_*X) = X.
+\]
+（2）公理 \eqref{eq:ch15-conn-ax2}：利用 $\pi\circ R_h = \pi$ 与 $R_h^*\theta_L = \Ad_{h^{-1}}\theta_L$，在点 $(x,g)$ 处有
+\begin{align*}
+  (R_h^*\omega)_{(x,g)}
+  &= \Ad_{(gh)^{-1}}(\pi^*A) + R_h^*\theta_L \\
+  &= \Ad_{h^{-1}}\Ad_{g^{-1}}(\pi^*A) + \Ad_{h^{-1}}\theta_L
+   = \Ad_{h^{-1}}\omega_{(x,g)}.
+\end{align*}
+（3）计算曲率 $\Omega = \dd\omega + \frac{1}{2}[\omega\wedge\omega]$：在矩阵群记号下写作 $\omega = g^{-1}(\pi^*A)g + \theta_L$，因 $\dd(g^{-1}) = -g^{-1}(\dd g)g^{-1} = -g^{-1}\theta_L$ 且 $\dd\theta_L + \theta_L\wedge\theta_L = 0$，展开得
+\begin{align*}
+  \dd\omega &= -\theta_L\wedge(g^{-1}\pi^*A\,g) + g^{-1}(\pi^*\dd A)g \\
+  &\quad - (g^{-1}\pi^*A\,g)\wedge\theta_L - \theta_L\wedge\theta_L, \\
+  \omega\wedge\omega &= g^{-1}\pi^*(A\wedge A)g + \theta_L\wedge(g^{-1}\pi^*A\,g) \\
+  &\quad + (g^{-1}\pi^*A\,g)\wedge\theta_L + \theta_L\wedge\theta_L.
+\end{align*}
+两式相加，含 $\theta_L$ 的全部项抵消，余下
+\[
+  \Omega = g^{-1}\,\pi^*(\dd A + A\wedge A)\,g = \Ad_{g^{-1}}\bigl(\pi^* F_A\bigr).
+\]
+（对一般李群，在每个 $g\in G$ 用切空间拉回同样得到 $\Omega = \Ad_{g^{-1}}\pi^*F_A$。）
+\end{solution}
+
+\begin{solution}[15.2]
+在 $S^3\subset\C^2$ 上，由 $|z_1|^2 + |z_2|^2 = 1$ 微分得 $\bar z_1\dd z_1 + z_1\dd\bar z_1 + \bar z_2\dd z_2 + z_2\dd\bar z_2 = 0$，即 $\omega + \bar\omega = 0$，故 $\omega$ 取纯虚值（属于 $\fu(1) = i\R$）。
+
+记 $\U(1)$ 的李代数生成元为 $i\in\fu(1)$。对 $p=(z_1,z_2)\in S^3$，轨道曲线 $p\cdot e^{it} = (e^{it}z_1, e^{it}z_2)$ 的速度向量为 $i^\#_p = (iz_1, iz_2)$，故
+\[
+  \omega(i^\#) = \bar z_1(iz_1) + \bar z_2(iz_2) = i(|z_1|^2 + |z_2|^2) = i,
+\]
+满足公理 \eqref{eq:ch15-conn-ax1}。又对 $g = e^{i\theta}\in\U(1)$，$R_g^*\omega = \overline{e^{i\theta}z_1}\,\dd(e^{i\theta}z_1) + \overline{e^{i\theta}z_2}\,\dd(e^{i\theta}z_2) = \omega = \Ad_{g^{-1}}\omega$（因 $\U(1)$ 阿贝尔），满足公理 \eqref{eq:ch15-conn-ax2}。
+
+在 $U_0 = \{[1:w] \mid w\in\C\}$ 与 $U_1 = \{[u:1] \mid u\in\C\}$（交叠上 $u = w^{-1}$）上分别取局域截面
+\[
+  s_0(w) = \frac{(1, w)}{\sqrt{1+|w|^2}}, \qquad
+  s_1(u) = \frac{(u, 1)}{\sqrt{1+|u|^2}}.
+\]
+拉回 $\omega$ 得（注意到 $\frac{1}{\sqrt{1+|w|^2}}\dd\frac{1}{\sqrt{1+|w|^2}} + \frac{|w|^2}{\sqrt{1+|w|^2}}\dd\frac{1}{\sqrt{1+|w|^2}} = \frac{1}{2}\dd\ln(1+|w|^2)$ 的实部与另一项抵消）：
+\begin{align*}
+  A_0 &= s_0^*\omega = \frac{\bar w\,\dd w - w\,\dd\bar w}{2(1+|w|^2)}, \\
+  A_1 &= s_1^*\omega = \frac{\bar u\,\dd u - u\,\dd\bar u}{2(1+|u|^2)}.
+\end{align*}
+在 $U_0\cap U_1$ 上，$s_1(w^{-1}) = \frac{(w^{-1},1)}{\sqrt{1+|w|^{-2}}} = \frac{|w|}{w}s_0(w) = s_0(w)\cdot g_{01}(w)$，其中 $g_{01}(w) = \frac{|w|}{w} = e^{-i\arg w}\in\U(1)$。直接计算得
+\[
+  g_{01}^{-1}\dd g_{01} = \frac{w}{|w|}\dd\left(\frac{|w|}{w}\right) = \frac{1}{2}\left(\frac{\dd\bar w}{\bar w} - \frac{\dd w}{w}\right).
+\]
+把 $u = w^{-1}$、$\dd u = -w^{-2}\dd w$ 代入 $A_1$，有
+\begin{align*}
+  A_1 &= \frac{-\bar w^{-1}w^{-2}\dd w + w^{-1}\bar w^{-2}\dd\bar w}{2(1+|w|^{-2})}
+       = \frac{-\dd w/w + \dd\bar w/\bar w}{2(1+|w|^2)} \\
+      &= \frac{\bar w\,\dd w - w\,\dd\bar w}{2(1+|w|^2)} + \frac{1}{2}\left(\frac{\dd\bar w}{\bar w} - \frac{\dd w}{w}\right) = A_0 + g_{01}^{-1}\dd g_{01},
+\end{align*}
+完美验证 \eqref{eq:ch15-gauge-trans-mat}。最后求 $U_0$ 上曲率（阿贝尔群下 $F = \dd A_0$）：
+\[
+  F = \dd\left(\frac{\bar w\,\dd w - w\,\dd\bar w}{2(1+|w|^2)}\right) = \frac{\dd\bar w\wedge\dd w}{(1+|w|^2)^2}.
+\]
+置 $w = r e^{i\theta}$，则 $\dd\bar w\wedge\dd w = 2ir\,\dd r\wedge\dd\theta$，故
+\[
+  \frac{i}{2\pi}\int_{S^2} F
+  = \frac{i}{2\pi}\int_0^{2\pi}\dd\theta\int_0^\infty \frac{2ir\,\dd r}{(1+r^2)^2}
+  = -\int_0^\infty \frac{2r\,\dd r}{(1+r^2)^2} = -1.
+\]
+（负号表明 $S^3\to\CP^1$ 对应重言线丛 $\OO(-1)$ 的单位圆丛，其第一 Chern 数为 $-1$。）
+\end{solution}
+
+\begin{solution}[15.3]
+在任意局域平凡化开集 $U_\alpha$ 上，$\dd_A\eta = \dd\eta + [A\wedge\eta]$，故
+\begin{align*}
+  \dd_A^2\eta
+  &= \dd(\dd\eta + [A\wedge\eta]) + [A\wedge (\dd\eta + [A\wedge\eta])] \\
+  &= [\dd A\wedge\eta] - [A\wedge\dd\eta] + [A\wedge\dd\eta] + [A\wedge [A\wedge\eta]] \\
+  &= [\dd A\wedge\eta] + [A\wedge [A\wedge\eta]],
+\end{align*}
+其中利用了 $\dd^2\eta = 0$ 及 $\deg A = 1$ 所致的符号 $\dd[A\wedge\eta] = [\dd A\wedge\eta] - [A\wedge\dd\eta]$。
+
+对分次李代数 $\Omega^\bullet(U_\alpha;\fg)$，由分次 Jacobi 恒等式对 $X=Y=A$（均为 1-形式）与 $\eta$（$k$-形式）有
+\[
+  [A\wedge [A\wedge\eta]] = [[A\wedge A]\wedge\eta] + (-1)^{1\cdot 1}[A\wedge [A\wedge\eta]],
+\]
+移项得 $2[A\wedge [A\wedge\eta]] = [[A\wedge A]\wedge\eta]$，即 $[A\wedge [A\wedge\eta]] = \frac{1}{2}[[A\wedge A]\wedge\eta]$。代回上式并运用结构方程 \eqref{eq:ch15-local-curv}，立得
+\[
+  \dd_A^2\eta = \left[\left(\dd A + \frac{1}{2}[A\wedge A]\right)\wedge\eta\right] = [F_A\wedge\eta].
+\]
+当 $F_A = 0$ 时，$\dd_A^2 = 0$，从而 $(\Omega^\bullet(M;\Ad P),\dd_A)$ 是上链复形；反之若 $\dd_A^2 = 0$ 且 $\fg$ 的中心平凡（如半单李群 $\SU(n)$），则对一切 $\eta\in\Omega^0(M;\Ad P)$ 有 $[F_A,\eta]=0$ 推出 $F_A = 0$。
+\end{solution}
+
+\begin{solution}[15.4]
+设 $\{e^1, e^2, e^3, e^4\}$ 为 $(M^4, g)$ 在某点的定向标准正交余标架。对于共形度量 $\tilde g = e^{2f} g$，向量长度放大 $e^f$ 倍，从而余向量范数缩小 $e^{-f}$ 倍，故 $\tilde e^i := e^f e^i$（$i=1,2,3,4$）构成 $\tilde g$ 的定向标准正交余标架，体积形式为 $\dd\widetilde{\Vol} = \tilde e^1\wedge\tilde e^2\wedge\tilde e^3\wedge\tilde e^4 = e^{4f}\,\dd\Vol$。
+
+对任意 $k$-形式基底 $e^{i_1}\wedge\cdots\wedge e^{i_k}$，按 Hodge 星算子定义：
+\begin{align*}
+  \tilde *(e^{i_1}\wedge\cdots\wedge e^{i_k})
+  &= e^{-kf}\,\tilde *(\tilde e^{i_1}\wedge\cdots\wedge \tilde e^{i_k}) \\
+  &= e^{-kf}\sgn(\sigma)\,\tilde e^{j_1}\wedge\cdots\wedge\tilde e^{j_{4-k}} \\
+  &= e^{(4-2k)f}\, *(e^{i_1}\wedge\cdots\wedge e^{i_k}).
+\end{align*}
+当 $k = 2$ 时，$4 - 2k = 0$，故 $\tilde * = *$ 在 $\Lambda^2 T^*M$ 上恒成立！由此立即得出两项结论：
+\begin{enumerate}
+  \item $\mathcal{YM}_{\tilde g}(A) = -\frac{1}{2}\int_M \tr(F_A\wedge \tilde *F_A) = -\frac{1}{2}\int_M \tr(F_A\wedge *F_A) = \mathcal{YM}_g(A)$；
+  \item 方程 $F_A = \pm\tilde *F_A$ 与 $F_A = \pm *F_A$ 完全等价。
+\end{enumerate}
+球极投影 $\pi_N\colon S^4\setminus\{N\}\xrightarrow{\sim}\R^4$ 是共形微分同胚：圆球面度量拉回后为 $g_{S^4} = \frac{4}{(1+|x|^2)^2}g_{\R^4}$。因此例~\ref{ex:ch15-bpst} 的 BPST 1-瞬子在 $S^4\setminus\{N\}$ 上关于 $g_{S^4}$ 仍满足 $*_{S^4}F = +F$ 且能量有限（$4\pi^2$）。在北极 $N$（即 $\infty$ 处）换用反演坐标 $y = x^{-1} = \bar x/|x|^2$ 并施以规范变换 $g(x) = \bar x/|x|$：由 $\bar x = |x|^2 y$，在 $y$ 坐标下经直接计算得新势为
+\[
+  \tilde A(y) = g A g^{-1} - (\dd g)g^{-1} = \Im\left(\frac{\lambda^2 y\,\dd\bar y}{1 + \lambda^2|y|^2}\right),
+\]
+它在 $y = 0$（北极 $N$）处解析光滑，从而在整张标准圆球面 $S^4$ 上构成光滑自对偶瞬子。
+\end{solution}
+
+\begin{solution}[15.5]
+（a）设 $A_t = A + ta$（$a\in\Omega^1(M;\Ad P)$），曲率展开为 $F_{A_t} = F_A + t\,\dd_A a + \frac{t^2}{2}[a\wedge a]$。由于自对偶投影 $P_+ = \frac{1}{2}(1+*)$ 是与 $t$ 无关的线性算子且 $F_A^+ = P_+(F_A) = 0$，对 $F_{A_t}^+ = P_+(F_{A_t})$ 在 $t=0$ 处求导得
+\[
+  \left.\frac{\dd}{\dd t}\right|_{t=0} F_{A+ta}^+ = P_+(\dd_A a) = \dd_A^+ a.
+\]
+因此 $\dd_A^+ a = 0$ 正是 ASD 方程 $F_A^+ = 0$ 在 $A$ 处的一阶线性化。
+
+（b）对任意无穷小规范变换 $\xi\in\Omega^0(M;\Ad P)$，由习题~15.3 证明的恒等式 $\dd_A^2\xi = [F_A,\xi]$ 以及 $F_A^+ = 0$（即 $F_A = F_A^-$ 且 $*$ 与伴随代数作用交换）得
+\[
+  (\dd_A^+\circ \dd_A)\xi = P_+(\dd_A^2\xi) = P_+([F_A, \xi]) = [P_+(F_A), \xi] = [F_A^+, \xi] = 0.
+\]
+故 $0\to\Omega^0(M;\Ad P)\xrightarrow{\dd_A}\Omega^1(M;\Ad P)\xrightarrow{\dd_A^+}\Omega^2_+(M;\Ad P)\to 0$ 构成三项上链复形（ASD 瞬子变形复形）。几何上，单参数规范变换 $u_t = \exp(t\xi)$ 在 $A$ 处诱导出切向量 $\left.\frac{\dd}{\dd t}\right|_{t=0}(u_t^*A) = \dd\xi + [A,\xi] = \dd_A\xi$，故 $\Img\dd_A$ 正是规范轨道 $\Gau(P)\cdot A$ 在 $A$ 处的切空间；而 $\ker\dd_A^+$ 是所有保持一阶 ASD 条件的联络切向量。商空间 $H^1_A = \ker\dd_A^+ / \Img\dd_A$ 消去了无穷小规范冗余，从而在正则点处精确刻画了 ASD 瞬子模空间 $\mathcal{M}_{\mathrm{ASD}} = \{F_A^+=0\}/\Gau(P)$ 在 $[A]$ 处的切空间。
+\end{solution}
+
+\begin{solution}[15.6]
+取四元数基矩阵 $q_0 = I_2$，$q_k = -i\sigma_k$（$k=1,2,3$），按例~\ref{ex:ch15-bpst} 写出 $A_\mu(x) = \frac{1}{2}(M_\mu - M_\mu^\dagger)/(|x|^2+\lambda^2)$，其中 $M_\mu = x\cdot \partial_\mu\bar x$。因 $|F(x)|^2$ 与 $\tr(F\wedge F)$ 均关于 $\SO(4)$ 球对称，在四维球坐标下体积元为 $2\pi^2 r^3\,\dd r$，沿径向 $(r,0,0,0)$ 积分即可高效计算总能量与拓扑荷。
+
+\begin{pythoncode}
+import numpy as np
+from scipy.integrate import quad
+
+s1 = np.array([[0, 1], [1, 0]], dtype=complex)
+s2 = np.array([[0, -1j], [1j, 0]], dtype=complex)
+s3 = np.array([[1, 0], [0, -1]], dtype=complex)
+I2 = np.eye(2, dtype=complex)
+qb = [I2, -1j*s1, -1j*s2, -1j*s3]
+pairs = [(0, 1, 2, 3, 1), (0, 2, 1, 3, -1), (0, 3, 1, 2, 1)]
+
+def A_bpst(x, mu, lam=1.0):
+    # 计算 BPST 1 瞬子规范势 A
+    qx = sum(x[m]*qb[m] for m in range(4))
+    dxbar = qb[0] if mu == 0 else -qb[mu]
+    M = qx @ dxbar
+    return 0.5*(M - M.conj().T) / (np.dot(x, x) + lam**2)
+
+def F_bpst(x, h=1e-6):
+    # 中心有限差分求完整曲率与阿贝尔截断
+    F = np.zeros((4, 4, 2, 2), dtype=complex)
+    Fab = np.zeros_like(F)
+    A0 = [A_bpst(x, m) for m in range(4)]
+    for m in range(4):
+        for n in range(m+1, 4):
+            em = np.zeros(4); em[m] = h
+            en = np.zeros(4); en[n] = h
+            ab = ((A_bpst(x+em, n) - A_bpst(x-em, n))
+                - (A_bpst(x+en, m) - A_bpst(x-en, m))) / (2*h)
+            F[m, n] = ab + (A0[m]@A0[n] - A0[n]@A0[m])
+            F[n, m] = -F[m, n]
+            Fab[m, n], Fab[n, m] = ab, -ab
+    return F, Fab
+
+for p in [np.array([0.3, -0.5, 0.7, 0.2]),
+          np.array([1.2, 0.4, -0.8, 0.9])]:
+    F, Fab = F_bpst(p)
+    sd = max(np.linalg.norm(F[a, b] - s*F[c, d])
+             for a, b, c, d, s in pairs)
+    sd_ab = max(np.linalg.norm(Fab[a, b] - s*Fab[c, d])
+                for a, b, c, d, s in pairs)
+    f2 = sum(-np.trace(F[a, b]@F[a, b]).real
+             for a in range(4) for b in range(a+1, 4))
+    f2_ex = 48.0 / (np.dot(p, p) + 1.0)**4
+    print(f"sd={sd:.3e} sd_ab={sd_ab:.3e} "
+          f"df2={abs(f2 - f2_ex):.3e}")
+
+def f2_r(r):
+    F, _ = F_bpst(np.array([r, 0.0, 0.0, 0.0]))
+    return sum(-np.trace(F[a, b]@F[a, b]).real
+               for a in range(4) for b in range(a+1, 4))
+
+def ff_r(r):
+    F, _ = F_bpst(np.array([r, 0.0, 0.0, 0.0]))
+    return sum(2*s*np.trace(F[a, b]@F[c, d]).real
+               for a, b, c, d, s in pairs)
+
+ym, _ = quad(lambda r: np.pi**2 * r**3 * f2_r(r), 0, np.inf)
+k, _ = quad(lambda r: -0.25 * r**3 * ff_r(r), 0, np.inf)
+print(f"YM={ym:.10f} err={abs(ym - 4*np.pi**2):.3e}")
+print(f"k ={k:.10f} err={abs(k - 1.0):.3e}")
+\end{pythoncode}
+
+\textbf{实测输出与解读}：
+\begin{itemize}
+  \item 在采样点 $(0.3,-0.5,0.7,0.2)$ 与 $(1.2,0.4,-0.8,0.9)$ 处，完整非阿贝尔曲率的自对偶残差分别为 $8.682\times 10^{-11}$ 与 $7.963\times 10^{-11}$，与解析模方 $48/(r^2+1)^4$ 的偏差为 $1.571\times 10^{-10}$ 与 $2.644\times 10^{-11}$（达到中心差分截断精度 $O(h^2)$）；若删去交换子 $[A_\mu, A_\nu]$，自对偶残差立刻飙升至 $7.037\times 10^{-1}$ 与 $5.259\times 10^{-1}$，证实 BPST 瞬子是本质非阿贝尔解。
+  \item 径向数值积分给出 $\mathcal{YM}(A) = 39.4784176033$（与 $4\pi^2 = 39.4784176044$ 偏差 $1.017\times 10^{-9}$），拓扑荷 $k = 1.0000000000$（与整数 $1$ 偏差 $2.575\times 10^{-11}$），精确饱和了 BPS 拓扑能量下界。
+\end{itemize}
+\end{solution}

@@ -1,0 +1,176 @@
+% _sol_03.tex — 第 3 章《有限群表示、对称群与模表示导引》全部 6 道习题的完整解答
+\section*{第 3 章}
+
+\begin{solution}[3.1]
+  \textbf{(a)} $D_5$ 的元素为 $r^k$ 与 $r^ks$（$0 \le k \le 4$）。由 $srs^{-1} = r^{-1}$ 得 $sr^ks^{-1} = r^{-k}$，而 $r^k$ 与 $\langle r \rangle$ 中元素交换，故 $r^k$ 的共轭类为 $\{r^k, r^{-k}\}$。对反射，$r^j s r^{-j} = r^j(sr^{-j}s^{-1})s = r^{2j}s$；因 $2$ 在 $\Z/5$ 中可逆，$r^{2j}s$ 取遍全部 $r^is$。于是共轭类为
+  \[ \{1\},\quad \{r, r^4\},\quad \{r^2, r^3\},\quad \{s, rs, r^2s, r^3s, r^4s\}, \]
+  长度依次为 $1, 2, 2, 5$，总和为 $10$。
+
+  \textbf{(b)} 记 $A_j = \operatorname{diag}(\zeta^j, \zeta^{-j})$，$B = \begin{psmallmatrix} 0 & 1 \\ 1 & 0 \end{psmallmatrix}$。则 $A_j^5 = B^2 = I$，$BA_jB^{-1} = \operatorname{diag}(\zeta^{-j}, \zeta^j) = A_j^{-1}$，由群展示的泛性质（第~2.3 节），$\rho_j$ 是群同态。$A_j^kB$ 的对角元为零，故 $\chi_j(r^ks) = 0$；又 $\chi_j(r^k) = \zeta^{jk} + \zeta^{-jk}$。令 $\alpha = \zeta + \zeta^{-1}$，$\beta = \zeta^2 + \zeta^{-2}$。由 $1 + \zeta + \zeta^2 + \zeta^3 + \zeta^4 = 0$ 得 $\alpha + \beta = -1$，$\alpha\beta = \zeta^3 + \zeta + \zeta^{-1} + \zeta^{-3} = -1$，于是 $\alpha = \frac{\sqrt5 - 1}{2}$，$\beta = -\frac{\sqrt5 + 1}{2}$，$\alpha^2 + \beta^2 = (\alpha + \beta)^2 - 2\alpha\beta = 3$。因 $\zeta^{\pm 4} = \zeta^{\mp 1}$，$\chi_1 = (2, \alpha, \beta, 0)$，$\chi_2 = (2, \beta, \alpha, 0)$（列依次为 $1, r, r^2, s$）。按类长加权，
+  \[ \langle \chi_j, \chi_j \rangle = \frac{4 + 2(\alpha^2 + \beta^2)}{10} = 1, \qquad \langle \chi_1, \chi_2 \rangle = \frac{4 + 4\alpha\beta}{10} = 0, \]
+  由推论~\ref{cor:ch3-multiplicity}(b) 两者都不可约，由定理~\ref{thm:ch3-row-orth} 两者不同构。一维表示：$\pm 1$ 满足定义关系，故有平凡表示 $\mathbf{1}$ 与 $\varepsilon$（$\varepsilon(r) = 1$，$\varepsilon(s) = -1$）。$1 + 1 + 4 + 4 = 10 = |D_5|$，且表示个数 $4$ 等于共轭类个数，由定理~\ref{thm:ch3-wedderburn} 这已是全部不可约表示：
+  \begin{center}\small\begin{tabularx}{\linewidth}{@{}l*{4}{>{\centering\arraybackslash}X}@{}}
+    \toprule $D_5$ & $1$ & $r$ & $r^2$ & $s$ \\
+    类长 & $1$ & $2$ & $2$ & $5$ \\ \midrule
+    $\mathbf{1}$ & $1$ & $1$ & $1$ & $1$ \\
+    $\varepsilon$ & $1$ & $1$ & $1$ & $-1$ \\
+    $\chi_1$ & $2$ & $\alpha$ & $\beta$ & $0$ \\
+    $\chi_2$ & $2$ & $\beta$ & $\alpha$ & $0$ \\ \bottomrule
+  \end{tabularx}\end{center}
+
+  \textbf{(c)} 中心化子的阶 $|D_5|/|C|$ 依次为 $10, 5, 5, 2$。各值都是实数，第二正交关系（定理~\ref{thm:ch3-column-orth}）化为列的实内积。列自身：$1 + 1 + 4 + 4 = 10$，$1 + 1 + \alpha^2 + \beta^2 = 5$（$r$ 与 $r^2$ 两列相同），$1 + 1 + 0 + 0 = 2$。不同列：$(1, r)$ 与 $(1, r^2)$ 为 $2 + 2(\alpha + \beta) = 0$；$(r, r^2)$ 为 $2 + 2\alpha\beta = 0$；含 $s$ 的三对都为 $1 - 1 + 0 + 0 = 0$。全部与定理相符。
+\end{solution}
+
+\begin{solution}[3.2]
+  共轭类依次取 $e, (12), (12)(34), (123), (1234)$，类长 $1, 6, 3, 8, 6$。置换表示 $\C[X]$ 的特征标在 $g$ 处等于 $g$ 在 $X$ 中的不动点个数。
+
+  \textbf{二元子集。} 子集被 $g$ 固定当且仅当它是 $g$ 的若干轮换（作为集合）之并。$(12)$ 与 $(12)(34)$ 各固定 $\{1,2\}, \{3,4\}$；$(123)$ 与 $(1234)$ 的轮换长度为 $3,1$ 与 $4$，拼不出二元子集。故 $\pi_2 = (6, 2, 2, 0, 0)$。用例~\ref{ex:ch3-s4} 的表计算重数 $\langle \pi_2, \chi \rangle = \frac{1}{24}\sum_C |C|\pi_2(C)\chi(C)$：
+  \[ \begin{aligned}
+    \langle \pi_2, \chi^{(4)} \rangle &= \tfrac{6 + 12 + 6}{24} = 1, & \langle \pi_2, \chi^{(1^4)} \rangle &= \tfrac{6 - 12 + 6}{24} = 0, \\
+    \langle \pi_2, \chi^{(2,2)} \rangle &= \tfrac{12 + 12}{24} = 1, & \langle \pi_2, \chi^{(3,1)} \rangle &= \tfrac{18 + 12 - 6}{24} = 1,
+  \end{aligned} \]
+  $\langle \pi_2, \chi^{(2,1,1)} \rangle = \frac{18 - 12 - 6}{24} = 0$。故 $\pi_2 = \chi^{(4)} + \chi^{(3,1)} + \chi^{(2,2)}$，即 $\C[X_2] \cong \C \otimes (S^{(4)} \oplus S^{(3,1)} \oplus S^{(2,2)})$，维数 $1 + 3 + 2 = 6$，逐列相加也恢复 $(6, 2, 2, 0, 0)$。形状 $(2,2)$ 的 tabloid 由第一行这一二元子集决定，故 $\C[X_2] \cong \C \otimes_\Q U^{(2,2)}$，这正是命题~\ref{prop:ch3-young-rule} 在 $\lambda = (2,2)$ 时的情形（$K_{(3,1),(2,2)} = K_{(4),(2,2)} = 1$）。
+
+  \textbf{完美匹配。} $g$ 固定匹配 $\{P, Q\}$ 当且仅当 $\{gP, gQ\} = \{P, Q\}$。$(12)$ 只固定 $\{\{1,2\},\{3,4\}\}$；$(12)(34)$ 固定全部三个；$(123)$ 把三个匹配轮换；$(1234)$ 只固定 $\{\{1,3\},\{2,4\}\}$。故 $\pi_3 = (3, 1, 3, 0, 1)$，且
+  \[ \langle \pi_3, \chi^{(4)} \rangle = \tfrac{3 + 6 + 9 + 6}{24} = 1, \quad \langle \pi_3, \chi^{(2,2)} \rangle = \tfrac{6 + 18}{24} = 1, \]
+  与 $\chi^{(1^4)}, \chi^{(3,1)}, \chi^{(2,1,1)}$ 的内积依次为 $\frac{3 - 6 + 9 - 6}{24}$、$\frac{9 + 6 - 9 - 6}{24}$、$\frac{9 - 6 - 9 + 6}{24}$，都是 $0$。故 $\pi_3 = \chi^{(4)} + \chi^{(2,2)}$。
+
+  记 $\varphi\colon S_4 \to \operatorname{Sym}(X_3) \cong S_3$ 为作用给出的同态。由 $\pi_3$ 的值，固定全部三个匹配的元素恰为 $e$ 与三个 $(12)(34)$ 型元素，故 $\Ker\varphi = V_4$，$|\Img\varphi| = 24/4 = 6$，$\varphi$ 是满射。按定义 $g e_m = e_{\varphi(g)m}$，$\C[X_3]$ 就是 $S_3$ 在三元集上的自然置换表示经 $\varphi$ 的拉回。由例~\ref{ex:ch3-s3}，后者为 $\chi^{(3)} + \chi^{(2,1)}$；$\varphi(g)$ 的不动点数 $\pi_3(g) = 3, 1, 3, 0, 1$ 表明 $\varphi(g)$ 分别是恒等、对换、恒等、3-轮换、对换，故 $\chi^{(2,1)} \circ \varphi = (2, 0, 2, -1, 0) = \chi^{(2,2)}$，与上面的分解一致。
+\end{solution}
+
+\begin{solution}[3.3]
+  \textbf{(a)} 设 $V$ 是 $G$ 的不可约复表示。由 Maschke 定理与推论~\ref{cor:ch3-abelian}，$\Res^G_A V$ 是一维表示的直和，取其中一个一维子表示 $W$，则 $\Hom_A(W, \Res^G_A V) \ne 0$。由 Frobenius 互反律（定理~\ref{thm:ch3-frobenius-reciprocity}），存在非零的 $G$-同态 $f\colon \Ind_A^G W \to V$。$\Img f$ 是 $V$ 的非零子表示，由不可约性 $f$ 是满射，于是由命题~\ref{prop:ch3-induced-structure}(1)，$\dim V \le \dim \Ind_A^G W = [G : A]$。
+
+  \textbf{(b)} 记 $D_n = \langle r, s \mid r^n = s^2 = 1,\ srs^{-1} = r^{-1} \rangle$，$|D_n| = 2n$。由 $srs^{-1}r^{-1} = r^{-2}$ 得 $\langle r^2 \rangle \subseteq [D_n, D_n]$；$\langle r^2 \rangle$ 是循环正规子群 $\langle r \rangle$ 的子群，因而在 $D_n$ 中正规（$s r^2 s^{-1} = r^{-2}$）。商群中 $\bar r^2 = 1$，故 $\bar s\bar r\bar s^{-1} = \bar r^{-1} = \bar r$，商群交换，从而 $[D_n, D_n] = \langle r^2 \rangle$。$n$ 奇时 $\langle r^2 \rangle = \langle r \rangle$，$D_n^{\mathrm{ab}} \cong \Z/2$；$n$ 偶时 $\langle r^2 \rangle$ 的阶为 $n/2$，$D_n^{\mathrm{ab}} \cong \Z/2 \times \Z/2$。
+
+  一维表示 $G \to \C^\times$ 的像交换，故一一对应于 $G^{\mathrm{ab}}$ 的一维表示；由推论~\ref{cor:ch3-abelian} 与定理~\ref{thm:ch3-wedderburn}(2)，交换群 $G^{\mathrm{ab}}$ 恰有 $|G^{\mathrm{ab}}|$ 个一维表示。故 $D_n$ 的一维表示有 $2$ 个（$n$ 奇）或 $4$ 个（$n$ 偶）。
+
+  取 $A = \langle r \rangle$，$[D_n : A] = 2$，由 (a) 每个不可约表示的维数为 $1$ 或 $2$。设二维不可约表示有 $m$ 个，平方和公式给出：$n$ 奇时 $2n = 2 + 4m$，$m = \frac{n - 1}{2}$；$n$ 偶时 $2n = 4 + 4m$，$m = \frac{n - 2}{2}$。作为核对：$n$ 奇时共轭类为 $\{1\}$、$\{r^{\pm k}\}$（$1 \le k \le \frac{n-1}{2}$）与全部反射，共 $\frac{n+3}{2} = 2 + m$ 类；$n$ 偶时为 $\{1\}$、$\{r^{n/2}\}$、$\{r^{\pm k}\}$（$1 \le k < \frac n2$）以及 $\{r^{2i}s\}$、$\{r^{2i+1}s\}$，共 $\frac{n+6}{2} = 4 + m$ 类，与定理~\ref{thm:ch3-basis} 相符。$n = 4, 5$ 分别给出例~\ref{ex:ch3-d4-q8} 与习题~3.1 中的 $m = 1, 2$。
+\end{solution}
+
+\begin{solution}[3.4]
+  记 $A = \Q[S_n]$，$n \ge 2$。
+
+  \textbf{(a)} $T_{(n-1,1)}$ 的行群为 $\{1, \dots, n-1\}$ 上的对称群 $S_{n-1}$，故 $U^{(n-1,1)} = \Ind_{S_{n-1}}^{S_n}\Q \cong \Q^n$ 是自然置换表示（命题~\ref{prop:ch3-induced-structure}(3)）。字典序大于 $(n-1,1)$ 的分拆 $\mu$ 必有 $\mu_1 = n$，即只有 $(n)$，而 $S^{(n)} = \Q$ 是平凡表示（例~\ref{ex:ch3-specht-small}）。由命题~\ref{prop:ch3-young-rule}，$\Q^n \cong S^{(n-1,1)} \oplus \Q^{\oplus K}$。不变向量 $(\Q^n)^{S_n}$ 由常向量组成（$S_n$ 传递），故 $\dim\Hom_A(\Q, \Q^n) = 1$；又 $S^{(n)} \not\cong S^{(n-1,1)}$（定理~\ref{thm:ch3-specht}(2)），由 Schur 引理 $\Hom_A(\Q, S^{(n-1,1)}) = 0$，比较得 $K = 1$。
+
+  另一方面，$L = \Q(1, \dots, 1)$ 与 $E = \{x : \sum_i x_i = 0\}$ 都是子表示，$(c, \dots, c) \in E$ 当且仅当 $nc = 0$，故 $L \cap E = 0$，比较维数得 $\Q^n = L \oplus E$。对每个不可约 $A$-模 $U$，$\Hom_A(U, -)$ 与直和交换，由两种分解得
+  \[ \dim\Hom_A(U, E) = \dim\Hom_A(U, \Q^n) - \dim\Hom_A(U, \Q) = \dim\Hom_A(U, S^{(n-1,1)}). \]
+  由 Maschke 定理，$E$ 与 $S^{(n-1,1)}$ 都是不可约模的直和；若 $M \cong \bigoplus_i U_i^{\oplus m_i}$（$U_i$ 两两不同构），由 Schur 引理 $\dim\Hom_A(U_i, M) = m_i\dim\End_A(U_i)$，故重数由上式确定，$E \cong S^{(n-1,1)}$。置换表示的特征标为不动点个数，平凡特征标恒为 $1$，故 $\chi^{(n-1,1)}(\sigma) = \operatorname{fix}(\sigma) - 1$。
+
+  \textbf{(b)} 先由引理~\ref{lem:ch3-invariants} 导出 Burnside 引理：对有限 $G$-集 $X$，$\sum_x a_xe_x \in \C[X]$ 是不变向量当且仅当 $x \mapsto a_x$ 在每条轨道上为常值，故 $\C[X]^G$ 以各轨道和为基，轨道个数 $= \dim\C[X]^G = \frac{1}{|G|}\sum_g |X^g|$。取 $X = \{1, \dots, n\}$，一条轨道，得 $\sum_\sigma \operatorname{fix}(\sigma) = n!$。取 $X = \{1, \dots, n\}^2$（对角作用），$\sigma$ 固定 $(i, j)$ 当且仅当固定 $i$ 与 $j$，故 $|X^\sigma| = \operatorname{fix}(\sigma)^2$；轨道恰为对角线与非对角部分两条（$n \ge 2$ 时后者非空，且对 $i \ne j$、$k \ne l$ 存在 $\sigma$ 使 $\sigma(i) = k$、$\sigma(j) = l$），得 $\sum_\sigma \operatorname{fix}(\sigma)^2 = 2\cdot n!$。$\chi^{(n-1,1)}$ 取实值，于是
+  \[ \langle \chi^{(n-1,1)}, \chi^{(n-1,1)} \rangle = \frac{1}{n!}\sum_\sigma \bigl(\operatorname{fix}(\sigma)^2 - 2\operatorname{fix}(\sigma) + 1\bigr) = 2 - 2 + 1 = 1. \]
+
+  \textbf{(c)} 设 $n \ge 4$。对 $\lambda = (n-2, 2)$，$\lambda'$ 的前两列长 $2$，其余 $n-4$ 列长 $1$。第一行钩长为 $n-1, n-2$ 以及 $n-4, n-5, \dots, 1$，第二行为 $2, 1$，乘积为 $2(n-1)(n-2)(n-4)!$。由定理~\ref{thm:ch3-hook}，
+  \[ \dim S^{(n-2,2)} = \frac{n!}{2(n-1)(n-2)(n-4)!} = \frac{n(n-3)}{2}. \]
+  对 $\lambda = (n-2,1,1)$，第一列长 $3$，其余 $n-3$ 列长 $1$。第一行钩长为 $n$ 以及 $n-3, \dots, 1$，第一列下方两格为 $2, 1$，乘积为 $2n(n-3)!$，故
+  \[ \dim S^{(n-2,1,1)} = \frac{n!}{2n(n-3)!} = \frac{(n-1)(n-2)}{2}. \]
+  $n = 5$ 时两者为 $5$ 与 $6$，与第~\ref{sec:ch3-code} 节列表 $[1, 4, 5, 6, 5, 4, 1]$ 中 $(3,2)$、$(3,1,1)$ 的位置相符；$(4,1)$ 处的 $4 = n - 1$ 也与 (a) 一致。$n = 4$ 时得 $2$ 与 $3$，即例~\ref{ex:ch3-s4} 中的 $\chi^{(2,2)}$ 与 $\chi^{(2,1,1)}$。
+\end{solution}
+
+\begin{solution}[3.5]
+  记 $\tau\colon V \otimes V \to V \otimes V$，$v \otimes w \mapsto w \otimes v$。它与 $g \otimes g$ 交换，故 $V_+ = \Ker(\tau - 1)$ 与 $V_- = \Ker(\tau + 1)$ 是子表示，$V \otimes V = V_+ \oplus V_-$（投影为 $\frac12(1 \pm \tau)$）。特征 $0$ 下商映射 $V \otimes V \to \Sym^2 V$ 与 $V \otimes V \to \bigwedge^2 V$ 分别把 $V_+$、$V_-$ 同构地映上，且与 $G$ 交换，故下面以 $V_+, V_-$ 代替 $\Sym^2 V, \bigwedge^2 V$。
+
+  \textbf{(a)} 取定 $g$。由第~\ref{sec:ch3-characters} 节，$\rho(g)$ 可对角化，取特征基 $gv_i = \lambda_iv_i$。$V_+$ 以 $v_i \otimes v_j + v_j \otimes v_i$（$i \le j$）为基，$V_-$ 以 $v_i \otimes v_j - v_j \otimes v_i$（$i < j$）为基，$g$ 在其上都乘以 $\lambda_i\lambda_j$。故 $\chi_{V_+}(g) = \sum_{i \le j}\lambda_i\lambda_j$，$\chi_{V_-}(g) = \sum_{i < j}\lambda_i\lambda_j$。由 $\chi(g)^2 = \sum_i \lambda_i^2 + 2\sum_{i<j}\lambda_i\lambda_j$ 与 $\chi(g^2) = \sum_i\lambda_i^2$ 即得两式。
+
+  \textbf{(b)} 两式相减得 $\chi(g^2) = \chi_{V_+}(g) - \chi_{V_-}(g)$，对 $g$ 取平均并用引理~\ref{lem:ch3-invariants}，$\nu(\chi) = \dim V_+^G - \dim V_-^G$。另一方面，$v \otimes w \mapsto (f \mapsto f(v)w)$ 把 $V \otimes V$ 的基 $v_i \otimes v_j$ 送到 $\Hom(V^*, V)$ 的一组基，是线性同构；对 $V^*$ 上的作用 $(gf)(v) = f(g^{-1}v)$，它把 $gv \otimes gw$ 送到 $f \mapsto f(gv)gw = g\bigl((g^{-1}f)(v)\,w\bigr)$，即与共轭作用相容。取不动向量得 $(V \otimes V)^G \cong \Hom_G(V^*, V)$。$\chi_{V^*} = \overline{\chi}$ 满足 $\langle \overline\chi, \overline\chi \rangle = \langle \chi, \chi \rangle = 1$，故 $V^*$ 不可约；由 Schur 引理，$\dim\Hom_G(V^*, V)$ 在 $V^* \cong V$ 时为 $1$，否则为 $0$；由推论~\ref{cor:ch3-multiplicity}(a)，$V^* \cong V$ 当且仅当 $\overline\chi = \chi$，即 $\chi$ 取实值。于是
+  \[ \dim V_+^G + \dim V_-^G = \dim(V \otimes V)^G \in \{0, 1\}. \]
+  $\chi$ 非实值时两项都为 $0$，$\nu = 0$；$\chi$ 实值时恰有一项为 $1$，$\nu = \pm 1$。故 $\nu(\chi) \in \{1, 0, -1\}$，且 $\nu(\chi) \ne 0$ 当且仅当 $\chi$ 取实值。
+
+  \textbf{(c)} 双线性型 $B$ 与线性函数 $\beta\colon V \otimes V \to \C$，$\beta(v \otimes w) = B(v, w)$ 一一对应；$B$ 是 $G$-不变的当且仅当 $\beta \in \Hom_G(V \otimes V, \C)$。$V_-$ 由 $v \otimes w - w \otimes v$ 张成，$V_+$ 由 $v \otimes w + w \otimes v$ 张成，故 $B$ 对称当且仅当 $\beta|_{V_-} = 0$，$B$ 交错（特征 $0$ 下等价于反对称）当且仅当 $\beta|_{V_+} = 0$。因此不变对称型的空间同构于 $\Hom_G(V_+, \C)$，由定理~\ref{thm:ch3-row-orth} 其维数为 $\langle \mathbf{1}, \chi_{V_+} \rangle = \overline{\dim V_+^G} = \dim V_+^G$；同理不变交错型的空间维数为 $\dim V_-^G$。由 (b) 中两维数之和不超过 $1$：$\nu = 1$ 当且仅当 $\dim V_+^G \ge 1$，即存在非零的不变对称型；$\nu = -1$ 当且仅当存在非零的不变交错型。这样的型的根基 $\{v : B(v, -) = 0\}$ 是真子表示，从而为零，故它自动非退化且在相差纯量的意义下唯一。
+
+  \textbf{(d)} 设在某组基下所有 $\rho(g)$ 都是实矩阵，把 $V$ 等同于 $\C^d$，令 $B(x, y) = \sum_{g \in G}(\rho(g)x)^{\mathsf T}\rho(g)y$。它是对称双线性型，且以 $gh$ 代换 $g$ 得 $B(\rho(h)x, \rho(h)y) = B(x, y)$。对实向量 $x = e_1$，每个 $\rho(g)e_1$ 是非零实向量，$B(e_1, e_1) = \sum_g \|\rho(g)e_1\|^2 > 0$，故 $B \ne 0$，由 (c) 得 $\nu(\chi) = 1$。例~\ref{ex:ch3-d4-q8} 算出 $Q_8$ 的二维不可约表示 $\nu = -1 \ne 1$，故它不能由实矩阵实现；相应的不变交错型可以具体写出：取 $i \mapsto \operatorname{diag}(i, -i)$，$j \mapsto \begin{psmallmatrix} 0 & 1 \\ -1 & 0 \end{psmallmatrix}$，像落在 $\mathrm{SL}_2(\C)$ 中，$B(x, y) = x_1y_2 - x_2y_1 = \det(x, y)$ 不变。
+\end{solution}
+
+\begin{solution}[3.6]
+  理论依据先说明 (b)。$r(g) = |\{x \in G : x^2 = g\}|$ 是类函数（$x \mapsto hxh^{-1}$ 把 $g$ 的平方根双射到 $hgh^{-1}$ 的平方根）。按 $x$ 重排求和，$\langle r, \chi \rangle_G = \frac{1}{|G|}\sum_{x}\overline{\chi(x^2)} = \overline{\nu(\chi)} = \nu(\chi)$，由定理~\ref{thm:ch3-basis}，$r = \sum_{\chi \in \Irr(G)} \nu(\chi)\chi$。在 $g = 1$ 处取值：满足 $x^2 = 1$ 的元素个数等于 $\sum_\chi \nu(\chi)\chi(1)$。对 $S_n$，由定理~\ref{thm:ch3-specht}(3) 每个不可约表示可由有理矩阵实现，由习题~3.5(d) 全部 $\nu = 1$，结合钩长公式得 $\sum_{\lambda \vdash n} f^\lambda = |\{\sigma \in S_n : \sigma^2 = 1\}|$。下面的程序沿用第~\ref{sec:ch3-code} 节由 Young 规则生成特征标表的算法，另加轮换型函数以求 $g^2$ 所在的类，用于计算 $\nu$ 与 (c) 中的 $\Sym^2$、$\bigwedge^2$。
+\begin{pythoncode}
+from itertools import combinations, permutations
+from math import factorial, prod
+from sympy import Rational
+from sympy.utilities.iterables import partitions
+def parts(n):  # n 的全部分拆，按字典序从大到小
+    return sorted((tuple(sorted((k for k, m in p.items() for _ in range(m)), reverse=True))
+                   for p in partitions(n)), reverse=True)
+def rep(mu):  # 轮换型为 mu 的代表元，记为像的元组
+    g, s = [], 0
+    for m in mu:
+        g, s = g + [s + (i + 1) % m for i in range(m)], s + m
+    return tuple(g)
+def ctype(g):  # 置换的轮换型
+    seen, out = set(), []
+    for i in range(len(g)):
+        m, j = 0, i
+        while j not in seen:
+            seen.add(j); j = g[j]; m += 1
+        if m:
+            out.append(m)
+    return tuple(sorted(out, reverse=True))
+def tabloids(lam, rest):  # 形状 lam 的 tabloid：各行的无序集合
+    if not lam:
+        yield ()
+        return
+    for row in combinations(sorted(rest), lam[0]):
+        for t in tabloids(lam[1:], rest - set(row)):
+            yield (frozenset(row),) + t
+def char_table(n):  # Young 规则：固定 tabloid 数，扣除字典序更大的成分
+    cls = parts(n)[::-1]
+    z = [prod(m ** mu.count(m) * factorial(mu.count(m)) for m in set(mu)) for mu in cls]
+    ip = lambda a, b: sum(Rational(x * y, w) for x, y, w in zip(a, b, z))
+    table = {}
+    for lam in parts(n):
+        u = [sum(all(frozenset(rep(mu)[i] for i in r) == r for r in t)
+                 for t in tabloids(lam, set(range(n)))) for mu in cls]
+        for chi in list(table.values()):
+            c = ip(u, chi)
+            u = [x - c * y for x, y in zip(u, chi)]
+        assert ip(u, u) == 1 and u[0] > 0
+        table[lam] = u
+    return cls, z, table, ip
+def hook(lam):
+    conj = [sum(1 for r in lam if r > j) for j in range(lam[0])]
+    return factorial(sum(lam)) // prod(lam[i] - j + conj[j] - i - 1
+                                       for i in range(len(lam)) for j in range(lam[i]))
+# (a) S5 的特征标表与两种正交关系
+cls, z, T, ip = char_table(5)
+print("S5 classes:", cls, "centralizers:", z)
+for lam, chi in T.items():
+    print(" ", lam, chi)
+rows, r = list(T.values()), len(cls)
+print("rows orthonormal:", all(ip(a, b) == (1 if a is b else 0) for a in rows for b in rows))
+print("columns orthogonal:", all(sum(x[i] * x[j] for x in rows) == (z[i] if i == j else 0)
+                                 for i in range(r) for j in range(r)))
+sq = [cls.index(ctype(tuple(rep(mu)[i] for i in rep(mu)))) for mu in cls]  # g 平方所在的类
+print("FS indicators of S5:", [ip([chi[k] for k in sq], [1] * r) for chi in rows])
+# (b) 钩长公式求和与对合计数
+for n in range(1, 9):
+    s = sum(hook(lam) for lam in parts(n))
+    inv = sum(1 for g in permutations(range(n)) if all(g[g[i]] == i for i in range(n)))
+    print("n =", n, "sum f =", s, "involutions =", inv, s == inv)
+# (c) S4 中标准表示的张量平方
+cls, z, T, ip = char_table(4)
+sq = [cls.index(ctype(tuple(rep(mu)[i] for i in rep(mu)))) for mu in cls]
+chi = T[(3, 1)]
+dec = lambda v: {lam: ip(v, c) for lam, c in T.items() if ip(v, c) != 0}
+sym2 = [Rational(chi[k] ** 2 + chi[sq[k]], 2) for k in range(len(cls))]
+alt2 = [Rational(chi[k] ** 2 - chi[sq[k]], 2) for k in range(len(cls))]
+print("chi^2 =", [x * x for x in chi], dec([x * x for x in chi]))
+print("Sym2 =", sym2, dec(sym2))
+print("Alt2 =", alt2, dec(alt2))
+\end{pythoncode}
+  \textbf{运行结果。} (a) 列按轮换型依次为 $(1^5), (2,1^3), (2^2,1), (3,1^2), (3,2), (4,1), (5)$，中心化子阶为 $[120, 12, 8, 6, 6, 4, 5]$；程序打印的七行特征标如下表，\texttt{rows orthonormal} 与 \texttt{columns orthogonal} 均为 \texttt{True}，各步 \texttt{assert} 通过，\texttt{FS indicators of S5} 为 $[1, 1, 1, 1, 1, 1, 1]$。
+  \begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}l*{7}{>{\centering\arraybackslash}X}@{}}
+    \toprule & $1^5$ & $21^3$ & $2^21$ & $31^2$ & $32$ & $41$ & $5$ \\ \midrule
+    $(5)$ & $1$ & $1$ & $1$ & $1$ & $1$ & $1$ & $1$ \\
+    $(4,1)$ & $4$ & $2$ & $0$ & $1$ & $-1$ & $0$ & $-1$ \\
+    $(3,2)$ & $5$ & $1$ & $1$ & $-1$ & $1$ & $-1$ & $0$ \\
+    $(3,1^2)$ & $6$ & $0$ & $-2$ & $0$ & $0$ & $0$ & $1$ \\
+    $(2^2,1)$ & $5$ & $-1$ & $1$ & $-1$ & $-1$ & $1$ & $0$ \\
+    $(2,1^3)$ & $4$ & $-2$ & $0$ & $1$ & $1$ & $0$ & $-1$ \\
+    $(1^5)$ & $1$ & $-1$ & $1$ & $1$ & $-1$ & $-1$ & $1$ \\ \bottomrule
+  \end{tabularx}\end{center}
+  $(4,1)$ 行即 $\operatorname{fix} - 1$（习题~3.4），且 $(2^2,1)$、$(2,1^3)$、$(1^5)$ 三行分别是 $(3,2)$、$(4,1)$、$(5)$ 行乘以符号特征标，与 $S^{\lambda'} \cong S^\lambda \otimes \sgn$ 相符。
+
+  (b) 对 $n = 1, \dots, 8$，$\sum_\lambda f^\lambda$ 与对合（含单位元）个数都依次为 $1, 2, 4, 10, 26, 76, 232, 764$，每行末尾均输出 \texttt{True}，与上面的理论推导一致；$S_5$ 的七个指标全为 $1$ 也直接印证了所用的 $\nu = 1$。
+
+  (c) 输出为 \texttt{chi\^{}2 = [9, 1, 1, 0, 1]}，分解为 $\chi^{(4)} + \chi^{(3,1)} + \chi^{(2,2)} + \chi^{(2,1,1)}$；按习题~3.5(a) 拆开，$\Sym^2$ 部分为 $[6, 2, 2, 0, 0] = \chi^{(4)} + \chi^{(3,1)} + \chi^{(2,2)}$，$\bigwedge^2$ 部分为 $[3, -1, -1, 0, 1] = \chi^{(2,1,1)}$。手算核对：例如 $\langle (\chi^{(3,1)})^2, \chi^{(3,1)} \rangle = \frac{27 + 6 - 3 - 6}{24} = 1$。$\Sym^2$ 部分恰为习题~3.2 中二元子集的置换特征标 $\pi_2$：由 $\C^4 = \mathbf{1} \oplus V$ 得 $\Sym^2\C^4 \cong \mathbf{1} \oplus V \oplus \Sym^2 V$，而 $\Sym^2\C^4$ 以单项式 $e_ie_j$ 为基，是 $\C^4$（$i = j$）与 $\C[X_2]$（$i \ne j$）的直和，消去 $\mathbf 1 \oplus V$ 即得 $\Sym^2 V \cong \C[X_2]$。
+\end{solution}

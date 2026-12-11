@@ -1,0 +1,551 @@
+% ============================================================================
+% 第 2 章：向量场流、Lie 导数与 Frobenius 可积性
+% ============================================================================
+\chapter{向量场流、Lie 导数与 Frobenius 可积性}\label{ch:2}
+
+\begin{intuition}[流、导数与运动的可达性：从速度场到几何约束]
+第~1 章从代数导子的观点建立了切丛与向量场空间 $\XX(M)$。从动力学的视角看，光滑向量场 $X\in\XX(M)$ 同时刻画了流形上的定常速度场：质点沿速度场漂移便生成单参数微分同胚族（\emph{流}），而顺流观察各类几何量（函数、向量场、微分形式与张量场）的瞬时变化率即得 \emph{Lie 导数} $\LieL_X$。
+
+由此自然引出两类贯通现代几何与控制论的核心问题：第一，两股流 $\Phi_t^X$ 与 $\Phi_s^Y$ 何时可交换？答案精确落于 Lie 括号 $[X,Y]$ 是否为零。第二，若每点仅允许沿切空间的 $k$ 维子空间 $\mathcal{D}_p\subset T_pM$ 移动（例如无滑移滚动的独轮车或平行泊车），质点的全部可达位置是被锁死在某个 $k$ 维子流形上，还是能借助不同方向的来回切换“扭出”缺失维度从而抵达整个空间？\emph{Frobenius 可积性定理}以对合条件 $[\Gamma(\mathcal{D}),\Gamma(\mathcal{D})]\subseteq\Gamma(\mathcal{D})$ 划定了可积与非完整运动的精确分界线。
+
+在四大试水标本上，这一分化一目了然：$S^1$ 与 $T^2$ 拥有处处线性无关且两两对易的全局坐标向量场 $\partial_\theta,\partial_\phi$，其流生成完整的环面平移群；而 $S^2$ 上绕三根坐标轴旋转的向量场满足非交换的 $\fso(3)$ 对易关系，彼此无法同时拉直为坐标网；在 $\R^3$ 中，处处光滑的接触平面场 $\ker(\dd z - x\,\dd y)$ 更是不存在任何二维积分子流形。
+\end{intuition}
+
+% ----------------------------------------------------------------------------
+\section{单参数微分同胚流、Lie 括号与李代数结构}\label{sec:ch2-flows-bracket}
+% ----------------------------------------------------------------------------
+
+将常微分方程的局部理论移植到光滑流形上，积分曲线与局部流在无穷小对称（向量场）与有限对称（微分同胚）之间架起桥梁。
+
+\begin{definition}[积分曲线、局部流与完备向量场]\label{def:ch2-flow}\idxtarget{idx:ch2-integral-curve}\idxtarget{idx:ch2-flow}
+设 $M$ 为光滑流形，$X\in\XX(M)$。
+\begin{enumerate}
+  \item 光滑曲线 $\gamma: I\to M$（$I\subseteq\R$ 为开区间）称为 $X$ 的\term{积分曲线}（integral curve），若对所有 $t\in I$，
+  \[
+    \dot{\gamma}(t) := \dd\gamma_t\!\left(\left.\frac{\dd}{\dd s}\right|_{s=t}\right) = X_{\gamma(t)}.
+  \]
+  \item 设 $\mathcal{D}\subseteq\R\times M$ 为包含 $\{0\}\times M$ 的开集，且对每点 $p\in M$，切片 $I_p=\{t\in\R: (t,p)\in\mathcal{D}\}$ 均为含 $0$ 的开区间。光滑映射 $\Phi:\mathcal{D}\to M$（记 $\Phi_t(p)=\Phi(t,p)$）称为 $X$ 生成的\term{局部流}（local flow），若对每点 $p\in M$：
+  \begin{itemize}
+    \item $\Phi_0(p)=p$，且 $t\mapsto\Phi_t(p)$ 是 $X$ 过 $p$ 的积分曲线；
+    \item \textbf{局部群律}：只要 $(s,p),(t,\Phi_s(p)),(t+s,p)\in\mathcal{D}$，恒有 $\Phi_t(\Phi_s(p))=\Phi_{t+s}(p)$。
+  \end{itemize}
+  \item 若极大局部流的定义域满足 $\mathcal{D}=\R\times M$，则称 $X$ 为\term{完备向量场}\idxtarget{idx:ch2-complete-vector-field}（complete vector field），此时 $\{\Phi_t\}_{t\in\R}$ 构成群同态 $\R\to\Diff(M)$，称为\term{单参数微分同胚群}（亦简称\term{全局流}）。
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[极大局部流的存在唯一性与紧流形完备性]\label{thm:ch2-flow-completeness}
+设 $X\in\XX(M)$ 为光滑流形 $M$ 上的光滑向量场。
+\begin{enumerate}
+  \item 存在唯一的极大开集 $\mathcal{D}\subseteq\R\times M$（含 $\{0\}\times M$）及唯一的极大局部流 $\Phi:\mathcal{D}\to M$ 以 $X$ 为无穷小生成元，且对每个固定 $t$，映射 $\Phi_t:\mathcal{D}_t\to\mathcal{D}_{-t}$ 为开集间的微分同胚，逆为 $\Phi_{-t}$（其中 $\mathcal{D}_t=\{p\in M: (t,p)\in\mathcal{D}\}$）。
+  \item 若 $X$ 具有紧致支集（特别地，若 $M$ 为紧致流形），则 $X$ 必为完备向量场。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 在局部图卡 $(U,\varphi)$ 下写 $X=\sum_{i=1}^n X^i(x)\frac{\partial}{\partial x^i}$，积分曲线方程即一阶自治常微分方程组 $\dot{x}^i(t)=X^i(x^1(t),\dots,x^n(t))$。由卷二常微分方程解的存在唯一性与对初值的光滑依赖定理，对每点 $p\in M$ 存在预紧开邻域 $V_p\subseteq U$ 与 $\varepsilon_p>0$，使光滑局部流 $\Phi^{(p)}:(-\varepsilon_p,\varepsilon_p)\times V_p\to M$ 存在且唯一。
+
+对任意固定点 $p$，若两条积分曲线 $\gamma_1,\gamma_2$ 均过 $p$（$\gamma_1(0)=\gamma_2(0)=p$），记它们重合的集合为 $E=\{t\in I_1\cap I_2:\gamma_1(t)=\gamma_2(t)\}$。因 $M$ 为 Hausdorff 空间，$E$ 在 $I_1\cap I_2$ 中闭；而由局部唯一性，$E$ 又开；结合 $0\in E$ 与区间连通性，必有 $E=I_1\cap I_2$。由此可将过 $p$ 的一切积分曲线取并得到唯一极大积分曲线 $\gamma_p:(a(p),b(p))\to M$，并令 $\mathcal{D}=\{(t,p): t\in(a(p),b(p))\}$，$\Phi(t,p)=\gamma_p(t)$。
+
+为验证 $\mathcal{D}$ 开且 $\Phi$ 光滑，对 $(t_0,p_0)\in\mathcal{D}$（不妨设 $t_0>0$），紧弧段 $\gamma_{p_0}([0,t_0])$ 可被有限个具有局部流的开集 $V_1,\dots,V_m$ 覆盖。选取分割 $0=s_0<s_1<\cdots<s_m=t_0$ 使 $\gamma_{p_0}([s_{k-1},s_k])\subseteq V_k$ 且 $s_k-s_{k-1}<\varepsilon_k$。将有限个光滑局部流 $\Phi_{s_k-s_{k-1}}^{(k)}$ 依次复合即知 $\Phi$ 在 $(t_0,p_0)$ 的某乘积邻域上定义良好且光滑。对于群律，固定 $s$，曲线 $t\mapsto\Phi_t(\Phi_s(p))$ 与 $t\mapsto\Phi_{t+s}(p)$ 皆为 $X$ 过点 $\Phi_s(p)$ 的积分曲线，由唯一性即相等；特别地 $\Phi_{-t}\circ\Phi_t=\id$ 给出局部微分同胚性。
+
+(2) 设 $\supp X = K$ 紧致（当 $M$ 紧时 $K=M$）。在 $M\setminus K$ 上 $X\equiv 0$，积分曲线恒定，全局存在。对每点 $p\in K$，存在开邻域 $U_p$ 与 $\varepsilon_p>0$ 使 $(-\varepsilon_p,\varepsilon_p)\times U_p\subseteq\mathcal{D}$。由 $K$ 的紧致性取有限子覆盖 $U_{p_1},\dots,U_{p_r}$，令 $\varepsilon=\min(\varepsilon_{p_1},\dots,\varepsilon_{p_r})>0$。于是 $(-\varepsilon,\varepsilon)\times M\subseteq\mathcal{D}$。
+
+对任意 $t\in\R$，取正整数 $N$ 使 $|t|/N<\varepsilon$，定义 $\widetilde{\Phi}_t := (\Phi_{t/N})^N : M\to M$。容易验证当 $|s|/N, |t|/N, |s+t|/N<\varepsilon$ 时，由局部群律 $\Phi_{t/N}\circ\Phi_{s/N}=\Phi_{(t+s)/N}=\Phi_{s/N}\circ\Phi_{t/N}$，两映射可交换，故
+\[
+  \widetilde{\Phi}_t\circ\widetilde{\Phi}_s
+  = (\Phi_{t/N})^N(\Phi_{s/N})^N
+  = (\Phi_{(t+s)/N})^N = \widetilde{\Phi}_{t+s}.
+\]
+由此 $t\mapsto\widetilde{\Phi}_t(p)$ 是定义在全实轴 $\R$ 上过 $p$ 的积分曲线，故 $\mathcal{D}=\R\times M$，$X$ 完备。
+\end{proof}
+
+\begin{pitfall}[有限时间爆破与拓扑缺失：非完备向量场反例]
+紧致性条件不可轻易去掉，以下两个简单反例揭示不完备性的两种根源：
+\begin{enumerate}
+  \item \textbf{无穷远有限时间爆破}：在 $\R$ 上取光滑向量场 $X=x^2\frac{\partial}{\partial x}$，常微分方程 $\dot{x}=x^2$ 过初值 $x_0$ 的极大积分曲线为
+  \[
+    \Phi_t(x_0) = \frac{x_0}{1 - t x_0}.
+  \]
+  当 $x_0>0$ 时存在区间仅为 $(-\infty, 1/x_0)$，质点在有限时间 $t=1/x_0$ 逃逸至 $+\infty$。尽管对每个 $x_0$ 都有开邻域上的局部流，但时间步长 $\varepsilon(x_0)$ 随 $x_0\to\infty$ 趋于零，无法取一致下界。
+  \item \textbf{流形拓扑不完备}：在挖去原点的平面 $M=\R^2\setminus\{0\}$ 上取常向量场 $X=\partial_x$。向量场处处有界，但从 $(-1,0)$ 出发的积分曲线 $(t-1,0)$ 在 $t=1$ 时撞上缺失的原点而终止。
+\end{enumerate}
+\end{pitfall}
+
+第~1 章证明了 $\XX(M)\cong\operatorname{Der}_\R(C^\infty(M))$。两个导子的普通复合 $X\circ Y$ 含二阶导数，不再是导子；但取其交换子后二阶混合偏导精确抵消，重新回到一阶导子空间。
+
+\begin{definition}[Lie 括号]\label{def:ch2-lie-bracket}\idxtarget{idx:ch2-lie-bracket}
+对任意 $X,Y\in\XX(M)$，定义它们的 \term{Lie 括号} $[X,Y]\in\XX(M)$ 为作用于光滑函数的交换子：
+\[
+  [X,Y](f) := X\bigl(Y(f)\bigr) - Y\bigl(X(f)\bigr),
+  \qquad \forall f\in C^\infty(M).
+\]
+\end{definition}
+
+\begin{proposition}[Lie 括号的局部公式、李代数结构与自然性]\label{prop:ch2-lie-bracket}
+设 $X,Y,Z\in\XX(M)$，$f,g\in C^\infty(M)$。
+\begin{enumerate}
+  \item $[X,Y]$ 确为光滑向量场；在局部坐标 $(x^1,\dots,x^n)$ 下若 $X=\sum_i X^i\partial_{x^i}$、$Y=\sum_j Y^j\partial_{x^j}$，则
+  \begin{equation}\label{eq:ch2-bracket-coord}
+    [X,Y] = \sum_{k=1}^n \sum_{i=1}^n
+    \left(X^i\frac{\partial Y^k}{\partial x^i}
+    - Y^i\frac{\partial X^k}{\partial x^i}\right)\frac{\partial}{\partial x^k}.
+  \end{equation}
+  \item 括号满足 $\R$-双线性、反对称性 $[X,Y]=-[Y,X]$，以及 \term{Jacobi 恒等式}：
+  \[
+    \bigl[X,[Y,Z]\bigr] + \bigl[Y,[Z,X]\bigr] + \bigl[Z,[X,Y]\bigr] = 0.
+  \]
+  从而 $(\XX(M),[\cdot,\cdot])$ 构成实向量空间上的（一般为无穷维）李代数（参见卷三·第~14 章）。
+  \item 对光滑函数乘法，括号不是 $C^\infty(M)$-双线性的，而满足导子修正律：
+  \[
+    [fX, gY] = fg[X,Y] + f(Xg)Y - g(Yf)X.
+  \]
+  \item \textbf{$f$-相关向量场的自然性}\idxtarget{idx:ch2-f-related}：设 $F:M\to N$ 为光滑映射。若向量场 $X\in\XX(M)$ 与 $\widetilde{X}\in\XX(N)$ 满足 $\dd F_p(X_p)=\widetilde{X}_{F(p)}$（$\forall p\in M$），称 $X$ 与 $\widetilde{X}$ 是 \term{$F$-相关的}（记作 $X\sim_F\widetilde{X}$）。若 $X_1\sim_F\widetilde{X}_1$ 且 $X_2\sim_F\widetilde{X}_2$，则 $[X_1,X_2]\sim_F[\widetilde{X}_1,\widetilde{X}_2]$；特别当 $F$ 为微分同胚时，$F_*[X_1,X_2]=[F_*X_1,F_*X_2]$。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) 检验 Leibniz 法则：对 $u,v\in C^\infty(M)$，
+\begin{align*}
+  XY(uv) &= X\bigl(uYv + vYu\bigr) \\
+         &= (Xu)(Yv) + u(XYv) + (Xv)(Yu) + v(XYu),
+\end{align*}
+交换 $X,Y$ 后相减，交叉一阶项 $(Xu)(Yv)+(Xv)(Yu)$ 精确抵消，余下 $[X,Y](uv)=u[X,Y]v + v[X,Y]u$。由第~1 章结论知 $[X,Y]\in\XX(M)$。取 $u=x^k$ 即得坐标公式 \eqref{eq:ch2-bracket-coord}（亦可见二阶偏导因 Schwarz 对称定理相互抵消）。
+
+(2) 将 $[X,[Y,Z]]$ 展开为结合代数 $\End_\R(C^\infty(M))$ 中的算子乘积 $XYZ - XZY - YZX + ZYX$，轮换 $X,Y,Z$ 后 12 项两两正负相消，总和恒为零。
+
+(3) 对任意 $h\in C^\infty(M)$ 直接计算：
+\begin{align*}
+  [fX, gY](h) &= fX\bigl(g(Yh)\bigr) - gY\bigl(f(Xh)\bigr) \\
+              &= f(Xg)(Yh) + fg(XYh) - g(Yf)(Xh) - fg(YXh),
+\end{align*}
+合并同类项即得修正律。
+
+(4) 显然 $X\sim_F\widetilde{X}$ 等价于对所有 $h\in C^\infty(N)$ 恒有 $X(h\circ F)=(\widetilde{X}h)\circ F$。若 $X_i\sim_F\widetilde{X}_i$（$i=1,2$），则对任意 $h\in C^\infty(N)$：
+\begin{align*}
+  [X_1,X_2](h\circ F)
+  &= X_1\bigl(X_2(h\circ F)\bigr) - X_2\bigl(X_1(h\circ F)\bigr) \\
+  &= X_1\bigl((\widetilde{X}_2 h)\circ F\bigr)
+     - X_2\bigl((\widetilde{X}_1 h)\circ F\bigr) \\
+  &= \bigl([\widetilde{X}_1,\widetilde{X}_2]h\bigr)\circ F,
+\end{align*}
+即 $[X_1,X_2]\sim_F[\widetilde{X}_1,\widetilde{X}_2]$。
+\end{proof}
+
+\begin{example}[$S^2$ 上的旋转向量场与 $\fso(3)$]\label{ex:ch2-so3-bracket}
+在 $\R^3$ 上考虑绕三根坐标轴的无穷小旋转向量场
+\[
+  R_1 = y\partial_z - z\partial_y, \quad
+  R_2 = z\partial_x - x\partial_z, \quad
+  R_3 = x\partial_y - y\partial_x.
+\]
+因为每个 $R_k$ 都与球面法向量 $x\partial_x+y\partial_y+z\partial_z$ 正交，故它们与包含映射 $\iota: S^2\into\R^3$ 相关，限制为 $S^2$ 上的光滑切向量场。直接套用 \eqref{eq:ch2-bracket-coord}（或对坐标函数 $x,y,z$ 作用）可得
+\[
+  [R_1,R_2] = -R_3, \qquad
+  [R_2,R_3] = -R_1, \qquad
+  [R_3,R_1] = -R_2.
+\]
+三者张成 $\XX(S^2)$ 的一个三维李子代数，同构于李代数 $\fso(3)$；它们的非零括号直接反映了三维空间中绕不同轴的有限旋转不可交换。
+\end{example}
+
+% ----------------------------------------------------------------------------
+\section{Lie 导数、张量场与分布}\label{sec:ch2-lie-derivative}
+% ----------------------------------------------------------------------------
+
+为了沿流微分化切向量场、微分形式乃至一般张量场，先简要引入余切丛与张量场的记号。
+
+\begin{definition}[余切丛、张量场、拉回与推前]\label{def:ch2-tensor-field}\idxtarget{idx:ch2-cotangent-bundle}\idxtarget{idx:ch2-tensor-field}
+\begin{enumerate}
+  \item $M$ 的\term{余切丛}定义为 $T^*M=\bigsqcup_{p\in M}T_p^*M$，局部图卡坐标为 $(x^1,\dots,x^n,\xi_1,\dots,\xi_n)$（对应 $\sum\xi_i(\dd x^i)_p$），构成 $2n$ 维光滑流形。其光滑截面称为\term{微分 1-形式}，全体记作 $\Omega^1(M)$。
+  \item 对非负整数 $r,s$，点 $p$ 处的 $(r,s)$-张量空间为 $T^r_s(T_pM) = (T_pM)^{\otimes r}\otimes (T_p^*M)^{\otimes s}$。并集 $T^r_s M=\bigsqcup_{p\in M}T^r_s(T_pM)$ 的光滑截面称为 \term{$(r,s)$-型光滑张量场}，全体记作 $\mathcal{T}^r_s(M)$（特别地 $\mathcal{T}^0_0(M)=C^\infty(M)$，$\mathcal{T}^1_0(M)=\XX(M)$，$\mathcal{T}^0_1(M)=\Omega^1(M)$）。在局部坐标下它写作
+  \[
+    T = \sum T^{i_1\dots i_r}_{j_1\dots j_s}(x)\,
+        \partial_{x^{i_1}}\otimes\cdots\otimes\partial_{x^{i_r}}
+        \otimes\dd x^{j_1}\otimes\cdots\otimes\dd x^{j_s}.
+  \]
+  \item 设 $\varphi:M\to N$ 为微分同胚。定义\term{拉回算子} $\varphi^*:\mathcal{T}^r_s(N)\to\mathcal{T}^r_s(M)$：对函数 $(\varphi^* f)=f\circ\varphi$；对向量场 $(\varphi^* Y)_p = (\dd\varphi_p)^{-1}(Y_{\varphi(p)})$；对 1-形式 $(\varphi^*\omega)_p(v)=\omega_{\varphi(p)}(\dd\varphi_p(v))$；对一般张量场按多重线性延伸：
+  \begin{multline*}
+    (\varphi^* T)_p(\alpha^1,\dots,\alpha^r, v_1,\dots,v_s) \\
+    = T_{\varphi(p)}\bigl((\varphi^{-1})^*\alpha^1,\dots,
+      \dd\varphi_p(v_1),\dots,\dd\varphi_p(v_s)\bigr).
+  \end{multline*}
+  相应地，定义\term{推前算子} $\varphi_*=(\varphi^{-1})^*$。
+\end{enumerate}
+\end{definition}
+
+由于流 $\Phi_t$ 在每点小邻域内均为局部微分同胚，它可将 $\Phi_t(p)$ 处的张量拉回至同一纤维 $T^r_s(T_pM)$ 中再作差求极限。
+
+\begin{definition}[Lie 导数]\label{def:ch2-lie-derivative}\idxtarget{idx:ch2-lie-derivative}
+设 $X\in\XX(M)$ 生成局部流 $\Phi_t$，$T\in\mathcal{T}^r_s(M)$ 为光滑张量场。定义 $T$ 沿 $X$ 的 \term{Lie 导数} $\LieL_X T\in\mathcal{T}^r_s(M)$ 为
+\[
+  (\LieL_X T)_p := \left.\frac{\dd}{\dd t}\right|_{t=0} (\Phi_t^* T)_p
+  = \lim_{t\to 0}\frac{(\Phi_t^* T)_p - T_p}{t},
+  \qquad \forall p\in M.
+\]
+\end{definition}
+
+下面定理揭示 Lie 导数如何把几何的“流拉回求导”与代数的“Lie 括号及张量导子”完美统一。
+
+\begin{theorem}[Lie 导数的基本恒等式与 $\LieL_X Y={[X,Y]}$]\label{thm:ch2-lie-derivative-props}
+设 $X,Y\in\XX(M)$，$f\in C^\infty(M)$，$\omega\in\Omega^1(M)$，$S,T$ 为任意光滑张量场。则：
+\begin{enumerate}
+  \item $\LieL_X f = X(f) = \dd f(X)$；
+  \item $\LieL_X Y = [X,Y]$；
+  \item \textbf{张量积 Leibniz 法则}：$\LieL_X(S\otimes T)=(\LieL_X S)\otimes T + S\otimes(\LieL_X T)$，且 $\LieL_X$ 与任意缩并算子可交换；
+  \item 对 1-形式 $\omega\in\Omega^1(M)$，有
+  \begin{equation}\label{eq:ch2-lie-1form}
+    (\LieL_X\omega)(Y) = X\bigl(\omega(Y)\bigr) - \omega([X,Y]),
+  \end{equation}
+  更一般地，对任意 $(0,s)$-协变张量场 $T$，
+  \[
+    (\LieL_X T)(Y_1,\dots,Y_s)
+    = X\bigl(T(Y_1,\dots,Y_s)\bigr)
+      - \sum_{k=1}^s T(Y_1,\dots,[X,Y_k],\dots,Y_s);
+  \]
+  \item $\LieL_X$ 是由条件 (1)--(3) 唯一确定的张量代数导子，且满足 $[\LieL_X,\LieL_Y]=\LieL_{[X,Y]}$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) $(\LieL_X f)(p)=\left.\frac{\dd}{\dd t}\right|_{t=0}f(\Phi_t(p))=X_p(f)$。
+
+(2) 固定点 $p\in M$ 与任意 $f\in C^\infty(M)$。由 $(\Phi_t^* Y)_p = (\dd\Phi_{-t})_{\Phi_t(p)}(Y_{\Phi_t(p)})$，按推前定义有
+\[
+  \bigl((\Phi_t^* Y)_p\bigr)(f)
+  = Y_{\Phi_t(p)}(f\circ\Phi_{-t}).
+\]
+引入二元光滑函数 $F(s,t) := Y_{\Phi_s(p)}(f\circ\Phi_{-t})$（在 $(0,0)$ 的小邻域光滑），则上式恰为 $F(t,t)$。由二元链式法则：
+\[
+  (\LieL_X Y)_p(f) = \left.\frac{\dd}{\dd t}\right|_{t=0} F(t,t)
+  = \frac{\partial F}{\partial s}(0,0) + \frac{\partial F}{\partial t}(0,0).
+\]
+先算第一项：固定 $t=0$ 得 $F(s,0)=(Yf)(\Phi_s(p))$，求导即得 $\frac{\partial F}{\partial s}(0,0)=X_p(Yf)$。再算第二项：固定 $s=0$，在 $p$ 处局部坐标下写 $Y_p=\sum_i Y^i(p)\partial_{x^i}|_p$，由光滑函数混合偏导交换性（$t$ 与 $x^i$ 偏导可换序）得
+\[
+  \frac{\partial F}{\partial t}(0,0)
+  = \left.\frac{\partial}{\partial t}\right|_{t=0} Y_p(f\circ\Phi_{-t})
+  = Y_p\!\left(\left.\frac{\partial}{\partial t}\right|_{t=0} f\circ\Phi_{-t}\right)
+  = Y_p(-Xf).
+\]
+两项相加即得 $(\LieL_X Y)_p(f) = X_p(Yf) - Y_p(Xf) = [X,Y]_p(f)$。因 $f,p$ 任意，故 $\LieL_X Y=[X,Y]$。
+
+(3) 由拉回保持张量积 $\Phi_t^*(S\otimes T)=(\Phi_t^* S)\otimes(\Phi_t^* T)$，利用双线性乘积的求导法则立得 Leibniz 法则。再由拉回与缩并自然可交换（例如 $(\Phi_t^*\omega)_p((\Phi_t^* Y)_p)=\omega_{\Phi_t(p)}(Y_{\Phi_t(p)})=(\Phi_t^*(\omega(Y)))(p)$），对 $t=0$ 求导并套用乘积法则直接推出 $\LieL_X$ 与缩并可交换。
+
+(4) 对缩并等式 $\LieL_X(\omega(Y))=(\LieL_X\omega)(Y)+\omega(\LieL_X Y)$ 代入 (1) 与 (2) 即得 \eqref{eq:ch2-lie-1form}；一般 $(0,s)$-张量同理由多次缩并归纳即得。
+
+(5) 任意张量场在局部可写成函数、向量场与 1-形式张量积的有限和，而 $\LieL_X$ 在 1-形式上的作用已被 \eqref{eq:ch2-lie-1form} 唯一确定，故唯一性成立。最后，$[\LieL_X,\LieL_Y]=\LieL_X\LieL_Y-\LieL_Y\LieL_X$ 仍是与缩并可交换的张量导子，它在函数上与 $\LieL_{[X,Y]}$ 相等，在向量场上由 Jacobi 恒等式有 $[X,[Y,Z]]-[Y,[X,Z]]=[[X,Y],Z]$ 亦相等，由唯一性即得 $[\LieL_X,\LieL_Y]=\LieL_{[X,Y]}$。
+\end{proof}
+
+有了 $\LieL_X Y=[X,Y]$，我们立即解决“两股流何时可交换”这一核心几何问题，并得到将对易向量场组同时拉直为坐标轴的强力引理。
+
+\begin{theorem}[流的可交换性判据与同时拉直定理]\label{thm:ch2-commuting-flows}
+\begin{enumerate}
+  \item 设 $X,Y\in\XX(M)$ 生成局部流 $\Phi^X,\Phi^Y$。则两流局部可交换（即对任意 $p\in M$ 及充分小的 $s,t$ 均有 $\Phi_t^X\circ\Phi_s^Y(p)=\Phi_s^Y\circ\Phi_t^X(p)$）当且仅当 $[X,Y]=0$。若 $X,Y$ 完备，则等价于全局恒等式 $\Phi_t^X\circ\Phi_s^Y=\Phi_s^Y\circ\Phi_t^X$（$\forall s,t\in\R$）。
+  \item \textbf{流盒与同时拉直引理}\label{prop:ch2-flowbox}：设向量场 $X_1,\dots,X_k\in\XX(M)$ 在点 $p\in M$ 处线性无关，且在 $p$ 的某邻域内两两对易（$[X_a,X_b]=0$，$1\le a,b\le k$）。则存在 $p$ 附近的局部图卡 $(U,(t^1,\dots,t^n))$，使得在 $U$ 上
+  \[
+    X_a = \frac{\partial}{\partial t^a}, \qquad a=1,\dots,k.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+先建立流拉回的导数公式：对固定 $t_0$，由局部群律 $\Phi_{t_0+h}^* = \Phi_{t_0}^*\circ\Phi_h^*$（其中 $\Phi_t=\Phi_t^X$）及线性映射 $\Phi_{t_0}^*$ 的连续性，得
+\begin{equation}\label{eq:ch2-flow-deriv}
+  \left.\frac{\dd}{\dd t}\right|_{t=t_0} (\Phi_t^* Y)_p
+  = \Phi_{t_0}^*\!\left(\left.\frac{\dd}{\dd h}\right|_{h=0}(\Phi_h^* Y)\right)_p
+  = \bigl(\Phi_{t_0}^*(\LieL_X Y)\bigr)_p.
+\end{equation}
+
+(1) \textbf{必要性}：设两流局部可交换。固定充分小 $t$，对等式 $\Phi_{-t}^X\circ\Phi_s^Y\circ\Phi_t^X(p)=\Phi_s^Y(p)$ 关于 $s$ 在 $s=0$ 求导，左端由链式法则给出 $\dd\Phi_{-t}^X(Y_{\Phi_t^X(p)})=((\Phi_t^X)^*Y)_p$，右端为 $Y_p$。故 $(\Phi_t^X)^*Y\equiv Y$，再对 $t=0$ 求导得 $[X,Y]=\LieL_X Y=0$。
+
+\textbf{充分性}：若 $[X,Y]=0$，则由 \eqref{eq:ch2-flow-deriv} 有 $\frac{\dd}{\dd t}((\Phi_t^X)^*Y)_p=0$，故对区间内所有 $t$ 均有 $(\Phi_t^X)^*Y = (\Phi_0^X)^*Y = Y$，等价于 $(\Phi_t^X)_* Y = Y$。固定 $t$，考察曲线 $\sigma(s)=\Phi_t^X(\Phi_s^Y(p))$：其初值为 $\sigma(0)=\Phi_t^X(p)$，速度为
+\[
+  \dot{\sigma}(s) = \dd\Phi_t^X\bigl(Y_{\Phi_s^Y(p)}\bigr)
+  = \bigl((\Phi_t^X)_* Y\bigr)_{\sigma(s)} = Y_{\sigma(s)}.
+\]
+因此 $\sigma(s)$ 是 $Y$ 过 $\Phi_t^X(p)$ 的积分曲线！由积分曲线唯一性，$\Phi_t^X(\Phi_s^Y(p))=\Phi_s^Y(\Phi_t^X(p))$。完备情形只需把任意 $s,t$ 拆分为有限个充分小步长反复应用局部可交换性。
+
+(2) 在 $p$ 处取初始图卡 $(W, (u^1,\dots,u^n))$ 使 $u(p)=0$，经线性变换坐标后不妨设 $X_a(p)=\partial_{u^a}|_p$（$a=1,\dots,k$）。在原点附近的小开集 $V\subseteq\R^n$ 上定义光滑映射
+\[
+  \Psi(t^1,\dots,t^k, y^{k+1},\dots,y^n)
+  := \Phi_{t^1}^{X_1}\circ\cdots\circ\Phi_{t^k}^{X_k}(0,\dots,0,y^{k+1},\dots,y^n).
+\]
+在原点处直接求偏导：$\dd\Psi_0(\partial_{t^a})=X_a(p)=\partial_{u^a}|_p$（$1\le a\le k$），$\dd\Psi_0(\partial_{y^\alpha})=\partial_{u^\alpha}|_p$（$k+1\le\alpha\le n$），故 $\dd\Psi_0$ 为单位阵（可逆）。由逆函数定理，$\Psi$ 在更小开邻域上是微分同胚，其逆给出新图卡 $(t^1,\dots,t^k,y^{k+1},\dots,y^n)$。最关键的一步：因 $[X_a,X_b]=0$，由 (1) 各流两两可交换！对任意 $a\in\{1,\dots,k\}$，可将 $\Phi_{t^a}^{X_a}$ 移至复合最外层：
+\[
+  \Psi(t,y) = \Phi_{t^a}^{X_a}\!\left(
+    \Phi_{t^1}^{X_1}\circ\cdots\circ\widehat{\Phi_{t^a}^{X_a}}\circ\cdots
+    \circ\Phi_{t^k}^{X_k}(0,y)\right),
+\]
+对 $t^a$ 求偏导即得 $\dd\Psi(\partial_{t^a}) = X_a\circ\Psi$，即在新坐标下 $X_a = \partial_{t^a}$ 处处成立！
+\end{proof}
+
+自然地，若我们不仅给定单个或一组向量场，而是在流形每点只指定一个 $k$ 维容许速度子空间，便引出分布的概念。
+
+\begin{definition}[光滑分布与对合性]\label{def:ch2-distribution}\idxtarget{idx:ch2-distribution}\idxtarget{idx:ch2-involutive}
+\begin{enumerate}
+  \item $M$ 上的一个 \term{$k$ 维光滑分布}（smooth distribution）$\mathcal{D}\subseteq TM$ 是为每点 $p\in M$ 指定一个 $k$ 维线性子空间 $\mathcal{D}_p\subseteq T_pM$，并要求每点存在开邻域 $U$ 及 $k$ 个光滑向量场 $X_1,\dots,X_k\in\XX(U)$，使得对所有 $q\in U$，
+  \[
+    \mathcal{D}_q = \mathrm{span}_\R\{X_1(q),\dots,X_k(q)\}.
+  \]
+  等价地（局部对偶刻画），每点存在邻域 $U$ 及 $n-k$ 个处处线性无关的光滑 1-形式 $\omega^1,\dots,\omega^{n-k}\in\Omega^1(U)$，使得 $\mathcal{D}_q = \bigcap_{\alpha=1}^{n-k}\ker(\omega^\alpha_q)$。
+  \item 称局部光滑向量场 $X\in\XX(U)$ 属于分布 $\mathcal{D}$（记作 $X\in\Gamma(U,\mathcal{D})$），若 $X_q\in\mathcal{D}_q$（$\forall q\in U$）。若对任意开集 $U$ 及任意 $X,Y\in\Gamma(U,\mathcal{D})$，均有 $[X,Y]\in\Gamma(U,\mathcal{D})$，则称 $\mathcal{D}$ 为\term{对合分布}（involutive distribution）。
+\end{enumerate}
+\end{definition}
+
+由命题~\ref{prop:ch2-lie-bracket} 中的修正律 $[fX,gY]=fg[X,Y]+f(Xg)Y-g(Yf)X$ 易见：检验分布 $\mathcal{D}$ 对合只需在局部标架 $\{X_1,\dots,X_k\}$ 上验证 $[X_a,X_b]\in\Gamma(U,\mathcal{D})$（$1\le a<b\le k$）即可！特别地，任何 1 维光滑分布自动对合（因 $[X,X]=0$），它总能局部积分为积分曲线族（即定理~\ref{thm:ch2-commuting-flows} 中 $k=1$ 的流盒定理）。但当 $k\ge 2$ 时，对合性成为真正的非线性障碍。
+
+% ----------------------------------------------------------------------------
+\section{Frobenius 可积性定理与非完整约束}\label{sec:ch2-frobenius}
+% ----------------------------------------------------------------------------
+
+\begin{definition}[积分子流形、完全可积性与叶状结构]\label{def:ch2-integrable}\idxtarget{idx:ch2-integral-manifold}\idxtarget{idx:ch2-foliation}
+设 $\mathcal{D}\subseteq TM$ 为 $k$ 维光滑分布。
+\begin{enumerate}
+  \item 连通浸入子流形 $\iota: S\into M$ 称为 $\mathcal{D}$ 的\term{积分子流形}（integral manifold），若对所有 $p\in S$ 有 $\dd\iota_p(T_p S)=\mathcal{D}_{\iota(p)}$。
+  \item 称 $\mathcal{D}$ 为\term{完全可积的}（completely integrable），若每点 $p\in M$ 存在\term{平坦图卡}（flat chart）$(U,(x^1,\dots,x^n))$，使得在 $U$ 上
+  \[
+    \mathcal{D}|_U = \mathrm{span}_\R\!\left\{\frac{\partial}{\partial x^1},\dots,\frac{\partial}{\partial x^k}\right\}.
+  \]
+  此时水平切片 $\{x^{k+1}=c^{k+1},\dots,x^n=c^n\}$ 构成填满 $U$ 的一族 $k$ 维嵌入积分子流形。将这些局部切片沿全流形极大延拓拼合，便将 $M$ 无交分解为由极大连通积分子流形（\term{叶}，leaves）构成的 $k$ 维\term{叶状结构}（foliation）。
+\end{enumerate}
+\end{definition}
+
+下面的 Frobenius 定理证明：高维分布能否局部拉直为坐标切片，完全等价于其是否对合。
+
+\begin{theorem}[Frobenius 可积性定理——向量场版本]\label{thm:ch2-frobenius-vf}\idxtarget{idx:ch2-frobenius}
+光滑 $k$ 维分布 $\mathcal{D}\subseteq TM$ 完全可积，当且仅当 $\mathcal{D}$ 是对合分布。
+\end{theorem}
+
+\begin{proof}
+\textbf{必要性（可积 $\Rightarrow$ 对合）}：若 $\mathcal{D}$ 完全可积，在任一平坦图卡 $(U,(x^1,\dots,x^n))$ 上 $\mathcal{D}|_U=\mathrm{span}\{\partial_{x^1},\dots,\partial_{x^k}\}$。因 $[\partial_{x^a},\partial_{x^b}]=0\in\Gamma(U,\mathcal{D})$，由局部标架判据立知 $\mathcal{D}$ 对合。
+
+\textbf{充分性（对合 $\Rightarrow$ 可积）}：设 $\mathcal{D}$ 对合，任取 $p\in M$。选定 $p$ 附近局部坐标 $(u^1,\dots,u^n)$ 与张成 $\mathcal{D}$ 的光滑局部基 $Y_1,\dots,Y_k$，写
+\[
+  Y_a = \sum_{b=1}^k P_a^b(u)\frac{\partial}{\partial u^b}
+      + \sum_{\alpha=k+1}^n Q_a^\alpha(u)\frac{\partial}{\partial u^\alpha},
+  \qquad a=1,\dots,k.
+\]
+因 $Y_1(p),\dots,Y_k(p)$ 线性无关，系数矩阵在 $p$ 处秩为 $k$；适当重排坐标索引后可设 $k\times k$ 方阵 $P(p)=(P_a^b(p))_{1\le a,b\le k}$ 可逆。由连续性，在更小开邻域 $V\ni p$ 上 $P(u)$ 处处可逆，记其光滑逆矩阵为 $A(u)=P(u)^{-1}=(A_c^a(u))$。
+
+构造新的光滑局部基向量场 $X_c := \sum_{a=1}^k A_c^a(u) Y_a$（$c=1,\dots,k$）。因 $A(u)P(u)=I_k$，展开即得典范化形式
+\begin{equation}\label{eq:ch2-frob-basis}
+  X_c = \frac{\partial}{\partial u^c}
+      + \sum_{\alpha=k+1}^n B_c^\alpha(u)\frac{\partial}{\partial u^\alpha},
+  \qquad c=1,\dots,k,
+\end{equation}
+其中 $B_c^\alpha=\sum_{a=1}^k A_c^a Q_a^\alpha\in C^\infty(V)$。显然 $X_1,\dots,X_k$ 仍在 $V$ 上张成 $\mathcal{D}$。
+
+现在计算任意一对 $[X_a, X_b]$：由 \eqref{eq:ch2-frob-basis}，每个 $X_c$ 的前 $k$ 个坐标分量恒为常数（$\delta_c^1,\dots,\delta_c^k$），故由公式 \eqref{eq:ch2-bracket-coord}，括号 $[X_a,X_b]$ 的前 $k$ 个分量全为零，即
+\[
+  [X_a, X_b] = \sum_{\alpha=k+1}^n C_{ab}^\alpha(u)\frac{\partial}{\partial u^\alpha}.
+\]
+另一方面，由于 $\mathcal{D}$ 对合且 $X_a,X_b\in\Gamma(V,\mathcal{D})$，必存在光滑函数 $\lambda_{ab}^c\in C^\infty(V)$ 使得
+\[
+  [X_a, X_b] = \sum_{c=1}^k \lambda_{ab}^c(u) X_c
+  = \sum_{c=1}^k \lambda_{ab}^c(u)\frac{\partial}{\partial u^c}
+    + \sum_{\alpha=k+1}^n \Bigl(\sum_{c=1}^k \lambda_{ab}^c B_c^\alpha\Bigr)
+      \frac{\partial}{\partial u^\alpha}.
+\]
+比较等式两端 $\partial_{u^1},\dots,\partial_{u^k}$ 的系数，立得 $\lambda_{ab}^c\equiv 0$（$\forall c=1,\dots,k$），从而
+\[
+  [X_a, X_b] \equiv 0, \qquad \forall\, 1\le a,b\le k!
+\]
+最后直接调用定理~\ref{thm:ch2-commuting-flows}(2)（同时拉直引理）：在 $p$ 附近存在图卡 $(U,(t^1,\dots,t^n))$ 使 $X_a=\partial_{t^a}$（$a=1,\dots,k$），因而 $\mathcal{D}|_U=\mathrm{span}\{\partial_{t^1},\dots,\partial_{t^k}\}$。这证明 $\mathcal{D}$ 完全可积。
+\end{proof}
+
+在实际几何与偏微分方程中，分布常由若干 1-形式约束方程 $\omega^1=0,\dots,\omega^{n-k}=0$ 隐式给出（称为 \term{Pfaff 方程组}）。此时 Frobenius 条件拥有极为优雅的对偶微分理想表述。为完整起见，此处沿用全卷统一的外微分公式（第~3 章将系统展开）：对 1-形式 $\omega\in\Omega^1(M)$，其外微分 $\dd\omega$ 作为交错双线性型定义为
+\begin{equation}\label{eq:ch2-d-1form}
+  (\dd\omega)(X,Y) = X\bigl(\omega(Y)\bigr) - Y\bigl(\omega(X)\bigr) - \omega([X,Y]).
+\end{equation}
+
+\begin{theorem}[Frobenius 可积性定理——微分理想版本]\label{thm:ch2-frobenius-ideal}
+设 $k$ 维光滑分布 $\mathcal{D}\subseteq TM$ 局部由线性无关 1-形式 $\omega^1,\dots,\omega^{n-k}\in\Omega^1(U)$ 零化（即 $\mathcal{D}|_U=\bigcap_{\alpha=1}^{n-k}\ker\omega^\alpha$）。记由这些 1-形式在局部外代数 $\Omega^*(U)$ 中生成的理想为 $\mathcal{I}(\mathcal{D})$（其元素为 $\sum_{\alpha=1}^{n-k}\eta_\alpha\wedge\omega^\alpha$ 之和）。则以下三条件等价：
+\begin{enumerate}
+  \item $\mathcal{D}|_U$ 完全可积（即对合）；
+  \item 存在光滑 1-形式矩阵 $\theta^\alpha_\beta\in\Omega^1(U)$（$1\le\alpha,\beta\le n-k$）使得
+  \[
+    \dd\omega^\alpha = \sum_{\beta=1}^{n-k}\theta^\alpha_\beta\wedge\omega^\beta,
+    \qquad \alpha=1,\dots,n-k;
+  \]
+  \item 理想 $\mathcal{I}(\mathcal{D})$ 为\term{微分理想}（对 $\dd$ 封闭），即 $\dd\mathcal{I}(\mathcal{D})\subseteq\mathcal{I}(\mathcal{D})$。
+\end{enumerate}
+特别当分布余维数为 $1$（$\mathcal{D}=\ker\omega$）时，可积充要条件简化为单一方程 $\omega\wedge\dd\omega = 0$。
+\end{theorem}
+
+\begin{proof}
+$(2)\Leftrightarrow(3)$：若 $\dd\omega^\alpha\in\mathcal{I}(\mathcal{D})$，因 $\dd(\eta\wedge\omega^\alpha)=\dd\eta\wedge\omega^\alpha+(-1)^{\deg\eta}\eta\wedge\dd\omega^\alpha\in\mathcal{I}(\mathcal{D})$，故 $\dd\mathcal{I}(\mathcal{D})\subseteq\mathcal{I}(\mathcal{D})$；反之显然，因 $\omega^\alpha\in\mathcal{I}(\mathcal{D})$ 且 2-形式落入 $\mathcal{I}(\mathcal{D})$ 必可表为 $\sum\theta^\alpha_\beta\wedge\omega^\beta$。
+
+$(2)\Rightarrow(1)$：对任意 $X,Y\in\Gamma(U,\mathcal{D})$，有 $\omega^\beta(X)=\omega^\beta(Y)=0$。由外积约定 $(\theta\wedge\omega)(X,Y)=\theta(X)\omega(Y)-\theta(Y)\omega(X)$ 得 $(\theta^\alpha_\beta\wedge\omega^\beta)(X,Y)=0$。代入 \eqref{eq:ch2-d-1form}：
+\[
+  0 = (\dd\omega^\alpha)(X,Y) = 0 - 0 - \omega^\alpha([X,Y]),
+\]
+故 $[X,Y]\in\bigcap_\alpha\ker\omega^\alpha=\Gamma(U,\mathcal{D})$，$\mathcal{D}$ 对合。
+
+$(1)\Rightarrow(2)$：缩小开集 $U$，将 $\omega^1,\dots,\omega^{n-k}$ 补全为 $T^*U$ 的光滑局部余标架 $\{\omega^1,\dots,\omega^{n-k},\eta^1,\dots,\eta^k\}$，并取其对偶切标架 $\{Z_1,\dots,Z_{n-k}, X_1,\dots,X_k\}$（于是 $X_1,\dots,X_k$ 张成 $\mathcal{D}|_U$）。将 2-形式 $\dd\omega^\alpha$ 在余标架的楔积基下展开：
+\[
+  \dd\omega^\alpha
+  = \sum_{\beta<\gamma} f^\alpha_{\beta\gamma}\,\omega^\beta\wedge\omega^\gamma
+  + \sum_{\beta,a} g^\alpha_{\beta a}\,\eta^a\wedge\omega^\beta
+  + \sum_{a<b} h^\alpha_{ab}\,\eta^a\wedge\eta^b.
+\]
+将两端作用于 $(X_a,X_b)$（$1\le a<b\le k$）：因 $\omega^\beta(X_a)=0$ 且 $\eta^c(X_a)=\delta^c_a$，前两项全为零，第三项恰给出 $h^\alpha_{ab}$。而由 \eqref{eq:ch2-d-1form} 与 $\mathcal{D}$ 对合，有
+\[
+  h^\alpha_{ab} = (\dd\omega^\alpha)(X_a,X_b) = -\omega^\alpha([X_a,X_b]) = 0!
+\]
+故第三项消失，剩余两项均可提出右因子 $\omega^\beta$，即 $\dd\omega^\alpha=\sum_\beta\theta^\alpha_\beta\wedge\omega^\beta$。余维数 $1$ 情形见习题 2.3。
+\end{proof}
+
+当 Frobenius 条件彻底失效时，分布呈现出完全不同的几何风貌——非完整几何与接触几何。
+
+\begin{example}[接触分布、海森堡群与非完整运动]\label{ex:ch2-contact-heisenberg}\idxtarget{idx:ch2-contact-distribution}
+在 $\R^3$（坐标 $(x,y,z)$）上考虑 1-形式 $\alpha = \dd z - x\,\dd y$（与之等价地亦可取 $\dd z - y\,\dd x$）。二维平面分布 $\mathcal{D}=\ker\alpha$ 处处由光滑基
+\[
+  X = \frac{\partial}{\partial x}, \qquad
+  Y = \frac{\partial}{\partial y} + x\frac{\partial}{\partial z}
+\]
+张成。从两个等价视角检验其可积性：
+\begin{enumerate}
+  \item \textbf{向量场视角}：直接计算 Lie 括号得
+  \[
+    [X,Y] = \frac{\partial}{\partial z} \notin \mathcal{D},
+  \]
+  在每一点都有 $\mathcal{D}_p + [\mathcal{D},\mathcal{D}]_p = T_p\R^3$（\term{括号生成条件}，bracket-generating）。
+  \item \textbf{微分理想视角}：计算 $\dd\alpha = -\dd x\wedge\dd y$，于是
+  \[
+    \alpha\wedge\dd\alpha = -\dd x\wedge\dd y\wedge\dd z \neq 0
+  \]
+  处处非零，称为\term{标准接触分布}（contact distribution）。
+\end{enumerate}
+由定理~\ref{thm:ch2-frobenius-vf} 与~\ref{thm:ch2-frobenius-ideal}，$\mathcal{D}$ 在 $\R^3$ 上不存在任何哪怕极小的二维积分子流形！有趣的是，若在 $\R^3$ 上赋予三维\term{海森堡群}（Heisenberg group）乘法 $(x_1,y_1,z_1)\cdot(x_2,y_2,z_2)=(x_1+x_2, y_1+y_2, z_1+z_2+x_1 y_2)$，则 $X,Y$ 及 $[X,Y]=\partial_z$ 恰为左不变向量场。即便质点只能沿容许平面 $\mathcal{D}$ 移动，绕一个边长 $\varepsilon$ 的闭合方形控制循环 $\Phi_Y^{-\varepsilon}\circ\Phi_X^{-\varepsilon}\circ\Phi_Y^{\varepsilon}\circ\Phi_X^{\varepsilon}(0)$ 后，$(x,y)$ 回到原点，却在“禁行方向” $z$ 上产生精确净位移 $\Delta z = \varepsilon^2$！这正是汽车平行泊车等非完整系统能够横向移位的微分几何奥秘。
+\end{example}
+
+\begin{masterbox}[微分几何中的可积性门槛：对合、曲率与规范场]
+Frobenius 定理是微分几何中遇到的第一个“局部可积性障碍”定理，它揭示了一条贯穿全卷的深层主线：
+\begin{itemize}
+  \item \textbf{本章（流形与分布）}：两股流不对易 $\iff [X,Y]\neq 0$；闭合回路产生 $O(\varepsilon^2)$ 阶漂移 $\varepsilon^2[X,Y]$；若漂移逸出分布 $\mathcal{D}$，便阻碍局部积分子流形（叶状坐标）的存在。
+  \item \textbf{第~4 章（黎曼几何）}：协变导数沿不同坐标方向不对易产生黎曼曲率张量 $R(X,Y)=\nabla_X\nabla_Y-\nabla_Y\nabla_X-\nabla_{[X,Y]}$，它是度量能否局部等距拉平为欧氏度量的精确障碍。
+  \item \textbf{第~15 章（主丛与规范理论）}：主丛上的联络 $A$ 恰是指定一族 $G$-等变水平分布 $\mathcal{H}\subset TP$；该水平分布违背 Frobenius 对合条件的障碍量，正是杨--米尔斯规范场强（曲率 2-形式）$F_A=\dd A+\tfrac12[A\wedge A]$！
+\end{itemize}
+可见，从平行泊车的侧移到电磁与规范场的曲率，背后共享着同一套数学机制：无穷小环路上的交换子。
+\end{masterbox}
+
+% ----------------------------------------------------------------------------
+\section{几何镜像：非完整约束的 Lie 括号生成与 RK4 环路漂移}\label{sec:ch2-code}
+% ----------------------------------------------------------------------------
+
+本节用纯 \texttt{numpy} 对两个经典三维非完整系统进行数值实验：(1) 例~\ref{ex:ch2-contact-heisenberg} 中的海森堡接触分布 $X=\partial_x,\ Y=\partial_y+x\partial_z$；(2) 三维独轮车（平行泊车简化模型），构型空间 $Q=\R^2\times S^1$（坐标 $(x,y,\theta)$），仅允许前进 $X_1=\cos\theta\,\partial_x+\sin\theta\,\partial_y$ 与原地转向 $X_2=\partial_\theta$。我们用中心差分数值计算 Lie 括号 $[X,Y]$，再用四阶 Runge--Kutta（RK4）积分四段闭合控制环路
+\[
+  c(\varepsilon) = \Phi_Y^{-\varepsilon}\circ\Phi_X^{-\varepsilon}
+                   \circ\Phi_Y^{\varepsilon}\circ\Phi_X^{\varepsilon}(0),
+\]
+检验终点漂移是否精确满足 Baker--Campbell--Hausdorff 二阶展开 $c(\varepsilon)=p+\varepsilon^2[X,Y]_p + O(\varepsilon^3)$（见习题 2.5）。
+
+\begin{codemirror}[非完整分布的 Lie 括号计算与闭合控制环路 RK4 积分]
+对独轮车系统，解析计算可得 $[X_1,X_2]=\sin\theta\,\partial_x-\cos\theta\,\partial_y$，在初始姿态 $\theta=0$ 处恰为 $-\partial_y$（纯侧移方向！）。理论精确解给出四段控制后终点为 $(\varepsilon(1-\cos\varepsilon), -\varepsilon\sin\varepsilon, 0)$，从而 $\Delta y/\varepsilon^2 = -\sin\varepsilon/\varepsilon \to -1$。下方代码同时校验海森堡群与独轮车模型的数值括号与 RK4 漂移精度。
+\end{codemirror}
+
+\begin{pythoncode}
+import numpy as np
+
+def num_jac(vf, p, h=1e-6):
+    n = len(p)
+    J = np.zeros((n, n))
+    for j in range(n):
+        e = np.zeros(n)
+        e[j] = h
+        J[:, j] = (vf(p + e) - vf(p - e)) / (2.0 * h)
+    return J
+
+def lie_bracket(X, Y, p):
+    # 按坐标公式 [X,Y] = (DY)X - (DX)Y 计算 Lie 括号
+    return num_jac(Y, p) @ X(p) - num_jac(X, p) @ Y(p)
+
+def rk4_flow(vf, y0, T, steps=200):
+    y = np.array(y0, dtype=float)
+    dt = T / steps
+    for _ in range(steps):
+        k1 = vf(y)
+        k2 = vf(y + 0.5 * dt * k1)
+        k3 = vf(y + 0.5 * dt * k2)
+        k4 = vf(y + dt * k3)
+        y = y + (dt / 6.0) * (k1 + 2*k2 + 2*k3 + k4)
+    return y
+
+def loop_comm(X, Y, p0, eps):
+    p = rk4_flow(X, p0, eps)
+    p = rk4_flow(Y, p, eps)
+    p = rk4_flow(X, p, -eps)
+    p = rk4_flow(Y, p, -eps)
+    return p
+
+p0 = np.zeros(3)
+
+# 1. 海森堡接触分布: X = d/dx, Y = d/dy + x d/dz
+XH = lambda p: np.array([1.0, 0.0, 0.0])
+YH = lambda p: np.array([0.0, 1.0, p[0]])
+bH = np.round(lie_bracket(XH, YH, p0), 8)
+print("Heisenberg [X,Y](0) =", bH)
+for eps in [0.4, 0.2, 0.1, 0.05]:
+    q = loop_comm(XH, YH, p0, eps)
+    r = q[2] / (eps ** 2)
+    print(f"Heis eps={eps:.2f}: dz={q[2]:+.8f}, dz/e2={r:.8f}")
+
+# 2. 独轮车非完整模型: 前进 X1 与原地转向 X2
+XU = lambda p: np.array([np.cos(p[2]), np.sin(p[2]), 0.0])
+YU = lambda p: np.array([0.0, 0.0, 1.0])
+bU = np.round(lie_bracket(XU, YU, p0), 8)
+print("Unicycle [X1,X2](0) =", bU)
+for eps in [0.4, 0.2, 0.1, 0.05]:
+    q = loop_comm(XU, YU, p0, eps)
+    err = abs(q[1] - (-eps * np.sin(eps)))
+    print(f"Uni eps={eps:.2f}: dx={q[0]:+.6f}, dy={q[1]:+.6f}, "
+          f"dy/e2={q[1]/eps**2:+.6f}, err={err:.2e}")
+\end{pythoncode}
+
+上述代码实际运行结果（每段 RK4 步数 $200$）整理如表~\ref{tab:ch2-bch-bench} 所示：
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{非完整分布的 Lie 括号与闭合环路 RK4 漂移实测数据}\label{tab:ch2-bch-bench}
+\begin{tabularx}{\linewidth}{@{}c X c c c@{}}
+\toprule
+步长 $\varepsilon$ & 海森堡 $\Delta z/\varepsilon^2$ & 独轮车 $\Delta x$ & 独轮车 $\Delta y/\varepsilon^2$ & 侧移绝对误差 \\
+\midrule
+$0.40$ & $1.00000000$ & $+0.031576$ & $-0.973546$ & $1.39\times 10^{-16}$ \\
+$0.20$ & $1.00000000$ & $+0.003987$ & $-0.993347$ & $3.47\times 10^{-17}$ \\
+$0.10$ & $1.00000000$ & $+0.000500$ & $-0.998334$ & $2.95\times 10^{-17}$ \\
+$0.05$ & $1.00000000$ & $+0.000062$ & $-0.999583$ & $1.30\times 10^{-18}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{结果解读}：数值 Lie 括号在原点精准输出海森堡方向 $(0,0,1)$ 与独轮车侧移方向 $(0,-1,0)$。在海森堡分布中，高阶括号 $[X,[X,Y]]=[Y,[X,Y]]=0$，故 $\Delta z/\varepsilon^2\equiv 1$ 精确至机器精度（$\Delta x,\Delta y\sim 10^{-17}$）；在独轮车系统中，当步长减半时 $\Delta x=\varepsilon(1-\cos\varepsilon)\approx\tfrac12\varepsilon^3$ 按立方律衰减（每次缩为约 $1/8$），而纯侧移比值 $\Delta y/\varepsilon^2=-\sin\varepsilon/\varepsilon$ 以 $O(\varepsilon^2)$ 收敛至 $-1$，与 $[X_1,X_2]_0=-\partial_y$ 丝毫不差。
+
+% ----------------------------------------------------------------------------
+\begin{exercises}
+\item \easy (a) 求 $\R^2$ 上向量场 $X=x\partial_x+2y\partial_y$ 与 $Y=-y\partial_x+x\partial_y$ 的显式全局流 $\Phi_t^X,\Phi_s^Y$，计算 $[X,Y]$ 并直接验证两流是否可交换；(b) 求 $\R$ 上光滑向量场 $Z=(1+x^2)\partial_x$ 过初值 $x_0$ 的极大积分曲线及其存在区间，说明 $Z$ 不完备。
+
+\item \easy 设 $X=F\partial_x+G\partial_y+H\partial_z$ 为 $\R^3$ 上的光滑向量场，$\mu=\dd x\wedge\dd y\wedge\dd z$ 为标准体积形式。直接利用 Lie 导数对楔积的 Leibniz 法则 $\LieL_X(\alpha\wedge\beta)=(\LieL_X\alpha)\wedge\beta+\alpha\wedge(\LieL_X\beta)$ 及公式 \eqref{eq:ch2-lie-1form}，证明
+\[
+  \LieL_X\mu = (\divv X)\,\mu
+  = \left(\frac{\partial F}{\partial x}
+    + \frac{\partial G}{\partial y}
+    + \frac{\partial H}{\partial z}\right)\mu,
+\]
+并由此说明无散向量场（$\divv X=0$）生成的局部流保持体积形式 $\Phi_t^*\mu=\mu$。
+
+\item \med 设 $\omega\in\Omega^1(M)$ 为光滑流形 $M^n$ 上处处非零的 1-形式，$\mathcal{D}=\ker\omega$ 为余维数 $1$ 光滑分布。(a) 完整证明定理~\ref{thm:ch2-frobenius-ideal} 的余维数 $1$ 特例：$\mathcal{D}$ 完全可积 $\iff \omega\wedge\dd\omega=0$；(b) 分别检验 1-形式 $\eta=yz\,\dd x+xz\,\dd y+xy\,\dd z$（在其非零点集，即 $\R^3$ 去掉三条坐标轴所得开集上）与 $\R^3$ 上 1-形式 $\alpha=\dd z-y\,\dd x$ 所定义分布的可积性，并对可积者显式写出积分子流形族。
+
+\item \med 设 $G$ 为李群（如 $\GL_n(\R)$），对任意 $g\in G$ 记左平移微分同胚 $L_g(h)=gh$。称 $X\in\XX(G)$ 为\term{左不变向量场}，若对所有 $g\in G$ 有 $(L_g)_* X = X$。记全体左不变向量场集合为 $\fg$。证明：(a) $\fg$ 对 Lie 括号封闭，且求值映射 $X\mapsto X_e$ 给出线性同构 $\fg\xrightarrow{\sim} T_e G$；(b) 任意 $X\in\fg$ 必为完备向量场，且其全局流由右平移给出：$\Phi_t^X(g)=g\cdot\Phi_t^X(e)$。
+
+\item \hard （Baker--Campbell--Hausdorff 二阶交换子公式的流形证明）设 $X,Y\in\XX(M)$ 为光滑向量场，$p\in M$，对充分小的 $t\in\R$ 定义闭合控制曲线
+\[
+  c(t) = \Phi_{-t}^Y\circ\Phi_{-t}^X\circ\Phi_t^Y\circ\Phi_t^X(p).
+\]
+证明对任意 $f\in C^\infty(M)$，均有 $(f\circ c)'(0)=0$ 以及
+\[
+  \left.\frac{\dd^2}{\dd t^2}\right|_{t=0}(f\circ c)(t) = 2\,[X,Y]_p(f),
+\]
+从而在 $p$ 附近任意局部坐标下满足 $c(t) = p + t^2[X,Y]_p + O(t^3)$。
+
+\item \codeex 考虑四维前轮转向汽车的运动学模型（轴距 $L=1$），构型空间坐标 $(x,y,\theta,\phi)\in\R^2\times S^1\times(-\tfrac{\pi}{2},\tfrac{\pi}{2})$，容许控制向量场为前进 $X_1=\cos\theta\,\partial_x+\sin\theta\,\partial_y+\tan\phi\,\partial_\theta$ 与转动方向盘 $X_2=\partial_\phi$。编写自包含的纯 \texttt{numpy} 程序：(a) 在原点 $q_0=0$ 处数值计算一阶括号 $B_1=[X_1,X_2]$ 与二阶嵌套括号 $B_2=[X_1,[X_1,X_2]]$，验证向量组 $\{X_1,X_2,B_1,B_2\}$ 满秩（秩为 $4$）；(b) 构造对应于 $[X_1,[X_1,X_2]]$ 的 10 段嵌套交换子闭合控制环路，用 RK4 数值积分验证终点纯侧移满足 $\Delta y/\varepsilon^3\to +1$ 且姿态偏移 $\Delta\theta,\Delta\phi\approx 0$。
+\end{exercises}

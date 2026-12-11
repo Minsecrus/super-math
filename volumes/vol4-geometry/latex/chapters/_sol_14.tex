@@ -1,0 +1,149 @@
+% ============================================================================
+% _sol_14.tex — 第四卷 第 14 章 习题全解
+% ============================================================================
+
+\section*{第 14 章}
+
+\begin{solution}[14.1]
+(a) 线丛的张量积由纤维张量积给出，其过渡函数为标量乘积 $g_{\alpha\beta} g'_{\alpha\beta}$。由于 $\GL_1(\R) = \R^\times$ 乘法结合、交换且以 $1$ 为单位元，故 $\otimes$ 在 $\VectB^1_\R(B)$ 上结合、交换且以平凡丛 $\underline{\R}$ 为单位元；对任一实线丛 $L$，其对偶丛 $L^*$ 的过渡函数为 $g_{\alpha\beta}^{-1}$，故 $L\otimes L^*$ 过渡函数恒为 $1$，即 $L\otimes L^* \cong \underline{\R}$，从而 $\VectB^1_\R(B)$ 构成阿贝尔群。
+
+因 $B$ 仿紧，由定理~\ref{thm:ch14-metric-split}(1) 可给 $L$ 配备黎曼纤维度规 $\langle\cdot,\cdot\rangle$。在每个局部平凡化片 $U_\alpha$ 上任取无零局部截面 $e_\alpha$，将其归一化为 $\hat e_\alpha(x) = e_\alpha(x) / \sqrt{\langle e_\alpha(x), e_\alpha(x)\rangle}$；所得新局部平凡化将纤维度规变为 $\R$ 的标准欧氏内积，故在任意交叠 $U_{\alpha\beta}$ 上必有 $\langle \hat e_\beta, \hat e_\beta\rangle = |g_{\alpha\beta}|^2 \langle \hat e_\alpha, \hat e_\alpha\rangle$，从而 $g_{\alpha\beta}(x) \in \Orth(1) = \{\pm 1\}$。此时 $L \otimes L$ 的过渡函数为
+\[
+  g_{\alpha\beta}^{L\otimes L}(x) = g_{\alpha\beta}(x) \cdot g_{\alpha\beta}(x) = (\pm 1)^2 \equiv +1,
+\]
+故 $L \otimes L \cong \underline{\R}$。
+
+(b) 对复线丛 $L \in \VectB^1_\C(B)$，同样用定理~\ref{thm:ch14-metric-split}(1) 赋予 Hermite 纤维度规 $\langle\cdot,\cdot\rangle$（约定关于第一变元线性、关于第二变元共轭线性）。将局部标架单位化后，过渡函数满足 $|g_{\alpha\beta}(x)| = 1$，即取值于 $\U(1) = \{z\in\C \mid |z|=1\}$。于是共轭线丛 $\overline{L}$ 的过渡函数为 $\overline{g_{\alpha\beta}} = g_{\alpha\beta}^{-1}$。由此立得：一方面 $L\otimes \overline{L}$ 的过渡函数为
+\[
+  g_{\alpha\beta}(x)\,\overline{g_{\alpha\beta}(x)} = |g_{\alpha\beta}(x)|^2 \equiv 1,
+\]
+即 $L\otimes\overline{L} \cong \underline{\C}$；另一方面 $\overline{L}$ 与对偶丛 $L^*$ 具有完全相同的过渡函数 $g_{\alpha\beta}^{-1}$，故 $L^* \cong \overline{L}$。亦可无坐标地直接写出逐纤维同构 $\Phi: \overline{L} \xrightarrow{\sim} L^*$ 为 $\Phi(v)(u) = \langle u, v\rangle$：对任意 $\lambda\in\C$，因 $\langle u, \bar\lambda v\rangle = \lambda\langle u, v\rangle$，故 $\Phi(\lambda\cdot_{\overline{L}} v) = \lambda \Phi(v)$，确为 $\C$-线性同构。
+\end{solution}
+
+\begin{solution}[14.2]
+将 $S^n \times \R^{n+1} \cong TS^n \oplus NS^n$（其中 $(x, v) \in TS^n \iff x\perp v$，$(x, tx) \in NS^n$）两边同时模去对径等价关系
+\[
+  (x, w) \sim (-x, -w) \qquad (x \in S^n,\; w \in \R^{n+1}).
+\]
+分别辨认商空间的三项：
+\begin{enumerate}
+  \item 在切丛 $TS^n$ 上，对径映射 $a(x) = -x$ 的切映射恰为 $\dd a_x(v) = -v$，因此 $TS^n / \{(x,v)\sim(-x,-v)\}$ 正是商流形 $\RP^n = S^n/\{\pm 1\}$ 的切丛 $T\RP^n$。
+  \item 在法线丛 $NS^n$ 上，关系 $(x, tx) \sim (-x, -tx) = (-x, t(-x))$ 表明法方向标量 $t$ 不变号，映射 $[x, tx] \mapsto ([x], t)$ 给出丛同构 $NS^n / \sim \;\cong\; \RP^n \times \R = \underline{\R}$。
+  \item 在乘积丛 $S^n \times \R^{n+1}$ 上，关系 $(x, w_1,\dots,w_{n+1}) \sim (-x, -w_1,\dots,-w_{n+1})$ 按分量分解为 $n+1$ 份一维线丛 $E = (S^n \times \R)/\{(x,t)\sim(-x,-t)\}$ 的直和。验证 $E \cong \gamma^1_\R$：定义映射 $\Phi: E \to \gamma^1_\R$ 为 $\Phi([x, t]) = (\R x,\, tx)$。因 $\Phi([-x, -t]) = (\R(-x), (-t)(-x)) = (\R x, tx)$，$\Phi$ 良定义且逐纤维为线性同构，故 $E \cong \gamma^1_\R$。
+\end{enumerate}
+综合三项商结果即得丛同构 $T\RP^n \oplus \underline{\R} \cong (\gamma^1_\R)^{\oplus (n+1)}$。
+
+当 $n=3$ 时，将 $\R^4$ 认同为四元数体 $\Hyp$，对任意 $x \in S^3 \subset \Hyp$，左乘虚单位给出三个处处正交于 $x$ 且互正交的单位切向量场 $v_1(x) = \mathbf{i}x,\; v_2(x) = \mathbf{j}x,\; v_3(x) = \mathbf{k}x$。显然 $v_r(-x) = -v_r(x)$（$r=1,2,3$），因此它们与对径等价 $(x,v)\sim(-x,-v)$ 完全兼容，直接下降为 $T\RP^3$ 的三个处处线性无关的全局切向量场，故 $T\RP^3 \cong \underline{\R}^3$ 平凡！代入上述稳定分解即得 $(\gamma^1_\R)^{\oplus 4} \cong T\RP^3 \oplus \underline{\R} \cong \underline{\R}^4$ 平凡。
+\end{solution}
+
+\begin{solution}[14.3]
+(a) 回忆重言复线丛 $\gamma^1_\C = \{(\ell, v) \in \CP^1 \times \C^2 \mid v \in \ell\}$，故拉回丛全空间为
+\[
+  f^*\gamma^1_\C = \bigl\{(z, (\ell, v)) \in S^3 \times \gamma^1_\C \mid \ell = \C z,\; v \in \C z\bigr\}.
+\]
+定义全局截面 $s: S^3 \to f^*\gamma^1_\C$ 为
+\[
+  s(z) = \bigl(z,\, (\C z,\, z)\bigr), \qquad z = (z_0, z_1) \in S^3.
+\]
+由于 $z \in S^3$ 满足 $|z_0|^2 + |z_1|^2 = 1$，故 $z \neq 0$ 且显然 $z \in \C z = f(z)$。因此 $s$ 是连续光滑且处处非零的全局截面！由秩 $1$ 向量丛存在全局无零截面即平凡（$(z, \lambda) \mapsto \lambda s(z)$ 逐纤维同构），得 $f^*\gamma^1_\C \cong \underline{\C}$。
+
+(b) 在 $S^3 \subset \C^2$ 上定义右 $\U(1)$-作用 $z \cdot u = (z_0 u, z_1 u)$（$u \in \U(1)$）。若 $z\cdot u = z$，因 $(z_0,z_1)\neq (0,0)$ 必有 $u = 1$，故作用自由；且两点同轨道当且仅当它们张成同一条复直线，故商空间 $S^3/\U(1) \cong \CP^1 \cong S^2$。在标准仿射开覆盖 $U_0 = \{[z_0:z_1]\mid z_0\neq 0\}$ 与 $U_1 = \{[z_0:z_1]\mid z_1\neq 0\}$ 上，分别构造光滑局部截面
+\[
+  s_0([1:w]) = \frac{(1, w)}{\sqrt{1+|w|^2}}, \qquad
+  s_1([w':1]) = \frac{(w', 1)}{\sqrt{1+|w'|^2}}.
+\]
+在交集 $U_0 \cap U_1$（$w' = w^{-1}$）上，$s_1([1:w]) = s_0([1:w]) \cdot \frac{|w|}{w}$，给出过渡函数 $g_{01}(w) = |w|/w \in \U(1)$（沿单位圆 $|w|=1$ 绕数为 $-1$），故 $f: S^3 \to \CP^1$ 确为主 $\U(1)$-丛。若其平凡，则 $S^3 \cong S^2 \times S^1$，与 $\pi_1(S^3) = 0 \neq \Z = \pi_1(S^2 \times S^1)$ 矛盾（等价地，无全局截面 $\sigma: \CP^1 \to S^3$，否则 $f_*\circ\sigma_* = \id_{\pi_2(S^2)}$ 与 $\pi_2(S^3)=0$ 矛盾），故主 $\U(1)$-丛 $S^3 \to \CP^1$ 非平凡。
+
+然而拉回主 $\U(1)$-丛 $f^*S^3 = \{(z, w) \in S^3\times S^3 \mid f(z) = f(w)\} \to S^3$ 具有显式对角全局截面 $\Delta(z) = (z, z)$（显然满足 $\mathrm{pr}_1\circ\Delta = \id_{S^3}$ 且光滑）！由第~14.2 节“主丛平凡当且仅当存在全局截面”的判据，映射 $(z, u) \mapsto (z, z\cdot u)$ 给出主 $\U(1)$-丛同构 $S^3 \times \U(1) \xrightarrow{\sim} f^*S^3$。
+\end{solution}
+
+\begin{solution}[14.4]
+(a) 设 $\{U_\alpha\}$ 为 $\Orth(E)$ 的局部平凡化覆盖，过渡函数 $g_{\alpha\beta}: U_{\alpha\beta} \to \Orth(n)$。令 $f_{\alpha\beta}(x) = \det g_{\alpha\beta}(x) \in \{\pm 1\} = \Z/2$。因 $\det$ 为群同态，$\{f_{\alpha\beta}\}$ 自动满足 1-上循环条件，定义类 $w_1(E) = [\{f_{\alpha\beta}\}] \in \check{H}^1(M;\Z/2)$。
+
+若 $\Orth(E)$ 可约化至 $\SO(n)$，则在某加细覆盖上存在 $0$-上链 $h_\alpha: U_\alpha \to \Orth(n)$ 使 $g'_{\alpha\beta} = h_\alpha g_{\alpha\beta} h_\beta^{-1} \in \SO(n)$。两边取行列式得 $1 = (\det h_\alpha) f_{\alpha\beta} (\det h_\beta)^{-1}$，即 $f_{\alpha\beta} = (\det h_\alpha)^{-1}(\det h_\beta)$，故 $\{f_{\alpha\beta}\}$ 为上边缘，在 $\check{H}^1(M;\Z/2)$ 中平凡。
+
+反之，若 $\{f_{\alpha\beta}\}$ 在某加细覆盖上平凡，即存在局部常值函数 $c_\alpha: U_\alpha \to \{\pm 1\}$ 使 $f_{\alpha\beta} = c_\alpha c_\beta^{-1}$。任取固定反射矩阵 $R \in \Orth(n)$（$\det R = -1$），定义 $h_\alpha: U_\alpha \to \Orth(n)$ 在 $c_\alpha = +1$ 处取 $I_n$、在 $c_\alpha = -1$ 处取 $R$，于是 $\det h_\alpha = c_\alpha$。令 $g'_{\alpha\beta} := h_\alpha^{-1} g_{\alpha\beta} h_\beta$，则
+\[
+  \det g'_{\alpha\beta} = c_\alpha^{-1} f_{\alpha\beta} c_\beta = c_\alpha^{-1}(c_\alpha c_\beta^{-1})c_\beta = +1,
+\]
+即 $g'_{\alpha\beta}$ 全部取值于 $\SO(n)$，实现 $\SO(n)$ 约化！（注：从定理~\ref{thm:ch14-reduction-crit} 视角看，$\Orth(E)\times_{\Orth(n)}(\Orth(n)/\SO(n))$ 恰是以 $f_{\alpha\beta}$ 为过渡函数的定向双覆盖主 $\Z/2$-丛，有全局截面等价于该双覆盖平凡。）
+
+(b) 由于离散群 $\Z/2$ 的分类空间为 $B(\Z/2) = \RP^\infty = K(\Z/2, 1)$，由万有分类定理~\ref{thm:ch14-classifying}（及第~9 章覆叠空间分类）可得自然双射
+\[
+  \check{H}^1(M;\Z/2) \cong \Prin_{\Z/2}(M) \cong [M, K(\Z/2,1)] \cong \Hom\bigl(\pi_1(M), \Z/2\bigr).
+\]
+当 $M$ 单连通时 $\pi_1(M) = 1$，群同态集合 $\Hom(1, \Z/2)$ 仅含平凡元，故 $\check{H}^1(M;\Z/2) = 0$。从而任意实向量丛 $E \to M$ 必满足 $w_1(E) = 0$，由 (a) 立得其结构群可约化至 $\SO(n)$，即单连通流形上的所有实向量丛均可定向。
+\end{solution}
+
+\begin{solution}[14.5]
+(a) 首先 $\Phi$ 良定义：若 $f_0 \simeq f_1: S^{k-1} \to \GL_n(\C)$ 由同伦 $F: S^{k-1}\times I \to \GL_n(\C)$ 连接，用 $F$ 在 $(D^k_+\times I) \cup (D^k_-\times I)$ 上做贴合即得 $S^k \times I$ 上的向量丛 $E_F$，其两端限制为 $E_{f_0}$ 与 $E_{f_1}$，由定理~\ref{thm:ch14-homotopy-inv} 即得 $E_{f_0} \cong E_{f_1}$。
+
+构造逆映射 $\Psi: \VectB^n_\C(S^k) \to [S^{k-1}, \GL_n(\C)]$：任给复向量丛 $E \to S^k$，因 $D^k_\pm$ 可缩，由定理~\ref{thm:ch14-homotopy-inv} 存在平凡化 $h_\pm: E|_{D^k_\pm} \xrightarrow{\sim} D^k_\pm \times \C^n$，在赤道 $S^{k-1}$ 上得过渡函数 $f = h_+ \circ h_-^{-1}: S^{k-1} \to \GL_n(\C)$，置 $\Psi([E]) = [f]$。验证 $\Psi$ 与 $h_\pm$ 选择无关：另一组平凡化满足 $h'_\pm = \lambda_\pm \circ h_\pm$，其中 $\lambda_\pm: D^k_\pm \to \GL_n(\C)$。因 $D^k_\pm$ 可缩，$\lambda_\pm$ 均同伦于常值矩阵 $A_\pm \in \GL_n(\C)$；又因 $\GL_n(\C)$ 道路连通（任何复可逆阵经带参数 $t$ 的初等行变换道路可化为对角阵，而 $(\C^\times)^n$ 道路连通），故 $A_\pm$ 进一步可连至单位阵 $I_n$。于是 $\lambda_+ f \lambda_-^{-1} \simeq I_n f I_n^{-1} = f$，证得 $\Psi$ 良定义。显然 $\Phi\circ\Psi = \id$ 且 $\Psi\circ\Phi = \id$，故 $\Phi$ 为双射。当 $k=1$ 时，$S^0 = \{\pm 1\}$ 仅两点，由 $\GL_n(\C)$ 道路连通知 $[S^0, \GL_n(\C)]$ 仅有单元素，故 $S^1$ 上任意复向量丛皆平凡。
+
+(b) 设 $R(t) = \begin{pmatrix} \cos(\frac{\pi}{2}t) I_n & -\sin(\frac{\pi}{2}t) I_n \\ \sin(\frac{\pi}{2}t) I_n & \cos(\frac{\pi}{2}t) I_n \end{pmatrix} \in \SO(2n) \subset \GL_{2n}(\C)$（$t\in[0,1]$），则 $R(0) = I_{2n}$ 且 $R(1) = S = \begin{pmatrix} 0 & -I_n \\ I_n & 0 \end{pmatrix}$，$R(t)^{-1} = R(t)^\top$。在 $S^{k-1} \times I$ 上定义连续映射
+\[
+  H_t(x) = (f(x) \oplus I_n)\, R(t)\, (I_n \oplus g(x))\, R(t)^{-1} \in \GL_{2n}(\C).
+\]
+验算两端点：$t=0$ 时 $H_0(x) = (f(x)\oplus I_n)(I_n\oplus g(x)) = f(x) \oplus g(x)$，恰为 $E_f \oplus E_g$ 的贴合函数；$t=1$ 时直接分块相乘：
+\[
+  S \begin{pmatrix} I_n & 0 \\ 0 & g \end{pmatrix} S^\top
+  = \begin{pmatrix} 0 & -g \\ I_n & 0 \end{pmatrix} \begin{pmatrix} 0 & I_n \\ -I_n & 0 \end{pmatrix}
+  = \begin{pmatrix} g & 0 \\ 0 & I_n \end{pmatrix} = g \oplus I_n,
+\]
+故 $H_1(x) = (f(x)\oplus I_n)(g(x)\oplus I_n) = f(x)g(x) \oplus I_n$，恰为 $E_{fg} \oplus \underline{\C}^n$ 的贴合函数！由 (a) 的双射性立得 $E_f \oplus E_g \cong E_{fg} \oplus \underline{\C}^n$。特别地，在 $\CP^1 \cong S^2$ 上取 $n=1$、$f(z) = g(z) = z$（$\gamma^1_\C$ 的贴合函数），则 $fg(z) = z^2$ 为 $(\gamma^1_\C)^{\otimes 2}$ 的贴合函数，遂得 $\gamma^1_\C \oplus \gamma^1_\C \cong (\gamma^1_\C)^{\otimes 2} \oplus \underline{\C}$。
+\end{solution}
+
+\begin{solution}[14.6]
+按题设编写自包含 \texttt{numpy} 验证代码：
+
+\begin{pythoncode}
+import numpy as np
+
+# 验证 CP1 上贴合函数 diag(z,z) 到 diag(z*z,1) 的同伦
+ths = np.linspace(0.0, 2.0 * np.pi, 96)
+ts = np.linspace(0.0, 1.0, 41)
+dmin, dmax, e0, e1 = 1e9, 0.0, 0.0, 0.0
+for t in ts:
+    ang = 0.5 * np.pi * t
+    R = np.array([[np.cos(ang), -np.sin(ang)],
+                  [np.sin(ang),  np.cos(ang)]])
+    for th in ths:
+        z = np.exp(1j * th)
+        H = np.diag([z, 1.0]) @ R @ np.diag([1.0, z]) @ R.T
+        d = abs(np.linalg.det(H))
+        dmin, dmax = min(dmin, d), max(dmax, d)
+        if t == 0.0:
+            e0 = max(e0, np.linalg.norm(H - np.diag([z, z])))
+        if t == 1.0:
+            target = np.diag([z * z, 1.0])
+            e1 = max(e1, np.linalg.norm(H - target))
+print(f"|det H| in [{dmin:.6f}, {dmax:.6f}], "
+      f"e0={e0:.2e}, e1={e1:.2e}")
+
+# Gr2(R4) 正交投影与 Stiefel V2(R12) 移位同伦满秩校验
+rng = np.random.default_rng(7)
+Q, _ = np.linalg.qr(rng.normal(size=(4, 2)))
+P = Q @ Q.T
+print(f"Gr2(R4) idem={np.linalg.norm(P@P-P):.2e}, "
+      f"sym={np.linalg.norm(P.T-P):.2e}, tr={np.trace(P):.6f}")
+
+V0, _ = np.linalg.qr(rng.normal(size=(6, 2)))
+V_pad = np.vstack([V0, np.zeros((6, 2))])
+V_ev = np.zeros((12, 2)); V_ev[1::2, :] = V0
+E_od = np.zeros((12, 2)); E_od[0, 0] = 1.0; E_od[2, 1] = 1.0
+sv = lambda M: np.linalg.svd(M, compute_uv=False)[-1]
+s1 = min(sv((1 - t) * V_pad + t * V_ev)
+         for t in np.linspace(0, 1, 101))
+s2 = min(sv((1 - t) * V_ev + t * E_od)
+         for t in np.linspace(0, 1, 101))
+print(f"V2(R12) min sv: H1={s1:.6f}, H2={s2:.6f}")
+\end{pythoncode}
+
+实测运行输出：
+\begin{verbatim}
+|det H| in [1.000000, 1.000000], e0=0.00e+00, e1=1.73e-16
+Gr2(R4) idem=3.87e-16, sym=0.00e+00, tr=2.000000
+V2(R12) min sv: H1=0.589135, H2=0.707107
+\end{verbatim}
+解读：在 $41 \times 96$ 网格上，$|\det H(t,\theta)|$ 严格锁定在 $1.000000$，两端误差不超 $1.73\times 10^{-16}$，精确实现题~14.5(b) 的贴合同伦。对 $\Gr_2(\R^4)$ 中随机 2 维子空间，正交投影 $P = QQ^\top$ 在 $10^{-16}$ 精度内满足幂等性、对称性与 $\tr P = 2$（这正是 $\Gr_k(\R^N)$ 嵌入对称矩阵空间作为万有分类空间的显式矩阵模型）。在 $V_2(\R^{12})$ 中，$H_1$ 与 $H_2$ 的最小奇异值全程分别为 $0.589135 > 0$ 与 $0.707107 > 0$，保证标架永不降秩；特别地，因 $V_{\mathrm{ev}}$ 与 $E_{\mathrm{od}}$ 的列空间分居偶/奇坐标而严格正交，对任意单位向量 $u \in \R^2$ 有 $\|(1-t)V_{\mathrm{ev}}u + t E_{\mathrm{od}}u\| = \sqrt{(1-t)^2 + t^2}$，在 $t = \frac{1}{2}$ 处取精确极小值 $1/\sqrt{2} \approx 0.707107$，与数值结果完全吻合。
+\end{solution}

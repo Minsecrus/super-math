@@ -1,0 +1,214 @@
+% _sol_20.tex — 第 20 章《代数结构的形式化工程与 Lean 4 类型类架构》全部 6 道习题的参考解答
+\section*{第 20 章}
+
+\begin{solution}[20.1]
+  \textbf{(a)} 任取 $a \in S$，取 $b$ 使 $ba = e$，令 $c = ab$。由结合律与 $eb = b$，
+  \[ cc = (ab)(ab) = a\bigl((ba)b\bigr) = a(eb) = ab = c. \]
+  再取 $d$ 使 $dc = e$，则
+  \[ c = ec = (dc)c = d(cc) = dc = e, \]
+  即 $ab = e$。于是 $ae = a(ba) = (ab)a = ea = a$。所以 $e$ 是两侧单位元，$b$ 是 $a$ 的两侧逆元；$S$ 含 $e$ 故非空，从而 $S$ 是以 $e$ 为单位元的群。与命题~\ref{prop:ch20-left-inverse} 的证明相比，差别只在于计算 $cc$ 时用的是左单位律 $eb = b$。两步的次序不能颠倒：右单位律 $ae = a$ 的证明用到了已证的 $ab = e$。
+
+  \textbf{(b)} 结合律：$(ab)c = c$，$a(bc) = bc = c$。对任意 $e$，$ea = a$ 由定义成立，所以每个元素都是左单位元。固定 $e$，对每个 $a$ 取 $b = e$，则 $ab = b = e$。若 $S$ 在此运算下是群，设其单位元为 $1$，则对一切 $a$ 有 $a = a \cdot 1 = 1$，于是 $|S| = 1$，与 $|S| \ge 2$ 矛盾。（也可以看消去律：取 $x \ne y$，则 $xa = a = ya$，右消去律不成立。）
+
+  结论：在“左单位元 + 左逆元”下，(a) 推出群；在“左单位元 + 右逆元”下，(b) 给出反例。所以单位元公理只取一侧时，逆元公理必须取同一侧；对反半群应用 (a)，“右单位元 + 右逆元”同样推出群。\texttt{MyGroup} 与 Mathlib 的群类都建立在带两侧单位律的幺半群之上，这时取左逆或右逆都可以（命题~\ref{prop:ch20-left-inverse} 及其对称形式），只取左逆律是一种约定。
+\end{solution}
+
+\begin{solution}[20.2]
+  \textbf{(a)} Lean 中自然数的加法与乘法都对第二个变量递归：$n + 0 = n$，$n + (m + 1) = (n + m) + 1$；$n \cdot 0 = 0$，$n \cdot (m + 1) = n \cdot m + n$。先对 $m$ 归纳证明两个辅助等式。(i) $0 \cdot m = 0$：$0 \cdot 0 = 0$；$0 \cdot (m + 1) = 0 \cdot m + 0 = 0 \cdot m = 0$。(ii) $(n + 1)m = nm + m$：$m = 0$ 时两边都是 $0$；归纳步中
+  \[
+    \begin{aligned}
+      (n + 1)(m + 1) &= (n + 1)m + (n + 1) \\
+      &= (nm + m) + (n + 1), \\
+      n(m + 1) + (m + 1) &= (nm + n) + (m + 1),
+    \end{aligned}
+  \]
+  二者由加法的结合律与交换律相等。现在对 $n$ 归纳：$\mathrm{nsmulRec}\,0\,m = 0 = 0 \cdot m$ 用 (i)；$\mathrm{nsmulRec}\,(n + 1)\,m = \mathrm{nsmulRec}\,n\,m + m = nm + m = (n + 1)m$ 用归纳假设与 (ii)。(i) 与 (ii) 就是第~\ref{sec:ch20-code} 节中自然数实例的两个命题字段所用的 \texttt{Nat.zero\_mul} 与 \texttt{Nat.succ\_mul}。
+
+  对 $n = 3$、$m = 5$，两边都是闭项，可以计算到底：
+  \[
+    \begin{aligned}
+      \mathrm{nsmulRec}\,3\,5 &\equiv ((0 + 5) + 5) + 5 \equiv 15, \\
+      3 \cdot 5 &\equiv 3 \cdot 4 + 3 \equiv \cdots \equiv 15,
+    \end{aligned}
+  \]
+  两边归约到同一个数字，故定义相等，\texttt{rfl} 与 \texttt{decide} 都能通过。对变量 $n, m$，$\mathrm{nsmulRec}\,n\,m$ 的递归作用在 $n$ 上，而 $n$ 不是构造子形式，递归子的计算规则不能触发；$n \cdot m$ 的递归作用在 $m$ 上，同样不能继续归约。在只含自然数递归的这一片段中归约终止且合流，两项定义相等当且仅当它们的范式相同；而这里一个是对 $n$ 递归的卡住项，一个是对 $m$ 递归的卡住项，主参数与计算规则都不同，所以二者不定义相等，等式只能经上面的归纳证明得到。甚至 $n = 0$ 时，左边归约为 $0$，右边 $0 \cdot m$ 仍然卡住，这正是 (i) 需要归纳的原因。
+
+  \textbf{(b)} 展开 $(x + x)^2 = x + x$ 的左边（只用分配律）得 $x^2 + x^2 + x^2 + x^2 = 4x$，故 $4x = 2x$，$2x = 0$，即 $-x = x$。再展开 $(x + y)^2 = x + y$ 得 $x^2 + xy + yx + y^2 = x + y$，代入 $x^2 = x$、$y^2 = y$ 得 $xy + yx = 0$，于是 $xy = -yx = yx$。所以 Boolean 环满足 $2x = 0$ 且交换。
+
+  在 $\Z[x, y]$ 中 $(x + y)^2 - x^2 - y^2$ 的范式为 $2xy$，即系数表 $\{(1, 1) : 2\}$，不为零。由定理~\ref{thm:ch20-free-decision}，$(x + y)^2 = x^2 + y^2$ 不是交换环恒等式（在 $\Z$ 中取 $x = y = 1$ 得 $4 \ne 2$），而 \texttt{ring} 只判定交换环恒等式，所以不能证明它。在 Boolean 环中它成立，因为两侧之差 $2xy = 0$（实际上两侧都等于 $x + y$）。这里起作用的是 $2 = 0$ 这一额外假设，它不是交换环公理的推论，必须显式提供，例如由 $h : 2 = 0$ 写 \texttt{linear\_combination (x * y) * h}（例~\ref{ex:ch20-three-fates}(2)）。
+\end{solution}
+
+\begin{solution}[20.3]
+  由命题~\ref{prop:ch20-algebra}，交换环 $R$ 上的代数结构与像含于中心 $Z(A)$ 的环同态 $R \to A$ 一一对应，模结构为 $r \bullet a = \varphi(r)a$。对 $n \in \Z$ 记 $n_A = n \cdot 1_A$。先证三个事实。(i) $n_A a = n \cdot a = a\,n_A$：对 $n \ge 0$ 由分配律归纳，再由 $(-u)a = -(ua)$、$a(-u) = -(au)$（第~\ref{sec:ch20-code} 节的 \texttt{neg\_mul} 与 \texttt{mul\_neg}）推广到负整数；特别地 $n_A$ 居中。(ii) 可逆的中心元 $u$ 的逆居中：$u^{-1}a = u^{-1}a\,u\,u^{-1} = u^{-1}u\,a\,u^{-1} = a\,u^{-1}$。(iii) 环同态 $\varphi : \Z \to A$ 必为 $n \mapsto n_A$：由 $\varphi(1) = 1_A$ 与可加性对 $n \ge 0$ 归纳，再用 $\varphi(-n) = -\varphi(n)$。
+
+  \textbf{(a)} 设 $\varphi : \Q \to A$ 为环同态。由 (iii)，$\varphi(n) = n_A$；对 $n \ne 0$，$\varphi(n)\varphi(1/n) = 1_A = \varphi(1/n)\varphi(n)$，故 $n_A$ 可逆，且 $\varphi(m/n) = \varphi(m)\varphi(1/n) = m_A n_A^{-1}$。所以 $\varphi$ 被唯一确定，$A$ 上至多一个 $\Q$-代数结构，并且存在时每个非零整数在 $A$ 中可逆。反之设每个 $n_A$（$n \ne 0$）可逆。由 (i)、(ii)，全体 $m_A$ 与 $n_A^{-1}$ 都在交换环 $Z(A)$ 中。对 $n > 0$ 令 $\varphi(m/n) = m_A n_A^{-1}$。若 $m/n = m'/n'$，则 $mn' = m'n$，$m_A n'_A = m'_A n_A$，两边乘以 $n_A^{-1}(n'_A)^{-1}$ 得 $m_A n_A^{-1} = m'_A (n'_A)^{-1}$，定义合理。在 $Z(A)$ 中通分，
+  \[
+    \begin{aligned}
+      \varphi\Bigl(\frac mn + \frac{m'}{n'}\Bigr) &= (mn' + m'n)_A\,(nn')_A^{-1} \\
+      &= m_A n_A^{-1} + m'_A (n'_A)^{-1},
+    \end{aligned}
+  \]
+  乘法同理，且 $\varphi(1) = 1_A$。所以 $\varphi$ 是像含于中心的环同态，给出 $\Q$-代数结构。这也就是局部化的泛性质（第~9 章）：$\Z \to Z(A)$ 把 $\Z \setminus \{0\}$ 送入单位，故唯一地经 $\Q$ 分解。例如 $\R$、$M_n(\Q)$ 与零环有 $\Q$-代数结构，$\Z$、$\F_p$ 与 $\Z[x]$ 没有。
+
+  \textbf{(b)} 由 (iii)，环同态 $\Z \to A$ 至多一个。$n \mapsto n_A$ 确是环同态：$(m + n)_A = m_A + n_A$ 与 $(mn) \cdot 1_A = m \cdot (n \cdot 1_A)$ 是命题~\ref{prop:ch20-zmodule-unique} 中倍数作用的模公理，再由 (i)，$m \cdot n_A = m_A n_A$，故 $(mn)_A = m_A n_A$；其像居中也由 (i) 给出。所以 $A$ 上恰有一个 $\Z$-代数结构，标量乘法为 $n \bullet a = n_A a = n \cdot a$，正是命题~\ref{prop:ch20-zmodule-unique} 中唯一的 $\Z$-模结构。
+
+  \textbf{(c)} 固定 $a$，映射 $f(r) = r \bullet a$ 由模公理 $(r + s) \bullet a = r \bullet a + s \bullet a$ 是加法群同态 $R \to A$。加法群同态与倍数交换：$f(0) = 0$，$f((n + 1)r) = f(nr) + f(r)$，归纳得 $f(nr) = nf(r)$（$n \ge 0$），又 $f(-u) = -f(u)$。于是 $(n \bullet r) \bullet a = f(nr) = n \cdot f(r) = n \bullet (r \bullet a)$。
+
+  用命题~\ref{prop:ch20-tower} 解释：把其中的 $(R, S, A)$ 取为 $(\Z, R, A)$。由 (b)，$R$ 与 $A$ 上的 $\Z$-代数结构唯一，标量乘法是倍数，结构映射为 $n \mapsto n_R$ 与 $n \mapsto n_A$。$\varphi_{RA} \circ \varphi_{\Z R}$ 与 $\varphi_{\Z A}$ 都是环同态 $\Z \to A$，由 (iii) 相等，所以命题~\ref{prop:ch20-tower} 的条件自动满足，标量塔随之成立。因此以 $\Z$（同理 $\N$）为最底层标量的塔条件不必逐例验证，可以作为一般实例提供而不产生歧义；(a) 的唯一性对 $\Q$ 起同样的作用。
+\end{solution}
+
+\begin{solution}[20.4]
+  \textbf{(a)} 在 $\Z[a, b, c]$ 中，直接展开可以核对
+  \[ a^3 + b^3 + c^3 - 3abc = (a + b + c)\,q, \quad q = a^2 + b^2 + c^2 - ab - bc - ca \]
+  （右边展开后 $a^2b$、$ab^2$ 等六个交叉项两两抵消，$abc$ 出现三次）。所以证书为 $q \cdot h$：
+\begin{leancode}
+import Mathlib
+example {R : Type} [CommRing R] (a b c : R) (h : a + b + c = 0) :
+    a ^ 3 + b ^ 3 + c ^ 3 = 3 * a * b * c := by
+  linear_combination (a ^ 2 + b ^ 2 + c ^ 2 - a * b - b * c - c * a) * h
+\end{leancode}
+  策略把目标化为 $a^3 + b^3 + c^3 - 3abc - q\,(a + b + c - 0) = 0$，交给 \texttt{ring1}。余因子唯一：若 $q(a + b + c) = q'(a + b + c)$，则 $(q - q')(a + b + c) = 0$，而 $\Z[a, b, c]$ 是整环且 $a + b + c \ne 0$，故 $q = q'$。只有一个假设时才有这种唯一性；多个假设的余因子可以相差一个合冲（见习题~20.6(c)）。
+
+  \textbf{(b)} 在 $\R$ 上，$0 \le x^2 = -y^2 \le 0$，故 $x^2 = 0$，从而 $x = 0$。另一方面，设 $x^N = c\,(x^2 + y^2)$，$c \in \R[x, y]$。把 $\R[x, y]$ 看作 $\C[x, y]$ 的子环并在 $(x, y) = (i, 1)$ 处求值，得 $i^N = c(i, 1) \cdot 0 = 0$，矛盾。所以 $x^N \notin (x^2 + y^2)$。
+
+  \texttt{linear\_combination (exp := N) e} 检查的是 $x^N - (e_{\mathrm{lhs}} - e_{\mathrm{rhs}})$ 经 \texttt{ring1} 化为零。无论 $e$ 如何由 $h$ 构造（乘以或除以表达式、相加减、两个等式相乘），$e_{\mathrm{lhs}} - e_{\mathrm{rhs}}$ 总属于 $x^2 + y^2$ 生成的理想，因为 $a_1a_2 - b_1b_2 = a_1(a_2 - b_2) + b_2(a_1 - b_1)$，而除以 $p$ 就是乘以 $p^{-1}$。\texttt{ring1} 把不是环运算的子表达式（如 $\sqrt 2$、$\pi$、$\sin x$，以及不能化为数字的逆元 $p^{-1}$）当作原子 $t_1, \dots, t_k$；它成功意味着 $x^N = c\,(x^2 + y^2)$ 在多项式环 $\Q[x, y, t_1, \dots, t_k]$ 中成立，把各 $t_j$ 代以任意实数即得 $\R[x, y]$ 中的同样等式，与上面矛盾。所以对任何指数都没有证书，即使系数取任意实数。这一推理依赖 $\R$ 的序，应交给平方和类型的证书（\texttt{nlinarith}、\texttt{positivity}）。
+
+  \textbf{(c)} 在 $\Z/4$ 中取 $x = 2$，$2^2 = 0$ 而 $2 \ne 0$；在 $\Q[\varepsilon]/(\varepsilon^2)$ 中取 $x = \varepsilon$。命题~\ref{prop:ch20-certificate}(2) 的证明取 $R = \Z[x]/(x^2)$，$\rho(x) = \bar x$：假设 $x^2 = 0$ 成立，而 $x \notin (x^2)$ 说明结论 $\bar x = 0$ 不成立。它是普遍的反例：对任意交换环 $T$ 及 $t \in T$，$t^2 = 0$，由多项式环的泛性质有唯一的环同态 $\Z[x]/(x^2) \to T$，$\bar x \mapsto t$。上面两个反例都是它的像：$\bar x \mapsto 2$ 给出满同态 $\Z[x]/(x^2) \to \Z/4$，核为 $(x^2, x - 2)/(x^2)$，而 $(x^2, x - 2) = (4, x - 2)$（因 $x^2 = (x - 2)(x + 2) + 4$）；$\bar x \mapsto \varepsilon$ 给出单同态 $a + b\bar x \mapsto a + b\varepsilon$，$\Q[\varepsilon]/(\varepsilon^2)$ 是它对非零整数的局部化。若结论在 $\Z[x]/(x^2)$ 中成立，经这些同态就在一切交换环中成立，所以“是否存在反例”只需在这个环中检验。三者中的障碍相同：$\bar x$、$2$、$\varepsilon$ 都是非零的幂零元，即落在 $\nil(R) \setminus \{0\}$ 中。
+\end{solution}
+
+\begin{solution}[20.5]
+  字母 $a \in X$ 在项中是常量，规则中的 $x, y, z$ 可代以任意项。按例~\ref{ex:ch20-knuth-bendix} 的次序把十条规则编号为：(1) $1 \cdot x \to x$；(2) $x^{-1}x \to 1$；(3) $(xy)z \to x(yz)$；(4) $x^{-1}(xz) \to z$；(5) $x \cdot 1 \to x$；(6) $1^{-1} \to 1$；(7) $(x^{-1})^{-1} \to x$；(8) $xx^{-1} \to 1$；(9) $x(x^{-1}z) \to z$；(10) $(xy)^{-1} \to y^{-1}x^{-1}$。称 $a$ 与 $a^{-1}$（$a \in X$）为\textbf{文字}（literal），称文字 $\ell, \ell'$ 互逆，若 $\{\ell, \ell'\} = \{a, a^{-1}\}$。
+
+  \textbf{(a)} (1)--(3) 是左单位律、左逆律与结合律，由习题~20.1(a) 它们推出 $x \cdot 1 = x$ 与 $xx^{-1} = 1$，即 (5) 与 (8)。在群中还有：$x^{-1}(xz) = (x^{-1}x)z = z$；$1 \cdot 1 = 1$ 给出 $1^{-1} = 1$；$x^{-1}x = 1$ 说明 $x$ 是 $x^{-1}$ 的逆，故 $(x^{-1})^{-1} = x$；$x(x^{-1}z) = (xx^{-1})z = z$；$(xy)(y^{-1}x^{-1}) = x(yy^{-1})x^{-1} = 1$ 给出 $(xy)^{-1} = y^{-1}x^{-1}$。只有 (1)--(3) 时，$z$ 是变量，不可重写；$x^{-1}(xz)$ 的根部不匹配 (1)（左因子不是 $1$）、(2)（右因子 $xz$ 不是 $x$）、(3)（左因子不是乘积），子项 $x^{-1}$、$xz$ 也不匹配任何规则。两者都是范式且不同，所以不可汇合。
+
+  \textbf{(b)} 对项的结构归纳，$w(a) = w(1) = 2$，$w(uv) = 2w(u) + w(v) \ge 6$，$w(u^{-1}) = 2^{w(u)} \ge 4$，故 $w \ge 2$。$w(uv)$ 关于 $w(u)$、$w(v)$ 严格递增，$2^{w(u)}$ 关于 $w(u)$ 严格递增。$w(\sigma(s))$ 只依赖于变量的像的权，记 $X, Y, Z \ge 2$ 为 $\sigma(x), \sigma(y), \sigma(z)$ 的权，各规则两侧的权为：
+  \begin{center}\small
+  \begin{tabularx}{\linewidth}{@{}l>{\centering\arraybackslash}X>{\centering\arraybackslash}X@{}}
+    \toprule
+    规则 & 左侧 & 右侧 \\
+    \midrule
+    (1), (5) & $4 + X$，$2X + 2$ & $X$ \\
+    (2), (8) & $2^{X+1} + X$，$2X + 2^X$ & $2$ \\
+    (3) & $4X + 2Y + Z$ & $2X + 2Y + Z$ \\
+    (4), (9) & $2^{X+1} + 2X + Z$ & $Z$ \\
+    (6), (7) & $4$，$2^{2^X}$ & $2$，$X$ \\
+    (10) & $2^{2X+Y}$ & $2^{Y+1} + 2^X$ \\
+    \bottomrule
+  \end{tabularx}
+  \end{center}
+  除 (10) 外的不等式都可直接看出（(3) 的差为 $2X > 0$，(7) 用 $2^{2^X} > 2^X > X$）。对 (10)，$2^{2X+Y} = 2^{2X+Y-1} + 2^{2X+Y-1}$，而 $2X + Y - 1 > Y + 1$ 与 $2X + Y - 1 > X$ 都由 $X, Y \ge 2$ 得出，故左侧大于 $2^{Y+1} + 2^X$。一步重写 $C[\sigma(l)] \to C[\sigma(r)]$ 在根部使权严格下降；在子项处重写时，对上下文的深度归纳并用严格单调性，整个项的权也严格下降。权是不小于 $2$ 的整数，所以不存在无穷重写链，系统终止。
+
+  \textbf{(c)} 先证所列的项不可重写。$1$ 不匹配任何左侧。文字 $a$ 不可重写；$a^{-1}$ 的根部只可能匹配 (6)、(7)、(10)，它们要求括号内是 $1$、逆或乘积，而 $a$ 是字母。对 $k \ge 2$，$t = \ell_1 w'$，其中 $w' = \ell_2(\cdots\ell_k)$ 是较短的所列项，由归纳不可重写。在根部，(6)、(7)、(10) 的左侧以逆为根，不匹配乘积；(1)、(3) 要求左因子为 $1$ 或乘积，(5) 要求 $w' = 1$，均不成立；(2)、(8) 要求 $w'$ 是与 $\ell_1$ 互逆的文字，(4)、(9) 要求 $w'$ 是以与 $\ell_1$ 互逆的文字开头的乘积（(8)、(9) 中若 $\ell_1 = a^{-1}$，则 $\ell_1^{-1} = (a^{-1})^{-1}$ 不是文字，不可能出现），都与相邻因子不互逆矛盾。
+
+  反之对不可重写项 $t$ 作结构归纳，其子项都不可重写，因而属于所列形式。$t$ 为字母或 $1$ 时已在其中。$t = u^{-1}$ 时，由 (6)、(7)、(10)，$u$ 不是 $1$、逆或乘积，故 $u$ 是字母，$t$ 是文字。$t = uv$ 时，由 (1)、(5)，$u, v \ne 1$；由 (3)，$u$ 不是乘积，故 $u$ 是文字 $\ell_1$，$v = \ell_2(\cdots\ell_k)$。若 $\ell_1$ 与 $\ell_2$ 互逆，则 $v$ 为文字时 (2) 或 (8) 适用，$v$ 为乘积时 (4) 或 (9) 适用，矛盾。所以 $t$ 是所列形式的右结合乘积。
+
+  \textbf{(d)} 对项 $t$，记 $[t]$ 为它在自由群 $F(X)$ 中取 $a \mapsto a$ 的值。由 (a)，每条规则两侧在任何群、任何取值下相等，而求值与项的构造相容，故 $t \to t'$ 蕴含 $[t] = [t']$。(c) 中的范式在 $F(X)$ 中的值分别是空字与既约字 $\ell_1\ell_2\cdots\ell_k$；由第~2 章，不同的既约字代表不同元素，所以不同的范式有不同的值。若 $t \to^* u$、$t \to^* v$ 且 $u, v$ 都是范式，则 $[u] = [t] = [v]$，故 $u = v$；由 (b) 范式存在，于是每个项有唯一范式 $\mathrm{nf}(t)$。合流性：若 $t \to^* u$、$t \to^* v$，把 $u, v$ 分别重写到范式，二者都是 $t$ 的范式，因而相同，$u$ 与 $v$ 可汇合。
+
+  判定算法：给定以 $X$ 中字母为变量的项 $s, t$，按任意次序用十条规则把两者重写到不能再重写（由 (b) 必然停止），比较所得的范式。由定理~\ref{thm:ch20-free-decision}，$s = t$ 在一切群中成立当且仅当 $[s] = [t]$，而 $[s] = [\mathrm{nf}(s)]$，且范式由其值确定，所以这等价于 $\mathrm{nf}(s) = \mathrm{nf}(t)$。这里用自由群代替了逐个检查临界对；也可以验证全部临界对可汇合，再由 Newman 引理（定理~\ref{thm:ch20-newman}）得到合流性。
+\end{solution}
+
+\begin{solution}[20.6]
+  (a) 用类 \texttt{T} 表示表达式树：叶子是变量（\texttt{"v"}）或有理常数（\texttt{"c"}），内部结点是加、减、乘与乘方，运算符重载使树可以按通常写法构造。\texttt{nf} 对树递归：加减逐项合并并删去零系数，乘法对两张系数表作卷积，乘方化为重复乘法；结果是“指数元组 $\mapsto$ 系数”的字典，零多项式对应空字典。系数用 \texttt{Fraction} 存储：输入只含整数常数时，加、减、乘与乘方不产生分母，所得系数都是整数，与题目要求的整系数字典一致；允许有理常数只是为了在 (c) 中也能接受可能带分母的余因子。由定理~\ref{thm:ch20-free-decision}，恒等式成立当且仅当两侧之差的范式为空。(b) 检查器计算 $(g_{\mathrm{lhs}} - g_{\mathrm{rhs}}) - \sum_i c_i(h_{i,\mathrm{lhs}} - h_{i,\mathrm{rhs}})$ 的范式，与 \texttt{linear\_combination} 交给 \texttt{ring1} 的式子相同。(c) 记 $f_1 = x^2 - y$，$f_2 = xy - 1$。成员关系用 SymPy 的 Gröbner 基判定；余因子用待定系数求：设 $c_1, c_2$ 为次数不超过 $d$ 的一般多项式，比较 $f - c_1f_1 - c_2f_2$ 的系数得线性方程组，从 $d = 0$ 起增大 $d$ 直至有解，自由参数取零。
+\begin{pythoncode}
+from fractions import Fraction
+from functools import reduce
+from itertools import product
+from sympy import symbols, groebner, Poly, linsolve, expand
+
+# (a) 表达式树：叶子为变量或常数，内部结点为加、减、乘与乘方
+class T:
+    def __init__(self, op, *args): self.op, self.args = op, args
+    def __add__(self, o): return T("+", self, lift(o))
+    def __radd__(self, o): return T("+", lift(o), self)
+    def __sub__(self, o): return T("-", self, lift(o))
+    def __rsub__(self, o): return T("-", lift(o), self)
+    def __mul__(self, o): return T("*", self, lift(o))
+    def __rmul__(self, o): return T("*", lift(o), self)
+    def __pow__(self, k): return T("^", self, k)
+
+def lift(o): return o if isinstance(o, T) else T("c", Fraction(o))
+def var(i): return T("v", i)
+
+def padd(p, q, s=1):  # 合并同类项并删去零系数
+    r = dict(p)
+    for m, c in q.items():
+        r[m] = r.get(m, 0) + s * c
+        if r[m] == 0: del r[m]
+    return r
+
+def pmul(p, q):
+    r = {}
+    for (m1, c1), (m2, c2) in product(p.items(), q.items()):
+        r = padd(r, {tuple(i + j for i, j in zip(m1, m2)): c1 * c2})
+    return r
+
+def nf(t, n):  # 范式：指数元组到系数的字典
+    one = {(0,) * n: Fraction(1)}
+    if t.op == "c": return {(0,) * n: t.args[0]} if t.args[0] else {}
+    if t.op == "v": return {tuple(int(i == t.args[0]) for i in range(n)): Fraction(1)}
+    if t.op == "^": return reduce(pmul, [nf(t.args[0], n)] * t.args[1], one)
+    p, q = nf(t.args[0], n), nf(t.args[1], n)
+    return padd(p, q) if t.op == "+" else padd(p, q, -1) if t.op == "-" else pmul(p, q)
+
+a1, a2, a3, a4, b1, b2, b3, b4 = (var(i) for i in range(8))
+c1 = a1*b1 - a2*b2 - a3*b3 - a4*b4
+c2 = a1*b2 + a2*b1 + a3*b4 - a4*b3
+c3 = a1*b3 - a2*b4 + a3*b1 + a4*b2
+c4 = a1*b4 + a2*b3 - a3*b2 + a4*b1
+lhs = (a1**2 + a2**2 + a3**2 + a4**2) * (b1**2 + b2**2 + b3**2 + b4**2)
+rhs = c1**2 + c2**2 + c3**2 + c4**2
+bad = c1**2 + c2**2 + c3**2 + (a1*b4 + a2*b3 + a3*b2 + a4*b1)**2
+print("Euler:", nf(lhs - rhs, 8) == {}, "| monomials:", len(nf(lhs, 8)),
+      len(nf(rhs, 8)), "| one sign flipped:", len(nf(lhs - bad, 8)))
+
+# (b) linear combination 检查器：目标之差减去组合，范式须为零
+def check_lc(goal, hyps, coeffs, n):
+    d = goal[0] - goal[1]
+    for (l, r), c in zip(hyps, coeffs): d = d - c * (l - r)
+    return nf(d, n) == {}
+
+a, b, c = (var(i) for i in range(3))
+goal, h = (a**3 + b**3 + c**3, 3*a*b*c), (a + b + c, 0)
+cert = a**2 + b**2 + c**2 - a*b - b*c - c*a
+print("20.4(a):", check_lc(goal, [h], [cert], 3),
+      "| wrong cofactor:", check_lc(goal, [h], [a**2 + b**2 + c**2], 3))
+
+# (c) Groebner 基判定成员，再以待定系数求原生成元下的余因子
+x, y = symbols("x y")
+F = [x**2 - y, x*y - 1]
+G = groebner(F, x, y, order="lex")
+print("Groebner basis:", list(G.exprs))
+
+def cofactors(f, d):  # 次数不超过 d 的余因子，自由参数取零
+    mons = [x**i * y**j for i in range(d + 1) for j in range(d + 1 - i)]
+    U = symbols(f"u0:{len(F) * len(mons)}")
+    cs = [sum(U[k * len(mons) + i] * m for i, m in enumerate(mons)) for k in range(len(F))]
+    sol = list(linsolve(Poly(expand(f - sum(q * g for q, g in zip(cs, F))), x, y).coeffs(), U))
+    if not sol: return None
+    s = dict(zip(U, sol[0]))
+    return [expand(q.xreplace(s).xreplace({u: 0 for u in U})) for q in cs]
+
+def to_tree(e):  # SymPy 表达式转为表达式树
+    if e.is_Symbol: return var([x, y].index(e))
+    if e.is_Rational: return lift(Fraction(int(e.p), int(e.q)))
+    if e.is_Pow: return to_tree(e.base) ** int(e.exp)
+    op = (lambda p, q: p + q) if e.is_Add else (lambda p, q: p * q)
+    return reduce(op, [to_tree(t) for t in e.args])
+
+for f in [y**3 - 1, x - 1]:
+    r = G.reduce(f)[1]
+    print(f, "| remainder:", r, "| member:", r == 0)
+    if r == 0:
+        d = next(d for d in range(5) if cofactors(f, d))
+        cs = cofactors(f, d)
+        ok = check_lc((to_tree(f), 0), [(to_tree(g), 0) for g in F], [to_tree(q) for q in cs], 2)
+        print("  degree", d, "cofactors:", cs, "| checker:", ok)
+    else:
+        print("  cofactors of degree <= 4:", any(cofactors(f, d) for d in range(5)))
+\end{pythoncode}
+  {\raggedright\textbf{运行输出}（SymPy 1.14）共七行：\texttt{Euler: True | monomials: 16 16 | one sign flipped: 3}；\texttt{20.4(a): True | wrong cofactor: False}；\texttt{Groebner basis: [x - y**2, y**3 - 1]}；随后两行为 \texttt{y**3 - 1 | remainder: 0 | member: True} 与 \texttt{degree 2 cofactors: [-y**2, x*y + 1] | checker: True}；最后两行为 \texttt{x - 1 | remainder: y**2 - 1 | member: False} 与 \texttt{cofactors of degree <= 4: False}。\par}
+
+  \textbf{解读。}(a) 两侧的范式都恰有 $16$ 个单项式 $a_i^2b_j^2$，差的范式为空，Euler 四平方恒等式成立；右侧展开后的交叉项 $\pm 2a_ib_ja_kb_l$ 全部抵消。把 $c_4$ 中 $-a_3b_2$ 的符号改为正，差的范式为 $c_4^2 - c_4'^2 = -4a_3b_2(a_1b_4 + a_2b_3 + a_4b_1)$，恰有 $3$ 项，检查立即发现错误。(b) 习题~20.4(a) 的证书通过检查，把余因子误写为 $a^2 + b^2 + c^2$ 则不通过。(c) 约化 Gröbner 基为 $\{x - y^2,\ y^3 - 1\}$。$y^3 - 1$ 的余式为 $0$，属于 $I$；次数不超过 $2$ 时首次有解，余因子为
+  \[ y^3 - 1 = -y^2\,(x^2 - y) + (xy + 1)(xy - 1), \]
+  并通过 (b) 的检查器。这与手算一致：$S(f_1, f_2) = yf_1 - xf_2 = x - y^2$，而 $y^3 - 1 = f_2 - y(x - y^2)$，代入即得上式。余因子不唯一，可以相差合冲 $p\,(f_2, -f_1)$；次数不超过 $2$ 时解集是单参数族 $(-y^2 + t f_2,\ xy + 1 - t f_1)$，随 $t$ 变化的系数都是 $\pm t$，自由参数取零即 $t = 0$。$x - 1$ 的余式为 $y^2 - 1 \ne 0$，故不属于 $I$；与此相符，待定系数法在次数不超过 $4$ 时也无解。几何上，$V(I) = \{(\omega, \omega^2) : \omega^3 = 1\}$，$y^3 - 1$ 在三个点上都为零，$x - 1$ 在 $\omega \ne 1$ 的两点不为零，所以 $x - 1$ 连 $I$ 的根式也不属于。
+\end{solution}

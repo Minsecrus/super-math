@@ -1,0 +1,214 @@
+\section*{第 19 章}
+
+\begin{solution}[19.1]
+对 $f\in C^\infty(S^1)$ 及 $u\in C^\infty(S^1,\C)$，直接计算换位子：
+\begin{align*}
+  (\ad(f)L)u &= L(fu) - fLu \\
+  &= -\bigl(f''u + 2f'u' + fu''\bigr) + a(f'u + fu') + bfu - fLu \\
+  &= -2f'u' + (af' - f'')u.
+\end{align*}
+再作一次换位子 $\ad(f)^2 L = [\ad(f)L, f]$，由于零阶项 $(af'-f'')$ 与 $f$ 交换，故
+\[
+  (\ad(f)^2 L)u = -2f'\bigl((fu)' - fu'\bigr) = -2(f')^2 u.
+\]
+记 $\xi = \dd f(\theta) = f'(\theta)\,\dd\theta$，按定义~\ref{def:ch19-pdo} 与命题~\ref{prop:ch19-symbol-well-defined}，得
+\[
+  \sigma_2(L)(\theta,\xi) = \frac{1}{2!}\bigl(\ad(f)^2 L\bigr)\big|_\theta = -\xi^2.
+\]
+当 $\xi\neq 0$ 时 $-\xi^2 \neq 0$，故 $L$ 是二阶椭圆微分算子。
+
+为求 $L^2$ 形式伴随 $L^*$（对内积 $\langle u,v\rangle = \int_0^{2\pi} u\bar{v}\,\dd\theta$），利用周期边界条件逐次分部积分：
+\begin{align*}
+  \langle Lu, v\rangle
+  &= \int_0^{2\pi} \bigl(-u'' + au' + bu\bigr)\bar{v}\,\dd\theta \\
+  &= \int_0^{2\pi} u\bigl(-\bar{v}'' - (a\bar{v})' + b\bar{v}\bigr)\,\dd\theta
+   = \langle u, L^*v\rangle,
+\end{align*}
+故
+\[
+  L^* v = -v'' - \bar{a}v' + \bigl(\bar{b} - \bar{a}'\bigr)v.
+\]
+由于 $L$ 与自伴算子 $L_0 = -\partial_\theta^2$ 具有完全相同的主符号 $-\xi^2$，二者之差 $B = L - L_0 = a\partial_\theta + b$ 为一阶低阶微分算子。由定理~\ref{thm:ch19-fredholm-index} 的低阶不变性及自伴算子指标恒为零，立得
+\[
+  \ind(L) = \ind(L_0 + B) = \ind(L_0) = 0.
+\]
+\end{solution}
+
+\begin{solution}[19.2]
+在定向 $4$-维黎曼流形 $M^4$ 上，$k=1$，公式 \eqref{eq:ch19-sig-involution} 化为对 $p$-形式 $\alpha\in\Omega_\C^p(M)$ 有 $\tau(\alpha) = i^{p(p-1)+2}*\alpha = -i^{p(p-1)}*\alpha$。逐次检验各阶 $p\in\{0,1,2,3,4\}$（注意在 $4$ 维上 $*^2 = (-1)^{p(4-p)} = (-1)^p$）：
+\begin{itemize}
+  \item $p=0,4$：$\tau = -*$，因 $*^2=+1$，故 $\tau^2 = (-1)^2(+1) = +1$；
+  \item $p=1,3$：$p=1$ 时 $p(p-1)=0$，故 $\tau|_{p=1} = -*$；$p=3$ 时 $p(p-1)=6$，$i^6=-1$，故 $\tau|_{p=3} = +*$。从而对 $\alpha\in\Omega^1$ 有 $\tau^2\alpha = \tau(-*\alpha) = (+*)(-*\alpha) = -*^2\alpha = -(-1)\alpha = \alpha$，对 $p=3$ 同理；
+  \item $p=2$：$p(p-1)=2$，$i^2=-1$，故 $\tau = +*$，因 $*^2=+1$，得 $\tau^2 = +1$。
+\end{itemize}
+其次验证 $\tau(\dd+\dd^*) = -(\dd+\dd^*)\tau$。在偶数维 $4$-流形上 $\dd^* = -*\dd*$。对 $\alpha\in\Omega^p$，记 $\epsilon_p := i^{p(p-1)+2}$，易见 $\epsilon_p \in \{+1,-1\}$ 且 $\epsilon_{4-p} = (-1)^p \epsilon_p$，同时直接核对各 $p$ 知 $\epsilon_{p+1} = (-1)^p \epsilon_p$（因为 $(p+1)p - p(p-1) = 2p$，$i^{2p} = (-1)^p$）。于是
+\begin{align*}
+  (\tau\dd)\alpha &= \epsilon_{p+1}*\dd\alpha, \\
+  (\dd^*\tau)\alpha &= -*\dd*\bigl(\epsilon_p *\alpha\bigr)
+  = -\epsilon_p (-1)^p *\dd\alpha = -\epsilon_{p+1}*\dd\alpha = -(\tau\dd)\alpha.
+\end{align*}
+在等式 $\tau\dd = -\dd^*\tau$ 两端左乘与右乘 $\tau$（利用 $\tau^2=\id$），即得 $\dd\tau = -\tau\dd^*$，合并即证 $\tau(\dd+\dd^*) = -(\dd+\dd^*)\tau$。
+
+对具体 $4$-流形的符号差计算：
+\begin{itemize}
+  \item $S^2\times S^2$：由 K\"unneth 公式及切丛直和分解 $T(S^2\times S^2) = \pi_1^*TS^2 \oplus \pi_2^*TS^2$，由于 $p_1(TS^2)\in H^4(S^2;\Z)=0$，故 $p_1(T(S^2\times S^2)) = \pi_1^*p_1(TS^2) + \pi_2^*p_1(TS^2) = 0$，由推论~\ref{cor:ch19-signature} 得 $\sigma(S^2\times S^2) = 0$（与双曲交截矩阵 $\bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$ 符号差为零吻合）。
+  \item $\overline{\CP^2}$：反转定向使基本类变号 $[\overline{\CP^2}] = -[\CP^2]$，而 $p_1$ 与定向无关，故 $\sigma(\overline{\CP^2}) = -\sigma(\CP^2) = -1$。
+  \item $\CP^2\#\overline{\CP^2}$：连通和的交截形式为直和 $(+1)\oplus(-1)$（且由配边可加性），故 $\sigma(\CP^2\#\overline{\CP^2}) = \sigma(\CP^2) + \sigma(\overline{\CP^2}) = 1 + (-1) = 0$。
+\end{itemize}
+\end{solution}
+
+\begin{solution}[19.3]
+在 $\CP^n$ 上有 Euler 短正合列 $0 \to \underline{\C} \to \OO(1)^{\oplus(n+1)} \to T\CP^n \to 0$。由 Chern 类 Whitney 乘积公式得 $c(T\CP^n) = (1+h)^{n+1}$，其中 $h = c_1(\OO(1)) \in H^2(\CP^n;\Z)$ 满足 $\int_{\CP^n} h^n = 1$。对复向量丛 $E$，其复化实丛满足 $E_\R\otimes\C \iso E\oplus \overline{E}$，故总 Pontrjagin 类由关系
+\[
+  \sum_{k\ge 0} (-1)^k p_k(E_\R) = c(E)\,c(\overline{E})
+\]
+给出。令 $E = T\CP^n$，因 $c(\overline{T\CP^n}) = (1-h)^{n+1}$，立得
+\[
+  \sum_{k\ge 0} (-1)^k p_k(T\CP^n) = (1+h)^{n+1}(1-h)^{n+1} = (1-h^2)^{n+1}.
+\]
+对比 $h^{2k}$ 项系数（替换 $-h^2$ 为 $+h^2$），即得 $p(T\CP^n) = (1+h^2)^{n+1}$。
+
+取 $n=4$，展开 $(1+h^2)^5 = 1 + 5h^2 + 10h^4 + \cdots$，故 $p_1(T\CP^4) = 5h^2$、$p_2(T\CP^4) = 10h^4$。代入 8 维 Hirzebruch 符号差公式：
+\[
+  \sigma(\CP^4) = \int_{\CP^4} \frac{7p_2 - p_1^2}{45}
+  = \frac{7\cdot 10 - 5^2}{45}\int_{\CP^4} h^4 = \frac{70 - 25}{45} = 1.
+\]
+对乘积流形 $M = \CP^2\times\CP^2$，记 $h_1 = \pi_1^*h$、$h_2 = \pi_2^*h$（满足 $h_1^3=h_2^3=0$ 且 $\int_M h_1^2 h_2^2 = 1$）。由 $TM = \pi_1^*T\CP^2 \oplus \pi_2^*T\CP^2$ 及有理 Pontrjagin 类的乘性得
+\[
+  p(TM) = (1+3h_1^2)(1+3h_2^2) = 1 + 3(h_1^2 + h_2^2) + 9h_1^2 h_2^2,
+\]
+故 $p_1(TM) = 3(h_1^2+h_2^2)$、$p_2(TM) = 9h_1^2 h_2^2$。注意到 $p_1(TM)^2 = 9(h_1^4 + 2h_1^2 h_2^2 + h_2^4) = 18 h_1^2 h_2^2$，代入 $L_2$ 公式得
+\[
+  \sigma(\CP^2\times\CP^2) = \int_M \frac{7\cdot 9 - 18}{45} h_1^2 h_2^2
+  = \frac{45}{45} = 1 = \sigma(\CP^2)^2,
+\]
+严格验证了乘性。
+\end{solution}
+
+\begin{solution}[19.4]
+由 $c(T\CP^2) = (1+h)^3 = 1 + 3h + 3h^2$，得 $c_1 = 3h$、$c_2 = 3h^2$。代入 Todd 类展开式：
+\[
+  \td(T\CP^2) = 1 + \frac{1}{2}c_1 + \frac{c_1^2 + c_2}{12}
+  = 1 + \frac{3}{2}h + \frac{9h^2 + 3h^2}{12} = 1 + \frac{3}{2}h + h^2.
+\]
+另一方面，全纯线丛 $\OO(d)$ 的第一 Chern 类为 $dh$，其 Chern 特征截断至 $h^2$ 项为
+\[
+  \ch(\OO(d)) = e^{dh} = 1 + dh + \frac{d^2}{2}h^2.
+\]
+应用推论~\ref{cor:ch19-hrr}，取出乘积 $\ch(\OO(d))\,\td(T\CP^2)$ 的 $h^2$ 项系数并积分（$\int_{\CP^2} h^2 = 1$）：
+\begin{align*}
+  \chi(\CP^2, \OO(d))
+  &= \int_{\CP^2}\!\left(1 + dh + \frac{d^2}{2}h^2\right)
+     \left(1 + \frac{3}{2}h + h^2\right) \\
+  &= 1 + \frac{3}{2}d + \frac{1}{2}d^2
+   = \frac{(d+2)(d+1)}{2}.
+\end{align*}
+核对如下：
+\begin{itemize}
+  \item 当 $d\ge 0$ 时，由 Kodaira/Bott 消失定理知 $H^1(\CP^2,\OO(d))=H^2(\CP^2,\OO(d))=0$，而 $H^0(\CP^2,\OO(d))$ 为三元 $d$ 次齐次多项式空间，维数恰为 $\binom{d+2}{2} = \frac{(d+2)(d+1)}{2}$。
+  \item 当 $d=-1,-2$ 时，公式给出 $\chi=0$，与 $H^q(\CP^2,\OO(d))=0$（$\forall q$）吻合。
+  \item 当 $d\le -3$ 时，因典范线丛 $K_{\CP^2} = \OO(-3)$，Serre 对偶给出 $H^2(\CP^2,\OO(d)) \iso H^0(\CP^2,\OO(-3-d))^*$，而 $H^0=H^1=0$，故 $\chi = \dim H^2(\CP^2,\OO(d)) = \binom{(-3-d)+2}{2} = \frac{(-d-1)(-d-2)}{2} = \frac{(d+2)(d+1)}{2}$，与 HRR 公式精确一致！
+\end{itemize}
+\end{solution}
+
+\begin{solution}[19.5]
+（1）记 $h\in H^2(\CP^3;\Z)$ 为超平面类，$i: X_d \into \CP^3$ 为嵌入，$h_X = i^*h$ 满足 $\int_{X_d} h_X^2 = d$。由法丛正合列 $0\to TX_d \to T\CP^3|_{X_d} \to \OO(d)|_{X_d} \to 0$ 及 $c(T\CP^3)=(1+h)^4$，在 $H^*(X_d;\Z)$ 中截断至 $h_X^2$ 项计算：
+\begin{align*}
+  c(TX_d) &= (1+h_X)^4 (1+dh_X)^{-1} \\
+  &= \bigl(1 + 4h_X + 6h_X^2\bigr)\bigl(1 - dh_X + d^2 h_X^2\bigr) \\
+  &= 1 + (4-d)h_X + \bigl(d^2 - 4d + 6\bigr)h_X^2.
+\end{align*}
+因此 $c_1(TX_d) = (4-d)h_X$，$c_2(TX_d) = (d^2-4d+6)h_X^2$。进而
+\[
+  p_1(TX_d) = c_1^2 - 2c_2
+  = \bigl((4-d)^2 - 2(d^2-4d+6)\bigr)h_X^2
+  = (4 - d^2)h_X^2,
+\]
+故第一 Pontrjagin 数为
+\[
+  \int_{X_d} p_1(TX_d) = d(4 - d^2).
+\]
+
+（2）由 Lefschetz 超平面定理知 $X_d$ 单连通，故 $H^2(X_d;\Z)$ 无挠，且 $w_2(TX_d) \equiv c_1(TX_d) = (4-d)h_X \pmod 2$。由于 $h_X$ 是 $H^2(X_d;\Z)$ 中不可被 $2$ 整除的元素（由 Lefschetz 超平面定理，$H_2(X_d;\Z)\to H_2(\CP^3;\Z)\iso\Z$ 满射；取 $S\in H_2(X_d;\Z)$ 映到直线类 $[\CP^1]$，则 $\langle h_X, S\rangle = \langle h, [\CP^1]\rangle = 1$，再结合 $H^3(X_d;\Z)$ 无挠与万有系数定理知 $h_X$ 的模 $2$ 约化非零），$w_2(TX_d)=0$ 当且仅当 $4-d \equiv 0 \pmod 2$，即 $d$ 为\textbf{偶数}。对偶数 $d = 2m$（$m\ge 1$），$X_d$ 是闭单连通 Spin 4-流形，由公式得
+\begin{align*}
+  \Ahat(X_d) &= -\frac{1}{24}\int_{X_d} p_1(TX_d)
+  = \frac{d(d^2 - 4)}{24} = \frac{m(m^2 - 1)}{3}, \\
+  \sigma(X_d) &= \frac{1}{3}\int_{X_d} p_1(TX_d)
+  = \frac{d(4 - d^2)}{3} = -8\Ahat(X_d).
+\end{align*}
+核对：$m=1$（二次曲面 $X_2 \iso S^2\times S^2$）时 $\Ahat(X_2)=0,\ \sigma(X_2)=0$；$m=2$（$K3$ 曲面 $X_4$）时 $\Ahat(X_4)=2,\ \sigma(X_4)=-16$。
+
+（3）当 $d=2m \ge 4$（即 $m \ge 2$）时，显然 $\Ahat(X_d) = \frac{m(m^2-1)}{3} \ge 2 > 0$。因 $X_d$ 为紧连通 Spin 流形且 $\Ahat(X_d)\neq 0$，直接应用推论~\ref{cor:ch19-psc-obstruction} 即证 $X_d$ 不允许任何正标量曲率黎曼度规。
+\end{solution}
+
+\begin{solution}[19.6]
+利用纯 \texttt{numpy} 实现截断幂级数乘法与求逆，自动生成 Todd、Hirzebruch $L$ 与 $\Ahat$ 特征幂级数并验证各流形示性数整性：
+
+\begin{pythoncode}
+import numpy as np
+
+# 截断幂级数乘法与求逆 (截断至 x 阶次 deg)
+def poly_mul(a, b, deg):
+    out = np.zeros(deg + 1)
+    for i in range(deg + 1):
+        for j in range(deg + 1 - i):
+            out[i + j] += a[i] * b[j]
+    return out
+
+def poly_inv(a, deg):
+    out = np.zeros(deg + 1)
+    out[0] = 1.0 / a[0]
+    for k in range(1, deg + 1):
+        s = sum(a[j] * out[k - j] for j in range(1, k + 1))
+        out[k] = -s / a[0]
+    return out
+
+deg = 8
+fact = np.ones(deg + 2)
+for k in range(2, deg + 2):
+    fact[k] = fact[k - 1] * k
+
+# Todd, Hirzebruch L, 与 A-hat 特征幂级数
+td_den = np.array([(-1)**k / fact[k+1] for k in range(deg+1)])
+td_s = poly_inv(td_den, deg)
+sh_x = np.array([1.0/fact[k+1] if k % 2 == 0 else 0.0
+                 for k in range(deg + 1)])
+ch_x = np.array([1.0/fact[k] if k % 2 == 0 else 0.0
+                 for k in range(deg + 1)])
+L_s = poly_mul(ch_x, poly_inv(sh_x, deg), deg)
+sh_h = np.array([0.5**k / fact[k+1] if k % 2 == 0 else 0.0
+                 for k in range(deg + 1)])
+Ahat_s = poly_inv(sh_h, deg)
+
+print('td[:5]  =', np.round(td_s[:5], 6))
+print('L[::2]  =', np.round(L_s[:7:2], 6))
+print('A[::2]  =', np.round(Ahat_s[:7:2], 6))
+
+# 验证 CP2n 符号差: 提取 L(h) 的 2n+1 次幂中 2n 阶系数 = 1
+for n in [1, 2, 3]:
+    p = np.zeros(2 * n + 1); p[0] = 1.0
+    for _ in range(2 * n + 1):
+        p = poly_mul(p, L_s[:2*n+1], 2 * n)
+    print(f'sigma(CP^{2*n}) = {p[2*n]:.10f}')
+
+# 验证 CP2 上 O(d) 的 Hirzebruch-Riemann-Roch
+td_cp2 = np.array([1.0, 1.5, 1.0])
+for d in [-2, -1, 0, 1, 2, 3]:
+    ch_od = np.array([1.0, float(d), 0.5 * d**2])
+    chi_hrr = float(np.sum(ch_od * td_cp2[::-1]))
+    chi_ex = (d + 2) * (d + 1) / 2.0
+    print(f'O({d:2d}): HRR={chi_hrr:4.1f}, exact={chi_ex:4.1f}')
+
+# K3 曲面示性数检验 (c1=0, c2=24, p1=-48)
+p1_k3 = -48.0
+print(f'K3: sig={L_s[2]*p1_k3:.1f}, '
+      f'Ahat={Ahat_s[2]*p1_k3:.1f}, chi(O)={24.0/12.0:.1f}')
+\end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{itemize}
+  \item 级数前若干系数输出为 \texttt{td[:5] = [1, 0.5, 0.083333, 0, -0.001389]}（即 $1, \frac{1}{2}, \frac{1}{12}, 0, -\frac{1}{720}$）、\texttt{L[::2] = [1, 0.333333, -0.022222, 0.002116]}（即 $1, \frac{1}{3}, -\frac{1}{45}, \frac{2}{945}$）、\texttt{A[::2] = [1, -0.041667, 0.001215, -0.000032]}（即 $1, -\frac{1}{24}, \frac{7}{5760}, -\frac{31}{967680}$），与 Bernoulli 数解析值完全一致。
+  \item 射影空间符号差输出 \texttt{sigma(CP\^{}2) = 1.0000000000}、\texttt{sigma(CP\^{}4) = 1.0000000000}、\texttt{sigma(CP\^{}6) = 1.0000000000}，说明尽管 $L$-级数分母随维数急剧增大（$3, 45, 945$），在流形切丛上的组合积分总自动归整为精确整数 $1$。
+  \item $\CP^2$ 上 $\OO(d)$（$d=-2,\dots,3$）的 HRR 积分依次输出 $0.0, 0.0, 1.0, 3.0, 6.0, 10.0$，与 $\frac{(d+2)(d+1)}{2}$ 严密吻合；$K3$ 曲面输出 \texttt{sig=-16.0, Ahat=2.0, chi(O)=2.0}，印证了 Rokhlin 整除性与正标量曲率障碍。
+\end{itemize}
+\end{solution}

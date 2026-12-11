@@ -1,0 +1,130 @@
+% _sol_09.tex — 第 9 章《交换代数核心：局部化、准素分解与维数理论》全部 6 道习题的完整参考解答
+\section*{第 9 章}
+
+\begin{solution}[9.1]
+  记 $S^{-1}I = \{a/s \mid a \in I,\ s \in S\}$；由命题~\ref{prop:ch9-exact}(2)，它既是 $A$-模 $I$ 的局部化，也是 $S^{-1}A$ 的理想。
+
+  \textbf{(a)} 若 $a^n \in I$，则 $(a/s)^n = a^n/s^n \in S^{-1}I$，故 $S^{-1}\sqrt I \subseteq \sqrt{S^{-1}I}$。反之设 $(a/s)^n \in S^{-1}I$，即 $a^n/s^n = b/t$，$b \in I$，$t \in S$。由定义~\ref{def:ch9-localization}，有 $u \in S$ 使 $u(ta^n - s^nb) = 0$，于是 $uta^n = us^nb \in I$，从而 $(uta)^n = (ut)^{n-1} \cdot uta^n \in I$，即 $uta \in \sqrt I$。所以 $a/s = uta/(uts) \in S^{-1}\sqrt I$。
+
+  \textbf{(b)} 记 $\mathfrak N = \sqrt 0$ 为 $A$ 的幂零根，$A$ 约化即 $\mathfrak N = 0$。对极大理想 $\fm$ 取 $S = A \setminus \fm$、$I = 0$，由 (a)，$A_\fm$ 的幂零根等于 $\mathfrak N_\fm$。若 $A$ 约化，则 $\mathfrak N_\fm = 0$，每个 $A_\fm$ 约化。反之若每个 $A_\fm$ 约化，则 $A$-模 $\mathfrak N$ 在每个极大理想处的局部化为零，由命题~\ref{prop:ch9-local-property}，$\mathfrak N = 0$。
+
+  \textbf{(c)} 令 $e = (1, 0)$，则 $e^2 = e$，$e(1 - e) = 0$。$A$ 的理想 $J$ 满足 $J = eJ + (1 - e)J$，而 $eJ$ 是 $eA = k \times 0 \cong k$ 的理想，只能是 $0$ 或 $k \times 0$，$(1 - e)J$ 同理。故 $A$ 恰有 $0$、$\fm_1 = 0 \times k$、$\fm_2 = k \times 0$、$A$ 四个理想，极大理想（也是全部素理想）为 $\fm_1, \fm_2$。由于 $e \notin \fm_1$，$e/1$ 在 $A_{\fm_1}$ 中可逆，由 $e(1 - e) = 0$ 得 $(1 - e)/1 = 0$。而 $\fm_1 = (1 - e)A$，故 $\fm_1A_{\fm_1} = 0$，由命题~\ref{prop:ch9-spec-loc}(2)，
+  \[ \begin{aligned} A_{\fm_1} &= A_{\fm_1}/\fm_1A_{\fm_1} = \kappa(\fm_1) \\ &\cong \Frac(A/\fm_1) \cong k. \end{aligned} \]
+  对称地 $A_{\fm_2} \cong k$。两个局部化都是域，但 $(1, 0)(0, 1) = 0$，$A$ 不是整环。几何上 $\Spec A$ 是两个点的不交并，每一点处的局部环都是域；与 (b) 对照，约化性是局部性质，整环性不是。
+\end{solution}
+
+\begin{solution}[9.2]
+  \textbf{(a)} $y^2 - x^3$ 关于 $y$ 首一，对 $y$ 作带余除法，每个 $F \in k[x,y]$ 可写成 $F = (y^2 - x^3)Q + p(x) + yq(x)$。若 $p(x) + yq(x) \in (y^2 - x^3)$，由于 $y^2 - x^3$ 的非零倍式关于 $y$ 的次数至少为 $2$，必有 $p = q = 0$。所以 $A$ 的元素可唯一地写成 $p(\bar x) + \bar y\,q(\bar x)$。$k$-代数同态 $x \mapsto t^2$、$y \mapsto t^3$ 把 $y^2 - x^3$ 映为 $0$，诱导 $\bar\phi \colon A \to k[t]$，其像是由 $t^2, t^3$ 生成的子代数 $k[t^2, t^3]$。又 $\bar\phi(p(\bar x) + \bar y\,q(\bar x)) = p(t^2) + t^3q(t^2)$，前一项只含 $t$ 的偶次幂，后一项只含奇次幂，它为零当且仅当 $p = q = 0$，故 $\bar\phi$ 是单射。于是 $A \cong B := k[t^2, t^3]$；由于 $t^{2a}$ 与 $t^{2a+3}$（$a \ge 0$）恰好取遍 $t^j$（$j \ne 1$），
+  \[ B = k \oplus \bigoplus\nolimits_{j \ge 2} k\,t^j. \]
+
+  \textbf{(b)} $B \subseteq k[t] \subseteq k(t)$，故 $\Frac(B) \subseteq k(t)$；又 $t = t^3/t^2 \in \Frac(B)$，故 $\Frac(B) = k(t)$。$t$ 是首一多项式 $T^2 - t^2 \in B[T]$ 的根，在 $B$ 上整。由 (a) 的分解，$k[t] = B + Bt$ 由 $1, t$ 生成为 $B$-模，由命题~\ref{prop:ch9-integral-criterion}，$k[t]$ 的每个元素在 $B$ 上整。反之若 $\alpha \in k(t)$ 在 $B$ 上整，同一个首一方程说明 $\alpha$ 在 $k[t]$ 上整，而唯一分解整环 $k[t]$ 是正规的（例~\ref{ex:ch9-integral-closure}(1)），故 $\alpha \in k[t]$。所以 $B$ 在 $\Frac(B)$ 中的整闭包是 $k[t]$。因 $t \notin B$，$A$ 不是正规整环；$t \mapsto (t^2, t^3)$ 是尖点曲线的正规化。
+\end{solution}
+
+\begin{solution}[9.3]
+  记 $A = k[x,y,z]$。展开得 $I = (x^2, xy, xz, yz)$。
+
+  \textbf{第一步：$(x, y) \cap (x, z) = (x, yz)$。} 每个 $f \in A$ 可唯一写成 $f = xg + h$，$g \in A$，$h = f(0, y, z) \in k[y,z]$。$(x, y)$ 是同态 $A \to k[z]$（$x, y \mapsto 0$）的核，故 $f \in (x, y)$ 当且仅当 $h(0, z) = 0$，即 $y \mid h$；同理 $f \in (x, z)$ 当且仅当 $z \mid h$。在唯一分解整环 $k[y,z]$ 中，两者合起来等价于 $yz \mid h$，即 $f \in (x, yz)$。
+
+  \textbf{第二步：$(x, yz) \cap \fm^2 = I$。} 由第一步，$(x, yz)$ 的元素可写成 $f = xg + yzh$，$h \in k[y,z]$。$f \in \fm^2$ 当且仅当 $f$ 没有常数项与一次项；$yzh$ 没有次数低于 $2$ 的项，$xg$ 的一次部分是 $g(0)x$，故 $f \in \fm^2$ 当且仅当 $g \in \fm$。于是 $(x, yz) \cap \fm^2 = x\fm + yz\,k[y,z] \subseteq I$；反包含由 $I \subseteq (x, yz)$ 与 $I \subseteq \fm^2$ 得到。所以 $I = (x, y) \cap (x, z) \cap \fm^2$。
+
+  \textbf{第三步：极小性。} $(x, y)$、$(x, z)$ 是素理想（商环为 $k[z]$、$k[y]$），从而是准素的；$\fm^2$ 由引理~\ref{lem:ch9-primary-facts}(1) 是 $\fm$-准素的。三个根 $(x, y)$、$(x, z)$、$\fm$ 两两不同。没有一个分支包含其余两个之交：$z^2 \in (x, z) \cap \fm^2$ 而 $z^2 \notin (x, y)$；$y^2 \in (x, y) \cap \fm^2$ 而 $y^2 \notin (x, z)$；$x \in (x, y) \cap (x, z)$ 而 $x \notin \fm^2$。故分解是极小的。
+
+  \textbf{第四步：相伴素理想。} 由定理~\ref{thm:ch9-first-uniqueness}，$\Ass(A/I) = \{(x, y), (x, z), \fm\}$。$(x, y)$ 与 $(x, z)$ 互不包含，是含 $I$ 的极小素理想，即孤立素理想；$\fm$ 包含二者，是嵌入素理想。为求实现它们的元素，用 $(I : b) = ((x, y) : b) \cap ((x, z) : b) \cap (\fm^2 : b)$，并注意：素理想 $\fp$ 与 $b \notin \fp$ 有 $(\fp : b) = \fp$；$b$ 为一个变量时 $(\fm^2 : b) = \fm$（$f(0) \ne 0$ 时 $fb$ 含一次项 $f(0)b$）。于是
+  \[ \begin{aligned} (I : z) &= (x, y) \cap A \cap \fm = (x, y), \\ (I : y) &= A \cap (x, z) \cap \fm = (x, z), \\ (I : x) &= A \cap A \cap \fm = \fm. \end{aligned} \]
+  几何上，$V(I)$ 是 $y$ 轴与 $z$ 轴之并；$\bar x$ 在两条轴上都取零值，但 $\bar x \ne 0$ 且 $\fm\bar x = 0$，这就是原点处的嵌入点。与例~\ref{ex:ch9-embedded} 一样，嵌入分支不唯一：对 $f = xg + yzh$，模去 $(y, z)$ 可知 $f \in (x^2, y, z)$ 同样当且仅当 $g \in \fm$，故又有极小准素分解 $I = (x, y) \cap (x, z) \cap (x^2, y, z)$。
+\end{solution}
+
+\begin{solution}[9.4]
+  由习题~9.2，把 $A$ 等同于 $B = k[t^2, t^3] = k \oplus \bigoplus_{j \ge 2} kt^j$，此时 $\fm = (t^2, t^3)B$。
+
+  \textbf{(a)} $k[t]$ 是有限 $B$-模（习题~9.2(b)），从而在 $B$ 上整。由命题~\ref{prop:ch9-integral-dim} 与定理~\ref{thm:ch9-dim-poly}，$\dim A = \dim k[t] = 1$。由定义~\ref{def:ch9-krull-dim} 后的说明，$\dim R = \htt\fm \le \dim A = 1$；而 $A$ 是整环且 $\fm \ne 0$，$0 \subsetneq \fm$ 是素理想链，故 $\dim R = 1$。
+
+  \textbf{(b)} 先证：对 $n \ge 1$ 有 $\fm^n = \bigoplus_{j \ge 2n} kt^j$。$\fm^n$ 作为理想由 $t^{2a+3b}$（$a + b = n$），即 $t^{2n}, t^{2n+1}, \dots, t^{3n}$ 生成，作为 $k$-线性空间由它们与 $B$ 的基元 $t^i$（$i = 0$ 或 $i \ge 2$）之积张成，这些积的指数都不小于 $2n$。反之，$2n \le j \le 3n$ 时 $t^j$ 是生成元；$j > 3n$ 时 $j - 2n > n \ge 1$，故 $t^{j-2n} \in B$，$t^j = t^{2n} \cdot t^{j-2n} \in \fm^n$。特别地 $B/\fm \cong k$，$\fm$ 是极大理想，$\kappa = k$；且 $\fm^n/\fm^{n+1}$ 以 $t^{2n}, t^{2n+1}$ 的像为基，维数为 $2$。
+
+  再把这些量移到 $R$ 上。若 $A$-模 $M$ 满足 $\fm^nM = 0$，则 $s \notin \fm$ 在 $A/\fm^n$ 中是单位（$A/\fm^n$ 只有一个素理想 $\fm/\fm^n$，见引理~\ref{lem:ch9-primary-facts}(1) 的证明），从而在 $M$ 上可逆，$M \to M_\fm$ 是同构。由局部化的正合性，$\fm^iR/\fm^{i+1}R \cong \fm^i/\fm^{i+1}$，$R/\fm^nR \cong A/\fm^n$。$R/\fm^nR$ 有滤过 $\fm^iR/\fm^nR$（$0 \le i \le n$），各因子是 $\kappa$-线性空间，长度等于维数，故对 $n \ge 1$，
+  \[ \begin{aligned} \ell_R(R/\fm^nR) &= \sum\nolimits_{i=0}^{n-1} \dim_k \fm^i/\fm^{i+1} \\ &= 1 + 2(n - 1) = 2n - 1. \end{aligned} \]
+  这是一次多项式，首项 $2n = e\,n^1/1!$ 给出 $e(R) = 2$；$d(R) = 1$ 与 (a) 及定理~\ref{thm:ch9-dimension-theorem} 一致。
+
+  \textbf{(c)} $\dim_\kappa \fm R/\fm^2R = 2 > 1 = \dim R$，由推论~\ref{cor:ch9-embdim}，$R$ 不是正则局部环。由例~\ref{ex:ch9-multiplicity}(2)，结点的局部环 $B' = k[x,y]_{(x,y)}/(y^2 - x^2 - x^3)$ 满足 $\ell(B'/\fm^nB') = 2n - 1$，与 $R$ 的 Hilbert--Samuel 函数完全相同，因而维数、重数与嵌入维数 $\chi(2) - \chi(1) = 2$ 都相同。
+
+  完备化则不同。令 $C = \{\sum_j c_jt^j \in k[[t]] \mid c_1 = 0\}$（即 $k[[t^2, t^3]]$），它是 $k[[t]]$ 的子环：乘积中 $t$ 的系数为 $a_0b_1 + a_1b_0 = 0$。由 (b)，$B/\fm^n \to k[t]/(t^{2n})$ 是单射，$C/(C \cap t^{2n}k[[t]]) \to k[[t]]/(t^{2n}) = k[t]/(t^{2n})$ 也是单射，二者的像都以 $t^j$（$j < 2n$，$j \ne 1$）为基，且对 $n$ 相容。幂级数由其各阶截断唯一确定，任一相容的截断族也来自一个幂级数，故
+  \[ \begin{aligned} \widehat R &= \varprojlim\nolimits_n R/\fm^nR \cong \varprojlim\nolimits_n B/\fm^n \\ &\cong \varprojlim\nolimits_n C/(C \cap t^{2n}k[[t]]) \cong C, \end{aligned} \]
+  它是整环 $k[[t]]$ 的子环，因而是整环。对结点（$\Char k \ne 2$），例~\ref{ex:ch9-node-completion} 给出 $\widehat{B'} \cong k[[x,y]]/((y - xu)(y + xu))$，其中 $y \pm xu$ 的阶为 $1$，不属于由阶为 $2$ 的元素生成的理想，故 $\widehat{B'}$ 不是整环。所以 Hilbert--Samuel 函数不能区分尖点与结点：尖点在形式邻域中只有一个分支，结点有两个。二者的切锥也不同：由例~\ref{ex:ch9-multiplicity}(2) 的论证，$\gr_\fm(R) \cong k[x,y]/(y^2)$ 是一条二重直线，而结点的切锥 $k[x,y]/(y^2 - x^2)$ 是两条不同的直线，两者的 Hilbert 函数都是 $1, 2, 2, \dots$。
+\end{solution}
+
+\begin{solution}[9.5]
+  先说明两条初等事实（$A$ 为整环）。(i) 唯一分解整环中不可约元是素元：设 $\pi \mid bc$，$bc = \pi q$；$b, c$ 中有零或单位时结论显然，否则 $q \neq 0$，把 $b, c$ 写成不可约元之积，$q$ 写成单位与不可约元之积（$q$ 为单位时不可约因子个数为零），由唯一性，$\pi$ 与 $b$ 或 $c$ 的某个不可约因子相伴。(ii) 若 $A$ 的每个非零非单位元都是不可约元之积，且不可约元都是素元，则 $A$ 是唯一分解整环：设 $\pi_1\cdots\pi_r = u\rho_1\cdots\rho_s$（$u$ 为单位，$\pi_i, \rho_j$ 不可约），素元 $\pi_1$ 不整除单位 $u$，故整除某个 $\rho_j$（特别地 $s \ge 1$），由 $\rho_j$ 不可约得 $\rho_j = v\pi_1$，$v$ 为单位；在整环中消去 $\pi_1$，对 $r$ 归纳即得 $r = s$ 且因子在相伴与重排意义下一致（$r = 0$ 时右端为单位，故 $s = 0$）。
+
+  \textbf{必要性。} 设 $A$ 是唯一分解整环，$\fp$ 是高度为 $1$ 的素理想。取 $0 \ne a \in \fp$，$a$ 不是单位，写成不可约元之积；$\fp$ 是素理想，故某个不可约因子 $\pi \in \fp$。由 (i)，$(\pi)$ 是非零素理想，$0 \subsetneq (\pi) \subseteq \fp$。若 $(\pi) \ne \fp$，则 $0 \subsetneq (\pi) \subsetneq \fp$ 是长为 $2$ 的链，与 $\htt\fp = 1$ 矛盾。故 $\fp = (\pi)$。这一方向不需要 Noether 条件。
+
+  \textbf{充分性，第一步：分解的存在。} 假设非零非单位且不能写成不可约元之积的元素存在。由定义~\ref{def:ch9-noetherian}(c)，这些元素生成的主理想之集有极大元 $(a)$。$a$ 不是不可约元，故 $a = bc$，$b, c$ 非零且都不是单位。若 $(a) = (b)$，则 $b = ad = bcd$，消去 $b$ 得 $cd = 1$，与 $c$ 不是单位矛盾；故 $(a) \subsetneq (b)$，同理 $(a) \subsetneq (c)$。由极大性，$b, c$ 都是不可约元之积，从而 $a$ 也是，矛盾。
+
+  \textbf{充分性，第二步：不可约元是素元。} 设 $a$ 不可约，则 $(a)$ 是非零真理想。由定理~\ref{thm:ch9-lasker} 与定理~\ref{thm:ch9-first-uniqueness} 后的说明，存在含 $(a)$ 的极小素理想 $\fp$。由 Krull 主理想定理（定理~\ref{thm:ch9-pit}(1)），$\htt\fp \le 1$；又 $A$ 是整环，$0 \subsetneq \fp$ 是素理想链，故 $\htt\fp = 1$。由假设 $\fp = (\pi)$。由 $a \in (\pi)$ 写 $a = \pi c$；$\pi$ 不是单位，$a$ 不可约，故 $c$ 是单位，$(a) = (\pi) = \fp$ 是素理想，即 $a$ 是素元。由第一、二步与 (ii)，$A$ 是唯一分解整环。
+
+  \textbf{例。} 设 $A = \Z[\sqrt{-5}] \cong \Z[s]/(s^2 + 5)$，$\fp = (2, 1 + \sqrt{-5})$。因 $s^2 + 1 = (s + 1)^2$ 于 $\F_2[s]$，$A/\fp \cong \F_2[s]/(s + 1) \cong \F_2$，$\fp$ 是非零极大理想；$A$ 在 $\Z$ 上整，由命题~\ref{prop:ch9-integral-dim}，$\dim A = 1$，故 $\htt\fp = 1$。若 $\fp = (\alpha)$，则范数 $N(\alpha) = a^2 + 5b^2$ 整除 $N(2) = 4$ 与 $N(1 + \sqrt{-5}) = 6$，从而整除 $2$；$N(\alpha) = 1$ 使 $\alpha = \pm 1$，$N(\alpha) = 2$ 无整数解，均矛盾。所以 $A$ 不是唯一分解整环；具体地，$2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5})$ 中四个因子的范数为 $4, 9, 6, 6$，而范数为 $2$ 或 $3$ 的元素不存在，故它们都不可约，且 $2$ 与 $1 \pm \sqrt{-5}$ 不相伴。$A$ 是正规的（例~\ref{ex:ch9-integral-closure}(2)），可见正规性不保证唯一分解；对 Dedekind 整环，这一障碍由理想类群 $\Cl(A)$ 度量，$A$ 是唯一分解整环当且仅当 $\Cl(A) = 0$（见第~11 章）。
+\end{solution}
+
+\begin{solution}[9.6]
+  在第~\ref{sec:ch9-mirror} 节脚本的基础上固定 $S = \Q[x,y,z,w]$ 与 grevlex 序，并增加两个函数：\texttt{intersect} 用消元公式 $I \cap J = (sI + (1 - s)J) \cap S$（在 $S[s]$ 中取 lex 序消去 $s$，见第~19 章）计算理想之交；\texttt{quotient} 由 $(I : f) = f^{-1}(I \cap (f))$ 计算理想商。作为对照，脚本还处理 $I_3 = (x, y)(x, z) = (x^2, xy, xz, yz)$，即习题~9.3 的理想在 $S$ 中的扩张。
+\begin{pythoncode}
+from itertools import combinations_with_replacement
+from sympy import symbols, groebner, Poly, interpolate, factorial, expand, cancel
+
+x, y, z, w, s = symbols('x y z w s')
+T = symbols('t')
+gens = (x, y, z, w)
+
+def standard_count(lms, t):
+    # 次数为 t 且不被任何首单项式整除的单项式个数
+    count = 0
+    for c in combinations_with_replacement(range(4), t):
+        e = [c.count(i) for i in range(4)]
+        if not any(all(e[i] >= m[i] for i in range(4)) for m in lms):
+            count += 1
+    return count
+
+def report(name, F, tmax=12):
+    G = groebner(F, *gens, order='grevlex')
+    lms = [Poly(g, *gens).monoms(order='grevlex')[0] for g in G.exprs]
+    hf = [standard_count(lms, t) for t in range(tmax + 1)]
+    P = expand(interpolate([(t, hf[t]) for t in range(tmax - 3, tmax + 1)], T))
+    d = Poly(P, T).degree()
+    t0 = min(u for u in range(tmax + 1)
+             if all(P.subs(T, v) == hf[v] for v in range(u, tmax + 1)))
+    e = Poly(P, T).LC() * factorial(d)
+    print(name, " GB:", G.exprs)
+    print("  H(t), t=0..12:", hf)
+    print(f"  P(t) = {P} for t >= {t0}; Krull dim = {d + 1}, "
+          f"degree = {e}, g = {1 - P.subs(T, 0)}")
+
+report("I1", [x*z, x*w, y*z, y*w])
+report("I2", [w, x*z - y**2])
+report("I3", [x**2, x*y, x*z, y*z])
+
+def intersect(I, J):
+    # 消元：I 与 J 之交 = (s I + (1 - s) J) 与 Q[x,y,z,w] 之交
+    G = groebner([s*f for f in I] + [(1 - s)*g for g in J],
+                 s, *gens, order='lex')
+    return [g for g in G.exprs if not g.has(s)]
+
+def quotient(I, f):
+    # 理想商 (I : f) = (I 与 (f) 之交) 除以 f
+    return [cancel(g / f) for g in intersect(I, [f])]
+
+I1 = [x*z, x*w, y*z, y*w]
+I3 = [x**2, x*y, x*z, y*z]
+print("(x,y) cap (z,w) =", intersect([x, y], [z, w]))
+print("(I1 : z) =", quotient(I1, z), " (I1 : x) =", quotient(I1, x))
+print("(I3 : z) =", quotient(I3, z), " (I3 : y) =", quotient(I3, y),
+      " (I3 : x) =", quotient(I3, x))
+\end{pythoncode}
+  \textbf{运行结果}：$I_1$ 的 Gröbner 基为 \texttt{[x*z, y*z, w*x, w*y]}，Hilbert 函数 \texttt{[1, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26]}，输出 \texttt{P(t) = 2*t + 2 for t >= 1; Krull dim = 2, degree = 2, g = -1}。$I_2$ 的 Gröbner 基为 \texttt{[-x*z + y**2, w]}，Hilbert 函数 \texttt{[1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25]}，输出 \texttt{P(t) = 2*t + 1 for t >= 0; Krull dim = 2, degree = 2, g = 0}。$I_3$ 的 Gröbner 基是其单项式生成元本身，Hilbert 函数与 $I_1$ 完全相同，输出的多项式一行也与 $I_1$ 的完全一致。最后三行为 \texttt{(x,y) cap (z,w) = [x*z, w*x, y*z, w*y]}；\texttt{(I1 : z) = [x, y]}、\texttt{(I1 : x) = [z, w]}；\texttt{(I3 : z) = [x, y]}、\texttt{(I3 : y) = [x, z]}、\texttt{(I3 : x) = [x, y, z]}。
+
+  \textbf{(a)} 输出可以手算核对。$I_1$ 是单项式理想，$t \ge 1$ 次标准单项式是只含 $x, y$ 或只含 $z, w$ 的单项式，共 $2(t + 1)$ 个。grevlex 序下 $y^2 > xz$，$I_2$ 的首单项式为 $y^2$ 与 $w$，$t$ 次标准单项式为 $x^az^c$（$t + 1$ 个）与 $x^ayz^c$（$t$ 个），共 $2t + 1$ 个。
+
+  \textbf{(b)} 两者的 Hilbert 多项式都是一次的，首项系数都是 $2$：$S/I_1$ 与 $S/I_2$ 的 Krull 维数都是 $2$，对应的射影曲线维数都是 $1$、次数都是 $2$。维数也可直接核对：$S/I_1$ 的极小素理想为 $(x, y)$、$(z, w)$，维数为 $\max\{2, 2\} = 2$（同例~\ref{ex:ch9-dimension}(2)）；$S/I_2 \cong \Q[x,y,z]/(xz - y^2)$ 的维数为 $2$（例~\ref{ex:ch9-dimension}(1)）。常数项不同。按 $P(t) = et + 1 - g$，平面二次曲线有 $g = 0$，与平面曲线公式 $g = (e - 1)(e - 2)/2$ 一致；它是 $\PP^1$ 在 $[u : v] \mapsto [u^2 : uv : v^2 : 0]$ 下的像，$t$ 次部分对应 $u, v$ 的 $2t$ 次单项式，共 $2t + 1$ 个。两条异面直线有 $g = -1$：在次数 $t \ge 1$ 处，$(S/I_1)_t \to (S/(x, y))_t \oplus (S/(z, w))_t$ 是单射（$I_1$ 是两者之交），两端维数同为 $2t + 2$，故为同构，$P_1(t) = (t + 1) + (t + 1)$，常数项 $2$ 来自两个连通分支各贡献的 $1$。两条异面直线不在同一平面内（平面内两条直线必相交），平面曲线公式对它不适用；这里 $g = -1 < 0$：算术亏格可以为负，对不连通的曲线它不再能解释为某个连通曲面的拓扑亏格。
+
+  \textbf{(c)} $(x, y)$ 与 $(z, w)$ 是素理想（商环为 $\Q[z,w]$ 与 $\Q[x,y]$），互不包含，脚本验证了 $I_1 = (x, y) \cap (z, w)$，所以这是极小准素分解。由定理~\ref{thm:ch9-first-uniqueness}，$\Ass(S/I_1) = \{(x, y), (z, w)\}$；两者都是含 $I_1$ 的极小素理想，故 $I_1$ 没有嵌入素理想。输出中的 $(I_1 : z) = (x, y)$ 与 $(I_1 : x) = (z, w)$ 说明它们分别是 $\bar z$ 与 $\bar x$ 的零化子。
+
+  对照 $I_3$：输出 $(I_3 : x) = (x, y, z)$ 正是习题~9.3 中的嵌入素理想，此处对应交点 $[0 : 0 : 0 : 1]$。两条相交直线的约化理想 $(x, yz)$ 给出 $S/(x, yz) \cong \Q[y,z,w]/(yz)$，Hilbert 函数为 $2t + 1$；$I_3$ 在每个次数 $t \ge 1$ 处多出一维，由 $xw^{t-1}$ 张成，嵌入点恰好补足常数项的差额。再看 $\lambda \in \Q$，$\lambda \ne 0$ 时的线性自同构 $x \mapsto x$、$y \mapsto y$、$z \mapsto x - \lambda w$、$w \mapsto z$：它把 $I_1$ 变为异面直线 $\{x = y = 0\}$ 与 $\{x = \lambda w,\ z = 0\}$ 的理想 $(x(x - \lambda w), xz, y(x - \lambda w), yz)$，Hilbert 函数不变；令 $\lambda = 0$，生成元恰好变为 $I_3$ 的生成元，而 Hilbert 函数仍不变。所以两条异面直线靠拢到相交时，保持 Hilbert 多项式 $2t + 2$ 的是带嵌入点的 $I_3$，而不是约化的 $(x, yz)$。
+\end{solution}

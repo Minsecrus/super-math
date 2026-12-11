@@ -1,0 +1,187 @@
+% _sol_18.tex — 第 18 章《椭圆曲线、模形式与 Langlands 纲领鸟瞰》全部 6 道习题的参考解答
+\section*{第 18 章}
+
+\begin{solution}[18.1]
+  \textbf{(a)} 这里 $a = 4$，$b = 0$，$4a^3 + 27b^2 = 256 = 2^8$，故 $\Delta = -16 \cdot 256 = -2^{12}$。由定理~\ref{thm:ch18-short-weierstrass}(1)，$j(E) = 1728 \cdot 256/256 = 1728$。奇素数不整除 $\Delta$，$E$ 在每个奇素数处有好约化。该模型模 $2$ 约化为尖点三次曲线 $y^2 = x^3$；还要说明不存在 $2$ 进判别式更小的整模型。与定理~\ref{thm:ch18-short-weierstrass}(2) 的证明相同（比较 $L(2O)$ 与 $L(3O)$），$E$ 到另一 Weierstrass 模型的保持 $O$ 的同构形如 $x = u^2x' + r$，$y = u^3y' + u^2sx' + t$。代入 $y^2 = x^3 + 4x$ 并除以 $u^6$，得
+  \[
+    \begin{aligned}
+      y'^2 &+ \tfrac{2s}{u}x'y' + \tfrac{2t}{u^3}y' = x'^3 + \tfrac{3r - s^2}{u^2}x'^2 \\
+      &+ \tfrac{3r^2 + 4 - 2st}{u^4}x' + \tfrac{r^3 + 4r - t^2}{u^6},
+    \end{aligned}
+  \]
+  新判别式为 $u^{-12}\Delta$。记 $\Z_{(2)}$ 为分母是奇数的有理数构成的环。设新系数都属于 $\Z_{(2)}$ 且 $v_2(u^{-12}\Delta) = 0$，则 $u = 2\varepsilon$，$\varepsilon \in \Z_{(2)}^\times$。$x'y'$ 的系数 $s/\varepsilon$ 给出 $s \in \Z_{(2)}$；$x'^2$ 的系数给出 $3r \equiv s^2 \pmod{4\Z_{(2)}}$，特别地 $r \in \Z_{(2)}$；$y'$ 的系数 $t/(4\varepsilon^3)$ 给出 $t \in 4\Z_{(2)}$，于是 $2st \in 8\Z_{(2)}$。$x'$ 的系数给出 $3r^2 + 4 \equiv 0 \pmod 8$，即 $r^2 \equiv 4 \pmod 8$，故 $v_2(r) = 1$，$3r \equiv 2 \pmod 4$。但 $s^2 \equiv 0$ 或 $1 \pmod 4$，与 $3r \equiv s^2$ 矛盾。所以该模型在 $2$ 处极小，$E$ 的坏约化素数恰为 $2$，约化类型为加性。
+
+  \textbf{(b)} $D = 4a^3 + 27b^2 = 256$。由定理~\ref{thm:ch18-nagell-lutz}，挠点 $P \ne O$ 满足 $x, y \in \Z$，且 $y = 0$ 或 $y^2 \mid 256$。$y = 0$ 时 $x(x^2 + 4) = 0$，只有 $x = 0$。$y \ne 0$ 时 $x^3 + 4x = y^2 \in \{1, 4, 16, 64, 256\}$，由 $x^3 + 4x > 0$ 得 $x \ge 1$，由 $x^3 + 4x \le 256$ 得 $x \le 6$；$x = 1, \dots, 6$ 时 $x^3 + 4x$ 依次为 $5, 16, 39, 80, 145, 240$，只有 $x = 2$ 给出候选点 $(2, \pm 4)$。$(0, 0)$ 处切线竖直，阶为 $2$。对 $P = (2, 4)$，由~\eqref{eq:ch18-addition}，$\lambda = (3 \cdot 4 + 4)/8 = 2$，$x(2P) = 4 - 4 = 0$，$y(2P) = 2(2 - 0) - 4 = 0$，即 $2P = (0, 0)$，故 $P$ 与 $-P = (2, -4)$ 的阶都是 $4$。因此
+  \[
+    E(\Q)_{\mathrm{tors}} = \{O, (0, 0), (2, 4), (2, -4)\} \cong \Z/4,
+  \]
+  由 $(2, 4)$ 生成。
+
+  \textbf{(c)} 模 $3$：$\tilde E\colon y^2 = x^3 + x$，$x = 0, 1, 2$ 时右边为 $0, 2, 1$，$\F_3$ 中的平方为 $0, 1$，仿射点为 $(0, 0)$、$(2, \pm 1)$，故 $\#\tilde E(\F_3) = 4$。模 $5$：$\tilde E\colon y^2 = x^3 - x$，$x = 0, \dots, 4$ 时右边为 $0, 0, 1, 4, 0$，$\F_5$ 中的平方为 $0, 1, 4$，仿射点为 $(0, 0)$、$(1, 0)$、$(4, 0)$、$(2, \pm 1)$、$(3, \pm 2)$，故 $\#\tilde E(\F_5) = 8$。$3$ 与 $5$ 是好约化素数且 $\ge 3$，由第~\ref{sec:ch18-rational-points} 小节，约化映射在 $E(\Q)_{\mathrm{tors}}$ 上单射，于是 $\#E(\Q)_{\mathrm{tors}}$ 整除 $\gcd(4, 8) = 4$。(b) 中已找到 $4$ 个挠点，二者一致；模 $3$ 时四个挠点的像 $O$、$(0, 0)$、$(2, \pm 1)$ 恰是 $\tilde E(\F_3)$ 的全部点。
+\end{solution}
+
+\begin{solution}[18.2]
+  \textbf{(a)} 由推论~\ref{cor:ch18-dimension}(3)，$\dim M_8 = \lfloor 8/12\rfloor + 1 = 1$。$E_4^2$ 与 $E_8$ 都属于 $M_8$，常数项都是 $1$，故 $E_4^2 = E_8$。由定理~\ref{thm:ch18-eisenstein}，$E_8 = 1 + C\sum_{n \ge 1}\sigma_7(n)q^n$，$C = -16/B_8 = 480$（$B_8 = -\frac1{30}$）；也可以不用 $B_8$：比较 $q$ 的系数，左边为 $2 \cdot 240 = 480$，右边为 $C\sigma_7(1) = C$。另一方面
+  \[
+    E_4^2 = 1 + 480\sum_{n \ge 1}\sigma_3(n)q^n + 240^2\sum_{n \ge 2}\Bigl(\sum_{m=1}^{n-1}\sigma_3(m)\sigma_3(n - m)\Bigr)q^n .
+  \]
+  比较 $q^n$（$n \ge 1$）的系数并除以 $480$，由 $240^2/480 = 120$ 得所求恒等式（$n = 1$ 时内层和为空，恒等式为 $1 = 1$）。
+
+  \textbf{(b)} $E_{12}$ 与 $E_6^2$ 属于 $M_{12}$，常数项都是 $1$，故 $E_{12} - E_6^2 \in S_{12}$。由推论~\ref{cor:ch18-dimension}(2)，$S_{12} = \Delta M_0 = \C\Delta$，写 $E_{12} - E_6^2 = c\Delta$。比较 $q$ 的系数：$E_6^2$ 的 $q$ 系数为 $2 \cdot (-504) = -1008$，$\Delta$ 的为 $\tau(1) = 1$，故
+  \[
+    c = \frac{65520}{691} + 1008 = \frac{65520 + 1008 \cdot 691}{691}.
+  \]
+  记 $E_6^2 = \sum e(n)q^n$，$e(n) \in \Z$。比较 $q^n$ 的系数并乘以 $691$：
+  \[
+    65520\,\sigma_{11}(n) - 691\,e(n) = (65520 + 1008 \cdot 691)\,\tau(n).
+  \]
+  由定理~\ref{thm:ch18-jacobi-product}，$\tau(n) \in \Z$。模 $691$ 得 $65520\bigl(\sigma_{11}(n) - \tau(n)\bigr) \equiv 0 \pmod{691}$。$691$ 是素数（不被不超过 $\sqrt{691} < 27$ 的素数整除），而 $65520 = 2^4 \cdot 3^2 \cdot 5 \cdot 7 \cdot 13$ 与 $691$ 互素，故 $\tau(n) \equiv \sigma_{11}(n) \pmod{691}$。例如 $\sigma_{11}(2) - \tau(2) = 2049 + 24 = 3 \cdot 691$。
+\end{solution}
+
+\begin{solution}[18.3]
+  \textbf{(a)} $\gamma = \bigl(\begin{smallmatrix} a & b\\ c & d\end{smallmatrix}\bigr) \in \SL_2(\Z)$ 的第二行满足 $\gcd(c, d) = 1$，故 $(c, d) \bmod p \ne (0, 0)$，$[c : d] \in \PP^1(\F_p)$ 有定义。对 $\gamma'$（第二行 $(c', d')$），直接相乘得
+  \[
+    \gamma'\gamma^{-1} = \begin{pmatrix} a' & b'\\ c' & d'\end{pmatrix}\begin{pmatrix} d & -b\\ -c & a\end{pmatrix},\quad (\gamma'\gamma^{-1})_{21} = c'd - d'c .
+  \]
+  于是 $\Gamma_0(p)\gamma' = \Gamma_0(p)\gamma$ 当且仅当 $c'd - d'c \equiv 0 \pmod p$，即 $\F_p^2$ 中的非零向量 $(c', d')$ 与 $(c, d)$ 成比例，即 $[c' : d'] = [c : d]$。所以 $\Gamma_0(p)\gamma \mapsto [c : d]$ 是从右陪集集合到 $\PP^1(\F_p)$ 的单射。$I$ 的第二行给出 $[0 : 1]$；$ST^j = \bigl(\begin{smallmatrix} 0 & -1\\ 1 & j\end{smallmatrix}\bigr)$ 的第二行给出 $[1 : j]$。$\PP^1(\F_p) = \{[0 : 1]\} \cup \{[1 : j] : j \in \F_p\}$ 共 $p + 1$ 个点，都被取到，故该映射是双射，$[\SL_2(\Z) : \Gamma_0(p)] = p + 1$，$I$ 与 $ST^j$（$0 \le j < p$）是一组右陪集代表元。
+
+  \textbf{(b)} 对既约分数 $a/c$（$\infty = 1/0$），取 $b, d$ 使 $ad - bc = 1$，则 $\gamma = \bigl(\begin{smallmatrix} a & b\\ c & d\end{smallmatrix}\bigr)$ 满足 $\gamma\infty = a/c$，故 $\SL_2(\Z)$ 在 $\PP^1(\Q)$ 上传递。$\infty$ 的稳定子为 $\Gamma_\infty = \{\pm T^n : n \in \Z\}$。因此 $\gamma\infty \mapsto \Gamma_0(p)\gamma\Gamma_\infty$ 是 $\Gamma_0(p)$ 的尖点集合到双陪集集合的双射，即尖点对应于 $\Gamma_\infty$ 在 $\Gamma_0(p)\backslash\SL_2(\Z) \cong \PP^1(\F_p)$ 上右乘作用的轨道。右乘 $T^n$ 把第二行 $(c, d)$ 变为 $(c, nc + d)$，右乘 $-I$ 不改变 $[c : d]$。于是 $[0 : 1]$ 自成一个轨道，而 $[1 : j] \mapsto [1 : j + n]$ 说明其余 $p$ 个点构成一个轨道。轨道恰有两个，分别含 $I$ 与 $S$（$S$ 的第二行为 $(1, 0)$），对应尖点 $I\infty = \infty$ 与 $S\infty = 0$。具体地，既约分数 $a/c$ 与 $\infty$ 等价当且仅当 $p \mid c$，否则与 $0$ 等价。
+
+  宽度：对 $\infty$ 取 $\alpha = I$，$T \in \Gamma_0(p)$，宽度为 $1$。对 $0$ 取 $\alpha = S$，
+  \[
+    S\begin{pmatrix} 1 & h\\ 0 & 1\end{pmatrix}S^{-1} = \begin{pmatrix} 1 & 0\\ -h & 1\end{pmatrix},
+  \]
+  它（或其负元）属于 $\Gamma_0(p)$ 当且仅当 $p \mid h$，宽度为 $p$。宽度与 $\alpha$ 的选取无关：另一选择形如 $\alpha' = g\alpha(\pm T^m)$，$g \in \Gamma_0(p)$，此时 $\alpha'^{-1}\Gamma_0(p)\alpha' = T^{-m}(\alpha^{-1}\Gamma_0(p)\alpha)T^m$，而 $T^m$ 与 $T^h$ 交换。宽度之和 $1 + p$ 等于指数。一般地，$\Gamma_\infty$ 中稳定陪集 $\Gamma_0(p)\alpha$ 的子群是 $\Gamma_\infty \cap \alpha^{-1}\Gamma_0(p)\alpha$，它由 $\pm I$ 与 $T^h$ 生成（$h$ 为宽度），所以轨道长度等于宽度，各轨道长度之和就是陪集个数；本题两个轨道的长度 $1$ 与 $p$ 正是上面算出的宽度。
+\end{solution}
+
+\begin{solution}[18.4]
+  \textbf{(a)} $\Delta$ 在 $\mathfrak{H}$ 上无零点（推论~\ref{cor:ch18-dimension}(2)），$E_4^3$ 与 $\Delta$ 都是权 $12$，故 $j = E_4^3/\Delta$ 是 $\mathfrak{H}$ 上 $\SL_2(\Z)$-不变的全纯函数，在轨道上有定义。固定 $\lambda \in \C$，令 $f_\lambda = E_4^3 - \lambda\Delta \in M_{12}$。其常数项为 $1$，故 $f_\lambda \ne 0$ 且 $v_\infty(f_\lambda) = 0$。由定理~\ref{thm:ch18-valence}，
+  \[
+    \tfrac12 v_i(f_\lambda) + \tfrac13 v_\rho(f_\lambda) + \sideset{}{^*}\sum_{p} v_p(f_\lambda) = 1 .
+  \]
+  在非负整数中，$\frac{n}{2} + \frac{m}{3} + s = 1$ 只有三组解：$(n, m, s) = (0, 0, 1)$、$(2, 0, 0)$、$(0, 3, 0)$（$n = 1$ 时需 $\frac m3 + s = \frac12$，$m \in \{1, 2\}$ 时需 $\frac n2 + s \in \{\frac23, \frac13\}$，均不可能）。三种情形下 $f_\lambda$ 都恰在一个轨道上为零：$i$、$\rho$ 以外的某个轨道上的单零点，或 $i$ 处的二重零点，或 $\rho$ 处的三重零点。由 $f_\lambda = \Delta\,(j - \lambda)$ 与 $\Delta \ne 0$，$f_\lambda(z) = 0$ 当且仅当 $j(z) = \lambda$。所以每个 $\lambda$ 恰有一个轨道上 $j = \lambda$，$j\colon \SL_2(\Z)\backslash\mathfrak{H} \to \C$ 是双射。
+
+  \textbf{(b)} 由 $E_6(-1/z) = z^6E_6(z)$ 取 $z = i$ 得 $E_6(i) = -E_6(i)$，故 $E_6(i) = 0$，$1728\Delta(i) = E_4(i)^3$，$j(i) = 1728$。$\rho = e^{2\pi i/3}$ 满足 $|\rho| = 1$，$-1/\rho = -\bar\rho = \rho + 1$。由 $E_4(-1/z) = z^4E_4(z)$ 与 $E_4(z + 1) = E_4(z)$ 得 $E_4(\rho) = \rho^4E_4(\rho) = \rho E_4(\rho)$，$\rho \ne 1$，故 $E_4(\rho) = 0$，$j(\rho) = 0$。这与 (a) 一致：$f_0 = E_4^3$ 在 $\rho$ 处有三重零点，$f_{1728} = E_6^2$ 在 $i$ 处有二重零点。
+
+  \textbf{(c)} 设 $E$ 为复椭圆曲线。$\Char\C = 0$，$E$ 有短型模型 $y^2 = x^3 + ax + b$，记 $j_0 = j(E)$。由 (a) 取 $z \in \mathfrak{H}$ 使 $j(z) = j_0$，令 $\Lambda = \Z z + \Z$。由定理~\ref{thm:ch18-uniformization}(1)，$\C/\Lambda \to E_\Lambda\colon y^2 = 4x^3 - g_2x - g_3$ 是复解析同构与群同构，且 $g_2^3 - 27g_3^2 \ne 0$。令 $y = 2y'$，$E_\Lambda$ 化为短型 $y'^2 = x^3 - \frac{g_2}4x - \frac{g_3}4$，定理~\ref{thm:ch18-short-weierstrass}(1) 给出
+  \[
+    j(E_\Lambda) = 1728\cdot\frac{-g_2^3/16}{(-g_2^3 + 27g_3^2)/16} = \frac{1728\,g_2^3}{g_2^3 - 27g_3^2}.
+  \]
+  由 $g_2 = \frac43\pi^4E_4(z)$、$g_3 = \frac8{27}\pi^6E_6(z)$ 与 $g_2^3 - 27g_3^2 = (2\pi)^{12}\Delta(z)$，右边等于 $E_4(z)^3/\Delta(z) = j(z)$，即 $j(\Z z + \Z) = j(z) = j_0$。由定理~\ref{thm:ch18-short-weierstrass}(3)（$\C$ 代数闭），$E \cong E_\Lambda$，复合得 $E(\C) \cong \C/\Lambda$。这里只用了定理~\ref{thm:ch18-uniformization}(1)，因而给出了 (2) 中存在性部分的证明。
+\end{solution}
+
+\begin{solution}[18.5]
+  \textbf{(a)} 由定义~\ref{def:ch18-chord-tangent}，$P_1 + P_2 = -R$，$R$ 为直线 $P_1P_2$ 与 $E$ 的第三个交点；$P_1 + P_2 + P_3 = O$ 给出 $P_3 = R$，即三点是一条直线与 $E$ 的三个交点（计重数）。若该直线竖直，则第三个交点为 $O$，与 $P_3 \ne O$ 矛盾，故直线为 $y = \lambda x + \nu$，题给恒等式成立，$x_i = x(P_i)$。令 $x = e_1$：
+  \[
+    -(\lambda e_1 + \nu)^2 = \prod_{i=1}^3(e_1 - x_i),\quad\text{即}\quad \prod_{i=1}^3(x_i - e_1) = (\lambda e_1 + \nu)^2 .
+  \]
+  $x_i = e_1$ 会迫使 $y_i = 0$，即 $P_i = (e_1, 0)$，已被排除，故左边非零，$\lambda e_1 + \nu \ne 0$，$\prod_i\phi_1(P_i) = 1$。又 $-P_3 = (x_3, -y_3)$ 不是 $(e_1, 0)$，$\phi_1(-P_3) = x_3 - e_1 = \phi_1(P_3)$；$\Q^\times/\Q^{\times 2}$ 中每个元素的平方为 $1$，故 $\phi_1(P_1 + P_2) = \phi_1(P_3) = \phi_1(P_3)^{-1} = \phi_1(P_1)\phi_1(P_2)$。$\phi_1(e_1, 0)$ 的取法也由此恒等式得到：若 $P_1 = (e_1, 0)$ 而 $P_2, P_3 \ne (e_1, 0)$，则 $\lambda x + \nu = \lambda(x - e_1)$，恒等式两边除以 $x - e_1$ 后令 $x = e_1$，得 $(e_1 - e_2)(e_1 - e_3) = (x_2 - e_1)(x_3 - e_1)$，即 $\phi_1(P_1) = \phi_1(P_2)\phi_1(P_3)$。
+
+  \textbf{(b)} 先说明 $x(P)$ 的分母是平方数：写 $x = m/n$ 既约，若素数 $\ell$ 满足 $\alpha = v_\ell(n) > 0$，因 $e_i \in \Z$，$v_\ell(x - e_i) = -\alpha$，由 $y^2 = \prod(x - e_i)$ 得 $2v_\ell(y) = -3\alpha$，$\alpha$ 为偶数；故 $n = w^2$，$x = u/w^2$，$\gcd(u, w) = 1$。设 $P \ne O, (e_1, 0)$，则 $\phi_1(P) = (u - e_1w^2)/w^2 \equiv u - e_1w^2$。若 $y = 0$，则 $P = (e_j, 0)$（$j \in \{2, 3\}$），$u - e_1w^2 = e_j - e_1$，其素因子都整除 $(e_1 - e_2)(e_1 - e_3)$，结论成立。下设 $y \ne 0$，则
+  \[
+    (yw^3)^2 = (u - e_1w^2)(u - e_2w^2)(u - e_3w^2).
+  \]
+  右边三个整数之积是非零有理数的平方，其 $\ell$ 进赋值为偶数。若 $v_\ell(u - e_1w^2)$ 为奇数，则另两个因子的赋值之和为奇数，存在 $j \in \{2, 3\}$ 使 $v_\ell(u - e_jw^2)$ 为奇数，从而 $\ell \mid u - e_jw^2$。相减得 $\ell \mid (e_j - e_1)w^2$。若 $\ell \mid w$，则由 $\ell \mid u - e_1w^2$ 得 $\ell \mid u$，与 $\gcd(u, w) = 1$ 矛盾；故 $\ell \mid e_j - e_1$，$\ell \mid (e_1 - e_2)(e_1 - e_3)$。非零整数 $N$ 在 $\Q^\times/\Q^{\times 2}$ 中等于 $\operatorname{sgn}(N)\prod_{v_\ell(N)\ \text{奇}}\ell$，故 $\phi_1(P)$ 属于由 $-1$ 与 $(e_1 - e_2)(e_1 - e_3)$ 的素因子生成的有限子群；$P = O$ 或 $(e_1, 0)$ 时这由定义直接成立。
+
+  \textbf{(c)} 对 $y^2 = x(x - 1)(x + 1)$，$(e_1 - e_2)(e_1 - e_3) = (-1)(1) = -1$，$(e_2 - e_1)(e_2 - e_3) = 1 \cdot 2 = 2$。由 (b) 及其对 $\phi_2$ 的类比，$\phi_1$ 的像含于 $\{\pm 1\}$，$\phi_2$ 的像含于 $\{\pm 1, \pm 2\}$。$\Q^\times/\Q^{\times 2}$ 中元素的符号有定义。$x^3 - x \ge 0$ 当且仅当 $x \in [-1, 0] \cup [1, \infty)$。对 $P = (x, y) \notin E[2]$：若 $-1 < x < 0$，则 $\phi_1(P) = x < 0$，$\phi_2(P) = x - 1 < 0$；若 $x > 1$，则二者都为正。故 $\phi(P) \in \{(1, 1), (1, 2), (-1, -1), (-1, -2)\}$。另一方面
+  \[
+    \begin{aligned}
+      \phi(O) &= (1, 1), & \phi(0, 0) &= (-1, -1),\\
+      \phi(1, 0) &= (1, 2), & \phi(-1, 0) &= (-1, -2),
+    \end{aligned}
+  \]
+  其中 $\phi_1(0, 0) = (e_1 - e_2)(e_1 - e_3) = -1$，$\phi_2(1, 0) = 2$，其余按 $x - e_i$ 计算。于是 $\phi$ 的像恰为 $\phi(E[2])$，共 $4$ 个元素，$\#E(\Q)/2E(\Q) = 4$。由定理~\ref{thm:ch18-mordell-weil}，$E(\Q) \cong T \oplus \Z^r$，$T$ 有限，$E(\Q)/2E(\Q) \cong T/2T \oplus (\Z/2)^r$；有限群上乘 $2$ 的核与余核阶数相同，$\#T/2T = \#T[2] = \#E[2] = 4$（三个 $2$-挠点都有理）。所以 $2^{r+2} = 4$，$r = 0$，$E(\Q) = T$。最后由定理~\ref{thm:ch18-nagell-lutz}，$D = 4(-1)^3 = -4$，有限阶点 $P \ne O$ 满足 $x, y \in \Z$ 且 $y \in \{0, \pm 1, \pm 2\}$。$y = 0$ 给出 $x \in \{0, \pm 1\}$；$x^3 - x = 1$ 或 $4$ 的整数根须整除常数项，而 $x = \pm 1, \pm 2, \pm 4$ 时 $x^3 - x \in \{0, \pm 6, \pm 60\}$，无解。故 $E(\Q) = \{O, (0, 0), (\pm 1, 0)\} \cong (\Z/2)^2$。
+\end{solution}
+
+\begin{solution}[18.6]
+  由 $\Delta = -16(4 \cdot (-1)^3) = 64$，$E$ 在一切奇素数处有好约化。脚本沿用第~\ref{sec:ch18-code} 节的方法：用整数数组展开 $q\prod(1 - q^{4n})^2(1 - q^{8n})^2$ 至 $q^{100}$；数出 $\tilde E(\F_p)$ 的点得到 $a_p$；对 $p \equiv 1 \pmod 4$ 求 $p = a^2 + b^2$（$a$ 奇）；对 $p = 13, 17, 29$ 用短型的加法公式~\eqref{eq:ch18-addition} 求全部点的阶。对这三个 $p$，阶 $N = \#\tilde E(\F_p)$ 都不被 $p$ 整除（见下面的输出），故对 $N$ 的每个素因子 $\ell$，$\tilde E(\F_p)$ 的 $\ell$-挠子群含于 $E[\ell] \cong (\Z/\ell)^2$（定理~\ref{thm:ch18-torsion}），群至多有两个循环因子；于是指数为 $e$ 时它同构于 $\Z/(N/e) \times \Z/e$，脚本据此打印结构。
+\begin{pythoncode}
+from sympy import primerange
+from math import isqrt
+from collections import Counter
+
+N = 100                                 # 展开 $q\prod(1-q^{4n})^2(1-q^{8n})^2$ 至 $q^{100}$
+f = [0] * (N + 1); f[1] = 1
+for n in range(1, N + 1):
+    for m in (4 * n, 8 * n):
+        for _ in range(2):
+            if m <= N:
+                for i in range(N, m - 1, -1):
+                    f[i] -= f[i - m]
+
+def points(p):                          # $\tilde E(\F_p)$ 的全部仿射点
+    return [(x, y) for x in range(p) for y in range(p) if (y*y - x**3 + x) % p == 0]
+
+def add(P, Q, p):                       # $y^2 = x^3 - x$ 的弦切法，None 表示 O
+    if P is None: return Q
+    if Q is None: return P
+    (x1, y1), (x2, y2) = P, Q
+    if x1 == x2 and (y1 + y2) % p == 0: return None
+    if x1 != x2: lam = (y2 - y1) * pow(x2 - x1, -1, p)
+    else: lam = (3*x1*x1 - 1) * pow(2*y1, -1, p)
+    x3 = (lam*lam - x1 - x2) % p
+    return (x3, (lam*(x1 - x3) - y1) % p)
+
+def order(P, p):
+    k, Q = 1, P
+    while Q is not None: Q, k = add(Q, P, p), k + 1
+    return k
+
+ok_a, ok_b, zero = True, True, []
+for p in primerange(3, N + 1):
+    ap = p + 1 - (len(points(p)) + 1)
+    ok_a &= (ap == f[p])
+    if p % 4 == 3:
+        ok_b &= (ap == 0); zero.append(p)
+        continue
+    a = next(a for a in range(1, isqrt(p) + 1, 2) if isqrt(p - a*a)**2 == p - a*a)
+    b = isqrt(p - a*a)
+    ok_b &= (abs(ap) == 2 * a)
+    print(f"p={p:2d} a_p={ap:3d} coeff={f[p]:3d} p={a}^2+{b}^2 2|a|={2*a}")
+print("p = 3 mod 4 with a_p = 0:", zero)
+print("(a) a_p = coefficient for all odd p <= 100:", ok_a)
+print("(b) a_p = 0 (p = 3 mod 4), |a_p| = 2|a| (p = 1 mod 4):", ok_b)
+print("exponents of nonzero coefficients are 1 mod 4:",
+      all(n % 4 == 1 for n in range(1, N + 1) if f[n] != 0))
+
+for p in (13, 17, 29):                  # (c) 点的阶与群结构
+    pts = points(p); Np = len(pts) + 1
+    cnt = Counter(order(P, p) for P in pts); cnt[1] += 1
+    e = max(cnt)
+    two = [order(P, p) for P in ((0, 0), (1, 0), (p - 1, 0))]
+    print(f"p={p}: N={Np}, orders {dict(sorted(cnt.items()))}, "
+          f"cyclic {e == Np}, Z/{Np // e} x Z/{e}, E[2] orders {two}")
+\end{pythoncode}
+
+  \textbf{运行结果}（SymPy 1.14，用时约一秒）：
+\begin{pythoncode}
+p= 5 a_p= -2 coeff= -2 p=1^2+2^2 2|a|=2
+p=13 a_p=  6 coeff=  6 p=3^2+2^2 2|a|=6
+p=17 a_p=  2 coeff=  2 p=1^2+4^2 2|a|=2
+p=29 a_p=-10 coeff=-10 p=5^2+2^2 2|a|=10
+p=37 a_p= -2 coeff= -2 p=1^2+6^2 2|a|=2
+p=41 a_p= 10 coeff= 10 p=5^2+4^2 2|a|=10
+p=53 a_p= 14 coeff= 14 p=7^2+2^2 2|a|=14
+p=61 a_p=-10 coeff=-10 p=5^2+6^2 2|a|=10
+p=73 a_p= -6 coeff= -6 p=3^2+8^2 2|a|=6
+p=89 a_p= 10 coeff= 10 p=5^2+8^2 2|a|=10
+p=97 a_p= 18 coeff= 18 p=9^2+4^2 2|a|=18
+p = 3 mod 4 with a_p = 0: [3, 7, 11, 19, 23, 31, 43, 47, 59, 67, 71, 79, 83]
+(a) a_p = coefficient for all odd p <= 100: True
+(b) a_p = 0 (p = 3 mod 4), |a_p| = 2|a| (p = 1 mod 4): True
+exponents of nonzero coefficients are 1 mod 4: True
+p=13: N=8, orders {1: 1, 2: 3, 4: 4}, cyclic False, Z/2 x Z/4, E[2] orders [2, 2, 2]
+p=17: N=16, orders {1: 1, 2: 3, 4: 12}, cyclic False, Z/4 x Z/4, E[2] orders [2, 2, 2]
+p=29: N=40, orders {1: 1, 2: 3, 4: 4, 5: 4, 10: 12, 20: 16}, cyclic False, Z/2 x Z/20, E[2] orders [2, 2, 2]
+\end{pythoncode}
+
+  \textbf{结果解读。}(a) 对全部 $24$ 个奇素数 $p < 100$，$a_p$ 与乘积的第 $p$ 个系数相同，这是定理~\ref{thm:ch18-modularity} 对导子 $32$ 的数值体现。乘积等于 $q\,h(q^4)$，$h$ 为幂级数，非零系数只出现在指数 $\equiv 1 \pmod 4$ 处（脚本最后一项检验），所以模形式一侧 $c(p) = 0$（$p \equiv 3 \pmod 4$）是自动的。
+
+  (b) 理论解释：记 $\chi$ 为模 $p$ 的 Legendre 符号，$\chi(0) = 0$，则 $y^2 = c$ 在 $\F_p$ 中有 $1 + \chi(c)$ 个解，故
+  \[
+    \#\tilde E(\F_p) = 1 + \sum_{x \in \F_p}\bigl(1 + \chi(x^3 - x)\bigr),\quad a_p = -\sum_{x \in \F_p}\chi(x^3 - x).
+  \]
+  $x^3 - x$ 是奇函数。$p \equiv 3 \pmod 4$ 时 $\chi(-1) = \bigl(\frac{-1}{p}\bigr) = -1$，故 $\chi\bigl((-x)^3 + x\bigr) = -\chi(x^3 - x)$；$x \mapsto -x$ 是 $\F_p$ 的双射，故和式 $\Sigma$ 满足 $\Sigma = -\Sigma$，$\Sigma = 0$，$a_p = 0$。$p \equiv 1 \pmod 4$ 时 $\F_p$ 含 $i = \sqrt{-1}$，$\iota(x, y) = (-x, iy)$ 是 $\tilde E$ 上定义在 $\F_p$ 上的自同态，$\iota^2 = -1$，它与 Frobenius $\varphi$ 交换。可以证明此时 $\tilde E$ 是寻常曲线，$\End(\tilde E)$ 是虚二次域 $\Q(\iota)$ 中含 $\Z[\iota]$ 的序，而 $\Z[\iota] \cong \Z[i]$ 已是极大序，故 $\varphi \in \End(\tilde E) = \Z[\iota]$。写 $\varphi = \alpha + \beta\iota$，则 $\alpha^2 + \beta^2 = \deg\varphi = p$，$a_p = \Tr\varphi = 2\alpha$。$\alpha$ 为奇数可由下面的 (c) 得到：$E[2] \subseteq \tilde E(\F_p)$ 给出 $4 \mid p + 1 - a_p$，而 $p + 1 \equiv 2 \pmod 4$，故 $a_p \equiv 2 \pmod 4$，$\alpha$ 为奇数。素数 $p$ 表为两个平方数之和的方式在不计次序与符号时唯一，所以 $|\alpha| = |a|$，这就是 $|a_p| = 2|a|$。
+
+  (c) $x^3 - x$ 的根 $0, \pm1$ 在 $\F_p$（$p$ 奇）中互异，故 $E[2] = \{O, (0, 0), (\pm 1, 0)\} \subseteq \tilde E(\F_p)$，输出中这三点的阶都是 $2$。循环群至多有一个 $2$ 阶元，所以对一切奇素数 $p$，$\tilde E(\F_p)$ 都不是循环群，输出的三个群都恰有 $3$ 个 $2$ 阶元。结构为 $\tilde E(\F_{13}) \cong \Z/2 \times \Z/4$，$\tilde E(\F_{17}) \cong \Z/4 \times \Z/4$（此时整个 $E[4]$ 都是 $\F_{17}$-有理的），$\tilde E(\F_{29}) \cong \Z/2 \times \Z/20$。三种情形下 $\Z/n_1 \times \Z/n_2$ 都满足 $2 \mid n_1$ 与 $n_1 \mid p - 1$（$2 \mid 12$，$4 \mid 16$，$2 \mid 28$），与第~18.4 节所述的一般结构相符。
+\end{solution}

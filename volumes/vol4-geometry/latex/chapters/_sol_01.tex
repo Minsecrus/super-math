@@ -1,0 +1,153 @@
+% ============================================================================
+% 第 1 章习题全解
+% ============================================================================
+\section*{第 1 章}
+
+\begin{solution}[1.1]
+先将 $\RP^n$ 视作 $S^n$ 在对径等价关系 $x\sim -x$ 下的商空间（因 $\R^{n+1}\setminus\{0\}\to S^n, x\mapsto x/\|x\|$ 连续满射且与等价关系相容，两商拓扑一致）。
+\begin{enumerate}
+  \item \textbf{Hausdorff 性}：设 $[x]\neq [y]\in\RP^n$，取单位代表元 $x,y\in S^n$，则 $y\neq\pm x$。令 $\delta=\tfrac13\min(\|x-y\|,\|x+y\|)>0$。记 $B_\delta(p)=\{z\in S^n:\|z-p\|<\delta\}$，则对称开集 $V_x=B_\delta(x)\cup B_\delta(-x)$ 与 $V_y=B_\delta(y)\cup B_\delta(-y)$ 不相交且均为 $\pi$-饱和集，故 $\pi(V_x),\pi(V_y)$ 为分离 $[x],[y]$ 的不相交开邻域。
+  \item \textbf{第二可数性}：因每张仿射图卡 $U_i$ 同胚于 $\R^n$（满足第二可数），而 $\RP^n=\bigcup_{i=0}^n U_i$ 是有限个第二可数开集之并，故 $\RP^n$ 具可数拓扑基。
+  \item \textbf{$\pi:S^n\to\RP^n$ 为局部微分同胚}：对任意 $p\in S^n$，存在某坐标 $p^i\neq 0$，不妨设 $p^i>0$。在开半球 $H_i^+=\{x\in S^n: x^i>0\}$ 上，投影 $\psi_i(x)=(x^0,\dots,\widehat{x^i},\dots,x^n)$ 是 $S^n$ 的光滑图卡（其逆用 $x^i=\sqrt{1-\sum_{k\neq i}(x^k)^2}$ 给出）。复合映射
+  \[
+    (\varphi_i\circ\pi\circ\psi_i^{-1})(u)
+    = \frac{u}{\sqrt{1-\|u\|^2}}, \qquad \|u\|<1,
+  \]
+  光滑且有显式光滑逆 $v\mapsto v/\sqrt{1+\|v\|^2}$。故 $\pi|_{H_i^+}:H_i^+\to U_i$ 是微分同胚，从而 $\pi$ 处处为局部微分同胚。
+  \item \textbf{$\RP^1\cong S^1$}：利用复数记法 $S^1=\{e^{i\theta}\}$，定义 $f:S^1\to S^1$ 为 $f(z)=z^2$。因 $f(-z)=f(z)$ 且仅对径点有相同像，$f$ 诱导双射 $\bar{f}:\RP^1\to S^1$。在局部角度坐标下 $\bar{f}$ 即 $\theta\mapsto 2\theta$，光滑且导数恒为 $2\neq 0$，故 $\bar{f}$ 为微分同胚。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}[1.2]
+记 $\mathcal{H}_n=\{A\in M_n(\C): A^*=A\}$ 为 $n\times n$ Hermite 矩阵构成的实向量空间。其对角元为 $n$ 个实数，严格上三角元为 $\frac{n(n-1)}{2}$ 个复数（即 $n(n-1)$ 个实自由度），故 $\dim_\R\mathcal{H}_n = n^2$。
+
+定义光滑映射 $F:M_n(\C)\to\mathcal{H}_n$ 为 $F(U)=U^*U$，则 $\U(n)=F^{-1}(I)$。对任意 $U\in\U(n)$ 与 $H\in M_n(\C)$，方向导数为
+\[
+  \dd F_U(H) = H^*U + U^*H.
+\]
+对任意 $A\in\mathcal{H}_n$，取 $H=\tfrac12 U A$，由 $U^*U=I$ 与 $A^*=A$ 得
+\[
+  \dd F_U\!\left(\tfrac12 UA\right)
+  = \tfrac12 A^* U^* U + \tfrac12 U^* U A = A,
+\]
+故 $\dd F_U$ 满射。由定理~\ref{thm:ch1-regular-value}，$\U(n)$ 为 $M_n(\C)$ 的闭嵌入子流形，实维数为 $2n^2-n^2=n^2$，单位元切空间为 $T_I\U(n)=\ker\dd F_I=\{X\in M_n(\C): X^*+X=0\}=\fu(n)$。
+
+进而考察行列式限制在 $\U(n)$ 上的光滑映射 $\det:\U(n)\to S^1\subset\C^\times$（因 $U^*U=I\Rightarrow |\det U|=1$），则 $\SU(n)=\det^{-1}(1)$。对任意 $U\in\SU(n)$ 及 $X\in\fu(n)$，矩阵 $H=UX\in T_U\U(n)$（验证 $(UX)^*U+U^*(UX)=X^*+X=0$），计算切映射：
+\[
+  \dd(\det)_U(UX) = \left.\frac{\dd}{\dd t}\right|_{t=0}\det(U)\det(I+tX) = \tr(X).
+\]
+对任意纯虚数 $i\theta\in T_1 S^1 = i\R$，取对角反 Hermite 矩阵 $X=\frac{i\theta}{n}I\in\fu(n)$，即得 $\dd(\det)_U(UX)=i\theta$，满射！再由定理~\ref{thm:ch1-regular-value}，$\SU(n)$ 是 $\U(n)$（从而也是 $M_n(\C)$）的嵌入子流形，实维数为 $n^2-1$，且
+\[
+  T_I\SU(n) = T_I\U(n)\cap\ker\dd(\det)_I = \{X\in M_n(\C): X^*+X=0,\ \tr X=0\} = \fsu(n).
+\]
+\end{solution}
+
+\begin{solution}[1.3]
+(a) 首先检验单射性：设 $\iota(s)=\iota(t)$，即 $s^2-1=t^2-1$ 且 $s(s^2-1)=t(t^2-1)$。若 $s^2\neq 1$，则两式相除直接得 $s=t$；若 $s^2=1$，由于定义域为 $(-1,\infty)$，仅可能 $s=1$，同理 $t=1$，故 $\iota$ 为单射。
+
+其次检验浸入性：$\iota'(t)=(2t, 3t^2-1)$。令 $2t=0$ 得 $t=0$，此时第二分量为 $-1\neq 0$，故 $\iota'(t)\neq (0,0)$ 处处成立，即 $\iota$ 为单射浸入。
+
+然而 $\iota$ 不是嵌入：考虑序列 $t_k = -1 + 1/k\in (-1,\infty)$，其在像空间中有 $\iota(t_k)\to (0,0)=\iota(1)$。若 $\iota$ 为到像上的同胚，则必有 $t_k=\iota^{-1}(\iota(t_k))\to 1$，但实际上 $t_k\to -1\notin(-1,\infty)$，矛盾。因此 $\iota$ 在 $t=1$ 处逆映射不连续，非嵌入。
+
+(b) 设 $M$ 紧致，$f:M\to N$ 为单射浸入。要证 $f$ 为嵌入，只需证 $f:M\to f(M)$ 为同胚，即 $f$ 将闭集映为闭集。任取闭子集 $K\subseteq M$：因 $M$ 紧致，$K$ 亦紧致；因 $f$ 连续，$f(K)$ 在 $N$ 中紧致；又因流形 $N$ 为 Hausdorff 空间，紧子集 $f(K)$ 在 $N$（从而在子空间 $f(M)$）中必为闭集。故 $f^{-1}:f(M)\to M$ 连续，$f$ 是光滑嵌入。
+\end{solution}
+
+\begin{solution}[1.4]
+(a) 在 $S^n\subset\R^{n+1}$ 上取标准外法向诱导定向：$(e_1,\dots,e_n)$ 是 $T_x S^n$ 的正定向基 $\iff (x, e_1,\dots,e_n)$ 是 $\R^{n+1}$ 的正定向基。因 $A:S^n\to S^n$ 为微分同胚（单点原像），只需在单点 $x\in S^n$ 判定 $\dd A_x$ 是否保定向。由 $\dd A_x(e_j)=-e_j$ 以及 $A(x)=-x$，比较 $(A(x), \dd A_x(e_1),\dots,\dd A_x(e_n))=(-x,-e_1,\dots,-e_n)$ 与 $(x,e_1,\dots,e_n)$ 的过渡矩阵，恰为 $-I_{n+1}$，其行列式为 $(-1)^{n+1}$。故 $\dd A_x$ 保定向当且仅当 $(-1)^{n+1}=+1$（即 $n$ 为奇数），因此 $\deg(A)=(-1)^{n+1}$。
+
+对 $\RP^n = S^n/\{I, A\}$：若 $\RP^n$ 可定向，拉回定向至覆盖空间 $S^n$（习题 1.1 已证 $\pi$ 为局部微分同胚），由于 $\pi\circ A=\pi$，该定向必为 $A$ 所保持，从而 $\deg(A)=+1$，强制 $n$ 为奇数。反之，若 $n$ 为奇数，$A$ 保 $S^n$ 的标准定向，于是 $S^n$ 上任意定向图册经 $\pi$ 局部推前至 $\RP^n$ 时，重叠处转移映射只差恒等或 $A$，Jacobian 行列式恒正，故 $\RP^n$ 可定向。
+
+(b) 反证法：假设存在光滑收缩 $r:D^n\to S^{n-1}$ 使 $r|_{S^{n-1}}=\id_{S^{n-1}}$。将 $D^n$ 视为带边紧致定向流形（$\partial D^n=S^{n-1}$），由 Sard 定理在 $S^{n-1}$ 中选取 $r$ 的正则值 $q$（$q$ 也是 $\id_{S^{n-1}}$ 的正则值）。于是 $W=r^{-1}(q)$ 是紧致带边 1 维流形，其边界 $\partial W = W\cap S^{n-1} = \{q\}$ 仅含\textbf{一个点}！但紧致带边 1 维流形的连通分支只能是无边界圆周或有两个端点的闭区间，边界点总数必为偶数，矛盾！
+
+若光滑映射 $f:D^n\to D^n$ 无不动点，则对每点 $x\in D^n$ 有 $f(x)\neq x$。从 $f(x)$ 出发过 $x$ 作射线，交球面 $S^{n-1}$ 于唯一一点 $r(x)=x+t(x)u(x)$，其中 $u(x)=(x-f(x))/\|x-f(x)\|$，正根 $t(x)=-\langle x,u\rangle+\sqrt{\langle x,u\rangle^2+1-\|x\|^2}$。由于 $\|x\|\le 1$ 且在 $\|x\|=1$ 处因 $f(x)\in D^n$ 必有 $\langle x, x-f(x)\rangle = 1-\langle x,f(x)\rangle>0$，根号内恒严格为正！故 $r:D^n\to S^{n-1}$ 光滑且 $r|_{S^{n-1}}=\id_{S^{n-1}}$，与无收缩定理矛盾。因此 $f$ 必有不动点。
+\end{solution}
+
+\begin{solution}[1.5]
+(a) 在 $S^2\cong\C\cup\{\infty\}$ 的北极邻域取定向坐标 $w=1/z$（使 $w=0$ 对应 $\infty$）。对 $w\neq 0$，局部表示化为
+\[
+  g(w) = \frac{1}{p(1/w)}
+  = \frac{w^d}{1 + a_{d-1}w + \cdots + a_0 w^d}.
+\]
+在 $w=0$ 附近分母非零，故 $g(w)$ 在 $w=0$ 处解析（从而光滑）且 $g(0)=0$，这证明 $\tilde{p}$ 在 $\infty$ 处光滑。
+
+为求 $\deg(\tilde{p})$，考虑多项式族 $p_t(z)=z^d + t(a_{d-1}z^{d-1}+\cdots+a_0)$（$t\in[0,1]$）。在 $w=1/z$ 坐标下，$g_t(w)=w^d/(1+t\sum_{k=0}^{d-1}a_k w^{d-k})$ 的分母当 $|w|$ 充分小时对所有 $t\in[0,1]$ 一致非零，故 $H(t,z)=\widetilde{p_t}(z)$ 构成 $[0,1]\times S^2\to S^2$ 的光滑同伦，将 $\tilde{p}$ 同伦于 $q(z)=z^d$。取正则值 $w_0=1\in\C\subset S^2$，方程 $z^d=1$ 恰有 $d$ 个互异根 $z_k=e^{2\pi i k/d}$。由于复全纯函数 $q(z)$ 在每根处的实 Jacobian 行列式等于 $|q'(z_k)|^2 = d^2 > 0$（皆保定向！），由定理~\ref{thm:ch1-brouwer-degree} 得
+\[
+  \deg(\tilde{p}) = \deg(q) = \sum_{k=0}^{d-1} (+1) = d.
+\]
+(b) 因 $d\ge 1$，$\deg(\tilde{p})=d\neq 0$，故 $\tilde{p}:S^2\to S^2$ 必为满射。特别地，存在 $z_0\in S^2$ 使 $\tilde{p}(z_0)=0$；而 $\tilde{p}(\infty)=\infty\neq 0$，故 $z_0\in\C$ 且 $p(z_0)=0$，此即代数基本定理。
+
+(c) 设 $F:W^{n+1}\to N^n$ 光滑且 $F|_{\partial W}=f$。由 Sard 定理在 $N$ 中取 $F$ 与 $f$ 的公共正则值 $q$。则 $C=F^{-1}(q)$ 为紧致带边 1 维定向子流形，其带定向边界恰为 $\partial C = f^{-1}(q)$（边界诱导符号与定理~\ref{thm:ch1-brouwer-degree} 证明第二步完全一致，即每点 $p\in f^{-1}(q)$ 获号 $\sgn\det(\dd f_p)$）。由于紧致定向带边 1 维流形的每个闭区间分支两端点符号一正一负抵消，圆周分支无端点，故总边界符号和为零，即 $\deg(f)=\sum_{p\in f^{-1}(q)}\sgn\det(\dd f_p)=0$。
+\end{solution}
+
+\begin{solution}[1.6]
+在球面零点 $p\in S^2$ 处取右手法正交切基 $(e_1,e_2)$（使 $\det(e_1,e_2,p)=+1$），沿小测地圆 $q(\alpha)=\cos r\,p + \sin r(\cos\alpha\,e_1+\sin\alpha\,e_2)$ 投影向量场 $V(q)$ 到 $(e_1,e_2)$ 平面并累计幅角增量，除以 $2\pi$ 即得孤立零点指标（适用于任意退化或高阶零点，如单零点场的 $+2$ 阶零点）。对 $T^2$ 上的非退化零点直接求线性化 Jacobian 行列式符号。完整自包含代码如下：
+
+\begin{pythoncode}
+import numpy as np
+
+def tangent_basis(p):
+    ref = np.array([1.0, 0.0, 0.0])
+    if abs(p[0]) >= 0.9:
+        ref = np.array([0.0, 1.0, 0.0])
+    e1 = np.cross(p, ref)
+    e1 = e1 / np.linalg.norm(e1)
+    e2 = np.cross(p, e1)
+    return e1, e2
+
+def index_S2(V_fn, p, r=1e-3, N=1000):
+    e1, e2 = tangent_basis(p)
+    ang = np.linspace(0.0, 2.0 * np.pi, N + 1)
+    vx = np.empty(N + 1)
+    vy = np.empty(N + 1)
+    for k, a in enumerate(ang):
+        u = np.cos(a) * e1 + np.sin(a) * e2
+        q = np.cos(r) * p + np.sin(r) * u
+        v = V_fn(q)
+        vx[k], vy[k] = np.dot(v, e1), np.dot(v, e2)
+    z = vx + 1j * vy
+    dth = np.angle(z[1:] / z[:-1])
+    return int(np.round(np.sum(dth) / (2.0 * np.pi)))
+
+# 1. 偶极场: e3 的切投影
+V_dip = lambda p: np.array([0.0, 0.0, 1.0]) - p[2] * p
+z_dip = [np.array([0., 0., 1.]), np.array([0., 0., -1.])]
+ind_dip = [index_S2(V_dip, p) for p in z_dip]
+print("Dipole S2:", ind_dip, "sum =", sum(ind_dip))
+
+# 2. 四极梯度场: 势函数 x 平方减 y 平方在 S2 上的切梯度
+def V_quad(p):
+    g = np.array([2.0 * p[0], -2.0 * p[1], 0.0])
+    return g - np.dot(g, p) * p
+
+z_quad = [
+    np.array([1., 0., 0.]), np.array([-1., 0., 0.]),
+    np.array([0., 1., 0.]), np.array([0., -1., 0.]),
+    np.array([0., 0., 1.]), np.array([0., 0., -1.]),
+]
+ind_quad = [index_S2(V_quad, p) for p in z_quad]
+print("Quadrupole S2:", ind_quad, "sum =", sum(ind_quad))
+
+# 3. 单零点场: 唯一零点在北极 N=(0,0,1), 指标 +2
+def V_single(p):
+    x, y, z = p
+    return np.array([1.0 - z - x*x, -x*y, x*(1.0 - z)])
+
+ind_s = index_S2(V_single, np.array([0.0, 0.0, 1.0]))
+print("Single-zero S2 at N:", ind_s)
+
+# 4. 环面 T2: V(th, ph) = (sin th, sin ph)
+zeros_T2 = [(0., 0.), (0., np.pi), (np.pi, 0.), (np.pi, np.pi)]
+ind_T2 = [int(np.sign(np.cos(a) * np.cos(b)))
+          for a, b in zeros_T2]
+print("Torus T2:", ind_T2, "sum =", sum(ind_T2))
+\end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+Dipole S2: [1, 1] sum = 2
+Quadrupole S2: [1, 1, 1, 1, -1, -1] sum = 2
+Single-zero S2 at N: 2
+Torus T2: [1, -1, -1, 1] sum = 0
+\end{verbatim}
+在 $S^2$ 上，四极梯度场的极大值点 $(\pm 1,0,0)$ 与极小值点 $(0,\pm 1,0)$ 指标均为 $+1$，而两个鞍点 $(0,0,\pm 1)$ 指标均为 $-1$，六点总和 $4\times 1 + 2\times(-1)=2$；单零点场在北极的二阶退化零点由环绕数精准检出指标 $+2$，印证无论零点个数与阶数如何变化，指标总和恒等于 $\chi(S^2)=2$（环面上恒等于 $\chi(T^2)=0$）。
+\end{solution}

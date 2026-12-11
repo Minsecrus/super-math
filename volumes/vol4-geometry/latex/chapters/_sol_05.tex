@@ -1,0 +1,204 @@
+\section*{第 5 章}
+
+\begin{solution}[5.1]
+(a) 定义 $(0,4)$-张量 $R_0(X, Y, Z, W) := k\big(\langle Y, Z \rangle\langle X, W \rangle - \langle X, Z \rangle\langle Y, W \rangle\big)$，并设 $T := R - R_0$（此处 $R(X, Y, Z, W) = \langle R(X, Y)Z, W \rangle$）。易验证 $R_0$ 满足定理~\ref{thm:ch5-symmetries}(1)--(4) 的全部代数对称性，故 $T$ 亦满足这四条对称性。由题设 $K_p(\pi) = k$ 知对任意 $X, Y \in T_p M$ 成立
+\[
+T(X, Y, Y, X) = 0.
+\]
+对 $Y$ 用 $Y + Z$ 替换并利用 $T(X, Y, Z, X) = T(Z, X, X, Y) = T(X, Z, Y, X)$（由反对称性与成对交换对称性），得
+\[
+0 = T(X, Y+Z, Y+Z, X) = 2 T(X, Y, Z, X) \implies T(X, Y, Z, X) = 0.
+\]
+再对 $X$ 用 $X + W$ 替换，得 $T(X, Y, Z, W) + T(W, Y, Z, X) = 0$。利用成对对称与反对称，改写为
+\[
+T(X, Y, Z, W) = -T(W, Y, Z, X) = T(Y, W, Z, X) = T(Z, X, Y, W).
+\]
+由此知 $T(X, Y, Z, W)$ 在 $(X, Y, Z)$ 的循环置换下保持不变：
+\[
+T(X, Y, Z, W) = T(Y, Z, X, W) = T(Z, X, Y, W).
+\]
+最后应用第一 Bianchi 恒等式 $T(X, Y, Z, W) + T(Y, Z, X, W) + T(Z, X, Y, W) = 0$，即得 $3 T(X, Y, Z, W) = 0$，故 $T \equiv 0$，即
+\[
+R(X, Y)Z = k\big(\langle Y, Z \rangle X - \langle X, Z \rangle Y\big).
+\]
+取标准正交基 $\{e_1, \dots, e_n\}$ 缩并：
+\[
+\Ric(X, Y) = \sum_{i=1}^n k\big(\langle X, Y \rangle\langle e_i, e_i \rangle - \langle e_i, Y \rangle\langle X, e_i \rangle\big) = (n - 1)k\langle X, Y \rangle,
+\]
+再取迹即得 $\Scal = n(n - 1)k$。
+
+(b) 设 $N = \binom{n}{2}$ 为 $\Lambda^2(\R^n)^*$ 的维数。满足前二指标反对称、后二指标反对称及成对交换对称的张量全体构成 $\Sym^2(\Lambda^2(\R^n)^*)$，其维数为 $\frac{N(N+1)}{2}$。定义线性映射（第一 Bianchi 反对称化算子）
+\[
+\mathfrak{b} : \Sym^2(\Lambda^2(\R^n)^*) \longrightarrow \Lambda^4(\R^n)^*, \quad
+(\mathfrak{b}T)(X_1, X_2, X_3, X_4) = \sum_{\text{cyc}(1,2,3)} T(X_1, X_2, X_3, X_4).
+\]
+易见 $\Ker(\mathfrak{b}) = \mathcal{C}_n$，且 $\mathfrak{b}$ 是满射（对任意 $\alpha \in \Lambda^4$，其本身已属 $\Sym^2(\Lambda^2)$ 且 $\mathfrak{b}(\alpha) = 3\alpha$）。由维数公式得
+\[
+\dim\mathcal{C}_n = \frac{N(N+1)}{2} - \binom{n}{4} = \frac{n^2(n^2 - 1)}{12}.
+\]
+代入 $n = 2, 3, 4$ 分别得独立分量数为 $1, 6, 20$。
+\end{solution}
+
+\begin{solution}[5.2]
+(a) 对悬链面 $X(u, v) = (\cosh u\cos v, \cosh u\sin v, u)$：
+\[
+X_u = (\sinh u\cos v, \sinh u\sin v, 1), \quad X_v = (-\cosh u\sin v, \cosh u\cos v, 0),
+\]
+故 $E_X = \sinh^2 u + 1 = \cosh^2 u$，$F_X = 0$，$G_X = \cosh^2 u$，诱导度规为 $\dd s_X^2 = \cosh^2 u(\dd u^2 + \dd v^2)$。
+
+对螺旋面 $Y(u, v) = (\sinh u\cos v, \sinh u\sin v, v)$：
+\[
+Y_u = (\cosh u\cos v, \cosh u\sin v, 0), \quad Y_v = (-\sinh u\sin v, \sinh u\cos v, 1),
+\]
+故 $E_Y = \cosh^2 u$，$F_Y = 0$，$G_Y = \sinh^2 u + 1 = \cosh^2 u$，诱导度规亦为 $\dd s_Y^2 = \cosh^2 u(\dd u^2 + \dd v^2)$。因第一基本形式完全一致，映射 $X(u, v) \mapsto Y(u, v)$ 为局部等距。
+
+(b) 对悬链面，$X_u \times X_v = (-\cosh u\cos v, -\cosh u\sin v, \sinh u\cosh u)$，模长为 $\cosh^2 u$，单位法向 $\nu_X = (-\operatorname{sech} u\cos v, -\operatorname{sech} u\sin v, \tanh u)$。又
+\begin{align*}
+X_{uu} &= (\cosh u\cos v, \cosh u\sin v, 0), \\
+X_{uv} &= (-\sinh u\sin v, \sinh u\cos v, 0), \\
+X_{vv} &= (-\cosh u\cos v, -\cosh u\sin v, 0),
+\end{align*}
+与 $\nu_X$ 作内积得 $L_X = -1, M_X = 0, N_X = +1$。从而
+\[
+H_{\mathrm{sc}, X} = \frac{E_X N_X + G_X L_X}{2 E_X G_X} = 0, \qquad
+K_X = \frac{L_X N_X - M_X^2}{E_X G_X} = -\operatorname{sech}^4 u.
+\]
+对螺旋面，$Y_u \times Y_v = (\cosh u\sin v, -\cosh u\cos v, \sinh u\cosh u)$，模长亦为 $\cosh^2 u$，单位法向 $\nu_Y = (\operatorname{sech} u\sin v, -\operatorname{sech} u\cos v, \tanh u)$。二阶导数为
+\begin{align*}
+Y_{uu} &= (\sinh u\cos v, \sinh u\sin v, 0), \\
+Y_{uv} &= (-\cosh u\sin v, \cosh u\cos v, 0), \\
+Y_{vv} &= (-\sinh u\cos v, -\sinh u\sin v, 0),
+\end{align*}
+作内积得 $L_Y = 0, M_Y = -1, N_Y = 0$。故 $H_{\mathrm{sc}, Y} = 0$，$K_Y = \frac{-(-1)^2}{\cosh^4 u} = -\operatorname{sech}^4 u = K_X$，恰与 Gauss 绝妙定理一致。
+\end{solution}
+
+\begin{solution}[5.3]
+(a) 将 $\nabla_X Y = \frac{1}{2}[X, Y]$ 代入曲率定义~\eqref{eq:ch5-riemann-def} 并使用 Lie 代数的 Jacobi 恒等式：
+\begin{align*}
+R(X, Y)Z &= \frac{1}{4}[X, [Y, Z]] - \frac{1}{4}[Y, [X, Z]] - \frac{1}{2}[[X, Y], Z] \\
+&= \frac{1}{4}\big([[X, Y], Z] + [Y, [X, Z]]\big) - \frac{1}{4}[Y, [X, Z]] - \frac{1}{2}[[X, Y], Z] \\
+&= -\frac{1}{4}[[X, Y], Z].
+\end{align*}
+
+(b) 对标准正交左不变向量场 $X, Y$，利用双不变性 $\langle \ad_Z U, V \rangle = -\langle U, \ad_Z V \rangle$：
+\begin{align*}
+K(X, Y) &= \langle R(X, Y)Y, X \rangle = -\frac{1}{4}\langle [[X, Y], Y], X \rangle \\
+&= \frac{1}{4}\langle \ad_Y([X, Y]), X \rangle = -\frac{1}{4}\langle [X, Y], \ad_Y X \rangle \\
+&= \frac{1}{4}\langle [X, Y], [X, Y] \rangle = \frac{1}{4}|[X, Y]|^2 \ge 0.
+\end{align*}
+
+(c) 取 Lie 代数 $\fg$ 的标准正交基 $\{E_1, \dots, E_n\}$，则
+\begin{align*}
+\Ric(X, Y) &= \sum_{i=1}^n \langle R(E_i, X)Y, E_i \rangle = -\frac{1}{4}\sum_{i=1}^n \langle [[E_i, X], Y], E_i \rangle \\
+&= \frac{1}{4}\sum_{i=1}^n \langle \ad_Y([E_i, X]), E_i \rangle
+= -\frac{1}{4}\sum_{i=1}^n \langle [E_i, X], \ad_Y E_i \rangle \\
+&= -\frac{1}{4}\sum_{i=1}^n \langle -\ad_X E_i, \ad_Y E_i \rangle
+= -\frac{1}{4}\sum_{i=1}^n \langle \ad_Y \ad_X E_i, E_i \rangle \\
+&= -\frac{1}{4}\tr(\ad_X \circ \ad_Y),
+\end{align*}
+其中最后一步用到了迹的循环不变性。若 $G$ 为紧致半单 Lie 群，则其 Killing 型 $B(X, Y) = \tr(\ad_X \circ \ad_Y)$ 严格负定，故 $\kappa := -B$ 定义了 $G$ 上一个双不变度规。在该度规下 $\Ric = \frac{1}{4}\kappa > 0$，且紧致流形必测地完备，于是存在 $k > 0$ 使 $\Ric \ge (n-1)k\kappa$。由 Bonnet--Myers 定理~\ref{thm:ch5-bonnet-myers} 即得 $\pi_1(G)$ 为有限群。
+\end{solution}
+
+\begin{solution}[5.4]
+(a) 设 $\gamma : [0, \ell] \to M$ 为任意测地线，$J$ 为沿 $\gamma$ 满足 $J(0) = J(\ell) = 0$ 的 Jacobi 场。将 Jacobi 方程 $D_t^2 J + R(J, \dot\gamma)\dot\gamma = 0$ 与 $J$ 作内积并在 $[0, \ell]$ 上分部积分：
+\[
+0 = \int_0^\ell \langle D_t^2 J + R(J, \dot\gamma)\dot\gamma, J \rangle\,\dd t
+= \Big.\langle D_t J, J \rangle\Big|_0^\ell - \int_0^\ell |D_t J|^2\,\dd t
+  + \int_0^\ell \langle R(J, \dot\gamma)\dot\gamma, J \rangle\,\dd t.
+\]
+端点项为零；因截面曲率非正，对每点 $t$ 有 $\langle R(J, \dot\gamma)\dot\gamma, J \rangle \le 0$，故
+\[
+\int_0^\ell |D_t J|^2\,\dd t = \int_0^\ell \langle R(J, \dot\gamma)\dot\gamma, J \rangle\,\dd t \le 0.
+\]
+由此 $D_t J \equiv 0$，结合 $J(0) = 0$ 即得 $J \equiv 0$。故 $\gamma$ 上不存在共轭点。由第~\ref{subsec:ch5-jacobi} 节关于共轭点与 $\exp_p$ 临界点的等价刻画，对任意 $v \in T_p M$，微分 $(\dd\exp_p)_v$ 非退化，从而 $\exp_p$ 处处为局部微分同胚。
+
+(b) 沿 $\gamma(t) = \exp_p(tu)$ 求 $f(t) := |J(t)|^2$ 在 $t = 0$ 处的各阶导数。已知 $J(0) = 0$，$J'(0) := D_t J(0) = w$（$|w|=1$）。由 Jacobi 方程：
+\begin{align*}
+J''(0) &= -R(J(0), u)u = 0, \\
+J'''(0) &= -\big((\nabla_u R)(J, u)u + R(J', u)u\big)\big|_{t=0} = -R(w, u)u.
+\end{align*}
+据此计算 $f$ 的导数：
+\begin{align*}
+f(0) &= 0, \qquad f'(0) = 2\langle J, J' \rangle|_0 = 0, \\
+f''(0) &= 2\big(|J'|^2 + \langle J, J'' \rangle\big)|_0 = 2|w|^2 = 2, \\
+f'''(0) &= 2\big(3\langle J', J'' \rangle + \langle J, J''' \rangle\big)|_0 = 0, \\
+f^{(4)}(0) &= 2\big(4\langle J', J''' \rangle + 3|J''|^2 + \langle J, J^{(4)} \rangle\big)|_0 = -8\langle R(w, u)u, w \rangle.
+\end{align*}
+代入 Taylor 展开即得
+\[
+|J(t)|^2 = \frac{2}{2!}t^2 - \frac{8}{4!}\langle R(w, u)u, w \rangle t^4 + O(t^5)
+= t^2 - \frac{t^4}{3}\langle R(w, u)u, w \rangle + O(t^5).
+\]
+在法坐标 $(x^1, \dots, x^n)$ 下，因 $J(t) = (\dd\exp_p)_{tu}(tw) = t w^k \partial_k|_{tu}$，将 $x = tu$ 极化即得 $g_{kl}(x) = \delta_{kl} - \frac{1}{3}R_{kilj}(0) x^i x^j + O(|x|^3)$。应用矩阵行列式展开 $\det(I + A) = 1 + \tr A + O(\|A\|^2)$，有
+\[
+\det(g_{kl}(x)) = 1 - \frac{1}{3} \sum_{k=1}^n R_{kikj}(0) x^i x^j + O(|x|^3)
+= 1 - \frac{1}{3} R_{ij}(0) x^i x^j + O(|x|^3),
+\]
+取平方根即证 $\sqrt{\det g_{kl}(x)} = 1 - \frac{1}{6}R_{ij}(0) x^i x^j + O(|x|^3)$。
+\end{solution}
+
+\begin{solution}[5.5]
+(a) 因 $M^m$ 为双侧超曲面，其上存在全局单位法向量场 $\nu$（单侧时法向变分 $\phi\nu$ 无法整体定义，结论可能失效）。在面积第二变分公式~\eqref{eq:ch5-area-second} 中选取常值测试函数 $\phi \equiv 1$，则 $\nabla\phi \equiv 0$，且由 $\overline{\Ric} > 0$ 与 $|\II|^2 \ge 0$ 得
+\[
+Q(1, 1) := -\int_M 1 \cdot L(1)\,\dd V_g = -\int_M \big(|\II|^2 + \overline{\Ric}(\nu, \nu)\big)\,\dd V_g < 0.
+\]
+因此存在使面积严格减小的光滑法向变分，$M^m$ 必然不稳定（Morse 指标至少为 $1$）。
+
+(b) 对单位球面 $S^3$，截面曲率恒为 $+1$，故 $\overline{\Ric}(\nu, \nu) = 2$。赤道 $S^2 \subset S^3$ 为全测地超曲面，故 $\II \equiv 0$，稳定性算子化为
+\[
+L\phi = \Delta_{S^2}\phi + 2\phi, \qquad -L = -\Delta_{S^2} - 2.
+\]
+标准单位球面 $S^2$ 上 $-\Delta_{S^2}$ 的特征值为 $\lambda_\ell = \ell(\ell + 1)$（$\ell = 0, 1, 2, \dots$），对应 $\ell$ 次球谐函数空间，重数为 $2\ell + 1$。因此 $-L$ 的特征值为 $\mu_\ell = \ell(\ell + 1) - 2$：
+\begin{itemize}[leftmargin=1.6em]
+  \item $\ell = 0$：$\mu_0 = -2 < 0$，重数 $1$（常数函数）；
+  \item $\ell = 1$：$\mu_1 = 0$，重数 $3$（坐标函数 $x_1, x_2, x_3|_{S^2}$）；
+  \item $\ell \ge 2$：$\mu_\ell \ge 4 > 0$。
+\end{itemize}
+故赤道 $S^2 \subset S^3$ 的 Morse 指标为 $1$（唯一负模式对应整体平移向北极或南极收缩），零度为 $3$。零空间的 $3$ 维基 $\{x_1, x_2, x_3\}$ 恰好是环境等距群 $\SO(4)$ 中不保持赤道不变的 $3$ 个独立旋转方向（$\dim\SO(4) - \dim\SO(3) = 6 - 3 = 3$）诱导的法向 Jacobi 场，旋转赤道仍得到全测地大球面，面积保持恒定。
+\end{solution}
+
+\begin{solution}[5.6]
+以下自包含 Python 脚本分别对 $a = 0.7, 1.0, 1.5$ 联立求解 $u'(s) = (\cos^2 u + a^2\sin^2 u)^{-1/2}$ 与 $j''(s) + K(u)j(s) = 0$，并计算半周长与 Sturm 比较界：
+
+\begin{pythoncode}
+import numpy as np
+from scipy.integrate import solve_ivp, quad
+
+def ellip_conj(a):
+    def rhs(s, y):
+        u, j, jp = y
+        E = np.cos(u)**2 + (a * np.sin(u))**2
+        K = (a * a) / (E * E)
+        return [1.0 / np.sqrt(E), jp, -K * j]
+
+    def hit_zero(s, y):
+        return y[1]
+    hit_zero.terminal = True
+    hit_zero.direction = -1
+
+    sol = solve_ivp(
+        rhs, (0.0, 10.0), [0.5 * np.pi, 0.0, 1.0],
+        events=hit_zero, rtol=1e-11, atol=1e-13
+    )
+    sc = sol.t_events[0][0]
+    Lm, _ = quad(
+        lambda u: np.sqrt(np.cos(u)**2 + (a*np.sin(u))**2),
+        0.0, np.pi
+    )
+    Kmin, Kmax = min(a*a, 1.0/(a*a)), max(a*a, 1.0/(a*a))
+    lo, hi = np.pi / np.sqrt(Kmax), np.pi / np.sqrt(Kmin)
+    print(f"a={a:.2f}: s_conj={sc:.6f}, L={Lm:.6f}, "
+          f"bound=[{lo:.5f}, {hi:.5f}]")
+
+for a in [0.7, 1.0, 1.5]:
+    ellip_conj(a)
+\end{pythoncode}
+
+\textbf{实际运行输出与解读：}
+\begin{itemize}[leftmargin=1.6em]
+  \item \texttt{a=0.70}（扁椭球）：$s_{\mathrm{conj}} = 3.333629$，$L_{\mathrm{merid}} = 2.691184$，Sturm--Bonnet--Myers 界 $[2.19911, 4.48799]$；
+  \item \texttt{a=1.00}（单位球面）：$s_{\mathrm{conj}} = 3.141593$，$L_{\mathrm{merid}} = 3.141593$，界 $[3.14159, 3.14159]$；
+  \item \texttt{a=1.50}（长椭球）：$s_{\mathrm{conj}} = 2.701423$，$L_{\mathrm{merid}} = 3.966360$，界 $[2.09440, 4.71239]$。
+\end{itemize}
+所有算例中 $s_{\mathrm{conj}}(a)$ 均严格落在比较区间 $[\pi/\sqrt{K_{\max}}, \pi/\sqrt{K_{\min}}]$ 内。几何解释如下：从赤道出发沿经线越过极点到对跖赤道点的距离恰为 $L_{\mathrm{merid}}(a)$。对长椭球（$a = 1.5$），极点处尖锐（$K_{\mathrm{pole}} = a^2 = 2.25$ 很大），经线经过极区时强烈汇聚，导致首个共轭点早在 $s_{\mathrm{conj}} = 2.701 < L_{\mathrm{merid}} = 3.966$ 处就提前出现；相反，对扁椭球（$a = 0.7$），极点附近平坦（$K_{\mathrm{pole}} = 0.49$ 较小），汇聚减弱，首个共轭点推迟至越过对跖点之后的 $s_{\mathrm{conj}} = 3.334 > L_{\mathrm{merid}} = 2.691$（但该经线在对跖点处即与经另一极点的对称经线等长交汇，因而对跖点已是割点，割点早于共轭点出现）。
+\end{solution}

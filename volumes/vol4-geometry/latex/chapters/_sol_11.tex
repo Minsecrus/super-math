@@ -1,0 +1,181 @@
+\section*{第 11 章}
+
+\begin{solution}[11.1]
+(a) 商投影 $p:S^n\to\RP^n$ 是 $2$-叶覆叠映射，由定理~\ref{thm:ch11-abelian}(2) 直接得 $p_*:\pi_k(S^n)\xrightarrow{\sim}\pi_k(\RP^n)$ 对一切 $k\ge 2$ 为群同构。对复射影空间，考虑 Hopf 型主 $S^1$-丛 $S^1\into S^{2n+1}\to\CP^n$，由定理~\ref{thm:ch11-fibration-les} 得同伦长正合列片段：
+\[
+  \pi_k(S^1)\to\pi_k(S^{2n+1})\to\pi_k(\CP^n)\to\pi_{k-1}(S^1).
+\]
+当 $k\ge 3$ 时，$\pi_k(S^1)=\pi_{k-1}(S^1)=0$，故 $\pi_k(S^{2n+1})\xrightarrow{\sim}\pi_k(\CP^n)$ 为同构。当 $k=2$ 时，因 $n\ge 2$（实则对 $n\ge 1$ 皆成立，因 $2n+1\ge 3$），有 $\pi_2(S^{2n+1})=\pi_1(S^{2n+1})=0$，于是正合列化为
+\[
+  0=\pi_2(S^{2n+1})\to\pi_2(\CP^n)\xrightarrow{\;\partial\;}\pi_1(S^1)\to\pi_1(S^{2n+1})=0,
+\]
+从而 $\pi_2(\CP^n)\iso\pi_1(S^1)\iso\Z$。
+
+(b) 环面 $T^2=\R^2/\Z^2$ 的万有覆叠为欧氏平面 $\R^2$（可缩空间）。由定理~\ref{thm:ch11-abelian}(2)，有 $\pi_2(T^2,y_0)\iso\pi_2(\R^2,0)=0$。设 $f:S^2\to T^2$ 为任意连续映射，令 $y_0=f(s_0)$，则 $[f]\in\pi_2(T^2,y_0)=0$，故 $f$ 相对基点同伦于常值映射 $y_0$（亦可直接将 $f$ 提升为 $\tilde f:S^2\to\R^2$，在 $\R^2$ 中沿直线同伦缩至一点再投影回 $T^2$）。
+\end{solution}
+
+\begin{solution}[11.2]
+对四元数 Hopf 纤维化 $S^3\into S^7\xrightarrow{p} S^4$ 应用定理~\ref{thm:ch11-fibration-les}，得同伦长正合列：
+\[
+  \cdots\to\pi_k(S^3)\to\pi_k(S^7)\xrightarrow{p_*}\pi_k(S^4)\xrightarrow{\partial}\pi_{k-1}(S^3)\to\pi_{k-1}(S^7)\to\cdots.
+\]
+(a) 当 $1\le k\le 6$ 时，$k<7$ 且 $k-1<7$，由胞腔逼近（或 Hurewicz 定理）知 $\pi_k(S^7)=\pi_{k-1}(S^7)=0$。长正合列退化为
+\[
+  0=\pi_k(S^7)\to\pi_k(S^4)\xrightarrow{\;\partial\;}\pi_{k-1}(S^3)\to\pi_{k-1}(S^7)=0,
+\]
+故边界映射 $\partial:\pi_k(S^4)\xrightarrow{\sim}\pi_{k-1}(S^3)$ 对一切 $1\le k\le 6$ 均为同构（$k=1$ 时为双射）。特别地，$\pi_4(S^4)\iso\pi_3(S^3)\iso\Z$，且由例~\ref{ex:ch11-hopf} 及 $\pi_4(S^3)\iso\Z/2$ 得 $\pi_5(S^4)\iso\pi_4(S^3)\iso\Z/2$。
+
+(b) 在 $k=7$ 处截取长正合列：
+\[
+  \pi_7(S^3)\xrightarrow{\;i_*\;}\pi_7(S^7)\xrightarrow{\;p_*\;}\pi_7(S^4).
+\]
+由 Hurewicz 定理，$\pi_7(S^7)\iso H_7(S^7;\Z)\iso\Z$ 为无挠无限循环群；而 $\pi_7(S^3)\iso\Z/2$ 是 $2$ 阶有限群。从有限群到无挠阿贝尔群 $\Z$ 的任意群同态必为零同态，故 $i_*=0$。由正合性得 $\Ker p_*=\Img i_*=0$，即 $p_*:\Z\iso\pi_7(S^7)\into\pi_7(S^4)$ 为单射！因此 $p_*(\pi_7(S^7))\iso\Z$ 是 $\pi_7(S^4)$ 的无限循环子群（由四元数 Hopf 映射 $[p]$ 生成）。
+\end{solution}
+
+\begin{solution}[11.3]
+(a) 四元数 Hopf 纤维化 $S^3\into S^7\to S^4$ 的底空间 $S^4$ 单连通，满足推论~\ref{cor:ch11-gysin-wang}(1) 条件（$k=3$）。写出整系数 Gysin 序列在 $n=4$ 处的片段：
+\[
+  H^3(S^7;\Z)\to H^0(S^4;\Z)\xrightarrow{\;\smile e\;} H^4(S^4;\Z)\to H^4(S^7;\Z).
+\]
+因 $H^3(S^7;\Z)=H^4(S^7;\Z)=0$，杯积映射 $-\smile e:\Z=H^0(S^4;\Z)\to H^4(S^4;\Z)\iso\Z$ 必为同构。它将单位元 $1\in H^0(S^4;\Z)$ 映至 $e$，故 $e$ 必为 $H^4(S^4;\Z)\iso\Z$ 的生成元 $\pm 1$。
+
+(b) 对纤维化 $S^2\into E\to S^2$，底空间 $S^2$ 单连通且 $H^*(S^2;\Z)$ 自由有限生成，由定理~\ref{thm:ch11-serre-ss}，
+\[
+  E_2^{p,q}\iso H^p(S^2;\Z)\otimes_\Z H^q(S^2;\Z)
+\]
+仅在四个双次数格点 $(0,0),(2,0),(0,2),(2,2)$ 处为 $\Z$，其余全部为零。考察一切可能微分 $\dd_r:E_r^{p,q}\to E_r^{p+r,q-r+1}$（$r\ge 2$）：
+\begin{itemize}
+  \item $r=2$ 时，唯一可能落入非零格点的出发点需满足 $p+2\in\{0,2\}$ 且 $q-1\in\{0,2\}$，即 $(p,q)=(0,1)$ 或 $(0,3)$，但 $E_2^{0,1}=E_2^{0,3}=0$，故 $\dd_2=0$；
+  \item $r=3$ 时，微分双次数为 $(3,-2)$，使 $p+3\ge 3>2$，全部落出非零区域，故 $\dd_3=0$；对所有 $r\ge 3$ 亦然。
+\end{itemize}
+因此谱序列在 $E_2$ 页完全坍塌：$E_2=E_\infty$。沿每条反斜对角线 $p+q=k$ 读出：
+$k=0,4$ 各仅有一项 $\Z$；$k=1,3$ 全零；$k=2$ 的滤过短正合列为
+\[
+  0\to E_\infty^{2,0}\to H^2(E;\Z)\to E_\infty^{0,2}\to 0,
+\]
+即 $0\to\Z\to H^2(E;\Z)\to\Z\to 0$。因右端 $\Z$ 为自由阿贝尔群，短正合列必分裂，故 $H^2(E;\Z)\iso\Z\oplus\Z$。由此 $H^k(E;\Z)\iso H^k(S^2\times S^2;\Z)$ 对一切 $k$ 成立（注意乘法环结构仍可不同，例如 $\CP^2\#\overline{\CP^2}$ 是非平凡 $S^2$-丛，其相交型不同于 $S^2\times S^2$）。
+\end{solution}
+
+\begin{solution}[11.4]
+对纤维化 $S^3\into\SU(3)\to S^5$（$S^5$ 单连通，$H^*(S^3;\Z)\iso\Lambda_\Z(x_3)$，$H^*(S^5;\Z)\iso\Lambda_\Z(x_5)$），由定理~\ref{thm:ch11-serre-ss}，
+\[
+  E_2^{p,q}\iso H^p(S^5;\Z)\otimes_\Z H^q(S^3;\Z)
+\]
+仅在四个格点 $(0,0),(0,3),(5,0),(5,3)$ 处为 $\Z$（生成元分别记作 $1,x_3,x_5,x_5\otimes x_3$），其余全零。检查全部微分 $\dd_r$（$r\ge 2$）：要使两非零格点相连，必有 $(p+r,q-r+1)-(p,q)=(r,1-r)$ 等于两格点差 $(5,-3)$，但这要求 $r=5$ 同时 $1-r=-3$（即 $r=4$），矛盾！故所有 $\dd_r=0$，谱序列在 $E_2$ 页坍塌：$E_\infty=E_2$。
+
+因每条反斜对角线 $p+q=k$ 上至多有一个非零格点，滤过全平凡，立得 $H^k(\SU(3);\Z)\iso\Z$（$k=0,3,5,8$），其余为零。选定提升类 $x_5=p^*(u_5)\in H^5(\SU(3);\Z)$ 与 $x_3\in H^3(\SU(3);\Z)$（在 $i^*$ 下映至 $H^3(S^3;\Z)$ 生成元）。因 $x_3,x_5$ 均为奇次类且整上同调无 $2$-挠，分次交换性给出 $x_3^2=x_5^2=0$；又在 $E_\infty$ 页上乘积 $x_5\cdot x_3$ 生成 $E_\infty^{5,3}\iso H^8(\SU(3);\Z)\iso\Z$，故上同调环精确为外代数
+\[
+  H^*(\SU(3);\Z)\iso\Lambda_\Z(x_3,x_5).
+\]
+在 $\Q$ 系数下，$H^*(\SU(3);\Q)\iso\Lambda_\Q(x_3,x_5)$ 本身即为自由分次交换代数！取闭形式 $\omega_3\in A_{\mathrm{PL}}^3(\SU(3))$、$\omega_5\in A_{\mathrm{PL}}^5(\SU(3))$ 分别代表 $x_3,x_5$，令 $\varphi:(\Lambda(x_3,x_5),0)\to A_{\mathrm{PL}}(\SU(3))$ 满足 $\varphi(x_3)=\omega_3,\varphi(x_5)=\omega_5$，则 $\varphi^*$ 在各维上同调同构，且零微分满足极小性条件~\eqref{eq:ch11-minimality}。因此 $(\Lambda(x_3,x_5),0)$ 是 $\SU(3)$ 的 Sullivan 极小模型。由式~\eqref{eq:ch11-sullivan-readout} 立刻读出：
+\[
+  \pi_i(\SU(3))\otimes_\Z\Q\iso
+  \begin{cases}
+    \Q, & i=3\;\text{或}\; i=5,\\
+    0, & \text{其他}.
+  \end{cases}
+\]
+\end{solution}
+
+\begin{solution}[11.5]
+空间 $X=S^2\vee S^2$ 单连通，其有理上同调环为 $H^0(X;\Q)=\Q$，$H^2(X;\Q)=\Q\alpha\oplus\Q\beta$，且一切正维杯积为零（$\alpha^2=\alpha\beta=\beta^2=0$），$H^k(X;\Q)=0$（$k\ge 3$）。按次数递增构造极小模型 $\varphi:(\Lambda V,\dd)\xrightarrow{\sim} A_{\mathrm{PL}}(X)$：
+\begin{enumerate}
+  \item \textbf{$2$ 次}：取 $V^2=\langle a,b\rangle$（$|a|=|b|=2$），置 $\dd a=\dd b=0$，令 $\varphi(a),\varphi(b)$ 代表 $\alpha,\beta$。则 $\dim_\Q V^2=2$，模型在 $\le 3$ 次上同调已同构。
+  \item \textbf{$3$ 次}：考察 $\Lambda(V^2)$ 的 $4$ 次齐次部分 $\Sym^2(V^2)=\langle a^2,ab,b^2\rangle$（维数 $3$）。这三项皆为闭元，而 $H^4(X;\Q)=0$，故须全部杀为上边缘。引入 $V^3=\langle x,y,z\rangle$（$|x|=|y|=|z|=3$），定义
+  \[
+    \dd x=a^2,\qquad \dd y=ab,\qquad \dd z=b^2.
+  \]
+  因 $\varphi(a)^2,\varphi(a)\varphi(b),\varphi(b)^2$ 在 $A_{\mathrm{PL}}^4(X)$ 中皆为上边缘，可相应延拓 $\varphi$ 至 $V^3$。此时 $H^3=H^4=0$，且 $\dd V^3\subseteq\Lambda^2 V$ 满足极小性，得 $\dim_\Q V^3=3$。
+  \item \textbf{$4$ 次}：考察 $\Lambda(V^2\oplus V^3)$ 的 $5$ 次部分 $V^2\otimes V^3$（维数 $2\times 3=6$，基为 $ax,ay,az,bx,by,bz$），微分 $\dd$ 将其映至 $6$ 次部分 $\Sym^3(V^2)=\langle a^3,a^2b,ab^2,b^3\rangle$（维数 $4$）：
+  \begin{align*}
+    \dd(ax)&=a^3, & \dd(ay)&=a^2b, & \dd(az)&=ab^2,\\
+    \dd(bx)&=a^2b, & \dd(by)&=ab^2, & \dd(bz)&=b^3.
+  \end{align*}
+  像空间张成全部 $\Sym^3(V^2)$（秩 $4$），故 $5$ 次闭元空间 $\Ker\dd_5$ 维数为 $6-4=2$，显式基为
+  \[
+    \zeta_1=ay-bx,\qquad \zeta_2=az-by.
+  \]
+  又因 $4$ 次空间 $\Sym^2(V^2)$ 上微分全为零，不存在 $5$ 次上边缘，故 $[\zeta_1],[\zeta_2]$ 构成 $H^5(\Lambda(V^{\le 3}))\iso\Q^2$ 的基。由于 $H^5(X;\Q)=0$，须引入 $V^4=\langle w_1,w_2\rangle$（$|w_1|=|w_2|=4$）并定义
+  \[
+    \dd w_1=ay-bx,\qquad \dd w_2=az-by,
+  \]
+  且按 $\varphi(\zeta_1),\varphi(\zeta_2)$ 在 $A_{\mathrm{PL}}^5(X)$ 中恰正合的性质延拓 $\varphi$。显然 $\dd V^4\subseteq\Lambda^2 V$，此时 $H^k(\Lambda(V^{\le 4}))\iso H^k(X;\Q)$ 对一切 $k\le 5$ 成立，从而 $\dim_\Q V^4=2$（后续 $\ge 5$ 次生成元不改变 $V^{\le 4}$）。
+\end{enumerate}
+由定理~\ref{thm:ch11-sullivan-thm} 的读出公式~\eqref{eq:ch11-sullivan-readout}，最终得到：
+\[
+  \dim_\Q\bigl(\pi_2(X)\otimes\Q\bigr)=2,\quad
+  \dim_\Q\bigl(\pi_3(X)\otimes\Q\bigr)=3,\quad
+  \dim_\Q\bigl(\pi_4(X)\otimes\Q\bigr)=2.
+\]
+（几何上，$\pi_3(S^2\vee S^2)\otimes\Q$ 的 $3$ 个基元分别对应两球面各自的 Hopf 映射及二者的 Whitehead 积 $[i_1,i_2]$。）
+\end{solution}
+
+\begin{solution}[11.6]
+纯 NumPy 实现及运行结果如下：
+\begin{pythoncode}
+import numpy as np
+
+def qmul(a, b):
+    # 四元数乘法
+    a0, a1, a2, a3 = a
+    b0, b1, b2, b3 = b
+    return np.array([
+        a0*b0 - a1*b1 - a2*b2 - a3*b3,
+        a0*b1 + a1*b0 + a2*b3 - a3*b2,
+        a0*b2 - a1*b3 + a2*b0 + a3*b1,
+        a0*b3 + a1*b2 - a2*b1 + a3*b0])
+
+def qconj(a):
+    return np.array([a[0], -a[1], -a[2], -a[3]])
+
+def hopf_quat(q1, q2):
+    # 四元数 Hopf 映射 S7 到 S4
+    w = 2.0 * qmul(q1, qconj(q2))
+    z = float(np.dot(q1, q1) - np.dot(q2, q2))
+    return np.append(w, z)
+
+rng = np.random.default_rng(7)
+norm_err, inv_err = 0.0, 0.0
+for _ in range(100):
+    v = rng.normal(size=8)
+    v /= np.linalg.norm(v)
+    u = rng.normal(size=4)
+    u /= np.linalg.norm(u)
+    p0 = hopf_quat(v[:4], v[4:])
+    p1 = hopf_quat(qmul(v[:4], u), qmul(v[4:], u))
+    norm_err = max(norm_err, abs(np.linalg.norm(p0) - 1.0))
+    inv_err = max(inv_err, float(np.linalg.norm(p0 - p1)))
+print(f"S7->S4: norm={norm_err:.2e}, inv={inv_err:.2e}")
+
+def cpn_betti(n, max_d):
+    # 计算 CPn 极小模型微分矩阵并求各维 Betti 数
+    basis = {}
+    for d in range(max_d + 2):
+        b = [("u", d // 2)] if d % 2 == 0 else []
+        if d >= 2 * n + 1 and (d - 2 * n - 1) % 2 == 0:
+            b.append(("ux", (d - 2 * n - 1) // 2))
+        basis[d] = b
+    rk = {}
+    for d in range(max_d + 1):
+        m, r = len(basis[d + 1]), len(basis[d])
+        mat = np.zeros((m, r))
+        for j, (kind, k) in enumerate(basis[d]):
+            tgt = ("u", k + n + 1)
+            if kind == "ux" and tgt in basis[d + 1]:
+                mat[basis[d + 1].index(tgt), j] = 1.0
+        rk[d] = int(np.linalg.matrix_rank(mat)) if m * r else 0
+    return [len(basis[d]) - rk[d] - (rk[d - 1] if d else 0)
+            for d in range(max_d + 1)]
+
+for n in (1, 2, 3):
+    print(f"CP^{n} Betti: {cpn_betti(n, 2 * n + 2)}")
+\end{pythoncode}
+\textbf{实测数值输出}：
+\begin{verbatim}
+S7->S4: norm=3.33e-16, inv=4.48e-16
+CP^1 Betti: [1, 0, 1, 0, 0]
+CP^2 Betti: [1, 0, 1, 0, 1, 0, 0]
+CP^3 Betti: [1, 0, 1, 0, 1, 0, 1, 0, 0]
+\end{verbatim}
+\textbf{解读}：(a) $100$ 组随机测试点的像范数误差与右 $S^3$ 不变性误差均在浮点机器精度 $10^{-16}$ 量级，数值验证了 $\pi_{\Hyp}(q_1u,q_2u)=(2q_1u\bar u\bar q_2,|q_1u|^2-|q_2u|^2)=\pi_{\Hyp}(q_1,q_2)$ 的纤维结构；(b) 对 $\CP^1,\CP^2,\CP^3$，极小模型微分矩阵的数值秩准确给出 $b_{2k}=1$（$0\le k\le n$）其余全为零，完整印证命题~\ref{prop:ch11-sullivan-calc}(3) 的拟同构计算。
+\end{solution}

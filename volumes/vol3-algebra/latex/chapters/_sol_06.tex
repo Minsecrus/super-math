@@ -1,0 +1,170 @@
+% _sol_06.tex — 第 6 章《群上同调、Hochschild 上同调与谱序列》全部 6 道习题的参考解答
+\section*{第 6 章}
+
+\begin{solution}[6.1]
+  \textbf{(a)} 在命题~\ref{prop:ch6-cyclic} 中取群的阶为 $2$、$\sigma = \tau$，则 $\Nm = 1 + \tau$。在 $\Z_-$ 上，$\Nm$ 作用为 $m \mapsto m + (-m) = 0$，$\tau - 1$ 作用为 $m \mapsto -2m$。于是 $(\Z_-)^G = \{m \mid -m = m\} = 0$，$\Ker\Nm = \Z$，$(\tau - 1)\Z_- = 2\Z$，$\Nm\,\Z_- = 0$。由该命题，$H^0(G, \Z_-) = 0$，且对 $i \ge 1$
+  \[
+    \begin{aligned}
+      H^{2i-1}(G, \Z_-) &\cong \Ker\Nm/(\tau - 1)\Z_- = \Z/2\Z, \\
+      H^{2i}(G, \Z_-) &\cong (\Z_-)^G/\Nm\,\Z_- = 0.
+    \end{aligned}
+  \]
+  即奇数次为 $\Z/2$，偶数次（含 $0$ 次）为 $0$。与例~\ref{ex:ch6-cyclic} (a) 的平凡模 $\Z$（$H^0 = \Z$，正奇数次为 $0$，正偶数次为 $\Z/2$）相比，符号扭转使正次数上奇偶次的角色互换，并使 $H^0$ 由 $\Z$ 变为 $0$。
+
+  \textbf{(b)} 交叉同态 $f$ 满足 $f(1) = 0$，故由 $a = f(\tau) \in \Z$ 决定。反之对任意 $a$，令 $f_a(1) = 0$、$f_a(\tau) = a$：含单位元的等式 $f(gh) = f(g) + gf(h)$ 自动成立，唯一需要检查的是 $(g, h) = (\tau, \tau)$，此时 $f_a(1) = 0 = a + \tau a = a - a$。因此 $f \mapsto f(\tau)$ 给出同构 $Z^1(G, \Z_-) \cong \Z$。主交叉同态 $(d^0m)(\tau) = \tau m - m = -2m$，故 $B^1(G, \Z_-)$ 对应 $2\Z$，$H^1(G, \Z_-) \cong \Z/2$，与 (a) 一致。
+
+  由定理~\ref{thm:ch6-h1-complements} (1)，$\Z_-$ 在 $E = \Z_- \rtimes G$ 中的补群恰为
+  \[
+    C_a \coloneqq C_{f_a} = \{(0, 1), (a, \tau)\} \qquad (a \in \Z);
+  \]
+  由 (2)，$C_a$ 与 $C_b$ 共轭当且仅当 $f_a - f_b \in B^1$，即 $a \equiv b \pmod 2$。所以补群恰好分成两个共轭类：$a$ 为偶数的一类含 $C_0 = \{(0, 1), (0, \tau)\}$，$a$ 为奇数的一类含 $C_1 = \{(0, 1), (1, \tau)\}$。直接验算也可看出这一点：$(m, 1)(a, \tau)(m, 1)^{-1} = (m + a, \tau)(-m, 1) = (a + 2m, \tau)$。几何上，$(m, g)$ 经 $t \mapsto m + gt$（$\tau t = -t$）忠实地作用于 $\R$，$(a, \tau)$ 是关于 $a/2$ 的反射；两个共轭类分别由以整数点为中心与以半整数点为中心的反射组成。
+\end{solution}
+
+\begin{solution}[6.2]
+  $A = k[x]/(x^2)$ 以 $1, x$ 为基。$A$ 交换，故 $Z(A) = A$，$[A, A] = 0$；由命题~\ref{prop:ch6-hh-low}，$\HH^0(A) = Z(A)$，$\HH_0(A) = A/[A, A] = A$，三者的维数都是 $2$，与 $\Char k$ 无关。
+
+  设 $D \in \Der_k(A)$。由 $D(1) = D(1 \cdot 1) = 2D(1)$ 得 $D(1) = 0$，故 $D$ 由 $u = D(x)$ 决定。反之对 $u \in A$，令 $D_u(c_0 + c_1x) = c_1u$。取 $p = a_0 + a_1x$、$q = b_0 + b_1x$，则 $pq = a_0b_0 + (a_0b_1 + a_1b_0)x$，
+  \[
+    \begin{aligned}
+      D_u(pq) &= (a_0b_1 + a_1b_0)u, \\
+      pD_u(q) + D_u(p)q &= (a_0b_1 + a_1b_0)u + 2a_1b_1\,xu.
+    \end{aligned}
+  \]
+  故 $D_u$ 是导子当且仅当 $2xu = 0$。写 $u = \alpha + \beta x$，则 $xu = \alpha x$，条件为 $2\alpha = 0$。
+  \begin{itemize}[leftmargin=1.6em]
+    \item $\Char k \ne 2$：$\alpha = 0$，$\Der_k(A) = k \cdot x\frac{\mathrm{d}}{\mathrm{d}x}$，维数为 $1$。
+    \item $\Char k = 2$：没有限制，$\Der_k(A) = k\frac{\mathrm{d}}{\mathrm{d}x} \oplus k \cdot x\frac{\mathrm{d}}{\mathrm{d}x}$，维数为 $2$。
+  \end{itemize}
+  差别的来源是：$\frac{\mathrm{d}}{\mathrm{d}x}$ 下降为商代数 $k[x]/(x^2)$ 的导子当且仅当它保持理想 $(x^2)$，即 $2x \in (x^2)$，这恰好等价于 $\Char k = 2$。$A$ 交换，内导子 $a \mapsto am - ma$ 全为零，由命题~\ref{prop:ch6-hh-low}，$\HH^1(A) = \Der_k(A)$，维数在 $\Char k \ne 2$ 时为 $1$，在 $\Char k = 2$ 时为 $2$。两种情形都有 $\HH^1(A) \ne 0$，由命题~\ref{prop:ch6-separable}，$A$ 不是可分代数。
+\end{solution}
+
+\begin{solution}[6.3]
+  \textbf{(a)} 记 $r = |G|$，$s = |M|$。由 Lagrange 定理 $sM = 0$。因 $\gcd(r, s) = 1$，存在整数 $a, b$ 使 $ar + bs = 1$。设 $n \ge 1$，$f \in Z^n(G, M)$。由定理~\ref{thm:ch6-order-kills}，存在 $c \in C^{n-1}(G, M)$ 使 $rf = d^{n-1}c$；又 $f$ 取值于 $M$，故 $sf = 0$。于是
+  \[
+    f = arf + bsf = a\,d^{n-1}c = d^{n-1}(ac) \in B^n(G, M),
+  \]
+  即 $Z^n = B^n$，$H^n(G, M) = 0$。
+
+  \textbf{(b)} 令 $G = E/M$，$\pi\colon E \to G$ 为商映射。$M$ 作为 $G$-模时运算写成加法，在 $E$ 中计算时仍写成乘法（对 $m, m' \in M$，$E$ 中的乘积 $mm'$ 即 $m + m'$）。对 $e \in E$、$m \in M$ 令 $\pi(e)m = eme^{-1}$。它是良定的：若 $\pi(e') = \pi(e)$，则 $e' = em_0$，$m_0 \in M$，由 $M$ 交换得 $e'me'^{-1} = em_0mm_0^{-1}e^{-1} = eme^{-1}$。于是 $M$ 成为 $G$-模，$1 \to M \to E \to G \to 1$ 是定义~\ref{def:ch6-extension} 意义下的扩张（相容条件按构造成立）。$|G| = [E : M]$ 与 $|M|$ 互素，由 (a)，$H^1(G, M) = H^2(G, M) = 0$。
+
+  \emph{存在性}。由定理~\ref{thm:ch6-h2-extensions}，扩张类落在 $H^2(G, M) = 0$ 中，故扩张可裂：存在群同态 $\varsigma\colon G \to E$ 使 $\pi\varsigma = \id$。令 $C = \varsigma(G)$。$\pi|_C$ 单而 $M = \Ker\pi$，故 $C \cap M = 1$；对 $e \in E$，$e = \bigl(e\,\varsigma(\pi(e))^{-1}\bigr)\varsigma(\pi(e))$，第一个因子属于 $\Ker\pi = M$，故 $MC = E$。$C$ 是补群。
+
+  \emph{共轭性}。映射 $\Theta\colon M \rtimes G \to E$，$(m, g) \mapsto m\,\varsigma(g)$ 是同构：它是定理~\ref{thm:ch6-h2-extensions} 证明第四步中 $c = 0$ 的情形，直接验算即 $m\varsigma(g)\cdot m'\varsigma(h) = m\bigl(\varsigma(g)m'\varsigma(g)^{-1}\bigr)\varsigma(g)\varsigma(h) = (m + gm')\varsigma(gh)$。$\Theta$ 把 $M \times \{1\}$ 映到 $M$，因此在两边 $M$ 的补群之间给出双射（条件 $C \cap M = 1$、$MC = E$ 在这样的同构下保持），并保持共轭关系。由定理~\ref{thm:ch6-h1-complements}，$M \rtimes G$ 中补群的共轭类与 $H^1(G, M) = 0$ 一一对应，只有一类。故 $E$ 中 $M$ 的任意两个补群共轭。
+
+  互素条件不能去掉：$\Z/4$ 中 $M = 2\Z/4$ 没有补群（$\Z/4$ 只有一个 $2$ 阶子群），对应 $H^2(\Z/2, \F_2) \ne 0$（例~\ref{ex:ch6-cyclic} (d)）；$\Z/2 \times \Z/2$ 中 $M = \Z/2 \times 0$ 的补群 $0 \times \Z/2$ 与对角子群不共轭（群交换，共轭作用平凡），对应 $H^1(\Z/2, \F_2) = \Hom(\Z/2, \F_2) \ne 0$。
+\end{solution}
+
+\begin{solution}[6.4]
+  \textbf{(a)} $A$ 交换，故 $A^e = A \otimes A \cong k[x, y]/(x^2, y^2)$（$x \otimes 1 \mapsto x$，$1 \otimes x \mapsto y$），以 $1, x, y, xy$ 为基，是交换环；$A$ 上的 $A^e$-模结构为 $f(x, y) \cdot c = f(x, x)c$，$\mu(f) = f(x, x)$，且 $u = x - y$，$v = x + y$。由于 $A^e$ 交换，乘以 $u$ 或 $v$ 是 $A^e$-线性的，各项都是秩 $1$ 的自由 $A^e$-模；$uv = vu = x^2 - y^2 = 0$，$\mu(u) = 0$，$\mu(1) = 1$ 故 $\mu$ 满。对 $r = a + bx + cy + dxy$（$a, b, c, d \in k$），利用 $x^2 = y^2 = 0$ 得
+  \[
+    \begin{aligned}
+      \mu(r) &= a + (b + c)x, \\
+      ur &= a(x - y) + (c - b)xy, \\
+      vr &= a(x + y) + (b + c)xy.
+    \end{aligned}
+  \]
+  于是 $\Ker\mu = \{a = 0,\ c = -b\} = \operatorname{span}\{x - y, xy\} = \Img u$，$\Ker u = \{a = 0,\ c = b\} = \operatorname{span}\{x + y, xy\} = \Img v$，$\Ker v = \{a = 0,\ c = -b\} = \Img u$。这些等式在任何特征下成立（$\Char k = 2$ 时 $u = v$，两组张成重合）。故序列处处正合，是 $A$ 的自由 $A^e$-分解，记为 $P_\bullet$；其微分 $P_{n+1} \to P_n$ 在 $n$ 为偶数时乘以 $u$，$n$ 为奇数时乘以 $v$。
+
+  \textbf{(b)} 用同构 $\Hom_{A^e}(A^e, A) \cong A$，$\varphi \mapsto \varphi(1)$，乘以 $r \in A^e$ 变为 $c \mapsto r \cdot c = \mu(r)c$。$\mu(u) = 0$，$\mu(v) = 2x$，故 $\Hom_{A^e}(P_\bullet, A)$ 为
+  \[
+    A \xrightarrow{\ 0\ } A \xrightarrow{\ 2x\ } A \xrightarrow{\ 0\ } A \xrightarrow{\ 2x\ } A \to \cdots,
+  \]
+  即 $d^n = 0$（$n$ 偶）、$d^n = 2x\cdot$（$n$ 奇）。
+  \begin{itemize}[leftmargin=1.6em]
+    \item $\Char k = 2$：微分全为零，$\HH^n(A) \cong A$，$\dim_k\HH^n(A) = 2$ 对一切 $n \ge 0$ 成立。
+    \item $\Char k \ne 2$：$2x\cdot(\alpha + \beta x) = 2\alpha x$，核与像都是 $kx$。于是 $\HH^0(A) = A$（维数 $2$）；$n$ 为奇数时 $\HH^n(A) = \Ker(2x\cdot) = kx$；$n \ge 2$ 为偶数时 $\HH^n(A) = A/kx$。$n \ge 1$ 时维数都是 $1$。
+  \end{itemize}
+
+  \emph{与习题~6.2 对照}。$\HH^0$ 的维数 $2$ 与 $Z(A)$ 一致。对 $\HH^1$，取提升 $\id_A$ 的链映射 $P_\bullet \to B_\bullet$（命题~\ref{prop:ch6-bar-A} 的 Bar 分解）：$P_0 = A^e = B_0$ 上取恒等，$P_1 \to B_1$ 取 $1 \mapsto 1 \otimes x \otimes 1$，因为 $b'(1 \otimes x \otimes 1) = x \otimes 1 - 1 \otimes x = u$；由比较定理（第~5.3 节），它可延拓为链映射并诱导上同调同构。在一次上，Hochschild $1$-上循环（即导子 $D$）被送到 $D(x) \in A$。故 $\HH^1(A) \cong \Ker(2x\cdot)$，$D \mapsto D(x)$，条件 $2x\,D(x) = 0$ 正是习题~6.2 中的条件 $2xu = 0$，维数 $1$ 或 $2$ 与那里一致。
+
+  与 $k[x]$（例~\ref{ex:ch6-kx}，$\HH^{\ge 2} = 0$）不同，$\HH^n(A)$ 对一切 $n$ 非零，分解无限长且以 $2$ 为周期，HKR 定理的光滑性假设在此不成立。$\HH^2(A) \ne 0$ 可由具体形变看出：令 $\mu_1(x, x) = 1$，$\mu_1$ 在其余基元对上为 $0$，则 $\mu + t\mu_1$ 就是 $k[x, t]/(x^2 - t, t^2) \cong k[x]/(x^4)$ 的乘法，结合，故 $\delta\mu_1 = 0$。若它等价于平凡形变，则有 $\phi = \id + t\phi_1$ 使 $\phi(x) \ast \phi(x) = \phi(x^2) = 0$；但写 $\phi_1(x) = \alpha + \beta x$，有 $\phi(x) \ast \phi(x) = x \ast x + 2tx(\alpha + \beta x) = t + 2\alpha tx \ne 0$。由定理~\ref{thm:ch6-hh2-deformation}，$[\mu_1] \ne 0$；$\Char k \ne 2$ 时它张成 $\HH^2(A) \cong k$。
+\end{solution}
+
+\begin{solution}[6.5]
+  \textbf{(a)} 由定理~\ref{thm:ch6-lhs}，有收敛的谱序列 $E_2^{p,q} = H^p(\Z/2, H^q(N, \F_3)) \Rightarrow H^{p+q}(S_3, \F_3)$。$V = H^q(N, \F_3)$ 是 $\F_3$-向量空间。设 $p \ge 1$。由定理~\ref{thm:ch6-order-kills}，$2H^p(\Z/2, V) = 0$；又取值于 $V$ 的上链都被 $3$ 零化，故 $3H^p(\Z/2, V) = 0$。于是 $H^p(\Z/2, V)$ 被 $3 - 2 = 1$ 零化，为零。所以 $E_2$ 页只有第 $0$ 列 $E_2^{0,q} = H^q(N, \F_3)^{\Z/2}$。$d_r$（$r \ge 2$）从第 $0$ 列出发落到第 $r$ 列，进入第 $0$ 列的来自第 $-r$ 列，都为零，故 $E_\infty = E_2$。由定理~\ref{thm:ch6-filtered-ss} (2)，$H^n(S_3, \F_3)$ 的滤过在 $p \ge 1$ 的各层 $E_\infty^{p,n-p}$ 全为零，故 $F^1H^n = 0$，
+  \[
+    H^n(S_3, \F_3) \cong E_\infty^{0,n} = H^n(N, \F_3)^{\Z/2},
+  \]
+  且由命题~\ref{prop:ch6-five-term} (1) 与定理~\ref{thm:ch6-lhs}，这个同构就是限制映射。
+
+  \textbf{(b)} 令 $\alpha\colon N \to N$，$\alpha(x) = \tau^{-1}x\tau$。由 $\tau = \tau^{-1}$ 与 $\tau\sigma\tau^{-1} = \sigma^{-1}$ 得 $\alpha(\sigma) = \sigma^{-1}$；把 $\alpha$ 线性延拓为 $\Z[N]$ 的环自同构，仍记为 $\alpha$。$Q_n = \Z[N]$，记 $\delta_n = \sigma - 1$（$n$ 奇）或 $\Nm$（$n \ge 2$ 偶），则 $Q_n \to Q_{n-1}$ 为乘以 $\delta_n$。
+
+  \emph{链映射的构造}。加法映射 $\phi_n$ 满足 $\phi_n(\sigma x) = \sigma^{-1}\phi_n(x)$ 当且仅当 $\phi_n(rx) = \alpha(r)\phi_n(x)$ 对一切 $r \in \Z[N]$ 成立，即 $\phi_n(r) = \alpha(r)c_n$，其中 $c_n = \phi_n(1)$；反之任取 $c_n$，此式都给出这样的映射（$\Z[N]$ 交换）。提升 $\id_\Z$ 的条件为 $\varepsilon(c_0) = 1$，链映射条件 $\phi_{n-1}(\delta_n r) = \delta_n\phi_n(r)$ 化为 $\alpha(\delta_n)c_{n-1} = \delta_nc_n$（$n \ge 1$）。注意 $\alpha(\Nm) = \Nm$，$\alpha(\sigma - 1) = -\sigma^{-1}(\sigma - 1)$，$\Nm\sigma^j = \Nm$。对 $c_n = 1, -\sigma^{-1}, -1, \sigma^{-1}$（$n \bmod 4 = 0, 1, 2, 3$）逐一验证：$\varepsilon(c_0) = 1$；
+  \begin{itemize}[leftmargin=1.6em]
+    \item $n \equiv 1$：$-\sigma^{-1}(\sigma - 1) \cdot 1 = (\sigma - 1)(-\sigma^{-1})$；
+    \item $n \equiv 2$：$\Nm \cdot (-\sigma^{-1}) = -\Nm = \Nm \cdot (-1)$；
+    \item $n \equiv 3$：$-\sigma^{-1}(\sigma - 1)(-1) = (\sigma - 1)\sigma^{-1}$；
+    \item $n \equiv 0$，$n \ge 4$：$\Nm\sigma^{-1} = \Nm = \Nm \cdot 1$。
+  \end{itemize}
+  条件只依赖 $n$ 的奇偶与 $c_{n-1}$，故以 $4$ 为周期的取法对一切 $n$ 成立。
+
+  \emph{它计算 $\bar\tau$ 的作用}。按第~\ref{sec:ch6-group-cohomology} 节的共轭作用，$\bar\tau$ 由相容对 $(\alpha, \id_{\F_3})$ 作用，在非齐次上链上为 $f \mapsto f \circ (\alpha \times \cdots \times \alpha)$。在标准分解 $P_\bullet$ 上，这就是 $\Phi \mapsto \Phi \circ \alpha_P$，其中 $\alpha_P(g_0, \dots, g_n) = (\alpha(g_0), \dots, \alpha(g_n))$ 把基元 $[g_1|\cdots|g_n]$ 送到 $[\alpha(g_1)|\cdots|\alpha(g_n)]$，是提升 $\id_\Z$ 的 $\alpha$-半线性链映射。取提升 $\id_\Z$ 的 $N$-链映射 $\theta\colon Q_\bullet \to P_\bullet$，它诱导同构 $H^n(\Hom_N(P_\bullet, \F_3)) \cong H^n(\Hom_N(Q_\bullet, \F_3))$。$\alpha_P\theta$ 与 $\theta\phi$ 都是提升 $\id_\Z$ 的 $\alpha$-半线性链映射 $Q_\bullet \to P_\bullet$；把 $P_\bullet$ 经 $\alpha$ 视为 $N$-模的正合复形（$x$ 作用为 $\alpha(x)$），二者成为自由分解 $Q_\bullet$ 到正合复形的 $N$-链映射，由比较定理（第~5.3 节）同伦：$\alpha_P\theta - \theta\phi = dh + hd$。对上循环 $\Phi$（$\Phi d = 0$），$\Phi\alpha_P\theta - \Phi\theta\phi = (\Phi h)d$，而 $\Phi h$ 是 $N$-线性的（$N$ 在 $\F_3$ 上作用平凡），故两者相差上边缘。因此在 $Q_\bullet$ 上，$\bar\tau$ 的作用为 $[\Psi] \mapsto [\Psi \circ \phi_n]$。
+
+  \emph{计算}。$\Hom_N(Q_n, \F_3) \cong \F_3$，$\Psi \mapsto \Psi(1)$；$\sigma - 1$ 与 $\Nm$ 在 $\F_3$ 上分别作用为 $0$ 与 $3 = 0$，故微分全为零，$H^n(N, \F_3) \cong \F_3$。由于 $\Psi(\sigma^j) = \Psi(1)$，$(\Psi \circ \phi_n)(1) = \Psi(c_n) = \varepsilon(c_n)\Psi(1)$，而 $\varepsilon(c_n) = 1, -1, -1, 1$（$n \bmod 4 = 0, 1, 2, 3$）。所以 $\bar\tau$ 在 $H^n(N, \F_3)$ 上当 $n \equiv 0, 3 \pmod 4$ 时为恒等，当 $n \equiv 1, 2 \pmod 4$ 时为 $-1$。$n = 1$ 时可直接核对：$H^1(N, \F_3) = \Hom(N, \F_3)$，$f \mapsto f \circ \alpha$ 把 $f(\sigma)$ 变为 $f(\sigma^{-1}) = -f(\sigma)$。
+
+  \textbf{(c)} 由 (a)、(b)，$n \equiv 0, 3 \pmod 4$ 时 $H^n(S_3, \F_3) \cong \F_3^{\Z/2} = \F_3$；$n \equiv 1, 2 \pmod 4$ 时不变量为 $\{a \in \F_3 \mid -a = a\} = \{a \mid 2a = 0\} = 0$（$2$ 在 $\F_3$ 中可逆）。故对 $n \ge 1$，$H^n(S_3, \F_3) \cong \F_3$ 当且仅当 $n \equiv 0, 3 \pmod 4$，否则为 $0$。维数序列为 $1, 0, 0, 1, 1, 0, 0, 1, \dots$，周期为 $4$；$H^1 = H^2 = 0$ 与第~\ref{sec:ch6-code} 节脚本的输出一致，$H^3$ 由习题~6.6 核对。
+\end{solution}
+
+\begin{solution}[6.6]
+  下面的脚本把第~\ref{sec:ch6-code} 节的做法改写为任意次数（系数取平凡模），并加入 $A = \F_p[x]/(x^2)$ 的 Hochschild 微分。\texttt{group\_d} 按式~\eqref{eq:ch6-inhom-d} 组装 $d^n$；\texttt{hoch\_d} 按式~\eqref{eq:ch6-hoch-d} 组装 $\delta\colon C^n(A, A) \to C^{n+1}(A, A)$，以 $e_0 = 1$、$e_1 = x$ 为基，上链 $f$ 的坐标为 $f(e_{t_1}, \dots, e_{t_n})$ 在 $e_o$ 上的系数，编号为 $2 \cdot (t_1\cdots t_n)_2 + o$；\texttt{dims} 先断言 $d^{n+1}d^n = 0$，再用 $\dim H^n = \dim C^n - \operatorname{rank} d^n - \operatorname{rank} d^{n-1}$。
+\begin{pythoncode}
+import itertools
+import numpy as np
+def rank(A, p):  # 模 p 的 Gauss 消元求秩
+    A = A.copy() % p; r = 0
+    for c in range(A.shape[1]):
+        nz = np.nonzero(A[r:, c])[0]
+        if nz.size == 0: continue
+        i = r + nz[0]; A[[r, i]] = A[[i, r]]
+        A[r] = A[r] * pow(int(A[r, c]), -1, p) % p
+        A[r + 1:] = (A[r + 1:] - np.outer(A[r + 1:, c], A[r])) % p
+        r += 1
+        if r == A.shape[0]: break
+    return r
+def idx(t, N):  # 把元组 t 读作 N 进制数，作为坐标编号
+    return sum(x * N**(len(t) - 1 - i) for i, x in enumerate(t))
+def group_d(mul, n, p):  # 平凡模 Fp 系数的非齐次上链微分 C(n) -> C(n+1)
+    N = len(mul); D = np.zeros((N**(n + 1), N**n), dtype=np.int64)
+    for g in itertools.product(range(N), repeat=n + 1):
+        r = idx(g, N); D[r, idx(g[1:], N)] += 1; D[r, idx(g[:n], N)] += (-1)**(n + 1)
+        for j in range(n):
+            D[r, idx(g[:j] + (mul[g[j]][g[j + 1]],) + g[j + 2:], N)] += (-1)**(j + 1)
+    return D % p
+def pr(i, j):  # 基 e0 = 1, e1 = x 下 e(i)e(j) 的下标，None 表示 0
+    return i + j if i + j < 2 else None
+def hoch_d(n, p):  # A = Fp[x]/(x*x) 的 Hochschild 微分 C(n) -> C(n+1)
+    D = np.zeros((2**(n + 2), 2**(n + 1)), dtype=np.int64)
+    col = lambda t, o: 2 * idx(t, 2) + o
+    for s in itertools.product(range(2), repeat=n + 1):
+        row = lambda o: 2 * idx(s, 2) + o
+        for o in range(2):
+            if pr(s[0], o) is not None: D[row(pr(s[0], o)), col(s[1:], o)] += 1
+            if pr(o, s[n]) is not None: D[row(pr(o, s[n])), col(s[:n], o)] += (-1)**(n + 1)
+            for j in range(n):
+                if pr(s[j], s[j + 1]) is not None:
+                    D[row(o), col(s[:j] + (pr(s[j], s[j + 1]),) + s[j + 2:], o)] += (-1)**(j + 1)
+    return D % p
+def dims(Ds, p):  # 由微分 d0, ..., dm 求 dim H0, ..., Hm，并验证相邻微分之积为零
+    assert all(not (b @ a % p).any() for a, b in zip(Ds, Ds[1:]))
+    rk = [rank(D, p) for D in Ds]
+    return [Ds[n].shape[1] - rk[n] - (rk[n - 1] if n else 0) for n in range(len(Ds))], rk
+C2 = [[0, 1], [1, 0]]
+C3 = [[(i + j) % 3 for j in range(3)] for i in range(3)]
+V4 = [[i ^ j for j in range(4)] for i in range(4)]
+P = list(itertools.permutations(range(3)))
+S3 = [[P.index(tuple(s[t[i]] for i in range(3))) for t in P] for s in P]
+for name, mul, p in [("S3, F3", S3, 3), ("C3, F3", C3, 3), ("V4, F2", V4, 2),
+                     ("S3, F2", S3, 2), ("C2, F2", C2, 2)]:
+    h, _ = dims([group_d(mul, n, p) for n in range(4)], p)
+    print(f"{name}: dim H0..H3 = {h}")
+for p in (2, 3):
+    h, rk = dims([hoch_d(n, p) for n in range(5)], p)
+    print(f"F{p}[x]/(x*x): dim HH0..HH4 = {h}, rank d0..d4 = {rk}")
+\end{pythoncode}
+
+  \textbf{运行结果}。全部 \texttt{assert} 通过，输出七行：\texttt{S3, F3: dim H0..H3 = [1, 0, 0, 1]}，\texttt{C3, F3: dim H0..H3 = [1, 1, 1, 1]}，\texttt{V4, F2: dim H0..H3 = [1, 2, 3, 4]}，\texttt{S3, F2: dim H0..H3 = [1, 1, 1, 1]}，\texttt{C2, F2: dim H0..H3 = [1, 1, 1, 1]}；\texttt{F2[x]/(x*x): dim HH0..HH4 = [2, 2, 2, 2, 2], rank d0..d4 = [0, 2, 4, 10, 20]}；\texttt{F3[x]/(x*x): dim HH0..HH4 = [2, 1, 1, 1, 1], rank d0..d4 = [0, 3, 4, 11, 20]}。
+
+  \textbf{(a) 的解读}。$\dim H^3(S_3, \F_3) = 1$，与习题~6.5 (c) 一致（$3 \equiv 3 \pmod 4$），$H^1 = H^2 = 0$ 也一致。$\dim H^3(\Z/2 \times \Z/2, \F_2) = 4 = 3 + 1$，与命题~\ref{prop:ch6-zp-cohomology} 一致。对 $H^n(S_3, \F_2)$：它是 $\F_2$-向量空间，整个是 $2$-准素的。$P = \langle\tau\rangle \cong \Z/2$ 是 Sylow $2$-子群，指数为 $3$。由定理~\ref{thm:ch6-order-kills} 之后所述的 $\operatorname{Cor}\circ\Res = [S_3 : P] = 3$，若 $\Res(z) = 0$，则 $3z = 0$，而在 $\F_2$-向量空间中 $3z = z$，故 $z = 0$：$\Res\colon H^n(S_3, \F_2) \to H^n(P, \F_2)$ 单。由例~\ref{ex:ch6-cyclic} (b)（输出中 \texttt{C2, F2} 一行），$H^n(P, \F_2) \cong \F_2$，所以 $\dim H^n(S_3, \F_2) \le 1$。同理，到 Sylow $3$-子群 $A_3$ 的限制在 $H^n(S_3, \F_3)$ 上单（$\operatorname{Cor}\circ\Res = 2$ 在 $\F_3$-向量空间上可逆），与 \texttt{C3, F3} 一行一起说明了那里的维数也不超过 $1$。等号也可解释：$N = A_3$ 的阶 $3$ 与 $2$ 互素，由习题~6.3 (a)，$H^j(N, \F_2) = 0$（$j \ge 1$），推论~\ref{cor:ch6-lhs-five-term} 给出膨胀同构 $H^n(\Z/2, \F_2) \cong H^n(S_3, \F_2)$，故一切维数都是 $1$。
+
+  \textbf{(b) 的解读}。$\dim C^n(A, A) = 2^{n+1}$，由所列秩得 $\dim\HH^n = 2^{n+1} - r_n - r_{n-1}$：$p = 2$ 时为 $2, 2, 2, 2, 2$，$p = 3$ 时为 $2, 1, 1, 1, 1$，与习题~6.4 (b) 的两种情形逐项一致。低次可手算核对：$A$ 交换，故 $d^0 = 0$；由~\eqref{eq:ch6-hoch-d}，$\delta f(1, 1) = f(1)$，$\delta f(1, x) = f(1)x$，$\delta f(x, 1) = xf(1)$，$\delta f(x, x) = 2xf(x)$，所以 $d^1$ 的秩在 $p = 3$ 时为 $3$、在 $p = 2$ 时为 $2$，$\Ker d^1$ 即习题~6.2 中求出的导子空间。
+\end{solution}

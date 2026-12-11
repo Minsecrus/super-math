@@ -1,0 +1,169 @@
+\section*{第 8 章}
+
+\begin{solution}[8.1]
+假设存在 $\beta \in \Omega^1(M)$ 使 $\omega = \dd\beta$。因为 $\dd\omega = 0$，由外微分 Leibniz 律立刻得
+\[
+\dd\bigl(\beta \wedge \omega^{n-1}\bigr)
+= \dd\beta \wedge \omega^{n-1} - \beta \wedge \dd(\omega^{n-1})
+= \omega^n.
+\]
+因 $M$ 是闭（紧致无边）流形，由 Stokes 定理得
+\[
+\int_M \omega^n = \int_M \dd(\beta \wedge \omega^{n-1}) = \int_{\partial M} \beta \wedge \omega^{n-1} = 0.
+\]
+但这与 $\omega^n$ 是处处非零的体积形式（在典范定向下 $\int_M \omega^n > 0$）矛盾！故闭辛流形上的 $\omega$ 必非恰当，即 $[\omega] \neq 0 \in H^2_{\dR}(M)$。
+
+对 $n \ge 2$，球面 $S^{2n}$ 满足 $H^2_{\dR}(S^{2n}) = 0$，即 $S^{2n}$ 上任何闭 $2$-形式都是恰当的。由上述结论即知 $S^{2n}$（$n \ge 2$）不能赋予任何辛形式。
+\end{solution}
+
+\begin{solution}[8.2]
+直接计算缩并：$\iota_{\partial_{\theta_1}}(\dd\theta_1 \wedge \dd\theta_2) = \dd\theta_2$。显然 $\dd(\dd\theta_2) = 0$，故 $\LieL_X\omega = \dd(\iota_X\omega) = 0$，$X = \partial_{\theta_1}$ 是辛向量场。
+
+反证它不是 Hamilton 向量场：若存在全局光滑函数 $H \in C^\infty(T^2)$ 使 $\dd H = \dd\theta_2$，则沿闭合圆周 $\gamma(t) = (0, t)$（$t \in [0, 2\pi]$）积分得
+\[
+0 = H\bigl(\gamma(2\pi)\bigr) - H\bigl(\gamma(0)\bigr)
+  = \int_\gamma \dd H
+  = \int_0^{2\pi} \dd t = 2\pi,
+\]
+矛盾！也可从极值原理看：紧流形 $T^2$ 上任何光滑函数 $H$ 必有临界点（极大值点），该点处 $X_H = 0$，而 $X = \partial_{\theta_1}$ 处处非零。
+
+$X = \partial_{\theta_1}$ 的时间-$\alpha$ 流为 $\varphi_\alpha(\theta_1, \theta_2) = (\theta_1 + \alpha \bmod 2\pi,\; \theta_2)$。当 $\alpha \notin 2\pi\Z$ 时，对所有点均有 $\theta_1 + \alpha \not\equiv \theta_1 \pmod{2\pi}$，故 $\varphi_\alpha$ 没有任何不动点。
+\end{solution}
+
+\begin{solution}[8.3]
+因为 $X, Y$ 是辛向量场，有 $\LieL_X\omega = 0$、$\LieL_Y\omega = 0$ 及 $\dd\omega = 0$，从而 $\dd(\iota_X\omega) = 0$ 与 $\dd(\iota_Y\omega) = 0$。利用恒等式 $\iota_{[X,Y]} = \LieL_X\iota_Y - \iota_Y\LieL_X$ 与 Cartan 公式：
+\begin{align*}
+\iota_{[X,Y]}\omega
+&= \LieL_X(\iota_Y\omega) - \iota_Y(\LieL_X\omega)
+ = \LieL_X(\iota_Y\omega) \\
+&= \dd(\iota_X\iota_Y\omega) + \iota_X\dd(\iota_Y\omega)
+ = \dd\bigl(\omega(Y, X)\bigr).
+\end{align*}
+这就证明了 $[X, Y]$ 是 Hamilton 向量场，其 Hamilton 函数恰为 $h = \omega(Y, X)$。
+
+特别取 $X = X_f,\, Y = X_g$，则
+\[
+\iota_{[X_f, X_g]}\omega
+= \dd\bigl(\omega(X_g, X_f)\bigr)
+= -\dd\bigl(\omega(X_f, X_g)\bigr)
+= -\dd\{f, g\}
+= \iota_{-X_{\{f,g\}}}\omega.
+\]
+由 $\omega$ 的非退化性立得 $X_{\{f,g\}} = -[X_f, X_g]$。最后验证 Jacobi 恒等式：利用 $\{f, g\} = X_g(f)$ 与上述负同态性质，
+\begin{align*}
+\{f, \{g, h\}\}
+&= X_{\{g,h\}}(f) = -[X_g, X_h](f) \\
+&= -X_g\bigl(X_h(f)\bigr) + X_h\bigl(X_g(f)\bigr) \\
+&= -\{\{f, h\}, g\} + \{\{f, g\}, h\} \\
+&= -\{g, \{h, f\}\} - \{h, \{f, g\}\}.
+\end{align*}
+移项即得 $\{f,\{g,h\}\} + \{g,\{h,f\}\} + \{h,\{f,g\}\} = 0$。
+\end{solution}
+
+\begin{solution}[8.4]
+记 $\R^{2n+2}$ 上的径向 Liouville 向量场为 $Y := \frac{1}{2}\sum_{k=1}^{n+1}(x_k\partial_{x_k} + y_k\partial_{y_k})$，其与标准辛形式 $\omega_0 = \sum_{k=1}^{n+1} \dd x_k\wedge\dd y_k$ 的缩并恰为
+\[
+\tilde\alpha := \iota_Y\omega_0
+= \frac{1}{2}\sum_{k=1}^{n+1}(x_k\,\dd y_k - y_k\,\dd x_k),
+\]
+且 $\alpha = i^*\tilde\alpha$（$i\colon S^{2n+1}\into\R^{2n+2}$）。直接求外微分得 $\dd\tilde\alpha = \omega_0$，于是
+\[
+\iota_Y\bigl(\omega_0^{n+1}\bigr)
+= (n+1)\,(\iota_Y\omega_0)\wedge \omega_0^n
+= (n+1)\,\tilde\alpha \wedge (\dd\tilde\alpha)^n.
+\]
+在 $S^{2n+1}$ 上，径向向量场 $Y$ 处处横截于球面（外法向），而 $\omega_0^{n+1}$ 是 $\R^{2n+2}$ 的处处非零体积形式，故拉回至 $S^{2n+1}$ 后
+\[
+\alpha \wedge (\dd\alpha)^n
+= \frac{1}{n+1}\,i^*\bigl(\iota_Y \omega_0^{n+1}\bigr) \neq 0
+\]
+处处非零，即 $\alpha$ 是 $S^{2n+1}$ 上的接触形式。
+
+为求 Reeb 向量场 $R$，考虑切于 $S^{2n+1}$ 的向量场
+\[
+R := 2\sum_{k=1}^{n+1}\left(x_k\frac{\partial}{\partial y_k} - y_k\frac{\partial}{\partial x_k}\right).
+\]
+首先，$R(\sum(x_k^2+y_k^2)) = 0$，故 $R$ 切于 $S^{2n+1}$；其次，在 $S^{2n+1}$ 上计算
+\[
+\alpha(R) = \frac{1}{2}\sum_{k=1}^{n+1} 2(x_k^2 + y_k^2) = |z|^2 = 1;
+\]
+再次，$\iota_R(\dd\tilde\alpha) = \iota_R\omega_0 = -2\sum_{k=1}^{n+1}(x_k\dd x_k + y_k\dd y_k) = -\dd(|z|^2)$，其限制到 $S^{2n+1}$（$|z|^2 \equiv 1$）恒为零，故 $\iota_R\dd\alpha = 0$。由唯一性，$R$ 正是 $\alpha$ 的 Reeb 向量场！在复坐标 $z_k = x_k + iy_k$ 下，$R(z) = 2iz$，其流 $\phi_t(z) = e^{2it}z$ 的全体轨道都是周期为 $\pi$ 的 Hopf 大圆。
+\end{solution}
+
+\begin{solution}[8.5]
+因为线性映射 $A := PM\colon \R^{2n} \to \R^2$ 满射（$M$ 可逆且 $P$ 满射），单位球 $B^{2n}(r)$ 在 $A$ 下的像为
+\[
+A\bigl(B^{2n}(r)\bigr)
+= \bigl\{w \in \R^2 : w^T (A A^T)^{-1} w \le r^2\bigr\}.
+\]
+验证如下：取 $A$ 的奇异值分解 $A = U\Sigma V^T$（$U \in \Orth(2),\, V \in \Orth(2n)$，$\Sigma = [\operatorname{diag}(\sigma_1,\sigma_2), 0]$），则 $A(B^{2n}(r))$ 恰是以半轴 $r\sigma_1, r\sigma_2$ 构成的椭圆，其面积为 $\pi r^2 \sigma_1\sigma_2 = \pi r^2\sqrt{\det(AA^T)} = \pi r^2\sqrt{\det(PMM^TP^T)}$。
+
+记 $A = PM$ 的两行向量为 $u^T, v^T \in (\R^{2n})^*$（即 $u = M^T e_1,\, v = M^T f_1$，其中 $e_1, f_1$ 为 $(q_1, p_1)$ 对应的标准基向量）。则 $2\times 2$ Gram 矩阵为
+\[
+A A^T = \begin{pmatrix} \|u\|^2 & \langle u, v\rangle \\ \langle u, v\rangle & \|v\|^2 \end{pmatrix},
+\quad
+\det(A A^T) = \|u\|^2\|v\|^2 - \langle u, v\rangle^2.
+\]
+另一方面，因 $M \in \Sp(2n,\R)$，其转置 $M^T$ 也属于 $\Sp(2n,\R)$（由 $M J_0^{-1} M^T = J_0^{-1}$ 与 $J_0^{-1} = -J_0$ 立得 $M^T J_0 M = J_0 \iff M J_0 M^T = J_0$）。于是
+\[
+1 = \langle e_1, J_0 f_1\rangle
+  = \langle e_1, M J_0 M^T f_1\rangle
+  = \langle M^T e_1, J_0 M^T f_1\rangle
+  = \langle u, J_0 v\rangle.
+\]
+因为 $J_0$ 是正交矩阵，有 $\|J_0 v\| = \|v\|$ 且 $\langle u, J_0 v\rangle^2$ 与 $\langle u, v\rangle^2$ 之和满足：向量 $v$ 与 $J_0 v$ 相互正交（$\langle v, J_0 v\rangle = 0$）且等长 $\|v\|$！将 $u$ 投影到正交二维子空间 $\operatorname{span}\{v, J_0 v\}$ 上，由 Bessel 不等式立即得
+\[
+\|u\|^2 \ge \frac{\langle u, v\rangle^2}{\|v\|^2}
+          + \frac{\langle u, J_0 v\rangle^2}{\|J_0 v\|^2}
+        = \frac{\langle u, v\rangle^2 + 1}{\|v\|^2}.
+\]
+两边同乘 $\|v\|^2$ 并移项，即得
+\[
+\det\bigl(PMM^TP^T\bigr) = \|u\|^2\|v\|^2 - \langle u, v\rangle^2 \ge 1.
+\]
+故投影椭圆面积 $\pi r^2 \sqrt{\det(PMM^TP^T)} \ge \pi r^2$。
+\end{solution}
+
+\begin{solution}[8.6]
+在实坐标 $z = (x_1, y_1, x_2, y_2) \in S^3$ 下，标准辛形式为 $\omega_0(u, v) = (u_1 v_2 - u_2 v_1) + (u_3 v_4 - u_4 v_3)$，轨道生成向量场为 $X^\#(z) = iz = (-y_1, x_1, -y_2, x_2)$；而 $S^2 \subset \R^3$ 上的标准面积形式为 $\omega_{S^2}(p)(w_1, w_2) = \langle p, w_1 \times w_2\rangle$，Fubini--Study 形式为 $\omega_{\mathrm{FS}} = \frac{1}{4}\omega_{S^2}$。利用中心差分计算 $\dd\pi_z$ 并在 $50$ 个随机切向量对上验证：
+
+\begin{pythoncode}
+import numpy as np
+
+def hopf(z):
+    z1 = z[0] + 1j * z[1]
+    z2 = z[2] + 1j * z[3]
+    prod = np.conj(z1) * z2
+    return np.array([2.0 * prod.real, 2.0 * prod.imag,
+                     abs(z1)**2 - abs(z2)**2])
+
+def d_hopf(z, v, eps=1e-7):
+    return (hopf(z + eps * v) - hopf(z - eps * v)) / (2 * eps)
+
+def omega0(u, v):
+    return (u[0]*v[1] - u[1]*v[0]) + (u[2]*v[3] - u[3]*v[2])
+
+rng = np.random.default_rng(123)
+err_red, err_iso = 0.0, 0.0
+for _ in range(50):
+    z = rng.normal(size=4); z /= np.linalg.norm(z)
+    u = rng.normal(size=4); u -= np.dot(u, z) * z
+    v = rng.normal(size=4); v -= np.dot(v, z) * z
+    p = hopf(z)
+    du, dv = d_hopf(z, u), d_hopf(z, v)
+    w_fs = 0.25 * np.dot(p, np.cross(du, dv))
+    err_red = max(err_red, abs(omega0(u, v) - w_fs))
+    X_orb = np.array([-z[1], z[0], -z[3], z[2]])
+    err_iso = max(err_iso, abs(omega0(X_orb, u)))
+
+print(f"max|i*w0 - pi*wFS| = {err_red:.2e}")
+print(f"max|w0(Xorb, u)|   = {err_iso:.2e}")
+\end{pythoncode}
+
+实测输出：
+\begin{verbatim}
+max|i*w0 - pi*wFS| = 1.18e-09
+max|w0(Xorb, u)|   = 7.77e-16
+\end{verbatim}
+结果证实：在全部 50 组随机采样点与切向量对上，$i^*\omega_0$ 与 $\pi^*(\frac{1}{4}\omega_{S^2})$ 一致至 $1.18\times 10^{-9}$（仅受中心差分步长限制），而轨道切向量 $X^\#(z)$ 与 $T_z S^3$ 处处辛正交至机器精度 $7.77\times 10^{-16}$，精确验证了 Marsden--Weinstein 辛约化定理在 $\C^2/\!/\U(1) = \CP^1 \cong S^2$ 上的具体实现。
+\end{solution}

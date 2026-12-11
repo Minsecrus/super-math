@@ -1,0 +1,252 @@
+% _sol_15.tex — 第 15 章《李群、泛包络代数与最高权表示》全部 6 道习题的参考解答
+\section*{第 15 章}
+
+\begin{solution}[15.1]
+  \textbf{(a)} 记 $u=e^xe^y-1=\sum_{n\ge1}u_n$，$u_n$ 为 $n$ 次齐次部分：
+  \[
+    \begin{aligned}
+      u_1&=x+y,\qquad u_2=\tfrac12x^2+xy+\tfrac12y^2,\\
+      u_3&=\tfrac16x^3+\tfrac12x^2y+\tfrac12xy^2+\tfrac16y^3 .
+    \end{aligned}
+  \]
+  $\log(1+u)=\sum_k(-1)^{k-1}u^k/k$ 中 $u^k$ 的最低次数为 $k$，故 $H_3=u_3-\frac12(u_1u_2+u_2u_1)+\frac13u_1^3$。直接相乘得
+  \[
+    \begin{aligned}
+      u_1u_2+u_2u_1&=x^3+\tfrac32x^2y+xyx+\tfrac12yx^2\\
+      &\quad+\tfrac32xy^2+yxy+\tfrac12y^2x+y^3,
+    \end{aligned}
+  \]
+  而 $u_1^3=(x+y)^3$ 是全部 $8$ 个三字母单词之和，系数都是 $1$。逐词合并系数：$x^3$ 为 $\frac16-\frac12+\frac13=0$；$x^2y$ 为 $\frac12-\frac34+\frac13=\frac1{12}$；$xyx$ 为 $-\frac12+\frac13=-\frac16$；$yx^2$ 为 $-\frac14+\frac13=\frac1{12}$；同样，$xy^2,\,yxy,\,y^2x,\,y^3$ 的系数依次为 $\frac1{12},-\frac16,\frac1{12},0$。于是
+  \[
+    H_3=\tfrac1{12}(x^2y-2xyx+yx^2)+\tfrac1{12}(y^2x-2yxy+xy^2).
+  \]
+  展开 $[x,[x,y]]=x^2y-2xyx+yx^2$，$[y,[y,x]]=y^2x-2yxy+xy^2$，即得 $H_3=\frac1{12}([x,[x,y]]+[y,[y,x]])$。
+
+  \textbf{(b)} 设 $x,y\in M_n(\C)$，$z=[x,y]$ 与 $x,y$ 都交换。令 $\varphi\colon\Q\langle x,y\rangle\to M_n(\C)$ 为把两个变元送到这两个矩阵的代数同态，它把换位子映为换位子。由引理~\ref{lem:ch15-dsw}，$H_m=\frac1m\beta(H_m)$ 是右结合括号 $[a_1,[a_2,\dots,[a_{m-1},a_m]\cdots]]$（$a_i\in\{x,y\}$）的有理线性组合。在 $\varphi$ 下最内层 $[a_{m-1},a_m]$ 的像是 $0$ 或 $\pm z$，当 $m\ge3$ 时再外一层 $[a_{m-2},\pm z]$ 的像为零，所以 $\varphi(H_m)=0$（$m\ge3$），而 $\varphi(H_1)=x+y$，$\varphi(H_2)=\frac12z$。对实数 $t$，$tx,ty$ 满足同样的假设（$[tx,ty]=t^2z$），由定理~\ref{thm:ch15-bch}，存在 $\varepsilon>0$ 使 $|t|<\varepsilon$ 时
+  \[
+    e^{tx}e^{ty}=\exp\bigl(t(x+y)+\tfrac12t^2z\bigr).
+  \]
+  两边的每个矩阵元都是 $t$ 的整函数（矩阵指数级数对一切复矩阵绝对收敛，代入 $t$ 的多项式矩阵后仍关于 $t$ 全纯），它们在区间 $(-\varepsilon,\varepsilon)$ 上相等，由解析函数的唯一性定理对一切 $t$ 相等。取 $t=1$ 得 $e^xe^y=e^{x+y+\frac12[x,y]}$。
+
+  \textbf{(c)} 对 $X=\begin{psmallmatrix}0&a&c\\0&0&b\\0&0&0\end{psmallmatrix}$，$X^2=abE_{13}$，$X^3=0$，故
+  \[
+    \exp X=I+X+\tfrac12X^2=\begin{pmatrix}1&a&c+\frac12ab\\0&1&b\\0&0&1\end{pmatrix}.
+  \]
+  它是严格上三角矩阵到 Heisenberg 群的双射，逆映射为 $\log g=(g-I)-\frac12(g-I)^2$，即把参数为 $(a,b,c)$ 的群元送到参数为 $(a,b,c-\frac12ab)$ 的李代数元。再取参数为 $(a',b',c')$ 的 $Y$，则 $[X,Y]=(ab'-a'b)E_{13}$，而 $E_{13}$ 与一切严格上三角矩阵之积为零，故 (b) 的假设成立。直接相乘，$e^Xe^Y$ 的 $(1,3)$ 元为
+  \[
+    c+c'+\tfrac12ab+\tfrac12a'b'+ab',
+  \]
+  其余非对角元为 $a+a'$ 与 $b+b'$。另一方面 $Z=X+Y+\frac12[X,Y]$ 的参数为 $(a+a',\,b+b',\,c+c'+\frac12(ab'-a'b))$，由上面的公式，$e^Z$ 的 $(1,3)$ 元为 $c+c'+\frac12(ab'-a'b)+\frac12(a+a')(b+b')$，展开后与上式相同，故 $e^Xe^Y=e^Z$。此处 $\exp$ 与 $\log$ 都是多项式，(b) 的等式对一切 $X,Y$ 成立，无需解析延拓。
+\end{solution}
+
+\begin{solution}[15.2]
+  \textbf{(a)} 由 $\sigma_j\sigma_k=\delta_{jk}I+i\sum_l\epsilon_{jkl}\sigma_l$，对 $p,q\in\R^3$ 有
+  \[
+    (p\cdot\sigma)(q\cdot\sigma)=(p\cdot q)I+i\,(p\times q)\cdot\sigma .
+  \]
+  取 $p=q=u$ 得 $(u\cdot\sigma)^2=I$。$X_u=-\frac i2(u\cdot\sigma)$，故 $(\theta X_u)^2=-(\theta/2)^2I$。把指数级数按偶次项与奇次项分开，偶次项之和为 $\cos\frac\theta2\,I$，奇次项之和为 $\sin\frac\theta2\cdot(-i)(u\cdot\sigma)$，即得所述公式。
+
+  记 $c=\cos\frac\theta2$，$s=\sin\frac\theta2$，$A=u\cdot\sigma$，$B=v\cdot\sigma$，$g=cI-isA$，则 $g^{-1}=g^*=cI+isA$，且
+  \[
+    gBg^{-1}=c^2B+ics(BA-AB)+s^2ABA .
+  \]
+  由上面的乘法公式，$BA-AB=-2i(u\times v)\cdot\sigma$；又 $AB=(u\cdot v)I+i(u\times v)\cdot\sigma$，再右乘 $A$，利用 $(u\times v)\cdot u=0$ 与 $(u\times v)\times u=v-(u\cdot v)u$ 得 $ABA=2(u\cdot v)A-B$。代入并用 $c^2-s^2=\cos\theta$，$2cs=\sin\theta$，$2s^2=1-\cos\theta$：
+  \[
+    \begin{aligned}
+      gBg^{-1}&=R(v)\cdot\sigma,\quad\text{其中}\\
+      R(v)&=\cos\theta\,v+\sin\theta\,(u\times v)\\
+      &\quad+(1-\cos\theta)(u\cdot v)\,u .
+    \end{aligned}
+  \]
+  由于 $X_v=-\frac i2(v\cdot\sigma)$ 关于 $v$ 线性，$\Ad_g$ 在坐标 $v$ 下就是 $R$。$R(u)=u$；对 $v\perp u$，$R(v)=\cos\theta\,v+\sin\theta\,(u\times v)$，而单位向量 $v\perp u$ 时 $(v,u\times v,u)$ 是右手标准正交基，所以 $R$ 是绕轴 $u$ 转角 $\theta$ 的旋转。
+
+  \textbf{(b)} 记 $p\colon\SU(2)\to\SO(3)$ 为命题~\ref{prop:ch15-su2-so3} 的覆叠。$V(n)$ 限制到实子代数 $\mathfrak{su}(2)\subseteq\fsl_2(\C)$ 是实李代数同态 $\mathfrak{su}(2)\to\fgl(V(n))$；$\SU(2)\cong S^3$ 单连通，由定理~\ref{thm:ch15-lie-correspondence}(2) 它唯一地积分为李群同态 $\pi_n\colon\SU(2)\to\GL(V(n))$。由 (a)，$-I=\exp(2\pi e_3)$，其中 $e_3=-\frac i2\sigma_3=-\frac i2h$。由定理~\ref{thm:ch15-exp}(2)，$\pi_n(-I)=\exp(2\pi\,d\pi_n(e_3))=\exp(-\pi i\,h|_{V(n)})$，它在 $v_j$ 上作用为 $e^{-\pi i(n-2j)}=(-1)^n$。因此 $\pi_n$ 在 $\Ker p=\{\pm I\}$ 上平凡当且仅当 $n$ 为偶数；此时 $\pi_n$ 经 $\SO(3)=\SU(2)/\{\pm I\}$ 分解（$p$ 是局部微分同胚，分解所得的同态光滑），$n$ 为奇数时则不能分解。
+
+  对连通李群的表示 $\pi$，子空间 $W$ 是 $G$-稳定的当且仅当它是 $d\pi(\fg)$-稳定的：若 $W$ 在诸 $d\pi(\xi)$ 下稳定，则在 $\pi(\exp\xi)=\exp(d\pi(\xi))$ 下稳定，而由定理~\ref{thm:ch15-exp}(4) 这些元素生成 $\pi(G)$；反之对 $t\mapsto\pi(\exp t\xi)w$ 在 $0$ 处求导。复子空间在 $\mathfrak{su}(2)$ 下稳定当且仅当在其复张成 $\fsl_2(\C)$ 下稳定。设 $\pi$ 是 $\SO(3)$ 的有限维不可约复表示，$p$ 满射，故 $\pi\circ p$ 是 $\SU(2)$ 的不可约表示，其微分复线性延拓后是 $\fsl_2(\C)$ 的不可约表示，由定理~\ref{thm:ch15-sl2}(1) 同构于某个 $V(n)$，于是 $\pi\circ p\cong\pi_n$（单连通群的表示由其微分决定）。$\pi\circ p$ 在 $-I$ 上平凡，故 $n=2l$ 为偶数。反之每个 $\pi_{2l}$ 下降为 $\SO(3)$ 的表示，按上述等价它不可约，维数 $2l+1$ 两两不同。所以 $\SO(3)$ 的不可约表示恰为 $V(2l)$，$l\ge0$。
+
+  \textbf{(c)} 若 $g\in Z(\SU(2))$，则 $g\exp(t\xi)g^{-1}=\exp(t\xi)$，对 $t$ 求导得 $\Ad_g\xi=\xi$（$\xi\in\mathfrak{su}(2)$），即 $g\in\Ker\Ad=\{\pm I\}$（命题~\ref{prop:ch15-su2-so3}）；反之 $\pm I$ 居中心。
+
+  任一 $g\in\SU(2)$ 是酉矩阵，可酉对角化：$g=k\,\mathrm{diag}(e^{i\varphi},e^{-i\varphi})\,k^{-1}$，$k\in\mathrm{U}(2)$（$\det g=1$ 使两个特征值互为倒数）。令 $\xi=k\,\mathrm{diag}(i\varphi,-i\varphi)\,k^{-1}$，它反 Hermite 且迹为零，属于 $\mathfrak{su}(2)$，且 $e^\xi=g$。故 $\exp\colon\mathfrak{su}(2)\to\SU(2)$ 满射。
+
+  设 $X\in\fsl_2(\R)$。由 Cayley--Hamilton 定理，$X^2=-(\det X)I$。若 $\det X<0$，$X$ 有实特征值 $\pm a$（$a>0$），可对角化，$\tr e^X=2\cosh a>2$。若 $\det X=0$，则 $X^2=0$，$e^X=I+X$，$\tr e^X=2$。若 $\det X>0$，$X$ 有互异特征值 $\pm ib$（$b>0$），在 $\C$ 上可对角化，$e^X$ 的特征值为 $e^{\pm ib}$，$\tr e^X=2\cos b$；若它等于 $-2$，则 $e^{ib}=e^{-ib}=-1$，$e^X$ 相似于 $-I$，从而等于 $-I$。所以 $\exp(\fsl_2(\R))$ 中迹为 $-2$ 的元素只有 $-I$（它确在像中：$\exp\begin{psmallmatrix}0&-\pi\\\pi&0\end{psmallmatrix}=-I$），而 $\begin{psmallmatrix}-1&1\\0&-1\end{psmallmatrix}$ 等迹为 $-2$ 且不等于 $-I$ 的元素都不在像中。
+\end{solution}
+
+\begin{solution}[15.3]
+  沿用基 $v_j=f^jv_\lambda$：$hv_j=(\lambda-2j)v_j$，$fv_j=v_{j+1}$，$ev_j=j(\lambda-j+1)v_{j-1}$。
+
+  \textbf{(a)} 由命题~\ref{prop:ch15-verma}(1)（此处 $\fn^+=\C e$），$\Hom_\fg(M(\mu),M(\lambda))\cong\{v\in M(\lambda)_\mu\mid ev=0\}$。$M(\lambda)_\mu\neq0$ 当且仅当 $\mu=\lambda-2j$，$j\in\Z_{\ge0}$，此时 $M(\lambda)_\mu=\C v_j$ 是一维的。$ev_j=0$ 当且仅当 $j=0$，或 $j\ge1$ 且 $\lambda=j-1$。后者即 $\lambda\in\Z_{\ge0}$、$j=\lambda+1$、$\mu=-\lambda-2$。两种情形不会同时出现（否则 $\lambda=-1$），且满足条件的向量构成一维空间，故 $\Hom$ 的维数为 $1$。非零同态都是单射：$\varphi(v_\mu)=cv_j$（$c\neq0$）时 $\varphi(f^iv_\mu)=cv_{i+j}$，这些向量线性无关。
+
+  \textbf{(b)} 设 $Y\subseteq M(n)$ 为子模。它是权模，而 $M(n)$ 的权空间都是一维的，故 $Y=\mathrm{span}\{v_j\mid j\in S\}$。由 $fv_j=v_{j+1}$，$S$ 若非空则形如 $\{j\mid j\ge j_0\}$。若 $1\le j_0\le n$，则 $ev_{j_0}=j_0(n-j_0+1)v_{j_0-1}$ 的系数非零，$v_{j_0-1}\in Y$，与 $j_0$ 的最小性矛盾；若 $j_0\ge n+2$，系数 $j_0(n-j_0+1)$ 中两因子都非零，同样矛盾。所以 $j_0\in\{0,n+1\}$，$Y$ 为 $0$、$\mathrm{span}\{v_j\mid j\ge n+1\}$ 或 $M(n)$；由 (a)，中间者是单射 $M(-n-2)\to M(n)$ 的像。
+
+  \textbf{(c)} 在 $M(\lambda)$ 的 $v_j$ 上，
+  \[
+    \begin{aligned}
+      Cv_j&=\bigl[(j+1)(\lambda-j)+j(\lambda-j+1)\\
+      &\qquad+\tfrac12(\lambda-2j)^2\bigr]v_j=\tfrac12\lambda(\lambda+2)\,v_j ,
+    \end{aligned}
+  \]
+  $j$ 的各项相消。$\lambda=n$ 与 $\lambda=-n-2$ 都给出 $\frac12n(n+2)$。（Killing 型为 $4\tr(xy)$，相应的 Casimir 元为 $\Omega=\frac14C$，取值 $\frac18\lambda(\lambda+2)$ 与命题~\ref{prop:ch15-casimir} 一致。）$C$ 居中心，非零同态 $\varphi\colon M(\mu)\to M(\lambda)$ 满足 $\varphi(Cv_\mu)=C\varphi(v_\mu)$ 且 $\varphi(v_\mu)\neq0$，故 $\mu(\mu+2)=\lambda(\lambda+2)$，即 $(\mu-\lambda)(\mu+\lambda+2)=0$。这正是 (a) 中 $\mu$ 的两种可能，也就是 $\mu+\rho\in\{\pm(\lambda+\rho)\}=W(\lambda+\rho)$（$\rho=1$）。纯量相等只是必要条件：$\lambda=-3$、$\mu=1$ 时纯量相同，但 $\lambda\notin\Z_{\ge0}$，$\Hom(M(1),M(-3))=0$，而反方向 $\Hom(M(-3),M(1))\neq0$。
+
+  \textbf{(d)} 设 $M(\lambda)=Y\oplus Y'$。$Y,Y'$ 都是权模，故 $\C v_0=M(\lambda)_\lambda=Y_\lambda\oplus Y'_\lambda$，一维空间只能落在其中之一，不妨 $v_0\in Y$。$v_0$ 生成 $M(\lambda)$，故 $Y=M(\lambda)$，$Y'=0$。
+\end{solution}
+
+\begin{solution}[15.4]
+  \textbf{(a)} 设 $\lambda\in P^+$，$V=L(\lambda)$，由定理~\ref{thm:ch15-highest-weight}(2) 它是有限维的。$V^*$ 不可约：若 $X\subseteq V^*$ 是子模，则 $X^\perp=\{v\mid f(v)=0,\ \forall f\in X\}$ 是子模（$f(xv)=-(xf)(v)=0$），故 $X^\perp\in\{0,V\}$，$X\in\{V^*,0\}$。取 $V$ 的权向量基及其对偶基，对权为 $\mu$ 的基向量 $v$ 与 $t\in\fh$，$(tv^*)(u)=-v^*(tu)$，逐个检验基向量 $u$ 得 $tv^*=-\mu(t)v^*$；故 $\dim(V^*)_{-\mu}=\dim V_\mu$。由第~14.3 节，$w_0\Phi^+=-\Phi^+$，从而 $w_0Q^+=-Q^+$。对 $V$ 的任一权 $\mu$，$w_0\mu$ 也是权（命题~\ref{prop:ch15-fd-weights}），故 $\lambda-w_0\mu\in Q^+$，作用 $w_0$ 得 $\mu-w_0\lambda\in Q^+$；而 $w_0\lambda$ 是权。于是 $-w_0\lambda$ 是 $V^*$ 的权，且 $V^*$ 的每个权 $-\mu$ 都满足 $-\mu\le-w_0\lambda$，所以权 $-w_0\lambda$ 的向量被诸 $e_i$ 零化，是最高权向量。由定理~\ref{thm:ch15-highest-weight}(1)，$L(\lambda)^*\cong L(-w_0\lambda)$。
+
+  对 $\fsl_3$，$W=S_3$ 置换 $\varepsilon_1,\varepsilon_2,\varepsilon_3$，$w_0$ 把 $\varepsilon_i$ 送到 $\varepsilon_{4-i}$（它把每个 $\varepsilon_i-\varepsilon_j$，$i<j$，变为负根）。于是 $-w_0\omega_1=-\varepsilon_3=\varepsilon_1+\varepsilon_2=\omega_2$，$-w_0\omega_2=-\varepsilon_3-\varepsilon_2=\omega_1$（$\varepsilon_1+\varepsilon_2+\varepsilon_3=0$），$-w_0(a\omega_1+b\omega_2)=b\omega_1+a\omega_2$，即 $L(a,b)^*\cong L(b,a)$。
+
+  \textbf{(b)} 记 $x_i=e^{\varepsilon_i}$，$x_1x_2x_3=1$。$\operatorname{ch}\C^3=x_1+x_2+x_3$。由例~\ref{ex:ch15-sln-reps}，$L(2,0)=\Sym^2\C^3$，$L(0,1)=\bigwedge^2\C^3$，其特征标分别为 $\sum_{i\le j}x_ix_j$ 与 $\sum_{i<j}x_ix_j$，二者之和为 $(x_1+x_2+x_3)^2=\operatorname{ch}(\C^3\otimes\C^3)$。特征标对张量积可乘，且决定有限维模，故 $\C^3\otimes\C^3\cong L(2,0)\oplus L(0,1)$。同理
+  \[
+    \operatorname{ch}\bigl(\C^3\otimes(\C^3)^*\bigr)=\sum_{i,j}x_ix_j^{-1}=3+\sum_{\alpha\in\Phi}e^\alpha .
+  \]
+  $L(1,1)$ 是伴随表示，根空间一维、零权空间为 $\fh$，$\operatorname{ch}L(1,1)=2+\sum_{\alpha\in\Phi}e^\alpha$，加上 $\operatorname{ch}L(0,0)=1$ 即得上式，故 $\C^3\otimes(\C^3)^*\cong L(1,1)\oplus L(0,0)$（即 $\fgl_3=\fsl_3\oplus\C I$）。
+
+  \textbf{(c)} 用 Dynkin 标号，$\alpha_1=(2,-1)$，$\alpha_2=(-1,2)$，$\theta=(1,1)$。$V=L(1,1)$ 的权为 $0$（重数 $2$）与六个根（重数 $1$）。$(V\otimes V)_\nu$ 的维数为 $\sum_{\mu}\dim V_\mu\dim V_{\nu-\mu}$，对支配权 $\nu$ 逐一计数有序对：$(2,2)=\theta+\theta$，得 $1$；$(3,0)=\alpha_1+\theta=\theta+\alpha_1$，得 $2$；$(0,3)$ 同理得 $2$；$(1,1)=\theta$ 来自 $(0,\theta)$、$(\theta,0)$（各 $2$）与 $(\alpha_1,\alpha_2)$、$(\alpha_2,\alpha_1)$（各 $1$），得 $6$；$(0,0)$ 来自 $(0,0)$（$4$）与六对 $(\alpha,-\alpha)$，得 $10$。轨道长分别为 $6,3,3,6,1$，核对 $6+6+6+36+10=64$。
+
+  第~\ref{sec:ch15-code} 节的输出给出：$L(2,2)$ 的支配权重数 $(2,2){:}1$，$(3,0){:}1$，$(0,3){:}1$，$(1,1){:}2$，$(0,0){:}3$；$L(3,0)$ 为 $(3,0){:}1$，$(1,1){:}1$，$(0,0){:}1$；$L(1,1)$ 为 $(1,1){:}1$，$(0,0){:}2$。由 (a)，$\dim L(\lambda)^*_\mu=\dim L(\lambda)_{-\mu}=\dim L(\lambda)_{-w_0\mu}$，故 $L(0,3)=L(3,0)^*$ 的支配权重数为 $(0,3){:}1$，$(1,1){:}1$，$(0,0){:}1$。设 $V\otimes V\cong\bigoplus_\nu L(\nu)^{\oplus c_\nu}$（定理~\ref{thm:ch15-highest-weight}）。$L(\nu)$ 的权都 $\le\nu$ 且 $\nu$ 的重数为 $1$，故按从高到低的顺序，$c_\nu$ 等于 $\nu$ 处的重数减去已确定的更高成分在 $\nu$ 处的贡献：
+  \[
+    \begin{aligned}
+      c_{(2,2)}&=1,\quad c_{(3,0)}=2-1=1,\quad c_{(0,3)}=2-1=1,\\
+      c_{(1,1)}&=6-(2+1+1)=2,\\
+      c_{(0,0)}&=10-(3+1+1+2\cdot2)=1 .
+    \end{aligned}
+  \]
+  于是 $L(1,1)\otimes L(1,1)\cong L(2,2)\oplus L(3,0)\oplus L(0,3)\oplus L(1,1)^{\oplus2}\oplus L(0,0)$。由 $\dim L(a,b)=\frac12(a+1)(b+1)(a+b+2)$，维数为 $27+10+10+8+8+1=64=8^2$。
+\end{solution}
+
+\begin{solution}[15.5]
+  正根为 $\varepsilon_i-\varepsilon_j$（$i<j$），单根 $\alpha_i=\varepsilon_i-\varepsilon_{i+1}$。各根等长，取 $\R^N$ 的标准内积（$\sum_i\varepsilon_i$ 与诸根正交），则 $\alpha^\vee=\alpha$，对 $\lambda=\sum_i\lambda_i\varepsilon_i$ 有 $\langle\lambda,(\varepsilon_i-\varepsilon_j)^\vee\rangle=\lambda_i-\lambda_j$。$s_{\varepsilon_i-\varepsilon_j}$ 交换第 $i,j$ 个坐标，$W=S_N$ 按 $w(\sum_i\lambda_i\varepsilon_i)=\sum_i\lambda_i\varepsilon_{w(i)}$ 作用，$e^{w\lambda}=\prod_ix_{w(i)}^{\lambda_i}$。每个单反射是对换，故 $(-1)^{\ell(w)}=\operatorname{sgn}w$。
+
+  \textbf{(a)} $\sum_{i<j}(\varepsilon_i-\varepsilon_j)$ 中 $\varepsilon_i$ 的系数为 $(N-i)-(i-1)$，故
+  \[
+    \rho=\sum_i\tfrac{N+1-2i}2\varepsilon_i=\sum_i(N-i)\varepsilon_i-\tfrac{N-1}2\sum_i\varepsilon_i ,
+  \]
+  而在迹零对角矩阵上 $\sum_i\varepsilon_i=0$，得 $\rho=\sum_i(N-i)\varepsilon_i$。也可直接核对 $\langle\rho,\alpha_i^\vee\rangle=(N-i)-(N-i-1)=1$。
+
+  \textbf{(b)} 每个 $i$ 在 $\prod_{i<j}x_i$ 中出现 $N-i$ 次，故 $e^\rho=\prod_ix_i^{N-i}=\prod_{i<j}x_i$，从而
+  \[
+    e^\rho\prod_{i<j}\bigl(1-x_jx_i^{-1}\bigr)=\prod_{i<j}(x_i-x_j).
+  \]
+  Vandermonde 行列式：在 $\Z[x_1,\dots,x_N]$ 中交换 $x_i,x_j$ 即交换 $\det(x_i^{N-j})$ 的两行，行列式变号，故它在 $x_i=x_j$ 时为零，被 $x_i-x_j$ 整除；诸 $x_i-x_j$ 是唯一分解整环中两两不相伴的素元，故其积整除行列式。两者都是 $\binom N2$ 次齐次多项式，单项式 $x_1^{N-1}x_2^{N-2}\cdots x_N^0$ 的系数都是 $1$（行列式中只来自对角项；乘积中 $x_1$ 只出现在 $N-1$ 个因子 $x_1-x_j$ 里，要得到 $x_1^{N-1}$ 必须在每个这样的因子中取 $x_1$，依次对 $x_2,\dots,x_{N-1}$ 同样论证，取法唯一），所以 $\det(x_i^{N-j})=\prod_{i<j}(x_i-x_j)$。另一方面按列展开，
+  \[
+    \det(x_i^{N-j})=\sum_{w\in S_N}\operatorname{sgn}w\prod_jx_{w(j)}^{N-j}=\sum_{w\in W}(-1)^{\ell(w)}e^{w\rho}.
+  \]
+  两式合并即 Weyl 分母公式。
+
+  \textbf{(c)} 同理 $\lambda+\rho=\sum_j(\lambda_j+N-j)\varepsilon_j$ 给出 $\sum_w(-1)^{\ell(w)}e^{w(\lambda+\rho)}=\det(x_i^{\lambda_j+N-j})$。在 $\Z[x_1,\dots,x_N]$ 中，后者是交错多项式，按 (b) 的论证被 Vandermonde 积整除，商为 Schur 多项式 $s_\lambda$（第~3.3 节）。设 $\pi\colon\Z[x_1,\dots,x_N]\to\Z[P]$ 为 $x_i\mapsto e^{\varepsilon_i}$。由定理~\ref{thm:ch15-weyl-character}，$\pi(\det(x_i^{N-j}))\operatorname{ch}L(\lambda)=\pi(\det(x_i^{\lambda_j+N-j}))=\pi(\det(x_i^{N-j}))\,\pi(s_\lambda)$。$P$ 是秩 $N-1$ 的自由交换群，$\Z[P]$ 是 Laurent 多项式环，为整环；分母非零（$\rho$ 严格支配，诸 $e^{w\rho}$ 互不相同）。消去得 $\operatorname{ch}L(\lambda)=s_\lambda(x_1,\dots,x_N)$。各 $\lambda_i$ 同加 $c$ 时 $s_\lambda$ 乘以 $(x_1\cdots x_N)^c$，在 $\Z[P]$ 中不变，与 $\lambda$ 的选取无关。
+
+  \textbf{(d)} 对 $\alpha=\varepsilon_i-\varepsilon_j$（$i<j$），$\langle\lambda+\rho,\alpha^\vee\rangle=(\lambda_i+N-i)-(\lambda_j+N-j)=\lambda_i-\lambda_j+j-i$，$\langle\rho,\alpha^\vee\rangle=j-i$。代入推论~\ref{cor:ch15-weyl-dimension}：
+  \[
+    \dim L(\lambda)=\prod_{1\le i<j\le N}\frac{\lambda_i-\lambda_j+j-i}{j-i}.
+  \]
+  这与第~3.3 节 Schur--Weyl 对偶给出的 $\dim S_\lambda V=s_\lambda(1,\dots,1)$ 的公式完全相同。原因是：$\tr(g|_{S_\lambda V})=s_\lambda(x)$ 说明 $S_\lambda\C^N$ 在对角环面下的权分解的生成函数是 $s_\lambda$，限制到 $\fsl_N$ 后其特征标是 $\pi(s_\lambda)=\operatorname{ch}L(\lambda)$，故 $S_\lambda\C^N|_{\fsl_N}\cong L(\lambda)$。例如 $N=3$ 时 $\lambda=(\lambda_1,\lambda_2,\lambda_3)$ 对应 Dynkin 标号 $(a,b)=(\lambda_1-\lambda_2,\lambda_2-\lambda_3)$，公式化为 $\frac12(a+1)(b+1)(a+b+2)$；$\lambda=(2,1,0)$ 给出 $2\cdot2\cdot2=8$。
+\end{solution}
+
+\begin{solution}[15.6]
+  由 $\alpha_i^\vee=2\alpha_i/(\alpha_i,\alpha_i)$ 与 $\langle\omega_i,\alpha_j^\vee\rangle=\delta_{ij}$ 得 $(\omega_i,\alpha_j)=\delta_{ij}d_j$，$D=\mathrm{diag}(d_1,d_2)=\mathrm{diag}(1,\frac12)$；又 $\alpha_j=\sum_ka_{jk}\omega_k$，故 Gram 矩阵 $G$ 满足 $GA^{\mathsf T}=D$，$G=DA^{-\mathsf T}=\begin{psmallmatrix}1&1/2\\1/2&1/2\end{psmallmatrix}$。这与 $\varepsilon$-坐标中 $\alpha_1=\varepsilon_1-\varepsilon_2$、$\alpha_2=\varepsilon_2$、$\omega_1=\varepsilon_1$、$\omega_2=\frac12(\varepsilon_1+\varepsilon_2)$ 相符（$\fso_5$ 的约定见第~14.3 节），Dynkin 标号 $(a,b)$ 对应 $\varepsilon$-坐标 $(a+\frac b2,\frac b2)$。脚本沿用正文的 Freudenthal 递推；正根由第~14.4 节的根串算法生成；Weyl 群由两个单反射在 Dynkin 标号坐标下的矩阵生成，$(-1)^{\ell(w)}=\det w$；Kostant 分拆函数按正根逐个递归计数。
+\begin{pythoncode}
+from sympy import Matrix, Rational, prod, eye
+A = Matrix([[2, -2], [-1, 2]])          # B2, alpha1 为长根
+G = Matrix.diag(1, Rational(1, 2)) * A.T.inv()   # 基本权的 Gram 矩阵
+RHO = Matrix([1, 1])
+ip = lambda u, v: (u.T * G * v)[0]
+lab = lambda k: A.T * Matrix(k)         # 单根坐标转 Dynkin 标号
+root = lambda mu: A.T.inv() * mu        # Dynkin 标号转单根坐标
+refl = lambda mu, i: mu - mu[i] * A[i, :].T
+def positive_roots():                   # 按高度逐层的根串算法
+    roots, layer = {(1, 0), (0, 1)}, [(1, 0), (0, 1)]
+    while layer:
+        nxt = []
+        for b in layer:
+            for i in range(2):
+                p, down, c = lab(b)[i], 0, list(b)
+                while True:
+                    c[i] -= 1
+                    if tuple(c) not in roots: break
+                    down += 1
+                new = tuple(b[j] + (j == i) for j in range(2))
+                if down - p > 0 and new not in roots:
+                    roots.add(new); nxt.append(new)
+        layer = nxt
+    return sorted(roots)
+POS = positive_roots()
+S = [eye(2) - A[i, :].T * eye(2)[i, :] for i in range(2)]
+W, todo = [eye(2)], [eye(2)]
+while todo:                             # 由单反射生成 Weyl 群
+    w = todo.pop()
+    for s in S:
+        if s * w not in W:
+            W.append(s * w); todo.append(s * w)
+orbit = lambda mu: {tuple(w * Matrix(mu)) for w in W}
+def dominant(mu):
+    while any(c < 0 for c in mu):
+        mu = refl(mu, [c < 0 for c in mu].index(True))
+    return mu
+def below(lam, mu):                     # 判断 lam - mu 是否属于 Q+
+    return all(c.is_integer and c >= 0 for c in root(lam - mu))
+def freudenthal(lam):
+    lam, m, n = Matrix(lam), {}, 2 * sum(lam) + 2
+    doms = [Matrix([a, b]) for a in range(n) for b in range(n)]
+    doms = [mu for mu in doms if below(lam, mu)]
+    doms.sort(key=lambda mu: -ip(mu, RHO))          # 自高向低处理
+    for mu in doms:
+        s, c = 0, ip(lam + RHO, lam + RHO) - ip(mu + RHO, mu + RHO)
+        for k in POS:
+            j = 1
+            while below(lam, dominant(mu + j * lab(k))):
+                nu = mu + j * lab(k)
+                s += ip(nu, lab(k)) * m[tuple(dominant(nu))]; j += 1
+        m[tuple(mu)] = 1 if mu == lam else 2 * s / c
+    return m
+def weyl_dim(lam):
+    lr = Matrix(lam) + RHO
+    return prod(ip(lr, lab(k)) / ip(RHO, lab(k)) for k in POS)
+def kp(beta, rs=POS):                   # Kostant 分拆函数, 单根坐标
+    if any(not c.is_integer or c < 0 for c in beta): return 0
+    if not rs: return int(all(c == 0 for c in beta))
+    r, total, k = rs[0], 0, 0
+    while all(beta[i] - k * r[i] >= 0 for i in range(2)):
+        rest = Matrix([beta[i] - k * r[i] for i in range(2)])
+        total, k = total + kp(rest, rs[1:]), k + 1
+    return total
+def kostant(lam, mu):                   # Kostant 重数公式
+    lr, mr = Matrix(lam) + RHO, Matrix(mu) + RHO
+    return sum(w.det() * kp(root(w * lr - mr)) for w in W)
+print("Phi+", POS, "|W|", len(W))
+for lam in [(1, 0), (0, 1), (1, 1)]:
+    m = freudenthal(lam)
+    total = sum(v * len(orbit(mu)) for mu, v in m.items())
+    ks = {mu: kostant(lam, mu) for mu in m}
+    print(lam, m, "sum", total, "Weyl", weyl_dim(lam), "Kostant", ks)
+for lam in [(1, 0), (0, 1), (1, 1)]:    # 权图: 2 倍 epsilon 坐标
+    pts = {(2 * w[0] + w[1], w[1]): v
+           for mu, v in freudenthal(lam).items() for w in orbit(mu)}
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    print("diagram", lam, "eps", (lam[0] + Rational(lam[1], 2), Rational(lam[1], 2)))
+    for y in range(max(ys), min(ys) - 1, -2):
+        row = [str(pts.get((x, y), ".")) for x in range(min(xs), max(xs) + 1, 2)]
+        print("".join(row))
+\end{pythoncode}
+  \textbf{运行输出}：前四行为
+  {\raggedright
+  \begin{itemize}[leftmargin=1.6em]
+    \item \texttt{Phi+ [(0, 1), (1, 0), (1, 1), (1, 2)] |W| 8}；
+    \item \texttt{(1, 0) \{(1, 0): 1, (0, 0): 1\} sum 5 Weyl 5 Kostant \{(1, 0): 1, (0, 0): 1\}}；
+    \item \texttt{(0, 1) \{(0, 1): 1\} sum 4 Weyl 4 Kostant \{(0, 1): 1\}}；
+    \item \texttt{(1, 1) \{(1, 1): 1, (0, 1): 2\} sum 16 Weyl 16 Kostant \{(1, 1): 1, (0, 1): 2\}}。
+  \end{itemize}\par}
+  随后依次打印 \texttt{diagram (1, 0) eps (1, 0)}、\texttt{diagram (0, 1) eps (1/2, 1/2)}、\texttt{diagram (1, 1) eps (3/2, 1/2)} 及三个权图（以 $2\varepsilon$-坐标为格点，点号表示该格点不是权，数字为重数），从左到右为：
+  \[
+    \begin{array}{ccc}\cdot&1&\cdot\\1&1&1\\\cdot&1&\cdot\end{array}
+    \qquad
+    \begin{array}{cc}1&1\\1&1\end{array}
+    \qquad
+    \begin{array}{cccc}\cdot&1&1&\cdot\\1&2&2&1\\1&2&2&1\\\cdot&1&1&\cdot\end{array}
+  \]
+
+  \textbf{解读。}(a) 根串算法得到 $\Phi^+=\{\alpha_2,\alpha_1,\alpha_1+\alpha_2,\alpha_1+2\alpha_2\}$，即 $\varepsilon_2,\ \varepsilon_1-\varepsilon_2,\ \varepsilon_1,\ \varepsilon_1+\varepsilon_2$；最后一个根出现在 $\beta=\alpha_1+\alpha_2$、$i=2$ 处：$\langle\beta,\alpha_2^\vee\rangle=a_{12}+a_{22}=0$，向下延伸一步（$\beta-\alpha_2=\alpha_1$），故 $q=1$。$|W|=8$。三个表示的支配权重数为：$L(\omega_1)$ 中 $\omega_1{:}1$、$0{:}1$；$L(\omega_2)$ 中 $\omega_2{:}1$；$L(\omega_1+\omega_2)$ 中 $\omega_1+\omega_2{:}1$、$\omega_2{:}2$。乘以轨道长（$4$；$1$；$4$；$8$；$4$）求和得 $5,4,16$。手算核对两处：$L(\omega_1)$ 的零权，$|\lambda+\rho|^2-|\rho|^2=\frac{26}4-\frac{10}4=4$，右边只有短根 $\varepsilon_1,\varepsilon_2$ 本身是权，得 $2(1+1)=4$，故重数为 $1$；$L(\omega_1+\omega_2)$ 的权 $\mu=\omega_2$，左边系数 $|(3,1)|^2-|(2,1)|^2=5$，右边 $\mu+\alpha$ 对 $\alpha=\varepsilon_1-\varepsilon_2,\varepsilon_2,\varepsilon_1$ 是重数 $1$ 的权，内积依次为 $2,\frac32,\frac32$，而 $\mu+\varepsilon_1+\varepsilon_2$ 不是权，得 $2\cdot5=10$，重数 $10/5=2$。Weyl 维数公式：对 $\alpha=\varepsilon_1-\varepsilon_2,\varepsilon_2,\varepsilon_1,\varepsilon_1+\varepsilon_2$，$(\rho,\alpha)$ 依次为 $1,\frac12,\frac32,2$，乘积 $\frac32$，故 $\lambda+\rho=(l_1,l_2)$ 时 $\dim L(\lambda)=\frac23l_1l_2(l_1^2-l_2^2)$，在 $(\frac52,\frac12)$、$(2,1)$、$(3,1)$ 处取值 $5,4,16$，与输出一致。
+
+  (b) $L(\omega_1)$ 的权为 $\pm\varepsilon_1,\pm\varepsilon_2,0$，重数均为 $1$。按第~14.3 节，$\fso_5$ 的 Cartan 子代数 $\mathrm{diag}(t_1,t_2,-t_1,-t_2,0)$ 作用于 $\C^5$ 的标准基，权恰为 $\varepsilon_1,\varepsilon_2,-\varepsilon_1,-\varepsilon_2,0$；特征标相同，故向量表示 $\C^5\cong L(\omega_1)$。$L(\omega_2)$ 的权为 $(\pm\frac12,\pm\frac12)$，坐标是半整数；而 $\C^5$ 的任何张量幂及其子商的权都是整坐标，所以 $L(\omega_2)$ 不出现在其中。用群的语言：取 $t\in\fh$ 使 $\varepsilon_1(t)=1$、$\varepsilon_2(t)=0$，单连通群中的 $g=\exp(2\pi it)$ 在 $L(\lambda)$ 的权 $\mu$ 空间上作用为 $e^{2\pi i\mu(t)}$（定理~\ref{thm:ch15-exp}(2)）。在 $\C^5$ 上诸 $\mu(t)$ 为整数，$g$ 作用为恒等，故 $g$ 属于覆叠 $\Spin(5)\to\SO(5)$ 的核；在 $L(\omega_2)$ 上 $\mu(t)=\pm\frac12$，$g$ 作用为 $-1$。所以 $L(\omega_2)$ 不能下降为 $\SO(5)$ 的表示，只是二重覆叠 $\Spin(5)$（第~1.3 节）的表示，与 $V(1)$ 之于 $\SU(2)\to\SO(3)$ 相同，这就是旋量表示。这与第~\ref{sec:ch15-highest-weight} 节误区 (4) 一致：$\SO(5)$ 中心平凡，是伴随型群，而 $Q=\Z\varepsilon_1\oplus\Z\varepsilon_2$，$[P:Q]=\det A=2$，$\omega_2\notin Q$。经同构 $\fso_5\cong\fsp_4$（第~14.3 节），它是 $\fsp_4$ 在 $\C^4$ 上的标准表示：$C_2$ 的坐标 $\varepsilon'_1=\frac12(\varepsilon_1+\varepsilon_2)$、$\varepsilon'_2=\frac12(\varepsilon_1-\varepsilon_2)$ 下其权为 $\pm\varepsilon'_1,\pm\varepsilon'_2$。$L(\omega_1+\omega_2)$ 的外层 $8$ 个权重数为 $1$，内层 $4$ 个权（即 $L(\omega_2)$ 的权）重数为 $2$。
+
+  (c) 对三个最高权的全部支配权，Kostant 公式的 $8$ 项交错和与 Freudenthal 递推给出相同的重数。以 $L(\omega_1)$ 的零权为例：$\lambda+\rho=(\frac52,\frac12)$ 的 $W$-轨道是 $(\pm\frac52,\pm\frac12)$ 与 $(\pm\frac12,\pm\frac52)$，减去 $\rho=(\frac32,\frac12)$ 后落在 $Q^+$ 中的只有 $w=1$ 给出的 $\varepsilon_1=\alpha_1+\alpha_2$（$p=2$：$\alpha_1+\alpha_2$ 本身或 $\alpha_1$ 与 $\alpha_2$ 之和）与 $w=s_2$ 给出的 $\varepsilon_1-\varepsilon_2=\alpha_1$（$p=1$，符号为负），重数为 $2-1=1$。
+\end{solution}

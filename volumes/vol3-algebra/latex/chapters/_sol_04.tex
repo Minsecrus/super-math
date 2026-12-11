@@ -1,0 +1,172 @@
+% _sol_04.tex — 第 4 章《结合环结构、箭图表示与格论对偶》全部 6 道习题的完整解答
+\section*{第 4 章}
+
+\begin{solution}[4.1]
+  记 $\omega = \sqrt{-5}$，$R = \Z[\omega]$。对 $\alpha = a + b\omega$ 有 $\Nm(\alpha) = \alpha\bar\alpha = |\alpha|^2 = a^2 + 5b^2$，故 $\Nm$ 可乘，取非负整数值，且仅在 $\alpha = 0$ 时为零。
+
+  \textbf{(a)} 若 $u$ 为单位，则 $\Nm(u)\Nm(u^{-1}) = \Nm(1) = 1$，故 $a^2 + 5b^2 = 1$，只能 $b = 0$、$a = \pm 1$。于是 $R^\times = \{\pm 1\}$，且非零元 $\alpha$ 是单位当且仅当 $\Nm(\alpha) = 1$。$R$ 中没有范数为 $2$ 或 $3$ 的元素：$b = 0$ 时 $a^2 \in \{2, 3\}$ 无整数解，$b \ne 0$ 时 $a^2 + 5b^2 \ge 5$。
+
+  $2, 3, 1 + \omega, 1 - \omega$ 的范数依次为 $4, 9, 6, 6$，都是非零非单位。设其中某个 $\alpha = \beta\gamma$，$\beta, \gamma$ 都非单位，则 $\Nm(\beta), \Nm(\gamma) \ge 2$ 且 $\Nm(\beta)\Nm(\gamma) = \Nm(\alpha) \in \{4, 9, 6\}$，于是 $\Nm(\beta) \in \{2, 3\}$，矛盾；故四者都不可约。相伴元相差单位 $\pm 1$，范数相同，所以范数不同的 $2$、$3$、$1 \pm \omega$ 两两不相伴；又 $1 - \omega \ne \pm(1 + \omega)$，故 $1 + \omega$ 与 $1 - \omega$ 也不相伴。
+
+  \textbf{(b)} $2$ 整除 $6 = (1 + \omega)(1 - \omega)$。若 $2 \mid 1 \pm \omega$，则 $\Nm(2) = 4$ 整除 $\Nm(1 \pm \omega) = 6$，不可能。故 $2$ 不是素元。由引理~\ref{lem:ch4-ufd-criterion}(2)，这再次说明 $R$ 不是 UFD。
+
+  \textbf{(c)} $\fp$ 的元素形如
+  \[ \begin{aligned} & 2(a + b\omega) + (1 + \omega)(c + d\omega) \\ & \quad = (2a + c - 5d) + (2b + c + d)\omega, \end{aligned} \]
+  两个坐标之和 $2a + 2b + 2c - 4d$ 为偶数。反之若 $x \equiv y \pmod 2$，则 $x + y\omega = y(1 + \omega) + (x - y)$，$x - y \in 2\Z$，故 $x + y\omega \in \fp$。于是
+  \[ \fp = \{x + y\omega : x \equiv y \pmod 2\}, \]
+  特别地 $1 \notin \fp$，$\fp \ne R$。若 $\fp = (\delta)$，则 $\delta \mid 2$ 且 $\delta \mid 1 + \omega$，故 $\Nm(\delta)$ 整除 $\gcd(4, 6) = 2$。$\Nm(\delta) = 2$ 不可能；$\Nm(\delta) = 1$ 则 $\delta = \pm 1$，$\fp = R$，也矛盾。故 $\fp$ 不是主理想。
+
+  $\fp^2$ 由 $4$、$2(1 + \omega) = 2 + 2\omega$ 与 $(1 + \omega)^2 = -4 + 2\omega$ 生成。三者都是 $2$ 的倍数，故 $\fp^2 \subseteq (2)$；又
+  \[ 2 = (2 + 2\omega) - (-4 + 2\omega) - 4 \in \fp^2, \]
+  故 $\fp^2 = (2)$。于是 $\fp$ 不是主理想而 $\fp^2$ 是，$\fp$ 的类在理想类群中的阶为 $2$（第~11 章）。
+\end{solution}
+
+\begin{solution}[4.2]
+  布尔环 $B$ 交换且 $2x = 0$（见定义~\ref{def:ch4-boolean} 后的说明），并且由 $x^2 = x$ 归纳得 $x^n = x$ 对一切 $n \ge 1$ 成立。
+
+  \textbf{(a)} 令 $c = a + b + ab$。由 $a^2 = a$、$b^2 = b$ 与 $2ab = 0$，
+  \[ ac = a + ab + ab = a, \qquad bc = ab + b + ab = b, \]
+  故 $a, b \in (c)$；又 $c \in (a, b)$，所以 $(a, b) = (c)$。对生成元个数归纳：若 $(a_1, \dots, a_{m-1}) = (c')$，则 $(a_1, \dots, a_m) = (c', a_m)$，再用两个生成元的情形即得它是主理想。
+
+  \textbf{(b)} 若 $x^n = 0$，则 $x = x^n = 0$，故 $\nil(B) = 0$。设 $x \in J(B)$。由定理~\ref{thm:ch4-jacobson}(3)（取 $r = s = 1$），$e = 1 - x$ 是单位；而 $e^2 = 1 - 2x + x^2 = 1 - x = e$，两边乘以 $e^{-1}$ 得 $e = 1$，即 $x = 0$。故 $J(B) = \nil(B) = 0$。也可以这样看：由命题~\ref{prop:ch4-boolean-primes}，$B$ 的素理想都是极大理想，于是作为极大理想之交的 $J(B)$ 与作为素理想之交的 $\nil(B)$（定理~\ref{thm:ch4-zorn}(3)）是同一族理想之交。
+
+  \textbf{(c)} 设 $B$ 有限。若 $B = 0$，则 $B = \F_2^0$。否则 $B$ 有极大理想（定理~\ref{thm:ch4-zorn}(1)），且只有有限多个，记为 $\fm_1, \dots, \fm_n$。两个不同的极大理想满足 $\fm_i + \fm_j = B$，由中国剩余定理，
+  \[ B / (\fm_1 \cap \cdots \cap \fm_n) \cong B/\fm_1 \times \cdots \times B/\fm_n. \]
+  由 (b)，$\fm_1 \cap \cdots \cap \fm_n = J(B) = 0$；由命题~\ref{prop:ch4-boolean-primes}，每个 $B/\fm_l \cong \F_2$。故 $B \cong \F_2^n$，其中 $n = |\Spec B|$，$|B| = 2^n$。在定理~\ref{thm:ch4-boolean-equiv} 的对应下，这就是“有限布尔代数同构于幂集”：$\F_2^n \cong \mathcal{P}(\{1, \dots, n\})$（例~\ref{ex:ch4-boolean-examples}(1)）。
+\end{solution}
+
+\begin{solution}[4.3]
+  \textbf{(a)} $p$ 为奇素数时 $x \ne -x$（$x \ne 0$），而 $x^2 = y^2 \iff y = \pm x$，故平方映射在 $\F_p^\times$ 上是 $2$ 对 $1$ 的，非零平方恰有 $(p-1)/2$ 个，连同 $0$ 得 $|\{x^2\}| = (p+1)/2$。$\{-1 - y^2\}$ 是 $\{y^2\}$ 在双射 $t \mapsto -1 - t$ 下的像，也有 $(p+1)/2$ 个元素。两集合元素个数之和 $p + 1 > p$，故二者相交：有 $x, y$ 使 $x^2 = -1 - y^2$，即 $x^2 + y^2 = -1$。
+
+  $\Char \F_p \ne 2$，对 $(-1, -1)_{\F_p}$，命题~\ref{prop:ch4-quaternion} 中的范数为 $\Nm(w + x_1 i + x_2 j + x_3 ij) = w^2 + x_1^2 + x_2^2 + x_3^2$。取 $z = 1 + x i + y j \ne 0$，则 $\Nm(z) = 1 + x^2 + y^2 = 0$，由该命题的二择一，$(-1, -1)_{\F_p} \cong M_2(\F_p)$。这与 Wedderburn 小定理（定理~\ref{thm:ch4-brauer-special}(2)）相符：若它是除代数，则作为有限除环必交换，但 $ij = -ji \ne ji$。
+
+  \textbf{(b)} 对扩域 $L/k$，$(a, b)_k \otimes_k L$ 以 $1 \otimes 1, i \otimes 1, j \otimes 1, ij \otimes 1$ 为 $L$-基，结构常数与 $(a, b)_k$ 相同，故 $(a, b)_k \otimes_k L \cong (a, b)_L$。
+
+  取 $L = \Q(\sqrt{-1})$，记标量 $\iota = \sqrt{-1} \in L$（以区别于四元数单位 $i$）。$z = \iota + i \ne 0$ 的范数为 $\iota^2 + 1 = 0$，由命题~\ref{prop:ch4-quaternion}，$(-1, -1)_L \cong M_2(L)$。
+
+  取 $L = \Q(\sqrt 2) \subset \R$。对 $x \in (-1, -1)_L$，$\Nm(x) = w^2 + x_1^2 + x_2^2 + x_3^2$ 是实数的平方和，为零当且仅当 $x = 0$；由命题~\ref{prop:ch4-quaternion}，$(-1, -1)_L$ 是除代数。区别在于 $\Q(\sqrt{-1})$ 中 $-1$ 是平方，而 $\Q(\sqrt 2)$ 可嵌入 $\R$，范数在其上仍正定。
+
+  \textbf{(c)} 记 $A = (a, b)_k$。$x \mapsto \bar x$ 是 $k$-线性的且 $\bar{\bar x} = x$，因而是双射。只需证 $\overline{xy} = \bar y\,\bar x$，这正说明它是 $A$ 到 $A\op$ 的代数同构。两边关于 $(x, y)$ 双线性，只需对基元 $u, v \in \{1, i, j, ij\}$ 验证；$u$ 或 $v$ 为 $1$ 时显然。对 $u, v \in \{i, j, ij\}$ 有 $\bar v\,\bar u = (-v)(-u) = vu$，需证 $\overline{uv} = vu$。若 $u = v$，则 $u^2 \in \{a, b, -ab\} \subseteq k$，$\overline{u^2} = u^2$。若 $u \ne v$，由
+  \[ \begin{aligned} i(ij) &= aj, & (ij)i &= -aj, \\ j(ij) &= -bi, & (ij)j &= bi \end{aligned} \]
+  与 $ij = -ji$ 知 $i, j, ij$ 两两反交换，且 $uv$ 落在 $i, j, ij$ 的张成中，于是 $\overline{uv} = -uv = vu$。
+
+  由定义~\ref{def:ch4-brauer}，$[A]^{-1} = [A\op] = [A]$，故 $[A]^2 = 1$，$[A]$ 的阶整除 $2$。取 $k = \Q$、$A = (-1, -1)_\Q$：它是 $4$ 维中心除代数（例~\ref{ex:ch4-quaternion-examples}(1)），按定义~\ref{def:ch4-brauer}，$[A] = [\Q]$ 当且仅当 $A$ 的中心除代数部分同构于 $\Q$，而这里该部分就是 $A$ 本身，$\dim_\Q A = 4 \ne 1$。故 $[A] \ne [\Q]$，$[A]$ 是 $\Br(\Q)$ 中的 $2$ 阶元。由 (b)，它在基变换到 $\Q(\sqrt{-1})$ 后变为平凡类，在基变换到 $\Q(\sqrt 2)$ 后仍非平凡。
+\end{solution}
+
+\begin{solution}[4.4]
+  \textbf{(a)} $K$ 的两个箭头都满足 $s = 1$、$t = 2$。由命题~\ref{prop:ch4-euler-form}，
+  \[ \langle x, y \rangle = x_1 y_1 + x_2 y_2 - 2 x_1 y_2, \]
+  其矩阵为 $\begin{psmallmatrix} 1 & -2 \\ 0 & 1 \end{psmallmatrix}$，于是 $q_K(x) = x_1^2 + x_2^2 - 2x_1x_2 = (x_1 - x_2)^2$。对称化矩阵为 $\begin{psmallmatrix} 2 & -2 \\ -2 & 2 \end{psmallmatrix} = 2I - R$，$R$ 是二重边的邻接矩阵。
+
+  \textbf{(b)} 记 $V = V_{\lambda, \mu}$，$V' = V_{\lambda', \mu'}$。态射 $\varphi : V \to V'$ 是一对标量 $(\varphi_1, \varphi_2)$，交换条件为
+  \[ \lambda' \varphi_1 = \varphi_2 \lambda, \qquad \mu' \varphi_1 = \varphi_2 \mu. \]
+  取 $V' = V$，得 $\lambda(\varphi_1 - \varphi_2) = \mu(\varphi_1 - \varphi_2) = 0$；$\lambda, \mu$ 不全为零，故 $\varphi_1 = \varphi_2$，$\End(V) = k$。$V \ne 0$；若 $V = X \oplus Y$，到 $X$ 的投影是 $\End(V) = k$ 中的幂等元，只能是 $0$ 或 $1$，故 $X = 0$ 或 $Y = 0$，$V$ 不可分解。
+
+  $\varphi$ 是同构当且仅当 $\varphi_1, \varphi_2 \ne 0$。若存在这样的 $\varphi$，令 $c = \varphi_2/\varphi_1 \in k^\times$，交换条件化为 $(\lambda', \mu') = c(\lambda, \mu)$，即 $[\lambda : \mu] = [\lambda' : \mu']$。反之，若 $(\lambda', \mu') = c(\lambda, \mu)$，$c \in k^\times$，则 $(\varphi_1, \varphi_2) = (1, c)$ 是同构。
+
+  \textbf{(c)} $\underline{\dim}\, V = (1, 1)$ 且 $q_K(1, 1) = 0$，由命题~\ref{prop:ch4-euler-form} 与 (b)，
+  \[ \dim \Ext^1(V, V) = \dim \End(V) - q_K(1, 1) = 1. \]
+  非平凡的自扩张可以具体写出。设 $\lambda \ne 0$（$\mu \ne 0$ 时交换两个箭头的角色），令 $E_1 = E_2 = k^2$，$E_\alpha = \lambda I$，$E_\beta = \mu I + N$，$N = \begin{psmallmatrix} 0 & 1 \\ 0 & 0 \end{psmallmatrix}$。两顶点处的第一个坐标轴构成同构于 $V$ 的子表示，商表示也同构于 $V$。若 $E \cong V \oplus V$，同构 $(\varphi_1, \varphi_2)$ 满足 $\lambda\varphi_1 = \varphi_2 \lambda$ 与 $\mu\varphi_1 = \varphi_2 E_\beta$，于是 $\varphi_1 = \varphi_2$，$E_\beta = \varphi_1^{-1}\mu\varphi_1 = \mu I$，与 $N \ne 0$ 矛盾。
+
+  当 $k$ 无限时 $\PP^1(k)$ 是无限集，由 (b)，$[\lambda : \mu]$ 取遍 $\PP^1(k)$ 时 $V_{\lambda, \mu}$ 给出无穷多个两两不同构的不可分解表示，$K$ 不是有限表示型。这与 Gabriel 定理一致：$K$ 的底图有二重边，$q_K(1, 1) = 0$，$q_K$ 不正定，不是 ADE 型；对代数闭的 $k$，定理~\ref{thm:ch4-gabriel}(1) 断言不可分解表示有无穷多个，上面对任意无限域直接给出了这样的族。从 Gabriel 定理证明第四步的角度看：$\alpha = (1, 1)$ 时 $G(\alpha) = (k^\times)^2$ 以 $(g_1, g_2) \cdot (\lambda, \mu) = (g_2 g_1^{-1}\lambda, g_2 g_1^{-1}\mu)$ 作用在 $2$ 维空间 $k^2$ 上，标量平凡地作用，轨道至多 $1$ 维；非零向量 $(\lambda, \mu)$ 的轨道是 $k^\times(\lambda, \mu)$，即过原点的直线去掉原点，这些轨道恰由 $[\lambda : \mu] \in \PP^1(k)$ 标记。
+\end{solution}
+
+\begin{solution}[4.5]
+  \textbf{(a)} 设 $R$ 是欧氏整环但不是域，则非零非单位之集非空；$\delta$ 取值于 $\N$，可在其中取 $\delta(u)$ 最小的 $u$。对 $x \in R$ 作带余除法 $x = qu + r$，$r = 0$ 或 $\delta(r) < \delta(u)$。后一情形 $r \ne 0$，由 $u$ 的最小性 $r$ 不是非零非单位，故 $r$ 是单位。所以 $u$ 是万有旁因子。
+
+  \textbf{(b)} $\theta$ 与 $\bar\theta = (1 - \sqrt{-19})/2 = 1 - \theta$ 满足 $\theta + \bar\theta = 1$、$\theta\bar\theta = 5$，故 $\theta^2 = \theta - 5$，$R = \Z + \Z\theta$，且复共轭把 $R$ 映到自身。对 $\alpha = a + b\theta$，
+  \[ \begin{aligned} \Nm(\alpha) = \alpha\bar\alpha &= a^2 + ab(\theta + \bar\theta) + b^2\theta\bar\theta \\ &= a^2 + ab + 5b^2 \\ &= \bigl(a + \tfrac b2\bigr)^2 + \tfrac{19}{4}b^2. \end{aligned} \]
+  $\Nm(\alpha) = |\alpha|^2$ 可乘，取非负整数值，仅在 $\alpha = 0$ 时为零。若 $b \ne 0$，则 $\Nm(\alpha) \ge 19/4 > 4$，从而 $\Nm(\alpha) \ge 5$；若 $b = 0$，则 $\Nm(\alpha) = a^2$。故 $\Nm$ 不取 $2, 3$ 两值。单位满足 $\Nm(u)\Nm(u^{-1}) = 1$，即 $\Nm(u) = 1$，只能 $b = 0$、$a = \pm 1$，所以 $R^\times = \{\pm 1\}$，且非零元是单位当且仅当其范数为 $1$。
+
+  \textbf{(c)} 先证 $|R/uR| = \Nm(u)$。作为加法群 $R = \Z \oplus \Z\theta \cong \Z^2$。对 $u = a + b\theta$，由 $\theta^2 = \theta - 5$，乘 $u$ 的映射把基 $1, \theta$ 映为
+  \[ u = a + b\theta, \qquad u\theta = -5b + (a + b)\theta, \]
+  其矩阵 $M = \begin{psmallmatrix} a & -5b \\ b & a + b \end{psmallmatrix}$ 的行列式为 $a^2 + ab + 5b^2 = \Nm(u)$。$u \ne 0$ 时 $\det M \ne 0$，由整数矩阵的 Smith 标准形，$|\Z^2/M\Z^2| = |\det M|$，即 $|R/uR| = \Nm(u)$。
+
+  设 $u$ 是万有旁因子。因 $R^\times = \{\pm 1\}$，每个 $x \in R$ 都满足 $x \equiv 0$ 或 $x \equiv \pm 1 \pmod{u}$，故 $R/uR$ 至多有 $3$ 个元素，$\Nm(u) \le 3$。$u$ 非零非单位，由 (b) 有 $\Nm(u) \ge 2$，于是 $\Nm(u) \in \{2, 3\}$，与 (b) 矛盾。所以 $R$ 没有万有旁因子。又 $\Nm(2) = 4 \ne 1$，$2$ 不可逆，$R$ 不是域；由 (a)，$R$ 不是欧氏整环。
+
+  作为对照，在欧氏整环 $\Z[i]$ 中 $1 + i$ 是万有旁因子：$\Nm(1 + i) = 2$，$\Z[i]/(1 + i)$ 只有 $0, 1$ 两个剩余类。$\Z[\theta]$ 中情形相反：非零非单位 $u$ 的商环 $R/uR$ 至少有 $4$ 个元素，而 $0$ 与两个单位只能代表其中 $3$ 个剩余类。
+\end{solution}
+
+\begin{solution}[4.6]
+  三部分共用两个函数：\texttt{forms} 由箭头表写出 Euler 型矩阵 $E$ 与对称化矩阵 $C = E + E^{T}$，\texttt{q} 计算 $q(x) = x^{T}Ex = \tfrac12 x^{T}Cx$。
+
+  (a) 中枚举范围有严格依据：若 $C$ 的最小特征值为 $\lambda_{\min} > 0$，则 $q(x) \ge \tfrac12\lambda_{\min}|x|^2$，故 $q(x) = 1$ 蕴含 $|x_i|^2 \le |x|^2 \le 2/\lambda_{\min}$。脚本据此算出界 $B$，在 $\{-B, \dots, B\}^4$ 中求出全部根（正根与负根），再从单根出发反复作用单反射 $s_i(x) = x - (x, e_i)e_i$ 求出轨道，与之比较。(b) 中并为 $\lcm$、最小元为 $1$；$d \ne 1$ 并不可约，当且仅当 $d$ 的任意两个真因子的 $\lcm$ 都不等于 $d$。(c) 中列出全部主子式（不只是顺序主子式），因为半正定性的判别需要全部主子式非负。
+\begin{pythoncode}
+from itertools import product, combinations
+import sympy as sp
+
+def forms(n, arrows):
+    # Euler 型矩阵 E 与对称化矩阵 C
+    E = sp.eye(n)
+    for s, t in arrows:
+        E[s, t] -= 1
+    return E, E + E.T
+
+def q(E, x):
+    v = sp.Matrix(x)
+    return (v.T * E * v)[0, 0]
+
+# (a) D4：外顶点 1, 2, 3 的箭头都指向中心顶点 4
+E, C = forms(4, [(0, 3), (1, 3), (2, 3)])
+lam = min(C.eigenvals())
+B = int(sp.floor(sp.sqrt(2 / lam)))
+print("D4: min eigenvalue", lam, " box bound", B)
+roots = {x for x in product(range(-B, B + 1), repeat=4)
+         if q(E, x) == 1}
+pos = sorted(x for x in roots if min(x) >= 0)
+print("roots:", len(roots), " positive:", len(pos))
+print(pos)
+print("positive or negative:",
+      all(min(x) >= 0 or max(x) <= 0 for x in roots))
+top = [x for x in pos
+       if all(a >= b for y in pos for a, b in zip(x, y))]
+print("highest root:", top)
+
+def refl(i, x):
+    c = int(sum(C[i, j] * x[j] for j in range(4)))
+    return tuple(x[j] - (c if j == i else 0) for j in range(4))
+
+orbit = {tuple(int(j == i) for j in range(4)) for i in range(4)}
+new = set(orbit)
+while new:
+    new = {refl(i, x) for x in new for i in range(4)} - orbit
+    orbit |= new
+print("orbit of simple roots == roots:", orbit == roots)
+
+# (b) 360 的整除格：并为 lcm，交为 gcd，最小元为 1
+L = sp.divisors(360)
+def join_irr(d):
+    below = [a for a in L if d % a == 0 and a != d]
+    return d != 1 and all(sp.ilcm(a, b) != d
+                          for a in below for b in below)
+J = [d for d in L if join_irr(d)]
+downs = [set(S) for r in range(len(J) + 1)
+         for S in combinations(J, r)
+         if all(a in S for s in S for a in J if s % a == 0)]
+print("J(L):", J, " down-sets:", len(downs), " divisors:", len(L))
+eta = {d: {j for j in J if d % j == 0} for d in L}
+print("eta onto down-sets:",
+      all(any(eta[d] == D for d in L) for D in downs),
+      " lattice map:", all(eta[sp.ilcm(a, b)] == eta[a] | eta[b]
+                           and eta[sp.igcd(a, b)] == eta[a] & eta[b]
+                           for a in L for b in L))
+
+# (c) Kronecker 箭图：两个箭头 1 -> 2
+E, C = forms(2, [(0, 1), (0, 1)])
+print("q =", sp.factor(q(E, sp.symbols("x1 x2"))))
+print("isotropic:", [x for x in product(range(-2, 3), repeat=2)
+                     if any(x) and q(E, x) == 0])
+minors = {S: C.extract(list(S), list(S)).det()
+          for r in (1, 2) for S in combinations(range(2), r)}
+print("C =", C.tolist(), " principal minors:", minors)
+print("eigenvalues:", C.eigenvals(),
+      " kernel:", [list(v) for v in C.nullspace()])
+\end{pythoncode}
+  \textbf{运行结果。} (a) 输出 \texttt{min eigenvalue 2 - sqrt(3)} 与 \texttt{box bound 2}：$2/\lambda_{\min} = 4 + 2\sqrt3 < 8$，故根的坐标绝对值至多为 $2$，枚举是完整的。共得 \texttt{roots: 24}、\texttt{positive: 12}，正根为
+  \[ \begin{gathered} 0001,\ 0010,\ 0100,\ 1000,\ 0011,\ 0101, \\ 1001,\ 0111,\ 1011,\ 1101,\ 1111,\ 1112, \end{gathered} \]
+  个数 $12 = n(n-1)$（$n = 4$），与定理~\ref{thm:ch4-gabriel}(2) 相符。\texttt{positive or negative: True} 印证引理~\ref{lem:ch4-roots}(2)；\texttt{highest root: [(1, 1, 1, 2)]} 说明 $(1,1,1,2)$ 逐坐标大于等于每个正根，手算 $q(1,1,1,2) = 7 - 2 \cdot 3 = 1$。\texttt{orbit of simple roots == roots: True}：单根在 Weyl 群下的轨道恰为全部 $24$ 个根；Gabriel 定理证明的第三步正是对每个正根具体找出这样的单反射序列。由例~\ref{ex:ch4-d4}，最高根对应 $k^2$ 中三条两两不同的直线。
+
+  (b) 输出 \texttt{J(L): [2, 3, 4, 5, 8, 9]}，即素数幂 $2 < 4 < 8$、$3 < 9$ 与 $5$ 三条链；下集个数与因子个数都是 $24 = 4 \cdot 3 \cdot 2$。\texttt{eta onto down-sets: True} 表明 $\eta$ 是满射，两边元素个数相同，故为双射；\texttt{lattice map: True} 表明 $\eta$ 把 $\lcm$ 变为并、$\gcd$ 变为交。这正是定理~\ref{thm:ch4-birkhoff} 与例~\ref{ex:ch4-divisor-lattice} 在 $n = 360 = 2^3 \cdot 3^2 \cdot 5$ 时的情形。
+
+  (c) 输出 \texttt{q = (x1 - x2)**2}，与习题~4.4(a) 一致；$\{-2, \dots, 2\}^2$ 中的非零迷向向量为 $\pm(1, 1)$、$\pm(2, 2)$，即 $\delta = (1, 1)$ 的倍数。$C = \begin{psmallmatrix} 2 & -2 \\ -2 & 2 \end{psmallmatrix}$ 的主子式为 $2, 2$（$1 \times 1$）与 $0$（$2 \times 2$），全部非负，故 $q$ 半正定；$\det C = 0$，故 $q$ 不正定。特征值为 $4$ 与 $0$，核由 $(1, 1) = \delta$ 张成，与 $q(\delta) = 0$ 相符。与 (a) 对照：$D_4$ 的最小特征值 $2 - \sqrt3 > 0$，$q$ 正定，正根有限；Kronecker 箭图的最小特征值为 $0$，$q$ 在 $\delta$ 方向退化，对应习题~4.4 中以 $\PP^1(k)$ 为参数的不可分解表示族。
+\end{solution}

@@ -1,0 +1,174 @@
+% _sol_11.tex — 第 11 章《Dedekind 整环、局部域与代数数论》全部 6 道习题的完整参考解答
+\section*{第 11 章}
+
+\begin{solution}[11.1]
+  \textbf{必要性。} 平方数模 $4$ 只取 $0, 1$，故 $a^2 + b^2$ 模 $4$ 只取 $0, 1, 2$。$p$ 为奇数，若 $p = a^2 + b^2$，则 $p \equiv 1 \pmod 4$。
+
+  \textbf{充分性。} 设 $p \equiv 1 \pmod 4$。$\F_p^\times$ 是 $p - 1$ 阶循环群（第~7.3 节），$4 \mid p - 1$，故有 $4$ 阶元，取其代表 $w \in \Z$；$\bar w^2$ 是 $2$ 阶元，而循环群中 $2$ 阶元唯一，即 $-1$，所以 $w^2 \equiv -1 \pmod p$，$\bigl(\frac{-1}p\bigr) = 1$。对 $K = \Q(i)$（$d = -1$）应用命题~\ref{prop:ch11-quadratic-split}(1)：$(p) = \fp\bar\fp$，$\fp = (p, w + i)$，$\bar\fp = (p, w - i)$ 是两个不同的素理想。由定理~\ref{thm:ch11-efg}，$e_1f_1 + e_2f_2 = 2$，故 $f(\fp/p) = 1$，由命题~\ref{prop:ch11-norm}(3)，$\Nm(\fp) = p$。$\Z[i]$ 是主理想整环（例~\ref{ex:ch11-class-groups}），写 $\fp = (\pi)$，$\pi = a + bi$；由命题~\ref{prop:ch11-norm}(1)，$a^2 + b^2 = \Nm_{K/\Q}(\pi) = \Nm(\fp) = p$。
+
+  \textbf{唯一性。} 设 $p = a^2 + b^2 = c^2 + d^2$，令 $\alpha = a + bi$，$\gamma = c + di$。由命题~\ref{prop:ch11-norm}(1)，$\Z[i]/(\alpha)$ 恰有 $p$ 个元素；$p$ 元环的加法群由 $1$ 生成，环同构于 $\F_p$，故 $(\alpha)$ 是极大理想。它含 $\alpha\bar\alpha = p$，从而包含 $\fp\bar\fp$；素理想包含两个理想之积必包含其一，再由 $\fp, \bar\fp$ 的极大性得 $(\alpha) \in \{\fp, \bar\fp\}$。又 $(\alpha)(\bar\alpha) = (p) = \fp\bar\fp$，在分式理想群中消去（定理~\ref{thm:ch11-invertible}）得 $\{(\alpha), (\bar\alpha)\} = \{\fp, \bar\fp\}$。同理 $(\gamma) \in \{\fp, \bar\fp\}$，故 $(\gamma) = (\alpha)$ 或 $(\gamma) = (\bar\alpha)$，即 $\gamma = u\alpha$ 或 $\gamma = u\bar\alpha$，$u \in \Z[i]^\times$。由引理~\ref{lem:ch11-units}(1)，单位满足 $x^2 + y^2 = 1$，即 $u \in \{\pm 1, \pm i\}$。逐一计算
+  \[ \begin{aligned} \pm\alpha &= \pm(a + bi), & \pm i\alpha &= \pm(-b + ai),\\ \pm\bar\alpha &= \pm(a - bi), & \pm i\bar\alpha &= \pm(b + ai), \end{aligned} \]
+  可见 $(|c|, |d|)$ 等于 $(|a|, |b|)$ 或 $(|b|, |a|)$。所以表示法在不计符号与次序的意义下唯一；若计入符号与次序，$p$ 恰有 $8 = |\Z[i]^\times|\cdot 2$ 种表示，因子 $2$ 对应 $\fp$ 与 $\bar\fp$ 两种选择。例如 $13 = 2^2 + 3^2$，$29 = 2^2 + 5^2$。
+\end{solution}
+
+\begin{solution}[11.2]
+  \textbf{(a)} $-7 = 1 - 8 \equiv 1 \pmod 8$ 是 $2$ 进单位，由推论~\ref{cor:ch11-padic-squares}(2)，它是 $\Z_2$ 中的平方。具体地，对 $f = x^2 + 7$ 取 $a = 1$：$|f(1)|_2 = |8|_2 = \frac18 < \frac14 = |f'(1)|_2^2$。由定理~\ref{thm:ch11-hensel}，满足 $|\alpha - 1|_2 < |f'(1)|_2 = \frac12$（即 $\alpha \equiv 1 \pmod 4$）的根 $\alpha$ 存在且唯一，这就是题中的根，另一根 $-\alpha \equiv 3 \pmod 4$；并且 $|\alpha - 1|_2 = |8/2|_2 = \frac14$，故 $\alpha \equiv 5 \pmod 8$。这与命题~\ref{prop:ch11-quadratic-split}(2) 相符：$-7 \equiv 1 \pmod 8$，$2$ 在 $\Q(\sqrt{-7})$ 中分裂。
+
+  求 $\alpha \bmod 2^5$。写 $\alpha = 1 + 4\tau$，$\tau \in \Z_2$，则 $0 = \alpha^2 + 7 = 8(1 + \tau + 2\tau^2)$，故 $1 + \tau + 2\tau^2 \equiv 0 \pmod 8$。这一同余只依赖于 $\tau \bmod 8$；$\tau \equiv 0, 1, \dots, 7$ 时 $1 + \tau + 2\tau^2$ 模 $8$ 依次为 $1, 4, 3, 6, 5, 0, 7, 2$，只有 $\tau \equiv 5$ 满足。于是
+  \[ \alpha \equiv 1 + 4\cdot 5 = 21 \pmod{32},\qquad 21^2 + 7 = 448 = 7\cdot 2^6. \]
+  用 Newton 迭代可得同一结果：$a_1 = 1$，$a_2 = 1 - \frac82 = -3$，$a_3 = -3 - \frac{16}{-6} = -\frac13$，$f(a_3) = \frac{64}9$。由 $3\cdot 3 \equiv 1 \pmod 4$，$a_3 = -\frac13 \equiv -3 \equiv 1 \pmod 4$。在 $a_3$ 处再用定理~\ref{thm:ch11-hensel}：$|f(a_3)|_2 = 2^{-6} < 2^{-2} = |f'(a_3)|_2^2$，所得根 $\alpha'$ 满足 $|\alpha' - a_3|_2 < \frac12$，从而 $\alpha' \equiv 1 \pmod 4$，由上面的唯一性 $\alpha' = \alpha$，且 $|\alpha - a_3|_2 = |f(a_3)/f'(a_3)|_2 = 2^{-5}$。由 $3\cdot 11 = 33 \equiv 1 \pmod{32}$，$\alpha \equiv -11 \equiv 21 \pmod{32}$。
+
+  注意不能只解同余式 $x^2 \equiv -7 \pmod{32}$：它在 $x \equiv 1 \pmod 4$ 中有两个解 $5$ 与 $21$（$5^2 + 7 = 32$）。但若 $\beta \equiv 5 \pmod{32}$，写 $\beta = 5 + 32s$，则 $\beta^2 + 7 = 32 + 320s + 1024s^2 \equiv 32 \pmod{64}$，故 $5$ 不是任何 $2$ 进根的约化；上面由精确方程 $1 + \tau + 2\tau^2 = 0$ 确定 $\tau \bmod 8$，正是为了排除这种近似根。
+
+  \textbf{(b)} 若 $x = y^2$，$y \in \Q_p^\times$，则 $v_p(x) = 2v_p(y)$ 为偶数；对 $p$ 进单位，推论~\ref{cor:ch11-padic-squares}(1) 把问题化为模 $p$ 是否为平方。
+
+  在 $\Q_7$ 中：$2, 3, 5$ 都是 $7$ 进单位，$\F_7^\times$ 中的平方为 $\{1^2, 2^2, 3^2\} = \{1, 4, 2\}$。故 $2 \equiv 3^2$ 是 $\Q_7$ 中的平方（其根的展开见例~\ref{ex:ch11-hensel}(1)），$3$ 与 $5$ 不是。
+
+  在 $\Q_5$ 中：$v_5(5) = 1$ 为奇数，$5$ 不是平方；$2, 3$ 是 $5$ 进单位，$\F_5^\times$ 中的平方为 $\{1, 4\}$，故 $2, 3$ 也不是平方。所以 $2, 3, 5$ 在 $\Q_5$ 中都不是平方。按推论~\ref{cor:ch11-padic-squares}(1) 取 $\epsilon = 2$，$\Q_5^\times/\Q_5^{\times 2}$ 的代表元为 $1, 2, 5, 10$；由 $3/2 \equiv 3\cdot 3 = 9 \equiv 2^2 \pmod 5$，$3$ 与 $2$ 属于同一个平方类。
+\end{solution}
+
+\begin{solution}[11.3]
+  $\theta$ 的极小多项式为 $f = x^2 - x + 6$，$\bar\theta = 1 - \theta$，$\theta\bar\theta = 6$，于是 $\Nm(x + y\theta) = x^2 + xy + 6y^2$，且
+  \[ 4\Nm(x + y\theta) = (2x + y)^2 + 23y^2. \]
+
+  \textbf{(a)} $d_K = -23$，$s = 1$。由定理~\ref{thm:ch11-class-finite}，每个理想类含整理想 $\fa$，$\Nm(\fa) \leq \frac2\pi\sqrt{23} \approx 3.05$，即 $\Nm(\fa) \in \{1, 2, 3\}$。$\Nm(\fa) = 1$ 时 $\fa = \OO_K$。若 $\Nm(\fa) = m \in \{2, 3\}$，由定理~\ref{thm:ch11-class-finite} 证明的第三步 $m \in \fa$，故 $\fa \supseteq (m)$，由推论~\ref{cor:ch11-contain-divide}，$\fa$ 整除 $(m)$；又 $m$ 是素数，$\fa$ 不能分解为两个范数大于 $1$ 的理想之积，所以 $\fa$ 是 $m$ 上方的素理想。因此 $\Cl(K)$ 由 $2$、$3$ 上方的素理想的类生成，并且每个类都含 $\OO_K$ 或其中之一。
+
+  $\OO_K = \Z[\theta]$，指数为 $1$，定理~\ref{thm:ch11-dedekind-kummer} 对一切 $p$ 适用。模 $2$ 有 $\bar f = x^2 + x = x(x + 1)$，模 $3$ 有 $\bar f = x^2 - x = x(x - 1)$，故
+  \[ \begin{aligned} (2) &= \fp_2\fp_2', & \fp_2 &= (2, \theta),\ \fp_2' = (2, \theta + 1),\\ (3) &= \fp_3\fp_3', & \fp_3 &= (3, \theta),\ \fp_3' = (3, \theta - 1), \end{aligned} \]
+  四个素理想两两不同，剩余次数均为 $1$，$\Nm(\fp_2) = \Nm(\fp_2') = 2$，$\Nm(\fp_3) = \Nm(\fp_3') = 3$。由 $\theta - 1 = -\bar\theta$ 可知 $\fp_2' = \bar\fp_2$，$\fp_3' = \bar\fp_3$。这与命题~\ref{prop:ch11-quadratic-split} 一致：$-23 \equiv 1 \pmod 8$，$\bigl(\frac{-23}3\bigr) = \bigl(\frac13\bigr) = 1$。
+
+  \textbf{(b)} \emph{范数方程。} 若 $m \leq 5$，则 $(2x + y)^2 + 23y^2 = 4m < 23$ 迫使 $y = 0$，$x^2 = m$。于是范数为 $2$、$3$ 的元素不存在，范数为 $4$ 的元素只有 $\pm 2$。
+
+  \emph{关系。} 记 $c = [\fp_2]$。由 $(2) = \fp_2\fp_2'$ 得 $[\fp_2'] = c^{-1}$。$\theta$ 属于 $\fp_2 = (2, \theta)$ 与 $\fp_3 = (3, \theta)$，由推论~\ref{cor:ch11-contain-divide}，$v_{\fp_2}((\theta)) \geq 1$ 且 $v_{\fp_3}((\theta)) \geq 1$；$\fp_2 \neq \fp_3$，故 $\fp_2\fp_3 \supseteq (\theta)$，$(\theta) = \fp_2\fp_3\mathfrak{c}$，$\mathfrak{c}$ 为整理想；比较范数（命题~\ref{prop:ch11-norm}），$6 = 2\cdot 3\cdot\Nm(\mathfrak{c})$，故 $\mathfrak{c} = \OO_K$，$(\theta) = \fp_2\fp_3$，$[\fp_3] = c^{-1}$。由 $(3) = \fp_3\fp_3'$ 得 $[\fp_3'] = c$。结合 (a)，
+  \[ \Cl(K) = \{1, c, c^{-1}\}. \]
+
+  \emph{阶。} 若 $\fp_2 = (\beta)$，则 $\Nm(\beta) = 2$，与上面的结论矛盾，故 $c \neq 1$。若 $\fp_2^2 = (\beta)$，则 $\Nm(\beta) = 4$，$\beta = \pm 2$，$\fp_2^2 = (2) = \fp_2\fp_2'$，消去 $\fp_2$ 得 $\fp_2 = \fp_2'$，矛盾；故 $c^2 \neq 1$，即 $c \neq c^{-1}$。所以 $\Cl(K)$ 恰有 $3$ 个元素，$\Cl(K) \cong \Z/3$，由 $[\fp_2]$ 生成。同理 $m = 3$ 无解说明 $\fp_3, \fp_3'$ 都不是主理想，与 $[\fp_3] = c^{-1} \neq 1$ 相符。
+
+  \emph{直接验证 $c^3 = 1$。} 包含 $1 + \theta$ 的素理想含 $\Nm(1 + \theta) = (1 + \theta)(1 + \bar\theta) = 8$，故在 $2$ 上方。由于 $\theta \in \fp_2$ 而 $1 \notin \fp_2$，$1 + \theta \notin \fp_2$。所以 $(1 + \theta)$ 是 $\fp_2'$ 的幂，比较范数得 $(1 + \theta) = \fp_2'^3$，$c^{-3} = 1$。这与第~\ref{sec:ch11-mirror} 节约化型计数给出的 $h(-23) = 3$ 一致，三个约化型为 $x^2 + xy + 6y^2$、$2x^2 \pm xy + 3y^2$。
+\end{solution}
+
+\begin{solution}[11.4]
+  记 $\alpha = \sqrt[3]{2}$，$f = x^3 - 2$。$\OO_K = \Z[\alpha]$，指数为 $1$，定理~\ref{thm:ch11-dedekind-kummer} 对每个 $p$ 适用；只需在 $\F_p[x]$ 中分解 $\bar f$。
+
+  \textbf{$p = 2$。} $\bar f = x^3$，$(2) = (2, \alpha)^3$；由 $\alpha^3 = 2$，$(2, \alpha) = (\alpha)$，即 $(2) = (\alpha)^3$。$(e, f) = (3, 1)$，$3\cdot 1 = 3$。
+
+  \textbf{$p = 3$。} $\bar f = x^3 + 1 = (x + 1)^3$，$(3) = (3, \alpha + 1)^3$。实际上 $(\alpha + 1)^3 = \alpha^3 + 3\alpha^2 + 3\alpha + 1 = 3(\alpha^2 + \alpha + 1)$，而 $(\alpha - 1)(\alpha^2 + \alpha + 1) = \alpha^3 - 1 = 1$，故 $\alpha^2 + \alpha + 1$ 是单位，$(3) = (\alpha + 1)^3$。$(e, f) = (3, 1)$。
+
+  \textbf{$p = 5$。} $3 \nmid 5 - 1$，立方映射是 $\F_5^\times$ 的自同构，$\bar f$ 在 $\F_5$ 中恰有一个根，即 $3$（$27 \equiv 2$）。于是
+  \[ \bar f = (x - 3)(x^2 + 3x + 4), \]
+  二次因子在 $\F_5$ 中无根，因而不可约。$(5) = (5, \alpha - 3)(5, \alpha^2 + 3\alpha + 4)$，$(e_i, f_i) = (1, 1), (1, 2)$，$1 + 2 = 3$。
+
+  \textbf{$p = 7$。} $\F_7^\times$ 的立方是指数为 $3$ 的子群 $\{\pm 1\}$，$2$ 不在其中，$\bar f$ 没有根；三次多项式无根即不可约，$(7)$ 惯性，$(e, f) = (1, 3)$。
+
+  \textbf{$p = 31$。} $31 \equiv 1 \pmod 3$，由 $2^{10} = 1024 = 33\cdot 31 + 1$，$2$ 属于立方子群（$\F_{31}^\times$ 中 $x \mapsto x^{10}$ 的核）。具体地，$4^3 = 64 \equiv 2$；$5^3 = 125 \equiv 1$ 是本原三次单位根，另两根为 $4\cdot 5 = 20$，$4\cdot 25 = 100 \equiv 7$。于是 $\bar f = (x - 4)(x - 7)(x - 20)$，$(31) = (31, \alpha - 4)(31, \alpha - 7)(31, \alpha - 20)$ 完全分裂，$(e_i, f_i) = (1, 1)$ 三次，和为 $3$。
+
+  \textbf{非 Galois。} 若 $K/\Q$ 是 Galois 扩张，由定理~\ref{thm:ch11-efg}，同一素数上方各素理想的剩余次数相等；而 $5$ 上方的两个素理想剩余次数为 $1$ 与 $2$，故 $K/\Q$ 不是 Galois 扩张。这也可从 $K \subset \R$ 而 $x^3 - 2$ 的另两个根不是实数看出；其 Galois 闭包是 $K(\zeta_3)$，在习题~11.6 中出现。
+
+  \textbf{分歧。} $d_K = -108 = -2^2\cdot 3^3$。由定理~\ref{thm:ch11-ramification}，分歧素数恰为 $2, 3$，与上面 $2, 3$ 完全分歧（$e = 3$）而 $5, 7, 31$ 不分歧相符。对 $p \geq 5$，上述讨论给出一般规律：$p \equiv 2 \pmod 3$ 时分解型为 $(1, 2)$；$p \equiv 1 \pmod 3$ 时，$2^{(p-1)/3} \equiv 1$ 则完全分裂，否则惯性。
+\end{solution}
+
+\begin{solution}[11.5]
+  \textbf{(a)} 对 $m \in \Z$，$m\cdot 1 \in k$，故 $|m\cdot 1| \in \{0, 1\}$。由命题~\ref{prop:ch11-nonarch}，$|\cdot|$ 非阿基米德。以下反复使用：若 $|x| < |y|$，则 $|x + y| = |y|$。这是因为 $|x + y| \leq \max\{|x|, |y|\} = |y|$，而 $|y| \leq \max\{|x + y|, |x|\}$ 且 $|x| < |y|$，迫使 $|y| \leq |x + y|$。
+
+  \textbf{(b)} 设 $|t| > 1$。对 $g = \sum_{i=0}^dc_it^i$，$c_d \neq 0$：当 $c_i \neq 0$ 时 $|c_it^i| = |t|^i$，故 $\bigl|\sum_{i<d}c_it^i\bigr| \leq \max_{i<d}|t|^i < |t|^d = |c_dt^d|$，从而 $|g| = |t|^{\deg g}$。令 $\lambda = \log|t| > 0$。对 $f = g/h$ 得
+  \[ |f| = |t|^{\deg g - \deg h} = e^{\lambda\deg f} = |f|_\infty^\lambda. \]
+  其中 $v_\infty = -\deg$ 满足 $v_\infty(fg) = v_\infty(f) + v_\infty(g)$，并且（通分后比较分子次数）$v_\infty(f + g) \geq \min\{v_\infty(f), v_\infty(g)\}$，是离散赋值，故 $|\cdot|_\infty = e^{-v_\infty}$ 是绝对值（定义~\ref{def:ch11-absolute-value} 后的例子）。所以 $|\cdot|$ 与 $|\cdot|_\infty$ 等价。
+
+  \textbf{(c)} 设 $|t| \leq 1$。对 $g = \sum c_it^i \in k[t]$ 有 $|g| \leq \max_i|c_i||t|^i \leq 1$。令 $\fp = \{g \in k[t] : |g| < 1\}$。由非阿基米德性质 $\fp$ 对加法封闭；$g \in \fp$，$h \in k[t]$ 时 $|gh| = |g||h| < 1$；$|1| = 1$，故 $\fp$ 是真理想。若 $|gh| < 1$，由 $|g|, |h| \leq 1$ 知二者之一小于 $1$，故 $\fp$ 是素理想。若 $\fp = 0$，则一切非零多项式的绝对值为 $1$，$|g/h| = 1$，$|\cdot|$ 平凡，矛盾。所以 $\fp$ 是主理想整环 $k[t]$ 的非零素理想，$\fp = (\pi)$，$\pi$ 首一不可约，且 $|\pi| < 1$。若首一不可约的 $\pi'$ 也满足 $|\pi'| < 1$，则 $\pi' \in (\pi)$，$\pi \mid \pi'$，二者都首一不可约，故 $\pi' = \pi$。这证明了唯一性。
+
+  任取 $f \in k(t)^\times$，写 $f = \pi^ng/h$，$n = v_\pi(f)$，$\pi \nmid gh$。$g, h \notin \fp$ 而绝对值不超过 $1$，故 $|g| = |h| = 1$，$|f| = |\pi|^n$。令 $\lambda = -\log|\pi|/\deg\pi > 0$，则
+  \[ |f| = e^{-\lambda\deg\pi\cdot v_\pi(f)} = |f|_\pi^\lambda. \]
+  $v_\pi$ 是离散赋值，$|\cdot|_\pi = (e^{-\deg\pi})^{v_\pi}$ 是绝对值，故 $|\cdot|$ 与 $|\cdot|_\pi$ 等价。注意 $|t| < 1$ 时 $\pi = t$；$|t| = 1$ 时 $\pi \neq t$。
+
+  (b)(c) 中得到的绝对值两两不等价：$|t|_\infty > 1 \geq |t|_\pi$；$\pi \neq \pi'$ 时 $|\pi|_\pi < 1 = |\pi|_{\pi'}$。所以 $k(t)$ 上在 $k^\times$ 上平凡的非平凡绝对值的等价类，恰与 $\infty$ 以及首一不可约多项式一一对应。若 $k = \F_q$ 是有限域，“在 $k^\times$ 上平凡”自动成立：$c^{q-1} = 1$ 给出 $|c|^{q-1} = 1$。
+
+  \textbf{(d)} 左端对 $f$ 是乘法的，且对给定的 $f$ 只有有限个 $\pi$ 使 $|f|_\pi \neq 1$。由 $k[t]$ 的唯一分解，$k(t)^\times$ 由 $k^\times$ 与首一不可约多项式生成，只需对它们验证。对 $c \in k^\times$，$\deg c = v_\pi(c) = 0$，各因子都为 $1$。对首一不可约的 $\pi_0$，
+  \[ |\pi_0|_\infty|\pi_0|_{\pi_0}\prod_{\pi\neq\pi_0}|\pi_0|_\pi = e^{\deg\pi_0}\cdot e^{-\deg\pi_0}\cdot 1 = 1. \]
+
+  \emph{与推论~\ref{cor:ch11-product-formula} 比较。} 在 $\Q$ 中 $|x|_p = p^{-v_p(x)}$，底数 $p = |\Z/p|$；在 $k(t)$ 中，$\deg\pi$ 起着 $\log p$ 的作用。当 $k = \F_q$ 时 $|k[t]/(\pi)| = q^{\deg\pi}$，自然的规范化是 $|f|_\pi = q^{-\deg\pi\cdot v_\pi(f)}$，$|f|_\infty = q^{\deg f}$，相当于把底数 $e$ 换成 $q$，乘积公式不变。两者的差别在于无穷远位：$\Q$ 的 $|\cdot|_\infty$ 是阿基米德的，不来自任何素理想；而 $k(t)$ 的一切位都是非阿基米德的，令 $u = 1/t$，则 $k(t) = k(u)$，$v_\infty$ 就是 $k[u]$ 中素元 $u$ 给出的赋值，$\infty$ 与其余的位地位相同。于是 (b)(c) 说明 $k(t)$ 的位与 $\PP^1_k$ 的闭点一一对应（$\deg\pi$ 是闭点的次数），而乘积公式取对数后成为 $\sum_P\deg(P)\,v_P(f) = 0$，即 $\PP^1_k$ 上主除子的次数为零（第~12.3 节）。
+\end{solution}
+
+\begin{solution}[11.6]
+  脚本沿用第~\ref{sec:ch11-mirror} 节的 \texttt{is\_fundamental} 与 \texttt{class\_number}，输出为实际运行所得。
+\begin{pythoncode}
+from fractions import Fraction
+from math import gcd
+from collections import Counter
+from sympy import symbols, Poly, primerange, factorint
+from sympy.ntheory import nthroot_mod
+
+def is_fundamental(D):
+    sqfree = lambda n: all(e == 1 for e in factorint(abs(n)).values())
+    return (D % 4 == 1 and sqfree(D)) or (D % 16 in (8, 12) and sqfree(D // 4))
+
+def class_number(D):
+    # 计数判别式 D 的约化本原正定型 (a, b, c)
+    h, a = 0, 1
+    while 3 * a * a <= -D:
+        for b in range(-a + 1, a + 1):
+            if (b * b - D) % (4 * a) == 0:
+                c = (b * b - D) // (4 * a)
+                if c >= a and gcd(gcd(a, b), c) == 1 and not (a == c and b < 0):
+                    h += 1
+        a += 1
+    return h
+
+# (a) 类数为 2 的基本判别式
+h2 = [D for D in range(-3, -500, -1) if is_fundamental(D) and class_number(D) == 2]
+print("(a)", len(h2), h2)
+
+# (b) x 的立方减 2 在有限域 Fp 上的分解型
+x = symbols('x')
+count, agree = Counter(), True
+for p in primerange(5, 2000):
+    facs = Poly(x**3 - 2, x, modulus=p).factor_list()[1]
+    assert all(e == 1 for g, e in facs)
+    key = tuple(sorted(g.degree() for g, e in facs))
+    count[key] += 1
+    # 与习题 11.4 的判别法对照: p 模 3 余 2, 或 2 是否为模 p 的立方
+    pred = (1, 2) if p % 3 == 2 else ((1, 1, 1) if pow(2, (p - 1) // 3, p) == 1 else (3,))
+    agree = agree and pred == key
+total = sum(count.values())
+for key in [(1, 1, 1), (1, 2), (3,)]:
+    print("(b)", key, count[key], "/", total, "=", round(count[key] / total, 4))
+print("(b) rule agrees:", agree)
+
+# (c) 从 a = 4 出发对 x 的立方减 10 做 Newton 迭代, 有理数精确计算
+def v3(q):
+    # 非零有理数的 3 进赋值
+    n, d, v = q.numerator, q.denominator, 0
+    while n % 3 == 0:
+        n, v = n // 3, v + 1
+    while d % 3 == 0:
+        d, v = d // 3, v - 1
+    return v
+
+a = Fraction(4)
+for k in range(1, 6):
+    print("(c) k =", k, " v3(f(a_k)) =", v3(a**3 - 10))
+    if k < 5:
+        a = a - (a**3 - 10) / (3 * a**2)
+M = 3**12
+r = a.numerator * pow(a.denominator, -1, M) % M
+digits = [r // 3**i % 3 for i in range(12)]
+print("(c) alpha mod 3^12 =", r, " digits", digits)
+print("(c) check:", (r**3 - 10) % M == 0, " v3(alpha-4) =", v3(r - 4),
+      " v3(f(4)/f'(4)) =", v3(Fraction(54, 48)))
+print("(c) solutions mod 3^12:", sorted(nthroot_mod(10, 3, M, all_roots=True)))
+\end{pythoncode}
+  \textbf{运行输出}（SymPy 1.14）：第一行为 \texttt{(a) 18}，随后列出 $18$ 个判别式 $-15$、$-20$、$-24$、$-35$、$-40$、$-51$、$-52$、$-88$、$-91$、$-115$、$-123$、$-148$、$-187$、$-232$、$-235$、$-267$、$-403$、$-427$。(b) 的三行为 \texttt{(1, 1, 1) 46 / 301 = 0.1528}、\texttt{(1, 2) 153 / 301 = 0.5083}、\texttt{(3,) 102 / 301 = 0.3389}，随后是 \texttt{rule agrees: True}。(c) 的前五行给出 $k = 1, \dots, 5$ 时 \texttt{v3(f(a\_k))} 依次为 $3, 5, 9, 17, 33$；接着是 \texttt{alpha mod 3\^{}12 = 371074}，数字（从低位起）为 $1, 1, 1, 0, 0, 0, 2, 1, 2, 0, 0, 2$；校验行为 \texttt{check: True}、\texttt{v3(alpha-4) = 2}、\texttt{v3(f(4)/f'(4)) = 2}；最后一行为 \texttt{solutions mod 3\^{}12: [16780, 193927, 371074]}。
+
+  \textbf{(a)} 共有 $18$ 个类数为 $2$ 的基本判别式，其中 $-20$ 对应例~\ref{ex:ch11-class-groups} 的 $\Q(\sqrt{-5})$。绝对值最大的是 $-427$，在所查范围之内；Baker 与 Stark 的定理断言类数为 $2$ 的虚二次域恰好就是这 $18$ 个。
+
+  \textbf{(b)} 先说明分解型与共轭类的对应。记 $f = x^3 - 2$，$K = \Q(\sqrt[3]2)$，令 $L = K(\zeta_3)$ 为 $f$ 的分裂域，$G = \Gal(L/\Q) \cong S_3$ 作用于三个根 $\alpha_1, \alpha_2, \alpha_3$。对 $p \geq 5$，$p$ 在 $L$ 中不分歧：记 $\alpha = \sqrt[3]2$，$\alpha^a\zeta_3^b$（$0 \leq a < 3$，$0 \leq b < 2$）构成 $L/\Q$ 的基，并张成 $\OO_L$ 的子环 $\Z[\alpha, \zeta_3]$。$L$ 的 $6$ 个嵌入由 $(\alpha, \zeta_3) \mapsto (\alpha_i, \zeta_3^{\pm 1})$ 给出，故矩阵 $\bigl(\sigma(\alpha^a\zeta_3^b)\bigr)$ 是两个 Vandermonde 矩阵的 Kronecker 积；由引理~\ref{lem:ch11-disc}(2)，这组基的判别式为 $\disc(x^3 - 2)^2\disc(x^2 + x + 1)^3 = -108^2\cdot 3^3$，只含素因子 $2, 3$。与正文中指数公式 $D(1, \alpha, \alpha^2) = [\OO_K : \Z[\alpha]]^2d_K$ 的推导相同（Smith 标准型），它等于 $[\OO_L : \Z[\alpha, \zeta_3]]^2d_L$，故 $p \nmid d_L$，由定理~\ref{thm:ch11-ramification}，$p$ 在 $L$ 中不分歧。取 $\fP \mid p$ 与 $\sigma = \Frob_\fP$，则 $\sigma(\alpha_i) \equiv \alpha_i^p \pmod\fP$。$\prod_{i<j}(\alpha_i - \alpha_j)^2 = -108 \notin \fP$，故约化把三个根双射到 $\bar f$ 在 $\OO_L/\fP$ 中的三个根，并把 $\sigma$ 在根上的置换变为 $p$ 次幂映射。$\bar f$ 的 $d$ 次不可约因子的根恰组成 $p$ 次幂映射的一条长为 $d$ 的轨道，所以 $\sigma$ 的轮换型等于 $\bar f$ 的分解型：$(1, 1, 1)$ 对应单位元（占 $\frac16$），$(1, 2)$ 对应 $3$ 个对换（占 $\frac12$），$(3)$ 对应 $2$ 个三轮换（占 $\frac13$）。
+
+  $[5, 2000)$ 中共 $301$ 个素数，观测比例 $0.1528, 0.5083, 0.3389$ 与 $\frac16 \approx 0.1667$、$\frac12$、$\frac13 \approx 0.3333$ 接近，Chebotarev 定理只断言当上界趋于无穷时比例收敛。\texttt{rule agrees: True} 说明习题~11.4 末尾的判别法对全部 $301$ 个素数成立。其中 $(1, 2)$ 型恰为 $p \equiv 2 \pmod 3$ 的 $153$ 个素数，由 Dirichlet 定理其密度为 $\frac12$；$p \equiv 1 \pmod 3$ 的 $148$ 个素数按 $2$ 是否为模 $p$ 的立方分为 $46$ 与 $102$，接近 $1:2$。
+
+  \textbf{(c)} 记 $f = x^3 - 10$，$\alpha \in \Z_3$ 为从 $a_1 = 4$ 出发的 Newton 迭代的极限。由 $f(4) = 54$，$f'(4) = 48$，$|f(4)|_3 = \frac1{27} < \frac19 = |f'(4)|_3^2$，定理~\ref{thm:ch11-hensel} 适用。输出 \texttt{v3(alpha-4) = 2} 与 $v_3(54/48) = 3 - 1 = 2$ 一致，即 $|\alpha - 4|_3 = |f(4)/f'(4)|_3 = \frac19$；数字表明 $\alpha \equiv 1 + 3 + 9 = 13 \pmod{27}$，$\alpha \equiv 4 \pmod 9$ 而 $\alpha \not\equiv 4 \pmod{27}$，与例~\ref{ex:ch11-hensel}(2) 相符。
+
+  赋值序列 $3, 5, 9, 17, 33$ 满足 $v_{k+1} = 2v_k - 1$。设 $h = -f(a_k)/f'(a_k)$，由定理~\ref{thm:ch11-hensel} 的证明 $v_3(f'(a_k)) = v_3(48) = 1$，故 $v_3(h) = v_k - 1$；又
+  \[ f(a_k + h) = 3a_kh^2 + h^3, \]
+  $a_k$ 是 $3$ 进单位，$v_3(3a_kh^2) = 2v_k - 1 < 3(v_k - 1) = v_3(h^3)$（因 $v_k \geq 3$），故 $v_{k+1} = 2v_k - 1$。这比证明中的一般估计 $v_k \geq 2 + 2^{k-1}$（即 $3, 4, 6, 10, 18$）更好，原因是 $f$ 的二阶 Taylor 系数 $3a_k$ 被 $3$ 整除。由 $v_3(\alpha - a_5) = v_5 - 1 = 32 \geq 12$，$a_5$ 模 $3^{12}$ 的值就是 $\alpha \bmod 3^{12} = 371074$。
+
+  最后一行说明同余式 $x^3 \equiv 10 \pmod{3^{12}}$ 有三个解，$16780 = \alpha - 2\cdot 3^{11}$，$193927 = \alpha - 3^{11}$。这是因为 $v_3(\eta) \geq 11$ 时 $(\alpha + \eta)^3 - 10 = 3\alpha^2\eta + 3\alpha\eta^2 + \eta^3$ 被 $3^{12}$ 整除，而 $v_3(\eta) = 11$ 时它恰被 $3^{12}$ 整除，不被 $3^{13}$ 整除。所以另两个解只是模 $3^{12}$ 的近似根，不是任何 $3$ 进根的约化：$|f'(\alpha)|_3 = \frac13 < 1$，模 $p^n$ 的解数不能反映 $p$ 进根的个数。$\Q_3$ 中 $10$ 的立方根只有 $\alpha$（例~\ref{ex:ch11-hensel}(2)），其模 $3^{12}$ 的约化是 $371074$。
+\end{solution}

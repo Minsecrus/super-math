@@ -1,0 +1,267 @@
+% _sol_16.tex — 第 16 章《约化代数群、Hopf 代数、Hecke 代数与量子群》全部 6 道习题的参考解答
+\section*{第 16 章}
+
+\begin{solution}[16.1]
+  \textbf{(a)} 记 $\OO(\Gm)=k[T,T^{-1}]$，$J=(T^n-1)\subseteq\OO(\Gm)$。先说明 $\OO(\Gm)/J=k[T]/(T^n-1)$：由 $T\cdot T^{n-1}\equiv1\pmod J$，$k[T]\to\OO(\Gm)/J$ 是满射；若 $f\in k[T]\cap J$，写 $f=(T^n-1)T^{-m}h$（$h\in k[T]$），则 $T^mf=(T^n-1)h$，而 $T^m$ 与 $T^n-1$ 在 $k[T]$ 中互素，故 $(T^n-1)\mid f$。$\OO(\mu_n)$ 上的结构由 $\Gm$ 诱导：
+  \[
+    \Delta T=T\otimes T,\quad\varepsilon(T)=1,\quad S(T)=T^{n-1},
+  \]
+  即在基 $1,T,\dots,T^{n-1}$ 上 $\Delta(T^i)=T^i\otimes T^i$，$\varepsilon(T^i)=1$，$S(T^i)=T^{n-i}$（指标模 $n$）。对生成元验证：
+  \[
+    \begin{aligned}
+      \Delta(T^n-1)&=T^n\otimes T^n-1\otimes1\\
+      &=(T^n-1)\otimes T^n+1\otimes(T^n-1),
+    \end{aligned}
+  \]
+  $\varepsilon(T^n-1)=1-1=0$，$S(T^n-1)=T^{-n}-1=-T^{-n}(T^n-1)\in J$。由于 $\Delta,\varepsilon,S$ 都是代数同态（$\OO(\Gm)$ 交换，由定理~\ref{thm:ch16-antipode}(1)，反同态 $S$ 即同态），而 $J\otimes\OO(\Gm)+\OO(\Gm)\otimes J$ 是 $\OO(\Gm)\otimes\OO(\Gm)$ 的理想，对生成元成立的三条包含对整个 $J$ 成立。记 $\pi\colon\OO(\Gm)\to\OO(\Gm)/J$，域上有 $\Ker(\pi\otimes\pi)=J\otimes\OO(\Gm)+\OO(\Gm)\otimes J$，故 $\Delta,\varepsilon,S$ 下降到商代数上；\eqref{eq:ch16-hopf-axioms} 在上方成立且 $\pi$ 满射，故在商上也成立。函子地看，$\mu_n(R)=\{t\in R^\times\mid t^n=1\}$ 是 $\Gm(R)$ 的子群，下降后的结构正是命题~\ref{prop:ch16-yoneda-hopf} 中这一子群的乘法、单位与逆 $t\mapsto t^{n-1}$。
+
+  \textbf{(b)} 按定义~\ref{def:ch16-lie-algebra}，$\Lie(\mu_n)$ 由 $\mu_n(k[\delta])$ 中在 $\delta\mapsto0$ 下变为 $1$ 的元素组成，它们形如 $1+a\delta$（$a\in k$）。由二项式定理与 $\delta^2=0$，$(1+a\delta)^n=1+na\delta$。因 $1,\delta$ 是 $k[\delta]$ 的基，$(1+a\delta)^n=1$ 当且仅当 $na=0$ 在 $k$ 中成立。又 $(1+a\delta)(1+b\delta)=1+(a+b)\delta$，故 $a\mapsto1+a\delta$ 给出 $\{a\in k\mid na=0\}\cong\Lie(\mu_n)$。若 $\Char k\nmid n$，$n$ 在 $k$ 中可逆，$\Lie(\mu_n)=0$；若 $\Char k=p\mid n$，$n=0$ 于 $k$，$\Lie(\mu_n)=k$。这与 $I/I^2$ 的描述（命题~\ref{prop:ch16-lie-descriptions}(1)）一致：$I=(T-1)$，而 $T^n-1=(T-1)(1+T+\dots+T^{n-1})\equiv n(T-1)\pmod{(T-1)^2}$，故 $I/I^2\cong k/nk$。
+
+  \textbf{(c)} 设 $\Char k=p$，$K\supseteq k$ 为域。在特征 $p$ 的交换环中 $\binom pi\equiv0$（$0<i<p$），故 $r^p-1=(r-1)^p$。若 $r\in K$ 满足 $r^p=1$，则 $(r-1)^p=0$，域中无非零幂零元，得 $r=1$；所以 $\mu_p(K)=\{1\}$。另一方面由 (b)，$p=0$ 于 $k$，$\Lie(\mu_p)=k\neq0$；例如 $1+\delta\in\mu_p(k[\delta])$ 不等于 $1$。
+
+  Frobenius 映射 $F_R\colon R^\times\to R^\times$，$t\mapsto t^p$ 是群同态（$R$ 交换），且关于 $R$ 自然，故 $F\colon\Gm\to\Gm$ 是同态，对应 Hopf 代数同态 $T\mapsto T^p$。其核是子群函子 $R\mapsto\Ker F_R=\{t\in R^\times\mid t^p=1\}$；由于 $t^p=1$ 蕴含 $t$ 可逆，它恰为 $\mu_p(R)$。等价地，核的坐标环为 $\OO(\Gm)\otimes_{\OO(\Gm)}k=k[T,T^{-1}]/(T^p-1)=\OO(\mu_p)$，其中 $\OO(\Gm)$ 经 $T\mapsto T^p$ 作用于左因子、经 $\varepsilon$ 作用于 $k$。于是 $F$ 在任意域值点上都是单射，却有非平凡的核 $\mu_p$：$\OO(\mu_p)=k[T]/(T-1)^p$ 含非零幂零元 $T-1$，而 $F_{k[\delta]}(1+\delta)=1$。
+\end{solution}
+
+\begin{solution}[16.2]
+  \textbf{(a)} 由例~\ref{ex:ch16-sweedler}，$S(1)=1$，$S(g)=g$，$S(x)=-gx$。由定理~\ref{thm:ch16-antipode}(1)，$S(gx)=S(x)S(g)=-gxg$，而 $xg=-gx$ 给出 $gxg=-g^2x=-x$，故 $S(gx)=x$。于是
+  \[
+    S\colon 1\mapsto1,\quad g\mapsto g,\quad x\mapsto-gx,\quad gx\mapsto x,
+  \]
+  $S^2$ 把 $1,g,x,gx$ 依次映为 $1,g,-x,-gx$。因 $\Char k\neq2$，$S^2(x)=-x\neq x$，$S^2\neq\id$；而 $S^4=(S^2)^2$ 在四个基元上都是恒等，故 $S^4=\id$，$S$ 的阶为 $4$。逐个基元可见 $S^2(h)=ghg^{-1}$，与第~\ref{sec:ch16-hopf} 节误区 (2) 中“$S^2$ 是 $g$ 的共轭”一致。
+
+  \textbf{(b)} 先算 $\Delta(gx)=(g\otimes g)(x\otimes1+g\otimes x)=gx\otimes g+1\otimes gx$。对 $h=a+bg+cx+d\,gx$，
+  \begin{equation*}
+    \begin{aligned}
+      \Delta h={}&a\,1\otimes1+b\,g\otimes g+c\,(x\otimes1+g\otimes x)\\
+      &+d\,(gx\otimes g+1\otimes gx).
+    \end{aligned}
+    \tag{$*$}
+  \end{equation*}
+  $H_4\otimes H_4$ 以 $16$ 个 $e\otimes e'$（$e,e'\in\{1,g,x,gx\}$）为基，$h\otimes h$ 中 $e\otimes e'$ 的系数是 $h_eh_{e'}$。比较 $x\otimes x$、$gx\otimes gx$、$1\otimes g$ 的系数，$\Delta h=h\otimes h$ 迫使 $c^2=d^2=ab=0$，即 $c=d=0$、$ab=0$；再比较 $1\otimes1$ 与 $g\otimes g$ 得 $a=a^2$、$b=b^2$。连同 $\varepsilon(h)=a+b=1$，只有 $(a,b)=(1,0)$ 或 $(0,1)$。故 $H_4$ 的类群元恰为 $1$ 与 $g$。作为核对：$h$ 是类群元当且仅当求值 $f\mapsto f(h)$ 是对偶 Hopf 代数 $H_4^*$（命题~\ref{prop:ch16-dual}）到 $k$ 的代数同态；$H_4^*\cong H_4$，而 $H_4\to k$ 的代数同态必把幂零元 $x$ 送到 $0$、把 $g$ 送到 $\pm1$，恰有两个。
+
+  \textbf{(c)} 对 $y=a+bg+cx+d\,gx$，
+  \[
+    \begin{aligned}
+      y\otimes1+g\otimes y={}&a\,(1\otimes1+g\otimes1)+b\,(g\otimes1+g\otimes g)\\
+      &+c\,(x\otimes1+g\otimes x)+d\,(gx\otimes1+g\otimes gx).
+    \end{aligned}
+  \]
+  与 $(*)$ 相减得
+  \[
+    \begin{aligned}
+      &\Delta y-(y\otimes1+g\otimes y)=-(a+b)\,g\otimes1\\
+      &\quad+d\,(gx\otimes g+1\otimes gx-gx\otimes1-g\otimes gx).
+    \end{aligned}
+  \]
+  右边出现的五个张量是 $H_4\otimes H_4$ 中不同的基元，故它为零当且仅当 $a+b=0$ 且 $d=0$。所以解集为 $\{a(1-g)+cx\mid a,c\in k\}$；$1-g$ 与 $x$ 在基 $1,g,x,gx$ 下的坐标线性无关，它们构成该二维空间的基。直接核对：$\Delta(1-g)=1\otimes1-g\otimes g=(1-g)\otimes1+g\otimes(1-g)$；$\Delta x=x\otimes1+g\otimes x$ 是定义。其中 $1-g$ 是由两个类群元之差给出的平凡解，$x$ 才是 $H_4$ 特有的非平凡解。
+\end{solution}
+
+\begin{solution}[16.3]
+  \textbf{(a)} 本小问 $k$ 为任意域。$P_1=\{g\mid g_{31}=g_{32}=0\}$，$P_2=\{g\mid g_{21}=g_{31}=0\}$。可逆的 $g$ 满足 $gW\subseteq W$ 时由维数得 $gW=W$。$g\langle e_1,e_2\rangle\subseteq\langle e_1,e_2\rangle$ 当且仅当 $ge_1,ge_2$（$g$ 的前两列）的第三个坐标为零，即 $g_{31}=g_{32}=0$；$ge_1=g_{11}e_1+g_{21}e_2+g_{31}e_3\in\langle e_1\rangle$ 当且仅当 $g_{21}=g_{31}=0$。故 $P_1$、$P_2$ 分别是平面 $\langle e_1,e_2\rangle$ 与直线 $\langle e_1\rangle$ 的稳定子群，特别地是子群，且都含 $B$。
+
+  $\dot s_1$ 交换 $e_1,e_2$ 并固定 $e_3$，故 $\dot s_1\in P_1$；$\dot s_2$ 固定 $e_1$，故 $\dot s_2\in P_2$。于是 $B\cup B\dot s_iB\subseteq P_i$。反之设 $g\in P_i$，由定理~\ref{thm:ch16-bruhat}，$g\in B\dot wB$，从而 $\dot w\in BgB\subseteq P_i$。$\dot w\langle e_1,e_2\rangle=\langle e_{w(1)},e_{w(2)}\rangle$，故 $\dot w\in P_1$ 当且仅当 $w\{1,2\}=\{1,2\}$，即 $w\in\{e,s_1\}$；$\dot w\in P_2$ 当且仅当 $w(1)=1$，即 $w\in\{e,s_2\}$。所以 $P_i=B\cup B\dot s_iB$，由 Bruhat 分解的唯一性这是不交并。
+
+  \textbf{(b)} $P_1$ 的元素形如 $\begin{psmallmatrix}A&u\\0&c\end{psmallmatrix}$，$A\in\GL_2(\F_q)$，$u\in\F_q^2$，$c\in\F_q^\times$（$\det=c\det A$）；$P_2$ 的元素形如 $\begin{psmallmatrix}c&u\\0&A\end{psmallmatrix}$。故
+  \[
+    \begin{aligned}
+      |P_1|=|P_2|&=(q^2-1)(q^2-q)\cdot q^2\cdot(q-1)\\
+      &=q^3(q-1)^3(q+1)=(q+1)|B|,
+    \end{aligned}
+  \]
+  与 (a) 及命题~\ref{prop:ch16-cell-size} 给出的 $|B|+|B\dot s_iB|=|B|(1+q)$ 一致。由 $|G|=(q^3-1)(q^3-q)(q^3-q^2)=q^3(q^3-1)(q^2-1)(q-1)$，
+  \[
+    |G/P_i|=\frac{q^3(q^3-1)(q^2-1)(q-1)}{q^3(q-1)^3(q+1)}=\frac{q^3-1}{q-1}=q^2+q+1 .
+  \]
+  $G$ 在直线集上可迁：非零向量 $v$ 可扩充为基，以之为列的矩阵把 $\langle e_1\rangle$ 送到 $\langle v\rangle$。同理平面的一组基可扩充为 $\F_q^3$ 的基，$G$ 在平面集上可迁。由轨道--稳定子定理，直线集 $\cong G/P_2$、平面集 $\cong G/P_1$，$\F_q^3$ 中直线与平面各有 $q^2+q+1$ 个。直线个数也可直接数：$q^3-1$ 个非零向量，每条直线含 $q-1$ 个。
+
+  \textbf{(c)} 因 $B\subseteq P_i$，$\pi_i\colon G/B\to G/P_i$，$gB\mapsto gP_i$ 良定且满射，纤维 $\pi_i^{-1}(gP_i)=gP_i/B$ 经左乘 $g^{-1}$ 与 $P_i/B$ 一一对应。取左上角 $2\times2$ 块给出满同态 $P_1\to\GL_2(\F_q)$，其核（$A=I$ 的矩阵）含于 $B$，$B$ 的像是上三角群 $B_2$，故 $P_1/B\cong\GL_2(\F_q)/B_2\cong\PP^1(\F_q)$（例~\ref{ex:ch16-gl3f2}）；$P_2$ 用右下角块同理。几何上，$G/B$ 是旗 $L\subset W$ 之集，$\pi_1$ 记住 $W$，纤维是 $W$ 中的直线；$\pi_2$ 记住 $L$，纤维是含 $L$ 的平面，即 $\F_q^3/L$ 中的直线。两种方式都得到
+  \[
+    |G/B|=(q^2+q+1)(q+1)=1+2q+2q^2+q^3 .
+  \]
+  $S_3$ 中 $e$、$s_1,s_2$、$s_1s_2,s_2s_1$、$s_1s_2s_1$ 的长度依次为 $0,1,2,3$，故 $\sum_{w\in S_3}q^{\ell(w)}=1+2q+2q^2+q^3$，与推论~\ref{cor:ch16-gln-order} 相符。纤维 $P_i/B=\{B\}\sqcup B\dot s_iB/B$ 的大小 $1+q$ 也正是 $\PP^1=\{\infty\}\sqcup\A^1$ 的胞腔分解。
+\end{solution}
+
+\begin{solution}[16.4]
+  \textbf{(a)} 二次关系改写为 $T_i\bigl(T_i-(q-1)\bigr)=q=\bigl(T_i-(q-1)\bigr)T_i$。$q$ 可逆，两边乘 $q^{-1}$ 得 $T_i\cdot X=X\cdot T_i=1$，其中 $X=q^{-1}T_i-(1-q^{-1})$。故 $T_i$ 可逆且 $T_i^{-1}=q^{-1}T_i-(1-q^{-1})$。
+
+  \textbf{(b)} 一维表示即 $A$-代数同态 $\varphi\colon H_q(S_n)\to\End_A(A)=A$。由定义~\ref{def:ch16-hecke} 的展示，给出这样的 $\varphi$ 等价于给出 $t_i=\varphi(T_i)\in A$，使其满足全部定义关系。若 $t_i=c$ 对一切 $i$ 成立，辫关系变为 $c^3=c^3$ 与 $c^2=c^2$，自动成立；二次关系 $(c-q)(c+1)=0$ 在 $c=q$ 与 $c=-1$ 时成立。故 $T_i\mapsto q$ 与 $T_i\mapsto-1$ 都是一维表示，在标准基上分别为 $T_w\mapsto q^{\ell(w)}$ 与 $T_w\mapsto(-1)^{\ell(w)}$；$q=1$ 时它们是 $S_n$ 的平凡表示与符号表示。前者也可由引理~\ref{lem:ch16-hecke-rules}(1) 看出：$\mathcal T_s$ 把 $\C[G/B]$ 中所有旗之和乘以 $q$。
+
+  反之设 $A$ 为域，$q\neq-1$，$\varphi$ 为一维表示。每个 $t_i$ 是 $(t-q)(t+1)$ 的根，故 $t_i\in\{q,-1\}$，特别地 $t_i\neq0$。$n=2$ 时只有 $t_1$，结论成立。$n\ge3$ 时由辫关系 $t_i^2t_{i+1}=t_it_{i+1}^2$，即 $t_it_{i+1}(t_i-t_{i+1})=0$，得 $t_i=t_{i+1}$。所以诸 $t_i$ 全等于 $q$ 或全等于 $-1$；又 $q\neq-1$，这是两个不同的表示。若 $q=-1$，二者重合；若 $A$ 有零因子，$(t-q)(t+1)=0$ 可能有别的根，故域的假设不可去。
+
+  \textbf{(c)} $n=3$ 时没有 $|i-j|\ge2$ 的交换关系，只需验证二次关系与一条辫关系。
+  \[
+    \begin{aligned}
+      (T_1-q)(T_1+1)&=\begin{pmatrix}-1-q&0\\1&0\end{pmatrix}\begin{pmatrix}0&0\\1&q+1\end{pmatrix}=0,\\
+      (T_2-q)(T_2+1)&=\begin{pmatrix}0&q\\0&-1-q\end{pmatrix}\begin{pmatrix}q+1&q\\0&0\end{pmatrix}=0 .
+    \end{aligned}
+  \]
+  又 $T_1T_2=\begin{psmallmatrix}-q&-q\\q&0\end{psmallmatrix}$，$T_2T_1=\begin{psmallmatrix}0&q^2\\-1&-q\end{psmallmatrix}$，于是
+  \[
+    T_1T_2T_1=\begin{pmatrix}0&-q^2\\-q&0\end{pmatrix}=T_2T_1T_2 .
+  \]
+  故 $T_i\mapsto$ 所给矩阵定义 $H_q(S_3)$ 在 $A^2$ 上的表示（对任意 $q\in A$ 均成立）。
+
+  $q=1$ 时 $T_1=\begin{psmallmatrix}-1&0\\1&1\end{psmallmatrix}$，$T_2=\begin{psmallmatrix}1&1\\0&-1\end{psmallmatrix}$，$H_1(S_3)=A[S_3]$，得到 $S_3$ 的表示 $s_i\mapsto T_i$。取 $A_2$ 型根系（第~14.3 节）的基本权 $\omega_1,\omega_2$ 为基：$\langle\omega_j,\alpha_i^\vee\rangle=\delta_{ij}$，由 Cartan 矩阵 $\alpha_1=2\omega_1-\omega_2$，$\alpha_2=-\omega_1+2\omega_2$。反射 $s_i(\lambda)=\lambda-\langle\lambda,\alpha_i^\vee\rangle\alpha_i$ 给出
+  \[
+    \begin{aligned}
+      s_1\omega_1&=\omega_1-\alpha_1=-\omega_1+\omega_2, & s_1\omega_2&=\omega_2,\\
+      s_2\omega_1&=\omega_1, & s_2\omega_2&=\omega_2-\alpha_2=\omega_1-\omega_2,
+    \end{aligned}
+  \]
+  其矩阵（以像为列）恰为 $q=1$ 时的 $T_1,T_2$。所以 $q=1$ 时它是 Weyl 群 $W(A_2)=S_3$ 的反射表示。在不依赖特征的模型中，它也是置换表示 $A^3$ 模去 $A(1,1,1)$ 的商，取基 $[e_1]$、$[e_1+e_2]$ 即得同样的矩阵；在 $\C$ 上它是分拆 $(2,1)$ 对应的二维不可约表示（第~3.3 节）。
+\end{solution}
+
+\begin{solution}[16.5]
+  \textbf{(a)} 由定义关系得 $EK=q^{-2}KE$，$EK^{-1}=q^2K^{-1}E$，$FK=q^2KF$，$FK^{-1}=q^{-2}K^{-1}F$。记 $D=(q-q^{-1})^2\neq0$（$q^2\neq1$），$Z=qK+q^{-1}K^{-1}$。
+
+  与 $K$ 交换：$K(FE)K^{-1}=(KFK^{-1})(KEK^{-1})=q^{-2}F\cdot q^2E=FE$，而 $Z$ 与 $K$ 交换。
+
+  与 $E$ 交换：$E\cdot FE-FE\cdot E=[E,F]E=\frac{(K-K^{-1})E}{q-q^{-1}}$；又
+  \[
+    \begin{aligned}
+      EZ-ZE&=(q^{-1}-q)KE+(q-q^{-1})K^{-1}E\\
+      &=-(q-q^{-1})(K-K^{-1})E,
+    \end{aligned}
+  \]
+  除以 $D$ 后恰与前一项相消，故 $EC=CE$。
+
+  与 $F$ 交换：$F\cdot FE-FE\cdot F=-F[E,F]=-\frac{q^2KF-q^{-2}K^{-1}F}{q-q^{-1}}$；又
+  \[
+    \begin{aligned}
+      FZ-ZF&=(q^3-q)KF+(q^{-3}-q^{-1})K^{-1}F\\
+      &=(q-q^{-1})(q^2KF-q^{-2}K^{-1}F),
+    \end{aligned}
+  \]
+  除以 $D$ 后与前一项相消，故 $FC=CF$。最后 $K^{-1}C=K^{-1}CKK^{-1}=CK^{-1}$。$C$ 与全部生成元交换，属于中心。
+
+  \textbf{(b)} 在 $V_n$ 上（命题~\ref{prop:ch16-uq-reps}），对 $1\le j\le n$ 有 $FEv_j=[n-j+1]F v_{j-1}=[n-j+1][j]v_j$；$j=0$ 时 $Ev_0=0$，而 $[0]=0$，同一公式成立。$Zv_j=(q^{n-2j+1}+q^{2j-n-1})v_j$。展开
+  \[
+    \begin{aligned}
+      D\,[j][n-j+1]&=(q^j-q^{-j})(q^{n-j+1}-q^{j-n-1})\\
+      &=q^{n+1}+q^{-n-1}-q^{n-2j+1}-q^{2j-n-1},
+    \end{aligned}
+  \]
+  加上 $Z$ 的贡献后只剩 $q^{n+1}+q^{-n-1}$，故 $Cv_j=c_nv_j$ 对一切 $j$ 成立。
+
+  设 $n,m\ge0$ 且 $c_n=c_m$。令 $a=q^{n+1}$，$b=q^{m+1}$，则 $(a+a^{-1})-(b+b^{-1})=(a-b)(1-a^{-1}b^{-1})=0$。若 $a=b$，则 $q^{n-m}=1$；若 $ab=1$，则 $q^{n+m+2}=1$，而 $n+m+2\ge2$。$q$ 不是单位根，后者不可能，前者给出 $n=m$。故 $n\neq m$ 时 $c_n\neq c_m$。
+
+  \textbf{(c)} 沿用例~\ref{ex:ch16-r-matrix} 的记号，$v_\pm$ 的权为 $q^{\pm1}$，$Ev_-=v_+$，$Fv_+=v_-$，$Ev_+=Fv_-=0$，并简写 $v_\pm v_\pm=v_\pm\otimes v_\pm$。由命题~\ref{prop:ch16-uq-hopf} 的余乘法，
+  \[
+    \begin{aligned}
+      E(v_+v_-)&=v_+v_+, & E(v_-v_+)&=q\,v_+v_+,\\
+      F(v_+v_-)&=v_-v_-, & F(v_-v_+)&=q\,v_-v_-,\\
+      E(v_-v_-)&=q^{-1}v_+v_-+v_-v_+,\\
+      F(v_+v_+)&=v_-v_++q^{-1}v_+v_-,
+    \end{aligned}
+  \]
+  且 $E(v_+v_+)=F(v_-v_-)=0$。$K$ 在 $v_+v_+$、$v_\pm v_\mp$、$v_-v_-$ 上的特征值为 $q^2,1,q^{-2}$。
+
+  权为 $q^2$ 的最高权向量是 $u_0=v_+v_+$。权 $1$ 的向量 $\alpha v_+v_-+\beta v_-v_+$ 被 $E$ 映为 $(\alpha+q\beta)v_+v_+$，故此权空间中的最高权向量（相差纯量）为
+  \[
+    w=v_+v_--q^{-1}v_-v_+ .
+  \]
+  令 $u_1=Fu_0=q^{-1}v_+v_-+v_-v_+$，$u_2=v_-v_-$。由上表，$Fu_1=(q+q^{-1})u_2=[2]u_2$，$Fu_2=0$，$Eu_1=(q+q^{-1})u_0=[2]u_0$，$Eu_2=u_1$，$Ku_j=q^{2-2j}u_j$；与 $V_2$ 的公式（$Fv_0=v_1$，$Fv_1=[2]v_2$，$Ev_1=[2]v_0$，$Ev_2=v_1$）逐项一致，故 $v_j\mapsto u_j$ 是模同构 $V_2\cong U:=\langle u_0,u_1,u_2\rangle$。又 $Ew=0$，$Kw=w$，$Fw=v_-v_--q^{-1}\cdot q\,v_-v_-=0$，故 $kw\cong V_0$。在权 $1$ 空间中 $u_1,w$ 的坐标行列式为 $-q^{-2}-1=-q^{-2}(q^2+1)\neq0$（$q^4\neq1$），所以 $V_1\otimes V_1=U\oplus kw\cong V_2\oplus V_0$。这一分解也是 $C$ 的特征空间分解：$C$ 在 $U$ 上为 $c_2$，在 $kw$ 上为 $c_0$，二者由 (b) 不同。
+
+  最后，由 $\check R_0$ 的矩阵，$\check R_0(v_+v_-)=v_-v_+$，$\check R_0(v_-v_+)=v_+v_-+(q-q^{-1})v_-v_+$，$\check R_0(v_\pm v_\pm)=q\,v_\pm v_\pm$。于是 $\check R_0u_0=qu_0$，$\check R_0u_2=qu_2$，
+  \[
+    \begin{aligned}
+      \check R_0u_1&=q^{-1}v_-v_++v_+v_-+(q-q^{-1})v_-v_+=q\,u_1,\\
+      \check R_0w&=v_-v_+-q^{-1}v_+v_--q^{-1}(q-q^{-1})v_-v_+\\
+      &=-q^{-1}v_+v_-+q^{-2}v_-v_+=-q^{-1}w .
+    \end{aligned}
+  \]
+  即 $\check R_0$ 在 $V_2$ 上作用为 $q$，在 $V_0$ 上作用为 $-q^{-1}$。
+\end{solution}
+
+\begin{solution}[16.6]
+  脚本分三部分。(a) 对 $(n,p)=(3,3),(4,2)$ 枚举 $p^{n^2}$ 个矩阵，用模 $p$ 的 Gauss 消元挑出可逆者，取出上三角子群 $B$，对每个尚未覆盖的 $g$ 计算轨道 $BgB$，记录其中置换矩阵的个数、对应置换的逆序数与轨道大小。(b) 按定理~\ref{thm:ch16-jones} 计算 $\beta=(\sigma_1\sigma_2^{-1})^2\in B_3$ 的不变量；$e(\beta)=0$，故 $J(\beta)=\tr(\rho_3(\beta)K^{\otimes3})/(q+q^{-1})$，再代入 $q^{-1}=-t^{1/2}$。(c) 在 $V_1^{\otimes3}$ 上令 $T_i=q(\check R_0)_{i,i+1}$，检验 $H_{q^2}(S_3)$ 的二次关系与辫关系。
+\begin{pythoncode}
+import itertools
+from math import factorial, prod
+import sympy as sp
+from sympy.physics.quantum import TensorProduct as TP
+
+def mul(A, B, p):
+    n = len(A)
+    return tuple(tuple(sum(A[i][k]*B[k][j] for k in range(n)) % p
+                       for j in range(n)) for i in range(n))
+
+def invertible(M, p):
+    # 模 p 的 Gauss 消元: 每一列都能找到主元则可逆
+    M, n = [list(r) for r in M], len(M)
+    for c in range(n):
+        r = next((r for r in range(c, n) if M[r][c]), None)
+        if r is None:
+            return False
+        M[c], M[r] = M[r], M[c]
+        inv = pow(M[c][c], p - 2, p)
+        for s in range(c + 1, n):
+            f = M[s][c]*inv % p
+            M[s] = [(a - f*b) % p for a, b in zip(M[s], M[c])]
+    return True
+
+def is_perm(M):
+    unit = sorted([1] + [0]*(len(M) - 1))
+    return all(sorted(r) == unit for r in list(M) + list(zip(*M)))
+
+def bruhat(n, p):
+    mats = (tuple(v[n*i:n*i + n] for i in range(n))
+            for v in itertools.product(range(p), repeat=n*n))
+    G = [g for g in mats if invertible(g, p)]
+    B = [g for g in G
+         if all(g[i][j] == 0 for j in range(n) for i in range(j + 1, n))]
+    seen, cells = set(), []
+    for g in G:
+        if g in seen:
+            continue
+        left = {mul(b, g, p) for b in B}
+        cell = {mul(x, b, p) for x in left for b in B}
+        seen |= cell
+        pm = [w for w in cell if is_perm(w)]
+        w = [col.index(1) for col in zip(*pm[0])]   # 第 j 列的 1 在第 w(j) 行
+        ell = sum(w[i] > w[j] for i in range(n) for j in range(i + 1, n))
+        cells.append((ell, len(cell), len(pm)))
+    order = prod(p**n - p**i for i in range(n))
+    print("GL", n, "F", p, ": |G| =", len(G), "formula", order, " |B| =", len(B))
+    print("  cells", len(cells), "= n!", len(cells) == factorial(n),
+          " one perm each", all(c[2] == 1 for c in cells),
+          " size = |B| q^l", all(c[1] == len(B)*p**c[0] for c in cells))
+    dist = [sum(c[0] == l for c in cells) for l in range(n*(n - 1)//2 + 1)]
+    print("  length distribution", dist, " sum q^l =", sum(p**c[0] for c in cells))
+
+bruhat(3, 3)
+bruhat(4, 2)
+
+q, t = sp.symbols('q t', nonzero=True)
+I2, I8, Z8 = sp.eye(2), sp.eye(8), sp.zeros(8, 8)
+K = sp.diag(q, 1/q)
+P = sp.Matrix(4, 4, lambda r, c: int((r, c) in [(0, 0), (1, 2), (2, 1), (3, 3)]))
+R = sp.Matrix([[q, 0, 0, 0], [0, 1, q - 1/q, 0], [0, 0, 1, 0], [0, 0, 0, q]])
+Rc = P*R
+s1, s2, s2inv = TP(Rc, I2), TP(I2, Rc), TP(I2, Rc.inv())
+# 8 字结: 三股辫 s1 s2 的逆 的平方, 指数和为 0
+J = ((s1*s2inv)**2*TP(K, K, K)).trace()/(q + 1/q)
+V = sp.expand(sp.simplify(J.subs(q, -1/sp.sqrt(t))))
+print("figure eight:", V, " invariant under t -> 1/t:",
+      sp.simplify(V - V.subs(t, 1/t)) == 0)
+# H(q 的平方)(S3) 的二次关系与辫关系
+T1, T2 = q*s1, q*s2
+quad = all(sp.simplify((T - q**2*I8)*(T + I8)) == Z8 for T in (T1, T2))
+braid = sp.simplify(T1*T2*T1 - T2*T1*T2) == Z8
+print("Hecke H_{q^2}(S_3): quadratic", quad, " braid", braid)
+\end{pythoncode}
+  \textbf{运行输出}（每行一项）：
+  {\raggedright
+  \begin{itemize}[leftmargin=1.6em]
+    \item \texttt{GL 3 F 3 : |G| = 11232 formula 11232  |B| = 216}；\texttt{cells 6 = n! True  one perm each True  size = |B| q\^{}l True}；\texttt{length distribution [1, 2, 2, 1]  sum q\^{}l = 52}。
+    \item \texttt{GL 4 F 2 : |G| = 20160 formula 20160  |B| = 64}；\texttt{cells 24 = n! True  one perm each True  size = |B| q\^{}l True}；\texttt{length distribution [1, 3, 5, 6, 5, 3, 1]  sum q\^{}l = 315}。
+    \item \texttt{figure eight: t**2 - t + 1 - 1/t + t**(-2)  invariant under t -> 1/t: True}。
+    \item \texttt{Hecke H\_\{q\^{}2\}(S\_3): quadratic True  braid True}。
+  \end{itemize}\par}
+
+  \textbf{解读。}(a) $\GL_3(\F_3)$ 恰有 $6=3!$ 个 $B\times B$ 轨道，$\GL_4(\F_2)$ 恰有 $24=4!$ 个；每个轨道恰含一个置换矩阵，这是定理~\ref{thm:ch16-bruhat} 的存在性与唯一性；每个轨道的大小都等于 $|B|q^{\ell(w)}$（命题~\ref{prop:ch16-cell-size}）。长度分布 $[1,2,2,1]$ 与 $[1,3,5,6,5,3,1]$ 分别是 $\prod_{i=1}^n(1+q+\dots+q^{i-1})$ 在 $n=3,4$ 时的系数。由此 $|\GL_3(\F_3)|=216\cdot52=11232=26\cdot24\cdot18$，$|\GL_4(\F_2)|=64\cdot315=20160=15\cdot14\cdot12\cdot8$，与逐列计数（输出中的 \texttt{formula}）一致，这是推论~\ref{cor:ch16-gln-order} 的两个数值实例；$52=13\cdot4$ 与 $315=1\cdot3\cdot7\cdot15$ 也分别是 $\F_3^3$ 与 $\F_2^4$ 中完全旗的个数。
+
+  (b) 8 字结的不变量为 $V(t)=t^{-2}-t^{-1}+1-t+t^2$，在 $t\mapsto t^{-1}$ 下不变。镜像对应 $t\mapsto t^{-1}$，这与 8 字结和其镜像同痕相容；而正文中三叶结的 $t+t^3-t^4$ 不具有这一对称性。注意多项式的对称性只是同痕于镜像的必要条件。
+
+  (c) 二次关系与辫关系都成立。这与理论一致：$(T_i-q^2)(T_i+1)=q^2(\check R_0-q)(\check R_0+q^{-1})$ 在 $V_1\otimes V_1$ 上为零（习题~5(c) 给出 $\check R_0$ 的两个特征值 $q$ 与 $-q^{-1}$），辫关系则是定理~\ref{thm:ch16-braided} 的证明中由 Yang--Baxter 方程推出的 $\check R_{12}\check R_{23}\check R_{12}=\check R_{23}\check R_{12}\check R_{23}$；$\check R_0$ 与 $c_{V,V}$ 只差纯量 $q^{1/2}$，两边再同乘 $q^3$ 都不影响这一齐次等式。
+\end{solution}

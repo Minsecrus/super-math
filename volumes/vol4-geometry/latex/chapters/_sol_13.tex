@@ -1,0 +1,199 @@
+% ============================================================================
+% _sol_13.tex — 第四卷 第 13 章 习题全解
+% ============================================================================
+
+\section*{第 13 章}
+
+\begin{solution}[13.1]
+(a) 设代表矩阵 $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \SL_2(\R)$（$ad - bc = 1$）。不动点方程 $\frac{az+b}{cz+d} = z$ 化为
+\[
+  c z^2 + (d - a)z - b = 0.
+\]
+若 $c = 0$，则 $ad = 1$ 且 $\infty$ 必为不动点；此时若 $a = d = \pm 1$（即 $|\tr A| = 2$），因 $g \neq \id$ 有 $b \neq 0$，故仅余 $\infty$ 一个不动点（抛物型）；若 $a \neq d$，则 $(a+d)^2 = (a-d)^2 + 4ad > 4$ 即 $|\tr A| > 2$，且有限实不动点 $z_0 = \frac{b}{d-a} \in \R$ 与 $\infty$ 构成恰两个边界不动点。
+
+若 $c \neq 0$，上述二次方程的判别式为
+\[
+  \Delta = (d - a)^2 + 4bc = (a + d)^2 - 4(ad - bc) = (\tr A)^2 - 4.
+\]
+方程恰有两个相异实根（即 $\partial\mathcal{U}^2$ 上两个相异不动点）当且仅当 $\Delta > 0$，即 $|\tr g| = |a+d| > 2$。（当 $\Delta = 0$ 时恰有一个实不动点；当 $\Delta < 0$ 时有一对共轭复根，恰有一个落在 $\mathcal{U}^2$ 内部。）
+
+(b) 设 $|\tr A| > 2$，其两个相异实不动点为 $x_-, x_+ \in \R\cup\{\infty\}$。因 $\PSL_2(\R)$ 在 $\partial\mathcal{U}^2$ 的有序三元组上传递，可取 $h \in \PSL_2(\R)$ 将 $x_-, x_+$ 分别映至 $0, \infty$。共轭变换 $hgh^{-1}$ 保持共轭不变量 $|\tr g|$ 与平移长度 $\ell(g)$，且固定 $0$ 与 $\infty$，必形如伸缩变换 $w \mapsto \lambda^2 w$（$\lambda > 0, \lambda \neq 1$），对应矩阵
+\[
+  h A h^{-1} = \pm \begin{pmatrix} \lambda & 0 \\ 0 & \lambda^{-1} \end{pmatrix}.
+\]
+其不变测地轴为正虚轴 $i\R_{>0}$。取轴上点 $i$ 及其像 $\lambda^2 i$，由上半平面度量 $\frac{|\dd w|}{\operatorname{Im} w}$ 直接积分得平移长度
+\[
+  \ell(g) = \left|\int_1^{\lambda^2} \frac{\dd t}{t}\right| = |2\ln\lambda|.
+\]
+从而 $e^{\ell(g)/2} + e^{-\ell(g)/2} = \lambda + \lambda^{-1} = |\tr(hAh^{-1})| = |\tr g|$，即 $|\tr g| = 2\cosh(\ell(g)/2)$。
+\end{solution}
+
+\begin{solution}[13.2]
+在 $G = \langle x, y \mid xyx = yxy \rangle$ 中令 $a = xyx$、$b = xy$。首先验证 $a, b$ 生成 $G$：由 $b^{-1} = y^{-1}x^{-1}$ 直接计算得
+\[
+  b^{-1} a = (y^{-1}x^{-1})(xyx) = y^{-1}(x^{-1}x)yx = x,
+\]
+再由 $b = xy$ 与 $x^{-1} = a^{-1}b$ 解出 $y = x^{-1}b = a^{-1}b^2$。反过来验证关系式：由 $xyx = yxy$ 得
+\[
+  a^2 = (xyx)(yxy) = (xy)(xy)(xy) = b^3.
+\]
+反之，在 $H = \langle a, b \mid a^2 = b^3 \rangle$ 中令 $x' = b^{-1}a$、$y' = a^{-1}b^2$，则
+\begin{align*}
+  x' y' x' &= (b^{-1}a)(a^{-1}b^2)(b^{-1}a) = a, \\
+  y' x' y' &= (a^{-1}b^2)(b^{-1}a)(a^{-1}b^2) = a^{-1}b^3 = a^{-1}a^2 = a.
+\end{align*}
+故映射 $x \mapsto b^{-1}a,\; y \mapsto a^{-1}b^2$ 与 $a \mapsto xyx,\; b \mapsto xy$ 互为群同态逆，证得 $G \cong \langle a, b \mid a^2 = b^3 \rangle$。
+
+中心元检验：令 $z = a^2 = b^3$，则 $z a = a^3 = a z$ 且 $z b = b^4 = b z$，故 $z \in Z(G)$。由自然满同态 $G \onto \langle a,b \mid a^2 = b^3 = 1 \rangle \cong \Z/2 * \Z/3 \cong \PSL_2(\Z)$（其核恰由 $z$ 生成）或 $a \mapsto 3, b \mapsto 2$ 映到 $\Z$ 知 $z \mapsto 6 \neq 0$，故 $z \neq 1$，中心非平凡。
+
+交换化计算：在阿贝尔群中 $a^2 = b^3$ 记为 $2a = 3b$。引入新基 $u = a - b$、$v = 3b - 2a = 0$，反解 $a = 3u$、$b = 2u$，故 $G/[G,G] \cong \langle u \rangle \cong \Z$（等价地由 $xyx = yxy$ 交换化即得 $x = y$，同构于 $\Z$）。
+\end{solution}
+
+\begin{solution}[13.3]
+首先确定 $2$-分支无链环 $\bigcirc\sqcup\bigcirc$ 的两项多项式。取平凡结带一个自交叉的图作为 $L_+ = L_- = 0_1$，其定向平滑 $L_0 = \bigcirc\sqcup\bigcirc$。代入 Alexander 绞纱关系得 $0 = \Delta_{0_1}-\Delta_{0_1} = (t^{1/2}-t^{-1/2})\Delta_{\bigcirc\sqcup\bigcirc}$，故 $\Delta_{\bigcirc\sqcup\bigcirc}(t) = 0$。对 Jones 多项式，由定义~\ref{def:ch13-kauffman} 直接得 $V_{\bigcirc\sqcup\bigcirc}(t) = \bigl[(-A^2-A^{-2})\bigr]_{A=t^{-1/4}} = -t^{-1/2} - t^{1/2}$。
+
+接着计算负 Hopf 链环 $\mathrm{Hopf}_- = \widehat{\sigma_1^{-2}}$。取其中一个负交叉作为 $L_- = \mathrm{Hopf}_-$，翻转得 $L_+ = \widehat{\sigma_1\sigma_1^{-1}} = \bigcirc\sqcup\bigcirc$，平滑得 $L_0 = \widehat{\sigma_1^{-1}} = 0_1$。代入两个绞纱关系：
+\begin{align*}
+  0 - \Delta_{\mathrm{Hopf}_-}(t) &= (t^{1/2} - t^{-1/2})\cdot 1
+    \implies \Delta_{\mathrm{Hopf}_-}(t) = t^{-1/2} - t^{1/2}, \\
+  t^{-1}(-t^{-1/2} - t^{1/2}) - t V_{\mathrm{Hopf}_-}(t) &= t^{1/2} - t^{-1/2} \\
+    \implies t V_{\mathrm{Hopf}_-}(t) &= -t^{-3/2} - t^{1/2} \\
+    \implies V_{\mathrm{Hopf}_-}(t) &= -t^{-1/2} - t^{-5/2}.
+\end{align*}
+
+现考虑 $4_1 = \widehat{\sigma_1 \sigma_2^{-1} \sigma_1 \sigma_2^{-1}}$，选取首个正交叉 $\sigma_1$ 作绞纱三元组（$L_+ = 4_1$）：
+\begin{itemize}
+  \item 翻转 $\sigma_1 \mapsto \sigma_1^{-1}$ 得 $L_- = \widehat{\sigma_1^{-1}\sigma_2^{-1}\sigma_1\sigma_2^{-1}}$。由辫关系 $\sigma_1\sigma_2\sigma_1 = \sigma_2\sigma_1\sigma_2$ 变形得 $\sigma_1^{-1}\sigma_2^{-1}\sigma_1 = \sigma_2\sigma_1^{-1}\sigma_2^{-1}$，故 $\sigma_1^{-1}\sigma_2^{-1}\sigma_1\sigma_2^{-1} = \sigma_2\sigma_1^{-1}\sigma_2^{-2}$，在 $B_3$ 中共轭于 $\sigma_1^{-1}\sigma_2^{-1}$；其闭链经两次负 Markov 消去即平凡结 $L_- = 0_1$。
+  \item 平滑 $\sigma_1 \mapsto 1$ 得 $L_0 = \widehat{\sigma_2^{-1}\sigma_1\sigma_2^{-1}} = \widehat{\sigma_1\sigma_2^{-2}}$。第一股仅出现一次 $\sigma_1$，做一次 Markov 消去化为 $2$-股辫闭链 $\widehat{\sigma_2^{-2}} = \mathrm{Hopf}_-$。
+\end{itemize}
+将 $L_+ = 4_1, L_- = 0_1, L_0 = \mathrm{Hopf}_-$ 代入 Alexander 绞纱关系：
+\[
+  \Delta_{4_1}(t) - 1 = (t^{1/2}-t^{-1/2})(t^{-1/2}-t^{1/2}) = -(t - 2 + t^{-1}),
+\]
+解得 $\Delta_{4_1}(t) = -t + 3 - t^{-1}$。再代入 Jones 绞纱关系 \eqref{eq:ch13-jones-skein}：
+\begin{align*}
+  t^{-1}V_{4_1}(t) - t\cdot 1 &= (t^{1/2} - t^{-1/2})(-t^{-1/2} - t^{-5/2}) \\
+  &= -1 - t^{-2} + t^{-1} + t^{-3}.
+\end{align*}
+移项并同乘 $t$ 即得 $V_{4_1}(t) = t^2 - t + 1 - t^{-1} + t^{-2}$，显见 $V_{4_1}(t^{-1}) = V_{4_1}(t)$。
+\end{solution}
+
+\begin{solution}[13.4]
+由 Heegaard 图 $(T^2, \alpha, \beta)$ 的 $2$-柄粘贴构造，$H_1(L(p,q);\Z)$ 以 $1\times 1$ 代数交截矩阵 $M = (\alpha\cdot\beta)$ 为展示矩阵。在正定向基 $(\mu, \lambda)$（$\mu\cdot\lambda = +1$）下计算：
+\[
+  \alpha \cdot \beta = \mu \cdot (p\lambda + q\mu) = p(\mu\cdot\lambda) + q(\mu\cdot\mu) = p.
+\]
+因此 $H_1(L(p,q);\Z) \cong \Z / p\Z$（亦可用 Mayer--Vietoris 或 Seifert--van Kampen 定理：$\pi_1(H_1) = \langle \lambda \rangle$，沿 $\beta = p\lambda + q\mu$ 粘贴 $H_2$ 施加唯一关系 $\lambda^p = 1$，故 $\pi_1(L(p,q)) \cong \Z/p\Z$）。
+
+再证 Dehn 手术等价性：将 $S^3$ 写成标准亏格 $1$ Heegaard 分裂 $S^3 = V_1 \cup_{T^2} V_2$，其中 $V_1 = N(0_1)$ 为平凡结的闭管状邻域，其经圈为 $\mu_1$、零标架纬圈为 $\lambda_1$；其补集 $V_2 = \overline{S^3\setminus N(0_1)}$ 亦为实心环面，但经纬互换：$\mu_2 = \lambda_1$ 且 $\lambda_2 = \mu_1$（因 $\lambda_1$ 在 $S^3\setminus N(0_1)$ 中界定圆盘）。对 $0_1$ 施行斜率 $p/q$ 的 Dehn 手术，即挖去 $V_1$ 并黏入新实心环面 $V_1'$，将其经圈 $\mu'_1$ 黏至曲线
+\[
+  p\mu_1 + q\lambda_1 = p\lambda_2 + q\mu_2 \subset \partial V_2.
+\]
+在以 $V_2$ 为首柄体（经圈 $\alpha = \mu_2$、纬圈 $\lambda_2$）的 Heegaard 图下，第二柄体 $V_1'$ 的经圈恰为 $\beta = p\lambda_2 + q\mu_2$，这正是透镜空间 $L(p,q)$ 的定义！
+\end{solution}
+
+\begin{solution}[13.5]
+取 $\Hyp^2$ 中一条测地线 $l$，在其上选取两点 $A, B$，并在 $l$ 的同一侧分别作过 $A, B$ 垂直于 $l$ 的射线，沿两射线截取长度为 $a/2$ 与 $b/2$ 的线段 $AA'$ 与 $BB'$。再分别过 $A'$、$B'$ 作垂直于 $AA'$、$BB'$ 的测地线 $r$ 与 $s$（设其分别指向 $l$ 两侧的无穷远点 $P, Q \in \partial\Hyp^2$）。
+
+考察 $r$ 与 $s$ 的相对位置：过 $P$（resp.\ $Q$）作垂直于 $l$ 的唯一测地线，交 $l$ 于点 $T$（resp.\ $U$）。由双曲直角理想三角形（平行角公式）知线段长 $d(A,T)$ 仅依赖于 $a/2$（$\sinh d(A,T)\sinh(a/2) = 1$），$d(B,U)$ 仅依赖于 $b/2$。令 $x = d(A,B) - d(A,T) - d(B,U)$：
+\begin{itemize}
+  \item 当 $x < 0$ 时，$r$ 与 $s$ 在 $\Hyp^2$ 内相交；当 $x = 0$ 时，$r$ 与 $s$ 在 $\partial\Hyp^2$ 上相切（渐近平行）；
+  \item 当 $x > 0$ 时，$r$ 与 $s$ 超平行，故存在唯一的公垂线段，记其长度为 $f(x) > 0$。
+\end{itemize}
+由双曲直角六边形余弦律（在双曲面模型中对相邻边法向量做 Lorentz 内积可得）：
+\[
+  \cosh f(x) = \sinh(a/2)\sinh(b/2)\cosh d(A,B) - \cosh(a/2)\cosh(b/2).
+\]
+当 $d(A,B)$ 从临界值 $d(A,T)+d(B,U)$（对应 $\cosh f(0) = 1$ 即 $f(0^+) = 0$）严格单调递增至 $+\infty$ 时，$\cosh f(x)$ 从 $1$ 连续严格递增至 $+\infty$。由介值定理，对任意 $c/2 > 0$，存在唯一的 $x > 0$ 使 $f(x) = c/2$。此公垂线段与 $AA', BB', AB$ 及 $r,s$ 上对应段围成所求直角六边形，且由 $d(A,B)$ 唯一性及 $\Isom(\Hyp^2)$ 在标架上的传递性知该六边形在等距下唯一。
+
+将两份全等直角六边形沿非 $(a/2,b/2,c/2)$ 的三条边对应黏合，即得三条测地边界长为 $(a,b,c)$ 的唯一双曲裤子 $\Sigma_{0,3}$。对闭曲面 $\Sigma_g$（$g\ge 2$），设其裤子分解含 $P$ 条裤子与 $C$ 条内部缝合闭曲线。因每条裤子 $\chi(\Sigma_{0,3})=-1$ 而缝合圈 $\chi(S^1)=0$，由欧拉示性数可加性得
+\[
+  2 - 2g = \chi(\Sigma_g) = P \cdot (-1) \implies P = 2g - 2.
+\]
+又每条裤子有 $3$ 个边界圈，每条内部缝合圈被两条边界共享，故 $2C = 3P = 6g - 6 \implies C = 3g - 3$。每条缝合圈贡献 $1$ 个长度参数 $\ell_i \in \R_{>0}$ 与 $1$ 个扭转参数 $\tau_i \in \R$，故 Fenchel--Nielsen 坐标总维数为 $2C = 6g - 6$。
+\end{solution}
+
+\begin{solution}[13.6]
+利用 $2$-股辫 $\sigma_1^m$ 的统一 PD 编码：将第 $k$ 个交叉底部的左/右股标为 $k$ 与 $m+k$，则每个正交叉逆时针四元组为 $(m+k,\; m+(k+1)\bmod m,\; (k+1)\bmod m,\; k)$。Hurwitz 双曲三角形内角 $(A,B,C) = (\frac{\pi}{2}, \frac{\pi}{3}, \frac{\pi}{7})$ 满足双曲第二余弦定理 $\cosh l_a = \frac{\cos A + \cos B\cos C}{\sin B\sin C}$。将直角顶点置于原点 $0 \in \mathbb{D}^2$，另两顶点沿实轴与虚轴置于 $\tanh(l_c/2)$ 与 $i\tanh(l_b/2)$ 即可直接比对对边双曲距离。实现代码如下：
+
+\begin{pythoncode}
+import numpy as np
+from collections import defaultdict
+
+def pmul(p, q):
+    r = defaultdict(int)
+    for e1, c1 in p.items():
+        for e2, c2 in q.items():
+            r[e1 + e2] += c1 * c2
+    return {e: c for e, c in r.items() if c}
+
+def padd(p, q):
+    r = defaultdict(int, p)
+    for e, c in q.items():
+        r[e] += c
+    return {e: c for e, c in r.items() if c}
+
+def nloops(pairs):
+    adj = defaultdict(list)
+    for u, v in pairs:
+        adj[u].append(v); adj[v].append(u)
+    seen, k = set(), 0
+    for node in adj:
+        if node not in seen:
+            k += 1; st = [node]
+            while st:
+                x = st.pop()
+                if x not in seen:
+                    seen.add(x); st.extend(adj[x])
+    return k
+
+def jones_half(pd, signs):
+    n, d, br = len(pd), {2: -1, -2: -1}, {}
+    for m in range(1 << n):
+        pairs, ae = [], 0
+        for i, (a, b, c, dd) in enumerate(pd):
+            if (m >> i) & 1:
+                pairs += [(a, dd), (b, c)]; ae -= 1
+            else:
+                pairs += [(a, b), (c, dd)]; ae += 1
+        t = {ae: 1}
+        for _ in range(nloops(pairs) - 1):
+            t = pmul(t, d)
+        br = padd(br, t)
+    w = sum(signs)
+    f = pmul(br, {-3 * w: -1 if w % 2 else 1})
+    return {(-e // 4 if e % 4 == 0 else -e / 4): c
+            for e, c in sorted(f.items(), reverse=True)}
+
+def torus_2m(m):
+    pd = [(m + k, m + (k + 1) % m, (k + 1) % m, k)
+          for k in range(m)]
+    return pd, [1] * m
+
+V51 = jones_half(*torus_2m(5))
+Vhp = jones_half(*torus_2m(2))
+print("V(5_1)   =", V51, "chiral:",
+      V51 != {-k: v for k, v in V51.items()})
+print("V(Hopf+) =", Vhp)
+
+# Hurwitz (2,3,7) 双曲三角形边长与圆盘距离校验
+a, b, g = np.pi / 2, np.pi / 3, np.pi / 7
+slen = lambda A, B, C: np.arccosh(
+    (np.cos(A) + np.cos(B) * np.cos(C))
+    / (np.sin(B) * np.sin(C)))
+la, lb, lc = slen(a, b, g), slen(b, g, a), slen(g, a, b)
+zB, zC = np.tanh(lc / 2.0), 1j * np.tanh(lb / 2.0)
+dBC = 2 * np.arctanh(abs((zB - zC) / (1 - zB.conjugate() * zC)))
+print(f"la={la:.6f}, dBC={dBC:.6f}, err={abs(la-dBC):.2e}")
+print(f"lb={lb:.6f}, lc={lc:.6f}, area={np.pi-a-b-g:.6f}")
+\end{pythoncode}
+
+实测运行输出：
+\begin{verbatim}
+V(5_1)   = {2: 1, 4: 1, 5: -1, 6: 1, 7: -1} chiral: True
+V(Hopf+) = {0.5: -1, 2.5: -1}
+la=0.620672, dBC=0.620672, err=3.33e-16
+lb=0.545275, lc=0.283128, area=0.074800
+\end{verbatim}
+结果证实：$V_{5_1}(t) = t^2 + t^4 - t^5 + t^6 - t^7$ 非对称故五叶结具手性；正 Hopf 链环给出半整数幂 $V_{\mathrm{Hopf}_+}(t) = -t^{1/2} - t^{5/2}$，与题~13.3 镜像公式 $V_{\mathrm{Hopf}_-}(t) = V_{\mathrm{Hopf}_+}(t^{-1})$ 精确吻合。对 $(2,3,7)$ 双曲三角形，斜边长 $l_a = 0.620672$ 与圆盘距离公式吻合至 $3.33\times 10^{-16}$，面积为 $0.074800 = \frac{\pi}{42}$（这也是双曲曲面自同构群阶数上界 $84(g-1)$ 的几何根源）。
+\end{solution}

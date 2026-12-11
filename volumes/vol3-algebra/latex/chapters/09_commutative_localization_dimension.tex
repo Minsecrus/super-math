@@ -1,0 +1,508 @@
+% ============================================================================
+% 09_commutative_localization_dimension.tex — 第 9 章 交换代数核心：局部化、准素分解与维数理论
+% ============================================================================
+\chapter{交换代数核心：局部化、准素分解与维数理论}\label{ch:9}
+\begin{intuition}[从素因子分解到簇的维数]
+  整数的算术依赖三件事：可以只看一个素数 $p$（把与 $p$ 互素的整数都视为可逆）；每个整数唯一地分解为素数幂之积；素理想链至多只有 $0 \subsetneq (p)$ 一层，即 $\Z$ 是一维的。本章把这三件事推广到一般交换环。\textbf{局部化}把“只看一个素理想附近”变成环的构造；\textbf{准素分解}把素因子分解推广为理想的有限交分解，并确定其中与分解方式无关的部分；\textbf{Krull 维数}以素理想链的长度度量环的大小，它在域上有限生成的整环上等于分式域的超越次数，在 Noether 局部环上等于 Hilbert--Samuel 多项式的次数。贯穿三部分的工具是 Nakayama 引理、Noether 条件与整扩张。
+
+  三大试水宇宙中，同一组概念的形态如下。
+  \begin{itemize}[leftmargin=1.4em]
+    \item \textbf{算术}：$\Z_{(p)}$ 只保留素数 $p$ 的信息；$(n) = \bigcap_i (p_i^{e_i})$ 是准素分解；$\dim \Z = 1$；$\Z$ 在 $\Q(\sqrt d)$ 中的整闭包是二次整数环。
+    \item \textbf{几何}：$k[x_1, \dots, x_n]$ 在点 $a$ 处的局部化描述 $a$ 的任意小邻域；$(x^2, xy) = (x) \cap (x^2, y)$ 描述“直线 $x = 0$ 加上原点处的嵌入点”；$\dim k[x_1, \dots, x_n] = n$ 是独立参数的个数。
+    \item \textbf{非交换线性}：方阵 $T \in M_n(k)$ 生成的交换子代数 $k[T] \cong k[t]/(m_T)$ 是零维环。若 $m_T = \prod_i (t - \lambda_i)^{e_i}$，则 $(m_T)$ 的准素分解经中国剩余定理把 $k[T]$ 分解为局部环之积，对应 $k^n$ 的广义特征子空间分解；Cayley--Hamilton 定理说明 $T$ 在 $k$ 上是整的，它是本章行列式技巧的原型。
+  \end{itemize}
+\end{intuition}
+本章中“环”指交换含幺环，环同态保幺。$\operatorname{Jac}(A)$ 表示 $A$ 的 Jacobson 根，即全体极大理想之交（见第~4.1 节）；$\ell_A(M)$ 表示 $A$-模 $M$ 的长度；对理想 $I$ 与 $a \in A$ 记 $(I : a) = \{x \in A \mid xa \in I\}$，$\sqrt I$ 为 $I$ 的根。
+% ============================================================================
+\section{局部化、Nakayama 引理与准素分解}\label{sec:ch9-local-primary}
+% ============================================================================
+\subsection{局部化：构造、泛性质与正合性}
+\begin{definition}[乘法子集与局部化]\label{def:ch9-localization}
+  \idxtarget{idx:ch9-localization}子集 $S \subseteq A$ 称为\textbf{乘法子集}（multiplicative subset），若 $1 \in S$ 且 $S$ 对乘法封闭。在 $A \times S$ 上规定 $(a, s) \sim (b, t)$ 当且仅当存在 $u \in S$ 使 $u(at - bs) = 0$，等价类记为 $a/s$。集合 $S^{-1}A$ 配以
+  \[ \frac as + \frac bt = \frac{at + bs}{st}, \qquad \frac as \cdot \frac bt = \frac{ab}{st} \]
+  成为环，称为 $A$ 关于 $S$ 的\textbf{局部化}（localization），并有典范同态 $\iota \colon A \to S^{-1}A$，$a \mapsto a/1$。对 $A$-模 $M$，在 $M \times S$ 上以“$(m, s) \sim (n, t)$ 当且仅当存在 $u \in S$ 使 $u(tm - sn) = 0$”规定等价关系，同样得到 $S^{-1}A$-模 $S^{-1}M$。常用记号：$f \in A$ 而 $S = \{1, f, f^2, \dots\}$ 时记 $A_f$、$M_f$；$\fp$ 为素理想而 $S = A \setminus \fp$ 时记 $A_\fp$、$M_\fp$，并令 $\kappa(\fp) = A_\fp/\fp A_\fp$。
+\end{definition}
+传递性的验证说明了因子 $u$ 的作用：若 $u(at - bs) = 0$ 且 $v(br - ct) = 0$，则
+\[ tuv(ar - cs) = vr \cdot u(at - bs) + us \cdot v(br - ct) = 0, \]
+而 $tuv \in S$。当 $S$ 含零因子时，不带 $u$ 的关系一般不传递。由定义，$a/1 = 0$ 当且仅当存在 $u \in S$ 使 $ua = 0$，所以 $\iota$ 是单射当且仅当 $S$ 不含零因子，$S^{-1}A = 0$ 当且仅当 $0 \in S$。例如在 $A = k[x,y]/(xy)$ 中取 $S = \{x^n\}$，由 $x \cdot y = 0$ 得 $y/1 = 0$：函数 $y$ 在开集 $\{x \neq 0\}$ 上恒为零。
+\begin{proposition}[泛性质]\label{prop:ch9-universal}
+  设 $\varphi \colon A \to B$ 为环同态且 $\varphi(S) \subseteq B^\times$。则存在唯一的环同态 $\psi \colon S^{-1}A \to B$ 使 $\psi \circ \iota = \varphi$，且 $\psi(a/s) = \varphi(a)\varphi(s)^{-1}$：
+  \[ \begin{tikzcd} A \ar[r, "\iota"] \ar[dr, "\varphi"'] & S^{-1}A \ar[d, dashed, "\psi"] \\ & B \end{tikzcd} \]
+\end{proposition}
+\begin{proof}
+  唯一性：$\psi(1/s)\varphi(s) = \psi(1/s)\psi(s/1) = 1$，故 $\psi(1/s) = \varphi(s)^{-1}$，从而 $\psi(a/s) = \varphi(a)\varphi(s)^{-1}$。存在性：若 $u(at - bs) = 0$，则 $\varphi(u)\bigl(\varphi(a)\varphi(t) - \varphi(b)\varphi(s)\bigr) = 0$，而 $\varphi(u)$ 可逆，故 $\varphi(a)\varphi(s)^{-1} = \varphi(b)\varphi(t)^{-1}$，$\psi$ 良定义；保持加法与乘法可直接验证。
+\end{proof}
+用范畴语言说，$\iota$ 是“$A$ 上使 $S$ 中元素都可逆的代数”所成范畴的始对象。在模的层次上，$S^{-1}A$-模恰是 $S$ 中每个元素都作用为自同构的 $A$-模，而 $M \mapsto S^{-1}M$ 是这一全子范畴的包含函子的左伴随（见卷一·第~6 章）。
+\begin{proposition}[局部化的正合性]\label{prop:ch9-exact}
+  (1) $S^{-1}M \cong S^{-1}A \otimes_A M$，对应为 $m/s \leftrightarrow (1/s) \otimes m$。
+
+  (2) 若 $M' \xrightarrow{f} M \xrightarrow{g} M''$ 在 $M$ 处正合，则 $S^{-1}M' \to S^{-1}M \to S^{-1}M''$ 在 $S^{-1}M$ 处正合。于是 $S^{-1}A$ 是平坦 $A$-模（见第~5.2 节），局部化与核、像、商以及子模的有限和、有限交交换。
+\end{proposition}
+\begin{proof}
+  (2) 由 $gf = 0$ 得 $(S^{-1}g)(S^{-1}f) = 0$。反之设 $g(m)/s = 0$，则有 $u \in S$ 使 $g(um) = ug(m) = 0$，故 $um = f(m')$，于是 $m/s = f(m')/(us)$ 属于 $S^{-1}f$ 的像。
+
+  (1) 映射 $(a/s, m) \mapsto am/s$ 良定义且双线性，诱导 $\alpha \colon S^{-1}A \otimes_A M \to S^{-1}M$。反向令 $\beta(m/s) = (1/s) \otimes m$；若 $u(tm - sn) = 0$，则
+  \[ \frac1s \otimes m = \frac{1}{uts} \otimes utm = \frac{1}{uts} \otimes usn = \frac1t \otimes n, \]
+  故 $\beta$ 良定义，且 $\alpha, \beta$ 在生成元上互逆。有限交的情形由 $N_1 \cap N_2 = \Ker(M \to M/N_1 \oplus M/N_2)$ 与 (2) 得到。
+\end{proof}
+\begin{proposition}[局部化的素理想与局部环]\label{prop:ch9-spec-loc}
+  (1) $\fp \mapsto S^{-1}\fp$ 与 $\fP \mapsto \iota^{-1}(\fP)$ 是 $A$ 中与 $S$ 不交的素理想之集与 $S^{-1}A$ 的素理想之集之间互逆的保序双射。
+
+  (2) $A_\fp$ 是\textbf{局部环}（local ring，即只有一个极大理想），其极大理想为 $\fp A_\fp$，剩余域 $\kappa(\fp) \cong \Frac(A/\fp)$；$A_\fp$ 的素理想对应于 $A$ 中含于 $\fp$ 的素理想。
+\end{proposition}
+\begin{proof}
+  (1) 设 $\fp \cap S = \emptyset$，则 $S^{-1}\fp = \{a/s \mid a \in \fp, s \in S\}$。若 $a/1 = b/s$ 且 $b \in \fp$，则 $u(as - b) = 0$，$us \cdot a \in \fp$ 而 $us \notin \fp$，故 $a \in \fp$；这说明 $\iota^{-1}(S^{-1}\fp) = \fp$，特别地 $S^{-1}\fp$ 是真理想。若 $(a/s)(b/t) = c/r$ 且 $c \in \fp$，则 $v(abr - cst) = 0$，$vr \cdot ab \in \fp$，故 $a \in \fp$ 或 $b \in \fp$，$S^{-1}\fp$ 是素理想。反之，素理想 $\fP$ 的原像 $\iota^{-1}(\fP)$ 是素理想，且与 $S$ 不交（$S$ 的像可逆）；由 $a/s \in \fP \iff a/1 \in \fP$ 得 $S^{-1}\iota^{-1}(\fP) = \fP$。
+
+  (2) $a \notin \fp$ 时 $a/s$ 有逆 $s/a$，故 $A_\fp \setminus \fp A_\fp$ 由单位组成，$A_\fp$ 是局部环。由正合性，$A_\fp/\fp A_\fp \cong (A/\fp)_\fp$，后者是整环 $A/\fp$ 在其全体非零元处的局部化，即 $\Frac(A/\fp)$。
+\end{proof}
+\begin{proposition}[局部性质]\label{prop:ch9-local-property}
+  \idxtarget{idx:ch9-local-property}对 $A$-模 $M$，下列条件等价：$M = 0$；对一切素理想 $\fp$ 有 $M_\fp = 0$；对一切极大理想 $\fm$ 有 $M_\fm = 0$。因此模同态是单射（满射、同构）当且仅当它在每个极大理想处的局部化如此，序列的正合性也可以逐个极大理想检验。
+\end{proposition}
+\begin{proof}
+  设 $0 \neq m \in M$。$\Ann(m)$ 是真理想，含于某个极大理想 $\fm$；对 $u \notin \fm$ 有 $um \neq 0$，故 $m/1 \neq 0$ 于 $M_\fm$。对同态 $h$，由命题~\ref{prop:ch9-exact} 有 $(\Ker h)_\fm = \Ker h_\fm$、$(\Coker h)_\fm = \Coker h_\fm$，再用前半部分；正合性同理用于 $\Ker g/\Img f$。
+\end{proof}
+\begin{example}[算术与几何中的局部化]\label{ex:ch9-localization}
+  (1) $\Z_{(p)} = \{a/b \mid p \nmid b\}$ 是局部环，极大理想 $p\Z_{(p)}$，剩余域 $\F_p$，素理想只有 $0$ 与 $p\Z_{(p)}$；在元素 $p$ 处的局部化 $\Z[1/p]$ 的非零素理想则是 $q\Z[1/p]$（$q \neq p$）。两种局部化分别“只保留”与“删去”素数 $p$。
+
+  (2) 设 $A = k[x,y]/(xy)$。在 $\fm = (x - 1, y)$ 处，$x \notin \fm$ 在 $A_\fm$ 中可逆，由 $xy = 0$ 得 $y = 0$ 于 $A_\fm$，故 $A_\fm \cong k[x]_{(x-1)}$ 是整环：点 $(1, 0)$ 附近只有直线 $y = 0$ 一个分支。在原点 $\fn = (x, y)$ 处，$x$ 的零化子 $(y)$ 含于 $\fn$，故 $x/1 \neq 0$，同理 $y/1 \neq 0$，而 $(x/1)(y/1) = 0$，$A_\fn$ 不是整环。可见 $A_\fp$ 是否为整环随 $\fp$ 变化；而且即使每个 $A_\fm$ 都是整环，$A$ 也未必是整环（习题~9.1），整环性不是局部性质。
+\end{example}
+\subsection{Nakayama 引理}
+\begin{lemma}[行列式技巧]\label{lem:ch9-determinant-trick}
+  设 $A$-模 $M$ 由 $n$ 个元素生成，$I$ 为理想，$\varphi \in \End_A(M)$ 满足 $\varphi(M) \subseteq IM$。则存在 $a_i \in I^i$（$1 \le i \le n$）使 $\varphi^n + a_1\varphi^{n-1} + \cdots + a_n = 0$。
+\end{lemma}
+\begin{proof}
+  设 $M = Am_1 + \cdots + Am_n$，$\varphi(m_i) = \sum_j a_{ij}m_j$，$a_{ij} \in I$。$\End_A(M)$ 中由 $A$ 的像与 $\varphi$ 生成的子环 $A[\varphi]$ 是交换环，$M$ 是 $A[\varphi]$-模。令 $\Delta = \varphi E_n - (a_{ij}) \in M_n(A[\varphi])$，则 $\Delta\,(m_1, \dots, m_n)^{\mathsf T} = 0$。左乘伴随矩阵 $\operatorname{adj}(\Delta)$ 得 $\det(\Delta)m_j = 0$（$\forall j$），故 $\det \Delta = 0 \in \End_A(M)$。展开得 $\det \Delta = \varphi^n + a_1\varphi^{n-1} + \cdots + a_n$，其中 $(-1)^i a_i$ 是 $(a_{jk})$ 的全体 $i$ 阶主子式之和，属于 $I^i$。
+\end{proof}
+取 $M = k^n$、$A = I = k$、$\varphi = T \in M_n(k)$，引理即 Cayley--Hamilton 定理；取 $M$ 为环 $B$ 中作为 $A$-模有限生成的子环、$\varphi$ 为乘以某元素，引理给出整性（第~\ref{sec:ch9-integral} 节）。
+\begin{theorem}[Nakayama 引理]\label{thm:ch9-nakayama}
+  \idxtarget{idx:ch9-nakayama}设 $M$ 为有限生成 $A$-模，$I$ 为理想，$IM = M$。则 (1) 存在 $a \in I$ 使 $(1 + a)M = 0$；(2) 若 $I \subseteq \operatorname{Jac}(A)$，则 $M = 0$。
+\end{theorem}
+\begin{proof}
+  对 $\varphi = \id_M$ 应用引理~\ref{lem:ch9-determinant-trick}，得 $(1 + a_1 + \cdots + a_n)M = 0$，取 $a = \sum_i a_i \in I$。若 $I \subseteq \operatorname{Jac}(A)$，则 $1 + a$ 不属于任何极大理想（否则 $1 = (1 + a) - a$ 属于该极大理想），故为单位，$M = 0$。
+\end{proof}
+\begin{corollary}[局部环上的极小生成元]\label{cor:ch9-nakayama}
+  设 $(A, \fm, \kappa)$ 为局部环，$M$ 为有限生成 $A$-模。(1) 若子模 $N$ 满足 $M = N + \fm M$，则 $M = N$。(2) $m_1, \dots, m_r$ 生成 $M$ 当且仅当它们的像张成 $\kappa$-线性空间 $M/\fm M$；因此 $M$ 的每个极小生成元组都恰含 $\mu(M) = \dim_\kappa M/\fm M$ 个元素。
+\end{corollary}
+\begin{proof}
+  (1) $\fm(M/N) = M/N$ 且 $M/N$ 有限生成，由定理得 $M/N = 0$。(2) 令 $N = \sum_i Am_i$，“像张成 $M/\fm M$”等价于 $M = N + \fm M$。极小生成元组的像若线性相关，可去掉其中一个而仍张成 $M/\fm M$，由 (1) 仍生成 $M$，与极小性矛盾；故其像是一组基。
+\end{proof}
+有限生成的假设不可省：$\Z_{(p)}$-模 $\Q$ 满足 $p\Q = \Q$，且 $p\Z_{(p)} = \operatorname{Jac}(\Z_{(p)})$，但 $\Q \neq 0$。
+\subsection{Noether 环与 Hilbert 基定理}
+\begin{definition}[Noether 模与 Noether 环]\label{def:ch9-noetherian}
+  \idxtarget{idx:ch9-noetherian-ring}对 $A$-模 $M$，下列条件等价：(a) $M$ 的每个子模有限生成；(b) 子模的升链 $N_1 \subseteq N_2 \subseteq \cdots$ 终将稳定；(c) 子模的每个非空集合有极大元。满足这些条件的模称为 \textbf{Noether 模}（Noetherian module）；$A$ 作为自身的模是 Noether 模时称 $A$ 为 \textbf{Noether 环}（Noetherian ring）。
+\end{definition}
+等价性：(a)$\Rightarrow$(b) 升链之并是子模，其有限个生成元落在某个 $N_m$ 中，此后链不变；(b)$\Rightarrow$(c) 若某非空集合无极大元，由相关选择公理可构造严格升链；(c)$\Rightarrow$(a) 取子模 $N$ 的有限生成子模中的极大元 $N_0$，若 $N_0 \neq N$，添加 $N \setminus N_0$ 中一个元素即与极大性矛盾。
+\begin{proposition}[Noether 性的传递]\label{prop:ch9-noetherian-closure}
+  对正合列 $0 \to M' \to M \to M'' \to 0$，$M$ 是 Noether 模当且仅当 $M'$ 与 $M''$ 都是。因此 Noether 环上的有限生成模是 Noether 模，Noether 环的商环与局部化仍是 Noether 环。
+\end{proposition}
+\begin{proof}
+  必要性：$M'$ 的子模是 $M$ 的子模，$M''$ 的子模的原像是 $M$ 的子模。充分性：若子模 $N \subseteq P$ 与 $M'$ 之交相同、在 $M''$ 中的像也相同，则对 $p \in P$ 可取 $n \in N$ 与之同像，$p - n \in M' \cap P = M' \cap N$，故 $N = P$。于是 $M$ 中的升链在其与 $M'$ 之交及在 $M''$ 中的像都稳定之后也稳定。由此归纳得 $A^n$ 是 Noether 模，其商亦然。对局部化，$S^{-1}A$ 的理想 $J$ 满足 $J = S^{-1}\iota^{-1}(J)$，故 $S^{-1}A$ 中的升链来自 $A$ 中的升链。
+\end{proof}
+\begin{theorem}[Hilbert 基定理]\label{thm:ch9-hilbert-basis}
+  \idxtarget{idx:ch9-hilbert-basis}若 $A$ 是 Noether 环，则 $A[x]$ 是 Noether 环。因此 Noether 环上的有限生成代数都是 Noether 环；特别地，$k[x_1, \dots, x_n]$、$\Z[x_1, \dots, x_n]$ 及其商环都是 Noether 环。
+\end{theorem}
+\begin{proof}
+  设 $\fa \subseteq A[x]$ 为理想。对 $i \ge 0$，令 $L_i(\fa)$ 为 $0$ 与 $\fa$ 中全体 $i$ 次多项式的首项系数所成之集。若 $f, g \in \fa$ 为 $i$ 次、首项系数为 $a, b$，则 $f + g$ 与 $rf$ 的 $x^i$ 系数为 $a + b$ 与 $ra$，它们或为零或为 $\fa$ 中 $i$ 次元素的首项系数；故 $L_i(\fa)$ 是 $A$ 的理想，且乘以 $x$ 得 $L_i(\fa) \subseteq L_{i+1}(\fa)$。
+
+  \textbf{第一步}（比较原理）：若理想 $\fb \subseteq \fa$ 满足 $L_i(\fb) = L_i(\fa)$ 对一切 $i$ 成立，则 $\fb = \fa$。否则取 $f \in \fa \setminus \fb$ 使其次数 $i$ 最小；有 $g \in \fb$ 与 $f$ 同次且首项系数相同，于是 $f - g \in \fa$ 为零或次数小于 $i$，由极小性 $f - g \in \fb$，从而 $f \in \fb$，矛盾。
+
+  \textbf{第二步}：升链 $L_0(\fa) \subseteq L_1(\fa) \subseteq \cdots$ 在某个 $d$ 处稳定。对 $i \le d$ 取 $L_i(\fa)$ 的有限个非零生成元 $c_{ij}$，并取 $f_{ij} \in \fa$，$\deg f_{ij} = i$，首项系数为 $c_{ij}$。令 $\fb = (f_{ij})_{i \le d,\, j} \subseteq \fa$。对 $i \le d$，若 $0 \neq c = \sum_j r_jc_{ij}$，则 $\sum_j r_jf_{ij} \in \fb$ 次数不超过 $i$ 且 $x^i$ 系数为 $c$，故 $c \in L_i(\fb)$；对 $i > d$，$L_i(\fa) = L_d(\fa) = L_d(\fb) \subseteq L_i(\fb)$。由第一步，$\fa = \fb$ 有限生成。
+
+  多元情形由 $A[x_1, \dots, x_n] = A[x_1, \dots, x_{n-1}][x_n]$ 归纳，商环情形由命题~\ref{prop:ch9-noetherian-closure}。
+\end{proof}
+\begin{example}[Noether 性的边界]\label{ex:ch9-non-noetherian}
+  无穷多元多项式环 $k[x_1, x_2, \dots]$ 有严格升链 $(x_1) \subsetneq (x_1, x_2) \subsetneq \cdots$。Noether 性也不传给子环：在 $B = k[x, xy, xy^2, \dots] = k + x\,k[x,y] \subseteq k[x,y]$ 中，理想 $J = x\,k[x,y]$ 满足 $J^2 = x^2k[x,y]$，$J/J^2$ 是以 $\{xy^b\}_{b \ge 0}$ 为基的 $B/J = k$-线性空间。若 $J$ 由有限个元素生成，则其像张成 $J/J^2$，矛盾；故 $B$ 不是 Noether 环。
+\end{example}
+\subsection{相伴素理想与准素分解}
+\begin{definition}[相伴素理想]\label{def:ch9-ass}
+  \idxtarget{idx:ch9-associated-prime}素理想 $\fp$ 称为 $A$-模 $M$ 的\textbf{相伴素理想}（associated prime），若存在 $m \in M$ 使 $\fp = \Ann(m)$。其全体记为 $\Ass_A(M)$。对理想 $I$，$\Ass_A(A/I)$ 由形如 $(I : a)$ 的素理想组成。
+\end{definition}
+\begin{proposition}[相伴素理想的基本性质]\label{prop:ch9-ass}
+  设 $A$ 为 Noether 环，$M$ 为 $A$-模。
+  (1) 集合 $\{\Ann(m) \mid 0 \neq m \in M\}$ 的极大元都是素理想；特别地 $M \neq 0$ 时 $\Ass_A(M) \neq \emptyset$。
+  (2) $M$ 上的零因子之集等于 $\bigcup_{\fp \in \Ass_A(M)} \fp$。
+  (3) 若 $M$ 有限生成，则存在子模链 $0 = M_0 \subsetneq M_1 \subsetneq \cdots \subsetneq M_r = M$ 使 $M_i/M_{i-1} \cong A/\fp_i$（$\fp_i$ 为素理想），且 $\Ass_A(M) \subseteq \{\fp_1, \dots, \fp_r\}$；特别地 $\Ass_A(M)$ 有限。
+\end{proposition}
+\begin{proof}
+  (1) 设 $\fa = \Ann(m)$ 为极大元，$ab \in \fa$ 而 $b \notin \fa$。则 $bm \neq 0$，$\Ann(bm) \supseteq \fa$，由极大性 $\Ann(bm) = \fa$，而 $a \in \Ann(bm)$，故 $a \in \fa$。$\fa \neq A$ 因 $m \neq 0$。Noether 性保证极大元存在。
+
+  (2) 相伴素理想的元素显然是零因子。反之若 $am = 0$，$m \neq 0$，取 $\{\Ann(m') \mid 0 \neq m' \in M,\ \Ann(m') \supseteq \Ann(m)\}$ 的极大元；此集合对 $m' \mapsto bm'$（$bm' \neq 0$）封闭，(1) 的论证表明该极大元是素理想，且含 $a$。
+
+  (3) 由 (1) 取 $m_1$ 使 $\Ann(m_1) = \fp_1$ 为素理想，$M_1 = Am_1 \cong A/\fp_1$；若 $M/M_1 \neq 0$ 再对之重复。$M$ 是 Noether 模，所得升链必终止于 $M$。再设 $\Ann(m) = \fp$ 为素理想，取最小的 $i$ 使 $m \in M_i$，则 $m$ 在 $M_i/M_{i-1} \cong A/\fp_i$ 中的像非零，故 $\fp \subseteq \fp_i$。若 $\fp \neq \fp_i$，取 $f \in \fp_i \setminus \fp$，则 $fm \in M_{i-1}$ 且 $\Ann(fm) = \fp$（因 $xf \in \fp \iff x \in \fp$），对 $i$ 归纳即得 $\fp \in \{\fp_1, \dots, \fp_r\}$。
+\end{proof}
+\begin{definition}[准素理想]\label{def:ch9-primary}
+  真理想 $\fq$ 称为\textbf{准素理想}（primary ideal），若由 $xy \in \fq$、$x \notin \fq$ 可推出某个 $y^n \in \fq$；等价地，$A/\fq$ 的零因子都是幂零的。此时 $\fp = \sqrt{\fq}$ 是素理想：若 $xy \in \fp$ 而 $y \notin \fp$，则 $x^my^m \in \fq$ 且 $y^m \notin \fq$，故 $x^{mn} \in \fq$，$x \in \fp$。称 $\fq$ 为 \textbf{$\fp$-准素的}；它等价于 $\sqrt\fq = \fp$ 且“$xy \in \fq$、$y \notin \fp$ 蕴含 $x \in \fq$”。
+\end{definition}
+\begin{lemma}[准素理想的判别与运算]\label{lem:ch9-primary-facts}
+  (1) 若 $\sqrt\fq = \fm$ 为极大理想，则 $\fq$ 是 $\fm$-准素的；特别地 $\fm^n$ 是 $\fm$-准素的。
+  (2) 有限个 $\fp$-准素理想之交是 $\fp$-准素的。
+  (3) 设 $\fq$ 为 $\fp$-准素理想。若 $a \in \fq$ 则 $(\fq : a) = A$；若 $a \notin \fq$ 则 $(\fq : a)$ 是 $\fp$-准素的。
+  (4) 若 $A$ 是 Noether 环，$\fq$ 是 $\fp$-准素的，则存在 $N$ 使 $\fp^N \subseteq \fq$。
+\end{lemma}
+\begin{proof}
+  (1) 含 $\fq$ 的素理想含 $\sqrt\fq = \fm$，故 $A/\fq$ 只有一个素理想 $\fm/\fq$，它等于幂零根；$A/\fq$ 中的元素或为单位或为幂零元，零因子不是单位，故幂零。(2) 交的根是各根之交 $\fp$；若 $xy$ 属于交而 $y \notin \fp$，则 $x$ 属于每一个，从而属于交。(3) 若 $a \notin \fq$，由 $xa \in \fq$ 得 $x \in \fp$，故 $\fq \subseteq (\fq : a) \subseteq \fp$，取根得 $\sqrt{(\fq:a)} = \fp$；若 $xy \in (\fq : a)$ 且 $y \notin \fp$，则 $(xa)y \in \fq$，故 $xa \in \fq$，即 $x \in (\fq : a)$。(4) 设 $\fp = (p_1, \dots, p_s)$，$p_i^{n_i} \in \fq$，取 $N = \sum_i (n_i - 1) + 1$。
+\end{proof}
+\begin{theorem}[Lasker--Noether 存在定理]\label{thm:ch9-lasker}
+  \idxtarget{idx:ch9-primary-decomposition}设 $A$ 为 Noether 环。称真理想 $\fq$ \textbf{不可约}（irreducible），若 $\fq = \fb \cap \mathfrak{c}$ 蕴含 $\fq = \fb$ 或 $\fq = \mathfrak{c}$。则 (1) 每个真理想是有限个不可约理想之交；(2) 不可约理想是准素的。因此每个真理想 $I$ 有\textbf{准素分解}（primary decomposition）$I = \fq_1 \cap \cdots \cap \fq_n$，并可取为\textbf{极小}的：诸 $\sqrt{\fq_i}$ 两两不同，且没有一个 $\fq_i$ 包含其余之交。
+\end{theorem}
+\begin{proof}
+  (1) 若反例之集非空，取其极大元 $\fa$。$\fa$ 不是不可约的，故 $\fa = \fb \cap \mathfrak{c}$，$\fb, \mathfrak{c} \supsetneq \fa$。$\fb$、$\mathfrak{c}$ 都是真理想（否则 $\fa$ 等于另一者），由极大性它们都是有限个不可约理想之交，于是 $\fa$ 也是，矛盾。
+
+  (2) 设 $\fq$ 不可约，在 $\bar A = A/\fq$ 中零理想不可约。设 $ab = 0$，$b \neq 0$。升链 $\Ann(a) \subseteq \Ann(a^2) \subseteq \cdots$ 在某个 $m$ 处稳定。若 $c \in (b) \cap (a^m)$，则 $ca = 0$；写 $c = da^m$，得 $da^{m+1} = 0$，$d \in \Ann(a^{m+1}) = \Ann(a^m)$，故 $c = 0$。于是 $(b) \cap (a^m) = 0$，由零理想不可约与 $b \neq 0$ 得 $a^m = 0$。
+
+  极小化：用引理~\ref{lem:ch9-primary-facts}(2) 合并根相同的分支，再删去多余分支。
+\end{proof}
+\begin{theorem}[第一唯一性定理]\label{thm:ch9-first-uniqueness}
+  设 $A$ 为 Noether 环，$I = \fq_1 \cap \cdots \cap \fq_n$ 为极小准素分解，$\fp_i = \sqrt{\fq_i}$。则 $\{\fp_1, \dots, \fp_n\} = \Ass_A(A/I)$。特别地，极小准素分解的分支个数及其根之集与分解的选取无关。
+\end{theorem}
+\begin{proof}
+  对 $b \in A$，$(I : b) = \bigcap_i (\fq_i : b)$，由引理~\ref{lem:ch9-primary-facts}(3) 取根得 $\sqrt{(I : b)} = \bigcap_{i:\, b \notin \fq_i} \fp_i$。
+
+  “$\supseteq$”：若 $\fp = (I : b)$ 是素理想，则 $b \notin I$，指标集非空，$\fp$ 等于有限个 $\fp_i$ 之交。这些 $\fp_i$ 之积含于 $\fp$，故某个 $\fp_i \subseteq \fp$，而 $\fp \subseteq \fp_i$，所以 $\fp = \fp_i$。
+
+  “$\subseteq$”：固定 $i$。由极小性取 $a \in \bigcap_{j \neq i}\fq_j \setminus \fq_i$，则 $(I : a) = (\fq_i : a)$ 是 $\fp_i$-准素的，由引理~\ref{lem:ch9-primary-facts}(4) 存在最小的 $N$ 使 $\fp_i^N a \subseteq I$，且 $N \ge 1$（因 $a \notin I$）。取 $c \in \fp_i^{N-1}$ 使 $b = ca \notin I$。则 $\fp_i b \subseteq I$，即 $\fp_i \subseteq (I : b)$；又 $b \in \fq_j$（$j \neq i$）而 $b \notin I$，故 $b \notin \fq_i$，$(I : b) = (\fq_i : b) \subseteq \fp_i$。所以 $\fp_i = (I : b) = \Ann(\bar b) \in \Ass_A(A/I)$。
+\end{proof}
+含 $I$ 的素理想必含某个 $\fq_i$，从而含 $\fp_i$；所以 $\Ass_A(A/I)$ 的极小元恰是含 $I$ 的极小素理想，称为\textbf{孤立素理想}（isolated prime），其余的称为\textbf{嵌入素理想}（embedded prime）。特别地，Noether 环中含给定理想的极小素理想只有有限个。
+\begin{theorem}[第二唯一性定理]\label{thm:ch9-second-uniqueness}
+  记号同上。若 $\fp_i$ 是孤立素理想，则 $\fq_i = \iota^{-1}(IA_{\fp_i})$，其中 $\iota \colon A \to A_{\fp_i}$。因此孤立分支与分解的选取无关。
+\end{theorem}
+\begin{proof}
+  先证：若 $\fq$ 是 $\fp$-准素的，则 $\iota^{-1}(S^{-1}\fq) = \fq$（当 $S \cap \fp = \emptyset$）或 $= A$（当 $S \cap \fp \neq \emptyset$）。后者：$s \in S \cap \fp$ 时某个 $s^N \in \fq$，$1 = s^N/s^N \in S^{-1}\fq$。前者：若 $a/1 = x/s$，$x \in \fq$，则 $u(as - x) = 0$，$(us)a \in \fq$ 而 $us \notin \fp$，故 $a \in \fq$。由命题~\ref{prop:ch9-exact}，$S^{-1}I = \bigcap_j S^{-1}\fq_j$，而取原像与有限交可交换。取 $S = A \setminus \fp_i$：对 $j \neq i$，$\fp_j \not\subseteq \fp_i$（$\fp_i$ 极小且诸根互异），故 $S \cap \fp_j \neq \emptyset$，只剩 $\fq_i$。
+\end{proof}
+\begin{example}[嵌入分支]\label{ex:ch9-embedded}
+  在 $A = k[x,y]$ 中令 $I = (x^2, xy)$，$\fm = (x, y)$。对 $f \in A$，$xf \in (x^2, y)$ 当且仅当 $f(x, 0) \in (x)$，即 $f \in \fm$；同理 $xf \in \fm^2$ 当且仅当 $f \in \fm$。于是
+  \[ I = x\fm = (x) \cap (x^2, y) = (x) \cap \fm^2, \]
+  两者都是极小准素分解（$(x^2, y)$ 与 $\fm^2$ 的根为极大理想 $\fm$，由引理~\ref{lem:ch9-primary-facts}(1) 是准素的）。$\Ass(A/I) = \{(x), \fm\}$ 分别由 $(I : y) = (x)$ 与 $(I : x) = \fm$ 实现。$V(I)$ 只是直线 $x = 0$，嵌入素理想 $\fm$ 对应原点处的“嵌入点”：$\bar x \neq 0$ 于 $A/I$，但它被 $\fm$ 零化。孤立分支 $(x)$ 是唯一的；嵌入分支不唯一：对每个 $c \in k$，同样的论证给出 $I = (x) \cap (x^2, y + cx)$。
+
+  在其余两个宇宙中：$\Z$ 中 $(n) = \bigcap_i (p_i^{e_i})$ 没有嵌入素理想。对 $T \in M_n(k)$，若 $m_T = \prod_i (t - \lambda_i)^{e_i}$（$\lambda_i$ 互异），则 $(m_T) = \bigcap_i ((t - \lambda_i)^{e_i})$，中国剩余定理给出
+  \[ k[T] \cong \prod\nolimits_i k[t]/\bigl((t - \lambda_i)^{e_i}\bigr), \]
+  第 $i$ 个因子是 $k[T]$ 在极大理想 $(T - \lambda_i)$ 处的局部化；相应的幂等元把 $k^n$ 投影到广义特征子空间 $\Ker(T - \lambda_i)^{e_i}$。
+\end{example}
+\begin{pitfall}[素理想的幂、准素理想与嵌入分支]
+  (1) \emph{素理想的幂不必准素。}在 $A = k[x,y,z]/(xz - y^2)$ 中，$\fp = (\bar x, \bar y)$ 是素理想（$A/\fp \cong k[z]$），但 $\bar x\bar z = \bar y^2 \in \fp^2$，而 $\bar x \notin \fp^2$（$\fp^2$ 落在次数 $\ge 2$ 的部分），$\bar z \notin \fp$。事实上 $\fp^2 = (\bar x) \cap \fn^2$，$\fn = (\bar x, \bar y, \bar z)$，其中 $(\bar x)$ 是 $\fp$-准素的（$A/(\bar x) \cong k[y,z]/(y^2)$），所以 $\Ass(A/\fp^2) = \{\fp, \fn\}$：锥顶是嵌入素理想。$\fp^2$ 的 $\fp$-准素分支是\textbf{符号幂}（symbolic power） $\fp^{(2)} = \fp^2A_\fp \cap A = (\bar x)$。
+
+  (2) \emph{准素理想不必是素理想的幂。}$(x^2, y) \subseteq k[x,y]$ 是 $\fm$-准素的，但 $\fm^2 \subsetneq (x^2, y) \subsetneq \fm$。
+
+  (3) \emph{嵌入分支不唯一。}例~\ref{ex:ch9-embedded} 中有无穷多个不同的嵌入分支 $(x^2, y + cx)$。
+
+  度量这些现象的不变量是 $\Ass(A/I)$ 与 $I$ 的极小素理想集之差：差集非空时，$I$ 带有 $V(I)$ 看不见的嵌入信息，只有根集与孤立分支由 $I$ 唯一确定。
+\end{pitfall}
+% ============================================================================
+\section{整扩张与零点定理}\label{sec:ch9-integral}
+% ============================================================================
+\subsection{整元、有限扩张与整闭包}
+\begin{definition}[整元、有限与整扩张]\label{def:ch9-integral}
+  \idxtarget{idx:ch9-integral-extension}设 $A \subseteq B$ 为环扩张。$b \in B$ 称为在 $A$ 上\textbf{整}（integral），若它满足首一多项式方程 $b^n + a_1b^{n-1} + \cdots + a_n = 0$（$a_i \in A$）。若 $B$ 的每个元素都在 $A$ 上整，称 $B$ 在 $A$ 上整；若 $B$ 是有限生成 $A$-模，称 $B$ 在 $A$ 上\textbf{有限}（finite）。$B$ 中在 $A$ 上整的元素全体称为 $A$ 在 $B$ 中的\textbf{整闭包}（integral closure）；整环 $A$ 在 $\Frac(A)$ 中整闭时称为\textbf{正规整环}（normal domain）。对一般的环同态 $A \to B$，以 $A$ 的像代替 $A$。
+\end{definition}
+\begin{proposition}[整性的模刻画]\label{prop:ch9-integral-criterion}
+  设 $A \subseteq B$，$b \in B$。下列等价：(i) $b$ 在 $A$ 上整；(ii) $A[b]$ 是有限生成 $A$-模；(iii) 存在子环 $C$，$A[b] \subseteq C \subseteq B$，$C$ 是有限生成 $A$-模。
+\end{proposition}
+\begin{proof}
+  (i)$\Rightarrow$(ii)：由 $b^n = -(a_1b^{n-1} + \cdots + a_n)$ 归纳得 $A[b] = \sum_{i < n} Ab^i$。(ii)$\Rightarrow$(iii)：取 $C = A[b]$。(iii)$\Rightarrow$(i)：对 $M = C$、$I = A$ 与 $\varphi$ 为乘以 $b$ 应用引理~\ref{lem:ch9-determinant-trick}，得 $(b^n + a_1b^{n-1} + \cdots + a_n)C = 0$，作用于 $1 \in C$ 即得首一方程。
+\end{proof}
+\begin{corollary}[有限、整与传递性]\label{cor:ch9-finite-integral}
+  (1) $B$ 在 $A$ 上有限当且仅当 $B$ 在 $A$ 上整且是有限生成 $A$-代数。(2) 若 $A \subseteq B \subseteq C$，$B$ 在 $A$ 上整，$C$ 在 $B$ 上整，则 $C$ 在 $A$ 上整。(3) 整闭包是 $B$ 的子环。(4) 若 $B$ 在 $A$ 上整，则对 $B$ 的理想 $\fb$，$B/\fb$ 在 $A/(\fb \cap A)$ 上整；对 $A$ 的乘法子集 $S$，$S^{-1}B$ 在 $S^{-1}A$ 上整。
+\end{corollary}
+\begin{proof}
+  (1) 有限则对每个 $b$ 取 $C = B$ 用 (iii)；反之 $B = A[b_1, \dots, b_m]$，$b_i$ 满足 $n_i$ 次首一方程，则单项式 $b_1^{e_1}\cdots b_m^{e_m}$（$e_i < n_i$）生成 $B$。(2) $c \in C$ 满足 $c^n + b_1c^{n-1} + \cdots + b_n = 0$，$b_i \in B$；$A' = A[b_1, \dots, b_n]$ 在 $A$ 上有限，$A'[c]$ 在 $A'$ 上有限，故 $A'[c]$ 在 $A$ 上有限（两组生成元之积生成），由 (iii) $c$ 在 $A$ 上整。(3) 若 $b, b'$ 整，$A[b, b']$ 在 $A$ 上有限且含 $b \pm b'$、$bb'$。(4) 把整方程模去 $\fb$；或对 $b/s$ 用方程除以 $s^n$。
+\end{proof}
+\begin{lemma}[正规整环上的极小多项式]\label{lem:ch9-minpoly}
+  设 $A$ 为正规整环，$K = \Frac(A)$，$L \supseteq K$ 为域扩张，$\alpha \in L$ 在 $A$ 上整。则 $\alpha$ 在 $K$ 上的极小多项式 $f$ 属于 $A[t]$。
+\end{lemma}
+\begin{proof}
+  设 $g \in A[t]$ 首一且 $g(\alpha) = 0$，则 $f \mid g$ 于 $K[t]$。在 $f$ 的分裂域中，$f$ 的每个根都是 $g$ 的根，故在 $A$ 上整；$f$ 的系数是这些根的初等对称多项式（差一符号），由推论~\ref{cor:ch9-finite-integral}(3) 在 $A$ 上整，又属于 $K$，由正规性属于 $A$。
+\end{proof}
+\begin{example}[二次整数环与结点的正规化]\label{ex:ch9-integral-closure}
+  (1) 唯一分解整环是正规的：若既约分数 $p/q$ 满足首一方程，乘以 $q^n$ 得 $q \mid p^n$，故 $q$ 为单位。于是 $\Z$、$k[x_1, \dots, x_n]$ 正规。
+
+  (2) 设 $d \neq 0, 1$ 无平方因子，$\alpha = a + b\sqrt d$，$b \neq 0$，其极小多项式为 $t^2 - 2at + (a^2 - db^2)$。由引理~\ref{lem:ch9-minpoly}，$\alpha$ 在 $\Z$ 上整当且仅当 $2a \in \Z$ 且 $a^2 - db^2 \in \Z$。此时 $4db^2 = (2a)^2 - 4(a^2 - db^2) \in \Z$，$d$ 无平方因子迫使 $2b \in \Z$；记 $a' = 2a$、$b' = 2b$，条件化为 $a'^2 \equiv db'^2 \pmod 4$。$d \equiv 2, 3 \pmod 4$ 时它迫使 $a', b'$ 皆为偶数，$d \equiv 1 \pmod 4$ 时它等价于 $a' \equiv b' \pmod 2$。所以 $\Z$ 在 $\Q(\sqrt d)$ 中的整闭包当 $d \equiv 2, 3 \pmod 4$ 时为 $\Z[\sqrt d]$，当 $d \equiv 1 \pmod 4$ 时为 $\Z[(1 + \sqrt d)/2]$。例如 $(1 + \sqrt{-3})/2$ 是 $t^2 - t + 1$ 的根，所以 $\Z[\sqrt{-3}]$ 不正规。
+
+  (3) 设 $\Char k \neq 2$，$A = k[x,y]/(y^2 - x^2 - x^3)$（结点曲线）。$t = y/x \in \Frac(A)$ 满足 $t^2 = 1 + x$，在 $A$ 上整；但 $t \notin A$，否则 $y = tx \in xA$，而在 $A/xA \cong k[y]/(y^2)$ 中 $y \neq 0$。故 $A$ 不正规。由 $x = t^2 - 1$、$y = t^3 - t$ 得 $A[t] = k[t]$；$k[t]$ 正规且在 $A$ 上整，故它就是 $A$ 的整闭包。几何上 $t \mapsto (t^2 - 1, t^3 - t)$ 是结点的正规化，$t = \pm 1$ 都映到原点：正规化把两个分支分开。
+\end{example}
+\subsection{Lying over、Going-up 与 Going-down}
+\begin{lemma}[域与整扩张]\label{lem:ch9-field-integral}
+  设 $A \subseteq B$ 为整环且 $B$ 在 $A$ 上整，则 $A$ 是域当且仅当 $B$ 是域。因此对一般的整扩张 $A \subseteq B$ 与 $B$ 的素理想 $\fq$，$\fq$ 极大当且仅当 $\fq \cap A$ 极大。
+\end{lemma}
+\begin{proof}
+  设 $A$ 是域，$0 \neq b \in B$ 满足次数最小的整方程 $b^n + a_1b^{n-1} + \cdots + a_n = 0$。由 $B$ 是整环与 $n$ 的极小性，$a_n \neq 0$，于是 $b \cdot (b^{n-1} + \cdots + a_{n-1})(-a_n^{-1}) = 1$。反之设 $B$ 是域，$0 \neq a \in A$，$a^{-1} \in B$ 满足 $a^{-m} + a_1a^{-m+1} + \cdots + a_m = 0$，乘以 $a^{m-1}$ 得 $a^{-1} = -(a_1 + a_2a + \cdots + a_ma^{m-1}) \in A$。后一结论用于整扩张 $A/(\fq \cap A) \subseteq B/\fq$。
+\end{proof}
+\begin{theorem}[Lying over、不可比性与 Going-up]\label{thm:ch9-going-up}
+  \idxtarget{idx:ch9-going-up}设 $B$ 在 $A \subseteq B$ 上整。
+  (1) \textbf{Lying over}：对 $A$ 的每个素理想 $\fp$，存在 $B$ 的素理想 $\fq$ 使 $\fq \cap A = \fp$。
+  (2) \textbf{不可比性}：若素理想 $\fq \subseteq \fq'$ 满足 $\fq \cap A = \fq' \cap A$，则 $\fq = \fq'$。
+  (3) \textbf{Going-up}：若 $\fp \subseteq \fp'$ 为 $A$ 的素理想，$\fq \cap A = \fp$，则存在素理想 $\fq' \supseteq \fq$ 使 $\fq' \cap A = \fp'$。
+\end{theorem}
+\begin{proof}
+  (1) 令 $S = A \setminus \fp$。由正合性 $A_\fp \subseteq B_\fp$，且 $B_\fp$ 在 $A_\fp$ 上整（推论~\ref{cor:ch9-finite-integral}(4)），$B_\fp \neq 0$。取 $B_\fp$ 的极大理想 $\fn$，由引理~\ref{lem:ch9-field-integral}，$\fn \cap A_\fp$ 是极大理想，即 $\fp A_\fp$。令 $\fq$ 为 $\fn$ 在 $B$ 中的原像，则 $\fq \cap A$ 是 $\fp A_\fp$ 在 $A$ 中的原像，由命题~\ref{prop:ch9-spec-loc} 等于 $\fp$。
+
+  (2) 设 $\fp = \fq \cap A$，且有 $b \in \fq' \setminus \fq$。$\bar b \neq 0$ 于整环 $B/\fq$，它在 $A/\fp$ 上满足次数最小的整方程 $\bar b^n + \bar a_1\bar b^{n-1} + \cdots + \bar a_n = 0$，由极小性 $\bar a_n \neq 0$。但 $a_n \in -b(b^{n-1} + \cdots) + \fq \subseteq \fq'$，故 $a_n \in \fq' \cap A = \fp$，$\bar a_n = 0$，矛盾。
+
+  (3) 对整扩张 $A/\fp \subseteq B/\fq$ 与素理想 $\fp'/\fp$ 应用 (1)。
+\end{proof}
+\begin{theorem}[Going-down]\label{thm:ch9-going-down}
+  设 $A \subseteq B$ 为整环，$A$ 正规，$B$ 在 $A$ 上整。若 $\fp' \subseteq \fp$ 为 $A$ 的素理想，$\fq$ 为 $B$ 的素理想且 $\fq \cap A = \fp$，则存在素理想 $\fq' \subseteq \fq$ 使 $\fq' \cap A = \fp'$。
+\end{theorem}
+\begin{proof}[证明要点]
+  \textbf{第一步}（化归）：$B$ 中含于 $\fq$ 的素理想对应 $B_\fq$ 的素理想，故只需在扩张 $A \subseteq B_\fq$ 中找位于 $\fp'$ 之上的素理想。一般地，扩张 $A \subseteq C$ 中存在位于 $\fp'$ 之上的素理想，当且仅当 $\fp'C \cap A = \fp'$（在 $A \setminus \fp'$ 处局部化后取包含 $\fp'C$ 的极大理想）。
+  \textbf{第二步}（极小多项式）：设 $x = y/s \in \fp'B_\fq \cap A$，$y \in \fp'B$，$s \in B \setminus \fq$。$\fp'B$ 的元素满足非首项系数属于 $\fp'$ 的首一方程（对 $y = \sum_i p_ib_i$ 与有限 $A$-代数 $A[b_1, \dots, b_k]$ 用引理~\ref{lem:ch9-determinant-trick}）。$y$ 在 $K = \Frac(A)$ 上的各共轭元满足同一方程，故属于 $\sqrt{\fp'C}$，其中 $C$ 是 $A$ 在 $y$ 的极小多项式的分裂域中的整闭包；极小多项式 $t^m + c_1t^{m-1} + \cdots + c_m$ 的系数是共轭元的初等对称多项式（差一符号），属于 $\sqrt{\fp'C} \cap K$。由 $A$ 的正规性 $c_i \in A$，再由 lying over 得 $\sqrt{\fp'C} \cap A = \fp'$，故 $c_i \in \fp'$。
+  \textbf{第三步}：若 $x \neq 0$，则 $s = y/x$ 的极小多项式是 $t^m + (c_1/x)t^{m-1} + \cdots + c_m/x^m$，由引理~\ref{lem:ch9-minpoly} 其系数 $c_i/x^i \in A$。若 $x \notin \fp'$，由 $c_i = x^i \cdot (c_i/x^i) \in \fp'$ 得 $c_i/x^i \in \fp'$，于是 $s^m \in \fp'B \subseteq \fq$，$s \in \fq$，矛盾。故 $x \in \fp'$。
+\end{proof}
+两个假设都不可省。先看 $B$ 为整环的假设：设 $A = k[x]$，$B = k[x,y]/(y^2 - y, xy) \cong k[x] \times k$（$y$ 是幂等元，满足首一方程 $y^2 - y = 0$），$\fq = (x, y - 1)$ 位于 $(x)$ 之上；在 $B_\fq$ 中 $y$ 可逆，故 $x = 0$、$y = 1$，$B_\fq \cong k$，$\fq$ 内只有它自己，没有位于 $(0)$ 之上的素理想。再看 $A$ 的正规性：设 $B = k[s,t]$，$A = \{f \in B \mid f(0, t) = f(1, t)\}$，几何上是把直线 $s = 0$ 与 $s = 1$ 粘合。$A$ 是整环，$s$ 满足 $s^2 - s - (s^2 - s) = 0$ 且 $s^2 - s \in A$，故 $B$ 在 $A$ 上整；$s = (s^3 - s^2)/(s^2 - s) \in \Frac(A) \setminus A$，故 $A$ 不正规。令 $\fq = (s - 1, t)$，则 $\fq \cap A = (s, t) \cap A = \{f \in A \mid f(0,0) = 0\} =: \fp$，而 $\fp' = (s - t) \cap A \subseteq \fp$。若有素理想 $\fq' \subseteq \fq$ 位于 $\fp'$ 之上，则 $\fq' \neq 0$（$\fp'$ 含 $(s - t)(s^2 - s)$），$\fq' \neq \fq$（$t \in \fp \setminus \fp'$），由 $\dim B = 2$ 知 $\fq'$ 的高度为 $1$，在唯一分解整环 $B$ 中 $\fq' = (h)$，$h$ 不可约。由 $(s - t)s(s - 1) \in (h)$ 与 $h \in \fq$ 得 $h$ 与 $s - 1$ 相伴；但 $s^2 - s \in (s - 1) \cap A = \fp'$ 而 $s^2 - s \notin (s - t)$，矛盾。
+\subsection{Noether 正规化}
+\begin{lemma}[变量替换]\label{lem:ch9-substitution}
+  设 $0 \neq f \in k[x_1, \dots, x_n]$，$n \ge 1$，整数 $m$ 大于 $f$ 中出现的一切指数。令 $\tau$ 为 $k$-代数自同构 $x_i \mapsto x_i + x_n^{m^i}$（$i < n$），$x_n \mapsto x_n$。则 $\tau(f) = cx_n^N + \sum_{j < N} g_jx_n^j$，其中 $c \in k^\times$，$g_j \in k[x_1, \dots, x_{n-1}]$；若 $f$ 不是常数，则 $N \ge 1$。
+\end{lemma}
+\begin{proof}
+  单项式 $x^\alpha$ 变为 $x_n^{w(\alpha)}$ 加上关于 $x_n$ 次数较低的项，其中 $w(\alpha) = \alpha_n + \alpha_1m + \alpha_2m^2 + \cdots + \alpha_{n-1}m^{n-1}$。因 $0 \le \alpha_i < m$，$w(\alpha)$ 是以 $\alpha_n, \alpha_1, \dots, \alpha_{n-1}$ 为数字的 $m$ 进制数，不同的 $\alpha$ 给出不同的 $w(\alpha)$。$f$ 中使 $w$ 最大的那一项 $c_\alpha x^\alpha$ 给出首项 $c_\alpha x_n^{w(\alpha)}$，取 $c = c_\alpha$、$N = w(\alpha)$；$f$ 非常数时 $\alpha \neq 0$ 可取，$N \ge 1$。
+\end{proof}
+\begin{theorem}[Noether 正规化]\label{thm:ch9-noether-normalization}
+  \idxtarget{idx:ch9-noether-normalization}设 $A \neq 0$ 是有限生成 $k$-代数。则存在在 $k$ 上代数无关的 $y_1, \dots, y_d \in A$，使 $A$ 在 $k[y_1, \dots, y_d]$ 上有限。
+\end{theorem}
+\begin{proof}
+  对生成元个数 $n$ 归纳，$n = 0$ 时 $A = k$。设 $A = k[x_1, \dots, x_n]$。若 $x_1, \dots, x_n$ 代数无关，取 $d = n$。否则有 $0 \neq f$ 使 $f(x_1, \dots, x_n) = 0$，$f$ 非常数。按引理~\ref{lem:ch9-substitution} 取 $m$，令 $z_i = x_i - x_n^{m^i}$（$i < n$），则 $f(z_1 + x_n^m, \dots, z_{n-1} + x_n^{m^{n-1}}, x_n) = 0$，除以 $c$ 后是 $x_n$ 在 $A' = k[z_1, \dots, z_{n-1}] \subseteq A$ 上的首一方程。又 $x_i = z_i + x_n^{m^i}$，故 $A = A'[x_n]$ 在 $A'$ 上有限。由归纳假设 $A'$ 在某个 $k[y_1, \dots, y_d]$ 上有限，由传递性即得。
+\end{proof}
+当 $k$ 无限时，可取 $y_i$ 为生成元的线性组合。几何上，定理给出有限满射 $\Spec A \to \A^d_k$（满射性来自 lying over），纤维有限；第~\ref{sec:ch9-dimension} 节将证明 $d = \dim A$。例如 $A = k[x,y]/(xy - 1)$ 在 $k[x]$ 上不是整的（素理想 $(x)$ 之上没有素理想，lying over 失效），但令 $u = x + y$，则 $x^2 - ux + 1 = 0$ 且 $y = u - x$，$A$ 在 $k[u]$ 上有限；$u$ 在 $k$ 上超越，否则 $A \cong k[x, x^{-1}]$ 将是有限维的。
+\subsection{Zariski 引理、零点定理与 Jacobson 环}
+\begin{theorem}[Zariski 引理]\label{thm:ch9-zariski}
+  设 $k \subseteq K$ 为域，$K$ 是有限生成 $k$-代数，则 $[K : k] < \infty$。
+\end{theorem}
+\begin{proof}
+  由定理~\ref{thm:ch9-noether-normalization}，$K$ 在某个 $k[y_1, \dots, y_d]$ 上有限。$K$ 是域，由引理~\ref{lem:ch9-field-integral}，$k[y_1, \dots, y_d]$ 也是域，这迫使 $d = 0$（多项式环中 $y_1$ 不可逆）。故 $K$ 是有限维 $k$-线性空间。
+\end{proof}
+\begin{corollary}[弱零点定理]\label{cor:ch9-weak-nullstellensatz}
+  (1) 有限生成 $k$-代数 $A$ 的极大理想 $\fm$ 的剩余域 $A/\fm$ 是 $k$ 的有限扩张。(2) 设 $k$ 代数闭，则 $k[x_1, \dots, x_n]$ 的极大理想恰为 $(x_1 - a_1, \dots, x_n - a_n)$，$a \in k^n$；每个真理想 $I$ 在 $k^n$ 中有公共零点。
+\end{corollary}
+\begin{proof}
+  (1) 由 Zariski 引理。(2) $k[x]/\fm$ 是 $k$ 的有限扩张而 $k$ 代数闭，故 $k \to k[x]/\fm$ 是同构；设 $x_i \mapsto a_i$，则 $(x_1 - a_1, \dots, x_n - a_n) \subseteq \fm$，左端已是极大理想，故相等。真理想含于某个极大理想，其对应点即公共零点。
+\end{proof}
+\begin{theorem}[强零点定理]\label{thm:ch9-strong-nullstellensatz}
+  \idxtarget{idx:ch9-nullstellensatz}设 $k$ 代数闭，$I \subseteq k[x_1, \dots, x_n]$ 为理想，$V(I) \subseteq k^n$ 为其零点集。若 $h$ 在 $V(I)$ 上恒为零，则某个 $h^N \in I$；即 $I(V(I)) = \sqrt I$。因此 $V$ 与 $I$ 给出根理想与 $k^n$ 的代数子集之间的反序双射，素理想对应不可约子集，极大理想对应点。
+\end{theorem}
+\begin{proof}
+  不妨 $h \neq 0$。由 Hilbert 基定理 $I = (g_1, \dots, g_m)$。在 $k[x_1, \dots, x_n, y]$ 中，理想 $(g_1, \dots, g_m, 1 - yh)$ 没有公共零点（在 $V(I)$ 上 $1 - yh = 1$），由弱零点定理它是单位理想：
+  \[ 1 = \sum\nolimits_{i=1}^m f_i(x, y)\,g_i(x) + f_0(x, y)\,(1 - yh(x)). \]
+  在 $k(x_1, \dots, x_n)$ 中代入 $y = 1/h$，得 $1 = \sum_i f_i(x, 1/h)\,g_i$；乘以足够大的 $h^N$ 消去分母，得 $h^N = \sum_i \bigl(h^Nf_i(x, 1/h)\bigr)g_i \in I$。
+\end{proof}
+上述引入新变量 $y$ 的论证称为 Rabinowitsch 技巧。
+\begin{definition}[Jacobson 环]\label{def:ch9-jacobson}
+  \idxtarget{idx:ch9-jacobson-ring}环 $A$ 称为 \textbf{Jacobson 环}，若它的每个素理想都是极大理想之交；等价地，对每个理想 $I$ 有 $\sqrt I = \bigcap_{\fm \supseteq I} \fm$。
+\end{definition}
+\begin{theorem}[有限生成代数是 Jacobson 环]\label{thm:ch9-jacobson}
+  (1) 有限生成 $k$-代数 $A$ 是 Jacobson 环；有限生成 $k$-代数之间的 $k$-同态 $\varphi \colon A \to B$ 把极大理想拉回为极大理想。(2) $\Z$ 是 Jacobson 环；Jacobson 环上的有限生成代数仍是 Jacobson 环（例如 $\Z[x_1, \dots, x_n]$），证明从略。(3) $\Z_{(p)}$ 与 $k[[t]]$ 不是 Jacobson 环。
+\end{theorem}
+\begin{proof}
+  (1) 设 $f \notin \sqrt I$，则 $(A/I)_f \neq 0$（否则某 $f^n \in I$）。取 $(A/I)_f$ 的极大理想 $\fn$，令 $\fm$ 为其在 $A$ 中的原像，则 $I \subseteq \fm$、$f \notin \fm$。$(A/I)_f$ 是有限生成 $k$-代数（添加生成元 $1/f$），由 Zariski 引理其剩余域 $K$ 在 $k$ 上有限，而 $k \subseteq A/\fm \subseteq K$，$A/\fm$ 是有限维 $k$-线性空间中的整环，乘以非零元是单射从而是满射，故 $A/\fm$ 是域。于是 $\bigcap_{\fm \supseteq I}\fm \subseteq \sqrt I$，反包含显然。对 $\varphi$，$A/\varphi^{-1}(\fm) \hookrightarrow B/\fm$，后者在 $k$ 上有限，同理 $A/\varphi^{-1}(\fm)$ 是域。
+  (2) 的前半：$\Z$ 的非零素理想极大，而 $(0) = \bigcap_p (p)$。(3) $\Z_{(p)}$ 的唯一极大理想是 $(p)$，素理想 $0$ 不是极大理想之交；$k[[t]]$ 同理。
+\end{proof}
+在 Jacobson 环中，闭子集由其中的闭点（极大理想）决定，这是经典代数簇只考虑点而不丢失信息的原因（见第~12 章）。
+% ============================================================================
+\section{维数理论与完备化}\label{sec:ch9-dimension}
+% ============================================================================
+\subsection{Krull 维数、高度与主理想定理}
+\begin{definition}[Krull 维数与高度]\label{def:ch9-krull-dim}
+  \idxtarget{idx:ch9-krull-dimension}素理想链 $\fp_0 \subsetneq \fp_1 \subsetneq \cdots \subsetneq \fp_n$ 的\textbf{长度}为 $n$。环 $A$ 的 \textbf{Krull 维数} $\dim A$ 是素理想链长度的上确界；素理想 $\fp$ 的\textbf{高度}（height）$\htt \fp$ 是以 $\fp$ 结尾的素理想链长度的上确界；理想 $I$ 的高度 $\htt I$ 是含 $I$ 的素理想高度的最小值。
+\end{definition}
+由命题~\ref{prop:ch9-spec-loc}，$\htt \fp = \dim A_\fp$，且 $\dim A = \sup_\fm \htt \fm$；拼接链得 $\htt \fp + \dim A/\fp \le \dim A$。域的维数为 $0$；不是域的主理想整环（如 $\Z$、$k[t]$）维数为 $1$。可以证明（Hopkins）：$A$ 是 Artin 环当且仅当 $A$ 是 Noether 环且 $\dim A = 0$，此时 $A$ 是有限个 Artin 局部环之积，有限生成 $A$-模的长度有限（证明从略）。
+\begin{theorem}[Krull 主理想定理与高度定理]\label{thm:ch9-pit}
+  \idxtarget{idx:ch9-principal-ideal-theorem}设 $A$ 为 Noether 环。(1) 若 $\fp$ 是含 $(a)$ 的极小素理想，则 $\htt \fp \le 1$。(2) 若 $\fp$ 是含 $(a_1, \dots, a_r)$ 的极小素理想，则 $\htt \fp \le r$。(3) 反之，高度为 $r$ 的素理想是某个由 $r$ 个元素生成的理想的极小素理想。特别地，Noether 环中每个素理想的高度有限。
+\end{theorem}
+\begin{proof}[证明要点]
+  (1) \textbf{第一步}：以 $A_\fp$ 代替 $A$，可设 $(A, \fp)$ 为 Noether 局部环，$\fp$ 是含 $a$ 的唯一素理想，于是 $A/(a)$ 是零维 Noether 环，从而是 Artin 环。设 $\fq' \subseteq \fq \subsetneq \fp$ 为素理想，模去 $\fq'$ 可设 $A$ 是整环、$\fq' = 0$，需证 $\fq = 0$。
+  \textbf{第二步}：符号幂 $\fq^{(n)} = \iota^{-1}(\fq^nA_\fq)$ 是递降的 $\fq$-准素理想。Artin 环 $A/(a)$ 中的降链 $(\fq^{(n)} + (a))/(a)$ 稳定，故对大的 $n$ 有 $\fq^{(n)} \subseteq \fq^{(n+1)} + (a)$。若 $x = y + ra \in \fq^{(n)}$，$y \in \fq^{(n+1)}$，则 $ra \in \fq^{(n)}$ 而 $a \notin \fq$，故 $r \in \fq^{(n)}$；于是 $\fq^{(n)} = \fq^{(n+1)} + a\fq^{(n)}$，Nakayama 引理给出 $\fq^{(n)} = \fq^{(n+1)}$。
+  \textbf{第三步}：在 $A_\fq$ 中 $\fq^nA_\fq = \fq \cdot \fq^nA_\fq$，再用 Nakayama 引理得 $\fq^nA_\fq = 0$；$A$ 是整环，故 $\fq = 0$。
+  (2) 对 $r$ 归纳。先由 (1) 证明：若 $a \in \fp$，则以 $\fp$ 结尾、长为 $n$ 的任一链 $\fp_0 \subsetneq \cdots \subsetneq \fp_n = \fp$ 可换成以 $\fp$ 结尾、同长且第二项含 $a$ 的链（对 $n$ 归纳：若 $a \notin \fp_{n-1}$，取 $\fp$ 内包含 $\fp_{n-2} + (a)$ 的极小素理想 $\fq$，在 $A/\fp_{n-2}$ 中用 (1) 得 $\fp_{n-2} \subsetneq \fq \subsetneq \fp$，再对以 $\fq$ 结尾的链用归纳假设）。取 $a = a_r$，模去 $a_r$ 后得到 $A/(a_r)$ 中以 $\fp/(a_r)$ 结尾、长为 $n - 1$ 的链，而 $\fp/(a_r)$ 是含 $(\bar a_1, \dots, \bar a_{r-1})$ 的极小素理想，由归纳假设 $n - 1 \le r - 1$。(3) 用素理想回避逐个选取 $a_i \in \fp$，使 $a_i$ 不属于 $(a_1, \dots, a_{i-1})$ 的任何高度为 $i - 1$ 的极小素理想，于是 $(a_1, \dots, a_i)$ 的高度为 $i$。
+\end{proof}
+\begin{corollary}[局部环的维数上界]\label{cor:ch9-embdim}
+  设 $(A, \fm, \kappa)$ 为 Noether 局部环，则 $\dim A \le \dim_\kappa \fm/\fm^2 < \infty$。等号成立时称 $A$ 为\textbf{正则局部环}（regular local ring）。
+\end{corollary}
+\begin{proof}
+  由推论~\ref{cor:ch9-nakayama}，$\fm$ 可由 $r = \dim_\kappa \fm/\fm^2$ 个元素生成；$\fm$ 是含 $\fm$ 的极小素理想，由定理~\ref{thm:ch9-pit}(2)，$\dim A = \htt \fm \le r$。
+\end{proof}
+正则局部环的同调刻画与深度理论见第~10 章。
+\subsection{多项式环与有限生成代数的维数}
+\begin{proposition}[整扩张保持维数]\label{prop:ch9-integral-dim}
+  若 $B$ 在 $A \subseteq B$ 上整，则 $\dim A = \dim B$。
+\end{proposition}
+\begin{proof}
+  $A$ 中的链 $\fp_0 \subsetneq \cdots \subsetneq \fp_n$ 由 lying over 与 going-up 提升为 $B$ 中同长的链（提升后仍严格，因收缩不同）；$B$ 中的严格链与 $A$ 相交后由不可比性仍严格（定理~\ref{thm:ch9-going-up}）。
+\end{proof}
+\begin{theorem}[多项式环的维数]\label{thm:ch9-dim-poly}
+  $\dim k[x_1, \dots, x_n] = n$。
+\end{theorem}
+\begin{proof}
+  链 $0 \subsetneq (x_1) \subsetneq (x_1, x_2) \subsetneq \cdots \subsetneq (x_1, \dots, x_n)$ 给出 $\ge$。对 $n$ 归纳证明任一链 $P_0 \subsetneq P_1 \subsetneq \cdots \subsetneq P_m$ 满足 $m \le n$；$n = 0$ 时显然，设 $n \ge 1$、$m \ge 1$。取 $0 \neq f \in P_1$，它不是常数。用引理~\ref{lem:ch9-substitution} 的自同构 $\tau$ 把整条链换成 $\tau(P_i)$，可设 $f = cx_n^N + (\text{关于 } x_n \text{ 的低次项})$，$c \in k^\times$，$N \ge 1$。于是 $B = k[x_1, \dots, x_n]/(f)$ 在 $A' = k[x_1, \dots, x_{n-1}]$ 上有限，且 $A' \to B$ 是单射（$f$ 的非零倍式关于 $x_n$ 的次数至少为 $N \ge 1$）。$P_1/(f) \subsetneq \cdots \subsetneq P_m/(f)$ 是 $B$ 中长度为 $m - 1$ 的链，与 $A'$ 相交后由不可比性仍严格，由归纳假设 $m - 1 \le n - 1$。
+\end{proof}
+\begin{theorem}[维数等于超越次数]\label{thm:ch9-dim-trdeg}
+  设 $A$ 是有限生成 $k$-代数且为整环，$K = \Frac(A)$。则 $\dim A = \operatorname{trdeg}_k K$（超越次数见第~7.1 节）。进而，$A$ 的每条不可加细的极大素理想链的长度都是 $\dim A$；于是对每个素理想 $\fp$ 有 $\htt \fp + \dim A/\fp = \dim A$，每个极大理想的高度都是 $\dim A$。
+\end{theorem}
+\begin{proof}
+  由 Noether 正规化，$A$ 在 $k[y_1, \dots, y_d]$ 上有限，由命题~\ref{prop:ch9-integral-dim} 与定理~\ref{thm:ch9-dim-poly}，$\dim A = d$。$A$ 的元素在 $k[y]$ 上整，从而在 $k(y_1, \dots, y_d)$ 上代数，代数元构成域，故 $K$ 在 $k(y_1, \dots, y_d)$ 上代数，$\{y_i\}$ 是超越基，$\operatorname{trdeg}_k K = d$。
+
+  后一结论只给证明要点。设 $0 = \fq_0 \subsetneq \fq_1 \subsetneq \cdots \subsetneq \fq_n$ 是 $A$ 中不可加细的链且 $\fq_n$ 极大，对 $d$ 归纳证明 $n = d$（$d = 0$ 时 $A$ 在 $k$ 上有限，由引理~\ref{lem:ch9-field-integral} 是域）。不可加细给出 $\htt \fq_1 = 1$。由不可比性 $\fp_1 = \fq_1 \cap k[y] \neq 0$；由 going-down（$k[y]$ 正规，定理~\ref{thm:ch9-going-down}），$k[y]$ 中以 $\fp_1$ 结尾的链可提升为 $A$ 中以 $\fq_1$ 结尾的链，故 $\htt \fp_1 \le \htt \fq_1 = 1$。于是 $\fp_1$ 是唯一分解整环 $k[y]$ 中高度为 $1$ 的素理想，由一个不可约多项式 $g$ 生成。由定理~\ref{thm:ch9-dim-poly} 证明中的变量替换，$k[y]/(g)$ 的分式域超越次数为 $d - 1$；$A/\fq_1$ 在 $k[y]/(g)$ 上有限，其分式域的超越次数也是 $d - 1$。对 $A/\fq_1$ 中不可加细的链 $0 \subsetneq \fq_2/\fq_1 \subsetneq \cdots \subsetneq \fq_n/\fq_1$ 用归纳假设，得 $n - 1 = d - 1$。
+\end{proof}
+\begin{example}[维数的计算]\label{ex:ch9-dimension}
+  (1) $\dim k[x,y,z]/(xz - y^2) = 2$：$\bar x, \bar y$ 代数无关，$\bar z = \bar y^2/\bar x$。(2) $A = k[x,y,z]/(xy, xz)$ 不是整环，$(xy, xz) = (x) \cap (y, z)$，极小素理想为 $(x)$ 与 $(y,z)$，因任一素理想链都可从某个极小素理想开始，$\dim A = \max\{\dim A/(x), \dim A/(y,z)\} = \max\{2, 1\} = 2$。(3) $\Z[x]$ 不在定理的范围内，但可以证明 $\dim \Z[x] = 2$，其极大理想形如 $(p, g)$，$g$ 模 $p$ 不可约。
+\end{example}
+\begin{pitfall}[极大链长度与极大理想的高度]
+  定理~\ref{thm:ch9-dim-trdeg} 中“每条极大链长度相同”依赖两个假设：整环与在域上有限生成。去掉前者：在例~\ref{ex:ch9-dimension}(2) 中，$(y, z) \subsetneq (x - 1, y, z)$ 是长度为 $1$ 的极大链（$(y,z)$ 是极小素理想，$A/(y,z) \cong k[x]$ 是一维的），而 $\dim A = 2$；$A$ 在点 $(1, 0, 0)$ 处的局部维数是 $1$，在原点处是 $2$。去掉后者：设 $R = \Z_{(p)}$，$A = R[t]$ 是二维 Noether 整环，但 $\fm = (pt - 1)$ 是极大理想（$A/\fm \cong R[1/p] = \Q$），由主理想定理其高度为 $1$，而极大理想 $(p, t)$ 的高度为 $2$。度量这种失效的是局部维数函数 $\fm \mapsto \htt \fm$ 的不恒定性；在域上有限生成的整环中它恒等于 $\operatorname{trdeg}_k K$。
+\end{pitfall}
+\subsection{\texorpdfstring{$I$}{I}-进完备化、Artin--Rees 引理与 Krull 交定理}
+\begin{definition}[$I$-进滤过与完备化]\label{def:ch9-completion}
+  设 $I$ 为 $A$ 的理想，$M$ 为 $A$-模。子模降链 $M = M_0 \supseteq M_1 \supseteq \cdots$ 若满足 $IM_n \subseteq M_{n+1}$ 称为 \textbf{$I$-滤过}，若对充分大的 $n$ 有 $IM_n = M_{n+1}$ 则称为\textbf{稳定的}。$I$-进滤过 $(I^nM)$ 是稳定的。$M$ 的 \textbf{$I$-进完备化}（$I$-adic completion）为 $\widehat M = \varprojlim_n M/I^nM$，典范映射 $M \to \widehat M$ 的核是 $\bigcap_n I^nM$。
+\end{definition}
+稳定 $I$-滤过与 $I$-进滤过定义同一拓扑：$I^nM \subseteq M_n$，且 $M_{n + n_0} = I^nM_{n_0} \subseteq I^nM$。例如 $\Z$ 与 $\Z_{(p)}$ 的 $p$-进完备化都是 $p$-进整数环 $\Z_p = \varprojlim \Z/p^n\Z$；$k[x_1, \dots, x_n]$ 在 $(x_1, \dots, x_n)$ 处的完备化是形式幂级数环 $k[[x_1, \dots, x_n]]$。
+\begin{lemma}[Artin--Rees 引理]\label{lem:ch9-artin-rees}
+  \idxtarget{idx:ch9-artin-rees}设 $A$ 为 Noether 环，$I$ 为理想，$M$ 为有限生成 $A$-模，$N \subseteq M$ 为子模。则存在 $c \ge 0$，使对一切 $n \ge c$ 有
+  \[ I^nM \cap N = I^{n-c}(I^cM \cap N). \]
+  即 $(I^nM \cap N)_n$ 是 $N$ 上的稳定 $I$-滤过。
+\end{lemma}
+\begin{proof}
+  设 $I = (a_1, \dots, a_s)$。Rees 代数 $R = \bigoplus_{n \ge 0} I^nt^n \subseteq A[t]$ 等于 $A[a_1t, \dots, a_st]$，是有限生成 $A$-代数，由 Hilbert 基定理是 Noether 环。$M^* = \bigoplus_n I^nM$ 是分次 $R$-模，由 $M$ 的生成元（置于 $0$ 次）生成。$N^* = \bigoplus_n (I^nM \cap N)$ 是其分次子模，因为 $I \cdot (I^nM \cap N) \subseteq I^{n+1}M \cap N$；故 $N^*$ 有限生成，可取齐次生成元 $\xi_j \in I^{d_j}M \cap N$。令 $c = \max_j d_j$。对 $n \ge c$，$I^nM \cap N$ 的元素可写为 $\sum_j r_j\xi_j$，$r_j \in I^{n-d_j} = I^{n-c}I^{c-d_j}$，而 $I^{c-d_j}\xi_j \subseteq I^cM \cap N$，故左端含于右端；反包含显然。
+\end{proof}
+\begin{theorem}[Krull 交定理]\label{thm:ch9-krull-intersection}
+  \idxtarget{idx:ch9-krull-intersection}设 $A$ 为 Noether 环，$I$ 为理想，$M$ 为有限生成 $A$-模，$N = \bigcap_n I^nM$。则存在 $a \in I$ 使 $(1 + a)N = 0$。因此：若 $I \subseteq \operatorname{Jac}(A)$，则 $N = 0$，特别地 Noether 局部环满足 $\bigcap_n \fm^n = 0$，$A \to \widehat A$ 是单射；若 $A$ 是整环且 $I \neq A$，则 $\bigcap_n I^n = 0$。
+\end{theorem}
+\begin{proof}
+  对一切 $n$ 有 $N = I^nM \cap N$。取 Artin--Rees 引理中的 $c$，则 $N = I^{c+1}M \cap N = I(I^cM \cap N) \subseteq IN \subseteq N$，故 $N = IN$。$N$ 有限生成，由定理~\ref{thm:ch9-nakayama}(1) 得结论。整环情形：$1 + a \neq 0$（因 $I \neq A$），由 $(1 + a)N = 0$ 得 $N = 0$。
+\end{proof}
+Noether 条件不可省：在原点处光滑函数芽构成的局部环中，$f(x) = e^{-1/x^2}$（$f(0) = 0$）的各阶导数在 $0$ 处为零，于是对每个 $n$，$f = x^n \cdot (f/x^n)$ 且 $f/x^n$ 是光滑芽，$f \in \bigcap_n \fm^n$ 但 $f \neq 0$。
+\begin{proposition}[完备化的正合性与平坦性]\label{prop:ch9-completion-flat}
+  设 $A$ 为 Noether 环，$I$ 为理想。(1) $M \mapsto \widehat M$ 在有限生成模上正合；(2) 对有限生成模 $M$，$\widehat A \otimes_A M \cong \widehat M$；(3) $\widehat A$ 是平坦 $A$-代数，且是 Noether 环。
+\end{proposition}
+\begin{proof}[证明要点]
+  (1) 对 $0 \to N \to M \to M'' \to 0$，序列 $0 \to N/(N \cap I^nM) \to M/I^nM \to M''/I^nM'' \to 0$ 正合；由 Artin--Rees 引理，左端的滤过稳定，其逆向极限是 $\widehat N$，而满射逆向系的逆向极限保持正合。(2) 对 $M = A^q$ 显然；对有限表示 $A^p \to A^q \to M \to 0$ 用两侧的右正合性与五引理。(3) 由 (1)(2)，$\widehat A \otimes_A -$ 在有限生成模上正合，由平坦性的理想判据（第~5.2 节）得平坦；Noether 性证明从略。
+\end{proof}
+\begin{example}[结点的完备化]\label{ex:ch9-node-completion}
+  设 $\Char k \neq 2$，$A = k[x,y]/(y^2 - x^2 - x^3)$，$\fm = (x, y)$。$A_\fm$ 是整环，但由正合性 $\widehat{A_\fm} \cong k[[x,y]]/(y^2 - x^2(1 + x))$，而 $1 + x = u^2$，$u = \sum_{j \ge 0}\binom{1/2}{j}x^j \in k[[x]]$（系数的分母是 $2$ 的幂），于是
+  \[ y^2 - x^2(1 + x) = (y - xu)(y + xu), \]
+  完备化不是整环：在形式邻域中结点分裂为两个分支。尖点 $y^2 = x^3$ 的完备化同构于 $k[[t^2, t^3]] \subseteq k[[t]]$，仍是整环，在形式邻域中只有一个分支。
+\end{example}
+\subsection{Hilbert--Samuel 函数与维数定理}
+\begin{theorem}[Hilbert]\label{thm:ch9-hilbert-polynomial}
+  \idxtarget{idx:ch9-hilbert-function}设 $S = \bigoplus_{t \ge 0} S_t$ 为分次环，$S_0$ 是 Artin 环，$S$ 作为 $S_0$-代数由 $r$ 个 $1$ 次元素 $x_1, \dots, x_r$ 生成；$M = \bigoplus_t M_t$ 为有限生成分次 $S$-模。则 $H_M(t) = \ell_{S_0}(M_t)$ 有限，且存在次数不超过 $r - 1$ 的多项式 $P_M \in \Q[t]$ 使 $t \gg 0$ 时 $H_M(t) = P_M(t)$。称 $H_M$ 为 \textbf{Hilbert 函数}，$P_M$ 为 \textbf{Hilbert 多项式}。
+\end{theorem}
+\begin{proof}
+  $M_t$ 由齐次生成元乘以 $x$ 的单项式生成，是有限生成 $S_0$-模，长度有限。对 $r$ 归纳。$r = 0$ 时 $S = S_0$，$M_t$ 对大的 $t$ 为零。$r \ge 1$ 时，令 $K = \Ker(x_r \colon M \to M)$、$L = M/x_rM$，有分次正合列
+  \[ 0 \to K_t \to M_t \xrightarrow{x_r} M_{t+1} \to L_{t+1} \to 0. \]
+  $S$ 是 Noether 环（Hilbert 基定理），$K$、$L$ 是被 $x_r$ 零化的有限生成分次模，即由 $x_1, \dots, x_{r-1}$ 生成的分次环上的模。由长度的可加性，$H_M(t+1) - H_M(t) = H_L(t+1) - H_K(t)$，由归纳假设对大的 $t$ 是次数 $\le r - 2$ 的多项式；差分为多项式的函数本身是高一次的多项式（用 $\binom{t}{j}$ 的求和公式），故 $H_M$ 终为次数 $\le r - 1$ 的多项式。
+\end{proof}
+例如 $S = k[x_0, \dots, x_n]$ 有 $H_S(t) = \binom{t+n}{n}$。若 $f$ 是 $e$ 次齐次多项式，乘以 $f$ 是单射，故 $H_{S/(f)}(t) = \binom{t+n}{n} - \binom{t-e+n}{n}$（$t \ge e$）；$n = 2$ 时它等于 $et + 1 - \tfrac{(e-1)(e-2)}{2}$，常数项中出现平面曲线的算术亏格。
+\begin{definition}[Hilbert--Samuel 函数与重数]\label{def:ch9-hilbert-samuel}
+  \idxtarget{idx:ch9-hilbert-samuel}设 $(A, \fm, \kappa)$ 为 Noether 局部环，$\fq$ 为 $\fm$-准素理想，$M$ 为有限生成 $A$-模。\textbf{Hilbert--Samuel 函数}为 $\chi^M_\fq(n) = \ell_A(M/\fq^nM)$。
+\end{definition}
+$A/\fq$ 是 Artin 环，$\gr_\fq(A) = \bigoplus_n \fq^n/\fq^{n+1}$ 由 $\fq$ 的生成元的像（$1$ 次）生成，$\gr_\fq(M)$ 是有限生成分次模。由定理~\ref{thm:ch9-hilbert-polynomial}，$n \mapsto \ell(\fq^nM/\fq^{n+1}M)$ 终为多项式，于是 $\chi^M_\fq$ 终为次数不超过 $\fq$ 的生成元个数的多项式。由 $\fm^s \subseteq \fq \subseteq \fm$ 得 $\chi^M_\fm(n) \le \chi^M_\fq(n) \le \chi^M_\fm(sn)$，故其次数 $d(M)$ 与 $\fq$ 无关。若 $\chi^M_\fq(n)$ 的首项为 $e\,n^{d}/d!$，称 $e(\fq, M)$ 为\textbf{重数}（multiplicity），并记 $e(A) = e(\fm, A)$。
+\begin{theorem}[维数定理]\label{thm:ch9-dimension-theorem}
+  设 $(A, \fm)$ 为 Noether 局部环，$d(A) = \deg \chi^A_\fm$，$\delta(A)$ 为 $\fm$-准素理想所需生成元个数的最小值。则
+  \[ \dim A = d(A) = \delta(A). \]
+\end{theorem}
+\begin{proof}[证明要点]
+  证明循环不等式 $\delta(A) \ge d(A) \ge \dim A \ge \delta(A)$。(i) 若 $\fq$ 由 $\delta$ 个元素生成，上面已说明 $\deg \chi_\fq \le \delta$。(ii) 对 $d(A)$ 归纳证明 $\dim A \le d(A)$。$d(A) = 0$ 时对大的 $n$ 有 $\fm^n = \fm^{n+1}$，由 Nakayama 引理 $\fm^n = 0$，每个素理想都含 $\fm$，$\dim A = 0$。一般地，给定链 $\fp_0 \subsetneq \fp_1 \subsetneq \cdots \subsetneq \fp_e = \fm$，取 $x \in \fp_1 \setminus \fp_0$，则 $x$ 在 $M = A/\fp_0$ 上不是零因子。由满射 $A \to M$ 得 $d(M) \le d(A)$，其中 $d(M) = \deg \chi^M_\fm$。由 Artin--Rees 引理，存在 $c$ 使 $xM \cap \fm^nM \subseteq x\fm^{n-c}M$，而 $xM \cong M$，故
+  \[ \ell(M/(xM + \fm^nM)) \le \chi^M_\fm(n) - \chi^M_\fm(n - c), \]
+  右端对大的 $n$ 是次数 $d(M) - 1$ 的多项式，从而 $d(A/(\fp_0 + xA)) \le d(A) - 1$。链 $\fp_1 \subsetneq \cdots \subsetneq \fp_e$ 在 $A/(\fp_0 + xA)$ 中给出长为 $e - 1$ 的链，由归纳假设 $e - 1 \le d(A) - 1$。(iii) 由素理想回避逐个选取 $x_1, \dots, x_{\dim A} \in \fm$，使每一步避开所有使维数达到最大的极小素理想，从而 $\dim A/(x_1, \dots, x_i) = \dim A - i$，最后得到由 $\dim A$ 个元素生成的 $\fm$-准素理想。
+\end{proof}
+由此重新得到 $\dim A < \infty$、$\dim A \le \dim_\kappa \fm/\fm^2$ 与高度定理。又因 $A/\fm^n \cong \widehat A/\widehat\fm^n$，$A$ 与其 $\fm$-进完备化有相同的 Hilbert--Samuel 函数，故 $\dim \widehat A = \dim A$。对 $S_0 = k$ 且由有限个 $1$ 次元素生成的分次 $k$-代数 $S$，把定理用于 $S$ 在 $S_+$ 处的局部化可以证明：$\dim S = \deg P_S + 1$，且 $P_S$ 的首项系数乘以 $(\deg P_S)!$ 是 $\Proj S$ 的次数（证明从略）。
+\begin{example}[光滑点、结点与尖点]\label{ex:ch9-multiplicity}
+  (1) $A = k[x_1, \dots, x_n]_{(x)}$：$\ell(A/\fm^s)$ 等于次数小于 $s$ 的单项式个数 $\binom{s+n-1}{n}$，故 $d = n$、$e = 1$，$A$ 是正则局部环。(2) 对 $R = k[x,y]_{(x,y)}$ 与 $0 \neq f \in (x,y)$，设 $f$ 的最低次齐次部分 $f_*$ 的次数为 $e$。$\gr_\fm(R) = k[x,y]$ 是整环，故 $(f)$ 的首项理想由 $f_*$ 生成，$\gr_\fm(R/(f)) \cong k[x,y]/(f_*)$。对结点 $f = y^2 - x^2 - x^3$，$f_* = y^2 - x^2$，故 $B = R/(f)$ 满足 $\dim_k \fm^t B/\fm^{t+1}B = 2$（$t \ge 1$），$\ell(B/\fm^sB) = 2s - 1$，$d = 1$、$e(B) = 2$，而 $\dim_k \fm B/\fm^2B = 2 > 1$：原点是奇点。$\Char k \neq 2$ 时 $f_* = (y - x)(y + x)$，重数 $2$ 对应过原点的两个分支。尖点的情形见习题~9.4。
+\end{example}
+% ============================================================================
+\section{形式化与符号镜像}\label{sec:ch9-mirror}
+% ============================================================================
+\subsection{Lean 4：局部化、Noether 环与 Hilbert 基定理}
+Mathlib 中 \texttt{IsNoetherianRing R} 表示“$R$ 作为自身的模是 Noether 模”，即每个理想有限生成；\texttt{Localization M} 是在子幺半群 \texttt{M} 处的局部化，谓词 \texttt{IsLocalization M S} 则用泛性质刻画“$S$ 是 $R$ 在 $M$ 处的局部化”。Hilbert 基定理以类型类实例的形式出现，因此可由实例推断直接得到。
+\begin{codemirror}[Lean 4：Hilbert 基定理与局部化的泛性质]
+\begin{leancode}
+import Mathlib
+
+-- Hilbert 基定理：Noether 环上的一元多项式环是 Noether 环
+example (R : Type) [CommRing R] [IsNoetherianRing R] :
+    IsNoetherianRing (Polynomial R) := inferInstance
+
+-- 有限多个变量的情形
+example (R : Type) [CommRing R] [IsNoetherianRing R] (n : Nat) :
+    IsNoetherianRing (MvPolynomial (Fin n) R) := inferInstance
+
+-- Noether 环的每个理想有限生成（理想即 R 作为自身模的子模）
+example (R : Type) [CommRing R] [IsNoetherianRing R] (I : Ideal R) :
+    Submodule.FG I := IsNoetherian.noetherian I
+
+-- 泛性质的存在部分：psi 与 iota 的复合等于 f
+example (R S : Type) [CommRing R] [CommRing S] (M : Submonoid R)
+    (f : RingHom R S) (hf : forall y : M, IsUnit (f y)) (r : R) :
+    (IsLocalization.lift hf : RingHom (Localization M) S)
+      (algebraMap R (Localization M) r) = f r :=
+  IsLocalization.lift_eq hf r
+
+-- 泛性质的唯一部分：与 iota 复合相等的两个同态相等
+example (R S : Type) [CommRing R] [CommRing S] (M : Submonoid R)
+    (j k : RingHom (Localization M) S)
+    (h : j.comp (algebraMap R (Localization M))
+      = k.comp (algebraMap R (Localization M))) : j = k :=
+  IsLocalization.ringHom_ext M h
+\end{leancode}
+  前两个 \texttt{example} 陈述 Hilbert 基定理的一元与有限多元形式，证明交给实例推断：Mathlib 把定理~\ref{thm:ch9-hilbert-basis} 注册为多项式环上的 \texttt{IsNoetherianRing} 实例。第三个从 Noether 性取出理想的有限生成性，对应定义~\ref{def:ch9-noetherian} 的条件 (a)。后两个对应命题~\ref{prop:ch9-universal}：\texttt{IsLocalization.lift} 构造 $\psi$，\texttt{lift\_eq} 说明 $\psi \circ \iota = \varphi$，\texttt{ringHom\_ext} 说明与 $\iota$ 复合相同的两个同态相等。这里 \texttt{algebraMap R (Localization M)} 即典范映射 $\iota$。Mathlib 以谓词 \texttt{IsLocalization} 而非具体构造来陈述局部化的性质，任何满足泛性质的环都可以使用同一套引理。
+\end{codemirror}
+\subsection{SymPy：由 Gröbner 基计算 Hilbert 函数}
+设 $I \subseteq S = k[x_1, \dots, x_n]$ 为齐次理想，取定单项式序。不被 Gröbner 基首单项式整除的单项式称为\textbf{标准单项式}（standard monomial），其中 $t$ 次的那些构成 $(S/I)_t$ 的一组 $k$-基（见第~19 章），所以 $S/I$ 与 $S/(\LT(I))$ 的 Hilbert 函数相同，计算化为单项式计数。下面的脚本对两个理想计算 Hilbert 函数，用后段的值插值出 Hilbert 多项式，并按第~\ref{sec:ch9-dimension} 节末尾的结论读出 $\dim S/I = \deg P + 1$ 与次数 $(\deg P)! \cdot \LC(P)$。
+\begin{codemirror}[SymPy：Hilbert 函数、维数与次数]
+\begin{pythoncode}
+from itertools import combinations_with_replacement
+from sympy import symbols, groebner, Poly, interpolate, factorial, expand
+
+def standard_count(lms, nvars, t):
+    # 次数为 t 且不被任何首单项式整除的单项式个数
+    count = 0
+    for c in combinations_with_replacement(range(nvars), t):
+        e = [c.count(i) for i in range(nvars)]
+        if not any(all(e[i] >= m[i] for i in range(nvars)) for m in lms):
+            count += 1
+    return count
+
+def report(name, F, gens, tmax=10):
+    G = groebner(F, *gens, order='grevlex')
+    lms = [Poly(g, *gens).monoms(order='grevlex')[0] for g in G.exprs]
+    hf = [standard_count(lms, len(gens), t) for t in range(tmax + 1)]
+    T = symbols('t')
+    P = expand(interpolate([(t, hf[t]) for t in range(tmax - 3, tmax + 1)], T))
+    d = Poly(P, T).degree()
+    t0 = min(s for s in range(tmax + 1)
+             if all(P.subs(T, u) == hf[u] for u in range(s, tmax + 1)))
+    print(name)
+    print("  leading monomials:", lms)
+    print("  H(t), t=0..10:", hf)
+    print(f"  P(t) = {P} for t >= {t0}; Krull dim = {d + 1}, "
+          f"degree = {Poly(P, T).LC() * factorial(d)}")
+
+x, y, z, w = symbols('x y z w')
+report("k[x,y,z]/(xy, xz)", [x*y, x*z], (x, y, z))
+report("twisted cubic", [x*z - y**2, y*w - z**2, x*w - y*z], (x, y, z, w))
+\end{pythoncode}
+  \textbf{运行结果}：对 $k[x,y,z]/(xy, xz)$，首单项式为 \texttt{(1, 1, 0)} 与 \texttt{(1, 0, 1)}（即 $xy, xz$ 本身），Hilbert 函数为 \texttt{[1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}，输出 \texttt{P(t) = t + 2 for t >= 1; Krull dim = 2, degree = 1}。$t$ 次标准单项式是 $x^t$ 与 $y^bz^c$（$b + c = t$），共 $t + 2$ 个；$H(0) = 1 \neq P(0)$，多项式只在 $t \ge 1$ 时与 Hilbert 函数一致。维数 $2$ 来自平面分支 $x = 0$，次数 $1$ 是该平面的次数；直线分支 $y = z = 0$ 维数较低，只影响常数项。这与例~\ref{ex:ch9-dimension}(2) 的计算一致。对扭三次曲线的理想 $(xz - y^2, yw - z^2, xw - yz)$，grevlex 序下首单项式为 \texttt{(0, 2, 0, 0)}、\texttt{(0, 1, 1, 0)}、\texttt{(0, 0, 2, 0)}，即 $y^2, yz, z^2$，Hilbert 函数为 \texttt{[1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 31]}，输出 \texttt{P(t) = 3*t + 1 for t >= 0; Krull dim = 2, degree = 3}：仿射锥是二维的，射影曲线的次数为 $3$，常数项 $1$ 表明其算术亏格为 $0$。
+\end{codemirror}
+\begin{masterbox}[分类不变量账本与跨章联系]
+  \begin{itemize}[leftmargin=1.4em]
+    \item \textbf{理想的分解}：Noether 环中理想 $I$ 的 $\Ass_A(A/I)$（有限集）与孤立准素分支由 $I$ 唯一确定，嵌入分支不唯一（定理~\ref{thm:ch9-first-uniqueness}、\ref{thm:ch9-second-uniqueness}）。在 Dedekind 整环中非零准素理想是素理想的幂，准素分解成为理想的唯一素分解（见第~11 章）。
+    \item \textbf{局部不变量}：Noether 局部环 $(A, \fm, \kappa)$ 的 $\dim A = d(A) = \delta(A)$、嵌入维数 $\dim_\kappa \fm/\fm^2$、重数 $e(A)$ 与整个 Hilbert--Samuel 多项式，在完备化下不变。$\dim A = \dim_\kappa \fm/\fm^2$ 刻画正则局部环，其同调刻画与深度、Cohen--Macaulay 性质见第~10 章。
+    \item \textbf{整体不变量}：域上有限生成整环的维数等于超越次数，等于 Noether 正规化中多项式环的变量个数，也等于每条极大素理想链的长度；分次代数的 Hilbert 多项式记录维数、次数与算术亏格。
+    \item \textbf{跨章接口}：局部化的泛性质是伴随函子的实例（卷一·第~6 章）；素谱、嵌入点与 Jacobson 性质的几何解释见第~12 章；Hilbert 函数与准素分解的算法基于 Gröbner 基（第~19 章）。正则点处 Krull 维数等于切空间维数 $\dim_\kappa (\fm/\fm^2)^\vee$，与光滑流形的维数概念相对应（卷四·第~1 章）。
+  \end{itemize}
+\end{masterbox}
+% ============================================================================
+\begin{exercises}
+  \item \easy
+    设 $S$ 为 $A$ 的乘法子集，$I$ 为理想。(a) 证明 $S^{-1}\sqrt I = \sqrt{S^{-1}I}$。(b) 由此证明：$A$ 是约化环（无非零幂零元）当且仅当对每个极大理想 $\fm$，$A_\fm$ 是约化环。(c) 说明 $A = k \times k$ 在两个极大理想处的局部化都是域，但 $A$ 不是整环。
+
+  \item \easy
+    设 $A = k[x,y]/(y^2 - x^3)$。(a) 证明 $x \mapsto t^2$、$y \mapsto t^3$ 给出同构 $A \cong k[t^2, t^3] \subseteq k[t]$（提示：$A$ 的元素可唯一地写成 $p(x) + yq(x)$）。(b) 证明 $\Frac(A) = k(t)$，$t$ 在 $A$ 上整，$A$ 的整闭包是 $k[t]$，且 $k[t]$ 作为 $A$-模由 $1, t$ 生成。
+
+  \item \med
+    在 $k[x,y,z]$ 中令 $I = (x, y)(x, z)$，$\fm = (x, y, z)$。证明 $I = (x, y) \cap (x, z) \cap \fm^2$ 是极小准素分解，求 $\Ass(k[x,y,z]/I)$，指出哪个是嵌入素理想，并对每个相伴素理想 $\fp$ 给出 $b$ 使 $(I : b) = \fp$。
+
+  \item \med
+    沿用习题~9.2 的 $A$，令 $\fm = (x, y)$，$R = A_\fm$。(a) 证明 $\dim R = 1$。(b) 证明对 $n \ge 1$ 有 $\dim_k \fm^n/\fm^{n+1} = 2$，从而 $\ell_R(R/\fm^nR) = 2n - 1$，重数 $e(R) = 2$。(c) 说明 $R$ 不是正则局部环；设 $\Char k \neq 2$，与例~\ref{ex:ch9-multiplicity} 中的结点比较：两者的 Hilbert--Samuel 函数相同，但完备化一个是整环，一个不是（参看例~\ref{ex:ch9-node-completion}）。
+
+  \item \hard
+    设 $A$ 为 Noether 整环。证明：$A$ 是唯一分解整环当且仅当 $A$ 的每个高度为 $1$ 的素理想都是主理想。（提示：充分性中，先用主理想的升链条件说明非零非单位元是有限个不可约元之积；再对不可约元 $a$ 取含 $(a)$ 的极小素理想 $\fp$，用 Krull 主理想定理说明 $\htt \fp = 1$，从而 $(a) = \fp$ 是素理想。）
+
+  \item \codeex
+    改写第~\ref{sec:ch9-mirror} 节的脚本，在 $\Q[x,y,z,w]$ 中比较两条射影曲线：两条异面直线 $I_1 = (x,y) \cap (z,w) = (xz, xw, yz, yw)$ 与一条平面二次曲线 $I_2 = (w, xz - y^2)$。(a) 计算两者的 Gröbner 基与 $t \le 12$ 的 Hilbert 函数，拟合 Hilbert 多项式；(b) 验证两者的维数与次数相同，而常数项不同，并用 $P(t) = et + 1 - g$ 解释其中的算术亏格；(c) 记 $S = \Q[x,y,z,w]$，结合定理~\ref{thm:ch9-first-uniqueness} 说明 $I_1$ 没有嵌入素理想，并求 $\Ass(S/I_1)$。
+\end{exercises}

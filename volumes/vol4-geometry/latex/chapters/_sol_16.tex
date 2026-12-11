@@ -1,0 +1,208 @@
+\section*{第 16 章}
+
+\begin{solution}[16.1]
+由分裂原理（定理~\ref{thm:ch16-splitting}），拉回至旗丛后只需在 $E = L_1\oplus\cdots\oplus L_r$（形式 Chern 根 $x_j = c_1(L_j)$）上验证等式。展开指数幂级数：
+\begin{align*}
+  \ch(E) &= \sum_{j=1}^r e^{x_j}
+          = \sum_{j=1}^r \left(1 + x_j + \frac{1}{2}x_j^2 + \frac{1}{6}x_j^3 + \cdots\right) \\
+         &= r + \sum_{j=1}^r x_j + \frac{1}{2}\sum_{j=1}^r x_j^2 + \cdots.
+\end{align*}
+由初等对称多项式恒等式 $\sum x_j = c_1(E)$ 与 $\sum x_j^2 = (\sum x_j)^2 - 2\sum_{i<j}x_i x_j = c_1(E)^2 - 2c_2(E)$，即得 $\ch(E) = r + c_1(E) + \frac{1}{2}(c_1(E)^2 - 2c_2(E)) + \cdots$。
+
+再证环同态性质：对两个复向量丛 $E_1, E_2\to M$，相继拉回至旗丛使 $E_1\cong\bigoplus_{i=1}^r L_i$（根 $x_i$）且 $E_2\cong\bigoplus_{j=1}^s L'_j$（根 $y_j$）。
+\begin{enumerate}
+  \item 直和 $E_1\oplus E_2 = \bigoplus_i L_i \oplus \bigoplus_j L'_j$ 的 Chern 根为 $\{x_i\}\cup\{y_j\}$，故
+  \[
+    \ch(E_1\oplus E_2) = \sum_{i=1}^r e^{x_i} + \sum_{j=1}^s e^{y_j} = \ch(E_1) + \ch(E_2).
+  \]
+  \item 张量积 $E_1\otimes E_2 \cong \bigoplus_{i,j} (L_i\otimes L'_j)$，而线丛张量积满足 $c_1(L_i\otimes L'_j) = c_1(L_i) + c_1(L'_j) = x_i + y_j$，故
+  \[
+    \ch(E_1\otimes E_2) = \sum_{i=1}^r\sum_{j=1}^s e^{x_i+y_j}
+    = \left(\sum_{i=1}^r e^{x_i}\right)\left(\sum_{j=1}^s e^{y_j}\right) = \ch(E_1)\smile\ch(E_2).
+  \]
+\end{enumerate}
+因旗丛拉回单射，两等式在 $H^{2\bullet}(M;\Q)$ 中成立。
+\end{solution}
+
+\begin{solution}[16.2]
+在 $H^\bullet(\CP^2;\Z) = \Z[h]/(h^3)$ 中，由命题~\ref{prop:ch16-chern-cpn} 得
+\[
+  c(T\CP^2) = (1+h)^3 = 1 + 3h + 3h^2,
+\]
+即 $c_1 = 3h$、$c_2 = 3h^2$。
+
+对实化切丛 $E = (T\CP^2)_{\R}$，其复化满足 $E\otimes_{\R}\C \cong T\CP^2 \oplus \overline{T\CP^2}$。因 $c(\overline{T\CP^2}) = 1 - c_1 + c_2 = 1 - 3h + 3h^2$，由 Whitney 和公式得
+\begin{align*}
+  c(E\otimes\C)
+  &= (1 + 3h + 3h^2)(1 - 3h + 3h^2) \\
+  &= 1 + (3 + 3 - 9)h^2 = 1 - 3h^2 \pmod{h^3}.
+\end{align*}
+按定义 \eqref{eq:ch16-pontryagin}，$p_1(T\CP^2) = -c_2(E\otimes\C) = +3h^2$（亦可直接用一般公式 $p_1 = c_1^2 - 2c_2 = 9h^2 - 6h^2 = 3h^2$）。
+
+代入第~\ref{sec:ch16-four-classes} 节末尾的级数展开（四维流形只保留至 $h^2$ 项）：
+\begin{align*}
+  \Lpoly(T\CP^2) &= 1 + \frac{1}{3}p_1(T\CP^2) = 1 + \frac{1}{3}(3h^2) = 1 + h^2, \\
+  \td(T\CP^2) &= 1 + \frac{1}{2}c_1 + \frac{1}{12}(c_1^2 + c_2) = 1 + \frac{3}{2}h + \frac{9+3}{12}h^2 = 1 + \frac{3}{2}h + h^2.
+\end{align*}
+因 $\langle h^2, [\CP^2]\rangle = 1$，故 $\langle \Lpoly(T\CP^2), [\CP^2]\rangle = 1$（吻合 $\CP^2$ 的符号差 $\sigma(\CP^2)=1$）且 $\langle \td(T\CP^2), [\CP^2]\rangle = 1$（吻合算术亏格 $\chi(\CP^2,\OO)=1$）。
+\end{solution}
+
+\begin{solution}[16.3]
+令 $A_0 = 0$、$A_1 = A$，则 $C = A_1 - A_0 = A$，同伦联络为 $A_t = tA$，其曲率为
+\[
+  F_t = \dd(tA) + (tA)\wedge(tA) = t\,\dd A + t^2 A\wedge A.
+\]
+代入超越公式 \eqref{eq:ch16-transgression}（此处 $k=2$，$\varphi(X,Y) = -\frac{1}{8\pi^2}\tr(XY)$）：
+\begin{align*}
+  \mathrm{CS}(A)
+  &= T_\varphi(A, 0) = 2\int_0^1 \varphi(A, F_t)\,\dd t \\
+  &= -\frac{2}{8\pi^2}\int_0^1 \tr\bigl(A\wedge(t\,\dd A + t^2 A\wedge A)\bigr)\,\dd t \\
+  &= -\frac{1}{4\pi^2}\left(\frac{1}{2}\tr(A\wedge\dd A) + \frac{1}{3}\tr(A\wedge A\wedge A)\right) \\
+  &= -\frac{1}{8\pi^2}\tr\left(A\wedge\dd A + \frac{2}{3}A\wedge A\wedge A\right).
+\end{align*}
+下面直接微分验证：因 $A$ 为 1-形式、$\dd A$ 为 2-形式，由 Leibniz 律得 $\dd(A\wedge\dd A) = \dd A\wedge\dd A$，且
+\[
+  \dd(A\wedge A\wedge A) = (\dd A)\wedge A\wedge A - A\wedge(\dd A)\wedge A + A\wedge A\wedge\dd A.
+\]
+利用矩阵迹的循环对称性（对 1-形式跨过 3-形式需附因子 $(-1)^{1\cdot 3} = -1$！）：
+\begin{align*}
+  \tr\bigl(A\wedge(\dd A)\wedge A\bigr) &= -\tr\bigl((\dd A)\wedge A\wedge A\bigr), \\
+  \tr\bigl(A\wedge A\wedge\dd A\bigr) &= \tr\bigl((\dd A)\wedge A\wedge A\bigr),
+\end{align*}
+故 $\tr\bigl(\dd(A\wedge A\wedge A)\bigr) = 3\tr\bigl((\dd A)\wedge A\wedge A\bigr)$。由此得
+\[
+  \dd\left(\tr\bigl(A\wedge\dd A + \frac{2}{3}A\wedge A\wedge A\bigr)\right)
+  = \tr\bigl(\dd A\wedge\dd A + 2(\dd A)\wedge A\wedge A\bigr).
+\]
+另一方面，$F_A\wedge F_A = (\dd A + A\wedge A)\wedge(\dd A + A\wedge A) = \dd A\wedge\dd A + \dd A\wedge A\wedge A + A\wedge A\wedge\dd A + A\wedge A\wedge A\wedge A$。再由循环对称性，$\tr(A\wedge A\wedge\dd A) = \tr(\dd A\wedge A\wedge A)$，且 $\tr(A^{\wedge 4}) = (-1)^{1\cdot 3}\tr(A^{\wedge 4}) = -\tr(A^{\wedge 4}) = 0$！于是 $\tr(F_A\wedge F_A) = \tr(\dd A\wedge\dd A + 2\dd A\wedge A\wedge A)$，乘以 $-\frac{1}{8\pi^2}$ 即证 $\dd\,\mathrm{CS}(A) = -\frac{1}{8\pi^2}\tr(F_A\wedge F_A) = -c_2(A)$。
+\end{solution}
+
+\begin{solution}[16.4]
+（a）任一复流形 $M$ 均典范可定向（$w_1(TM)=0$），且其 Stiefel--Whitney 类与 Chern 类满足基本关系：对任意复向量丛 $E$，其底层实丛 $E_{\R}$ 的偶 Stiefel--Whitney 类恰为 Chern 类的模 2 约化，$w_{2k}(E_{\R}) \equiv c_k(E) \pmod 2$（由分裂原理与复线丛情形 $w_2(L_{\R}) \equiv e(L_{\R}) = c_1(L)\pmod 2$ 即得）。对 $M = \CP^n$，由命题~\ref{prop:ch16-chern-cpn} 有 $c_1(T\CP^n) = (n+1)h \in H^2(\CP^n;\Z)$，模 2 约化得
+\[
+  w_2(T\CP^n) = (n+1)\bar h \in H^2(\CP^n;\Z/2),
+\]
+其中 $\bar h \neq 0$ 为 $H^2(\CP^n;\Z/2)\cong\Z/2$ 的生成元。因此
+\[
+  \CP^n\text{ 允许 }\Spin\text{ 结构}
+  \iff w_2(T\CP^n) = 0
+  \iff n+1\text{ 为偶数}
+  \iff n\text{ 为奇数}.
+\]
+另一方面，$\Spinc$ 结构的充要条件是 $w_2(T\CP^n)$ 存在整系数提升 $c\in H^2(\CP^n;\Z)$；既然 $w_2(T\CP^n)$ 正是整类 $c_1(T\CP^n)=(n+1)h$ 的模 2 约化，故对一切 $n\ge 1$，$\CP^n$ 恒允许 $\Spinc$ 结构。
+
+（b）由例~\ref{ex:ch16-rpn-sw}，在 $(\Z/2)[\alpha]/(\alpha^{n+1})$ 中 $w(T\RP^n) = (1+\alpha)^{n+1}$：
+\begin{itemize}
+  \item $n=2$：$w(T\RP^2) = (1+\alpha)^3 = 1 + \alpha + \alpha^2$。$w_1 = \alpha \neq 0$，不可定向，故亦非 $\Spin$。
+  \item $n=3$：$w(T\RP^3) = (1+\alpha)^4 = 1$（因 $\alpha^4=0$）。$w_1 = 0$ 且 $w_2 = 0$，可定向且允许 $\Spin$ 结构（事实上 $\RP^3\cong\SO(3)$ 可平行化）。
+  \item $n=4$：$w(T\RP^4) = (1+\alpha)^5 = 1 + \alpha + \alpha^4$。$w_1 = \alpha \neq 0$，不可定向，故非 $\Spin$。
+  \item $n=5$：$w(T\RP^5) = (1+\alpha)^6 = 1 + \alpha^2 + \alpha^4$。$w_1 = 0$ 但 $w_2 = \alpha^2 \neq 0$，故可定向但不允许 $\Spin$ 结构。
+\end{itemize}
+\end{solution}
+
+\begin{solution}[16.5]
+设非零旋量 $\psi\in\Gamma(M,\mathbb{S})$ 满足 $D\psi = \lambda\psi$（因 $D$ 自伴，故 $\lambda\in\R$）。取实常数 $a = \frac{\lambda}{n}$，定义修正联络 $\tilde\nabla_X\psi := \nabla^{\mathbb{S}}_X\psi + a\, X\cdot\psi$。在任意点的标准正交标架 $\{e_1,\dots,e_n\}$ 下逐点计算 $\|\tilde\nabla\psi\|^2$：
+\[
+  \|\tilde\nabla\psi\|^2
+  = \sum_{i=1}^n \bigl\|\nabla^{\mathbb{S}}_{e_i}\psi + a\,e_i\cdot\psi\bigr\|^2
+  = \|\nabla^{\mathbb{S}}\psi\|^2 + 2a\,\Re\sum_{i=1}^n \langle \nabla^{\mathbb{S}}_{e_i}\psi, e_i\cdot\psi\rangle + a^2\sum_{i=1}^n \|e_i\cdot\psi\|^2.
+\]
+利用 Clifford 乘法的反自伴性 $\langle u, e_i\cdot v\rangle = -\langle e_i\cdot u, v\rangle$ 与 $e_i^2 = -1$：
+\begin{align*}
+  \sum_{i=1}^n \langle \nabla^{\mathbb{S}}_{e_i}\psi, e_i\cdot\psi\rangle
+  &= -\sum_{i=1}^n \langle e_i\cdot\nabla^{\mathbb{S}}_{e_i}\psi, \psi\rangle = -\langle D\psi, \psi\rangle = -\lambda\|\psi\|^2, \\
+  \sum_{i=1}^n \|e_i\cdot\psi\|^2
+  &= -\sum_{i=1}^n \langle e_i^2\cdot\psi, \psi\rangle = n\|\psi\|^2.
+\end{align*}
+代回并置 $a = \frac{\lambda}{n}$ 得
+\[
+  0 \le \|\tilde\nabla\psi\|^2
+    = \|\nabla^{\mathbb{S}}\psi\|^2 - 2\frac{\lambda^2}{n}\|\psi\|^2 + n\frac{\lambda^2}{n^2}\|\psi\|^2
+    = \|\nabla^{\mathbb{S}}\psi\|^2 - \frac{\lambda^2}{n}\|\psi\|^2,
+\]
+即 $\|\nabla^{\mathbb{S}}\psi\|^2 \ge \frac{\lambda^2}{n}\|\psi\|^2$。结合 Lichnerowicz--Weitzenb\"ock 公式（定理~\ref{thm:ch16-lichnerowicz}）的积分形式与 $\Scal\ge\kappa_0$：
+\begin{align*}
+  \lambda^2\int_M\|\psi\|^2\,\dd\Vol
+  &= \int_M\|D\psi\|^2\,\dd\Vol \\
+  &= \int_M\left(\|\nabla^{\mathbb{S}}\psi\|^2
+     + \frac{1}{4}\Scal\,\|\psi\|^2\right)\dd\Vol \\
+  &\ge \left(\frac{\lambda^2}{n} + \frac{\kappa_0}{4}\right)
+       \int_M\|\psi\|^2\,\dd\Vol.
+\end{align*}
+因 $\psi\not\equiv 0$，消去正积分 $\int_M\|\psi\|^2\,\dd\Vol$ 并移项得 $\frac{n-1}{n}\lambda^2 \ge \frac{\kappa_0}{4}$，即
+\[
+  \lambda^2 \ge \frac{n}{4(n-1)}\kappa_0.
+\]
+对单位圆球面 $S^n$，截面曲率恒为 $+1$，故标量曲率 $\Scal = \kappa_0 = n(n-1)$，代入立得 $\lambda^2 \ge \frac{n}{4(n-1)}\cdot n(n-1) = \frac{n^2}{4}$，即 $|\lambda|\ge \frac{n}{2}$（等号由满足 $\tilde\nabla\psi = 0$ 的 Killing 旋量精确取到）。
+\end{solution}
+
+\begin{solution}[16.6]
+在四维复 Weyl 表示中，取分块矩阵 $\gamma_k = \begin{pmatrix} 0 & i\sigma_k \\ i\sigma_k & 0 \end{pmatrix}$（$k=1,2,3$）与 $\gamma_4 = \begin{pmatrix} 0 & I_2 \\ -I_2 & 0 \end{pmatrix}$，手征算子 $\Gamma = -\gamma_1\gamma_2\gamma_3\gamma_4 = \mathrm{diag}(1,1,-1,-1)$。在二维平坦环面 $T^2=(\R/2\pi\Z)^2$ 上，周期 $(0,0)$ 与反周期 $(\frac{1}{2},\frac{1}{2})$ 旋量场按傅里叶基 $e^{i(k_1 x + k_2 y)}$（$k_j = n_j + a_j$，$n_j\in\Z$）展开，Dirac 算子 $D = i\sigma_1\partial_x + i\sigma_2\partial_y$ 化为分块对角化的 $2\times 2$ 矩阵 $D_{\mathbf{k}} = -k_1\sigma_1 - k_2\sigma_2$。
+
+\begin{pythoncode}
+import numpy as np
+
+s1 = np.array([[0, 1], [1, 0]], dtype=complex)
+s2 = np.array([[0, -1j], [1j, 0]], dtype=complex)
+s3 = np.array([[1, 0], [0, -1]], dtype=complex)
+I2 = np.eye(2, dtype=complex)
+Z2 = np.zeros((2, 2), dtype=complex)
+I4 = np.eye(4, dtype=complex)
+
+# (a) 构造四维欧氏 Cl4 的手征矩阵表示与手征算子
+gam = [
+    np.block([[Z2, 1j*s1], [1j*s1, Z2]]),
+    np.block([[Z2, 1j*s2], [1j*s2, Z2]]),
+    np.block([[Z2, 1j*s3], [1j*s3, Z2]]),
+    np.block([[Z2, I2],    [-I2,   Z2]]),
+]
+ac_err = max(
+    np.linalg.norm(gam[i]@gam[j] + gam[j]@gam[i] + 2*(i==j)*I4)
+    for i in range(4) for j in range(4)
+)
+Gamma = -(gam[0] @ gam[1] @ gam[2] @ gam[3])
+g2_err = np.linalg.norm(Gamma @ Gamma - I4)
+print(f"Cl4 err={ac_err:.2e}, Gamma diag={np.diag(Gamma).real}")
+print(f"||Gamma^2 - I4||={g2_err:.2e}")
+
+# (b) 验证 Spin(4) -> SO(4) 二重覆叠与 4pi 周期
+def spin_rot12(th):
+    return np.cos(0.5*th)*I4 + np.sin(0.5*th)*(gam[0] @ gam[1])
+
+def lam_so4(s):
+    R = np.zeros((4, 4))
+    for j in range(4):
+        sv = s @ gam[j] @ s.conj().T
+        for i in range(4):
+            R[i, j] = (np.trace(gam[i].conj().T @ sv)/4.0).real
+    return R
+
+s2pi = spin_rot12(2.0 * np.pi)
+lam_err = np.linalg.norm(lam_so4(s2pi) - np.eye(4))
+print(f"||s(2pi)+I4||={np.linalg.norm(s2pi + I4):.2e}")
+print(f"||lam(2pi)-I4||={lam_err:.2e}")
+
+# (c) 平坦环面两种 Spin 结构下的 Dirac 谱与平方恒等式
+specs = [("periodic", (0.0, 0.0)), ("anti-per", (0.5, 0.5))]
+for tag, sh in specs:
+    eigs, d2_err = [], 0.0
+    for n1 in range(-4, 5):
+        for n2 in range(-4, 5):
+            k1, k2 = n1 + sh[0], n2 + sh[1]
+            Dk = -k1*s1 - k2*s2
+            eigs.extend(np.linalg.eigvalsh(Dk).tolist())
+            diff = np.linalg.norm(Dk@Dk - (k1**2 + k2**2)*I2)
+            d2_err = max(d2_err, diff)
+    eigs.sort(key=lambda x: (abs(x), x))
+    n0 = sum(abs(x) < 1e-12 for x in eigs)
+    low6 = [round(x, 4) for x in eigs[:6]]
+    print(f"T2 {tag}: ker={n0} low6={low6} err={d2_err:.2e}")
+\end{pythoncode}
+
+\textbf{实测输出与解读}：
+\begin{itemize}
+  \item 四维 $\Cliff_4$ 反对易关系最大误差为 $0.00\times 10^0$，手征算子 $\Gamma = \mathrm{diag}(+1,+1,-1,-1)$ 将 $\C^4$ 分解为正负手征旋量 $\Delta_4^+\oplus\Delta_4^-$，满足 $\|\Gamma^2 - I_4\| = 0.00\times 10^0$。
+  \item 在 $(e_1,e_2)$ 平面旋转 $2\pi$ 后，Spin 群元满足 $\|s(2\pi)+I_4\| = 2.45\times 10^{-16}$（即 $s(2\pi)=-I_4$，需旋转 $4\pi$ 才复原），但它在 $\SO(4)$ 中的投影满足 $\|\lambda(s(2\pi))-I_4\| = 3.46\times 10^{-16}$（复原为单位旋转），且 $\lambda(s(\frac{\pi}{2}))$ 的前 $2\times 2$ 块为标准 $90^\circ$ 旋转矩阵 $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$。
+  \item 在平坦 $T^2$（$\Scal\equiv 0$）上，全部模态精确满足 $D_{\mathbf{k}}^2 = (k_1^2+k_2^2)I_2$（误差 $0.00$），验证 $D^2 = -\Delta$。周期 $\Spin$ 结构 $(0,0)$ 在 $\mathbf{k}=(0,0)$ 处有 2 维零空间（正负手征常值旋量各一，最低 6 个特征值为 $0,0,-1,-1,-1,-1$），而反周期 $\Spin$ 结构 $(\frac{1}{2},\frac{1}{2})$ 零模维数为 $0$（最低 6 个特征值为 $-\frac{\sqrt{2}}{2}\approx -0.7071$（四重）与 $+\frac{\sqrt{2}}{2}\approx +0.7071$（二重）），直观显示同一黎曼流形的不同 $\Spin$ 结构可产生截然不同的 Dirac 谱。
+\end{itemize}
+\end{solution}

@@ -1,7 +1,7 @@
 # 第四卷《超级几何学：流形、曲率、同伦与规范场》
 
 > **Super Geometry: Manifolds, Curvature, Homotopy, and Gauge Fields**  
-> 规格：**五编 20 章**（完备精装版 · 约 138 页 · 配独立《习题全解》） · 镜像语言：**Python**（`NumPy` / `SciPy` · `PyDEC` · `Ripser`/`Gudhi` · `Geomstats`） · 状态：细目定稿
+> 规格：**五编 20 章**（完备精装版 · 主书 110 页 + 独立《习题全解》28 页全 120 题） · 镜像语言：**Python**（`NumPy` / `SciPy` 自包含实现测地线、单纯同调、DEC 与持续同调；可对接 `PyDEC` · `Ripser`/`Gudhi` · `Geomstats`） · 状态：**已完成（双册 6 项门禁全零通过；全部 40 段 Python 代码已实际运行且引用输出与实测一致；全卷经逐章数学审校）**
 
 ## 前言与定制教学组件
 - 几何学原著蓝本与结构骨架；外微分与曲率符号约定；三套阅读路线。

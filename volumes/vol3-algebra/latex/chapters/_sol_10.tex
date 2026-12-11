@@ -1,0 +1,206 @@
+% _sol_10.tex — 第 10 章（同调交换代数：正则序列、深度与 Cohen--Macaulay 环）6 道习题的完整参考解答
+
+\section*{第 10 章}
+
+\begin{solution}[10.1]
+  记 $S = k[x,y,z]$，$\fm = (x,y,z)$，$f_1 = x$，$f_2 = y(1-x)$，$f_3 = z(1-x)$。
+
+  \textbf{(a)} $S$ 是整环且 $f_1 \ne 0$，故 $f_1$ 是 $S$ 上的非零因子。代入 $x = 0$ 给出同构 $S/(x) \cong k[y,z]$，它把 $f_2, f_3$ 分别送到 $y, z$。在整环 $k[y,z]$ 中 $y$ 是非零因子，$k[y,z]/(y) \cong k[z]$ 是整环且 $z \ne 0$；最后 $S/(f_1, f_2, f_3) \cong k[y,z]/(y,z) = k \ne 0$。故 $f_1, f_2, f_3$ 是正则序列。
+
+  对次序 $f_2, f_3, f_1$：$f_2$ 是 $S$ 上的非零因子。在 $A_1 = S/(f_2)$ 中 $f_3 \cdot \bar y = \overline{z \cdot y(1-x)} = 0$，而 $\bar y \ne 0$：若 $y = y(1-x)g$，约去 $y$ 得 $(1-x)g = 1$，但 $1 - x$ 不是 $S$ 的单位。故 $f_3$ 是 $A_1$ 上的零因子，$f_2, f_3, f_1$ 不是正则序列。
+
+  \textbf{(b)} 由命题~\ref{prop:ch10-koszul-basic}(4)，$e_j \mapsto e_{\sigma(j)}$ 给出复形同构 $K_\bullet(f_2, f_3, f_1) \cong K_\bullet(f_1, f_2, f_3)$。由 (a) 与定理~\ref{thm:ch10-regular-acyclic}，后者满足 $H_i = 0$（$i \ge 1$），故前者也满足；特别地两者都有 $H_1 = 0$。
+
+  \textbf{(c)} 记 $R = S_\fm$。局部化是正合函子，故 $R/(f_1, \dots, f_{i-1})R = (S/(f_1, \dots, f_{i-1}))_\fm$，$S$ 上的单射“乘以 $f_i$”局部化后仍是单射；又 $R/(f_1, f_2, f_3)R = k_\fm = k \ne 0$。故 $f_1, f_2, f_3$ 是 $R$ 的正则序列，且三者都在 $\fm R$ 中。由推论~\ref{cor:ch10-permutation}，重排 $f_2, f_3, f_1$ 也是 $R$ 的正则序列。也可直接验证：$1 - x$ 是 $R$ 的单位，$f_2, f_3, f_1$ 与 $y, z, x$ 逐项只差单位因子，生成相同的理想且乘法映射的单射性相同，而 $R/(y) \cong k[x,z]_{(x,z)}$ 与 $R/(y,z) \cong k[x]_{(x)}$ 都是整环，故 $y, z, x$ 是 $R$ 的正则序列。
+
+  \textbf{与定理~\ref{thm:ch10-local-koszul-criterion} 不矛盾的原因。}该定理要求环为 Noether 局部环且诸元素在极大理想中，$S$ 不是局部环。具体看证明中失效的一步：取 $\mathbf x = (f_2, f_3, f_1)$，$\mathbf x' = (f_2, f_3)$。$f_2a + f_3b = 0$ 等价于 $ya + zb = 0$，在唯一因子分解整环 $S$ 中又等价于 $(a, b) \in S\cdot(z, -y)$；而 $d_2(e_1 \wedge e_2) = (-f_3, f_2) = -(1-x)(z, -y)$。故 $H_1(\mathbf x'; S) \cong S/(1-x) \ne 0$。引理~\ref{lem:ch10-koszul-les} 给出正合列 $H_1(\mathbf x'; S) \xrightarrow{\pm x} H_1(\mathbf x'; S) \to H_1(\mathbf x; S) = 0$，即乘以 $x$ 在 $S/(1-x)$ 上满射；事实上 $x$ 在其上作用为恒等。证明中由此推出 $H_1(\mathbf x'; S) = 0$ 需要 Nakayama 引理，即要求 $x$ 属于 Jacobson 根，在 $S$ 中这不成立：$S/(1-x)$ 的支集是平面 $x = 1$，不含 $\fm$。局部化到 $\fm$ 后 $1 - x$ 可逆，$(S/(1-x))_\fm = 0$，障碍消失，与上一段的结论一致。
+\end{solution}
+
+\begin{solution}[10.2]
+  记 $\fm = (x, y)A$，$\kappa = A/\fm = k$，$J = (x^2, xy)A$，$M = A/J$。
+
+  \textbf{(a)} 先证 $\bar x \ne 0$：若 $x = x^2a + xyb$（$a, b \in A$），因 $A$ 是整环可约去 $x$，得 $1 = xa + yb \in \fm$，矛盾。又 $x\bar x = \overline{x^2} = 0$，$y\bar x = \overline{xy} = 0$，故 $\fm\bar x = 0$，$1 \mapsto \bar x$ 给出非零同态 $\kappa \to M$，$\Hom_A(\kappa, M) \ne 0$。由定理~\ref{thm:ch10-depth-ext}，$\Depth M = 0$。等价地，$\fm$ 的每个元素都零化 $\bar x \ne 0$，$\fm$ 中没有 $M$ 上的非零因子。
+
+  \textbf{(b)} 记 $\varphi(a) = (ya, -xa)$，$\psi(a, b) = x^2a + xyb$。则 $\psi\varphi(a) = x^2ya - xyxa = 0$；$\varphi$ 单射，因为 $A$ 是整环且 $y \ne 0$；$\Coker\psi = A/J = M$。在 $A^2$ 处正合：设 $x^2a + xyb = 0$，约去 $x$ 得 $xa = -yb \in yA$。$A/yA \cong k[x]_{(x)}$ 是整环且 $\bar x \ne 0$，故 $a \in yA$，写 $a = yc$，代回并约去 $y$ 得 $b = -xc$，即 $(a, b) = \varphi(c)$。于是该复形是 $M$ 的自由分解。矩阵元素 $x^2, xy, y, -x$ 都在 $\fm$ 中，即 $d(F_i) \subseteq \fm F_{i-1}$，故它是极小自由分解，Betti 数为 $b_0 = 1$，$b_1 = 2$，$b_2 = 1$。
+
+  \textbf{(c)} 由引理~\ref{lem:ch10-minimal-resolution}(3)，$\pd M = \max\{i : b_i \ne 0\} = 2$。$x, y$ 是 $\fm$ 中长度为 $2$ 的正则序列（$A/xA \cong k[y]_{(y)}$ 是整环），而 $\Depth A \le \dim A = 2$（定理~\ref{thm:ch10-depth-dim}），故 $\Depth A = 2$。于是
+  \[
+    \pd M + \Depth M = 2 + 0 = 2 = \Depth A,
+  \]
+  与定理~\ref{thm:ch10-auslander-buchsbaum} 相符。
+
+  求 $\Ass_A M$。$\Ass M$ 中的素理想都含 $\Ann M = J \ni x^2$，从而含 $x$；$A/xA \cong k[y]_{(y)}$ 只有素理想 $0$ 与 $(y)$，故含 $x$ 的素理想只有 $xA$ 与 $\fm$。由 (a)，$\Ann(\bar x)$ 是含 $\fm$ 的真理想，等于 $\fm$，故 $\fm \in \Ass M$。再看 $\bar y$：若 $ay \in J \subseteq xA$，由 $y$ 是整环 $A/xA$ 中的非零元得 $a \in xA$；反之 $a = xa'$ 时 $ay = xya' \in J$。故 $\Ann(\bar y) = xA$ 是素理想，$xA \in \Ass M$。因此
+  \[
+    \Ass_A M = \{(x), (x, y)\},
+  \]
+  对应准素分解 $J = (x) \cap (x^2, y)$（若 $xf \in (x^2, y)$，在 $A/(x^2, y) \cong k[x]/(x^2)$ 中 $x\bar f = 0$ 推出 $f \in (x, y)$，故 $xf \in J$），其中 $\fm$ 是嵌入素理想。由于 $\dim M = \dim A/xA = 1 > 0 = \Depth M$，$M$ 不是 Cohen--Macaulay 模，这与例~\ref{ex:ch10-cm-examples}(3) 一致。
+\end{solution}
+
+\begin{solution}[10.3]
+  记 $B_0 = k[t^2, t^3]$，$C_0 = k[t^3, t^4, t^5]$。$B_0$ 由单项式 $t^{2a+3b}$ 张成，而 $\{2a + 3b : a, b \ge 0\} = \{0\} \cup \{n \ge 2\}$（偶数 $n = 2a$，奇数 $n = 3 + 2a$），故 $B_0$ 以 $t^n$（$n = 0$ 或 $n \ge 2$）为 $k$-基；同理每个 $n \ge 3$ 可写成 $3a$、$4 + 3a$ 或 $5 + 3a$，$C_0$ 以 $t^n$（$n = 0$ 或 $n \ge 3$）为 $k$-基。常数项为零的元素构成极大理想 $\fm_0 = (t^2, t^3) \subseteq B_0$ 与 $\fn_0 = (t^3, t^4, t^5) \subseteq C_0$，商都是 $k$；$B = (B_0)_{\fm_0}$，$C = (C_0)_{\fn_0}$。
+
+  \textbf{(a)} $B_0, C_0$ 是域 $k(t)$ 的子环，为整环；作为有限生成 $k$-代数，它们是 Noether 环；分式域都是 $k(t)$（$t = t^3/t^2 = t^4/t^3$），超越次数为 $1$。由第~9.3 节，有限生成整环的维数等于超越次数，且每个极大理想的高度都等于该维数，故 $\dim B = \htt \fm_0 = 1$，同理 $\dim C = 1$。整环的局部化仍是整环，$B$ 的极大理想中任一非零元都是非零因子，故 $\Depth B \ge 1 = \dim B$；结合定理~\ref{thm:ch10-depth-dim} 得 $\Depth B = \dim B$。所以 $B$ 是一维 Cohen--Macaulay 局部整环，$C$ 同理（这也是例~\ref{ex:ch10-cm-examples}(2) 的特例）。
+
+  考虑满射 $\phi\colon k[x,y] \to B_0$，$x \mapsto t^2$，$y \mapsto t^3$，显然 $y^2 - x^3 \in \Ker\phi$。$y^2 - x^3$ 作为 $y$ 的多项式首项系数为 $1$，用它作带余除法，每个 $f \in k[x,y]$ 模 $y^2 - x^3$ 同余于某个 $g(x) + yh(x)$。$\phi(g + yh) = g(t^2) + t^3h(t^2)$ 中前一项只含 $t$ 的偶次幂，后一项只含奇次幂，故它为零当且仅当 $g = h = 0$。于是 $\Ker\phi = (y^2 - x^3)$，$B_0 \cong k[x,y]/(y^2 - x^3)$，且 $\fm_0$ 对应 $(x, y)$。局部化与取商可交换，得 $B \cong k[x,y]_{(x,y)}/(y^2 - x^3)$。
+
+  \textbf{(b)} 因 $\dim B = 1$ 而 $B/t^2B$ 是有限维的（见下），$t^2$ 构成 $B$ 的参数系；同理 $t^3$ 构成 $C$ 的参数系。
+
+  $t^2B_0$ 以 $t^{n+2}$（$n = 0$ 或 $n \ge 2$）即 $t^2, t^4, t^5, t^6, \dots$ 为基，故 $B_0/t^2B_0$ 以 $1, \bar t^3$ 为 $k$-基，其理想 $\bar\fm = \fm_0/t^2B_0 = k\bar t^3$ 满足 $\bar\fm^2 = 0$（$t^6 \in t^2B_0$）。于是 $B_0/t^2B_0$ 是以 $\bar\fm$ 为唯一极大理想的局部环，$B_0 \setminus \fm_0$ 的元素在其中已是单位，从而 $B/t^2B = (B_0/t^2B_0)_{\fm_0} = B_0/t^2B_0$。$\bar t^2 = 0$，对 $u = a + b\bar t^3$ 有 $\bar t^3 u = a\bar t^3$，故 $\bar\fm u = 0$ 当且仅当 $a = 0$：基座为 $k\bar t^3$，维数为 $1$。
+
+  $t^3C_0$ 以 $t^3, t^6, t^7, t^8, \dots$ 为基，故 $C_0/t^3C_0$ 以 $1, \bar t^4, \bar t^5$ 为基，其理想 $\bar\fn = k\bar t^4 \oplus k\bar t^5$ 中任意两个基元之积的次数 $\ge 8$，落在 $t^3C_0$ 中，故 $\bar\fn^2 = 0$。同上 $C/t^3C = C_0/t^3C_0$。$\bar\fn^2 = 0$ 说明 $\bar\fn$ 含于基座；而 $a \ne 0$ 时 $u = a + b\bar t^4 + c\bar t^5$ 满足 $\bar t^4 u = a\bar t^4 \ne 0$。故基座为 $k\bar t^4 \oplus k\bar t^5$，维数为 $2$。
+
+  \textbf{(c)} 由 (a)，$B, C$ 都是 Cohen--Macaulay 局部环。$B$ 有参数系 $t^2$ 使 $B/t^2B$ 的基座一维，由定理~\ref{thm:ch10-gorenstein-char} 的条件 (iv)，$B$ 是 Gorenstein 环；这与 $B$ 是正则局部环 $k[x,y]_{(x,y)}$ 模去非零元 $y^2 - x^3$ 所得的完全交相符。若 $C$ 是 Gorenstein 环，则由同一条件中的“从而每个”，$C/t^3C$ 的基座应为一维，与 (b) 矛盾；故 $C$ 不是 Gorenstein 环。按习题~10.5(c)，其型为 $r(C) = 2$。
+\end{solution}
+
+\begin{solution}[10.4]
+  记 $I = (f_1, \dots, f_r)$，$d_J = \sum_{j \in J} d_j$。先注意 $d_i \ge 1$：若 $d_i = 0$，则 $f_i$ 是常数；它是非零模 $S/(f_1, \dots, f_{i-1})$ 上的非零因子，故 $f_i \ne 0$ 是单位，于是 $S/(f_1, \dots, f_i) = 0$，与正则序列定义中的条件 (2) 矛盾。
+
+  \textbf{分次 Koszul 复形。}令 $K_i(\mathbf f) = \bigwedge^i S^r$ 的基元 $e_J$（$|J| = i$）的次数为 $d_J$。由定义~\ref{def:ch10-koszul}，$d(g\,e_J) = \sum_a (-1)^{a+1} g f_{j_a}\, e_{J \setminus \{j_a\}}$，而 $\deg(gf_{j_a}) + d_{J \setminus \{j_a\}} = \deg g + d_J$，故 $d$ 保持次数，且作为分次模
+  \[
+    K_i(\mathbf f) \cong \bigoplus_{|J| = i} S(-d_J), \qquad S(-a)_q = S_{q-a}.
+  \]
+  由定理~\ref{thm:ch10-regular-acyclic}，$K_\bullet(\mathbf f)$ 是 $S/I$ 的自由分解。微分保持次数，同调按次数分解，故对每个 $q \ge 0$，次数 $q$ 的分片
+  \[
+    0 \to K_r(\mathbf f)_q \to \cdots \to K_0(\mathbf f)_q \to (S/I)_q \to 0
+  \]
+  是有限维 $k$-线性空间的正合列，其维数的交错和为零：
+  \[
+    \dim_k (S/I)_q = \sum_{i=0}^{r} (-1)^i \sum_{|J| = i} \dim_k S_{q - d_J}.
+  \]
+
+  \textbf{Hilbert 级数。}$\dim_k S_q = \binom{n+q-1}{n-1}$，故 $H_S(t) = \sum_q \dim_k S_q\, t^q = (1-t)^{-n}$，$H_{S(-a)}(t) = t^a(1-t)^{-n}$。对上式乘以 $t^q$ 求和，并展开乘积 $\prod_{j}(1 - t^{d_j}) = \sum_{J} (-1)^{|J|} t^{d_J}$，得
+  \[
+    H_{S/I}(t) = \frac{\sum_{J \subseteq \{1, \dots, r\}} (-1)^{|J|}\, t^{d_J}}{(1-t)^n} = \frac{\prod_{i=1}^r (1 - t^{d_i})}{(1-t)^n}.
+  \]
+
+  \textbf{$r = n$ 的情形。}此时
+  \[
+    H_{S/I}(t) = \prod_{i=1}^n \frac{1 - t^{d_i}}{1 - t} = \prod_{i=1}^n \bigl(1 + t + \cdots + t^{d_i - 1}\bigr)
+  \]
+  是多项式，故 $(S/I)_q = 0$（$q > \sum_i (d_i - 1)$），$S/I$ 是有限维的，且 $\dim_k S/I = \sum_q \dim_k (S/I)_q = H_{S/I}(1) = d_1d_2\cdots d_n$。例如 $f_i = x_i^{d_i}$ 时，$S/I$ 以单项式 $x_1^{a_1}\cdots x_n^{a_n}$（$0 \le a_i < d_i$）为基，个数正是 $d_1\cdots d_n$。
+\end{solution}
+
+\begin{solution}[10.5]
+  先记一个反复使用的事实：对 $a \in A$，第二变元上乘以 $a$ 与第一变元上乘以 $a$ 在 $\Ext^i_A(N, M)$ 上诱导同一映射。事实上，取 $N$ 的投射分解 $P_\bullet$，前者是 $\Hom_A(P_\bullet, M)$ 上的后复合 $a$，由 $A$-线性它等于与链映射 $a\colon P_\bullet \to P_\bullet$ 的前复合，而这个链映射提升了 $a\colon N \to N$，故二者诱导同一映射。特别地，若 $aN = 0$，则 $a$ 提升零映射，与零链映射同伦，故 $a \cdot \Ext^i_A(N, M) = 0$。
+
+  \textbf{(a)} 记 $\bar A = A/xA$，$\bar M = M/xM$。对 $\varphi \in \Hom_A(N, M)$ 有 $x\varphi(n) = \varphi(xn) = 0$，$x$ 是 $M$ 上的非零因子，故 $\varphi = 0$，$\Hom_A(N, M) = 0$。这对一切 $\bar A$-模 $N$ 成立。
+
+  在 $\bar A$-模范畴上令 $T^i(N) = \Ext^{i+1}_A(N, M)$，$U^i(N) = \Ext^i_{\bar A}(N, \bar M)$。$\bar A$-模的短正合列 $0 \to N' \to N \to N'' \to 0$ 也是 $A$-模的短正合列，$\Ext^\bullet_A(-, M)$ 的长正合列中 $\Hom$ 项全为零，于是得到 $0 \to T^0(N'') \to T^0(N) \to T^0(N') \to T^1(N'') \to \cdots$，即 $T^\bullet$ 与 $U^\bullet$ 都是反变上同调 $\delta$-函子。
+
+  \textbf{第一步：$T^0 \cong U^0$。}对 $0 \to M \xrightarrow{x} M \to \bar M \to 0$ 用 $\Hom_A(N, -)$，得正合列
+  \[
+    \begin{aligned}
+      0 = \Hom_A(N, M) &\to \Hom_A(N, \bar M) \\
+      &\to \Ext^1_A(N, M) \xrightarrow{\ x\ } \Ext^1_A(N, M).
+    \end{aligned}
+  \]
+  由开头的事实，$xN = 0$ 使最后一个映射为零，故连接同态给出对 $N$ 自然的同构 $\Hom_{\bar A}(N, \bar M) = \Hom_A(N, \bar M) \cong \Ext^1_A(N, M)$。
+
+  \textbf{第二步：自由 $\bar A$-模上 $T^i = U^i = 0$（$i \ge 1$）。}$x$ 是 $A$ 上的非零因子，$0 \to A \xrightarrow{x} A \to \bar A \to 0$ 是 $\bar A$ 的自由分解，作用 $\Hom_A(-, M)$ 得复形 $M \xrightarrow{x} M$，故 $\Ext^0_A(\bar A, M) = 0$，$\Ext^1_A(\bar A, M) = \bar M$，$\Ext^j_A(\bar A, M) = 0$（$j \ge 2$）。$\Ext$ 把第一变元的直和变为直积，故对自由 $\bar A$-模 $F$ 有 $T^i(F) = \Ext^{i+1}_A(F, M) = 0$（$i \ge 1$）；而 $F$ 是投射 $\bar A$-模，$U^i(F) = 0$（$i \ge 1$）。
+
+  \textbf{第三步：维数移位。}对 $\bar A$-模 $N$ 取 $0 \to K \to F \to N \to 0$，$F$ 为自由 $\bar A$-模。对 $V = T$ 或 $U$，长正合列给出 $V^0(F) \to V^0(K) \to V^1(N) \to 0$，以及 $V^i(N) \cong V^{i-1}(K)$（$i \ge 2$）。由第一步的同构对 $K \to F$ 自然，两个余核同构，$T^1(N) \cong U^1(N)$；再对 $i$ 归纳（对一切 $N$ 同时进行）得 $T^i(N) \cong U^i(N)$，即
+  \[
+    \Ext^{i+1}_A(N, M) \cong \Ext^i_{A/xA}(N, M/xM) \qquad (i \ge 0).
+  \]
+  这正是可消去 $\delta$-函子的泛性质（卷一·第~10 章）的具体形式。
+
+  \textbf{(b)} 对 $r$ 归纳，$r = 0$ 时结论平凡。设 $r \ge 1$，记 $x = x_1$，$M_1 = M/x_1M$，则 $x_2, \dots, x_r \in \Ann N$ 是 $M_1$-正则序列。对 $0 \to M \xrightarrow{x} M \to M_1 \to 0$ 取 $\Ext^\bullet_A(N, -)$ 的长正合列。由开头的事实，$x \in \Ann N$ 在每个 $\Ext^i_A(N, M)$ 上作用为零，于是 $\Hom_A(N, M) \xrightarrow{x} \Hom_A(N, M)$ 既单又为零，$\Hom_A(N, M) = 0$，且长正合列断裂为短正合列
+  \[
+    0 \to \Ext^i_A(N, M) \to \Ext^i_A(N, M_1) \to \Ext^{i+1}_A(N, M) \to 0 \quad (i \ge 0).
+  \]
+  由归纳假设，$\Ext^i_A(N, M_1) = 0$（$i < r - 1$），故 $\Ext^i_A(N, M) = \Ext^{i+1}_A(N, M) = 0$（$i < r - 1$）；连同 $\Hom_A(N, M) = 0$，得 $\Ext^i_A(N, M) = 0$（$i < r$）。取 $i = r - 1$，左端为零，于是
+  \[
+    \Ext^r_A(N, M) \cong \Ext^{r-1}_A(N, M_1) \cong \Hom_A\bigl(N, M/(\mathbf x)M\bigr),
+  \]
+  后一同构是归纳假设，并用到 $M_1/(x_2, \dots, x_r)M_1 = M/(\mathbf x)M$。这里没有用到诸 $x_i$ 是 $A$ 上的非零因子。
+
+  \textbf{(c)} 由定理~\ref{thm:ch10-cm-properties}(2)，参数系 $\mathbf x = x_1, \dots, x_d$ 是 $A$-正则序列，且 $\mathbf x \subseteq \fm = \Ann\kappa$。对 $N = \kappa$、$M = A$ 用 (b)：$\Ext^i_A(\kappa, A) = 0$（$i < d$），且
+  \[
+    \Ext^d_A(\kappa, A) \cong \Hom_A\bigl(\kappa, A/(\mathbf x)\bigr) \cong \bigl(0 :_{A/(\mathbf x)} \fm\bigr),
+  \]
+  后一同构为 $\varphi \mapsto \varphi(1)$。$A/(\mathbf x)$ 是以 $\fm/(\mathbf x)$ 为极大理想的 Artin 局部环，右端正是它的基座。两端都被 $\fm$ 零化，同构是 $\kappa$-线性的，故基座维数等于 $\dim_\kappa \Ext^d_A(\kappa, A) = r(A)$，与参数系的选取无关。这给出定理~\ref{thm:ch10-gorenstein-char} 中 (iii)$\Leftrightarrow$(iv) 所需的同构。
+\end{solution}
+
+\begin{solution}[10.6]
+  脚本沿用第~10.4 节的基（指标子集与单项式）写出各分次片上的微分矩阵，改为四个变量，并用 SymPy 的 \texttt{DomainMatrix} 在 $\Q$ 上精确求秩；除题目要求的两组外，还计算前两个生成元的 Koszul 同调作为对照，并用级数展开复核习题~10.4 的公式。
+\begin{pythoncode}
+from itertools import combinations, combinations_with_replacement
+from sympy import symbols, Poly, QQ, series
+from sympy.polys.matrices import DomainMatrix
+
+X = symbols("x y z w")
+x, y, z, w = X
+T = symbols("T")
+
+
+def mons(t):
+    # 次数为 t 的单项式，记为四元指数向量
+    if t < 0:
+        return []
+    return [tuple(c.count(k) for k in range(4))
+            for c in combinations_with_replacement(range(4), t)]
+
+
+def basis(degs, i, t):
+    # 第 i 项在次数 t 的基：指标子集 J 与单项式 m
+    return [(J, m) for J in combinations(range(len(degs)), i)
+            for m in mons(t - sum(degs[j] for j in J))]
+
+
+def rank_d(P, degs, i, t):
+    # 微分从第 i 项到第 i-1 项在次数 t 的有理矩阵之秩
+    src, tgt = basis(degs, i, t), basis(degs, i - 1, t)
+    if not src or not tgt:
+        return 0
+    row = {b: r for r, b in enumerate(tgt)}
+    M = [[QQ(0)] * len(src) for _ in tgt]
+    for c, (J, m) in enumerate(src):
+        for a, j in enumerate(J):
+            for e, coef in P[j].terms():
+                mm = tuple(u + v for u, v in zip(e, m))
+                M[row[(J[:a] + J[a + 1:], mm)]][c] += QQ((-1) ** a * int(coef))
+    return DomainMatrix(M, (len(tgt), len(src)), QQ).rank()
+
+
+def hdims(fs, t):
+    # 各 Koszul 同调在次数 t 的维数
+    P = [Poly(f, *X) for f in fs]
+    degs = [p.total_degree() for p in P]
+    n = len(fs)
+    rk = [0] + [rank_d(P, degs, i, t) for i in range(1, n + 1)] + [0]
+    return [len(basis(degs, i, t)) - rk[i] - rk[i + 1] for i in range(n + 1)]
+
+
+cubic = (x * z - y**2, x * w - y * z, y * w - z**2)
+cases = [(cubic, "twisted cubic", 7), (cubic[:2], "first two", 7),
+         ((x**2, y**2, z**2, w**2), "squares", 8)]
+for fs, name, tmax in cases:
+    print("Koszul homology of", name, "for t = 0 ..", tmax)
+    table = [hdims(fs, t) for t in range(tmax + 1)]
+    for i in range(len(fs) + 1):
+        print("  dim H" + str(i) + ":", [h[i] for h in table])
+    top = max(i for h in table for i in range(len(h)) if h[i] != 0)
+    print("  max i with Hi != 0 :", top, "  grade read off :", len(fs) - top)
+
+hs = series((1 - T**2)**4 / (1 - T)**4, T, 0, 9).removeO()
+print("formula of exercise 4 :", [hs.coeff(T, t) for t in range(9)])
+\end{pythoncode}
+
+  \textbf{运行结果。}对扭三次曲线的三个生成元，$t = 0, \dots, 7$ 时 $\dim H_0$ 依次为 $1, 4, 7, 10, 13, 16, 19, 22$，$\dim H_1$ 依次为 $0, 0, 0, 2, 5, 8, 11, 14$，$H_2$ 与 $H_3$ 的各次维数全为 $0$，脚本报告最高非零同调次数为 $1$、读出的理想深度为 $2$。对前两个生成元，$\dim H_0$ 依次为 $1, 4, 8, 12, 16, 20, 24, 28$，$H_1 = H_2 = 0$，读出深度 $2$。对 $(x^2, y^2, z^2, w^2)$，$t = 0, \dots, 8$ 时 $\dim H_0$ 依次为 $1, 4, 6, 4, 1, 0, 0, 0, 0$，$H_1, \dots, H_4$ 全为 $0$，读出深度 $4$；级数展开给出的系数列 \texttt{[1, 4, 6, 4, 1, 0, 0, 0, 0]} 与之相同。
+
+  \textbf{(a) 的证明。}记 $f_1 = xz - y^2$，$f_2 = xw - yz$，$f_3 = yw - z^2$，$\fm = (x, y, z, w)$。
+
+  $H_1 \ne 0$ 可以手算确认：它们是矩阵 $\left(\begin{smallmatrix} x & y & z \\ y & z & w \end{smallmatrix}\right)$ 的三个 $2 \times 2$ 子式，把某一行重复一次构成的 $3 \times 3$ 行列式为零，按该行展开得到两个线性关系
+  \[
+    zf_1 - yf_2 + xf_3 = 0, \qquad wf_1 - zf_2 + yf_3 = 0 .
+  \]
+  于是 $(z, -y, x)$ 与 $(w, -z, y)$ 是 $K_1$ 中次数为 $3$ 的循环，且在 $k$ 上线性无关；$K_2$ 由次数为 $4$ 的 $e_i \wedge e_j$ 生成，次数 $3$ 的边缘为零。故 $\dim_k H_1(\mathbf f; S)_3 \ge 2$，与输出中的 $2$ 一致。
+
+  $f_1, f_2$ 是 $I$ 中的正则序列：$f_1$ 作为 $x$ 的一次多项式，系数 $z$ 与 $-y^2$ 互素，故在唯一因子分解整环 $S$ 中不可约，$(f_1)$ 是素理想，$S/(f_1)$ 是整环；$f_1$ 是 $S$ 上的非零因子；$f_2$ 是次数为 $2$ 且不与 $f_1$ 成比例的齐次多项式，$f_2 \notin (f_1)$，故 $f_2$ 是 $S/(f_1)$ 上的非零因子；最后 $f_1, f_2 \in \fm$ 给出 $S/(f_1, f_2) \ne 0$。
+
+  由定理~\ref{thm:ch10-depth-sensitivity}，$\Depth_I S = 3 - h$，$h = \max\{i : H_i(\mathbf f; S) \ne 0\}$。$H_1 \ne 0$ 给出 $h \ge 1$，即 $\Depth_I S \le 2$；长度为 $2$ 的正则序列 $f_1, f_2$ 给出 $\Depth_I S \ge 2$。故 $\Depth_I S = 2$，$h = 1$：$H_2 = H_3 = 0$ 在一切次数成立，而不仅是在计算的范围内。三个生成元在任何次序下都不构成正则序列：否则由命题~\ref{prop:ch10-koszul-basic}(4) 与定理~\ref{thm:ch10-regular-acyclic}，$H_1 = 0$，矛盾（也可由 $\Depth_I S = 2 < 3$ 看出）。
+
+  $I$ 不能由 $2$ 个元素生成：$I$ 由 $2$ 次齐次元生成，$\fm I$ 中非零齐次元的次数 $\ge 3$，故 $(I/\fm I)_2 = I_2 = kf_1 + kf_2 + kf_3$。$f_1, f_2, f_3$ 涉及六个互不相同的单项式 $xz, y^2, xw, yz, yw, z^2$，线性无关，于是 $\dim_k I/\fm I \ge 3$。若 $I = (g_1, g_2)$，则 $\bar g_1, \bar g_2$ 张成 $k$-线性空间 $I/\fm I$，其维数 $\le 2$，矛盾。所以 $I$ 不是由正则序列生成的理想：它至少需要 $3$ 个生成元，而 $I$ 中正则序列的长度至多为 $2$。此外，$x, y, z, w \mapsto s^3, s^2u, su^2, u^3$ 把 $f_1, f_2, f_3$ 都送到零，输出中 $\dim H_0 = 3t + 1$ 在所算范围内与三次曲线齐次坐标环 $k[s^3, s^2u, su^2, u^3]$ 的 Hilbert 函数（$t$ 次部分以 $s^{3t-j}u^j$，$0 \le j \le 3t$ 为基）一致。
+
+  \textbf{(b) 的证明。}记 $x_1, \dots, x_4 = x, y, z, w$。对 $1 \le i \le 4$，$S/(x_1^2, \dots, x_{i-1}^2) \cong k[x_1, \dots, x_{i-1}]/(x_1^2, \dots, x_{i-1}^2) \otimes_k k[x_i, \dots, x_4]$ 是 $k[x_i, \dots, x_4]$ 上以无平方单项式 $x_1^{a_1}\cdots x_{i-1}^{a_{i-1}}$（$a_j \in \{0, 1\}$）为基的自由模，乘以 $x_i^2$ 在整环上的自由模上是单射；又 $S/(x^2, y^2, z^2, w^2) \ne 0$。故 $x^2, y^2, z^2, w^2$ 是正则序列，由定理~\ref{thm:ch10-regular-acyclic}，Koszul 复形在一切次数正合，与输出一致。由习题~10.4，$H_{S/I}(t) = (1 - t^2)^4/(1-t)^4 = (1+t)^4 = 1 + 4t + 6t^2 + 4t^3 + t^4$，系数正是输出中的 $1, 4, 6, 4, 1$；总维数 $16 = 2^4 = d_1d_2d_3d_4$，对应 $16$ 个无平方单项式。
+\end{solution}

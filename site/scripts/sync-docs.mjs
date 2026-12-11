@@ -40,7 +40,7 @@ const VOLUMES = [
     name: '超级代数学',
     subtitle: '对称、分类、几何对偶与算术前沿',
     lang: 'Lean 4 (+ SymPy)',
-    status: '细目定稿 · 六编 20 章'
+    status: '已完成 · 20 章 + 120 题全解'
   },
   {
     key: 'vol4',
@@ -48,8 +48,8 @@ const VOLUMES = [
     num: '第四卷',
     name: '超级几何学',
     subtitle: '流形、曲率、同伦与规范场',
-    lang: 'Python',
-    status: '细目定稿 · 五编 20 章'
+    lang: 'Python (NumPy / SciPy)',
+    status: '已完成 · 20 章 + 120 题全解'
   },
   {
     key: 'vol5',
@@ -443,6 +443,12 @@ hero:
       text: 阅读第二卷《超级分析学》
       link: /vol2/00-preface
     - theme: alt
+      text: 阅读第三卷《超级代数学》
+      link: /vol3/00-preface
+    - theme: alt
+      text: 阅读第四卷《超级几何学》
+      link: /vol4/00-preface
+    - theme: alt
       text: 六卷蓝图与依赖图
       link: /guide/roadmap
     - theme: alt
@@ -459,13 +465,13 @@ features:
     link: /vol2/
     linkText: 进入第二卷
   - title: 第三卷《超级代数学》
-    details: 细目定稿（六编 20 章）。对称、分类、几何对偶与算术前沿：高等与多重线代/Clifford、有限/自由/几何群论与 S_n/模表示、环模/箭图/Stone 对偶与同调、Galois 与实闭域、交换/同调交换代数/数论/仿射与射影概形/平展上同调、李理论/约化代数群与量子群、同伦代数/椭圆曲线/Gröbner 与 Lean 4 架构；Lean 4 / SymPy 镜像。
+    details: 已完成（20 章 + 120 题全解）。对称、分类、几何对偶与算术前沿：高等与多重线代/Clifford、有限/自由/几何群论与 S_n/模表示、环模/箭图/Stone 对偶与同调、Galois 与实闭域、交换/同调交换代数/数论/仿射与射影概形/平展上同调、李理论/约化代数群与量子群、同伦代数/椭圆曲线/Gröbner 与 Lean 4 架构；Lean 4 / SymPy 镜像。
     link: /vol3/
-    linkText: 查看细目与原典
+    linkText: 进入第三卷
   - title: 第四卷《超级几何学》
-    details: 细目定稿（五编 20 章）。流形、曲率、同伦与规范场：光滑流形与 de Rham、Riemann/极小曲面/Ricci-MCF 流/Lorentz/度量几何 CD(K,N)/现代辛拓扑与 Floer、代数拓扑/谱/有理同伦/低维拓扑与纽结、主丛/Yang–Mills/示性类/Spin-Dirac、Hodge/Morse/Kähler-Calabi–Yau/指标定理与计算几何/DEC/TDA；Python 镜像。
+    details: 已完成（20 章 + 120 题全解）。流形、曲率、同伦与规范场：光滑流形与 de Rham、Riemann/极小曲面/Ricci-MCF 流/Lorentz/度量几何 CD(K,N)/现代辛拓扑与 Floer、代数拓扑/谱/有理同伦/低维拓扑与纽结、主丛/Yang–Mills/示性类/Spin-Dirac、Hodge/Morse/Kähler-Calabi–Yau/指标定理与计算几何/DEC/TDA；Python (NumPy / SciPy) 镜像。
     link: /vol4/
-    linkText: 查看细目与原典
+    linkText: 进入第四卷
   - title: 第五卷《超级计算理论》
     details: 细目定稿（六编 20 章）。组合、逻辑、复杂度与现代密码：生成函数与解析组合、极值/概率/加性组合/布尔分析/性质检测/谱图扩图、网络流/拟阵/次模/近似/算法博弈机制设计与分布式共识、一阶逻辑/证明论/SMT/时序逻辑/可计算性、时间空间/描述/电路通信证明/细粒度与 FPT/#P/VP/IP/PCP/量子信息与纠错、NTT/编码/密码基石与 MPC-ZK/LWE 与 FHE；Rust / Python 镜像。
     link: /vol5/

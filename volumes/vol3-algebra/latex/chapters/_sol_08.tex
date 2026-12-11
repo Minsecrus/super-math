@@ -1,0 +1,184 @@
+% _sol_08.tex — 第 8 章《根式可解、Kummer 理论、射有限群与实闭域》全部 6 道习题的参考解答
+\section*{第 8 章}
+
+\begin{solution}[8.1]
+  \textbf{(a)} 因 $|\zeta| = 1$，$\zeta^{-1} = \bar\zeta$，故 $\theta = \zeta + \bar\zeta = 2\cos(2\pi/7)$。把 $1 + \zeta + \cdots + \zeta^6 = 0$ 两边乘以 $\zeta^{-3}$，得
+  \[
+    1 + (\zeta + \zeta^{-1}) + (\zeta^2 + \zeta^{-2}) + (\zeta^3 + \zeta^{-3}) = 0 .
+  \]
+  由 $\theta^2 = \zeta^2 + \zeta^{-2} + 2$ 与 $\theta^3 = \zeta^3 + \zeta^{-3} + 3(\zeta + \zeta^{-1})$ 得 $\zeta^2 + \zeta^{-2} = \theta^2 - 2$，$\zeta^3 + \zeta^{-3} = \theta^3 - 3\theta$，代入即 $h(\theta) = 0$，其中 $h = x^3 + x^2 - 2x - 1$。$h$ 首一且系数为整数，其有理根只能是常数项的因子 $\pm 1$；而 $h(1) = -1$，$h(-1) = 1$。三次多项式若可约必有一次因子，从而有有理根，故 $h$ 在 $\Q$ 上不可约，$[\Q(\theta) : \Q] = 3$。
+
+  正七边形可作图当且仅当 $\zeta$ 可作图（定理~\ref{thm:ch8-gauss-wantzel} 的证明）。若 $\zeta \in \mathcal{C}$，由引理~\ref{lem:ch8-construction-algebra}(1)，$\mathcal C$ 是在复共轭下封闭的子域，故 $\theta = \zeta + \bar\zeta \in \mathcal C$；但由定理~\ref{thm:ch8-constructible}，可作图数的次数是 $2$ 的幂，而 $3$ 不是，矛盾。所以正七边形不能尺规作图，这与定理~\ref{thm:ch8-gauss-wantzel} 一致：$\varphi(7) = 6$ 不是 $2$ 的幂。
+
+  \textbf{(b)} 平移 $x = t - \tfrac13$ 不改变根的两两之差，因而不改变判别式。由 $(t - \tfrac13)^3 = t^3 - t^2 + \tfrac13 t - \tfrac1{27}$ 与 $(t - \tfrac13)^2 = t^2 - \tfrac23 t + \tfrac19$ 得
+  \[
+    h(t - \tfrac13) = t^3 - \tfrac73\, t - \tfrac7{27}.
+  \]
+  按定义~\ref{def:ch8-discriminant} 中 $D(x^3 + px + q) = -4p^3 - 27q^2$，
+  \[
+    D(h) = -4\Bigl(-\frac73\Bigr)^3 - 27\Bigl(\frac7{27}\Bigr)^2 = \frac{1372 - 49}{27} = 49 = 7^2 .
+  \]
+  $h$ 不可约，由例~\ref{ex:ch8-cubics}（即命题~\ref{prop:ch8-disc-alternating} 与命题~\ref{prop:ch8-transitive}），$G_h$ 是 $S_3$ 的传递子群且含于 $A_3$，故 $G_h = A_3 \cong \Z/3$，$h$ 的分裂域就是 $3$ 次域 $\Q(\theta)$。
+
+  与分圆域对照：由第~7.3 节，$a \mapsto \sigma_a$（$\sigma_a(\zeta) = \zeta^a$）给出 $(\Z/7)^\times \cong \Gal(\Q(\zeta)/\Q)$，这是交换群，其子群都正规。由 Galois 基本定理，中间域 $\Q(\theta)$ 是 $\Q$ 的 Galois 扩张，故 $h$ 的根全在 $\Q(\theta)$ 中，$|G_h| = [\Q(\theta) : \Q] = 3$，与“$D(h)$ 是平方”的结论相符。具体地，对 $k = 1, 2, 3$，$\zeta^k$ 也是本原 $7$ 次单位根，同样的计算表明 $\theta_k = \zeta^k + \zeta^{-k} = 2\cos(2\pi k/7)$ 是 $h$ 的根；三者互异，且 $\theta_2 = \theta^2 - 2$，$\theta_3 = \theta^3 - 3\theta$ 都在 $\Q(\theta)$ 中。$\Q(\theta)$ 是复共轭 $\sigma_{-1}$ 的不动域（$\sigma_{-1}$ 固定 $\theta$；$\zeta$ 是 $x^2 - \theta x + 1$ 的根且 $\zeta \notin \R \supseteq \Q(\theta)$，故 $[\Q(\zeta) : \Q(\theta)] = 2$，而 $\langle\sigma_{-1}\rangle$ 的不动域在 $\Q$ 上的次数为 $6/2 = 3$ 且含 $\theta$），故 $G_h \cong (\Z/7)^\times/\{\pm 1\}$。$3$ 是模 $7$ 的原根，$\sigma_3$ 的限制把 $\theta_1 \mapsto \theta_3 \mapsto \theta_9 = \theta_2 \mapsto \theta_6 = \theta_1$，是 $A_3$ 中的 $3$-循环。
+\end{solution}
+
+\begin{solution}[8.2]
+  \textbf{(a)} $d$ 不是有理数的平方：若 $d = (m/n)^2$，$\gcd(m, n) = 1$，则 $n^2 d = m^2$，$n^2 \mid m^2$ 迫使 $n = 1$，$d$ 是平方数，矛盾。故 $x^2 - d$ 在 $\Q$ 上不可约，$L = \Q(\sqrt d)$ 是它的分裂域，$1, \sqrt d$ 为 $\Q$-基，$L/\Q$ 是 $2$ 次循环扩张，$\Gal(L/\Q) = \{1, \sigma\}$，$\sigma(\sqrt d) = -\sqrt d$。对 $\gamma = u + v\sqrt d$，$\Nm_{L/\Q}(\gamma) = \gamma\,\sigma(\gamma) = u^2 - dv^2$。
+
+  由推论~\ref{cor:ch8-hilbert90-cyclic}(1)，$\Nm(\gamma) = 1$ 当且仅当存在 $\beta \in L^\times$ 使 $\gamma = \beta/\sigma(\beta)$。写 $\beta = s + t\sqrt d$，则 $\beta \ne 0$ 即 $(s, t) \ne (0, 0)$，此时 $\sigma(\beta) = s - t\sqrt d \ne 0$。所以 $L$ 中范数为 $1$ 的元素恰为 $(s + t\sqrt d)/(s - t\sqrt d)$，$(s, t) \in \Q^2 \setminus \{(0,0)\}$。两个 $\beta, \beta'$ 给出同一元素，当且仅当 $\beta/\beta'$ 被 $\sigma$ 固定，即 $\beta/\beta' \in \Q^\times$；故 $\beta \mapsto \beta/\sigma(\beta)$ 诱导同构 $L^\times/\Q^\times \cong \Ker(\Nm_{L/\Q})$，参数 $(s, t)$ 只在相差非零有理数倍时给出同一个元素。
+
+  \textbf{(b)} $(x, y) \mapsto x + y\sqrt d$ 是 $\Q^2 \to L$ 的双射，且 $x^2 - dy^2 = \Nm(x + y\sqrt d)$，故 $x^2 - dy^2 = 1$ 的有理解与 $L$ 中范数为 $1$ 的元素一一对应。由 (a)，后者恰为
+  \[
+    \frac{s + t\sqrt d}{s - t\sqrt d} = \frac{(s + t\sqrt d)^2}{s^2 - dt^2} = \frac{s^2 + dt^2}{s^2 - dt^2} + \frac{2st}{s^2 - dt^2}\sqrt d ,
+  \]
+  其中分母 $s^2 - dt^2 = \Nm(s - t\sqrt d) \ne 0$。比较基 $1, \sqrt d$ 下的坐标即得所给公式，它给出全部有理解：例如 $(s, t) = (1, 0)$ 给出 $(1, 0)$，$(s, t) = (0, 1)$ 给出 $(-1, 0)$。当 $s \ne 0$ 时 $x + 1 = 2s^2/(s^2 - dt^2) \ne 0$ 且 $y/(x + 1) = t/s$，即 $(x, y)$ 是曲线与过 $(-1, 0)$、斜率为 $t/s$ 的直线的另一个交点，这正是二次曲线由一个有理点出发的投影参数化。
+
+  取 $d = 2$，$(s, t) = (1, 1)$：$s^2 - 2t^2 = -1$，$x = 3/(-1) = -3$，$y = 2/(-1) = -2$。检验：$(-3)^2 - 2\cdot(-2)^2 = 9 - 8 = 1$。对应的范数 $1$ 元素为 $(1 + \sqrt2)/(1 - \sqrt2) = -(1 + \sqrt2)^2 = -3 - 2\sqrt2$。
+\end{solution}
+
+\begin{solution}[8.3]
+  \textbf{(a)} 每个 $q \in \Q^\times$ 唯一地写成 $q = \pm\prod_p p^{v_p(q)}$，且 $q \in \Q^{\times 2}$ 当且仅当 $q > 0$ 且每个 $v_p(q)$ 为偶数。若 $2^a 3^b 5^c \in \Q^{\times 2}$，$a, b, c \in \{0, 1\}$，则 $a = v_2$、$b = v_3$、$c = v_5$ 都是偶数，故 $a = b = c = 0$。这正是 $2, 3, 5$ 的类在 $\F_2$-向量空间 $\Q^\times/\Q^{\times 2}$ 中线性无关。
+
+  取 $K = \Q$，$n = 2$（$\mu_2 = \{\pm 1\} \subseteq \Q$）。令 $B = \langle 2, 3, 5 \rangle \Q^{\times 2}$，则 $B/\Q^{\times 2} \cong \F_2^3$。$B$ 的元素形如 $2^a3^b5^c r^2$，其平方根为 $\pm\sqrt2^{\,a}\sqrt3^{\,b}\sqrt5^{\,c} r$，故 $\Q(B^{1/2}) = L$。由定理~\ref{thm:ch8-kummer}，$B_L = B$，$[L : \Q] = (B : \Q^{\times 2}) = 8$。
+
+  设 $E \subseteq L$ 是二次子域，则 $E/\Q$ 是群为 $\Z/2$ 的 Galois 扩张，$B_E = \Q^\times \cap E^{\times 2} \subseteq \Q^\times \cap L^{\times 2} = B$，且 $(B_E : \Q^{\times 2}) = 2$。反之，$B$ 中每个满足 $(B' : \Q^{\times 2}) = 2$ 的子群 $B'$ 给出二次域 $\Q(B'^{1/2}) \subseteq \Q(B^{1/2}) = L$。由 Kummer 对应的双射性，$L$ 的二次子域与 $B/\Q^{\times 2} \cong \F_2^3$ 的七个非零元一一对应：
+  \[
+    \Q(\sqrt2),\ \Q(\sqrt3),\ \Q(\sqrt5),\ \Q(\sqrt6),\ \Q(\sqrt{10}),\ \Q(\sqrt{15}),\ \Q(\sqrt{30}).
+  \]
+  这也与 $\Gal(L/\Q) \cong (\Z/2)^3$ 恰有七个指数为 $2$ 的子群相符。
+
+  \textbf{(b)} 若 $\sqrt7 \in L$，则 $7 \in \Q^\times \cap L^{\times 2} = B_L = B$；但 $B$ 中每个元素的 $v_7$ 都是偶数，而 $v_7(7) = 1$，矛盾。故 $\sqrt7 \notin L$，$[L(\sqrt7) : \Q] = 16$。另一方面 $30 = 2 \cdot 3 \cdot 5 \in B$，$\pm\sqrt{30} = \pm\sqrt2\sqrt3\sqrt5 \in L$。
+
+  \textbf{(c)} $K = \Q(\sqrt{-3})$ 含 $\zeta_3 = (-1 + \sqrt{-3})/2$，故 $|\mu_3(K)| = 3$，可用 $n = 3$ 的 Kummer 理论。设 $\Gal(K/\Q) = \{1, \tau\}$，范数 $\Nm(\gamma) = \gamma\,\tau(\gamma)$ 是乘法同态 $K^\times \to \Q^\times$，把 $K^{\times 3}$ 映入 $\Q^{\times 3}$，从而诱导 $\overline{\Nm} : K^\times/K^{\times 3} \to \Q^\times/\Q^{\times 3}$。记 $\iota : \Q^\times/\Q^{\times 3} \to K^\times/K^{\times 3}$ 为包含诱导的同态。对 $q \in \Q^\times$ 有 $\Nm(q) = q^2$，故 $\overline{\Nm} \circ \iota$ 是 $c \mapsto c^2$；$\Q^\times/\Q^{\times 3}$ 的指数为 $3$，$c^2 = c^{-1}$，这是自同构，因此 $\iota$ 是单射。这里用到的是 $[K : \Q] = 2$ 与 $3$ 互素。
+
+  因 $-1 = (-1)^3$，$q \in \Q^{\times 3}$ 当且仅当每个 $v_p(q)$ 被 $3$ 整除；故 $2^a3^b$ 是立方当且仅当 $3 \mid a$ 且 $3 \mid b$，即 $2, 3$ 的类在 $\F_3$-向量空间 $\Q^\times/\Q^{\times 3}$ 中线性无关。由 $\iota$ 单，它们在 $K^\times/K^{\times 3}$ 中仍线性无关：$[2]$ 与 $[3]$ 都是 $3$ 阶元，且 $\langle [2] \rangle \ne \langle [3] \rangle$。又 $[4] = [2]^2$ 与 $[2] = [4]^2$ 生成同一子群。
+
+  对 $a \in K^\times \setminus K^{\times 3}$，令 $B_a = \langle a \rangle K^{\times 3}$。满足 $\alpha^3 = a^j c^3$（$c \in K^\times$）的 $\alpha$ 形如 $\xi\sqrt[3]{a}^{\,j} c$，$\xi \in \mu_3 \subseteq K$，故 $K(B_a^{1/3}) = K(\sqrt[3]a)$，与立方根的选取无关。由 $B_2 = B_4$ 得 $K(\sqrt[3]2) = K(\sqrt[3]4)$（也可直接看出：$\sqrt[3]4 = \xi\sqrt[3]2^{\,2}$，$\sqrt[3]2 = \xi'\sqrt[3]4^{\,2}/2$）；由 $B_2 \ne B_3$ 与定理~\ref{thm:ch8-kummer} 中 $B \mapsto K(B^{1/3})$ 的单射性得 $K(\sqrt[3]2) \ne K(\sqrt[3]3)$。二者都是 $K$ 的 $3$ 次循环扩张，次数为 $(B_a : K^{\times 3}) = 3$。进一步，$\langle 2, 3 \rangle K^{\times 3}/K^{\times 3} \cong \F_3^2$ 有四个一维子空间，对应 $K(\sqrt[3]2, \sqrt[3]3)$（$9$ 次）的四个 $3$ 次子扩张 $K(\sqrt[3]2)$、$K(\sqrt[3]3)$、$K(\sqrt[3]6)$、$K(\sqrt[3]{12})$。
+\end{solution}
+
+\begin{solution}[8.4]
+  记 $\pi_n : \widehat\Z \to \Z/n$ 为投影，$\Z \to \widehat\Z$，$m \mapsto (m \bmod n)_n$ 为自然映射。
+
+  \textbf{准备：$\pi_m$ 满且 $\Ker \pi_m = m\widehat\Z$。}$\pi_m$ 与自然映射的复合是约化 $\Z \to \Z/m$，故 $\pi_m$ 满。显然 $m\widehat\Z \subseteq \Ker\pi_m$。反之设 $x = (x_n) \in \Ker\pi_m$。对每个 $n$，$x_{mn} \bmod m = x_m = 0$；乘以 $m$ 是单射 $\Z/n \to \Z/mn$，像为 $m\Z/mn\Z$，故有唯一的 $z_n \in \Z/n$ 使 $x_{mn} = m z_n$。若 $n \mid n'$，把 $x_{mn'} = m z_{n'}$ 约化到模 $mn$ 得 $x_{mn} = m(z_{n'} \bmod n)$，由唯一性 $z_{n'} \bmod n = z_n$，故 $z = (z_n) \in \widehat\Z$；再约化到模 $n$ 得 $m z_n = x_n$，即 $x = mz$。同样的论证（指标集取 $\{p^k\}$）给出 $\Ker(\Z_p \to \Z/p^k) = p^k\Z_p$。
+
+  \textbf{(a)} 定义 $\Phi : \widehat\Z \to \prod_p \Z_p$，$\Phi(x) = \bigl((x_{p^k})_{k \ge 0}\bigr)_p$；$(x_{p^k})_k$ 的相容性由 $x$ 的相容性继承。各坐标是环同态，故 $\Phi$ 是环同态；$\Phi$ 与投影 $\prod_p \Z_p \to \Z/p^k$ 的复合是 $\pi_{p^k}$，连续，由乘积拓扑与极限拓扑的泛性质 $\Phi$ 连续。对 $n = \prod_p p^{e_p}$，记中国剩余定理同构为 $c_n : \Z/n \to \prod_{p \mid n}\Z/p^{e_p}$，则相容性给出
+  \[
+    c_n(x_n) = (x_n \bmod p^{e_p})_{p \mid n} = (x_{p^{e_p}})_{p \mid n}. \tag{$\ast$}
+  \]
+  \emph{单射}：若 $\Phi(x) = 0$，由 ($\ast$) 每个 $c_n(x_n) = 0$，故 $x = 0$。\emph{满射}：给定 $y = (y^{(p)})_p$，$y^{(p)} = (y^{(p)}_k)_k \in \Z_p$，令 $x_n = c_n^{-1}\bigl((y^{(p)}_{e_p})_{p \mid n}\bigr)$。若 $m = \prod p^{f_p}$ 整除 $n$，则 $x_n \bmod p^{f_p} = y^{(p)}_{e_p} \bmod p^{f_p} = y^{(p)}_{f_p}$，故 $c_m(x_n \bmod m) = c_m(x_m)$，$x_n \bmod m = x_m$。于是 $x \in \widehat\Z$ 且 $x_{p^k} = y^{(p)}_k$，即 $\Phi(x) = y$。最后，$\widehat\Z$ 紧（命题~\ref{prop:ch8-profinite-top}(1)），$\prod_p \Z_p$ Hausdorff，连续双射是同胚。所以 $\Phi$ 是拓扑环同构。
+
+  \textbf{(b)} 按例~\ref{ex:ch8-frobenius} 把 $G = \Gal(\overline\F_q/\F_q)$ 与 $\widehat\Z$ 等同，限制到 $\F_{q^m}$ 对应 $\pi_m$，故 $\Gal(\overline\F_q/\F_{q^m}) = \Ker\pi_m$。$H_\ell$ 是连续投影 $\prod_p \Z_p \to \Z_\ell$ 的核，因而是闭子群，且 $G$ 交换，$H_\ell$ 正规。设 $u \in \overline\F_q$，$\F_q(u) = \F_{q^m}$。$H_\ell$ 固定 $u$ 当且仅当它固定 $\F_q(u)$，即 $\Phi^{-1}(H_\ell) \subseteq \Ker\pi_m$。由 ($\ast$)，对 $y \in \prod_p \Z_p$，$\Phi^{-1}(y) \in \Ker\pi_m$ 当且仅当对每个 $p \mid m$ 有 $y^{(p)}_{v_p(m)} = 0$。若 $m$ 有素因子 $p \ne \ell$，取 $y^{(p)} = 1$、其余分量为 $0$，则 $y \in H_\ell$ 而 $y^{(p)}_{v_p(m)} = 1 \ne 0$；若 $m = \ell^k$，条件只涉及 $y^{(\ell)}_k$，它对 $y \in H_\ell$ 为零。故 $u$ 被 $H_\ell$ 固定当且仅当 $m$ 是 $\ell$ 的幂，即
+  \[
+    \overline\F_q^{\,H_\ell} = \bigcup_{k \ge 0} \F_{q^{\ell^k}}
+  \]
+  （若 $u \in \F_{q^{\ell^k}}$，则 $\F_q(u) = \F_{q^m}$，$m \mid \ell^k$）。由定理~\ref{thm:ch8-infinite-galois}(3)，此域在 $\F_q$ 上的 Galois 群与 $G/H_\ell$ 拓扑同构；投影 $\prod_p \Z_p \to \Z_\ell$ 连续、满、核为 $H_\ell$，诱导的连续双射 $G/H_\ell \to \Z_\ell$ 从紧空间到 Hausdorff 空间，是同胚。故其 Galois 群 $\cong \Z_\ell$。这也可由命题~\ref{prop:ch8-galois-limit} 直接看出：诸 $\F_{q^{\ell^k}}$ 在其有限子扩张中共尾，Galois 群为 $\varprojlim_k \Z/\ell^k = \Z_\ell$。
+
+  \textbf{(c)} 设 $U \subseteq \widehat\Z$ 为开子群。由命题~\ref{prop:ch8-profinite-top}(1)，诸 $\Ker\pi_m = m\widehat\Z$ 构成 $0$ 的邻域基，故有 $m$ 使 $m\widehat\Z \subseteq U$。$\pi_m(U)$ 是循环群 $\Z/m$ 的子群，形如 $d\Z/m\Z$，$d \mid m$；又 $U \supseteq \Ker\pi_m$，故 $U = \pi_m^{-1}(d\Z/m\Z)$。显然 $d\widehat\Z \subseteq \pi_m^{-1}(d\Z/m\Z)$；反之若 $\pi_m(u) = dc \bmod m$，$c \in \Z$，则 $u - dc \in \Ker\pi_m = m\widehat\Z \subseteq d\widehat\Z$，故 $u \in d\widehat\Z$。所以 $U = d\widehat\Z$。反过来 $n\widehat\Z = \Ker\pi_n$ 是开子群，指数为 $|\Z/n| = n$；且 $n\widehat\Z \subseteq m\widehat\Z$ 当且仅当 $m \mid n$（必要性：$\pi_m(n) = n \bmod m = 0$）。
+
+  由定理~\ref{thm:ch8-infinite-galois}(3)，$\overline\F_q$ 中 $\F_q$ 的有限扩张恰是开子群的不动域，即 $n\widehat\Z = \Gal(\overline\F_q/\F_{q^n})$ 的不动域；由该定理 (1)，它就是 $\F_{q^n}$，次数为 $(\widehat\Z : n\widehat\Z) = n$。于是每个次数 $n$ 恰对应一个子域 $\F_{q^n}$，且 $\F_{q^m} \subseteq \F_{q^n}$ 当且仅当 $m \mid n$。
+\end{solution}
+
+\begin{solution}[8.5]
+  对 $j \ge 1$ 记 $G_j = (\Z/p^j)^\times$，$U_j = \{a \in G_j : a \equiv 1 \pmod p\}$ 为约化 $G_j \to G_1 = \F_p^\times$ 的核；$|G_j| = p^{j-1}(p-1)$，$|U_j| = p^{j-1}$。
+
+  \textbf{(a)} 对 $k$ 归纳。$k = 1$ 时两边都是 $1 + p$。设 $(1 + p)^{p^{k-1}} = 1 + p^k w$，$w \in \Z$，$w \equiv 1 \pmod p$。则
+  \[
+    (1 + p^k w)^p = 1 + p^{k+1}w + \sum_{i=2}^{p}\binom{p}{i} p^{ik} w^i .
+  \]
+  $i = 2$ 的项为 $\tfrac{p-1}{2}\,p^{2k+1}w^2$，因 $p$ 为奇数，$\tfrac{p-1}{2}$ 是整数，且 $2k + 1 \ge k + 2$；$3 \le i \le p$ 的项被 $p^{3k}$ 整除，$3k \ge k + 2$。故 $(1 + p)^{p^k} \equiv 1 + p^{k+1}w \equiv 1 + p^{k+1} \pmod{p^{k+2}}$，归纳完成。（$p = 2$ 时 $i = 2$ 的项不被 $p^{2k+1}$ 整除，结论失效：$3^2 = 9 \not\equiv 1 + 4 \pmod 8$。）
+
+  由此，$1 + p \in U_{k+1}$ 满足 $(1 + p)^{p^k} \equiv 1 + p^{k+1} \equiv 1$，而 $(1 + p)^{p^{k-1}} \equiv 1 + p^k \not\equiv 1 \pmod{p^{k+1}}$，故其阶恰为 $p^k = |U_{k+1}|$，$U_{k+1} = \langle 1 + p \rangle$ 是 $p^k$ 阶循环群。于是 $e_j : \Z/p^{j-1} \to U_j$，$a \mapsto (1 + p)^a$ 是同构，且与约化映射相容。$1 + p\Z_p$ 是 $\Z_p^\times = \varprojlim G_j$ 中第一个分量为 $1$ 的元素之集，即 $\varprojlim U_j$；诸 $e_j$ 诱导群同构
+  \[
+    e : \Z_p = \varprojlim_j \Z/p^{j-1} \longrightarrow \varprojlim_j U_j = 1 + p\Z_p, \quad a \mapsto (1+p)^a ,
+  \]
+  它的各分量连续，故 $e$ 连续，由紧到 Hausdorff 是同胚。$\Z$ 在 $\Z_p$ 中稠密（它在每个 $\Z/p^j$ 上满射），故 $e(\Z) = \langle 1 + p \rangle$ 在 $1 + p\Z_p$ 中稠密：$1 + p\Z_p$ 作为拓扑群由 $1 + p$ 生成，且 $1 + p\Z_p \cong \Z_p$。
+
+  \textbf{(b)} 令 $A_j = \{a \in G_j : a^{p-1} = 1\}$。因 $\gcd(p - 1, p^{j-1}) = 1$，取整数 $r, s$ 使 $r(p-1) + sp^{j-1} = 1$，则每个 $g \in G_j$ 写成 $g = g^{r(p-1)} \cdot g^{sp^{j-1}}$。第二个因子的 $p - 1$ 次幂为 $g^{s|G_j|} = 1$，属于 $A_j$；第一个因子的阶整除 $p^{j-1}$，它在 $\F_p^\times$ 中的像的阶同时整除 $p^{j-1}$ 与 $p - 1$，为 $1$，故属于 $U_j$。$A_j \cap U_j$ 中元素的阶同时整除 $p - 1$ 与 $p^{j-1}$，只有 $1$。所以 $G_j = A_j \times U_j$，约化 $G_j \to \F_p^\times$（满、核为 $U_j$）限制为同构 $A_j \cong \F_p^\times$，后者是 $p - 1$ 阶循环群（第~7.3 节）。约化 $G_{j+1} \to G_j$ 把 $A_{j+1}$、$U_{j+1}$ 分别映入 $A_j$、$U_j$，并与到 $\F_p^\times$ 的同构相容，故 $A_{j+1} \to A_j$ 是同构。令 $\mu_{p-1} = \varprojlim A_j$，它同构于 $\F_p^\times \cong \Z/(p-1)$，且恰是 $\Z_p^\times$ 中满足 $x^{p-1} = 1$ 的元素之集。逆向极限与有限积交换，得
+  \[
+    \Z_p^\times = \varprojlim_j (A_j \times U_j) = \mu_{p-1} \times (1 + p\Z_p),
+  \]
+  乘法映射 $\mu_{p-1} \times (1 + p\Z_p) \to \Z_p^\times$ 是连续的双射同态，由紧性是拓扑同构。具体地，$x \in \Z_p^\times$ 的 $\mu_{p-1}$-分量是唯一满足 $\omega \equiv x \pmod p$ 的 $\omega \in \mu_{p-1}$。（也可用 Hensel 引理：$x^{p-1} - 1$ 模 $p$ 有 $p - 1$ 个单根，每个提升为 $\Z_p$ 中的根，见第~11.3 节。）结合 (a)，$\Z_p^\times \cong \Z/(p-1) \times \Z_p$。
+
+  \textbf{(c)} 由例~\ref{ex:ch8-cyclotomic-zp} 的分圆特征标与 (a)(b)，$G = \Gal(\Q(\zeta_{p^\infty})/\Q) \cong \Delta \times \Gamma$（拓扑群同构），$\Delta \cong \Z/(p-1)$，$\Gamma \cong \Z_p$；以下用加法记号。$G$ 交换，每个闭子群都正规。由定理~\ref{thm:ch8-infinite-galois}(3)，满足“$M/\Q$ 是 $p^k$ 次循环扩张”的子域 $M$ 与满足 $G/H \cong \Z/p^k$ 的开子群 $H$ 一一对应。
+
+  \emph{唯一性。}设 $H$ 是子群，$q : G \to G/H \cong \Z/p^k$。$q(\Delta)$ 的阶同时整除 $p - 1$ 与 $p^k$，故 $\Delta \subseteq H$，从而 $H = \Delta \times H'$，$H' = H \cap \Gamma$（对 $(\delta, \gamma) \in H$ 有 $(0, \gamma) = (\delta, \gamma) - (\delta, 0) \in H$）。$q|_\Gamma$ 满，故 $\Gamma/H' \cong \Z/p^k$，于是 $p^k\Gamma \subseteq H'$。由习题~8.4 解答中的准备，$\Gamma/p^k\Gamma \cong \Z_p/p^k\Z_p \cong \Z/p^k$，指数相同迫使 $H' = p^k\Gamma$，即 $H = H_k := \Delta \times p^k\Gamma$。\emph{存在性。}$\Delta$ 有限离散，$p^k\Z_p = \Ker(\Z_p \to \Z/p^k)$ 开，故 $H_k \supseteq \{0\} \times p^k\Gamma$ 是开子群，且 $G/H_k \cong \Gamma/p^k\Gamma \cong \Z/p^k$。所以 $\Q_k = \Q(\zeta_{p^\infty})^{H_k}$ 是唯一的 $p^k$ 次循环子扩张。（$H_k$ 含 $\Gal(\Q(\zeta_{p^\infty})/\Q(\zeta_{p^{k+1}}))$，它对应 $\Ker(\Z_p^\times \to (\Z/p^{k+1})^\times) = e(p^k\Z_p)$，故 $\Q_k \subseteq \Q(\zeta_{p^{k+1}})$。）
+
+  \emph{并。}$H_{k+1} \subseteq H_k$，故 $\Q_k \subseteq \Q_{k+1}$，$\Q_\infty = \bigcup_k \Q_k$ 是域。$\sigma$ 固定 $\Q_\infty$ 当且仅当它固定每个 $\Q_k$，故 $\Gal(\Q(\zeta_{p^\infty})/\Q_\infty) = \bigcap_k H_k = \Delta \times \bigcap_k p^k\Gamma = \Delta$，因为 $\bigcap_k p^k\Z_p = 0$（其元素的每个分量都为零）。由定理~\ref{thm:ch8-infinite-galois}(1)，$\Q_\infty = \Q(\zeta_{p^\infty})^\Delta$；$\Delta$ 闭且正规，由该定理 (3)，$\Gal(\Q_\infty/\Q) \cong G/\Delta \cong \Gamma \cong \Z_p$。
+\end{solution}
+
+\begin{solution}[8.6]
+  脚本如下。(a) 用引理~\ref{lem:ch8-resolvent}(2) 的一般公式计算预解三次式并核对其分解，按定理~\ref{thm:ch8-quartic} 判定群，与 \texttt{galois\_group} 对照，并检验下文证明的 $C_4$ 判据；(b) 对每个 $u$ 列出 $|R_k|$（模 $2^k$ 的根数）与 $R_{17}$ 在 $\Z/2^k$ 中的像的大小；(c) 由 Newton 多面体求单项式基，按系数比较写出 Gram 矩阵。
+\begin{pythoncode}
+from collections import Counter
+from sympy import symbols, Poly, discriminant, sqrt, factor_list, expand, factor
+from sympy import Matrix, integer_nthroot, Point, convex_hull
+from sympy.polys.numberfields.galoisgroups import galois_group
+x, y = symbols('x y')
+
+def is_square(n):
+    return n >= 0 and integer_nthroot(n, 2)[1]
+
+# (a) 双二次多项式：预解三次式、按定理判定的群与内置函数对照
+stat, agree, crit = Counter(), True, True
+for a in range(-5, 6):
+    for b in [v for v in range(-5, 6) if v != 0]:
+        f = x**4 + a*x**2 + b
+        if not Poly(f, x).is_irreducible:
+            continue
+        c3, c2, c1, c0 = 0, a, 0, b
+        g = x**3 - c2*x**2 + (c3*c1 - 4*c0)*x - c3**2*c0 + 4*c2*c0 - c1**2
+        assert expand(g - (x - a)*(x**2 - 4*b)) == 0
+        D = discriminant(f, x)
+        if is_square(b):
+            G = 'V'
+        else:
+            G = 'D4' if len(factor_list(f, extension=sqrt(D))[1]) == 1 else 'C4'
+        stat[G] += 1
+        agree &= (G == galois_group(Poly(f, x), by_name=True)[0].name)
+        crit &= ((G == 'C4') == bool(is_square(b*(a*a - 4*b))))
+print('(a) irreducible:', sum(stat.values()), dict(stat))
+print('    agrees with galois_group:', agree, '| C4 iff b(a^2-4b) square:', crit)
+print('    D(x^4+ax^2+b) =', factor(discriminant(x**4 + symbols('a')*x**2 + symbols('b'), x)))
+
+# (b) x 平方减 u 在模 2 的 k 次方下能提升到第 17 层的根的个数
+N = 16
+for u in [1, 3, 5, 7, 9, 17, 33]:
+    R = {k: [r for r in range(2**k) if (r*r - u) % 2**k == 0] for k in range(1, N + 2)}
+    live = [len({r % 2**k for r in R[N + 1]}) for k in range(1, N + 1)]
+    print('(b) u =', u, 'mod 8 =', u % 8, '| roots:', [len(R[k]) for k in range(1, N + 1)],
+          '| liftable:', live, '| square in Z2:', live[-1] > 0)
+
+# (c) Choi--Lam 多项式：半 Newton 多面体中的格点与被迫的 Gram 矩阵
+S = x**4*y**2 + y**4 + x**2 - 3*x**2*y**2
+exps = Poly(S, x, y).monoms()
+hull = convex_hull(*[Point(e) for e in exps])
+inside = lambda p: hull.encloses_point(p) or any(s.contains(p) for s in hull.sides)
+half = [(i, j) for i in range(5) for j in range(5) if inside(Point(2*i, 2*j))]
+print('(c) vertices of New(S):', [tuple(v) for v in hull.vertices], '| half lattice points:', half)
+m = [x**i * y**j for i, j in half]
+print('    pairwise products distinct:', len({expand(p*q) for p in m for q in m}) == 10)
+Q = Matrix(4, 4, lambda i, j: Poly(S, x, y).coeff_monomial(m[i]*m[j]) / (1 if i == j else 2))
+print('    basis', m, '| Gram diagonal:', Q.is_diagonal(), list(Q.diagonal()))
+print('    m^T Q m == S:', expand((Matrix([m]) * Q * Matrix(m))[0] - S) == 0, '| S(1,1) =', S.subs({x: 1, y: 1}))
+\end{pythoncode}
+  \textbf{运行结果与解读。}
+
+  (a) 输出 \texttt{irreducible: 86 \{'D4': 70, 'V': 12, 'C4': 4\}}，两项检验均为 \texttt{True}，并打印 $D(x^4 + ax^2 + b) = 16b(a^2 - 4b)^2$。理论如下。在引理~\ref{lem:ch8-resolvent}(2) 中取 $(b, c, d, e) = (0, a, 0, b)$ 得
+  \[
+    g = x^3 - ax^2 - 4bx + 4ab = (x - a)(x^2 - 4b),
+  \]
+  故 $a$ 总是 $g$ 的有理根，$g$ 可约，定理~\ref{thm:ch8-quartic} 表中要求 $g$ 不可约的 $S_4$、$A_4$ 两行不会出现。$f$ 不可约且特征为 $0$，故可分，$D(g) = D(f) \ne 0$。$g$ 分裂为一次因子当且仅当 $b \in \Q^{\times 2}$，此时 $G_f = V$（$12$ 例，$b \in \{1, 4\}$，如 $x^4 + 1$）；否则 $g$ 恰有一个有理根，$G_f \in \{D_4, C_4\}$，由 $f$ 在 $\Q(\sqrt D) = \Q(\sqrt b)$ 上是否可约区分。
+
+  脚本检验的判据是：$b$ 非平方时，$G_f = C_4$ 当且仅当 $b(a^2 - 4b) \in \Q^{\times 2}$。证明：设 $r = a^2 - 4b$，$f$ 的根为 $\pm\alpha, \pm\beta$，$\alpha^2, \beta^2 = (-a \pm \sqrt r)/2$，$\alpha^2\beta^2 = b$。$r$ 不是平方，否则 $f$ 在 $\Q$ 上分解为两个二次因子。于是 $\Q(\sqrt r) = \Q(\alpha^2)$ 与 $\Q(\sqrt b) = \Q(\alpha\beta)$ 都是分裂域的二次子域。若 $G_f = C_4$，循环群只有一个指数为 $2$ 的子群，分裂域只有一个二次子域，故 $\Q(\sqrt b) = \Q(\sqrt r)$，由例~\ref{ex:ch8-kummer-q} 即 $br \in \Q^{\times 2}$。反之若 $br \in \Q^{\times 2}$，则 $\Q(\sqrt b) = \Q(\alpha^2)$，而在 $\Q(\alpha^2)$ 上 $f = (x^2 - \alpha^2)(x^2 - \beta^2)$（$\beta^2 = -a - \alpha^2$）可约，由定理~\ref{thm:ch8-quartic}，$G_f = C_4$。在本范围内 $C_4$ 的四例是 $x^4 \pm 4x^2 + 2$ 与 $x^4 \pm 5x^2 + 5$；例如 $b = 2$，$a = 4$ 时 $b(a^2 - 4b) = 16$，这就是例~\ref{ex:ch8-quartics}(5)。
+
+  (b) 对 $u = 1, 9, 17, 33$（均 $\equiv 1 \pmod 8$），根数为 $1, 2, 4, 4, \dots, 4$，能提升的根数为 $1, 2, 2, \dots, 2$，最后一项为 \texttt{True}；对 $u = 3, 7$，根数为 $1, 0, 0, \dots$；对 $u = 5$，根数为 $1, 2, 0, \dots$；三者能提升的根数全为 $0$，最后一项为 \texttt{False}。这与下述证明一致。\emph{必要性}：奇数 $x = 2c + 1$ 满足 $x^2 = 4c(c+1) + 1 \equiv 1 \pmod 8$；若 $u = x^2$，$x \in \Z_2$，则 $x$ 的第一个分量为 $1$，看第三个分量得 $u \equiv 1 \pmod 8$。\emph{充分性}：设 $u \equiv 1 \pmod 8$，$k \ge 3$，$x_k$ 为奇数且 $x_k^2 \equiv u \pmod{2^k}$。由
+  \[
+    (x_k + 2^{k-1})^2 = x_k^2 + 2^k x_k + 2^{2k-2} \equiv x_k^2 + 2^k \pmod{2^{k+1}}
+  \]
+  （$x_k$ 奇，$2k - 2 \ge k + 1$），$x_k$ 与 $x_k + 2^{k-1}$ 中恰有一个是模 $2^{k+1}$ 的根，记为 $x_{k+1}$；从 $x_3 = 1$ 出发得到 $x_{k+1} \equiv x_k \pmod{2^{k-1}}$。令 $s_k = x_{k+1} \bmod 2^k$（$k \ge 3$；$k = 1, 2$ 时取 $s_3$ 的约化），则 $s_{k+1} \equiv x_{k+2} \equiv x_{k+1} \pmod{2^k}$，$(s_k)$ 相容，且 $s_k^2 \equiv u \pmod{2^k}$，定义了 $s \in \Z_2$，$s^2 = u$。计数也可解释：$k \ge 3$ 时两个奇根 $x, x'$ 满足 $2^k \mid (x - x')(x + x')$，两因子之和 $2x \equiv 2 \pmod 4$，其一恰被 $2$ 整除，另一个被 $2^{k-1}$ 整除，故全部根为 $\pm x, \pm x + 2^{k-1}$；它们确是根（$(x + 2^{k-1})^2 \equiv x^2 \pmod{2^k}$），且因 $x \not\equiv -x \pmod 4$ 而互不相同，共 $4$ 个。而 $\Z_2$ 是整环，$y^2 = u$ 在 $\Z_2$ 中只有 $\pm s$ 两个解；相应地 $R_{17} = \{\pm s, \pm s + 2^{16}\} \bmod 2^{17}$，它在 $\Z/2^k$（$k \le 16$）中的像为 $\{\pm s \bmod 2^k\}$，$k \ge 2$ 时恰含 $2$ 个元素，与输出一致。
+
+  (c) 输出 New$(S)$ 的顶点为 $(0,4), (2,0), (4,2)$，$S$ 的第四个指数 $(2,2)$ 是三角形的重心；$\tfrac12\operatorname{New}(S)$ 是以 $(0,2), (1,0), (2,1)$ 为顶点的三角形，由 $y \ge 2 - 2x$、$y \ge x - 1$、$x + 2y \le 4$ 刻画，逐一检查 $[0,2]^2$ 中的九个格点，只有 $(0,2), (1,0), (1,1), (2,1)$ 满足，与输出一致，对应基 $(y^2, x, xy, x^2y)$。十个两两乘积 $y^4, xy^2, xy^3, x^2y^3, x^2, x^2y, x^3y, x^2y^2, x^3y^2, x^4y^2$ 互不相同（\texttt{True}），Gram 矩阵被迫为 $\operatorname{diag}(1, 1, -3, 1)$，且 $\mathbf m^{\mathsf T} Q\,\mathbf m = S$（\texttt{True}），$S(1,1) = 0$。
+
+  结论的证明：对非负数 $x^4y^2, y^4, x^2$ 用算术--几何平均不等式，$x^4y^2 + y^4 + x^2 \ge 3(x^6y^6)^{1/3} = 3x^2y^2$，故 $S$ 在 $\R^2$ 上半正定，在 $(\pm1, \pm1)$ 处取零。若 $S = \sum_i g_i^2$，由引理~\ref{lem:ch8-newton}，每个 $g_i$ 只含 $y^2, x, xy, x^2y$；$x^2y^2$ 只能由 $(xy)^2$ 产生，故 $\sum g_i^2$ 中 $x^2y^2$ 的系数为 $\sum_i c_i^2 \ge 0$（$c_i$ 为 $g_i$ 中 $xy$ 的系数），不等于 $-3$。等价地，由引理~\ref{lem:ch8-gram}，平方和表示要求存在半正定的 Gram 矩阵，而乘积互异使 Gram 矩阵唯一，即上面不半正定的对角阵。所以 $S$ 半正定但不是 $\R[x, y]$ 中的平方和；由定理~\ref{thm:ch8-artin-h17}，它是 $\R(x, y)$ 中的平方和。
+\end{solution}

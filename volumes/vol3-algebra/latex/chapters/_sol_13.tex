@@ -1,0 +1,237 @@
+% _sol_13.tex — 第 13 章《层上同调、平展上同调与代数曲线》全部 6 道习题的参考解答
+\section*{第 13 章}
+
+\begin{solution}[13.1]
+  记 $S = k[x_0, x_1]$，$U_0 = D_+(x_0) = \Spec k[t]$（$t = x_1/x_0$），$U_1 = D_+(x_1) = \Spec k[s]$（$s = x_0/x_1$），$U_{01} = U_0 \cap U_1$。$P = (1:0)$ 是 $U_0$ 中的点 $t = 0$，不在 $U_1$ 中；$Q = (0:1)$ 是 $U_1$ 中的点 $s = 0$，不在 $U_0$ 中。
+
+  \textbf{(a)} 乘以二次齐次多项式 $x_0x_1$ 把 $\OO(-2)$ 的截面映为 $\OO$ 的截面，是 $\OO_{\PP^1}$-模同态；$x_0x_1$ 在 $P, Q$ 处为零，故复合 $\OO(-2) \to \OO \to \kappa(P) \oplus \kappa(Q)$ 为零。层序列的正合性可在开覆盖的每一片上检验。在 $U_0$ 上，$\Gamma(U_0, \OO(-2)) = (S_{x_0})_{-2} = x_0^{-2}k[t]$ 是由 $x_0^{-2}$ 生成的自由 $k[t]$-模，乘法映射为 $x_0^{-2}f(t) \mapsto x_0^{-1}x_1f(t) = tf(t)$；$\kappa(P) \oplus \kappa(Q)$ 限制到 $U_0$ 是 $P$ 处的摩天大楼层，对应 $k[t]$-模 $k[t]/(t)$。于是序列在 $U_0$ 上是 $k[t]$-模正合列
+  \[
+    0 \to k[t] \xrightarrow{\ \cdot t\ } k[t] \xrightarrow{\,f \mapsto f(0)\,} k \to 0
+  \]
+  对应的准凝聚层序列，而 $M \mapsto \widetilde M$ 是正合函子，故在 $U_0$ 上正合。在 $U_1$ 上把 $t$ 换成 $s$、$P$ 换成 $Q$，论证相同。
+
+  \textbf{(b)} 由第~13.1 节对 $\PP^1$ 的计算，$h^0(\OO(d)) = \max(d+1, 0)$，$h^1(\OO(d)) = \max(-d-1, 0)$。层上同调长正合列的前段为
+  \[
+    \begin{aligned}
+      0 &\to H^0(\OO(-2)) \to H^0(\OO) \to H^0(\kappa(P) \oplus \kappa(Q)) \\
+        &\xrightarrow{\ \delta\ } H^1(\OO(-2)) \to H^1(\OO),
+    \end{aligned}
+  \]
+  即 $0 \to 0 \to k \to k^2 \xrightarrow{\delta} k \to 0$。整体截面映射把常数 $c$ 映为 $(c, c)$，像是一维的对角线，故 $k \to k^2$ 不是满射。由正合性，余核 $k^2/\{(c, c)\}$ 经 $\delta$ 同构于 $H^1(\PP^1, \OO(-2)) \cong k$（$\delta$ 满是因为 $H^1(\PP^1, \OO) = 0$）。
+
+  \textbf{(c)} 记 $F'' = \kappa(P) \oplus \kappa(Q)$，则 $F''(U_0) = k$，$F''(U_1) = k$，$F''(U_{01}) = 0$。在 $U_{01}$ 上 $x_0x_1$ 可逆，乘以它是 $\Gamma(U_{01}, \OO(-2)) \to \Gamma(U_{01}, \OO)$ 的同构。结合 (a) 中 $U_0$、$U_1$ 上截面序列的正合性，三个层关于 $\{U_0, U_1\}$ 的 \v{C}ech 复形构成短正合列
+  \[
+    0 \to \check C^\bullet(\OO(-2)) \to \check C^\bullet(\OO) \to \check C^\bullet(F'') \to 0,
+  \]
+  从而有 \v{C}ech 长正合列，连接同态由蛇引理给出。三个层都是准凝聚的，由定理~\ref{thm:ch13-leray}(2)，\v{C}ech 长正合列与 (b) 中的长正合列在自然同构下相容。按蛇引理计算：$(a, b) \in \check C^0(F'') = k \oplus k$ 提升为 $\check C^0(\OO) = k[t] \oplus k[s]$ 中的常数对 $(a, b)$；作 \v{C}ech 微分（定义~\ref{def:ch13-cech}，$d(f, g) = g - f$）得 $b - a \in \Gamma(U_{01}, \OO)$；它在 $\check C^1(F'') = 0$ 中的像为零，在 $\check C^1(\OO(-2))$ 中的唯一原像是 $(b - a)(x_0x_1)^{-1} \in (S_{x_0x_1})_{-2}$。所以
+  \[
+    \delta(a, b) = (b - a)\,[(x_0x_1)^{-1}].
+  \]
+  换一个提升，差属于 $\check C^0(\OO(-2))$ 的像，所得 $1$-上链相差一个上边缘，类不变。满足 $i, j \le -1$、$i + j = -2$ 的 Laurent 单项式 $x_0^ix_1^j$ 只有 $(x_0x_1)^{-1}$，它的类是 $H^1(\PP^1, \OO(-2))$ 的基。故 $\ker\delta = \{(a, a)\}$ 恰为 $H^0(\OO)$ 的像，且 $\delta$ 满，与 (b) 一致。
+\end{solution}
+
+\begin{solution}[13.2]
+  设 $f\colon X \to Y$ 为曲线间的非常值可分态射，$n = \deg f \ge 1$。由第~13.2 节，$\delta_P \ge e_P - 1 \ge 0$，故 $\deg R \ge 0$，Riemann--Hurwitz 公式（定理~\ref{thm:ch13-riemann-hurwitz}）给出
+  \[
+    2g_X - 2 = n(2g_Y - 2) + \deg R \ge n(2g_Y - 2).
+  \]
+
+  \textbf{(a)} 若 $g_X = 2$、$g_Y = 3$，上式给出 $2 \ge 4n \ge 4$，矛盾。一般地，$g_Y \ge 1$ 时上式给出 $2g_X - 2 \ge 2g_Y - 2$：非常值可分态射不会使亏格升高。
+
+  \textbf{(b)} 设 $Y = \PP^1$、$R = 0$，则 $2g_X - 2 = -2n$。由 $g_X \ge 0$ 得 $n \le 1$，故 $n = 1$、$g_X = 0$，$f^*\colon k(\PP^1) \to k(X)$ 是域同构。$f$ 由非常值有理函数 $f^*t$ 给出，是有限态射：对 $\PP^1$ 的仿射开集 $V = \Spec A$，$f^{-1}(V) = \Spec B$，$B$ 是有限 $A$-模，且 $A \subseteq B \subseteq k(X) = \Frac A$。$B$ 在 $A$ 上整，而 $A$ 的局部环都是离散赋值环，$A$ 整闭，所以 $B = A$。$f$ 在每个 $V$ 上是同构，从而是同构。
+
+  \textbf{(c)} 若 $g_X = 0$ 而 $g_Y \ge 1$，上式右边 $\ge 0$，左边为 $-2$，矛盾；故 $g_Y = 0$，再由推论~\ref{cor:ch13-rr-consequences}(3)（$k$ 代数闭，$Y(k) \ne \varnothing$）得 $Y \cong \PP^1$。这是 L\"uroth 定理（可分情形）的几何形式。
+
+  \textbf{(d)} 记目标坐标为 $u$，Frobenius $F$ 满足 $F^*u = t^p$。在闭点上 $F(a) = a^p$，$F(\infty) = \infty$；$k$ 代数闭，$a \mapsto a^p$ 是 $k$ 的双射（单：它是域同态；满：$x^p - a$ 有根），故 $F$ 在闭点上是双射。$\deg F$ 等于 $t^p$ 的极点除子 $p\infty$ 的次数 $p$，所以 $[k(t):k(t^p)] = p > 1$，$F^*$ 不是函数域的同构，$F$ 不是同构。$t$ 在 $k(t^p)$ 上的极小多项式是 $X^p - t^p = (X - t)^p$，有重根，扩张不可分。对任意有理微分 $h\,du$，$F^*(h\,du) = (h \circ F)\,d(t^p) = (h \circ F)\,pt^{p-1}\,dt = 0$。定理~\ref{thm:ch13-riemann-hurwitz} 的证明依赖 $f^*\omega \ne 0$，此处不成立；逐点看，$F^*(u - a^p) = (t - a)^p$，每点 $e = p$，而 $d(F^*t_Q)/dt_P = 0$，$\delta_P$ 无定义。所以 (b) 的论证不适用。
+
+  再取 $f\colon \PP^1 \to \PP^1$，$f^*x = y^p - y$。其极点除子为 $p\infty$，故 $\deg f = p$；$y$ 是 $X^p - X - x \in k(x)[X]$ 的根，该多项式次数为 $p = [k(y):k(x)]$，是极小多项式，其导数为 $-1$，故 $k(y)/k(x)$ 可分。在 $\A^1$ 上，$f^{-1}(\A^1) = \A^1$，对应 $k[x] \to k[y] = k[x][X]/(X^p - X - x)$，导数 $-1$ 可逆，由定义~\ref{def:ch13-smooth-etale} 是标准平展的；逐点地，对 $P\colon y = b$，取 $t_P = y - b$，则 $f^*(x - b^p + b) = t_P^p - t_P$，$d(f^*t_Q)/dt_P = -1$，$\delta_P = 0$。在 $\infty$ 处（$\infty$ 的唯一原像）取 $v = 1/y$、$w = 1/x$：
+  \[
+    f^*w = \frac{v^p}{1 - v^{p-1}}, \qquad \frac{d(f^*w)}{dv} = \frac{-\,v^{2p-2}}{(1 - v^{p-1})^2},
+  \]
+  这里用了特征 $p$ 中 $p = 0$、$p - 1 = -1$。故 $e_\infty = p$，$\delta_\infty = 2p - 2$，分歧除子 $R = (2p - 2)\infty$。验证：$2 \cdot 0 - 2 = p(-2) + (2p - 2)$。由于 $\delta_\infty = 2p - 2 > p - 1 = e_\infty - 1$，这是野分歧。$f$ 在 $\A^1$ 上平展，次数 $p \ge 2$，不是同构；它的分歧全部集中在 $\infty$。所以 (b) 中“分歧除子为零”不能减弱为“在 $\A^1$ 上不分歧”（特征 $0$ 中可以，见第~13.2 节的误区分析）。
+\end{solution}
+
+\begin{solution}[13.3]
+  两种情形下 $\OO$ 都是秩 $2$ 的自由 $\Z$-模，故 $\Spec\OO \to \Spec\Z$ 平坦且有限表现。由定理~\ref{thm:ch13-smooth-criteria}(2)，它在开集 $U$ 上平展当且仅当 $\Omega_{\OO/\Z}|_U = 0$。$\Omega_{\OO/\Z}$ 是凝聚层，与局部化交换（定义~\ref{def:ch13-kahler}），其支集闭，所以“在 $\fP$ 处平展”（在 $\fP$ 的某个开邻域上平展）当且仅当 $(\Omega_{\OO/\Z})_\fP = 0$。又对理想 $I$，$(\OO/I)_\fP = 0$ 当且仅当 $I \not\subseteq \fP$。
+
+  \textbf{(a)} 由命题~\ref{prop:ch13-jacobian}，$\Omega_{\OO/\Z} = \OO\,dT/(2T\,dT) \cong \OO/(2\sqrt d)$。故在 $\fP$ 处平展当且仅当 $2\sqrt d \notin \fP$。$\fP$ 为素理想，$2\sqrt d \in \fP$ 当且仅当 $2 \in \fP$ 或 $\sqrt d \in \fP$，而 $\sqrt d \in \fP \iff d = (\sqrt d)^2 \in \fP$。由 $\fP \cap \Z = (p)$，$2 \in \fP \iff p = 2$，$d \in \fP \iff p \mid d$。所以 $\Spec\OO \to \Spec\Z$ 在 $\fP$ 处平展当且仅当 $p \nmid 2d$。（在零理想处 $\Omega \otimes_\Z \Q = 0$，也平展。）
+
+  \textbf{(b)} $\omega$ 满足首一多项式 $f(T) = T^2 - T - \frac{d-1}{4} \in \Z[T]$。$T \mapsto \omega$ 给出的环同态 $\Z[T]/(f) \to \OO$ 把 $\Z[T]/(f)$ 的 $\Z$-基 $1, T$ 映为 $\OO = \Z \oplus \Z\omega$ 的 $\Z$-基 $1, \omega$，故是同构，$\OO = \Z[T]/(f)$。命题~\ref{prop:ch13-jacobian} 给出 $\Omega_{\OO/\Z} \cong \OO/(f'(\omega)) = \OO/(2\omega - 1) = \OO/(\sqrt d)$。同 (a)，$\sqrt d \in \fP \iff p \mid d$，所以不平展的点恰是 $p \mid d$ 上方的素理想，即分歧素数恰为 $p \mid d$；$d$ 为奇数，$2$ 不分歧。
+
+  \textbf{(c)} 由第~11.1 节，$d \equiv 2, 3 \pmod 4$ 时 $d_K = 4d$，$d \equiv 1 \pmod 4$ 时 $d_K = d$；由第~11.2 节，$p$ 在 $K$ 中分歧当且仅当 $p \mid d_K$。(a) 中 $p \mid 2d \iff p \mid 4d$，(b) 中条件即 $p \mid d$，两种刻画一致。逐点地，由定理~\ref{thm:ch13-smooth-criteria}(2)，在 $\fP$ 处平展当且仅当 $p\OO_\fP = \fP\OO_\fP$（剩余域是有限域，扩张自动可分），即 $e(\fP/p) = 1$；所以 $\Supp\Omega_{\OO/\Z}$ 恰为分歧素理想之集。数量上还有更精确的对应：$\Omega_{\OO/\Z} \cong \OO/(\beta)$，$\beta = 2\sqrt d$ 或 $\sqrt d$，而 $\#\OO/(\beta)$ 等于乘法映射 $m_\beta$ 在 $\Z$-基下行列式的绝对值 $|\Nm(\beta)|$（Smith 标准型，第~5.1 节）：
+  \[
+    |\Nm(2\sqrt d)| = 4|d|, \qquad |\Nm(\sqrt d)| = |d|.
+  \]
+  两者都等于 $|d_K|$，即 $\#\Omega_{\OO/\Z} = |d_K|$。
+\end{solution}
+
+\begin{solution}[13.4]
+  记 $G = \Gal(k^s/k)$。由定理~\ref{thm:ch13-galois-site}(2) 与定理~\ref{thm:ch13-galois-cohomology}，$(\Spec k)_{\et}$ 上的 Abel 群层即离散 $G$-模，平展上同调即 Galois 上同调；$\Gm$ 对应 $(k^s)^\times$，$\mu_n$ 对应 $\mu_n(k^s)$。
+
+  \textbf{(a)} 因 $n \in k^\times$，由命题~\ref{prop:ch13-kummer}，Kummer 列在 $(\Spec k)_{\et}$ 上正合，对应 $G$-模正合列 $1 \to \mu_n(k^s) \to (k^s)^\times \xrightarrow{n} (k^s)^\times \to 1$（对 $a \in (k^s)^\times$，$T^n - a$ 与其导数 $nT^{n-1}$ 无公共根，可分，根在 $k^s$ 中）。由 $H^0(k, \Gm) = ((k^s)^\times)^G = k^\times$，长正合列的前段为
+  \[
+    \begin{aligned}
+      1 &\to \mu_n(k) \to k^\times \xrightarrow{\,a \mapsto a^n\,} k^\times \\
+        &\xrightarrow{\ \delta\ } H^1(k, \mu_n) \to H^1(k, \Gm).
+    \end{aligned}
+  \]
+  由 Hilbert 定理 90（第~8.2 节），$H^1(k, \Gm) = H^1(G, (k^s)^\times) = 0$，故 $\delta$ 诱导同构 $k^\times/k^{\times n} \cong H^1(k, \mu_n)$。按连接同态的构造，$\delta(a)$ 是上闭链 $\sigma \mapsto \sigma(\alpha)/\alpha$ 的类，其中 $\alpha \in k^s$，$\alpha^n = a$。
+
+  \textbf{(b)} $\mu_2(\bar\Q) = \{\pm 1\} \subseteq \Q$，$G_\Q$ 平凡作用，故 $\mu_2 \cong \Z/2$。平凡作用下上闭链就是连续同态，上边缘为零，所以 $H^1(\Q, \Z/2) = \Hom_{\mathrm{cont}}(G_\Q, \Z/2) \cong \Q^\times/\Q^{\times 2}$。由唯一分解，$r \in \Q^\times$ 模平方的类由符号与各 $v_p(r)$ 的奇偶性决定，故每个类恰含一个无平方因子整数 $d$，非零元对应 $d \ne 1$。$d$ 对应 $\chi_d(\sigma) = \sigma(\sqrt d)/\sqrt d$，$\ker\chi_d = \Gal(\bar\Q/\Q(\sqrt d))$；反之非零 $\chi$ 的核是指数 $2$ 的开子群，其不动域是二次域。又 $\Q(\sqrt d) = \Q(\sqrt{d'})$ 当且仅当 $dd' \in \Q^{\times 2}$，即 $d = d'$。于是非零元与二次域一一对应。
+
+  平展覆盖的解释：由定理~\ref{thm:ch13-galois-site}(1)，有限平展 $\Spec A \to \Spec\Q$ 对应有限连续 $G_\Q$-集 $X_A = \Hom_\Q(A, \bar\Q)$，$\# X_A = \dim_\Q A$；$A$ 的域因子对应 $X_A$ 的轨道，故 $\Spec A$ 连通当且仅当 $X_A$ 传递。二元集 $X$ 上的连续作用就是连续同态 $\rho\colon G_\Q \to \operatorname{Sym}(X) \cong \Z/2$（此同构典范），$\operatorname{Sym}(X)$ 交换，故两个二元 $G_\Q$-集同构当且仅当对应的 $\rho$ 相同。因此平展二次覆盖的同构类与 $H^1(\Q, \Z/2)$ 一一对应，连通者恰对应 $\rho \ne 0$。具体地，$\chi_d$ 对应 $\Spec\Q(\sqrt d)$：$\sigma$ 交换两个嵌入 $\sqrt d \mapsto \pm\sqrt d$ 当且仅当 $\chi_d(\sigma) = -1$；零元对应不连通的平凡覆盖 $\Spec(\Q \times \Q) = \Spec\Q \sqcup \Spec\Q$。
+
+  \textbf{(c)} $G = \Gal(\bar\F_q/\F_q) \cong \widehat\Z$ 由 $\varphi(x) = x^q$ 拓扑生成。$x^n - 1$ 在 $\bar\F_q$ 上可分，$M = \mu_n(\bar\F_q)$ 是域的乘法群的 $n$ 阶子群，从而循环。取生成元把 $M$ 写成加法群 $\Z/n$，$\varphi$ 作用为乘 $q$，$\varphi - 1$ 作用为乘 $q - 1$。第一种方法：
+  \[
+    H^1(\F_q, \mu_n) = M/(\varphi - 1)M \cong \frac{\Z/n}{(q-1)(\Z/n)} \cong \Z/\gcd(n, q-1).
+  \]
+  第二种方法：由 (a)，$H^1(\F_q, \mu_n) \cong \F_q^\times/\F_q^{\times n}$。$\F_q^\times \cong \Z/(q-1)$，$n$ 次幂映射的像是 $\gcd(n, q-1)\Z/(q-1)\Z$，商的阶为 $\gcd(n, q-1)$。两种方法都给出 $\#H^1(\F_q, \mu_n) = \gcd(n, q-1)$；特别地 $n \mid q - 1$ 时为 $n$。
+\end{solution}
+
+\begin{solution}[13.5]
+  记 $h = \#\Pic^0(C)$。由定理~\ref{thm:ch13-curve-zeta} 的证明：固定一次除子 $D_1$，$D \mapsto D + nD_1$ 给出 $\Pic^0 \cong \Pic^n$，故每个次数恰有 $h$ 个除子类；类 $[D]$ 中有效除子的个数为 $(q^{\ell(D)} - 1)/(q - 1)$。
+
+  \textbf{(a)} 由命题~\ref{prop:ch13-euler-product}，$Z(T) = \prod_x \sum_{j \ge 0} T^{j\deg x} = \sum_{D \ge 0} T^{\deg D}$，求和过有效除子。按除子类分组得
+  \[
+    Z(T) = \sum_{[D],\ \deg D \ge 0} \frac{q^{\ell(D)} - 1}{q - 1}\, T^{\deg D}.
+  \]
+  若 $g = 0$，一切 $\deg D \ge 0 > 2g - 2$，由推论~\ref{cor:ch13-rr-consequences}(2) 得 $\ell(D) = \deg D + 1$，$Z(T) = h/((1 - T)(1 - qT))$，直接代入即得 $Z(1/(qT)) = qT^2Z(T)$。下设 $g \ge 1$。把 $q^{\ell(D)}$ 项与 $-1$ 项分开，并对 $\deg D \ge 2g - 1$ 用 $\ell(D) = \deg D + 1 - g$，得 $(q - 1)Z(T) = F(T) + G(T)$，其中
+  \[
+    \begin{aligned}
+      F(T) &= \sum_{[D],\ 0 \le \deg D \le 2g-2} q^{\ell(D)}\, T^{\deg D}, \\
+      G(T) &= h\sum_{n \ge 2g-1} q^{n+1-g}T^n - h\sum_{n \ge 0} T^n \\
+           &= h\Bigl(\frac{q^gT^{2g-1}}{1 - qT} - \frac{1}{1 - T}\Bigr).
+    \end{aligned}
+  \]
+  $F$ 是多项式，$G$ 是有理函数，故 $Z \in \Q(T)$，以下代换在 $\Q(T)$ 中进行。典范除子 $K$ 由 $\F_q$ 上的非零有理微分给出，$\deg K = 2g - 2$；$[D] \mapsto [K - D]$ 是次数在 $[0, 2g - 2]$ 中的除子类之集上的对合。由 Riemann--Roch 定理（定理~\ref{thm:ch13-riemann-roch}），$\ell(K - D') = \ell(D') - \deg D' - 1 + g$。在 $F(1/(qT))$ 中令 $D = K - D'$，
+  \[
+    \begin{aligned}
+      F\bigl(\tfrac{1}{qT}\bigr)
+        &= \sum_{[D']} q^{\ell(K - D')}\,(qT)^{-(2g - 2 - \deg D')} \\
+        &= \sum_{[D']} q^{\ell(D') + 1 - g}\,T^{2 - 2g}\,T^{\deg D'}
+         = q^{1-g}T^{2-2g}F(T).
+    \end{aligned}
+  \]
+  对 $G$ 直接计算：
+  \[
+    \begin{aligned}
+      G\bigl(\tfrac{1}{qT}\bigr)
+        &= h\Bigl(\frac{q^{1-g}T^{1-2g}}{1 - T^{-1}} - \frac{1}{1 - (qT)^{-1}}\Bigr) \\
+        &= h\Bigl(\frac{qT}{1 - qT} - \frac{q^{1-g}T^{2-2g}}{1 - T}\Bigr)
+         = q^{1-g}T^{2-2g}G(T).
+    \end{aligned}
+  \]
+  相加得 $Z(1/(qT)) = q^{1-g}T^{2-2g}Z(T)$，对 $g = 0$ 也已验证。于是
+  \[
+    \begin{aligned}
+      P\bigl(\tfrac{1}{qT}\bigr)
+        &= \Bigl(1 - \frac{1}{qT}\Bigr)\Bigl(1 - \frac{1}{T}\Bigr)Z\bigl(\tfrac{1}{qT}\bigr) \\
+        &= \frac{(1 - qT)(1 - T)}{qT^2}\,q^{1-g}T^{2-2g}Z(T) = q^{-g}T^{-2g}P(T),
+    \end{aligned}
+  \]
+  即 $P(T) = q^gT^{2g}P(1/(qT))$。写 $P(T) = \prod_{i=1}^{2g}(1 - \alpha_iT)$，由定理~\ref{thm:ch13-curve-zeta}，$T^{2g}$ 的系数 $\prod_i(-\alpha_i) = q^g$，各 $\alpha_i \ne 0$，从而
+  \[
+    q^gT^{2g}P\bigl(\tfrac{1}{qT}\bigr) = q^g\prod_i\Bigl(T - \frac{\alpha_i}{q}\Bigr) = \prod_i\Bigl(1 - \frac{q}{\alpha_i}T\Bigr).
+  \]
+  所以函数方程等价于：多重集 $\{\alpha_i\}$ 在 $\alpha \mapsto q/\alpha$ 下不变。
+
+  \textbf{(b)} 由定理~\ref{thm:ch13-curve-zeta}，$h = P(1) = \prod_{i=1}^{2g}(1 - \alpha_i)$。由 $|\alpha_i| = \sqrt q$ 与三角不等式，$0 < \sqrt q - 1 \le |1 - \alpha_i| \le \sqrt q + 1$。$h$ 是正整数，$h = \prod_i|1 - \alpha_i|$，逐项相乘得 $(\sqrt q - 1)^{2g} \le h \le (\sqrt q + 1)^{2g}$。
+
+  \textbf{(c)} 设 $E$ 为 $\F_q$ 上的椭圆曲线，$O \in E(\F_q)$ 是一次除子。由推论~\ref{cor:ch13-rr-consequences}(4)（取 $k = \F_q$），$P \mapsto [P - O]$ 是双射 $E(\F_q) \to \Pic^0(E)$，故 $h = \#E(\F_q)$。(b) 取 $g = 1$ 得 $q + 1 - 2\sqrt q \le \#E(\F_q) \le q + 1 + 2\sqrt q$，即 $|\#E(\F_q) - q - 1| \le 2\sqrt q$。也可直接由式~\eqref{eq:ch13-point-count}：$\#E(\F_q) = N_1 = q + 1 - (\alpha_1 + \alpha_2)$，而 $|\alpha_1 + \alpha_2| \le 2\sqrt q$。
+\end{solution}
+
+\begin{solution}[13.6]
+  \textbf{准备。}(a) 由例~\ref{ex:ch13-hyperelliptic}(a)，$d = \deg h$ 为偶数时无穷远片为 $z^2 = u^dh(1/u)$，右边在 $u = 0$ 处取值为首项系数 $c \ne 0$。无穷远点是满足 $z^2 = c$ 的 $(0, z)$，在 $\F_{q^m}$ 中有 $1 + \chi(c)$ 个；仿射部分中每个 $x$ 贡献 $1 + \chi(h(x))$ 个点（$\chi(0) = 0$）。$h = x^6 + x + 1$ 的首项系数为 $1$，故对一切 $m$ 无穷远处有 $2$ 个有理点。$h$ 无重根时 Riemann--Hurwitz 给出 $g = \lceil 6/2 \rceil - 1 = 2$（分支点数 $6 = 2g + 2$）。(b) $3 \nmid 4$，偏导数 $4x^3, 4y^3, 4z^3$ 只在原点同时为零，曲线光滑，由命题~\ref{prop:ch13-plane-genus}，$g = (4-1)(4-2)/2 = 3$。射影点数等于 $\F_{3^m}^3$ 中非零解的个数除以 $3^m - 1$；脚本先统计四次幂的取值分布，再对取值对求和。由 $N_1, \dots, N_g$ 求 $P(T)$ 的方法同第~13.4 节，其余系数由习题~13.5(a) 的函数方程 $a_{2g-i} = q^{g-i}a_i$ 补全。
+\begin{pythoncode}
+from itertools import product
+from sympy import symbols, series, log, exp, expand, Poly, Rational, sqrt, factor, roots
+from sympy.polys.domains import ZZ
+from sympy.polys.galoistools import (gf_add, gf_mul, gf_rem, gf_strip, gf_neg,
+                                     gf_gcd, gf_diff, gf_irreducible_p)
+
+T = symbols('T')
+
+def field(p, m):
+    # 以首一不可约多项式为模构造 p 的 m 次幂元域：返回全部元素与乘法
+    mod = next([1] + list(c) for c in product(range(p), repeat=m)
+               if gf_irreducible_p([1] + list(c), p, ZZ))
+    elems = [gf_strip(list(c)) for c in product(range(p), repeat=m)]
+    return elems, (lambda a, b: gf_rem(gf_mul(a, b, p, ZZ), mod, p, ZZ))
+
+def count_hyper(h, p, m):
+    # y2 = h(x) 的光滑射影模型的点数；偶次时无穷远处有 1 + chi(c) 个点
+    elems, mul = field(p, m)
+    sq = {tuple(mul(y, y)) for y in elems}
+    total = 1 if (len(h) - 1) % 2 else (2 if (h[0] % p,) in sq else 0)
+    for x in elems:
+        v = []
+        for c in h:
+            v = gf_add(mul(v, x), [c % p] if c % p else [], p, ZZ)
+        total += 1 if not v else (2 if tuple(v) in sq else 0)
+    return total
+
+def count_fermat(d, p, m):
+    # x4 + y4 + z4 = 0 型：按 d 次幂的取值分布计数仿射锥上的解，再除以 q - 1
+    elems, mul = field(p, m)
+    cnt = {}
+    for x in elems:
+        v = [1]
+        for _ in range(d):
+            v = mul(v, x)
+        cnt[tuple(v)] = cnt.get(tuple(v), 0) + 1
+    S = sum(ca * cb * cnt.get(tuple(gf_neg(gf_add(list(a), list(b), p, ZZ), p, ZZ)), 0)
+            for a, ca in cnt.items() for b, cb in cnt.items())
+    return (S - 1) // (p**m - 1)
+
+def lpoly(N, q, g):
+    # 由 N1, ..., Ng 读出 a1, ..., ag，再用函数方程补全 P(T)
+    logZ = sum(Rational(N[m - 1], m) * T**m for m in range(1, g + 1))
+    S = expand(series(exp(logZ) * (1 - T) * (1 - q*T), T, 0, g + 1).removeO())
+    a = [S.coeff(T, i) for i in range(g + 1)]
+    a += [q**(j - g) * a[2*g - j] for j in range(g + 1, 2*g + 1)]
+    return sum(a[j] * T**j for j in range(2*g + 1))
+
+def predict(P, q, M):
+    L = expand(series(log(P), T, 0, M + 1).removeO())
+    return [m * L.coeff(T, m) + 1 + q**m for m in range(1, M + 1)]
+
+# (a) y2 = x6 + x + 1 over F7
+h, p = [1, 0, 0, 0, 0, 1, 1], 7
+print("(a) gcd(h, h') =", gf_gcd(h, gf_diff(h, p, ZZ), p, ZZ))
+d = len(h) - 1; g = (d + d % 2) // 2 - 1
+N = [count_hyper(h, p, m) for m in range(1, 5)]
+P = lpoly(N, p, g)
+dev = max(abs(1 / abs(r) - sqrt(p).evalf()) for r in Poly(P, T).nroots())
+print("    genus", g, " N =", N, " P(T) =", P)
+print("    predicted N =", predict(P, p, 4), " P(1) =", P.subs(T, 1),
+      " max dev = %.1e" % dev)
+
+# (b) Fermat quartic x4 + y4 + z4 = 0 over F3
+p, d = 3, 4; g = (d - 1) * (d - 2) // 2
+N = [count_fermat(d, p, m) for m in range(1, 5)]
+P = lpoly(N, p, g)
+print("(b) genus", g, " N =", N, " P(T) =", factor(P))
+print("    predicted N =", predict(P, p, 4), " P(1) =", P.subs(T, 1))
+alpha = {1 / r: k for r, k in roots(Poly(P, T)).items()}
+print("    alpha (mult) =", alpha, " alpha^2 =", {a**2 for a in alpha},
+      " |alpha| =", {abs(a) for a in alpha})
+\end{pythoncode}
+
+  \textbf{运行结果}（SymPy 1.14）：
+\begin{pythoncode}
+(a) gcd(h, h') = [1]
+    genus 2  N = [9, 67, 339, 2443]  P(T) = 49*T**4 + 7*T**3 + 9*T**2 + T + 1
+    predicted N = [9, 67, 339, 2443]  P(1) = 67  max dev = 4.4e-16
+(b) genus 3  N = [4, 28, 28, 28]  P(T) = (3*T**2 + 1)**3
+    predicted N = [4, 28, 28, 28]  P(1) = 64
+    alpha (mult) = {sqrt(3)*I: 3, -sqrt(3)*I: 3}  alpha^2 = {-3}  |alpha| = {sqrt(3)}
+\end{pythoncode}
+
+  \textbf{结果解读。}(a) $\gcd(h, h') = 1$，$h$ 无重根，亏格为 $2$。$N_1 = 9$ 可以手算核对：$x = 0, 2, 5, 6$ 分别贡献 $2, 2, 1, 2$ 个仿射点，再加无穷远处 $2$ 个。由 $N_1 = 9$、$N_2 = 67$ 得 $a_1 = N_1 - q - 1 = 1$，由 $\exp(9T + \tfrac{67}{2}T^2) \equiv 1 + 9T + 74T^2 \pmod{T^3}$，$a_2$ 是 $(1 + 9T + 74T^2)(1 - 8T + 7T^2)$ 的 $T^2$ 系数 $74 - 72 + 7 = 9$，函数方程补出 $a_3 = 7a_1 = 7$、$a_4 = 49$，故
+  \[
+    P(T) = 1 + T + 9T^2 + 7T^3 + 49T^4.
+  \]
+  它预测的 $N_3 = 339$、$N_4 = 2443$ 与在 $\F_{343}$、$\F_{2401}$ 上的穷举一致；$|\alpha_i|$ 与 $\sqrt 7$ 的最大偏差为 $4.4 \times 10^{-16}$（浮点舍入量级）。$P(1) = 67 = \#\Pic^0(C)$，落在习题~13.5(b) 的区间 $[(\sqrt7 - 1)^4, (\sqrt7 + 1)^4] \approx [7.3, 176.7]$ 内。
+
+  (b) $N_1 = 4$ 也可手算：$\F_3^\times$ 中 $x^4 = 1$，$x^4 + y^4 + z^4 = 0$ 要求三个坐标都非零，得 $2^3/2 = 4$ 个射影点。由 $N_1, N_2, N_3$ 定出 $P(T) = (1 + 3T^2)^3$，预测的 $N_4 = 28$ 与在 $\F_{81}$ 上的穷举一致，$P(1) = 64 = \#\Pic^0(C)$。分解形式的含义如下。$P$ 的倒数根是 $\pm\sqrt{-3}$，各重 $3$，$|\alpha| = \sqrt 3$，符合 Riemann 假设。$1 + 3T^2$ 正是 $\F_3$ 上 $N_1 = 4$ 的椭圆曲线（例如 $y^2 = x^3 - x$，其仿射点为 $(0,0), (1,0), (2,0)$）的 $P(T)$，所以 $P(T)$ 是这样一条迹为 $0$ 的椭圆曲线的 $P(T)$ 的立方。由于一切 $\alpha_i^2 = -3$，在 $\F_9$ 上 Frobenius 的六个特征值都等于 $-3$，$N_2 = 9 + 1 + 6 \cdot 3 = 28$ 达到 Hasse--Weil 上界 $q^2 + 1 + 2g\,q$，即该曲线在 $\F_9$ 上是极大曲线（它就是 $x^{q+1} + y^{q+1} + z^{q+1} = 0$，$q = 3$）。在 $\F_{27}$ 上 $\sum\alpha_i^3 = 0$，$N_3 = 28 = 27 + 1$；在 $\F_{81}$ 上 $\alpha_i^4 = 9$，$N_4 = 82 - 54 = 28$ 达到下界。三个相同的点数 $28$ 都由这一分解形式解释。
+\end{solution}

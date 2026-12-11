@@ -1,0 +1,125 @@
+% ============================================================================
+% main.tex — 《超级几何学：流形、曲率、同伦与规范场》瑞士网格双栏版主文档
+% 编译命令：xelatex main.tex && xelatex main.tex
+% ============================================================================
+\ifdefined\catcompact\else\def\catcompact{1}\fi
+\ifnum\catcompact=1
+  \documentclass[UTF8,fontset=none,twocolumn,openany]{ctexbook}
+\else
+  \documentclass[UTF8,fontset=none,oneside,openany,zihao=5]{ctexbook}
+\fi
+
+\input{preamble}
+
+\begin{document}
+
+% ============================================================================
+% 封面页（单栏：瑞士极简黑白几何设计，复用 cover.tex）
+% ============================================================================
+\frontmatter
+\onecolumn
+\input{cover}
+
+% ============================================================================
+% 前言（单栏精读）与双栏紧凑目录
+% ============================================================================
+\clearpage
+\pagestyle{plain}
+\IfFileExists{chapters/00_preface.tex}{\input{chapters/00_preface}}{}
+
+\clearpage
+\makeatletter
+\begin{multicols}{2}[\chapter*{\contentsname}\markboth{\contentsname}{\contentsname}]
+  \small
+  \@starttoc{toc}
+\end{multicols}
+\clearpage
+\makeatother
+
+% ============================================================================
+% 正文部分（8pt 双栏，展开 \mainmatter 避免 \cleardoublepage 空白页）
+% ============================================================================
+\makeatletter
+\ifnum\catcompact=1
+  \twocolumn
+\else
+  \onecolumn
+\fi
+\@mainmattertrue
+\pagenumbering{arabic}
+\makeatother
+\pagestyle{fancy}
+
+% --- 第一编（第 1--3 章） ---
+\IfFileExists{chapters/01_smooth_manifolds_transversality.tex}{%
+\partpage{光滑流形、外微积分与 de Rham 理论}{%
+  几何学在不依赖环境空间坐标的前提下研究局部欧氏的弯曲空间。本编从光滑图卡、单位分解、切丛与横截性出发，证明 Sard 定理、Brouwer 映射度与 Poincar\'e--Hopf 指标定理；随后建立向量场流、Lie 括号、Lie 导数与 Frobenius 可积性定理；最后引入外微分形式、流形定向与广义 Stokes 定理，并以 de Rham 上同调刻画“闭形式是否恰当”的整体拓扑障碍。%
+}%
+\input{chapters/01_smooth_manifolds_transversality}%
+\IfFileExists{chapters/02_flows_lie_derivative_frobenius.tex}{\input{chapters/02_flows_lie_derivative_frobenius}}{}%
+\IfFileExists{chapters/03_differential_forms_stokes_derham.tex}{\input{chapters/03_differential_forms_stokes_derham}}{}%
+}{}
+
+% --- 第二编（第 4--8 章） ---
+\IfFileExists{chapters/04_connections_levi_civita_frames.tex}{%
+\partpage{Riemann 几何、度量曲率、伪 Riemann 与辛拓扑}{%
+  赋予流形度量或辛形式后，局部几何与整体拓扑产生刚性联系。本编先建立仿射联络、Levi-Civita 联络基本定理、Cartan 活动标架与平行移动完整群；继而引入 Riemann、Ricci 与标量曲率、子流形第二基本形式与极小曲面、Jacobi 场与测地线变分，证明 Hopf--Rinow、Bonnet--Myers 与 Bishop--Gromov 比较定理；随后讨论 Ricci 流、平均曲率流与伪 Riemann 时空的 Einstein 场方程及 Schwarzschild 解；在非光滑侧通过 Alexandrov/$\CAT(k)$ 空间、Gromov--Hausdorff 收敛与 Lott--Sturm--Villani 综合曲率 $\CD(K,N)$ 推广曲率界；最后进入偶数维非退化闭 2-形式的世界，展开 Darboux 定理、Poisson 几何、动量映射辛约化、接触结构以及 Gromov 非挤压定理与 Floer 同调导引。%
+}%
+\input{chapters/04_connections_levi_civita_frames}%
+\IfFileExists{chapters/05_curvature_variations_comparison.tex}{\input{chapters/05_curvature_variations_comparison}}{}%
+\IfFileExists{chapters/06_geometric_flows_lorentzian_gr.tex}{\input{chapters/06_geometric_flows_lorentzian_gr}}{}%
+\IfFileExists{chapters/07_metric_geometry_synthetic_curvature.tex}{\input{chapters/07_metric_geometry_synthetic_curvature}}{}%
+\IfFileExists{chapters/08_symplectic_poisson_contact_topology.tex}{\input{chapters/08_symplectic_poisson_contact_topology}}{}%
+}{}
+
+% --- 第三编（第 9--13 章） ---
+\IfFileExists{chapters/09_fundamental_group_covering_svk.tex}{%
+\partpage{代数拓扑、同伦论与低维拓扑}{%
+  代数拓扑通过函子把空间的连续形变问题转化为群、环与谱的代数不变量。本编依次建立基本群、覆叠空间分类与 Seifert--van Kampen 定理；奇异与胞腔同调、上同调杯积环、万有系数与 K\"unneth 公式、定向流形 Poincar\'e 对偶与 Thom 同构；高阶同伦群、Serre 纤维化长正合列、Hurewicz 与 Whitehead 定理、Eilenberg--MacLane 空间、Serre 谱序列与 Sullivan 有理同伦极小模型；Steenrod 运算、稳定谱、拓扑 $K$-理论与 Bott 周期性、Pontryagin--Thom 配边定理与 h-配边手术；最后聚焦二、三、四维低维拓扑，串联双曲几何、纽结 Jones 多项式、三维流形 Thurston 几何化与四维流形 Donaldson/Seiberg--Witten 不变量。%
+}%
+\input{chapters/09_fundamental_group_covering_svk}%
+\IfFileExists{chapters/10_homology_cohomology_poincare_duality.tex}{\input{chapters/10_homology_cohomology_poincare_duality}}{}%
+\IfFileExists{chapters/11_homotopy_fibrations_spectral_rational.tex}{\input{chapters/11_homotopy_fibrations_spectral_rational}}{}%
+\IfFileExists{chapters/12_generalized_cohomology_ktheory_bordism.tex}{\input{chapters/12_generalized_cohomology_ktheory_bordism}}{}%
+\IfFileExists{chapters/13_low_dimensional_hyperbolic_knots_manifolds.tex}{\input{chapters/13_low_dimensional_hyperbolic_knots_manifolds}}{}%
+}{}
+
+% --- 第四编（第 14--16 章） ---
+\IfFileExists{chapters/14_vector_principal_bundles_classifying.tex}{%
+\partpage{纤维丛、规范场与示性类}{%
+  纤维丛把“局部乘积、整体扭转”的几何对象纳入统一框架。本编先从向量丛、过渡函数 1-上循环与主 $G$-丛出发，构造万有丛 $EG \to BG$ 并证明同伦分类定理 $[M, BG] \cong \Prin_G(M)$；随后建立 Ehresmann 联络、曲率 2-形式 $F = \dd A + \frac{1}{2}[A, A]$、Bianchi 恒等式、规范群作用与 Yang--Mills 瞬子方程；最后以 Chern--Weil 同态从曲率不变多项式导出 Euler、Chern、Pontryagin 与 Stiefel--Whitney 示性类，并调用 Clifford 代数构造 $\Spin(n)$ 双覆叠、旋量丛与 Dirac 算子。%
+}%
+\input{chapters/14_vector_principal_bundles_classifying}%
+\IfFileExists{chapters/15_principal_connections_yang_mills.tex}{\input{chapters/15_principal_connections_yang_mills}}{}%
+\IfFileExists{chapters/16_characteristic_classes_spin_dirac.tex}{\input{chapters/16_characteristic_classes_spin_dirac}}{}%
+}{}
+
+% --- 第五编（第 17--20 章） ---
+\IfFileExists{chapters/17_hodge_morse_theory.tex}{%
+\partpage{整体几何综合与计算几何拓扑}{%
+  本编汇合分析、代数与拓扑三股主线，呈现整体几何的综合定理与离散计算方法。首先在紧定向 Riemann 流形上建立 Hodge 分解与 Morse 句柄胞腔理论；随后进入复流形与 K\"ahler 几何，证明 K\"ahler 恒等式、Hodge 菱形、Lefschetz 硬定理与 Kodaira 消没定理，并概述 Calabi--Yau 定理；进而以 Fredholm 解析指标与 McKean--Singer 热核超迹统一 Chern--Gauss--Bonnet、Hirzebruch 符号差、Hirzebruch--Riemann--Roch 与 Dirac 算子的 Atiyah--Singer 指标定理；最后落脚于计算几何、单纯网格上的离散外微积分（DEC）与拓扑数据分析（TDA）中的持续同调稳定性定理。%
+}%
+\input{chapters/17_hodge_morse_theory}%
+\IfFileExists{chapters/18_complex_kahler_calabi_yau.tex}{\input{chapters/18_complex_kahler_calabi_yau}}{}%
+\IfFileExists{chapters/19_atiyah_singer_index_theorem.tex}{\input{chapters/19_atiyah_singer_index_theorem}}{}%
+\IfFileExists{chapters/20_discrete_differential_geometry_tda.tex}{\input{chapters/20_discrete_differential_geometry_tda}}{}%
+}{}
+
+% ============================================================================
+% 附录与书末可点击索引（附录 A/B 宽表用单栏；习题全解独立成册 solutions.tex）
+% ============================================================================
+\onecolumn
+\appendix
+\ctexset{
+  chapter = {
+    name = {附录\texorpdfstring{\,}{ },},
+    number = \Alph{chapter},
+  }
+}
+\IfFileExists{chapters/app_a_glossary.tex}{\input{chapters/app_a_glossary}}{}
+\IfFileExists{chapters/app_c_reading_guide.tex}{\input{chapters/app_c_reading_guide}}{}
+
+\backmatter
+\IfFileExists{chapters/app_d_index.tex}{\input{chapters/app_d_index}}{}
+
+\end{document}

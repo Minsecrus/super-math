@@ -1,0 +1,210 @@
+% _sol_17.tex — 第 17 章《同伦代数：DGA、Koszul 对偶与 André--Quillen 同调》全部 6 道习题的参考解答
+\section*{第 17 章}
+
+\begin{solution}[17.1]
+  \textbf{(a)} $T(V) = k\langle x, y\rangle$ 以字（$x, y$ 的有限序列）为基。双边理想 $(xy)$ 由全体 $u\,xy\,v$（$u, v$ 为字）张成，这些恰是含相邻子串 $xy$ 的字，是基的一个子集；故 $A$ 以不含子串 $xy$ 的字的像为基。字中不出现 $xy$ 意味着任何 $x$ 之后不再有 $y$，即全部 $y$ 排在全部 $x$ 之前，这样的字恰为 $y^ax^b$（$a, b \ge 0$）。于是 $\dim A^{(n)} = n + 1$，$H_A(t) = \sum_{n \ge 0}(n+1)t^n = (1-t)^{-2}$。
+
+  取对偶基 $\xi, \eta$（$\xi(x) = \eta(y) = 1$，$\xi(y) = \eta(x) = 0$），$R = k\,x \otimes y$。对 $\varphi = a\,\xi\xi + b\,\xi\eta + c\,\eta\xi + e\,\eta\eta$ 有 $\varphi(x \otimes y) = b$，故 $R^\perp$ 由 $\xi\xi$、$\eta\xi$、$\eta\eta$ 张成，
+  \[
+    A^! = k\langle \xi, \eta\rangle/(\xi^2, \eta\xi, \eta^2).
+  \]
+  关系仍由单项式张成，同样的论证表明 $A^!$ 以不含子串 $\xi\xi$、$\eta\xi$、$\eta\eta$ 的字为基。长度 $\le 1$ 的字都满足条件；长度 $2$ 的只有 $\xi\eta$；长度 $3$ 的字须以 $\xi\eta$ 开头，而 $\eta$ 之后接任何字母都构成禁用子串，故不存在。基为 $1, \xi, \eta, \xi\eta$，$H_{A^!}(t) = 1 + 2t + t^2 = (1+t)^2$。
+
+  \textbf{(b)} $H_A(t)H_{A^!}(-t) = (1-t)^{-2}(1-t)^2 = 1$。
+
+  \textbf{(c)} $V^{\otimes i}RV^{\otimes j}$ 由第 $i+1$、$i+2$ 个字母依次为 $x, y$ 的长度 $m$ 的字张成。由基的子集张成的子空间之交由这些子集之交张成，所以 $A^{\text{!`}(m)}$ 由满足“对每个 $0 \le i \le m-2$，第 $i+1$、$i+2$ 个字母依次为 $x, y$”的字张成。$m \ge 3$ 时，$i = 0$ 要求第二个字母为 $y$，$i = 1$ 要求它为 $x$，矛盾，故 $A^{\text{!`}(m)} = 0$；这与 $\dim A^{\text{!`}(m)} = \dim A^{!(m)} = 0$ 一致。又 $A^{\text{!`}(2)} = R = k\,c$，$c = x \otimes y$。按第~\ref{sec:ch17-koszul-complex} 小节的定义（$c = c' \otimes v$，$c' = x$，$v = y$），增广 Koszul 复形为
+  \[
+    0 \to c \otimes A \xrightarrow{d_2} V \otimes A \xrightarrow{d_1} A \xrightarrow{\varepsilon} k \to 0,
+  \]
+  $d_2(c \otimes a) = x \otimes ya$，$d_1(v \otimes a) = va$。
+
+  $V \otimes A = (x \otimes A) \oplus (y \otimes A)$，故 $d_2$ 单当且仅当左乘 $y$ 在 $A$ 上单；左乘 $y$ 把基元 $y^ax^b$ 映为互不相同的基元 $y^{a+1}x^b$，确为单射，$H_2 = 0$。其余位置逐权验证：权 $N \ge 1$ 的分量为 $0 \to c \otimes A^{(N-2)} \to V \otimes A^{(N-1)} \to A^{(N)} \to 0$，维数依次为 $N - 1$、$2N$、$N + 1$（约定 $A^{(-1)} = 0$）。$A^{(N)} = VA^{(N-1)}$ 使 $d_1$ 满，故 $\dim\Ker d_1 = 2N - (N+1) = N - 1 = \dim\Img d_2$，再由 $\Img d_2 \subseteq \Ker d_1$ 得二者相等；权 $0$ 的分量是同构 $k \xrightarrow{\varepsilon} k$。所以增广复形正合，$A$ 是 Koszul 代数（定义~\ref{def:ch17-koszul-algebra}）。由定理~\ref{thm:ch17-koszul-criterion}，$\Ext^*_A(k, k) \cong A^!$，它只在次数 $0, 1, 2$ 非零，维数为 $1, 2, 1$。
+\end{solution}
+
+\begin{solution}[17.2]
+  记 $D_n = D_n(B/A; B) = H_n(\Lcot_{B/A})$（$\Lcot_{B/A}$ 由自由 $B$-模构成）。
+
+  \textbf{(a)} $B = \Z/I$，$I = (n)$。$n \ne 0$ 是整环 $\Z$ 中的非零因子，构成长度 $1$ 的正则序列，由定理~\ref{thm:ch17-cotangent}(5)，
+  \[
+    \Lcot_{B/\Z} \simeq (I/I^2)[1], \quad I/I^2 = n\Z/n^2\Z \cong \Z/n\Z,
+  \]
+  后者是以 $\bar n$ 为基的秩 $1$ 自由 $B$-模（这也是推论~\ref{cor:ch17-lci} 在 $N = 0$、$c = 1$ 时的情形）。故 $D_0 = \Omega_{B/\Z} = 0$（直接看：$d(m \cdot 1) = m\,d1 = 0$），$D_1 = \Z/n\Z$，$D_i = 0$（$i \ge 2$）。$\Z \to \Z/n\Z$ 非分歧，但 $D_1 \ne 0$ 记录了微分为零的方程 $n = 0$；它不平坦，从而不平展。
+
+  \textbf{(b)} $\Z[x] \to \Z[\sqrt{-5}]$，$x \mapsto \sqrt{-5}$ 满，核含 $x^2 + 5$。用首一的 $x^2 + 5$ 作带余除法，每个多项式同余于某个 $a + bx$，而 $a + b\sqrt{-5} = 0$ 迫使 $a = b = 0$，故 $B = \Z[\sqrt{-5}] \cong \Z[x]/(x^2 + 5)$。$x^2 + 5$ 是整环 $\Z[x]$ 中的非零元，推论~\ref{cor:ch17-lci} 给出
+  \[
+    \Lcot_{B/\Z} \simeq \bigl[\, Be \xrightarrow{\ 2\sqrt{-5}\ } B\,dx \,\bigr].
+  \]
+  $B \subseteq \C$ 是整环且 $2\sqrt{-5} \ne 0$，映射单，故 $D_1 = 0$，$\Lcot_{B/\Z} \simeq \Omega_{B/\Z}[0]$，$D_0 = \Omega_{B/\Z} \cong B/(2\sqrt{-5})$。作为阿贝尔群，理想 $(2\sqrt{-5})$ 由 $2\sqrt{-5}$ 与 $2\sqrt{-5} \cdot \sqrt{-5} = -10$ 张成，故 $\Omega_{B/\Z} \cong \Z/10 \oplus \Z/2$（分别由 $dx$ 与 $\sqrt{-5}\,dx$ 生成），阶为 $20$。
+
+  支集为 $V(2\sqrt{-5})$，即含 $2$ 或含 $\sqrt{-5}$ 的素理想。$B/2B = \F_2[x]/(x^2 + 1) = \F_2[x]/((x+1)^2)$ 只有一个素理想，故含 $2$ 的素理想只有 $\fp_2 = (2, 1 + \sqrt{-5})$；$B/(\sqrt{-5}) = \Z[x]/(x^2 + 5, x) = \F_5$ 是域，故含 $\sqrt{-5}$ 的素理想只有 $\fp_5 = (\sqrt{-5})$。所以 $\Supp\Omega_{B/\Z} = \{\fp_2, \fp_5\}$，恰是位于判别式 $-20$ 的素因子 $2$、$5$ 之上的两个分歧素理想（$2B = \fp_2^2$，$5B = \fp_5^2$）。
+
+  令 $A' = \Z[\tfrac1{10}]$，$B' = B \otimes_\Z A' = A'[x]/(x^2 + 5) = \Z[\sqrt{-5}, \tfrac1{10}]$。$\Z \to A'$ 是局部化，平坦，由定理~\ref{thm:ch17-cotangent}(3)，$\Lcot_{B'/A'} \simeq \Lcot_{B/\Z} \otimes_B B' \simeq [B' \xrightarrow{2\sqrt{-5}} B']$。在 $B'$ 中 $(2\sqrt{-5})(-\sqrt{-5}) = 10$ 可逆，故 $2\sqrt{-5}$ 可逆，此复形零调，$\Lcot_{B'/A'} \simeq 0$。$B'$ 在 $A'$ 上有限表现，由推论~\ref{cor:ch17-lci} 之后所述的刻画，$A' \to B'$ 平展；也可直接看出它是第~13.2 节意义下的标准平展代数：$x^2 + 5$ 首一，导数 $2x$ 在 $B'$ 中可逆。
+
+  \textbf{(c)} $xy$ 是整环 $k[x, y]$ 中的非零元，由推论~\ref{cor:ch17-lci}，
+  \[
+    \Lcot_{B/k} \simeq \bigl[\, Be \xrightarrow{\ J\ } B\,dx \oplus B\,dy \,\bigr], \quad e \mapsto y\,dx + x\,dy,
+  \]
+  $D_1 = \Ker J = \{b \in B : yb = xb = 0\}$。$B$ 以 $1$、$x^i$、$y^j$（$i, j \ge 1$）为基。写 $b = c_0 + \sum_{i \ge 1}a_ix^i + \sum_{j \ge 1}b_jy^j$，由 $xy^j = 0$ 得 $xb = c_0x + \sum_i a_ix^{i+1}$，它为零当且仅当 $c_0$ 与诸 $a_i$ 为零；同理 $yb = 0$ 当且仅当 $c_0$ 与诸 $b_j$ 为零。故 $D_1(B/k; B) = 0$，$\Lcot_{B/k} \simeq \Omega_{B/k}[0]$，$D_0 = \Omega_{B/k} = (B\,dx \oplus B\,dy)/B(y\,dx + x\,dy)$。
+
+  但 $\Omega_{B/k}$ 不是投射模。取 $\fm = (x, y)$ 与素理想 $\fp = (y) \subseteq \fm$（$B/\fp = k[x]$ 是整环）。$\Omega_{B/k} \otimes_B \kappa(\fm) = k\,dx \oplus k\,dy$ 是二维的（关系 $y\,dx + x\,dy$ 变为零）；在 $\kappa(\fp) = k(x)$ 中 $y \mapsto 0$ 而 $x$ 可逆，$\Omega_{B/k} \otimes_B \kappa(\fp) = (k(x)dx \oplus k(x)dy)/(x\,dy)$ 是一维的。若 $\Omega_{B/k}$ 投射，则有限生成投射模 $(\Omega_{B/k})_\fm$ 在局部环 $B_\fm$ 上自由，秩为闭点纤维的维数 $2$；$B_\fp$ 是 $B_\fm$ 的局部化，$(\Omega_{B/k})_\fp$ 也是秩 $2$ 的自由模，与纤维维数为 $1$ 矛盾。由推论~\ref{cor:ch17-lci} 之后的刻画（有限表现的 $B$ 光滑当且仅当 $\Lcot_{B/k}$ 拟同构于零次的有限投射模），$B$ 在 $k$ 上不光滑；等价地，光滑代数的 $\Omega$ 局部自由（第~13.2 节），此处在原点失效。由习题~17.5 的条件 (iii)，$B$ 甚至不是形式光滑的：可裂性会使 $\Omega_{B/k}$ 成为自由模 $B\,dx \oplus B\,dy$ 的直和项。与 (a) 对照：那里 $\Omega = 0$ 而 $D_1 \ne 0$，这里 $D_1 = 0$ 而 $\Omega$ 不投射，这正是第~\ref{sec:ch17-cotangent} 节误区所说的两个独立条件。
+\end{solution}
+
+\begin{solution}[17.3]
+  \textbf{(a)} $A$ 以 $1$；$x, y, z$；$xy, xz, yz$；$xyz$ 为基。对齐次元 $a, b$，
+  \[
+    \begin{aligned}
+      d^2(ab) &= (d^2a)b + \bigl((-1)^{|a|+1} + (-1)^{|a|}\bigr)(da)(db) + a\,d^2b \\
+              &= (d^2a)b + a\,d^2b,
+    \end{aligned}
+  \]
+  故 $d^2$ 是导子，由生成元上的值决定。$d^2x = d^2y = 0$，$d^2z = d(xy) = (dx)y - x\,dy = 0$，所以 $d^2 = 0$。在基上：$d$ 在 $1, x, y$ 上为零，$dz = xy$；$d(xy) = 0$，$d(xz) = (dx)z - x\,dz = -x^2y = 0$，$d(yz) = -y\,xy = xy^2 = 0$；$A^4 = 0$ 故 $d(A^3) = 0$。于是
+  \begin{itemize}[leftmargin=1.6em]
+    \item $H^0 = \Q$；
+    \item $Z^1 = \Q x \oplus \Q y$，$B^1 = d(A^0) = 0$，$H^1$ 以 $[x], [y]$ 为基；
+    \item $Z^2 = A^2$，$B^2 = \Q\,xy$，$H^2$ 以 $[xz], [yz]$ 为基；
+    \item $H^3 = A^3$ 以 $[xyz]$ 为基。
+  \end{itemize}
+  维数为 $1, 2, 2, 1$。注意 $[x]^2 = [y]^2 = 0$，$[x][y] = [xy] = 0$，故 $H^1 \cdot H^1 = 0$。
+
+  \textbf{(b)} 因 $B^1 = 0$，$[x], [y]$ 的上循环代表元唯一，即 $x, y$。取 $a = x$，$b = c = y$：$ab = xy = dz$，$bc = y^2 = 0$，故 $\langle [x], [y], [y]\rangle$ 有定义。按定义~\ref{def:ch17-massey}，$s$ 取遍 $z + u$（$u \in Z^1$），$t$ 取遍 $Z^1$。写 $u = \alpha x + \beta y$，$t = \gamma x + \delta y$，则
+  \[
+    \begin{aligned}
+      sc - (-1)^{|a|}at &= (z + u)y + xt \\
+                        &= zy + (\alpha + \delta)\,xy .
+    \end{aligned}
+  \]
+  因 $xy = dz$，其类恒为 $[zy] = -[yz]$。所以 $\langle [x], [y], [y]\rangle = \{-[yz]\}$；不定性 $[x]H^1 + H^1[y] \subseteq H^1 \cdot H^1 = 0$，与此一致。由 (a)，$yz \notin B^2 = \Q\,xy$，故 $[yz] \ne 0$。同理 $\langle [x], [y], [x]\rangle$ 取 $s = z$、$t = -z$（$d(-z) = yx$），得 $zx + x(-z) = -2xz$，即 $\{-2[xz]\}$；$H^2$ 由 Massey 积张成。
+
+  \textbf{(c)} 若 $A$ 形式，由命题~\ref{prop:ch17-massey-formal}，$0 \in \langle [x], [y], [y]\rangle = \{-[yz]\}$，与 $[yz] \ne 0$ 矛盾。CDGA 拟同构串也是 DGA 拟同构串，故 $A$ 无论作为 CDGA 还是作为 DGA 都不是形式的。
+
+  与例~\ref{ex:ch17-sullivan-s2} 对比：那里新生成元 $y$ 消去 $x^2$ 后不产生新的上循环（$d(x^ky) = x^{k+2} \ne 0$），于是 $y \mapsto 0$ 直接给出到 $(H^*, 0)$ 的 CDGA 拟同构。这里 $z$ 消去 $xy$，却产生了新的上循环 $xz$、$yz$，它们的类不在 $H^1$ 生成的子代数中（$H^1 \cdot H^1 = 0$）。直接构造也行不通：任何 CDGA 同态 $\phi\colon A \to (H^*, 0)$ 都把 $x, y, z$ 映入 $H^1$，从而把 $A^2$ 映入 $H^1 \cdot H^1 = 0$，$H^2(\phi) = 0$；Massey 积进一步说明任何拟同构串都无法补救。作为对照，三维环面的模型 $(\Lambda(x, y, z), 0)$ 形式，上同调维数为 $1, 3, 3, 1$。$A$ 是三维 Heisenberg 李代数（基 $X, Y, Z$，$[X, Y] = Z$，其余括号为零）的 Chevalley--Eilenberg 上链代数（$x, y, z$ 为对偶基，符号约定至多相差把 $z$ 换成 $-z$），属于第~\ref{sec:ch17-operads} 小节末所说的从李一侧到交换一侧的构造。
+\end{solution}
+
+\begin{solution}[17.4]
+  \textbf{(a)} $V = kx$，$R = k\,x \otimes x = V \otimes V$，于是每个 $V^{\otimes i}RV^{\otimes j}$（$i + 2 + j = m$）都等于 $V^{\otimes m}$，$A^{\text{!`}(m)} = k\,x^{\otimes m}$（$m = 0, 1$ 时按定义为 $k$ 与 $V$，同样成立）。$R^\perp = 0$，$A^! = T(V^*) = k[\xi]$（命题~\ref{prop:ch17-dual-examples}(2)）。
+
+  \textbf{(b)} 记 $c_m = x^{\otimes m} = c_{m-1} \otimes x$。$K_m = c_m \otimes A$ 是由权 $m$ 的元 $c_m$ 生成的秩 $1$ 自由右 $A$-模，$d(c_m \otimes a) = c_{m-1} \otimes xa$，即
+  \[
+    \cdots \to A \xrightarrow{\,x\,} A \xrightarrow{\,x\,} A \xrightarrow{\,\varepsilon\,} k \to 0 .
+  \]
+  $A$ 以 $1, x$ 为基，左乘 $x$ 把 $1 \mapsto x$、$x \mapsto 0$，核与像都是 $kx$；故 $m \ge 1$ 时 $\Ker d_m = c_m \otimes kx = \Img d_{m+1}$，且 $H_0 = A/xA = k$。所以 $A$ 是 Koszul 代数。$K \otimes_A k$ 在次数 $m$ 为 $k\,c_m$，微分 $c_m \mapsto c_{m-1}\varepsilon(x) = 0$，故 $\Tor^A_n(k, k) = k\,c_n \cong k$（$n \ge 0$），集中在权 $n$，与命题~\ref{prop:ch17-bar-tor} 及定理~\ref{thm:ch17-koszul-criterion}(2) 一致。$H_A(t) = 1 + t$，$H_{A^!}(t) = (1-t)^{-1}$，$H_A(t)H_{A^!}(-t) = (1+t)(1+t)^{-1} = 1$。
+
+  \textbf{(c)} 这里 $A$ 是集中在零次、微分为零的 DGA。$P$ 作为分次右 $A$-模以 $e_n$ 为基，微分按 $d(e_na) = (de_n)a$ 延拓，满足模的 Leibniz 法则，且 $d^2(e_na) = e_{n-2}x^2a = 0$（$n \le 1$ 时 $d^2 = 0$ 显然）。令 $F_i = \bigoplus_{n \le i}e_nA$，$F_{-1} = 0$。由 $de_n \in F_{n-1}$，诸 $F_i$ 是 dg 子模，$\bigcup_iF_i = P$，$F_i/F_{i-1} \cong ke_i \otimes A$ 的诱导微分为零，故 $P$ 半自由（定义~\ref{def:ch17-semifree}）。
+
+  令 $\varphi(e_0a) = \varepsilon(a)$，$\varphi(e_na) = 0$（$n \ge 1$），它 $A$-线性；$k$ 的微分为零，而 $\varphi(d(e_1a)) = \varepsilon(xa) = 0$，$n \ge 2$ 时 $\varphi(d(e_na)) = \varphi(e_{n-1}xa) = 0$，故 $\varphi$ 是链映射。$P_n$ 以 $e_n, e_nx$ 为基，$d(e_n) = e_{n-1}x$，$d(e_nx) = 0$；故 $n \ge 1$ 时 $\Ker d_n = ke_nx = \Img d_{n+1}$，$H_n(P) = 0$，而 $H_0(P) = e_0A/e_0xA$ 由 $e_0$ 生成，被 $\varphi$ 同构地映到 $k$。所以 $\varphi$ 是拟同构，$P \xrightarrow{\sim} k$ 是半自由分解；它就是 (b) 中的 Koszul 复形（$e_n \leftrightarrow c_n$）。由定义~\ref{def:ch17-derived-tensor}，
+  \[
+    k \otimes^{\mathbf L}_A k = P \otimes_A k = \textstyle\bigoplus_{n \ge 0}k\,e_n, \quad d(e_n \otimes 1) = e_{n-1} \otimes \varepsilon(x) = 0,
+  \]
+  即 $k \otimes^{\mathbf L}_A k \simeq \bigoplus_{n \ge 0}k[n]$，再次得到 $\Tor^A_n(k, k) = k$。
+
+  与第~\ref{sec:ch17-dga} 节误区 (2) 中的双向无限复形 $P'$（$P'_n = e_nA$，$n \in \Z$，$de_n = e_{n-1}x$）比较：二者逐项相同，微分都是左乘 $x$，区别在于 $P$ 下有界。$P'_{<0} = \bigoplus_{n < 0}e_nA$ 是子复形，$P'/P'_{<0} = P$（商中 $de_0 = e_{-1}x$ 变为零）；由 $P'$ 零调与长正合列，$H_0(P) \cong H_{-1}(P'_{<0}) = ke_{-1}x$，$P$ 的唯一同调来自截断。$P'$ 不是半自由的：它的循环为 $Z = \bigoplus_ne_nxA$，满足 $Zx = 0$。若 $P'$ 有定义~\ref{def:ch17-semifree} 中的滤过，则 $F_0 \cong V_0 \otimes A$ 的微分为零，$F_0 \subseteq Z$；但 $v \ne 0$ 时 $(v \otimes 1)x \ne 0$，故 $F_0 = 0$。归纳地，若 $F_{i-1} = 0$，则 $F_i \cong V_i \otimes A$ 同理为零，于是 $P' = \bigcup_iF_i = 0$，矛盾。$P$ 的滤过从底部的循环 $e_0$ 开始逐层添加生成元，$P'$ 没有底部；因此 $P$ 是 K-平坦的（定理~\ref{thm:ch17-semifree}(2)）并计算 $\Tor$，而零调的 $P'$ 与 $k$ 张量后处处有同调。
+\end{solution}
+
+\begin{solution}[17.5]
+  记 $q\colon P \to B$ 为商映射，$\delta\colon I/I^2 \to \Omega_{P/A} \otimes_P B$，$\bar f \mapsto df \otimes 1$（$f, g \in I$ 时 $d(fg) = f\,dg + g\,df$ 在 $\Omega_{P/A} \otimes_P B$ 中为零，故 $\delta$ 良定，且 $B$-线性）。对 $B$-模 $M$，$\Hom_B(\Omega_{P/A} \otimes_P B, M) = \Der_A(P, M)$，其中与 $\delta$ 复合为零的恰是在 $I$ 上为零的导子，即经 $q$ 下降为 $B$ 上导子的那些（与命题~\ref{prop:ch17-h0} 的证明相同）。由 Yoneda 引理，
+  \[
+    I/I^2 \xrightarrow{\ \delta\ } \Omega_{P/A} \otimes_P B \to \Omega_{B/A} \to 0
+  \]
+  恒正合，因此 (iii) 等价于“$\delta$ 是可裂单射”。
+
+  \textbf{(i)$\Rightarrow$(ii)}。设 $p\colon E \to B$ 是 $B$ 被 $M$ 的平方零扩张，核 $J$ 等同于 $M$。对 $E$、$J$ 与 $u = \bar p^{-1}\colon B \to E/J$（$\bar p$ 是 $p$ 诱导的同构）用 (i)，得 $A$-代数同态 $v\colon B \to E$，$pv = \id_B$。令 $\Phi\colon B \oplus M \to E$，$(b, m) \mapsto v(b) + m$。$v(b)$ 是 $b$ 的提升，在 $J$ 上的作用就是 $b$ 的作用；由 $J^2 = 0$，$(v(b) + m)(v(b') + m') = v(bb') + bm' + b'm$，故 $\Phi$ 是从平凡扩张出发的 $A$-代数同态。$e = vp(e) + (e - vp(e))$ 且 $e - vp(e) \in J$，故 $\Phi$ 满；$v(b) + m = 0$ 时作用 $p$ 得 $b = 0$，进而 $m = 0$。$\Phi$ 与到 $B$ 的映射及 $M$ 的嵌入相容，所以 $E$ 同构于平凡扩张，$\operatorname{Exal}_A(B, M) = 0$。
+
+  \textbf{(ii)$\Rightarrow$(iii)}。$\rho\colon P/I^2 \to B$ 的核 $I/I^2$ 平方为零，这是 $B$ 被 $I/I^2$ 的平方零扩张，在定理~\ref{thm:ch17-exal} 的证明中对应 $\varphi = \id_{I/I^2}$。由 (ii) 它平凡，有 $A$-代数截面 $s\colon B \to P/I^2$。记 $\pi\colon P \to P/I^2$，令 $D = \pi - sq\colon P \to I/I^2$（$\pi$ 与 $sq$ 都提升 $q$）。$P/I^2$ 在 $I/I^2$ 上的作用经 $B$ 分解，写 $\pi(p) = sq(p) + D(p)$ 并用 $(I/I^2)^2 = 0$ 展开，得
+  \[
+    D(pp') = \pi(p)\pi(p') - sq(p)\,sq(p') = q(p)D(p') + q(p')D(p),
+  \]
+  故 $D \in \Der_A(P, I/I^2)$，且 $f \in I$ 时 $D(f) = \bar f$（这正是“$\id_{I/I^2}$ 落在定理~\ref{thm:ch17-exal} 中限制映射的像里”）。设 $r\colon \Omega_{P/A} \otimes_P B \to I/I^2$ 是 $D$ 对应的 $B$-线性映射，$r(dp \otimes 1) = D(p)$，则 $r\delta(\bar f) = D(f) = \bar f$，$r\delta = \id$。故 $\delta$ 是可裂单射。
+
+  \textbf{(iii)$\Rightarrow$(i)}。设 $E$、$J$（$J^2 = 0$）、$u\colon B \to E/J$ 如题，$\pi\colon E \to E/J$。$J$ 是 $E/J$-模，经 $u$ 成为 $B$-模。对每个变量 $x_s$ 取 $u(q(x_s))$ 在 $E$ 中的一个原像 $e_s$，得 $A$-代数同态 $\sigma\colon P \to E$，$\sigma(x_s) = e_s$；$\pi\sigma$ 与 $uq$ 在变量上相等，故 $\pi\sigma = uq$。于是 $\sigma(I) \subseteq J$，$\sigma(I^2) \subseteq J^2 = 0$，且 $f \in I$ 时 $\sigma(pf) = \sigma(p)\sigma(f) = q(p) \cdot \sigma(f)$，$\sigma$ 诱导 $B$-线性映射 $\bar\sigma\colon I/I^2 \to J$。取 $r\delta = \id$ 的收缩 $r$，令 $D'(p) = \bar\sigma\bigl(r(dp \otimes 1)\bigr) \in J$。它是 $A$-导子 $P \to J$（$J$ 经 $q$ 视为 $P$-模），且 $f \in I$ 时 $D'(f) = \bar\sigma(r\delta\bar f) = \sigma(f)$。令 $\sigma' = \sigma - D'$。由于 $D'(p)D'(p') \in J^2 = 0$，且 $\sigma(p)$ 在 $J$ 上的作用就是 $q(p)$ 的作用，
+  \[
+    \begin{aligned}
+      \sigma'(p)\sigma'(p') &= \sigma(pp') - q(p)D'(p') - q(p')D'(p) \\
+                            &= \sigma'(pp');
+    \end{aligned}
+  \]
+  又 $D'$ 在 $A$ 的像上为零，故 $\sigma'$ 是 $A$-代数同态，且 $\sigma'(I) = 0$。于是 $\sigma'$ 下降为 $v\colon B \to E$，$vq = \sigma'$；$D'$ 取值于 $J$，$\pi vq = \pi\sigma' = \pi\sigma = uq$，由 $q$ 满得 $\pi v = u$。这就是所求的提升。
+
+  \textbf{说明}。由定理~\ref{thm:ch17-exal}，(ii) 等价于对一切 $B$-模 $M$ 有 $D^1(B/A; M) = 0$。由定理~\ref{thm:ch17-cotangent}(4)，$\tau_{\le 1}\Lcot_{B/A} \simeq [I/I^2 \xrightarrow{\delta} \Omega_{P/A} \otimes_P B]$；(iii) 等价于“$D_1(B/A; B) = \Ker\delta = 0$ 且 $\Omega_{B/A}$ 投射”：可裂时 $\Omega_{B/A}$ 是自由模的直和项；反之 $\Omega_{B/A}$ 投射时满射 $\Omega_{P/A} \otimes_P B \to \Omega_{B/A}$ 可裂，其核即 $\delta$ 的像是直和项。(i) 不涉及表现，所以 (ii)、(iii) 也不依赖表现 $B = P/I$ 的选取。多项式代数（$I = 0$）形式光滑；习题~17.2(c) 的结点满足 $D_1 = 0$ 而 $\Omega$ 不投射，不是形式光滑的。
+\end{solution}
+
+\begin{solution}[17.6]
+  脚本分两部分。(a) 对每个 $f$ 用 \texttt{groebner} 求 $(f, f_x, f_y)$ 的 grevlex Gröbner 基，数出不被任何首单项式整除的单项式（由纯 $x$ 幂与纯 $y$ 幂首项给出有限的搜索范围）；再求 $(f_x, f_y)$ 的 Gröbner 基并约化 $f$，同时对生成元 $f_x, f_y$ 直接作带余除法作对照，并检验加权 Euler 恒等式 $w_xxf_x + w_yyf_y = Df$。(b) 把三个级数截断到 $t^{10}$，用每步截断的 Horner 格式计算复合；由于各级数常数项为零，复合模 $t^{11}$ 只依赖截断。最后只用 $f_{\mathrm{Com}}$ 与关系式 $g(-f_{\mathrm{Com}}(t)) = -t$ 反解未知级数 $g$ 的系数。
+\begin{pythoncode}
+from sympy import symbols, groebner, reduced, diff, exp, log, series, factorial, expand, Poly, solve
+
+x, y, t = symbols('x y t')
+
+
+def tjurina(f):
+    # Tjurina 代数 Q[x,y]/(f, fx, fy) 的维数：数不被任何首单项式整除的单项式
+    G = groebner([f, diff(f, x), diff(f, y)], x, y, order='grevlex')
+    lead = [Poly(g, x, y).monoms(order='grevlex')[0] for g in G.exprs]
+    ax = min(a for a, b in lead if b == 0)
+    by = min(b for a, b in lead if a == 0)
+    return sum(1 for a in range(ax) for b in range(by)
+               if not any(a >= c and b >= e for c, e in lead))
+
+
+# (f, 权 wx, 权 wy, 加权次数, 预期的 Tjurina 数)
+cases = [(y**2 - x**(k + 1), 2, k + 1, 2*(k + 1), k) for k in range(1, 7)]
+cases += [(x**2*y - y**3, 1, 1, 3, 4), (x**3 + y**4, 4, 3, 12, 6), (x**3 + y**5, 5, 3, 15, 8)]
+for f, wx, wy, D, tau in cases:
+    fx, fy = diff(f, x), diff(f, y)
+    rem_gb = groebner([fx, fy], x, y, order='grevlex').reduce(f)[1]
+    rem_naive = reduced(f, [fx, fy], x, y, order='grevlex')[1]
+    euler = expand(wx*x*fx + wy*y*fy - D*f) == 0
+    print(f, "| tau", tjurina(f), "| GB rem", rem_gb, "| naive rem", rem_naive,
+          "| Euler", euler, "|", tjurina(f) == tau)
+
+N = 10
+
+
+def trunc(p):
+    # 只保留 t 的次数不超过 N 的项
+    return sum(c*t**k for (k,), c in Poly(expand(p), t).terms() if k <= N)
+
+
+def compose(f, g):
+    # Horner 格式计算复合 f(g)，每一步都截断
+    out = 0
+    for c in Poly(f, t).all_coeffs():
+        out = trunc(out*g + c)
+    return out
+
+
+fCom = series(exp(t) - 1, t, 0, N + 1).removeO()
+fLie = series(-log(1 - t), t, 0, N + 1).removeO()
+fAss = series(t/(1 - t), t, 0, N + 1).removeO()
+print("Lie(-Com) =", compose(fLie, -fCom), "| Com(-Lie) =", compose(fCom, -fLie),
+      "| Ass(-Ass) =", compose(fAss, -fAss))
+dims = lambda f: [Poly(f, t).coeff_monomial(t**n)*factorial(n) for n in range(1, N + 1)]
+print("dim Com(n):", dims(fCom))
+print("dim Ass(n):", dims(fAss))
+print("dim Lie(n):", dims(fLie), "== (n-1)!:", dims(fLie) == [factorial(n - 1) for n in range(1, N + 1)])
+# 只用 Com 的级数与关系式 g(-fCom) = -t 反解未知级数 g 的系数
+a = symbols('a1:11')
+g = sum(a[n - 1]*t**n for n in range(1, N + 1))
+rel = Poly(compose(g, -fCom) + t, t)
+sol = solve([rel.coeff_monomial(t**n) for n in range(1, N + 1)], a)
+print("solved from relation:", [sol[a[n - 1]]*factorial(n) for n in range(1, N + 1)])
+\end{pythoncode}
+  \textbf{运行输出}（每项对应一行或几行）：
+  {\raggedright
+  \begin{itemize}[leftmargin=1.6em]
+    \item \texttt{-x**2 + y**2 | tau 1 | GB rem 0 | naive rem 0 | Euler True | True}；其后五行把 \texttt{-x**2} 依次换成 \texttt{-x**3}、\dots、\texttt{-x**7}，\texttt{tau} 依次为 $2, 3, 4, 5, 6$，其余各栏相同。
+    \item \texttt{x**2*y - y**3 | tau 4 | GB rem 0 | naive rem -y**3 | Euler True | True}。
+    \item \texttt{x**3 + y**4 | tau 6 | GB rem 0 | naive rem 0 | Euler True | True}。
+    \item \texttt{x**3 + y**5 | tau 8 | GB rem 0 | naive rem 0 | Euler True | True}。
+    \item \texttt{Lie(-Com) = -t | Com(-Lie) = -t | Ass(-Ass) = -t}。
+    \item \texttt{dim Com(n): [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}。
+    \item \texttt{dim Ass(n): [1, 2, 6, 24, 120, 720, 5040, 40320, 362880, 3628800]}。
+    \item \texttt{dim Lie(n): [1, 1, 2, 6, 24, 120, 720, 5040, 40320, 362880] == (n-1)!: True}。
+    \item \texttt{solved from relation: [1, 1, 2, 6, 24, 120, 720, 5040, 40320, 362880]}。
+  \end{itemize}\par}
+
+  \textbf{解读。}(a) Tjurina 数依次为 $1, \dots, 6$ 与 $4, 6, 8$，与预期一致（末栏 \texttt{True}）。这些 $f$ 的奇点都只在原点（例如 $x^2y - y^3$：$xy = 0$ 与 $x^2 = 3y^2$ 迫使 $x = y = 0$），所以整体的 Tjurina 代数就是原点处的局部代数，它的维数是 $T^1(B)$ 的维数（例~\ref{ex:ch17-tjurina}），即一阶形变的参数个数。对 $f = y^2 - x^{k+1}$，$T^1 = \Q[x]/(x^k)$，以 $1, x, \dots, x^{k-1}$ 为基，对应形变 $y^2 = x^{k+1} + \varepsilon(a_0 + a_1x + \dots + a_{k-1}x^{k-1})$；$k = 2$ 即例~\ref{ex:ch17-tjurina} 中的尖点。
+
+  加权 Euler 恒等式：若 $f(\lambda^{w_x}x, \lambda^{w_y}y) = \lambda^Df$，对 $\lambda$ 求导并令 $\lambda = 1$ 得 $w_xxf_x + w_yyf_y = Df$。四类权与次数为 $(2, k+1; 2k+2)$、$(1, 1; 3)$、$(4, 3; 12)$、$(5, 3; 15)$，输出 \texttt{Euler True} 逐一确认。由 $D \ne 0$ 得 $f = D^{-1}(w_xxf_x + w_yyf_y) \in (f_x, f_y)$，于是 Tjurina 代数等于 $\Q[x,y]/(f_x, f_y)$，Tjurina 数等于 Milnor 数；对 Gröbner 基约化的余式为零正是这一理想成员关系。直接带余除法只在 $x^2y - y^3$ 时余式非零：grevlex 下 $\LT(f_x) = 2xy$、$\LT(f_y) = x^2$，一步消去 $x^2y$ 后剩下 $-y^3$，它不被 $xy$ 或 $x^2$ 整除。但 $S(f_y, f_x) = yf_y - \tfrac x2f_x = -3y^3$，故 $y^3 \in (f_x, f_y)$，约化 Gröbner 基为 $\{x^2 - 3y^2, xy, y^3\}$，标准单项式 $1, x, y, y^2$ 也给出维数 $4$。其余情形中 $f_x, f_y$ 都是单项式的常数倍，本身已是 Gröbner 基，带余除法不会出错。
+
+  (b) 三个关系在 $t^{10}$ 以内都给出 $-t$，与定理~\ref{thm:ch17-operads} 一致：例如 $f_{\mathrm{Lie}}(-f_{\mathrm{Com}}(t)) = -\log(1 - (1 - e^t)) = -t$。$f_{\mathrm{Lie}}$ 中 $t^n$ 的系数为 $1/n$，乘以 $n!$ 得 $\dim\mathrm{Lie}(n) = (n-1)!$；$\dim\mathrm{Com}(n) = 1$，$\dim\mathrm{Ass}(n) = n!$（$n$ 个变量的全部排列）。最后一行表明，仅由 $\dim\mathrm{Com}(n) = 1$ 与级数关系就能逐项解出 $\dim\mathrm{Lie}(n) = (n-1)!$：$-f_{\mathrm{Com}}(t) = -t + O(t^2)$ 可复合求逆，关系式在 $t^n$ 处是关于 $a_n$ 的三角线性方程。这与 Hilbert 级数关系（定理~\ref{thm:ch17-hilbert}）一样，是 Koszul 性的必要条件。
+\end{solution}

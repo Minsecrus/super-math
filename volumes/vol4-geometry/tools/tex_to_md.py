@@ -1,0 +1,989 @@
+#!/usr/bin/env python3
+r"""
+tex_to_md.py — 将第四卷《超级几何学》语义化 LaTeX 源码高质量转换为独立可渲染的 Markdown 电子书。
+特性：
+  1. 两遍扫描：自动解析全书 \label 与 \ref/\eqref 交叉引用，与 LaTeX 编号完全一致。
+  2. 宏全展开：自动解析 shared/macros-common.tex 与 vol4 preamble.tex 中全部无参宏并展开为 KaTeX/MathJax 原生命令。
+  3. 交换图转译：将 tikzcd 矩阵自动解析为标准 Mermaid flowchart，并支持 % @md-diagram-start 覆写。
+  4. 代码镜象：支持 pythoncode / haskellcode / tscode / leancode / rustcode，自动还原 texcl=true 注释转义。
+  5. 内置校验器：自动检测残留 LaTeX 命令与未闭合公式。
+"""
+
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+from typing import Dict, List, Tuple
+
+ROOT = Path(__file__).resolve().parent.parent
+LATEX_DIR = ROOT / "latex" / "chapters"
+MD_DIR = ROOT / "markdown"
+
+CHAPTER_SPECS = [
+    ("00_preface.tex", "00-preface.md", None, "前言：流形、曲率、同伦与规范场"),
+    ("01_smooth_manifolds_transversality.tex", "01-smooth-manifolds-transversality.md", 1, "第 1 章 光滑流形、切丛与横截性"),
+    ("02_flows_lie_derivative_frobenius.tex", "02-flows-lie-derivative-frobenius.md", 2, "第 2 章 向量场流、Lie 导数与 Frobenius 可积性"),
+    ("03_differential_forms_stokes_derham.tex", "03-differential-forms-stokes-derham.md", 3, "第 3 章 外微分形式、Stokes 定理与 de Rham 上同调"),
+    ("04_connections_levi_civita_frames.tex", "04-connections-levi-civita-frames.md", 4, "第 4 章 仿射联络、Levi-Civita 联络与 Cartan 活动标架"),
+    ("05_curvature_variations_comparison.tex", "05-curvature-variations-comparison.md", 5, "第 5 章 曲率张量、变分公式、极小曲面与比较定理"),
+    ("06_geometric_flows_lorentzian_gr.tex", "06-geometric-flows-lorentzian-gr.md", 6, "第 6 章 几何流与伪 Riemann 时空导引"),
+    ("07_metric_geometry_synthetic_curvature.tex", "07-metric-geometry-synthetic-curvature.md", 7, "第 7 章 度量几何、Gromov–Hausdorff 收敛与综合曲率"),
+    ("08_symplectic_poisson_contact_topology.tex", "08-symplectic-poisson-contact-topology.md", 8, "第 8 章 辛流形、Poisson 几何、接触几何与现代辛拓扑"),
+    ("09_fundamental_group_covering_svk.tex", "09-fundamental-group-covering-svk.md", 9, "第 9 章 基本群、覆叠空间与 Seifert–van Kampen 定理"),
+    ("10_homology_cohomology_poincare_duality.tex", "10-homology-cohomology-poincare-duality.md", 10, "第 10 章 同调、上同调环与 Poincaré 对偶"),
+    ("11_homotopy_fibrations_spectral_rational.tex", "11-homotopy-fibrations-spectral-rational.md", 11, "第 11 章 高阶同伦群、纤维化、谱序列与有理同伦论"),
+    ("12_generalized_cohomology_ktheory_bordism.tex", "12-generalized-cohomology-ktheory-bordism.md", 12, "第 12 章 广义上同调、Steenrod 运算、K-理论与配边理论"),
+    ("13_low_dimensional_hyperbolic_knots_manifolds.tex", "13-low-dimensional-hyperbolic-knots-manifolds.md", 13, "第 13 章 低维拓扑：双曲几何、纽结不变量与三/四维流形"),
+    ("14_vector_principal_bundles_classifying.tex", "14-vector-principal-bundles-classifying.md", 14, "第 14 章 向量丛、主 G-丛与分类空间"),
+    ("15_principal_connections_yang_mills.tex", "15-principal-connections-yang-mills.md", 15, "第 15 章 主丛联络、曲率与 Yang–Mills 规范理论"),
+    ("16_characteristic_classes_spin_dirac.tex", "16-characteristic-classes-spin-dirac.md", 16, "第 16 章 示性类、Spin 旋量丛与 Dirac 算子"),
+    ("17_hodge_morse_theory.tex", "17-hodge-morse-theory.md", 17, "第 17 章 Hodge 理论与 Morse 理论"),
+    ("18_complex_kahler_calabi_yau.tex", "18-complex-kahler-calabi-yau.md", 18, "第 18 章 复流形、Kähler 几何与 Calabi–Yau 流形"),
+    ("19_atiyah_singer_index_theorem.tex", "19-atiyah-singer-index-theorem.md", 19, "第 19 章 整体几何的终极合流：Atiyah–Singer 指标定理"),
+    ("20_discrete_differential_geometry_tda.tex", "20-discrete-differential-geometry-tda.md", 20, "第 20 章 离散微分几何、计算几何与拓扑数据分析"),
+    ("app_a_glossary.tex", "app-a-glossary.md", "A", "附录 A 几何拓扑核心术语中英对照与“无坐标–坐标–DEC”速查词典"),
+    ("app_c_reading_guide.tex", "app-b-reading-guide.md", "B", "附录 B 原著蓝本定位与跨卷接口溯源表"),
+    ("app_d_index.tex", "app-d-index.md", None, "名词索引（英中对照）"),
+    ("app_b_solutions.tex", "solutions.md", None, "配套习题全解"),
+]
+
+MACRO_FILES = [
+    ROOT.parent.parent / "shared" / "latex" / "macros-common.tex",
+    ROOT / "latex" / "preamble.tex",
+]
+
+
+def _load_math_macros() -> List[Tuple[str, str]]:
+    """解析共享宏与本卷 preamble 中的无参 \\newcommand，生成“仅在数学环境内展开”的替换表（按名称长度降序）。"""
+    table: Dict[str, str] = {}
+    pat = re.compile(r"^\\newcommand\{\\([A-Za-z]+)\}\{(.*)\}\s*$")
+    for f in MACRO_FILES:
+        for ln in f.read_text(encoding="utf-8").splitlines():
+            m = pat.match(ln.strip())
+            if not m or "#" in m.group(2):
+                continue
+            body = m.group(2).replace("\\'e", "é")
+            table[m.group(1)] = body
+    items = sorted(table.items(), key=lambda kv: -len(kv[0]))
+    return [(r"\\" + name + r"(?![A-Za-z])", body.replace("\\", "\\\\")) for name, body in items]
+
+
+# 仅在数学环境内展开的宏（自动由宏文件生成，按长度降序，用 (?![A-Za-z]) 避免前缀误匹配）
+MATH_MACROS: List[Tuple[str, str]] = _load_math_macros()
+
+ENV_CN_NAMES = {
+    "definition": "定义",
+    "theorem": "定理",
+    "proposition": "命题",
+    "lemma": "引理",
+    "corollary": "推论",
+    "example": "例",
+    "remark": "注",
+}
+
+
+def expand_math_macros(expr: str, labels: Dict[str, str] | None = None) -> str:
+    expr = re.sub(r"\\cat\{([^{}]+)\}", r"\\mathcal{\1}", expr)
+    expr = re.sub(r"\\(?:bm|symbf)\{([^{}]+)\}", r"\\mathbf{\1}", expr)
+    expr = expr.replace(r"\allowbreak", "").replace(r"\qedhere", "")
+    expr = re.sub(r"\\term\{([^{}]*)\}", r"\1", expr)
+    if labels:
+        def repl_math_ref(m: re.Match) -> str:
+            key = m.group(1)
+            val = labels.get(key, key)
+            return re.sub(r"^(?:定义|定理|命题|引理|推论|例|注)\s*", "", val)
+
+        expr = re.sub(r"\\[Cc]?ref\{([^{}]+)\}", repl_math_ref, expr)
+        expr = re.sub(r"\\eqref\{([^{}]+)\}", lambda m: f"({repl_math_ref(m)})", expr)
+    for pat, rep in MATH_MACROS:
+        expr = re.sub(pat, rep, expr)
+    expr = expr.replace(r"\begin{psmallmatrix}", r"\left(\begin{smallmatrix}").replace(r"\end{psmallmatrix}", r"\end{smallmatrix}\right)")
+    expr = expr.replace(r"\begin{bsmallmatrix}", r"\left[\begin{smallmatrix}").replace(r"\end{bsmallmatrix}", r"\end{smallmatrix}\right]")
+    expr = expr.replace(r"\llbracket", r"[\![")
+    expr = expr.replace(r"\rrbracket", r"]\!]")
+    return expr
+
+
+def math_to_mermaid_label(raw: str) -> str:
+    s = expand_math_macros(raw.strip())
+    s = s.strip("$").strip()
+    replacements = [
+        (r"\\mathbf\{([^{}]+)\}", r"\1"),
+        (r"\\mathcal\{([^{}]+)\}", r"\1"),
+        (r"\\mathrm\{([^{}]+)\}", r"\1"),
+        (r"\\operatorname\*?\{([^{}]+)\}", r"\1"),
+        (r"\\mathbb\{([^{}]+)\}", r"\1"),
+        (r"\\text\{([^{}]+)\}", r"\1"),
+        (r"\\times", "×"),
+        (r"\\otimes", "⊗"),
+        (r"\\oplus", "⊕"),
+        (r"\\circ", "∘"),
+        (r"\\cong", "≅"),
+        (r"\\ncong", "≇"),
+        (r"\\simeq", "≃"),
+        (r"\\dashv", "⊣"),
+        (r"\\exists!", "∃!"),
+        (r"\\exists", "∃"),
+        (r"\\forall", "∀"),
+        (r"\\to", "→"),
+        (r"\\mapsto", "↦"),
+        (r"\\Rightarrow", "⇒"),
+        (r"\\Leftrightarrow", "⇔"),
+        (r"\\alpha", "α"),
+        (r"\\beta", "β"),
+        (r"\\gamma", "γ"),
+        (r"\\delta", "δ"),
+        (r"\\eta", "η"),
+        (r"\\varepsilon", "ε"),
+        (r"\\epsilon", "ε"),
+        (r"\\mu", "μ"),
+        (r"\\pi", "π"),
+        (r"\\iota", "ι"),
+        (r"\\lambda", "λ"),
+        (r"\\phi", "φ"),
+        (r"\\varphi", "φ"),
+        (r"\\psi", "ψ"),
+        (r"\\tau", "τ"),
+        (r"\\sigma", "σ"),
+        (r"\\theta", "θ"),
+        (r"\\omega", "ω"),
+        (r"\\Omega", "Ω"),
+        (r"\\Delta", "Δ"),
+        (r"\\Sigma", "Σ"),
+        (r"\\Pi", "Π"),
+        (r"\\Gamma", "Γ"),
+        (r"\\Lambda", "Λ"),
+        (r"\\infty", "∞"),
+        (r"\\bot", "⊥"),
+        (r"\\top", "⊤"),
+        (r"\\in", "∈"),
+        (r"\\subseteq", "⊆"),
+        (r"\\subset", "⊂"),
+        (r"\\le", "≤"),
+        (r"\\ge", "≥"),
+        (r"\\neq", "≠"),
+        (r"\\cdot", "·"),
+        (r"\\;", " "),
+        (r"\\,", " "),
+        (r"\\ ", " "),
+    ]
+    for pat, rep in replacements:
+        s = re.sub(pat, rep, s)
+    s = re.sub(r"\{([^{}]+)\}", r"\1", s)
+    s = re.sub(r"\{([^{}]+)\}", r"\1", s)
+    s = s.replace('"', "'").replace("\n", " ").strip()
+    return s
+
+
+def split_top_level(text: str, sep: str) -> List[str]:
+    parts: List[str] = []
+    buf: List[str] = []
+    depth_brace = 0
+    depth_bracket = 0
+    in_quotes = False
+    i = 0
+    n = len(text)
+    sep_len = len(sep)
+    while i < n:
+        ch = text[i]
+        if ch == '"' and (i == 0 or text[i - 1] != "\\"):
+            in_quotes = not in_quotes
+        if not in_quotes:
+            if ch == "{":
+                depth_brace += 1
+            elif ch == "}":
+                depth_brace = max(0, depth_brace - 1)
+            elif ch == "[":
+                depth_bracket += 1
+            elif ch == "]":
+                depth_bracket = max(0, depth_bracket - 1)
+            elif (
+                depth_brace == 0
+                and depth_bracket == 0
+                and text[i : i + sep_len] == sep
+            ):
+                parts.append("".join(buf))
+                buf = []
+                i += sep_len
+                continue
+        buf.append(ch)
+        i += 1
+    parts.append("".join(buf))
+    return parts
+
+
+def convert_tikzcd_to_mermaid(body: str) -> str:
+    body = body.strip()
+    if body.startswith("["):
+        depth = 0
+        for idx, ch in enumerate(body):
+            if ch == "[":
+                depth += 1
+            elif ch == "]":
+                depth -= 1
+                if depth == 0:
+                    body = body[idx + 1 :].strip()
+                    break
+
+    body = re.sub(r"\\\\\s*\[[^\]]*\]", r"\\\\", body)
+    raw_rows = split_top_level(body, r"\\")
+
+    nodes: Dict[Tuple[int, int], str] = {}
+    edges: List[Tuple[Tuple[int, int], Tuple[int, int], str, str]] = []
+    ar_pattern = re.compile(r"\\(?:arrow|ar)\s*\[([^\]]*)\]")
+
+    for r_idx, raw_row in enumerate(raw_rows):
+        if not raw_row.strip():
+            continue
+        cells = split_top_level(raw_row, "&")
+        for c_idx, cell in enumerate(cells):
+            arrows = list(ar_pattern.finditer(cell))
+            node_text = ar_pattern.sub("", cell).strip()
+            if node_text:
+                nodes[(r_idx, c_idx)] = math_to_mermaid_label(node_text)
+            for m in arrows:
+                opts_raw = m.group(1)
+                opts = [o.strip() for o in split_top_level(opts_raw, ",") if o.strip()]
+                if not opts:
+                    continue
+                dr, dc = 0, 0
+                direction = ""
+                style = "-->"
+                label = ""
+                for o in opts:
+                    if re.fullmatch(r"[lrud]+", o):
+                        direction = o
+                        dr = o.count("d") - o.count("u")
+                        dc = o.count("r") - o.count("l")
+                    elif o in ("dashed", "dotted"):
+                        style = "-.->"
+                    elif o.startswith("Rightarrow"):
+                        style = "==>"
+                    elif o in ("equal", "equals", "no head"):
+                        style = "---"
+                    elif '"' in o:
+                        qm = re.search(r'"([^"]*)"', o)
+                        if qm:
+                            lbl = math_to_mermaid_label(qm.group(1))
+                            label = f"{label} {lbl}".strip() if label else lbl
+                if direction:
+                    target = (r_idx + dr, c_idx + dc)
+                    edges.append(((r_idx, c_idx), target, style, label))
+
+    if not nodes:
+        return ""
+
+    lines = ["```mermaid", "flowchart LR"]
+    for src, dst, _, _ in edges:
+        nodes.setdefault(src, "·")
+        nodes.setdefault(dst, "·")
+
+    for (r, c), lbl in sorted(nodes.items()):
+        nid = f"n{r}_{c}"
+        safe = lbl if lbl else "·"
+        lines.append(f'    {nid}["{safe}"]')
+
+    for (sr, sc), (tr, tc), style, lbl in edges:
+        s_id = f"n{sr}_{sc}"
+        t_id = f"n{tr}_{tc}"
+        if lbl:
+            if style == "---":
+                lines.append(f'    {s_id} ---|"{lbl}"| {t_id}')
+            elif style == "-.->":
+                lines.append(f'    {s_id} -.->|"{lbl}"| {t_id}')
+            elif style == "==>":
+                lines.append(f'    {s_id} ==>|"{lbl}"| {t_id}')
+            else:
+                lines.append(f'    {s_id} -->|"{lbl}"| {t_id}')
+        else:
+            lines.append(f"    {s_id} {style} {t_id}")
+    lines.append("```")
+    return "\n".join(lines)
+
+
+def read_balanced_braces(text: str, pos: int) -> Tuple[str, int]:
+    if pos >= len(text) or text[pos] != "{":
+        return "", pos
+    depth = 0
+    start = pos + 1
+    i = pos
+    while i < len(text):
+        ch = text[i]
+        if ch == "\\" and i + 1 < len(text):
+            i += 2
+            continue
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                return text[start:i], i + 1
+        i += 1
+    return text[start:], len(text)
+
+
+def replace_cmd_1arg(text: str, cmd: str, fn) -> str:
+    out: List[str] = []
+    i = 0
+    needle = f"\\{cmd}{{"
+    n = len(text)
+    while i < n:
+        idx = text.find(needle, i)
+        if idx == -1:
+            out.append(text[i:])
+            break
+        out.append(text[i:idx])
+        arg, end_pos = read_balanced_braces(text, idx + len(cmd) + 1)
+        out.append(fn(arg))
+        i = end_pos
+    return "".join(out)
+
+
+def extract_labels_pass1() -> Dict[str, str]:
+    labels: Dict[str, str] = {}
+    for tex_name, _, ch_num, _ in CHAPTER_SPECS:
+        path = LATEX_DIR / tex_name
+        if not path.exists():
+            continue
+        content = path.read_text(encoding="utf-8")
+        lines = [ln for ln in content.splitlines() if not ln.lstrip().startswith("%")]
+        clean = "\n".join(lines)
+
+        sec_cnt = 0
+        sub_cnt = 0
+        thm_cnt = 0
+        current_ref = f"第 {ch_num} 章" if isinstance(ch_num, int) else f"附录 {ch_num}"
+
+        token_pat = re.compile(
+            r"\\chapter\*?\{|\\section\*?\{|\\subsection\*?\{|"
+            r"\\begin\{(definition|theorem|proposition|lemma|corollary|example|remark)\}|"
+            r"\\label\{([^{}]+)\}"
+        )
+        for m in token_pat.finditer(clean):
+            tok = m.group(0)
+            if tok.startswith(r"\chapter"):
+                if isinstance(ch_num, int):
+                    current_ref = f"第 {ch_num} 章"
+                elif ch_num is not None:
+                    current_ref = f"附录 {ch_num}"
+                else:
+                    current_ref = "前言"
+            elif tok.startswith(r"\section{"):
+                sec_cnt += 1
+                sub_cnt = 0
+                current_ref = f"第 {ch_num}.{sec_cnt} 节" if ch_num is not None else f"第 {sec_cnt} 节"
+            elif tok.startswith(r"\subsection{"):
+                sub_cnt += 1
+                current_ref = f"第 {ch_num}.{sec_cnt}.{sub_cnt} 节" if ch_num is not None else f"第 {sec_cnt}.{sub_cnt} 节"
+            elif tok.startswith(r"\begin{"):
+                env = m.group(1)
+                thm_cnt += 1
+                prefix = f"{ch_num}.{thm_cnt}" if ch_num is not None else str(thm_cnt)
+                current_ref = f"{ENV_CN_NAMES[env]} {prefix}"
+            elif m.group(2):
+                labels[m.group(2)] = current_ref
+    return labels
+
+
+def convert_tabular_to_md(body: str, labels: Dict[str, str]) -> str:
+    s = body.strip()
+    if s.startswith("{"):
+        _, pos = read_balanced_braces(s, 0)
+        s = s[pos:].strip()
+        if s.startswith("{"):
+            _, pos2 = read_balanced_braces(s, 0)
+            s = s[pos2:].strip()
+
+    s = re.sub(r"\\(toprule|midrule|bottomrule|hline|centering|small|footnotesize)\b", "", s)
+    raw_rows = [r.strip() for r in split_top_level(s, r"\\") if r.strip()]
+    if not raw_rows:
+        return ""
+
+    md_rows: List[List[str]] = []
+    for row in raw_rows:
+        cells = [
+            convert_inline_text(c.strip().replace("\n", " "), labels).replace("|", "\\|")
+            for c in split_top_level(row, "&")
+        ]
+        md_rows.append(cells)
+
+    ncols = max(len(r) for r in md_rows)
+    out = []
+    header = md_rows[0] + [""] * (ncols - len(md_rows[0]))
+    out.append("| " + " | ".join(header) + " |")
+    out.append("| " + " | ".join(["---"] * ncols) + " |")
+    for row in md_rows[1:]:
+        padded = row + [""] * (ncols - len(row))
+        out.append("| " + " | ".join(padded) + " |")
+    return "\n".join(out)
+
+
+def blockquote_lines(text: str, header: str) -> str:
+    lines = text.strip().splitlines()
+    out = [f"> {header}"]
+    for ln in lines:
+        if ln.strip() == "":
+            out.append(">")
+        else:
+            out.append(f"> {ln}")
+    return "\n".join(out)
+
+
+def clean_texcl_comments(code: str, lang: str) -> str:
+    """还原 listings(texcl=true) 注释里的 LaTeX 转义，使 Markdown 中 Python 代码可直接运行。"""
+    marker = "#" if lang == "python" else ("--" if lang in ("haskell", "lean") else "//")
+    out_lines = []
+    for ln in code.splitlines():
+        if marker in ln:
+            idx = ln.find(marker)
+            # 简单避开字符串中的注释符（针对常见单行行尾注释）
+            before, after = ln[:idx], ln[idx:]
+            if before.count('"') % 2 == 0 and before.count("'") % 2 == 0:
+                after = (
+                    after.replace(r"\_", "_")
+                    .replace(r"\%", "%")
+                    .replace(r"\&", "&")
+                    .replace(r"\#", "#")
+                    .replace(r"\^{}", "^")
+                )
+                ln = before + after
+        out_lines.append(ln)
+    return "\n".join(out_lines)
+
+
+def convert_inline_text(text: str, labels: Dict[str, str]) -> str:
+    math_slots: List[str] = []
+
+    def protect_display(m):
+        expanded = expand_math_macros(m.group(1), labels)
+        math_slots.append(f"$${expanded}$$")
+        return f"@@MATH{len(math_slots)-1}@@"
+
+    def protect_inline(m):
+        expanded = expand_math_macros(m.group(1), labels)
+        math_slots.append(f"${expanded}$")
+        return f"@@MATH{len(math_slots)-1}@@"
+
+    s = re.sub(r"\$\$(.*?)\$\$", protect_display, text, flags=re.S)
+    s = s.replace(r"\$", "@@DOLLAR@@")
+    s = re.sub(r"\$([^$\n]+?)\$", protect_inline, s)
+
+    # 重音符号转换（LaTeX 传统写法 -> Unicode，避免校验残留命令）
+    accent_map = [
+        (r"\\`a", "à"), (r"\\'e", "é"), (r"\\'E", "É"), (r"\\`e", "è"),
+        (r"\\^a", "â"), (r"\\^o", "ô"), (r"\\^i", "î"),
+        (r'\\"o', "ö"), (r'\\"u', "ü"), (r'\\"a', "ä"),
+        (r"\\v\{C\}", "Č"), (r"\\v\{c\}", "č"), (r"\\v\{S\}", "Š"), (r"\\v\{s\}", "š"),
+        (r"\\c\{c\}", "ç"), (r"\\aa(?![A-Za-z])", "å"), (r"\\AA(?![A-Za-z])", "Å"),
+        (r"\\l(?![A-Za-z])", "ł"), (r"\\L(?![A-Za-z])", "Ł"),
+    ]
+    for pat, rep in accent_map:
+        s = re.sub(pat, rep, s)
+
+    s = re.sub(r"\\label\{[^{}]+\}", "", s)
+    s = re.sub(r"\\idxtarget\{[^{}]+\}", "", s)
+    s = re.sub(r"\\texorpdfstring\{[^{}]*\}\{([^{}]*)\}", r"\1", s)
+    s = re.sub(r"\\addcontentsline\{[^{}]+\}\{[^{}]+\}\{[^{}]+\}", "", s)
+    s = re.sub(r"\\markboth\{[^{}]+\}\{[^{}]+\}", "", s)
+    s = re.sub(
+        r"\\(clearpage|newpage|noindent|centering|small|normalsize|footnotesize|scriptsize|bigskip|medskip|smallskip|quad|qquad|allowbreak|enskip|phantomsection|qedhere)\b",
+        "",
+        s,
+    )
+    s = re.sub(r"\\vspace\*?\{[^{}]+\}", "", s)
+    s = re.sub(r"\\hspace\*?\{[^{}]+\}", " ", s)
+
+    s = s.replace(r"\easy{}", "**[基础]** ").replace(r"\easy", "**[基础]** ")
+    s = s.replace(r"\med{}", "**[进阶]** ").replace(r"\med", "**[进阶]** ")
+    s = s.replace(r"\hard{}", "**[挑战]** ").replace(r"\hard", "**[挑战]** ")
+    s = s.replace(r"\codeex{}", "**[编程]** ").replace(r"\codeex", "**[编程]** ")
+    s = s.replace(r"\LaTeX{}", "LaTeX").replace(r"\LaTeX", "LaTeX")
+
+    def repl_cn_sec_ref(m):
+        return labels.get(m.group(1), m.group(1))
+
+    s = re.sub(r"第[~ ]*\\[Cc]?ref\{([^{}]+)\}[~ ]*[章节]", repl_cn_sec_ref, s)
+
+    def repl_ref(m):
+        prefix = m.group(1) or ""
+        key = m.group(2)
+        val = labels.get(key, key)
+        if prefix and val.startswith(prefix):
+            return val
+        if prefix:
+            return f"{prefix} {val}"
+        return val
+
+    s = re.sub(r"(定义|定理|命题|引理|推论|例|注)?[~ ]*\\[Cc]?ref\{([^{}]+)\}", repl_ref, s)
+    s = re.sub(r"\\eqref\{([^{}]+)\}", lambda m: f"({labels.get(m.group(1), m.group(1))})", s)
+
+    for _ in range(3):
+        s = replace_cmd_1arg(s, "textbf", lambda a: f"**{a}**")
+        s = replace_cmd_1arg(s, "term", lambda a: f"**{a}**")
+        s = replace_cmd_1arg(s, "emph", lambda a: f"*{a}*")
+        s = replace_cmd_1arg(s, "textit", lambda a: f"*{a}*")
+        s = replace_cmd_1arg(s, "textsc", lambda a: a)
+        s = replace_cmd_1arg(s, "texttt", lambda a: f"`{a}`")
+        s = replace_cmd_1arg(s, "code", lambda a: f"`{a}`")
+        s = replace_cmd_1arg(s, "url", lambda a: f"<{a}>")
+        s = replace_cmd_1arg(s, "footnote", lambda a: f"（注：{a}）")
+
+    s = re.sub(r"\\href\{([^{}]+)\}\{([^{}]+)\}", r"[\2](\1)", s)
+
+    s = s.replace("---", "——").replace("--", "–")
+    s = s.replace("~", " ")
+    s = s.replace(r"\%", "%").replace(r"\&", "&").replace(r"\_", "_").replace(r"\#", "#")
+    s = s.replace(r"\{", "{").replace(r"\}", "}")
+    s = s.replace("``", "“").replace("''", "”")
+    s = s.replace("@@DOLLAR@@", r"\$")
+
+    for idx, val in enumerate(math_slots):
+        s = s.replace(f"@@MATH{idx}@@", val)
+    return s
+
+
+def convert_chapter(tex_path: Path, ch_num, labels: Dict[str, str]) -> str:
+    raw = tex_path.read_text(encoding="utf-8")
+
+    def expand_subinput(m: re.Match) -> str:
+        sub = LATEX_DIR / Path(m.group(1)).name
+        return sub.read_text(encoding="utf-8") if sub.exists() else ""
+
+    raw = re.sub(
+        r"\\IfFileExists\{chapters/([A-Za-z0-9_]+\.tex)\}\{[^{}]*\}\{[^{}]*\}",
+        expand_subinput,
+        raw,
+    )
+    raw = re.sub(
+        r"\\input\{chapters/([A-Za-z0-9_]+)(?:\.tex)?\}",
+        lambda m: (LATEX_DIR / f"{m.group(1)}.tex").read_text(encoding="utf-8")
+        if (LATEX_DIR / f"{m.group(1)}.tex").exists()
+        else "",
+        raw,
+    )
+
+    md_diagram_slots: List[str] = []
+
+    def stash_custom_diagram(m):
+        lines = [re.sub(r"^\s*%\s?", "", ln) for ln in m.group(1).strip().splitlines()]
+        md_diagram_slots.append("\n".join(lines))
+        return f"\n@@MDDIAG{len(md_diagram_slots)-1}@@\n"
+
+    raw = re.sub(
+        r"%\s*@md-diagram-start\s*\n(.*?)%\s*@md-diagram-end\s*\n(?:\\begin\{(?:tikzpicture|center)\}.*?\\end\{(?:tikzpicture|center)\})?",
+        stash_custom_diagram,
+        raw,
+        flags=re.S,
+    )
+
+    code_slots: List[str] = []
+
+    def stash_code(lang: str):
+        def _inner(m):
+            code = clean_texcl_comments(m.group(1).strip("\n"), lang)
+            code_slots.append(f"```{lang}\n{code}\n```")
+            return f"\n@@CODE{len(code_slots)-1}@@\n"
+
+        return _inner
+
+    raw = re.sub(r"\\begin\{pythoncode\}(?:\[[^\]]*\])?(.*?)\\end\{pythoncode\}", stash_code("python"), raw, flags=re.S)
+    raw = re.sub(r"\\begin\{haskellcode\}(?:\[[^\]]*\])?(.*?)\\end\{haskellcode\}", stash_code("haskell"), raw, flags=re.S)
+    raw = re.sub(r"\\begin\{tscode\}(?:\[[^\]]*\])?(.*?)\\end\{tscode\}", stash_code("typescript"), raw, flags=re.S)
+    raw = re.sub(r"\\begin\{leancode\}(?:\[[^\]]*\])?(.*?)\\end\{leancode\}", stash_code("lean"), raw, flags=re.S)
+    raw = re.sub(r"\\begin\{rustcode\}(?:\[[^\]]*\])?(.*?)\\end\{rustcode\}", stash_code("rust"), raw, flags=re.S)
+    raw = re.sub(r"\\begin\{verbatim\}(.*?)\\end\{verbatim\}", stash_code("text"), raw, flags=re.S)
+
+    cleaned_lines = []
+    for ln in raw.splitlines():
+        if ln.lstrip().startswith("%"):
+            continue
+        ln = re.sub(r"(?<!\\)%.*$", "", ln)
+        cleaned_lines.append(ln)
+    text = "\n".join(cleaned_lines)
+
+    # 花括号包裹的可选参数（如 [{$\Spec \Z[i]$ 的纤维}]）内含方括号，先以占位符保护
+    def protect_braced_optarg(src: str) -> str:
+        out, i = [], 0
+        pat = re.compile(r"\\begin\{[A-Za-z*]+\}\[\{")
+        while True:
+            m = pat.search(src, i)
+            if not m:
+                out.append(src[i:])
+                return "".join(out)
+            inner, end = read_balanced_braces(src, m.end() - 1)
+            if end < len(src) and src[end] == "]":
+                out.append(src[i : m.end() - 2] + "[" + inner.replace("[", "@@LB@@").replace("]", "@@RB@@") + "]")
+                i = end + 1
+            else:
+                out.append(src[i : m.end()])
+                i = m.end()
+
+    text = protect_braced_optarg(text)
+    text = re.sub(r"\\begin\{adjustbox\}\{[^{}]*\}", "", text)
+    text = text.replace(r"\end{adjustbox}", "")
+    text = re.sub(r"\\begin\{center\}", "", text)
+    text = text.replace(r"\end{center}", "")
+    text = re.sub(r"\\begin\{multicols\}\{[^{}]*\}(?:\[[^\]]*\])?", "", text)
+    text = text.replace(r"\end{multicols}", "")
+    text = re.sub(r"\\begingroup|\\endgroup|\\raggedright|\\columnbreak|\\hfill", "", text)
+    text = re.sub(r"\\begin\{tcolorbox\}(?:\[[^\]]*\])?", "\n> ", text)
+    text = text.replace(r"\end{tcolorbox}", "\n")
+    text = re.sub(r"\\rule\{[^{}]+\}\{[^{}]+\}", "", text)
+    text = re.sub(r"\\color\{[^{}]+\}", "", text)
+    text = re.sub(r"\\fontsize\{[^{}]+\}\{[^{}]+\}\\selectfont", "", text)
+    text = re.sub(r"\\kern[0-9.]+(?:em|pt|ex)", "", text)
+    text = re.sub(r"\\(?:heiti|songti|kaishu|sffamily|bfseries|par)\b", "", text)
+
+    text = re.sub(r"\\providecommand\{\\catindex(?:head|item)\}.*?(?=\\setlength|\\begin\{multicols\}|\Z)", "", text, flags=re.S)
+    text = re.sub(r"\\setlength\{[^{}]+\}\{[^{}]+\}", "", text)
+    text = re.sub(r"\\catindexhead\{([^{}]+)\}", r"\n## \1\n", text)
+
+    def replace_catindexitem(src: str) -> str:
+        out = []
+        i = 0
+        pat = re.compile(r"\\catindexitem(?:\[[^\]]*\])?\{")
+        while i < len(src):
+            m = pat.search(src, i)
+            if not m:
+                out.append(src[i:])
+                break
+            out.append(src[i : m.start()])
+            en, p1 = read_balanced_braces(src, m.end() - 1)
+            while p1 < len(src) and src[p1].isspace():
+                p1 += 1
+            cn, p2 = read_balanced_braces(src, p1)
+            out.append(f"- **{en}** — {cn}")
+            i = p2
+        return "".join(out)
+
+    text = replace_catindexitem(text)
+
+    diagram_slots: List[str] = []
+
+    def stash_tikzcd(m):
+        mmd = convert_tikzcd_to_mermaid(m.group(1))
+        diagram_slots.append(mmd)
+        return f"\n@@DIAG{len(diagram_slots)-1}@@\n"
+
+    text = re.sub(r"\\\[\s*\\begin\{tikzcd\}(.*?)\\end\{tikzcd\}\s*\\\]", stash_tikzcd, text, flags=re.S)
+    text = re.sub(r"\\begin\{tikzcd\}(.*?)\\end\{tikzcd\}", stash_tikzcd, text, flags=re.S)
+
+    def strip_texorpdfstring(src: str) -> str:
+        out = []
+        i = 0
+        needle = r"\texorpdfstring{"
+        while i < len(src):
+            idx = src.find(needle, i)
+            if idx == -1:
+                out.append(src[i:])
+                break
+            out.append(src[i:idx])
+            a, p1 = read_balanced_braces(src, idx + len(needle) - 1)
+            _, p2 = read_balanced_braces(src, p1)
+            out.append(a)
+            i = p2
+        return "".join(out)
+
+    text = strip_texorpdfstring(text)
+
+    def repl_align(m):
+        inner = re.sub(r"\\label\{[^{}]+\}", "", m.group(1).strip())
+        inner = expand_math_macros(inner, labels)
+        return f"\n$$\n\\begin{{aligned}}\n{inner}\n\\end{{aligned}}\n$$\n"
+
+    text = re.sub(r"\\begin\{(?:align|gather)\*?\}(.*?)\\end\{(?:align|gather)\*?\}", repl_align, text, flags=re.S)
+
+    def repl_multline(m):
+        inner = re.sub(r"\\label\{[^{}]+\}", "", m.group(1).strip())
+        inner = expand_math_macros(inner, labels)
+        return f"\n$$\n\\begin{{gathered}}\n{inner}\n\\end{{gathered}}\n$$\n"
+
+    text = re.sub(r"\\begin\{multline\*?\}(.*?)\\end\{multline\*?\}", repl_multline, text, flags=re.S)
+
+    def repl_eq(m):
+        inner = re.sub(r"\\label\{[^{}]+\}", "", m.group(1).strip())
+        inner = expand_math_macros(inner, labels)
+        return f"\n$$\n{inner}\n$$\n"
+
+    text = re.sub(r"\\begin\{equation\*?\}(.*?)\\end\{equation\*?\}", repl_eq, text, flags=re.S)
+
+    def repl_display_math(m):
+        inner = expand_math_macros(m.group(1).strip(), labels)
+        return f"\n$$\n{inner}\n$$\n"
+
+    text = re.sub(r"(?<!\\)\\\[(.*?)(?<!\\)\\\]", repl_display_math, text, flags=re.S)
+
+    table_slots: List[str] = []
+
+    def stash_table(m):
+        md_tbl = convert_tabular_to_md(m.group(1), labels)
+        table_slots.append(md_tbl)
+        return f"\n@@TBL{len(table_slots)-1}@@\n"
+
+    text = re.sub(r"\\begin\{table\}(?:\[[^\]]*\])?", "", text)
+    text = text.replace(r"\end{table}", "")
+    text = re.sub(r"\\caption\{([^{}]+)\}", lambda m: f"\n**表：{convert_inline_text(m.group(1), labels)}**\n", text)
+    text = re.sub(r"\\begin\{tabularx?\}(.*?)\\end\{tabularx?\}", stash_table, text, flags=re.S)
+
+    sec_cnt = 0
+    sub_cnt = 0
+
+    def replace_heading_cmd(src: str, cmd: str, handler) -> str:
+        out = []
+        i = 0
+        pat = re.compile(rf"\\{cmd}(\*?)\{{")
+        while i < len(src):
+            m = pat.search(src, i)
+            if not m:
+                out.append(src[i:])
+                break
+            out.append(src[i : m.start()])
+            starred = m.group(1) == "*"
+            arg, end_pos = read_balanced_braces(src, m.end() - 1)
+            out.append(handler(starred, arg))
+            i = end_pos
+        return "".join(out)
+
+    def handle_chapter(starred: bool, raw_title: str) -> str:
+        title = convert_inline_text(raw_title, labels)
+        if starred:
+            return f"# {title}\n"
+        if isinstance(ch_num, int):
+            return f"# 第 {ch_num} 章 {title}\n"
+        if ch_num is not None:
+            return f"# 附录 {ch_num} {title}\n"
+        return f"# {title}\n"
+
+    def handle_section(starred: bool, raw_title: str) -> str:
+        nonlocal sec_cnt, sub_cnt
+        title = convert_inline_text(raw_title, labels)
+        if starred:
+            return f"\n## {title}\n"
+        sec_cnt += 1
+        sub_cnt = 0
+        prefix = f"{ch_num}.{sec_cnt} " if ch_num is not None else ""
+        return f"\n## {prefix}{title}\n"
+
+    def handle_subsection(starred: bool, raw_title: str) -> str:
+        nonlocal sub_cnt
+        title = convert_inline_text(raw_title, labels)
+        if starred:
+            return f"\n### {title}\n"
+        sub_cnt += 1
+        prefix = f"{ch_num}.{sec_cnt}.{sub_cnt} " if ch_num is not None else ""
+        return f"\n### {prefix}{title}\n"
+
+    # 按文档顺序单遍处理各级标题，保证小节编号随所在节递增（如 3.1.1 而非 3.4.1）
+    heading_handlers = {
+        "chapter": handle_chapter,
+        "section": handle_section,
+        "subsection": handle_subsection,
+        "subsubsection": lambda _s, t: f"\n#### {convert_inline_text(t, labels)}\n",
+    }
+    out_parts = []
+    pos = 0
+    head_pat = re.compile(r"\\(chapter|section|subsection|subsubsection)(\*?)\{")
+    while True:
+        m = head_pat.search(text, pos)
+        if not m:
+            out_parts.append(text[pos:])
+            break
+        out_parts.append(text[pos : m.start()])
+        arg, end_pos = read_balanced_braces(text, m.end() - 1)
+        out_parts.append(heading_handlers[m.group(1)](m.group(2) == "*", arg))
+        pos = end_pos
+    text = "".join(out_parts)
+
+    def convert_list(m):
+        kind = m.group(1)
+        body = m.group(2)
+        items = re.split(r"\\item(?:\[[^\]]*\])?\s*", body)
+        items = [it.strip() for it in items if it.strip()]
+        out = []
+        if kind == "exercises":
+            out.append("\n## 本章习题\n")
+            for idx, it in enumerate(items, 1):
+                prefix = f"**{ch_num}.{idx}** " if ch_num is not None else f"{idx}. "
+                out.append(f"{idx}. {prefix}{it}")
+        elif kind == "enumerate":
+            for idx, it in enumerate(items, 1):
+                out.append(f"{idx}. {it}")
+        else:
+            for it in items:
+                out.append(f"- {it}")
+        return "\n" + "\n".join(out) + "\n"
+
+    for _ in range(3):
+        text = re.sub(
+            r"\\begin\{(itemize|enumerate|exercises)\}(?:\[[^\]]*\])?(.*?)\\end\{\1\}",
+            convert_list,
+            text,
+            flags=re.S,
+        )
+
+    thm_cnt = 0
+
+    def repl_thm_env(m):
+        nonlocal thm_cnt
+        env = m.group(1)
+        opt = m.group(2)
+        body = convert_inline_text(m.group(3).strip(), labels)
+        thm_cnt += 1
+        num = f"{ch_num}.{thm_cnt}" if ch_num is not None else str(thm_cnt)
+        cn = ENV_CN_NAMES[env]
+        title_suffix = f"（{convert_inline_text(opt, labels)}）" if opt else ""
+        if env == "definition":
+            return "\n" + blockquote_lines(body, f"[!NOTE] {cn} {num}{title_suffix}") + "\n"
+        if env in ("theorem", "proposition", "lemma", "corollary"):
+            return "\n" + blockquote_lines(body, f"[!IMPORTANT] {cn} {num}{title_suffix}") + "\n"
+        if env == "example":
+            return f"\n#### {cn} {num}{title_suffix}\n\n{body}\n"
+        return f"\n> **{cn} {num}{title_suffix}**：{body}\n"
+
+    text = re.sub(
+        r"\\begin\{(definition|theorem|proposition|lemma|corollary|example|remark)\}(?:\[([^\]]*)\])?(.*?)\\end\{\1\}",
+        repl_thm_env,
+        text,
+        flags=re.S,
+    )
+
+    def repl_proof(m):
+        opt = m.group(1)
+        body = convert_inline_text(m.group(2).strip(), labels)
+        hdr = f"**{convert_inline_text(opt, labels)}.**" if opt else "**证明.**"
+        return f"\n{hdr} {body} $\\blacksquare$\n"
+
+    text = re.sub(r"\\begin\{proof\}(?:\[([^\]]*)\])?(.*?)\\end\{proof\}", repl_proof, text, flags=re.S)
+
+    def repl_solution(m):
+        opt = m.group(1)
+        body = convert_inline_text(m.group(2).strip(), labels)
+        hdr = f"**{convert_inline_text(opt, labels)}.**" if opt else "**解.**"
+        return f"\n{hdr} {body}\n"
+
+    text = re.sub(r"\\begin\{solution\}(?:\[([^\]]*)\])?(.*?)\\end\{solution\}", repl_solution, text, flags=re.S)
+
+    def repl_quote(m):
+        lines = convert_inline_text(m.group(1).strip(), labels).strip().splitlines()
+        return "\n" + "\n".join(f"> {ln}" if ln.strip() else ">" for ln in lines) + "\n"
+
+    text = re.sub(r"\\begin\{quote\}\s*(?:\\small\s*)?(.*?)\\end\{quote\}", repl_quote, text, flags=re.S)
+
+    def repl_box(m):
+        env = m.group(1)
+        opt = m.group(2)
+        body = convert_inline_text(m.group(3).strip(), labels)
+        suffix = f"：{convert_inline_text(opt, labels)}" if opt else ""
+        if env == "intuition":
+            hdr = f"[!TIP] {convert_inline_text(opt, labels)}" if opt else "[!TIP]"
+            return "\n" + blockquote_lines(body, hdr) + "\n"
+        if env == "pitfall":
+            hdr = f"[!WARNING] {convert_inline_text(opt, labels)}" if opt else "[!WARNING]"
+            return "\n" + blockquote_lines(body, hdr) + "\n"
+        if env == "masterbox":
+            hdr = f"[!NOTE] {convert_inline_text(opt, labels)}" if opt else "[!NOTE] 按语"
+            return "\n" + blockquote_lines(body, hdr) + "\n"
+        return f"\n---\n\n#### 数值与代码镜像{suffix}\n\n{body}\n\n---\n"
+
+    text = re.sub(
+        r"\\begin\{(intuition|codemirror|pitfall|masterbox)\}(?:\[([^\]]*)\])?(.*?)\\end\{\1\}",
+        repl_box,
+        text,
+        flags=re.S,
+    )
+
+    text = convert_inline_text(text, labels)
+
+    for idx, val in enumerate(table_slots):
+        text = text.replace(f"@@TBL{idx}@@", val)
+    for idx, val in enumerate(diagram_slots):
+        text = text.replace(f"@@DIAG{idx}@@", val)
+    for idx, val in enumerate(md_diagram_slots):
+        text = text.replace(f"@@MDDIAG{idx}@@", val)
+    for idx, val in enumerate(code_slots):
+        text = text.replace(f"@@CODE{idx}@@", val)
+
+    text = text.replace("@@LB@@", "[").replace("@@RB@@", "]")
+    text = re.sub(r"\n{3,}", "\n\n", text).strip() + "\n"
+    return text
+
+
+def validate_markdown(md_path: Path, text: str) -> List[str]:
+    issues: List[str] = []
+    stripped = re.sub(r"```.*?```", "", text, flags=re.S)
+    stripped = re.sub(r"`[^`\n]+`", "", stripped)
+    stripped = re.sub(r"\$\$.*?\$\$", "", stripped, flags=re.S)
+    stripped = re.sub(r"(?<!\\)\$[^$\n]+?(?<!\\)\$", "", stripped)
+
+    bad_cmds = re.findall(
+        r"\\(?:begin|end|section|subsection|chapter|textbf|emph|textit|texttt|cref|ref|label|item|ar|arrow)\b",
+        stripped,
+    )
+    if bad_cmds:
+        issues.append(f"{md_path.name}: 发现残留 LaTeX 命令 {sorted(set(bad_cmds))}")
+    if "@@CODE" in text or "@@DIAG" in text or "@@TBL" in text or "@@MATH" in text:
+        issues.append(f"{md_path.name}: 存在未还原占位符")
+    return issues
+
+
+def write_summary(generated: List[Tuple[str, str]]) -> None:
+    lines = [
+        "# 《超级几何学：流形、曲率、同伦与规范场》目录",
+        "",
+        "> 综合 23 部开放获取几何与拓扑经典原著精华，配备 Python（NumPy / SciPy / DEC / TDA）可运行计算镜像及全 120 题完整解答。",
+        "",
+    ]
+    part_headers = {
+        "01-smooth-manifolds-transversality.md": "## 第一编：光滑流形、外微积分与 de Rham 理论",
+        "04-connections-levi-civita-frames.md": "## 第二编：Riemann 几何、度量曲率、伪 Riemann 与辛拓扑",
+        "09-fundamental-group-covering-svk.md": "## 第三编：代数拓扑、同伦论与低维拓扑",
+        "14-vector-principal-bundles-classifying.md": "## 第四编：纤维丛、规范场与示性类",
+        "17-hodge-morse-theory.md": "## 第五编：整体几何综合与计算几何拓扑",
+        "app-a-glossary.md": "## 附录与索引",
+        "solutions.md": "## 独立配套册",
+    }
+    for md_name, title in generated:
+        if md_name in part_headers:
+            lines.append("")
+            lines.append(part_headers[md_name])
+            lines.append("")
+        lines.append(f"- [{title}](./{md_name})")
+    lines.append("")
+    (MD_DIR / "SUMMARY.md").write_text("\n".join(lines), encoding="utf-8")
+
+
+def main() -> int:
+    MD_DIR.mkdir(parents=True, exist_ok=True)
+    labels = extract_labels_pass1()
+    print(f"[Pass 1] 已索引 {len(labels)} 个交叉引用标签。")
+
+    all_issues: List[str] = []
+    generated: List[Tuple[str, str]] = []
+
+    for tex_name, md_name, ch_num, display_title in CHAPTER_SPECS:
+        tex_path = LATEX_DIR / tex_name
+        if not tex_path.exists():
+            continue
+        md_text = convert_chapter(tex_path, ch_num, labels)
+        out_path = MD_DIR / md_name
+        out_path.write_text(md_text, encoding="utf-8")
+        issues = validate_markdown(out_path, md_text)
+        all_issues.extend(issues)
+        generated.append((md_name, display_title))
+        print(f"[OK] {tex_name} -> markdown/{md_name} ({len(md_text.splitlines())} 行)")
+
+    write_summary(generated)
+    print(f"[OK] 已生成 markdown/SUMMARY.md（共 {len(generated)} 篇）")
+
+    if all_issues:
+        print("\n[WARN] 校验发现以下问题：")
+        for iss in all_issues:
+            print("  -", iss)
+        return 1
+    print("\n[PASS] 所有 Markdown 文件校验通过，零残留 LaTeX 布局命令！")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

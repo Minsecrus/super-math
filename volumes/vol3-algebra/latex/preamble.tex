@@ -1,30 +1,126 @@
 % ============================================================================
-% preamble.tex — 第三卷《超级代数学》排版与宏配置（骨架就绪）
+% preamble.tex — 第三卷《超级代数学》排版与宏配置
+% 说明：本卷全部私有宏集中于此；章节文件不得另行 \newcommand。
+%       外层加花括号保护的宏可直接带下标（如 \F_q、\Z_p、\OO_X）。
 % ============================================================================
 
 \input{../../../shared/latex/supermath-core.tex}
 \input{../../../shared/latex/macros-common.tex}
 
-% --- 第三卷专用代数与算术宏 ---
-\newcommand{\Spec}{\operatorname{Spec}}
-\newcommand{\Proj}{\operatorname{Proj}}
+% --- 数系、有限域与几何空间 ---
+\newcommand{\F}{{\mathbb{F}}}
+\newcommand{\A}{{\mathbb{A}}}
+\newcommand{\PP}{{\mathbb{P}}}
+\newcommand{\Gm}{{\mathbb{G}_m}}
+\newcommand{\Ga}{{\mathbb{G}_a}}
+\newcommand{\Qbar}{{\overline{\mathbb{Q}}}}
+\newcommand{\OO}{{\mathcal{O}}}
+
+% --- 哥特体理想与李代数 ---
+\newcommand{\fa}{{\mathfrak{a}}}
+\newcommand{\fb}{{\mathfrak{b}}}
+\newcommand{\fg}{{\mathfrak{g}}}
+\newcommand{\fh}{{\mathfrak{h}}}
+\newcommand{\fn}{{\mathfrak{n}}}
+\newcommand{\ft}{{\mathfrak{t}}}
+\newcommand{\fm}{{\mathfrak{m}}}
+\newcommand{\fp}{{\mathfrak{p}}}
+\newcommand{\fq}{{\mathfrak{q}}}
+\newcommand{\fP}{{\mathfrak{P}}}
+\newcommand{\fsl}{{\mathfrak{sl}}}
+\newcommand{\fgl}{{\mathfrak{gl}}}
+\newcommand{\fso}{{\mathfrak{so}}}
+\newcommand{\fsp}{{\mathfrak{sp}}}
+
+% --- 经典群 ---
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Orth}{\mathrm{O}}
+\newcommand{\Spin}{\mathrm{Spin}}
+
+% --- 群论与表示论算子 ---
 \newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Syl}{\operatorname{Syl}}
+\newcommand{\Inn}{\operatorname{Inn}}
+\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Rep}{{\mathbf{Rep}}}
+
+% --- 线性与多重线性代数 ---
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Cliff}{\operatorname{C\ell}}
+
+% --- 环、模与同调代数 ---
 \newcommand{\Char}{\operatorname{char}}
-\newcommand{\Tor}{\operatorname{Tor}}
-\newcommand{\Ext}{\operatorname{Ext}}
 \newcommand{\Frac}{\operatorname{Frac}}
 \newcommand{\Ann}{\operatorname{Ann}}
 \newcommand{\rad}{\operatorname{rad}}
-\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\nil}{\operatorname{nil}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\HH}{\mathit{HH}}
+\newcommand{\pd}{\operatorname{pd}}
+\newcommand{\gldim}{\operatorname{gl.dim}}
+\newcommand{\Depth}{\operatorname{depth}}
+\newcommand{\htt}{\operatorname{ht}}
+\newcommand{\Ass}{\operatorname{Ass}}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Lcot}{{\mathbb{L}}}
 \newcommand{\Br}{\operatorname{Br}}
+
+% --- 数论、概形与层 ---
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Specm}{\operatorname{Specm}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Div}{\operatorname{Div}}
+\newcommand{\divv}{\operatorname{div}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Bl}{\operatorname{Bl}}
+\newcommand{\sHom}{\mathcal{H}\!\mathit{om}}
+\newcommand{\et}{\text{\'et}}
+
+% --- 李理论 ---
 \newcommand{\Lie}{\operatorname{Lie}}
 \newcommand{\ad}{\operatorname{ad}}
 \newcommand{\Ad}{\operatorname{Ad}}
-\newcommand{\GL}{\mathrm{GL}}
-\newcommand{\SL}{\mathrm{SL}}
-\newcommand{\SO}{\mathrm{SO}}
-\newcommand{\SU}{\mathrm{SU}}
-\newcommand{\Spin}{\mathrm{Spin}}
+
+% --- 计算代数 ---
+\newcommand{\LT}{\operatorname{LT}}
+\newcommand{\LM}{\operatorname{LM}}
+\newcommand{\LC}{\operatorname{LC}}
+\newcommand{\multideg}{\operatorname{multideg}}
+
+% --- 本卷常用范畴 ---
+\newcommand{\Alg}{{\mathbf{Alg}}}
+\newcommand{\CAlg}{{\mathbf{CAlg}}}
+\newcommand{\Schm}{{\mathbf{Sch}}}
+\newcommand{\Coh}{{\mathbf{Coh}}}
+\newcommand{\QCoh}{{\mathbf{QCoh}}}
+
+% --- 箭头 ---
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
 
 \hypersetup{
   pdftitle={超级代数学：对称、分类、几何对偶与算术前沿},

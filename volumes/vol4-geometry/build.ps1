@@ -1,0 +1,67 @@
+# build.ps1 — 第四卷《超级几何学》主书与《习题全解》双 PDF 构建 + 6 项质量门禁 + Markdown 同步
+param(
+  [switch]$SingleColumn,
+  [switch]$SoftGate
+)
+
+$ErrorActionPreference = 'Stop'
+$volRoot   = Split-Path -Parent $MyInvocation.MyCommand.Path
+$repoRoot  = Split-Path -Parent (Split-Path -Parent $volRoot)
+$latexDir  = Join-Path $volRoot 'latex'
+$mainLog   = Join-Path $latexDir 'main.log'
+$solLog    = Join-Path $latexDir 'solutions.log'
+$checkTool = Join-Path $repoRoot 'shared\tools\check_tex_log.py'
+$mdTool    = Join-Path $volRoot 'tools\tex_to_md.py'
+
+$pyCandidates = @(
+  (Join-Path $repoRoot '.venv\Scripts\python.exe'),
+  (Join-Path (Split-Path -Parent $repoRoot) '.venv\Scripts\python.exe')
+)
+$py = 'python'
+foreach ($cand in $pyCandidates) {
+  if (Test-Path $cand) { $py = $cand; break }
+}
+
+$compactFlag = if ($SingleColumn) { 0 } else { 1 }
+$mainPdfName = if ($SingleColumn) { '超级几何学_单栏精读版.pdf' } else { '超级几何学.pdf' }
+$solPdfName  = if ($SingleColumn) { '超级几何学_习题全解_单栏精读版.pdf' } else { '超级几何学_习题全解.pdf' }
+$mainInput   = "\def\catcompact{$compactFlag}\input{main.tex}"
+$solInput    = "\def\catcompact{$compactFlag}\input{solutions.tex}"
+
+Push-Location $latexDir
+try {
+  Write-Host "=== [1/5] 正在使用 XeLaTeX 编译主书 PDF（2 遍，catcompact=$compactFlag） ===" -ForegroundColor Cyan
+  xelatex -interaction=nonstopmode -halt-on-error -jobname=main $mainInput | Out-Null
+  if ($LASTEXITCODE -ne 0) { throw "主书 XeLaTeX 第 1 遍编译失败，请检查 $mainLog" }
+  xelatex -interaction=nonstopmode -halt-on-error -jobname=main $mainInput | Out-Null
+  if ($LASTEXITCODE -ne 0) { throw "主书 XeLaTeX 第 2 遍编译失败，请检查 $mainLog" }
+  Copy-Item -Force (Join-Path $latexDir 'main.pdf') (Join-Path $volRoot $mainPdfName)
+  Write-Host "[OK] 主书 PDF 已输出至: $(Join-Path $volRoot $mainPdfName)" -ForegroundColor Green
+
+  Write-Host "=== [2/5] 正在使用 XeLaTeX 编译配套册《习题全解》PDF（2 遍，xr-hyper 同步主书编号） ===" -ForegroundColor Cyan
+  xelatex -interaction=nonstopmode -halt-on-error -jobname=solutions $solInput | Out-Null
+  if ($LASTEXITCODE -ne 0) { throw "习题全解 XeLaTeX 第 1 遍编译失败，请检查 $solLog" }
+  xelatex -interaction=nonstopmode -halt-on-error -jobname=solutions $solInput | Out-Null
+  if ($LASTEXITCODE -ne 0) { throw "习题全解 XeLaTeX 第 2 遍编译失败，请检查 $solLog" }
+  Copy-Item -Force (Join-Path $latexDir 'solutions.pdf') (Join-Path $volRoot $solPdfName)
+  Write-Host "[OK] 配套册 PDF 已输出至: $(Join-Path $volRoot $solPdfName)" -ForegroundColor Green
+} finally {
+  Pop-Location
+}
+
+Write-Host "=== [3/5] 正在执行主书日志 6 项质量门禁检查 ===" -ForegroundColor Cyan
+& $py $checkTool $mainLog
+if (($LASTEXITCODE -ne 0) -and (-not $SoftGate)) {
+  throw "主书质量门禁未通过，请根据上方体检清单修复后重编（或加 -SoftGate 忽略轻度告警）！"
+}
+
+Write-Host "=== [4/5] 正在执行配套册《习题全解》日志 6 项质量门禁检查 ===" -ForegroundColor Cyan
+& $py $checkTool $solLog
+if (($LASTEXITCODE -ne 0) -and (-not $SoftGate)) {
+  throw "习题全解质量门禁未通过，请根据上方体检清单修复后重编（或加 -SoftGate 忽略轻度告警）！"
+}
+
+Write-Host "=== [5/5] 正在生成并校验完整 Markdown 书稿 ===" -ForegroundColor Cyan
+& $py $mdTool
+if ($LASTEXITCODE -ne 0) { throw "Markdown 转换校验发现警告或错误" }
+Write-Host "=== 第四卷《超级几何学》双册构建与门禁校验完成！ ===" -ForegroundColor Green

@@ -1,23 +1,118 @@
 % ============================================================================
-% preamble.tex — 第四卷《超级几何学》排版与宏配置（骨架就绪）
+% preamble.tex — 第四卷《超级几何学》排版与宏配置
+% 说明：本卷全部私有宏集中于此；章节文件不得另行 \newcommand。
+%       外层加花括号保护的宏可直接带下标（如 \RP^n、\CP^n、\Hyp^n、\OO_M）。
 % ============================================================================
 
 \input{../../../shared/latex/supermath-core.tex}
 \input{../../../shared/latex/macros-common.tex}
 
-% --- 第四卷专用几何与拓扑宏 ---
+% --- 常用空间、层与微分算子 ---
+\newcommand{\T}{{\mathbb{T}}}
+\newcommand{\PP}{{\mathbb{P}}}
+\newcommand{\RP}{{\mathbb{RP}}}
+\newcommand{\CP}{{\mathbb{CP}}}
+\newcommand{\Hyp}{{\mathbb{H}}}
+\newcommand{\OO}{{\mathcal{O}}}
+\newcommand{\XX}{{\mathfrak{X}}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\dbar}{\bar{\partial}}
+\newcommand{\LieL}{\mathcal{L}}
+\newcommand{\pt}{\mathrm{pt}}
+
+% --- 哥特体李代数 ---
+\newcommand{\fg}{{\mathfrak{g}}}
+\newcommand{\fh}{{\mathfrak{h}}}
+\newcommand{\ft}{{\mathfrak{t}}}
+\newcommand{\fu}{{\mathfrak{u}}}
+\newcommand{\fso}{{\mathfrak{so}}}
+\newcommand{\fsu}{{\mathfrak{su}}}
+\newcommand{\fgl}{{\mathfrak{gl}}}
+\newcommand{\fsl}{{\mathfrak{sl}}}
+\newcommand{\fsp}{{\mathfrak{sp}}}
+\newcommand{\fspin}{{\mathfrak{spin}}}
+
+% --- 经典群、变换群与主丛 ---
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\Orth}{\mathrm{O}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Pin}{\mathrm{Pin}}
+\newcommand{\Spin}{\mathrm{Spin}}
+\newcommand{\Spinc}{\mathrm{Spin}^c}
 \newcommand{\Diff}{\operatorname{Diff}}
+\newcommand{\Symp}{\operatorname{Symp}}
+\newcommand{\Isom}{\operatorname{Isom}}
+\newcommand{\Hol}{\operatorname{Hol}}
+\newcommand{\Gau}{{\mathcal{G}}}
+\newcommand{\Prin}{\operatorname{Prin}}
+\newcommand{\VectB}{\operatorname{Vect}}
+
+% --- 黎曼、伪黎曼、度量与李理论算子 ---
 \newcommand{\Ric}{\operatorname{Ric}}
 \newcommand{\Riem}{\operatorname{Riem}}
+\newcommand{\Scal}{\operatorname{Scal}}
+\newcommand{\Sec}{\operatorname{Sec}}
 \newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\Len}{\operatorname{Length}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\inj}{\operatorname{inj}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\grad}{\operatorname{grad}}
+\newcommand{\divv}{\operatorname{div}}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\str}{\operatorname{str}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Cliff}{\operatorname{C\ell}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\II}{\mathrm{I\!I}}
+\newcommand{\CD}{\mathrm{CD}}
+\newcommand{\CAT}{\mathrm{CAT}}
+
+% --- 代数拓扑、辛拓扑、示性类、指标与 TDA ---
+\newcommand{\dR}{\mathrm{dR}}
 \newcommand{\ind}{\operatorname{ind}}
 \newcommand{\ch}{\operatorname{ch}}
 \newcommand{\td}{\operatorname{td}}
-\newcommand{\dR}{\mathrm{dR}}
-\newcommand{\Spin}{\mathrm{Spin}}
-\newcommand{\SO}{\mathrm{SO}}
-\newcommand{\SU}{\mathrm{SU}}
-\newcommand{\U}{\mathrm{U}}
+\newcommand{\Ahat}{\widehat{A}}
+\newcommand{\Lpoly}{\mathrm{L}}
+\newcommand{\Sq}{\operatorname{Sq}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\KO}{\mathrm{KO}}
+\newcommand{\KU}{\mathrm{KU}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Crit}{\operatorname{Crit}}
+\newcommand{\Ham}{\operatorname{Ham}}
+\newcommand{\Flux}{\operatorname{Flux}}
+\newcommand{\PD}{\operatorname{PD}}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\writh}{\operatorname{wr}}
+\newcommand{\VR}{\operatorname{VR}}
+\newcommand{\dGH}{d_{\mathrm{GH}}}
+\newcommand{\dB}{d_{\mathrm{B}}}
+
+% --- 箭头 ---
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
 
 \hypersetup{
   pdftitle={超级几何学：流形、曲率、同伦与规范场},

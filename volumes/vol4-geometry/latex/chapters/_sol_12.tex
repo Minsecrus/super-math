@@ -1,0 +1,189 @@
+\section*{第 12 章}
+
+\begin{solution}[12.1]
+(a) 将指数写成二进制：$5=(101)_2$，$7=(111)_2$。由式~\eqref{eq:ch12-sq-alpha} 与 Lucas 定理（$\binom{m}{k}_2=1$ 当且仅当 $k$ 的二进制 $1$-位全包含于 $m$ 中）：
+\begin{itemize}
+  \item $m=5=(101)_2$ 允许的 $k$ 为 $(000)_2=0,(001)_2=1,(100)_2=4,(101)_2=5$，故
+  \begin{align*}
+    \Sq^0(\alpha^5)&=\alpha^5, & \Sq^1(\alpha^5)&=\alpha^6, & \Sq^2(\alpha^5)&=0,\\
+    \Sq^3(\alpha^5)&=0, & \Sq^4(\alpha^5)&=\alpha^9, & \Sq^5(\alpha^5)&=\alpha^{10}.
+  \end{align*}
+  \item $m=7=(111)_2$ 允许一切 $0\le k\le 7$，故
+  \[
+    \Sq(\alpha^7)=\alpha^7(1+\alpha)^7=\alpha^7+\alpha^8+\alpha^9+\alpha^{10}+\alpha^{11}+\alpha^{12}+\alpha^{13}+\alpha^{14}.
+  \]
+\end{itemize}
+(b) 验证 $\Sq^1\Sq^1=0$：对 $\alpha^3$，$\Sq^1(\alpha^3)=\binom{3}{1}_2\alpha^4=\alpha^4$，再作用得 $\Sq^1(\alpha^4)=\binom{4}{1}_2\alpha^5=0$；对 $\alpha^5$，$\Sq^1(\alpha^5)=\alpha^6$，$\Sq^1(\alpha^6)=\binom{6}{1}_2\alpha^7=0$。
+
+验证 $\Sq^2\Sq^2=\Sq^3\Sq^1$：
+\begin{itemize}
+  \item 作用在 $\alpha^3$ 上：$\Sq^2(\alpha^3)=\binom{3}{2}_2\alpha^5=\alpha^5$，继而 $\Sq^2\Sq^2(\alpha^3)=\Sq^2(\alpha^5)=\binom{5}{2}_2\alpha^7=0$；另一侧 $\Sq^1(\alpha^3)=\alpha^4$，$\Sq^3(\alpha^4)=\binom{4}{3}_2\alpha^7=0$，两侧皆为 $0$。
+  \item 作用在 $\alpha^5$ 上：由 (a) 知 $\Sq^2(\alpha^5)=0$，故 $\Sq^2\Sq^2(\alpha^5)=0$；另一侧 $\Sq^1(\alpha^5)=\alpha^6$，而 $\binom{6}{3}_2=\binom{(110)_2}{(011)_2}_2=0$（最低位 $0<1$），故 $\Sq^3\Sq^1(\alpha^5)=\Sq^3(\alpha^6)=0$，两侧亦相等。（进一步，在单变量 $\mathbb{F}_2[\alpha]$ 上 $\Sq^2\Sq^2=\Sq^3\Sq^1$ 恒为零，但在双变量 $\mathbb{F}_2[x,y]$ 中作用在 $x^3y^3$ 上两侧同等于非零项 $x^6y^4+x^4y^6$。）
+\end{itemize}
+\end{solution}
+
+\begin{solution}[12.2]
+(a) 由定理~\ref{thm:ch12-bott}(1)--(2) 及反复应用基本乘积定理~\eqref{eq:ch12-bott-prod}，有环同构 $K(S^{2k})\iso\Z[a_k]/(a_k^2)$（$a_k$ 为 $\widetilde{K}(S^{2k})\iso\Z$ 生成元），且外积给出环同构 $K(X)\otimes_\Z K(S^{2k})\xrightarrow{\sim} K(X\times S^{2k})$。取 $X=S^2,k=2$ 立得
+\[
+  K(S^2\times S^4)\iso K(S^2)\otimes_\Z K(S^4)\iso\Z[\alpha,\beta]/(\alpha^2,\beta^2),
+\]
+加法基为 $\{1,\alpha,\beta,\alpha\beta\}$，其中 $\alpha=p_1^*(a_1),\beta=p_2^*(a_2)$。对楔和 $S^2\vee S^4$，由空间对 $(S^2\vee S^4,S^2)$ 的分裂短正合列（两单连通分量的投射回缩分裂）得
+\[
+  \widetilde{K}(S^2\vee S^4)\iso\widetilde{K}(S^2)\oplus\widetilde{K}(S^4)\iso\Z\cdot a_1\oplus\Z\cdot a_2,
+\]
+且其上乘法全为零（因任何两个元素的拉回分别在两个分量上限制为零，或直接因 $S^2\vee S^4=\Sigma(S^1\vee S^3)$ 是悬置空间，由两可缩锥覆盖给出所有正维乘积为零）。
+
+(b) 反设 $S^{2k}$（$k\ge 1$）存在 $H$-空间乘法 $\mu:S^{2k}\times S^{2k}\to S^{2k}$，双侧单位元记作 $e\in S^{2k}$。令 $i_1(x)=(x,e)$ 与 $i_2(x)=(e,x)$ 为两个轴包含，则 $\mu\circ i_1=\mu\circ i_2=\id_{S^{2k}}$。如 (a) 所示，$K(S^{2k})\iso\Z[\gamma]/(\gamma^2)$ 且 $K(S^{2k}\times S^{2k})\iso\Z[\alpha,\beta]/(\alpha^2,\beta^2)$，其中 $i_1^*(\alpha)=\gamma,i_1^*(\beta)=0$，$i_2^*(\alpha)=0,i_2^*(\beta)=\gamma$。因 $\mu^*$ 保持增广理想 $\widetilde{K}$，可写
+\[
+  \mu^*(\gamma)=r\alpha+s\beta+m\alpha\beta\qquad (r,s,m\in\Z).
+\]
+应用 $i_1^*$ 得 $\gamma=i_1^*\mu^*(\gamma)=r\gamma$，故 $r=1$；应用 $i_2^*$ 得 $\gamma=i_2^*\mu^*(\gamma)=s\gamma$，故 $s=1$。即 $\mu^*(\gamma)=\alpha+\beta+m\alpha\beta$。利用 $\mu^*$ 为环同态并平方：
+\[
+  0=\mu^*(\gamma^2)=(\alpha+\beta+m\alpha\beta)^2=\alpha^2+\beta^2+2\alpha\beta=2\alpha\beta,
+\]
+然而 $\alpha\beta$ 是自由阿贝尔群 $K(S^{2k}\times S^{2k})\iso\Z^4$ 的基元，$2\alpha\beta\ne 0$，矛盾！因此 $S^{2k}$ 绝非 $H$-空间。
+\end{solution}
+
+\begin{solution}[12.3]
+(a) 在 $K(\CP^n)\iso\Z[H]/((H-1)^{n+1})$ 中，$H$ 为复线丛，故由定理~\ref{thm:ch12-adams-hopf}(1)(i) 有 $\psi^k(H)=H^k$。代入 $H=1+u$ 与关系 $u^{n+1}=0$，由二项式定理直接展开得
+\[
+  \psi^k(u)=\psi^k(H-1)=H^k-1=(1+u)^k-1=\sum_{j=1}^n\binom{k}{j}u^j.
+\]
+
+(b) 在 $K(\CP^2)\iso\Z[u]/(u^3)$ 中，由 (a) 知 $\psi^2(u)=2u+u^2$，且因 $\psi^2$ 为环同态，有
+\[
+  \psi^2(u^2)=\bigl(\psi^2(u)\bigr)^2=(2u+u^2)^2=4u^2\pmod{u^3}.
+\]
+设 $f:\CP^2\to\CP^2$ 连续，则诱导环同态 $f^*$ 保持约化群 $\widetilde{K}(\CP^2)=\Z u\oplus\Z u^2$，故可写 $f^*(u)=du+cu^2$（$d,c\in\Z$），且 $f^*(u^2)=(du+cu^2)^2=d^2u^2$。由 Adams 运算的自然性 $\psi^2\circ f^*=f^*\circ\psi^2$，分别计算两侧作用于 $u$：
+\begin{align*}
+  \psi^2\bigl(f^*(u)\bigr)&=\psi^2(du+cu^2)=d(2u+u^2)+c(4u^2)\\
+  &=2du+(d+4c)u^2,\\
+  f^*\bigl(\psi^2(u)\bigr)&=f^*(2u+u^2)=2(du+cu^2)+d^2u^2\\
+  &=2du+(2c+d^2)u^2.
+\end{align*}
+比较自由基元 $u^2$ 的系数得 $d+4c=2c+d^2$，即 $2c=d^2-d=d(d-1)$，从而
+\[
+  c=\frac{d(d-1)}{2}=\binom{d}{2}.
+\]
+现考察代数映射 $\Phi:\Z[u]/(u^3)\to\Z[u]/(u^3)$，定义为 $\Phi(1)=1,\Phi(u)=u+u^2,\Phi(u^2)=u^2$。易验证 $\Phi(u)^3=(u+u^2)^3\equiv 0\pmod{u^3}$ 且逆映射为 $u\mapsto u-u^2$，故 $\Phi$ 是 $\Z[u]/(u^3)$ 的良定义环自同构。然而 $\Phi$ 对应 $d=1,c=1$，不满足约束 $c=\frac{1\cdot 0}{2}=0$！因此 $\Phi$ 绝不能由任何连续自映射 $f:\CP^2\to\CP^2$ 诱导。
+\end{solution}
+
+\begin{solution}[12.4]
+(a) 设闭光滑偶维流形 $M^{2m}$ 为紧光滑 $(2m+1)$-流形 $W$ 的边界，即 $\partial W=M$。取两份相同的 $W$，利用边界领口邻域沿共同边界 $M$ 粘合得到闭光滑 $(2m+1)$-流形——\term{双倍流形} $D=W\cup_M W$。考察 $D$ 的 Mayer--Vietoris 覆盖（取两个略微拓宽领口的开集 $U_1,U_2\simeq W$，其交 $U_1\cap U_2\simeq M\times(-1,1)\simeq M$），在 $\mathbb{F}_2$ 系数同调长正合列中取维数交错和（或直接由 CW 胞腔计数容斥性），得 Euler 示性数满足
+\[
+  \chi(D)=\chi(W)+\chi(W)-\chi(M)=2\chi(W)-\chi(M).
+\]
+另一方面，$D$ 是奇数维闭流形，由第~10 章 Poincar\'e 对偶推论，一切闭奇数维流形（无论可定向与否）的 Euler 示性数恒为零：$\chi(D)=0$。代入上式立得
+\[
+  \chi(M)=2\chi(W)\equiv 0\pmod 2,
+\]
+即 $\chi(M)$ 必为偶数。
+
+(b) 实射影空间 $\RP^{2m}$ 具有每个维数 $0,1,\dots,2m$ 各恰 $1$ 个胞腔的标准 CW 分解，故其 Euler 示性数为
+\[
+  \chi(\RP^{2m})=\sum_{k=0}^{2m}(-1)^k=1,
+\]
+是奇数！由 (a) 立知对一切 $m\ge 1$，$\RP^{2m}$ 绝不能成为任何紧致 $(2m+1)$-流形的边界，故 $[\RP^{2m}]\ne 0\in\Omega_{2m}^{\Orth}$。
+\end{solution}
+
+\begin{solution}[12.5]
+(a) 记 $C_f=S^n\cup_f e^{2n}$，$x\in\tilde H^n(C_f;\Z/2)$、$y\in\tilde H^{2n}(C_f;\Z/2)$ 为生成元。由假设 $H_2(f)=1$，根据定理~\ref{thm:ch12-steenrod}(3) 有 $\Sq^n(x)=x^2=y\ne 0$。对任意 $k\ge 1$，约化悬置保持映射锥关系：$C_{\Sigma^k f}\simeq\Sigma^k C_f$。反复应用 $k$ 次稳定悬置交换公理~\ref{thm:ch12-steenrod}(4)（记 $k$ 重悬置同构为 $\sigma^k$），得
+\[
+  \Sq^n(\sigma^k x)=\sigma^k\bigl(\Sq^n(x)\bigr)=\sigma^k(y)\ne 0\in\tilde H^{2n+k}(\Sigma^k C_f;\Z/2).
+\]
+反设 $\Sigma^k f:S^{2n+k-1}\to S^{n+k}$ 零伦，则胞腔贴附同伦等价于楔和 $\Sigma^k C_f\simeq S^{n+k}\vee S^{2n+k}$。设 $i:S^{n+k}\into\Sigma^k C_f$ 为底球面包含，$r:\Sigma^k C_f\to S^{n+k}$ 为压扁 $S^{2n+k}$ 的收缩映射（满足 $r\circ i=\id_{S^{n+k}}$）。在 $(n+k)$ 维上同调上，$i^*$ 是同构，故存在生成元 $u\in\tilde H^{n+k}(S^{n+k};\Z/2)$ 使 $r^*(u)=\sigma^k x$。由自然性~\ref{thm:ch12-steenrod}(1)：
+\[
+  \sigma^k y=\Sq^n(\sigma^k x)=\Sq^n\bigl(r^*(u)\bigr)=r^*\bigl(\Sq^n(u)\bigr).
+\]
+但 $\Sq^n(u)\in\tilde H^{2n+k}(S^{n+k};\Z/2)=0$（因 $n\ge 1$），故右端为零，与 $\sigma^k y\ne 0$ 矛盾！于是 $\Sigma^k f$ 对一切 $k\ge 1$ 皆不可零伦。
+
+(b) 套用式~\eqref{eq:ch12-sqn-decomp} 对 $n=6$ 与 $n=10$ 展开：
+\begin{itemize}
+  \item \textbf{$n=6$}：取 $2^r=4$、$a=2$（$0<2<8$）。由式~\eqref{eq:ch12-adem}，
+  \[
+    \Sq^2\Sq^4=\binom{3}{2}_{\!2}\Sq^6+\binom{2}{0}_{\!2}\Sq^5\Sq^1=\Sq^6+\Sq^5\Sq^1.
+  \]
+  故 $\Sq^6=\Sq^2\Sq^4+\Sq^5\Sq^1$。作用在 $x\in H^6(C_f;\Z/2)$ 上，因 $\Sq^4(x)\in H^{10}(C_f;\Z/2)=0$ 且 $\Sq^1(x)\in H^7(C_f;\Z/2)=0$，立得 $x^2=\Sq^6(x)=0$。
+  \item \textbf{$n=10$}：取 $2^r=8$、$a=2$（$0<2<16$）。由式~\eqref{eq:ch12-adem}，
+  \[
+    \Sq^2\Sq^8=\binom{7}{2}_{\!2}\Sq^{10}+\binom{6}{0}_{\!2}\Sq^9\Sq^1=\Sq^{10}+\Sq^9\Sq^1
+  \]
+  （因 $\binom{7}{2}=21\equiv 1\pmod 2$）。故 $\Sq^{10}=\Sq^2\Sq^8+\Sq^9\Sq^1$。作用在 $x\in H^{10}(C_f;\Z/2)$ 上，因 $H^{18}(C_f;\Z/2)=H^{11}(C_f;\Z/2)=0$，立得 $x^2=\Sq^{10}(x)=0$。
+\end{itemize}
+故 $n=6,10$ 时均必有 $H_2(f)=0$。
+\end{solution}
+
+\begin{solution}[12.6]
+自包含纯标准库 Python 实现及运行结果如下：
+\begin{pythoncode}
+def binom2(n, k):
+    if k < 0 or n < 0 or k > n:
+        return 0
+    return 1 if (k & n) == k else 0
+
+def sq_2d(i, poly):
+    out = {}
+    for (a, b), c in poly.items():
+        if c & 1:
+            for j in range(i + 1):
+                if binom2(a, j) and binom2(b, i - j):
+                    key = (a + j, b + i - j)
+                    out[key] = out.get(key, 0) ^ 1
+    return {k: v for k, v in out.items() if v}
+
+def comp_sq(ops, poly):
+    res = dict(poly)
+    for i in reversed(ops):
+        res = sq_2d(i, res)
+    return res
+
+def adem_rhs(a, b):
+    # 生成一般 Adem 公式右侧各项索引
+    terms = []
+    for j in range(a // 2 + 1):
+        top, bot = b - j - 1, a - 2 * j
+        c = 1 if bot == 0 else binom2(top, bot)
+        if c:
+            terms.append((a + b - j, j) if j else (a + b - j,))
+    return terms
+
+rel_cnt, err_cnt = 0, 0
+for b in range(1, 7):
+    for a in range(1, 2 * b):
+        rel_cnt += 1
+        rhs_ops = adem_rhs(a, b)
+        for d in range(11):
+            for p in range(d + 1):
+                m = {(p, d - p): 1}
+                lv = comp_sq((a, b), m)
+                rv = {}
+                for op in rhs_ops:
+                    for k in comp_sq(op, m):
+                        rv[k] = rv.get(k, 0) ^ 1
+                rv = {k: v for k, v in rv.items() if v}
+                err_cnt += int(lv != rv)
+print(f"Adem check: {rel_cnt} rels, errs={err_cnt}")
+
+def v2(m):
+    c = 0
+    while m % 2 == 0:
+        m //= 2
+        c += 1
+    return c
+
+ok_n = []
+for n in range(1, 17):
+    val = v2(3**n - 1)
+    pred = 1 if n % 2 else v2(n) + 2
+    assert val == pred
+    if val >= n:
+        ok_n.append(n)
+print(f"v2(3^n-1) ok (1..16); 2^n|(3^n-1) iff n in {ok_n}")
+\end{pythoncode}
+\textbf{实测数值输出}：
+\begin{verbatim}
+Adem check: 36 rels, errs=0
+v2(3^n-1) ok (1..16); 2^n|(3^n-1) iff n in [1, 2, 4]
+\end{verbatim}
+\textbf{解读}：(a) 在 $1\le a<2b\le 12$ 范围内共计 $1+3+5+7+9+11=36$ 条 Adem 关系，全部 $36$ 条关系在 $\mathbb{F}_2[x,y]$ 的 $66$ 个总次 $\le 10$ 的基单项式上均零误差成立；(b) 对 $n=1,\dots,16$，计算得到的 $2$-进赋值序列 $v_2(3^n-1)$ 精确吻合定理~\ref{thm:ch12-adams-hopf} 证明中的数论引理，且满足 $v_2(3^n-1)\ge n$ 的仅有 $n\in\{1,2,4\}$，对应偶维实除法代数 $\C(\R^2),\Hyp(\R^4),\mathbb{O}(\R^8)$。
+\end{solution}

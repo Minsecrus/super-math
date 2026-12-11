@@ -1,0 +1,583 @@
+\chapter{外微分形式、Stokes 定理与 de Rham 上同调}\label{ch:3}
+
+\begin{intuition}[从微积分基本定理到整体拓扑障碍]
+在欧氏空间中，梯度、旋度与散度貌似三个互不相干的微分算子，并分别配有牛顿--莱布尼茨公式、Green 公式、经典 Stokes 公式与 Gauss 散度定理。进入光滑流形后，只要将标量函数、协变向量场与通量密度统一表述为\textbf{微分 $k$-形式}，上述算子便坍缩为唯一一个与坐标和度规无关的外微分算子 $\dd$，而 $\curl\grad = 0$ 与 $\divv\curl = 0$ 共同化归为代数恒等式 $\dd^2 = 0$，所有微积分积分定理则凝练为唯一的广义 Stokes 公式 $\int_M \dd\omega = \int_{\partial M}\omega$。
+
+回到四大几何标本更能看清分析与拓扑的咬合：在圆周 $S^1$ 上，角形式 $\dd\theta$ 局部处处是函数的微分，却因 $\int_{S^1}\dd\theta = 2\pi \neq 0$ 而无法写成整体函数的微分；在球面 $S^2$ 与环面 $T^2$ 上，处处非零的面积形式赋予流形定向并生成非平凡的顶阶上同调类，而在实射影空间 $\RP^{2m}$ 上对径映射翻转定向，故不存在整体体积形式。刻画“闭形式是否必为恰当形式”的商空间 $H^k_{\dR}(M)$，正是将微积分转化为同伦不变拓扑不变量的桥梁。
+\end{intuition}
+
+\section{微分 \texorpdfstring{$k$}{k}-形式、拉回、外微分与 Cartan 魔术公式}\label{sec:ch3-forms-cartan}
+
+设 $M$ 为 $n$ 维光滑流形。由卷三·第~1 章的外代数理论，对每一点 $p \in M$ 与整数 $0 \le k \le n$，余切空间 $T_p^*M$ 的 $k$ 次外幂 $\bigwedge^k T_p^*M$ 与 $T_p M$ 上的 $k$ 重交错多重线性形式空间自然同构。将各点纤维拼合，便得 $M$ 上的光滑向量丛 $\bigwedge^k T^*M \to M$（秩为 $\binom{n}{k}$），当 $k > n$ 或 $k < 0$ 时约定为零丛。
+
+\begin{definition}[微分 $k$-形式与外积]\label{def:ch3-kform}\idxtarget{idx:ch3-differential-form}\idxtarget{idx:ch3-wedge-product}
+向量丛 $\bigwedge^k T^*M$ 的全体光滑截面空间记为 $\Omega^k(M) := \Gamma(\bigwedge^k T^*M)$，其元素称为 $M$ 上的\term{微分 $k$-形式}（特别地，$\Omega^0(M) = C^\infty(M)$）。对 $\alpha \in \Omega^p(M)$ 与 $\beta \in \Omega^q(M)$，采用行列式（无 $\frac{1}{2}$ 因子）约定逐点定义其\term{外积}（楔积）$\alpha \wedge \beta \in \Omega^{p+q}(M)$：对任意 $v_1,\dots,v_{p+q} \in T_p M$，
+\begin{multline*}
+  (\alpha \wedge \beta)_p(v_1,\dots,v_{p+q}) \\
+  = \frac{1}{p!\,q!}\sum_{\sigma \in S_{p+q}} \sgn(\sigma)\,
+    \alpha_p(v_{\sigma(1)},\dots,v_{\sigma(p)})\,
+    \beta_p(v_{\sigma(p+1)},\dots,v_{\sigma(p+q)}).
+\end{multline*}
+特别地，对两个 $1$-形式 $\alpha,\beta \in \Omega^1(M)$，有
+\begin{equation}\label{eq:ch3-wedge-1form}
+  (\alpha \wedge \beta)(X, Y) = \alpha(X)\beta(Y) - \alpha(Y)\beta(X).
+\end{equation}
+\end{definition}
+
+在此约定下，直和 $\Omega^*(M) = \bigoplus_{k=0}^n \Omega^k(M)$ 构成结合且分级交换的 $\R$-代数，即对 $\alpha \in \Omega^p(M), \beta \in \Omega^q(M)$ 满足 $\alpha \wedge \beta = (-1)^{pq}\beta \wedge \alpha$。在局部坐标卡 $(U; x^1,\dots,x^n)$ 中，基底 $k$-形式 $\dd x^I := \dd x^{i_1} \wedge \cdots \wedge \dd x^{i_k}$（$I = (i_1 < \cdots < i_k)$）满足 $(\dd x^{i_1}\wedge\cdots\wedge\dd x^{i_k})(v_1,\dots,v_k) = \det(\dd x^{i_a}(v_b))$，任意 $\alpha \in \Omega^k(M)$ 在 $U$ 上可唯一展开为
+\[
+  \alpha|_U = \sum_{1 \le i_1 < \cdots < i_k \le n}
+  a_{i_1\cdots i_k}(x)\,\dd x^{i_1} \wedge \cdots \wedge \dd x^{i_k},
+\]
+其中系数 $a_{i_1\cdots i_k} = \alpha(\partial_{x^{i_1}},\dots,\partial_{x^{i_k}}) \in C^\infty(U)$。
+
+与切向量场不同，微分形式沿任意光滑映射（不要求微分同胚）都可自然逆变拉回。
+
+\begin{proposition}[拉回的函子性与代数同态性]\label{prop:ch3-pullback}\idxtarget{idx:ch3-pullback}
+设 $F : M \to N$ 为光滑映射。定义\term{拉回映射} $F^* : \Omega^k(N) \to \Omega^k(M)$ 如下：对 $k=0$，$F^*g := g \circ F$；对 $k \ge 1$ 与 $v_1,\dots,v_k \in T_p M$，
+\[
+  (F^*\alpha)_p(v_1,\dots,v_k) := \alpha_{F(p)}(\dd F_p(v_1),\dots,\dd F_p(v_k)).
+\]
+则 $F^* : \Omega^*(N) \to \Omega^*(M)$ 为分级代数同态，即 $F^*(\alpha \wedge \beta) = F^*\alpha \wedge F^*\beta$；且对复合映射满足 $(G \circ F)^* = F^* \circ G^*$ 与 $\id_M^* = \id_{\Omega^*(M)}$。
+\end{proposition}
+
+\begin{proof}
+对 $\alpha \in \Omega^p(N)$ 与 $\beta \in \Omega^q(N)$，在切向量 $v_1,\dots,v_{p+q} \in T_p M$ 上按定义~\ref{def:ch3-kform} 展开 $(F^*(\alpha\wedge\beta))_p(v_1,\dots,v_{p+q})$，每一置换项中的因子恰为 $\alpha_{F(p)}(\dd F_p v_{\sigma(1)},\dots,\dd F_p v_{\sigma(p)}) = (F^*\alpha)_p(v_{\sigma(1)},\dots,v_{\sigma(p)})$ 与 $(F^*\beta)_p(v_{\sigma(p+1)},\dots,v_{\sigma(p+q)})$，故与 $(F^*\alpha \wedge F^*\beta)_p(v_1,\dots,v_{p+q})$ 逐项相等。复合律由微分链式法则 $\dd(G \circ F)_p = \dd G_{F(p)} \circ \dd F_p$ 直接得出。
+\end{proof}
+
+外微积分的核心算子是仅依赖光滑结构（不依赖度规或联络）的外微分。
+
+\begin{theorem}[外微分的公理存在唯一性与自然性]\label{thm:ch3-ext-deriv}\idxtarget{idx:ch3-exterior-derivative}
+对任意光滑流形 $M$，存在唯一的 $\R$-线性映射族 $\dd : \Omega^k(M) \to \Omega^{k+1}(M)$（$k \ge 0$），称为\term{外微分}，满足：
+\begin{enumerate}[label=(\arabic*)]
+  \item 若 $f \in \Omega^0(M)$，则 $\dd f \in \Omega^1(M)$ 为函数微分，即 $(\dd f)(X) = X(f)$；
+  \item 幂零性：$\dd^2 := \dd \circ \dd = 0$；
+  \item 分级 Leibniz 律：对 $\alpha \in \Omega^p(M)$ 与 $\beta \in \Omega^q(M)$，
+  \[
+    \dd(\alpha \wedge \beta) = \dd\alpha \wedge \beta + (-1)^p \alpha \wedge \dd\beta.
+  \]
+\end{enumerate}
+此外，外微分具有局部性且与拉回交换：对任意光滑映射 $F : M \to N$ 与 $\alpha \in \Omega^k(N)$，有 $\dd(F^*\alpha) = F^*(\dd\alpha)$。
+\end{theorem}
+
+\begin{proof}
+\textbf{步骤 1（局部性）}：设满足 (1)--(3) 的算子 $\dd$ 存在，且 $\alpha \in \Omega^k(M)$ 在开集 $U \subset M$ 上为零。对任意 $p \in U$，取光滑鼓包函数 $\chi \in C^\infty(M)$ 满足 $\chi(p) = 1$ 且 $\supp\chi \subset U$。于是 $\chi\alpha \equiv 0$，由 (3) 得 $0 = \dd(\chi\alpha) = \dd\chi \wedge \alpha + \chi\,\dd\alpha$。在点 $p$ 处 $\alpha_p = 0$ 且 $\chi(p) = 1$，故 $(\dd\alpha)_p = 0$。这表明 $(\dd\alpha)_p$ 仅依赖 $\alpha$ 在 $p$ 任意小邻域上的取值。
+
+\textbf{步骤 2（局部存在性与唯一性）}：在坐标卡 $(U; x^1,\dots,x^n)$ 中，对 $\alpha = \sum_I a_I\,\dd x^I$（$I = (i_1 < \cdots < i_k)$）定义
+\begin{equation}\label{eq:ch3-d-local}
+  \dd_U \alpha := \sum_I \dd a_I \wedge \dd x^I
+  = \sum_{j=1}^n \sum_I \frac{\partial a_I}{\partial x^j}\,
+    \dd x^j \wedge \dd x^I.
+\end{equation}
+当 $k=0$ 时显然满足 (1)。再次作用 $\dd_U$，得
+\[
+  \dd_U^2 \alpha = \sum_{r,j=1}^n \sum_I
+  \frac{\partial^2 a_I}{\partial x^r \partial x^j}\,
+  \dd x^r \wedge \dd x^j \wedge \dd x^I = 0,
+\]
+因光滑函数的二阶混合偏导数关于 $(r,j)$ 对称，而 $\dd x^r \wedge \dd x^j$ 关于 $(r,j)$ 反对称，故成对抵消，证得 (2)。对单项式 $\alpha = f\,\dd x^I$（$p$ 阶）与 $\beta = g\,\dd x^J$，因 $\dd(fg) = f\,\dd g + g\,\dd f$ 且 $\dd g$ 与 $\dd x^I$ 交换产生符号 $(-1)^p$，有
+\begin{align*}
+  \dd_U(\alpha \wedge \beta)
+  &= (f\,\dd g + g\,\dd f) \wedge \dd x^I \wedge \dd x^J \\
+  &= \dd f \wedge \dd x^I \wedge (g\,\dd x^J)
+     + (-1)^p (f\,\dd x^I) \wedge \dd g \wedge \dd x^J \\
+  &= \dd_U\alpha \wedge \beta + (-1)^p \alpha \wedge \dd_U\beta,
+\end{align*}
+由线性性知 (3) 成立。另一方面，任何满足 (1)--(3) 的算子 $\dd$ 在 $U$ 上必满足 $\dd(\dd x^i) = \dd^2 x^i = 0$，从而由 (3) 归纳得 $\dd(\dd x^I) = 0$，继而 $\dd(a_I\,\dd x^I) = \dd a_I \wedge \dd x^I = \dd_U(a_I\,\dd x^I)$。这就证明了在任意坐标卡上 $\dd$ 唯一等于 $\dd_U$。
+
+\textbf{步骤 3（整体拼合与自然性）}：在任意两张坐标卡交叠处 $U \cap V$，因 $\dd_U$ 与 $\dd_V$ 均满足公理 (1)--(3)，由步骤 2 的唯一性必有 $\dd_U|_{U\cap V} = \dd_V|_{U\cap V}$，故拼成整体唯一的外微分算子 $\dd$。
+
+最后证自然性 $\dd(F^*\alpha) = F^*(\dd\alpha)$。对 $f \in \Omega^0(N)$ 与 $v \in T_p M$，有 $(F^*\dd f)_p(v) = \dd f_{F(p)}(\dd F_p v) = \dd(f \circ F)_p(v) = (\dd F^*f)_p(v)$。在 $N$ 的局部坐标卡中写 $\alpha = \sum_I a_I\,\dd y^I$，利用命题~\ref{prop:ch3-pullback} 与 $\dd(F^*\dd y^i) = \dd^2(F^*y^i) = 0$ 得
+\begin{align*}
+  \dd(F^*\alpha)
+  &= \sum_I \dd(F^*a_I) \wedge F^*\dd y^{i_1} \wedge \cdots \wedge F^*\dd y^{i_k} \\
+  &= \sum_I F^*(\dd a_I) \wedge F^*(\dd y^I) = F^*(\dd\alpha). \qedhere
+\end{align*}
+\end{proof}
+
+外微分亦可脱离坐标卡，用向量场的方向导数与 Lie 括号直接刻画。
+
+\begin{proposition}[外微分的 Cartan 无坐标公式]\label{prop:ch3-cartan-coordfree}
+对任意 $\alpha \in \Omega^k(M)$ 与向量场 $X_0,\dots,X_k \in \XX(M)$，有
+\begin{multline}\label{eq:ch3-cartan-d}
+  (\dd\alpha)(X_0,\dots,X_k)
+  = \sum_{i=0}^k (-1)^i X_i\bigl(\alpha(X_0,\dots,\widehat{X_i},\dots,X_k)\bigr) \\
+  + \sum_{0 \le i < j \le k} (-1)^{i+j}
+    \alpha\bigl([X_i, X_j], X_0,\dots,\widehat{X_i},\dots,\widehat{X_j},\dots,X_k\bigr).
+\end{multline}
+特别地，对 $1$-形式 $\alpha \in \Omega^1(M)$，
+\begin{equation}\label{eq:ch3-d1form}
+  (\dd\alpha)(X, Y) = X\bigl(\alpha(Y)\bigr) - Y\bigl(\alpha(X)\bigr) - \alpha([X, Y]).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+记式~\eqref{eq:ch3-cartan-d} 右端为 $D\alpha(X_0,\dots,X_k)$。直接检验可知 $D\alpha$ 关于 $(X_0,\dots,X_k)$ 交错且 $\R$-多重线性。再验证对 $f \in C^\infty(M)$ 在第 $0$ 个变元处的 $C^\infty(M)$-线性性：将 $X_0$ 换为 $f X_0$，第一和中 $i=0$ 项给出 $f X_0(\alpha(X_1,\dots,X_k))$，而 $i \ge 1$ 项多出 $\sum_{i=1}^k (-1)^i X_i(f)\,\alpha(X_0,\dots,\widehat{X_i},\dots,X_k)$；第二和中利用 $[f X_0, X_j] = f[X_0, X_j] - X_j(f) X_0$，多出
+\[
+  \sum_{j=1}^k (-1)^{0+j}(-X_j(f))\,\alpha(X_0, X_1,\dots,\widehat{X_j},\dots,X_k),
+\]
+恰好与前项逐一抵消，故 $D\alpha(f X_0, X_1,\dots,X_k) = f\,D\alpha(X_0,\dots,X_k)$。由反对称性知 $D\alpha$ 在全部变元上皆 $C^\infty(M)$-线性，因而是合法的 $(k+1)$-形式。
+
+既然 $\dd\alpha$ 与 $D\alpha$ 均为张量场，只需在局部坐标卡 $(U; x^1,\dots,x^n)$ 中对 $\alpha = g\,\dd x^{r_1}\wedge\cdots\wedge\dd x^{r_k}$ 及坐标基向量 $X_i = \partial_{x^{s_i}}$ 检验相等。由于 $[\partial_{x^{s_i}}, \partial_{x^{s_j}}] = 0$，第二和为零，而第一和化为
+\[
+  \sum_{i=0}^k (-1)^i \frac{\partial g}{\partial x^{s_i}}\,
+  (\dd x^{r_1}\wedge\cdots\wedge\dd x^{r_k})
+  (\partial_{x^{s_0}},\dots,\widehat{\partial_{x^{s_i}}},\dots,\partial_{x^{s_k}}).
+\]
+按行列式沿第一行展开法则，这恰好等于 $(\dd g \wedge \dd x^{r_1}\wedge\cdots\wedge\dd x^{r_k})(\partial_{x^{s_0}},\dots,\partial_{x^{s_k}}) = (\dd\alpha)(\partial_{x^{s_0}},\dots,\partial_{x^{s_k}})$。当 $k=1$ 时即得~\eqref{eq:ch3-d1form}。
+\end{proof}
+
+为将向量场生成的局部流作用与外微分联系起来，引入缩并（内积）算子。
+
+\begin{definition}[内积算子]\label{def:ch3-interior}\idxtarget{idx:ch3-interior-product}
+给定向量场 $X \in \XX(M)$，定义\term{内积}（缩并）算子 $\iota_X : \Omega^k(M) \to \Omega^{k-1}(M)$：对 $k=0$ 置 $\iota_X f := 0$；对 $k \ge 1$ 置
+\[
+  (\iota_X\alpha)(X_2,\dots,X_k) := \alpha(X, X_2,\dots,X_k).
+\]
+\end{definition}
+
+由外积定义直接验证，$\iota_X$ 是次数为 $-1$ 的分级反导子：对 $\alpha \in \Omega^p(M), \beta \in \Omega^q(M)$ 有 $\iota_X(\alpha \wedge \beta) = (\iota_X\alpha)\wedge\beta + (-1)^p \alpha \wedge (\iota_X\beta)$，且由交错性立即得 $\iota_X^2 = 0$。
+
+回忆对向量场 $X \in \XX(M)$ 生成的局部单参数微分同胚流 $\phi_t$，微分形式 $\alpha \in \Omega^k(M)$ 沿 $X$ 的 Lie 导数定义为 $\LieL_X\alpha := \left.\frac{\dd}{\dd t}\right|_{t=0} \phi_t^*\alpha$。
+
+\begin{theorem}[Cartan 魔术公式]\label{thm:ch3-cartan-magic}\idxtarget{idx:ch3-cartan-magic}
+对任意向量场 $X \in \XX(M)$ 与微分形式 $\alpha \in \Omega^k(M)$，恒有
+\begin{equation}\label{eq:ch3-cartan-magic}
+  \LieL_X \alpha = \dd(\iota_X \alpha) + \iota_X(\dd \alpha).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+记 $R_X := \dd \circ \iota_X + \iota_X \circ \dd : \Omega^k(M) \to \Omega^k(M)$。先检验 $R_X$ 与 $\LieL_X$ 同为保持阶数的分级（$0$ 阶）导子且均与 $\dd$ 交换：
+\begin{itemize}
+  \item 与 $\dd$ 交换：因 $\dd^2 = 0$，有 $\dd R_X = \dd \iota_X \dd = R_X \dd$；同时由定理~\ref{thm:ch3-ext-deriv} 知 $\phi_t^*(\dd\alpha) = \dd(\phi_t^*\alpha)$，对 $t$ 在 $0$ 处求导即得 $\LieL_X(\dd\alpha) = \dd(\LieL_X\alpha)$。
+  \item $0$ 阶导子律：对 $\alpha \in \Omega^p(M)$ 与 $\beta \in \Omega^q(M)$，由 $\dd$ 与 $\iota_X$ 的分级反导子律展开：
+  \begin{align*}
+    \dd\iota_X(\alpha\wedge\beta)
+    &= \dd(\iota_X\alpha\wedge\beta + (-1)^p\alpha\wedge\iota_X\beta) \\
+    &= (\dd\iota_X\alpha)\wedge\beta + (-1)^{p-1}\iota_X\alpha\wedge\dd\beta \\
+    &\quad + (-1)^p\dd\alpha\wedge\iota_X\beta + \alpha\wedge\dd\iota_X\beta, \\
+    \iota_X\dd(\alpha\wedge\beta)
+    &= \iota_X(\dd\alpha\wedge\beta + (-1)^p\alpha\wedge\dd\beta) \\
+    &= (\iota_X\dd\alpha)\wedge\beta + (-1)^{p+1}\dd\alpha\wedge\iota_X\beta \\
+    &\quad + (-1)^p\iota_X\alpha\wedge\dd\beta + \alpha\wedge\iota_X\dd\beta.
+  \end{align*}
+  两式相加，交叉项符号恰好两两相反抵消，故 $R_X(\alpha\wedge\beta) = (R_X\alpha)\wedge\beta + \alpha\wedge(R_X\beta)$。对 $\phi_t^*(\alpha\wedge\beta) = \phi_t^*\alpha \wedge \phi_t^*\beta$ 在 $t=0$ 处求导，亦得 $\LieL_X(\alpha\wedge\beta) = (\LieL_X\alpha)\wedge\beta + \alpha\wedge(\LieL_X\beta)$。
+\end{itemize}
+任取局部坐标卡 $(U; x^1,\dots,x^n)$，因任意 $k$-形式可表为函数与 $\dd x^i$ 的有限线性组合及楔积，而两个与 $\dd$ 交换的 $0$ 阶导子只要在 $\Omega^0(U)$ 上相等，便在 $\dd x^i$ 及所有形式上全等。对 $f \in C^\infty(M)$，有
+\[
+  R_X f = \dd(\iota_X f) + \iota_X(\dd f) = 0 + (\dd f)(X) = X(f) = \LieL_X f,
+\]
+故 $\LieL_X = R_X$ 在 $\Omega^*(M)$ 上恒成立。
+\end{proof}
+
+作为 Cartan 公式与左不变形式的典范应用，我们在李群上引入 Maurer--Cartan 形式，它将在第~15 章主丛规范场论中充当平坦规范势的原型。
+
+\begin{proposition}[Maurer--Cartan 1-形式与结构方程]\label{prop:ch3-maurer-cartan}\idxtarget{idx:ch3-maurer-cartan}
+设 $G$ 为李群，$\fg = T_e G$ 为其李代数。定义左不变的 $\fg$-值 $1$-形式 $\theta \in \Omega^1(G; \fg)$ 为
+\[
+  \theta_g(v) := (\dd L_{g^{-1}})_g(v), \qquad v \in T_g G,
+\]
+称为\term{左不变 Maurer--Cartan 1-形式}（对矩阵李群 $G \subset \GL(m,\R)$ 简记为 $\theta = g^{-1}\dd g$）。记 $\fg$-值 $1$-形式的括号 $[\alpha,\beta](X,Y) := [\alpha(X),\beta(Y)] - [\alpha(Y),\beta(X)]$，则 $\theta$ 满足\term{Maurer--Cartan 结构方程}
+\begin{equation}\label{eq:ch3-mc}
+  \dd\theta + \frac{1}{2}[\theta, \theta] = 0.
+\end{equation}
+对矩阵李群，式~\eqref{eq:ch3-mc} 亦可写为 $\dd\theta + \theta \wedge \theta = 0$。
+\end{proposition}
+
+\begin{proof}
+取 $\fg$ 的一组基 $\{E_a\}$，展开 $\theta = \sum_a \theta^a E_a$，则每个 $\theta^a \in \Omega^1(G)$ 是左不变标量 $1$-形式。对任意左不变向量场 $X, Y \in \XX(G)$（由 $X_e, Y_e \in \fg$ 生成），函数 $\theta(X) \equiv X_e$ 与 $\theta(Y) \equiv Y_e$ 均为 $\fg$-值常函数。由式~\eqref{eq:ch3-d1form} 逐分量计算得
+\[
+  (\dd\theta)(X, Y) = X(\theta(Y)) - Y(\theta(X)) - \theta([X, Y])
+  = -[X_e, Y_e].
+\]
+另一方面，按定义 $[\theta, \theta](X, Y) = [\theta(X), \theta(Y)] - [\theta(Y), \theta(X)] = 2[X_e, Y_e]$。因左不变向量场在每一点 $T_g G$ 张成切空间，故 $\dd\theta + \frac{1}{2}[\theta,\theta] = 0$。在矩阵群中，矩阵值 $1$-形式楔积满足 $(\theta\wedge\theta)(X,Y) = \theta(X)\theta(Y) - \theta(Y)\theta(X) = [\theta(X),\theta(Y)] = \frac{1}{2}[\theta,\theta](X,Y)$，且亦可直接由 $\dd(g^{-1}g) = 0 \implies \dd(g^{-1}) = -g^{-1}(\dd g)g^{-1}$ 推出 $\dd(g^{-1}\dd g) = \dd(g^{-1}) \wedge \dd g = -(g^{-1}\dd g)\wedge(g^{-1}\dd g)$。
+\end{proof}
+
+\section{流形定向、流形积分与广义 Stokes 定理}\label{sec:ch3-stokes}
+
+欧氏积分换元公式中含有 Jacobian 行列式的绝对值 $|\det J|$，但顶阶微分形式在坐标变换下变换因子为带符号的 $\det J$：
+\[
+  \dd y^1 \wedge \cdots \wedge \dd y^n = \det\!\Bigl(\frac{\partial y^i}{\partial x^j}\Bigr)\,\dd x^1 \wedge \cdots \wedge \dd x^n.
+\]
+为使微分形式的积分脱离坐标选取而良定义，流形必须配备一致的定向。
+
+\begin{proposition}[流形定向的等价刻画]\label{prop:ch3-orient}\idxtarget{idx:ch3-orientation}
+对 $n$ 维光滑流形 $M$，以下两条件等价：
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ 存在一个\term{定向图册} $\{(U_\alpha, \varphi_\alpha)\}$，使得在任意交叠 $U_\alpha \cap U_\beta \neq \varnothing$ 上，转移映射的 Jacobian 行列式恒为正：$\det \dd(\varphi_\beta \circ \varphi_\alpha^{-1}) > 0$；
+  \item $M$ 上存在处处非零的顶阶光滑微分形式 $\mu \in \Omega^n(M)$（称为\term{体积形式}或定向形式）。
+\end{enumerate}
+满足上述条件的流形称为\term{可定向流形}；两个处处非零 $n$-形式 $\mu, \mu'$ 若满足 $\mu' = f\mu$（$f > 0$）则定义同一\term{定向}。
+\end{proposition}
+
+\begin{proof}
+$(2)\Rightarrow(1)$：设 $\mu \in \Omega^n(M)$ 处处非零。在任意连通坐标卡 $(U; x^1,\dots,x^n)$ 中写 $\mu|_U = f(x)\,\dd x^1\wedge\cdots\wedge\dd x^n$，因 $\mu$ 处处非零且 $U$ 连通，$f$ 恒正或恒负。若 $f < 0$，仅需令 $\tilde x^1 = -x^1, \tilde x^j = x^j$（$j \ge 2$）即得正系数坐标卡。在两张此类坐标卡交叠处，$g(y)\det(\partial y^i/\partial x^j) = f(x)$，由 $f > 0, g > 0$ 立即推出 $\det(\partial y^i/\partial x^j) > 0$。
+
+$(1)\Rightarrow(2)$：取从属于定向图册 $\{U_\alpha\}$ 的光滑单位分解 $\{\rho_\alpha\}$，记 $\varphi_\alpha = (x_\alpha^1,\dots,x_\alpha^n)$，令
+\[
+  \mu := \sum_\alpha \rho_\alpha\,\dd x_\alpha^1 \wedge \cdots \wedge \dd x_\alpha^n \in \Omega^n(M).
+\]
+在任一图卡 $U_\beta$ 上，记转移 Jacobian 为 $J_{\alpha\beta} = \det(\partial x_\alpha^i / \partial x_\beta^j) > 0$，则
+\[
+  \mu|_{U_\beta} = \Bigl(\sum_\alpha \rho_\alpha J_{\alpha\beta}\Bigr)\,
+  \dd x_\beta^1 \wedge \cdots \wedge \dd x_\beta^n.
+\]
+由于每点至少有一个 $\rho_\alpha > 0$ 且其余 $\rho_\alpha \ge 0$、$J_{\alpha\beta} > 0$，括号内系数严格为正，故 $\mu$ 处处非零。
+\end{proof}
+
+\begin{example}[四大标本的可定向性对比]\label{ex:ch3-orient-specimens}
+(1) 单位球面 $S^n \subset \R^{n+1}$ 可定向：取径向外法场 $N = \sum_{i=1}^{n+1} x^i \partial_{x^i}$，限制 $n$-形式 $\mu_{S^n} := (\iota_N(\dd x^1 \wedge \cdots \wedge \dd x^{n+1}))|_{S^n}$ 到 $S^n$ 上，因 $N$ 处处横截于 $S^n$，故 $\mu_{S^n}$ 处处非零。
+(2) 环面 $T^2 = S^1 \times S^1$ 配备全局无奇点的 $2$-形式 $\dd\theta^1 \wedge \dd\theta^2$，故可定向。
+(3) 实射影空间 $\RP^n = S^n / \{x \sim -x\}$ 的对径映射 $a(x) = -x$ 在 $\R^{n+1}$ 上拉回体积形式满足 $a^*(\dd x^1 \wedge \cdots \wedge \dd x^{n+1}) = (-1)^{n+1}\dd x^1 \wedge \cdots \wedge \dd x^{n+1}$，且 $a_* N = N$，因而 $a^*\mu_{S^n} = (-1)^{n+1}\mu_{S^n}$。当 $n = 2m$ 为偶数时，$a$ 翻转定向，$\RP^{2m}$ 不存在处处非零的 $2m$-形式，故\textbf{不可定向}；当 $n = 2m+1$ 为奇数时，$a$ 保定向，$\RP^{2m+1}$ 可定向。类似地，M\"obius 带因绕中心圆一周翻转法向而不可定向，尽管其边界 $S^1$ 本身可定向。
+\end{example}
+
+\begin{definition}[带边流形与外法向优先边界定向]\label{def:ch3-bdy-orient}\idxtarget{idx:ch3-manifold-boundary}
+记闭上半空间为 $\R^n_+ := \{(x^1,\dots,x^n) \in \R^n : x^n \ge 0\}$。\term{$n$ 维带边光滑流形} $M$ 是指第二可数 Hausdorff 空间，配备映射到 $\R^n_+$ 中开集的坐标卡图册，且转移映射可局部光滑延拓至 $\R^n$ 中的开集。所有映射到边界超平面 $\{x^n = 0\}$ 的点组成其\term{边界} $\partial M$，它自然成为无边 $(n-1)$ 维光滑流形。
+
+若 $M$ 已定向（由正定向体积形式 $\mu$ 给出），设 $\nu$ 为沿 $\partial M$ 处处指向外部的向量场（在 $\R^n_+$ 边界卡中如 $\nu = -\partial_{x^n}$）。按\term{外法向优先法则}，规定 $\partial M$ 上的\term{诱导边界定向}由 $(n-1)$-形式 $\iota_\nu\mu|_{\partial M}$ 给出；换言之，$T_p(\partial M)$ 的基底 $(v_1,\dots,v_{n-1})$ 为正定向，当且仅当 $(\nu_p, v_1,\dots,v_{n-1})$ 为 $T_p M$ 的正定向基底。
+\end{definition}
+
+在 $\R^n_+$ 的正定向边界坐标卡 $(U; x^1,\dots,x^n)$ 中，取 $\mu = \dd x^1 \wedge \cdots \wedge \dd x^n$ 与外法向 $\nu = -\partial_{x^n}$，则直接算得诱导边界定向形式为
+\begin{equation}\label{eq:ch3-bdy-sign}
+  \iota_{-\partial_{x^n}}(\dd x^1 \wedge \cdots \wedge \dd x^n)\big|_{x^n=0}
+  = (-1)^n\,\dd x^1 \wedge \cdots \wedge \dd x^{n-1}.
+\end{equation}
+在两张边界坐标卡交叠处，因 $y^n|_{x^n=0} \equiv 0$ 且 $x^n > 0 \Rightarrow y^n > 0$，必有 $\partial y^n / \partial x^j|_{x^n=0} = 0$（$j < n$）与 $\partial y^n / \partial x^n|_{x^n=0} > 0$，故 Jacobian 分块三角阵给出 $\det(J_M) = \det(J_{\partial M})\cdot (\partial y^n/\partial x^n) > 0 \Rightarrow \det(J_{\partial M}) > 0$，证明了诱导边界定向完全良定义。
+
+\begin{definition}[定向流形上的微分形式积分]\label{def:ch3-integral}
+设 $M$ 为定向 $n$ 维（可带边）光滑流形，$\omega \in \Omega^n_c(M)$ 为紧支集 $n$-形式。若 $\supp\omega$ 落在单张正定向坐标卡 $(U, \varphi)$ 内，且 $(\varphi^{-1})^*\omega = f(x)\,\dd x^1 \wedge \cdots \wedge \dd x^n$，定义
+\[
+  \int_M \omega := \int_{\varphi(U)} f(x)\,\dd x^1 \cdots \dd x^n.
+\]
+对一般 $\omega \in \Omega^n_c(M)$，任取从属于正定向图册 $\{U_\alpha\}$ 的光滑单位分解 $\{\rho_\alpha\}$，定义有限和
+\[
+  \int_M \omega := \sum_\alpha \int_M \rho_\alpha \omega.
+\]
+\end{definition}
+
+在两张正定向坐标卡交叠处，因 $\det(\partial y^i/\partial x^j) > 0$，普通重积分换元公式中的 $|\det J|$ 与微分形式拉回因子 $\det J$ 完全一致，再对两组单位分解 $\{\rho_\alpha\}, \{\tau_\beta\}$ 取双和 $\sum_{\alpha,\beta} \int_M \rho_\alpha \tau_\beta \omega$，即证 $\int_M \omega$ 与图册和单位分解的选择均无关。
+
+\begin{theorem}[广义 Stokes 定理]\label{thm:ch3-stokes}\idxtarget{idx:ch3-stokes-theorem}
+设 $M$ 为定向 $n$ 维带边光滑流形，$\partial M$ 配备诱导边界定向，记包含映射为 $i : \partial M \into M$。则对任意紧支集 $(n-1)$-形式 $\omega \in \Omega^{n-1}_c(M)$，成立
+\begin{equation}\label{eq:ch3-stokes}
+  \int_M \dd\omega = \int_{\partial M} i^*\omega.
+\end{equation}
+特别地，若 $\partial M = \varnothing$，则 $\int_M \dd\omega = 0$。
+\end{theorem}
+
+\begin{proof}
+取从属于正定向图册 $\{U_\alpha\}$ 的单位分解 $\{\rho_\alpha\}$，将 $\omega$ 拆为有限和 $\omega = \sum_\alpha \rho_\alpha\omega$（紧支集仅与有限多个 $\supp\rho_\alpha$ 相交）。由外微分与积分的线性性，只需证明对支集落在单张正定向坐标卡 $U$ 内的紧支集形式 $\eta = \rho_\alpha\omega$ 有 $\int_M \dd\eta = \int_{\partial M} i^*\eta$。在坐标卡中写出
+\[
+  \eta = \sum_{j=1}^n (-1)^{j-1} a_j(x)\,\dd x^1 \wedge \cdots \wedge \widehat{\dd x^j} \wedge \cdots \wedge \dd x^n,
+\]
+其中 $a_j$ 在坐标像内具紧支集，直接算得
+\[
+  \dd\eta = \Bigl(\sum_{j=1}^n \frac{\partial a_j}{\partial x^j}\Bigr)\,
+  \dd x^1 \wedge \cdots \wedge \dd x^n.
+\]
+分两种情形：
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{内部坐标卡}（$U \cap \partial M = \varnothing$，像在 $\R^n$ 中）：此时 $i^*\eta = 0$，且存在 $R > 0$ 使 $\supp a_j \subset [-R, R]^n$。由 Fubini 定理与微积分基本定理，对每个 $j$ 有 $\int_{-R}^R \frac{\partial a_j}{\partial x^j}\,\dd x^j = a_j|_{x^j=-R}^{x^j=R} = 0$，故 $\int_M \dd\eta = 0 = \int_{\partial M} i^*\eta$。
+  \item \textbf{边界坐标卡}（像在 $\R^n_+ = \{x^n \ge 0\}$ 中）：对 $1 \le j \le n-1$，沿 $x^j \in [-R, R]$ 积分仍为零；对 $j = n$，沿 $x^n \in [0, R]$ 积分得
+  \begin{align*}
+    \int_M \dd\eta
+    &= \int_{\R^{n-1}} \Bigl(\int_0^R \frac{\partial a_n}{\partial x^n}\,\dd x^n\Bigr)\,\dd x^1\cdots\dd x^{n-1} \\
+    &= -\int_{\R^{n-1}} a_n(x^1,\dots,x^{n-1},0)\,\dd x^1\cdots\dd x^{n-1}.
+  \end{align*}
+  另一方面，在 $\partial M$（即 $x^n = 0$）上 $\dd x^n$ 拉回为零，仅余 $j = n$ 一项：
+  \[
+    i^*\eta = (-1)^{n-1} a_n(x^1,\dots,x^{n-1},0)\,\dd x^1 \wedge \cdots \wedge \dd x^{n-1}.
+  \]
+  对比式~\eqref{eq:ch3-bdy-sign} 中的诱导边界定向 $(-1)^n \dd x^1 \wedge \cdots \wedge \dd x^{n-1}$，可见 $i^*\eta = -a_n(x^1,\dots,x^{n-1},0)\,\bigl((-1)^n \dd x^1\wedge\cdots\wedge\dd x^{n-1}\bigr)$，因此
+  \[
+    \int_{\partial M} i^*\eta
+    = -\int_{\R^{n-1}} a_n(x^1,\dots,x^{n-1},0)\,\dd x^1\cdots\dd x^{n-1}
+    = \int_M \dd\eta.
+  \]
+\end{enumerate}
+对所有 $\alpha$ 求和即证得式~\eqref{eq:ch3-stokes}。
+\end{proof}
+
+\begin{remark}[经典矢量分析积分定理的统一]\label{rem:ch3-classical-stokes}
+广义 Stokes 定理在不同维度与形式阶数下回收全部经典微积分定理，总结如下：
+
+\begin{center}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+维度 & 形式 $\omega$ & $\int_M \dd\omega = \int_{\partial M}\omega$ 的经典特例 \\
+\midrule
+$n=1$ & $0$-形式 $f$ & 微积分基本定理 $\int_a^b f'\,\dd x = f(b)-f(a)$ \\
+$n=2$ & $\R^2$ 中 $P\,\dd x + Q\,\dd y$ & Green 公式 $\iint_D(Q_x-P_y)\,\dd x\dd y = \oint_{\partial D}P\,\dd x+Q\,\dd y$ \\
+$n=2$ & $\R^3$ 曲面上的 $1$-形式 & 经典 Stokes 公式 $\iint_S (\curl \mathbf{F})\cdot\mathbf{n}\,\dd S = \oint_{\partial S}\mathbf{F}\cdot\dd\mathbf{r}$ \\
+$n=3$ & $\R^3$ 中通量 $2$-形式 & Gauss 散度定理 $\iiint_\Omega \divv\mathbf{F}\,\dd V = \iint_{\partial\Omega}\mathbf{F}\cdot\mathbf{n}\,\dd S$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\end{remark}
+
+\begin{corollary}[紧致定向无边流形顶阶非零与 Brouwer 不动点]\label{cor:ch3-top-brouwer}
+(1) 若 $M$ 为紧致定向无边 $n$ 维流形，则其体积形式 $\mu \in \Omega^n(M)$ 满足 $\int_M \mu > 0$，从而 $\mu$ 不可能是任何 $(n-1)$-形式的外微分。
+(2) （光滑 Brouwer 不动点定理）任意光滑映射 $F : B^n \to B^n$（$B^n = \{x \in \R^n : \|x\| \le 1\}$）必有不动点。
+\end{corollary}
+
+\begin{proof}
+(1) 若 $\mu = \dd\omega$，因 $M$ 紧致无边，定理~\ref{thm:ch3-stokes} 给出 $\int_M \mu = \int_M \dd\omega = 0$，与 $\int_M \mu > 0$ 矛盾。
+(2) 反证：设 $F(x) \neq x$ 对一切 $x \in B^n$ 成立。从 $F(x)$ 出发过 $x$ 作射线，与边界 $S^{n-1} = \partial B^n$ 交于唯一点 $r(x)$，直接解二次方程 $\|F(x) + t(x-F(x))\|^2 = 1$（取 $t \ge 1$ 的正根）知 $r : B^n \to S^{n-1}$ 光滑且 $r|_{S^{n-1}} = \id_{S^{n-1}}$。取 $S^{n-1}$ 上满足 $\int_{S^{n-1}}\mu = 1$ 的体积形式 $\mu$（必满足 $\dd\mu = 0$），则由定理~\ref{thm:ch3-stokes} 与自然性得
+\[
+  1 = \int_{S^{n-1}} \mu = \int_{\partial B^n} i^*(r^*\mu)
+  = \int_{B^n} \dd(r^*\mu) = \int_{B^n} r^*(\dd\mu) = 0,
+\]
+矛盾。故 $F$ 必有不动点。
+\end{proof}
+
+\begin{masterbox}[坐标计算、无坐标结构与对偶配对视角]
+广义 Stokes 定理揭示了微分几何中三层递进视角：在\textbf{局部坐标层}，外微分化为混合偏导与 Fubini 积分的计算规则；在\textbf{无坐标几何层}，$\dd$ 与 $\int$ 仅依赖光滑结构与定向，成为微分同胚不变量；在\textbf{范畴与对偶层}（呼应卷一·第~8 章的余楔刻画），积分把微分形式空间与带边子流形（链）配对成双线性型 $\langle \partial c, \omega \rangle = \langle c, \dd\omega \rangle$，表明外微分 $\dd$ 正是几何边界算子 $\partial$ 的形式伴随。这一对偶将在第~10 章发展为 de Rham 定理（上同调与奇异上同调的同构）。
+\end{masterbox}
+
+\section{de Rham 上同调、同伦不变性与 Poincar\'e 引理}\label{sec:ch3-derham}
+
+因 $\dd^2 = 0$，序列
+\[
+  0 \longrightarrow \Omega^0(M) \xrightarrow{\;\dd\;} \Omega^1(M)
+  \xrightarrow{\;\dd\;} \cdots \xrightarrow{\;\dd\;} \Omega^n(M) \longrightarrow 0
+\]
+构成一个上链复形，称为 $M$ 的\term{de Rham 复形}。
+
+\begin{definition}[闭形式、恰当形式与 de Rham 上同调]\label{def:ch3-derham}\idxtarget{idx:ch3-derham-cohomology}
+称 $\alpha \in \Omega^k(M)$ 为\term{闭形式}，若 $\dd\alpha = 0$；称为\term{恰当形式}，若存在 $\beta \in \Omega^{k-1}(M)$ 满足 $\alpha = \dd\beta$。记 $Z^k_{\dR}(M) := \Ker(\dd : \Omega^k \to \Omega^{k+1})$ 与 $B^k_{\dR}(M) := \Img(\dd : \Omega^{k-1} \to \Omega^k)$（约定 $B^0_{\dR}(M) = 0$），则商空间
+\[
+  H^k_{\dR}(M) := Z^k_{\dR}(M) / B^k_{\dR}(M)
+\]
+称为 $M$ 的\term{$k$ 阶 de Rham 上同调群}。
+\end{definition}
+
+直接验证可知：$H^0_{\dR}(M)$ 是 $M$ 上局部常值函数空间，故对连通流形 $H^0_{\dR}(M) \cong \R$；当 $k > \dim M$ 时 $H^k_{\dR}(M) = 0$。外积在商空间上诱导出良定义的分级交换乘法 $[\alpha] \smile [\beta] := [\alpha \wedge \beta]$（若 $\alpha' = \alpha + \dd\gamma$ 且 $\dd\beta = 0$，则 $\alpha'\wedge\beta - \alpha\wedge\beta = \dd(\gamma\wedge\beta)$），使 $H^*_{\dR}(M) := \bigoplus_{k=0}^n H^k_{\dR}(M)$ 成为分级交换 $\R$-代数。再由 $\dd(F^*\alpha) = F^*(\dd\alpha)$，每个光滑映射 $F : M \to N$ 诱导分级代数同态 $F^* : H^*_{\dR}(N) \to H^*_{\dR}(M)$，构成从光滑流形范畴到分级交换代数范畴的反变函子。
+
+\begin{theorem}[de Rham 上同调的同伦不变性]\label{thm:ch3-homotopy}\idxtarget{idx:ch3-homotopy-operator}
+设 $F_0, F_1 : M \to N$ 光滑同伦，即存在光滑映射 $F : M \times [0,1] \to N$（可光滑延拓至 $M \times (-\varepsilon, 1+\varepsilon)$）满足 $F(x,0) = F_0(x)$ 与 $F(x,1) = F_1(x)$。则诱导同态完全相等：
+\[
+  F_0^* = F_1^* : H^k_{\dR}(N) \longrightarrow H^k_{\dR}(M) \qquad (\forall k \ge 0).
+\]
+特别地，光滑同伦等价的流形具有同构的 de Rham 上同调代数。
+\end{theorem}
+
+\begin{proof}
+记 $i_t : M \to M \times [0,1]$ 为切片包含 $i_t(x) = (x, t)$，记 $\partial_t$ 为 $[0,1]$ 方向的标准向量场。定义\term{同伦算子} $K : \Omega^k(M \times [0,1]) \to \Omega^{k-1}(M)$（$k \ge 1$，对 $k=0$ 置 $K=0$）：对任意 $x \in M$ 与 $v_1,\dots,v_{k-1} \in T_x M$，
+\[
+  (K\eta)_x(v_1,\dots,v_{k-1}) := \int_0^1
+  \bigl(i_t^*(\iota_{\partial_t}\eta)\bigr)_x(v_1,\dots,v_{k-1})\,\dd t.
+\]
+我们证明链同伦恒等式：对任意 $\eta \in \Omega^k(M \times [0,1])$，
+\begin{equation}\label{eq:ch3-chain-homotopy}
+  \dd_M(K\eta) + K(\dd\eta) = i_1^*\eta - i_0^*\eta,
+\end{equation}
+其中 $\dd_M$ 为 $M$ 上的外微分，$\dd$ 为 $M \times [0,1]$ 上的外微分。实际上，对局部平移流 $\tau_s(x, t) = (x, t+s)$（由 $\partial_t$ 生成），有 $i_{t+s} = \tau_s \circ i_t$，因此
+\[
+  \frac{\dd}{\dd t}(i_t^*\eta)
+  = \left.\frac{\dd}{\dd s}\right|_{s=0} i_t^*(\tau_s^*\eta)
+  = i_t^*(\LieL_{\partial_t}\eta).
+\]
+应用 Cartan 魔术公式（定理~\ref{thm:ch3-cartan-magic}）以及 $i_t^*$ 与外微分的交换性，得
+\[
+  \frac{\dd}{\dd t}(i_t^*\eta)
+  = i_t^*\bigl(\dd(\iota_{\partial_t}\eta) + \iota_{\partial_t}(\dd\eta)\bigr)
+  = \dd_M\bigl(i_t^*(\iota_{\partial_t}\eta)\bigr) + i_t^*\bigl(\iota_{\partial_t}(\dd\eta)\bigr).
+\]
+将上式关于 $t \in [0, 1]$ 积分，并利用光滑紧区间上积分与 $\dd_M$ 的可交换性（微积分含参变量求导定理），立得
+\[
+  i_1^*\eta - i_0^*\eta
+  = \dd_M \int_0^1 i_t^*(\iota_{\partial_t}\eta)\,\dd t
+    + \int_0^1 i_t^*(\iota_{\partial_t}\dd\eta)\,\dd t
+  = \dd_M(K\eta) + K(\dd\eta).
+\]
+今任取闭形式 $\alpha \in Z^k_{\dR}(N)$，令 $\eta = F^*\alpha$，则 $\dd\eta = F^*(\dd\alpha) = 0$。由于 $F \circ i_0 = F_0$ 且 $F \circ i_1 = F_1$，式~\eqref{eq:ch3-chain-homotopy} 立即给出
+\[
+  F_1^*\alpha - F_0^*\alpha = i_1^*(F^*\alpha) - i_0^*(F^*\alpha) = \dd_M\bigl(K(F^*\alpha)\bigr),
+\]
+故 $F_1^*[\alpha] = F_0^*[\alpha]$。
+\end{proof}
+
+\begin{corollary}[Poincar\'e 引理与偶维球面毛球定理]\label{cor:ch3-poincare}\idxtarget{idx:ch3-poincare-lemma}
+\begin{enumerate}[label=(\arabic*)]
+  \item （\term{Poincar\'e 引理}）设 $U \subset \R^n$ 为关于 $a \in U$ 星形的开集（即 $\forall x \in U, t \in [0,1]$ 有 $(1-t)a + tx \in U$），则 $H^0_{\dR}(U) \cong \R$ 且对所有 $k \ge 1$ 有 $H^k_{\dR}(U) = 0$。更一般地，$H^k_{\dR}(M \times \R^m) \cong H^k_{\dR}(M)$。
+  \item （偶维球面毛球定理）偶维球面 $S^{2m}$ 上不存在处处非零的光滑切向量场。
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) 光滑同伦 $F(x, t) = (1-t)a + tx$ 将常值映射 $F_0 \equiv a$ 同伦于 $\id_U = F_1$。对 $k \ge 1$，$F_0^* = 0$ 而 $F_1^* = \id$，由定理~\ref{thm:ch3-homotopy} 得 $H^k_{\dR}(U) = 0$。对 $M \times \R^m$，形变收缩 $H(p, y, t) = (p, ty)$ 给出同理结论。
+(2) 若 $S^{2m} \subset \R^{2m+1}$ 上存在处处非零切向量场，归一化后得光滑映射 $v : S^{2m} \to S^{2m}$ 满足 $x \cdot v(x) = 0$。定义同伦 $F(x, t) = \cos(\pi t)\,x + \sin(\pi t)\,v(x) \in S^{2m}$，连接 $F_0 = \id$ 与对径映射 $F_1 = a$。由例~\ref{ex:ch3-orient-specimens}，标准体积形式满足 $a^*\mu = (-1)^{2m+1}\mu = -\mu$。于是定理~\ref{thm:ch3-homotopy} 蕴含 $[\mu] = F_0^*[\mu] = F_1^*[\mu] = -[\mu]$，故 $[\mu] = 0$，与推论~\ref{cor:ch3-top-brouwer}(1) 矛盾。
+\end{proof}
+
+\begin{pitfall}[闭形式未必恰当：穿孔平面中的整体障碍]
+由 Poincar\'e 引理，任何闭形式在每个小坐标球内都局部恰当，但这一结论不能自动延拓到整体。典型反例是穿孔平面 $M = \R^2 \setminus \{0\}$ 上的角 $1$-形式
+\[
+  \omega = \frac{-y\,\dd x + x\,\dd y}{x^2 + y^2} \in \Omega^1(\R^2 \setminus \{0\}).
+\]
+直接微分可验 $\partial_x\bigl(\frac{x}{x^2+y^2}\bigr) = \frac{y^2-x^2}{(x^2+y^2)^2} = \partial_y\bigl(\frac{-y}{x^2+y^2}\bigr)$，故 $\dd\omega = 0$。然而沿单位圆 $S^1$（参数 $x=\cos t, y=\sin t$）积分得 $\int_{S^1}\omega = \int_0^{2\pi} \dd t = 2\pi \neq 0$。若存在整体光滑函数 $f \in C^\infty(\R^2\setminus\{0\})$ 使 $\omega = \dd f$，则由 Stokes 定理必有 $\int_{S^1}\omega = \int_{S^1}\dd f = 0$，矛盾！只有挖去一条射线（如负实轴）得到星形开集 $\R^2 \setminus \R_{\le 0}$ 后，$\omega$ 才可写成极角函数的微分 $\dd\theta$。因此 $S^1$ 上习称的“$\dd\theta$”实质上是一个非恰当的闭 $1$-形式，而非任何单值整体函数的外微分。
+\end{pitfall}
+
+为系统计算复杂流形的 de Rham 上同调，需要将流形分解为简单开集的并并追踪交集上的粘贴障碍。
+
+\begin{theorem}[Mayer--Vietoris 长正合序列]\label{thm:ch3-mv}\idxtarget{idx:ch3-mayer-vietoris}
+设流形 $M = U \cup V$ 为两个开子集之并，记各包含映射为 $i_U : U \into M, i_V : V \into M, j_U : U \cap V \into U, j_V : U \cap V \into V$。则存在自然的长正合序列
+\begin{equation}\label{eq:ch3-mv}
+  \cdots \to H^k_{\dR}(M) \xrightarrow{\;i^*\;} H^k_{\dR}(U) \oplus H^k_{\dR}(V)
+  \xrightarrow{\;j^*\;} H^k_{\dR}(U \cap V) \xrightarrow{\;\delta^*\;} H^{k+1}_{\dR}(M) \to \cdots
+\end{equation}
+其中 $i^*([\alpha]) = ([i_U^*\alpha], [i_V^*\alpha])$，$j^*([\beta], [\gamma]) = [j_V^*\gamma - j_U^*\beta]$。
+\end{theorem}
+
+\begin{proof}
+先证在微分形式层面上序列
+\[
+  0 \longrightarrow \Omega^k(M) \xrightarrow{\;i^*\;}
+  \Omega^k(U) \oplus \Omega^k(V) \xrightarrow{\;j^*\;}
+  \Omega^k(U \cap V) \longrightarrow 0
+\]
+逐阶正合，其中 $i^*(\alpha) = (\alpha|_U, \alpha|_V)$，$j^*(\beta, \gamma) = \gamma|_{U\cap V} - \beta|_{U\cap V}$。单射性显然，且 $j^* \circ i^* = 0$；若 $\gamma|_{U\cap V} = \beta|_{U\cap V}$，则 $\beta, \gamma$ 拼成 $M$ 上唯一光滑形式 $\alpha$ 满足 $i^*\alpha = (\beta,\gamma)$，故在中间正合。为证 $j^*$ 满射，取从属于 $\{U, V\}$ 的单位分解 $\{\rho_U, \rho_V\}$。对任意 $\eta \in \Omega^k(U \cap V)$，因 $\supp\rho_V \subset V$，将 $-\rho_V\eta$ 在 $U \setminus \supp\rho_V$ 上零延拓得光滑形式 $\beta \in \Omega^k(U)$；同理将 $\rho_U\eta$ 在 $V \setminus \supp\rho_U$ 上零延拓得 $\gamma \in \Omega^k(V)$。在 $U \cap V$ 上有 $\gamma - \beta = (\rho_U + \rho_V)\eta = \eta$，故 $j^*$ 满射。
+
+上述短正合列与外微分 $\dd$ 交换，从而成为上链复形的短正合列。借助 $\{\rho_U, \rho_V\}$ 显式构造连接同态 $\delta^* : H^k_{\dR}(U\cap V) \to H^{k+1}_{\dR}(M)$：对闭形式 $\eta \in Z^k_{\dR}(U \cap V)$，在 $U \cap V$ 上因 $\dd\eta = 0$ 与 $\rho_U + \rho_V = 1$ 有 $\dd(\rho_U\eta) = -\dd(\rho_V\eta)$，故可定义整体闭 $(k+1)$-形式
+\[
+  \delta^*\eta := \begin{cases}
+    -\dd(\rho_V\eta) & \text{在 } U \text{ 上}, \\
+    \dd(\rho_U\eta) & \text{在 } V \text{ 上}.
+  \end{cases}
+\]
+由蛇引理（或直接追踪代表元）：若 $\eta = \dd\tau$，则 $\delta^*\eta$ 在 $U$ 上为 $-\dd(\rho_V\dd\tau) = \dd(\dd\rho_V \wedge \tau)$、在 $V$ 上为 $\dd(\rho_U\dd\tau) = -\dd(\dd\rho_U \wedge \tau)$，且两者在 $U\cap V$ 上恰为 $\dd(\dd\rho_V\wedge\tau)$（因 $\dd\rho_U = -\dd\rho_V$），故 $\delta^*[\eta]$ 良定义且不依赖单位分解。再逐项验证三处正合性：
+\begin{itemize}
+  \item 在 $H^k(U)\oplus H^k(V)$ 处：$j^* i^* = 0$ 显然；若 $j^*([\beta],[\gamma]) = 0$，则 $\gamma - \beta = \dd\tau$（$\tau \in \Omega^{k-1}(U\cap V)$），将 $\beta$ 替换为同类的 $\tilde\beta = \beta + \dd(\rho_V\tau)$、$\gamma$ 替换为 $\tilde\gamma = \gamma - \dd(\rho_U\tau)$（$\rho_V\tau$ 在 $U\setminus\supp\rho_V$ 上零延拓，$\rho_U\tau$ 同理），则在 $U\cap V$ 上 $\tilde\gamma - \tilde\beta = \gamma - \beta - \dd\tau = 0$，可拼成整体闭形式 $\alpha$ 满足 $i^*[\alpha] = ([\beta],[\gamma])$。
+  \item 在 $H^k(U\cap V)$ 处：若 $\eta = \gamma - \beta$（均闭），则 $\delta^*\eta$ 在 $U$ 上为 $-\dd(\rho_V(\gamma-\beta)) = -\dd(\rho_U\beta + \rho_V\gamma)$（因 $\dd\beta = 0$ 且 $\rho_V\beta = \beta - \rho_U\beta$），在 $V$ 上为 $\dd(\rho_U(\gamma-\beta)) = -\dd(\rho_U\beta + \rho_V\gamma)$（因 $\dd\gamma = 0$），故为整体恰当形式，即 $\delta^* j^* = 0$。反之若 $\delta^*\eta = \dd\alpha$（$\alpha \in \Omega^k(M)$），令 $\beta = -\rho_V\eta - \alpha|_U$ 与 $\gamma = \rho_U\eta - \alpha|_V$，二者均闭且 $\gamma - \beta = \eta$。
+  \item 在 $H^{k+1}(M)$ 处：$i^*(\delta^*\eta) = ([-\dd(\rho_V\eta)], [\dd(\rho_U\eta)]) = (0,0)$；反之若 $\alpha \in Z^{k+1}_{\dR}(M)$ 满足 $\alpha|_U = \dd\beta$ 且 $\alpha|_V = \dd\gamma$，则 $\eta := \gamma - \beta \in Z^k_{\dR}(U\cap V)$，且在 $U$ 上 $\delta^*\eta - \alpha = -\dd(\rho_V(\gamma-\beta)) - \dd\beta = -\dd(\rho_U\beta + \rho_V\gamma)$，在 $V$ 上 $\delta^*\eta - \alpha = \dd(\rho_U(\gamma-\beta)) - \dd\gamma = -\dd(\rho_U\beta + \rho_V\gamma)$。因此 $\delta^*\eta - \alpha$ 整体恰当，即 $[\alpha] = \delta^*[\gamma-\beta]$。\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{example}[球面 $S^n$ 与环面 $T^2$ 的 de Rham 上同调]\label{ex:ch3-sn-t2}
+\textbf{(1) 圆周与 $n$ 维球面}：对 $S^1 = \R / 2\pi\Z$，任何 $1$-形式 $\alpha = g(\theta)\,\dd\theta$（$g$ 以 $2\pi$ 为周期）均闭；令 $c = \frac{1}{2\pi}\int_0^{2\pi} g(s)\,\dd s$ 与 $f(\theta) = \int_0^\theta (g(s) - c)\,\dd s$，则 $f$ 以 $2\pi$ 为周期且 $\alpha = c\,\dd\theta + \dd f$，结合 $\int_{S^1}\dd\theta = 2\pi \neq 0$ 得 $H^0_{\dR}(S^1) \cong \R, H^1_{\dR}(S^1) \cong \R$（由 $[\dd\theta]$ 生成）。
+
+对 $n \ge 2$，将 $S^n$ 覆盖为去北极开集 $U = S^n \setminus \{N\} \cong \R^n$ 与去南极开集 $V = S^n \setminus \{S\} \cong \R^n$，则交集 $U \cap V \cong S^{n-1} \times \R$ 同伦等价于 $S^{n-1}$。由 Poincar\'e 引理，$H^k_{\dR}(U) = H^k_{\dR}(V) = 0$（$k \ge 1$），且 $U, V, U\cap V$ 均连通。代入 Mayer--Vietoris 序列~\eqref{eq:ch3-mv}：
+\begin{itemize}
+  \item 在低阶处，$0 \to H^0(S^n) \to \R \oplus \R \xrightarrow{j^*} \R \xrightarrow{\delta^*} H^1(S^n) \to 0$ 中 $j^*(a,b)=b-a$ 满射，故 $H^1_{\dR}(S^n) = 0$；
+  \item 对 $k \ge 2$，序列缩为 $0 \to H^{k-1}_{\dR}(S^{n-1}) \xrightarrow{\;\delta^*\;} H^k_{\dR}(S^n) \to 0$，即 $\delta^*$ 为同构！
+\end{itemize}
+由此对 $n$ 归纳立得
+\[
+  H^k_{\dR}(S^n) \cong \begin{cases}
+    \R, & k = 0 \text{ 或 } k = n, \\
+    0, & \text{其他情形}.
+  \end{cases}
+\]
+
+\textbf{(2) 环面 $T^2 = S^1 \times S^1$}：设 $S^1 = A \cup B$ 为两段开弧覆盖（$A, B \cong \R$ 且 $A \cap B$ 为两段不相交开区间），置 $U = S^1 \times A \simeq S^1$、$V = S^1 \times B \simeq S^1$，则 $U \cap V \simeq S^1 \sqcup S^1$。利用已知的 $H^*_{\dR}(S^1)$ 代入序列~\eqref{eq:ch3-mv}：
+\begin{itemize}
+  \item $0 \to H^0(T^2) \to \R^2 \xrightarrow{j_0^*} \R^2 \xrightarrow{\delta_0^*} H^1(T^2) \to H^1(U)\oplus H^1(V) \xrightarrow{j_1^*} H^1(U\cap V) \xrightarrow{\delta_1^*} H^2(T^2) \to 0$；
+  \item $j_0^*(a,b) = (b-a, b-a)$ 的秩为 $1$，故 $\Coker j_0^* \cong \R$；
+  \item 记两支 $S^1$ 切片的生成元均为 $[\dd\theta^1]$，则 $j_1^*(\lambda_1, \lambda_2) = (\lambda_2-\lambda_1, \lambda_2-\lambda_1)$ 的核为一维（$\lambda_1 = \lambda_2$）、余核亦为一维。
+\end{itemize}
+由正合性立即读出 $H^0_{\dR}(T^2) \cong \R$、$H^1_{\dR}(T^2) \cong \R^2$（由 $[\dd\theta^1], [\dd\theta^2]$ 生成）以及 $H^2_{\dR}(T^2) \cong \R$（由 $[\dd\theta^1 \wedge \dd\theta^2]$ 生成）。
+\end{example}
+
+\section{几何镜像：环路绕数、同伦不变性与 Stokes 数值验证}\label{sec:ch3-code}
+
+\begin{codemirror}[穿孔平面闭形式绕数积分与 $\R^3$ 中 Stokes 定理检验]
+本节用纯 \texttt{numpy}/\texttt{scipy} 实现两项核心数值实验：
+\begin{enumerate}[label=(\arabic*)]
+  \item 对穿孔平面 $\R^2 \setminus \{0\}$ 上的闭而非恰当 $1$-形式 $\omega = \frac{-y\,\dd x + x\,\dd y}{x^2 + y^2}$，沿四条闭曲线作周期梯形谱精度线积分：单位圆 $C_1$（绕数 $1$）、偏心椭圆 $C_2$（与 $C_1$ 同伦）、双绕变形环 $C_3$（绕数 $2$）以及不包围原点的闭环 $C_4$（零伦，绕数 $0$），验证 $\int_C \omega \in 2\pi\Z$ 的拓扑量子化与同伦不变性；
+  \item 对 $\R^3$ 中抛物面帽 $S = \{(r\cos\theta, r\sin\theta, 1-r^2) : r \in [0,1]\}$（边界 $\partial S = S^1 \times \{0\}$）与 $1$-形式 $\alpha = -y^3\,\dd x + (x^3 + yz)\,\dd y + x^2 y\,\dd z$，其外微分为 $\dd\alpha = 3(x^2+y^2)\,\dd x\wedge\dd y + 2xy\,\dd x\wedge\dd z + (x^2-y)\,\dd y\wedge\dd z$，通过二重积分与边界线积分数值检验 $\iint_S \dd\alpha = \oint_{\partial S}\alpha = \frac{3\pi}{2}$。
+\end{enumerate}
+
+\begin{pythoncode}
+import numpy as np
+from scipy.integrate import dblquad
+
+# 计算穿孔平面角 1-形式沿周期闭曲线的数值线积分
+def int_omega(xf, yf, dxf, dyf, n=4000):
+    t = np.linspace(0.0, 2.0 * np.pi, n, endpoint=False)
+    dt = 2.0 * np.pi / n
+    x, y, dx, dy = xf(t), yf(t), dxf(t), dyf(t)
+    return float(np.sum((-y*dx + x*dy) / (x*x + y*y)) * dt)
+
+loops = [
+    ('C1_circle',
+     lambda t: np.cos(t), lambda t: np.sin(t),
+     lambda t: -np.sin(t), lambda t: np.cos(t)),
+    ('C2_ellipse',
+     lambda t: 0.4 + 2.0 * np.cos(t),
+     lambda t: -0.3 + 1.2 * np.sin(t),
+     lambda t: -2.0 * np.sin(t), lambda t: 1.2 * np.cos(t)),
+    ('C3_double',
+     lambda t: (1.5 + 0.3 * np.cos(t)) * np.cos(2.0 * t),
+     lambda t: (1.5 + 0.3 * np.cos(t)) * np.sin(2.0 * t),
+     lambda t: (-0.3 * np.sin(t) * np.cos(2.0 * t)
+                - 2.0 * (1.5 + 0.3*np.cos(t)) * np.sin(2*t)),
+     lambda t: (-0.3 * np.sin(t) * np.sin(2.0 * t)
+                + 2.0 * (1.5 + 0.3*np.cos(t)) * np.cos(2*t))),
+    ('C4_outside',
+     lambda t: 2.0 + 0.8 * np.cos(t),
+     lambda t: 0.5 + 0.6 * np.sin(t),
+     lambda t: -0.8 * np.sin(t), lambda t: 0.6 * np.cos(t)),
+]
+for name, xf, yf, dxf, dyf in loops:
+    v = int_omega(xf, yf, dxf, dyf)
+    print(f'{name:10s}: int={v:13.9f}, w={v/(2*np.pi):7.4f}')
+
+# 拉回 d(alpha) 至极坐标 (r, th) 检验抛物面帽 Stokes 定理
+def dalpha_pb(r, th):
+    c, s = np.cos(th), np.sin(th)
+    x, y = r * c, r * s
+    j_xy, j_xz, j_yz = r, -2.0 * r * r * s, 2.0 * r * r * c
+    return 3*(x*x + y*y)*j_xy + 2*x*y*j_xz + (x*x - y)*j_yz
+
+s_val, _ = dblquad(
+    dalpha_pb, 0.0, 2.0*np.pi, lambda th: 0.0, lambda th: 1.0,
+    epsabs=1e-12, epsrel=1e-12
+)
+t = np.linspace(0.0, 2.0 * np.pi, 4000, endpoint=False)
+x, y, dx, dy = np.cos(t), np.sin(t), -np.sin(t), np.cos(t)
+b_val = float(np.sum(-y**3*dx + x**3*dy) * (2*np.pi / 4000))
+print(f'Stokes: surf={s_val:.10f}, bdy={b_val:.10f}, '
+      f'diff={abs(s_val - b_val):.2e}')
+\end{pythoncode}
+
+\textbf{实测数值输出与解读}：运行上述代码得到
+\begin{center}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l r r X@{}}
+\toprule
+环路 / 检验项 & 积分值 & 绕数 $w$ & 几何与上同调意义 \\
+\midrule
+\texttt{C1\_circle} & $6.283185307$ & $1.0000$ & 单位圆，精确等于 $2\pi$ \\
+\texttt{C2\_ellipse} & $6.283185307$ & $1.0000$ & 偏心椭圆与 $C_1$ 同伦，积分不变 \\
+\texttt{C3\_double} & $12.566370614$ & $2.0000$ & 双绕闭曲线，精确等于 $4\pi$ \\
+\texttt{C4\_outside} & $0.000000000$ & $0.0000$ & 零伦闭环，由 Stokes 积分为 $0$ \\
+\texttt{Stokes} & $4.7123889804$ & 误差 $0.00\times 10^{0}$ & 曲面与边界积分均精确等于 $\frac{3\pi}{2}$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+可见周期平滑闭曲线上的梯形积分以指数速度收敛至机器精度；尽管 $C_1$ 与 $C_2$ 的几何形状与曲率截然不同，但因二者在 $\R^2\setminus\{0\}$ 中同伦，闭形式 $\omega$ 的周期积分严格保持为 $2\pi$；而在不包围原点的 $C_4$ 上，$\omega$ 在所围单连通区域内恰当，积分立降为零。
+\end{codemirror}
+
+\begin{exercises}
+\item \easy 设 $\R^3$ 上的 $1$-形式 $\alpha = (y^2 z + x)\,\dd x + (2xyz - z^3)\,\dd y + (xy^2 - 3yz^2 + 2z)\,\dd z$。直接计算 $\dd\alpha$ 并验证 $\dd^2\alpha = 0$；再判断 $\alpha$ 是否在 $\R^3$ 上恰当，若恰当请显式求出势函数 $f \in C^\infty(\R^3)$ 使 $\alpha = \dd f$。
+
+\item \easy 在 $\R^3$ 上考察 $2$-形式 $\omega = x\,\dd y\wedge\dd z + y\,\dd z\wedge\dd x + z\,\dd x\wedge\dd y$ 与径向向量场 $X = x\partial_x + y\partial_y + z\partial_z$。
+(a) 计算 $\dd\omega$、$\iota_X\omega$ 与 $\LieL_X\omega$，直接验证 Cartan 魔术公式 $\LieL_X\omega = \dd\iota_X\omega + \iota_X\dd\omega$；
+(b) 证明 $\omega = \iota_X(\dd x\wedge\dd y\wedge\dd z)$，并据此说明限制形式 $i^*\omega$ 在单位球面 $S^2$ 上处处非零且 $\int_{S^2} i^*\omega = 4\pi$。
+
+\item \med 设 $G \subset \GL(m, \R)$ 为紧致矩阵李群，$\theta = g^{-1}\dd g \in \Omega^1(G; \fg)$ 为左不变 Maurer--Cartan $1$-形式。定义 $G$ 上的标量 $3$-形式（称为 Cartan $3$-形式）$\eta := \tr(\theta \wedge \theta \wedge \theta) \in \Omega^3(G)$。
+(a) 证明对任意矩阵值形式 $A \in \Omega^p(G; \fgl_m)$ 与 $B \in \Omega^q(G; \fgl_m)$，有 $\tr(A \wedge B) = (-1)^{pq}\tr(B \wedge A)$；
+(b) 利用 Maurer--Cartan 方程 $\dd\theta + \theta \wedge \theta = 0$ 证明 $\dd\eta = 0$；
+(c) 对 $G = \SU(2) \cong S^3$ 证明 $\eta \neq 0$，从而给出 $H^3_{\dR}(\SU(2)) \cong \R$ 的非零生成元。
+
+\item \med 补全推论~\ref{cor:ch3-top-brouwer}(2) 中光滑 Brouwer 不动点定理的解析细节：给定无不动点的光滑映射 $F : B^n \to B^n$，写出射线收缩映射 $r : B^n \to S^{n-1}$ 的显式代数公式，严格证明其根号内判别式在 $B^n$ 上严格为正（从而 $r$ 处处光滑）且 $r|_{S^{n-1}} = \id_{S^{n-1}}$。
+
+\item \hard 设 $C = \{(x,y,0) \in \R^3 : x^2 + y^2 = 1\}$ 为 $\R^3$ 中的单位圆周，令 $M := \R^3 \setminus C$。选取 $M$ 与 $C$ 的开管状邻域 $V$ 构成 $\R^3 = M \cup V$ 的开覆盖，利用 Mayer--Vietoris 长正合序列（定理~\ref{thm:ch3-mv}）完整计算 $M$ 的全部 de Rham 上同调群 $H^k_{\dR}(\R^3 \setminus C)$（$k=0,1,2,3$），并说明 $H^1_{\dR}(M)$ 与 $H^2_{\dR}(M)$ 的几何生成含义。
+
+\item \codeex 在穿孔三维空间 $\R^3 \setminus \{0\}$ 上考虑立体角闭 $2$-形式
+\[
+  \eta = \frac{x\,\dd y\wedge\dd z + y\,\dd z\wedge\dd x + z\,\dd x\wedge\dd y}{(x^2 + y^2 + z^2)^{3/2}}.
+\]
+先解析证明 $\dd\eta = 0$；再编写自包含 \texttt{numpy}/\texttt{scipy} 代码，利用球坐标参数化分别计算 $\eta$ 沿（i）单位球面 $S^2$、（ii）包围原点的偏心椭球 $\frac{(x-0.3)^2}{4} + \frac{(y+0.2)^2}{2.25} + (z-0.1)^2 = 1$、（iii）不包围原点的平移球面 $(x-3)^2 + y^2 + z^2 = 1$ 的曲面积分，验证 $[\eta] \neq 0 \in H^2_{\dR}(\R^3\setminus\{0\})$ 与通量 $4\pi\Z$ 量子化。
+\end{exercises}
