@@ -150,7 +150,7 @@ $$
 |\Lambda_N(h)| = |\Lambda_N(f_0 + h) - \Lambda_N(f_0)| \le 2M \implies \|\Lambda_N\| \le \frac{2M}{r},
 $$
 
-  与 $\|\Lambda_N\| \to \infty$ 矛盾。由第 2 章 Baire 纲定理（定理 2.9；第 11 章将提炼为一致有界性原理），$G = \bigcap_{M=1}^\infty U_M$ 必为 $C(\mathbb{T})$ 中的稠密 $G_\delta$ 集。 $\blacksquare$
+  与 $\|\Lambda_N\| \to \infty$ 矛盾。由第 2 章 Baire 纲定理（定理 2.17；第 11 章将提炼为一致有界性原理），$G = \bigcap_{M=1}^\infty U_M$ 必为 $C(\mathbb{T})$ 中的稠密 $G_\delta$ 集。 $\blacksquare$
 
 > [!WARNING] Fourier 级数的逐点收敛范围与 Gibbs 现象
 > 1. **Kolmogorov 的 $L^1(\mathbb{T})$ 处处发散反例**：定理 9.5 仅给出某一点发散的连续函数；而在 $L^1(\mathbb{T})$ 边界上，存在可积函数 $f \in L^1(\mathbb{T})$，其 Fourier 部分和 $S_N f(x)$ 在环面 $\mathbb{T}$ 的**每一点**均无界发散。与之相对，**Carleson–Hunt 定理**证明：只要进入 $L^p(\mathbb{T})$（$1 < p \le \infty$），$S_N f(x) \to f(x)$ 便几乎处处成立（且当 $1 < p < \infty$ 时在 $L^p$ 范数下亦收敛，见第 10 章 Hilbert 变换）。
@@ -339,13 +339,86 @@ $$
 > **注 9.13（从 Poisson 求和到数论、调和位势与采样）**：
   对一维高斯核 $f(x) = e^{-\pi t x^2}$（$t > 0$）施用定理 9.12，即得 Jacobi $\theta$ 模变换 $\sum_{k\in\mathbb{Z}} e^{-\pi t k^2} = t^{-1/2}\sum_{m\in\mathbb{Z}} e^{-\pi m^2/t}$，这正是第 8 章证明 Riemann $\zeta(s)$ 函数方程的关键工具；此外，$\mathbb{R}$ 上的 Poisson 核 $P_y(x) = \frac{1}{\pi}\frac{y}{x^2+y^2}$ 满足 $\widehat{P_y}(\xi) = e^{-2\pi y|\xi|}$（习题 9.2），其周期化 $\sum_{k\in\mathbb{Z}} P_y(x+k)$ 恰好得到第 7 章单位圆盘上的调和 Poisson 核。
 
+### 9.2.1 局部紧阿贝尔群上的抽象调和分析、Bochner 定理与经典积分变换
+
+回顾前两节的环面 Fourier 级数（$\mathbb{T}^n \leftrightarrow \mathbb{Z}^n$）、欧氏 Fourier 变换（$\mathbb{R}^n \leftrightarrow \mathbb{R}^n$）以及数值计算中的离散 Fourier 变换（$\mathbb{Z}/N\mathbb{Z} \leftrightarrow \mathbb{Z}/N\mathbb{Z}$），它们实为同一套结构定理——**局部紧阿贝尔群**（LCA 群）上的抽象调和分析——在不同群上的具体实例化。
+
+> [!IMPORTANT] 定理 9.14（Haar 测度的存在唯一性）
+> 设 $G$ 为局部紧 Hausdorff 拓扑群（群乘法与求逆均连续）。则 $G$ 上存在非零左平移不变的正则正 Borel 测度 $\mu_G$（称为**左 Haar 测度**，满足 $\mu_G(g E) = \mu_G(E)$ 对一切 $g \in G$ 与 Borel 集 $E$ 成立），且在相差正常数倍的意义下**唯一**。记右平移诱导的模函数 $\Delta_G : G \to (\mathbb{R}_{>0}, \times)$（$\mu_G(E g) = \Delta_G(g)\mu_G(E)$）；当 $\Delta_G \equiv 1$ 时称 $G$ 为**幺模群**（特别地，一切紧群、离散群与阿贝尔群均幺模；若 $G$ 紧则常归一化为 $\mu_G(G) = 1$）。
+
+当 $G$ 为局部紧 Hausdorff 阿贝尔群（记作 LCA 群，乘法常写作加法）时，其**Pontryagin 对偶群**（Pontryagin dual）定义为全部连续群特征标（到单位圆周群 $S^1 = \{z \in \mathbb{C} \mid |z| = 1\}$ 的连续同态）构成之阿贝尔群
+
+$$
+\widehat{G} \coloneqq \operatorname{Hom}_{\mathrm{cont}}(G, S^1),
+$$
+
+赋予紧致开拓扑（在 $G$ 的紧子集上一致收敛）。此时 $\widehat{G}$ 仍是 LCA 群，且 $G$ 紧当且仅当 $\widehat{G}$ 离散；对 $f \in L^1(G, \mu_G)$，抽象 Fourier 变换定义为
+
+$$
+\widehat{f}(\chi) \coloneqq \int_G f(x)\,\overline{\chi(x)}\,\mathrm{d}\mu_G(x), \qquad \chi \in \widehat{G}.
+$$
+
+> [!IMPORTANT] 定理 9.15（Pontryagin 对偶、抽象 Plancherel 与 Poisson 求和）
+> 设 $G$ 为局部紧阿贝尔群，配备 Haar 测度 $\mu_G$。
+>
+> 1. **（Pontryagin 对偶定理）** 典范求值同态 $\Phi : G \to \widehat{\widehat{G}}$（$\Phi(x)(\chi) \coloneqq \chi(x)$）是拓扑群同构：$\widehat{\widehat{G}} \cong G$。
+> 2. **（抽象 Plancherel 与逆转定理）** 在 $\widehat{G}$ 上存在唯一与之配对的**对偶 Haar 测度** $\mu_{\widehat{G}}$，使得对一切 $f \in L^1(G) \cap L^2(G)$ 有 $\|\widehat{f}\|_{L^2(\widehat{G})} = \|f\|_{L^2(G)}$，且 $\mathcal{F}$ 唯一延拓为酉同构 $L^2(G, \mu_G) \xrightarrow{\sim} L^2(\widehat{G}, \mu_{\widehat{G}})$；对满足 $f \in L^1(G),\, \widehat{f} \in L^1(\widehat{G})$ 的连续函数成立逆转公式 $f(x) = \int_{\widehat{G}} \widehat{f}(\chi)\chi(x)\,\mathrm{d}\mu_{\widehat{G}}(\chi)$。
+> 3. **（一般 Poisson 求和）** 若 $H \le G$ 为闭子群，定义其**零化子** $H^\perp \coloneqq \{\chi \in \widehat{G} \mid \chi|_H \equiv 1\} \cong \widehat{G/H}$。在适当归一化 Haar 测度及正则衰减条件下，有 $\int_H f(h)\,\mathrm{d}\mu_H(h) = \int_{H^\perp} \widehat{f}(\chi)\,\mathrm{d}\mu_{H^\perp}(\chi)$（取 $G = \mathbb{R}^n,\; H = \mathbb{Z}^n$ 即得定理 9.12）。
+
+  
+  
+  
+**表 9.1：四类基本 LCA 群的 Pontryagin 对偶与 Fourier 分析统一对照**
+
+  
+  
+| **原群 $G$** | **对偶群 $\widehat{G}$** | **配对特征标 $\chi(x)$** | **Plancherel / 逆转实例化** |
+| --- | --- | --- | --- |
+| $\mathbb{R}^n$ | $\mathbb{R}^n$ | $e^{2\pi i x\cdot\xi}$ | 欧氏 Fourier 变换（定理 9.11） |
+| $\mathbb{T}^n = (\mathbb{R}/\mathbb{Z})^n$ | $\mathbb{Z}^n$ | $e^{2\pi i k\cdot x}$ | 环面 Fourier 级数（定理 9.4） |
+| $\mathbb{Z}^n$ | $\mathbb{T}^n$ | $e^{2\pi i k\cdot\theta}$ | 离散时间 Fourier 变换（DTFT） |
+| $\mathbb{Z}/N\mathbb{Z}$ | $\mathbb{Z}/N\mathbb{Z}$ | $e^{2\pi i jk/N}$ | 离散 Fourier 变换（DFT / FFT） |
+
+  
+
+哪些连续函数恰好是某正有限 Borel 测度的 Fourier 变换？Bochner 定理用纯粹的矩阵正定性给出了完整刻画（第 19 章概率特征函数判准的源头）：
+
+> [!IMPORTANT] 定理 9.16（Bochner 正定函数表示定理）
+> 设 $G$ 为 LCA 群。连续函数 $f : G \to \mathbb{C}$ 称为**正定函数**（positive-definite function），若对任意有限点集 $x_1, \dots, x_m \in G$ 与复数 $c_1, \dots, c_m \in \mathbb{C}$ 均有
+>
+> $$
+> \sum_{j, k = 1}^{m} c_j \bar{c}_k\, f(x_j - x_k) \ge 0.
+> $$
+>
+>   则 $f$ 是连续正定函数，当且仅当存在对偶群 $\widehat{G}$ 上唯一的有限正正则 Borel 测度 $\mu \in \mathcal{M}_+(\widehat{G})$ 使得
+>
+> $$
+> f(x) = \int_{\widehat{G}} \chi(x)\,\mathrm{d}\mu(\chi) \qquad (\forall x \in G)
+> $$
+>
+>   （特别地，$\mu(\widehat{G}) = f(0)$，当 $f(0) = 1$ 时 $\mu$ 为概率测度；在 $G = \mathbb{R}^n$ 上即 $f(x) = \int_{\mathbb{R}^n} e^{2\pi i x\cdot\xi}\,\mathrm{d}\mu(\xi)$）。
+
+**证明核心路径.** **充分性**直接检验：$\sum_{j,k} c_j \bar{c}_k f(x_j - x_k) = \int_{\widehat{G}} \bigl|\sum_j c_j \chi(x_j)\bigr|^2\,\mathrm{d}\mu(\chi) \ge 0$，且由控制收敛知 $f$ 连续。
+  **必要性**将群卷积代数接入第 13 章交换 Banach 代数与 GNS 框架：对任意 $\varphi \in L^1(G)$，由正定性（用 Riemann 和逼近）得 $\Lambda_f(\varphi^* * \varphi) \coloneqq \iint f(x - y)\varphi(x)\overline{\varphi(y)}\,\mathrm{d} x\,\mathrm{d} y \ge 0$，其中 $\varphi^*(x) = \overline{\varphi(-x)}$。因此 $\Lambda_f(\varphi) \coloneqq \int_G f(x)\varphi(-x)\,\mathrm{d} x$ 定义了交换 Banach $*$-代数 $L^1(G)$（其极大理想空间恰为 $\widehat{G}$）上的连续正线性泛函，满足 $|\Lambda_f(\varphi)| \le f(0)\|\widehat{\varphi}\|_\infty$（借 $C^*(G) \cong C_0(\widehat{G})$ 的 Gelfand 表示或 Krein–Milman 极点分解）。由第 5 章 Riesz–Markov–Kakutani 表示定理 5.18，存在唯一有限正 Borel 测度 $\mu$ 于 $\widehat{G}$ 上使 $\int_G f(x)\varphi(-x)\,\mathrm{d} x = \int_{\widehat{G}} \widehat{\varphi}(\chi)\,\mathrm{d}\mu(\chi)$；利用 Fubini 换序与 $f$ 的连续性即证 $f(x) = \int_{\widehat{G}} \chi(x)\,\mathrm{d}\mu(\chi)$。 $\blacksquare$
+
+> **注 9.17（Laplace/Mellin 变换与径向 Fourier 变换下的 Bessel 函数与球谐函数）**：
+  
+1. **Laplace 与 Mellin 变换**：对半轴函数 $f$，**Laplace 变换** $(\mathcal{L}f)(s) \coloneqq \int_0^\infty f(t) e^{-st}\,\mathrm{d} t$ 实质上是给 $e^{-\sigma t} f(t)\mathbf{1}_{t\ge 0}$ 做 $\mathbb{R}$ 上 Fourier 变换并作复解析延拓（已用于第 8 章 Newman 陶伯定理，亦用于第 16 章半群预解式）；而**Mellin 变换** $(\mathcal{M}f)(s) \coloneqq \int_0^\infty f(t)\,t^s\,\frac{\mathrm{d} t}{t}$ 通过同构 $t = e^u$ 恰为乘法 LCA 群 $(\mathbb{R}_{>0}, \times)$（Haar 测度 $\frac{\mathrm{d} t}{t}$）上的 Fourier–Laplace 变换（例如第 8 章的 $\Gamma(s) = \mathcal{M}(e^{-t})(s)$ 与完备函数 $\xi(s) = \mathcal{M}(\psi)(s/2)$）。
+2. **旋转对称、Bessel 函数与球谐函数**：$\mathbb{R}^n$ 上的 Fourier 变换与正交群 $O(n)$ 交换，故将径向函数 $f(x) = f_0(|x|)$（$n \ge 2$）仍映为径向函数，球面角积分给出精确的**Hankel–Bessel 变换公式**：
+    
+$$
+\widehat{f}(\xi) = 2\pi\,|\xi|^{1 - \frac{n}{2}} \int_{0}^{\infty} f_0(r)\,J_{\frac{n}{2} - 1}\bigl(2\pi r|\xi|\bigr)\,r^{\frac{n}{2}}\,\mathrm{d} r,
+$$
+
+    其中 $J_\nu(z) = \sum_{m=0}^\infty \frac{(-1)^m}{m!\,\Gamma(m+\nu+1)}(z/2)^{2m+\nu}$ 为 $\nu$ 阶第一类 Bessel 函数（$n = 2$ 时为 $J_0$，$n = 3$ 时退化为初等函数 $J_{1/2}(z) = \sqrt{\frac{2}{\pi z}}\sin z$）。更一般地，将 $L^2(S^{n-1})$ 按球面 Laplace–Beltrami 算子 $-\Delta_{S^{n-1}}$ 的特征子空间正交分解为各次**球谐函数**（$k$ 次齐次调和多项式 $P_k(x)$ 在 $S^{n-1}$ 上的限制，特征值 $k(k+n-2)$），则有 **Bochner–Hecke 恒等式**：$\mathcal{F}\bigl(P_k(x) e^{-\pi|x|^2}\bigr)(\xi) = (-i)^k P_k(\xi) e^{-\pi|\xi|^2}$，且 $f_0(|x|)P_k(x)$ 的变换只需将上述 Hankel 阶数移位为 $\frac{n}{2} + k - 1$。这一径向–球谐分解是求解高维波动、热与 Schrödinger 方程显式核及原子角动量谱的核心工具。
+
 ## 9.3 缓增分布、基本解、Paley–Wiener 与不确定性原理
 
 ### 9.3.1 缓增分布 $\mathcal{S}'(\mathbb{R}^n)$、广义导数与分布 Fourier 变换
 
 记 $\mathcal{D}(\mathbb{R}^n)$ 为赋予紧支一致收敛拓扑的 $C_c^\infty(\mathbb{R}^n)$，其连续对偶 $\mathcal{D}'(\mathbb{R}^n)$ 为一般**分布空间**。为了在其上自然地定义 Fourier 变换，我们把测试空间放宽为 $\mathcal{S}(\mathbb{R}^n)$，从而对偶空间相应收紧为“无穷远处多项式缓增”的分布：
 
-> [!NOTE] 定义 9.14（缓增分布、广义导数与分布 Fourier 变换）
+> [!NOTE] 定义 9.18（缓增分布、广义导数与分布 Fourier 变换）
 > 连续线性泛函 $u : \mathcal{S}(\mathbb{R}^n) \to \mathbb{C}$ 称为 **缓增分布**（tempered distribution），全体记为 $\mathcal{S}'(\mathbb{R}^n)$（记号 $\langle u, \varphi\rangle \coloneqq u(\varphi)$）。连续性等价于：存在 $C > 0$ 与 $N \in \mathbb{N}_0$ 使
 >
 > $$
@@ -363,7 +436,7 @@ $$
 
 由于 $\mathcal{F}$ 与 $\partial^\alpha$ 均为 $\mathcal{S}(\mathbb{R}^n)$ 上的连续线性算子，上述对偶运算良定义，且 $\mathcal{F} : \mathcal{S}'(\mathbb{R}^n) \xrightarrow{\sim} \mathcal{S}'(\mathbb{R}^n)$ 仍是同构，满足 $\widehat{\partial^\alpha u} = (2\pi i \xi)^\alpha \widehat{u}$ 与 $\mathcal{F}^{-1}\mathcal{F} u = u$。每一局部可积的多项式增长函数 $f$（含一切 $L^p(\mathbb{R}^n)$，$1\le p\le\infty$）均典范嵌入为正则分布 $\langle u_f, \varphi\rangle = \int_{\mathbb{R}^n} f\varphi\,\mathrm{d} x$；更一般地，任何缓增 Radon 测度 $\mu$ 也定义 $\langle u_\mu, \varphi\rangle = \int \varphi\,\mathrm{d}\mu$（正则当且仅当 $\mu \ll \mathrm{d} x$，见第 5 章 Radon–Nikodym 定理）。
 
-#### 例 9.15（三类典型缓增分布）
+#### 例 9.19（三类典型缓增分布）
 
   
 1. **Dirac $\delta$ 分布**：$\langle \delta_a, \varphi\rangle \coloneqq \varphi(a)$（记 $\delta = \delta_0$）。一维 Heaviside 阶跃函数 $H = \mathbf{1}_{(0,\infty)}$ 满足 $\langle H', \varphi\rangle = -\int_0^\infty \varphi' = \varphi(0)$，即 $H' = \delta$。Fourier 变换立得
@@ -409,7 +482,7 @@ $$
 
 称 $G$ 为 $P(\partial)$ 的**基本解**（fundamental solution / 自由空间 Green 函数）。于是对任意紧支源项 $f \in C_c^\infty(\mathbb{R}^n)$，卷积 $u \coloneqq G * f$ 满足 $P(\partial) u = (P(\partial)G) * f = \delta * f = f$。Fourier 变换将方程化为代数方程 $P(2\pi i \xi)\widehat{G}(\xi) = 1$；对椭圆算子 $-\Delta$，特征多项式 $4\pi^2|\xi|^2$ 仅在原点为零，我们用 Green 恒等式直接严格导出全维数 Newton 位势与对数位势：
 
-> [!IMPORTANT] 定理 9.16（Laplace 算子 $-\Delta$ 在 $\mathbb{R}^n$ 中的基本解）
+> [!IMPORTANT] 定理 9.20（Laplace 算子 $-\Delta$ 在 $\mathbb{R}^n$ 中的基本解）
 > 记单位球面 $S^{n-1} \subset \mathbb{R}^n$ 的面积为 $\omega_{n-1} = \frac{2\pi^{n/2}}{\Gamma(n/2)}$。定义局部可积缓增分布 $G \in L^1_{\mathrm{loc}}(\mathbb{R}^n) \cap \mathcal{S}'(\mathbb{R}^n)$ 为
 >
 > $$
@@ -480,7 +553,7 @@ $$
 
 ### 9.3.3 Paley–Wiener 紧支集定理与 Heisenberg 不确定性原理
 
-> [!IMPORTANT] 定理 9.17（Paley–Wiener–Schwartz 紧支集定理）
+> [!IMPORTANT] 定理 9.21（Paley–Wiener–Schwartz 紧支集定理）
 > 设 $R > 0$。整函数 $F : \mathbb{C}^n \to \mathbb{C}$ 是某个支集含于闭球 $\overline{B}_R(0)$ 的光滑函数 $f \in C_c^\infty(\mathbb{R}^n)$ 的 Fourier–Laplace 变换 $F(\zeta) = \int_{\mathbb{R}^n} f(x) e^{-2\pi i x\cdot\zeta}\,\mathrm{d} x$，当且仅当对任意 $N \in \mathbb{N}_0$ 均存在 $C_N > 0$ 使得
 >
 > $$
@@ -510,7 +583,7 @@ $$
 
 由此直接得到一个重要推论：非零函数 $f$ 与 $\widehat{f}$ 不能同时具有紧支集（若 $f$ 紧支，则 $\widehat{f}$ 为整函数，不可能在非空开集上恒为零）。以下定理将这一限制定量表述为二阶矩下界：
 
-> [!IMPORTANT] 定理 9.18（Heisenberg 不确定性原理）
+> [!IMPORTANT] 定理 9.22（Heisenberg 不确定性原理）
 > 对任意 $f \in \mathcal{S}(\mathbb{R})$（及更一般地一切满足 $f, x f, \xi\widehat{f} \in L^2(\mathbb{R})$ 的函数）与任意中心点 $x_0, \xi_0 \in \mathbb{R}$，恒有
 >
 > $$

@@ -196,9 +196,19 @@ $$
 
 定理 8.9 赋予 ${\mathbb{CP}}^n$ 的唯一约化辛形式正是典范的**Fubini–Study 辛形式** $\omega_{\mathrm{FS}}$：在仿射图卡 $z_0 \neq 0$（记 $w_k = z_k/z_0$）上，它有显式 Kähler 势表达 $\omega_{\mathrm{FS}} = \frac{i}{2}\partial\bar\partial\ln(1+|w|^2)$。特别地，当 $n = 1$ 时，${\mathbb{CP}}^1 \cong S^2$，投影为 Hopf 纤维化 $\pi\colon S^3 \to S^2$，此时 $\omega_{\mathrm{FS}} = \frac{1}{4}\omega_{S^2}$（总辛面积为 $\pi$；见习题 8.6 的直接数值检验）。
 
+当对称群为交换环面 ${\mathbb{T}}^k$ 时，动量映射的像具有严格的凸多胞形刚性，进而把一整类高维辛流形的分类完全归约到组合凸几何。
+
+> [!IMPORTANT] 定理 8.11（Atiyah–Guillemin–Sternberg 凸性定理与 Delzant 分类定理）
+> 设 $(M^{2n}, \omega)$ 为紧致连通辛流形，配备 $k$ 维环面 ${\mathbb{T}}^k$ 的有效 Hamilton 作用及动量映射 $\mu\colon M \to {\mathfrak{t}}^* \cong {\mathbb{R}}^k$。
+>
+> 1. **Atiyah–Guillemin–Sternberg 凸性定理**：像集 $\Delta \coloneqq \mu(M) \subset {\mathbb{R}}^k$ 是紧凸多胞形，恰为环面不动点集 $M^{{\mathbb{T}}^k}$ 像的凸包（称为**动量多胞形**，moment polytope），且对任意 $c \in \Delta$，水平纤维 $\mu^{-1}(c)$ 均连通。
+> 2. **Delzant 分类定理（环面辛几何）**：当环面维数达到极大值 $k = n$ 时，称 $(M^{2n}, \omega, {\mathbb{T}}^n, \mu)$ 为**辛环面流形**（symplectic toric manifold，其分量 $\mu_1,\dots,\mu_n$ 构成完全可积系统）。此时动量多胞形 $\Delta = \mu(M) \subset {\mathbb{R}}^n$ 必为**Delzant 多胞形**（简单、有理且光滑的凸多胞形：每个顶点恰有 $n$ 条棱相交，每条棱均具整方向向量，且每个顶点处 $n$ 条初等整棱方向构成整格 ${\mathbb{Z}}^n$ 的一组 ${\mathbb{Z}}$-基）。反之，任意由 $d$ 个半空间界定的 Delzant 多胞形 $\Delta \subset {\mathbb{R}}^n$ 均可通过对 ${\mathbb{C}}^d$ 施加 $(d-n)$ 维子环面 $N \subset {\mathbb{T}}^d$ 的 Marsden–Weinstein 辛约化唯一重构出辛环面流形 $M_\Delta = {\mathbb{C}}^d /\!/ N$。由此建立 ${\mathbb{T}}^n$-等变辛同胚类与 Delzant 多胞形（模平移）的一一对应；若允许附带环面群自同构（弱等变），则与模去平移及 $\mathrm{GL}(n,{\mathbb{Z}})$ 变换的 Delzant 多胞形一一对应。
+
+对照例 8.10，${\mathbb{CP}}^n$ 正对应标准 $n$-单纯形 $\Delta^n = \{x\in{\mathbb{R}}^n_{\ge 0} : \sum x_i \le \frac{1}{2}\}$，$S^2\times S^2$ 对应矩形，而 Hirzebruch 曲面对应直角梯形；而且 $M_\Delta$ 的奇维 Betti 数全为零，偶维 Betti 数恰好等于极对偶单纯多胞形 $\Delta^\circ$ 的 $h$-向量 $b_{2k}(M_\Delta) = h_k(\Delta^\circ)$，与第 7.3 节的 Dehn–Sommerville 方程及 Poincaré 对偶精确呼应。
+
 与偶数维的辛流形相对应，奇数维的自然几何结构是**接触流形**——它自然出现在辛流形的星形能量超曲面（如 $S^{2n+1} \subset {\mathbb{C}}^{n+1}$）以及余切球丛上。
 
-> [!NOTE] 定义 8.11（接触结构、接触形式与 Reeb 向量场）
+> [!NOTE] 定义 8.12（接触结构、接触形式与 Reeb 向量场）
 > 设 $M$ 为 $(2n+1)$ 维光滑流形。
 >
 > 1. 若光滑切超平面场（余维数为 $1$ 的分布）$\xi \subset TM$ 局部可表为 $\xi = \ker\alpha$，且局部定义 $1$-形式 $\alpha$ 满足**极大不可积条件**
@@ -219,7 +229,7 @@ $$
 
 由 Cartan 公式，$\mathcal{L}_R\alpha = \mathrm{d}(\iota_R\alpha) + \iota_R\mathrm{d}\alpha = 0$，故 Reeb 流严格保持接触形式 $\alpha$ 与接触结构 $\xi$。例如，在 ${\mathbb{R}}^{2n+1}$ 上 $\alpha_0 \coloneqq \mathrm{d} z + \sum_{i=1}^n x_i\,\mathrm{d} y_i$ 满足 $\alpha_0 \wedge (\mathrm{d}\alpha_0)^n = n!\,\mathrm{d} z\wedge \mathrm{d} x_1\wedge\mathrm{d} y_1\wedge\dots\wedge\mathrm{d} x_n\wedge\mathrm{d} y_n \neq 0$，其 Reeb 向量场为 $R = \partial_z$；任意接触流形 $(M, \alpha)$ 乘以 ${\mathbb{R}}$ 并赋以 $\omega = \mathrm{d}(e^t\alpha)$ 便成为 $(2n+2)$ 维辛流形，称为 $(M, \alpha)$ 的**辛化**（symplectization）。与辛几何中的 Moser 与 Darboux 定理类似，接触结构同样没有局部不变量，且在闭流形上具备更强的稳定性（无需固定上同调类）。
 
-> [!IMPORTANT] 定理 8.12（Gray 稳定性定理与接触 Darboux 定理）
+> [!IMPORTANT] 定理 8.13（Gray 稳定性定理与接触 Darboux 定理）
 > 1. **Gray 稳定性定理**：设 $M^{2n+1}$ 为闭流形，$\{\alpha_t\}_{t\in[0,1]}$ 为光滑接触形式族，$\xi_t = \ker\alpha_t$。则存在同痕 $\rho_t \in \operatorname{Diff}(M)$ 及光滑正函数族 $f_t > 0$，使得 $\rho_t^*\alpha_t = f_t\,\alpha_0$（即 $(\rho_t)_*\xi_0 = \xi_t$）。
 > 2. **接触 Darboux 定理**：在接触流形 $(M^{2n+1}, \xi)$ 的任意点 $p$ 附近，存在局部坐标 $(x_1,\dots,x_n, y_1,\dots,y_n, z)$，使 $\xi = \ker(\mathrm{d} z + \sum_{i=1}^n x_i\,\mathrm{d} y_i)$。
 
@@ -237,23 +247,47 @@ $$
 
 因 $\mathrm{d}\alpha_t|_{\xi_t}$ 处处非退化，上式唯一确定光滑时变向量场 $v_t \in \Gamma(\xi_t)$。由于 $M$ 紧致，$v_t$ 积分出同痕 $\rho_t$，且令 $f_t \coloneqq \exp\bigl(\int_0^t g_s\circ\rho_s\,\mathrm{d} s\bigr) > 0$ 即得 $\rho_t^*\alpha_t = f_t\alpha_0$。接触 Darboux 定理可按同样 Moser 思路局部构造。 $\blacksquare$
 
+尽管接触结构在局部毫无不变量，三维接触拓扑在整体上却呈现出鲜明的“紧与过扭”刚柔二分。
+
+> [!NOTE] 定义 8.14（Legendrian 纽结、Thurston–Bennequin 数与紧/过扭接触结构）
+> 1. 在 $(2n+1)$ 维接触流形 $(M,\xi)$ 中，处处切于接触分布 $\xi$ 的极大维数（$n$ 维）浸入或嵌入子流形 $L^n$ 称为**Legendrian 子流形**（$T_p L \subset \xi_p$）。当 $n=1$ 时，三维接触流形中的闭嵌入 Legendrian 曲线称为**Legendrian 纽结**。
+> 2. 在标准接触空间 $({\mathbb{R}}^3, \xi_{\mathrm{std}} = \ker(\mathrm{d} z - y\,\mathrm{d} x))$ 中，将定向 Legendrian 纽结 $K$ 沿 Reeb 方向 $\partial_z$ 微小平移得平行副本 $K'$，定义**Thurston–Bennequin 数** $\operatorname{tb}(K) \coloneqq \operatorname{lk}(K, K') \in {\mathbb{Z}}$（度量接触平面沿 $K$ 的扭转圈数），并定义**旋转数** $\operatorname{rot}(K) \in {\mathbb{Z}}$ 为切向量在 $\xi_{\mathrm{std}}$ 中的缠绕数。在前面投影（$(x,z)$-平面，因 $y = \mathrm{d} z/\mathrm{d} x$ 无垂直切线而代之以左右尖点）中，二者有显式组合公式：
+>
+> $$
+> \operatorname{tb}(K) = \operatorname{wr}(D) - \frac{1}{2}\#(\text{尖点}),
+>     \quad
+>     \operatorname{rot}(K) = \frac{1}{2}\bigl(\#(\text{下尖点}) - \#(\text{上尖点})\bigr).
+> $$
+> 3. 在三维接触流形 $(M^3, \xi)$ 中，若存在嵌入圆盘 $D^2 \subset M$，其边界 $\partial D^2$ 为 Legendrian 闭曲线且沿 $\partial D^2$ 接触平面 $\xi$ 处处与圆盘切平面 $TD^2$ 重合（边界接触标架等于圆盘标架），称 $D^2$ 为**过扭盘**（overtwisted disk）。包含过扭盘的接触结构称为**过扭的**（overtwisted）；不含任何过扭盘的接触结构称为**紧的**（tight）。
+
+> [!IMPORTANT] 定理 8.15（Bennequin 不等式与 Eliashberg 紧/过扭二分定理）
+> 1. **Bennequin 不等式**：在紧接触三维流形（如 $({\mathbb{R}}^3, \xi_{\mathrm{std}})$ 或 $(S^3, \xi_{\mathrm{std}})$）中，任意界定紧致定向 Seifert 曲面 $\Sigma$（亏格 $g(\Sigma)$）的零调 Legendrian 纽结 $K = \partial\Sigma$ 均满足刚性上界
+>
+> $$
+> \operatorname{tb}(K) + \bigl|\operatorname{rot}(K)\bigr|
+>     \le -\chi(\Sigma) = 2g(\Sigma) - 1. \tag{8.4}
+> $$
+>
+>   特别对平凡纽结恒有 $\operatorname{tb}(K) \le -1$，从而直接排除了过扭盘（其边界满足 $\operatorname{tb} = 0$），证得 $({\mathbb{R}}^3, \xi_{\mathrm{std}})$ 确为紧接触结构。
+> 2. **Eliashberg 分类定理**：在任意闭定向三维流形 $M^3$ 上，过扭接触结构的同痕类与 $M^3$ 上定向二维平面场的同伦类一一对应（服从柔性 $h$-原理，完全由代数拓扑决定）；相反，紧接触结构具有高度拓扑刚性（例如 $S^3$ 上仅存在唯一的正紧接触结构，而某些三维流形上不存在任何紧接触结构）。
+
 ## 8.3 现代辛拓扑前沿：拉格朗日子流形、Gromov 非挤压、伪全纯曲线与 Floer 同调
 
 自 1980 年代中期以来，辛几何通过拉格朗日子流形、伪全纯曲线与无穷维 Morse 理论演变为独立的“辛拓扑”学科。
 
-> [!NOTE] 定义 8.13（拉格朗日子流形）
+> [!NOTE] 定义 8.16（拉格朗日子流形）
 > 设 $(M^{2n}, \omega)$ 为辛流形。维数为 $n$ 的子流形 $i\colon L \hookrightarrow M$ 称为**拉格朗日子流形**，若 $i^*\omega = 0$（即每点 $T_p L \subset T_p M$ 均为拉格朗日子空间）。
 
 拉格朗日子流形是一类基本而常见的子流形：(1) 余切丛 $T^*Q$ 的零截面 $Q$ 是拉格朗日子流形，更一般地，光滑 $1$-形式 $\beta\colon Q \to T^*Q$ 的图像是拉格朗日的当且仅当 $\beta^*\omega_{\mathrm{can}} = -\mathrm{d}\beta = 0$（即 $\beta$ 为闭 $1$-形式）；(2) 任意子流形 $S \subset Q$ 的**余法丛** $N^*S \coloneqq \{(q, p) \in T^*Q : q \in S,\; p|_{T_q S} = 0\}$ 是 $T^*Q$ 的拉格朗日子流形；(3) 设 $\varphi\colon (M_1,\omega_1) \to (M_2,\omega_2)$ 为微分同胚，则其图像 $\Gamma_\varphi \subset (M_1\times M_2, \pi_1^*\omega_1 - \pi_2^*\omega_2)$ 是拉格朗日子流形当且仅当 $\varphi$ 是辛同胚（因此辛同胚的不动点问题可转化为对角线与图像两个拉格朗日子流形的相交问题）。
 
-> [!IMPORTANT] 定理 8.14（Weinstein 拉格朗日管状邻域定理）
+> [!IMPORTANT] 定理 8.17（Weinstein 拉格朗日管状邻域定理）
 > 设 $L \subset (M^{2n}, \omega)$ 为紧致拉格朗日子流形。则存在 $L$ 在 $M$ 中的开邻域 $U$、$L$ 在余切丛 $T^*L$ 中零截面的开邻域 $U_0$ 以及辛同胚 $\psi\colon (U_0, \omega_{\mathrm{can}}) \to (U, \omega)$，满足 $\psi|_L = \mathrm{id}_L$。
 
-**证明要点.** 取与 $\omega$ 相容的殆复结构 $J$（见下文定义 8.16），则沿 $L$ 有正交分解 $T_L M = TL \oplus J(TL)$，而映射 $v \mapsto \omega(v, \cdot)|_{TL}$ 给出 $J(TL) \xrightarrow{\sim} T^*L$ 的向量丛同构，且将 $T_L M$ 上的辛形式 $\omega|_L$ 映为 $T_L(T^*L)$ 上的 $\omega_{\mathrm{can}}|_L$。由普通管状邻域定理，存在邻域微分同胚 $\phi\colon U_0 \to U$ 使 $\phi|_L = \mathrm{id}_L$ 且沿 $L$ 处处有 $\phi^*\omega|_L = \omega_{\mathrm{can}}|_L$。最后，对闭 $2$-形式 $\phi^*\omega - \omega_{\mathrm{can}}$ 应用管状邻域上的相对 Poincaré 引理（得原形式 $\mu$ 沿 $L$ 处处为零）与相对 Moser 同痕法，即修正 $\phi$ 为所求辛同胚 $\psi$。 $\blacksquare$
+**证明要点.** 取与 $\omega$ 相容的殆复结构 $J$（见下文定义 8.19），则沿 $L$ 有正交分解 $T_L M = TL \oplus J(TL)$，而映射 $v \mapsto \omega(v, \cdot)|_{TL}$ 给出 $J(TL) \xrightarrow{\sim} T^*L$ 的向量丛同构，且将 $T_L M$ 上的辛形式 $\omega|_L$ 映为 $T_L(T^*L)$ 上的 $\omega_{\mathrm{can}}|_L$。由普通管状邻域定理，存在邻域微分同胚 $\phi\colon U_0 \to U$ 使 $\phi|_L = \mathrm{id}_L$ 且沿 $L$ 处处有 $\phi^*\omega|_L = \omega_{\mathrm{can}}|_L$。最后，对闭 $2$-形式 $\phi^*\omega - \omega_{\mathrm{can}}$ 应用管状邻域上的相对 Poincaré 引理（得原形式 $\mu$ 沿 $L$ 处处为零）与相对 Moser 同痕法，即修正 $\phi$ 为所求辛同胚 $\psi$。 $\blacksquare$
 
 从保体积映射到辛同胚，是否存在本质的整体拓扑门槛？1985 年 Gromov 给出了根本性的肯定回答。记 $B^{2n}(r) \coloneqq \{z \in {\mathbb{R}}^{2n} : |z| \le r\}$ 为半径 $r$ 的欧氏闭球，$Z^{2n}(R) \coloneqq B^2(R) \times {\mathbb{R}}^{2n-2} = \{(q, p) \in {\mathbb{R}}^{2n} : q_1^2 + p_1^2 \le R^2\}$ 为半径 $R$ 的辛柱体。
 
-> [!IMPORTANT] 定理 8.15（Gromov 非挤压定理）
+> [!IMPORTANT] 定理 8.18（Gromov 非挤压定理）
 > 若存在辛嵌入 $\varphi\colon (B^{2n}(r), \omega_0) \hookrightarrow (Z^{2n}(R), \omega_0)$，则必有 $r \le R$。
 
 当 $n \ge 2$ 时，把 $(q_1, p_1)$ 两坐标各乘 $\lambda$、把 $(q_2, p_2)$ 两坐标各乘 $\lambda^{-1}$、其余坐标不动的线性保体积变换（属于 $\mathrm{SL}(2n,{\mathbb{R}})$ 但不辛）可将任意大球 $B^{2n}(r)$ 压入柱体 $Z^{2n}(\lambda r)$，令 $\lambda \to 0^+$ 即得任意细的柱体，因此非挤压定理是一条纯粹的辛刚性律。据此定义开集 $U \subset ({\mathbb{R}}^{2n}, \omega_0)$ 的**Gromov 宽度**（最基本的**辛容量**）：
@@ -264,33 +298,33 @@ $$
 
 非挤压定理等价于 $c_G(B^{2n}(r)) = c_G(Z^{2n}(r)) = \pi r^2$，它是二维“有效面积”不变量而非 $2n$ 维体积不变量。Gromov 证明该定理的核心工具是**伪全纯曲线**。
 
-> [!NOTE] 定义 8.16（相容殆复结构与伪全纯曲线）
+> [!NOTE] 定义 8.19（相容殆复结构与伪全纯曲线）
 > 设 $(M, \omega)$ 为辛流形。切丛自同态 $J \in \operatorname{End}(TM)$ 满足 $J^2 = -\mathrm{id}$ 称为殆复结构；若 $g_J(u, v) \coloneqq \omega(u, Jv)$ 定义了 $M$ 上的黎曼度量（等价于 $\omega(Ju, Jv) = \omega(u, v)$ 且 $\omega(v, Jv) > 0$ 对 $v \neq 0$），称 $J$ 与 $\omega$ **相容**。对带复结构 $j$ 的黎曼面 $(\Sigma, j)$，光滑映射 $u\colon (\Sigma, j) \to (M, J)$ 称为**$J$-全纯曲线**（或**伪全纯曲线**），若它满足非线性 Cauchy–Riemann 方程
 >
 > $$
-> \bar{\partial}_J u \coloneqq \frac{1}{2}\bigl(\mathrm{d} u + J \circ \mathrm{d} u \circ j\bigr) = 0. \tag{8.4}
+> \bar{\partial}_J u \coloneqq \frac{1}{2}\bigl(\mathrm{d} u + J \circ \mathrm{d} u \circ j\bigr) = 0. \tag{8.5}
 > $$
 
 对任意辛流形，相容殆复结构空间 $\mathcal{J}(M, \omega)$ 非空且可缩（可通过任意黎曼度量做极分解构造）。$J$-全纯曲线在辛拓扑中发挥关键作用，原因在于其 Dirichlet 能量受纯拓扑量控制：在 $\Sigma$ 的局部共形坐标 $s + it$（$j\partial_s = \partial_t$）中，利用 $|\partial_s u + J\partial_t u|_{g_J}^2 = |\partial_s u|^2 + |\partial_t u|^2 + 2g_J(\partial_s u, J\partial_t u)$ 及 $g_J(\partial_s u, J\partial_t u) = \omega(\partial_s u, J^2\partial_t u) = -\omega(\partial_s u, \partial_t u)$，立得**能量恒等式**：
 
 $$
 E(u) \coloneqq \frac{1}{2}\int_\Sigma \bigl(|\partial_s u|_{g_J}^2 + |\partial_t u|_{g_J}^2\bigr)\,\mathrm{d} s\,\mathrm{d} t
-= \int_\Sigma |\bar{\partial}_J u|_{g_J}^2\,\mathrm{d} s\,\mathrm{d} t + \int_\Sigma u^*\omega. \tag{8.5}
+= \int_\Sigma |\bar{\partial}_J u|_{g_J}^2\,\mathrm{d} s\,\mathrm{d} t + \int_\Sigma u^*\omega. \tag{8.6}
 $$
 
 因此每条 $J$-全纯曲线都是能量极小者（调和与极小曲面），且其 $g_J$-面积恒等于拓扑辛面积 $\int_\Sigma u^*\omega$。
 
-> **注 8.17（Gromov 非挤压定理的证明骨架）**：设 $\varphi\colon B^{2n}(r) \hookrightarrow B^2(R) \times {\mathbb{R}}^{2n-2}$ 为辛嵌入。任取略大的 $R' > R$，将包含像集的区域紧化到闭辛流形 $W \coloneqq S^2(R') \times {\mathbb{T}}^{2n-2}$（其中球面因子辛面积为 $\pi (R')^2$）。在 $\varphi(B^{2n}(r))$ 上把 ${\mathbb{R}}^{2n}$ 的标准复结构 $J_0$ 推前为 $\varphi_* J_0$，并利用 $\mathcal{J}$ 的可缩性将其延拓为 $W$ 上的相容殆复结构 $J$。对于同调类 $A = [S^2 \times \{\mathrm{pt}\}] \in H_2(W; {\mathbb{Z}})$，由于 $A$ 是最小正辛面积类（阻止能量冒泡分裂），Gromov 紧致性定理与 Fredholm 指标计算表明：对任意 $J \in \mathcal{J}(W, \omega)$，过点 $p = \varphi(0)$ 的同调类 $A$ 中 $J$-全纯球面 $u\colon {\mathbb{CP}}^1 \to W$ 模空间具有非零度（标准乘积结构下恰有唯一一条直线球面），故至少存在一条过 $\varphi(0)$ 的 $J$-全纯球面 $u$。由 (8.5)，其总面积恰为 $\operatorname{Area}_{g_J}(u) = \int_{{\mathbb{CP}}^1} u^*\omega = \pi (R')^2$。另一方面，拉回曲片 $S \coloneqq \varphi^{-1}(u({\mathbb{CP}}^1) \cap \varphi(B^{2n}(r)))$ 是标准欧氏球 $B^{2n}(r)$ 中过球心 $0$ 的真 $J_0$-全纯曲面（因而是欧氏极小曲面）。由极小曲面的经典**单调性公式**，过球心的真极小曲面面积至少等于赤道圆盘面积 $\pi r^2$。于是 $\pi r^2 \le \operatorname{Area}(S) \le \operatorname{Area}_{g_J}(u) = \pi (R')^2$，令 $R' \to R$ 即得 $r \le R$。
+> **注 8.20（Gromov 非挤压定理的证明骨架）**：设 $\varphi\colon B^{2n}(r) \hookrightarrow B^2(R) \times {\mathbb{R}}^{2n-2}$ 为辛嵌入。任取略大的 $R' > R$，将包含像集的区域紧化到闭辛流形 $W \coloneqq S^2(R') \times {\mathbb{T}}^{2n-2}$（其中球面因子辛面积为 $\pi (R')^2$）。在 $\varphi(B^{2n}(r))$ 上把 ${\mathbb{R}}^{2n}$ 的标准复结构 $J_0$ 推前为 $\varphi_* J_0$，并利用 $\mathcal{J}$ 的可缩性将其延拓为 $W$ 上的相容殆复结构 $J$。对于同调类 $A = [S^2 \times \{\mathrm{pt}\}] \in H_2(W; {\mathbb{Z}})$，由于 $A$ 是最小正辛面积类（阻止能量冒泡分裂），Gromov 紧致性定理与 Fredholm 指标计算表明：对任意 $J \in \mathcal{J}(W, \omega)$，过点 $p = \varphi(0)$ 的同调类 $A$ 中 $J$-全纯球面 $u\colon {\mathbb{CP}}^1 \to W$ 模空间具有非零度（标准乘积结构下恰有唯一一条直线球面），故至少存在一条过 $\varphi(0)$ 的 $J$-全纯球面 $u$。由 (8.6)，其总面积恰为 $\operatorname{Area}_{g_J}(u) = \int_{{\mathbb{CP}}^1} u^*\omega = \pi (R')^2$。另一方面，拉回曲片 $S \coloneqq \varphi^{-1}(u({\mathbb{CP}}^1) \cap \varphi(B^{2n}(r)))$ 是标准欧氏球 $B^{2n}(r)$ 中过球心 $0$ 的真 $J_0$-全纯曲面（因而是欧氏极小曲面）。由极小曲面的经典**单调性公式**（第 5.1 节），过球心的真极小曲面面积至少等于赤道圆盘面积 $\pi r^2$。于是 $\pi r^2 \le \operatorname{Area}(S) \le \operatorname{Area}_{g_J}(u) = \pi (R')^2$，令 $R' \to R$ 即得 $r \le R$。
 
 伪全纯曲线的另一核心应用是解决 Arnold 猜想的**Hamilton Floer 同调**。设 $(M^{2n}, \omega)$ 为闭辛流形，$H_t\colon M \to {\mathbb{R}}$ 为时间 $1$-周期（$H_{t+1} = H_t$）的光滑 Hamilton 函数，记其时间-$1$ 映射为 $\varphi_H^1 \in \operatorname{Ham}(M, \omega)$。$\varphi_H^1$ 的不动点一一对应于 $X_{H_t}$ 的 $1$-周期轨道。如果所有不动点均非退化（即 $\det(\mathrm{d}\varphi_H^1(p) - \mathrm{id}) \neq 0$），**Arnold 猜想**断言：
 
 $$
-\#\operatorname{Fix}(\varphi_H^1) \ge \sum_{k=0}^{2n} b_k(M; {\mathbb{R}}), \tag{8.6}
+\#\operatorname{Fix}(\varphi_H^1) \ge \sum_{k=0}^{2n} b_k(M; {\mathbb{R}}), \tag{8.7}
 $$
 
 这远强于代数拓扑的 Lefschetz 不动点下界 $|\chi(M)| = |\sum (-1)^k b_k|$（例如环面 $T^2$ 的 $\chi(T^2)=0$，而 $\sum b_k = 4$）。
 
-> [!NOTE] 定义 8.18（辛作用量泛函与 Hamilton Floer 同调导引）
+> [!NOTE] 定义 8.21（辛作用量泛函与 Hamilton Floer 同调导引）
 > 在 $M$ 的可缩自由环路空间 $\mathcal{L}_0 M$ 上（简化起见设 $\omega|_{\pi_2(M)} = 0$），对可缩环路 $\gamma\colon S^1 \to M$ 任取张成圆盘 $\bar\gamma\colon D^2 \to M$（$\bar\gamma|_{\partial D^2} = \gamma$），定义**辛作用量泛函**
 >
 > $$
@@ -309,14 +343,52 @@ $$
 >
 > $$
 > \partial_s u + J(u)\bigl(\partial_t u - X_{H_t}(u)\bigr) = 0,
-> \qquad u\colon {\mathbb{R}} \times S^1 \to M. \tag{8.7}
+> \qquad u\colon {\mathbb{R}} \times S^1 \to M. \tag{8.8}
 > $$
 
-与第 17 章有限维 Morse 理论的本质区别在于：$\mathcal{A}_H$ 的 Hessian 具有无穷多个正特征值与无穷多个负特征值，经典 Morse 指标均为 $\infty$，但任意两个临界轨道 $x, y$ 之间可通过谱流定义有限的**相对 Conley–Zehnder 指标** $\mu_{\mathrm{CZ}}(x) - \mu_{\mathrm{CZ}}(y) \in {\mathbb{Z}}$。以临界点集自由生成链复形 $CF_*(M, H)$，以连接相对指标差为 $1$ 的轨道的有限能量 Floer 柱面 (8.7) 的带符号计数定义边缘算子 $\partial_{\mathrm{Fl}}$（由 Gromov 紧致性与粘合定理保证 $\partial_{\mathrm{Fl}}^2 = 0$）。Floer 证明其同调 $HF_*(M, H)$ 与 $(H_t, J)$ 的选取无关；取 $C^2$-小的定常 Morse 函数 $H$ 时，Floer 柱面退化为普通 Morse 负梯度流线，由此得到典范同构 $HF_*(M, H) \cong H_*(M)$，直接导出 Arnold 猜想下界 (8.6)。
+与第 17 章有限维 Morse 理论的本质区别在于：$\mathcal{A}_H$ 的 Hessian 具有无穷多个正特征值与无穷多个负特征值，经典 Morse 指标均为 $\infty$，但任意两个临界轨道 $x, y$ 之间可通过谱流定义有限的**相对 Conley–Zehnder 指标** $\mu_{\mathrm{CZ}}(x) - \mu_{\mathrm{CZ}}(y) \in {\mathbb{Z}}$。以临界点集自由生成链复形 $CF_*(M, H)$，以连接相对指标差为 $1$ 的轨道的有限能量 Floer 柱面 (8.8) 的带符号计数定义边缘算子 $\partial_{\mathrm{Fl}}$（由 Gromov 紧致性与粘合定理保证 $\partial_{\mathrm{Fl}}^2 = 0$）。Floer 证明其同调 $HF_*(M, H)$ 与 $(H_t, J)$ 的选取无关；取 $C^2$-小的定常 Morse 函数 $H$ 时，Floer 柱面退化为普通 Morse 负梯度流线，由此得到典范同构 $HF_*(M, H) \cong H_*(M)$，直接导出 Arnold 猜想下界 (8.7)。
+
+在伪全纯曲线与 Floer 理论的推动下，现代辛拓扑进一步延伸出三大与复代数几何、表示论及量子物理深度交织的前沿结构。
+
+> **注 8.22（拉格朗日 Floer 同调、Fukaya 范畴、Gromov–Witten 不变量与同调镜像对称）**：
+
+1. **拉格朗日 Floer 同调与 Fukaya 范畴**：对一对横截相交的紧致拉格朗日子流形 $L_0, L_1 \subset (M, \omega)$，以交点集 $L_0 \cap L_1$ 为生成元构造链复形 $CF^*(L_0, L_1)$，通过计数边界分别落于 $L_0, L_1$ 的刚性 $J$-全纯带 $u\colon {\mathbb{R}}\times[0,1]\to M$ 定义微分 $m_1$（在排除圆盘冒泡障碍的单调或精确情形下 $m_1^2 = 0$，给出拉格朗日 Floer 上同调 $HF^*(L_0, L_1)$；取 $L_1 = \varphi_H^1(L_0)$ 即可推出拉格朗日 Arnold 猜想）。进一步计数边界依次落于 $L_0,\dots,L_k$ 的 $J$-全纯 $(k+1)$-边形，定义高阶复合运算
+  
+$$
+m_k \colon CF^*(L_{k-1},L_k) \otimes \cdots \otimes CF^*(L_0,L_1)
+    \longrightarrow CF^{*+2-k}(L_0,L_k)
+$$
+
+  （$k \ge 1$），满足 $A_\infty$-结合恒等式。以（适当装饰的）拉格朗日子流形为对象、$CF^*(L_0,L_1)$ 为态射复形、$\{m_k\}$ 为高阶复合的 $A_\infty$-范畴称为**Fukaya 范畴** $\operatorname{Fuk}(M, \omega)$。
+2. **Gromov–Witten 不变量与量子上同调**：固定同调类 $\beta \in H_2(M;{\mathbb{Z}})$、亏格 $g$ 与 $k$ 个标记点，稳定 $J$-全纯曲线紧化模空间 $\overline{\mathcal{M}}_{g,k}(M, J; \beta)$ 携带虚基本类 $[\overline{\mathcal{M}}_{g,k}(M,\beta)]^{\mathrm{vir}}$（预期复维数为 $(1-g)(n-3) + \langle c_1(TM),\beta\rangle + k$）及求值映射 $\operatorname{ev}_i\colon \overline{\mathcal{M}}_{g,k}\to M$。对 $\alpha_1,\dots,\alpha_k \in H^*(M;{\mathbb{Q}})$，定义不依赖 $(J,\omega)$ 形变的**Gromov–Witten 不变量**：
+  
+$$
+\operatorname{GW}_{g,k,\beta}^M(\alpha_1,\dots,\alpha_k)
+    \coloneqq \int_{[\overline{\mathcal{M}}_{g,k}(M,\beta)]^{\mathrm{vir}}}
+      \operatorname{ev}_1^*\alpha_1 \smile \cdots \smile \operatorname{ev}_k^*\alpha_k \in {\mathbb{Q}}.
+$$
+
+  亏格 $0$ 三点不变量将经典杯积形变为结合的**量子上同调积** $\alpha \star \beta$，其结合律等价于非线性偏微分方程组 WDVV 方程（在枚举几何中给出 ${\mathbb{CP}}^2$ 上过 $3d-1$ 个一般点的 $d$ 次有理曲线递推计数）。
+3. **同调镜像对称**（Homological Mirror Symmetry，HMS）：Kontsevich 猜想在辛几何（A-模型）与复代数几何（B-模型，见第 18 章 Calabi–Yau 流形）之间存在导出三角范畴等价
+  
+$$
+D^\pi\operatorname{Fuk}(X, \omega) \;\simeq\; D^b\operatorname{Coh}(X^\vee),
+$$
+
+  其中左侧为 Fukaya 范畴的分裂闭导出范畴，右侧为镜像 Calabi–Yau 流形 $X^\vee$ 上凝聚层的有界导出范畴。该等价已在椭圆曲线、四次 K3 曲面、五次 Calabi–Yau 三维流形及 Fano 环面流形等基准情形得到严格建立。
+
+> **注 8.23（Kontsevich 形变量子化展望）**：
+回到第 8.1 节的一般 Poisson 流形 $(P, \pi)$，**形变量子化**（deformation quantization）寻求在形式幂级数空间 $C^\infty(P)[[\hbar]]$ 上构造结合但非交换的**星积**（star product）
+
+$$
+f \star g = fg + \frac{\hbar}{2}\{f, g\} + \sum_{k=2}^\infty \hbar^k B_k(f, g),
+$$
+
+其中 $B_k$ 为双微分算子，使对易子首阶精确还原 Poisson 括号：$\frac{1}{\hbar}(f\star g - g\star f) \equiv \{f,g\} \pmod{\hbar}$。**Kontsevich 形式性定理**证明：*任意*光滑 Poisson 流形 $(P, \pi)$ 均存在形变量子化，且星积的规范等价类与形式 Poisson 结构 $\pi_\hbar = \hbar\pi + \hbar^2\pi_2 + \cdots$（满足 $[\pi_\hbar, \pi_\hbar] = 0$）的微分同胚等价类一一对应。在欧氏空间 ${\mathbb{R}}^d$ 上，各阶系数 $B_k$ 的权重由双曲上半平面组态空间上的 Feynman 图积分显式给出；而在常系数辛空间 $({\mathbb{R}}^{2n},\omega_0)$ 上，该构造退化为量子力学经典的 Moyal 星积。
 
 > [!WARNING] 辛几何中两类常见误区
 > 1. **保体积不等于保辛**：在二维曲面上，$\omega$ 本身即面积形式，保体积与保辛重合；但一旦进入 $2n \ge 4$ 维，$\mathrm{Sp}(2n,{\mathbb{R}}) \subsetneq \mathrm{SL}(2n,{\mathbb{R}})$，如 $\operatorname{diag}(0.5, 2, 0.5, 2) \in \mathrm{SL}(4,{\mathbb{R}})$（坐标次序 $(q_1, q_2, p_1, p_2)$）保 $4$ 维体积却将 $(q_1, p_1)$ 平面面积压成原来的 $1/4$，不满足 Gromov 非挤压定理的辛刚性约束。
-> 2. **辛同胚不等于 Hamilton 同胚**：当 $H^1_{\mathrm{dR}}(M) \neq 0$ 时，存在非 Hamilton 的辛同痕。例如在环面 $(T^2, \mathrm{d}\theta_1\wedge\mathrm{d}\theta_2)$ 上，平移 $\varphi(\theta_1,\theta_2) = (\theta_1+\alpha, \theta_2)$（$\alpha \notin 2\pi{\mathbb{Z}}$）是与恒同辛同痕的辛同胚，却没有任何不动点。因此 Arnold 猜想 (8.6) 中的“Hamilton 微分同胚”条件不可放宽为一般辛同胚。
+> 2. **辛同胚不等于 Hamilton 同胚**：当 $H^1_{\mathrm{dR}}(M) \neq 0$ 时，存在非 Hamilton 的辛同痕。例如在环面 $(T^2, \mathrm{d}\theta_1\wedge\mathrm{d}\theta_2)$ 上，平移 $\varphi(\theta_1,\theta_2) = (\theta_1+\alpha, \theta_2)$（$\alpha \notin 2\pi{\mathbb{Z}}$）是与恒同辛同痕的辛同胚，却没有任何不动点。因此 Arnold 猜想 (8.7) 中的“Hamilton 微分同胚”条件不可放宽为一般辛同胚。
 
 > [!NOTE] 黎曼、辛与接触几何的结构对照
 > 通过本卷第 4–8 章，三大经典几何结构的局部与整体面貌形成清晰互补：

@@ -199,9 +199,38 @@ $$
 
 作用函子 $[-,K(G,n)]_*$ 并结合悬置-环路伴随，得完全正合的约化上同调长正合列 $\cdots\to h^n(X/A)\to h^n(X)\to h^n(A)\to h^{n+1}(X/A)\to\cdots$。此外同伦不变性与楔和公理 $\bigl[\bigvee_\alpha X_\alpha,K\bigr]_*\cong\prod_\alpha[X_\alpha,K]_*$ 显然成立，且维数公理满足 $h^n(S^0)=\pi_0(K(G,n))=0$（$n\ne 0$）、$h^0(S^0)=G$。由 Eilenberg–Steenrod 唯一性定理（通过比较 CW 胞腔上链复形），自然变换 $T([f])=f^*(\iota_n)$ 在球面上即为恒等同构 $\pi_n(K(G,n))\xrightarrow{h} H_n(K(G,n))\xrightarrow{h^{-1}} G$，从而在一切 CW 复形上诱导同构。 $\blacksquare$
 
+以 Eilenberg–MacLane 空间作为单频积木，可以将任意连通 CW 复形沿同伦群维数逐层拆解（对偶于按骨架逐维拼装），并由此建立判定连续映射延拓存在性的障碍理论。
+
+> [!NOTE] 定义 11.10（Postnikov 塔与 Whitehead 塔）
+> 设 $X$ 为道路连通 CW 复形。
+>
+> 1. $X$ 的一个 **Postnikov 塔**（Postnikov tower）是一列纤维化 $\cdots\to X_n\xrightarrow{p_n} X_{n-1}\to\cdots\to X_1\to X_0=\mathrm{pt}$ 连同相容映射 $f_n\colon X\to X_n$（满足 $p_n\circ f_n = f_{n-1}$），使对每个 $n\ge 1$ 成立
+>
+> $$
+> (f_n)_*\colon \pi_k(X)\xrightarrow{\;\sim\;}\pi_k(X_n)\quad(k\le n),
+>     \qquad \pi_k(X_n) = 0\quad(k > n)
+> $$
+>
+>   （构造上，对 $X$ 逐维贴附维数 $\ge n+2$ 的胞腔以消去一切 $\pi_{>n}$ 即得 $X_n$）。当 $X$ 为**单空间**（例如单连通，即 $\pi_1(X)$ 在所有 $\pi_n(X)$ 上作用平凡）时，每层 $p_n\colon X_n\to X_{n-1}$ 都是以 $K(\pi_n(X),n)$ 为纤维的主纤维化，它作为路径-环路纤维化沿分类映射 $k_{n+1}\colon X_{n-1}\to K(\pi_n(X),n+1)$ 的拉回完全由上同调类（称 **$k$-不变量**）$[k_{n+1}]\in H^{n+1}(X_{n-1};\pi_n(X))$ 决定。
+> 2. 对偶地，$X$ 的 **Whitehead 塔**（Whitehead tower）是一列向下截断低维同伦群的纤维化 $\cdots\to X\langle n\rangle\to X\langle n-1\rangle\to\cdots\to X\langle 1\rangle\to X\langle 0\rangle=X$，其中 $X\langle n\rangle$ 为 $n$-连通覆叠，满足 $\pi_k(X\langle n\rangle)=0$（$k\le n$）且投影在 $k>n$ 上诱导同构 $\pi_k(X\langle n\rangle)\xrightarrow{\sim}\pi_k(X)$；对每个 $n\ge 1$，相邻层 $X\langle n\rangle\to X\langle n-1\rangle$ 的纤维恰为 $K(\pi_n(X), n-1)$（特别地 $X\langle 1\rangle = \tilde X$ 为万有覆叠，其纤维为离散群 $\pi_1(X)=K(\pi_1(X),0)$）。对分类空间 $B\mathrm{O}$，其 Whitehead 塔依次给出几何结构群层次 $B\mathrm{O} \leftarrow B\mathrm{SO} \leftarrow B\mathrm{Spin} \leftarrow B\mathrm{String}$，相邻层由第 16 章的示性类 $w_1, w_2, \frac{1}{2}p_1$ 分类。
+
+> [!IMPORTANT] 定理 11.11（CW 映射延拓的障碍理论）
+> 设 $(X,A)$ 为相对 CW 对，$Y$ 为单空间（例如单连通空间）。假定连续映射 $f\colon X^{(n)}\cup A\to Y$ 已定义在相对 $n$-骨架上（$n\ge 1$）。对每个 $(n+1)$-胞腔 $e_\alpha^{n+1}\subseteq X\setminus A$（贴附映射 $\varphi_\alpha\colon S^n\to X^{(n)}$），赋值 $e_\alpha^{n+1}\mapsto [f\circ\varphi_\alpha]\in\pi_n(Y)$ 定义胞腔上链 $c^{n+1}(f)\in C^{n+1}_{\mathrm{CW}}(X,A;\pi_n(Y))$，称为**障碍上链**（obstruction cochain）。则：
+>
+> 1. $c^{n+1}(f)$ 必为上循环（$\delta c^{n+1}(f)=0$），且 $f$ 可延拓至 $X^{(n+1)}\cup A$ 当且仅当 $c^{n+1}(f)=0$；
+> 2. 保持 $f|_{X^{(n-1)}\cup A}$ 不变而在 $n$-胞腔上修改 $f$，会使 $c^{n+1}(f)$ 改变一个上边缘 $\delta d^n$（其中差异上链 $d^n\in C^n_{\mathrm{CW}}(X,A;\pi_n(Y))$ 记录各 $n$-胞腔上两映射拼成球面的同伦类）；由此，$f|_{X^{(n-1)}\cup A}$ 可重新延拓至 $X^{(n+1)}\cup A$，当且仅当**障碍上同调类**
+>
+> $$
+> \bigl[c^{n+1}(f)\bigr] \in H^{n+1}\bigl(X,A;\,\pi_n(Y)\bigr)
+> $$
+>
+>   为零。
+
+特别地，若 $Y$ 是 $(n-1)$-连通空间，任何 $A\to Y$ 都可无障碍延拓至 $X^{(n)}\cup A$，遇到的首个非平凡障碍落入 $H^{n+1}(X,A;\pi_n(Y))$（称为**第一障碍**）；当 $Y=K(G,n)$ 时更高维同伦群全为零，从而第一障碍之后再无延拓障碍，这从障碍理论角度直接解释了定理 11.9 的可表性（而将其推广至纤维丛截面延拓问题，则在第 16 章直接导出向量丛的 Euler 类与 Stiefel–Whitney 类）。
+
 有了纤维化与上同调，便需要系统计算纤维化 $F\to E\xrightarrow{p} B$ 的总空间上同调环。核心代数工具是**正合偶**与**谱序列**。
 
-> [!IMPORTANT] 引理 11.10（正合偶的导出偶）
+> [!IMPORTANT] 引理 11.12（正合偶的导出偶）
 > 设阿贝尔群与同态构成每个顶点皆正合的三角（**正合偶**）：
 >
 > ```mermaid
@@ -223,7 +252,7 @@ flowchart LR
 
 反复取导出偶便得一列链复形（页）$(E_r,d_r)$ 满足 $E_{r+1}=H(E_r,d_r)$，称为**谱序列**（一般代数框架与滤过谱序列见卷三·第 6 章）。对 CW 基空间 $B$ 上的 Serre 纤维化 $F\to E\xrightarrow{p} B$，以原像滤过 $E_p=p^{-1}(B^p)$ 的上同调长正合列拼成正合偶，便得 Serre 谱序列。
 
-> [!IMPORTANT] 定理 11.11（上同调 Serre 谱序列及其乘法结构）
+> [!IMPORTANT] 定理 11.13（上同调 Serre 谱序列及其乘法结构）
 > 设 $F\hookrightarrow E\xrightarrow{p} B$ 是 Serre 纤维化，$B$ 道路连通且 $\pi_1(B)$ 在 $H^*(F;R)$ 上的单值作用平凡（特别地，$B$ 单连通），其中 $R$ 为交换幺环。则存在第一象限上同调谱序列 $\{E_r^{p,q},\mathrm{d}_r\}_{r\ge 2}$，满足：
 >
 > 1. 微分 $\mathrm{d}_r:E_r^{p,q}\to E_r^{p+r,q-r+1}$ 满足 $\mathrm{d}_r^2=0$ 且 $E_{r+1}^{p,q}=\operatorname{ker}\mathrm{d}_r/\operatorname{im}\mathrm{d}_r$；固定 $(p,q)$，当 $r>\max(p,q+1)$ 时出入微分均落出第一象限而为零，稳定项记作 $E_\infty^{p,q}$。
@@ -241,9 +270,9 @@ flowchart LR
 > \mathrm{d}_r(xy)=(\mathrm{d}_r x)y+(-1)^{p+q}x(\mathrm{d}_r y),\qquad x\in E_r^{p,q}. \tag{11.7}
 > $$
 
-下面通过三个经典算例说明定理 11.11 的计算方法。
+下面通过三个经典算例说明定理 11.13 的计算方法。
 
-#### 例 11.12（路径-环路纤维化与 $H^*(\Omega S^n;{\mathbb{Z}})$ 的除幂代数）
+#### 例 11.14（路径-环路纤维化与 $H^*(\Omega S^n;{\mathbb{Z}})$ 的除幂代数）
 
 对 $n\ge 2$，考察路径-环路纤维化 $\Omega S^n\hookrightarrow PS^n\xrightarrow{\operatorname{ev}_1} S^n$，其中 $PS^n=\{\gamma:I\to S^n\mid\gamma(0)=s_0\}$ 可缩（直线收缩至常路径）。因 $S^n$ 单连通，$E_2^{p,q}\cong H^p(S^n;{\mathbb{Z}})\otimes H^q(\Omega S^n;{\mathbb{Z}})$ 仅在 $p=0$ 与 $p=n$ 两列非零。故唯一可能非零的微分是 $\mathrm{d}_n:E_n^{0,q}\to E_n^{n,q-n+1}$，且 $E_2=E_n$、$E_{n+1}=E_\infty$。因总空间 $PS^n$ 可缩，$E_\infty^{p,q}=0$（$(p,q)\ne(0,0)$），迫使：
 
@@ -261,7 +290,7 @@ $$
   若归纳假设 $a\cdot a_{k-2}=(k-1)a_{k-1}$，则 $\mathrm{d}_n(a\cdot a_{k-1})=k a_{k-1}u=\mathrm{d}_n(k a_k)$；因 $\mathrm{d}_n$ 单射，必有 $a\cdot a_{k-1}=k a_k$，从而 $a^k=k!a_k$。故 $H^*(\Omega S^{2m+1};{\mathbb{Z}})\cong\Gamma_{\mathbb{Z}}[a_{2m}]$ 是**除幂代数**（而非普通多项式环）。
 2. **$n=2m$ 为偶数**：总次数 $|a|=2m-1$ 为奇数，分次交换性给出 $a^2=-a^2$，又因无挠故 $a^2=0$。取 $b_1\in E_n^{0,4m-2}$ 使 $\mathrm{d}_n(b_1)=au$；则 $|b_1|=4m-2$ 为偶数，归纳取 $b_k\in E_n^{0,k(4m-2)}$ 使 $\mathrm{d}_n(b_k)=ab_{k-1}u$，由 $\mathrm{d}_n(b_1b_{k-1})=k ab_{k-1}u$ 得 $b_1^k=k!b_k$，故 $H^*(\Omega S^{2m};{\mathbb{Z}})\cong\Lambda_{\mathbb{Z}}[a_{2m-1}]\otimes\Gamma_{\mathbb{Z}}[b_{4m-2}]$。
 
-#### 例 11.13（复射影空间上同调环 $H^*({\mathbb{CP}}^n;{\mathbb{Z}})$）
+#### 例 11.15（复射影空间上同调环 $H^*({\mathbb{CP}}^n;{\mathbb{Z}})$）
 
 考察圆周丛 $S^1\hookrightarrow S^{2n+1}\to{\mathbb{CP}}^n$（$n\ge 1$）。因 ${\mathbb{CP}}^n$ 单连通，$E_2^{p,q}\cong H^p({\mathbb{CP}}^n;{\mathbb{Z}})\otimes H^q(S^1;{\mathbb{Z}})$ 仅含 $q=0,1$ 两行，唯一可能非零的微分是 $\mathrm{d}_2:E_2^{p,1}\to E_2^{p+2,0}$。令 $t\in E_2^{0,1}\cong{\mathbb{Z}}$ 为纤维生成元。因 $H^k(S^{2n+1};{\mathbb{Z}})=0$（$0<k<2n+1$），故对 $0\le p\le 2n-2$，$\mathrm{d}_2:E_2^{p,1}\xrightarrow{\sim} E_2^{p+2,0}$ 必为同构，且 $H^1({\mathbb{CP}}^n;{\mathbb{Z}})=0$ 进而奇次上同调全为零。记 $x=\mathrm{d}_2(t)\in H^2({\mathbb{CP}}^n;{\mathbb{Z}})\cong{\mathbb{Z}}$。由 Leibniz 律（$|t|=1$ 为奇数，$\mathrm{d}_2(x)=0$）：
 
@@ -271,7 +300,7 @@ $$
 
 因 $\mathrm{d}_2$ 同构，$x^k$ 恰为 $H^{2k}({\mathbb{CP}}^n;{\mathbb{Z}})\cong{\mathbb{Z}}$ 的生成元；当 $k=n$ 时 $E_2^{2n+2,0}=0$，故 $x^{n+1}=0$ 而 $t\cdot x^n$ 存活至 $E_\infty^{2n,1}\cong H^{2n+1}(S^{2n+1};{\mathbb{Z}})\cong{\mathbb{Z}}$。由此直接重获 $H^*({\mathbb{CP}}^n;{\mathbb{Z}})\cong{\mathbb{Z}}[x]/(x^{n+1})$（以及 $n=\infty$ 时的 $H^*({\mathbb{CP}}^\infty;{\mathbb{Z}})\cong{\mathbb{Z}}[x]$）。
 
-> [!IMPORTANT] 推论 11.14（Gysin 与 Wang 长正合列）
+> [!IMPORTANT] 推论 11.16（Gysin 与 Wang 长正合列）
 > 1. **Gysin 序列**：设 $S^k\hookrightarrow E\xrightarrow{p} B$（$k\ge 1$）为可定向球面纤维化（即 $\pi_1(B)$ 在 $H^k(S^k;R)$ 上平凡）。令 $u\in E_{k+1}^{0,k}\cong R$ 为纤维生成元，定义**Euler 类** $e=\mathrm{d}_{k+1}(u)\in H^{k+1}(B;R)$。因 $E_2$ 仅含 $q=0,k$ 两行，微分 $\mathrm{d}_{k+1}(u\cdot y)=e\smile y$ 与滤过短正合列 $0\to E_\infty^{n,0}\to H^n(E;R)\to E_\infty^{n-k,k}\to 0$ 拼接为正合列：
 >
 > $$
@@ -286,11 +315,42 @@ $$
 > \cdots\to H^n(E;R)\xrightarrow{\;i^*\;} H^n(F;R)\xrightarrow{\;\theta\;} H^{n-k+1}(F;R)\to H^{n+1}(E;R)\to\cdots.
 > $$
 
+纤维化长正合列与 Serre 谱序列的一个重要几何应用是刻画流形上多粒子无碰撞构型空间的同伦与上同调结构。
+
+> [!NOTE] 定义 11.17（有序与无序构型空间）
+> 设 $M$ 为拓扑流形，$n\ge 1$。定义 $M$ 上 $n$ 点的**有序构型空间**（ordered configuration space）与**无序构型空间**为
+>
+> $$
+> \begin{aligned}
+> \mathrm{Conf}_n(M) &\coloneqq \bigl\{(x_1,\dots,x_n)\in M^n \mid x_i \neq x_j,\;\forall\,i\neq j\bigr\}, \\
+>   \mathrm{UConf}_n(M) &\coloneqq \mathrm{Conf}_n(M)/S_n,
+> \end{aligned}
+> $$
+>
+> 其中对称群 $S_n$ 通过置换坐标自由作用在 $\mathrm{Conf}_n(M)$ 上，故商投影 $\mathrm{Conf}_n(M)\to\mathrm{UConf}_n(M)$ 为正规 $n!$-叶覆叠。
+
+> [!IMPORTANT] 定理 11.18（Fadell–Neuwirth 纤维化定理与平面构型空间）
+> 设 $M$ 为连通无边光滑流形（$\dim M\ge 2$），$1\le k < n$。则遗忘后 $n-k$ 个坐标的投影
+>
+> $$
+> \pi_{n,k}\colon \mathrm{Conf}_n(M)\longrightarrow \mathrm{Conf}_k(M),
+>   \qquad (x_1,\dots,x_n)\longmapsto (x_1,\dots,x_k) \tag{11.8}
+> $$
+>
+> 是局部平凡纤维丛（从而为 Serre 纤维化），其典型纤维为 $\mathrm{Conf}_{n-k}(M\setminus\{p_1,\dots,p_k\})$。特别地，当 $M={\mathbb{R}}^2={\mathbb{C}}$ 时：
+>
+> 1. $\mathrm{Conf}_n({\mathbb{C}})$ 与 $\mathrm{UConf}_n({\mathbb{C}})$ 皆为非球面空间（$\pi_m=0$，$\forall\,m\ge 2$），即 $\mathrm{Conf}_n({\mathbb{C}})\simeq K(P_n,1)$、$\mathrm{UConf}_n({\mathbb{C}})\simeq K(B_n,1)$，其中 $B_n\coloneqq\pi_1(\mathrm{UConf}_n({\mathbb{C}}))$ 为 **Artin 辫群**（Artin braid group），$P_n\coloneqq\pi_1(\mathrm{Conf}_n({\mathbb{C}}))$ 为**纯辫群**（pure braid group），且构成短正合列 $1\to P_n\to B_n\to S_n\to 1$；
+> 2. 整系数上同调环 $H^*(\mathrm{Conf}_n({\mathbb{C}});{\mathbb{Z}})$ 由 $1$ 次对数形式类 $\omega_{ij}\coloneqq\bigl[\frac{1}{2\pi i}\frac{\mathrm{d}(z_i-z_j)}{z_i-z_j}\bigr]$（$1\le i<j\le n$，约定 $\omega_{ji}=\omega_{ij}$）作为分次交换代数生成，其定义关系恰好是全体**Arnold 关系** $\omega_{ij}\omega_{jk}+\omega_{jk}\omega_{ki}+\omega_{ki}\omega_{ij}=0$，且 Poincaré 多项式为 $\prod_{r=0}^{n-1}(1+rt)$。
+
+**纤维化构造与非球面性证明.** 给定底点 $\mathbf{p}=(p_1,\dots,p_k)\in\mathrm{Conf}_k(M)$，选取两两不相交的坐标开球 $B_1,\dots,B_k\subset M$ 使 $p_i\in B_i$。存在光滑映射族 $\phi\colon (B_1\times\cdots\times B_k)\times M\to M$，使对每个 $\mathbf{x}=(x_1,\dots,x_k)\in\prod B_i$，$\phi_{\mathbf{x}}\in\operatorname{Diff}_c(M)$ 支集落在 $\bigsqcup B_i$ 内且将 $p_i$ 映至 $x_i$（在各独立坐标球上作紧支平移同痕拼合即得）。由此映射 $(\mathbf{x}, y_{k+1},\dots,y_n)\mapsto\bigl(x_1,\dots,x_k,\phi_{\mathbf{x}}(y_{k+1}),\dots,\phi_{\mathbf{x}}(y_n)\bigr)$ 给出 $\pi_{n,k}$ 在开邻域 $\prod_{i=1}^k B_i$ 上的显式局部平凡化。
+
+对 (1)，取 $M={\mathbb{C}}$ 与 $k=n-1$，纤维化 (11.8) 的纤维是挖去 $n-1$ 个点的复平面 ${\mathbb{C}}\setminus\{p_1,\dots,p_{n-1}\}\simeq\bigvee_{r=1}^{n-1} S^1$，其万有覆叠为树（可缩），故 $\pi_m=0$（$m\ge 2$）。对 $n$ 归纳（$n=1$ 时 $\mathrm{Conf}_1({\mathbb{C}})={\mathbb{C}}$ 可缩），代入定理 11.4 的纤维化同伦长正合列立得 $\pi_m(\mathrm{Conf}_n({\mathbb{C}}))=0$（$\forall\,m\ge 2$）；由 $n!$-叶覆叠定理 11.2(2) 知 $\mathrm{UConf}_n({\mathbb{C}})$ 亦非球面且诱导出短正合列 $1\to P_n\to B_n\to S_n\to 1$（该辫群恰为第 13 章纽结与链环的辫表示基础）。对 (2)，在 ${\mathbb{C}}\setminus\{p_1,\dots,p_{n-1}\}$ 上利用 $\omega_{ij}$ 的外代数关系与 Serre 谱序列在 $E_2$ 页坍塌归纳即得 Poincaré 多项式与 Arnold 展示。 $\blacksquare$
+
 ## 11.3 有理同伦论导引：Sullivan 极小模型
 
 球面同伦群中的有限挠部分十分复杂，但一旦与 ${\mathbb{Q}}$ 作张量积滤去全部挠元，单连通空间的**有理同伦类型**即可由交换微分分次代数（CDGA，参见卷三·第 17 章）完全刻画。障碍在于奇异上链复形 $C^*(X;{\mathbb{Q}})$ 的杯积仅在同调层交换，上链层并不严格分次交换；而第 3 章光滑流形上的 de Rham 复形 $(\Omega^\bullet(M),\mathrm{d})$ 虽严格分次交换，却限于实系数与光滑流形。Sullivan 的突破是用单纯形上的多项式微分形式弥合二者。
 
-> [!NOTE] 定义 11.15（分段线性多项式微分形式与 Sullivan 极小模型）
+> [!NOTE] 定义 11.19（分段线性多项式微分形式与 Sullivan 极小模型）
 > 1. 对每个 $n\ge 0$，定义标准 $n$-单纯形上的**多项式微分形式 CDGA** 为
 >
 > $$
@@ -307,11 +367,11 @@ $$
 > 2. 对非负分次 ${\mathbb{Q}}$-向量空间 $V=\bigoplus_{k\ge 1} V^k$，记 $\Lambda V=\operatorname{Sym}(V^{\mathrm{even}})\otimes_{\mathbb{Q}} \Lambda(V^{\mathrm{odd}})$ 为 $V$ 生成的自由分次交换代数。称 CDGA $(\Lambda V,\mathrm{d})$ 为**Sullivan 代数**，若 $V$ 有良序基 $\{v_\alpha\}_{\alpha\in J}$ 满足 $\mathrm{d} v_\beta\in\Lambda V_{<\beta}$；若进一步满足 $\alpha<\beta\Rightarrow |v_\alpha|\le |v_\beta|$，则称其为**极小 Sullivan 代数**。当 $V^1=0$（单连通情形）时，极小性等价于微分纯落入可分解元：
 >
 > $$
-> \mathrm{d}(V)\subseteq\Lambda^{\ge 2} V. \tag{11.8}
+> \mathrm{d}(V)\subseteq\Lambda^{\ge 2} V. \tag{11.9}
 > $$
 > 3. 空间 $X$ 的**Sullivan 极小模型**是指存在拟同构（在所有上同调上诱导同构的 CDGA 态射）$\varphi:(\Lambda V,\mathrm{d})\xrightarrow{\sim} A_{\mathrm{PL}}(X)$，其中 $(\Lambda V,\mathrm{d})$ 是极小 Sullivan 代数。
 
-> [!IMPORTANT] 定理 11.16（Sullivan 极小模型与有理同伦群读出定理）
+> [!IMPORTANT] 定理 11.20（Sullivan 极小模型与有理同伦群读出定理）
 > 设 $X$ 为单连通且具**有限有理型**（即每个 $H_k(X;{\mathbb{Q}})$ 有限维）的拓扑空间。则：
 >
 > 1. $X$ 存在 Sullivan 极小模型 $\varphi:(\Lambda V,\mathrm{d})\xrightarrow{\sim} A_{\mathrm{PL}}(X)$，且在 CDGA 同构意义下唯一；
@@ -320,14 +380,14 @@ $$
 >
 > $$
 > V^n\cong\operatorname{Hom}_{\mathbb{Q}}\bigl(\pi_n(X)\otimes_{\mathbb{Z}}{\mathbb{Q}},\,{\mathbb{Q}}\bigr),
->     \quad\text{故}\quad \dim_{\mathbb{Q}}\bigl(\pi_n(X)\otimes_{\mathbb{Z}}{\mathbb{Q}}\bigr)=\dim_{\mathbb{Q}} V^n. \tag{11.9}
+>     \quad\text{故}\quad \dim_{\mathbb{Q}}\bigl(\pi_n(X)\otimes_{\mathbb{Z}}{\mathbb{Q}}\bigr)=\dim_{\mathbb{Q}} V^n. \tag{11.10}
 > $$
 
-代数背景参见卷三·第 17 章，其存在性与唯一性的按次归纳构造要点如下：按次数递增构造 $V^k$——在每一步先添入闭元生成元以满射覆盖新的上同调类，再添入微分映至多余乘积闭元的消去生成元使映射在低维成为上同调同构；极小性条件 (11.8) 保证微分无一次项，从而拟同构的极小模型必同构（单纯集与 CDGA 间以多项式形式 $A^*_\bullet$ 为对偶对象的 Quillen 伴随对则给出 (2) 中有理同伦范畴的等价，模型范畴语言见卷一·第 17 章）。特别地，微分 $\mathrm{d}$ 的二次部分 $\mathrm{d}_2:V\to\Lambda^2 V$ 对偶地编码了同伦群上的 Whitehead 积。
+代数背景参见卷三·第 17 章，其存在性与唯一性的按次归纳构造要点如下：按次数递增构造 $V^k$——在每一步先添入闭元生成元以满射覆盖新的上同调类，再添入微分映至多余乘积闭元的消去生成元使映射在低维成为上同调同构；极小性条件 (11.9) 保证微分无一次项，从而拟同构的极小模型必同构（单纯集与 CDGA 间以多项式形式 $A^*_\bullet$ 为对偶对象的 Quillen 伴随对则给出 (2) 中有理同伦范畴的等价，模型范畴语言见卷一·第 17 章）。特别地，微分 $\mathrm{d}$ 的二次部分 $\mathrm{d}_2:V\to\Lambda^2 V$ 对偶地编码了同伦群上的 Whitehead 积。
 
 下面直接手算三大核心几何空间的 Sullivan 极小模型，并读出它们的全部有理同伦群。
 
-> [!IMPORTANT] 命题 11.17（球面与复射影空间的 Sullivan 极小模型及 Serre 有理同伦群）
+> [!IMPORTANT] 命题 11.21（球面与复射影空间的 Sullivan 极小模型及 Serre 有理同伦群）
 > 1. **奇维球面 $S^{2k+1}$（$k\ge 1$）**：极小模型为 $(\Lambda(x_{2k+1}),\mathrm{d} x=0)$，其中 $|x|=2k+1$。于是
 >
 > $$
@@ -344,11 +404,11 @@ $$
 >     \begin{cases}
 >       {\mathbb{Q}}, & i=2k\;\text{或}\; i=4k-1,\\
 >       0, & \text{其他}.
->     \end{cases} \tag{11.10}
+>     \end{cases} \tag{11.11}
 > $$
 > 3. **复射影空间 ${\mathbb{CP}}^n$（$n\ge 1$）与 ${\mathbb{CP}}^\infty$**：${\mathbb{CP}}^n$ 的极小模型为 $(\Lambda(u_2,x_{2n+1}),\mathrm{d})$（$\mathrm{d} u=0,\mathrm{d} x=u^{n+1}$），故 $\pi_i({\mathbb{CP}}^n)\otimes{\mathbb{Q}}\cong{\mathbb{Q}}$ 仅在 $i=2,2n+1$ 成立，其余为零；${\mathbb{CP}}^\infty$ 的极小模型为 $(\Lambda(u_2),0)$，仅 $\pi_2({\mathbb{CP}}^\infty)\otimes{\mathbb{Q}}\cong{\mathbb{Q}}$ 非零。
 
-**证明.** (1) 因 $|x|=2k+1$ 为奇数，外代数中 $x^2=0$，故 $\Lambda(x)={\mathbb{Q}}\cdot 1\oplus{\mathbb{Q}}\cdot x$，微分全为零，上同调与 $H^*(S^{2k+1};{\mathbb{Q}})$ 同构。取闭形式 $\omega\in A_{\mathrm{PL}}^{2k+1}(S^{2k+1})$ 代表基本类，令 $\varphi(x)=\omega$ 即得 CDGA 拟同构。因 $\mathrm{d}=0\subseteq\Lambda^{\ge 2}V$，此模型极小，由式 (11.9) 读出有理同伦群。
+**证明.** (1) 因 $|x|=2k+1$ 为奇数，外代数中 $x^2=0$，故 $\Lambda(x)={\mathbb{Q}}\cdot 1\oplus{\mathbb{Q}}\cdot x$，微分全为零，上同调与 $H^*(S^{2k+1};{\mathbb{Q}})$ 同构。取闭形式 $\omega\in A_{\mathrm{PL}}^{2k+1}(S^{2k+1})$ 代表基本类，令 $\varphi(x)=\omega$ 即得 CDGA 拟同构。因 $\mathrm{d}=0\subseteq\Lambda^{\ge 2}V$，此模型极小，由式 (11.10) 读出有理同伦群。
 
 (2) 取闭形式 $\omega\in A_{\mathrm{PL}}^{2k}(S^{2k})$ 代表 $H^{2k}(S^{2k};{\mathbb{Q}})\cong{\mathbb{Q}}$ 的生成元。在偶次对称代数中 $x^2\ne 0$，但 $H^{4k}(S^{2k};{\mathbb{Q}})=0$，故 $\omega^2$ 在 $A_{\mathrm{PL}}(S^{2k})$ 中必为上边缘：存在 $\eta\in A_{\mathrm{PL}}^{4k-1}(S^{2k})$ 使 $\mathrm{d}\eta=\omega^2$。定义 CDGA 态射 $\varphi:\Lambda(x_{2k},y_{4k-1})\to A_{\mathrm{PL}}(S^{2k})$ 为 $\varphi(x)=\omega,\varphi(y)=\eta$，且 $\mathrm{d} x=0,\mathrm{d} y=x^2\in\Lambda^2 V$（满足极小性）。核对 $\Lambda(x,y)$ 的上同调：因 $y^2=0$，全空间基为 $\{x^m,x^m y\}_{m\ge 0}$，微分给出
 
@@ -356,11 +416,11 @@ $$
 \mathrm{d}(x^m)=0,\qquad \mathrm{d}(x^m y)=x^m(\mathrm{d} y)=x^{m+2}\qquad (m\ge 0).
 $$
 
-由此每个 $x^r$（$r\ge 2$）都是上边缘，而任何非零线性组合 $\sum c_m x^m y$ 的微分非零，故 $H^*(\Lambda(x,y),\mathrm{d})={\mathbb{Q}}\cdot 1\oplus{\mathbb{Q}}\cdot[x]$。于是 $\varphi^*$ 在一切维数同构，$\varphi$ 为 Sullivan 极小模型。由式 (11.9) 立刻读出式 (11.10)。
+由此每个 $x^r$（$r\ge 2$）都是上边缘，而任何非零线性组合 $\sum c_m x^m y$ 的微分非零，故 $H^*(\Lambda(x,y),\mathrm{d})={\mathbb{Q}}\cdot 1\oplus{\mathbb{Q}}\cdot[x]$。于是 $\varphi^*$ 在一切维数同构，$\varphi$ 为 Sullivan 极小模型。由式 (11.10) 立刻读出式 (11.11)。
 
 (3) 对 ${\mathbb{CP}}^n$，取 $\omega\in A_{\mathrm{PL}}^2({\mathbb{CP}}^n)$ 代表 $H^2({\mathbb{CP}}^n;{\mathbb{Q}})$ 生成元。因 $H^*({\mathbb{CP}}^n;{\mathbb{Q}})\cong{\mathbb{Q}}[u]/(u^{n+1})$，必有 $[\omega^{n+1}]=0$，故存在 $\xi\in A_{\mathrm{PL}}^{2n+1}({\mathbb{CP}}^n)$ 满足 $\mathrm{d}\xi=\omega^{n+1}$。置 $\varphi(u)=\omega,\varphi(x)=\xi$ 并令 $\mathrm{d} u=0,\mathrm{d} x=u^{n+1}\in\Lambda^{\ge 2}V$。在基 $\{u^m,u^m x\}_{m\ge 0}$ 上 $\mathrm{d}(u^m x)=u^{m+n+1}$，恰将一切 $u^r$（$r\ge n+1$）消为零且不产生奇维上同调，故 $\varphi$ 为拟同构。对 ${\mathbb{CP}}^\infty$，$H^*({\mathbb{CP}}^\infty;{\mathbb{Q}})={\mathbb{Q}}[u]$ 无截断关系，直接由 $(\Lambda(u_2),0)$ 建模。 $\blacksquare$
 
-命题 11.17(1)–(2) 用不到十行纯代数运算便再现了 Serre 有限性定理的有理核心：对一切 $i>n$，$\pi_i(S^n)$ 全为有限群，**唯一例外**是偶维球面上的 $\pi_{4k-1}(S^{2k})$（秩为 $1$，含一个 ${\mathbb{Z}}$ 直和项，在 $k=1,2$ 时正由复与四元数 Hopf 映射生成）。
+命题 11.21(1)–(2) 用不到十行纯代数运算便再现了 Serre 有限性定理的有理核心：对一切 $i>n$，$\pi_i(S^n)$ 全为有限群，**唯一例外**是偶维球面上的 $\pi_{4k-1}(S^{2k})$（秩为 $1$，含一个 ${\mathbb{Z}}$ 直和项，在 $k=1,2$ 时正由复与四元数 Hopf 映射生成）。
 
 > [!NOTE] 两套视角贯通：几何纤维化、上同调可表性与模型范畴代数化
 > 回顾本章三条主线，它们共同勾勒出“从几何到代数再回几何”的闭环：

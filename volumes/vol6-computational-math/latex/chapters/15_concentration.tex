@@ -10,7 +10,7 @@
 \begin{enumerate}
   \item \textbf{标量与高维测度集中}：用指数矩法证明亚高斯/次指数尾界（Hoeffding、Bernstein 与 McDiarmid 不等式），并经由高斯等周不等式与 Talagrand 凸距离揭示高维乘积空间上的 Lipschitz 集中现象；
   \item \textbf{矩阵集中与随机降维}：借助 Lieb 凹性将标量指数矩法推广为矩阵 Bernstein 不等式，证明 Johnson--Lindenstrauss 随机投影保距引理与流式 Count-Sketch 的方差界；
-  \item \textbf{随机矩阵谱理论}：通过 Catalan 非交叉配对的矩法完整证明 Wigner 半圆律，刻画样本协方差的 Marchenko--Pastur 谱极限，并用 $\varepsilon$-网论证建立非渐近奇异值双侧界。
+  \item \textbf{随机矩阵谱理论}：通过 Catalan 非交叉配对的矩法证明 Wigner 半圆律，用 Stieltjes 变换推导样本协方差的 Marchenko--Pastur 谱极限，建立尖峰协方差的 BBP 相变、Tracy--Widom 边缘普适性与 Voiculescu 自由概率论，并以 $\varepsilon$-网论证给出非渐近奇异值双侧界。
 \end{enumerate}
 \end{intuition}
 
@@ -319,10 +319,12 @@
 \end{proof}
 
 % ----------------------------------------------------------------------------
-\section{随机矩阵谱极限：Wigner 半圆律、MP 律与奇异值界}\label{sec:ch15-rmt}
+\section{随机矩阵谱极限、边缘相变与自由概率}\label{sec:ch15-rmt}
 % ----------------------------------------------------------------------------
 
 当随机矩阵维数 $d\to\infty$ 时，其全体特征值作为一个整体呈现确定性的极限分布规律，称为随机矩阵谱的普适性。
+
+\subsection{Wigner 半圆律与 Marchenko--Pastur 律的 Stieltjes 证明}\label{subsec:ch15-wigner-mp}
 
 \begin{definition}[经验谱分布与 Wigner 随机矩阵]\label{def:ch15-esd}\idxtarget{idx:ch15-empirical-spectral-distribution}
 设 $A\in\R^{d\times d}$ 为实对称矩阵，特征值为 $\lambda_1(A)\ge\cdots\ge\lambda_d(A)$。定义其\term{经验谱分布}（ESD）与第 $p$ 阶归一化谱矩为
@@ -370,7 +372,25 @@
 \end{enumerate}
 \end{proof}
 
-将同样矩法与 Stieltjes 变换推广至 Wishart 型样本协方差矩阵，即得开篇直观所揭示的 Marchenko--Pastur 定律。
+\begin{example}[四步闭路核算半圆律第四矩与 Catalan 数 $C_2=2$]\label{ex:ch15-wigner-4}
+对归一化 Wigner 阵 $H_d = W_d/\sqrt{d}$，展开 $m_4 = \frac{1}{d^3}\sum_{i,j,k,l}\E[W_{ij}W_{jk}W_{kl}W_{li}]$。孤边必消去，故闭路 $i\to j\to k\to l\to i$ 至多含 $2$ 条不同无向边与 $3$ 个不同顶点。仅访问 $1$ 或 $2$ 个顶点的项总数仅 $O(d^2)$，除以 $d^3$ 后归零；访问 $3$ 个不同顶点时，两条树边各走两趟，唯有两类非交叉回返方式：$i=k$（$i\to j\to i\to l\to i$）或 $j=l$（$i\to j\to k\to j\to i$），每类各有 $d(d-1)(d-2)$ 种标号且每项期望恰为 $1$，故 $m_4 \to 2 = C_2$。
+\end{example}
+
+相比展开高阶矩，分析随机矩阵特征值极限更具威力的解析工具是\textbf{Stieltjes 变换}（Stieltjes transform），它将概率测度的弱收敛转化为上半复平面全纯函数的逐点收敛。
+
+\begin{definition}[Stieltjes 变换与反演公式]\label{def:ch15-stieltjes}\idxtarget{idx:ch15-stieltjes-transform}
+设 $\mu$ 为 $\R$ 上的 Borel 概率测度，记上半复平面 $\C^+ \coloneqq \{z\in\C : \operatorname{Im} z > 0\}$。定义 $\mu$ 的\term{Stieltjes 变换}为全纯函数
+\begin{equation}\label{eq:ch15-stieltjes}
+  m_\mu(z) \coloneqq \int_\R \frac{1}{x - z}\,\dd\mu(x), \qquad z\in\C^+.
+\end{equation}
+对实对称阵 $A\in\R^{d\times d}$，记预解阵（resolvent）$R_A(z) \coloneqq (A - z I_d)^{-1}$，则经验谱分布 $\mu_A$ 的 Stieltjes 变换恰为归一化迹 $m_{\mu_A}(z) = \frac{1}{d}\Tr R_A(z)$。测度 $\mu$ 可由 \textbf{Stieltjes 反演公式}唯一恢复：对 $\mu$ 的任意连续点 $a < b$，
+\[
+  \mu\bigl((a,b)\bigr) = \lim_{\eta\downarrow 0}\frac{1}{\pi}\int_a^b \operatorname{Im} m_\mu(x + \mathrm{i}\eta)\,\dd x,
+\]
+特别地，若极限 $\rho(x) \coloneqq \frac{1}{\pi}\lim_{\eta\downarrow 0}\operatorname{Im} m_\mu(x+\mathrm{i}\eta)$ 存在且连续，则 $\rho$ 即为 $\mu$ 的概率密度；而 $m_\mu(z)$ 在实点 $x_0$ 处的简单极点留数 $-\lim_{\eta\downarrow 0}\mathrm{i}\eta\,m_\mu(x_0+\mathrm{i}\eta)$ 给出原子质量 $\mu(\{x_0\})$。
+\end{definition}
+
+借助预解阵的留一法秩一更新与二次型集中，我们直接导出样本协方差矩阵的 Marchenko--Pastur 定律。
 
 \begin{theorem}[样本协方差的 Marchenko--Pastur 律]\label{thm:ch15-mp}\idxtarget{idx:ch15-marchenko-pastur}
 设 $X\in\R^{d\times n}$ 的元素独立同分布、均值 $0$、方差 $1$ 且四阶矩有限。当 $d,n\to\infty$ 且纵横比 $d/n \to c\in(0,\infty)$ 时，样本协方差 $S_n \coloneqq \frac{1}{n} X X^T$ 的经验谱分布几乎必然弱收敛至 \term{Marchenko--Pastur 分布}
@@ -383,7 +403,173 @@
 其中连续谱支集端点为 $\lambda_\pm \coloneqq (1 \pm \sqrt{c})^2$。其前两阶矩精确为 $m_1 = 1$ 与 $m_2 = 1 + c$。当 $c>1$（高维小样本 $d>n$）时，矩阵秩至多为 $n$，恰有比例 $1-1/c$ 的特征值堆积在零点。
 \end{theorem}
 
-经验谱分布的弱收敛刻画“主体特征值”的宏观密度，却无法阻止少数几个离群特征值偏离支集。要获得有限样本下全部奇异值的非渐近高概率控制，标准工具是 $\varepsilon$-网覆盖与并界。
+\begin{proof}[Stieltjes 变换证明概要]
+将 $X=[x_1,\dots,x_n]$ 按列分解，则 $S_n = \frac{1}{n}\sum_{k=1}^n x_k x_k^T$。对固定 $z\in\C^+$，记预解阵 $R(z) \coloneqq (S_n - z I_d)^{-1}$ 与经验 Stieltjes 变换 $m_n(z) \coloneqq \frac{1}{d}\Tr R(z)$。由预解恒等式 $S_n R(z) = I_d + z R(z)$ 两端取归一化迹，得
+\begin{equation}\label{eq:ch15-mp-res-id}
+  1 + z m_n(z) = \frac{1}{d}\sum_{k=1}^n \frac{1}{n} x_k^T R(z) x_k.
+\end{equation}
+对每个 $k=1,\dots,n$，定义删去第 $k$ 列的留一样本协方差 $S_n^{(k)} \coloneqq S_n - \frac{1}{n}x_k x_k^T$ 及相应预解阵 $R^{(k)}(z) \coloneqq (S_n^{(k)} - z I_d)^{-1}$。应用 Sherman--Morrison 秩一求逆公式得精确恒等式
+\begin{align*}
+  R(z) x_k &= \frac{R^{(k)}(z) x_k}{1 + \frac{1}{n} x_k^T R^{(k)}(z) x_k}, \\
+  \frac{1}{n} x_k^T R(z) x_k &= \frac{\frac{1}{n} x_k^T R^{(k)}(z) x_k}{1 + \frac{1}{n} x_k^T R^{(k)}(z) x_k}.
+\end{align*}
+因为 $x_k$ 与 $R^{(k)}(z)$ 相互独立、$\E[x_k x_k^T]=I_d$ 且 $\|R^{(k)}(z)\|_{\mathrm{op}}\le (\operatorname{Im} z)^{-1}$，由独立二次型集中（四阶矩有限时经截断与方差估计）有
+\[
+  \frac{1}{n} x_k^T R^{(k)}(z) x_k
+  = \frac{1}{n}\Tr R^{(k)}(z) + o_{\Prob}(1).
+\]
+又由秩一微扰迹界 $\bigl|\Tr R(z) - \Tr R^{(k)}(z)\bigr| \le \frac{\pi}{\operatorname{Im} z}$（实部与虚部分别受 Cauchy 特征值交错控制），可知 $\frac{1}{n}\Tr R^{(k)}(z) = \frac{d}{n} m_n(z) + O(n^{-1}) \to c\, m(z)$。将其代入 \eqref{eq:ch15-mp-res-id}，利用求和共 $n$ 项且 $\frac{n}{d}\cdot c = 1$，取 $d,n\to\infty$ 即得极限 Stieltjes 变换 $m(z)$ 满足的自洽二次方程：
+\begin{equation}\label{eq:ch15-mp-quad}
+  1 + z m(z) = \frac{m(z)}{1 + c\, m(z)}
+  \iff
+  c z\, m(z)^2 + (z + c - 1)m(z) + 1 = 0.
+\end{equation}
+在 $\C^+$ 上选取满足 $\operatorname{Im} m(z) > 0$ 且 $m(z)\sim -1/z$（$|z|\to\infty$）的唯一全纯分支，解二次方程 \eqref{eq:ch15-mp-quad} 得
+\[
+  m_{\mathrm{MP},c}(z)
+  = \frac{1 - c - z + \sqrt{(z - \lambda_-)(z - \lambda_+)}}{2 c z}.
+\]
+当 $z = x + \mathrm{i}\eta$（$\eta\downarrow 0$）落于开区间 $(\lambda_-, \lambda_+)$ 内时，根号解析延拓为 $+\mathrm{i}\sqrt{(\lambda_+ - x)(x - \lambda_-)}$，由 Stieltjes 反演公式 $\frac{1}{\pi}\operatorname{Im} m_{\mathrm{MP},c}(x+\mathrm{i}0^+)$ 立刻得到 \eqref{eq:ch15-mp} 中的连续谱密度；而在原点 $z\to 0$ 处，当 $c>1$ 时分子趋于 $2(1-c)$ 产生极点 $-(1-1/c)/z$，对应零点原子质量 $1-1/c$，当 $c\le 1$ 时分子趋零无极点。对 \eqref{eq:ch15-mp-quad} 按 $z^{-1}$ 展开 $m(z) = -z^{-1} - m_1 z^{-2} - m_2 z^{-3} - \cdots$ 即得 $m_1=1$ 与 $m_2=1+c$。
+\end{proof}
+
+\subsection{尖峰协方差 BBP 相变与 Tracy--Widom 边缘普适性}\label{subsec:ch15-bbp-tw}
+
+经验谱分布的弱收敛只刻画“主体特征值”的宏观分布。在实际高维主成分分析（PCA）中，真实协方差矩阵往往是各向同性噪声叠加低秩信号（称为\textbf{尖峰协方差模型}，spiked covariance model）。此时单个极大特征值与对应特征向量会在临界信噪比处发生尖锐相变。
+
+\begin{theorem}[Baik--Ben Arous--P\'ech\'e（BBP）尖峰协方差相变]\label{thm:ch15-bbp}\idxtarget{idx:ch15-bbp-phase-transition}
+设 $X = \Sigma^{1/2} Z \in \R^{d\times n}$，其中 $Z$ 的元素独立同分布、均值 $0$、方差 $1$ 且四阶矩有限，真实协方差为带秩一尖峰的 $\Sigma = I_d + \theta v v^T$（$\|v\|_2 = 1$，$\theta > 0$，总体最大特征值为 $\ell_1 = 1 + \theta$）。记样本协方差 $S_n \coloneqq \frac{1}{n} X X^T$，其最大特征值与对应单位特征向量为 $(\lambda_1(S_n), \widehat{v}_1)$。当 $d,n\to\infty$ 且纵横比 $d/n \to c\in(0,\infty)$ 时，以临界值 $\theta_c \coloneqq \sqrt{c}$（等价于 $\ell_1 > 1 + \sqrt{c}$）为界，呈现如下二相结构：
+\begin{enumerate}
+  \item \textbf{亚临界相（$0 < \theta \le \sqrt{c}$）}：尖峰被高维噪声淹没，最大样本特征值紧贴 MP 谱右端，且样本主成分与真实信号渐近正交：
+  \[
+    \lambda_1(S_n) \xrightarrow{\text{a.s.}} \lambda_+ = (1 + \sqrt{c})^2,
+    \qquad
+    \bigl|\langle \widehat{v}_1, v\rangle\bigr|^2 \xrightarrow{\text{a.s.}} 0.
+  \]
+  \item \textbf{超临界相（$\theta > \sqrt{c}$）}：最大样本特征值脱离连续谱主体并跃迁至严格大于 $\lambda_+$ 的离群位置，且样本主成分与真实尖峰方向保持非零对齐度：
+  \begin{equation}\label{eq:ch15-bbp}
+  \begin{aligned}
+    \lambda_1(S_n) &\xrightarrow{\text{a.s.}} \lambda_{\mathrm{BBP}}(\theta)
+      \coloneqq (1 + \theta)\!\left(1 + \frac{c}{\theta}\right), \\
+    \bigl|\langle \widehat{v}_1, v\rangle\bigr|^2 &\xrightarrow{\text{a.s.}} \frac{1 - c/\theta^2}{1 + c/\theta}.
+  \end{aligned}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[预解主方程与留数推导]
+记无尖峰噪声协方差 $S_0 \coloneqq \frac{1}{n} Z Z^T$ 及其预解阵 $R_0(z) \coloneqq (S_0 - z I_d)^{-1}$。因为 $\Sigma^{-1} = I_d - \frac{\theta}{1+\theta} v v^T$，对任意落于 $S_0$ 谱外的实数 $\lambda > \lambda_+$，利用矩阵行列式引理 $\det(A + u w^T) = \det(A)(1 + w^T A^{-1} u)$ 分解特征多项式：
+\begin{align*}
+  \det(S_n - \lambda I_d)
+  &= \det(\Sigma)\det\!\left(S_0 - \lambda\Sigma^{-1}\right) \\
+  &= \det(\Sigma)\det(S_0 - \lambda I_d)
+     \left(1 + \frac{\lambda\theta}{1+\theta}\, v^T R_0(\lambda) v\right).
+\end{align*}
+于是离群特征值 $\lambda > \lambda_+$ 精确满足主方程 $1 + \frac{\lambda\theta}{1+\theta}\,v^T R_0(\lambda) v = 0$。由各向同性局部律，$v^T R_0(z) v \to m_{\mathrm{MP},c}(z)$（对 $z\in\C\setminus[\lambda_-,\lambda_+]$ 几乎必然一致收敛）。因此极限离群值 $\lambda > \lambda_+$ 满足
+\begin{equation}\label{eq:ch15-bbp-master}
+  \lambda\, m_{\mathrm{MP},c}(\lambda) = -\frac{1 + \theta}{\theta} = -\!\left(1 + \frac{1}{\theta}\right).
+\end{equation}
+直接验证函数 $\lambda\mapsto \lambda m_{\mathrm{MP},c}(\lambda)$ 在 $(\lambda_+,\infty)$ 上严格单调递增，从右端点值 $\lambda_+ m_{\mathrm{MP},c}(\lambda_+) = -(1 + 1/\sqrt{c})$ 增至 $\lim_{\lambda\to\infty}\lambda m_{\mathrm{MP},c}(\lambda) = -1$。故方程 \eqref{eq:ch15-bbp-master} 在 $(\lambda_+,\infty)$ 上存在唯一实解当且仅当 $-(1+1/\sqrt{c}) < -(1+1/\theta)$，即 $\theta > \sqrt{c}$。此时将 $m = -\frac{1+\theta}{\lambda\theta}$ 代入 MP 二次方程 \eqref{eq:ch15-mp-quad}：
+\[
+  c\lambda\frac{(1+\theta)^2}{\lambda^2\theta^2}
+  - (\lambda + c - 1)\frac{1+\theta}{\lambda\theta} + 1 = 0,
+\]
+通分消去 $\lambda\theta^2$ 整理即得 $\lambda\theta = (1+\theta)(\theta + c)$，从而 $\lambda = (1+\theta)(1 + c/\theta)$。
+
+为求特征向量对齐度 $|\langle \widehat{v}_1, v\rangle|^2$，对 $S_n - z I_d = \Sigma^{1/2}(S_0 - z\Sigma^{-1})\Sigma^{1/2}$ 应用 Sherman--Morrison 公式并利用 $\Sigma^{-1/2} v = (1+\theta)^{-1/2} v$，计算预解二次型：
+\[
+  v^T (S_n - z I_d)^{-1} v
+  = \frac{\frac{1}{1+\theta}\, v^T R_0(z) v}{1 + \frac{z\theta}{1+\theta}\, v^T R_0(z) v}.
+\]
+沿谱分解，左端在孤立简单特征值 $z = \lambda_1(S_n)$ 处的留数精确等于 $-|\langle\widehat{v}_1, v\rangle|^2$。在右端极限中令分母 $D(z) \coloneqq 1 + \frac{z\theta}{1+\theta} m_{\mathrm{MP},c}(z)$，其零点为 $\lambda = \lambda_{\mathrm{BBP}}(\theta)$ 且该处 $m(\lambda) = -\frac{1}{\theta+c}$。对 \eqref{eq:ch15-mp-quad} 关于 $z$ 隐函数求导，代入 $\lambda$ 与 $m(\lambda)$ 算得 $m'(\lambda) = \frac{\theta^2}{(\theta+c)^2(\theta^2-c)}$，进而 $D'(\lambda) = \frac{\theta}{1+\theta}(m(\lambda) + \lambda m'(\lambda)) = \frac{\theta}{(1+\theta)(\theta^2-c)}$。计算右端在 $\lambda$ 处的留数立得
+\[
+  \bigl|\langle \widehat{v}_1, v\rangle\bigr|^2
+  \longrightarrow -\frac{\frac{1}{1+\theta}\, m(\lambda)}{D'(\lambda)}
+  = \frac{\theta^2 - c}{\theta(\theta + c)}
+  = \frac{1 - c/\theta^2}{1 + c/\theta},
+\]
+即证 \eqref{eq:ch15-bbp}。当 $\theta \le \sqrt{c}$ 时，谱外无解，最大特征值受连续谱边缘约束趋于 $\lambda_+$，且主特征向量权重分散至整个噪声子空间，故对齐度趋于 $0$。
+\end{proof}
+
+当没有超临界尖峰时，最大特征值虽收敛至确定性边缘（Wigner 阵为 $2$，样本协方差阵为 $\lambda_+$），其涨落尺度和极限分布却迥异于经典中心极限定理的 $d^{-1/2}$ 高斯涨落。
+
+\begin{theorem}[Tracy--Widom 边缘普适性]\label{thm:ch15-tracy-widom}\idxtarget{idx:ch15-tracy-widom}
+设 $q:\R\to\R$ 为 Painlev\'e II 微分方程 $q''(x) = x q(x) + 2 q(x)^3$ 满足无穷远渐近 $q(x)\sim \mathrm{Ai}(x)$（$x\to+\infty$，$\mathrm{Ai}$ 为 Airy 函数）的唯一 Hastings--McLeod 解。定义 \textbf{Tracy--Widom 分布}（Tracy--Widom distribution）$\mathrm{TW}_2$ 与 $\mathrm{TW}_1$ 的累积分布函数为
+\[
+  F_2(s) \coloneqq \exp\!\left(-\int_s^\infty (x - s)\, q(x)^2\,\dd x\right),
+  \quad
+  F_1(s) \coloneqq \sqrt{F_2(s)}\exp\!\left(-\frac{1}{2}\int_s^\infty q(x)\,\dd x\right).
+\]
+\begin{enumerate}
+  \item \textbf{Wigner 矩阵边缘普适性}：设归一化 Wigner 阵 $H_d = W_d/\sqrt{d}$ 的独立矩阵元满足均值 $0$、非对角方差 $1$ 与亚指数尾条件（$\beta=1$ 为实对称阵，$\beta=2$ 为复 Hermitian 阵，其中非对角实虚部方差各为 $1/2$）。则最大特征值以异常标度 $d^{-2/3}$ 涨落并依分布收敛至 $\mathrm{TW}_\beta$：
+  \begin{equation}\label{eq:ch15-tw-wigner}
+    d^{2/3}\bigl(\lambda_{\max}(H_d) - 2\bigr) \xrightarrow{d} \mathrm{TW}_\beta.
+  \end{equation}
+  \item \textbf{样本协方差边缘普适性}：在定理~\ref{thm:ch15-mp} 的亚指数矩假设下（实矩阵 $\beta=1$），设 $d/n\to c\in(0,\infty)$ 且 $\lambda_+ = (1+\sqrt{c})^2$，记边缘涨落尺度 $\sigma_{n,d} \coloneqq \frac{(1+\sqrt{c})^{4/3}}{c^{1/6}}\, n^{-2/3}$。则
+  \begin{equation}\label{eq:ch15-tw-mp}
+    \frac{\lambda_{\max}(S_n) - \lambda_+}{\sigma_{n,d}} \xrightarrow{d} \mathrm{TW}_1.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[软边缘 $d^{-2/3}$ 标度与非对称尾部的几何直觉]\label{rem:ch15-tw-scaling}
+Wigner 半圆律与 MP 律在谱右端点处均呈平方根衰减 $\rho(x) \propto \sqrt{\lambda_+ - x}$（称为\textbf{软边缘}，soft edge）。为使边缘宽度 $\Delta\lambda$ 内恰容纳 $O(1)$ 个特征值，须满足 $\int_{\lambda_+-\Delta\lambda}^{\lambda_+}\sqrt{\lambda_+ - x}\,\dd x \asymp (\Delta\lambda)^{3/2} \asymp d^{-1}$，故边缘间距与涨落尺度必为 $\Delta\lambda \asymp d^{-2/3}$。此外，特征值之间的对数排斥力赋予 $\mathrm{TW}_\beta$ 显著的非对称尾部：右尾（单个特征值向右逃逸）呈 $\exp(-\frac{2}{3}\beta s^{3/2})$ 衰减，而左尾（将全部 $d$ 个特征值共同压至 $\lambda_+$ 左侧）需付出集体能量代价，呈更快的 $\exp(-\frac{\beta}{24}|s|^3)$ 衰减。在高维假设检验中，\eqref{eq:ch15-tw-mp} 直接构成检测是否存在真实信号尖峰（$H_0: \Sigma = I_d$）的临界阈值依据。
+\end{remark}
+
+\subsection{自由概率论：Voiculescu 自由独立性与 \texorpdfstring{$R$}{R}-变换}\label{subsec:ch15-free-prob}
+
+当两个高维独立随机矩阵 $A_d, B_d$ 相加时，由于矩阵乘法不对易，其和 $A_d + B_d$ 的极限谱分布一般既非两者的经典卷积，也无法由单矩阵的标量特征函数相加得到。Voiculescu 创立的\textbf{自由概率论}（free probability）揭示：高维独立旋转不变随机矩阵满足一种与经典独立性平行的非交换独立法则——\textbf{自由独立性}，其角色恰如经典概率中的独立性，而对应的线性化工具则是 $R$-变换。
+
+\begin{definition}[非交换概率空间与 Voiculescu 自由独立性]\label{def:ch15-free-prob}\idxtarget{idx:ch15-free-probability}
+\begin{enumerate}
+  \item \textbf{非交换概率空间}：一个二元组 $(\mathcal{A}, \varphi)$，其中 $\mathcal{A}$ 为含单位元 $1$ 的复代数，$\varphi:\mathcal{A}\to\C$ 为满足 $\varphi(1)=1$ 的线性泛函（若满足迹性 $\varphi(ab)=\varphi(ba)$ 称其为迹态）。典型实例是由 $d\times d$ 随机矩阵构成的代数，配归一化期望迹 $\varphi_d(A) \coloneqq \frac{1}{d}\E[\Tr(A)]$。
+  \item \textbf{Voiculescu 自由独立性}（free independence）：称含单位元的子代数族 $\{\mathcal{A}_i\}_{i\in I}\subseteq\mathcal{A}$ 是\term{自由独立}的，若对任意正整数 $r\ge 1$、任意相邻指标互异的序列 $i_1\neq i_2\neq\cdots\neq i_r$（允许非相邻指标相同）以及任意零均值元素 $a_k\in\mathcal{A}_{i_k}$（满足 $\varphi(a_k)=0$，$k=1,\dots,r$），恒有交替乘积期望为零：
+  \begin{equation}\label{eq:ch15-free-indep}
+    \varphi(a_1 a_2 \cdots a_r) = 0.
+  \end{equation}
+  若多个变量生成的子代数自由独立，称这些变量自由独立；若一族 $d\times d$ 随机矩阵的全体混合矩在 $d\to\infty$ 时收敛至某自由独立变量的混合矩，称它们\term{渐近自由}（例如两个独立 Wigner 矩阵，或确定性对称阵 $A_d$ 与经 Haar 均匀正交阵随机旋转的 $Q_d B_d Q_d^T$）。
+\end{enumerate}
+\end{definition}
+
+经典独立性允许将任意混合矩拆解为因子乘积（如 $\varphi(a_1 b_1 a_2 b_2) = \varphi(a_1 a_2)\varphi(b_1 b_2)$）；而在自由独立性 \eqref{eq:ch15-free-indep} 下，中心化交替项 $\varphi((a_1-\varphi(a_1))(b_1-\varphi(b_1))(a_2-\varphi(a_2))(b_2-\varphi(b_2))) = 0$ 展开后恰给出
+\begin{align*}
+  \varphi(a_1 b_1 a_2 b_2)
+  &= \varphi(a_1 a_2)\varphi(b_1)\varphi(b_2)
+     + \varphi(a_1)\varphi(a_2)\varphi(b_1 b_2) \\
+  &\quad - \varphi(a_1)\varphi(a_2)\varphi(b_1)\varphi(b_2),
+\end{align*}
+唯有非交叉配对存活，交叉项精确抵消。这直接引出自由加性卷积与 $R$-变换。
+
+\begin{proposition}[$R$-变换、自由累积量与自由加性卷积]\label{prop:ch15-r-transform}
+设 $\mu$ 为紧支概率测度，定义其 \textbf{Cauchy 变换}（即负 Stieltjes 变换）$G_\mu(z) \coloneqq \int_\R \frac{1}{z - x}\,\dd\mu(x) = -m_\mu(z)$（在 $|z|$ 充分大时展开为 $G_\mu(z) = \sum_{n=0}^\infty m_n(\mu) z^{-n-1}$）。记 $G_\mu^{-1}(w)$ 为 $G_\mu$ 在 $w=0$ 附近的复合逆函数，定义 $\mu$ 的 \term{$R$-变换}（$R$-transform）为
+\begin{equation}\label{eq:ch15-r-trans}
+  R_\mu(w) \coloneqq G_\mu^{-1}(w) - \frac{1}{w}
+  = \sum_{n=1}^\infty \kappa_n(\mu)\, w^{n-1},
+\end{equation}
+其中系数 $\kappa_n(\mu)$ 称为 $\mu$ 的\textbf{自由累积量}（free cumulants），与矩通过非交叉划分格 $\mathrm{NC}(n)$ 满足组合恒等式 $m_n(\mu) = \sum_{\pi\in\mathrm{NC}(n)} \prod_{B\in\pi}\kappa_{|B|}(\mu)$。
+\begin{enumerate}
+  \item \textbf{自由加性卷积线性化}：若自伴元 $a,b$ 自由独立且谱分布分别为 $\mu,\nu$，记 $a+b$ 的谱分布为\term{自由加性卷积} $\mu \boxplus \nu$，则其 $R$-变换与自由累积量严格相加：
+  \begin{equation}\label{eq:ch15-free-conv}
+    R_{\mu \boxplus \nu}(w) = R_\mu(w) + R_\nu(w),
+    \qquad
+    \kappa_n(\mu \boxplus \nu) = \kappa_n(\mu) + \kappa_n(\nu).
+  \end{equation}
+  \item \textbf{半圆律与 MP 律的精确 $R$-变换}：Wigner 半圆律满足 $R_{\rho_{\mathrm{sc}}}(w) = w$（即仅 $\kappa_2 = 1$ 非零，构成自由中心极限定理的极限分布——“自由高斯律”）；Marchenko--Pastur 律满足 $R_{\mu_{\mathrm{MP},c}}(w) = \frac{1}{1 - c w} = \sum_{n=1}^\infty c^{n-1} w^{n-1}$（即 $\kappa_n = c^{n-1}$，构成“自由 Poisson 律”）。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[(2) 的精确验证与自由中心极限定理推论]
+对半圆律，利用 Catalan 数生成函数 $G_{\mathrm{sc}}(z) = \sum_{k=0}^\infty C_k z^{-2k-1} = \frac{z - \sqrt{z^2-4}}{2}$，解得 $G_{\mathrm{sc}}(z)^2 - z G_{\mathrm{sc}}(z) + 1 = 0$；令 $w = G_{\mathrm{sc}}(z)$ 即得 $z = G_{\mathrm{sc}}^{-1}(w) = w + \frac{1}{w}$，代入 \eqref{eq:ch15-r-trans} 立得 $R_{\mathrm{sc}}(w) = w$。对 MP 律，在自洽方程 \eqref{eq:ch15-mp-quad} 中代入 $m(z) = -w$，化为 $c z w^2 - (z + c - 1)w + 1 = 0$，整理得 $z w(1 - c w) = 1 + (1-c)w = (1 - c w) + w$，两边同除 $w(1-cw)$ 即得
+\[
+  G_{\mathrm{MP},c}^{-1}(w) = \frac{1}{w} + \frac{1}{1 - c w}
+  \implies
+  R_{\mathrm{MP},c}(w) = \frac{1}{1 - c w}.
+\]
+顺带可见，若 $a_1,\dots,a_N$ 自由独立同分布、均值为 $0$ 且方差为 $1$，则缩放和 $S_N = N^{-1/2}\sum_{k=1}^N a_k$ 的 $R$-变换为 $R_{S_N}(w) = N\cdot N^{-1/2} R_{a_1}(N^{-1/2} w) = w + O(N^{-1/2}) \to w = R_{\mathrm{sc}}(w)$，直接导出 Voiculescu 自由中心极限定理。
+\end{proof}
+
+\subsection{非渐近奇异值界与离群值警示}\label{subsec:ch15-nonasymp-sv}
+
+经验谱分布的弱收敛与自由概率刻画“主体特征值”的宏观密度，却无法阻止少数几个离群特征值偏离支集。要获得有限样本下全部奇异值的非渐近高概率控制，标准工具是 $\varepsilon$-网覆盖与并界。
 
 \begin{theorem}[$\varepsilon$-网方法与亚高斯随机矩阵的非渐近奇异值界]\label{thm:ch15-nonasymp-sv}\idxtarget{idx:ch15-epsilon-net}
 \begin{enumerate}
@@ -422,12 +608,8 @@
 令 $M = \frac{1}{m}A^T A - I_n$ 并取 $\varepsilon = 1/4$（此时 $|\mathcal{N}_{1/4}|\le 9^n$ 且因子 $\frac{1}{1-2\varepsilon}=2$）。对每个固定 $x\in\mathcal{N}_{1/4}$，$\langle Mx,x\rangle = \frac{1}{m}\sum_{i=1}^m (\langle a_i,x\rangle^2 - 1)$ 为独立零均值次指数变量之和，应用次指数 Bernstein 界并对至多 $9^n$ 个网点取并界，即得高概率界 $\|\frac{1}{m}A^T A - I_n\|_{\mathrm{op}} \le \max(\delta,\delta^2)$（$\delta = C K^2(\sqrt{n/m}+t/\sqrt{m})$）；由 $|z-1|\le\max(|z^2-1|, |z^2-1|^{1/2})$（$z\ge 0$）立即化为 \eqref{eq:ch15-sv-bound}。
 \end{proof}
 
-\begin{example}[四步闭路核算半圆律第四矩与 Catalan 数 $C_2=2$]\label{ex:ch15-wigner-4}
-对归一化 Wigner 阵 $H_d = W_d/\sqrt{d}$，展开 $m_4 = \frac{1}{d^3}\sum_{i,j,k,l}\E[W_{ij}W_{jk}W_{kl}W_{li}]$。孤边必消去，故闭路 $i\to j\to k\to l\to i$ 至多含 $2$ 条不同无向边与 $3$ 个不同顶点。仅访问 $1$ 或 $2$ 个顶点的项总数仅 $O(d^2)$，除以 $d^3$ 后归零；访问 $3$ 个不同顶点时，两条树边各走两趟，唯有两类非交叉回返方式：$i=k$（$i\to j\to i\to l\to i$）或 $j=l$（$i\to j\to k\to j\to i$），每类各有 $d(d-1)(d-2)$ 种标号且每项期望恰为 $1$，故 $m_4 \to 2 = C_2$。
-\end{example}
-
 \begin{pitfall}[经验谱直方图的盲区：弱收敛无法屏蔽离群特征值]
-设真实协方差为带秩-$1$ 尖峰的 $\Sigma = I_d + \theta e_1 e_1^T$（$\theta > 0$）。当 $d,n\to\infty$ 且 $d/n\to c$ 时，单个特征值对经验测度 $\mu_{\widehat{\Sigma}_n}$ 仅贡献 $1/d\to 0$ 的质量，因此无论 $\theta$ 多大，直方图主体始终贴合 Marchenko--Pastur 密度 \eqref{eq:ch15-mp}。然而著名的 Baik--Ben Arous--P\'ech\'e（BBP）相变表明：一旦信噪比越过临界阈值 $\theta > \sqrt{c}$，最大样本特征值便脱离连续谱边缘 $\lambda_+=(1+\sqrt{c})^2$，跃迁至离群位置 $(1+\theta)(1+c/\theta)$。因此不能仅凭谱直方图吻合推断极值特征值受控，必须辅以矩阵 Bernstein 或 $\varepsilon$-网非渐近极值界。
+在定理~\ref{thm:ch15-bbp} 的尖峰协方差模型 $\Sigma = I_d + \theta e_1 e_1^T$（$\theta > 0$）中，单个特征值对经验谱测度 $\mu_{S_n}$ 仅贡献 $1/d\to 0$ 的权重，因此无论尖峰强度 $\theta$ 多大，直方图主体始终贴合 Marchenko--Pastur 密度 \eqref{eq:ch15-mp}。然而一旦 $\theta > \sqrt{c}$，最大样本特征值已跃迁至离群位置 $(1+\theta)(1+c/\theta)$，彻底改变算子范数与主子空间结构。因此工程分析中不能仅凭谱直方图吻合推断极值特征值受控，必须辅以定理~\ref{thm:ch15-matrix-bernstein}、定理~\ref{thm:ch15-nonasymp-sv} 的非渐近极值界，或按定理~\ref{thm:ch15-tracy-widom} 的 Tracy--Widom 边缘分位数执行离群谱检验。
 \end{pitfall}
 
 % ----------------------------------------------------------------------------
@@ -538,7 +720,7 @@ MatBern t=0.65: emp=0.0000 bd=0.1663 max=0.471
 \begin{enumerate}
   \item \textbf{组合与数值线代接口}：Wigner 半圆律的矩法证明直接调用卷五·第~1 章的 Catalan 非交叉计数；JL 引理与 Count-Sketch 构成本卷第~4 章随机草图最小二乘与低秩逼近（Randomized SVD）的理论核心，而 $\varepsilon$-网将有限点保距无缝提升至整个子空间嵌入。
   \item \textbf{采样与传输接口}：高斯等周不等式与 Talagrand 传输熵不等式（$W_2^2 \le 2\KL$）将在第~16 章的对数 Sobolev 不等式与第~17 章最优传输几何中深化为 Ricci 曲率下界（Bakry--\'Emery 判据）的统一框架。
-  \item \textbf{统计学习与深度学习接口}：Hoeffding、Bernstein 与 McDiarmid 不等式是第~18--19 章 Rademacher 复杂度泛化界与极小极大估计下界的基本模块；Marchenko--Pastur 律则直接刻画第~20 章宽神经网络经验神经正切核（NTK）与随机特征回归中的双下降（double descent）奇点 $c=1$。
+  \item \textbf{统计学习与深度学习接口}：Hoeffding、Bernstein 与 McDiarmid 不等式是第~18--19 章 Rademacher 复杂度泛化界与极小极大估计下界的基本模块；Marchenko--Pastur 律、BBP 相变与自由加性卷积则直接刻画高维主成分分析的信噪比阈值，以及第~20 章宽神经网络经验神经正切核（NTK）与随机特征回归中的双下降奇点 $c=1$。
 \end{enumerate}
 \end{masterbox}
 

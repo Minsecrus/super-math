@@ -55,6 +55,56 @@
 \]
 由此立得常系数系统的完整稳定性判准：零解指数稳定当且仅当谱横坐标 $\max_{\lambda \in \sigma(A)} \operatorname{Re}\lambda < 0$；零解稳定当且仅当一切 $\lambda \in \sigma(A)$ 满足 $\operatorname{Re}\lambda \le 0$ 且所有 $\operatorname{Re}\lambda = 0$ 的特征值其代数重数等于几何重数（无高阶 Jordan 块）。
 
+在常微分方程与偏微分方程的先验估计中，用于将微分或积分型线性增长不等式化为显式指数上界的核心工具是 \textbf{Gr\"onwall 不等式}（Gr\"onwall's inequality）。
+
+\begin{lemma}[Gr\"onwall 不等式（微分形式与积分形式）]\label{lem:ch14-gronwall}
+  \idxtarget{idx:gronwall_inequality}设 $[t_0, T] \subset \R$ 为紧区间。
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{微分形式}：若 $u \in C^1([t_0, T], \R)$ 且 $a, b \in C([t_0, T], \R)$ 满足微分不等式 $u'(t) \le a(t)u(t) + b(t)$（$\forall t \in [t_0, T]$），则对一切 $t \in [t_0, T]$ 均有
+    \begin{align*}
+      u(t) &\le u(t_0)\exp\!\left(\int_{t_0}^{t} a(s)\,\dd s\right) \\
+      &\quad + \int_{t_0}^{t} b(s)\exp\!\left(\int_{s}^{t} a(\tau)\,\dd\tau\right)\dd s.
+    \end{align*}
+    \item \textbf{积分形式}：若 $u, \alpha \in C([t_0, T], \R)$ 与 $\beta \in C([t_0, T], [0, \infty))$ 满足积分不等式
+    \[
+      u(t) \le \alpha(t) + \int_{t_0}^{t} \beta(s)u(s)\,\dd s \qquad (\forall t \in [t_0, T]),
+    \]
+    则对一切 $t \in [t_0, T]$ 均有
+    \begin{align*}
+      u(t) &\le \alpha(t) \\
+      &\quad + \int_{t_0}^{t} \alpha(s)\beta(s)\exp\!\left(\int_{s}^{t} \beta(\tau)\,\dd\tau\right)\dd s.
+    \end{align*}
+    特别地，当 $\alpha$ 在 $[t_0, T]$ 上单调不减时，上式化简为
+    \[
+      u(t) \le \alpha(t)\exp\!\left(\int_{t_0}^{t} \beta(s)\,\dd s\right).
+    \]
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \textbf{(1)} 引入积分因子 $E(t) \coloneqq \exp\!\bigl(-\int_{t_0}^t a(s)\,\dd s\bigr) > 0$。直接求导并利用假设得
+  \[
+    \frac{\dd}{\dd t}\bigl(E(t)u(t)\bigr) = E(t)\bigl(u'(t) - a(t)u(t)\bigr) \le E(t)b(t).
+  \]
+  将上式在 $[t_0, t]$ 上积分得 $E(t)u(t) - u(t_0) \le \int_{t_0}^t E(s)b(s)\,\dd s$，两边同乘 $E(t)^{-1} = \exp\!\bigl(\int_{t_0}^t a(\tau)\,\dd\tau\bigr)$ 即证 (1)。
+
+  \textbf{(2)} 置 $v(t) \coloneqq \int_{t_0}^t \beta(s)u(s)\,\dd s \in C^1([t_0, T], \R)$，则 $v(t_0) = 0$ 且原积分不等式写作 $u(t) \le \alpha(t) + v(t)$。因为 $\beta(t) \ge 0$，两边同乘 $\beta(t)$ 得微分不等式
+  \[
+    v'(t) = \beta(t)u(t) \le \beta(t)v(t) + \beta(t)\alpha(t).
+  \]
+  对 $v$ 应用已证的微分形式 (1)（此处 $a = \beta,\; b = \beta\alpha,\; v(t_0) = 0$），即得
+  \[
+    v(t) \le \int_{t_0}^{t} \alpha(s)\beta(s)\exp\!\left(\int_{s}^{t} \beta(\tau)\,\dd\tau\right)\dd s,
+  \]
+  代回 $u(t) \le \alpha(t) + v(t)$ 便证得一般积分形式。若 $\alpha$ 单调不减，因 $\beta(s) \ge 0$ 与指数因子为正，在积分中用 $\alpha(s) \le \alpha(t)$ 放缩并利用原函数 $-\frac{\dd}{\dd s}\exp\!\bigl(\int_s^t \beta(\tau)\,\dd\tau\bigr) = \beta(s)\exp\!\bigl(\int_s^t \beta(\tau)\,\dd\tau\bigr)$ 直接积出：
+  \begin{align*}
+    u(t) &\le \alpha(t)\left(1 + \int_{t_0}^t \beta(s)\exp\!\left(\int_s^t \beta(\tau)\,\dd\tau\right)\dd s\right) \\
+    &= \alpha(t)\exp\!\left(\int_{t_0}^t \beta(s)\,\dd s\right). \qedhere
+  \end{align*}
+\end{proof}
+
+由引理~\ref{lem:ch14-gronwall}(2) 立得非线性方程 $x' = f(t, x)$（关于 $x$ 满足 $L$-Lipschitz 条件）解对初值的连续依赖性与唯一性：任意两解 $x, y$ 满足 $|x(t) - y(t)| \le |x(t_0) - y(t_0)| + L\int_{t_0}^t |x(s) - y(s)|\,\dd s$，从而 $|x(t) - y(t)| \le |x(t_0) - y(t_0)|e^{L|t - t_0|}$；若进一步满足线性增长 $|f(t, x)| \le C(1 + |x|)$，则 $|x(t)|$ 在任意有限区间上一致有界，保证解可全局延拓。
+
 \subsection{周期线性系统与 Floquet 定理}
 
 考虑 $T$-周期连续系数系统 $x'(t) = A(t)x(t)$，其中 $A(t + T) = A(t)$（$T > 0$）。对初始时刻 $t_0$，称 $M(t_0) \coloneqq \Phi(t_0 + T, t_0) = \Phi(t_0 + T)\Phi(t_0)^{-1}$（取主基本解矩阵 $\Phi(0) = I_n$ 时即 $M(0) = \Phi(T)$）为\textbf{单值矩阵}（monodromy matrix）。若改换初始时刻 $t_1$，由状态转移群性质与周期性 $\Phi(t_1+T, t_0+T) = \Phi(t_1, t_0)$ 得 $M(t_1) = \Phi(t_1, t_0) M(t_0) \Phi(t_1, t_0)^{-1}$，故单值矩阵的相似类、特征值（称为 \textbf{Floquet 乘子} $\mu_j \in \sigma(M)$）及 Jordan 结构均与 $t_0$ 无关。称满足 $e^{T\rho_j} = \mu_j$ 的复数 $\rho_j$（在模 $\frac{2\pi i}{T}\Z$ 意义下）为 \textbf{Floquet 指数}。
@@ -251,6 +301,63 @@
   则在 $\mu = 0$ 邻域内满足 $\alpha'(0)\ell_1(0)\mu < 0$ 的一侧分岔出唯一一族周期轨道，振幅为 $r(\mu) = \sqrt{-\alpha'(0)\mu / \ell_1(0)} + O(|\mu|)$，周期为 $T(\mu) = 2\pi/\omega_0 + O(|\mu|)$。特别地，当 $\alpha'(0) > 0$ 且 $\ell_1(0) < 0$ 时（\textbf{超临界 Hopf 分岔}），原点在 $\mu > 0$ 失稳并生出稳定极限环。
 \end{theorem}
 
+\subsection{奇异摄动、WKB 渐近与 Poincar\'e--Dulac 正规形}
+
+实际分析与物理模型常含小参数 $0 < \varepsilon \ll 1$ 或高阶非线性微扰，三类基本渐近约化方法将复杂微分方程转化为可显式把握的标准模型。
+
+\idxtarget{idx:wkb_singular_perturbation}\textbf{一、奇异摄动与边界层匹配渐近}。当小参数 $\varepsilon$ 乘在方程最高阶导数上时，令 $\varepsilon = 0$ 会降低方程阶数并丢失边值条件，构成\textbf{奇异摄动}（singular perturbation）。以二阶边值问题
+\[
+  \varepsilon u''(x) + a(x)u'(x) + b(x)u(x) = 0, \qquad u(0) = \alpha,\quad u(1) = \beta
+\]
+为例（设 $a(x) \ge a_0 > 0$ 于 $[0, 1]$）。在远离 $x = 0$ 的\textbf{外区域}，作正则展开 $u_{\mathrm{out}}(x) \sim u_0(x) + \varepsilon u_1(x) + \cdots$，首阶满足退化一阶方程 $a(x)u_0' + b(x)u_0 = 0$ 并只能满足右端条件 $u_0(1) = \beta$。因左端条件 $u_0(0) \neq \alpha$ 失配，解在 $x = 0$ 附近形成厚度 $O(\varepsilon)$ 的急剧过渡区，称为\textbf{边界层}（boundary layer）。引入拉伸内变量 $X \coloneqq x / \varepsilon$，原方程改写为 $U''(X) + a(\varepsilon X)U'(X) + \varepsilon b(\varepsilon X)U(X) = 0$，首阶\textbf{内解}满足 $U_0'' + a(0)U_0' = 0$ 与 $U_0(0) = \alpha$，即 $U_0(X) = C + (\alpha - C)e^{-a(0)X}$。按\textbf{匹配渐近展开}（matched asymptotic expansions）原则，令内解外极限与外解内极限相合：
+\[
+  \lim_{X \to +\infty} U_0(X) = \lim_{x \to 0^+} u_0(x) \implies C = u_0(0).
+\]
+叠加内外解并减去公共匹配值 $u_0(0)$，即得在 $[0, 1]$ 上一致有效的首阶合成近似 $u_{\mathrm{comp}}(x) = u_0(x) + (\alpha - u_0(0))e^{-a(0)x/\varepsilon} + O(\varepsilon)$。在非线性快慢动力系统 $\dot{x} = f(x, y),\; \varepsilon\dot{y} = g(x, y)$ 中，退化极限 $g(x, y) = 0$ 定义临界流形；当法向 Jacobian $D_y g$ 双曲时，Fenichel 几何奇异摄动理论保证对充分小 $\varepsilon > 0$ 存在附近保持不变的慢流形，将边界层直觉推广至高维相空间。
+
+\textbf{二、WKB 渐近展开与半经典桥接}。考虑高频振荡或半经典 Schr\"odinger 型方程
+\[
+  \varepsilon^2 u''(x) + Q(x)u(x) = 0 \qquad (0 < \varepsilon \ll 1,\; Q \in C^2).
+\]
+代入 \textbf{WKB 渐近形式}（Wentzel--Kramers--Brillouin ansatz）$u(x) \sim \exp\!\bigl(\frac{1}{\varepsilon}\sum_{k=0}^\infty \varepsilon^k S_k(x)\bigr)$，求导消去指数因子后按 $\varepsilon$ 的幂次逐阶收集系数：
+\begin{itemize}[leftmargin=1.6em]
+  \item $O(\varepsilon^0)$ 阶给出\textbf{程函方程}（eikonal equation）$(S_0')^2 + Q(x) = 0$，在振荡区 $Q(x) > 0$ 解得 $S_0(x) = \pm i\int_{x_0}^x \sqrt{Q(s)}\,\dd s$；
+  \item $O(\varepsilon^1)$ 阶给出\textbf{输运方程}（transport equation）$2 S_0' S_1' + S_0'' = 0$，积分得 $S_1(x) = -\frac{1}{2}\ln|S_0'(x)| = -\frac{1}{4}\ln|Q(x)|$。
+\end{itemize}
+由此在不含零点的区域（$Q(x) > 0$）获得首阶 WKB 近似：
+\[
+  u_{\mathrm{WKB}}(x) \sim Q(x)^{-1/4}\exp\!\left(\pm\frac{i}{\varepsilon}\int_{x_0}^{x} \sqrt{Q(s)}\,\dd s\right),
+\]
+而在禁区 $Q(x) < 0$ 中则呈现指数衰减/增长 $|Q(x)|^{-1/4}\exp(\pm\frac{1}{\varepsilon}\int |Q|^{1/2}\,\dd s)$。在\textbf{转折点}（turning point）$Q(x_*) = 0$ 处，振幅 $|Q|^{-1/4}$ 发散，需在 $x_*$ 邻域作线性近似 $Q(x) \approx Q'(x_*)(x - x_*)$ 并借 Airy 方程 $Y'' - zY = 0$ 的渐近公式连接两侧 WKB 解（由此在双转折点势阱中导出 Bohr--Sommerfeld 半经典量子化条件）。此处小参数 $\varepsilon$ 正对应第~18 章的半经典参数 $h$，而程函方程与输运方程将在第~18 章推广为高维相空间上的半经典拟微分算子主符号与双特征线奇性传播方程。
+
+\textbf{三、Poincar\'e--Dulac 正规形理论}。在非双曲或共振平衡点附近，Hartman--Grobman 拓扑线性化失效或无法保持光滑性；\textbf{正规形理论}通过近恒等光滑坐标变换尽可能消除非线性项，仅保留由特征值代数共振锁定的核心项（例如定理~\ref{thm:ch14-hopf} 中的 Hopf 极坐标范式）。
+
+\begin{theorem}[Poincar\'e--Dulac 共振正规形定理]\label{thm:ch14-poincare-dulac}
+  \idxtarget{idx:poincare_dulac}考察解析（或 $C^\infty$）自治系统 $x' = Ax + f(x)$（$x \in \C^n,\; f(x) = O(|x|^2)$），设 $A$ 可对角化且特征值为 $\lambda = (\lambda_1, \dots, \lambda_n)$（取特征基使 $A = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$）。对多重指标 $m = (m_1, \dots, m_n) \in \N_0^n$（$|m| \ge 2$）与分量 $j \in \{1, \dots, n\}$，若满足\textbf{共振关系}
+  \[
+    \lambda_j = m \cdot \lambda \coloneqq \sum_{k=1}^{n} m_k \lambda_k,
+  \]
+  则称向量单项式 $x^m e_j$ 为\textbf{共振单项式}（resonant monomial）。对任意正整数 $N \ge 2$，存在近恒等多项式坐标变换 $x = y + P(y)$（$P(y) = O(|y|^2)$），将原系统化为
+  \[
+    y' = Ay + w(y) + O(|y|^{N+1}),
+  \]
+  其中 $w(y)$ 仅由次数介于 $2$ 与 $N$ 之间的共振单项式线性组合而成。
+\end{theorem}
+
+\begin{proof}[逐阶同调方程约化]
+  按齐次次数 $k = 2, 3, \dots, N$ 归纳。设已将低于 $k$ 阶的非共振项消除，当前方程为 $x' = Ax + w_{<k}(x) + f_k(x) + O(|x|^{k+1})$，其中 $f_k$ 为 $k$ 次齐次向量多项式。作变换 $x = y + h_k(y)$（$h_k$ 待定 $k$ 次齐次多项式），代入并保留至 $k$ 阶，比较齐次项系数即得\textbf{同调方程}（homological equation）：
+  \[
+    L_A(h_k)(y) \coloneqq Dh_k(y)\,Ay - A\,h_k(y) = f_k(y) - w_k(y).
+  \]
+  直接对单项式基元 $y^m e_j$（$|m| = k$）作用线性算子 $L_A$：
+  \[
+    L_A(y^m e_j) = (m \cdot \lambda - \lambda_j)\,y^m e_j.
+  \]
+  因此 $L_A$ 在 $k$ 次齐次向量多项式空间上自动对角化，特征值恰为 $m \cdot \lambda - \lambda_j$。对一切非共振项（$m\cdot\lambda - \lambda_j \neq 0$），取 $h_k$ 的对应系数为 $(m\cdot\lambda - \lambda_j)^{-1}$ 倍的 $f_k$ 系数即可将其精确消去；仅在共振核 $\ker L_A$（$m\cdot\lambda = \lambda_j$）中保留余项 $w_k$。重复至 $k = N$ 即证。
+\end{proof}
+
+正规形定理直接揭示了局部分岔与 KAM 小分母的统一根源：(1) 在定理~\ref{thm:ch14-hopf} 的 Hopf 临界点处，$\lambda_{1,2} = \pm i\omega_0$ 满足恒定共振 $i\omega_0 = (p+1)(i\omega_0) + p(-i\omega_0)$（$p \ge 1$），因此在复坐标 $z = x_1 + i x_2$ 下，全部偶数次项均可消去，仅存奇数次共振项 $z' = i\omega_0 z + c_1 z|z|^2 + c_2 z|z|^4 + \cdots$，化为极坐标即得 $r' = \operatorname{Re}(c_1)r^3 + O(r^5)$；(2) 若 $\lambda$ 无共振且位于 \textbf{Poincar\'e 域}（$\{\lambda_j\}$ 凸包不含原点），则 $|m\cdot\lambda - \lambda_j|$ 远离零，形式级数收敛为局部解析线性化（Poincar\'e 线性化定理）；而在保守哈密顿系统等 \textbf{Siegel 域}情形（原点落入凸包内），即便无精确共振，分母 $|m\cdot\lambda - \lambda_j|$ 仍可任意趋近于零，须借助 Diophantine 条件与快速迭代控制小分母——这正是下文定理~\ref{thm:ch14-kam}（KAM 理论）的核心主题。
+
 % ============================================================================
 \section{光滑动力系统、符号动力学与混沌}\label{sec:ch14-chaos-kam}
 % ============================================================================
@@ -313,7 +420,7 @@
 \[
   h_{\mathrm{top}}(f) \coloneqq \lim_{\varepsilon \to 0^+} \limsup_{n \to \infty} \frac{1}{n} \ln s(n, \varepsilon).
 \]
-直观而言，拓扑熵量化了随时间流逝能分辨出的不同轨道数目的指数增长率：对移位映射有 $h_{\mathrm{top}}(\sigma|_{\Sigma_2}) = \ln 2$；对 Arnold 猫映射有 $h_{\mathrm{top}}(f_A) = \ln\lambda_+ = \chi_+ = \ln\frac{3+\sqrt{5}}{2}$——这也是 Pesin 熵公式（对光滑保测系统，测度熵等于正 Lyapunov 指数之和）的典型例子。
+直观而言，拓扑熵量化了随时间流逝能分辨出的不同轨道数目的指数增长率：对移位映射有 $h_{\mathrm{top}}(\sigma|_{\Sigma_2}) = \ln 2$；对 Arnold 猫映射有 $h_{\mathrm{top}}(f_A) = \ln\lambda_+ = \chi_+ = \ln\frac{3+\sqrt{5}}{2}$——这也是 Pesin 熵公式（对光滑保测系统，测度熵等于正 Lyapunov 指数之和；测度熵与变分原理详见第~19 章定义~\ref{def:ch19-ks-entropy} 与定理~\ref{thm:ch19-ks-smb-variational}）的典型例子。
 
 \subsection{保守哈密顿系统的 KAM 环面保持理论掠影}
 

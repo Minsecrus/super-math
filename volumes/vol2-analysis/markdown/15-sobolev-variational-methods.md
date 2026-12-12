@@ -86,7 +86,7 @@ $$
 > T : W^{1,p}(\Omega) \longrightarrow L^p(\partial\Omega), \qquad \|Tu\|_{L^p(\partial\Omega)} \le C\|u\|_{W^{1,p}(\Omega)},
 > $$
 >
->   满足：对一切 $u \in C(\overline{\Omega}) \cap W^{1,p}(\Omega)$ 有 $Tu = u|_{\partial\Omega}$，且其核恰为零边值空间 $\ker T = W_0^{1,p}(\Omega)$。当 $p = 2$ 时，像空间恰为分数阶 Sobolev 空间 $H^{1/2}(\partial\Omega)$（向边界限制损失半阶导数）。
+>   满足：对一切 $u \in C(\overline{\Omega}) \cap W^{1,p}(\Omega)$ 有 $Tu = u|_{\partial\Omega}$，且其核恰为零边值空间 $\ker T = W_0^{1,p}(\Omega)$。当 $p = 2$ 时，像空间恰为分数阶 Sobolev 空间 $H^{1/2}(\partial\Omega)$（向边界限制损失半阶导数，精确定义见第 15.2 节定义 15.10）。
 
 **证明.** 通过边界局部拉直与单位分解，核心可化归至半空间 $\mathbb{R}^n_+ = \{(x', x_n) \mid x' \in \mathbb{R}^{n-1},\, x_n > 0\}$。因 $C_c^\infty(\overline{\mathbb{R}^n_+})$ 在 $W^{1,p}(\mathbb{R}^n_+)$ 中稠密（借延拓与磨光），先对 $u \in C_c^\infty(\overline{\mathbb{R}^n_+})$ 沿法向由微积分基本定理估算：
   
@@ -263,13 +263,73 @@ $$
 >
 >   因此 $(u_k)$ 不可能含 $L^{p^*}$-强收敛子列（若强收敛于某 $u \in L^{p^*}$，由 $u_k \to 0$ 于 $L^1$ 知 $u = 0$，与范数恒正矛盾）。正是这种由伸缩不变性诱发的能量集中缺陷，引出了 Yamabe 问题与集中紧性理论。
 
+### 15.2.3 分数阶 Sobolev 空间 $H^s, W^{s,p}$ 与 Besov 空间 $B^s_{p,q}$
+
+整数阶 Sobolev 空间 $W^{k,p}$ 不足以精细刻画迹空间 $H^{1/2}(\partial\Omega)$、拟微分算子映射 $H^s \to H^{s-m}$（第 18 章）以及临界尺度非线性 PDE 与奇异 SPDE（第 17、21 章）所需的非整数正则性。结合第 9 章 Fourier 变换与第 10 章 Littlewood–Paley 频率分解，可将正则阶数 $s$ 延拓至全体实数。
+
+> [!NOTE] 定义 15.10（分数阶 Sobolev 空间、Sobolev–Slobodeckij 空间与 Besov 空间）
+> 沿用全卷统一的 Fourier 归一化约定 $\widehat{u}(\xi) = \int_{\mathbb{R}^n} u(x)e^{-2\pi i x\cdot\xi}\,\mathrm{d} x$ 与日本括号 $\langle\xi\rangle \coloneqq (1 + |\xi|^2)^{1/2}$。
+>
+> 1. **Bessel 势分数阶 Sobolev 空间**（$s \in \mathbb{R}$）：定义 Hilbert 空间
+>
+> $$
+> \begin{aligned}
+> H^s(\mathbb{R}^n) &\coloneqq \Bigl\{u \in \mathcal{S}'(\mathbb{R}^n) \;\Big|\; \|u\|_{H^s(\mathbb{R}^n)} < \infty\Bigr\}, \\
+>       \|u\|_{H^s(\mathbb{R}^n)} &\coloneqq \left(\int_{\mathbb{R}^n} \langle\xi\rangle^{2s} |\widehat{u}(\xi)|^2\,\mathrm{d}\xi\right)^{1/2}.
+> \end{aligned}
+> $$
+>
+>     借助 Bessel 势算子 $\langle D \rangle^s u \coloneqq \mathcal{F}^{-1}(\langle\xi\rangle^s \widehat{u})$，有 $\|u\|_{H^s} = \|\langle D \rangle^s u\|_{L^2}$，且对偶关系满足 $(H^s(\mathbb{R}^n))^* \cong H^{-s}(\mathbb{R}^n)$。当 $s = k \in \mathbb{N}_0$ 时，由 Plancherel 定理及 $\langle\xi\rangle^{2k} \asymp \sum_{|\alpha|\le k} (2\pi\xi)^{2\alpha}$ 知其与经典 $W^{k,2}(\mathbb{R}^n)$ 范数等价；当 $s \in (0, 1)$ 时等价于下方 $p = 2$ 的 Gagliardo 范数。
+> 2. **Sobolev–Slobodeckij 空间**（Sobolev–Slobodeckij space）：设 $\Omega \subseteq \mathbb{R}^n$ 为开集，$s = m + \sigma$（$m \in \mathbb{N}_0,\; \sigma \in (0, 1)$），$1 \le p < \infty$。定义 $\sigma$ 阶 **Gagliardo 半范数**（Gagliardo seminorm）
+>
+> $$
+> [v]_{W^{\sigma, p}(\Omega)} \coloneqq \left(\iint_{\Omega \times \Omega} \frac{|v(x) - v(y)|^p}{|x - y|^{n + \sigma p}}\,\mathrm{d} x\,\mathrm{d} y\right)^{1/p},
+> $$
+>
+>     并定义 $W^{s,p}(\Omega) \coloneqq \bigl\{u \in W^{m,p}(\Omega) \;\big|\; \forall |\alpha| = m,\; [D^\alpha u]_{W^{\sigma,p}(\Omega)} < \infty\bigr\}$，配范数
+>
+> $$
+> \|u\|_{W^{s,p}(\Omega)}^p \coloneqq \|u\|_{W^{m,p}(\Omega)}^p + \sum_{|\alpha| = m} [D^\alpha u]_{W^{\sigma,p}(\Omega)}^p.
+> $$
+>
+>     在有界 Lipschitz（或 $C^1$）边界 $\partial\Omega$ 上，借局部图卡拉直与光滑单位分解即可将 $W^{\sigma,p}(\mathbb{R}^{n-1})$ 移植为 $W^{\sigma,p}(\partial\Omega)$；特别地，对 $1 < p < \infty$，定理 15.5 的迹算子是满射有界线性算子 $T : W^{1,p}(\Omega) \twoheadrightarrow W^{1 - 1/p, p}(\partial\Omega)$（向余维 $1$ 边界限制恰好损失 $1/p$ 阶正则性，$p = 2$ 时即 $H^{1/2}(\partial\Omega)$）。
+> 3. **非齐次 Besov 空间**（Besov space）：承接第 10 章 Littlewood–Paley 频率分解与定义 10.11，取径向光滑截断 $\varphi \in C_c^\infty(\{|\xi| \le 2\})$（在 $|\xi| \le 1$ 上恒为 $1$），令 $\psi_j(\xi) \coloneqq \varphi(2^{-j}\xi) - \varphi(2^{-j+1}\xi)$（$j \ge 1$，支集于二进圆环 $2^{j-1} \le |\xi| \le 2^{j+1}$），记非齐次频率投影 $P_0 f \coloneqq \mathcal{F}^{-1}(\varphi\widehat{f})$ 与 $P_j f \coloneqq \mathcal{F}^{-1}(\psi_j\widehat{f})$（$j \ge 1$），满足 $f = \sum_{j=0}^\infty P_j f$ 于 $\mathcal{S}'(\mathbb{R}^n)$。对 $s \in \mathbb{R}$ 与 $1 \le p, q \le \infty$，定义
+>
+> $$
+> \begin{aligned}
+> B^s_{p,q}(\mathbb{R}^n) &\coloneqq \bigl\{f \in \mathcal{S}'(\mathbb{R}^n) \;\big|\; \|f\|_{B^s_{p,q}} < \infty\bigr\}, \\
+>       \|f\|_{B^s_{p,q}} &\coloneqq \Bigl\|\bigl(2^{js}\|P_j f\|_{L^p(\mathbb{R}^n)}\bigr)_{j=0}^\infty\Bigr\|_{\ell^q(\mathbb{N}_0)}.
+> \end{aligned}
+> $$
+
+Besov 空间族 $B^s_{p,q}(\mathbb{R}^n)$ 在统一标尺下囊括了现代分析中绝大多数正则函数空间（不同的光滑二进分解给出等价 Banach 范数）：
+
+- $B^s_{2,2}(\mathbb{R}^n) = H^s(\mathbb{R}^n)$（$\forall s \in \mathbb{R}$，直接由 Plancherel 恒等式与 $\sum_j 2^{2js}\psi_j(\xi)^2 \asymp \langle\xi\rangle^{2s}$ 得出）；
+- $B^s_{p,p}(\mathbb{R}^n) = W^{s,p}(\mathbb{R}^n)$（当 $s \in (0, \infty) \setminus \mathbb{N}$ 且 $1 \le p < \infty$）；
+- $B^s_{\infty,\infty}(\mathbb{R}^n) = C^{\lfloor s\rfloor, s - \lfloor s\rfloor}(\mathbb{R}^n)$（当 $s > 0$ 非整数时恰为 Hölder 空间；当 $s \in \mathbb{N}$ 时为严格包含 $C^s$ 的 Zygmund 空间 $\mathcal{C}^s_*$；当 $s < 0$ 时定义负阶 Hölder–Besov 分布空间 $\mathcal{C}^s$，直接用于第 21 章奇异 SPDE 的白噪声正则性度量）。
+
+> [!IMPORTANT] 定理 15.11（分数阶 Sobolev 与 Besov 嵌入定理）
+> 1. **Besov 标度嵌入**：设 $1 \le p_1 \le p_2 \le \infty$、$1 \le q_1 \le q_2 \le \infty$、$s_1, s_2 \in \mathbb{R}$ 满足标度等式 $s_1 - \frac{n}{p_1} = s_2 - \frac{n}{p_2}$。则存在连续嵌入 $B^{s_1}_{p_1, q_1}(\mathbb{R}^n) \hookrightarrow B^{s_2}_{p_2, q_2}(\mathbb{R}^n)$。特别地，若 $s > \frac{n}{p}$（或临界情形 $s = \frac{n}{p}$ 且 $q = 1$），则 $B^s_{p,q}(\mathbb{R}^n) \hookrightarrow C_b(\mathbb{R}^n) \subset L^\infty(\mathbb{R}^n)$；若 $s - \frac{n}{p} = \gamma \in (0, 1)$，则 $B^s_{p,q}(\mathbb{R}^n) \hookrightarrow C^{0,\gamma}(\mathbb{R}^n)$。
+> 2. **分数阶 Sobolev 嵌入**：对 $H^s(\mathbb{R}^n)$，若 $0 < s < \frac{n}{2}$，则 $H^s(\mathbb{R}^n) \hookrightarrow L^{p_s}(\mathbb{R}^n)$（其中 $\frac{1}{p_s} = \frac{1}{2} - \frac{s}{n}$）；若 $s > \frac{n}{2} + k$（$k \in \mathbb{N}_0$），则 $H^s(\mathbb{R}^n) \hookrightarrow C_0^k(\mathbb{R}^n)$。对 $W^{s,p}(\mathbb{R}^n)$（$s \in (0, 1),\; 1 \le p < \infty$），当 $sp < n$ 时有 $W^{s,p}(\mathbb{R}^n) \hookrightarrow L^{\frac{np}{n-sp}}(\mathbb{R}^n)$，当 $sp > n$ 时有 $W^{s,p}(\mathbb{R}^n) \hookrightarrow C^{0, s - n/p}(\mathbb{R}^n)$。在有界 Lipschitz 域 $\Omega$ 上，对一切 $s_1 > s_2$ 均有紧嵌入 $H^{s_1}(\Omega) \subset\subset H^{s_2}(\Omega)$。
+
+**核心证明（Bernstein 频率缩放与 Fourier 绝对可积）.** **(1)** 沿用第 10 章的 **Bernstein 不等式**：因 $\widehat{P_j f}$ 支集在 $|\xi| \lesssim 2^j$，对每个 $j \ge 0$ 与 $p_1 \le p_2$ 均有 $\|P_j f\|_{L^{p_2}} \lesssim 2^{jn(\frac{1}{p_1} - \frac{1}{p_2})}\|P_j f\|_{L^{p_1}}$。两边同乘 $2^{j s_2}$ 并利用 $s_2 + n(\frac{1}{p_1} - \frac{1}{p_2}) = s_1$，即得 $2^{j s_2}\|P_j f\|_{L^{p_2}} \lesssim 2^{j s_1}\|P_j f\|_{L^{p_1}}$。再由序列空间单调嵌入 $\ell^{q_1}(\mathbb{N}_0) \hookrightarrow \ell^{q_2}(\mathbb{N}_0)$（$q_1 \le q_2$），立刻得到 $\|f\|_{B^{s_2}_{p_2, q_2}} \lesssim \|f\|_{B^{s_1}_{p_1, q_1}}$。当 $s > \frac{n}{p}$ 时取 $p_2 = \infty,\; s_2 = s - \frac{n}{p} > 0$，由 Hölder 不等式知 $\sum_{j=0}^\infty \|P_j f\|_{L^\infty} \lesssim \|f\|_{B^{s_2}_{\infty, q}} \lesssim \|f\|_{B^s_{p,q}}$；因每个 $P_j f \in C^\infty \cap C_b$，级数 $\sum_j P_j f$ 一致收敛于有界连续函数（临界 $s = n/p,\; q = 1$ 直接给 $\sum_j \|P_j f\|_{L^\infty} \lesssim \|f\|_{B^{n/p}_{p,1}}$）。当 $s - \frac{n}{p} = \gamma \in (0, 1)$ 时，上述嵌入直接给出 $B^s_{p,q} \hookrightarrow B^\gamma_{\infty,\infty} = C^{0,\gamma}$。
+
+  **(2)** 证 $H^s(\mathbb{R}^n) \hookrightarrow C_0^k(\mathbb{R}^n)$（$s > \frac{n}{2} + k$）：对任意 $|\alpha| \le k$，由 Cauchy–Schwarz 不等式，
+  
+$$
+\int_{\mathbb{R}^n} |\xi^\alpha \widehat{u}(\xi)|\,\mathrm{d}\xi
+    \le \left(\int_{\mathbb{R}^n} \langle\xi\rangle^{2(k-s)}\,\mathrm{d}\xi\right)^{1/2} \|u\|_{H^s(\mathbb{R}^n)} < \infty
+$$
+
+  （因 $2(s - k) > n$ 保证极坐标积分收敛）。于是 $\xi^\alpha \widehat{u} \in L^1(\mathbb{R}^n)$，由第 9 章 Fourier 逆转与 Riemann–Lebesgue 引理，立得 $D^\alpha u \in C_0(\mathbb{R}^n)$ 且 $\|u\|_{C^k} \le C_{n,s}\|u\|_{H^s}$。对于次临界情形 $0 < s < \frac{n}{2}$，将 $u = \mathcal{F}^{-1}(\langle\xi\rangle^{-s}\,\langle\xi\rangle^s\widehat{u})$ 写为 Bessel 核 $G_s$（满足 $0 < G_s(x) \lesssim |x|^{-(n-s)}$ 近原点且指数衰减于无穷远）与 $L^2$ 函数的卷积，套用第 6 章 Hardy–Littlewood–Sobolev 分数阶积分不等式（定理 6.17，亦用于第 17 章 Strichartz 估计；或直接由 $H^s = B^s_{2,2} \hookrightarrow B^0_{p_s, 2} \hookrightarrow L^{p_s}$，因 $p_s > 2$ 时 Littlewood–Paley 定理给出 $B^0_{p_s,2} \hookrightarrow L^{p_s}$）即证 $H^s \hookrightarrow L^{p_s}$。 $\blacksquare$
+
 ## 15.3 现代变分法：直接法、Euler–Lagrange 与山路引理
 
 ### 15.3.1 变分直接法与凸积分泛函
 
 在无穷维空间中，闭有界集不再强紧，但第 11 章自反 Banach 空间的**弱紧性**提供了变分极小化的基本工具：
 
-> [!IMPORTANT] 定理 15.10（变分直接法存在性定理）
+> [!IMPORTANT] 定理 15.12（变分直接法存在性定理）
 > 设 $X$ 为自反 Banach 空间，$M \subseteq X$ 为非空弱序列闭子集（例如任意闭凸子集，由第 11 章 Mazur 引理保证）。设泛函 $J : M \to (-\infty, +\infty]$ 真（不恒为 $+\infty$）且满足：
 >
 > 1. **强制性**（coercivity）：当 $u \in M$ 且 $\|u\|_X \to \infty$ 时，$J(u) \to +\infty$；
@@ -281,7 +341,7 @@ $$
 >
 >   则 $J$ 在 $M$ 上有下界且至少在某一点 $u^* \in M$ 处取达全局最小值 $J(u^*) = \inf_{u \in M} J(u)$。
 
-**证明.** 令 $m \coloneqq \inf_{u \in M} J(u) < +\infty$，取极小化序列 $(u_k) \subset M$ 使 $J(u_k) \to m$。因为 $J(u_k)$ 上方有界，由强制性 (1) 知 $(u_k)$ 在 $X$ 中必有界。因 $X$ 自反，由第 11 章 Eberlein–Šmulian / Banach–Alaoglu 定理，可抽出弱收敛子列 $u_{k_j} \rightharpoonup u^*$。由 $M$ 弱序列闭知 $u^* \in M$。最后应用弱序列下半连续性 (2)：
+**证明.** 令 $m \coloneqq \inf_{u \in M} J(u) < +\infty$，取极小化序列 $(u_k) \subset M$ 使 $J(u_k) \to m$。因为 $J(u_k)$ 上方有界，由强制性 (1) 知 $(u_k)$ 在 $X$ 中必有界。因 $X$ 自反，由第 11 章 Eberlein–Šmulian 定理（定理 11.15）与 Kakutani 自反弱紧定理（定理 11.14），可抽出弱收敛子列 $u_{k_j} \rightharpoonup u^*$。由 $M$ 弱序列闭知 $u^* \in M$。最后应用弱序列下半连续性 (2)：
   
 $$
 m \le J(u^*) \le \liminf_{j \to \infty} J(u_{k_j}) = m,
@@ -300,7 +360,7 @@ $$
 >
 >   构造周期 $1/k$、斜率恒为 $\pm 1$、振幅 $\frac{1}{2k}$ 的三角锯齿列 $u_k \in W_0^{1,4}(0,1)$。因几乎处处 $|u_k'| = 1$，首项恒为零，故 $J(u_k) = \frac{1}{2}\int_0^1 u_k^2\,\mathrm{d} x = \frac{1}{24 k^2} \to 0$。然而 $u_k \to 0$ 一致收敛（且在 $W_0^{1,4}$ 弱收敛于 $0$），却有 $J(0) = \frac{1}{2} > 0 = \lim J(u_k)$。并且 $J(u) = 0$ 要求同时 $u \equiv 0$ 与 $|u'| \equiv 1$ 几乎处处成立，这是不可能的。失败根源在于 $p \mapsto (p^2-1)^2$ 非凸，破坏了弱下半连续性。
 
-#### 例 15.11（Dirichlet 能量泛函与弱 Euler–Lagrange 方程）
+#### 例 15.13（Dirichlet 能量泛函与弱 Euler–Lagrange 方程）
 
   设 $\Omega \subset \mathbb{R}^n$ 有界开，$f \in L^2(\Omega)$。在 Hilbert 空间 $H_0^1(\Omega)$（赋等价梯度范数 $\|\nabla u\|_{L^2}$）上考察 Dirichlet 能量
   
@@ -308,7 +368,7 @@ $$
 J(u) \coloneqq \frac{1}{2}\int_\Omega |\nabla u|^2\,\mathrm{d} x - \int_\Omega f u\,\mathrm{d} x.
 $$
 
-  由 Poincaré 不等式与 Young 不等式，$J(u) \ge \frac{1}{2}\|\nabla u\|_2^2 - C_P\|f\|_2\|\nabla u\|_2 \ge \frac{1}{4}\|\nabla u\|_2^2 - C_P^2\|f\|_2^2$，强制成立；且 $J$ 严格凸、连续，故由定理 15.10 存在**唯一**极小元 $u^* \in H_0^1(\Omega)$。对任意 $v \in H_0^1(\Omega)$ 考察标量函数 $g(\varepsilon) = J(u^* + \varepsilon v)$ 在 $\varepsilon = 0$ 的驻点条件 $g'(0) = 0$，即得弱 **Euler–Lagrange 方程**（Poisson 方程 $-\Delta u = f$ 的弱形式）：
+  由 Poincaré 不等式与 Young 不等式，$J(u) \ge \frac{1}{2}\|\nabla u\|_2^2 - C_P\|f\|_2\|\nabla u\|_2 \ge \frac{1}{4}\|\nabla u\|_2^2 - C_P^2\|f\|_2^2$，强制成立；且 $J$ 严格凸、连续，故由定理 15.12 存在**唯一**极小元 $u^* \in H_0^1(\Omega)$。对任意 $v \in H_0^1(\Omega)$ 考察标量函数 $g(\varepsilon) = J(u^* + \varepsilon v)$ 在 $\varepsilon = 0$ 的驻点条件 $g'(0) = 0$，即得弱 **Euler–Lagrange 方程**（Poisson 方程 $-\Delta u = f$ 的弱形式）：
   
 $$
 \int_\Omega \nabla u^* \cdot \nabla v\,\mathrm{d} x = \int_\Omega f v\,\mathrm{d} x, \qquad \forall v \in H_0^1(\Omega).
@@ -324,10 +384,10 @@ $$
 
 沿射线 $t u$（$u \neq 0$）满足 $J(t u) = \frac{t^2}{2}\|\nabla u\|_2^2 - \frac{t^q}{q}\|u\|_q^q \to -\infty$（$t \to +\infty$），**下方无界**，变分直接法不再适用。此时非平凡解不再是极小元，而是连接局部极小点 $u=0$ 与负值区域 $J(e) \le 0$ 之间极小极大路径上的**鞍点（山路临界点）**。
 
-> [!NOTE] 定义 15.12（Palais–Smale 紧性条件）
+> [!NOTE] 定义 15.14（Palais–Smale 紧性条件）
 > 设 $X$ 为 Banach 空间，$J \in C^1(X, \mathbb{R})$，$c \in \mathbb{R}$。称 $J$ 在水平 $c$ 处满足 **Palais–Smale 条件**（简记 $(\mathrm{PS})_c$），若任意满足 $J(u_k) \to c$ 且 $\|J'(u_k)\|_{X^*} \to 0$ 的序列 $(u_k) \subset X$（称为 $(\mathrm{PS})_c$ 序列）均存在**强收敛**子列。
 
-> [!IMPORTANT] 定理 15.13（Ambrosetti–Rabinowitz 山路引理（Mountain Pass Theorem））
+> [!IMPORTANT] 定理 15.15（Ambrosetti–Rabinowitz 山路引理（Mountain Pass Theorem））
 > 设 $X$ 为 Banach 空间，$J \in C^1(X, \mathbb{R})$ 满足 $J(0) = 0$，且具有如下**山路几何**：
 >
 > 1. 存在半径 $r > 0$ 与高度 $\alpha > 0$，使球面上恒有 $J(u) \ge \alpha$（$\forall \|u\|_X = r$）；
@@ -349,7 +409,7 @@ $$
 
 与 $c = \inf_{\gamma \in \Gamma}\max J(\gamma)$ 矛盾。故 $c$ 必为临界值。
 
-#### 例 15.14（超线性次临界椭圆方程的非平凡弱解）
+#### 例 15.16（超线性次临界椭圆方程的非平凡弱解）
 
   设 $\Omega \subset \mathbb{R}^n$（$n \ge 3$）有界开，$2 < q < 2^* = \frac{2n}{n-2}$。考察 $H_0^1(\Omega)$ 上的 $C^1$ 泛函 $J(u) = \frac{1}{2}\int_\Omega |\nabla u|^2\,\mathrm{d} x - \frac{1}{q}\int_\Omega |u|^q\,\mathrm{d} x$。
   
@@ -364,7 +424,119 @@ $$
 
     因 $q > 2$，立证 $(u_k)$ 在 $H_0^1(\Omega)$ 中有界。抽弱收敛子列 $u_{k_j} \rightharpoonup u^*$；因为 $q < 2^*$ 严格次临界，**Rellich–Kondrachov 紧嵌入**（定理 15.9）立即给出强收敛 $u_{k_j} \to u^*$ 于 $L^q(\Omega)$。从而 $\langle |u_{k_j}|^{q-2}u_{k_j}, u_{k_j} - u^* \rangle \to 0$，代回 $J'(u_{k_j})[u_{k_j} - u^*] \to 0$ 迫使 $\|\nabla u_{k_j}\|_2^2 \to \|\nabla u^*\|_2^2$，即 $u_{k_j} \to u^*$ 强收敛于 $H_0^1(\Omega)$。
 
-  由定理 15.13，方程 $-\Delta u = |u|^{q-2}u$ 必存在非零弱解 $u^* \in H_0^1(\Omega)$。（若取临界指数 $q = 2^*$，集中现象破坏 $(\mathrm{PS})_c$ 条件；在星形区域上由 Pohozaev 恒等式甚至不存在正弱解。）
+  由定理 15.15，方程 $-\Delta u = |u|^{q-2}u$ 必存在非零弱解 $u^* \in H_0^1(\Omega)$。（若取临界指数 $q = 2^*$，集中现象破坏 $(\mathrm{PS})_c$ 条件；在星形区域上由 Pohozaev 恒等式甚至不存在正弱解。）
+
+### 15.3.3 现代变分收敛：$\Gamma$-收敛、周期均匀化与补偿紧性
+
+当能量泛函族 $\{F_\varepsilon\}_{\varepsilon > 0}$ 随微观尺度参数 $\varepsilon \to 0^+$ 演化（例如相变界面厚度趋零、复合材料微结构加密），逐点极限往往无法正确预测极小元的渐近极限。De Giorgi 提出的 **$\Gamma$-收敛**与 Murat–Tartar 的**补偿紧性**为此提供了精确的现代变分分析框架。
+
+> [!NOTE] 定义 15.17（$\Gamma$-收敛（$\Gamma$-Convergence））
+> 设 $(X, d)$ 为度量空间，$F_\varepsilon, F : X \to [-\infty, +\infty]$ 为泛函族。称 $F_\varepsilon$ 当 $\varepsilon \to 0^+$ 时**$\Gamma$-收敛**于 $F$（记作 $F_\varepsilon \xrightarrow{\Gamma} F$），若对每个 $u \in X$ 同时满足：
+>
+> 1. **$\liminf$ 不等式**：对任意收敛序列 $u_\varepsilon \to u$ 于 $(X, d)$，均有 $F(u) \le \liminf_{\varepsilon \to 0^+} F_\varepsilon(u_\varepsilon)$；
+> 2. **恢复序列**（recovery sequence）：存在序列 $\bar{u}_\varepsilon \to u$ 于 $(X, d)$，使得 $\limsup_{\varepsilon \to 0^+} F_\varepsilon(\bar{u}_\varepsilon) \le F(u)$。
+>
+>   进一步，称族 $\{F_\varepsilon\}$ 是**等强制的**（equi-coercive），若对任意 $t \in \mathbb{R}$ 均存在紧子集 $K_t \subseteq X$，使得对一切 $\varepsilon > 0$ 有 $\{u \in X \mid F_\varepsilon(u) \le t\} \subseteq K_t$。
+
+> [!IMPORTANT] 定理 15.18（$\Gamma$-收敛基本定理）
+> 设 $F_\varepsilon \xrightarrow{\Gamma} F$ 于 $(X, d)$ 且 $\{F_\varepsilon\}$ 等强制。则：
+>
+> 1. 极限泛函 $F$ 在 $X$ 上必取达最小值，且极小值收敛：
+>
+> $$
+> \min_{u \in X} F(u) = \lim_{\varepsilon \to 0^+} \inf_{u \in X} F_\varepsilon(u);
+> $$
+> 2. 若序列 $(u_\varepsilon)$ 满足近似极小性 $\lim_{\varepsilon\to 0^+}\bigl(F_\varepsilon(u_\varepsilon) - \inf_X F_\varepsilon\bigr) = 0$，则 $(u_\varepsilon)$ 相对紧，且其任意聚点 $u^*$ 必为 $F$ 的全局极小元。
+
+**证明.** 若 $\liminf_{\varepsilon\to 0^+} \inf_X F_\varepsilon = +\infty$，则由恢复序列立知 $F \equiv +\infty$，结论平凡。否则取近似极小列 $(u_\varepsilon)$ 及子列 $\varepsilon_k \to 0^+$ 使 $F_{\varepsilon_k}(u_{\varepsilon_k}) \to \liminf_{\varepsilon\to 0^+} \inf_X F_\varepsilon < +\infty$。由等强制性，$(u_{\varepsilon_k})$ 落入某紧集 $K_t$，故可抽子列（仍记为 $u_{\varepsilon_k}$）收敛于某 $u^* \in X$。结合 $\liminf$ 不等式得
+  
+$$
+\begin{aligned}
+\inf_{X} F &\le F(u^*) \le \liminf_{k \to \infty} F_{\varepsilon_k}(u_{\varepsilon_k}) \\
+    &= \liminf_{\varepsilon \to 0^+} \inf_{X} F_\varepsilon.
+\end{aligned}
+$$
+
+  反之，对任意 $v \in X$，取恢复序列 $\bar{v}_\varepsilon \to v$，则 $\limsup_{\varepsilon\to 0^+} \inf_X F_\varepsilon \le \limsup_{\varepsilon\to 0^+} F_\varepsilon(\bar{v}_\varepsilon) \le F(v)$；对 $v \in X$ 取下确界得 $\limsup_{\varepsilon\to 0^+} \inf_X F_\varepsilon \le \inf_X F$。串联两端不等式即证 $\lim_{\varepsilon\to 0^+} \inf_X F_\varepsilon = \inf_X F = F(u^*)$，且 $(u_\varepsilon)$ 的任意聚点均必使 $F$ 达到最小值。 $\blacksquare$
+
+#### 例 15.19（Modica–Mortola 相变泛函与界面周长极限）
+
+  设 $\Omega \subset \mathbb{R}^n$ 为有界 Lipschitz 开域，双井势 $W(s) \coloneqq (1 - s^2)^2$。在 $X = L^1(\Omega)$ 上定义 Cahn–Hilliard 型扩散界面能量
+  
+$$
+F_\varepsilon(u) \coloneqq
+    \begin{cases}
+      \displaystyle\int_\Omega \left(\varepsilon |\nabla u|^2 + \frac{1}{\varepsilon}W(u)\right)\mathrm{d} x, & u \in H^1(\Omega), \\
+      +\infty, & u \in L^1(\Omega) \setminus H^1(\Omega).
+    \end{cases}
+$$
+
+  当 $\varepsilon \to 0^+$ 时，强势能惩罚迫使 $u_\varepsilon$ 几乎处处趋向两相极小值 $\pm 1$，而梯度项 $\varepsilon|\nabla u|^2$ 在厚度 $O(\varepsilon)$ 的过渡层中与之平衡。由算术–几何均值不等式，令原函数 $\Phi(t) \coloneqq 2\int_0^t \sqrt{W(s)}\,\mathrm{d} s$，恒有
+  
+$$
+\varepsilon|\nabla u|^2 + \frac{1}{\varepsilon}W(u) \ge 2\sqrt{W(u)}\,|\nabla u| = \bigl|\nabla(\Phi \circ u)\bigr|,
+$$
+
+  等号沿一维最优过渡剖面 $\varepsilon u' = \sqrt{W(u)}$（即 $u_\varepsilon(s) = \tanh(s/\varepsilon)$）取达。借由第 5 章 $\mathrm{BV}$ 空间与 Caccioppoli 有限周长集理论（以及 $\mathrm{BV}(\Omega) \subset\subset L^1(\Omega)$ 紧性），**Modica–Mortola 定理**证明 $F_\varepsilon$ 在 $L^1(\Omega)$ 中等强制且 $\Gamma$-收敛于锐界面周长泛函：
+  
+$$
+F(u) =
+    \begin{cases}
+      c_W\, P\bigl(\{u = 1\}; \Omega\bigr), & u \in \mathrm{BV}(\Omega; \{-1, 1\}), \\
+      +\infty, & \text{其他},
+    \end{cases}
+$$
+
+  其中表面张力常数 $c_W \coloneqq \Phi(1) - \Phi(-1) = 2\int_{-1}^{1} \sqrt{W(s)}\,\mathrm{d} s = \frac{8}{3}$。从而体积约束下的相变极小元在极限下自动演化为等周极小曲面。
+
+**周期均匀化与有效张量**（Periodic Homogenization）。考察含微观周期振荡系数的能量泛函 $F_\varepsilon(u) \coloneqq \int_\Omega A(x/\varepsilon)\nabla u \cdot \nabla u\,\mathrm{d} x$（$u \in H_0^1(\Omega)$）及对应散度型方程 $-\nabla\cdot(A(x/\varepsilon)\nabla u_\varepsilon) = f$，其中 $A \in L^\infty(\mathbb{R}^n; M_n^{\mathrm{sym}})$ 关于单位晶胞 $Y = [0, 1)^n$ 周期且一致椭圆（$\theta I \preceq A(y) \preceq \Lambda I$）。因 $A(x/\varepsilon)$ 仅弱$^*$ 收敛于均值 $\overline{\int}_Y A(y)\,\mathrm{d} y$，乘积 $A(x/\varepsilon)\nabla u_\varepsilon$ 的极限*并不*等于均值乘以 $\nabla u_0$。正确极限由如下**单胞问题**（cell problem）决定：对每个宏观梯度 $\xi \in \mathbb{R}^n$，在周期 Sobolev 空间 $H^1_{\mathrm{per}}(Y)$ 中存在唯一零均值校正函数 $w_\xi$ 求解
+
+$$
+-\nabla_y \cdot \Bigl(A(y)\bigl(\xi + \nabla_y w_\xi(y)\bigr)\Bigr) = 0 \qquad \text{于 } Y.
+$$
+
+由此定义对称正定**有效（均匀化）张量**（effective tensor）$A_{\mathrm{hom}}$：
+
+$$
+\begin{aligned}
+A_{\mathrm{hom}}\xi \cdot \xi
+  &\coloneqq \inf_{w \in H^1_{\mathrm{per}}(Y)} \int_Y A(y)\bigl(\xi + \nabla_y w\bigr)\cdot\bigl(\xi + \nabla_y w\bigr)\,\mathrm{d} y \\
+  &= \int_Y A(y)\bigl(\xi + \nabla_y w_\xi(y)\bigr)\cdot \xi\,\mathrm{d} y.
+\end{aligned}
+$$
+
+当 $\varepsilon \to 0^+$ 时，$F_\varepsilon$ 在 $L^2(\Omega)$ 中 $\Gamma$-收敛于均匀化泛函 $F_{\mathrm{hom}}(u) = \int_\Omega A_{\mathrm{hom}}\nabla u \cdot \nabla u\,\mathrm{d} x$，且解列满足弱收敛 $u_\varepsilon \rightharpoonup u_0$ 于 $H_0^1(\Omega)$，其中 $u_0$ 满足均匀化方程 $-\nabla\cdot(A_{\mathrm{hom}}\nabla u_0) = f$。特别地，在一维情形可直接积分单胞问题得 $A_{\mathrm{hom}} = \bigl(\int_0^1 a(y)^{-1}\,\mathrm{d} y\bigr)^{-1}$，恰为系数的**调和平均**（严格小于算术平均 $\int_0^1 a(y)\,\mathrm{d} y$，反映层状复合介质串联导热的物理规律）。
+
+周期均匀化与一般非线性 PDE 中“弱收敛序列乘积何时保持极限”的根本判准，由 Murat 与 Tartar 的**补偿紧性**（compensated compactness）给出：
+
+> [!IMPORTANT] 定理 15.20（Murat–Tartar $\operatorname{div}$–$\operatorname{curl}$ 补偿紧性引理）
+> 设 $\Omega \subseteq \mathbb{R}^n$ 为开集，向量场列 $u_k \rightharpoonup u$ 与 $v_k \rightharpoonup v$ 均在 $L^2(\Omega; \mathbb{R}^n)$ 中弱收敛。记反对称旋度张量 $(\operatorname{curl} v_k)_{ij} \coloneqq \partial_i v_k^j - \partial_j v_k^i$。若散度列 $\{\operatorname{div} u_k\}$ 在 $H^{-1}_{\mathrm{loc}}(\Omega)$ 中相对紧，且旋度列 $\{\operatorname{curl} v_k\}$ 在 $H^{-1}_{\mathrm{loc}}(\Omega; \mathbb{R}^{n\times n})$ 中相对紧（例如二者在 $L^2_{\mathrm{loc}}$ 中有界，由 Rellich–Kondrachov 紧嵌入即自动满足），则标量内积在分布意义下收敛：
+>
+> $$
+> u_k \cdot v_k \longrightarrow u \cdot v \qquad \text{于 } \mathcal{D}'(\Omega),
+> $$
+>
+>   即对一切 $\varphi \in C_c^\infty(\Omega)$ 均有 $\int_\Omega (u_k \cdot v_k)\varphi\,\mathrm{d} x \to \int_\Omega (u \cdot v)\varphi\,\mathrm{d} x$。
+
+**频域正交抵消核心证明.** 先取差值令 $u = v = 0$。任取 $\varphi \in C_c^\infty(\Omega)$ 及截断 $\chi \in C_c^\infty(\Omega)$ 使 $\chi \equiv 1$ 于 $\operatorname{supp}\varphi$，置 $\tilde{u}_k \coloneqq \chi u_k$、$\tilde{v}_k \coloneqq \varphi v_k$（零延拓至 $\mathbb{R}^n$），则 $\tilde{u}_k \rightharpoonup 0$、$\tilde{v}_k \rightharpoonup 0$ 于 $L^2(\mathbb{R}^n; \mathbb{R}^n)$，且由乘积法则知 $\operatorname{div}\tilde{u}_k \to 0$、$\operatorname{curl}\tilde{v}_k \to 0$ 强收敛于 $H^{-1}(\mathbb{R}^n)$（因弱收敛零在紧集下必强收敛于零）。由 Plancherel 定理，$\int_\Omega (u_k \cdot v_k)\varphi\,\mathrm{d} x = \int_{\mathbb{R}^n} \widehat{\tilde{u}}_k(\xi)\cdot\overline{\widehat{\tilde{v}}_k(\xi)}\,\mathrm{d}\xi$。对每个 $\xi \neq 0$，记单位方向 $\omega = \xi / |\xi|$，将 $\widehat{\tilde{u}}_k(\xi)$ 分解为沿 $\omega$ 的纵波与垂直于 $\omega$ 的横波：
+  
+$$
+\widehat{\tilde{u}}_k(\xi) = (\widehat{\tilde{u}}_k\cdot\omega)\,\omega + \bigl(\widehat{\tilde{u}}_k - (\widehat{\tilde{u}}_k\cdot\omega)\,\omega\bigr),
+$$
+
+  于是内积分解为
+  
+$$
+\begin{aligned}
+\widehat{\tilde{u}}_k\cdot\overline{\widehat{\tilde{v}}_k}
+    &= (\widehat{\tilde{u}}_k\cdot\omega)\,(\omega\cdot\overline{\widehat{\tilde{v}}_k}) \\
+    &\quad + \sum_{i,j=1}^n \widehat{\tilde{u}}_k^i \bigl(\delta_{ij} - \omega_i\omega_j\bigr)\overline{\widehat{\tilde{v}}_k^j}.
+\end{aligned}
+$$
+
+  在高频区 $|\xi| \ge 1$ 上，纵波分量 $|\widehat{\tilde{u}}_k\cdot\omega| = (2\pi|\xi|)^{-1}|\widehat{\operatorname{div}\tilde{u}}_k(\xi)| \lesssim \langle\xi\rangle^{-1}|\widehat{\operatorname{div}\tilde{u}}_k(\xi)|$ 受 $H^{-1}$ 强收敛控制；而横波内积利用恒等式 $\sum_j (\delta_{ij} - \omega_i\omega_j)\widehat{\tilde{v}}_k^j = \sum_j \omega_j(\omega_j \widehat{\tilde{v}}_k^i - \omega_i \widehat{\tilde{v}}_k^j) = (2\pi i|\xi|)^{-1}\sum_j \omega_j (\widehat{\operatorname{curl}\tilde{v}}_k)_{ji}$ 受 $\operatorname{curl}\tilde{v}_k \to 0$ 于 $H^{-1}$ 控制；低频球 $|\xi| \le 1$ 上因 $\tilde{u}_k, \tilde{v}_k$ 紧支且弱收敛于 $0$，其 Fourier 变换逐点趋零且一致有界，由控制收敛定理积分趋于 $0$。综合高、低频即证 $\int_\Omega (u_k \cdot v_k)\varphi\,\mathrm{d} x \to 0$。 $\blacksquare$
+
+在向量值变分问题 $J(u) = \int_\Omega L(\nabla u)\,\mathrm{d} x$（$u : \Omega \subset \mathbb{R}^n \to \mathbb{R}^m$，如非线性超弹性力学）中，对梯度矩阵 $A \in M_{m \times n}(\mathbb{R})$ 要求普通凸性过于严苛（甚至与刚体旋转不变性冲突）。**Morrey 拟凸性**（quasiconvexity）给出了 $W^{1,p}$ 弱序列下半连续性的精确充要条件：对任意矩阵 $A \in M_{m \times n}$ 与任意 $\varphi \in C_c^\infty(Q; \mathbb{R}^m)$（$Q = (0, 1)^n$），均满足 $\int_Q L(A + \nabla\varphi(x))\,\mathrm{d} x \ge L(A)$。实操中更有力的充分条件是 Ball 提出的**多凸性**（polyconvexity），即 $L(A)$ 可表为 $A$ 的全部各阶子式（特别包含行列式 $\det A$）的凸函数——各阶 Jacobian 子式之所以在弱收敛下保持连续（零拉格朗日量），其分析根源恰在于 $\operatorname{div}$–$\operatorname{curl}$ 补偿紧性结构（定理 15.20）。
 
 ## 15.4 数值镜像：变分极小元与双井势山路鞍点搜索
 
@@ -467,7 +639,7 @@ $$
 J(u) \coloneqq \frac{1}{p}\int_\Omega |\nabla u|^p\,\mathrm{d} x - \int_\Omega f u\,\mathrm{d} x, \qquad u \in W_0^{1,p}(\Omega).
 $$
 
-    利用定理 15.10 与 Poincaré 不等式证明 $J$ 在 $W_0^{1,p}(\Omega)$ 上存在唯一极小元 $u^*$，并推导其弱 Euler–Lagrange 方程（即 $p$-Laplace 方程 $-\nabla\cdot(|\nabla u|^{p-2}\nabla u) = f$ 的弱形式）。
+    利用定理 15.12 与 Poincaré 不等式证明 $J$ 在 $W_0^{1,p}(\Omega)$ 上存在唯一极小元 $u^*$，并推导其弱 Euler–Lagrange 方程（即 $p$-Laplace 方程 $-\nabla\cdot(|\nabla u|^{p-2}\nabla u) = f$ 的弱形式）。
 5. **15.5** **[挑战]**
     （**一维最佳 Gagliardo–Nirenberg 乘性插值不等式**）证明对一切 $u \in H^1(\mathbb{R})$ 均有精确估计
     

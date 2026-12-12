@@ -7,7 +7,7 @@
 >
 > 1. **静力学与对偶性**：将非凸的 Monge 映射问题松弛为无穷维线性规划（Kantorovich 耦合），以 $c$-循环单调性与 Brenier 定理刻画最优映射，并在 $1$ 维给出分位数单调重排的闭式解；
 > 2. **动力学与流形几何**：在 Wasserstein 空间 $\mathcal{P}_2({\mathbb{R}}^d)$ 上引入位移插值、Benamou–Brenier 流体力学表述与 Otto 黎曼演算，使 Fokker–Planck 扩散方程显露为相对熵的 Wasserstein 梯度流；
-> 3. **可计算性与生成动力学**：借助熵正则化与对数域 Sinkhorn 迭代实现高维大规模传输的线性收敛（并以去偏 Sinkhorn 散度消除熵偏差），最终将概率测度搬运推进至时间反演 SDE、概率流 ODE、条件流匹配（CFM）与 Schrödinger 桥。
+> 3. **可计算性与生成动力学**：借助熵正则化与对数域 Sinkhorn 迭代实现高维大规模传输的线性收敛（并以去偏 Sinkhorn 散度消除熵偏差），最终将概率测度搬运推进至时间反演 SDE、概率流 ODE、条件流匹配（CFM）、统一扩散与流的随机插值框架以及 Schrödinger 桥与迭代比例拟合（IPF）。
 
 ## 17.1 Monge–Kantorovich 最优传输、对偶与 Brenier 定理
 
@@ -268,7 +268,7 @@ Benamou–Brenier 公式揭示了一个深刻的形式黎曼几何结构（称�
 
 **证明.** (1) 计算 $\mathrm{KL}(\rho\|\pi)$ 的第一变分 $\frac{\delta\mathcal{F}}{\delta\rho}(\rho) = \ln\frac{\rho}{\pi} + 1 = \ln\rho + V + \text{const}$，求空间梯度得 $\nabla\frac{\delta\mathcal{F}}{\delta\rho} = \frac{\nabla\rho}{\rho} + \nabla V$，代入 (17.10) 即得 $\partial_t \rho_t = \operatorname{div}\bigl(\rho_t(\frac{\nabla\rho_t}{\rho_t} + \nabla V)\bigr) = \Delta\rho_t + \operatorname{div}(\rho_t\nabla V)$，与卷二·第 21 章（定理 21.8）给出的过阻尼 Langevin 扩散 Fokker–Planck 方程完全一致。
 
-(2) 由 (1) 知 $\partial_t\rho_t = \operatorname{div}\bigl(\rho_t\nabla\ln(\rho_t/\pi)\bigr)$，与第 16 章式 (16.5) 一致（仅势函数记号由 $U$ 换为 $V$）。直接调用第 16 章定理 16.8 证明中的 de Bruijn 耗散恒等式即得 (17.11)；从 Otto 度规视角看，该式恰表为梯度流能量耗散律 $\frac{\mathrm{d}}{\mathrm{d} t}\mathcal{F}(\rho_t) = -g_{\rho_t}\bigl(\nabla_{W_2}\mathcal{F}(\rho_t),\,\nabla_{W_2}\mathcal{F}(\rho_t)\bigr)$。 $\blacksquare$
+(2) 由 (1) 知 $\partial_t\rho_t = \operatorname{div}\bigl(\rho_t\nabla\ln(\rho_t/\pi)\bigr)$，与第 16 章式 (16.7) 一致（仅势函数记号由 $U$ 换为 $V$）。直接调用第 16 章定理 16.10 证明中的 de Bruijn 耗散恒等式即得 (17.11)；从 Otto 度规视角看，该式恰表为梯度流能量耗散律 $\frac{\mathrm{d}}{\mathrm{d} t}\mathcal{F}(\rho_t) = -g_{\rho_t}\bigl(\nabla_{W_2}\mathcal{F}(\rho_t),\,\nabla_{W_2}\mathcal{F}(\rho_t)\bigr)$。 $\blacksquare$
 
 若进一步假设势函数 $V$ 为 $\alpha$-强凸（$\nabla^2 V\succeq \alpha I$），则 $\mathrm{KL}(\cdot\|\pi)$ 沿 Wasserstein 测地线也是 $\alpha$-位移凸的，结合对数 Sobolev 不等式 $\int\|\nabla\ln(\rho/\pi)\|_2^2\mathrm{d}\rho \ge 2\alpha\mathrm{KL}(\rho\|\pi)$ 立得指数收敛 $\mathrm{KL}(\rho_t\|\pi)\le e^{-2\alpha t}\mathrm{KL}(\rho_0\|\pi)$——这正是第 16 章 Langevin 采样几何分析与第 20 章平均场神经网络训练的共同引擎。
 
@@ -277,6 +277,8 @@ Benamou–Brenier 公式揭示了一个深刻的形式黎曼几何结构（称�
 考察 ${\mathbb{R}}^2$ 上两个各向同性高斯分布 $\mu_0=\mathcal{N}((-2,0)^T, \sigma^2 I_2)$ 与 $\mu_1=\mathcal{N}((2,0)^T, \sigma^2 I_2)$（取 $\sigma=0.3$）。欧氏线性插值 $\nu_t = (1-t)\mu_0 + t\mu_1$ 在中点 $t=1/2$ 处仍是双峰分布，均值为 $0$ 而第一坐标方差高达 $4+\sigma^2=4.09$；相反，由例 17.6 知最优映射为纯平移 $T(x)=x+(4,0)^T$，故 McCann 位移插值 $\mu_t = \mathcal{N}((4t-2,0)^T,\sigma^2 I_2)$ 在 $t=1/2$ 处保持单峰紧凑结构 $\mathcal{N}(0,\sigma^2 I_2)$，方差恒为 $\sigma^2=0.09$。当 $V\equiv 0$ 时，命题 17.11 中的热方程 $\partial_t\rho_t=\Delta\rho_t$ 则正是负微分熵 $\mathcal{H}(\rho)=\int\rho\log\rho\,\mathrm{d} x$ 的 Wasserstein 梯度流。
 
 ## 17.3 熵正则传输、Sinkhorn 缩放与生成动力学
+
+### 17.3.1 熵正则传输与对数域 Sinkhorn 缩放
 
 经典离散线性规划 (17.1) 在支持规模为 $n$ 时时间复杂度高达 $O(n^3\log n)$，且目标对输入分布不可微。引入熵正则项不仅将复杂度降至 $O(n^2)$ 并带来光滑可微性，还与路径空间上的随机扩散桥存在直接对应。
 
@@ -365,6 +367,8 @@ Sinkhorn 迭代对任意正核 $K$ 均全局几何收敛，其原因可借助正
 > $$
 >
 > 进一步，若取集中于中点的 Dirac 分布 $\nu=\delta_{1/2}$，则唯一耦合为 $\mu\otimes\delta_{1/2}$，相对熵为 $0$，而平均二次代价为 $\frac{1}{4}$，故 $\mathrm{OT}_\varepsilon(\mu,\delta_{1/2}) \equiv \frac{1}{4}$。当取 $\varepsilon=1$ 时，$\mathrm{OT}_1(\mu,\mu) = \log\frac{2}{1+e^{-1}} \approx 0.380 > 0.25 = \mathrm{OT}_1(\mu,\delta_{1/2})$。这意味着以 $\nu\mapsto \mathrm{OT}_\varepsilon(\mu,\nu)$ 为损失做生成训练，最优解并不是 $\nu=\mu$，而是向均值坍缩的低方差分布。采用去偏 Sinkhorn 散度 (17.13) 可消除该偏差：显然 $S_\varepsilon(\mu,\mu)=0$，而对任意 $\varepsilon>0$，由 $2\cosh(\frac{1}{2\varepsilon})>2$ 恒有 $\mathrm{OT}_\varepsilon(\mu,\mu) < \frac{1}{2}$，故 $S_\varepsilon(\mu,\delta_{1/2}) = \frac{1}{4} - \frac{1}{2}\mathrm{OT}_\varepsilon(\mu,\mu) > 0$。
+
+### 17.3.2 扩散反演、条件流匹配与随机插值统一框架
 
 现在我们将目光转向连续时间生成动力学：给定复杂数据分布 $p_0$ 与简单先验 $p_T$（如标准高斯），如何在不显式求解高维最优耦合的情况下，通过学习向量场或得分函数将先验样本输运回数据分布？扩散模型与流匹配给出了两条相互等价的微分方程路径。
 
@@ -468,9 +472,192 @@ $$
 
 对最后交叉项应用全期望公式先关于 $Z\mid X_t$ 取条件期望：因前一项仅依赖 $X_t$ 而 $\mathbb{E}[u_t(X_t) - u_t(X_t\mid Z)\mid X_t] = 0$，交叉项恒为 $0$。而第二项是与 $\theta$ 无关的常数 $C_0$，于是恒有 $\mathcal{L}_{\mathrm{CFM}}(\theta) = \mathcal{L}_{\mathrm{FM}}(\theta) + C_0$。两端关于 $\theta$ 求梯度立得 (17.22)，且两损失具有完全相同的全局极小值点 $u_\theta = u_t$。 $\blacksquare$
 
-特别地，若取 $Z=(X_0,X_1)\sim \mu_0\otimes\mu_1$ 并选直线条件路径 $X_t=(1-t)X_0+tX_1$，则条件速度恒为 $u_t(X_t\mid X_0,X_1)=X_1-X_0$，无需任何高斯近似即可直接训练连续神经流。此外，若在路径空间 $\mathcal{P}(C([0,1],{\mathbb{R}}^d))$ 中固定端点边缘 $\operatorname{Law}(X_0)=\mu_0,\,\operatorname{Law}(X_1)=\mu_1$，极小化相对参考布朗运动 $\mathbb{W}_\varepsilon$（扩散系数 $\sqrt{\varepsilon}$）的路径相对熵 $\min_{\mathbb{Q}_0=\mu_0,\mathbb{Q}_1=\mu_1}\mathrm{KL}(\mathbb{Q}\|\mathbb{W}_\varepsilon)$，便得到著名的**Schrödinger 桥**问题。由路径测度分解 $\mathrm{KL}(\mathbb{Q}\|\mathbb{W}_\varepsilon)=\mathrm{KL}(\mathbb{Q}_{0,1}\|\mathbb{W}_{\varepsilon;0,1}) + \mathbb{E}_{\mathbb{Q}_{0,1}}[\mathrm{KL}(\mathbb{Q}_{\cdot|0,1}\|\mathbb{W}_{\varepsilon;\cdot|0,1})]$ 可知：在固定首尾耦合下最优桥必取参考布朗桥，而首尾耦合本身恰求解二次代价的静态熵正则最优传输 (17.12)。当 $\varepsilon\to 0^+$ 时，Schrödinger 桥退化为 Benamou–Brenier 确定性位移测地线，从而将静态熵正则 OT、动态流体力学与随机扩散生成纳入同一理论框架。
+特别地，若取 $Z=(X_0,X_1)\sim \mu_0\otimes\mu_1$ 并选直线条件路径 $X_t=(1-t)X_0+tX_1$，则条件速度恒为 $u_t(X_t\mid X_0,X_1)=X_1-X_0$，无需任何高斯近似即可直接训练连续神经流。
 
-#### 例 17.18（平稳 Ornstein–Uhlenbeck 过程的时间反演检验）
+进一步地，基于得分的扩散模型（定理 17.16）与确定性流匹配（定理 17.17）可由**随机插值**（stochastic interpolants）理论纳入同一解析框架：不再要求正向过程在无穷时间渐近退化为高斯分布，而是在有限时间 $t\in[0,1]$ 上直接构造连接任意两端分布 $(\mu_0,\mu_1)$ 的带潜噪声随机插值过程。
+
+> [!NOTE] 定义 17.18（随机插值过程）
+> 设 $(X_0,X_1)\sim\pi\in\Pi(\mu_0,\mu_1)$ 为连接任意源分布 $\mu_0$ 与目标分布 $\mu_1$ 的耦合（如独立乘积 $\mu_0\otimes\mu_1$ 或小批量最优传输耦合），$Z\sim\mathcal{N}(0,I_d)$ 独立于 $(X_0,X_1)$。称连续随机过程
+>
+> $$
+> X_t \coloneqq I(t, X_0, X_1) + \gamma(t)\, Z, \qquad t\in[0,1], \tag{17.23}
+> $$
+>
+> 为 $(\mu_0,\mu_1)$ 间的**随机插值**（stochastic interpolant），其中光滑插值函数 $I:[0,1]\times{\mathbb{R}}^d\times{\mathbb{R}}^d\to{\mathbb{R}}^d$ 满足端点条件 $I(0,x_0,x_1)=x_0$ 与 $I(1,x_0,x_1)=x_1$，非负噪声包络 $\gamma:[0,1]\to[0,\infty)$ 满足 $\gamma(0)=\gamma(1)=0$、$\gamma^2\in C^1([0,1])$ 且在 $(0,1)$ 上 $\gamma(t)>0$（典型选择如直线–桥型插值 $I(t,x_0,x_1)=(1-t)x_0 + t x_1$ 配 $\gamma(t)=\sqrt{2t(1-t)}$）。
+
+> [!IMPORTANT] 定理 17.19（随机插值的速度场、得分表征与一参等价 SDE 族）
+> 设 $X_t$ 由 (17.23) 定义，其边缘密度记作 $p_t = \operatorname{Law}(X_t)$（假设 $p_t$ 在 $(0,1)$ 上光滑正且具适当衰减）。定义边缘速度场与得分函数
+>
+> $$
+> b_t(x) \coloneqq \mathbb{E}\!\left[\partial_t I(t,X_0,X_1) + \dot{\gamma}(t) Z \,\middle|\, X_t = x\right],
+>   \qquad
+>   s_t(x) \coloneqq \nabla_x \log p_t(x). \tag{17.24}
+> $$
+>
+> 则成立以下统一结论：
+>
+> 1. **概率流 ODE**：$p_t$ 精确满足连续性方程 $\partial_t p_t + \operatorname{div}(p_t b_t) = 0$，故确定性常微分方程 $\dot{x} = b_t(x)$（$x(0)\sim\mu_0$）在 $t=1$ 将 $\mu_0$ 精确推前至 $\mu_1$；
+> 2. **去噪得分恒等式**：对一切 $t\in(0,1)$，边缘得分具有精确条件期望表示
+>
+> $$
+> s_t(x) = -\frac{1}{\gamma(t)}\,\mathbb{E}\bigl[Z \mid X_t = x\bigr]; \tag{17.25}
+> $$
+> 3. **一参等价扩散 SDE 族**：对任意非负扩散日程函数 $\varepsilon:[0,1]\to[0,\infty)$，以 $Y_0\sim\mu_0$ 启动的随机微分方程
+>
+> $$
+> \mathrm{d} Y_t = \Bigl(b_t(Y_t) + \varepsilon(t)\, s_t(Y_t)\Bigr)\mathrm{d} t + \sqrt{2\varepsilon(t)}\,\mathrm{d} W_t \tag{17.26}
+> $$
+>
+>   在每一时刻 $t\in[0,1]$ 都生成与 $X_t$ 完全相同的边缘密度 $p_t$；
+> 4. **可计算二次回归目标**：$b_t$ 与 $s_t$ 分别是无偏条件二次损失 $\mathbb{E}\bigl[\|\widehat{b}_t(X_t) - (\partial_t I_t + \dot\gamma_t Z)\|_2^2\bigr]$ 与 $\mathbb{E}\bigl[\|\gamma(t)\widehat{s}_t(X_t) + Z\|_2^2\bigr]$ 的唯一函数空间极小值点。
+
+**证明.** (1) 任取光滑紧支检验函数 $\varphi\in C_c^\infty({\mathbb{R}}^d)$。一方面 $\frac{\mathrm{d}}{\mathrm{d} t}\mathbb{E}[\varphi(X_t)] = \int \varphi(x)\partial_t p_t(x)\,\mathrm{d} x$；另一方面由链式法则与条件期望的塔性质，
+
+$$
+\begin{aligned}
+\frac{\mathrm{d}}{\mathrm{d} t}\mathbb{E}\bigl[\varphi(X_t)\bigr]
+  &= \mathbb{E}\!\left[\bigl\langle \nabla\varphi(X_t),\, \partial_t I(t,X_0,X_1) + \dot\gamma(t) Z\bigr\rangle\right] \\
+  &= \mathbb{E}\!\left[\bigl\langle \nabla\varphi(X_t),\, b_t(X_t)\bigr\rangle\right]
+   = -\int_{{\mathbb{R}}^d} \varphi(x)\,\operatorname{div}\bigl(p_t(x) b_t(x)\bigr)\,\mathrm{d} x.
+\end{aligned}
+$$
+
+由 $\varphi$ 任意性立得 $\partial_t p_t + \operatorname{div}(p_t b_t) = 0$。
+
+(2) 对任意 $\varphi\in C_c^\infty({\mathbb{R}}^d)$ 分部积分得 $\int \varphi(x)\nabla_x p_t(x)\,\mathrm{d} x = -\mathbb{E}[\nabla\varphi(I_t + \gamma(t) Z)]$。给定 $(X_0,X_1)$，对标准高斯变量 $Z\sim\mathcal{N}(0,I_d)$ 应用第 18 章 Stein 引理（一维分部积分）得 $\mathbb{E}_Z[Z\varphi(I_t + \gamma(t)Z)] = \gamma(t)\mathbb{E}_Z[\nabla\varphi(I_t + \gamma(t)Z)]$。于是
+
+$$
+\begin{aligned}
+\int_{{\mathbb{R}}^d} \varphi(x)\nabla_x p_t(x)\,\mathrm{d} x
+  &= -\frac{1}{\gamma(t)}\,\mathbb{E}\bigl[Z\,\varphi(X_t)\bigr] \\
+  &= -\frac{1}{\gamma(t)}\int_{{\mathbb{R}}^d} \varphi(x)\,\mathbb{E}[Z\mid X_t = x]\,p_t(x)\,\mathrm{d} x.
+\end{aligned}
+$$
+
+由此 $\nabla_x p_t(x) = -\frac{1}{\gamma(t)}\mathbb{E}[Z\mid X_t = x]\,p_t(x)$，两边同除 $p_t(x)$ 即证 (17.25)。
+
+(3) SDE (17.26) 对应的 Fokker–Planck 算子作用于 $p_t$ 得
+
+$$
+\begin{aligned}
+-\operatorname{div}\bigl(p_t(b_t + \varepsilon(t) s_t)\bigr) + \varepsilon(t)\Delta p_t
+  &= -\operatorname{div}(p_t b_t) - \varepsilon(t)\operatorname{div}\bigl(p_t\nabla\log p_t\bigr) \\
+  &\quad + \varepsilon(t)\Delta p_t
+   = -\operatorname{div}(p_t b_t) = \partial_t p_t,
+\end{aligned}
+$$
+
+因为 $p_t\nabla\log p_t = \nabla p_t$ 且 $\operatorname{div}(\nabla p_t)=\Delta p_t$，两项扩散修正精确相消。故 (17.26) 保持同一边缘路径 $\{p_t\}$。
+
+(4) 与定理 17.17(2) 相同，平方损失关于条件期望正交分解，故唯一极小值点正是条件期望 $b_t$ 与 $-\gamma(t)^{-1}\mathbb{E}[Z\mid X_t]$。 $\blacksquare$
+
+定理 17.19 清晰地统一了两类主流生成范式：取 $\gamma\equiv 0$ 且 $\varepsilon\equiv 0$ 即退化为定理 17.17 的条件流匹配；取 $\mu_0 = \mathcal{N}(0,I_d)$、单边加噪插值 $I(t,x_0,x_1) = \alpha_t x_1 + \sigma_t x_0$ 并令 $\varepsilon(t)$ 匹配正向扩散方差，则还原定理 17.16 的基于得分扩散模型与概率流 ODE。
+
+### 17.3.3 Schrödinger 桥与迭代比例拟合（IPF）
+
+在随机插值框架中，路径族 $p_t$ 由人为指定的插值核 $I,\gamma$ 决定；若转而追问“在所有把 $\mu_0$ 输送到 $\mu_1$ 的随机过程之中，哪一条在路径空间上最贴近给定参考扩散过程”，便引出**Schrödinger 桥**（Schrödinger bridge）及其求解引擎——**迭代比例拟合**（IPF / 动态 Sinkhorn）。
+
+> [!NOTE] 定义 17.20（Schrödinger 桥问题与迭代比例拟合（IPF））
+> 设路径空间为 $\Omega \coloneqq C([0,1],{\mathbb{R}}^d)$，参考测度 $\mathbb{W}_\varepsilon\in\mathcal{P}(\Omega)$ 为扩散系数 $\sqrt{\varepsilon}$ 的布朗运动 $\mathrm{d} X_t = \sqrt{\varepsilon}\,\mathrm{d} W_t$（初始分布 $\mu_0$，转移核 $p_\varepsilon(y\mid x) = (2\pi\varepsilon)^{-d/2}\exp(-\frac{\|x-y\|_2^2}{2\varepsilon})$）。给定两端边缘分布 $\mu_0,\mu_1\in\mathcal{P}_2({\mathbb{R}}^d)$：
+>
+> 1. **动态 Schrödinger 桥**定义为路径空间上的熵投影问题：
+>
+> $$
+> \mathbb{P}^*
+>     \coloneqq \operatorname*{arg\,min}_{\substack{\mathbb{Q}\in\mathcal{P}(\Omega) \\ \mathbb{Q}_0 = \mu_0,\ \mathbb{Q}_1 = \mu_1}}
+>       \mathrm{KL}\bigl(\mathbb{Q} \Vert \mathbb{W}_\varepsilon\bigr). \tag{17.27}
+> $$
+> 2. **迭代比例拟合**（Iterative Proportional Fitting, IPF，亦称动态 Sinkhorn 迭代）自 $\mathbb{P}^{(0)} \coloneqq \mathbb{W}_\varepsilon$ 启动，在“固定终态边缘 $\mu_1$”与“固定初态边缘 $\mu_0$”两个半桥（half-bridge）子流形之间交替作路径相对熵投影：
+>
+> $$
+> \mathbb{P}^{(2k+1)} \coloneqq \operatorname*{arg\,min}_{\mathbb{Q}_1 = \mu_1} \mathrm{KL}\bigl(\mathbb{Q}\Vert\mathbb{P}^{(2k)}\bigr),
+>     \qquad
+>     \mathbb{P}^{(2k+2)} \coloneqq \operatorname*{arg\,min}_{\mathbb{Q}_0 = \mu_0} \mathrm{KL}\bigl(\mathbb{Q}\Vert\mathbb{P}^{(2k+1)}\bigr). \tag{17.28}
+> $$
+
+> [!IMPORTANT] 定理 17.21（Schrödinger 桥的动静等价、势方程与 IPF 收敛）
+> 假设 $\mu_0,\mu_1$ 具有紧支集或满足有限熵条件 $\inf_{\mathbb{Q}_0=\mu_0,\mathbb{Q}_1=\mu_1}\mathrm{KL}(\mathbb{Q}\Vert\mathbb{W}_\varepsilon) < \infty$。则：
+>
+> 1. **动静等价性**：动态 Schrödinger 桥 (17.27) 存在唯一解 $\mathbb{P}^*$，其给定首尾端点的条件路径分布严格等于参考布朗桥 $\mathbb{P}^*_{\cdot\mid 0,1} = \mathbb{W}_{\varepsilon;\cdot\mid 0,1}$，而首尾联合边缘 $\pi^* \coloneqq \mathbb{P}^*_{0,1}$ 恰为静态熵正则最优传输问题
+>
+> $$
+> \min_{\pi\in\Pi(\mu_0,\mu_1)}
+>       \left\{\int_{{\mathbb{R}}^d\times{\mathbb{R}}^d} \frac{1}{2}\|x-y\|_2^2\,\mathrm{d}\pi(x,y)
+>              + \varepsilon\,\mathrm{KL}(\pi \Vert \mu_0\otimes\mu_1)\right\}
+> $$
+>
+>   的唯一最优耦合。
+> 2. **Schrödinger 势系统与受控扩散 SDE**：存在一对正函数 $(\varphi_t,\widehat{\varphi}_t)$ 分别求解反向与正向热方程
+>
+> $$
+> \partial_t \varphi_t + \frac{\varepsilon}{2}\Delta\varphi_t = 0,
+>     \qquad
+>     \partial_t \widehat{\varphi}_t - \frac{\varepsilon}{2}\Delta\widehat{\varphi}_t = 0, \tag{17.29}
+> $$
+>
+>   并满足耦合边值条件 $\varphi_0\widehat{\varphi}_0 = \mu_0$ 与 $\varphi_1\widehat{\varphi}_1 = \mu_1$。最优桥的边缘密度分解为 $p_t^*(x) = \varphi_t(x)\widehat{\varphi}_t(x)$，其正向与反向动力学分别由受控 SDE 给出：
+>
+> $$
+> \mathrm{d} X_t = \varepsilon\nabla\log\varphi_t(X_t)\,\mathrm{d} t + \sqrt{\varepsilon}\,\mathrm{d} W_t,
+>     \qquad
+>     \mathrm{d} X_t = -\varepsilon\nabla\log\widehat{\varphi}_t(X_t)\,\mathrm{d} t + \sqrt{\varepsilon}\,\mathrm{d}\bar{W}_t.
+> $$
+> 3. **IPF 的动态 Sinkhorn 等价与单调收敛**：每步半桥投影 (17.28) 均通过定理 17.16 将前一步 SDE 时间反演实现；在首尾边缘 $(X_0,X_1)$ 上，IPF 序列 $\mathbb{P}^{(k)}_{0,1}$ 精确执行连续空间上的 Sinkhorn 缩放迭代 (17.15)（核为热核 $p_\varepsilon(y\mid x)$）。进一步，沿 IPF 迭代恒成立 KL 勾股单调下降恒等式
+>
+> $$
+> \mathrm{KL}\bigl(\mathbb{P}^*\Vert\mathbb{P}^{(k)}\bigr)
+>     = \mathrm{KL}\bigl(\mathbb{P}^*\Vert\mathbb{P}^{(k+1)}\bigr)
+>       + \mathrm{KL}\bigl(\mathbb{P}^{(k+1)}\Vert\mathbb{P}^{(k)}\bigr), \tag{17.30}
+> $$
+>
+>   在紧支集（或一致对数 Sobolev）条件下，$\mathbb{P}^{(k)}$ 以指数速率收敛至 $\mathbb{P}^*$；且在零噪声极限 $\varepsilon\downarrow 0$ 下，Schrödinger 桥收敛至定理 17.9 的 Benamou–Brenier 确定性位移测地线。
+
+**证明.** (1) 将任意可行路径测度 $\mathbb{Q}$ 按首尾端点分解为 $\mathbb{Q} = \mathbb{Q}_{0,1}\otimes\mathbb{Q}_{\cdot\mid 0,1}$。由相对熵的链式分解公式，
+
+$$
+\mathrm{KL}(\mathbb{Q}\Vert\mathbb{W}_\varepsilon)
+  = \mathrm{KL}(\mathbb{Q}_{0,1}\Vert\mathbb{W}_{\varepsilon;0,1})
+    + \mathbb{E}_{\mathbb{Q}_{0,1}}\!\left[\mathrm{KL}\bigl(\mathbb{Q}_{\cdot\mid 0,1}\Vert\mathbb{W}_{\varepsilon;\cdot\mid 0,1}\bigr)\right].
+$$
+
+对固定耦合 $\pi = \mathbb{Q}_{0,1}$，第二项非负且当且仅当 $\mathbb{Q}_{\cdot\mid 0,1} = \mathbb{W}_{\varepsilon;\cdot\mid 0,1}$ 时取零。对第一项，记 $\mu_1$ 密度为 $\rho_1$，代入高斯热核 $p_\varepsilon(y\mid x)=(2\pi\varepsilon)^{-d/2}\exp(-\frac{\|x-y\|_2^2}{2\varepsilon})$ 得
+
+$$
+\varepsilon\,\mathrm{KL}(\pi\Vert\mathbb{W}_{\varepsilon;0,1})
+  = \int \frac{1}{2}\|x-y\|_2^2\,\mathrm{d}\pi(x,y)
+    + \varepsilon\,\mathrm{KL}(\pi\Vert\mu_0\otimes\mu_1) + \mathrm{const}(\mu_1,\varepsilon),
+$$
+
+其中常数项仅依赖 $\mu_1$ 与 $\varepsilon$ 而与 $\pi$ 无关。由此静态熵正则 OT 与动态 Schrödinger 桥完全等价。
+
+(2) 类比定理 17.14，最优耦合的密度必具乘积缩放形式 $\frac{\mathrm{d}\pi^*}{\mathrm{d}\mathbb{W}_{\varepsilon;0,1}}(x,y) = f(x)g(y)$（$f,g>0$），故 $\frac{\mathrm{d}\mathbb{P}^*}{\mathrm{d}\mathbb{W}_\varepsilon}(\omega) = f(X_0)g(X_1)$。令 $\varphi_t(x)\coloneqq\mathbb{E}_{\mathbb{W}_\varepsilon}[g(X_1)\mid X_t=x]$，由 Kolmogorov 后向方程立知 $\partial_t\varphi_t + \frac{\varepsilon}{2}\Delta\varphi_t = 0$；令 $\widehat{\varphi}_t$ 为以 $\widehat{\varphi}_0 = f\mu_0$ 为初值的正向热方程 $\partial_t\widehat{\varphi}_t - \frac{\varepsilon}{2}\Delta\widehat{\varphi}_t = 0$ 之解。直接检验乘积密度 $p_t^* = \varphi_t\widehat{\varphi}_t$ 满足正向受控 SDE 的 Fokker–Planck 方程：利用 $p_t^*\nabla\log\varphi_t = \widehat{\varphi}_t\nabla\varphi_t$ 与乘积求导，
+
+$$
+\begin{aligned}
+-\operatorname{div}\bigl(p_t^*\cdot\varepsilon\nabla\log\varphi_t\bigr) + \frac{\varepsilon}{2}\Delta(\varphi_t\widehat{\varphi}_t)
+  &= -\varepsilon\bigl(\langle\nabla\widehat{\varphi}_t,\nabla\varphi_t\rangle + \widehat{\varphi}_t\Delta\varphi_t\bigr) \\
+  &\quad + \frac{\varepsilon}{2}\bigl(\widehat{\varphi}_t\Delta\varphi_t + 2\langle\nabla\varphi_t,\nabla\widehat{\varphi}_t\rangle + \varphi_t\Delta\widehat{\varphi}_t\bigr) \\
+  &= -\frac{\varepsilon}{2}\widehat{\varphi}_t\Delta\varphi_t + \frac{\varepsilon}{2}\varphi_t\Delta\widehat{\varphi}_t
+   = \partial_t(\varphi_t\widehat{\varphi}_t).
+\end{aligned}
+$$
+
+且由 $\nabla\log p_t^* = \nabla\log\varphi_t + \nabla\log\widehat{\varphi}_t$，套用定理 17.16 立得反向漂移为 $\varepsilon\nabla\log\varphi_t - \varepsilon\nabla\log p_t^* = -\varepsilon\nabla\log\widehat{\varphi}_t$。
+
+(3) 对奇数步半桥，分解 $\mathrm{KL}(\mathbb{Q}\Vert\mathbb{P}^{(2k)}) = \mathrm{KL}(\mathbb{Q}_1\Vert\mathbb{P}^{(2k)}_1) + \mathbb{E}_{\mathbb{Q}_1}[\mathrm{KL}(\mathbb{Q}_{\cdot\mid 1}\Vert\mathbb{P}^{(2k)}_{\cdot\mid 1})]$ 可见唯一极小点满足 $\frac{\mathrm{d}\mathbb{P}^{(2k+1)}}{\mathrm{d}\mathbb{P}^{(2k)}}(\omega) = \frac{\mathrm{d}\mu_1}{\mathrm{d}\mathbb{P}^{(2k)}_1}(X_1)$，即保持 $\mathbb{P}^{(2k)}$ 的反向条件路径不变而将终态重置为 $\mu_1$（对应反演 $\mathbb{P}^{(2k)}$ 的正向 SDE）；偶数步对称地保持正向路径并重置初态为 $\mu_0$。因为 $\mathbb{P}^*$ 与 $\mathbb{P}^{(2k+1)}$ 共享同一终态边缘 $\mu_1$，直接展开对数似然比：
+
+$$
+\begin{aligned}
+\mathrm{KL}(\mathbb{P}^*\Vert\mathbb{P}^{(2k)}) - \mathrm{KL}(\mathbb{P}^*\Vert\mathbb{P}^{(2k+1)})
+  &= \mathbb{E}_{\mathbb{P}^*}\!\left[\log\frac{\mathrm{d}\mu_1}{\mathrm{d}\mathbb{P}^{(2k)}_1}(X_1)\right] \\
+  &= \mathrm{KL}(\mu_1\Vert\mathbb{P}^{(2k)}_1)
+   = \mathrm{KL}(\mathbb{P}^{(2k+1)}\Vert\mathbb{P}^{(2k)}),
+\end{aligned}
+$$
+
+偶数步同理即证 (17.30)。在紧支集上热核 $p_\varepsilon(x,y)$ 上下界一致正，由命题 17.15 的 Birkhoff 射影收缩即得 IPF 指数收敛。 $\blacksquare$
+
+#### 例 17.22（平稳 Ornstein–Uhlenbeck 过程的时间反演检验）
 
 取正向 SDE $\mathrm{d} X_t = -X_t\,\mathrm{d} t + \sqrt{2}\,\mathrm{d} W_t$（即 $f(x,t)=-x,\,g(t)=\sqrt{2}$），初值 $X_0\sim\mathcal{N}(0,1)$。其显式解 $X_t = e^{-t}X_0 + \sqrt{2}\int_0^t e^{-(t-s)}\,\mathrm{d} W_s$ 在任意时刻保持平稳标准正态 $p_t=\mathcal{N}(0,1)$，故精确得分为 $\nabla\log p_t(x)=-x$。代入定理 17.16：
 
@@ -489,7 +676,8 @@ $$
 | 熵正则 Sinkhorn | $P^*=\operatorname{diag}(u)K\operatorname{diag}(v)$、$S_\varepsilon$ | 对数域交替缩放 | $O(n^2)$ 线性收敛；须去偏防方差坍缩 |
 | 反向扩散 SDE | 得分 $\nabla\log p_t$、反向漂移 | 去噪得分匹配 | 生成多样稳健；需多步随机离散 |
 | 条件流匹配 | 边际速度 $\mathbb{E}[u_t(\cdot\mid Z)\mid X_t]$ | 回归 $X_1-X_0$ + ODE | 直线轨道步数少；无需前向加噪至高斯 |
-| Schrödinger 桥 | 路径 $\mathrm{KL}(\mathbb{Q}\\|\mathbb{W}_\varepsilon)$ | 动态 Sinkhorn 迭代 | 兼顾任意两端点与随机最优路径 |
+| 随机插值 | $I(t,X_0,X_1)+\gamma(t)Z$ | 联合回归 $b_t$ 与 $s_t$ | 统一扩散与流匹配；自由调节 $\varepsilon(t)$ |
+| Schrödinger 桥 | 路径 $\mathrm{KL}(\mathbb{Q}\\|\mathbb{W}_\varepsilon)$ | IPF / 动态 Sinkhorn 迭代 | 兼顾任意两端点与随机最优路径 |
 
 ## 17.4 数值镜像：对数域 Sinkhorn、Wasserstein 重心与生成采样
 
@@ -659,7 +847,7 @@ ODE: E[x^2]=4.09 E[y^2]=0.11 P(x>0)=0.56
 >
 > 1. **分析与几何接口**：定理 17.3 的 Kantorovich 对偶是卷二·第 5 章测度弱紧性与本卷第 11 章 Fenchel–Rockafellar 凸对偶在概率空间上的范例；定理 17.5 与 Otto 演算则直接对接卷四·第 7 章的 Ricci 曲率合成理论（Lott–Sturm–Villani 位移凸性）。
 > 2. **数值计算与采样接口**：对数域 Sinkhorn 依赖第 1 章的 Log-Sum-Exp 平移防护规避小 $\varepsilon$ 下溢；命题 17.11 将第 16 章的过阻尼 Langevin 采样重释为相对熵的 Wasserstein 梯度流，其梯度耗散率正是第 18 章的 Fisher 信息。
-> 3. **生成建模接口**：反向扩散 SDE、概率流 ODE 与条件流匹配（CFM）揭示了连续性方程与条件期望正交投影（卷二·第 20 章）的深层耦合，并将直接支撑第 20 章平均场神经网络与神经算子的数学分析。
+> 3. **生成建模接口**：反向扩散 SDE、概率流 ODE、条件流匹配（CFM）、随机插值与 Schrödinger 桥 IPF 揭示了连续性方程、条件期望正交投影（卷二·第 20 章）与信息几何勾股投影（第 18 章）的深层耦合，并将直接支撑第 20 章平均场神经网络与神经算子的数学分析。
 
 ## 本章习题
 

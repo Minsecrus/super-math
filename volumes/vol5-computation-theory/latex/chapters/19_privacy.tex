@@ -14,7 +14,7 @@
 \end{intuition}
 
 % ----------------------------------------------------------------------------
-\section{单向函数、伪随机性、IND-CPA/CCA 与双线性配对}\label{sec:ch19-primitives}
+\section{单向函数、伪随机性、认证加密、签名、承诺与平均复杂度}\label{sec:ch19-primitives}
 % ----------------------------------------------------------------------------
 
 安全参数记为 $\lambda\in\N$。称函数 $\varepsilon:\N\to\R_{\ge 0}$ 为\term{可忽略函数}（negligible，记作 $\varepsilon(\lambda)=\negl(\lambda)$），若对任意常数 $c>0$，当 $\lambda$ 充分大时皆有 $\varepsilon(\lambda) < \lambda^{-c}$。称概率多项式时间算法为 PPT 算法。
@@ -112,6 +112,74 @@
 \]
 由三角不等式立得 \eqref{eq:ch19-cpa-bound}（当 $n=\lambda$ 且 $q=\poly(\lambda)$ 时右端可忽略）。
 \end{proof}
+
+IND-CPA 仅保证被动窃听下的机密性，而无法防止主动敌手篡改密文（例如在定理~\ref{thm:ch19-prf-cpa} 中翻转 $c_2$ 的某位即精准翻转对应明文位）。欲在主动选择密文攻击下同时实现机密性与完整性，需要将对称加密与\term{消息认证码}（Message Authentication Code, MAC）按正确次序组合为\term{认证加密}（Authenticated Encryption, AE）。
+
+\begin{theorem}[消息认证码与 Encrypt-then-MAC 的 IND-CCA 安全性]\label{thm:ch19-etm-cca}\idxtarget{idx:ch19-encrypt-then-mac-cca}
+设 $\Pi_M=(\mathrm{Tag}, \mathrm{Vrfy})$ 为消息认证码，称其满足\term{强选择消息不可伪造性}（SUF-CMA），若任意 PPT 敌手在适应性查询标签预言机 $\mathrm{Tag}_{k_m}(\cdot)$ 后，输出一对未曾由预言机返回过的消息—标签对 $(m^*, t^*)$（即便 $m^*$ 曾被查询过，只要 $t^*$ 为新标签）且满足 $\mathrm{Vrfy}_{k_m}(m^*, t^*)=1$ 的概率 $\Adv_{\mathrm{SUF\text{-}CMA}}$ 可忽略（任意安全 PRF 直接构成确定性 SUF-CMA 安全的 MAC）。
+
+给定 IND-CPA 安全加密方案 $\Pi_E=(\mathrm{Enc}, \mathrm{Dec})$ 与 SUF-CMA 安全认证码 $\Pi_M$，采用独立密钥 $(k_e, k_m)$ 构造 \textbf{Encrypt-then-MAC} 认证加密方案：加密输出 $C \coloneqq (c, t)$，其中 $c\gets\mathrm{Enc}_{k_e}(m)$、$t\gets\mathrm{Tag}_{k_m}(c)$；解密先核验 $\mathrm{Vrfy}_{k_m}(c, t)=1$，不通过则输出拒绝符号 $\bot$，通过再输出 $\mathrm{Dec}_{k_e}(c)$。则该组合方案同时满足\term{密文完整性}（INT-CTXT）与\term{选择密文不可区分性}（IND-CCA）：对任意最多发起 $q_d$ 次解密查询的 PPT 敌手 $\mathcal{A}$，存在 PPT 归约算法 $\mathcal{B}_1,\mathcal{B}_2$ 使
+\begin{equation}\label{eq:ch19-etm-bound}
+  \Adv_{\mathrm{CCA}}(\mathcal{A})
+  \le \Adv_{\mathrm{CPA}}(\mathcal{B}_2) + q_d\cdot\Adv_{\mathrm{SUF\text{-}CMA}}(\mathcal{B}_1).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+采用标准的\term{博弈跳跃}（Game-Hopping）证明方法，定义两场相邻安全实验：
+\begin{itemize}
+  \item \textbf{博弈 $G_0$（真实 IND-CCA 实验）}：敌手 $\mathcal{A}$ 可适应性查询加密预言机与真实解密预言机（仅禁查挑战密文 $C^*=(c^*, t^*)$），记 $\mathcal{A}$ 猜中挑战位 $b'=b$ 的事件为 $W_0$，则 $\Adv_{\mathrm{CCA}}(\mathcal{A})=|\Prob[W_0]-\tfrac12|$。
+  \item \textbf{博弈 $G_1$（拒收一切伪造密文）}：维护加密预言机历次返回的明文—密文记录表 $\mathcal{L}$。修改解密预言机：每当 $\mathcal{A}$ 查询 $(c, t)\neq C^*$ 时，若 $(c, t)\notin\mathcal{L}$ 则直接返回 $\bot$（不调用真实解密），若 $(c,t)\in\mathcal{L}$ 则直接从表 $\mathcal{L}$ 中返回对应明文。记猜中事件为 $W_1$。
+\end{itemize}
+\textbf{跳跃 $G_0\to G_1$（差异引理与 INT-CTXT）}：记坏事件 $\mathrm{Forge}$ 为“在 $G_0$ 中，$\mathcal{A}$ 至少向解密预言机提交了一次 $(c,t)\notin\mathcal{L}\cup\{C^*\}$ 但通过了认证校验 $\mathrm{Vrfy}_{k_m}(c,t)=1$ 的查询”。在事件 $\mathrm{Forge}$ 发生之前，$G_0$ 与 $G_1$ 的每一步响应完全一致，由\textbf{差异引理}（Difference Lemma）立得 $|\Prob[W_0]-\Prob[W_1]|\le\Prob[\mathrm{Forge}]$。构造 SUF-CMA 伪造器 $\mathcal{B}_1^{\mathrm{Tag}_{k_m}}$：$\mathcal{B}_1$ 自行生成加密密钥 $k_e$ 并随机猜一个下标 $i^*\stackrel{\$}{\leftarrow}[q_d]$，用 $k_e$ 与外部 $\mathrm{Tag}_{k_m}$ 预言机模拟全部加密查询与挑战密文 $C^*$；对 $\mathcal{A}$ 的前 $i^*-1$ 次解密查询按查表规则回答（不在表内则返回 $\bot$）；到第 $i^*$ 次解密查询 $(c_{i^*}, t_{i^*})$ 时将其作为伪造候选输出并停止。若 $\mathrm{Forge}$ 发生且 $i^*$ 恰好猜中\emph{首次}触发 $\mathrm{Forge}$ 的查询（概率 $1/q_d$），由于此前所有响应与 $G_0$ 完全同分布且 $(c_{i^*}, t_{i^*})$ 未曾由 $\mathrm{Tag}_{k_m}$ 返回过（即使 $c_{i^*}=c^*$，由强不可伪造性新标签 $t_{i^*}\neq t^*$ 仍为合法伪造），$\mathcal{B}_1$ 必成功攻破 $\Pi_M$。故 $\Prob[\mathrm{Forge}]\le q_d\cdot\Adv_{\mathrm{SUF\text{-}CMA}}(\mathcal{B}_1)$（亦同时证明了 INT-CTXT）。
+
+\textbf{分析 $G_1$（归约至 IND-CPA）}：在 $G_1$ 中解密预言机仅依赖记录表 $\mathcal{L}$，完全无需解密密钥 $k_e$。由此直接构造 IND-CPA 归约敌手 $\mathcal{B}_2^{\mathrm{Enc}_{k_e}}$：$\mathcal{B}_2$ 自行生成认证密钥 $k_m$，调用外部 $\mathrm{Enc}_{k_e}$ 回答加密与挑战并附上 $\mathrm{Tag}_{k_m}(c)$，按查表回答解密查询，完美模拟 $G_1$，故 $|\Prob[W_1]-\tfrac12|\le \Adv_{\mathrm{CPA}}(\mathcal{B}_2)$。由三角不等式联立两步即证 \eqref{eq:ch19-etm-bound}。
+\end{proof}
+
+定理~\ref{thm:ch19-etm-cca} 示范了现代可证明安全的核心范式——\term{博弈跳跃}（将真实协议经一串统计或计算不可区分的中间博弈逐步过渡到信息论理想博弈，每步借差异引理隔离坏事件）。在公钥签名与非交互零知识证明的安全性分析中，还常引入\term{随机预言机模型}（Random Oracle Model, ROM）：将具体密码哈希函数理想化为所有参与方均可查询的公共真随机函数 $\mathcal{H}$，从而允许归约算法观测敌手哈希查询（可抽取性）并在恰当时机重设未查点的返回值（可编程性）。尽管存在人为构造的“在 ROM 中安全却无法用任何标准哈希函数实例化”的反例（Canetti--Goldreich--Halevi），ROM 依然是衡量实用签名与 Fiat--Shamir 协议安全边界的核心理论基准。
+
+在公钥认证与协议构造中，与对称 MAC 对应的两大基础原语是\term{数字签名}与\term{密码学承诺}。
+
+\begin{proposition}[数字签名（EUF-CMA）与 Pedersen 承诺方案]\label{prop:ch19-sig-pedersen}\idxtarget{idx:ch19-pedersen-signature}
+\begin{enumerate}
+  \item \textbf{数字签名与 EUF-CMA 安全性}：公钥签名方案 $(\mathrm{KeyGen}, \mathrm{Sign}, \mathrm{Vrfy})$ 满足\term{选择消息攻击下的存在不可伪造性}（EUF-CMA），若任意 PPT 敌手在获知公钥 $pk$ 并适应性查询签名预言机 $\mathrm{Sign}_{sk}(\cdot)$ 后，输出对任意未查询消息 $m^*$ 的合法签名 $\sigma^*$（使 $\mathrm{Vrfy}_{pk}(m^*, \sigma^*)=1$）的概率为 $\negl(\lambda)$。两类标准范式是：(a) \textbf{先哈希后签名}（Hash-and-Sign），先用全域哈希将任意长消息映入陷门置换值域再求逆（如 RSA-FDH）；(b) \textbf{Fiat--Shamir 签名}，如第~\ref{sec:ch19-zk} 节将 Schnorr 识别协议的非交互挑战设为 $c\coloneqq H(g, Y, A, m)$，在 ROM 中结合\term{分叉引理}（Forking Lemma）对同一承诺 $A$ 重编程两次互异哈希挑战 $c_1\neq c_2$，即可由两条伪造签名抽取离散对数私钥，将 EUF-CMA 严格归约至离散对数困难性。
+  \item \textbf{Pedersen 承诺方案}：设 $G=\langle g\rangle$ 为素数阶 $q$ 循环群，公开参数包含独立随机选取的第二生成元 $h\stackrel{\$}{\leftarrow} G\setminus\{1\}$（无人知晓 $\log_g h$）。对消息 $m\in\F_q$，随机抽取盲因子 $r\stackrel{\$}{\leftarrow}\F_q$，计算承诺
+  \[
+    \mathrm{Commit}(m; r) \coloneqq g^m h^r \in G,
+  \]
+  开启时公开 $(m, r)$ 并核验该等式。则 Pedersen 承诺满足\term{完美隐藏性}（信息论隐私）、在离散对数困难假设下满足\term{计算绑定性}，且具备加法同态性 $\mathrm{Commit}(m_1;r_1)\cdot\mathrm{Commit}(m_2;r_2)=\mathrm{Commit}(m_1+m_2; r_1+r_2)$。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+仅验证 (2) 的两项核心安全性质。
+\begin{itemize}
+  \item \textbf{完美隐藏性}：因 $q$ 为素数且 $h\neq 1$，$h$ 亦为群 $G$ 的生成元。对任意固定消息 $m\in\F_q$，当 $r$ 在 $\F_q$ 上均匀随机分布时，$h^r$ 严格均匀遍历 $G$，从而左平移 $g^m h^r$ 在 $G$ 上服从完全相同的均匀分布，与 $m$ 信息论独立。
+  \item \textbf{计算绑定性}：反设 PPT 敌手在给定随机 $(g, h)$ 后能以不可忽略概率输出同一承诺 $C$ 的两份不同合法开启 $(m, r)\neq (m', r')$，即 $g^m h^r = g^{m'} h^{r'}$。必有 $m\neq m'$（否则 $h^r=h^{r'}$ 迫使 $r=r'$，矛盾），故 $r'\neq r\pmod q$ 且 $(r'-r)$ 在 $\F_q^\times$ 中可逆。于是直接算出
+  \[
+    g^{m - m'} = h^{r' - r}
+    \implies
+    \log_g h \equiv (m - m')(r' - r)^{-1} \pmod{q},
+  \]
+  在多项式时间内攻破群 $G$ 的离散对数问题，矛盾。
+\end{itemize}
+\end{proof}
+
+回顾本节全部原语：单向函数、PRG、PRF 与认证加密均要求敌手面对\emph{随机采样}的实例难以求逆，而非仅存在个别最坏难例。将复杂度理论从最坏情形推向随机实例的严格框架由 Levin 建立，并由此衍生出描绘密码学存在边界的 Impagliazzo 五个世界。
+
+\begin{definition}[平均情形复杂度 $\mathsf{DistNP}$ 与 Impagliazzo 五个世界]\label{def:ch19-avg-worlds}\idxtarget{idx:ch19-impagliazzo-worlds}
+\begin{enumerate}
+  \item \textbf{Levin 平均情形复杂度}：称二元组 $(L, \mathcal{D})$ 为\term{分布判定问题}，其中 $L\subseteq\{0,1\}^*$ 为语言，$\mathcal{D}=\{\mathcal{D}_n\}$ 为可由多项式时间随机算法采样的输入分布族；记 $\mathsf{DistNP}$ 为全部满足 $L\in\cNP$ 且 $\mathcal{D}$ 可高效采样的分布问题类。称 $(L,\mathcal{D})\in\mathsf{AvgP}$（平均多项式时间），若存在确定性算法 $A$ 与常数 $\varepsilon>0$ 使 $\E_{x\sim\mathcal{D}_n}[T_A(x)^\varepsilon / n] = O(1)$（此幂次平均定义在多项式复合下封闭，避免了朴素期望 $\E[T_A]$ 不封闭的缺陷）。Levin 证明了存在 $\mathsf{DistNP}$-完全问题（如带均匀分布的时限非确定停机问题）。
+  \item \textbf{Impagliazzo 五个世界}（Five Worlds）：按最坏困难性、平均困难性、对称单向函数与公钥密码的成立与否，计算宇宙可划分为五种可能情形：
+  \begin{itemize}
+    \item \textbf{Algorithmica}：$\cP=\cNP$（或 $\cNP\subseteq\cBPP$），一切 $\cNP$ 问题皆高效可解，无密码学；
+    \item \textbf{Heuristica}：$\cNP\not\subseteq\cBPP$ 但 $\mathsf{DistNP}\subseteq\mathsf{AvgBPP}$，难题仅存于最坏情形，随机实例皆可高效求解，仍无密码学；
+    \item \textbf{Pessiland}：$\mathsf{DistNP}\not\subseteq\mathsf{AvgBPP}$ 但不存在单向函数，存在难以求解的随机难题，却无法高效地连同解一起生成难题，依然无法构筑密码学；
+    \item \textbf{Minicrypt}：存在单向函数（由此诞生 PRG、PRF、IND-CCA 认证加密、数字签名与零知识证明），但不存在安全密钥交换与公钥加密；
+    \item \textbf{Cryptomania}：存在公钥加密与不经意传输（进而支撑安全多方计算与现代公钥互联网基础设施）。
+  \end{itemize}
+\end{enumerate}
+\end{definition}
 
 在公钥与零知识领域，除了基于第~17 章素数阶群离散对数（DLP）与 Diffie--Hellman 假设的经典构造，源自卷三·第~18 章椭圆曲线的\term{双线性配对}\idxtarget{idx:ch19-bilinear-pairing}（bilinear pairing）将代数校验能力从指数中的一次线性关系提升至二次乘法关系：设 $\mathbb{G}_1=\langle g_1\rangle, \mathbb{G}_2=\langle g_2\rangle, \mathbb{G}_T$ 为素数阶 $p$ 的循环群，高效可计算映射 $e:\mathbb{G}_1\times\mathbb{G}_2\to\mathbb{G}_T$ 称为双线性配对，若满足非退化性 $e(g_1, g_2)\neq 1_{\mathbb{G}_T}$ 及双线性性
 \[
@@ -310,6 +378,26 @@ FRI-STARK & 抗碰撞哈希 & 透明 & $O(\log^2 m)$ / $O(\log^2 m)$ \\
 \end{example}
 
 借助 OT，\textbf{Yao 混淆电路}\idxtarget{idx:ch19-yao-garbled-circuit}（Garbled Circuit）将任意两方布尔电路 $C(x,y)$ 的安全求值压成常数轮交互：混淆方 $P_1$ 为电路每根导线 $w$ 独立生成两把随机对称密钥标签 $(W_w^0, W_w^1)$，并把每个二输入布尔门 $g(u,v)=z$ 的 $4$ 行真值表加密为 $\mathrm{Enc}_{W_u^\alpha, W_v^\beta}(W_z^{g(\alpha,\beta)})$ 后随机打乱行序（配合置入标签末位的“点选置换”颜色位指出对应行，免去试解密）。协议执行时，$P_1$ 发送全部混淆门表、输出线译码表以及对应自身输入 $x$ 的导线标签；$P_2$ 对自己输入 $y$ 的每一位运行一次 $1$-out-of-$2$ OT，无泄露地获取对应标签 $W_{y_i}^{y_i}$。随后 $P_2$ 沿拓扑序逐门仅解开唯一有效行，最终仅得到输出线标签与结果 $C(x,y)$。在半诚实模型下，模拟器只需为每根线仅生成一条“活跃”标签，把每个门其余 $3$ 条从未触达的密文行替换为随机串，借助底层的 IND-CPA 安全性即可证明与真实协议视图计算不可区分。
+
+然而，传统的独立模拟安全（stand-alone security）仅考察单个协议孤立运行时的视图不可区分性；在真实网络中，多方计算、不经意传输与零知识认证往往与任意其他协议\emph{任意并发交错执行}，独立安全的子协议拼接后可能因可延展性（malleability）而整体崩溃。为从根本上支持模块化安全设计，Canetti 提出了\term{通用可组合性}（Universal Composability, UC）框架。
+
+\begin{theorem}[通用可组合性（UC）框架与并发组合定理]\label{thm:ch19-uc}\idxtarget{idx:ch19-universal-composability}
+在 UC 安全模型中，引入交互式 PPT \term{环境机}（environment）$\mathcal{Z}$、现实世界敌手 $\mathcal{A}$、理想世界模拟器 $\mathcal{S}$ 以及可信黑盒\term{理想功能}（ideal functionality）$\mathcal{F}$（接收各诚实方输入并仅按规范返回输出）。环境 $\mathcal{Z}$ 在协议执行全程动态向诚实方供给输入、读取输出，并与当前敌手（$\mathcal{A}$ 或 $\mathcal{S}$）实时双向交互，最终输出单比特判决。
+\begin{enumerate}
+  \item \textbf{UC 实现}：称协议 $\pi$ \term{UC-实现}理想功能 $\mathcal{F}$，若对任意 PPT 现实敌手 $\mathcal{A}$，存在 PPT 模拟器 $\mathcal{S}$，使得对任意 PPT 环境 $\mathcal{Z}$，现实执行输出分布与理想执行输出分布计算不可区分：
+  \begin{equation}\label{eq:ch19-uc}
+    \mathrm{EXEC}_{\pi,\mathcal{A},\mathcal{Z}} \approx_c \mathrm{IDEAL}_{\mathcal{F},\mathcal{S},\mathcal{Z}}.
+  \end{equation}
+  （注：由于 $\mathcal{Z}$ 在线交互且掌握全局辅助信息，模拟器 $\mathcal{S}$ 必须以\emph{直线式}（straight-line）方式实时模拟，不能像独立零知识证明那样回绕 $\mathcal{Z}$。）
+  \item \textbf{通用组合定理}（Universal Composition Theorem）：设顶层协议 $\rho^{\mathcal{F}}$ 在调用理想子功能 $\mathcal{F}$ 的混合模型（$\mathcal{F}$-hybrid model）中 UC-实现目标功能 $\mathcal{G}$，而子协议 $\pi$ UC-实现 $\mathcal{F}$。将 $\rho^{\mathcal{F}}$ 中对 $\mathcal{F}$ 的全部（包括任意多实例并发的）调用替换为运行具体子协议 $\pi$，所得复合协议 $\rho^\pi$ 仍严格 UC-实现 $\mathcal{G}$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+（组合定理证明骨架）任取针对复合协议 $\rho^\pi$ 的 PPT 敌手 $\mathcal{A}$（不失一般性可取仅在 $\mathcal{Z}$ 与各参与方间转发消息的哑敌手）。先考察仅调用单个 $\pi$ 实例的情形：将外部环境 $\mathcal{Z}$ 与顶层协议 $\rho$ 的其余代码共同打包为针对子协议 $\pi$ 的新 PPT 环境 $\mathcal{Z}_\pi$。由于 $\pi$ UC-实现 $\mathcal{F}$，存在子模拟器 $\mathcal{S}_\pi$ 使 $\mathcal{Z}_\pi$ 无法区分“与真实 $\pi$ 交互”还是“与理想功能 $\mathcal{F}$ 加 $\mathcal{S}_\pi$ 交互”——等价地，$\mathcal{Z}$ 无法区分 $\mathrm{EXEC}_{\rho^\pi,\mathcal{A},\mathcal{Z}}$ 与 $\mathrm{EXEC}_{\rho^{\mathcal{F}}, \mathcal{S}_\pi, \mathcal{Z}}$。对 $\rho^\pi$ 中多项式个并发调用的 $\pi$ 实例，通过标准混合序列逐个把第 $j$ 个 $\pi$ 实例替换为 $(\mathcal{F}, \mathcal{S}_\pi)$（每步差值由单实例 UC 安全性控制）。再由 $\rho^{\mathcal{F}}$ 在 $\mathcal{F}$-混合模型中 UC-实现 $\mathcal{G}$，存在顶层模拟器 $\mathcal{S}_\rho$ 模拟混合敌手 $\mathcal{S}_\pi$，使得 $\mathrm{EXEC}_{\rho^{\mathcal{F}},\mathcal{S}_\pi,\mathcal{Z}}\approx_c \mathrm{IDEAL}_{\mathcal{G},\mathcal{S}_\rho,\mathcal{Z}}$。由不可区分性传递即证 $\rho^\pi$ UC-实现 $\mathcal{G}$。
+\end{proof}
+
+UC 定理使复杂 MPC 系统的安全证明得以彻底分层：例如先在 $\mathcal{F}_{\mathrm{OT}}$-混合模型中证明 Yao 混淆电路或恶意安全 SPDZ 协议的 UC 安全性，再无缝代入任意 UC-安全的不经意传输实现。需要指出，在无任何公共信任设置的纯标准模型中，已被证明不存在针对恶意敌手的 UC-安全两方 OT 或承诺协议（因直线式模拟器的抽取能力与隐藏性冲突），故实用 UC 协议通常依托公共参考串（CRS）或随机预言机作为最小信任设置。
 
 \begin{pitfall}[密码协议中的三类常见实现陷阱]
 \begin{enumerate}

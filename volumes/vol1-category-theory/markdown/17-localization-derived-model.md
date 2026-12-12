@@ -190,13 +190,81 @@ flowchart LR
 > $$
 
 > **注 17.8（三角范畴的根本缺陷：锥的非函子性与稳定 $\infty$-范畴）**：
-  公理 (TR3) 的核心局限在于填补态射 $h : Z \to Z'$ 仅**存在而不唯一**：在 $K(\mathcal{A})$ 与 $D(\mathcal{A})$ 中，不同的链同伦见证 $gu \sim u'f$ 会诱导出不等价的 $h : \operatorname{Cone}(u) \to \operatorname{Cone}(u')$，故**映射锥在三角范畴上不具函子性**。其根源在于商去链同伦时丢弃了高阶同伦信息；因此三角范畴只是第 18 章**稳定 $\infty$-范畴的同伦范畴**。
+  公理 (TR3) 的核心局限在于填补态射 $h : Z \to Z'$ 仅**存在而不唯一**：在 $K(\mathcal{A})$ 与 $D(\mathcal{A})$ 中，不同的链同伦见证 $gu \sim u'f$ 会诱导出不等价的 $h : \operatorname{Cone}(u) \to \operatorname{Cone}(u')$，故**映射锥在三角范畴上不具函子性**。其根源在于商去链同伦时丢弃了高阶同伦信息；因此三角范畴只是预三角 dg-范畴或第 18 章**稳定 $\infty$-范畴的同伦范畴**。
+
+### 17.2.1 Verdier 商范畴、$t$-结构与阿贝尔心
+
+> [!NOTE] 定义 17.9（Verdier 商范畴）
+> 设 $\mathcal{T}$ 为三角范畴，$\mathcal{N} \subseteq \mathcal{T}$ 为**厚三角子范畴**（thick triangulated subcategory：满子范畴，对平移 $[\pm 1]$、映射锥以及直和项封闭）。定义态射类
+>
+> $$
+> S(\mathcal{N}) \;\coloneqq\; \bigl\{\, f \in \operatorname{Mor}(\mathcal{T}) \;\big|\; \operatorname{Cone}(f) \in \mathcal{N} \,\bigr\}.
+> $$
+>
+>   可以证明 $S(\mathcal{N})$ 同时容许左、右分式演算，且局部化 $\mathcal{T}/\mathcal{N} \coloneqq \mathcal{T}[S(\mathcal{N})^{-1}]$ 典范继承三角范畴结构，称为**Verdier 商**（Verdier quotient）；它在泛性质上将一切把 $\mathcal{N}$ 映为零的三角函子唯一分解。例如，取 $\mathcal{N} = K_{\mathrm{ac}}(\mathcal{A})$（无环复形满子范畴），则导出范畴恰为 Verdier 商 $D(\mathcal{A}) \cong K(\mathcal{A})/K_{\mathrm{ac}}(\mathcal{A})$。
+
+虽然导出范畴 $D(\mathcal{A})$ 本身不再是阿贝尔范畴，但只要在三角范畴中指定一套“非正/非负次数截断”，便可从其中无损回收原阿贝尔范畴——乃至切出全新的阿贝尔范畴（如反常层范畴）。
+
+> [!IMPORTANT] 定理 17.10（$t$-结构与阿贝尔心（Beilinson–Bernstein–Deligne））
+> 三角范畴 $\mathcal{T}$ 上的一个**$t$-结构**（$t$-structure）是一对严格满子范畴 $(\mathcal{T}^{\le 0}, \mathcal{T}^{\ge 0})$，记 $\mathcal{T}^{\le n} \coloneqq \mathcal{T}^{\le 0}[-n]$、$\mathcal{T}^{\ge n} \coloneqq \mathcal{T}^{\ge 0}[-n]$，满足：
+>
+> 1. **正交性**：对任意 $X \in \mathcal{T}^{\le 0}$ 与 $Y \in \mathcal{T}^{\ge 1}$，有 $\operatorname{Hom}_{\mathcal{T}}(X, Y) = 0$；
+> 2. **包含性**：$\mathcal{T}^{\le 0} \subseteq \mathcal{T}^{\le 1}$ 且 $\mathcal{T}^{\ge 1} \subseteq \mathcal{T}^{\ge 0}$；
+> 3. **截断分解**：对任意 $X \in \mathcal{T}$，存在特异三角形 $\tau_{\le 0} X \to X \to \tau_{\ge 1} X \to (\tau_{\le 0} X)[1]$，其中 $\tau_{\le 0} X \in \mathcal{T}^{\le 0}$ 且 $\tau_{\ge 1} X \in \mathcal{T}^{\ge 1}$。
+>
+>   此时包含 $\mathcal{T}^{\le n} \hookrightarrow \mathcal{T}$ 有右伴随 $\tau_{\le n}$，包含 $\mathcal{T}^{\ge n} \hookrightarrow \mathcal{T}$ 有左伴随 $\tau_{\ge n}$（称**截断函子**），并且交集
+>
+> $$
+> \mathcal{T}^{\heartsuit} \;\coloneqq\; \mathcal{T}^{\le 0} \cap \mathcal{T}^{\ge 0}
+> $$
+>
+>   必为**阿贝尔范畴**，称为该 $t$-结构的**心**（heart）；而 $H^0 \coloneqq \tau_{\le 0}\tau_{\ge 0} \cong \tau_{\ge 0}\tau_{\le 0} : \mathcal{T} \to \mathcal{T}^\heartsuit$ 是上同调函子。
+
+在 $D(\mathcal{A})$ 上，取 $D^{\le 0}(\mathcal{A}) \coloneqq \{X \mid H^i(X) = 0,\; \forall i > 0\}$ 与 $D^{\ge 0}(\mathcal{A}) \coloneqq \{X \mid H^i(X) = 0,\; \forall i < 0\}$，即得**标准 $t$-结构**，其心 $D(\mathcal{A})^\heartsuit \simeq \mathcal{A}$ 精确复原原阿贝尔范畴；而在分层拓扑空间的可构导出范畴 $D^b_c(X)$ 上选取中反常度截断，其心便给出几何表示论中的**反常层**（perverse sheaves）阿贝尔范畴。
+
+### 17.2.2 dg-范畴、$A_\infty$-范畴与 Brown 可表性
+
+为从根源上消除三角范畴中映射锥的非函子性，代数几何与辛拓扑广泛使用**dg-范畴**与**$A_\infty$-范畴**作为三角范畴的“高阶增强”（衔接第 13 章丰富范畴、卷三·第 17 章同伦代数与卷四·第 8 章辛拓扑）。
+
+> [!NOTE] 定义 17.11（dg-范畴、预三角增强与 $A_\infty$-范畴）
+> 设 $k$ 为交换环。
+>
+> 1. **dg-范畴**（微分分次范畴，differential graded category）是在对称幺半范畴 $(\mathbf{Ch}(k), \otimes_k, k)$ 上丰富的范畴（第 13 章）：每个态射对象 $\operatorname{Hom}_{\mathcal{A}}(X, Y)$ 是 $k$-上链复形，复合满足分次 Leibniz 律
+>
+> $$
+> d(g \circ f) \;=\; (dg) \circ f + (-1)^{|g|} g \circ (df).
+> $$
+>
+>     取 $0$-阶闭态射得底层范畴 $Z^0(\mathcal{A})$；取 $0$-阶上同调得**同伦范畴** $H^0(\mathcal{A})$（$\operatorname{Hom}_{H^0(\mathcal{A})}(X, Y) \coloneqq H^0(\operatorname{Hom}_{\mathcal{A}}(X, Y))$）。若 $\mathcal{A}$ 对平移与函子性 dg-映射锥封闭，称其为**预三角 dg-范畴**，此时 $H^0(\mathcal{A})$ 自动构成三角范畴；若给定三角等价 $H^0(\mathcal{A}) \simeq \mathcal{T}$，称 $\mathcal{A}$ 为 $\mathcal{T}$ 的**dg-增强**（如由 $K$-内射或 $K$-投射复形构成的 $\mathcal{D}_{\mathrm{dg}}(\mathcal{A})$ 即为 $D(\mathcal{A})$ 的标准 dg-增强）。
+> 2. **$A_\infty$-范畴**：进一步将 dg-范畴中态射复合的严格结合律松弛为无穷多阶同伦相干多元运算
+>
+> $$
+> m_n : \operatorname{Hom}(X_{n-1}, X_n) \otimes \cdots \otimes \operatorname{Hom}(X_0, X_1) \longrightarrow \operatorname{Hom}(X_0, X_n)[2 - n]
+> $$
+>
+>     （$n \ge 1$），满足 Stasheff $A_\infty$-恒等式
+>
+> $$
+> \sum_{\substack{r + s + t = n \\ s \ge 1,\; r, t \ge 0}} (-1)^{rs + t} m_{r + 1 + t}\bigl(\mathrm{id}^{\otimes r} \otimes m_s \otimes \mathrm{id}^{\otimes t}\bigr) \;=\; 0.
+> $$
+>
+>     展开低阶即得 $m_1^2 = 0$（微分）、$m_1$ 为 $m_2$ 的分次导子，而 $m_2$ 仅在 $m_3$ 见证的链同伦意义下结合；当 $m_n = 0$（$\forall n \ge 3$）时退化为 dg-范畴。辛流形上的 Fukaya $A_\infty$-范畴（$m_n$ 计数边界落在拉格朗日子流形上的伪全纯多边形）与代数簇的凝聚层 dg-增强构成 Kontsevich 同调镜像对称的两端。
+
+在拥有任意小余积的三角范畴中，以下经典定理将“保持余积”直接转化为“可表性”与“右伴随存在性”：
+
+> [!IMPORTANT] 定理 17.12（Neeman–Brown 可表性定理）
+> 设 $\mathcal{T}$ 为具有任意小余积的三角范畴，并称对象 $C \in \mathcal{T}$ 为**紧对象**（compact object），若 $\operatorname{Hom}_{\mathcal{T}}(C, -)$ 保持一切小余积。假设 $\mathcal{T}$ 是**紧生成的**（存在小紧对象集 $\mathcal{G}$ 使 $\operatorname{Hom}_{\mathcal{T}}(C, X[n]) = 0\ (\forall C \in \mathcal{G}, n \in \mathbb{Z}) \implies X \cong 0$）。则：
+>
+> 1. 任意将小余积映为小积的逆变上同调函子 $H : \mathcal{T}^{\mathrm{op}} \to \mathbf{Ab}$ 皆**可表**，即存在 $E \in \mathcal{T}$ 使 $H(-) \cong \operatorname{Hom}_{\mathcal{T}}(-, E)$；
+> 2. 任意保持小余积的三角函子 $F : \mathcal{T} \to \mathcal{S}$ 皆存在右伴随 $G : \mathcal{S} \to \mathcal{T}$。
+
+在稳定同伦范畴 $\operatorname{Ho}(\mathbf{Sp})$ 中（以球谱 $\mathbb{S}$ 为单紧生成元），Brown 可表性定理立得：每一种广义上同调理论（如 $K$-理论、配边理论，见卷四·第 12 章）皆由某个谱 $E$ 唯一表出；在导出范畴 $D(R)$（以 $R$ 为紧生成元）及概形拟凝聚导出范畴 $D_{\mathrm{qc}}(X)$ 中，由此直接导出 Grothendieck 对偶中的右伴随 $f^!$。
 
 ## 17.3 Quillen 模型范畴与弱分解系统
 
 为在非阿贝尔情形（拓扑空间、单纯集、dg-代数、谱）中开展同伦论并避免尺寸问题，Quillen 模型范畴以**弱分解系统**为核心公理——可与第 14 章的正交分解系统（OFS）对照阅读。
 
-> [!NOTE] 定义 17.9（提升性质与弱分解系统（WFS））
+> [!NOTE] 定义 17.13（提升性质与弱分解系统（WFS））
 > 设 $\mathcal{M}$ 为范畴。
 >
 > 1. 对态射 $i : A \to B$ 与 $p : X \to Y$，若每个实线交换方块都**存在**（*不必唯一*）对角提升 $h : B \to X$ 使 $h i = u$ 且 $p h = v$，称 $i$ 对 $p$ 具**左提升性质**（LLP）、$p$ 对 $i$ 具**右提升性质**（RLP），记作 $i \pitchfork p$：
@@ -217,7 +285,7 @@ flowchart LR
 >     （与第 14 章 OFS 的核心区别：OFS 要求 $h$ 唯一，WFS 仅要求存在。）
 > 2. 称态射类对 $(\mathcal{L}, \mathcal{R})$ 为**弱分解系统**（WFS），如果：(a) 每个态射皆可分解为 $p \circ i$（$i \in \mathcal{L}, p \in \mathcal{R}$）；(b) $\mathcal{L} = {}^{\pitchfork}\mathcal{R}$ 且 $\mathcal{R} = \mathcal{L}^{\pitchfork}$（等价于互为提升且均对缩回封闭）。
 
-> [!NOTE] 定义 17.10（Quillen 模型范畴）
+> [!NOTE] 定义 17.14（Quillen 模型范畴）
 > **Quillen 模型范畴**是完备且余完备的范畴 $\mathcal{M}$，配备三类态射——**弱等价** $\mathcal{W}$、**上纤维化** $\mathcal{C}$ 与**纤维化** $\mathcal{F}$——满足：
 >
 > 1. **三取二律**：对可复合 $f, g$，若 $f, g, g \circ f$ 中任意两个属 $\mathcal{W}$，则第三个亦属 $\mathcal{W}$。
@@ -232,7 +300,7 @@ flowchart LR
 
 抽象 Whitehead 引理指出：对 $X \in \mathcal{M}_c$（上纤维）与 $Y \in \mathcal{M}_f$（纤维），$\sim_\ell$ 与 $\sim_r$ 重合且为相容等价关系；对 $\mathcal{M}_{cf}$（既上纤维又纤维），弱等价恰为同伦等价。
 
-> [!IMPORTANT] 定理 17.11（Quillen 模型范畴基本定理）
+> [!IMPORTANT] 定理 17.15（Quillen 模型范畴基本定理）
 > 对任意模型范畴 $\mathcal{M}$，其同伦范畴 $\operatorname{Ho}(\mathcal{M}) \coloneqq \mathcal{M}[\mathcal{W}^{-1}]$ 是**局部小范畴**，且存在典范等价 $\operatorname{Ho}(\mathcal{M}) \simeq \mathcal{M}_{cf}/\!\sim$；对一切 $X, Y \in \mathcal{M}$ 有自然双射
 >
 > $$
@@ -250,12 +318,24 @@ flowchart LR
 | Joyal ($\mathbf{sSet}$) | 弱范畴等价 | $\mathcal{C}$：单态射；$\mathcal{F}$：Joyal 纤维化（拟范畴间为同构纤维化） | 拟范畴 |
 | 投射 ($\mathbf{Ch}_{\ge 0}(R)$) | 拟同构（$H_n$ 同构） | $\mathcal{C}$：余核投射分次单；$\mathcal{F}$：$n \ge 1$ 满 | 投射模复形 |
 
-> **注 17.12（Quillen 小对象论证（Small Object Argument））**：
+> **注 17.16（Quillen 小对象论证（Small Object Argument））**：
   在上纤维生成模型范畴（由小集 $I, J$ 生成，使 $\mathcal{F} = J^{\pitchfork}$、$\mathcal{F} \cap \mathcal{W} = I^{\pitchfork}$）中，对任意态射 $f : A \to B$ 分别对 $I$ 与 $J$ 沿足够大正则基数 $\kappa$ 作**超限推出合成**，逐级同步粘入所有待解提升方块并取余极限；凭借 $I, J$ 中定义域的小性（对应 $\operatorname{Hom}$ 保持 $\kappa$-滤波余极限），自动给出 (MC2) 的两组弱分解 $f = p \circ i$。
+
+连接上述“拓扑/单纯集模型”与“链复形同调模型”的精确代数桥梁，正是古典同伦代数中的 Dold–Kan 对应：
+
+> [!IMPORTANT] 命题 17.17（Dold–Kan 对应与模型范畴桥接）
+> 设 $\mathcal{A}$ 为任意阿贝尔范畴，记单纯对象范畴为 $\mathbf{s}\mathcal{A} \coloneqq [\mathbf{\Delta}^{\mathrm{op}}, \mathcal{A}]$。定义**正规化 Moore 链复形函子** $N : \mathbf{s}\mathcal{A} \to \mathbf{Ch}_{\ge 0}(\mathcal{A})$ 为
+>
+> $$
+> N(A)_n \;\coloneqq\; \bigcap_{i = 1}^{n} \operatorname{ker}\bigl(d_i : A_n \to A_{n-1}\bigr), \qquad
+>     \partial_n \;\coloneqq\; d_0|_{N(A)_n}.
+> $$
+>
+>   则 $N$ 构成范畴等价 $N : \mathbf{s}\mathcal{A} \xrightarrow{\simeq} \mathbf{Ch}_{\ge 0}(\mathcal{A}) : \Gamma$，并且（当 $\mathcal{A} = \mathbf{Ab}$ 或 $\mathbf{Mod}_R$ 时）将单纯同伦群自然同构地映为链同调群：$\pi_n(A) \cong H_n(N(A))$。特别地，当 $\mathcal{A} = \mathbf{Mod}_R$ 时，该等价将 $\mathbf{Ch}_{\ge 0}(R)$ 上的投射模型结构与 $\mathbf{s}\mathbf{Mod}_R$ 上由 $\mathbf{sSet}_{\mathrm{KQ}}$ 转移的 Kan–Quillen 模型结构严格等同，并给出 Quillen 伴随 $\mathbb{Z}[-] \dashv U : \mathbf{sSet}_{\mathrm{KQ}} \rightleftarrows \mathbf{s}\mathbf{Ab} \simeq \mathbf{Ch}_{\ge 0}(\mathbf{Ab})$（其全左导出函子计算拓扑空间的奇异同调）。
 
 ## 17.4 同伦极限、同伦余极限与 Quillen 伴随
 
-#### 例 17.13（典型反例：普通推出破坏弱同伦等价）
+#### 例 17.18（典型反例：普通推出破坏弱同伦等价）
 
   在 $\mathbf{Top}_{\mathrm{Quillen}}$ 中比较两张跨度及其间的逐点弱等价（圆盘 $D^n$ 可缩至单点 $*$）：
   
@@ -283,15 +363,15 @@ flowchart LR
 
   上方两圆盘沿边界粘合得球面 $S^n$，下方单点沿 $S^{n-1}$ 推出仍为 $*$。尽管竖直态射全为弱等价，推出映射 $S^n \to *$ 对 $n \ge 1$ 不是弱等价（$\pi_n(S^n) \cong \mathbb{Z} \neq 0$）。原因在于 $S^{n-1} \hookrightarrow D^n$ 是上纤维化，而 $S^{n-1} \to *$ 不是。
 
-> [!NOTE] 定义 17.14（同伦推出与同伦拉回）
+> [!NOTE] 定义 17.19（同伦推出与同伦拉回）
 > 在模型范畴 $\mathcal{M}$ 中（设对象已相应替换）：
 >
 > 1. **同伦推出**：对跨度 $B \xleftarrow{f} A \xrightarrow{g} C$，将 $f$ 分解为 $A \xrightarrow{\in\mathcal{C}} M_f \xrightarrow{\sim} B$（$\mathbf{Top}$ 中即映射柱），定义 $B \amalg_A^h C \coloneqq M_f \amalg_A C$。
 > 2. **同伦拉回**：对余跨度 $A \xrightarrow{f} B \xleftarrow{g} C$，将 $f$ 分解为 $A \xrightarrow{\sim} P_f \xrightarrow{\in\mathcal{F}} B$（$\mathbf{Top}$ 中即映射路径空间），定义 $A \times_B^h C \coloneqq P_f \times_B C$。
 
-对例 17.13 下方跨度，把 $S^{n-1} \to *$ 替换为锥嵌入 $S^{n-1} \hookrightarrow CS^{n-1} \cong D^n$ 后再推出，即得悬垂 $\Sigma S^{n-1} \cong S^n$。对偶情形则给出环路空间：
+对例 17.18 下方跨度，把 $S^{n-1} \to *$ 替换为锥嵌入 $S^{n-1} \hookrightarrow CS^{n-1} \cong D^n$ 后再推出，即得悬垂 $\Sigma S^{n-1} \cong S^n$。对偶情形则给出环路空间：
 
-#### 例 17.15（环路空间 $\Omega X$ 作为同伦拉回）
+#### 例 17.20（环路空间 $\Omega X$ 作为同伦拉回）
 
   考察 $* \xrightarrow{x_0} X \xleftarrow{x_0} *$。普通拉回仅为单点 $*$；将其改为同伦拉回，用路径空间纤维化 $P_{x_0} X = \{\gamma : [0,1] \to X \mid \gamma(0) = x_0\} \xrightarrow{\operatorname{ev}_1} X$ 替换左侧，则拉回恰为**基点环路空间** $\Omega(X, x_0) = \{\gamma \mid \gamma(0) = \gamma(1) = x_0\}$：
   
@@ -307,15 +387,40 @@ flowchart LR
     n1_0 -->|"x_0"| n1_1
 ```
 
-> [!NOTE] 定义 17.16（Quillen 伴随与 Quillen 等价）
+> [!NOTE] 定义 17.21（Quillen 伴随与 Quillen 等价）
 > 设 $L \dashv R : \mathcal{M} \rightleftarrows \mathcal{N}$ 为模型范畴间的伴随。
 >
 > 1. 称 $(L, R)$ 为**Quillen 伴随**，若以下三条等价条件之一成立：(a) $L$ 保上纤维化与无环上纤维化；(b) $R$ 保纤维化与无环纤维化；(c) $L$ 保上纤维化且 $R$ 保纤维化（等价性由提升对偶 $L(i) \pitchfork p \iff i \pitchfork R(p)$ 及 (MC2) 保证）。
 > 2. 称 Quillen 伴随 $(L, R)$ 为**Quillen 等价**，若对一切 $X \in \mathcal{M}_c$、$Y \in \mathcal{N}_f$，$f : L(X) \to Y \in \mathcal{W}_{\mathcal{N}} \iff \tilde{f} : X \to R(Y) \in \mathcal{W}_{\mathcal{M}}$。
 
-由 **Ken Brown 引理**（把上纤维对象间无环上纤维化映成弱等价的函子必把其间一切弱等价映成弱等价），每对 Quillen 伴随都诱导出**全导出伴随** $\mathbf{L}L \dashv \mathbf{R}R : \operatorname{Ho}(\mathcal{M}) \rightleftarrows \operatorname{Ho}(\mathcal{N})$（其中 $\mathbf{L}L(X) = L(QX)$，$\mathbf{R}R(Y) = R(R_{\mathrm{fib}} Y)$），且其为等价当且仅当 $(L, R)$ 是 Quillen 等价。
+为将 Quillen 伴随下降到同伦范畴 $\operatorname{Ho}(\mathcal{M}) \rightleftarrows \operatorname{Ho}(\mathcal{N})$，需要保证 $L$ 把上纤维对象间的**全部**弱等价都映为弱等价，这正是下述简洁而关键的引理：
 
-#### 例 17.17（单纯集与拓扑空间的 Quillen 等价）
+> [!IMPORTANT] 引理 17.22（Ken Brown 引理）
+> 设 $\mathcal{M}$ 为模型范畴，$\mathcal{C}$ 为配备满足三取二律弱等价类 $\mathcal{W}_{\mathcal{C}}$ 的范畴。若函子 $F : \mathcal{M} \to \mathcal{C}$ 把上纤维对象之间的所有**无环上纤维化**映为 $\mathcal{W}_{\mathcal{C}}$，则 $F$ 把上纤维对象之间的**一切弱等价**都映为 $\mathcal{W}_{\mathcal{C}}$（对偶地，对纤维对象与无环纤维化亦然）。
+
+**证明.** 设 $f : X \xrightarrow{\sim} Y$ 为上纤维对象间的弱等价。利用 (MC2) 将余积态射 $(f, \mathrm{id}_Y) : X \amalg Y \to Y$ 分解为上纤维化接无环纤维化：$X \amalg Y \xrightarrow{i \in \mathcal{C}} C \xrightarrow{p \in \mathcal{F} \cap \mathcal{W}} Y$。因 $X, Y$ 皆上纤维，余积注入 $\iota_X : X \to X \amalg Y$ 与 $\iota_Y : Y \to X \amalg Y$ 均为上纤维化（分别是 $\emptyset \to Y$ 与 $\emptyset \to X$ 的推出），从而复合 $j_X \coloneqq i \circ \iota_X$ 与 $j_Y \coloneqq i \circ \iota_Y$ 皆为上纤维化且 $C$ 上纤维。又因 $p \circ j_Y = \mathrm{id}_Y$、$p \circ j_X = f$ 且 $p, f \in \mathcal{W}$，由三取二律知 $j_X, j_Y$ 皆为**无环上纤维化**。按假设 $F(j_X), F(j_Y) \in \mathcal{W}_{\mathcal{C}}$；由 $F(p) \circ F(j_Y) = \mathrm{id}_{F(Y)}$ 及三取二律得 $F(p) \in \mathcal{W}_{\mathcal{C}}$，再由 $F(f) = F(p) \circ F(j_X)$ 即得 $F(f) \in \mathcal{W}_{\mathcal{C}}$。 $\blacksquare$
+
+由 Ken Brown 引理，每对 Quillen 伴随 $(L, R)$ 均诱导出**全导出伴随** $\mathbf{L}L \dashv \mathbf{R}R : \operatorname{Ho}(\mathcal{M}) \rightleftarrows \operatorname{Ho}(\mathcal{N})$（其中 $\mathbf{L}L(X) \coloneqq L(QX)$，$\mathbf{R}R(Y) \coloneqq R(R_{\mathrm{fib}} Y)$），且其为范畴等价当且仅当 $(L, R)$ 是 Quillen 等价。
+
+将定义 17.19 中的同伦推出与同伦拉回推广到任意小指标图范畴 $\mathcal{J}$，本质上就是为图范畴 $\mathcal{M}^{\mathcal{J}}$ 赋予恰当模型结构，再对常值图伴随 $\operatorname{colim}_{\mathcal{J}} \dashv \Delta \dashv \lim_{\mathcal{J}}$ 取全导出函子：
+
+> [!IMPORTANT] 命题 17.23（一般同伦极限与同伦余极限：投射 / 内射与 Reedy 模型结构）
+> 设 $\mathcal{M}$ 为模型范畴，$\mathcal{J}$ 为小指标范畴。
+>
+> 1. **投射与内射图模型结构**：若 $\mathcal{M}$ 上纤维生成，则图范畴 $\mathcal{M}^{\mathcal{J}}$ 存在**投射模型结构**（弱等价与纤维化皆逐点定义），使 $\operatorname{colim}_{\mathcal{J}} \dashv \Delta$ 为 Quillen 伴随，定义**一般同伦余极限** $\operatorname{hocolim}_{\mathcal{J}} D \coloneqq \mathbf{L}\operatorname{colim}_{\mathcal{J}}(D) = \operatorname{colim}_{\mathcal{J}}(QD)$；对偶地，在组合模型范畴上存在**内射模型结构**（弱等价与上纤维化逐点定义），使 $\Delta \dashv \lim_{\mathcal{J}}$ 为 Quillen 伴随，定义**一般同伦极限** $\operatorname{holim}_{\mathcal{J}} D \coloneqq \mathbf{R}\lim_{\mathcal{J}}(D) = \lim_{\mathcal{J}}(RD)$。
+> 2. **Reedy 模型结构**：若 $\mathcal{J}$ 是**Reedy 范畴**（配备次数函数 $\deg : \operatorname{Ob}(\mathcal{J}) \to \mathbb{N}$ 及升次/降次宽子范畴 $\mathcal{J}_+, \mathcal{J}_-$ 使每条态射唯一分解为先降后升，典型实例含跨度、余跨度、可数塔 $\omega$ 及单纯形范畴 $\mathbf{\Delta}^{\mathrm{op}}$），则对**任意**模型范畴 $\mathcal{M}$（无需上纤维生成），$\mathcal{M}^{\mathcal{J}}$ 均典范配备 **Reedy 模型结构**：弱等价逐点定义，上纤维化与纤维化分别由逐对象的门闩对象（latching object $L_j D \to D_j \in \mathcal{C}$）与匹配对象（matching object $D_j \to M_j D \in \mathcal{F}$）归纳刻画。由此跨度上的 Reedy 上纤维替换与余跨度上的 Reedy 纤维替换直接复现定义 17.19 的映射柱与映射路径构造。
+
+最后，如同第 17.1 节在 1-范畴上局部化态射类 $W$，我们也可以在模型范畴上保持上纤维化不变、强行把一组额外态射 $S$ 提升为弱等价：
+
+> [!IMPORTANT] 定理 17.24（左 Bousfield 局部化）
+> 设 $\mathcal{M}$ 为左恰当（弱等价沿上纤维化推出稳定）的组合模型范畴，$S \subseteq \operatorname{Mor}(\mathcal{M})$ 为小态射集。记 $\mathrm{Map}^h(-, -)$ 为导出映射空间。称纤维对象 $Z \in \mathcal{M}_f$ 为**$S$-局部对象**（$S$-local），若对一切 $(f : A \to B) \in S$，诱导映射 $\mathrm{Map}^h(B, Z) \xrightarrow{\sim} \mathrm{Map}^h(A, Z)$ 为弱等价；称态射 $g : X \to Y$ 为**$S$-局部等价**（$S$-local equivalence），若对一切 $S$-局部对象 $Z$，诱导映射 $\mathrm{Map}^h(Y, Z) \xrightarrow{\sim} \mathrm{Map}^h(X, Z)$ 皆为弱等价。则存在底层范畴相同的新模型结构 $L_S \mathcal{M}$（称为**左 Bousfield 局部化**），使得：
+>
+> 1. $L_S \mathcal{M}$ 的上纤维化与 $\mathcal{M}$ 相同，弱等价为全体 $S$-局部等价，纤维对象恰好是全体 $S$-局部对象；
+> 2. 恒等伴随 $\mathrm{id} \dashv \mathrm{id} : \mathcal{M} \rightleftarrows L_S \mathcal{M}$ 为 Quillen 伴随，诱导反射同伦局部化 $\operatorname{Ho}(L_S \mathcal{M}) \hookrightarrow \operatorname{Ho}(\mathcal{M})$。
+
+左 Bousfield 局部化是当代同伦论的核心构造引擎：在单纯预层模型范畴上关于 Nisnevich 超覆盖与仿射直线投影 $X \times \mathbb{A}^1 \to X$ 作左 Bousfield 局部化，即得 Morel–Voevodsky 的**$\mathbb{A}^1$-动形同伦论**；在谱模型范畴上关于广义同调理论 $E_*$ 的同构类作局部化，即得经典拓扑的 $E$-局部化谱（例如 $p$-进局部化与色同伦理论，参见卷四·第 11–12 章）。
+
+#### 例 17.25（单纯集与拓扑空间的 Quillen 等价）
 
   几何实现与奇异单纯复形构成 Quillen 等价 $|{-}| \dashv \mathrm{Sing} : \mathbf{sSet}_{\mathrm{KQ}} \rightleftarrows \mathbf{Top}_{\mathrm{Quillen}}$，从而 $\operatorname{Ho}(\mathbf{sSet}_{\mathrm{KQ}}) \simeq \operatorname{Ho}(\mathbf{Top}_{\mathrm{Quillen}})$：连续空间的全部弱同伦论与组合 Kan 复形完全等价。
 
@@ -441,5 +546,5 @@ nonZero :: MultSet; nonZero = (/= 0) -- 例: 3/2 与 4/3 复合为 4/2
 2. **17.2** **[基础]**  **映射锥的微分公理与短正合列**：对阿贝尔范畴 $\mathcal{A}$ 中的任意链映射 $f : X^\bullet \to Y^\bullet$，显式验证：(1) $d_{\operatorname{Cone}(f)}^{n+1} \circ d_{\operatorname{Cone}(f)}^n = 0$；(2) 自然包含 $\iota^n : Y^n \to X^{n+1} \oplus Y^n$ 与自然投影 $\pi^n : X^{n+1} \oplus Y^n \to X^{n+1}$ 都是链映射，并构成逐次分裂的短正合列 $0 \to Y^\bullet \xrightarrow{\iota} \operatorname{Cone}(f) \xrightarrow{\pi} X^\bullet[1] \to 0$；(3) 该短正合列的长正合上同调序列中的连接态射恰好是 $H^n(f)$（差一符号）。
 3. **17.3** **[进阶]**  **三角范畴中的同构判据与三角五引理**：直接从 Verdier 公理 (TR1)–(TR3) 以及定理 17.6(2)（$\operatorname{Hom}_{\mathcal{T}}(W, -)$ 为上同调函子）出发，利用米田引理证明：(1) 在特异三角形 $X \xrightarrow{u} Y \xrightarrow{v} Z \xrightarrow{w} X[1]$ 中，$u$ 为同构当且仅当 $Z \cong 0$；(2) 给定两特异三角形之间的态射 $(f, g, h)$，若 $f, g, h$ 中任意两个为同构，则第三个必为同构。
 4. **17.4** **[进阶]**  **$K(\mathbf{Ab})$ 与 $D(\mathbf{Ab})$ 的严格区分**：考察自由阿贝尔群复形 $P^\bullet = (0 \to \mathbb{Z} \xrightarrow{\cdot 2} \mathbb{Z} \to 0)$（集中在 $-1$ 与 $0$ 阶）及位于 $0$ 阶的复形 $Q^\bullet = (\mathbb{Z}/2\mathbb{Z})[0]$。显式写出典范链映射 $\pi : P^\bullet \to Q^\bullet$，证明：(1) $\pi$ 是拟同构，从而在 $D(\mathbf{Ab})$ 中是同构；(2) $\operatorname{Hom}_{\mathbf{Ch}(\mathbf{Ab})}(Q^\bullet, P^\bullet) = 0$，因此 $\pi$ 在链同伦范畴 $K(\mathbf{Ab})$ 中**不是**同构。
-5. **17.5** **[挑战]**  **Quillen 伴随的提升对偶性**：设 $L \dashv R : \mathcal{M} \rightleftarrows \mathcal{N}$ 为模型范畴间的伴随对。严格证明：对任意 $i \in \operatorname{Mor}(\mathcal{M})$ 与 $p \in \operatorname{Mor}(\mathcal{N})$，均有提升等价 $L(i) \pitchfork p \iff i \pitchfork R(p)$；并由此利用模型范畴公理 (MC2) 完整证明定义 17.16 中 (a)、(b)、(c) 三条刻画两两等价。
+5. **17.5** **[挑战]**  **Quillen 伴随的提升对偶性**：设 $L \dashv R : \mathcal{M} \rightleftarrows \mathcal{N}$ 为模型范畴间的伴随对。严格证明：对任意 $i \in \operatorname{Mor}(\mathcal{M})$ 与 $p \in \operatorname{Mor}(\mathcal{N})$，均有提升等价 $L(i) \pitchfork p \iff i \pitchfork R(p)$；并由此利用模型范畴公理 (MC2) 完整证明定义 17.21 中 (a)、(b)、(c) 三条刻画两两等价。
 6. **17.6** **[编程]**  **编程构造映射锥与拟同构验证**：基于本章 TypeScript 映射锥引擎，构造从 $0, 1, 2$ 阶上链复形 $P^\bullet : \mathbb{Q} \xrightarrow{(1,0)^{\mathsf{T}}} \mathbb{Q}^2 \xrightarrow{(0,1)} \mathbb{Q}$ 到目标复形 $Q^\bullet$ 的合适链映射（先计算 $H^\bullet(P^\bullet)$ 以确定目标复形），编程生成其映射锥 $\operatorname{Cone}(f)$，验证 $d_{\operatorname{Cone}(f)}^2 = 0$，并通过计算 $\operatorname{Cone}(f)$ 的 Betti 数判定是否为拟同构。

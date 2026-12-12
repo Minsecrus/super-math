@@ -84,7 +84,24 @@ $$
 \mathcal{T}(\Sigma_g) \xrightarrow{\;\sim\;} ({\mathbb{R}}_{>0})^{3g-3} \times {\mathbb{R}}^{3g-3} \cong {\mathbb{R}}^{6g-6}.
 $$
 
-沿一般非分离简单闭曲线的 Dehn 扭转全体生成 $\mathrm{MCG}(\Sigma_g)$；进一步，Nielsen–Thurston 分类定理表明，$\mathrm{MCG}(\Sigma_g)$ 中任一元素必属三类之一：有限阶（等距实现）、可约（保持某个本质多曲线）或伪 Anosov（同时拉伸与压缩一对横向测度层叠）。
+沿一条本质简单闭曲线 $\alpha \subset \Sigma_g$ 取环形邻域 $A \cong S^1 \times [0,1]$，在 $A$ 上施作扭转 $(\theta, t) \mapsto (\theta + 2\pi t, t)$ 而在外部保持恒等，所得保定向微分同胚的同痕类称为沿 $\alpha$ 的 **Dehn 扭转**（Dehn twist），记作 $T_\alpha \in \mathrm{MCG}(\Sigma_g)$。若两条简单闭曲线的几何交数 $i(\alpha,\beta)=0$，则 $T_\alpha T_\beta = T_\beta T_\alpha$；若 $i(\alpha,\beta)=1$，则满足辫关系 $T_\alpha T_\beta T_\alpha = T_\beta T_\alpha T_\beta$。进一步，$\mathrm{MCG}(\Sigma_g)$ 在一维同调上保持代数交截辛形式，诱导满同态 $\Psi: \mathrm{MCG}(\Sigma_g) \twoheadrightarrow \mathrm{Sp}(2g,{\mathbb{Z}})$，其核称为 **Torelli 群**（Torelli group）。映射类群的代数生成结构与元素动力分类由以下两项基本定理刻画：
+
+> [!IMPORTANT] 定理 13.6（Dehn–Lickorish 有限生成与 Nielsen–Thurston 分类定理）
+> 设 $\Sigma_g$ 为亏格 $g \ge 2$ 的闭可定向曲面。
+>
+> 1. **Dehn–Lickorish–Humphries 有限生成定理**：$\mathrm{MCG}(\Sigma_g)$ 由有限个沿非分离简单闭曲线的 Dehn 扭转生成（Lickorish 给出一组显式的 $3g-1$ 条曲线，Humphries 进一步证明极小生成曲线数为 $2g+1$）。
+> 2. **Nielsen–Thurston 三分分类定理**：任意映射类 $\phi \in \mathrm{MCG}(\Sigma_g)$ 必属于以下三类之一（前两类可能重叠于有限阶可约元素，伪 Anosov 类与前两类互斥）：
+>
+> 1. **周期型**（periodic）：存在整数 $k \ge 1$ 使 $\phi^k = \mathrm{id}$；由 Nielsen 实现定理，$\phi$ 可由 $\Sigma_g$ 上某个双曲度量的保定向等距实现；
+> 2. **可约型**（reducible）：存在非空本质不相交多曲线族 $C = \gamma_1 \sqcup \cdots \sqcup \gamma_r \subset \Sigma_g$ 使 $\phi(C)$ 同痕于 $C$（沿 $C$ 剪开可将问题归约至低复杂度的带洞子曲面）；
+> 3. **伪 Anosov 型**（pseudo-Anosov）：存在一对带横向测度的横截奇异叶状结构 $(\mathcal{F}^u, \mu_u)$、$(\mathcal{F}^s, \mu_s)$ 及拉伸因子 $\lambda > 1$，以及代表元 $f \in \phi$ 使
+>
+> $$
+> f(\mathcal{F}^u, \mu_u) = (\mathcal{F}^u, \lambda\mu_u), \qquad
+>       f(\mathcal{F}^s, \mu_s) = (\mathcal{F}^s, \lambda^{-1}\mu_s).
+> $$
+
+这一三分与 $\mathrm{PSL}_2({\mathbb{R}})$ 元素的椭圆、抛物、双曲三分及环面 $\mathrm{SL}_2({\mathbb{Z}})$ 元素的阶有限、抛物、Anosov 三分严格呼应；在三维流形中，以 $\phi \in \mathrm{MCG}(\Sigma_g)$ 为单值映射构造映射环面 $M_\phi = (\Sigma_g \times [0,1])/(x,1)\sim(f(x),0)$ 时，Thurston 纤维化双曲定理断言 $M_\phi$ 容许双曲度量当且仅当 $\phi$ 为伪 Anosov 型。
 
 ## 13.2 纽结与链环理论：Reidemeister 移动、纽结群、Alexander 与 Jones 多项式
 
@@ -92,7 +109,7 @@ $$
 
 三维球面 $S^3$ 中的光滑嵌入 $K: S^1 \hookrightarrow S^3$ 称为**纽结**，有限个互不相交圆周的嵌入 $L = K_1\sqcup\dots\sqcup K_c \hookrightarrow S^3$ 称为**链环**。两个链环 $L_1, L_2$ 等价是指存在保定向环境同痕 $H_t \in \operatorname{Diff}^+(S^3)$（$H_0 = \mathrm{id}$）使 $H_1(L_1) = L_2$。将 $L \subset {\mathbb{R}}^3 \subset S^3$ 作一般位置正交投影至平面 ${\mathbb{R}}^2$，使所有自交点均为横向二重交叉并标注上下股，即得**链环图** $D$。
 
-> [!IMPORTANT] 定理 13.6（Reidemeister 定理）
+> [!IMPORTANT] 定理 13.7（Reidemeister 定理）
 > 两个链环图 $D_1, D_2$ 表示环境同痕的链环，当且仅当 $D_1$ 可经有限次平面同痕与三类局部 **Reidemeister 移动**变为 $D_2$：
 >
 > - **R-I**：增删单个扭结环（引入或消去一个自交叉）；
@@ -107,7 +124,7 @@ $$
 
 其中任一关系均可由其余 $n-1$ 个关系推出。由于每个关系在交换化后均化为 $x_i = x_j$，对单分支纽结恒有 $H_1(S^3\setminus K;{\mathbb{Z}}) \cong {\mathbb{Z}}$，故一维同调无法区分任何两个纽结，必须依赖基本群的非交换性。
 
-#### 例 13.7（三叶结群与非平凡性）
+#### 例 13.8（三叶结群与非平凡性）
 
 右手三叶结 $3_1$ 的标准 3-交叉图有三条上跨弧 $x,y,z$，三个正交叉依次给出 Wirtinger 关系
 
@@ -134,7 +151,7 @@ $$
 
 由此易得 $\Delta_{3_1}(t) = t - 1 + t^{-1}$ 与 $\Delta_{4_1}(t) = -t + 3 - t^{-1}$。然而 Alexander 多项式恒满足对称性 $\Delta_K(t) = \Delta_K(t^{-1})$，无法分辨纽结与其镜像。这一僵局在 1984 年被 Jones 多项式打破，其最简组合入口是 Kauffman 括号。
 
-> [!NOTE] 定义 13.8（Kauffman 括号与状态和）
+> [!NOTE] 定义 13.9（Kauffman 括号与状态和）
 > 对无定向链环图 $D$，在每个交叉处将上股逆时针旋转扫过的两个对顶角区域记为 $A$-区，顺时针扫过的记为 $B$-区；连通两 $A$-区的拆解称为 $A$-平滑（$D_0$），连通两 $B$-区的拆解称为 $B$-平滑（$D_\infty$）。**Kauffman 括号** $\langle D \rangle \in {\mathbb{Z}}[A, A^{-1}]$ 由三条公理定义：
 >
 > 1. $\langle \bigcirc \rangle = 1$（无交叉单圆周）；
@@ -147,7 +164,7 @@ $$
 > \langle D \rangle = \sum_{s \in \{A,B\}^n} A^{\alpha(s) - \beta(s)} (-A^2 - A^{-2})^{|s|-1}. \tag{13.2}
 > $$
 
-> [!IMPORTANT] 定理 13.9（Kauffman 括号的正则同痕不变性与 Jones 多项式）
+> [!IMPORTANT] 定理 13.10（Kauffman 括号的正则同痕不变性与 Jones 多项式）
 > 1. Kauffman 括号 $\langle D \rangle$ 在 Reidemeister 移动 R-II 与 R-III 下严格不变；在正/负 R-I 扭结环下满足
 >
 > $$
@@ -211,7 +228,7 @@ $$
 
 代入 $t = A^{-4}$（即 $A^4 = t^{-1}$、$A^{-2} = t^{1/2}$）立得 (13.3)。 $\blacksquare$
 
-#### 例 13.10（右手三叶结的完整手算与手性证明）
+#### 例 13.11（右手三叶结的完整手算与手性证明）
 
 右手三叶结 $3_1$ 是 $2$-股辫 $\sigma_1^3$ 的闭链，有 $3$ 个正交叉，故 $\operatorname{wr}(3_1) = +3$。在每一正交叉处，$A$-平滑为竖直平行双股，$B$-平滑为水平杯帽。统计 $2^3 = 8$ 个 Kauffman 状态的闭圈数 $|s|$：
 
@@ -243,18 +260,89 @@ $$
 
 严格证明三叶结具有**手性**（不能经由 $S^3$ 的保定向环境同痕变为自身镜像）。
 
+### 13.2.3 Seifert 曲面、HOMFLY-PT 多项式、Khovanov 范畴化与 Chern–Simons 理论
+
+尽管绞纱关系提供了计算 Alexander 多项式的递归规则，其深层三维拓扑含义来自纽结所界定的可定向曲面。
+
+> [!NOTE] 定义 13.12（Seifert 曲面、纽结亏格与 Seifert 矩阵）
+> 设 $K \subset S^3$ 为定向纽结。
+>
+> 1. $K$ 的一个 **Seifert 曲面**（Seifert surface）是嵌入在 $S^3$ 中的紧连通可定向曲面 $\Sigma$，其带诱导定向的边界恰为 $\partial \Sigma = K$。所有 Seifert 曲面的最小亏格称为 $K$ 的**纽结亏格**（knot genus）：$g(K) \coloneqq \min\{g(\Sigma)\}$（显然 $g(K)=0 \iff K$ 为平凡结）。
+> 2. 选取 $\Sigma$ 的双侧法向量场，将任意闭曲线 $y \subset \Sigma$ 沿正法方向微小推移至 $\Sigma$ 外得 $y^+$。定义 **Seifert 双线性型** $\theta: H_1(\Sigma;{\mathbb{Z}}) \times H_1(\Sigma;{\mathbb{Z}}) \to {\mathbb{Z}}$ 为环绕数 $\theta(x, y) \coloneqq \operatorname{lk}(x, y^+)$。对 $H_1(\Sigma;{\mathbb{Z}}) \cong {\mathbb{Z}}^{2g}$ 的一组基 $\{a_1,\dots,a_{2g}\}$，矩阵 $V_{ij} \coloneqq \theta(a_i, a_j)$ 称为 **Seifert 矩阵**（Seifert matrix）。
+
+任意定向纽结皆存在 Seifert 曲面（**Seifert 算法**：将定向投影图 $D$ 的全部交叉按定向平滑拆解为若干互不相交的 Seifert 圆周，为每个圆周张起互不相交的圆盘并按嵌套次序在高度上错开，再在原交叉处用半扭带连接相邻圆盘即得可定向曲面 $\Sigma$）。由于 $a_i$ 与 $a_j^+ - a_j^-$ 在 $S^3\setminus\Sigma$ 中恰围出沿 $\Sigma$ 穿过 $a_j$ 的薄带，故 $V_{ij} - V_{ji} = \operatorname{lk}(a_i, a_j^+) - \operatorname{lk}(a_i, a_j^-) = a_i \cdot_{\Sigma} a_j$ 恰为 $\Sigma$ 上的幺模辛交截矩阵（行列式为 $1$）。
+
+> [!IMPORTANT] 定理 13.13（Seifert 矩阵计算 Alexander 多项式与亏格下界）
+> 设 $V$ 为定向纽结 $K \subset S^3$ 对应亏格 $g$ 的 Seifert 曲面的 $2g\times 2g$ 阶 Seifert 矩阵。则 Conway 规范化的 Alexander 多项式满足
+>
+> $$
+> \Delta_K(t) = \det\!\bigl(t^{1/2} V - t^{-1/2} V^\top\bigr). \tag{13.4}
+> $$
+>
+> 由此立得对称性 $\Delta_K(t^{-1}) = \Delta_K(t)$、规范化 $\Delta_K(1) = \det(V-V^\top) = 1$，以及经典亏格下界：记 $\Delta_K(t)$ 中 $t$ 的最高正幂次为 $\deg\Delta_K$，则 $\deg\Delta_K \le g(K)$。此外，对称矩阵 $V + V^\top$ 的符号差 $\sigma(K) \coloneqq \operatorname{sgn}(V + V^\top) \in 2{\mathbb{Z}}$ 亦为纽结不变量（称**纽结符号差**）。
+
+例如，右手三叶结 $3_1$ 由两个圆盘与三条正半扭带构成亏格 $1$ 的 Seifert 曲面，取标准基得 Seifert 矩阵 $V = \begin{pmatrix}-1 & 1 \\ 0 & -1\end{pmatrix}$，于是 $V - V^\top = \begin{pmatrix}0&1\\-1&0\end{pmatrix}$，代入 (13.4) 立即给出
+
+$$
+\Delta_{3_1}(t) = \det\begin{pmatrix}-(t^{1/2}-t^{-1/2}) & t^{1/2}\\ -t^{-1/2} & -(t^{1/2}-t^{-1/2})\end{pmatrix}
+  = (t^{1/2}-t^{-1/2})^2 + 1 = t - 1 + t^{-1},
+$$
+
+结合 $\deg\Delta_{3_1} = 1 \le g(3_1) \le 1$ 立刻确定 $g(3_1) = 1$，且 $\sigma(3_1) = \operatorname{sgn}\begin{pmatrix}-2&1\\1&-2\end{pmatrix} = -2$。
+
+将 Alexander 多项式与 Jones 多项式的绞纱关系纳入同一双变量框架，便得到 **HOMFLY-PT 多项式**（HOMFLY-PT polynomial）$P_L(v, z) \in {\mathbb{Z}}[v^{\pm 1}, z^{\pm 1}]$，它由以下两条公理唯一确定：
+
+$$
+P_{0_1}(v, z) = 1, \qquad
+  v^{-1} P_{L_+}(v, z) - v P_{L_-}(v, z) = z P_{L_0}(v, z). \tag{13.5}
+$$
+
+令 $(v,z) = (1, t^{1/2}-t^{-1/2})$ 即还原 Alexander 多项式 $\Delta_L(t)$，令 $(v,z) = (t, t^{1/2}-t^{-1/2})$ 则还原 Jones 多项式 $V_L(t)$（在量子群视角下，$P_L$ 统一编码了全系列 ${\mathfrak{sl}}_N$ 基本表示对应的量子链环不变量）。
+
+20 世纪末，Khovanov 发现 Jones 多项式可进一步**范畴化**（categorification）为双分次同调群——如同 Euler 示性数是 Betti 数的交错和，多项式不变量只是更精细同调不变量的量子分次 Euler 示性数。
+
+> [!NOTE] 定义 13.14（Khovanov 链复形与 Khovanov 同调）
+> 设 $D$ 为有 $n$ 个交叉（其中 $n_+$ 个正交叉、$n_-$ 个负交叉）的定向链环图。固定分次 Frobenius 代数 $V \coloneqq {\mathbb{Z}}\cdot v_+ \oplus {\mathbb{Z}}\cdot v_-$（分次 $\deg v_\pm = \pm 1$，从而分次维数 $\mathrm{qdim}\,V = q + q^{-1}$），配备乘法 $m: V\otimes V \to V$（以 $v_+$ 为单位元且 $m(v_-, v_-) = 0$）与余乘法 $\Delta: V \to V\otimes V$（$\Delta(v_+) = v_+\otimes v_- + v_-\otimes v_+$，$\Delta(v_-) = v_-\otimes v_-$）。
+>
+> 1. 将所有 $2^n$ 个 Kauffman 平滑态记为 $n$ 维超立方体 $\{0,1\}^n$ 的顶点 $\alpha$（$0$ 表 $A$-平滑，$1$ 表 $B$-平滑，高度 $|\alpha| \coloneqq \sum \alpha_r$）。给顶点 $\alpha$ 赋予分次自由阿贝尔群 $V_\alpha(D) \coloneqq V^{\otimes k(\alpha)}\{|\alpha|\}$，其中 $k(\alpha)$ 为该平滑态的闭圈条数，$\{\cdot\}$ 表示量子分次移位。
+> 2. 对每条将单坐标由 $0$ 变为 $1$ 的有向立方体棱 $\alpha \to \alpha'$，闭圈数恰变 $\pm 1$：两圈合并为一圈时赋以映射 $m$，一圈分裂为两圈时赋以映射 $\Delta$。在各棱上附以标准交错符号（使每个二维面反交换），定义 $r$ 阶链群 $C^r(D) \coloneqq \bigoplus_{|\alpha|=r} V_\alpha(D)$ 及微分 $d^r: C^r(D) \to C^{r+1}(D)$，满足 $d^{r+1}\circ d^r = 0$ 且保持量子分次。
+> 3. 定义**Khovanov 同调**（Khovanov homology）为经移位规范化后的双分次上同调群
+>
+> $$
+> Kh^{i,j}(D) \coloneqq H^{i + n_-}\bigl(C^\bullet(D)\{n_+ - 2n_-\}\bigr)^j.
+> $$
+
+> [!IMPORTANT] 定理 13.15（Khovanov 范畴化定理与平凡结探测）
+> 双分次同调群 $Kh^{i,j}(L)$ 在 Reidemeister 移动下同构不变，是定向链环的环境同痕不变量，且满足：
+>
+> 1. **Jones 多项式范畴化**：其量子分次 Euler 示性数精确还原未规范化的 Jones 多项式：
+>
+> $$
+> \sum_{i,j\in{\mathbb{Z}}} (-1)^i q^j\,\operatorname{rank} Kh^{i,j}(L) = (q + q^{-1})\,V_L(q^2). \tag{13.6}
+> $$
+> 2. **严格更强的分辨力与平凡结探测**：$Kh(L)$ 能严格区分具有相同 Jones 多项式的非等价纽结（如 $5_1$ 与 $10_{132}$），其由 Lee 谱序列导出的整数 $s$-不变量给出光滑四维切片亏格下界（组合地重证 Milnor 环面结切片亏格猜想）；进一步（Kronheimer–Mrowka），Khovanov 同调探测平凡结：$\operatorname{rank} Kh(K) = 2 \iff K = 0_1$。
+
+从物理场论与三维流形不变量的视角看，Jones 多项式及其高阶表示推广还与规范场论紧密相连：在闭定向三维流形 $Y$ 的平凡主 $\mathrm{SU}(2)$-丛上，以联络 $A \in \Omega^1(Y;{\mathfrak{su}}(2))$ 构造 **Chern–Simons 作用量**（Chern–Simons functional，参见第 16 章习题 16.3 的超越 $3$-形式）
+
+$$
+S_{\mathrm{CS}}(A) \coloneqq \frac{k}{4\pi}\int_Y \operatorname{tr}\!\left(A\wedge\mathrm{d} A + \frac{2}{3}A\wedge A\wedge A\right),
+  \qquad k\in{\mathbb{Z}}. \tag{13.7}
+$$
+
+形式上，对带标架链环 $L\subset Y$ 插入 Wilson 圈观测量 $\operatorname{tr}_R\operatorname{P}\exp\oint_L A$ 的路径积分在单位根 $q = e^{2\pi i/(k+2)}$ 处精确重现着色 Jones 多项式；数学上，这一结构由利用量子群 $U_q({\mathfrak{sl}}_2)$（卷三·第 16 章）模张量范畴与链环 Dehn 手术构造的 **Witten–Reshetikhin–Turaev（WRT）不变量** $\tau_r(Y)$ 严格实现，进而构成一套 $(2+1)$ 维 **拓扑量子场论**（TQFT）：按 Atiyah 公理，它为每个闭定向曲面 $\Sigma_g$ 指派有限维复 Hilbert 空间 $Z(\Sigma_g)$，为配边 $W:\Sigma_0\to\Sigma_1$ 指派线性算子 $Z(W):Z(\Sigma_0)\to Z(\Sigma_1)$，并将无交并映为张量积、将沿边界粘合映为算子复合。
+
 ## 13.3 三维流形拓扑与四维流形光滑结构
 
 ### 13.3.1 Heegaard 分裂、Dehn 手术与 JSJ 分解
 
 三维中亏格 $g$ 的**柄体** $H_g$ 是 ${\mathbb{R}}^3$ 中 $g$ 个圆周之楔和的闭正则邻域，其边界 $\partial H_g \cong \Sigma_g$。
 
-> [!NOTE] 定义 13.11（Heegaard 分裂与 Heegaard 图）
+> [!NOTE] 定义 13.16（Heegaard 分裂与 Heegaard 图）
 > 闭定向三维流形 $Y$ 的亏格 $g$ **Heegaard 分裂**是指分解 $Y = H_1 \cup_f H_2$，其中 $H_1, H_2$ 为亏格 $g$ 柄体，$f:\partial H_1 \to \partial H_2$ 为反定向微分同胚。在 $\Sigma = \partial H_1$ 上取两组各 $g$ 条互不相交的简单闭曲线 $\alpha = \{\alpha_1,\dots,\alpha_g\}$ 与 $\beta = \{\beta_1,\dots,\beta_g\}$，使 $\Sigma\setminus\alpha$ 与 $\Sigma\setminus\beta$ 均连通且每条 $\alpha_i$（resp.\ $\beta_j$）在 $H_1$（resp.\ $H_2$）中界定圆盘，则三元组 $(\Sigma,\alpha,\beta)$ 称为 $Y$ 的 **Heegaard 图**。
 
 任意闭定向三维流形 $Y$ 均容许 Heegaard 分裂：取 $Y$ 的光滑三角剖分，令 $H_1$ 为 $1$-骨架的闭正则邻域，其补集 $H_2 = \overline{Y\setminus H_1}$ 恰为对偶 $1$-骨架的闭正则邻域，二者皆为柄体。在柄体 $H_2$ 中沿一条无结真嵌入弧挖细管并归入 $H_1$ 称为**稳定化**（亏格增 $1$，对应在图上做连通和 $\Sigma \# T^2$ 并添一对单点横截圈 $\alpha_{g+1},\beta_{g+1}$）；Reidemeister–Singer 定理保证同一 $Y$ 的任意两个 Heegaard 分裂经有限次稳定化后同痕。从 Heegaard 图可直接读出一维同调：在 $\Sigma\times[0,1]$ 两侧沿 $\alpha_i\times\{0\}$、$\beta_j\times\{1\}$ 粘贴 $2$-柄再封两枚 $3$-球即重构 $Y$，以代数交截矩阵 $M_{ij} = \alpha_i \cdot \beta_j$ 为展示矩阵立得 $H_1(Y;{\mathbb{Z}}) \cong {\mathbb{Z}}^g / M{\mathbb{Z}}^g$。
 
-#### 例 13.12（亏格 1 的三维流形标本）
+#### 例 13.17（亏格 1 的三维流形标本）
 
 当 $g=1$ 时 $\Sigma = T^2$，设 $\mu, \lambda$ 为 $H_1$ 的经圈与纬圈（$\mu\cdot\lambda = +1$），$\alpha = \mu$。若 $\beta = \lambda$（$M=(1)$），得 $S^3$；若 $\beta = \mu$（$M=(0)$），得 $S^1\times S^2$；若 $\beta = p\lambda + q\mu$（$\gcd(p,q)=1, p\ge 1$），得**透镜空间** $L(p,q)$，其 $H_1(L(p,q);{\mathbb{Z}}) \cong {\mathbb{Z}}/p{\mathbb{Z}}$（特别地 ${\mathbb{RP}}^3 = L(2,1)$）。
 
@@ -282,21 +370,120 @@ $$
 | $\mathrm{Nil}$ | Seifert（$\chi=0,e\neq 0$） | Heisenberg 群商，$T^2$ 抛物单值丛 |
 | $\mathrm{Sol}$ | 非 Seifert（Anosov 丛） | $\|\operatorname{tr} A\|>2$ 的 $T^2$ 映射环面 $M_A$ |
 
-> [!IMPORTANT] 定理 13.13（Thurston–Perelman 几何化定理）
+> [!IMPORTANT] 定理 13.18（Thurston–Perelman 几何化定理）
 > 任意闭定向三维流形经 Kneser–Milnor 素分解与 JSJ 环面分解后，所得每一内部块均容许有限体积的完备局部齐性度量，其模型恰为上述八大三维几何之一。特别地，若 $M$ 单连通闭，则其只能容许 $S^3$ 几何，从而 $M \cong S^3$（Poincaré 猜想）。
 
 如第 6 章所述，几何化定理的完备证明由带手术的 Ricci 流 $\partial_t g = -2\operatorname{Ric}$ 与 Perelman 熵泛函实现。在八大几何中，双曲几何 ${\mathbb{H}}^3$ 占据主体地位，并呈现出二维所不具备的刚性：
 
-> [!IMPORTANT] 定理 13.14（Mostow 刚性定理）
+> [!IMPORTANT] 定理 13.19（Mostow 刚性定理）
 > 设 $M_1, M_2$ 为维数 $n \ge 3$ 的闭连通双曲流形。若存在同伦等价 $f: M_1 \to M_2$，则 $f$ 同伦于一个唯一的等距微分同胚 $\tilde f: M_1 \xrightarrow{\sim} M_2$。
 
 Mostow 刚性意味着当 $n\ge 3$ 时，闭双曲流形的几何量（如双曲体积 $\operatorname{Vol}(M)$、最短闭测地线长）都是纯粹的拓扑不变量，其度量模空间退化为孤立点，与二维 $\mathcal{T}(\Sigma_g) \cong {\mathbb{R}}^{6g-6}$ 形成鲜明反差。
 
-### 13.3.3 四维流形：交截形式、Donaldson 定理与怪异 ${\mathbb{R}}^4$
+除了刚性之外，三维流形的二阶同调与尖点双曲流形的 Dehn 填充还具有两项深刻的结构定理。对紧定向三维流形 $Y$（允许环面边界），任意闭（或真嵌入）可定向曲面 $S = \bigsqcup_i S_i$ 的负 Euler 示性数复杂度定义为 $\chi_-(S) \coloneqq \sum_i \max(0, -\chi(S_i))$（忽略球面与圆盘分支）。在整同调类 $\alpha \in H_2(Y,\partial Y;{\mathbb{Z}})$ 上定义
+
+$$
+x(\alpha) \coloneqq \min\bigl\{\chi_-(S) \mid S \subset Y\text{ 真嵌入可定向曲面},\; [S] = \alpha\bigr\}, \tag{13.8}
+$$
+
+按齐次性与连续性延拓至实向量空间 $H_2(Y,\partial Y;{\mathbb{R}})$，即得 **Thurston 范数**（Thurston norm，严格而言为半范数，在环面与球面类上取零）。对非平凡纽结补 $Y_K = S^3\setminus\operatorname{int}N(K)$，$H_2(Y_K,\partial Y_K;{\mathbb{Z}}) \cong {\mathbb{Z}}$ 由极小亏格 Seifert 曲面生成，此时 $x([\Sigma]) = 2g(K)-1$。Thurston 证明单位球 $B_x = \{\alpha \mid x(\alpha)\le 1\}$ 是具有有理顶点的有限凸多面体，且 $Y$ 在 $S^1$ 上的全部纤维化（其纤维 $F$ 定义类 $[F] \in H_2(Y,\partial Y;{\mathbb{Z}})$）恰好对应于 $\partial B_x$ 上某些顶维面（称为**纤维化面**）所张开的开锥中的全部本原整格点。
+
+另一方面，对带环面尖点的有限体积双曲三维流形施作 Dehn 填充，几乎所有斜率都会产出新的闭双曲三维流形：
+
+> [!IMPORTANT] 定理 13.20（Thurston 双曲 Dehn 填充定理）
+> 设 $M$ 是具有 $k \ge 1$ 个环面尖点的有限体积完备可定向双曲三维流形。则对每个尖点 $i = 1,\dots,k$，存在一个有限的**例外斜率集** $E_i \subset {\mathbb{Q}}\cup\{\infty\}$，使得只要所选斜率对全部满足 $p_i/q_i \notin E_i$（$i=1,\dots,k$），Dehn 填充所得流形 $M(p_1/q_1,\dots,p_k/q_k)$ 皆容许完备有限体积双曲度量；进一步，其双曲体积严格下降并逼近原尖点流形体积：
+>
+> $$
+> \operatorname{Vol}\bigl(M(p_1/q_1,\dots,p_k/q_k)\bigr) < \operatorname{Vol}(M),
+> $$
+>
+> 且当 $\min_i(|p_i|+|q_i|) \to \infty$ 时 $\operatorname{Vol}\bigl(M(p_1/q_1,\dots,p_k/q_k)\bigr) \to \operatorname{Vol}(M)$。
+
+其证明核心是在复双曲结构形变空间（$\mathrm{PSL}_2({\mathbb{C}})$ 完整表示簇）上分析尖点完整元的对数参数，将复二维邻域内的 Dehn 填充完备化条件化归为复解析隐函数定理。例如，$8$ 字结补空间 $S^3\setminus 4_1$ 可由两个正理想双曲四面体粘合而成（$\operatorname{Vol}(S^3\setminus 4_1) = 6\Lambda(\pi/3) \approx 2.02988$），在全部无穷多个 Dehn 填充斜率中仅有 $10$ 个例外斜率非双曲，其余全部给出闭双曲三维流形。由此亦见三维双曲流形的体积谱在 ${\mathbb{R}}_{>0}$ 中构成良序集（序型为 $\omega^\omega$），每个尖点体积皆为下方闭流形体积的聚点。
+
+### 13.3.3 Heegaard Floer 同调与纽结 Floer 同调
+
+将第 8 章的拉格朗日 Floer 交截同调思想与本节的 Heegaard 图相结合，Ozsv\'ath 与 Szab\'o 构造了三维流形与纽结的强力不变量——**Heegaard Floer 同调**（Heegaard Floer homology），它在保持与 Seiberg–Witten 规范理论等价威力的同时，拥有纯粹的组合与辛几何入口。
+
+> [!NOTE] 定义 13.21（带基点 Heegaard 图、对称积与链复形 $\widehat{CF}$）
+> 设 $(\Sigma_g, \alpha, \beta, z)$ 为闭定向三维流形 $Y$ 的**带基点 Heegaard 图**，其中 $z \in \Sigma_g \setminus (\bigcup_i \alpha_i \cup \bigcup_j \beta_j)$ 为基点（当 $b_1(Y)>0$ 时附加标准容许性条件以保证求和有限）。
+>
+> 1. 构造 $g$ 重**对称积**（symmetric product）$\operatorname{Sym}^g(\Sigma_g) \coloneqq (\Sigma_g)^g / S_g$。赋予 $\Sigma_g$ 复结构后，$\operatorname{Sym}^g(\Sigma_g)$ 是光滑复 $g$ 维流形（可赋相容辛结构）；曲线族 $\alpha, \beta$ 分别决定两个半维（实 $g$ 维）完全实子流形（拉格朗日环面）
+>
+> $$
+> {\mathbb{T}}_\alpha \coloneqq \alpha_1\times\cdots\times\alpha_g, \qquad
+>     {\mathbb{T}}_\beta \coloneqq \beta_1\times\cdots\times\beta_g \subset \operatorname{Sym}^g(\Sigma_g),
+> $$
+>
+>   基点 $z$ 决定复余维 $1$ 子流形 $V_z \coloneqq \{z\}\times\operatorname{Sym}^{g-1}(\Sigma_g)$。
+> 2. 在一般位置下，${\mathbb{T}}_\alpha \cap {\mathbb{T}}_\beta$ 为有限交点集（每个交点 $\mathbf{x} = \{x_1,\dots,x_g\}$ 对应置换 $\sigma\in S_g$ 使 $x_i\in\alpha_i\cap\beta_{\sigma(i)}$）。定义 $\mathbb{F}_2 = {\mathbb{Z}}/2{\mathbb{Z}}$ 上自由向量空间 $\widehat{CF}(\Sigma_g,\alpha,\beta,z) \coloneqq \bigoplus_{\mathbf{x}\in{\mathbb{T}}_\alpha\cap{\mathbb{T}}_\beta} \mathbb{F}_2\cdot\mathbf{x}$，微分 $\partial$ 计数避开 $V_z$ 的刚性伪全纯 Whitney 圆盘：
+>
+> $$
+> \partial\mathbf{x} \coloneqq \sum_{\mathbf{y}\in{\mathbb{T}}_\alpha\cap{\mathbb{T}}_\beta}
+>     \sum_{\substack{\phi\in\pi_2(\mathbf{x},\mathbf{y})\\ \mu(\phi)=1,\; n_z(\phi)=0}}
+>     \#\widehat{\mathcal{M}}(\phi)\,\mathbf{y} \pmod 2, \tag{13.9}
+> $$
+>
+>   其中 $\pi_2(\mathbf{x},\mathbf{y})$ 为以 $\mathbf{x},\mathbf{y}$ 为顶点、上下边界分落 ${\mathbb{T}}_\alpha,{\mathbb{T}}_\beta$ 的 Whitney 圆盘同伦类，$\mu(\phi)$ 为 Maslov 指标，$n_z(\phi) \coloneqq \phi \cdot V_z \ge 0$ 为与 $V_z$ 的代数交数，$\widehat{\mathcal{M}}(\phi) = \mathcal{M}(\phi)/{\mathbb{R}}$ 为伪全纯圆盘模空间商去自同构平移。
+
+类似地，若不强加 $n_z(\phi)=0$ 而在 $\mathbb{F}_2[U]$-模（$\deg U = -2$）上以 $U^{n_z(\phi)}$ 加权计数，便得链复形 $CF^-$（及其局部化 $CF^\infty$ 与商复形 $CF^+$），它们经短正合列 $0\to CF^-\xrightarrow{\cdot U} CF^-\to\widehat{CF}\to 0$ 与 $\widehat{CF}$ 紧密耦合。每个交点 $\mathbf{x}\in{\mathbb{T}}_\alpha\cap{\mathbb{T}}_\beta$ 自然诱导出 $Y$ 上的一个 $\mathrm{Spin}^c$ 结构 $\mathfrak{s}_z(\mathbf{x})\in\mathrm{Spin}^c(Y)$（由关联的无零点向量场同伦类给出，参见第 16 章），且相连圆盘保持 $\mathrm{Spin}^c$ 结构不变，故链复形按 $\mathrm{Spin}^c(Y)$ 直和分解。
+
+> [!IMPORTANT] 定理 13.22（Heegaard Floer 同调拓扑不变性（Ozsv\'ath–Szab\'o））
+> 式 (13.9) 满足 $\partial^2 = 0$，其同调群
+>
+> $$
+> \widehat{HF}(Y) \coloneqq H_*\bigl(\widehat{CF}(\Sigma_g,\alpha,\beta,z),\partial\bigr)
+>   = \bigoplus_{\mathfrak{s}\in\mathrm{Spin}^c(Y)} \widehat{HF}(Y,\mathfrak{s})
+> $$
+>
+> （以及 $HF^-(Y), HF^+(Y), HF^\infty(Y)$）在 Heegaard 曲线同痕、柄滑动、稳定化及殆复结构选取下均同构不变，是闭定向三维流形 $Y$ 的拓扑不变量。进一步：
+>
+> 1. 当 $Y$ 为有理同调球面（$b_1(Y)=0$）时，对每个 $\mathfrak{s}\in\mathrm{Spin}^c(Y)$ 有 $\chi(\widehat{HF}(Y,\mathfrak{s})) = \pm 1$，从而恒有维数下界 $\dim_{\mathbb{F}_2}\widehat{HF}(Y) \ge |H_1(Y;{\mathbb{Z}})|$。取等号的三维流形称为 **L-空间**（L-space），包括 $S^3$（$\widehat{HF}(S^3)\cong\mathbb{F}_2$）及全部透镜空间 $L(p,q)$（$\widehat{HF}(L(p,q))\cong\mathbb{F}_2^p$，由例 13.17 亏格 $1$ 图上 $\alpha\cap\beta$ 恰有 $p$ 个交点且无有效圆盘直接读出）；
+> 2. 对 $S^1\times S^2$，取亏格 $1$ 容许图（$\beta$ 经轻微哈密顿扰动与 $\alpha$ 交于两点，两道大圆盘模 $2$ 抵消）得 $\widehat{HF}(S^1\times S^2) \cong \mathbb{F}_2\oplus\mathbb{F}_2$；
+> 3. 四维光滑配边 $W:Y_0\to Y_1$ 诱导同调间的函子映射 $F_{W,\mathfrak{s}}: HF^\circ(Y_0,\mathfrak{s}|_{Y_0}) \to HF^\circ(Y_1,\mathfrak{s}|_{Y_1})$，进而产出与 Seiberg–Witten 不变量等价的闭四维流形混合不变量。
+
+在 Heegaard 图上再添入第二个基点 $w$，使 $\Sigma_g \setminus (\alpha\cup\beta)$ 中在 $H_1$ 内连接 $w$ 至 $z$、在 $H_2$ 内连接 $z$ 至 $w$ 的两条弧拼接成零同调纽结 $K \subset Y$，即得**双基点 Heegaard 图** $(\Sigma_g, \alpha, \beta, w, z)$。特别地对 $K\subset S^3$，在交点生成空间 $\widehat{CFK}(\Sigma_g,\alpha,\beta,w,z)$ 上保留同时避开两基点除子的圆盘（$n_w(\phi)=n_z(\phi)=0$）定义微分，并为每个交点赋予绝对**Maslov 分次**（同调分次）$m(\mathbf{x})\in{\mathbb{Z}}$ 与**Alexander 分次** $a(\mathbf{x})\in{\mathbb{Z}}$（相对差满足 $a(\mathbf{x})-a(\mathbf{y}) = n_z(\phi) - n_w(\phi)$，整体由对称性规范化），其同调记为双分次向量空间
+
+$$
+\widehat{HFK}(S^3, K) = \bigoplus_{m,a\in{\mathbb{Z}}} \widehat{HFK}_m(S^3, K, a),
+$$
+
+称为**纽结 Floer 同调**（knot Floer homology）。
+
+> [!IMPORTANT] 定理 13.23（纽结 Floer 同调的范畴化、亏格与纤维化探测定理）
+> 双分次同调群 $\widehat{HFK}(S^3, K)$ 是纽结 $K \subset S^3$ 的环境同痕不变量，并严格强化了 Alexander 多项式的全部经典性质：
+>
+> 1. **Alexander 多项式的范畴化**：其分次 Euler 示性数精确还原对称化 Alexander 多项式：
+>
+> $$
+> \Delta_K(t) = \sum_{m,a\in{\mathbb{Z}}} (-1)^m \dim_{\mathbb{F}_2}\widehat{HFK}_m(S^3, K, a)\,t^a. \tag{13.10}
+> $$
+> 2. **精准探测 Seifert 亏格（Ozsv\'ath–Szab\'o）**：Alexander 多项式仅给出下界 $\deg\Delta_K \le g(K)$，而纽结 Floer 同调精确锁定纽结亏格：
+>
+> $$
+> g(K) = \max\bigl\{a \in {\mathbb{Z}} \;\big|\; \widehat{HFK}(S^3, K, a) \neq 0\bigr\}. \tag{13.11}
+> $$
+>
+>   特别地，$\widehat{HFK}$ 探测平凡结：$K = 0_1 \iff \dim_{\mathbb{F}_2}\widehat{HFK}(S^3, K) = 1$（例如 $\Delta_K(t)=1$ 的非平凡 Kinoshita–Terasaka 结仍具有非零高 Alexander 分次项）。
+> 3. **精准探测纤维化（Ghiggini–Ni）**：纽结 $K \subset S^3$ 为纤维化纽结（即补空间 $S^3\setminus K$ 纤维化于 $S^1$ 之上），当且仅当最高 Alexander 分次层恰为一维：
+>
+> $$
+> K\text{ 为纤维化纽结} \iff \dim_{\mathbb{F}_2}\widehat{HFK}\bigl(S^3, K, g(K)\bigr) = 1.
+> $$
+
+#### 例 13.24（三叶结的纽结 Floer 同调与手性分辨）
+
+对右手三叶结 $3_1$，其双基点 Heegaard 图（可取亏格 $1$ 环面上的标准图）中仅有 $3$ 个交点，且在 $n_w=n_z=0$ 约束下微分为零，三个非零分次位置 $(m,a)$ 依次为 $(0,+1)$、$(-1,0)$、$(-2,-1)$（各一维 $\mathbb{F}_2$）。由此立即读出：
+(1) 分次 Euler 示性数 $(-1)^0 t^1 + (-1)^{-1} t^0 + (-1)^{-2} t^{-1} = t - 1 + t^{-1} = \Delta_{3_1}(t)$；
+(2) 最高非零 Alexander 分次 $a_{\max} = 1$，确证 $g(3_1)=1$；
+(3) $\dim\widehat{HFK}(S^3,3_1,1) = 1$，确证 $3_1$ 为纤维化纽结。
+对镜像左手三叶结 $\overline{3_1}$，三个非零分次位置变为 $(m,a) = (2,+1),(1,0),(0,-1)$——虽然 Alexander 多项式 $\Delta_{\overline{3_1}}(t) = \Delta_{3_1}(t)$ 无法区分手性，但 $\widehat{HFK}$ 的 Maslov 分次移位直接将 $3_1$ 与 $\overline{3_1}$ 区分开来。
+
+### 13.3.4 四维流形：交截形式、Donaldson 定理与怪异 ${\mathbb{R}}^4$
 
 转向四维，流形分类的格局剧变：任何有限展示群均可实现为某闭光滑 $4$-流形的基本群，故一般 $4$-流形的同胚判定不可计算。聚焦于**单连通闭定向 $4$-流形** $M$，其全部同调集中于 $H_0=H_4={\mathbb{Z}}$ 与无挠自由阿贝尔群 $H_2(M;{\mathbb{Z}}) \cong H^2(M;{\mathbb{Z}}) \cong {\mathbb{Z}}^{b_2}$，核心不变量为杯积定义的对称双线性型：
 
-> [!NOTE] 定义 13.15（四维流形交截形式）
+> [!NOTE] 定义 13.25（四维流形交截形式）
 > 设 $M$ 为闭定向 $4$-流形，定义其**交截形式** $Q_M: H^2(M;{\mathbb{Z}})\times H^2(M;{\mathbb{Z}}) \to {\mathbb{Z}}$ 为
 >
 > $$
@@ -307,7 +494,7 @@ Mostow 刚性意味着当 $n\ge 3$ 时，闭双曲流形的几何量（如双曲
 
 基本标本的交截形式一目了然：$Q_{S^4} = \emptyset$，$Q_{{\mathbb{CP}}^2} = (1) $，$Q_{\overline{{\mathbb{CP}}^2}} = (-1)$，$Q_{S^2\times S^2} = H = \begin{pmatrix}0&1\\1&0\end{pmatrix}$（偶不定型），而 $K3$ 曲面的交截形式为 $-2E_8 \oplus 3H$，其中 $E_8$ 是 8 阶正定偶幺模 Cartan 矩阵（对角元全为 $2$，按 $E_8$ Dynkin 图相连处为 $-1$，行列式为 $1$，且在 ${\mathbb{Z}}$ 上不可对角化）。
 
-> [!IMPORTANT] 定理 13.16（Freedman 拓扑分类与 Donaldson 光滑对角化定理）
+> [!IMPORTANT] 定理 13.26（Freedman 拓扑分类与 Donaldson 光滑对角化定理）
 > 1. **（Freedman）** 任意对称幺模双线性型 $Q$ 均可实现为某单连通闭拓扑 $4$-流形 $M$ 的交截形式；若 $Q$ 为偶型，则 $M$ 在同胚意义下唯一（若为奇型，至多有两种以 Kirby–Siebenmann 不变量区分的同胚类）。特别地，存在单连通闭拓扑 $4$-流形 $M_{E_8}$ 满足 $Q_{M_{E_8}} = E_8$；它不可光滑化（Rokhlin 定理：交截形式为偶型的光滑单连通闭 $4$-流形符号差被 $16$ 整除，而 $E_8$ 的符号差为 $8$）。
 > 2. **（Donaldson）** 若单连通闭**光滑** $4$-流形 $M$ 的交截形式 $Q_M$ 正定（或负定），则 $Q_M$ 在 ${\mathbb{Z}}$ 上必可对角化为 $+I$（或 $-I$）。
 
@@ -451,8 +638,8 @@ d=1.744245, d_img=1.744245, diff=8.88e-16
 ## 本章习题
 
 1. **13.1** **[基础]**  设 $g = \pm\begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathrm{PSL}_2({\mathbb{R}})$ 为 $\mathcal{U}^2$ 的非平凡保定向等距。证明：(a) $|\operatorname{tr} g| > 2$ 当且仅当 $g$ 在边界 $\partial\mathcal{U}^2 = {\mathbb{R}}\cup\{\infty\}$ 上恰有两个相异不动点；(b) 在此情形下，连接两不动点的测地线为 $g$ 的不变轴，且 $g$ 沿该轴的平移长度 $\ell(g) > 0$ 满足 $|\operatorname{tr} g| = 2\cosh(\ell(g)/2)$。
-2. **13.2** **[基础]**  设 $G = \langle x, y \mid xyx = yxy \rangle$ 为例 13.7 中的三叶结群。令 $a = xyx$ 与 $b = xy$，证明 $G \cong \langle a, b \mid a^2 = b^3 \rangle$，并由该展示验证 $G$ 的中心非平凡（含 $a^2 = b^3$），再计算其交换化 $G/[G,G]$。
+2. **13.2** **[基础]**  设 $G = \langle x, y \mid xyx = yxy \rangle$ 为例 13.8 中的三叶结群。令 $a = xyx$ 与 $b = xy$，证明 $G \cong \langle a, b \mid a^2 = b^3 \rangle$，并由该展示验证 $G$ 的中心非平凡（含 $a^2 = b^3$），再计算其交换化 $G/[G,G]$。
 3. **13.3** **[进阶]**  将 $8$ 字结 $4_1$ 表示为 $3$-股辫 $\sigma_1 \sigma_2^{-1} \sigma_1 \sigma_2^{-1}$ 的闭链。通过对首项正交叉 $\sigma_1$ 施加绞纱变换，确定三元组 $(L_+, L_-, L_0)$ 中 $L_-$ 与 $L_0$ 的拓扑类型；先利用绞纱关系求出负 Hopf 链环 $\mathrm{Hopf}_-$ 的 Alexander 与 Jones 多项式，再完整手算 $\Delta_{4_1}(t) = -t + 3 - t^{-1}$ 与 $V_{4_1}(t) = t^{-2} - t^{-1} + 1 - t + t^2$。
-4. **13.4** **[进阶]**  对互素整数 $p \ge 1$ 与 $q$，利用例 13.12 中透镜空间 $L(p,q)$ 的亏格 $1$ Heegaard 图 $(T^2, \alpha, \beta)$（$\alpha = \mu$，$\beta = p\lambda + q\mu$）证明 $H_1(L(p,q);{\mathbb{Z}}) \cong {\mathbb{Z}}/p{\mathbb{Z}}$，并验证对 $S^3$ 中平凡结 $0_1$ 施行有理斜率为 $p/q$ 的 Dehn 手术恰好得到 $L(p,q)$。
+4. **13.4** **[进阶]**  对互素整数 $p \ge 1$ 与 $q$，利用例 13.17 中透镜空间 $L(p,q)$ 的亏格 $1$ Heegaard 图 $(T^2, \alpha, \beta)$（$\alpha = \mu$，$\beta = p\lambda + q\mu$）证明 $H_1(L(p,q);{\mathbb{Z}}) \cong {\mathbb{Z}}/p{\mathbb{Z}}$，并验证对 $S^3$ 中平凡结 $0_1$ 施行有理斜率为 $p/q$ 的 Dehn 手术恰好得到 $L(p,q)$。
 5. **13.5** **[挑战]**  证明双曲直角六边形存在唯一性命题：任给正实数 $(a,b,c) \in {\mathbb{R}}_{>0}^3$，在 ${\mathbb{H}}^2$ 中存在等距意义下唯一的紧双曲直角六边形，其三条互不相邻边长依次为 $a/2, b/2, c/2$（提示：取测地线 $l$ 上两点 $A,B$，沿垂线分别走距离 $a/2, b/2$ 后再作垂线 $r,s$，分析 $r,s$ 超平行时其唯一公垂线长度 $f(x)$ 关于参数 $x$ 的严格单调连续性及极限值）。由此推算闭曲面 $\Sigma_g$（$g\ge 2$）的裤子数与缝合圈数，解释 $\dim\mathcal{T}(\Sigma_g) = 6g - 6$。
 6. **13.6** **[编程]**  编写自包含 Python 程序：(a) 对 $2$-股辫闭链 $\widehat{\sigma_1^m}$ 构造通用 PD 编码并结合 Kauffman 状态和（允许半整数幂）精确计算 $(2,5)$-环面结 $5_1$ 与正 Hopf 链环 $\mathrm{Hopf}_+$ 的 Jones 多项式，验证 $5_1$ 的手性；(b) 对内角为 $(\frac{\pi}{2}, \frac{\pi}{3}, \frac{\pi}{7})$ 的 Hurwitz 双曲三角形，由双曲余弦定理算出三边长并在 $\mathbb{D}^2$ 中放置三顶点，数值验证对边双曲距离及 Gauss–Bonnet 面积 $\frac{\pi}{42}$。

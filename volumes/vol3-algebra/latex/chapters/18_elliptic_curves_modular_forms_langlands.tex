@@ -205,6 +205,30 @@ $x_1 = x_2$、$y_1 = -y_2$ 时和为 $O$。
   对例~\ref{ex:ch18-curve-11} 的 $E$，点 $(0, 0)$、$(1, -1)$、$(1, 0)$、$(0, -1)$ 都在 $E$ 上，计算得 $2(0, 0) = (1, -1)$，$3(0, 0) = (1, 0)$，$4(0,0) = (0, -1)$，$5(0, 0) = O$。在 $p = 3$ 处 $E$ 有好约化且 $\#\tilde E(\F_3) = 5$（第~18.4 节），约化单射给出 $\#E(\Q)_{\mathrm{tors}} \mid 5$，故 $E(\Q)_{\mathrm{tors}} \cong \Z/5$。进一步可以证明 $E(\Q)$ 的秩为 $0$，故 $E(\Q) \cong \Z/5$。由约化单射，$5 \mid \#\tilde E(\F_p)$ 对一切 $p \ne 11$ 成立，即 $a_p \equiv 1 + p \pmod 5$。
 \end{example}
 
+\subsection{阿贝尔簇、复乘与 Faltings 定理}\label{subsec:ch18-abelian-cm-faltings}
+
+椭圆曲线是维数为 $1$ 的阿贝尔簇；其高维推广与高亏格曲线的有理点共同构成算术几何的核心景观。
+
+\begin{definition}[阿贝尔簇与复乘]\label{def:ch18-abelian-cm}
+  \idxtarget{idx:ch18-abelian-variety}
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item 域 $k$ 上真、连通、光滑的群概形 $A$ 称为\textbf{阿贝尔簇}（abelian variety）；由真性刚性引理，其群律自动交换。当 $k = \C$ 时，$g$ 维阿贝尔簇形如紧复环面 $\C^g/\Lambda$ 且配备正定 Riemann 形式（即\textbf{极化}，polarization，保证其可射影嵌入）。亏格 $g$ 光滑射影曲线 $C$ 的零次 Picard 概形 $\operatorname{Jac}(C) = \mathbf{Pic}^0_{C/k}$（第~13.3 节）是带典范主极化的 $g$ 维阿贝尔簇，称为\textbf{Jacobi 簇}（Jacobian variety）。
+    \item 对特征 $0$ 域上的椭圆曲线 $E$，自同态环 $\End_{\bar k}(E)$ 或者为 $\Z$，或者是某虚二次域 $K = \Q(\sqrt{-d})$ 的序 $\OO$；后者称 $E$ 具有\textbf{复乘}（complex multiplication，简称 CM）。例如 $y^2 = x^3 - x$ 具有 $\Z[i]$ 复乘（$(x, y) \mapsto (-x, iy)$），$y^2 = x^3 + 1$ 具有 $\Z[\zeta_3]$ 复乘。更一般地，$g$ 维单阿贝尔簇 $A$ 具有复乘，指 $\End(A) \otimes_\Z \Q$ 包含一个次数为 $2g$ 的 CM 域（全实域的全虚二次扩张）。
+  \end{enumerate}
+\end{definition}
+
+定理~\ref{thm:ch18-mordell-weil} 推广到一般阿贝尔簇：对数域 $K$ 上任意阿贝尔簇 $A$，$A(K)$ 仍是有限生成阿贝尔群（Mordell--Weil 定理）；对素数 $\ell \neq \Char k$，其 Tate 模 $T_\ell(A) = \varprojlim_n A[\ell^n] \cong \Z_\ell^{2g}$。
+
+复乘理论把第~11.3 节的抽象类域论具体化为显式生成元（\textbf{Kronecker 青春之梦}）：对有理数域 $\Q$，最大阿贝尔扩张 $\Q^{\mathrm{ab}}$ 由指数函数 $e^{2\pi i z}$ 的挠值 $\zeta_n$ 生成；对虚二次域 $K$，\textbf{复乘主定理}（陈述）断言：若复椭圆曲线 $E$ 的自同态环为极大整数环 $\OO_K$，则 $j(E)$ 是代数整数，且 $K(j(E))$ 恰为 $K$ 的 Hilbert 类域 $H_K$（第~11.3 节）；进一步添加 $E$ 的挠点经 Weber 函数的坐标，即可生成 $K$ 的全部射线类域，从而构造出 $K^{\mathrm{ab}}$。例如 $h_K = 1$ 的九个虚二次域（第~11.4 节）对应九个有理整数 $j$-不变量（如 $K = \Q(\sqrt{-163})$ 对应 $j\bigl(\frac{1 + \sqrt{-163}}{2}\bigr) = -640320^3$）。
+
+另一方面，当曲线亏格 $g \ge 2$ 时，其有理点行为与 $g = 0$（空或同构于 $\PP^1$）及 $g = 1$（有限生成阿贝尔群，秩可为正）截然不同：
+
+\begin{theorem}[Faltings 定理 / Mordell 猜想，陈述]\label{thm:ch18-faltings}
+  \idxtarget{idx:ch18-faltings}设 $C$ 为数域 $K$ 上亏格 $g \ge 2$ 的光滑射影曲线。则 $K$-有理点集 $C(K)$ 是有限集。
+\end{theorem}
+
+例如当 $n \ge 4$ 时，Fermat 曲线 $x^n + y^n = z^n$ 的亏格为 $(n - 1)(n - 2)/2 \ge 3$（命题~\ref{prop:ch13-plane-genus}），Faltings 定理立即说明其仅有有限组互素整数解（而完全无非平凡解则需要下文定理~\ref{thm:ch18-modularity} 的模性方法）。Faltings 的证明将问题经 Parshin 构造（以 $C(K)$ 中的点为分支点构造在固定有限素位集 $S$ 外好约化的高维覆盖族）归约为 \textbf{Shafarevich 猜想}（固定维数 $g$ 与坏约化集 $S$ 的主极化阿贝尔簇在 $K$ 上仅有有限个同构类），再借 Faltings 高度、阿贝尔簇 Galois 表示 $V_\ell(A)$ 的半单性以及 \textbf{Tate 同源猜想} $\Hom_K(A, B) \otimes_\Z \Q_\ell \xrightarrow{\sim} \Hom_{G_K}(V_\ell(A), V_\ell(B))$ 完成。对于 $A = \operatorname{Jac}(C)$，当 $r = \operatorname{rank} \operatorname{Jac}(C)(K) < g$ 时，Chabauty--Coleman 的 $p$-进积分方法还能有效界定甚至精确算出 $C(K)$。
+
 % ============================================================================
 \section{模形式与 Hecke 算子}\label{sec:ch18-modular}
 % ============================================================================
@@ -505,6 +529,26 @@ $-I$ 平凡作用。令 $S = \bigl(\begin{smallmatrix} 0 & -1\\ 1 & 0\end{smallm
 
 \textbf{函数域与几何 Langlands。}把 $\Q$ 换成有限域上曲线 $X$ 的函数域 $\F_q(X)$，$\GL_n$ 的 Langlands 对应已被证明（$n = 2$ 由 Drinfeld，一般 $n$ 由 L. Lafforgue），它是双射，并使 Satake 参数与 Frobenius 特征值相匹配。几何化之后，$X$ 取为复曲线：Galois 表示换成 ${}^LG$-平坦丛（即 $\pi_1(X) \to {}^LG$），自守函数换成 $G$-主丛模叠 $\mathrm{Bun}_G$ 上的层，Hecke 算子换成 Hecke 函子 $H_V$（$V \in \Rep({}^LG)$，由几何 Satake 等价给出）。几何 Langlands 对应把平坦丛 $\mathcal{E}$ 对应到 Hecke 特征层 $\mathcal{F}_{\mathcal{E}}$，满足 $H_V(\mathcal{F}_{\mathcal{E}}) \cong V_{\mathcal{E}} \boxtimes \mathcal{F}_{\mathcal{E}}$。$\GL_1$ 情形中 $\mathrm{Bun}_{\GL_1}$ 是 Picard 簇，秩 $1$ 局部系统对应 Picard 簇上的特征层，这是几何类域论。其范畴形式（导出范畴之间的等价）在 de Rham 设定下的非分歧情形已于 2024 年宣布完整证明。
 
+\subsection{Iwasawa 理论、\texorpdfstring{$p$}{p}-进 Hodge 理论与 Shimura 簇鸟瞰}\label{subsec:ch18-iwasawa-shimura}
+
+在 Langlands 纲领之外，现代算术代数几何的另外三条主干——Iwasawa 理论、$p$-进 Hodge 理论（含类完美空间）与 Shimura 簇——把椭圆曲线、模形式与 $p$-进分析紧密编织在一起。
+
+\idxtarget{idx:ch18-iwasawa-theory}\textbf{Iwasawa 理论。}固定素数 $p$。数域 $K$ 的 \textbf{$\Z_p$-扩张}（$\Z_p$-extension）是 Galois 群 $\Gamma = \Gal(K_\infty/K) \cong \Z_p$ 的无限扩张 $K_\infty = \bigcup_{n \ge 0} K_n$（其中 $\Gal(K_n/K) \cong \Z/p^n\Z$），标准例子是取自 $\Q(\zeta_{p^\infty})$ 的分圆 $\Z_p$-扩张（第~8.3 节）。将射有限群环组织为 \textbf{Iwasawa 代数}（Iwasawa algebra）$\Lambda \coloneqq \Z_p[\![\Gamma]\!] \coloneqq \varprojlim_n \Z_p[\Gamma/\Gamma^{p^n}]$；选定拓扑生成元 $\gamma \in \Gamma$ 并令 $T \coloneqq \gamma - 1$，给出拓扑环同构 $\Lambda \cong \Z_p[\![T]\!]$（二维完备正则局部环，见第~9.3 节 Cohen 结构定理）。
+
+记 $p^{e_n}$ 为 $K_n$ 类数的 $p$-部分。Iwasawa 将理想类群的 $p$-Sylow 子群取逆极限 $X_\infty \coloneqq \varprojlim_n \Cl(K_n)[p^\infty]$，证明它是有限生成挠 $\Lambda$-模。二维正则局部环 $\Lambda$ 上的结构定理断言 $X_\infty$ 在相差有限核与余核（拟同构）意义下同构于 $\bigoplus_i \Lambda/(p^{\mu_i}) \oplus \bigoplus_j \Lambda/(f_j(T))$（$f_j$ 为特异多项式），由此定义其\textbf{特征理想}（characteristic ideal）$\operatorname{char}_\Lambda(X_\infty) \coloneqq \bigl(p^\mu \prod_j f_j(T)\bigr)$，其中 $\mu = \sum \mu_i$、$\lambda = \sum \deg f_j$，并推出 \textbf{Iwasawa 类数渐近公式}：对充分大的 $n$ 有
+\[
+  e_n = \mu p^n + \lambda n + \nu \qquad (\nu \in \Z).
+\]
+\textbf{Iwasawa 主猜想}（对 $\Q$ 由 Mazur--Wiles 证明，对全实域由 Wiles 证明，椭圆曲线情形由 Skinner--Urban 取得突破）断言：算术侧模块 $X_\infty$（或其椭圆曲线对应物：Selmer 群的 Pontryagin 对偶）的特征理想，恰由解析侧的 \textbf{$p$-进 $L$-函数}（插值复 $L$-函数在负整数或中心点处的特殊值，如 Kubota--Leopoldt $p$-进 $L$-函数）作为 $\Lambda$ 中主理想生成。这可视为解析类数公式与 BSD 猜想在 $p$-进无限塔中的代数等价物。
+
+\idxtarget{idx:ch18-p-adic-hodge}\textbf{$p$-进 Hodge 理论与类完美空间。}对局部域 $K/\Q_p$ 上的光滑射影簇 $X$，其 $p$-进平展上同调 $H^i_{\et}(X_{\bar K}, \Q_p)$ 承载 $G_K = \Gal(\bar K/K)$ 的连续作用，与代数 de Rham 上同调 $H^i_{\mathrm{dR}}(X/K)$ 的比较构成复 Hodge 理论（卷四·第~18 章）的 $p$-进类比。Fontaine 构造了一列带有额外结构（滤过、Frobenius 与单值化算子）的\textbf{周期环}（period rings）$B_{\mathrm{cris}} \subset B_{\mathrm{st}} \subset B_{\mathrm{dR}}$，对 $G_K$ 的 $p$-进表示划出层级：晶体（对应好约化）$\subset$ 半稳定 $\subset$ de Rham（这正是注~\ref{rem:ch18-reciprocity} 中几何 Galois 表示在 $p$ 处应满足的条件），并由比较同构 $H^i_{\et}(X_{\bar K}, \Q_p) \otimes_{\Q_p} B_{\mathrm{dR}} \cong H^i_{\mathrm{dR}}(X/K) \otimes_K B_{\mathrm{dR}}$ 联系两套上同调。进一步，Scholze 引入的\textbf{类完美空间}（perfectoid space）在混合特征完备非阿基米德域（如 $\C_p$）与等特征 $p$ 完备域（其\textbf{倾斜} $\C_p^\flat$，环层由逆极限 $A^\flat = \varprojlim_{x \mapsto x^p} A/pA$ 构造）之间建立了保持平展景等价（$X_{\et} \simeq X^\flat_{\et}$）的\textbf{倾斜等价}（tilting equivalence），统一了 $p$-进局部 Langlands、高维权重--单值化问题与棱柱上同调的现代研究。
+
+\idxtarget{idx:ch18-shimura-variety}\textbf{Shimura 簇。}上半平面商 $Y_0(N) = \Gamma_0(N)\backslash\mathfrak{H}$ 是 $\GL_2$ 对应的最低维特例。对 $\Q$ 上连通约化群 $G$ 与 Hermitian 对称空间 $X$ 组成的 \textbf{Shimura 数据} $(G, X)$（满足 Deligne 公理），以及开紧子群 $K \subset G(\A_{\Q, f})$（$\A_{\Q, f} = \prod'_p \Q_p$ 为有限 Ad\`ele 环），复流形双陪集空间
+\[
+  \mathrm{Sh}_K(G, X)(\C) = G(\Q)\backslash\bigl(X \times G(\A_{\Q, f})/K\bigr)
+\]
+具有定义在反射域 $E(G, X)$ 上的典范准射影代数簇模型，称为 \textbf{Shimura 簇}（Shimura variety；例如 $G = \mathrm{GSp}_{2g}$ 给出参数化主极化 $g$ 维阿贝尔簇的 Siegel 模簇）。Shimura 簇的 $\ell$-进交上同调同时承载 Hecke 算子（自守侧）与 $\Gal(\Qbar/E)$（Galois 侧）的交换作用，是将高维自守表示与 Galois 表示几何地粘合起来的 Langlands 纲领核心几何实现。
+
 % ============================================================================
 \section{符号镜像：导子 11 的模性数值检验}\label{sec:ch18-code}
 % ============================================================================
@@ -604,7 +648,7 @@ p=47: N=40 = {2: 3, 5: 1}, point orders [1, 2, 4, 5, 10, 20]
   \begin{itemize}[leftmargin=1.4em]
     \item \textbf{完全不变量}：代数闭域上的椭圆曲线由 $j$-不变量完全分类（定理~\ref{thm:ch18-short-weierstrass}）；$k$ 上 $j$ 相同的曲线由扭曲类 $H^1(G_k, \Aut_{\bar k}E)$ 区分，$j \ne 0, 1728$ 时即 $k^\times/k^{\times 2}$。复椭圆曲线即格的位似类，由 $\SL_2(\Z)\backslash\mathfrak{H} \xrightarrow{j} \C$ 参数化。$E(\Q) \cong \Z^r \oplus T$，$T$ 在 Mazur 的 $15$ 个群之中。$\Q$ 上椭圆曲线的同源类由 $L(E, s)$ 决定（Faltings），由模性定理又与有理系数的权 $2$ 新形式一一对应，后者由几乎所有 Hecke 特征值决定（重数一）。$\bigoplus M_k(\SL_2(\Z)) = \C[E_4, E_6]$。
     \item \textbf{障碍与度量}：Hasse 原理对亏格 $1$ 的失效与 Selmer 上界的误差由 $\text{Ш}$ 度量；$j$ 相同而不同构由 $H^1$ 中的扭曲类度量；$E_2$ 的非模性由非全纯修正项 $3/(\pi\operatorname{Im}z)$ 度量；BSD 猜想把秩、$\text{Ш}$、周期、调节子、Tamagawa 数与 $L(E, s)$ 在 $s = 1$ 处的 Taylor 展开联系起来。
-    \item \textbf{跨章接口}：$E(k) \cong \Pic^0(E)$ 与 Weierstrass 方程来自第~13.2 节的 Riemann--Roch 定理；Hasse 界是第~13.3 节曲线 Riemann 假设的 $g = 1$ 情形，$1 - a_pT + pT^2$ 是 Frobenius 在 $H^1_{\et}$ 上的特征多项式；下降用到第~6.1 节的 $H^1$、第~8.2 节的 Kummer 理论与第~11.2 节的类数有限与单位定理；$\GL_1$ 的 Langlands 对应即第~11.3 节的 Artin 互反律；对偶群交换第~14.3 节的根与余根。$\wp$ 函数与 $\zeta(s)$ 见卷二·第~8 章；有限域上椭圆曲线的离散对数问题是卷五·第~19 章椭圆曲线密码的基础，Hasse 界保证 $\#E(\F_q)$ 接近 $q$；Hecke 算子的自伴性与谱分解对应卷二·第~12 章的 Hilbert 空间谱理论。
+    \item \textbf{跨章接口}：$E(k) \cong \Pic^0(E)$ 与 Weierstrass 方程来自第~13.2 节的 Riemann--Roch 定理；Hasse 界是第~13.3 节曲线 Riemann 假设的 $g = 1$ 情形，$1 - a_pT + pT^2$ 是 Frobenius 在 $H^1_{\et}$ 上的特征多项式；下降用到第~6.1 节的 $H^1$、第~8.2 节的 Kummer 理论与第~11.2 节的类数有限与单位定理；复乘主定理将第~11.3 节虚二次域的类域论显式化，Faltings 定理刻画 $g \ge 2$ 曲线有理点的有限性；Iwasawa 代数 $\Z_p[\![T]\!]$ 衔接第~9.3 节完备正则局部环与第~8.3 节 $\Z_p$-扩张；$\GL_1$ 的 Langlands 对应即第~11.3 节的 Artin 互反律，Shimura 簇与 $p$-进 Hodge 理论/类完美空间支撑高维互反猜想；对偶群交换第~14.3 节的根与余根。$\wp$ 函数与 $\zeta(s)$ 见卷二·第~8 章；有限域上椭圆曲线的离散对数问题是卷五·第~19 章椭圆曲线密码的基础，Hasse 界保证 $\#E(\F_q)$ 接近 $q$；Hecke 算子的自伴性与谱分解对应卷二·第~12 章的 Hilbert 空间谱理论。
   \end{itemize}
 \end{masterbox}
 

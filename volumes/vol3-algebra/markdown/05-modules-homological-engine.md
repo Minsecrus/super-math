@@ -409,6 +409,82 @@ flowchart LR
 
 例如实射影平面的胞腔链复形为 $0 \to {\mathbb{Z}} \xrightarrow{2} {\mathbb{Z}} \xrightarrow{0} {\mathbb{Z}} \to 0$（次数 $2, 1, 0$），$H_1 = {\mathbb{Z}}/2$，$H_2 = 0$。系数 ${\mathbb{Z}}/2$ 时 $H_2(C \otimes {\mathbb{Z}}/2) = {\mathbb{Z}}/2 \cong \operatorname{Tor}_1^{\mathbb{Z}}({\mathbb{Z}}/2, {\mathbb{Z}}/2)$；整系数上同调 $H^2 = {\mathbb{Z}}/2 \cong \operatorname{Ext}^1_{\mathbb{Z}}({\mathbb{Z}}/2, {\mathbb{Z}})$。其在奇异同调与奇异上同调中的对应版本及拓扑应用见卷四·第 10 章。
 
+### 5.3.5 代数 $K$-理论导引：$K_0, K_1, K_2$ 与高阶 $K$-群
+
+第 5.2 节表明，有限生成投射模未必自由（如 Dedekind 整环中的非主理想与 $M_n(k)$ 上的列空间）；更进一步，可逆矩阵也未必能分解为初等矩阵之积。代数 $K$-理论将投射模的分类、一般线性群的交换化以及初等矩阵之间的万有关系组织成一列同调不变量 $K_0(R), K_1(R), K_2(R), \dots$。
+
+> [!NOTE] 定义 5.36（Grothendieck 群 $K_0(R)$）
+> 设 $R$ 为含幺环，$\mathbf{Proj}(R)$ 为有限生成投射左 $R$-模构成的范畴。定义 $R$ 的**零阶 $K$-群**（Grothendieck 群）$K_0(R)$ 为由同构类 $[P]$（$P \in \mathbf{Proj}(R)$）生成、满足关系 $[P \oplus Q] = [P] + [Q]$ 的交换群（由于投射模的短正合列皆分裂，这等价于对每条短正合列 $0 \to P' \to P \to P'' \to 0$ 施加 $[P] = [P'] + [P'']$）。
+
+由群完备化的性质，在 $K_0(R)$ 中 $[P] = [Q]$ 当且仅当存在 $m \ge 0$ 使 $P \oplus R^m \cong Q \oplus R^m$（称 $P$ 与 $Q$ **稳定同构**）。对秩良定义的环，记**约化 $K_0$-群** $\widetilde{K}_0(R) \coloneqq K_0(R)/\langle [R] \rangle$（连通交换环上即 $\operatorname{ker}(\operatorname{rank} \colon K_0(R) \to {\mathbb{Z}})$）。典型例子如下：
+
+- 域、除环、交换局部环（定理 5.17）、PID（定理 5.2）以及多项式环 $k[x_1, \dots, x_n]$（Quillen–Suslin 定理）上有限生成投射模皆自由，故 $K_0(R) \cong {\mathbb{Z}}$，$\widetilde{K}_0(R) = 0$。
+- 若 $R$ 为 Dedekind 整环，顶外幂（行列式）诱导群同构 $\widetilde{K}_0(R) \xrightarrow{\sim} \operatorname{Pic}(R) \cong \operatorname{Cl}(R)$，于是 $K_0(R) \cong {\mathbb{Z}} \oplus \operatorname{Cl}(R)$（例如例 5.16 中 ${\mathbb{Z}}[\sqrt{-5}]$ 有 $K_0 \cong {\mathbb{Z}} \oplus {\mathbb{Z}}/2$，衔接第 11 章与第 12 章的 Picard 群 $\operatorname{Pic}(R)$）。
+- $K_0$ 是 Morita 不变量（第 4.2 节定理 4.26）：$K_0(M_n(R)) \cong K_0(R)$，例如 $K_0(M_n(k)) \cong {\mathbb{Z}}$ 由列空间 $[k^n]$ 生成。
+
+为构造 $K_1(R)$，沿嵌入 $A \mapsto \left(\begin{smallmatrix} A & 0 \\ 0 & 1 \end{smallmatrix}\right)$ 取稳定一般线性群 $\mathrm{GL}(R) \coloneqq \varinjlim \mathrm{GL}_n(R)$，并记 $E_n(R) \le \mathrm{GL}_n(R)$ 为初等矩阵 $e_{ij}(r) \coloneqq I + r E_{ij}$（$i \ne j$，$r \in R$）生成的子群，$E(R) \coloneqq \varinjlim E_n(R)$。
+
+> [!IMPORTANT] 引理 5.37（Whitehead 引理）
+> 对任意含幺环 $R$，初等子群 $E(R)$ 恰为 $\mathrm{GL}(R)$ 的换位子群：$E(R) = [\mathrm{GL}(R), \mathrm{GL}(R)]$；特别地 $E(R)$ 是完满群（$[E(R), E(R)] = E(R)$）。
+
+**证明.** 对两两不同的指标 $i, j, l$（$n \ge 3$）有换位子关系 $[e_{il}(r), e_{lj}(1)] = e_{ij}(r)$，故 $E(R) \subseteq [E(R), E(R)] \subseteq [\mathrm{GL}(R), \mathrm{GL}(R)]$。反之，对任意 $A \in \mathrm{GL}_n(R)$，令
+  
+$$
+\begin{aligned}
+      W(A) &\coloneqq
+      \begin{pmatrix} I & A \\ 0 & I \end{pmatrix}
+      \begin{pmatrix} I & 0 \\ -A^{-1} & I \end{pmatrix}
+      \begin{pmatrix} I & A \\ 0 & I \end{pmatrix} \\
+      &= \begin{pmatrix} 0 & A \\ -A^{-1} & 0 \end{pmatrix} \in E_{2n}(R),
+    \end{aligned}
+$$
+
+  则 $\operatorname{diag}(A, A^{-1}) = W(A) W(-I) \in E_{2n}(R)$。因而对任意 $A, B \in \mathrm{GL}_n(R)$，
+  
+$$
+\begin{aligned}
+      \operatorname{diag}\bigl(ABA^{-1}B^{-1}, I\bigr)
+      &= \operatorname{diag}(A, A^{-1})\operatorname{diag}(B, B^{-1}) \\
+      &\quad \cdot \operatorname{diag}\bigl((BA)^{-1}, BA\bigr) \in E_{2n}(R),
+    \end{aligned}
+$$
+
+  故 $[\mathrm{GL}(R), \mathrm{GL}(R)] \subseteq E(R)$。 $\blacksquare$
+
+> [!NOTE] 定义 5.38（Whitehead 群 $K_1(R)$、Steinberg 群与 Milnor $K_2(R)$）
+> 1. 定义**一阶 $K$-群**（Whitehead 群）为 $K_1(R) \coloneqq \mathrm{GL}(R)/E(R) = \mathrm{GL}(R)^{\mathrm{ab}}$。当 $R$ 交换时，行列式给出可裂满射 $\det \colon K_1(R) \twoheadrightarrow R^\times$，于是 $K_1(R) \cong R^\times \oplus SK_1(R)$，其中 $SK_1(R) \coloneqq \mathrm{SL}(R)/E(R)$；对域与欧氏整环（如 ${\mathbb{Z}}, k[x]$）有 $SK_1(R) = 0$，故 $K_1(k) \cong k^\times$、$K_1({\mathbb{Z}}) \cong \{\pm 1\}$。对除环 $D$，$K_1(D) \cong D^\times/[D^\times, D^\times]$（Dieudonné 行列式）。
+> 2. 对 $n \ge 3$，定义 **Steinberg 群**（Steinberg group）$\mathrm{St}_n(R)$ 为由生成元 $x_{ij}(r)$（$1 \le i \ne j \le n$，$r \in R$）受以下初等关系生成的群：
+>
+> $$
+> \begin{gathered}
+> x_{ij}(r)x_{ij}(s) = x_{ij}(r + s), \\
+>       [x_{ij}(r), x_{kl}(s)] = \begin{cases}
+>         x_{il}(rs), & j = k,\ i \ne l, \\
+>         1, & j \ne k,\ i \ne l.
+>       \end{cases}
+> \end{gathered}
+> $$
+>
+>     令 $\mathrm{St}(R) \coloneqq \varinjlim \mathrm{St}_n(R)$，满同态 $\phi \colon \mathrm{St}(R) \twoheadrightarrow E(R)$（$x_{ij}(r) \mapsto e_{ij}(r)$）是完满群 $E(R)$ 的万有中心扩张。定义 **Milnor $K_2$-群**为
+>
+> $$
+> \begin{aligned}
+>         K_2(R) &\coloneqq \operatorname{ker}\bigl(\phi \colon \mathrm{St}(R) \twoheadrightarrow E(R)\bigr) \\
+>         &= Z(\mathrm{St}(R)) \cong H_2(E(R), {\mathbb{Z}}).
+>       \end{aligned}
+> $$
+
+对域 $F$，**Matsumoto 定理**给出 $K_2(F)$ 的纯算术展示：它由双线性**Steinberg 符号** $\{u, v\}$（$u, v \in F^\times$）生成，受 Steinberg 关系 $\{u, 1 - u\} = 1$（$u \ne 0, 1$）约束（即与 Milnor $K$-群 $K_2^M(F)$ 一致）。据此有 $K_2({\mathbb{F}}_q) = 0$，$K_2({\mathbb{Z}}) \cong {\mathbb{Z}}/2$（由 $\{-1, -1\}$ 生成），而 Tate 定理给出 $K_2({\mathbb{Q}}) \cong \{\pm 1\} \oplus \bigoplus_{p \text{ 奇素数}} {\mathbb{F}}_p^\times$（其分解蕴含二次互反律）。更深刻地，**Merkurjev–Suslin 定理**断言：若 $n$ 在域 $F$ 中可逆且 $F$ 含 $n$ 次本原单位根 $\zeta_n$，则范数剩余同态诱导同构
+
+$$
+K_2(F)/n K_2(F) \xrightarrow{\;\sim\;} \operatorname{Br}_n(F),
+$$
+
+将 $\{a, b\}$ 映至循环代数类（$n = 2$ 时即第 4.2 节四元数代数 $[(a, b)_F] \in \operatorname{Br}_2(F)$，并与第 1.2 节的 Hasse–Witt / Clifford 不变量直接对接）。
+
+> **注 5.39（高阶代数 $K$-群：Quillen $+$-构造与 $Q$-构造）**：
+  为统一定义任意阶的代数 $K$-群 $K_n(R)$（$n \ge 0$），Quillen 给出了两种等价的拓扑–范畴构造。(1) **$+$-构造**：在分类空间 $B\mathrm{GL}(R)$（卷四·第 14 章）上粘贴 $2$-胞腔与 $3$-胞腔以杀去完满正规子群 $E(R) \trianglelefteq \pi_1(B\mathrm{GL}(R))$ 而不改变整同调，所得空间记为 $B\mathrm{GL}(R)^+$，令 $K_n(R) \coloneqq \pi_n(B\mathrm{GL}(R)^+)$（$n \ge 1$），它在 $n = 1, 2$ 时分别复原 $K_1(R)$ 与 $K_2(R) \cong H_2(E(R), {\mathbb{Z}})$。(2) **$Q$-构造**：对任意正合范畴 $\mathcal{E}$（如 $\mathbf{Proj}(R)$ 或概形上的凝聚层范畴），构造范畴 $Q\mathcal{E}$ 将可容许单射与满射编入态射，令 $K_n(\mathcal{E}) \coloneqq \pi_{n+1}(BQ\mathcal{E}, 0)$（$n \ge 0$）。借助 $Q$-构造，Quillen 算出有限域的高阶 $K$-群：$K_{2i}({\mathbb{F}}_q) = 0$、$K_{2i-1}({\mathbb{F}}_q) \cong {\mathbb{Z}}/(q^i - 1)$（$i \ge 1$），并建立了局部化长正合列，使代数 $K$-理论成为连接算术几何、拓扑与同调代数的统一框架。
+
 ## 5.4 形式化与符号镜像
 
 ### 5.4.1 Lean 4：模、自由模与投射模
@@ -512,7 +588,7 @@ for sizes in ([2, 2], [2, 1, 1]):
 > [!NOTE] 分类不变量账本与跨章联系
 > - **完全不变量**：PID 上有限生成模在同构下由（秩，不变因子 $a_1 \mid \cdots \mid a_t$）完全分类，等价地由（秩，初等因子的多重集）分类；PID 上矩阵在相抵下由 Smith 标准型分类，可由行列式因子 $\Delta_k$ 算出；$M_n(k)$ 中矩阵在相似下由 $xI - A$ 的不变因子分类（有理标准型），$\chi_A$ 分裂时由初等因子分类（Jordan 标准型，第 1.1 节）；有限阿贝尔群由每个素数 $p$ 上的一个整数分拆分类。
 > - **同调判据**：$P$ 投射 $\iff \operatorname{Ext}^1(P, -) = 0$；$I$ 内射 $\iff \operatorname{Ext}^1(R/{\mathfrak{a}}, I) = 0$（Baer）；$F$ 平坦 $\iff \operatorname{Tor}_1(R/{\mathfrak{a}}, F) = 0$（理想判据）；$\operatorname{pd} M \le n \iff \operatorname{Ext}^{n+1}(M, -) = 0$；$M$ 被 $N$ 的扩张由 $\operatorname{Ext}^1(M, N)$ 分类。
-> - **障碍的度量**：投射不自由由类群（第 11 章）或 Morita 型的维数条件度量；无挠不平坦由 $\operatorname{Tor}_1$ 度量；整体维数在三个试水模型上分别为 $1$、$\infty$、$0$。
+> - **障碍的度量与代数 $K$-理论**：投射不自由由 Grothendieck 群 $K_0(R)$ 度量（Dedekind 整环上 $\widetilde{K}_0(R) \cong \operatorname{Pic}(R) \cong \operatorname{Cl}(R)$，第 11、12 章）；稳定线性群的交换化给出 $K_1(R) = \mathrm{GL}(R)/E(R)$；Steinberg 群的核给出 $K_2(R) = H_2(E(R), {\mathbb{Z}})$，经 Merkurjev–Suslin 定理连接 Brauer 群 $\operatorname{Br}_n(F)$（第 4.2 节）；高阶 $K_n(R)$ 由 Quillen $+$-构造与 $Q$-构造定义。无挠不平坦由 $\operatorname{Tor}_1$ 度量；整体维数在三个试水模型上分别为 $1$、$\infty$、$0$。
 > - **跨章贯通**：导出函子的一般框架见卷一·第 10 章，$\operatorname{Ext}^n = \operatorname{Hom}_{D(R)}(-, -[n])$ 见卷一·第 17 章；第 6 章把群上同调与 Hochschild 上同调写成 $\operatorname{Ext}_{{\mathbb{Z}}[G]}$ 与 $\operatorname{Ext}_{A^e}$；第 10 章用 Koszul 复形与 $\operatorname{Ext}$ 定义深度，证明 $\operatorname{gl.dim} k[x_1, \dots, x_n] = n$；万有系数定理用于卷四·第 10 章的同调计算。
 
 ## 本章习题

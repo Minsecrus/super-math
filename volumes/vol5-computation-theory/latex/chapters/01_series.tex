@@ -141,6 +141,16 @@
 \end{enumerate}
 \end{pitfall}
 
+\begin{remark}[Joyal 组合种与函子化计数的统一视角]\label{rem:ch1-joyal-species}\idxtarget{idx:ch1-combinatorial-species}
+普通与指数生成函数中的运算并非巧合，它们在范畴论框架下统一为\term{组合种}（combinatorial species）。记 $\mathbf{Bij}$ 为有限集及其间双射构成的群胚（参见卷一·第~2 章与第~4 章）；一个组合种即函子 $F:\mathbf{Bij}\to\FinSet$，它将每个有限标号集 $U$ 映为 $U$ 上全部 $F$-结构之有限集 $F[U]$，并将双射 $\sigma:U\xrightarrow{\sim}V$ 映为结构重标号（传输）双射 $F[\sigma]:F[U]\xrightarrow{\sim}F[V]$。令 $F[n]\coloneqq F[\{1,\dots,n\}]$，则 $F$ 同时绑定三类生成函数：
+\begin{enumerate}
+  \item \textbf{指数生成函数}：$F(z)\coloneqq\sum_{n\ge 0}|F[n]|\frac{z^n}{n!}$，统计带标号结构；
+  \item \textbf{无标号普通生成函数}：$\widetilde{F}(z)\coloneqq\sum_{n\ge 0}|F[n]/S_n|\,z^n$，对 $S_n$ 的重标号作用取商；
+  \item \textbf{轮换指标级数}：$Z_F(s_1,s_2,\dots)\coloneqq\sum_{n\ge 0}\frac{1}{n!}\sum_{\sigma\in S_n}|\mathrm{Fix}(F[\sigma])|\prod_{j\ge 1}s_j^{c_j(\sigma)}$，满足 $F(z)=Z_F(z,0,0,\dots)$ 与 $\widetilde{F}(z)=Z_F(z,z^2,z^3,\dots)$（衔接第~1.3 节的 P\'olya 理论）。
+\end{enumerate}
+种层面的自然构造——不相交并 $(F+G)[U]\coloneqq F[U]\sqcup G[U]$、标号积 $(F\cdot G)[U]\coloneqq\bigsqcup_{U=S\sqcup T}F[S]\times G[T]$、部分分拆复合 $(F\circ G)[U]\coloneqq\bigsqcup_{\pi\in\Pi(U)} F[\pi]\times\prod_{B\in\pi} G[B]$（要求 $G[\emptyset]=\emptyset$）与指点求导 $F'[U]\coloneqq F[U\sqcup\{*\}]$——在取基数时精确降维为形式幂级数的 $+,\cdot,\circ,D$。特别地，取 $F=E$（常值集合种，$E[U]=\{U\}$，$E(z)=e^z$）与连通种 $D$，同构 $H\cong E\circ D$ 直接把定理~\ref{thm:ch1-exp-formula} 的指数公式提升为结构性的自然同构。
+\end{remark}
+
 % ----------------------------------------------------------------------------
 \section{容斥原理、偏序集 M\"obius 反演与 Dilworth/Sperner 极值定理}\label{sec:ch1-poset-mobius}
 % ----------------------------------------------------------------------------
@@ -258,6 +268,41 @@
 构造证明之外，Dilworth 定理还可通过二分图匹配在多项式时间内显式求解：把 $P$ 复制为左右两部分 $P^-, P^+$，对所有严格可比对 $x<y$ 连边 $(x^-, y^+)$。大小为 $m$ 的匹配将 $P$ 接成 $n-m$ 条不相交路径（即链，因严格偏序无环），故最小链覆盖数等于 $n-\nu$（$\nu$ 为最大匹配数）。由第~7 章的 K\"onig 定理，最小点覆盖大小亦为 $\nu$；左右副本均未被该点覆盖选中的元素至少有 $n-\nu$ 个且两两不可比，直接读出最大反链。
 \end{remark}
 
+除了偏序集上的 M\"obius 反演，容斥思想在枚举组合中的另一大推广是\term{符号反转对合}（sign-reversing involution）：通过把带正负号的交错和中的“坏对象”两两配对抵消，仅留下纯粹无交叠的“好对象”。其在格路径计数与行列式恒等式中的经典结晶如下。
+
+\begin{theorem}[Lindstr\"om--Gessel--Viennot（LGV）不相交格路径引理]\label{thm:ch1-lgv}\idxtarget{idx:ch1-lgv-lemma}
+设 $G=(V,E)$ 为有限有向无环图（DAG），边权 $w:E\to R$ 取值于交换环 $R$。定义一条有向路径 $P$ 的权为 $w(P)\coloneqq\prod_{e\in P}w(e)$。给定 $k$ 个起点 $A=(a_1,\dots,a_k)$ 与 $k$ 个终点 $B=(b_1,\dots,b_k)$，构造 $k\times k$ 路径权矩阵 $M=(m_{ij})_{1\le i,j\le k}$，其中
+\[
+  m_{ij} \coloneqq \sum_{P:\,a_i\to b_j} w(P).
+\]
+对任意置换 $\pi\in S_k$，记 $\mathcal{N}(A,B_\pi)$ 为全体由 $k$ 条顶点两两不相交的有向路径 $P_i:a_i\to b_{\pi(i)}$（$1\le i\le k$）组成的 $k$-元组 $\mathbf{P}=(P_1,\dots,P_k)$ 之集，其权为 $w(\mathbf{P})\coloneqq\prod_{i=1}^k w(P_i)$。则
+\begin{equation}\label{eq:ch1-lgv}
+  \det M = \sum_{\pi\in S_k} \operatorname{sgn}(\pi)
+           \sum_{\mathbf{P}\in\mathcal{N}(A,B_\pi)} w(\mathbf{P}).
+\end{equation}
+特别地，若 $(A,B)$ 满足平面无交错条件（即仅当 $\pi=\id$ 时 $\mathcal{N}(A,B_\pi)$ 非空），则 $\det M = \sum_{\mathbf{P}\in\mathcal{N}(A,B_{\id})} w(\mathbf{P})$ 精确给出不相交路径族的带权计数。
+\end{theorem}
+
+\begin{proof}
+按 Leibniz 行列式展开式将 $\det M$ 写成全部路径元组（允许相交）的带符号和：
+\[
+  \det M = \sum_{(\pi,\mathbf{P})\in\mathcal{P}} \operatorname{sgn}(\pi)\,w(\mathbf{P}),
+\]
+其中 $\mathcal{P}$ 由全部满足 $P_i:a_i\to b_{\pi(i)}$（$1\le i\le k$）的对 $(\pi,\mathbf{P})$ 构成。将 $\mathcal{P}$ 分为无交子集 $\mathcal{N}\coloneqq\bigsqcup_{\pi\in S_k}\{\pi\}\times\mathcal{N}(A,B_\pi)$ 与有交子集 $\mathcal{I}\coloneqq\mathcal{P}\setminus\mathcal{N}$。固定顶点集 $V$ 上的任意一个全序 $\prec$，在 $\mathcal{I}$ 上构造映射 $\Phi:\mathcal{I}\to\mathcal{I}$ 如下：
+
+对任意 $(\pi,\mathbf{P})\in\mathcal{I}$，由于至少存在两条路径共享顶点，集合 $S(\mathbf{P})\coloneqq\{v\in V : |\{i\in[k] : v\in P_i\}|\ge 2\}$ 非空。取 $S(\mathbf{P})$ 中关于 $\prec$ 的最小顶点 $v^*$，再在包含 $v^*$ 的路径指标集中取最小的两个指标 $i < j$。因 $G$ 无环，$v^*$ 在 $P_i$ 与 $P_j$ 中均恰出现一次。将 $P_i$ 拆分为 $a_i\to v^*$ 的前缀 $P_i^-$ 与 $v^*\to b_{\pi(i)}$ 的后缀 $P_i^+$，同样将 $P_j$ 拆分为 $P_j^-$ 与 $P_j^+$，互换两者的后缀并令
+\[
+  P_i' \coloneqq P_i^- \circ P_j^+,\qquad
+  P_j' \coloneqq P_j^- \circ P_i^+,\qquad
+  \pi' \coloneqq \pi\circ (i\,j),
+\]
+其余路径保持不变，定义 $\Phi(\pi,\mathbf{P})\coloneqq(\pi',\mathbf{P}')$。
+
+直接检验 $\Phi$ 的三项性质：(1) \textbf{权不变性}：$\mathbf{P}'$ 与 $\mathbf{P}$ 的边多重集完全相同，故 $w(\mathbf{P}')=w(\mathbf{P})$；(2) \textbf{符号反转性}：$\pi'$ 与 $\pi$ 差一个对换，故 $\operatorname{sgn}(\pi')=-\operatorname{sgn}(\pi)$；(3) \textbf{无不动点对合性}：后缀互换不改变任何顶点在路径元组中的总出现次数（特别地，$v^*$ 仍属 $P_i', P_j'$ 且不含其他变更），因此 $S(\mathbf{P}')=S(\mathbf{P})$，最小交点仍为 $v^*$，包含 $v^*$ 的最小两指标仍为 $i<j$，故再施一次 $\Phi$ 恰好复原 $(\pi,\mathbf{P})$。由此 $\mathcal{I}$ 上所有项两两配对精确相消，仅余 $\mathcal{N}$ 给出 \eqref{eq:ch1-lgv}。
+\end{proof}
+
+作为直接推论，在二维整数格 $\Z^2$（允许向右 $(1,0)$ 与向上 $(0,1)$ 步）上，令起点 $a_i=(-i,0)$、终点 $b_j=(0,j)$（$0\le i,j<k$），则 $m_{ij}=\binom{i+j}{i}$，且平面拓扑保证仅恒等置换 $\pi=\id$ 存在唯一的不相交路径族，立即导出二项式 Hankel 行列式 $\det\bigl(\binom{i+j}{i}\bigr)_{0\le i,j<k}=1$；类似地，在半平面 $y\le x$ 上取 $a_i=(-i,-i)$、$b_j=(j,j)$ 即得 Catalan 数 Hankel 行列式 $\det(C_{i+j})_{0\le i,j<k}=1$，配合网格边权更可导出半标准 Young 表计数的 Jacobi--Trudi 行列式公式。
+
 % ----------------------------------------------------------------------------
 \section{群作用、Burnside 引理与 P\'olya 计数定理}\label{sec:ch1-burnside-polya}
 % ----------------------------------------------------------------------------
@@ -347,6 +392,43 @@
   代入 $s_j=2$ 得 $2$-色方案数 $240/24=10$；代入 $s_j=3$ 得 $3$-色方案数 $1368/24=57$。
 \end{enumerate}
 \end{example}
+
+在对称群 $S_n$ 与对称函数的表示论接口上，除了轮换指标多项式外，最具结构深度的双射计数工具是连接排列、非负整数矩阵与 Young 表（参见卷三·第~3 章）的 Robinson--Schensted--Knuth 对应。
+
+\begin{definition}[Young 图、标准与半标准 Young 表及行插入]\label{def:ch1-rsk-def}
+设 $\lambda=(\lambda_1\ge\lambda_2\ge\dots\ge\lambda_\ell>0)$ 为 $n$ 的一个整数分拆（记作 $\lambda\vdash n$），其 \term{Young 图}（Young diagram）由左对齐的 $\ell$ 行方格构成，第 $r$ 行含 $\lambda_r$ 格。
+\begin{enumerate}
+  \item 在 $\lambda$ 的方格中填入正整数，若每行从左到右\emph{弱递增}、每列从上到下\emph{严格递增}，称为形为 $\lambda$ 的\term{半标准 Young 表}（semistandard Young tableau，SSYT）；若恰好将 $1,2,\dots,n$ 各填一次（从而行、列皆严格递增），则称为\term{标准 Young 表}（standard Young tableau，SYT），记全体形为 $\lambda$ 的标准 Young 表集合为 $\mathrm{SYT}(\lambda)$，$f^\lambda\coloneqq|\mathrm{SYT}(\lambda)|$。
+  \item \textbf{Schensted 行插入}（row insertion）$P\leftarrow x$：向半标准 Young 表 $P$ 插入正整数 $x$ 时，在第 $1$ 行寻找最左端严格大于 $x$ 的元素 $y$；若存在，则用 $x$ 替换 $y$（称为\term{挤出} $y$），并递归将 $y$ 插入第 $2$ 行；若不存在（即 $x$ 不小于该行所有元素），则将 $x$ 追加到第 $1$ 行末尾并终止，新表比原表恰多出一个外角方格。
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Robinson--Schensted--Knuth（RSK）对应与 Cauchy 恒等式]\label{thm:ch1-rsk}\idxtarget{idx:ch1-rsk-correspondence}
+\begin{enumerate}
+  \item \textbf{排列的 RS 双射}：对任意置换 $\pi=(\pi_1,\dots,\pi_n)\in S_n$，从空表 $P_0=Q_0=\emptyset$ 出发，第 $t$ 步令 $P_t\coloneqq P_{t-1}\leftarrow\pi_t$，并在 $Q_{t-1}$ 的同一新增外角位置填入 $t$ 得 $Q_t$（分别称为\term{插入表}与\term{记录表}）。映射 $\pi\mapsto(P_n,Q_n)$ 给出双射
+  \begin{equation}\label{eq:ch1-rs-bijection}
+    \mathrm{RS}:\, S_n \xrightarrow{\;\sim\;} \bigsqcup_{\lambda\vdash n} \mathrm{SYT}(\lambda)\times\mathrm{SYT}(\lambda),
+  \end{equation}
+  立即推出维数平方和恒等式 $\sum_{\lambda\vdash n}(f^\lambda)^2 = n!$（与卷三·第~3 章中 $S_n$ 群代数 $\C[S_n]\cong\bigoplus_{\lambda\vdash n}\End(S^\lambda)$ 的 Artin--Wedderburn 分解精确对应）。此外，若 $\mathrm{RS}(\pi)=(P,Q)$，则 $\mathrm{RS}(\pi^{-1})=(Q,P)$，且形状 $\lambda$ 的第一行长度 $\lambda_1$ 恰等于 $\pi$ 的最长递增子序列长度，第一列高度 $\ell(\lambda)$ 恰等于 $\pi$ 的最长递减子序列长度。
+  \item \textbf{矩阵 RSK 与 Schur 函数 Cauchy 恒等式}：将有限支撑非负整数矩阵 $A=(a_{ij})_{1\le i\le m,\,1\le j\le n}\in\N^{m\times n}$ 编码为按第一行升序（第一行相同时第二行升序）排列的双行字，其中数对 $(i,j)$ 重复出现 $a_{ij}$ 次；依次将底行字母行插入 $P$ 并在对应新增格的 $Q$ 中填入顶行字母，便得到 $\N^{m\times n}$ 到同形半标准 Young 表对 $(P,Q)$（$P$ 填自 $[n]$，$Q$ 填自 $[m]$）的双射。定义 \term{Schur 多项式} $s_\lambda(x_1,\dots,x_m)\coloneqq\sum_{T\in\mathrm{SSYT}_m(\lambda)}\prod_{i=1}^m x_i^{\#\{i\in T\}}$，比较双射两侧的多元生成函数立得 \term{Cauchy 恒等式}：
+  \begin{equation}\label{eq:ch1-cauchy-schur}
+    \prod_{i=1}^{m}\prod_{j=1}^{n}\frac{1}{1 - x_i y_j}
+    = \sum_{\lambda} s_\lambda(x_1,\dots,x_m)\,s_\lambda(y_1,\dots,y_n).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) \textbf{良定义与可逆性}：每次行插入均保持每行弱递增（对排列因元素互异故严格递增）；若第 $r$ 行第 $c$ 格的元素 $y$ 被 $x<y$ 挤出，因原表第 $r+1$ 行第 $c$ 格（若存在）必严格大于 $y$，故 $y$ 在第 $r+1$ 行的落位必在第 $c$ 列或更左侧，这保证了第 $r+1$ 行与第 $r$ 行之间的列严格递增性不被破坏。逆映射由\term{逆向挤出}唯一确定：在 $Q_n$ 中定位最大标号 $n$ 所在的唯一外角格 $(r,c)$，取出 $P_n$ 中该格元素 $z$；若 $r>1$，在第 $r-1$ 行中寻找最右端严格小于 $z$ 的元素 $w$（由于列严格递增，$P_n(r-1,c)<z$ 必存在）并用 $z$ 替换 $w$，逐行向上挤出直至从第 $1$ 行弹出 $\pi_n$，得到 $(P_{n-1},Q_{n-1})$。该过程与正向行插入逐行互逆，故 $\mathrm{RS}$ 为双射。
+
+\textbf{最长递增子序列刻画}：用归纳法验证第 $t$ 步时 $P_t$ 第 $1$ 行第 $k$ 格的数值，恰等于前缀 $(\pi_1,\dots,\pi_t)$ 中全部长为 $k$ 的递增子序列之最小末项。事实上，插入新数 $\pi_t$ 时，它能接在长为 $k-1$ 的递增子序列之后当且仅当 $\pi_t$ 严格大于第 $1$ 行第 $k-1$ 格；若它又小于第 $1$ 行第 $k$ 格，便将其替换为更小的长为 $k$ 递增子序列末项；若大于整行，则末尾新增一格使最长递增子序列长度加 $1$。由此 $\lambda_1$ 必等于 $\pi$ 的最长递增子序列长度。由 $\lambda_1\cdot\ell(\lambda)\ge n$ 立即推得 Erd\H{o}s--Szekeres 定理：任意长为 $ab+1$ 的互异实数列必含长 $a+1$ 的递增子序列或长 $b+1$ 的递减子序列。
+
+(2) 当双行字中同一顶行标号 $i$ 连续出现时，对应的底行标号按弱递增次序依次行插入，每次挤出路径严格向右移动，故记录表 $Q$ 中填入相同数字 $i$ 的方格形成水平条（每列至多一格），从而 $Q$ 为合法半标准 Young 表；逆向挤出时只需总是选取 $Q$ 中最大标号所占方格的最右端者，即可唯一还原整个矩阵 $A$。最后对矩阵 $A$ 赋权 $\prod_{i,j}(x_i y_j)^{a_{ij}}$，左端按项求和为 $\prod_{i,j}\sum_{a_{ij}\ge 0}(x_i y_j)^{a_{ij}}=\prod_{i,j}(1-x_i y_j)^{-1}$，右端按同形 SSYT 对 $(P,Q)$ 分组求和即得 \eqref{eq:ch1-cauchy-schur}。
+\end{proof}
+
+\begin{remark}[LGV 引理与 Schur 多项式的交汇]\label{rem:ch1-lgv-schur}
+将定理~\ref{thm:ch1-lgv} 的 LGV 引理应用于带水平边权 $x_1,\dots,x_m$ 的网格图，每个半标准 Young 表 $T\in\mathrm{SSYT}_m(\lambda)$ 均唯一对应一族从起点 $a_i=(1-i,1)$ 到终点 $b_i=(\lambda_i+1-i,m)$ 的不相交格路径，从而立得 Schur 多项式的 \term{Jacobi--Trudi 行列式恒等式} $s_\lambda(x)=\det\bigl(h_{\lambda_i-i+j}(x)\bigr)_{1\le i,j\le \ell}$（其中 $h_k$ 为完全齐次对称多项式）。这把生成函数、不相交格路径、RSK 双射与卷三·第~3 章对称群不可约表示紧密焊为一体。
+\end{remark}
 
 % ----------------------------------------------------------------------------
 \section{算法镜像：Rust 形式幂级数 Newton 求逆与 P\'olya 颈链计数}\label{sec:ch1-code-mirror}

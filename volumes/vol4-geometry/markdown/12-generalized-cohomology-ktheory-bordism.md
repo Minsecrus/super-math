@@ -235,18 +235,36 @@ $$
 
 (3) 若 ${\mathbb{R}}^m$ 是除法代数或 $S^{m-1}$ 可平行化，则 $S^{m-1}$ 为 $H$-空间；当 $m=2k+1\ge 3$ 为奇数时，$S^{2k}$ 不是 $H$-空间（因 $K(S^{2k}\times S^{2k})\cong{\mathbb{Z}}[\alpha,\beta]/(\alpha^2,\beta^2)$，任何具单位元乘法必有 $\mu^*(\gamma)=\alpha+\beta+c\alpha\beta$，平方得 $0=\mu^*(\gamma^2)=2\alpha\beta\ne 0$，矛盾）；当 $m=2n$ 为偶数时，对 $H$-空间乘法 $g:S^{2n-1}\times S^{2n-1}\to S^{2n-1}$ 作 Hopf 构造得映射 $\hat g:S^{4n-1}\to S^{2n}$ 具有 Hopf 不变量 $\pm 1$，由 (2) 立得 $n\in\{1,2,4\}$，即 $m\in\{2,4,8\}$（连同平凡情形 $m=1$）。 $\blacksquare$
 
+为从已知的普通上同调系统地计算任意 CW 复形的广义上同调（特别是 $K(X)$ 与配边群），以及按不同素数与色层拆解稳定同伦范畴，需要以下两项核心工具。
+
+> [!IMPORTANT] 定理 12.11（Atiyah–Hirzebruch 谱序列（AHSS））
+> 设 $E^*$ 为由谱 $E$ 表出的广义上同调理论，$X$ 为有限（或有限维）CW 复形。以骨架滤过 $\emptyset=X^{(-1)}\subseteq X^{(0)}\subseteq\cdots\subseteq X^{(d)}=X$ 诱导出长正合列正合偶，便得收敛至 $E^*(X)$ 的 **Atiyah–Hirzebruch 谱序列** $\{E_r^{p,q},\mathrm{d}_r\}_{r\ge 2}$，微分 $\mathrm{d}_r\colon E_r^{p,q}\to E_r^{p+r,q-r+1}$，其 $E_2$ 页由普通上同调给出：
+>
+> $$
+> E_2^{p,q} \cong H^p\bigl(X;\,E^q(\mathrm{pt})\bigr) \Longrightarrow E^{p+q}(X) \tag{12.6}
+> $$
+>
+> （对广义同调理论 $E_*$，相应地有 $E^2_{p,q}\cong H_p(X;E_q(\mathrm{pt}))\Longrightarrow E_{p+q}(X)$）。
+
+当取复 $K$-理论 $E=\mathrm{KU}$ 时，由 Bott 周期性有 $\mathrm{KU}^{2k}(\mathrm{pt})\cong{\mathbb{Z}}$ 与 $\mathrm{KU}^{2k+1}(\mathrm{pt})=0$，故 $E_2$ 页仅在偶数行 $q=2k$ 非零，一切偶次微分 $\mathrm{d}_{2r}$ 自动为零；首个可能非零微分是整系数 Steenrod 运算 $\mathrm{d}_3 = \operatorname{Sq}^3_{{\mathbb{Z}}}\colon H^p(X;{\mathbb{Z}})\to H^{p+3}(X;{\mathbb{Z}})$（它在有理化下消失）。事实上，对任意有限 CW 复形，$E_r\otimes{\mathbb{Q}}$ 上全部高阶微分恒为零，从而 AHSS 立即导出有理 Chern 示性标同构 $\mathrm{KU}^*(X)\otimes{\mathbb{Q}}\xrightarrow{\sim} H^*(X;{\mathbb{Q}})[u,u^{-1}]$（$|u|=-2$）；而当 $H^*(X;{\mathbb{Z}})$ 集中于偶数维时（如 ${\mathbb{CP}}^n$、复 Grassmannian 与 $S^{2m}$），谱序列直接坍塌于 $E_2$ 页，即 $K^0(X)$ 与 $H^{\mathrm{even}}(X;{\mathbb{Z}})$ 加法同构。
+
+> [!NOTE] 定义 12.12（Bousfield 局部化）
+> 在稳定同伦范畴 $\mathrm{Ho}(\mathbf{Sp})$（卷一·第 18 章）中固定一个谱 $E$（表出广义同调 $E_*$）。称谱映射 $f\colon X\to Y$ 为 **$E$-等价**，若 $E_*(f)$ 为同构；称谱 $Z$ 为 **$E$-局部谱**（$E$-local spectrum），若对一切满足 $E_*(W)=0$ 的谱 $W$ 皆有 $[W,Z]=0$。**Bousfield 局部化定理**断言：对任意谱 $E$，存在幂等局部化函子 $L_E\colon\mathrm{Ho}(\mathbf{Sp})\to\mathrm{Ho}(\mathbf{Sp})$ 及自然变换 $\eta_X\colon X\to L_E X$，使 $\eta_X$ 是 $E$-等价且 $L_E X$ 为 $E$-局部谱（即 $\eta_X$ 在所有映入 $E$-局部谱的映射中具始对象泛性质）。
+
+特取 $E=H{\mathbb{Q}}$ 时，$L_{H{\mathbb{Q}}}$ 恰为有理化（滤去全部有限挠，对应第 11.3 节的有理同伦世界）；特取 $E=H{\mathbb{Z}}_{(p)}$ 时，给出素数 $p$ 处的局部化；而在下节的复配边与色同伦理论中，对 Morava $K$-理论 $K(n)$ 与 Johnson–Wilson 谱 $E(n)$ 施行 Bousfield 局部化，便将球面稳定同伦群按“色高”逐层剖解。
+
 ## 12.3 Thom 配边理论与高维流形手术
 
 若将奇异同调中的单纯形闭链替换为光滑闭流形，便步入配边理论——另一类与稳定同伦群直接同构的广义同调理论。
 
-> [!NOTE] 定义 12.11（无定向与定向配边群及配边环）
+> [!NOTE] 定义 12.13（无定向与定向配边群及配边环）
 > 设 $Y_0,Y_1$ 为闭光滑 $n$-流形（紧致无边）。
 >
 > 1. 称 $Y_0$ 与 $Y_1$ **无定向配边**，若存在紧光滑 $(n+1)$-流形 $W$（带边界领口邻域以保证光滑粘合）满足 $\partial W\cong Y_0\sqcup Y_1$。利用圆柱 $[0,1]\times Y$、反转配边与沿领口双侧粘合，配边构成等价关系。等价类集合在无交并 $\sqcup$ 下成阿贝尔群，记作**无定向配边群** $\Omega_n^{\mathrm{O}}$；其中零元为空流形 $\emptyset$，且因 $\partial([0,1]\times Y)=Y\sqcup Y$，每个非零元阶皆为 $2$。
 > 2. 若流形皆装备定向（边界按“外法向优先”诱导定向），要求 $\partial W\cong(-Y_0)\sqcup Y_1$，则得**定向配边群** $\Omega_n^{\mathrm{SO}}$（$[Y]$ 的逆元为 $[-Y]$）。
 > 3. 笛卡尔乘积 $\times$ 与配边相容，赋予 $\Omega_*^{\mathrm{O}}=\bigoplus_{n\ge 0}\Omega_n^{\mathrm{O}}$ 与 $\Omega_*^{\mathrm{SO}}=\bigoplus_{n\ge 0}\Omega_n^{\mathrm{SO}}$ 分次交换环结构，分别称为无定向与定向**配边环**。
 
-> [!IMPORTANT] 命题 12.12（低维配边群与试水标本）
+> [!IMPORTANT] 命题 12.14（低维配边群与试水标本）
 > 1. 对一切 $n\ge 1$，球面 $S^n=\partial D^{n+1}$ 与环面 $T^2=\partial(D^2\times S^1)$ 在 $\Omega_*^{\mathrm{SO}}$ 与 $\Omega_*^{\mathrm{O}}$ 中均为零配边。
 > 2. $\Omega_0^{\mathrm{O}}\cong{\mathbb{Z}}/2$（由单点生成），$\Omega_0^{\mathrm{SO}}\cong{\mathbb{Z}}$；$\Omega_1^{\mathrm{O}}=\Omega_1^{\mathrm{SO}}=0$。
 > 3. $\Omega_2^{\mathrm{O}}\cong{\mathbb{Z}}/2$，唯一非零元为 $[{\mathbb{RP}}^2]$；$\Omega_2^{\mathrm{SO}}=0$。
@@ -257,11 +275,11 @@ $$
 
 若在子流形 $Y^n\subset M^m$ 上附加法丛平凡化（**法框架** $\nu_Y\cong Y\times{\mathbb{R}}^q$，$q=m-n$），则带框架配边等价类集合 $\Omega_{n;M}^{\mathrm{fr}}$ 与球面映射同伦类存在自然双射。
 
-> [!IMPORTANT] 定理 12.13（Pontryagin–Thom 定理）
+> [!IMPORTANT] 定理 12.15（Pontryagin–Thom 定理）
 > 设 $M$ 为闭光滑 $m$-流形，$q\ge 1$，$n=m-q\ge 0$。则取正则值原像与 Pontryagin–Thom 塌缩给出自然双射：
 >
 > $$
-> \varphi:[M,S^q]\xrightarrow{\;\sim\;}\Omega_{n;M}^{\mathrm{fr}}. \tag{12.6}
+> \varphi:[M,S^q]\xrightarrow{\;\sim\;}\Omega_{n;M}^{\mathrm{fr}}. \tag{12.7}
 > $$
 >
 > 特别地，取 $M=S^{n+q}$ 并令 $q\to\infty$，稳定框架配边群精确同构于球面稳定同伦群：
@@ -284,7 +302,7 @@ $$
 s_q:\Sigma\bigl(BG(q)^{\gamma_q}\bigr)\longrightarrow BG(q+1)^{\gamma_{q+1}},
 $$
 
-其谱化称为**Thom 谱** $MG$（当 $G=\{1\}$ 为平凡群时 $BG(q)=\mathrm{pt}$，故 $M\{1\}=\mathbb{S}$ 正是球面谱；$G=\mathrm{O},\mathrm{SO},\mathrm{U}$ 分别给出 $M\mathrm{O},M\mathrm{SO},M\mathrm{U}$）。把定理 12.13 中的塌缩映射目标 $S^q$ 替换为万有 Thom 空间 $BG(q)^{\gamma_q}$，横截拉回零截面 $BG(q)$ 即得一般**Thom 配边定理**：
+其谱化称为**Thom 谱** $MG$（当 $G=\{1\}$ 为平凡群时 $BG(q)=\mathrm{pt}$，故 $M\{1\}=\mathbb{S}$ 正是球面谱；$G=\mathrm{O},\mathrm{SO},\mathrm{U}$ 分别给出 $M\mathrm{O},M\mathrm{SO},M\mathrm{U}$）。把定理 12.15 中的塌缩映射目标 $S^q$ 替换为万有 Thom 空间 $BG(q)^{\gamma_q}$，横截拉回零截面 $BG(q)$ 即得一般**Thom 配边定理**：
 
 $$
 \Omega_n^G\xrightarrow{\;\sim\;}\pi_n(MG).
@@ -301,15 +319,70 @@ $$
 
 其中偶数维生成元可取 $x_{2m}=[{\mathbb{RP}}^{2m}]$；定向配边类在有理意义下完全由 Pontryagin 数决定（见第 16 章），而无定向配边类完全由 Stiefel–Whitney 数决定。
 
+若将结构群取为酉群 $\mathrm{U}$（即考察稳定切丛赋予复结构的闭光滑流形配边环 $\Omega_*^{\mathrm{U}}\cong\pi_*(M\mathrm{U})$），便步入现代稳定同伦论的枢纽——**复配边理论**与**色同伦论**（chromatic homotopy theory）。
+
+> [!IMPORTANT] 定理 12.16（复配边环、Quillen 形式群律定理与色同伦展望）
+> 1. **Milnor–Novikov 定理**：复配边环 $\Omega_*^{\mathrm{U}}\cong\pi_*(M\mathrm{U})$ 是整系数多项式环，在每个正偶数维 $2i$ 恰有一个生成元：
+>
+> $$
+> \Omega_*^{\mathrm{U}} \cong \pi_*(M\mathrm{U}) \cong {\mathbb{Z}}[x_1, x_2, x_3, \dots],
+>     \qquad |x_i| = 2i.
+> $$
+> 2. **复定向理论与形式群律**：若乘法广义上同调理论 $E^*$ 具有第一 Chern 类 $c_1^E(\gamma^1)\in\widetilde{E}^2({\mathbb{CP}}^\infty)$（限制在 ${\mathbb{CP}}^1\cong S^2$ 上给出生成元），称 $E^*$ 为**复定向的**。此时 $E^*({\mathbb{CP}}^\infty)\cong E^*(\mathrm{pt})[[x]]$，而复线丛张量积分类映射 $\mu\colon{\mathbb{CP}}^\infty\times{\mathbb{CP}}^\infty\to{\mathbb{CP}}^\infty$ 拉回 $x$ 给出一个交换一维**形式群律**（formal group law）$F_E(x,y) \coloneqq c_1^E(\gamma_1\otimes\gamma_2) \in E^*(\mathrm{pt})[[x,y]]$，满足单位律 $F(x,0)=x$、交换律 $F(x,y)=F(y,x)$ 与结合律 $F(F(x,y),z)=F(x,F(y,z))$。例如，普通上同调 $H{\mathbb{Z}}$ 对应**加法形式群律** $F_{H{\mathbb{Z}}}(x,y)=x+y$，复 $K$-理论 $\mathrm{KU}$ 对应**乘法形式群律** $F_{\mathrm{KU}}(x,y)=x+y-\beta xy$（$|\beta|=-2$）。
+> 3. **Quillen 定理**：承载万有交换一维形式群律的交换环（**Lazard 环** $L$）与复配边环典范同构：
+>
+> $$
+> L \xrightarrow{\;\sim\;} \pi_*(M\mathrm{U}).
+> $$
+
+Quillen 定理将稳定同伦论直接映射到一维形式群的模叠（moduli stack）几何上：固定素数 $p$ 后，代数闭域 $\overline{\mathbb{F}}_p$ 上的形式群律按其 $p$-倍幂级数 $[p]_F(x) = u x^{p^n}+\cdots$ 的首项指数由单一不变量——**高度**（height）$n\in\{0,1,2,\dots,\infty\}$ 完全分类。对应于高度 $n$ 的几何-代数层次构成**色同伦论**的阶梯：高度 $0$ 是有理同伦论（$H{\mathbb{Q}}$）；高度 $1$ 是 $p$-进拓扑 $K$-理论 $\mathrm{KU}_p$（控制球面稳定同伦群中的 $J$-同态周期族）；高度 $2$ 对应椭圆上同调与拓扑模形式（$\mathrm{tmf}$）；一般高度 $n$ 由 Morava $K$-理论 $K(n)$ 与 Lubin–Tate 谱 $E_n$ 探测，借助定义 12.12 的 Bousfield 局部化 $L_{E(n)}$ 与 Devinatz–Hopkins–Smith 幂零周期定理，将复杂的球面稳定同伦群 $\pi_*^S$ 系统地组织为周期性色层。
+
 配边思想在高维流形分类中的核心应用是**手术理论**与 $h$-配边定理。在 $n$-流形 $M$ 上作一次 $k$-手术，即挖去嵌入 $S^k\times D^{n-k}$ 并沿共同边界 $S^k\times S^{n-k-1}$ 粘回 $D^{k+1}\times S^{n-k-1}$；其轨迹是在 $M\times[0,1]$ 顶面粘附一个 $(k+1)$-柄 $D^{k+1}\times D^{n-k}$ 所得的配边 $W$。
 
-> [!IMPORTANT] 定理 12.14（Smale $h$-配边定理与高维广义 Poincaré 猜想）
+> [!IMPORTANT] 定理 12.17（Smale $h$-配边定理与高维广义 Poincaré 猜想）
 > 设 $(W;M_0,M_1)$ 是紧致光滑**$h$-配边**，即 $\partial W=M_0\sqcup M_1$ 且包含 $M_0\hookrightarrow W$、$M_1\hookrightarrow W$ 皆为同伦等价。若 $W,M_0,M_1$ 均单连通且 $\dim W\ge 6$（故 $\dim M_i\ge 5$），则存在微分同胚 $W\cong M_0\times[0,1]$（特别地 $M_0\cong M_1$）。
 >
 > - **高维广义 Poincaré 猜想**：对任意 $n\ge 5$，若闭光滑 $n$-流形 $\Sigma^n$ 与 $S^n$ 同伦等价，则 $\Sigma^n$ 必与 $S^n$ 同胚。证明：从 $\Sigma^n$ 挖去两个不相交开 $n$-圆盘得 $W=\Sigma^n\setminus(\mathring D^n_0\sqcup\mathring D^n_1)$；由 van Kampen 与同调 Whitehead 定理，$(W;S^{n-1},S^{n-1})$ 是单连通 $h$-配边。当 $n\ge 6$ 时 $\dim W=n\ge 6$，由定理得 $W\cong S^{n-1}\times[0,1]$，故 $\Sigma^n\cong D^n\cup_\varphi D^n$ 为两个圆盘沿某微分同胚 $\varphi\in\operatorname{Diff}^+(S^{n-1})$ 粘合而成，再由 Alexander 锥延拓技巧将 $\varphi$ 径向延拓至圆盘内部即得同胚 $\Sigma^n\approx S^n$。当 $n=5$ 时 $\dim W=5$，定理不能直接套用（且 $\Omega_5^{\mathrm{SO}}\cong{\mathbb{Z}}/2\neq 0$，仅凭定向配边也不够）。证明要点：由 Kervaire–Milnor，同伦球面 $\Sigma^5$ 稳定可平行化，经框架手术可使其界一个可缩光滑 $6$-流形 $V$；挖去 $V$ 内部一个小开球即得单连通 $6$ 维 $h$-配边 $(V\setminus\mathring D^6;S^5,\Sigma^5)$，由定理得 $\Sigma^5\cong S^5$（甚至微分同胚）。
 > - **Milnor $7$ 维怪球**：同胚未必蕴含微分同胚。考察 $S^4$ 上以 $S^3$ 为纤维的向量丛球面丛 $M_k$（Euler 类为 $1$、由 $S^3$ 上双侧四元数乘法 $(q,v)\mapsto(q^h v q^j)$ 粘合，$h+j=1$）。经 Morse 函数仅有两临界点知 $M_k$ 同胚于 $S^7$；然而借助 $M_k$ 所界紧 $8$-流形 $W^8$ 的 Hirzebruch 符号差定理，可定义微分不变量 $\lambda(M_k)\equiv(h-j)^2-1\pmod 7$（当 $M_k\cong S^7$ 时必为零）。取 $h=2,j=-1$ 得 $\lambda\equiv 8\equiv 1\not\equiv 0\pmod 7$，故 $M_k$ 与标准 $S^7$ 不微分同胚。Kervaire–Milnor 进一步证明全体定向 $7$ 维同伦球面在连通和下构成循环群 $\Theta_7\cong{\mathbb{Z}}/28$。
 
 Smale 定理的证明以 Morse 理论（第 17 章）将 $W$ 分解为柄体，再利用代数组合把冗余的低维柄挪至中维后成对消去；关键几何步是在 $(\dim W-1)$ 维水平面中沿嵌入 $2$-圆盘用**Whitney 技巧**消去附着球面与带球面之间多余的符号相反交点，这恰需 $\dim W\ge 6$：水平面维数 $\ge 5$ 时，$2$-圆盘在一般位置下是嵌入（$2+2<5$），且其内部可避开两球面。
+
+为了将 $h$-配边定理推广为任意给定同伦型上高维光滑流形的系统分类工具，Browder、Novikov、Sullivan 与 Wall 建立了现代**高维手术理论**（high-dimensional surgery theory）。给定闭 $n$ 维 Poincaré 复形 $X$（$n\ge 5$，基本群 $\pi\coloneqq\pi_1(X)$），定义其光滑**结构集**（structure set）$\mathcal{S}(X)$ 为全体从闭光滑 $n$-流形出发的简单同伦等价 $f\colon M^n\to X$ 模去 $s$-配边（或定向微分同胚）的等价类集合。第一步将流形构造问题化为同伦论（**法不变量**，由空间 $[X, G/\mathrm{O}]$ 分类，其中 $G/\mathrm{O}$ 为球面纤维化与稳定实向量丛分类空间的同伦纤维，对应 $1$ 度法映射 $f\colon M^n\to X$）；第二步则逐维施行手术消去 $f$ 在中维以下的一切同伦核，最终遇到的唯一中维障碍落入仅依赖群环 ${\mathbb{Z}}[\pi]$ 的 $4$-周期二次代数 $K$-群——**Wall 手术障碍群**（Wall $L$-groups）$L_n({\mathbb{Z}}[\pi])$：
+
+> [!IMPORTANT] 定理 12.18（Browder–Novikov–Sullivan–Wall 手术正合列）
+> 设 $X$ 为闭 $n$ 维光滑流形（$n\ge 5$），记 $\pi=\pi_1(X)$。则存在自然正合列（**手术正合列**）
+>
+> $$
+> \cdots \longrightarrow L_{n+1}({\mathbb{Z}}[\pi]) \longrightarrow \mathcal{S}(X)
+>   \xrightarrow{\;\eta\;} [X, G/\mathrm{O}] \xrightarrow{\;\theta\;} L_n({\mathbb{Z}}[\pi]), \tag{12.8}
+> $$
+>
+> 其中 $L_{n+1}({\mathbb{Z}}[\pi])$ 通过沿配边作手术作用于 $\mathcal{S}(X)$，法不变量 $x\in[X, G/\mathrm{O}]$ 可经手术改造为简单同伦等价当且仅当其 Wall 障碍 $\theta(x)=0$。在单连通情形（$\pi=1$），$L$-群由纯几何不变量完全确定：
+>
+> $$
+> L_n({\mathbb{Z}}) \cong
+>   \begin{cases}
+>     {\mathbb{Z}}, & n\equiv 0\pmod 4\;\text{（由符号差差值 }\frac{1}{8}(\sigma(M)-\sigma(X))\text{ 探测）},\\
+>     {\mathbb{Z}}/2, & n\equiv 2\pmod 4\;\text{（由 Kervaire--Arf 不变量探测）},\\
+>     0, & n\text{ 为奇数}.
+>   \end{cases}
+> $$
+
+将式 (12.8) 应用于 $X=S^n$（$n\ge 5$），即可将怪球群 $\Theta_n = \mathcal{S}(S^n)$ 的计算精确化归为球面稳定同伦群 $\pi_n^S$、$J$-同态像与 $L_n({\mathbb{Z}})$ 之间的代数正合列（从而导出 $\Theta_7\cong{\mathbb{Z}}/28$ 等 Kervaire–Milnor 分类）。
+
+与手术理论将流形分类化归为同伦论相呼应，微分拓扑中另一条将偏微分几何问题完全同伦化的纲领是 **Smale–Hirsch 浸入理论**及其普适推广——**Gromov $h$-原理**（homotopy principle）。设 $M, N$ 为光滑流形，记 $\mathrm{Imm}(M,N)$ 为全体光滑浸入构成的空间（赋 $C^1$ 拓扑），记 $\mathrm{Mono}(TM,TN)$ 为全体**形式浸入**（即覆盖连续映射 $f\colon M\to N$ 且在每条纤维上单射的向量丛同态 $F\colon TM\to TN$）构成的空间。
+
+> [!IMPORTANT] 定理 12.19（Smale–Hirsch 浸入定理与球面外翻）
+> 设 $\dim M < \dim N$（或 $\dim M = \dim N$ 且 $M$ 不含紧致无边连通分支）。则切微分映射
+>
+> $$
+> \mathrm{d}\colon \mathrm{Imm}(M,N) \longrightarrow \mathrm{Mono}(TM,TN),
+>   \qquad f \longmapsto (f, \mathrm{d} f)
+> $$
+>
+> 是弱同伦等价。特别地，两个浸入之间存在正则同伦（在浸入空间中的道路），当且仅当它们的切映射在单射丛态射空间中同伦。
+
+作为直接推论，考察二维球面在三维空间中的浸入 $\mathrm{Imm}(S^2,{\mathbb{R}}^3)$：由于 $T{\mathbb{R}}^3$ 平凡且 $TS^2\oplus\underline{{\mathbb{R}}}\cong\underline{{\mathbb{R}}}^3$，每个单射丛映射 $F\colon TS^2\to S^2\times{\mathbb{R}}^3$ 通过取两正交切像的叉积作为法方向唯一扩充为保定向丛同构 $\underline{{\mathbb{R}}}^3\to\underline{{\mathbb{R}}}^3$，故 $\mathrm{Mono}(TS^2,T{\mathbb{R}}^3)\simeq\operatorname{Map}(S^2,\mathrm{SO}(3))$。因 $\pi_2(\mathrm{SO}(3)) = \pi_2(S^3) = 0$，映射空间 $\operatorname{Map}(S^2,\mathrm{SO}(3))$ 道路连通，从而 $\pi_0(\mathrm{Imm}(S^2,{\mathbb{R}}^3)) = 0$——这立即证明了著名的**Smale 球面外翻定理**：标准嵌入 $S^2\hookrightarrow{\mathbb{R}}^3$ 与其反转内外侧的对径嵌入之间存在光滑正则同伦（允许自相交但全程无折痕或尖点）。更一般地，Gromov 将上述“形式解空间与真正（完整）解空间弱同伦等价”的现象提炼为**$h$-原理**：对射流空间 $J^r(M,N)$ 中的一大类开微分关系或凸包覆盖关系（借助**凸积分**等构造），微分方程的解空间完全由其底层拓扑障碍决定（典型例子还包括 Nash–Kuiper $C^1$ 等距嵌入定理与开流形上的辛/接触结构存在性）。
 
 > [!WARNING] 配边、怪球与低维障碍的三重边界
 > 1. **有理定向配边不捕获 $2$-挠**：虽 $\Omega_*^{\mathrm{SO}}\otimes{\mathbb{Q}}$ 为 ${\mathbb{CP}}^{2k}$ 生成的多项式环，但整环 $\Omega_*^{\mathrm{SO}}$ 含大量 $2$-挠，例如 $\Omega_5^{\mathrm{SO}}\cong{\mathbb{Z}}/2$（由 Wu 流形 $\mathrm{SU}(3)/\mathrm{SO}(3)$ 生成），其所有 Pontryagin 数皆为零却不构成任何定向 $6$-流形的边界。

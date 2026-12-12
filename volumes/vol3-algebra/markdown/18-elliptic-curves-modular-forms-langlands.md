@@ -178,6 +178,25 @@ $$
 
   对例 18.3 的 $E$，点 $(0, 0)$、$(1, -1)$、$(1, 0)$、$(0, -1)$ 都在 $E$ 上，计算得 $2(0, 0) = (1, -1)$，$3(0, 0) = (1, 0)$，$4(0,0) = (0, -1)$，$5(0, 0) = O$。在 $p = 3$ 处 $E$ 有好约化且 $\#\tilde E({\mathbb{F}}_3) = 5$（第 18.4 节），约化单射给出 $\#E({\mathbb{Q}})_{\mathrm{tors}} \mid 5$，故 $E({\mathbb{Q}})_{\mathrm{tors}} \cong {\mathbb{Z}}/5$。进一步可以证明 $E({\mathbb{Q}})$ 的秩为 $0$，故 $E({\mathbb{Q}}) \cong {\mathbb{Z}}/5$。由约化单射，$5 \mid \#\tilde E({\mathbb{F}}_p)$ 对一切 $p \ne 11$ 成立，即 $a_p \equiv 1 + p \pmod 5$。
 
+### 18.1.5 阿贝尔簇、复乘与 Faltings 定理
+
+椭圆曲线是维数为 $1$ 的阿贝尔簇；其高维推广与高亏格曲线的有理点共同构成算术几何的核心景观。
+
+> [!NOTE] 定义 18.18（阿贝尔簇与复乘）
+> 1. 域 $k$ 上真、连通、光滑的群概形 $A$ 称为**阿贝尔簇**（abelian variety）；由真性刚性引理，其群律自动交换。当 $k = {\mathbb{C}}$ 时，$g$ 维阿贝尔簇形如紧复环面 ${\mathbb{C}}^g/\Lambda$ 且配备正定 Riemann 形式（即**极化**，polarization，保证其可射影嵌入）。亏格 $g$ 光滑射影曲线 $C$ 的零次 Picard 概形 $\operatorname{Jac}(C) = \mathbf{Pic}^0_{C/k}$（第 13.3 节）是带典范主极化的 $g$ 维阿贝尔簇，称为**Jacobi 簇**（Jacobian variety）。
+> 2. 对特征 $0$ 域上的椭圆曲线 $E$，自同态环 $\operatorname{End}_{\bar k}(E)$ 或者为 ${\mathbb{Z}}$，或者是某虚二次域 $K = {\mathbb{Q}}(\sqrt{-d})$ 的序 ${\mathcal{O}}$；后者称 $E$ 具有**复乘**（complex multiplication，简称 CM）。例如 $y^2 = x^3 - x$ 具有 ${\mathbb{Z}}[i]$ 复乘（$(x, y) \mapsto (-x, iy)$），$y^2 = x^3 + 1$ 具有 ${\mathbb{Z}}[\zeta_3]$ 复乘。更一般地，$g$ 维单阿贝尔簇 $A$ 具有复乘，指 $\operatorname{End}(A) \otimes_{\mathbb{Z}} {\mathbb{Q}}$ 包含一个次数为 $2g$ 的 CM 域（全实域的全虚二次扩张）。
+
+定理 18.12 推广到一般阿贝尔簇：对数域 $K$ 上任意阿贝尔簇 $A$，$A(K)$ 仍是有限生成阿贝尔群（Mordell–Weil 定理）；对素数 $\ell \neq \operatorname{char} k$，其 Tate 模 $T_\ell(A) = \varprojlim_n A[\ell^n] \cong {\mathbb{Z}}_\ell^{2g}$。
+
+复乘理论把第 11.3 节的抽象类域论具体化为显式生成元（**Kronecker 青春之梦**）：对有理数域 ${\mathbb{Q}}$，最大阿贝尔扩张 ${\mathbb{Q}}^{\mathrm{ab}}$ 由指数函数 $e^{2\pi i z}$ 的挠值 $\zeta_n$ 生成；对虚二次域 $K$，**复乘主定理**（陈述）断言：若复椭圆曲线 $E$ 的自同态环为极大整数环 ${\mathcal{O}}_K$，则 $j(E)$ 是代数整数，且 $K(j(E))$ 恰为 $K$ 的 Hilbert 类域 $H_K$（第 11.3 节）；进一步添加 $E$ 的挠点经 Weber 函数的坐标，即可生成 $K$ 的全部射线类域，从而构造出 $K^{\mathrm{ab}}$。例如 $h_K = 1$ 的九个虚二次域（第 11.4 节）对应九个有理整数 $j$-不变量（如 $K = {\mathbb{Q}}(\sqrt{-163})$ 对应 $j\bigl(\frac{1 + \sqrt{-163}}{2}\bigr) = -640320^3$）。
+
+另一方面，当曲线亏格 $g \ge 2$ 时，其有理点行为与 $g = 0$（空或同构于 ${\mathbb{P}}^1$）及 $g = 1$（有限生成阿贝尔群，秩可为正）截然不同：
+
+> [!IMPORTANT] 定理 18.19（Faltings 定理 / Mordell 猜想，陈述）
+> 设 $C$ 为数域 $K$ 上亏格 $g \ge 2$ 的光滑射影曲线。则 $K$-有理点集 $C(K)$ 是有限集。
+
+例如当 $n \ge 4$ 时，Fermat 曲线 $x^n + y^n = z^n$ 的亏格为 $(n - 1)(n - 2)/2 \ge 3$（命题 13.23），Faltings 定理立即说明其仅有有限组互素整数解（而完全无非平凡解则需要下文定理 18.38 的模性方法）。Faltings 的证明将问题经 Parshin 构造（以 $C(K)$ 中的点为分支点构造在固定有限素位集 $S$ 外好约化的高维覆盖族）归约为 **Shafarevich 猜想**（固定维数 $g$ 与坏约化集 $S$ 的主极化阿贝尔簇在 $K$ 上仅有有限个同构类），再借 Faltings 高度、阿贝尔簇 Galois 表示 $V_\ell(A)$ 的半单性以及 **Tate 同源猜想** $\operatorname{Hom}_K(A, B) \otimes_{\mathbb{Z}} {\mathbb{Q}}_\ell \xrightarrow{\sim} \operatorname{Hom}_{G_K}(V_\ell(A), V_\ell(B))$ 完成。对于 $A = \operatorname{Jac}(C)$，当 $r = \operatorname{rank} \operatorname{Jac}(C)(K) < g$ 时，Chabauty–Coleman 的 $p$-进积分方法还能有效界定甚至精确算出 $C(K)$。
+
 ## 18.2 模形式与 Hecke 算子
 
 记 $\mathfrak{H} = \{z \in {\mathbb{C}} : \operatorname{Im} z > 0\}$，$q = e^{2\pi i z}$。$\gamma = \bigl(\begin{smallmatrix} a & b\\ c & d\end{smallmatrix}\bigr) \in \mathrm{SL}_2({\mathbb{R}})$ 作用为 $\gamma z = (az + b)/(cz + d)$，且
@@ -190,7 +209,7 @@ $-I$ 平凡作用。令 $S = \bigl(\begin{smallmatrix} 0 & -1\\ 1 & 0\end{smallm
 
 ### 18.2.1 模群、基本区域与生成元
 
-> [!IMPORTANT] 定理 18.18（基本区域）
+> [!IMPORTANT] 定理 18.20（基本区域）
 > 令 $\mathcal{D} = \{z \in \mathfrak{H} : |z| \ge 1,\ |\operatorname{Re} z| \le \frac12\}$。
 >
 > 1. 每个 $z \in \mathfrak{H}$ 都与 $\mathcal{D}$ 中某点 $\mathrm{SL}_2({\mathbb{Z}})$-等价。
@@ -204,7 +223,7 @@ $-I$ 平凡作用。令 $S = \bigl(\begin{smallmatrix} 0 & -1\\ 1 & 0\end{smallm
 
   (4) 取 $\mathcal{D}$ 的内点 $z_0 = 2i$。对 $\gamma \in \mathrm{SL}_2({\mathbb{Z}})$，由 (1) 的证明存在 $g \in G'$ 使 $g\gamma z_0 \in \mathcal{D}$。$z_0$ 与 $g\gamma z_0$ 等价且 $z_0$ 是内点，由 (2) 二者相等，由 (3) $g\gamma = \pm I$。而 $-I = S^2 \in G'$，故 $\gamma \in G'$。 $\blacksquare$
 
-> [!NOTE] 定义 18.19（同余子群）
+> [!NOTE] 定义 18.21（同余子群）
 > 对 $N \ge 1$，令 $\Gamma(N) = \operatorname{ker}(\mathrm{SL}_2({\mathbb{Z}}) \to \mathrm{SL}_2({\mathbb{Z}}/N))$，
 >
 > $$
@@ -217,12 +236,12 @@ $-I$ 平凡作用。令 $S = \bigl(\begin{smallmatrix} 0 & -1\\ 1 & 0\end{smallm
 
 对 $\gamma \in \mathrm{SL}_2({\mathbb{Z}})$ 与 $\mathfrak{H}$ 上的函数 $f$，令 $(f|_k\gamma)(z) = (cz + d)^{-k}f(\gamma z)$。记自守因子 $J(\gamma, z) = cz + d$（不要与 $j$-不变量混淆），直接做矩阵乘法可验证 $J(\gamma\gamma', z) = J(\gamma, \gamma'z)\,J(\gamma', z)$，由此得 $f|_k(\gamma\gamma') = (f|_k\gamma)|_k\gamma'$。另由 $ad - bc = 1$ 有 $\frac{d}{dz}(\gamma z) = (cz + d)^{-2}$。
 
-> [!NOTE] 定义 18.20（模形式与尖点形式）
+> [!NOTE] 定义 18.22（模形式与尖点形式）
 > 设 $\Gamma \subseteq \mathrm{SL}_2({\mathbb{Z}})$ 为同余子群，$k \in {\mathbb{Z}}$。权 $k$ 的**模形式**（modular form）是全纯函数 $f\colon \mathfrak{H} \to {\mathbb{C}}$，满足：(i) $f|_k\gamma = f$ 对一切 $\gamma \in \Gamma$ 成立；(ii) 对每个 $\alpha \in \mathrm{SL}_2({\mathbb{Z}})$，$f|_k\alpha$ 有展开 $\sum_{n \ge 0} a_n e^{2\pi inz/h}$（$h \ge 1$），即 $f$ 在每个尖点处全纯。若在每个尖点处 $a_0 = 0$，称 $f$ 为**尖点形式**（cusp form）。它们构成有限维空间 $S_k(\Gamma) \subseteq M_k(\Gamma)$。对 $\Gamma = \mathrm{SL}_2({\mathbb{Z}})$，由 $T \in \Gamma$，条件 (ii) 只需对 $\alpha = I$ 检验，$f = \sum_{n \ge 0} a_nq^n$ 称为 **$q$-展开**；由 $-I \in \Gamma$，$k$ 为奇数时 $M_k = 0$。
 
 权 $2$ 的条件 $f(\gamma z)\,d(\gamma z) = f(z)\,dz$ 说明 $f(z)\,dz$ 是 $\Gamma$-不变微分，$S_2(\Gamma_0(N))$ 与紧化模曲线 $X_0(N) = \Gamma_0(N)\backslash(\mathfrak{H} \cup {\mathbb{P}}^1({\mathbb{Q}}))$ 上的全纯微分一一对应，故 $\dim S_2(\Gamma_0(N))$ 等于 $X_0(N)$ 的亏格。
 
-> [!IMPORTANT] 定理 18.21（Eisenstein 级数）
+> [!IMPORTANT] 定理 18.23（Eisenstein 级数）
 > 设 $k \ge 4$ 为偶数。级数 $G_k(z) = \sum_{(c,d) \ne (0,0)}(cz + d)^{-k}$ 在 $\mathfrak{H}$ 的紧子集上绝对一致收敛，$G_k \in M_k(\mathrm{SL}_2({\mathbb{Z}}))$，且
 >
 > $$
@@ -231,7 +250,7 @@ $-I$ 平凡作用。令 $S = \bigl(\begin{smallmatrix} 0 & -1\\ 1 & 0\end{smallm
 >
 >   其中 $\sigma_{k-1}(n) = \sum_{d \mid n}d^{k-1}$，$B_k$ 为 Bernoulli 数。特别地 $E_4 = 1 + 240\sum\sigma_3(n)q^n$，$E_6 = 1 - 504\sum\sigma_5(n)q^n$。
 
-**证明.** 收敛：在紧集上 $|cz + d| \ge \epsilon\max(|c|, |d|)$，而满足 $\max(|c|, |d|) = r$ 的整数对有 $8r$ 个，$\sum_r 8r \cdot r^{-k} < \infty$（$k \ge 3$）。模性：$(c, d) \mapsto (c, c + d)$ 与 $(c, d) \mapsto (d, -c)$ 是 ${\mathbb{Z}}^2 \setminus 0$ 的双射，给出 $G_k(z + 1) = G_k(z)$ 与 $G_k(-1/z) = z^kG_k(z)$，由定理 18.18(4) 即得 $G_k|_k\gamma = G_k$。$q$-展开：对 $\pi\cot\pi z = \frac1z + \sum_{m \ge 1}\bigl(\frac1{z + m} + \frac1{z - m}\bigr) = \pi i - 2\pi i\sum_{n \ge 0}q^n$ 求 $k - 1$ 阶导数，得 Lipschitz 公式 $\sum_{m \in {\mathbb{Z}}}(z + m)^{-k} = \frac{(-2\pi i)^k}{(k-1)!}\sum_{n \ge 1}n^{k-1}q^n$。把 $G_k$ 中 $c = 0$ 的项（贡献 $2\zeta(k)$）与 $\pm c$ 的项合并，以 $cz$ 代 $z$ 应用 Lipschitz 公式，得 $G_k = 2\zeta(k) + \frac{2(2\pi i)^k}{(k-1)!}\sum_{n \ge 1}\sigma_{k-1}(n)q^n$。代入 $\zeta(k) = -\frac{(2\pi i)^k B_k}{2\cdot k!}$ 即得结论。由 $B_4 = -\frac1{30}$、$B_6 = \frac1{42}$ 得 $E_4$、$E_6$。 $\blacksquare$
+**证明.** 收敛：在紧集上 $|cz + d| \ge \epsilon\max(|c|, |d|)$，而满足 $\max(|c|, |d|) = r$ 的整数对有 $8r$ 个，$\sum_r 8r \cdot r^{-k} < \infty$（$k \ge 3$）。模性：$(c, d) \mapsto (c, c + d)$ 与 $(c, d) \mapsto (d, -c)$ 是 ${\mathbb{Z}}^2 \setminus 0$ 的双射，给出 $G_k(z + 1) = G_k(z)$ 与 $G_k(-1/z) = z^kG_k(z)$，由定理 18.20(4) 即得 $G_k|_k\gamma = G_k$。$q$-展开：对 $\pi\cot\pi z = \frac1z + \sum_{m \ge 1}\bigl(\frac1{z + m} + \frac1{z - m}\bigr) = \pi i - 2\pi i\sum_{n \ge 0}q^n$ 求 $k - 1$ 阶导数，得 Lipschitz 公式 $\sum_{m \in {\mathbb{Z}}}(z + m)^{-k} = \frac{(-2\pi i)^k}{(k-1)!}\sum_{n \ge 1}n^{k-1}q^n$。把 $G_k$ 中 $c = 0$ 的项（贡献 $2\zeta(k)$）与 $\pm c$ 的项合并，以 $cz$ 代 $z$ 应用 Lipschitz 公式，得 $G_k = 2\zeta(k) + \frac{2(2\pi i)^k}{(k-1)!}\sum_{n \ge 1}\sigma_{k-1}(n)q^n$。代入 $\zeta(k) = -\frac{(2\pi i)^k B_k}{2\cdot k!}$ 即得结论。由 $B_4 = -\frac1{30}$、$B_6 = \frac1{42}$ 得 $E_4$、$E_6$。 $\blacksquare$
 
 令 $\Delta = (E_4^3 - E_6^2)/1728 \in M_{12}$。其 $q$-展开的常数项为 $0$，$q$ 的系数为 $(3\cdot 240 + 2 \cdot 504)/1728 = 1$，故 $\Delta$ 是非零尖点形式，写作 $\Delta = \sum_{n \ge 1}\tau(n)q^n$，$\tau$ 称为 **Ramanujan $\tau$ 函数**（Ramanujan tau function）。对格 $\Lambda_z = {\mathbb{Z}} z + {\mathbb{Z}}$，$g_2 = 60G_4 = \frac43\pi^4E_4$，$g_3 = 140G_6 = \frac8{27}\pi^6E_6$，于是 $g_2^3 - 27g_3^2 = (2\pi)^{12}\Delta$，而
 
@@ -241,10 +260,10 @@ $$
 
 是复椭圆曲线 ${\mathbb{C}}/\Lambda_z$ 的 $j$-不变量（定理 18.7）。$\Delta$ 还有乘积公式：
 
-> [!IMPORTANT] 定理 18.22（Jacobi 乘积公式）
+> [!IMPORTANT] 定理 18.24（Jacobi 乘积公式）
 > $\Delta(z) = q\prod_{n \ge 1}(1 - q^n)^{24}$。
 
-**证明要点.** 令 $\eta(z) = q^{1/24}\prod_{n \ge 1}(1 - q^n)$。对数导数给出 $\frac{d}{dz}\log\eta = \frac{2\pi i}{24}E_2$，$E_2 = 1 - 24\sum\sigma_1(n)q^n$。由 $E_2$ 的变换律（见下面的误区）积分得 $\eta(-1/z) = \sqrt{z/i}\,\eta(z)$，故 $\eta^{24} \in S_{12}$。由下文推论 18.24，$\dim S_{12} = 1$，比较 $q$ 的系数得 $\eta^{24} = \Delta$。 $\blacksquare$
+**证明要点.** 令 $\eta(z) = q^{1/24}\prod_{n \ge 1}(1 - q^n)$。对数导数给出 $\frac{d}{dz}\log\eta = \frac{2\pi i}{24}E_2$，$E_2 = 1 - 24\sum\sigma_1(n)q^n$。由 $E_2$ 的变换律（见下面的误区）积分得 $\eta(-1/z) = \sqrt{z/i}\,\eta(z)$，故 $\eta^{24} \in S_{12}$。由下文推论 18.26，$\dim S_{12} = 1$，比较 $q$ 的系数得 $\eta^{24} = \Delta$。 $\blacksquare$
 
 > [!WARNING] 权 $2$ 的 Eisenstein 级数不是模形式
 > $k = 2$ 时 $\sum(cz + d)^{-2}$ 不绝对收敛。按先对 $d$ 后对 $c$ 的顺序求和，仍可得到 $G_2 = 2\zeta(2)E_2$，$E_2 = 1 - 24\sum\sigma_1(n)q^n$，它满足 $E_2(z + 1) = E_2(z)$，但
@@ -253,13 +272,13 @@ $$
 > E_2(-1/z) = z^2E_2(z) + \frac{12z}{2\pi i} .
 > $$
 >
->   多出的一项正是两种求和顺序之差。这与价公式一致：$M_2(\mathrm{SL}_2({\mathbb{Z}})) = 0$（推论 18.24）。失效的程度由非全纯修正项度量：$E_2^*(z) = E_2(z) - \frac{3}{\pi\operatorname{Im}z}$ 满足权 $2$ 的变换律，但不是全纯函数。对 $N \ge 2$，$E_2(z) - NE_2(Nz) \in M_2(\Gamma_0(N))$ 是真正的模形式，因为两项的非全纯修正相消。
+>   多出的一项正是两种求和顺序之差。这与价公式一致：$M_2(\mathrm{SL}_2({\mathbb{Z}})) = 0$（推论 18.26）。失效的程度由非全纯修正项度量：$E_2^*(z) = E_2(z) - \frac{3}{\pi\operatorname{Im}z}$ 满足权 $2$ 的变换律，但不是全纯函数。对 $N \ge 2$，$E_2(z) - NE_2(Nz) \in M_2(\Gamma_0(N))$ 是真正的模形式，因为两项的非全纯修正相消。
 
 ### 18.2.3 价公式与维数公式
 
 对非零亚纯函数 $f$ 与 $p \in \mathfrak{H}$，$v_p(f)$ 为其在 $p$ 处的阶；$v_\infty(f)$ 为 $q$-展开中第一个非零项的次数。$v_p(f)$ 只依赖于 $p$ 的 $\mathrm{SL}_2({\mathbb{Z}})$-轨道。
 
-> [!IMPORTANT] 定理 18.23（价公式）
+> [!IMPORTANT] 定理 18.25（价公式）
 > 设 $f$ 为权 $k$ 的非零模形式（对 $\mathrm{SL}_2({\mathbb{Z}})$）。则
 >
 > $$
@@ -270,7 +289,7 @@ $$
 
 **证明要点.** 沿截断的基本区域 $\mathcal{D}$ 的边界（顶边取 $\operatorname{Im} z = Y$，并在 $i$、$\rho$、$-\bar\rho$ 处挖去小圆弧）对 $\frac{1}{2\pi i}\frac{f'}{f}dz$ 积分，内部零点之和即左边的 $\sum^*$ 部分。两条竖直边由 $T$ 配对，积分相消；顶边在变量 $q$ 下是绕 $0$ 的小圆周，贡献 $-v_\infty(f)$；在 $i$ 与 $\rho$、$-\bar\rho$ 处的小圆弧分别是整圆的 $\frac12$ 与 $\frac16$、$\frac16$，贡献 $-\frac12v_i(f)$ 与 $-\frac13v_\rho(f)$。单位圆上的两段弧由 $S$ 配对，由 $f(Sz) = z^kf(z)$ 有 $\frac{f'}{f}(Sz)\,d(Sz) = k\frac{dz}{z} + \frac{f'}{f}(z)\,dz$，两段积分之和化为 $k\frac{dz}{z}$ 沿单位圆上从 $\rho$ 到 $i$ 的一段（圆心角 $\pi/6$）的积分，按边界定向贡献 $\frac{k}{12}$。整理即得。 $\blacksquare$
 
-> [!IMPORTANT] 推论 18.24（$M_k(\mathrm{SL}_2({\mathbb{Z}}))$ 的结构）
+> [!IMPORTANT] 推论 18.26（$M_k(\mathrm{SL}_2({\mathbb{Z}}))$ 的结构）
 > 1. $k < 0$、$k$ 为奇数或 $k = 2$ 时 $M_k = 0$；$M_0 = {\mathbb{C}}$。
 > 2. $\Delta$ 在 $\mathfrak{H}$ 上处处不为零，在 $\infty$ 处有单零点；乘以 $\Delta$ 给出同构 $M_{k-12} \xrightarrow{\sim} S_k$。
 > 3. $k \ge 4$ 为偶数时 $M_k = {\mathbb{C}} E_k \oplus S_k$，且对偶数 $k \ge 0$，
@@ -290,14 +309,14 @@ $$
 X_n = \Bigl\{\begin{pmatrix} a & b\\ 0 & d\end{pmatrix} : ad = n,\ a \ge 1,\ 0 \le b < d\Bigr\}.
 $$
 
-> [!NOTE] 定义 18.25（Hecke 算子）
+> [!NOTE] 定义 18.27（Hecke 算子）
 > 对 $f \in M_k(\mathrm{SL}_2({\mathbb{Z}}))$ 与 $n \ge 1$，**Hecke 算子**（Hecke operator）定义为
 >
 > $$
 > T_nf = \sum_{\alpha \in X_n} f|_k\alpha = n^{k-1}\!\!\sum_{\substack{ad = n\\ 0 \le b < d}}\! d^{-k}f\Bigl(\frac{az + b}{d}\Bigr).
 > $$
 
-> [!IMPORTANT] 命题 18.26（Hecke 算子的 $q$-展开）
+> [!IMPORTANT] 命题 18.28（Hecke 算子的 $q$-展开）
 > 若 $f = \sum_{m \ge 0}c(m)q^m \in M_k$，则 $T_nf \in M_k$，且
 >
 > $$
@@ -312,7 +331,7 @@ $$
 
   **第三步（系数）。**$\sum_{0 \le b < d}e^{2\pi imb/d}$ 在 $d \mid m$ 时为 $d$，否则为 $0$，故 $\sum_b f\bigl(\frac{az + b}d\bigr) = d\sum_{m'}c(dm')q^{am'}$。于是 $T_nf = \sum_{ad = n}a^{k-1}\sum_{m'}c(dm')q^{am'}$。取 $q^m$ 的系数，$a$ 跑遍 $(m, n)$ 的因子，$m' = m/a$，$d = n/a$，即得 (18.4)（把求和变量 $a$ 改记为 $d$）。只出现 $m \ge 0$ 的项，故 $T_nf$ 在 $\infty$ 处全纯；$m = 0$ 时系数为 $\sigma_{k-1}(n)c(0)$，故 $T_n$ 保持 $S_k$；$m = 1$ 时系数为 $c(n)$。 $\blacksquare$
 
-> [!IMPORTANT] 定理 18.27（Hecke 关系）
+> [!IMPORTANT] 定理 18.29（Hecke 关系）
 > 在 $M_k(\mathrm{SL}_2({\mathbb{Z}}))$ 上，$T_mT_n = T_{mn}$（$\gcd(m, n) = 1$），$T_pT_{p^r} = T_{p^{r+1}} + p^{k-1}T_{p^{r-1}}$（$p$ 素数，$r \ge 1$），且一切 $T_n$ 两两交换。
 
 **证明.** $q$-展开映射是单射，故只需比较 (18.4) 给出的系数。设 $\gcd(m, n) = 1$。$T_mT_nf$ 的第 $l$ 个系数为
@@ -333,7 +352,7 @@ $$
 
   其中第一行前一和来自 $T_p$ 的 $c(lp)$ 项，后一和来自 $p^{k-1}c(l/p)$ 项（$v = 0$ 时为空）。第一行减第二行等于 $\sum_{i=1}^{\min(v+1, r)}p^{i(k-1)}c_i$，与第三行相同。交换性：由递推，$T_{p^r}$ 是 $T_p$ 的整系数多项式，再结合互素情形即得。 $\blacksquare$
 
-> [!IMPORTANT] 推论 18.28（特征形式与 Euler 积）
+> [!IMPORTANT] 推论 18.30（特征形式与 Euler 积）
 > 设 $0 \ne f \in M_k$，$k > 0$，且 $T_nf = \lambda_nf$ 对一切 $n$ 成立。则 $c(1) \ne 0$；规范化使 $c(1) = 1$ 后，$c(n) = \lambda_n$，从而 $c(mn) = c(m)c(n)$（$\gcd(m, n) = 1$），$c(p^{r+1}) = c(p)c(p^r) - p^{k-1}c(p^{r-1})$，并且在 $\operatorname{Re}s$ 充分大时
 >
 > $$
@@ -342,13 +361,13 @@ $$
 >
 >   特别地 $\tau(mn) = \tau(m)\tau(n)$（$\gcd(m, n) = 1$），$\tau(p^{r+1}) = \tau(p)\tau(p^r) - p^{11}\tau(p^{r-1})$。
 
-**证明.** 由命题 18.26，$T_nf$ 的 $q$ 系数 $c(n)$ 等于 $\lambda_nc(1)$。若 $c(1) = 0$，则 $c(n) = 0$（$n \ge 1$），$f$ 为常数，与 $k > 0$ 矛盾。乘法关系由定理 18.27 得到。乘法性给出 $L(f, s) = \prod_p\sum_r c(p^r)p^{-rs}$，递推给出 $(1 - c(p)X + p^{k-1}X^2)\sum_r c(p^r)X^r = 1$，代入 $X = p^{-s}$ 即得 (18.5)。由推论 18.24，$\dim S_{12} = 1$，$T_n$ 保持 $S_{12} = {\mathbb{C}}\Delta$，故 $\Delta$ 是规范化特征形式。 $\blacksquare$
+**证明.** 由命题 18.28，$T_nf$ 的 $q$ 系数 $c(n)$ 等于 $\lambda_nc(1)$。若 $c(1) = 0$，则 $c(n) = 0$（$n \ge 1$），$f$ 为常数，与 $k > 0$ 矛盾。乘法关系由定理 18.29 得到。乘法性给出 $L(f, s) = \prod_p\sum_r c(p^r)p^{-rs}$，递推给出 $(1 - c(p)X + p^{k-1}X^2)\sum_r c(p^r)X^r = 1$，代入 $X = p^{-s}$ 即得 (18.5)。由推论 18.26，$\dim S_{12} = 1$，$T_n$ 保持 $S_{12} = {\mathbb{C}}\Delta$，故 $\Delta$ 是规范化特征形式。 $\blacksquare$
 
 例如 $\tau(2) = -24$，$\tau(3) = 252$，$\tau(6) = -6048 = \tau(2)\tau(3)$，$\tau(4) = \tau(2)^2 - 2^{11} = -1472$。Deligne 由 Weil 猜想（第 13.3 节）证明了 $|\tau(p)| \le 2p^{11/2}$，这是 Ramanujan 的猜想。
 
-**水平 $N$ 的情形。**对 $p \nmid N$，在 $M_k(\Gamma_0(N))$ 上仍可定义 $T_p$，其在 $q$-展开上的作用与命题 18.26 相同；对 $p \mid N$ 定义 $U_p\colon c(m) \mapsto c(mp)$。这些算子两两交换，并且对 Petersson 内积 $\langle f, g\rangle = \int_{\Gamma_0(N)\backslash\mathfrak{H}}f\bar g\,y^k\frac{dx\,dy}{y^2}$，$T_n$（$\gcd(n, N) = 1$）是自伴的，故 $S_k(\Gamma_0(N))$ 有由它们的公共特征向量构成的基。
+**水平 $N$ 的情形。**对 $p \nmid N$，在 $M_k(\Gamma_0(N))$ 上仍可定义 $T_p$，其在 $q$-展开上的作用与命题 18.28 相同；对 $p \mid N$ 定义 $U_p\colon c(m) \mapsto c(mp)$。这些算子两两交换，并且对 Petersson 内积 $\langle f, g\rangle = \int_{\Gamma_0(N)\backslash\mathfrak{H}}f\bar g\,y^k\frac{dx\,dy}{y^2}$，$T_n$（$\gcd(n, N) = 1$）是自伴的，故 $S_k(\Gamma_0(N))$ 有由它们的公共特征向量构成的基。
 
-> [!IMPORTANT] 定理 18.29（新形式）
+> [!IMPORTANT] 定理 18.31（新形式）
 > $S_k(\Gamma_0(N)) = S_k^{\mathrm{old}} \oplus S_k^{\mathrm{new}}$，其中旧形式空间由 $f(dz)$（$f \in S_k(\Gamma_0(M))$，$M \mid N$，$M \ne N$，$dM \mid N$）张成，新形式空间是它在 Petersson 内积下的正交补。$S_k^{\mathrm{new}}$ 有唯一一组由规范化（$c(1) = 1$）的、对一切 $T_p$（$p \nmid N$）与 $U_p$（$p \mid N$）都是特征向量的形式构成的基，称为**新形式**（newform）。新形式 $f$ 满足 $c(mn) = c(m)c(n)$（$\gcd(m, n) = 1$），且
 >
 > $$
@@ -357,9 +376,9 @@ $$
 >
 >   若两个新形式的 $c(p)$ 对几乎所有 $p$ 相同，则二者相等（重数一）。
 
-证明从略（Atkin–Lehner 理论）；Euler 积的推导与推论 18.28 相同，只是 $p \mid N$ 时递推变为 $c(p^{r+1}) = c(p)c(p^r)$。
+证明从略（Atkin–Lehner 理论）；Euler 积的推导与推论 18.30 相同，只是 $p \mid N$ 时递推变为 $c(p^{r+1}) = c(p)c(p^r)$。
 
-#### 例 18.30（水平 $11$ 的新形式）
+#### 例 18.32（水平 $11$ 的新形式）
 
   $X_0(11)$ 的亏格为 $1$，故 $\dim S_2(\Gamma_0(11)) = 1$。可以证明（利用 $\eta$ 的变换律）
   
@@ -367,13 +386,13 @@ $$
 f_{11} = \eta(z)^2\eta(11z)^2 = q\prod_{n \ge 1}(1 - q^n)^2(1 - q^{11n})^2
 $$
 
-  属于 $S_2(\Gamma_0(11))$。水平 $1$ 没有权 $2$ 尖点形式，故 $f_{11}$ 是新形式，各 Hecke 算子以它为特征向量，其系数 $c(n)$ 满足推论 18.28 中的乘法关系（第 18.4 节数值验证）。展开为 $f_{11} = q - 2q^2 - q^3 + 2q^4 + q^5 + 2q^6 - 2q^7 - 2q^9 - 2q^{10} + q^{11} + \cdots$（$q^8$ 的系数为 $0$）。
+  属于 $S_2(\Gamma_0(11))$。水平 $1$ 没有权 $2$ 尖点形式，故 $f_{11}$ 是新形式，各 Hecke 算子以它为特征向量，其系数 $c(n)$ 满足推论 18.30 中的乘法关系（第 18.4 节数值验证）。展开为 $f_{11} = q - 2q^2 - q^3 + 2q^4 + q^5 + 2q^6 - 2q^7 - 2q^9 - 2q^{10} + q^{11} + \cdots$（$q^8$ 的系数为 $0$）。
 
 ## 18.3 $L$-函数、Galois 表示与 Langlands 纲领
 
 ### 18.3.1 $L$-函数与 Euler 积
 
-> [!NOTE] 定义 18.31（椭圆曲线的 $L$-函数）
+> [!NOTE] 定义 18.33（椭圆曲线的 $L$-函数）
 > 设 $E/{\mathbb{Q}}$ 由极小模型给出。对每个素数 $p$，令 $a_p = p + 1 - \#\tilde E({\mathbb{F}}_p)$，这里 $\#\tilde E({\mathbb{F}}_p)$ 计入约化曲线的全部射影点（包括奇点）。于是好约化时 $a_p$ 即 Hasse 定理中的量；分裂乘性、非分裂乘性、加性约化时分别有 $a_p = 1, -1, 0$。定义
 >
 > $$
@@ -384,14 +403,14 @@ $$
 
 例如例 18.3 的曲线 $\Delta = -11$，在 $11$ 处为分裂乘性约化（结点 $(8, 5)$ 处的两条切线斜率是 ${\mathbb{F}}_{11}$ 中的元素），$N = 11$，$a_{11} = 1$。
 
-> [!IMPORTANT] 命题 18.32（收敛域）
+> [!IMPORTANT] 命题 18.34（收敛域）
 > $L(E, s)$ 的 Euler 积在 $\operatorname{Re}s > \frac32$ 时绝对收敛，展开为 Dirichlet 级数 $\sum a_nn^{-s}$，$a_n \in {\mathbb{Z}}$，$|a_n| \le d(n)\sqrt n$（$d(n)$ 为因子个数）。
 
 **证明.** 对 $p \nmid N$，写 $1 - a_pX + pX^2 = (1 - \alpha_pX)(1 - \beta_pX)$。由定理 18.16，判别式 $a_p^2 - 4p \le 0$，故 $\beta_p = \bar\alpha_p$，$|\alpha_p| = |\beta_p| = \sqrt p$。于是 $a_{p^r} = \sum_{i + j = r}\alpha_p^i\beta_p^j$，$|a_{p^r}| \le (r + 1)p^{r/2}$；坏素数处 $|a_{p^r}| \le 1$。乘法性给出 $|a_n| \le d(n)\sqrt n$。当 $\sigma = \operatorname{Re}s > \frac32$ 时 $\sum_n d(n)n^{1/2 - \sigma} < \infty$，故级数与乘积绝对收敛。 $\blacksquare$
 
 对水平 $1$ 的尖点形式可以完整证明解析延拓与函数方程，这给出了模形式 $L$-函数的原型。
 
-> [!IMPORTANT] 定理 18.33（Hecke）
+> [!IMPORTANT] 定理 18.35（Hecke）
 > 设 $f = \sum_{n \ge 1}c(n)q^n \in S_k(\mathrm{SL}_2({\mathbb{Z}}))$。则 $|c(n)| \le Cn^{k/2}$；$L(f, s)$ 在 $\operatorname{Re}s > \frac k2 + 1$ 时绝对收敛；$\Lambda(f, s) = (2\pi)^{-s}\Gamma(s)L(f, s)$ 延拓为整函数，且 $\Lambda(f, k - s) = (-1)^{k/2}\Lambda(f, s)$。
 
 **证明.** **系数估计。**$\phi(z) = y^{k/2}|f(z)|$（$y = \operatorname{Im}z$）由 (18.3) 与 $|f(\gamma z)| = |cz + d|^k|f(z)|$ 知为 $\mathrm{SL}_2({\mathbb{Z}})$-不变的。在 $\mathcal{D}$ 中 $y \to \infty$ 时 $f = O(e^{-2\pi y})$，故 $\phi$ 在 $\mathcal{D}$ 上有界，从而在 $\mathfrak{H}$ 上以某个 $M$ 为界。由 $c(n) = \int_0^1 f(x + iy)e^{-2\pi in(x + iy)}dx$ 得 $|c(n)| \le My^{-k/2}e^{2\pi ny}$，取 $y = 1/n$ 得 $|c(n)| \le Me^{2\pi}n^{k/2}$。由此 $L(f, s)$ 在 $\operatorname{Re}s > \frac k2 + 1$ 时绝对收敛。
@@ -408,12 +427,12 @@ $$
 
 ### 18.3.2 Tate 模与 $\ell$-进 Galois 表示
 
-> [!NOTE] 定义 18.34（Tate 模）
+> [!NOTE] 定义 18.36（Tate 模）
 > 设 $E$ 为 $k$ 上的椭圆曲线，$\ell \ne \operatorname{char} k$ 为素数。**Tate 模**（Tate module）是逆极限 $T_\ell(E) = \varprojlim_n E[\ell^n]$，转移映射为乘 $\ell$。由定理 18.8，$T_\ell(E) \cong {\mathbb{Z}}_\ell^2$。$G_k = \operatorname{Gal}(\bar k/k)$ 作用在每个 $E[\ell^n]$ 上并与转移映射相容，给出连续表示 $\rho_{E,\ell}\colon G_k \to \operatorname{Aut}_{{\mathbb{Z}}_\ell}(T_\ell(E)) \cong \mathrm{GL}_2({\mathbb{Z}}_\ell)$。记 $V_\ell(E) = T_\ell(E) \otimes_{{\mathbb{Z}}_\ell}{\mathbb{Q}}_\ell$。
 
 对 $k = {\mathbb{C}}$，$E({\mathbb{C}}) = {\mathbb{C}}/\Lambda$，$E[\ell^n] = \ell^{-n}\Lambda/\Lambda \cong \Lambda/\ell^n\Lambda$，故 $T_\ell(E) = \Lambda \otimes {\mathbb{Z}}_\ell$，而 $\Lambda = H_1(E({\mathbb{C}}), {\mathbb{Z}})$；对偶地，$H^1_{\text{ét}}(E_{\bar k}, {\mathbb{Q}}_\ell) \cong \operatorname{Hom}(V_\ell(E), {\mathbb{Q}}_\ell)$（第 13.3 节）。**Weil 配对**（Weil pairing）$e_n\colon E[n] \times E[n] \to \mu_n$ 是双线性、交错、非退化且 Galois 等变的，且 $e_n(\alpha P, \alpha Q) = e_n(P, Q)^{\deg\alpha}$ 对自同态 $\alpha$ 成立。由此 $\det\rho_{E,\ell} = \chi_\ell$ 为 $\ell$-进分圆特征标（$\sigma\zeta = \zeta^{\chi_\ell(\sigma)}$，$\zeta \in \mu_{\ell^\infty}$），并且 $\deg\alpha = \det(\alpha \mid T_\ell(E))$。
 
-> [!IMPORTANT] 定理 18.35（Frobenius 的迹）
+> [!IMPORTANT] 定理 18.37（Frobenius 的迹）
 > 设 $E/{\mathbb{Q}}$ 的导子为 $N$，$\ell$ 为素数，$p \nmid N\ell$。则 $\rho_{E,\ell}$ 在 $p$ 处非分歧，且
 >
 > $$
@@ -424,16 +443,16 @@ $$
 
 **证明要点.** $p$ 处好约化，且约化映射在阶与 $p$ 互素的挠点上单射（第 18.1.4 小节；同样的论证对 ${\mathbb{Q}}$ 的有限扩张适用），两边点数都是 $\ell^{2n}$，故 $E[\ell^n] \to \tilde E[\ell^n]$ 是双射。约化与 Galois 作用相容，而 $p$ 处的惯性群在剩余域上作用平凡，故它在 $E[\ell^n]$ 上平凡，即非分歧；$\operatorname{Frob}_p$ 的作用对应于 $\tilde E$ 的 Frobenius 自同态 $\varphi$。于是 $\det\rho(\operatorname{Frob}_p) = \det(\varphi \mid T_\ell) = \deg\varphi = p$，$\det(1 - \varphi \mid T_\ell) = \deg(1 - \varphi) = \#\tilde E({\mathbb{F}}_p)$（定理 18.16 的证明）。对 $2 \times 2$ 矩阵，$\det(1 - A) = 1 - \operatorname{Tr} A + \det A$，故 $\operatorname{Tr}\varphi = p + 1 - \#\tilde E({\mathbb{F}}_p) = a_p$。 $\blacksquare$
 
-反过来，Néron–Ogg–Shafarevich 判别法断言：$E$ 在 $p$ 处有好约化当且仅当 $\rho_{E,\ell}$（$\ell \ne p$）在 $p$ 处非分歧。在坏素数处，以惯性不变量 $V_\ell(E)^{I_p}$ 代替 $V_\ell(E)$，$\det(1 - \operatorname{Frob}_p\, p^{-s} \mid V_\ell(E)^{I_p})^{-1}$ 恰好给出定义 18.31 中的坏 Euler 因子，所以 $L(E, s)$ 是 Galois 表示 $V_\ell(E)$ 的 $L$-函数。对无复乘的 $E/{\mathbb{Q}}$，Serre 证明了 $\rho_{E,\ell}$ 对几乎所有 $\ell$ 是满射；把 $a_p = 2\sqrt p\cos\theta_p$ 中的角 $\theta_p \in [0, \pi]$ 看作随 $p$ 变化的量，Sato–Tate 定理断言其分布密度为 $\frac2\pi\sin^2\theta$。
+反过来，Néron–Ogg–Shafarevich 判别法断言：$E$ 在 $p$ 处有好约化当且仅当 $\rho_{E,\ell}$（$\ell \ne p$）在 $p$ 处非分歧。在坏素数处，以惯性不变量 $V_\ell(E)^{I_p}$ 代替 $V_\ell(E)$，$\det(1 - \operatorname{Frob}_p\, p^{-s} \mid V_\ell(E)^{I_p})^{-1}$ 恰好给出定义 18.33 中的坏 Euler 因子，所以 $L(E, s)$ 是 Galois 表示 $V_\ell(E)$ 的 $L$-函数。对无复乘的 $E/{\mathbb{Q}}$，Serre 证明了 $\rho_{E,\ell}$ 对几乎所有 $\ell$ 是满射；把 $a_p = 2\sqrt p\cos\theta_p$ 中的角 $\theta_p \in [0, \pi]$ 看作随 $p$ 变化的量，Sato–Tate 定理断言其分布密度为 $\frac2\pi\sin^2\theta$。
 
 ### 18.3.3 模性定理与 Birch–Swinnerton-Dyer 猜想
 
-> [!IMPORTANT] 定理 18.36（模性定理）
+> [!IMPORTANT] 定理 18.38（模性定理）
 > 设 $E/{\mathbb{Q}}$ 的导子为 $N$。则存在权 $2$、水平 $N$ 的新形式 $f = \sum c(n)q^n \in S_2(\Gamma_0(N))$，使 $c(p) = a_p(E)$ 对一切素数 $p$ 成立；等价地，$L(E, s) = L(f, s)$，又等价地，存在 ${\mathbb{Q}}$ 上的非常值态射 $X_0(N) \to E$。因此 $\Lambda(E, s) = N^{s/2}(2\pi)^{-s}\Gamma(s)L(E, s)$ 延拓为整函数，且 $\Lambda(E, 2 - s) = w_E\Lambda(E, s)$，$w_E \in \{\pm 1\}$。
 
-证明从略。半稳定情形由 Wiles 与 Taylor–Wiles 完成，一般情形由其后的工作完成。证明的关键是比较 $\rho_{E,\ell}$ 模 $\ell$ 的剩余表示的形变环与 Hecke 代数，证明二者同构（$R = \mathbb{T}$）。反方向由 Eichler–Shimura 构造给出：有理系数的新形式 $f$ 通过 $X_0(N)$ 的 Jacobi 簇的商给出椭圆曲线 $E_f$，满足 $L(E_f, s) = L(f, s)$；其关键是同余关系 $T_p = \varphi_p + \varphi_p^{\mathrm{tr}}$（$X_0(N)$ 模 $p$ 约化上的 Hecke 对应等于 Frobenius 与其转置之和）。对例 18.3 的 $E$，与之对应的就是例 18.30 的 $f_{11}$，第 18.4 节对 $p \le 50$ 逐一核对 $a_p = c(p)$。模性定理还给出 Fermat 大定理：若 $a^\ell + b^\ell = c^\ell$ 有非平凡解（$\ell \ge 5$ 为素数），适当规范化 $a, b$ 后，Frey 曲线 $y^2 = x(x - a^\ell)(x + b^\ell)$ 半稳定，由 Ribet 的水平下降定理，它对应的新形式水平可降到 $2$，但 $S_2(\Gamma_0(2)) = 0$。
+证明从略。半稳定情形由 Wiles 与 Taylor–Wiles 完成，一般情形由其后的工作完成。证明的关键是比较 $\rho_{E,\ell}$ 模 $\ell$ 的剩余表示的形变环与 Hecke 代数，证明二者同构（$R = \mathbb{T}$）。反方向由 Eichler–Shimura 构造给出：有理系数的新形式 $f$ 通过 $X_0(N)$ 的 Jacobi 簇的商给出椭圆曲线 $E_f$，满足 $L(E_f, s) = L(f, s)$；其关键是同余关系 $T_p = \varphi_p + \varphi_p^{\mathrm{tr}}$（$X_0(N)$ 模 $p$ 约化上的 Hecke 对应等于 Frobenius 与其转置之和）。对例 18.3 的 $E$，与之对应的就是例 18.32 的 $f_{11}$，第 18.4 节对 $p \le 50$ 逐一核对 $a_p = c(p)$。模性定理还给出 Fermat 大定理：若 $a^\ell + b^\ell = c^\ell$ 有非平凡解（$\ell \ge 5$ 为素数），适当规范化 $a, b$ 后，Frey 曲线 $y^2 = x(x - a^\ell)(x + b^\ell)$ 半稳定，由 Ribet 的水平下降定理，它对应的新形式水平可降到 $2$，但 $S_2(\Gamma_0(2)) = 0$。
 
-> **注 18.37（Birch–Swinnerton-Dyer 猜想）**：
+> **注 18.39（Birch–Swinnerton-Dyer 猜想）**：
   设 $E/{\mathbb{Q}}$ 的秩为 $r$。BSD 猜想断言：(1) $\operatorname{ord}_{s=1}L(E, s) = r$；(2) $\text{Ш}(E/{\mathbb{Q}})$ 有限，且
   
 $$
@@ -449,11 +468,11 @@ $$
 
 **自守表示。**记 ${\mathbb{A}}_{\mathbb{Q}} = {\mathbb{R}} \times \prod'_p{\mathbb{Q}}_p$ 为 Adèle 环（限制积：几乎所有分量在 ${\mathbb{Z}}_p$ 中），${\mathbb{Q}}$ 对角嵌入其中。$\mathrm{GL}_n({\mathbb{A}}_{\mathbb{Q}})$ 右作用于 $L^2(\mathrm{GL}_n({\mathbb{Q}})\backslash\mathrm{GL}_n({\mathbb{A}}_{\mathbb{Q}}))$（固定中心特征标），其离散谱中的不可约成分（以及以适当方式定义的连续谱成分）称为**自守表示**（automorphic representation）。它分解为局部表示的限制张量积 $\pi = \bigotimes'_v\pi_v$；对几乎所有 $p$，$\pi_p$ 非分歧，由 Satake 同构，它由 $\mathrm{GL}_n({\mathbb{C}})$ 中的一个半单共轭类 $A_p(\pi)$（**Satake 参数**，Satake parameter）决定，Hecke 算子在 $\pi_p$ 的球向量上的特征值是 $A_p(\pi)$ 的对称函数。标准 $L$-函数为 $L(s, \pi) = \prod_p\det(1 - A_p(\pi)p^{-s})^{-1}$（几乎所有 $p$）。
 
-#### 例 18.38（$\mathrm{GL}_2$ 与新形式）
+#### 例 18.40（$\mathrm{GL}_2$ 与新形式）
 
   权 $k$ 的新形式 $f$ 给出 $\mathrm{GL}_2({\mathbb{A}}_{\mathbb{Q}})$ 的尖自守表示 $\pi_f$，$p \nmid N$ 处 Satake 参数的特征值 $\alpha, \beta$ 满足 $\alpha + \beta = c(p)p^{-(k-1)/2}$，$\alpha\beta = 1$。Ramanujan 猜想 $|\alpha| = |\beta| = 1$ 即 $|c(p)| \le 2p^{(k-1)/2}$，对 $k = 2$ 与 $f_E$ 就是 Hasse 界，对 $\Delta$ 就是 Deligne 的结果。
 
-> **注 18.39（互反猜想）**：
+> **注 18.41（互反猜想）**：
   Langlands 互反猜想断言：在 ${\overline{\mathbb{Q}}}_\ell$ 上几乎处处非分歧、在 $\ell$ 处满足 de Rham 条件的不可约 $n$ 维 Galois 表示 $\rho\colon G_{\mathbb{Q}} \to \mathrm{GL}_n({\overline{\mathbb{Q}}}_\ell)$，与 $\mathrm{GL}_n({\mathbb{A}}_{\mathbb{Q}})$ 的代数尖自守表示 $\pi$ 一一对应，使得对几乎所有 $p$，$\rho(\operatorname{Frob}_p)$ 的特征多项式与（适当平移的）$A_p(\pi)$ 的特征多项式相同，从而 $L(s, \rho) = L(s, \pi)$。模性定理是 $n = 2$、$\rho = V_\ell(E)$ 的情形；反方向（由权 $k \ge 2$ 的新形式构造 $\rho_f$）由 Eichler–Shimura 与 Deligne 完成。
 
 **$\mathrm{GL}_1$ 情形即类域论。**$\mathrm{GL}_1({\mathbb{A}}_{\mathbb{Q}})$ 的自守表示是 Hecke 特征标 $\chi\colon {\mathbb{Q}}^\times\backslash{\mathbb{A}}_{\mathbb{Q}}^\times \to {\mathbb{C}}^\times$。有限阶 Hecke 特征标对应于 Dirichlet 特征标，而 ${\mathbb{Q}}^\times\backslash{\mathbb{A}}_{\mathbb{Q}}^\times/{\mathbb{R}}_{>0} \cong \widehat{\mathbb{Z}}^\times \cong \operatorname{Gal}({\mathbb{Q}}^{\mathrm{ab}}/{\mathbb{Q}})$（Kronecker–Weber 定理），在适当的规范化下，$p$ 分量为 $p$、其余分量为 $1$ 的 idèle 对应于 $\operatorname{Frob}_p$。于是一维 Galois 表示与 $\mathrm{GL}_1$ 的自守表示之间的对应，就是 Artin 互反律（第 11.3 节）：$\chi(p) = \chi(\operatorname{Frob}_p)$。对一般数域 $K$，整体类域论给出 $\operatorname{Gal}(K^{\mathrm{ab}}/K) \cong \pi_0(K^\times\backslash{\mathbb{A}}_K^\times)$。互反猜想把这个 Abel 理论推广到非 Abel 的 $G_{\mathbb{Q}}$。
@@ -461,6 +480,30 @@ $$
 **函子性。**对一般约化群 $G$，Langlands 对偶群 ${}^LG$ 的连通部分由交换 $G$ 的根数据中的特征标与余特征标、根与余根得到（根与余根见第 14.3 节）：例如 $\mathrm{GL}_n$ 的对偶群为 $\mathrm{GL}_n({\mathbb{C}})$，$\mathrm{SL}_n$ 的为 $\mathrm{PGL}_n({\mathbb{C}})$，$\mathrm{SO}_{2n+1}$ 的为 $\mathrm{Sp}_{2n}({\mathbb{C}})$。**函子性原理**（functoriality）断言：每个 L-同态 ${}^LH \to {}^LG$ 应诱导从 $H$ 的自守表示到 $G$ 的自守表示的转移，且在几乎所有 $p$ 处 Satake 参数沿该同态对应。典型例子是对称幂 $\operatorname{Sym}^m\colon \mathrm{GL}_2({\mathbb{C}}) \to \mathrm{GL}_{m+1}({\mathbb{C}})$：$m = 2, 3, 4$ 的转移较早建立，一切 $m$ 的潜在自守性导出了 Sato–Tate 定理，近年对全纯新形式又证明了一切 $m$ 的转移。基变换、自守诱导与 Jacquet–Langlands 对应也是函子性的实例。
 
 **函数域与几何 Langlands。**把 ${\mathbb{Q}}$ 换成有限域上曲线 $X$ 的函数域 ${\mathbb{F}}_q(X)$，$\mathrm{GL}_n$ 的 Langlands 对应已被证明（$n = 2$ 由 Drinfeld，一般 $n$ 由 L. Lafforgue），它是双射，并使 Satake 参数与 Frobenius 特征值相匹配。几何化之后，$X$ 取为复曲线：Galois 表示换成 ${}^LG$-平坦丛（即 $\pi_1(X) \to {}^LG$），自守函数换成 $G$-主丛模叠 $\mathrm{Bun}_G$ 上的层，Hecke 算子换成 Hecke 函子 $H_V$（$V \in {\mathbf{Rep}}({}^LG)$，由几何 Satake 等价给出）。几何 Langlands 对应把平坦丛 $\mathcal{E}$ 对应到 Hecke 特征层 $\mathcal{F}_{\mathcal{E}}$，满足 $H_V(\mathcal{F}_{\mathcal{E}}) \cong V_{\mathcal{E}} \boxtimes \mathcal{F}_{\mathcal{E}}$。$\mathrm{GL}_1$ 情形中 $\mathrm{Bun}_{\mathrm{GL}_1}$ 是 Picard 簇，秩 $1$ 局部系统对应 Picard 簇上的特征层，这是几何类域论。其范畴形式（导出范畴之间的等价）在 de Rham 设定下的非分歧情形已于 2024 年宣布完整证明。
+
+### 18.3.5 Iwasawa 理论、$p$-进 Hodge 理论与 Shimura 簇鸟瞰
+
+在 Langlands 纲领之外，现代算术代数几何的另外三条主干——Iwasawa 理论、$p$-进 Hodge 理论（含类完美空间）与 Shimura 簇——把椭圆曲线、模形式与 $p$-进分析紧密编织在一起。
+
+**Iwasawa 理论。**固定素数 $p$。数域 $K$ 的 **${\mathbb{Z}}_p$-扩张**（${\mathbb{Z}}_p$-extension）是 Galois 群 $\Gamma = \operatorname{Gal}(K_\infty/K) \cong {\mathbb{Z}}_p$ 的无限扩张 $K_\infty = \bigcup_{n \ge 0} K_n$（其中 $\operatorname{Gal}(K_n/K) \cong {\mathbb{Z}}/p^n{\mathbb{Z}}$），标准例子是取自 ${\mathbb{Q}}(\zeta_{p^\infty})$ 的分圆 ${\mathbb{Z}}_p$-扩张（第 8.3 节）。将射有限群环组织为 **Iwasawa 代数**（Iwasawa algebra）$\Lambda \coloneqq {\mathbb{Z}}_p[\![\Gamma]\!] \coloneqq \varprojlim_n {\mathbb{Z}}_p[\Gamma/\Gamma^{p^n}]$；选定拓扑生成元 $\gamma \in \Gamma$ 并令 $T \coloneqq \gamma - 1$，给出拓扑环同构 $\Lambda \cong {\mathbb{Z}}_p[\![T]\!]$（二维完备正则局部环，见第 9.3 节 Cohen 结构定理）。
+
+记 $p^{e_n}$ 为 $K_n$ 类数的 $p$-部分。Iwasawa 将理想类群的 $p$-Sylow 子群取逆极限 $X_\infty \coloneqq \varprojlim_n \operatorname{Cl}(K_n)[p^\infty]$，证明它是有限生成挠 $\Lambda$-模。二维正则局部环 $\Lambda$ 上的结构定理断言 $X_\infty$ 在相差有限核与余核（拟同构）意义下同构于 $\bigoplus_i \Lambda/(p^{\mu_i}) \oplus \bigoplus_j \Lambda/(f_j(T))$（$f_j$ 为特异多项式），由此定义其**特征理想**（characteristic ideal）$\operatorname{char}_\Lambda(X_\infty) \coloneqq \bigl(p^\mu \prod_j f_j(T)\bigr)$，其中 $\mu = \sum \mu_i$、$\lambda = \sum \deg f_j$，并推出 **Iwasawa 类数渐近公式**：对充分大的 $n$ 有
+
+$$
+e_n = \mu p^n + \lambda n + \nu \qquad (\nu \in {\mathbb{Z}}).
+$$
+
+**Iwasawa 主猜想**（对 ${\mathbb{Q}}$ 由 Mazur–Wiles 证明，对全实域由 Wiles 证明，椭圆曲线情形由 Skinner–Urban 取得突破）断言：算术侧模块 $X_\infty$（或其椭圆曲线对应物：Selmer 群的 Pontryagin 对偶）的特征理想，恰由解析侧的 **$p$-进 $L$-函数**（插值复 $L$-函数在负整数或中心点处的特殊值，如 Kubota–Leopoldt $p$-进 $L$-函数）作为 $\Lambda$ 中主理想生成。这可视为解析类数公式与 BSD 猜想在 $p$-进无限塔中的代数等价物。
+
+**$p$-进 Hodge 理论与类完美空间。**对局部域 $K/{\mathbb{Q}}_p$ 上的光滑射影簇 $X$，其 $p$-进平展上同调 $H^i_{\text{ét}}(X_{\bar K}, {\mathbb{Q}}_p)$ 承载 $G_K = \operatorname{Gal}(\bar K/K)$ 的连续作用，与代数 de Rham 上同调 $H^i_{\mathrm{dR}}(X/K)$ 的比较构成复 Hodge 理论（卷四·第 18 章）的 $p$-进类比。Fontaine 构造了一列带有额外结构（滤过、Frobenius 与单值化算子）的**周期环**（period rings）$B_{\mathrm{cris}} \subset B_{\mathrm{st}} \subset B_{\mathrm{dR}}$，对 $G_K$ 的 $p$-进表示划出层级：晶体（对应好约化）$\subset$ 半稳定 $\subset$ de Rham（这正是注 18.41 中几何 Galois 表示在 $p$ 处应满足的条件），并由比较同构 $H^i_{\text{ét}}(X_{\bar K}, {\mathbb{Q}}_p) \otimes_{{\mathbb{Q}}_p} B_{\mathrm{dR}} \cong H^i_{\mathrm{dR}}(X/K) \otimes_K B_{\mathrm{dR}}$ 联系两套上同调。进一步，Scholze 引入的**类完美空间**（perfectoid space）在混合特征完备非阿基米德域（如 ${\mathbb{C}}_p$）与等特征 $p$ 完备域（其**倾斜** ${\mathbb{C}}_p^\flat$，环层由逆极限 $A^\flat = \varprojlim_{x \mapsto x^p} A/pA$ 构造）之间建立了保持平展景等价（$X_{\text{ét}} \simeq X^\flat_{\text{ét}}$）的**倾斜等价**（tilting equivalence），统一了 $p$-进局部 Langlands、高维权重–单值化问题与棱柱上同调的现代研究。
+
+**Shimura 簇。**上半平面商 $Y_0(N) = \Gamma_0(N)\backslash\mathfrak{H}$ 是 $\mathrm{GL}_2$ 对应的最低维特例。对 ${\mathbb{Q}}$ 上连通约化群 $G$ 与 Hermitian 对称空间 $X$ 组成的 **Shimura 数据** $(G, X)$（满足 Deligne 公理），以及开紧子群 $K \subset G({\mathbb{A}}_{{\mathbb{Q}}, f})$（${\mathbb{A}}_{{\mathbb{Q}}, f} = \prod'_p {\mathbb{Q}}_p$ 为有限 Adèle 环），复流形双陪集空间
+
+$$
+\mathrm{Sh}_K(G, X)({\mathbb{C}}) = G({\mathbb{Q}})\backslash\bigl(X \times G({\mathbb{A}}_{{\mathbb{Q}}, f})/K\bigr)
+$$
+
+具有定义在反射域 $E(G, X)$ 上的典范准射影代数簇模型，称为 **Shimura 簇**（Shimura variety；例如 $G = \mathrm{GSp}_{2g}$ 给出参数化主极化 $g$ 维阿贝尔簇的 Siegel 模簇）。Shimura 簇的 $\ell$-进交上同调同时承载 Hecke 算子（自守侧）与 $\operatorname{Gal}({\overline{\mathbb{Q}}}/E)$（Galois 侧）的交换作用，是将高维自守表示与 Galois 表示几何地粘合起来的 Langlands 纲领核心几何实现。
 
 ## 18.4 符号镜像：导子 11 的模性数值检验
 
@@ -555,7 +598,7 @@ c(mn) = c(m)c(n) for gcd 1, c(p^2) = c(p)^2 - p: True
 p=47: N=40 = {2: 3, 5: 1}, point orders [1, 2, 4, 5, 10, 20]
 ```
 
-  **结果解读**：(1) $c_4 = 16$、$\Delta = -11$、$j = -4096/11$ 与例 18.3 一致。(2) 对全部 $15$ 个素数 $p \le 47$，由点数得到的 $a_p$ 与 $q\prod(1 - q^n)^2(1 - q^{11n})^2$ 的第 $p$ 个系数相同，包括坏素数 $p = 11$：约化曲线有 $11$ 个射影点（$10$ 个光滑点构成 ${\mathbb{F}}_{11}^\times$，另加结点），$a_{11} = 1$ 对应分裂乘性约化。这是定理 18.36 对 $E$ 与 $f_{11}$ 的数值体现。(3) 比值 $|a_p|/(2\sqrt p)$ 的最大值为 $p = 2$ 时的 $0.707$，均不超过 $1$，即 Hasse 界；$a_{19} = a_{29} = 0$。(4) $(0, 0)$ 在每个 $\tilde E({\mathbb{F}}_p)$ 中的阶都是 $5$，好素数处各 $\#\tilde E({\mathbb{F}}_p)$ 都被 $5$ 整除（$p = 11$ 时 $5$ 整除光滑点的个数 $10$），与例 18.17 的同余 $a_p \equiv 1 + p \pmod 5$ 相符。(5) 系数满足 $c(mn) = c(m)c(n)$ 与 $c(p^2) = c(p)^2 - p$（$p \le 7$），这是 $f_{11}$ 为 Hecke 特征形式的表现（推论 18.28 在水平 $11$ 的类比）。(6) $\#\tilde E({\mathbb{F}}_{47}) = 40 = 2^3 \cdot 5$，点阶的最大值为 $20$，故该群不是循环群；阶 $40$、指数 $20$ 的阿贝尔群只能是 ${\mathbb{Z}}/2 \times {\mathbb{Z}}/20$。这与 $E({\mathbb{F}}_q) \cong {\mathbb{Z}}/n_1 \times {\mathbb{Z}}/n_2$（$n_1 \mid n_2$，$n_1 \mid q - 1$）的一般结构相符，$n_1 = 2 \mid 46$。
+  **结果解读**：(1) $c_4 = 16$、$\Delta = -11$、$j = -4096/11$ 与例 18.3 一致。(2) 对全部 $15$ 个素数 $p \le 47$，由点数得到的 $a_p$ 与 $q\prod(1 - q^n)^2(1 - q^{11n})^2$ 的第 $p$ 个系数相同，包括坏素数 $p = 11$：约化曲线有 $11$ 个射影点（$10$ 个光滑点构成 ${\mathbb{F}}_{11}^\times$，另加结点），$a_{11} = 1$ 对应分裂乘性约化。这是定理 18.38 对 $E$ 与 $f_{11}$ 的数值体现。(3) 比值 $|a_p|/(2\sqrt p)$ 的最大值为 $p = 2$ 时的 $0.707$，均不超过 $1$，即 Hasse 界；$a_{19} = a_{29} = 0$。(4) $(0, 0)$ 在每个 $\tilde E({\mathbb{F}}_p)$ 中的阶都是 $5$，好素数处各 $\#\tilde E({\mathbb{F}}_p)$ 都被 $5$ 整除（$p = 11$ 时 $5$ 整除光滑点的个数 $10$），与例 18.17 的同余 $a_p \equiv 1 + p \pmod 5$ 相符。(5) 系数满足 $c(mn) = c(m)c(n)$ 与 $c(p^2) = c(p)^2 - p$（$p \le 7$），这是 $f_{11}$ 为 Hecke 特征形式的表现（推论 18.30 在水平 $11$ 的类比）。(6) $\#\tilde E({\mathbb{F}}_{47}) = 40 = 2^3 \cdot 5$，点阶的最大值为 $20$，故该群不是循环群；阶 $40$、指数 $20$ 的阿贝尔群只能是 ${\mathbb{Z}}/2 \times {\mathbb{Z}}/20$。这与 $E({\mathbb{F}}_q) \cong {\mathbb{Z}}/n_1 \times {\mathbb{Z}}/n_2$（$n_1 \mid n_2$，$n_1 \mid q - 1$）的一般结构相符，$n_1 = 2 \mid 46$。
 
 ——
 
@@ -564,7 +607,7 @@ p=47: N=40 = {2: 3, 5: 1}, point orders [1, 2, 4, 5, 10, 20]
 > [!NOTE] 分类不变量账本与跨章贯通：$j$、秩、$a_p$ 与 Satake 参数
 > - **完全不变量**：代数闭域上的椭圆曲线由 $j$-不变量完全分类（定理 18.2）；$k$ 上 $j$ 相同的曲线由扭曲类 $H^1(G_k, \operatorname{Aut}_{\bar k}E)$ 区分，$j \ne 0, 1728$ 时即 $k^\times/k^{\times 2}$。复椭圆曲线即格的位似类，由 $\mathrm{SL}_2({\mathbb{Z}})\backslash\mathfrak{H} \xrightarrow{j} {\mathbb{C}}$ 参数化。$E({\mathbb{Q}}) \cong {\mathbb{Z}}^r \oplus T$，$T$ 在 Mazur 的 $15$ 个群之中。${\mathbb{Q}}$ 上椭圆曲线的同源类由 $L(E, s)$ 决定（Faltings），由模性定理又与有理系数的权 $2$ 新形式一一对应，后者由几乎所有 Hecke 特征值决定（重数一）。$\bigoplus M_k(\mathrm{SL}_2({\mathbb{Z}})) = {\mathbb{C}}[E_4, E_6]$。
 > - **障碍与度量**：Hasse 原理对亏格 $1$ 的失效与 Selmer 上界的误差由 $\text{Ш}$ 度量；$j$ 相同而不同构由 $H^1$ 中的扭曲类度量；$E_2$ 的非模性由非全纯修正项 $3/(\pi\operatorname{Im}z)$ 度量；BSD 猜想把秩、$\text{Ш}$、周期、调节子、Tamagawa 数与 $L(E, s)$ 在 $s = 1$ 处的 Taylor 展开联系起来。
-> - **跨章接口**：$E(k) \cong \operatorname{Pic}^0(E)$ 与 Weierstrass 方程来自第 13.2 节的 Riemann–Roch 定理；Hasse 界是第 13.3 节曲线 Riemann 假设的 $g = 1$ 情形，$1 - a_pT + pT^2$ 是 Frobenius 在 $H^1_{\text{ét}}$ 上的特征多项式；下降用到第 6.1 节的 $H^1$、第 8.2 节的 Kummer 理论与第 11.2 节的类数有限与单位定理；$\mathrm{GL}_1$ 的 Langlands 对应即第 11.3 节的 Artin 互反律；对偶群交换第 14.3 节的根与余根。$\wp$ 函数与 $\zeta(s)$ 见卷二·第 8 章；有限域上椭圆曲线的离散对数问题是卷五·第 19 章椭圆曲线密码的基础，Hasse 界保证 $\#E({\mathbb{F}}_q)$ 接近 $q$；Hecke 算子的自伴性与谱分解对应卷二·第 12 章的 Hilbert 空间谱理论。
+> - **跨章接口**：$E(k) \cong \operatorname{Pic}^0(E)$ 与 Weierstrass 方程来自第 13.2 节的 Riemann–Roch 定理；Hasse 界是第 13.3 节曲线 Riemann 假设的 $g = 1$ 情形，$1 - a_pT + pT^2$ 是 Frobenius 在 $H^1_{\text{ét}}$ 上的特征多项式；下降用到第 6.1 节的 $H^1$、第 8.2 节的 Kummer 理论与第 11.2 节的类数有限与单位定理；复乘主定理将第 11.3 节虚二次域的类域论显式化，Faltings 定理刻画 $g \ge 2$ 曲线有理点的有限性；Iwasawa 代数 ${\mathbb{Z}}_p[\![T]\!]$ 衔接第 9.3 节完备正则局部环与第 8.3 节 ${\mathbb{Z}}_p$-扩张；$\mathrm{GL}_1$ 的 Langlands 对应即第 11.3 节的 Artin 互反律，Shimura 簇与 $p$-进 Hodge 理论/类完美空间支撑高维互反猜想；对偶群交换第 14.3 节的根与余根。$\wp$ 函数与 $\zeta(s)$ 见卷二·第 8 章；有限域上椭圆曲线的离散对数问题是卷五·第 19 章椭圆曲线密码的基础，Hasse 界保证 $\#E({\mathbb{F}}_q)$ 接近 $q$；Hecke 算子的自伴性与谱分解对应卷二·第 12 章的 Hilbert 空间谱理论。
 
 ## 本章习题
 

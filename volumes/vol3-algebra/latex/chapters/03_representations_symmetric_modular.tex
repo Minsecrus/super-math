@@ -184,6 +184,42 @@
   然而 $D_4$ 有 5 个二阶元，$Q_8$ 只有 1 个，二者不同构。特征标表不记录 $g \mapsto g^2$ 这一幂映射；Frobenius--Schur 指标 $\nu(\chi) = \frac{1}{|G|}\sum_g \chi(g^2)$ 用到了它：对二维表示，$D_4$ 中 $\nu = (2 + 2 - 2 - 2 + 4 \cdot 2)/8 = 1$，$Q_8$ 中 $\nu = (2 + 2 - 6 \cdot 2)/8 = -1$。前者可在 $\R$ 上实现（正方形对称的实矩阵），后者不能，这与 $\R[Q_8] \cong \R^4 \times \mathbb{H}$ 一致（习题~3.5）。
 \end{example}
 
+\subsection{应用：Burnside \texorpdfstring{$p^a q^b$}{pa qb} 定理}
+
+将特征标的正交关系（定理~\ref{thm:ch3-column-orth}）与代数整数的整除性质（定理~\ref{thm:ch3-divisibility} 的证明机制）结合起来，可以推导出有限群结构论中纯群论方法极难直接证得的经典定理。
+
+\begin{lemma}[共轭类素数幂阶的障碍]\label{lem:ch3-burnside-key}
+  设 $G$ 为有限群，$\chi \in \Irr(G)$ 对应表示 $(V, \rho)$ 且 $d = \chi(1)$，$C$ 为含代表元 $g$ 的共轭类。
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item 若 $\gcd(d, |C|) = 1$，则或者 $\chi(g) = 0$，或者 $|\chi(g)| = d$（此时 $\rho(g)$ 为纯量矩阵）。
+    \item 非交换有限单群不存在阶为素数幂 $p^k$（$k \ge 1$）的共轭类。
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  (1) 由定理~\ref{thm:ch3-divisibility} 的证明，$\omega(C) = |C|\chi(g)/d$ 与 $\chi(g)$ 皆为代数整数。因 $\gcd(d, |C|) = 1$，存在 $u, v \in \Z$ 使 $ud + v|C| = 1$，于是
+  \[
+    \alpha \coloneqq \frac{\chi(g)}{d} = u\,\chi(g) + v\,\frac{|C|\chi(g)}{d} = u\,\chi(g) + v\,\omega(C)
+  \]
+  是代数整数。设 $\rho(g)$ 的特征值为 $|G|$ 次单位根 $\zeta_1, \dots, \zeta_d$，则 $\alpha = \frac{1}{d}\sum_{j=1}^d \zeta_j \in K \coloneqq \Q(e^{2\pi i/|G|})$。对每个自同构 $\sigma \in \Gal(K/\Q)$，$\sigma(\alpha) = \frac{1}{d}\sum_j \sigma(\zeta_j)$ 仍是 $d$ 个单位根的算术平均，故 $|\sigma(\alpha)| \le 1$。乘积 $N \coloneqq \prod_{\sigma \in \Gal(K/\Q)} \sigma(\alpha)$ 被 $\Gal(K/\Q)$ 固定从而属于 $\Q$，同时是代数整数，故 $N \in \Z$ 且 $|N| \le 1$。因此或有 $N = 0$（从而 $\alpha = 0$，即 $\chi(g) = 0$），或有 $|N| = 1$（迫使对每个 $\sigma$ 有 $|\sigma(\alpha)| = 1$，特别地 $|\alpha| = 1$，即 $\zeta_1 = \dots = \zeta_d$，$\rho(g)$ 为纯量矩阵）。
+
+  (2) 反设非交换有限单群 $G$ 有阶为 $p^k$（$k \ge 1$）的共轭类 $C$，取代表元 $g \in C$（$g \ne 1$）。对 $g$ 与 $1$ 用第二正交关系（定理~\ref{thm:ch3-column-orth}）得
+  \begin{equation}\label{eq:ch3-burnside-orth}
+    0 = \sum_{\chi \in \Irr(G)} \chi(1)\,\chi(g) = 1 + \sum_{\chi \ne \chi_1} \chi(1)\,\chi(g).
+  \end{equation}
+  若某非平凡 $\chi \in \Irr(G)$ 满足 $\chi(g) \ne 0$ 且 $p \nmid \chi(1)$，则 $\gcd(\chi(1), |C|) = 1$，由 (1) 知对应的 $\rho(g)$ 为纯量矩阵。于是正规子群 $N \coloneqq \{x \in G : \rho(x) \in \C^\times I_V\}$ 含 $g \ne 1$；因 $G$ 单，必有 $N = G$，即 $\rho(G)$ 全由纯量矩阵组成。由不可约性 $\dim V = 1$，故 $[G, G] \subseteq \Ker\rho$；但 $G$ 非交换单群满足 $[G, G] = G$，从而 $\chi = \chi_1$，矛盾。因此 \eqref{eq:ch3-burnside-orth} 中每个满足 $\chi(g) \ne 0$ 的非平凡特征标都有 $p \mid \chi(1)$。将 \eqref{eq:ch3-burnside-orth} 两端除以 $p$ 得
+  \[
+    -\frac{1}{p} = \sum_{\substack{\chi \ne \chi_1 \\ \chi(g) \ne 0}} \frac{\chi(1)}{p}\,\chi(g).
+  \]
+  右端为整数与代数整数乘积之和，因而是代数整数，而 $-1/p \in \Q \setminus \Z$ 不是代数整数，矛盾。
+\end{proof}
+
+\begin{theorem}[Burnside $p^a q^b$ 定理]\label{thm:ch3-burnside-paqb}
+  \idxtarget{idx:ch3-burnside-paqb}设 $p, q$ 为素数，$a, b \ge 0$。则阶为 $p^a q^b$ 的有限群 $G$ 必为可解群。
+\end{theorem}
+\begin{proof}
+  对 $|G|$ 归纳。若 $a = 0$ 或 $b = 0$，则 $G$ 为素数幂阶群，从而幂零且可解（第~2.2 节命题~\ref{prop:ch2-solvable}）。以下设 $a, b \ge 1$ 且 $p \ne q$。若 $G$ 存在非平凡真正规子群 $N$，则 $N$ 与 $G/N$ 的阶均形如 $p^{a'}q^{b'}$ 且严格小于 $|G|$，由归纳假设二者可解，从而 $G$ 可解。若 $G$ 为单群：交换情形平凡；反设 $G$ 非交换单，取 Sylow $q$-子群 $Q \in \Syl_q(G)$（$|Q| = q^b > 1$）。由第~2.1 节定理~\ref{thm:ch2-p-group-center}，$Z(Q) \ne 1$，取 $1 \ne g \in Z(Q)$。则 $Q \subseteq C_G(g)$，故 $g$ 的共轭类大小 $|C| = [G : C_G(g)]$ 整除 $[G : Q] = p^a$，从而 $|C| = p^k$。因 $G$ 非交换单，中心 $Z(G) = 1$，故 $g \notin Z(G)$ 即 $k \ge 1$，这与引理~\ref{lem:ch3-burnside-key}(2) 矛盾。
+\end{proof}
+
 % ============================================================================
 \section{诱导表示与 Frobenius 互反律}\label{sec:ch3-induction}
 
@@ -273,6 +309,51 @@
   \]
   维数分别为 $4 = 1 + 3$、$4 = 1 + 3$、$8 = 3 + 2 + 3$。右边的分拆恰是在左边的 Young 图上添加一个方格所得的全部 Young 图，这是第~\ref{subsec:ch3-hook} 小节分支律的特例。
 \end{example}
+
+\subsection{Clifford 理论、射影表示与 Schur 乘子}
+
+当 $N \trianglelefteq G$ 为正规子群时，把 $G$ 的不可约表示限制到 $N$ 上如何分解？这一与 Mackey 公式互补的问题由 Clifford 理论回答，并自然引出射影表示与群上同调 $H^2(G, \C^\times)$。以下取 $k = \C$。
+
+\begin{theorem}[Clifford 定理]\label{thm:ch3-clifford}
+  \idxtarget{idx:ch3-clifford-theory}设 $N \trianglelefteq G$，$V$ 为 $G$ 的不可约表示，$W$ 为 $\Res^G_N V$ 的一个不可约子表示。对 $g \in G$，定义共轭 $N$-表示 $W^g$（底层空间为 $W$，作用 $n \cdot_g w \coloneqq (g^{-1}ng)w$），并称
+  \[
+    I_G(W) \coloneqq \{g \in G : W^g \cong W\} \ge N
+  \]
+  为 $W$ 在 $G$ 中的\textbf{惯性群}（inertia group）。则：
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item $\Res^G_N V$ 分解为 $W$ 的互不同构共轭表示的等重直和：
+    \[
+      \Res^G_N V \cong \bigoplus_{g \in G/I_G(W)} (W^g)^{\oplus e} \qquad (e \ge 1).
+    \]
+    \item 令 $V_W$ 为 $\Res^G_N V$ 中同构于 $W$ 的全部不可约 $N$-子表示之和（$W$-同型分量）。则 $V_W$ 是 $I_G(W)$ 的不可约表示，满足 $\Res^{I_G(W)}_N V_W \cong W^{\oplus e}$，且 $V \cong \Ind_{I_G(W)}^G V_W$。
+  \end{enumerate}
+\end{theorem}
+\begin{proof}
+  (1) $\sum_{g \in G} gW$ 是 $V$ 的非零 $G$-子表示，故等于 $V$；每个 $gW$ 作为 $N$-表示同构于 $W^g$，故 $\Res^G_N V$ 为诸 $W^g$ 之直和。按同构类归并为 $N$-同型分量 $V_{W^g}$；对任意 $h \in G$，左乘 $h$ 将 $V_W$ 线性同构地映至 $V_{W^h}$，因而 $G$ 在全部不同的同型分量上传递作用，且 $V_W$ 的稳定子恰为 $I_G(W)$。由此各同型分量维数相等，重数同为 $e$。
+
+  (2) $V_W$ 为 $I_G(W)$-子表示，且 $V = \bigoplus_{g \in G/I_G(W)} g V_W$，由命题~\ref{prop:ch3-induced-structure} 得 $V \cong \Ind_{I_G(W)}^G V_W$。若 $V_W$ 有非零真 $I_G(W)$-子表示 $U$，则 $\Ind_{I_G(W)}^G U$ 为 $V$ 的非零真 $G$-子表示，与 $V$ 不可约矛盾。
+\end{proof}
+
+定理~\ref{thm:ch3-clifford} 把 $G$ 的不可约表示归结为惯性群 $I_G(W)$ 上满足 $\Res^{I_G(W)}_N V_W \cong W^{\oplus e}$ 的情形；此时往往只需研究 $I_G(W) = G$ 的情形。然而，即便对一切 $g \in G$ 有 $W^g \cong W$，$W$ 本身也未必能延拓为 $G$ 的普通线性表示：由 Schur 引理，每个 $g \in G$ 对应唯一相差标量的可逆算子 $A(g) \in \GL(W)$ 使 $A(g)\rho_W(g^{-1}ng)A(g)^{-1} = \rho_W(n)$，从而 $A(g)A(h) = \alpha(g, h)A(gh)$（$\alpha(g, h) \in \C^\times$），这是一个射影表示。
+
+\begin{definition}[射影表示与 Schur 乘子]\label{def:ch3-projective}
+  \idxtarget{idx:ch3-projective-rep}有限群 $G$ 在复空间 $V$ 上的\textbf{射影表示}（projective representation）是群同态 $\bar\rho \colon G \to \PGL(V)$；选取提升 $\rho \colon G \to \GL(V)$（$\rho(1) = \id_V$），则存在函数 $\alpha \colon G \times G \to \C^\times$ 满足 $\rho(g)\rho(h) = \alpha(g, h)\rho(gh)$。乘法结合律给出\textbf{$2$-上循环条件}
+  \[
+    \alpha(h, k)\,\alpha(g, hk) = \alpha(g, h)\,\alpha(gh, k).
+  \]
+  将提升改换为 $\rho'(g) = c(g)\rho(g)$（$c(g) \in \C^\times$）使 $\alpha$ 乘以上边缘 $c(g)c(h)c(gh)^{-1}$，故 $\bar\rho$ 唯一决定上同调类 $[\alpha] \in H^2(G, \C^\times)$（平凡作用，见第~6.1 节）。有限交换群 $M(G) \coloneqq H^2(G, \C^\times)$ 称为 $G$ 的 \textbf{Schur 乘子}（Schur multiplier）。
+\end{definition}
+
+\begin{proposition}[射影表示的线性化与 Clifford 障碍]\label{prop:ch3-schur-multiplier}
+  (1) 射影表示 $\bar\rho$ 可提升为普通线性表示 $G \to \GL(V)$，当且仅当 $[\alpha] = 1 \in H^2(G, \C^\times)$。
+  (2) 对任一有限群 $G$，存在有限中心扩张 $1 \to A \to \widetilde{G} \to G \to 1$（称为 \textbf{Schur 覆叠群}，Schur cover），满足 $A \subseteq Z(\widetilde{G}) \cap [\widetilde{G}, \widetilde{G}]$ 且 $A \cong M(G)$，使 $G$ 的每个射影表示都提升为 $\widetilde{G}$ 的线性表示。
+  (3) 在定理~\ref{thm:ch3-clifford} 中若 $I_G(W) = G$，则 $W$ 延拓为 $G$ 的带 $2$-上循环 $\alpha$（下降至 $H^2(G/N, \C^\times)$）的射影表示 $\widetilde{W}$，且存在 $G/N$ 的带逆上循环 $\alpha^{-1}$ 的不可约射影表示 $U$ 使 $V \cong \widetilde{W} \otimes U$（特别地 $e = \dim U \mid [G : N]$）。
+\end{proposition}
+\begin{proof}[证明要点]
+  (1) 提升存在等价于存在 $c\colon G \to \C^\times$ 使 $\alpha(g, h) = c(g)c(h)c(gh)^{-1}$，即 $[\alpha] = 1$。(2) 由第~6.1 节，$H^2(G, \C^\times)$ 是有限群，其上循环类可由有限阶单位根实现，从而拉回构造有限中心扩张 $\widetilde{G}$ 使映射 $\Hom(A, \C^\times) \to H^2(G, \C^\times)$ 满射，进而一切射影表示经 $\widetilde{G}$ 线性化。(3) 在 $V \cong W \otimes_\C \Hom_N(W, V)$ 中，$g \in G$ 同时通过 $\widetilde{W}$ 与 $\Hom_N(W, V)$ 作用；两者各自的标量歧义互为倒数，抵消后构成 $G$ 的线性表示 $V$。
+\end{proof}
+
+经典例子：Klein 四元群 $V_4$ 的 Schur 乘子 $M(V_4) \cong \Z/2$，Pauli 矩阵给出的二维射影表示 $V_4 \to \PGL_2(\C)$ 无法线性化为 $V_4$ 的表示（$V_4$ 交换，无二维不可约线性表示），但提升为 Schur 覆叠群 $Q_8$（或 $D_4$）的二维不可约表示（例~\ref{ex:ch3-d4-q8}）。对交错群，$n \ge 4$ 且 $n \ne 6, 7$ 时 $M(A_n) \cong \Z/2$（$n = 6, 7$ 时为 $\Z/6$），对应的二重覆叠 $2.A_n$ 产生对称群与交错群的旋量表示，与第~1.3 节中 $\Spin(n) \to \SO(n)$ 平行。
 
 % ============================================================================
 \section{对称群表示与模表示导引}\label{sec:ch3-symmetric}
@@ -385,6 +466,34 @@ $c_\lambda$ 称为 \textbf{Young 对称化子}（Young symmetrizer）。由 $P_\
 
 例：$n = 2$ 时 $V \otimes V = \Sym^2 V \otimes \mathbf{1} \oplus \bigwedge^2 V \otimes \sgn$。$n = 3$、$N = 3$ 时，$\dim S_{(3)}V = 10$，$\dim S_{(2,1)}V = 2 \cdot 2 \cdot 2 = 8$，$\dim S_{(1^3)}V = 1$，与 $27 = 10 \cdot 1 + 8 \cdot 2 + 1 \cdot 1$ 相符；$N = 2$ 时 $\bigwedge^3\C^2 = 0$，$8 = 4 \cdot 1 + 2 \cdot 2$。在几何宇宙中，$\Sym(V) = \bigoplus_n \Sym^n V$ 就是多项式环 $\C[x_1, \dots, x_N]$，Schur 多项式 $s_\lambda$ 是其中的对称多项式。李代数一侧，$S_\lambda V$ 是 $\fgl_N$ 以 $\lambda$ 为最高权的不可约表示（第~15 章）；把 $\C[S_n]$ 形变为 Hecke 代数、把 $\GL_N$ 换为量子群，得到量子化的 Schur--Weyl 对偶（第~16.3 节）。
 
+借助对称多项式环的基，Schur 多项式 $s_\lambda$ 既有行列式显式公式，又有乘积展开的组合规则。记 $h_k(x) \coloneqq \sum_{i_1 \le \dots \le i_k} x_{i_1}\cdots x_{i_k}$ 为 $k$ 次\textbf{完全齐次对称多项式}（complete homogeneous symmetric polynomial），$e_k(x) \coloneqq \sum_{i_1 < \dots < i_k} x_{i_1}\cdots x_{i_k}$ 为 $k$ 次\textbf{初等对称多项式}（约定 $h_0 = e_0 = 1$，$k < 0$ 时 $h_k = e_k = 0$）。
+
+\begin{theorem}[Jacobi--Trudi 恒等式]\label{thm:ch3-jacobi-trudi}
+  \idxtarget{idx:ch3-jacobi-trudi}设 $\lambda$ 为分拆，$\ell(\lambda) \le r$，共轭分拆 $\lambda'$ 满足 $\ell(\lambda') = \lambda_1 \le s$。则
+  \[
+    s_\lambda = \det\bigl(h_{\lambda_i - i + j}\bigr)_{1 \le i, j \le r}
+    = \det\bigl(e_{\lambda'_i - i + j}\bigr)_{1 \le i, j \le s}.
+  \]
+\end{theorem}
+\begin{proof}[证明要点]
+  取变量数 $N \ge r$，记 $e_m^{(i)}$ 为去掉 $x_i$ 后其余 $N - 1$ 个变量的 $m$ 次初等对称多项式。由生成函数恒等式 $\prod_{m \ne i}(1 - x_m t) \cdot \prod_{m=1}^N (1 - x_m t)^{-1} = (1 - x_i t)^{-1}$，比较 $t^d$ 系数得 $\sum_{m=0}^{N-1} (-1)^m e_m^{(i)} h_{d - m}(x) = x_i^d$（$d \ge 0$）。取 $d = \lambda_j + N - j$ 并令 $m = N - k$，将 $N \times N$ 矩阵 $E_{ik} \coloneqq (-1)^{N-k} e_{N-k}^{(i)}$ 与 $H_{kj} \coloneqq h_{\lambda_j - j + k}$ 相乘，即得 $(EH)_{ij} = x_i^{\lambda_j + N - j}$。当 $\lambda = 0$ 时 $H = (h_{k-j})$ 是对角元为 $1$ 的下三角阵，故 $\det E = \det(x_i^{N-j}) = \Delta(x)$。对一般 $\lambda$ 两边取行列式并除以 $\Delta(x)$，转置即得 $s_\lambda = \det(h_{\lambda_i - i + j})_{1 \le i, j \le N}$；当 $i > r$ 时 $\lambda_i = 0$，右下角为对角元 $1$ 的上三角块，约去即得 $r \times r$ 行列式。对称函数环上交换 $h_k \leftrightarrow e_k$ 的对合 $\omega$ 满足 $\omega(s_\lambda) = s_{\lambda'}$（对应表示论中张量乘以 $\sgn$），由此立得第二式（对偶 Jacobi--Trudi 恒等式）。
+\end{proof}
+
+\begin{theorem}[Littlewood--Richardson 规则]\label{thm:ch3-lr-rule}
+  \idxtarget{idx:ch3-littlewood-richardson}在对称多项式展开 $s_\mu s_\nu = \sum_{\lambda \vdash |\mu| + |\nu|} c^\lambda_{\mu\nu}\, s_\lambda$ 中，非负整数 $c^\lambda_{\mu\nu}$（\textbf{Littlewood--Richardson 系数}）同时刻画了两类基本分解的重数：
+  \begin{gather*}
+    S_\mu V \otimes S_\nu V \cong \bigoplus_{\lambda} (S_\lambda V)^{\oplus c^\lambda_{\mu\nu}}, \\
+    \Ind_{S_m \times S_n}^{S_{m+n}}(S^\mu \otimes S^\nu) \cong \bigoplus_{\lambda} (S^\lambda)^{\oplus c^\lambda_{\mu\nu}}
+  \end{gather*}
+  （$m = |\mu|$，$n = |\nu|$）。组合上，$c^\lambda_{\mu\nu}$ 等于形状为斜 Young 图 $\lambda/\mu$、内容为 $\nu$（含 $\nu_1$ 个 $1$、$\nu_2$ 个 $2$ 等）、每行弱递增、每列严格递增，且其\textbf{逆读词}（自上而下、每行自右向左读出的数字串）为\textbf{格词}（lattice word：任一前缀中数字 $i$ 的个数均不少于 $i + 1$ 的个数）的半标准斜 Young 表个数。
+\end{theorem}
+
+当 $\nu = (k)$ 或 $(1^k)$ 时，定理~\ref{thm:ch3-lr-rule} 退化为 \textbf{Pieri 规则}：$s_\mu h_k$（相应地 $s_\mu e_k$）是所有在 $\mu$ 上添加 $k$ 个不同列（相应地不同行）方格所得 $s_\lambda$ 的无重数和，而 $k = 1$ 即分支律（定理~\ref{thm:ch3-branching}）。例如计算 $s_{(2,1)} s_{(1,1)}$：在 $\lambda/(2,1)$ 中填入一个 $1$ 与一个 $2$ 且逆读词为 $12$，迫使 $1$ 位于 $2$ 的严格上方，恰给出四种形状，于是
+\[
+  s_{(2,1)} s_{(1,1)} = s_{(3,2)} + s_{(3,1,1)} + s_{(2,2,1)} + s_{(2,1^3)},
+\]
+对应 $S_5$ 中维数等式 $\binom{5}{2}\cdot 2 \cdot 1 = 5 + 6 + 5 + 4 = 20$，亦对应 $\GL_3(\C)$ 中 $8 \cdot 3 = 15 + 6 + 3 = 24$（长度大于 $3$ 的项 $(2,1^3)$ 消失）。
+
 \subsection{模表示导引：Maschke 定理的失效与块}\label{subsec:ch3-modular}
 
 \idxtarget{idx:ch3-modular-rep}本小节 $\Char k = p > 0$ 且 $p$ 整除 $|G|$，此时 $k[G]$-模的理论称为\textbf{模表示论}（modular representation theory）。
@@ -415,6 +524,51 @@ $\Char k \nmid |G|$ 且 $k$ 代数闭时，块就是矩阵块 $\End(V_i)$，每�
 \end{proof}
 
 例如 $S_3$：$p = 2$ 时 $2$-正则类为 $\{e\}$ 与 3-轮换类，对应平凡模与 $D$；$p = 3$ 时 $3$-正则类为 $\{e\}$ 与对换类，对应平凡模与符号模。$p = 3$ 时这两个单模位于同一个块：标准表示 $E = \{x \in k^3 : x_1 + x_2 + x_3 = 0\}$ 含子表示 $k(1,1,1)$（因 $1 + 1 + 1 = 0$），商为符号模；若 $E = k(1,1,1) \oplus L$，则 $L$ 中的非零向量被 $3$-轮换固定，只能是常向量，落在 $k(1,1,1)$ 中，矛盾。故 $0 \to k \to E \to \sgn \to 0$ 不分裂，$E$ 不可分解，其两个合成因子属于同一个块；每个块至少含一个单模，故 $k[S_3]$ 只有一个块。对 $S_n$，可把 Specht 模定义在 $\Z$ 上再约化模 $p$；当 $\lambda$ 是 $p$-正则分拆（没有部分重复 $p$ 次或以上）时，约化后的 Specht 模有唯一的单商模 $D^\lambda$，且 $\{D^\lambda\}$ 是单 $\F_p[S_n]$-模的完全代表系（James 定理，证明从略）。$p$-正则分拆的个数等于没有部分被 $p$ 整除的分拆个数，即 $p$-正则类的个数，与 Brauer 定理相符；如 $n = 4$、$p = 2$ 时两者都是 $2$：$(4), (3,1)$ 与轮换型 $(1^4), (3,1)$。
+
+为定量追踪特征 $0$ 不可约表示在模 $p$ 约化后的合成因子与投射覆盖的内部结构，引入\textbf{$p$-模系统}（$p$-modular system）$(K, R, k)$：其中 $R$ 是完备离散赋值环（第~10 章），分式域 $K$ 特征为 $0$ 且含全部 $|G|$ 次单位根，剩余域 $k = R/\fm$ 特征为 $p$ 且为 $G$ 的分裂域（例如代数闭域）。记 $G_{p'}$ 为 $G$ 中全体 $p$-正则元构成的集合，固定 $k^\times$ 中阶与 $p$ 互素的单位根群到 $K^\times \subset \C^\times$ 的乘法同构提升 $\theta$（Teichm\"uller 提升）。
+
+\begin{definition}[Brauer 特征标、分解矩阵与 Cartan 矩阵]\label{def:ch3-brauer-cde}
+  \idxtarget{idx:ch3-brauer-character}
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item 对有限维 $k[G]$-模 $M$ 与 $g \in G_{p'}$，若 $g$ 在 $M$ 上的特征值为 $\bar\zeta_1, \dots, \bar\zeta_d \in k^\times$，定义其 \textbf{Brauer 特征标}（Brauer character）为
+    \[
+      \varphi_M(g) \coloneqq \sum_{j=1}^d \theta(\bar\zeta_j) \in \C \qquad (g \in G_{p'}).
+    \]
+    它对短正合列可加，仅依赖于 $M$ 的合成因子；单模 $S_1, \dots, S_\ell$ 的不可约 Brauer 特征标 $\varphi_1, \dots, \varphi_\ell$ 构成 $G_{p'}$ 上类函数空间的基。
+    \item 对每个常不可约 $K[G]$-模 $V_i$（特征标 $\chi_i$，$1 \le i \le r$），取其中 $G$-稳定的自由 $R$-格 $L_i$；约化 $\overline{L}_i \coloneqq L_i/\fm L_i$ 中单模 $S_j$ 的合成重数 $d_{ij} \coloneqq [\overline{L}_i : S_j]$ 与格 $L_i$ 的选取无关，并满足 $\chi_i|_{G_{p'}} = \sum_{j=1}^\ell d_{ij}\varphi_j$。$r \times \ell$ 矩阵 $D = (d_{ij})$ 称为\textbf{分解矩阵}（decomposition matrix）。
+    \item 记 $P_j$ 为单模 $S_j$ 的\textbf{投射覆盖}（projective cover，即 $k[G]$ 的不可分解直和项使 $P_j / J(k[G])P_j \cong S_j$）。$\ell \times \ell$ 矩阵 $C = (c_{jk})$，$c_{jk} \coloneqq [P_j : S_k]$，称为 $k[G]$ 的 \textbf{Cartan 矩阵}（Cartan matrix）。
+  \end{enumerate}
+\end{definition}
+
+\begin{theorem}[Brauer 互反律与 $C = D^{\mathsf T} D$]\label{thm:ch3-brauer-reciprocity}
+  每个投射覆盖 $P_j$ 唯一提升为投射 $R[G]$-模 $\widetilde{P}_j$，其常特征标 $\Phi_j$ 满足 $\Phi_j = \sum_{i=1}^r d_{ij}\chi_i$。从而分解矩阵与 Cartan 矩阵满足
+  \[
+    C = D^{\mathsf T} D.
+  \]
+  特别地，$C$ 是对称正定整数矩阵（且 $\det C$ 为 $p$ 的方幂），$D$ 按块分解为分块对角阵，使得两个常不可约特征标属于同一块当且仅当它们通过共享模合成因子连通。
+\end{theorem}
+\begin{proof}[证明要点]
+  因 $R$ 完备，幂等元可从 $k[G]$ 提升至 $R[G]$，给出投射提升 $\widetilde{P}_j$。对任意 $R$-格 $L_i$，$\Hom_{R[G]}(\widetilde{P}_j, L_i)$ 自由，其秩既等于 $\dim_K \Hom_{K[G]}(K \otimes_R \widetilde{P}_j, V_i) = \langle \Phi_j, \chi_i \rangle_G$，又等于 $\dim_k \Hom_{k[G]}(P_j, \overline{L}_i) = [\overline{L}_i : S_j] = d_{ij}$，故 $\Phi_j = \sum_i d_{ij}\chi_i$。将等式限制到 $G_{p'}$ 并以不可约 Brauer 特征标展开得
+  \[
+    \begin{aligned}
+      \sum_{k=1}^\ell c_{jk}\varphi_k &= \varphi_{P_j} = \Phi_j|_{G_{p'}} = \sum_{i=1}^r d_{ij}\chi_i|_{G_{p'}} \\
+      &= \sum_{k=1}^\ell \Bigl(\sum_{i=1}^r d_{ij} d_{ik}\Bigr)\varphi_k.
+    \end{aligned}
+  \]
+  由 $\{\varphi_k\}$ 线性无关即得 $c_{jk} = \sum_i d_{ij} d_{ik}$，即 $C = D^{\mathsf T} D$。
+\end{proof}
+
+以 $S_3$ 为例（顺序取 $\mathbf{1}, \sgn, \chi^{(2,1)}$）：当 $p = 2$ 时单模为 $\mathbf{1}, D$（例~\ref{ex:ch3-s3-char2}），有
+\[
+  D = \begin{pmatrix} 1 & 0 \\ 1 & 0 \\ 0 & 1 \end{pmatrix}, \qquad
+  C = D^{\mathsf T} D = \begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix},
+\]
+分块对角结构恰对应 $k[S_3] \cong k[y]/(y^2) \times M_2(k)$ 的两个块。当 $p = 3$ 时单模为 $\mathbf{1}, \sgn$，二维表示约化后合成因子为 $\mathbf{1}$ 与 $\sgn$，故
+\[
+  D = \begin{pmatrix} 1 & 0 \\ 0 & 1 \\ 1 & 1 \end{pmatrix}, \qquad
+  C = D^{\mathsf T} D = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix},
+\]
+$\det C = 3$，$k[S_3]$ 仅有一个块。
 
 \begin{pitfall}[模表示中的三个误区]
   (a) \textbf{不可分解不等于不可约}：$\F_p[\Z/p]$ 本身不可分解，却有 $p$ 个合成因子。(b) \textbf{特征标不再决定表示}：$J_2(1)$ 与 $k \oplus k$ 的特征标都恒等于 $2$；$V^{\oplus p}$ 的特征标恒为零；所以模表示论改用定义在 $p$-正则元上的 Brauer 特征标，而它也只能确定合成因子，不能确定模本身。(c) \textbf{单模个数不等于共轭类个数}：$\Z/p$ 在特征 $p$ 下只有一个单模，却有 $p$ 个共轭类。失效的障碍是扩张类：非分裂正合列 $0 \to k \to J_2(1) \to k \to 0$ 是 $\Ext^1_{k[G]}(k, k) \cong H^1(G, k) = \Hom(G, k)$ 中的非零元（第~6.1 节）；$\Char k \nmid |G|$ 时 $k[G]$-模的高阶 $\Ext$ 全部为零，这正是 Maschke 定理的上同调形式。
@@ -532,11 +686,10 @@ end S3Table
 \end{codemirror}
 \begin{masterbox}[分类账本与跨章联系：有限群表示]
   \begin{itemize}[leftmargin=1.4em]
-    \item \textbf{完全不变量}：$k$ 代数闭且 $\Char k \nmid |G|$ 时，有限维表示由各不可约表示的重数向量 $(m_i)_i$ 完全分类；$k = \C$ 时 $m_i = \langle \chi_V, \chi_i \rangle$，特征标是完全不变量（$\Char k = p > 0$ 时特征标只记录 $m_i \bmod p$，$V^{\oplus p}$ 的特征标为零）；不可约表示个数等于共轭类个数，$k[G] \cong \prod_i M_{d_i}(k)$，$\sum_i d_i^2 = |G|$，$d_i \mid |G|$。特征标表本身不决定群（$D_4$ 与 $Q_8$），加上幂映射后可区分二者。
-    \item \textbf{非代数闭域}：还需记录可除代数 $\End_G(V_i)$ 及其 Brauer 类（$\R[Q_8]$ 中的 $\mathbb{H}$），一般的 Artin--Wedderburn 理论与 Brauer 群见第~4.2 节。
-    \item \textbf{对称群}：不可约表示 $\leftrightarrow$ $n$ 的分拆，维数由钩长公式给出，特征标由 Frobenius 公式给出，全部定义在 $\Q$ 上。经 Schur--Weyl 对偶，$\GL_N$ 在 $V^{\otimes n}$ 中的不可约成分 $\leftrightarrow$ 行数不超过 $N$ 的分拆，这是第~15 章最高权理论在 $\fgl_N$ 上的组合形式；把 $\C[S_n]$ 形变为 Hecke 代数则得到量子化版本（第~16.3 节）。
-    \item \textbf{模表示}：$k$ 代数闭、$\Char k = p \mid |G|$ 时单模个数等于 $p$-正则类个数，但不可分解模一般无法列出；$k[G]$ 只有有限多个不可分解模当且仅当 Sylow $p$-子群循环（Higman 定理，证明从略），这与第~4.2 节箭图表示的有限型分类属于同一类问题。Maschke 定理的失效由 $\Ext^1_{k[G]}(k, k) = H^1(G, k)$ 及高阶群上同调度量（第~6.1 节）。
-    \item \textbf{函子观点}：诱导与余诱导是限制函子的左、右 Kan 扩张，Frobenius 互反律即伴随关系（卷一·第~8 章）；有限交换群的特征标是有限 Fourier 分析的正交基，可与卷二·第~9 章环面上的 Fourier 级数对照。
+    \item \textbf{完全不变量与群论应用}：$k$ 代数闭且 $\Char k \nmid |G|$ 时，有限维表示由各不可约表示的重数向量 $(m_i)_i$ 完全分类；$k = \C$ 时 $m_i = \langle \chi_V, \chi_i \rangle$，特征标是完全不变量；不可约表示个数等于共轭类个数，$k[G] \cong \prod_i M_{d_i}(k)$，$\sum_i d_i^2 = |G|$，$d_i \mid |G|$。结合代数整数性质，第二正交关系导出 Burnside $p^a q^b$ 定理。特征标表本身不决定群（$D_4$ 与 $Q_8$），加上幂映射后可区分二者。
+    \item \textbf{诱导、限制与射影表示}：诱导与余诱导是限制函子的左、右 Kan 扩张，Frobenius 互反律即伴随关系（卷一·第~8 章）；限制到正规子群的分解由 Clifford 理论刻画，其延拓障碍由射影表示与 Schur 乘子 $H^2(G, \C^\times)$ 度量（衔接第~6.1 节）。非代数闭域还需记录可除代数 $\End_G(V_i)$ 及其 Brauer 类（第~4.2 节）。
+    \item \textbf{对称群}：不可约表示 $\leftrightarrow$ $n$ 的分拆，维数由钩长公式给出，特征标由 Frobenius 公式给出，全部定义在 $\Q$ 上；Schur 多项式满足 Jacobi--Trudi 行列式公式，其乘积与张量/诱导重数由 Littlewood--Richardson 规则给出。经 Schur--Weyl 对偶，$\GL_N$ 在 $V^{\otimes n}$ 中的不可约成分 $\leftrightarrow$ 行数不超过 $N$ 的分拆（第~15 章最高权理论，第~16.3 节量子化版本）。
+    \item \textbf{模表示}：$k$ 代数闭、$\Char k = p \mid |G|$ 时单模个数等于 $p$-正则类个数；Brauer 特征标、分解矩阵 $D$ 与 Cartan 矩阵 $C = D^{\mathsf T} D$ 通过 Brauer 互反律联系特征 $0$ 与特征 $p$ 表示，并刻画块分解。Maschke 定理的失效由 $\Ext^1_{k[G]}(k, k) = H^1(G, k)$ 及高阶群上同调度量（第~6.1 节）。
   \end{itemize}
 \end{masterbox}
 

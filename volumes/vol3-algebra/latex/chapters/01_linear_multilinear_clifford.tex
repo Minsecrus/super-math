@@ -173,6 +173,90 @@
   \end{itemize}
 \end{pitfall}
 
+\subsection{谱分解、极分解与奇异值分解}
+
+当基域取为 $\mathbb{K} \in \{\R, \C\}$ 且有限维空间 $V$ 配备内积 $\langle \cdot, \cdot \rangle$（$\mathbb{K} = \R$ 时对称正定，$\mathbb{K} = \C$ 时关于第一变元线性、第二变元共轭线性且正定）时，任一算子 $T \in \End_{\mathbb{K}}(V)$ 都有唯一的\textbf{伴随算子}（adjoint operator）$T^*$，满足 $\langle Tv, w \rangle = \langle v, T^* w \rangle$（矩阵语言下为共轭转置 $A^* = \overline{A}^{\mathsf T}$）。称 $T$ 为\textbf{自伴的}（self-adjoint）若 $T^* = T$；\textbf{酉的 / 正交的}（unitary / orthogonal）若 $T^* T = I$；\textbf{正规的}（normal）若 $T^* T = T T^*$；\textbf{半正定的}（positive semidefinite，记 $T \succeq 0$）若 $T^* = T$ 且 $\langle Tv, v \rangle \ge 0$ 对一切 $v \in V$ 成立（若对 $v \ne 0$ 严格大于 $0$ 则称\textbf{正定的}，记 $T \succ 0$）。
+
+\begin{theorem}[有限维谱定理]\label{thm:ch1-spectral}
+  \idxtarget{idx:ch1-spectral-theorem}(1) 复内积空间 $V$ 上的算子 $T$ 可在某标准正交基下对角化（酉对角化），当且仅当 $T$ 正规。(2) 实内积空间 $V$ 上的算子 $T$ 可在某标准正交基下对角化（正交对角化），当且仅当 $T$ 对称（$T^* = T$），此时全部特征值皆为实数。
+\end{theorem}
+\begin{proof}
+  (1) 必要性显然：标准正交基下的对角阵与其共轭转置交换。充分性对 $\dim V$ 归纳。因 $\C$ 代数闭，$T$ 有特征值 $\lambda$ 与非零特征向量 $v$。正规性给出
+  \[
+    \begin{aligned}
+      \|(T^* - \bar\lambda)v\|^2 &= \langle (T - \lambda)(T^* - \bar\lambda)v, v \rangle \\
+      &= \|(T - \lambda)v\|^2 = 0,
+    \end{aligned}
+  \]
+  故 $T^* v = \bar\lambda v$。于是若 $w \in (\C v)^\perp$，则 $\langle Tw, v \rangle = \langle w, T^* v \rangle = \lambda\langle w, v \rangle = 0$ 且 $\langle T^* w, v \rangle = \langle w, Tv \rangle = 0$，即 $(\C v)^\perp$ 对 $T$ 与 $T^*$ 同时不变。限制到 $(\C v)^\perp$ 上 $T$ 仍正规，归纳即得。
+
+  (2) 必要性显然。充分性：将 $T$ 复化为 $\C^n$ 上的矩阵 $A$，它满足 $A^* = A^{\mathsf T} = A$。若 $Az = \lambda z$（$z \in \C^n \setminus \{0\}$），则 $\lambda \langle z, z \rangle = \langle Az, z \rangle = \langle z, Az \rangle = \bar\lambda \langle z, z \rangle$，故 $\lambda \in \R$；从而 $T$ 在实空间 $V$ 上有特征向量 $v$。由 $T^* = T$，$(\R v)^\perp$ 为 $T$-不变子空间，对 $\dim V$ 归纳即得标准正交特征基。
+\end{proof}
+
+由定理~\ref{thm:ch1-spectral}，半正定算子 $S \succeq 0$ 有唯一的半正定平方根 $S^{1/2}$：在 $S$ 的标准正交特征基下，将非负特征值 $\lambda_i$ 逐一替换为 $\sqrt{\lambda_i}$ 即得存在性；若另有 $P \succeq 0$ 满足 $P^2 = S$，则 $P$ 与 $S$ 交换，由定理~\ref{thm:ch1-simultaneous} 可在公共特征基下同时对角化，由非负实数算术平方根的唯一性得 $P = S^{1/2}$。
+
+\begin{theorem}[极分解与奇异值分解]\label{thm:ch1-polar-svd}
+  \idxtarget{idx:ch1-polar-svd}设 $\mathbb{K} \in \{\R, \C\}$。
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item（\textbf{极分解}，polar decomposition）任一 $T \in \End_{\mathbb{K}}(V)$ 可写为 $T = UP$，其中 $P = (T^* T)^{1/2} \succeq 0$ 唯一决定，$U$ 为酉（实情形正交）算子；当 $T$ 可逆时 $U$ 亦唯一。
+    \item（\textbf{奇异值分解}，singular value decomposition，SVD）任一矩阵 $A \in M_{m \times n}(\mathbb{K})$ 均可分解为 $A = U \Sigma V^*$，其中 $U \in \mathrm{U}(m)$、$V \in \mathrm{U}(n)$（实情形分别属于 $\Orth(m), \Orth(n)$），$\Sigma \in M_{m \times n}(\R)$ 仅在主对角线前 $r = \rank A$ 个位置上取正实数 $\sigma_1 \ge \dots \ge \sigma_r > 0$（称为 $A$ 的\textbf{奇异值}，singular values），其余元素皆为零。$\sigma_1^2, \dots, \sigma_r^2$ 恰为 $A^* A$ 的全部非零特征值（计重数）。
+  \end{enumerate}
+\end{theorem}
+\begin{proof}
+  (1) 令 $P = (T^* T)^{1/2}$。对任意 $v \in V$，$\|Pv\|^2 = \langle P^2 v, v \rangle = \langle T^* T v, v \rangle = \|Tv\|^2$。因而 $\Ker P = \Ker T$，且映射 $U_0 \colon \Img P \to \Img T$，$Pv \mapsto Tv$ 良定义并保持内积，故为等距同构。因 $\dim(\Img P)^\perp = \dim(\Img T)^\perp$，取二者之间的任一等距同构 $U_1$，令 $U = U_0 \oplus U_1$，即得酉（或正交）算子满足 $T = UP$。若另有 $T = U' P'$，则 $P'^2 = T^* T = P^2$，由半正定平方根的唯一性 $P' = P$；$T$ 可逆时 $P$ 可逆，$U = TP^{-1}$ 唯一。
+
+  (2) $A^* A \in M_n(\mathbb{K})$ 半正定，由定理~\ref{thm:ch1-spectral} 取其标准正交特征基 $v_1, \dots, v_n$，特征值按降序排为 $\sigma_1^2 \ge \dots \ge \sigma_r^2 > 0 = \sigma_{r+1}^2 = \dots = \sigma_n^2$（因 $\Ker(A^*A) = \Ker A$，非零特征值个数为 $r = \rank A$）。对 $1 \le i \le r$ 令 $u_i \coloneqq \sigma_i^{-1} A v_i \in \mathbb{K}^m$，则
+  \[
+    \begin{aligned}
+      \langle u_i, u_j \rangle &= (\sigma_i \sigma_j)^{-1}\langle A^* A v_i, v_j \rangle \\
+      &= \sigma_i \sigma_j^{-1}\delta_{ij} = \delta_{ij}.
+    \end{aligned}
+  \]
+  将 $\{u_1, \dots, u_r\}$ 扩充为 $\mathbb{K}^m$ 的标准正交基 $\{u_1, \dots, u_m\}$，以 $u_i, v_j$ 为列组成 $U, V$，即有 $AV = U\Sigma$，从而 $A = U\Sigma V^*$。
+\end{proof}
+
+奇异值分解给出了内积空间上矩阵在双边酉（正交）等价 $A \mapsto U^* A V$ 下的完全不变量，其数值计算、低秩逼近（Eckart--Young 定理）与条件数分析见卷六·第~2 章，无穷维紧算子的对应版本见卷二·第~11 章。
+
+\subsection{非负矩阵与 Perron--Frobenius 定理}
+
+在 Markov 链、图论、组合计数与动力系统中，矩阵元素常受非负性约束，此时其主特征值与主特征向量具有比一般复矩阵更强的刚性。对矩阵 $A = (a_{ij}) \in M_n(\R)$，记 $A \ge 0$ 表示 $a_{ij} \ge 0$（\textbf{非负矩阵}，nonnegative matrix），$A > 0$ 表示 $a_{ij} > 0$（\textbf{正矩阵}，positive matrix）；向量 $x \ge 0$ 与 $x > 0$ 定义相同。记 $A$ 的\textbf{谱半径}（spectral radius）为 $\rho(A) \coloneqq \max\{|\lambda| : \lambda \in \C,\ \chi_A(\lambda) = 0\}$。
+
+\begin{definition}[不可约与本原非负矩阵]\label{def:ch1-irreducible}
+  非负矩阵 $A \in M_n(\R)$ 称为\textbf{不可约的}（irreducible），若不存在置换矩阵 $P$ 使 $P^{\mathsf T} A P$ 化为分块上三角形式 $\begin{psmallmatrix} B & C \\ 0 & D \end{psmallmatrix}$（其中 $B, D$ 为非空方阵）；等价地，以 $\{1, \dots, n\}$ 为顶点、$a_{ij} > 0$ 时连有向边 $i \to j$ 所得的有向图强连通，亦等价于 $(I + A)^{n-1} > 0$。若存在正整数 $k$ 使 $A^k > 0$，称 $A$ 为\textbf{本原矩阵}（primitive matrix）。
+\end{definition}
+
+\begin{theorem}[Perron--Frobenius 定理]\label{thm:ch1-perron-frobenius}
+  \idxtarget{idx:ch1-perron-frobenius}设 $A \in M_n(\R)$ 为非负不可约矩阵（$n \ge 2$，或 $n = 1$ 且 $A > 0$），$r \coloneqq \rho(A)$。则：
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item $r > 0$ 是 $A$ 的特征值，且其代数重数为 $1$（从而几何重数亦为 $1$）；
+    \item 存在严格正的特征向量 $v > 0$ 满足 $Av = rv$；且在正数倍意义下，$v$ 是 $A$ 唯一的非负特征向量（对应任意特征值）；
+    \item 若 $A > 0$，则 $A$ 的任一其他特征值 $\lambda \ne r$ 满足 $|\lambda| < r$；一般地，若 $A$ 恰有 $h$ 个模等于 $r$ 的特征值（$h$ 称为\textbf{非本原指数}，imprimitivity index），则它们恰为 $r e^{2\pi i k/h}$（$k = 0, 1, \dots, h - 1$），且每个皆为单根；$A$ 本原当且仅当 $h = 1$。
+  \end{enumerate}
+\end{theorem}
+\begin{proof}
+  令 $B \coloneqq (I + A)^{n-1}$。因有向图强连通，任意两顶点间存在长度不超过 $n - 1$ 的有向路，展开 $(I+A)^{n-1}$ 知 $B > 0$，且 $AB = BA$。在紧单纯形 $\Delta \coloneqq \{x \in \R^n : x \ge 0,\ \sum_i x_i = 1\}$ 上定义 Collatz--Wielandt 泛函
+  \[
+    f(x) \coloneqq \sup\{\alpha \ge 0 : Ax \ge \alpha x\} = \min_{x_i > 0} \frac{(Ax)_i}{x_i}.
+  \]
+  将 $(Ax)_i \ge \alpha x_i$ 对 $i$ 求和得 $\alpha \le \max_j \sum_i a_{ij}$，故 $r_0 \coloneqq \sup_{x \in \Delta} f(x) < \infty$。由不可约性，$A$ 无全零行，对 $\mathbf{1} = (1, \dots, 1)^{\mathsf T}$ 有 $A\mathbf{1} > 0$，故 $r_0 \ge f(\mathbf{1}/n) > 0$。取序列 $x^{(m)} \in \Delta$ 使 $A x^{(m)} \ge (r_0 - 1/m) x^{(m)}$；由 $\Delta$ 紧，取收敛子列得 $v \in \Delta$ 满足 $Av \ge r_0 v$。
+
+  \textbf{第一步：存在 $v > 0$ 使 $Av = r_0 v$。}令 $w \coloneqq Av - r_0 v \ge 0$。若 $w \ne 0$，由 $B > 0$ 得 $A(Bv) - r_0(Bv) = Bw > 0$，故对充分小的 $\varepsilon > 0$ 有 $A(Bv) \ge (r_0 + \varepsilon) Bv$，将 $Bv > 0$ 归一化入 $\Delta$ 即与 $r_0$ 的极大性矛盾。因此 $Av = r_0 v$。于是 $(1 + r_0)^{n-1} v = Bv > 0$（因 $B > 0$ 且 $v \ge 0, v \ne 0$），从而 $v > 0$。
+
+  \textbf{第二步：$r_0 = \rho(A)$，且 $A > 0$ 时严格占优。}设 $Az = \lambda z$（$z \in \C^n \setminus \{0\}$），记 $|z| = (|z_1|, \dots, |z_n|)^{\mathsf T}$。由三角不等式，
+  \begin{equation}\label{eq:ch1-pf-tri}
+    |\lambda|\,|z_i| = \Bigl|\sum_{j=1}^n a_{ij} z_j\Bigr| \le \sum_{j=1}^n a_{ij} |z_j| = (A|z|)_i,
+  \end{equation}
+  故 $A|z| \ge |\lambda|\,|z|$，从而 $|\lambda| \le f(|z|/\|z\|_1) \le r_0$。因 $r_0$ 已是特征值，得 $r_0 = \rho(A) = r$。若 $|\lambda| = r$，则 $A|z| \ge r|z|$，重复第一步论证必有 $A|z| = r|z|$ 且 $|z| > 0$，于是 \eqref{eq:ch1-pf-tri} 对每个 $i$ 取等号。当 $A > 0$ 时，所有 $a_{ij}|z_j| > 0$，取等号迫使各 $z_j$ 辐角相同，即 $z = e^{i\theta}|z|$，进而 $\lambda e^{i\theta}|z| = A(e^{i\theta}|z|) = r e^{i\theta}|z|$，得 $\lambda = r$。
+
+  \textbf{第三步：几何单重性与非负特征向量唯一性。}若 $Au = ru$（$u \in \R^n$），取 $t = \min_i(u_i/v_i)$（因 $v > 0$），则 $y \coloneqq u - tv \ge 0$ 满足 $Ay = ry$ 且至少有一个分量为 $0$。若 $y \ne 0$，则 $(1+r)^{n-1} y = By > 0$，矛盾；故 $u = tv$。由实矩阵的实特征值之几何重数在 $\R$ 与 $\C$ 上一致，得 $\dim\Ker(A - rI) = 1$。对不可约矩阵 $A^{\mathsf T}$ 同样存在左特征向量 $u > 0$ 满足 $u^{\mathsf T} A = r u^{\mathsf T}$。若非负非零向量 $x$ 满足 $Ax = \mu x$，则 $r(u^{\mathsf T} x) = u^{\mathsf T} A x = \mu(u^{\mathsf T} x)$；因 $u^{\mathsf T} x > 0$，必有 $\mu = r$，从而 $x$ 是 $v$ 的正数倍。
+
+  \textbf{第四步：代数重数为 $1$。}若 $r$ 的代数重数至少为 $2$，因 $\dim\Ker(A - rI) = 1$，存在广义特征向量 $w$ 使 $(A - rI)w = v$。左乘 $u^{\mathsf T} > 0$ 得 $0 = u^{\mathsf T}(A - rI)w = u^{\mathsf T} v > 0$，矛盾。故 $r$ 是 $\chi_A$ 的单根。
+
+  \textbf{第五步：外周谱结构。}设 $Az = \lambda z$ 且 $\lambda = r e^{i\theta}$。由第二步 $A|z| = r|z|$ 且 $|z| > 0$，由第三步适当缩放 $z$ 可使 $|z| = v$，即 $z = Dv$，其中 $D = \operatorname{diag}(e^{i\phi_1}, \dots, e^{i\phi_n})$。于是 $(e^{-i\theta} D^{-1} A D)v = rv = Av$。比较实部并利用 $v > 0$ 及 $|(e^{-i\theta} D^{-1} A D)_{jk}| = a_{jk}$，对每个满足 $a_{jk} > 0$ 的项必有 $e^{-i\theta} e^{i(\phi_k - \phi_j)} = 1$，即 $D^{-1} A D = e^{i\theta} A$。因此乘以 $e^{i\theta}$ 保持 $A$ 的全体特征值（计代数重数）。满足此条件的 $e^{i\theta}$ 构成单位圆的有限子群，故为某个 $h$ 次单位根群 $\{e^{2\pi i k/h}\}$，从而模等于 $r$ 的特征值恰为 $r e^{2\pi i k/h}$ 且皆为单根。若 $A^k > 0$，对 $A^k$ 用 (3) 的正矩阵情形知 $r^k$ 为唯一模极大特征值，故 $h = 1$；反之若 $h = 1$，由 Jordan 分解知 $(A/r)^k \to (u^{\mathsf T} v)^{-1} v u^{\mathsf T} > 0$（$k \to \infty$），故 $k$ 充分大时 $A^k > 0$。
+\end{proof}
+
+对有限状态不可约 Markov 链的转移矩阵 $P$（行和为 $1$ 的非负矩阵），$P\mathbf{1} = \mathbf{1}$ 蕴含 $\rho(P) = 1$，定理~\ref{thm:ch1-perron-frobenius} 立即给出唯一严格正平稳分布 $\pi^{\mathsf T} P = \pi^{\mathsf T}$，并在本原（非周期）情形保证 $P^k$ 指数收敛到秩 $1$ 矩阵 $\mathbf{1}\pi^{\mathsf T}$（与卷二、卷六中的随机矩阵与 PageRank 迭代直接衔接）。
+
 % ============================================================================
 \section{双线性型、二次型分类与 Witt 群结构}\label{sec:ch1-quadratic}
 % ============================================================================
@@ -192,6 +276,26 @@
 \begin{proof}
   $W \cap W^\perp = \operatorname{rad}(\beta|_W) = 0$。对 $v \in V$，线性函数 $w \mapsto \beta(w, v)$ 在 $W$ 上由某个 $w_0 \in W$ 表示：$\beta(w, v) = \beta(w, w_0)$ 对一切 $w \in W$ 成立（$\beta|_W$ 非退化）。于是 $v - w_0 \in W^\perp$，$v = w_0 + (v - w_0)$。
 \end{proof}
+
+命题~\ref{prop:ch1-split} 的矩阵版本即分块消元与 Schur 补。
+
+\begin{proposition}[Schur 补与分块合同]\label{prop:ch1-schur-complement}
+  \idxtarget{idx:ch1-schur-complement}设分块矩阵 $M = \begin{psmallmatrix} A & B \\ C & D \end{psmallmatrix} \in M_{p+q}(k)$ 且 $A \in \GL_p(k)$。称 $M/A \coloneqq D - C A^{-1} B \in M_q(k)$ 为 $A$ 在 $M$ 中的 \textbf{Schur 补}（Schur complement）。则有分块分解
+  \[
+    \begin{aligned}
+      &\begin{pmatrix} I_p & 0 \\ -CA^{-1} & I_q \end{pmatrix}
+      \begin{pmatrix} A & B \\ C & D \end{pmatrix}
+      \begin{pmatrix} I_p & -A^{-1}B \\ 0 & I_q \end{pmatrix} \\
+      &\qquad = \begin{pmatrix} A & 0 \\ 0 & M/A \end{pmatrix},
+    \end{aligned}
+  \]
+  从而 $\det M = \det A \cdot \det(M/A)$ 且 $\rank M = p + \rank(M/A)$。特别地，若 $M$ 对称（$A^{\mathsf T} = A$，$C = B^{\mathsf T}$，$D^{\mathsf T} = D$），令 $P = \begin{psmallmatrix} I_p & -A^{-1}B \\ 0 & I_q \end{psmallmatrix}$，则得到\textbf{分块合同}（block congruence）$P^{\mathsf T} M P = \operatorname{diag}(A, D - B^{\mathsf T} A^{-1} B)$，它正是 $V = W \oplus W^\perp$ 在基下的实现；当 $k = \R$ 时，$M \succ 0$ 当且仅当 $A \succ 0$ 且 $M/A \succ 0$。
+\end{proposition}
+\begin{proof}
+  直接作分块乘法即验证分解等式；左右两个单位三角块矩阵的行列式皆为 $1$ 且可逆，立得行列式与秩的公式。对称情形下左乘矩阵恰为 $P^{\mathsf T}$；实情形中合同保持正定性，而分块对角阵 $\operatorname{diag}(A, M/A)$ 正定当且仅当两对角块皆正定。
+\end{proof}
+
+对 $p = 1, \dots, n - 1$ 逐次应用命题~\ref{prop:ch1-schur-complement}，立得实对称矩阵正定的 Sylvester 顺序主子式判据（$M \succ 0$ 当且仅当各阶顺序主子式皆为正），以及数值线性代数中分块 Cholesky/$\mathrm{LDL}^{\mathsf T}$ 分解与半定规划中的线性矩阵不等式转化（卷六·第~2、4 章）。
 
 \subsection{正交基、Sylvester 惯性定理与 \texorpdfstring{$\C$、$\F_q$}{C、Fq} 上的分类}
 
@@ -259,6 +363,18 @@
 \begin{proof}
   $q(x + y) + q(x - y) = 4q(x) \ne 0$，故 $x - y$ 与 $x + y$ 至少一个各向异性。若 $q(x - y) \ne 0$，由 $q(x-y) = 2(q(x) - \beta(x, y)) = 2\beta(x, x - y)$ 得 $\tau_{x-y}(x) = x - (x - y) = y$。否则 $q(x + y) \ne 0$，同理 $\tau_{x+y}(x) = -y$，再作用 $\tau_y$ 得 $y$。
 \end{proof}
+\begin{theorem}[Cartan--Dieudonné 定理]\label{thm:ch1-cartan-dieudonne}
+  \idxtarget{idx:ch1-cartan-dieudonne}设 $\Char k \ne 2$，$(V, q)$ 为 $n$ 维非退化二次空间。则正交群 $\Orth(V, q)$ 中的任一等距 $g$ 均可表为至多 $n$ 个反射之积。
+\end{theorem}
+\begin{proof}
+  对 $n = \dim V$ 归纳。$n = 1$ 时 $g = \pm\id$，需 $0$ 或 $1$ 个反射。$n = 2$ 时，若存在各向异性向量 $v$ 使 $g(v) = v$，则 $g|_{v^\perp} = \pm\id$，需至多 $1$ 个反射；若存在各向异性 $v$ 使 $w \coloneqq g(v) - v$ 各向异性，则如引理~\ref{lem:ch1-reflection} 有 $\tau_w g(v) = v$，故 $g = \tau_w(\tau_w g)$ 需至多 $2$ 个反射。若上述两者皆不成立，任取各向异性 $v$，则 $g(v) - v \ne 0$ 迷向，故 $V \cong \mathcal{H} = \operatorname{span}(e, f)$（$q(e) = q(f) = 0$，$\beta(e, f) = 1$）。$g$ 置换仅有的两条迷向直线 $ke, kf$：若 $g(e) = \lambda e$、$g(f) = \lambda^{-1} f$（$\lambda \ne 1$），则对各向异性 $v = e + f$ 有 $q(g(v) - v) = -2(\lambda - 1)^2/\lambda \ne 0$；若 $g(e) = \lambda f$、$g(f) = \lambda^{-1} e$，则 $g$ 固定各向异性向量 $e + \lambda f$，均与假设矛盾。
+
+  设 $n \ge 3$ 且对 $n - 1$ 维成立。情形一：存在各向异性 $v$ 使 $g(v) = v$，对 $g|_{v^\perp}$ 用归纳假设即得至多 $n - 1$ 个反射。情形二：存在各向异性 $v$ 使 $w = g(v) - v$ 各向异性，则 $\tau_w g$ 固定 $v$，由情形一得 $g = \tau_w(\tau_w g)$ 为至多 $n$ 个反射之积。情形三：对一切各向异性 $v$，均有 $g(v) \ne v$ 且 $q(g(v) - v) = 0$。令 $Q_g(u) \coloneqq q((g - \id)u)$；它对一切各向异性 $v$ 取零。对任一非零迷向向量 $x$，由命题~\ref{prop:ch1-hyperbolic} 分解 $V = H \oplus W$，其中 $x \in H \cong \mathcal{H}$ 且 $\dim W = n - 2 \ge 1$；取各向异性 $w \in W$，由 $x \perp w$ 知 $q(x \pm w) = q(w) \ne 0$，故 $w, x \pm w$ 均各向异性。对 $Q_g$ 用平行四边形恒等式得
+  \[
+    0 = Q_g(x + w) + Q_g(x - w) = 2Q_g(x) + 2Q_g(w) = 2Q_g(x),
+  \]
+  故 $Q_g(x) = 0$。由此 $U \coloneqq \Img(g - \id)$ 上 $q$ 恒为零，即 $U$ 全迷向（极化得 $U \subseteq U^\perp$）。由等距性 $\beta(x, (g - \id)y) = \beta((g^{-1} - \id)x, y)$ 知 $U^\perp = \Ker(g^{-1} - \id) = \Ker(g - \id)$；它不含各向异性向量（非情形一），故 $U^\perp$ 亦全迷向，于是 $U^\perp \subseteq (U^\perp)^\perp = U$，从而 $U = U^\perp = \Ker(g - \id)$。这同时给出：(a) $n = \dim U + \dim U^\perp = 2\dim U$ 为偶数；(b) $(g - \id)^2 = 0$，故 $g$ 幂幺，$\det g = 1$。任取各向异性 $v \in V$ 并令 $h \coloneqq \tau_v g$，则 $\det h = -\det g = -1 \ne 1$，故 $h$ 不落入情形三，而必落入情形一或二，从而 $h$ 是 $r \le n$ 个反射之积。又 $(-1)^r = \det h = -1$ 蕴含 $r$ 为奇数；因 $n$ 为偶数，必有 $r \le n - 1$，于是 $g = \tau_v h$ 是 $r + 1 \le n$ 个反射之积。
+\end{proof}
 \begin{theorem}[Witt 消去定理]\label{thm:ch1-witt-cancellation}
   \idxtarget{idx:ch1-witt-cancellation}设 $q$ 非退化，$q_1, q_2$ 为任意二次型。若 $q \oplus q_1 \cong q \oplus q_2$，则 $q_1 \cong q_2$。
 \end{theorem}
@@ -284,6 +400,55 @@
 \begin{proof}
   (1) $\C$ 上非退化型均为 $\langle 1, \dots, 1\rangle$，而 $\langle 1, 1\rangle \cong \langle 1, -1\rangle = \mathcal{H}$，故各向异性型只有 $0$ 与 $\langle 1\rangle$。(2) $\sigma(q) = p - s$ 在 $\mathcal{H}$ 上为 $0$，对 $\oplus$ 可加，对对角型的张量积可乘，故是环同态，且 $\sigma(\langle\pm 1\rangle) = \pm 1$ 给出满射。若 $q = \langle 1^{(p)}, (-1)^{(s)}\rangle$ 各向异性，则 $\min(p,s) = 0$（否则 $e_1 + e_{p+1}$ 迷向），于是 $\sigma(q) = 0$ 推出 $q = 0$，即单射。(3) 由引理~\ref{lem:ch1-binary-universal}，三元非退化型 $\langle a, b, c\rangle$ 必迷向（$\langle a, b\rangle$ 表示 $-c$），故各向异性型维数至多为 $2$：维数 $0$ 的一个，维数 $1$ 的 $\langle 1\rangle$、$\langle u\rangle$（$u$ 非平方）两个；$\langle a, b\rangle$ 各向异性当且仅当 $-ab$ 非平方，由定理~\ref{thm:ch1-finite-field} 这样的二元型恰成一个等距类。故 $|W(\F_q)| = 4$。若 $q \equiv 3 \pmod 4$，$-1$ 非平方，$\langle 1, 1\rangle$ 各向异性，$2\cdot[\langle 1\rangle] \ne 0$；加法群的阶为 $4$，由 Lagrange 定理 $1$ 的加法阶只能为 $4$，于是 $W(\F_q) = \Z/4 \cdot 1 \cong \Z/4$。若 $q \equiv 1 \pmod 4$，$-1$ 为平方，$\langle a, a\rangle \cong \langle a, -a\rangle \cong \mathcal{H}$，故 $W(\F_q)$ 是 $\F_2$ 上以 $1, t = [\langle u\rangle]$ 为基的二维代数，$t^2 = [\langle u^2\rangle] = 1$，于是 $W(\F_q) \cong \F_2[t]/(t^2 - 1) = \F_2[\varepsilon]/(\varepsilon^2)$，$\varepsilon = 1 + t$。
 \end{proof}
+
+为刻画一般域上 Witt 环的滤过 $W(k) \supset I(k) \supset I(k)^2 \supset \cdots$，引入两类核心对象：Pfister 型与 Hasse--Witt 不变量。记 $D(q) \coloneqq \{q(v) : v \in V\} \cap k^\times$ 为二次型 $q$ 表示的非零元集合。
+
+\begin{definition}[Pfister 型]\label{def:ch1-pfister}
+  \idxtarget{idx:ch1-pfister-form}设 $a_1, \dots, a_m \in k^\times$。$2^m$ 维二次型
+  \[
+    \langle\!\langle a_1, \dots, a_m \rangle\!\rangle \coloneqq \langle 1, -a_1 \rangle \otimes \cdots \otimes \langle 1, -a_m \rangle
+  \]
+  称为\textbf{$m$-重 Pfister 型}（$m$-fold Pfister form），约定 $0$-重 Pfister 型为 $\langle 1 \rangle$。基本理想的幂 $I(k)^m$ 正是由全体 $m$-重 Pfister 型在 $W(k)$ 中加法生成的。
+\end{definition}
+
+低重情形恰好给出经典代数结构的范数型：$\langle\!\langle a \rangle\!\rangle = \langle 1, -a \rangle$ 是二次扩域 $k(\sqrt{a})$ 的范数型（例~\ref{ex:ch1-forms-universes}），$\langle\!\langle a, b \rangle\!\rangle = \langle 1, -a, -b, ab \rangle$ 是四元数代数 $(a, b)_k$ 的约化范数型（第~4.2 节），$\langle\!\langle a, b, c \rangle\!\rangle$ 是八元数代数的范数型。
+
+\begin{theorem}[Pfister 型的可乘性与双曲二分律]\label{thm:ch1-pfister}
+  设 $\varphi = \langle\!\langle a_1, \dots, a_m \rangle\!\rangle$ 为 $m$-重 Pfister 型。则：
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item 对任意 $c \in D(\varphi)$ 有 $\langle c \rangle \otimes \varphi \cong \varphi$；特别地，$D(\varphi)$ 是 $k^\times$ 的子群（由此推广二、四、八平方恒等式为任意 $2^m$ 平方恒等式）。
+    \item $\varphi$ 迷向当且仅当 $\varphi$ 双曲（即 $\varphi \cong 2^{m-1}\mathcal{H}$，$[\varphi] = 0 \in W(k)$）。
+  \end{enumerate}
+\end{theorem}
+\begin{proof}
+  对 $m$ 归纳。$m = 0$ 时 $\varphi = \langle 1 \rangle$，显然。对 $m = 1$，$\varphi = \langle 1, -a \rangle$：若 $c = x^2 - a y^2 \ne 0$，则 $(x, y)$ 与 $(ay, x)$ 正交且取值 $c$ 与 $-ac$，故 $\langle 1, -a \rangle \cong \langle c, -ac \rangle = \langle c \rangle \otimes \varphi$；又 $\langle 1, -a \rangle$ 迷向当且仅当 $a \in k^{\times 2}$，此时 $\langle 1, -a \rangle \cong \mathcal{H}$。
+
+  设对 $m - 1$ 成立，写 $\varphi = \psi \otimes \langle 1, -a \rangle = \psi \oplus \langle -a \rangle \psi$，其中 $\psi$ 为 $(m-1)$-重 Pfister 型。(1) 设 $c = u - aw \in D(\varphi)$，其中 $u, w$ 分别由 $\psi$ 表示。若 $u = 0$，则 $w \in D(\psi)$，由归纳假设 $\langle w \rangle \psi \cong \psi$，故 $\langle c \rangle \varphi = \langle -aw \rangle \psi \oplus \langle a^2 w \rangle \psi \cong \langle -a \rangle \psi \oplus \psi \cong \varphi$；$w = 0$ 同理。若 $u, w \ne 0$，则 $\langle u \rangle \psi \cong \psi \cong \langle w \rangle \psi$，于是
+  \[
+    \varphi \cong \langle u \rangle \psi \oplus \langle -aw \rangle \psi = \psi \otimes \langle u, -aw \rangle.
+  \]
+  二元型 $\langle u, -aw \rangle$ 表示 $c = u - aw$ 且判别式为 $-uaw$，故 $\langle u, -aw \rangle \cong \langle c, -cuaw \rangle$。代入并由归纳假设 $\langle uw \rangle \psi \cong \langle u \rangle (\langle w \rangle \psi) \cong \psi$ 得
+  \[
+    \begin{aligned}
+      \varphi &\cong \langle c \rangle \psi \oplus \langle -ca \rangle(\langle uw \rangle \psi) \\
+      &\cong \langle c \rangle(\psi \oplus \langle -a \rangle \psi) = \langle c \rangle \varphi.
+    \end{aligned}
+  \]
+  因 $\varphi$ 表示 $1$，$D(\varphi)$ 非空且由 $\langle c \rangle \varphi \cong \varphi$ 对乘法与取逆封闭，故为 $k^\times$ 的子群。
+
+  (2) 设 $\varphi = \psi \oplus \langle -a \rangle \psi$ 迷向。若 $\psi$ 迷向，由归纳假设 $\psi$ 双曲，从而 $\varphi = \psi \otimes \langle 1, -a \rangle$ 双曲。若 $\psi$ 各向异性，则存在非零向量 $u, w$ 使 $\psi(u) - a \psi(w) = 0$，两者取值皆非零，故 $a = \psi(u)\psi(w)^{-1} \in D(\psi)$。由归纳假设 (1) 得 $\langle a \rangle \psi \cong \psi$，从而 $\varphi \cong \psi \oplus \langle -1 \rangle \psi \cong 2^{m-1}\mathcal{H}$。
+\end{proof}
+
+\begin{definition}[Hasse--Witt 不变量与 Clifford 不变量]\label{def:ch1-hasse-witt}
+  \idxtarget{idx:ch1-hasse-witt}设 $\Char k \ne 2$，非退化二次型 $q \cong \langle a_1, \dots, a_n \rangle$。定义其 \textbf{Hasse--Witt 不变量}（Hasse--Witt invariant）为 Brauer 群 $2$-挠子群 $\Br_2(k)$（第~4.2 节）中的类
+  \[
+    s(q) \coloneqq \prod_{1 \le i < j \le n} [(a_i, a_j)_k] \in \Br_2(k),
+  \]
+  其中 $(a, b)_k \coloneqq \Cliff(k^2, \langle a, b \rangle)$ 是四元数代数（例~\ref{ex:ch1-clifford-small}(3)）。与之密切相关的是 \textbf{Clifford 不变量}（Clifford invariant）$c(q) \in \Br_2(k)$，定义为 $n$ 偶数时取 $[\Cliff(V, q)]$、$n$ 奇数时取 $[\Cliff^0(V, q)]$。
+\end{definition}
+
+$s(q)$ 与正交基的选取无关（可由 Witt 链等价验证，或由 $c(q)$ 与 $s(q)$ 仅差依赖于 $\dim q \bmod 8$ 与 $\disc q$ 的显式四元数类看出，而 $c(q)$ 按 Clifford 代数内蕴定义）。对基本理想滤过 $W(k) \supset I(k) \supset I(k)^2 \supset \cdots$，维数模 $2$ 给出同构 $e_0 \colon W(k)/I(k) \xrightarrow{\sim} \Z/2$；带符号判别式 $d_{\pm}(q) \coloneqq (-1)^{n(n-1)/2}\disc(q)$ 给出同构 $e_1 \colon I(k)/I(k)^2 \xrightarrow{\sim} k^\times/k^{\times 2}$；Clifford 不变量在 $I(k)^2$ 上诱导出群同态 $e_2 \colon I(k)^2/I(k)^3 \to \Br_2(k)$（将 $2$-重 Pfister 型 $\langle\!\langle a, b \rangle\!\rangle$ 映至 $[(a, b)_k]$）。Merkurjev 定理断言 $e_2$ 是同构，而 Voevodsky 证明的 Milnor 猜想将这一序列推广至一切次数：$I(k)^m/I(k)^{m+1} \cong K_m^M(k)/2 \cong H^m_{\et}(k, \mu_2)$，从而把二次型理论与代数 $K$-理论（第~5.3 节）及 Galois 上同调（第~6、8 章）紧密相连。
+
 \begin{pitfall}[二次型分类中的障碍]
   \begin{itemize}[leftmargin=1.4em]
     \item \textbf{特征 $2$}。除 $x^2 + xy + y^2$ 不可对角化外，对称双线性型的 Witt 消去也失效：在 $\F_2^3$ 上标准内积 $\langle 1, 1, 1\rangle$ 中，$v_1 = (1,1,1)$，$v_2 = (1,1,0)$，$v_3 = (1,0,1)$ 构成基，Gram 矩阵为 $\langle 1\rangle \oplus \begin{psmallmatrix} 0 & 1 \\ 1 & 0 \end{psmallmatrix}$。记 $\beta_0$ 为 $\F_2^2$ 上 Gram 矩阵为 $\begin{psmallmatrix} 0 & 1 \\ 1 & 0 \end{psmallmatrix}$ 的对称双线性型，则 $\langle 1\rangle \oplus \beta_0 \cong \langle 1\rangle \oplus \langle 1, 1\rangle$；但 $\beta_0$ 交错而 $\langle 1, 1\rangle$ 不交错，二者不等距。
@@ -537,8 +702,8 @@ print("inertia:", sig(d), "eigen:", sig(ev))
 \end{codemirror}
 \begin{masterbox}[分类不变量账本与跨章联系]
   \begin{itemize}[leftmargin=1.4em]
-    \item \textbf{算子的相似分类}：域 $k$ 上有限维空间的线性算子在相似下由不变因子组 $d_1 \mid \cdots \mid d_r$ 完全分类（等价地由初等因子；$\chi$ 分裂时由 Jordan 块的多重集），$\chi_T = \prod d_i$，$m_T = d_r$；相似性不随域扩张而改变。这是第~5.1 节 PID 结构定理在 $k[x]$ 上的情形，其 $\Z$ 上的对应物是有限生成阿贝尔群的分类。可对角化的交换族可同时对角化；Jordan--Chevalley 分解 $T = S + N$ 在第~14.2 节推广为半单李代数中的抽象 Jordan 分解。
-    \item \textbf{双线性型的合同分类}：交错型在任意域上仅由秩分类；$\Char k \ne 2$ 时对称型：$\C$ 上由秩，$\R$ 上由 $(p, s, z)$，$\F_q$ 上由秩与判别式分类；一般域上由 Witt 指数与各向异性核分类，后者的总体由 Witt 环刻画：$W(\C) \cong \Z/2$，$W(\R) \cong \Z$，$|W(\F_q)| = 4$。$\Q$ 上还需每个素数 $\ell$ 处的 Hasse 不变量（对 $\langle a_1, \dots, a_n\rangle$ 为 $\prod_{i<j}(a_i, a_j)_\ell$），它是四元数代数 $(a_i, a_j)$ 之积在 $\Q_\ell$ 的 Brauer 群中的类（二元型 $\langle a, b\rangle$ 的 Clifford 代数就是四元数代数 $(a, b)$，见例~\ref{ex:ch1-clifford-small}；第~4.2 节），并由 Hasse--Minkowski 原理拼合（第~11.3 节）。
+    \item \textbf{算子的相似分类与谱理论}：域 $k$ 上有限维空间的线性算子在相似下由不变因子组 $d_1 \mid \cdots \mid d_r$ 完全分类（等价地由初等因子；$\chi$ 分裂时由 Jordan 块的多重集），$\chi_T = \prod d_i$，$m_T = d_r$；相似性不随域扩张而改变。这是第~5.1 节 PID 结构定理在 $k[x]$ 上的情形，其 $\Z$ 上的对应物是有限生成阿贝尔群的分类。可对角化的交换族可同时对角化；Jordan--Chevalley 分解 $T = S + N$ 在第~14.2 节推广为半单李代数中的抽象 Jordan 分解。配备内积时，正规/实对称算子的谱定理导出极分解 $T = UP$ 与奇异值分解 $A = U\Sigma V^*$（卷六·第~2 章）；非负不可约矩阵的主谱由 Perron--Frobenius 定理控制。
+    \item \textbf{双线性型的合同分类}：交错型在任意域上仅由秩分类；$\Char k \ne 2$ 时对称型经 Schur 补分块合同可逐块正交分裂：$\C$ 上由秩，$\R$ 上由 $(p, s, z)$，$\F_q$ 上由秩与判别式分类；正交群 $\Orth(V, q)$ 由至多 $n$ 个反射生成（Cartan--Dieudonné 定理）。一般域上由 Witt 指数与各向异性核分类，后者的总体由 Witt 环刻画：$W(\C) \cong \Z/2$，$W(\R) \cong \Z$，$|W(\F_q)| = 4$；其基本理想滤过 $I(k)^m$ 由 $m$-重 Pfister 型生成，二次层不变量由 Hasse--Witt / Clifford 不变量给出（$\Q$ 上对 $\langle a_1, \dots, a_n\rangle$ 为 $\prod_{i<j}(a_i, a_j)_\ell$，见例~\ref{ex:ch1-clifford-small} 与第~4.2 节），并由 Hasse--Minkowski 原理拼合（第~11.3 节）。
     \item \textbf{多重线性构造}：张量积由卷一·第~2 章的泛性质刻画；$\Sym(V) \cong k[x_1,\dots,x_n]$ 是几何宇宙的坐标环（第~9、12 章）；$\bigwedge V$ 给出行列式与子式，从而给出行列式因子；$\Sym(V)$ 与 $\bigwedge(V^*)$ 互为 Koszul 对偶（第~17.2 节）；$\Cliff(V,q)$ 是 $\bigwedge V$ 的形变，其可逆元给出 $\Spin(n) \to \SO(n)$ 的二重覆叠，供卷四·第~16 章构造旋量与 Dirac 算子。
   \end{itemize}
 \end{masterbox}

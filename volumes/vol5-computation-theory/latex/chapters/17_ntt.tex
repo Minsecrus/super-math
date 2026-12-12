@@ -262,6 +262,42 @@ Miller--Rabin 给出了高效的 $\ccoNP$ 随机化算法（$\mathrm{PRIMES}\in\
   L_N[1/2, 1] \coloneqq \exp\!\Bigl((1+o(1))\sqrt{\ln N\ln\ln N}\Bigr).
 \]
 
+为了系统比较亚指数分解与离散对数算法，引入统一亚指数记号
+\[
+  L_N[\alpha, c] \coloneqq \exp\!\Bigl((c+o(1))(\ln N)^\alpha(\ln\ln N)^{1-\alpha}\Bigr),
+  \qquad \alpha\in[0,1]
+\]
+（$\alpha=0$ 对应多项式时间，$\alpha=1$ 对应全指数时间）。二次筛法的瓶颈在于所筛数值大小始终位于 $N^{1/2}$ 量级，故无法突破 $\alpha=1/2$；而\term{普通数域筛法}（General Number Field Sieve, GNFS）借助卷三·第~11 章的代数整数环将待检平滑数压缩至 $N^{o(1)}$ 量级，把渐近指数推进至 $\alpha=1/3$。
+
+\begin{proposition}[普通数域筛法（GNFS）与 $L_N\lbrack 1/3, (64/9)^{1/3}\rbrack$ 亚指数骨架]\label{prop:ch17-gnfs}\idxtarget{idx:ch17-gnfs}
+给定大合数 $N$，普通数域筛法按以下四步在代数数域与有理整数环之间并行筛取双侧平滑关系，其启发式渐近时间复杂度为
+\begin{equation}\label{eq:ch17-gnfs}
+  L_N\!\left[\frac{1}{3},\ \left(\frac{64}{9}\right)^{1/3}\right]
+  \approx L_N[1/3,\, 1.923].
+\end{equation}
+\begin{enumerate}
+  \item \textbf{多项式选择与环同态}：选取次数 $d\approx\bigl(\frac{3\ln N}{\ln\ln N}\bigr)^{1/3}$ 的首一不可约多项式 $f(X)\in\Z[X]$ 与整数 $m\approx N^{1/d}$ 使 $f(m)\equiv 0\pmod N$（例如将 $N$ 按 $m$-进制展开）。记 $\theta\in\C$ 为 $f$ 的根，数域 $K\coloneqq\Q(\theta)$ 的代数整数环为 $\mathcal{O}_K$（见卷三·第~11 章 Dedekind 整环与理想唯一分解）。映射 $\theta\mapsto m\bmod N$ 诱导出满环同态
+  \[
+    \varphi:\Z[\theta] \longrightarrow \Z/N\Z,
+    \qquad
+    \sum_{j=0}^{d-1} c_j\theta^j \longmapsto \sum_{j=0}^{d-1} c_j m^j \bmod N.
+  \]
+  \item \textbf{双侧平滑筛分}：选定平滑界 $B$，遍历互素整对 $(a,b)$（$b>0$），同步筛选满足以下两项条件的对：(a) \emph{有理侧}：整数 $a - b m$ 关于有理素因子基 $\{p\le B\}$ 完全平滑；(b) \emph{代数侧}：主理想 $(a-b\theta)\mathcal{O}_K$ 的绝对代数范数
+  \[
+    N_{K/\Q}(a - b\theta) = b^d f(a/b) \in \Z
+  \]
+  关于一级素理想因子基 $\{(p,r) : p\le B,\ f(r)\equiv 0\pmod p\}$ 完全平滑。因 $|a|, b$ 与 $m\approx N^{1/d}$ 均远小于 $N^{1/2}$，两侧待检整数之积仅为 $\exp\bigl(O((\ln N)^{2/3}(\ln\ln N)^{1/3})\bigr) = N^{o(1)}$。
+  \item \textbf{$\F_2$ 线性消元与平方同余}：将每对双侧平滑关系的素因子指数（并附加少量二次特征位，以克服 $\mathcal{O}_K$ 的理想类群与单位群障碍、保证乘积成为 $\Z[\theta]$ 中元素的真实平方）排为 $\F_2$ 稀疏矩阵。经块 Wiedemann 或 Lanczos 消元求得非空子集 $S$，使得
+  \[
+    \prod_{(a,b)\in S}(a - bm) = x^2\in\Z,
+    \qquad
+    f'(\theta)^2\prod_{(a,b)\in S}(a - b\theta) = \beta^2\in\Z[\theta]
+  \]
+  （因子 $f'(\theta)^2$ 确保代数平方根落入子环 $\Z[\theta]\subseteq\mathcal{O}_K$）。对后式施加同态 $\varphi$，立得模 $N$ 平方同余 $\bigl(f'(m)x\bigr)^2 \equiv \varphi(\beta)^2 \pmod N$，从而由 $\gcd\bigl(f'(m)x - \varphi(\beta), N\bigr)$ 提取 $N$ 的非平凡因子。
+  \item \textbf{渐近平衡}：取平滑界 $\ln B \asymp c_0 (\ln N)^{1/3}(\ln\ln N)^{2/3}$ 并结合 $d\asymp (\frac{3\ln N}{\ln\ln N})^{1/3}$，由 Dickman 平滑概率估计 $\rho(u)\approx u^{-u}$ 平衡筛取足量关系与稀疏 $\F_2$ 消元（代价 $\widetilde{O}(B^2)$）两项开销，极小化后恰得常数 $(64/9)^{1/3}$ 与复杂度 \eqref{eq:ch17-gnfs}。
+\end{enumerate}
+\end{proposition}
+
 与整数分解并立的另一大数论问题是循环群中的离散对数问题（DLP）：给定阶为 $m$ 的循环群 $G=\langle g\rangle$ 与目标元 $h\in G$，求唯一指数 $x\in\{0,1,\dots,m-1\}$ 使得 $g^x=h$。
 
 \begin{theorem}[大步小步法（Baby-Step Giant-Step, BSGS）]\label{thm:ch17-bsgs}\idxtarget{idx:ch17-bsgs}
@@ -311,6 +347,32 @@ Miller--Rabin 给出了高效的 $\ccoNP$ 随机化算法（$\mathrm{PRIMES}\in\
   \item \textbf{Pohlig--Hellman 求解}：对 $q_1^{e_1}=2^2$，令 $g_1=2^7\equiv 12$（阶 $4$）、$h_1=18^7\equiv 17$、$\bar{g}_1=12^2\equiv -1$。由 $h_1^2\equiv -1=\bar{g}_1^1$ 得 $d_0=1$；再算 $(h_1 g_1^{-1})^1 \equiv 17\cdot 17\equiv -1=\bar{g}_1^1$ 得 $d_1=1$，故 $x\equiv 1+2=3\pmod 4$。对 $q_2=7$，令 $g_2=2^4=16$（阶 $7$）、$h_2=18^4\equiv 25$，在 $7$ 阶子群中求得 $16^4\equiv 25\pmod{29}$，故 $x\equiv 4\pmod 7$。由 CRT 合并 $x\equiv 3\pmod 4$ 与 $x\equiv 4\pmod 7$，立得 $x=11$。特别地，NTT 素数 $998\,244\,353$ 的群阶为 $2^{23}\cdot 7\cdot 17$，最大素因子仅 $17$，在其中离散对数可被快速求解，因而绝不可用作密码学离散对数模数。
 \end{enumerate}
 \end{example}
+
+在仅允许黑盒群运算的通用群模型下，任何离散对数算法都无法突破 $\Omega(\sqrt{m})$ 步（故 BSGS 与 Pollard-$\rho$ 在通用群中已是最优）。然而在具体有限域乘法群 $\F_p^\times=\langle g\rangle$ 中，群元素自带整数代表的唯一素因子分解结构；借助与二次筛同源的平滑数线性代数，\term{指标演算法}（Index Calculus）将有限域离散对数的复杂度从指数级 $O(\sqrt{p})$ 压降至亚指数级 $L_p[1/2, c]$。
+
+\begin{proposition}[有限域离散对数的指标演算法（Index Calculus）]\label{prop:ch17-index-calculus}\idxtarget{idx:ch17-index-calculus}
+设 $p$ 为大素数，$g$ 为 $\F_p^\times$ 的原根，给定目标 $h\in\F_p^\times$。选定平滑界 $B$ 及素因子基 $\mathcal{B}\coloneqq\{p_1,p_2,\dots,p_k\}$（全部不超过 $B$ 的素数），执行如下两阶段算法：
+\begin{enumerate}
+  \item \textbf{阶段一（构建因子基对数表，与目标 $h$ 无关）}：反复独立随机选取 $r\in\{0,\dots,p-2\}$，将最小正余数 $y\coloneqq g^r\bmod p\in[1,p-1]$ 对 $\mathcal{B}$ 试除。若 $y$ 为 $B$-平滑数，即 $y=\prod_{i=1}^k p_i^{e_i}$，便获得一条模 $p-1$ 的线性同余方程：
+  \begin{equation}\label{eq:ch17-ic-rel}
+    r \equiv \sum_{i=1}^{k} e_i \log_g p_i \pmod{p-1}.
+  \end{equation}
+  收集略多于 $k$ 条独立关系后，在环 $\Z/(p-1)\Z$ 上（结合 CRT 按 $p-1$ 的素幂因子分解求解，若为安全素数 $p=2q+1$ 则直接在素域 $\F_q$ 上）作稀疏线性消元，解出因子基中全体小素数的离散对数 $\log_g p_1,\dots,\log_g p_k$。
+  \item \textbf{阶段二（单点求解 $\log_g h$）}：随机选取 $s\in\{0,\dots,p-2\}$ 并检验 $w\coloneqq h\cdot g^s\bmod p$ 是否 $B$-平滑。一旦命中分解 $w=\prod_{i=1}^k p_i^{d_i}$，立即按同态律输出
+  \[
+    \log_g h \equiv \Bigl(\sum_{i=1}^{k} d_i \log_g p_i\Bigr) - s \pmod{p-1}.
+  \]
+\end{enumerate}
+取最优平滑界 $\ln B = \frac{1}{\sqrt{2}}\sqrt{\ln p\ln\ln p}$，该算法的启发式期望运行时间为 $L_p[1/2, \sqrt{2}]$（进一步引入数域筛法思想的 NFS-DL 算法可将指数降为 $L_p[1/3, (64/9)^{1/3}]$）。
+\end{proposition}
+
+\begin{proof}
+算法正确性直接来自指数映射 $\Z/(p-1)\Z\iso \F_p^\times$ 的群同态性质：由 $h g^s \equiv \prod_{i=1}^k p_i^{d_i} = g^{\sum d_i \log_g p_i}\pmod p$，两边取以 $g$ 为底的对数立得 $\log_g h + s \equiv \sum_{i=1}^k d_i\log_g p_i\pmod{p-1}$。
+
+渐近代价分析如下：记 $u\coloneqq \frac{\ln p}{\ln B}$。将 $g^r\bmod p$ 视作 $[1,p-1]$ 上均匀随机整数，由 Dickman 平滑概率估计，其为 $B$-平滑的概率约为 $\rho(u)\approx u^{-u}=\exp(-u\ln u)$。因子基规模 $k=\pi(B)\approx B/\ln B$。收集 $O(k)$ 条关系期望需要 $O(k/\rho(u))$ 次试除，而稀疏矩阵消元（每行非零元仅 $O(\log p)$ 个）采用块 Wiedemann 方法需 $\widetilde{O}(k^2)$ 次运算。为使两项开销渐近平衡，令 $k/\rho(u)\approx k^2$，即 $B\approx \rho(u)^{-1}\approx u^u$，取对数得 $\ln B \approx \frac{\ln p}{\ln B}\ln\!\bigl(\frac{\ln p}{\ln B}\bigr) \approx \frac{\ln p}{2\ln B}\ln\ln p$，解出 $\ln B = \bigl(\frac{1}{\sqrt{2}}+o(1)\bigr)\sqrt{\ln p\ln\ln p}$。代入 $k^2 \approx B^2 = \exp(2\ln B)$，立即给出总期望复杂度 $L_p[1/2, \sqrt{2}]$（阶段二仅需寻找 $1$ 个平滑数，代价 $O(1/\rho(u))=L_p[1/2, 1/\sqrt{2}]$，为次要项）。
+\end{proof}
+
+指标演算法的适用范围精确解释了现代公钥密码群的参数差异：在素域乘法群 $\F_p^\times$ 中，由于存在 $L_p[1/3, 1.923]$ 亚指数攻击，经典安全级别 $128$ 比特要求模数长达 $3072$ 比特；而在卷三·第~18 章的素数阶椭圆曲线点群 $E(\F_q)$ 上，由于有理点缺乏类似整数素分解的“低高度平滑因子基”，目前未发现通用的亚指数指标演算攻击，经典最优算法仍停留在 $O(\sqrt{q})$ 通用群界，故仅需 $256$ 位群阶即可达同等经典安全强度。
 
 % ----------------------------------------------------------------------------
 \section{算法镜像：Rust 迭代 NTT、负包裹卷积与素性分解算法}\label{sec:ch17-code-mirror}

@@ -134,6 +134,37 @@ $$
 
   （此处用到了复数极限引理：若 $c_n \to c \in \mathbb{C}$，则 $(1 + c_n/n)^n \to e^c$。）而 $e^{-t^2/2}$ 恰是标准正态 $\mathcal{N}(0, 1)$ 的特征函数且在 $t = 0$ 连续，由 Lévy 连续性定理（定理 19.3）立得 $Z_n \Rightarrow \mathcal{N}(0, 1)$。 $\blacksquare$
 
+标准同分布中心极限定理可从三个方向进一步深化：放宽至不同分布独立三角阵列、量化收敛误差速率，以及刻画几乎必然逐路径极大涨落包络。
+
+> [!IMPORTANT] 定理 19.6（Lindeberg–Feller 中心极限定理、Berry–Esseen 速率与重对数律）
+> 1. **Lindeberg–Feller 定理**：设三角阵列 $\{X_{n,k}\}_{1 \le k \le k_n}$ 每行相互独立，满足 $\mathbb{E}[X_{n,k}] = 0$、$\sigma_{n,k}^2 \coloneqq \mathbb{E}[X_{n,k}^2] < \infty$ 且归一化 $\sum_{k=1}^{k_n} \sigma_{n,k}^2 = 1$。若满足 **Lindeberg 条件**
+>
+> $$
+> \forall \varepsilon > 0, \qquad \lim_{n\to\infty} \sum_{k=1}^{k_n} \mathbb{E}\bigl[X_{n,k}^2 \mathbf{1}_{\{|X_{n,k}| > \varepsilon\}}\bigr] = 0
+> $$
+>
+>     （其充分判准为 **Lyapunov 条件**：存在 $\delta > 0$ 使 $\sum_{k=1}^{k_n}\mathbb{E}[|X_{n,k}|^{2+\delta}] \to 0$），则 $\sum_{k=1}^{k_n} X_{n,k} \Rightarrow \mathcal{N}(0, 1)$。反之，若一致渐近可忽略条件 $\max_{k \le k_n}\sigma_{n,k}^2 \to 0$ 与渐近正态性同时成立，则 Lindeberg 条件亦必然成立。
+> 2. **Berry–Esseen 定量速率**：设 $X_1, \dots, X_n$ 独立同分布，满足 $\mathbb{E}[X_1] = 0$、$\mathbb{E}[X_1^2] = \sigma^2 > 0$ 且三阶绝对矩 $\rho \coloneqq \mathbb{E}[|X_1|^3] < \infty$。记 $F_{Z_n}(x) \coloneqq \mathbb{P}(S_n / (\sigma\sqrt{n}) \le x)$、$\Phi(x)$ 为标准正态分布函数，则存在绝对常数 $C_{\mathrm{BE}} > 0$（已知 $C_{\mathrm{BE}} < 0.4748$）使对一切 $n \ge 1$ 均有
+>
+> $$
+> \sup_{x \in \mathbb{R}} \bigl|F_{Z_n}(x) - \Phi(x)\bigr| \le \frac{C_{\mathrm{BE}}\,\rho}{\sigma^3 \sqrt{n}}.
+> $$
+> 3. **Hartman–Wintner 重对数律（LIL）**：设 $X_1, X_2, \dots$ 独立同分布，$\mathbb{E}[X_1] = 0$、$\operatorname{Var}(X_1) = \sigma^2 \in (0, \infty)$。则几乎必然有精确上下包络极限
+>
+> $$
+> \limsup_{n\to\infty} \frac{S_n}{\sqrt{2\sigma^2 n\ln\ln n}} = +1, \qquad
+>       \liminf_{n\to\infty} \frac{S_n}{\sqrt{2\sigma^2 n\ln\ln n}} = -1 \quad \text{a.s.}
+> $$
+
+ **证明要点**：(1) 利用复指数余项界 $\bigl|e^{iy} - 1 - iy + \frac{1}{2}y^2\bigr| \le \min\bigl(\frac{|y|^3}{6}, y^2\bigr)$，按事件 $\{|X_{n,k}| \le \varepsilon\}$ 与 $\{|X_{n,k}| > \varepsilon\}$ 切分期望，得
+
+$$
+\Bigl|\varphi_{n,k}(t) - \Bigl(1 - \frac{t^2\sigma_{n,k}^2}{2}\Bigr)\Bigr|
+  \le \frac{\varepsilon|t|^3}{6}\sigma_{n,k}^2 + t^2\,\mathbb{E}\bigl[X_{n,k}^2\mathbf{1}_{\{|X_{n,k}| > \varepsilon\}}\bigr].
+$$
+
+由 Lindeberg 条件先得 $\max_k \sigma_{n,k}^2 \le \varepsilon^2 + \sum_k \mathbb{E}[X_{n,k}^2\mathbf{1}_{\{|X_{n,k}|>\varepsilon\}}] \to 0$，利用 $|\prod a_k - \prod b_k| \le \sum |a_k - b_k|$（$|a_k|,|b_k|\le 1$）对 $k$ 求和并先令 $n \to \infty$ 再令 $\varepsilon \to 0^+$，立证 $\prod_k \varphi_{n,k}(t) \to e^{-t^2/2}$。(2) Berry–Esseen 不等式借 Esseen 平滑引理将分布函数一致距离控制为截断特征函数差积分 $\int_{-T}^T |\varphi_{Z_n}(t) - e^{-t^2/2}|\,|t|^{-1}\,\mathrm{d} t + O(T^{-1})$，取 $T \asymp \sigma^3\sqrt{n}/\rho$ 即得最优阶 $O(n^{-1/2})$（对称 $\pm 1$ 格点分布中阶跃高度恰为 $\Theta(n^{-1/2})$）。(3) 重对数律精确架接于 SLLN（$O(n)$）与 CLT（$O(\sqrt{n})$）之间：上界通过沿几何块 $n_k = \lfloor c^k \rfloor$（$c > 1$）对块极大值施以指数尾界与第一 Borel–Cantelli 引理得出；下界通过对稀疏子列独立增量施以第二 Borel–Cantelli 引理导出（正态与一般 $L^2$ 情形亦可借第 21 章布朗嵌入实现）。
+
 ### 19.1.3 Cramér 大偏差原理与指数倾移
 
 中心极限定理仅刻画 $S_n - n\mu = O(\sqrt{n})$ 的典型涨落。若询问经验均值 $\bar{X}_n = S_n / n$ 偏离均值 $\mu$ 达 $O(1)$ 常数距离的罕见尾概率 $\mathbb{P}(\bar{X}_n \ge a)$（$a > \mu$），其衰减速度由对数矩母函数
@@ -150,7 +181,7 @@ $$
 
 由 Hölder 不等式，$\Lambda(\theta)$ 是凸函数；当 $\Lambda(\theta)$ 在区间 $(-\theta_-, \theta_+)$（含 $0$）内有限时，在开区间内无穷次可微，且 $\Lambda'(0) = \mu$、$\Lambda''(\theta) = \operatorname{Var}_{\widetilde{\mathbb{P}}_\theta}(X_1) \ge 0$。
 
-> [!IMPORTANT] 定理 19.6（Cramér 大偏差原理（LDP））
+> [!IMPORTANT] 定理 19.7（Cramér 大偏差原理（LDP））
 > 设 $X_1, X_2, \dots$ 独立同分布，$\mathbb{E}[X_1] = \mu \in \mathbb{R}$，且存在 $\theta_+ > 0$ 使 $\Lambda(\theta) < \infty$ 对一切 $\theta \in [0, \theta_+)$ 成立。对任意 $a > \mu$：
 >
 > 1. **非渐近 Chernoff 上界**：对一切 $n \ge 1$ 有 $\mathbb{P}(\bar{X}_n \ge a) \le e^{-n I(a)}$，故 $\limsup_{n\to\infty} \frac{1}{n}\ln \mathbb{P}(\bar{X}_n \ge a) \le -I(a)$。
@@ -194,14 +225,42 @@ $$
 
   先后令 $\nu \downarrow \mu_\lambda = \Lambda'(\lambda)$ 与 $\lambda \downarrow \theta_a$（利用 $\Lambda, \Lambda'$ 连续性），右端收敛于 $-(\theta_a a - \Lambda(\theta_a)) = -I(a)$。结合上界 (1) 证毕。 $\blacksquare$
 
+Cramér 定理处于大偏差理论的“第一层级”（样本均值）；将其提升至经验测度与连续时间随机路径空间，即得另外两类基本大偏差原理：
+
+> [!IMPORTANT] 命题 19.8（Sanov 经验测度大偏差与 Freidlin–Wentzell 路径大偏差）
+> 1. **Sanov 定理**：设 $X_1, X_2, \dots$ 为取值于 Polish 空间 $E$、同分布于 $\mu \in \mathcal{P}(E)$ 的独立随机变量列，定义经验测度 $L_n \coloneqq \frac{1}{n}\sum_{k=1}^n \delta_{X_k} \in \mathcal{P}(E)$。则在弱收敛拓扑下，$\{L_n\}$ 满足大偏差原理，其良速率函数恰为**相对熵**（Kullback–Leibler 散度）：
+>
+> $$
+> I_{\mathrm{Sanov}}(\nu) \coloneqq D_{\mathrm{KL}}(\nu \,\|\, \mu) =
+>       \begin{cases}
+>         \displaystyle\int_E \ln\!\left(\frac{\mathrm{d}\nu}{\mathrm{d}\mu}\right)\mathrm{d}\nu, & \nu \ll \mu, \\
+>         +\infty, & \text{其他}.
+>       \end{cases}
+> $$
+>
+>     即对任意闭集 $F \subseteq \mathcal{P}(E)$ 与开集 $G \subseteq \mathcal{P}(E)$ 均有 $\limsup \frac{1}{n}\ln\mathbb{P}(L_n \in F) \le -\inf_F I_{\mathrm{Sanov}}$ 及 $\liminf \frac{1}{n}\ln\mathbb{P}(L_n \in G) \ge -\inf_G I_{\mathrm{Sanov}}$（借压缩原理 $L_n \mapsto \int x\,\mathrm{d} L_n = \bar{X}_n$，立可还原定理 19.7：$I(a) = \inf\{D_{\mathrm{KL}}(\nu\|\mu) \mid \int x\,\mathrm{d}\nu = a\}$）。
+> 2. **Freidlin–Wentzell 小噪声扩散大偏差**：考察第 21 章中的小噪声随机微分方程 $\mathrm{d} X^\varepsilon_t = b(X^\varepsilon_t)\,\mathrm{d} t + \sqrt{\varepsilon}\,\mathrm{d} B_t$（$X^\varepsilon_0 = x_0 \in \mathbb{R}^d$，$b$ 全局 Lipschitz）。当 $\varepsilon \to 0^+$ 时，路径 $X^\varepsilon$ 的分布在 $C([0, T]; \mathbb{R}^d)$（配一致范数）上以速率 $\varepsilon^{-1}$ 满足大偏差原理，作用量速率函数为
+>
+> $$
+> I_{[0,T]}(\varphi) \coloneqq
+>       \begin{cases}
+>         \displaystyle\frac{1}{2}\int_0^T \bigl|\dot{\varphi}(t) - b(\varphi(t))\bigr|^2\,\mathrm{d} t, & \varphi \in H^1,\; \varphi(0) = x_0, \\
+>         +\infty, & \text{其他}.
+>       \end{cases}
+> $$
+>
+>     特别地，对梯度势阱系统 $b(x) = -\nabla V(x)$，轨道逃离局部吸引域的首出时间 $\tau^\varepsilon$ 满足经典的 Arrhenius–Kramers 指数律 $\lim_{\varepsilon\to 0^+} \varepsilon\ln\mathbb{E}[\tau^\varepsilon] = \inf_\varphi I(\varphi) = 2\Delta V$（势垒高度的两倍）。
+
 > [!WARNING] 重尾分布下的大偏差失效与稳定极限
 > Cramér 大偏差原理高度依赖指数矩条件 $\Lambda(\theta) < \infty$（$\theta > 0$）。对于**重尾分布**（例如 Pareto 尾部 $\mathbb{P}(X_1 > x) \sim x^{-\alpha}$ 或标准 Cauchy 分布），一切 $\theta > 0$ 均有 $\Lambda(\theta) = +\infty$，于是 $I(a) \equiv 0$：罕见大偏离不再由所有样本“共同小幅偏大”实现，而是由**单一极端大跳** $\max_{k\le n} X_k \ge n(a - \mu)$ 主导（$\alpha > 1$ 时呈幂律衰减 $\mathbb{P}(\bar{X}_n \ge a) \sim n \mathbb{P}(X_1 \ge n(a-\mu)) \propto n^{1-\alpha}$）；当 $\alpha < 2$ 时，标准 CLT 亦被第 19.3 节的 $\alpha$-稳定分布取代。
 
 ## 19.2 保测动力系统与遍历定理
 
+### 19.2.1 Poincaré 复现、遍历性与 Birkhoff 逐点遍历定理
+
 当随机观察序列 $X_k = f(T^k x)$ 由确定性动力系统的轨道迭代产生时，独立性不再成立，取而代之的是**平稳性（保测性）**。设 $(X, \mathcal{B}, \mu)$ 为概率空间。可测映射 $T : X \to X$ 称为**保测变换**（measure-preserving），若对一切 $A \in \mathcal{B}$ 有 $\mu(T^{-1}A) = \mu(A)$；称四元组 $(X, \mathcal{B}, \mu, T)$ 为**保测动力系统**。
 
-> [!IMPORTANT] 定理 19.7（Poincaré 复现定理）
+> [!IMPORTANT] 定理 19.9（Poincaré 复现定理）
 > 设 $(X, \mathcal{B}, \mu, T)$ 为有限保测系统（$\mu(X) < \infty$），$A \in \mathcal{B}$ 满足 $\mu(A) > 0$。则对 $\mu$-几乎所有点 $x \in A$，轨道 $\{T^n x\}_{n=1}^\infty$ 均会**无穷多次**返回集合 $A$。
 
 **证明.** 考察在 $A$ 中永不再返的子集 $B \coloneqq A \setminus \bigcup_{k=1}^\infty T^{-k} A = \{x \in A \mid \forall k \ge 1,\; T^k x \notin A\}$。我们断言原像族 $\{T^{-n} B\}_{n=0}^\infty$ 两两不交：若存在 $0 \le m < n$ 与 $x \in T^{-m} B \cap T^{-n} B$，则 $y \coloneqq T^m x \in B \subseteq A$ 同时满足 $T^{n-m} y = T^n x \in B \subseteq A$，与 $y \in B$ 的永不再返定义矛盾。由保测性与可数可加性，
@@ -212,14 +271,14 @@ $$
 
   迫使 $\mu(B) = 0$。从而几乎所有 $x \in A$ 至少返回 $A$ 一次。将此结论应用于保测映射 $T^m$（$m = 1, 2, \dots$），记 $N_m = \{x \in A \mid \forall j \ge 1,\; T^{mj}x \notin A\}$，则 $\mu(N_m) = 0$；取可数并 $N = \bigcup_{m=1}^\infty N_m$ 仍有 $\mu(N) = 0$，且任意 $x \in A \setminus N$ 必无穷多次返回 $A$。 $\blacksquare$
 
-> [!NOTE] 定义 19.8（不变 $\sigma$-代数与遍历性）
+> [!NOTE] 定义 19.10（不变 $\sigma$-代数与遍历性）
 > 集合 $A \in \mathcal{B}$ 称为 **$T$-不变集**，若 $T^{-1}A = A$（全体不变集构成子 $\sigma$-代数 $\mathcal{I} \subseteq \mathcal{B}$）。称保测系统 $(X, \mathcal{B}, \mu, T)$ 是**遍历的**（ergodic），若任意不变集 $A \in \mathcal{I}$ 皆满足 $\mu(A) = 0$ 或 $\mu(A) = 1$（等价地，任何 $T$-不变可测函数 $f \circ T = f$ 几乎处处为常数）。
 
 遍历性是动力系统的“不可约性”：系统无法拆成两块互不往来的正测度相空间。呼应第 14 章的光滑动力系统，圆周 $\mathbb{T} = \mathbb{R}/\mathbb{Z}$ 上的**无理旋转** $T_\alpha(x) = (x + \alpha) \bmod 1$（$\alpha \notin \mathbb{Q}$）与二维环面 $\mathbb{T}^2$ 上的双曲 **Arnold 猫映射** $T(x,y) = (2x+y, x+y) \bmod 1$ 均为经典遍历系统；前者仅遍历而不混合，后者则具备指数级强混合性（见习题 19.4 与 19.6）。
 
 记第 $n$ 阶 Birkhoff 时间平均算子 $A_n f(x) \coloneqq \frac{1}{n}\sum_{k=0}^{n-1} f(T^k x)$。我们先在 Hilbert 空间中用第 12 章的正交分解建立 $L^2$ 均方遍历定理，再借助极大遍历引理证明逐点收敛。
 
-> [!IMPORTANT] 定理 19.9（von Neumann $L^2$ 平均遍历定理）
+> [!IMPORTANT] 定理 19.11（von Neumann $L^2$ 平均遍历定理）
 > 设 $(X, \mathcal{B}, \mu, T)$ 为保测概率系统，在 $\mathcal{H} \coloneqq L^2(X, \mu)$ 上定义 Koopman 算子 $(Uf)(x) \coloneqq f(Tx)$，记不变子空间 $\mathcal{H}_{\mathrm{inv}} \coloneqq \{f \in \mathcal{H} \mid Uf = f\}$，并记 $P_{\mathrm{inv}}$ 为 $\mathcal{H}$ 到闭子空间 $\mathcal{H}_{\mathrm{inv}}$ 的正交投影。则对任意 $f \in L^2(X, \mu)$，
 >
 > $$
@@ -247,7 +306,7 @@ $$
 
 要将 $L^2$ 收敛加强为 $L^1$ 函数的**几乎处处逐点收敛**，关键工具是如下极大遍历引理：
 
-> [!IMPORTANT] 引理 19.10（Garsia 极大遍历引理）
+> [!IMPORTANT] 引理 19.12（Garsia 极大遍历引理）
 > 设 $f \in L^1(X, \mu)$ 为实值函数，定义部分和 $S_0 f \equiv 0$、$S_k f \coloneqq \sum_{j=0}^{k-1} f \circ T^j$（$k \ge 1$），以及非负极大函数 $M_n f \coloneqq \max_{0 \le k \le n} S_k f$。记事件 $E_n \coloneqq \{x \in X \mid \max_{1 \le k \le n} S_k f(x) > 0\}$。则
 >
 > $$
@@ -270,7 +329,7 @@ $$
 \end{aligned}
 $$ $\blacksquare$
 
-> [!IMPORTANT] 定理 19.11（Birkhoff 逐点遍历定理）
+> [!IMPORTANT] 定理 19.13（Birkhoff 逐点遍历定理）
 > 设 $(X, \mathcal{B}, \mu, T)$ 为保测概率系统，$f \in L^1(X, \mu)$。则时间平均 $A_n f(x) = \frac{1}{n}\sum_{k=0}^{n-1} f(T^k x)$ 当 $n \to \infty$ 时几乎处处（且在 $L^1(\mu)$ 中）收敛于某个 $T$-不变的可积函数 $\bar{f} \in L^1(X, \mu)$，满足对一切 $A \in \mathcal{I}$ 有 $\int_A \bar{f}\,\mathrm{d}\mu = \int_A f\,\mathrm{d}\mu$（即下章的条件期望 $\bar{f} = \mathbb{E}[f \mid \mathcal{I}]$）。特别地，若 $T$ 遍历，则
 >
 > $$
@@ -279,7 +338,7 @@ $$ $\blacksquare$
 
 **证明.** 不妨设 $f$ 取实值（复值情形分实部与虚部处理）。令 $\underline{f}(x) \coloneqq \liminf_{n\to\infty} A_n f(x)$ 与 $\overline{f}(x) \coloneqq \limsup_{n\to\infty} A_n f(x)$。由关系式 $\frac{n+1}{n} A_{n+1} f(x) = \frac{1}{n}f(x) + A_n f(Tx)$ 立知 $\underline{f} \circ T = \underline{f}$ 且 $\overline{f} \circ T = \overline{f}$，故二者均 $\mathcal{I}$-可测。
 
-  **第一步：证明几乎处处收敛（$\underline{f} = \overline{f}$ a.e.）。** 对任意有理数对 $\alpha < \beta$，考察 $T$-不变集 $D_{\alpha,\beta} \coloneqq \{x \in X \mid \underline{f}(x) < \alpha < \beta < \overline{f}(x)\} \in \mathcal{I}$。若 $\mu(D_{\alpha,\beta}) > 0$，将保测系统限制到不变子空间 $D_{\alpha,\beta}$ 上，对函数 $g \coloneqq f - \beta$ 应用极大遍历引理（引理 19.10）：记 $E_n = \{x \in D_{\alpha,\beta} \mid \max_{1\le k \le n} S_k(f - \beta)(x) > 0\}$，则 $\int_{E_n}(f - \beta)\,\mathrm{d}\mu \ge 0$。然而对任意 $x \in D_{\alpha,\beta}$，因 $\overline{f}(x) > \beta$，必存在 $k \ge 1$ 使 $A_k f(x) > \beta \iff S_k(f - \beta)(x) > 0$，故 $E_n \uparrow D_{\alpha,\beta}$。由控制收敛定理得
+  **第一步：证明几乎处处收敛（$\underline{f} = \overline{f}$ a.e.）。** 对任意有理数对 $\alpha < \beta$，考察 $T$-不变集 $D_{\alpha,\beta} \coloneqq \{x \in X \mid \underline{f}(x) < \alpha < \beta < \overline{f}(x)\} \in \mathcal{I}$。若 $\mu(D_{\alpha,\beta}) > 0$，将保测系统限制到不变子空间 $D_{\alpha,\beta}$ 上，对函数 $g \coloneqq f - \beta$ 应用极大遍历引理（引理 19.12）：记 $E_n = \{x \in D_{\alpha,\beta} \mid \max_{1\le k \le n} S_k(f - \beta)(x) > 0\}$，则 $\int_{E_n}(f - \beta)\,\mathrm{d}\mu \ge 0$。然而对任意 $x \in D_{\alpha,\beta}$，因 $\overline{f}(x) > \beta$，必存在 $k \ge 1$ 使 $A_k f(x) > \beta \iff S_k(f - \beta)(x) > 0$，故 $E_n \uparrow D_{\alpha,\beta}$。由控制收敛定理得
   
 $$
 \int_{D_{\alpha,\beta}} (f - \beta)\,\mathrm{d}\mu = \lim_{n\to\infty} \int_{E_n}(f - \beta)\,\mathrm{d}\mu \ge 0.
@@ -289,9 +348,133 @@ $$
 
   **第二步：可积性、$L^1$ 收敛与极限辨识。** 由 Fatou 引理与保测性，$\int_X |\bar{f}|\,\mathrm{d}\mu \le \liminf_{n\to\infty} \int_X |A_n f|\,\mathrm{d}\mu \le \int_X |f|\,\mathrm{d}\mu < \infty$，故 $\bar{f} \in L^1$ 且几乎处处有限。对任意有界函数 $h \in L^\infty \subset L^2$，由控制收敛得 $\|A_n h - \bar{h}\|_1 \to 0$；对一般 $f \in L^1$ 任取 $\varepsilon > 0$ 及 $h \in L^\infty$ 使 $\|f - h\|_1 < \varepsilon/3$，因 $\|A_n(f - h)\|_1 \le \|f - h\|_1$ 且 $\|\bar{f} - \bar{h}\|_1 \le \|f - h\|_1$，三角不等式立得 $\|A_n f - \bar{f}\|_1 \to 0$。于是对任意不变集 $A \in \mathcal{I}$，$\int_A \bar{f}\,\mathrm{d}\mu = \lim_{n\to\infty}\int_A A_n f\,\mathrm{d}\mu = \int_A f\,\mathrm{d}\mu$。当 $T$ 遍历时，不变函数 $\bar{f}$ 几乎处处为常数，取 $A = X$ 即得 $\bar{f} \equiv \int_X f\,\mathrm{d}\mu$ a.e.。 $\blacksquare$
 
+### 19.2.2 Kolmogorov–Sinai 测度熵、Shannon–McMillan–Breiman 与变分原理
+
+两个保测动力系统 $(X, \mathcal{B}, \mu, T)$ 与 $(Y, \mathcal{C}, \nu, S)$ 称为**测度同构**，若去掉零测集后存在双可测保测双射 $\Phi$ 使 $\Phi \circ T = S \circ \Phi$。早期遍历论中，Koopman 算子谱无法区分所有具有相同可数 Lebesgue 谱的 Bernoulli 移位（例如 $B(1/2, 1/2)$ 与 $B(1/3, 1/3, 1/3)$）。Kolmogorov 与 Sinai 将信息论的 Shannon 熵引入保测系统，构造出精细的测度同构不变量——**测度熵**，并与第 14 章的拓扑熵构成精确对偶。
+
+> [!NOTE] 定义 19.14（划分熵与 Kolmogorov–Sinai 测度熵）
+> 设 $(X, \mathcal{B}, \mu, T)$ 为保测概率系统。对有限可测划分 $\alpha = \{A_1, \dots, A_r\}$（$A_i$ 两两不交且并集为 $X$），定义**信息函数**与 **Shannon 划分熵**（约定 $0\ln 0 \coloneqq 0$）：
+>
+> $$
+> I_\mu(\alpha)(x) \coloneqq -\sum_{i=1}^{r} \mathbf{1}_{A_i}(x)\ln\mu(A_i), \qquad
+>     H_\mu(\alpha) \coloneqq -\sum_{i=1}^{r} \mu(A_i)\ln\mu(A_i).
+> $$
+>
+>   对两个有限划分 $\alpha, \beta$，记其公共细化 $\alpha \vee \beta \coloneqq \{A \cap B \mid A \in \alpha,\; B \in \beta\}$ 及条件熵 $H_\mu(\alpha \mid \beta) \coloneqq H_\mu(\alpha \vee \beta) - H_\mu(\beta) \ge 0$。令 $n$-步动态细化 $\alpha_0^{n-1} \coloneqq \bigvee_{k=0}^{n-1} T^{-k}\alpha$。由条件熵次可加性与保测性，数列 $a_n \coloneqq H_\mu(\alpha_0^{n-1})$ 满足次可加不等式
+>
+> $$
+> \begin{aligned}
+> a_{m+n} &= H_\mu(\alpha_0^{m-1} \vee T^{-m}\alpha_0^{n-1}) \\
+>     &\le H_\mu(\alpha_0^{m-1}) + H_\mu(T^{-m}\alpha_0^{n-1}) = a_m + a_n.
+> \end{aligned}
+> $$
+>
+>   由 Fekete 次可加引理，划分 $\alpha$ 的**熵率**极限存在：
+>
+> $$
+> \begin{aligned}
+> h_\mu(T, \alpha) &\coloneqq \lim_{n \to \infty} \frac{1}{n} H_\mu\!\left(\bigvee_{k=0}^{n-1} T^{-k}\alpha\right) \\
+>     &= \inf_{n \ge 1} \frac{1}{n} H_\mu(\alpha_0^{n-1}).
+> \end{aligned}
+> $$
+>
+>   定义保测系统 $(X, \mathcal{B}, \mu, T)$ 的 **Kolmogorov–Sinai 测度熵**（metric entropy）为对全体有限可测划分取上确界：
+>
+> $$
+> h_\mu(T) \coloneqq \sup_{\alpha \text{ 有限可测划分}} h_\mu(T, \alpha) \in [0, +\infty].
+> $$
+
+显然 $h_\mu(T)$ 仅依赖系统的测度结构，因而是严格的**测度同构不变量**，且满足幂律 $h_\mu(T^k) = k\,h_\mu(T)$（$k \ge 1$，可逆时 $h_\mu(T^{-1}) = h_\mu(T)$）。以下三大核心定理分别解决了测度熵的计算、逐点概率意义以及与第 14 章拓扑熵的精确衔接：
+
+> [!IMPORTANT] 定理 19.15（Kolmogorov–Sinai 生成元定理、Shannon–McMillan–Breiman 与变分原理）
+> 1. **Kolmogorov–Sinai 生成元定理**：若有限可测划分 $\alpha$ 为**单侧生成划分**，即 $\sigma\bigl(\bigcup_{k=0}^\infty T^{-k}\alpha\bigr) = \mathcal{B}$（在忽略零测集意义下；当 $T$ 可逆时允许双侧生成 $\sigma(\bigcup_{k \in \mathbb{Z}} T^{-k}\alpha) = \mathcal{B}$），则无需遍历全部划分即可直接算得
+>
+> $$
+> h_\mu(T) = h_\mu(T, \alpha).
+> $$
+> 2. **Shannon–McMillan–Breiman 定理（渐近均分性 AEP）**：若 $(X, \mathcal{B}, \mu, T)$ 遍历且 $\alpha$ 为有限可测划分，记 $\alpha_0^{n-1}(x)$ 为 $\alpha_0^{n-1}$ 中包含 $x$ 的唯一原子块，则
+>
+> $$
+> \lim_{n \to \infty} -\frac{1}{n}\ln \mu\bigl(\alpha_0^{n-1}(x)\bigr) = h_\mu(T, \alpha)
+> $$
+>
+>     在 $\mu$-a.e. 及 $L^1(\mu)$ 意义下成立。
+> 3. **变分原理（衔接第 14 章拓扑熵）**：设 $(X, d)$ 为紧致度量空间，$T : X \to X$ 为连续映射，记 $\mathcal{M}_T(X)$ 为全体 $T$-不变 Borel 概率测度之集。则第 14 章定义的 Bowen–Dinaburg 拓扑熵等于全体不变测度熵的上确界：
+>
+> $$
+> h_{\mathrm{top}}(T) = \sup_{\mu \in \mathcal{M}_T(X)} h_\mu(T).
+> $$
+
+**(1) 完整证明与 (2)–(3) 机制说明.** **(1)** 只需对任意有限可测划分 $\beta$ 证明 $h_\mu(T, \beta) \le h_\mu(T, \alpha)$。对任意固定正整数 $m$ 与 $n \ge 1$，由细化单调性与条件熵链式法则（注意到 $T$ 保测）：
+  
+$$
+\begin{aligned}
+H_\mu(\beta_0^{n-1})
+    &\le H_\mu(\beta_0^{n-1} \vee \alpha_0^{n+m-1}) \\
+    &= H_\mu(\alpha_0^{n+m-1}) + H_\mu(\beta_0^{n-1} \mid \alpha_0^{n+m-1}) \\
+    &\le H_\mu(\alpha_0^{n+m-1}) + \sum_{k=0}^{n-1} H_\mu(T^{-k}\beta \mid T^{-k}\alpha_0^{m-1}) \\
+    &= H_\mu(\alpha_0^{n+m-1}) + n\, H_\mu(\beta \mid \alpha_0^{m-1}).
+\end{aligned}
+$$
+
+  两边同除以 $n$ 并令 $n \to \infty$，得 $h_\mu(T, \beta) \le h_\mu(T, \alpha) + H_\mu(\beta \mid \alpha_0^{m-1})$。因为 $\alpha$ 是生成划分，递增子 $\sigma$-代数 $\sigma(\alpha_0^{m-1}) \uparrow \mathcal{B}$，由第 20 章鞅收敛定理知 $\beta$ 中每个原子均可由 $\sigma(\alpha_0^{m-1})$ 中集合以任意小对称差逼近，从而 $\lim_{m\to\infty} H_\mu(\beta \mid \alpha_0^{m-1}) = 0$，即证 $h_\mu(T, \beta) \le h_\mu(T, \alpha)$。
+
+  **(2)–(3) 机制**：在 (2) 中，分解 $-\ln\mu(\alpha_0^{n-1}(x)) = \sum_{k=0}^{n-1} I_\mu(\alpha \mid \alpha_1^{n-1-k})(T^k x)$，利用条件信息函数序列随 $m \to \infty$ 借鞅收敛趋于极限函数 $g(x) \coloneqq I_\mu(\alpha \mid \bigvee_{j=1}^\infty T^{-j}\alpha)(x)$，再调用 Birkhoff 遍历定理（定理 19.13）立得时间平均收敛于 $\int g\,\mathrm{d}\mu = h_\mu(T, \alpha)$；它表明绝大多数概率质量均匀集中在约 $e^{n h_\mu(T, \alpha)}$ 个典型长度-$n$ 符号轨上（与卷五·第 18 章无损信源编码定理同源）。在 (3) 中，上界 $h_\mu(T) \le h_{\mathrm{top}}(T)$ 源于小直径划分的柱集数目受 $(n, \varepsilon)$-分离集基数控制，而逼近上确界的不变测度则沿极大分离集构造经验平均测度的弱$^*$ 聚点（Krylov–Bogolyubov 构造）获得。 $\blacksquare$
+
+直接应用定理 19.15 可检视三类典范系统：(i) 对概率向量 $(p_1, \dots, p_r)$ 驱动的 Bernoulli 移位 $\sigma$，第 $0$ 坐标划分 $\alpha$ 是生成划分且各步独立，故 $h_\mu(\sigma) = -\sum_{i=1}^r p_i\ln p_i$——由此严格证明 $B(1/2, 1/2)$（熵 $\ln 2$）与 $B(1/3, 1/3, 1/3)$（熵 $\ln 3$）绝不同构，且均匀测度唯一取达拓扑熵 $\ln r$；(ii) 圆周无理旋转 $T_\alpha$ 的动态细化划分数仅线性增长，故 $h_\mu(T_\alpha) = h_{\mathrm{top}}(T_\alpha) = 0$；(iii) 第 14 章例 14.18 中的二维环面 Arnold 猫映射 $f_A$ 在 Lebesgue 测度 $\lambda$ 下满足 Pesin 熵公式，其测度熵恰等于正 Lyapunov 指数 $h_\lambda(f_A) = \ln\frac{3+\sqrt{5}}{2} = h_{\mathrm{top}}(f_A)$。
+
 ## 19.3 Markov 转移半群、Feller 生成元与 Lévy–Khintchine 分解
 
-### 19.3.1 Markov 过程与 Feller 半群生成元
+### 19.3.1 离散与连续时间 Markov 链基础：常返性、平稳分布与遍历收敛
+
+在进入一般状态空间的 Feller 算子半群之前，先在可数状态空间 $S$ 上建立**离散时间 Markov 链**（DTMC）与**连续时间 Markov 链**（CTMC）的完整结构理论。
+
+设 $S$ 为有限或可数离散集，矩阵 $P = (p_{ij})_{i,j \in S}$ 满足 $p_{ij} \ge 0$ 与 $\sum_{j \in S} p_{ij} = 1$（称**随机矩阵**）。称离散过程 $(X_n)_{n \ge 0}$ 为转移矩阵为 $P$ 的时间齐次 Markov 链，若对一切 $n \ge 0$ 与状态 $i_0, \dots, i_{n+1} \in S$ 均有 $\mathbb{P}(X_{n+1} = i_{n+1} \mid X_0 = i_0, \dots, X_n = i_n) = p_{i_n, i_{n+1}}$。记 $n$-步转移概率 $p_{ij}^{(n)} \coloneqq \mathbb{P}(X_n = j \mid X_0 = i) = (P^n)_{ij}$，由全概率公式即得 **Chapman–Kolmogorov 方程**：
+
+$$
+p_{ij}^{(m+n)} = \sum_{k \in S} p_{ik}^{(m)}\,p_{kj}^{(n)} \qquad (\forall m, n \ge 0).
+$$
+
+若存在 $n \ge 0$ 使 $p_{ij}^{(n)} > 0$，称状态 $j$ 从 $i$ **可达**（记作 $i \to j$）；若 $i \to j$ 且 $j \to i$，称 $i, j$ **互通**（记作 $i \leftrightarrow j$）。互通关系将 $S$ 划分为等价类，称为**互通类**（communicating classes）；若整个 $S$ 仅含单一互通类，称该链**不可约**（irreducible）。定义状态 $i$ 的**周期**（period）为 $d(i) \coloneqq \gcd\{n \ge 1 \mid p_{ii}^{(n)} > 0\}$；同一互通类内所有状态共享相同周期，若 $d(i) = 1$ 则称其**非周期**（aperiodic）。
+
+进一步引入首次返回时刻 $T_i^+ \coloneqq \inf\{n \ge 1 \mid X_n = i\}$ 与返回概率 $f_{ii} \coloneqq \mathbb{P}_i(T_i^+ < \infty)$（$\mathbb{P}_i$ 表示从 $X_0 = i$ 出发的测度）。称状态 $i$ 为**常返的**（recurrent）若 $f_{ii} = 1$，为**非常返的**（transient）若 $f_{ii} < 1$。在常返状态中，若平均返回时间有限（$\mathbb{E}_i[T_i^+] < \infty$）则称为**正常返**（positive recurrent），若 $\mathbb{E}_i[T_i^+] = \infty$ 则称为**零常返**（null recurrent）。
+
+> [!IMPORTANT] 定理 19.16（Markov 链常返判准、平稳分布与遍历收敛定理）
+> 设 $(X_n)_{n \ge 0}$ 为可数状态空间 $S$ 上转移矩阵为 $P$ 的 Markov 链。
+>
+> 1. **Green 级数常返判准**：记总访问次数 $N_i \coloneqq \sum_{n=0}^\infty \mathbf{1}_{\{X_n = i\}}$。状态 $i$ 常返当且仅当 $\sum_{n=0}^\infty p_{ii}^{(n)} = \infty$（且非常返时 $\mathbb{E}_i[N_i] = \frac{1}{1 - f_{ii}} < \infty$）。常返性、非常返性与正常返性均为**类性质**（互通类内一致成立）。
+> 2. **平稳分布的存在唯一性**：设链不可约。则存在**平稳概率分布**（stationary distribution）$\pi = (\pi_i)_{i \in S}$（即 $\pi_i \ge 0,\, \sum_{i\in S}\pi_i = 1$ 且 $\pi P = \pi$），当且仅当链中所有状态均**正常返**；此时 $\pi$ 唯一且满足
+>
+> $$
+> \pi_i = \frac{1}{\mathbb{E}_i[T_i^+]} > 0 \qquad (\forall i \in S).
+> $$
+>
+>     特别地，若概率向量 $\pi$ 满足**细致平衡条件**（detailed balance）$\pi_i p_{ij} = \pi_j p_{ji}$（$\forall i, j \in S$），则链关于 $\pi$ 时间可逆且 $\pi$ 自动为平稳分布。
+> 3. **遍历收敛定理**：若链不可约、正常返且**非周期**，则对任意初始状态 $i \in S$，$n$-步分布按总变差距离收敛于唯一平稳分布 $\pi$：
+>
+> $$
+> \lim_{n \to \infty} \bigl\|p_{i\cdot}^{(n)} - \pi\bigr\|_{\mathrm{TV}}
+>       \coloneqq \lim_{n \to \infty} \frac{1}{2}\sum_{j \in S} \bigl|p_{ij}^{(n)} - \pi_j\bigr| = 0.
+> $$
+
+**(1) 完整证明与 (2)–(3) 耦合证明要点.** **(1)** 记第 $k$ 次返回 $i$ 的时刻为 $T_i^{(k)}$。在离散时间强 Markov 性下，每次抵达 $i$ 后未来独立且同分布地以概率 $f_{ii}$ 再次返回，故 $\mathbb{P}_i(N_i \ge k + 1) = \mathbb{P}_i(T_i^{(k)} < \infty) = f_{ii}^k$（$k \ge 0$）。由 Tonelli 定理交换求和与期望：
+  
+$$
+\begin{aligned}
+\sum_{n=0}^{\infty} p_{ii}^{(n)} &= \mathbb{E}_i[N_i] \\
+    &= \sum_{k=0}^{\infty} \mathbb{P}_i(N_i \ge k + 1) = \sum_{k=0}^{\infty} f_{ii}^k.
+\end{aligned}
+$$
+
+  右端级数发散当且仅当 $f_{ii} = 1$（即常返），收敛时和恰为 $(1 - f_{ii})^{-1}$。若 $i \leftrightarrow j$，取 $r, s \ge 0$ 使 $p_{ij}^{(r)} > 0,\; p_{ji}^{(s)} > 0$，则由 Chapman–Kolmogorov 不等式 $p_{jj}^{(n+r+s)} \ge p_{ji}^{(s)} p_{ii}^{(n)} p_{ij}^{(r)}$，故级数敛散性在互通类内一致。
+
+  **(2)–(3) 要点**：在不可约常返链中，固定参考态 $i_0$，定义一轮游程中访问状态 $j$ 的期望次数 $\mu_j \coloneqq \mathbb{E}_{i_0}\bigl[\sum_{n=0}^{T_{i_0}^+ - 1} \mathbf{1}_{\{X_n = j\}}\bigr]$。直接按一步分解验证知 $\mu = (\mu_j)$ 恒满足 $\mu P = \mu$（唯一不变测度，差一常数倍），其总质量为 $\sum_{j \in S} \mu_j = \mathbb{E}_{i_0}[T_{i_0}^+]$。故可归一化为概率分布 $\pi_j = \mu_j / \mathbb{E}_{i_0}[T_{i_0}^+]$ 当且仅当 $\mathbb{E}_{i_0}[T_{i_0}^+] < \infty$（正常返），取 $j = i_0$（$\mu_{i_0} = 1$）立得 $\pi_{i_0} = 1/\mathbb{E}_{i_0}[T_{i_0}^+]$。对于 (3)，采用 Doeblin **耦合技巧**（coupling）：在乘积空间上独立运行两条同转移矩阵的链 $(X_n, Y_n)$，分别以 $X_0 = i$ 与 $Y_0 \sim \pi$ 出发，记首次相遇停时 $\tau \coloneqq \inf\{n \ge 0 \mid X_n = Y_n\}$。由不可约性与非周期性，乘积链亦不可约且正常返（以 $\pi \otimes \pi$ 为平稳分布），故 $\mathbb{P}(\tau < \infty) = 1$。自 $\tau$ 之后令两条链粘合同步，由于 $Y_n \sim \pi$ 恒成立，耦合不等式立得 $\|p_{i\cdot}^{(n)} - \pi\|_{\mathrm{TV}} \le \mathbb{P}(X_n \neq Y_n) \le \mathbb{P}(\tau > n) \to 0$。 $\blacksquare$
+
+由定理 19.16(1) 立得经典的 **P\'olya 随机游走维数定理**：$\mathbb{Z}^d$ 上简单对称随机游走由 Stirling 公式有 $p_{00}^{(2n)} \asymp n^{-d/2}$，级数 $\sum n^{-d/2}$ 在 $d = 1, 2$ 发散而在 $d \ge 3$ 收敛，故简单对称随机游走在一、二维零常返，在三维及以上非常返（第 21 章布朗运动将呈现完全相同的临界维数 $d = 2$）；而细致平衡条件则是卷六·第 16 章 Metropolis–Hastings 与 MCMC 采样的核心理论基石。
+
+将离散步长替换为连续停留时间，即得可数状态**连续时间 Markov 链**（CTMC）$(X_t)_{t \ge 0}$：转移半群 $P(t) = (p_{ij}(t))$ 满足 $P(t+s) = P(t)P(s)$，其导数矩阵 $Q \coloneqq P'(0)$（称**转移速率矩阵**或 $Q$-矩阵）满足非对角元 $q_{ij} \ge 0$（$i \neq j$）与行和为零 $q_{ii} = -q_i \coloneqq -\sum_{j \neq i} q_{ij}$。轨道演化遵循两步微观律：在状态 $i$ 处停留独立指数时间 $\mathrm{Exp}(q_i)$，随后以跳转概率 $r_{ij} = q_{ij}/q_i$（$q_i > 0$）跃迁至 $j$。对非爆破（特别地有限状态）CTMC，$P(t)$ 满足 **Kolmogorov 后向与前向微分方程** $P'(t) = Q P(t) = P(t) Q$（有限状态即矩阵指数 $P(t) = e^{tQ}$），平稳分布方程化为线性代数平衡 $\pi Q = 0$（细致平衡 $\pi_i q_{ij} = \pi_j q_{ji}$）。下方 Feller 半群正是将 $Q$-矩阵与 $e^{tQ}$ 推广至一般局部紧连续状态空间的泛函分析框架。
+
+### 19.3.2 Markov 过程与 Feller 半群生成元
 
 设 $(E, \mathcal{E})$ 为局部紧可分度量状态空间（如 $\mathbb{R}^d$ 或离散可数集）。称过程 $(X_t)_{t \in I}$ 具有 **Markov 性**，若未来仅依赖当下而与过去路径无关：对一切 $s \le t$ 与有界可测函数 $f$，存在转移核 $P_{s,t}(x, \mathrm{d} y)$ 使 $\mathbb{E}[f(X_t) \mid \sigma(X_u : u \le s)] = \int_E f(y)\,P_{s,t}(X_s, \mathrm{d} y)$。在时间齐次情形，$P_t f(x) \coloneqq \mathbb{E}^x[f(X_t)]$ 定义了一族线性算子 $(P_t)_{t \ge 0}$，满足 **Chapman–Kolmogorov 半群方程**
 
@@ -299,7 +482,7 @@ $$
 P_{t + s} = P_t P_s, \qquad P_0 = I.
 $$
 
-> [!NOTE] 定义 19.12（Feller 半群与无穷小生成元）
+> [!NOTE] 定义 19.17（Feller 半群与无穷小生成元）
 > 在 Banach 空间 $C_0(E)$（无穷远处趋零的连续函数，配 $\|\cdot\|_\infty$）上，称算子族 $(P_t)_{t \ge 0}$ 为 **Feller 半群**，若它满足：(1) 半群律 $P_{t+s} = P_t P_s,\, P_0 = I$；(2) **正性与压缩性**：$0 \le f \le 1 \implies 0 \le P_t f \le 1$；(3) **强连续性**：$\lim_{t\to 0^+}\|P_t f - f\|_\infty = 0$（$\forall f \in C_0(E)$）。其**无穷小生成元** $(\mathcal{L}, D(\mathcal{L}))$ 定义为
 >
 > $$
@@ -325,7 +508,7 @@ $$
 
   
 
-### 19.3.2 Poisson 过程与 Lévy–Khintchine 结构分解
+### 19.3.3 Poisson 过程与 Lévy–Khintchine 结构分解
 
 一类最具空间平移对称性的连续时间 Markov 过程是 **Lévy 过程**：随机过程 $(X_t)_{t \ge 0}$ 满足 $X_0 = 0$、**独立增量**（$X_t - X_s \perp \sigma(X_u : u \le s)$）、**平稳增量**（$X_t - X_s \stackrel{d}{=} X_{t-s}$）以及**随机连续性**（$\forall \varepsilon > 0,\, \lim_{h\to 0}\mathbb{P}(|X_{t+h}-X_t| > \varepsilon) = 0$），取右连左极（càdlàg）修正。最基础的纯跳跃原型是速率为 $\lambda > 0$ 的 **Poisson 过程** $N_t$（增量 $N_t - N_s \sim \mathrm{Pois}(\lambda(t-s))$，跳跃间隔 i.i.d. $\mathrm{Exp}(\lambda)$）与**复合 Poisson 过程** $X_t = \sum_{k=1}^{N_t} Y_k$（跳跃幅度 $Y_k \stackrel{\text{i.i.d.}}{\sim} \mu_Y$ 独立于 $N$）。按条件期望直接算出复合 Poisson 过程的特征函数：
 
@@ -333,9 +516,29 @@ $$
 \mathbb{E}\bigl[e^{iu X_t}\bigr] = \sum_{n=0}^\infty e^{-\lambda t}\frac{(\lambda t)^n}{n!}\varphi_Y(u)^n = \exp\!\left(t \lambda \int_\mathbb{R} \bigl(e^{iuy} - 1\bigr)\,\mu_Y(\mathrm{d} y)\right).
 $$
 
-一般 Lévy 过程在任意时刻 $t$ 的分布 $\mu_t$ 皆满足**无穷可分性**（对一切 $n \ge 1$，$\mu_t = (\mu_{t/n})^{*n}$）。全部无穷可分分布与 Lévy 过程的生成结构，由 Lévy–Khintchine 表示定理给出：
+一般 Lévy 过程在任意时刻 $t$ 的分布 $\mu_t$ 皆满足**无穷可分性**（对一切 $n \ge 1$，$\mu_t = (\mu_{t/n})^{*n}$）。为了在轨道层面严格表示含无穷多小跳的纯跳跃成分，需先将一维 Poisson 计数过程推广为一般空间上的**点过程与 Poisson 随机测度**：
 
-> [!IMPORTANT] 定理 19.13（Lévy–Khintchine 表示定理）
+> [!NOTE] 定义 19.18（Poisson 随机测度与 Campbell 公式）
+> 设 $(E, \mathcal{E}, m)$ 为 $\sigma$-有限测度空间。一族由 $A \in \mathcal{E}$ 指标化的 $\mathbb{N}_0 \cup \{\infty\}$-值随机变量 $N = \{N(A)\}_{A \in \mathcal{E}}$ 称为强度测度为 $m$ 的 **Poisson 随机测度**（Poisson random measure, PRM），若满足：
+>
+> 1. 对几乎所有 $\omega$，$A \mapsto N(\omega, A)$ 是 $(E, \mathcal{E})$ 上的 $\sigma$-有限计数测度；
+> 2. 对每个满足 $m(A) < \infty$ 的 $A \in \mathcal{E}$，有 $N(A) \sim \mathrm{Pois}(m(A))$；
+> 3. 对任意两两不交的 $A_1, \dots, A_k \in \mathcal{E}$，随机变量 $N(A_1), \dots, N(A_k)$ 相互独立。
+>
+>   对任意非负可测函数 $f : E \to [0, \infty)$，其随机积分 $N(f) \coloneqq \int_E f(x)\,N(\mathrm{d} x)$ 满足 **Campbell Laplace 泛函公式**：
+>
+> $$
+> \begin{aligned}
+> \mathbb{E}\!\left[\exp\!\left(-\int_E f(x)\,N(\mathrm{d} x)\right)\right]
+>     &= \exp\!\left(-\int_E \bigl(1 - e^{-f(x)}\bigr)\,m(\mathrm{d} x)\right).
+> \end{aligned}
+> $$
+>
+>   进一步，定义**补偿 Poisson 随机测度** $\widetilde{N}(A) \coloneqq N(A) - m(A)$（$m(A) < \infty$）；对 $f \in L^2(E, m)$，随机积分 $\int_E f\,\mathrm{d}\widetilde{N}$ 满足零均值与 $L^2$ 等距 $\mathbb{E}\bigl[\bigl(\int_E f\,\mathrm{d}\widetilde{N}\bigr)^2\bigr] = \int_E f^2\,\mathrm{d} m$（通过简单函数稠密延拓，与第 21 章 It\^o 等距完全平行）。
+
+全部无穷可分分布与 Lévy 过程的生成结构，由 Lévy–Khintchine 表示定理给出：
+
+> [!IMPORTANT] 定理 19.19（Lévy–Khintchine 表示定理）
 > 若实值过程 $(X_t)_{t \ge 0}$ 为 Lévy 过程，则其特征函数具有形式 $\mathbb{E}[e^{iu X_t}] = e^{t \psi(u)}$（$t \ge 0,\, u \in \mathbb{R}$），其中**特征指数** $\psi(u)$ 由三元组 $(b, \sigma^2, \nu)$ 唯一确定：
 >
 > $$
@@ -350,7 +553,16 @@ $$
 >
 >   反之，对任意满足上述条件的三元组 $(b, \sigma^2, \nu)$，存在（依分布）唯一的实值 Lévy 过程，使其特征函数满足 $\mathbb{E}[e^{iu X_t}] = e^{t\psi(u)}$。
 
- **结构解读**（Lévy–It\^o 路径分解与拟微分生成元）：公式 (19.1) 的三项在轨道层面对应四块独立叠加：确定性漂移 $bt$、连续高斯布朗运动 $\sigma B_t$（见第 21 章）、大跳（$|y| \ge 1$，因 $\nu(|y|\ge 1) < \infty$ 构成有限活动复合 Poisson 过程），以及无穷多小跳（$|y| < 1$，需减去漂移补偿项 $iuy\,\mathbf{1}_{|y|<1}$ 借 $e^{iuy}-1-iuy = O(y^2)$ 保证积分收敛为纯跳跃 $L^2$ 鞅）。在 Fourier 侧，该 Lévy 过程的 Feller 生成元在 Schwartz 函数 $f \in \mathcal{S}(\mathbb{R})$ 上恰是第 18 章的常系数拟微分算子
+ **结构解读**（Lévy–It\^o 路径分解与拟微分生成元）：借助定义 19.18，在乘积时空空间 $[0, \infty) \times (\mathbb{R} \setminus \{0\})$ 上以跳跃点 $\{(t, \Delta X_t) \mid \Delta X_t \coloneqq X_t - X_{t-} \neq 0\}$ 构成强度为 $\mathrm{d} t \otimes \nu(\mathrm{d} y)$ 的 Poisson 随机测度 $N(\mathrm{d} t, \mathrm{d} y)$（补偿测度 $\widetilde{N}(\mathrm{d} t, \mathrm{d} y) = N(\mathrm{d} t, \mathrm{d} y) - \mathrm{d} t\,\nu(\mathrm{d} y)$），公式 (19.1) 在轨道层面精确对应 **Lévy–It\^o 路径分解**：
+
+$$
+\begin{aligned}
+X_t &= bt + \sigma B_t + \int_0^t \int_{|y| \ge 1} y\,N(\mathrm{d} s, \mathrm{d} y) \\
+  &\quad + \int_0^t \int_{0 < |y| < 1} y\,\widetilde{N}(\mathrm{d} s, \mathrm{d} y),
+\end{aligned}
+$$
+
+即将路径拆解为四块独立叠加：确定性漂移 $bt$、连续高斯布朗运动 $\sigma B_t$（见第 21 章）、大跳（$|y| \ge 1$，因 $\nu(|y|\ge 1) < \infty$ 构成有限活动复合 Poisson 过程），以及无穷多小跳（$|y| < 1$，经补偿 $\widetilde{N}$ 与 $\int_{|y|<1} y^2\,\nu(\mathrm{d} y) < \infty$ 借 $L^2$ 等距收敛为纯跳跃平方可积鞅）。在 Fourier 侧，该 Lévy 过程的 Feller 生成元在 Schwartz 函数 $f \in \mathcal{S}(\mathbb{R})$ 上恰是第 18 章的常系数拟微分算子
 
 $$
 (\mathcal{L} f)(x) = \int_\mathbb{R} \psi(2\pi\xi)\,\widehat{f}(\xi)\,e^{2\pi i x \xi}\,\mathrm{d}\xi.
@@ -358,13 +570,26 @@ $$
 
 特别地，当 $b = \sigma = 0$ 且 $\nu(\mathrm{d} y) = c_\alpha |y|^{-1-\alpha}\,\mathrm{d} y$（$\alpha \in (0, 2)$）时，得到**对称 $\alpha$-稳定 Lévy 过程**，其特征指数为 $\psi(u) = -c|u|^\alpha$，具有严格自相似标度 $X_{at} \stackrel{d}{=} a^{1/\alpha} X_t$（$\alpha = 2$ 退化为布朗扩散，$\alpha = 1$ 为 Cauchy 过程）。
 
+**更新理论与排队论基础（M/M/1 与 Little 定律）**。将 Poisson 过程的指数间隔放宽为一般独立同分布正随机变量列 $\{T_k\}_{k=1}^\infty$（均值 $\mu \coloneqq \mathbb{E}[T_1] \in (0, \infty)$），记到达时刻 $S_n \coloneqq \sum_{k=1}^n T_k$（$S_0 = 0$）、计数过程 $N(t) \coloneqq \sup\{n \ge 0 \mid S_n \le t\}$ 与**更新函数** $m(t) \coloneqq \mathbb{E}[N(t)]$，即得**更新过程**（renewal process），它是计算可靠性与排队网络的基本模型：
+
+> [!IMPORTANT] 命题 19.20（更新定理、M/M/1 稳态分布与 Little 定律）
+> 1. **初等更新定理与更新回报定理**：对任意均值 $\mu \in (0, \infty)$ 的更新过程，有 $\lim_{t\to\infty} \frac{N(t)}{t} = \frac{1}{\mu}$ a.s. 且 $\lim_{t\to\infty} \frac{m(t)}{t} = \frac{1}{\mu}$。若每周期附带回报 $R_k$ 使 $\{(T_k, R_k)\}$ 独立同分布且 $\mathbb{E}|R_1| < \infty$，则单位时间长期平均回报满足 $\lim_{t\to\infty}\frac{1}{t}\sum_{k=1}^{N(t)} R_k = \frac{\mathbb{E}[R_1]}{\mathbb{E}[T_1]}$ a.s.。进一步，当 $T_1$ 非格点分布时，**Blackwell 更新定理**断言对一切 $h > 0$ 有 $\lim_{t\to\infty}\bigl(m(t + h) - m(t)\bigr) = \frac{h}{\mu}$。
+> 2. **M/M/1 排队模型**：顾客按速率 $\lambda > 0$ 的 Poisson 流到达单服务台，服务时间独立服从 $\mathrm{Exp}(\mu)$（$\mu > 0$），系统顾客数 $Q_t \in \mathbb{N}_0$ 构成生灭型 CTMC（$q_{n, n+1} = \lambda,\; q_{n, n-1} = \mu$ 对 $n \ge 1$）。记负载强度 $\rho \coloneqq \lambda / \mu$。由细致平衡 $\pi_n \lambda = \pi_{n+1}\mu$，该队列正常返当且仅当 $\rho < 1$，此时唯一平稳分布为几何分布 $\pi_n = (1 - \rho)\rho^n$（$n \ge 0$），稳态平均队长 $L = \sum_{n=0}^\infty n\pi_n = \frac{\rho}{1 - \rho}$，平均逗留时间 $W = \frac{1}{\mu - \lambda}$。
+> 3. **Little 定律**（Little's Law）：对任意平稳遍历（不限于指数分布）的稳定排队系统，记长期平均到达率为 $\lambda = \lim_{T\to\infty} \frac{N(T)}{T}$、长期平均系统顾客数为 $L = \lim_{T\to\infty}\frac{1}{T}\int_0^T Q_t\,\mathrm{d} t$、顾客平均逗留时间为 $W = \lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^n W_k$，则恒成立无分布恒等式
+>
+> $$
+> L = \lambda W.
+> $$
+
+ **机制说明**：初等更新定理的逐路径极限直接源于挟逼不等式 $S_{N(t)} \le t < S_{N(t)+1}$ 两边除以 $N(t)$ 并调用 SLLN（定理 19.4），而期望极限 $\frac{m(t)}{t} \to \frac{1}{\mu}$ 则借 Wald 恒等式 $\mathbb{E}[S_{N(t)+1}] = \mu(m(t) + 1)$（由第 20 章可选停时定理导出）加上截断余项估计得到；Little 定律的逐路径机理在于对 $[0, T]$ 内总顾客–时间面积作二重计数：$\int_0^T Q_t\,\mathrm{d} t \approx \sum_{k=1}^{N(T)} W_k$（边界误差 $o(T)$），两端除以 $T$ 即得 $\frac{1}{T}\int_0^T Q_t\,\mathrm{d} t = \frac{N(T)}{T}\cdot\frac{1}{N(T)}\sum_{k=1}^{N(T)} W_k + o(1) \to \lambda W$（在 M/M/1 队列中立见 $\frac{\rho}{1-\rho} = \lambda\cdot\frac{1}{\mu-\lambda}$）。
+
 ## 19.4 数值镜像：大偏差重要抽样、无理旋转与重尾 Lévy 跳跃
 
 ——
 
 #### 数值与代码镜像：Python / NumPy + SciPy：Cramér 倾移抽样、遍历收敛与 Lévy 重尾对比
 
-下方脚本验证本章三大核心机制：(1) 对 $n = 40$ 个独立 $\mathrm{Exp}(1)$ 变量求罕见尾概率 $\mathbb{P}(\bar{X}_n \ge 2.0)$，对比朴素 Monte Carlo 与按定理 19.6 构造的指数倾移重要抽样（将分布倾移至均值 $a = 2.0$ 的 $\mathrm{Exp}(1/2)$ 并乘以 Radon–Nikodym 似然比），核对 Cramér 速率函数 $I(a) = a - 1 - \ln a$；(2) 检验无理旋转 $T(x) = (x + \sqrt{2}) \bmod 1$ 上 Birkhoff 时间平均收敛速率；(3) 用 Chambers–Mallows–Stuck 算法生成 $\alpha = 1.2$ 对称稳定 Lévy 增量，与高斯扩散、复合 Poisson 对比极大跳跃比。
+下方脚本验证本章三大核心机制：(1) 对 $n = 40$ 个独立 $\mathrm{Exp}(1)$ 变量求罕见尾概率 $\mathbb{P}(\bar{X}_n \ge 2.0)$，对比朴素 Monte Carlo 与按定理 19.7 构造的指数倾移重要抽样（将分布倾移至均值 $a = 2.0$ 的 $\mathrm{Exp}(1/2)$ 并乘以 Radon–Nikodym 似然比），核对 Cramér 速率函数 $I(a) = a - 1 - \ln a$；(2) 检验无理旋转 $T(x) = (x + \sqrt{2}) \bmod 1$ 上 Birkhoff 时间平均收敛速率；(3) 用 Chambers–Mallows–Stuck 算法生成 $\alpha = 1.2$ 对称稳定 Lévy 增量，与高斯扩散、复合 Poisson 对比极大跳跃比。
 
 ```python
 import numpy as np

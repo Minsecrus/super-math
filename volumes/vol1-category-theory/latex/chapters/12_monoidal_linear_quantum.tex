@@ -306,6 +306,28 @@ Fox 定理表明，一旦要求所有对象配备自然的复制与丢弃结构�
 \end{itemize}
 这一理论在现代编程语言中有直接对应：\textbf{Rust 所有权与移动语义}将默认非 \texttt{Copy} 值（如 \texttt{String}、\texttt{File}）建模为仿射线性资源（传值即消费所有权，编译期排除二次释放与悬垂指针），而显式的 \texttt{Copy}/\texttt{Clone} 扮演受控余单子 $!$；\textbf{Linear Haskell}（\texttt{-XLinearTypes}）则把线性函数箭头 \texttt{a \%1 -> b}（即 $A \mathrel{-\mkern-4.5mu\circ} B$）与无约束包装 \texttt{Ur a}（即 $!A$）直接写入类型系统。
 
+\subsection{\texorpdfstring{$*$}{*}-自治范畴、Chu 构造与带迹幺半范畴}\label{subsec:ch12-star-chu-traced}
+
+前述闭幺半结构仅提供\textbf{直觉主义线性逻辑}的语义。若要在线性逻辑中引入对合否定 $A^{\bot\bot} \iso A$（\textbf{经典线性逻辑}），或在缺乏对偶对象的幺半范畴中系统建模反馈回路与迭代循环，则需要 $*$-自治范畴、Chu 构造与带迹幺半范畴三件工具。
+
+\begin{definition}[$*$-自治范畴与 Chu 构造]\label{def:ch12-star-chu}
+  \idxtarget{idx:star_autonomous}
+  \begin{enumerate}[leftmargin=2em]
+    \item \textbf{$*$-自治范畴}（$*$-autonomous category）是配备一个\textbf{对偶化对象}（dualizing object）$\bot \in \Obj(\cat{C})$ 的对称闭幺半范畴，要求对一切对象 $A$，线性求值转置诱导的典范态射 $A \to [[A, \bot], \bot]$ 皆为同构。记 $A^\bot \coloneqq [A, \bot]$，由此自然导出乘法析取 $A \mathbin{\wp} B \coloneqq (A^\bot \otimes B^\bot)^\bot$（满足 De Morgan 对偶与 $(A \mathrel{-\mkern-4.5mu\circ} B) \iso A^\bot \mathbin{\wp} B$），完整刻画\textbf{经典乘法线性逻辑}（MLL）。紧闭范畴恰好是 $\bot = I$ 且 $A \mathbin{\wp} B = A \otimes B$ 的退化特例。
+    \item \textbf{Chu 构造}：设 $\cat{C}$ 为具有拉回的对称闭幺半范畴，$\bot \in \Obj(\cat{C})$ 为任意选定对象。范畴 $\mathrm{Chu}(\cat{C}, \bot)$ 以三元组 $(A^+, A^-, \langle -, - \rangle : A^+ \otimes A^- \to \bot)$ 为对象，以伴随态射对 $(f^+ : A^+ \to B^+,\; f^- : B^- \to A^-)$（满足 $\langle f^+(-), - \rangle = \langle -, f^-(-) \rangle$）为态射。以 $(A^+, A^-)^\bot \coloneqq (A^-, A^+)$ 为对合，$\mathrm{Chu}(\cat{C}, \bot)$ 自动成为 $*$-自治范畴（例如 $\mathrm{Chu}(\Set, 2)$ 嵌入拓扑空间、偏序集与向量空间，且与第~15 章的双向光学与博弈语义密切呼应）。
+  \end{enumerate}
+\end{definition}
+
+\begin{definition}[带迹幺半范畴与 $\mathrm{Int}$-构造]\label{def:ch12-traced}
+  \idxtarget{idx:traced_monoidal}对称幺半范畴 $(\cat{C}, \otimes, I, \gamma)$ 称为\textbf{带迹幺半范畴}（traced monoidal category），若配备一族反馈算子
+  \[
+    \Tr^U_{X, Y} : \cat{C}(X \otimes U,\, Y \otimes U) \longrightarrow \cat{C}(X, Y)
+  \]
+  （弦图上即将输出端导线 $U$ 弯回输入端形成反馈闭环），满足自然性（\textbf{紧缩律}，tightening）、\textbf{滑动律} $\Tr^U(f \circ (\id_X \otimes g)) = \Tr^V((\id_Y \otimes g) \circ f)$、\textbf{消失律} $\Tr^I(f) = f$ 与 $\Tr^{U \otimes V}(f) = \Tr^U(\Tr^V(f))$、\textbf{叠加律} $\Tr^U(g \otimes f) = g \otimes \Tr^U(f)$ 以及\textbf{拉直律}（yanking）$\Tr^U_{U, U}(\gamma_{U, U}) = \id_U$。
+\end{definition}
+
+每个紧闭范畴都自带典范迹，但带迹范畴远比紧闭范畴广泛：在以余积为张量的偏函数范畴 $(\Set_\partial, +, \emptyset)$ 中，反馈迹 $\Tr^U_{X, Y}(f)$ 精确刻画了沿状态空间 $U$ 反复执行的 \texttt{while} 迭代循环（Kleene 星号与 Conway 不动点算子）；在信号流图与线性系统中它则表示反馈闭环。进一步，Joyal--Street--Verity 的 \textbf{$\mathrm{Int}$-构造}由任意带迹幺半范畴 $\cat{C}$ 自由生成紧闭范畴 $\mathrm{Int}(\cat{C})$：对象为正负对 $(X^+, X^-)$，态射 $(X^+, X^-) \to (Y^+, Y^-)$ 定义为 $\cat{C}(X^+ \otimes Y^-, Y^+ \otimes X^-)$，复合借反馈迹 $\Tr$ 闭合中间双向连线。由此获得全忠实强幺半嵌入 $\cat{C} \hookrightarrow \mathrm{Int}(\cat{C})$，这正是线性逻辑\textbf{交互几何}（Geometry of Interaction）的范畴本质。
+
 % ============================================================================
 \section{辫幺半范畴、刚性/紧闭范畴、匕首范畴与量子过程}\label{sec:ch12-rigid-quantum}
 
@@ -404,8 +426,184 @@ Fox 定理表明，一旦要求所有对象配备自然的复制与丢弃结构�
     &\;\tfrac{1}{2}(\varepsilon \otimes \id_H) \circ (U_k \otimes \id_H \otimes \id_H) \circ (|\psi\rangle \otimes \eta) \\
     &= \tfrac{1}{2}\big((\varepsilon \otimes \id_H) \circ (\id_H \otimes \eta)\big) \circ U_k \circ |\psi\rangle = \tfrac{1}{2} U_k |\psi\rangle.
   \end{align*}
-  Alice 经经典信道告知 2 比特结果 $k$，Bob 施加幺正校正 $U_k^\dagger$ 即精确还原 $U_k^\dagger U_k |\psi\rangle = |\psi\rangle$。进一步，在紧闭弦图上引入一对互补的 Frobenius 蜘蛛代数（绿 $Z$-蜘蛛与红 $X$-蜘蛛），可建立完备的\textbf{ZX-演算}，用作量子线路化简与纠错编译的形式系统。
+  Alice 经经典信道告知 2 比特结果 $k$，Bob 施加幺正校正 $U_k^\dagger$ 即精确还原 $U_k^\dagger U_k |\psi\rangle = |\psi\rangle$。进一步，在紧闭弦图上引入一对互补的 Frobenius 蜘蛛代数（绿 $Z$-蜘蛛与红 $X$-蜘蛛，参见第~15 章），可建立完备的\textbf{ZX-演算}，用作量子线路化简与纠错编译的形式系统，其核心重写规则汇总于表~\ref{tab:ch12-zx-rules}。
 \end{example}
+
+\begin{table}[htbp]
+  \centering
+  \caption{ZX-演算核心图形重写规则速查（绿 $Z(\alpha)$ 与红 $X(\beta)$ 蜘蛛）}\label{tab:ch12-zx-rules}
+  \footnotesize\setlength{\tabcolsep}{3.5pt}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.25cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    规则名称 & 代数 / 图形变换 & 量子线路语义 \\
+    \midrule
+    蜘蛛融合（$f$） & 同色相连：$Z(\alpha) \circ Z(\beta) = Z(\alpha+\beta)$ & 相邻同基相位门合并（$X$ 同理） \\
+    恒等消去（$\mathrm{id}$） & 二腿零相位蜘蛛 $Z(0) = X(0) = \id$ & 冗余空节点消去为直导线 \\
+    颜色变换（$h$） & 沿所有腿接 Hadamard 门 $H$ 互换 $Z \leftrightarrow X$ & $H Z(\alpha) H = X(\alpha)$ 基变换 \\
+    $\pi$-复制 / 传递 & $X(\pi)$ 穿过 $Z(\alpha)$ 令相位反号为 $-\alpha$ & Pauli-$X$ 门翻转 $Z$-旋转角 \\
+    双代数律（$b$） & $Z(0)$ 克隆后接 $X(0)$ 与先合并再分裂互换 & $\mathrm{CNOT}$ 门与基态复制交换 \\
+    Hopf 断线（$h'$） & $Z(0)$ 与 $X(0)$ 之间双线相连断开为标量 & $\mathrm{CNOT}^2 = I$ 与对极消去 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{枢轴、球面、带状范畴，Drinfeld 中心与模张量范畴}\label{subsec:ch12-ribbon-mtc}
+
+在非对称刚性辫幺半范畴（如量子群表示与三维低维拓扑）中，左对偶 ${}^*X$ 与右对偶 $X^*$ 未必自然重合，需要逐层附加相干结构以定义纽结与三维流形不变量：
+
+\begin{definition}[枢轴、球面、带状范畴与 Drinfeld 中心]\label{def:ch12-ribbon-drinfeld}
+  \idxtarget{idx:ribbon_cat}\idxtarget{idx:drinfeld_center}
+  \begin{enumerate}[leftmargin=2em]
+    \item \textbf{枢轴范畴}（pivotal category）是配备幺半自然同构 $a_X : X \xrightarrow{\iso} X^{**}$ 的刚性幺半范畴，借此可为任意自态射 $f : X \to X$ 分别定义左迹 $\Tr^L(f)$ 与右迹 $\Tr^R(f)$。若恒有 $\Tr^L(f) = \Tr^R(f)$，称其为\textbf{球面范畴}（spherical category，其弦图在球面 $S^2$ 上同痕不变）。
+    \item \textbf{带状范畴}（ribbon / tortile category）是配备自然同构族（\textbf{扭转}，twist）$\theta_X : X \xrightarrow{\iso} X$ 的刚性辫幺半范畴，满足
+    \[
+      \theta_{X \otimes Y} = \sigma_{Y, X} \circ \sigma_{X, Y} \circ (\theta_X \otimes \theta_Y), \qquad
+      \theta_{X^*} = (\theta_X)^*.
+    \]
+    几何上，$\theta_X$ 将三维空间中的缎带沿轴自转 $2\pi$，而 $\sigma_{Y,X} \circ \sigma_{X,Y}$ 刻画双股缠绕（等价于带有相容枢轴结构的刚性辫范畴），直接生成 Reshetikhin--Turaev 纽结与三维流形不变量（参见卷四·第~13 章）。
+    \item \textbf{Drinfeld 中心}（Drinfeld center）：对任意幺半范畴 $\cat{C}$，其 Drinfeld 中心 $\mathcal{Z}(\cat{C})$ 以对偶 $(X, \gamma_{X, -})$ 为对象，其中\textbf{半编织}（half-braiding）$\gamma_{X, Y} : X \otimes Y \xrightarrow{\iso} Y \otimes X$ 为关于 $Y$ 的自然同构且满足六边形相干律 $\gamma_{X, Y \otimes Z} = (\id_Y \otimes \gamma_{X, Z}) \circ (\gamma_{X, Y} \otimes \id_Z)$。无论 $\cat{C}$ 本身是否带编织，$\mathcal{Z}(\cat{C})$ 恒构成\textbf{辫幺半范畴}（编织为 $\sigma_{(X,\gamma_X),(Y,\gamma_Y)} \coloneqq \gamma_{X, Y}$）；当 $\cat{C} = \Mod_H$（有限维 Hopf 代数 $H$ 的模范畴）时，$\mathcal{Z}(\Mod_H)$ 恰等价于 Drinfeld 量子双 $D(H)$ 的模范畴。
+  \end{enumerate}
+\end{definition}
+
+\idxtarget{idx:modular_tensor_cat}在代数闭域 $k$（典型如 $k = \C$）上，称有限半单刚性 $k$-线性幺半范畴 $\cat{C}$（满足 $\End_{\cat{C}}(I) \iso k$ 且仅有有限个单对象同构类 $\{V_i\}_{i \in \mathcal{I}}$）为\textbf{融合范畴}（fusion category）；若 $\cat{C}$ 为带状融合范畴，定义其\textbf{$S$-矩阵}为 Hopf 链环的范畴迹
+\[
+  S_{ij} \;\coloneqq\; \Tr(\sigma_{V_j, V_i} \circ \sigma_{V_i, V_j}) \;\in\; k.
+\]
+当 $S$-矩阵非奇异（等价于透明中心 $\mathcal{Z}_2(\cat{C})$ 平凡，即仅有 $I$ 的直和与一切对象双编织平凡）时，称 $\cat{C}$ 为\textbf{模张量范畴}（modular tensor category，MTC）。模张量范畴精确刻画了二维拓扑物态中任意子（anyon）的融合规则与编织统计，也是 $(2+1)$-维 Chern--Simons 拓扑量子场论与拓扑量子计算的代数基础。
+
+% ============================================================================
+\section{双代数、Hopf 代数与 Tannaka--Krein 重构定理}\label{sec:ch12-hopf-tannaka}
+
+在对称或辫幺半范畴中，将幺半群对象（代数）与余幺半群对象（余代数）以相容方式融于同一对象之上，便得到\textbf{双代数}与\textbf{Hopf 代数}；而 Tannaka--Krein 重构定理揭示：一个刚性幺半范畴配备到 $\FdVect_k$ 的纤维函子，足以经由第~8 章的余端公式将隐藏的 Hopf 代数（或代数群）无损重构出来。
+
+\begin{definition}[辫幺半范畴中的双代数与 Hopf 代数]\label{def:ch12-hopf}
+  \idxtarget{idx:hopf_algebra}设 $(\cat{C}, \otimes, I, \sigma)$ 为辫幺半范畴（按相干定理省略 $\alpha, \lambda, \rho$）。
+  \begin{enumerate}[leftmargin=2em]
+    \item 一个\textbf{双代数}（bialgebra）$(H, \mu, \eta, \Delta, \varepsilon)$ 同时是 $\cat{C}$ 中的幺半群对象 $(H, \mu : H \otimes H \to H,\; \eta : I \to H)$ 与余幺半群对象 $(H, \Delta : H \to H \otimes H,\; \varepsilon : H \to I)$，使得 $\Delta$ 与 $\varepsilon$ 为幺半群同态（等价地 $\mu, \eta$ 为余幺半群同态），其中 $H \otimes H$ 的乘法由编织 $\sigma_{H, H}$ 给出：
+    \begin{align*}
+      \Delta \circ \mu &= (\mu \otimes \mu) \circ (\id_H \otimes \sigma_{H, H} \otimes \id_H) \circ (\Delta \otimes \Delta), \\
+      \Delta \circ \eta &= \eta \otimes \eta, \qquad
+      \varepsilon \circ \mu = \varepsilon \otimes \varepsilon, \qquad
+      \varepsilon \circ \eta = \id_I.
+    \end{align*}
+    \item 一个\textbf{Hopf 代数}（Hopf algebra）是配备态射 $S : H \to H$（称为\textbf{对极映射}，antipode）的双代数，满足卷积逆公理：
+    \[
+      \mu \circ (S \otimes \id_H) \circ \Delta \;=\; \eta \circ \varepsilon \;=\; \mu \circ (\id_H \otimes S) \circ \Delta.
+    \]
+  \end{enumerate}
+\end{definition}
+
+在 $(\Vect_k, \otimes_k, k)$ 中，典型 Hopf 代数包括：群代数 $k[G]$（$\Delta(g) = g \otimes g,\; \varepsilon(g) = 1,\; S(g) = g^{-1}$）、仿射代数群的坐标环 $\mathcal{O}(G)$、李代数的泛包络代数 $U(\mathfrak{g})$（$\Delta(x) = x \otimes 1 + 1 \otimes x,\; S(x) = -x$）以及量子群 $U_q(\mathfrak{g})$（详见卷三·第~16 章）。从幺半范畴视角看，双代数结构使 $H$-模（或 $H$-余模）范畴拥有张量积（由 $\Delta$ 定义对角作用，由 $\varepsilon$ 定义平凡模 $k$），而对极映射 $S$ 正是赋予有限维表示以对偶对象（刚性）的精确结构。
+
+反过来，给定一个带纤维函子的范畴，能否完全重构出背后的余代数或 Hopf 代数？答案由以下余端重构定理给出。
+
+\begin{theorem}[Tannaka--Krein 余端重构定理]\label{thm:ch12-tannaka-krein}
+  \idxtarget{idx:tannaka_krein}设 $\cat{C}$ 为本质小范畴，$\omega : \cat{C} \to \FdVect_k$ 为函子（称\textbf{纤维函子}）。在 $\Vect_k$ 中以第~8 章余端定义\textbf{余自同态对象}（coendomorphism coalgebra）：
+  \[
+    \End^\vee(\omega) \;\coloneqq\; \int^{X \in \cat{C}} \omega(X)^\vee \otimes_k \omega(X).
+  \]
+  则：
+  \begin{enumerate}[leftmargin=2em]
+    \item $\End^\vee(\omega)$ 满足泛性质 $\Hom_k(\End^\vee(\omega), V) \iso \Nat(\omega,\, \omega \otimes_k V)$，自动配备典范\textbf{余代数}结构，且 $\omega$ 典范提升为余模函子 $\tilde{\omega} : \cat{C} \to \mathrm{Comod}_{\mathrm{fd}}(\End^\vee(\omega))$；
+    \item 若 $\cat{C}$ 是 $k$-线性阿贝尔范畴且 $\omega$ 为 $k$-线性正合忠实函子，则 $\tilde{\omega}$ 是阿贝尔范畴等价 $\cat{C} \eqv \mathrm{Comod}_{\mathrm{fd}}(\End^\vee(\omega))$；
+    \item 若进一步 $\cat{C}$ 为幺半范畴且 $\omega$ 为强幺半函子，则 $\End^\vee(\omega)$ 典范升级为\textbf{双代数}（当 $\cat{C}$ 为辫幺半范畴时附带余拟三角 $R$-矩阵；当 $\cat{C}, \omega$ 对称时为交换双代数）；若 $\cat{C}$ 还是\textbf{刚性}的，则 $\End^\vee(\omega)$ 自动拥有对极映射 $S$ 而成为\textbf{Hopf 代数}（在对称情形定义仿射群概形 $G \coloneqq \operatorname{Spec} \End^\vee(\omega)$，给出对称幺半等价 $\cat{C} \eqv \mathrm{Rep}_k(G)$，呼应卷三·第~16 章）。
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}[证明梗概]
+  利用 $\FdVect_k$ 的紧闭同构 $\Hom_k(\omega(X)^\vee \otimes_k \omega(X), V) \iso \Hom_k(\omega(X), \omega(X) \otimes_k V)$ 与第~8 章余端的泛性质，对任意 $V \in \Vect_k$ 立刻算出
+  \begin{align*}
+    \Hom_k\Bigl(\int^X \omega(X)^\vee \otimes_k \omega(X),\, V\Bigr)
+    &\iso \int_X \Hom_k\bigl(\omega(X),\, \omega(X) \otimes_k V\bigr) \\
+    &\iso \Nat(\omega,\, \omega \otimes_k V).
+  \end{align*}
+  令 $C \coloneqq \End^\vee(\omega)$，取 $V = C$ 时 $\id_C$ 对应泛余作用 $\rho_X : \omega(X) \to \omega(X) \otimes_k C$（亦即把 $\omega(X)$ 变为右 $C$-余模）。余乘法 $\Delta : C \to C \otimes_k C$ 与余单位 $\varepsilon : C \to k$ 分别对应自然变换 $(\rho \otimes \id_C) \circ \rho : \omega \Rightarrow \omega \otimes_k C \otimes_k C$ 与 $\id_\omega : \omega \Rightarrow \omega \otimes_k k$（等价地，在余端分量上由杯 $\eta_{\omega(X)}$ 插入与帽 $\varepsilon_{\omega(X)}$ 缩并诱导）。若 $\cat{C}$ 与 $\omega$ 为强幺半的，则由双余端公式 $\End^\vee(\omega \otimes \omega) \iso C \otimes_k C$ 及 $\omega(X \otimes Y) \iso \omega(X) \otimes_k \omega(Y)$ 唯一诱导出与 $\Delta, \varepsilon$ 相容的乘法 $\mu : C \otimes_k C \to C$ 与单位 $\eta : k \to C$；当 $\cat{C}$ 刚性时，利用 $\omega(X^*) \iso \omega(X)^\vee$ 与对偶态射转置诱导对极 $S : C \to C$。最后在 $k$-线性正合忠实阿贝尔情形，按 Barr--Beck 余单子性定理检验 $\tilde{\omega}$ 既全忠实又本质满，即得重构等价。
+\end{proof}
+
+% ============================================================================
+\section{Markov 范畴与范畴概率论}\label{sec:ch12-markov}
+
+回顾 Fox 定理（命题~\ref{prop:ch12-fox-theorem}）：若对称幺半范畴的每个对象都配备余交换余幺半群 $(\Delta_X, !_X)$ 且\textbf{每条态射都同时保持复制与丢弃}，则张量积必坍缩为笛卡尔积（纯确定性函数）。在概率论与统计推断中，一个随机转移核 $f : X \to Y$ 满足总概率归一化（丢弃输出等于直接丢弃输入，$!_Y \circ f = !_X$），但\textbf{复制输入再独立运行两次 $f$} 与 \textbf{运行一次 $f$ 再复制同一结果} 显然给出完全不同的联合分布——换言之，\textbf{保留丢弃的自然性而放宽复制的自然性}，便得到现代范畴概率论的公理底座：\textbf{Markov 范畴}。
+
+\begin{definition}[Markov 范畴与确定性态射]\label{def:ch12-markov}
+  \idxtarget{idx:markov_cat}一个\textbf{Markov 范畴}（Markov category）是对称幺半范畴 $(\cat{C}, \otimes, I, \gamma)$，其中每个对象 $X$ 皆配备余交换余幺半群结构 $(\mathrm{copy}_X : X \to X \otimes X,\; \mathrm{del}_X : X \to I)$，满足：
+  \begin{enumerate}[leftmargin=2em]
+    \item \textbf{幺半相容性}：$\mathrm{del}_I = \id_I$、$\mathrm{del}_{X \otimes Y} = \lambda_I \circ (\mathrm{del}_X \otimes \mathrm{del}_Y)$，且 $\mathrm{copy}_{X \otimes Y} = (\id_X \otimes \gamma_{X, Y} \otimes \id_Y) \circ (\mathrm{copy}_X \otimes \mathrm{copy}_Y)$；
+    \item \textbf{丢弃自然性（半笛卡尔性）}：对\textbf{任意}态射 $f : X \to Y$ 恒有 $\mathrm{del}_Y \circ f = \mathrm{del}_X$（等价于单位对象 $I$ 是终对象，对应随机核总概率为 $1$ 的归一化条件）。
+  \end{enumerate}
+  称态射 $f : X \to Y$ 为\textbf{确定性态射}（deterministic morphism），若它与复制交换：
+  \[
+    \mathrm{copy}_Y \circ f \;=\; (f \otimes f) \circ \mathrm{copy}_X.
+  \]
+  由 Fox 定理，全体确定性态射构成 $\cat{C}$ 的笛卡尔宽子范畴 $\cat{C}_{\mathrm{det}}$。
+\end{definition}
+
+Markov 范畴的三类核心模型横跨离散概率、测度概率与计算统计：
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{$\mathbf{FinStoch}$}：有限集合与随机转移矩阵（即第~7 章有限分布单子 $\mathcal{D}$ 的 Kleisli 范畴）；态射确定性当且仅当矩阵每列为 $0$-$1$ 指示向量。
+  \item \textbf{$\mathbf{Stoch}$}：可测空间与 Markov 核（Giry 单子的 Kleisli 范畴，衔接卷二·第~19--20 章）；状态 $p : I \to X$ 即 $X$ 上的概率测度。
+  \item \textbf{$\mathbf{Gauss}$}：欧氏空间 $\R^n$ 与仿射高斯信道 $x \mapsto Ax + b + \mathcal{N}(0, \Sigma)$（协方差矩阵 $\Sigma \succeq 0$），确定性态射恰为 $\Sigma = 0$ 的仿射映射（直接衔接卷六·第~16、18 章中的高斯滤波与贝叶斯推断）。
+\end{itemize}
+
+在 Markov 范畴中，边缘分布、条件独立性与贝叶斯反演均化为简洁的弦图等式：
+
+\begin{definition}[条件独立性、贝叶斯反演与分解（Disintegration）]\label{def:ch12-bayes-disint}
+  设 $\cat{C}$ 为 Markov 范畴。
+  \begin{enumerate}[leftmargin=2em]
+    \item \textbf{边缘化}：对联合态射 $f : A \to X \otimes Y$，其两边缘分别为 $f_X \coloneqq (\id_X \otimes \mathrm{del}_Y) \circ f$ 与 $f_Y \coloneqq (\mathrm{del}_X \otimes \id_Y) \circ f$。
+    \item \textbf{条件独立性}：称在给定 $A$ 条件下 $X$ 与 $Y$ 关于 $f$ \textbf{条件独立}（记作 $X \perp Y \mid A$），若 $f$ 可分解为两边缘沿复制的乘积：
+    \[
+      f \;=\; (f_X \otimes f_Y) \circ \mathrm{copy}_A.
+    \]
+    \item \textbf{贝叶斯逆（分解 / Disintegration）}：给定先验分布 $p : I \to X$ 与似然信道 $f : X \to Y$，其联合分布为 $(\id_X \otimes f) \circ \mathrm{copy}_X \circ p : I \to X \otimes Y$，边缘观测分布为 $q \coloneqq f \circ p : I \to Y$。称态射 $f^\dagger_p : Y \to X$ 为 $f$ 关于先验 $p$ 的\textbf{贝叶斯逆}（Bayesian inverse，又称条件分布或正则条件核），若满足如下联合分布等式：
+    \[
+      (\id_X \otimes f) \circ \mathrm{copy}_X \circ p \;=\; (f^\dagger_p \otimes \id_Y) \circ \mathrm{copy}_Y \circ (f \circ p).
+    \]
+  \end{enumerate}
+\end{definition}
+
+在弦图中（以黑实心圆点 $\bullet$ 表示复制 $\mathrm{copy}$），贝叶斯反演等式呈现为极直观的对称变形：
+% @md-diagram-start
+% ```mermaid
+% flowchart LR
+%     p1["p"] --> c1(("copy_X"))
+%     c1 --> outX1((X))
+%     c1 --> f1["f"] --> outY1((Y))
+%     eq["="]
+%     p2["p"] --> f2["f"] --> c2(("copy_Y"))
+%     c2 --> fd["f†_p"] --> outX2((X))
+%     c2 --> outY2((Y))
+% ```
+% @md-diagram-end
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[>=Stealth, thick,
+  box/.style={draw=catNavy, fill=catBgThm, rounded corners=2.5pt, minimum width=0.72cm, minimum height=0.48cm, font=\small},
+  dot/.style={circle, fill=catNavy, inner sep=1.8pt}]
+  % Left: (id x f) o copy o p
+  \node[box] (p1) at (0, 0) {$p$};
+  \node[dot] (c1) at (0.95, 0) {};
+  \node[box] (f1) at (2.05, -0.52) {$f$};
+  \draw[catSlate] (p1.east) -- (c1);
+  \draw[catSlate] (c1) to[out=55, in=180] (1.6, 0.52) -- (3.0, 0.52) node[right, font=\small] {$X$};
+  \draw[catSlate] (c1) to[out=-55, in=180] (f1.west);
+  \draw[catSlate] (f1.east) -- (3.0, -0.52) node[right, font=\small] {$Y$};
+  % Equals
+  \node[font=\Large\bfseries, catNavy] at (3.85, 0) {$=$};
+  % Right: (f^\dagger_p x id) o copy o f o p
+  \node[box] (p2) at (4.75, 0) {$p$};
+  \node[box] (f2) at (5.85, 0) {$f$};
+  \node[dot] (c2) at (6.80, 0) {};
+  \node[box] (fd) at (7.95, 0.52) {$f^\dagger_p$};
+  \draw[catSlate] (p2.east) -- (f2.west);
+  \draw[catSlate] (f2.east) -- (c2);
+  \draw[catSlate] (c2) to[out=55, in=180] (fd.west);
+  \draw[catSlate] (fd.east) -- (8.85, 0.52) node[right, font=\small] {$X$};
+  \draw[catSlate] (c2) to[out=-55, in=180] (7.45, -0.52) -- (8.85, -0.52) node[right, font=\small] {$Y$};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+在 $\mathbf{FinStoch}$ 中，将上式逐坐标展开即得经典 Bayes 公式 $p(x)\,f(y \mid x) = f^\dagger_p(x \mid y)\,q(y)$；而在满足测度正则条件（如标准 Borel 空间）的 Markov 范畴中，Kolmogorov 零一律、Hewitt--Savage 零一律、de Finetti 可交换性定理与统计决策的 Blackwell--Sherman--Stein 信息量比较定理均可脱离具体测度细节、纯用弦图公理化证明（具体概率分析与贝叶斯计算方法详见卷二·第~19--20 章与卷六·第~16、18 章）。
 
 \begin{pitfall}[笛卡尔幻觉与“并非每个 \texttt{Applicative} 都是 \texttt{Monad}”]
   \begin{enumerate}[leftmargin=2em]
@@ -415,7 +613,7 @@ Fox 定理表明，一旦要求所有对象配备自然的复制与丢弃结构�
 \end{pitfall}
 
 \begin{masterbox}[幺半结构的层次与跨领域联系]
-  \textbf{幺半范畴}（弦图、内部幺半群、单子与 \texttt{Applicative}）$\longrightarrow$ \textbf{辫 / 对称幺半范畴}（辫群 $B_n$、Yang--Baxter 方程）$\longrightarrow$ \textbf{对称闭幺半范畴}（$A \mathrel{-\mkern-4.5mu\circ} B$、线性逻辑、Rust 所有权与 Linear Haskell）$\longrightarrow$ \textbf{紧闭与 $\dagger$-紧闭范畴}（范畴迹、TQFT、量子隐形传态与 ZX-演算）；若反向加入自然余幺半群 $(\Delta, !)$，则由 Fox 定理回到\textbf{笛卡尔闭范畴}与无约束 $\lambda$ 演算。
+  \textbf{幺半范畴}（弦图、内部幺半群、单子与 \texttt{Applicative}）$\longrightarrow$ \textbf{辫 / 对称幺半范畴}（辫群 $B_n$、Yang--Baxter 方程、双代数、Hopf 代数与 Tannaka--Krein 余端重构）$\longrightarrow$ \textbf{对称闭 / $*$-自治与带迹范畴}（$A \mathrel{-\mkern-4.5mu\circ} B$、线性逻辑、Chu 构造、$\mathrm{Int}$-反馈与 Rust 所有权）$\longrightarrow$ \textbf{刚性、枢轴/带状、Drinfeld 中心、MTC 与 $\dagger$-紧闭范畴}（范畴迹、TQFT、量子隐形传态与 ZX-演算）；若反向加入自然丢弃而放宽复制，则进入\textbf{Markov 范畴与范畴概率论}；若复制与丢弃皆自然，则由 Fox 定理回到\textbf{笛卡尔闭范畴}与无约束 $\lambda$ 演算。
 \end{masterbox}
 
 \begin{codemirror}[\texttt{Applicative} 与 Lax 幺半函子等价、紧闭迹与量子隐形传态]

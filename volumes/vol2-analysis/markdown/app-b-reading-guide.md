@@ -12,7 +12,7 @@
 6. **[Simon GMT]** Leon Simon，*Introduction to Geometric Measure Theory*（Stanford Math 285 OA）——贡献第 5 章 Hausdorff 测度、面积/余面积公式与有限周长集。
 7. **[Beck et al.]** Matthias Beck, Gerald Marchesi, Dennis Pixton & Lucas Sabalka，*A First Course in Complex Analysis*（AIM CC BY 4.0）——贡献第 7 章 Cauchy 积分、留数与调和函数基础。
 8. **[Garcia PNT]** Stephan Ramon Garcia，*The Prime Number Theorem as a Capstone in a Complex Analysis Course*（`arXiv:2005.12694`）——贡献第 8 章 $\zeta(s)$ 解析延拓与 Newman 陶伯定理证素数定理。
-9. **[Lebl SCV]** Ji\v{r}\'i Lebl，*Tasty Bits of Several Complex Variables*（CC BY-NC-SA）——贡献第 8 章多复变 Hartogs 延拓、伪凸域与 $\bar\partial$-问题导引。
+9. **[Lebl SCV]** Ji\v{r}\'i Lebl，*Tasty Bits of Several Complex Variables*（CC BY-NC-SA）——贡献第 8 章多复变 Hartogs 延拓、伪凸域与 $\overline{\partial}$-问题导引。
 10. **[Tao 247A/B]** Terence Tao，*UCLA Math 247A/B Classical Fourier & Harmonic Analysis*（UCLA 讲义 OA）——贡献第 6、9–10 章插值理论、Calder\'on–Zygmund 奇异积分、Littlewood–Paley 与振荡积分稳相法。
 11. **[Teschl QM]** Gerald Teschl，*Mathematical Methods in Quantum Mechanics*（2nd ed.，AMS 授权 OA）——贡献第 11–12 章无界自伴算子定义域、亏指数、谱测度定理与 Stone 酉群定理。
 12. **[Jones vNA]** Vaughan F. R. Jones，*Von Neumann Algebras*（Vanderbilt OA）与 **[Peterson vNA]** Jesse Peterson，*Notes on von Neumann Algebras*（Vanderbilt OA）——共同贡献第 13 章 Gelfand 变换、GNS 构造、von Neumann 双交换子定理与因子分类。
@@ -51,7 +51,7 @@
 | 本卷章节 | 主要数学原著定位 | 数值镜像与反例亮点 | 跨卷接口（向上调用 / 向下输出） |
 | --- | --- | --- | --- |
 | 第 7 章 全纯刚性与调和位势 | Beck et al. Ch. 2, 4–6, 8–9（CR、Cauchy、调和、留数与 Rouché） | 复围道梯形指数收敛、Delves–Lyness 围道求根、Poisson 核边界层、$\sqrt{\|xy\|}$ 反例 | 调用 Ch. 2 Arzelà–Ascoli；输出至卷四·第 3、13 章与卷五·第 2 章解析组合学 |
-| 第 8 章 整函数、PNT 与多复变 | Garcia PNT §2–13（Newman 陶伯证 PNT）；Lebl SCV §1–4（Hartogs、Levi、$\bar\partial$） | Borwein 追踪 $\zeta(\frac{1}{2}+it)$ 零点、$\pi(x)$ vs $\operatorname{Li}(x)$、$\wp$ 格截断、$\mathbb{B}^2\not\cong\mathbb{D}^2$ | $\zeta$/PNT 与 $\wp$ 直连卷三·第 11、18 章；多复变 $\bar\partial$ 直连卷四·第 18 章复流形 |
+| 第 8 章 整函数、PNT 与多复变 | Garcia PNT §2–13（Newman 陶伯证 PNT）；Lebl SCV §1–4（Hartogs、Levi、$\overline{\partial}$） | Borwein 追踪 $\zeta(\frac{1}{2}+it)$ 零点、$\pi(x)$ vs $\operatorname{Li}(x)$、$\wp$ 格截断、$\mathbb{B}^2\not\cong\mathbb{D}^2$ | $\zeta$/PNT 与 $\wp$ 直连卷三·第 11、18 章；多复变 $\overline{\partial}$ 直连卷四·第 18 章复流形 |
 | 第 9 章 Fourier 与缓增分布 | Axler MIRA §11A–11C；Hunter PDE §2.6, §3.3, §5.A–5.B | Dirichlet 对数发散、Gibbs $8.95\%$ 过冲 vs Fejér、FFT 加窗、Heisenberg 高斯极值 | 承接 Ch. 2/6–8；向 Ch. 10, 15–18 输出 $-\Delta G=\delta$ 基本解与分布框架 |
 | 第 10 章 现代调和分析 | Tao 247A/B（Vitali、极大函数、C–Z、Hilbert、LP、$H^1$/BMO、稳相）；Hunter PDE §2.8 | 交错半网格 Hilbert 主值、1D LP 机器精度重构、2D Riesz 等距与 Airy $R^{-1/4}$ 包络 | 调用 Ch. 6 Marcinkiewicz；输出椭圆 C–Z 估计（Ch. 16）、色散（Ch. 17）与微局部（Ch. 18） |
 | 第 11 章 Banach 空间与弱紧性 | Axler MIRA Ch. 6（6C–6E）；Teschl QM Ch. 0；Zworski §2.2（Schwartz 核） | Hamel 基不连续泛函、$\ell^1$ 极点稀疏重构、振荡列弱趋零 vs Mazur 强收敛 | 调用 Ch. 1–2 Zorn/Tychonoff/Baire；输出至 Ch. 15/18 与卷六稀疏优化 |

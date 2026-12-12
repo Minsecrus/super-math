@@ -238,6 +238,62 @@
 对 $g(t)=(1+t+t^2)t^{-2/3}$ 求导得驻点满足 $4t^2+t-2=0$，正根为 $t_*=\frac{\sqrt{33}-1}{8}\approx 0.5931$，代入得 $g(t_*)\approx 2.7551 < 2.756$（即便简取 $t=1/2$ 亦已有 $7\cdot 4^{-2/3}<2.778$）。于是 $|A|\le 3 c^n$ 获证。
 \end{proof}
 
+定理~\ref{thm:ch5-roth-f3} 借助线性特征标控制了 $3$-AP，但当等差数列长度增至 $k\ge 4$ 时，普通线性 Fourier 变换不再足够：例如在 $\Z/N\Z$（$N$ 奇素数）上取二次相位函数 $f(x)=e^{2\pi i x^2/N}$，其全部线性 Fourier 系数均满足 $|\widehat{f}(r)|=N^{-1/2}\to 0$（呈“线性伪随机”），但它沿 $4$-AP 满足二次恒等式 $x^2-3(x+d)^2+3(x+2d)^2-(x+3d)^2\equiv 0$，导致 $4$-AP 计数与随机模型彻底偏离。为捕捉高次多项式相关性，Gowers 引入了高阶一致范数。
+
+\begin{definition}[离散乘法导数与 Gowers 一致范数 $U^k$]\label{def:ch5-gowers-norm}\idxtarget{idx:ch5-gowers-norm}
+设 $G$ 为有限阿贝尔群，$f:G\to\C$。对步长 $h\in G$，定义\term{乘法离散导数} $(\Delta_h f)(x)\coloneqq f(x+h)\overline{f(x)}$。对正整数 $k\ge 1$，定义 $f$ 的 \term{Gowers $U^k$-一致范数}（Gowers uniformity norm）为
+\begin{equation}\label{eq:ch5-gowers-uk}
+  \|f\|_{U^k}^{2^k}
+  \coloneqq \E_{x,h_1,\dots,h_k\in G}
+  \Bigl[\prod_{\omega\in\{0,1\}^k} \mathcal{C}^{|\omega|} f\bigl(x + \omega\cdot h\bigr)\Bigr]
+  = \E_{h_1,\dots,h_k\in G}\bigl[\E_x[\Delta_{h_1}\cdots\Delta_{h_k} f(x)]\bigr],
+\end{equation}
+其中 $\mathcal{C}z\coloneqq\overline{z}$ 为复共轭，$|\omega|=\sum_{j=1}^k\omega_j$，$\omega\cdot h=\sum_{j=1}^k \omega_j h_j$。
+\end{definition}
+
+由定义直接可见递推关系 $\|f\|_{U^{k+1}}^{2^{k+1}}=\E_{h\in G}\|\Delta_h f\|_{U^k}^{2^k}$。展开前两阶：
+\begin{itemize}
+  \item $\|f\|_{U^1}=|\E_{x\in G}[f(x)]|$ 仅为半范数；
+  \item 由 \eqref{eq:ch5-energy-fourier} 与 Parseval 恒等式，
+  \[
+    \|f\|_{U^2}^4 = \E_{x,h_1,h_2}\bigl[f(x)\overline{f(x+h_1)}\overline{f(x+h_2)}f(x+h_1+h_2)\bigr]
+    = \sum_{\chi\in\widehat{G}} |\widehat{f}(\chi)|^4,
+  \]
+  恰好是控制加性能量与 $3$-AP 的四次 Fourier 范数；
+  \item 反复应用 Cauchy--Schwarz 不等式可得单调链 $\|f\|_{U^1}\le\|f\|_{U^2}\le\|f\|_{U^3}\le\dots$，且对所有 $k\ge 2$，$\|\cdot\|_{U^k}$ 是 $\C^G$ 上的真范数。对前述二次相位 $f(x)=e^{2\pi i x^2/N}$，虽有 $\|f\|_{U^2}=N^{-1/4}\to 0$，但其三阶导数恒为 $1$，故 $\|f\|_{U^3}=1$，准确识别了二次结构。
+\end{itemize}
+
+\begin{theorem}[广义 von Neumann 不等式、Szemer\'edi 定理与 Green--Tao 定理概览]\label{thm:ch5-gvwn-szemeredi}\idxtarget{idx:ch5-szemeredi-theorem}
+\begin{enumerate}
+  \item \textbf{广义 von Neumann 不等式}：设有限阿贝尔群 $G$ 满足 $\gcd(|G|,(k-1)!)=1$，$f_0,\dots,f_{k-1}:G\to\C$ 满足 $\|f_j\|_\infty\le 1$。记 $k$-AP 计数泛函 $\Lambda_k(f_0,\dots,f_{k-1})\coloneqq\E_{x,d\in G}\prod_{j=0}^{k-1} f_j(x+jd)$，则
+  \begin{equation}\label{eq:ch5-gvn}
+    \bigl|\Lambda_k(f_0,\dots,f_{k-1})\bigr| \le \min_{0\le j < k} \|f_j\|_{U^{k-1}}.
+  \end{equation}
+  \item \textbf{Szemer\'edi 定理}：对任意整数 $k\ge 3$ 与密度 $\delta>0$，存在 $N_0(k,\delta)$，使得当 $N\ge N_0$ 时，任意满足 $|A|\ge\delta N$ 的子集 $A\subseteq\{1,\dots,N\}$ 必包含非平凡 $k$-项等差数列。
+  \item \textbf{Green--Tao 素数等差数列定理}：素数集 $\mathcal{P}\subset\N$ 包含任意有限长度 $k$ 的等差数列。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+仅给出 (1) 的归约机制与 (2)--(3) 的核心架构。对 (1) 按 $k\ge 2$ 归纳，下面证明右端可取 $\|f_{k-1}\|_{U^{k-1}}$（对一般下标 $f_m$，只需依次换元 $y=x+jd$ 消去全部 $j\neq m$ 的因子，步骤完全对称）。当 $k=2$ 时，$\Lambda_2(f_0,f_1)=\E_x[f_0(x)]\E_y[f_1(y)]$，结论显然。对 $k\ge 3$，将不依赖 $d$ 的 $f_0(x)$ 提至对 $d$ 的期望之外，对 $x$ 施 Cauchy--Schwarz 不等式（结合 $\|f_0\|_\infty\le 1$）消去 $f_0$，并将内层期望平方展开为两个独立步长 $d, d'$；作代换 $d = d' + h_1$（再将 $d'$ 记为 $d$）并令 $y=x+d$，得
+\begin{align*}
+  |\Lambda_k(f_0,\dots,f_{k-1})|^2
+  &\le \E_{x,d,h_1}\Bigl[\prod_{j=1}^{k-1} f_j(x+jd+j h_1)\overline{f_j(x+jd)}\Bigr] \\
+  &= \E_{h_1}\bigl[\Lambda_{k-1}(\Delta_{h_1} f_1,\dots,\Delta_{(k-1)h_1} f_{k-1})\bigr].
+\end{align*}
+由归纳假设，内层绝对值不超过 $\|\Delta_{(k-1)h_1} f_{k-1}\|_{U^{k-2}}$；再对 $h_1$ 施 H\"older 不等式，并利用 $\gcd(|G|,(k-1)!)=1$ 使 $h_1\mapsto (k-1)h_1$ 为 $G$ 上双射，立得
+\[
+  |\Lambda_k|^2
+  \le \Bigl(\E_{h_1}\bigl[\|\Delta_{(k-1)h_1} f_{k-1}\|_{U^{k-2}}^{2^{k-2}}\bigr]\Bigr)^{2^{-(k-2)}}
+  = \Bigl(\|f_{k-1}\|_{U^{k-1}}^{2^{k-1}}\Bigr)^{2^{-(k-2)}}
+  = \|f_{k-1}\|_{U^{k-1}}^2.
+\]
+
+在 (2) 中，记平衡函数 $f\coloneqq \mathbf{1}_A - \delta$，展开 $\Lambda_k(\mathbf{1}_A)-\delta^k$ 为 $2^k-1$ 项含至少一个 $f$ 的 $\Lambda_k$ 之和。由 \eqref{eq:ch5-gvn} 形成“伪随机—结构”二分法：若 $\|f\|_{U^{k-1}}$ 极小，则 $\Lambda_k(\mathbf{1}_A)\approx\delta^k$ 直接保证大量 $k$-AP；若 $\|f\|_{U^{k-1}}$ 显著大于零，\term{Gowers 逆定理}（$U^3$ 对应二次相位与局部二次型，一般 $U^{k-1}$ 对应 $(k-2)$-步幂零流形上的 nilsequence）保证 $f$ 与某低复杂度高阶结构相关，从而可在长子等差数列上获得密度增量，有限步迭代终止即证 Szemer\'edi 定理。
+
+对于 (3)，素数在 $[N]$ 中的密度约 $1/\ln N\to 0$，不能直接套用 Szemer\'edi 定理。Green 与 Tao 引入满足线性形式与关联条件的伪随机覆盖权（majorant）$\nu:[N]\to\R_{\ge 0}$（由 Selberg 筛法加权的 $W$-技巧构造），使得素数指示函数相对于 $\nu$ 具有正相对密度，再建立相对 Szemer\'edi 转移原理（将稠密界从均匀测度转移至伪随机权 $\nu$），即得素数中任意长等差数列的存在性。
+\end{proof}
+
 % ----------------------------------------------------------------------------
 \section{布尔超立方体 Walsh--Hadamard 展开、噪声稳定性与 KKL 定理}\label{sec:ch5-boolean-kkl}
 % ----------------------------------------------------------------------------
@@ -470,6 +526,97 @@ KKL 定理的下界在阶数上是否还能继续提高？答案是否定的：�
 \end{proof}
 
 值得注意的是，虽然命题~\ref{prop:ch5-graph-testing} 的查询次数与 $n$ 无关，它对 $\varepsilon$ 的依赖却与 BLR 的 $O(1/\varepsilon)$ 截然不同：利用整数集中 Behrend 构造的高密度无 $3$-AP 子集（大小 $N\exp(-c\sqrt{\ln N})$）可编码出三部图，使每条边仅属唯一三角形却距无三角形 $\varepsilon$-远，从而迫使任何无三角形检测器的查询复杂度下界超越一切 $\poly(1/\varepsilon)$（达 $\varepsilon^{-\Omega(\log(1/\varepsilon))}$）。这一非多项式障碍与第~5.1 节的 $3$-AP 极值问题遥相呼应。
+
+除了线性性与稠密图性质，性质检测的另外两类核心范式分别是布尔函数\term{单调性检测}（monotonicity testing）与离散概率分布的\term{亚线性样本检测}（sublinear distribution testing）。
+
+\begin{theorem}[布尔超立方体单调性边检测器]\label{thm:ch5-monotonicity-test}\idxtarget{idx:ch5-monotonicity-testing}
+在偏序布尔超立方体 $\{0,1\}^n$（$x\preceq y\iff \forall i,\, x_i\le y_i$）上，称 $f:\{0,1\}^n\to\{0,1\}$ 为\term{单调函数}（记全体单调函数族为 $\mathcal{M}$），若 $x\preceq y\Rightarrow f(x)\le f(y)$。称一条方向 $i$ 的有向边 $(x,x^{\oplus i})$（$x_i=0$）为 $f$ 的\term{违例边}，若 $f(x)=1$ 且 $f(x^{\oplus i})=0$，记全部违例边集合为 $V(f)$。则：
+\begin{enumerate}
+  \item \textbf{违例边下界}：对任意布尔函数 $f$，违例边占比满足
+  \begin{equation}\label{eq:ch5-mono-edge}
+    \frac{|V(f)|}{n\,2^{n-1}} \ge \frac{\dist(f,\mathcal{M})}{n}.
+  \end{equation}
+  \item \textbf{单边边检测器}：独立均匀抽取 $r=\lceil \frac{n}{\varepsilon}\ln 3\rceil$ 条超立方体边并检查是否违例，即可在 $O(n/\varepsilon)$ 次查询内以单边误差检测单调性。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+对每个坐标 $i\in[n]$，定义\term{坐标排序算子}（switch operator）$S_i$：在每条 $i$-方向边 $(x,x^{\oplus i})$（$x_i=0$）上，若 $f(x)=1$ 且 $f(x^{\oplus i})=0$ 则交换两端取值（置为 $0$ 与 $1$），否则保持不变。记 $V_j(h)$ 为函数 $h$ 沿方向 $j$ 的违例边集合。
+
+\textbf{关键性质（$S_i$ 不增加任何其他方向的违例边数）}：任取 $j\neq i$，将超立方体按 $(i,j)$ 二维平面划分为 $2^{n-2}$ 个互不相交的正方形，每个正方形含两条 $i$-边 $(a,b)$（在 $x_j=0$ 侧）与 $(c,d)$（在 $x_j=1$ 侧），$a,b,c,d\in\{0,1\}$。施加 $S_i$ 后两条 $i$-边变为 $(\min(a,b),\max(a,b))$ 与 $(\min(c,d),\max(c,d))$。逐一核对 $\{0,1\}^4$ 可验证恒成立
+\[
+  \mathbf{1}_{\min(a,b)>\min(c,d)} + \mathbf{1}_{\max(a,b)>\max(c,d)}
+  \le \mathbf{1}_{a>c} + \mathbf{1}_{b>d}
+\]
+（事实上，若左端为 $2$ 则必有 $a=b=1$ 且 $c=d=0$，右端亦为 $2$；若左端至少为 $1$，要么 $a=b=1$ 且 $\min(c,d)=0$，要么 $c=d=0$ 且 $\max(a,b)=1$，两种情形下右端均至少为 $1$）。对全部 $2^{n-2}$ 个正方形求和，立得 $|V_j(S_i h)|\le |V_j(h)|$；特别地，已单调的方向（$|V_j(h)|=0$）在 $S_i$ 下仍保持单调。
+
+令 $f_0\coloneqq f$ 并依次定义 $f_i\coloneqq S_i f_{i-1}$（$i=1,\dots,n$）。由归纳，最终函数 $g\coloneqq f_n$ 在全部 $n$ 个方向上皆无违例边，故 $g\in\mathcal{M}$。第 $i$ 步 $S_i$ 至多翻转 $2|V_i(f_{i-1})|$ 个顶点的值，且由上述单调性有 $|V_i(f_{i-1})|\le |V_i(f_{i-2})|\le\dots\le |V_i(f)|$。按 Hamming 距离三角不等式求和：
+\[
+  2^n\,\dist(f,\mathcal{M}) \le 2^n\,\dist(f,g)
+  \le \sum_{i=1}^n 2|V_i(f_{i-1})|
+  \le 2\sum_{i=1}^n |V_i(f)| = 2|V(f)|.
+\]
+两端同除以 $n 2^n$ 即得 \eqref{eq:ch5-mono-edge}。若 $\dist(f,\mathcal{M})\ge\varepsilon$，单次随机抽边拒绝概率至少为 $\varepsilon/n$，重复 $r=\lceil\frac{n}{\varepsilon}\ln 3\rceil$ 轮误收概率至多 $(1-\varepsilon/n)^r\le 1/3$。
+\end{proof}
+
+若将单步边测试推广为沿有向随机游走检查跨多层端点对 $(x,y)$（$x\prec y$），借助有向等周不等式（Khot--Minzer--Safra）可将非自适应单调性检测查询复杂度进一步优化至 $\widetilde{O}(\sqrt{n}/\varepsilon^2)$，在多对数因子内匹配已知的 $\Omega(\sqrt{n})$ 非自适应下界。
+
+在分布性质检测中，算法无法按索引查询概率质量函数 $p(x)$，仅能从未知分布 $p$ 上独立抽取样本。借助生日悖论与碰撞计数，区分均匀分布只需远小于论域大小 $n$ 的 $\Theta(\sqrt{n}/\varepsilon^2)$ 样本。
+
+\begin{theorem}[亚线性分布均匀性与同一性检测（碰撞计数法）]\label{thm:ch5-dist-testing}\idxtarget{idx:ch5-distribution-testing}
+设 $p$ 为有限集 $[n]$ 上的未知概率分布，$U_n$ 为 $[n]$ 上的均匀分布，总变差距离为 $\|p-U_n\|_{\mathrm{TV}}\coloneqq\frac{1}{2}\|p-U_n\|_1$。从 $p$ 独立抽取 $m$ 个样本 $X_1,\dots,X_m$，构造经验碰撞率统计量
+\begin{equation}\label{eq:ch5-collision-est}
+  \widehat{C} \coloneqq \frac{1}{\binom{m}{2}} \sum_{1\le i<j\le m} \mathbf{1}_{X_i = X_j},
+\end{equation}
+并设判别阈值 $\tau\coloneqq \frac{1}{n}+\frac{2\varepsilon^2}{n}$：若 $\widehat{C}\le\tau$ 则输出“均匀”，否则输出“远离均匀”。则存在绝对常数 $C_0$（例如 $C_0=64$），只要样本量满足 $m\ge C_0\frac{\sqrt{n}}{\varepsilon^2}$（$0<\varepsilon\le 1/2$），该检测器即可同时以至少 $2/3$ 的概率接受 $p=U_n$、拒绝一切满足 $\|p-U_n\|_{\mathrm{TV}}\ge\varepsilon$ 的分布。
+\end{theorem}
+
+\begin{proof}
+直接计算期望：对任意 $i<j$，有 $\E[\mathbf{1}_{X_i=X_j}]=\sum_{x=1}^n p_x^2 = \|p\|_2^2$，故 $\E[\widehat{C}]=\|p\|_2^2$。令偏差向量 $\delta\coloneqq p - U_n$（满足 $\sum_x\delta_x=0$），记 $\gamma\coloneqq\|\delta\|_2^2$，则
+\[
+  \|p\|_2^2 = \sum_{x=1}^n \left(\frac{1}{n}+\delta_x\right)^2 = \frac{1}{n} + \gamma.
+\]
+当 $p=U_n$ 时，$\gamma=0$；当 $\|p-U_n\|_{\mathrm{TV}}\ge\varepsilon$ 时，由 Cauchy--Schwarz 不等式得
+\[
+  \gamma = \|\delta\|_2^2 \ge \frac{\|\delta\|_1^2}{n}
+  = \frac{4\|p-U_n\|_{\mathrm{TV}}^2}{n} \ge \frac{4\varepsilon^2}{n}.
+\]
+下面精确估计方差 $\Var(\widehat{C})$。记 $Z_{ij}\coloneqq\mathbf{1}_{X_i=X_j}$：两下标对 $\{i,j\}$ 与 $\{k,\ell\}$ 不相交时相互独立（协方差为 $0$）；重合时（共 $\binom{m}{2}$ 项）方差为 $\|p\|_2^2(1-\|p\|_2^2)\le \|p\|_2^2$；恰共享 $1$ 个下标时（共 $m(m-1)(m-2)$ 个有序对），协方差为 $\E[Z_{ij}Z_{ik}]-\E[Z_{ij}]\E[Z_{ik}]=\|p\|_3^3 - \|p\|_2^4$。由此得
+\[
+  \Var(\widehat{C})
+  \le \frac{1}{\binom{m}{2}}\|p\|_2^2
+    + \frac{m(m-1)(m-2)}{\binom{m}{2}^2}\bigl(\|p\|_3^3 - \|p\|_2^4\bigr)
+  \le \frac{2}{m(m-1)}\|p\|_2^2 + \frac{4}{m}\bigl(\|p\|_3^3 - \|p\|_2^4\bigr).
+\]
+将 $p_x=\frac{1}{n}+\delta_x$ 代入三次项展开（利用 $\sum_x\delta_x=0$ 与 $\|\delta\|_3\le\|\delta\|_2=\gamma^{1/2}$）：
+\begin{align*}
+  \|p\|_3^3 - \|p\|_2^4
+  &= \sum_{x=1}^n\left(\frac{1}{n^3}+\frac{3\delta_x}{n^2}+\frac{3\delta_x^2}{n}+\delta_x^3\right)
+     - \left(\frac{1}{n}+\gamma\right)^2 \\
+  &= \frac{\gamma}{n} + \sum_{x=1}^n\delta_x^3 - \gamma^2
+   \le \frac{\gamma}{n} + \gamma^{3/2}.
+\end{align*}
+现分两种情形应用 Chebyshev 不等式：
+\begin{itemize}
+  \item \textbf{情形一（$p=U_n$，$\gamma=0$）}：$\|p\|_3^3-\|p\|_2^4=0$，故 $\Var(\widehat{C})\le \frac{2}{m(m-1)n}$。误拒概率为
+  \[
+    \Prob[\widehat{C}>\tau] \le \frac{\Var(\widehat{C})}{(2\varepsilon^2/n)^2}
+    \le \frac{n}{2m(m-1)\varepsilon^4},
+  \]
+  当 $m\ge 16\sqrt{n}/\varepsilon^2$ 时该值严格小于 $1/3$。
+  \item \textbf{情形二（$\|p-U_n\|_{\mathrm{TV}}\ge\varepsilon$，故 $\gamma\ge 4\varepsilon^2/n$）}：均值与阈值之差满足 $\E[\widehat{C}]-\tau = \gamma-\frac{2\varepsilon^2}{n}\ge \frac{\gamma}{2}$。代入方差界得
+  \[
+    \frac{\Var(\widehat{C})}{(\gamma/2)^2}
+    \le \frac{8}{m(m-1)n\gamma^2} + \frac{8}{m(m-1)\gamma}
+      + \frac{16}{mn\gamma} + \frac{16}{m\sqrt{\gamma}}.
+  \]
+  将 $\gamma\ge 4\varepsilon^2/n$（以及 $n\ge 1, \varepsilon\le 1/2$）代入四项，依次受控于 $\frac{n}{2m(m-1)\varepsilon^4}$、$\frac{2n}{m(m-1)\varepsilon^2}$、$\frac{4}{m\varepsilon^2}$ 与 $\frac{8\sqrt{n}}{m\varepsilon}$；当 $m\ge 64\sqrt{n}/\varepsilon^2$ 时，四项之和严格小于 $1/3$，故误收概率 $\Prob[\widehat{C}\le\tau]\le 1/3$。
+\end{itemize}
+\end{proof}
+
+\begin{remark}[同一性检测归约与 $\Omega(\sqrt{n}/\varepsilon^2)$ 匹配下界]\label{rem:ch5-identity-lower}
+上述 $O(\sqrt{n}/\varepsilon^2)$ 样本界在常数因子内是最优的：取随机配对扰动族 $p_\sigma(2j-1)=\frac{1+2\varepsilon\sigma_j}{n}$、$p_\sigma(2j)=\frac{1-2\varepsilon\sigma_j}{n}$（$\sigma\in\{-1,1\}^{n/2}$ 均匀随机），在单次采样不发生碰撞的桶上混合分布与 $U_n$ 不可区分，利用卷六·第~19 章的 Le Cam 混合下界（$\chi^2$ 散度计算）可证任何均匀性检测器至少需要 $\Omega(\sqrt{n}/\varepsilon^2)$ 个样本。此外，对于给定已知参考分布 $q$ 的\term{同一性检测}（区分 $p=q$ 与 $\|p-q\|_{\mathrm{TV}}\ge\varepsilon$），可将质量大于 $1/n$ 的重元素分裂为若干等质量子桶（把总域扩充至至多 $2n$ 个桶使每个桶概率均不超过 $1/n$），再添入微小均匀混合即可在保持总变差距离的前提下归约为均匀性检测，因而同样具有紧致的 $\Theta(\sqrt{n}/\varepsilon^2)$ 样本复杂度。
+\end{remark}
 
 作为本章的主要应用之一，我们用第~5.2 节的噪声稳定性公式 $\Stab_{-1/3}(f)$ 完整证明社会选择理论中的 Arrow 不可能定理。
 

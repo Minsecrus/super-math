@@ -158,6 +158,29 @@
   用极大双边理想之交来定义根会得到不同的对象。设 $V$ 为可数无限维 $k$-向量空间，$R = \End_k(V)$。$R$ 在 $V$ 的非零向量上传递地作用，$V$ 是忠实的单 $R$-模，故 $J(R) = 0$。另一方面，有限秩算子全体 $F$ 是非零的真双边理想（$\id_V \notin F$），而每个非零双边理想都含全部秩一算子从而含 $F$。极大双边理想存在（定理~\ref{thm:ch4-zorn}(1)）且非零（因 $0 \subsetneq F \subsetneq R$），故都含 $F$，它们的交包含 $F \ne 0 = J(R)$。
 \end{remark}
 
+\subsection{非交换局部化：Ore 条件与 Goldie 定理}
+
+对交换整环，可无条件构造分式域 $\Frac(R)$（一般交换局部化见第~9.1 节）。在非交换环中，把形式分式 $a s^{-1}$ 与 $b t^{-1}$ 相乘或通分，需要能把“左分母”改写为“右分母”，这就引出 Ore 条件。
+
+\begin{definition}[右 Ore 条件与右分式环]\label{def:ch4-ore}
+  \idxtarget{idx:ch4-ore-condition}设 $R$ 为环，$S \subseteq R$ 为含 $1$ 且不含 $0$ 的乘法闭子集。称 $S$ 满足\textbf{右 Ore 条件}（right Ore condition），若对任意 $a \in R$、$s \in S$，存在 $b \in R$、$t \in S$ 使 $at = sb$；称 $S$ \textbf{右可逆约}，若 $sa = 0$（$s \in S$）蕴含存在 $t \in S$ 使 $at = 0$（当 $S$ 全由非零因子构成时自动满足）。满足这两条的 $S$ 称为\textbf{右分母集}（right denominator set）；此时存在满足泛性质的\textbf{右分式环}（right ring of fractions）$R S^{-1} = \{as^{-1} : a \in R,\ s \in S\}$，其中加法借公右分母 $s_1 t_1 = s_2 t_2$ 定义，乘法由 $(a_1 s_1^{-1})(a_2 s_2^{-1}) = (a_1 b)(s_2 t)^{-1}$（$a_2 t = s_1 b$）给出。
+\end{definition}
+
+\begin{proposition}[右 Noether 整环是右 Ore 整环]\label{prop:ch4-ore-domain}
+  无零因子的环 $R$（非交换整环）存在右分式除环 $Q(R) = R(R \setminus \{0\})^{-1}$，当且仅当 $R$ 满足右 Ore 条件（即对任意非零 $a, b \in R$ 有 $aR \cap bR \ne 0$）。每个右 Noether 整环都是右 Ore 整环。
+\end{proposition}
+\begin{proof}
+  第一句由定义~\ref{def:ch4-ore} 即得（无零因子自动保证右可逆约与嵌入 $R \into Q(R)$）。若 $R$ 右 Noether 且存在非零 $a, b$ 使 $aR \cap bR = 0$，则右理想之和 $\sum_{n \ge 0} a^n b R$ 是直和：若 $\sum_{k=m}^N a^k b r_k = 0$ 且 $r_m \ne 0$，消去左因子 $a^m$ 得 $b r_m = -a\sum_{k > m} a^{k-m-1} b r_k \in aR \cap bR = 0$，矛盾。于是无穷直和 $\bigoplus_{n \ge 0} a^n b R$ 产生右理想的严格升链，与右 Noether 性矛盾。
+\end{proof}
+
+自由代数 $k\langle x, y \rangle$ 不是 Ore 整环（$xR \cap yR = 0$），故没有形如 $as^{-1}$ 的分式除环。对含零因子的非交换环，刻画何时存在半单 Artin 经典右分式环 $Q(R) = RS^{-1}$（$S$ 为全体非零因子，即既非左零因子也非右零因子的正规元）的核心结论是 Goldie 定理。称环 $R$ 为\textbf{半素环}（semiprime ring），若双边理想 $I$ 满足 $I^2 = 0$ 必有 $I = 0$；称为\textbf{素环}（prime ring），若 $IJ = 0$ 蕴含 $I = 0$ 或 $J = 0$；称为\textbf{右 Goldie 环}（right Goldie ring），若 $R$ 对右零化子理想满足升链条件（ACC）且不含非零右理想的无穷直和（有限右一致维数）。右 Noether 环皆为右 Goldie 环。
+
+\begin{theorem}[Goldie 定理]\label{thm:ch4-goldie}
+  \idxtarget{idx:ch4-goldie}环 $R$ 具有半单 Artin 经典右分式环 $Q(R) \cong \prod_{i=1}^r M_{n_i}(D_i)$（见定理~\ref{thm:ch4-artin-wedderburn}），当且仅当 $R$ 是半素右 Goldie 环。进一步，$Q(R)$ 是单 Artin 环 $M_n(D)$，当且仅当 $R$ 是素右 Goldie 环。
+\end{theorem}
+
+特别地，每个素右 Noether 环（例如 Weyl 代数 $A_n(k)$ 及有限维李代数的泛包络代数 $U(\fg)$，第~15 章）皆可经典局部化为除环上的矩阵环 $M_n(D)$（无零因子情形即为分式除环 $D$）。
+
 % ============================================================================
 \section{半单环、中心单代数与箭图表示}\label{sec:ch4-semisimple}
 % ============================================================================
@@ -217,6 +240,27 @@
 \begin{example}[群代数与三个宇宙中的半单代数]\label{ex:ch4-semisimple-examples}
   (1) 当 $\Char k \nmid |G|$ 时群代数 $k[G]$ 半单（Maschke 定理，第~3.1 节）。$\C[S_3]$ 有平凡、符号与二维标准表示三个单模，故 $\C[S_3] \cong \C \times \C \times M_2(\C)$，$6 = 1 + 1 + 2^2$。 (2) 除环不必是基域：$\R[x]/(x^3 - 1) \cong \R \times \C$。 (3) 对 $f = \prod_i p_i^{e_i} \in k[x]$，由中国剩余定理 $k[x]/(f) \cong \prod_i k[x]/(p_i^{e_i})$，它半单当且仅当所有 $e_i = 1$（$e_i \ge 2$ 时出现非零幂零元，$J \ne 0$）；几何上这是有限个点组成的约化簇的坐标环。 (4) $n \ge 2$ 时 $T_n(k)$ 不半单，$T_n(k)/J(T_n(k)) \cong k^n$。
 \end{example}
+
+定理~\ref{thm:ch4-artin-wedderburn} 表明，$M_n(D)$ 与除环 $D$ 虽不同构（$n \ge 2$），但各自恰有一个单模且其模范畴等价。一般环之间模范畴的等价性由 Morita 理论刻画。
+
+\begin{definition}[Morita 等价与投射生成元]\label{def:ch4-morita}
+  \idxtarget{idx:ch4-morita-equivalence}称环 $R$ 与 $S$ \textbf{Morita 等价}（Morita equivalent，记作 $R \sim_M S$），若左模范畴等价：$R\text{-}\Mod \simeq S\text{-}\Mod$。左 $R$-模 $P$ 称为\textbf{投射生成元}（progenerator），若 $P$ 是有限生成投射模（第~5.2 节）且 ${}_R R$ 同构于某个 $P^{\oplus m}$ 的直和项（即 $P$ 生成 $R\text{-}\Mod$）。
+\end{definition}
+
+\begin{theorem}[Morita 等价定理]\label{thm:ch4-morita}
+  对环 $R, S$，以下条件等价：
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item $R$ 与 $S$ Morita 等价（$R\text{-}\Mod \simeq S\text{-}\Mod$）；
+    \item 存在 $R\text{-}\Mod$ 中的投射生成元 $P$ 使 $S \cong \End_R(P)\op$；
+    \item 存在双模 ${}_R P_S$ 与 ${}_S Q_R$ 使 $P \otimes_S Q \cong R$（作为 $(R, R)$-双模）且 $Q \otimes_R P \cong S$（作为 $(S, S)$-双模），此时 $Q \otimes_R -$ 与 $P \otimes_S -$ 互为拟逆等价。
+  \end{enumerate}
+  特别地，取 $P = R^n$ 立得对一切 $n \ge 1$ 皆有 $R \sim_M M_n(R)$。
+\end{theorem}
+\begin{proof}[证明要点]
+  (1) $\Rightarrow$ (2)：设 $F \colon S\text{-}\Mod \xrightarrow{\sim} R\text{-}\Mod$ 为范畴等价，令 $P = F({}_S S)$。由于“有限生成投射生成元”可完全用 $\Hom$ 保持余积、满射提升等范畴性质刻画，$P$ 继承 ${}_S S$ 的该性质；再由引理~\ref{lem:ch4-end-regular}(1) 得 $S \cong \End_S({}_S S)\op \cong \End_R(P)\op$。(2) $\Rightarrow$ (3)：由 $p \cdot s \coloneqq s(p)$ 将 $P$ 视为 $(R, S)$-双模 ${}_R P_S$，并令 $Q = \Hom_R(P, R)$，以 $(s \cdot f)(p) \coloneqq f(s(p))$ 与 $(f \cdot r)(p) \coloneqq f(p)r$ 赋予其 $(S, R)$-双模结构 ${}_S Q_R$；由求值映射与对偶基分别构造双模同构 $P \otimes_S Q \xrightarrow{\sim} R$（满射因 $P$ 是生成元）与 $Q \otimes_R P \xrightarrow{\sim} \End_R(P)\op \cong S$（因 $P$ 有限生成投射）。(3) $\Rightarrow$ (1) 由张量积结合律直接得到。
+\end{proof}
+
+Morita 等价保持中心（$Z(R) \cong \End(\id_{R\text{-}\Mod}) \cong Z(S)$，故两个交换环 Morita 等价当且仅当同构）、双边理想格、半单性、Noether/Artin 性、整体同调维数、代数 $K$-群（第~5.3 节）以及 Hochschild 上同调（第~6.2 节）。由定理~\ref{thm:ch4-morita}，单 Artin 环 $M_n(D)$ 总是 Morita 等价于除环 $D$。
 
 \subsection{中心单代数、四元数代数与 Brauer 群}
 
@@ -288,6 +332,25 @@
 \begin{remark}\label{rem:ch4-brauer-cohomology}
   对一般的域有 $\Br(k) \cong H^2(\Gal(k^{\mathrm{s}}/k), (k^{\mathrm{s}})^\times)$，$k^{\mathrm{s}}$ 为可分闭包；由此 $\Br(k)$ 总是挠群。这一描述使 Brauer 群成为类域论中的核心对象，例如 $\Br(\Q_p) \cong \Q/\Z$。
 \end{remark}
+
+定理~\ref{thm:ch4-brauer-special}(3) 中的 Frobenius 定理假定了乘法结合律。若放宽结合律而仅要求存在正定可乘范数，则恰好再多出一个 $8$ 维结构。对带对合 $x \mapsto \bar x$ 的实代数 $A$，\textbf{Cayley--Dickson 倍增构造}在 $A \oplus A$ 上定义乘法 $(a, b)(c, d) \coloneqq (ac - \bar d b, da + b\bar c)$ 与对合 $\overline{(a, b)} \coloneqq (\bar a, -b)$。从 $\R$ 出发逐次倍增得到 $\R \subset \C \subset \mathbb{H} \subset \mathbb{O}$，其中 $8$ 维代数 $\mathbb{O}$ 称为\textbf{八元数代数}（octonion algebra）。每倍增一次便失去一条代数律：$\C$ 失去全序，$\mathbb{H}$ 失去交换律，$\mathbb{O}$ 失去结合律但仍为\textbf{交错代数}（任意两元生成结合子代数，满足 $x(xy) = x^2 y$ 与 $(yx)x = yx^2$），其正定范数 $N(x) = x\bar x$ 仍满足 $N(xy) = N(x)N(y)$（对应第~1.2 节 $3$-重 Pfister 型的八平方恒等式）；再次倍增得到的 $16$ 维十六元数则出现零因子。
+
+\begin{theorem}[Hurwitz 1, 2, 4, 8 定理]\label{thm:ch4-hurwitz}
+  \idxtarget{idx:ch4-hurwitz-octonions}若有限维含幺实代数 $A$（不必结合）配备正定二次范数 $N$ 满足 $N(xy) = N(x)N(y)$（\textbf{赋范可除代数}，normed division algebra），则 $A$ 同构于 $\R, \C, \mathbb{H}, \mathbb{O}$ 之一，其维数必为 $1, 2, 4, 8$。
+\end{theorem}
+\begin{proof}[证明要点]
+  设 $n = \dim_\R A \ge 2$，令 $V = 1^\perp$（$\dim V = n - 1$）。由 $N(xy) = N(x)N(y)$ 极化可知，对纯虚元 $v \in V$，左乘算子 $L_v \in \End_\R(A)$ 满足 $L_v^* = -L_v$ 且 $L_v^2 = -N(v)\id_A$。由 Clifford 代数的泛性质（第~1.3 节定义~\ref{def:ch1-clifford}），$A$ 成为 $\Cliff_{n-1} = \Cliff(\R^{n-1}, -\|v\|^2)$ 的 $n$ 维实表示。由 $\Cliff_{n-1}$ 的结构分类（周期 $8$），其最小非零实表示维数随 $n$ 呈指数增长（$n > 8$ 时恒严格大于 $n$），迫使 $n \in \{1, 2, 4, 8\}$；逐维验证乘法表即得 $\R, \C, \mathbb{H}, \mathbb{O}$。
+\end{proof}
+
+若连可乘范数也去掉，仅要求有限维实可除代数，Adams 借代数拓扑中的 Hopf 不变量为 $1$ 问题仍证明维数只能是 $1, 2, 4, 8$（对应可平行化球面 $S^0, S^1, S^3, S^7$，见卷四·第~10 章）。
+
+在另一方向上，将域上的中心单代数（定理~\ref{thm:ch4-csa-properties}(2)）推广到任意交换环 $R$ 上，便得到 Azumaya 代数。
+
+\begin{definition}[Azumaya 代数与交换环的 Brauer 群]\label{def:ch4-azumaya}
+  \idxtarget{idx:ch4-azumaya-algebra}设 $R$ 为交换环。$R$-代数 $A$ 称为 \textbf{Azumaya 代数}（Azumaya algebra），若：(1) $A$ 是有限生成、投射且忠实的 $R$-模；(2) 典范 $R$-代数同态 $\Phi \colon A \otimes_R A\op \to \End_R(A)$，$a \otimes b \mapsto (x \mapsto axb)$，为同构。
+\end{definition}
+
+等价地，有限生成投射 $R$-模上的代数 $A$ 是 Azumaya 代数，当且仅当对 $R$ 的每个极大理想 $\fm$，纤维 $A \otimes_R (R/\fm)$ 是剩余域 $R/\fm$ 上的中心单代数（亦等价于存在忠实平坦 étale 覆盖 $R \to S$ 使 $A \otimes_R S \cong \End_S(P)$）。特别地，对任意有限生成忠实投射 $R$-模 $P$，$\End_R(P)$ 都是 Azumaya 代数。将 Azumaya 代数按等价关系 $A \sim B \iff A \otimes_R \End_R(P) \cong B \otimes_R \End_R(Q)$（本质即 $R$-线性 Morita 等价）分类，在张量积下构成交换环的 \textbf{Brauer 群} $\Br(R)$（逆元为 $[A\op]$），它推广了域的 Brauer 群，并在概形上推广为嵌入 étale 上同调群 $H^2_{\et}(X, \Gm)$ 的几何 Brauer 群。
 
 \subsection{路代数、箭图表示与 Krull--Schmidt 定理}
 
@@ -437,6 +500,40 @@ $e_i$ 是两两正交的幂等元，$1 = \sum_i e_i$；$kQ$ 有限维当且仅�
 \begin{pitfall}[不可分解不等于单；有限型的失效由 Tits 型度量]
   (1) 表示 $k \xrightarrow{1} k$ 不可分解，却不是单的：它含子表示 $S(2)$，商为 $S(1)$，而这一扩张不可裂。障碍由 $\Ext^1(S(1), S(2))$ 度量，由命题~\ref{prop:ch4-euler-form} 其维数为 $-\langle e_1, e_2 \rangle = 1$。 (2) 一个顶点一个环的箭图的表示就是一个线性算子，不可分解表示是 Jordan 块 $J_m(\lambda)$，有无穷多个，此时 $q(x) = x^2 - x^2 = 0$。Kronecker 箭图（两个箭头 $1 \rightrightarrows 2$）的 Tits 型为 $(x_1 - x_2)^2$，$\delta = (1, 1)$ 满足 $q(\delta) = 0$；两映射为 $\lambda, \mu$ 的表示 $k \rightrightarrows k$ 按 $[\lambda : \mu] \in \PP^1(k)$ 给出一族两两不同构的不可分解表示（习题~4.4）。在这种 $q = 0$ 的方向上 $\dim \Ext^1(V, V) = \dim \End(V) - q(\underline{\dim}\, V) \ge 1$，表示可以连续形变。 (3) Krull--Schmidt 定理依赖于有限长度（自同态环为局部环）。在 Dedekind 整环 $R = \Z[\sqrt{-5}]$ 上取非主理想 $\fp = (2, 1 + \sqrt{-5})$，由 Steinitz 同构 $\fp \oplus \fp \cong R \oplus \fp^2$ 与 $\fp^2 = (2) \cong R$ 得 $\fp \oplus \fp \cong R \oplus R$，而 $\fp \not\cong R$，且整环的非零理想作为模不可分解（两个非零理想 $I, J$ 满足 $IJ \subseteq I \cap J \ne 0$）。失效由类群 $\Cl(R) \cong \Z/2$ 度量（第~11 章）。
 \end{pitfall}
+
+\subsection{丛代数、箭图突变与 Laurent 现象}
+
+定理~\ref{thm:ch4-gabriel} 中 ADE 型 Dynkin 图的有限表示型分类在现代组合代数中有一处深刻回响：Fomin 与 Zelevinsky 引入的\textbf{丛代数}（cluster algebra）将箭图的局域变形与有理函数域中的双有理变换结合起来，在全正性、Grassmann 流形坐标环与曲面 Teichm\"uller 理论中普遍出现。
+
+\begin{definition}[箭图突变与丛代数]\label{def:ch4-cluster}
+  \idxtarget{idx:ch4-cluster-algebra}设 $Q$ 为无自环且无 $2$-圈（即不存在 $i \rightleftarrows j$）的有限箭图，顶点集 $Q_0 = \{1, \dots, n\}$。在顶点 $k \in Q_0$ 处的\textbf{箭图突变}（quiver mutation）$\mu_k(Q)$ 按三步构造：(1) 对每条过 $k$ 的长为 $2$ 的路 $i \to k \to j$，添加一条新箭头 $i \to j$；(2) 将所有与 $k$ 相连的箭头反向；(3) 删去步骤 (1) 产生的一组极大 $2$-圈集合。显然 $\mu_k(\mu_k(Q)) = Q$。
+
+  取有理函数域 $\mathcal{F} = \Q(x_1, \dots, x_n)$，称对 $(Q, \mathbf{x})$（$\mathbf{x} = (x_1, \dots, x_n)$）为初始\textbf{种子}（seed）。在顶点 $k$ 处的\textbf{种子突变}将 $(Q, \mathbf{x})$ 变为 $(\mu_k(Q), \mathbf{x}')$，其中 $x'_i = x_i$（$i \ne k$），$x'_k$ 由\textbf{交换关系}（exchange relation）
+  \[
+    x_k x'_k = \prod_{\alpha \colon i \to k} x_i + \prod_{\beta \colon k \to j} x_j
+  \]
+  唯一决定（空乘积取 $1$）。对全部顶点反复施行突变所生成的变量组 $\mathbf{x}'$ 称为\textbf{丛}（cluster），其中出现的全部有理函数称为\textbf{丛变量}（cluster variable）；全体丛变量在 $\mathcal{F}$ 中生成的 $\Z$-子代数 $\mathcal{A}(Q)$ 称为 $Q$ 的\textbf{丛代数}。
+\end{definition}
+
+\begin{example}[$A_2$ 丛代数的五周期性]\label{ex:ch4-cluster-a2}
+  对 $A_2$ 箭图 $1 \to 2$ 与初始丛 $(x_1, x_2)$，交替执行突变 $\mu_1, \mu_2, \mu_1, \mu_2, \mu_1$ 依次得到新的丛变量
+  \[
+    x_3 = \frac{1 + x_2}{x_1}, \qquad
+    x_4 = \frac{1 + x_1 + x_2}{x_1 x_2}, \qquad
+    x_5 = \frac{1 + x_1}{x_2},
+  \]
+  下一步突变给出 $x_6 = (1 + x_5)/x_4 = x_1$，回到初始变量，形成五周期。全部丛变量恰有 $5 = 2 + 3$ 个（$2$ 个初始变量加 $A_2$ 的 $3$ 个正根），且每个有理函数的分母都恰好约简为 $x_1, x_2$ 的单项式。
+\end{example}
+
+\begin{theorem}[Laurent 现象与有限型丛代数分类]\label{thm:ch4-cluster-fz}
+  设 $\mathcal{A}(Q)$ 为无自环、无 $2$-圈箭图 $Q$ 定义的丛代数。
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item（\textbf{Laurent 现象}，Laurent phenomenon）对任一固定丛 $(x_1, \dots, x_n)$，$\mathcal{A}(Q)$ 的每个丛变量均落入 Laurent 多项式环 $\Z[x_1^{\pm 1}, \dots, x_n^{\pm 1}]$ 中（且其展开系数皆为非负整数）。
+    \item（\textbf{有限型分类}）$\mathcal{A}(Q)$ 仅有有限多个丛变量，当且仅当 $Q$ 经有限次箭图突变等价于某个单边 ADE 型 Dynkin 图的定向。此时丛变量总数恰为 $n + |\Phi^+|$，与\textbf{几乎正根}集合 $\Phi_{\ge -1} \coloneqq \Phi^+ \cup \{-e_1, \dots, -e_n\}$ 一一对应。
+  \end{enumerate}
+\end{theorem}
+
+在几何实现中，Grassmann 流形 $\Gr(2, n + 3)$ 的齐次坐标环是 $A_n$ 型丛代数（带冻结变量），其丛对应正 $(n+3)$ 边形的三角剖分，箭图突变对应对角线翻转，而交换关系恰为 Pl\"ucker 坐标的 Ptolemy 恒等式；从箭图表示一侧，通过丛范畴可将丛变量与无自扩张刚性不可分解对象一一对应，从而把定理~\ref{thm:ch4-gabriel} 的正根双射自然延拓为几乎正根双射。
 
 % ============================================================================
 \section{格论与 Stone 对偶}\label{sec:ch4-lattices}
@@ -721,10 +818,10 @@ print("isoclasses with dim (1,2,1):", parts((1, 2, 1), roots))
 
 \begin{masterbox}[分类不变量账本与跨章贯通]
   \begin{itemize}[leftmargin=1.6em]
-    \item \textbf{因子分解}：整环是 UFD 当且仅当每个非零非单位可分解且不可约元都是素元（ACCP 保证可分解）；对 Dedekind 整环，UFD、PID 与 $\Cl(R) = 0$ 三者等价，唯一分解的失效由类群度量（第~11 章）。
-    \item \textbf{半单环}：同构类由多重集 $\{(n_i, D_i)\}$ 完全分类；代数闭域上的有限维半单代数由多重集 $\{d_i\}$ 分类，$\dim A = \sum_i d_i^2$。对群代数即 $|G| = \sum_i (\dim V_i)^2$（第~3.1 节）。
-    \item \textbf{中心单代数}：$A \cong M_n(D)$ 由 $n$ 与 $[A] \in \Br(k)$ 完全决定；$\Br(\C) = \Br(\F_q) = 0$，$\Br(\R) \cong \Z/2$ 由 $[\mathbb{H}]$ 生成。
-    \item \textbf{箭图表示}：由 Krull--Schmidt 定理，有限维表示由不可分解直和项的重数决定；Dynkin 箭图的不可分解表示由正根标记，维数向量为 $d$ 的表示同构类对应于 $d$ 的正根分拆。同一组 ADE 图与正根也分类单边型复单李代数（第~14.3 节）。
+    \item \textbf{因子分解与非交换局部化}：整环是 UFD 当且仅当每个非零非单位可分解且不可约元都是素元；对 Dedekind 整环，UFD、PID 与 $\Cl(R) = 0$ 三者等价（第~11 章）。非交换环的右分式环由右 Ore 条件控制，半素右 Goldie 环的经典右分式环恰为半单 Artin 环（Goldie 定理）。
+    \item \textbf{半单环与 Morita 等价}：半单环的同构类由多重集 $\{(n_i, D_i)\}$ 完全分类；Morita 等价由投射生成元的自同态环刻画（$R \sim_M M_n(R)$），保持中心、理想格、同调维数与 $K$-群。代数闭域上的有限维半单代数对应第~3.1 节的 $|G| = \sum_i (\dim V_i)^2$。
+    \item \textbf{中心单代数、赋范可除代数与 Azumaya 代数}：$A \cong M_n(D)$ 由 $n$ 与 $[A] \in \Br(k)$ 决定；$\Br(\C) = \Br(\F_q) = 0$，$\Br(\R) \cong \Z/2$ 由 $[\mathbb{H}]$ 生成；放宽结合律的实赋范可除代数仅限于 $1, 2, 4, 8$ 维的 $\R, \C, \mathbb{H}, \mathbb{O}$（Hurwitz 定理）；交换环上的推广为 Azumaya 代数与 $\Br(R)$。
+    \item \textbf{箭图表示与丛代数}：由 Krull--Schmidt 定理，有限维表示由不可分解直和项的重数决定；Dynkin 箭图的不可分解表示由正根标记（Gabriel 定理），而箭图突变生成的丛代数满足 Laurent 现象，其有限型同样由 ADE 型 Dynkin 图（与几乎正根）分类，与第~14.3 节单边型复单李代数呼应。
     \item \textbf{格与对偶}：有限分配格与有限偏序集经 $L \mapsto \mathcal{J}(L)$ 一一对应；布尔代数与 Stone 空间反等价。后者与 Gelfand 对偶（卷二·第~13 章）、$\Spec$ 对偶（第~12.1 节）同属“代数即空间上的函数”型的范畴反等价（卷一·第~3 章）。
   \end{itemize}
 \end{masterbox}

@@ -211,25 +211,71 @@ $$
 
 特别地，对 ${\mathfrak{sl}}_n\subseteq{\mathfrak{gl}}_n$，抽象 Jordan 分解与矩阵的 Jordan 分解一致（$\operatorname{tr} x_n=0$ 保证 $x_s\in{\mathfrak{sl}}_n$）。需注意：$x=\left(\begin{smallmatrix}a&1\\0&-a\end{smallmatrix}\right)$（$a\neq0$）有两个互异特征值，故 $x_s=x$、$x_n=0$，严格上三角部分并不是幂零部分。对非半单的线性李代数，矩阵 Jordan 分解的两部分可能不在 ${\mathfrak{g}}$ 中：${\mathfrak{g}}={\mathbb{C}} x\subseteq{\mathfrak{gl}}_2$，$x=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$，两部分 $I$ 与 $E_{12}$ 都不在 ${\mathfrak{g}}$ 中。
 
+### 14.2.5 李代数上同调与 Whitehead 引理
+
+注 14.18 的导子障碍与第 14.1 节 Levi 分解的扩张障碍均统一于李代数上同调。
+
+> [!NOTE] 定义 14.23（Chevalley–Eilenberg 复形与李代数上同调）
+> 设 ${\mathfrak{g}}$ 为域 $k$ 上的李代数，$M$ 为 ${\mathfrak{g}}$-模。**Chevalley–Eilenberg 复形**（Chevalley–Eilenberg complex）$C^\bullet({\mathfrak{g}}, M)$ 的第 $p$ 项为 $C^p({\mathfrak{g}}, M) \coloneqq \operatorname{Hom}_k\bigl(\bigwedge^p {\mathfrak{g}}, M\bigr)$（即 ${\mathfrak{g}}^p \to M$ 的交错多重线性映射空间），上边缘算子 $d \colon C^p({\mathfrak{g}}, M) \to C^{p+1}({\mathfrak{g}}, M)$ 定义为
+>
+> $$
+> \begin{aligned}
+>       (df)(x_0, \dots, x_p) &= \sum_{i=0}^p (-1)^i x_i \cdot f(x_0, \dots, \widehat{x_i}, \dots, x_p) \\
+>       &\quad + \sum_{0 \le i < j \le p} (-1)^{i+j} f\bigl([x_i, x_j],\, x_0, \\
+>       &\qquad\qquad \dots, \widehat{x_i}, \dots, \widehat{x_j}, \dots, x_p\bigr).
+>     \end{aligned}
+> $$
+>
+>   复形满足 $d^2 = 0$，其上同调 $H^p({\mathfrak{g}}, M) \coloneqq H^p(C^\bullet({\mathfrak{g}}, M))$ 称为 ${\mathfrak{g}}$ 取值于 $M$ 的**李代数上同调**（Lie algebra cohomology）。
+
+验证 $d^2 = 0$ 可用 Cartan 魔术公式：对 $x \in {\mathfrak{g}}$，定义缩并 $(\iota_x f)(x_1, \dots, x_{p-1}) \coloneqq f(x, x_1, \dots, x_{p-1})$ 与李导数作用
+
+$$
+\begin{aligned}
+    (L_x f)(x_1, \dots, x_p) &\coloneqq x \cdot f(x_1, \dots, x_p) \\
+    &\quad - \sum_{j=1}^p f(x_1, \dots, [x, x_j], \dots, x_p).
+  \end{aligned}
+$$
+
+直接展开即得 $L_x = d\iota_x + \iota_x d$、$[L_x, L_y] = L_{[x, y]}$ 与 $[L_x, \iota_y] = \iota_{[x, y]}$，且 $L_x d = d L_x$（对次数归纳：由 $\iota_x d^2 = (L_x - d\iota_x)d = d^2 \iota_x$ 及零次情形 $(d^2 m)(x, y) = x(ym) - y(xm) - [x, y]m = 0$ 推出 $d^2 = 0$）。从同调代数角度，$H^p({\mathfrak{g}}, M) \cong \operatorname{Ext}^p_{U({\mathfrak{g}})}(k, M)$（对应 Chevalley–Eilenberg 自由分解 $U({\mathfrak{g}}) \otimes_k \bigwedge^\bullet {\mathfrak{g}} \to k$，见第 15.2 节与第 17.2 节）。低次上同调具有直接代数意义：
+
+- $H^0({\mathfrak{g}}, M) = M^{\mathfrak{g}}$ 为不变元子空间；
+- $H^1({\mathfrak{g}}, M) = \operatorname{Der}({\mathfrak{g}}, M)/\mathrm{InnDer}({\mathfrak{g}}, M)$，分类模扩张（注 14.18）；
+- $H^2({\mathfrak{g}}, M)$ 分类以阿贝尔理想 $M$ 为核的李代数扩张 $0 \to M \to \widetilde{\mathfrak{g}} \to {\mathfrak{g}} \to 0$ 的等价类（$2$-上闭链 $\omega \in C^2({\mathfrak{g}}, M)$ 在 ${\mathfrak{g}} \oplus M$ 上定义括号 $[(x, m), (y, n)] = ([x, y],\, xn - ym + \omega(x, y))$，上闭链条件恰为 Jacobi 恒等式）；特别地，$H^2({\mathfrak{g}}, k)$ 分类 ${\mathfrak{g}}$ 的**中心扩张**（central extension）。
+
+> [!IMPORTANT] 定理 14.24（Whitehead 第一与第二引理）
+> 设 ${\mathfrak{g}}$ 为特征 $0$ 域上的有限维半单李代数，$M$ 为有限维 ${\mathfrak{g}}$-模。
+>
+> 1. 若 $M$ 不可约且非平凡，则对一切 $p \ge 0$ 有 $H^p({\mathfrak{g}}, M) = 0$。
+> 2. （**Whitehead 第一引理**）$H^1({\mathfrak{g}}, M) = 0$；
+> 3. （**Whitehead 第二引理**）$H^2({\mathfrak{g}}, M) = 0$。
+
+**证明.** (1) 设 $\rho \colon {\mathfrak{g}} \to {\mathfrak{gl}}(M)$ 为非平凡不可约表示。由定理 14.16，$\operatorname{ker}\rho$ 是理想直和项，写 ${\mathfrak{g}} = \overline{\mathfrak{g}} \oplus \operatorname{ker}\rho$，其中 $\overline{\mathfrak{g}} \neq 0$ 半单且忠实作用于 $M$。取 $\overline{\mathfrak{g}}$ 上关于迹型 $\beta_M$ 的 Casimir 元 $c_M \in Z(U(\overline{\mathfrak{g}})) \subseteq Z(U({\mathfrak{g}}))$（命题 14.20）。作为 $U({\mathfrak{g}})$ 的中心元，$c_M$ 经第一变元 $k$ 或第二变元 $M$ 在 $H^p({\mathfrak{g}}, M) \cong \operatorname{Ext}^p_{U({\mathfrak{g}})}(k, M)$ 上诱导同一作用（第 5.3 节）。在平凡模 $k$ 上 $c_M$ 作用为零；在不可约模 $M$ 上，由 Schur 引理与命题 14.20，$c_M$ 作用为非零纯量 $\dim\overline{\mathfrak{g}}/\dim M$。故 $H^p({\mathfrak{g}}, M) = 0$。
+
+  (2)(3) 由 Weyl 完全可约定理，$M$ 分解为平凡模与非平凡不可约模的直和。结合 (1)，只需证 $H^1({\mathfrak{g}}, k) = H^2({\mathfrak{g}}, k) = 0$。因 $d$ 与 ${\mathfrak{g}}$-作用 $L_x$ 交换，$C^\bullet({\mathfrak{g}}, k)$ 按 Weyl 定理分解为同型子复形直和 $C^\bullet({\mathfrak{g}}, k)^{\mathfrak{g}} \oplus \bigoplus_{\tau \neq k} C^\bullet({\mathfrak{g}}, k)_\tau$。对任一非平凡不可约类型 $\tau$，取 ${\mathfrak{g}}/\operatorname{ker}\rho_\tau$ 的迹型 Casimir $c_\tau = \sum_a u_a v_a$，则 $L_{c_\tau} = \sum_a L_{u_a}L_{v_a} = d h + h d$（$h = \sum_a \iota_{u_a}L_{v_a}$）在复形上零伦，同时在 $C^\bullet({\mathfrak{g}}, k)_\tau$ 上作用为非零纯量，故 $H^\bullet(C^\bullet({\mathfrak{g}}, k)_\tau) = 0$。于是 $H^p({\mathfrak{g}}, k) \cong H^p(C^\bullet({\mathfrak{g}}, k)^{\mathfrak{g}})$。
+  当 $p = 1$ 时，$C^1({\mathfrak{g}}, k)^{\mathfrak{g}} = ({\mathfrak{g}}/[{\mathfrak{g}}, {\mathfrak{g}}])^* = 0$（定理 14.16(3)），故 $H^1({\mathfrak{g}}, k) = 0$。当 $p = 2$ 时，设 $f \in C^2({\mathfrak{g}}, k)^{\mathfrak{g}}$，则由 $L_x f = 0$ 与交错性得 $f([x, y], z) = -f(y, [x, z]) = f([x, z], y)$，同时 $L_y f = 0$ 给出 $f([x, y], z) = -f([y, z], x)$；轮换三次得 $f([x, y], z) = f([x, z], y) = -f([z, x], y) = -f([z, y], x) = f([y, z], x) = -f([x, y], z)$，在特征 $0$ 下迫使 $f([x, y], z) = 0$。由 $[{\mathfrak{g}}, {\mathfrak{g}}] = {\mathfrak{g}}$ 得 $f = 0$，即 $C^2({\mathfrak{g}}, k)^{\mathfrak{g}} = 0$，故 $H^2({\mathfrak{g}}, k) = 0$。 $\blacksquare$
+
+注意 $p = 3$ 时 $H^3({\mathfrak{g}}, k)$ 对非零半单李代数不为零：Cartan 三形式 $\omega(x, y, z) \coloneqq K([x, y], z) \in C^3({\mathfrak{g}}, k)^{\mathfrak{g}}$ 满足 $d\omega = 0$ 且非零（对应紧单李群的 $H^3(K, {\mathbb{R}}) \neq 0$，例如 $H^3(\mathrm{SU}(2), {\mathbb{R}}) = H^3(S^3, {\mathbb{R}}) \cong {\mathbb{R}}$）。Whitehead 第一与第二引理分别给出 Weyl 完全可约定理与 Levi 分解的完整上同调解释。
+
 ## 14.3 根系与 Dynkin 图分类
 
 本节 ${\mathfrak{g}}$ 为复半单李代数，$K$ 为其 Killing 型。
 
 ### 14.3.1 Cartan 子代数、${\mathfrak{sl}}_2$-三元组与根空间分解
 
-> [!NOTE] 定义 14.23（环面子代数与 Cartan 子代数）
+> [!NOTE] 定义 14.25（环面子代数与 Cartan 子代数）
 > 由半单元（$\operatorname{ad} x$ 可对角化的 $x$）组成的子代数称为**环面子代数**（toral subalgebra）；极大环面子代数称为 **Cartan 子代数**（Cartan subalgebra）。
 
 若 ${\mathfrak{g}}\neq0$，它含非零半单元：否则由定理 14.22 每个 $\operatorname{ad} x$ 幂零，由 Engel 定理 ${\mathfrak{g}}$ 幂零，与半单矛盾。环面子代数 ${\mathfrak{h}}$ 必交换：若 $x\in{\mathfrak{h}}$ 使 $\operatorname{ad}_{\mathfrak{h}} x\neq0$，因 $\operatorname{ad}_{\mathfrak{h}} x$ 可对角化，有 $y\in{\mathfrak{h}}$ 使 $[x,y]=cy$，$c\neq0$；则 $(\operatorname{ad} y)x=-cy\neq0$ 而 $(\operatorname{ad} y)^2x=0$，与 $\operatorname{ad} y$ 可对角化矛盾。对一般李代数，Cartan 子代数定义为自正规化的幂零子代数；对复半单李代数两种定义一致，且任意两个 Cartan 子代数在 $\operatorname{Aut}({\mathfrak{g}})$ 下共轭（Chevalley 共轭定理，证明从略），因而下述根系与 ${\mathfrak{h}}$ 的选取无关。
 
-> [!IMPORTANT] 定理 14.24（根空间分解）
+> [!IMPORTANT] 定理 14.26（根空间分解）
 > 设 ${\mathfrak{h}}$ 为 Cartan 子代数。对 $\alpha\in{\mathfrak{h}}^*$ 令 ${\mathfrak{g}}_\alpha=\{x\mid[t,x]=\alpha(t)x,\ \forall t\in{\mathfrak{h}}\}$，$\Phi=\{\alpha\neq0\mid{\mathfrak{g}}_\alpha\neq0\}$（其元素称为**根**，root）。则 (1) ${\mathfrak{g}}={\mathfrak{g}}_0\oplus\bigoplus_{\alpha\in\Phi}{\mathfrak{g}}_\alpha$；(2) $[{\mathfrak{g}}_\alpha,{\mathfrak{g}}_\beta]\subseteq{\mathfrak{g}}_{\alpha+\beta}$；(3) 当 $\alpha+\beta\neq0$ 时 $K({\mathfrak{g}}_\alpha,{\mathfrak{g}}_\beta)=0$，$K$ 在 ${\mathfrak{g}}_0$ 上非退化，并给出 ${\mathfrak{g}}_\alpha$ 与 ${\mathfrak{g}}_{-\alpha}$ 的非退化配对；(4) ${\mathfrak{g}}_0={\mathfrak{h}}$，特别地 $K|_{\mathfrak{h}}$ 非退化。
 
 **证明.** (1) $\operatorname{ad}{\mathfrak{h}}$ 是交换的可对角化算子族，可同时对角化。(2) 由 Jacobi 恒等式。(3) 对 $x\in{\mathfrak{g}}_\alpha$、$y\in{\mathfrak{g}}_\beta$、$t\in{\mathfrak{h}}$，$\alpha(t)K(x,y)=K([t,x],y)=-\beta(t)K(x,y)$；其余由 $K$ 非退化。(4) 记 $\mathfrak{c}={\mathfrak{g}}_0=\{x\mid[x,{\mathfrak{h}}]=0\}\supseteq{\mathfrak{h}}$。(a) 若 $x\in\mathfrak{c}$，由定理 14.22 有 $x_s,x_n\in\mathfrak{c}$。(b) $\mathfrak{c}$ 中的半单元属于 ${\mathfrak{h}}$：若 $x\in\mathfrak{c}$ 半单，则 ${\mathfrak{h}}+{\mathbb{C}} x$ 由互相交换的半单元张成，是环面子代数，由极大性 $x\in{\mathfrak{h}}$。(c) 于是对 $x\in\mathfrak{c}$，$\operatorname{ad}_{\mathfrak{c}}x=\operatorname{ad}_{\mathfrak{c}}x_n$ 幂零，由 Engel 定理 $\mathfrak{c}$ 幂零。(d) 对 $\operatorname{ad}\colon\mathfrak{c}\to{\mathfrak{gl}}({\mathfrak{g}})$ 用 Lie 定理，$\operatorname{ad}[\mathfrak{c},\mathfrak{c}]$ 严格上三角，故 $K([\mathfrak{c},\mathfrak{c}],\mathfrak{c})=0$，由 (3) 得 $[\mathfrak{c},\mathfrak{c}]=0$。(e) 若 $x\in\mathfrak{c}$ 使 $\operatorname{ad} x$ 幂零，则对 $y\in\mathfrak{c}$，$\operatorname{ad} x\,\operatorname{ad} y$ 是两个交换算子之积且其一幂零，故 $K(x,y)=0$，由 (3) 得 $x=0$。综合 (a)(b)(e)，$\mathfrak{c}$ 中每个 $x$ 满足 $x_n=0$，$x=x_s\in{\mathfrak{h}}$。 $\blacksquare$
 
 由 $K|_{\mathfrak{h}}$ 非退化，对 $\alpha\in{\mathfrak{h}}^*$ 有唯一 $t_\alpha\in{\mathfrak{h}}$ 使 $K(t_\alpha,t)=\alpha(t)$；令 $(\alpha,\beta)=K(t_\alpha,t_\beta)$。为研究根，需要 ${\mathfrak{sl}}_2$ 表示的以下事实（完整分类见第 15.2 节）。
 
-> [!IMPORTANT] 引理 14.25（${\mathfrak{sl}}_2$ 的有限维表示）
+> [!IMPORTANT] 引理 14.27（${\mathfrak{sl}}_2$ 的有限维表示）
 > 设 $V$ 是 ${\mathfrak{sl}}_2$ 的有限维表示。(1) $h$ 在 $V$ 上可对角化，特征值为整数；记 $V_m$ 为 $m$-特征空间，则 $eV_m\subseteq V_{m+2}$，$fV_m\subseteq V_{m-2}$。(2) 不可约表示 $V(n)$ 有基 $v_0,\dots,v_n$ 使 $hv_j=(n-2j)v_j$，$fv_j=(j+1)v_{j+1}$，$ev_j=(n-j+1)v_{j-1}$（$v_{-1}=v_{n+1}=0$），其权 $n,n-2,\dots,-n$ 无间断且各重数为 $1$；$e\colon V(n)_m\to V(n)_{m+2}$ 在 $m<n$ 时单射。$V(n)$ 可实现为 ${\mathbb{C}}[x,y]$ 的 $n$ 次齐次分量。(3) $V$ 的不可约直和项中，最高权为偶数的个数是 $\dim V_0$，为奇数的个数是 $\dim V_1$。
 
 **证明.** 由 Weyl 定理只需考虑不可约 $V$。由 $[h,e]=2e$ 得 $he=e(h+2)$，故 $e$ 把 $h$ 的 $\lambda$-特征向量映为 $(\lambda+2)$-特征向量或零。取 $h$ 的特征值 $\lambda$ 使 $\lambda+2$ 不是特征值，取特征向量 $v_0$，则 $ev_0=0$。令 $v_j=f^jv_0/j!$。归纳计算得 $hv_j=(\lambda-2j)v_j$，$fv_j=(j+1)v_{j+1}$，以及
@@ -240,57 +286,57 @@ $$
 
   非零的 $v_j$ 属于不同特征值，线性无关；取最小的 $n$ 使 $v_{n+1}=0$，则 $0=ev_{n+1}=(\lambda-n)v_n$，故 $\lambda=n$。$\mathrm{span}(v_0,\dots,v_n)$ 稳定，等于 $V$。这给出 (1)(2)；在 ${\mathbb{C}}[x,y]_n$ 中取 $v_j=\binom nj x^{n-j}y^j$ 即为实现。(3) 每个 $V(n)$ 恰在 $n$ 为偶数时贡献 $\dim V_0$ 一维，在 $n$ 为奇数时贡献 $\dim V_1$ 一维。 $\blacksquare$
 
-> [!IMPORTANT] 定理 14.26（根的基本性质）
+> [!IMPORTANT] 定理 14.28（根的基本性质）
 > (1) $\Phi$ 张成 ${\mathfrak{h}}^*$，且 $\alpha\in\Phi\Rightarrow-\alpha\in\Phi$；对 $x\in{\mathfrak{g}}_\alpha$、$y\in{\mathfrak{g}}_{-\alpha}$ 有 $[x,y]=K(x,y)t_\alpha$。(2) $(\alpha,\alpha)\neq0$；令 $h_\alpha=2t_\alpha/(\alpha,\alpha)$，对任意 $0\neq e_\alpha\in{\mathfrak{g}}_\alpha$ 存在 $f_\alpha\in{\mathfrak{g}}_{-\alpha}$ 使 $(e_\alpha,h_\alpha,f_\alpha)$ 满足 (14.1)，称为 **${\mathfrak{sl}}_2$-三元组**（$\mathfrak{sl}_2$-triple），张成子代数 $\mathfrak{s}_\alpha\cong{\mathfrak{sl}}_2$。(3) $\dim{\mathfrak{g}}_\alpha=1$，且 $c\alpha\in\Phi$（$c\in{\mathbb{C}}$）当且仅当 $c=\pm1$。(4) 对 $\alpha,\beta\in\Phi$，$\beta(h_\alpha)=2(\beta,\alpha)/(\alpha,\alpha)\in{\mathbb{Z}}$，且 $\beta-\beta(h_\alpha)\alpha\in\Phi$。(5) 若 $\beta\neq\pm\alpha$，则 $\{k\in{\mathbb{Z}}\mid\beta+k\alpha\in\Phi\}$ 是区间 $[-r,q]$，$r-q=\beta(h_\alpha)$；若 $\alpha+\beta\in\Phi$，则 $[{\mathfrak{g}}_\alpha,{\mathfrak{g}}_\beta]={\mathfrak{g}}_{\alpha+\beta}$。(6) $(\alpha,\beta)\in{\mathbb{Q}}$；$\Phi$ 的实张成 $E$ 满足 $\dim_{\mathbb{R}} E=\dim_{\mathbb{C}}{\mathfrak{h}}$，且 $(\cdot,\cdot)$ 在 $E$ 上正定。
 
 **证明.** (1) 若 $t\in{\mathfrak{h}}$ 被一切根零化，则 $\operatorname{ad} t=0$，$t\in\mathfrak{z}({\mathfrak{g}})=0$。若 $-\alpha\notin\Phi$，则 $K({\mathfrak{g}}_\alpha,{\mathfrak{g}})=0$，矛盾。$[x,y]\in{\mathfrak{g}}_0={\mathfrak{h}}$，且对 $t\in{\mathfrak{h}}$，$K(t,[x,y])=K([t,x],y)=\alpha(t)K(x,y)=K(t,K(x,y)t_\alpha)$。
 
   (2) 若 $(\alpha,\alpha)=\alpha(t_\alpha)=0$，取 $x\in{\mathfrak{g}}_\alpha$、$y\in{\mathfrak{g}}_{-\alpha}$ 使 $K(x,y)=1$，则 $[x,y]=t_\alpha$，$[t_\alpha,x]=[t_\alpha,y]=0$，$\mathrm{span}(x,y,t_\alpha)$ 可解。由 Lie 定理，$\operatorname{ad} t_\alpha=[\operatorname{ad} x,\operatorname{ad} y]$ 在某基下严格上三角，幂零；但 $t_\alpha\in{\mathfrak{h}}$ 半单，故 $\operatorname{ad} t_\alpha=0$，$t_\alpha=0$，矛盾。取 $f_\alpha$ 使 $K(e_\alpha,f_\alpha)=2/(\alpha,\alpha)$，则 $[e_\alpha,f_\alpha]=h_\alpha$，而 $\alpha(h_\alpha)=2$ 给出其余两式。
 
-  (3) 令 $M={\mathfrak{h}}\oplus\bigoplus_{c\neq0,\,c\alpha\in\Phi}{\mathfrak{g}}_{c\alpha}$，它是 $\mathfrak{s}_\alpha$-子模，$h_\alpha$ 在 ${\mathfrak{g}}_{c\alpha}$ 上作用为 $2c$，在 ${\mathfrak{h}}$ 上为零；由引理 14.25，$2c\in{\mathbb{Z}}$。$\operatorname{ker}\alpha\subseteq{\mathfrak{h}}$ 被 $\mathfrak{s}_\alpha$ 零化，于是 $\operatorname{ker}\alpha\oplus\mathfrak{s}_\alpha$ 是子模，它已含零权空间 $M_0={\mathfrak{h}}$。由 Weyl 定理写 $M=(\operatorname{ker}\alpha\oplus\mathfrak{s}_\alpha)\oplus M'$，则 $M'_0=0$，故 $M'$ 无偶最高权的直和项，$M'_2=M'_4=0$。因此 ${\mathfrak{g}}_\alpha=M_2={\mathbb{C}} e_\alpha$，${\mathfrak{g}}_{2\alpha}=M_4=0$。同理 $\alpha/2$ 不是根（否则 $\alpha=2\cdot\frac\alpha2$ 不是根），$M'_1={\mathfrak{g}}_{\alpha/2}=0$，$M'$ 也无奇最高权的直和项，$M'=0$。
+  (3) 令 $M={\mathfrak{h}}\oplus\bigoplus_{c\neq0,\,c\alpha\in\Phi}{\mathfrak{g}}_{c\alpha}$，它是 $\mathfrak{s}_\alpha$-子模，$h_\alpha$ 在 ${\mathfrak{g}}_{c\alpha}$ 上作用为 $2c$，在 ${\mathfrak{h}}$ 上为零；由引理 14.27，$2c\in{\mathbb{Z}}$。$\operatorname{ker}\alpha\subseteq{\mathfrak{h}}$ 被 $\mathfrak{s}_\alpha$ 零化，于是 $\operatorname{ker}\alpha\oplus\mathfrak{s}_\alpha$ 是子模，它已含零权空间 $M_0={\mathfrak{h}}$。由 Weyl 定理写 $M=(\operatorname{ker}\alpha\oplus\mathfrak{s}_\alpha)\oplus M'$，则 $M'_0=0$，故 $M'$ 无偶最高权的直和项，$M'_2=M'_4=0$。因此 ${\mathfrak{g}}_\alpha=M_2={\mathbb{C}} e_\alpha$，${\mathfrak{g}}_{2\alpha}=M_4=0$。同理 $\alpha/2$ 不是根（否则 $\alpha=2\cdot\frac\alpha2$ 不是根），$M'_1={\mathfrak{g}}_{\alpha/2}=0$，$M'$ 也无奇最高权的直和项，$M'=0$。
 
-  (4)(5) $\beta=\pm\alpha$ 时显然。设 $\beta\neq\pm\alpha$，由 (3) 诸 $\beta+k\alpha$ 均不为 $0$ 或 $\pm\alpha$，$N=\bigoplus_{k\in{\mathbb{Z}}}{\mathfrak{g}}_{\beta+k\alpha}$ 是 $\mathfrak{s}_\alpha$-子模，$h_\alpha$ 在 ${\mathfrak{g}}_{\beta+k\alpha}$ 上作用为 $\beta(h_\alpha)+2k$，故 $\beta(h_\alpha)\in{\mathbb{Z}}$。$N$ 的各权空间至多一维且权的奇偶性相同，由引理 14.25(3)，$N$ 不可约，权构成无间断的链 $\beta(h_\alpha)+2q,\dots,\beta(h_\alpha)-2r$，且关于 $0$ 对称，即 $\beta(h_\alpha)=r-q$。于是 $s_\alpha\beta\coloneqq\beta-\beta(h_\alpha)\alpha=\beta+(q-r)\alpha$ 在链中。$\operatorname{ad} e_\alpha$ 在非最高权上单射，故 $\alpha+\beta\in\Phi$ 时 $[{\mathfrak{g}}_\alpha,{\mathfrak{g}}_\beta]={\mathfrak{g}}_{\alpha+\beta}$。
+  (4)(5) $\beta=\pm\alpha$ 时显然。设 $\beta\neq\pm\alpha$，由 (3) 诸 $\beta+k\alpha$ 均不为 $0$ 或 $\pm\alpha$，$N=\bigoplus_{k\in{\mathbb{Z}}}{\mathfrak{g}}_{\beta+k\alpha}$ 是 $\mathfrak{s}_\alpha$-子模，$h_\alpha$ 在 ${\mathfrak{g}}_{\beta+k\alpha}$ 上作用为 $\beta(h_\alpha)+2k$，故 $\beta(h_\alpha)\in{\mathbb{Z}}$。$N$ 的各权空间至多一维且权的奇偶性相同，由引理 14.27(3)，$N$ 不可约，权构成无间断的链 $\beta(h_\alpha)+2q,\dots,\beta(h_\alpha)-2r$，且关于 $0$ 对称，即 $\beta(h_\alpha)=r-q$。于是 $s_\alpha\beta\coloneqq\beta-\beta(h_\alpha)\alpha=\beta+(q-r)\alpha$ 在链中。$\operatorname{ad} e_\alpha$ 在非最高权上单射，故 $\alpha+\beta\in\Phi$ 时 $[{\mathfrak{g}}_\alpha,{\mathfrak{g}}_\beta]={\mathfrak{g}}_{\alpha+\beta}$。
 
   (6) 取根 $\alpha_1,\dots,\alpha_l$ 构成 ${\mathfrak{h}}^*$ 的基。对 $\beta=\sum c_i\alpha_i\in\Phi$，方程组 $2(\beta,\alpha_j)/(\alpha_j,\alpha_j)=\sum_ic_i\,2(\alpha_i,\alpha_j)/(\alpha_j,\alpha_j)$ 的系数为整数且矩阵可逆，故 $c_i\in{\mathbb{Q}}$；于是 $\Phi$ 的实张成 $E$ 以 $\alpha_1,\dots,\alpha_l$ 为基，$\dim_{\mathbb{R}} E=l$。又 $(\beta,\beta)=\operatorname{Tr}\bigl((\operatorname{ad} t_\beta)^2\bigr)=\sum_{\gamma\in\Phi}(\gamma,\beta)^2$，两边除以 $(\beta,\beta)^2$ 得 $1/(\beta,\beta)=\sum_\gamma\bigl((\gamma,\beta)/(\beta,\beta)\bigr)^2\in{\mathbb{Q}}$，于是 $(\gamma,\beta)\in{\mathbb{Q}}$。对 $\lambda$ 属于 $\Phi$ 的实张成 $E$，$(\lambda,\lambda)=\sum_\gamma(\gamma,\lambda)^2\ge0$，等号成立时 $\lambda$ 与一切根正交，从而 $\lambda=0$。 $\blacksquare$
 
-#### 例 14.27（经典李代数的根系）
+#### 例 14.29（经典李代数的根系）
 
   ${\mathfrak{g}}={\mathfrak{sl}}_n$，${\mathfrak{h}}$ 为迹零对角矩阵：它由半单元组成，且其中特征值互异的元素的中心化子就是对角矩阵，故 ${\mathfrak{h}}$ 极大。由 $[t,E_{ij}]=(t_i-t_j)E_{ij}$，$\Phi=\{\varepsilon_i-\varepsilon_j\mid i\neq j\}$，共 $n(n-1)$ 个根；$\alpha=\varepsilon_i-\varepsilon_j$ 的三元组为 $(E_{ij},E_{ii}-E_{jj},E_{ji})$。由 $K=2n\operatorname{tr}(xy)$，$(\cdot,\cdot)$ 与标准内积成比例。类似地，对 ${\mathfrak{so}}_{2n},{\mathfrak{sp}}_{2n}$ 分别取 $J=\left(\begin{smallmatrix}0&I_n\\I_n&0\end{smallmatrix}\right)$ 与 $J=\left(\begin{smallmatrix}0&I_n\\-I_n&0\end{smallmatrix}\right)$，对 ${\mathfrak{so}}_{2n+1}$ 在前者之外再添一个对角元 $1$，则 $\mathrm{diag}(t_1,\dots,t_n,-t_1,\dots,-t_n)$（${\mathfrak{so}}_{2n+1}$ 时末尾再添 $0$）构成 Cartan 子代数。${\mathfrak{so}}_{2n+1},{\mathfrak{sp}}_{2n},{\mathfrak{so}}_{2n}$ 的根集分别为 $\{\pm\varepsilon_i\pm\varepsilon_j\ (i<j),\ \pm\varepsilon_i\}$、$\{\pm\varepsilon_i\pm\varepsilon_j\ (i<j),\ \pm2\varepsilon_i\}$、$\{\pm\varepsilon_i\pm\varepsilon_j\ (i<j)\}$，即 $B_n,C_n,D_n$ 型；维数校验 $\dim{\mathfrak{g}}=n+|\Phi|$：$n+2n^2=n(2n+1)$，$n+2n(n-1)=n(2n-1)$。
 
 ### 14.3.2 抽象根系、Weyl 群与 Cartan 矩阵
 
-> [!NOTE] 定义 14.28（根系与 Weyl 群）
+> [!NOTE] 定义 14.30（根系与 Weyl 群）
 > 设 $E$ 为有限维实内积空间，对 $\alpha\neq0$ 记 $\alpha^\vee=2\alpha/(\alpha,\alpha)$，$\langle\lambda,\alpha^\vee\rangle=(\lambda,\alpha^\vee)$，$s_\alpha(\lambda)=\lambda-\langle\lambda,\alpha^\vee\rangle\alpha$（关于 $\alpha^\perp$ 的反射）。有限子集 $\Phi\subseteq E$ 称为（约化）**根系**（root system），若：(R1) $0\notin\Phi$ 且 $\Phi$ 张成 $E$；(R2) ${\mathbb{R}}\alpha\cap\Phi=\{\pm\alpha\}$；(R3) $s_\alpha(\Phi)=\Phi$；(R4) $\langle\beta,\alpha^\vee\rangle\in{\mathbb{Z}}$。$\dim E$ 称为秩。由 $s_\alpha$ 生成的群 $W\subseteq\mathrm{O}(E)$ 称为 **Weyl 群**（Weyl group）；它忠实地置换有限集 $\Phi$，故有限。
 
-由定理 14.26，复半单李代数的根集 $\Phi\subseteq E$ 是根系，且 $\langle\beta,\alpha^\vee\rangle=\beta(h_\alpha)$，余根对应 $h_\alpha$。例如 ${\mathfrak{sl}}_n$ 的 Weyl 群由对换 $s_{\varepsilon_i-\varepsilon_j}=(i\,j)$ 生成，即 $S_n$。
+由定理 14.28，复半单李代数的根集 $\Phi\subseteq E$ 是根系，且 $\langle\beta,\alpha^\vee\rangle=\beta(h_\alpha)$，余根对应 $h_\alpha$。例如 ${\mathfrak{sl}}_n$ 的 Weyl 群由对换 $s_{\varepsilon_i-\varepsilon_j}=(i\,j)$ 生成，即 $S_n$。
 
-> [!IMPORTANT] 命题 14.29（两根的相对位置）
+> [!IMPORTANT] 命题 14.31（两根的相对位置）
 > 设 $\alpha,\beta\in\Phi$，$\beta\neq\pm\alpha$，夹角为 $\theta$。则 $\langle\alpha,\beta^\vee\rangle\langle\beta,\alpha^\vee\rangle=4\cos^2\theta\in\{0,1,2,3\}$；当乘积为 $1,2,3$ 时，长度平方之比为 $1,2,3$，夹角为 $\pi/3,\pi/4,\pi/6$（内积为正）或 $2\pi/3,3\pi/4,5\pi/6$（内积为负）。若 $(\alpha,\beta)>0$ 则 $\alpha-\beta\in\Phi$；若 $(\alpha,\beta)<0$ 则 $\alpha+\beta\in\Phi$。
 
 **证明.** 乘积等于 $4(\alpha,\beta)^2/((\alpha,\alpha)(\beta,\beta))=4\cos^2\theta$，是 $[0,4)$ 中的整数（$=4$ 意味着平行）。两因子同号，乘积 $\le3$ 时其一为 $\pm1$，比值 $\langle\alpha,\beta^\vee\rangle/\langle\beta,\alpha^\vee\rangle=(\alpha,\alpha)/(\beta,\beta)$ 给出长度比。若 $(\alpha,\beta)>0$，不妨 $\langle\alpha,\beta^\vee\rangle=1$，则 $s_\beta\alpha=\alpha-\beta\in\Phi$；另一情形 $s_\alpha\beta=\beta-\alpha\in\Phi$。以 $-\beta$ 代 $\beta$ 得后一断言。 $\blacksquare$
 
-> [!IMPORTANT] 引理 14.30（根串）
+> [!IMPORTANT] 引理 14.32（根串）
 > 设 $\alpha,\beta\in\Phi$，$\beta\neq\pm\alpha$。则 $\{k\in{\mathbb{Z}}\mid\beta+k\alpha\in\Phi\}$ 是区间 $[-r,q]$，且 $r-q=\langle\beta,\alpha^\vee\rangle$。
 
-**证明.** 若链中断，存在 $p<s$ 使 $\beta+p\alpha,\beta+s\alpha\in\Phi$ 而 $\beta+(p+1)\alpha,\beta+(s-1)\alpha\notin\Phi$。由命题 14.29，$(\alpha,\beta+p\alpha)\ge0$，$(\alpha,\beta+s\alpha)\le0$，相减得 $(s-p)(\alpha,\alpha)\le0$，矛盾。$s_\alpha$ 把链反向：$s_\alpha(\beta+q\alpha)=\beta-(\langle\beta,\alpha^\vee\rangle+q)\alpha$ 是链的另一端 $\beta-r\alpha$。 $\blacksquare$
+**证明.** 若链中断，存在 $p<s$ 使 $\beta+p\alpha,\beta+s\alpha\in\Phi$ 而 $\beta+(p+1)\alpha,\beta+(s-1)\alpha\notin\Phi$。由命题 14.31，$(\alpha,\beta+p\alpha)\ge0$，$(\alpha,\beta+s\alpha)\le0$，相减得 $(s-p)(\alpha,\alpha)\le0$，矛盾。$s_\alpha$ 把链反向：$s_\alpha(\beta+q\alpha)=\beta-(\langle\beta,\alpha^\vee\rangle+q)\alpha$ 是链的另一端 $\beta-r\alpha$。 $\blacksquare$
 
-> [!IMPORTANT] 定理 14.31（单根）
+> [!IMPORTANT] 定理 14.33（单根）
 > 取 $t\in E$ 使 $(t,\alpha)\neq0$ 对一切根成立，令 $\Phi^+=\{\alpha\mid(t,\alpha)>0\}$（**正根**，positive root），$\Delta$ 为不能写成两个正根之和的正根（**单根**，simple root）。则：(1) $\Phi^+$ 中每个根是 $\Delta$ 的非负整系数组合，$\Phi=\Phi^+\sqcup(-\Phi^+)$；(2) 不同单根内积 $\le0$；(3) $\Delta$ 是 $E$ 的基，记 $\Delta=\{\alpha_1,\dots,\alpha_r\}$；(4) 单反射 $s_i=s_{\alpha_i}$ 置换 $\Phi^+\setminus\{\alpha_i\}$；(5) 每个非单的正根 $\gamma$ 有某个 $j$ 使 $\gamma-\alpha_j\in\Phi^+$；(6) $W$ 由 $s_1,\dots,s_r$ 生成，且 $\Phi=W\Delta$。
 
 **证明.** (1) 对 $(t,\alpha)$ 归纳：非单的正根 $\alpha=\beta+\gamma$，$\beta,\gamma\in\Phi^+$ 的 $(t,\cdot)$ 值更小。(2) 若 $(\alpha,\beta)>0$，则 $\alpha-\beta\in\Phi$，它为正则 $\alpha=\beta+(\alpha-\beta)$ 非单，为负则 $\beta$ 非单。(3) 由 (1) 张成 $E$。若有非平凡关系，写成 $\sum_{i\in I}c_i\alpha_i=\sum_{j\in J}c_j\alpha_j\eqqcolon v$，$I\cap J=\emptyset$，一切 $c_i,c_j>0$，不妨 $I\neq\emptyset$。由 (2)，$(v,v)=\sum_{i\in I,\,j\in J}c_ic_j(\alpha_i,\alpha_j)\le0$，故 $v=0$；但 $(t,v)=\sum_{i\in I}c_i(t,\alpha_i)>0$，矛盾。(4) $\beta\in\Phi^+\setminus\{\alpha_i\}$ 在某个 $j\neq i$ 处系数为正（由 (R2)），$s_i\beta=\beta-\langle\beta,\alpha_i^\vee\rangle\alpha_i$ 保持该系数，故仍为正且 $\neq\alpha_i$。(5) $0<(\gamma,\gamma)=\sum_jk_j(\gamma,\alpha_j)$ 给出某个 $(\gamma,\alpha_j)>0$，故 $\gamma-\alpha_j\in\Phi$，其在另一单根处系数为正，故为正根。(6) 令 $W'=\langle s_1,\dots,s_r\rangle$。对正根 $\gamma\notin\Delta$ 按高度 $\sum k_j$ 归纳：取 (5) 中的 $j$，$\langle\gamma,\alpha_j^\vee\rangle>0$，$s_j\gamma$ 是更低的正根，故 $\gamma\in W'\Delta$；又 $-\alpha_i=s_i\alpha_i$，于是 $\Phi=W'\Delta$。对 $\beta=w\alpha_i$（$w\in W'$），$s_\beta=ws_iw^{-1}\in W'$，故 $W=W'$。 $\blacksquare$
 
-> [!NOTE] 定义 14.32（Cartan 矩阵与 Dynkin 图）
+> [!NOTE] 定义 14.34（Cartan 矩阵与 Dynkin 图）
 > 根系 $\Phi$ 关于单根 $\Delta=\{\alpha_1,\dots,\alpha_r\}$ 的 **Cartan 矩阵**（Cartan matrix）为 $A=(a_{ij})$，$a_{ij}=\langle\alpha_i,\alpha_j^\vee\rangle=2(\alpha_i,\alpha_j)/(\alpha_j,\alpha_j)$。于是 $a_{ii}=2$，$i\neq j$ 时 $a_{ij}\in\{0,-1,-2,-3\}$、$a_{ij}=0\Leftrightarrow a_{ji}=0$，且 $(a_{ij}(\alpha_j,\alpha_j))$ 对称正定。**Dynkin 图**（Dynkin diagram）以 $1,\dots,r$ 为顶点，$i,j$ 之间连 $a_{ij}a_{ji}$ 条边，两根不等长时在边上加箭头指向短根。
 
-Cartan 矩阵在同时重排行列的意义下与 $\Delta$ 的选取无关（不同正根系由 $W$ 共轭，见定理 14.38(4)），并且决定根系：若 $\Phi,\Phi'$ 有相同的 Cartan 矩阵，则 $\alpha_i\mapsto\alpha_i'$ 延拓的线性同构满足 $s_i(\alpha_j)=\alpha_j-a_{ji}\alpha_i\mapsto s_i'(\alpha_j')$，于是把 $W$ 映到 $W'$，把 $\Phi=W\Delta$ 映到 $\Phi'$。$\Phi$ 不可约（不能分成两个互相正交的非空子集）当且仅当 Dynkin 图连通。
+Cartan 矩阵在同时重排行列的意义下与 $\Delta$ 的选取无关（不同正根系由 $W$ 共轭，见定理 14.40(4)），并且决定根系：若 $\Phi,\Phi'$ 有相同的 Cartan 矩阵，则 $\alpha_i\mapsto\alpha_i'$ 延拓的线性同构满足 $s_i(\alpha_j)=\alpha_j-a_{ji}\alpha_i\mapsto s_i'(\alpha_j')$，于是把 $W$ 映到 $W'$，把 $\Phi=W\Delta$ 映到 $\Phi'$。$\Phi$ 不可约（不能分成两个互相正交的非空子集）当且仅当 Dynkin 图连通。
 
-#### 例 14.33（秩 $2$ 根系与二次整数环）
+#### 例 14.35（秩 $2$ 根系与二次整数环）
 
   在 ${\mathbb{C}}\cong{\mathbb{R}}^2$ 上取内积 $(z,w)=\operatorname{Re}(z\bar w)$。$A_2$：$\Delta=\{1,\omega\}$，$\Phi^+=\{1,\omega,1+\omega\}$，$\Phi={\mathbb{Z}}[\omega]^\times$，$A=\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)$。$B_2$：$\alpha_1=1-i$（长），$\alpha_2=i$（短），$\Phi^+=\{i,\,1-i,\,1,\,1+i\}$，$(\alpha_1,\alpha_2)=-1$，$A=\left(\begin{smallmatrix}2&-2\\-1&2\end{smallmatrix}\right)$。$G_2$：$\alpha_1=1$（短），$\alpha_2=\omega-1$（长，$|\alpha_2|^2=3$），$(\alpha_1,\alpha_2)=-\tfrac32$，$A=\left(\begin{smallmatrix}2&-1\\-3&2\end{smallmatrix}\right)$；短正根为 $\alpha_1=1$、$\alpha_1+\alpha_2=\omega$、$2\alpha_1+\alpha_2=1+\omega$，长正根为 $\alpha_2=\omega-1$、$3\alpha_1+\alpha_2=\omega+2$、$3\alpha_1+2\alpha_2=2\omega+1=\sqrt{-3}$。它们的 Weyl 群依次是 $6,8,12$ 阶二面体群。
 
 ### 14.3.3 Dynkin 图的分类与 Serre 定理
 
-> [!IMPORTANT] 定理 14.34（Dynkin 图分类）
+> [!IMPORTANT] 定理 14.36（Dynkin 图分类）
 > 不可约根系的 Dynkin 图恰为下表所列：$A_n\ (n\ge1)$、$B_n\ (n\ge2)$、$C_n\ (n\ge3)$、$D_n\ (n\ge4)$、$E_6,E_7,E_8,F_4,G_2$，彼此不同构，且每一个都由某个根系实现。
 
 | 型 | Dynkin 图 | $\|\Phi^+\|$ | $\dim{\mathfrak{g}}$ | $\|W\|$ |
@@ -305,11 +351,11 @@ Cartan 矩阵在同时重排行列的意义下与 $\Delta$ 的选取无关（不
 | $F_4$ | \tikz[baseline=-0.6ex,x=3mm,y=3mm]{\draw (0,0)–(1,0) (2,0)–(3,0); \draw[double distance=1.3pt] (1,0)–(2,0); \draw (1.38,0.24)–(1.62,0)–(1.38,-0.24); \foreach \i in {0,...,3} \fill (\i,0) circle (0.9pt);} | $24$ | $52$ | $1\,152$ |
 | $G_2$ | \tikz[baseline=-0.6ex,x=3mm,y=3mm]{\draw (0,0)–(1,0) (0,0.18)–(1,0.18) (0,-0.18)–(1,-0.18); \draw (0.62,0.34)–(0.38,0)–(0.62,-0.34); \foreach \i in {0,1} \fill (\i,0) circle (0.9pt);} | $6$ | $14$ | $12$ |
 
-**证明要点.** 令 $e_i=\alpha_i/|\alpha_i|$，则 $\{e_i\}$ 线性无关，$(e_i,e_j)\le0$，$4(e_i,e_j)^2=a_{ij}a_{ji}\in\{0,1,2,3\}$；满足这三条的单位向量组称为**容许组**（admissible set），其图以 $4(e_i,e_j)^2$ 条边连接 $e_i,e_j$。容许组的子组仍容许。(i) 由 $0<(\sum e_i,\sum e_i)=n+2\sum_{i<j}(e_i,e_j)$ 且相连时 $2(e_i,e_j)\le-1$，$n$ 个向量的容许组中相连的对数 $<n$；而 $k$ 个顶点的圈有 $k$ 对相连，故图中无圈。(ii) 设 $e$ 的邻点为 $\eta_1,\dots,\eta_k$（两两正交），在 $\mathrm{span}(e,\eta_1,\dots,\eta_k)$ 中补单位向量 $\eta_0\perp\eta_i$，则 $1=\sum_{i\ge0}(e,\eta_i)^2$ 且 $(e,\eta_0)\neq0$，故 $\sum_{i\ge1}4(e,\eta_i)^2<4$：每个顶点至多 $3$ 条边，含三重边的连通图只有 $G_2$。(iii) 单边链 $e_1,\dots,e_k$ 可收缩为 $e'=\sum e_i$，$(e',e')=k-(k-1)=1$，所得仍为容许组；由此不能有两个分叉点、两条双边或分叉点与双边并存（收缩后出现 $4$ 条边的顶点）。(iv) 双边链 $u_1-\cdots-u_p=v_q-\cdots-v_1$：令 $\varepsilon=\sum iu_i$、$\eta=\sum jv_j$，则 $(\varepsilon,\varepsilon)=p(p+1)/2$，$(\eta,\eta)=q(q+1)/2$，$(\varepsilon,\eta)^2=p^2q^2/2$，严格 Cauchy–Schwarz 给出 $(p-1)(q-1)<2$，即 $B_n/C_n$ 或 $F_4$。(v) 分叉图的三臂（含中心）长为 $p,q,r$：同法得 $\frac1p+\frac1q+\frac1r>1$，解为 $(2,2,r)$（$D_n$）与 $(2,3,3),(2,3,4),(2,3,5)$（$E_6,E_7,E_8$）。箭头只在 $B_n$ 与 $C_n$ 间产生区别。存在性：$A$–$D$ 由例 14.27 实现；$E_8=D_8\cup\{\tfrac12(\pm1,\dots,\pm1)\text{（偶数个负号）}\}\subseteq{\mathbb{R}}^8$，$E_7,E_6$ 为其子根系；$F_4=B_4\cup\{\tfrac12(\pm1,\pm1,\pm1,\pm1)\}$；$G_2$ 见例 14.33。 $\blacksquare$
+**证明要点.** 令 $e_i=\alpha_i/|\alpha_i|$，则 $\{e_i\}$ 线性无关，$(e_i,e_j)\le0$，$4(e_i,e_j)^2=a_{ij}a_{ji}\in\{0,1,2,3\}$；满足这三条的单位向量组称为**容许组**（admissible set），其图以 $4(e_i,e_j)^2$ 条边连接 $e_i,e_j$。容许组的子组仍容许。(i) 由 $0<(\sum e_i,\sum e_i)=n+2\sum_{i<j}(e_i,e_j)$ 且相连时 $2(e_i,e_j)\le-1$，$n$ 个向量的容许组中相连的对数 $<n$；而 $k$ 个顶点的圈有 $k$ 对相连，故图中无圈。(ii) 设 $e$ 的邻点为 $\eta_1,\dots,\eta_k$（两两正交），在 $\mathrm{span}(e,\eta_1,\dots,\eta_k)$ 中补单位向量 $\eta_0\perp\eta_i$，则 $1=\sum_{i\ge0}(e,\eta_i)^2$ 且 $(e,\eta_0)\neq0$，故 $\sum_{i\ge1}4(e,\eta_i)^2<4$：每个顶点至多 $3$ 条边，含三重边的连通图只有 $G_2$。(iii) 单边链 $e_1,\dots,e_k$ 可收缩为 $e'=\sum e_i$，$(e',e')=k-(k-1)=1$，所得仍为容许组；由此不能有两个分叉点、两条双边或分叉点与双边并存（收缩后出现 $4$ 条边的顶点）。(iv) 双边链 $u_1-\cdots-u_p=v_q-\cdots-v_1$：令 $\varepsilon=\sum iu_i$、$\eta=\sum jv_j$，则 $(\varepsilon,\varepsilon)=p(p+1)/2$，$(\eta,\eta)=q(q+1)/2$，$(\varepsilon,\eta)^2=p^2q^2/2$，严格 Cauchy–Schwarz 给出 $(p-1)(q-1)<2$，即 $B_n/C_n$ 或 $F_4$。(v) 分叉图的三臂（含中心）长为 $p,q,r$：同法得 $\frac1p+\frac1q+\frac1r>1$，解为 $(2,2,r)$（$D_n$）与 $(2,3,3),(2,3,4),(2,3,5)$（$E_6,E_7,E_8$）。箭头只在 $B_n$ 与 $C_n$ 间产生区别。存在性：$A$–$D$ 由例 14.29 实现；$E_8=D_8\cup\{\tfrac12(\pm1,\dots,\pm1)\text{（偶数个负号）}\}\subseteq{\mathbb{R}}^8$，$E_7,E_6$ 为其子根系；$F_4=B_4\cup\{\tfrac12(\pm1,\pm1,\pm1,\pm1)\}$；$G_2$ 见例 14.35。 $\blacksquare$
 
 另一种组织方式是排除“仿射图”：在单边情形，$\tilde A_n$（$n+1$ 个点的圈）、$\tilde D_n$、$\tilde E_6,\tilde E_7,\tilde E_8$ 的二次型 $q(x)=\sum x_i^2-\sum_{\text{边}}x_ix_j$ 有正的零向量（如 $\tilde D_4$ 中心取 $2$、四个端点取 $1$），因此不能作为 Dynkin 图的子图（习题 14.5）。第 4.2 节 Gabriel 定理用 Tits 二次型的正定性判定 ADE 型箭图，用到的是同一组计算。
 
-> [!IMPORTANT] 定理 14.35（Serre 关系与存在唯一性）
+> [!IMPORTANT] 定理 14.37（Serre 关系与存在唯一性）
 > 设 ${\mathfrak{g}}$ 半单，${\mathfrak{h}},\Delta,A$ 如上，取 $e_i\in{\mathfrak{g}}_{\alpha_i}$、$f_i\in{\mathfrak{g}}_{-\alpha_i}$ 使 $(e_i,h_i,f_i)$ 为 ${\mathfrak{sl}}_2$-三元组，$h_i=h_{\alpha_i}$。则 $e_i,f_i,h_i$ 生成 ${\mathfrak{g}}$，且满足
 >
 > $$
@@ -321,23 +367,23 @@ Cartan 矩阵在同时重排行列的意义下与 $\Delta$ 的选取无关（不
 >
 >   反之（Serre 定理），对任一根系的 Cartan 矩阵 $A$，由上述生成元与关系定义的李代数 ${\mathfrak{g}}(A)$ 是有限维半单李代数，以 $\mathrm{span}(h_i)$ 为 Cartan 子代数，根系为 $\Phi$。因此复半单李代数的同构类与根系的同构类、亦即 Dynkin 图一一对应，单李代数对应连通图。
 
-**证明要点.** 前三组关系来自 $\alpha_j(h_i)=\langle\alpha_j,\alpha_i^\vee\rangle=a_{ji}$ 与 $\alpha_i-\alpha_j\notin\Phi$。Serre 关系：$\alpha_j$ 处的 $\alpha_i$-根串有 $r=0$，由引理 14.30，$q=-a_{ji}$，故 $\alpha_j+(1-a_{ji})\alpha_i\notin\Phi$。生成性：对正根按高度归纳并用定理 14.31(5) 与定理 14.26(5)。存在性：先取不含 Serre 关系的李代数 $\tilde{\mathfrak{g}}$，证明其正、负部分是由 $e_i$、$f_i$ 生成的自由李代数（在 $f_i$ 生成的张量代数与 $U({\mathfrak{h}})$ 的张量积上构造 $\tilde{\mathfrak{g}}$ 的表示）；Serre 关系生成的理想只位于正负部分；商 ${\mathfrak{g}}(A)$ 中 $\operatorname{ad} e_i,\operatorname{ad} f_i$ 局部幂零，于是权集在 $W$ 下不变，非零权空间的权只能是根或 $0$，得有限维；连通性给出单性。唯一性：复半单李代数 ${\mathfrak{g}}$ 由上述 $e_i,f_i,h_i$ 生成且满足这些关系，故是 ${\mathfrak{g}}(A)$ 的商；两者维数都等于 $r+|\Phi|$，从而同构。 $\blacksquare$
+**证明要点.** 前三组关系来自 $\alpha_j(h_i)=\langle\alpha_j,\alpha_i^\vee\rangle=a_{ji}$ 与 $\alpha_i-\alpha_j\notin\Phi$。Serre 关系：$\alpha_j$ 处的 $\alpha_i$-根串有 $r=0$，由引理 14.32，$q=-a_{ji}$，故 $\alpha_j+(1-a_{ji})\alpha_i\notin\Phi$。生成性：对正根按高度归纳并用定理 14.33(5) 与定理 14.28(5)。存在性：先取不含 Serre 关系的李代数 $\tilde{\mathfrak{g}}$，证明其正、负部分是由 $e_i$、$f_i$ 生成的自由李代数（在 $f_i$ 生成的张量代数与 $U({\mathfrak{h}})$ 的张量积上构造 $\tilde{\mathfrak{g}}$ 的表示）；Serre 关系生成的理想只位于正负部分；商 ${\mathfrak{g}}(A)$ 中 $\operatorname{ad} e_i,\operatorname{ad} f_i$ 局部幂零，于是权集在 $W$ 下不变，非零权空间的权只能是根或 $0$，得有限维；连通性给出单性。唯一性：复半单李代数 ${\mathfrak{g}}$ 由上述 $e_i,f_i,h_i$ 生成且满足这些关系，故是 ${\mathfrak{g}}(A)$ 的商；两者维数都等于 $r+|\Phi|$，从而同构。 $\blacksquare$
 
 例如 ${\mathfrak{sl}}_3$ 中 $e_1=E_{12}$、$e_2=E_{23}$、$h_1=E_{11}-E_{22}$、$h_2=E_{22}-E_{33}$：$[e_1,e_2]=E_{13}\neq0$，而 $[e_1,[e_1,e_2]]=[E_{12},E_{13}]=0$，与 $1-a_{21}=2$ 吻合。复半单李代数的紧实形式及相应紧李群（如 $\mathfrak{su}(n)$ 与 $\mathrm{SU}(n)$、${\mathfrak{so}}(n)$ 与 $\mathrm{Spin}(n)$）留待第 15 章与卷四·第 15–16 章。
 
 ### 14.3.4 Coxeter 群、长度函数与交换条件
 
-> [!NOTE] 定义 14.36（Coxeter 系）
+> [!NOTE] 定义 14.38（Coxeter 系）
 > 设 $S$ 为有限集，$m\colon S\times S\to\{1,2,3,\dots\}\cup\{\infty\}$ 满足 $m(s,s)=1$，$m(s,t)=m(t,s)\ge2$（$s\neq t$）。由群展示（第 2.3 节）$W=\langle S\mid(st)^{m(s,t)}=1,\ m(s,t)<\infty\rangle$ 定义的 $(W,S)$ 称为 **Coxeter 系**（Coxeter system），$W$ 称为 **Coxeter 群**。$W$ 中元素 $w$ 的**长度**（length）$\ell(w)$ 是把 $w$ 写成 $S$ 中元素之积所需的最少个数，达到最少个数的表达式称为**既约表达式**（reduced expression）。
 
 例如 $S_n=W(A_{n-1})$ 有展示 $s_i^2=1$、$(s_is_{i+1})^3=1$、$(s_is_j)^2=1$（$|i-j|\ge2$），$s_i=(i\ i{+}1)$；$m(s,t)=m$ 的秩 $2$ Coxeter 群是 $2m$ 阶二面体群 $I_2(m)$。
 
-> [!IMPORTANT] 命题 14.37（几何表示）
+> [!IMPORTANT] 命题 14.39（几何表示）
 > 在 Coxeter 系中，每个 $s\in S$ 的阶为 $2$，不同的 $s$ 互不相同，$st$ 的阶恰为 $m(s,t)$。
 
 **证明.** 在 $V=\bigoplus_{s\in S}{\mathbb{R}} e_s$ 上定义对称型 $B(e_s,e_t)=-\cos(\pi/m(s,t))$（$m=\infty$ 时取 $-1$），令 $\sigma_s(v)=v-2B(v,e_s)e_s$。则 $\sigma_s^2=1$，$\sigma_s$ 保持 $B$。设 $m=m(s,t)<\infty$，在 $V_{s,t}={\mathbb{R}} e_s\oplus{\mathbb{R}} e_t$ 上 $B(ae_s+be_t,ae_s+be_t)=(a-b\cos\frac\pi m)^2+b^2\sin^2\frac\pi m>0$，故 $V_{s,t}$ 是欧氏平面，$\sigma_s,\sigma_t$ 是关于夹角 $\pi/m$ 的两条直线的反射，乘积是转角 $2\pi/m$ 的旋转；而 $\sigma_s,\sigma_t$ 在 $V_{s,t}$ 的 $B$-正交补上恒等，故 $\sigma_s\sigma_t$ 的阶为 $m$。若 $m=\infty$，在基 $e_s,e_t$ 下 $(\sigma_s\sigma_t)^k e_s=e_s+2k(e_s+e_t)$，阶无限。由展示，$s\mapsto\sigma_s$ 延拓为同态 $W\to\mathrm{GL}(V)$；$\sigma_s\neq1$，且 $s\neq t$ 时 $\sigma_s e_s=-e_s\neq\sigma_te_s$，故 $s\neq1$、$s\neq t$；$st$ 的阶不小于 $\sigma_s\sigma_t$ 的阶，又由关系不超过 $m(s,t)$。 $\blacksquare$
 
-> [!IMPORTANT] 定理 14.38（Weyl 群的长度与交换条件）
+> [!IMPORTANT] 定理 14.40（Weyl 群的长度与交换条件）
 > 设 $\Phi$ 为根系，$\Delta$、$s_i$ 如上，$N(w)=\{\alpha\in\Phi^+\mid w\alpha\in-\Phi^+\}$，$n(w)=|N(w)|$。
 >
 > 1. 若 $w\alpha_i\in\Phi^+$，则 $n(ws_i)=n(w)+1$；若 $w\alpha_i\in-\Phi^+$，则 $n(ws_i)=n(w)-1$。
@@ -346,7 +392,7 @@ Cartan 矩阵在同时重排行列的意义下与 $\Delta$ 的选取无关（不
 > 4. $W$ 在正根系（等价地，单根系）集合上单可迁；存在唯一的 $w_0$ 使 $w_0\Phi^+=-\Phi^+$，$\ell(w_0)=|\Phi^+|$ 为最大长度。
 > 5. 若 $\langle\lambda,\alpha_i^\vee\rangle\ge0$ 对一切 $i$ 成立，则 $\operatorname{Stab}_W(\lambda)$ 由满足 $\langle\lambda,\alpha_i^\vee\rangle=0$ 的 $s_i$ 生成。
 
-**证明.** (1) 由定理 14.31(4)，$N(ws_i)\setminus\{\alpha_i\}=s_i\bigl(N(w)\setminus\{\alpha_i\}\bigr)$；又 $\alpha_i\in N(ws_i)\Leftrightarrow w\alpha_i\in\Phi^+\Leftrightarrow\alpha_i\notin N(w)$。
+**证明.** (1) 由定理 14.33(4)，$N(ws_i)\setminus\{\alpha_i\}=s_i\bigl(N(w)\setminus\{\alpha_i\}\bigr)$；又 $\alpha_i\in N(ws_i)\Leftrightarrow w\alpha_i\in\Phi^+\Leftrightarrow\alpha_i\notin N(w)$。
 
   (2) 令 $\beta_m=s_{i_{m+1}}\cdots s_{i_k}\alpha_j$，则 $\beta_k=\alpha_j>0$，$\beta_0=w\alpha_j<0$。取 $m$ 使 $\beta_m>0$ 而 $\beta_{m-1}=s_{i_m}\beta_m<0$；$s_{i_m}$ 只把 $\alpha_{i_m}$ 变负，故 $\beta_m=\alpha_{i_m}$。记 $u=s_{i_{m+1}}\cdots s_{i_k}$，由 $u\alpha_j=\alpha_{i_m}$ 得 $us_ju^{-1}=s_{i_m}$，即 $s_{i_m}us_j=u$，代入得 $ws_j=s_{i_1}\cdots s_{i_{m-1}}u$。
 
@@ -356,19 +402,94 @@ Cartan 矩阵在同时重排行列的意义下与 $\Delta$ 的选取无关（不
 
   (5) 设 $w\lambda=\lambda$，$w\neq1$。取既约表达式的末字母 $s_j$，则 $\ell(ws_j)<\ell(w)$，由 (3) $w\alpha_j<0$。于是 $0\le(\lambda,\alpha_j)=(w\lambda,w\alpha_j)=(\lambda,w\alpha_j)\le0$，$s_j\lambda=\lambda$，$ws_j\in\operatorname{Stab}_W(\lambda)$ 长度更小，归纳即得。 $\blacksquare$
 
-> [!IMPORTANT] 定理 14.39（一般 Coxeter 群与有限 Coxeter 群）
+> [!IMPORTANT] 定理 14.41（一般 Coxeter 群与有限 Coxeter 群）
 > (1) 对任意 Coxeter 系，$W\to\mathrm{GL}(V)$ 是单射，且交换条件成立：若 $\ell(ws)<\ell(w)$，$w=s_1\cdots s_k$，则存在 $i$ 使 $ws=s_1\cdots\widehat{s_i}\cdots s_k$。(2) 反之，由对合元集 $S$ 生成且满足交换条件的群 $(W,S)$ 是 Coxeter 系，$m(s,t)$ 为 $st$ 的阶。(3) 特别地，根系的 Weyl 群关于单反射是 Coxeter 系，$m_{ij}=2,3,4,6$ 分别对应 $a_{ij}a_{ji}=0,1,2,3$。(4) $W$ 有限当且仅当 $B$ 正定；不可约有限 Coxeter 群恰为 $A_n,B_n,D_n,E_6,E_7,E_8,F_4,H_3,H_4,I_2(m)$（$m\ge5$；$G_2$ 的 Weyl 群即 $I_2(6)$），其中 $|H_3|=120$，$|H_4|=14\,400$，$|I_2(m)|=2m$。
 
-**证明要点.** (1) 在 $V$ 中令 $\Phi_W=\{we_s\}$，对长度归纳证明每个 $we_s$ 的坐标全非负或全非正，且 $\ell(ws)>\ell(w)$ 当且仅当 $we_s$ 为正（归纳中化归到秩 $2$ 子群 $\langle s,t\rangle$ 的二面体计算），然后逐字重复定理 14.38 的论证。(2) 由交换条件可证任意两个既约表达式可经辫关系 $sts\cdots=tst\cdots$（各 $m(s,t)$ 个因子）互相转化，从而 $W$ 中的一切关系由 $s^2=1$ 与辫关系推出。(3) 由 (2) 与定理 14.38(2)，夹角 $\pi-\pi/m_{ij}$ 由命题 14.29 读出。(4) $W$ 有限时可平均出 $W$-不变的正定内积，与 $B$ 比较得正定；反之 $B$ 正定时 $W$ 落在紧群 $\mathrm{O}(V,B)$ 中，再用几何表示的基本区域论证 $W$ 离散，从而有限。分类与定理 14.34 的容许组论证相同，只是边权取 $4\cos^2(\pi/m)$，允许 $m=5$。 $\blacksquare$
+**证明要点.** (1) 在 $V$ 中令 $\Phi_W=\{we_s\}$，对长度归纳证明每个 $we_s$ 的坐标全非负或全非正，且 $\ell(ws)>\ell(w)$ 当且仅当 $we_s$ 为正（归纳中化归到秩 $2$ 子群 $\langle s,t\rangle$ 的二面体计算），然后逐字重复定理 14.40 的论证。(2) 由交换条件可证任意两个既约表达式可经辫关系 $sts\cdots=tst\cdots$（各 $m(s,t)$ 个因子）互相转化，从而 $W$ 中的一切关系由 $s^2=1$ 与辫关系推出。(3) 由 (2) 与定理 14.40(2)，夹角 $\pi-\pi/m_{ij}$ 由命题 14.31 读出。(4) $W$ 有限时可平均出 $W$-不变的正定内积，与 $B$ 比较得正定；反之 $B$ 正定时 $W$ 落在紧群 $\mathrm{O}(V,B)$ 中，再用几何表示的基本区域论证 $W$ 离散，从而有限。分类与定理 14.36 的容许组论证相同，只是边权取 $4\cos^2(\pi/m)$，允许 $m=5$。 $\blacksquare$
 
 > [!WARNING] Coxeter 图、Dynkin 图与晶体学限制
 > (1) Coxeter 图丢失长短根信息：$B_n$ 与 $C_n$ 的 Weyl 群都是 $2^nn!$ 阶带号置换群，但 $n\ge3$ 时 ${\mathfrak{so}}_{2n+1}\not\cong{\mathfrak{sp}}_{2n}$；区分它们的不变量是 Cartan 矩阵本身，$A(C_n)=A(B_n)^{\mathsf T}$，二者互为对偶根系 $\{\alpha^\vee\}$。小秩时出现例外同构 $D_2=A_1\times A_1$、$D_3=A_3$、$B_2=C_2$，即 ${\mathfrak{so}}_4\cong{\mathfrak{sl}}_2\oplus{\mathfrak{sl}}_2$、${\mathfrak{so}}_6\cong{\mathfrak{sl}}_4$、${\mathfrak{so}}_5\cong{\mathfrak{sp}}_4$，这解释了分类表中的下标范围。(2) $H_3,H_4,I_2(5)$ 是有限反射群却不是 Weyl 群：Weyl 群保持根格 ${\mathbb{Z}}\Phi$，其中 $s_is_j$ 在 $\alpha_i,\alpha_j$ 张成的平面上是转角 $2\pi/m$ 的旋转、在正交补上恒等，其迹 $(r-2)+2\cos(2\pi/m)$ 必为整数，迫使 $m\in\{2,3,4,6\}$；$4\cos^2(\pi/5)=(3+\sqrt5)/2\notin{\mathbb{Z}}$，障碍是二次无理数 $\sqrt5$。(3) 极大交换子代数不必是 Cartan 子代数：${\mathfrak{sl}}_2$ 中 ${\mathbb{C}} e$ 是极大交换的，但 $\operatorname{ad} e$ 幂零，${\mathbb{C}} e$ 不是环面子代数。
+
+### 14.3.5 实半单李代数：Cartan 分解与 Iwasawa 分解
+
+实数域上的半单李代数不再仅由其复化的 Dynkin 图决定：同一个复半单李代数 ${\mathfrak{g}}_{\mathbb{C}}$ 可以拥有多个不同构的**实形式**（real form），即满足 ${\mathfrak{g}}_0 \otimes_{\mathbb{R}} {\mathbb{C}} \cong {\mathfrak{g}}_{\mathbb{C}}$ 的实李代数 ${\mathfrak{g}}_0$（例如 ${\mathfrak{sl}}_n({\mathbb{C}})$ 有紧实形式 $\mathfrak{su}(n)$、分裂实形式 ${\mathfrak{sl}}_n({\mathbb{R}})$ 以及 $\mathfrak{su}(p, q)$ 等）。由 Weyl 定理，每个复半单李代数都存在同构意义下唯一的**紧实形式**（compact real form）$\mathfrak{u}$，其 Killing 型负定。研究一般实半单李代数的两把结构钥匙是 Cartan 分解与 Iwasawa 分解。
+
+> [!NOTE] 定义 14.42（Cartan 对合与 Cartan 分解）
+> 设 ${\mathfrak{g}}$ 为实半单李代数，$B$ 为其 Killing 型。${\mathfrak{g}}$ 的对合自同构 $\theta$（即 $\theta^2 = \mathrm{id}$）称为 **Cartan 对合**（Cartan involution），若对称双线性型 $B_\theta(x, y) \coloneqq -B(x, \theta y)$ 在 ${\mathfrak{g}}$ 上正定。将 ${\mathfrak{g}}$ 按 $\theta$ 的 $+1$ 与 $-1$ 特征空间分解为
+>
+> $$
+> \begin{aligned}
+>       {\mathfrak{g}} &= \mathfrak{k} \oplus \mathfrak{p}, \\
+>       [\mathfrak{k}, \mathfrak{k}] \subseteq \mathfrak{k}, &\quad [\mathfrak{k}, \mathfrak{p}] \subseteq \mathfrak{p}, \quad [\mathfrak{p}, \mathfrak{p}] \subseteq \mathfrak{k},
+>     \end{aligned}
+> $$
+>
+>   称为 ${\mathfrak{g}}$ 的 **Cartan 分解**（Cartan decomposition）。
+
+每个实半单李代数都存在 Cartan 对合，且任意两个 Cartan 对合在内自同构群下共轭（证明从略，利用复化 ${\mathfrak{g}}_{\mathbb{C}}$ 上紧实形式对应的共轭对合）。在 Cartan 分解中，$B|_{\mathfrak{k}}$ 负定、$B|_{\mathfrak{p}}$ 正定，且 $\mathfrak{u} = \mathfrak{k} \oplus i\mathfrak{p}$ 恰是 ${\mathfrak{g}}_{\mathbb{C}}$ 的紧实形式；若 $G$ 为以 ${\mathfrak{g}}$ 为李代数、中心有限的连通实半单李群，则对应 $\mathfrak{k}$ 的连通子群 $K$ 是 $G$ 的极大紧子群，且映射 $K \times \mathfrak{p} \to G$，$(k, X) \mapsto k\exp X$ 是全局微分同胚（极分解的推广）。
+
+进一步取 $\mathfrak{p}$ 中的极大交换子空间 $\mathfrak{a} \subseteq \mathfrak{p}$。对任意 $H \in \mathfrak{a}$，由 $\theta H = -H$ 与 $B$ 的不变性得 $B_\theta(\operatorname{ad} H(x), y) = B_\theta(x, \operatorname{ad} H(y))$，即 $\operatorname{ad} \mathfrak{a}$ 是关于正定内积 $B_\theta$ 对称的交换算子族，从而可在 ${\mathfrak{g}}$ 上同时实对角化：${\mathfrak{g}} = {\mathfrak{g}}_0 \oplus \bigoplus_{\lambda \in \Sigma} {\mathfrak{g}}_\lambda$（$\Sigma \subset \mathfrak{a}^* \setminus \{0\}$ 为**限制根系**，restricted root system）。选定正限制根集 $\Sigma^+$，令 $\mathfrak{n} \coloneqq \bigoplus_{\lambda \in \Sigma^+} {\mathfrak{g}}_\lambda$（幂零子代数）。
+
+> [!IMPORTANT] 定理 14.43（Iwasawa 分解）
+> 在以上记号下：
+>
+> 1. （李代数层）${\mathfrak{g}} = \mathfrak{k} \oplus \mathfrak{a} \oplus \mathfrak{n}$ 为向量空间直和，且 $\mathfrak{a} \oplus \mathfrak{n}$ 是可解子代数。
+> 2. （李群层）设 $G$ 为以 ${\mathfrak{g}}$ 为李代数的连通实半单李群，$K, A, N$ 分别为对应 $\mathfrak{k}, \mathfrak{a}, \mathfrak{n}$ 的连通解析子群，则乘法映射
+>
+> $$
+> K \times A \times N \xrightarrow{\ \sim\ } G, \qquad (k, a, n) \mapsto kan
+> $$
+>
+>     是全局微分同胚。
+
+**(1) 的证明.** 对任意 $x \in {\mathfrak{g}}_{-\lambda}$（$\lambda \in \Sigma^+$），有 $\theta x \in {\mathfrak{g}}_\lambda \subseteq \mathfrak{n}$，故 $x = (x + \theta x) - \theta x \in \mathfrak{k} + \mathfrak{n}$。又 ${\mathfrak{g}}_0 = ({\mathfrak{g}}_0 \cap \mathfrak{k}) \oplus ({\mathfrak{g}}_0 \cap \mathfrak{p})$，而由 $\mathfrak{a}$ 在 $\mathfrak{p}$ 中的极大性有 ${\mathfrak{g}}_0 \cap \mathfrak{p} = \mathfrak{a}$，故 ${\mathfrak{g}}_0 \subseteq \mathfrak{k} + \mathfrak{a}$，从而 ${\mathfrak{g}} = \mathfrak{k} + \mathfrak{a} + \mathfrak{n}$。设 $k + a + n = 0$（$k \in \mathfrak{k}, a \in \mathfrak{a}, n \in \mathfrak{n}$）。作用 $\theta$ 得 $k - a + \theta n = 0$，相减得 $2a + (n - \theta n) = 0$。由于 $\mathfrak{a} \subseteq {\mathfrak{g}}_0$、$n \in \bigoplus_{\lambda > 0} {\mathfrak{g}}_\lambda$、$\theta n \in \bigoplus_{\lambda > 0} {\mathfrak{g}}_{-\lambda}$ 位于不同 $\operatorname{ad}\mathfrak{a}$-权空间，三者各自为零，即 $a = n = 0$，从而 $k = 0$。故直和成立。群层微分同胚的证明从略（利用 $A \times N$ 的单连通可解性与 $G/K$ 上的轨道论证）。 $\blacksquare$
+
+#### 例 14.44（${\mathfrak{sl}}_n({\mathbb{R}})$ 与 $\mathrm{SL}_n({\mathbb{R}})$ 的分解）
+
+  在 ${\mathfrak{g}} = {\mathfrak{sl}}_n({\mathbb{R}})$ 上取 Cartan 对合 $\theta(X) = -X^{\mathsf T}$，则 $\mathfrak{k} = {\mathfrak{so}}(n)$（反对称阵），$\mathfrak{p}$ 为迹零对称阵；取 $\mathfrak{a}$ 为迹零实对角阵，$\mathfrak{n}$ 为严格上三角阵。相应的群分解 $\mathrm{SL}_n({\mathbb{R}}) = \mathrm{SO}(n) \cdot A \cdot N$ 正是线性代数中对可逆矩阵列向量作 Gram–Schmidt 正交化得到的 $QR$ 分解（将上三角阵拆为正对角阵与单位上三角阵之积）。特别地，当 $n = 2$ 时，$K = \mathrm{SO}(2)$，$G/K \cong \mathbb{H} = \{\tau \in {\mathbb{C}} : \operatorname{Im}\tau > 0\}$ 为上半平面；这一分解是第 15.3 节 $\mathrm{SL}_2({\mathbb{R}})$ 表示与第 18.2 节模形式分析的共同基础。
+
+### 14.3.6 Kac–Moody 代数、仿射李代数与 Virasoro 代数
+
+回顾第 14.3.3 小节，Dynkin 图分类中通过正定性排除了半正定二次型对应的仿射图 $\tilde A_n, \tilde D_n, \tilde E_{6,7,8}$。若保留 Serre 展示而放弃正定性，便自然进入无限维李代数的核心领域。
+
+> [!NOTE] 定义 14.45（广义 Cartan 矩阵与 Kac–Moody 代数）
+> 整数矩阵 $A = (a_{ij})_{n \times n}$ 称为**广义 Cartan 矩阵**（generalized Cartan matrix），若对一切 $i, j$ 满足 $a_{ii} = 2$，$i \neq j$ 时 $a_{ij} \le 0$，且 $a_{ij} = 0 \Leftrightarrow a_{ji} = 0$。取维数为 $2n - \operatorname{rank} A$ 的复向量空间 ${\mathfrak{h}}$ 连同线性无关集 $\{\alpha_1, \dots, \alpha_n\} \subset {\mathfrak{h}}^*$ 与 $\{h_1, \dots, h_n\} \subset {\mathfrak{h}}$ 使 $\alpha_j(h_i) = a_{ji}$，由 ${\mathfrak{h}}$ 与生成元 $e_i, f_i$（$1 \le i \le n$）按定理 14.37 的关系 $[h, h'] = 0$、$[h, e_j] = \alpha_j(h)e_j$、$[h, f_j] = -\alpha_j(h)f_j$、$[e_i, f_j] = \delta_{ij}h_i$ 以及 Serre 关系 $(\operatorname{ad} e_i)^{1-a_{ji}}e_j = (\operatorname{ad} f_i)^{1-a_{ji}}f_j = 0$（$i \neq j$）定义的李代数 ${\mathfrak{g}}(A)$ 称为 **Kac–Moody 代数**（Kac–Moody algebra）。
+
+不可分解对称化广义 Cartan 矩阵按特征值符号恰分三类：有限型（即定理 14.36 中的有限维单李代数）、**仿射型**（affine type，所有真主子式为正而 $\det A = 0$）与不定型。仿射型 Kac–Moody 代数具有极为具体的中心扩张实现：
+
+#### 例 14.46（未扭仿射李代数）
+
+  设 ${\mathfrak{g}}$ 为复有限维单李代数，$(\cdot, \cdot)$ 为规范化不变对称双线性型（使最高根 $\theta$ 满足 $(\theta, \theta) = 2$）。考虑**环路代数**（loop algebra）$L{\mathfrak{g}} \coloneqq {\mathfrak{g}} \otimes_{\mathbb{C}} {\mathbb{C}}[t, t^{-1}]$（括号为 $[x \otimes f, y \otimes g] = [x, y] \otimes fg$）。其上 $2$-上闭链 $\omega(x \otimes f, y \otimes g) \coloneqq (x, y)\operatorname{Res}_{t=0}(f'\,g\,dt)$ 给出 $H^2(L{\mathfrak{g}}, {\mathbb{C}})$ 的生成元，相应的中心扩张再配以次数导子 $d = t\frac{d}{dt}$ 得到**未扭仿射李代数**（untwisted affine Lie algebra）
+  
+$$
+\widehat{{\mathfrak{g}}} \coloneqq \bigl({\mathfrak{g}} \otimes_{\mathbb{C}} {\mathbb{C}}[t, t^{-1}]\bigr) \oplus {\mathbb{C}} K \oplus {\mathbb{C}} d,
+$$
+
+  括号由 $[K, \widehat{{\mathfrak{g}}}] = 0$、$[d, x \otimes t^m] = m\,(x \otimes t^m)$ 及
+  
+$$
+[x \otimes t^m, y \otimes t^n] = [x, y] \otimes t^{m+n} + m\,\delta_{m+n,0}\,(x, y)\,K
+$$
+
+  给出。$\widehat{{\mathfrak{g}}}$ 的 Cartan 子代数为 $\widehat{{\mathfrak{h}}} = {\mathfrak{h}} \oplus {\mathbb{C}} K \oplus {\mathbb{C}} d$，根系由实根 $\{\alpha + n\delta : \alpha \in \Phi, n \in {\mathbb{Z}}\}$ 与重数为 $\operatorname{rank}{\mathfrak{g}}$ 的虚根 $\{n\delta : n \in {\mathbb{Z}} \setminus \{0\}\}$ 组成（$\delta(d) = 1, \delta({\mathfrak{h}} \oplus {\mathbb{C}} K) = 0$），增补单根 $\alpha_0 = \delta - \theta$ 后恰对应仿射 Dynkin 图 $\tilde X_r$（如 $\widehat{{\mathfrak{sl}}}_2$ 对应 $\tilde A_1$，广义 Cartan 矩阵为 $\left(\begin{smallmatrix}2 & -2 \\ -2 & 2\end{smallmatrix}\right)$）。仿射 Weyl 群为 $W_{\mathrm{aff}} = W \ltimes Q^\vee$，Weyl–Kac 分母公式给出 Dedekind $\eta$ 函数的乘积展开与 Macdonald 恒等式（衔接第 18.2 节模形式）。
+
+与环路代数密切伴生的是圆周微分同胚的无穷小对称代数。复环面 ${\mathbb{C}}^\times$ 上的多项式向量场构成 **Witt 代数** $\mathfrak{w} \coloneqq \operatorname{Der}({\mathbb{C}}[t, t^{-1}]) = \bigoplus_{n \in {\mathbb{Z}}} {\mathbb{C}} L_n$，其中 $L_n = -t^{n+1}\frac{d}{dt}$，满足 $[L_m, L_n] = (m - n)L_{m+n}$。可以计算 $H^2(\mathfrak{w}, {\mathbb{C}}) \cong {\mathbb{C}}$，其唯一的非平凡中心扩张即 **Virasoro 代数**（Virasoro algebra）：
+
+$$
+\mathrm{Vir} \coloneqq \bigoplus_{n \in {\mathbb{Z}}} {\mathbb{C}} L_n \oplus {\mathbb{C}} c, \qquad [c, L_n] = 0,
+$$
+
+$$
+[L_m, L_n] = (m - n)L_{m+n} + \frac{m^3 - m}{12}\,\delta_{m+n,0}\,c.
+$$
+
+在 $\widehat{{\mathfrak{g}}}$ 的非临界水平（中心元 $K$ 作用为纯量 $k \neq -h^\vee$，$h^\vee$ 为对偶 Coxeter 数）最高权表示上，**Sugawara 构造**由正规序二次表达式自然构造出 $\mathrm{Vir}$ 的作用，其中心荷（$c$ 的特征值）为 $c = k\dim{\mathfrak{g}}/(k + h^\vee)$；这一联系构成了二维共形场论与顶点算子代数的代数支柱。
 
 ## 14.4 符号镜像：由 Cartan 矩阵生成根系与 Weyl 群
 
 ### 14.4.1 根串算法与 SymPy 实现
 
-对正根 $\beta=\sum_jk_j\alpha_j$，$\langle\beta,\alpha_i^\vee\rangle=\sum_jk_ja_{ji}$ 只依赖 Cartan 矩阵。按高度逐层生成：已知高度 $\le h$ 的全部正根后，对每个高度 $h$ 的 $\beta$ 与 $i$，数出 $r=\max\{k\mid\beta-k\alpha_i\in\Phi\}$，由引理 14.30 得 $q=r-\langle\beta,\alpha_i^\vee\rangle$，当 $q>0$ 时 $\beta+\alpha_i\in\Phi^+$；定理 14.31(5) 保证每个高度 $h+1$ 的正根都这样得到。对 Weyl 群，用**基本权**（fundamental weight）$\omega_j$（$\langle\omega_j,\alpha_i^\vee\rangle=\delta_{ij}$）作坐标：$\lambda=\sum c_j\omega_j$ 时 $c_j=\langle\lambda,\alpha_j^\vee\rangle$，而 $\alpha_i=\sum_ja_{ij}\omega_j$，故 $s_i$ 把 $c$ 变为 $c-c_i\cdot(a_{i1},\dots,a_{ir})$。由定理 14.38(5)，$\omega_r$ 的稳定子群由 $s_1,\dots,s_{r-1}$ 生成，它是删去第 $r$ 个顶点后的 Dynkin 图的 Weyl 群，于是 $|W|=|W\omega_r|\cdot|W(\Gamma\setminus\{r\})|$；而 $\sum_j\omega_j$ 的稳定子群平凡，其轨道长即 $|W|$，可作独立核对。
+对正根 $\beta=\sum_jk_j\alpha_j$，$\langle\beta,\alpha_i^\vee\rangle=\sum_jk_ja_{ji}$ 只依赖 Cartan 矩阵。按高度逐层生成：已知高度 $\le h$ 的全部正根后，对每个高度 $h$ 的 $\beta$ 与 $i$，数出 $r=\max\{k\mid\beta-k\alpha_i\in\Phi\}$，由引理 14.32 得 $q=r-\langle\beta,\alpha_i^\vee\rangle$，当 $q>0$ 时 $\beta+\alpha_i\in\Phi^+$；定理 14.33(5) 保证每个高度 $h+1$ 的正根都这样得到。对 Weyl 群，用**基本权**（fundamental weight）$\omega_j$（$\langle\omega_j,\alpha_i^\vee\rangle=\delta_{ij}$）作坐标：$\lambda=\sum c_j\omega_j$ 时 $c_j=\langle\lambda,\alpha_j^\vee\rangle$，而 $\alpha_i=\sum_ja_{ij}\omega_j$，故 $s_i$ 把 $c$ 变为 $c-c_i\cdot(a_{i1},\dots,a_{ir})$。由定理 14.40(5)，$\omega_r$ 的稳定子群由 $s_1,\dots,s_{r-1}$ 生成，它是删去第 $r$ 个顶点后的 Dynkin 图的 Weyl 群，于是 $|W|=|W\omega_r|\cdot|W(\Gamma\setminus\{r\})|$；而 $\sum_j\omega_j$ 的稳定子群平凡，其轨道长即 $|W|$，可作独立核对。
 
 ——
 
@@ -495,7 +616,7 @@ theorem sl2_ef : br sl2E sl2F = sl2H := by decide
 
 > [!NOTE] 分类不变量账本与跨章贯通
 > - **完全不变量**：复半单李代数在同构下由根系完全分类，根系由 Cartan 矩阵（同时重排行列）或 Dynkin 图完全分类；单李代数对应连通图 $A_n,B_n,C_n,D_n,E_{6,7,8},F_4,G_2$。有限维表示完全可约（Weyl），不可约表示由支配整权分类（第 15.3 节）。有限 Coxeter 群由正定 Coxeter 图分类，Weyl 群恰为其中 $m_{ij}\in\{2,3,4,6\}$ 者。
-> - **可解部分与障碍**：一般李代数由 Levi 分解约化为根基、Levi 子代数及其作用；分裂障碍在 $H^2$，模扩张障碍在 $H^1({\mathfrak{g}},\operatorname{Hom}(W,U))$，对半单 ${\mathfrak{g}}$ 均为零。可解李代数本身没有有限分类。
+> - **可解部分、上同调与推广**：一般李代数由 Levi 分解约化为根基、Levi 子代数及其作用；Chevalley–Eilenberg 上同调与 Whitehead 第一、第二引理（$H^1 = H^2 = 0$）统一刻画 Weyl 完全可约性与 Levi 分裂，而 $H^2$ 的非零类导出仿射 Kac–Moody 代数 $\widehat{\mathfrak{g}}$ 与 Virasoro 代数的中心扩张；实半单李代数则由 Cartan 分解 ${\mathfrak{g}} = \mathfrak{k} \oplus \mathfrak{p}$ 与 Iwasawa 分解 $G = KAN$ 掌控。
 > - **ADE 的再现**：单边 Dynkin 图 $A_n,D_n,E_6,E_7,E_8$ 同时分类有限表示型箭图（第 4.2 节 Gabriel 定理，不可分解表示对应正根），其判据是同一个二次型的正定性。
 > - **长度函数的去向**：$\ell(w)$ 给出 $\mathrm{GL}_n$ 的 Bruhat 分解计数 $|\mathrm{GL}_n({\mathbb{F}}_q)|=|B|\sum_{w\in S_n}q^{\ell(w)}$（第 16.1 节）；Coxeter 展示的二次形变给出 Hecke 代数，Serre 关系的 $q$-形变给出量子群 $U_q({\mathfrak{g}})$（第 16.3 节）。
 > - **几何与物理接口**：Casimir 元在 $U({\mathfrak{g}})$ 中居中心（第 15.2 节），紧李群 $\mathrm{SU}(n)$、$\mathrm{Spin}(n)$ 作为规范群与旋量结构出现于卷四·第 15–16 章；$B_n,D_n$ 的旋量表示来自 Clifford 代数（第 1.3 节）。
@@ -509,7 +630,7 @@ theorem sl2_ef : br sl2E sl2F = sl2H := by decide
 3. **14.3** **[进阶]**
     设 $E={\mathbb{R}}^n$（$n\ge2$），$\Phi=\{\pm\varepsilon_i\pm\varepsilon_j\ (i<j)\}\cup\{\pm\varepsilon_i\}$。(a) 验证 $\Phi$ 满足 (R1)–(R4)。(b) 取 $t=(n,n-1,\dots,1)$，求 $\Phi^+$ 与 $\Delta$，证明 $|\Phi^+|=n^2$，并按本章约定写出 Cartan 矩阵。(c) 证明 $W$ 是全体带号置换矩阵组成的群，阶为 $2^nn!$。(d) 证明对偶根系 $\Phi^\vee=\{\alpha^\vee\}$ 是 $C_n$ 型，且其 Cartan 矩阵是 (b) 中矩阵的转置。
 4. **14.4** **[进阶]**
-    在 $S_n=W(A_{n-1})$ 中取 $s_i=(i\ i{+}1)$。(a) 利用定理 14.38(3) 证明 $\ell(w)$ 等于逆序数 $\#\{i<j\mid w(i)>w(j)\}$。(b) 求最长元 $w_0$ 及 $\ell(w_0)$。(c) 证明 $\sum_{w\in S_n}q^{\ell(w)}=\prod_{i=1}^{n}(1+q+\cdots+q^{i-1})$（提示：按 $w^{-1}(n)$ 的位置分解）。(d) 对 $w=s_1s_2s_1\in S_3$ 与 $j=2$ 直接验证交换条件。
+    在 $S_n=W(A_{n-1})$ 中取 $s_i=(i\ i{+}1)$。(a) 利用定理 14.40(3) 证明 $\ell(w)$ 等于逆序数 $\#\{i<j\mid w(i)>w(j)\}$。(b) 求最长元 $w_0$ 及 $\ell(w_0)$。(c) 证明 $\sum_{w\in S_n}q^{\ell(w)}=\prod_{i=1}^{n}(1+q+\cdots+q^{i-1})$（提示：按 $w^{-1}(n)$ 的位置分解）。(d) 对 $w=s_1s_2s_1\in S_3$ 与 $j=2$ 直接验证交换条件。
 5. **14.5** **[挑战]**
     （单边图的 ADE 判定）设 $\Gamma$ 是有限连通单图，顶点 $1,\dots,n$，令 $q_\Gamma(x)=\sum_ix_i^2-\sum_{\{i,j\}\text{ 为边}}x_ix_j$。(a) 对 $\tilde A_n$（$n\ge2$，$n+1$ 个顶点的圈）、$\tilde D_4$（四个端点的星形）、$\tilde D_n$（$n\ge5$，$n-3$ 个顶点的链两端各接两个端点）、$\tilde E_6=T_{3,3,3}$、$\tilde E_7=T_{2,4,4}$、$\tilde E_8=T_{2,3,6}$ 各给出正整数向量 $\delta$ 使 $q_\Gamma(\delta)=0$（$T_{p,q,r}$ 表示中心加上长为 $p-1,q-1,r-1$ 的三条臂）。(b) 证明：若 $\Gamma$ 含上述某图作为子图（不要求是诱导子图），则 $q_\Gamma$ 不正定。(c) 由此证明 $q_\Gamma$ 正定的连通单图只能是 $A_n,D_n,E_6,E_7,E_8$，并利用第 14.3.3 小节的根系实现说明它们确实正定。
 6. **14.6** **[编程]**

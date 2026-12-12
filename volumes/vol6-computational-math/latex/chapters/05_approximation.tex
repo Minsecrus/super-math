@@ -313,6 +313,10 @@
 由此立得 \eqref{eq:ch5-cc-formula}。对任意 $f\in\cat{P}_n$，插值精确复现 $p_n=f$，故代数精度至少为 $n$（$n$ 为偶时 $T_{n+1}$ 奇对称在对称节点上插值亦奇，积分皆为零，精度达 $n+1$）。节点嵌套性由 $\cos(j\pi/n)=\cos(2j\pi/(2n))$ 直接可见。最后对解析函数，由定理~\ref{thm:ch5-bernstein-ellipse} 的一致界 $\|f-p_n\|_\infty\le \frac{4M\rho^{-n}}{\rho-1}$ 积分即得 $|I(f)-I_n^{\mathrm{CC}}(f)|\le \frac{8M\rho^{-n}}{\rho-1}$；而对 Gauss--Legendre，因 $Q_n^{\mathrm{GL}}$ 精确积分 $\cat{P}_{2n-1}$ 且权重和为 $2$，以 $f_{2n-1}$ 逼近 $f$ 即得 $|I(f)-Q_n^{\mathrm{GL}}(f)|\le 4\|f-f_{2n-1}\|_\infty \le \frac{8M\rho^{-(2n-1)}}{\rho-1}=O(\rho^{-2n})$。
 \end{proof}
 
+\begin{remark}[离散余弦/正弦变换（DCT / DST）与边值谱计算]\label{rem:ch5-dct-dst}
+Chebyshev 节点 $x_j=\cos(j\pi/n)$ 上的展开系数 $c_k$ 与 Clenshaw--Curtis 权重实质上由\textbf{第一类离散余弦变换}（DCT-I）给出：$c_k = \frac{2}{n}\sum_{j=0}^n{}'' f(x_j)\cos(jk\pi/n)$（双撇表示首末项取半权）；而将区间均值采样于半整数节点 $\cos\bigl((j+\frac{1}{2})\pi/N\bigr)$ 时对应 \textbf{DCT-II}（广泛用于图像压缩与齐次 Neumann 边界条件特征基）。对称地，\textbf{第一类离散正弦变换}（DST-I）$y_k = \sum_{j=1}^n x_j\sin\bigl(\frac{jk\pi}{n+1}\bigr)$ 精确对角化第~3 章的一维 Dirichlet Poisson 三对角矩阵 $T_n$。所有 DCT 与 DST 均可通过实偶/奇对称延拓化归为实数 FFT，在 $O(n\log n)$ 时间内稳定求值，从而成为快速谱方法与快速椭圆 Poisson 求解器的基础组件。
+\end{remark}
+
 表~\ref{tab:ch5-quad-compare} 概括了三类主要一维数值求积公式的核心特性。
 
 \begin{table}[H]
@@ -443,6 +447,103 @@
 \end{proof}
 
 由于紧支性，以 $p$ 次 B-样条作基函数构造插值或配点系统时，系数矩阵为带宽不超过 $2p+1$ 的带状矩阵；且当节点均为单节点时，$B_{i,p}\in C^{p-1}$，恰好张成整个 $p$ 次样条空间。
+
+\subsection{多元稀疏网格、径向基函数与 Kolmogorov \texorpdfstring{$n$}{n}-宽度}\label{subsec:ch5-multivariate-rbf-nwidth}
+
+当逼近域从一维区间跃升至高维区域 $\Omega\subseteq\R^d$ 或无网格散乱点集时，直接构造一维网格的全张量积会导致节点数按 $O(N^d)$ 指数爆炸（维数灾难）。应对这一挑战的三项核心工具分别是 Smolyak 稀疏网格、无网格径向基函数（RBF）以及刻画线性逼近极限的 Kolmogorov $n$-宽度。
+
+\begin{definition}[Smolyak 稀疏网格逼近与求积]\label{def:ch5-smolyak}\idxtarget{idx:ch5-smolyak-sparse-grid}
+设 $\{U^{(\ell)}\}_{\ell\ge 1}$ 为一维 $[-1,1]$ 上一列逐层加密的嵌套插值或求积算子（例如 Clenshaw--Curtis 节点数 $m_1=1,\ m_\ell = 2^{\ell-1}+1$），约定 $U^{(0)} \coloneqq 0$，定义\textbf{分层差分算子}（hierarchical difference operator）$\Delta^{(k)} \coloneqq U^{(k)} - U^{(k-1)}$（$k\ge 1$）。对维数 $d\ge 1$ 与层级指标 $q \ge d$（记级数 $L \coloneqq q - d$），$d$ 维 \textbf{Smolyak 稀疏网格算子}（Smolyak sparse grid operator）定义为截断总层和的张量积组合：
+\begin{equation}\label{eq:ch5-smolyak}
+\begin{aligned}
+  A(q, d)
+  &\coloneqq \sum_{\substack{\mathbf{k}\in\N_+^d \\ |\mathbf{k}|_1 \le q}}
+    \Delta^{(k_1)} \otimes \cdots \otimes \Delta^{(k_d)} \\
+  &= \sum_{\substack{\mathbf{k}\in\N_+^d \\ q - d + 1 \le |\mathbf{k}|_1 \le q}}
+    (-1)^{q - |\mathbf{k}|_1} \binom{d - 1}{q - |\mathbf{k}|_1}
+    \bigl(U^{(k_1)} \otimes \cdots \otimes U^{(k_d)}\bigr).
+\end{aligned}
+\end{equation}
+\end{definition}
+
+对具有有界混合导数的 Sobolev 空间 $W_{\mathrm{mix}}^r([-1,1]^d) \coloneqq \{f : \partial^{\alpha} f \in L^\infty,\ \|\alpha\|_\infty \le r\}$（各坐标方向至多求导 $r$ 次，而非总阶数不超过 $r$），记最细一维步长 $h \sim 2^{-L}$。全张量积需 $O(h^{-d})$ 个节点；而 Smolyak 稀疏网格 \eqref{eq:ch5-smolyak} 仅丢弃同时在多维上均为极高频的微小交互项，节点总数大幅压降至 $N = O\bigl(h^{-1}(\log h^{-1})^{d-1}\bigr)$，同时误差几乎无损地保持为 $O\bigl(h^r (\log h^{-1})^{(d-1)(r+1)}\bigr)$，在中高维（$d \approx 5\sim 20$）光滑参数积分与不确定性量化中极具优势。
+
+面对几何复杂区域上的散乱采样点 $X = \{x_1,\dots,x_n\}\subset\R^d$，多元多项式插值不仅极易出现节点共线奇异（Mairhuber--Curtis 定理），而且无法自适应局部几何；\textbf{径向基函数}（radial basis function，RBF）以仅依赖欧氏距离的旋转不变核函数天然破解了这一难题。
+
+\begin{proposition}[径向基函数（RBF）、条件正定性与原生空间最小范数性]\label{prop:ch5-rbf-native}\idxtarget{idx:ch5-radial-basis-function}
+给定散乱中心集 $X=\{x_1,\dots,x_n\}\subset\R^d$（互异）与径向核 $\Phi(x) = \phi(\|x\|_2)$：
+\begin{enumerate}
+  \item \textbf{严格正定核与原生空间最优性}：若 $\Phi$ 为连续对称严格正定核（采用对称 Fourier 变换 $\widehat{f}(\omega)\coloneqq (2\pi)^{-d/2}\int_{\R^d} f(x)e^{-\mathrm{i}\omega^T x}\,\dd x$，由 Bochner 定理，当 $\widehat{\Phi}(\omega)>0$ 处处为正时即严格正定，如高斯核 $\phi(r)=e^{-(\varepsilon r)^2}$、逆多二次核 $(1+(\varepsilon r)^2)^{-1/2}$ 与 Wendland 紧支核），则 Gram 插值矩阵 $A_{ij} = \Phi(x_i - x_j)$ 对任意互异点集均对称正定，唯一确定插值函数 $s(x) = \sum_{j=1}^n c_j \Phi(x - x_j)$。定义其\textbf{原生空间}（native space，即第~6 章的 RKHS）$\mathcal{N}_\Phi$ 为满足范数
+  \[
+    \|f\|_{\mathcal{N}_\Phi}^2
+    \coloneqq (2\pi)^{-d/2}\int_{\R^d} \frac{|\widehat{f}(\omega)|^2}{\widehat{\Phi}(\omega)}\,\dd\omega < \infty
+  \]
+  的函数空间。则对任意满足插值条件 $f(x_j)=s(x_j)$ 的 $f\in\mathcal{N}_\Phi$，精确成立正交勾股等式
+  \begin{equation}\label{eq:ch5-rbf-pyth}
+    \|f\|_{\mathcal{N}_\Phi}^2 = \|s\|_{\mathcal{N}_\Phi}^2 + \|f - s\|_{\mathcal{N}_\Phi}^2,
+  \end{equation}
+  因而 $s$ 是 $\mathcal{N}_\Phi$ 中唯一的最小范数插值函数，且逐点误差满足 $|f(x)-s(x)| \le P_{\Phi,X}(x)\|f\|_{\mathcal{N}_\Phi}$，其中幂函数 $P_{\Phi,X}(x) \coloneqq \bigl(\Phi(0) - \mathbf{k}(x)^T A^{-1}\mathbf{k}(x)\bigr)^{1/2}$ 仅依赖核与节点填充距。
+  \item \textbf{条件正定核与薄板样条}：对\textbf{$m$ 阶条件正定核}（conditionally positive definite of order $m$，即对所有满足 $\sum_{j=1}^n c_j p(x_j)=0,\ \forall p\in\cat{P}_{m-1}(\R^d)$ 的非零向量 $c$ 有 $c^T A c > 0$，典型如二维薄板样条 $\phi(r)=r^2\log r$ 取 $m=2$ 或多二次核 $-\sqrt{1+(\varepsilon r)^2}$ 取 $m=1$），增广插值形式为
+  \[
+    s(x) = \sum_{j=1}^n c_j \Phi(x - x_j) + \sum_{\ell=1}^Q d_\ell p_\ell(x),
+    \qquad \sum_{j=1}^n c_j p_\ell(x_j) = 0,
+  \]
+  只要点集关于 $\cat{P}_{m-1}(\R^d)$ 单一可解（unisolvent），鞍点插值系统即非奇异；且二维薄板样条在 Beppo--Levi 半范数 $\iint_{\R^2}(f_{xx}^2 + 2f_{xy}^2 + f_{yy}^2)\,\dd x\,\dd y$ 下极小化弯曲能量，正是定理~\ref{thm:ch5-holladay} 的高维推广。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+在原生空间内积 $\langle f,g\rangle_{\mathcal{N}_\Phi} \coloneqq (2\pi)^{-d/2}\int_{\R^d} \frac{\widehat{f}(\omega)\overline{\widehat{g}(\omega)}}{\widehat{\Phi}(\omega)}\,\dd\omega$ 下，由 Fourier 逆变换有再生恒等式 $\langle f, \Phi(\cdot - x_j)\rangle_{\mathcal{N}_\Phi} = (2\pi)^{-d/2}\int_{\R^d} \widehat{f}(\omega) e^{\mathrm{i}\omega^T x_j}\,\dd\omega = f(x_j)$。对任意插值函数 $f\in\mathcal{N}_\Phi$，余项 $e \coloneqq f - s$ 满足 $e(x_j)=0$（$j=1,\dots,n$），故与每个基函数 $\Phi(\cdot - x_j)$ 正交，从而 $\langle f-s, s\rangle_{\mathcal{N}_\Phi} = \sum_{j=1}^n c_j e(x_j) = 0$，立得勾股等式 \eqref{eq:ch5-rbf-pyth}。进一步，将 Lagrange 基函数记为 $u_j(x) = (A^{-1}\mathbf{k}(x))_j$（其中 $\mathbf{k}(x)_i = \Phi(x-x_i)$），由再生性与 Cauchy--Schwarz 不等式得
+\[
+  |f(x) - s(x)|
+  = \Bigl|\Bigl\langle f - s,\, \Phi(\cdot - x) - \sum_{j=1}^n u_j(x)\Phi(\cdot - x_j)\Bigr\rangle_{\mathcal{N}_\Phi}\Bigr|
+  \le P_{\Phi,X}(x)\|f - s\|_{\mathcal{N}_\Phi},
+\]
+而直接展开后者范数平方即得 $P_{\Phi,X}(x)^2 = \Phi(0) - \mathbf{k}(x)^T A^{-1}\mathbf{k}(x)$。条件正定情形按鞍点矩阵 $\begin{pmatrix}A & P \\ P^T & 0\end{pmatrix}$ 检验零空间：若 $Ac + Pd = 0$ 且 $P^T c = 0$，左乘 $c^T$ 得 $c^T A c = 0$，由条件正定性迫使 $c=0$，再由 $P$ 列满秩（单一可解）得 $d=0$，故解存在唯一。
+\end{proof}
+
+不论使用多项式、样条、稀疏网格还是 RBF，本质上都是用某个 $n$ 维线性子空间去逼近一族函数或参数化偏微分方程的解流形 $\mathcal{M}$。这一线性逼近范式能达到的理论最优极限，由 \textbf{Kolmogorov $n$-宽度}精准刻画。
+
+\begin{theorem}[Kolmogorov $n$-宽度：紧椭球刻画与输运解流形障碍]\label{thm:ch5-kolmogorov-nwidth}\idxtarget{idx:ch5-kolmogorov-n-width}
+设 $X$ 为赋范线性空间，$\mathcal{M}\subseteq X$ 为紧子集。定义 $\mathcal{M}$ 在 $X$ 中的 \textbf{Kolmogorov $n$-宽度}（Kolmogorov $n$-width）为所有 $n$ 维线性子空间所能达到的最坏情形逼近误差的下确界：
+\begin{equation}\label{eq:ch5-nwidth}
+  d_n(\mathcal{M}; X)
+  \coloneqq \inf_{\substack{V_n \subseteq X \\ \dim V_n = n}}
+    \sup_{u \in \mathcal{M}} \inf_{v \in V_n} \|u - v\|_X.
+\end{equation}
+\begin{enumerate}
+  \item \textbf{Hilbert 空间椭球的精确 $n$-宽度}：设 $H$ 为可分 Hilbert 空间，$\{e_k\}_{k=1}^\infty$ 为标准正交基，非增正数列 $\sigma_1 \ge \sigma_2 \ge \cdots \to 0$。对紧椭球 $\mathcal{E} \coloneqq \bigl\{\sum_{k=1}^\infty c_k e_k : \sum_{k=1}^\infty (c_k/\sigma_k)^2 \le 1\bigr\}$，精确成立
+  \[
+    d_n(\mathcal{E}; H) = \sigma_{n+1},
+  \]
+  且下确界由前 $n$ 个主轴张成的子空间 $V_n^* = \operatorname{span}\{e_1,\dots,e_n\}$ 达到（可视为第~2 章 Eckart--Young--Mirsky 定理的无穷维版本）。
+  \item \textbf{输运/激波解流形的代数障碍}：考虑平移阶跃波流形 $\mathcal{M}_{\mathrm{step}} \coloneqq \{\mathbf{1}_{[0,\mu]} : \mu\in[0,1]\} \subset L^2([0,1])$（一维线性对流方程在阶跃初值下的时间演化轨线）。对任意正整数 $n\ge 1$，其 $L^2$ Kolmogorov $n$-宽度严格受制于缓慢代数下界
+  \begin{equation}\label{eq:ch5-step-nwidth}
+    d_n\bigl(\mathcal{M}_{\mathrm{step}};\, L^2([0,1])\bigr)
+    \ge \frac{1}{4\sqrt{n}}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 取 $V_n^* = \operatorname{span}\{e_1,\dots,e_n\}$，对任意 $u = \sum_{k=1}^\infty c_k e_k \in \mathcal{E}$，正交残差满足 $\|(I-\Pi_{V_n^*})u\|_H^2 = \sum_{k>n} c_k^2 \le \sigma_{n+1}^2 \sum_{k>n} (c_k/\sigma_k)^2 \le \sigma_{n+1}^2$，故 $d_n(\mathcal{E};H)\le \sigma_{n+1}$。反之，对任意 $n$ 维子空间 $V_n\subset H$，记 $W_{n+1} \coloneqq \operatorname{span}\{e_1,\dots,e_{n+1}\}$。因 $\dim W_{n+1} = n+1 > \dim V_n$，交空间 $W_{n+1}\cap V_n^\perp$ 必含非零向量 $w = \sum_{k=1}^{n+1} \alpha_k e_k$（归一化使 $\|w\|_H = 1$）。构造 $u \coloneqq \sigma_{n+1} w$：验证 $\sum_{k=1}^{n+1} (\sigma_{n+1}\alpha_k/\sigma_k)^2 \le \sum_{k=1}^{n+1} \alpha_k^2 = 1$，故 $u\in\mathcal{E}$；又 $u\perp V_n$，因此 $\inf_{v\in V_n}\|u-v\|_H = \|u\|_H = \sigma_{n+1}$，从而 $d_n(\mathcal{E};H)\ge \sigma_{n+1}$。
+
+(2) 令 $m \coloneqq 2n$，在流形中取 $2n$ 个等距采样态 $g_k \coloneqq \mathbf{1}_{[0, k/m]} \in \mathcal{M}_{\mathrm{step}}$（$k=1,\dots,m$，约定 $g_0 \coloneqq 0$）。定义分段指示函数 $e_k \coloneqq \sqrt{m}(g_k - g_{k-1}) = \sqrt{m}\,\mathbf{1}_{((k-1)/m,\, k/m]}$（$k=1,\dots,m$）。由构造，各 $e_k$ 支集两两不交且 $\|e_k\|_{L^2} = 1$，构成 $L^2([0,1])$ 中的标准正交族。任取 $n$ 维子空间 $V_n$，记正交投影 $P \coloneqq \Pi_{V_n}$、补投影 $Q \coloneqq I - P$，并取 $V_n$ 的一组标准正交基 $\{v_1,\dots,v_n\}$。由 Bessel 不等式，
+\[
+  \sum_{k=1}^{m} \|P e_k\|_{L^2}^2
+  = \sum_{j=1}^{n} \sum_{k=1}^{m} \langle v_j, e_k\rangle^2
+  \le \sum_{j=1}^{n} \|v_j\|_{L^2}^2 = n.
+\]
+于是 $\sum_{k=1}^m \|Q e_k\|_{L^2}^2 = \sum_{k=1}^m (1 - \|P e_k\|_{L^2}^2) \ge 2n - n = n$。由鸽巢原理，必存在 $k^*\in\{1,\dots,2n\}$ 使 $\|Q e_{k^*}\|_{L^2}^2 \ge \frac{n}{2n} = \frac{1}{2}$，从而
+\[
+  \|Q(g_{k^*} - g_{k^*-1})\|_{L^2}
+  = \frac{1}{\sqrt{2n}}\|Q e_{k^*}\|_{L^2}
+  \ge \frac{1}{2\sqrt{n}}.
+\]
+注意到 $Q g_0 = 0$，由三角不等式必有 $\max_{1\le k\le 2n}\|Q g_k\|_{L^2} \ge \frac{1}{2}\|Q(g_{k^*}-g_{k^*-1})\|_{L^2} \ge \frac{1}{4\sqrt{n}}$。对所有 $n$ 维子空间取下确界即证 \eqref{eq:ch5-step-nwidth}。
+\end{proof}
+
+定理~\ref{thm:ch5-kolmogorov-nwidth} 直接为第~9 章的\textbf{模型降阶}（MOR：本征正交分解 POD 与约化基法 RBM）划定了理论分水岭：对于参数解析依赖的椭圆型偏微分方程解流形，$d_n(\mathcal{M})$ 呈指数衰减 $O(e^{-c n^\alpha})$，极少数线性基即可达到高精度；而对于激波或输运占优的双曲问题，式 \eqref{eq:ch5-step-nwidth} 揭示了任何线性降阶子空间都逃不脱 $O(n^{-1/2})$ 的缓慢衰减，必须引入非线性流形降阶或特征对齐变换。
 
 % ----------------------------------------------------------------------------
 \section{数值镜像：重心插值、AAA 有理逼近与求积实测}\label{sec:ch5-code-mirror}

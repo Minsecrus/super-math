@@ -202,6 +202,35 @@
 作用函子 $[-,K(G,n)]_*$ 并结合悬置-环路伴随，得完全正合的约化上同调长正合列 $\cdots\to h^n(X/A)\to h^n(X)\to h^n(A)\to h^{n+1}(X/A)\to\cdots$。此外同伦不变性与楔和公理 $\bigl[\bigvee_\alpha X_\alpha,K\bigr]_*\iso\prod_\alpha[X_\alpha,K]_*$ 显然成立，且维数公理满足 $h^n(S^0)=\pi_0(K(G,n))=0$（$n\ne 0$）、$h^0(S^0)=G$。由 Eilenberg--Steenrod 唯一性定理（通过比较 CW 胞腔上链复形），自然变换 $T([f])=f^*(\iota_n)$ 在球面上即为恒等同构 $\pi_n(K(G,n))\xrightarrow{h} H_n(K(G,n))\xrightarrow{h^{-1}} G$，从而在一切 CW 复形上诱导同构。
 \end{proof}
 
+以 Eilenberg--MacLane 空间作为单频积木，可以将任意连通 CW 复形沿同伦群维数逐层拆解（对偶于按骨架逐维拼装），并由此建立判定连续映射延拓存在性的障碍理论。
+
+\begin{definition}[Postnikov 塔与 Whitehead 塔]\label{def:ch11-postnikov-whitehead}\idxtarget{idx:ch11-postnikov-tower}
+设 $X$ 为道路连通 CW 复形。
+\begin{enumerate}
+  \item $X$ 的一个 \term{Postnikov 塔}（Postnikov tower）是一列纤维化 $\cdots\to X_n\xrightarrow{p_n} X_{n-1}\to\cdots\to X_1\to X_0=\pt$ 连同相容映射 $f_n\colon X\to X_n$（满足 $p_n\circ f_n = f_{n-1}$），使对每个 $n\ge 1$ 成立
+  \[
+    (f_n)_*\colon \pi_k(X)\xrightarrow{\;\sim\;}\pi_k(X_n)\quad(k\le n),
+    \qquad \pi_k(X_n) = 0\quad(k > n)
+  \]
+  （构造上，对 $X$ 逐维贴附维数 $\ge n+2$ 的胞腔以消去一切 $\pi_{>n}$ 即得 $X_n$）。当 $X$ 为\term{单空间}（例如单连通，即 $\pi_1(X)$ 在所有 $\pi_n(X)$ 上作用平凡）时，每层 $p_n\colon X_n\to X_{n-1}$ 都是以 $K(\pi_n(X),n)$ 为纤维的主纤维化，它作为路径-环路纤维化沿分类映射 $k_{n+1}\colon X_{n-1}\to K(\pi_n(X),n+1)$ 的拉回完全由上同调类（称 \term{$k$-不变量}）$[k_{n+1}]\in H^{n+1}(X_{n-1};\pi_n(X))$ 决定。
+  \item 对偶地，$X$ 的 \term{Whitehead 塔}（Whitehead tower）是一列向下截断低维同伦群的纤维化 $\cdots\to X\langle n\rangle\to X\langle n-1\rangle\to\cdots\to X\langle 1\rangle\to X\langle 0\rangle=X$，其中 $X\langle n\rangle$ 为 $n$-连通覆叠，满足 $\pi_k(X\langle n\rangle)=0$（$k\le n$）且投影在 $k>n$ 上诱导同构 $\pi_k(X\langle n\rangle)\xrightarrow{\sim}\pi_k(X)$；对每个 $n\ge 1$，相邻层 $X\langle n\rangle\to X\langle n-1\rangle$ 的纤维恰为 $K(\pi_n(X), n-1)$（特别地 $X\langle 1\rangle = \tilde X$ 为万有覆叠，其纤维为离散群 $\pi_1(X)=K(\pi_1(X),0)$）。对分类空间 $B\Orth$，其 Whitehead 塔依次给出几何结构群层次 $B\Orth \leftarrow B\SO \leftarrow B\Spin \leftarrow B\mathrm{String}$，相邻层由第~16 章的示性类 $w_1, w_2, \frac{1}{2}p_1$ 分类。
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[CW 映射延拓的障碍理论]\label{thm:ch11-obstruction}\idxtarget{idx:ch11-obstruction-theory}
+设 $(X,A)$ 为相对 CW 对，$Y$ 为单空间（例如单连通空间）。假定连续映射 $f\colon X^{(n)}\cup A\to Y$ 已定义在相对 $n$-骨架上（$n\ge 1$）。对每个 $(n+1)$-胞腔 $e_\alpha^{n+1}\subseteq X\setminus A$（贴附映射 $\varphi_\alpha\colon S^n\to X^{(n)}$），赋值 $e_\alpha^{n+1}\mapsto [f\circ\varphi_\alpha]\in\pi_n(Y)$ 定义胞腔上链 $c^{n+1}(f)\in C^{n+1}_{\mathrm{CW}}(X,A;\pi_n(Y))$，称为\term{障碍上链}（obstruction cochain）。则：
+\begin{enumerate}
+  \item $c^{n+1}(f)$ 必为上循环（$\delta c^{n+1}(f)=0$），且 $f$ 可延拓至 $X^{(n+1)}\cup A$ 当且仅当 $c^{n+1}(f)=0$；
+  \item 保持 $f|_{X^{(n-1)}\cup A}$ 不变而在 $n$-胞腔上修改 $f$，会使 $c^{n+1}(f)$ 改变一个上边缘 $\delta d^n$（其中差异上链 $d^n\in C^n_{\mathrm{CW}}(X,A;\pi_n(Y))$ 记录各 $n$-胞腔上两映射拼成球面的同伦类）；由此，$f|_{X^{(n-1)}\cup A}$ 可重新延拓至 $X^{(n+1)}\cup A$，当且仅当\term{障碍上同调类}
+  \[
+    \bigl[c^{n+1}(f)\bigr] \in H^{n+1}\bigl(X,A;\,\pi_n(Y)\bigr)
+  \]
+  为零。
+\end{enumerate}
+\end{theorem}
+
+特别地，若 $Y$ 是 $(n-1)$-连通空间，任何 $A\to Y$ 都可无障碍延拓至 $X^{(n)}\cup A$，遇到的首个非平凡障碍落入 $H^{n+1}(X,A;\pi_n(Y))$（称为\term{第一障碍}）；当 $Y=K(G,n)$ 时更高维同伦群全为零，从而第一障碍之后再无延拓障碍，这从障碍理论角度直接解释了定理~\ref{thm:ch11-em-rep} 的可表性（而将其推广至纤维丛截面延拓问题，则在第~16 章直接导出向量丛的 Euler 类与 Stiefel--Whitney 类）。
+
 有了纤维化与上同调，便需要系统计算纤维化 $F\to E\xrightarrow{p} B$ 的总空间上同调环。核心代数工具是\term{正合偶}与\term{谱序列}。
 
 \begin{lemma}[正合偶的导出偶]\label{lem:ch11-exact-couple}
@@ -284,6 +313,36 @@
   \]
 \end{enumerate}
 \end{corollary}
+
+纤维化长正合列与 Serre 谱序列的一个重要几何应用是刻画流形上多粒子无碰撞构型空间的同伦与上同调结构。
+
+\begin{definition}[有序与无序构型空间]\label{def:ch11-conf-space}
+设 $M$ 为拓扑流形，$n\ge 1$。定义 $M$ 上 $n$ 点的\term{有序构型空间}（ordered configuration space）与\term{无序构型空间}为
+\begin{align*}
+  \mathrm{Conf}_n(M) &\coloneqq \bigl\{(x_1,\dots,x_n)\in M^n \mid x_i \neq x_j,\;\forall\,i\neq j\bigr\}, \\
+  \mathrm{UConf}_n(M) &\coloneqq \mathrm{Conf}_n(M)/S_n,
+\end{align*}
+其中对称群 $S_n$ 通过置换坐标自由作用在 $\mathrm{Conf}_n(M)$ 上，故商投影 $\mathrm{Conf}_n(M)\to\mathrm{UConf}_n(M)$ 为正规 $n!$-叶覆叠。
+\end{definition}
+
+\begin{theorem}[Fadell--Neuwirth 纤维化定理与平面构型空间]\label{thm:ch11-fadell-neuwirth}
+设 $M$ 为连通无边光滑流形（$\dim M\ge 2$），$1\le k < n$。则遗忘后 $n-k$ 个坐标的投影
+\begin{equation}\label{eq:ch11-fadell-neuwirth}
+  \pi_{n,k}\colon \mathrm{Conf}_n(M)\longrightarrow \mathrm{Conf}_k(M),
+  \qquad (x_1,\dots,x_n)\longmapsto (x_1,\dots,x_k)
+\end{equation}
+是局部平凡纤维丛（从而为 Serre 纤维化），其典型纤维为 $\mathrm{Conf}_{n-k}(M\setminus\{p_1,\dots,p_k\})$。特别地，当 $M=\R^2=\C$ 时：
+\begin{enumerate}
+  \item $\mathrm{Conf}_n(\C)$ 与 $\mathrm{UConf}_n(\C)$ 皆为非球面空间（$\pi_m=0$，$\forall\,m\ge 2$），即 $\mathrm{Conf}_n(\C)\simeq K(P_n,1)$、$\mathrm{UConf}_n(\C)\simeq K(B_n,1)$，其中 $B_n\coloneqq\pi_1(\mathrm{UConf}_n(\C))$ 为 \term{Artin 辫群}（Artin braid group），$P_n\coloneqq\pi_1(\mathrm{Conf}_n(\C))$ 为\term{纯辫群}（pure braid group），且构成短正合列 $1\to P_n\to B_n\to S_n\to 1$；
+  \item 整系数上同调环 $H^*(\mathrm{Conf}_n(\C);\Z)$ 由 $1$ 次对数形式类 $\omega_{ij}\coloneqq\bigl[\frac{1}{2\pi i}\frac{\dd(z_i-z_j)}{z_i-z_j}\bigr]$（$1\le i<j\le n$，约定 $\omega_{ji}=\omega_{ij}$）作为分次交换代数生成，其定义关系恰好是全体\term{Arnold 关系} $\omega_{ij}\omega_{jk}+\omega_{jk}\omega_{ki}+\omega_{ki}\omega_{ij}=0$，且 Poincar\'e 多项式为 $\prod_{r=0}^{n-1}(1+rt)$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[纤维化构造与非球面性证明]
+给定底点 $\mathbf{p}=(p_1,\dots,p_k)\in\mathrm{Conf}_k(M)$，选取两两不相交的坐标开球 $B_1,\dots,B_k\subset M$ 使 $p_i\in B_i$。存在光滑映射族 $\phi\colon (B_1\times\cdots\times B_k)\times M\to M$，使对每个 $\mathbf{x}=(x_1,\dots,x_k)\in\prod B_i$，$\phi_{\mathbf{x}}\in\Diff_c(M)$ 支集落在 $\bigsqcup B_i$ 内且将 $p_i$ 映至 $x_i$（在各独立坐标球上作紧支平移同痕拼合即得）。由此映射 $(\mathbf{x}, y_{k+1},\dots,y_n)\mapsto\bigl(x_1,\dots,x_k,\phi_{\mathbf{x}}(y_{k+1}),\dots,\phi_{\mathbf{x}}(y_n)\bigr)$ 给出 $\pi_{n,k}$ 在开邻域 $\prod_{i=1}^k B_i$ 上的显式局部平凡化。
+
+对 (1)，取 $M=\C$ 与 $k=n-1$，纤维化 \eqref{eq:ch11-fadell-neuwirth} 的纤维是挖去 $n-1$ 个点的复平面 $\C\setminus\{p_1,\dots,p_{n-1}\}\simeq\bigvee_{r=1}^{n-1} S^1$，其万有覆叠为树（可缩），故 $\pi_m=0$（$m\ge 2$）。对 $n$ 归纳（$n=1$ 时 $\mathrm{Conf}_1(\C)=\C$ 可缩），代入定理~\ref{thm:ch11-fibration-les} 的纤维化同伦长正合列立得 $\pi_m(\mathrm{Conf}_n(\C))=0$（$\forall\,m\ge 2$）；由 $n!$-叶覆叠定理~\ref{thm:ch11-abelian}(2) 知 $\mathrm{UConf}_n(\C)$ 亦非球面且诱导出短正合列 $1\to P_n\to B_n\to S_n\to 1$（该辫群恰为第~13 章纽结与链环的辫表示基础）。对 (2)，在 $\C\setminus\{p_1,\dots,p_{n-1}\}$ 上利用 $\omega_{ij}$ 的外代数关系与 Serre 谱序列在 $E_2$ 页坍塌归纳即得 Poincar\'e 多项式与 Arnold 展示。
+\end{proof}
 
 % ============================================================================
 \section{有理同伦论导引：Sullivan 极小模型}\label{sec:ch11-rational-homotopy}

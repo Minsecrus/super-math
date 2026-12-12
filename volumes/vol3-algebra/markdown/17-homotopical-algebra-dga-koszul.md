@@ -333,6 +333,26 @@ $$
 > **注 17.35（障碍与 Hochschild 上同调）**：
   一阶以上的提升由 $T^2(B) = D^2(B/k; B)$ 控制：对 Artin 局部 $k$-代数的小扩张 $0 \to J \to \Lambda' \to \Lambda \to 0$（${\mathfrak{m}}_{\Lambda'}J = 0$）与平坦形变 $B_\Lambda$，存在障碍类 $\mathrm{ob} \in T^2(B) \otimes_k J$，它为零当且仅当 $B_\Lambda$ 可提升为 $\Lambda'$ 上的平坦形变，且提升存在时，其同构类构成 $T^1(B) \otimes_k J$ 的主齐性空间（证明从略）。推论 17.29 中完全交 $B$ 的 ${\mathbb{L}}_{B/k}$ 拟同构于两项都是有限自由模的复形 $[N_1 \to N_0]$（一般的局部完全交在局部上如此），由正合三角 $N_0 \to {\mathbb{L}} \to N_1[1]$ 与 $\operatorname{Ext}^2_B(N_0, M) = 0$ 得 $\operatorname{Ext}^2_B({\mathbb{L}}, M)$ 是 $\operatorname{Ext}^1_B(N_1, M) = 0$ 的商，故 $T^2(B) = 0$，形变无障碍。与第 6.2 节比较：$\mathit{HH}^2(B)$ 分类 $B$ 作为结合代数的无穷小形变，其中乘法保持交换的那些由对称 $2$-上循环给出；$\operatorname{char} k = 0$ 时 Hochschild 上同调有 Hodge 分解，第一个分量（Harrison 上同调）满足 $\operatorname{Harr}^{n+1}(B, M) \cong D^n(B/k; M)$。光滑 $B$ 的 $T^1 = 0$ 而 $\mathit{HH}^2(B) \cong \bigwedge^2_B\operatorname{Der}_k(B)$（HKR 定理），所以 $k[x, y]$ 到 Weyl 代数的形变（第 6.2 节）必然是非交换的。
 
+### 17.3.4 导出代数几何鸟瞰
+
+在经典概形理论（第 12 章）中，两个闭子概形沿非横向位置相交时，纤维积的坐标环 $B \otimes_A C$ 会丢失高阶 $\operatorname{Tor}$ 信息；在形变理论中，基变需要平坦性假设（定理 17.28(3)），且一阶切空间与二阶障碍被迫分离处理。**导出代数几何**（derived algebraic geometry，DAG）以本节的单纯交换环取代普通交换环，使上述所有导出结构成为几何空间本身的内在部分。
+
+> [!NOTE] 定义 17.36（导出仿射概形与导出概形）
+> 设 $A_\bullet$ 为单纯交换环（特征 $0$ 时等价于非负同调次 CDGA）。其**导出仿射概形**（derived affine scheme）$X = \operatorname{Spec}(A_\bullet)$ 定义为底拓扑空间 $|X| \coloneqq \operatorname{Spec}(\pi_0(A_\bullet))$ 配以取值于单纯交换环（的 $\infty$-范畴，见卷一·第 18 章）的结构层 ${\mathcal{O}}_X$，使其在主开集 $D(f)$（$f \in \pi_0(A_\bullet)$）上的截面为同伦局部化 $(A_\bullet)_f$，满足 $\pi_i((A_\bullet)_f) \cong \pi_i(A_\bullet)_f$。一般地，拓扑空间配单纯交换环层 $(X, {\mathcal{O}}_X)$ 若局部同构于导出仿射概形，且每个同伦层 $\pi_i({\mathcal{O}}_X)$ 都是底经典概形 $t_0(X) \coloneqq (|X|, \pi_0({\mathcal{O}}_X))$（称为**经典截断**，classical truncation）上的准凝聚模层，则称 $X$ 为**导出概形**（derived scheme）。
+
+普通概形恰对应 $\pi_i({\mathcal{O}}_X) = 0$（$i \ge 1$）的离散情形。在导出概形范畴中，纤维积由第 17.1 节的导出张量积给出：对仿射态射 $\operatorname{Spec}(B_\bullet) \to \operatorname{Spec}(A_\bullet) \leftarrow \operatorname{Spec}(C_\bullet)$，其**导出纤维积**（derived fiber product）为
+
+$$
+\begin{aligned}
+    \operatorname{Spec}(B_\bullet) &\times^{\mathbf{L}}_{\operatorname{Spec}(A_\bullet)} \operatorname{Spec}(C_\bullet) \\
+    &\coloneqq \operatorname{Spec}\bigl(B_\bullet \otimes^{\mathbf{L}}_{A_\bullet} C_\bullet\bigr),
+  \end{aligned}
+$$
+
+其结构层同伦群满足 $\pi_i\bigl(B_\bullet \otimes^{\mathbf{L}}_{A_\bullet} C_\bullet\bigr) \cong \operatorname{Tor}_i^{A_\bullet}(B_\bullet, C_\bullet)$。当两个闭子概形 $Y, Z \subseteq X$ 发生非横向相交（例如 ${\mathbb{A}}^2_k$ 中直线 $V(x)$ 与自身的自交）时，经典纤维积仅得 $\operatorname{Spec} k[y]$，而导出纤维积 $V(x) \times^{\mathbf{L}}_{{\mathbb{A}}^2_k} V(x)$ 的结构环是 Koszul CDGA $K(x; k[y]) = k[y][e]/(e^2)$（$|e| = 1, de = 0$），其非零 $\pi_1 \cong k[y]$ 精确记录了超额相交；在局部交点 $P$ 处，结构层同伦群的交错长度和 $\sum_{i \ge 0} (-1)^i \ell\bigl(\operatorname{Tor}_i^{{\mathcal{O}}_{X,P}}({\mathcal{O}}_{Y,P}, {\mathcal{O}}_{Z,P})\bigr)$ 正是 **Serre 相交重数公式**。
+
+余切复形（定义 17.26）同样无条件地粘合为任意导出概形态射 $f \colon X \to Y$ 的**相对余切复形** ${\mathbb{L}}_{X/Y} \in \mathrm{QCoh}(X)$，且对*任意*导出基变换 $Y' \to Y$ 自动满足 ${\mathbb{L}}_{X'/Y'} \simeq g^*{\mathbb{L}}_{X/Y}$（无需平坦或 $\operatorname{Tor}$-独立性假设），传递正合三角也整体成立。此外，导出概形与导出 Artin 叠（卷一·第 16–18 章）将模空间（第 13.3 节）的无穷小形变 $T^1$ 与障碍空间 $T^2$ 统一编码进 ${\mathbb{L}}_X$ 的同伦群中：光滑与局部完全交模空间自然升级为**准光滑**（quasi-smooth，即 ${\mathbb{L}}_X$ 具有同调 $[0, 1]$-振幅——上同调 $[-1, 0]$-振幅——的完美复形）导出概形，其结构层的 $K_0$-类直接给出计数几何中的虚拟基本类。
+
 ## 17.4 形式化与符号镜像
 
 ### 17.4.1 SymPy：Hilbert 级数与 Koszul 复形的维数计数
@@ -489,7 +509,7 @@ end DGMirror
 > - **DGA 的拟同构分类**：域上 DGA 在拟同构串意义下由极小 $A_\infty$-代数 $(H_*A, m_2, m_3, \dots)$ 在 $A_\infty$-同构下完全决定（定理 17.9）；$H_*A$ 只是一阶信息，非平凡的 Massey 积（命题 17.11）是形式性的障碍。单连通有理空间的有理同伦型由极小 Sullivan 模型完全分类（卷四·第 11 章）。
 > - **导出张量积**：任何 dg 模都有半自由分解，K-投射/K-平坦对象上的普通函子计算导出函子；$\operatorname{Tor}^A_*(k,k) = H_*(BA)$。导出范畴与模型范畴的一般理论见卷一·第 17 章，模上的 $\operatorname{Tor}$、$\operatorname{Ext}$ 见第 5.3 节。
 > - **Koszul 对偶**：二次代数 $A$ 是 Koszul 的，当且仅当 $\operatorname{Tor}^A(k,k)$ 集中在对角线，此时 $\operatorname{Ext}_A(k,k) = A^!$、$\Omega(A^{\text{!`}})$ 是极小模型，且 $H_A(t)H_{A^!}(-t) = 1$（必要不充分）。$\operatorname{Sym} V \leftrightarrow \bigwedge V^*$ 回到第 10.1 节的 Koszul 复形；$\mathrm{Com}^! = \mathrm{Lie}$、$\mathrm{Ass}^! = \mathrm{Ass}$ 是卷一·第 14 章算畴理论中的对应陈述。
-> - **余切复形**：$H_0({\mathbb{L}}_{B/A}) = \Omega_{B/A}$（第 13.2 节）；${\mathbb{L}} \simeq 0$ 刻画平展，${\mathbb{L}}$ 集中在零次且投射刻画光滑，${\mathbb{L}}$ 为两项完美复形刻画局部完全交。$D^0 = \operatorname{Der}$，$D^1 = \operatorname{Exal}$ 分类平方零扩张与一阶形变（$T^1$，超曲面情形为 Tjurina 代数），$D^2$ 容纳障碍；结合代数一侧的对应物是第 6.2 节的 $\mathit{HH}^2$ 与 $\mathit{HH}^3$，特征零时 $D^n \cong \operatorname{Harr}^{n+1}$。
+> - **余切复形与导出几何**：$H_0({\mathbb{L}}_{B/A}) = \Omega_{B/A}$（第 13.2 节）；${\mathbb{L}} \simeq 0$ 刻画平展，${\mathbb{L}}$ 集中在零次且投射刻画光滑，${\mathbb{L}}$ 为两项完美复形刻画局部完全交。$D^0 = \operatorname{Der}$，$D^1 = \operatorname{Exal}$ 分类平方零扩张与一阶形变（$T^1$，超曲面情形为 Tjurina 代数），$D^2$ 容纳障碍；结合代数一侧的对应物是第 6.2 节的 $\mathit{HH}^2$ 与 $\mathit{HH}^3$，特征零时 $D^n \cong \operatorname{Harr}^{n+1}$。以单纯交换环为局部模型的导出概形 $\operatorname{Spec}(A_\bullet)$ 将导出张量积实现为导出纤维积 $\times^{\mathbf{L}}$，并使 ${\mathbb{L}}_{X/Y}$ 无条件满足基变换，直接支撑现代相交理论与形变–障碍理论。
 
 ## 本章习题
 

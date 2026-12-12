@@ -364,10 +364,92 @@
   它将 $\cat{A}$ 嵌入为左 $R$-模范畴 $\Mod_R$ 的一个满子范畴，且精确保持核、余核与一切正合列。
 \end{theorem}
 
+\begin{proof}[证明梗概（经由 Grothendieck 范畴与内射余生成元）]
+  该定理的关键在于借助下文将引入的 Grothendieck 阿贝尔范畴及其足够多内射对象定理（定理~\ref{thm:ch10-enough-injectives}）：
+  \begin{enumerate}[leftmargin=1.8em]
+    \item 考察全体协变左正合加性函子 $\cat{A} \to \Ab$ 构成的范畴 $\cat{L} \coloneqq \mathrm{Lex}(\cat{A}, \Ab)$。它既是函子范畴 $\Fun_{\mathrm{add}}(\cat{A}, \Ab)$ 的左正合反射局部化，又是满足公理 (AB5) 且以 $\bigoplus_{A \in \cat{A}} h^A$（其中 $h^A \coloneqq \Hom_{\cat{A}}(A, -)$）为生成元的 Grothendieck 阿贝尔范畴。由米田引理，逆变嵌入 $h : \cat{A}\op \hookrightarrow \cat{L}$ 全忠实，且对 $\cat{A}$ 中任意短正合列 $0 \to A \to B \to C \to 0$ 与 $F \in \cat{L}$，诱导列 $0 \to F(A) \to F(B) \to F(C)$ 正合，说明 $h^B \to h^A$ 在 $\cat{L}$ 中为满态射，故 $h$ \textbf{正合}。
+    \item 由定理~\ref{thm:ch10-enough-injectives}，将小余积 $\bigl(\bigoplus_{A \in \cat{A}} h^A\bigr) \oplus \bigl(\bigoplus_{A, K \subseteq h^A} h^A/K\bigr)$ 嵌入 $\cat{L}$ 中某个内射对象 $I$，则 $I$ 是 $\cat{L}$ 的\textbf{内射余生成元}，且每个 $h^A$ 均嵌入单一副本 $I$。
+    \item 取对偶范畴 $\cat{B} \coloneqq \cat{L}\op$。此时 $h\op : \cat{A} \hookrightarrow \cat{B}$ 为协变、全忠实且正合的嵌入（下将 $h\op(A)$ 简记为 $A$）；对象 $P \coloneqq I$ 是 $\cat{B}$ 的\textbf{投射生成元}，并且对每个 $A \in \cat{A}$ 存在来自单一副本 $P$ 的满态射 $p : P \twoheadrightarrow A$。
+    \item 令 $R \coloneqq \End_{\cat{B}}(P)\op$，定义 $E(X) \coloneqq \Hom_{\cat{B}}(P, h\op(X)) \in \Mod_R$（$R$ 以预复合右作用等价为左 $R$-模结构）。因 $P$ 投射故 $E$ \textbf{正合}；因 $P$ 为生成元故 $E$ \textbf{忠实}。最后验证\textbf{满性}：任给 $R$-模同态 $\varphi : E(A) \to E(B)$，取满态射 $p : P \twoheadrightarrow A$ 及其核 $k : K \hookrightarrow P$。因 $P$ 为生成元，欲证 $\varphi(p) \circ k = 0$ 只需检验对任意 $u : P \to K$ 皆有 $\varphi(p) \circ (k \circ u) = \varphi(p \circ k \circ u) = \varphi(0) = 0$（利用 $k \circ u \in R$ 与 $\varphi$ 的 $R$-线性性）。故存在唯一 $f : A \to B$（由 $h\op$ 全忠实亦属 $\cat{A}$）使 $f \circ p = \varphi(p)$；对任意 $g : P \to A$，因 $P$ 投射故存在 $r \in R$ 使 $g = p \circ r$，从而 $\varphi(g) = \varphi(p) \circ r = f \circ g = E(f)(g)$，即 $\varphi = E(f)$。
+  \end{enumerate}
+\end{proof}
+
 \begin{masterbox}[Freyd--Mitchell 嵌入定理的深层意涵]
   由于任何有限图追踪只涉及有限个对象与态射，总可将其放入某个小阿贝尔满子范畴中，故 Freyd--Mitchell 定理确实允许我们将蛇引理、五引理等有限图性质归约到 $R$-模上用元素追踪证明。另一方面，该定理在方法论上同样提供了反向启示：既然一般阿贝尔范畴的有限图结论皆适用于模范畴，在证明模范畴中的纯同调性质时，主动舍弃显式元素、直接在一般阿贝尔范畴中工作，往往有助于聚焦问题的结构本质。
   此外，该定理还有两处重要的技术前提值得留意：其一，定理要求 $\cat{A}$ 是\textbf{小}范畴（对大阿贝尔范畴，例如稳定同伦范畴所嵌入的“Freyd 范畴”，甚至不存在任何向 $\Set$ 的忠实嵌入）；其二，若只要求正合嵌入到 $\Ab$（而不必满），则存在无需选择公理且典范自然的嵌入构造。
 \end{masterbox}
+
+\subsection{Grothendieck 阿贝尔范畴、Baer 判准与足够多内射对象}
+\label{subsec:ch10-grothendieck-baer}
+
+一般阿贝尔范畴（如 $\Ab\op$ 或某些几何层范畴）未必存在足够多投射对象，因此现代代数几何（如层上同调）高度依赖\textbf{内射分解}。Grothendieck 通过引入无穷余极限正合公理 (AB5)，一举确立了层范畴与模范畴拥有足够多内射对象的统一框架。
+
+\begin{definition}[Grothendieck 公理 AB3--AB5 与 Grothendieck 阿贝尔范畴]
+  \label{def:ch10-grothendieck-abelian}
+  \idxtarget{idx:grothendieck_abelian}设 $\cat{A}$ 为局部小阿贝尔范畴，其无穷余极限性质按强度分级如下：
+  \begin{enumerate}[leftmargin=2.8em]
+    \item[\textbf{(AB3)}] $\cat{A}$ 存在所有小余积（在有余核的前提下等价于余完备）；
+    \item[\textbf{(AB4)}] 满足 (AB3)，且小余积函子是正合的（即一族单态射的余积仍为单态射）；
+    \item[\textbf{(AB5)}] 满足 (AB3)，且所有\textbf{过滤余极限}（第~14 章）是正合的。等价地，对任意对象 $X$、子对象 $A \subseteq X$ 及有向子对象族 $\{B_i\}_{i \in I}$，满足无限分配律
+    \[
+      A \cap \sum_{i \in I} B_i \;=\; \sum_{i \in I} (A \cap B_i).
+    \]
+  \end{enumerate}
+  称对象 $G \in \Obj(\cat{A})$ 为\textbf{生成元}（generator，亦称分离对象），若 $\Hom_{\cat{A}}(G, -) : \cat{A} \to \Ab$ 忠实（在 (AB3) 下等价于每个对象皆为 $G$ 若干副本余积的商对象 $\bigoplus_{i \in I} G \twoheadrightarrow X$）。满足公理 \textbf{(AB5)} 且存在生成元的阿贝尔范畴称为\textbf{Grothendieck 阿贝尔范畴}（Grothendieck abelian category）。
+\end{definition}
+
+模范畴 $\Mod_R$（生成元为 $R$）与任意小景上的阿贝尔群层范畴 $\Sh_{\Ab}(\cat{C}, J)$（生成元为自由层 $\bigoplus_{c \in \cat{C}} \Z_{\yon(c)}$ 的层化）都是典型的 Grothendieck 阿贝尔范畴；相反，有限维向量空间范畴因缺乏无穷直和而不满足 (AB3)，$\Ab\op$ 虽满足 (AB3) 却不满足 (AB5)（无穷直积在 $\Ab$ 中虽正合，但反滤极限 $\varprojlim$ 一般不右正合，存在非零 $\varprojlim^1$）。
+
+判定一个对象是否为内射对象，理论上需检验\textbf{所有}单态射 $A \hookrightarrow B$ 的延拓性；Baer 判准将其大幅约简为仅需检验生成元 $G$（在 $\Mod_R$ 中即左理想 $I \subseteq R$）的子对象。
+
+\begin{proposition}[Baer 判准（模范畴与 Grothendieck 范畴版）]
+  \label{prop:ch10-baer-criterion}
+  \idxtarget{idx:baer_criterion}
+  \begin{enumerate}[leftmargin=2em]
+    \item \textbf{模范畴版}：左 $R$-模 $E \in \Mod_R$ 是内射模，\textbf{当且仅当}对 $R$ 的每个左理想 $I \subseteq R$，任意 $R$-模同态 $\varphi : I \to E$ 都可延拓为同态 $\tilde{\varphi} : R \to E$（亦见卷三·第~5 章）。特别地，当 $R$ 为主理想整环（如 $R = \Z$）时，$E$ 是内射模当且仅当 $E$ 是\textbf{可除模}（对一切非零 $r \in R$ 与 $e \in E$ 存在 $x \in E$ 使 $rx = e$），由此立知 $\Q$ 与 $\Q/\Z$ 都是内射 $\Z$-模。
+    \item \textbf{Grothendieck 范畴版}：设 $\cat{A}$ 为带生成元 $G$ 的 Grothendieck 阿贝尔范畴。则对象 $E \in \cat{A}$ 为内射对象，当且仅当对 $G$ 的每个子对象 $U \hookrightarrow G$，任意态射 $U \to E$ 皆可延拓至 $G \to E$。
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  必要性平凡。证 (2) 的充分性（取 $\cat{A} = \Mod_R,\, G = R$ 即得 (1)）：设 $A \hookrightarrow B$ 为任意单态射，$f : A \to E$ 为任意态射。考察由子对象 $A \subseteq A' \subseteq B$ 与延拓 $f' : A' \to E$（满足 $f'|_A = f$）构成的偏序集 $\mathcal{P}$。对 $\mathcal{P}$ 中任意全序链 $\{(A_\alpha, f_\alpha)\}$，由 (AB5) 知并集 $A' = \sum_\alpha A_\alpha = \Colim_\alpha A_\alpha \hookrightarrow B$ 仍是子对象且 $(f_\alpha)$ 唯一粘合为 $f' : A' \to E$。由 Zorn 引理取极大元 $(M, g)$，断言 $M = B$。若 $M \subsetneq B$，因 $G$ 是生成元，存在态射 $u : G \to B$ 使 $\Img(u) \not\subseteq M$。令 $U \coloneqq u^{-1}(M) = G \times_B M \hookrightarrow G$，由假设态射 $g \circ (u|_U) : U \to E$ 可延拓为 $h : G \to E$。由于 $M + \Img(u) \iso (M \oplus G)/\Ker((i_M, u))$，且在拉回核 $\Ker((i_M, u)) \iso U$（以 $(u|_U, -j_U)$ 嵌入 $M \oplus G$）上满足 $g \circ (u|_U) - h|_U = 0$，态射对 $(g, h)$ 诱导良定义延拓 $\tilde{g} : M + \Img(u) \to E$，与 $(M, g)$ 的极大性矛盾。故 $M = B$，$E$ 内射。
+\end{proof}
+
+\begin{theorem}[Grothendieck 足够多内射对象定理]
+  \label{thm:ch10-enough-injectives}
+  每一个 Grothendieck 阿贝尔范畴 $\cat{A}$ 都\textbf{有足够多内射对象}（即对任意 $X \in \cat{A}$，存在单态射 $X \hookrightarrow E$ 使 $E$ 为内射对象）。特别地，$\Mod_R$ 与 $\Sh_{\Ab}(\cat{C}, J)$ 均有足够多内射对象。
+\end{theorem}
+
+\begin{proof}[证明梗概]
+  在 $\Mod_R$ 中有极简洁的直接构造：先对任意阿贝尔群 $A \in \Ab$，考虑求值嵌入 $A \hookrightarrow \prod_{\chi \in \Hom_{\Z}(A, \Q/\Z)} \Q/\Z$（因 $\Q/\Z$ 为可除群故内射，任意非零元 $a \in A$ 可先在 $\langle a \rangle$ 上映至 $\Q/\Z$ 非零元再由内射性延拓至 $A$，故该积映射为单射，且内射对象之积仍内射）；再对任意 $R$-模 $M$，取 $\Ab$ 中嵌入 $M \hookrightarrow Q$（$Q$ 内射），由精确遗忘函子与余诱导的伴随 $U \adj \Hom_{\Z}(R, -)$，右伴随 $\Hom_{\Z}(R, -)$ 保持内射对象，复合即得 $M \hookrightarrow \Hom_{\Z}(R, M) \hookrightarrow \Hom_{\Z}(R, Q)$。
+
+  对一般带生成元 $G$ 的 Grothendieck 范畴 $\cat{A}$，由于 $\cat{A}$ 良幂，$G$ 的全部子对象 $\{j_\alpha : U_\alpha \hookrightarrow G\}_{\alpha \in \Lambda}$ 构成小集合。利用类似 Quillen 小对象论证（第~17 章）的超限推出构造：令 $E_0 \coloneqq X$；在后继步 $\beta + 1$，对所有 $\alpha \in \Lambda$ 与态射 $f : U_\alpha \to E_\beta$，沿单态射 $\bigoplus j_\alpha : \bigoplus U_\alpha \hookrightarrow \bigoplus G$（由 (AB4) 为单）作推出得到单态射 $E_\beta \hookrightarrow E_{\beta+1}$；在极限序数步 $\lambda$ 取过滤余极限 $E_\lambda \coloneqq \Colim_{\beta < \lambda} E_\beta$（由 (AB5) 保持单态射）。取正则基数 $\kappa > |\Sub_{\cat{A}}(G)|$，由 (AB5) 知对任意 $f : U_\alpha \to E_\kappa$，递增子对象链 $\{f^{-1}(E_\beta)\}_{\beta < \kappa} \subseteq \Sub_{\cat{A}}(U_\alpha)$ 之并为 $U_\alpha$ 且势受限于 $|\Sub_{\cat{A}}(G)| < \kappa$，故必在某 $\beta < \kappa$ 处稳定，即 $f$ 分解通过 $E_\beta$，从而在 $E_{\beta+1} \hookrightarrow E_\kappa$ 中已获延拓至 $G$。由 Baer 判准（命题~\ref{prop:ch10-baer-criterion}(2)），$E_\kappa$ 即为内射对象。
+\end{proof}
+
+\begin{theorem}[Gabriel--Popescu 定理]
+  \label{thm:ch10-gabriel-popescu}
+  \idxtarget{idx:gabriel_popescu}设 $\cat{A}$ 为带生成元 $G$ 的 Grothendieck 阿贝尔范畴，记环 $R \coloneqq \End_{\cat{A}}(G)\op$。则函子
+  \[
+    T \coloneqq \Hom_{\cat{A}}(G, -) : \cat{A} \longrightarrow \Mod_R
+  \]
+  是\textbf{全忠实的}，且拥有一个\textbf{正合左伴随} $S : \Mod_R \to \cat{A}$。换言之，每一个 Grothendieck 阿贝尔范畴都等价于某个模范畴 $\Mod_R$ 的正合反射局部化（亦即关于某个局部化 Serre 子范畴的商范畴）。
+\end{theorem}
+
+（注：当 $G$ 不仅是生成元，还是有限生成投射生成元时，上述 $T$ 本身正合且成为范畴等价，这正是下文 Morita 理论的核心。）
+
+\begin{proposition}[Eilenberg--Watts 定理与 Morita 等价]
+  \label{prop:ch10-morita-ew}
+  \idxtarget{idx:morita_equivalence}设 $R, S$ 为带单位元结合环。
+  \begin{enumerate}[leftmargin=2em]
+    \item \textbf{Eilenberg--Watts 定理}：加性函子 $F : \Mod_R \to \Mod_S$ 是右正合且保持任意小余积（即余连续）的，\textbf{当且仅当}存在自然同构 $F \iso M \otimes_R -$，其中 $M \coloneqq F(R)$ 为自然 $(S, R)$-双模（对偶地，左正合且保小积 $\iff$ 存在 $(R, S)$-双模 $N$ 使 $F \iso \Hom_R(N, -)$）。
+    \item \textbf{Morita 等价}：称环 $R$ 与 $S$ 为\textbf{Morita 等价}的，若其模范畴等价（$\Mod_R \eqv \Mod_S$）。由 Eilenberg--Watts 定理，这等价于存在 $(S, R)$-双模 $P$ 与 $(R, S)$-双模 $Q$ 使 $P \otimes_R Q \iso S$ 且 $Q \otimes_S P \iso R$，亦等价于存在有限生成投射生成元（\textbf{投射生成子}，progenerator）$Q \in \Mod_R$ 使 $S \iso \End_R(Q)\op$（此时取 $P = \Hom_R(Q, R)$）。特别地，对任意 $n \ge 1$，环 $R$ 与矩阵环 $M_n(R)$ 恒为 Morita 等价（取 $Q = R^n$）。
+  \end{enumerate}
+\end{proposition}
+
+\begin{remark}[Quillen 正合范畴]
+  \label{rem:ch10-quillen-exact}
+  \idxtarget{idx:quillen_exact_cat}许多重要数学对象所在范畴只是加性范畴而非阿贝尔范畴（如有限生成投射模范畴 $\mathbf{Proj}_R$、概形上的局部自由向量丛范畴、Banach / Fr\'echet 空间范畴）。\textbf{Quillen 正合范畴}（Quillen exact category）指配备一族特选核--余核对 $A \rightarrowtail B \twoheadrightarrow C$（称为\textbf{容许短正合列}，前箭称膨胀 inflation、后箭称紧缩 deflation）的加性范畴，要求其对同构封闭、包含一切分裂短正合列、膨胀与紧缩分别对复合封闭，且膨胀对推出稳定、紧缩对拉回稳定。Quillen 正合范畴足以定义 Yoneda $\operatorname{Ext}^1$、导出范畴以及代数 $K$-理论，是阿贝尔范畴向泛函分析与非交换几何延伸的标准载体。
+\end{remark}
 
 % ============================================================================
 \section{正合函子、链复形与导出函子初探}
@@ -448,19 +530,68 @@
 
 在 $\Mod_R$ 中，所有自由模都是投射模，而一般投射模恰好是自由模的直和项，例如 $\Z/3\Z$ 是非自由的投射 $\Z/6\Z$-模；而 $\Z/2\Z$ 作为 $\Z$-模拥有有限投射分解 $0 \to \Z \xrightarrow{\cdot 2} \Z \to \Z/2\Z \to 0$，作为 $\Z/4\Z$-模则只有无穷周期投射分解 $\cdots \xrightarrow{\cdot 2} \Z/4\Z \xrightarrow{\cdot 2} \Z/4\Z \to \Z/2\Z \to 0$。
 
+为保证借助分解定义的导出函子不依赖于分解的选取，并且能够从短正合列系统导出长正合列，我们需要同调代数的两条基本技术引理：
+
+\begin{lemma}[比较引理与马蹄引理]
+  \label{lem:ch10-comparison-horseshoe}
+  \idxtarget{idx:comparison_horseshoe}设 $\cat{A}$ 为阿贝尔范畴。
+  \begin{enumerate}[leftmargin=2em]
+    \item \textbf{比较引理}（Comparison Lemma）：设 $f : M \to N$ 为态射，$P_\bullet \to M \to 0$ 为复形且每个 $P_n$ 均为投射对象，$Q_\bullet \to N \to 0$ 为正合列。则 $f$ 可提升为链映射 $f_\bullet : P_\bullet \to Q_\bullet$，并且任意两个这样的提升在 $\Ch(\cat{A})$ 中\textbf{链同伦}。对偶地，若 $0 \to M \to J^\bullet$ 正合且 $0 \to N \to I^\bullet$ 为内射对象构成的复形，则任意态射 $f : M \to N$ 皆可延拓为链映射 $J^\bullet \to I^\bullet$ 并在链同伦意义下唯一。
+    \item \textbf{马蹄引理}（Horseshoe Lemma）：给定短正合列 $0 \to A \xrightarrow{i} B \xrightarrow{q} C \to 0$ 以及 $A, C$ 的投射分解 $P_\bullet \to A \to 0$ 与 $Q_\bullet \to C \to 0$（形如一匹缺少中间柱的“马蹄”图），则可在直和 $P_n \oplus Q_n$ 上构造边界态射，使其成为 $B$ 的投射分解，并嵌入逐次分裂的链复形短正合列
+    \[
+      0 \longrightarrow P_\bullet \longrightarrow P_\bullet \oplus Q_\bullet \longrightarrow Q_\bullet \longrightarrow 0.
+    \]
+    对偶地，对内射分解亦存在完全对偶的马蹄引理。
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}[证明要点]
+  (1) 约定 $d_0 = \varepsilon$，$f_{-1} = f$，对次数 $n \ge 0$ 递归构造提升：利用 $P_0$ 的投射性沿满态射 $Q_0 \twoheadrightarrow N$ 提升 $f \circ \varepsilon_P$ 得 $f_0$；对 $n \ge 1$，因 $d_{n-1}^Q \circ f_{n-1} \circ d_n^P = f_{n-2} \circ d_{n-1}^P \circ d_n^P = 0$，由 $Q_\bullet$ 正合知 $f_{n-1} \circ d_n^P$ 落入 $\Img(d_n^Q)$，再由 $P_n$ 投射性提升得 $f_n : P_n \to Q_n$。若 $f_\bullet, g_\bullet$ 皆提升 $f$，则差值 $f_\bullet - g_\bullet$ 提升零态射 $0 : M \to N$，沿同一递归方案逐次提升即得链同伦 $h_n : P_n \to Q_{n+1}$。
+
+  (2) 利用 $Q_0$ 的投射性沿 $q : B \twoheadrightarrow C$ 提升增广映射 $Q_0 \to C$ 得 $\tilde{\varepsilon} : Q_0 \to B$，令 $\varepsilon_B \coloneqq (i \circ \varepsilon_A, \tilde{\varepsilon}) : P_0 \oplus Q_0 \to B$，由蛇引理立得核短正合列 $0 \to K_0' \to K_0 \to K_0'' \to 0$；对核短正合列迭代上述步骤，便逐度拼出 $P_n \oplus Q_n$ 上形如上三角分块矩阵的微分 $d_n = \bigl(\begin{smallmatrix} d_n^P & \alpha_n \\ 0 & d_n^Q \end{smallmatrix}\bigr)$，使其成为满足 $d_{n-1} \circ d_n = 0$ 的投射分解。
+\end{proof}
+
 \begin{definition}[左导出函子 $\operatorname{Tor}$ 与右导出函子 $\operatorname{Ext}$]
   \label{def:ch10-derived-functors}
   \begin{enumerate}[leftmargin=2em]
-    \item \idxtarget{idx:derived_functor}设 $F : \cat{A} \to \cat{B}$ 是右正合加性函子，且 $\cat{A}$ 有足够多投射对象。任取 $M$ 的投射分解 $P_\bullet \to M \to 0$，去掉 $M$ 后作用 $F$ 得链复形 $F(P_\bullet)$，定义 $F$ 的第 $i$ \textbf{左导出函子}为 $L_i F(M) = H_i(F(P_\bullet))$（由比较定理，它在链同伦意义下唯一，不依赖 $P_\bullet$ 的选取；且 $L_0 F \iso F$）。取 $F = M \otimes_R -$，即得\textbf{挠积函子} $\operatorname{Tor}_i^R(M, N) = L_i(M \otimes_R -)(N)$。
-    \item 对偶地，对左正合函子 $G : \cat{A} \to \cat{B}$，取内射分解 $0 \to N \to I^\bullet$，定义第 $i$ \textbf{右导出函子} $R^i G(N) = H^i(G(I^\bullet))$。取 $G = \Hom_R(M, -)$（或对第一变元取投射分解后作用 $\Hom_R(-, N)$），即得\textbf{扩张函子} $\operatorname{Ext}_R^i(M, N)$。特别地，$\operatorname{Ext}_{\cat{A}}^1(B, A)$ 在\textbf{Baer 和}下典范同构于 $B$ 被 $A$ 的短正合扩张等价类群。
+    \item \idxtarget{idx:derived_functor}设 $F : \cat{A} \to \cat{B}$ 是右正合加性函子，且 $\cat{A}$ 有足够多投射对象。任取 $M$ 的投射分解 $P_\bullet \to M \to 0$，去掉 $M$ 后作用 $F$ 得链复形 $F(P_\bullet)$，定义 $F$ 的第 $i$ \textbf{左导出函子}为 $L_i F(M) = H_i(F(P_\bullet))$（由引理~\ref{lem:ch10-comparison-horseshoe}(1) 的比较引理，它在链同伦意义下唯一，不依赖 $P_\bullet$ 的选取；且 $L_0 F \iso F$）。取 $F = M \otimes_R -$，即得\textbf{挠积函子} $\operatorname{Tor}_i^R(M, N) = L_i(M \otimes_R -)(N)$。
+    \item 对偶地，对左正合函子 $G : \cat{A} \to \cat{B}$，取内射分解 $0 \to N \to I^\bullet$，定义第 $i$ \textbf{右导出函子} $R^i G(N) = H^i(G(I^\bullet))$。取 $G = \Hom_R(M, -)$（或对第一变元取投射分解后作用 $\Hom_R(-, N)$），即得\textbf{扩张函子} $\operatorname{Ext}_R^i(M, N)$。
   \end{enumerate}
 \end{definition}
 
-由马蹄引理与同调长正合列，任意短正合列 $0 \to A \to B \to C \to 0$ 都会通过右导出函子诱导出经典长正合列
+由马蹄引理（引理~\ref{lem:ch10-comparison-horseshoe}(2)）与同调长正合列（定理~\ref{thm:ch10-les}），任意短正合列 $0 \to A \to B \to C \to 0$ 都会通过右导出函子诱导出经典长正合列
 \[
   0 \to G(A) \to G(B) \to G(C) \xrightarrow{\;\delta\;} R^1 G(A) \to R^1 G(B) \to R^1 G(C) \to R^2 G(A) \to \cdots
 \]
 （构成 Grothendieck 意义下的\textbf{泛 $\delta$-函子}）；对左导出函子 $L_i F$ 亦然。
+
+即使阿贝尔范畴 $\cat{A}$ 缺乏足够多投射或内射对象，我们依然可以不经分解直接定义扩张群 $\operatorname{Ext}^1_{\cat{A}}(C, A)$，并赋予其显式的阿贝尔群运算——\textbf{Baer 和}：
+
+\begin{proposition}[Yoneda $\operatorname{Ext}^1$ 与 Baer 和]
+  \label{prop:ch10-yoneda-ext}
+  \idxtarget{idx:yoneda_ext}设 $\cat{A}$ 为小（或局部小且扩张类为小集的）阿贝尔范畴，$A, C \in \Obj(\cat{A})$。称两条短正合列（\textbf{扩张}）$\xi_k : 0 \to A \to E_k \to C \to 0$（$k = 1, 2$）\textbf{等价}，若存在态射 $\theta : E_1 \to E_2$ 使下交换图成立（由短五引理，$\theta$ 必为同构）：
+  \[
+  \begin{adjustbox}{max width=\linewidth}
+  \begin{tikzcd}[column sep=2.2em, row sep=1.5em]
+    0 \ar[r] & A \ar[r] \ar[d, equal] & E_1 \ar[r] \ar[d, "\theta"] & C \ar[r] \ar[d, equal] & 0 \\
+    0 \ar[r] & A \ar[r] & E_2 \ar[r] & C \ar[r] & 0
+  \end{tikzcd}
+  \end{adjustbox}
+  \]
+  记等价类集合为 $\operatorname{Ext}^1_{\mathrm{Yon}}(C, A)$。对任意 $f : C' \to C$ 与 $g : A \to A'$，拉回 $f^*\xi$ 与推出 $g_*\xi$ 分别诱导函子作用；给定两扩张 $\xi_1, \xi_2 \in \operatorname{Ext}^1_{\mathrm{Yon}}(C, A)$，定义其\textbf{Baer 和}（Baer sum）为
+  \[
+    \xi_1 +_{\mathrm{Baer}} \xi_2 \;\coloneqq\; (\nabla_A)_*\,\Delta_C^*(\xi_1 \oplus \xi_2),
+  \]
+  其中 $\Delta_C = (\id_C, \id_C)^T : C \to C \oplus C$ 为对角态射，$\nabla_A = (\id_A, \id_A) : A \oplus A \to A$ 为余对角态射。则：
+  \begin{enumerate}[leftmargin=2em]
+    \item $\bigl(\operatorname{Ext}^1_{\mathrm{Yon}}(C, A),\, +_{\mathrm{Baer}}\bigr)$ 构成阿贝尔群，零元为分裂扩张 $0 \to A \to A \oplus C \to C \to 0$，逆元为 $(-\id_A)_*\xi$；
+    \item 当 $\cat{A}$ 有足够多投射或内射对象时，存在自然阿贝尔群同构 $\operatorname{Ext}^1_{\mathrm{Yon}}(C, A) \iso \operatorname{Ext}^1_{\cat{A}}(C, A)$（类似地，$n$-步正合列模生成等价给出高阶 Yoneda 群 $\operatorname{Ext}^n_{\mathrm{Yon}}(C, A)$）。
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}[证明要点]
+  因拉回保持满态射、推出保持单态射，故 $f^*\xi$ 与 $g_*\xi$ 皆仍为短正合列且满足双函子律 $(g_*\xi)$ 与 $(f^*\xi)$ 可交换。直接核验对角与余对角满足结合律、交换律及零元吸收律（例如 $(\nabla_A)_*\Delta_C^*(\xi \oplus 0_{\mathrm{split}}) \sim \xi$），且对 $\xi \oplus \xi$ 沿 $\Delta_C$ 拉回再经 $(\id_A, -\id_A)$ 推出后对角图像构成截面，使 $\xi +_{\mathrm{Baer}} (-\id_A)_*\xi$ 分裂。当 $C$ 存在投射覆盖 $0 \to K \to P \to C \to 0$ 时，由 $\Hom_{\cat{A}}(-, A)$ 诱导的正合列 $\Hom_{\cat{A}}(P, A) \to \Hom_{\cat{A}}(K, A) \twoheadrightarrow \operatorname{Ext}^1_{\cat{A}}(C, A) \to 0$，将 $g \in \Hom_{\cat{A}}(K, A)$ 映为推出扩张 $g_*(0 \to K \to P \to C \to 0)$（其逆映射将扩张 $\xi$ 沿 $P \to C$ 提升至 $P \to E$ 后限制为 $K \to A$，在 $\operatorname{Ext}^1_{\cat{A}}(C, A)$ 中恰为 $\Hom_{\cat{A}}(C, -)$ 作用于 $\xi$ 的连接态射像 $\delta_\xi(\id_C)$），即给出自然群同构。
+\end{proof}
 
 \begin{example}[为什么 $\operatorname{Tor}$ 叫“挠（Torsion）”？]
   \label{ex:ch10-tor-calc}

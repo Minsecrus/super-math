@@ -434,6 +434,79 @@ $$
 
 设先验 $X \sim \mathcal{N}(2, 4)$，观测 $Y = X + \varepsilon$（$\varepsilon\sim\mathcal{N}(0,1)$），实测 $y_{\mathrm{obs}} = 5$。卡尔曼增益 $K = \frac{4}{4+1} = 0.8$，精确后验均值 $\mu_a = 2 + 0.8(5-2) = 4.4$，精确后验方差 $P_a = (1-0.8)\cdot 4 = 0.8$。若不扰动观测直接做 $X_a^{\mathrm{det}} = X + 0.8(5-X) = 0.2 X + 4$，更新后方差仅剩 $0.2^2\cdot 4 = 0.16$（低估了 $80\%$）；而加入独立扰动 $\varepsilon'\sim\mathcal{N}(0,1)$ 改为 $X_a = X + 0.8(5+\varepsilon'-X)$，恰补回 $0.8^2 \cdot 1 = 0.64$ 的方差，总方差 $0.16 + 0.64 = 0.80$ 与精确后验完全一致。
 
+### 10.3.1 变分数据同化：3D-Var 与 4D-Var 伴随优化
+
+除 EnKF 与粒子滤波这类序贯采样滤波范式外，现代数值天气预报与海洋同化的另一大支柱是**变分数据同化**（variational data assimilation）：直接将贝叶斯后验众数（MAP）求解转化为高维 PDE 约束优化问题，从而把第 9 章的伴随状态法与本章的滤波同化理论紧密统一起来。
+
+> [!IMPORTANT] 定理 10.16（3D-Var、4D-Var 伴随回扫及与 Kalman / EnKF 的等价桥接）
+> 1. **三维变分同化（3D-Var）**：在单一分析时刻，给定先验背景场分布 $x\sim\mathcal{N}(x_b, B)$（$B\succ 0$）与独立高斯观测 $y = \mathcal{H}(x) + \varepsilon$（$\varepsilon\sim\mathcal{N}(0, R),\ R\succ 0$），**3D-Var** 通过极小化负对数后验目标泛函求 MAP 分析场：
+>
+> $$
+> J_{\mathrm{3D}}(x)
+>     \coloneqq \frac{1}{2}(x - x_b)^T B^{-1}(x - x_b)
+>       + \frac{1}{2}\bigl(y - \mathcal{H}(x)\bigr)^T R^{-1}\bigl(y - \mathcal{H}(x)\bigr). \tag{10.11}
+> $$
+>
+>   当观测算子线性（$\mathcal{H}(x) = H x$）时，(10.11) 的唯一全局极小解 $x_a$ 与卡尔曼滤波分析均值（即命题 10.14 的线性高斯极限均值）精确重合：
+>
+> $$
+> x_a = x_b + K(y - H x_b),
+>     \qquad
+>     K = B H^T(H B H^T + R)^{-1}.
+> $$
+> 2. **四维变分同化（4D-Var）与伴随回扫**：在同化时间窗口 $[t_0, t_K]$ 内同时融合全部观测序列 $\{y_k\}_{k=0}^K$（噪声独立 $\varepsilon_k\sim\mathcal{N}(0, R_k)$）。**强约束 4D-Var** 假设离散动力学模型 $x_{k+1} = \mathcal{M}_k(x_k)$ 无误差，优化窗口初值 $x_0$ 极小化
+>
+> $$
+> J_{\mathrm{4D}}(x_0)
+>     \coloneqq \frac{1}{2}\|x_0 - x_b\|_{B^{-1}}^2
+>       + \frac{1}{2}\sum_{k=0}^{K} \bigl\|y_k - \mathcal{H}_k(x_k)\bigr\|_{R_k^{-1}}^2,
+>     \qquad x_{k+1} = \mathcal{M}_k(x_k) \tag{10.12}
+> $$
+>
+>   （若允许模型误差 $\eta_k\sim\mathcal{N}(0, Q_k)$，则在目标中添加惩罚项 $\frac{1}{2}\sum_{k=0}^{K-1}\|x_{k+1}-\mathcal{M}_k(x_k)\|_{Q_k^{-1}}^2$ 并联合优化整条轨线 $x_{0:K}$，称为**弱约束 4D-Var**）。记切线性矩阵 $M_k \coloneqq D\mathcal{M}_k(x_k)$ 与 $H_k \coloneqq D\mathcal{H}_k(x_k)$，应用第 9 章定理 9.19 的离散伴随状态法，仅需一次前向积分与一次逆时**伴随回扫**：
+>
+> $$
+> \begin{aligned}
+> \lambda_K &= -H_K^T R_K^{-1}\bigl(y_K - \mathcal{H}_K(x_K)\bigr), \\
+>     \lambda_k &= M_k^T \lambda_{k+1} - H_k^T R_k^{-1}\bigl(y_k - \mathcal{H}_k(x_k)\bigr)
+>       \qquad (k = K-1,\dots,0),
+> \end{aligned} \tag{10.13}
+> $$
+>
+>   即以 $O(1)$ 次模型求解代价得出精确梯度 $\nabla J_{\mathrm{4D}}(x_0) = B^{-1}(x_0 - x_b) + \lambda_0$，交由 L-BFGS 或增量 Gauss–Newton（外循环非线性更新、内循环线性 CG 求解）迭代优化。
+> 3. **线性高斯等价性**：当模型 $\mathcal{M}_k$ 与观测 $\mathcal{H}_k$ 均线性且无模型误差时，强约束 4D-Var 最优轨线在窗口末端 $t_K$ 的状态 $x_K^*$ 与从相同背景 $\mathcal{N}(x_b, B)$ 出发顺序吸收 $y_0,\dots,y_K$ 的卡尔曼滤波分析均值严格相等（而整条轨线 $x_{0:K}^*$ 等价于卡尔曼平滑器后验众数）。
+
+**证明.** (1) 对线性观测 $\mathcal{H}(x)=Hx$，令式 (10.11) 的梯度为零：$B^{-1}(x_a - x_b) - H^T R^{-1}(y - H x_a) = 0$。整理得 $(B^{-1} + H^T R^{-1} H)(x_a - x_b) = H^T R^{-1}(y - H x_b)$。利用恒等式
+
+$$
+(B^{-1} + H^T R^{-1} H)\,B H^T
+  = H^T + H^T R^{-1}(H B H^T)
+  = H^T R^{-1}(R + H B H^T),
+$$
+
+两边左乘 $(B^{-1}+H^T R^{-1}H)^{-1}$、右乘 $(H B H^T + R)^{-1}$ 立得 $(B^{-1}+H^T R^{-1}H)^{-1} H^T R^{-1} = B H^T(H B H^T + R)^{-1} = K$，即证 $x_a = x_b + K(y - H x_b)$。
+
+(2) 构造强约束 4D-Var 的离散 Lagrange 泛函：
+
+$$
+\mathcal{L}(x_{0:K}, \lambda_{1:K})
+  \coloneqq \frac{1}{2}\|x_0-x_b\|_{B^{-1}}^2
+    + \frac{1}{2}\sum_{k=0}^{K}\|y_k - \mathcal{H}_k(x_k)\|_{R_k^{-1}}^2
+    + \sum_{k=0}^{K-1} \lambda_{k+1}^T\bigl(\mathcal{M}_k(x_k) - x_{k+1}\bigr).
+$$
+
+分别令 $\partial_{x_K}\mathcal{L}=0$ 与 $\partial_{x_k}\mathcal{L}=0$（$k=K-1,\dots,1$）得
+
+$$
+\lambda_K = -H_K^T R_K^{-1}\bigl(y_K - \mathcal{H}_K(x_K)\bigr),
+  \qquad
+  \lambda_k = M_k^T \lambda_{k+1} - H_k^T R_k^{-1}\bigl(y_k - \mathcal{H}_k(x_k)\bigr),
+$$
+
+再对 $x_0$ 求偏导得 $\nabla J_{\mathrm{4D}}(x_0) = \partial_{x_0}\mathcal{L} = B^{-1}(x_0-x_b) + M_0^T\lambda_1 - H_0^T R_0^{-1}(y_0-\mathcal{H}_0(x_0)) = B^{-1}(x_0-x_b) + \lambda_0$，证得 (10.13)。
+
+(3) 在线性无模型误差情形下，联合后验 $p(x_0 \mid y_{0:K})$ 仍为高斯分布，其后验均值与众数重合，而式 (10.12) 恰为 $-\log p(x_0\mid y_{0:K})$（差常数）；又由确定性线性映射 $x_K = (\prod_{k=0}^{K-1} M_k) x_0$，高斯分布线性像的均值等于均值的像，故 4D-Var 末端状态 $x_K^*$ 精确等于 $p(x_K\mid y_{0:K})$ 的均值，即序贯卡尔曼滤波在 $t_K$ 处的最优估计。工程上，4D-Var 擅长跨时间窗口处理强非线性耦合动力学但需维护昂贵的切线性与伴随代码且背景协方差 $B$ 多为静态；EnKF 无需伴随代码且自然演化流依赖协方差，但仅在单步作高斯仿射近似——现代气象业务常将两者融合为**集合–变分混合同化**（Hybrid En4D-Var），用 EnKF 集合为 4D-Var 提供动态流依赖背景协方差 $B$。 $\blacksquare$
+
 表 10.1 汇总了本章高维积分、UQ 与数据同化核心方法的理论复杂度与适用条件。
 
 

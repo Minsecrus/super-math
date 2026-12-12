@@ -159,11 +159,42 @@ $$
 
 当 $M_1,M_2$ 分别为二分图左、右端点的划分拟阵时，式 (8.2) 立刻退化为第 7 章的 König 最大匹配—最小点覆盖定理；当 $M_1$ 为图拟阵、$M_2$ 为按边色划分且每色限选 $1$ 条的划分拟阵时，式 (8.2) 给出边着色图存在**彩虹生成树**的精确充要条件，这正是第 8.4 节 Rust 求解器的理论基石。不过一旦将两个拟阵增至*三个*拟阵之交（例如有向图 Hamilton 路可视作图拟阵、出度划分拟阵与入度划分拟阵之交），判定问题即成为 $\mathsf{NP}$-完全问题。
 
+除了组合优化，拟阵还通过二元多项式不变量将图着色、生成树计数、网络可靠度与统计物理模型统一在同一递归框架之中。
+
+> [!NOTE] 定义 8.7（拟阵的 Tutte 多项式）
+> 设 $M=(E,r)$ 为有限基集 $E$ 上的拟阵，秩函数为 $r$。定义 $M$ 的 **Tutte 多项式**（Tutte polynomial）为二元多项式
+>
+> $$
+> T_M(x,y) \coloneqq \sum_{A\subseteq E} (x-1)^{r(E)-r(A)} (y-1)^{|A|-r(A)}. \tag{8.3}
+> $$
+>
+> 称元素 $e\in E$ 为**环**（loop）若 $r(\{e\})=0$，称为**桥**（coloop / isthmus）若 $r(E\setminus\{e\})=r(E)-1$。删去 $e$ 得删元拟阵 $M\setminus e$（秩函数限制在 $E\setminus\{e\}$），收缩 $e$ 得缩元拟阵 $M/e$（秩函数 $r_{M/e}(A)\coloneqq r(A\cup\{e\})-r(\{e\})$）。
+
+> [!IMPORTANT] 命题 8.8（Tutte 多项式的删缩递推与图论特化）
+> 1. **删缩递推与对偶性**：$T_\emptyset(x,y)=1$；对任意 $e\in E$，
+>
+> $$
+> T_M(x,y) = \begin{cases}
+>       x\,T_{M\setminus e}(x,y), & e\text{ 为桥}, \\
+>       y\,T_{M\setminus e}(x,y), & e\text{ 为环}, \\
+>       T_{M\setminus e}(x,y) + T_{M/e}(x,y), & e\text{ 既非桥也非环}.
+>     \end{cases}
+> $$
+>
+>   记 $M^*$ 为 $M$ 的对偶拟阵（秩 $r^*(A)=|A|+r(E\setminus A)-r(E)$），则 $T_{M^*}(x,y)=T_M(y,x)$。
+> 2. **图拟阵特化**：设 $G=(V,E)$ 为无向图（连通分量数 $c(G)$），记 $T_G\coloneqq T_{M(G)}$。则：
+>
+> - **生成结构计数**：$T_G(1,1)$ 等于 $G$ 的极大生成森林（连通时即生成树）总数；$T_G(2,1)$ 为全部无圈森林子图数；$T_G(1,2)$ 为与 $G$ 具有相同连通分量数的生成子图数（连通时即全部连通生成子图数）；$T_G(2,0)$ 为 $G$ 的无环定向总数。
+> - **色多项式**：$G$ 的合法 $k$-着色数满足 $P_G(k) = (-1)^{|V|-c(G)} k^{c(G)}\,T_G(1-k,0)$。
+> - **全端网络可靠度**：连通图 $G$ 中每条边独立以概率 $p\in(0,1)$ 存活，剩余子图仍连通的概率为 $R_G(p)=p^{|V|-1}(1-p)^{|E|-|V|+1}\,T_G\bigl(1,(1-p)^{-1}\bigr)$。
+
+**证明.** 将 (8.3) 按 $e\notin A$ 与 $e\in A$ 拆成两项。当 $e$ 既非桥也非环时，$r(E\setminus\{e\})=r(E)$ 且 $r(\{e\})=1$：对 $A\subseteq E\setminus\{e\}$，首项精确等于 $T_{M\setminus e}(x,y)$；对 $A=B\cup\{e\}$（$B\subseteq E\setminus\{e\}$），有 $r(E)-r(B\cup\{e\})=r_{M/e}(E\setminus\{e\})-r_{M/e}(B)$ 且 $|A|-r(A)=|B|-r_{M/e}(B)$，故次项精确等于 $T_{M/e}(x,y)$。若 $e$ 为桥，则对所有 $B\subseteq E\setminus\{e\}$ 有 $r(B\cup\{e\})=r(B)+1$，两项合并提取因子 $(x-1)+1=x$；若 $e$ 为环，则 $r(B\cup\{e\})=r(B)$，合并提取因子 $1+(y-1)=y$。对偶性直接由 $A\mapsto E\setminus A$ 代换检验。图拟阵各项特化只需把具体 $(x,y)$ 代入 (8.3)（例如 $(1,1)$ 处仅 $r(A)=r(E)$ 且 $|A|=r(A)$ 的基留存；色多项式对删边与缩边满足 $P_G(k)=P_{G\setminus e}(k)-P_{G/e}(k)$，由归纳即证；可靠度将每连通生成子图 $A$ 按 $p^{|A|}(1-p)^{|E|-|A|}$ 整理立得）。（在双曲线 $(x-1)(y-1)=q$ 上，Tutte 多项式等价于统计物理 $q$-态 Potts 模型配分函数，亦与卷四·第 13 章交替链环的 Jones 多项式直接相通。） $\blacksquare$
+
 ## 8.2 次模函数、Lov\'asz 延拓与 $(1-1/e)$ 贪心近似
 
 命题 8.2 表明拟阵秩函数满足次模不等式。在更广泛的组合优化中，次模函数扮演着“离散凸/凹函数”的双重角色：其最小化对应连续凸优化，其单调最大化则允许简洁的贪心近似。
 
-> [!NOTE] 定义 8.7（次模函数与边际增益）
+> [!NOTE] 定义 8.9（次模函数与边际增益）
 > 设 $E$ 为有限集，集合函数 $f:2^E\to{\mathbb{R}}$ 在 $S\subseteq E$ 处加入 $e\in E$ 的**边际增益**记作 $\Delta_e(S)\coloneqq f(S\cup\{e\})-f(S)$。称 $f$ 为**次模函数**（submodular function），若满足如下等价条件之一：
 >
 > 1. **交并次加性**：对一切 $A,B\subseteq E$，$f(A)+f(B)\ge f(A\cup B)+f(A\cap B)$；
@@ -173,12 +204,12 @@ $$
 
 上述两条件的等价性易验：由 (1) 取 $A=S\cup\{e\}, B=T$ 立得 (2)；反之，对 $A\setminus B=\{e_1,\dots,e_r\}$ 逐项伸缩求和并反复套用 (2) 即得 (1)。拟阵秩函数、最大覆盖函数 $f(S)=\bigl|\bigcup_{i\in S} U_i\bigr|$ 以及无向图割函数 $f(S)=w(\delta(S))$ 都是经典次模函数（前二者单调，割函数非单调但对称）。将归一化集合函数 $f$ 延拓到连续单位超立方体 $[0,1]^E$ 上，便出现离散次模性与连续凸性之间的直接联系。
 
-> [!NOTE] 定义 8.8（Lov\'asz 延拓与基多面体）
+> [!NOTE] 定义 8.10（Lov\'asz 延拓与基多面体）
 > 设 $f:2^E\to{\mathbb{R}}$ 归一化（$f(\emptyset)=0$），记 $n=|E|$。定义 $f$ 的**Lov\'asz 延拓** $\hat{f}:[0,1]^E\to{\mathbb{R}}$ 为水平集积分（Choquet 积分）：
 >
 > $$
 > \hat{f}(x) \coloneqq \int_{0}^{1} f\bigl(\{i\in E : x_i \ge t\}\bigr)\,\mathrm{d} t,
->   \qquad x\in [0,1]^E. \tag{8.3}
+>   \qquad x\in [0,1]^E. \tag{8.4}
 > $$
 >
 > 进一步，定义 $f$ 的**基多面体**（base polyhedron）为
@@ -194,19 +225,19 @@ $$
 $$
 \hat{f}(x)
   = \sum_{j=1}^{n} \bigl(x_{\pi(j)} - x_{\pi(j+1)}\bigr) f(S_j^\pi)
-  = \sum_{j=1}^{n} x_{\pi(j)} \bigl(f(S_j^\pi) - f(S_{j-1}^\pi)\bigr). \tag{8.4}
+  = \sum_{j=1}^{n} x_{\pi(j)} \bigl(f(S_j^\pi) - f(S_{j-1}^\pi)\bigr). \tag{8.5}
 $$
 
 特别地，对任意子集指示向量 $\mathbf{1}_S\in\{0,1\}^E$ 均有 $\hat{f}(\mathbf{1}_S)=f(S)$，且 $\hat{f}(x)$ 是前缀集函数值 $f(S_j^\pi)$ 的凸组合（加 $1-x_{\pi(1)}$ 份 $f(\emptyset)=0$），故恒有 $\min_{x\in[0,1]^E}\hat{f}(x)=\min_{S\subseteq E} f(S)$。
 
-> [!IMPORTANT] 定理 8.9（Lov\'asz 延拓凸性等价定理）
+> [!IMPORTANT] 定理 8.11（Lov\'asz 延拓凸性等价定理）
 > 归一化集合函数 $f:2^E\to{\mathbb{R}}$ 为次模函数，当且仅当其 Lov\'asz 延拓 $\hat{f}:[0,1]^E\to{\mathbb{R}}$ 是凸函数。此时对一切 $x\in [0,1]^E$ 成立支撑函数表示
 >
 > $$
-> \hat{f}(x) = \max_{y\in B(f)} \langle y, x\rangle. \tag{8.5}
+> \hat{f}(x) = \max_{y\in B(f)} \langle y, x\rangle. \tag{8.6}
 > $$
 
-**证明.** **必要性（$\hat{f}$ 凸 $\Rightarrow$ $f$ 次模）**：任取 $A,B\subseteq E$，注意到恒等式 $\mathbf{1}_A + \mathbf{1}_B = \mathbf{1}_{A\cup B} + \mathbf{1}_{A\cap B}$。考察中点向量 $z\coloneqq\tfrac12(\mathbf{1}_A+\mathbf{1}_B)\in[0,1]^E$：其坐标在 $A\cap B$ 上取 $1$，在 $A\triangle B$ 上取 $1/2$，其余取 $0$。代入 (8.3) 得
+**证明.** **必要性（$\hat{f}$ 凸 $\Rightarrow$ $f$ 次模）**：任取 $A,B\subseteq E$，注意到恒等式 $\mathbf{1}_A + \mathbf{1}_B = \mathbf{1}_{A\cup B} + \mathbf{1}_{A\cap B}$。考察中点向量 $z\coloneqq\tfrac12(\mathbf{1}_A+\mathbf{1}_B)\in[0,1]^E$：其坐标在 $A\cap B$ 上取 $1$，在 $A\triangle B$ 上取 $1/2$，其余取 $0$。代入 (8.4) 得
 
 $$
 \hat{f}(z) = \int_0^{1/2} f(A\cup B)\,\mathrm{d} t + \int_{1/2}^{1} f(A\cap B)\,\mathrm{d} t
@@ -224,7 +255,7 @@ $$
 
 两端乘以 $2$ 即证 $f$ 次模。
 
-**充分性（$f$ 次模 $\Rightarrow$ (8.5) 成立，从而 $\hat{f}$ 凸）**：对任意排列 $\pi$，定义边际向量 $y^\pi\in{\mathbb{R}}^E$ 为 $y^\pi_{\pi(j)} \coloneqq f(S_j^\pi) - f(S_{j-1}^\pi)$（$1\le j\le n$）。显然 $y^\pi(E)=f(E)-f(\emptyset)=f(E)$。对任意子集 $A\subseteq E$，将 $y^\pi(A)$ 按 $\pi$ 的顺序展开，并因 $A\cap S_{j-1}^\pi\subseteq S_{j-1}^\pi$ 且 $\pi(j)\notin S_{j-1}^\pi$ 逐项应用边际递减性：
+**充分性（$f$ 次模 $\Rightarrow$ (8.6) 成立，从而 $\hat{f}$ 凸）**：对任意排列 $\pi$，定义边际向量 $y^\pi\in{\mathbb{R}}^E$ 为 $y^\pi_{\pi(j)} \coloneqq f(S_j^\pi) - f(S_{j-1}^\pi)$（$1\le j\le n$）。显然 $y^\pi(E)=f(E)-f(\emptyset)=f(E)$。对任意子集 $A\subseteq E$，将 $y^\pi(A)$ 按 $\pi$ 的顺序展开，并因 $A\cap S_{j-1}^\pi\subseteq S_{j-1}^\pi$ 且 $\pi(j)\notin S_{j-1}^\pi$ 逐项应用边际递减性：
 
 $$
 \begin{aligned}
@@ -244,16 +275,16 @@ $$
   = \hat{f}(x).
 $$
 
-而由 (8.4) 可知 $y=y^\pi\in B(f)$ 恰使上式取等号。于是 (8.5) 成立。作为一族线性函数的逐点最大值，$\hat{f}$ 必为凸函数（且每次排序即以 $O(n\log n)$ 给出 $x$ 处的一个次梯度 $y^\pi\in\partial\hat{f}(x)$）。 $\blacksquare$
+而由 (8.5) 可知 $y=y^\pi\in B(f)$ 恰使上式取等号。于是 (8.6) 成立。作为一族线性函数的逐点最大值，$\hat{f}$ 必为凸函数（且每次排序即以 $O(n\log n)$ 给出 $x$ 处的一个次梯度 $y^\pi\in\partial\hat{f}(x)$）。 $\blacksquare$
 
-定理 8.9 立即揭示了次模优化的不对称性：极小化任意次模函数等价于极小化凸函数 $\hat{f}$，借助椭球法或次梯度/组合推流法均可在多项式时间内精确求解；相反，极大化次模函数（即使单调非负，如最大 $k$-覆盖）是 $\mathsf{NP}$-难的，但边际递减性赋予朴素贪心算法精确而紧致的近似保证。
+定理 8.11 立即揭示了次模优化的不对称性：极小化任意次模函数等价于极小化凸函数 $\hat{f}$，借助椭球法或次梯度/组合推流法均可在多项式时间内精确求解；相反，极大化次模函数（即使单调非负，如最大 $k$-覆盖）是 $\mathsf{NP}$-难的，但边际递减性赋予朴素贪心算法精确而紧致的近似保证。
 
-> [!IMPORTANT] 定理 8.10（单调次模最大化 $(1-1/e)$ 贪心近似定理）
+> [!IMPORTANT] 定理 8.12（单调次模最大化 $(1-1/e)$ 贪心近似定理）
 > 设 $f:2^E\to{\mathbb{R}}_{\ge 0}$ 为归一化单调次模函数，$|E|\ge k\ge 1$。考虑基数约束贪心算法：置 $S_0=\emptyset$，对 $i=0,\dots,k-1$ 选取 $e_{i+1}\in\arg\max_{e\in E\setminus S_i}\Delta_e(S_i)$ 并令 $S_{i+1}=S_i\cup\{e_{i+1}\}$。记 $\mathrm{OPT}\coloneqq\max_{|S|\le k} f(S)$，则必有
 >
 > $$
 > f(S_k) \ge \left(1 - \left(1 - \frac{1}{k}\right)^k\right)\mathrm{OPT}
->          > \left(1 - \frac{1}{e}\right)\mathrm{OPT}. \tag{8.6}
+>          > \left(1 - \frac{1}{e}\right)\mathrm{OPT}. \tag{8.7}
 > $$
 
 **证明.** 任取达到最优值的集合 $O=\{o_1,\dots,o_r\}$（由单调性可补足使 $r=k$）。固定步数 $i\in\{0,\dots,k-1\}$，依次利用单调性、伸缩和、次模边际递减性以及贪心步的极大选取性质：
@@ -268,13 +299,13 @@ f(O) &\le f(S_i\cup O)
 \end{aligned}
 $$
 
-记残差 $\delta_i \coloneqq f(O) - f(S_i)$，上式改写为 $\delta_i - \delta_{i+1} \ge \frac{1}{k}\delta_i$，即 $\delta_{i+1}\le (1-\frac{1}{k})\delta_i$。从 $\delta_0=f(O)-f(\emptyset)=\mathrm{OPT}$ 迭代 $k$ 步得 $\delta_k \le (1-\frac{1}{k})^k \mathrm{OPT}$，结合初等严格不等式 $(1-\frac{1}{k})^k < e^{-1}$ 即得 (8.6)。 $\blacksquare$
+记残差 $\delta_i \coloneqq f(O) - f(S_i)$，上式改写为 $\delta_i - \delta_{i+1} \ge \frac{1}{k}\delta_i$，即 $\delta_{i+1}\le (1-\frac{1}{k})\delta_i$。从 $\delta_0=f(O)-f(\emptyset)=\mathrm{OPT}$ 迭代 $k$ 步得 $\delta_k \le (1-\frac{1}{k})^k \mathrm{OPT}$，结合初等严格不等式 $(1-\frac{1}{k})^k < e^{-1}$ 即得 (8.7)。 $\blacksquare$
 
 这一 $1-1/e\approx 0.6321$ 常数在两种意义下均不可改进：在值神谕模型下，任何达到 $(1-1/e+\varepsilon)$-近似的算法都需要指数次查询；在计算复杂度层面，对最大 $k$-覆盖问题实现 $(1-1/e+\varepsilon)$-近似将导致 $\mathsf{P}=\mathsf{NP}$。
 
-#### 例 8.11（图割函数的 Lov\'asz 延拓与次模总变差）
+#### 例 8.13（图割函数的 Lov\'asz 延拓与次模总变差）
 
-设无向图 $G=(V,E)$ 具有非负边权 $w_{uv}\ge 0$，其割函数 $f(S)\coloneqq\sum_{uv\in E(S,V\setminus S)} w_{uv}$ 满足归一化与次模性。对任意 $x\in[0,1]^V$，记边 $uv$ 在阈值 $t\in[0,1]$ 处被水平集 $S_t=\{i : x_i\ge t\}$ 割开当且仅当 $\min(x_u,x_v)<t\le\max(x_u,x_v)$，其测度恰好为 $|x_u-x_v|$。代入式 (8.3) 并交换求和与积分，立得割函数的 Lov\'asz 延拓为带权图总变差（graph total variation）：
+设无向图 $G=(V,E)$ 具有非负边权 $w_{uv}\ge 0$，其割函数 $f(S)\coloneqq\sum_{uv\in E(S,V\setminus S)} w_{uv}$ 满足归一化与次模性。对任意 $x\in[0,1]^V$，记边 $uv$ 在阈值 $t\in[0,1]$ 处被水平集 $S_t=\{i : x_i\ge t\}$ 割开当且仅当 $\min(x_u,x_v)<t\le\max(x_u,x_v)$，其测度恰好为 $|x_u-x_v|$。代入式 (8.4) 并交换求和与积分，立得割函数的 Lov\'asz 延拓为带权图总变差（graph total variation）：
 
 $$
 \hat{f}(x)
@@ -282,7 +313,7 @@ $$
   = \sum_{uv\in E} w_{uv}\,|x_u - x_v|.
 $$
 
-该函数显然关于 $x$ 凸且分段线性，印证了定理 8.9；在最小 $s$–$t$ 割问题中固定 $x_s=1, x_t=0$ 极小化 $\hat{f}(x)$，其最优连续解的任一阈值水平集皆给出精确最小割。类似地，若取 $E=\{1,2,3\}$ 上的单调覆盖函数 $A_1=\{1,2,3,4\}, A_2=\{1,2,5\}, A_3=\{3,4,6\}$（$k=2$），贪心先选 $A_1$ 后只能再增 $1$ 户得 $5$ 户，而最优取 $\{A_2,A_3\}$ 得 $6$ 户，清晰展示了次模边际递减造成的严格近似间隙。
+该函数显然关于 $x$ 凸且分段线性，印证了定理 8.11；在最小 $s$–$t$ 割问题中固定 $x_s=1, x_t=0$ 极小化 $\hat{f}(x)$，其最优连续解的任一阈值水平集皆给出精确最小割。类似地，若取 $E=\{1,2,3\}$ 上的单调覆盖函数 $A_1=\{1,2,3,4\}, A_2=\{1,2,5\}, A_3=\{3,4,6\}$（$k=2$），贪心先选 $A_1$ 后只能再增 $1$ 户得 $5$ 户，而最优取 $\{A_2,A_3\}$ 得 $6$ 户，清晰展示了次模边际递减造成的严格近似间隙。
 
 ## 8.3 LP/SDP 舍入、原始-对偶法、UGC 与在线竞争分析
 
@@ -301,7 +332,7 @@ $$
 
 **原始-对偶法**（primal-dual method）无须求解 LP，而是同步构造整数可行解与对偶可行解，以松弛互补松弛条件直接锚定近似比。
 
-> [!IMPORTANT] 定理 8.12（加权顶点覆盖的原始-对偶 $2$-近似定理）
+> [!IMPORTANT] 定理 8.14（加权顶点覆盖的原始-对偶 $2$-近似定理）
 > 执行如下原始-对偶过程：初始置 $y\equiv 0$、$S=\emptyset$；当存在未被 $S$ 覆盖的边 $e=(u,v)\in E$ 时，连续增大 $y_e$ 直至 $u$ 或 $v$ 的对偶约束率先取紧（即 $\sum_{e'\in\delta(z)} y_{e'}=w_z$），将所有新取紧顶点并入 $S$。算法在线性时间内终止，输出顶点覆盖 $S$ 满足 $w(S)\le 2\,\mathrm{OPT}_{\mathrm{LP}}\le 2\,\mathrm{OPT}$。
 
 **证明.** 算法每步至少使一个不在 $S$ 中的顶点取紧并加入 $S$，故至多执行 $|V|$ 步，终止时不存在未覆盖边且 $y$ 保持对偶可行。因为 $S$ 中每个顶点 $v$ 均满足紧对偶等式 $w_v=\sum_{e\in\delta(v)} y_e$，交换求和次序并注意到每条边 $e\in E$ 至多有 $2$ 个端点落入 $S$，立得
@@ -319,7 +350,7 @@ $$
 
 若改用 LP 阈值舍入（取 $S=\{v : x_v^*\ge 1/2\}$），同样给出 $2$-近似，且在完全图 $K_n$（单位权）上 $x_v\equiv 1/2$ 表明该 LP 的整性间隙（integrality gap）为 $2(1-1/n)\to 2$。欲突破线性松弛的几何局限，须升维至半正定规划。
 
-> [!IMPORTANT] 定理 8.13（最大割的半正定随机超平面舍入定理）
+> [!IMPORTANT] 定理 8.15（最大割的半正定随机超平面舍入定理）
 > 给定带非负边权 $w_{uv}\ge 0$ 的无向图 $G=(V,E)$，**最大割**问题求划分 $(S,V\setminus S)$ 最大化割权 $\sum_{uv\in E(S,V\setminus S)} w_{uv}$。将离散自旋 $z_u\in\{-1,+1\}$ 松弛为单位球面向量 $v_u\in S^{n-1}\subseteq{\mathbb{R}}^n$（对应半正定 Gram 矩阵 $X_{uv}=\langle v_u,v_v\rangle\succeq 0,\ X_{uu}=1$），求解 SDP
 >
 > $$
@@ -337,7 +368,7 @@ $$
 >   \alpha_{\mathrm{MC}}
 >   &\coloneqq \min_{\theta\in(0,\pi]} \frac{2\theta}{\pi(1-\cos\theta)}
 >    \approx 0.87856.
-> \end{aligned} \tag{8.7}
+> \end{aligned} \tag{8.8}
 > $$
 
 **证明.** 显然任意整数割取 $v_u=(\pm 1,0,\dots,0)$ 皆为 SDP 可行解，故 $\mathrm{OPT}_{\mathrm{SDP}}\ge\mathrm{OPT}$。对固定边 $uv\in E$，记两单位向量夹角 $\theta_{uv}\coloneqq\arccos\langle v_u,v_v\rangle\in[0,\pi]$。因标准高斯分布具有正交旋转不变性，将 $g$ 投影至 $\mathrm{span}\{v_u,v_v\}$ 后，其平面方位角在 $[0,2\pi)$ 上均匀分布；超平面法向落在总弧长 $2\theta_{uv}$ 的两个对顶扇区内时恰好将 $v_u$ 与 $v_v$ 分隔于两侧（落于边界概率为 $0$）。于是边 $uv$ 被割的概率为
@@ -358,14 +389,14 @@ $$
 
 求导易验最小值在 $\theta^*\approx 2.3311\text{ rad}$（约 $133.56^\circ$）处取得，$\alpha_{\mathrm{MC}}\approx 0.878567$。 $\blacksquare$
 
-#### 例 8.14（五圈 $C_5$ 的精确 SDP 松弛间隙与加权顶点覆盖原始-对偶轨迹）
+#### 例 8.16（五圈 $C_5$ 的精确 SDP 松弛间隙与加权顶点覆盖原始-对偶轨迹）
 
 1. **五圈 $C_5$ 上的最大割 SDP**：单位权 $5$-圈 $C_5$ 的最大割为 $\mathrm{OPT}=4$。将其 $5$ 个顶点按五角星次序嵌入单位圆周：$v_k=(\cos\frac{4\pi k}{5},\sin\frac{4\pi k}{5})$，每条边相邻向量夹角均为 $\theta=\frac{4\pi}{5}=144^\circ$，内积为 $\cos\frac{4\pi}{5}=-\frac{1+\sqrt{5}}{4}$。一方面该嵌入给出的目标值为 $5\cdot\frac{1-\cos(4\pi/5)}{2}=\frac{25+5\sqrt{5}}{8}\approx 4.5225$；另一方面 $C_5$ 邻接矩阵的最小特征值为 $2\cos\frac{4\pi}{5}$，故对任意半正定矩阵 $X\succeq 0$（对角元为 $1$）均有 $\sum_{uv\in E} X_{uv}=\tfrac12\operatorname{Tr}(AX)\ge 5\cos\frac{4\pi}{5}$，从而 $\mathrm{OPT}_{\mathrm{SDP}}=\frac{25+5\sqrt{5}}{8}$ 精确成立。整性间隙为 $\frac{\mathrm{OPT}}{\mathrm{OPT}_{\mathrm{SDP}}}=\frac{32}{25+5\sqrt{5}}\approx 0.8845$，随机超平面舍入以概率 $\frac{4\pi/5}{\pi}=\frac{4}{5}$ 切开每条边，期望割数恰为 $4$，紧贴 $\alpha_{\mathrm{MC}}\approx 0.8786$。
-2. **加权三角形上的原始-对偶过程**：设三角形 $K_3$ 顶点权为 $w_1=2, w_2=3, w_3=4$（显然最优顶点覆盖为 $\{1,2\}$，总权 $5$）。按定理 8.12 先增大边 $e_{12}$ 的对偶变量至 $y_{12}=2$，顶点 $1$ 率先取紧并入 $S=\{1\}$；此时仅余未覆盖边 $e_{23}$，增大 $y_{23}$ 至 $1$ 使顶点 $2$ 取紧（$y_{12}+y_{23}=3=w_2$），并入 $S=\{1,2\}$ 并终止。对偶总和 $y_{12}+y_{23}=3$，输出权和 $5\le 2\times 3=6$，精确命中最优解。
+2. **加权三角形上的原始-对偶过程**：设三角形 $K_3$ 顶点权为 $w_1=2, w_2=3, w_3=4$（显然最优顶点覆盖为 $\{1,2\}$，总权 $5$）。按定理 8.14 先增大边 $e_{12}$ 的对偶变量至 $y_{12}=2$，顶点 $1$ 率先取紧并入 $S=\{1\}$；此时仅余未覆盖边 $e_{23}$，增大 $y_{23}$ 至 $1$ 使顶点 $2$ 取紧（$y_{12}+y_{23}=3=w_2$），并入 $S=\{1,2\}$ 并终止。对偶总和 $y_{12}+y_{23}=3$，输出权和 $5\le 2\times 3=6$，精确命中最优解。
 
 上述 $2$（顶点覆盖）与 $0.87856$（最大割）两个看似偶然的常数，在现代近似难度理论中却由同一个核心猜想统一刻画为最优近似阈值。
 
-> [!NOTE] 定义 8.15（唯一博弈猜想（UGC））
+> [!NOTE] 定义 8.17（唯一博弈猜想（UGC））
 > 一个**唯一博弈**实例由图 $G=(V,E)$、字母表 $[q]$ 及每条边 $e=(u,v)$ 上的双射约束 $\pi_e:[q]\to[q]$ 构成，目标是找赋值 $\ell:V\to[q]$ 最大化满足 $\pi_e(\ell(u))=\ell(v)$ 的边比例。**唯一博弈猜想**（Unique Games Conjecture, UGC）断言：对任意 $\varepsilon,\delta>0$，存在字母表大小 $q=q(\varepsilon,\delta)$，使得区分“存在赋值满足至少 $1-\varepsilon$ 比例约束”与“任何赋值至多满足 $\delta$ 比例约束”的承诺问题是 $\mathsf{NP}$-难的。
 
 借助第 15 章的 PCP 与第 5 章的布尔函数噪声稳定性（多数最稳原理），可以证明：若 UGC 成立，则对任意 $\varepsilon>0$，最小顶点覆盖不存在 $(2-\varepsilon)$-近似算法，最大割亦不存在 $(\alpha_{\mathrm{MC}}+\varepsilon)$-近似算法——换言之，简单原始-对偶与随机超平面 SDP 舍入已达到多项式时间可近似性的最优界限。
@@ -374,14 +405,14 @@ $$
 
 在许多实时场景中，算法必须在看到完整输入之前作出不可撤销的决策。
 
-> [!NOTE] 定义 8.16（在线算法与竞争比）
+> [!NOTE] 定义 8.18（在线算法与竞争比）
 > 面对依次到达的请求序列 $\sigma=(\sigma_1,\dots,\sigma_N)$，在线算法 $\mathrm{ALG}$ 在第 $t$ 步仅依前缀 $(\sigma_1,\dots,\sigma_t)$ 作出决策并付出代价，离线最优算法 $\mathrm{OPT}$ 则预知完整序列 $\sigma$。称（允许随机化的）$\mathrm{ALG}$ 在**盲对手**（oblivious adversary，即序列 $\sigma$ 不依赖算法内部随机比特）下为**$c$-竞争的**，若存在与 $\sigma$ 无关的常数 $b$，使得对一切输入序列 $\sigma$ 均有
 >
 > $$
 > \mathbb{E}\bigl[\mathrm{ALG}(\sigma)\bigr] \le c\cdot\mathrm{OPT}(\sigma) + b.
 > $$
 
-> [!IMPORTANT] 定理 8.17（在线分页的确定性 $k$-竞争下界与 LRU 上界）
+> [!IMPORTANT] 定理 8.19（在线分页的确定性 $k$-竞争下界与 LRU 上界）
 > 设缓存容量为 $k\ge 1$，每次缺页代价为 $1$，命中代价为 $0$。
 >
 > 1. 在含 $k+1$ 个页面的页面集上，任何确定性在线分页算法的竞争比至少为 $k$。
@@ -393,7 +424,7 @@ $$
 
 确定性下界 $k$ 与缓存容量呈线性关系，而随机化在盲对手下可将其改进至对数阶：对分页问题，随机标记算法（`Marking`）的竞争比降至 $2H_k=\Theta(\ln k)$（习题 8.6 将作数值实测）；在最经典的租买权衡模型——**滑雪租赁问题**中，随机化则将确定性最优竞争比 $2$ 精确压低至 $\frac{e}{e-1}\approx 1.582$。
 
-> [!IMPORTANT] 定理 8.18（连续随机滑雪租赁的 $\frac{e}{e-1}$-竞争定理）
+> [!IMPORTANT] 定理 8.20（连续随机滑雪租赁的 $\frac{e}{e-1}$-竞争定理）
 > 设滑雪总时长 $T>0$ 未知，单位时间租金为 $1$，一次性购置装备费用为 $B=1$，故离线最优代价为 $\mathrm{OPT}(T)=\min(T,1)$。若在线算法在 $[0,1]$ 上按概率密度
 >
 > $$
@@ -403,7 +434,7 @@ $$
 > 随机抽取购买时刻 $X$（在时刻 $X$ 之前持续租赁，若 $T\ge X$ 则在时刻 $X$ 购买），则对一切 $T>0$ 均有
 >
 > $$
-> \mathbb{E}\bigl[\mathrm{ALG}(T)\bigr] = \frac{e}{e-1}\,\mathrm{OPT}(T) \approx 1.5820\,\mathrm{OPT}(T). \tag{8.8}
+> \mathbb{E}\bigl[\mathrm{ALG}(T)\bigr] = \frac{e}{e-1}\,\mathrm{OPT}(T) \approx 1.5820\,\mathrm{OPT}(T). \tag{8.9}
 > $$
 
 **证明.** 首先验证归一化：$\int_0^1 p(x)\,\mathrm{d} x = \frac{e^1 - e^0}{e-1} = 1$。再注意到原函数关系 $\frac{\mathrm{d}}{\mathrm{d} x}(x e^x) = (x+1)e^x$。分两种情形计算期望代价：
@@ -428,13 +459,119 @@ $$
     = \frac{e}{e-1}\cdot 1.
 $$
 
-两种情形下比值恒精确等于 $\frac{e}{e-1}$，此即 (8.8)。 $\blacksquare$
+两种情形下比值恒精确等于 $\frac{e}{e-1}$，此即 (8.9)。 $\blacksquare$
 
 由 Yao 极小极大原理（对 $T$ 构造对偶分布），可以进一步证明 $\frac{e}{e-1}$ 也是任意随机滑雪租赁算法的精确下界（离散日租版本见习题 8.5）。
 
+分页问题是更一般的度量空间在线调度模型——**$k$-服务器问题**（$k$-server problem）——在一致度量 $d(u,v)=\mathbf{1}_{u\neq v}$ 下的特例。给定度量空间 $(X,d)$（$|X|\ge k+1$）及 $k$ 台初始停靠于某 $k$ 点的服务器，面对依次到达的请求点列 $\sigma=(r_1,\dots,r_N)$，每步须移动至少一台服务器至 $r_t$ 并付出移动距离之和作为代价。
+
+> [!IMPORTANT] 定理 8.21（$k$-服务器问题：下界 $k$、直线双覆盖算法与工作函数算法）
+> 1. **确定性竞争比下界 $k$**：在任意含至少 $k+1$ 个点的度量空间 $(X,d)$ 上，任何确定性在线 $k$-服务器算法的竞争比至少为 $k$。
+> 2. **直线与树度量上的双覆盖算法（DC）**：在实数轴 ${\mathbb{R}}$ 上，若请求 $r$ 位于全部服务器之外，移动最近的一台至 $r$；若 $r$ 位于相邻两台服务器 $s_i<r<s_{i+1}$ 之间，则令 $s_i$ 与 $s_{i+1}$ 以相同速率相向移动直至较近者抵达 $r$（树度量上推广为：令所有到 $r$ 路径上无其他服务器遮挡的相邻服务器等速向 $r$ 推进）。则双覆盖算法是严格 $k$-竞争的（达到最优下界）。
+> 3. **一般度量上的工作函数算法（WFA）**：记 $w_t(C)$ 为服务完前缀 $(\sigma_1,\dots,\sigma_t)$ 并停驻于 $k$-配置 $C$ 的离线最小总代价（称为**工作函数**）。第 $t$ 步从 $C_{t-1}$ 移至满足 $r_t\in C_t$ 且极小化 $w_t(C_t)+d(C_{t-1},C_t)$ 的配置 $C_t$（此处 $d(C,C')$ 为两配置间最小权匹配距离）。Koutsoupias–Papadimitriou 定理断言 WFA 在任意度量空间上均为 $(2k-1)$-竞争的。
+
+**证明.** (1) 在 $X$ 中固定一个 $(k+1)$-元子集 $S$，并令对手仅请求 $S$ 中的点（且设 $\mathrm{ALG}$ 初始占据 $S$ 中某 $k$ 点）。第 $t$ 步前，记 $\mathrm{ALG}$ 占据的 $k$-集为 $C_{t-1}\subset S$，对手总是请求 $S$ 中唯一未被覆盖的点 $r_t=x_{t-1}\in S\setminus C_{t-1}$；若 $\mathrm{ALG}$ 移动服务器从 $u_t\in C_{t-1}$ 到 $x_{t-1}$，则新未覆盖点变为 $x_t=u_t$，且 $\mathrm{ALG}$ 付出距离 $d(x_t,x_{t-1})$（若 $\mathrm{ALG}$ 将服务器移至 $S$ 外或移动多台则代价更大，故不妨假设其保持于 $S$ 内单步移动）。同时维护 $k$ 个离线算法 $\mathcal{A}_1,\dots,\mathcal{A}_k$，使第 $t-1$ 步后它们恰好分别停驻于 $k$ 个不同配置 $\{S\setminus\{y\} : y\in C_{t-1}\}$。当请求 $r_t=x_{t-1}$ 到来时，因 $x_{t-1}\notin C_{t-1}$，全部 $k$ 个配置都已覆盖 $r_t$，服务代价为 $0$；随后为使这 $k$ 个配置更新为 $\{S\setminus\{y\} : y\in C_t\}$（其中 $C_t=(C_{t-1}\setminus\{x_t\})\cup\{x_{t-1}\}$），其余 $k-1$ 个离线算法不动，唯有停驻在 $S\setminus\{x_t\}$ 的那 $1$ 台离线算法将其位于 $x_{t-1}$ 的服务器移至 $x_t$，付出恰好 $d(x_{t-1},x_t)$。对 $t=1,\dots,N$ 累加得 $\sum_{j=1}^k \mathrm{cost}(\mathcal{A}_j)\le \mathrm{ALG}(\sigma)+O(1)$，取平均立得 $\mathrm{OPT}(\sigma)\le \min_j\mathrm{cost}(\mathcal{A}_j)\le \frac{1}{k}\mathrm{ALG}(\sigma)+O(1)$，故竞争比至少为 $k$。
+
+(2) 证直线 ${\mathbb{R}}$ 上 DC 的 $k$-竞争性。记 DC 与 $\mathrm{OPT}$ 的服务器坐标按升序分别排为 $s_1\le\dots\le s_k$ 与 $o_1\le\dots\le o_k$，引入势能
+
+$$
+\Phi \coloneqq k\cdot M_{\min} + \Sigma,
+  \qquad
+  M_{\min}\coloneqq\sum_{j=1}^k |s_j - o_j|,
+  \qquad
+  \Sigma\coloneqq\sum_{1\le a<b\le k} (s_b - s_a)
+$$
+
+（在直线上按序配对恰为两配置间最小权匹配）。每步先让 $\mathrm{OPT}$ 移动服务 $r$，再让 DC 移动服务 $r$：
+
+- $\mathrm{OPT}$ 移动距离 $\delta$ 时，$\Sigma$ 不变、$M_{\min}$ 至多增 $\delta$，故 $\Delta\Phi\le k\delta$。
+- 随后 $\mathrm{OPT}$ 已有某台服务器位于 $r$。若 $r<s_1$（$r>s_k$ 对称），必有 $o_1\le r<s_1$，DC 将 $s_1$ 左移 $\delta=s_1-r$：$\Delta M_{\min}=-\delta$，$\Delta\Sigma=(k-1)\delta$，于是 $\Delta\mathrm{DC}+\Delta\Phi=\delta-k\delta+(k-1)\delta=0$。
+- 若 $s_i<r<s_{i+1}$，DC 同时将 $s_i$ 右移 $\delta$、$s_{i+1}$ 左移 $\delta$（$\Delta\mathrm{DC}=2\delta$）。因存在 $m$ 使 $o_m=r$，若 $m\le i$ 则 $o_i\ge r$（$s_i$ 移向 $o_i$ 使 $|s_i-o_i|$ 减 $\delta$），若 $m\ge i+1$ 则 $o_{i+1}\le r$（$s_{i+1}$ 移向 $o_{i+1}$ 使 $|s_{i+1}-o_{i+1}|$ 减 $\delta$）；另一台至多增 $\delta$，故 $\Delta M_{\min}\le 0$。同时对所有 $j<i$ 或 $j>i+1$，$(s_i,s_{i+1})$ 与 $s_j$ 的距离和不变，而 $s_{i+1}-s_i$ 严格减少 $2\delta$，故 $\Delta\Sigma=-2\delta$。从而 $\Delta\mathrm{DC}+\Delta\Phi\le 2\delta+0-2\delta=0$。
+
+累加全程即得 $\mathrm{DC}(\sigma)\le k\,\mathrm{OPT}(\sigma)+\Phi_0$。 $\blacksquare$
+
+在更广泛的在线覆盖与装箱问题中，将第 8.3 节开头的原始-对偶思想与乘法权重更新（第 9 章）结合，便形成统一的**在线原始-对偶框架**（online primal-dual framework）。
+
+> [!IMPORTANT] 命题 8.22（在线覆盖规划的原始-对偶 $O(\log n)$-竞争框架）
+> 考虑在线分数覆盖线性规划（$c_j>0,\ a_{ij}\ge 0$）：
+>
+> $$
+> \text{(P)}\ \min \sum_{j=1}^n c_j x_j\ \text{s.t.}\ \sum_{j=1}^n a_{ij} x_j\ge 1,\ x\ge 0;
+>   \qquad
+>   \text{(D)}\ \max \sum_{i=1}^m y_i\ \text{s.t.}\ \sum_{i=1}^m a_{ij} y_i\le c_j,\ y\ge 0,
+> $$
+>
+> 其中第 $i$ 条覆盖约束逐一在线到达，且原始变量 $x_j$ 一旦增大不得回调。初始置 $x=0, y=0$。当新约束 $\sum_j a_{ij} x_j\ge 1$ 到达且尚未满足时，连续增大对偶变量 $y_i$，同步按指数乘法律提升原始变量：
+>
+> $$
+> \frac{\mathrm{d} x_j}{\mathrm{d} y_i} = \frac{a_{ij}}{c_j}\Bigl(x_j + \frac{1}{n\,a_j^{\max}}\Bigr)
+>   \qquad\Bigl(a_j^{\max}\coloneqq \max_{i'\le i} a_{i'j}\text{；对 }0\text{-}1\text{ 覆盖即 }x_j+\frac{1}{n}\Bigr),
+> $$
+>
+> 直至约束 $\sum_j a_{ij} x_j=1$ 取紧为止。在 $0$-$1$ 集合覆盖（$a_{ij}\in\{0,1\}$）情形下，该算法全程维持原始可行，且：
+>
+> 1. **原始-对偶增量比**：每微步 $\mathrm{d}\mathrm{P}=\sum_{j:a_{ij}=1} c_j\mathrm{d} x_j=\sum_{j:a_{ij}=1}(x_j+\frac{1}{n})\mathrm{d} y_i\le (1+1)\mathrm{d} y_i = 2\,\mathrm{d}\mathrm{D}$；
+> 2. **近似对偶可行性**：解微分方程得 $x_j = \frac{1}{n}\bigl(\exp(\frac{1}{c_j}\sum_{i:a_{ij}=1} y_i)-1\bigr)$；一旦 $x_j\ge 1$ 便不再需要增长，故终止时对一切 $j$ 均有 $\sum_{i:a_{ij}=1} y_i \le c_j\ln(n+1)$。
+>
+> 将 $y$ 整体除以 $\ln(n+1)$ 即得合法对偶解，由弱对偶立得 $O(\log n)$-竞争分数解（该框架亦以统一方式推导出滑雪租赁 $\frac{e}{e-1}$、加权分页 $O(\log k)$ 与在线广告匹配 $1-1/e$ 等紧致界）。
+
+### 度量嵌入与流式草图算法
+
+将复杂组合度量空间近似嵌入欧氏空间或随机树度量，是连接几何分析、近似算法与在线竞争的通用桥梁；而当海量数据流无法整体存入内存时，流式草图算法则在亚线性对数空间内维持核心频率矩与点查询统计量。
+
+> [!IMPORTANT] 定理 8.23（Bourgain 欧氏嵌入定理与 FRT 概率树嵌入定理）
+> 称有限度量空间之间的映射 $f:(X,d)\to (Y,d')$ 具有**畸变度**（distortion）$\alpha\ge 1$，若存在缩放常数 $s>0$ 使一切 $u,v\in X$ 满足 $s\cdot d(u,v)\le d'(f(u),f(v))\le \alpha s\cdot d(u,v)$。设 $|X|=n$。
+>
+> 1. **Bourgain 欧氏嵌入定理**：任意 $n$ 点有限度量空间 $(X,d)$ 均可嵌入欧氏空间 $\ell_2^{O(\log^2 n)}$（结合卷六·第 15 章 Johnson–Lindenstrauss 降维可进一步压至 $O(\log n)$ 维），畸变度不超过 $O(\log n)$。该阶数不可改进：第 6 章常数度扩图的最短路径度量嵌入 $\ell_2$ 的畸变度下界为 $\Omega(\log n)$。
+> 2. **FRT（Fakcharoenphol–Rao–Talwar）概率树嵌入定理**：任意 $n$ 点有限度量空间 $(X,d)$ 上都存在一个关于**占优树度量**（dominating tree metric，即满足 $d_T(u,v)\ge d(u,v)$ 对一切 $u,v\in X$ 成立的带权树 $T$）的概率分布 $\mathcal{D}$，使得对任意两点 $u,v\in X$ 成立期望畸变界
+>
+> $$
+> \mathbb{E}_{T\sim\mathcal{D}}\bigl[d_T(u,v)\bigr] \le O(\log n)\,d(u,v). \tag{8.10}
+> $$
+
+**证明.** (1) **Bourgain 构造骨架**：令 $L\coloneqq\lceil\log_2 n\rceil$、$K\coloneqq\lceil C\log n\rceil$。对每个尺度 $j\in[L]$ 与重复序号 $t\in[K]$，独立以概率 $2^{-j}$ 抽取随机子集 $A_{j,t}\subseteq X$，并定义嵌入坐标 $f_{j,t}(x)\coloneqq d(x,A_{j,t})$（若 $A_{j,t}=\emptyset$ 置 $0$）。由三角不等式 $|d(u,A)-d(v,A)|\le d(u,v)$，立得一致上界 $\|f(u)-f(v)\|_2\le \sqrt{LK}\,d(u,v)$。在下界侧，对任意固定点对 $(u,v)$，令 $r_j$ 为使闭球 $B(u,r)$ 与 $B(v,r)$ 均至少含 $2^j$ 个点的最小半径（截断于 $d(u,v)/2$，记 $r_0=0$）：在每个尺度 $j$ 处，必有一侧的开球 $B^\circ(\cdot,r_j)$ 含少于 $2^j$ 个点，而另一侧的闭球 $B(\cdot,r_{j-1})$ 含至少 $2^{j-1}$ 个点且二者互不相交，于是 $A_{j,t}$ 以常数概率恰好命中后者而避开前者，贡献 $|f_{j,t}(u)-f_{j,t}(v)|\ge r_j - r_{j-1}$。经 Chernoff 集中并对所有 $\binom{n}{2}$ 点对取并界，再对 $\sum_j (r_j-r_{j-1})\ge d(u,v)/2$ 施 Cauchy–Schwarz 后给出 $\|f(u)-f(v)\|_2\ge \Omega(\sqrt{K/L})\,d(u,v)$，上界与下界之比恰为 $O(L)=O(\log n)$。
+
+(2) **FRT 随机层级剖分骨架**：缩放度量使最小非零距离 $>1$、直径 $\Delta\le 2^m$。先均匀随机抽取 $X$ 的一个全排列 $\pi$ 与缩放因子 $\beta\in[1,2)$。对层级 $i=m,m-1,\dots,0$，令半径 $r_i\coloneqq \beta\cdot 2^{i-1}$：每个当前簇中的点 $x$ 被划归为排列 $\pi$ 中首个满足 $d(x,w)\le r_i$ 的中心点 $w$ 所在子簇，从而构成一棵直径逐层折半的层次分解树 $T$（叶子为 $X$，第 $i$ 层边权取 $2^{i+1}$）。若 $u,v$ 在第 $i$ 层首次分离，则其在上层必同属半径 $r_{i+1}=\beta\cdot 2^i$ 的簇，故 $d(u,v)\le 2r_{i+1}<4\cdot 2^i\le d_T(u,v)=O(2^i)$，恒有 $d_T(u,v)\ge d(u,v)$。为算期望树距，将全部点按到 $\{u,v\}$ 的较近距离 $\min(d(u,w),d(v,w))$ 升序排为 $w_1,\dots,w_n$。点 $w_s$ 在某层首次成为分离 $u,v$ 的中心，仅当：(i) 该层半径 $r_i$ 落入长为 $|d(u,w_s)-d(v,w_s)|\le d(u,v)$ 的临界区间（条件于 $\beta$ 的概率至多 $\frac{d(u,v)}{2^{i-1}}$），且 (ii) 在距 $\{u,v\}$ 不远于 $w_s$ 的前 $s$ 个点中，$w_s$ 在随机排列 $\pi$ 中排第一（概率恰为 $1/s$）。乘以该层树距贡献 $O(2^i)$ 并对 $s=1,\dots,n$ 求和，因因子 $2^i$ 精确相消，立得 $\mathbb{E}[d_T(u,v)] \le O(d(u,v))\sum_{s=1}^n \frac{1}{s} = O(\log n)\,d(u,v)$。 $\blacksquare$
+
+FRT 嵌入立即将大量树度量上的高效算法（例如把定理 8.21(2) 的树上双覆盖算法与 FRT 结合，或求解多商品割、无感知路由与买整散网络设计）自动推广为一般度量空间上的 $O(\log n)$-近似或随机竞争算法。
+
+最后考察**数据流与草图算法**（streaming and sketching algorithms）：面对依次到达的海量更新流（维护频率向量 $f\in{\mathbb{R}}^n$，第 $t$ 步更新 $f_{i_t}\leftarrow f_{i_t}+\Delta_t$），要求仅用 $O(\operatorname{polylog} n)$ 空间近似计算核心统计量（与卷六·第 15 章的 Count-Sketch 直接衔接）。
+
+> [!IMPORTANT] 定理 8.24（三大核心流式草图：AMS $F_2$、Flajolet–Martin/HyperLogLog 与 Count-Min 草图）
+> 设流式频率向量 $f=(f_1,\dots,f_n)\in{\mathbb{R}}^n$，记第 $k$ 阶频率矩 $F_k\coloneqq\sum_{i:f_i\neq 0}|f_i|^k$（特别地，$F_0=|\mathrm{supp}(f)|$ 为不同元素数，$F_1=\|f\|_1$，$F_2=\|f\|_2^2$）。
+>
+> 1. **AMS（Alon–Matias–Szegedy）$F_2$ 估计器**：取 $4$-重独立 Rademacher 哈希函数 $\sigma:[n]\to\{-1,+1\}$（仅需 $O(\log n)$ 比特随机种子，如有限域上三次随机多项式），在线维护线性草图 $Z\coloneqq\sum_{i=1}^n \sigma(i)f_i$。则 $X\coloneqq Z^2$ 满足
+>
+> $$
+> \mathbb{E}[X] = F_2, \qquad \operatorname{Var}(X) \le 2\,F_2^2. \tag{8.11}
+> $$
+>
+>   并行维护 $t=O(\varepsilon^{-2})$ 组独立副本取均值、再对 $r=O(\log(1/\delta))$ 组均值取中位数，即以 $O(\varepsilon^{-2}\log(1/\delta)\log n)$ 空间在概率 $1-\delta$ 下给出 $F_2$ 的 $(1\pm\varepsilon)$-近似。
+> 2. **Flajolet–Martin 与 HyperLogLog（$F_0$ 基数估计）**：利用哈希函数 $h:[n]\to\{0,1\}^L$ 统计流中出现元素的最大前导零位数 $M\coloneqq\max_{i:f_i>0}\rho(h(i))$，由于 $F_0$ 个独立均匀二进制串的最大前导零期望约为 $\log_2 F_0$，故 $2^M$ 粗略刻画 $F_0$。**HyperLogLog** 将流按哈希前缀分入 $m$ 个桶并各自维护最大前导零 $M_1,\dots,M_m$，以调和平均 $\widehat{F}_0\coloneqq\alpha_m m^2\bigl(\sum_{j=1}^m 2^{-M_j}\bigr)^{-1}$ 抑制极端值方差，仅用 $O(m\log\log n)$ 比特即可实现约 $1.04/\sqrt{m}$ 的相对标准误差。
+> 3. **Count-Min 草图（非负流点查询与重击者）**：设流更新均非负（$f\ge 0$）。选取宽度 $w\coloneqq\lceil e/\varepsilon\rceil$、深度 $d\coloneqq\lceil\ln(1/\delta)\rceil$ 的二维计数表 $C\in{\mathbb{R}}^{d\times w}$ 及 $d$ 个独立两两独立哈希函数 $h_1,\dots,h_d:[n]\to[w]$；更新 $(i,\Delta)$ 时对每行 $r\in[d]$ 执行 $C[r,h_r(i)]\leftarrow C[r,h_r(i)]+\Delta$；查询 $f_i$ 时输出 $\hat{f}_i\coloneqq\min_{1\le r\le d} C[r,h_r(i)]$。则恒有 $\hat{f}_i\ge f_i$，且
+>
+> $$
+> \mathbb{P}\!\bigl[\hat{f}_i \le f_i + \varepsilon\|f\|_1\bigr] \ge 1 - \delta. \tag{8.12}
+> $$
+
+**证明.** (1) 展开 $X=Z^2=\sum_i \sigma(i)^2 f_i^2 + \sum_{i\neq j}\sigma(i)\sigma(j)f_i f_j$。由 $\sigma(i)^2=1$ 及两两独立性 $\mathbb{E}[\sigma(i)\sigma(j)]=0$（$i\neq j$），得 $\mathbb{E}[X]=\sum_i f_i^2=F_2$。再展开四阶矩 $X^2=\sum_{i,j,k,\ell}\sigma(i)\sigma(j)\sigma(k)\sigma(\ell)f_i f_j f_k f_\ell$：由 $4$-重独立性，凡含奇数次某下标的项期望皆为零，唯留 $i=j=k=\ell$（和为 $\sum_i f_i^4$）及下标两两配对的 $3$ 种方式（和为 $3\sum_{i\neq j}f_i^2 f_j^2$）。故
+
+$$
+\begin{aligned}
+\operatorname{Var}(X) &= \mathbb{E}[X^2] - (\mathbb{E}[X])^2 \\
+  &= \Bigl(\sum_i f_i^4 + 3\sum_{i\neq j}f_i^2 f_j^2\Bigr)
+    - \Bigl(\sum_i f_i^4 + \sum_{i\neq j}f_i^2 f_j^2\Bigr) \\
+  &= 2\sum_{i\neq j} f_i^2 f_j^2 \le 2\,F_2^2.
+\end{aligned}
+$$
+
+对 $t=\lceil 8/\varepsilon^2\rceil$ 份独立副本取平均使方差降至 $\le \frac{1}{4}\varepsilon^2 F_2^2$，由 Chebyshev 不等式单组误差超 $\varepsilon F_2$ 概率至多 $1/4$；再取 $r=O(\log(1/\delta))$ 组中位数并用 Chernoff 界即将失败概率压至 $\le\delta$。
+
+(3) 因全部 $f_j\ge 0$，每行计数 $C[r,h_r(i)] = f_i + \sum_{j\neq i} f_j\mathbf{1}_{h_r(j)=h_r(i)}\ge f_i$，故 $\hat{f}_i\ge f_i$ 恒成立。记第 $r$ 行碰撞误差 $E_r\coloneqq C[r,h_r(i)]-f_i\ge 0$。由两两独立性 $\mathbb{P}[h_r(j)=h_r(i)]=1/w$，有 $\mathbb{E}[E_r]=\frac{1}{w}\sum_{j\neq i} f_j \le \frac{\|f\|_1}{w}\le \frac{\varepsilon}{e}\|f\|_1$。由 Markov 不等式，$\mathbb{P}[E_r > \varepsilon\|f\|_1] \le \frac{\mathbb{E}[E_r]}{\varepsilon\|f\|_1} \le e^{-1}$。各行独立，故 $\mathbb{P}[\hat{f}_i > f_i+\varepsilon\|f\|_1] = \prod_{r=1}^d \mathbb{P}[E_r>\varepsilon\|f\|_1] \le e^{-d}\le \delta$。（若允许负向删除更新，只需像卷六·第 15 章的 Count-Sketch 那样为每行引入独立随机符号 $\sigma_r(i)\in\{\pm 1\}$ 并以中位数代替最小值，即可将误差界收紧为更强的 $\ell_2$ 尾项误差 $\varepsilon\|f_{\mathrm{tail}}\|_2$。） $\blacksquare$
+
 > [!WARNING] 拟阵交与在线随机化的两类常见误区
 > 1. **误将拟阵交当作拟阵而直接套用贪心**：单个图拟阵或划分拟阵上贪心精确最优，但二者的交集一般丧失增广公理（如例 8.4 的三边路径匹配，以及第 8.4 节中顺序贪心卡在 $4$ 条边的彩虹森林）。必须引入交换有向图中的最短增广路才能恢复全局最优性。
-> 2. **混淆盲对手与自适应对手**：定理 8.18 的 $\frac{e}{e-1}$ 界以及随机分页的 $O(\ln k)$ 界仅对*盲对手*成立；若对手可实时观察算法的随机淘汰结果再发出下一请求（自适应在线对手），则随机分页无法突破确定性下界 $k$。
+> 2. **混淆盲对手与自适应对手**：定理 8.20 的 $\frac{e}{e-1}$ 界以及随机分页的 $O(\ln k)$ 界仅对*盲对手*成立；若对手可实时观察算法的随机淘汰结果再发出下一请求（自适应在线对手），则随机分页无法突破确定性下界 $k$。
 
 ## 8.4 算法镜像：Rust 拟阵交彩虹生成树与对偶截检验
 
@@ -649,9 +786,9 @@ CaseB: |I*|=4, greedy=4, brute=4
 
 ## 本章习题
 
-1. **8.1** **[基础]**  设有限全域 $U$ 上给定子集族 $A_1,\dots,A_m\subseteq U$，定义覆盖函数 $f(S)\coloneqq\bigl|\bigcup_{i\in S} A_i\bigr|$（$S\subseteq [m]$）。证明 $f$ 是归一化单调次模函数；进而构造一个 $m=3, k=2$ 的具体算例，使基数贪心所得覆盖数为最优值的 $5/6$，并与定理 8.10 在 $k=2$ 处的保证 $1-(1-1/2)^2=3/4$ 对照。
+1. **8.1** **[基础]**  设有限全域 $U$ 上给定子集族 $A_1,\dots,A_m\subseteq U$，定义覆盖函数 $f(S)\coloneqq\bigl|\bigcup_{i\in S} A_i\bigr|$（$S\subseteq [m]$）。证明 $f$ 是归一化单调次模函数；进而构造一个 $m=3, k=2$ 的具体算例，使基数贪心所得覆盖数为最优值的 $5/6$，并与定理 8.12 在 $k=2$ 处的保证 $1-(1-1/2)^2=3/4$ 对照。
 2. **8.2** **[基础]**  设 $E=\{1,2\}$，归一化集合函数 $f$ 满足 $f(\emptyset)=0,\ f(\{1\})=a,\ f(\{2\})=b,\ f(\{1,2\})=c$。显式写出其 Lov\'asz 延拓 $\hat{f}(x_1,x_2)$ 在 $[0,1]^2$ 上的分段线性表达式，并直接检验：$\hat{f}$ 在 $[0,1]^2$ 上凸当且仅当 $a+b\ge c$。
 3. **8.3** **[进阶]**  考虑单位时长截止期排程问题：有 $n$ 个任务 $J=\{1,\dots,n\}$，每个任务占用 $1$ 个时段，具有截止时刻 $d_j\in{\mathbb{N}}_+$ 与收益 $w_j\ge 0$。记 $D_t\coloneqq\{j\in J : d_j\le t\}$，称任务子集 $S\subseteq J$ 可行当且仅当对一切 $t\ge 1$ 均有 $|S\cap D_t|\le t$。证明全体可行子集族 $\mathcal{I}$ 构成 $J$ 上的拟阵（重点验证增广公理），并说明为何按收益降序贪心必得最大总收益。
-4. **8.4** **[进阶]**  将定理 8.12 推广至**加权集合覆盖**问题：给定元素集 $U$ 与带非负权 $w_j\ge 0$ 的子集族 $S_1,\dots,S_m\subseteq U$，且每个元素 $e\in U$ 至多属于 $f$ 个子集。写出 LP 松弛与对偶，设计原始-对偶算法，并证明其输出覆盖的总权不超过 $f\cdot\mathrm{OPT}$。
+4. **8.4** **[进阶]**  将定理 8.14 推广至**加权集合覆盖**问题：给定元素集 $U$ 与带非负权 $w_j\ge 0$ 的子集族 $S_1,\dots,S_m\subseteq U$，且每个元素 $e\in U$ 至多属于 $f$ 个子集。写出 LP 松弛与对偶，设计原始-对偶算法，并证明其输出覆盖的总权不超过 $f\cdot\mathrm{OPT}$。
 5. **8.5** **[挑战]**  考虑离散滑雪租赁问题：每日租金 $1$，购买价格为正整数 $B\ge 2$。(1) 证明确定性策略“前 $B-1$ 天租赁，第 $B$ 天购买”的竞争比恰为 $2-1/B$，且任何确定性在线策略的竞争比均不小于 $2-1/B$；(2) 设随机策略以概率 $p_j = c\left(1-\frac{1}{B}\right)^{B-j}$（$j=1,\dots,B$）在第 $j$ 天购买，求出归一化常数 $c$ 并证明该随机策略在盲对手下的竞争比恰为 $\bigl(1-(1-1/B)^B\bigr)^{-1}\xrightarrow{B\to\infty}\frac{e}{e-1}$。
 6. **8.6** **[编程]**  编写自包含 Python 程序（固定随机种子），实现缓存容量 $k$ 下的确定性 `LRU`、`FIFO`、随机标记算法 `Marking` 以及离线最优 Belady 策略 `OPT`。分别在：(a) $k+1$ 页循环对抗序列，(b) 阶段性局部突发随机序列（全域 $2k$ 页）上，对 $k=4$ 与 $k=8$ 实测各算法缺页数与经验竞争比，验证确定性 $k$ 下界与随机标记算法的对数级优势。

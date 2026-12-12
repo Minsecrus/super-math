@@ -144,6 +144,75 @@
 \end{enumerate}
 \end{example}
 
+有限 Ramsey 现象在高维与无限集上呈现更强的结构刚性：不仅无穷完全图的有限染色必然含无穷同色团，高维组合立方体的染色也会强制出现同色组合直线，并直接蕴含整数上的等差数列染色定理。
+
+\begin{theorem}[无穷 Ramsey、Hales--Jewett 与 van der Waerden 定理]\label{thm:ch3-inf-ramsey-hj}\idxtarget{idx:ch3-hales-jewett}
+\begin{enumerate}
+  \item \textbf{无穷 Ramsey 定理}：对任意正整数 $k,r\ge 1$，将无穷可数集 $\N$ 的全部 $k$-元子集 $\binom{\N}{k}$ 作任意 $r$-染色，必存在无穷子集 $M\subseteq\N$，使得 $\binom{M}{k}$ 全为同色。
+  \item \textbf{Hales--Jewett 定理}：在字母表 $[t]=\{1,\dots,t\}$ 的 $N$-维立方体 $[t]^N$ 中，一条\term{组合直线}（combinatorial line）由非空通配符坐标集 $W\subseteq[N]$ 与固定坐标值 $a_i\in[t]$（$i\notin W$）决定，由点列 $\{x^{(c)}\}_{c=1}^t$ 组成，其中 $x^{(c)}_i=c$（$i\in W$）且 $x^{(c)}_i=a_i$（$i\notin W$）。对任意 $t,r\ge 1$，存在常数 $\mathrm{HJ}(t,r)$，使得只要 $N\ge\mathrm{HJ}(t,r)$，对 $[t]^N$ 的任意 $r$-染色都包含一条同色组合直线。
+  \item \textbf{van der Waerden 定理}：对任意 $k,r\ge 1$，存在常数 $W(k,r)$，使得对整数区间 $\{1,2,\dots,W(k,r)\}$ 的任意 $r$-染色都包含长为 $k$ 的非平凡同色等差数列。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 仅证 $k=2$（一般 $k$ 可按 $k$ 归纳）。设 $c:\binom{\N}{2}\to[r]$ 为 $r$-染色。令 $S_0\coloneqq\N$；递归第 $m\ge 1$ 步，取 $v_m\coloneqq\min S_{m-1}$。将剩余无穷集 $S_{m-1}\setminus\{v_m\}$ 按边 $\{v_m,u\}$ 的颜色划分为 $r$ 类，由无穷鸽笼原理必存在某颜色 $c_m\in[r]$ 与无穷子集 $S_m\subseteq S_{m-1}\setminus\{v_m\}$，使得对一切 $u\in S_m$ 均有 $c(\{v_m,u\})=c_m$。对无穷颜色序列 $(c_1,c_2,\dots)\in[r]^\N$ 再用无穷鸽笼原理，存在某色 $c^*$ 与严格递增指标列 $m_1<m_2<\dots$ 使 $c_{m_j}=c^*$。因 $j<\ell$ 时 $v_{m_\ell}\in S_{m_j}$，故 $c(\{v_{m_j},v_{m_\ell}\})=c_{m_j}=c^*$，无穷子集 $M\coloneqq\{v_{m_1},v_{m_2},\dots\}$ 即为同色团。（由第~10 章紧致性或 K\"onig 无穷引理，无穷 Ramsey 定理亦直接推出任意多色超图有限 Ramsey 数的存在性。）
+
+(2)--(3) Hales--Jewett 定理通过对 $t$ 归纳、结合聚焦同色直线扇（Shelah 组合论证给出原始递归上界）获证。现由 (2) 一行推出 (3)：取 $N\coloneqq\mathrm{HJ}(k,r)$ 及字母表 $\{0,1,\dots,k-1\}$，考虑单射 $k$-进制编码 $\iota:\{0,1,\dots,k-1\}^N\to\{0,1,\dots,k^N-1\}$，定义为 $\iota(x_1,\dots,x_N)\coloneqq\sum_{i=1}^N x_i k^{i-1}$。将 $\{1,\dots,k^N\}$ 的任意 $r$-染色拉回至 $\{0,\dots,k-1\}^N$（平移 $1$ 位），由 Hales--Jewett 定理必存在一条同色组合直线 $\{x^{(c)}\}_{c=0}^{k-1}$（非空通配符集 $W\subseteq[N]$）。其在 $\iota$ 下的像为
+\[
+  \iota(x^{(c)}) = \sum_{i\notin W} a_i k^{i-1} + c\sum_{i\in W} k^{i-1}, \qquad c=0,1,\dots,k-1,
+\]
+因 $W\neq\emptyset$ 故公差 $d=\sum_{i\in W}k^{i-1}>0$，恰为长 $k$ 的非平凡同色等差数列，于是 $W(k,r)\le k^{\mathrm{HJ}(k,r)}$。
+\end{proof}
+
+将图的边（$2$-元子集）推广至 $k$-一致超图（即集合族 $\mathcal{F}\subseteq\binom{[n]}{k}$），便进入\term{极值集合论}（extremal set theory）的核心领域，以下三大定理分别刻画相交约束、影子压缩与无交花瓣结构。
+
+\begin{theorem}[Erd\H{o}s--Ko--Rado（EKR）相交族定理]\label{thm:ch3-ekr}\idxtarget{idx:ch3-ekr-theorem}
+设整数 $n\ge 2k\ge 2$，$\mathcal{F}\subseteq\binom{[n]}{k}$ 为\term{相交族}（即对任意 $A,B\in\mathcal{F}$ 均有 $A\cap B\neq\emptyset$）。则
+\begin{equation}\label{eq:ch3-ekr}
+  |\mathcal{F}| \le \binom{n-1}{k-1},
+\end{equation}
+且上界由固定某一点 $x_0\in[n]$ 的星族 $\{A\in\binom{[n]}{k} : x_0\in A\}$ 达到（当 $n>2k$ 时星族是唯一极值族）。
+\end{theorem}
+
+\begin{proof}[Katona 圆周双计数证明]
+考虑 $[n]$ 的全部 $(n-1)!$ 个定向圆周排列 $\sigma$。称一个 $k$-元子集 $A\subseteq[n]$ 为 $\sigma$ 上的\term{连续弧}，若 $A$ 的元素在圆周 $\sigma$ 上连续排列。
+
+\textbf{断言}：对任意固定圆周排列 $\sigma$，$\mathcal{F}$ 至多包含 $\sigma$ 上的 $k$ 条连续弧。若 $\mathcal{F}$ 不含 $\sigma$ 的任何连续弧，结论平凡；否则任取一条属于 $\mathcal{F}$ 的连续弧 $A_0$，沿圆周将其顺次标为位置 $1,2,\dots,k$。任何其他与 $A_0$ 相交的连续弧，要么以位置 $j\in\{2,\dots,k\}$ 为起点（记为 $B_j=\{j,\dots,j+k-1\}\bmod n$），要么以位置 $j-1$ 为终点（记为 $C_j=\{j-k,\dots,j-1\}\bmod n$）。由于 $n\ge 2k$，对每个 $j\in\{2,\dots,k\}$，两条长 $k$ 的弧 $B_j$ 与 $C_j$ 沿圆周互不相交。因 $\mathcal{F}$ 为相交族，每对 $\{B_j,C_j\}$ 中至多一条落入 $\mathcal{F}$。加上 $A_0$ 本身，$\mathcal{F}$ 在 $\sigma$ 上至多含 $1+(k-1)=k$ 条连续弧，断言得证。
+
+现对二元组 $(\sigma,A)$（$\sigma$ 为圆周排列，$A\in\mathcal{F}$ 为 $\sigma$ 的连续弧）作双计数：
+\begin{itemize}
+  \item 先选 $\sigma$（共 $(n-1)!$ 种），由断言每个 $\sigma$ 对应至多 $k$ 个 $A\in\mathcal{F}$，总数 $\le k(n-1)!$；
+  \item 先选 $A\in\mathcal{F}$，将 $A$ 视作整体块与其余 $n-k$ 个元素排成圆周有 $(n-k)!$ 种排法，再对块内 $k$ 个元素内部排列有 $k!$ 种，故每个 $A$ 恰是 $k!(n-k)!$ 个圆周排列的连续弧。
+\end{itemize}
+比较两端立得 $|\mathcal{F}|\cdot k!(n-k)!\le k(n-1)!$，整理即证 $|\mathcal{F}|\le \frac{(n-1)!}{(k-1)!(n-k)!}=\binom{n-1}{k-1}$。
+\end{proof}
+
+\begin{theorem}[Kruskal--Katona 影子定理与 Erd\H{o}s--Rado 向日葵引理]\label{thm:ch3-kk-sunflower}\idxtarget{idx:ch3-kruskal-katona}\idxtarget{idx:ch3-sunflower-lemma}
+\begin{enumerate}
+  \item \textbf{Kruskal--Katona 影子定理}：对 $k$-一致集合族 $\mathcal{F}\subseteq\binom{[n]}{k}$，定义其\term{下影子}（lower shadow）为 $\partial\mathcal{F}\coloneqq\{B\in\binom{[n]}{k-1} : \exists A\in\mathcal{F},\ B\subset A\}$。将 $|\mathcal{F}|$ 唯一表为 $k$-级联和 $|\mathcal{F}|=\binom{a_k}{k}+\binom{a_{k-1}}{k-1}+\dots+\binom{a_t}{t}$（$a_k>a_{k-1}>\dots>a_t\ge t\ge 1$），则
+  \[
+    |\partial\mathcal{F}| \ge \binom{a_k}{k-1}+\binom{a_{k-1}}{k-2}+\dots+\binom{a_t}{t-1},
+  \]
+  等号在反字典序（colex）初始段处取到。其光滑实数形式（Lov\'asz 形式）为：若 $|\mathcal{F}|=\binom{x}{k}\coloneqq\frac{x(x-1)\cdots(x-k+1)}{k!}$（实数 $x\ge k$），则 $|\partial\mathcal{F}|\ge \binom{x}{k-1}$。
+  \item \textbf{向日葵引理（Sunflower Lemma）}：称 $p$ 个互异集合 $S_1,\dots,S_p$ 构成一朵\term{$p$-向日葵}（$p$-sunflower），若存在公共\term{花芯} $Y$ 使一切 $i\neq j$ 均满足 $S_i\cap S_j=Y$（即花瓣 $S_i\setminus Y$ 两两不相交）。任意满足 $|\mathcal{F}| > k!\,(p-1)^k$ 的 $k$-一致集合族 $\mathcal{F}$ 必包含一朵 $p$-向日葵。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Kruskal--Katona 定理的核心证法是\term{压缩移位}（shifting / compression）：反复用小指标替换集合中的大指标以把 $\mathcal{F}$ 推向左压缩族而不增大 $|\partial\mathcal{F}|$，再对维数作归纳。
+
+(2) 对 $k\ge 1$ 归纳证明向日葵引理。当 $k=1$ 时，$|\mathcal{F}|>p-1$ 意味着 $\mathcal{F}$ 含至少 $p$ 个互异单点集，它们构成以 $Y=\emptyset$ 为花芯的 $p$-向日葵。设结论对 $k-1$ 成立（$k\ge 2$）。在 $\mathcal{F}$ 中任取一个极大两两不相交子族 $\mathcal{M}\subseteq\mathcal{F}$：
+\begin{itemize}
+  \item 若 $|\mathcal{M}|\ge p$，则 $\mathcal{M}$ 本身即构成花芯为空集的 $p$-向日葵；
+  \item 若 $|\mathcal{M}|\le p-1$，记 $U\coloneqq\bigcup_{M\in\mathcal{M}} M$，则 $|U|\le k(p-1)$。由 $\mathcal{M}$ 的极大性，$\mathcal{F}$ 中每个集合都至少与 $U$ 交于一点。由鸽笼原理，必存在某元素 $x\in U$ 属于超过
+  \[
+    \frac{|\mathcal{F}|}{|U|} > \frac{k!\,(p-1)^k}{k(p-1)} = (k-1)!\,(p-1)^{k-1}
+  \]
+  个 $\mathcal{F}$ 中的集合。令 $\mathcal{F}_x\coloneqq\{S\setminus\{x\} : S\in\mathcal{F},\ x\in S\}$，这是规模超过 $(k-1)!\,(p-1)^{k-1}$ 的 $(k-1)$-一致族。由归纳假设，$\mathcal{F}_x$ 含一朵 $p$-向日葵 $\{T_1,\dots,T_p\}$（花芯 $Y'$），将 $x$ 添回即得 $\mathcal{F}$ 中以 $Y'\cup\{x\}$ 为花芯的 $p$-向日葵 $\{T_1\cup\{x\},\dots,T_p\cup\{x\}\}$。
+\end{itemize}
+（注：现代延展测度方法已将上述界 $k!(p-1)^k$ 大幅改进至 $(C p\log(pk))^k$，向日葵引理也是第~13 章单调电路下界证明的经典组合引擎。）
+\end{proof}
+
 % ----------------------------------------------------------------------------
 \section{Szemer\'edi 正则性引理、三角形移除与图结构骨架}\label{sec:ch3-regularity-structure}
 % ----------------------------------------------------------------------------
@@ -267,6 +336,58 @@
 \end{itemize}
 \end{proof}
 
+在更宏观的结构图论层面，平面图对偶性、图子式良拟序理论与完美图理论构成了刻画稀疏与结构化图类的三大支柱。
+
+\begin{remark}[平面图对偶与圈—割对偶]\label{rem:ch3-planar-dual}
+给定连通平面图嵌入 $G=(V,E)$，将其每个面化作顶点、每条分隔两侧面 $f_1,f_2$ 的边 $e\in E$ 化作连接 $f_1,f_2$ 的对偶边 $e^*$，便得\term{平面图对偶}（planar dual）$G^*$（允许自环与重边），满足 $(G^*)^*\cong G$ 以及 $v(G^*)=f(G), e(G^*)=e(G), f(G^*)=v(G)$。在代数组合上，$G$ 中的简单圈精确对应 $G^*$ 中的极小边割，$G$ 的生成树恰对应 $G^*$ 中互补边集构成的生成树——这一对偶正是第~8 章图拟阵与余图拟阵对偶的几何原型，也在第~16 章二维表面码（Surface Code）中分别充当 $Z$-型与 $X$-型稳定子格。
+\end{remark}
+
+\begin{theorem}[Robertson--Seymour 图子式定理与网格子式定理]\label{thm:ch3-robertson-seymour}\idxtarget{idx:ch3-robertson-seymour}
+记 $H\preceq_{\mathrm{m}} G$ 表示 $H$ 是 $G$ 的\term{图子式}（graph minor，即 $H$ 可由 $G$ 经删点、删边与缩边获得）。
+\begin{enumerate}
+  \item \textbf{图子式良拟序（WQO）定理}：有限图全体在子式偏序 $\preceq_{\mathrm{m}}$ 下构成\term{良拟序}（well-quasi-ordering）：任意无穷图序列 $G_1,G_2,\dots$ 中必存在 $i<j$ 使得 $G_i\preceq_{\mathrm{m}} G_j$。由此直接推出：任意对取子式封闭的图族 $\mathcal{F}$ 仅具有\emph{有限个}极小禁子式（推广了平面图的 Kuratowski--Wagner 禁子式 $\{K_5,K_{3,3}\}$），且由于固定图 $H$ 的子式判定存在 $O(v(G)^3)$ 多项式时间算法，任意子式封闭图族均存在多项式时间判定算法。
+  \item \textbf{网格子式定理（排除网格定理）}：存在函数 $f:\N\to\N$（现已优化至多项式界 $f(k)=O(k^9\,\polylog k)$），使得任意满足树宽 $\mathrm{tw}(G)\ge f(k)$ 的图 $G$ 必包含 $k\times k$ 平面网格图 $\boxplus_k$ 作为图子式；反之因 $\mathrm{tw}(\boxplus_k)=k$ 且树宽对子式单调不增，不含 $\boxplus_k$ 子式的图必有界树宽。这一对偶直接奠定了第~13 章参数化复杂度中“大树宽即含大网格、小树宽即可动态规划”的双分支范式。
+\end{enumerate}
+\end{theorem}
+
+另一类与树宽并行、却可包含任意稠密图的核心结构图类是完美图，其研究在组合结构与凸优化（半定规划）之间架起了直接桥梁。
+
+\begin{definition}[完美图、奇洞与 Lov\'asz $\vartheta$ 函数]\label{def:ch3-perfect-graph}\idxtarget{idx:ch3-perfect-graph}
+\begin{enumerate}
+  \item 对任意图 $G$ 恒有 $\omega(G)\le \chi(G)$。若对 $G$ 的每一个诱导子图 $H$ 均满足等式 $\chi(H)=\omega(H)$，则称 $G$ 为\term{完美图}（perfect graph）。例如二部图、弦图与比较图（可比偏序图）均为完美图，而长 $2k+1\ge 5$ 的诱导奇圈称为\term{奇洞}（odd hole），其补图称为\term{奇反洞}（odd antihole），二者皆不完美（$\omega(C_{2k+1})=2<3=\chi(C_{2k+1})$）。
+  \item 对 $n$ 顶点图 $G=(V,E)$，称单位向量族 $\{u_v\}_{v\in V}\subset\R^d$ 为 $G$ 的\term{标准正交表示}，若任意不相邻两顶点 $v\not\sim w$ 满足 $u_v^\top u_w=0$。定义 \term{Lov\'asz $\vartheta$ 函数}为
+  \begin{equation}\label{eq:ch3-lovasz-theta}
+  \begin{aligned}
+    \vartheta(G)
+    &\coloneqq \min_{\{u_v\},\,\|c\|_2=1} \max_{v\in V} \frac{1}{(c^\top u_v)^2} \\
+    &= \max\!\bigl\{\langle J, X\rangle : X\succeq 0,\ \Tr(X)=1,\ X_{ij}=0\ (\forall ij\in E)\bigr\},
+  \end{aligned}
+  \end{equation}
+  其中 $J=\mathbf{1}\mathbf{1}^\top$，右端等价表述为标准半定规划（SDP，参见卷六·第~11 章）。
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[强完美图定理与 Lov\'asz 三明治定理]\label{thm:ch3-spgt-lovasz}\idxtarget{idx:ch3-lovasz-theta}
+\begin{enumerate}
+  \item \textbf{强完美图定理（SPGT）}：图 $G$ 为完美图当且仅当 $G$ 是 Berge 图，即 $G$ 既不含奇洞也不含奇反洞作为诱导子图（特别蕴含 Lov\'asz 弱完美图定理：$G$ 完美当且仅当其补图 $\overline{G}$ 完美）。
+  \item \textbf{Lov\'asz $\vartheta$ 三明治定理}：对任意有限简单图 $G$，成立夹逼不等式
+  \begin{equation}\label{eq:ch3-lovasz-sandwich}
+    \omega(G) \le \vartheta(\overline{G}) \le \chi(G)
+    \qquad\bigl(\text{等价地 }\alpha(G)\le \vartheta(G)\le \chi(\overline{G})\bigr).
+  \end{equation}
+  特别地，在完美图上两端重合为 $\omega(G)=\vartheta(\overline{G})=\chi(G)$，从而尽管一般图上求 $\omega(G),\alpha(G),\chi(G)$ 均为 $\cNP$-难，利用半定规划（卷六·第~11 章）可在多项式时间内精确求出任意完美图的团数、独立数与色数。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+仅证三明治不等式 \eqref{eq:ch3-lovasz-sandwich} 的等价形式 $\alpha(G)\le\vartheta(G)\le\chi(\overline{G})$。
+\begin{itemize}
+  \item \textbf{下界 $\alpha(G)\le\vartheta(G)$}：设 $I\subseteq V$ 为大小为 $\alpha(G)$ 的最大独立集。在 \eqref{eq:ch3-lovasz-theta} 的 SDP 形式中取半正定矩阵 $X\coloneqq \frac{1}{|I|}\mathbf{1}_I\mathbf{1}_I^\top$：显然 $X\succeq 0$、$\Tr(X)=1$，且因 $I$ 为独立集，所有边 $ij\in E$ 均满足 $X_{ij}=0$，故 $X$ 可行；其目标值为 $\langle J,X\rangle = \frac{1}{|I|}(\mathbf{1}^\top\mathbf{1}_I)^2 = |I| = \alpha(G)$，因此 $\vartheta(G)\ge \alpha(G)$。
+  \item \textbf{上界 $\vartheta(G)\le\chi(\overline{G})$}：设 $\overline{G}$ 可用 $k=\chi(\overline{G})$ 色正常着色，即 $V(G)$ 可划分为 $k$ 个团 $K_1,\dots,K_k$。取 $\R^k$ 的标准正交基 $e_1,\dots,e_k$，将 $K_r$ 中所有顶点均赋予向量 $u_v\coloneqq e_r$，并取句柄向量 $c\coloneqq \frac{1}{\sqrt{k}}(e_1+\dots+e_k)$。若 $v,w$ 在 $G$ 中不相邻，则必落于不同团 $K_r\neq K_s$，故 $u_v^\top u_w = e_r^\top e_s = 0$，即 $\{u_v\}$ 是合法标准正交表示。每个顶点满足 $(c^\top u_v)^2=1/k$，代入 \eqref{eq:ch3-lovasz-theta} 的极小化定义立得 $\vartheta(G)\le k=\chi(\overline{G})$。
+\end{itemize}
+将 $G$ 换为补图 $\overline{G}$ 即得 \eqref{eq:ch3-lovasz-sandwich}。
+\end{proof}
+
 % ----------------------------------------------------------------------------
 \section{线性代数方法、多项式方法与 Shearer 熵计数}\label{sec:ch3-linalg-entropy}
 % ----------------------------------------------------------------------------
@@ -293,6 +414,45 @@
 \]
 在布尔超立方体 $\{0,1\}^n$ 上恒有 $x_k^2 = x_k$。将 $f_A$ 展开并反复以 $x_k$ 替换一切 $x_k^r$（$r\ge 2$），得到唯一的次数 $\le s$ 的\term{多线性多项式} $\tilde{f}_A(x)$，它在 $\{0,1\}^n$ 上与 $f_A$ 逐点同值。检验估值：对任意 $B\in\mathcal{F}$，$\sum_{k\in A}(v_B)_k = |A\cap B|\bmod p$，故当 $B\neq A$ 时 $|A\cap B|\bmod p\in L$ 迫使 $\tilde{f}_A(v_B)=0$，而当 $B=A$ 时 $|A|\bmod p\notin L$ 保证 $\tilde{f}_A(v_A)\neq 0$。若 $\sum_{A\in\mathcal{F}} c_A \tilde{f}_A = 0$，代入 $x=v_B$ 立得 $c_B\tilde{f}_B(v_B)=0\Rightarrow c_B=0$。因此 $\{\tilde{f}_A\}_{A\in\mathcal{F}}$ 在次数 $\le s$ 的多线性多项式子空间中线性无关；该空间的单项式基为 $\{\prod_{k\in S} x_k : S\subseteq [n], |S|\le s\}$，维数恰为 $\sum_{i=0}^s \binom{n}{i}$，即证 \eqref{eq:ch3-frankl-wilson}。
 \end{proof}
+
+线性代数秩方法同样是\term{组合设计理论}（combinatorial design theory）的基石。在实验设计、纠错码与有限几何中，人们要求子集族（区组）均匀覆盖全部点对，其基本对象如下。
+
+\begin{definition}[平衡不完全区组设计（BIBD）、Steiner 系与正交拉丁方]\label{def:ch3-bibd-latin}\idxtarget{idx:ch3-bibd}
+\begin{enumerate}
+  \item \textbf{BIBD}：设 $v>k\ge 2$ 且 $\lambda\ge 1$。有限点集 $X$（$|X|=v$）上的 $b$ 个 $k$-元子集（称为\term{区组}）$\mathcal{B}=\{B_1,\dots,B_b\}$ 称为一个 \term{$(v,k,\lambda)$-平衡不完全区组设计}（balanced incomplete block design，亦称 $2$-$(v,k,\lambda)$ 设计），若 $X$ 中任意两个互异点恰好同时出现在 $\lambda$ 个区组中。由双计数立得每个点所属的区组数恒为同一常数 $r$，且参数满足两条必要恒等式：
+  \begin{equation}\label{eq:ch3-bibd-params}
+    v r = b k, \qquad \lambda(v-1) = r(k-1).
+  \end{equation}
+  \item \textbf{Steiner 系}：当 $t$-元子集恰被覆盖 $\lambda=1$ 次时称为 \term{Steiner 系} $S(t,k,v)$。特别地，$2$-$(v,3,1)$ 设计即 \term{Steiner 三元系} $\mathrm{STS}(v)$（由 \eqref{eq:ch3-bibd-params} 得必要条件 $v\equiv 1\text{ 或 }3\pmod 6$，且 Kirkman 证明该条件亦充分；例~\ref{ex:ch3-ramsey-fano}(2) 中的 Fano 平面即最小的非平凡 Steiner 三元系 $\mathrm{STS}(7)$，也是 $2$-$(7,3,1)$ 对称设计）。
+  \item \textbf{正交拉丁方（MOLS）}：$q$ 阶\term{拉丁方}（Latin square）是 $[q]$ 上每行每列恰含每个符号一次的 $q\times q$ 矩阵。两个 $q$ 阶拉丁方 $A,B$ 称为\term{正交}的，若有序对 $(A_{ij},B_{ij})$ 随 $(i,j)$ 遍历 $[q]^2$ 时恰覆盖 $[q]^2$ 中全部 $q^2$ 对各一次。至多存在 $q-1$ 个两两正交的 $q$ 阶拉丁方（MOLS），且达到上界 $q-1$ 等价于存在 $q$ 阶有限仿射/射影平面——后者恰好是一个 $2$-$(q^2+q+1,q+1,1)$ 对称 BIBD（当 $q$ 为素数幂时可由有限域 $\F_q$ 上的线性映射 $A^{(c)}_{xy}=c x+y$ 显式构造）。
+\end{enumerate}
+\end{definition}
+
+一个自然的问题是：在非平凡 $(v,k,\lambda)$-BIBD 中，区组数 $b$ 能否少于点数 $v$？经典的 Fisher 不等式通过关联矩阵的实秩给出了简洁否定的回答。
+
+\begin{theorem}[Fisher 不等式]\label{thm:ch3-fisher}\idxtarget{idx:ch3-fisher-inequality}
+对任意非平凡 $(v,k,\lambda)$-BIBD（$2\le k < v$，$\lambda\ge 1$），区组数必不少于点数：
+\begin{equation}\label{eq:ch3-fisher}
+  b \ge v.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+构造 $v\times b$ 点—区组关联矩阵 $N\in\{0,1\}^{v\times b}$，其中 $N_{x,j}\coloneqq\mathbf{1}_{x\in B_j}$。计算实对称矩阵 $M\coloneqq N N^\top\in\R^{v\times v}$：每个对角元 $(N N^\top)_{x,x}$ 为包含点 $x$ 的区组数 $r$，每个非对角元 $(N N^\top)_{x,y}$（$x\neq y$）为同时包含 $x,y$ 的区组数 $\lambda$，故
+\[
+  N N^\top = (r-\lambda) I_v + \lambda J_v,
+\]
+其中 $J_v=\mathbf{1}\mathbf{1}^\top$ 为全 $1$ 矩阵。由 \eqref{eq:ch3-bibd-params} 与 $k<v$，有
+\[
+  r = \lambda\frac{v-1}{k-1} > \lambda,
+\]
+故 $r-\lambda>0$。由于 $J_v$ 的特征值为 $v$（重数 $1$，对应 $\mathbf{1}$）与 $0$（重数 $v-1$，对应 $\mathbf{1}^\perp$），$N N^\top$ 的全部特征值为 $r+(v-1)\lambda=rk>0$（重数 $1$）与 $r-\lambda>0$（重数 $v-1$），均严格为正。因此 $N N^\top$ 满秩可逆（行列式为 $rk(r-\lambda)^{v-1}>0$），从而
+\[
+  v = \operatorname{rank}(N N^\top) \le \operatorname{rank}(N) \le b. \qedhere
+\]
+\end{proof}
+
+当 \eqref{eq:ch3-fisher} 取等号（$b=v$，等价于 $r=k$）时，设计称为\term{对称 BIBD}（如 Fano 平面与任意素数幂阶射影平面），此时不仅任意两点共现于 $\lambda$ 个区组，对偶地任意两区组亦恰交于 $\lambda$ 个点。
 
 在线性代数之外，信息论中的 Shannon 熵也是估计组合规模的有力工具。对取值于有限集 $S$ 的随机变量 $X$，定义其（二进）\term{Shannon 熵}为 $H(X) \coloneqq -\sum_{s\in S} \Prob(X=s)\log_2\Prob(X=s)$（约定 $0\log_2 0 = 0$）。由 Jensen 不等式知 $0\le H(X)\le \log_2|S|$（均匀分布取等），条件熵满足链式法则 $H(X_1,\dots,X_n) = \sum_{i=1}^n H(X_i\mid X_1,\dots,X_{i-1})$，且增加条件永不增熵：$H(X\mid Y,Z)\le H(X\mid Y)$。
 

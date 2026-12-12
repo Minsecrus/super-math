@@ -9,41 +9,54 @@
 - **adjoint bundle $\operatorname{Ad} P$** — 伴随丛 $\operatorname{Ad} P$
 - **affine connection** — 仿射联络
 - **A-hat genus and positive scalar curvature** — $\widehat{A}$-亏格与正标量曲率障碍
+- **Alexander duality and Jordan–Brouwer theorem** — Alexander 对偶与 Jordan–Brouwer 定理
 - **Alexandrov space $\mathrm{CBB}(k)$** — Alexandrov 空间 $\mathrm{CBB}(k)$
 - **almost complex structure and Nijenhuis tensor** — 殆复结构与 Nijenhuis 张量
 - **alpha complex** — Alpha 复形
 - **Ambrose–Singer theorem** — Ambrose–Singer 定理
 - **analytic index** — 解析指标
 - **associated bundle** — 伴随纤维丛
+- **Atiyah–Hirzebruch spectral sequence (AHSS)** — Atiyah–Hirzebruch 谱序列（AHSS）
+- **Atiyah–Patodi–Singer index theorem** — Atiyah–Patodi–Singer 带边指标定理
+- **Atiyah–Singer families index theorem** — Atiyah–Singer 族指标定理
 - **Atiyah–Singer index theorem** — Atiyah–Singer 指标定理
 
 ## B
 
+- **Berger holonomy classification** — Berger 完整群分类定理
 - **Bianchi identities (Riemannian)** — Bianchi 恒等式（黎曼）
 - **Bianchi identity (principal connection)** — Bianchi 恒等式（主联络）
 - **Bishop–Gromov volume comparison** — Bishop–Gromov 体积比较
+- **Bochner–Weitzenböck formula and vanishing** — Bochner–Weitzenböck 公式与消灭定理
 - **Bonnet–Myers theorem** — Bonnet–Myers 定理
 - **bordism ring** — 配边环
 - **Bott periodicity** — Bott 周期性
 - **bottleneck distance** — 瓶颈距离
 - **BPST instanton** — BPST 瞬子
+- **Brendle–Schoen differentiable sphere theorem** — Brendle–Schoen 微分球面定理
 - **Brouwer degree** — Brouwer 映射度
+- **Brunn–Minkowski inequality and Steiner formula** — Brunn–Minkowski 不等式与 Steiner 公式
 
 ## C
 
 - **Calabi conjecture and Yau's theorem** — Calabi 猜想与 Yau 定理
+- **calibrated geometry and Harvey–Lawson theorem** — 校准几何与 Harvey–Lawson 定理
 - **Cartan structure equations** — Cartan 结构方程
 - **Cartan–Hadamard theorem (metric)** — 度量 Cartan–Hadamard 定理
+- **Cartan–Hadamard theorem (Riemannian)** — 光滑 Cartan–Hadamard 定理
 - **Cartan's magic formula** — Cartan 魔术公式
 - **Cartan's second structure equation** — Cartan 第二结构方程
 - **$\mathrm{CAT}(k)$ space** — $\mathrm{CAT}(k)$ 空间
 - **causal structure** — 因果结构
 - **Čech and Vietoris–Rips complexes** — Čech 复形与 Vietoris–Rips 复形
 - **cellular homology** — 胞腔同调
+- **Cheeger–Buser inequalities** — Cheeger–Buser 不等式
+- **Cheeger–Gromoll splitting and soul theorems** — Cheeger–Gromoll 分裂与灵魂定理
 - **Chern character and Todd class** — Chern 特征与 Todd 类
 - **Chern class** — Chern 类
 - **Chern–Gauss–Bonnet theorem** — Chern–Gauss–Bonnet 定理
 - **Chern–Weil homomorphism** — Chern–Weil 同态
+- **Chow–Rashevskii theorem and sub-Riemannian geometry** — Chow–Rashevskii 定理与次黎曼几何
 - **Christoffel symbols** — Christoffel 符号
 - **classification of closed surfaces** — 闭曲面分类定理
 - **classifying space $BG$** — 分类空间 $BG$
@@ -61,6 +74,7 @@
 - **cotangent bundle** — 余切丛
 - **cotangent Laplacian** — 余切 Laplacian
 - **covering space** — 覆叠空间
+- **Crofton formula and Radon transform** — Crofton 公式与 Radon 变换
 - **cup product** — 杯积
 - **curvature $2$-form** — 曲率 $2$-形式
 - **curvature-dimension condition $\mathrm{CD}(K,N)$** — 曲率维数条件 $\mathrm{CD}(K,N)$
@@ -70,15 +84,20 @@
 
 - **Darboux theorem** — Darboux 定理
 - **de Rham cohomology** — de Rham 上同调
+- **de Rham theorem** — de Rham 定理
 - **deck transformation group** — 覆叠变换群
+- **Dehn–Sommerville equations and Steinitz theorem** — Dehn–Sommerville 方程与 Steinitz 定理
 - **Delaunay complex and triangulation** — Delaunay 复形与剖分
+- **Delzant theorem and symplectic toric manifolds** — Delzant 分类定理与辛环面流形
 - **DeTurck trick** — DeTurck 技巧
 - **differential form** — 微分形式
 - **differential (pushforward) of a smooth map** — 光滑映射的微分（推前）
 - **Dirac operator** — Dirac 算子
 - **discrete exterior calculus (DEC)** — 离散外微积分（DEC）
+- **discrete Morse theory (Forman)** — Forman 离散 Morse 理论
 - **distribution (tangent subbundle)** — 分布（切子丛）
 - **Dolbeault cohomology** — Dolbeault 上同调
+- **Donaldson–Uhlenbeck–Yau correspondence** — Donaldson–Uhlenbeck–Yau 对应
 
 ## E
 
@@ -88,6 +107,7 @@
 - **Einstein–Hilbert action** — Einstein–Hilbert 作用量
 - **elliptic complex** — 椭圆复形
 - **elliptic operator** — 椭圆算子
+- **equivariant cohomology (Borel)** — Borel 等变上同调
 - **Euler class** — Euler 类
 - **exact couple** — 正合偶
 - **excision theorem** — 切除定理
@@ -117,6 +137,7 @@
 - **geodesic** — 测地线
 - **geodesic deviation equation** — 测地偏离方程
 - **geodesic space** — 测地空间
+- **geometric $\varepsilon$-net theorem (Haussler–Welzl)** — 几何 $\varepsilon$-网定理（Haussler–Welzl）
 - **geometrization theorem** — 几何化定理
 - **Grassmannian and Stiefel manifold** — Grassmannian 与 Stiefel 空间
 - **Gromov nonsqueezing theorem** — Gromov 非挤压定理
@@ -134,7 +155,9 @@
 - **Hausdorff distance** — Hausdorff 距离
 - **$h$-cobordism theorem** — $h$-配边定理
 - **heat method for geodesic distance** — 测地距离的热方法
+- **Heegaard Floer homology** — Heegaard Floer 同调
 - **Heegaard splitting** — Heegaard 分裂
+- **Higgs bundle and Hitchin equations** — Higgs 丛与 Hitchin 方程
 - **Hirzebruch $L$-polynomial** — Hirzebruch $L$-多项式
 - **Hirzebruch signature theorem** — Hirzebruch 符号差定理
 - **Hirzebruch–Riemann–Roch theorem** — Hirzebruch–Riemann–Roch 定理
@@ -142,6 +165,7 @@
 - **Hodge diamond** — Hodge 菱形
 - **Hodge isomorphism** — Hodge 同构
 - **Hodge Laplacian** — Hodge–Laplacian
+- **Hodge–Riemann relations and Hodge index** — Hodge–Riemann 关系与 Hodge 指标定理
 - **Hodge star operator** — Hodge 星算子
 - **holonomy group (principal connection)** — 完整群（主联络）
 - **holonomy group (Riemannian)** — 完整群（黎曼）
@@ -167,6 +191,7 @@
 ## J
 
 - **Jacobi field** — Jacobi 场
+- **jet transversality and Whitney singularities** — 射流横截性与 Whitney 奇点
 - **Jones polynomial** — Jones 多项式
 
 ## K
@@ -174,7 +199,10 @@
 - **Kähler identities** — Kähler 恒等式
 - **Kähler manifold** — Kähler 流形
 - **Kauffman bracket** — Kauffman 括号
+- **Khovanov homology** — Khovanov 同调
+- **knot Floer homology $\widehat{HFK}$** — 纽结 Floer 同调 $\widehat{HFK}$
 - **Kodaira embedding theorem** — Kodaira 嵌入定理
+- **Kodaira–Spencer deformation theory** — Kodaira–Spencer 复结构形变理论
 - **Kodaira vanishing theorem** — Kodaira 消没定理
 - **Koszul formula** — Koszul 公式
 - **Künneth formula** — Künneth 公式
@@ -183,9 +211,12 @@
 
 - **Lagrangian submanifold** — 拉格朗日子流形
 - **Lefschetz fixed point theorem** — Lefschetz 不动点定理
+- **Lefschetz hyperplane theorem** — Lefschetz 超平面定理
+- **Legendrian knot and Thurston–Bennequin number** — Legendrian 纽结与 Thurston–Bennequin 数
 - **length space** — 长度空间
 - **Levi-Civita connection** — Levi-Civita 联络
 - **Lichnerowicz formula** — Lichnerowicz 公式
+- **Lichnerowicz–Obata eigenvalue rigidity** — Lichnerowicz–Obata 特征值刚性
 - **Lie bracket of vector fields** — 向量场的 Lie 括号
 - **Lie derivative** — Lie 导数
 - **linear differential operator** — 线性微分算子
@@ -204,6 +235,7 @@
 - **mean curvature and minimal submanifold** — 平均曲率与极小子流形
 - **mean curvature flow** — 平均曲率流
 - **moment map** — 动量映射
+- **monotonicity formula (minimal submanifolds)** — 极小子流形单调性公式
 - **Morse function and Morse index** — Morse 函数与 Morse 指标
 - **Morse inequalities** — Morse 不等式
 - **Morse lemma** — Morse 引理
@@ -219,6 +251,9 @@
 
 ## O
 
+- **obstruction theory** — 障碍理论
+- **Ollivier–Ricci and Forman–Ricci curvature** — Ollivier–Ricci 与 Forman–Ricci 图曲率
+- **O'Neill submersion formulas** — O'Neill 黎曼淹没曲率公式
 - **orientation and manifolds with boundary** — 定向与带边流形
 - **orientation via volume forms** — 定向的体积形式刻画
 
@@ -227,6 +262,7 @@
 - **parallel transport** — 平行移动
 - **partition of unity** — 单位分解
 - **path homotopy** — 道路同伦
+- **Penrose–Hawking singularity theorems** — Penrose–Hawking 奇点定理
 - **Perelman entropy $\mathcal{W}$** — Perelman $\mathcal{W}$-熵
 - **perfect Morse function** — 完美 Morse 函数
 - **persistence diagram and barcode** — 持续图与条形码
@@ -234,11 +270,14 @@
 - **Poincaré duality** — Poincaré 对偶
 - **Poincaré lemma** — Poincaré 引理
 - **Poincaré–Hopf index theorem** — Poincaré–Hopf 指标定理
+- **Poincaré–Lefschetz duality** — Poincaré–Lefschetz 对偶
 - **Poisson manifold** — Poisson 流形
 - **polynomial differential forms $A_{\mathrm{PL}}$** — 分段线性多项式微分形式 $A_{\mathrm{PL}}$
 - **Pontryagin class** — Pontryagin 类
 - **Pontryagin–Thom theorem** — Pontryagin–Thom 定理
 - **positive line bundle** — 正线丛
+- **positive mass theorem** — 正质量定理
+- **Postnikov and Whitehead towers** — Postnikov 塔与 Whitehead 塔
 - **principal $G$-bundle** — 主 $G$-丛
 - **principal symbol** — 主符号
 - **pullback bundle** — 拉回丛
@@ -247,6 +286,7 @@
 ## R
 
 - **rational homotopy groups** — 有理同伦群
+- **Rauch and Toponogov comparison theorems** — Rauch 与 Toponogov 比较定理
 - **reduction of the structure group** — 结构群约化
 - **Reeb sphere theorem** — Reeb 球面定理
 - **Reeb vector field** — Reeb 向量场
@@ -258,6 +298,7 @@
 - **Ricci soliton** — Ricci 孤立子
 - **Riemann curvature tensor** — Riemann 曲率张量
 - **Riemannian metric** — 黎曼度规
+- **Riemannian symmetric space** — 黎曼对称空间
 
 ## S
 
@@ -266,12 +307,14 @@
 - **Schwarzschild metric** — Schwarzschild 度规
 - **second fundamental form** — 第二基本形式
 - **sectional curvature** — 截面曲率
+- **Seifert surface and knot genus** — Seifert 曲面与纽结亏格
 - **Seifert–van Kampen theorem** — Seifert–van Kampen 定理
 - **semilocally simply connected space** — 半局部单连通空间
 - **Serre fibration** — Serre 纤维化
 - **Serre spectral sequence** — Serre 谱序列
 - **simply connected space** — 单连通空间
 - **singular homology** — 奇异同调
+- **Smale–Hirsch theorem and $h$-principle** — Smale–Hirsch 浸入定理与 $h$-原理
 - **smooth atlas and smooth structure** — 光滑图册与光滑结构
 - **smooth manifold** — 光滑流形
 - **spectrum and $\Omega$-spectrum** — 谱与 $\Omega$-谱
@@ -284,8 +327,11 @@
 - **Stiefel–Whitney class** — Stiefel–Whitney 类
 - **Stokes' theorem** — Stokes 定理
 - **Sullivan minimal model** — Sullivan 极小模型
+- **Sunada isospectral construction** — Sunada 等谱流形构造
 - **supertrace** — 超迹
+- **surgery exact sequence** — 手术正合列
 - **symplectic manifold** — 辛流形
+- **Synge's theorem** — Synge 拓扑定理
 
 ## T
 
@@ -316,11 +362,15 @@
 
 - **Wasserstein space and metric measure space** — Wasserstein 空间与度量测度空间
 - **wedge product** — 外积（楔积）
+- **Weyl asymptotic law** — Weyl 特征值渐近律
+- **Weyl curvature tensor** — Weyl 曲率张量
 - **Whitehead theorem** — Whitehead 定理
 - **Whitney embedding theorem** — Whitney 嵌入定理
 - **Wilson action** — Wilson 作用量
 - **Wirtinger presentation** — Wirtinger 展示
+- **Witten deformation (Morse theory)** — Witten 形变（Morse 理论）
 
 ## Y
 
+- **Yamabe problem** — Yamabe 问题
 - **Yang–Mills functional** — Yang–Mills 泛函

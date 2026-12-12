@@ -248,6 +248,15 @@
   \textbf{第三步}：若 $x \neq 0$，则 $s = y/x$ 的极小多项式是 $t^m + (c_1/x)t^{m-1} + \cdots + c_m/x^m$，由引理~\ref{lem:ch9-minpoly} 其系数 $c_i/x^i \in A$。若 $x \notin \fp'$，由 $c_i = x^i \cdot (c_i/x^i) \in \fp'$ 得 $c_i/x^i \in \fp'$，于是 $s^m \in \fp'B \subseteq \fq$，$s \in \fq$，矛盾。故 $x \in \fp'$。
 \end{proof}
 两个假设都不可省。先看 $B$ 为整环的假设：设 $A = k[x]$，$B = k[x,y]/(y^2 - y, xy) \cong k[x] \times k$（$y$ 是幂等元，满足首一方程 $y^2 - y = 0$），$\fq = (x, y - 1)$ 位于 $(x)$ 之上；在 $B_\fq$ 中 $y$ 可逆，故 $x = 0$、$y = 1$，$B_\fq \cong k$，$\fq$ 内只有它自己，没有位于 $(0)$ 之上的素理想。再看 $A$ 的正规性：设 $B = k[s,t]$，$A = \{f \in B \mid f(0, t) = f(1, t)\}$，几何上是把直线 $s = 0$ 与 $s = 1$ 粘合。$A$ 是整环，$s$ 满足 $s^2 - s - (s^2 - s) = 0$ 且 $s^2 - s \in A$，故 $B$ 在 $A$ 上整；$s = (s^3 - s^2)/(s^2 - s) \in \Frac(A) \setminus A$，故 $A$ 不正规。令 $\fq = (s - 1, t)$，则 $\fq \cap A = (s, t) \cap A = \{f \in A \mid f(0,0) = 0\} \eqqcolon \fp$，而 $\fp' = (s - t) \cap A \subseteq \fp$。若有素理想 $\fq' \subseteq \fq$ 位于 $\fp'$ 之上，则 $\fq' \neq 0$（$\fp'$ 含 $(s - t)(s^2 - s)$），$\fq' \neq \fq$（$t \in \fp \setminus \fp'$），由 $\dim B = 2$ 知 $\fq'$ 的高度为 $1$，在唯一分解整环 $B$ 中 $\fq' = (h)$，$h$ 不可约。由 $(s - t)s(s - 1) \in (h)$ 与 $h \in \fq$ 得 $h$ 与 $s - 1$ 相伴；但 $s^2 - s \in (s - 1) \cap A = \fp'$ 而 $s^2 - s \notin (s - t)$，矛盾。
+
+除正规整扩张外，\textbf{平坦态射}（flat morphism）同样满足 Going-down 性质，这一事实在几何中是开映照定理与纤维维数公式的代数基础。
+\begin{proposition}[平坦态射的 Going-down 性质]\label{prop:ch9-flat-going-down}
+  \idxtarget{idx:ch9-flat-going-down}设 $\varphi \colon A \to B$ 为平坦环同态（即 $B$ 通过 $\varphi$ 成为平坦 $A$-模）。若 $\fp' \subseteq \fp$ 为 $A$ 的素理想，$\fq \in \Spec B$ 满足 $\varphi^{-1}(\fq) = \fp$，则存在素理想 $\fq' \subseteq \fq$ 使 $\varphi^{-1}(\fq') = \fp'$。特别地，若 $(A, \fm) \to (B, \fn)$ 为局部环之间的平坦局部同态，则 $\Spec B \to \Spec A$ 是满射。
+\end{proposition}
+\begin{proof}
+  由命题~\ref{prop:ch9-exact}，局部化与基变换保持平坦性，故 $A_\fp \to B_\fq \cong (B \otimes_A A_\fp)_\fq$ 是平坦局部同态，且 $\fp' B_\fq \subseteq \fq B_\fq \subsetneq B_\fq$，从而 $B_\fq/\fp' B_\fq \neq 0$。令 $S \coloneqq A_\fp \setminus \fp' A_\fp$。由于 $\fp' A_\fp$ 是素理想，对任意 $s \in S$，乘以 $s$ 在 $A_\fp/\fp' A_\fp$ 上是单射。由 $B_\fq$ 的平坦性，张量 $B_\fq$ 后乘以 $\varphi(s)$ 在 $B_\fq/\fp' B_\fq$ 上仍是单射，故 $1 \in B_\fq/\fp' B_\fq$ 不被任何 $\varphi(s)$ 零化，即 $S^{-1}(B_\fq/\fp' B_\fq) \neq 0$。取该非零环的任意素理想，其在 $B$ 中的原像 $\fq'$ 满足 $\fq' \subseteq \fq$、$\fp' \subseteq \varphi^{-1}(\fq')$ 且 $\varphi^{-1}(\fq') \cap (A \setminus \fp') = \emptyset$，于是 $\varphi^{-1}(\fq') = \fp'$。后一断言取 $\fp = \fm$、$\fq = \fn$ 即得。
+\end{proof}
+满足“平坦且 $\Spec B \to \Spec A$ 为满射”的环同态称为\textbf{忠实平坦}（faithfully flat）同态；它等价于“序列 $M' \to M \to M''$ 正合当且仅当张量 $B$ 后正合”。命题~\ref{prop:ch9-flat-going-down} 表明，局部环之间的非零平坦局部同态必然忠实平坦；平坦性的同调判据见第~10.2 节。
 \subsection{Noether 正规化}
 \begin{lemma}[变量替换]\label{lem:ch9-substitution}
   设 $0 \neq f \in k[x_1, \dots, x_n]$，$n \ge 1$，整数 $m$ 大于 $f$ 中出现的一切指数。令 $\tau$ 为 $k$-代数自同构 $x_i \mapsto x_i + x_n^{m^i}$（$i < n$），$x_n \mapsto x_n$。则 $\tau(f) = cx_n^N + \sum_{j < N} g_jx_n^j$，其中 $c \in k^\times$，$g_j \in k[x_1, \dots, x_{n-1}]$；若 $f$ 不是常数，则 $N \ge 1$。
@@ -377,6 +386,20 @@ Noether 条件不可省：在原点处光滑函数芽构成的局部环中，$f(
   \[ y^2 - x^2(1 + x) = (y - xu)(y + xu), \]
   完备化不是整环：在形式邻域中结点分裂为两个分支。尖点 $y^2 = x^3$ 的完备化同构于 $k[[t^2, t^3]] \subseteq k[[t]]$，仍是整环，在形式邻域中只有一个分支。
 \end{example}
+
+完备 Noether 局部环的内部结构由下面的经典定理彻底刻画：在形式邻域中，一切奇点都是形式幂级数环（或混合特征下离散赋值环上幂级数环）的商，而正则点在等特征情形下只有形式幂级数环这一种模型。
+\begin{theorem}[Cohen 结构定理]\label{thm:ch9-cohen-structure}
+  \idxtarget{idx:ch9-cohen-structure}设 $(A, \fm, \kappa)$ 为完备 Noether 局部环（即 $A \xrightarrow{\sim} \widehat A$），并设 $\fm$ 由 $n$ 个元素生成。
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{等特征情形}（$\Char A = \Char \kappa$，等价于 $A$ 包含域）：存在 $A$ 的子域 $k \subseteq A$ 使复合 $k \into A \onto \kappa$ 为同构，称 $k$ 为\textbf{系数域}（coefficient field）。由此存在连续满环同态 $k[\![x_1, \dots, x_n]\!] \onto A$。特别地，若 $A$ 是维数 $d$ 的等特征完备正则局部环，则 $A \cong k[\![x_1, \dots, x_d]\!]$。
+    \item \textbf{混合特征情形}（$\Char A \neq \Char \kappa$，即 $\Char \kappa = p > 0$ 且 $\Char A = 0$ 或 $p^k$，$k \ge 2$）：存在以 $p$ 为一致化元、剩余域同构于 $\kappa$ 的完备离散赋值环 $(C, pC, \kappa)$（称为 \textbf{Cohen 环}，Cohen ring；当 $\kappa$ 为完全域时即 Witt 向量环 $W(\kappa)$），以及连续满同态 $C[\![x_1, \dots, x_n]\!] \onto A$。特别地，每个完备 Noether 局部环都是完备正则局部环的商环。
+  \end{enumerate}
+\end{theorem}
+\begin{proof}[证明要点]
+  先证等特征情形中系数域 $k$ 给出满射与正则同构。设 $\fm = (a_1, \dots, a_n)$。由 $A$ 的完备性，每个形式幂级数 $\sum_\alpha c_\alpha x^\alpha \in k[\![x_1, \dots, x_n]\!]$ 的部分和在 $A$ 中构成 $\fm$-进 Cauchy 列，收敛到唯一元素，从而定义连续环同态 $\varphi \colon R \coloneqq k[\![x_1, \dots, x_n]\!] \to A$，$x_i \mapsto a_i$。因 $k \xrightarrow{\sim} \kappa$ 且 $a_i$ 生成 $\fm/\fm^2$，诱导的分次同态 $\gr_{(x)}(R) \to \gr_\fm(A)$ 在 $0$ 次与 $1$ 次为满射，从而在一切次数为满射。对任意 $b \in A$，逐阶取齐次提升 $f_j \in (x)^j \subseteq R$ 使 $b - \varphi(\sum_{j=0}^m f_j) \in \fm^{m+1}$，则 $f = \sum_{j \ge 0} f_j \in R$ 满足 $b - \varphi(f) \in \bigcap_m \fm^m = 0$（定理~\ref{thm:ch9-krull-intersection}），故 $\varphi$ 为满射。若 $A$ 为 $d$ 维正则局部环，可取 $n = d$。此时 $R = k[\![x_1, \dots, x_d]\!]$ 是 $d$ 维整环（维数由下节定理~\ref{thm:ch9-dimension-theorem} 给出）；若 $\Ker \varphi \neq 0$，则 $\dim A = \dim(R/\Ker \varphi) < d$，矛盾，故 $\varphi$ 是同构。
+
+  系数域的存在性在 $\Char \kappa = 0$ 时由 Zorn 引理与 Hensel 提升得到：取 $A$ 中极大子域 $k$（含 $\Q$）；若 $k \subsetneq \kappa$，任取 $\bar\alpha \in \kappa \setminus k$。若 $\bar\alpha$ 在 $k$ 上超越，任取提升 $\alpha \in A$，则 $k[\alpha]$ 的非零元不在 $\fm$ 中因而可逆，得更大子域 $k(\alpha)$，矛盾；若 $\bar\alpha$ 在 $k$ 上代数，其极小多项式 $f \in k[t]$ 在 $\Char \kappa = 0$ 下可分，故 $f'(\bar\alpha) \neq 0$，由 Newton 迭代（第~11.3 节 Hensel 引理）可唯一提升为 $f$ 在 $A$ 中的根 $\alpha$，得更大子域 $k(\alpha)$，矛盾。等特征 $p > 0$ 与混合特征的情形需构造 $p$-基提升或 Cohen 环（完全剩余域情形由 $p$ 次幂序列的极限 $x \mapsto \lim_{r \to \infty} \tilde x_r^{p^r}$ 得到乘法代表元），细节从略；$C[\![x_1, \dots, x_n]\!]$ 的正则性来自 $p, x_1, \dots, x_n$ 为极大理想的极小生成元且个数等于维数 $n + 1$。
+\end{proof}
 \subsection{Hilbert--Samuel 函数与维数定理}
 \begin{theorem}[Hilbert]\label{thm:ch9-hilbert-polynomial}
   \idxtarget{idx:ch9-hilbert-function}设 $S = \bigoplus_{t \ge 0} S_t$ 为分次环，$S_0$ 是 Artin 环，$S$ 作为 $S_0$-代数由 $r$ 个 $1$ 次元素 $x_1, \dots, x_r$ 生成；$M = \bigoplus_t M_t$ 为有限生成分次 $S$-模。则 $H_M(t) = \ell_{S_0}(M_t)$ 有限，且存在次数不超过 $r - 1$ 的多项式 $P_M \in \Q[t]$ 使 $t \gg 0$ 时 $H_M(t) = P_M(t)$。称 $H_M$ 为 \textbf{Hilbert 函数}，$P_M$ 为 \textbf{Hilbert 多项式}。
@@ -481,7 +504,7 @@ report("twisted cubic", [x*z - y**2, y*w - z**2, x*w - y*z], (x, y, z, w))
 \begin{masterbox}[分类不变量账本与跨章联系]
   \begin{itemize}[leftmargin=1.4em]
     \item \textbf{理想的分解}：Noether 环中理想 $I$ 的 $\Ass_A(A/I)$（有限集）与孤立准素分支由 $I$ 唯一确定，嵌入分支不唯一（定理~\ref{thm:ch9-first-uniqueness}、\ref{thm:ch9-second-uniqueness}）。在 Dedekind 整环中非零准素理想是素理想的幂，准素分解成为理想的唯一素分解（见第~11 章）。
-    \item \textbf{局部不变量}：Noether 局部环 $(A, \fm, \kappa)$ 的 $\dim A = d(A) = \delta(A)$、嵌入维数 $\dim_\kappa \fm/\fm^2$、重数 $e(A)$ 与整个 Hilbert--Samuel 多项式，在完备化下不变。$\dim A = \dim_\kappa \fm/\fm^2$ 刻画正则局部环，其同调刻画与深度、Cohen--Macaulay 性质见第~10 章。
+    \item \textbf{局部不变量}：Noether 局部环 $(A, \fm, \kappa)$ 的 $\dim A = d(A) = \delta(A)$、嵌入维数 $\dim_\kappa \fm/\fm^2$、重数 $e(A)$ 与整个 Hilbert--Samuel 多项式，在完备化下不变。$\dim A = \dim_\kappa \fm/\fm^2$ 刻画正则局部环，Cohen 结构定理将完备 Noether 局部环归结为完备正则局部环（等特征情形即形式幂级数环）的商；其同调刻画与深度、Cohen--Macaulay 性质见第~10 章。
     \item \textbf{整体不变量}：域上有限生成整环的维数等于超越次数，等于 Noether 正规化中多项式环的变量个数，也等于每条极大素理想链的长度；分次代数的 Hilbert 多项式记录维数、次数与算术亏格。
     \item \textbf{跨章接口}：局部化的泛性质是伴随函子的实例（卷一·第~6 章）；素谱、嵌入点与 Jacobson 性质的几何解释见第~12 章；Hilbert 函数与准素分解的算法基于 Gröbner 基（第~19 章）。正则点处 Krull 维数等于切空间维数 $\dim_\kappa (\fm/\fm^2)^\vee$，与光滑流形的维数概念相对应（卷四·第~1 章）。
   \end{itemize}

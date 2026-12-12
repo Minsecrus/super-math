@@ -254,9 +254,52 @@ $$
 L_N[1/2, 1] \coloneqq \exp\!\Bigl((1+o(1))\sqrt{\ln N\ln\ln N}\Bigr).
 $$
 
+为了系统比较亚指数分解与离散对数算法，引入统一亚指数记号
+
+$$
+L_N[\alpha, c] \coloneqq \exp\!\Bigl((c+o(1))(\ln N)^\alpha(\ln\ln N)^{1-\alpha}\Bigr),
+  \qquad \alpha\in[0,1]
+$$
+
+（$\alpha=0$ 对应多项式时间，$\alpha=1$ 对应全指数时间）。二次筛法的瓶颈在于所筛数值大小始终位于 $N^{1/2}$ 量级，故无法突破 $\alpha=1/2$；而**普通数域筛法**（General Number Field Sieve, GNFS）借助卷三·第 11 章的代数整数环将待检平滑数压缩至 $N^{o(1)}$ 量级，把渐近指数推进至 $\alpha=1/3$。
+
+> [!IMPORTANT] 命题 17.13（普通数域筛法（GNFS）与 $L_N\lbrack 1/3, (64/9)^{1/3}\rbrack$ 亚指数骨架）
+> 给定大合数 $N$，普通数域筛法按以下四步在代数数域与有理整数环之间并行筛取双侧平滑关系，其启发式渐近时间复杂度为
+>
+> $$
+> L_N\!\left[\frac{1}{3},\ \left(\frac{64}{9}\right)^{1/3}\right]
+>   \approx L_N[1/3,\, 1.923]. \tag{17.10}
+> $$
+>
+>
+> 1. **多项式选择与环同态**：选取次数 $d\approx\bigl(\frac{3\ln N}{\ln\ln N}\bigr)^{1/3}$ 的首一不可约多项式 $f(X)\in{\mathbb{Z}}[X]$ 与整数 $m\approx N^{1/d}$ 使 $f(m)\equiv 0\pmod N$（例如将 $N$ 按 $m$-进制展开）。记 $\theta\in{\mathbb{C}}$ 为 $f$ 的根，数域 $K\coloneqq{\mathbb{Q}}(\theta)$ 的代数整数环为 $\mathcal{O}_K$（见卷三·第 11 章 Dedekind 整环与理想唯一分解）。映射 $\theta\mapsto m\bmod N$ 诱导出满环同态
+>
+> $$
+> \varphi:{\mathbb{Z}}[\theta] \longrightarrow {\mathbb{Z}}/N{\mathbb{Z}},
+>     \qquad
+>     \sum_{j=0}^{d-1} c_j\theta^j \longmapsto \sum_{j=0}^{d-1} c_j m^j \bmod N.
+> $$
+> 2. **双侧平滑筛分**：选定平滑界 $B$，遍历互素整对 $(a,b)$（$b>0$），同步筛选满足以下两项条件的对：(a) *有理侧*：整数 $a - b m$ 关于有理素因子基 $\{p\le B\}$ 完全平滑；(b) *代数侧*：主理想 $(a-b\theta)\mathcal{O}_K$ 的绝对代数范数
+>
+> $$
+> N_{K/{\mathbb{Q}}}(a - b\theta) = b^d f(a/b) \in {\mathbb{Z}}
+> $$
+>
+>   关于一级素理想因子基 $\{(p,r) : p\le B,\ f(r)\equiv 0\pmod p\}$ 完全平滑。因 $|a|, b$ 与 $m\approx N^{1/d}$ 均远小于 $N^{1/2}$，两侧待检整数之积仅为 $\exp\bigl(O((\ln N)^{2/3}(\ln\ln N)^{1/3})\bigr) = N^{o(1)}$。
+> 3. **$\mathbb{F}_2$ 线性消元与平方同余**：将每对双侧平滑关系的素因子指数（并附加少量二次特征位，以克服 $\mathcal{O}_K$ 的理想类群与单位群障碍、保证乘积成为 ${\mathbb{Z}}[\theta]$ 中元素的真实平方）排为 $\mathbb{F}_2$ 稀疏矩阵。经块 Wiedemann 或 Lanczos 消元求得非空子集 $S$，使得
+>
+> $$
+> \prod_{(a,b)\in S}(a - bm) = x^2\in{\mathbb{Z}},
+>     \qquad
+>     f'(\theta)^2\prod_{(a,b)\in S}(a - b\theta) = \beta^2\in{\mathbb{Z}}[\theta]
+> $$
+>
+>   （因子 $f'(\theta)^2$ 确保代数平方根落入子环 ${\mathbb{Z}}[\theta]\subseteq\mathcal{O}_K$）。对后式施加同态 $\varphi$，立得模 $N$ 平方同余 $\bigl(f'(m)x\bigr)^2 \equiv \varphi(\beta)^2 \pmod N$，从而由 $\gcd\bigl(f'(m)x - \varphi(\beta), N\bigr)$ 提取 $N$ 的非平凡因子。
+> 4. **渐近平衡**：取平滑界 $\ln B \asymp c_0 (\ln N)^{1/3}(\ln\ln N)^{2/3}$ 并结合 $d\asymp (\frac{3\ln N}{\ln\ln N})^{1/3}$，由 Dickman 平滑概率估计 $\rho(u)\approx u^{-u}$ 平衡筛取足量关系与稀疏 $\mathbb{F}_2$ 消元（代价 $\widetilde{O}(B^2)$）两项开销，极小化后恰得常数 $(64/9)^{1/3}$ 与复杂度 (17.10)。
+
 与整数分解并立的另一大数论问题是循环群中的离散对数问题（DLP）：给定阶为 $m$ 的循环群 $G=\langle g\rangle$ 与目标元 $h\in G$，求唯一指数 $x\in\{0,1,\dots,m-1\}$ 使得 $g^x=h$。
 
-> [!IMPORTANT] 定理 17.13（大步小步法（Baby-Step Giant-Step, BSGS））
+> [!IMPORTANT] 定理 17.14（大步小步法（Baby-Step Giant-Step, BSGS））
 > 设 $G=\langle g\rangle$ 是已知阶 $m$ 的循环群，$h\in G$。令 $b\coloneqq\lceil\sqrt{m}\rceil$，执行如下两阶段算法：
 >
 > 1. **小步建表**：计算 $g^0, g^1, \dots, g^{b-1}$，将映射 $g^j \mapsto j$ 存入哈希表 $T$。
@@ -274,11 +317,11 @@ $$
 
 若已知群阶 $m$ 的素因子分解，我们甚至不必直接在 $G$ 中付出 $O(\sqrt{m})$ 代价。
 
-> [!IMPORTANT] 命题 17.14（Pohlig–Hellman 群阶分解归约）
+> [!IMPORTANT] 命题 17.15（Pohlig–Hellman 群阶分解归约）
 > 设循环群 $G=\langle g\rangle$ 的阶有素因子分解 $m = \prod_{k=1}^r q_k^{e_k}$。给定 $h=g^x\in G$，则可通过将问题分解至各素数阶子群求解后再用 CRT 合并，在总计
 >
 > $$
-> O\!\left(\sum_{k=1}^r e_k\bigl(\log m + \sqrt{q_k}\bigr)\right) \tag{17.10}
+> O\!\left(\sum_{k=1}^r e_k\bigl(\log m + \sqrt{q_k}\bigr)\right) \tag{17.11}
 > $$
 >
 > 次群运算内精确求出 $x = \log_g h$。
@@ -296,14 +339,40 @@ $$
 u_t^{q^{e-1-t}} = \bigl(g_k^{q^{e-1}}\bigr)^{d_t} = \bar{g}^{d_t}.
 $$
 
-在阶为 $q$ 的子群 $\langle\bar{g}\rangle$ 中调用定理 17.13 的 BSGS 算法，耗时 $O(\sqrt{q})$ 次群乘即唯一确定 $d_t$。每层计算 $u_t^{q^{e-1-t}}$ 需 $O(\log m)$ 次群乘，累计 $e$ 层耗费 $O(e(\log m + \sqrt{q}))$ 次群运算。对全部 $k=1,\dots,r$ 算得同余组 $x\equiv x_k\pmod{q_k^{e_k}}$ 后，由 CRT 唯一合成 $x\bmod m$，即得 (17.10)。 $\blacksquare$
+在阶为 $q$ 的子群 $\langle\bar{g}\rangle$ 中调用定理 17.14 的 BSGS 算法，耗时 $O(\sqrt{q})$ 次群乘即唯一确定 $d_t$。每层计算 $u_t^{q^{e-1-t}}$ 需 $O(\log m)$ 次群乘，累计 $e$ 层耗费 $O(e(\log m + \sqrt{q}))$ 次群运算。对全部 $k=1,\dots,r$ 算得同余组 $x\equiv x_k\pmod{q_k^{e_k}}$ 后，由 CRT 唯一合成 $x\bmod m$，即得 (17.11)。 $\blacksquare$
 
-#### 例 17.15（$\mathbb{F}_{29}^\times$ 上 BSGS 与 Pohlig–Hellman 的对照计算）
+#### 例 17.16（$\mathbb{F}_{29}^\times$ 上 BSGS 与 Pohlig–Hellman 的对照计算）
 
 取素数 $p=29$，原根 $g=2$ 生成阶 $m=28=2^2\cdot 7$ 的循环群，求解 $2^x\equiv 18\pmod{29}$。
 
 1. **BSGS 求解**：取 $b=\lceil\sqrt{28}\rceil=6$。小步表记录 $2^0,\dots,2^5\bmod 29$ 依次为 $1,2,4,8,16,3$。大步步子 $2^{-6}\equiv 6^{-1}\equiv 5\pmod{29}$。扫描得 $w_0=18$ 未命中，$w_1=18\cdot 5=90\equiv 3\pmod{29}$ 命中 $j=5$，即得 $x=1\cdot 6+5=11$。
 2. **Pohlig–Hellman 求解**：对 $q_1^{e_1}=2^2$，令 $g_1=2^7\equiv 12$（阶 $4$）、$h_1=18^7\equiv 17$、$\bar{g}_1=12^2\equiv -1$。由 $h_1^2\equiv -1=\bar{g}_1^1$ 得 $d_0=1$；再算 $(h_1 g_1^{-1})^1 \equiv 17\cdot 17\equiv -1=\bar{g}_1^1$ 得 $d_1=1$，故 $x\equiv 1+2=3\pmod 4$。对 $q_2=7$，令 $g_2=2^4=16$（阶 $7$）、$h_2=18^4\equiv 25$，在 $7$ 阶子群中求得 $16^4\equiv 25\pmod{29}$，故 $x\equiv 4\pmod 7$。由 CRT 合并 $x\equiv 3\pmod 4$ 与 $x\equiv 4\pmod 7$，立得 $x=11$。特别地，NTT 素数 $998\,244\,353$ 的群阶为 $2^{23}\cdot 7\cdot 17$，最大素因子仅 $17$，在其中离散对数可被快速求解，因而绝不可用作密码学离散对数模数。
+
+在仅允许黑盒群运算的通用群模型下，任何离散对数算法都无法突破 $\Omega(\sqrt{m})$ 步（故 BSGS 与 Pollard-$\rho$ 在通用群中已是最优）。然而在具体有限域乘法群 $\mathbb{F}_p^\times=\langle g\rangle$ 中，群元素自带整数代表的唯一素因子分解结构；借助与二次筛同源的平滑数线性代数，**指标演算法**（Index Calculus）将有限域离散对数的复杂度从指数级 $O(\sqrt{p})$ 压降至亚指数级 $L_p[1/2, c]$。
+
+> [!IMPORTANT] 命题 17.17（有限域离散对数的指标演算法（Index Calculus））
+> 设 $p$ 为大素数，$g$ 为 $\mathbb{F}_p^\times$ 的原根，给定目标 $h\in\mathbb{F}_p^\times$。选定平滑界 $B$ 及素因子基 $\mathcal{B}\coloneqq\{p_1,p_2,\dots,p_k\}$（全部不超过 $B$ 的素数），执行如下两阶段算法：
+>
+> 1. **阶段一（构建因子基对数表，与目标 $h$ 无关）**：反复独立随机选取 $r\in\{0,\dots,p-2\}$，将最小正余数 $y\coloneqq g^r\bmod p\in[1,p-1]$ 对 $\mathcal{B}$ 试除。若 $y$ 为 $B$-平滑数，即 $y=\prod_{i=1}^k p_i^{e_i}$，便获得一条模 $p-1$ 的线性同余方程：
+>
+> $$
+> r \equiv \sum_{i=1}^{k} e_i \log_g p_i \pmod{p-1}. \tag{17.12}
+> $$
+>
+>   收集略多于 $k$ 条独立关系后，在环 ${\mathbb{Z}}/(p-1){\mathbb{Z}}$ 上（结合 CRT 按 $p-1$ 的素幂因子分解求解，若为安全素数 $p=2q+1$ 则直接在素域 $\mathbb{F}_q$ 上）作稀疏线性消元，解出因子基中全体小素数的离散对数 $\log_g p_1,\dots,\log_g p_k$。
+> 2. **阶段二（单点求解 $\log_g h$）**：随机选取 $s\in\{0,\dots,p-2\}$ 并检验 $w\coloneqq h\cdot g^s\bmod p$ 是否 $B$-平滑。一旦命中分解 $w=\prod_{i=1}^k p_i^{d_i}$，立即按同态律输出
+>
+> $$
+> \log_g h \equiv \Bigl(\sum_{i=1}^{k} d_i \log_g p_i\Bigr) - s \pmod{p-1}.
+> $$
+>
+> 取最优平滑界 $\ln B = \frac{1}{\sqrt{2}}\sqrt{\ln p\ln\ln p}$，该算法的启发式期望运行时间为 $L_p[1/2, \sqrt{2}]$（进一步引入数域筛法思想的 NFS-DL 算法可将指数降为 $L_p[1/3, (64/9)^{1/3}]$）。
+
+**证明.** 算法正确性直接来自指数映射 ${\mathbb{Z}}/(p-1){\mathbb{Z}}\cong \mathbb{F}_p^\times$ 的群同态性质：由 $h g^s \equiv \prod_{i=1}^k p_i^{d_i} = g^{\sum d_i \log_g p_i}\pmod p$，两边取以 $g$ 为底的对数立得 $\log_g h + s \equiv \sum_{i=1}^k d_i\log_g p_i\pmod{p-1}$。
+
+渐近代价分析如下：记 $u\coloneqq \frac{\ln p}{\ln B}$。将 $g^r\bmod p$ 视作 $[1,p-1]$ 上均匀随机整数，由 Dickman 平滑概率估计，其为 $B$-平滑的概率约为 $\rho(u)\approx u^{-u}=\exp(-u\ln u)$。因子基规模 $k=\pi(B)\approx B/\ln B$。收集 $O(k)$ 条关系期望需要 $O(k/\rho(u))$ 次试除，而稀疏矩阵消元（每行非零元仅 $O(\log p)$ 个）采用块 Wiedemann 方法需 $\widetilde{O}(k^2)$ 次运算。为使两项开销渐近平衡，令 $k/\rho(u)\approx k^2$，即 $B\approx \rho(u)^{-1}\approx u^u$，取对数得 $\ln B \approx \frac{\ln p}{\ln B}\ln\!\bigl(\frac{\ln p}{\ln B}\bigr) \approx \frac{\ln p}{2\ln B}\ln\ln p$，解出 $\ln B = \bigl(\frac{1}{\sqrt{2}}+o(1)\bigr)\sqrt{\ln p\ln\ln p}$。代入 $k^2 \approx B^2 = \exp(2\ln B)$，立即给出总期望复杂度 $L_p[1/2, \sqrt{2}]$（阶段二仅需寻找 $1$ 个平滑数，代价 $O(1/\rho(u))=L_p[1/2, 1/\sqrt{2}]$，为次要项）。 $\blacksquare$
+
+指标演算法的适用范围精确解释了现代公钥密码群的参数差异：在素域乘法群 $\mathbb{F}_p^\times$ 中，由于存在 $L_p[1/3, 1.923]$ 亚指数攻击，经典安全级别 $128$ 比特要求模数长达 $3072$ 比特；而在卷三·第 18 章的素数阶椭圆曲线点群 $E(\mathbb{F}_q)$ 上，由于有理点缺乏类似整数素分解的“低高度平滑因子基”，目前未发现通用的亚指数指标演算攻击，经典最优算法仍停留在 $O(\sqrt{q})$ 通用群界，故仅需 $256$ 位群阶即可达同等经典安全强度。
 
 ## 17.4 算法镜像：Rust 迭代 NTT、负包裹卷积与素性分解算法
 
@@ -556,4 +625,4 @@ $$
 $$
 
   并用该公式分别验算 $N=561$ 与 $N=1729$ 的精确强伪素数个数及比例。
-6. **17.6** **[编程]**  编写自包含 Rust 程序：实现定理 17.7 的 Tonelli–Shanks 模平方根算法、定理 17.13 的 BSGS 以及命题 17.14 的 Pohlig–Hellman 离散对数算法；在 NTT 素数 $P=998\,244\,353$（$P-1=2^{23}\cdot 7\cdot 17$，原根 $g=3$）上，分别求 $a=2$ 模 $P$ 的平方根与目标 $h=123\,456\,789$ 的离散对数 $x=\log_3 h$，并与直接模幂回代核验。
+6. **17.6** **[编程]**  编写自包含 Rust 程序：实现定理 17.7 的 Tonelli–Shanks 模平方根算法、定理 17.14 的 BSGS 以及命题 17.15 的 Pohlig–Hellman 离散对数算法；在 NTT 素数 $P=998\,244\,353$（$P-1=2^{23}\cdot 7\cdot 17$，原根 $g=3$）上，分别求 $a=2$ 模 $P$ 的平方根与目标 $h=123\,456\,789$ 的离散对数 $x=\log_3 h$，并与直接模幂回代核验。

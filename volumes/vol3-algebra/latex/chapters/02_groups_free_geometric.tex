@@ -139,6 +139,52 @@
   更一般地，$n \ge 5$ 时 $A_n$ 是单群（习题~2.5），因此 $S_n$ 的正规子群只有 $1, A_n, S_n$。$A_5$ 是阶最小的非交换单群：对 $60$ 以下的各阶，可用命题~\ref{prop:ch2-small-orders} 式的 Sylow 计数、向 Sylow 子群集合的共轭作用（得到到 $S_{n_p}$ 的同态）逐一排除，证明从略。
 \end{remark}
 
+\subsection{转移同态与 Burnside 正规 \texorpdfstring{$p$}{p}-补定理}
+
+要证明群 $G$ 具有正规子群（从而非单），除直接统计 Sylow 子群个数外，另一条有效途径是构造从 $G$ 到某个交换商的非平凡同态。若 $H \le G$ 具有有限指数，利用 $G$ 在陪集 $G/H$ 上的作用可将 $G$ 中的元素“平均”映入 $H$ 的交换化 $H^{\mathrm{ab}} \coloneqq H/[H, H]$。
+
+\begin{definition}[转移同态]\label{def:ch2-transfer}
+  \idxtarget{idx:ch2-transfer}设 $H \le G$ 为有限指数子群，$n = [G : H]$，取 $H$ 在 $G$ 中的左陪集代表系 $T = \{t_1, \dots, t_n\}$。对任意 $g \in G$ 与 $1 \le i \le n$，存在唯一的置换 $\sigma \in S_n$ 与 $h_i(g) \in H$ 使 $g t_i = t_{\sigma(i)} h_i(g)$。定义\textbf{转移同态}（transfer homomorphism，德语称 \emph{Verlagerung}）$V_{G \to H} \colon G \to H^{\mathrm{ab}}$ 为
+  \[
+    V_{G \to H}(g) \coloneqq \prod_{i=1}^{n} h_i(g) \pmod{[H, H]}.
+  \]
+\end{definition}
+
+\begin{proposition}[转移同态的良定义与轨道乘积公式]\label{prop:ch2-transfer}
+  (1) $V_{G \to H} \colon G \to H^{\mathrm{ab}}$ 是与代表系 $T$ 无关的群同态（从而分解过 $G^{\mathrm{ab}} \to H^{\mathrm{ab}}$）。
+  (2) 对给定 $g \in G$，设 $\langle g \rangle$ 在左陪集集 $G/H$ 上的作用分解为长为 $m_1, \dots, m_r$（$\sum_j m_j = n$）的轨道，代表元为 $x_1 H, \dots, x_r H$，则 $x_j^{-1} g^{m_j} x_j \in H$ 且
+  \begin{equation}\label{eq:ch2-transfer-orbit}
+    V_{G \to H}(g) = \prod_{j=1}^{r} x_j^{-1} g^{m_j} x_j \pmod{[H, H]}.
+  \end{equation}
+\end{proposition}
+\begin{proof}
+  (1) 若将代表元换为 $t'_i = t_i u_i$（$u_i \in H$），则 $g t'_i = t'_{\sigma(i)}\bigl(u_{\sigma(i)}^{-1} h_i(g) u_i\bigr)$；在交换群 $H^{\mathrm{ab}}$ 中，$\prod_i u_{\sigma(i)}^{-1} u_i = 1$，故乘积不变。对 $g_1, g_2 \in G$，$g_1 g_2 t_i = g_1 t_{\sigma_2(i)} h_i(g_2) = t_{\sigma_1(\sigma_2(i))} h_{\sigma_2(i)}(g_1) h_i(g_2)$；在 $H^{\mathrm{ab}}$ 中重排因子即得 $V_{G \to H}(g_1 g_2) = V_{G \to H}(g_1) V_{G \to H}(g_2)$。
+
+  (2) 依 (1) 选取代表系 $\{g^k x_j : 1 \le j \le r,\ 0 \le k < m_j\}$。对 $k < m_j - 1$ 有 $g(g^k x_j) = (g^{k+1} x_j)\cdot 1$，贡献 $1$；对 $k = m_j - 1$ 有 $g(g^{m_j-1} x_j) = x_j (x_j^{-1} g^{m_j} x_j)$，贡献 $x_j^{-1} g^{m_j} x_j \in H$。各轨道乘积即得 \eqref{eq:ch2-transfer-orbit}。
+\end{proof}
+
+\begin{theorem}[Burnside 正规 $p$-补定理]\label{thm:ch2-burnside-transfer}
+  \idxtarget{idx:ch2-burnside-normal-p-complement}设 $G$ 为有限群，$P \in \Syl_p(G)$。若 $P \subseteq Z(N_G(P))$（等价地，$N_G(P) = C_G(P)$），则 $P$ 在 $G$ 中有\textbf{正规 $p$-补}（normal $p$-complement），即存在正规子群 $K \trianglelefteq G$ 使 $K \cap P = 1$ 且 $KP = G$（从而 $G = K \rtimes P$，$|K| = [G : P]$ 与 $p$ 互素）。
+\end{theorem}
+\begin{proof}
+  首先注意，条件 $P \subseteq Z(N_G(P))$ 蕴含 $P$ 交换；进而（Burnside 融合引理），$P$ 中任意两个在 $G$ 中共轭的元素必相等。事实上，若 $x, y \in P$ 且 $y = gxg^{-1}$，则由 $P$ 交换知 $P$ 与 $gPg^{-1}$ 皆为 $C_G(y)$ 的 Sylow $p$-子群；由定理~\ref{thm:ch2-sylow}(2)，存在 $c \in C_G(y)$ 使 $c(gPg^{-1})c^{-1} = P$。于是 $cg \in N_G(P) = C_G(P)$，故 $y = cyc^{-1} = (cg)x(cg)^{-1} = x$。
+
+  考虑转移同态 $V = V_{G \to P} \colon G \to P^{\mathrm{ab}} = P$。对任意 $g \in P$，在轨道公式~\eqref{eq:ch2-transfer-orbit} 中每个因子 $x_j^{-1} g^{m_j} x_j \in P$ 与 $g^{m_j} \in P$ 在 $G$ 中共轭，由上段必有 $x_j^{-1} g^{m_j} x_j = g^{m_j}$。因此
+  \[
+    V(g) = \prod_{j=1}^{r} g^{m_j} = g^{\sum_j m_j} = g^{[G : P]}.
+  \]
+  因 $\gcd([G : P], |P|) = 1$，$g \mapsto g^{[G : P]}$ 是 $P$ 的自同构，故 $V|_P \colon P \xrightarrow{\sim} P$。令 $K \coloneqq \Ker V \trianglelefteq G$，则 $K \cap P = \Ker(V|_P) = 1$，且 $|G/K| = |\Img V| = |P|$，于是 $|K| = [G : P]$ 且 $KP = G$。
+\end{proof}
+
+\begin{corollary}[循环 Sylow 极小素因子情形]\label{cor:ch2-cyclic-sylow}
+  若 $p$ 为整除 $|G|$ 的最小素数且 $P \in \Syl_p(G)$ 循环，则 $G$ 有正规 $p$-补。特别地，阶无平方因子的有限群皆可解。
+\end{corollary}
+\begin{proof}
+  商群 $N_G(P)/C_G(P)$ 嵌入 $\Aut(P)$，故其阶整除 $|\Aut(P)| = p^{r-1}(p-1)$（$|P| = p^r$）；另一方面 $P \subseteq C_G(P)$，故 $|N_G(P)/C_G(P)|$ 整除 $[G : P]$，后者的素因子皆大于 $p$。由此 $N_G(P)/C_G(P) = 1$，由定理~\ref{thm:ch2-burnside-transfer} 得正规 $p$-补。对无平方因子阶的群，其全部 Sylow 子群皆为素数阶循环群，反复剥离最小素因子的正规补即得可解性。
+\end{proof}
+
+转移同态在群同调中恰是一次转移（限制）映射 $\mathrm{tr} \colon H_1(G, \Z) \to H_1(H, \Z)$（即 Tate 上同调限制映射 $\mathrm{Res} \colon \widehat{H}^{-2}(G, \Z) \to \widehat{H}^{-2}(H, \Z)$，见第~6.1 节），并在类域论的主理想定理（Hilbert 类域的转移映射平凡）中起核心作用。
+
 % ============================================================================
 \section{正规列、合成列与扩张}\label{sec:ch2-series-extensions}
 % ============================================================================
@@ -241,6 +287,28 @@
 \begin{pitfall}[合成因子不决定群，扩张类也不决定中间群]
   Jordan--H\"older 定理只确定合成因子的多重集：$\Z/4$ 与 $(\Z/2)^2$、$\Z/6$ 与 $S_3$ 分别有相同的合成因子，区别在于因子之间如何组合，由作用 $\theta$ 与 $H^2$ 中的类度量。反过来，不同的扩张类可以给出同构的中间群：$Q = (\Z/2)^2$ 平凡地作用于 $N = \Z/2$ 时，$H^2(Q, N) \cong (\Z/2)^3$ 有 $8$ 个类，对应的中间群为 $(\Z/2)^3$（$1$ 类）、$\Z/4 \times \Z/2$（$3$ 类）、$D_4$（$3$ 类）、$Q_8$（$1$ 类）。原因是扩张的等价要求在 $N$ 与 $Q$ 上都是恒等，而群同构没有这一要求。另须注意幂零性对扩张不封闭：$1 \to U_2 \to B_2 \to T_2 \to 1$ 两端交换，$|k| > 2$ 时 $B_2$ 却不幂零。另一方面，若 $N \subseteq Z(G)$ 且 $G/N$ 幂零，则 $G$ 幂零（$Z_{i+1}(G)$ 包含 $Z_i(G/N)$ 的原像）。
 \end{pitfall}
+
+\subsection{有限单群分类概览}
+
+Jordan--H\"older 定理（定理~\ref{thm:ch2-jordan-holder}）将有限群拆解为单群构成的合成因子，因此分类全部有限单群成为有限群论的纲领性问题。20 世纪后半叶完成的\idxtarget{idx:ch2-cfsg}\textbf{有限单群分类定理}（Classification of Finite Simple Groups，CFSG）给出了完整清单：任一有限单群皆同构于下表四大类之一。
+
+\begin{center}\footnotesize
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \textbf{家族} & \textbf{代表记号与参数范围} & \textbf{结构来源与备注} \\
+  \midrule
+  素数阶循环群 & $\Z/p$（$p$ 素数） & 唯一的交换有限单群；阶为 $p$ \\
+  交错群 & $A_n$（$n \ge 5$） & 偶置换群，阶为 $n!/2$（定理~\ref{thm:ch2-a5-simple}、习题~2.5） \\
+  Lie 型单群（无扭，9 族） & 经典：$A_n(q), B_n(q), C_n(q), D_n(q)$；例外：$G_2(q), F_4(q), E_6(q), E_7(q), E_8(q)$（$q = p^f$） & Chevalley 群，对应第~14 章单李代数 Dynkin 图；如 $A_n(q) = \PSL_{n+1}(\F_q)$，除去低阶可解情形（如 $\PSL_2(\F_2), \PSL_2(\F_3)$） \\
+  Lie 型单群（扭转，7 族） & Steinberg：${}^2 A_n, {}^2 D_n, {}^3 D_4, {}^2 E_6$；Suzuki--Ree：${}^2 B_2, {}^2 G_2, {}^2 F_4$（及 Tits 群 ${}^2 F_4(2)'$） & 由 Dynkin 图自同构与 Frobenius 自同构组合构造，如 ${}^2 A_n(q^2) = \mathrm{PSU}_{n+1}(q)$ \\
+  散在单群（26 个） & 5 个 Mathieu 群 $M_{11}, \dots, M_{24}$；15 个魔群子商（含 Conway、Fischer、Baby Monster $\mathbb{B}$、魔群 $\mathbb{M}$）；6 个独立群 $J_1, J_3, J_4, \mathrm{Ru}, \mathrm{Ly}, \mathrm{O'N}$ & 不落入任何无限参数族；最小者 $|M_{11}| = 7920$，最大者魔群 $|\mathbb{M}| \approx 8.08 \times 10^{53}$ \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{remark}[低阶重合、Feit--Thompson 定理与外自同构]\label{rem:ch2-cfsg}
+  上述家族在低阶处存在少量重合，如 $\PSL_2(\F_4) \cong \PSL_2(\F_5) \cong A_5$（阶 $60$），$\PSL_2(\F_7) \cong \PSL_3(\F_2)$（阶 $168$），$\PSL_2(\F_9) \cong A_6$（阶 $360$），$\PSL_4(\F_2) \cong A_8$（阶 $20160$）。分类证明的起点之一是 Feit--Thompson 奇阶定理（每个非交换有限单群的阶皆为偶数，从而必含对合元素，使中心化子分析得以启动）。CFSG 的重要推论包括 \textbf{Schreier 猜想}：对任一有限单群 $S$，其外自同构群 $\Out(S) = \Aut(S)/\Inn(S)$ 皆可解。在 26 个散在群中，魔群 $\mathbb{M}$ 的最小忠实复表示维数为 $196883$，与模函数 $j(\tau)$ 的一次 Fourier 系数 $196884 = 1 + 196883$ 之间存在深刻的表示论联系。
+\end{remark}
 
 % ============================================================================
 \section{无限群基石与几何群论导引}\label{sec:ch2-infinite-ggt}
@@ -404,6 +472,67 @@ $F(X)$ 模去全体平方生成的子群后同构于以 $X$ 为基的 $\F_2$-向
   有限生成群的子群可以不是有限生成的：$F(a, b)$ 的换位子群以 $\{a^n b^m a b^{-m} a^{-n-1} \mid n \in \Z,\ m \ne 0\}$ 为自由基（取右陪集代表系 $\{a^n b^m\}$ 计算 Schreier 生成元），秩无限。有限指数子群则一定有限生成（定理~\ref{thm:ch2-nielsen-schreier} 的秩公式或 \v{S}varc--Milnor 引理）。另一方面，Dehn 算法依赖展示的选取，也依赖群本身的双曲性：在 $\Z^2 = \langle a, b \mid aba^{-1}b^{-1}\rangle$ 中，既约字 $a^2b^2a^{-2}b^{-2}$ 等于 $1$，但它的长为 $3$ 的子字都含两个相邻的同类字母，而关系子的循环置换及其逆中长为 $3$ 的片段都是 $a^{\pm1}, b^{\pm1}$ 交替出现的，所以这个展示（对称化之后）不是 Dehn 展示；例~\ref{ex:ch2-z2-not-hyperbolic} 与定理~\ref{thm:ch2-gromov-dehn} 说明 $\Z^2$ 没有任何 Dehn 展示，其等周函数是二次的。
 \end{pitfall}
 
+\subsection{顺从群、Kazhdan 性质 (T)、多项式增长与 Tits 择一定理}
+
+除双曲性与树作用外，现代几何群论还从分析平均、酉表示刚性、体积增长与线性子群结构四个维度刻画无限群的大尺度行为。
+
+\begin{definition}[顺从群与 Følner 判据]\label{def:ch2-amenable}
+  \idxtarget{idx:ch2-amenable-group}离散群 $G$ 称为\textbf{顺从群}（amenable group），若存在左不变有限可加概率测度（均值）$\mu \colon \mathcal{P}(G) \to [0, 1]$，满足 $\mu(G) = 1$ 且对一切 $g \in G$、$A \subseteq G$ 有 $\mu(gA) = \mu(A)$（等价地，$\ell^\infty(G)$ 上存在左不变正线性泛函 $m$ 使 $m(\mathbf{1}) = 1$）。
+\end{definition}
+
+\begin{theorem}[Følner 判据]\label{thm:ch2-folner}
+  离散群 $G$ 顺从，当且仅当对任意有限集 $K \subseteq G$ 与任意 $\varepsilon > 0$，存在非空有限子集 $F \subseteq G$（称为 \textbf{Følner 集}）满足
+  \[
+    \frac{|gF \triangle F|}{|F|} < \varepsilon \qquad (\forall\, g \in K).
+  \]
+  当 $G = \langle S \rangle$ 有限生成时，这等价于 Cayley 图中存在有限顶点集序列 $(F_n)$ 使边边界与体积之比 $|\partial_S F_n|/|F_n| \to 0$。
+\end{theorem}
+\begin{proof}[证明要点]
+  充分性：对每个有限集 $K \subseteq G$ 与 $\varepsilon > 0$ 取对应的 Følner 集 $F_{K,\varepsilon}$，定义有界函数空间 $\ell^\infty(G)$ 上的状态 $m_{K,\varepsilon}(f) \coloneqq |F_{K,\varepsilon}|^{-1}\sum_{x \in F_{K,\varepsilon}} f(x)$。由 Banach--Alaoglu 定理（卷二·第~7 章），该网在弱-$*$ 紧单位球中存在极限点 $m$。对任意 $g \in K$ 与 $f \in \ell^\infty(G)$，$|m_{K,\varepsilon}(g\cdot f) - m_{K,\varepsilon}(f)| \le \|f\|_\infty |g^{-1}F_{K,\varepsilon} \triangle F_{K,\varepsilon}|/|F_{K,\varepsilon}| < \varepsilon \|f\|_\infty$，取极限即得左不变均值 $m$。必要性由 Hahn--Banach 分离定理将均值逼近为 $\ell^1(G)$ 中的几乎不变概率分布，再用层饼分解（coarea 公式）从水平集取出 Følner 集。
+\end{proof}
+
+有限群、交换群（在 $\Z^d$ 中取方盒 $F_N = [-N, N]^d$ 即得 $|\partial F_N|/|F_N| = O(N^{-1}) \to 0$）都是顺从群；顺从性对子群、商群、群扩张与定向并封闭，故全部可解群皆顺从。相反，自由群 $F_2 = F(a, b)$ 不顺从：按既约字首字母将 $F_2$ 划分为 $\{1\} \sqcup W(a) \sqcup W(a^{-1}) \sqcup W(b) \sqcup W(b^{-1})$，因 $W(a) \sqcup a W(a^{-1}) = F_2$ 与 $W(b) \sqcup b W(b^{-1}) = F_2$，若存在左不变概率测度 $\mu$，则 $1 = \mu(F_2) \ge \mu(W(a)) + \mu(W(a^{-1})) + \mu(W(b)) + \mu(W(b^{-1})) = 2\mu(F_2) = 2$，矛盾。这一矛盾分解亦是 Banach--Tarski 分球悖论的群论内核（$F_2 \into \SO(3)$）。
+
+与顺从性相对的刚性性质是 Kazhdan 性质 (T)。
+
+\begin{definition}[Kazhdan 性质 (T)]\label{def:ch2-property-t}
+  \idxtarget{idx:ch2-property-t}设 $\pi \colon G \to \mathcal{U}(\mathcal{H})$ 为离散群 $G$ 在 Hilbert 空间 $\mathcal{H}$ 上的酉表示。称 $\pi$ 具有\textbf{几乎不变向量}（almost invariant vectors），若对任一有限集 $K \subseteq G$ 与 $\varepsilon > 0$，存在单位向量 $v \in \mathcal{H}$ 使 $\|\pi(g)v - v\| < \varepsilon$ 对一切 $g \in K$ 成立。若 $G$ 的每个具有几乎不变向量的酉表示都必有非零 $G$-不变向量，称 $G$ 具有 \textbf{Kazhdan 性质 (T)}（Kazhdan's property (T)）。等价地，存在有限\textbf{Kazhdan 集} $Q \subseteq G$ 与常数 $\kappa > 0$，使任一无非零不变向量的酉表示均满足 $\max_{g \in Q}\|\pi(g)v - v\| \ge \kappa\|v\|$（$\forall\, v \in \mathcal{H}$）。
+\end{definition}
+
+\begin{proposition}[顺从性与性质 (T) 的对立]\label{prop:ch2-property-t}
+  (1) 离散群 $G$ 顺从，当且仅当其左正则表示 $\lambda \colon G \to \mathcal{U}(\ell^2(G))$ 具有几乎不变向量（Hulanicki--Reiter 判据）。
+  (2) 离散群 $G$ 同时顺从且具有性质 (T)，当且仅当 $G$ 有限。
+  (3) 具有性质 (T) 的离散群必有限生成且其交换化 $G^{\mathrm{ab}}$ 有限。
+\end{proposition}
+\begin{proof}
+  (1) 若 $G$ 顺从，对 Følner 集 $F$ 取单位向量 $v_F = |F|^{-1/2}\mathbf{1}_F \in \ell^2(G)$，则 $\|\lambda(g)v_F - v_F\|_2^2 = |gF \triangle F|/|F| < \varepsilon$，故 $\lambda$ 有几乎不变向量；反之取单位几乎不变向量 $v \in \ell^2(G)$，函数 $|v|^2 \in \ell^1(G)$ 为几乎不变概率分布，经层饼分解可得 Følner 集。
+  (2) 有限群显然兼具两性质；反之若 $G$ 兼具两性质，则由 (1) 与性质 (T)，左正则表示 $\lambda$ 存在非零 $G$-不变函数 $f \in \ell^2(G)$；左不变性迫使 $f$ 为非零常数，而常数函数属于 $\ell^2(G)$ 当且仅当 $|G| < \infty$。
+  (3) 性质 (T) 对商群遗传，若 $G^{\mathrm{ab}}$ 无限，则它作为顺从的无限群不具性质 (T)（由 (2)），矛盾；有限生成性可通过对 $G$ 的全体有限生成子群的商空间 $\bigoplus_{H}\ell^2(G/H)$ 构造具几乎不变向量的表示推出。
+\end{proof}
+
+高秩算术格 $\SL_n(\Z)$（$n \ge 3$）具有性质 (T)，而 $\SL_2(\Z)$（含有限指数自由子群 $F_2$，见定理~\ref{thm:ch2-sl2z}）则不具性质 (T)。性质 (T) 群的有限商群族对应的 Cayley 图自动构成常度\textbf{扩张图}（expander graph）族，在随机游走混合时间与编码理论中有重要应用（卷五、卷六）。
+
+另一类基本拟等距不变量刻画 Cayley 图中球的体积增长。对有限生成群 $G = \langle S \rangle$，定义\textbf{增长函数}（growth function）$\beta_{G, S}(r) \coloneqq |\{g \in G : |g|_S \le r\}|$。在等价关系 $\beta_1 \preceq \beta_2$（存在 $C > 0$ 使 $\beta_1(r) \le C\beta_2(Cr)$）下，增长型是拟等距不变量：若存在 $C, d > 0$ 使 $\beta_{G,S}(r) \le C r^d$，称 $G$ 具有\textbf{多项式增长}（polynomial growth）；若 $\lim_{r\to\infty}\beta_{G,S}(r)^{1/r} > 1$，称 $G$ 具有\textbf{指数增长}（exponential growth，如 $F_2$ 与非初等双曲群）。此外，Grigorchuk 构造了既非多项式亦非指数的\textbf{中间增长}群。
+
+称群 $G$ 具有性质\textbf{几乎 $\mathcal{P}$}（virtually $\mathcal{P}$），若 $G$ 含有一个具有性质 $\mathcal{P}$ 的有限指数子群。有限生成幂零群具有多项式增长，其精确次数由 Bass--Guivarc'h 公式给出：$d = \sum_{i \ge 1} i \cdot \rank(\gamma_i(G)/\gamma_{i+1}(G))$（其中 $\gamma_1 = G$，$\gamma_{i+1} = [G, \gamma_i]$；例如 $\Z^n$ 的增长次数为 $n$，三维整数海森堡群 $U_3(\Z)$ 的增长次数为 $1 \cdot 2 + 2 \cdot 1 = 4$）。Gromov 证明了其逆命题：
+
+\begin{theorem}[Gromov 多项式增长定理]\label{thm:ch2-gromov-growth}
+  \idxtarget{idx:ch2-gromov-growth}有限生成群 $G$ 具有多项式增长，当且仅当 $G$ 几乎幂零。
+\end{theorem}
+
+该定理的几何思路是将伸缩度量空间 $(G, d_S/r_k)$ 沿子列取 Gromov--Hausdorff 极限（渐近锥），利用多项式增长与 Bishop--Gromov 式倍增性质证明极限空间局部紧且有限维，借 Hilbert 第五问题（Montgomery--Zippin 定理）将 $G$ 映入有限维李群，再结合下述线性群的二分定理化归为幂零情形。
+
+\begin{theorem}[Tits 择一定理]\label{thm:ch2-tits-alternative}
+  \idxtarget{idx:ch2-tits-alternative}设 $k$ 为域，$G \le \GL_n(k)$ 为有限生成线性群。则下述二者必居其一：
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item $G$ 几乎可解；
+    \item $G$ 包含非交换自由子群 $F_2$。
+  \end{enumerate}
+  当 $\Char k = 0$ 时，上述二分对任意（不必有限生成的）线性群 $G \le \GL_n(k)$ 均成立。
+\end{theorem}
+
+Tits 择一定理的证明在线性群的 Zariski 闭包非可解时，通过局部域完备化在射影空间上寻找一对邻近变换（proximal elements），并用乒乓引理（引理~\ref{lem:ch2-ping-pong}，推广例~\ref{ex:ch2-sanov}）生成 $F_2$。结合顺从性推论可知：有限生成线性群顺从当且仅当它几乎可解；而在非线性的无限群中，存在既不顺从亦不含 $F_2$ 的群（如 Ol'shanskii 构造的 Tarski 怪兽群）。
+
 % ============================================================================
 \section{形式化与符号镜像}\label{sec:ch2-code}
 % ============================================================================
@@ -504,11 +633,11 @@ print("A^2 =", mul(A, A), "B^3 =", mul(mul(B, B), B))
 
 \begin{masterbox}[分类不变量账本与跨章联系]
   \begin{itemize}[leftmargin=1.4em]
-    \item \textbf{$G$-集}：传递 $G$-集在同构意义下由稳定子的共轭类完全分类（$X \cong G/\Stab(x)$），有限 $G$-集是传递 $G$-集的不交并；轨道个数由 Burnside 引理计算，其加权形式即 Pólya 计数（卷五·第~1 章）。置换表示的特征标是第~3 章特征标理论的第一批例子。
-    \item \textbf{有限群}：合成因子（计重数）是有限群的不变量（Jordan--H\"older），但不能完全分类群。$N$ 交换时，给定作用下的扩张由 $H^2(Q, N)$ 完全分类（第~6.1 节）；$N$ 非交换时还涉及 $H^3$ 中的障碍。有限交换群由初等因子完全分类（第~5.1 节）；有限幂零群恰是 $p$-群的直积；互素阶扩张总分裂（Schur--Zassenhaus）。
+    \item \textbf{$G$-集与转移}：传递 $G$-集在同构意义下由稳定子的共轭类完全分类（$X \cong G/\Stab(x)$），有限 $G$-集是传递 $G$-集的不交并；轨道个数由 Burnside 引理计算，其加权形式即 Pólya 计数（卷五·第~1 章）。陪集作用上的平均导出转移同态 $V_{G \to H} \colon G \to H^{\mathrm{ab}}$ 与 Burnside 正规 $p$-补定理，也是第~6.1 节群同调转移（Tate 上同调限制）映射的低次原型。置换表示的特征标是第~3 章特征标理论的第一批例子。
+    \item \textbf{有限群与单群分类}：合成因子（计重数）是有限群的不变量（Jordan--H\"older），有限单群分类定理（CFSG）将其归结为素数阶循环群、交错群 $A_n$（$n \ge 5$）、16 族 Lie 型单群（含 Tits 群）与 26 个散在群。$N$ 交换时，给定作用下的扩张由 $H^2(Q, N)$ 完全分类（第~6.1 节）；有限交换群由初等因子完全分类（第~5.1 节）；有限幂零群恰是 $p$-群的直积；互素阶扩张总分裂（Schur--Zassenhaus）。
     \item \textbf{可解性}：有限群可解当且仅当合成因子都是素数阶循环群，这正是多项式根式可解的群论条件（第~8.1 节）；李代数中的可解与幂零见第~14.1 节。
     \item \textbf{自由群与展示}：自由函子左伴随于遗忘函子（卷一·第~6 章）；自由群由秩分类，子群仍自由，有限指数时秩由 Schreier 公式给出；有限展示群的字问题一般不可判定；Coxeter 展示见第~14.3 节。
-    \item \textbf{无限群的几何}：有限生成群的拟等距类是几何群论的基本对象，双曲性、增长型、端点数都是拟等距不变量。自由融积与 HNN 扩张对应树上的作用（Bass--Serre），与 Seifert--van Kampen 定理（卷四·第~9 章）给出的基本群分解相互印证。
+    \item \textbf{无限群的几何与大尺度二分}：有限生成群的拟等距类是几何群论的基本对象，双曲性、增长型与顺从性都是拟等距不变量。自由融积与 HNN 扩张对应树上的作用（Bass--Serre），与 Seifert--van Kampen 定理（卷四·第~9 章）相互印证；顺从性（Følner 判据）与 Kazhdan 性质 (T) 互相对立，Gromov 定理将多项式增长刻画为几乎幂零，Tits 择一定理将有限生成线性群二分为几乎可解与含 $F_2$ 两类。
   \end{itemize}
 \end{masterbox}
 

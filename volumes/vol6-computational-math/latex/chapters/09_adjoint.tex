@@ -215,6 +215,142 @@ C\'ea 引理将偏微分方程的求解误差转化为了纯函数逼近论中�
 (2) 由 Cauchy 积分定理将积分围道平移至 $\operatorname{Im} z = -\operatorname{sgn}(k)(\rho-\delta)$，立得 $|\hat{u}_k| \le M e^{-(\rho-\delta)|k|}$，代入 Parseval 级数求几何级数和即得指数收敛。然而当解含间断或拐角奇性时，全局系数仅按低幂衰减并出现 Gibbs 振荡，此时应回归局部有限元或 DG。
 \end{proof}
 
+\subsection{混合有限元、LBB 稳定性与有限元外微积分（FEEC）}\label{subsec:ch9-mixed-feec}
+
+当偏微分方程包含不可压缩约束（如 Stokes 与 Navier--Stokes 流体方程中的 $\divv u = 0$）或将通量变量独立引入弱形式（如多孔介质 Darcy 流中的 $\sigma = -\kappa\grad u$）时，变分问题不再是正定极小化，而是定义在乘积空间 $V\times Q$ 上的不定\textbf{鞍点混合变分问题}（saddle-point mixed variational problem）：求 $(u, p)\in V\times Q$ 满足
+\begin{equation}\label{eq:ch9-saddle-mixed}
+  \begin{cases}
+    a(u, v) + b(v, p) = \langle f, v\rangle, & \forall v\in V, \\
+    b(u, q) = \langle g, q\rangle, & \forall q\in Q,
+  \end{cases}
+\end{equation}
+其中 $a: V\times V\to\R$ 与 $b: V\times Q\to\R$ 均为有界双线性形式（连续性常数分别记作 $M_a, M_b$）。典型算例包括：
+\begin{itemize}
+  \item \textbf{不可压缩 Stokes 方程}：$-\nu\Delta u + \grad p = f,\ \divv u = 0$，取速度空间 $V=[H_0^1(\Omega)]^d$、零均值压强空间 $Q=L_0^2(\Omega)$，$a(u,v)=\nu\int_\Omega \grad u:\grad v\,\dd x$，$b(v,q)=-\int_\Omega q\,\divv v\,\dd x$；
+  \item \textbf{混合 Poisson（Darcy 流）方程}：$\kappa^{-1}\sigma + \grad u = 0,\ \divv\sigma = f$，取 $V = H(\divv;\Omega)$、$Q = L^2(\Omega)$，$a(\sigma,\tau)=\int_\Omega \kappa^{-1}\sigma\cdot\tau\,\dd x$，$b(\tau,q)=-\int_\Omega q\,\divv\tau\,\dd x$。
+\end{itemize}
+对鞍点问题，仅仅选取协调子空间 $V_h\subset V,\ Q_h\subset Q$ 并不能自动保证离散稳定；速度与压强离散空间必须匹配满足著名的 LBB（Ladyzhenskaya--Babu\v{s}ka--Brezzi）相容性条件。
+
+\begin{theorem}[Brezzi 混合有限元稳定定理与 LBB（Inf-Sup）条件]\label{thm:ch9-brezzi-lbb}\idxtarget{idx:ch9-lbb-condition}
+设 $V_h\subset V,\ Q_h\subset Q$ 为有限维子空间，定义离散零散度核空间 $K_h \coloneqq \{v_h\in V_h : b(v_h, q_h) = 0,\ \forall q_h\in Q_h\}$。假定对一切网格尺寸 $h$，存在与 $h$ 无关的常数 $\alpha_0, \beta_0 > 0$ 使下列两条 \textbf{Brezzi 稳定条件}成立：
+\begin{enumerate}
+  \item \textbf{核上强制性}：$a(v_h, v_h) \ge \alpha_0 \|v_h\|_V^2$（$\forall v_h\in K_h$）；
+  \item \textbf{离散 LBB（Inf-Sup）条件}（Ladyzhenskaya--Babu\v{s}ka--Brezzi condition）：
+  \begin{equation}\label{eq:ch9-lbb}
+    \inf_{0\neq q_h\in Q_h} \sup_{0\neq v_h\in V_h}
+    \frac{b(v_h, q_h)}{\|v_h\|_V\,\|q_h\|_Q} \ge \beta_0 > 0.
+  \end{equation}
+\end{enumerate}
+则离散混合问题 \eqref{eq:ch9-saddle-mixed} 存在唯一解 $(u_h, p_h)\in V_h\times Q_h$，且存在仅依赖 $M_a, M_b, \alpha_0, \beta_0$ 的常数 $C$ 使准最优误差界成立：
+\begin{equation}\label{eq:ch9-brezzi-err}
+  \|u - u_h\|_V + \|p - p_h\|_Q
+  \le C\left(\inf_{v_h\in V_h}\|u - v_h\|_V + \inf_{q_h\in Q_h}\|p - q_h\|_Q\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+先证离散解的唯一性与稳定性：设 $f=0, g=0$。由第二式知 $u_h\in K_h$；在第一式取 $v_h = u_h$ 得 $a(u_h, u_h) = -b(u_h, p_h) = 0$，由核上强制性立即推出 $u_h = 0$。代回第一式得 $b(v_h, p_h) = 0$（$\forall v_h\in V_h$），再由 LBB 条件 \eqref{eq:ch9-lbb} 立知 $\beta_0 \|p_h\|_Q \le \sup_{v_h\neq 0}\frac{b(v_h,p_h)}{\|v_h\|_V} = 0$，故 $p_h = 0$。有限维方阵零空间平凡故解存在唯一。
+
+再证误差估计 \eqref{eq:ch9-brezzi-err}（以 $g=0$ 为例；一般 $g\neq 0$ 时 $u_h-\tilde{v}_h$ 仍落于 $K_h$ 中，证明完全相同）。记 $e_u = u - u_h,\ e_p = p - p_h$，由原方程与离散方程相减得 Galerkin 正交关系：
+\[
+  a(e_u, v_h) + b(v_h, e_p) = 0 \quad (\forall v_h\in V_h),
+  \qquad b(e_u, q_h) = 0 \quad (\forall q_h\in Q_h).
+\]
+对任意 $q_h\in Q_h$，结合 LBB 条件 \eqref{eq:ch9-lbb} 与第一式得
+\begin{align*}
+  \beta_0 \|p_h - q_h\|_Q
+  &\le \sup_{0\neq v_h\in V_h} \frac{b(v_h, p_h - q_h)}{\|v_h\|_V}
+   = \sup_{0\neq v_h\in V_h} \frac{b(v_h, p - q_h) + a(e_u, v_h)}{\|v_h\|_V} \\
+  &\le M_b \|p - q_h\|_Q + M_a \|e_u\|_V.
+\end{align*}
+由三角不等式得 $\|e_p\|_Q \le (1 + M_b/\beta_0)\|p - q_h\|_Q + (M_a/\beta_0)\|e_u\|_V$。另一方面，任取 $v_h\in V_h$，由 LBB 条件存在离散提升 $w_h\in V_h$ 满足 $b(w_h, q_h) = b(u - v_h, q_h)$（$\forall q_h\in Q_h$）且 $\|w_h\|_V \le \frac{M_b}{\beta_0}\|u - v_h\|_V$，于是 $\tilde{v}_h \coloneqq v_h + w_h \in K_h$ 满足 $\|u - \tilde{v}_h\|_V \le (1 + M_b/\beta_0)\|u - v_h\|_V$。在核上取测试函数 $u_h - \tilde{v}_h\in K_h$，利用 $b(u_h-\tilde{v}_h, p_h-q_h)=0$ 及核强制性得
+\[
+  \alpha_0 \|u_h - \tilde{v}_h\|_V^2
+  \le a(u_h - \tilde{v}_h, u_h - \tilde{v}_h)
+  = a(u - \tilde{v}_h, u_h - \tilde{v}_h) + b(u_h - \tilde{v}_h, p - q_h),
+\]
+消去 $\|u_h-\tilde{v}_h\|_V$ 并结合三角不等式立得 $\|e_u\|_V \le C_1(\|u - v_h\|_V + \|p - q_h\|_Q)$，代回压强界并取下确界即证 \eqref{eq:ch9-brezzi-err}。
+\end{proof}
+
+LBB 条件直接解释了有限元单元配对的成败与\textbf{体积锁死}（volumetric locking）现象：
+\begin{itemize}
+  \item 在 Stokes 方程中，若取同阶连续 $\mathbb{P}_1$--$\mathbb{P}_1$ 配对，压强空间过强导致存在非零棋盘格寄生压强模态满足 $b(v_h, q_h)=0$（$\beta_0=0$ 破坏 LBB）；若取 $\mathbb{P}_1$--$\mathbb{P}_0$（连续线性速度配分片常数压强），离散无散约束过多以致在典型网格上迫使 $K_h = \{0\}$，出现\textbf{体积锁死}（解退化为零）。经典 \textbf{Taylor--Hood 元（$\mathbb{P}_2$--$\mathbb{P}_1$）}将速度多项式提高一阶，严格满足一致 LBB 稳定并达最优 $O(h^2)$ 收敛；
+  \item 在混合 Poisson / Darcy 方程中，\textbf{Raviart--Thomas 元（$\mathrm{RT}_k$）}在每个单纯形 $K$ 上取 $\mathrm{RT}_k(K) \coloneqq [\mathbb{P}_k(K)]^d + x\,\mathbb{P}_k(K)$ 且仅强制跨单元面的法向分量 $\sigma\cdot n$ 连续，与间断压强 $\mathbb{P}_k^{\mathrm{disc}}$ 配对严格满足 LBB 条件，并在每个单元上精确保持局部质量守恒 $\int_K \divv\sigma_h\,\dd x = \int_K f\,\dd x$。
+\end{itemize}
+
+从更深层的几何拓扑视角看，Lagrange 节点元、N\'ed\'elec 边元、Raviart--Thomas 面元与分片常数元并非孤立发明，而是构成与卷四·第~5 章 de Rham 上同调及卷四·第~20 章离散外微积分（DEC）遥相呼应的完整代数链复形——这就是现代\textbf{有限元外微积分}（Finite Element Exterior Calculus，FEEC）。
+
+\begin{proposition}[有限元外微积分（FEEC）与交换离散 de Rham 子复形]\label{prop:ch9-feec-derham}\idxtarget{idx:ch9-feec}
+在三维有界 Lipschitz 区域 $\Omega\subset\R^3$ 上，微分算子 $\grad,\ \operatorname{curl},\ \divv$ 构成连续 $L^2$ \textbf{de Rham 复形}（首行），对应 $0,1,2,3$-次微分形式空间；FEEC 构造协调有限元子空间族 $V_h^0\subset H^1(\Omega)$、$V_h^1\subset H(\operatorname{curl};\Omega)$、$V_h^2\subset H(\divv;\Omega)$、$V_h^3\subset L^2(\Omega)$ 及有界交换投影算子 $\pi_h^k$，形成如下严格交换的子复形图：
+\[
+\begin{tikzcd}[column sep=2.0em, row sep=2.0em]
+  H^1(\Omega) \arrow[r, "\grad"] \arrow[d, "\pi_h^0"'] &
+  H(\operatorname{curl};\Omega) \arrow[r, "\operatorname{curl}"] \arrow[d, "\pi_h^1"'] &
+  H(\divv;\Omega) \arrow[r, "\divv"] \arrow[d, "\pi_h^2"'] &
+  L^2(\Omega) \arrow[d, "\pi_h^3"'] \\
+  V_h^0 \arrow[r, "\grad"] &
+  V_h^1 \arrow[r, "\operatorname{curl}"] &
+  V_h^2 \arrow[r, "\divv"] &
+  V_h^3
+\end{tikzcd}
+\]
+在四面体剖分上的最低阶典范实现为：$V_h^0 = \mathbb{P}_1$（Lagrange 节点元，$0$-形式）、$V_h^1 = \mathrm{ND}_0$（\textbf{N\'ed\'elec 切向连续边元}，$1$-形式）、$V_h^2 = \mathrm{RT}_0$（\textbf{Raviart--Thomas 法向连续面元}，$2$-形式）与 $V_h^3 = \mathbb{P}_0^{\mathrm{disc}}$（单元常数体积密度，$3$-形式）。该交换子复形结构自动蕴含：(1) 离散复形性质 $\Img(\grad|_{V_h^0})\subseteq\ker(\operatorname{curl}|_{V_h^1})$ 等，且其离散上同调精确复现区域的拓扑 Betti 数（卷四·第~20 章 DEC 的高阶有限元对应）；(2) 离散 Hodge--Laplace 混合问题与电磁 Maxwell 方程自动满足一致 LBB 稳定，从根本上杜绝标准节点元离散 Maxwell 特征值问题时出现的\textbf{伪特征模态}（spurious modes）。
+\end{proposition}
+
+\begin{proof}
+在单连通区域上，由于 $\pi_h^k$ 为满射且一致有界（$\|\pi_h^k\|\le C$）并与外微分交换（如 $\divv(\pi_h^2 \sigma) = \pi_h^3(\divv\sigma)$），对任意 $q_h\in V_h^3$，由连续满射性存在 $\sigma\in H(\divv;\Omega)$ 使 $\divv\sigma = q_h$ 且 $\|\sigma\|_{H(\divv)}\le C_0 \|q_h\|_{L^2}$。令 $\sigma_h \coloneqq \pi_h^2 \sigma \in V_h^2$，则交换性立得 $\divv\sigma_h = \pi_h^3(\divv\sigma) = \pi_h^3 q_h = q_h$ 且 $\|\sigma_h\|_{H(\divv)} \le C C_0 \|q_h\|_{L^2}$。此即 Fortin 算子构造：
+\[
+  \sup_{0\neq \tau_h\in V_h^2} \frac{(\divv\tau_h, q_h)_{L^2}}{\|\tau_h\|_{H(\divv)}}
+  \ge \frac{(\divv\sigma_h, q_h)_{L^2}}{\|\sigma_h\|_{H(\divv)}}
+  = \frac{\|q_h\|_{L^2}^2}{\|\sigma_h\|_{H(\divv)}}
+  \ge \frac{1}{C C_0}\|q_h\|_{L^2},
+\]
+直接证得与 $h$ 无关的一致 LBB 稳定性；同理 $V_h^0 \xrightarrow{\grad} V_h^1$ 的交换投影保证离散旋度零空间精确等于梯度像空间（无多余零模态污染非零 Maxwell 谐振频谱）。
+\end{proof}
+
+\subsection{模型降阶（MOR）、数值均匀化与界面偏微分方程方法}\label{subsec:ch9-mor-homog-interface}
+
+在工程实时仿真、多查询设计优化与多尺度复合材料计算中，即使单次精细网格有限元求解已达最优复杂度，面对数千次参数查询或微观尺度 $\varepsilon\ll h$ 仍代价高昂。以下三类现代 PDE 数值方法分别从低维解流形降阶、多尺度粗化与隐式界面追踪破除计算瓶颈。
+
+\begin{proposition}[模型降阶（MOR）：本征正交分解（POD）、约化基法（RBM）与 $n$-宽度]\label{prop:ch9-mor-pod-rbm}\idxtarget{idx:ch9-pod-rbm}
+考虑参数化强制椭圆变分问题：对参数 $\mu\in\cat{P}$，求 $u_h(\mu)\in V_h$（高保真自由度 $N_h\gg 1$）满足 $a(u_h(\mu), v_h; \mu) = \ell(v_h; \mu)$（$\forall v_h\in V_h$），解流形记作 $\mathcal{M}_h \coloneqq \{u_h(\mu) : \mu\in\cat{P}\}$。构造 $r$ 维约化子空间 $V_r = \operatorname{span}\{\psi_1,\dots,\psi_r\} \subset V_h$（$r\ll N_h$），在 $V_r$ 上执行 Galerkin 投影求 $u_r(\mu)\in V_r$（当 $a,\ell$ 具仿射参数分解 $a(\cdot,\cdot;\mu) = \sum_{q=1}^{Q_a}\Theta_q(\mu)a_q(\cdot,\cdot)$ 时，离线预装配 $r\times r$ 小矩阵，在线单次查询仅耗 $O(r^3)$ 运算，与 $N_h$ 完全无关）。
+\begin{enumerate}
+  \item \textbf{本征正交分解（POD）}：在采样参数 $\mu_1,\dots,\mu_M$ 下计算快照矩阵 $S = [U(\mu_1),\dots,U(\mu_M)]\in\R^{N_h\times M}$。在由对称正定权阵 $W = L^T L$ 诱导的能量内积下，对加权快照矩阵 $L S$ 作 SVD 得 $L S = \widetilde{U}\Sigma V^T$，取前 $r$ 列还原基底 $\Psi_r \coloneqq L^{-1}\widetilde{U}_{:,1:r}$。由第~2 章 Eckart--Young--Mirsky 定理，$V_r = \Range(\Psi_r)$ 是唯一极小化快照总投影误差的 $r$ 维子空间，精确误差为
+  \[
+    \min_{\dim V_r = r} \sum_{j=1}^{M} \bigl\|U(\mu_j) - \Pi_{V_r}^W U(\mu_j)\bigr\|_W^2
+    = \sum_{i > r} \sigma_i(L S)^2.
+  \]
+  \item \textbf{约化基法（RBM）与贪心后验认证}：利用离散残差对偶范数 $\|r_r(\cdot;\mu)\|_{V_h'}$ 与强制常数下界 $\alpha_{\mathrm{LB}}(\mu)\le\alpha(\mu)$，由 Lax--Milgram 稳定性立得严格且可在线 $O(r^2)$ 快速求值的后验误差认证界
+  \begin{equation}\label{eq:ch9-rbm-apost}
+    \|u_h(\mu) - u_r(\mu)\|_V
+    \le \Delta_r(\mu) \coloneqq \frac{\|r_r(\cdot;\mu)\|_{V_h'}}{\alpha_{\mathrm{LB}}(\mu)}.
+  \end{equation}
+  \textbf{贪心约化基算法}每步无需算全量高保真快照，仅在候选训练集上挑选 $\mu_{r+1} = \argmax_\mu \Delta_r(\mu)$ 求解一次高保真解并正交并入 $V_r$。
+  \item \textbf{与 Kolmogorov $n$-宽度的关联}：贪心 RBM 的最坏误差与第~5 章定理~\ref{thm:ch5-kolmogorov-nwidth} 定义的 Kolmogorov $n$-宽度 $d_r(\mathcal{M}_h; V)$ 同阶（若 $d_r\sim e^{-c r^\alpha}$ 则贪心误差亦指数衰减；而对流激波流形因 $d_r\gtrsim r^{-1/2}$ 导致线性 POD/RBM 维数居高不下）。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+对 (1)，记 $Y \coloneqq L S$ 与正交投影 $\widetilde{P}_r \coloneqq \widetilde{U}_{:,1:r}\widetilde{U}_{:,1:r}^T$，则对任意 $W$-正交基 $\Phi\in\R^{N_h\times r}$（$\Phi^T W\Phi=I_r$），令 $Q = L\Phi$（$Q^T Q = I_r$），有 $\sum_j \|U(\mu_j)-\Phi\Phi^T W U(\mu_j)\|_W^2 = \|(I - Q Q^T)Y\|_F^2 \ge \sum_{i>r}\sigma_i(Y)^2$，当且仅当 $Q = \widetilde{U}_{:,1:r}$ 时取等。对 (2)，定义残差泛函 $\langle r_r(\cdot;\mu), v_h\rangle \coloneqq \ell(v_h;\mu) - a(u_r(\mu), v_h;\mu) = a(u_h(\mu)-u_r(\mu), v_h;\mu)$。取 $v_h = u_h(\mu)-u_r(\mu)$ 并利用强制性得 $\alpha_{\mathrm{LB}}(\mu)\|u_h(\mu)-u_r(\mu)\|_V^2 \le \|r_r(\cdot;\mu)\|_{V_h'}\|u_h(\mu)-u_r(\mu)\|_V$，消去范数即证 \eqref{eq:ch9-rbm-apost}。
+\end{proof}
+
+\begin{definition}[数值均匀化与多尺度有限元（MsFEM）]\label{def:ch9-homogenization-msfem}\idxtarget{idx:ch9-numerical-homogenization}
+考虑含快速微观振荡系数的椭圆方程 $-\divv\bigl(A^\varepsilon(x)\grad u^\varepsilon\bigr) = f$（$u^\varepsilon|_{\partial\Omega}=0$），其中振荡尺度 $\varepsilon \ll h$，直接分辨微观结构需 $O(\varepsilon^{-d})$ 自由度。
+\begin{enumerate}
+  \item \textbf{周期均匀化}：若 $A^\varepsilon(x) = A(x/\varepsilon)$ 为周期 $Y=[0,1]^d$ 的一致椭圆对称张量，则当 $\varepsilon\to 0$ 时，$u^\varepsilon$ 在 $H_0^1(\Omega)$ 中弱收敛于宏观均匀化方程 $-\divv\bigl(A^{\mathrm{hom}}\grad u_0\bigr) = f$ 的解。常系数\textbf{有效张量}（homogenized tensor）由微观单胞问题决定：对每个坐标方向 $e_i$ 求解周期\textbf{单胞修正子}（cell corrector）$\chi_i\in H^1_{\mathrm{per}}(Y)$ 满足 $-\divv_y\bigl(A(y)(e_i + \grad_y\chi_i)\bigr) = 0$，则
+  \[
+    A^{\mathrm{hom}}_{ij}
+    = \frac{1}{|Y|}\int_Y \bigl(e_i + \grad_y\chi_i(y)\bigr)^T A(y)\bigl(e_j + \grad_y\chi_j(y)\bigr)\,\dd y.
+  \]
+  注意 $A^{\mathrm{hom}}$ 恒满足调和平均下界与算术平均上界，绝非简单空间平均 $\frac{1}{|Y|}\int_Y A(y)\,\dd y$。
+  \item \textbf{多尺度有限元（MsFEM）与局部正交分解（LOD）}：对无周期性或无尺度分离的非均匀多尺度介质，在粗网格（步长 $H\gg\varepsilon$）的每个粗单元 $K$ 上，MsFEM 将标准线性基 $\varphi_i$ 替换为满足局部微观方程 $-\divv(A^\varepsilon\grad\psi_i) = 0$（配过采样缓冲区以消除 $O(\varepsilon/H)$ 边界共振误差）的振荡多尺度基函数；进一步，\textbf{局部正交分解（LOD）}将细尺度修正局域化至粗节点周围 $O(H\log(1/H))$ 邻域片内，在无需任何周期假设下严格保证与 $\varepsilon$ 无关的粗网格 $O(H)$ 收敛阶。
+\end{enumerate}
+\end{definition}
+
+\begin{remark}[移动界面偏微分方程方法：水平集法与相场法]\label{rem:ch9-interface-pde}
+在多相流、晶体生长与拓扑优化中，自由移动界面 $\Gamma(t)$ 常发生合并、断裂等拓扑变化，采用固定欧拉网格的隐式界面追踪方法避免了复杂的网格重构：(1) \textbf{水平集法}（level set method）将界面隐式表示为符号距离函数 $\phi(x,t)$ 的零等值面 $\Gamma(t)=\{x:\phi(x,t)=0\}$（$|\grad\phi|=1$），在速度场 $v$ 驱动下求解 Hamilton--Jacobi 对流方程 $\phi_t + v\cdot\grad\phi = 0$（曲率驱动时法向速度正比于平均曲率 $\kappa = \divv(\grad\phi/|\grad\phi|)$），数值上以第~8 章高阶 WENO 迎风格式离散并定期重初始化 $\phi_\tau + \operatorname{sign}(\phi_0)(|\grad\phi|-1)=0$ 保持距离性质；(2) \textbf{相场法}（phase-field method）引入弥散厚度为 $\varepsilon>0$ 的序参量 $u\in[-1,1]$ 与 Ginzburg--Landau 自由能 $E_\varepsilon(u) = \int_\Omega \bigl(\frac{\varepsilon}{2}|\grad u|^2 + \frac{1}{\varepsilon}W(u)\bigr)\,\dd x$（双阱势 $W(u)=\frac{1}{4}(u^2-1)^2$）：其 $L^2$ 梯度流导出非守恒的 \textbf{Allen--Cahn 方程} $u_t = \varepsilon\Delta u - \frac{1}{\varepsilon}W'(u)$（$\varepsilon\to 0$ 时界面按平均曲率运动），而 $H^{-1}$ 梯度流导出严格质量守恒的四阶 \textbf{Cahn--Hilliard 方程} $u_t = \Delta\bigl(-\varepsilon\Delta u + \frac{1}{\varepsilon}W'(u)\bigr)$（刻画相分离与粗化），常以混合有限元拆分二阶系统并配合第~7 章的 IMEX / 指数积分器或能量稳定凸分裂格式求解。
+\end{remark}
+
 % ----------------------------------------------------------------------------
 \section{PDE 约束优化、反问题不适定性与正则化}\label{sec:ch9-inverse-regularization}
 % ----------------------------------------------------------------------------
@@ -265,6 +401,79 @@ C\'ea 引理将偏微分方程的求解误差转化为了纯函数逼近论中�
   = \frac{1}{2\sigma_\eta^2}\|F m - d\|_2^2 + \frac{1}{2\gamma^2}\|m\|_2^2 + \text{const}.
 \]
 两边同乘 $\sigma_\eta^2 > 0$，极小化 $-\log p(m\mid d)$（即极大化后验密度 $p(m\mid d)$ 求后验众数）完全等价于极小化 \eqref{eq:ch9-tikhonov} 并取 $\alpha = \sigma_\eta^2/\gamma^2$。进一步对二次型配方即得后验精度矩阵 $\Sigma_{\mathrm{post}}^{-1} = \sigma_\eta^{-2} F^T F + \gamma^{-2} I$。更一般地，若采用平滑先验 $m\sim\cat{N}(0, \gamma^2 C_{\mathrm{pr}})$（如 $C_{\mathrm{pr}}^{-1}$ 对应离散 Laplace 算子 $K$），则惩罚项自然变为 $H^1$ 能量范数 $\frac{\alpha}{2} m^T K m$。
+\end{proof}
+
+\subsection{Radon 变换层析反演与函数空间贝叶斯反问题}\label{subsec:ch9-radon-bayes-pcn}
+
+除抛物型扩散的指数级严重不适定反问题外，科学成像中的积分几何反问题（如 X 射线计算机断层扫描 CT）展示了温和代数不适定性的精确解析反演结构；而当未知参数本身是无穷维连续函数（如空间渗透率场）时，贝叶斯统计反演及其 MCMC 采样必须在无穷维函数空间上保持网格加密不变性。
+
+\begin{theorem}[Radon 变换、Fourier 切片定理与滤波反投影（FBP）]\label{thm:ch9-radon-fbp}\idxtarget{idx:ch9-radon-fbp}
+对二维速降光滑函数 $f\in\mathcal{S}(\R^2)$、投影角 $\theta\in[0,\pi)$（记单位法向 $\omega \coloneqq (\cos\theta,\sin\theta)^T$ 与切向 $\omega^\perp \coloneqq (-\sin\theta,\cos\theta)^T$）及有向截距 $s\in\R$，定义二维 \textbf{Radon 变换}（Radon transform）为沿直线的线积分：
+\begin{equation}\label{eq:ch9-radon}
+  (\mathcal{R} f)(\theta, s)
+  \coloneqq \int_{-\infty}^{\infty} f\bigl(s\omega + t\omega^\perp\bigr)\,\dd t.
+\end{equation}
+记一维径向 Fourier 变换 $\widehat{(\mathcal{R}f)}(\theta, \sigma) \coloneqq \int_\R (\mathcal{R}f)(\theta, s) e^{-\mathrm{i}\sigma s}\,\dd s$ 与二维 Fourier 变换 $\widehat{f}(\xi) \coloneqq \int_{\R^2} f(x) e^{-\mathrm{i}\xi\cdot x}\,\dd x$。则：
+\begin{enumerate}
+  \item \textbf{Fourier 切片定理}（Fourier slice theorem）：一维投影数据的频谱严格等于二维原像频谱沿极角 $\theta$ 径向切片上的取值：
+  \begin{equation}\label{eq:ch9-fourier-slice}
+    \widehat{(\mathcal{R} f)}(\theta, \sigma) = \widehat{f}(\sigma\omega),
+    \qquad \forall \theta\in[0,\pi),\ \sigma\in\R.
+  \end{equation}
+  \item \textbf{滤波反投影反演公式（FBP）}（filtered backprojection）：定义伴随\textbf{反投影算子} $(\mathcal{R}^* g)(x) \coloneqq \int_0^\pi g(\theta, x\cdot\omega)\,\dd\theta$，则精确反演由频域乘以\textbf{斜坡滤波器} $|\sigma|$ 后再反投影给出：
+  \begin{equation}\label{eq:ch9-fbp}
+    f(x)
+    = \frac{1}{4\pi^2}\int_0^\pi \int_{-\infty}^{\infty}
+      |\sigma|\,\widehat{(\mathcal{R}f)}(\theta, \sigma)\,e^{\mathrm{i}\sigma(x\cdot\omega)}\,\dd\sigma\,\dd\theta.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 将式 \eqref{eq:ch9-radon} 代入一维 Fourier 变换，并作正交坐标变换 $x = s\omega + t\omega^\perp$（Jacobian 行列式恒为 $1$，且 $x\cdot\omega = s$）：
+\[
+  \widehat{(\mathcal{R} f)}(\theta, \sigma)
+  = \int_\R \int_\R f(s\omega + t\omega^\perp)\,e^{-\mathrm{i}\sigma s}\,\dd t\,\dd s
+  = \int_{\R^2} f(x)\,e^{-\mathrm{i}(\sigma\omega)\cdot x}\,\dd x
+  = \widehat{f}(\sigma\omega).
+\]
+
+(2) 在二维 Fourier 逆变换 $f(x) = \frac{1}{4\pi^2}\int_{\R^2}\widehat{f}(\xi) e^{\mathrm{i}\xi\cdot x}\,\dd\xi$ 中，引入带符号极坐标 $\xi = \sigma\omega$（$\theta\in[0,\pi),\ \sigma\in(-\infty,\infty)$，面积元 $\dd\xi = |\sigma|\,\dd\sigma\,\dd\theta$），并将切片恒等式 \eqref{eq:ch9-fourier-slice} 代入即得 \eqref{eq:ch9-fbp}。由于斜坡因子 $|\sigma|$ 与反投影算子 $\mathcal{R}^*$ 的 $-\frac{1}{2}$ 阶平滑复合后，净效应仅使高频噪声按 $|\sigma|^{1/2}$ 阶温和放大（Radon 变换具有 $\frac{1}{2}$ 阶平滑性，属温和不适定问题），实际 CT 重建需对 $|\sigma|$ 施加带限加窗截断（如 Ram-Lak 或 Shepp--Logan 窗），或在稀疏角度采样下改用总变差（TV）迭代正则化求解。
+\end{proof}
+
+转向一般非线性 PDE 的贝叶斯不确定性量化反演：定理~\ref{thm:ch9-tikhonov-bayes} 在固定有限维 $\R^p$ 中写出了后验密度，但当离散网格加密（$p = N_h\to\infty$）时，无穷维空间中不再存在平移不变的 Lebesgue 测度，直接套用有限维随机游走 Metropolis 采样会出现接受率随网格加密迅速坍塌的维度退化。将后验严格建立在函数空间高斯先验测度之上，可导出离散无关的 MCMC 算法。
+
+\begin{proposition}[函数空间贝叶斯后验与离散无关 pCN 采样算法]\label{prop:ch9-funcspace-bayes-pcn}\idxtarget{idx:ch9-pcn-sampler}
+设未知参数场 $m$ 取值于可分 Hilbert 空间 $\cat{H}$，赋予紧迹类高斯先验测度 $\mu_0 = \cat{N}(0, \cat{C}_0)$（$\Tr(\cat{C}_0)<\infty$，如二维以上区域取 Mat\'ern 型分数阶逆椭圆协方差 $\cat{C}_0 = (\tau^2 I - \Delta)^{-\alpha},\ \alpha > d/2$ 保证样本几乎必然属于 $L^2(\Omega)$）。给定有限维含噪观测 $d = F(m) + \eta$（$\eta\sim\cat{N}(0, \Gamma)$），记数据失配势能 $\Phi(m; d) \coloneqq \frac{1}{2}\|\Gamma^{-1/2}(F(m)-d)\|_2^2$。则：
+\begin{enumerate}
+  \item \textbf{函数空间 Bayes 公式}：后验测度 $\mu^d$ 关于先验测度 $\mu_0$ 绝对连续，其 Radon--Nikodym 导数为
+  \begin{equation}\label{eq:ch9-bayes-rn}
+    \frac{\dd \mu^d}{\dd \mu_0}(m) = \frac{1}{Z}\,\exp\bigl(-\Phi(m; d)\bigr),
+    \qquad Z \coloneqq \int_{\cat{H}} \exp\bigl(-\Phi(m; d)\bigr)\,\mu_0(\dd m).
+  \end{equation}
+  \item \textbf{预条件 Crank--Nicolson（pCN）算法与网格无关接受率}：给定步长参数 $\beta\in(0,1]$，从当前状态 $m$ 出发生成自回归提案
+  \begin{equation}\label{eq:ch9-pcn-prop}
+    m' = \sqrt{1 - \beta^2}\,m + \beta\,\xi,
+    \qquad \xi \sim \cat{N}(0, \cat{C}_0),
+  \end{equation}
+  并以 Metropolis--Hastings 概率
+  \begin{equation}\label{eq:ch9-pcn-acc}
+    \alpha(m, m') = \min\!\Bigl(1,\ \exp\bigl(\Phi(m; d) - \Phi(m'; d)\bigr)\Bigr)
+  \end{equation}
+  接受 $m'$（否则保留 $m$）。则该 Markov 链严格满足关于后验测度 $\mu^d$ 的细致平衡条件，且在任意有限元加密离散（$N_h\to\infty$）下，固定 $\beta$ 的平均接受率与谱隙均保持与网格维数 $N_h$ 无关的严格正下界。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+记提案转移核为 $q(m, \dd m')$。首先验证联合测度 $\nu(\dd m, \dd m') \coloneqq \mu_0(\dd m)\,q(m, \dd m')$ 关于坐标交换 $(m, m')\mapsto (m', m)$ 对称（即 $q$ 关于高斯先验 $\mu_0$ 严格满足细致平衡）。因 $m\sim\cat{N}(0,\cat{C}_0)$ 与 $\xi\sim\cat{N}(0,\cat{C}_0)$ 相互独立，由式 \eqref{eq:ch9-pcn-prop}，$(m, m')$ 联合服从零均值高斯测度，其边缘协方差分别为 $\Cov(m) = \cat{C}_0$、$\Cov(m') = (1-\beta^2)\cat{C}_0 + \beta^2\cat{C}_0 = \cat{C}_0$，互协方差为 $\Cov(m, m') = \sqrt{1-\beta^2}\cat{C}_0 = \Cov(m', m)$。高斯测度由均值与协方差唯一决定，故 $\nu(\dd m, \dd m') = \nu(\dd m', \dd m)$ 精确成立。
+
+结合式 \eqref{eq:ch9-bayes-rn}，后验联合测度 $\eta(\dd m, \dd m') \coloneqq \mu^d(\dd m)\,q(m,\dd m')$ 与其转置 $\eta^\top(\dd m, \dd m') \coloneqq \mu^d(\dd m')\,q(m',\dd m)$ 相互绝对连续，且 Radon--Nikodym 比值为
+\[
+  \frac{\dd\eta^\top}{\dd\eta}(m, m')
+  = \frac{\exp(-\Phi(m'; d))\,\nu(\dd m', \dd m)}{\exp(-\Phi(m; d))\,\nu(\dd m, \dd m')}
+  = \exp\bigl(\Phi(m; d) - \Phi(m'; d)\bigr),
+\]
+其中无穷维先验项精确抵消。依据广义状态空间上的 Metropolis--Hastings 准则（第~16 章），接受率 \eqref{eq:ch9-pcn-acc} 精确保证关于 $\mu^d$ 的细致平衡；由于式 \eqref{eq:ch9-pcn-acc} 仅涉及有限维连续势能差 $\Phi(m;d)-\Phi(m';d)$，在离散加密极限 $N_h\to\infty$ 下无维数退化（反之，传统随机游走提案 $m' = m + \beta\xi$ 破坏了 $\Cov(m')=\cat{C}_0$，在无穷维极限下 $\eta^\top \perp \eta$ 相互奇异，迫使步长按 $\beta = O(N_h^{-1/2})\to 0$ 收缩）。
 \end{proof}
 
 % ----------------------------------------------------------------------------

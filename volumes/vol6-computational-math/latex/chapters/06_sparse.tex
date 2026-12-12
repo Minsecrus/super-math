@@ -109,6 +109,68 @@ $L^2(\R)$ 中的一列闭子空间 $\{V_j\}_{j\in\Z}$ 称为一个\term{多分�
 两阶消失矩将线性趋势完全消去，仅在跨周期边界或真实跃变处留下极少数大系数，这正是小波阈值去噪（Donoho--Johnstone 软阈值）能将高斯白噪声与光滑结构干净分离的根本机制。
 \end{example}
 
+\subsection{双正交小波、提升格式与框架理论}\label{subsec:ch6-biorth-frame}
+
+尽管 Daubechies 紧支正交小波兼具紧支性与高阶消失矩，但经典结果指出：除不连续的 Haar 小波外，不存在任何实值、紧支、正交且\emph{对称}（线性相位）的小波基。在图像编码（如 JPEG2000）与几何信号处理中，非对称滤波器会在边缘附近引入相位畸变。突破这一限制的两条经典推广路径是放宽单基正交性的\textbf{双正交小波}（及空间域\textbf{提升格式}）以及放宽线性无关性的\textbf{框架理论}。
+
+\begin{definition}[双正交小波与提升格式（Lifting Scheme）]\label{def:ch6-biorth-lifting}\idxtarget{idx:ch6-lifting-scheme}
+\begin{enumerate}
+  \item \textbf{双正交小波}（biorthogonal wavelets）：构造一对对偶多分辨分析 $\{V_j\},\{\widetilde{V}_j\}$ 与两套紧支滤波器——分析（分解）滤波器 $(\widetilde{h},\widetilde{g})$ 与合成（重构）滤波器 $(h,g)$，放弃自正交而仅要求跨基\textbf{双正交条件}：
+  \[
+    \langle \phi_{0,0},\, \widetilde{\phi}_{0,m}\rangle = \delta_{0m},
+    \qquad
+    \langle \psi_{j,k},\, \widetilde{\psi}_{j',k'}\rangle = \delta_{jj'}\delta_{kk'}
+  \]
+  （离散滤波器等价于 $\sum_k h_k \widetilde{h}_{k-2m}=\delta_{0m}$ 且 $g_k = (-1)^k\widetilde{h}_{1-k},\ \widetilde{g}_k=(-1)^k h_{1-k}$）。双正交性允许分析与合成小波独立分配消失矩与光滑度，并同时实现紧支性与精确对称（如双正交 CDF 5/3 与 9/7 样条小波）。
+  \item \textbf{提升格式}（lifting scheme）：直接于时域/空间域分三步原地构造任意有限长双正交小波分解：
+  \begin{itemize}
+    \item \textbf{分裂}（Split）：将信号按偶奇下标拆分为 $s_k^{(0)} = x_{2k}$ 与 $d_k^{(0)} = x_{2k+1}$；
+    \item \textbf{预测}（Predict，对偶提升）：用偶分量局部多项式预测奇分量并记录残差 $d_k \leftarrow d_k^{(0)} - P(s^{(0)})_k$，直接注入所需阶数的消失矩（例如线性预测 $d_k = x_{2k+1} - \frac{1}{2}(x_{2k}+x_{2k+2})$ 使任意线性斜坡细节归零）；
+    \item \textbf{更新}（Update，原始提升）：用细节修正偶分量 $s_k \leftarrow s_k^{(0)} + U(d)_k$ 以保持粗尺度均值等低阶矩（例如 $s_k = x_{2k} + \frac{1}{4}(d_{k-1}+d_k)$ 与上述预测组合恰为 CDF 5/3 双正交小波）。
+  \end{itemize}
+  精确逆变换只需按相反顺序反转加减号：$s^{(0)} \leftarrow s - U(d)$、$d^{(0)} \leftarrow d + P(s^{(0)})$ 再交错合并。提升格式不仅实现零额外内存原地计算与整数到整数的无损可逆变换，而且不依赖 Fourier 变换，可直接推广至有界区间、曲网格与图信号。
+\end{enumerate}
+\end{definition}
+
+另一条放松正交基约束的途径是允许表示原子集具有\textbf{冗余性}（overcompleteness）：放弃线性无关而保持能量等价，由此诞生 Hilbert 空间中的\textbf{框架理论}（frame theory），它统一了短时 Fourier 变换（Gabor 框架）、连续小波离散化与冗余字典抗噪重构。
+
+\begin{theorem}[框架算子、紧框架、典范对偶框架与冗余抗噪稳定性]\label{thm:ch6-frame-theory}\idxtarget{idx:ch6-frame-theory}
+设 $\cat{H}$ 为可分 Hilbert 空间。称可数族 $\{\varphi_i\}_{i\in I}\subset\cat{H}$ 是 $\cat{H}$ 的一个\textbf{框架}（frame），若存在\textbf{框架界} $0 < A \le B < \infty$ 使对一切 $f\in\cat{H}$ 成立
+\begin{equation}\label{eq:ch6-frame-def}
+  A\|f\|_{\cat{H}}^2 \le \sum_{i\in I} |\langle f, \varphi_i\rangle|^2 \le B\|f\|_{\cat{H}}^2.
+\end{equation}
+当 $A=B$ 时称为\textbf{$A$-紧框架}（$A$-tight frame）；当 $A=B=1$ 时称为 \textbf{Parseval 框架}。定义分析算子 $T:\cat{H}\to\ell^2(I)$ 为 $(Tf)_i \coloneqq \langle f, \varphi_i\rangle$，合成算子 $T^* c = \sum_{i\in I} c_i\varphi_i$，以及\textbf{框架算子}（frame operator）$S \coloneqq T^* T : \cat{H}\to\cat{H}$（即 $Sf = \sum_{i\in I}\langle f,\varphi_i\rangle\varphi_i$）。则：
+\begin{enumerate}
+  \item \textbf{可逆性与典范对偶框架}：$S$ 有界自伴严格正定，满足算子序 $A I \preceq S \preceq B I$ 且 $B^{-1} I \preceq S^{-1} \preceq A^{-1} I$。令\textbf{典范对偶框架}（canonical dual frame）为 $\widetilde{\varphi}_i \coloneqq S^{-1}\varphi_i$，则 $\{\widetilde{\varphi}_i\}$ 是框架界为 $B^{-1}, A^{-1}$ 的框架，且对所有 $f\in\cat{H}$ 精确成立无损重构公式
+  \[
+    f = \sum_{i\in I} \langle f, \varphi_i\rangle\,\widetilde{\varphi}_i
+      = \sum_{i\in I} \langle f, \widetilde{\varphi}_i\rangle\,\varphi_i.
+  \]
+  特别地，对 $A$-紧框架有 $S = A I$，无需算子求逆即得 $f = \frac{1}{A}\sum_{i\in I}\langle f,\varphi_i\rangle\varphi_i$。
+  \item \textbf{冗余抗噪稳定性}：在有限维空间 $\cat{H}=\R^d$ 中，设 $\{\varphi_i\}_{i=1}^N$（$N\ge d$）为 $N$ 个单位向量（$\|\varphi_i\|_2=1$）构成的 $A$-紧框架（此时冗余度必为 $A = N/d$）。若测量系数受独立同分布零均值白噪声污染：$y_i = \langle f,\varphi_i\rangle + \eta_i$（$\E[\eta_i\eta_j]=\sigma^2\delta_{ij}$），则典范线性重构 $\widehat{f} \coloneqq \frac{1}{A}T^* y = \frac{1}{A}\sum_{i=1}^N y_i \varphi_i$ 的均方误差满足
+  \begin{equation}\label{eq:ch6-frame-noise}
+    \E\bigl[\|\widehat{f} - f\|_2^2\bigr]
+    = \frac{d}{A}\,\sigma^2 = \frac{d^2}{N}\,\sigma^2,
+  \end{equation}
+  相较标准正交基（$N=d, A=1$，误差 $d\sigma^2$），噪声均方误差按冗余倍数 $A=N/d$ 成反比衰减。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 由 $\langle Sf, f\rangle = \langle T^* T f, f\rangle = \|Tf\|_{\ell^2}^2 = \sum_{i\in I}|\langle f,\varphi_i\rangle|^2$，式 \eqref{eq:ch6-frame-def} 等价于 $A I \preceq S \preceq B I$。故自伴算子 $S$ 的谱落于 $[A,B]\subset(0,\infty)$，从而 $S$ 可逆且 $B^{-1}I \preceq S^{-1}\preceq A^{-1}I$。由 $f = S^{-1}Sf = \sum_i \langle f,\varphi_i\rangle S^{-1}\varphi_i = \sum_i \langle f,\varphi_i\rangle\widetilde{\varphi}_i$ 及 $f = S(S^{-1}f) = \sum_i \langle S^{-1}f,\varphi_i\rangle\varphi_i = \sum_i \langle f,\widetilde{\varphi}_i\rangle\varphi_i$（利用 $S^{-1}$ 自伴性）即证双重构公式。同时 $\sum_i |\langle f,\widetilde{\varphi}_i\rangle|^2 = \|T S^{-1} f\|_{\ell^2}^2 = \langle S^{-1}f, f\rangle \in [B^{-1}\|f\|^2, A^{-1}\|f\|^2]$。
+
+(2) 在 $\R^d$ 中，$S = \sum_{i=1}^N \varphi_i \varphi_i^T = A I_d$，两边取迹得 $A d = \Tr(S) = \sum_{i=1}^N \|\varphi_i\|_2^2 = N$，故 $A = N/d$。由于 $\frac{1}{A} T^* T f = f$，重构误差仅来自噪声投影：$\widehat{f} - f = \frac{1}{A} T^* \eta$。利用迹循环性质与 $\E[\eta\eta^T] = \sigma^2 I_N$：
+\[
+  \E\bigl[\|\widehat{f} - f\|_2^2\bigr]
+  = \frac{1}{A^2}\E\bigl[\eta^T T T^* \eta\bigr]
+  = \frac{\sigma^2}{A^2}\Tr(T T^*)
+  = \frac{\sigma^2}{A^2}\Tr(T^* T)
+  = \frac{\sigma^2}{A^2}(A d)
+  = \frac{d}{A}\sigma^2.
+\]
+代入 $A = N/d$ 即证 \eqref{eq:ch6-frame-noise}。这源于噪声落于 $\Range(T)^\perp$（维数 $N-d$）中的分量被合成算子 $T^*$ 自动正交滤除，同时冗余表示对部分系数丢包（erasure）亦具备天然容错能力。
+\end{proof}
+
 % ----------------------------------------------------------------------------
 \section{再生核 Hilbert 空间、表示定理与 Barron 空间}\label{sec:ch6-rkhs-barron}
 % ----------------------------------------------------------------------------
@@ -261,6 +323,23 @@ $L^2(\R)$ 中的一列闭子空间 $\{V_j\}_{j\in\Z}$ 称为一个\term{多分�
 \end{proof}
 
 当采样点 $t_j\in[0,1)$ 非均匀分布时，直接计算非均匀 DFT 仍需 $O(NM)$；\term{非均匀快速 Fourier 变换（NUFFT）}通过三步将其降回 $O(N\log N + M)$：(i) 选取在时频域同时指数衰减的局部核窗 $\psi$（如截断高斯窗或 Kaiser--Bessel 窗），将每个非均匀样本卷积涂抹（spreading）至过采样率为 $\sigma\approx 2$ 的均匀密网格的近邻点上；(ii) 在该过采样均匀网格上执行标准 FFT；(iii) 在频域逐点除以窗函数的精确 Fourier 变换 $\widehat{\psi}_k$（去窗校正）。
+
+\begin{remark}[NUFFT 的 Kaiser--Bessel 窗与定量涂抹误差界]\label{rem:ch6-nufft-kb}
+在 NUFFT 工程实现中，\textbf{Kaiser--Bessel 窗函数}因逼近时频能量最集中的扁长椭球波函数而成为精度最高的标准窗。在尺寸为 $M_{\mathrm{os}} = \sigma N$（过采样率 $\sigma > 1$，常取 $\sigma=2$）的过采样均匀网格上，取跨度为 $W$ 个网格点（物理半宽 $a = \frac{W}{2\sigma N}$）的 Kaiser--Bessel 窗及其解析 Fourier 变换：
+\[
+  \psi_{\mathrm{KB}}(x)
+  = \frac{I_0\!\left(\beta\sqrt{1 - (x/a)^2}\right)}{I_0(\beta)}\,\mathbf{1}_{|x|\le a},
+  \qquad
+  \widehat{\psi}_{\mathrm{KB}}(\omega)
+  = \frac{2a\,\sinh\sqrt{\beta^2 - (a\omega)^2}}{I_0(\beta)\sqrt{\beta^2 - (a\omega)^2}},
+\]
+其中 $I_0$ 为零阶修正第一类 Bessel 函数。令形状参数匹配最近混叠频带边缘 $\beta \coloneqq \pi W\bigl(1 - \frac{1}{2\sigma}\bigr)$，则通带最高角频率 $|\omega|\le \pi N$ 处的混叠相对误差呈指数衰减：
+\[
+  \varepsilon_{\mathrm{KB}}
+  = O\!\left(\exp\!\left(-\pi W\sqrt{1 - \frac{1}{\sigma}}\right)\right).
+\]
+因此欲达到相对容差 $\varepsilon$，每个非均匀点只需涂抹 $W = O\bigl(\log(1/\varepsilon)\bigr)$ 个邻点（当 $\sigma=2$ 时指数率约 $e^{-2.22 W}$，取 $W=16$ 即可稳定达到双精度 $10^{-15}$），整趟 NUFFT 总算术代价严格为 $O\bigl(\sigma N\log(\sigma N) + M\log(1/\varepsilon)\bigr)$。
+\end{remark}
 
 接下来进入欠定线性测量问题：若目标信号本身或其正交基变换系数是稀疏的，如何从远少于维数 $n$ 的 $m$ 次线性测量中实现精确重构？
 

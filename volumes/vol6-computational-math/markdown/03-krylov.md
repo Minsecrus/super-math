@@ -202,7 +202,97 @@ $$
   \le \kappa_2(W)\,\min_{p\in\mathcal{P}_k^1}\max_{\lambda\in\Lambda(A)}|p(\lambda)|\,\|r_0\|_2.
 $$ $\blacksquare$
 
-#### 例 3.6（两个典型反例：非对称系统误用 CG 与重启 GMRES(1) 永久停滞）
+当矩阵既对称又不定（如有限元鞍点系统、约束优化 KKT 矩阵），或问题为大规模稀疏超定最小二乘 $\min_x\|Ax-b\|_2$ 时，标准 CG 不再适用，而完整 GMRES 需 $O(kn)$ 存储；借助对称 Lanczos 与 Golub–Kahan 双对角化，可在保持最优投影性质的同时重获常数内存的短递推算法。
+
+> [!IMPORTANT] 定理 3.6（对称不定最小残差法（MINRES）与稀疏最小二乘 LSQR 算法）
+> 1. **MINRES（最小残差法）**：设 $A\in{\mathbb{R}}^{n\times n}$ 对称（允许不定），初残差 $r_0 = b - A x_0 \neq 0$，$\beta_1 \coloneqq \|r_0\|_2$，$v_1 \coloneqq r_0/\beta_1$。由三项 Lanczos 递推生成列标准正交基 $V_{k+1}$ 与 $(k+1)\times k$ 对称三对角扩充阵 $\overline{T}_k$，满足 $A V_k = V_{k+1} \overline{T}_k$。在 $x_0 + \mathcal{K}_k(A,r_0)$ 内极小化欧氏残差 $\|b - A x\|_2$ 等价于
+>
+> $$
+> y_k = \operatorname*{arg\,min}_{y\in{\mathbb{R}}^k} \bigl\|\beta_1 e_1 - \overline{T}_k y\bigr\|_2,
+>     \qquad x_k = x_0 + V_k y_k.
+> $$
+>
+>   用逐列 Givens 旋转对 $\overline{T}_k$ 作增量 QR 分解，所得上三角阵 $\overline{R}_k$ 仅有主对角线与两条超对角线非零（带宽为 $3$），因此可定义辅助方向 $W_k \coloneqq V_k R_k^{-1}$ 按三项短递推实时更新 $x_k$，内存严格为 $O(n)$，单步仅需一次 $Av$ 运算；且残差满足单调递减界 $\|r_k\|_2 \le \|r_0\|_2 \min_{p\in\mathcal{P}_k^1}\max_{\lambda\in\Lambda(A)}|p(\lambda)|$。
+> 2. **LSQR（基于 Golub–Kahan 双对角化的稀疏最小二乘）**：对大型稀疏最小二乘 $\min_{x\in{\mathbb{R}}^n}\|Ax-b\|_2$（$A\in{\mathbb{R}}^{m\times n}$，$b\neq 0$），置 $\beta_1 u_1 = b$、$\alpha_1 v_1 = A^T u_1$（满足 $\|u_1\|_2 = \|v_1\|_2 = 1$），对 $j=1,\dots,k$ 执行 **Golub–Kahan 双对角化**（Golub–Kahan bidiagonalization）：
+>
+> $$
+> \beta_{j+1} u_{j+1} = A v_j - \alpha_j u_j,
+>     \qquad
+>     \alpha_{j+1} v_{j+1} = A^T u_{j+1} - \beta_{j+1} v_j, \tag{3.6}
+> $$
+>
+>   其中 $\beta_{j+1},\alpha_{j+1}\ge 0$ 使 $\|u_{j+1}\|_2 = \|v_{j+1}\|_2 = 1$。记 $U_{k+1}=[u_1,\dots,u_{k+1}]$、$V_k=[v_1,\dots,v_k]$ 与 $(k+1)\times k$ 下双对角阵 $B_k$（对角元 $\alpha_1,\dots,\alpha_k$，次对角元 $\beta_2,\dots,\beta_{k+1}$），则精确成立
+>
+> $$
+> A V_k = U_{k+1} B_k,
+>     \qquad
+>     A^T U_{k+1} = V_k B_k^T + \alpha_{k+1} v_{k+1} e_{k+1}^T. \tag{3.7}
+> $$
+>
+>   令 $x_k = V_k y_k \in \mathcal{K}_k(A^T A, A^T b)$，其中 $y_k \coloneqq \operatorname*{arg\,min}_{y\in{\mathbb{R}}^k}\|B_k y - \beta_1 e_1\|_2$，则 $x_k$ 严格极小化 $x\in\mathcal{K}_k(A^T A, A^T b)$ 上的残差范数 $\|Ax-b\|_2$，且通过对 $B_k$ 施加增量 Givens 旋转可用两项短递推在 $O(m+n)$ 内存内更新 $x_k$。在精确算术下 LSQR 与正规方程共轭梯度法（CGNR）产生相同迭代列（误差收敛率由 $\sqrt{\kappa_2(A^T A)} = \kappa_2(A)$ 控制），但在有限精度下完全避免显式构造 $A^T A$ 所致的条件数平方退化。
+
+**证明.** (1) 因 $A$ 对称，Arnoldi 关系退化为 $A V_k = V_{k+1}\overline{T}_k$。仿照命题 3.5，对 $x = x_0 + V_k y$ 有 $\|b-Ax\|_2 = \|V_{k+1}(\beta_1 e_1 - \overline{T}_k y)\|_2 = \|\beta_1 e_1 - \overline{T}_k y\|_2$。由于 $\overline{T}_k$ 只有第一副对角线非零，第 $j$ 步仅需一个平面 Givens 旋转消去 $(j+1,j)$ 元，最多影响第 $j, j+1$ 行的非零列 $j, j+1, j+2$，故上三角阵 $R_k$ 仅含对角与上两条超对角线；令 $W_k = V_k R_k^{-1}$ 满足 $W_k R_k = V_k$，比较第 $k$ 列即得 $w_k = \frac{1}{r_{kk}}(v_k - r_{k-1,k} w_{k-1} - r_{k-2,k} w_{k-2})$，再由 $x_k = x_0 + W_k (R_k y_k)$ 仅需累加末项即可更新 $x_k$，无需存储完整历史基 $V_k$。
+
+(2) 对递推 (3.6) 用数学归纳法易验证 $U_{k+1}^T U_{k+1} = I_{k+1}$ 与 $V_k^T V_k = I_k$（以 $j=1$ 为例：$u_1^T(A v_1 - \alpha_1 u_1) = (A^T u_1)^T v_1 - \alpha_1 = \alpha_1 v_1^T v_1 - \alpha_1 = 0$，一般步由三项正交归纳类似可得），并由 $v_1 \propto A^T b$ 与交替乘 $A, A^T$ 知 $\operatorname{range}(V_k) = \mathcal{K}_k(A^T A, A^T b)$。将递推 (3.6) 写成矩阵形式立得 (3.7)。于是对任意 $x = V_k y \in \mathcal{K}_k(A^T A, A^T b)$，结合 $b = \beta_1 U_{k+1} e_1$ 与 $U_{k+1}$ 列正交性得
+
+$$
+\|A x - b\|_2
+  = \|A V_k y - \beta_1 U_{k+1} e_1\|_2
+  = \|U_{k+1}(B_k y - \beta_1 e_1)\|_2
+  = \|B_k y - \beta_1 e_1\|_2.
+$$
+
+由于 $B_k$ 为双对角阵，施加相邻行 Givens 旋转即化为上双对角阵 $R_k$，从而 $W_k = V_k R_k^{-1}$ 满足二项短递推，在 $O(m+n)$ 空间完成全部更新。同时 $x_k$ 极小化 $\|Ax-b\|_2^2 = \|x-x^*\|_{A^T A}^2 + \|r^*\|_2^2$，故在精确算术下与在 $A^T A x = A^T b$ 上运行 CG（CGNR）等价，但全程仅直接调用 $Av$ 与 $A^T u$，结合第 4 章的草图预条件 $A R_s^{-1}$ 可在 $O(\log(1/u))$ 步内达双精度解。 $\blacksquare$
+
+### 3.1.1 大型稀疏特征值求解与 Krylov 矩阵函数作用 $f(A)v$
+
+Krylov 子空间不仅能求解线性方程，还构成了大规模稀疏特征值计算（仅求少数极端或内部特征对）以及矩阵函数作用于向量 $f(A)v$（如第 7 章指数积分器中的 $e^{\Delta t A}v$ 与 $\varphi_1(\Delta t A)v$）的核心引擎。
+
+> [!NOTE] 定义 3.7（隐式重启 Arnoldi（IRAM）与预条件块特征值求解器 LOBPCG）
+> 1. **隐式重启 Arnoldi 方法**（IRAM，Implicitly Restarted Arnoldi Method）：欲求大型非对称稀疏矩阵 $A\in{\mathbb{R}}^{n\times n}$ 的 $k$ 个目标特征对，固定最大子空间维数 $m = k + p$。构造 $m$ 步 Arnoldi 分解 $A V_m = V_m H_m + f_m e_m^T$ 后，将 $H_m$ 的 $p$ 个*非目标* Ritz 值 $\mu_1,\dots,\mu_p$ 作为位移，对 $H_m$ 连续执行 $p$ 步隐式位移 QR 步骤：$H_m - \mu_j I = Q_j R_j,\ H_m \leftarrow Q_j^T H_m Q_j$，记总正交阵 $Q = Q_1\cdots Q_p$。令截断基 $V_k^+ \coloneqq (V_m Q)_{:,1:k}$、$H_k^+ \coloneqq (Q^T H_m Q)_{1:k,1:k}$，可证 $V_k^+$ 仍严格满足长度 $k$ 的 Arnoldi 关系，且其首列恰好等于经过多项式滤波 $\psi(A) v_1 = \prod_{j=1}^p (A-\mu_j I) v_1$ 后的归一化向量，随后从第 $k$ 步继续扩充至 $m$ 步迭代，以 $O(mn)$ 固定内存高效收敛。
+> 2. **局部最优块预条件共轭梯度法**（LOBPCG，Locally Optimal Block Preconditioned Conjugate Gradient）：针对大型对称正定广义特征值问题 $Ax = \lambda B x$ 的前 $k$ 个最小特征对，若已有对称正定预条件子 $M\approx A$（如多重网格或 $\mathrm{IC}(0)$），第 $i$ 步由当前特征向量近似块 $X^{(i)}\in{\mathbb{R}}^{n\times k}$、预条件残差块 $W^{(i)} \coloneqq M^{-1}\bigl(A X^{(i)} - B X^{(i)}\Theta^{(i)}\bigr)$ 与上一步搜索方向块 $P^{(i)}$ 构成 $3k$ 维子空间 $\mathcal{S}^{(i)} \coloneqq \operatorname{span}\{X^{(i)}, W^{(i)}, P^{(i)}\}$，通过在其上求解 $3k\times 3k$ 稠密广义特征值问题提取 Rayleigh–Ritz 极小块作为 $X^{(i+1)}$ 并更新 $P^{(i+1)}$。LOBPCG 避免了 Lanczos 中无法直接嵌入变分预条件子的局限，在大规模椭圆谱问题与量子化学计算中应用广泛。
+
+> [!IMPORTANT] 命题 3.8（Krylov 子空间逼近矩阵函数作用 $f(A)v$ 的多项式精确性）
+> 设 $A\in{\mathbb{C}}^{n\times n}$，$v\in{\mathbb{C}}^n\setminus\{0\}$，$\beta \coloneqq \|v\|_2$。执行 $k$ 步 Arnoldi 过程得 $A V_k = V_k H_k + h_{k+1,k} v_{k+1} e_k^T$（$v_1 = v/\beta$），定义 **Krylov 矩阵函数逼近**（Krylov approximation of $f(A)v$）为
+>
+> $$
+> f_k \coloneqq \beta\, V_k\, f(H_k)\, e_1, \tag{3.8}
+> $$
+>
+> 其中 $k\times k$ 稠密小矩阵函数 $f(H_k)$ 由第 2 章的缩放-平方 Padé 或 Schur–Parlett 算法求得。则：
+>
+> 1. **多项式精确性**：对任意次数不超过 $k-1$ 的多项式 $p$，严格成立 $p(A)v = \beta V_k p(H_k) e_1$。
+> 2. **对称情形最佳多项式误差界**：若 $A$ 为 Hermitian 矩阵（此时 $H_k = T_k$ 为实对称三对角阵）且谱 $\Lambda(A)\subseteq [a,b]$，$f$ 在 $[a,b]$ 上连续，则逼近误差满足
+>
+> $$
+> \bigl\|f(A)v - \beta V_k f(T_k) e_1\bigr\|_2
+>     \le 2\,\|v\|_2\,\min_{\deg p \le k-1}\,\max_{\lambda\in[a,b]} |f(\lambda) - p(\lambda)|. \tag{3.9}
+> $$
+
+**证明.** (1) 对幂次 $j=0,1,\dots,k-1$ 归纳证明 $A^j v_1 = V_k H_k^j e_1$。当 $j=0$ 时 $v_1 = V_k e_1$ 平凡成立。设对某 $j\le k-2$ 成立；因 $H_k$ 为上 Hessenberg 矩阵，$H_k^j e_1$ 仅在前 $j+1 \le k-1$ 个分量上非零，故其末分量满足 $e_k^T (H_k^j e_1) = 0$。于是
+
+$$
+A^{j+1} v_1 = A V_k H_k^j e_1
+  = \bigl(V_k H_k + h_{k+1,k} v_{k+1} e_k^T\bigr) H_k^j e_1
+  = V_k H_k^{j+1} e_1.
+$$
+
+对线性组合求和并乘以 $\beta$ 即得 $p(A)v = \beta V_k p(H_k) e_1$（$\forall \deg p\le k-1$）。
+
+(2) 因 $T_k = V_k^* A V_k$ 为 Hermitian 压缩，由 Rayleigh 商夹逼性质可知 $\Lambda(T_k)\subseteq [\lambda_{\min}(A),\lambda_{\max}(A)]\subseteq[a,b]$。对任意 $\deg p\le k-1$，结合 (1) 的多项式精确性及 $V_k$ 列酉性得
+
+$$
+\begin{aligned}
+\bigl\|f(A)v - \beta V_k f(T_k) e_1\bigr\|_2
+  &= \bigl\|(f(A)-p(A))v - \beta V_k (f(T_k)-p(T_k)) e_1\bigr\|_2 \\
+  &\le \|f(A)-p(A)\|_2 \|v\|_2 + \|f(T_k)-p(T_k)\|_2 \|v\|_2 \\
+  &\le 2\,\|v\|_2\,\max_{\lambda\in[a,b]} |f(\lambda)-p(\lambda)|.
+\end{aligned}
+$$
+
+对所有 $\deg p\le k-1$ 取下确界即证式 (3.9)。特别地，对于 $f(\lambda)=e^{\tau\lambda}$ 等整函数，误差随步数 $k$ 超指数衰减，使大型刚性系统的时间步进无需显式形成 $e^{\tau A}$。 $\blacksquare$
+
+#### 例 3.9（两个典型反例：非对称系统误用 CG 与重启 GMRES(1) 永久停滞）
 
 1. **非对称/不定系统误用 CG**：若对反对称正交矩阵 $J = \begin{pmatrix}0 & -1 \\ 1 & 0\end{pmatrix}$（或对称不定阵 $A=\operatorname{diag}(1,-1)$ 取 $r_0=(1,1)^T$）套用 CG，第一步即出现 $p_0^T A p_0 = 0$，步长 $\alpha_0 = \frac{r_0^T r_0}{p_0^T A p_0}$ 因分母为零而中断。即使对一般非对称正实阵（如强对流扩散离散矩阵），由于 $A\neq A^T$，式 (3.1)–(3.2) 推导中关键的 $p_j^T A p_k = p_k^T A p_j$ 失效，导致残差正交性丧失、误差振荡甚至发散，此时必须改用 GMRES 或 BiCGSTAB。
 2. **重启 GMRES(1) 停滞**：在 $Jx = b$（$b=(1,0)^T,\ x_0=0$）上，矩阵条件数为最优值 $\kappa_2(J)=1$，但 $J$ 将任意非零向量旋转 $90^\circ$，故 $r_0^T (J r_0) = 0$。GMRES(1) 仅能搜索 $x_1 = \alpha r_0$，残差平方 $\|r_0 - \alpha J r_0\|_2^2 = (1+\alpha^2)\|r_0\|_2^2$ 唯一极小点为 $\alpha = 0$。重启后迭代点保持不变，GMRES(1) 在精确算术下永久停滞于 $\|r_k\|_2 = 1$；而保留两步的 GMRES(2) 利用 $J^2 = -I$ 构造 $p(t) = 1 + t^2$，在 $2$ 步内精确求得 $x_* = (0,-1)^T$。
@@ -214,7 +304,7 @@ $$ $\blacksquare$
 
 对于二维网格宽为 $h$ 的 Poisson 方程（未知量数 $N\sim h^{-2}$），条件数按 $\kappa_2(A) = O(h^{-2}) = O(N)$ 增长，纯 CG 的步数随之按 $O(\sqrt{\kappa}) = O(h^{-1}) = O(N^{1/2})$ 膨胀。要使求解步数摆脱网格尺寸 $h$ 的束缚，必须构造高质量的预条件子或采用多尺度分层迭代。
 
-> [!NOTE] 定义 3.7（预条件共轭梯度（PCG）、不完全 Cholesky 与 Schwarz 区域分解）
+> [!NOTE] 定义 3.10（预条件共轭梯度（PCG）、不完全 Cholesky 与 Schwarz 区域分解）
 > 设 $A\in{\mathbb{R}}^{n\times n}$ 对称正定。
 >
 > 1. **预条件与 PCG**：选取易于求逆（即解 $Mz = r$ 代价为 $O(n)$）的对称正定**预条件子** $M\approx A$。将原方程等价改写为对称正定系统 $(M^{-1/2} A M^{-1/2})(M^{1/2} x) = M^{-1/2} b$，代入 CG 算法并消去显式平方根 $M^{1/2}$，即得 **PCG 迭代**：仅把标准 CG 中的 $r_k^T r_k$ 替换为 $r_k^T z_k$（其中 $z_k = M^{-1}r_k$），方向更新为 $p_{k+1} = z_{k+1} + \beta_k p_k$。其收敛速率由 $\kappa_2(M^{-1}A)$ 决定。
@@ -223,14 +313,14 @@ $$ $\blacksquare$
 
 两层 Schwarz 中的全局粗网格提示了一个更一般的思想：既然迭代松弛（光滑子）善于衰减局部高频振荡，而粗网格能低成本捕获全局低频平滑模态，那么将两者在全套网格层次上递归组合，便得到计算复杂度最优（$O(N)$）的多重网格方法。
 
-> [!NOTE] 定义 3.8（多重网格 V-Cycle 与代数多重网格（AMG））
+> [!NOTE] 定义 3.11（多重网格 V-Cycle 与代数多重网格（AMG））
 > 设细层系统 $A u = f$（$A\in{\mathbb{R}}^{n\times n}$ SPD）。一个**二网格方法**由三个组件定义：(i) 收敛线性**光滑子** $R$（如加权 Jacobi $R = \omega D^{-1}$ 或对称 Gauss–Seidel），执行单步松弛 $u \leftarrow u + R(f - A u)$；(ii) 满列秩**延拓（插值）矩阵** $P\in{\mathbb{R}}^{n\times n_c}$（$n_c < n$），定义**粗空间** $V_c \coloneqq \operatorname{range}(P)$ 与限制算子 $P^T$；(iii) **Galerkin 粗层算子** $A_c \coloneqq P^T A P\in{\mathbb{R}}^{n_c\times n_c}$。一次对称二网格循环依次执行：前光滑 $\to$ 残差限制 $r_c = P^T(f-Au)$ $\to$ 粗层求解 $A_c e_c = r_c$ 并校正 $u \leftarrow u + P e_c$ $\to$ 后光滑。
 >
 > 将粗层求解递归替换为下一级更粗网格的同类操作，直至最粗层直接求解，即形成 **V-Cycle 多重网格**。在 $d$ 维网格上粗层未知量按 $2^{-d}$ 几何衰减，单次 V-Cycle 总工作量为单层光滑代价的 $\sum_{\ell=0}^L 2^{-d\ell} < \frac{1}{1-2^{-d}}$ 倍（二维下不到 $\frac{4}{3}$ 倍），严格为 $O(N)$。若问题定义在非结构网格或强各向异性介质上，**代数多重网格（AMG）**抛弃几何网格，直接依据矩阵元大小判定强耦合关系 $|A_{ij}| \ge \theta \max_{k\neq i}|A_{ik}|$，自动划分粗/细节点（C/F 分裂）或构造光滑聚合块，并按近零空间平滑模态（如常向量）组装代数插值算子 $P$。
 
 先通过离散 Fourier 模态分析定量阐明光滑子衰减高频误差而保留低频误差的机制。
 
-> [!IMPORTANT] 命题 3.9（加权 Jacobi 的局部 Fourier 光滑性质）
+> [!IMPORTANT] 命题 3.12（加权 Jacobi 的局部 Fourier 光滑性质）
 > 考虑一维 $n$ 点 Dirichlet Poisson 矩阵 $T_n = \mathrm{tridiag}(-1,2,-1)$ 及其正交正弦特征基 $u_j^{(k)} = \sin(j\theta_k)$（$\theta_k = \frac{k\pi}{n+1},\ k=1,\dots,n$）。加权 Jacobi 误差传播算子 $S_\omega \coloneqq I - \omega D^{-1} T_n$（$D = 2I$）以 $u^{(k)}$ 为特征向量，其频率放大因子为
 >
 > $$
@@ -249,13 +339,13 @@ $$
 
 结合高频光滑与粗空间投影，下面的定理给出一个适用于几何与代数多重网格的*精确*二网格收敛恒等式。
 
-> [!IMPORTANT] 定理 3.10（二网格光滑与粗网修正的精确收缩恒等式）
+> [!IMPORTANT] 定理 3.13（二网格光滑与粗网修正的精确收缩恒等式）
 > 设 $A\in{\mathbb{R}}^{n\times n}$ 对称正定，光滑子 $R\in{\mathbb{R}}^{n\times n}$ 满足其对称化算子 $\bar{R} \coloneqq R + R^T - R^T A R$ 对称正定（等价于 $\|I - R A\|_A < 1$）。记粗空间 $V_c = \operatorname{range}(P)$ 上的 $A$-正交投影算子为 $\Pi_c \coloneqq P(P^T A P)^{-1} P^T A$。则“先精确粗网校正、后执行一步光滑”的二网格误差传播算子 $E_{\mathrm{TG}} \coloneqq (I - R A)(I - \Pi_c)$ 的精确能量收缩率为
 >
 > $$
 > \|E_{\mathrm{TG}}\|_A^2 = 1 - \frac{1}{K(V_c)},
 >   \qquad
->   K(V_c) \coloneqq \max_{v\in{\mathbb{R}}^n\setminus\{0\}} \min_{v_c\in V_c} \frac{\|v - v_c\|_{\bar{R}^{-1}}^2}{\|v\|_A^2}. \tag{3.6}
+>   K(V_c) \coloneqq \max_{v\in{\mathbb{R}}^n\setminus\{0\}} \min_{v_c\in V_c} \frac{\|v - v_c\|_{\bar{R}^{-1}}^2}{\|v\|_A^2}. \tag{3.10}
 > $$
 >
 > 特别地，若粗空间满足与网格宽度 $h$ 无关的逼近性质 $\min_{v_c\in V_c}\|v-v_c\|_{\bar{R}^{-1}}^2 \le c_0\|v\|_A^2$，则 $\|E_{\mathrm{TG}}\|_A \le \sqrt{1 - 1/c_0} < 1$ 一致收缩，收敛步数严格独立于问题规模 $N$。
@@ -301,9 +391,9 @@ $$
   = \max_{v\in V_c^{\perp_A}\setminus\{0\}} \frac{\|(I - Q_c)v\|_{\bar{R}^{-1}}^2}{\|v\|_A^2}.
 $$
 
-最后，因对任意 $w = v + u$（$u=\Pi_c w\in V_c$）皆有 $(I-Q_c)w = (I-Q_c)v$ 且 $\|w\|_A^2 \ge \|v\|_A^2$，上述最大值与在全空间 ${\mathbb{R}}^n\setminus\{0\}$ 上取最大值完全相等，再由 $Q_c$ 的 $\bar{R}^{-1}$-最佳逼近性质 $\|(I-Q_c)w\|_{\bar{R}^{-1}} = \min_{v_c\in V_c}\|w - v_c\|_{\bar{R}^{-1}}$ 即证得 (3.6)。 $\blacksquare$
+最后，因对任意 $w = v + u$（$u=\Pi_c w\in V_c$）皆有 $(I-Q_c)w = (I-Q_c)v$ 且 $\|w\|_A^2 \ge \|v\|_A^2$，上述最大值与在全空间 ${\mathbb{R}}^n\setminus\{0\}$ 上取最大值完全相等，再由 $Q_c$ 的 $\bar{R}^{-1}$-最佳逼近性质 $\|(I-Q_c)w\|_{\bar{R}^{-1}} = \min_{v_c\in V_c}\|w - v_c\|_{\bar{R}^{-1}}$ 即证得 (3.10)。 $\blacksquare$
 
-#### 例 3.11（三点网格上粗网校正与光滑的互补机制）
+#### 例 3.14（三点网格上粗网校正与光滑的互补机制）
 
 考虑三点一维 Poisson 矩阵 $A = \begin{pmatrix}2 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 2\end{pmatrix}$、右端 $b=(1,0,1)^T$（精确解 $x_*=(1,1,1)^T$）、初值 $x_0 = 0$。取中点为粗节点，线性延拓矩阵 $P = (\frac{1}{2}, 1, \frac{1}{2})^T$。直接算得 $A P = (0,1,0)^T$、$A_c = P^T A P = 1$、$P^T b = 1$，故粗网校正得 $x_1 = P(1) = (\frac{1}{2}, 1, \frac{1}{2})^T$，误差变为 $e_1 = (\frac{1}{2}, 0, \frac{1}{2})^T$：能量误差平方 $\|e\|_A^2$ 由 $2$ 降至 $1$，但欧氏残差 $r_1 = (1,-1,1)^T$ 的范数反而从 $\sqrt{2}$ 增至 $\sqrt{3}$。这是因为粗网投影清除了光滑分量，把剩余误差集中到了高频锯齿模态。紧接着执行一步 $\omega = \frac{2}{3}$ 加权 Jacobi 光滑 $x_2 = x_1 + \frac{1}{3} r_1$，误差降至 $e_2 = (\frac{1}{6}, \frac{1}{3}, \frac{1}{6})^T$，能量平方降至 $\|e_2\|_A^2 = \frac{1}{9}$。这清晰展示了粗网校正与光滑子在能量范数下的互补作用。
 
@@ -324,11 +414,46 @@ $$
 | 两层 Schwarz PCG | $O(\log\frac{1}{\varepsilon})$ | $O(N\log\frac{1}{\varepsilon})$ | 高度并行，粗网破除 $H^{-2}$ 瓶颈 |
 | 多重网格 V-Cycle | $O(\log\frac{1}{\varepsilon})$ | $O(N\log\frac{1}{\varepsilon})$ | 网格无关收敛，算术复杂度最优 |
 
+除稀疏网格离散外，平移不变核、平稳时间序列协方差与一维常系数卷积常生成稠密但具有平移对称性的**结构化矩阵**（structured matrices），借助第 6 章的快速 Fourier 变换（FFT）同样可在 $O(n\log n)$ 代价下完成矩阵-向量乘与近最优预条件求解。
+
+> [!IMPORTANT] 命题 3.15（循环阵 FFT 对角化、Toeplitz 嵌入与 Strang/Chan 循环预条件子）
+> 1. **循环矩阵的酉 DFT 对角化**：设 $C = \operatorname{circ}(c_0,\dots,c_{n-1})\in{\mathbb{C}}^{n\times n}$ 为**循环矩阵**（circulant matrix），其元素满足 $C_{jk} = c_{(j-k)\bmod n}$（$0\le j,k\le n-1$）。记 $n$ 阶酉离散 Fourier 变换矩阵 $(F_n)_{jk} \coloneqq \frac{1}{\sqrt{n}}\omega^{jk}$（$\omega \coloneqq e^{-2\pi\mathrm{i}/n}$），则
+>
+> $$
+> C = F_n^*\,\operatorname{diag}(\widehat{c})\,F_n,
+>     \qquad \widehat{c} \coloneqq \sqrt{n}\, F_n c, \tag{3.11}
+> $$
+>
+>   其中 $c = (c_0,\dots,c_{n-1})^T$ 为 $C$ 的第一列。因此 $Cv$ 与 $C^{-1}v$ 均只需常数次 FFT，算术代价严格为 $O(n\log n)$。
+> 2. **Toeplitz 矩阵的循环嵌入**：若 $T_n\in{\mathbb{C}}^{n\times n}$ 为常对角 **Toeplitz 矩阵**（Toeplitz matrix，$(T_n)_{jk} = t_{j-k}$），将其嵌入为 $2n\times 2n$ 循环矩阵 $C_{2n} = \operatorname{circ}(t_0, t_1,\dots,t_{n-1}, 0, t_{-(n-1)},\dots,t_{-1})$ 的左上 $n\times n$ 子块，则 $T_n v$ 恰为 $C_{2n}\binom{v}{0}$ 的前 $n$ 个分量，从而 Toeplitz 矩阵-向量乘同样仅耗 $O(n\log n)$ 运算。
+> 3. **Strang 与 Chan 循环预条件子**：求解对称正定 Toeplitz 系统 $T_n x = b$（由连续正生成函数 $f(\theta) = \sum_{k=-\infty}^\infty t_k e^{\mathrm{i}k\theta} > 0$ 的 Wiener 类系数 $\sum_k |t_k| < \infty$ 生成）时，可构造两类经典 $O(n\log n)$ 循环预条件子：
+>
+> - **Strang 预条件子** $S_n$：直接复制 $T_n$ 中间主对角线附近元素并循环回绕，即 $s_k = t_k$（$0\le k \le \lfloor n/2\rfloor$）、$s_k = t_{k-n}$（$\lfloor n/2\rfloor < k \le n-1$）；
+> - **Chan 最优循环预条件子** $C_n \coloneqq \operatorname*{arg\,min}_{C\text{ 循环}}\|C - T_n\|_F$：其第一列元素为对应互补对角线的加权平均
+>
+> $$
+> c_k = \frac{(n-k)\,t_k + k\,t_{k-n}}{n}, \qquad k = 0,1,\dots,n-1.
+> $$
+>
+>   对上述两类预条件子，在 $n$ 充分大时 $S_n, C_n$ 均对称正定，且预条件矩阵 $C_n^{-1} T_n$（及 $S_n^{-1} T_n$）的特征值高度聚集于 $1$ 的任意 $\varepsilon$ 邻域内，落在 $(1-\varepsilon, 1+\varepsilon)$ 之外的孤立异常特征值个数有与 $n$ 无关的常数上界 $N_\varepsilon$，故 PCG 呈现超线性收敛，总求解代价仅为 $O(n\log n)$。
+
+**证明.** (1) 记循环移位阵 $P\in{\mathbb{R}}^{n\times n}$ 为 $(Pv)_j = v_{(j-1)\bmod n}$，则 $C = \sum_{r=0}^{n-1} c_r P^r$。检验 $F_n^*$ 的第 $m$ 列 $u^{(m)}$（分量为 $u_j^{(m)} = \frac{1}{\sqrt{n}}\omega^{-jm}$）：$(P u^{(m)})_j = \frac{1}{\sqrt{n}}\omega^{-(j-1)m} = \omega^m u_j^{(m)}$，故 $P = F_n^*\operatorname{diag}(1,\omega,\dots,\omega^{n-1}) F_n$。代回多项式即得 $C u^{(m)} = \bigl(\sum_{r=0}^{n-1} c_r \omega^{rm}\bigr) u^{(m)} = \widehat{c}_m u^{(m)}$，证得 (3.11)。
+
+(2) 直接验证 $C_{2n}$ 左上 $n\times n$ 块：当 $0\le j,k < n$ 时，若 $j\ge k$ 则 $(j-k)\bmod 2n = j-k$ 对应 $t_{j-k}$；若 $j<k$ 则 $(j-k)\bmod 2n = 2n + (j-k) \in \{n+1,\dots,2n-1\}$ 恰对应倒置存放的 $t_{j-k}$。
+
+(3) 对 Chan 预条件子，因循环阵第 $k$ 条循环对角线含 $n-k$ 个位置落在 $T_n$ 的下三角 $t_k$ 处、$k$ 个位置落在上三角 $t_{k-n}$ 处，按 Frobenius 范数平方分解：
+
+$$
+\|C - T_n\|_F^2 = \sum_{k=0}^{n-1} \Bigl((n-k)|c_k - t_k|^2 + k|c_k - t_{k-n}|^2\Bigr),
+$$
+
+对每个 $c_k$ 求导置零立得唯一极小解 $c_k = \frac{(n-k)t_k + k t_{k-n}}{n}$。又因生成函数属于 Wiener 类，对任意 $\varepsilon>0$ 可将 $T_n - C_n$ 拆分为低秩边界修补项（秩仅取决于 $\sum_{|k|>M}|t_k|<\varepsilon$ 的截断阶 $M$，与 $n$ 无关）加上谱范数小于 $\varepsilon$ 的小余项；由 Weyl 交错定理即知 $C_n^{-1} T_n - I$ 仅有与 $n$ 无关的有限个异常特征值位于 $(-\varepsilon,\varepsilon)$ 之外，PCG 从而超线性收敛。 $\blacksquare$
+
 ## 3.3 边界积分方程、FMM 层次低秩与无 Jacobian Newton–Krylov
 
 除了稀疏体积离散，另有一大类大规模线性与非线性算子表面上是完全稠密（或根本未显式组装）的，却依然能借助层次低秩压缩与 Krylov 投影在近线性时间求解。
 
-> [!NOTE] 定义 3.12（边界积分方程、层次低秩矩阵与快速多极子法（FMM））
+> [!NOTE] 定义 3.16（边界积分方程、层次低秩矩阵与快速多极子法（FMM））
 > 1. **边界积分方程与边界元法**（BEM）：对区域 $\Omega\subseteq{\mathbb{R}}^d$ 内的常系数椭圆 PDE（如 Laplace 方程 $\Delta u = 0$），利用基本解 $G(x,y)$（二维为 $-\frac{1}{2\pi}\log\|x-y\|_2$，三维为 $\frac{1}{4\pi\|x-y\|_2}$）及 Green 恒等式，可将域内边值问题等价改写为边界 $\partial\Omega$ 上的**第二类 Fredholm 积分方程**
 >
 > $$
@@ -348,12 +473,12 @@ $$
 
 下面对二维 Laplace 核给出严谨的解析分离证明，揭示远场低秩压缩何以具备指数级精度衰减。
 
-> [!IMPORTANT] 命题 3.13（二维 Laplace 核的多极分离与指数低秩误差界）
+> [!IMPORTANT] 命题 3.17（二维 Laplace 核的多极分离与指数低秩误差界）
 > 在复平面 ${\mathbb{C}}$ 中，设源点 $z_0$ 位于以 $c$ 为圆心、半径为 $r$ 的闭圆盘内（$|z_0 - c| \le r$），目标点 $z$ 位于分离圆外 $|z - c| \ge R > r$，记分离比 $\rho \coloneqq r/R \in (0,1)$。则对任意截断阶数 $P\ge 1$，有秩 $P+1$ 的可分逼近
 >
 > $$
 > \log(z - z_0)
->   = \log(z - c) - \sum_{p=1}^{P} \frac{(z_0 - c)^p}{p\,(z - c)^p} + E_P(z, z_0), \tag{3.7}
+>   = \log(z - c) - \sum_{p=1}^{P} \frac{(z_0 - c)^p}{p\,(z - c)^p} + E_P(z, z_0), \tag{3.12}
 > $$
 >
 > 其截断误差满足一致指数衰减界
@@ -371,7 +496,7 @@ $$
   = \log(z - c) + \log\!\left(1 - \frac{z_0 - c}{z - c}\right).
 $$
 
-记 $w \coloneqq \frac{z_0 - c}{z - c}$，由假设 $|w| = \frac{|z_0 - c|}{|z - c|} \le \frac{r}{R} = \rho < 1$。在单位开圆盘内复对数具有绝对收敛幂级数 $\log(1 - w) = -\sum_{p=1}^\infty \frac{w^p}{p}$，由此立得展开式 (3.7)。对余项取绝对值并放缩分母 $p\ge P+1$：
+记 $w \coloneqq \frac{z_0 - c}{z - c}$，由假设 $|w| = \frac{|z_0 - c|}{|z - c|} \le \frac{r}{R} = \rho < 1$。在单位开圆盘内复对数具有绝对收敛幂级数 $\log(1 - w) = -\sum_{p=1}^\infty \frac{w^p}{p}$，由此立得展开式 (3.12)。对余项取绝对值并放缩分母 $p\ge P+1$：
 
 $$
 |E_P(z, z_0)|
@@ -380,11 +505,14 @@ $$
   = \frac{1}{P+1}\cdot\frac{\rho^{P+1}}{1 - \rho}.
 $$
 
-注意式 (3.7) 的截断主体写成 $\log(z-c) - \sum_{p=1}^P \bigl((z_0-c)^p\bigr)\cdot\bigl(\frac{1}{p(z-c)^p}\bigr)$，关于源点 $z_0$ 与目标点 $z$ 完全变量分离，构成秩不超过 $P+1$ 的外积和，对多源点求和即得系数为多极矩 $M_p \coloneqq \sum_j q_j (z_j - c)^p$ 的统一远场展开，总误差不超过 $\frac{Q\rho^{P+1}}{(P+1)(1-\rho)}$。 $\blacksquare$
+注意式 (3.12) 的截断主体写成 $\log(z-c) - \sum_{p=1}^P \bigl((z_0-c)^p\bigr)\cdot\bigl(\frac{1}{p(z-c)^p}\bigr)$，关于源点 $z_0$ 与目标点 $z$ 完全变量分离，构成秩不超过 $P+1$ 的外积和，对多源点求和即得系数为多极矩 $M_p \coloneqq \sum_j q_j (z_j - c)^p$ 的统一远场展开，总误差不超过 $\frac{Q\rho^{P+1}}{(P+1)(1-\rho)}$。 $\blacksquare$
+
+> **注 3.18（$\mathcal{H}$-矩阵近似代数算术与 $\mathcal{H}$-LU 预条件）**：
+快速多极子法（FMM）专精于矩阵-向量乘 $Av$，而**层次低秩矩阵（$\mathcal{H}$-矩阵）**的独特优势在于支持全套近似代数运算：在相同块簇树结构上，利用低秩块的外积截断与 SVD/QR 重压缩（将秩 $r_1+r_2$ 压回目标秩 $r$），可递归定义层次加法 $A\oplus_{\mathcal{H}} B$、层次乘法 $A\odot_{\mathcal{H}} B$、层次三角回代以及分块递归 **$\mathcal{H}$-LU 分解**（对 $2\times 2$ 顶层分块依次递归求 $A_{11}=L_{11}U_{11}$、解 $L_{11}U_{12}=A_{12}$ 与 $L_{21}U_{11}=A_{21}$，并以层次低秩减法更新 Schur 补 $S = A_{22} \ominus_{\mathcal{H}} L_{21}\odot_{\mathcal{H}} U_{12}$）。对椭圆偏微分方程离散算子及其逆（Green 函数矩阵）或稠密边界元矩阵，全套 $\mathcal{H}$-LU 算术的存储复杂度仅 $O(r N\log N)$、时间复杂度仅 $O(r^2 N\log^2 N)$：以宽松容差构造的粗糙 $\mathcal{H}$-LU 分解即可作为 GMRES 的黑盒近最优预条件子，以高精度容差则可直接充当近线性时间直接求解器。
 
 当大规模稀疏或积分方程进一步包含非线性项 $F(x)=0$（如 Navier–Stokes、非线性热辐射或磁流体方程）时，显式构造与存储庞大的 Jacobian 矩阵 $J(x)$ 同样极为昂贵。把第 2 章的非精确 Newton 迭代与本章 Krylov 求解器结合，便构成大规模非线性偏微分方程求解的常用方法。
 
-> [!NOTE] 定义 3.14（无 Jacobian Newton–Krylov（JFNK）与 Eisenstat–Walker 强迫项）
+> [!NOTE] 定义 3.19（无 Jacobian Newton–Krylov（JFNK）与 Eisenstat–Walker 强迫项）
 > 求解大型非线性系统 $F(x)=0$（$x\in{\mathbb{R}}^N$）的 **JFNK 方法**采用内外两层嵌套架构：
 >
 > 1. **外层非精确 Newton**：第 $k$ 步不精确求解 $J(x_k)s_k = -F(x_k)$，仅要求内层线性残差满足

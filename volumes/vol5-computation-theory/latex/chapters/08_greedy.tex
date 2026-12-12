@@ -161,6 +161,40 @@ $\mathcal{I}$ 中的成员称为\term{独立集}，其余子集称为相关集�
 
 当 $M_1,M_2$ 分别为二分图左、右端点的划分拟阵时，式 \eqref{eq:ch8-matroid-inter} 立刻退化为第~7 章的 K\"onig 最大匹配—最小点覆盖定理；当 $M_1$ 为图拟阵、$M_2$ 为按边色划分且每色限选 $1$ 条的划分拟阵时，式 \eqref{eq:ch8-matroid-inter} 给出边着色图存在\term{彩虹生成树}的精确充要条件，这正是第~8.4 节 Rust 求解器的理论基石。不过一旦将两个拟阵增至\emph{三个}拟阵之交（例如有向图 Hamilton 路可视作图拟阵、出度划分拟阵与入度划分拟阵之交），判定问题即成为 $\cNP$-完全问题。
 
+除了组合优化，拟阵还通过二元多项式不变量将图着色、生成树计数、网络可靠度与统计物理模型统一在同一递归框架之中。
+
+\begin{definition}[拟阵的 Tutte 多项式]\label{def:ch8-tutte-poly}\idxtarget{idx:ch8-tutte-polynomial}
+设 $M=(E,r)$ 为有限基集 $E$ 上的拟阵，秩函数为 $r$。定义 $M$ 的 \term{Tutte 多项式}（Tutte polynomial）为二元多项式
+\begin{equation}\label{eq:ch8-tutte}
+  T_M(x,y) \coloneqq \sum_{A\subseteq E} (x-1)^{r(E)-r(A)} (y-1)^{|A|-r(A)}.
+\end{equation}
+称元素 $e\in E$ 为\term{环}（loop）若 $r(\{e\})=0$，称为\term{桥}（coloop / isthmus）若 $r(E\setminus\{e\})=r(E)-1$。删去 $e$ 得删元拟阵 $M\setminus e$（秩函数限制在 $E\setminus\{e\}$），收缩 $e$ 得缩元拟阵 $M/e$（秩函数 $r_{M/e}(A)\coloneqq r(A\cup\{e\})-r(\{e\})$）。
+\end{definition}
+
+\begin{proposition}[Tutte 多项式的删缩递推与图论特化]\label{prop:ch8-tutte-props}
+\begin{enumerate}
+  \item \textbf{删缩递推与对偶性}：$T_\emptyset(x,y)=1$；对任意 $e\in E$，
+  \[
+    T_M(x,y) = \begin{cases}
+      x\,T_{M\setminus e}(x,y), & e\text{ 为桥}, \\
+      y\,T_{M\setminus e}(x,y), & e\text{ 为环}, \\
+      T_{M\setminus e}(x,y) + T_{M/e}(x,y), & e\text{ 既非桥也非环}.
+    \end{cases}
+  \]
+  记 $M^*$ 为 $M$ 的对偶拟阵（秩 $r^*(A)=|A|+r(E\setminus A)-r(E)$），则 $T_{M^*}(x,y)=T_M(y,x)$。
+  \item \textbf{图拟阵特化}：设 $G=(V,E)$ 为无向图（连通分量数 $c(G)$），记 $T_G\coloneqq T_{M(G)}$。则：
+  \begin{itemize}
+    \item \textbf{生成结构计数}：$T_G(1,1)$ 等于 $G$ 的极大生成森林（连通时即生成树）总数；$T_G(2,1)$ 为全部无圈森林子图数；$T_G(1,2)$ 为与 $G$ 具有相同连通分量数的生成子图数（连通时即全部连通生成子图数）；$T_G(2,0)$ 为 $G$ 的无环定向总数。
+    \item \textbf{色多项式}：$G$ 的合法 $k$-着色数满足 $P_G(k) = (-1)^{|V|-c(G)} k^{c(G)}\,T_G(1-k,0)$。
+    \item \textbf{全端网络可靠度}：连通图 $G$ 中每条边独立以概率 $p\in(0,1)$ 存活，剩余子图仍连通的概率为 $R_G(p)=p^{|V|-1}(1-p)^{|E|-|V|+1}\,T_G\bigl(1,(1-p)^{-1}\bigr)$。
+  \end{itemize}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+将 \eqref{eq:ch8-tutte} 按 $e\notin A$ 与 $e\in A$ 拆成两项。当 $e$ 既非桥也非环时，$r(E\setminus\{e\})=r(E)$ 且 $r(\{e\})=1$：对 $A\subseteq E\setminus\{e\}$，首项精确等于 $T_{M\setminus e}(x,y)$；对 $A=B\cup\{e\}$（$B\subseteq E\setminus\{e\}$），有 $r(E)-r(B\cup\{e\})=r_{M/e}(E\setminus\{e\})-r_{M/e}(B)$ 且 $|A|-r(A)=|B|-r_{M/e}(B)$，故次项精确等于 $T_{M/e}(x,y)$。若 $e$ 为桥，则对所有 $B\subseteq E\setminus\{e\}$ 有 $r(B\cup\{e\})=r(B)+1$，两项合并提取因子 $(x-1)+1=x$；若 $e$ 为环，则 $r(B\cup\{e\})=r(B)$，合并提取因子 $1+(y-1)=y$。对偶性直接由 $A\mapsto E\setminus A$ 代换检验。图拟阵各项特化只需把具体 $(x,y)$ 代入 \eqref{eq:ch8-tutte}（例如 $(1,1)$ 处仅 $r(A)=r(E)$ 且 $|A|=r(A)$ 的基留存；色多项式对删边与缩边满足 $P_G(k)=P_{G\setminus e}(k)-P_{G/e}(k)$，由归纳即证；可靠度将每连通生成子图 $A$ 按 $p^{|A|}(1-p)^{|E|-|A|}$ 整理立得）。（在双曲线 $(x-1)(y-1)=q$ 上，Tutte 多项式等价于统计物理 $q$-态 Potts 模型配分函数，亦与卷四·第~13 章交替链环的 Jones 多项式直接相通。）
+\end{proof}
+
 % ----------------------------------------------------------------------------
 \section{次模函数、Lov\'asz 延拓与 \texorpdfstring{$(1-1/e)$}{(1-1/e)} 贪心近似}\label{sec:ch8-submodular}
 % ----------------------------------------------------------------------------
@@ -417,6 +451,112 @@ $\mathcal{I}$ 中的成员称为\term{独立集}，其余子集称为相关集�
 \end{proof}
 
 由 Yao 极小极大原理（对 $T$ 构造对偶分布），可以进一步证明 $\frac{e}{e-1}$ 也是任意随机滑雪租赁算法的精确下界（离散日租版本见习题~\ref{ex:ch8-5}）。
+
+分页问题是更一般的度量空间在线调度模型——\term{$k$-服务器问题}（$k$-server problem）——在一致度量 $d(u,v)=\mathbf{1}_{u\neq v}$ 下的特例。给定度量空间 $(X,d)$（$|X|\ge k+1$）及 $k$ 台初始停靠于某 $k$ 点的服务器，面对依次到达的请求点列 $\sigma=(r_1,\dots,r_N)$，每步须移动至少一台服务器至 $r_t$ 并付出移动距离之和作为代价。
+
+\begin{theorem}[$k$-服务器问题：下界 $k$、直线双覆盖算法与工作函数算法]\label{thm:ch8-k-server}\idxtarget{idx:ch8-k-server}
+\begin{enumerate}
+  \item \textbf{确定性竞争比下界 $k$}：在任意含至少 $k+1$ 个点的度量空间 $(X,d)$ 上，任何确定性在线 $k$-服务器算法的竞争比至少为 $k$。
+  \item \textbf{直线与树度量上的双覆盖算法（DC）}：在实数轴 $\R$ 上，若请求 $r$ 位于全部服务器之外，移动最近的一台至 $r$；若 $r$ 位于相邻两台服务器 $s_i<r<s_{i+1}$ 之间，则令 $s_i$ 与 $s_{i+1}$ 以相同速率相向移动直至较近者抵达 $r$（树度量上推广为：令所有到 $r$ 路径上无其他服务器遮挡的相邻服务器等速向 $r$ 推进）。则双覆盖算法是严格 $k$-竞争的（达到最优下界）。
+  \item \textbf{一般度量上的工作函数算法（WFA）}：记 $w_t(C)$ 为服务完前缀 $(\sigma_1,\dots,\sigma_t)$ 并停驻于 $k$-配置 $C$ 的离线最小总代价（称为\term{工作函数}）。第 $t$ 步从 $C_{t-1}$ 移至满足 $r_t\in C_t$ 且极小化 $w_t(C_t)+d(C_{t-1},C_t)$ 的配置 $C_t$（此处 $d(C,C')$ 为两配置间最小权匹配距离）。Koutsoupias--Papadimitriou 定理断言 WFA 在任意度量空间上均为 $(2k-1)$-竞争的。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 在 $X$ 中固定一个 $(k+1)$-元子集 $S$，并令对手仅请求 $S$ 中的点（且设 $\mathrm{ALG}$ 初始占据 $S$ 中某 $k$ 点）。第 $t$ 步前，记 $\mathrm{ALG}$ 占据的 $k$-集为 $C_{t-1}\subset S$，对手总是请求 $S$ 中唯一未被覆盖的点 $r_t=x_{t-1}\in S\setminus C_{t-1}$；若 $\mathrm{ALG}$ 移动服务器从 $u_t\in C_{t-1}$ 到 $x_{t-1}$，则新未覆盖点变为 $x_t=u_t$，且 $\mathrm{ALG}$ 付出距离 $d(x_t,x_{t-1})$（若 $\mathrm{ALG}$ 将服务器移至 $S$ 外或移动多台则代价更大，故不妨假设其保持于 $S$ 内单步移动）。同时维护 $k$ 个离线算法 $\mathcal{A}_1,\dots,\mathcal{A}_k$，使第 $t-1$ 步后它们恰好分别停驻于 $k$ 个不同配置 $\{S\setminus\{y\} : y\in C_{t-1}\}$。当请求 $r_t=x_{t-1}$ 到来时，因 $x_{t-1}\notin C_{t-1}$，全部 $k$ 个配置都已覆盖 $r_t$，服务代价为 $0$；随后为使这 $k$ 个配置更新为 $\{S\setminus\{y\} : y\in C_t\}$（其中 $C_t=(C_{t-1}\setminus\{x_t\})\cup\{x_{t-1}\}$），其余 $k-1$ 个离线算法不动，唯有停驻在 $S\setminus\{x_t\}$ 的那 $1$ 台离线算法将其位于 $x_{t-1}$ 的服务器移至 $x_t$，付出恰好 $d(x_{t-1},x_t)$。对 $t=1,\dots,N$ 累加得 $\sum_{j=1}^k \mathrm{cost}(\mathcal{A}_j)\le \mathrm{ALG}(\sigma)+O(1)$，取平均立得 $\mathrm{OPT}(\sigma)\le \min_j\mathrm{cost}(\mathcal{A}_j)\le \frac{1}{k}\mathrm{ALG}(\sigma)+O(1)$，故竞争比至少为 $k$。
+
+(2) 证直线 $\R$ 上 DC 的 $k$-竞争性。记 DC 与 $\mathrm{OPT}$ 的服务器坐标按升序分别排为 $s_1\le\dots\le s_k$ 与 $o_1\le\dots\le o_k$，引入势能
+\[
+  \Phi \coloneqq k\cdot M_{\min} + \Sigma,
+  \qquad
+  M_{\min}\coloneqq\sum_{j=1}^k |s_j - o_j|,
+  \qquad
+  \Sigma\coloneqq\sum_{1\le a<b\le k} (s_b - s_a)
+\]
+（在直线上按序配对恰为两配置间最小权匹配）。每步先让 $\mathrm{OPT}$ 移动服务 $r$，再让 DC 移动服务 $r$：
+\begin{itemize}
+  \item $\mathrm{OPT}$ 移动距离 $\delta$ 时，$\Sigma$ 不变、$M_{\min}$ 至多增 $\delta$，故 $\Delta\Phi\le k\delta$。
+  \item 随后 $\mathrm{OPT}$ 已有某台服务器位于 $r$。若 $r<s_1$（$r>s_k$ 对称），必有 $o_1\le r<s_1$，DC 将 $s_1$ 左移 $\delta=s_1-r$：$\Delta M_{\min}=-\delta$，$\Delta\Sigma=(k-1)\delta$，于是 $\Delta\mathrm{DC}+\Delta\Phi=\delta-k\delta+(k-1)\delta=0$。
+  \item 若 $s_i<r<s_{i+1}$，DC 同时将 $s_i$ 右移 $\delta$、$s_{i+1}$ 左移 $\delta$（$\Delta\mathrm{DC}=2\delta$）。因存在 $m$ 使 $o_m=r$，若 $m\le i$ 则 $o_i\ge r$（$s_i$ 移向 $o_i$ 使 $|s_i-o_i|$ 减 $\delta$），若 $m\ge i+1$ 则 $o_{i+1}\le r$（$s_{i+1}$ 移向 $o_{i+1}$ 使 $|s_{i+1}-o_{i+1}|$ 减 $\delta$）；另一台至多增 $\delta$，故 $\Delta M_{\min}\le 0$。同时对所有 $j<i$ 或 $j>i+1$，$(s_i,s_{i+1})$ 与 $s_j$ 的距离和不变，而 $s_{i+1}-s_i$ 严格减少 $2\delta$，故 $\Delta\Sigma=-2\delta$。从而 $\Delta\mathrm{DC}+\Delta\Phi\le 2\delta+0-2\delta=0$。
+\end{itemize}
+累加全程即得 $\mathrm{DC}(\sigma)\le k\,\mathrm{OPT}(\sigma)+\Phi_0$。
+\end{proof}
+
+在更广泛的在线覆盖与装箱问题中，将第~8.3 节开头的原始-对偶思想与乘法权重更新（第~9 章）结合，便形成统一的\term{在线原始-对偶框架}（online primal-dual framework）。
+
+\begin{proposition}[在线覆盖规划的原始-对偶 $O(\log n)$-竞争框架]\label{prop:ch8-online-primal-dual}
+考虑在线分数覆盖线性规划（$c_j>0,\ a_{ij}\ge 0$）：
+\[
+  \text{(P)}\ \min \sum_{j=1}^n c_j x_j\ \text{s.t.}\ \sum_{j=1}^n a_{ij} x_j\ge 1,\ x\ge 0;
+  \qquad
+  \text{(D)}\ \max \sum_{i=1}^m y_i\ \text{s.t.}\ \sum_{i=1}^m a_{ij} y_i\le c_j,\ y\ge 0,
+\]
+其中第 $i$ 条覆盖约束逐一在线到达，且原始变量 $x_j$ 一旦增大不得回调。初始置 $x=0, y=0$。当新约束 $\sum_j a_{ij} x_j\ge 1$ 到达且尚未满足时，连续增大对偶变量 $y_i$，同步按指数乘法律提升原始变量：
+\[
+  \frac{\dd x_j}{\dd y_i} = \frac{a_{ij}}{c_j}\Bigl(x_j + \frac{1}{n\,a_j^{\max}}\Bigr)
+  \qquad\Bigl(a_j^{\max}\coloneqq \max_{i'\le i} a_{i'j}\text{；对 }0\text{-}1\text{ 覆盖即 }x_j+\frac{1}{n}\Bigr),
+\]
+直至约束 $\sum_j a_{ij} x_j=1$ 取紧为止。在 $0$-$1$ 集合覆盖（$a_{ij}\in\{0,1\}$）情形下，该算法全程维持原始可行，且：
+\begin{enumerate}
+  \item \textbf{原始-对偶增量比}：每微步 $\dd\mathrm{P}=\sum_{j:a_{ij}=1} c_j\dd x_j=\sum_{j:a_{ij}=1}(x_j+\frac{1}{n})\dd y_i\le (1+1)\dd y_i = 2\,\dd\mathrm{D}$；
+  \item \textbf{近似对偶可行性}：解微分方程得 $x_j = \frac{1}{n}\bigl(\exp(\frac{1}{c_j}\sum_{i:a_{ij}=1} y_i)-1\bigr)$；一旦 $x_j\ge 1$ 便不再需要增长，故终止时对一切 $j$ 均有 $\sum_{i:a_{ij}=1} y_i \le c_j\ln(n+1)$。
+\end{enumerate}
+将 $y$ 整体除以 $\ln(n+1)$ 即得合法对偶解，由弱对偶立得 $O(\log n)$-竞争分数解（该框架亦以统一方式推导出滑雪租赁 $\frac{e}{e-1}$、加权分页 $O(\log k)$ 与在线广告匹配 $1-1/e$ 等紧致界）。
+\end{proposition}
+
+\subsection*{度量嵌入与流式草图算法}
+
+将复杂组合度量空间近似嵌入欧氏空间或随机树度量，是连接几何分析、近似算法与在线竞争的通用桥梁；而当海量数据流无法整体存入内存时，流式草图算法则在亚线性对数空间内维持核心频率矩与点查询统计量。
+
+\begin{theorem}[Bourgain 欧氏嵌入定理与 FRT 概率树嵌入定理]\label{thm:ch8-metric-embeddings}\idxtarget{idx:ch8-metric-embedding}
+称有限度量空间之间的映射 $f:(X,d)\to (Y,d')$ 具有\term{畸变度}（distortion）$\alpha\ge 1$，若存在缩放常数 $s>0$ 使一切 $u,v\in X$ 满足 $s\cdot d(u,v)\le d'(f(u),f(v))\le \alpha s\cdot d(u,v)$。设 $|X|=n$。
+\begin{enumerate}
+  \item \textbf{Bourgain 欧氏嵌入定理}：任意 $n$ 点有限度量空间 $(X,d)$ 均可嵌入欧氏空间 $\ell_2^{O(\log^2 n)}$（结合卷六·第~15 章 Johnson--Lindenstrauss 降维可进一步压至 $O(\log n)$ 维），畸变度不超过 $O(\log n)$。该阶数不可改进：第~6 章常数度扩图的最短路径度量嵌入 $\ell_2$ 的畸变度下界为 $\Omega(\log n)$。
+  \item \textbf{FRT（Fakcharoenphol--Rao--Talwar）概率树嵌入定理}：任意 $n$ 点有限度量空间 $(X,d)$ 上都存在一个关于\term{占优树度量}（dominating tree metric，即满足 $d_T(u,v)\ge d(u,v)$ 对一切 $u,v\in X$ 成立的带权树 $T$）的概率分布 $\mathcal{D}$，使得对任意两点 $u,v\in X$ 成立期望畸变界
+  \begin{equation}\label{eq:ch8-frt}
+    \E_{T\sim\mathcal{D}}\bigl[d_T(u,v)\bigr] \le O(\log n)\,d(u,v).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) \textbf{Bourgain 构造骨架}：令 $L\coloneqq\lceil\log_2 n\rceil$、$K\coloneqq\lceil C\log n\rceil$。对每个尺度 $j\in[L]$ 与重复序号 $t\in[K]$，独立以概率 $2^{-j}$ 抽取随机子集 $A_{j,t}\subseteq X$，并定义嵌入坐标 $f_{j,t}(x)\coloneqq d(x,A_{j,t})$（若 $A_{j,t}=\emptyset$ 置 $0$）。由三角不等式 $|d(u,A)-d(v,A)|\le d(u,v)$，立得一致上界 $\|f(u)-f(v)\|_2\le \sqrt{LK}\,d(u,v)$。在下界侧，对任意固定点对 $(u,v)$，令 $r_j$ 为使闭球 $B(u,r)$ 与 $B(v,r)$ 均至少含 $2^j$ 个点的最小半径（截断于 $d(u,v)/2$，记 $r_0=0$）：在每个尺度 $j$ 处，必有一侧的开球 $B^\circ(\cdot,r_j)$ 含少于 $2^j$ 个点，而另一侧的闭球 $B(\cdot,r_{j-1})$ 含至少 $2^{j-1}$ 个点且二者互不相交，于是 $A_{j,t}$ 以常数概率恰好命中后者而避开前者，贡献 $|f_{j,t}(u)-f_{j,t}(v)|\ge r_j - r_{j-1}$。经 Chernoff 集中并对所有 $\binom{n}{2}$ 点对取并界，再对 $\sum_j (r_j-r_{j-1})\ge d(u,v)/2$ 施 Cauchy--Schwarz 后给出 $\|f(u)-f(v)\|_2\ge \Omega(\sqrt{K/L})\,d(u,v)$，上界与下界之比恰为 $O(L)=O(\log n)$。
+
+(2) \textbf{FRT 随机层级剖分骨架}：缩放度量使最小非零距离 $>1$、直径 $\Delta\le 2^m$。先均匀随机抽取 $X$ 的一个全排列 $\pi$ 与缩放因子 $\beta\in[1,2)$。对层级 $i=m,m-1,\dots,0$，令半径 $r_i\coloneqq \beta\cdot 2^{i-1}$：每个当前簇中的点 $x$ 被划归为排列 $\pi$ 中首个满足 $d(x,w)\le r_i$ 的中心点 $w$ 所在子簇，从而构成一棵直径逐层折半的层次分解树 $T$（叶子为 $X$，第 $i$ 层边权取 $2^{i+1}$）。若 $u,v$ 在第 $i$ 层首次分离，则其在上层必同属半径 $r_{i+1}=\beta\cdot 2^i$ 的簇，故 $d(u,v)\le 2r_{i+1}<4\cdot 2^i\le d_T(u,v)=O(2^i)$，恒有 $d_T(u,v)\ge d(u,v)$。为算期望树距，将全部点按到 $\{u,v\}$ 的较近距离 $\min(d(u,w),d(v,w))$ 升序排为 $w_1,\dots,w_n$。点 $w_s$ 在某层首次成为分离 $u,v$ 的中心，仅当：(i) 该层半径 $r_i$ 落入长为 $|d(u,w_s)-d(v,w_s)|\le d(u,v)$ 的临界区间（条件于 $\beta$ 的概率至多 $\frac{d(u,v)}{2^{i-1}}$），且 (ii) 在距 $\{u,v\}$ 不远于 $w_s$ 的前 $s$ 个点中，$w_s$ 在随机排列 $\pi$ 中排第一（概率恰为 $1/s$）。乘以该层树距贡献 $O(2^i)$ 并对 $s=1,\dots,n$ 求和，因因子 $2^i$ 精确相消，立得 $\E[d_T(u,v)] \le O(d(u,v))\sum_{s=1}^n \frac{1}{s} = O(\log n)\,d(u,v)$。
+\end{proof}
+
+FRT 嵌入立即将大量树度量上的高效算法（例如把定理~\ref{thm:ch8-k-server}(2) 的树上双覆盖算法与 FRT 结合，或求解多商品割、无感知路由与买整散网络设计）自动推广为一般度量空间上的 $O(\log n)$-近似或随机竞争算法。
+
+最后考察\term{数据流与草图算法}（streaming and sketching algorithms）：面对依次到达的海量更新流（维护频率向量 $f\in\R^n$，第 $t$ 步更新 $f_{i_t}\leftarrow f_{i_t}+\Delta_t$），要求仅用 $O(\polylog n)$ 空间近似计算核心统计量（与卷六·第~15 章的 Count-Sketch 直接衔接）。
+
+\begin{theorem}[三大核心流式草图：AMS $F_2$、Flajolet--Martin/HyperLogLog 与 Count-Min 草图]\label{thm:ch8-streaming-sketching}\idxtarget{idx:ch8-streaming-sketch}
+设流式频率向量 $f=(f_1,\dots,f_n)\in\R^n$，记第 $k$ 阶频率矩 $F_k\coloneqq\sum_{i:f_i\neq 0}|f_i|^k$（特别地，$F_0=|\mathrm{supp}(f)|$ 为不同元素数，$F_1=\|f\|_1$，$F_2=\|f\|_2^2$）。
+\begin{enumerate}
+  \item \textbf{AMS（Alon--Matias--Szegedy）$F_2$ 估计器}：取 $4$-重独立 Rademacher 哈希函数 $\sigma:[n]\to\{-1,+1\}$（仅需 $O(\log n)$ 比特随机种子，如有限域上三次随机多项式），在线维护线性草图 $Z\coloneqq\sum_{i=1}^n \sigma(i)f_i$。则 $X\coloneqq Z^2$ 满足
+  \begin{equation}\label{eq:ch8-ams-f2}
+    \E[X] = F_2, \qquad \Var(X) \le 2\,F_2^2.
+  \end{equation}
+  并行维护 $t=O(\varepsilon^{-2})$ 组独立副本取均值、再对 $r=O(\log(1/\delta))$ 组均值取中位数，即以 $O(\varepsilon^{-2}\log(1/\delta)\log n)$ 空间在概率 $1-\delta$ 下给出 $F_2$ 的 $(1\pm\varepsilon)$-近似。
+  \item \textbf{Flajolet--Martin 与 HyperLogLog（$F_0$ 基数估计）}：利用哈希函数 $h:[n]\to\{0,1\}^L$ 统计流中出现元素的最大前导零位数 $M\coloneqq\max_{i:f_i>0}\rho(h(i))$，由于 $F_0$ 个独立均匀二进制串的最大前导零期望约为 $\log_2 F_0$，故 $2^M$ 粗略刻画 $F_0$。\term{HyperLogLog} 将流按哈希前缀分入 $m$ 个桶并各自维护最大前导零 $M_1,\dots,M_m$，以调和平均 $\widehat{F}_0\coloneqq\alpha_m m^2\bigl(\sum_{j=1}^m 2^{-M_j}\bigr)^{-1}$ 抑制极端值方差，仅用 $O(m\log\log n)$ 比特即可实现约 $1.04/\sqrt{m}$ 的相对标准误差。
+  \item \textbf{Count-Min 草图（非负流点查询与重击者）}：设流更新均非负（$f\ge 0$）。选取宽度 $w\coloneqq\lceil e/\varepsilon\rceil$、深度 $d\coloneqq\lceil\ln(1/\delta)\rceil$ 的二维计数表 $C\in\R^{d\times w}$ 及 $d$ 个独立两两独立哈希函数 $h_1,\dots,h_d:[n]\to[w]$；更新 $(i,\Delta)$ 时对每行 $r\in[d]$ 执行 $C[r,h_r(i)]\leftarrow C[r,h_r(i)]+\Delta$；查询 $f_i$ 时输出 $\hat{f}_i\coloneqq\min_{1\le r\le d} C[r,h_r(i)]$。则恒有 $\hat{f}_i\ge f_i$，且
+  \begin{equation}\label{eq:ch8-count-min}
+    \Prob\!\bigl[\hat{f}_i \le f_i + \varepsilon\|f\|_1\bigr] \ge 1 - \delta.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 展开 $X=Z^2=\sum_i \sigma(i)^2 f_i^2 + \sum_{i\neq j}\sigma(i)\sigma(j)f_i f_j$。由 $\sigma(i)^2=1$ 及两两独立性 $\E[\sigma(i)\sigma(j)]=0$（$i\neq j$），得 $\E[X]=\sum_i f_i^2=F_2$。再展开四阶矩 $X^2=\sum_{i,j,k,\ell}\sigma(i)\sigma(j)\sigma(k)\sigma(\ell)f_i f_j f_k f_\ell$：由 $4$-重独立性，凡含奇数次某下标的项期望皆为零，唯留 $i=j=k=\ell$（和为 $\sum_i f_i^4$）及下标两两配对的 $3$ 种方式（和为 $3\sum_{i\neq j}f_i^2 f_j^2$）。故
+\begin{align*}
+  \Var(X) &= \E[X^2] - (\E[X])^2 \\
+  &= \Bigl(\sum_i f_i^4 + 3\sum_{i\neq j}f_i^2 f_j^2\Bigr)
+    - \Bigl(\sum_i f_i^4 + \sum_{i\neq j}f_i^2 f_j^2\Bigr) \\
+  &= 2\sum_{i\neq j} f_i^2 f_j^2 \le 2\,F_2^2.
+\end{align*}
+对 $t=\lceil 8/\varepsilon^2\rceil$ 份独立副本取平均使方差降至 $\le \frac{1}{4}\varepsilon^2 F_2^2$，由 Chebyshev 不等式单组误差超 $\varepsilon F_2$ 概率至多 $1/4$；再取 $r=O(\log(1/\delta))$ 组中位数并用 Chernoff 界即将失败概率压至 $\le\delta$。
+
+(3) 因全部 $f_j\ge 0$，每行计数 $C[r,h_r(i)] = f_i + \sum_{j\neq i} f_j\mathbf{1}_{h_r(j)=h_r(i)}\ge f_i$，故 $\hat{f}_i\ge f_i$ 恒成立。记第 $r$ 行碰撞误差 $E_r\coloneqq C[r,h_r(i)]-f_i\ge 0$。由两两独立性 $\Prob[h_r(j)=h_r(i)]=1/w$，有 $\E[E_r]=\frac{1}{w}\sum_{j\neq i} f_j \le \frac{\|f\|_1}{w}\le \frac{\varepsilon}{e}\|f\|_1$。由 Markov 不等式，$\Prob[E_r > \varepsilon\|f\|_1] \le \frac{\E[E_r]}{\varepsilon\|f\|_1} \le e^{-1}$。各行独立，故 $\Prob[\hat{f}_i > f_i+\varepsilon\|f\|_1] = \prod_{r=1}^d \Prob[E_r>\varepsilon\|f\|_1] \le e^{-d}\le \delta$。（若允许负向删除更新，只需像卷六·第~15 章的 Count-Sketch 那样为每行引入独立随机符号 $\sigma_r(i)\in\{\pm 1\}$ 并以中位数代替最小值，即可将误差界收紧为更强的 $\ell_2$ 尾项误差 $\varepsilon\|f_{\mathrm{tail}}\|_2$。）
+\end{proof}
 
 \begin{pitfall}[拟阵交与在线随机化的两类常见误区]
 \begin{enumerate}

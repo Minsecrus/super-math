@@ -172,6 +172,38 @@ DP(\tilde g)h = \Delta h + \text{低阶项}, \qquad \sigma(DP(\tilde g))(x, \xi)
 其零点恰好刻画了自相似收缩子。
 \end{remark}
 
+\subsection{Yamabe 问题与 Brendle--Schoen 微分球面定理}\label{subsec:ch6-yamabe-sphere}
+
+在二维曲面上，归一化 Ricci 流把任意度规在共形类内演变为常 Gauss 曲率度规。当维数 $n \ge 3$ 时，这一几何均匀化问题自然分化为两条深刻主线：固定共形类寻找常标量曲率度规的\textbf{Yamabe 问题}，以及高维正曲率夹紧流形沿 Ricci 流演变为圆球面的\textbf{微分球面定理}。
+
+\begin{theorem}[Yamabe 问题与 Yamabe--Trudinger--Aubin--Schoen 解决]\label{thm:ch6-yamabe}\idxtarget{idx:ch6-yamabe-problem}
+设 $(M^n, g)$（$n \ge 3$）为闭连通 Riemann 流形。作共形变换 $\tilde g = u^{\frac{4}{n-2}} g$（$u \in C^\infty(M),\, u > 0$），则新度规的标量曲率为常数 $\lambda \in \R$ 当且仅当 $u$ 满足临界半线性椭圆方程（\term{Yamabe 方程}）：
+\begin{equation}\label{eq:ch6-yamabe-pde}
+  L_g u \coloneqq -\frac{4(n - 1)}{n - 2}\Delta_g u + \Scal_g\, u = \lambda\, u^{\frac{n+2}{n-2}},
+\end{equation}
+其中 $L_g$ 称为\term{共形 Laplace 算子}。定义\term{Yamabe 泛函}与共形不变量\term{Yamabe 常数}（记临界 Sobolev 指数 $p^* \coloneqq \frac{2n}{n-2}$）：
+\begin{align*}
+  Q(u) &\coloneqq \frac{\displaystyle\int_M \Bigl(\frac{4(n-1)}{n-2}|\nabla_g u|^2 + \Scal_g\, u^2\Bigr)\,\dd V_g}{\Bigl(\displaystyle\int_M |u|^{p^*}\,\dd V_g\Bigr)^{2/p^*}}, \\
+  Y(M, [g]) &\coloneqq \inf_{u \in C^\infty(M)\setminus\{0\}} Q(u).
+\end{align*}
+则任意闭流形 $(M^n, g)$（$n \ge 3$）的共形类 $[g]$ 中总存在光滑度规 $\tilde g \in [g]$ 达到下确界 $Y(M, [g])$，因而具有常标量曲率。
+\end{theorem}
+
+方程~\eqref{eq:ch6-yamabe-pde} 的核心分析困难在于指数 $p^* = \frac{2n}{n-2}$ 恰为 Sobolev 嵌入 $H^1(M) \into L^{p^*}(M)$ 丧失紧性的临界值（能量可能集中为球面“气泡”）。该问题的完整解决历经四个阶段：(1) Trudinger 证明了 $Y(M,[g]) \le 0$ 情形并确立一般紧性判据——只要严格不等式 $Y(M,[g]) < Y(S^n, [g_{\mathrm{round}}])$ 成立，极小化列便不发生冒泡从而存在光滑解；(2) Aubin 在 $n \ge 6$ 且 $(M, g)$ 非局部共形平坦时，利用第~4.2 节 Weyl 张量 $|W|^2 > 0$ 构造局部集中测试函数证得 $Y(M,[g]) < Y(S^n)$；(3) Schoen 在剩余情形（$n = 3, 4, 5$ 或局部共形平坦而非共形球面）利用 $L_g$ 的 Green 函数将流形共形展开为渐近平坦空间，并借助广义相对论的\term{正质量定理}（ADM 质量严格为正）最终证明严格不等式 $Y(M,[g]) < Y(S^n)$。此外，在共形类内演化的\term{Yamabe 流} $\partial_t g = (\bar{\Scal} - \Scal)g$ 亦提供了求解式~\eqref{eq:ch6-yamabe-pde} 的抛物演化路径。
+
+另一方面，Ricci 流在维数 $n \ge 4$ 同样取得了突破经典拓扑比较方法的微分刚性成果。
+
+\begin{theorem}[Brendle--Schoen $1/4$-夹紧微分球面定理]\label{thm:ch6-brendle-schoen}\idxtarget{idx:ch6-brendle-schoen}
+设 $(M^n, g)$（$n \ge 4$）为闭连通 Riemann 流形，且在每一点 $p \in M$ 处满足\term{严格逐点 $1/4$-夹紧条件}：对 $T_p M$ 中任意两个二维切平面 $\pi_1, \pi_2$，均有
+\[
+  0 < \frac{1}{4} K_p(\pi_2) < K_p(\pi_1)
+\]
+（即在每点处极小与极大截面曲率之比严格大于 $1/4$）。
+则归一化 Ricci 流从 $g$ 出发对所有时间 $t \ge 0$ 存在，并光滑指数收敛于常正截面曲率度规。特别地，$M$ \textbf{微分同胚}于球面空间形式 $S^n/\Gamma$；若 $M$ 单连通，则 $M$ 微分同胚于标准球面 $S^n$。
+\end{theorem}
+
+经典的 Berger--Klingenberg 球面定理仅在整体 $1/4$-夹紧条件下通过比较几何证得 $M$ 与 $S^n$ \emph{同胚}，无法排除 Milnor 怪球等异种光滑结构。Brendle 与 Schoen 证明：严格逐点 $1/4$-夹紧蕴含乘积 $M \times \R^2$ 具有\term{正迷向曲率}（PIC2），且该代数曲率锥条件在 Hamilton 张量极值原理下沿 Ricci 流严格保持不变，迫使曲率夹紧比不断改善并最终流向常曲率圆球面，从而确立了微分同胚刚性。夹紧常数 $1/4$ 不可放宽：配备 Fubini--Study 度规的复射影空间 $\CP^m$（$m \ge 2$）截面曲率落于闭区间 $[1, 4]$，但与球面并不同胚。
+
 % ============================================================================
 \section{伪 Riemann 流形与 Lorentz 因果结构}\label{sec:ch6-lorentz}
 % ============================================================================
@@ -257,6 +289,69 @@ DP(\tilde g)h = \Delta h + \text{低阶项}, \qquad \sigma(DP(\tilde g))(x, \xi)
   \item \textbf{极值测地线未必存在}：即使在测地完备的 Lorentz 流形（如反 de Sitter 时空）中，因果相连的两点间也未必存在连接它们的测地线。
 \end{enumerate}
 \end{pitfall}
+
+\subsection[全局双曲性、Raychaudhuri 与奇点定理]{全局双曲性、Raychaudhuri 方程与 Penrose--Hawking 奇点定理}\label{subsec:ch6-singularity}
+
+为了在广义相对论中既保证场方程初值问题（Cauchy 问题）良定，又恢复因果点对间极值测地线的存在性，需要引入 Lorentz 因果理论中最强的正则性条件——全局双曲性。
+
+\begin{definition}[Cauchy 超曲面与全局双曲时空]\label{def:ch6-globally-hyperbolic}
+设 $(M^n, g)$ 为时间定向时空。
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item 称子集 $\Sigma \subset M$ 为\term{Cauchy 超曲面}（Cauchy hypersurface），若每条不可延拓的类时曲线都恰好与 $\Sigma$ 相交一次（且 $\Sigma$ 上任意两点间无类时曲线相连）。
+  \item 称 $(M, g)$ 为\term{全局双曲时空}（globally hyperbolic spacetime），若它满足因果性（无闭合因果曲线）且对任意 $p, q \in M$，因果菱形 $J^+(p) \cap J^-(q)$ 均为紧集。
+\end{enumerate}
+\end{definition}
+
+\textbf{Geroch--Bernal--S\'anchez 分裂定理}表明：$(M, g)$ 全局双曲当且仅当它存在光滑类空 Cauchy 超曲面 $\Sigma$；此时时空整体等距分裂为 $M \cong \R \times \Sigma$，度规形如 $g = -\beta\,\dd t^2 + g_t$（$\beta > 0$ 光滑，$g_t$ 为 $\Sigma$ 上的光滑 Riemann 度规族，每片 $\{t\}\times\Sigma$ 均为类空 Cauchy 超曲面）。全局双曲性恰是 Lorentz 版的 Hopf--Rinow 替代条件：对任意满足 $q \in J^+(p)$ 的两点，存在连接 $p$ 到 $q$ 的极值因果测地线（极大化固有时），且无焦点的局部极大化性质可延拓至整体因果边界。
+
+下面在四维时空中建立刻画引力汇聚效应的核心微分方程。设 $U$ 为单位未来定向类时测地线簇的切向量场（$g(U, U) = -1$，$\nabla_U U = 0$，仿射参数记为固有时 $\tau$）。记正交空间投影张量 $h_{\mu\nu} \coloneqq g_{\mu\nu} + U_\mu U_\nu$，将速度梯度张量 $B_{\mu\nu} \coloneqq \nabla_\nu U_\mu$（因 $U^\mu B_{\mu\nu} = U^\nu B_{\mu\nu} = 0$ 而纯空间）分解为三部分：
+\[
+  B_{\mu\nu} = \frac{1}{3}\theta\, h_{\mu\nu} + \sigma_{\mu\nu} + \omega_{\mu\nu},
+\]
+其中\term{膨胀标量} $\theta \coloneqq \nabla_\mu U^\mu = h^{\mu\nu}B_{\mu\nu}$ 度量截面体积的相对变化率，无迹对称部分\term{剪切张量} $\sigma_{\mu\nu} \coloneqq B_{(\mu\nu)} - \frac{1}{3}\theta h_{\mu\nu}$ 度量形状畸变，反对称部分\term{涡旋张量} $\omega_{\mu\nu} \coloneqq B_{[\mu\nu]}$ 度量旋转（当 $U$ 正交于一族超曲面时，由 Frobenius 定理有 $\omega_{\mu\nu} \equiv 0$）。
+
+\begin{proposition}[Raychaudhuri 方程与聚焦定理]\label{prop:ch6-raychaudhuri}
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item 在四维时空中，沿单位类时测地线簇 $U$，膨胀标量满足\term{Raychaudhuri 方程}：
+  \begin{equation}\label{eq:ch6-raychaudhuri}
+    \frac{\dd\theta}{\dd\tau}
+    = -\frac{1}{3}\theta^2 - \sigma_{\mu\nu}\sigma^{\mu\nu}
+      + \omega_{\mu\nu}\omega^{\mu\nu} - \Ric(U, U).
+  \end{equation}
+  类似地，对四维时空中超曲面正交（无涡旋）的类光测地线簇 $K$（仿射参数 $\lambda$，横向屏幕空间维数为 $2$），系数 $\frac{1}{3}$ 换为 $\frac{1}{2}$：
+  \begin{equation}\label{eq:ch6-raychaudhuri-null}
+    \frac{\dd\theta}{\dd\lambda}
+    = -\frac{1}{2}\theta^2 - \hat\sigma_{AB}\hat\sigma^{AB} - \Ric(K, K).
+  \end{equation}
+  \item \textbf{聚焦定理}：若无涡旋（$\omega = 0$）且满足汇聚条件 $\Ric(U, U) \ge 0$（类时情形，对应广义相对论强能量条件）或 $\Ric(K, K) \ge 0$（类光情形，对应类光能量条件），则一旦初值 $\theta(0) = \theta_0 < 0$，必在有限仿射参数 $\tau \le 3/|\theta_0|$（类光情形 $\lambda \le 2/|\theta_0|$）内出现 $\theta \to -\infty$（即测地线簇聚焦产生共轭点或焦点）。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) 利用曲率交换子 $(\nabla_\rho\nabla_\mu - \nabla_\mu\nabla_\rho)U^\mu = R^\mu{}_{\lambda\rho\mu} U^\lambda = -R_{\lambda\rho} U^\lambda$（见下节定理~\ref{thm:ch6-einstein-bianchi} 证明中的缩并符号）及 $\nabla_U U = 0$，计算：
+\begin{align*}
+  \frac{\dd\theta}{\dd\tau}
+  &= U^\rho\nabla_\rho(\nabla_\mu U^\mu)
+   = U^\rho\nabla_\mu(\nabla_\rho U^\mu) - R_{\lambda\rho} U^\lambda U^\rho \\
+  &= \nabla_\mu(U^\rho\nabla_\rho U^\mu) - (\nabla_\mu U^\rho)(\nabla_\rho U^\mu) - \Ric(U, U) \\
+  &= -B^\rho{}_\mu B^\mu{}_\rho - \Ric(U, U).
+\end{align*}
+代入分解 $B_{\mu\nu} = \frac{1}{3}\theta h_{\mu\nu} + \sigma_{\mu\nu} + \omega_{\mu\nu}$，因三项正交且 $\omega_{\mu\nu}\omega^{\nu\mu} = -\omega_{\mu\nu}\omega^{\mu\nu}$，得 $B^\rho{}_\mu B^\mu{}_\rho = \frac{1}{3}\theta^2 + \sigma_{\mu\nu}\sigma^{\mu\nu} - \omega_{\mu\nu}\omega^{\mu\nu}$，立得式~\eqref{eq:ch6-raychaudhuri}。类光情形在二维商屏幕空间上同理。
+
+(2) 由 $\sigma_{\mu\nu}\sigma^{\mu\nu} \ge 0$、$\omega = 0$ 与 $\Ric(U, U) \ge 0$，式~\eqref{eq:ch6-raychaudhuri} 化为 Riccati 不等式 $\frac{\dd\theta}{\dd\tau} \le -\frac{1}{3}\theta^2$，即 $\frac{\dd}{\dd\tau}(\theta^{-1}) \ge \frac{1}{3}$。积分得 $\theta(\tau)^{-1} \ge \theta_0^{-1} + \frac{1}{3}\tau$，因 $\theta_0^{-1} < 0$，右端至迟在 $\tau = 3/|\theta_0|$ 前穿越零点，迫使 $\theta(\tau) \to -\infty$。类光情形将 $3$ 换为 $2$ 即证。
+\end{proof}
+
+结合全局双曲性与聚焦定理，Penrose 与 Hawking 证明了引力坍缩与膨胀宇宙中时空奇点（测地不完备性）的普遍必然性，无需任何球对称假设。
+
+\begin{theorem}[Penrose 与 Hawking 奇点定理]\label{thm:ch6-penrose-hawking}\idxtarget{idx:ch6-penrose-hawking}
+设 $(M^4, g)$ 为四维全局双曲时空。
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item \textbf{Penrose 黑洞奇点定理}：若 $M$ 包含一个非紧致 Cauchy 超曲面 $\Sigma$，满足类光汇聚条件 $\Ric(K, K) \ge 0$（对一切类光向量 $K$），且存在一个\term{闭陷俘曲面}（closed trapped surface，即紧致无边类空二维曲面 $S \subset M$，其未来定向外向与内向两族正交类光法测地线的初始膨胀率均严格为负：$\theta_+ < 0$ 且 $\theta_- < 0$），则 $(M, g)$ 必为\term{未来类光测地不完备}（存在在有限仿射参数内不可延拓的未来定向类光测地线）。
+  \item \textbf{Hawking 宇宙学奇点定理}：若 $M$ 满足强能量条件 $\Ric(U, U) \ge 0$（对一切类时向量 $U$），且存在光滑类空 Cauchy 超曲面 $\Sigma$，其未来法向平均曲率（宇宙膨胀率）一致有正下界 $\theta \ge \theta_0 > 0$（等价于向过去方向一致汇聚 $\le -\theta_0$），则自 $\Sigma$ 出发的任意过去定向类时测地线的固有时长不超过 $3/\theta_0$，故 $(M, g)$ 必为\term{过去类时测地不完备}。
+\end{enumerate}
+\end{theorem}
+
+Penrose 定理的证明综合了因果拓扑与聚焦分析：反设全部未来类光测地线完备。因 $S$ 紧且 $\theta_\pm < 0$，由命题~\ref{prop:ch6-raychaudhuri}(2) 知自 $S$ 出发的每条正交类光测地线均在一致有界仿射参数内遭遇焦点，而越过焦点后的曲线不再落于因果未来边界 $\partial J^+(S)$ 上（类似第~5.2 节测地线越过共轭点即丧失极值性），从而推出 $\partial J^+(S)$ 紧致；另一方面，$\partial J^+(S)$ 是无边非类时拓扑三维流形，沿全局类时向量场积分流将其连续单射投射到 Cauchy 超曲面 $\Sigma$ 中，由区域不变性像集既开又紧（从而闭），迫使像为整个 $\Sigma$，与 $\Sigma$ 非紧矛盾。Hawking 定理则类似地利用全局双曲性从极大化过去类时测地线与聚焦界 $3/\theta_0$ 直接导出矛盾。
 
 % ============================================================================
 \section{Einstein 场方程、Schwarzschild 真空解与测地偏离}\label{sec:ch6-einstein}
@@ -403,6 +498,19 @@ u''(\phi) + u = 3M u^2.
   \item \textbf{弱场光线偏折}（$M/b \ll 1$）：以平直解 $u_0(\phi) = \frac{1}{b}\sin\phi$ 代入右端微扰求解 $u_1'' + u_1 = \frac{3M}{b^2}\sin^2\phi$，得 $u(\phi) \approx \frac{\sin\phi}{b} + \frac{M}{b^2}(1 + \cos^2\phi)$，令 $u \to 0$ 得渐近偏折角 $\Delta\phi \approx \frac{4M}{b}$（二阶修正为 $\frac{4M}{b} + \frac{15\pi}{4}\frac{M^2}{b^2}$），为 Newton 微粒估计的两倍。
   \item \textbf{强场光子球}：常解 $u = 3M u^2$ 给出 $r = 3M$ 处的不稳定圆轨道（\term{光子球}），对应临界瞄准距 $b_c = 3\sqrt{3} M \approx 5.1962 M$：瞄准距 $b < b_c$ 的光子必然落入视界被捕获，$b \to b_c^+$ 的光子则会绕黑洞盘旋多圈后逃逸。
 \end{itemize}
+
+\begin{remark}[旋转黑洞：Kerr 真空度规概览]\label{rem:ch6-kerr}
+若将球对称条件放宽为轴对称稳态真空（$R_{\mu\nu} = 0$），广义相对论给出由质量 $M > 0$ 与单位质量角动量 $a = J/M$（$0 \le |a| \le M$）双参数确定的\term{Kerr 度规}。在 Boyer--Lindquist 坐标 $(t, r, \theta, \phi)$ 下，记 $\Sigma \coloneqq r^2 + a^2\cos^2\theta$ 与 $\Delta \coloneqq r^2 - 2Mr + a^2$，线元为
+\begin{align*}
+  \dd s^2 &= -\!\left(1 - \frac{2Mr}{\Sigma}\right)\dd t^2
+             - \frac{4Mar\sin^2\theta}{\Sigma}\,\dd t\,\dd\phi
+             + \frac{\Sigma}{\Delta}\,\dd r^2 \\
+          &\quad + \Sigma\,\dd\theta^2
+             + \!\left(r^2 + a^2 + \frac{2Ma^2 r\sin^2\theta}{\Sigma}\right)
+               \sin^2\theta\,\dd\phi^2.
+\end{align*}
+当 $a = 0$ 时它精确退化为 Schwarzschild 度规~\eqref{eq:ch6-schwarzschild}；当 $a \neq 0$ 时呈现四项全新几何特征：(1) 虽存在对易 Killing 场 $\partial_t, \partial_\phi$（稳态轴对称），但交叉项 $g_{t\phi} \neq 0$ 使 $\partial_t$ 不再超曲面正交（非静态），产生物理上的\term{参考系拖拽}效应；(2) $\Delta = 0$ 给出外事件视界与内 Cauchy 视界 $r_\pm = M \pm \sqrt{M^2 - a^2}$；(3) 在静态极限面 $r_{\mathrm{erg}}(\theta) = M + \sqrt{M^2 - a^2\cos^2\theta}$（$g_{tt} = 0$）与外视界 $r_+$ 之间构成\term{能层}（ergosphere），其中 $\partial_t$ 变为类空，任意观察者被迫随黑洞同向旋转，且允许通过 Penrose 过程提取黑洞转动能；(4) 真曲率奇点位于 $\Sigma = 0$（即 $r = 0, \theta = \pi/2$），形成半径为 $a$ 的赤道\term{环状奇点}。黑洞唯一性（无毛）定理进一步表明，Kerr 族囊括了四维渐近平坦稳态真空黑洞的全部解。
+\end{remark}
 
 \subsection{测地偏离方程：潮汐力即 Riemann 曲率}\label{subsec:ch6-geodesic-deviation}
 

@@ -178,6 +178,8 @@ $$
 
 ## 20.3 停时、可选停时定理与 Doob–Meyer 分解
 
+### 20.3.1 停时、可选停时定理与最优停时（Snell 包络）
+
 > [!NOTE] 定义 20.10（停时与停时 $\sigma$-代数）
 > 设 $(\mathcal{F}_t)_{t \in I}$ 为滤子。随机时刻 $\tau : \Omega \to I \cup \{\infty\}$ 称为**停时**（stopping time），若对一切 $t \in I$ 均有 $\{\tau \le t\} \in \mathcal{F}_t$（决策“是否在时刻 $t$ 之前停止”仅依赖截至 $t$ 的历史信息，不依赖未来信息）。定义**停时 $\sigma$-代数**为
 >
@@ -229,9 +231,49 @@ $$
 >
 >   可选停时定理为何失效？因为 $\mathbb{E}[\tau] = +\infty$，且停止鞅 $M_n = S_{n \wedge \tau}$ 虽几乎必然收敛于 $1$，却**非一致可积**：等价地，令 $X_n = 1 - S_{n \wedge \tau}$ 是初值为 $1$ 的非负鞅，几乎必然趋零而期望恒为 $1$。在触及 $+1$ 之前，路径的潜在回撤深度无界——任何有限本金（加设下吸收壁 $-a$）都会立刻将 $\tau$ 变为可积停时，使 $\mathbb{E}[S_\tau] = 0$ 重新成立。
 
+若博弈并不公平（或允许择时兑现随时间演化的收益序列 $Z_n$），应当何时停止以最大化期望收益？这引出**最优停时问题**（optimal stopping）与 **Snell 包络**的逆向动态规划刻画：
+
+> [!IMPORTANT] 定理 20.12（离散时间最优停时与 Snell 包络）
+> 设 $(Z_n)_{n=0}^N$ 为有限时域上的 $(\mathcal{F}_n)$-适应可积收益序列，记取值于 $\{n, n+1, \dots, N\}$ 的全体停时之集为 $\mathcal{T}_{n, N}$。沿时间逆向递推定义 **Snell 包络**（Snell envelope）$(U_n)_{n=0}^N$：
+>
+> $$
+> \begin{aligned}
+> U_N &\coloneqq Z_N, \\
+>     U_n &\coloneqq \max\Bigl(Z_n,\; \mathbb{E}\bigl[U_{n+1} \mid \mathcal{F}_n\bigr]\Bigr) \quad (n = N-1, \dots, 0).
+> \end{aligned}
+> $$
+>
+>   则：
+>
+> 1. $(U_n)_{n=0}^N$ 是控制 $(Z_n)$ 的**最小上鞅**（即 $U_n \ge Z_n$ 且对任意满足 $V_n \ge Z_n$ 的上鞅 $(V_n)$ 均有 $V_n \ge U_n$ a.s.）；
+> 2. 对每个 $n \in \{0, \dots, N\}$，成立动态最优值刻画
+>
+> $$
+> U_n = \operatorname*{ess\,sup}_{\tau \in \mathcal{T}_{n, N}} \mathbb{E}\bigl[Z_\tau \mid \mathcal{F}_n\bigr] \qquad \text{a.s.},
+> $$
+>
+>     且首次接触停时 $\tau_n^* \coloneqq \inf\{k \ge n \mid U_k = Z_k\} \in \mathcal{T}_{n, N}$ 达到最大期望收益：$U_n = \mathbb{E}[Z_{\tau_n^*} \mid \mathcal{F}_n]$，并且停止过程 $(U_{k \wedge \tau_n^*})_{k=n}^N$ 是鞅。
+
+**证明.** **(1)** 由定义显然 $U_n \ge Z_n$ 且 $U_n \ge \mathbb{E}[U_{n+1} \mid \mathcal{F}_n]$，故 $(U_n)$ 是控制 $(Z_n)$ 的上鞅。若 $(V_n)$ 是任意控制 $(Z_n)$ 的上鞅，逆向归纳：基步 $V_N \ge Z_N = U_N$；若 $V_{n+1} \ge U_{n+1}$，则由条件期望保序性与上鞅性得 $V_n \ge \mathbb{E}[V_{n+1}\mid\mathcal{F}_n] \ge \mathbb{E}[U_{n+1}\mid\mathcal{F}_n]$，加之 $V_n \ge Z_n$，即得 $V_n \ge \max(Z_n, \mathbb{E}[U_{n+1}\mid\mathcal{F}_n]) = U_n$。
+
+  **(2)** 对任意停时 $\tau \in \mathcal{T}_{n, N}$，因为 $(U_k)$ 是上鞅，对有界停时 $n \le \tau \le N$ 应用可选停时定理（定理 20.11(1)）得 $U_n \ge \mathbb{E}[U_\tau \mid \mathcal{F}_n] \ge \mathbb{E}[Z_\tau \mid \mathcal{F}_n]$。反之，考察首次接触停时 $\tau^* \coloneqq \tau_n^*$（因 $U_N = Z_N$，故 $n \le \tau^* \le N$）。对每个 $k \in \{n, \dots, N-1\}$，事件 $\{\tau^* > k\} \in \mathcal{F}_k$ 上必有 $U_k > Z_k$，按定义立知 $U_k = \mathbb{E}[U_{k+1} \mid \mathcal{F}_k]$。于是
+  
+$$
+\begin{aligned}
+\mathbb{E}\bigl[U_{(k+1)\wedge\tau^*} - U_{k\wedge\tau^*} \mid \mathcal{F}_k\bigr]
+    &= \mathbf{1}_{\{\tau^* > k\}}\bigl(\mathbb{E}[U_{k+1} \mid \mathcal{F}_k] - U_k\bigr) = 0,
+\end{aligned}
+$$
+
+  表明 $(U_{k \wedge \tau^*})_{k=n}^N$ 为鞅。从而 $U_n = \mathbb{E}[U_{N \wedge \tau^*} \mid \mathcal{F}_n] = \mathbb{E}[U_{\tau^*} \mid \mathcal{F}_n] = \mathbb{E}[Z_{\tau^*} \mid \mathcal{F}_n]$，证毕。 $\blacksquare$
+
+在连续时间扩散过程情形（如美式期权定价），Snell 包络 $U_t = v(t, X_t)$ 满足互补变分不等式 $\min\bigl(-(\partial_t + \mathcal{L})v,\; v - g\bigr) = 0$，其停时区域 $\{v = g\}$ 正对应第 17 章障碍问题中的重合集，而继续持有区与停时区的分界线即是自由边界。
+
+### 20.3.2 Doob–Meyer 分解、BDG 不等式与鞅表示定理
+
 最后，如何将任意带漂移的下鞅拆解为“纯公平鞅 + 可预测趋势”？离散情形立即可构造，连续时间则通向随机微积分的深层结构：
 
-> [!IMPORTANT] 定理 20.12（离散 Doob 分解与连续时间 Doob–Meyer 分解定理）
+> [!IMPORTANT] 定理 20.13（离散 Doob 分解与连续时间 Doob–Meyer 分解定理）
 > 1. **离散 Doob 分解**：任意可积适应序列 $(X_n)_{n \ge 0}$ 存在唯一分解 $X_n = X_0 + M_n + A_n$，其中 $(M_n)$ 为鞅、$(A_n)$ 为可预测过程且 $M_0 = A_0 = 0$。进一步，$X$ 为下鞅当且仅当 $A$ 几乎必然单调递增。
 > 2. **连续时间 Doob–Meyer 分解**：设滤子 $(\mathcal{F}_t)_{t \ge 0}$ 满足通常条件，$(X_t)_{t \ge 0}$ 为属于类 $(\mathrm{DL})$（对任意 $T > 0$，族 $\{X_\tau \mid \tau \le T \text{ 为停时}\}$ 一致可积）的右连左极下鞅。则存在唯一（至不可区分）分解
 >
@@ -250,6 +292,65 @@ $$
   反代立验 $M$ 为鞅、$A$ 可预测，且 $A_k - A_{k-1} \ge 0 \iff \mathbb{E}[X_k - X_{k-1} \mid \mathcal{F}_{k-1}] \ge 0$。特别对平方可积鞅 $M$，下鞅 $M_n^2$ 的递增补偿过程恰是**可预测二次变差** $\langle M \rangle_n \coloneqq \sum_{k=1}^n \mathbb{E}[(M_k - M_{k-1})^2 \mid \mathcal{F}_{k-1}]$。
 
   (2) 连续时间下无法对“相邻两步”直接求和，需沿二进分划做离散 Doob 分解并借类 $(\mathrm{DL})$ 与弱 $L^1$ 紧性取极限。其核心推论是：对任意连续平方可积鞅 $(M_t)$，下鞅 $M_t^2$ 具有唯一连续递增补偿过程 $\langle M \rangle_t$ 使 $M_t^2 - \langle M \rangle_t$ 成为鞅（对一般连续局部鞅则为局部鞅）；对第 21 章的标准布朗运动 $B_t$，这恰给出 $[B]_t = \langle B \rangle_t = t$，为一般半鞅随机积分奠定基础。 $\blacksquare$
+
+定理 20.13 赋予连续局部鞅以二次变差 $\langle M \rangle_t$。在随机微分方程的高阶矩估计与半鞅分析中，需要用二次变差 $\langle M \rangle_T^{1/2}$ 双向精确控制整条轨迹的极大值 $M_T^* \coloneqq \sup_{0 \le t \le T} |M_t|$；这由经典的 **Burkholder–Davis–Gundy（BDG）不等式**给出（它是第 10 章 Littlewood–Paley 平方函数等价定理在鞅论中的精确对应）。
+
+> [!IMPORTANT] 定理 20.14（Burkholder–Davis–Gundy（BDG）不等式）
+> 对任意指数 $p \in (0, \infty)$，存在仅依赖 $p$ 的普适常数 $0 < c_p \le C_p < \infty$，使得对任意初值 $M_0 = 0$ 的连续局部鞅 $(M_t)_{t \ge 0}$ 及任意停时 $T$，均有双向矩等价估计：
+>
+> $$
+> c_p\,\mathbb{E}\bigl[\langle M \rangle_T^{p/2}\bigr]
+>     \le \mathbb{E}\bigl[(M_T^*)^p\bigr]
+>     \le C_p\,\mathbb{E}\bigl[\langle M \rangle_T^{p/2}\bigr],
+> $$
+>
+>   即 $\|M_T^*\|_{L^p} \asymp_p \|\langle M \rangle_T^{1/2}\|_{L^p}$。（对离散时间鞅，将 $\langle M \rangle_n$ 换为二次变差 $[M]_n \coloneqq \sum_{k=1}^n (M_k - M_{k-1})^2$，上述双向等价对一切 $p \in [1, \infty)$ 同样成立。）
+
+**$p = 2$ 精确证明、$p \ge 2$ 上界推导与一般 $p$ 机制.** **情形 $p = 2$**：通过停时局部化（$\tau_k = \inf\{t \mid |M_t| \vee \langle M \rangle_t \ge k\}$）并最终用单调收敛取极限，不妨设 $M$ 与 $\langle M \rangle$ 有界。因 $M_t^2 - \langle M \rangle_t$ 为零初值真鞅，有 $\mathbb{E}[M_T^2] = \mathbb{E}[\langle M \rangle_T]$。结合 Doob $L^2$ 极大不等式（定理 20.6(2)）立得
+  
+$$
+\mathbb{E}[\langle M \rangle_T] = \mathbb{E}[M_T^2] \le \mathbb{E}[(M_T^*)^2] \le 4\,\mathbb{E}[M_T^2] = 4\,\mathbb{E}[\langle M \rangle_T],
+$$
+
+  即 $c_2 = 1,\; C_2 = 4$。
+
+  **情形 $p > 2$ 的上界**：局部化使 $M, \langle M \rangle$ 有界后，借助第 21 章 It\^o 公式（定理 21.8）应用于 $C^2$ 函数 $x \mapsto |x|^p$（其二阶导数为 $p(p-1)|x|^{p-2}$）并取期望（局部鞅项因有界为零均值），得
+  
+$$
+\mathbb{E}\bigl[|M_T|^p\bigr] = \frac{p(p-1)}{2}\,\mathbb{E}\!\left[\int_0^T |M_s|^{p-2}\,\mathrm{d}\langle M \rangle_s\right]
+    \le \frac{p(p-1)}{2}\,\mathbb{E}\bigl[(M_T^*)^{p-2}\langle M \rangle_T\bigr].
+$$
+
+  对右端应用共轭指数为 $\frac{p}{p-2}$ 与 $\frac{p}{2}$ 的 Hölder 不等式，并结合 Doob $L^p$ 极大不等式 $\mathbb{E}[(M_T^*)^p] \le \bigl(\frac{p}{p-1}\bigr)^p \mathbb{E}[|M_T|^p]$：
+  
+$$
+\mathbb{E}\bigl[(M_T^*)^p\bigr] \le \frac{p(p-1)}{2}\left(\frac{p}{p-1}\right)^p
+    \bigl(\mathbb{E}[(M_T^*)^p]\bigr)^{\frac{p-2}{p}} \bigl(\mathbb{E}[\langle M \rangle_T^{p/2}]\bigr)^{\frac{2}{p}}.
+$$
+
+  消去左侧公共因子 $(\mathbb{E}[(M_T^*)^p])^{(p-2)/p}$ 后两边取 $p/2$ 次幂，即证上界 $\mathbb{E}[(M_T^*)^p] \le C_p\,\mathbb{E}[\langle M \rangle_T^{p/2}]$。对于全部 $p \in (0, \infty)$ 的双向估计（特别包含 $0 < p < 2$ 与下界），统一由 Burkholder–Gundy 的 **good-$\lambda$ 分布不等式**给出：对任意 $\beta > 1$ 与 $\delta > 0$，存在与 $\lambda > 0$ 无关的常数使 $\mathbb{P}(M_T^* > \beta\lambda,\; \langle M \rangle_T^{1/2} \le \delta\lambda) \le \frac{\delta^2}{(\beta-1)^2}\mathbb{P}(M_T^* > \lambda)$（以及交换 $M_T^*$ 与 $\langle M \rangle_T^{1/2}$ 的对称界），沿层饼公式对 $p\lambda^{p-1}\,\mathrm{d}\lambda$ 积分即得完整 BDG 不等式。 $\blacksquare$
+
+承前启后，本章以一座直连第 21 章随机微积分的桥梁收尾：在标准布朗运动生成的滤子下，*每一个*平方可积鞅都必然可以表示为布朗随机积分（没有“额外隐藏噪声”）。
+
+> [!IMPORTANT] 定理 20.15（It\^o 鞅表示定理（布朗滤子））
+> 设 $(B_t)_{t \in [0, T]}$ 为标准 $d$ 维布朗运动（见第 21 章定义 21.1），$(\mathcal{F}_t^B)_{t \in [0, T]}$ 为其完备化自然滤子。
+>
+> 1. 对任意平方可积随机变量 $F \in L^2(\Omega, \mathcal{F}_T^B, \mathbb{P})$，存在唯一的循序可测过程 $H \in L^2_{\mathrm{prog}}([0, T] \times \Omega; \mathbb{R}^d)$，使得
+>
+> $$
+> F = \mathbb{E}[F] + \int_0^T H_s \cdot \mathrm{d} B_s \qquad \text{a.s.}
+> $$
+> 2. 等价地，任意 $(\mathcal{F}_t^B)$-平方可积鞅 $(M_t)_{0 \le t \le T}$ 均存在唯一的 $H \in L^2_{\mathrm{prog}}$ 使其表示为 $M_t = M_0 + \int_0^t H_s \cdot \mathrm{d} B_s$（特别地，一切 $(\mathcal{F}_t^B)$-鞅皆有连续轨道修正）。
+
+**Hilbert 空间正交补证明骨架.** 记 $\mathcal{V} \coloneqq \bigl\{c + \int_0^T H_s\cdot\mathrm{d} B_s \;\big|\; c \in \mathbb{R},\; H \in L^2_{\mathrm{prog}}\bigr\} \subseteq L^2(\Omega, \mathcal{F}_T^B, \mathbb{P})$。由第 21 章 It\^o 等距（定理 21.7）知 $\mathcal{V}$ 是 $L^2(\mathcal{F}_T^B)$ 的**闭线性子空间**（亦同时保证表示元 $H$ 的唯一性）。只需证明正交补 $\mathcal{V}^\perp = \{0\}$。任取确定性分段常值函数 $f \in L^2([0, T]; \mathbb{R}^d)$，其 Doléans–Dade 指数 $\mathcal{E}(f)_t \coloneqq \exp\!\bigl(\int_0^t f_s\cdot\mathrm{d} B_s - \frac{1}{2}\int_0^t |f_s|^2\,\mathrm{d} s\bigr)$ 由 It\^o 公式满足 $\mathcal{E}(f)_T = 1 + \int_0^T \mathcal{E}(f)_s f_s\cdot\mathrm{d} B_s \in \mathcal{V}$。若 $Z \in \mathcal{V}^\perp$，则对任意分划 $0 = t_0 < t_1 < \dots < t_m = T$ 与实向量 $\alpha_1, \dots, \alpha_m \in \mathbb{R}^d$ 均有
+  
+$$
+\mathbb{E}\!\left[Z \exp\!\left(\sum_{k=1}^{m} \alpha_k \cdot (B_{t_k} - B_{t_{k-1}})\right)\right] = 0.
+$$
+
+  左端作为复变量 $(\alpha_1, \dots, \alpha_m) \in \mathbb{C}^{md}$ 的整函数在 $\mathbb{R}^{md}$ 上恒为零，由第 7 章解析延拓唯一性在纯虚轴 $\alpha_k = i\lambda_k$（$\lambda_k \in \mathbb{R}^d$）上亦恒为零。再由有限维特征函数唯一性及单调类定理，对一切 $A \in \mathcal{F}_T^B$ 均有 $\mathbb{E}[Z\mathbf{1}_A] = 0$，迫使 $Z = 0$ a.s.。故 $\mathcal{V} = L^2(\mathcal{F}_T^B)$，对 $F = M_T$ 取条件期望 $\mathbb{E}[\cdot \mid \mathcal{F}_t^B]$ 即立得 (2)。 $\blacksquare$
+
+鞅表示定理不仅是金融数学中完全市场动态复制（Black–Scholes 对冲）的理论支柱，其被积过程 $H_s$ 的显式计算也将由第 21 章 Malliavin 演算中的 Clark–Ocone 公式给出。
 
 ## 20.4 数值镜像：赌徒破产停时与非一致可积鞅反例
 

@@ -84,7 +84,7 @@ $$
 > [!IMPORTANT] 命题 16.9（$\mathrm{GL}_n$ 的 Borel 子群与约化性）
 > 设 $B\subseteq\mathrm{GL}_n$ 为上三角矩阵群，$T$ 为对角矩阵群，$U=U_n$。(1) $\mathrm{GL}_n$ 的 Borel 子群恰为完全旗的稳定子群，即 $B$ 的共轭；包含 $B$ 的抛物子群是分块上三角群（部分旗的稳定子群）。(2) $R_u(\mathrm{GL}_n)=1$，$R(\mathrm{GL}_n)$ 为纯量矩阵群 ${\mathbb{G}_m}$，故 $\mathrm{GL}_n$ 约化而不半单；$\mathrm{SL}_n$ 半单。(3) $B$ 可解但不约化：$R_u(B)=U$。
 
-**证明.** (1) $B$ 连通可解。设 $H\supseteq B$ 连通可解；由 Lie–Kolchin 定理 $H$ 稳定某个完全旗 $\mathcal F$，从而 $B$ 也稳定 $\mathcal F$。$k$ 无限，$B$ 含对角元两两不同的对角矩阵，故 $B$-稳定子空间是坐标直线之和；再由 $I+E_{ij}\in B$（$i<j$）把 $e_j$ 变为 $e_j+e_i$，$B$-稳定子空间只能是 $\langle e_1,\dots,e_i\rangle$，于是 $\mathcal F$ 是标准旗，$H\subseteq B$。故 $B$ 是 Borel 子群，由定理 16.8(1) 其余 Borel 子群都是它的共轭。分块上三角群含 $B$，由定理 16.8(2) 是抛物子群。反过来，包含 $B$ 的闭子群是若干 $B\dot wB$ 之并，可以证明它恰为某个 $P_I=\bigsqcup_{w\in W_I}B\dot wB$，其中 $W_I$ 是由 $I\subseteq\{s_1,\dots,s_{n-1}\}$ 生成的子群，$P_I$ 是相应的分块上三角群（证明从略；习题 3 验证 $n=3$ 时两个极大的 $P_I$ 满足 $P_i=B\sqcup B\dot s_iB$）。
+**证明.** (1) $B$ 连通可解。设 $H\supseteq B$ 连通可解；由 Lie–Kolchin 定理 $H$ 稳定某个完全旗 $\mathcal F$，从而 $B$ 也稳定 $\mathcal F$。$k$ 无限，$B$ 含对角元两两不同的对角矩阵，故 $B$-稳定子空间是坐标直线之和；再由 $I+E_{ij}\in B$（$i<j$）把 $e_j$ 变为 $e_j+e_i$，$B$-稳定子空间只能是 $\langle e_1,\dots,e_i\rangle$，于是 $\mathcal F$ 是标准旗，$H\subseteq B$。故 $B$ 是 Borel 子群，由定理 16.8(1) 其余 Borel 子群都是它的共轭。分块上三角群含 $B$，由定理 16.8(2) 是抛物子群。反过来，包含 $B$ 的闭子群是若干 $B\dot wB$ 之并，可以证明它恰为某个 $P_I=\bigsqcup_{w\in W_I}B\dot wB$，其中 $W_I$ 是由 $I\subseteq\{s_1,\dots,s_{n-1}\}$ 生成的子群，$P_I$ 是相应的分块上三角群（证明从略；习题 16.3 验证 $n=3$ 时两个极大的 $P_I$ 满足 $P_i=B\sqcup B\dot s_iB$）。
 
   (2) $R_u(\mathrm{GL}_n)$ 连通可解，含于某个 Borel 子群；它正规，而 Borel 子群两两共轭，故它含于每个 Borel 子群，特别地含于 $B\cap B^-=T$（$B^-$ 为下三角群，是 $B$ 被反序置换矩阵共轭所得）。$T$ 中幺幂元只有 $I$，故 $R_u(\mathrm{GL}_n)=1$。同理 $R(\mathrm{GL}_n)\subseteq T$；若 $t=\operatorname{diag}(t_1,\dots,t_n)\in R(\mathrm{GL}_n)$，由正规性 $(I+E_{ij})t(I-E_{ij})=t+(t_j-t_i)E_{ij}\in T$，得 $t_i=t_j$，故 $R(\mathrm{GL}_n)$ 含于纯量矩阵群；后者连通可解正规，故二者相等。对 $\mathrm{SL}_n$ 同样得 $R(\mathrm{SL}_n)\subseteq\mu_n\cdot I$，它是有限的，连通性迫使 $R(\mathrm{SL}_n)=1$。(3) $U$ 是 $B$ 的连通幺幂正规子群，$B/U\cong T$ 中无非平凡幺幂元。 $\blacksquare$
 
@@ -128,13 +128,70 @@ $$
 > **注 16.14（Schubert 胞腔与 Tits 系）**：
   对任意域 $k$，令 $U_w=\{u\in U\mid u_{ab}=0\text{ 除非 }a<b,\ w^{-1}(a)>w^{-1}(b)\}\cong k^{\ell(w)}$，则 $u\mapsto u\dot wB$ 给出双射 $U_w\to B\dot wB/B$，旗簇 $G/B$ 分解为仿射空间 ${\mathbb{A}}^{\ell(w)}$ 之并（Schubert 胞腔）。抽象地，四元组 $(G,B,N,S)$（$N$ 为单项矩阵群，$S=\{s_i\}$）满足 **Tits 系**（Tits system，又称 BN 对）公理：$B,N$ 生成 $G$，$B\cap N=T\trianglelefteq N$，$W=N/T$ 由对合 $S$ 生成，$sBw\subseteq BwB\cup BswB$，$sBs\not\subseteq B$；由这些公理即可推出 $G=\bigsqcup_wBwB$。定理 16.8(4) 的 Bruhat 分解就是这样得到的。
 
+### 16.1.5 经典不变量理论与几何不变量理论（GIT）
+
+设 $k$ 为特征 $0$ 的代数闭域，$G$ 为线性约化群（例如有限群或连通约化代数群，定理 16.8(3)）。当 $G$ 有理作用于有限维空间 $V$（从而经 $(g \cdot f)(v) = f(g^{-1}v)$ 作用于多项式环 $S = k[V] = \operatorname{Sym}(V^*)$）或有限生成交换 $k$-代数 $A$ 上时，**不变量环**（invariant ring）$A^G \coloneqq \{a \in A : g \cdot a = a,\ \forall g \in G\}$ 刻画群作用下的对称函数。由完全可约性，$A$ 分解为 $A^G$ 与其唯一 $G$-不变补 $A_G$（由所有非平凡不可约子表示张成）之直和；投影 $R \colon A \to A^G$ 称为 **Reynolds 算子**（Reynolds operator；对有限群即群平均 $R(a) = \frac1{|G|}\sum_{g \in G} g \cdot a$），它满足 $A^G$-模同态性质 $R(ha) = hR(a)$（$\forall h \in A^G,\ a \in A$）。
+
+> [!IMPORTANT] 定理 16.15（Hilbert 有限生成定理）
+> 设 $\operatorname{char} k = 0$，$G$ 为线性约化群，有理作用于有限生成交换 $k$-代数 $A$ 上。则不变量环 $A^G$ 是有限生成 $k$-代数。
+
+**证明.** 先设 $A = S = k[V] = \bigoplus_{d \ge 0} S_d$ 为标准分次多项式环（$G$ 保持每次分量），令 $S^G_+ \coloneqq \bigoplus_{d \ge 1} S^G_d$，并令 $I \coloneqq S \cdot S^G_+$ 为其在 $S$ 中生成的理想。由 Hilbert 基定理（定理 9.12），$I$ 有限生成，故存在有限个齐次不变量 $f_1, \dots, f_m \in S^G_+$ 使 $I = (f_1, \dots, f_m)S$。下对次数 $d \ge 0$ 归纳证明 $S^G = k[f_1, \dots, f_m]$：$d = 0$ 显然；若 $f \in S^G_d$（$d \ge 1$），则 $f \in I$，写 $f = \sum_{i=1}^m h_i f_i$，其中 $h_i \in S$ 齐次且 $\deg h_i = d - \deg f_i < d$。两边作用 Reynolds 算子 $R$ 得
+  
+$$
+f = R(f) = \sum_{i=1}^m R(h_i)\,f_i.
+$$
+
+  每个 $R(h_i) \in S^G$ 的次数严格小于 $d$，由归纳假设属于 $k[f_1, \dots, f_m]$，故 $f \in k[f_1, \dots, f_m]$。对一般有限生成代数 $A$，将生成元张成的有限维 $G$-不变子空间记为 $W$，得 $G$-等变满同态 $\pi \colon \operatorname{Sym}(W) \twoheadrightarrow A$。因 $R$ 保持短正合列（线性约化性），$\pi(\operatorname{Sym}(W)^G) = A^G$，故 $A^G$ 是有限生成代数 $\operatorname{Sym}(W)^G$ 的商，亦有限生成。 $\blacksquare$
+
+若 $G$ 不约化，结论可能失效：Nagata 构造了幺幂群 ${\mathbb{G}_a}^r$ 在多项式环上的线性作用使其不变量环不是有限生成的（Hilbert 第 14 问题的反例）。在有限群情形，不变量环的 Hilbert 级数与多项式结构由以下两条经典结果刻画。
+
+> [!IMPORTANT] 命题 16.16（Molien 公式与 Chevalley–Shephard–Todd 定理）
+> 设 $\operatorname{char} k = 0$，$G \le \mathrm{GL}(V)$ 为有限群（$\dim V = n$）。
+>
+> 1. （**Molien 公式**，Molien's formula）$k[V]^G$ 的 Hilbert 级数为
+>
+> $$
+> \begin{aligned}
+>         H_{k[V]^G}(t) &= \sum_{d \ge 0} \dim_k(k[V]^G_d)\,t^d \\
+>         &= \frac{1}{|G|} \sum_{g \in G} \frac{1}{\det(I - t\,g)}.
+>       \end{aligned}
+> $$
+> 2. （**Chevalley–Shephard–Todd 定理**，陈述）$k[V]^G$ 同构于多项式环当且仅当 $G$ 由**伪反射**（pseudoreflections，即 $\operatorname{rank}(g - I) = 1$ 的有限阶变换）生成。
+
+**(1) 的证明.** 对每个 $d \ge 0$，$R|_{S_d} = \frac1{|G|}\sum_{g \in G} g|_{S_d}$ 是到 $S_d^G$ 的幂等投影，故 $\dim S_d^G = \operatorname{tr}(R|_{S_d}) = \frac1{|G|}\sum_{g \in G} \operatorname{tr}(g|_{\operatorname{Sym}^d V^*})$。设 $g$ 在 $V^*$ 上的特征值为 $\lambda_1, \dots, \lambda_n$（与 $g^{-1}$ 在 $V$ 上的特征值相同；因 $g$ 与 $g^{-1}$ 同跑遍 $G$，求和不变），则 $\sum_{d \ge 0} \operatorname{tr}(g|_{\operatorname{Sym}^d V^*})t^d = \prod_{i=1}^n (1 - \lambda_i t)^{-1} = \det(I - tg)^{-1}$。对 $g \in G$ 求平均即得。 $\blacksquare$
+
+例如对称群 $S_n$ 由对换生成，$k[x_1, \dots, x_n]^{S_n} = k[e_1, \dots, e_n]$；一般有限 Coxeter 群与 Weyl 群（第 14.3 节）皆由反射生成，故其不变量环是多项式环，基本不变量的次数 $d_1, \dots, d_r$ 满足 $\prod d_i = |W|$ 与 $\sum(d_i - 1) = |\Phi^+|$。
+
+从几何角度看，若约化群 $G$ 作用于仿射簇 $X = \operatorname{Spec} A$，定理 16.15 给出有限型仿射簇 $X/\!\!/G \coloneqq \operatorname{Spec} A^G$，称为**仿射 GIT 商**（affine GIT quotient）。Reynolds 算子分离互不相交的闭 $G$-不变子集，故 $X/\!\!/G$ 的闭点恰好一一对应于 $X$ 中的**闭 $G$-轨道**（而非全体轨道：若一条轨道的闭包含另一条轨道，则在 $X/\!\!/G$ 中合并为同一点）。为构造射影簇的商（如第 13.3 节中的模空间），Mumford 发展了**几何不变量理论**（Geometric Invariant Theory，GIT）。
+
+> [!NOTE] 定义 16.17（半稳定点、稳定点与射影 GIT 商）
+> 设约化群 $G$ 作用于射影簇 $X$，并配有**$G$-线性化丰沛线丛**（$G$-linearized ample line bundle）$L$，使得分次截面环 $R(X, L) \coloneqq \bigoplus_{d \ge 0} H^0(X, L^{\otimes d})$ 带有有理 $G$-作用。
+>
+> 1. 点 $x \in X$ 称为**半稳定**（semistable，记作 $x \in X^{\mathrm{ss}}$），若存在 $d \ge 1$ 与 $G$-不变截面 $s \in H^0(X, L^{\otimes d})^G$ 使 $s(x) \neq 0$；
+> 2. 点 $x \in X$ 称为**稳定**（stable，记作 $x \in X^{\mathrm{s}}$），若 $x \in X^{\mathrm{ss}}$，稳定子群 $G_x$ 有限，且轨道 $G \cdot x$ 在 $X^{\mathrm{ss}}$ 中闭；
+> 3. 射影 **GIT 商**（GIT quotient）定义为 $X/\!\!/_{\!L}\,G \coloneqq \operatorname{Proj} R(X, L)^G$（由定理 16.15 为射影簇），连同好范畴商态射 $\pi \colon X^{\mathrm{ss}} \to X/\!\!/_{\!L}\,G$，其在稳定开集 $X^{\mathrm{s}}$ 上的限制是几何商（每条纤维恰为单条 $G$-轨道）。
+
+实际判定稳定性的核心工具是将 $G$-作用限制到一切单参数子群 $\lambda \colon {\mathbb{G}_m} \to G$（余特征标）。
+
+> [!IMPORTANT] 定理 16.18（Hilbert–Mumford 数值判据，陈述）
+> 设 $X \subseteq {\mathbb{P}}(V)$ 为闭 $G$-不变子簇，$L = {\mathcal{O}}_X(1)$ 带有来自线性表示 $G \to \mathrm{GL}(V)$ 的线性化。对 $x \in X$ 任取仿射锥代表元 $\tilde x \in V \setminus \{0\}$；对单参数子群 $\lambda \colon {\mathbb{G}_m} \to G$，将 $\tilde x$ 按 $\lambda({\mathbb{G}_m})$-权分解为 $\tilde x = \sum_{m \in {\mathbb{Z}}} \tilde x_m$（$\lambda(t)\tilde x_m = t^m \tilde x_m$），令 $\mu^L(x, \lambda) \coloneqq -\min\{m \in {\mathbb{Z}} : \tilde x_m \neq 0\}$（等价于 ${\mathbb{G}_m}$ 在极限点 $x_0 = \lim_{t \to 0}\lambda(t)\cdot x$ 处纤维 $L_{x_0}$ 上的权）。则
+>
+> $$
+> \begin{aligned}
+>       x \in X^{\mathrm{ss}} &\iff \mu^L(x, \lambda) \ge 0 \quad (\forall \lambda), \\
+>       x \in X^{\mathrm{s}} &\iff \mu^L(x, \lambda) > 0 \quad (\forall \lambda \neq 1).
+>     \end{aligned}
+> $$
+
+例如，令 $G = \mathrm{SL}_2$ 对角作用于 $X = ({\mathbb{P}}^1)^n$ 并取对称线性化 $L = {\mathcal{O}}(1, \dots, 1)$，由定理 16.18 立即可算出：$n$ 个点 $(p_1, \dots, p_n)$ 半稳定（分别地，稳定）当且仅当重合于同一点的个数不超过 $n/2$（分别地，严格小于 $n/2$）。当 $n = 4$ 时，GIT 商 $({\mathbb{P}}^1)^4/\!\!/\mathrm{SL}_2 \cong {\mathbb{P}}^1$ 由交比参数化，三个半稳定但不稳定的边界点恰对应两两重合的构形。GIT 商因此为第 13.3 节中的商叠 $[X/G]$ 提供了射影概形逼近。
+
 ## 16.2 Hopf 代数
 
 本节 $k$ 为域，$\otimes=\otimes_k$，$\tau(a\otimes b)=b\otimes a$ 为对换。第 16.1 节的坐标环是交换的 Hopf 代数；这里去掉交换性，使群代数、包络代数与量子群纳入同一框架。
 
 ### 16.2.1 余代数、双代数与对极
 
-> [!NOTE] 定义 16.15（余代数、双代数与 Hopf 代数）
+> [!NOTE] 定义 16.19（余代数、双代数与 Hopf 代数）
 > $k$-**余代数**（coalgebra）是向量空间 $C$ 连同线性映射 $\Delta\colon C\to C\otimes C$（余乘法）与 $\varepsilon\colon C\to k$（余单位），满足 (16.1) 前两行的余结合律与余单位律。采用 Sweedler 记号 $\Delta(c)=\sum c_{(1)}\otimes c_{(2)}$，由余结合律可无歧义地写 $\sum c_{(1)}\otimes c_{(2)}\otimes c_{(3)}$。若 $\tau\Delta=\Delta$，称 $C$ **余交换**（cocommutative）。**双代数**（bialgebra）是同时为结合代数 $(H,m,\eta)$ 与余代数 $(H,\Delta,\varepsilon)$ 的空间，且 $\Delta,\varepsilon$ 是代数同态。对余代数 $C$ 与代数 $A$，$\operatorname{Hom}_k(C,A)$ 在**卷积**（convolution）$f*g=m_A(f\otimes g)\Delta_C$ 下是以 $\eta_A\varepsilon_C$ 为单位的结合代数（结合律来自余结合律，单位律来自余单位律）。双代数 $H$ 称为 **Hopf 代数**（Hopf algebra），若 $\mathrm{id}_H$ 在卷积代数 $\operatorname{End}_k(H)$ 中可逆；其逆 $S$ 称为**对极**（antipode），即
 >
 > $$
@@ -145,7 +202,7 @@ $$
 
 由于逆元在幺半群中唯一，对极由双代数结构唯一决定。$\Delta$ 与 $\varepsilon$ 是代数同态，等价于 $m$ 与 $\eta$ 是余代数同态，故定义关于代数与余代数是对称的。
 
-> [!IMPORTANT] 定理 16.16（对极的性质）
+> [!IMPORTANT] 定理 16.20（对极的性质）
 > 设 $H$ 为 Hopf 代数。(1) $S$ 是代数反同态：$S(xy)=S(y)S(x)$，$S(1)=1$。(2) $S$ 是余代数反同态：$\Delta\circ S=(S\otimes S)\circ\tau\circ\Delta$，$\varepsilon\circ S=\varepsilon$。(3) 若 $H$ 交换或余交换，则 $S^2=\mathrm{id}$。
 
 **证明.** (1) $H\otimes H$ 以 $\Delta(x\otimes y)=\sum(x_{(1)}\otimes y_{(1)})\otimes(x_{(2)}\otimes y_{(2)})$ 为余代数。在卷积代数 $\operatorname{Hom}_k(H\otimes H,H)$ 中考虑 $\mu(x\otimes y)=xy$、$\nu(x\otimes y)=S(xy)$、$\rho(x\otimes y)=S(y)S(x)$。由 $\Delta$ 保乘法，$(\nu*\mu)(x\otimes y)=\sum S((xy)_{(1)})(xy)_{(2)}=\varepsilon(xy)1$；又
@@ -168,11 +225,11 @@ $$
 
 ### 16.2.2 群代数、函数代数、包络代数与 Sweedler 代数
 
-#### 例 16.17（基本的 Hopf 代数）
+#### 例 16.21（基本的 Hopf 代数）
 
   (1) 群 $G$ 的群代数 $k[G]$：每个 $g\in G$ 是类群元，$S(g)=g^{-1}$；它余交换，且交换当且仅当 $G$ 交换。若 $G$ 只是幺半群，$k[G]$ 仍是双代数。(2) 有限群 $G$ 上的函数代数 $k^G$：$\Delta(f)(x,y)=f(xy)$，即 $\Delta(\delta_g)=\sum_{xy=g}\delta_x\otimes\delta_y$，$\varepsilon(f)=f(e)$，$S(f)(x)=f(x^{-1})$；它是常值群概形的坐标环，交换，且余交换当且仅当 $G$ 交换。(3) 李代数 ${\mathfrak{g}}$ 的泛包络代数 $U({\mathfrak{g}})$：${\mathfrak{g}}$ 中元素是本原元，$S(x)=-x$，由泛性质延拓（第 15.2 节）；它余交换，交换当且仅当 ${\mathfrak{g}}$ 交换。(4) 仿射群概形的坐标环 ${\mathcal{O}}(G)$（命题 16.3）：交换，余交换当且仅当 $G$ 交换。
 
-#### 例 16.18（Sweedler 四维 Hopf 代数）
+#### 例 16.22（Sweedler 四维 Hopf 代数）
 
   设 $\operatorname{char} k\neq2$。**Sweedler 代数** $H_4$ 由 $g,x$ 生成，关系为 $g^2=1$、$x^2=0$、$xg=-gx$，以 $1,g,x,gx$ 为基；余乘法与余单位为
   
@@ -180,56 +237,56 @@ $$
 \Delta g=g\otimes g,\quad \Delta x=x\otimes1+g\otimes x,\quad \varepsilon(g)=1,\quad\varepsilon(x)=0 .
 $$
 
-  $\Delta$ 保持定义关系：$\Delta(x)^2=x^2\otimes1+(xg+gx)\otimes x+g^2\otimes x^2=0$，$\Delta(x)\Delta(g)+\Delta(g)\Delta(x)=(xg+gx)\otimes g+g^2\otimes(xg+gx)=0$，$\Delta(g)^2=1\otimes1$。对极为 $S(g)=g$、$S(x)=-gx$，作为反同态它保持定义关系：$S(g)^2=1$，$S(x)^2=gxgx=-g^2x^2=0$，$S(g)S(x)+S(x)S(g)=-x-gxg=0$。对极恒等式在 $x$ 上成立：$\sum S(x_{(1)})x_{(2)}=S(x)+S(g)x=-gx+gx=0=\varepsilon(x)$，$\sum x_{(1)}S(x_{(2)})=x+gS(x)=x-x=0$；由于两侧对极恒等式的成立元素之集在乘法下封闭（用 $S$ 反同态、$\Delta$ 同态），在生成元上验证即可。再由反同态性，$S^2(x)=S(-gx)=-S(x)S(g)=gxg=-x$。故 $S^2\neq\mathrm{id}$，$S$ 的阶为 $4$；$H_4$ 既不交换也不余交换，与定理 16.16(3) 一致。
+  $\Delta$ 保持定义关系：$\Delta(x)^2=x^2\otimes1+(xg+gx)\otimes x+g^2\otimes x^2=0$，$\Delta(x)\Delta(g)+\Delta(g)\Delta(x)=(xg+gx)\otimes g+g^2\otimes(xg+gx)=0$，$\Delta(g)^2=1\otimes1$。对极为 $S(g)=g$、$S(x)=-gx$，作为反同态它保持定义关系：$S(g)^2=1$，$S(x)^2=gxgx=-g^2x^2=0$，$S(g)S(x)+S(x)S(g)=-x-gxg=0$。对极恒等式在 $x$ 上成立：$\sum S(x_{(1)})x_{(2)}=S(x)+S(g)x=-gx+gx=0=\varepsilon(x)$，$\sum x_{(1)}S(x_{(2)})=x+gS(x)=x-x=0$；由于两侧对极恒等式的成立元素之集在乘法下封闭（用 $S$ 反同态、$\Delta$ 同态），在生成元上验证即可。再由反同态性，$S^2(x)=S(-gx)=-S(x)S(g)=gxg=-x$。故 $S^2\neq\mathrm{id}$，$S$ 的阶为 $4$；$H_4$ 既不交换也不余交换，与定理 16.20(3) 一致。
 
 ### 16.2.3 有限维对偶、余模与表示
 
-> [!IMPORTANT] 命题 16.19（有限维 Hopf 代数的对偶）
+> [!IMPORTANT] 命题 16.23（有限维 Hopf 代数的对偶）
 > 若 $H$ 是有限维 Hopf 代数，则 $H^*=\operatorname{Hom}_k(H,k)$ 以 $\Delta^*$ 为乘法、$\varepsilon$ 为单位、$m^*$ 为余乘法、$\eta^*\colon f\mapsto f(1)$ 为余单位、$S^*$ 为对极，成为 Hopf 代数；$H^{**}\cong H$。
 
 **证明.** 有限维时 $(H\otimes H)^*\cong H^*\otimes H^*$，故 $m^*\colon H^*\to H^*\otimes H^*$ 有意义。定义 Hopf 代数的每个交换图在取转置后变为对偶结构的相应交换图：余结合律变为结合律，$\Delta$ 保乘法变为 $m^*$ 保乘法（这一条件关于 $m$ 与 $\Delta$ 对称），对极恒等式 $m(S\otimes\mathrm{id})\Delta=\eta\varepsilon$ 的转置是 $\Delta^*(S^*\otimes\mathrm{id})m^*=\varepsilon^*\eta^*$。 $\blacksquare$
 
 例如 $k[G]^*\cong k^G$（$g$ 的对偶基为 $\delta_g$），这把群代数与函数代数的对偶关系精确化；Sweedler 代数 $H_4$ 同构于其对偶。
 
-> [!NOTE] 定义 16.20（余模）
+> [!NOTE] 定义 16.24（余模）
 > 余代数 $C$ 上的（右）**余模**（comodule）是向量空间 $V$ 连同线性映射 $\rho\colon V\to V\otimes C$，满足 $(\rho\otimes\mathrm{id})\rho=(\mathrm{id}\otimes\Delta)\rho$ 与 $(\mathrm{id}\otimes\varepsilon)\rho=\mathrm{id}$。
 
-> [!IMPORTANT] 定理 16.21（表示即余模）
+> [!IMPORTANT] 定理 16.25（表示即余模）
 > 设 $G$ 为仿射群概形，$A={\mathcal{O}}(G)$，$V$ 为有限维 $k$-向量空间，基为 $e_1,\dots,e_d$。$G$ 在 $V$ 上的表示（即同态 $r\colon G\to\mathrm{GL}_V$，对每个 $R$ 给出 $G(R)$ 在 $V\otimes R$ 上的 $R$-线性作用，且关于 $R$ 自然）与 $A$-余模结构 $\rho\colon V\to V\otimes A$ 一一对应：$\rho(e_j)=\sum_ie_i\otimes a_{ij}$，$r(g)=(a_{ij}(g))$，其中 $a_{ij}(g)=g(a_{ij})$。
 
 **证明.** 由米田引理，自然变换 $G\to\mathrm{GL}_V\subseteq M_d$ 由泛元素 $\mathrm{id}_A\in G(A)$ 的像 $(a_{ij})\in\mathrm{GL}_d(A)$ 决定，且 $r(g)=(g(a_{ij}))$。$r$ 保乘法即 $a_{ij}(g_1g_2)=\sum_la_{il}(g_1)a_{lj}(g_2)$ 对一切 $R$ 与 $g_1,g_2\in G(R)$ 成立；由命题 16.3，$a_{ij}(g_1g_2)=(\Delta a_{ij})(g_1,g_2)$，再取泛元素 $(\iota_1,\iota_2)$，此条件等价于 $\Delta(a_{ij})=\sum_la_{il}\otimes a_{lj}$，即余结合律对 $\rho$ 成立。$r(e)=I$ 等价于 $\varepsilon(a_{ij})=\delta_{ij}$，即余单位律。可逆性自动成立：$(S(a_{ij}))$ 是 $(a_{ij})$ 的逆。 $\blacksquare$
 
 由此，${\mathcal{O}}(G)$ 的任一有限维子余模（它们穷尽 ${\mathcal{O}}(G)$）给出表示；若 ${\mathcal{O}}(G)$ 由某个有限维子余模 $V$ 生成，则对应的 $G\to\mathrm{GL}_V$ 是闭嵌入，故每个仿射代数群是某个 $\mathrm{GL}_n$ 的闭子群。对有限维 Hopf 代数 $H$，右 $H$-余模与左 $H^*$-模是一回事：$f\cdot v=\sum v_i\,f(h_i)$，其中 $\rho(v)=\sum v_i\otimes h_i$。
 
-#### 例 16.22（${\mathbb{G}_m}$ 的表示是分次向量空间）
+#### 例 16.26（${\mathbb{G}_m}$ 的表示是分次向量空间）
 
   设 $\rho\colon V\to V\otimes k[T,T^{-1}]$ 为余模，写 $\rho(v)=\sum_nv_n\otimes T^n$。余结合律 $\sum_n\rho(v_n)\otimes T^n=\sum_nv_n\otimes T^n\otimes T^n$ 给出 $\rho(v_n)=v_n\otimes T^n$，余单位律给出 $v=\sum_nv_n$。于是 $V=\bigoplus_{n\in{\mathbb{Z}}}V_n$，$V_n=\{v\mid\rho(v)=v\otimes T^n\}$，$t\in{\mathbb{G}_m}(R)$ 在 $V_n\otimes R$ 上作用为乘以 $t^n$；反之每个 ${\mathbb{Z}}$-分次给出余模。例如 ${\mathbb{G}_m}$ 以 $t\cdot f(x)=f(tx)$ 作用于 $k[x_1,\dots,x_n]$，对应按次数的分次。对 ${\mathbb{G}_m}^r$，表示就是 ${\mathbb{Z}}^r$-分次，即“权空间分解”。
 
 ### 16.2.4 模范畴的幺半结构与 Tannaka 重构
 
-> [!IMPORTANT] 命题 16.23（表示范畴的幺半结构）
+> [!IMPORTANT] 命题 16.27（表示范畴的幺半结构）
 > 设 $H$ 为双代数。对左 $H$-模 $V,W$，令 $x\cdot(v\otimes w)=\sum x_{(1)}v\otimes x_{(2)}w$，单位对象为以 $\varepsilon$ 作用的 $k$，结合同构取向量空间的通常同构；则 $H$-模范畴成为幺半范畴（卷一·第 12 章），遗忘函子是严格幺半函子。若 $H$ 是 Hopf 代数，则有限维 $V$ 的对偶空间以 $(x\cdot f)(v)=f(S(x)v)$ 成为 $H$-模，且求值 $V^*\otimes V\to k$ 与余求值 $k\to V\otimes V^*$ 是模同态，从而每个有限维模都有对偶；若 $S$ 可逆（例如 $H$ 有限维，或下文的 $U_q({\mathfrak{sl}}_2)$），另一侧的对偶用 $S^{-1}$ 同样定义，有限维模范畴是刚性的。若 $H$ 余交换，对换 $\tau\colon V\otimes W\to W\otimes V$ 是模同构，范畴是对称幺半的。
 
 **证明.** $\Delta$ 是代数同态保证 $V\otimes W$ 是模；余结合律保证 $(u\otimes v)\otimes w\mapsto u\otimes(v\otimes w)$ 是模同态；余单位律保证 $k\otimes V\cong V$ 是模同态。求值映射：$\sum(x_{(1)}f)(x_{(2)}v)=\sum f(S(x_{(1)})x_{(2)}v)=\varepsilon(x)f(v)$，余求值同理用另一侧的对极恒等式。余交换时 $\tau(x\cdot(v\otimes w))=\sum x_{(2)}w\otimes x_{(1)}v=x\cdot\tau(v\otimes w)$。 $\blacksquare$
 
 对 $k[G]$ 这给出群表示的对角张量积；对 $U({\mathfrak{g}})$ 给出 $x(v\otimes w)=xv\otimes w+v\otimes xw$（第 15.2 节）；对 $k^G$，模就是 $G$-分次向量空间，张量积的次数相乘。
 
-> [!IMPORTANT] 定理 16.24（Tannaka 重构）
+> [!IMPORTANT] 定理 16.28（Tannaka 重构）
 > (1) 设 $A$ 为 $k$-代数，$F\colon A\text{-}{\mathbf{Mod}}\to{\mathbf{Vect}}_k$ 为遗忘函子。则 $a\mapsto(v\mapsto av)_V$ 是代数同构 $A\cong\operatorname{End}(F)$。(2) 若 $H$ 是双代数，则 $\Delta(a)\in H\otimes H$ 等于 $a$ 在模 $H\otimes H$ 上作用于 $1\otimes1$ 所得，因而余乘法由幺半结构决定；同样 $\varepsilon$ 由单位对象决定，$S$ 由对偶决定。(3) 设 $G$ 为域 $k$ 上的仿射群概形，$\omega\colon{\mathbf{Rep}}(G)\to{\mathbf{Vect}}_k$ 为有限维表示范畴上的遗忘函子。则对每个 $R$，$G(R)$ 同构于满足 $\lambda_{V\otimes W}=\lambda_V\otimes\lambda_W$、$\lambda_{\mathbf1}=\mathrm{id}$ 的自然自同构族 $(\lambda_V\in\operatorname{Aut}_R(V\otimes R))_V$ 之群。
 
 **证明要点.** (1) 给定自然变换 $\theta\colon F\to F$，令 $a=\theta_A(1)$。对模 $V$ 与 $v\in V$，$f_v\colon A\to V$，$b\mapsto bv$ 是模同态，自然性给出 $\theta_V(v)=\theta_V(f_v(1))=f_v(\theta_A(1))=av$；故 $\theta$ 由 $a$ 决定，$a\mapsto\theta$ 是同构（取 $V=A$、$v=1$ 知其为单射）。(2) 在 $H\otimes H$（以 $\Delta$ 为模结构）中，$a\cdot(1\otimes1)=\sum a_{(1)}\otimes a_{(2)}=\Delta(a)$。(3) 证明从略：对 $R$-点，每个 $g\in G(R)$ 给出这样的族；反之，把族应用于 ${\mathcal{O}}(G)$ 的有限维子余模，张量相容性迫使它在 ${\mathcal{O}}(G)$ 上诱导代数同态 ${\mathcal{O}}(G)\to R$。在特征 $0$ 的代数闭域上，Deligne 进一步给出了内在刻画：满足 $\operatorname{End}(\mathbf1)=k$ 的 $k$-线性刚性对称幺半阿贝尔范畴，若每个对象的维数都是非负整数，则它等价于某个 ${\mathbf{Rep}}(G)$（中性 Tannaka 范畴）；关键困难是在没有给定纤维函子时构造它。 $\blacksquare$
 
 > [!WARNING] 只看表示环不能重构群；$S^2\neq\mathrm{id}$ 的后果
-> (1) 二面体群 $D_8$ 与四元数群 $Q_8$ 都有四个一维表示与一个二维不可约表示 $\rho$，且 $\rho\otimes\rho$ 都分解为四个一维表示之和、$\chi\otimes\rho\cong\rho$：二者的特征标表与 Grothendieck 环同构，但 $D_8\not\cong Q_8$。由定理 16.24(3)，二者的表示范畴连同遗忘函子不可能作为幺半范畴等价。重构所需的数据是整个张量结构（包括结合约束与纤维函子），而不只是张量积的分解规则。(2) 对 $S^2\neq\mathrm{id}$ 的 Hopf 代数，向量空间的典范同构 $V\to V^{**}$ 一般不是模同态：在 $V^{**}$ 上 $x$ 的作用对应 $S^2(x)$ 的作用。对 Sweedler 代数与第 16.3.3 小节的 $U_q({\mathfrak{sl}}_2)$，$S^2$ 分别是 $g$ 与 $K$ 的共轭，用 $v\mapsto gv$ 或 $v\mapsto Kv$ 修正后才得到模同构；在群代数与包络代数中 $S^2=\mathrm{id}$，这一修正不出现。
+> (1) 二面体群 $D_4$ 与四元数群 $Q_8$ 都有四个一维表示与一个二维不可约表示 $\rho$，且 $\rho\otimes\rho$ 都分解为四个一维表示之和、$\chi\otimes\rho\cong\rho$：二者的特征标表与 Grothendieck 环同构，但 $D_4\not\cong Q_8$。由定理 16.28(3)，二者的表示范畴连同遗忘函子不可能作为幺半范畴等价。重构所需的数据是整个张量结构（包括结合约束与纤维函子），而不只是张量积的分解规则。(2) 对 $S^2\neq\mathrm{id}$ 的 Hopf 代数，向量空间的典范同构 $V\to V^{**}$ 一般不是模同态：在 $V^{**}$ 上 $x$ 的作用对应 $S^2(x)$ 的作用。对 Sweedler 代数与第 16.3.3 小节的 $U_q({\mathfrak{sl}}_2)$，$S^2$ 分别是 $g$ 与 $K$ 的共轭，用 $v\mapsto gv$ 或 $v\mapsto Kv$ 修正后才得到模同构；在群代数与包络代数中 $S^2=\mathrm{id}$，这一修正不出现。
 
 ## 16.3 辫群、Hecke 代数与量子群
 
 ### 16.3.1 辫群与 Iwahori–Hecke 代数
 
-> [!NOTE] 定义 16.25（辫群）
+> [!NOTE] 定义 16.29（辫群）
 > $n$ 股**辫群**（braid group）$B_n$ 是 ${\mathbb{C}}$ 中 $n$ 元无序子集构成的构形空间的基本群；等价地，它是 ${\mathbb{C}}\times[0,1]$ 中连接 $\{1,\dots,n\}\times\{0\}$ 与 $\{1,\dots,n\}\times\{1\}$、关于高度单调的 $n$ 条不交道路在同痕下的类，乘法为上下拼接。$\sigma_i$ 表示第 $i$ 股与第 $i+1$ 股交叉一次（约定为正交叉）、其余各股不动的辫。
 
-> [!IMPORTANT] 定理 16.26（Artin 展示）
+> [!IMPORTANT] 定理 16.30（Artin 展示）
 > $B_n$ 有群展示（第 2.3 节）
 >
 > $$
@@ -242,14 +299,14 @@ $$
 
 **证明要点.** 证明从略。关系在几何辫中成立是直接的；困难在于证明它们足以推出一切关系。标准路线是考虑纯辫群 $P_n$（有序构形空间的基本群）：忘掉最后一点得到纤维化，纤维是去掉 $n-1$ 个点的平面，从而 $P_n\cong F_{n-1}\rtimes P_{n-1}$，归纳得到 $P_n$ 的展示，再经 $1\to P_n\to B_n\to S_n\to1$ 得到 $B_n$ 的展示。 $\blacksquare$
 
-> [!IMPORTANT] 命题 16.27（辫群与对称群）
+> [!IMPORTANT] 命题 16.31（辫群与对称群）
 > 设 $n\ge2$。(1) $\sigma_i\mapsto s_i$ 给出满同态 $B_n\to S_n$，且 $S_n\cong B_n/\langle\!\langle\sigma_1^2\rangle\!\rangle$。(2) 所有 $\sigma_i$ 互相共轭，$e(\sigma_i)=1$ 定义同态 $e\colon B_n\to{\mathbb{Z}}$（指数和），且 $B_n^{\mathrm{ab}}\cong{\mathbb{Z}}$。特别地 $\sigma_i$ 的阶无限，$B_n\to S_n$ 不是同构。
 
 **证明.** (2) $\sigma_i\sigma_{i+1}\sigma_i=\sigma_{i+1}\sigma_i\sigma_{i+1}$ 改写为 $(\sigma_i\sigma_{i+1})\sigma_i(\sigma_i\sigma_{i+1})^{-1}=\sigma_{i+1}$，故诸 $\sigma_i$ 共轭，$B_n^{\mathrm{ab}}$ 由 $\sigma_1$ 的像生成。两类关系两边的指数和相同，故 $e$ 良定义且 $e(\sigma_1)=1$，$B_n^{\mathrm{ab}}$ 是无限循环群。(1) $S_n$ 的 Coxeter 展示（第 14.3 节）恰是 $B_n$ 的展示添加 $s_i^2=1$；由 (2) 中的共轭性，$\sigma_1^2$ 的正规闭包含所有 $\sigma_i^2$。 $\blacksquare$
 
 $B_n$ 是 $A_{n-1}$ 型的 **Artin 群**：对任意 Coxeter 系（第 14.3 节），只保留辫关系、去掉 $s^2=1$ 就得到相应的 Artin 群。Matsumoto 定理（第 14.3 节中由交换条件推出的结论）断言同一元素 $w\in W$ 的任意两个既约表达式可以只用辫关系互相转化，这是下述构造良定义的依据。
 
-> [!NOTE] 定义 16.28（Iwahori–Hecke 代数）
+> [!NOTE] 定义 16.32（Iwahori–Hecke 代数）
 > 设 $A$ 为交换环，$q\in A$。**Iwahori–Hecke 代数** $H_q(S_n)$ 是由 $T_1,\dots,T_{n-1}$ 生成的 $A$-代数，定义关系为辫关系 $T_iT_{i+1}T_i=T_{i+1}T_iT_{i+1}$、$T_iT_j=T_jT_i$（$|i-j|\ge2$）与二次关系
 >
 > $$
@@ -260,8 +317,8 @@ $B_n$ 是 $A_{n-1}$ 型的 **Artin 群**：对任意 Coxeter 系（第 14.3 节�
 
 $q=1$ 时二次关系变为 $T_i^2=1$，$H_1(S_n)=A[S_n]$。若 $q\in A^\times$，则 $T_i^{-1}=q^{-1}T_i-(1-q^{-1})$，于是 $\sigma_i\mapsto T_i$ 给出 $B_n\to H_q(S_n)^\times$，$H_q(S_n)$ 是 $A[B_n]$ 模去二次关系所得的商。
 
-> [!IMPORTANT] 定理 16.29（标准基）
-> (1) 若 $s_{i_1}\cdots s_{i_r}$ 是 $w\in S_n$ 的既约表达式，则 $T_w\coloneqq T_{i_1}\cdots T_{i_r}$ 与表达式的选取无关。(2) 对 $s=s_i$：若 $\ell(sw)>\ell(w)$，则 $T_sT_w=T_{sw}$；若 $\ell(sw)<\ell(w)$，则 $T_sT_w=(q-1)T_w+qT_{sw}$。(3) $\{T_w\}_{w\in S_n}$ 张成 $H_q(S_n)$；事实上它是自由 $A$-基（推论 16.32）。
+> [!IMPORTANT] 定理 16.33（标准基）
+> (1) 若 $s_{i_1}\cdots s_{i_r}$ 是 $w\in S_n$ 的既约表达式，则 $T_w\coloneqq T_{i_1}\cdots T_{i_r}$ 与表达式的选取无关。(2) 对 $s=s_i$：若 $\ell(sw)>\ell(w)$，则 $T_sT_w=T_{sw}$；若 $\ell(sw)<\ell(w)$，则 $T_sT_w=(q-1)T_w+qT_{sw}$。(3) $\{T_w\}_{w\in S_n}$ 张成 $H_q(S_n)$；事实上它是自由 $A$-基（推论 16.36）。
 
 **证明.** (1) 由 Matsumoto 定理，两个既约表达式可经辫关系互相转化，而辫关系在诸 $T_i$ 之间成立。(2) 若 $\ell(sw)=\ell(w)+1$，则 $s$ 接上 $w$ 的既约表达式是 $sw$ 的既约表达式，由 (1) 得 $T_sT_w=T_{sw}$。若 $\ell(sw)=\ell(w)-1$，令 $w'=sw$，则 $\ell(sw')=\ell(w')+1$，由前一情形 $T_w=T_sT_{w'}$，于是 $T_sT_w=T_s^2T_{w'}=((q-1)T_s+q)T_{w'}=(q-1)T_w+qT_{sw}$。(3) 由 (2)，$\sum_wA\,T_w$ 对左乘诸 $T_i$ 封闭且含 $T_e=1$，故等于 $H_q(S_n)$。 $\blacksquare$
 
@@ -269,7 +326,7 @@ $q=1$ 时二次关系变为 $T_i^2=1$，$H_1(S_n)=A[S_n]$。若 $q\in A^\times$�
 
 设 $G=\mathrm{GL}_n({\mathbb{F}}_q)$，$B$ 为上三角子群，$X=G/B$ 为 ${\mathbb{F}}_q^n$ 中完全旗的集合。由第 3.2 节，$\operatorname{Ind}_B^G\mathbf1\cong{\mathbb{C}}[X]$ 是置换表示。对有限 $G$-集 $X$，线性映射 ${\mathbb{C}}[X]\to{\mathbb{C}}[X]$ 与矩阵 $K(x,y)$（$[y]\mapsto\sum_xK(x,y)[x]$）一一对应，它 $G$-等变当且仅当 $K(gx,gy)=K(x,y)$，复合对应矩阵乘法。因此 $\operatorname{End}_G({\mathbb{C}}[X])$ 以 $X\times X$ 上 $G$-轨道的示性函数为基。对 $X=G/B$，$(xB,yB)\mapsto Bx^{-1}yB$ 把轨道与 $B\backslash G/B$ 等同，由定理 16.10 它们以 $S_n$ 为指标。称 $\mathrm{pos}(xB,yB)=w$（两旗的**相对位置**，relative position）若 $x^{-1}y\in B\dot wB$，并令 $\mathcal T_w\in\operatorname{End}_G({\mathbb{C}}[X])$ 为以 $\mathrm{pos}=w$ 的示性函数为矩阵的算子。
 
-> [!IMPORTANT] 引理 16.30（两条乘法规则）
+> [!IMPORTANT] 引理 16.34（两条乘法规则）
 > 设 $s=s_i$。(1) $\#\{F'\mid\mathrm{pos}(F,F')=w\}=q^{\ell(w)}$。(2) 若 $\ell(ws)=\ell(w)+1$，则 $B\dot wB\cdot B\dot sB=B\dot w\dot sB$，且 $\mathcal T_w\mathcal T_s=\mathcal T_{ws}$。(3) $\mathcal T_s^2=q\,\mathcal T_e+(q-1)\mathcal T_s$。
 
 **证明.** (1) 若 $F=xB$，则所求旗为 $yB$，$y\in xB\dot wB$，个数为 $|B\dot wB|/|B|=q^{\ell(w)}$（命题 16.11）。
@@ -284,26 +341,47 @@ $$
 
   (3) 令 $P_s$ 为在第 $i,i+1$ 行列处有一个 $2\times2$ 对角块的分块上三角群。它含 $B$ 与 $\dot s$，$|P_s|=|\mathrm{GL}_2({\mathbb{F}}_q)|(q-1)^{n-2}q^{\binom n2-1}=(q+1)|B|=|B|+|B\dot sB|$，故 $P_s=B\sqcup B\dot sB$，$|P_s/B|=q+1$。设 $F=xB$。$\mathrm{pos}(F,F')=s$ 当且仅当 $F'\in xP_s/B$ 且 $F'\neq F$；此时 $\mathrm{pos}(F',F'')=s$ 当且仅当 $F''\in xP_s/B$ 且 $F''\neq F'$。所以 $(\mathcal T_s^2)(F,F'')$ 在 $F''\notin xP_s/B$ 时为 $0$，在 $F''=F$ 时为 $q$，在 $\mathrm{pos}(F,F'')=s$ 时为 $q+1-2=q-1$。 $\blacksquare$
 
-> [!IMPORTANT] 定理 16.31（Iwahori）
+> [!IMPORTANT] 定理 16.35（Iwahori）
 > 设 $q$ 为素数幂，$H_{{\mathbb{C}}}=H_q(S_n)\otimes_{{\mathbb{Z}}[q]}{\mathbb{C}}$（$q$ 取该数值）。则 $T_i\mapsto\mathcal T_{s_i}$ 给出代数同构 $H_{{\mathbb{C}}}\cong\operatorname{End}_G(\operatorname{Ind}_B^G\mathbf1)$，且 $T_w\mapsto\mathcal T_w$。
 
-**证明.** 由引理 16.30(3)，$\mathcal T_{s}$ 满足二次关系。由引理 16.30(2)，对 $\ell(s_is_{i+1}s_i)=3$ 有 $\mathcal T_{s_i}\mathcal T_{s_{i+1}}\mathcal T_{s_i}=\mathcal T_{s_is_{i+1}}\mathcal T_{s_i}=\mathcal T_{s_is_{i+1}s_i}$，对另一侧同理得 $\mathcal T_{s_{i+1}s_is_{i+1}}$，二者相等；$|i-j|\ge2$ 时 $\mathcal T_{s_i}\mathcal T_{s_j}=\mathcal T_{s_is_j}=\mathcal T_{s_j}\mathcal T_{s_i}$。故得代数同态 $H_{{\mathbb{C}}}\to\operatorname{End}_G({\mathbb{C}}[X])$，且对既约表达式 $T_{i_1}\cdots T_{i_r}\mapsto\mathcal T_w$（逐次应用规则 (2)）。诸 $\mathcal T_w$ 的支集两两不交，构成 $\operatorname{End}_G({\mathbb{C}}[X])$ 的基，故同态是满射；由定理 16.29(3)，$\dim H_{{\mathbb{C}}}\le n!=\dim\operatorname{End}_G({\mathbb{C}}[X])$，故为同构。 $\blacksquare$
+**证明.** 由引理 16.34(3)，$\mathcal T_{s}$ 满足二次关系。由引理 16.34(2)，对 $\ell(s_is_{i+1}s_i)=3$ 有 $\mathcal T_{s_i}\mathcal T_{s_{i+1}}\mathcal T_{s_i}=\mathcal T_{s_is_{i+1}}\mathcal T_{s_i}=\mathcal T_{s_is_{i+1}s_i}$，对另一侧同理得 $\mathcal T_{s_{i+1}s_is_{i+1}}$，二者相等；$|i-j|\ge2$ 时 $\mathcal T_{s_i}\mathcal T_{s_j}=\mathcal T_{s_is_j}=\mathcal T_{s_j}\mathcal T_{s_i}$。故得代数同态 $H_{{\mathbb{C}}}\to\operatorname{End}_G({\mathbb{C}}[X])$，且对既约表达式 $T_{i_1}\cdots T_{i_r}\mapsto\mathcal T_w$（逐次应用规则 (2)）。诸 $\mathcal T_w$ 的支集两两不交，构成 $\operatorname{End}_G({\mathbb{C}}[X])$ 的基，故同态是满射；由定理 16.33(3)，$\dim H_{{\mathbb{C}}}\le n!=\dim\operatorname{End}_G({\mathbb{C}}[X])$，故为同构。 $\blacksquare$
 
-> [!IMPORTANT] 推论 16.32（通用 Hecke 代数是自由的）
+> [!IMPORTANT] 推论 16.36（通用 Hecke 代数是自由的）
 > $\{T_w\}$ 是 $H_q(S_n)$ 在 ${\mathbb{Z}}[q]$ 上的自由基；对任意交换环 $A$ 与 $q\in A$，它也是 $H_q(S_n)_A$ 的自由 $A$-基。
 
-**证明.** 若 $\sum_wc_w(q)T_w=0$（$c_w\in{\mathbb{Z}}[q]$），则对每个素数幂 $q_0$，在 $H_{{\mathbb{C}}}$ 中 $\sum_wc_w(q_0)T_w=0$；由定理 16.31，诸 $T_w$ 在 $H_{{\mathbb{C}}}$ 中线性无关，故 $c_w(q_0)=0$ 对无穷多个 $q_0$ 成立，$c_w=0$。由展示知 $H_q(S_n)_A\cong H_q(S_n)_{{\mathbb{Z}}[q]}\otimes_{{\mathbb{Z}}[q]}A$，自由模的基变换仍是自由的。 $\blacksquare$
+**证明.** 若 $\sum_wc_w(q)T_w=0$（$c_w\in{\mathbb{Z}}[q]$），则对每个素数幂 $q_0$，在 $H_{{\mathbb{C}}}$ 中 $\sum_wc_w(q_0)T_w=0$；由定理 16.35，诸 $T_w$ 在 $H_{{\mathbb{C}}}$ 中线性无关，故 $c_w(q_0)=0$ 对无穷多个 $q_0$ 成立，$c_w=0$。由展示知 $H_q(S_n)_A\cong H_q(S_n)_{{\mathbb{Z}}[q]}\otimes_{{\mathbb{Z}}[q]}A$，自由模的基变换仍是自由的。 $\blacksquare$
 
 于是 $H_q(S_n)$ 是 ${\mathbb{Z}}[S_n]$ 的一个“平坦形变”：$q=1$ 时回到群代数，$q$ 为素数幂时是 $\mathrm{GL}_n({\mathbb{F}}_q)$ 的 $B$-双不变算子代数。可以证明，对 $q\in{\mathbb{C}}^\times$，$H_q(S_n)\otimes{\mathbb{C}}$ 半单当且仅当 $\sum_{w}q^{\ell(w)}=\prod_{i=1}^n(1+q+\dots+q^{i-1})\neq0$，此时它作为代数同构于 ${\mathbb{C}}[S_n]$（证明从略），其不可约表示仍以 $n$ 的分拆为指标（第 3.3 节）。
 
 > [!WARNING] 单位根处的退化与辫结构的非对称性
 > (1) 上述半单性判据在单位根处失效。最小的例子是 $n=2$、$q=-1$：$H_{-1}(S_2)={\mathbb{C}}[T]/(T+1)^2$ 含非零幂零元 $T+1$，不半单；障碍正是 $\sum_wq^{\ell(w)}=1+q$ 在 $q=-1$ 处为零。这与第 3.3 节中 $\operatorname{char} k$ 整除 $|G|$ 时 Maschke 定理失效的现象平行。(2) 辫群不是对称群：$\sigma_i^2\neq1$。在下文的辫幺半范畴中，双重辫 $c_{W,V}c_{V,W}$（单值化，monodromy）一般不是恒等映射，它偏离恒等的程度正是链环不变量能够区分 Hopf 链环与平凡链环的来源；若 $c_{W,V}c_{V,W}=\mathrm{id}$ 恒成立，则范畴是对称的，辫群作用经 $S_n$ 分解，所得“链环不变量”只依赖于分支数。
 
+Iwahori–Hecke 代数在一般 Coxeter 群 $(W, S)$ 上同样存在，且除标准基 $\{T_w\}$ 外，还有一组编码 Schubert 簇奇点与 BGG 范畴 $\mathcal{O}$ 重数的典范基。在 $\mathcal{H} \coloneqq H_q(W) \otimes_{{\mathbb{Z}}[q]} {\mathbb{Z}}[q^{1/2}, q^{-1/2}]$ 上存在唯一的环对合 $h \mapsto \overline{h}$（**杆对合**，bar involution），满足 $\overline{q^{1/2}} = q^{-1/2}$ 与 $\overline{T_w} = (T_{w^{-1}})^{-1}$（对单反射即 $\overline{T_s} = T_s^{-1} = q^{-1}T_s - (1 - q^{-1})$）。记 $y \le w$ 为 $W$ 上的 **Bruhat 偏序**（$y$ 可由 $w$ 的某既约表达式删去若干因子得到）。
+
+> [!IMPORTANT] 定理 16.37（Kazhdan–Lusztig 基与多项式）
+> 对每个 $w \in W$，存在唯一的元素 $C'_w \in \mathcal{H}$ 满足：
+>
+> 1. （自对偶性）$\overline{C'_w} = C'_w$；
+> 2. （三角与次数条件）
+>
+> $$
+> C'_w = q^{-\ell(w)/2} \sum_{y \le w} P_{y, w}(q)\, T_y,
+> $$
+>
+>     其中 $P_{w, w}(q) = 1$，且对一切 $y < w$，$P_{y, w}(q) \in {\mathbb{Z}}[q]$ 是次数不超过 $\frac12(\ell(w) - \ell(y) - 1)$ 的多项式。
+>
+>   元素族 $\{C'_w\}_{w \in W}$ 构成 $\mathcal{H}$ 的自由 ${\mathbb{Z}}[q^{1/2}, q^{-1/2}]$-基，称为 **Kazhdan–Lusztig 基**（Kazhdan–Lusztig basis）；多项式 $P_{y, w}(q)$ 称为 **Kazhdan–Lusztig 多项式**（Kazhdan–Lusztig polynomials）。
+
+证明从略（由归纳地以 $C'_s = q^{-1/2}(T_s + 1)$ 左乘并扣除高次误差项构造存在性，唯一性来自次数界与自对偶性）。例如在 $S_3$ 中一切 $P_{y, w}(q) = 1$（反映 $\mathrm{GL}_3/B$ 的所有 Schubert 簇光滑），而在 $S_4$ 中首次出现非常数多项式 $P_{s_2, s_2 s_1 s_3 s_2}(q) = 1 + q$（对应 $\mathrm{GL}_4/B$ 中第一个奇异 Schubert 簇）。几何上，$P_{y, w}(q)$ 的系数是 Schubert 簇 $\overline{B\dot wB/B}$ 在点 $\dot y B$ 处交上同调的维数，故系数皆非负（对一般 Coxeter 群的非负性由 Elias–Williamson 经 Soergel 双模证明）；表示论上，Kazhdan–Lusztig 猜想断言第 15.2 节 BGG 范畴 $\mathcal{O}_0$ 中 Verma 模与单模的转换重数恰由 $P_{y, w}(1)$ 给出。
+
+> **注 16.38（$D$-模、特征簇与 Riemann–Hilbert 对应）**：
+  连接第 15.2 节 BGG 范畴 $\mathcal{O}$ 与上述 Schubert 簇几何的桥梁是 **$D$-模理论**（theory of $D$-modules）。设 $X$ 为 ${\mathbb{C}}$ 上 $n$ 维光滑代数簇，$\mathcal{D}_X$ 为 $X$ 上代数线性微分算子层（在 $X = {\mathbb{A}}^n$ 上，整体截面即第 15.2 节 Weyl 代数的 $n$ 元版本 $A_n = {\mathbb{C}}\langle x_1, \dots, x_n, \partial_1, \dots, \partial_n\rangle/([\partial_i, x_j] = \delta_{ij})$）。按微分阶数的滤过 $F_\bullet \mathcal{D}_X$ 的相伴分次层同构于余切丛上的函数层 $\operatorname{gr}^F \mathcal{D}_X \cong \pi_*{\mathcal{O}}_{T^*X}$。对凝聚 $\mathcal{D}_X$-模 $\mathcal{M}$ 取好滤过 $F_\bullet \mathcal{M}$，则 $\operatorname{gr}^F \mathcal{M}$ 在 $T^*X$ 中的支集与好滤过选取无关，称为 $\mathcal{M}$ 的**特征簇**（characteristic variety）$\operatorname{Ch}(\mathcal{M}) \subseteq T^*X$。由 Gabber 对合性定理，$\operatorname{Ch}(\mathcal{M})$ 在辛流形 $T^*X$ 中余迷向，特别地对非零 $\mathcal{M}$ 成立 **Bernstein 不等式** $\dim \operatorname{Ch}(\mathcal{M}) \ge \dim X = n$；达到极小维数 $\dim \operatorname{Ch}(\mathcal{M}) = n$ 者称为**完整 $D$-模**（holonomic $D$-module，对应解空间局部有限维的最大过定线性偏微分方程组）。Kashiwara–Mebkhout 的 **Riemann–Hilbert 对应**断言，解复形函子给出 $X$ 上正则完整 $D$-模范畴到 $X^{\mathrm{an}}$ 上反常层范畴（第 13.3 节）的等价；而在旗簇 $X = G/B$ 上，Beilinson–Bernstein 局部化将具有支配正则中心特征标的 $U({\mathfrak{g}})$-模（含范畴 $\mathcal{O}_0$）等价于 $\mathcal{D}_{G/B}$-模，从而经 Riemann–Hilbert 对应与交上同调证明了 Kazhdan–Lusztig 猜想。
+
 ### 16.3.3 量子包络代数 $U_q({\mathfrak{sl}}_2)$
 
 本小节 $k$ 为特征 $0$ 的域，$q\in k^\times$ 且 $q^2\neq1$。量子数 $[n]_q=(q^n-q^{-n})/(q-q^{-1})$，$[n]_q!=[1]_q\cdots[n]_q$；在不致混淆时省略下标 $q$。
 
-> [!NOTE] 定义 16.33（量子群 $U_q({\mathfrak{sl}}_2)$）
+> [!NOTE] 定义 16.39（量子群 $U_q({\mathfrak{sl}}_2)$）
 > $U_q({\mathfrak{sl}}_2)$ 是由 $E,F,K,K^{-1}$ 生成的 $k$-代数，定义关系为
 >
 > $$
@@ -313,7 +391,7 @@ $$
 >     \end{aligned}
 > $$
 
-> [!IMPORTANT] 命题 16.34（Hopf 结构）
+> [!IMPORTANT] 命题 16.40（Hopf 结构）
 > 下列公式在 $U_q({\mathfrak{sl}}_2)$ 上定义 Hopf 代数结构：
 >
 > $$
@@ -331,11 +409,11 @@ $$
 [\Delta E,\Delta F]=[E,F]\otimes K+K^{-1}\otimes[E,F]+\bigl(EK^{-1}\otimes KF-K^{-1}E\otimes FK\bigr),
 $$
 
-  括号内为零，其余两项之和为 $\frac{(K-K^{-1})\otimes K+K^{-1}\otimes(K-K^{-1})}{q-q^{-1}}=\frac{K\otimes K-K^{-1}\otimes K^{-1}}{q-q^{-1}}=\Delta\frac{K-K^{-1}}{q-q^{-1}}$。对 $S$：$S(K)^{-1}S(E)S(K)=K(-EK^{-1})K^{-1}=-q^2EK^{-1}=q^2S(E)$，$F$ 的关系同理；$S(F)S(E)-S(E)S(F)=KFEK^{-1}-EF=FE-EF=S\bigl(\frac{K-K^{-1}}{q-q^{-1}}\bigr)$。对极恒等式在生成元上成立：$S(E)K+E=0$，$E\,S(K)+S(E)=0$，$S(F)+S(K^{-1})F=0$，$F+K^{-1}S(F)=0$；与例 16.18 相同的论证把它推广到全体元素。最后 $S^2(E)=S(-EK^{-1})=-KS(E)=KEK^{-1}$，$S^2(F)=-S(F)S(K)=KFK^{-1}$，$S^2(K)=K$；$S^2$ 与 $\operatorname{Ad}K$ 都是代数同态且在生成元上一致。 $\blacksquare$
+  括号内为零，其余两项之和为 $\frac{(K-K^{-1})\otimes K+K^{-1}\otimes(K-K^{-1})}{q-q^{-1}}=\frac{K\otimes K-K^{-1}\otimes K^{-1}}{q-q^{-1}}=\Delta\frac{K-K^{-1}}{q-q^{-1}}$。对 $S$：$S(K)^{-1}S(E)S(K)=K(-EK^{-1})K^{-1}=-q^2EK^{-1}=q^2S(E)$，$F$ 的关系同理；$S(F)S(E)-S(E)S(F)=KFEK^{-1}-EF=FE-EF=S\bigl(\frac{K-K^{-1}}{q-q^{-1}}\bigr)$。对极恒等式在生成元上成立：$S(E)K+E=0$，$E\,S(K)+S(E)=0$，$S(F)+S(K^{-1})F=0$，$F+K^{-1}S(F)=0$；与例 16.22 相同的论证把它推广到全体元素。最后 $S^2(E)=S(-EK^{-1})=-KS(E)=KEK^{-1}$，$S^2(F)=-S(F)S(K)=KFK^{-1}$，$S^2(K)=K$；$S^2$ 与 $\operatorname{Ad}K$ 都是代数同态且在生成元上一致。 $\blacksquare$
 
 形式地令 $q=e^{h/2}$、$K=e^{hH/2}$ 并令 $h\to0$，则 $\frac{K-K^{-1}}{q-q^{-1}}\to H$，定义关系退化为 ${\mathfrak{sl}}_2$ 的关系 $[H,E]=2E$、$[H,F]=-2F$、$[E,F]=H$，余乘法退化为本原余乘法：$U_q({\mathfrak{sl}}_2)$ 是 $U({\mathfrak{sl}}_2)$（第 15.2 节）的形变。
 
-> [!IMPORTANT] 命题 16.35（有限维表示）
+> [!IMPORTANT] 命题 16.41（有限维表示）
 > 对 $n\ge0$，在以 $v_0,\dots,v_n$ 为基的空间 $V_n$ 上令（$v_{-1}=v_{n+1}=0$）
 >
 > $$
@@ -344,7 +422,7 @@ $$
 >
 >   这是 $U_q({\mathfrak{sl}}_2)$-模。若 $q$ 不是单位根，则 $V_n$ 不可约；若还设 $k$ 代数闭，则每个有限维不可约模同构于某个 $V_n\otimes\chi_\pm$（$\chi_\pm(K)=\pm1$，$\chi_\pm(E)=\chi_\pm(F)=0$），且有限维模完全可约。
 
-**证明要点.** $K$ 的两条关系由权的移动 $q^{\pm2}$ 立得。$[E,F]v_j=([j+1][n-j]-[j][n-j+1])v_j$，而展开分子可得恒等式 $[j+1][n-j]-[j][n-j+1]=[n-2j]=\frac{q^{n-2j}-q^{2j-n}}{q-q^{-1}}$，正是 $\frac{K-K^{-1}}{q-q^{-1}}$ 在 $v_j$ 上的值。$q$ 非单位根时 $[m]\neq0$（$m\ge1$）且诸 $q^{n-2j}$ 两两不同，任一非零子模含某个 $v_j$，再用 $E,F$ 得到全部基向量。分类与第 15.2 节 ${\mathfrak{sl}}_2$ 的情形平行：$K$ 的特征向量经 $E$ 提升权 $q^2$ 倍，有限维迫使存在 $Ev=0$ 的最高权向量；由 $EF^jv=[j](\lambda q^{1-j}-\lambda^{-1}q^{j-1})/(q-q^{-1})\,F^{j-1}v$（$Kv=\lambda v$）与 $F^{n+1}v=0$ 得 $\lambda=\pm q^n$。完全可约性用量子 Casimir 元（习题 5）。 $\blacksquare$
+**证明要点.** $K$ 的两条关系由权的移动 $q^{\pm2}$ 立得。$[E,F]v_j=([j+1][n-j]-[j][n-j+1])v_j$，而展开分子可得恒等式 $[j+1][n-j]-[j][n-j+1]=[n-2j]=\frac{q^{n-2j}-q^{2j-n}}{q-q^{-1}}$，正是 $\frac{K-K^{-1}}{q-q^{-1}}$ 在 $v_j$ 上的值。$q$ 非单位根时 $[m]\neq0$（$m\ge1$）且诸 $q^{n-2j}$ 两两不同，任一非零子模含某个 $v_j$，再用 $E,F$ 得到全部基向量。分类与第 15.2 节 ${\mathfrak{sl}}_2$ 的情形平行：$K$ 的特征向量经 $E$ 提升权 $q^2$ 倍，有限维迫使存在 $Ev=0$ 的最高权向量；由 $EF^jv=[j](\lambda q^{1-j}-\lambda^{-1}q^{j-1})/(q-q^{-1})\,F^{j-1}v$（$Kv=\lambda v$）与 $F^{n+1}v=0$ 得 $\lambda=\pm q^n$。完全可约性用量子 Casimir 元（习题 16.5）。 $\blacksquare$
 
 对一般的复单李代数 ${\mathfrak{g}}$（Cartan 矩阵 $a_{ij}=\langle\alpha_i,\alpha_j^\vee\rangle$，第 14.3 节），Drinfeld–Jimbo 量子群 $U_q({\mathfrak{g}})$ 由 $E_i,F_i,K_i^{\pm1}$ 生成，记 $q_i=q^{(\alpha_i,\alpha_i)/2}$，关系为 $K_iE_jK_i^{-1}=q^{(\alpha_i,\alpha_j)}E_j$、$K_iF_jK_i^{-1}=q^{-(\alpha_i,\alpha_j)}F_j$、$[E_i,F_j]=\delta_{ij}\frac{K_i-K_i^{-1}}{q_i-q_i^{-1}}$，以及量子 Serre 关系（$i\neq j$，$m=1-a_{ji}$）
 
@@ -358,7 +436,7 @@ $F$ 的关系类似，余乘法在每个 $\langle E_i,F_i,K_i^{\pm1}\rangle$ 上
 
 对 $\mathcal R=\sum_ia_i\otimes b_i\in H\otimes H$，记 $\mathcal R_{12}=\sum a_i\otimes b_i\otimes1$、$\mathcal R_{13}=\sum a_i\otimes1\otimes b_i$、$\mathcal R_{23}=\sum1\otimes a_i\otimes b_i$，$\mathcal R_{21}=\tau(\mathcal R)$，$\Delta^{\mathrm{op}}=\tau\Delta$。
 
-> [!NOTE] 定义 16.36（准三角 Hopf 代数）
+> [!NOTE] 定义 16.42（准三角 Hopf 代数）
 > Hopf 代数 $H$ 连同可逆元 $\mathcal R\in H\otimes H$ 称为**准三角的**（quasitriangular），$\mathcal R$ 称为**泛 $R$-矩阵**（universal $R$-matrix），若
 >
 > $$
@@ -367,7 +445,7 @@ $F$ 的关系类似，余乘法在每个 $\langle E_i,F_i,K_i^{\pm1}\rangle$ 上
 >
 >   若还有 $\mathcal R_{21}\mathcal R=1\otimes1$，称为**三角的**（triangular）。余交换 Hopf 代数以 $\mathcal R=1\otimes1$ 为三角结构。
 
-> [!IMPORTANT] 定理 16.37（量子 Yang–Baxter 方程）
+> [!IMPORTANT] 定理 16.43（量子 Yang–Baxter 方程）
 > 准三角 Hopf 代数的泛 $R$-矩阵满足 $\mathcal R_{12}\mathcal R_{13}\mathcal R_{23}=\mathcal R_{23}\mathcal R_{13}\mathcal R_{12}$。
 
 **证明.** 对 $\mathcal R=\sum_ia_i\otimes b_i$，在第一、二张量位置应用 $\mathcal R\Delta(a_i)=\Delta^{\mathrm{op}}(a_i)\mathcal R$：
@@ -378,7 +456,7 @@ $$
 
   左边等于 $\mathcal R_{12}\mathcal R_{13}\mathcal R_{23}$。而 $(\Delta^{\mathrm{op}}\otimes\mathrm{id})(\mathcal R)=\tau_{12}\bigl(\mathcal R_{13}\mathcal R_{23}\bigr)=\mathcal R_{23}\mathcal R_{13}$，其中 $\tau_{12}$ 交换前两个张量因子。故右边等于 $\mathcal R_{23}\mathcal R_{13}\mathcal R_{12}$。 $\blacksquare$
 
-> [!IMPORTANT] 定理 16.38（辫幺半范畴）
+> [!IMPORTANT] 定理 16.44（辫幺半范畴）
 > 设 $(H,\mathcal R)$ 准三角。对 $H$-模 $V,W$，$c_{V,W}=\tau\circ\mathcal R\colon V\otimes W\to W\otimes V$ 是关于 $V,W$ 自然的模同构，满足六边形公理
 >
 > $$
@@ -393,20 +471,20 @@ $$
 \check R_{12}\check R_{23}\check R_{12}=P_{13}\mathcal R_{23}\mathcal R_{13}\mathcal R_{12},\qquad\check R_{23}\check R_{12}\check R_{23}=P_{13}\mathcal R_{12}\mathcal R_{13}\mathcal R_{23},
 $$
 
-  由定理 16.37 二者相等；$|i-j|\ge2$ 时作用在不交因子上的算子交换。 $\blacksquare$
+  由定理 16.43 二者相等；$|i-j|\ge2$ 时作用在不交因子上的算子交换。 $\blacksquare$
 
-> [!IMPORTANT] 定理 16.39（Drinfeld 泛 $R$-矩阵）
+> [!IMPORTANT] 定理 16.45（Drinfeld 泛 $R$-矩阵）
 > 设 $q$ 不是单位根，$q^{1/2}\in k$。对有限维 $U_q({\mathfrak{sl}}_2)$-模 $V,W$（$K$ 的特征值为 $q$ 的整数次幂），算子
 >
 > $$
 > \mathcal R=q^{H\otimes H/2}\sum_{r\ge0}\frac{q^{r(r-1)/2}(q-q^{-1})^r}{[r]_q!}E^r\otimes F^r
 > $$
 >
->   在 $V\otimes W$ 上是有限和，其中 $q^{H\otimes H/2}$ 在权为 $(\lambda,\mu)$（$Kv=q^\lambda v$，$Kw=q^\mu w$）的向量 $v\otimes w$ 上作用为 $q^{\lambda\mu/2}$。它满足定义 16.36 的三个条件，从而这些模构成辫幺半范畴。
+>   在 $V\otimes W$ 上是有限和，其中 $q^{H\otimes H/2}$ 在权为 $(\lambda,\mu)$（$Kv=q^\lambda v$，$Kw=q^\mu w$）的向量 $v\otimes w$ 上作用为 $q^{\lambda\mu/2}$。它满足定义 16.42 的三个条件，从而这些模构成辫幺半范畴。
 
 **证明要点.** $\mathcal R$ 不在 $U_q\otimes U_q$ 中而在其完备化中，故 $U_q({\mathfrak{sl}}_2)$ 只在这一意义下准三角。结构性证明取 Borel 部分 $U_q({\mathfrak{b}}_+)=\langle K,E\rangle$ 与 $U_q({\mathfrak{b}}_-)=\langle K,F\rangle$ 之间的非退化 Hopf 配对，作量子偶 $D(U_q({\mathfrak{b}}_+))$，它以对偶基的典范元 $\sum_ia_i\otimes a^i$ 为泛 $R$-矩阵；商去中心类群元后得到 $U_q({\mathfrak{sl}}_2)$，典范元的像就是上式，其中系数来自配对值 $(E^r,F^r)$。也可以在有限维模上用 $E,F,K$ 的交换关系直接验证三个条件。 $\blacksquare$
 
-#### 例 16.40（二维表示上的 $R$-矩阵与 Hecke 关系）
+#### 例 16.46（二维表示上的 $R$-矩阵与 Hecke 关系）
 
   取 $V=V_1$，基 $v_+=v_0$、$v_-=v_1$，$Kv_\pm=q^{\pm1}v_\pm$，$Ev_-=v_+$，$Fv_+=v_-$。在 $V\otimes V$ 的基 $v_+v_+,v_+v_-,v_-v_+,v_-v_-$ 下，只有 $r\le1$ 的项非零，$\mathcal R_V=q^{-1/2}R_0$，其中
   
@@ -423,7 +501,7 @@ $$
 
   令 $T_i=q\,(\check R_0)_{i,i+1}$，则 $(T_i-q^2)(T_i+1)=0$，于是 $B_n\to\operatorname{Aut}(V^{\otimes n})$ 经 $H_{q^2}(S_n)$ 分解。$q\to1$ 时 $\check R_0\to P$，回到第 3.3 节 Schur–Weyl 对偶中 $S_n$ 置换张量因子的作用。量子 Schur–Weyl 对偶（Jimbo）断言：$q$ 非单位根时，$U_q({\mathfrak{gl}}_N)$ 与 $H_{q^2}(S_n)$ 在 $(k^N)^{\otimes n}$ 上的像互为中心化子（证明从略）。
 
-> [!IMPORTANT] 定理 16.41（Jones 多项式的 $R$-矩阵构造）
+> [!IMPORTANT] 定理 16.47（Jones 多项式的 $R$-矩阵构造）
 > 对 $\beta\in B_n$，令 $\rho_n(\beta)\in\operatorname{End}(V^{\otimes n})$ 由 $\sigma_i^{\pm1}\mapsto(\check R_0^{\pm1})_{i,i+1}$ 给出，$e(\beta)$ 为指数和，并令
 >
 > $$
@@ -444,7 +522,7 @@ $$
 
 #### 数值与代码镜像：Python / SymPy：$U_q({\mathfrak{sl}}_2)$ 基本表示的 $R$-矩阵与 $\mathrm{GL}_3({\mathbb{F}}_2)$ 的 Bruhat 分解
 
-脚本分两部分。第一部分在 $V_1$ 上写出 $E,F,K$ 与例 16.40 的 $R_0$，用 `TensorProduct` 构造 $V^{\otimes2}$ 与 $V^{\otimes3}$ 上的算子，验证定义关系、缠绕性 $R_0\Delta(x)=\Delta^{\mathrm{op}}(x)R_0$、Yang–Baxter 方程（$R_{13}$ 由 $R_{12}$ 经对换 $P_{23}$ 共轭得到）、$\check R_0$ 的二次关系与辫关系，并按定理 16.41 计算 $\sigma_1^3$ 闭包的不变量。第二部分枚举 ${\mathbb{F}}_2$ 上全部 $512$ 个 $3\times3$ 矩阵，取出可逆者与上三角者，计算每个 $B\times B$ 轨道，记录其中置换矩阵的个数、对应置换的逆序数与轨道大小。
+脚本分两部分。第一部分在 $V_1$ 上写出 $E,F,K$ 与例 16.46 的 $R_0$，用 `TensorProduct` 构造 $V^{\otimes2}$ 与 $V^{\otimes3}$ 上的算子，验证定义关系、缠绕性 $R_0\Delta(x)=\Delta^{\mathrm{op}}(x)R_0$、Yang–Baxter 方程（$R_{13}$ 由 $R_{12}$ 经对换 $P_{23}$ 共轭得到）、$\check R_0$ 的二次关系与辫关系，并按定理 16.47 计算 $\sigma_1^3$ 闭包的不变量。第二部分枚举 ${\mathbb{F}}_2$ 上全部 $512$ 个 $3\times3$ 矩阵，取出可逆者与上三角者，计算每个 $B\times B$ 轨道，记录其中置换矩阵的个数、对应置换的逆序数与轨道大小。
 
 ```python
 import itertools
@@ -509,7 +587,7 @@ print("sum:", sum(c[2] for c in cells), "=", len(Bor), "*",
       sum(p**c[0] for c in cells))
 ```
 
-  **运行结果**：前六行依次输出 `relations: True`、`R*Delta = Delta\^{}op*R: True`、`Yang-Baxter: True`、`Hecke quadratic: True {q: 3, -1/q: 1}`、`braid relation: True` 与 `trefoil: -t**4 + t**3 + t`。这说明 $E,F,K$ 的矩阵满足定义 16.33 的三条关系，$R_0$ 对 $\Delta(E),\Delta(F),\Delta(K)$ 都满足缠绕性，满足 Yang–Baxter 方程；$\check R_0$ 的特征值为 $q$（三重，对应 $V_2$）与 $-q^{-1}$（一重，对应 $V_0$），满足二次关系与辫关系；三叶结的不变量为 $t+t^3-t^4$（纽结只含 $q$ 的偶次幂，代入 $q=t^{-1/2}$ 与定理 16.41 的代入一致）。第二部分输出 `|G| = 168  |B| = 8`，然后按长度列出六个胞腔：$w=[1,2,3]$、$[1,3,2]$、$[2,1,3]$、$[2,3,1]$、$[3,1,2]$、$[3,2,1]$（一行记号 $w(1)w(2)w(3)$），长度 $0,1,1,2,2,3$，胞腔大小 $8,16,16,32,32,64$，每行都与 $|B|\cdot2^{\ell(w)}$ 相等，且每个胞腔恰含 $1$ 个置换矩阵（Bruhat 分解的唯一性）；最后一行 `sum: 168 = 8 * 21`，即 $168=8\cdot(1+2+2+4+4+8)$。
+  **运行结果**：前六行依次输出 `relations: True`、`R*Delta = Delta\^{}op*R: True`、`Yang-Baxter: True`、`Hecke quadratic: True {q: 3, -1/q: 1}`、`braid relation: True` 与 `trefoil: -t**4 + t**3 + t`。这说明 $E,F,K$ 的矩阵满足定义 16.39 的三条关系，$R_0$ 对 $\Delta(E),\Delta(F),\Delta(K)$ 都满足缠绕性，满足 Yang–Baxter 方程；$\check R_0$ 的特征值为 $q$（三重，对应 $V_2$）与 $-q^{-1}$（一重，对应 $V_0$），满足二次关系与辫关系；三叶结的不变量为 $t+t^3-t^4$（纽结只含 $q$ 的偶次幂，代入 $q=t^{-1/2}$ 与定理 16.47 的代入一致）。第二部分输出 `|G| = 168  |B| = 8`，然后按长度列出六个胞腔：$w=[1,2,3]$、$[1,3,2]$、$[2,1,3]$、$[2,3,1]$、$[3,1,2]$、$[3,2,1]$（一行记号 $w(1)w(2)w(3)$），长度 $0,1,1,2,2,3$，胞腔大小 $8,16,16,32,32,64$，每行都与 $|B|\cdot2^{\ell(w)}$ 相等，且每个胞腔恰含 $1$ 个置换矩阵（Bruhat 分解的唯一性）；最后一行 `sum: 168 = 8 * 21`，即 $168=8\cdot(1+2+2+4+4+8)$。
 
 ——
 
@@ -547,8 +625,8 @@ theorem bruhat_F3 : 216 * poin 3 = (27 - 1) * (27 - 3) * (27 - 9) := by decide
 > [!NOTE] 分类不变量账本与跨章贯通
 > - **群与 Hopf 代数**：仿射群概形与交换 Hopf 代数反等价（米田引理，卷一·第 4 章；仿射概形与交换环的反等价，第 12.1 节）。群的表示等同于坐标环的余模，${\mathbb{G}_m}^r$ 的表示等同于 ${\mathbb{Z}}^r$-分次。李代数由对偶数点给出，但在特征 $p$ 下域值点与李代数都不足以决定群（$\mu_p$）。
 > - **约化群的完全不变量**：代数闭域上连通约化群在同构下由根数据 $(X^*,\Phi,X_*,\Phi^\vee)$ 完全分类；半单部分的根系回到第 14.3 节的 Dynkin 图，而根数据还记录了中心与基本群（$\mathrm{SL}_n$ 与 $\mathrm{PGL}_n$ 的区别）。旗对的 $G$-轨道由 Weyl 群完全分类（Bruhat 分解），胞腔大小 $|B|q^{\ell(w)}$ 使 $|G({\mathbb{F}}_q)|$ 与旗簇点数成为 $q$ 的多项式；旗簇的点数 $\sum_wq^{\ell(w)}$ 与第 13.3 节 Weil 猜想的框架一致：它的 $\ell$-进上同调集中在偶数次，第 $2i$ 个 Betti 数为长度等于 $i$ 的 $w$ 的个数。
-> - **表示范畴的层次**：双代数给出幺半范畴，Hopf 代数给出刚性，准三角结构给出辫结构，三角结构给出对称结构（卷一·第 12 章）；Tannaka 重构从带纤维函子的张量范畴恢复 Hopf 代数，但 Grothendieck 环不够（$D_8$ 与 $Q_8$）。
-> - **形变**：Hecke 代数 $H_q(S_n)$ 是 ${\mathbb{Z}}[S_n]$ 的平坦形变，$q$ 为素数幂时等于 $\operatorname{End}_G(\operatorname{Ind}_B^G\mathbf1)$；$q=1$ 回到第 3.3 节的对称群表示，单位根处的不半单性与模表示中 Maschke 定理的失效平行。$U_q({\mathfrak{g}})$ 是 $U({\mathfrak{g}})$（第 15.2 节）的形变，$q$ 非单位根时 $U_q({\mathfrak{sl}}_2)$ 的有限维不可约表示由 $(n,\pm)$ 完全分类，与 ${\mathfrak{sl}}_2$ 平行。
+> - **表示范畴与不变量**：双代数给出幺半范畴，Hopf 代数给出刚性，准三角结构给出辫结构，三角结构给出对称结构（卷一·第 12 章）；Tannaka 重构从带纤维函子的张量范畴恢复 Hopf 代数，但 Grothendieck 环不够（$D_4$ 与 $Q_8$）。在几何作用一侧，线性约化群的不变量环有限生成（Hilbert），伪反射群给出多项式不变量环（Chevalley–Shephard–Todd），GIT 商 $X/\!\!/_{\!L}\,G$ 借助 Hilbert–Mumford 数值判据为第 13.3 节商叠 $[X/G]$ 提供射影概形模型。
+> - **形变与 $D$-模**：Hecke 代数 $H_q(S_n)$ 是 ${\mathbb{Z}}[S_n]$ 的平坦形变，$q$ 为素数幂时等于 $\operatorname{End}_G(\operatorname{Ind}_B^G\mathbf1)$，其 Kazhdan–Lusztig 基与多项式 $P_{y,w}(q)$ 经完整 $D$-模、Beilinson–Bernstein 局部化与 Riemann–Hilbert 对应连通 Schubert 簇交上同调与 BGG 范畴 $\mathcal{O}$；$q=1$ 回到第 3.3 节的对称群表示，单位根处的不半单性与模表示中 Maschke 定理的失效平行。$U_q({\mathfrak{g}})$ 是 $U({\mathfrak{g}})$（第 15.2 节）的形变，$q$ 非单位根时 $U_q({\mathfrak{sl}}_2)$ 的有限维不可约表示由 $(n,\pm)$ 完全分类，与 ${\mathfrak{sl}}_2$ 平行。
 > - **辫与纽结**：泛 $R$-矩阵满足 Yang–Baxter 方程，给出辫群表示；二维表示上它经 $H_{q^2}(S_n)$ 分解，量子化 Schur–Weyl 对偶，并以加权迹给出 Jones 多项式（卷四·第 13 章）。
 
 ## 本章习题
@@ -556,12 +634,12 @@ theorem bruhat_F3 : 216 * poin 3 = (27 - 1) * (27 - 3) * (27 - 9) := by decide
 1. **16.1** **[基础]**
     设 $n\ge1$。(a) 写出 ${\mathcal{O}}(\mu_n)=k[T]/(T^n-1)$ 上的 $\Delta,\varepsilon,S$，并验证理想 $(T^n-1)\subseteq k[T,T^{-1}]$ 满足 $\Delta(T^n-1)\in(T^n-1)\otimes{\mathcal{O}}({\mathbb{G}_m})+{\mathcal{O}}({\mathbb{G}_m})\otimes(T^n-1)$、$\varepsilon(T^n-1)=0$、$S(T^n-1)\in(T^n-1)$。(b) 用对偶数证明 $\operatorname{Lie}(\mu_n)=\{a\in k\mid na=0\}$。(c) 设 $\operatorname{char} k=p$，证明对每个域 $K\supseteq k$ 都有 $\mu_p(K)=\{1\}$，而 $\operatorname{Lie}(\mu_p)=k$，并说明 Frobenius 同态 ${\mathbb{G}_m}\to{\mathbb{G}_m}$，$t\mapsto t^p$ 的核是 $\mu_p$。
 2. **16.2** **[基础]**
-    考虑例 16.18 的 Sweedler 代数 $H_4$。(a) 计算 $S$ 在基 $1,g,x,gx$ 上的值，验证 $S^2\neq\mathrm{id}$ 而 $S^4=\mathrm{id}$。(b) 求 $H_4$ 的全部类群元。(c) 求满足 $\Delta(y)=y\otimes1+g\otimes y$ 的全部 $y\in H_4$，证明它们构成以 $x$ 与 $1-g$ 为基的二维空间。
+    考虑例 16.22 的 Sweedler 代数 $H_4$。(a) 计算 $S$ 在基 $1,g,x,gx$ 上的值，验证 $S^2\neq\mathrm{id}$ 而 $S^4=\mathrm{id}$。(b) 求 $H_4$ 的全部类群元。(c) 求满足 $\Delta(y)=y\otimes1+g\otimes y$ 的全部 $y\in H_4$，证明它们构成以 $x$ 与 $1-g$ 为基的二维空间。
 3. **16.3** **[进阶]**
     设 $G=\mathrm{GL}_3(k)$，$B$ 为上三角子群，$s_1=(1\ 2)$，$s_2=(2\ 3)$。(a) 令 $P_1$（$P_2$）为在第 $1,2$ 行列（第 $2,3$ 行列）处有一个 $2\times2$ 对角块的分块上三角群。证明 $P_1$ 是平面 $\langle e_1,e_2\rangle$ 的稳定子群，$P_2$ 是直线 $\langle e_1\rangle$ 的稳定子群，并证明 $P_i=B\sqcup B\dot s_iB$。(b) 取 $k={\mathbb{F}}_q$，计算 $|P_1|,|P_2|$，并由 $G/P_i$ 的元素个数求出 ${\mathbb{F}}_q^3$ 中直线与平面的个数。(c) 利用纤维为 $P_i/B\cong{\mathbb{P}}^1({\mathbb{F}}_q)$ 的映射 $G/B\to G/P_i$，再次验证 $|G/B|=(q^2+q+1)(q+1)=\sum_{w\in S_3}q^{\ell(w)}$。
 4. **16.4** **[进阶]**
     设 $A$ 为交换环，$q\in A^\times$。(a) 证明在 $H_q(S_n)$ 中 $T_i^{-1}=q^{-1}T_i-(1-q^{-1})$。(b) 证明 $T_i\mapsto q$（对一切 $i$）与 $T_i\mapsto-1$（对一切 $i$）定义 $H_q(S_n)$ 的一维表示；当 $n\ge2$ 且 $A$ 为域、$q\neq-1$ 时，证明这是仅有的两个一维表示。(c) 验证矩阵 $T_1=\left(\begin{smallmatrix}-1&0\\1&q\end{smallmatrix}\right)$、$T_2=\left(\begin{smallmatrix}q&q\\0&-1\end{smallmatrix}\right)$ 定义 $H_q(S_3)$ 的二维表示，并说明 $q=1$ 时它是 $S_3$ 的二维反射表示。
 5. **16.5** **[挑战]**
-    设 $q\in k^\times$ 不是单位根，$\operatorname{char} k=0$。(a) 证明量子 Casimir 元 $C=FE+\frac{qK+q^{-1}K^{-1}}{(q-q^{-1})^2}$ 属于 $U_q({\mathfrak{sl}}_2)$ 的中心。(b) 证明 $C$ 在 $V_n$ 上作用为纯量 $c_n=\frac{q^{n+1}+q^{-n-1}}{(q-q^{-1})^2}$，且 $n\neq m$ 时 $c_n\neq c_m$。(c) 证明 $V_1\otimes V_1\cong V_2\oplus V_0$，分别求出两个直和项的最高权向量，并验证例 16.40 中 $\check R_0$ 在 $V_2$ 上作用为 $q$、在 $V_0$ 上作用为 $-q^{-1}$。
+    设 $q\in k^\times$ 不是单位根，$\operatorname{char} k=0$。(a) 证明量子 Casimir 元 $C=FE+\frac{qK+q^{-1}K^{-1}}{(q-q^{-1})^2}$ 属于 $U_q({\mathfrak{sl}}_2)$ 的中心。(b) 证明 $C$ 在 $V_n$ 上作用为纯量 $c_n=\frac{q^{n+1}+q^{-n-1}}{(q-q^{-1})^2}$，且 $n\neq m$ 时 $c_n\neq c_m$。(c) 证明 $V_1\otimes V_1\cong V_2\oplus V_0$，分别求出两个直和项的最高权向量，并验证例 16.46 中 $\check R_0$ 在 $V_2$ 上作用为 $q$、在 $V_0$ 上作用为 $-q^{-1}$。
 6. **16.6** **[编程]**
-    推广第 16.4 节的脚本。(a) 枚举 $\mathrm{GL}_3({\mathbb{F}}_3)$ 与 $\mathrm{GL}_4({\mathbb{F}}_2)$，计算全部 $B\times B$ 轨道，验证轨道个数为 $|S_n|$、每个轨道恰含一个置换矩阵、大小为 $|B|q^{\ell(w)}$，并核对 $|\mathrm{GL}_3({\mathbb{F}}_3)|=11232$、$|\mathrm{GL}_4({\mathbb{F}}_2)|=20160$。(b) 按定理 16.41 计算 $(\sigma_1\sigma_2^{-1})^2\in B_3$ 的闭包（8 字结）的 Jones 多项式，验证它在 $t\mapsto t^{-1}$ 下不变。(c) 在 $V_1^{\otimes3}$ 上验证 $T_i=q(\check R_0)_{i,i+1}$（$i=1,2$）满足 $H_{q^2}(S_3)$ 的全部定义关系。
+    推广第 16.4 节的脚本。(a) 枚举 $\mathrm{GL}_3({\mathbb{F}}_3)$ 与 $\mathrm{GL}_4({\mathbb{F}}_2)$，计算全部 $B\times B$ 轨道，验证轨道个数为 $|S_n|$、每个轨道恰含一个置换矩阵、大小为 $|B|q^{\ell(w)}$，并核对 $|\mathrm{GL}_3({\mathbb{F}}_3)|=11232$、$|\mathrm{GL}_4({\mathbb{F}}_2)|=20160$。(b) 按定理 16.47 计算 $(\sigma_1\sigma_2^{-1})^2\in B_3$ 的闭包（8 字结）的 Jones 多项式，验证它在 $t\mapsto t^{-1}$ 下不变。(c) 在 $V_1^{\otimes3}$ 上验证 $T_i=q(\check R_0)_{i,i+1}$（$i=1,2$）满足 $H_{q^2}(S_3)$ 的全部定义关系。

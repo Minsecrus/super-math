@@ -502,7 +502,7 @@ def extract_labels_pass1() -> Dict[str, str]:
         r"\\begin\{(equation|multline|align|gather)\}(.*?)\\end\{\1\}|"
         r"\\begin\{(table|figure)\*?\}(?:\[[^\]]*\])?(.*?)\\end\{\3\*?\}|"
         r"\\begin\{exercises\}(.*?)\\end\{exercises\}|"
-        r"\\chapter\*?\{|\\section\*?\{|\\subsection\*?\{|"
+        r"\\chapter\*?(?:\[[^\]]*\])?\{|\\section\*?(?:\[[^\]]*\])?\{|\\subsection\*?(?:\[[^\]]*\])?\{|"
         r"\\begin\{(definition|theorem|proposition|lemma|corollary|example|remark)\}|"
         r"\\label\{([^{}]+)\}",
         flags=re.S,
@@ -588,11 +588,11 @@ def extract_labels_pass1() -> Dict[str, str]:
                     current_ref = f"附录 {ch_num}"
                 else:
                     current_ref = "前言"
-            elif tok.startswith(r"\section{"):
+            elif tok.startswith(r"\section") and not tok.startswith(r"\section*"):
                 sec_cnt += 1
                 sub_cnt = 0
                 current_ref = f"第 {ch_num}.{sec_cnt} 节" if ch_num is not None else f"第 {sec_cnt} 节"
-            elif tok.startswith(r"\subsection{"):
+            elif tok.startswith(r"\subsection") and not tok.startswith(r"\subsection*"):
                 sub_cnt += 1
                 current_ref = f"第 {ch_num}.{sec_cnt}.{sub_cnt} 节" if ch_num is not None else f"第 {sec_cnt}.{sub_cnt} 节"
             elif m.group(6):
@@ -1064,7 +1064,7 @@ def convert_chapter(tex_path: Path, ch_num, labels: Dict[str, str]) -> str:
     }
     out_parts = []
     pos = 0
-    head_pat = re.compile(r"\\(chapter|section|subsection|subsubsection)(\*?)\{")
+    head_pat = re.compile(r"\\(chapter|section|subsection|subsubsection)(\*?)(?:\[[^\]]*\])?\{")
     while True:
         m = head_pat.search(text, pos)
         if not m:

@@ -163,13 +163,45 @@ $$
 
   无穷维空间中 $\operatorname{ind}(T)$ 不必为零，且它在紧扰动与连续形变下保持不变。在闭光滑流形 $M$ 上，椭圆微分算子 $D$（如 Dirac 算子或 de Rham 算子 $d + d^*$）的解析指标 $\operatorname{ind}(D) = \dim\ker D - \dim\operatorname{coker} D$ 正是这里的 Fredholm 指标——**卷四·第 19 章的 Atiyah–Singer 指标定理**将把这一纯分析整数精确等同于曲率示性类的整体拓扑积分。
 
+### 12.1.4 迹类算子、Schatten $\mathcal{S}_p$ 理想与 Fredholm 行列式
+
+在紧算子理想 $\mathcal{K}(H)$ 内部，按奇异值的衰减速度可细化出一族与序列空间 $\ell^p$ 精确对应的非交换理想——**Schatten–von Neumann 理想**，它是定义无穷维算子迹与行列式的舞台。
+
+> [!NOTE] 定义 12.8（Schatten–von Neumann 理想 $\mathcal{S}_p(H)$ 与算子迹）
+> 对紧算子 $T \in \mathcal{K}(H)$，令正自伴紧算子 $|T| \coloneqq (T^* T)^{1/2}$ 的非零特征值降序排列为 $T$ 的**奇异值** $s_1(T) \ge s_2(T) \ge \cdots > 0$（计重数，参见习题 12.3 的 Schmidt 分解）。对 $1 \le p < \infty$，定义 **Schatten 理想**（Schatten–von Neumann class）为
+>
+> $$
+> \begin{aligned}
+> \mathcal{S}_p(H) &\coloneqq \bigl\{T \in \mathcal{K}(H) \;\big|\; \|T\|_{\mathcal{S}_p} < \infty\bigr\}, \\
+>     \|T\|_{\mathcal{S}_p} &\coloneqq \left(\sum_{n=1}^{\infty} s_n(T)^p\right)^{1/p}.
+> \end{aligned}
+> $$
+>
+>   特别地，$\mathcal{S}_1(H)$ 称为**迹类算子**（trace-class operators），$\mathcal{S}_2(H)$ 称为 **Hilbert–Schmidt 算子**（配内积 $\langle S, T\rangle_{\mathrm{HS}} \coloneqq \operatorname{Tr}(S^* T)$ 构成 Hilbert 空间）。
+
+> [!IMPORTANT] 命题 12.9（Schatten 理想的迹、对偶与 Fredholm 行列式）
+> 设 $H$ 为可分 Hilbert 空间。
+>
+> 1. **双边理想与非交换 Hölder 不等式**：对一切 $1 \le p < \infty$，$(\mathcal{S}_p(H), \|\cdot\|_{\mathcal{S}_p})$ 为 Banach 空间且为 $\mathcal{B}(H)$ 中的双边 $*$-理想，满足 $\|A T B\|_{\mathcal{S}_p} \le \|A\|\,\|T\|_{\mathcal{S}_p}\,\|B\|$ 与非交换 Hölder 界 $\|S T\|_{\mathcal{S}_r} \le \|S\|_{\mathcal{S}_p}\|T\|_{\mathcal{S}_q}$（$\frac{1}{p} + \frac{1}{q} = \frac{1}{r}$；特别 $S, T \in \mathcal{S}_2 \Rightarrow ST \in \mathcal{S}_1$）。
+> 2. **算子迹与 Lidskii 定理**：对 $T \in \mathcal{S}_1(H)$ 及任意标准正交基 $\{e_n\}$，级数 $\operatorname{Tr}(T) \coloneqq \sum_{n} \langle e_n, T e_n\rangle$ 绝对收敛且与基选取无关，满足 $|\operatorname{Tr}(T)| \le \|T\|_{\mathcal{S}_1}$、轮换性 $\operatorname{Tr}(AB) = \operatorname{Tr}(BA)$（当 $A \in \mathcal{S}_1, B \in \mathcal{B}(H)$ 或 $A, B \in \mathcal{S}_2$）以及 **Lidskii 迹公式**：$\operatorname{Tr}(T) = \sum_k \lambda_k(T)$（遍历特征值，计代数重数）。在迹配对 $\langle T, B\rangle = \operatorname{Tr}(TB)$ 下有对偶同构 $(\mathcal{K}(H))^* \cong \mathcal{S}_1(H)$ 与 $(\mathcal{S}_1(H))^* \cong \mathcal{B}(H)$（非交换镜像于 $c_0^* \cong \ell^1,\, (\ell^1)^* \cong \ell^\infty$）。
+> 3. **Fredholm 行列式**：对 $A \in \mathcal{S}_1(H)$，利用外幂 $\Lambda^k A$（$\|\Lambda^k A\|_{\mathcal{S}_1} \le \|A\|_{\mathcal{S}_1}^k / k!$）定义 **Fredholm 行列式**
+>
+> $$
+> \det(I + z A) \coloneqq \sum_{k=0}^{\infty} z^k \operatorname{Tr}\bigl(\Lambda^k A\bigr)
+>       = \prod_{j=1}^{\infty} \bigl(1 + z\,\lambda_j(A)\bigr),
+> $$
+>
+>     它给出复平面上的整函数，满足 $|\det(I+A)| \le e^{\|A\|_{\mathcal{S}_1}}$、乘法律 $\det((I+A)(I+B)) = \det(I+A)\det(I+B)$、Jacobi 变分公式 $\frac{\mathrm{d}}{\mathrm{d} z}\ln\det(I + zA) = \operatorname{Tr}(A(I+zA)^{-1})$，以及可逆判准：$I + A$ 在 $\mathcal{B}(H)$ 中可逆当且仅当 $\det(I + A) \neq 0$。
+
+迹类算子在跨学科领域处于枢纽位置：在**卷四·第 19 章**中，闭流形椭圆算子热核 $e^{-t D^2} \in \mathcal{S}_1$ 的超迹 $\operatorname{Str}(e^{-t D^2})$（McKean–Singer 公式）是证明 Atiyah–Singer 指标定理的核心桥梁；而在**卷五·第 16 章**中，量子混合态定义为单位迹正算子 $\rho \in \mathcal{S}_1(H)_+$（$\operatorname{Tr}\rho = 1$），量子信道即保迹完全正映射，态间可区分度由迹范数距离 $\|\rho - \sigma\|_{\mathcal{S}_1}$ 刻画。
+
 ## 12.2 无界闭算子、定义域陷阱与 von Neumann 亏指数
 
 微分算子与乘位置算子几乎统统无界，因此我们必须把**定义域**视为算子本体的不可分割组成部分。
 
 ### 12.2.1 稠定算子、闭性与伴随算子
 
-> [!NOTE] 定义 12.8（稠定无界算子、闭性与伴随算子）
+> [!NOTE] 定义 12.10（稠定无界算子、闭性与伴随算子）
 > 设 $H$ 为 Hilbert 空间。
 >
 > 1. 一个**无界线性算子**是一对 $(T, \mathcal{D}(T))$，其中 $\mathcal{D}(T) \subseteq H$ 为线性子空间，$T : \mathcal{D}(T) \to H$ 线性。若 $\overline{\mathcal{D}(T)} = H$ 则称 $T$ **稠定**（densely defined）。若 $\mathcal{D}(T) \subseteq \mathcal{D}(S)$ 且 $S|_{\mathcal{D}(T)} = T$，则称 $S$ 是 $T$ 的**扩张**，记 $T \subseteq S$。
@@ -225,7 +257,7 @@ $$
 
 由此立见 $T \pm i I$ 必单射，且当 $T$ 为闭对称算子时，值域 $\operatorname{ran}(T \pm i I)$ 必为 $H$ 的**闭子空间**，其正交补恰为 $\operatorname{ran}(T \pm i I)^\perp = \ker(T^* \mp i I)$。
 
-> [!IMPORTANT] 定理 12.9（自伴基本判准与 von Neumann 亏指数分类）
+> [!IMPORTANT] 定理 12.11（自伴基本判准与 von Neumann 亏指数分类）
 > 设 $(T, \mathcal{D}(T))$ 为闭对称算子。定义其正负**亏子空间**与**亏指数**（deficiency indices）：
 >
 > $$
@@ -275,11 +307,75 @@ $$
 
 回看上述动量算子例即可得到统一解释：在 $(0, 1)$ 上，$-i v' = \pm i v \implies v_\pm(x) = e^{\mp x} \in L^2(0,1)$，故 $n_+ = n_- = 1$，全部自伴扩张被酉群 $U(1) = \{e^{i\theta}\}$ 参数化，恰为 $P_\theta$ 族。而在半直线 $(0, \infty)$ 上，$e^{-x} \in L^2(0,\infty)$ 但 $e^{+x} \notin L^2(0,\infty)$，故 $n_+ = 1 \neq 0 = n_-$，故不存在任何自伴扩张。
 
+### 12.2.3 Kato–Rellich 微扰定理、二次型与 Friedrichs 扩张
+
+实际应用中最常见的无界自伴算子构造途径有两条：其一是对已知自伴算子 $A$ 施加受控对称微扰 $B$（**Kato–Rellich 定理**），其二是从下半有界对称算子的能量二次型出发构造典范自伴扩张（**Friedrichs 扩张**）。
+
+> [!IMPORTANT] 定理 12.12（Kato–Rellich 微扰定理）
+> 设 $(A, \mathcal{D}(A))$ 为自伴算子，$(B, \mathcal{D}(B))$ 为对称算子且满足 $\mathcal{D}(A) \subseteq \mathcal{D}(B)$。若 $B$ 关于 $A$ 满足**相对有界估计**（相对界严格小于 $1$）：存在常数 $0 \le a < 1$ 与 $b \ge 0$，使得
+>
+> $$
+> \|B x\| \le a\,\|A x\| + b\,\|x\|, \qquad \forall x \in \mathcal{D}(A),
+> $$
+>
+>   则和算子 $T \coloneqq A + B$ 在 $\mathcal{D}(T) = \mathcal{D}(A)$ 上仍是**自伴算子**（且 $A$ 的任意核仍是 $A + B$ 的核）。进一步，若 $A$ 下半有界（$A \ge m I$），则 $A + B$ 亦下半有界，且满足 $A + B \ge \bigl(m - \frac{b + a|m|}{1 - a}\bigr) I$。
+
+**证明.** 显然 $T = A + B$ 在稠密定义域 $\mathcal{D}(A)$ 上对称。对任意 $\mu > 0$ 与 $x \in \mathcal{D}(A)$，由自伴算子 $A$ 的毕达哥拉斯等式（式 (12.2) 伸缩版）$\|(A \pm i\mu I)x\|^2 = \|Ax\|^2 + \mu^2\|x\|^2$，立得先验界 $\|Ax\| \le \|(A \pm i\mu I)x\|$ 与 $\|x\| \le \mu^{-1}\|(A \pm i\mu I)x\|$。因 $A$ 自伴，$\pm i\mu \in \rho(A)$，将 $x = (A \pm i\mu I)^{-1} y$（任意 $y \in H$）代入相对有界条件：
+  
+$$
+\begin{aligned}
+\bigl\|B(A \pm i\mu I)^{-1} y\bigr\|
+    &\le a\,\bigl\|A(A \pm i\mu I)^{-1} y\bigr\| + b\,\bigl\|(A \pm i\mu I)^{-1} y\bigr\| \\
+    &\le \Bigl(a + \frac{b}{\mu}\Bigr)\|y\|.
+\end{aligned}
+$$
+
+  因 $0 \le a < 1$，选取充分大的 $\mu > 0$ 使 $q \coloneqq a + b/\mu < 1$，则有界算子 $K_\pm \coloneqq B(A \pm i\mu I)^{-1}$ 满足 $\|K_\pm\| \le q < 1$。由 Neumann 级数（引理 3.10），$I + K_\pm$ 在 $\mathcal{B}(H)$ 中可逆（特别地满射）。在 $\mathcal{D}(A)$ 上恒有分解
+  
+$$
+A + B \pm i\mu I = \bigl(I + B(A \pm i\mu I)^{-1}\bigr)(A \pm i\mu I),
+$$
+
+  两侧满射的复合仍满射，故 $\operatorname{ran}(T \pm i\mu I) = H$。与定理 12.11(1) 相同的论证（将 $i$ 伸缩为 $i\mu$）立即表明 $T^* = T$ 自伴。
+
+  若进一步有 $A \ge m I$，记非负自伴算子 $\widetilde{A} \coloneqq A - m I \ge 0$，则对一切 $x \in \mathcal{D}(A)$ 有 $\|Bx\| \le a\|\widetilde{A}x\| + (b + a|m|)\|x\|$。对任意 $\mu > 0$，利用 $\widetilde{A} \ge 0$ 可验证 $\|\widetilde{A}(\widetilde{A} + \mu I)^{-1}\| \le 1$ 与 $\|(\widetilde{A} + \mu I)^{-1}\| \le \mu^{-1}$，故 $\|B(\widetilde{A} + \mu I)^{-1}\| \le a + \frac{b + a|m|}{\mu}$。只要 $\mu > \frac{b + a|m|}{1 - a}$，算子 $\widetilde{A} + B + \mu I = \bigl(I + B(\widetilde{A}+\mu I)^{-1}\bigr)(\widetilde{A}+\mu I)$ 就有界可逆，即 $(-\infty, m - \frac{b + a|m|}{1 - a}) \subseteq \rho(A + B)$，由谱定理知 $A + B \ge \bigl(m - \frac{b + a|m|}{1 - a}\bigr) I$。 $\blacksquare$
+
+当对称算子并非自伴算子的小微扰（例如带奇异边值条件的椭圆微分算子），只要其能量有下界，即可借助二次型完备化构造出**保持下界不变的唯一典范自伴扩张**：
+
+> [!NOTE] 定义 12.13（下半有界二次型与闭性）
+> 称稠定对称算子 $(T, \mathcal{D}(T))$ **下半有界**（semibounded below），若存在常数 $\gamma \in \mathbb{R}$ 使 $\langle x, Tx\rangle \ge \gamma\|x\|^2$（$\forall x \in \mathcal{D}(T)$），记作 $T \ge \gamma I$。定义于稠密子空间 $\mathcal{Q}(q) \subseteq H$ 上的对称半双线性型 $q : \mathcal{Q}(q) \times \mathcal{Q}(q) \to \mathbb{C}$ 称为**下半有界**，若 $q(x, x) \ge \gamma\|x\|^2$；若 $\mathcal{Q}(q)$ 关于内积 $\langle x, y\rangle_q \coloneqq q(x, y) + (1 - \gamma)\langle x, y\rangle$ 完备，称 $q$ 为**闭二次型**（closed quadratic form）。
+
+> [!IMPORTANT] 定理 12.14（Friedrichs 扩张定理）
+> 设 $(T, \mathcal{D}(T))$ 为稠定下半有界对称算子（$T \ge \gamma I$）。记 $H_1$ 为 $\mathcal{D}(T)$ 关于内积 $\langle x, y\rangle_1 \coloneqq \langle x, Ty\rangle + (1 - \gamma)\langle x, y\rangle$ 的完备化 Hilbert 空间。则：
+>
+> 1. $H_1$ 典范连续单射嵌入 $H$，即 $\mathcal{D}(T) \subseteq H_1 \subseteq H$；
+> 2. 定义限制算子 $T_F \coloneqq T^*|_{\mathcal{D}(T_F)}$，其中 $\mathcal{D}(T_F) \coloneqq \mathcal{D}(T^*) \cap H_1$，则 $(T_F, \mathcal{D}(T_F))$ 是 $T$ 的**自伴扩张**（称为 **Friedrichs 扩张**），且保持原下界不变：$T_F \ge \gamma I$；
+> 3. $T_F$ 是 $T$ 满足 $\mathcal{D}(\widetilde{T}) \subseteq H_1$ 的**唯一**自伴扩张。
+
+**证明.** 平移 $T \mapsto T + (1 - \gamma)I$ 不失一般性可设 $\gamma = 1$，即 $\langle x, Tx\rangle \ge \|x\|^2$ 且 $\|x\|_1^2 = \langle x, Tx\rangle \ge \|x\|^2$。
+  **(1)** 由 $\|x\| \le \|x\|_1$，恒等映射 $\mathcal{D}(T) \to H$ 唯一连续延拓为压缩映射 $\iota : H_1 \to H$。检验 $\iota$ 单射：设 $(x_n) \subseteq \mathcal{D}(T)$ 在 $H_1$ 中收敛于 $x \in H_1$ 且 $\iota(x) = \lim_H x_n = 0$。对任意固定的 $m$，一方面 $\lim_{n\to\infty} \langle x_m, x_n\rangle_1 = \langle x_m, x\rangle_1$，另一方面 $\langle x_m, x_n\rangle_1 = \langle T x_m, x_n\rangle_H \to \langle T x_m, 0\rangle_H = 0$，故 $\langle x_m, x\rangle_1 = 0$；再令 $m \to \infty$ 得 $\|x\|_1^2 = 0$，即 $x = 0$。故可将 $H_1$ 视作 $H$ 的稠密子空间。
+
+  **(2)** 任取 $f \in H$，线性泛函 $v \mapsto \langle f, v\rangle_H$ 满足 $|\langle f, v\rangle_H| \le \|f\|_H \|v\|_1$，由 Hilbert 空间 $H_1$ 中的 Riesz 表示定理 12.2(3)，存在唯一 $u \in H_1$ 使 $\langle u, v\rangle_1 = \langle f, v\rangle_H$ 对一切 $v \in H_1$ 成立。限制于 $v \in \mathcal{D}(T)$ 即得 $\langle u, Tv\rangle_H = \langle f, v\rangle_H$，表明 $u \in \mathcal{D}(T^*) \cap H_1 = \mathcal{D}(T_F)$ 且 $T_F u = T^* u = f$，从而 $\operatorname{ran}(T_F) = H$。同时，对任意 $u, v \in \mathcal{D}(T_F)$，取 $(v_n) \subseteq \mathcal{D}(T)$ 在 $H_1$（从而在 $H$）中收敛于 $v$，有
+  
+$$
+\begin{aligned}
+\langle T_F u, v\rangle_H
+    &= \lim_{n\to\infty} \langle T^* u, v_n\rangle_H
+     = \lim_{n\to\infty} \langle u, T v_n\rangle_H \\
+    &= \lim_{n\to\infty} \langle u, v_n\rangle_1 = \langle u, v\rangle_1.
+\end{aligned}
+$$
+
+  由此立见 $T_F$ 对称且 $\langle u, T_F u\rangle_H = \|u\|_1^2 \ge \|u\|_H^2$（$T_F \ge I$）。最后，若 $y \in \mathcal{D}(T_F^*)$，由 $\operatorname{ran}(T_F) = H$ 取 $u \in \mathcal{D}(T_F)$ 使 $T_F u = T_F^* y$，则对一切 $v \in \mathcal{D}(T_F)$ 有 $\langle T_F v, y - u\rangle = 0$，迫使 $y = u \in \mathcal{D}(T_F)$，即 $T_F$ 自伴。
+  **(3)** 若 $\widetilde{T}$ 亦为自伴扩张且 $\mathcal{D}(\widetilde{T}) \subseteq H_1$，由 $T \subseteq \widetilde{T}$ 取伴随得 $\widetilde{T} = \widetilde{T}^* \subseteq T^*$，故 $\mathcal{D}(\widetilde{T}) \subseteq \mathcal{D}(T^*) \cap H_1 = \mathcal{D}(T_F)$，即 $\widetilde{T} \subseteq T_F$；两边取伴随即 $\widetilde{T} = T_F$。 $\blacksquare$
+
+例如，在开域 $\Omega \subseteq \mathbb{R}^n$ 上考察初始定义于 $C_c^\infty(\Omega)$ 的非负对称算子 $T = -\Delta$，其能量内积 $\|u\|_1^2 = \int_\Omega (|\nabla u|^2 + |u|^2)\,\mathrm{d} x$ 对应的完备化正是第 15 章的零边值 Sobolev 空间 $H_1 = H_0^1(\Omega)$，其 Friedrichs 扩张恰好是经典的 **Dirichlet Laplace 算子** $-\Delta_D$（呼应第 16 章 Lax–Milgram 弱解理论）。
+
 ## 12.3 谱分解、投影值测度与 Stone 酉群定理
 
 ### 12.3.1 预解集、谱三分分解与自伴算子实谱
 
-> [!NOTE] 定义 12.10（预解集、预解算子与谱的三分分解）
+> [!NOTE] 定义 12.15（预解集、预解算子与谱的三分分解）
 > 设 $(T, \mathcal{D}(T))$ 为 Hilbert 空间 $H$ 上的闭算子。其**预解集**（resolvent set）定义为
 >
 > $$
@@ -294,7 +390,7 @@ $$
 
 预解算子满足**第一预解恒等式** $R_\lambda(T) - R_\mu(T) = (\lambda - \mu) R_\lambda(T) R_\mu(T)$，故 $\lambda \mapsto R_\lambda(T)$ 在开集 $\rho(T)$ 上全纯。与有界算子（第 13 章，谱必非空紧）截然不同，无界闭算子的谱可以是无界闭集、整个复平面 $\mathbb{C}$，甚至**空集**（例如 $L^2(0,1)$ 上 $Tf = f'$ 配初值条件 $f(0) = 0$，其预解即 Volterra 积分算子，对一切 $\lambda \in \mathbb{C}$ 均有界存在）。相比之下，自伴算子的谱必然落在实轴上：
 
-> [!IMPORTANT] 命题 12.11（自伴算子谱的基本性质）
+> [!IMPORTANT] 命题 12.16（自伴算子谱的基本性质）
 > 设 $(T, \mathcal{D}(T))$ 为自伴算子。则：
 >
 > 1. $\sigma(T) \subseteq \mathbb{R}$，且对任意 $\lambda \in \mathbb{C} \setminus \mathbb{R}$ 有预解界 $\|R_\lambda(T)\| \le |\operatorname{Im}\lambda|^{-1}$；
@@ -307,7 +403,7 @@ $$
 
 当自伴算子存在连续谱（如位置算子 $(Q\psi)(x) = x\psi(x)$ 不存在特征函数）时，有限和 $\sum \lambda_k P_k$ 必须升级为关于**投影值测度**的 Lebesgue 风格积分。
 
-> [!NOTE] 定义 12.12（投影值测度（PVM））
+> [!NOTE] 定义 12.17（投影值测度（PVM））
 > 设 $\mathcal{B}(\mathbb{R})$ 为 $\mathbb{R}$ 的 Borel $\sigma$-代数。映射 $E : \mathcal{B}(\mathbb{R}) \to \mathcal{B}(H)$ 称为**投影值测度**（projection-valued measure, PVM），若：
 >
 > 1. 对任意 $\Delta \in \mathcal{B}(\mathbb{R})$，$E(\Delta)$ 是 $H$ 上的正交投影（$E(\Delta)^2 = E(\Delta) = E(\Delta)^*$）；
@@ -326,7 +422,7 @@ $$
 
 上可唯一定义闭算子 $f(T) = \int_\mathbb{R} f(\lambda)\,\mathrm{d} E(\lambda)$，使 $\langle y, f(T)x\rangle = \int_\mathbb{R} f(\lambda)\,\mathrm{d}\mu_{y,x}(\lambda)$ 且 $\|f(T)x\|^2 = \int_\mathbb{R} |f(\lambda)|^2\,\mathrm{d}\mu_x(\lambda)$。
 
-> [!IMPORTANT] 定理 12.13（无界自伴算子谱测度定理与 Borel 函数演算）
+> [!IMPORTANT] 定理 12.18（无界自伴算子谱测度定理与 Borel 函数演算）
 > 对 $H$ 上任意自伴算子 $(T, \mathcal{D}(T))$，存在**唯一的**支撑于 $\sigma(T) \subseteq \mathbb{R}$ 的投影值测度 $E$，使得
 >
 > $$
@@ -338,7 +434,7 @@ $$
 >
 >   而且 $f \mapsto f(T) = \int_{\sigma(T)} f(\lambda)\,\mathrm{d} E(\lambda)$ 给出从有界 Borel 函数代数 $B(\sigma(T))$ 到 $\mathcal{B}(H)$ 的保单位 $*$-同态（**Borel 函数演算**），满足 $\|f(T)\| \le \|f\|_\infty$、$f(T)^* = \bar{f}(T)$，且对无界 Borel 函数仍有 $f(T)^* = \bar{f}(T)$ 与 $g(T)f(T) \subseteq (gf)(T)$。
 
-**经由 Cayley 变换的严格证明架构.** **第一步**（Cayley 变换化无界自伴为有界酉算子）：因 $T = T^*$，定理 12.9(1) 保证 $T \pm iI : \mathcal{D}(T) \to H$ 均为双射。定义 **Cayley 变换**
+**经由 Cayley 变换的严格证明架构.** **第一步**（Cayley 变换化无界自伴为有界酉算子）：因 $T = T^*$，定理 12.11(1) 保证 $T \pm iI : \mathcal{D}(T) \to H$ 均为双射。定义 **Cayley 变换**
   
 $$
 U \coloneqq (T - iI)(T + iI)^{-1} \in \mathcal{B}(H).
@@ -354,11 +450,57 @@ $$
 
   **第三步（经 Möbius 映射拉回至实轴）**：映射 $\kappa : \mathbb{R} \xrightarrow{\sim} S^1 \setminus \{1\},\; \kappa(\lambda) = \frac{\lambda - i}{\lambda + i}$ 是同胚，逆映射 $\kappa^{-1}(z) = i\frac{1+z}{1-z}$。定义拉回 PVM：$E(\Delta) \coloneqq E_U(\kappa(\Delta))$（$\Delta \in \mathcal{B}(\mathbb{R})$）。检验 $T = i(I + U)(I - U)^{-1} = \int_{S^1\setminus\{1\}} \kappa^{-1}(z)\,\mathrm{d} E_U(z) = \int_\mathbb{R} \lambda\,\mathrm{d} E(\lambda)$ 及其精确定义域（$x \in \operatorname{ran}(I - U) \iff \int |1-z|^{-2}\,\mathrm{d}\|E_U(z)x\|^2 < \infty \iff \int (1 + \lambda^2)\,\mathrm{d}\|E(\lambda)x\|^2 < \infty$），唯一性则由预解式 $R_z(T) = \int_\mathbb{R} (\lambda - z)^{-1}\,\mathrm{d} E(\lambda)$（$z \in \mathbb{C} \setminus \mathbb{R}$）经 Stieltjes 反演唯一决定测度 $\mu_x$ 保证。 $\blacksquare$
 
-### 12.3.3 Stone 单参数强连续酉群定理与量子演化
+### 12.3.3 Weyl 判准、本质谱稳定性与极小–极大变分原理
+
+对于量子力学哈密顿算子 $H = -\Delta + V$，其谱自然分成“孤立束缚态能级”与“不可消除的连续/散射能带”。利用谱测度 $E$，将自伴算子 $T$ 的谱分为互斥两部分：**离散谱**（discrete spectrum）$\sigma_{\mathrm{disc}}(T)$ 由 $\sigma(T)$ 中有限重数的孤立特征值构成；余集 $\sigma_{\mathrm{ess}}(T) \coloneqq \sigma(T) \setminus \sigma_{\mathrm{disc}}(T)$ 称为**本质谱**（essential spectrum，包含连续谱、无穷重特征值与谱的聚点；等价地，$\lambda \in \sigma_{\mathrm{ess}}(T) \iff \forall \varepsilon > 0,\; \dim\operatorname{ran} E((\lambda-\varepsilon, \lambda+\varepsilon)) = \infty$）。
+
+> [!IMPORTANT] 定理 12.19（Weyl 谱判准与本质谱紧微扰稳定性）
+> 设 $(T, \mathcal{D}(T))$ 为自伴算子，$\lambda \in \mathbb{R}$。
+>
+> 1. **（Weyl 谱判准）** $\lambda \in \sigma(T)$ 当且仅当存在 **Weyl 序列** $(x_n) \subseteq \mathcal{D}(T)$ 满足 $\|x_n\| = 1$ 且 $\|(T - \lambda I)x_n\| \to 0$。
+> 2. **（Weyl 本质谱判准）** $\lambda \in \sigma_{\mathrm{ess}}(T)$ 当且仅当存在**奇异 Weyl 序列** $(x_n) \subseteq \mathcal{D}(T)$ 满足 $\|x_n\| = 1$、弱收敛 $x_n \rightharpoonup 0$ 且 $\|(T - \lambda I)x_n\| \to 0$。
+> 3. **（Weyl 本质谱稳定性定理）** 设 $A, B$ 均为自伴算子。若对某（从而对一切）$z \in \rho(A) \cap \rho(B)$ 预解之差 $R_z(B) - R_z(A) \in \mathcal{K}(H)$ 为紧算子（特别地，当 $B = A + K$ 且 $K$ 紧自伴，或 $V$ 关于 $A$ 相对紧即 $V(A + iI)^{-1} \in \mathcal{K}(H)$ 时），则
+>
+> $$
+> \sigma_{\mathrm{ess}}(B) = \sigma_{\mathrm{ess}}(A).
+> $$
+
+**证明.** **(1)** 若 $\lambda \in \rho(T)$，则 $\|x_n\| \le \|R_\lambda(T)\|\,\|(T-\lambda I)x_n\| \to 0$ 与 $\|x_n\| = 1$ 矛盾；反之若 $\lambda \in \sigma(T)$，对每个 $n \ge 1$ 必有 $E((\lambda - 1/n, \lambda + 1/n)) \neq 0$，取该子空间中单位向量 $x_n$，由谱定理知 $\|(T - \lambda I)x_n\|^2 = \int_{(\lambda-1/n, \lambda+1/n)} (t - \lambda)^2\,\mathrm{d}\|E(t)x_n\|^2 \le n^{-2} \to 0$。
+
+  **(2)** 若 $\lambda \in \sigma_{\mathrm{ess}}(T)$，因每个 $\operatorname{ran} E((\lambda - 1/n, \lambda + 1/n))$ 均无穷维，可逐项选取两两正交的单位向量列 $x_n \in \operatorname{ran} E((\lambda - 1/n, \lambda + 1/n))$；标准正交列必满足 $x_n \rightharpoonup 0$ 且 $\|(T - \lambda I)x_n\| \le 1/n \to 0$。反之若存在奇异 Weyl 序列 $(x_n)$ 而 $\lambda \notin \sigma_{\mathrm{ess}}(T)$，则存在 $\delta > 0$ 使 $P \coloneqq E((\lambda-\delta, \lambda+\delta))$ 为有限秩（从而紧）投影。因 $x_n \rightharpoonup 0$ 且 $P$ 紧，有 $\|P x_n\| \to 0$；而在余空间上 $\|(I - P)x_n\| \le \delta^{-1}\|(T - \lambda I)(I - P)x_n\| \le \delta^{-1}\|(T - \lambda I)x_n\| \to 0$，导致 $\|x_n\|^2 = \|Px_n\|^2 + \|(I-P)x_n\|^2 \to 0$，矛盾。
+
+  **(3)** 固定 $z = i$，正规算子 $R_i(A)$ 与 $R_i(B)$ 通过谱映射 $\lambda \mapsto (\lambda - i)^{-1}$ 满足 $\lambda \in \sigma_{\mathrm{ess}}(A) \iff \mu \coloneqq (\lambda - i)^{-1} \in \sigma_{\mathrm{ess}}(R_i(A))$（正规算子的奇异 Weyl 判准同上）。设 $K \coloneqq R_i(B) - R_i(A) \in \mathcal{K}(H)$，若 $(x_n)$ 为 $R_i(A)$ 在 $\mu$ 处的奇异 Weyl 序列，由 $x_n \rightharpoonup 0$ 与 $K$ 紧知 $\|K x_n\| \to 0$，从而 $\|(R_i(B) - \mu I)x_n\| \le \|(R_i(A) - \mu I)x_n\| + \|K x_n\| \to 0$，即 $\mu \in \sigma_{\mathrm{ess}}(R_i(B))$，故 $\sigma_{\mathrm{ess}}(A) \subseteq \sigma_{\mathrm{ess}}(B)$；对称互换即得等式（例如对三维氢原子哈密顿量 $-\Delta - Z/|x|$，Coulomb 势相对 $-\Delta$ 紧，故本质谱恒为 $[0, \infty)$）。 $\blacksquare$
+
+对于本质谱下方的离散束缚态特征值，**Courant–Fischer 极小–极大原理**提供了无需先求特征函数即可直接估计各阶能级的变分工具：
+
+> [!IMPORTANT] 定理 12.20（Courant–Fischer 极小–极大变分原理）
+> 设 $(T, \mathcal{D}(T))$ 为下半有界自伴算子（$T \ge \gamma I$），记本质谱下端 $\lambda_{\mathrm{ess}} \coloneqq \inf \sigma_{\mathrm{ess}}(T)$（若 $\sigma_{\mathrm{ess}}(T) = \emptyset$ 则约定 $\lambda_{\mathrm{ess}} = +\infty$）。对每个正整数 $n \ge 1$，定义第 $n$ 阶**极小–极大数**（Rayleigh 商变分值）：
+>
+> $$
+> \mu_n(T) \coloneqq
+>     \sup_{\substack{M \subseteq H \\ \dim M \le n - 1}}
+>     \inf_{\substack{x \in \mathcal{D}(T) \cap M^\perp \\ \|x\| = 1}} \langle x, T x\rangle
+>     = \inf_{\substack{V \subseteq \mathcal{D}(T) \\ \dim V = n}}
+>     \sup_{\substack{x \in V \\ \|x\| = 1}} \langle x, T x\rangle
+> $$
+>
+>   （上式将 $\mathcal{D}(T)$ 换为二次型域 $\mathcal{Q}(T)$ 及 $q_T(x,x)$ 仍精确相等）。则对每个 $n \ge 1$：
+>
+> 1. 若 $\mu_n(T) < \lambda_{\mathrm{ess}}$，则 $\mu_n(T)$ 恰为 $T$ 按重数从小到大排列的第 $n$ 个离散特征值 $\lambda_n(T)$；
+> 2. 若 $\mu_n(T) \ge \lambda_{\mathrm{ess}}$，则对一切 $k \ge n$ 恒有 $\mu_k(T) = \lambda_{\mathrm{ess}}$，且 $T$ 在 $(-\infty, \lambda_{\mathrm{ess}})$ 内至多有 $n - 1$ 个特征值（计重数）。
+
+**证明.** 借谱测度 $E$ 记谱投影 $P_t \coloneqq E((-\infty, t])$（$t \in \mathbb{R}$），令 $\tau_n \coloneqq \inf\{t \in \mathbb{R} \mid \dim\operatorname{ran} P_t \ge n\}$。显然 $\tau_n$ 当 $\tau_n < \lambda_{\mathrm{ess}}$ 时恰为第 $n$ 个离散特征值，否则等于 $\lambda_{\mathrm{ess}}$。我们证明极小–极大表达式均等于 $\tau_n$：
+  
+- *上界 $\mu_n \le \tau_n$*：对任意 $t > \tau_n$，有 $\dim\operatorname{ran} P_t \ge n$，且因 $T$ 下半有界，投影像 $\operatorname{ran} P_t \subseteq \mathcal{D}(T)$。取任意 $n$ 维子空间 $V \subseteq \operatorname{ran} P_t$：一方面对任意 $\dim M \le n - 1$ 的子空间，由维数计数必存在单位向量 $x \in V \cap M^\perp$，满足 $\langle x, T x\rangle = \int_{(-\infty, t]} s\,\mathrm{d}\mu_x(s) \le t$；另一方面 $\sup_{x \in V, \|x\|=1}\langle x, Tx\rangle \le t$。令 $t \downarrow \tau_n$ 即得两式均 $\le \tau_n$。
+- *下界 $\mu_n \ge \tau_n$*：对任意 $t < \tau_n$，有 $\dim\operatorname{ran} P_t \le n - 1$。取 $M \coloneqq \operatorname{ran} P_t$，则对一切单位向量 $x \in \mathcal{D}(T) \cap M^\perp$，谱测度支集位于 $(t, \infty)$ 上，故 $\langle x, T x\rangle \ge t$；同时任意 $n$ 维子空间 $V \subseteq \mathcal{D}(T)$ 必与 $M^\perp$ 非平凡相交（$\dim M \le n - 1$），从而 $\sup_{x\in V, \|x\|=1} \langle x, Tx\rangle \ge t$。令 $t \uparrow \tau_n$ 即得两式均 $\ge \tau_n$。
+
+  （直接推论：算子序比较 $A \le B \implies \mu_n(A) \le \mu_n(B)$，这是椭圆特征值域单调性与 Rayleigh–Ritz 数值逼近的基础。） $\blacksquare$
+
+### 12.3.4 Stone 单参数强连续酉群定理与量子演化
 
 在量子力学中，孤立系统的态矢量 $\psi(t) \in H$ 随时间的演化必须保持总概率 $\|\psi(t)\|^2 = \|\psi(0)\|^2$ 守恒并满足时间平移不变性——这恰好定义了一个**单参数强连续酉群**。Stone 定理给出了它与自伴哈密顿算子之间的严格一一对应：
 
-> [!IMPORTANT] 定理 12.14（Stone 单参数强连续酉群定理）
+> [!IMPORTANT] 定理 12.21（Stone 单参数强连续酉群定理）
 > 称一族酉算子 $\{U(t)\}_{t \in \mathbb{R}} \subseteq \mathcal{B}(H)$ 为**单参数强连续酉群**，若满足 $U(0) = I$、$U(t + s) = U(t) U(s)$（$\forall t, s \in \mathbb{R}$），且对每个 $x \in H$ 映射 $t \mapsto U(t)x$ 强连续。
 >
 > 1. 若 $(H_0, \mathcal{D}(H_0))$ 为自伴算子且 $E$ 为其谱测度，则
@@ -499,13 +641,15 @@ $$
     (a) 证明 $Q$ 是自伴算子，具有纯连续谱 $\sigma(Q) = \sigma_c(Q) = \mathbb{R}$（无特征值），并显式写出其投影值测度 $E(\Delta)$ 与 Stone 酉群 $e^{-itQ}$。
     (b) 借助第 9 章 Plancherel 酉 Fourier 变换 $\widehat{\psi}(\xi) = \int_\mathbb{R} \psi(x) e^{-2\pi i x \xi}\,\mathrm{d} x$，证明动量算子 $P = -i\frac{\mathrm{d}}{\mathrm{d} x}$（定义于一维 Sobolev 空间 $H^1(\mathbb{R})$）酉等价于乘法算子 $2\pi Q$，从而 $P$ 自伴且 $\sigma(P) = \sigma_c(P) = \mathbb{R}$。
 5. **12.5** **[挑战]**
-    （**Kato–Rellich 微扰定理**）设 $(A, \mathcal{D}(A))$ 自伴，$(B, \mathcal{D}(B))$ 对称且满足 $\mathcal{D}(A) \subseteq \mathcal{D}(B)$ 与相对有界估计：存在常数 $0 \le a < 1$ 与 $b \ge 0$，使对一切 $x \in \mathcal{D}(A)$ 有
+    （**Kato–Rellich 定理应用：三维 Schrödinger 算子与氢原子哈密顿量**）在 $H = L^2(\mathbb{R}^3)$ 上考察自由动能算子 $A = -\Delta$，其定义域为 Sobolev 空间 $\mathcal{D}(A) = H^2(\mathbb{R}^3) = \{\psi \in L^2(\mathbb{R}^3) \mid |\xi|^2\widehat{\psi} \in L^2(\mathbb{R}^3)\}$。
+    (a) 利用 Plancherel 定理、Fourier 逆转与 Cauchy–Schwarz 不等式，证明：对任意 $\varepsilon > 0$，存在常数 $C_\varepsilon > 0$ 使一切 $\psi \in H^2(\mathbb{R}^3)$ 满足
     
 $$
-\|Bx\| \le a\,\|Ax\| + b\,\|x\|.
+\|\psi\|_{L^\infty(\mathbb{R}^3)} \le \varepsilon\|\Delta\psi\|_{L^2(\mathbb{R}^3)} + C_\varepsilon\|\psi\|_{L^2(\mathbb{R}^3)}
 $$
 
-    证明：和算子 $A + B$ 定义于 $\mathcal{D}(A)$ 上仍是**自伴算子**。（提示：对充分大的 $\mu > 0$，利用 $\|(A \pm i\mu I)x\|^2 = \|Ax\|^2 + \mu^2\|x\|^2$ 证 $\|B(A \pm i\mu I)^{-1}\| < 1$，再结合 Neumann 级数引理 3.10 推出 $\operatorname{ran}(A + B \pm i\mu I) = H$。）
+    （提示：借缩放权 $(1 + R|\xi|^2)^{-1} \in L^2(\mathbb{R}^3)$ 控制 $\|\widehat{\psi}\|_{L^1(\mathbb{R}^3)}$ 并令 $R \to 0^+$）。
+    (b) 设实势函数 $V \in L^2(\mathbb{R}^3) + L^\infty(\mathbb{R}^3)$（特别包含三维氢原子 Coulomb 势 $V(x) = -Z/|x|$，拆为 $|x| \le 1$ 与 $|x| > 1$ 两段）。结合 (a) 证明乘法算子 $V$ 关于 $-\Delta$ 具有无穷小相对界（对任意 $\varepsilon > 0$ 存在 $b_\varepsilon$ 使 $\|V\psi\|_2 \le \varepsilon\|\Delta\psi\|_2 + b_\varepsilon\|\psi\|_2$），继而调用 Kato–Rellich 定理（定理 12.12）证明 $H = -\Delta + V$ 在 $H^2(\mathbb{R}^3)$ 上自伴且下半有界。
 6. **12.6** **[编程]**
     编写 Python 脚本完成以下两项实验：
     (a) 离散化 $(0, 1)$ 上一维 Dirichlet 边值问题 $-u'' = f$ 的紧自伴 Green 积分算子 $(Kf)(x) = \int_0^1 (\min(x,y) - xy)f(y)\,\mathrm{d} y$（采用 $M = 200$ 个中点求积节点），数值求其前 $5$ 个最大特征值并与解析精确值 $\lambda_k = (k\pi)^{-2}$ 对比相对误差；

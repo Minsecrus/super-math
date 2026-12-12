@@ -447,7 +447,7 @@ $$
 
 > [!IMPORTANT] 推论 3.17（Poincaré 引理与偶维球面毛球定理）
 > 1. （**Poincaré 引理**）设 $U \subset {\mathbb{R}}^n$ 为关于 $a \in U$ 星形的开集（即 $\forall x \in U, t \in [0,1]$ 有 $(1-t)a + tx \in U$），则 $H^0_{\mathrm{dR}}(U) \cong {\mathbb{R}}$ 且对所有 $k \ge 1$ 有 $H^k_{\mathrm{dR}}(U) = 0$。更一般地，$H^k_{\mathrm{dR}}(M \times {\mathbb{R}}^m) \cong H^k_{\mathrm{dR}}(M)$。
-> 2. （偶维球面毛球定理）偶维球面 $S^{2m}$ 上不存在处处非零的光滑切向量场（与第 1 章推论 1.18 经由映射度的证明构成独立的外微分形式证法）。
+> 2. （偶维球面毛球定理）偶维球面 $S^{2m}$ 上不存在处处非零的光滑切向量场（与第 1 章推论 1.21 经由映射度的证明构成独立的外微分形式证法）。
 
 **证明.** (1) 光滑同伦 $F(x, t) = (1-t)a + tx$ 将常值映射 $F_0 \equiv a$ 同伦于 $\mathrm{id}_U = F_1$。对 $k \ge 1$，$F_0^* = 0$ 而 $F_1^* = \mathrm{id}$，由定理 3.16 得 $H^k_{\mathrm{dR}}(U) = 0$。对 $M \times {\mathbb{R}}^m$，形变收缩 $H(p, y, t) = (p, ty)$ 给出同理结论。
 (2) 若 $S^{2m} \subset {\mathbb{R}}^{2m+1}$ 上存在处处非零切向量场，归一化后得光滑映射 $v : S^{2m} \to S^{2m}$ 满足 $x \cdot v(x) = 0$。定义同伦 $F(x, t) = \cos(\pi t)\,x + \sin(\pi t)\,v(x) \in S^{2m}$，连接 $F_0 = \mathrm{id}$ 与对径映射 $F_1 = a$。由例 3.9，标准体积形式满足 $a^*\mu = (-1)^{2m+1}\mu = -\mu$。于是定理 3.16 蕴含 $[\mu] = F_0^*[\mu] = F_1^*[\mu] = -[\mu]$，故 $[\mu] = 0$，与推论 3.14(1) 矛盾。 $\blacksquare$

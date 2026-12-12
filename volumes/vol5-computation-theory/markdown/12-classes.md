@@ -180,7 +180,7 @@ flowchart LR
 > **注 12.9（Immerman–Vardi 定理与顺序的微妙角色）**：
 Fagin 定理无需输入自带线序（因 $\exists\mathrm{SO}$ 可以自己猜出一个线序）。然而在多项式时间层面，**Immerman–Vardi 定理**表明：在*自带内置线性序*的有限结构上，$\mathsf{P} = \mathrm{FO}(\mathrm{LFP})$；若撤去内置线序，无序 $\mathrm{FO}(\mathrm{LFP})$ 甚至无法表达“集合基数为偶数”这一平凡 $\mathsf{P}$ 性质。这也使逻辑层面重写 $\mathsf{P}\stackrel{?}{=}\mathsf{NP}$ 等价于问有序结构上 $\mathrm{FO}(\mathrm{LFP})\stackrel{?}{=}\exists\mathrm{SO}$。
 
-## 12.3 $\mathsf{L},\mathsf{NL},\mathsf{PSPACE}$、Savitch/Immerman–Szelepcsényi 定理与 $\mathsf{PH}$
+## 12.3 $\mathsf{L},\mathsf{NL},\mathsf{PSPACE}$、Savitch/Immerman–Szelepcsényi 定理、$\mathsf{PH}$ 与并行复杂度
 
 将目光转向空间受限计算与量词交替层级，我们首先定义对数空间类与多项式层级。
 
@@ -267,9 +267,71 @@ $$
 
 包含链中，$\mathsf{NL}\subseteq\mathsf{P}$ 来自在 $N=\operatorname{poly}(n)$ 顶点的配置图上作多项式时间 BFS；$\mathsf{PH}\subseteq\mathsf{PSPACE}$ 来自将常数层交替视为 $\mathrm{TQBF}$ 的特例；$\mathsf{PSPACE}\subseteq\mathsf{EXP}$ 来自配置图至多 $2^{\operatorname{poly}(n)}$ 个顶点；其余包含已由定义与定理 12.11、定理 12.12 证毕。 $\blacksquare$
 
+在时间与空间两大经典维度之外，第三类基本计算资源是**并行深度**（parallel depth）：哪些多项式时间问题可以通过多项式数量处理器在多对数时间内高速并行求解，哪些则具有“本质串行”的依赖瓶颈？并行复杂度类 $\mathsf{NC}$、PRAM 工作量—跨度模型与 $\mathsf{P}$-完全性理论补齐了时间、空间与并行的三维坐标。
+
+> [!NOTE] 定义 12.15（并行复杂度类 $\mathsf{NC}$、PRAM 工作量—跨度与 $\mathsf{P}$-完全性）
+> 1. **并行电路层级 $\mathsf{NC}$**（Nick's Class）：对每个整数 $k\ge 1$，语言 $L\in\mathsf{NC}^k$ 当且仅当存在对数空间一致的扇入至多 $2$ 布尔电路族 $\{C_n\}_{n\ge 1}$（即存在确定性对数空间图灵机在输入 $1^n$ 上输出 $C_n$ 的描述），其规模为 $\operatorname{poly}(n)$、深度为 $O(\log^k n)$，且在一切 $x\in\{0,1\}^n$ 上计算 $L(x)$。定义高效并行可解类为
+>
+> $$
+> \mathsf{NC} \coloneqq \bigcup_{k\ge 1} \mathsf{NC}^k.
+> $$
+>
+>   （若允许无界扇入的 $\land,\lor$ 门，相应多对数深度类记为 $\mathsf{AC}^k$；因单层无界扇入门可用深度 $O(\log n)$ 的二叉树展开，恒有 $\mathsf{NC}^k\subseteq \mathsf{AC}^k\subseteq \mathsf{NC}^{k+1}$。）
+> 2. **PRAM 工作量—跨度模型**（Work–Span Model）：并行随机存取机（PRAM）由 $p$ 台共享内存的同步处理器构成。将一次并行计算的算子依赖表示为有向无环图（DAG）：总操作数称为**工作量**（work）$W$，最长依赖路径长度称为**跨度**（span）或关键路径深度 $D$。
+> 3. **$\mathsf{P}$-完全性**（$\mathsf{P}$-completeness）：称语言 $B\in\mathsf{P}$ 是 $\mathsf{P}$-完全的，若对任意 $A\in\mathsf{P}$ 均存在对数空间可计算的多对一归约 $A\le_L B$（或 $\mathsf{NC}$-归约）。
+
+并行计算 DAG 的内在参数 $(W, D)$ 与实际 $p$-处理器运行时间 $T_p$ 之间存在紧致的调度定量关系；同时，并行深度与对数空间类在复杂度谱系中紧密交错。
+
+> [!IMPORTANT] 命题 12.16（Brent 调度定理与 $\mathsf{NC}$–空间交错包含链）
+> 1. **Brent 调度定理**（Brent's Scheduling Theorem）：任意工作量为 $W$、跨度为 $D$ 的并行计算 DAG，在 $p\ge 1$ 台同步处理器上均可在运行时间
+>
+> $$
+> \max\!\left(\frac{W}{p},\, D\right) \le T_p \le \frac{W - D}{p} + D < \frac{W}{p} + D \tag{12.2}
+> $$
+>
+>   内完成（贪心分层调度距理论下界至多差 $2$ 倍因子）。
+> 2. **并行与空间包含链**：
+>
+> $$
+> \mathsf{NC}^1 \subseteq \mathsf{L} \subseteq \mathsf{NL} \subseteq \mathsf{NC}^2 \subseteq \mathsf{NC} \subseteq \mathsf{P}.
+> $$
+
+**证明.** (1) 下界 $T_p\ge W/p$（每步至多完成 $p$ 个操作）与 $T_p\ge D$（关键路径必须顺序执行）显然。为证上界，将 DAG 中每个节点按以该节点为终点的最长有向路径长度分层，记第 $i$ 层（$1\le i\le D$）的节点数为 $w_i\ge 1$，则 $\sum_{i=1}^D w_i = W$ 且同层节点两两无依赖。按层序 $i=1,\dots,D$ 依次执行：第 $i$ 层的 $w_i$ 个任务在 $p$ 台处理器上并行耗时 $\lceil w_i/p \rceil \le \frac{w_i - 1}{p} + 1$ 步。对全部 $D$ 层求和即得
+
+$$
+T_p \le \sum_{i=1}^{D} \left\lceil\frac{w_i}{p}\right\rceil
+  \le \sum_{i=1}^{D} \left(\frac{w_i - 1}{p} + 1\right)
+  = \frac{W - D}{p} + D.
+$$
+
+（该定理表明，一旦算法具备多项式工作量 $W=\operatorname{poly}(n)$ 与多对数跨度 $D=\operatorname{polylog}(n)$，在 $\operatorname{poly}(n)$ 处理器 PRAM 上即可实现多对数并行时间，从而与一致电路类 $\mathsf{NC}$ 等价。）
+
+(2) 逐段验证包含关系：
+
+- $\mathsf{NC}^1\subseteq\mathsf{L}$：对深度 $d\le c\log_2 n$、扇入至多 $2$ 的一致电路 $C_n$，使用深度优先递归求值器从输出门向下计算；每个递归层级仅需记录当前走左输入还是右输入（$1$ 比特）以及求得的布尔值（$1$ 比特），工作带总空间 $O(d)=O(\log n)$（配合对数空间一致性动态查询门连接）。
+- $\mathsf{NL}\subseteq\mathsf{NC}^2$：对 $\mathsf{NL}$-完全问题 $\mathrm{PATH}$，设 $n$ 顶点有向图的带自环邻接布尔矩阵为 $A\in\{0,1\}^{n\times n}$，则 $s$ 可达 $t$ 当且仅当布尔矩阵幂 $(A^{2^{\lceil\log_2 n\rceil}})_{s,t}=1$。单次 $n\times n$ 布尔矩阵乘法 $(M^2)_{i,j}=\bigvee_{r=1}^n (M_{i,r}\land M_{r,j})$ 可用深度 $1+\lceil\log_2 n\rceil$、规模 $O(n^3)$ 的二叉树电路并行完成；串联 $\lceil\log_2 n\rceil$ 次反复平方即得深度 $O(\log^2 n)$、规模 $O(n^3\log n)$ 的对数空间一致电路，故 $\mathrm{PATH}\in\mathsf{NC}^2$。
+- $\mathsf{NC}\subseteq\mathsf{P}$：由对数空间一致性可在多项式时间内显式生成电路 $C_n$（规模 $\operatorname{poly}(n)$），再按拓扑序线性扫描逐门求值即可在多项式时间内判定。 $\blacksquare$
+
+与 $\mathsf{NP}$-完全性刻画 $\mathsf{NP}$ 最难问题相呼应，**电路求值问题**（Circuit Value Problem, $\mathrm{CVP}$）刻画了 $\mathsf{P}$ 中最难并行化的“本质串行”核心。
+
+> [!IMPORTANT] 定理 12.17（电路求值问题 $\mathrm{CVP}$ 的 $\mathsf{P}$-完全性）
+> 定义语言
+>
+> $$
+> \mathrm{CVP} \coloneqq \bigl\{\langle C, x\rangle : C\text{ 为拓扑有序的扇入 }2\text{ 布尔电路且 }C(x)=1\bigr\}.
+> $$
+>
+> 则 $\mathrm{CVP}$ 在对数空间归约下是 $\mathsf{P}$-完全的。特别地，若 $\mathrm{CVP}\in\mathsf{NC}$，则 $\mathsf{P}=\mathsf{NC}$。
+
+**证明.** 显然 $\mathrm{CVP}\in\mathsf{P}$（按输入给定的拓扑序逐门计算真值）。为证对数空间困难性，任取 $L\in\mathsf{P}$，设确定性单带图灵机 $M$ 在 $T(n)\le n^k$ 步内判定 $L$（停机态原地自环）。与定理 12.4 平行，将 $M$ 在长 $n$ 输入 $x$ 上的唯一确定性计算展开为 $m\times m$（$m\coloneqq T(n)+3$）格局表，每格符号取自常数集 $C$ 并以固定长度 $b=\lceil\log_2|C|\rceil$ 位二进制编码。
+
+因 $M$ 是确定性的，第 $i+1$ 行第 $j$ 格的 $b$ 位编码完全由第 $i$ 行三邻格 $(i,j-1),(i,j),(i,j+1)$ 的 $3b$ 位编码唯一决定，故存在一个仅依赖 $M$、规模为常数 $O(1)$ 的组合布尔子电路 $G_{\mathrm{step}}:\{0,1\}^{3b}\to\{0,1\}^b$ 精确实现单步局部转移。构造全局电路 $C_{M,x}$：第 $0$ 行的 $m b$ 个门由常值输入门直接编码初格局（含 $x$）；对 $i=0,\dots,m-2$ 与 $j=1,\dots,m-2$ 逐格实例化拷贝 $G_{\mathrm{step}}^{(i,j)}$ 并接至上行三邻格输出；最后用深度 $O(\log m)$ 的 $\lor$ 门树检测末行是否存在接受态编码。整个电路规模为 $O(m^2)=\operatorname{poly}(n)$；由于连接结构完全规则，归约机器仅需维护常数个位长 $O(\log m)=O(\log n)$ 的行列计数器 $(i,j)$ 即可按拓扑序流式输出 $\langle C_{M,x}, x\rangle$，严格属于对数空间归约，且显然 $x\in L\iff C_{M,x}(x)=1$。 $\blacksquare$
+
+进一步地，借助对偶轨线编码消去非门，单调电路求值问题 $\mathrm{MCVP}$ 同样是 $\mathsf{P}$-完全的；深度优先搜索次序、线性规划可行性及最大流值判定亦均为 $\mathsf{P}$-完全问题。学界普遍猜想 $\mathsf{NC}\subsetneq\mathsf{P}$，即这些核心问题不存在多对数时间的多项式处理器并行加速。
+
 尽管 $\mathrm{SAT}$ 在最坏情形下是 $\mathsf{NP}$-完全的，现代工业级 SAT 求解器借由**冲突驱动子句学习**（CDCL）在百万变元实例上仍能高效求解。下面通过一个小型手算算例说明其核心机制——1-UIP 学习与非时序回跳。
 
-#### 例 12.15（CDCL 的 1-UIP 冲突归结与非时序回跳）
+#### 例 12.18（CDCL 的 1-UIP 冲突归结与非时序回跳）
 
 考察四个子句：$C_1=(\neg p\lor u)$，$C_2=(\neg p\lor v)$，$C_3=(\neg u\lor\neg v\lor\neg q)$，$C_4=(r\lor s)$。
 

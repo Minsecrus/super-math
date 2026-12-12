@@ -316,6 +316,62 @@
 综上即证 \eqref{eq:ch8-godunov-minmax}。对 Burgers 通量 $f(u)=u^2/2$（$u_s=0$）：当 $u_L\le u_R$ 时，若 $0\in[u_L,u_R]$ 则 $\max(u_L,0)=\min(u_R,0)=0$ 恰给最小值 $0$，若 $0\le u_L\le u_R$ 则给出 $u_L^2/2$，若 $u_L\le u_R\le 0$ 则给出 $u_R^2/2$；当 $u_L > u_R$ 时，逐一核对 $u_L,u_R$ 同正、同负、左正右负三种符号组合均恰得 $\max(u_L^2, u_R^2)/2$，从而 \eqref{eq:ch8-godunov-burgers} 处处成立。
 \end{proof}
 
+\subsection{双曲守恒律方程组与近似 Riemann 求解器（Roe 与 HLL/HLLC）}\label{subsec:ch8-systems-riemann}
+
+实际流体力学与磁流体模拟面对的不是单个标量方程，而是包含质量、动量与能量耦合的向量型双曲守恒律方程组。在每个网格界面精确迭代求解非线性向量 Riemann 问题代价高昂，因此现代有限体积求解器普遍采用基于特征波分解或波速包络的\textbf{近似 Riemann 求解器}。
+
+\begin{definition}[严格双曲守恒律方程组与特征波分解]\label{def:ch8-hyperbolic-system}
+设状态向量 $U(x,t)\in\R^m$ 与光滑通量 $F:\R^m\to\R^m$ 满足守恒律方程组
+\begin{equation}\label{eq:ch8-cons-sys}
+  \partial_t U + \partial_x F(U) = 0,
+\end{equation}
+记通量 Jacobian 矩阵为 $A(U) \coloneqq DF(U)\in\R^{m\times m}$。若对所有物理容许状态 $U$，$A(U)$ 均有 $m$ 个互异实特征值 $\lambda_1(U) < \lambda_2(U) < \cdots < \lambda_m(U)$（以及完备的右、左特征向量矩阵 $R(U)$ 与 $L(U)=R(U)^{-1}$，使 $A(U)=R(U)\Lambda(U)L(U)$），称方程组 \eqref{eq:ch8-cons-sys} 为\textbf{严格双曲}（strictly hyperbolic）的。
+\begin{itemize}
+  \item \textbf{典型范例（一维可压缩 Euler 气体动力学方程组）}：取守恒量 $U=(\rho, \rho v, E)^T$、通量 $F(U) = (\rho v, \rho v^2 + p, v(E+p))^T$ 与理想气体状态方程 $p = (\gamma-1)(E - \frac{1}{2}\rho v^2)$（绝热指数 $\gamma>1$，声速 $c = \sqrt{\gamma p/\rho}$）。其三个特征波速为 $\lambda_1 = v-c < \lambda_2 = v < \lambda_3 = v+c$，分别对应左行声波、中间线性退化的\textbf{接触间断}（contact discontinuity，跨越时密度跳变而速度与压强连续）与右行声波。
+  \item \textbf{常系数特征解耦与迎风通量}：对线性系统 $U_t + A U_x = 0$，经特征变换 $W \coloneqq L U$ 解耦为 $m$ 个独立标量对流方程 $\partial_t W_p + \lambda_p \partial_x W_p = 0$，回代即得向量迎风通量 $F(U_L,U_R) = \frac{1}{2}(F_L + F_R) - \frac{1}{2}|A|(U_R - U_L)$，其中矩阵绝对值定义为 $|A| \coloneqq R\,\diag(|\lambda_1|,\dots,|\lambda_m|)\,L$。
+\end{itemize}
+\end{definition}
+
+将特征解耦与控制体波速包络推广至非线性系统 \eqref{eq:ch8-cons-sys}，便得到计算流体力学中最核心的两大家族：Roe 线性化求解器与 HLL / HLLC 求解器。
+
+\begin{proposition}[Roe 求解器的精确单波分辨与 HLL / HLLC 近似通量]\label{prop:ch8-roe-hll-hllc}\idxtarget{idx:ch8-roe-hllc}
+设相邻单元左右状态为 $U_L, U_R$，物理通量记为 $F_L = F(U_L),\ F_R = F(U_R)$。
+\begin{enumerate}
+  \item \textbf{Roe 近似 Riemann 求解器}（Roe solver）：构造局部线性化矩阵 $\widehat{A} = \widehat{A}(U_L, U_R)\in\R^{m\times m}$，使其满足 \textbf{Roe 三性质}：(a) 实可对角化（具有完备特征分解 $\widehat{A}=\widehat{R}\widehat{\Lambda}\widehat{L}$）；(b) 相容性 $\widehat{A}(U,U)=DF(U)$；(c) 精确跳变守恒性（Property U）：
+  \begin{equation}\label{eq:ch8-roe-propU}
+    F(U_R) - F(U_L) = \widehat{A}(U_L, U_R)\,(U_R - U_L)
+  \end{equation}
+  （对 Euler 方程组，按密度平方根加权的\textbf{Roe 平均} $\tilde{v} = \frac{\sqrt{\rho_L}v_L + \sqrt{\rho_R}v_R}{\sqrt{\rho_L}+\sqrt{\rho_R}}$ 与总焓平均 $\tilde{H} = \frac{\sqrt{\rho_L}H_L + \sqrt{\rho_R}H_R}{\sqrt{\rho_L}+\sqrt{\rho_R}}$ 精确满足上述三性质）。定义 \textbf{Roe 数值通量}为
+  \[
+    F^{\mathrm{Roe}}(U_L, U_R)
+    \coloneqq \frac{1}{2}(F_L + F_R) - \frac{1}{2}\bigl|\widehat{A}(U_L, U_R)\bigr|(U_R - U_L).
+  \]
+  则当 $(U_L, U_R)$ 由任一孤立的激波或接触间断连接（即满足 Rankine--Hugoniot 条件 $F_R - F_L = s(U_R - U_L)$）时，Roe 数值通量\emph{精确}等于对应的 Godunov 精确通量（$s>0$ 时为 $F_L$，$s<0$ 时为 $F_R$）。
+  \item \textbf{HLL 与 HLLC 通量}：设左右最快信号波速估计满足 $S_L \le \min_p \lambda_p(U_L)$ 与 $S_R \ge \max_p \lambda_p(U_R)$。在忽略内部波结构的单中间态假设下，\textbf{HLL 通量}（Harten--Lax--van Leer flux）具有无需任何特征分解的闭式表达：
+  \begin{equation}\label{eq:ch8-hll-flux}
+    F^{\mathrm{HLL}}(U_L, U_R) \coloneqq
+    \begin{cases}
+      F_L, & S_L \ge 0, \\[2pt]
+      \dfrac{S_R F_L - S_L F_R + S_L S_R (U_R - U_L)}{S_R - S_L}, & S_L < 0 < S_R, \\[4pt]
+      F_R, & S_R \le 0.
+    \end{cases}
+  \end{equation}
+  HLL 天然满足离散熵条件与密度/压强保正性，但因将全部中间波合并为单一平均态 $U_*$ 而严重抹宽接触间断。\textbf{HLLC 通量}（HLL-Contact）在 $S_L$ 与 $S_R$ 之间显式恢复中间接触波速 $S_*$，将星区划分为左右两态 $U_{*L}, U_{*R}$，由两侧 Rankine--Hugoniot 跳变关系 $F_{*K} = F_K + S_K(U_{*K} - U_K)$（$K\in\{L,R\}$）及跨接触波的速度压强连续条件唯一确定通量，从而在保持保正性与熵稳定性的同时实现激波与接触间断的同步锐利捕捉。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) 设 $(U_L, U_R)$ 满足孤立间断跳变条件 $F_R - F_L = s(U_R - U_L)$。代入 Roe 性质 \eqref{eq:ch8-roe-propU} 得 $\widehat{A}(U_R - U_L) = s(U_R - U_L)$，即向量 $\Delta U \coloneqq U_R - U_L$ 恰为 $\widehat{A}$ 对应于特征值 $s$ 的特征向量。由矩阵绝对值定义立得 $|\widehat{A}|\Delta U = |s|\Delta U$。于是
+\[
+  F^{\mathrm{Roe}}(U_L, U_R)
+  = \frac{1}{2}(F_L + F_R) - \frac{1}{2}|s|\Delta U
+  = \frac{1}{2}(F_L + F_R) - \frac{1}{2}\operatorname{sign}(s)(F_R - F_L),
+\]
+当 $s>0$ 时恰为 $F_L$，当 $s<0$ 时恰为 $F_R$，与精确 Godunov 通量一致。需要留意：在跨音速稀疏波（$\lambda_p(U_L) < 0 < \lambda_p(U_R)$）处，$\widehat{\lambda}_p$ 可能逼近零导致耗散不足并允许非物理膨胀激波，工程中须施加 Harten--Hyman 熵修正（在 $|\widehat{\lambda}_p|<\delta$ 内平滑抬高 $|\widehat{\lambda}_p|$）。
+
+(2) 对时空控制体 $[x_L, x_R]\times[0, \Delta t]$（取 $x_L \le S_L\Delta t < 0 < S_R\Delta t \le x_R$）积分守恒律 \eqref{eq:ch8-cons-sys}，得波扇内平均态 $U_* = \frac{S_R U_R - S_L U_L + F_L - F_R}{S_R - S_L}$。再仅对左半控制体 $[x_L, 0]\times[0,\Delta t]$ 积分守恒律，得界面通量 $F^{\mathrm{HLL}} = F_L + S_L(U_* - U_L)$；代入 $U_*$ 通分整理即得式 \eqref{eq:ch8-hll-flux}，直接验证当 $U_L=U_R=U$ 时 $F^{\mathrm{HLL}}(U,U)=F(U)$ 满足相容性。
+\end{proof}
+
 % ----------------------------------------------------------------------------
 \section{熵条件、Godunov 单调性障碍、TVD 与通量限制器}\label{sec:ch8-entropy-tvd}
 % ----------------------------------------------------------------------------
@@ -497,6 +553,53 @@ Lax--Wendroff 定理~\ref{thm:ch8-lax-wendroff-weak} 保证了守恒格式的极
     \bottomrule
   \end{tabularx}
 \end{table}
+
+\subsection{高阶激波捕捉：WENO 非线性权重重构}\label{subsec:ch8-weno}
+
+尽管 TVD MUSCL 格式突破了线性格式的一阶障碍，但 Osher--Chakravarthy 定理表明：任意严格 TVD 格式在光滑局部极值点处（因斜率比 $r_j\le 0$ 迫使限制器归零）均不可避免地退化为一阶精度，从而削平波峰并限制了向三阶、五阶以上扩展。为了在光滑区（含光滑极值）保持一致高阶精度，同时在激波处实质消除 Gibbs 振荡，现代计算流体力学广泛采用\textbf{加权本质无振荡（WENO）格式}（Weighted Essentially Non-Oscillatory scheme）。
+
+\begin{proposition}[五阶 WENO（WENO5）重构与 Jiang--Shu 非线性权重机制]\label{prop:ch8-weno5}\idxtarget{idx:ch8-weno}
+针对一维有限体积单元均值 $\{U_j\}$，在五点大模板 $\{I_{j-2}, I_{j-1}, I_j, I_{j+1}, I_{j+2}\}$ 上重构界面左侧点值 $u_{j+1/2}^-$：
+\begin{enumerate}
+  \item \textbf{三组候选子模板重构}：在三个三点子模板 $S_k = \{I_{j+k-2}, I_{j+k-1}, I_{j+k}\}$（$k=0,1,2$）上构造唯一匹配单元均值的二次多项式 $p_k(x)$，其在右界面 $x_{j+1/2}$ 处的三阶精度点值分别为
+  \begin{align*}
+    u_{j+1/2}^{(0)} &= \frac{1}{3}U_{j-2} - \frac{7}{6}U_{j-1} + \frac{11}{6}U_j, \\
+    u_{j+1/2}^{(1)} &= -\frac{1}{6}U_{j-1} + \frac{5}{6}U_j + \frac{1}{3}U_{j+1}, \\
+    u_{j+1/2}^{(2)} &= \frac{1}{3}U_j + \frac{5}{6}U_{j+1} - \frac{1}{6}U_{j+2}.
+  \end{align*}
+  以线性最优权重 $d_0 = \frac{1}{10},\ d_1 = \frac{6}{10},\ d_2 = \frac{3}{10}$ 作凸组合 $\sum_{k=0}^2 d_k u_{j+1/2}^{(k)}$ 恰好重现五点模板的唯一五阶精度重构 $u(x_{j+1/2}) + O(\Delta x^5)$。
+  \item \textbf{Jiang--Shu 光滑度指标与非线性权重}：定义每个候选多项式在单元 $I_j$ 内的归一化 $H^2$ 振荡能量作为\textbf{光滑度指标}（smoothness indicator）$\beta_k \coloneqq \sum_{\ell=1}^2 \int_{I_j} \Delta x^{2\ell-1} \bigl(p_k^{(\ell)}(x)\bigr)^2\,\dd x$：
+  \begin{align*}
+    \beta_0 &= \frac{13}{12}(U_{j-2}-2U_{j-1}+U_j)^2 + \frac{1}{4}(U_{j-2}-4U_{j-1}+3U_j)^2, \\
+    \beta_1 &= \frac{13}{12}(U_{j-1}-2U_j+U_{j+1})^2 + \frac{1}{4}(U_{j-1}-U_{j+1})^2, \\
+    \beta_2 &= \frac{13}{12}(U_j-2U_{j+1}+U_{j+2})^2 + \frac{1}{4}(3U_j-4U_{j+1}+U_{j+2})^2.
+  \end{align*}
+  取极小正参数 $\varepsilon \sim 10^{-6}$ 防除零，定义非线性权重
+  \begin{equation}\label{eq:ch8-weno-weights}
+    \alpha_k \coloneqq \frac{d_k}{(\varepsilon + \beta_k)^2},
+    \qquad
+    \omega_k \coloneqq \frac{\alpha_k}{\sum_{r=0}^2 \alpha_r},
+    \qquad
+    u_{j+1/2}^- \coloneqq \sum_{k=0}^2 \omega_k\, u_{j+1/2}^{(k)}.
+  \end{equation}
+  则：(a) 在无间断且 $u'(x_j)\neq 0$ 的光滑区域，$\omega_k = d_k + O(\Delta x^2)$，重构 \eqref{eq:ch8-weno-weights} 严格保持\textbf{五阶精度} $u_{j+1/2}^- = u(x_{j+1/2}) + O(\Delta x^5)$；(b) 若某子模板 $S_k$ 跨过激波间断而另一子模板 $S_r$ 保持光滑，则 $\beta_k = O(1)$ 而 $\beta_r = O(\Delta x^2)$，于是 $\omega_k / \omega_r = O(\Delta x^4)\to 0$，格式自动屏蔽跨激波模板、退化至光滑侧的本质无振荡三阶重构。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+在光滑区域将各单元均值在 $x_j$ 处作 Taylor 展开，易验证三个子重构均满足 $u_{j+1/2}^{(k)} = u(x_{j+1/2}) + c_k \Delta x^3 + O(\Delta x^4)$，且线性最优组合满足 $\sum_{k=0}^2 d_k u_{j+1/2}^{(k)} = u(x_{j+1/2}) + O(\Delta x^5)$。对三个光滑度指标展开主项：因二阶差分为 $u''(x_j)\Delta x^2 + O(\Delta x^3)$、一阶差分为 $\pm 2u'(x_j)\Delta x + O(\Delta x^3)$，三者均共享相同首项
+\[
+  \beta_k = \bigl(u'(x_j)\,\Delta x\bigr)^2\bigl(1 + O(\Delta x^2)\bigr) \qquad (u'(x_j)\neq 0).
+\]
+代入 \eqref{eq:ch8-weno-weights}（在 $\varepsilon \ll \beta_k$ 渐近区），分母同除以 $(u'\Delta x)^4$ 后得 $\omega_k = d_k + O(\Delta x^2)$。结合 $\sum_{k=0}^2(\omega_k - d_k) = 1 - 1 = 0$，计算总重构误差：
+\begin{align*}
+  u_{j+1/2}^- - u(x_{j+1/2})
+  &= \sum_{k=0}^2 d_k u_{j+1/2}^{(k)} - u(x_{j+1/2})
+     + \sum_{k=0}^2 (\omega_k - d_k)\bigl(u_{j+1/2}^{(k)} - u(x_{j+1/2})\bigr) \\
+  &= O(\Delta x^5) + \sum_{k=0}^2 O(\Delta x^2)\cdot O(\Delta x^3) = O(\Delta x^5).
+\end{align*}
+当间断穿越 $S_k$ 时，差分跳变为 $O(1)$ 使 $\beta_k = \Theta(1)$，而完全处于光滑侧的子模板 $S_r$ 保持 $\beta_r = O(\Delta x^2)$，故权重比 $\frac{\omega_k}{\omega_r} = \frac{d_k}{d_r}\bigl(\frac{\varepsilon+\beta_r}{\varepsilon+\beta_k}\bigr)^2 = O(\Delta x^4)$，跨间断振荡被自动压制。实用中将 WENO5 空间重构（向量方程组沿 Roe 局部特征方向逐分量执行）与三阶强稳定保持 Runge--Kutta（SSP-RK3）配对，并在光滑极值点处可改用 WENO-Z 全局指示子 $\tau_5 \coloneqq |\beta_0-\beta_2|$ 避免退阶。
+\end{proof}
 
 % ----------------------------------------------------------------------------
 \section{数值镜像：无粘 Burgers 激波、稀疏波与高分辨率格式对比}\label{sec:ch8-code-mirror}

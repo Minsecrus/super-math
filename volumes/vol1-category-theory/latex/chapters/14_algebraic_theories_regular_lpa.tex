@@ -48,7 +48,7 @@
 
 \begin{theorem}[Linton--Lawvere 对应定理]
   \label{thm:ch14-linton-lawvere}
-  \idxtarget{idx:filtered_colimit}称 $\Set$ 上的单子 $(T, \eta, \mu)$ 为\textbf{有限元单子}（finitary monad），若 $T : \Set \to \Set$ 保持所有过滤余极限（见第~\ref{sec:ch14-lpa}~节，等价于 $TX \iso \Colim_{S \subseteq_{\mathrm{fin}} X} TS$）。记 $\mathbf{Law}$ 为 Lawvere 理论及严格与结构函子交换的函子 $H : \cat{T}_1 \to \cat{T}_2$（即满足 $H \circ I_1 = I_2$，从而自动在对象上恒等并严格保持典范有限积）所成范畴，$\mathbf{Mnd}_{\mathrm{fin}}(\Set)$ 为 $\Set$ 上有限元单子及单子态射所成范畴，则存在范畴等价
+  称 $\Set$ 上的单子 $(T, \eta, \mu)$ 为\textbf{有限元单子}（finitary monad），若 $T : \Set \to \Set$ 保持所有过滤余极限（见第~\ref{sec:ch14-lpa}~节，等价于 $TX \iso \Colim_{S \subseteq_{\mathrm{fin}} X} TS$）。记 $\mathbf{Law}$ 为 Lawvere 理论及严格与结构函子交换的函子 $H : \cat{T}_1 \to \cat{T}_2$（即满足 $H \circ I_1 = I_2$，从而自动在对象上恒等并严格保持典范有限积）所成范畴，$\mathbf{Mnd}_{\mathrm{fin}}(\Set)$ 为 $\Set$ 上有限元单子及单子态射所成范畴，则存在范畴等价
   \begin{align*}
     \mathbf{Law} &\;\eqv\; \mathbf{Mnd}_{\mathrm{fin}}(\Set), \\
     \Mod(\cat{T}, \Set) &\;\eqv\; \Set^{T_{\cat{T}}},
@@ -291,7 +291,7 @@ Lawvere 理论依赖笛卡尔积，从而隐含变量\textbf{复制}（$\Delta :
 
 \begin{definition}[过滤范畴与过滤余极限]
   \label{def:ch14-filtered}
-  称小范畴 $\cat{J}$ 为\textbf{过滤范畴}（filtered category），若：(1) $\cat{J}$ 非空；(2) 对任意对象 $j, j'$ 存在 $j \to k \leftarrow j'$；(3) 对任意平行对 $u, v : j \rightrightarrows j'$ 存在 $w : j' \to k$ 使 $w \circ u = w \circ v$。特例：偏序集为过滤范畴当且仅当它是\textbf{有向偏序集}。以过滤范畴为指标的余极限称为\textbf{过滤余极限}。更一般地，对正则基数 $\lambda$，若任意态射数 $< \lambda$ 的图表 $D : \cat{K} \to \cat{J}$ 皆在 $\cat{J}$ 中有余锥，则称 $\cat{J}$ 为\textbf{$\lambda$-过滤范畴}（普通过滤即 $\aleph_0$-过滤）。
+  \idxtarget{idx:filtered_colimit}称小范畴 $\cat{J}$ 为\textbf{过滤范畴}（filtered category），若：(1) $\cat{J}$ 非空；(2) 对任意对象 $j, j'$ 存在 $j \to k \leftarrow j'$；(3) 对任意平行对 $u, v : j \rightrightarrows j'$ 存在 $w : j' \to k$ 使 $w \circ u = w \circ v$。特例：偏序集为过滤范畴当且仅当它是\textbf{有向偏序集}。以过滤范畴为指标的余极限称为\textbf{过滤余极限}。更一般地，对正则基数 $\lambda$，若任意态射数 $< \lambda$ 的图表 $D : \cat{K} \to \cat{J}$ 皆在 $\cat{J}$ 中有余锥，则称 $\cat{J}$ 为\textbf{$\lambda$-过滤范畴}（普通过滤即 $\aleph_0$-过滤）。
 \end{definition}
 
 在 $\Set$ 中，过滤余极限 $\Colim_{\cat{J}} F$ 等于不交并 $\coprod_{j} F(j)$ 模去关系 $(j, x) \sim (j', x') \iff \exists (j \xrightarrow{u} k \xleftarrow{v} j'),\; Fu(x) = Fv(x')$（过滤公理 2 与 3 自动保证传递性）。由此导出集合范畴中最核心的交换定理：

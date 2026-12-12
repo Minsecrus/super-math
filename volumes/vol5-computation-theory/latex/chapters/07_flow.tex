@@ -68,6 +68,24 @@
 从 $0$ 跑 Dijkstra 立得 $\dist_{\widetilde{w}}(0,3)=2$，还原原距 $\dist_w(0,3)=2-h(0)+h(3)=1$（对应最短路 $0\to 1\to 2\to 3$，原权 $2-3+2=1$）。若把弧 $(3,0)$ 权值由 $1$ 改为 $-2$，则圈 $0\to 1\to 2\to 3\to 0$ 权和变为 $-1<0$，第 $5$ 轮松弛将严格更新顶点势从而立即检出负环。
 \end{example}
 
+定理~\ref{thm:ch7-johnson} 的 $O\bigl(V(E+V\log V)\bigr)$ 界基于普通二叉堆；若改用支持摊还 $O(1)$ 降键操作的 Fibonacci 堆，Dijkstra 复杂度可进一步降至 $O(E+V\log V)$，Johnson 全源最短路则降至 $O(VE+V^2\log V)$。支撑这类高效动态结构的核心分析框架是\term{摊还分析}（amortized analysis）。
+
+\begin{definition}[摊还分析的势能法]\label{def:ch7-amortized-potential}\idxtarget{idx:ch7-amortized-analysis}
+对经历操作序列 $\mathrm{op}_1,\dots,\mathrm{op}_T$ 的数据结构，记初始状态为 $D_0$、第 $i$ 步操作后的状态为 $D_i$，实际耗时为 $c_i$。引入非负\term{势能函数}（potential function）$\Phi:\mathcal{D}\to\R_{\ge 0}$ 并令 $\Phi(D_0)=0$，定义第 $i$ 步的\term{摊还代价}为
+\begin{equation}\label{eq:ch7-amortized}
+  \hat{c}_i \coloneqq c_i + \Phi(D_i) - \Phi(D_{i-1}).
+\end{equation}
+对 $i=1,\dots,T$ 望远镜求和，立即得到最坏总代价的上界：$\sum_{i=1}^T c_i = \sum_{i=1}^T \hat{c}_i - \Phi(D_T) \le \sum_{i=1}^T \hat{c}_i$。
+\end{definition}
+
+\begin{proposition}[三类核心动态数据结构：Fibonacci 堆、伸展树与动态树]\label{prop:ch7-dynamic-ds}
+\begin{enumerate}
+  \item \textbf{Fibonacci 堆}：由一组满足堆序的树构成，维护树根数 $t(H)$ 与已失去过一个子节点的\term{标记节点}数 $m(H)$，取势能 $\Phi(H)\coloneqq t(H)+2m(H)$。通过惰性合并与\term{级联剪枝}（cascading cut）：当某节点降键违背堆序时将其切出为新根，若其父节点未被标记则置标，若已标记则继续切出父节点并取消标记，沿祖先链递归。设单次降键触发 $k\ge 0$ 次级联剪枝，则实际代价为 $O(k+1)$、新增 $k+1$ 棵树、净减少至少 $k-1$ 个标记节点（被剪出的 $k$ 个祖先均取消标记，仅最终父节点可能新增 $1$ 个标记），故势能变化 $\Delta\Phi\le (k+1)-2(k-1)=3-k$，摊还代价仅为 $O(1)$；而 \texttt{extract-min} 通过同度树合并保证最大度数 $D(n)=O(\log n)$，摊还代价 $O(\log n)$。由此 Dijkstra 最短路达到最优比较模型界 $O(E+V\log V)$。
+  \item \textbf{伸展树（Splay Tree）}：自调整二叉搜索树，每次访问节点 $x$ 后通过 \texttt{Zig}、\texttt{Zig-Zig} 与 \texttt{Zig-Zag} 旋转将 $x$ 提升至树根。记节点 $v$ 的子树大小为 $s(v)$、秩为 $r(v)\coloneqq\lfloor\log_2 s(v)\rfloor$，取势能 $\Phi(T)\coloneqq\sum_{v\in T} r(v)$。由访问引理，单次伸展操作 $\mathrm{splay}(x)$ 的摊还旋转次数不超过 $3\bigl(r(\mathrm{root})-r(x)\bigr)+1=O(\log n)$，且自动具备静态最优性与工作集局部性。
+  \item \textbf{Link--Cut 动态树}：通过重轻偏爱路径剖分将动态森林拆为若干不相交路径，每条路径用按深度为键的辅助伸展树维护。核心操作 \texttt{access}$(v)$ 沿实虚边切换将根到 $v$ 的路径整体暴露为一棵辅助伸展树，借助势能分析摊还耗时仅 $O(\log n)$，从而在 $O(\log n)$ 摊还时间内支持加边 \texttt{link}、断边 \texttt{cut} 与根到点路径最小容量查询/整路减流。将其嵌入第~7.2 节的 Dinic 算法，单轮阻塞流由 $O(VE)$ 加速至 $O(E\log V)$，使一般网络最大流总时间降至 $O(VE\log V)$。
+\end{enumerate}
+\end{proposition}
+
 % ----------------------------------------------------------------------------
 \section{最大流最小割定理、LP 对偶、Edmonds--Karp 与 Dinic 复杂度}\label{sec:ch7-maxflow-dinic}
 % ----------------------------------------------------------------------------
@@ -226,6 +244,43 @@
 由弱对偶，剩余可增流量 $r\le V^{2/3}$，故剩余轮数至多 $V^{2/3}$，总时间 $O(E V^{2/3})$。综合得 $O(E\min(V^{2/3},E^{1/2}))$。
 \end{proof}
 
+除了分层增广路框架，网络流理论另有两大支柱：引入弧费用后的\term{最小费用流}（minimum-cost flow）与抛弃全局最短路、仅靠局部高度差推流的\term{推进--重贴标签}（push--relabel）预流算法。
+
+\begin{theorem}[最小费用流的负圈最优性准则与势能互补松弛]\label{thm:ch7-min-cost-flow}\idxtarget{idx:ch7-min-cost-flow}
+在流网络 $(G,c,s,t)$ 上附加弧费用 $a:E\to\R$，定义可行流 $f$ 的总费用为 $a(f)\coloneqq\sum_{e\in E} a(e)f(e)$。在剩余网络 $G_f$ 中，正向剩余弧 $(u,v)$ 继承费用 $a(u,v)$，反向剩余弧 $(v,u)$ 赋费用 $a(v,u)\coloneqq -a(u,v)$。则对任意流值为 $|f|=F$ 的可行流 $f$，以下三款等价：
+\begin{enumerate}
+  \item $f$ 在全部流值为 $F$ 的可行流中总费用最小；
+  \item 剩余网络 $G_f$ 不含负费用有向环；
+  \item 存在顶点势函数 $\pi:V\to\R$，使得所有剩余弧 $(u,v)\in E_f$ 的约化费用均非负：
+  \begin{equation}\label{eq:ch7-reduced-cost}
+    a_\pi(u,v) \coloneqq a(u,v) + \pi(u) - \pi(v) \ge 0.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(2)$\Leftrightarrow$(3)} 直接由定理~\ref{thm:ch7-johnson} 对带权图 $(G_f,a)$ 的势能存在性等价给出（注意 \eqref{eq:ch7-reduced-cost} 恰等价于线性规划互补松弛条件：$f(u,v)<c(u,v)\Rightarrow a_\pi(u,v)\ge 0$ 且 $f(u,v)>0\Rightarrow a_\pi(u,v)\le 0$）。
+
+\textbf{(1)$\Rightarrow$(2)}：若 $G_f$ 含总费用 $a(C)<0$ 的有向环 $C$，记瓶颈容量 $\Delta\coloneqq\min_{e\in C} c_f(e)>0$。沿 $C$ 推送环流 $\Delta$ 得新可行流 $f'$，流值 $|f'|=|f|=F$ 不变，但总费用严格下降 $a(f')=a(f)+\Delta\cdot a(C)<a(f)$，与 $f$ 最优矛盾。
+
+\textbf{(2)$\Rightarrow$(1)}：任取流值同为 $F$ 的可行流 $f^*$，考察差流 $g\coloneqq f^*-f$。由 $f^*$ 与 $f$ 同值且在 $V\setminus\{s,t\}$ 处均流守恒，$g$ 在全部顶点（含 $s,t$）处净流量皆为零，是一条存在于 $G_f$ 内的循环流（正向对应 $f^*>f$，反向对应 $f^*<f$）。反复在 $g$ 的支撑弧中抽取有向环并剥离其瓶颈流，可将 $g$ 分解为有限条 $G_f$ 中的有向环 $C_1,\dots,C_k$ 及正环流 $\delta_1,\dots,\delta_k>0$，满足 $a(f^*)-a(f)=\sum_{j=1}^k \delta_j a(C_j)$。因 $G_f$ 无负费用环，每项 $a(C_j)\ge 0$，故 $a(f^*)\ge a(f)$。
+\end{proof}
+
+依据定理~\ref{thm:ch7-min-cost-flow}，最小费用流有两类基本算法：(i) \term{连续最短路法}（SSP）：维持 $G_f$ 无负环不变式，每步用当前势能 $\pi$ 给出非负约化费用 $a_\pi\ge 0$，运行一次 Dijkstra 求从 $s$ 到 $t$ 的最短路距离 $d$，更新势能 $\pi\leftarrow\pi+d$（保持约化费用非负且最短路上约化费用为零）并沿该路增广，特别适用于例~\ref{ex:ch7-assignment-sensitivity} 的最小权二分图匹配；(ii) \term{最小平均费消圈法}：反复沿平均费用最小的负环消圈，可在强多项式时间内收敛。
+
+\begin{proposition}[推进--重贴标签（Push--Relabel）预流算法]\label{prop:ch7-push-relabel}\idxtarget{idx:ch7-push-relabel}
+将流守恒松弛为非负\term{超额流}（excess）：称满足容量限制且对一切 $v\in V\setminus\{s\}$ 均有 $e_f(v)\coloneqq\sum_{\delta^-(v)}f-\sum_{\delta^+(v)}f\ge 0$ 的函数 $f$ 为\term{预流}（preflow），$e_f(v)>0$ 且 $v\neq s,t$ 的顶点称为\term{活跃顶点}。称整数标号 $h:V\to\Z_{\ge 0}$ 为\term{合法高度函数}，若 $h(s)=n, h(t)=0$，且对一切剩余弧 $(u,v)\in E_f$ 均有 $h(u)\le h(v)+1$。初始化将 $s$ 的所有出弧推满并置 $h(s)=n$、其余 $h(v)=0$，循环执行两类局部操作直至无活跃顶点：
+\begin{itemize}
+  \item \textbf{推进（Push）}：若活跃顶点 $u$ 存在满足 $h(u)=h(v)+1$ 的剩余弧 $(u,v)\in E_f$，沿该弧推送流量 $\Delta=\min(e_f(u), c_f(u,v))$；
+  \item \textbf{重贴标签（Relabel）}：若活跃顶点 $u$ 无可推进出弧，置 $h(u)\leftarrow 1+\min_{(u,v)\in E_f} h(v)$。
+\end{itemize}
+则算法终止时 $f$ 必为最大流，总重贴标签次数 $O(n^2)$、饱和推进 $O(nm)$、非饱和推进一般为 $O(n^2 m)$；若每次优先选取高度最大的活跃顶点，非饱和推进降至 $O(n^2\sqrt{m})$，给出 $O(n^2\sqrt{m})$ 最大流算法。
+\end{proposition}
+
+\begin{proof}
+直接验证合法高度不变式在每次 Push 与 Relabel 后恒保持。因每条剩余弧最多降低高度 $1$，而 $h(s)=n, h(t)=0$，故 $G_f$ 中永远不存在长为至多 $n-1$ 的 $s$-$t$ 路径；一旦再无活跃顶点，预流退化为可行流且 $G_f$ 无 $s$-$t$ 路，由定理~\ref{thm:ch7-mfmc} 必为最大流。对任意活跃顶点 $v$，由超额流的来源可在 $G_f$ 中逆向找到从 $v$ 到 $s$ 的简单路径（长 $\le n-1$），故 $h(v)\le h(s)+n-1 = 2n-1$。每个顶点高度单调不减且 $<2n$，因此总重贴标签次数 $<2n^2$。同一弧两次饱和之间至少有一端点高度增加 $2$，故总饱和推进次数 $O(nm)$。取势能 $\Phi\coloneqq\sum_{v\text{ 活跃}} h(v)\ge 0$：每次重贴标签使 $\Phi$ 增幅之和 $<2n^2$；每次饱和推进至多新增一个高度 $<2n$ 的活跃点（总增量 $O(n^2 m)$）；每次非饱和推进耗尽 $u$ 的超额并至多激活低一层的 $v$，必使 $\Phi$ 严格减少至少 $1$，从而非饱和推进总数不超过 $O(n^2 m)$。
+\end{proof}
+
 % ----------------------------------------------------------------------------
 \section{二分图匹配（Hall/K\"onig）与一般图 Tutte--Berge / Edmonds 带花树}\label{sec:ch7-matching-blossom}
 % ----------------------------------------------------------------------------
@@ -252,6 +307,31 @@
 结合弱对偶 $\nu(G)\le\tau(G)\le |C|=\nu(G)$，立得 $\nu(G)=\tau(G)$。
 
 (2) 对任意点覆盖 $C\subseteq L\cup R$，记 $U\coloneqq L\setminus C$。因为 $U$ 与 $R\setminus C$ 之间无边，必有 $N(U)\subseteq R\cap C$，从而 $|C| = (|L|-|U|) + |R\cap C| \ge |L| - (|U|-|N(U)|)$。反之，对任意 $U\subseteq L$，取 $C_U\coloneqq(L\setminus U)\cup N(U)$ 恰为点覆盖，大小为 $|L|-(|U|-|N(U)|)$。取最小值并应用 K\"onig 定理即得 $\nu(G)=\tau(G)=\min_{U\subseteq L}(|L|-|U|+|N(U)|)$，此即 \eqref{eq:ch7-hall-deficiency}；取 $U=\emptyset$ 可见亏缺非负，故 $\nu(G)=|L|\iff \forall U\subseteq L,\ |N(U)|\ge |U|$。
+\end{proof}
+
+Hall 婚配定理的一个经典凸几何推论，是将二分图完美匹配直接刻画为双随机矩阵多面体的全部极点，构成了组合匹配与连续最优传输（卷六·第~17 章）之间的桥梁。
+
+\begin{theorem}[Birkhoff--von Neumann 双随机多面体定理]\label{thm:ch7-birkhoff-von-neumann}\idxtarget{idx:ch7-birkhoff-von-neumann}
+称非负方阵 $X=(x_{ij})\in\R_{\ge 0}^{n\times n}$ 为\term{双随机矩阵}（doubly stochastic matrix），若其每行之和与每列之和皆为 $1$（即 $\sum_{j=1}^n x_{ij}=1$ 且 $\sum_{i=1}^n x_{ij}=1$），记全体 $n\times n$ 双随机矩阵构成的凸多面体（\term{Birkhoff 多面体}）为 $\mathcal{B}_n$。则：
+\begin{enumerate}
+  \item 任意双随机矩阵 $X\in\mathcal{B}_n$ 都可表示为有限个置换矩阵 $P_\pi$（$\pi\in S_n$）的凸组合：$X=\sum_{k=1}^r \lambda_k P_{\pi_k}$（$\lambda_k>0,\ \sum_k \lambda_k=1$）；
+  \item $\mathcal{B}_n$ 的极点（顶点）集合恰好是全部 $n!$ 个置换矩阵。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+对 $X\in\mathcal{B}_n$ 的非零元素个数 $\mathrm{nnz}(X)$ 作归纳。基础情形 $\mathrm{nnz}(X)=n$ 时，每行每列恰含一个 $1$，$X$ 本身即是置换矩阵。设 $\mathrm{nnz}(X)>n$，构造 $n\times n$ 二分图 $G_X=(L\sqcup R,E)$：连边 $(i,j)\in E$ 当且仅当 $x_{ij}>0$。对任意左部子集 $U\subseteq L$，利用每行和为 $1$、列元素非负及每列和为 $1$，有
+\[
+  |U| = \sum_{i\in U}\sum_{j=1}^n x_{ij}
+      = \sum_{i\in U}\sum_{j\in N(U)} x_{ij}
+      \le \sum_{j\in N(U)}\sum_{i=1}^n x_{ij}
+      = |N(U)|.
+\]
+由定理~\ref{thm:ch7-konig-hall}(2)（Hall 定理），$G_X$ 必存在完美匹配 $\pi\in S_n$（对应置换矩阵 $P_\pi$），使得对一切 $i\in[n]$ 均有 $x_{i,\pi(i)}>0$。令 $\alpha\coloneqq\min_{1\le i\le n} x_{i,\pi(i)}$。因为 $\mathrm{nnz}(X)>n$，必有 $0<\alpha<1$。于是矩阵
+\[
+  X' \coloneqq \frac{X - \alpha P_\pi}{1-\alpha}
+\]
+仍是非负矩阵，每行每列之和均为 $\frac{1-\alpha}{1-\alpha}=1$（即 $X'\in\mathcal{B}_n$），且至少在取得最小值 $\alpha$ 的位置 $(i^*,\pi(i^*))$ 处变为零，故 $\mathrm{nnz}(X')\le\mathrm{nnz}(X)-1$。由归纳假设，$X'$ 是置换矩阵的凸组合，从而 $X=\alpha P_\pi+(1-\alpha)X'$ 亦是置换矩阵的凸组合（且因 $\mathcal{B}_n$ 仿射维数为 $(n-1)^2$，由 Carath\'eodory 定理至多需要 $n^2-2n+2$ 个置换矩阵）。最后，任意置换矩阵仅取 $0,1$ 端点，不能写成其余双随机矩阵的非平凡凸组合，故全部极点恰为 $n!$ 个置换矩阵。
 \end{proof}
 
 一旦离开二分图，K\"onig 定理立即失效：三角形 $K_3$ 仅有 $\nu(K_3)=1$，却需要 $\tau(K_3)=2$ 个顶点才能覆盖全部边（分数匹配松弛在每条边取 $1/2$ 给出假上界 $3/2$）。一般图最大匹配的精确极小极大对偶，由奇数阶连通分量的奇偶障碍刻画。

@@ -183,7 +183,7 @@
 \end{example}
 
 % ----------------------------------------------------------------------------
-\section{LWE、对偶格平滑参数、归约骨架与全同态加密}\label{sec:ch20-lwe-fhe}
+\section{LWE、全同态加密、多元后量子版图与高级密码原语}\label{sec:ch20-lwe-fhe}
 % ----------------------------------------------------------------------------
 
 虽然 LLL 能以 $2^{(n-1)/2}$ 近似因子破解低维或极端结构化格，但在数百维一般格上寻找多项式近似因子 $\gamma=\poly(n)$ 的短向量仍被广泛认为对经典与量子计算机均是指数困难。连接最坏格难题与现代后量子密码的桥梁是对偶格高斯平滑理论与带误差学习问题。
@@ -314,6 +314,51 @@ GSW FHE & $\Z_q^{(n+1)\times N}$ 小工具 & 不对称准线性 & 无（特征�
 \bottomrule
 \end{tabular}
 \end{table}
+
+欧氏格（LWE / Module-LWE）虽已成为后量子密钥封装（ML-KEM）与数字签名（ML-DSA）的主力基石，但为防范单一数学结构出现意外算法突破，后量子密码学在格之外同时发展了三条相互独立的数学路线，构筑了多元化抗量子安全版图。
+
+\begin{proposition}[格之外的后量子密码三大技术路线]\label{prop:ch20-pqc-landscape}\idxtarget{idx:ch20-mceliece-sphincs}
+\begin{enumerate}
+  \item \textbf{基于编码的密码（McEliece 与二元 Goppa 码）}：安全性依托一般随机二元线性码的\term{伴随式译码问题}（Syndrome Decoding，已知 $\cNP$-完全，衔接第~18 章）。Classic McEliece 体制的私钥包含一个可高效纠正 $t$ 个错误的不可约二元 Goppa 码生成矩阵 $G\in\F_2^{k\times n}$、随机可逆矩阵 $S\in\mathrm{GL}_k(\F_2)$ 与随机 $n\times n$ 置换矩阵 $P$；公钥为隐藏代数结构的伪装矩阵 $G_{\mathrm{pub}}\coloneqq SGP$。加密明文 $m\in\F_2^k$ 时，随机采样 Hamming 重量恰为 $t$ 的错误向量 $e\in\F_2^n$，输出密文 $c \coloneqq m G_{\mathrm{pub}} \oplus e$。解密时先右乘 $P^{-1}$ 得
+  \[
+    c P^{-1} = (m S) G \oplus e P^{-1}.
+  \]
+  因置换保持重量 $\mathrm{wt}(e P^{-1})=t$，调用 Goppa 代数译码器唯一还原 $mS$，再右乘 $S^{-1}$ 恢复 $m$。该体制加解密极快且历经长期密码分析高度稳健，主要代价是公钥矩阵尺寸达数百千字节量级。
+  \item \textbf{基于哈希的签名（Lamport、Merkle 树与 SPHINCS+）}：完全不依赖格、编码或数论代数假设，仅建立在抗碰撞/抗原像哈希函数（第~19 章最小对称原语）之上，因而具备极强抗量子保守安全性：
+  \begin{itemize}
+    \item \emph{Lamport 一次性签名（OTS）}：对 $b$ 位消息摘要，私钥为 $2b$ 个独立随机串 $(x_{i,0}, x_{i,1})$，公钥为哈希像 $(y_{i,0}, y_{i,1})\coloneqq(H(x_{i,0}), H(x_{i,1}))$；签名位串 $m=(m_1,\dots,m_b)$ 时揭露半数原像 $(x_{1,m_1},\dots,x_{b,m_b})$，验证者逐位比对哈希值。单向性直接保证单次使用不可伪造（Winternitz OTS 进一步以长度 $w$ 的哈希链显著缩短签名）。
+    \item \emph{Merkle 认证树}：把 $2^h$ 个独立 OTS 公钥作为叶节点构建深度 $h$ 的二叉树哈希，以单一根哈希作为长期公钥；每次签名附带所用 OTS 公钥与长 $h$ 的兄弟哈希认证路径，但须严格维护叶索引状态以防重用。
+    \item \emph{无状态超树（SPHINCS+ / SLH-DSA）}：将多层 Merkle 树嵌套为总叶数逾 $2^{60}$ 的虚拟超树，并在最底层配备少量次签名（FORS）；每次签名由消息与私钥经伪随机函数确定性选出一片随机叶，碰撞概率可忽略，从而彻底摆脱状态同步隐患并成为标准化后量子无状态哈希签名方案。
+  \end{itemize}
+  \item \textbf{基于同源的密码概览}（Isogeny-based Cryptography）：依托有限域 $\F_{p^2}$ 上\term{超奇异椭圆曲线}（衔卷三·第~18 章）之间低次有理同态——\term{同源映射}（isogeny）——所构成的 Ramanujan 扩图（第~6 章）上的寻路困难性。同源体制以极短密钥与密文尺寸著称；早期在协议中公开特定挠点像的密钥交换方案（SIDH / SIKE）已于 2022 年被 Castryck--Decru 等人借助高维阿贝尔簇中的 Kani 定理在经典多项式时间内攻破，当代研究遂转向不泄露挠点辅助信息的无挠点协议（例如利用四元数代数理想与 Deuring 对应构造的极短签名方案 SQIsign）。
+\end{enumerate}
+\end{proposition}
+
+\begin{table}[htbp]
+\centering
+\caption{后量子密码四大技术路线核心特征对照}\label{tab:ch20-pqc}
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+路线 & 核心困难问题 & 尺寸特征 & 代表方案 \\
+\midrule
+格密码 & LWE / Module-SVP & 均衡紧凑 & ML-KEM, ML-DSA \\
+编码密码 & 随机线性码译码 & 公钥大/密文极短 & Classic McEliece \\
+哈希签名 & 哈希原像/抗碰撞 & 公钥极短/签名较大 & SPHINCS+ \\
+同源密码 & 超奇异同源寻路 & 密钥与签名极短 & SQIsign \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+在全同态加密实现“密文域任意计算”之后，当代密码学进一步向“细粒度访问控制与受控函数求值”拓展，构成了如下三级高级密码原语阶梯。
+
+\begin{definition}[高级密码原语前沿：ABE、FE 与不可区分混淆（iO）]\label{def:ch20-abe-fe-io}\idxtarget{idx:ch20-abe-fe}\idxtarget{idx:ch20-indistinguishability-obfuscation}
+\begin{enumerate}
+  \item \textbf{基于属性的加密}（Attribute-Based Encryption, ABE）：在公钥加密基础上引入属性向量 $x$ 与布尔策略电路 $f$。密文 $c\gets\mathrm{Enc}(x, m)$ 绑定属性 $x$，主密钥持有者为不同用户按策略签发函数私钥 $sk_f$；用户能由 $sk_f$ 解密出明文 $m$ 当且仅当 $f(x)=1$，且满足\term{抗合谋性}（若干各自满足 $f_i(x)=0$ 的用户即便合并全部私钥也无法获得关于 $m$ 的任何信息）。结合格陷门抽样与类似定理~\ref{thm:ch20-gsw} 的同态矩阵求值，已在标准 LWE 假设下构造出支持任意多项式深度电路的 ABE。
+  \item \textbf{函数加密}（Functional Encryption, FE）：进一步泛化 ABE——持有函数私钥 $sk_f$ 的用户对密文 $c\gets\mathrm{Enc}(x)$ 执行解密后，精确且\emph{仅}习得函数值 $f(x)$，而不泄露关于加密输入 $x$ 的其余任何信息（ABE 即条件输出函数 $f_{\mathrm{ABE}}(x,m)=m\cdot\mathbf{1}_{P(x)=1}$ 的特例）。紧致（succinct）多密钥函数加密已足以构造强大的程序混淆原语。
+  \item \textbf{不可区分混淆}（Indistinguishability Obfuscation, iO）：称概率多项式时间编译器 $\mathcal{O}$ 为不可区分混淆器，若对任意布尔电路 $C$，输出电路 $\mathcal{O}(C)$ 保持功能等价（$\forall x,\ \mathcal{O}(C)(x)=C(x)$）且规模多项式受控，同时对任意两个规模相同且\emph{在全部输入上功能完全等价}的电路 $C_0, C_1$，混淆分布 $\mathcal{O}(C_0)$ 与 $\mathcal{O}(C_1)$ 计算不可区分。尽管更强的“虚拟黑盒混淆”（VBB）已被证明对一般电路不可能存在，iO 却被证实是功能完备的密码学枢纽原语（可系统导出公钥加密、函数加密、非交互零知识乃至复杂性类 $\cPPAD$ 困难性）。Jain--Lin--Sahai 首次基于四项成熟标准假设（含 LWE、双线性配对与低次伪随机生成器）给出了 iO 的可证明构造；如何在纯后量子格假设下（摆脱配对）构造高效 iO 仍是当代密码学的核心前沿问题。
+\end{enumerate}
+\end{definition}
 
 \begin{example}[噪声越过 $q/4$ 分界线的解密失败反例]\label{ex:ch20-overflow}
 \begin{enumerate}

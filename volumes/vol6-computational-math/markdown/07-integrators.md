@@ -142,28 +142,118 @@ $$
 - 隐式中点法虽然 A-稳定，但其放大因子为 $R(-50)=\frac{-24}{26}\approx -0.923$，至 $t=1$（$20$ 步后）初始瞬态仍残留 $(-0.923)^{20}\approx 0.202$ 的大幅伪振荡；
 - L-稳定的隐式 Euler（$R(-50)=\frac{1}{51}$）与两级 Radau IIA（$R(-50)\approx -0.035$）迅速衰减刚性瞬态，在 $t=1$ 处误差分别降至 $1.39\times 10^{-5}$ 与 $2.06\times 10^{-7}$。
 
+### 7.1.1 指数积分器、IMEX 与算子分裂法
+
+在半离散偏微分方程（如反应扩散方程、Navier–Stokes 或非线性 Schrödinger 方程）中，常微分方程组往往天然呈现**半线性刚性结构**：$y'(t) = L y(t) + N(y(t))$，其中线性算子 $L$ 含高阶空间微分因而高度刚性，非线性项 $N(y)$ 则相对非刚性。若对全系统施以隐式 RK/BDF，每步均须解大型非线性方程组；而利用算子结构则可衍生出三类高效专门算法。
+
+> [!NOTE] 定义 7.8（指数时间差分（ETD / $\varphi$-函数）、IMEX 与算子分裂）
+> 考虑半线性刚性系统 $y' = L y + N(y)$（或一般加性分解 $y' = f_A(y) + f_B(y)$，子流记作 $\Phi_h^A,\ \Phi_h^B$）：
+>
+> 1. **指数时间差分（ETD）与 $\varphi$-函数**：由常数变易公式得精确积分恒等式
+>
+> $$
+> y(t_n + h) = e^{hL} y(t_n) + \int_0^h e^{(h-\tau)L} N\bigl(y(t_n+\tau)\bigr)\,\mathrm{d}\tau.
+> $$
+>
+>   定义一族整函数 **$\varphi$-函数**（$\varphi$-functions）：$\varphi_0(z) \coloneqq e^z$，对 $k\ge 1$ 令
+>
+> $$
+> \varphi_k(z) \coloneqq \frac{1}{(k-1)!}\int_0^1 e^{(1-\theta)z}\,\theta^{k-1}\,\mathrm{d}\theta
+>     = \sum_{j=0}^{\infty} \frac{z^j}{(j+k)!}, \tag{7.3}
+> $$
+>
+>   满足递推 $z\varphi_{k+1}(z) = \varphi_k(z) - \frac{1}{k!}$。将 $N(y(t_n+\tau))$ 近似为常值 $N(y_n)$ 得一阶**指数 Euler（ETD1）格式**
+>
+> $$
+> y_{n+1} = e^{hL} y_n + h\,\varphi_1(hL) N(y_n);
+> $$
+>
+>   以两级预测-校正插值 $N$ 得二阶 **ETD2RK**：先算 $Y_2 = e^{hL} y_n + h\varphi_1(hL)N(y_n)$，再更新 $y_{n+1} = Y_2 + h\varphi_2(hL)\bigl(N(Y_2)-N(y_n)\bigr)$。ETD 精确积分刚性线性部分 $L$，完全摆脱其显式步长限制；对大规模稀疏矩阵 $L$，算子作用 $\varphi_k(hL)v$ 无需显式构造矩阵，直接由第 3 章命题 3.8 的 Krylov 矩阵函数逼近高效求得。
+> 2. **隐式-显式方法（IMEX）**：对刚性线性项 $L$ 采用隐式离散、对非刚性项 $N$ 采用显式离散，每步仅解一次*线性*方程组而免除非线性 Newton 迭代。典型例子包括一阶 **IMEX-Euler** $(I - hL)y_{n+1} = y_n + h N(y_n)$ 与二阶 **Crank–Nicolson / Adams–Bashforth（CNAB）**：
+>
+> $$
+> \Bigl(I - \frac{h}{2}L\Bigr) y_{n+1}
+>     = \Bigl(I + \frac{h}{2}L\Bigr) y_n + \frac{h}{2}\bigl(3 N(y_n) - N(y_{n-1})\bigr).
+> $$
+> 3. **Lie–Trotter 与 Strang 算子分裂**：将系统拆为可分别高效求解的子系统 $y' = f_A(y)$ 与 $y' = f_B(y)$，定义一阶 **Lie–Trotter 分裂** $\Phi_h^{\mathrm{LT}} \coloneqq \Phi_h^B \circ \Phi_h^A$ 与对称二阶 **Strang 分裂** $\Phi_h^{\mathrm{Strang}} \coloneqq \Phi_{h/2}^A \circ \Phi_h^B \circ \Phi_{h/2}^A$（第 7.2 节的 Störmer–Verlet 即其在可分离哈密顿系统上的重要特例）。
+
+算子分裂的精确局部截断阶数与误差首项完全由算子对易子及 Baker–Campbell–Hausdorff（BCH）公式刻画。
+
+> [!IMPORTANT] 命题 7.9（BCH 展开与 Lie–Trotter / Strang 分裂阶数条件）
+> 设线性算子（或光滑向量场李导数）$A, B$ 记对易子 $[A,B] \coloneqq AB - BA$。利用 Baker–Campbell–Hausdorff 公式 $e^{hA}e^{hB} = \exp\bigl(h(A+B) + \frac{h^2}{2}[A,B] + \frac{h^3}{12}([A,[A,B]]-[B,[A,B]]) + O(h^4)\bigr)$，在小步长 $h$ 下成立：
+>
+> 1. **Lie–Trotter 分裂（$1$ 阶）**：
+>
+> $$
+> e^{hB} e^{hA}
+>     = \exp\!\left(h(A+B) + \frac{h^2}{2}[B,A] + O(h^3)\right),
+> $$
+>
+>   局部误差为 $O(h^2)$、全局精度为 $1$ 阶（当且仅当 $[A,B]=0$ 时分裂精确无误差）。
+> 2. **Strang 对称分裂（$2$ 阶）**：对称复合精确消去全部偶数次 $h$ 误差项，满足
+>
+> $$
+> \begin{aligned}
+>     e^{\frac{h}{2}A} e^{hB} e^{\frac{h}{2}A}
+>     = \exp\!\Bigl( & h(A+B) + O(h^5) \\
+>       & + h^3\Bigl(\frac{1}{12}[B,[B,A]] - \frac{1}{24}[A,[A,B]]\Bigr)\Bigr),
+>   \end{aligned} \tag{7.4}
+> $$
+>
+>   因而局部截断误差为 $O(h^3)$、全局收敛阶严格为 $2$ 阶。
+
+**证明.** (1) 直接对 $e^{hB} e^{hA}$ 应用 BCH 公式即得。
+
+(2) 对三项乘积按 $h$ 的幂次展开至 $O(h^3)$：
+
+$$
+\begin{aligned}
+e^{\frac{h}{2}A} e^{hB} e^{\frac{h}{2}A}
+  &= \Bigl(I + \frac{h}{2}A + \frac{h^2}{8}A^2 + \frac{h^3}{48}A^3\Bigr)
+     \Bigl(I + hB + \frac{h^2}{2}B^2 + \frac{h^3}{6}B^3\Bigr) \\
+  &\quad\times\Bigl(I + \frac{h}{2}A + \frac{h^2}{8}A^2 + \frac{h^3}{48}A^3\Bigr) + O(h^4).
+\end{aligned}
+$$
+
+收集各次幂项：一阶项为 $h(A+B)$；二阶项为 $h^2\bigl(\frac{1}{2}A^2 + \frac{1}{2}AB + \frac{1}{2}BA + \frac{1}{2}B^2\bigr) = \frac{h^2}{2}(A+B)^2$，与 $e^{h(A+B)}$ 的二阶项完全一致。比较三阶项与 $\frac{h^3}{6}(A+B)^3$ 之差：
+
+$$
+\begin{aligned}
+&\text{系数差} =
+  \Bigl(\frac{1}{8}-\frac{1}{6}\Bigr)(A^2 B + B A^2)
+  + \Bigl(\frac{1}{4}-\frac{1}{6}\Bigr) A B A \\
+  &\qquad\quad + \Bigl(\frac{1}{4}-\frac{1}{6}\Bigr)(A B^2 + B^2 A)
+  + \Bigl(0 - \frac{1}{6}\Bigr) B A B \\
+  &= -\frac{1}{24}(A^2 B - 2 A B A + B A^2)
+     + \frac{1}{12}(B^2 A - 2 B A B + A B^2) \\
+  &= -\frac{1}{24}[A,[A,B]] + \frac{1}{12}[B,[B,A]].
+\end{aligned}
+$$
+
+又因对称复合满足时间可逆性 $\Phi_{-h}^{\mathrm{Strang}}\circ \Phi_h^{\mathrm{Strang}} = I$，其有效指数生成元 $\Omega(h)$ 必满足 $\Omega(-h)=-\Omega(h)$，故仅含奇数次幂，四阶项自动消失，式 (7.4) 得证。若需构造三阶或四阶以上分裂（如 Yoshida 四阶对称复合 $\Phi_{\gamma_1 h}^{\mathrm{Strang}}\circ\Phi_{\gamma_2 h}^{\mathrm{Strang}}\circ\Phi_{\gamma_1 h}^{\mathrm{Strang}}$，$\gamma_1=(2-2^{1/3})^{-1},\ \gamma_2 = 1 - 2\gamma_1 < 0$），Sheng–Suzuki 定理证明任何三阶及以上实系数分裂必然包含负时间子步长，因此适用于时间可逆的哈密顿或色散系统，却不能直接用于不可逆的抛物型热扩散算子。 $\blacksquare$
+
 ## 7.2 辛几何积分器与修正哈密顿量
 
 与耗散的刚性系统截然相反，经典力学中的保守系统由相空间上的哈密顿流驱动，其核心不变量是辛 $2$-形式与能量。
 
-> [!NOTE] 定义 7.8（哈密顿系统与辛积分器）
+> [!NOTE] 定义 7.10（哈密顿系统与辛积分器）
 > 设光滑**哈密顿量** $H:{\mathbb{R}}^{2d}\to{\mathbb{R}}$ 依赖于广义坐标 $q\in{\mathbb{R}}^d$ 与共轭动量 $p\in{\mathbb{R}}^d$，记 $z=(q^T,p^T)^T$ 与标准辛矩阵 $J \coloneqq \begin{pmatrix}0 & I_d \\ -I_d & 0\end{pmatrix}$（满足 $J^T=-J=J^{-1}$）。正则**哈密顿方程**为
 >
 > $$
 > q' = \nabla_p H(q,p),\qquad p' = -\nabla_q H(q,p)
->   \quad\Longleftrightarrow\quad z' = J\nabla H(z). \tag{7.3}
+>   \quad\Longleftrightarrow\quad z' = J\nabla H(z). \tag{7.5}
 > $$
 >
 > 称光滑单步离散映射 $\Phi_h: {\mathbb{R}}^{2d}\to{\mathbb{R}}^{2d}$ 是一个**辛积分器**（symplectic integrator），若其 Jacobian 矩阵 $D\Phi_h(z)$ 处处保持标准辛双线性型：
 >
 > $$
 > \bigl(D\Phi_h(z)\bigr)^T J\, D\Phi_h(z) = J,
->   \qquad \forall z\in{\mathbb{R}}^{2d}. \tag{7.4}
+>   \qquad \forall z\in{\mathbb{R}}^{2d}. \tag{7.6}
 > $$
 
 由 $\det\bigl((D\Phi_h)^T J D\Phi_h\bigr) = (\det D\Phi_h)^2 \det J = \det J$（及连续依赖于 $h\to 0$ 得 $\det D\Phi_0 = 1$），任何辛映射自动严格保持相空间体积 $\det D\Phi_h(z)\equiv 1$（离散 Liouville 定理）；在 $d=1$ 维情形，保辛等价于精确保持相平面面积。
 
-> [!IMPORTANT] 定理 7.9（Störmer–Verlet 与隐式中点法的保辛性）
+> [!IMPORTANT] 定理 7.11（Störmer–Verlet 与隐式中点法的保辛性）
 > 1. 对可分离哈密顿量 $H(q,p)=T(p)+V(q)$（$T,V\in C^2$），**速度 Störmer–Verlet 格式**（蛙跳法）
 >
 > $$
@@ -171,7 +261,7 @@ $$
 >       p_{n+1/2} &= p_n - \tfrac{h}{2}\nabla V(q_n), \\
 >       q_{n+1} &= q_n + h\nabla T(p_{n+1/2}), \\
 >       p_{n+1} &= p_{n+1/2} - \tfrac{h}{2}\nabla V(q_{n+1})
->     \end{aligned} \tag{7.5}
+>     \end{aligned} \tag{7.7}
 > $$
 >
 >   是显式、时间对称（$\Phi_{-h}\circ\Phi_h=\mathrm{id}$）、二阶精度且严格保辛的积分器。
@@ -183,7 +273,7 @@ $$
 >
 >   在充分小步长下严格保辛且时间对称。
 
-**证明.** (1) 将式 (7.5) 识别为两个精确子流的 Strang 对称复合 $\Phi_h^{\mathrm{SV}} = \Phi_{h/2}^V \circ \Phi_h^T \circ \Phi_{h/2}^V$，其中势能踢步 $\Phi_\tau^V(q,p)=(q,\, p-\tau\nabla V(q))$ 与动能漂移 $\Phi_\tau^T(q,p)=(q+\tau\nabla T(p),\, p)$ 的 Jacobian 分别为
+**证明.** (1) 将式 (7.7) 识别为两个精确子流的 Strang 对称复合 $\Phi_h^{\mathrm{SV}} = \Phi_{h/2}^V \circ \Phi_h^T \circ \Phi_{h/2}^V$，其中势能踢步 $\Phi_\tau^V(q,p)=(q,\, p-\tau\nabla V(q))$ 与动能漂移 $\Phi_\tau^T(q,p)=(q+\tau\nabla T(p),\, p)$ 的 Jacobian 分别为
 
 $$
 D\Phi_\tau^V = \begin{pmatrix} I_d & 0 \\ -\tau\nabla^2 V(q) & I_d \end{pmatrix},
@@ -201,7 +291,7 @@ $$
   = \begin{pmatrix} \tau(S_V-S_V^T) & I \\ -I & 0 \end{pmatrix} = J.
 $$
 
-同理 $(D\Phi_\tau^T)^T J\, D\Phi_\tau^T = J$。因为满足 (7.4) 的映射在复合下构成群（链式法则 $(AB)^T J (AB) = B^T(A^T J A)B = J$），故 $\Phi_h^{\mathrm{SV}}$ 严格保辛。时间对称性由 $(\Phi_{h/2}^V)^{-1}=\Phi_{-h/2}^V$ 与 $(\Phi_h^T)^{-1}=\Phi_{-h}^T$ 直接推出，而任何一致的时间对称单步法局部截断误差只含奇数次 $h$，故精度必为偶数阶（此处二阶）。
+同理 $(D\Phi_\tau^T)^T J\, D\Phi_\tau^T = J$。因为满足 (7.6) 的映射在复合下构成群（链式法则 $(AB)^T J (AB) = B^T(A^T J A)B = J$），故 $\Phi_h^{\mathrm{SV}}$ 严格保辛。时间对称性由 $(\Phi_{h/2}^V)^{-1}=\Phi_{-h/2}^V$ 与 $(\Phi_h^T)^{-1}=\Phi_{-h}^T$ 直接推出，而任何一致的时间对称单步法局部截断误差只含奇数次 $h$，故精度必为偶数阶（此处二阶）。
 
 (2) 记 $\bar{z}\coloneqq\frac{z_n+z_{n+1}}{2}$ 与对称 Hessian 矩阵 $S\coloneqq\nabla^2 H(\bar{z})=S^T$。对隐式中点方程两端关于 $z_n$ 求全微分得
 
@@ -226,18 +316,18 @@ $$
 
 更一般地，任意 $s$ 级隐式 RK 方法保辛的代数充分条件是 $b_i a_{ij}+b_j a_{ji}=b_i b_j$（所有 Gauss–Legendre 配点 RK 方法均满足此条件；$s=1$ 时即隐式中点法）。那么，辛积分器既不精确守恒原能量 $H$，为何能在极长时间内杜绝能量漂移？答案在于后向误差分析中的**修正哈密顿量**。
 
-> [!IMPORTANT] 定理 7.10（谐振子修正哈密顿量精确守恒与角动量守恒）
-> 1. 对一维谐振子 $H(q,p)=\frac{1}{2}(p^2+\omega^2 q^2)$，当步长满足 $0 < \omega h < 2$ 时，速度 Verlet 格式 (7.5) 在忽略舍入误差下每一步都*精确守恒*正定二次**修正哈密顿量**：
+> [!IMPORTANT] 定理 7.12（谐振子修正哈密顿量精确守恒与角动量守恒）
+> 1. 对一维谐振子 $H(q,p)=\frac{1}{2}(p^2+\omega^2 q^2)$，当步长满足 $0 < \omega h < 2$ 时，速度 Verlet 格式 (7.7) 在忽略舍入误差下每一步都*精确守恒*正定二次**修正哈密顿量**：
 >
 > $$
 > \widetilde{H}_h(q,p)
->     \coloneqq \frac{1}{2}p^2 + \frac{1}{2}\omega^2\Bigl(1 - \frac{\omega^2 h^2}{4}\Bigr)q^2. \tag{7.6}
+>     \coloneqq \frac{1}{2}p^2 + \frac{1}{2}\omega^2\Bigl(1 - \frac{\omega^2 h^2}{4}\Bigr)q^2. \tag{7.8}
 > $$
 >
 >   因而轨道全局有界，且真实能量误差对一切 $n\ge 0$ 一致有界：$|H(q_n,p_n)-H(q_0,p_0)| = O(h^2)$，无长期单调漂移。
 > 2. 对平面中心力场 $H(q,p)=\frac{1}{2}\|p\|_2^2 + U(\|q\|_2)$（如开普勒万有引力 $U(r)=-r^{-1}$），速度 Verlet 每步*精确守恒*离散**角动量** $L(q,p) \coloneqq q_1 p_2 - q_2 p_1$。
 
-**证明.** (1) 令 $\theta \coloneqq \omega h\in(0,2)$，记 $a \coloneqq 1-\frac{\theta^2}{2}$ 与 $b \coloneqq 1-\frac{\theta^2}{4} > 0$。消去 (7.5) 中的半步动量 $p_{1/2}=p - \frac{h}{2}\omega^2 q$，得单步线性递推：
+**证明.** (1) 令 $\theta \coloneqq \omega h\in(0,2)$，记 $a \coloneqq 1-\frac{\theta^2}{2}$ 与 $b \coloneqq 1-\frac{\theta^2}{4} > 0$。消去 (7.7) 中的半步动量 $p_{1/2}=p - \frac{h}{2}\omega^2 q$，得单步线性递推：
 
 $$
 q_+ = a q + h p, \qquad
@@ -261,11 +351,11 @@ $$
 
 故 $\widetilde{H}_h(q_+,p_+) = \widetilde{H}_h(q,p)$ 恒成立。因 $b>0$，等能线为紧椭圆，故 $q_n^2 \le \frac{2\widetilde{H}_h(q_0,p_0)}{\omega^2 b}$ 对一切 $n$ 一致有界；而 $H(q,p) - \widetilde{H}_h(q,p) = \frac{\omega^4 h^2}{8}q^2$，立得 $|H(q_n,p_n)-H(q_0,p_0)| \le \frac{\omega^2 h^2}{4b}\widetilde{H}_h(q_0,p_0) = O(h^2)$。
 
-(2) 对中心力势 $V(q)=U(\|q\|_2)$，梯度 $\nabla V(q) = \frac{U'(\|q\|_2)}{\|q\|_2} q$ 严格沿径向平行于 $q$。在 (7.5) 的三个子步中：势能踢步 $p\mapsto p + c\,q$ 对 $q\times p = q_1 p_2 - q_2 p_1$ 的增量为 $c\,(q\times q)=0$；动能漂移 $q\mapsto q + h p$ 的增量为 $h\,(p\times p)=0$。故每步严格保持 $L(q_{n+1},p_{n+1})=L(q_n,p_n)$。 $\blacksquare$
+(2) 对中心力势 $V(q)=U(\|q\|_2)$，梯度 $\nabla V(q) = \frac{U'(\|q\|_2)}{\|q\|_2} q$ 严格沿径向平行于 $q$。在 (7.7) 的三个子步中：势能踢步 $p\mapsto p + c\,q$ 对 $q\times p = q_1 p_2 - q_2 p_1$ 的增量为 $c\,(q\times q)=0$；动能漂移 $q\mapsto q + h p$ 的增量为 $h\,(p\times p)=0$。故每步严格保持 $L(q_{n+1},p_{n+1})=L(q_n,p_n)$。 $\blacksquare$
 
 对于一般解析非线性哈密顿系统，后向误差分析证明：保辛积分器 $\Phi_h$ 等价于某个渐近展开**修正哈密顿量** $\widetilde{H}_h = H + h^p H_{p+1} + h^{p+1}H_{p+2} + \cdots$ 的精确哈密顿流（截断余项仅指数级微小 $O(e^{-c/h})$），这从理论上解释了辛积分器在指数长时间 $T\sim O(e^{c/h})$ 内能量仅有界振荡而不发生单调漂移的原因。
 
-#### 例 7.11（反例：RK4 在开普勒轨道上的长期能量与角动量漂移）
+#### 例 7.13（反例：RK4 在开普勒轨道上的长期能量与角动量漂移）
 
 考察单位引力参数开普勒二体问题 $q'=p,\ p'=-q/\|q\|_2^3$，初值 $q_0=(1,0)^T,\ p_0=(0,1)^T$（精确解为单位圆轨道，周期 $2\pi$，能量 $E=-\frac{1}{2}$，角动量 $L=1$）。取每周期 $64$ 步模拟 $1000$ 圈（共 $64000$ 步）：
 
@@ -273,7 +363,7 @@ $$
 - **二阶速度 Verlet**：复用上一步末端加速度后每步仅需 $1$ 次引力求值（RK4 需 $4$ 次），千圈全程最大能量偏差始终保持在 $1.14\times 10^{-5}$ 以内（末端为 $3.56\times 10^{-6}$），角动量守恒误差达到机器精度 $1.8\times 10^{-15}$。
 
 > [!WARNING] 能量守恒不等于相位精确
-> 辛积分器保能量不漂移，并不意味着长期轨迹坐标自动准确。以定理 7.10 的单位谐振子（$\omega=1$）为例，单步转移矩阵的迹为 $2a = 2-h^2$，故每步离散旋转角为 $\tilde{\theta} = \arccos(1 - h^2/2) = h + \frac{h^3}{24} + O(h^5)$，相对频率偏差为 $\frac{h^2}{24}$。经过时间 $T=Nh$ 后，累积**相位误差**达 $\Delta\theta \approx \frac{T h^2}{24}$——即便能量误差始终很小，经过足够长的时间，数值质点仍可能与真实质点完全反相。因此评估长期动力学必须同时监控能量、不变量与相位误差，且对高偏心率轨道须在近心点加密或采用辛自适应时间变换。
+> 辛积分器保能量不漂移，并不意味着长期轨迹坐标自动准确。以定理 7.12 的单位谐振子（$\omega=1$）为例，单步转移矩阵的迹为 $2a = 2-h^2$，故每步离散旋转角为 $\tilde{\theta} = \arccos(1 - h^2/2) = h + \frac{h^3}{24} + O(h^5)$，相对频率偏差为 $\frac{h^2}{24}$。经过时间 $T=Nh$ 后，累积**相位误差**达 $\Delta\theta \approx \frac{T h^2}{24}$——即便能量误差始终很小，经过足够长的时间，数值质点仍可能与真实质点完全反相。因此评估长期动力学必须同时监控能量、不变量与相位误差，且对高偏心率轨道须在近心点加密或采用辛自适应时间变换。
 
 ## 7.3 数值随机微分方程：强/弱收敛与均方稳定性
 
@@ -281,24 +371,24 @@ $$
 
 $$
 \mathrm{d} X_t = a(X_t)\,\mathrm{d} t + b(X_t)\,\mathrm{d} W_t,
-  \qquad t\in[0,T],\quad X_0 = x_0, \tag{7.7}
+  \qquad t\in[0,T],\quad X_0 = x_0, \tag{7.9}
 $$
 
 其中 $W_t$ 为标准布朗运动，在均匀网格 $t_n=nh$（$h=T/N$）上的独立高斯增量记为 $\Delta W_n \coloneqq W_{t_{n+1}}-W_{t_n}\sim\mathcal{N}(0,h)$。由于布朗样本路径几乎处处不可微且二次变差 $(\mathrm{d} W_t)^2 = \mathrm{d} t$，数值 SDE 同时区分逐路径的**强误差**与分布期望意义下的**弱误差**。
 
-> [!NOTE] 定义 7.12（Euler–Maruyama、Milstein 格式与强/弱收敛阶）
+> [!NOTE] 定义 7.14（Euler–Maruyama、Milstein 格式与强/弱收敛阶）
 > 沿同一条离散**布朗路径** $\{\Delta W_n\}_{n=0}^{N-1}$，定义两种核心显式格式：
 >
 > 1. **Euler–Maruyama 格式**（EM）：
 >
 > $$
-> \widehat{X}_{n+1} = \widehat{X}_n + a(\widehat{X}_n)h + b(\widehat{X}_n)\Delta W_n. \tag{7.8}
+> \widehat{X}_{n+1} = \widehat{X}_n + a(\widehat{X}_n)h + b(\widehat{X}_n)\Delta W_n. \tag{7.10}
 > $$
 > 2. **Milstein 格式**（假定扩散系数 $b\in C^1$）：
 >
 > $$
 > \widehat{X}_{n+1} = \widehat{X}_n + a(\widehat{X}_n)h + b(\widehat{X}_n)\Delta W_n
->     + \frac{1}{2}b(\widehat{X}_n)b'(\widehat{X}_n)\bigl((\Delta W_n)^2 - h\bigr). \tag{7.9}
+>     + \frac{1}{2}b(\widehat{X}_n)b'(\widehat{X}_n)\bigl((\Delta W_n)^2 - h\bigr). \tag{7.11}
 > $$
 > 3. **强收敛阶与弱收敛阶**：若存在与 $h$ 无关的常数 $C>0$ 使终点 $T=Nh$ 处满足
 >
@@ -316,11 +406,11 @@ $$
 
 Milstein 修正项中的系数 $\frac{1}{2}((\Delta W_n)^2-h)$ 来源于 It\^o 二重随机积分。
 
-> [!IMPORTANT] 引理 7.13（It\^o 二重随机积分恒等式）
+> [!IMPORTANT] 引理 7.15（It\^o 二重随机积分恒等式）
 > 对标准布朗运动 $W_s$ 与任意区间 $[t, t+h]$，记 $\Delta W \coloneqq W_{t+h}-W_t$，则几乎必然成立
 >
 > $$
-> \int_t^{t+h} (W_s - W_t)\,\mathrm{d} W_s = \frac{1}{2}\bigl((\Delta W)^2 - h\bigr). \tag{7.10}
+> \int_t^{t+h} (W_s - W_t)\,\mathrm{d} W_s = \frac{1}{2}\bigl((\Delta W)^2 - h\bigr). \tag{7.12}
 > $$
 
 **证明.** 对过程 $Y_s \coloneqq W_s - W_t$（$\mathrm{d} Y_s = \mathrm{d} W_s,\ (\mathrm{d} Y_s)^2 = \mathrm{d} s$）与光滑函数 $f(y)=\frac{1}{2}y^2$ 应用 It\^o 公式（卷二·第 21 章）：
@@ -331,18 +421,18 @@ $$
   = (W_s - W_t)\,\mathrm{d} W_s + \frac{1}{2}\,\mathrm{d} s.
 $$
 
-从 $s=t$ 积分至 $s=t+h$，左端为 $\frac{1}{2}(\Delta W)^2 - 0$，移项即得 (7.10)。 $\blacksquare$
+从 $s=t$ 积分至 $s=t+h$，左端为 $\frac{1}{2}(\Delta W)^2 - 0$，移项即得 (7.12)。 $\blacksquare$
 
 借助该引理，可直接由 It\^o–Taylor 展开读出 EM 与 Milstein 强/弱收敛阶的精确来源，并在几何布朗运动上给出无渐近含糊的闭式验证。
 
-> [!IMPORTANT] 定理 7.14（It\^o–Taylor 展开与 EM / Milstein 强弱收敛阶）
-> 设 SDE (7.7) 的漂移与扩散系数 $a,b$ 光滑且满足全局 Lipschitz 与有界导数条件。
+> [!IMPORTANT] 定理 7.16（It\^o–Taylor 展开与 EM / Milstein 强弱收敛阶）
+> 设 SDE (7.9) 的漂移与扩散系数 $a,b$ 光滑且满足全局 Lipschitz 与有界导数条件。
 >
 > 1. 在单步区间 $[t,t+h]$ 上，精确解满足 **It\^o–Taylor 展开**：
 >
 > $$
 > X_{t+h} = X_t + a(X_t)h + b(X_t)\Delta W
->     + \frac{1}{2}b(X_t)b'(X_t)\bigl((\Delta W)^2 - h\bigr) + R_{\mathrm{loc}}, \tag{7.11}
+>     + \frac{1}{2}b(X_t)b'(X_t)\bigl((\Delta W)^2 - h\bigr) + R_{\mathrm{loc}}, \tag{7.13}
 > $$
 >
 >   其中余项满足 $|\mathbb{E}[R_{\mathrm{loc}}\mid\mathcal{F}_t]|=O(h^2)$ 且 $\mathbb{E}[R_{\mathrm{loc}}^2\mid\mathcal{F}_t]=O(h^3)$。
@@ -355,7 +445,7 @@ $$
 b(X_s) = b(X_t) + \int_t^s \mathcal{L}_0 b(X_u)\,\mathrm{d} u + \int_t^s b'(X_u)b(X_u)\,\mathrm{d} W_u,
 $$
 
-其中 $\mathcal{L}_0 b \coloneqq a b' + \frac{1}{2}b^2 b''$。代入随机积分并将 $b'(X_u)b(X_u)$ 在 $u=t$ 处冻结为主项，结合引理 7.13 得
+其中 $\mathcal{L}_0 b \coloneqq a b' + \frac{1}{2}b^2 b''$。代入随机积分并将 $b'(X_u)b(X_u)$ 在 $u=t$ 处冻结为主项，结合引理 7.15 得
 
 $$
 \begin{aligned}
@@ -365,7 +455,7 @@ $$
 \end{aligned}
 $$
 
-利用 It\^o 等距性，逐项核对 $R_{\mathrm{loc}}$ 中全部剩余多重积分（含 $\int\int\mathrm{d} s\,\mathrm{d} s$、$\int\int\mathrm{d} s\,\mathrm{d} W_s$、$\int\int\mathrm{d} W_s\,\mathrm{d} s$ 与三重 $\int\int\int\mathrm{d} W\mathrm{d} W\mathrm{d} W$）：带纯 $\mathrm{d} s$ 的二重积分为 $O(h^2)$，混合与三重 It\^o 积分期望均为零且二阶矩为 $O(h^3)$，由此证得 (7.11)。
+利用 It\^o 等距性，逐项核对 $R_{\mathrm{loc}}$ 中全部剩余多重积分（含 $\int\int\mathrm{d} s\,\mathrm{d} s$、$\int\int\mathrm{d} s\,\mathrm{d} W_s$、$\int\int\mathrm{d} W_s\,\mathrm{d} s$ 与三重 $\int\int\int\mathrm{d} W\mathrm{d} W\mathrm{d} W$）：带纯 $\mathrm{d} s$ 的二重积分为 $O(h^2)$，混合与三重 It\^o 积分期望均为零且二阶矩为 $O(h^3)$，由此证得 (7.13)。
 
 (2)–(3) 记单步局部截断误差为 $\xi_n$。由离散 Gronwall 不等式（结合全局 Lipschitz 条件）：若局部均值误差 $|\mathbb{E}[\xi_n\mid\mathcal{F}_{t_n}]|=O(h^{p_1})$ 且局部均方误差 $\mathbb{E}[\xi_n^2\mid\mathcal{F}_{t_n}]=O(h^{2p_2})$，则 $N=T/h$ 步鞅项按平方和累加贡献 $N\cdot O(h^{2p_2}) = O(h^{2p_2-1})$，漂移偏差按线性累加贡献 $(N\cdot O(h^{p_1}))^2 = O(h^{2p_1-2})$，从而全局均方根强误差为 $O(h^{\min(p_1-1,\, p_2-1/2)})$。对 EM，丢弃的 Milstein 项满足 $\mathbb{E}[(\Delta W)^2-h]=0$ 与 $\mathbb{E}[((\Delta W)^2-h)^2]=3h^2-2h^2+h^2=2h^2$，故 $p_1=2,\ p_2=1$，强阶为 $\min(1,\frac{1}{2})=\frac{1}{2}$；而在弱误差（Kolmogorov 后向 PDE 展开）中，所有局部条件一阶矩误差为 $O(h^2)$，叠加 $N=T/h$ 步即得弱 $1$ 阶 $O(h)$。对 Milstein，保留二重积分后 $p_1=2,\ p_2=\frac{3}{2}$，故强阶跃升至 $\min(1,1)=1$。
 
@@ -381,14 +471,14 @@ $$
 
 正如刚性 ODE 需考察绝对稳定域，含乘性噪声的 SDE 必须考察离散二阶矩是否保持衰减。
 
-> [!IMPORTANT] 命题 7.15（线性乘性 SDE 的均方稳定性）
+> [!IMPORTANT] 命题 7.17（线性乘性 SDE 的均方稳定性）
 > 考虑实常数线性测试 SDE $\mathrm{d} X_t = \lambda X_t\,\mathrm{d} t + \mu X_t\,\mathrm{d} W_t$（$X_0=1,\ \lambda,\mu\in{\mathbb{R}}$）。
 >
 > 1. 精确解二阶矩满足 $\mathbb{E}[X_t^2] = e^{(2\lambda+\mu^2)t}$，故连续系统均方渐近稳定当且仅当 $2\lambda + \mu^2 < 0$；
 > 2. Euler–Maruyama 格式的二阶矩满足 $\mathbb{E}[\widehat{X}_{n+1}^2] = \bigl((1+\lambda h)^2 + \mu^2 h\bigr)\mathbb{E}[\widehat{X}_n^2]$，其在 $2\lambda+\mu^2<0$ 下均方渐近稳定当且仅当步长满足
 >
 > $$
-> 0 < h < \frac{-(2\lambda + \mu^2)}{\lambda^2}. \tag{7.12}
+> 0 < h < \frac{-(2\lambda + \mu^2)}{\lambda^2}. \tag{7.14}
 > $$
 
 **证明.** (1) 对 $f(x)=x^2$ 应用 It\^o 公式得 $\mathrm{d}(X_t^2) = (2\lambda+\mu^2)X_t^2\,\mathrm{d} t + 2\mu X_t^2\,\mathrm{d} W_t$。取期望消去鞅项得 $\frac{\mathrm{d}}{\mathrm{d} t}\mathbb{E}[X_t^2] = (2\lambda+\mu^2)\mathbb{E}[X_t^2]$，解出 $\mathbb{E}[X_t^2]=e^{(2\lambda+\mu^2)t}$。
@@ -401,9 +491,20 @@ $$
   = \bigl((1+\lambda h)^2 + \mu^2 h\bigr)\,\mathbb{E}[\widehat{X}_n^2].
 $$
 
-要求放大因子严格小于 $1$：$(1+\lambda h)^2 + \mu^2 h < 1 \iff h(\lambda^2 h + 2\lambda + \mu^2) < 0$。当 $2\lambda+\mu^2<0$（必然 $\lambda<0$）且 $h>0$ 时，该不等式等价于 (7.12)。 $\blacksquare$
+要求放大因子严格小于 $1$：$(1+\lambda h)^2 + \mu^2 h < 1 \iff h(\lambda^2 h + 2\lambda + \mu^2) < 0$。当 $2\lambda+\mu^2<0$（必然 $\lambda<0$）且 $h>0$ 时，该不等式等价于 (7.14)。 $\blacksquare$
 
 可见乘性噪声 $\mu^2$ 直接压缩了原本属于确定性漂移的稳定步长上限 $2/|\lambda|$。
+
+> **注 7.18（多维 Stratonovich SDE 与 Lévy 面积障碍）**：
+考虑由 $m$ 维独立布朗运动 $W=(W^{(1)},\dots,W^{(m)})^T$ 驱动的 $d$ 维 It\^o SDE：$\mathrm{d} X_t = a(X_t)\,\mathrm{d} t + \sum_{r=1}^m b_r(X_t)\,\mathrm{d} W_t^{(r)}$。取中点 Riemann 和得到的 **Stratonovich 随机微分方程**写作 $\mathrm{d} X_t = \tilde{a}(X_t)\,\mathrm{d} t + \sum_{r=1}^m b_r(X_t)\circ\mathrm{d} W_t^{(r)}$，其与 It\^o 形式的等价漂移修正为 $\tilde{a}_i = a_i - \frac{1}{2}\sum_{r=1}^m\sum_{k=1}^d b_{k,r}\frac{\partial b_{i,r}}{\partial x_k}$。Stratonovich 微积分服从经典链式法则，因而在李群、球面与随机哈密顿系统等流形约束保结构积分（如随机中点法）中处于核心地位。
+
+然而在多维强 $1$ 阶 Milstein 展开中，会出现非对角二重随机积分 $I_{r,s} \coloneqq \int_t^{t+h}(W_u^{(r)}-W_t^{(r)})\,\mathrm{d} W_u^{(s)}$（$r\neq s$），其可分解为对称部分与反对称的 **Lévy 面积**（Lévy area）$A_{r,s} \coloneqq \frac{1}{2}(I_{r,s}-I_{s,r})$：
+
+$$
+I_{r,s} = \frac{1}{2}\Delta W^{(r)}\Delta W^{(s)} + A_{r,s} \qquad (r\neq s).
+$$
+
+当且仅当扩散向量场满足**交换噪声条件**（commutativity condition）$[b_r, b_s] \coloneqq (Db_s)b_r - (Db_r)b_s \equiv 0$ 时，Lévy 面积项彼此抵消，仅用高斯增量 $\Delta W$ 即可达强 $1$ 阶；对一般非交换多维噪声，为达到强 $1$ 阶必须显式模拟条件于 $\Delta W$ 的 Lévy 面积（如借助布朗桥 Fourier 级数截断），这是多维强收敛 SDE 数值分析中的本质复杂度障碍。
 
 > [!WARNING] 强误差的同路径耦合与弱误差的退化测试函数
 > 实测数值 SDE 收敛阶极易踩入两个隐蔽误区：
@@ -558,20 +659,20 @@ GBM N=256: EMs=6.57e-02 Mils=5.65e-03 EMw=1.04e-03
 Slopes: EMs=0.50 Mils=0.99 EMw=0.92
 ```
 
-实验结果从三个维度印证了本章理论：(1) 在刚性问题 $z=-50$ 下，显式 Euler $10$ 步发散至 $7.98\times 10^{16}$，仅 A-稳定而非 L-稳定的隐式中点法仍残留 $0.202$ 的大幅交替振荡，而 L-稳定的隐式 Euler 与两级 Radau IIA 分别以 $1.39\times 10^{-5}$ 与 $2.06\times 10^{-7}$ 的误差追踪慢流形；(2) 开普勒千圈仿真中，RK4 能量与角动量同步单调漂移至 $8.04\times 10^{-4}$（$\mathrm{maxE}=\mathrm{endE}$），而二阶辛 Verlet 仅凭四分之一引力求值量，将全程最大能量误差控制在 $1.14\times 10^{-5}$（末端为 $3.56\times 10^{-6}$）并将角动量守恒误差保持在机器精度 $1.8\times 10^{-15}$；(3) 几何布朗运动的同路径回归给出 EM 强收敛斜率 $0.50$、Milstein 强收敛斜率 $0.99$ 与 EM 弱收敛斜率 $0.92$，定量验证定理 7.14。
+实验结果从三个维度印证了本章理论：(1) 在刚性问题 $z=-50$ 下，显式 Euler $10$ 步发散至 $7.98\times 10^{16}$，仅 A-稳定而非 L-稳定的隐式中点法仍残留 $0.202$ 的大幅交替振荡，而 L-稳定的隐式 Euler 与两级 Radau IIA 分别以 $1.39\times 10^{-5}$ 与 $2.06\times 10^{-7}$ 的误差追踪慢流形；(2) 开普勒千圈仿真中，RK4 能量与角动量同步单调漂移至 $8.04\times 10^{-4}$（$\mathrm{maxE}=\mathrm{endE}$），而二阶辛 Verlet 仅凭四分之一引力求值量，将全程最大能量误差控制在 $1.14\times 10^{-5}$（末端为 $3.56\times 10^{-6}$）并将角动量守恒误差保持在机器精度 $1.8\times 10^{-15}$；(3) 几何布朗运动的同路径回归给出 EM 强收敛斜率 $0.50$、Milstein 强收敛斜率 $0.99$ 与 EM 弱收敛斜率 $0.92$，定量验证定理 7.16。
 
 > [!NOTE] 多维视角与跨卷贯通：结构保持、随机采样与最优控制
 > 时间离散格式的选择反映出动力系统的几何与概率结构，并直接支撑本卷后续的核心算法：
 >
-> 1. **微分几何与随机分析接口**：保辛条件 (7.4) 正是卷四·第 8 章辛流形上拉回保 $2$-形式 $\Phi_h^*\omega = \omega$ 的坐标表达；而引理 7.13 的 It\^o 二重积分直接脱胎于卷二·第 21 章布朗运动二次变差理论。
+> 1. **微分几何与随机分析接口**：保辛条件 (7.6) 正是卷四·第 8 章辛流形上拉回保 $2$-形式 $\Phi_h^*\omega = \omega$ 的坐标表达；而引理 7.15 的 It\^o 二重积分直接脱胎于卷二·第 21 章布朗运动二次变差理论。
 > 2. **与偏微分方程接口**：第 8 章在将抛物型热扩散或对流扩散 PDE 半离散为高维刚性常微分方程组（线方法）时，A/L-稳定性直接决定隐式时间推进（如 Crank–Nicolson vs BDF/Radau）是否抑制高频空间振荡。
-> 3. **与 MCMC 采样及扩散生成模型接口**：第 16 章的哈密顿蒙特卡洛（HMC）核心推进步骤正是定理 7.9 的蛙跳 Verlet 辛积分器（利用保体积与时间可逆性保证 Metropolis 接受率无 Jacobian 畸变且长期高接受率）；而无调整 Langevin 采样（LMC）与第 17 章得分扩散生成模型，本质上就是对 Langevin/逆时 SDE 执行 Euler–Maruyama 及其高阶指数/预测-校正离散。
+> 3. **与 MCMC 采样及扩散生成模型接口**：第 16 章的哈密顿蒙特卡洛（HMC）核心推进步骤正是定理 7.11 的蛙跳 Verlet 辛积分器（利用保体积与时间可逆性保证 Metropolis 接受率无 Jacobian 畸变且长期高接受率）；而无调整 Langevin 采样（LMC）与第 17 章得分扩散生成模型，本质上就是对 Langevin/逆时 SDE 执行 Euler–Maruyama 及其高阶指数/预测-校正离散。
 
 ## 本章习题
 
 1. **7.1** **[基础]**  求显式 Euler 法求解刚性测试方程 $y'=-1000y$ 时使数值解严格衰减的步长范围；再分别计算显式 Euler、隐式 Euler、隐式中点法与两级 Radau IIA 在 $z=-50$ 处的稳定函数值 $R(-50)$，定量解释例 7.7 的行为差异。
 2. **7.2** **[基础]**  验证梯形法 $y_{n+1}=y_n+\frac{h}{2}(f(t_n,y_n)+f(t_{n+1},y_{n+1}))$ 的稳定函数为 $R(z)=\frac{1+z/2}{1-z/2}$，直接证明其绝对稳定域恰好为整个闭左半平面 $\mathcal{S}={\mathbb{C}}^-$，且在虚轴上严格满足 $|R(i\omega)|=1$（无人工耗散）。
-3. **7.3** **[进阶]**  考察单位谐振子 $q'=p,\ p'=-q$ 在稳定性临界步长 $h=2$ 处采用速度 Verlet 格式 (7.5) 的演化。写出单步 $2\times 2$ 转移矩阵及其 Jordan 标准型，推导第 $n$ 步的精确闭式解 $q_n=(-1)^n(q_0-2n p_0)$，并判断当 $p_0\neq 0$ 时解是否有界。
+3. **7.3** **[进阶]**  考察单位谐振子 $q'=p,\ p'=-q$ 在稳定性临界步长 $h=2$ 处采用速度 Verlet 格式 (7.7) 的演化。写出单步 $2\times 2$ 转移矩阵及其 Jordan 标准型，推导第 $n$ 步的精确闭式解 $q_n=(-1)^n(q_0-2n p_0)$，并判断当 $p_0\neq 0$ 时解是否有界。
 4. **7.4** **[进阶]**  对线性乘性 SDE $\mathrm{d} X_t = -2X_t\,\mathrm{d} t + X_t\,\mathrm{d} W_t$（$X_0=1$），求精确二阶矩 $\mathbb{E}[X_t^2]$ 的衰减率与 Euler–Maruyama 格式的均方稳定步长范围 $(0, h_{\max})$；与无噪声确定性方程 $y'=-2y$ 的显式 Euler 稳定上限 $h<1$ 对照，说明乘性噪声对稳定域的压缩效应。
-5. **7.5** **[挑战]**  设 $\Delta W\sim\mathcal{N}(0,h)$，定义 Milstein 修正量 $I_{1,1}\coloneqq\frac{1}{2}((\Delta W)^2-h)$。(1) 精确计算 $\mathbb{E}[I_{1,1}]$ 与 $\mathbb{E}[I_{1,1}^2]$；(2) 对几何布朗运动 $\mathrm{d} X_t = X_t\,\mathrm{d} W_t$（$X_0=1,\ T=1,\ h=1/N$），仿照定理 7.14 的证明，推导 Milstein 格式的精确闭式均方强误差 $\mathbb{E}[(X_1-\widehat{X}_N^{\mathrm{Mil}})^2] = e - (1+h+\frac{1}{2}h^2)^N$，并由此求得渐近强误差首项 $\sqrt{e/6}\,h$。
+5. **7.5** **[挑战]**  设 $\Delta W\sim\mathcal{N}(0,h)$，定义 Milstein 修正量 $I_{1,1}\coloneqq\frac{1}{2}((\Delta W)^2-h)$。(1) 精确计算 $\mathbb{E}[I_{1,1}]$ 与 $\mathbb{E}[I_{1,1}^2]$；(2) 对几何布朗运动 $\mathrm{d} X_t = X_t\,\mathrm{d} W_t$（$X_0=1,\ T=1,\ h=1/N$），仿照定理 7.16 的证明，推导 Milstein 格式的精确闭式均方强误差 $\mathbb{E}[(X_1-\widehat{X}_N^{\mathrm{Mil}})^2] = e - (1+h+\frac{1}{2}h^2)^N$，并由此求得渐近强误差首项 $\sqrt{e/6}\,h$。
 6. **7.6** **[编程]**  编写自包含 Python 程序（固定随机种子）：(1) 用隐式 Euler 法求解指标 $1$ 半显式 DAE $y'=-z,\ z=y^2$（相容初值 $y_0=1, z_0=1$，精确解 $y(t)=\frac{1}{1+t}$），采用避免相消的求根分支 $y_+ = \frac{2y}{1+\sqrt{1+4hy}}$ 在 $h\in\{0.1, 0.05, 0.025\}$ 上验证 $O(h)$ 收敛阶与代数约束精确满足；(2) 对习题 7.4 的 SDE $\mathrm{d} X_t = -2X_t\,\mathrm{d} t + X_t\,\mathrm{d} W_t$ 在 $h=0.5$（稳定区内）与 $h=0.85$（越过均方边界 $0.75$）分别模拟 $40000$ 条路径推进 $8$ 步，将经验二阶矩与理论公式 $((1-2h)^2+h)^8$ 对照验证。

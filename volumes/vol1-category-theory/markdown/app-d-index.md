@@ -3,15 +3,21 @@
 ## 0–9 & 符号
 
 - **2-category** — 2-范畴
+- **2-limit (comma, inserter, equifier)** — 2-极限（逗号、插入子、等化 2-子）
+- **2-monad and pseudoalgebra** — 2-单子与伪代数严格化
 - **$(\infty,1)$-category / quasi-category** — $(\infty,1)$-范畴 / 拟范畴
 - **$\infty$-cosmos** — $\infty$-宇宙
+- **$\infty$-operad / symmetric monoidal $\infty$-category** — $\infty$-算畴与对称幺半 $\infty$-范畴
+- **$\infty$-topos and $\infty$-sheaf (hyperdescent)** — $\infty$-Topos 与 $\infty$-层（超下降）
+- **$*$-autonomous category / Chu construction** — $*$-自治范畴与 Chu 构造
 
 ## A
 
 - **Abelian category** — 阿贝尔范畴
+- **Ad\'amek's initial algebra theorem** — Ad\'amek 始代数定理
 - **additive category** — 加性范畴
 - **additive functor** — 加性函子
-- **Adjoint Functor Theorem (GAFT/SAFT)** — 伴随函子存在定理
+- **Adjoint Functor Theorem (GAFT)** — 一般伴随函子定理（GAFT）
 - **adjoint triple** — 伴随三元组
 - **adjunction / adjoint functors** — 伴随 / 伴随函子
 - **algebraic data type (ADT)** — 代数数据类型
@@ -22,16 +28,20 @@
 
 ## B
 
+- **Baer's criterion** — Baer 判准
 - **balanced category** — 平衡范畴
 - **Barr-exact category** — Barr-正合范畴
 - **Beck–Chevalley condition** — Beck–Chevalley 条件
 - **Beck distributive law** — Beck 分配律
 - **Beck's monadicity theorem** — Beck 单子性定理
+- **bialgebra / Hopf algebra** — 双代数与 Hopf 代数
 - **bicategory (weak 2-category)** — 双范畴（弱 2-范畴）
 - **bifunctor** — 双函子
 - **biproduct** — 双积
+- **Bousfield localization** — Bousfield 局部化
 - **braided monoidal category** — 辫幺半范畴
 - **Brouwer fixed-point theorem** — Brouwer 不动点定理
+- **Brown representability theorem** — Brown 可表性定理
 
 ## C
 
@@ -50,6 +60,7 @@
 - **classifying topos** — 分类 Topos
 - **closed monoidal category** — 闭幺半范畴
 - **coalgebra ($F$-coalgebra)** — $F$-余代数
+- **Cobordism Hypothesis ($(\infty, n)$-category)** — 配边假设与 $(\infty, n)$-范畴
 - **cocone** — 余锥
 - **codensity monad** — 余稠密单子
 - **coend** — 余端
@@ -63,6 +74,7 @@
 - **comonad** — 余单子
 - **compact closed / rigid category** — 紧闭 / 刚性范畴
 - **companion / conjoint / virtual equipment** — 伴侣、共轭与虚拟装备
+- **Comparison / Horseshoe Lemma** — 比较引理与马蹄引理
 - **complete / cocomplete category** — 完备 / 余完备范畴
 - **composition** — 复合
 - **cone** — 锥
@@ -71,6 +83,7 @@
 - **coproduct** — 余积
 - **counit of adjunction** — 余单位
 - **Coyoneda lemma / fusion** — 余米田引理
+- **Crude Monadicity Theorem** — 粗单子性定理
 - **Curry–Howard–Lambek correspondence** — Curry–Howard–Lambek 对应
 - **currying / exponential transpose** — 柯里化
 
@@ -78,11 +91,17 @@
 
 - **dagger symmetric monoidal category** — 匕首对称幺半范畴
 - **Day convolution** — Day 卷积
+- **Deligne completeness / Barr's theorem** — Deligne 完备性定理与 Barr 定理
 - **derived category** — 导出范畴
 - **derived functor (Ext, Tor)** — 导出函子
+- **descent data / effective descent** — 下降数据与有效下降
+- **dg-category / $A_\infty$-category** — dg-范畴与 $A_\infty$-范畴
+- **Diaconescu's theorem** — Diaconescu 定理
 - **diagram** — 图（函子）
 - **dinatural transformation** — 双自然变换
+- **Dold–Kan correspondence** — Dold–Kan 对应
 - **double category** — 二重范畴
+- **Drinfeld center** — Drinfeld 中心
 - **duality principle** — 对偶原理
 
 ## E
@@ -116,12 +135,17 @@
 - **Fubini theorem (ends/coends)** — Fubini 定理
 - **functor** — 函子
 - **functor category** — 函子范畴
+- **Fundamental Theorem of Topos Theory** — Topos 理论基本定理
+- **fusion / modular tensor category (MTC)** — 融合范畴与模张量范畴
 
 ## G
 
+- **Gabriel–Popescu theorem** — Gabriel–Popescu 定理
+- **Galois category (Grothendieck)** — Grothendieck 伽罗瓦范畴
 - **Galois connection** — Galois 连接
 - **geometric morphism** — 几何态射
 - **Giraud's theorem** — Giraud 定理
+- **Grothendieck abelian category (AB5)** — Grothendieck 阿贝尔范畴（AB5）
 - **Grothendieck construction** — Grothendieck 构造
 - **Grothendieck fibration** — Grothendieck 纤维化
 - **Grothendieck topos** — Grothendieck Topos
@@ -133,6 +157,7 @@
 - **Heyting algebra** — Heyting 代数
 - **Hom-functor** — Hom-函子
 - **homology** — 同调
+- **homotopy levels ($h$-levels) and $n$-truncation** — 同伦层级（$h$-levels）与 $n$-截断
 - **homotopy limit / colimit** — 同伦极限 / 余极限
 - **Homotopy Type Theory / Univalence Axiom** — 同伦类型论与单价公理
 - **horizontal composition** — 水平复合
@@ -152,6 +177,7 @@
 
 - **Kan complex ($\infty$-groupoid)** — Kan 复形（$\infty$-群胚）
 - **Kan extension (left / right)** — Kan 扩张（左 / 右）
+- **Ken Brown's lemma** — Ken Brown 引理
 - **kernel** — 核
 - **Kleisli category** — Kleisli 范畴
 - **Koszul sign rule / super-interchange** — Koszul 符号律与超互换律
@@ -163,6 +189,7 @@
 - **Lawvere metric space** — Lawvere 度量空间
 - **Lawvere's fixed-point theorem** — Lawvere 不动点定理
 - **Lawvere theory** — Lawvere 理论
+- **Lawvere–Tierney topology ($j$-sheaf)** — Lawvere–Tierney 拓扑与 $j$-层
 - **lax / strong monoidal functor** — Lax / 强幺半函子
 - **lens / profunctor optics** — 透镜 / 光学组件
 - **limit** — 极限
@@ -174,12 +201,15 @@
 
 ## M
 
+- **Markov category (categorical probability)** — Markov 范畴（范畴概率论）
 - **mate correspondence** — 配偶对应（Mates）
 - **monad (triple)** — 单子
 - **monad transformer** — 单子变换器
+- **monadic descent (B\'enabou–Roubaud)** — 单子下降定理（B\'enabou–Roubaud）
 - **monoid as one-object category** — 单对象范畴（幺半群）
 - **monoidal category** — 幺半范畴
 - **monomorphism (mono)** — 单态射
+- **Morita equivalence / Eilenberg–Watts** — Morita 等价与 Eilenberg–Watts 定理
 - **multicategory / operad** — 多范畴 / 算畴（Operad）
 
 ## N
@@ -191,16 +221,20 @@
 
 ## O
 
+- **object classifier (univalent)** — 单价对象分类子
 - **opposite category** — 对偶范畴
 - **orthogonal factorization system (OFS)** — 正交分解系统
 
 ## P
 
 - **parametricity / free theorem** — 参数多态 / 免费定理
+- **Par\'e's monadicity theorem** — Par\'e 单子性定理
+- **pivotal / spherical / ribbon category** — 枢轴 / 球面 / 带状范畴
 - **pointwise Kan extension** — 逐点 Kan 扩张
 - **polynomial functor ($\mathbf{Poly}$)** — 多项式函子（$\mathbf{Poly}$）
 - **preadditive category** — 预加性范畴
 - **preorder as thin category** — 预序（瘦范畴）
+- **presentable $\infty$-category ($\mathcal{P}\mathrm{r}^L$)** — 可表示 $\infty$-范畴
 - **presheaf** — 预层
 - **product** — 积
 - **profunctor** — 副函子
@@ -213,6 +247,7 @@
 - **quantale** — Quantale（量子格）
 - **quantifiers as adjoints** — 量词作为伴随
 - **Quillen adjunction / equivalence** — Quillen 伴随 / 等价
+- **Quillen exact category** — Quillen 正合范畴
 - **Quillen model category** — Quillen 模型范畴
 
 ## R
@@ -225,6 +260,7 @@
 ## S
 
 - **sheaf** — 层
+- **sheafification (plus construction)** — 两步层化函子（加构造）
 - **sieve** — 筛
 - **simplicial set / nerve** — 单纯集与神经
 - **simply typed $\lambda$-calculus (STLC)** — 简单类型 $\lambda$ 演算
@@ -232,18 +268,24 @@
 - **sketch (FP / FL sketch)** — 草图（有限积 / 有限极限）
 - **slice category** — 切片范畴
 - **Snake Lemma** — 蛇引理
+- **Special Adjoint Functor Theorem (SAFT)** — 特殊伴随函子定理（SAFT）
 - **split mono / split epi** — 分裂单态射 / 分裂满态射
 - **stable $\infty$-category** — 稳定 $\infty$-范畴
+- **stack / prestack** — 叠与预叠（Stacks）
 - **straightening / unstraightening** — 拉直 / 反拉直定理
 - **string diagram** — 弦图
+- **strong / commutative monad** — 强单子与交换单子
 - **subobject classifier** — 子对象分类子
 - **supercategory ($\mathbf{SVect}$-enriched)** — 超范畴（$\mathbf{SVect}$-丰富）
 - **supertrace / superdimension** — 超迹 / 超维数
 
 ## T
 
+- **$t$-structure and heart** — $t$-结构与阿贝尔心
 - **Tambara module** — Tambara 模
+- **Tannaka–Krein reconstruction theorem** — Tannaka–Krein 余端重构定理
 - **terminal object** — 终对象
+- **traced monoidal category ($\mathrm{Int}$-construction)** — 带迹幺半范畴与 $\mathrm{Int}$-构造
 - **Traversable functor** — 可遍历函子（Traversable）
 - **triangle identities** — 三角恒等式
 - **triangulated category** — 三角范畴
@@ -254,6 +296,10 @@
 - **universal element** — 泛元素
 - **universal property** — 泛性质
 
+## V
+
+- **Verdier quotient** — Verdier 商范畴
+
 ## W
 
 - **weak factorization system (WFS)** — 弱分解系统
@@ -262,6 +308,7 @@
 ## Y
 
 - **Yoneda embedding** — 米田嵌入
+- **Yoneda $\operatorname{Ext}^1$ and Baer sum** — Yoneda 扩张群与 Baer 和
 - **Yoneda lemma** — 米田引理
 
 ## Z

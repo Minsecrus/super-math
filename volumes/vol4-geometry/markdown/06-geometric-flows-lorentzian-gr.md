@@ -145,7 +145,7 @@ $$
 \partial_t \operatorname{Scal} = 2 R^{ij} R_{ij} + \operatorname{div}(\operatorname{div}(-2\operatorname{Ric})) - \Delta(\operatorname{tr}_g(-2\operatorname{Ric})).
 $$
 
-由缩并第二 Bianchi 恒等式（详见定理 6.10）知 $\operatorname{div}(\operatorname{Ric}) = \frac{1}{2}\mathrm{d}\operatorname{Scal}$，故 $\operatorname{div}(\operatorname{div}(-2\operatorname{Ric})) = -\Delta\operatorname{Scal}$；又 $\operatorname{tr}_g(-2\operatorname{Ric}) = -2\operatorname{Scal}$，从而
+由缩并第二 Bianchi 恒等式（详见定理 6.15）知 $\operatorname{div}(\operatorname{Ric}) = \frac{1}{2}\mathrm{d}\operatorname{Scal}$，故 $\operatorname{div}(\operatorname{div}(-2\operatorname{Ric})) = -\Delta\operatorname{Scal}$；又 $\operatorname{tr}_g(-2\operatorname{Ric}) = -2\operatorname{Scal}$，从而
 
 $$
 \partial_t \operatorname{Scal} = 2|\operatorname{Ric}|^2 - \Delta\operatorname{Scal} + 2\Delta\operatorname{Scal} = \Delta\operatorname{Scal} + 2|\operatorname{Ric}|^2.
@@ -206,18 +206,56 @@ $$
 
 其零点恰好刻画了自相似收缩子。
 
+### 6.1.4 Yamabe 问题与 Brendle–Schoen 微分球面定理
+
+在二维曲面上，归一化 Ricci 流把任意度规在共形类内演变为常 Gauss 曲率度规。当维数 $n \ge 3$ 时，这一几何均匀化问题自然分化为两条深刻主线：固定共形类寻找常标量曲率度规的**Yamabe 问题**，以及高维正曲率夹紧流形沿 Ricci 流演变为圆球面的**微分球面定理**。
+
+> [!IMPORTANT] 定理 6.7（Yamabe 问题与 Yamabe–Trudinger–Aubin–Schoen 解决）
+> 设 $(M^n, g)$（$n \ge 3$）为闭连通 Riemann 流形。作共形变换 $\tilde g = u^{\frac{4}{n-2}} g$（$u \in C^\infty(M),\, u > 0$），则新度规的标量曲率为常数 $\lambda \in {\mathbb{R}}$ 当且仅当 $u$ 满足临界半线性椭圆方程（**Yamabe 方程**）：
+>
+> $$
+> L_g u \coloneqq -\frac{4(n - 1)}{n - 2}\Delta_g u + \operatorname{Scal}_g\, u = \lambda\, u^{\frac{n+2}{n-2}}, \tag{6.11}
+> $$
+>
+> 其中 $L_g$ 称为**共形 Laplace 算子**。定义**Yamabe 泛函**与共形不变量**Yamabe 常数**（记临界 Sobolev 指数 $p^* \coloneqq \frac{2n}{n-2}$）：
+>
+> $$
+> \begin{aligned}
+> Q(u) &\coloneqq \frac{\displaystyle\int_M \Bigl(\frac{4(n-1)}{n-2}|\nabla_g u|^2 + \operatorname{Scal}_g\, u^2\Bigr)\,\mathrm{d} V_g}{\Bigl(\displaystyle\int_M |u|^{p^*}\,\mathrm{d} V_g\Bigr)^{2/p^*}}, \\
+>   Y(M, [g]) &\coloneqq \inf_{u \in C^\infty(M)\setminus\{0\}} Q(u).
+> \end{aligned}
+> $$
+>
+> 则任意闭流形 $(M^n, g)$（$n \ge 3$）的共形类 $[g]$ 中总存在光滑度规 $\tilde g \in [g]$ 达到下确界 $Y(M, [g])$，因而具有常标量曲率。
+
+方程 (6.11) 的核心分析困难在于指数 $p^* = \frac{2n}{n-2}$ 恰为 Sobolev 嵌入 $H^1(M) \hookrightarrow L^{p^*}(M)$ 丧失紧性的临界值（能量可能集中为球面“气泡”）。该问题的完整解决历经四个阶段：(1) Trudinger 证明了 $Y(M,[g]) \le 0$ 情形并确立一般紧性判据——只要严格不等式 $Y(M,[g]) < Y(S^n, [g_{\mathrm{round}}])$ 成立，极小化列便不发生冒泡从而存在光滑解；(2) Aubin 在 $n \ge 6$ 且 $(M, g)$ 非局部共形平坦时，利用第 4.2 节 Weyl 张量 $|W|^2 > 0$ 构造局部集中测试函数证得 $Y(M,[g]) < Y(S^n)$；(3) Schoen 在剩余情形（$n = 3, 4, 5$ 或局部共形平坦而非共形球面）利用 $L_g$ 的 Green 函数将流形共形展开为渐近平坦空间，并借助广义相对论的**正质量定理**（ADM 质量严格为正）最终证明严格不等式 $Y(M,[g]) < Y(S^n)$。此外，在共形类内演化的**Yamabe 流** $\partial_t g = (\bar{\operatorname{Scal}} - \operatorname{Scal})g$ 亦提供了求解式 (6.11) 的抛物演化路径。
+
+另一方面，Ricci 流在维数 $n \ge 4$ 同样取得了突破经典拓扑比较方法的微分刚性成果。
+
+> [!IMPORTANT] 定理 6.8（Brendle–Schoen $1/4$-夹紧微分球面定理）
+> 设 $(M^n, g)$（$n \ge 4$）为闭连通 Riemann 流形，且在每一点 $p \in M$ 处满足**严格逐点 $1/4$-夹紧条件**：对 $T_p M$ 中任意两个二维切平面 $\pi_1, \pi_2$，均有
+>
+> $$
+> 0 < \frac{1}{4} K_p(\pi_2) < K_p(\pi_1)
+> $$
+>
+> （即在每点处极小与极大截面曲率之比严格大于 $1/4$）。
+> 则归一化 Ricci 流从 $g$ 出发对所有时间 $t \ge 0$ 存在，并光滑指数收敛于常正截面曲率度规。特别地，$M$ **微分同胚**于球面空间形式 $S^n/\Gamma$；若 $M$ 单连通，则 $M$ 微分同胚于标准球面 $S^n$。
+
+经典的 Berger–Klingenberg 球面定理仅在整体 $1/4$-夹紧条件下通过比较几何证得 $M$ 与 $S^n$ *同胚*，无法排除 Milnor 怪球等异种光滑结构。Brendle 与 Schoen 证明：严格逐点 $1/4$-夹紧蕴含乘积 $M \times {\mathbb{R}}^2$ 具有**正迷向曲率**（PIC2），且该代数曲率锥条件在 Hamilton 张量极值原理下沿 Ricci 流严格保持不变，迫使曲率夹紧比不断改善并最终流向常曲率圆球面，从而确立了微分同胚刚性。夹紧常数 $1/4$ 不可放宽：配备 Fubini–Study 度规的复射影空间 ${\mathbb{CP}}^m$（$m \ge 2$）截面曲率落于闭区间 $[1, 4]$，但与球面并不同胚。
+
 ## 6.2 伪 Riemann 流形与 Lorentz 因果结构
 
 从本节起转向不定号度规几何，建立相对论时空的数学基础。
 
 ### 6.2.1 伪 Riemann 度规、光锥与因果关系
 
-> [!NOTE] 定义 6.7（伪 Riemann 与 Lorentz 流形）
+> [!NOTE] 定义 6.9（伪 Riemann 与 Lorentz 流形）
 > 流形 $M^n$ 上的**伪 Riemann 度规**（pseudo-Riemannian metric）是处处光滑、对称且**非退化**的 $(0,2)$-张量场 $g$。在连通流形上，$g_p$ 的负特征值个数 $p$（**指标**）为常数，记号差为 $(p, q)$（$p + q = n$）。当号差为 $(1, n - 1)$，即局部标准正交基下度规矩阵为 $\eta = \operatorname{diag}(-1, +1, \dots, +1)$ 时，称 $(M^n, g)$ 为**Lorentz 流形**（Lorentzian manifold）；四维连通时间可定向 Lorentz 流形称为**时空**（spacetime）。
 
 由于 Koszul 公式的推导仅需度规对称且非退化（无须正定性），**Riemann 几何基本定理对任意伪 Riemann 流形原样成立**：存在唯一无挠且度规相容的 Levi-Civita 联络 $\nabla$；由此曲率张量 $R$、截面曲率（对非退化二维平面）、Ricci 张量 $\operatorname{Ric}$、标量曲率 $\operatorname{Scal}$ 以及测地线方程 $D_\lambda \dot\gamma = 0$ 与第二 Bianchi 恒等式均照常定义并成立。
 
-> [!NOTE] 定义 6.8（因果分类、时间定向与因果未来）
+> [!NOTE] 定义 6.10（因果分类、时间定向与因果未来）
 > 设 $(M^n, g)$ 为号差 $(-, +, \dots, +)$ 的 Lorentz 流形，$p \in M$。
 >
 > 1. 非零切向量 $v \in T_p M$ 按 $g_p(v, v)$ 的符号分为三类：
@@ -259,17 +297,17 @@ $$
 对未来定向类时向量 $u$，记其 Lorentz 模长 $|u|_L \coloneqq \sqrt{-g(u, u)} > 0$。与欧氏空间相反，Lorentz 几何服从**反向 Cauchy–Schwarz 不等式**（证明见习题 6.2）：对任意两个未来定向类时向量 $u, v \in T_p M$，
 
 $$
--g(u, v) \ge |u|_L |v|_L, \qquad |u + v|_L \ge |u|_L + |v|_L, \tag{6.11}
+-g(u, v) \ge |u|_L |v|_L, \qquad |u + v|_L \ge |u|_L + |v|_L, \tag{6.12}
 $$
 
 等号成立当且仅当 $u, v$ 正比例共线。这一符号翻转带来深刻的变分后果。
 
-> [!IMPORTANT] 定理 6.9（类时测地线局部极大化固有时）
+> [!IMPORTANT] 定理 6.11（类时测地线局部极大化固有时）
 > 在时间定向 Lorentz 流形 $(M, g)$ 的法凸邻域 $U$ 内，若 $q$ 可由 $U$ 内的未来定向类时曲线从 $p$ 到达，则连接 $p$ 到 $q$ 的唯一未来定向类时测地线 $\gamma_0 \subset U$ 严格**极大化**一切位于 $U$ 内连接 $p$ 到 $q$ 的未来定向类时曲线的固有时。
 
 **证明.** 在 $U$ 内取以 $p$ 为中心的法坐标，令径向未来定向类时测地线 $\gamma_0(t) = \exp_p(t v)$（$|v|_L = 1$，$t \in [0, T]$，$\gamma_0(T) = q$）。由 Lorentz 版 Gauss 引理（其证明仅依赖联络的无挠性与度规相容性，与第 5.2 节的 Gauss 引理完全相同），函数 $r(\exp_p(w)) \coloneqq \sqrt{-g_p(w, w)}$ 在 $I^+(p) \cap U$ 上光滑，且其梯度向量场 $N \coloneqq -\operatorname{grad} r$ 恰为沿径向测地线的单位未来定向切向量场，满足 $g(N, N) = -1$ 且 $g(\dot c, N) = -\mathrm{d} r(\dot c)$。
 
-任取 $U$ 内从 $p$ 到 $q$ 的分段光滑未来定向类时曲线 $c : [0, 1] \to U$。在每个光滑段上，因 $\dot c$ 与 $N$ 均未来定向类时，应用反向 Cauchy–Schwarz 不等式 (6.11)：
+任取 $U$ 内从 $p$ 到 $q$ 的分段光滑未来定向类时曲线 $c : [0, 1] \to U$。在每个光滑段上，因 $\dot c$ 与 $N$ 均未来定向类时，应用反向 Cauchy–Schwarz 不等式 (6.12)：
 
 $$
 \frac{\mathrm{d}}{\mathrm{d}\lambda} r(c(\lambda)) = -g(\dot c(\lambda), N) \ge |\dot c(\lambda)|_L \cdot |N|_L = |\dot c(\lambda)|_L.
@@ -289,7 +327,7 @@ $$
 \tau(c) = \int_0^T \sqrt{1 - |\dot{\mathbf{x}}(t)|^2}\,\mathrm{d} t < T,
 $$
 
-这正是**双生子佯谬**的严格几何本质：它并非逻辑悖论，而是 Lorentz 反向三角不等式 (6.11) 的直接体现。
+这正是**双生子佯谬**的严格几何本质：它并非逻辑悖论，而是 Lorentz 反向三角不等式 (6.12) 的直接体现。
 
 > [!WARNING] 易错警示：Riemann 几何直觉在 Lorentz 时空中的三处失效
 > 将第 5 章定理直接套用到 Lorentz 流形容易出错：
@@ -298,23 +336,86 @@ $$
 > 2. **Hopf–Rinow 定理失效**：Lorentz 度规不诱导流形上的度量空间结构，**紧致** Lorentz 流形未必测地完备。经典反例是**Clifton–Pohl 环面**：在 ${\mathbb{R}}^2 \setminus \{0\}$ 上赋予度规 $g = \frac{2\,\mathrm{d} u\,\mathrm{d} v}{u^2 + v^2}$ 并对缩放 $(u, v) \mapsto (2u, 2v)$ 取商，得紧致 Lorentz 环面 $T^2$，但沿 $v = 0$ 的类光测地线满足 $\ddot u - \frac{2}{u}\dot u^2 = 0$，解为 $u(\lambda) = -(c\lambda + d)^{-1}$，在有限仿射参数内爆破（见习题 6.5(b)）。
 > 3. **极值测地线未必存在**：即使在测地完备的 Lorentz 流形（如反 de Sitter 时空）中，因果相连的两点间也未必存在连接它们的测地线。
 
+### 6.2.3 全局双曲性、Raychaudhuri 方程与 Penrose–Hawking 奇点定理
+
+为了在广义相对论中既保证场方程初值问题（Cauchy 问题）良定，又恢复因果点对间极值测地线的存在性，需要引入 Lorentz 因果理论中最强的正则性条件——全局双曲性。
+
+> [!NOTE] 定义 6.12（Cauchy 超曲面与全局双曲时空）
+> 设 $(M^n, g)$ 为时间定向时空。
+>
+> 1. 称子集 $\Sigma \subset M$ 为**Cauchy 超曲面**（Cauchy hypersurface），若每条不可延拓的类时曲线都恰好与 $\Sigma$ 相交一次（且 $\Sigma$ 上任意两点间无类时曲线相连）。
+> 2. 称 $(M, g)$ 为**全局双曲时空**（globally hyperbolic spacetime），若它满足因果性（无闭合因果曲线）且对任意 $p, q \in M$，因果菱形 $J^+(p) \cap J^-(q)$ 均为紧集。
+
+**Geroch–Bernal–S\'anchez 分裂定理**表明：$(M, g)$ 全局双曲当且仅当它存在光滑类空 Cauchy 超曲面 $\Sigma$；此时时空整体等距分裂为 $M \cong {\mathbb{R}} \times \Sigma$，度规形如 $g = -\beta\,\mathrm{d} t^2 + g_t$（$\beta > 0$ 光滑，$g_t$ 为 $\Sigma$ 上的光滑 Riemann 度规族，每片 $\{t\}\times\Sigma$ 均为类空 Cauchy 超曲面）。全局双曲性恰是 Lorentz 版的 Hopf–Rinow 替代条件：对任意满足 $q \in J^+(p)$ 的两点，存在连接 $p$ 到 $q$ 的极值因果测地线（极大化固有时），且无焦点的局部极大化性质可延拓至整体因果边界。
+
+下面在四维时空中建立刻画引力汇聚效应的核心微分方程。设 $U$ 为单位未来定向类时测地线簇的切向量场（$g(U, U) = -1$，$\nabla_U U = 0$，仿射参数记为固有时 $\tau$）。记正交空间投影张量 $h_{\mu\nu} \coloneqq g_{\mu\nu} + U_\mu U_\nu$，将速度梯度张量 $B_{\mu\nu} \coloneqq \nabla_\nu U_\mu$（因 $U^\mu B_{\mu\nu} = U^\nu B_{\mu\nu} = 0$ 而纯空间）分解为三部分：
+
+$$
+B_{\mu\nu} = \frac{1}{3}\theta\, h_{\mu\nu} + \sigma_{\mu\nu} + \omega_{\mu\nu},
+$$
+
+其中**膨胀标量** $\theta \coloneqq \nabla_\mu U^\mu = h^{\mu\nu}B_{\mu\nu}$ 度量截面体积的相对变化率，无迹对称部分**剪切张量** $\sigma_{\mu\nu} \coloneqq B_{(\mu\nu)} - \frac{1}{3}\theta h_{\mu\nu}$ 度量形状畸变，反对称部分**涡旋张量** $\omega_{\mu\nu} \coloneqq B_{[\mu\nu]}$ 度量旋转（当 $U$ 正交于一族超曲面时，由 Frobenius 定理有 $\omega_{\mu\nu} \equiv 0$）。
+
+> [!IMPORTANT] 命题 6.13（Raychaudhuri 方程与聚焦定理）
+> 1. 在四维时空中，沿单位类时测地线簇 $U$，膨胀标量满足**Raychaudhuri 方程**：
+>
+> $$
+> \frac{\mathrm{d}\theta}{\mathrm{d}\tau}
+>     = -\frac{1}{3}\theta^2 - \sigma_{\mu\nu}\sigma^{\mu\nu}
+>       + \omega_{\mu\nu}\omega^{\mu\nu} - \operatorname{Ric}(U, U). \tag{6.13}
+> $$
+>
+>   类似地，对四维时空中超曲面正交（无涡旋）的类光测地线簇 $K$（仿射参数 $\lambda$，横向屏幕空间维数为 $2$），系数 $\frac{1}{3}$ 换为 $\frac{1}{2}$：
+>
+> $$
+> \frac{\mathrm{d}\theta}{\mathrm{d}\lambda}
+>     = -\frac{1}{2}\theta^2 - \hat\sigma_{AB}\hat\sigma^{AB} - \operatorname{Ric}(K, K). \tag{6.14}
+> $$
+> 2. **聚焦定理**：若无涡旋（$\omega = 0$）且满足汇聚条件 $\operatorname{Ric}(U, U) \ge 0$（类时情形，对应广义相对论强能量条件）或 $\operatorname{Ric}(K, K) \ge 0$（类光情形，对应类光能量条件），则一旦初值 $\theta(0) = \theta_0 < 0$，必在有限仿射参数 $\tau \le 3/|\theta_0|$（类光情形 $\lambda \le 2/|\theta_0|$）内出现 $\theta \to -\infty$（即测地线簇聚焦产生共轭点或焦点）。
+
+**证明.** (1) 利用曲率交换子 $(\nabla_\rho\nabla_\mu - \nabla_\mu\nabla_\rho)U^\mu = R^\mu{}_{\lambda\rho\mu} U^\lambda = -R_{\lambda\rho} U^\lambda$（见下节定理 6.15 证明中的缩并符号）及 $\nabla_U U = 0$，计算：
+
+$$
+\begin{aligned}
+\frac{\mathrm{d}\theta}{\mathrm{d}\tau}
+  &= U^\rho\nabla_\rho(\nabla_\mu U^\mu)
+   = U^\rho\nabla_\mu(\nabla_\rho U^\mu) - R_{\lambda\rho} U^\lambda U^\rho \\
+  &= \nabla_\mu(U^\rho\nabla_\rho U^\mu) - (\nabla_\mu U^\rho)(\nabla_\rho U^\mu) - \operatorname{Ric}(U, U) \\
+  &= -B^\rho{}_\mu B^\mu{}_\rho - \operatorname{Ric}(U, U).
+\end{aligned}
+$$
+
+代入分解 $B_{\mu\nu} = \frac{1}{3}\theta h_{\mu\nu} + \sigma_{\mu\nu} + \omega_{\mu\nu}$，因三项正交且 $\omega_{\mu\nu}\omega^{\nu\mu} = -\omega_{\mu\nu}\omega^{\mu\nu}$，得 $B^\rho{}_\mu B^\mu{}_\rho = \frac{1}{3}\theta^2 + \sigma_{\mu\nu}\sigma^{\mu\nu} - \omega_{\mu\nu}\omega^{\mu\nu}$，立得式 (6.13)。类光情形在二维商屏幕空间上同理。
+
+(2) 由 $\sigma_{\mu\nu}\sigma^{\mu\nu} \ge 0$、$\omega = 0$ 与 $\operatorname{Ric}(U, U) \ge 0$，式 (6.13) 化为 Riccati 不等式 $\frac{\mathrm{d}\theta}{\mathrm{d}\tau} \le -\frac{1}{3}\theta^2$，即 $\frac{\mathrm{d}}{\mathrm{d}\tau}(\theta^{-1}) \ge \frac{1}{3}$。积分得 $\theta(\tau)^{-1} \ge \theta_0^{-1} + \frac{1}{3}\tau$，因 $\theta_0^{-1} < 0$，右端至迟在 $\tau = 3/|\theta_0|$ 前穿越零点，迫使 $\theta(\tau) \to -\infty$。类光情形将 $3$ 换为 $2$ 即证。 $\blacksquare$
+
+结合全局双曲性与聚焦定理，Penrose 与 Hawking 证明了引力坍缩与膨胀宇宙中时空奇点（测地不完备性）的普遍必然性，无需任何球对称假设。
+
+> [!IMPORTANT] 定理 6.14（Penrose 与 Hawking 奇点定理）
+> 设 $(M^4, g)$ 为四维全局双曲时空。
+>
+> 1. **Penrose 黑洞奇点定理**：若 $M$ 包含一个非紧致 Cauchy 超曲面 $\Sigma$，满足类光汇聚条件 $\operatorname{Ric}(K, K) \ge 0$（对一切类光向量 $K$），且存在一个**闭陷俘曲面**（closed trapped surface，即紧致无边类空二维曲面 $S \subset M$，其未来定向外向与内向两族正交类光法测地线的初始膨胀率均严格为负：$\theta_+ < 0$ 且 $\theta_- < 0$），则 $(M, g)$ 必为**未来类光测地不完备**（存在在有限仿射参数内不可延拓的未来定向类光测地线）。
+> 2. **Hawking 宇宙学奇点定理**：若 $M$ 满足强能量条件 $\operatorname{Ric}(U, U) \ge 0$（对一切类时向量 $U$），且存在光滑类空 Cauchy 超曲面 $\Sigma$，其未来法向平均曲率（宇宙膨胀率）一致有正下界 $\theta \ge \theta_0 > 0$（等价于向过去方向一致汇聚 $\le -\theta_0$），则自 $\Sigma$ 出发的任意过去定向类时测地线的固有时长不超过 $3/\theta_0$，故 $(M, g)$ 必为**过去类时测地不完备**。
+
+Penrose 定理的证明综合了因果拓扑与聚焦分析：反设全部未来类光测地线完备。因 $S$ 紧且 $\theta_\pm < 0$，由命题 6.13(2) 知自 $S$ 出发的每条正交类光测地线均在一致有界仿射参数内遭遇焦点，而越过焦点后的曲线不再落于因果未来边界 $\partial J^+(S)$ 上（类似第 5.2 节测地线越过共轭点即丧失极值性），从而推出 $\partial J^+(S)$ 紧致；另一方面，$\partial J^+(S)$ 是无边非类时拓扑三维流形，沿全局类时向量场积分流将其连续单射投射到 Cauchy 超曲面 $\Sigma$ 中，由区域不变性像集既开又紧（从而闭），迫使像为整个 $\Sigma$，与 $\Sigma$ 非紧矛盾。Hawking 定理则类似地利用全局双曲性从极大化过去类时测地线与聚焦界 $3/\theta_0$ 直接导出矛盾。
+
 ## 6.3 Einstein 场方程、Schwarzschild 真空解与测地偏离
 
 本节从第二 Bianchi 恒等式导出 Einstein 场方程及其变分原理，在球对称真空假设下严格求解 Schwarzschild 度规并区分视界与真奇点，最后由测地偏离方程揭示潮汐力的曲率本质。
 
 ### 6.3.1 Einstein 张量、场方程与 Einstein–Hilbert 作用量
 
-> [!IMPORTANT] 定理 6.10（缩并第二 Bianchi 恒等式与 Einstein 张量守恒）
+> [!IMPORTANT] 定理 6.15（缩并第二 Bianchi 恒等式与 Einstein 张量守恒）
 > 在任意伪 Riemann 流形 $(M^n, g)$ 上，定义对称 $(0,2)$-张量——**Einstein 张量**：
 >
 > $$
-> G_{\mu\nu} \coloneqq R_{\mu\nu} - \frac{1}{2}\operatorname{Scal}\, g_{\mu\nu}. \tag{6.12}
+> G_{\mu\nu} \coloneqq R_{\mu\nu} - \frac{1}{2}\operatorname{Scal}\, g_{\mu\nu}. \tag{6.15}
 > $$
 >
 > 则 $G$ 自动满足协变散度为零：
 >
 > $$
-> \nabla^\mu G_{\mu\nu} = 0, \qquad \text{等价于 } \nabla^\mu R_{\mu\nu} = \frac{1}{2}\nabla_\nu \operatorname{Scal}. \tag{6.13}
+> \nabla^\mu G_{\mu\nu} = 0, \qquad \text{等价于 } \nabla^\mu R_{\mu\nu} = \frac{1}{2}\nabla_\nu \operatorname{Scal}. \tag{6.16}
 > $$
 
 **证明.** 将第 5.1 节的第二 Bianchi 恒等式写成坐标分量形式（记 $R(\partial_\rho, \partial_\sigma)\partial_\nu = R^\mu{}_{\nu\rho\sigma}\partial_\mu$，Ricci 分量 $R_{\nu\sigma} = R^\mu{}_{\nu\mu\sigma}$）：
@@ -349,17 +450,17 @@ $$
 由等效原理，弯曲时空中物质能量-动量张量 $T_{\mu\nu}$ 满足局部守恒律 $\nabla^\mu T_{\mu\nu} = 0$。要求几何侧同样是度规及其一二阶导数构成的对称无散 $(0,2)$-张量，结合弱场静极限 $g_{00} \approx -(1 + 2\Phi)$ 与 Newton Poisson 方程 $\nabla^2\Phi = 4\pi G\rho$ 确定耦合系数 $8\pi G$（取 $c = 1$），即得带宇宙学常数 $\Lambda$ 的**Einstein 场方程**：
 
 $$
-G_{\mu\nu} + \Lambda g_{\mu\nu} = R_{\mu\nu} - \frac{1}{2}\operatorname{Scal}\, g_{\mu\nu} + \Lambda g_{\mu\nu} = 8\pi G T_{\mu\nu}. \tag{6.14}
+G_{\mu\nu} + \Lambda g_{\mu\nu} = R_{\mu\nu} - \frac{1}{2}\operatorname{Scal}\, g_{\mu\nu} + \Lambda g_{\mu\nu} = 8\pi G T_{\mu\nu}. \tag{6.17}
 $$
 
-> [!IMPORTANT] 定理 6.11（Einstein–Hilbert 变分原理）
+> [!IMPORTANT] 定理 6.16（Einstein–Hilbert 变分原理）
 > 考虑四维时空总作用量 $S[g] \coloneqq S_{\mathrm{EH}}[g] + S_M[g]$，其中**Einstein–Hilbert 作用量**定义为
 >
 > $$
-> S_{\mathrm{EH}}[g] \coloneqq \frac{1}{16\pi G}\int_M (\operatorname{Scal} - 2\Lambda)\sqrt{-g}\,\mathrm{d}^4 x, \tag{6.15}
+> S_{\mathrm{EH}}[g] \coloneqq \frac{1}{16\pi G}\int_M (\operatorname{Scal} - 2\Lambda)\sqrt{-g}\,\mathrm{d}^4 x, \tag{6.18}
 > $$
 >
-> $g \coloneqq \det(g_{\mu\nu}) < 0$，物质能动张量由 $T_{\mu\nu} \coloneqq -\frac{2}{\sqrt{-g}}\frac{\delta S_M}{\delta g^{\mu\nu}}$ 定义。则对一切紧支集度规变分 $\delta g^{\mu\nu}$，Euler–Lagrange 方程 $\delta S = 0$ 恰为 Einstein 场方程 (6.14)。
+> $g \coloneqq \det(g_{\mu\nu}) < 0$，物质能动张量由 $T_{\mu\nu} \coloneqq -\frac{2}{\sqrt{-g}}\frac{\delta S_M}{\delta g^{\mu\nu}}$ 定义。则对一切紧支集度规变分 $\delta g^{\mu\nu}$，Euler–Lagrange 方程 $\delta S = 0$ 恰为 Einstein 场方程 (6.17)。
 
 **证明.** 对 $S_{\mathrm{EH}}$ 关于逆度规 $g^{\mu\nu}$ 作一阶变分，利用 $\operatorname{Scal} = g^{\mu\nu} R_{\mu\nu}$ 分裂为三项：
 
@@ -391,25 +492,25 @@ $$
 \delta S = \frac{1}{16\pi G}\int_M \Big(R_{\mu\nu} - \frac{1}{2}\operatorname{Scal}\, g_{\mu\nu} + \Lambda g_{\mu\nu} - 8\pi G T_{\mu\nu}\Big)\delta g^{\mu\nu}\sqrt{-g}\,\mathrm{d}^4 x.
 $$
 
-由 $\delta g^{\mu\nu}$ 任意性，临界条件 $\delta S = 0$ 精确等价于 (6.14)。 $\blacksquare$
+由 $\delta g^{\mu\nu}$ 任意性，临界条件 $\delta S = 0$ 精确等价于 (6.17)。 $\blacksquare$
 
 ### 6.3.2 Schwarzschild 真空解、事件视界与光线偏折
 
 在真空无宇宙学常数情形（$T_{\mu\nu} = 0, \Lambda = 0$），取迹知 $\operatorname{Scal} = 0$，故 Einstein 场方程化为 Ricci 平坦方程 $R_{\mu\nu} = 0$。下在几何单位制（$G = c = 1$）下求解球对称真空时空。
 
-> [!IMPORTANT] 定理 6.12（Schwarzschild 真空解与 Birkhoff 定理）
+> [!IMPORTANT] 定理 6.17（Schwarzschild 真空解与 Birkhoff 定理）
 > 四维球对称真空 Einstein 方程 $R_{\mu\nu} = 0$ 的任意解在局部坐标 $(t, r, \theta, \phi)$ 下必自动静态，且化为唯一的**Schwarzschild 度规**：
 >
 > $$
 > \mathrm{d} s^2 = -\left(1 - \frac{2M}{r}\right)\mathrm{d} t^2
 > + \left(1 - \frac{2M}{r}\right)^{-1}\mathrm{d} r^2
-> + r^2(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2), \tag{6.16}
+> + r^2(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2), \tag{6.19}
 > $$
 >
 > 其中常数 $M$ 为渐近 Newton 质量。其 Kretschmann 曲率不变量为
 >
 > $$
-> \mathcal{K}(r) \coloneqq R_{\alpha\beta\gamma\delta} R^{\alpha\beta\gamma\delta} = \frac{48 M^2}{r^6}. \tag{6.17}
+> \mathcal{K}(r) \coloneqq R_{\alpha\beta\gamma\delta} R^{\alpha\beta\gamma\delta} = \frac{48 M^2}{r^6}. \tag{6.20}
 > $$
 
 **证明.** 球对称性（$\mathrm{SO}(3)$ 等距作用以二维球面为轨道）允许将度规化为对角标准型
@@ -443,7 +544,7 @@ $$
 1 - e^{2\alpha}(2r\alpha' + 1) = 1 - \frac{\mathrm{d}}{\mathrm{d} r}(r e^{2\alpha}) = 0 \implies e^{2\alpha} = 1 + \frac{\mu}{r}.
 $$
 
-易检验此解自动满足 $R_{tt} = R_{rr} = 0$。令 $r \to \infty$ 对照弱场渐近 $g_{tt} \approx -(1 + 2\Phi) = -(1 - 2M/r)$ 确定常数 $\mu = -2M$，即得 (6.16)。
+易检验此解自动满足 $R_{tt} = R_{rr} = 0$。令 $r \to \infty$ 对照弱场渐近 $g_{tt} \approx -(1 + 2\Phi) = -(1 - 2M/r)$ 确定常数 $\mu = -2M$，即得 (6.19)。
 
 最后，利用正交标架直接计算非零独立曲率分量（记 $f = 1 - 2M/r$；全部指标下置，$R_{\hat a\hat b\hat c\hat d} = \langle R(e_{\hat c}, e_{\hat d})e_{\hat b}, e_{\hat a}\rangle$）：
 
@@ -456,9 +557,9 @@ R_{\hat r\hat\theta\hat r\hat\theta} = R_{\hat r\hat\phi\hat r\hat\phi} = -\frac
 \end{aligned}
 $$
 
-（例如 $R^{\hat r}{}_{\hat t\hat t\hat r} = -R_{\hat t\hat r\hat t\hat r} = 2M/r^3 > 0$ 即径向潮汐拉伸，与下文测地偏离方程 (6.19) 一致。）计入成对指标与前后反对称引起的每组 $4$ 个等值分量，并注意每个非零分量含偶数个 $\hat t$ 指标，故 $R_{\hat a\hat b\hat c\hat d}R^{\hat a\hat b\hat c\hat d}$ 中各项均为正（共 $4 \times \big[(-2)^2 + 2^2 + 1^2 + 1^2 + (-1)^2 + (-1)^2\big] = 4 \times 12 = 48$），立得 $\mathcal{K}(r) = \frac{48 M^2}{r^6}$。 $\blacksquare$
+（例如 $R^{\hat r}{}_{\hat t\hat t\hat r} = -R_{\hat t\hat r\hat t\hat r} = 2M/r^3 > 0$ 即径向潮汐拉伸，与下文测地偏离方程 (6.22) 一致。）计入成对指标与前后反对称引起的每组 $4$ 个等值分量，并注意每个非零分量含偶数个 $\hat t$ 指标，故 $R_{\hat a\hat b\hat c\hat d}R^{\hat a\hat b\hat c\hat d}$ 中各项均为正（共 $4 \times \big[(-2)^2 + 2^2 + 1^2 + 1^2 + (-1)^2 + (-1)^2\big] = 4 \times 12 = 48$），立得 $\mathcal{K}(r) = \frac{48 M^2}{r^6}$。 $\blacksquare$
 
-**视界与真奇点的严格区分。**在 (6.16) 中度规分量于 $r = 2M$ 和 $r = 0$ 均发散，但 Kretschmann 标量 (6.17) 在 $r = 2M$ 处有限光滑（$\mathcal{K}(2M) = \frac{3}{4M^4}$），仅在 $r \to 0$ 时发散至无穷大。由此断定 $r = 0$ 为不可消除的**真曲率奇点**，而 $r = 2M$ 仅为**坐标奇点**。引入乌龟坐标 $r_* \coloneqq r + 2M\ln\!\left|\frac{r}{2M} - 1\right|$ 与入射**Eddington–Finkelstein 坐标** $v \coloneqq t + r_*$，度规变为
+**视界与真奇点的严格区分。**在 (6.19) 中度规分量于 $r = 2M$ 和 $r = 0$ 均发散，但 Kretschmann 标量 (6.20) 在 $r = 2M$ 处有限光滑（$\mathcal{K}(2M) = \frac{3}{4M^4}$），仅在 $r \to 0$ 时发散至无穷大。由此断定 $r = 0$ 为不可消除的**真曲率奇点**，而 $r = 2M$ 仅为**坐标奇点**。引入乌龟坐标 $r_* \coloneqq r + 2M\ln\!\left|\frac{r}{2M} - 1\right|$ 与入射**Eddington–Finkelstein 坐标** $v \coloneqq t + r_*$，度规变为
 
 $$
 \mathrm{d} s^2 = -\left(1 - \frac{2M}{r}\right)\mathrm{d} v^2 + 2\,\mathrm{d} v\,\mathrm{d} r + r^2\mathrm{d}\Omega^2,
@@ -470,19 +571,35 @@ $$
 
 $$
 (u'(\phi))^2 + u^2 - 2M u^3 = \frac{1}{b^2}, \qquad
-u''(\phi) + u = 3M u^2. \tag{6.18}
+u''(\phi) + u = 3M u^2. \tag{6.21}
 $$
 
 - **弱场光线偏折**（$M/b \ll 1$）：以平直解 $u_0(\phi) = \frac{1}{b}\sin\phi$ 代入右端微扰求解 $u_1'' + u_1 = \frac{3M}{b^2}\sin^2\phi$，得 $u(\phi) \approx \frac{\sin\phi}{b} + \frac{M}{b^2}(1 + \cos^2\phi)$，令 $u \to 0$ 得渐近偏折角 $\Delta\phi \approx \frac{4M}{b}$（二阶修正为 $\frac{4M}{b} + \frac{15\pi}{4}\frac{M^2}{b^2}$），为 Newton 微粒估计的两倍。
 - **强场光子球**：常解 $u = 3M u^2$ 给出 $r = 3M$ 处的不稳定圆轨道（**光子球**），对应临界瞄准距 $b_c = 3\sqrt{3} M \approx 5.1962 M$：瞄准距 $b < b_c$ 的光子必然落入视界被捕获，$b \to b_c^+$ 的光子则会绕黑洞盘旋多圈后逃逸。
 
+> **注 6.18（旋转黑洞：Kerr 真空度规概览）**：
+若将球对称条件放宽为轴对称稳态真空（$R_{\mu\nu} = 0$），广义相对论给出由质量 $M > 0$ 与单位质量角动量 $a = J/M$（$0 \le |a| \le M$）双参数确定的**Kerr 度规**。在 Boyer–Lindquist 坐标 $(t, r, \theta, \phi)$ 下，记 $\Sigma \coloneqq r^2 + a^2\cos^2\theta$ 与 $\Delta \coloneqq r^2 - 2Mr + a^2$，线元为
+
+$$
+\begin{aligned}
+\mathrm{d} s^2 &= -\!\left(1 - \frac{2Mr}{\Sigma}\right)\mathrm{d} t^2
+             - \frac{4Mar\sin^2\theta}{\Sigma}\,\mathrm{d} t\,\mathrm{d}\phi
+             + \frac{\Sigma}{\Delta}\,\mathrm{d} r^2 \\
+          &\quad + \Sigma\,\mathrm{d}\theta^2
+             + \!\left(r^2 + a^2 + \frac{2Ma^2 r\sin^2\theta}{\Sigma}\right)
+               \sin^2\theta\,\mathrm{d}\phi^2.
+\end{aligned}
+$$
+
+当 $a = 0$ 时它精确退化为 Schwarzschild 度规 (6.19)；当 $a \neq 0$ 时呈现四项全新几何特征：(1) 虽存在对易 Killing 场 $\partial_t, \partial_\phi$（稳态轴对称），但交叉项 $g_{t\phi} \neq 0$ 使 $\partial_t$ 不再超曲面正交（非静态），产生物理上的**参考系拖拽**效应；(2) $\Delta = 0$ 给出外事件视界与内 Cauchy 视界 $r_\pm = M \pm \sqrt{M^2 - a^2}$；(3) 在静态极限面 $r_{\mathrm{erg}}(\theta) = M + \sqrt{M^2 - a^2\cos^2\theta}$（$g_{tt} = 0$）与外视界 $r_+$ 之间构成**能层**（ergosphere），其中 $\partial_t$ 变为类空，任意观察者被迫随黑洞同向旋转，且允许通过 Penrose 过程提取黑洞转动能；(4) 真曲率奇点位于 $\Sigma = 0$（即 $r = 0, \theta = \pi/2$），形成半径为 $a$ 的赤道**环状奇点**。黑洞唯一性（无毛）定理进一步表明，Kerr 族囊括了四维渐近平坦稳态真空黑洞的全部解。
+
 ### 6.3.3 测地偏离方程：潮汐力即 Riemann 曲率
 
-> [!IMPORTANT] 定理 6.13（测地偏离方程）
+> [!IMPORTANT] 定理 6.19（测地偏离方程）
 > 设 $\gamma_s(\tau)$ 为光滑单参数测地线族（$\tau$ 为每条测地线的仿射参数），记切向量场 $T = \partial_\tau\gamma$ 与偏离向量场 $S = \partial_s\gamma$。则邻近测地线间的相对协变加速度满足
 >
 > $$
-> D_\tau^2 S^\mu \coloneqq T^\rho\nabla_\rho(T^\sigma\nabla_\sigma S^\mu) = R^\mu{}_{\nu\rho\sigma} T^\nu T^\rho S^\sigma. \tag{6.19}
+> D_\tau^2 S^\mu \coloneqq T^\rho\nabla_\rho(T^\sigma\nabla_\sigma S^\mu) = R^\mu{}_{\nu\rho\sigma} T^\nu T^\rho S^\sigma. \tag{6.22}
 > $$
 
 **证明.** 因 $T, S$ 为二维参数曲面 $(s, \tau)$ 的坐标基向量场，故 $[T, S] = 0$；由无挠性得 $\nabla_T S = \nabla_S T$。利用 $T$ 满足测地线方程 $\nabla_T T = 0$ 及第 5.1 节的曲率定义（即 $R(T, S)T = \nabla_T\nabla_S T - \nabla_S\nabla_T T$），一步即得无坐标形式：
@@ -492,9 +609,9 @@ D_\tau^2 S = \nabla_T(\nabla_T S) = \nabla_T(\nabla_S T)
 = \nabla_S(\nabla_T T) + R(T, S)T = R(T, S)T.
 $$
 
-按分量约定 $R(\partial_\rho, \partial_\sigma)\partial_\nu = R^\mu{}_{\nu\rho\sigma}\partial_\mu$ 展开 $R(T, S)T = T^\rho S^\sigma T^\nu R(\partial_\rho, \partial_\sigma)\partial_\nu$，立得 (6.19)。 $\blacksquare$
+按分量约定 $R(\partial_\rho, \partial_\sigma)\partial_\nu = R^\mu{}_{\nu\rho\sigma}\partial_\mu$ 展开 $R(T, S)T = T^\rho S^\sigma T^\nu R(\partial_\rho, \partial_\sigma)\partial_\nu$，立得 (6.22)。 $\blacksquare$
 
-对比第 5 章的 Jacobi 方程 $D_t^2 J + R(J, \dot\gamma)\dot\gamma = 0$，测地偏离方程 (6.19) 正是它在任意伪 Riemann 流形上的等价坐标写法。在广义相对论中，单颗自由落体粒子在局部惯性系内感受不到引力，但两颗邻近自由落体粒子之间的相对潮汐加速度直接正比于 $R^\mu{}_{\nu\rho\sigma} T^\nu T^\rho S^\sigma$——物理上可测量的**引力潮汐力正是时空 Riemann 曲率张量本身**。
+对比第 5 章的 Jacobi 方程 $D_t^2 J + R(J, \dot\gamma)\dot\gamma = 0$，测地偏离方程 (6.22) 正是它在任意伪 Riemann 流形上的等价坐标写法。在广义相对论中，单颗自由落体粒子在局部惯性系内感受不到引力，但两颗邻近自由落体粒子之间的相对潮汐加速度直接正比于 $R^\mu{}_{\nu\rho\sigma} T^\nu T^\rho S^\sigma$——物理上可测量的**引力潮汐力正是时空 Riemann 曲率张量本身**。
 
 > [!NOTE] 跨章贯通：微分同胚规范对称性的双重面貌
 > 回顾本章两段看似迥异的推导，一个共同结构贯穿始终：**微分同胚不变性**既是分析障碍也是守恒源泉。在 Ricci 流中，它使主象征沿规范方向 $\xi \otimes \omega + \omega \otimes \xi$ 退化，唯有借助 DeTurck 规范固定项 $\mathcal{L}_W g$ 才能恢复严格抛物性；在广义相对论中，同样的微分同胚不变性通过 Noether 第二定理体现为缩并第二 Bianchi 恒等式 $\nabla^\mu G_{\mu\nu} = 0$，它一方面自动保证能动张量守恒，另一方面使 Einstein 方程的 $10$ 个分量中仅有 $6$ 个独立方程，求解初值问题时同样需要施加调和（de Donder）规范固定以化为严格双曲波动方程。这一“规范冗余 $\leftrightarrow$ Bianchi 恒等式 $\leftrightarrow$ 规范固定”的三位一体机制，将在第 15 章主丛与 Yang–Mills 规范场论中以更普遍的 Lie 群形式再度重现。

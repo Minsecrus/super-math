@@ -358,11 +358,67 @@ flowchart LR
 
 凭借 Beck 定理，我们可以统一证明 $\mathbf{Mon}, \mathbf{Grp}, \mathbf{Ab}, \mathbf{Ring}, {}_R\mathbf{Mod}, \mathbf{Vect}_k, \mathbf{Set}_*$ 在 $\mathbf{Set}$ 上皆为单子性的；进一步地，利用 Kuratowski 闭包公理与紧 Hausdorff 空间连续映射必为闭映射的性质，可以证明遗忘函子 $U \colon \mathbf{cHaus} \to \mathbf{Set}$ 也是单子性的（其单子正是超滤子单子 $\beta$）。这表明**紧 Hausdorff 拓扑空间可视为一种带有无穷元运算的代数结构**。相反，拓扑空间遗忘函子 $\mathbf{Top} \to \mathbf{Set}$ 和域范畴（甚至没有左伴随）都不是单子性的。
 
+在实际验证单子性时，直接检验任意 $U$-分裂对的余等化子有时略显繁复。注意到定理 7.12 的证明只用到了典范自由展示 $(Ta, \mu_A)$ 与 $(Fa, \varepsilon_{FA})$ 的余等化子，而它们都自动拥有公共截面（$T\eta_A$ 与 $F\eta_{UA}$）。称平行对 $f, g \colon X \rightrightarrows Y$ 为**自反平行对**（reflexive pair），若存在公共截面 $r \colon Y \to X$ 使 $f \circ r = \mathrm{id}_Y = g \circ r$；其余等化子称为**自反余等化子**（reflexive coequalizer）。由此可得到更易检验的充分判据：
+
+> [!IMPORTANT] 定理 7.13（粗单子性定理（Crude Monadicity Theorem））
+> 设 $U \colon \mathcal{D} \to \mathcal{C}$ 存在左伴随 $F \dashv U$，并且满足下列三条条件：
+>
+> 1. $U$ **反映同构**（即 $U$ 是保守函子：若 $U(h)$ 同构，则 $h$ 同构）；
+> 2. $\mathcal{D}$ 存在所有自反平行对的余等化子；
+> 3. $U$ 保持 $\mathcal{D}$ 中的所有自反余等化子。
+>
+> 则 $U$ 是单子性的。
+
+**证明要点.** 对任意 $T$-代数 $(A, a)$，平行对 $Fa, \varepsilon_{FA} \colon FUFA \rightrightarrows FA$ 是自反平行对（公共截面为 $F\eta_A \colon FA \to FUFA$，因为 $Fa \circ F\eta_A = F(a \circ \eta_A) = \mathrm{id}_{FA}$ 且 $\varepsilon_{FA} \circ F\eta_A = \mathrm{id}_{FA}$）。按条件 (2)，该对在 $\mathcal{D}$ 中存在余等化子 $L(A, a)$；按条件 (3)，$U$ 保持此余等化子，而 $U(Fa, \varepsilon_{FA}) = (Ta, \mu_A)$ 在 $\mathcal{C}$ 中恰以 $a \colon TA \to A$ 为分裂余等化子，故自然诱导出同构 $KL(A, a) \cong (A, a)$。另一方面，对任意 $D \in \mathcal{D}$，典范对 $FUFUD \rightrightarrows FUD$ 亦为自反平行对，比较态射 $LKD \to D$ 经 $U$ 映射后为同构；由条件 (1) 推知 $LKD \xrightarrow{\cong} D$，故 $K \colon \mathcal{D} \simeq \mathcal{C}^T$ 为等价。 $\blacksquare$
+
+在正则范畴（第 14 章）语境中，由于余等化子皆为正则满态射，上述条件常配以“$U$ 将正则满态射映为满态射并保持其核对余等化子”使用。需要留意：粗单子性定理仅为**充分非必要**条件——精确 Beck 定理（定理 7.12）严格更强。例如遗忘函子 $U \colon \mathbf{cHaus} \to \mathbf{Set}$ 是单子性的，但它并不保持所有自反余等化子（$\mathbf{cHaus}$ 中自反平行对生成的等价关系——特别是其传递闭包——未必在 $X \times X$ 中闭，余等化子需进一步取闭等价关系，故底层集合严格小于集合论商集）。
+
+### 7.2.5 强单子、交换单子与计算效应语义
+
+在计算机科学的程序语义中，表达式几乎总是在带有自由变元的**语境** $\Gamma$ 下求值。若单子 $T$ 仅作用于单一类型 $A \mapsto TA$，则 Kleisli 态射 $\Gamma \to TA$ 只能串行传递单一输出，无法在绑定新变量时同时保留外层环境 $\Gamma$。为解释带环境的 `let x = e1 in e2`，需要为单子配备**张量强度**。
+
+> [!NOTE] 定义 7.14（强单子与交换单子）
+> 设 $(\mathcal{C}, \otimes, I, \alpha, \lambda, \rho, \gamma)$ 为对称幺半范畴（典型情形为笛卡尔积范畴 $(\mathcal{C}, \times, 1)$）。
+>
+> 1. **强单子**（strong monad）是单子 $(T, \eta, \mu)$ 连同自然变换族（**张量强度**，tensorial strength）
+>
+> $$
+> t_{A, B} \colon A \otimes TB \longrightarrow T(A \otimes B),
+> $$
+>
+>   满足四条相干公理：单位相容 $T\lambda_B \circ t_{I, B} = \lambda_{TB}$、结合相容 $T\alpha_{A,B,C} \circ t_{A \otimes B, C} = t_{A, B \otimes C} \circ (\mathrm{id}_A \otimes t_{B, C}) \circ \alpha_{A, B, TC}$、与单子单位相容 $t_{A, B} \circ (\mathrm{id}_A \otimes \eta_B) = \eta_{A \otimes B}$，以及与单子乘法相容：
+>
+> $$
+> t_{A, B} \circ (\mathrm{id}_A \otimes \mu_B) \;=\; \mu_{A \otimes B} \circ T(t_{A, B}) \circ t_{A, TB}.
+> $$
+> 2. 借助对称编织 $\gamma$ 定义**余强度** $t'_{A, B} \coloneqq T(\gamma_{B, A}) \circ t_{B, A} \circ \gamma_{TA, B} \colon TA \otimes B \to T(A \otimes B)$，由此可沿左右两种顺序将两项带效应计算合并为 $TA \otimes TB \to T(A \otimes B)$：
+>
+> $$
+> \begin{aligned}
+> \psi^{\ell}_{A, B} &\coloneqq \mu_{A \otimes B} \circ T(t_{A, B}) \circ t'_{A, TB}, \\
+>     \psi^{r}_{A, B} &\coloneqq \mu_{A \otimes B} \circ T(t'_{A, B}) \circ t_{TA, B}.
+> \end{aligned}
+> $$
+>
+>   若恒有 $\psi^{\ell}_{A, B} = \psi^{r}_{A, B}$，则称 $(T, t)$ 为**交换单子**（commutative monad）。
+
+> **注 7.15（Moggi 计算 $\lambda_c$-演算与效应求值顺序）**：
+在 Moggi 的计算 $\lambda_c$-演算语义中，带语境的效应程序 $\Gamma \vdash e : A$ 解释为 Kleisli 态射 $[\![ e ]\!] \colon [\![ \Gamma ]\!] \to T[\![ A ]\!]$。给定 $\Gamma \vdash e_1 : A$ 与 $\Gamma, x : A \vdash e_2 : B$，求值 $\mathtt{let}\ x = e_1\ \mathtt{in}\ e_2$ 恰由张量强度与单子乘法串联而成：
+
+$$
+\Gamma \xrightarrow{\langle \mathrm{id}_\Gamma, [\![ e_1 ]\!] \rangle} \Gamma \times TA
+  \xrightarrow{t_{\Gamma, A}} T(\Gamma \times A)
+  \xrightarrow{T[\![ e_2 ]\!]} T^2 B
+  \xrightarrow{\mu_B} TB.
+$$
+
+在 $\mathbf{Set}$（及理想化 $\mathbf{Hask}$）中，每个自函子自动携带唯一强度 $t_{A, B}(a, tb) = T(\lambda b.\, (a, b))(tb)$，但在一般非良点笛卡尔闭范畴中强度是实质额外结构。交换单子恰好等价于对称 Lax 幺半单子（见第 12 章）：`Maybe`、`Reader`、交换幺半群上的 `Writer` 以及概率分布单子 $\mathcal{D}$ 与 Giry 单子都是**交换单子**（对 $\mathcal{D}$ 而言，$\psi^{\ell} = \psi^{r}$ 正是乘积测度的 Fubini 定理，表明独立随机采样可交换顺序）；相反，状态单子 `State`、列表单子 `List` 与非交换日志单子均为**非交换单子**，$\psi^{\ell} \neq \psi^{r}$ 精确刻画了“先算左侧副作用还是先算右侧副作用”的求值顺序差异。
+
 ## 7.3 余单子与余代数：上下文计算与动力系统
 
 依据范畴对偶原理，将单子的全部箭头反向，即可直接得到余单子（comonad）的完整理论。
 
-> [!NOTE] 定义 7.13（余单子、余 Kleisli 态射与余代数）
+> [!NOTE] 定义 7.16（余单子、余 Kleisli 态射与余代数）
 > 范畴 $\mathcal{C}$ 上的**余单子**（comonad）是 $\mathcal{C}^{\mathrm{op}}$ 上的单子，即三元组 $(W, \varepsilon, \delta)$，包含自函子 $W \colon \mathcal{C} \to \mathcal{C}$、**余单位**（counit / extract） $\varepsilon \colon W \Rightarrow \mathrm{id}_{\mathcal{C}}$ 与**余乘法**（comultiplication / duplicate） $\delta \colon W \Rightarrow W^2$，满足余结合律与左右余单位律：
 >
 > ```mermaid
@@ -396,7 +452,7 @@ flowchart LR
 
 如果说单子模型化了“把纯值放入带效应的容器”（可 `return` 放入，却未必能取出），那么余单子则刻画了**上下文计算**（contextual computation）与**带初始焦点的演化过程**：容器永远预先装满数据，你可以用 $\varepsilon$（`extract`）读取当前焦点的值，却不能直接构造一个容器；余 Kleisli 态射 $WX \to Y$ 读取整个上下文来计算一个新值，而 $\delta$（`duplicate`）把“聚焦于当前位置的上下文”变成“聚焦于所有可能位置的上下文之上下文”。
 
-#### 例 7.14（数学、物理与编程中的经典余单子）
+#### 例 7.17（数学、物理与编程中的经典余单子）
 
 1. **核算子（偏序集上的余单子）**：在拓扑空间子集偏序集 $\mathcal{P}(X)$ 上，取内部 $A \mapsto A^\circ$ 满足 $A^\circ \subseteq A$ 与 $(A^\circ)^\circ = A^\circ$，是典范余单子，其余代数恰好是**开集**。
 2. **Product / Reader 余单子**：$W_E(X) = X \times E$，其中 $\varepsilon_X(x,e) = x$（丢弃环境），$\delta_X(x,e) = (x,e,e)$（复制环境）。余 Kleisli 态射 $X \times E \to Y$ 是依赖隐藏环境参数 $E$ 的实验或计算。在 $\mathbf{Set}$（及 $\mathbf{Hask}$）中，以笛卡尔积为张量积的余幺半群是平凡的——余单位律迫使 $\delta(x)=(x,x)$——但换到自函子范畴 $\operatorname{End}(\mathcal{C})$ 后，余幺半群（即余单子）就变得十分丰富。
@@ -419,7 +475,7 @@ $$
 
 回到第 7.2 节的 $T$-代数 $(A, a \colon TA \to A)$。当我们关注代数结构（如群、环、幺半群）时，需要单子的 $\eta, \mu$ 来强加结合律等方程定律。若暂时**忘掉单子公理**，只保留任意自函子 $F \colon \mathcal{C} \to \mathcal{C}$ 和一个求值态射 $\alpha \colon FA \to A$，得到的正是**递归数据类型（归纳树与共归纳流）**和结构递归（`fold`/`unfold`）的范畴本质。
 
-> [!NOTE] 定义 7.15（$F$-代数与 $F$-余代数）
+> [!NOTE] 定义 7.18（$F$-代数与 $F$-余代数）
 > 设 $F \colon \mathcal{C} \to \mathcal{C}$ 为任意自函子。
 >
 > - 一个 **$F$-代数**是二元组 $(A, \alpha)$，其中 $A \in \mathcal{C}$ 称为载体，$\alpha \colon FA \to A$ 称为结构映射。从 $(A, \alpha)$ 到 $(B, \beta)$ 的同态是满足 $h \circ \alpha = \beta \circ Fh$ 的态射 $h \colon A \to B$。全体 $F$-代数与同态组成范畴 $\mathbf{Alg}_F$。$\mathbf{Alg}_F$ 中的始对象（若存在）称为**始 $F$-代数**（initial $F$-algebra），记作 $(\mu F, \mathrm{in} \colon F(\mu F) \to \mu F)$。
@@ -427,7 +483,7 @@ $$
 
 例如，在 $\mathbf{Set}$ 中，取 $F(X) = 1 + X$，则 $F$-代数等价于配备了“零元 $1 \to X$ 与后继 $X \to X$”的集合，其始代数正是 Peano 自然数 $(\mathbb{N}, [0, \mathrm{succ}])$；取 $F_E(X) = 1 + E \times X$，其始代数是有限列表 $\mathrm{List}(E)$；取 $G_E(X) = E \times X$，其终余代数是无限流 $\mathrm{Stream}(E) = E^{\mathbb{N}}$。
 
-> [!IMPORTANT] 定理 7.16（Lambek 引理）
+> [!IMPORTANT] 定理 7.19（Lambek 引理）
 > 设 $(I, j \colon FI \to I)$ 是范畴 $\mathbf{Alg}_F$ 中的始 $F$-代数。则结构映射 $j \colon FI \to I$ 是 $\mathcal{C}$ 中的同构，即 $FI \cong I$（$I$ 是函子 $F$ 的不动点）。对偶地，终 $F$-余代数 $(Z, u \colon Z \to FZ)$ 的结构映射 $u$ 亦为同构 $Z \cong FZ$。
 
 **证明.** 对结构映射 $j \colon FI \to I$ 施加函子 $F$，得到一个新的 $F$-代数 $(FI, Fj \colon F(FI) \to FI)$。由于 $(I, j)$ 是 $\mathbf{Alg}_F$ 中的始对象，存在唯一的 $F$-代数同态 $m \colon (I, j) \to (FI, Fj)$，使下左方图交换。另一方面，下右方图两条路径完全相同从而平凡交换，表明 $j \colon (FI, Fj) \to (I, j)$ 也是一个 $F$-代数同态。将两个方图水平粘贴：
@@ -464,6 +520,29 @@ $$
 $$
 
 当 $F_E(X) = 1 + E \times X$ 时，$\operatorname{cata}$ 正是列表右折叠 `foldr`。对偶地，对任意 $F$-余代数 $(A, \mathrm{coalg})$，射向终余代数 $(\nu F, \mathrm{out})$ 的唯一同态 $\operatorname{ana}(\mathrm{coalg}) \colon A \to \nu F$ 满足 $\operatorname{ana}(\mathrm{coalg}) = \mathrm{out}^{-1} \circ F(\operatorname{ana}(\mathrm{coalg})) \circ \mathrm{coalg}$，当 $F(X) = 1 + E \times X$（或 $E \times X$）时正是列表生成器 `unfoldr`（或用 Eratosthenes 筛法生成素数无限流的余递归）。
+
+Lambek 引理指出了始 $F$-代数一旦存在就必为不动点，但何时能够保证始 $F$-代数确实存在？当 $F$ 保持可数链余极限时，可以通过逐步迭代显式构造出来：
+
+> [!IMPORTANT] 定理 7.20（Ad\'amek 始代数定理）
+> 设范畴 $\mathcal{C}$ 具有始对象 $0$ 以及所有 $\omega$-链（$X_0 \to X_1 \to X_2 \to \cdots$）的余极限。对自函子 $F \colon \mathcal{C} \to \mathcal{C}$，归纳定义其**初始链**（initial chain）：
+>
+> $$
+> 0 \xrightarrow{\;!\;} F0 \xrightarrow{\;F!\;} F^2 0 \xrightarrow{\;F^2!\;} \cdots \xrightarrow{\;F^n!\;} F^{n+1} 0 \longrightarrow \cdots
+> $$
+>
+> 记该链的余极限为 $I \coloneqq \operatorname{colim}_{n < \omega} F^n 0$（配余极限注入 $\kappa_n \colon F^n 0 \to I$）。若 $F$ 是**$\omega$-余连续的**（$\omega$-cocontinuous，即保持一切 $\omega$-链余极限），则典范余锥 $(F\kappa_n \colon F^{n+1} 0 \to FI)_{n < \omega}$ 诱导同构 $\mathrm{in} \colon FI \xrightarrow{\cong} I$，且 $(I, \mathrm{in})$ 正是 $F$ 的**始 $F$-代数** $\mu F$。
+
+**证明.** 首先，移位链 $F0 \to F^2 0 \to \cdots$ 在初始链中共尾，故与原链拥有相同的余极限对象 $I$（余锥为 $(\kappa_{n+1})_{n \ge 0}$）。因 $F$ 保持 $\omega$-链余极限，将 $F$ 作用到原余极限锥 $(\kappa_n)$ 上所得 $(FI, (F\kappa_n)_{n \ge 0})$ 也是移位链的余极限，从而存在唯一同构 $\mathrm{in} \colon FI \xrightarrow{\cong} I$ 使得对所有 $n \ge 0$ 有 $\mathrm{in} \circ F\kappa_n = \kappa_{n+1}$。
+
+其次验证初始性：任给 $F$-代数 $(A, \alpha \colon FA \to A)$，归纳定义态射族 $h_n \colon F^n 0 \to A$：令 $h_0 \coloneqq {!_A} \colon 0 \to A$，$h_{n+1} \coloneqq \alpha \circ Fh_n$。对 $n$ 归纳易证 $h_{n+1} \circ F^n ! = h_n$（基步由 $0$ 的始对象唯一性成立），故 $(h_n)$ 构成初始链上的余锥，诱导唯一态射 $h \colon I \to A$ 使 $h \circ \kappa_n = h_n$。对每个 $n \ge 0$ 计算：
+
+$$
+h \circ \mathrm{in} \circ F\kappa_n = h \circ \kappa_{n+1} = h_{n+1} = \alpha \circ Fh_n = \alpha \circ Fh \circ F\kappa_n.
+$$
+
+因 $(F\kappa_n)$ 为余极限锥，联合消去即得 $h \circ \mathrm{in} = \alpha \circ Fh$，即 $h$ 是 $F$-代数同态。若另有同态 $h' \colon (I, \mathrm{in}) \to (A, \alpha)$，归纳得 $h' \circ \kappa_0 = {!_A} = h_0$ 且 $h' \circ \kappa_{n+1} = h' \circ \mathrm{in} \circ F\kappa_n = \alpha \circ F(h' \circ \kappa_n) = h_{n+1}$，由余极限唯一性必有 $h' = h$。 $\blacksquare$
+
+例如，在 $\mathbf{Set}$ 中，一切由常对象、恒等、有限积与任意余积复合而成的**多项式自函子**（如 $F(X) = 1 + E \times X$）皆保持过滤余极限（详见第 14 章），因而必为 $\omega$-余连续的，其始代数由初始链并集给出（例如 $\mu(1 + E \times -) = \bigcup_{n \ge 0} \mathrm{List}_{\le n}(E)$），并且这正是第 15 章（定理 15.4）构造自由单子的基础。相反，协变幂集函子 $\mathcal{P} \colon \mathbf{Set} \to \mathbf{Set}$ 不保持 $\omega$-链余极限，由 Cantor 定理知它根本不存在始代数。对偶地，若 $\mathcal{C}$ 具终对象 $1$ 且 $F$ 保持 $\omega^{\mathrm{op}}$-链极限，则终链 $1 \leftarrow F1 \leftarrow F^2 1 \leftarrow \cdots$ 的极限给出终 $F$-余代数 $\nu F$。
 
 ——
 

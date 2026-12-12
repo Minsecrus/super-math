@@ -295,7 +295,7 @@ $$
 
 **证明.** 由推论 10.21，$\operatorname{gl.dim} A = \operatorname{pd}_A \kappa$，故 (ii)$\Leftrightarrow$(iii)。(i)$\Rightarrow$(iii) 以及等式 $\operatorname{pd}_A \kappa = \dim A$ 由定理 10.26 给出。 $\blacksquare$
 
-**(iii)$\Rightarrow$(i) 的证明要点.** 记 $e = \dim_\kappa {\mathfrak{m}}/{\mathfrak{m}}^2$。一方面，由 Auslander–Buchsbaum 公式与 $\operatorname{depth} \kappa = 0$ 得 $\operatorname{pd}_A \kappa = \operatorname{depth} A$，而 $\operatorname{depth} A \le \dim A$（定理 10.32），又 $\dim A \le e$。另一方面需证 $\operatorname{pd}_A \kappa \ge e$，即 $\operatorname{Tor}_e^A(\kappa, \kappa) \ne 0$：取 ${\mathfrak{m}}$ 的极小生成元 $x_1, \dots, x_e$ 与 $\kappa$ 的极小自由分解 $F_\bullet$，提升 $\mathrm{id}_\kappa$ 得链映射 $\alpha\colon K_\bullet(\mathbf x) \to F_\bullet$；利用两边微分都落在 ${\mathfrak{m}}$ 倍之中，对 $i$ 归纳可证 $\alpha_i \otimes \kappa\colon \bigwedge^i \kappa^e \to F_i \otimes \kappa$ 单射，关键是 $\bigwedge^i \kappa^e \to \bigwedge^{i-1}\kappa^e \otimes_\kappa {\mathfrak{m}}/{\mathfrak{m}}^2$ 的单射性，这是线性代数事实。于是 $F_e \ne 0$，$e \le \operatorname{pd}_A \kappa \le \dim A \le e$，$A$ 正则。 $\blacksquare$
+**(iii)$\Rightarrow$(i) 的证明要点.** 记 $e = \dim_\kappa {\mathfrak{m}}/{\mathfrak{m}}^2$。一方面，由 Auslander–Buchsbaum 公式与 $\operatorname{depth} \kappa = 0$ 得 $\operatorname{pd}_A \kappa = \operatorname{depth} A$，而 $\operatorname{depth} A \le \dim A$（定理 10.34），又 $\dim A \le e$。另一方面需证 $\operatorname{pd}_A \kappa \ge e$，即 $\operatorname{Tor}_e^A(\kappa, \kappa) \ne 0$：取 ${\mathfrak{m}}$ 的极小生成元 $x_1, \dots, x_e$ 与 $\kappa$ 的极小自由分解 $F_\bullet$，提升 $\mathrm{id}_\kappa$ 得链映射 $\alpha\colon K_\bullet(\mathbf x) \to F_\bullet$；利用两边微分都落在 ${\mathfrak{m}}$ 倍之中，对 $i$ 归纳可证 $\alpha_i \otimes \kappa\colon \bigwedge^i \kappa^e \to F_i \otimes \kappa$ 单射，关键是 $\bigwedge^i \kappa^e \to \bigwedge^{i-1}\kappa^e \otimes_\kappa {\mathfrak{m}}/{\mathfrak{m}}^2$ 的单射性，这是线性代数事实。于是 $F_e \ne 0$，$e \le \operatorname{pd}_A \kappa \le \dim A \le e$，$A$ 正则。 $\blacksquare$
 
 > [!IMPORTANT] 推论 10.28（正则性的局部化）
 > 若 $A$ 是正则局部环，则对每个素理想 ${\mathfrak{p}}$，$A_{\mathfrak{p}}$ 也是正则局部环。因此 Noether 环是正则环当且仅当它在每个极大理想处的局部化正则。
@@ -314,11 +314,91 @@ $$
 > **注 10.30**：
   对有限生成分次 $S$-模 $M$，可构造极小分次自由分解 $0 \to F_m \to \cdots \to F_0 \to M \to 0$，$F_i = \bigoplus_j S(-j)^{\beta_{ij}}$，其中 $\beta_{ij} = \dim_k \operatorname{Tor}_i^S(k, M)_j$；由于 Koszul 复形分解 $k$，$\operatorname{Tor}_i^S(k, M) \cong H_i(x_1, \dots, x_n; M)$，于是 $m \le n$。整体上，Noether 环 $A$ 的整体维数等于各 $A_{\mathfrak{m}}$ 整体维数的上确界；正则 Noether 环若 Krull 维数无穷（这样的例子存在），则整体维数也无穷，所以“正则”与“整体维数有限”只在局部环或有限维情形下等价。
 
+### 10.2.5 平坦性的局部判据与切片法则
+
+在几何中，判断一族概形是否平坦（见第 13.2 节对光滑与平展态射的刻画）往往难以直接检验对一切模的张量正合性。在 Noether 局部环情形下，$\operatorname{Tor}_1$ 在单个剩余域或理想处的消失便足以保证平坦性。
+
+> [!IMPORTANT] 定理 10.31（平坦性的局部判据）
+> 设 $(A, {\mathfrak{m}}, \kappa) \to (B, {\mathfrak{n}})$ 为 Noether 局部环之间的局部环同态，$I \subseteq {\mathfrak{m}}$ 为理想，$M$ 为有限生成 $B$-模。下列条件等价：
+>
+> 1. $M$ 是平坦 $A$-模；
+> 2. $M/IM$ 是平坦 $A/I$-模，且 $\operatorname{Tor}_1^A(A/I, M) = 0$；
+> 3. 对一切 $n \ge 1$，$M/I^n M$ 是平坦 $A/I^n$-模；
+> 4. $M/IM$ 是平坦 $A/I$-模，且典范满射 $\operatorname{gr}_I(A) \otimes_{A/I} (M/IM) \to \operatorname{gr}_I(M)$ 是同构。
+>
+>   特别地，取 $I = {\mathfrak{m}}$ 时：$M$ 是平坦 $A$-模当且仅当 $\operatorname{Tor}_1^A(\kappa, M) = 0$。
+
+**证明.** (1)$\Rightarrow$(2) 与 (1)$\Rightarrow$(3) 由平坦性对基变换保持及 $\operatorname{Tor}_1(-, M) = 0$ 直接得到。(1)$\Rightarrow$(4)：对每个 $k \ge 0$，由 $M$ 的平坦性得 $(I^k/I^{k+1}) \otimes_{A/I} (M/IM) \cong (I^k/I^{k+1}) \otimes_A M \xrightarrow{\sim} I^k M/I^{k+1} M$。
+
+  (2)$\Rightarrow$(1)：先证对任意 $A/I$-模 $N$ 有 $\operatorname{Tor}_1^A(N, M) = 0$。取 $A/I$-模短正合列 $0 \to K \to F \to N \to 0$，其中 $F$ 是自由 $A/I$-模。由 $\operatorname{Tor}_1^A(A/I, M) = 0$ 与直和交换性得 $\operatorname{Tor}_1^A(F, M) = 0$；长正合列给出
+  
+$$
+0 \to \operatorname{Tor}_1^A(N, M) \to K \otimes_A M \to F \otimes_A M.
+$$
+
+  右端映射即 $K \otimes_{A/I} (M/IM) \to F \otimes_{A/I} (M/IM)$，由 $M/IM$ 的 $A/I$-平坦性它是单射，故 $\operatorname{Tor}_1^A(N, M) = 0$。对满足 $I^m N = 0$ 的任意 $A$-模 $N$，沿滤链 $0 = I^m N \subseteq I^{m-1}N \subseteq \cdots \subseteq N$ 对 $m$ 归纳即得 $\operatorname{Tor}_1^A(N, M) = 0$。现设 ${\mathfrak{a}} \subseteq A$ 为任意理想，记 $K_{\mathfrak{a}} \coloneqq \operatorname{ker}({\mathfrak{a}} \otimes_A M \to M)$。对任意 $n \ge 1$，由 Artin–Rees 引理（引理 9.46）存在 $m \ge n$ 使 ${\mathfrak{a}} \cap I^m \subseteq I^n {\mathfrak{a}}$。对短正合列 $0 \to {\mathfrak{a}}/({\mathfrak{a}} \cap I^m) \to A/I^m \to A/({\mathfrak{a}} + I^m) \to 0$ 取 $- \otimes_A M$，由 $\operatorname{Tor}_1^A(A/({\mathfrak{a}} + I^m), M) = 0$ 知 $({\mathfrak{a}}/({\mathfrak{a}} \cap I^m)) \otimes_A M \to M/I^m M$ 为单射。于是在交换图
+  
+```mermaid
+flowchart LR
+    n0_0["\mathfraka ⊗_A M"]
+    n0_1["M"]
+    n1_0["(\mathfraka/(\mathfraka \cap I^m)) ⊗_A M"]
+    n1_1["M/I^m M"]
+    n0_0 --> n0_1
+    n0_0 --> n1_0
+    n0_1 --> n1_1
+    n1_0 --> n1_1
+```
+
+  中，$K_{\mathfrak{a}}$ 落在左竖箭头的核内，后者由右正合性等于 $({\mathfrak{a}} \cap I^m) \otimes_A M$ 在 ${\mathfrak{a}} \otimes_A M$ 中的像，含于 $I^n({\mathfrak{a}} \otimes_A M)$。由于 ${\mathfrak{a}}$ 有限生成，${\mathfrak{a}} \otimes_A M$ 是有限生成 $B$-模，且 $IB \subseteq {\mathfrak{n}}$，由 Krull 交定理（定理 9.47）得 $K_{\mathfrak{a}} \subseteq \bigcap_{n \ge 1} I^n({\mathfrak{a}} \otimes_A M) = 0$。由平坦性的理想判据，$M$ 是平坦 $A$-模。
+
+  (3)$\Rightarrow$(1)：在上述交换图中，将底部箭头写为 $({\mathfrak{a}}/({\mathfrak{a}} \cap I^m)) \otimes_{A/I^m} (M/I^m M) \to M/I^m M$，其单射性直接来自 $M/I^m M$ 的 $A/I^m$-平坦性，其余论证不变。
+
+  (4)$\Rightarrow$(3)：固定 $n \ge 1$，记 $A_n \coloneqq A/I^n$、$M_n \coloneqq M/I^n M$、$J_k \coloneqq I^k/I^n$，需证对一切 $A_n$-模 $N$ 有 $\operatorname{Tor}_1^{A_n}(N, M_n) = 0$。与 (2)$\Rightarrow$(1) 相同，沿 $I^k N$ 滤链只需验证 $N$ 为 $A/I$-模，进而只需验证 $\operatorname{Tor}_1^{A_n}(A/I, M_n) = 0$，它等价于典范满射 $J_1 \otimes_{A_n} M_n \to I M_n$ 为单射。对 $k = n-1, n-2, \dots, 1$ 作递降归纳证明 $\alpha_k \colon J_k \otimes_{A_n} M_n \to I^k M_n$ 为单射：$k = n - 1$ 即由 (4) 给出的同构 $\operatorname{gr}^{n-1}_I(A) \otimes_{A/I} M_1 \xrightarrow{\sim} \operatorname{gr}^{n-1}_I(M)$；一般步考察交换图（顶行张量均在 $A_n$ 上，右列张量在 $A/I$ 上，且 $I^k M_n/I^{k+1}M_n \cong \operatorname{gr}^k_I(M)$）：
+  
+```mermaid
+flowchart LR
+    n0_1["J_k+1\!⊗\! M_n"]
+    n0_2["J_k\!⊗\! M_n"]
+    n0_3["gr^k_I(A)\!⊗\! M_1"]
+    n0_4["0"]
+    n1_0["0"]
+    n1_1["I^k+1 M_n"]
+    n1_2["I^k M_n"]
+    n1_3["gr^k_I(M)"]
+    n1_4["0"]
+    n0_1 --> n0_2
+    n0_1 -->|"α_k+1"| n1_1
+    n0_2 --> n0_3
+    n0_2 -->|"α_k"| n1_2
+    n0_3 --> n0_4
+    n0_3 -->|"\sim"| n1_3
+    n1_0 --> n1_1
+    n1_1 --> n1_2
+    n1_2 --> n1_3
+    n1_3 --> n1_4
+```
+
+  其中两行均正合。若 $\alpha_k(u) = 0$，则 $u$ 在右端像为零，故来自某 $v \in J_{k+1} \otimes_{A_n} M_n$；此时 $\alpha_{k+1}(v) = 0$，由归纳假设 $v = 0$，从而 $u = 0$。取 $k = 1$ 即得结论。末句因 $A/{\mathfrak{m}} = \kappa$ 为域，任何 $\kappa$-模自动平坦。 $\blacksquare$
+
+> [!IMPORTANT] 推论 10.32（纤维正则元的平坦切片法则）
+> 设 $(A, {\mathfrak{m}}, \kappa) \to (B, {\mathfrak{n}})$ 为 Noether 局部环之间的局部同态，$M$ 为有限生成 $B$-模且在 $A$ 上平坦。若 $x \in {\mathfrak{n}}$ 是纤维模 $M/{\mathfrak{m}} M$ 上的非零因子，则 $x$ 是 $M$ 上的非零因子，且 $M/xM$ 仍是平坦 $A$-模。
+
+**证明.** 由定理 10.31(4)（取 $I = {\mathfrak{m}}$），对每个 $k \ge 0$ 有同构 ${\mathfrak{m}}^k M/{\mathfrak{m}}^{k+1}M \cong ({\mathfrak{m}}^k/{\mathfrak{m}}^{k+1}) \otimes_\kappa (M/{\mathfrak{m}} M)$。因 ${\mathfrak{m}}^k/{\mathfrak{m}}^{k+1}$ 是 $\kappa$-线性空间且乘以 $x$ 在 $M/{\mathfrak{m}} M$ 上单射，乘以 $x$ 在每个 ${\mathfrak{m}}^k M/{\mathfrak{m}}^{k+1}M$ 上均为单射。若 $0 \neq m \in M$ 满足 $xm = 0$，由 Krull 交定理 $\bigcap_k {\mathfrak{m}}^k M \subseteq \bigcap_k {\mathfrak{n}}^k M = 0$，存在唯一的 $k \ge 0$ 使 $m \in {\mathfrak{m}}^k M \setminus {\mathfrak{m}}^{k+1}M$，于是 $xm = 0$ 于 ${\mathfrak{m}}^k M/{\mathfrak{m}}^{k+1}M$，矛盾。故 $x$ 是 $M$ 上的非零因子。对短正合列 $0 \to M \xrightarrow{x} M \to M/xM \to 0$ 取 $\operatorname{Tor}_\bullet^A(\kappa, -)$ 长正合列：
+  
+$$
+0 = \operatorname{Tor}_1^A(\kappa, M) \to \operatorname{Tor}_1^A(\kappa, M/xM) \to M/{\mathfrak{m}} M \xrightarrow{x} M/{\mathfrak{m}} M.
+$$
+
+  右端映射单射，故 $\operatorname{Tor}_1^A(\kappa, M/xM) = 0$；再由定理 10.31 得 $M/xM$ 在 $A$ 上平坦。 $\blacksquare$
+
+结合第 9.2 节命题 9.30（平坦态射的 Going-down 性质），平坦局部同态 $(A, {\mathfrak{m}}) \to (B, {\mathfrak{n}})$ 还满足**纤维维数公式** $\dim B = \dim A + \dim(B/{\mathfrak{m}} B)$（证明要点：上界对 $\dim A$ 归纳并取 ${\mathfrak{m}}$ 的参数系，下界用 Going-down 把 $A$ 的极大素理想链提升到 $B$ 中极小含 ${\mathfrak{m}} B$ 的素理想之下再与纤维链拼接）。推论 10.32 则是第 13.2 节中由纤维的 Jacobi 条件推出光滑态射平坦的关键代数引理。
+
 ## 10.3 Cohen–Macaulay 环、局部上同调与 Gorenstein 环
 
 ### 10.3.1 深度不超过维数
 
-> [!IMPORTANT] 引理 10.31
+> [!IMPORTANT] 引理 10.33
 > 设 $(A, {\mathfrak{m}})$ 为 Noether 局部环，$M, N$ 为非零有限模，则 $\operatorname{Ext}^i_A(N, M) = 0$ 对 $i < \operatorname{depth} M - \dim N$ 成立。
 
 **证明.** 对 $r = \dim N$ 归纳。$N$ 有滤链，逐次商为 $A/{\mathfrak{p}}_j$，${\mathfrak{p}}_j \in \operatorname{Supp} N$，$\dim A/{\mathfrak{p}}_j \le r$；由 $\operatorname{Ext}$ 的长正合列，只需对 $N = A/{\mathfrak{p}}$ 证明。$\dim A/{\mathfrak{p}} < r$ 时由归纳假设即得。设 $\dim A/{\mathfrak{p}} = r$。若 $r = 0$，则 ${\mathfrak{p}} = {\mathfrak{m}}$，结论即定理 10.17。若 $r > 0$，取 $x \in {\mathfrak{m}} \setminus {\mathfrak{p}}$，由 $0 \to A/{\mathfrak{p}} \xrightarrow{x} A/{\mathfrak{p}} \to A/({\mathfrak{p}} + xA) \to 0$ 与 $\dim A/({\mathfrak{p}} + xA) \le r - 1$，归纳假设给出 $\operatorname{Ext}^i_A(A/({\mathfrak{p}} + xA), M) = 0$（$i < \operatorname{depth} M - r + 1$）。长正合列
@@ -329,33 +409,33 @@ $$
 
   表明当 $i < \operatorname{depth} M - r$ 时，乘以 $x$ 是有限模 $\operatorname{Ext}^i_A(A/{\mathfrak{p}}, M)$ 的自同构，由 Nakayama 引理它为零。 $\blacksquare$
 
-> [!IMPORTANT] 定理 10.32（深度与维数）
+> [!IMPORTANT] 定理 10.34（深度与维数）
 > 设 $(A, {\mathfrak{m}})$ 为 Noether 局部环，$M \ne 0$ 为有限模。对每个 ${\mathfrak{p}} \in \operatorname{Ass} M$ 有 $\operatorname{depth} M \le \dim A/{\mathfrak{p}}$。特别地 $\operatorname{depth} M \le \dim M \le \dim A$。
 
-**证明.** ${\mathfrak{p}} \in \operatorname{Ass} M$ 给出单射 $A/{\mathfrak{p}} \hookrightarrow M$，故 $\operatorname{Hom}_A(A/{\mathfrak{p}}, M) \ne 0$；由引理 10.31（取 $i = 0$）得 $0 \ge \operatorname{depth} M - \dim A/{\mathfrak{p}}$。$\operatorname{Supp} M$ 的极小素理想属于 $\operatorname{Ass} M$，取其中使 $\dim A/{\mathfrak{p}}$ 最大者即得第二个不等式。 $\blacksquare$
+**证明.** ${\mathfrak{p}} \in \operatorname{Ass} M$ 给出单射 $A/{\mathfrak{p}} \hookrightarrow M$，故 $\operatorname{Hom}_A(A/{\mathfrak{p}}, M) \ne 0$；由引理 10.33（取 $i = 0$）得 $0 \ge \operatorname{depth} M - \dim A/{\mathfrak{p}}$。$\operatorname{Supp} M$ 的极小素理想属于 $\operatorname{Ass} M$，取其中使 $\dim A/{\mathfrak{p}}$ 最大者即得第二个不等式。 $\blacksquare$
 
-> [!IMPORTANT] 引理 10.33
+> [!IMPORTANT] 引理 10.35
 > 设 $(A, {\mathfrak{m}})$ 为 Noether 局部环，$M$ 为有限模，${\mathfrak{p}} \in \operatorname{Spec} A$，则 $\operatorname{depth} M_{\mathfrak{p}} + \dim A/{\mathfrak{p}} \ge \operatorname{depth} M$，其中 $M_{\mathfrak{p}}$ 的深度在 $A_{\mathfrak{p}}$ 上计算。
 
-**证明.** 若 $M_{\mathfrak{p}} = 0$ 或 $\operatorname{depth} M \le \dim A/{\mathfrak{p}}$，结论显然。否则对每个 ${\mathfrak{q}} \in \operatorname{Ass} M$，由定理 10.32 有 $\dim A/{\mathfrak{q}} \ge \operatorname{depth} M > \dim A/{\mathfrak{p}}$，故 ${\mathfrak{p}} \not\subseteq {\mathfrak{q}}$。由素理想回避取 $x \in {\mathfrak{p}}$ 不属于任何 ${\mathfrak{q}} \in \operatorname{Ass} M$，它是 $M$ 上的非零因子，其像是 $M_{\mathfrak{p}}$ 上的非零因子且属于 ${\mathfrak{p}} A_{\mathfrak{p}}$。由推论 10.18(1)，$M/xM$ 与 $M_{\mathfrak{p}}/xM_{\mathfrak{p}}$ 的深度各降 $1$，对 $\operatorname{depth} M$ 归纳即得。 $\blacksquare$
+**证明.** 若 $M_{\mathfrak{p}} = 0$ 或 $\operatorname{depth} M \le \dim A/{\mathfrak{p}}$，结论显然。否则对每个 ${\mathfrak{q}} \in \operatorname{Ass} M$，由定理 10.34 有 $\dim A/{\mathfrak{q}} \ge \operatorname{depth} M > \dim A/{\mathfrak{p}}$，故 ${\mathfrak{p}} \not\subseteq {\mathfrak{q}}$。由素理想回避取 $x \in {\mathfrak{p}}$ 不属于任何 ${\mathfrak{q}} \in \operatorname{Ass} M$，它是 $M$ 上的非零因子，其像是 $M_{\mathfrak{p}}$ 上的非零因子且属于 ${\mathfrak{p}} A_{\mathfrak{p}}$。由推论 10.18(1)，$M/xM$ 与 $M_{\mathfrak{p}}/xM_{\mathfrak{p}}$ 的深度各降 $1$，对 $\operatorname{depth} M$ 归纳即得。 $\blacksquare$
 
 ### 10.3.2 Cohen–Macaulay 模与环
 
-> [!NOTE] 定义 10.34（Cohen–Macaulay 模与环）
+> [!NOTE] 定义 10.36（Cohen–Macaulay 模与环）
 > 设 $(A, {\mathfrak{m}})$ 为 Noether 局部环。有限模 $M$ 称为 **Cohen–Macaulay 模**（Cohen–Macaulay module），若 $M = 0$ 或 $\operatorname{depth} M = \dim M$；若 $\operatorname{depth} M = \dim A$，称 $M$ 为**极大 Cohen–Macaulay 模**（maximal Cohen–Macaulay module）。$A$ 作为自身的模是 Cohen–Macaulay 模时，称 $A$ 为 Cohen–Macaulay 局部环。Noether 环 $A$ 称为 **Cohen–Macaulay 环**，若一切 $A_{\mathfrak{p}}$ 都是 Cohen–Macaulay 局部环。
 
-> [!IMPORTANT] 定理 10.35（Cohen–Macaulay 局部环的基本性质）
+> [!IMPORTANT] 定理 10.37（Cohen–Macaulay 局部环的基本性质）
 > 设 $(A, {\mathfrak{m}})$ 为维数 $d$ 的 Cohen–Macaulay 局部环。
 >
 > 1. 每个 ${\mathfrak{p}} \in \operatorname{Ass} A$ 满足 $\dim A/{\mathfrak{p}} = d$；特别地 $A$ 无嵌入素理想且等维。
 > 2. 对 $x_1, \dots, x_r \in {\mathfrak{m}}$：$\mathbf x$ 是正则序列当且仅当 $\dim A/(\mathbf x) = d - r$；此时 $A/(\mathbf x)$ 是维数 $d - r$ 的 Cohen–Macaulay 环。特别地，每个参数系都是正则序列。
 > 3. 对每个素理想 ${\mathfrak{p}}$，$A_{\mathfrak{p}}$ 是 Cohen–Macaulay 局部环，且 $\operatorname{ht} {\mathfrak{p}} + \dim A/{\mathfrak{p}} = d$。
 
-**证明.** (1) 由定理 10.32，$d = \operatorname{depth} A \le \dim A/{\mathfrak{p}} \le d$。
+**证明.** (1) 由定理 10.34，$d = \operatorname{depth} A \le \dim A/{\mathfrak{p}} \le d$。
 
   (2) 设 $\mathbf x$ 是正则序列。$x_1$ 是非零因子，不属于任何极小素理想（它们都在 $\operatorname{Ass} A$ 中），故 $\dim A/x_1A = d - 1$（第 9.3 节）；又由推论 10.18，$\operatorname{depth} A/x_1A = d - 1$，于是 $A/x_1A$ 是维数 $d - 1$ 的 Cohen–Macaulay 环，归纳即得。反之设 $\dim A/(\mathbf x) = d - r$。每模去一个元素维数至多降 $1$，故 $\dim A/(x_1, \dots, x_i) = d - i$ 对一切 $i$ 成立。若 $x_1$ 是零因子，则 $x_1 \in {\mathfrak{p}}$ 对某个 ${\mathfrak{p}} \in \operatorname{Ass} A$ 成立，由 (1) 得 $\dim A/x_1A \ge \dim A/{\mathfrak{p}} = d$，矛盾。故 $x_1$ 是非零因子，$A/x_1A$ 是维数 $d - 1$ 的 Cohen–Macaulay 环，对 $x_2, \dots, x_r$ 归纳。
 
-  (3) 由引理 10.33，$\operatorname{depth} A_{\mathfrak{p}} \ge d - \dim A/{\mathfrak{p}}$；由定理 10.32，$\operatorname{depth} A_{\mathfrak{p}} \le \dim A_{\mathfrak{p}} = \operatorname{ht} {\mathfrak{p}}$；而链的拼接总给出 $\operatorname{ht} {\mathfrak{p}} + \dim A/{\mathfrak{p}} \le d$。于是
+  (3) 由引理 10.35，$\operatorname{depth} A_{\mathfrak{p}} \ge d - \dim A/{\mathfrak{p}}$；由定理 10.34，$\operatorname{depth} A_{\mathfrak{p}} \le \dim A_{\mathfrak{p}} = \operatorname{ht} {\mathfrak{p}}$；而链的拼接总给出 $\operatorname{ht} {\mathfrak{p}} + \dim A/{\mathfrak{p}} \le d$。于是
   
 $$
 d - \dim A/{\mathfrak{p}} \le \operatorname{depth} A_{\mathfrak{p}} \le \operatorname{ht} {\mathfrak{p}} \le d - \dim A/{\mathfrak{p}},
@@ -363,32 +443,32 @@ $$
 
   各处取等号。 $\blacksquare$
 
-#### 例 10.36（Cohen–Macaulay 环与反例）
+#### 例 10.38（Cohen–Macaulay 环与反例）
 
-  (1) 由定理 10.26，正则局部环的正则参数系是长度为 $\dim A$ 的正则序列，故正则环是 Cohen–Macaulay 环；${\mathbb{Z}}$、$k[x_1, \dots, x_n]$ 与 Dedekind 整环都是。若 $A$ 为 Cohen–Macaulay 环、$x \in A$ 为非零因子，则在各局部化中应用定理 10.35(2) 可知 $A/xA$ 仍是 Cohen–Macaulay 环，故超曲面 $k[x_1, \dots, x_n]/(f)$（$f \ne 0$）都是 Cohen–Macaulay 环。
+  (1) 由定理 10.26，正则局部环的正则参数系是长度为 $\dim A$ 的正则序列，故正则环是 Cohen–Macaulay 环；${\mathbb{Z}}$、$k[x_1, \dots, x_n]$ 与 Dedekind 整环都是。若 $A$ 为 Cohen–Macaulay 环、$x \in A$ 为非零因子，则在各局部化中应用定理 10.37(2) 可知 $A/xA$ 仍是 Cohen–Macaulay 环，故超曲面 $k[x_1, \dots, x_n]/(f)$（$f \ne 0$）都是 Cohen–Macaulay 环。
 
   (2) 零维 Noether 局部环都是 Cohen–Macaulay 的。一维既约 Noether 局部环也是：$\operatorname{Ass} A$ 由极小素理想组成，${\mathfrak{m}} \notin \operatorname{Ass} A$，故 ${\mathfrak{m}}$ 含非零因子，$\operatorname{depth} A \ge 1 = \dim A$。例如十字形曲线 $k[x,y]_{(x,y)}/(xy)$（$x + y$ 是非零因子）与 ${\mathbb{Z}}[\sqrt5]_{(2, 1+\sqrt5)}$。
 
-  (3) $A = k[x,y]_{(x,y)}/(x^2, xy)$ 不是 Cohen–Macaulay 的：$\bar x \ne 0$ 而 ${\mathfrak{m}} \bar x = 0$，故 $\operatorname{depth} A = 0 < 1 = \dim A$；与定理 10.35(1) 相符，$\operatorname{Ass} A = \{(x), (x,y)\}$ 含嵌入素理想。
+  (3) $A = k[x,y]_{(x,y)}/(x^2, xy)$ 不是 Cohen–Macaulay 的：$\bar x \ne 0$ 而 ${\mathfrak{m}} \bar x = 0$，故 $\operatorname{depth} A = 0 < 1 = \dim A$；与定理 10.37(1) 相符，$\operatorname{Ass} A = \{(x), (x,y)\}$ 含嵌入素理想。
 
-  (4) 两张平面 $A = k[x,y,z,w]_{{\mathfrak{m}}}/I$，$I = (x,y) \cap (z,w) = (xz, xw, yz, yw)$，${\mathfrak{m}} = (x,y,z,w)$。$A$ 既约、$\operatorname{Ass} A = \{(x,y), (z,w)\}$，两个分支的维数都是 $2$，满足定理 10.35(1)。但 $x - z$ 不在两个极小素理想中，是非零因子，而 $A/(x - z) \cong k[x,y,w]_{{\mathfrak{m}}}/(x^2, xy, xw, yw)$ 中 $\bar x \ne 0$ 被极大理想零化，故 $\operatorname{depth} A = 1 < 2$，$A$ 不是 Cohen–Macaulay 的。
+  (4) 两张平面 $A = k[x,y,z,w]_{{\mathfrak{m}}}/I$，$I = (x,y) \cap (z,w) = (xz, xw, yz, yw)$，${\mathfrak{m}} = (x,y,z,w)$。$A$ 既约、$\operatorname{Ass} A = \{(x,y), (z,w)\}$，两个分支的维数都是 $2$，满足定理 10.37(1)。但 $x - z$ 不在两个极小素理想中，是非零因子，而 $A/(x - z) \cong k[x,y,w]_{{\mathfrak{m}}}/(x^2, xy, xw, yw)$ 中 $\bar x \ne 0$ 被极大理想零化，故 $\operatorname{depth} A = 1 < 2$，$A$ 不是 Cohen–Macaulay 的。
 
 > [!WARNING] 等维且无嵌入素理想不足以保证 Cohen–Macaulay
-> 定理 10.35(1) 只是必要条件，例 10.36(4) 的两张平面说明它不充分。失效由深度度量，等价地由 $\operatorname{Ext}^1_A(\kappa, A) \ne 0$ 或局部上同调 $H^1_{\mathfrak{m}}(A) \ne 0$ 度量（例 10.41）：去掉原点后两张平面不再连通，这类障碍在深度至少为 $2$ 的环中不会出现。另一种看法是平坦性：令 $u = x - z$、$v = y - w$，$A$ 是 $B = k[u,v]_{(u,v)}$ 上的有限模，一般纤维由两张平面各贡献一点，长度为 $2$，而原点纤维 $A/(u,v)A \cong k[x,y]/(x,y)^2$ 的长度为 $3$，故 $A$ 在正则环 $B$ 上不平坦。一般地，设 $B \to A$ 是 Noether 局部环之间的有限局部同态，$B$ 正则且 $\dim A = \dim B$，则 $A$ 在 $B$ 上平坦当且仅当 $A$ 是 Cohen–Macaulay 环：$A$ 作为有限 $B$-模平坦即自由，而由 Auslander–Buchsbaum 公式 $\operatorname{pd}_B A + \operatorname{depth}_B A = \dim B$，且 $A$ 作为 $B$-模的深度等于 $\operatorname{depth} A$，故 $A$ 自由当且仅当 $\operatorname{depth} A = \dim B = \dim A$。
+> 定理 10.37(1) 只是必要条件，例 10.38(4) 的两张平面说明它不充分。失效由深度度量，等价地由 $\operatorname{Ext}^1_A(\kappa, A) \ne 0$ 或局部上同调 $H^1_{\mathfrak{m}}(A) \ne 0$ 度量（例 10.43）：去掉原点后两张平面不再连通，这类障碍在深度至少为 $2$ 的环中不会出现。另一种看法是平坦性：令 $u = x - z$、$v = y - w$，$A$ 是 $B = k[u,v]_{(u,v)}$ 上的有限模，一般纤维由两张平面各贡献一点，长度为 $2$，而原点纤维 $A/(u,v)A \cong k[x,y]/(x,y)^2$ 的长度为 $3$，故 $A$ 在正则环 $B$ 上不平坦。一般地，设 $B \to A$ 是 Noether 局部环之间的有限局部同态，$B$ 正则且 $\dim A = \dim B$，则 $A$ 在 $B$ 上平坦当且仅当 $A$ 是 Cohen–Macaulay 环：$A$ 作为有限 $B$-模平坦即自由，而由 Auslander–Buchsbaum 公式 $\operatorname{pd}_B A + \operatorname{depth}_B A = \dim B$，且 $A$ 作为 $B$-模的深度等于 $\operatorname{depth} A$，故 $A$ 自由当且仅当 $\operatorname{depth} A = \dim B = \dim A$。
 
-> [!IMPORTANT] 定理 10.37（无混合性定理）
+> [!IMPORTANT] 定理 10.39（无混合性定理）
 > 设 $A$ 为 Cohen–Macaulay 环，$I = (x_1, \dots, x_r)$ 为真理想且 $\operatorname{ht} I = r$。则 $I$ **无混合**（unmixed）：$A/I$ 的每个相伴素理想都是 $I$ 的极小素理想，且高度为 $r$。
 
-**证明.** 设 ${\mathfrak{p}} \in \operatorname{Ass}_A(A/I)$，令 $B = A_{\mathfrak{p}}$，它是 Cohen–Macaulay 局部环，且 ${\mathfrak{p}} B \in \operatorname{Ass}_B(B/IB)$，即 $\operatorname{depth} B/IB = 0$。$IB$ 的每个极小素理想 ${\mathfrak{q}}$ 满足 $\operatorname{ht} {\mathfrak{q}} \le r$（Krull 高度定理）与 $\operatorname{ht} {\mathfrak{q}} \ge \operatorname{ht} I = r$，由定理 10.35(3) 得 $\dim B/{\mathfrak{q}} = \dim B - r$，从而 $\dim B/IB = \dim B - r$。由定理 10.35(2)，$\mathbf x$ 在 $B$ 中是正则序列且 $B/IB$ 是 Cohen–Macaulay 环，其深度为 $0$，故维数为 $0$。于是 ${\mathfrak{p}} B$ 是 $IB$ 的极小素理想且 $\operatorname{ht} {\mathfrak{p}} = \dim B = r$。 $\blacksquare$
+**证明.** 设 ${\mathfrak{p}} \in \operatorname{Ass}_A(A/I)$，令 $B = A_{\mathfrak{p}}$，它是 Cohen–Macaulay 局部环，且 ${\mathfrak{p}} B \in \operatorname{Ass}_B(B/IB)$，即 $\operatorname{depth} B/IB = 0$。$IB$ 的每个极小素理想 ${\mathfrak{q}}$ 满足 $\operatorname{ht} {\mathfrak{q}} \le r$（Krull 高度定理）与 $\operatorname{ht} {\mathfrak{q}} \ge \operatorname{ht} I = r$，由定理 10.37(3) 得 $\dim B/{\mathfrak{q}} = \dim B - r$，从而 $\dim B/IB = \dim B - r$。由定理 10.37(2)，$\mathbf x$ 在 $B$ 中是正则序列且 $B/IB$ 是 Cohen–Macaulay 环，其深度为 $0$，故维数为 $0$。于是 ${\mathfrak{p}} B$ 是 $IB$ 的极小素理想且 $\operatorname{ht} {\mathfrak{p}} = \dim B = r$。 $\blacksquare$
 
 在 $k[x_1, \dots, x_n]$ 中，由 $\operatorname{ht} I$ 个元素生成的理想因此都是无混合的。高度条件不可去掉：$(xy, xz) = (x) \cap (y, z)$ 的高度为 $1$ 却有两个生成元，其相伴素理想的高度为 $1$ 与 $2$；$(x^2, xy) = (x) \cap (x^2, y)$ 带有嵌入分支。
 
 ### 10.3.3 局部上同调
 
-> [!NOTE] 定义 10.38（局部上同调）
+> [!NOTE] 定义 10.40（局部上同调）
 > 设 $(A, {\mathfrak{m}})$ 为 Noether 局部环。对 $A$-模 $M$ 令 $\Gamma_{\mathfrak{m}}(M) = \{m \in M : {\mathfrak{m}}^t m = 0 \text{ 对某个 } t\}$，它是左正合函子。其右导出函子 $H^i_{\mathfrak{m}}(M) \coloneqq R^i\Gamma_{\mathfrak{m}}(M)$ 称为 $M$ 的**局部上同调**（local cohomology）。由 $\Gamma_{\mathfrak{m}}(M) = \varinjlim_t \operatorname{Hom}_A(A/{\mathfrak{m}}^t, M)$ 与滤过余极限的正合性，$H^i_{\mathfrak{m}}(M) \cong \varinjlim_t \operatorname{Ext}^i_A(A/{\mathfrak{m}}^t, M)$。
 
-> [!IMPORTANT] 命题 10.39（Čech 复形与 Koszul 复形）
+> [!IMPORTANT] 命题 10.41（Čech 复形与 Koszul 复形）
 > 设 $x_1, \dots, x_n \in {\mathfrak{m}}$ 满足 $\sqrt{(x_1, \dots, x_n)} = {\mathfrak{m}}$。Čech 复形
 >
 > $$
@@ -399,7 +479,7 @@ $$
 
 **证明要点.** $n = 1$ 时 $\varinjlim(M \xrightarrow{x} M \xrightarrow{x} \cdots) = M_x$，一般情形由张量积分解（命题 10.4(4)）得到第二个同构。$H^0(\check C^\bullet) = \operatorname{ker}(M \to \bigoplus M_{x_i})$ 由被各 $x_i$ 的幂零化的元素组成，因 $\sqrt{(\mathbf x)} = {\mathfrak{m}}$，它等于 $\Gamma_{\mathfrak{m}}(M)$。$\check C^\bullet(\mathbf x; -)$ 是正合函子，关键一步是验证对内射模 $E$，$\check C^\bullet(\mathbf x; E)$ 在正次数正合；于是 $\{H^i(\check C^\bullet(\mathbf x; -))\}$ 是可消去的上同调 $\delta$-函子，与 $R^i\Gamma_{\mathfrak{m}}$ 同构（导出函子的一般框架见卷一·第 10 章）。 $\blacksquare$
 
-> [!IMPORTANT] 定理 10.40（Grothendieck 消失与非消失定理）
+> [!IMPORTANT] 定理 10.42（Grothendieck 消失与非消失定理）
 > 设 $(A, {\mathfrak{m}})$ 为 Noether 局部环，$M \ne 0$ 为有限模，$t = \operatorname{depth} M$，$d = \dim M$。
 >
 > 1. $H^i_{\mathfrak{m}}(M) = 0$（$i < t$），且 $H^t_{\mathfrak{m}}(M) \ne 0$；
@@ -407,31 +487,31 @@ $$
 >
 >   特别地，$M$ 是 Cohen–Macaulay 模当且仅当恰有一个 $i$ 使 $H^i_{\mathfrak{m}}(M) \ne 0$。
 
-**(1) 的证明.** 由引理 10.31（$\dim A/{\mathfrak{m}}^s = 0$），$\operatorname{Ext}^i_A(A/{\mathfrak{m}}^s, M) = 0$ 对 $i < t$ 成立，取正向极限得消失性。非消失性对 $t$ 归纳：$t = 0$ 时 $\Gamma_{\mathfrak{m}}(M) \supseteq (0 :_M {\mathfrak{m}}) \ne 0$。$t \ge 1$ 时取 $M$-正则元 $x \in {\mathfrak{m}}$，短正合列 $0 \to M \xrightarrow{x} M \to M/xM \to 0$ 给出正合列 $0 = H^{t-1}_{\mathfrak{m}}(M) \to H^{t-1}_{\mathfrak{m}}(M/xM) \to H^t_{\mathfrak{m}}(M) \xrightarrow{x} H^t_{\mathfrak{m}}(M)$。由推论 10.18，$\operatorname{depth} M/xM = t - 1$，归纳假设给出 $H^{t-1}_{\mathfrak{m}}(M/xM) \ne 0$，故 $x$ 在 $H^t_{\mathfrak{m}}(M)$ 上有非零核，$H^t_{\mathfrak{m}}(M) \ne 0$。 $\blacksquare$
+**(1) 的证明.** 由引理 10.33（$\dim A/{\mathfrak{m}}^s = 0$），$\operatorname{Ext}^i_A(A/{\mathfrak{m}}^s, M) = 0$ 对 $i < t$ 成立，取正向极限得消失性。非消失性对 $t$ 归纳：$t = 0$ 时 $\Gamma_{\mathfrak{m}}(M) \supseteq (0 :_M {\mathfrak{m}}) \ne 0$。$t \ge 1$ 时取 $M$-正则元 $x \in {\mathfrak{m}}$，短正合列 $0 \to M \xrightarrow{x} M \to M/xM \to 0$ 给出正合列 $0 = H^{t-1}_{\mathfrak{m}}(M) \to H^{t-1}_{\mathfrak{m}}(M/xM) \to H^t_{\mathfrak{m}}(M) \xrightarrow{x} H^t_{\mathfrak{m}}(M)$。由推论 10.18，$\operatorname{depth} M/xM = t - 1$，归纳假设给出 $H^{t-1}_{\mathfrak{m}}(M/xM) \ne 0$，故 $x$ 在 $H^t_{\mathfrak{m}}(M)$ 上有非零核，$H^t_{\mathfrak{m}}(M) \ne 0$。 $\blacksquare$
 
-**(2) 的证明要点.** 取 $x_1, \dots, x_d \in {\mathfrak{m}}$ 使 $\dim M/(\mathbf x)M = 0$，则 $\sqrt{(\mathbf x) + \operatorname{Ann} M} = {\mathfrak{m}}$。局部上同调只依赖于 $M$ 作为 $A/\operatorname{Ann} M$-模的结构，故可在 $A/\operatorname{Ann} M$ 上用 $\mathbf x$ 的像计算，命题 10.39 中长度为 $d$ 的 Čech 复形给出 $i > d$ 时的消失性。由 Čech 复形的最高次项，$H^d_{\mathfrak{m}}(M) \cong \varinjlim_s M/(x_1^s, \dots, x_d^s)M$，转移映射为乘以 $x_1\cdots x_d$。$M$ 为 Cohen–Macaulay 模时 $\mathbf x$ 是 $M$-正则序列，这些转移映射都是单射，故极限非零。一般情形证明从略：关键困难在于说明 $M/(\mathbf x)M$ 中的元素不会在极限中消失；标准做法是完备化后把 $\hat A$ 写成正则局部环 $R$ 的商，由局部对偶把 $H^d_{\mathfrak{m}}(M)$ 的 Matlis 对偶化为 $\operatorname{Ext}^{\dim R - d}_R(M, R)$，再由 $R$ 为 Cohen–Macaulay 环得到后者非零。 $\blacksquare$
+**(2) 的证明要点.** 取 $x_1, \dots, x_d \in {\mathfrak{m}}$ 使 $\dim M/(\mathbf x)M = 0$，则 $\sqrt{(\mathbf x) + \operatorname{Ann} M} = {\mathfrak{m}}$。局部上同调只依赖于 $M$ 作为 $A/\operatorname{Ann} M$-模的结构，故可在 $A/\operatorname{Ann} M$ 上用 $\mathbf x$ 的像计算，命题 10.41 中长度为 $d$ 的 Čech 复形给出 $i > d$ 时的消失性。由 Čech 复形的最高次项，$H^d_{\mathfrak{m}}(M) \cong \varinjlim_s M/(x_1^s, \dots, x_d^s)M$，转移映射为乘以 $x_1\cdots x_d$。$M$ 为 Cohen–Macaulay 模时 $\mathbf x$ 是 $M$-正则序列，这些转移映射都是单射，故极限非零。一般情形证明从略：关键困难在于说明 $M/(\mathbf x)M$ 中的元素不会在极限中消失；标准做法是完备化后由 Cohen 结构定理（定理 9.50）把 $\hat A$ 写成完备正则局部环 $R$ 的商，由局部对偶把 $H^d_{\mathfrak{m}}(M)$ 的 Matlis 对偶化为 $\operatorname{Ext}^{\dim R - d}_R(M, R)$，再由 $R$ 为 Cohen–Macaulay 环得到后者非零。 $\blacksquare$
 
-#### 例 10.41（局部上同调的计算）
+#### 例 10.43（局部上同调的计算）
 
   (1) 对 $S = k[x,y]$ 与 ${\mathfrak{m}} = (x, y)$（分次情形同样适用上述定义），Čech 复形为 $S \to S_x \oplus S_y \to S_{xy}$。$S_x \cap S_y = S$ 推出 $H^0_{\mathfrak{m}}(S) = H^1_{\mathfrak{m}}(S) = 0$，而 $H^2_{\mathfrak{m}}(S) = S_{xy}/(S_x + S_y)$ 以 $x^{-a}y^{-b}$（$a, b \ge 1$）为 $k$-基。它不是有限生成模，但每个元素都被 ${\mathfrak{m}}$ 的幂零化。
 
-  (2) 对例 10.36(4) 的两张平面 $A$，有短正合列 $0 \to A \to A/(x,y) \oplus A/(z,w) \to \kappa \to 0$。$A/(x,y)$ 与 $A/(z,w)$ 是二维正则局部环，其 $H^0_{\mathfrak{m}}, H^1_{\mathfrak{m}}$ 为零，而 $H^0_{\mathfrak{m}}(\kappa) = \kappa$，$H^i_{\mathfrak{m}}(\kappa) = 0$（$i > 0$）。长正合列给出 $H^0_{\mathfrak{m}}(A) = 0$，$H^1_{\mathfrak{m}}(A) \cong \kappa$，$H^2_{\mathfrak{m}}(A) \cong H^2_{\mathfrak{m}}(A/(x,y)) \oplus H^2_{\mathfrak{m}}(A/(z,w))$。两个非零的局部上同调再次说明 $A$ 不是 Cohen–Macaulay 环。
+  (2) 对例 10.38(4) 的两张平面 $A$，有短正合列 $0 \to A \to A/(x,y) \oplus A/(z,w) \to \kappa \to 0$。$A/(x,y)$ 与 $A/(z,w)$ 是二维正则局部环，其 $H^0_{\mathfrak{m}}, H^1_{\mathfrak{m}}$ 为零，而 $H^0_{\mathfrak{m}}(\kappa) = \kappa$，$H^i_{\mathfrak{m}}(\kappa) = 0$（$i > 0$）。长正合列给出 $H^0_{\mathfrak{m}}(A) = 0$，$H^1_{\mathfrak{m}}(A) \cong \kappa$，$H^2_{\mathfrak{m}}(A) \cong H^2_{\mathfrak{m}}(A/(x,y)) \oplus H^2_{\mathfrak{m}}(A/(z,w))$。两个非零的局部上同调再次说明 $A$ 不是 Cohen–Macaulay 环。
 
 ### 10.3.4 Gorenstein 环与对偶化模导引
 
 设 $(A, {\mathfrak{m}}, \kappa)$ 为 Noether 局部环。对深度为 $t$ 的有限模 $M$，称 $r(M) = \dim_\kappa \operatorname{Ext}^t_A(\kappa, M)$ 为 $M$ 的**型**（type）。$A$ 的子模 $(0 :_A {\mathfrak{m}}) \cong \operatorname{Hom}_A(\kappa, A)$ 称为 $A$ 的**基座**（socle）；对 Artin 局部环，$\operatorname{depth} A = 0$，故 $r(A) = \dim_\kappa (0 :_A {\mathfrak{m}})$ 即基座的维数。
 
-> [!NOTE] 定义 10.42（Gorenstein 环）
+> [!NOTE] 定义 10.44（Gorenstein 环）
 > Noether 局部环 $A$ 称为 **Gorenstein 局部环**（Gorenstein local ring），若 $A$ 作为自身的模有有限内射维数 $\operatorname{inj.dim}_A A < \infty$。Noether 环称为 Gorenstein 环，若它在一切素理想处的局部化都是 Gorenstein 局部环。
 
-> [!IMPORTANT] 定理 10.43（Gorenstein 环的刻画）
+> [!IMPORTANT] 定理 10.45（Gorenstein 环的刻画）
 > 设 $(A, {\mathfrak{m}}, \kappa)$ 为维数 $d$ 的 Noether 局部环。下列条件等价：(i) $A$ 是 Gorenstein 环；(ii) $\operatorname{Ext}^i_A(\kappa, A) = 0$（$i \ne d$）且 $\operatorname{Ext}^d_A(\kappa, A) \cong \kappa$；(iii) $A$ 是 Cohen–Macaulay 环且 $r(A) = 1$；(iv) $A$ 是 Cohen–Macaulay 环，且对某个（从而每个）参数系 $\mathbf x$，Artin 环 $A/(\mathbf x)$ 的基座是一维的。此时 $\operatorname{inj.dim}_A A = d$。
 
 **证明要点.** 核心是 Bass 的结论：有限模 $N$ 的内射维数等于 $\sup\{i : \operatorname{Ext}^i_A(\kappa, N) \ne 0\}$，且有限时等于 $\operatorname{depth} A$。由此 (i)$\Rightarrow$(ii) 中 $\operatorname{Ext}^i(\kappa, A)$ 只能在 $i = \operatorname{depth} A = \operatorname{inj.dim} A$ 处非零，再结合 $\dim A \le \operatorname{inj.dim} A$ 与 Matlis 对偶得 $\operatorname{depth} A = d$ 及该 $\operatorname{Ext}$ 一维；(ii)$\Rightarrow$(iii) 由定理 10.17 直接得到。(iii)$\Leftrightarrow$(iv) 来自同构 $\operatorname{Ext}^d_A(\kappa, A) \cong \operatorname{Hom}_{A/(\mathbf x)}(\kappa, A/(\mathbf x))$（习题 10.5）。(iv)$\Rightarrow$(i) 需证明基座一维的 Artin 局部环自内射，并用正则序列把有限内射维数提升回 $A$；证明从略。 $\blacksquare$
 
 正则局部环是 Gorenstein 环：$\operatorname{gl.dim} A = d$ 迫使每个模的内射维数 $\le d$。若 $R$ 是 Gorenstein 局部环、$\mathbf f = f_1, \dots, f_c$ 是 $R$-正则序列，则 $R/(\mathbf f)$ 也是 Gorenstein 环（证明从略；与此相关，推论 10.8 给出 $\operatorname{Ext}^i_R(R/(\mathbf f), R)$ 只在 $i = c$ 处非零且同构于 $R/(\mathbf f)$）；$R$ 正则时称 $R/(\mathbf f)$ 为**完全交**（complete intersection）。Artin 情形下：$k[x,y]/(x^2, y^2)$ 的基座为 $k\cdot xy$，是 Gorenstein 环；$k[x,y]/(x,y)^2$ 的基座为 $kx \oplus ky$，是 Cohen–Macaulay 环而非 Gorenstein 环；$k[x,y,z]/(xy, xz, yz, x^2 - y^2, x^2 - z^2)$ 以 $1, x, y, z, x^2$ 为基，基座为 $k\cdot x^2$，是 Gorenstein 环，但其定义理想需要 $5$ 个生成元而高度为 $3$，不是完全交。于是有严格的包含链：正则 $\subsetneq$ 完全交 $\subsetneq$ Gorenstein $\subsetneq$ Cohen–Macaulay，最后一个包含的严格性由 $k[x,y]/(x,y)^2$ 给出，前两个由尖点与上述五个二次关系的例子给出。
 
-> [!NOTE] 定义 10.44（典范模）
+> [!NOTE] 定义 10.46（典范模）
 > 设 $A$ 为维数 $d$ 的 Cohen–Macaulay 局部环。有限模 $\omega_A$ 称为 $A$ 的**典范模**（canonical module，或对偶化模），若它是型为 $1$ 的极大 Cohen–Macaulay 模且内射维数有限。
 
 关于典范模有下列事实（证明从略）：典范模若存在则在同构意义下唯一；若 $A = R/I$，$R$ 为 Gorenstein 局部环，则 $\omega_A \cong \operatorname{Ext}^{c}_R(A, R)$，$c = \dim R - \dim A$，特别地完备 Cohen–Macaulay 局部环都有典范模；$A$ 是 Gorenstein 环当且仅当 $\omega_A \cong A$。对超曲面 $A = R/(f)$（$R$ 正则，$0 \ne f \in {\mathfrak{m}}_R$），推论 10.8 给出 $\omega_A = \operatorname{Ext}^1_R(A, R) \cong A$。典范模的意义在于**局部对偶**（local duality）：记 $E = E_A(\kappa)$ 为 $\kappa$ 的内射包，对有限模 $M$ 有
@@ -576,7 +656,7 @@ end KoszulMirror
 > - **深度的等价刻画**：对 Noether 局部环上的有限模 $M$，$\operatorname{depth} M$ 等于 ${\mathfrak{m}}$ 中极大 $M$-正则序列的公共长度，等于 $\min\{i : \operatorname{Ext}^i_A(\kappa, M) \ne 0\}$，等于 $n - \max\{i : H_i(\mathbf x; M) \ne 0\}$（$\mathbf x$ 生成 ${\mathfrak{m}}$），也等于 $\min\{i : H^i_{\mathfrak{m}}(M) \ne 0\}$；而 $\dim M = \max\{i : H^i_{\mathfrak{m}}(M) \ne 0\}$。
 > - **同调维数**：有限模的投射维数由 Betti 数 $\dim_\kappa \operatorname{Tor}_i^A(\kappa, M)$ 决定，Auslander–Buchsbaum 公式 $\operatorname{pd} M + \operatorname{depth} M = \operatorname{depth} A$ 把它与深度联系起来；局部环的整体维数等于 $\operatorname{pd} \kappa$。
 > - **分层**：正则（$\operatorname{gl.dim} A < \infty$，等价地 $\operatorname{pd} \kappa < \infty$）$\Rightarrow$ 完全交 $\Rightarrow$ Gorenstein（$\operatorname{inj.dim} A < \infty$，等价地 Cohen–Macaulay 且型为 $1$）$\Rightarrow$ Cohen–Macaulay（$\operatorname{depth} = \dim$，等价地局部上同调只在一个次数非零）。三大宇宙中的代表：${\mathbb{Z}}_{(p)}$ 与 $k[x_1, \dots, x_n]$ 正则；${\mathbb{Z}}[\sqrt5]_{(2, 1+\sqrt5)}$ 与尖点是完全交而非正则；$k[x,y]/(x,y)^2$ 是 Cohen–Macaulay 而非 Gorenstein；$k[x,y]/(x^2, xy)$ 与两张平面不是 Cohen–Macaulay；半单的 $M_n(k)$ 整体维数为 $0$。
-> - **跨章接口**：$\operatorname{Ext}$、$\operatorname{Tor}$ 与维数移位见第 5 章，Krull 维数、高度定理与参数系见第 9 章；导出函子的一般框架见卷一·第 10 章。局部对偶与典范模在第 13.1 节化为射影概形上的 Serre 对偶。$\operatorname{Sym}(V)$ 与 $\bigwedge(V^*)$ 的 Koszul 复形及 Hilbert 级数恒等式 $H_{\bigwedge V^*}(-t) H_{\operatorname{Sym} V}(t) = 1$ 是第 17 章 Koszul 对偶的出发点。对上同调集中在偶数次的闭定向流形，例如 $H^*({\mathbb{C}}\mathrm{P}^n; k) = k[h]/(h^{n+1})$，Poincaré 对偶表现为这个 Artin 局部环的基座一维，即 Gorenstein 性（见卷四·第 10 章）。
+> - **跨章接口**：$\operatorname{Ext}$、$\operatorname{Tor}$ 与维数移位见第 5 章，Krull 维数、高度定理、平坦 Going-down 与 Cohen 结构定理见第 9 章；导出函子的一般框架见卷一·第 10 章。平坦性的局部判据与切片法则（定理 10.31、推论 10.32）支撑第 13.2 节对光滑与平展态射的刻画；局部对偶与典范模在第 13.1 节化为射影概形上的 Serre 对偶。$\operatorname{Sym}(V)$ 与 $\bigwedge(V^*)$ 的 Koszul 复形及 Hilbert 级数恒等式 $H_{\bigwedge V^*}(-t) H_{\operatorname{Sym} V}(t) = 1$ 是第 17 章 Koszul 对偶的出发点。对上同调集中在偶数次的闭定向流形，例如 $H^*({\mathbb{C}}\mathrm{P}^n; k) = k[h]/(h^{n+1})$，Poincaré 对偶表现为这个 Artin 局部环的基座一维，即 Gorenstein 性（见卷四·第 10 章）。
 
 ## 本章习题
 
@@ -585,7 +665,7 @@ end KoszulMirror
 2. **10.2** **[基础]**
     设 $A = k[x,y]_{(x,y)}$，$M = A/(x^2, xy)$。(a) 证明 $\operatorname{depth} M = 0$；(b) 验证 $0 \to A \xrightarrow{(y,\, -x)^{\mathsf T}} A^2 \xrightarrow{(x^2,\ xy)} A \to M \to 0$ 是 $M$ 的极小自由分解；(c) 用 (a)(b) 验证 Auslander–Buchsbaum 公式，并求 $\operatorname{Ass}_A M$。
 3. **10.3** **[进阶]**
-    设 $B = k[t^2, t^3]$ 与 $C = k[t^3, t^4, t^5]$ 为 $k[t]$ 的子环，分别在由 $t$ 的正次幂生成的极大理想处局部化。(a) 证明二者都是一维 Cohen–Macaulay 局部整环，且 $B \cong k[x,y]_{(x,y)}/(y^2 - x^3)$；(b) 分别计算 Artin 环 $B/t^2B$ 与 $C/t^3C$ 的基座维数；(c) 由定理 10.43 判断 $B$ 是 Gorenstein 环而 $C$ 不是。
+    设 $B = k[t^2, t^3]$ 与 $C = k[t^3, t^4, t^5]$ 为 $k[t]$ 的子环，分别在由 $t$ 的正次幂生成的极大理想处局部化。(a) 证明二者都是一维 Cohen–Macaulay 局部整环，且 $B \cong k[x,y]_{(x,y)}/(y^2 - x^3)$；(b) 分别计算 Artin 环 $B/t^2B$ 与 $C/t^3C$ 的基座维数；(c) 由定理 10.45 判断 $B$ 是 Gorenstein 环而 $C$ 不是。
 4. **10.4** **[进阶]**
     设 $S = k[x_1, \dots, x_n]$ 为标准分次多项式环，$f_1, \dots, f_r$ 是次数分别为 $d_1, \dots, d_r$ 的齐次正则序列。利用 Koszul 分解证明 Hilbert 级数
     

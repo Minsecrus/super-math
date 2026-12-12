@@ -288,11 +288,51 @@ $$
 
   因 $\int_X 2g\,\mathrm{d}\mu < \infty$，两边消去得 $\limsup_{n\to\infty} \int_X |f_n - f|\,\mathrm{d}\mu \le 0$，即 $\int_X |f_n - f|\,\mathrm{d}\mu \to 0$；再由 $|\int f_n - \int f| \le \int |f_n - f|$ 即证极限换序。 $\blacksquare$
 
+控制收敛定理给出了 $L^1$ 收敛的充分条件，但在概率论与鞅论（第 20 章）中往往无法找到单一控制函数 $g \in L^1$。精确刻画 $L^1$ 收敛的充要条件需要引入**依测度收敛**与**一致可积性**：
+
+> [!NOTE] 定义 4.12（依测度收敛与一致可积性）
+> 设 $(X, \mathcal{F}, \mu)$ 为测度空间，$\{f_n\}_{n=1}^\infty$ 与 $f$ 为实/复值可测函数。
+>
+> 1. 称 $f_n$ **依测度收敛**（convergence in measure）于 $f$，记作 $f_n \xrightarrow{\mu} f$，若对一切 $\eta > 0$ 均有 $\lim_{n\to\infty} \mu\bigl(\{|f_n - f| > \eta\}\bigr) = 0$。
+> 2. 称集族 $\mathcal{C} \subseteq L^1(X, \mu)$ 是**等度可积的**（equi-integrable），若对任意 $\varepsilon > 0$ 存在 $\delta > 0$，使对一切满足 $\mu(E) < \delta$ 的 $E \in \mathcal{F}$ 皆有 $\sup_{f \in \mathcal{C}} \int_E |f|\,\mathrm{d}\mu < \varepsilon$。在有限测度空间（$\mu(X) < \infty$）中，称 $\mathcal{C}$ **一致可积**（uniformly integrable, UI），若
+>
+> $$
+> \lim_{K \to \infty} \sup_{f \in \mathcal{C}} \int_{\{|f| > K\}} |f|\,\mathrm{d}\mu = 0.
+> $$
+
+容易验证，当 $\mu(X) < \infty$ 时，**一致可积等价于 $L^1$ 一致有界（$\sup_{f \in \mathcal{C}} \|f\|_1 < \infty$）且等度可积**：若一致可积，取 $K$ 使截断尾部积分 $< \varepsilon/2$，立得 $\|f\|_1 \le K\mu(X) + \varepsilon/2$，且当 $\mu(E) < \delta \coloneqq \varepsilon/(2K)$ 时 $\int_E |f| \le K\mu(E) + \varepsilon/2 < \varepsilon$；反之由 Markov 不等式 $\mu(\{|f|>K\}) \le K^{-1}\sup\|f\|_1$，取 $K$ 充分大使测度小于 $\delta$ 即得截断尾趋零。典型例子包括被单一 $g \in L^1$ 控制的族，以及 $L^p$（$p > 1$）一致有界族（由 $\int_{\{|f|>K\}} |f| \le K^{1-p}\|f\|_p^p \to 0$）。
+
+> [!IMPORTANT] 定理 4.13（Vitali 收敛定理）
+> 设 $(X, \mathcal{F}, \mu)$ 为有限测度空间（$\mu(X) < \infty$），$\{f_n\}_{n=1}^\infty \subseteq L^1(X, \mu)$，$f$ 为可测函数。则以下两条等价：
+>
+> 1. $f \in L^1(X, \mu)$ 且 $f_n \to f$ 于 $L^1(X, \mu)$ 中强收敛（$\lim_{n\to\infty} \int_X |f_n - f|\,\mathrm{d}\mu = 0$）；
+> 2. $f_n \xrightarrow{\mu} f$ 且函数列 $\{f_n\}_{n=1}^\infty$ **一致可积**。
+
+**证明.** **(i) $\Rightarrow$ (ii)**：由 Markov 不等式，$\mu(\{|f_n - f| > \eta\}) \le \eta^{-1}\|f_n - f\|_1 \to 0$，故 $f_n \xrightarrow{\mu} f$，且明显 $\sup_n \|f_n\|_1 < \infty$。任给 $\varepsilon > 0$，取 $N$ 使对一切 $n > N$ 有 $\|f_n - f\|_1 < \varepsilon/2$。对单个 $L^1$ 函数 $h$，由 DCT 易知 $\lim_{\mu(E)\to 0} \int_E |h|\,\mathrm{d}\mu = 0$（可先截断 $|h|\wedge M$）。对有限族 $\{f, f_1, \dots, f_N\}$ 选取公共 $\delta > 0$，使当 $\mu(E) < \delta$ 时有 $\int_E |f|\,\mathrm{d}\mu < \varepsilon/2$ 且 $\max_{1\le n\le N}\int_E |f_n|\,\mathrm{d}\mu < \varepsilon$。对 $n > N$，则有 $\int_E |f_n|\,\mathrm{d}\mu \le \|f_n - f\|_1 + \int_E |f|\,\mathrm{d}\mu < \varepsilon$，故 $\{f_n\}$ 等度可积，从而一致可积。
+
+  **(ii) $\Rightarrow$ (i)**：先证 $f \in L^1(\mu)$。因 $f_n \xrightarrow{\mu} f$，可逐项抽取递增下标 $n_k$ 使 $\mu(A_k) < 2^{-k}$，其中 $A_k \coloneqq \{|f_{n_k} - f| > 2^{-k}\}$。由命题 4.2(1)，对任意 $N$ 有 $\mu\bigl(\bigcap_{m=1}^\infty \bigcup_{k=m}^\infty A_k\bigr) \le \sum_{k=N}^\infty 2^{-k} = 2^{1-N} \to 0$，故子列 $f_{n_k} \to f$ $\mu$-a.e.。再由 Fatou 引理 4.10 与一致可积蕴含的 $L^1$ 有界性，立得 $\int_X |f|\,\mathrm{d}\mu \le \liminf_{k\to\infty} \int_X |f_{n_k}|\,\mathrm{d}\mu \le \sup_n \|f_n\|_1 < \infty$，即 $f \in L^1(\mu)$。
+
+  现任取 $\varepsilon > 0$。由 $\{f_n\}$ 等度可积及 $f \in L^1(\mu)$，取 $\delta > 0$ 使当 $\mu(E) < \delta$ 时同时有 $\sup_n \int_E |f_n|\,\mathrm{d}\mu < \varepsilon/3$ 与 $\int_E |f|\,\mathrm{d}\mu < \varepsilon/3$。令 $\eta \coloneqq \frac{\varepsilon}{3(\mu(X)+1)}$ 并记 $E_n \coloneqq \{|f_n - f| > \eta\}$。因 $f_n \xrightarrow{\mu} f$，存在 $N$ 使对一切 $n \ge N$ 均有 $\mu(E_n) < \delta$。于是对一切 $n \ge N$：
+  
+$$
+\begin{aligned}
+\int_X |f_n - f|\,\mathrm{d}\mu
+    &= \int_{E_n} |f_n - f|\,\mathrm{d}\mu + \int_{X \setminus E_n} |f_n - f|\,\mathrm{d}\mu \\
+    &\le \int_{E_n} |f_n|\,\mathrm{d}\mu + \int_{E_n} |f|\,\mathrm{d}\mu + \eta\,\mu(X) \\
+    &< \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} = \varepsilon,
+\end{aligned}
+$$
+
+  即证 $f_n \to f$ 于 $L^1(X, \mu)$。 $\blacksquare$
+
+> **注 4.14（一般测度空间上的 Vitali 定理）**：
+  当 $\mu(X) = \infty$ 时，除等度可积性外，还需排除质量逃向无穷远，即补充**一致胎紧条件**（uniform tightness）：对任意 $\varepsilon > 0$，存在有限测度集 $F \in \mathcal{F}$（$\mu(F) < \infty$）使 $\sup_n \int_{X \setminus F} |f_n|\,\mathrm{d}\mu < \varepsilon$。在此两条与 $f_n \xrightarrow{\mu} f$ 同时成立时，仍有 $f_n \to f$ 于 $L^1(X, \mu)$（反之亦然）；控制收敛定理 4.11 恰为其特例。该定理将在第 20 章一致可积闭鞅定理中直接作为核心工具使用。
+
 ### 4.2.3 Littlewood 三原则：Egorov 与 Lusin 定理
 
 Littlewood 曾精辟总结测度论的几何直觉：在有限测度空间上，*几乎每个可测集近乎有限个区间之并，几乎每个可测函数近乎连续函数，几乎每个逐点收敛序列近乎一致收敛*。后两条分别对应下面的 Egorov 定理与 Lusin 定理。
 
-> [!IMPORTANT] 定理 4.12（Egorov 定理）
+> [!IMPORTANT] 定理 4.15（Egorov 定理）
 > 设 $(X, \mathcal{F}, \mu)$ 为**有限测度空间**（$\mu(X) < \infty$），实/复值可测函数列 $f_n \to f$ $\mu$-a.e.。则对任意 $\varepsilon > 0$，存在可测集 $E \in \mathcal{F}$ 满足 $\mu(X \setminus E) < \varepsilon$，使得 $f_n \to f$ 在 $E$ 上**一致收敛**。
 
 **证明.** 挖去零测集不妨设 $f_n \to f$ 处处成立。对每对正整数 $k, N \ge 1$，构造“尾部越界集”
@@ -309,12 +349,12 @@ $$
 
   则 $\mu(X \setminus E) = \mu(F) \le \sum_{k=1}^\infty \mu(B_{k, N_k}) < \sum_{k=1}^\infty \varepsilon 2^{-k} = \varepsilon$。而对任意 $k \ge 1$、一切 $n \ge N_k$ 及任意 $x \in E$，因 $x \notin B_{k, N_k}$，均有 $|f_n(x) - f(x)| < 1/k$，故 $f_n \to f$ 在 $E$ 上一致收敛。 $\blacksquare$
 
-> [!IMPORTANT] 定理 4.13（Lusin 定理）
+> [!IMPORTANT] 定理 4.16（Lusin 定理）
 > 设 $E \in \mathcal{L}(\mathbb{R}^d)$ 满足 $m(E) < \infty$，$f : E \to \mathbb{R}$ 为 Lebesgue 可测函数（几乎处处有限）。则对任意 $\varepsilon > 0$，存在紧子集 $K \subseteq E$ 使得 $m(E \setminus K) < \varepsilon$，且限制函数 $f|_K : K \to \mathbb{R}$ 在子空间拓扑下**连续**。
 
 **证明.** **第一步（简单函数情形）**。设 $\varphi = \sum_{j=1}^N c_j \mathbf{1}_{A_j}$，其中 $E = \bigsqcup_{j=1}^N A_j$ 为可测分划。由 Lebesgue 测度的内紧正则性（命题 4.5(3)），对每个 $j$ 取紧集 $K_j \subseteq A_j$ 使 $m(A_j \setminus K_j) < \varepsilon / N$。令 $K = \bigcup_{j=1}^N K_j$，则 $K$ 紧致且 $m(E \setminus K) < \varepsilon$。因两两不交的有限族紧集间具有严格正距离，$\varphi$ 在 $K$ 的每个点附近局部常值，故 $\varphi|_K$ 连续。
 
-  **第二步（一般可测函数）**。按 $f = f^+ - f^-$ 与命题 4.7，存在简单函数列 $\varphi_n \to f$ $m$-a.e.。对每个 $n \ge 1$ 应用第一步，取紧集 $K_n \subseteq E$ 使 $m(E \setminus K_n) < \varepsilon / 2^{n+1}$ 且 $\varphi_n|_{K_n}$ 连续。再由 Egorov 定理 4.12，存在可测集 $B \subseteq E$ 使 $m(E \setminus B) < \varepsilon / 4$ 且 $\varphi_n \to f$ 在 $B$ 上一致收敛；最后取紧集 $K_0 \subseteq B$ 使 $m(B \setminus K_0) < \varepsilon / 4$。令
+  **第二步（一般可测函数）**。按 $f = f^+ - f^-$ 与命题 4.7，存在简单函数列 $\varphi_n \to f$ $m$-a.e.。对每个 $n \ge 1$ 应用第一步，取紧集 $K_n \subseteq E$ 使 $m(E \setminus K_n) < \varepsilon / 2^{n+1}$ 且 $\varphi_n|_{K_n}$ 连续。再由 Egorov 定理 4.15，存在可测集 $B \subseteq E$ 使 $m(E \setminus B) < \varepsilon / 4$ 且 $\varphi_n \to f$ 在 $B$ 上一致收敛；最后取紧集 $K_0 \subseteq B$ 使 $m(B \setminus K_0) < \varepsilon / 4$。令
   
 $$
 K \coloneqq K_0 \cap \bigcap_{n=1}^{\infty} K_n.
@@ -328,7 +368,7 @@ $$
 
   在 $K$ 上，连续函数列 $\varphi_n|_K$ 一致收敛于 $f|_K$，故 $f|_K$ 连续。 $\blacksquare$
 
-注意 Lusin 定理断言的是*限制* $f|_K$ 连续，而非 $f$ 在 $K$ 中各点作为 $\mathbb{R}^d$ 上函数连续：例如 Dirichlet 函数 $D = \mathbf{1}_\mathbb{Q}$ 处处不连续，但挖去零测集 $\mathbb{Q}$ 后 $D|_{\mathbb{R}\setminus\mathbb{Q}} \equiv 0$ 连续。结合 Tietze 延拓定理，甚至可构造全局连续函数 $g \in C(\mathbb{R}^d)$ 使 $m(\{f \neq g\}) < \varepsilon$。
+注意 Lusin 定理断言的是*限制* $f|_K$ 连续，而非 $f$ 在 $K$ 中各点作为 $\mathbb{R}^d$ 上函数连续：例如 Dirichlet 函数 $D = \mathbf{1}_\mathbb{Q}$ 处处不连续，但挖去零测集 $\mathbb{Q}$ 后 $D|_{\mathbb{R}\setminus\mathbb{Q}} \equiv 0$ 连续。结合第 2 章 Tietze 延拓定理（定理 2.8），甚至可构造全局连续函数 $g \in C(\mathbb{R}^d)$ 使 $m(\{f \neq g\}) < \varepsilon$。
 
 ## 4.3 乘积测度、单调类思路与 Fubini–Tonelli 换序定理
 
@@ -336,12 +376,12 @@ $$
 
 为将矩形上的性质推广到整个 $\mathcal{F}_1 \otimes \mathcal{F}_2$，我们需要测度论中常用的集合归纳工具——Dynkin $\pi$-$\lambda$ 定理（与 Halmos 单调类定理等价）。
 
-> [!IMPORTANT] 引理 4.14（Dynkin $\pi$-$\lambda$ 定理）
+> [!IMPORTANT] 引理 4.17（Dynkin $\pi$-$\lambda$ 定理）
 > 设 $\mathcal{P} \subseteq \mathcal{P}(\Omega)$ 是对有限交封闭的**$\pi$-系**，$\mathcal{D} \subseteq \mathcal{P}(\Omega)$ 是包含 $\Omega$、对真差（$A \subseteq B \Rightarrow B \setminus A \in \mathcal{D}$）及递增可数并封闭的**$\lambda$-系（Dynkin 系）**。若 $\mathcal{P} \subseteq \mathcal{D}$，则必有 $\sigma(\mathcal{P}) \subseteq \mathcal{D}$。
 
 **证明.** 令 $\mathcal{D}_0$ 为包含 $\mathcal{P}$ 的最小 $\lambda$-系。只需证明 $\mathcal{D}_0$ 对有限交封闭，因为既对有限交封闭又对补与递增并封闭的集族必是 $\sigma$-代数。对任一 $A \in \mathcal{D}_0$，考察 $\mathcal{D}_A \coloneqq \{B \in \mathcal{D}_0 \mid A \cap B \in \mathcal{D}_0\}$，容易逐条验证 $\mathcal{D}_A$ 仍是 $\lambda$-系。若 $A \in \mathcal{P}$，因 $\mathcal{P}$ 是 $\pi$-系故 $\mathcal{P} \subseteq \mathcal{D}_A$，由最小性得 $\mathcal{D}_0 \subseteq \mathcal{D}_A$。由此反推：对任意 $B \in \mathcal{D}_0$ 皆有 $\mathcal{P} \subseteq \mathcal{D}_B$，再由最小性得 $\mathcal{D}_0 \subseteq \mathcal{D}_B$，即 $\mathcal{D}_0$ 对有限交封闭。故 $\sigma(\mathcal{P}) \subseteq \mathcal{D}_0 \subseteq \mathcal{D}$。 $\blacksquare$
 
-> [!IMPORTANT] 定理 4.15（乘积测度的存在唯一性）
+> [!IMPORTANT] 定理 4.18（乘积测度的存在唯一性）
 > 设 $(X, \mathcal{F}_1, \mu)$ 与 $(Y, \mathcal{F}_2, \nu)$ 为**$\sigma$-有限测度空间**。则对任意 $E \in \mathcal{F}_1 \otimes \mathcal{F}_2$：
 >
 > 1. 一切截面满足 $E_x \in \mathcal{F}_2$、$E^y \in \mathcal{F}_1$，且映射 $x \mapsto \nu(E_x)$ 与 $y \mapsto \mu(E^y)$ 分别 $\mathcal{F}_1$-可测与 $\mathcal{F}_2$-可测；
@@ -351,7 +391,7 @@ $$
 > (\mu \times \nu)(E) = \int_X \nu(E_x)\,\mathrm{d}\mu(x) = \int_Y \mu(E^y)\,\mathrm{d}\nu(y).
 > $$
 
-**证明梗概.** 先设 $\mu(X) < \infty, \nu(Y) < \infty$。令 $\mathcal{D}$ 为满足 $x \mapsto \nu(E_x)$、$y \mapsto \mu(E^y)$ 可测且 $\int_X \nu(E_x)\,\mathrm{d}\mu(x) = \int_Y \mu(E^y)\,\mathrm{d}\nu(y)$ 的全部集合 $E \in \mathcal{F}_1 \otimes \mathcal{F}_2$。显然矩形族 $\mathcal{P} = \{A \times B\}$ 是 $\pi$-系且 $\mathcal{P} \subseteq \mathcal{D}$；利用有限测度下集差可减性与单调收敛定理，立知 $\mathcal{D}$ 是 $\lambda$-系，故由引理 4.14 得 $\mathcal{D} = \mathcal{F}_1 \otimes \mathcal{F}_2$。定义 $(\mu\times\nu)(E) \coloneqq \int_X \nu(E_x)\,\mathrm{d}\mu(x)$，由 MCT 验得其为测度；若另一测度 $\pi$ 在矩形上与 $\mu\times\nu$ 一致，则 $\{\pi(E)=(\mu\times\nu)(E)\}$ 亦构成包含 $\mathcal{P}$ 的 $\lambda$-系，从而 $\pi = \mu \times \nu$。对一般 $\sigma$-有限空间，取递增有限测度耗尽 $X_k \uparrow X,\; Y_k \uparrow Y$，限制在 $X_k \times Y_k$ 上应用有限情形再令 $k \to \infty$ 借 MCT 过渡即证。 $\blacksquare$
+**证明梗概.** 先设 $\mu(X) < \infty, \nu(Y) < \infty$。令 $\mathcal{D}$ 为满足 $x \mapsto \nu(E_x)$、$y \mapsto \mu(E^y)$ 可测且 $\int_X \nu(E_x)\,\mathrm{d}\mu(x) = \int_Y \mu(E^y)\,\mathrm{d}\nu(y)$ 的全部集合 $E \in \mathcal{F}_1 \otimes \mathcal{F}_2$。显然矩形族 $\mathcal{P} = \{A \times B\}$ 是 $\pi$-系且 $\mathcal{P} \subseteq \mathcal{D}$；利用有限测度下集差可减性与单调收敛定理，立知 $\mathcal{D}$ 是 $\lambda$-系，故由引理 4.17 得 $\mathcal{D} = \mathcal{F}_1 \otimes \mathcal{F}_2$。定义 $(\mu\times\nu)(E) \coloneqq \int_X \nu(E_x)\,\mathrm{d}\mu(x)$，由 MCT 验得其为测度；若另一测度 $\pi$ 在矩形上与 $\mu\times\nu$ 一致，则 $\{\pi(E)=(\mu\times\nu)(E)\}$ 亦构成包含 $\mathcal{P}$ 的 $\lambda$-系，从而 $\pi = \mu \times \nu$。对一般 $\sigma$-有限空间，取递增有限测度耗尽 $X_k \uparrow X,\; Y_k \uparrow Y$，限制在 $X_k \times Y_k$ 上应用有限情形再令 $k \to \infty$ 借 MCT 过渡即证。 $\blacksquare$
 
 由乘积测度出发，沿“指示函数 $\to$ 简单函数 $\to$ 非负可测函数 $\to$ $L^1$ 函数”的标准逼近路径，即可得到重积分换序的基本定理：
 
@@ -366,7 +406,7 @@ flowchart LR
     n0_2 -->|"f=f^+-f^-"| n0_3
 ```
 
-> [!IMPORTANT] 定理 4.16（Tonelli 与 Fubini 换序定理）
+> [!IMPORTANT] 定理 4.19（Tonelli 与 Fubini 换序定理）
 > 设 $(X, \mathcal{F}_1, \mu)$ 与 $(Y, \mathcal{F}_2, \nu)$ 为 $\sigma$-有限测度空间，$f : X \times Y \to [-\infty, \infty]$ 为 $\mathcal{F}_1 \otimes \mathcal{F}_2$-可测函数。
 >
 > 1. **（Tonelli 定理，非负情形）** 若 $f \ge 0$，则 $x \mapsto \int_Y f(x,y)\,\mathrm{d}\nu(y)$ 与 $y \mapsto \int_X f(x,y)\,\mathrm{d}\mu(x)$ 分别可测，且允许无条件换序（取值为 $[0,\infty]$）：
@@ -380,11 +420,11 @@ flowchart LR
 > $$
 > 2. **（Fubini 定理，可积情形）** 若 $f \in L^1(\mu \times \nu)$（实践中常先对 $|f|$ 应用 Tonelli 判定任一累次积分有限），则对 $\mu$-a.e. $x$ 有 $f(x,\cdot) \in L^1(\nu)$，对 $\nu$-a.e. $y$ 有 $f(\cdot,y) \in L^1(\mu)$，两累次积分函数分属 $L^1(\mu)$ 与 $L^1(\nu)$，且上式等号精确成立。
 
-**证明.** (1) 当 $f = \mathbf{1}_E$ 时即为定理 4.15(2)；由积分线性性立即推广至一切非负简单函数。对一般 $f \ge 0$，取单调逼近简单函数列 $0 \le \varphi_n \uparrow f$（命题 4.7），对固定 $x$ 有 $\varphi_n(x, \cdot) \uparrow f(x, \cdot)$，由 MCT 得 $g_n(x) \coloneqq \int_Y \varphi_n(x, y)\,\mathrm{d}\nu(y) \uparrow \int_Y f(x,y)\,\mathrm{d}\nu(y)$（从而后者可测），再对外层积分用一次 MCT 即得 Tonelli 恒等式。
+**证明.** (1) 当 $f = \mathbf{1}_E$ 时即为定理 4.18(2)；由积分线性性立即推广至一切非负简单函数。对一般 $f \ge 0$，取单调逼近简单函数列 $0 \le \varphi_n \uparrow f$（命题 4.7），对固定 $x$ 有 $\varphi_n(x, \cdot) \uparrow f(x, \cdot)$，由 MCT 得 $g_n(x) \coloneqq \int_Y \varphi_n(x, y)\,\mathrm{d}\nu(y) \uparrow \int_Y f(x,y)\,\mathrm{d}\nu(y)$（从而后者可测），再对外层积分用一次 MCT 即得 Tonelli 恒等式。
 
   (2) 将 $f = f^+ - f^-$ 拆为正负部。因 $f^\pm \le |f| \in L^1(\mu \times \nu)$，对 $f^+$ 与 $f^-$ 应用 (1) 知 $\int_X (\int_Y f^\pm\,\mathrm{d}\nu)\,\mathrm{d}\mu < \infty$，从而使内层积分为 $+\infty$ 的 $x$ 构成 $\mu$-零测集。在此零测集外 $f(x, \cdot) \in L^1(\nu)$ 且 $\int_Y f = \int_Y f^+ - \int_Y f^-$，将 $f^+$ 与 $f^-$ 的 Tonelli 恒等式相减即得 Fubini 恒等式。 $\blacksquare$
 
-特别提醒：在 $\mathbb{R}^{d_1} \times \mathbb{R}^{d_2}$ 上，$\mathcal{L}(\mathbb{R}^{d_1}) \otimes \mathcal{L}(\mathbb{R}^{d_2}) \subsetneq \mathcal{L}(\mathbb{R}^{d_1+d_2})$（例如 $\{0\} \times V$ 是 $\mathbb{R}^2$ 的零测集因而是 Lebesgue 可测集，但其 $x=0$ 截面为 Vitali 不可测集 $V$），完备化 $\overline{m_{d_1} \times m_{d_2}}$ 才给出完整的 $m_{d_1+d_2}$，相应版本下“截面可测”仅需在几乎处处意义下成立，定理 4.16 依然成立。此外，作为 Tonelli 定理的几何特例，对非负可测函数 $f$ 考察图下区域 $U_f = \{(x, t) \in X \times (0, \infty) \mid t < f(x)\}$，立得**层蛋糕公式**（第 6 章命题 6.8 的基石）：
+特别提醒：在 $\mathbb{R}^{d_1} \times \mathbb{R}^{d_2}$ 上，$\mathcal{L}(\mathbb{R}^{d_1}) \otimes \mathcal{L}(\mathbb{R}^{d_2}) \subsetneq \mathcal{L}(\mathbb{R}^{d_1+d_2})$（例如 $\{0\} \times V$ 是 $\mathbb{R}^2$ 的零测集因而是 Lebesgue 可测集，但其 $x=0$ 截面为 Vitali 不可测集 $V$），完备化 $\overline{m_{d_1} \times m_{d_2}}$ 才给出完整的 $m_{d_1+d_2}$，相应版本下“截面可测”仅需在几乎处处意义下成立，定理 4.19 依然成立。此外，作为 Tonelli 定理的几何特例，对非负可测函数 $f$ 考察图下区域 $U_f = \{(x, t) \in X \times (0, \infty) \mid t < f(x)\}$，立得**层蛋糕公式**（第 6 章命题 6.11 的基石）：
 
 $$
 \int_X f\,\mathrm{d}\mu = \int_0^{\infty} \mu\bigl(\{x \in X \mid f(x) > t\}\bigr)\,\mathrm{d} t.
@@ -411,6 +451,42 @@ $$
 >
 >     原因在于极坐标下 $|f(r\cos\theta, r\sin\theta)| = r^{-2}|\cos 2\theta|$，从而 $\iint_{[0,1]^2} |f|\,\mathrm{d} x\,\mathrm{d} y \ge \int_0^1 r^{-2} \cdot r\,\mathrm{d} r \int_0^{\pi/2}|\cos 2\theta|\,\mathrm{d}\theta = +\infty$，正负奇异质量在原点处对数发散且彼此抵消，因此不可跳过对 $|f|$ 的 Tonelli 可积性检验而直接换序。
 > 2. **丢失 $\sigma$-有限条件**：在 $[0,1] \times [0,1]$ 上令 $\mu = m$（Lebesgue 测度）、$\nu = \#$（不可数集上的计数测度，**非 $\sigma$-有限**），取对角线示性函数 $f(x,y) = \mathbf{1}_{\{x=y\}}$。则 $\int_0^1 (\int_0^1 f\,\mathrm{d}\nu(y))\,\mathrm{d}\mu(x) = \int_0^1 1\,\mathrm{d} x = 1$，而 $\int_0^1 (\int_0^1 f\,\mathrm{d}\mu(x))\,\mathrm{d}\nu(y) = \int_0^1 0\,\mathrm{d}\#(y) = 0$，即使 $f \ge 0$ 也不能交换积分次序。
+
+### 4.3.1 无穷乘积概率空间与 Kolmogorov 扩张定理
+
+定理 4.18 处理了有限个空间的乘积测度。要严格构造随机序列 $(X_1, X_2, \dots)$ 或连续时间随机过程 $(X_t)_{t \in [0, \infty)}$（第 19–21 章），必须在任意指标集 $T$ 的无穷乘积空间 $\Omega \coloneqq \prod_{t \in T} S_t$ 上，从相容的有限维分布拼装出唯一的全局概率测度。
+
+对每个非空有限有序元组 $F = (t_1, \dots, t_k) \subseteq T$，记有限乘积 $S_F \coloneqq \prod_{j=1}^k S_{t_j}$ 及典范投影 $\pi_F : \Omega \to S_F$（以及 $F \subseteq G$ 时的坐标投影 $\pi_{G, F} : S_G \to S_F$）。无穷乘积 $\sigma$-代数 $\bigotimes_{t \in T} \mathcal{B}(S_t)$ 定义为由全部**可测柱集**（cylinder sets）$\pi_F^{-1}(B)$（$F \subset\subset T,\; B \in \mathcal{B}(S_F)$）生成的 $\sigma$-代数。
+
+> [!IMPORTANT] 定理 4.20（Kolmogorov 扩张（相容性）定理）
+> 设 $T$ 为任意非空指标集，对每个 $t \in T$ 设 $(S_t, d_t)$ 为 **Polish 空间**（完备可分度量空间，如 $\mathbb{R}^d$），配 Borel $\sigma$-代数 $\mathcal{B}(S_t)$。假设对每个有限有序元组 $F = (t_1, \dots, t_k) \subseteq T$ 均给定概率测度 $\mu_F$ 于 $(S_F, \mathcal{B}(S_F))$ 上，满足以下两条**相容性条件**：
+>
+> 1. **置换不变性**：对任意置换 $\sigma \in S_k$，坐标重排映射 $\tau_\sigma(x_1, \dots, x_k) \coloneqq (x_{\sigma(1)}, \dots, x_{\sigma(k)})$ 满足 $(\tau_\sigma)_* \mu_{(t_1,\dots,t_k)} = \mu_{(t_{\sigma(1)},\dots,t_{\sigma(k)})}$；
+> 2. **边缘相容性**：对任意 $F = (t_1, \dots, t_k)$ 与新增指标 $t_{k+1} \notin F$，边缘投影满足
+>
+> $$
+> \mu_{(t_1,\dots,t_k, t_{k+1})}(B \times S_{t_{k+1}}) = \mu_F(B), \qquad \forall B \in \mathcal{B}(S_F).
+> $$
+>
+>   则存在**唯一的**概率测度 $\mathbb{P}$ 于 $\bigl(\prod_{t\in T} S_t,\, \bigotimes_{t\in T} \mathcal{B}(S_t)\bigr)$ 上，使得对一切有限元组 $F \subseteq T$ 均有 $(\pi_F)_* \mathbb{P} = \mu_F$。
+
+**证明.** 令 $\mathcal{A}_0$ 为全部可测柱集 $\pi_F^{-1}(B)$ 构成的布尔代数。由两条相容性条件，集合函数 $\mathbb{P}_0(\pi_F^{-1}(B)) \coloneqq \mu_F(B)$ 不依赖表示元组 $F$ 的选取，在 $\mathcal{A}_0$ 上良定义且有限可加，并满足 $\mathbb{P}_0(\Omega) = 1$。若能证明 $\mathbb{P}_0$ 是 $\mathcal{A}_0$ 上的预测度（等价于对递降柱集列 $C_1 \supseteq C_2 \supseteq \cdots$，若 $\bigcap_{m=1}^\infty C_m = \emptyset$ 则 $\lim_{m\to\infty} \mathbb{P}_0(C_m) = 0$），则由 Hahn–Kolmogorov 扩张（定理 4.4）立得 $\sigma(\mathcal{A}_0) = \bigotimes_{t\in T}\mathcal{B}(S_t)$ 上的扩张 $\mathbb{P}$，且因 $\mathcal{A}_0$ 是 $\pi$-系，由 Dynkin $\pi$-$\lambda$ 引理 4.17 立得唯一性。
+
+  采用逆否法证空交连续性：设递降柱集列 $C_1 \supseteq C_2 \supseteq \cdots$ 满足 $\mathbb{P}_0(C_m) \ge \varepsilon > 0$（$\forall m \ge 1$），须证 $\bigcap_{m=1}^\infty C_m \neq \emptyset$。按需扩充有限指标集（补乘全空间因子），不妨设 $C_m = \pi_{F_m}^{-1}(B_m)$，其中递增有限集 $F_1 \subseteq F_2 \subseteq \cdots$（记并集 $\bigcup_{m=1}^\infty F_m = \{t_1, t_2, \dots\}$）。因有限乘积 $S_{F_m}$ 仍是 Polish 空间，其上任意 Borel 概率测度具有**内紧正则性**（Ulam 胎紧引理：借可分性将空间覆以可数个半径 $1/j$ 闭球，由测度下连续性逐级取有限并之交，结合完备性即得任意逼近的紧子集）。从而对每个 $m \ge 1$ 可选紧子集 $K_m \subseteq B_m$ 使 $\mu_{F_m}(B_m \setminus K_m) < \varepsilon / 2^{m+1}$。
+
+  令截断紧柱集 $\widetilde{K}_m \coloneqq \bigcap_{j=1}^m \pi_{F_j}^{-1}(K_j) \subseteq C_m$。由有限次可加性，
+  
+$$
+\begin{aligned}
+\mathbb{P}_0(C_m \setminus \widetilde{K}_m)
+    &\le \sum_{j=1}^{m} \mathbb{P}_0\bigl(\pi_{F_j}^{-1}(B_j \setminus K_j)\bigr) \\
+    &< \sum_{j=1}^{m} \frac{\varepsilon}{2^{j+1}} < \frac{\varepsilon}{2},
+\end{aligned}
+$$
+
+  故 $\mathbb{P}_0(\widetilde{K}_m) > \varepsilon/2 > 0$，特别地 $\widetilde{K}_m \neq \emptyset$。对每个 $m \ge 1$ 任取一点 $x^{(m)} \in \widetilde{K}_m$。对每个指标 $t_r \in \bigcup_m F_m$，记首次含 $t_r$ 的阶数为 $m_r$，则一切 $m \ge m_r$ 均满足 $x^{(m)}_{t_r} \in \pi_{F_{m_r}, \{t_r\}}(K_{m_r})$（该投影作为紧集连续像仍为紧致度量空间）。应用 Cantor 对角线抽取法，得子列 $(x^{(m_\ell)})_{\ell \ge 1}$ 使得对每一个 $r \ge 1$ 均有坐标收敛 $x^{(m_\ell)}_{t_r} \to x^*_{t_r} \in S_{t_r}$；对 $t \notin \bigcup_m F_m$ 任定一值 $x^*_t \in S_t$，拼得全局点 $x^* \in \Omega$。对每个固定 $j \ge 1$，当 $m_\ell \ge j$ 时有 $\pi_{F_j}(x^{(m_\ell)}) \in K_j$；因 $K_j$ 紧（从而闭），令 $\ell \to \infty$ 得 $\pi_{F_j}(x^*) \in K_j \subseteq B_j$，故 $x^* \in \bigcap_{j=1}^\infty C_j \neq \emptyset$。证毕。 $\blacksquare$
+
+Kolmogorov 扩张定理以 Polish 空间的拓扑完备性为支撑，奠定了现代随机过程理论的测度基础：一方面，它直接保证独立同分布随机变量列、离散/连续时间 Markov 链及一般高斯过程（第 19–20 章）的存在性；另一方面，当 $T = [0, 1]$ 不可数时，乘积 $\sigma$-代数 $\bigotimes_{t \in [0, 1]} \mathcal{B}(\mathbb{R})$ 中的任意事件仅依赖至多可数个时刻，因此“轨道连续”集 $C([0, 1])$ 甚至不是 $\bigotimes_{t\in[0,1]}\mathcal{B}(\mathbb{R})$-可测集——这正是第 21 章构造布朗运动时，必须在 Kolmogorov 扩张之外进一步借助 Kolmogorov 连续性修正定理或 Prokhorov 紧性（第 5 章定理 5.22）的原因。
 
 ## 4.4 数值镜像：胖 Cantor 集可积性对照与 Fubini 奇异核检验
 
@@ -503,7 +579,7 @@ $$
 3. **4.3** **[进阶]**
     **（Scheffé 引理）** 设 $\{f_n\}_{n=1}^\infty$ 与 $f$ 均为 $(X, \mathcal{F}, \mu)$ 上的非负可积函数，满足 $f_n \to f$ $\mu$-a.e. 且 $\lim_{n\to\infty} \int_X f_n\,\mathrm{d}\mu = \int_X f\,\mathrm{d}\mu$。证明 $f_n \to f$ 在 $L^1(\mu)$ 中强收敛：$\lim_{n\to\infty} \int_X |f_n - f|\,\mathrm{d}\mu = 0$（提示：考察 $g_n \coloneqq (f - f_n)^+ = \max(f - f_n, 0)$，利用 $|f - f_n| = 2(f - f_n)^+ - (f - f_n)$ 与 DCT）。
 4. **4.4** **[进阶]**
-    (a) 给出反例证明 Egorov 定理 4.12 中“$\mu(X) < \infty$”不可或缺；
+    (a) 给出反例证明 Egorov 定理 4.15 中“$\mu(X) < \infty$”不可或缺；
     (b) 严格证明胖 Cantor 集（Smith–Volterra–Cantor 集）$C_{\text{fat}} \subset [0, 1]$ 满足 $m(C_{\text{fat}}) = 1/2$ 且其内点为空，进而证明示性函数 $\mathbf{1}_{C_{\text{fat}}}$ 的下 Darboux 积分为 $0$、上 Darboux 积分为 $1/2$（故 Riemann 不可积），但 Lebesgue 积分为 $1/2$。
 5. **4.5** **[挑战]**
     **（Dirichlet 反常积分的 Fubini–DCT 严格求值）** 证明 $\frac{\sin x}{x} \notin L^1(0, \infty)$，但广义积分收敛于 $\pi/2$：

@@ -102,7 +102,7 @@
 \end{proposition}
 
 \begin{proof}
-  (1) $B$ 连通可解。设 $H\supseteq B$ 连通可解；由 Lie--Kolchin 定理 $H$ 稳定某个完全旗 $\mathcal F$，从而 $B$ 也稳定 $\mathcal F$。$k$ 无限，$B$ 含对角元两两不同的对角矩阵，故 $B$-稳定子空间是坐标直线之和；再由 $I+E_{ij}\in B$（$i<j$）把 $e_j$ 变为 $e_j+e_i$，$B$-稳定子空间只能是 $\langle e_1,\dots,e_i\rangle$，于是 $\mathcal F$ 是标准旗，$H\subseteq B$。故 $B$ 是 Borel 子群，由定理~\ref{thm:ch16-structure}(1) 其余 Borel 子群都是它的共轭。分块上三角群含 $B$，由定理~\ref{thm:ch16-structure}(2) 是抛物子群。反过来，包含 $B$ 的闭子群是若干 $B\dot wB$ 之并，可以证明它恰为某个 $P_I=\bigsqcup_{w\in W_I}B\dot wB$，其中 $W_I$ 是由 $I\subseteq\{s_1,\dots,s_{n-1}\}$ 生成的子群，$P_I$ 是相应的分块上三角群（证明从略；习题~3 验证 $n=3$ 时两个极大的 $P_I$ 满足 $P_i=B\sqcup B\dot s_iB$）。
+  (1) $B$ 连通可解。设 $H\supseteq B$ 连通可解；由 Lie--Kolchin 定理 $H$ 稳定某个完全旗 $\mathcal F$，从而 $B$ 也稳定 $\mathcal F$。$k$ 无限，$B$ 含对角元两两不同的对角矩阵，故 $B$-稳定子空间是坐标直线之和；再由 $I+E_{ij}\in B$（$i<j$）把 $e_j$ 变为 $e_j+e_i$，$B$-稳定子空间只能是 $\langle e_1,\dots,e_i\rangle$，于是 $\mathcal F$ 是标准旗，$H\subseteq B$。故 $B$ 是 Borel 子群，由定理~\ref{thm:ch16-structure}(1) 其余 Borel 子群都是它的共轭。分块上三角群含 $B$，由定理~\ref{thm:ch16-structure}(2) 是抛物子群。反过来，包含 $B$ 的闭子群是若干 $B\dot wB$ 之并，可以证明它恰为某个 $P_I=\bigsqcup_{w\in W_I}B\dot wB$，其中 $W_I$ 是由 $I\subseteq\{s_1,\dots,s_{n-1}\}$ 生成的子群，$P_I$ 是相应的分块上三角群（证明从略；习题~\ref{ex:ch16-3} 验证 $n=3$ 时两个极大的 $P_I$ 满足 $P_i=B\sqcup B\dot s_iB$）。
 
   (2) $R_u(\GL_n)$ 连通可解，含于某个 Borel 子群；它正规，而 Borel 子群两两共轭，故它含于每个 Borel 子群，特别地含于 $B\cap B^-=T$（$B^-$ 为下三角群，是 $B$ 被反序置换矩阵共轭所得）。$T$ 中幺幂元只有 $I$，故 $R_u(\GL_n)=1$。同理 $R(\GL_n)\subseteq T$；若 $t=\operatorname{diag}(t_1,\dots,t_n)\in R(\GL_n)$，由正规性 $(I+E_{ij})t(I-E_{ij})=t+(t_j-t_i)E_{ij}\in T$，得 $t_i=t_j$，故 $R(\GL_n)$ 含于纯量矩阵群；后者连通可解正规，故二者相等。对 $\SL_n$ 同样得 $R(\SL_n)\subseteq\mu_n\cdot I$，它是有限的，连通性迫使 $R(\SL_n)=1$。(3) $U$ 是 $B$ 的连通幺幂正规子群，$B/U\cong T$ 中无非平凡幺幂元。
 \end{proof}
@@ -153,6 +153,69 @@ $\GL_n$ 的根数据是 $(\Z^n,\{e_i-e_j\}_{i\neq j},\Z^n,\{e_i-e_j\}_{i\neq j})
 \begin{remark}[Schubert 胞腔与 Tits 系]\label{rem:ch16-tits}
   对任意域 $k$，令 $U_w=\{u\in U\mid u_{ab}=0\text{ 除非 }a<b,\ w^{-1}(a)>w^{-1}(b)\}\cong k^{\ell(w)}$，则 $u\mapsto u\dot wB$ 给出双射 $U_w\to B\dot wB/B$，旗簇 $G/B$ 分解为仿射空间 $\A^{\ell(w)}$ 之并（Schubert 胞腔）。抽象地，四元组 $(G,B,N,S)$（$N$ 为单项矩阵群，$S=\{s_i\}$）满足 \textbf{Tits 系}（Tits system，又称 BN 对）公理：$B,N$ 生成 $G$，$B\cap N=T\trianglelefteq N$，$W=N/T$ 由对合 $S$ 生成，$sBw\subseteq BwB\cup BswB$，$sBs\not\subseteq B$；由这些公理即可推出 $G=\bigsqcup_wBwB$。定理~\ref{thm:ch16-structure}(4) 的 Bruhat 分解就是这样得到的。
 \end{remark}
+
+\subsection{经典不变量理论与几何不变量理论（GIT）}\label{subsec:ch16-invariant-git}
+
+设 $k$ 为特征 $0$ 的代数闭域，$G$ 为线性约化群（例如有限群或连通约化代数群，定理~\ref{thm:ch16-structure}(3)）。当 $G$ 有理作用于有限维空间 $V$（从而经 $(g \cdot f)(v) = f(g^{-1}v)$ 作用于多项式环 $S = k[V] = \Sym(V^*)$）或有限生成交换 $k$-代数 $A$ 上时，\textbf{不变量环}（invariant ring）$A^G \coloneqq \{a \in A : g \cdot a = a,\ \forall g \in G\}$ 刻画群作用下的对称函数。由完全可约性，$A$ 分解为 $A^G$ 与其唯一 $G$-不变补 $A_G$（由所有非平凡不可约子表示张成）之直和；投影 $R \colon A \to A^G$ 称为 \textbf{Reynolds 算子}（Reynolds operator；对有限群即群平均 $R(a) = \frac1{|G|}\sum_{g \in G} g \cdot a$），它满足 $A^G$-模同态性质 $R(ha) = hR(a)$（$\forall h \in A^G,\ a \in A$）。
+
+\begin{theorem}[Hilbert 有限生成定理]\label{thm:ch16-hilbert-finiteness}
+  \idxtarget{idx:ch16-invariant-reynolds}设 $\Char k = 0$，$G$ 为线性约化群，有理作用于有限生成交换 $k$-代数 $A$ 上。则不变量环 $A^G$ 是有限生成 $k$-代数。
+\end{theorem}
+
+\begin{proof}
+  先设 $A = S = k[V] = \bigoplus_{d \ge 0} S_d$ 为标准分次多项式环（$G$ 保持每次分量），令 $S^G_+ \coloneqq \bigoplus_{d \ge 1} S^G_d$，并令 $I \coloneqq S \cdot S^G_+$ 为其在 $S$ 中生成的理想。由 Hilbert 基定理（定理~\ref{thm:ch9-hilbert-basis}），$I$ 有限生成，故存在有限个齐次不变量 $f_1, \dots, f_m \in S^G_+$ 使 $I = (f_1, \dots, f_m)S$。下对次数 $d \ge 0$ 归纳证明 $S^G = k[f_1, \dots, f_m]$：$d = 0$ 显然；若 $f \in S^G_d$（$d \ge 1$），则 $f \in I$，写 $f = \sum_{i=1}^m h_i f_i$，其中 $h_i \in S$ 齐次且 $\deg h_i = d - \deg f_i < d$。两边作用 Reynolds 算子 $R$ 得
+  \[
+    f = R(f) = \sum_{i=1}^m R(h_i)\,f_i.
+  \]
+  每个 $R(h_i) \in S^G$ 的次数严格小于 $d$，由归纳假设属于 $k[f_1, \dots, f_m]$，故 $f \in k[f_1, \dots, f_m]$。对一般有限生成代数 $A$，将生成元张成的有限维 $G$-不变子空间记为 $W$，得 $G$-等变满同态 $\pi \colon \Sym(W) \onto A$。因 $R$ 保持短正合列（线性约化性），$\pi(\Sym(W)^G) = A^G$，故 $A^G$ 是有限生成代数 $\Sym(W)^G$ 的商，亦有限生成。
+\end{proof}
+
+若 $G$ 不约化，结论可能失效：Nagata 构造了幺幂群 $\Ga^r$ 在多项式环上的线性作用使其不变量环不是有限生成的（Hilbert 第 14 问题的反例）。在有限群情形，不变量环的 Hilbert 级数与多项式结构由以下两条经典结果刻画。
+
+\begin{proposition}[Molien 公式与 Chevalley--Shephard--Todd 定理]\label{prop:ch16-molien-cst}
+  \idxtarget{idx:ch16-molien-cst}设 $\Char k = 0$，$G \le \GL(V)$ 为有限群（$\dim V = n$）。
+  \begin{enumerate}[leftmargin=2em, label=(\arabic*)]
+    \item （\textbf{Molien 公式}，Molien's formula）$k[V]^G$ 的 Hilbert 级数为
+    \[
+      \begin{aligned}
+        H_{k[V]^G}(t) &= \sum_{d \ge 0} \dim_k(k[V]^G_d)\,t^d \\
+        &= \frac{1}{|G|} \sum_{g \in G} \frac{1}{\det(I - t\,g)}.
+      \end{aligned}
+    \]
+    \item （\textbf{Chevalley--Shephard--Todd 定理}，陈述）$k[V]^G$ 同构于多项式环当且仅当 $G$ 由\textbf{伪反射}（pseudoreflections，即 $\rank(g - I) = 1$ 的有限阶变换）生成。
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}[(1) 的证明]
+  对每个 $d \ge 0$，$R|_{S_d} = \frac1{|G|}\sum_{g \in G} g|_{S_d}$ 是到 $S_d^G$ 的幂等投影，故 $\dim S_d^G = \tr(R|_{S_d}) = \frac1{|G|}\sum_{g \in G} \tr(g|_{\Sym^d V^*})$。设 $g$ 在 $V^*$ 上的特征值为 $\lambda_1, \dots, \lambda_n$（与 $g^{-1}$ 在 $V$ 上的特征值相同；因 $g$ 与 $g^{-1}$ 同跑遍 $G$，求和不变），则 $\sum_{d \ge 0} \tr(g|_{\Sym^d V^*})t^d = \prod_{i=1}^n (1 - \lambda_i t)^{-1} = \det(I - tg)^{-1}$。对 $g \in G$ 求平均即得。
+\end{proof}
+
+例如对称群 $S_n$ 由对换生成，$k[x_1, \dots, x_n]^{S_n} = k[e_1, \dots, e_n]$；一般有限 Coxeter 群与 Weyl 群（第~14.3 节）皆由反射生成，故其不变量环是多项式环，基本不变量的次数 $d_1, \dots, d_r$ 满足 $\prod d_i = |W|$ 与 $\sum(d_i - 1) = |\Phi^+|$。
+
+从几何角度看，若约化群 $G$ 作用于仿射簇 $X = \Spec A$，定理~\ref{thm:ch16-hilbert-finiteness} 给出有限型仿射簇 $X/\!\!/G \coloneqq \Spec A^G$，称为\textbf{仿射 GIT 商}（affine GIT quotient）。Reynolds 算子分离互不相交的闭 $G$-不变子集，故 $X/\!\!/G$ 的闭点恰好一一对应于 $X$ 中的\textbf{闭 $G$-轨道}（而非全体轨道：若一条轨道的闭包含另一条轨道，则在 $X/\!\!/G$ 中合并为同一点）。为构造射影簇的商（如第~13.3 节中的模空间），Mumford 发展了\textbf{几何不变量理论}（Geometric Invariant Theory，GIT）。
+
+\begin{definition}[半稳定点、稳定点与射影 GIT 商]\label{def:ch16-git}
+  \idxtarget{idx:ch16-git}设约化群 $G$ 作用于射影簇 $X$，并配有\textbf{$G$-线性化丰沛线丛}（$G$-linearized ample line bundle）$L$，使得分次截面环 $R(X, L) \coloneqq \bigoplus_{d \ge 0} H^0(X, L^{\otimes d})$ 带有有理 $G$-作用。
+  \begin{enumerate}[leftmargin=2em, label=(\arabic*)]
+    \item 点 $x \in X$ 称为\textbf{半稳定}（semistable，记作 $x \in X^{\mathrm{ss}}$），若存在 $d \ge 1$ 与 $G$-不变截面 $s \in H^0(X, L^{\otimes d})^G$ 使 $s(x) \neq 0$；
+    \item 点 $x \in X$ 称为\textbf{稳定}（stable，记作 $x \in X^{\mathrm{s}}$），若 $x \in X^{\mathrm{ss}}$，稳定子群 $G_x$ 有限，且轨道 $G \cdot x$ 在 $X^{\mathrm{ss}}$ 中闭；
+    \item 射影 \textbf{GIT 商}（GIT quotient）定义为 $X/\!\!/_{\!L}\,G \coloneqq \Proj R(X, L)^G$（由定理~\ref{thm:ch16-hilbert-finiteness} 为射影簇），连同好范畴商态射 $\pi \colon X^{\mathrm{ss}} \to X/\!\!/_{\!L}\,G$，其在稳定开集 $X^{\mathrm{s}}$ 上的限制是几何商（每条纤维恰为单条 $G$-轨道）。
+  \end{enumerate}
+\end{definition}
+
+实际判定稳定性的核心工具是将 $G$-作用限制到一切单参数子群 $\lambda \colon \Gm \to G$（余特征标）。
+
+\begin{theorem}[Hilbert--Mumford 数值判据，陈述]\label{thm:ch16-hilbert-mumford}
+  \idxtarget{idx:ch16-hilbert-mumford}设 $X \subseteq \PP(V)$ 为闭 $G$-不变子簇，$L = \OO_X(1)$ 带有来自线性表示 $G \to \GL(V)$ 的线性化。对 $x \in X$ 任取仿射锥代表元 $\tilde x \in V \setminus \{0\}$；对单参数子群 $\lambda \colon \Gm \to G$，将 $\tilde x$ 按 $\lambda(\Gm)$-权分解为 $\tilde x = \sum_{m \in \Z} \tilde x_m$（$\lambda(t)\tilde x_m = t^m \tilde x_m$），令 $\mu^L(x, \lambda) \coloneqq -\min\{m \in \Z : \tilde x_m \neq 0\}$（等价于 $\Gm$ 在极限点 $x_0 = \lim_{t \to 0}\lambda(t)\cdot x$ 处纤维 $L_{x_0}$ 上的权）。则
+  \[
+    \begin{aligned}
+      x \in X^{\mathrm{ss}} &\iff \mu^L(x, \lambda) \ge 0 \quad (\forall \lambda), \\
+      x \in X^{\mathrm{s}} &\iff \mu^L(x, \lambda) > 0 \quad (\forall \lambda \neq 1).
+    \end{aligned}
+  \]
+\end{theorem}
+
+例如，令 $G = \SL_2$ 对角作用于 $X = (\PP^1)^n$ 并取对称线性化 $L = \OO(1, \dots, 1)$，由定理~\ref{thm:ch16-hilbert-mumford} 立即可算出：$n$ 个点 $(p_1, \dots, p_n)$ 半稳定（分别地，稳定）当且仅当重合于同一点的个数不超过 $n/2$（分别地，严格小于 $n/2$）。当 $n = 4$ 时，GIT 商 $(\PP^1)^4/\!\!/\SL_2 \cong \PP^1$ 由交比参数化，三个半稳定但不稳定的边界点恰对应两两重合的构形。GIT 商因此为第~13.3 节中的商叠 $[X/G]$ 提供了射影概形逼近。
 
 % ============================================================================
 \section{Hopf 代数}\label{sec:ch16-hopf}
@@ -257,7 +320,7 @@ $\GL_n$ 的根数据是 $(\Z^n,\{e_i-e_j\}_{i\neq j},\Z^n,\{e_i-e_j\}_{i\neq j})
 \end{proof}
 
 \begin{pitfall}[只看表示环不能重构群；$S^2\neq\id$ 的后果]
-  (1) 二面体群 $D_8$ 与四元数群 $Q_8$ 都有四个一维表示与一个二维不可约表示 $\rho$，且 $\rho\otimes\rho$ 都分解为四个一维表示之和、$\chi\otimes\rho\cong\rho$：二者的特征标表与 Grothendieck 环同构，但 $D_8\not\cong Q_8$。由定理~\ref{thm:ch16-tannaka}(3)，二者的表示范畴连同遗忘函子不可能作为幺半范畴等价。重构所需的数据是整个张量结构（包括结合约束与纤维函子），而不只是张量积的分解规则。(2) 对 $S^2\neq\id$ 的 Hopf 代数，向量空间的典范同构 $V\to V^{**}$ 一般不是模同态：在 $V^{**}$ 上 $x$ 的作用对应 $S^2(x)$ 的作用。对 Sweedler 代数与第~\ref{subsec:ch16-uq} 小节的 $U_q(\fsl_2)$，$S^2$ 分别是 $g$ 与 $K$ 的共轭，用 $v\mapsto gv$ 或 $v\mapsto Kv$ 修正后才得到模同构；在群代数与包络代数中 $S^2=\id$，这一修正不出现。
+  (1) 二面体群 $D_4$ 与四元数群 $Q_8$ 都有四个一维表示与一个二维不可约表示 $\rho$，且 $\rho\otimes\rho$ 都分解为四个一维表示之和、$\chi\otimes\rho\cong\rho$：二者的特征标表与 Grothendieck 环同构，但 $D_4\not\cong Q_8$。由定理~\ref{thm:ch16-tannaka}(3)，二者的表示范畴连同遗忘函子不可能作为幺半范畴等价。重构所需的数据是整个张量结构（包括结合约束与纤维函子），而不只是张量积的分解规则。(2) 对 $S^2\neq\id$ 的 Hopf 代数，向量空间的典范同构 $V\to V^{**}$ 一般不是模同态：在 $V^{**}$ 上 $x$ 的作用对应 $S^2(x)$ 的作用。对 Sweedler 代数与第~\ref{subsec:ch16-uq} 小节的 $U_q(\fsl_2)$，$S^2$ 分别是 $g$ 与 $K$ 的共轭，用 $v\mapsto gv$ 或 $v\mapsto Kv$ 修正后才得到模同构；在群代数与包络代数中 $S^2=\id$，这一修正不出现。
 \end{pitfall}
 
 % ============================================================================
@@ -355,6 +418,27 @@ $q=1$ 时二次关系变为 $T_i^2=1$，$H_1(S_n)=A[S_n]$。若 $q\in A^\times$�
   (1) 上述半单性判据在单位根处失效。最小的例子是 $n=2$、$q=-1$：$H_{-1}(S_2)=\C[T]/(T+1)^2$ 含非零幂零元 $T+1$，不半单；障碍正是 $\sum_wq^{\ell(w)}=1+q$ 在 $q=-1$ 处为零。这与第~3.3 节中 $\Char k$ 整除 $|G|$ 时 Maschke 定理失效的现象平行。(2) 辫群不是对称群：$\sigma_i^2\neq1$。在下文的辫幺半范畴中，双重辫 $c_{W,V}c_{V,W}$（单值化，monodromy）一般不是恒等映射，它偏离恒等的程度正是链环不变量能够区分 Hopf 链环与平凡链环的来源；若 $c_{W,V}c_{V,W}=\id$ 恒成立，则范畴是对称的，辫群作用经 $S_n$ 分解，所得“链环不变量”只依赖于分支数。
 \end{pitfall}
 
+Iwahori--Hecke 代数在一般 Coxeter 群 $(W, S)$ 上同样存在，且除标准基 $\{T_w\}$ 外，还有一组编码 Schubert 簇奇点与 BGG 范畴 $\mathcal{O}$ 重数的典范基。在 $\mathcal{H} \coloneqq H_q(W) \otimes_{\Z[q]} \Z[q^{1/2}, q^{-1/2}]$ 上存在唯一的环对合 $h \mapsto \overline{h}$（\textbf{杆对合}，bar involution），满足 $\overline{q^{1/2}} = q^{-1/2}$ 与 $\overline{T_w} = (T_{w^{-1}})^{-1}$（对单反射即 $\overline{T_s} = T_s^{-1} = q^{-1}T_s - (1 - q^{-1})$）。记 $y \le w$ 为 $W$ 上的 \textbf{Bruhat 偏序}（$y$ 可由 $w$ 的某既约表达式删去若干因子得到）。
+
+\begin{theorem}[Kazhdan--Lusztig 基与多项式]\label{thm:ch16-kl}
+  \idxtarget{idx:ch16-kazhdan-lusztig}对每个 $w \in W$，存在唯一的元素 $C'_w \in \mathcal{H}$ 满足：
+  \begin{enumerate}[leftmargin=2em, label=(\arabic*)]
+    \item （自对偶性）$\overline{C'_w} = C'_w$；
+    \item （三角与次数条件）
+    \[
+      C'_w = q^{-\ell(w)/2} \sum_{y \le w} P_{y, w}(q)\, T_y,
+    \]
+    其中 $P_{w, w}(q) = 1$，且对一切 $y < w$，$P_{y, w}(q) \in \Z[q]$ 是次数不超过 $\frac12(\ell(w) - \ell(y) - 1)$ 的多项式。
+  \end{enumerate}
+  元素族 $\{C'_w\}_{w \in W}$ 构成 $\mathcal{H}$ 的自由 $\Z[q^{1/2}, q^{-1/2}]$-基，称为 \textbf{Kazhdan--Lusztig 基}（Kazhdan--Lusztig basis）；多项式 $P_{y, w}(q)$ 称为 \textbf{Kazhdan--Lusztig 多项式}（Kazhdan--Lusztig polynomials）。
+\end{theorem}
+
+证明从略（由归纳地以 $C'_s = q^{-1/2}(T_s + 1)$ 左乘并扣除高次误差项构造存在性，唯一性来自次数界与自对偶性）。例如在 $S_3$ 中一切 $P_{y, w}(q) = 1$（反映 $\GL_3/B$ 的所有 Schubert 簇光滑），而在 $S_4$ 中首次出现非常数多项式 $P_{s_2, s_2 s_1 s_3 s_2}(q) = 1 + q$（对应 $\GL_4/B$ 中第一个奇异 Schubert 簇）。几何上，$P_{y, w}(q)$ 的系数是 Schubert 簇 $\overline{B\dot wB/B}$ 在点 $\dot y B$ 处交上同调的维数，故系数皆非负（对一般 Coxeter 群的非负性由 Elias--Williamson 经 Soergel 双模证明）；表示论上，Kazhdan--Lusztig 猜想断言第~15.2 节 BGG 范畴 $\mathcal{O}_0$ 中 Verma 模与单模的转换重数恰由 $P_{y, w}(1)$ 给出。
+
+\begin{remark}[$D$-模、特征簇与 Riemann--Hilbert 对应]\label{rem:ch16-d-modules}
+  \idxtarget{idx:ch16-d-modules}连接第~15.2 节 BGG 范畴 $\mathcal{O}$ 与上述 Schubert 簇几何的桥梁是 \textbf{$D$-模理论}（theory of $D$-modules）。设 $X$ 为 $\C$ 上 $n$ 维光滑代数簇，$\mathcal{D}_X$ 为 $X$ 上代数线性微分算子层（在 $X = \A^n$ 上，整体截面即第~15.2 节 Weyl 代数的 $n$ 元版本 $A_n = \C\langle x_1, \dots, x_n, \partial_1, \dots, \partial_n\rangle/([\partial_i, x_j] = \delta_{ij})$）。按微分阶数的滤过 $F_\bullet \mathcal{D}_X$ 的相伴分次层同构于余切丛上的函数层 $\gr^F \mathcal{D}_X \cong \pi_*\OO_{T^*X}$。对凝聚 $\mathcal{D}_X$-模 $\mathcal{M}$ 取好滤过 $F_\bullet \mathcal{M}$，则 $\gr^F \mathcal{M}$ 在 $T^*X$ 中的支集与好滤过选取无关，称为 $\mathcal{M}$ 的\textbf{特征簇}（characteristic variety）$\operatorname{Ch}(\mathcal{M}) \subseteq T^*X$。由 Gabber 对合性定理，$\operatorname{Ch}(\mathcal{M})$ 在辛流形 $T^*X$ 中余迷向，特别地对非零 $\mathcal{M}$ 成立 \textbf{Bernstein 不等式} $\dim \operatorname{Ch}(\mathcal{M}) \ge \dim X = n$；达到极小维数 $\dim \operatorname{Ch}(\mathcal{M}) = n$ 者称为\textbf{完整 $D$-模}（holonomic $D$-module，对应解空间局部有限维的最大过定线性偏微分方程组）。Kashiwara--Mebkhout 的 \textbf{Riemann--Hilbert 对应}断言，解复形函子给出 $X$ 上正则完整 $D$-模范畴到 $X^{\mathrm{an}}$ 上反常层范畴（第~13.3 节）的等价；而在旗簇 $X = G/B$ 上，Beilinson--Bernstein 局部化将具有支配正则中心特征标的 $U(\fg)$-模（含范畴 $\mathcal{O}_0$）等价于 $\mathcal{D}_{G/B}$-模，从而经 Riemann--Hilbert 对应与交上同调证明了 Kazhdan--Lusztig 猜想。
+\end{remark}
+
 \subsection{量子包络代数 \texorpdfstring{$U_q(\fsl_2)$}{Uq(sl2)}}\label{subsec:ch16-uq}
 
 本小节 $k$ 为特征 $0$ 的域，$q\in k^\times$ 且 $q^2\neq1$。量子数 $[n]_q=(q^n-q^{-n})/(q-q^{-1})$，$[n]_q!=[1]_q\cdots[n]_q$；在不致混淆时省略下标 $q$。
@@ -397,7 +481,7 @@ $q=1$ 时二次关系变为 $T_i^2=1$，$H_1(S_n)=A[S_n]$。若 $q\in A^\times$�
 \end{proposition}
 
 \begin{proof}[证明要点]
-  $K$ 的两条关系由权的移动 $q^{\pm2}$ 立得。$[E,F]v_j=([j+1][n-j]-[j][n-j+1])v_j$，而展开分子可得恒等式 $[j+1][n-j]-[j][n-j+1]=[n-2j]=\frac{q^{n-2j}-q^{2j-n}}{q-q^{-1}}$，正是 $\frac{K-K^{-1}}{q-q^{-1}}$ 在 $v_j$ 上的值。$q$ 非单位根时 $[m]\neq0$（$m\ge1$）且诸 $q^{n-2j}$ 两两不同，任一非零子模含某个 $v_j$，再用 $E,F$ 得到全部基向量。分类与第~15.2 节 $\fsl_2$ 的情形平行：$K$ 的特征向量经 $E$ 提升权 $q^2$ 倍，有限维迫使存在 $Ev=0$ 的最高权向量；由 $EF^jv=[j](\lambda q^{1-j}-\lambda^{-1}q^{j-1})/(q-q^{-1})\,F^{j-1}v$（$Kv=\lambda v$）与 $F^{n+1}v=0$ 得 $\lambda=\pm q^n$。完全可约性用量子 Casimir 元（习题~5）。
+  $K$ 的两条关系由权的移动 $q^{\pm2}$ 立得。$[E,F]v_j=([j+1][n-j]-[j][n-j+1])v_j$，而展开分子可得恒等式 $[j+1][n-j]-[j][n-j+1]=[n-2j]=\frac{q^{n-2j}-q^{2j-n}}{q-q^{-1}}$，正是 $\frac{K-K^{-1}}{q-q^{-1}}$ 在 $v_j$ 上的值。$q$ 非单位根时 $[m]\neq0$（$m\ge1$）且诸 $q^{n-2j}$ 两两不同，任一非零子模含某个 $v_j$，再用 $E,F$ 得到全部基向量。分类与第~15.2 节 $\fsl_2$ 的情形平行：$K$ 的特征向量经 $E$ 提升权 $q^2$ 倍，有限维迫使存在 $Ev=0$ 的最高权向量；由 $EF^jv=[j](\lambda q^{1-j}-\lambda^{-1}q^{j-1})/(q-q^{-1})\,F^{j-1}v$（$Kv=\lambda v$）与 $F^{n+1}v=0$ 得 $\lambda=\pm q^n$。完全可约性用量子 Casimir 元（习题~\ref{ex:ch16-5}）。
 \end{proof}
 
 对一般的复单李代数 $\fg$（Cartan 矩阵 $a_{ij}=\langle\alpha_i,\alpha_j^\vee\rangle$，第~14.3 节），Drinfeld--Jimbo 量子群 $U_q(\fg)$ 由 $E_i,F_i,K_i^{\pm1}$ 生成，记 $q_i=q^{(\alpha_i,\alpha_i)/2}$，关系为 $K_iE_jK_i^{-1}=q^{(\alpha_i,\alpha_j)}E_j$、$K_iF_jK_i^{-1}=q^{-(\alpha_i,\alpha_j)}F_j$、$[E_i,F_j]=\delta_{ij}\frac{K_i-K_i^{-1}}{q_i-q_i^{-1}}$，以及量子 Serre 关系（$i\neq j$，$m=1-a_{ji}$）
@@ -589,29 +673,29 @@ theorem bruhat_F3 : 216 * poin 3 = (27 - 1) * (27 - 3) * (27 - 9) := by decide
   \begin{itemize}[leftmargin=1.6em]
     \item \textbf{群与 Hopf 代数}：仿射群概形与交换 Hopf 代数反等价（米田引理，卷一·第~4 章；仿射概形与交换环的反等价，第~12.1 节）。群的表示等同于坐标环的余模，$\Gm^r$ 的表示等同于 $\Z^r$-分次。李代数由对偶数点给出，但在特征 $p$ 下域值点与李代数都不足以决定群（$\mu_p$）。
     \item \textbf{约化群的完全不变量}：代数闭域上连通约化群在同构下由根数据 $(X^*,\Phi,X_*,\Phi^\vee)$ 完全分类；半单部分的根系回到第~14.3 节的 Dynkin 图，而根数据还记录了中心与基本群（$\SL_n$ 与 $\PGL_n$ 的区别）。旗对的 $G$-轨道由 Weyl 群完全分类（Bruhat 分解），胞腔大小 $|B|q^{\ell(w)}$ 使 $|G(\F_q)|$ 与旗簇点数成为 $q$ 的多项式；旗簇的点数 $\sum_wq^{\ell(w)}$ 与第~13.3 节 Weil 猜想的框架一致：它的 $\ell$-进上同调集中在偶数次，第 $2i$ 个 Betti 数为长度等于 $i$ 的 $w$ 的个数。
-    \item \textbf{表示范畴的层次}：双代数给出幺半范畴，Hopf 代数给出刚性，准三角结构给出辫结构，三角结构给出对称结构（卷一·第~12 章）；Tannaka 重构从带纤维函子的张量范畴恢复 Hopf 代数，但 Grothendieck 环不够（$D_8$ 与 $Q_8$）。
-    \item \textbf{形变}：Hecke 代数 $H_q(S_n)$ 是 $\Z[S_n]$ 的平坦形变，$q$ 为素数幂时等于 $\End_G(\Ind_B^G\mathbf1)$；$q=1$ 回到第~3.3 节的对称群表示，单位根处的不半单性与模表示中 Maschke 定理的失效平行。$U_q(\fg)$ 是 $U(\fg)$（第~15.2 节）的形变，$q$ 非单位根时 $U_q(\fsl_2)$ 的有限维不可约表示由 $(n,\pm)$ 完全分类，与 $\fsl_2$ 平行。
+    \item \textbf{表示范畴与不变量}：双代数给出幺半范畴，Hopf 代数给出刚性，准三角结构给出辫结构，三角结构给出对称结构（卷一·第~12 章）；Tannaka 重构从带纤维函子的张量范畴恢复 Hopf 代数，但 Grothendieck 环不够（$D_4$ 与 $Q_8$）。在几何作用一侧，线性约化群的不变量环有限生成（Hilbert），伪反射群给出多项式不变量环（Chevalley--Shephard--Todd），GIT 商 $X/\!\!/_{\!L}\,G$ 借助 Hilbert--Mumford 数值判据为第~13.3 节商叠 $[X/G]$ 提供射影概形模型。
+    \item \textbf{形变与 $D$-模}：Hecke 代数 $H_q(S_n)$ 是 $\Z[S_n]$ 的平坦形变，$q$ 为素数幂时等于 $\End_G(\Ind_B^G\mathbf1)$，其 Kazhdan--Lusztig 基与多项式 $P_{y,w}(q)$ 经完整 $D$-模、Beilinson--Bernstein 局部化与 Riemann--Hilbert 对应连通 Schubert 簇交上同调与 BGG 范畴 $\mathcal{O}$；$q=1$ 回到第~3.3 节的对称群表示，单位根处的不半单性与模表示中 Maschke 定理的失效平行。$U_q(\fg)$ 是 $U(\fg)$（第~15.2 节）的形变，$q$ 非单位根时 $U_q(\fsl_2)$ 的有限维不可约表示由 $(n,\pm)$ 完全分类，与 $\fsl_2$ 平行。
     \item \textbf{辫与纽结}：泛 $R$-矩阵满足 Yang--Baxter 方程，给出辫群表示；二维表示上它经 $H_{q^2}(S_n)$ 分解，量子化 Schur--Weyl 对偶，并以加权迹给出 Jones 多项式（卷四·第~13 章）。
   \end{itemize}
 \end{masterbox}
 
 % ============================================================================
 \begin{exercises}
-  \item \easy
+  \item \label{ex:ch16-1}\easy
     设 $n\ge1$。(a) 写出 $\OO(\mu_n)=k[T]/(T^n-1)$ 上的 $\Delta,\varepsilon,S$，并验证理想 $(T^n-1)\subseteq k[T,T^{-1}]$ 满足 $\Delta(T^n-1)\in(T^n-1)\otimes\OO(\Gm)+\OO(\Gm)\otimes(T^n-1)$、$\varepsilon(T^n-1)=0$、$S(T^n-1)\in(T^n-1)$。(b) 用对偶数证明 $\Lie(\mu_n)=\{a\in k\mid na=0\}$。(c) 设 $\Char k=p$，证明对每个域 $K\supseteq k$ 都有 $\mu_p(K)=\{1\}$，而 $\Lie(\mu_p)=k$，并说明 Frobenius 同态 $\Gm\to\Gm$，$t\mapsto t^p$ 的核是 $\mu_p$。
 
-  \item \easy
+  \item \label{ex:ch16-2}\easy
     考虑例~\ref{ex:ch16-sweedler} 的 Sweedler 代数 $H_4$。(a) 计算 $S$ 在基 $1,g,x,gx$ 上的值，验证 $S^2\neq\id$ 而 $S^4=\id$。(b) 求 $H_4$ 的全部类群元。(c) 求满足 $\Delta(y)=y\otimes1+g\otimes y$ 的全部 $y\in H_4$，证明它们构成以 $x$ 与 $1-g$ 为基的二维空间。
 
-  \item \med
+  \item \label{ex:ch16-3}\med
     设 $G=\GL_3(k)$，$B$ 为上三角子群，$s_1=(1\ 2)$，$s_2=(2\ 3)$。(a) 令 $P_1$（$P_2$）为在第 $1,2$ 行列（第 $2,3$ 行列）处有一个 $2\times2$ 对角块的分块上三角群。证明 $P_1$ 是平面 $\langle e_1,e_2\rangle$ 的稳定子群，$P_2$ 是直线 $\langle e_1\rangle$ 的稳定子群，并证明 $P_i=B\sqcup B\dot s_iB$。(b) 取 $k=\F_q$，计算 $|P_1|,|P_2|$，并由 $G/P_i$ 的元素个数求出 $\F_q^3$ 中直线与平面的个数。(c) 利用纤维为 $P_i/B\cong\PP^1(\F_q)$ 的映射 $G/B\to G/P_i$，再次验证 $|G/B|=(q^2+q+1)(q+1)=\sum_{w\in S_3}q^{\ell(w)}$。
 
-  \item \med
+  \item \label{ex:ch16-4}\med
     设 $A$ 为交换环，$q\in A^\times$。(a) 证明在 $H_q(S_n)$ 中 $T_i^{-1}=q^{-1}T_i-(1-q^{-1})$。(b) 证明 $T_i\mapsto q$（对一切 $i$）与 $T_i\mapsto-1$（对一切 $i$）定义 $H_q(S_n)$ 的一维表示；当 $n\ge2$ 且 $A$ 为域、$q\neq-1$ 时，证明这是仅有的两个一维表示。(c) 验证矩阵 $T_1=\begin{psmallmatrix}-1&0\\1&q\end{psmallmatrix}$、$T_2=\begin{psmallmatrix}q&q\\0&-1\end{psmallmatrix}$ 定义 $H_q(S_3)$ 的二维表示，并说明 $q=1$ 时它是 $S_3$ 的二维反射表示。
 
-  \item \hard
+  \item \label{ex:ch16-5}\hard
     设 $q\in k^\times$ 不是单位根，$\Char k=0$。(a) 证明量子 Casimir 元 $C=FE+\frac{qK+q^{-1}K^{-1}}{(q-q^{-1})^2}$ 属于 $U_q(\fsl_2)$ 的中心。(b) 证明 $C$ 在 $V_n$ 上作用为纯量 $c_n=\frac{q^{n+1}+q^{-n-1}}{(q-q^{-1})^2}$，且 $n\neq m$ 时 $c_n\neq c_m$。(c) 证明 $V_1\otimes V_1\cong V_2\oplus V_0$，分别求出两个直和项的最高权向量，并验证例~\ref{ex:ch16-r-matrix} 中 $\check R_0$ 在 $V_2$ 上作用为 $q$、在 $V_0$ 上作用为 $-q^{-1}$。
 
-  \item \codeex
+  \item \label{ex:ch16-6}\codeex
     推广第~\ref{sec:ch16-code} 节的脚本。(a) 枚举 $\GL_3(\F_3)$ 与 $\GL_4(\F_2)$，计算全部 $B\times B$ 轨道，验证轨道个数为 $|S_n|$、每个轨道恰含一个置换矩阵、大小为 $|B|q^{\ell(w)}$，并核对 $|\GL_3(\F_3)|=11232$、$|\GL_4(\F_2)|=20160$。(b) 按定理~\ref{thm:ch16-jones} 计算 $(\sigma_1\sigma_2^{-1})^2\in B_3$ 的闭包（8 字结）的 Jones 多项式，验证它在 $t\mapsto t^{-1}$ 下不变。(c) 在 $V_1^{\otimes3}$ 上验证 $T_i=q(\check R_0)_{i,i+1}$（$i=1,2$）满足 $H_{q^2}(S_3)$ 的全部定义关系。
 \end{exercises}

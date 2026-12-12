@@ -8,9 +8,9 @@
 
 面对高维复杂概率分布的近似推断，现代计算数学发展出“Markov 链采样”与“变分优化”两条互补路径，并在 Wasserstein 测度几何中实现了统一。本章沿着三条主线展开：
 \begin{enumerate}
-  \item \textbf{离散 MCMC 与谱混合理论}：证明 Metropolis--Hastings 的细致平衡与归一化常数消去机制，建立谱隙对总变差混合时间的定量控制，以及电导（Cheeger 常数）刻画跨峰瓶颈的几何界；
-  \item \textbf{连续扩散动力学与辛采样}：推导过阻尼/欠阻尼 Langevin 方程（ULA/MALA）与保体积 HMC，用对数 Sobolev 不等式（LSI）完整证明强对数凹目标下 KL 散度的指数衰减，并剖析 ULA 步长偏差反例；
-  \item \textbf{变分推断与采样即优化}：证明 ELBO 恒等式与平均场 CAVI/EM 的单调性，揭示平均场低估方差与遗漏多峰的反例，最后以 JKO 格式证明 Langevin 采样本质上是 Wasserstein 空间上的 KL 梯度流。
+  \item \textbf{离散 MCMC 与谱混合理论}：证明 Metropolis--Hastings 的细致平衡与归一化常数消去机制，引入 Gibbs 采样与切片采样，建立谱隙对总变差混合时间的定量控制，以及电导（Cheeger 常数）刻画跨峰瓶颈的几何界；
+  \item \textbf{连续扩散动力学、辛采样与粒子流}：推导过阻尼/欠阻尼 Langevin 方程（ULA/MALA）、保体积 HMC、无回转采样器（NUTS）与 Stein 变分梯度下降（SVGD），用对数 Sobolev 不等式（LSI）证明连续 KL 指数衰减与离散 ULA 的非渐近 $O(d/\varepsilon)$ 复杂度界；
+  \item \textbf{变分推断、概率图模型与统计物理推断}：证明 ELBO 恒等式、平均场 CAVI/EM 单调性与 JKO Wasserstein 梯度流等价性，并建立贝叶斯网络、Markov 随机场与 Hammersley--Clifford 定理、置信传播（BP）与 Bethe 自由能、Ising 相变以及近似消息传递（AMP）与状态演化。
 \end{enumerate}
 \end{intuition}
 
@@ -63,6 +63,36 @@ Markov 链蒙特卡洛（MCMC）的核心思想是构造以目标分布 $\pi$ �
   &= \min\!\bigl\{\pi(x)\,Q(x,y),\; \pi(y)\,Q(y,x)\bigr\}.
 \end{align*}
 右端关于 $(x,y)$ 完全对称，故精确等于 $\pi(y)\,P(y,x)$。对 $x$ 求和即得 $\pi P = \pi$。当提议对称（$Q(x,y)=Q(y,x)$）时，\eqref{eq:ch16-mh-alpha} 退化为经典的 Metropolis 接受率 $\min(1,\widetilde{\pi}(y)/\widetilde{\pi}(x))$。
+\end{proof}
+
+在高维多元状态空间中，若各坐标的条件分布可解析抽样，或希望避免人工调节提议方差，Metropolis--Hastings 框架自然衍生出 Gibbs 采样与切片采样两类无拒绝（或自适应尺度）算法。
+
+\begin{proposition}[Gibbs 采样与切片采样]\label{prop:ch16-gibbs-slice}\idxtarget{idx:ch16-gibbs-sampling}
+设多元目标分布为 $\pi(x) = \widetilde{\pi}(x)/Z$（$x=(x_1,\dots,x_d)\in\mathcal{X}_1\times\cdots\times\mathcal{X}_d$）。
+\begin{enumerate}
+  \item \textbf{Gibbs 采样}（Gibbs sampling）：在第 $i$ 步固定其余坐标 $x_{-i}$，令提议核直接为精确全条件分布 $Q_i(x, y) \coloneqq \pi(y_i\mid x_{-i})\,\mathbf{1}_{\{y_{-i}=x_{-i}\}}$。代入式~\eqref{eq:ch16-mh-alpha} 得 MH 接受率恒为 $1$：
+  \begin{align*}
+    \alpha(x,y)
+    &= \min\!\left(1,\; \frac{\pi(y_i, x_{-i})\,\pi(x_i\mid x_{-i})}{\pi(x_i, x_{-i})\,\pi(y_i\mid x_{-i})}\right) \\
+    &= \min\!\left(1,\; \frac{\pi(x_{-i})}{\pi(x_{-i})}\right) = 1.
+  \end{align*}
+  由此，无论按随机扫描（随机选 $i$）还是系统扫描（依次扫过 $i=1,\dots,d$），Gibbs 转移核均严格保持 $\pi$ 为平稳分布（前者关于 $\pi$ 可逆，后者一般非可逆但仍保平稳性）。
+  \item \textbf{切片采样}（slice sampling）：引入辅助变量 $u\in\R_{>0}$，构造扩展联合密度 $\bar{\pi}(x, u) \coloneqq Z^{-1}\mathbf{1}_{\{0 < u \le \widetilde{\pi}(x)\}}$，其关于 $x$ 的边缘密度恰好为 $\int_0^{\widetilde{\pi}(x)} Z^{-1}\,\dd u = \pi(x)$。对 $\bar{\pi}(x,u)$ 执行两步交替 Gibbs 更新：
+  \[
+    u \sim \mathrm{Unif}\bigl(0,\, \widetilde{\pi}(x)\bigr),
+    \qquad
+    x' \sim \mathrm{Unif}\bigl\{y : \widetilde{\pi}(y) \ge u\bigr\}.
+  \]
+  该转移核严格满足关于 $\pi$ 的细致平衡，无需知晓归一化常数 $Z$，且水平切片 $\{y : \widetilde{\pi}(y)\ge u\}$ 的宽度随局部密度几何自动伸缩，避免了全局提议步长的手工微调。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) 对单坐标更新 $P_i = Q_i$，已证其为接受率恒为 $1$ 的 MH 核，故对每个 $i$ 皆有 $\pi P_i = \pi$。系统扫描转移核 $P_{\mathrm{sys}} = P_1 P_2 \cdots P_d$ 满足 $\pi P_{\mathrm{sys}} = \pi$，随机扫描 $P_{\mathrm{rand}} = \frac{1}{d}\sum_{i=1}^d P_i$ 由线性性关于 $\pi$ 可逆。(2) 对切片采样，记切片测度（体积）$V(u) \coloneqq \mathrm{Vol}(\{y : \widetilde{\pi}(y) \ge u\})$，则从 $x$ 到 $x'$ 的边际转移密度为
+\[
+  p(x, x') = \int_0^{\min(\widetilde{\pi}(x), \widetilde{\pi}(x'))} \frac{1}{\widetilde{\pi}(x)}\cdot\frac{1}{V(u)}\,\dd u.
+\]
+两端同乘 $\pi(x) = \widetilde{\pi}(x)/Z$，即得 $\pi(x)p(x,x') = Z^{-1}\int_0^{\min(\widetilde{\pi}(x),\widetilde{\pi}(x'))} V(u)^{-1}\,\dd u$，关于 $(x,x')$ 完全对称，故满足细致平衡。
 \end{proof}
 
 可逆链的转移算子在加权空间 $L^2(\pi)$（内积 $\langle f,g\rangle_\pi \coloneqq \sum_x \pi(x) f(x) g(x)$）上自伴，从而可借助谱分解与几何瓶径（电导）精确量化混合速率。
@@ -192,6 +222,36 @@ Markov 链蒙特卡洛（MCMC）的核心思想是构造以目标分布 $\pi$ �
 关于 $(A,B)$ 完全对称，故联合密度 $\bar{\pi}$ 满足细致平衡。又因动量刷新独立抽自 $\mathcal{N}(0,I_d)$ 且保持 $\bar{\pi}$ 不变，两步复合仍以 $\bar{\pi}$ 为平稳分布，对 $p$ 积分即得边际平稳性。
 \end{proof}
 
+标准 HMC 的实际效率高度依赖蛙跳步数 $L$：步数过短会退化为随机游走，步数过长则轨道绕回起点白耗梯度计算。另一方面，若放弃随机抽样而用一族确定性粒子直接在函数空间沿最速方向驱动分布逼近 $\pi$，便得到连接 MCMC 与变分推断的 Stein 粒子流方法。
+
+\begin{proposition}[无回转采样器（NUTS）与 Stein 变分梯度下降（SVGD）]\label{prop:ch16-nuts-svgd}\idxtarget{idx:ch16-nuts-svgd}
+\begin{enumerate}
+  \item \textbf{无回转采样器}（No-U-Turn Sampler, NUTS）：为自动确定 HMC 的积分步数 $L$，NUTS 从当前相点 $(x_0,p_0)$ 出发，沿正向（$+\varepsilon$）与反向（$-\varepsilon$）以随机方向交替倍增构造递归二叉树蛙跳轨道；记当前轨道的左、右端点相状态为 $(x^-,p^-)$ 与 $(x^+,p^+)$，一旦触发\textbf{回转判据}
+  \[
+    \langle x^+ - x^-,\, p^-\rangle < 0
+    \qquad\text{或}\qquad
+    \langle x^+ - x^-,\, p^+\rangle < 0
+  \]
+  （即端点欧氏距离平方 $\frac{1}{2}\|x^+ - x^-\|_2^2$ 开始随时间缩短），便立即终止树的扩张，并在生成的平衡子树节点集合上按切片或多项式权重（正比于 $e^{-H(x,p)}$）抽取下一状态，严格保持联合平稳分布 $\bar{\pi}$ 不变。
+  \item \textbf{Stein 变分梯度下降}（SVGD）：设 $k:\R^d\times\R^d\to\R$ 为光滑正定核，对应向量值再生核 Hilbert 空间（RKHS）$\mathcal{H}_k^d$。对光滑向量场 $\phi:\R^d\to\R^d$，定义\textbf{Langevin Stein 算子} $(\mathcal{A}_\pi \phi)(x) \coloneqq \phi(x)\grad\ln\pi(x)^T + \grad\phi(x)$。考虑无穷小推前变换 $T_\varepsilon(x) \coloneqq x + \varepsilon\phi(x)$ 将当前分布 $\rho$ 映为 $\rho_\varepsilon = (T_\varepsilon)_\#\rho$，则相对熵在 $\varepsilon=0$ 处的方向导数满足
+  \begin{equation}\label{eq:ch16-svgd-grad}
+    \left.\frac{\dd}{\dd\varepsilon}\KL\bigl((T_\varepsilon)_\#\rho \Vert \pi\bigr)\right|_{\varepsilon=0}
+    = -\E_{X\sim\rho}\bigl[\Tr(\mathcal{A}_\pi\phi(X))\bigr]
+    = -\langle \phi,\, \phi_{\rho,\pi}^*\rangle_{\mathcal{H}_k^d},
+  \end{equation}
+  其中在单位球 $\|\phi\|_{\mathcal{H}_k^d}\le 1$ 上使 KL 下降最快的闭式向量场为
+  \begin{equation}\label{eq:ch16-svgd-field}
+    \phi_{\rho,\pi}^*(x)
+    = \E_{y\sim\rho}\!\bigl[k(y,x)\grad\ln\pi(y) + \grad_y k(y,x)\bigr].
+  \end{equation}
+  将 $\rho$ 取为 $N$ 个相互作用粒子的经验测度 $\frac{1}{N}\sum_{j=1}^N \delta_{x_j}$，即得确定性迭代 $x_i^{(\ell+1)} = x_i^{(\ell)} + \varepsilon_\ell\,\phi_{\rho_\ell,\pi}^*(x_i^{(\ell)})$：第一项 $k(x_j,x_i)\grad\ln\pi(x_j)$ 驱使粒子向高密度峰攀升，第二项 $\grad_{x_j} k(x_j,x_i)$ 施加核排斥力防止粒子坍缩至单点（当 $N=1$ 且核径向对称时排斥项为零，算法退化为最大后验 MAP 梯度上升）。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[(2) 的变分导数推导]
+由变量替换公式，$\rho_\varepsilon(T_\varepsilon(x))|\det(I_d + \varepsilon D\phi(x))| = \rho(x)$，取对数展开得 $\ln\rho_\varepsilon(T_\varepsilon(x)) = \ln\rho(x) - \varepsilon\divv\phi(x) + O(\varepsilon^2)$。同理 $\ln\pi(T_\varepsilon(x)) = \ln\pi(x) + \varepsilon\langle\grad\ln\pi(x), \phi(x)\rangle + O(\varepsilon^2)$。相减后关于 $X\sim\rho$ 求期望，立得 $\left.\frac{\dd}{\dd\varepsilon}\KL(\rho_\varepsilon\Vert\pi)\right|_{\varepsilon=0} = -\E_\rho[\divv\phi(X) + \langle\grad\ln\pi(X), \phi(X)\rangle] = -\E_\rho[\Tr(\mathcal{A}_\pi\phi(X))]$。利用 RKHS 的再生性质 $\phi_r(y) = \langle \phi_r, k(y,\cdot)\rangle_{\mathcal{H}_k}$ 与导数再生性质 $\partial_{y_r}\phi_r(y) = \langle \phi_r, \partial_{y_r} k(y,\cdot)\rangle_{\mathcal{H}_k}$，将期望移入内积即证 \eqref{eq:ch16-svgd-grad} 与 \eqref{eq:ch16-svgd-field}（其最大下降率 $\|\phi_{\rho,\pi}^*\|_{\mathcal{H}_k^d}$ 即\textbf{核化 Stein 差异}，KSD）。
+\end{proof}
+
 在连续时间下，过阻尼 Langevin 扩散 \eqref{eq:ch16-overdamped} 的边际密度 $\rho_t = \Law(X_t)$ 满足 \term{Fokker--Planck 方程}
 \begin{equation}\label{eq:ch16-fokker-planck}
   \partial_t \rho_t
@@ -276,21 +336,87 @@ Markov 链蒙特卡洛（MCMC）的核心思想是构造以目标分布 $\pi$ �
 因迭代线性且驱动噪声为独立高斯，平稳分布必为零均值高斯 $\mathcal{N}(0, v_h I_d)$。稳定性要求 $|1-h|<1 \iff 0<h<2$。两端取协方差矩阵得 $v_h = (1-h)^2 v_h + 2h$，整理 $(2h - h^2)v_h = 2h$，除以 $h>0$ 立得 $v_h = \frac{1}{1-h/2}$。代入两中心高斯分布的精确 KL 公式 $\KL(\mathcal{N}(0,v_h I_d)\Vert\mathcal{N}(0,I_d)) = \frac{d}{2}(v_h - 1 - \ln v_h)$，将 $v_h = (1-h/2)^{-1}$ 展开 $\frac{1}{1-u} - 1 + \ln(1-u) = (u+u^2+\cdots) - (u+\frac{1}{2}u^2+\cdots) = \frac{u^2}{2}+O(u^3)$（$u=h/2$），即得 $\frac{d h^2}{16} + O(d h^3)$。
 \end{proof}
 
-这一精确公式决定了非渐近采样复杂度的本质标度：对 $m$-强对数凹、$L$-光滑（$\kappa=L/m$）的一般目标，欲使 $\KL(\pi_h\Vert\pi)\le\varepsilon^2$，ULA 被迫缩小步长至 $h = O(\varepsilon^2/(d\kappa L))$，总梯度评估次数为 $\widetilde{O}(d\kappa^2/\varepsilon^2)$；而 MALA 与 HMC 凭借 Metropolis 接受/拒绝步消除了渐近偏差，将精度依赖从多项式 $O(\varepsilon^{-2})$ 降至对数阶 $O(\ln(1/\varepsilon))$。表~\ref{tab:ch16-infer-compare} 汇总了本章五类高维采样与变分推断算法的核心权衡。
+这一精确公式决定了非渐近采样复杂度的本质标度。事实上，将定理~\ref{thm:ch16-lsi-kl} 的连续时间耗散论证与分段常漂移插值相结合，即可在 $L$-光滑势能与 $\alpha$-LSI 条件下严格建立离散时间 ULA 的非渐近 KL 收敛与步长复杂度界。
+
+\begin{theorem}[离散时间 ULA 的非渐近 KL 收敛与 $O(d/\varepsilon)$ 复杂度界]\label{thm:ch16-ula-nonasymp}
+设目标分布 $\pi(x) \propto e^{-U(x)}$ 满足两项条件：(1) 势能 $U\in C^2(\R^d)$ 为 $L$-光滑函数（$\|\grad U(x)-\grad U(y)\|_2 \le L\|x-y\|_2$，等价于 $-L I_d\preceq \Hess U\preceq L I_d$）；(2) $\pi$ 满足常数为 $C_{\mathrm{LSI}} = 1/\alpha$ 的对数 Sobolev 不等式（$\alpha > 0$，记条件数 $\kappa \coloneqq L/\alpha \ge 1$）。记步长为 $h$ 的 ULA 第 $k$ 步边际分布为 $\rho_k = \Law(X_k)$。
+\begin{enumerate}
+  \item \textbf{单步 KL 递推与 $k$ 步非渐近界}：只要步长满足 $0 < h \le \frac{\alpha}{4 L^2}$，对一切 $k\ge 0$ 成立
+  \begin{equation}\label{eq:ch16-ula-onestep}
+    \KL(\rho_{k+1}\Vert\pi)
+    \le e^{-\alpha h}\,\KL(\rho_k\Vert\pi) + 2 d L^2 h^2,
+  \end{equation}
+  展开 $k$ 步即得显式收敛与离散化偏差分解：
+  \begin{equation}\label{eq:ch16-ula-kstep}
+    \KL(\rho_k\Vert\pi)
+    \le e^{-\alpha h k}\,\KL(\rho_0\Vert\pi) + \frac{8 d L^2 h}{3\alpha}.
+  \end{equation}
+  \item \textbf{步数复杂度}：欲使 $\KL(\rho_k\Vert\pi) \le \varepsilon$，选取步长 $h \coloneqq \min\!\left(\frac{\alpha}{4 L^2},\, \frac{3\alpha\varepsilon}{16 d L^2}\right)$，则在迭代步数
+  \[
+    k \ge \left\lceil \frac{1}{\alpha h}\ln\frac{2\,\KL(\rho_0\Vert\pi)}{\varepsilon}\right\rceil
+    = O\!\left(\frac{d \kappa^2}{\varepsilon}\ln\frac{\KL(\rho_0\Vert\pi)}{\varepsilon}\right)
+  \]
+  后即可保证 $\KL(\rho_k\Vert\pi) \le \varepsilon$（结合 Pinsker 不等式，若要求总变差误差 $\|\rho_k-\pi\|_{\TV}\le\varepsilon_{\TV}$，则取 $\varepsilon = 2\varepsilon_{\TV}^2$，复杂度为 $\widetilde{O}(d\kappa^2/\varepsilon_{\TV}^2)$）。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+考察单步 ULA 的连续时间线性插值 $X_t \coloneqq X_0 - t\grad U(X_0) + \sqrt{2} W_t$（$t\in[0,h]$，$W_t$ 为独立标准布朗运动），记 $\rho_t \coloneqq \Law(X_t)$，则 $\rho_h = \rho_1$。给定 $X_0$ 时条件密度 $\rho_{t|0}$ 满足常漂移 Fokker--Planck 方程 $\partial_t\rho_{t|0} = \divv(\rho_{t|0}\grad U(X_0)) + \Delta\rho_{t|0}$；对 $X_0$ 取期望边际化并配凑 $\Delta\rho_t + \divv(\rho_t\grad U) = \divv(\rho_t\grad\ln\frac{\rho_t}{\pi})$，得
+\[
+  \partial_t\rho_t
+  = \divv\!\left(\rho_t\Bigl(\grad\ln\frac{\rho_t}{\pi} + \E\bigl[\grad U(X_0)-\grad U(X_t)\mid X_t\bigr]\Bigr)\right).
+\]
+沿 $t\in[0,h]$ 对 $\KL(\rho_t\Vert\pi)$ 求导并分部积分，再对交叉内积应用 Young 不等式 $\langle a,b\rangle \le \frac{1}{4}\|a\|_2^2 + \|b\|_2^2$ 与 $L$-光滑性：
+\begin{align*}
+  \frac{\dd}{\dd t}\KL(\rho_t\Vert\pi)
+  &= -I(\rho_t\Vert\pi)
+     + \E\!\left[\left\langle \grad\ln\frac{\rho_t(X_t)}{\pi(X_t)},\; \grad U(X_t) - \grad U(X_0)\right\rangle\right] \\
+  &\le -\frac{3}{4} I(\rho_t\Vert\pi) + L^2\,\E\bigl[\|X_t - X_0\|_2^2\bigr].
+\end{align*}
+因为 $W_t$ 独立于 $X_0$，有 $\E[\|X_t - X_0\|_2^2] = t^2\E[\|\grad U(X_0)\|_2^2] + 2 d t$。下估计 $\E[\|\grad U(X_0)\|_2^2]$：取 $(X_0,Y)$ 为 $\rho_0$ 与 $\pi$ 的 2-Wasserstein 最优耦合（第~17 章），先由分部积分得平稳态梯度二阶矩界 $\E_\pi[\|\grad U(Y)\|_2^2] = \E_\pi[\Delta U(Y)] \le d L$；再由 Otto--Villani 定理（$\alpha$-LSI 蕴含 Talagrand 传输熵不等式 $\Wass_2^2(\rho_0,\pi) \le \frac{2}{\alpha}\KL(\rho_0\Vert\pi)$），
+\begin{align*}
+  \E\bigl[\|\grad U(X_0)\|_2^2\bigr]
+  &\le 2\,\E\bigl[\|\grad U(X_0)-\grad U(Y)\|_2^2\bigr] + 2\,\E_\pi\bigl[\|\grad U(Y)\|_2^2\bigr] \\
+  &\le 2 L^2\Wass_2^2(\rho_0,\pi) + 2 d L
+   \le \frac{4 L^2}{\alpha}\KL(\rho_0\Vert\pi) + 2 d L.
+\end{align*}
+结合 $\alpha$-LSI（$-I(\rho_t\Vert\pi)\le -2\alpha\KL(\rho_t\Vert\pi)$），记 $f(t)\coloneqq\KL(\rho_t\Vert\pi)$，得微分不等式
+\[
+  f'(t) \le -\frac{3}{2}\alpha f(t) + \frac{4 L^4}{\alpha} t^2 f(0) + 2 d L^2 t + 2 d L^3 t^2.
+\]
+同乘积分因子 $e^{\frac{3}{2}\alpha t}$ 并在 $[0,h]$ 积分（利用 $e^{\frac{3}{2}\alpha t}\le e^{\frac{3}{2}\alpha h}$），整理得
+\[
+  f(h)
+  \le \left(e^{-\frac{3}{2}\alpha h} + \frac{4 L^4 h^3}{3\alpha}\right) f(0)
+    + d L^2 h^2 + \frac{2}{3} d L^3 h^3.
+\]
+当 $0 < h \le \frac{\alpha}{4 L^2}$ 时，由 $\alpha\le L$ 知 $\alpha h \le \frac{1}{4}$ 且 $L h \le \frac{1}{4}$。直接核验：(a) $e^{-\alpha h} - e^{-\frac{3}{2}\alpha h} = e^{-\alpha h}(1 - e^{-\frac{1}{2}\alpha h}) \ge e^{-1/4}\cdot\frac{7}{16}\alpha h > \frac{1}{3}\alpha h$，而 $\frac{4 L^4 h^3}{3\alpha} \le \frac{1}{12}\alpha h < \frac{1}{3}\alpha h$，故 $f(0)$ 系数不超过 $e^{-\alpha h}$；(b) 偏差项满足 $(1 + \frac{2}{3}Lh) d L^2 h^2 \le \frac{7}{6}d L^2 h^2 \le 2 d L^2 h^2$。即证单步递推 \eqref{eq:ch16-ula-onestep}。反复迭代 $k$ 次，对几何级数求和并利用 $1 - e^{-\alpha h} \ge \frac{3}{4}\alpha h$（$\alpha h\le\frac{1}{4}$），得
+\[
+  \KL(\rho_k\Vert\pi)
+  \le e^{-\alpha h k}\KL(\rho_0\Vert\pi) + \frac{2 d L^2 h^2}{1 - e^{-\alpha h}}
+  \le e^{-\alpha h k}\KL(\rho_0\Vert\pi) + \frac{8 d L^2 h}{3\alpha},
+\]
+即证 \eqref{eq:ch16-ula-kstep}。最后令两项分别不超过 $\varepsilon/2$ 即得 (2) 的步长与复杂度界。
+\end{proof}
+
+与定理~\ref{thm:ch16-ula-nonasymp} 对比，MALA 与 HMC/NUTS 凭借 Metropolis 接受/拒绝步彻底消除了 $O(d\kappa L h)$ 渐近偏差，将精度依赖从多项式 $O(\varepsilon^{-1})$ 降至对数阶 $O(\ln(1/\varepsilon))$。表~\ref{tab:ch16-infer-compare} 汇总了本章主要高维采样、粒子流与变分推断算法的核心权衡。
 
 \begin{table}[H]
   \centering
   \footnotesize
-  \caption{五类高维分布采样与变分推断方法的梯度需求、渐近偏差与混合特征对比}\label{tab:ch16-infer-compare}
+  \caption{高维分布采样、粒子流与变分/图模型推断方法核心特征对比}\label{tab:ch16-infer-compare}
   \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{1.65cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
     \toprule
-    方法 & 梯度信息 & 渐近偏差 & 高维与多峰特征 \\
+    方法 & 梯度 / 条件需求 & 渐近偏差 & 高维与多峰特征 \\
     \midrule
     随机游走 MH & 无需 $\grad U$ & 无偏 & 步长缩为 $O(d^{-1/2})$，易困单峰 \\
-    ULA & 需 $\grad U$ & $O(h\sqrt{d})$ & 无拒绝步，高 ESS 易掩盖偏差 \\
+    Gibbs / 切片 & 全条件或密度值 & 无偏 & 无拒绝率调参；强相关坐标慢混合 \\
+    ULA & 需 $\grad U$ & $O(d\kappa L h)$ & $O(d/\varepsilon)$ 步长界；高 ESS 易掩偏差 \\
     MALA & 需 $\grad U$ & 无偏 & 步长 $O(d^{-1/6})$，精度对数阶 \\
-    HMC & 需 $\grad U$ & 无偏 & 辛动量长步探索，擅长强相关 \\
+    HMC / NUTS & 需 $\grad U$ & 无偏 & 辛动量长步探索，NUTS 自动选步数 \\
+    SVGD & 需 $\grad U$ + 核 $k$ & 有限粒子有偏 & 确定性粒子流，排斥项保持多样性 \\
     平均场 CAVI & 闭式/期望 & 有结构偏差 & 快速优化，低估方差且漏多峰 \\
+    置信传播 BP & 局部因子势函数 & 树精确/环近似 & 对应 Bethe 自由能驻点；支持分布式 \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -300,8 +426,10 @@ Markov 链蒙特卡洛（MCMC）的核心思想是构造以目标分布 $\pi$ �
 \end{pitfall}
 
 % ----------------------------------------------------------------------------
-\section{变分推断（ELBO、CAVI、EM）与 JKO 梯度流}\label{sec:ch16-vi-jko}
+\section{变分推断、概率图模型与统计物理推断}\label{sec:ch16-vi-jko}
 % ----------------------------------------------------------------------------
+
+\subsection{变分推断（ELBO、CAVI、EM）与 JKO 梯度流}\label{subsec:ch16-vi-jko}
 
 当数据规模庞大、运行长链 MCMC 代价过高时，\term{变分推断（VI）}放弃渐近无偏采样，改为在易于处理的分布族 $\mathcal{Q}$ 中通过显式优化寻找距真实后验 $p(z\mid x)$ 最近（最小化反向 KL 散度）的近似分布 $q^*$。
 
@@ -384,6 +512,116 @@ Markov 链蒙特卡洛（MCMC）的核心思想是构造以目标分布 $\pi$ �
 \]
 注意连续 Fokker--Planck 方程的方差满足 $\dot{v} = 2 - 2v$，换作标准差 $s=\sqrt{v}$ 恰为 $\dot{s} = \frac{1}{s} - s$。故高斯 JKO 近端步精确等价于该常微分方程的隐式 Euler 步，正根为 $s = \frac{s_0 + \sqrt{s_0^2 + 4h(1+h)}}{2(1+h)}$（如 $s_0=2, h=1$ 时得 $s = \frac{1+\sqrt{3}}{2}\approx 1.366$，对比连续解 $\sqrt{1+3e^{-2}}\approx 1.186$）。
 \end{example}
+
+\subsection{概率图模型、置信传播与统计物理推断}\label{subsec:ch16-pgm-statphys}
+
+在大量实际高维推断问题（如纠错码译码、图像分割、基因调控与统计力学自旋系统）中，随机变量之间的直接相互作用具有稀疏图结构。利用图上的条件独立性将联合分布分解为局部因子，不仅极大降低表示复杂度，更催生了超越平均场近似的置信传播与消息传递算法。
+
+\begin{definition}[贝叶斯网络与 Markov 随机场]\label{def:ch16-pgm}
+设随机向量 $X = (X_v)_{v\in V}$ 索引于有限图 $G=(V,E)$。
+\begin{enumerate}
+  \item \textbf{贝叶斯网络}（Bayesian network）：当 $G$ 为有向无环图（DAG），记节点 $v$ 的父节点集为 $\mathrm{pa}(v)$。若联合分布按拓扑序分解为条件分布之积
+  \[
+    p(x) = \prod_{v\in V} p\bigl(x_v \mid x_{\mathrm{pa}(v)}\bigr),
+  \]
+  称 $(G,p)$ 为贝叶斯网络（该有向分解也是第~18 章结构因果模型与 $d$-分离的图论基础）。
+  \item \textbf{Markov 随机场}（Markov random field, MRF）：当 $G$ 为无向图，记 $v$ 的邻域为 $N(v)$。若对任意不相邻顶点对 $(u,v)\notin E$ 满足\textbf{成对 Markov 性} $X_u \perp X_v \mid X_{V\setminus\{u,v\}}$，对任意节点满足\textbf{局部 Markov 性} $X_v \perp X_{V\setminus(\{v\}\cup N(v))} \mid X_{N(v)}$，以及对任意被集合 $S$ 图分离的两子集 $A,B$ 满足\textbf{全局 Markov 性} $X_A \perp X_B \mid X_S$，称 $p$ 为无向图 $G$ 上的 Markov 随机场。
+\end{enumerate}
+\end{definition}
+
+对于严格正的概率分布，无向图上的条件独立性（Markov 性）与统计物理中的 Gibbs 团势能分解完全等价。
+
+\begin{theorem}[Hammersley--Clifford 定理]\label{thm:ch16-hammersley-clifford}\idxtarget{idx:ch16-hammersley-clifford}
+设有限状态空间上的联合分布 $p(x)$ 处处严格为正（$p(x)>0$）。则 $p$ 关于无向图 $G=(V,E)$ 满足成对（进而局部与全局）Markov 性，当且仅当 $p$ 可表示为 $G$ 上全部极大团（maximal cliques）集合 $\mathcal{C}(G)$ 的正势函数乘积（\textbf{Gibbs 分布}）：
+\begin{equation}\label{eq:ch16-gibbs}
+  p(x)
+  = \frac{1}{Z}\prod_{C\in\mathcal{C}(G)} \psi_C(x_C)
+  = \frac{1}{Z}\exp\!\left(-\sum_{C\in\mathcal{C}(G)} E_C(x_C)\right),
+\end{equation}
+其中 $\psi_C(x_C) > 0$ 仅依赖团 $C$ 内的变量，$Z = \sum_x \prod_C \psi_C(x_C)$ 为配分函数。
+\end{theorem}
+
+\begin{proof}
+（充分性）若 $p$ 满足 \eqref{eq:ch16-gibbs} 且集合 $S$ 分离 $A,B$，则任何团 $C$ 不可能同时包含 $A$ 与 $B$ 中的节点，故乘积拆分为仅含 $(A\cup S)$ 团与仅含 $(B\cup S)$ 团两因子之积，立得全局 Markov 性 $X_A\perp X_B\mid X_S$。
+
+（必要性，M\"obius 反演证明）任取固定参考配置 $x^*$。对任意子集 $A\subseteq V$，记 $x_A$ 为在 $A$ 上取 $x$、在 $V\setminus A$ 上取 $x^*$ 的配置，令 $g(x_A) \coloneqq \ln\frac{p(x_A)}{p(x^*)}$。利用子集布尔格上的 M\"obius 反演（卷五·第~1 章），定义典范势函数
+\[
+  \Phi_C(x_C) \coloneqq \sum_{B\subseteq C} (-1)^{|C\setminus B|} g(x_B),
+\]
+则反演恒等式精确还原 $g(x) = \sum_{C\subseteq V} \Phi_C(x_C)$，从而 $p(x) = p(x^*)\exp\bigl(\sum_{C\subseteq V}\Phi_C(x_C)\bigr)$。关键在于证明：若子集 $C$ 不是 $G$ 的团，则 $\Phi_C(x_C)\equiv 0$。事实上，若 $C$ 非团，必存在不相邻两点 $u,v\in C$（$(u,v)\notin E$）。将 $B\subseteq C$ 按与 $\{u,v\}$ 的交集配成四元组，合并各项得
+\[
+  \Phi_C(x_C)
+  = \sum_{D\subseteq C\setminus\{u,v\}} (-1)^{|C|-|D|}
+    \ln\frac{p(x_{D\cup\{u,v\}})\, p(x_D)}{p(x_{D\cup\{u\}})\, p(x_{D\cup\{v\}})}.
+\]
+由成对 Markov 性 $X_u \perp X_v \mid X_{V\setminus\{u,v\}}$，固定 $V\setminus\{u,v\}$ 为 $x_D$ 的其余坐标后，$X_u$ 的条件分布与 $X_v$ 的取值无关，故 $\frac{p(x_{D\cup\{u,v\}})}{p(x_{D\cup\{v\}})} = \frac{p(x_{D\cup\{u\}})}{p(x_D)}$，对数内比值恒为 $1$，从而 $\Phi_C(x_C)\equiv 0$。仅余团上的势函数非零，将每个团并入包含它的极大团即证 \eqref{eq:ch16-gibbs}。
+\end{proof}
+
+平均场变分推断以完全独立乘积 $q(x)=\prod_i q_i(x_i)$ 逼近 Gibbs 分布，丢失了全部相邻耦合；在成对 MRF 上保留边联合边缘并采用树型熵近似，便引出\textbf{置信传播}（belief propagation, BP）与 \textbf{Bethe 自由能}。
+
+\begin{proposition}[置信传播（BP）与 Bethe 自由能驻点等价性]\label{prop:ch16-bp-bethe}\idxtarget{idx:ch16-belief-propagation-bethe}
+考察成对 MRF $p(x) = \frac{1}{Z}\prod_{i\in V}\phi_i(x_i)\prod_{(i,j)\in E}\psi_{ij}(x_i,x_j)$。
+\begin{enumerate}
+  \item \textbf{和--积置信传播}（sum-product BP）：沿每条有向边 $(i\to j)$ 迭代传递局部消息
+  \begin{equation}\label{eq:ch16-bp-msg}
+    m_{i\to j}(x_j)
+    \propto \sum_{x_i} \phi_i(x_i)\,\psi_{ij}(x_i, x_j)\prod_{k\in N(i)\setminus\{j\}} m_{k\to i}(x_i),
+  \end{equation}
+  并由收敛消息合成节点置信度与边置信度：
+  \begin{align*}
+    b_i(x_i) &\propto \phi_i(x_i)\prod_{k\in N(i)} m_{k\to i}(x_i), \\
+    b_{ij}(x_i,x_j) &\propto \phi_i(x_i)\phi_j(x_j)\psi_{ij}(x_i,x_j)
+      \prod_{k\in N(i)\setminus\{j\}} m_{k\to i}(x_i)
+      \prod_{\ell\in N(j)\setminus\{i\}} m_{\ell\to j}(x_j).
+  \end{align*}
+  当图 $G$ 为\textbf{树}时，BP 在等于树直径的步数内收敛，且 $(b_i, b_{ij})$ 精确等于真实单点与边边缘分布。
+  \item \textbf{Bethe 自由能变分刻画}：记节点 $i$ 的度为 $d_i$。在满足局部边缘一致性（$\sum_{x_j}b_{ij}(x_i,x_j)=b_i(x_i)$，$\sum_{x_i}b_i(x_i)=1$）的伪边缘多面体上，定义 \textbf{Bethe 自由能}（Bethe free energy）为
+  \begin{equation}\label{eq:ch16-bethe}
+  \begin{aligned}
+    F_{\mathrm{Bethe}}(\{b_i\},\{b_{ij}\})
+    &\coloneqq \sum_{(i,j)\in E}\sum_{x_i,x_j} b_{ij}(x_i,x_j)\ln\frac{b_{ij}(x_i,x_j)}{\psi_{ij}(x_i,x_j)} \\
+    &\quad - \sum_{i\in V}\sum_{x_i} b_i(x_i)\bigl[\ln\phi_i(x_i) + (d_i - 1)\ln b_i(x_i)\bigr].
+  \end{aligned}
+  \end{equation}
+  在一般含环图上，\textbf{有环置信传播}（loopy BP）的严格正不动点与 Bethe 自由能 \eqref{eq:ch16-bethe} 在局部一致性约束下的内点驻点一一对应（Yedidia--Freeman--Weiss 定理）；且当 $G$ 为树时，$F_{\mathrm{Bethe}}$ 精确等于真实变分自由能 $\KL(q\Vert p)-\ln Z$。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[驻点对应验证]
+引入 Lagrange 乘子 $\lambda_{j\to i}(x_i)$ 对应边一致性约束 $\sum_{x_j}b_{ij}(x_i,x_j)=b_i(x_i)$，构造 Lagrangian 对 $b_{ij}$ 与 $b_i$ 分别求偏导为零，得 $\ln\frac{b_{ij}(x_i,x_j)}{\psi_{ij}(x_i,x_j)} = \lambda_{j\to i}(x_i)+\lambda_{i\to j}(x_j)+\mathrm{const}$ 以及 $\ln\phi_i(x_i) + (d_i-1)\ln b_i(x_i) = \sum_{j\in N(i)}\lambda_{j\to i}(x_i)+\mathrm{const}$。作变量代换 $\lambda_{j\to i}(x_i) \coloneqq \ln\phi_i(x_i) + \sum_{k\in N(i)\setminus\{j\}}\ln m_{k\to i}(x_i)$（$m_{k\to i}>0$），立刻还原上述 $b_i$ 与 $b_{ij}$ 的乘积形式；再代入边缘一致性条件 $\sum_{x_j}b_{ij}(x_i,x_j)=b_i(x_i)$ 消去公共因子，恰得 BP 消息不动点方程 \eqref{eq:ch16-bp-msg}。
+\end{proof}
+
+\begin{example}[Ising 模型、相变与采样/推断的临界慢化]\label{ex:ch16-ising}\idxtarget{idx:ch16-ising-model}
+设无向图 $G=(V,E)$ 上每个顶点取自旋 $x_i\in\{-1,+1\}$，铁磁 \textbf{Ising 模型}定义为成对 Gibbs 分布
+\[
+  p_\beta(x) = \frac{1}{Z(\beta)}\exp\!\left(\beta\sum_{(i,j)\in E} x_i x_j + h\sum_{i\in V} x_i\right)
+\]
+（$\beta>0$ 为逆温度，$h\in\R$ 为外磁场）。
+\begin{enumerate}
+  \item \textbf{Curie--Weiss 平均场模型}：在完全图 $K_n$ 上取缩放耦合 $\beta/n$ 与 $h=0$，平均场磁化强度 $m = \frac{1}{n}\sum_i \E[X_i]$ 满足自洽方程 $m = \tanh(\beta m)$。当 $\beta \le \beta_c = 1$（高温无序相）时仅有唯一解 $m=0$；一旦 $\beta > 1$（低温铁磁相），解分岔为一对对称非零稳态 $\pm m^*(\beta)$，出现自发对称破缺。
+  \item \textbf{二维方格点阵与 MCMC 电导瓶颈}：在二维格点 $\Z^2$（$h=0$）上，Onsager 精确临界逆温度为 $\beta_c = \frac{1}{2}\ln(1+\sqrt{2}) \approx 0.4407$。当 $\beta < \beta_c$ 时，单点 Gibbs（Glauber）动力学满足 Dobrushin 唯一性并实现 $O(n\log n)$ 快速混合，且 BP 收敛至唯一顺磁解；一旦 $\beta > \beta_c$，全正与全负两宏观相之间隔着能量代价正比于界面周长的自由能势垒，导致定理~\ref{thm:ch16-spectral-cheeger} 的电导 $\Phi_\star \sim e^{-\Omega(\sqrt{n})}$，Glauber 采样器的混合时间呈指数发散，同时 Bethe 自由能出现多个局部极小值。
+\end{enumerate}
+\end{example}
+
+当因子图不是稀疏树、而是高维稠密随机线性测量图（每个观测与全部 $d$ 个未知量弱耦合）时，直接运行 BP 需维护 $O(nd)$ 条连续密度消息。借助中心极限定理将消息高斯化并精确保留二阶记忆修正，便得到高维统计物理推断的核心算法——\textbf{近似消息传递}（AMP）。
+
+\begin{proposition}[近似消息传递（AMP）与状态演化]\label{prop:ch16-amp}\idxtarget{idx:ch16-amp-state-evolution}
+考虑高维线性观测模型 $y = A x^* + w$，其中设计矩阵 $A\in\R^{n\times d}$ 的元素独立同分布于 $\mathcal{N}(0, 1/n)$，噪声 $w\sim\mathcal{N}(0,\sigma^2 I_n)$，采样比 $n/d \to \delta\in(0,\infty)$，且真信号坐标经验分布弱收敛于先验 $X^*$。给定一列逐坐标可微去噪器 $\eta_t:\R\to\R$（例如对应 $\ell_1$ 稀疏回归的软阈值函数，或贝叶斯最优后验均值 $\eta_t(r)=\E[X^*\mid X^*+\tau_t Z = r]$），\textbf{近似消息传递（AMP）算法}自 $x^0=0,\, z^0=y$ 起按如下递推更新：
+\begin{equation}\label{eq:ch16-amp}
+\begin{aligned}
+  x^{t+1} &= \eta_t\bigl(x^t + A^T z^t\bigr), \\
+  z^t &= y - A x^t + \frac{1}{\delta}\, z^{t-1}\bigl\langle \eta'_{t-1}\bigl(x^{t-1} + A^T z^{t-1}\bigr)\bigr\rangle,
+\end{aligned}
+\end{equation}
+其中 $\langle u\rangle \coloneqq \frac{1}{d}\sum_{j=1}^d u_j$，附加项 $\frac{1}{\delta} z^{t-1}\langle\eta'_{t-1}\rangle$ 称为 \textbf{Onsager 反应项}（Onsager reaction term）。在 $n,d\to\infty$ 极限下，Onsager 项精确抵消了迭代变量 $x^t$ 与固定随机矩阵 $A$ 之间累积的统计相关性，使有效观测向量 $r^t \coloneqq x^t + A^T z^t$ 在每步渐近解耦为加性高斯噪声模型 $r^t \stackrel{d}{\approx} x^* + \tau_t Z$（$Z\sim\mathcal{N}(0,I_d)$），其有效噪声方差严格遵循一维确定性\textbf{状态演化}（state evolution）方程：
+\begin{equation}\label{eq:ch16-state-evol}
+  \tau_{t+1}^2 = \sigma^2 + \frac{1}{\delta}\,\E\!\left[\bigl(\eta_t(X^* + \tau_t Z) - X^*\bigr)^2\right],
+  \qquad
+  \tau_0^2 = \sigma^2 + \frac{1}{\delta}\,\E[(X^*)^2].
+\end{equation}
+\end{proposition}
+
+状态演化 \eqref{eq:ch16-state-evol} 将 $d$ 维非线性迭代的精确均方误差动态压缩为标量不动点方程：若忽略 Onsager 反应项（退化为普通迭代软阈值 ISTA），$A$ 与残差间相关性的累积将破坏高斯解耦并大幅拖慢收敛；相反，结合贝叶斯最优去噪器的 AMP 在许多无计算--统计间隙（第~19 章）的高维问题中能够直接达到信息论最优均方误差。
 
 % ----------------------------------------------------------------------------
 \section{数值镜像：2D 相关/双峰分布上五类推断方法同台对比}\label{sec:ch16-code-mirror}
@@ -580,7 +818,7 @@ CAVI-1mod: mean_x=+2.000 p_left=0.000
 \begin{enumerate}
   \item \textbf{图谱与算法接口}：定理~\ref{thm:ch16-spectral-cheeger} 的可逆链谱隙与 Cheeger 电导界，正是卷五·第~6 章扩展图谱论在一般加权平稳测度上的推广，也是卷五·第~14 章随机近似计数（MCMC 体积与积和式估计）的核心复杂度引擎。
   \item \textbf{数值微分方程与随机分析接口}：HMC 依赖第~7 章辛蛙跳积分器的保体积性与近能量守恒；过阻尼/欠阻尼 Langevin 方程源自卷二·第~21 章 It\^o SDE 与 Fokker--Planck 偏微分方程，并直接支撑第~17 章得分匹配与扩散生成模型（score-based diffusion）的反向采样动力学。
-  \item \textbf{最优传输与统计推断接口}：定理~\ref{thm:ch16-jko} 的 JKO 近端格式把 MCMC 采样刻画为第~17 章 2-Wasserstein 空间上的 KL 梯度流；而 ELBO 与平均场 CAVI 则直接服务于第~18 章指数族推断并与第~10 章贝叶斯滤波相呼应。
+  \item \textbf{最优传输与统计推断接口}：定理~\ref{thm:ch16-jko} 的 JKO 近端格式把 MCMC 采样刻画为第~17 章 2-Wasserstein 空间上的 KL 梯度流；贝叶斯网络、置信传播、ELBO 与平均场 CAVI 则直接对接第~18 章结构因果模型与指数族推断，而 AMP 的状态演化与第~19 章高维信息极限相呼应。
 \end{enumerate}
 \end{masterbox}
 

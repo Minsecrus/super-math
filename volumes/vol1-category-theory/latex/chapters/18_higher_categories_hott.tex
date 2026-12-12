@@ -161,6 +161,30 @@
 
 在代数几何与第~\ref{ch:16}~章的纤维化基变换中，当左伴随方框以同构 $\alpha$ 交换时，断言其配偶 $\Phi(\alpha) : g r' \Rightarrow r f$ 亦为可逆 2-胞，正是著名的\textbf{Beck--Chevalley 条件}。
 
+\subsection{2-极限与 2-单子：伪代数与严格化}\label{subsec:ch18-2lim-2monad}
+
+由于严格 2-范畴是 $\Cat$-丰富范畴（第~13 章），其上的极限应当采用 $\Cat$-加权极限 $\lim^W D$（刻画为同构范畴 $\cat{K}(x, \lim^W D) \iso [\cat{J}, \Cat](W, \cat{K}(x, D-))$），而不仅是普通锥极限。
+
+\begin{definition}[三大基础 2-极限：逗号对象、插入子与等化 2-子]\label{def:ch18-2limits}
+  \idxtarget{idx:two_limit}设 $\cat{K}$ 为严格 2-范畴。下列三类泛构造是最典型的非锥加权 2-极限：
+  \begin{enumerate}[leftmargin=2em]
+    \item \textbf{逗号对象}（comma object）$f \downarrow g$：对共靶 1-胞 $a \xrightarrow{f} c \xleftarrow{g} b$，它是对象 $f \downarrow g$ 配投影 $p_0 : f \downarrow g \to a,\; p_1 : f \downarrow g \to b$ 及泛 2-胞 $\lambda : f p_0 \Rightarrow g p_1$（在 $\Cat$ 中恰为第~6 章的逗号范畴 $F \downarrow G$）；
+    \item \textbf{插入子}（inserter）$\mathrm{Ins}(f, g)$：对平行 1-胞 $f, g : a \rightrightarrows b$，它是对象 $e$ 配 1-胞 $p : e \to a$ 与泛 2-胞 $\alpha : f p \Rightarrow g p$（对任意带 2-胞 $\beta : f q \Rightarrow g q$ 的 $q : x \to a$ 唯一分解）；
+    \item \textbf{等化 2-子}（equifier）$\mathrm{Eq}(\alpha, \beta)$：对平行 2-胞 $\alpha, \beta : f \Rightarrow g$（$f, g : a \to b$），它是对象 $e$ 配泛 1-胞 $p : e \to a$ 使 $\alpha * p = \beta * p$。
+  \end{enumerate}
+  \textbf{Street--Kelly 定理}表明：一个 2-范畴拥有所有有限加权 2-极限，\textbf{当且仅当}它具有所有有限锥极限（如终对象与拉回，或有限积与严格等化子）以及被箭头范畴 $\mathbf{2} = (0 \to 1)$ 余张量的幂对象 $c^{\mathbf{2}}$；而仅由有限积、插入子与等化 2-子生成的子类称为 \textbf{PIE-极限}（包含逗号对象、同构插入子与伪拉回，不含严格等化子，且恰好在伪代数范畴中被创造）。
+\end{definition}
+
+同样地，将单子论丰富到 $\Cat$ 上便得\textbf{2-单子}理论，它以统一的方式解释了全书反复出现的“弱结构严格化”现象：
+
+\begin{proposition}[2-单子、伪代数与严格化定理（Blackwell--Kelly--Power）]\label{prop:ch18-2monad-strict}
+  \idxtarget{idx:two_monad}设 $(T, \eta, \mu)$ 为严格 2-范畴 $\cat{K}$ 上的\textbf{2-单子}（$\Cat$-丰富单子，例如 $\Cat$ 上的自由严格幺半范畴 2-单子）。其\textbf{严格 $T$-代数}严格满足 $a \circ \eta_A = \id_A$ 与 $a \circ Ta = a \circ \mu_A$，而\textbf{伪 $T$-代数}（pseudo-$T$-algebra）将两条等式松弛为满足五边形/三角形相干律的可逆 2-胞 $\iota : \id_A \xRightarrow{\sim} a \circ \eta_A$ 与 $\alpha : a \circ Ta \xRightarrow{\sim} a \circ \mu_A$（例如一般幺半范畴正是自由严格幺半 2-单子的伪代数）。
+
+  \textbf{严格化定理（Blackwell--Kelly--Power / Power--Lack）}：对完备余完备 2-范畴上的任意可及 2-单子 $T$，严格同态嵌入 $T\text{-}\mathbf{Alg}_s \hookrightarrow T\text{-}\mathbf{Alg}_{\mathrm{ps}}$ 存在左 2-伴随实现同态严格化；进一步，当 $\cat{K} = \Cat$ 且 $T$ 为保持对象双射函子的有限元（可及）2-单子（或更一般地满足对应分解条件）时，严格代数嵌入 $T\text{-}\mathbf{Alg}_{\mathrm{ps}} \hookrightarrow \mathrm{Ps}\text{-}T\text{-}\mathbf{Alg}$ 亦存在单位分量为内部等价的左 2-伴随——换言之，\textbf{每一个伪 $T$-代数皆等价于一个严格 $T$-代数}。
+\end{proposition}
+
+这一 2-范畴定理统一涵盖了第~12 章 Mac Lane--Kelly 幺半范畴严格化、本节双范畴严格化以及第~16 章 Grothendieck 纤维化分裂化等一系列相干定理。
+
 % ============================================================================
 \section{二重范畴与虚拟装备}\label{sec:ch18-double-cat}
 
@@ -356,6 +380,68 @@ $\mathbf{qCat}$、$\mathbf{CSS}$、Segal 范畴与笛卡尔纤维化宇宙均满
 
 因为 $\cat{C}$ 保留了见证复合为零的同伦 2-胞，余纤维作为同伦推出在可缩选择空间意义下唯一。链复形的导出 $\infty$-范畴 $\cat{D}(R)$（其同伦范畴即经典 $D(\Mod_R)$）与代数拓扑的\textbf{谱 $\infty$-范畴 $\mathbf{Sp}$}（$\mathcal{S}_*$ 的泛稳定化）是稳定 $\infty$-范畴的两类核心例子。
 
+\subsection{\texorpdfstring{$\infty$}{∞}-Topos、\texorpdfstring{$\infty$}{∞}-层、\texorpdfstring{$\infty$}{∞}-Giraud 刻画与单价对象分类子}\label{subsec:ch18-infty-topos}
+
+正如第~11 章将集合论升维为 1-层与 Grothendieck Topos、第~16 章将层升维为满足余圈下降的叠（1-截断），在 $(\infty, 1)$-范畴层面，将层取值于空间 $\infty$-范畴 $\mathcal{S}$（$\infty$-群胚）便得到 Lurie 的\textbf{$\infty$-Topos} 理论，并最终闭合第~16 章所预告的“HoTT 与 $\infty$-Topos 语义桥梁”。
+
+\begin{definition}[$\infty$-预层、$\infty$-层（\v{C}ech 下降与超下降）与 $\infty$-Topos]\label{def:ch18-infty-sheaf}
+  \idxtarget{idx:infty_topos}设 $\cat{C}$ 为小 $\infty$-范畴，其\textbf{$\infty$-预层范畴}定义为 $\mathcal{P}(\cat{C}) \coloneqq \Fun(\cat{C}\op, \mathcal{S})$。设在 $h\cat{C}$ 上赋予 Grothendieck 拓扑 $J$：
+  \begin{enumerate}[leftmargin=2em]
+    \item 称 $F \in \mathcal{P}(\cat{C})$ 为\textbf{$\infty$-层}（满足\textbf{\v{C}ech 下降}），若对任意覆盖筛 $S \hookrightarrow \yon(U)$，限制映射 $F(U) \to \lim_{V \in S\op} F(V)$ 是 $\mathcal{S}$ 中的等价。具体对覆盖族 $\{U_i \to U\}$ 及其在 $\mathcal{P}(\cat{C})$ 中的 \v{C}ech 神经 $U_\bullet$（当 $\cat{C}$ 具拉回时 $U_n = \coprod \yon(U_{i_0} \times_U \cdots \times_U U_{i_n})$，从而 $F(U_n) \simeq \prod F(U_{i_0} \times_U \cdots \times_U U_{i_n})$），这化为同伦极限总化条件：
+    \[
+      F(U) \;\xrightarrow{\;\sim\;}\; \lim_{[n] \in \symbf{\Delta}} F(U_n).
+    \]
+    该式同时统一编码了 0-维截面粘合（层）、1-维对象余圈粘合（叠）以及一切高维相干同伦粘合。若进一步对所有\textbf{超覆盖}（hypercovers $V_\bullet \to U$）皆满足 $F(U) \xrightarrow{\sim} \lim_{\symbf{\Delta}} F(V_n)$，称 $F$ 满足\textbf{超下降}（hyperdescent），构成\textbf{超完备 $\infty$-Topos} $\Sh^{\mathrm{hyp}}(\cat{C}, J)$（注意对无穷维拓扑空间，$\Sh(\cat{C}, J)$ 未必自动超完备）。
+    \item 称 $\infty$-范畴 $\cat{X}$ 为\textbf{（Grothendieck）$\infty$-Topos}，若它等价于某个预层范畴 $\mathcal{P}(\cat{C})$ 的可及左正合反射局部化（左伴随层化函子 $L : \mathcal{P}(\cat{C}) \to \cat{X}$ 保持有限极限）。
+  \end{enumerate}
+\end{definition}
+
+与第~11 章定理~\ref{thm:ch11-giraud} 精确平行，Lurie 证明了 $\infty$-Topos 的内蕴公理刻画：
+
+\begin{theorem}[Lurie $\infty$-Giraud 刻画定理]\label{thm:ch18-infty-giraud}
+  一个可表示 $\infty$-范畴 $\cat{X}$（见下节）是 $\infty$-Topos，\textbf{当且仅当}满足以下三条高阶 Giraud 公理：
+  \begin{enumerate}[leftmargin=2em]
+    \item \textbf{余极限泛性}：$\cat{X}$ 中一切小余极限在沿任意态射拉回下保持不变；
+    \item \textbf{余积不交性}：$\cat{X}$ 中所有小余积皆不交（对 $i \neq j$ 有 $X_i \times_{\coprod X_k} X_j \simeq \emptyset$）；
+    \item \textbf{群胚对象有效性}：$\cat{X}$ 中每个\textbf{群胚对象} $U_\bullet : N(\symbf{\Delta})\op \to \cat{X}$ 都是\textbf{有效的}——即 $U_\bullet$ 恰为其几何实现（余极限）$U_0 \to |U_\bullet| = \Colim_{\symbf{\Delta}\op} U_\bullet$ 的 \v{C}ech 神经（将 1-Topos 中的有效等价关系升维至 $\infty$-群胚）。
+  \end{enumerate}
+\end{theorem}
+
+\begin{proposition}[$\infty$-Topos 中的单价对象分类子 $\mathcal{U}_\kappa$]\label{prop:ch18-object-classifier}
+  \idxtarget{idx:object_classifier}在 1-Topos 中，子对象分类子 $\Omega$ 分类单态射（$(-1)$-截断态射）。在任意 $\infty$-Topos $\cat{X}$ 中，对每个足够大的正则基数 $\kappa$，存在\textbf{对象分类子}（object classifier）$\mathcal{U}_\kappa \in \cat{X}$ 连同万有族 $\tilde{\mathcal{U}}_\kappa \to \mathcal{U}_\kappa$，使得对任意对象 $X \in \cat{X}$，沿万有族拉回诱导出空间等价：
+  \[
+    \mathrm{Map}_{\cat{X}}(X, \mathcal{U}_\kappa) \;\xrightarrow{\;\sim\;}\; (\cat{X}/X)^{\simeq}_{\kappa}
+  \]
+  （右端为 $X$ 上相对 $\kappa$-紧态射构成的极大 $\infty$-群胚，即高阶纤维丛/依值类型族）。更重要的是，万有族 $\tilde{\mathcal{U}}_\kappa \to \mathcal{U}_\kappa$ 自动满足\textbf{单价性}（univalence）：两个纤维之间的等价空间与底空间 $\mathcal{U}_\kappa$ 上的路径空间等价。由此（结合严格化定理），\textbf{每一个 Grothendieck $\infty$-Topos 都是配备单价宇宙的同伦类型论（HoTT）的完备语义模型}。
+\end{proposition}
+
+\subsection{可表示 \texorpdfstring{$\infty$}{∞}-范畴、对称幺半 \texorpdfstring{$\infty$}{∞}-范畴与 \texorpdfstring{$(\infty, n)$}{(∞, n)}-范畴展望}\label{subsec:ch18-prl-operad-cobordism}
+
+将第~14 章局部可表示范畴、第~6--7 章伴随与单子性以及第~12、14 章幺半与算畴结构全面提升到 $\infty$-范畴层面，构成了当代高阶代数的标准骨架：
+
+\begin{theorem}[可表示 $\infty$-范畴 $\mathcal{P}\mathrm{r}^L$：$\infty$-伴随定理与 Barr--Beck--Lurie 定理]\label{thm:ch18-prl-bbl}
+  \idxtarget{idx:presentable_infty}称 $\infty$-范畴 $\cat{C}$ 为\textbf{可表示 $\infty$-范畴}（presentable $\infty$-category），若它可及且余完备（记可表示 $\infty$-范畴与保小余极限函子构成的 $\infty$-范畴为 $\mathcal{P}\mathrm{r}^L$，典型成员含 $\mathcal{S}$、$\mathbf{Sp}$ 及一切 $\infty$-Topos）。
+  \begin{enumerate}[leftmargin=2em]
+    \item \textbf{$\infty$-伴随函子定理（Lurie AFT）}：设 $\cat{C}, \cat{D} \in \mathcal{P}\mathrm{r}^L$。则 $\infty$-函子 $F : \cat{C} \to \cat{D}$ 存在右伴随 $\iff F$ 保持所有小余极限；函子 $G : \cat{D} \to \cat{C}$ 存在左伴随 $\iff G$ 可及且保持所有小极限。
+    \item \textbf{Barr--Beck--Lurie 单子性定理}：设 $U : \cat{D} \to \cat{C}$ 为 $\infty$-范畴间的右伴随函子（诱导同伦相干单子 $T$）。则 $U$ 是单子性的（$\cat{D} \eqv \mathrm{LMod}_T(\cat{C})$），\textbf{当且仅当} $U$ 保守（反映等价），且 $\cat{D}$ 存在一切 $U$-分裂单纯对象（$U$-split simplicial objects）的几何实现并被 $U$ 保持（将第~7 章的分裂余等化子推广至全体单纯维数）。
+  \end{enumerate}
+\end{theorem}
+
+\begin{definition}[对称幺半 $\infty$-范畴与 $\infty$-算畴]\label{def:ch18-sym-mon-infty}
+  \idxtarget{idx:infty_operad}记 $\mathbf{Fin}_*$ 为有限带基点集 $\langle n \rangle = \{*, 1, \dots, n\}$ 与保基点映射构成的范畴；称映射 $\alpha : \langle m \rangle \to \langle n \rangle$ 为\textbf{惰性态射}（inert），若每个 $j \in \{1, \dots, n\}$ 的原像恰为单点（特例为投影 $\rho^i : \langle n \rangle \to \langle 1 \rangle$，仅把 $i$ 映至 $1$、其余映至 $*$）。
+  \begin{enumerate}[leftmargin=2em]
+    \item \textbf{对称幺半 $\infty$-范畴}是一条余笛卡尔纤维化 $p : \cat{C}^\otimes \to N(\mathbf{Fin}_*)$，满足 \textbf{Segal 条件}：对每个 $n \ge 0$，惰性投影族 $(\rho^i)_{i=1}^n$ 诱导等价 $\cat{C}^\otimes_{\langle n \rangle} \xrightarrow{\sim} (\cat{C}^\otimes_{\langle 1 \rangle})^n$（记底层 $\infty$-范畴 $\cat{C} \coloneqq \cat{C}^\otimes_{\langle 1 \rangle}$，活性映射 $\langle 2 \rangle \to \langle 1 \rangle$ 编码张量积 $\otimes$）。
+    \item \textbf{$\infty$-算畴}（$\infty$-operad）放宽为内纤维化 $p : \cat{O}^\otimes \to N(\mathbf{Fin}_*)$，仅要求惰性态射具余笛卡尔提升，且映射空间与纤维满足 Segal 分解。它在 $\infty$-范畴中统一封装了 $E_n$-与 $E_\infty$-代数（如交换环谱与导出代数几何基础，衔接第~14 章算畴）。
+  \end{enumerate}
+\end{definition}
+
+\begin{remark}[$(\infty, n)$-范畴与配边假设展望]\label{rem:ch18-cobordism}
+  \idxtarget{idx:cobordism_hyp}若进一步允许 $1 \le k \le n$ 维态射均不可逆、仅要求所有 $k > n$ 维态射弱可逆，即得\textbf{$(\infty, n)$-范畴}（常用 $n$-重完备 Segal 空间建模）。这一高阶语言在几何拓扑中的高峰是 \textbf{Baez--Dolan--Lurie 配边假设}（Cobordism Hypothesis，呼应卷四·第~12 章）：具框 $n$-维拓展配边 $(\infty, n)$-范畴 $\mathbf{Bord}_n^{\mathrm{fr}}$（以 $0$-维点、$1$-维流形直至 $n$-维带角配边为各阶胞腔）是由单个完全可对偶对象自由生成的带对偶对称幺半 $(\infty, n)$-范畴；因此对任意对称幺半 $(\infty, n)$-范畴 $\cat{C}$，赋框拓展拓扑量子场论（TQFT）构成的空间等价于 $\cat{C}$ 中\textbf{完全可对偶对象}（fully dualizable objects）的极大 $\infty$-群胚：
+  \[
+    \Fun^{\otimes}\bigl(\mathbf{Bord}_n^{\mathrm{fr}},\, \cat{C}\bigr) \;\eqv\; (\cat{C}^{\mathrm{fd}})^{\simeq}.
+  \]
+\end{remark}
+
 \subsection{同伦类型论（HoTT）、单价公理与高阶归纳类型}\label{subsec:ch18-hott}
 
 第~\ref{ch:9}~章的 Curry--Howard--Lambek 对应打通了简单类型论与笛卡尔闭范畴，第~\ref{ch:16}~章将依值类型接入纤维化。\textbf{同伦类型论}（HoTT）在此基础上更进一步：Martin-Löf 依值类型论中的\textbf{等式类型}天然构成 $\infty$-群胚的合成语言。
@@ -397,7 +483,49 @@ $\mathbf{qCat}$、$\mathbf{CSS}$、Segal 范畴与笛卡尔纤维化宇宙均满
   \idxtarget{idx:hott_univalence}对任意 $A, B : \mathcal{U}$，映射 $\mathrm{idtoeqv}_{A, B} : (A =_{\mathcal{U}} B) \to (A \eqv B)$ 本身是\textbf{等价}，记其逆为 $\mathrm{ua} : (A \eqv B) \to (A =_{\mathcal{U}} B)$，即 $(A =_{\mathcal{U}} B) \eqv (A \eqv B)$。
 \end{definition}
 
-由此对任意性质 $P : \mathcal{U} \to \mathcal{U}$ 与等价 $e : A \eqv B$，经由 $\mathrm{transport}^P(\mathrm{ua}(e))$ 立得 $P(A) \eqv P(B)$。\textbf{“等价结构不可区分”由此成为形式定理}，等价下不保持的“恶”性质在基础层被自然排除。再引入允许自由生成点与高阶路径的\textbf{高阶归纳类型}（HITs）——如由基点 $\mathrm{base} : S^1$ 与环路 $\mathrm{loop} : \mathrm{base} =_{S^1} \mathrm{base}$ 生成的圆周 $S^1$——结合单价公理构造万有覆叠纤维化（$\mathrm{base} \mapsto \Z$、$\mathrm{loop} \mapsto \mathrm{ua}(\mathrm{succ}_\Z)$），无需实数或点集拓扑即可在纯类型论中严格证出 $\Omega(S^1, \mathrm{base}) \coloneqq (\mathrm{base} =_{S^1} \mathrm{base}) \eqv \Z$（因 $\Z$ 为 0-类型／集合，取 0-截断即得基本群 $\pi_1(S^1, \mathrm{base}) \coloneqq \|\Omega(S^1, \mathrm{base})\|_0 \eqv \Z$）。
+由此对任意性质 $P : \mathcal{U} \to \mathcal{U}$ 与等价 $e : A \eqv B$，经由 $\mathrm{transport}^P(\mathrm{ua}(e))$ 立得 $P(A) \eqv P(B)$。\textbf{“等价结构不可区分”由此成为形式定理}，等价下不保持的“恶”性质在基础层被自然排除。
+
+为了在同伦类型论中精确区分“逻辑命题”、“普通集合”、“1-群胚”与一般高阶空间，Voevodsky 引入了按路径空间复杂性归纳分级的\textbf{同伦层级}（$h$-levels）：
+
+\begin{definition}[同伦层级（$h$-levels）与 $n$-截断]\label{def:ch18-hlevels}
+  \idxtarget{idx:h_levels}对整数 $n \ge -2$，递归定义类型 $A : \mathcal{U}$ 为\textbf{$n$-类型}（$n$-truncated type）：
+  \begin{itemize}[leftmargin=1.8em]
+    \item $(-2)$-类型（\textbf{可缩类型}，contractible）：$\mathrm{isContr}(A) \coloneqq \sum_{a : A} \prod_{x : A} (a =_A x)$（恰含唯一中心点且与一切点有道路相连）；
+    \item $(n+1)$-类型：$\mathrm{isType}_{n+1}(A) \coloneqq \prod_{x, y : A} \mathrm{isType}_n(x =_A y)$。
+  \end{itemize}
+  低维层级与经典数学对象精确对应：
+  \begin{itemize}[leftmargin=1.8em]
+    \item $(-1)$-类型称\textbf{纯命题}（\texttt{hProp}）：等价于 $\prod_{x, y : A} (x =_A y)$（至多一个元素，忽略证明差异）；
+    \item $0$-类型称\textbf{集合}（\texttt{hSet}）：平行路径彼此唯一相等（满足 UIP，如 $\N, \Z$）；
+    \item $1$-类型对应 1-群胚（如圆周 $S^1$ 与分类空间 $BG$），一般 $n$-类型对应 $n$-群胚。
+  \end{itemize}
+  借助高阶归纳类型，每个类型 $A$ 皆可作\textbf{$n$-截断} $\|A\|_n$（杀掉所有 $> n$ 维同伦信息，左伴随于 $n$-类型子宇宙包含）；特别地，$\|A\|_{-1}$ 给出直觉主义存在量词，$\|A\|_0$ 给出连通分支集合，从而定义带基点类型的\textbf{基本群} $\pi_1(A, a_0) \coloneqq \|\Omega(A, a_0)\|_0$（其中 $\Omega(A, a_0) \coloneqq (a_0 =_A a_0)$）。
+\end{definition}
+
+引入允许同时自由生成点与高阶路径的\textbf{高阶归纳类型}（HITs）——以圆周 $S^1$（由点构造子 $\mathrm{base} : S^1$ 与路径构造子 $\mathrm{loop} : \mathrm{base} =_{S^1} \mathrm{base}$ 自由生成）为原型——利用单价公理与编码--解码法，无需实数或点集拓扑即可在纯类型论中严格证明代数拓扑的以下基础定理（对照卷四·第~9 章拓扑证法）：
+
+\begin{theorem}[圆周基本群 $\pi_1(S^1) \eqv \Z$（Encode--Decode 证明）]\label{thm:ch18-pi1-s1}
+  在配备单价公理与圆周高阶归纳类型 $S^1$ 的同伦类型论中，成立环路空间等价 $\Omega(S^1, \mathrm{base}) \eqv \Z$，从而基本群满足 $\pi_1(S^1, \mathrm{base}) \eqv \Z$。
+\end{theorem}
+
+\begin{proof}[编码--解码（Encode--Decode）完整证明]
+  \begin{enumerate}[leftmargin=1.8em]
+    \item \textbf{构造万有覆叠纤维化 $\mathrm{Code} : S^1 \to \mathcal{U}$}：利用 $S^1$ 的递归原理与单价公理 $\mathrm{ua}$，定义
+    \[
+      \mathrm{Code}(\mathrm{base}) \coloneqq \Z, \qquad
+      \mathrm{ap}_{\mathrm{Code}}(\mathrm{loop}) \coloneqq \mathrm{ua}(\mathrm{succ}_\Z),
+    \]
+    其中 $\mathrm{succ}_\Z : \Z \xrightarrow{\eqv} \Z$ 为后继等价 $n \mapsto n + 1$。由单价计算律得 $\mathrm{transport}^{\mathrm{Code}}(\mathrm{loop}, n) = n + 1$ 与 $\mathrm{transport}^{\mathrm{Code}}(\mathrm{loop}^{-1}, n) = n - 1$。
+    \item \textbf{编码映射 $\mathrm{encode}$}：对任意 $x : S^1$，定义绕数计算映射
+    \[
+      \mathrm{encode}_x : (\mathrm{base} =_{S^1} x) \to \mathrm{Code}(x), \qquad
+      \mathrm{encode}_x(p) \coloneqq \mathrm{transport}^{\mathrm{Code}}(p, 0).
+    \]
+    \item \textbf{解码映射 $\mathrm{decode}$}：借 $S^1$-归纳构造 $\mathrm{decode}_x : \mathrm{Code}(x) \to (\mathrm{base} =_{S^1} x)$：在 $\mathrm{base}$ 处令 $\mathrm{decode}_{\mathrm{base}}(n) \coloneqq \mathrm{loop}^n$（对 $n \ge 0$ 为 $n$ 次串联 $\mathrm{loop}$，对 $n < 0$ 为 $|n|$ 次串联 $\mathrm{loop}^{-1}$）；沿 $\mathrm{loop}$ 的依值路径相干条件（结合单价公理导出的函数外延性）化为验证对一切 $n : \Z$ 均有 $\mathrm{loop}^{n-1} \cdot \mathrm{loop} = \mathrm{loop}^n$，由串联定义与群胚律直接成立。
+    \item \textbf{双向互逆}：一方面，欲证 $\prod_{x:S^1}\prod_{p:\mathrm{base}=x} \mathrm{decode}_x(\mathrm{encode}_x(p)) = p$，由\textbf{路径归纳 $J$}（定义~\ref{def:ch18-id-type}）只需检验 $x \equiv \mathrm{base},\, p \equiv \mathrm{refl}_{\mathrm{base}}$，而 $\mathrm{decode}_{\mathrm{base}}(\mathrm{encode}_{\mathrm{base}}(\mathrm{refl})) = \mathrm{decode}_{\mathrm{base}}(0) = \mathrm{refl}$ 平凡成立；另一方面，对任意 $n : \Z$，由整数归纳（$n = 0$ 及 $\pm 1$ 步进）结合 $\mathrm{transport}^{\mathrm{Code}}(\mathrm{loop}^{\pm 1}, k) = k \pm 1$ 立得 $\mathrm{encode}_{\mathrm{base}}(\mathrm{loop}^n) = n$。
+  \end{enumerate}
+  故 $(\mathrm{base} =_{S^1} \mathrm{base}) \eqv \Z$；又因 $\Z$ 是 $0$-类型（\texttt{hSet}），取 $0$-截断即得 $\pi_1(S^1, \mathrm{base}) = \|\Omega(S^1, \mathrm{base})\|_0 \eqv \Z$。
+\end{proof}
 
 \begin{pitfall}[高阶范畴论三大认知陷阱]
   \begin{enumerate}[leftmargin=2em]

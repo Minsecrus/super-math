@@ -316,7 +316,7 @@ flowchart LR
 
   对任意 $h \in \mathcal{C}/J$，态射 $h \to \Pi_f(g)$ 一一对应于满足 $g^f \circ \tilde{\alpha} = \operatorname{curry}(\mathrm{id}_f) \circ !_h$ 的 $\tilde{\alpha} : h \to (f \circ g)^f$；经反柯里化一一对应于满足 $g \circ \alpha = \pi_2 : h \times_J f \to f$ 的态射 $\alpha : h \times_J f \to (f \circ g)$——恰即 $\mathcal{C}/I$ 中的态射 $f^*(h) \to g$。上述双射自然，故 $f^* \dashv \Pi_f$。 $\blacksquare$
 
-> **注 16.18（初等 Topos 皆为 LCCC 及集合上的显式公式）**：由 Topos 理论基本定理（参见第 11 章习题 11.5 的 Grothendieck 版本），初等 Topos 的每个切片仍是初等 Topos，故**每个初等 Topos（含 $\mathbf{Set}$ 与一切层 Topos）都是 LCCC**。在 $\mathbf{Set}$ 中，对 $f : I \to J$ 与集合族 $p : A \to I$（$A_i = p^{-1}(i)$），有清晰的纤维公式：
+> **注 16.18（初等 Topos 皆为 LCCC 及集合上的显式公式）**：由 Topos 理论基本定理（第 11 章定理 11.6），初等 Topos 的每个切片仍是初等 Topos，故**每个初等 Topos（含 $\mathbf{Set}$ 与一切层 Topos）都是 LCCC**。在 $\mathbf{Set}$ 中，对 $f : I \to J$ 与集合族 $p : A \to I$（$A_i = p^{-1}(i)$），有清晰的纤维公式：
   
 $$
 \bigl(\Sigma_f(A)\bigr)_j \;\cong\; \coprod_{i \in f^{-1}(j)} A_i, \qquad
@@ -357,6 +357,70 @@ Martin-Löf 依值类型论与 LCCC 的语义对应总览如下：
 > $$
 
 利用 Giraud–Bénabou 分裂化（Hofmann 严格化定理），任意 LCCC 均可严格化为配备完整 $\Sigma, \Pi, \mathrm{Id}$ 结构的 CwF（分裂理解范畴），从而为 **Lean 4**、**Coq**（Rocq）与 **Agda** 提供严密的范畴语义基础。
+
+## 16.5 下降理论、单子下降与叠（Stacks）
+
+在层论（第 11 章）中，我们在开覆盖上将局部相容的**集合截面**粘合为全局截面。在代数几何与纤维化理论中，待粘合的对象不再是集合元素，而是**带自同构的范畴对象**（如向量丛、拟凝聚层或主 $G$-丛）：在重叠区域上，局部对象并非严格相等，而是由满足三重重叠相容条件（余圈条件）的**同构**粘合。这就是 Grothendieck 的**下降理论**（descent theory）与**叠**（stacks）。
+
+> [!NOTE] 定义 16.20（下降数据、下降范畴与有效下降态射）
+> 设 $p : \mathcal{E} \to \mathcal{B}$ 为带劈裂的 Grothendieck 纤维化，$\mathcal{B}$ 具有拉回。对底态射 $f : U \to X$，形成其 \v{C}ech 神经的低维截断（含对角态射 $\Delta : U \to U \times_X U$）：
+>
+> $$
+> U \times_X U \times_X U
+>     \xrightarrow{\;\pi_{12}, \pi_{13}, \pi_{23}\;}
+>     U \times_X U
+>     \xrightarrow{\;\pi_1, \pi_2\;}
+>     U \xrightarrow{\;f\;} X.
+> $$
+>
+>
+> 1. $f$ 上的一个**下降数据**（descent datum）是对偶 $(E, \varphi)$，其中 $E \in \mathcal{E}_U$，$\varphi : \pi_1^*(E) \xrightarrow{\cong} \pi_2^*(E)$ 是纤维 $\mathcal{E}_{U \times_X U}$ 中的同构，在 $\mathcal{E}_{U \times_X U \times_X U}$ 中满足**余圈条件**（cocycle condition，按相干同构识别重拉回）：
+>
+> $$
+> \pi_{23}^*(\varphi) \circ \pi_{12}^*(\varphi) \;=\; \pi_{13}^*(\varphi)
+> $$
+>
+>     （自动蕴含单位条件 $\Delta^*(\varphi) = \mathrm{id}_E$）。下降数据及其相容竖直态射构成**下降范畴** $\mathrm{Desc}(f, \mathcal{E})$。
+> 2. 沿 $f$ 拉回诱导典范**比较函子** $\Phi_f : \mathcal{E}_X \to \mathrm{Desc}(f, \mathcal{E})$，$F \mapsto (f^*(F), \mathrm{can})$（其中 $\mathrm{can} : \pi_1^* f^* F \cong (f \pi_1)^* F = (f \pi_2)^* F \cong \pi_2^* f^* F$）。若 $\Phi_f$ 全忠实，称 $f$ 为**下降态射**；若 $\Phi_f$ 是范畴等价，称 $f$ 为**有效下降态射**（effective descent morphism）。
+
+有效下降的判定与第 7 章的 Beck 单子性定理存在精确对应：在满足 Beck–Chevalley 条件的双纤维化中，下降范畴恰为 Eilenberg–Moore 代数范畴（或其对偶余代数范畴）。
+
+> [!IMPORTANT] 定理 16.21（B\'enabou–Roubaud 单子下降定理）
+> 设 $p : \mathcal{E} \to \mathcal{B}$ 为 Grothendieck 纤维化，$f : U \to X$ 为 $\mathcal{B}$ 中态射。
+>
+> 1. **单子版（双纤维化情形）**：若 $p$ 为双纤维化（故 $f_! \dashv f^*$ 与 $\pi_{2!} \dashv \pi_2^*$）且对 $f \circ \pi_1 = f \circ \pi_2$ 及 $f$ 之 \v{C}ech 神经的相关拉回方块满足 Beck–Chevalley 条件（特别有 $f^* f_! \cong \pi_{2!} \pi_1^*$ 与 $\pi_1^* \pi_{2!} \cong \pi_{23!} \pi_{12}^*$），记诱导单子 $T_f \coloneqq f^* f_!$，则存在典范范畴等价 $\mathrm{Desc}(f, \mathcal{E}) \simeq (\mathcal{E}_U)^{T_f}$ 使比较函子 $\Phi_f$ 与 Eilenberg–Moore 比较函子相容。从而**$f$ 是有效下降态射，当且仅当 $f^* : \mathcal{E}_X \to \mathcal{E}_U$ 是单子性的**（可用第 7 章 Beck 单子性定理 7.12 判定）。
+> 2. **余单子版（右伴随情形）**：对偶地，若重索引函子存在右伴随 $f^* \dashv f_*$ 且对相应拉回方块满足 Beck–Chevalley 条件（特别有 $f^* f_* \cong \pi_{2*} \pi_1^*$），记诱导余单子 $G_f \coloneqq f^* f_*$，则 $\mathrm{Desc}(f, \mathcal{E}) \simeq (\mathcal{E}_U)_{G_f}$（$G_f$-余代数范畴），从而**$f$ 是有效下降态射，当且仅当 $f^* : \mathcal{E}_X \to \mathcal{E}_U$ 是余单子性的**。
+
+**证明梗概.** 就单子版说明关键对应（余单子版完全对偶）：由 Beck–Chevalley 同构，一个 $T_f$-代数结构映射 $a : f^* f_!(E) \cong \pi_{2!}\pi_1^*(E) \to E$ 经伴随 $\pi_{2!} \dashv \pi_2^*$ 唯一转置为态射 $\varphi : \pi_1^*(E) \to \pi_2^*(E)$。追踪单子单位 $\eta$ 对应对角态射 $\Delta$，代数单位律 $a \circ \eta_E = \mathrm{id}_E$ 逐字翻译为 $\Delta^*(\varphi) = \mathrm{id}_E$；追踪单子乘法 $\mu$ 对应三重纤维积上的投影复合，代数结合律 $a \circ T_f(a) = a \circ \mu_E$ 恰好翻译为余圈条件 $\pi_{23}^*(\varphi) \circ \pi_{12}^*(\varphi) = \pi_{13}^*(\varphi)$。进一步，取换位态射 $\tau : U \times_X U \to U \times_X U$ 与截面 $\langle \pi_1, \pi_2, \pi_1 \rangle : U \times_X U \to U \times_X U \times_X U$ 拉回余圈等式，立得 $\tau^*(\varphi) \circ \varphi = \mathrm{id}_{\pi_1^* E}$，自动保证 $\varphi$ 必为同构。由此确立 $(\mathcal{E}_U)^{T_f} \simeq \mathrm{Desc}(f, \mathcal{E})$。 $\blacksquare$
+
+#### 例 16.22（模与拟凝聚层的忠实平坦下降）
+
+  考察例 16.5 中的拟凝聚层纤维化 $\mathbf{QCoh} \to \mathbf{Aff} = \mathbf{CRing}^{\mathrm{op}}$。设环同态 $\varphi : R \to S$ 是**忠实平坦的**（faithfully flat，即 $S \otimes_R -$ 正合且反映零对象），记对应仿射态射为 $f : \operatorname{Spec} S \to \operatorname{Spec} R$。此时拉回 $f^* = S \otimes_R - : \mathbf{Mod}_R \to \mathbf{Mod}_S$ 的右伴随是标量限制 $f_* : \mathbf{Mod}_S \to \mathbf{Mod}_R$，且由张量积换基公式 $f^* f_*(N) = S \otimes_R N \cong (S \otimes_R S) \otimes_{S, \pi_1} N = \pi_{2*} \pi_1^*(N)$（其中 $S$ 经 $\pi_2$ 作用于右侧）自动满足 Beck–Chevalley 条件。由于 $\varphi$ 忠实平坦，$f^*$ 既**保守**（反映同构）又**正合**（从而保持全部等化子，特别是一切 $f^*$-分裂等化子）。由对偶 Beck 单子性定理与定理 16.21(2)，$f^*$ 余单子性，故 $f$ 是**有效下降态射**。显式地，一个 $S$-模 $N$ 配备 $S \otimes_R S$-同构 $\theta : N \otimes_R S \xrightarrow{\cong} S \otimes_R N$（满足余圈条件）唯一对应 $R$-模等化子 $M = \{n \in N \mid \theta(n \otimes 1) = 1 \otimes n\}$ 且 $S \otimes_R M \cong N$。当 $S/R$ 为有限 Galois 域扩张时，这一构造直接特化为 Galois 下降与 Hilbert 定理 90（参见卷三·第 8、12 章）。
+
+将单条态射的有效下降推广到 Grothendieck 景 $(\mathcal{B}, J)$ 上的全体覆盖族，便得到当代代数几何中的**叠**（stack）：
+
+> [!NOTE] 定义 16.23（预叠与叠（Stacks））
+> 设 $(\mathcal{B}, J)$ 为小景，$p : \mathcal{E} \to \mathcal{B}$ 为 Grothendieck 纤维化（常见情形为纤维皆为群胚的群胚纤维化）。
+>
+> 1. 称 $\mathcal{E}$ 为**预叠**（prestack），若对任意 $X \in \mathcal{B}$ 及纤维对象 $E, F \in \mathcal{E}_X$，局部态射预层
+>
+> $$
+> \underline{\operatorname{Hom}}_X(E, F) : (\mathcal{B}/X)^{\mathrm{op}} \to \mathbf{Set}, \qquad (u : U \to X) \mapsto \operatorname{Hom}_{\mathcal{E}_U}(u^* E, u^* F)
+> $$
+>
+>     是景 $(\mathcal{B}/X, J|_X)$ 上的**层**（即每个覆盖族皆为下降态射：局部相容的态射唯一粘合）。
+> 2. 称 $\mathcal{E}$ 为**叠**（stack），若它是预叠，且对每个覆盖族 $\{u_i : U_i \to X\} \in J(X)$，比较函子 $\mathcal{E}_X \to \mathrm{Desc}(\{u_i\}, \mathcal{E})$ 皆为范畴等价（即一切覆盖族皆为**有效下降覆盖**：局部相容对象与粘合同构在唯一同构意义下粘合为整体对象）。
+
+由例 16.22，拟凝聚层纤维化 $\mathbf{QCoh} \to \mathbf{Aff}_{\mathrm{fpqc}}$ 是 fpqc 拓扑下的叠；类似地，主 $G$-丛分类叠 $BG = \mathbf{Tors}_G$ 与亏格 $g$ 光滑曲线模叠 $\mathcal{M}_g$ 皆因对象存在非平凡自同构而无法由普通层（0-截断）表示，必须升维至叠（1-截断）。在第 18 章中，这一谱系将进一步升维至满足无穷阶同伦相干下降的**$\infty$-层与 $\infty$-Topos**。
+
+> **注 16.24（Grothendieck 伽罗瓦范畴与基本群）**：
+  下降理论与纤维函子思想的另一大结晶是**Grothendieck 伽罗瓦范畴**（Galois category）：本质小范畴 $\mathcal{C}$ 连同正合保守纤维函子 $F : \mathcal{C} \to \mathbf{FinSet}$（满足有限极限/余极限、有限群商与连通分解六条公理）。此时自然自同构群 $\pi_1(\mathcal{C}, F) \coloneqq \operatorname{Aut}(F)$ 自然成为**射有限群**（profinite group），且 $F$ 诱导出范畴等价
+  
+$$
+\mathcal{C} \;\simeq\; \mathbf{FinSet}_{\mathrm{cont}}^{\pi_1(\mathcal{C}, F)}
+$$
+
+  （连续有限 $\pi_1$-集合范畴）。这一纯范畴定理精确统一了域论的无限 Galois 理论（$\mathcal{C} = \mathbf{F\acute{E}t}(K)^{\mathrm{op}}$ 为有限可分 $K$-代数的反范畴，即 $\operatorname{Spec} K$ 上有限平展概形范畴，$\pi_1 = \operatorname{Gal}(K^{\mathrm{sep}}/K)$，参见卷三·第 8 章）、拓扑学中的有限覆叠空间分类（$\mathcal{C} = \mathbf{FCov}(X)$，$\pi_1 = \widehat{\pi_1(X, x_0)}$，参见卷四·第 9 章）以及概形上的**平展基本群** $\pi_1^{\mathrm{\acute{e}t}}(X, \bar{x})$（参见卷三·第 13 章）。
 
 > [!WARNING] 纤维化与依值类型语义中的三大常见陷阱
 > 1. **混淆拉回同构与严格替换**：在 LCCC 中任选拉回解释依值代换会使 $A[\tau][\sigma]$ 与 $A[\tau \circ \sigma]$ 仅同构而非相等，必须经 Hofmann 分裂化或 CwF 严格化才能稳健解释语法。

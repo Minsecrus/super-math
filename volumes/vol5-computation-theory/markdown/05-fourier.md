@@ -256,11 +256,70 @@ $$
 
 对 $g(t)=(1+t+t^2)t^{-2/3}$ 求导得驻点满足 $4t^2+t-2=0$，正根为 $t_*=\frac{\sqrt{33}-1}{8}\approx 0.5931$，代入得 $g(t_*)\approx 2.7551 < 2.756$（即便简取 $t=1/2$ 亦已有 $7\cdot 4^{-2/3}<2.778$）。于是 $|A|\le 3 c^n$ 获证。 $\blacksquare$
 
+定理 5.5 借助线性特征标控制了 $3$-AP，但当等差数列长度增至 $k\ge 4$ 时，普通线性 Fourier 变换不再足够：例如在 ${\mathbb{Z}}/N{\mathbb{Z}}$（$N$ 奇素数）上取二次相位函数 $f(x)=e^{2\pi i x^2/N}$，其全部线性 Fourier 系数均满足 $|\widehat{f}(r)|=N^{-1/2}\to 0$（呈“线性伪随机”），但它沿 $4$-AP 满足二次恒等式 $x^2-3(x+d)^2+3(x+2d)^2-(x+3d)^2\equiv 0$，导致 $4$-AP 计数与随机模型彻底偏离。为捕捉高次多项式相关性，Gowers 引入了高阶一致范数。
+
+> [!NOTE] 定义 5.10（离散乘法导数与 Gowers 一致范数 $U^k$）
+> 设 $G$ 为有限阿贝尔群，$f:G\to{\mathbb{C}}$。对步长 $h\in G$，定义**乘法离散导数** $(\Delta_h f)(x)\coloneqq f(x+h)\overline{f(x)}$。对正整数 $k\ge 1$，定义 $f$ 的 **Gowers $U^k$-一致范数**（Gowers uniformity norm）为
+>
+> $$
+> \|f\|_{U^k}^{2^k}
+>   \coloneqq \mathbb{E}_{x,h_1,\dots,h_k\in G}
+>   \Bigl[\prod_{\omega\in\{0,1\}^k} \mathcal{C}^{|\omega|} f\bigl(x + \omega\cdot h\bigr)\Bigr]
+>   = \mathbb{E}_{h_1,\dots,h_k\in G}\bigl[\mathbb{E}_x[\Delta_{h_1}\cdots\Delta_{h_k} f(x)]\bigr], \tag{5.7}
+> $$
+>
+> 其中 $\mathcal{C}z\coloneqq\overline{z}$ 为复共轭，$|\omega|=\sum_{j=1}^k\omega_j$，$\omega\cdot h=\sum_{j=1}^k \omega_j h_j$。
+
+由定义直接可见递推关系 $\|f\|_{U^{k+1}}^{2^{k+1}}=\mathbb{E}_{h\in G}\|\Delta_h f\|_{U^k}^{2^k}$。展开前两阶：
+
+- $\|f\|_{U^1}=|\mathbb{E}_{x\in G}[f(x)]|$ 仅为半范数；
+- 由 (5.3) 与 Parseval 恒等式，
+
+$$
+\|f\|_{U^2}^4 = \mathbb{E}_{x,h_1,h_2}\bigl[f(x)\overline{f(x+h_1)}\overline{f(x+h_2)}f(x+h_1+h_2)\bigr]
+    = \sum_{\chi\in\widehat{G}} |\widehat{f}(\chi)|^4,
+$$
+
+  恰好是控制加性能量与 $3$-AP 的四次 Fourier 范数；
+- 反复应用 Cauchy–Schwarz 不等式可得单调链 $\|f\|_{U^1}\le\|f\|_{U^2}\le\|f\|_{U^3}\le\dots$，且对所有 $k\ge 2$，$\|\cdot\|_{U^k}$ 是 ${\mathbb{C}}^G$ 上的真范数。对前述二次相位 $f(x)=e^{2\pi i x^2/N}$，虽有 $\|f\|_{U^2}=N^{-1/4}\to 0$，但其三阶导数恒为 $1$，故 $\|f\|_{U^3}=1$，准确识别了二次结构。
+
+> [!IMPORTANT] 定理 5.11（广义 von Neumann 不等式、Szemerédi 定理与 Green–Tao 定理概览）
+> 1. **广义 von Neumann 不等式**：设有限阿贝尔群 $G$ 满足 $\gcd(|G|,(k-1)!)=1$，$f_0,\dots,f_{k-1}:G\to{\mathbb{C}}$ 满足 $\|f_j\|_\infty\le 1$。记 $k$-AP 计数泛函 $\Lambda_k(f_0,\dots,f_{k-1})\coloneqq\mathbb{E}_{x,d\in G}\prod_{j=0}^{k-1} f_j(x+jd)$，则
+>
+> $$
+> \bigl|\Lambda_k(f_0,\dots,f_{k-1})\bigr| \le \min_{0\le j < k} \|f_j\|_{U^{k-1}}. \tag{5.8}
+> $$
+> 2. **Szemerédi 定理**：对任意整数 $k\ge 3$ 与密度 $\delta>0$，存在 $N_0(k,\delta)$，使得当 $N\ge N_0$ 时，任意满足 $|A|\ge\delta N$ 的子集 $A\subseteq\{1,\dots,N\}$ 必包含非平凡 $k$-项等差数列。
+> 3. **Green–Tao 素数等差数列定理**：素数集 $\mathcal{P}\subset{\mathbb{N}}$ 包含任意有限长度 $k$ 的等差数列。
+
+**证明.** 仅给出 (1) 的归约机制与 (2)–(3) 的核心架构。对 (1) 按 $k\ge 2$ 归纳，下面证明右端可取 $\|f_{k-1}\|_{U^{k-1}}$（对一般下标 $f_m$，只需依次换元 $y=x+jd$ 消去全部 $j\neq m$ 的因子，步骤完全对称）。当 $k=2$ 时，$\Lambda_2(f_0,f_1)=\mathbb{E}_x[f_0(x)]\mathbb{E}_y[f_1(y)]$，结论显然。对 $k\ge 3$，将不依赖 $d$ 的 $f_0(x)$ 提至对 $d$ 的期望之外，对 $x$ 施 Cauchy–Schwarz 不等式（结合 $\|f_0\|_\infty\le 1$）消去 $f_0$，并将内层期望平方展开为两个独立步长 $d, d'$；作代换 $d = d' + h_1$（再将 $d'$ 记为 $d$）并令 $y=x+d$，得
+
+$$
+\begin{aligned}
+|\Lambda_k(f_0,\dots,f_{k-1})|^2
+  &\le \mathbb{E}_{x,d,h_1}\Bigl[\prod_{j=1}^{k-1} f_j(x+jd+j h_1)\overline{f_j(x+jd)}\Bigr] \\
+  &= \mathbb{E}_{h_1}\bigl[\Lambda_{k-1}(\Delta_{h_1} f_1,\dots,\Delta_{(k-1)h_1} f_{k-1})\bigr].
+\end{aligned}
+$$
+
+由归纳假设，内层绝对值不超过 $\|\Delta_{(k-1)h_1} f_{k-1}\|_{U^{k-2}}$；再对 $h_1$ 施 Hölder 不等式，并利用 $\gcd(|G|,(k-1)!)=1$ 使 $h_1\mapsto (k-1)h_1$ 为 $G$ 上双射，立得
+
+$$
+|\Lambda_k|^2
+  \le \Bigl(\mathbb{E}_{h_1}\bigl[\|\Delta_{(k-1)h_1} f_{k-1}\|_{U^{k-2}}^{2^{k-2}}\bigr]\Bigr)^{2^{-(k-2)}}
+  = \Bigl(\|f_{k-1}\|_{U^{k-1}}^{2^{k-1}}\Bigr)^{2^{-(k-2)}}
+  = \|f_{k-1}\|_{U^{k-1}}^2.
+$$
+
+在 (2) 中，记平衡函数 $f\coloneqq \mathbf{1}_A - \delta$，展开 $\Lambda_k(\mathbf{1}_A)-\delta^k$ 为 $2^k-1$ 项含至少一个 $f$ 的 $\Lambda_k$ 之和。由 (5.8) 形成“伪随机—结构”二分法：若 $\|f\|_{U^{k-1}}$ 极小，则 $\Lambda_k(\mathbf{1}_A)\approx\delta^k$ 直接保证大量 $k$-AP；若 $\|f\|_{U^{k-1}}$ 显著大于零，**Gowers 逆定理**（$U^3$ 对应二次相位与局部二次型，一般 $U^{k-1}$ 对应 $(k-2)$-步幂零流形上的 nilsequence）保证 $f$ 与某低复杂度高阶结构相关，从而可在长子等差数列上获得密度增量，有限步迭代终止即证 Szemerédi 定理。
+
+对于 (3)，素数在 $[N]$ 中的密度约 $1/\ln N\to 0$，不能直接套用 Szemerédi 定理。Green 与 Tao 引入满足线性形式与关联条件的伪随机覆盖权（majorant）$\nu:[N]\to{\mathbb{R}}_{\ge 0}$（由 Selberg 筛法加权的 $W$-技巧构造），使得素数指示函数相对于 $\nu$ 具有正相对密度，再建立相对 Szemerédi 转移原理（将稠密界从均匀测度转移至伪随机权 $\nu$），即得素数中任意长等差数列的存在性。 $\blacksquare$
+
 ## 5.2 布尔超立方体 Walsh–Hadamard 展开、噪声稳定性与 KKL 定理
 
 当阿贝尔群特化为 $G=\mathbb{F}_2^n$ 并用乘法编码将定义域写成超立方体 $\{-1,1\}^n$（令 $0\mapsto +1, 1\mapsto -1$）时，特征标化为多线性单项式，离散导数、噪声算子与超压缩在此交汇。
 
-> [!NOTE] 定义 5.10（Walsh–Hadamard 展开、离散导数与坐标影响力）
+> [!NOTE] 定义 5.12（Walsh–Hadamard 展开、离散导数与坐标影响力）
 > 在均匀概率空间 $\{-1,1\}^n$ 上，对每个子集 $S\subseteq[n]$ 定义**Walsh–Hadamard 特征标** $\chi_S(x)\coloneqq\prod_{i\in S} x_i$（$\chi_\emptyset\equiv 1$）。任意实函数 $f:\{-1,1\}^n\to{\mathbb{R}}$ 唯一展开为 $f(x)=\sum_{S\subseteq[n]}\widehat{f}(S)\chi_S(x)$，其中 $\widehat{f}(S)=\mathbb{E}_x[f(x)\chi_S(x)]$。记第 $k$ 层谱权重为 $W^k[f]\coloneqq\sum_{|S|=k}\widehat{f}(S)^2$。
 >
 > 1. 第 $i$ 个坐标的**离散导数**（discrete derivative）定义为
@@ -277,7 +336,7 @@ $$
 > \begin{aligned}
 >     \operatorname{Inf}_i(f) &\coloneqq \mathbb{E}_{x}\bigl[(D_i f(x))^2\bigr] = \sum_{S\ni i} \widehat{f}(S)^2,\\
 >     \operatorname{Inf}(f) &\coloneqq \sum_{i=1}^n \operatorname{Inf}_i(f) = \sum_{S\subseteq[n]} |S|\,\widehat{f}(S)^2.
->   \end{aligned} \tag{5.7}
+>   \end{aligned} \tag{5.9}
 > $$
 >
 >   当 $f:\{-1,1\}^n\to\{-1,1\}$ 取布尔值时，$|D_i f(x)|=\mathbf{1}_{f(x)\neq f(x^{\oplus i})}$（$x^{\oplus i}$ 为翻转第 $i$ 位），故 $\operatorname{Inf}_i(f)=\mathbb{P}_x[f(x)\neq f(x^{\oplus i})]$ 恰为翻转第 $i$ 位改变输出结果的概率。
@@ -286,12 +345,12 @@ $$
 
 $$
 \operatorname{Var}(f) = \sum_{S\neq\emptyset} \widehat{f}(S)^2
-  \le \sum_{S\neq\emptyset} |S|\,\widehat{f}(S)^2 = \operatorname{Inf}(f), \tag{5.8}
+  \le \sum_{S\neq\emptyset} |S|\,\widehat{f}(S)^2 = \operatorname{Inf}(f), \tag{5.10}
 $$
 
 从而必存在某个坐标使 $\operatorname{Inf}_i(f)\ge \operatorname{Var}(f)/n$。下文将借助噪声算子与超压缩，把这个平凡下界改进一个对数因子 $\ln n$。
 
-> [!NOTE] 定义 5.11（噪声算子与噪声稳定性）
+> [!NOTE] 定义 5.13（噪声算子与噪声稳定性）
 > 给定相关系数 $\rho\in[-1,1]$ 与 $x\in\{-1,1\}^n$，记 $y\sim N_\rho(x)$ 表示按各坐标独立生成 $y\in\{-1,1\}^n$，使 $\mathbb{P}[y_i=x_i]=\frac{1+\rho}{2}$、$\mathbb{P}[y_i=-x_i]=\frac{1-\rho}{2}$（故 $\mathbb{E}[y_i\mid x]=\rho x_i$）。定义**Bonami–Beckner 噪声算子** $\mathrm{T}_\rho$ 与**噪声稳定性**为
 >
 > $$
@@ -300,18 +359,18 @@ $$
 >     = \sum_{S\subseteq[n]} \rho^{|S|}\widehat{f}(S)\chi_S(x),\\
 >   \operatorname{Stab}_\rho(f) &\coloneqq \langle f,\mathrm{T}_\rho f\rangle
 >     = \sum_{S\subseteq[n]} \rho^{|S|}\widehat{f}(S)^2.
-> \end{aligned} \tag{5.9}
+> \end{aligned} \tag{5.11}
 > $$
 
 噪声算子 $\mathrm{T}_\rho$ 显然在 $L^2(\{-1,1\}^n)$ 上自伴，且满足半群性质 $\mathrm{T}_{\rho_1}\mathrm{T}_{\rho_2}=\mathrm{T}_{\rho_1\rho_2}$；高次频率分量以指数速率 $\rho^{|S|}$ 衰减，因而 $\mathrm{T}_\rho f$ 比 $f$ 更加“平滑”，其高阶 $L^4$ 矩可被原函数的低阶 $L^2$ 矩反过来控制。
 
-> [!IMPORTANT] 定理 5.12（Bonami–Beckner $(2,4)$-与 $(4/3,2)$-超压缩定理）
+> [!IMPORTANT] 定理 5.14（Bonami–Beckner $(2,4)$-与 $(4/3,2)$-超压缩定理）
 > 对任意函数 $f:\{-1,1\}^n\to{\mathbb{R}}$ 与满足 $|\rho|\le 1/\sqrt{3}$ 的实数 $\rho$，成立
 >
 > $$
 > \|\mathrm{T}_\rho f\|_4 \le \|f\|_2,
 >   \qquad
->   \|\mathrm{T}_\rho f\|_2 \le \|f\|_{4/3}. \tag{5.10}
+>   \|\mathrm{T}_\rho f\|_2 \le \|f\|_{4/3}. \tag{5.12}
 > $$
 >
 > 特别地，对 $\rho=1/\sqrt{3}$ 有 $\operatorname{Stab}_{1/3}(f) = \|\mathrm{T}_{1/\sqrt{3}} f\|_2^2 \le \|f\|_{4/3}^2$。
@@ -362,18 +421,18 @@ $$
 
 将 $(4/3,2)$-超压缩施加于每个坐标的离散导数 $D_i f$（其取值落在 $\{-1,0,1\}$ 中，支撑测度恰为 $\operatorname{Inf}_i(f)$），即可简短地证明布尔分析的如下核心定理。
 
-> [!IMPORTANT] 定理 5.13（KKL（Kahn–Kalai–Linial）定理）
+> [!IMPORTANT] 定理 5.15（KKL（Kahn–Kalai–Linial）定理）
 > 设 $f:\{-1,1\}^n\to\{-1,1\}$（$n\ge 1$）。
 >
 > 1. **边等周形式**：若 $f$ 非常值，记归一化总影响力 $\widetilde{I}(f)\coloneqq\operatorname{Inf}(f)/\operatorname{Var}(f)\ge 1$，则
 >
 > $$
-> \max_{1\le i\le n} \operatorname{Inf}_i(f) \ge \frac{9}{\widetilde{I}(f)^2}\,9^{-\widetilde{I}(f)}. \tag{5.11}
+> \max_{1\le i\le n} \operatorname{Inf}_i(f) \ge \frac{9}{\widetilde{I}(f)^2}\,9^{-\widetilde{I}(f)}. \tag{5.13}
 > $$
 > 2. **最大影响力对数下界**：对一切 $n\ge 1$ 与任意布尔函数 $f:\{-1,1\}^n\to\{-1,1\}$，成立
 >
 > $$
-> \max_{1\le i\le n} \operatorname{Inf}_i(f) \ge \frac{1}{4}\operatorname{Var}(f)\,\frac{\ln n}{n}. \tag{5.12}
+> \max_{1\le i\le n} \operatorname{Inf}_i(f) \ge \frac{1}{4}\operatorname{Var}(f)\,\frac{\ln n}{n}. \tag{5.14}
 > $$
 
 **证明.** (1) 对每个 $i\in[n]$，离散导数 $D_i f(x)\in\{-1,0,1\}$ 满足 $|D_i f(x)|^{4/3}=(D_i f(x))^2$，故
@@ -382,7 +441,7 @@ $$
 \|D_i f\|_{4/3}^2 = \bigl(\mathbb{E}[|D_i f|^{4/3}]\bigr)^{3/2} = \bigl(\mathbb{E}[(D_i f)^2]\bigr)^{3/2} = \operatorname{Inf}_i(f)^{3/2}.
 $$
 
-对 $D_i f=\sum_{S\ni i}\widehat{f}(S)\chi_{S\setminus\{i\}}$ 应用定理 5.12 的 $(4/3,2)$-超压缩（$\rho=1/\sqrt{3}$）：
+对 $D_i f=\sum_{S\ni i}\widehat{f}(S)\chi_{S\setminus\{i\}}$ 应用定理 5.14 的 $(4/3,2)$-超压缩（$\rho=1/\sqrt{3}$）：
 
 $$
 \sum_{S\ni i} 3^{-(|S|-1)}\widehat{f}(S)^2
@@ -414,12 +473,12 @@ $$
   = M^{1/2}\operatorname{Var}(f)\,\widetilde{I}(f).
 $$
 
-联立两界并消去 $\operatorname{Var}(f)>0$，得 $M^{1/2}\widetilde{I}(f)\ge 3\cdot 3^{-\widetilde{I}(f)}$，平方即得 (5.11)。
+联立两界并消去 $\operatorname{Var}(f)>0$，得 $M^{1/2}\widetilde{I}(f)\ge 3\cdot 3^{-\widetilde{I}(f)}$，平方即得 (5.13)。
 
 (2) 若 $f$ 为常值函数或 $n=1$，右端为 $0$，不等式平凡成立。下设 $n\ge 2$ 且 $f$ 非常值，分两种情形：
 
 - 若 $\widetilde{I}(f)\ge \frac{1}{4}\ln n$，则 $\operatorname{Inf}(f)=\operatorname{Var}(f)\widetilde{I}(f)\ge \frac{1}{4}\operatorname{Var}(f)\ln n$，由平均值原理即有 $M\ge \operatorname{Inf}(f)/n\ge \frac{1}{4}\operatorname{Var}(f)\frac{\ln n}{n}$。
-- 若 $\widetilde{I}(f) < \frac{1}{4}\ln n$（由 $\widetilde{I}(f)\ge 1$ 可见此时必有 $\ln n > 4$），利用 $t\mapsto \frac{9}{t^2}9^{-t}$ 在 $(0,\infty)$ 上严格递减，代入 (5.11) 得
+- 若 $\widetilde{I}(f) < \frac{1}{4}\ln n$（由 $\widetilde{I}(f)\ge 1$ 可见此时必有 $\ln n > 4$），利用 $t\mapsto \frac{9}{t^2}9^{-t}$ 在 $(0,\infty)$ 上严格递减，代入 (5.13) 得
 
 $$
 M \ge \frac{9}{(\frac{1}{4}\ln n)^2}\,9^{-\frac{1}{4}\ln n}
@@ -427,11 +486,11 @@ M \ge \frac{9}{(\frac{1}{4}\ln n)^2}\,9^{-\frac{1}{4}\ln n}
       \qquad \alpha \coloneqq 1 - \frac{\ln 3}{2}.
 $$
 
-  因 $e^{1.1}>3$ 故 $\alpha > 1 - 0.55 = 0.45$。令 $u\coloneqq\alpha\ln n>0$，由 Taylor 展开 $e^u > u^3/6$ 得 $\frac{n^\alpha}{(\ln n)^3}=\frac{\alpha^3 e^u}{u^3}>\frac{(0.45)^3}{6}>0.015$，于是 $144\,n^\alpha/(\ln n)^3 > 2.16 > \frac{1}{4}\ge \frac{1}{4}\operatorname{Var}(f)$，(5.12) 亦成立。 $\blacksquare$
+  因 $e^{1.1}>3$ 故 $\alpha > 1 - 0.55 = 0.45$。令 $u\coloneqq\alpha\ln n>0$，由 Taylor 展开 $e^u > u^3/6$ 得 $\frac{n^\alpha}{(\ln n)^3}=\frac{\alpha^3 e^u}{u^3}>\frac{(0.45)^3}{6}>0.015$，于是 $144\,n^\alpha/(\ln n)^3 > 2.16 > \frac{1}{4}\ge \frac{1}{4}\operatorname{Var}(f)$，(5.14) 亦成立。 $\blacksquare$
 
 KKL 定理的下界在阶数上是否还能继续提高？答案是否定的：下面的部落函数在保持近似平衡（$\operatorname{Var}(f)\approx 1$）的同时，将每个坐标的影响力均匀压低到了 $\Theta(\frac{\ln n}{n})$。
 
-#### 例 5.14（部落函数（Tribes）达到 KKL 下界阶数与典型布尔函数对照）
+#### 例 5.16（部落函数（Tribes）达到 KKL 下界阶数与典型布尔函数对照）
 
 将 $n=sw$ 名选民划分为 $s$ 个互不相交、各含 $w$ 人的“部落”，约定 $-1$ 表示赞成（真）、$+1$ 表示反对（假），定义**部落函数** $\mathrm{Tribes}_{w,s}:\{-1,1\}^{sw}\to\{-1,1\}$ 为析取范式：当且仅当至少有一个部落全员投 $-1$ 时输出 $-1$。在均匀随机投票下，单个部落全员投 $-1$ 的概率为 $2^{-w}$，故
 
@@ -448,7 +507,7 @@ $$
   = \frac{\ln n}{n}\bigl(1\pm o(1)\bigr).
 $$
 
-这表明 (5.12) 中的 $\frac{\ln n}{n}$ 因子对平衡布尔函数而言在常数因子内最优。与另外三类基准函数对比如下：
+这表明 (5.14) 中的 $\frac{\ln n}{n}$ 因子对平衡布尔函数而言在常数因子内最优。与另外三类基准函数对比如下：
 
 - **独裁函数** $\mathrm{Dict}_n(x)=x_1$：$\operatorname{Inf}_1=1$，其余为 $0$，$\operatorname{Inf}=1$，$\operatorname{Stab}_\rho=\rho$；
 - **多数函数** $\mathrm{Maj}_n(x)=\operatorname{sgn}(\sum_{i=1}^n x_i)$（$n$ 奇）：对称且每坐标影响力为 $2^{-(n-1)}\binom{n-1}{(n-1)/2}\sim\sqrt{\frac{2}{\pi n}}$，总影响力 $\Theta(\sqrt{n})$，远大于部落函数的 $\Theta(\ln n)$；
@@ -458,7 +517,7 @@ $$
 
 在海量输入场景下，通读整张长为 $2^n$ 的真值表或 $n^2$ 阶邻接矩阵代价不可承受。性质检测理论考察：仅用与输入规模无关（仅依赖容差 $\varepsilon$）的随机查询次数，能否高概率区分“满足性质 $\mathcal{P}$”与“远离 $\mathcal{P}$”两类对象？
 
-> [!NOTE] 定义 5.15（归一化距离与性质检测器）
+> [!NOTE] 定义 5.17（归一化距离与性质检测器）
 > 设 $\Omega$ 为有限域上的函数或离散对象空间，$\operatorname{dist}(f,g)\in[0,1]$ 为归一化 Hamming 距离（对布尔函数即 $\mathbb{P}_x[f(x)\neq g(x)]$）。给定性质 $\mathcal{P}\subseteq\Omega$，称 $f\in\Omega$ 距 $\mathcal{P}$ 至少 $\varepsilon$-远（$\varepsilon$-far），若 $\operatorname{dist}(f,\mathcal{P})\coloneqq\min_{g\in\mathcal{P}}\operatorname{dist}(f,g)\ge\varepsilon$。称随机查询算法 $\mathcal{T}$ 为 $\mathcal{P}$ 的**$(q,\varepsilon)$-性质检测器**，若 $\mathcal{T}$ 对输入 $f$ 至多作 $q$ 次黑盒查询，并满足：
 >
 > 1. **完备性**：若 $f\in\mathcal{P}$，则 $\mathbb{P}[\mathcal{T}^f\text{ 接受}]\ge 2/3$（若恒等于 $1$ 则称单边误差检测器）；
@@ -466,7 +525,7 @@ $$
 
 布尔函数 Fourier 分析最经典的应用，是线性性质（全体群特征标集合 $\mathcal{L}=\{\chi_S : S\subseteq[n]\}$）的 $3$-查询单边检测器。
 
-> [!IMPORTANT] 定理 5.16（BLR（Blum–Luby–Rubinfeld）线性测试）
+> [!IMPORTANT] 定理 5.18（BLR（Blum–Luby–Rubinfeld）线性测试）
 > 对黑盒函数 $f:\mathbb{F}_2^n\to\{-1,1\}$，单轮 **BLR 测试**独立均匀抽取 $x,y\in\mathbb{F}_2^n$，查询 $f(x), f(y), f(x+y)$，并在 $f(x)f(y)=f(x+y)$ 时接受、否则拒绝。记单轮拒绝概率为 $\delta\coloneqq\mathbb{P}_{x,y}[f(x)f(y)\neq f(x+y)]$。则：
 >
 > 1. **精确谱恒等式**：$1 - 2\delta = \mathbb{E}_{x,y}[f(x)f(y)f(x+y)] = \sum_{S\subseteq[n]} \widehat{f}(S)^3$。
@@ -500,16 +559,119 @@ $$
 
 若不仅要检测接近性，还希望在任意指定点 $x$ 处高概率恢复最接近的线性函数值 $\chi_{S^*}(x)$，只需随机抽取 $y\in\mathbb{F}_2^n$ 并输出 $f(y)f(x+y)$：当 $\operatorname{dist}(f,\chi_{S^*})<1/4$ 时，单次自校正误差至多 $2\operatorname{dist}(f,\chi_{S^*})<1/2$，这构成现代概率可检验证明（第 15 章）局部解码的雏形。类似思想推广到稠密图模型后，与第 3 章的正则性理论直接交汇。
 
-> [!IMPORTANT] 命题 5.17（稠密图模型中的无三角形性质检测）
+> [!IMPORTANT] 命题 5.19（稠密图模型中的无三角形性质检测）
 > 在稠密图邻接矩阵查询模型下，称 $n$ 顶点简单图 $G$ 距“无三角形”性质至少 $\varepsilon$-远，若至少须删去 $\varepsilon\binom{n}{2}$ 条边才能消除全部三角形。结合第 3 章的三角形移除引理（对任意 $\varepsilon>0$，存在仅依赖 $\varepsilon$ 的 $\delta(\varepsilon)>0$，使得任何 $\varepsilon$-远于无三角形的图至少含 $\delta(\varepsilon)\binom{n}{3}$ 个三角形），重复抽取 $r=\lceil\delta(\varepsilon)^{-1}\ln 3\rceil$ 组独立均匀的 $3$-顶点子集并查询其 $3$ 条边，一旦发现三角形即拒绝，便构成查询复杂度 $3r=O(\delta(\varepsilon)^{-1})$（与顶点数 $n$ 无关）的单边误差性质检测器。
 
 **证明.** 若 $G$ 无三角形，任何抽样都不可能见三角形，故接受概率恒为 $1$。若 $G$ 距无三角形至少 $\varepsilon$-远，由三角形移除引理，单次均匀抽取无序三元组命中三角形的概率至少为 $\delta(\varepsilon)$，因此 $r$ 次独立重复全部落空的概率至多 $(1-\delta(\varepsilon))^r\le e^{-\delta(\varepsilon)r}\le 1/3$，拒绝概率至少 $2/3$。 $\blacksquare$
 
-值得注意的是，虽然命题 5.17 的查询次数与 $n$ 无关，它对 $\varepsilon$ 的依赖却与 BLR 的 $O(1/\varepsilon)$ 截然不同：利用整数集中 Behrend 构造的高密度无 $3$-AP 子集（大小 $N\exp(-c\sqrt{\ln N})$）可编码出三部图，使每条边仅属唯一三角形却距无三角形 $\varepsilon$-远，从而迫使任何无三角形检测器的查询复杂度下界超越一切 $\operatorname{poly}(1/\varepsilon)$（达 $\varepsilon^{-\Omega(\log(1/\varepsilon))}$）。这一非多项式障碍与第 5.1 节的 $3$-AP 极值问题遥相呼应。
+值得注意的是，虽然命题 5.19 的查询次数与 $n$ 无关，它对 $\varepsilon$ 的依赖却与 BLR 的 $O(1/\varepsilon)$ 截然不同：利用整数集中 Behrend 构造的高密度无 $3$-AP 子集（大小 $N\exp(-c\sqrt{\ln N})$）可编码出三部图，使每条边仅属唯一三角形却距无三角形 $\varepsilon$-远，从而迫使任何无三角形检测器的查询复杂度下界超越一切 $\operatorname{poly}(1/\varepsilon)$（达 $\varepsilon^{-\Omega(\log(1/\varepsilon))}$）。这一非多项式障碍与第 5.1 节的 $3$-AP 极值问题遥相呼应。
+
+除了线性性与稠密图性质，性质检测的另外两类核心范式分别是布尔函数**单调性检测**（monotonicity testing）与离散概率分布的**亚线性样本检测**（sublinear distribution testing）。
+
+> [!IMPORTANT] 定理 5.20（布尔超立方体单调性边检测器）
+> 在偏序布尔超立方体 $\{0,1\}^n$（$x\preceq y\iff \forall i,\, x_i\le y_i$）上，称 $f:\{0,1\}^n\to\{0,1\}$ 为**单调函数**（记全体单调函数族为 $\mathcal{M}$），若 $x\preceq y\Rightarrow f(x)\le f(y)$。称一条方向 $i$ 的有向边 $(x,x^{\oplus i})$（$x_i=0$）为 $f$ 的**违例边**，若 $f(x)=1$ 且 $f(x^{\oplus i})=0$，记全部违例边集合为 $V(f)$。则：
+>
+> 1. **违例边下界**：对任意布尔函数 $f$，违例边占比满足
+>
+> $$
+> \frac{|V(f)|}{n\,2^{n-1}} \ge \frac{\operatorname{dist}(f,\mathcal{M})}{n}. \tag{5.15}
+> $$
+> 2. **单边边检测器**：独立均匀抽取 $r=\lceil \frac{n}{\varepsilon}\ln 3\rceil$ 条超立方体边并检查是否违例，即可在 $O(n/\varepsilon)$ 次查询内以单边误差检测单调性。
+
+**证明.** 对每个坐标 $i\in[n]$，定义**坐标排序算子**（switch operator）$S_i$：在每条 $i$-方向边 $(x,x^{\oplus i})$（$x_i=0$）上，若 $f(x)=1$ 且 $f(x^{\oplus i})=0$ 则交换两端取值（置为 $0$ 与 $1$），否则保持不变。记 $V_j(h)$ 为函数 $h$ 沿方向 $j$ 的违例边集合。
+
+**关键性质（$S_i$ 不增加任何其他方向的违例边数）**：任取 $j\neq i$，将超立方体按 $(i,j)$ 二维平面划分为 $2^{n-2}$ 个互不相交的正方形，每个正方形含两条 $i$-边 $(a,b)$（在 $x_j=0$ 侧）与 $(c,d)$（在 $x_j=1$ 侧），$a,b,c,d\in\{0,1\}$。施加 $S_i$ 后两条 $i$-边变为 $(\min(a,b),\max(a,b))$ 与 $(\min(c,d),\max(c,d))$。逐一核对 $\{0,1\}^4$ 可验证恒成立
+
+$$
+\mathbf{1}_{\min(a,b)>\min(c,d)} + \mathbf{1}_{\max(a,b)>\max(c,d)}
+  \le \mathbf{1}_{a>c} + \mathbf{1}_{b>d}
+$$
+
+（事实上，若左端为 $2$ 则必有 $a=b=1$ 且 $c=d=0$，右端亦为 $2$；若左端至少为 $1$，要么 $a=b=1$ 且 $\min(c,d)=0$，要么 $c=d=0$ 且 $\max(a,b)=1$，两种情形下右端均至少为 $1$）。对全部 $2^{n-2}$ 个正方形求和，立得 $|V_j(S_i h)|\le |V_j(h)|$；特别地，已单调的方向（$|V_j(h)|=0$）在 $S_i$ 下仍保持单调。
+
+令 $f_0\coloneqq f$ 并依次定义 $f_i\coloneqq S_i f_{i-1}$（$i=1,\dots,n$）。由归纳，最终函数 $g\coloneqq f_n$ 在全部 $n$ 个方向上皆无违例边，故 $g\in\mathcal{M}$。第 $i$ 步 $S_i$ 至多翻转 $2|V_i(f_{i-1})|$ 个顶点的值，且由上述单调性有 $|V_i(f_{i-1})|\le |V_i(f_{i-2})|\le\dots\le |V_i(f)|$。按 Hamming 距离三角不等式求和：
+
+$$
+2^n\,\operatorname{dist}(f,\mathcal{M}) \le 2^n\,\operatorname{dist}(f,g)
+  \le \sum_{i=1}^n 2|V_i(f_{i-1})|
+  \le 2\sum_{i=1}^n |V_i(f)| = 2|V(f)|.
+$$
+
+两端同除以 $n 2^n$ 即得 (5.15)。若 $\operatorname{dist}(f,\mathcal{M})\ge\varepsilon$，单次随机抽边拒绝概率至少为 $\varepsilon/n$，重复 $r=\lceil\frac{n}{\varepsilon}\ln 3\rceil$ 轮误收概率至多 $(1-\varepsilon/n)^r\le 1/3$。 $\blacksquare$
+
+若将单步边测试推广为沿有向随机游走检查跨多层端点对 $(x,y)$（$x\prec y$），借助有向等周不等式（Khot–Minzer–Safra）可将非自适应单调性检测查询复杂度进一步优化至 $\widetilde{O}(\sqrt{n}/\varepsilon^2)$，在多对数因子内匹配已知的 $\Omega(\sqrt{n})$ 非自适应下界。
+
+在分布性质检测中，算法无法按索引查询概率质量函数 $p(x)$，仅能从未知分布 $p$ 上独立抽取样本。借助生日悖论与碰撞计数，区分均匀分布只需远小于论域大小 $n$ 的 $\Theta(\sqrt{n}/\varepsilon^2)$ 样本。
+
+> [!IMPORTANT] 定理 5.21（亚线性分布均匀性与同一性检测（碰撞计数法））
+> 设 $p$ 为有限集 $[n]$ 上的未知概率分布，$U_n$ 为 $[n]$ 上的均匀分布，总变差距离为 $\|p-U_n\|_{\mathrm{TV}}\coloneqq\frac{1}{2}\|p-U_n\|_1$。从 $p$ 独立抽取 $m$ 个样本 $X_1,\dots,X_m$，构造经验碰撞率统计量
+>
+> $$
+> \widehat{C} \coloneqq \frac{1}{\binom{m}{2}} \sum_{1\le i<j\le m} \mathbf{1}_{X_i = X_j}, \tag{5.16}
+> $$
+>
+> 并设判别阈值 $\tau\coloneqq \frac{1}{n}+\frac{2\varepsilon^2}{n}$：若 $\widehat{C}\le\tau$ 则输出“均匀”，否则输出“远离均匀”。则存在绝对常数 $C_0$（例如 $C_0=64$），只要样本量满足 $m\ge C_0\frac{\sqrt{n}}{\varepsilon^2}$（$0<\varepsilon\le 1/2$），该检测器即可同时以至少 $2/3$ 的概率接受 $p=U_n$、拒绝一切满足 $\|p-U_n\|_{\mathrm{TV}}\ge\varepsilon$ 的分布。
+
+**证明.** 直接计算期望：对任意 $i<j$，有 $\mathbb{E}[\mathbf{1}_{X_i=X_j}]=\sum_{x=1}^n p_x^2 = \|p\|_2^2$，故 $\mathbb{E}[\widehat{C}]=\|p\|_2^2$。令偏差向量 $\delta\coloneqq p - U_n$（满足 $\sum_x\delta_x=0$），记 $\gamma\coloneqq\|\delta\|_2^2$，则
+
+$$
+\|p\|_2^2 = \sum_{x=1}^n \left(\frac{1}{n}+\delta_x\right)^2 = \frac{1}{n} + \gamma.
+$$
+
+当 $p=U_n$ 时，$\gamma=0$；当 $\|p-U_n\|_{\mathrm{TV}}\ge\varepsilon$ 时，由 Cauchy–Schwarz 不等式得
+
+$$
+\gamma = \|\delta\|_2^2 \ge \frac{\|\delta\|_1^2}{n}
+  = \frac{4\|p-U_n\|_{\mathrm{TV}}^2}{n} \ge \frac{4\varepsilon^2}{n}.
+$$
+
+下面精确估计方差 $\operatorname{Var}(\widehat{C})$。记 $Z_{ij}\coloneqq\mathbf{1}_{X_i=X_j}$：两下标对 $\{i,j\}$ 与 $\{k,\ell\}$ 不相交时相互独立（协方差为 $0$）；重合时（共 $\binom{m}{2}$ 项）方差为 $\|p\|_2^2(1-\|p\|_2^2)\le \|p\|_2^2$；恰共享 $1$ 个下标时（共 $m(m-1)(m-2)$ 个有序对），协方差为 $\mathbb{E}[Z_{ij}Z_{ik}]-\mathbb{E}[Z_{ij}]\mathbb{E}[Z_{ik}]=\|p\|_3^3 - \|p\|_2^4$。由此得
+
+$$
+\operatorname{Var}(\widehat{C})
+  \le \frac{1}{\binom{m}{2}}\|p\|_2^2
+    + \frac{m(m-1)(m-2)}{\binom{m}{2}^2}\bigl(\|p\|_3^3 - \|p\|_2^4\bigr)
+  \le \frac{2}{m(m-1)}\|p\|_2^2 + \frac{4}{m}\bigl(\|p\|_3^3 - \|p\|_2^4\bigr).
+$$
+
+将 $p_x=\frac{1}{n}+\delta_x$ 代入三次项展开（利用 $\sum_x\delta_x=0$ 与 $\|\delta\|_3\le\|\delta\|_2=\gamma^{1/2}$）：
+
+$$
+\begin{aligned}
+\|p\|_3^3 - \|p\|_2^4
+  &= \sum_{x=1}^n\left(\frac{1}{n^3}+\frac{3\delta_x}{n^2}+\frac{3\delta_x^2}{n}+\delta_x^3\right)
+     - \left(\frac{1}{n}+\gamma\right)^2 \\
+  &= \frac{\gamma}{n} + \sum_{x=1}^n\delta_x^3 - \gamma^2
+   \le \frac{\gamma}{n} + \gamma^{3/2}.
+\end{aligned}
+$$
+
+现分两种情形应用 Chebyshev 不等式：
+
+- **情形一（$p=U_n$，$\gamma=0$）**：$\|p\|_3^3-\|p\|_2^4=0$，故 $\operatorname{Var}(\widehat{C})\le \frac{2}{m(m-1)n}$。误拒概率为
+
+$$
+\mathbb{P}[\widehat{C}>\tau] \le \frac{\operatorname{Var}(\widehat{C})}{(2\varepsilon^2/n)^2}
+    \le \frac{n}{2m(m-1)\varepsilon^4},
+$$
+
+  当 $m\ge 16\sqrt{n}/\varepsilon^2$ 时该值严格小于 $1/3$。
+- **情形二（$\|p-U_n\|_{\mathrm{TV}}\ge\varepsilon$，故 $\gamma\ge 4\varepsilon^2/n$）**：均值与阈值之差满足 $\mathbb{E}[\widehat{C}]-\tau = \gamma-\frac{2\varepsilon^2}{n}\ge \frac{\gamma}{2}$。代入方差界得
+
+$$
+\frac{\operatorname{Var}(\widehat{C})}{(\gamma/2)^2}
+    \le \frac{8}{m(m-1)n\gamma^2} + \frac{8}{m(m-1)\gamma}
+      + \frac{16}{mn\gamma} + \frac{16}{m\sqrt{\gamma}}.
+$$
+
+  将 $\gamma\ge 4\varepsilon^2/n$（以及 $n\ge 1, \varepsilon\le 1/2$）代入四项，依次受控于 $\frac{n}{2m(m-1)\varepsilon^4}$、$\frac{2n}{m(m-1)\varepsilon^2}$、$\frac{4}{m\varepsilon^2}$ 与 $\frac{8\sqrt{n}}{m\varepsilon}$；当 $m\ge 64\sqrt{n}/\varepsilon^2$ 时，四项之和严格小于 $1/3$，故误收概率 $\mathbb{P}[\widehat{C}\le\tau]\le 1/3$。 $\blacksquare$
+
+> **注 5.22（同一性检测归约与 $\Omega(\sqrt{n}/\varepsilon^2)$ 匹配下界）**：
+上述 $O(\sqrt{n}/\varepsilon^2)$ 样本界在常数因子内是最优的：取随机配对扰动族 $p_\sigma(2j-1)=\frac{1+2\varepsilon\sigma_j}{n}$、$p_\sigma(2j)=\frac{1-2\varepsilon\sigma_j}{n}$（$\sigma\in\{-1,1\}^{n/2}$ 均匀随机），在单次采样不发生碰撞的桶上混合分布与 $U_n$ 不可区分，利用卷六·第 19 章的 Le Cam 混合下界（$\chi^2$ 散度计算）可证任何均匀性检测器至少需要 $\Omega(\sqrt{n}/\varepsilon^2)$ 个样本。此外，对于给定已知参考分布 $q$ 的**同一性检测**（区分 $p=q$ 与 $\|p-q\|_{\mathrm{TV}}\ge\varepsilon$），可将质量大于 $1/n$ 的重元素分裂为若干等质量子桶（把总域扩充至至多 $2n$ 个桶使每个桶概率均不超过 $1/n$），再添入微小均匀混合即可在保持总变差距离的前提下归约为均匀性检测，因而同样具有紧致的 $\Theta(\sqrt{n}/\varepsilon^2)$ 样本复杂度。
 
 作为本章的主要应用之一，我们用第 5.2 节的噪声稳定性公式 $\operatorname{Stab}_{-1/3}(f)$ 完整证明社会选择理论中的 Arrow 不可能定理。
 
-> [!IMPORTANT] 定理 5.18（Arrow 不可能定理（Fourier 证法））
+> [!IMPORTANT] 定理 5.23（Arrow 不可能定理（Fourier 证法））
 > 设有 $n$ 名选民与 $3$ 个候选选项 $\{a,b,c\}$。每名选民独立提交 $\{a,b,c\}$ 上的严格全序，社会选择规则将选民偏好组合映为 $\{a,b,c\}$ 上的一个严格全序，并满足：
 >
 > 1. **全体一致**（Unanimity）：若全体选民均排 $u\succ v$，则社会必排 $u\succ v$；
@@ -537,14 +699,14 @@ $$
 两端取期望得 $3\operatorname{Stab}_{-1/3}(f)=-1$，即
 
 $$
-\sum_{S\subseteq[n]} \left(-\frac{1}{3}\right)^{|S|}\widehat{f}(S)^2 = -\frac{1}{3}. \tag{5.13}
+\sum_{S\subseteq[n]} \left(-\frac{1}{3}\right)^{|S|}\widehat{f}(S)^2 = -\frac{1}{3}. \tag{5.17}
 $$
 
-因 $f(-x)=-f(x)$，对所有偶数阶 $S$ 有 $\widehat{f}(S)=\mathbb{E}[f(-x)\chi_S(-x)]=(-1)^{1+|S|}\widehat{f}(S)=-\widehat{f}(S)=0$。对所有奇数 $|S|$，权重 $(-1/3)^{|S|}=-(1/3)^{|S|}$ 在 $|S|=1$ 时等于 $-1/3$，而在 $|S|\ge 3$ 时严格大于 $-1/3$（至少为 $-1/27$）。结合 Parseval 恒等式 $\sum_{|S|\text{ 奇}}\widehat{f}(S)^2=1$，(5.13) 等号成立当且仅当所有 $|S|\ge 3$ 的系数皆为零，即 $f(x)=\sum_{i=1}^n a_i x_i$ 且 $\sum_{i=1}^n a_i^2=1$。最后展开恒等式 $1=f(x)^2=\sum_i a_i^2 + 2\sum_{i<j} a_i a_j x_i x_j$，由特征标线性无关性得 $a_i a_j=0$（$\forall i\neq j$），故仅存唯一非零项 $a_k=\pm 1$；全体一致 $f(1,\dots,1)=1$ 迫使 $a_k=1$，即 $f(x)=x_k$。 $\blacksquare$
+因 $f(-x)=-f(x)$，对所有偶数阶 $S$ 有 $\widehat{f}(S)=\mathbb{E}[f(-x)\chi_S(-x)]=(-1)^{1+|S|}\widehat{f}(S)=-\widehat{f}(S)=0$。对所有奇数 $|S|$，权重 $(-1/3)^{|S|}=-(1/3)^{|S|}$ 在 $|S|=1$ 时等于 $-1/3$，而在 $|S|\ge 3$ 时严格大于 $-1/3$（至少为 $-1/27$）。结合 Parseval 恒等式 $\sum_{|S|\text{ 奇}}\widehat{f}(S)^2=1$，(5.17) 等号成立当且仅当所有 $|S|\ge 3$ 的系数皆为零，即 $f(x)=\sum_{i=1}^n a_i x_i$ 且 $\sum_{i=1}^n a_i^2=1$。最后展开恒等式 $1=f(x)^2=\sum_i a_i^2 + 2\sum_{i<j} a_i a_j x_i x_j$，由特征标线性无关性得 $a_i a_j=0$（$\forall i\neq j$），故仅存唯一非零项 $a_k=\pm 1$；全体一致 $f(1,\dots,1)=1$ 迫使 $a_k=1$，即 $f(x)=x_k$。 $\blacksquare$
 
-#### 例 5.19（定量 Condorcet 悖论与三人多数决循环概率）
+#### 例 5.24（定量 Condorcet 悖论与三人多数决循环概率）
 
-将定理 5.18 证明中的三乘积和记作 $R\coloneqq f(X)f(Y)+f(Y)f(Z)+f(Z)f(X)$：当输出无环时 $R=-1$，出现 Condorcet 循环（$a\succ b\succ c\succ a$ 或反向）时 $R=3$。于是 $\mathbb{E}[R]=4\mathbb{P}[\text{循环}]-1$，立得定量公式
+将定理 5.23 证明中的三乘积和记作 $R\coloneqq f(X)f(Y)+f(Y)f(Z)+f(Z)f(X)$：当输出无环时 $R=-1$，出现 Condorcet 循环（$a\succ b\succ c\succ a$ 或反向）时 $R=3$。于是 $\mathbb{E}[R]=4\mathbb{P}[\text{循环}]-1$，立得定量公式
 
 $$
 \mathbb{P}[\text{Condorcet 循环}] = \frac{1 + 3\operatorname{Stab}_{-1/3}(f)}{4}.
@@ -660,21 +822,21 @@ Parity15 1.0000 1.0000 15.000 0.0451  0.0000  1.0000
 Maj3 Stab(-1/3)=-0.259259, P(cycle)=0.055556
 ```
 
-实测数据全面印证本章定理：在 $n=15$ 维下，$\mathrm{Tribes}_{3,5}$ 保持近乎满方差（$\operatorname{Var}=0.9993$），却将最大影响力压低至 $0.1465=\frac{1}{4}(7/8)^4$（显著低于 $\mathrm{Maj}_{15}$ 的 $\binom{14}{7}/2^{14}=0.2095$），总影响力仅为 $2.198$，达到定理 5.13 的 $\Theta(\frac{\ln n}{n})$ 下界阶数（显式常数 $1/4$ 给出 $0.0451$）；而 $\mathrm{Dict}_{15}$ 与 $\mathrm{Parity}_{15}$ 皆为线性特征标，BLR 接受率精确为 $1.0000$，但 $\mathrm{Parity}_{15}$ 的 $\operatorname{Stab}_{1/3}=3^{-15}\approx 7\times 10^{-8}$ 趋近于零。最后一行对 $\mathrm{Maj}_3$ 算得 $\operatorname{Stab}_{-1/3}=-7/27\approx -0.259259$ 与 Condorcet 循环概率 $1/18\approx 0.055556$，与例 5.19 完全一致。
+实测数据全面印证本章定理：在 $n=15$ 维下，$\mathrm{Tribes}_{3,5}$ 保持近乎满方差（$\operatorname{Var}=0.9993$），却将最大影响力压低至 $0.1465=\frac{1}{4}(7/8)^4$（显著低于 $\mathrm{Maj}_{15}$ 的 $\binom{14}{7}/2^{14}=0.2095$），总影响力仅为 $2.198$，达到定理 5.15 的 $\Theta(\frac{\ln n}{n})$ 下界阶数（显式常数 $1/4$ 给出 $0.0451$）；而 $\mathrm{Dict}_{15}$ 与 $\mathrm{Parity}_{15}$ 皆为线性特征标，BLR 接受率精确为 $1.0000$，但 $\mathrm{Parity}_{15}$ 的 $\operatorname{Stab}_{1/3}=3^{-15}\approx 7\times 10^{-8}$ 趋近于零。最后一行对 $\mathrm{Maj}_3$ 算得 $\operatorname{Stab}_{-1/3}=-7/27\approx -0.259259$ 与 Condorcet 循环概率 $1/18\approx 0.055556$，与例 5.24 完全一致。
 
 > [!NOTE] 多维视角与跨卷贯通：从群表示到谱扩张与概率可检验证明
 > 本章的有限阿贝尔群 Fourier 分析方法与全书各卷紧密相连：
 >
 > 1. **分析与代数根基**：定理 5.2 是卷二·第 9 章连续 Fourier 变换与卷积定理的有限离散版本，也是卷三·第 3 章有限群特征标正交关系在阿贝尔群（一维表示）上的具体化；而 Cap Set 的切片秩论证则提示当解析界遇阻时，有限域上的多线性代数能给出更紧致的指数上界。
 > 2. **图谱与随机性接口**：$\{-1,1\}^n$ 上的噪声算子 $\mathrm{T}_\rho$ 本质上是带噪声超立方体 Cayley 图的 Markov 转移算子，第 6 章将把这一特征值视角推广至一般正则图的 Laplacian 谱隙、Cheeger 等周不等式与扩图构造。
-> 3. **复杂度与 PCP 接口**：定理 5.16 的常数查询 BLR 线性测试及局部自校正机制，是第 15 章长码测试（Long Code）与 PCP 定理（$\mathsf{NP}=\mathsf{PCP}(O(\log n),O(1))$）的核心构件；而 KKL 与噪声稳定性方法则构成了唯一博弈猜想（UGC）与最优近似硬度分析的标准工具。
+> 3. **复杂度与 PCP 接口**：定理 5.18 的常数查询 BLR 线性测试及局部自校正机制，是第 15 章长码测试（Long Code）与 PCP 定理（$\mathsf{NP}=\mathsf{PCP}(O(\log n),O(1))$）的核心构件；而 KKL 与噪声稳定性方法则构成了唯一博弈猜想（UGC）与最优近似硬度分析的标准工具。
 
 ## 本章习题
 
 1. **5.1** **[基础]**  设 $f=\mathrm{AND}_n:\{-1,1\}^n\to\{-1,1\}$ 在全 $-1$ 点取 $-1$、其余点均取 $+1$，另设 $g=\mathrm{Parity}_n=\chi_{[n]}$。分别求 $f$ 与 $g$ 的全部 Walsh–Hadamard 系数、总影响力 $\operatorname{Inf}$ 及噪声稳定性 $\operatorname{Stab}_\rho$（$\rho\in[-1,1]$）。
 2. **5.2** **[基础]**  证明对任意实函数 $f:\{-1,1\}^n\to{\mathbb{R}}$，离散导数满足 $D_i f(x)=\sum_{S\ni i}\widehat{f}(S)\chi_{S\setminus\{i\}}(x)$ 与 $\operatorname{Inf}_i(f)=\sum_{S\ni i}\widehat{f}(S)^2$；进而证明 Poincaré 不等式 $\operatorname{Var}(f)\le \operatorname{Inf}(f)$ 并刻画等号成立的充要条件。
 3. **5.3** **[进阶]**  设 $f:\mathbb{F}_2^n\to\{-1,1\}$，证明对任意 $S\subseteq[n]$ 均有 $\operatorname{dist}(f,\chi_S)=\frac{1-\widehat{f}(S)}{2}$；并证明若 $\operatorname{dist}(f,\mathcal{L})\ge\varepsilon$，则独立执行 $r$ 轮 BLR 测试且全部接受的概率至多 $(1-\varepsilon)^r\le e^{-\varepsilon r}$。
-4. **5.4** **[进阶]**  设 $f:\{-1,1\}^n\to{\mathbb{R}}$ 是次数不超过 $k$ 的非零多线性多项式（即 $|S|>k$ 时 $\widehat{f}(S)=0$）。利用定理 5.12 的 $(2,4)$-超压缩证明 **Bonami 引理** $\|f\|_4 \le 3^{k/2}\|f\|_2$，并由此推出其非零支撑测度必满足 $\mathbb{P}_x[f(x)\neq 0]\ge 9^{-k}$。
+4. **5.4** **[进阶]**  设 $f:\{-1,1\}^n\to{\mathbb{R}}$ 是次数不超过 $k$ 的非零多线性多项式（即 $|S|>k$ 时 $\widehat{f}(S)=0$）。利用定理 5.14 的 $(2,4)$-超压缩证明 **Bonami 引理** $\|f\|_4 \le 3^{k/2}\|f\|_2$，并由此推出其非零支撑测度必满足 $\mathbb{P}_x[f(x)\neq 0]\ge 9^{-k}$。
 5. **5.5** **[挑战]**  设 $N\ge 3$ 为奇数，子集 $A\subseteq {\mathbb{Z}}/N{\mathbb{Z}}$ 密度为 $\alpha=|A|/N\in(0,1)$ 且不含非平凡 $3$-项等差数列。证明计数恒等式 $\Lambda_3(\mathbf{1}_A)=\sum_{k=0}^{N-1}\widehat{\mathbf{1}_A}(k)^2\,\widehat{\mathbf{1}_A}(-2k)$，并由此推导出非零频最大 Fourier 系数下界
 
 $$

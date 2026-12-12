@@ -301,6 +301,39 @@
 
 将非负象限 $\R^n_+$ 替换为一般闭凸尖锥 $\mathcal{K}$（二阶锥 $\mathcal{Q}^n$ 或半正定矩阵锥 $\mathbb{S}^n_+$），即得统一锥规划谱系 $\mathrm{LP}\subset\mathrm{SOCP}\subset\mathrm{SDP}$。
 
+\begin{proposition}[二阶锥规划（SOCP）：自对偶性、锥对偶与典型建模范例]\label{prop:ch11-socp}\idxtarget{idx:ch11-socp}
+定义 $(k+1)$ 维\textbf{二阶锥}（second-order cone / Lorentz 锥）为 $\mathcal{Q}^{k+1} \coloneqq \{(u, t)\in\R^k\times\R : \|u\|_2 \le t\}$。
+\begin{enumerate}
+  \item \textbf{自对偶性与谱系包含}：$\mathcal{Q}^{k+1}$ 是闭凸自对偶锥，即 $(\mathcal{Q}^{k+1})^* \coloneqq \{(v, s) : \langle u,v\rangle + t s \ge 0,\ \forall (u,t)\in\mathcal{Q}^{k+1}\} = \mathcal{Q}^{k+1}$。此外，由 Schur 补判定知
+  \[
+    \|u\|_2 \le t
+    \quad\Longleftrightarrow\quad
+    \begin{pmatrix} t I_k & u \\ u^T & t \end{pmatrix} \succeq 0,
+  \]
+  从而一切二阶锥约束皆可无损嵌入半定锥中（$\mathrm{LP}\subset\mathrm{SOCP}\subset\mathrm{SDP}$）。
+  \item \textbf{标准原始--对偶 SOCP 对}：给定 $f\in\R^n,\ A_i\in\R^{k_i\times n},\ b_i\in\R^{k_i},\ c_i\in\R^n,\ d_i\in\R$（$i=1,\dots,m$）与等式约束 $Fx = g$，标准 \textbf{SOCP} 原始与对偶问题为
+  \begin{align*}
+    \text{(P)}\quad &\min_{x\in\R^n}\; f^T x
+    \quad\text{s.t.}\quad
+    \|A_i x + b_i\|_2 \le c_i^T x + d_i\ (i=1,\dots,m),\;\; F x = g, \\
+    \text{(D)}\quad &\max_{u_i, w_i, \nu}\; -\sum_{i=1}^{m}(b_i^T u_i + d_i w_i) + g^T \nu \\
+    &\qquad\quad\text{s.t.}\quad
+    \sum_{i=1}^{m}(A_i^T u_i + c_i w_i) + F^T \nu = f,\;\; \|u_i\|_2 \le w_i\ (\forall i).
+  \end{align*}
+  当存在严格可行点（$\|A_i\tilde{x}+b_i\|_2 < c_i^T\tilde{x}+d_i$ 且 $F\tilde{x}=g$）时强对偶成立。进一步，障碍函数 $\phi(u,t) = -\log(t^2 - \|u\|_2^2)$ 是参数恒为 $\nu=2$（与锥维数 $k$ 无关）的自协调障碍，故内点法复杂度仅按锥个数 $m$ 的平方根 $O(\sqrt{m}\log(1/\varepsilon))$ 增长，远快于转化为 SDP 求解。
+  \item \textbf{典型建模范例}：(a) \textbf{二次约束二次规划（QCQP）}：借助旋转二阶锥等价式 $\|u\|_2^2 \le st \iff \|(2u,\, s-t)\|_2 \le s+t$（$s,t\ge 0$），所有凸二次约束与双曲约束均化为标准 SOCP；(b) \textbf{椭球鲁棒线性规划}：要求线性不等式 $(a + P\delta)^T x \le b$ 对一切椭球不确定扰动 $\|\delta\|_2 \le 1$ 成立，等价于精确二阶锥约束 $a^T x + \|P^T x\|_2 \le b$（详见第~13 章鲁棒优化）；(c) \textbf{组 Lasso 与均值--方差投资组合}：带有分组欧氏范数惩罚 $\sum_g \lambda_g \|x_g\|_2$ 或风险标准差约束 $\sqrt{x^T \Sigma x} \le \sigma_{\max}$ 的优化问题均直接归入 SOCP。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+仅证自对偶性与对偶形式。对任意 $(u,t)\in\mathcal{Q}^{k+1}$ 与 $(v,s)\in\mathcal{Q}^{k+1}$，Cauchy--Schwarz 不等式给出 $u^T v + t s \ge -\|u\|_2\|v\|_2 + t s \ge -t s + t s = 0$，故 $\mathcal{Q}^{k+1}\subseteq(\mathcal{Q}^{k+1})^*$。反之，若 $(v,s)\in(\mathcal{Q}^{k+1})^*$，取 $(u,t)=(0,1)\in\mathcal{Q}^{k+1}$ 得 $s\ge 0$；当 $v\neq 0$ 时再取 $(u,t)=(-v/\|v\|_2, 1)\in\mathcal{Q}^{k+1}$ 得 $-\|v\|_2 + s \ge 0$ 即 $\|v\|_2 \le s$，故 $(v,s)\in\mathcal{Q}^{k+1}$。对于 (P)，引入对偶锥变量 $(u_i, w_i)\in(\mathcal{Q}^{k_i+1})^* = \mathcal{Q}^{k_i+1}$ 构造 Lagrange 函数
+\[
+  L(x, u, w, \nu)
+  = f^T x - \sum_{i=1}^{m}\Bigl(u_i^T(A_i x + b_i) + w_i(c_i^T x + d_i)\Bigr) - \nu^T(Fx - g),
+\]
+关于 $x$ 取下确界令线性系数为零即精确导出对偶问题 (D)。
+\end{proof}
+
 \begin{definition}[半定规划（SDP）及其锥对偶]\label{def:ch11-sdp-conic}\idxtarget{idx:ch11-semidefinite-programming}
 记 $\mathbb{S}^n$ 为 $n\times n$ 实对称矩阵空间，配 Frobenius 内积 $\langle U, V\rangle = \Tr(UV)$，其半正定锥 $\mathbb{S}^n_+ \coloneqq \{X\in\mathbb{S}^n : X\succeq 0\}$ 满足自对偶性 $(\mathbb{S}^n_+)^* = \mathbb{S}^n_+$。给定 $C,A_1,\dots,A_m\in\mathbb{S}^n$ 与 $b\in\R^m$，记线性算子 $\mathcal{A}(X)_i \coloneqq \langle A_i, X\rangle$ 及其伴随 $\mathcal{A}^*(y)\coloneqq\sum_{i=1}^m y_i A_i$，标准形\term{半定规划}原始-对偶对为
 \begin{align*}
@@ -448,6 +481,43 @@
 \begin{example}[奇环 $C_5$ 与偶环 $C_6$ 站点覆盖：全幺模失效与整数割]\label{ex:ch11-odd-cycle-gomory}
 在 $n$ 站环形线路上选最少站点设置检查员，使每条相邻边至少被一端覆盖，即 $\min\{\sum_{i=0}^{n-1}x_i : x_i+x_{i+1\bmod n}\ge 1,\ x_i\in\{0,1\}\}$。约束矩阵为循环阵 $A_n = I_n + P_n$（$P_n$ 为循环移位阵）。计算行列式得 $\det A_n = 1 + (-1)^{n-1}$：当 $n=5$ 时 $\det A_5 = 2\notin\{0,\pm 1\}$，全幺模性失效。其 LP 松弛存在唯一分数最优解 $x^*=(\frac{1}{2},\dots,\frac{1}{2})$，松弛值为 $\frac{5}{2}$，而整数最优值为 $3$。将 $5$ 条约束各乘 $\frac{1}{2}$ 相加并对右端向上取整，即得 Chv\'atal--Gomory 有效割 $\sum_{i=0}^4 x_i\ge 3$，从而消除松弛间隙。相反，当 $n=6$（二分图）时 $A_6$ 满足全幺模性，松弛值与整数值同为 $3$。
 \end{example}
+
+\subsection{大规模混合整数规划分解：Benders 分解与列生成}\label{subsec:ch11-benders-colgen}
+
+在实际供应链调度、随机两阶段规划与大规模路径排班中，MILP 常同时包含数百万个连续变量或指数级可枚举路径列，直接构造完整矩阵会耗尽内存。利用约束矩阵的分块稀疏结构，\textbf{Benders 分解}与\textbf{Dantzig--Wolfe 列生成}构成一对严格原始--对偶对称的大规模精确分解方法。
+
+\begin{proposition}[Benders 分解与 Dantzig--Wolfe 列生成]\label{prop:ch11-benders-dw}\idxtarget{idx:ch11-benders-column-generation}
+\begin{enumerate}
+  \item \textbf{Benders 分解（按对偶割平面分解复杂变量）}：考虑两阶段结构 MILP
+  \[
+    \min_{y\in Y,\, x\ge 0}\; c^T y + d^T x
+    \qquad\text{s.t.}\qquad
+    A y + B x \ge b,
+  \]
+  其中 $Y\subset\Z^q$ 为耦合整数（或第一阶段）决策集，$x\in\R^n_+$ 为第二阶段连续变量。固定 $y$ 后，连续子问题的线性规划对偶为 $\max\{u^T(b - Ay) : B^T u \le d,\ u\ge 0\}$，其对偶多面体 $P_D \coloneqq \{u\ge 0 : B^T u \le d\}$ \emph{与 $y$ 无关}。记 $P_D$ 的全体顶点为 $\{u^p\}_{p\in\mathcal{P}}$、全体极射线为 $\{r^s\}_{s\in\mathcal{R}}$。则原问题与如下仅含 $(y,\eta)\in Y\times\R$ 的主问题严格等价：
+  \begin{equation}\label{eq:ch11-benders-master}
+    \min_{y\in Y,\, \eta\in\R}\; c^T y + \eta
+    \quad\text{s.t.}\quad
+    \begin{cases}
+      (r^s)^T(b - A y) \le 0, & \forall s\in\mathcal{R}\quad\text{（可行割）}, \\
+      \eta \ge (u^p)^T(b - A y), & \forall p\in\mathcal{P}\quad\text{（最优割）}.
+    \end{cases}
+  \end{equation}
+  \textbf{Benders 迭代}只维护当前已生成割子集求解松弛主问题得 $(\hat{y},\hat{\eta})$（提供下界），再固定 $\hat{y}$ 解对偶子问题：若对偶无界则沿极射线 $r^s$ 加一条可行割切去不可行 $\hat{y}$；若对偶取得最优顶点 $u^p$ 且 $(u^p)^T(b-A\hat{y}) > \hat{\eta}$ 则加一条最优割（并更新上界 $c^T\hat{y} + (u^p)^T(b-A\hat{y})$）；否则最优解已证毕。
+  \item \textbf{Dantzig--Wolfe 分解与列生成（按凸包生成隐式变量）}：考虑分块角形大规模规划 $\min \sum_{k=1}^K c_k^T x_k$，满足少量全局耦合约束 $\sum_{k=1}^K A_k x_k = b$（$b\in\R^m$）以及 $K$ 个独立有界子块多面体 $x_k \in \mathcal{P}_k$。将每个子块表示为顶点凸组合 $x_k = \sum_{j} \lambda_{k,j} v_{k,j}$（$\lambda_{k,j}\ge 0,\ \sum_j \lambda_{k,j} = 1$），重写为含海量变量 $\lambda_{k,j}$ 的主问题。在\textbf{受限主问题（RMP）}中仅保留极少活跃列求解 LP，读出耦合约束对偶乘子 $\pi\in\R^m$ 与各块凸性约束对偶乘子 $\mu_k\in\R$；随后独立求解各块\textbf{定价子问题}（pricing subproblem）：
+  \begin{equation}\label{eq:ch11-colgen-pricing}
+    \bar{c}_k^* \coloneqq \min_{v\in\mathcal{P}_k}\; (c_k - A_k^T \pi)^T v - \mu_k,
+    \qquad k = 1,\dots,K.
+  \end{equation}
+  若所有 $k$ 皆满足 $\bar{c}_k^* \ge 0$，则全部未显式列出的指数级变量均具非负约化成本，当前 RMP 解即为完整主问题的全局最优解；否则将使 $\bar{c}_k^* < 0$ 的极点 $v_k^*$ 作为新列加入 RMP 继续迭代（在 MILP 中将列生成嵌入分支定界各节点即构成\textbf{分支定价法}，Branch-and-Price）。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) 固定 $y\in Y$，设 $P_D\neq\emptyset$（否则原问题在任意可行 $y$ 处无界）。由强对偶与 Farkas 引理，子问题 $\{x\ge 0 : Bx \ge b-Ay\}$ 可行当且仅当对偶问题有上界，即对一切极射线 $r^s\in\mathcal{R}$ 满足 $(r^s)^T(b-Ay)\le 0$；此时线性规划对偶最优值在有限顶点集 $\mathcal{P}$ 上达到，即 $\min_{x\ge 0, Bx\ge b-Ay} d^T x = \max_{p\in\mathcal{P}} (u^p)^T(b-Ay)$。引入辅助变量 $\eta$ 刻画上确界即证原问题与 \eqref{eq:ch11-benders-master} 精确等价；因 $|\mathcal{P}|+|\mathcal{R}|$ 有限且每步至少排除一个新顶点或射线，Benders 分解必在有限步内终止。
+
+(2) 对变量 $\lambda_{k,j}$ 对应的第 $j$ 列，其目标成本为 $c_k^T v_{k,j}$、耦合约束列向量为 $A_k v_{k,j}$、凸性约束系数为 $1$，故由定义~\ref{def:ch11-simplex-lp} 其约化成本恰为 $c_k^T v_{k,j} - \pi^T (A_k v_{k,j}) - \mu_k = (c_k - A_k^T\pi)^T v_{k,j} - \mu_k$。因线性函数在有界多面体 $\mathcal{P}_k$ 上的极小值必在顶点处取得，条件 $\bar{c}_k^* \ge 0$（$\forall k$）充要保证全空间所有列的约化成本非负，从而证明 RMP 最优解已达全局最优。在数学结构上，Dantzig--Wolfe 列生成与 Benders 割平面互为精确的线性规划对偶。
+\end{proof}
 
 表~\ref{tab:ch11-opt-hierarchy} 总结了本章四类核心优化问题的锥结构、强对偶条件与代表算法。
 

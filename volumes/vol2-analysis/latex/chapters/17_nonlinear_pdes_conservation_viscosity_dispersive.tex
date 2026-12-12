@@ -296,6 +296,68 @@
 
 此公式正是确定性最优控制值函数满足动态规划 HJB 方程的原型；在第~21 章引入布朗噪声后，它演化为二阶随机 HJB 方程，并直供卷六·第~14 章动态规划与最优控制数值方法。
 
+\subsection{完全非线性椭圆粘性解与障碍自由边界问题}
+
+在二阶随机控制（HJB 方程）、随机微分博弈（Isaacs 方程）与最优传输（Monge--Amp\`ere 方程 $\det(D^2 u) = f$）中，未知函数的二阶导数 $D^2 u$ 以\textbf{完全非线性}方式出现：
+\[
+  F(D^2 u) = f(x) \qquad \text{于 } \Omega \subset \R^n.
+\]
+延续定义~\ref{def:ch17-viscosity} 后的符号约定（对应 $F(M) = -\operatorname{tr}(M)$ 即 $-\Delta u = f$），称 $F : \mathcal{S}(n) \to \R$（对称矩阵空间）以常数 $0 < \theta \le \Lambda$ \textbf{一致椭圆}（uniformly elliptic），若对任意 $M \in \mathcal{S}(n)$ 与任意半正定矩阵 $P \succeq 0$ 均有
+\[
+  -\Lambda\operatorname{tr}(P) \le F(M + P) - F(M) \le -\theta\operatorname{tr}(P),
+\]
+等价地受控于一对极值 \textbf{Pucci 算子} $\mathcal{M}^-_{\theta,\Lambda}(N) \le F(M+N)-F(M) \le \mathcal{M}^+_{\theta,\Lambda}(N)$，其中 $\mathcal{M}^+_{\theta,\Lambda}(N) \coloneqq -\theta\sum_{e_i>0} e_i - \Lambda\sum_{e_i<0} e_i$（$e_i$ 为 $N$ 的特征值，令 $\mathcal{M}^-_{\theta,\Lambda}(N) \coloneqq -\mathcal{M}^+_{\theta,\Lambda}(-N)$）。因为方程不再具散度形式，第~16 章的 Sobolev 能量法与 De Giorgi--Nash--Moser 估计无法直接施展；非散度与完全非线性椭圆正则性的三大基石依次为 \textbf{ABP 估计}、\textbf{Krylov--Safonov Harnack 不等式}与 \textbf{Evans--Krylov 定理}。
+
+\begin{theorem}[ABP 极大值估计、Krylov--Safonov 与 Evans--Krylov 正则性]\label{thm:ch17-abp-ks-ek}
+  \idxtarget{idx:abp_krylov_safonov_evans}设 $\Omega \subset \R^n$ 为有界开集，$0 < \theta \le \Lambda$。
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{Alexandrov--Bakelman--Pucci（ABP）估计}：设 $u \in C^2(\Omega) \cap C(\overline{\Omega})$ 满足非散度一致椭圆不等式 $-\sum_{i,j} a_{ij}(x)\partial_{ij} u \le f(x)$（系数 $a_{ij}$ 仅有界可测且 $\theta I \preceq A(x) \preceq \Lambda I$）。记 $u$ 的\textbf{上接触集}（upper contact set）
+    \begin{align*}
+      \Gamma^+_u \coloneqq \bigl\{x \in \Omega \;\big|\; &\exists p \in \R^n,\; \forall y \in \Omega, \\
+      &u(y) \le u(x) + p\cdot(y - x)\bigr\}.
+    \end{align*}
+    则存在仅依赖维数 $n$ 的常数 $C(n) > 0$ 使
+    \[
+      \sup_{\Omega} u \le \sup_{\partial\Omega} u^+ + C(n)\,\frac{\diam(\Omega)}{\theta}\,\|f^+\|_{L^n(\Gamma^+_u)}.
+    \]
+    \item \textbf{Krylov--Safonov Harnack 与 $C^{0,\alpha}$ 正则性}：对非散度一致椭圆方程 $-\sum_{i,j} a_{ij}(x)\partial_{ij} u = 0$（系数 $a_{ij} \in L^\infty(\Omega)$ 无需连续性），任意非负解（或粘性解）在 $B_{2r} \Subset \Omega$ 上满足 \textbf{Krylov--Safonov Harnack 不等式} $\sup_{B_r} u \le C(n, \Lambda/\theta)\inf_{B_r} u$，且一切解自动属 $C^{0,\alpha}_{\Loc}(\Omega)$（$\alpha = \alpha(n, \Lambda/\theta) \in (0, 1)$）。
+    \item \textbf{Evans--Krylov $C^{2,\alpha}$ 定理}：若一致椭圆完全非线性方程 $F(D^2 u) = 0$ 中的 $F$ 关于对称矩阵变量 $M$ 是\textbf{凸函数或凹函数}（例如随机最优控制的 Bellman 算子 $F(M) = \sup_\alpha(-\operatorname{tr}(A_\alpha M))$），则其任意粘性解均属 $C^{2,\alpha}_{\Loc}(\Omega)$，且对 $B_1 \Subset \Omega$ 有 $\|u\|_{C^{2,\alpha}(B_{1/2})} \le C(n, \Lambda/\theta)\|u\|_{L^\infty(B_1)}$。
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}[核心几何机制（面积公式导出 ABP 与凹性降阶）]
+  \textbf{(1) ABP 估计完整推导}：记 $d = \diam(\Omega)$，$M \coloneqq \sup_\Omega u - \sup_{\partial\Omega} u^+$。若 $M \le 0$ 结论平凡；设 $M > 0$，不妨设 $\sup_{\partial\Omega} u^+ = 0$。对任意斜率向量 $p \in B_{M/d}(0)$，移动超平面 $y \mapsto p\cdot y + c$ 从上方逼近 $u$ 的图像，因边界上 $u(y) \le 0$ 而在极大值点 $x_*$ 处 $u(x_*) - p\cdot(x_* - y) > M - \frac{M}{d}d = 0$，必在某内点 $x \in \Gamma^+_u$ 首次相切，满足 $\nabla u(x) = p$。故梯度像包含整个球：$B_{M/d}(0) \subseteq \nabla u(\Gamma^+_u)$。在每一点 $x \in \Gamma^+_u$，凹支撑性迫使 $-D^2 u(x) \succeq 0$；结合 $A(x) \succeq \theta I$ 及算术--几何均值不等式（对正半定阵 $A^{1/2}(-D^2 u)A^{1/2}$ 的特征值应用 AM--GM）：
+  \begin{align*}
+    \det\bigl(-D^2 u(x)\bigr)
+    &\le \frac{1}{\det A(x)}\left(\frac{\operatorname{tr}(-A(x) D^2 u(x))}{n}\right)^n \\
+    &\le \left(\frac{f^+(x)}{n\theta}\right)^n.
+  \end{align*}
+  借助第~5 章面积公式估算梯度像的体积：
+  \begin{align*}
+    \omega_n \left(\frac{M}{d}\right)^n
+    &= |B_{M/d}(0)| \le \int_{\Gamma^+_u} |\det D^2 u(x)|\,\dd x \\
+    &\le \frac{1}{(n\theta)^n}\int_{\Gamma^+_u} (f^+)^n\,\dd x,
+  \end{align*}
+  两端开 $n$ 次方即证 (1)（常数 $C(n) = (n\omega_n^{1/n})^{-1}$）。
+
+  \textbf{(2)--(3) 骨架}：将 ABP 估计与第~10 章 Calder\'on--Zygmund 立方体分解结合，可证明非负超解若在某子集上具有正测度下界则必在更大球上整体抬升（弱 Harnack 测度增长引理），从而给出 Krylov--Safonov Harnack 与 $C^{0,\alpha}$ 振荡衰减。在 (3) 中，不妨设 $F$ 凸；对任意单位方向 $e$ 的二阶差分 $w_e^h(x) \coloneqq \frac{u(x+he) - 2u(x) + u(x-he)}{h^2}$，由 $F$ 的凸性知 $F(D^2 u(x + he)) + F(D^2 u(x - he)) \ge 2 F\bigl(\frac{D^2 u(x+he) + D^2 u(x-he)}{2}\bigr)$，令 $h \to 0$ 可见纯方向二阶导数 $u_{ee}$ 满足线性化非散度算子 $L_u(u_{ee}) \le 0$（次解）。对充分多方向同步应用 Krylov--Safonov 弱 Harnack 不等式，即可迫使整个 Hessian 矩阵 $D^2 u$ 的振荡按几何级数衰减，进而获得 $D^2 u \in C^{0,\alpha}_{\Loc}$。
+\end{proof}
+
+\idxtarget{idx:obstacle_free_boundary}粘性比较原理与变分法还共同引出了另一类基本非线性几何问题——\textbf{障碍问题与自由边界问题}（obstacle and free boundary problems）。给定有界开域 $\Omega \subset \R^n$、光滑障碍函数 $\psi \in C^2(\overline{\Omega})$ 与边界数据 $g \in H^1(\Omega)$（满足 $g \ge \psi$ 于 $\partial\Omega$），考虑在闭凸约束集
+\begin{align*}
+  \mathcal{K}_\psi \coloneqq \bigl\{v \in H^1(\Omega) \;\big|\; &v \ge \psi \text{ a.e. 于 } \Omega, \\
+  &v - g \in H_0^1(\Omega)\bigr\}
+\end{align*}
+上极小化 Dirichlet 能量 $J(v) = \frac{1}{2}\int_\Omega |\nabla v|^2\,\dd x$（物理上即受硬质障碍物 $\psi$ 顶托的弹性薄膜平衡形状）。由第~15 章变分直接法（定理~\ref{thm:ch15-direct-method}）与严格凸性，存在唯一极小元 $u \in \mathcal{K}_\psi$。因为容许扰动 $u + t(v - u) \in \mathcal{K}_\psi$（$v \in \mathcal{K}_\psi,\; t \in [0, 1]$）仅能单侧取非负步长 $t \ge 0$，一阶极值条件不再是等式而是\textbf{变分不等式}（variational inequality）：
+\begin{equation}\label{eq:ch17-obstacle-vi}
+  \int_\Omega \nabla u \cdot \nabla(v - u)\,\dd x \ge 0, \qquad \forall v \in \mathcal{K}_\psi.
+\end{equation}
+在逐点（或粘性）意义下，~\eqref{eq:ch17-obstacle-vi} 等价于\textbf{互补条件}（complementarity system）：
+\[
+  u \ge \psi, \qquad -\Delta u \ge 0, \qquad (u - \psi)\,\Delta u = 0 \qquad \text{于 } \Omega,
+\]
+亦可写作完全非线性方程 $\min(-\Delta u,\, u - \psi) = 0$。区域 $\Omega$ 由此自动分解为\textbf{重合集}（coincidence set）$\Lambda \coloneqq \{x \in \Omega \mid u(x) = \psi(x)\}$ 与调和\textbf{非重合集} $\Omega^+ \coloneqq \{x \in \Omega \mid u(x) > \psi(x)\}$（其上 $\Delta u = 0$），二者之间的未知交界面 $\Gamma \coloneqq \partial\Lambda \cap \Omega$ 称为\textbf{自由边界}（free boundary）。即使障碍 $\psi \in C^\infty$，由于 $\Delta u$ 跨过 $\Gamma$ 从 $0$ 跳跃至 $\Delta\psi$，解的最佳正则性严格封顶于 $u \in C^{1,1}_{\Loc}(\Omega)$（跨界一阶导数连续即“光滑贴合条件” $\nabla u|_\Gamma = \nabla\psi|_\Gamma$）；而 Caffarelli 自由边界正则性理论证明在非退化正则点附近，$\Gamma$ 局部为 $C^{1,\alpha}$（当 $\psi$ 解析时甚至实解析）超曲面。障碍问题在随机分析中恰对应第~20 章最优停时与 Snell 包络的连续时间扩散模型（如美式期权定价）。
+
 % ============================================================================
 \section{色散 PDE（NLS / KdV）与 Navier--Stokes 弱解掠影}\label{sec:ch17-dispersive-ns}
 % ============================================================================
@@ -358,7 +420,7 @@
   \[
     \|(TT^* F)(t)\|_{L^r_x} \le C \int_{-\infty}^\infty |t - s|^{-2/q}\,\|F(s)\|_{L^{r'}_x}\,\dd s.
   \]
-  注意到分数阶积分核指标满足 $1 + \frac{1}{q} = \frac{1}{q'} + \frac{2}{q}$（因 $\frac{1}{q'} = 1 - \frac{1}{q}$），且 $1 < q' < q < \infty$，直接套用一维 Hardy--Littlewood--Sobolev（HLS）不等式（由弱 $L^{p,\infty}$ 分解与非对角 Marcinkiewicz 插值可得的标准分数阶积分估计，相关工具见第~6 章），立得
+  注意到分数阶积分核指标满足 $1 + \frac{1}{q} = \frac{1}{q'} + \frac{2}{q}$（因 $\frac{1}{q'} = 1 - \frac{1}{q}$），且 $1 < q' < q < \infty$，直接套用一维 Hardy--Littlewood--Sobolev（HLS）分数阶积分不等式（第~6 章定理~\ref{thm:ch6-hls}），立得
   \[
     \|TT^* F\|_{L^q_t L^r_x} \le C\,\|F\|_{L^{q'}_t L^{r'}_x}.
   \]
@@ -413,6 +475,62 @@
   \]
   当 $\lambda \to +\infty$（对应局部微尺度放大）时，能量约束按 $\lambda^{-1} \to 0$ 失去控制——换言之，三维能量范数是\textbf{超临界}（supercritical）的。与之对比，标度不变的临界空间是 $L^\infty_t L^3_x$、$L^\infty_t \dot{H}^{1/2}_x$ 或 Serrin 混合类 $L^q_t L^r_x$（$\frac{2}{q} + \frac{3}{r} = 1,\, r > 3$），它比能量控制 $L^\infty_t L^2_x \cap L^2_t \dot{H}^1_x$ 高出\textbf{半阶空间导数}。在二维空间中，$\|u_\lambda\|_{L^2(\R^2)}^2 = \|u\|_{L^2(\R^2)}^2$ 恰好临界，因此二维 Leray--Hopf 弱解已知全局唯一且无穷光滑；而跨越三维这半阶导数的临界差距，至今仍是七大千禧年数学难题之一。
 \end{pitfall}
+
+\subsection{可积 PDE、动理学方程与反问题 Carleman 估计}
+
+除了守恒律、粘性解、色散波与流体力学外，现代非线性与线性 PDE 理论还向外辐射出三个核心方向：完全可积系统的谱变换、介观粒子分布的动理学方程，以及由边界测量反演内部介质的反问题与唯一延拓。
+
+\idxtarget{idx:lax_pair_ist}\textbf{一、完全可积 PDE：KdV 的 Lax 对与反散射变换}。KdV 方程~\eqref{eq:ch17-kdv}（$u_t + u_{xxx} + 6 u u_x = 0$）之所以拥有孤子弹性碰撞与无穷多守恒律，源于其隐藏的\textbf{等谱算子结构}。引入一对依赖于 $u(\cdot, t)$ 的微分算子——\textbf{Lax 对}（Lax pair）：
+\[
+  L(t) \coloneqq -\partial_x^2 - u(x, t), \qquad
+  P(t) \coloneqq -4\partial_x^3 - 6u\,\partial_x - 3u_x,
+\]
+其中 $L(t)$ 是 $L^2(\R)$ 上的自伴一维 Schr\"odinger 算子，$P(t)$ 是反对称算子（$P^* = -P$）。直接展开交换子 $[P, L] \coloneqq PL - LP$ 可验证高阶微分项 $\partial_x^5, \partial_x^3, \partial_x^2, \partial_x$ 全部精确抵消，仅留零阶乘法算子 $[P, L] = u_{xxx} + 6u u_x$。由于 $L_t = -u_t$，非线性 KdV 方程精确等价于 \textbf{Lax 算子方程}：
+\[
+  \frac{\dd L}{\dd t} = [P, L] \iff u_t + u_{xxx} + 6 u u_x = 0.
+\]
+记反对称算子 $P(t)$ 生成的酉演化族为 $U'(t) = P(t)U(t)$（$U(0) = I$），则 $\frac{\dd}{\dd t}\bigl(U(t)^{-1} L(t) U(t)\bigr) = U^{-1}(-PL + L_t + LP)U = 0$，即 $L(t) = U(t) L(0) U(t)^{-1}$ 是\textbf{等谱形变}（isospectral deformation）。因而 $L(t)$ 的全体离散负特征值 $-\kappa_1^2 < \cdots < -\kappa_N^2 < 0$ 严格不随时间改变（每个束缚态对应一个孤子，弹性碰撞后振幅与速度完全不变），其预解式渐近展开则自动生成无穷多局域守恒律。更进一步，\textbf{反散射变换}（Inverse Scattering Transform, IST）将非线性 KdV 求解转化为线性三步闭环：(1) 由初值 $u(x, 0)$ 计算 $L(0)$ 的散射数据（特征值 $\kappa_j$、归一化常数 $c_j(0)$ 与反射系数 $R(k, 0)$）；(2) 散射数据按显式线性常微分方程演化：$c_j(t) = c_j(0)e^{4\kappa_j^3 t}$、$R(k, t) = R(k, 0)e^{8ik^3 t}$；(3) 求解线性 Gel'fand--Levitan--Marchenko 积分方程由 $t$ 时刻散射数据唯一重构势函数 $u(x, t)$。
+
+\idxtarget{idx:boltzmann_h_theorem}\textbf{二、动理学方程：Boltzmann 方程、$H$-定理与 Vlasov 系统}。介于微观牛顿粒子动力学与宏观 Navier--Stokes 连续流体之间，\textbf{动理学理论}以相空间粒子密度 $f(t, x, v) \ge 0$（$(x, v) \in \R^3 \times \R^3$）描述统计演化。稀薄气体遵循 \textbf{Boltzmann 方程}：
+\[
+  \partial_t f + v \cdot \nabla_x f = Q(f, f),
+\]
+其中二次弹性碰撞算子定义为
+\begin{align*}
+  Q(f, f)(v) \coloneqq \iint_{\R^3 \times S^2} &B(|v - v_*|, \sigma) \\
+  &\cdot \bigl(f(v')f(v_*') - f(v)f(v_*)\bigr)\,\dd\sigma\,\dd v_*,
+\end{align*}
+碰后速度 $v', v_*'$ 满足动量与动能守恒 $v' + v_*' = v + v_*$、$|v'|^2 + |v_*'|^2 = |v|^2 + |v_*|^2$，核 $B \ge 0$ 由碰撞截面决定。定义 Boltzmann 负熵泛函 $H[f](t) \coloneqq \iint_{\R^3 \times \R^3} f\ln f\,\dd v\,\dd x$。利用碰撞变量对称性 $(v, v_*) \leftrightarrow (v', v_*')$ 与 $(v, v_*) \leftrightarrow (v_*, v)$ 作四重对称平均，即得 \textbf{Boltzmann $H$-定理}：
+\begin{align*}
+  \frac{\dd}{\dd t} H[f](t)
+  &= -\frac{1}{4}\iiiint B\bigl(f'f_*' - f f_*\bigr) \\
+  &\qquad\quad \cdot \ln\frac{f'f_*'}{f f_*}\,\dd\sigma\,\dd v_*\,\dd v\,\dd x \le 0
+\end{align*}
+（因对一切 $a, b > 0$ 恒有 $(a - b)\ln(a/b) \ge 0$）。等号成立当且仅当 $\ln f$ 为碰撞不变量（质量、动量与能量的线性组合 $a + b\cdot v + c|v|^2$），即局部平衡态必为高斯型 \textbf{Maxwellian 分布} $M_{\rho, u, T}(v) = \rho(2\pi T)^{-3/2}e^{-|v - u|^2/(2T)}$，从而在纯时间可逆的微观碰撞中涌现出宏观熵增方向。在等离子体与星系动力学等长程力无碰撞情形中，碰撞项为零而粒子受自洽平均场驱动，导出 \textbf{Vlasov--Poisson 系统}：
+\[
+  \partial_t f + v \cdot \nabla_x f + E(t, x)\cdot\nabla_v f = 0, \qquad
+  E = -\nabla_x \phi,\quad -\Delta_x \phi = \int_{\R^3} f\,\dd v - \rho_{\mathrm{bg}}.
+\]
+虽然 Vlasov 方程严格时间可逆且保持一切 Casimir 泛函 $\iint \Phi(f)\,\dd x\,\dd v$，但相空间丝化混合（phase mixing）仍可驱动宏观电场 $E(t, x)$ 衰减，即无碰撞\textbf{Landau 阻尼}（Landau damping）。
+
+\idxtarget{idx:calderon_carleman}\textbf{三、Calder\'on 反问题与 Carleman 估计}。正问题由介质系数求 PDE 解；\textbf{反问题}则由边界观测反演内部系数。在有界光滑域 $\Omega \subset \R^n$（$n \ge 3$）上，设未知正电导率 $\gamma \in C^2(\overline{\Omega})$，对任意边界电势 $g \in H^{1/2}(\partial\Omega)$ 求解 $\nabla\cdot(\gamma\nabla u) = 0$（$u|_{\partial\Omega} = g$），测得边界电流通量定义了 \textbf{Dirichlet-to-Neumann（DtN）映射} $\Lambda_\gamma(g) \coloneqq \gamma\frac{\partial u}{\partial\nu}\big|_{\partial\Omega} \in H^{-1/2}(\partial\Omega)$。\textbf{Calder\'on 反问题}询问：$\Lambda_\gamma$ 是否唯一确定 $\Omega$ 内部的 $\gamma$？借助 Liouville 变换 $v \coloneqq \gamma^{1/2} u$ 将方程化为 Schr\"odinger 方程 $(-\Delta + q)v = 0$（$q \coloneqq \gamma^{-1/2}\Delta(\gamma^{1/2})$），利用 Green 恒等式导出 Alessandrini 恒等式：
+\begin{align*}
+  \int_\Omega (q_1 - q_2)v_1 v_2\,\dd x
+  &= \bigl\langle (\Lambda_{q_1} - \Lambda_{q_2})v_1|_{\partial\Omega},\, \\
+  &\qquad v_2|_{\partial\Omega}\bigr\rangle.
+\end{align*}
+Sylvester 与 Uhlmann（$n \ge 3$）构造高频\textbf{复几何光学解}（Complex Geometrical Optics, CGO）$v_j(x) = e^{x\cdot\zeta_j}(1 + r_j(x))$（其中 $\zeta_j \in \C^n$ 满足 $\zeta_j\cdot\zeta_j = 0$、$\zeta_1 + \zeta_2 = -2\pi i \xi$ 且 $|\zeta_j| \to \infty$，余项 $\|r_j\|_{L^2} \to 0$），代入后令 $|\zeta_j| \to \infty$ 得 $\widehat{q_1 - q_2}(\xi) = 0$，从而唯一确定 $q$ 与 $\gamma$。
+
+构造 CGO 解以及证明椭圆方程\textbf{唯一延拓性质}（unique continuation：若 $(-\Delta + q)u = 0$ 在连通域 $\Omega$ 的某非空开子集上恒为零，则 $u \equiv 0$ 遍及全 $\Omega$）的统一技术引擎是\textbf{指数加权 Carleman 估计}：对满足强伪凸性条件的光滑权函数 $\varphi \in C^2(\overline{\Omega})$（如指数权 $\varphi(x) = e^{\beta x_1}$，$\beta \gg 1$；而上述 CGO 构造所用的线性权为临界退化情形，仅具 $\tau^2$ 阶界），存在常数 $C, \tau_0 > 0$ 使对一切大参数 $\tau \ge \tau_0$ 与 $u \in C_c^\infty(\Omega)$ 均有
+\begin{equation}\label{eq:ch17-carleman}
+  \tau^3 \|e^{\tau\varphi} u\|_{L^2(\Omega)}^2 + \tau \|e^{\tau\varphi}\nabla u\|_{L^2(\Omega)}^2
+  \le C\,\|e^{\tau\varphi}\Delta u\|_{L^2(\Omega)}^2.
+\end{equation}
+其证明机理如下：令 $w \coloneqq e^{\tau\varphi} u$，将共轭算子 $P_\tau \coloneqq e^{\tau\varphi}(-\Delta)e^{-\tau\varphi} = (-\Delta - \tau^2|\nabla\varphi|^2) + (2\tau\nabla\varphi\cdot\nabla + \tau\Delta\varphi) \eqqcolon S_\tau + A_\tau$ 分解为对称部 $S_\tau$ 与反对称部 $A_\tau$，展开内积得
+\[
+  \|P_\tau w\|_{L^2}^2 = \|S_\tau w\|_{L^2}^2 + \|A_\tau w\|_{L^2}^2 + \langle [S_\tau, A_\tau]w, w \rangle_{L^2}.
+\]
+权函数 $\varphi$ 的强伪凸性恰好保证交换子 $[S_\tau, A_\tau]$ 在主阶上严格正定，从而提供 $\tau^3\|w\|_2^2 + \tau\|\nabla w\|_2^2$ 下界。一旦将 $q u$ 移至右端并取充分大的 $\tau$ 将 $\|q\|_\infty^2\|e^{\tau\varphi}u\|_2^2$ 吸收至左端 $\tau^3$ 项中，再配合沿权函数水平集 $\varphi = c$ 的截断，即可推出跨越水平集的局部唯一延拓与定量对数稳定性。
 
 % ============================================================================
 \section{数值镜像：守恒格式激波捕捉与分裂步长孤子 NLS}\label{sec:ch17-code}

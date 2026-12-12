@@ -1018,7 +1018,7 @@ m=16: err=3.89e-06 ord=4.02 gap=0.0e+00
 m=32: err=2.42e-07 ord=4.01 gap=0.0e+00
 ```
 
-由于 $\sin(\pi x)$ 在端点 $0$ 与 $1$ 处恰好满足自然条件 $f''(0)=f''(1)=0$，自然三次样条无边界退化，网格每次加密一倍时最大误差缩小约 $16$ 倍（观测收敛阶稳定于 $4.08\to 4.02\to 4.01$，精确验证 $O(h^4)$ 理论收敛阶）。同时在全部四组网格上，勾股能量残差 $|J(f)-(J(s_m)+J(f-s_m))|$ 均达到机器零 $0.0\times 10^0$，以双精度实证了定理 5.16 的弯曲能量正交分解。
+由于 $\sin(\pi x)$ 在端点 $0$ 与 $1$ 处恰好满足自然条件 $f''(0)=f''(1)=0$，自然三次样条无边界退化，网格每次加密一倍时最大误差缩小约 $16$ 倍（观测收敛阶稳定于 $4.08\to 4.02\to 4.01$，精确验证 $O(h^4)$ 理论收敛阶）。同时在全部四组网格上，勾股能量残差 $|J(f)-(J(s_m)+J(f-s_m))|$ 均达到机器零 $0.0\times 10^0$，以双精度实证了定理 5.17 的弯曲能量正交分解。
 
 ## 第 6 章\quad小波多分辨、再生核与压缩感知
 
@@ -1082,7 +1082,7 @@ $$
 
 ### 6.2
 
-记基追踪问题 (6.8) 的最优值为 $p_{\mathrm{BP}}^*$，标准线性规划
+记基追踪问题 (6.10) 的最优值为 $p_{\mathrm{BP}}^*$，标准线性规划
 
 $$
 p_{\mathrm{LP}}^* \coloneqq \min_{u,v\ge 0}\mathbf{1}^T(u+v)
@@ -1103,7 +1103,7 @@ $$
 
 ### 6.3
 
-设 $A$ 满足 $2s$ 阶 RIP 且 $\delta_{2s}<1$。任取两个不同的 $s$-稀疏向量 $x_1,x_2\in\Sigma_s$，记差向量 $v \coloneqq x_1 - x_2$。则 $v\neq 0$，且其支集 $\operatorname{supp}(v)\subseteq \operatorname{supp}(x_1)\cup\operatorname{supp}(x_2)$ 大小不超过 $s+s=2s$，即 $v\in\Sigma_{2s}$。代入 RIP 下界 (6.10) 得
+设 $A$ 满足 $2s$ 阶 RIP 且 $\delta_{2s}<1$。任取两个不同的 $s$-稀疏向量 $x_1,x_2\in\Sigma_s$，记差向量 $v \coloneqq x_1 - x_2$。则 $v\neq 0$，且其支集 $\operatorname{supp}(v)\subseteq \operatorname{supp}(x_1)\cup\operatorname{supp}(x_2)$ 大小不超过 $s+s=2s$，即 $v\in\Sigma_{2s}$。代入 RIP 下界 (6.12) 得
 
 $$
 \|Ax_1 - Ax_2\|_2^2 = \|Av\|_2^2 \ge (1-\delta_{2s})\|v\|_2^2 > 0,
@@ -1175,7 +1175,7 @@ $$
   \|h_{S^c}\|_1 = |c|\,(n - s).
 $$
 
-由定理 6.14，基追踪一致精确恢复全部 $s$-稀疏向量等价于 $s$ 阶 NSP：$|c|s < |c|(n-s)$，即 $2s < n$。因为 $s$ 为整数，最大可恢复稀疏度为 $s_{\max} = \lfloor (n-1)/2\rfloor$（当 $n$ 为偶数时为 $\frac{n}{2}-1$，当 $n$ 为奇数时为 $\frac{n-1}{2}$）。
+由定理 6.17，基追踪一致精确恢复全部 $s$-稀疏向量等价于 $s$ 阶 NSP：$|c|s < |c|(n-s)$，即 $2s < n$。因为 $s$ 为整数，最大可恢复稀疏度为 $s_{\max} = \lfloor (n-1)/2\rfloor$（当 $n$ 为偶数时为 $\frac{n}{2}-1$，当 $n$ 为奇数时为 $\frac{n-1}{2}$）。
 
 (2) 设 $A\in{\mathbb{R}}^{m\times n}$ 各列满足 $\|a_j\|_2=1$，互相关性为 $\mu \coloneqq \max_{i\neq j}|\langle a_i,a_j\rangle|$。任取大小 $|T|\le k$ 的子集 $T$，考察对称半正定 Gram 矩阵 $G_T \coloneqq A_T^T A_T\in{\mathbb{R}}^{|T|\times |T|}$：其主对角元全为 $(G_T)_{ii} = \|a_i\|_2^2 = 1$，所有非对角元满足 $|(G_T)_{ij}|=|\langle a_i,a_j\rangle|\le\mu$（$i\neq j$）。因此第 $i$ 行的非对角半径之和不超过 $(|T|-1)\mu \le (k-1)\mu$。由 Gershgorin 圆盘定理，$G_T$ 的全部特征值 $\lambda$ 均位于区间 $[1-(k-1)\mu,\, 1+(k-1)\mu]$ 内。由 Rayleigh 商定理，对一切支集包含于 $T$ 的向量 $v\in\Sigma_k$ 成立
 
@@ -1185,7 +1185,7 @@ $$
   \le \bigl(1+(k-1)\mu\bigr)\|v\|_2^2,
 $$
 
-故 $k$ 阶限制等距常数满足 $\delta_k \le (k-1)\mu$。令 $k=2s$ 并套用定理 6.16 的条件 $\delta_{2s} < \sqrt{2}-1$，立得 $(2s-1)\mu < \sqrt{2}-1$，整理为基于互相关性的充分条件：
+故 $k$ 阶限制等距常数满足 $\delta_k \le (k-1)\mu$。令 $k=2s$ 并套用定理 6.19 的条件 $\delta_{2s} < \sqrt{2}-1$，立得 $(2s-1)\mu < \sqrt{2}-1$，整理为基于互相关性的充分条件：
 
 $$
 s < \frac{1}{2}\Bigl(1 + \frac{\sqrt{2}-1}{\mu}\Bigr).
@@ -1250,7 +1250,7 @@ NUFFT d=0.00001: smin=1.01e-03 err=9.95e-02
 NUFFT d=0.03125: smin=2.83e+00 err=3.54e-05
 ```
 
-在 $d=20$ 维空间中，随随机特征数每次放大 $4$ 倍，均方根逼近误差严格减半（$0.1090\to 0.0552\to 0.0272\to 0.0139$），拟合对数斜率 $-0.497$ 精准验证定理 6.11 的 $O(m^{-1/2})$ 维数无关率且始终低于理论界 $m^{-1/2}$。在双频非均匀采样中，$\delta=10^{-5}$ 虽消除了精确混叠，但最小奇异值仅 $1.01\times 10^{-3}$，令 $10^{-4}$ 噪声放大近千倍至 $9.95\times 10^{-2}$；而在正交抖动 $\delta=\frac{1}{32}$ 下，最小奇异值提升至 $\sqrt{8}\approx 2.83$，重建误差压回 $3.54\times 10^{-5}$。
+在 $d=20$ 维空间中，随随机特征数每次放大 $4$ 倍，均方根逼近误差严格减半（$0.1090\to 0.0552\to 0.0272\to 0.0139$），拟合对数斜率 $-0.497$ 精准验证定理 6.13 的 $O(m^{-1/2})$ 维数无关率且始终低于理论界 $m^{-1/2}$。在双频非均匀采样中，$\delta=10^{-5}$ 虽消除了精确混叠，但最小奇异值仅 $1.01\times 10^{-3}$，令 $10^{-4}$ 噪声放大近千倍至 $9.95\times 10^{-2}$；而在正交抖动 $\delta=\frac{1}{32}$ 下，最小奇异值提升至 $\sqrt{8}\approx 2.83$，重建误差压回 $3.54\times 10^{-5}$。
 
 ## 第 7 章\quad刚性 ODE、DAE、数值 SDE 与辛几何积分器
 
@@ -1305,7 +1305,7 @@ $$
 
 ### 7.3
 
-将 $\omega=1$ 与 $h=2$ 代入定理 7.10 证明中的速度 Verlet 单步递推（此时 $a=1-\frac{h^2}{2}=-1$，$b=1-\frac{h^2}{4}=0$），得
+将 $\omega=1$ 与 $h=2$ 代入定理 7.12 证明中的速度 Verlet 单步递推（此时 $a=1-\frac{h^2}{2}=-1$，$b=1-\frac{h^2}{4}=0$），得
 
 $$
 \begin{pmatrix} q_{n+1} \\ p_{n+1} \end{pmatrix}
@@ -1329,11 +1329,11 @@ q_n = (-1)^n(q_0 - 2n p_0),
   p_n = (-1)^n p_0.
 $$
 
-可见只要初动量 $p_0\neq 0$，位移振幅 $|q_n|\sim 2|p_0|n$ 随步数线性增长至无穷大，解无界。原因在于 $h=2$ 时修正哈密顿量 (7.6) 中的系数 $b=1-h^2/4$ 退化为零，等能椭圆拉直为两条平行直线，不再紧致。
+可见只要初动量 $p_0\neq 0$，位移振幅 $|q_n|\sim 2|p_0|n$ 随步数线性增长至无穷大，解无界。原因在于 $h=2$ 时修正哈密顿量 (7.8) 中的系数 $b=1-h^2/4$ 退化为零，等能椭圆拉直为两条平行直线，不再紧致。
 
 ### 7.4
 
-此处 $\lambda = -2,\ \mu = 1$。代入命题 7.15：
+此处 $\lambda = -2,\ \mu = 1$。代入命题 7.17：
 
 1. 精确解二阶矩演化律为 $\mathbb{E}[X_t^2] = e^{(2\lambda+\mu^2)t} = e^{(-4+1)t} = e^{-3t}$，呈指数衰减（衰减率 $3$），连续系统严格均方渐近稳定。
 2. Euler–Maruyama 单步二阶矩放大因子为
@@ -1342,7 +1342,7 @@ $$
 G(h) \coloneqq (1 + \lambda h)^2 + \mu^2 h = (1 - 2h)^2 + h = 1 - 3h + 4h^2.
 $$
 
-  均方渐近稳定要求 $G(h) < 1 \iff h(4h - 3) < 0$，故精确稳定步长区间为 $0 < h < \frac{3}{4} = 0.75$（与公式 (7.12) 中 $\frac{-(-4+1)}{(-2)^2}=\frac{3}{4}$ 一致）。
+  均方渐近稳定要求 $G(h) < 1 \iff h(4h - 3) < 0$，故精确稳定步长区间为 $0 < h < \frac{3}{4} = 0.75$（与公式 (7.14) 中 $\frac{-(-4+1)}{(-2)^2}=\frac{3}{4}$ 一致）。
 
 作为对照，无噪声确定性方程 $y'=-2y$ 的显式 Euler 绝对稳定范围为 $|1-2h|<1 \iff 0<h<1$。加入乘性噪声 $\mu=1$ 后，均方稳定上限从 $1$ 收缩至 $0.75$（在区间 $h\in[0.75, 1)$ 内，确定性均值 $\mathbb{E}[\widehat{X}_n]=(1-2h)^n$ 仍衰减至零，但二阶矩 $\mathbb{E}[\widehat{X}_n^2]$ 却以大于 $1$ 的公比呈指数增长）。
 
@@ -1441,7 +1441,7 @@ MS h=0.50: emp=4.453e-03 theory=3.906e-03
 MS h=0.85: emp=7.705e+00 theory=1.040e+01
 ```
 
-在指标 $1$ DAE 中，步长每次减半终点误差精确减半（观测阶 $0.98\to 0.99$，严格验证隐式 Euler $O(h)$ 收敛），且每步代数残差 $|z_n-y_n^2|$ 严格保持为 $0.0\times 10^0$ 无任何约束漂移。在乘性 SDE 均方稳定实验中，取稳定区内步长 $h=0.50<0.75$ 时 $8$ 步后经验二阶矩迅速衰减至 $4.453\times 10^{-3}$（理论值 $3.906\times 10^{-3}$）；而一旦越过边界取 $h=0.85>0.75$（虽仍小于确定性极限 $1$），仅 $8$ 步后二阶矩即跃升至 $7.705$（理论值 $10.40$），直接证实了命题 7.15 的均方稳定阈值。
+在指标 $1$ DAE 中，步长每次减半终点误差精确减半（观测阶 $0.98\to 0.99$，严格验证隐式 Euler $O(h)$ 收敛），且每步代数残差 $|z_n-y_n^2|$ 严格保持为 $0.0\times 10^0$ 无任何约束漂移。在乘性 SDE 均方稳定实验中，取稳定区内步长 $h=0.50<0.75$ 时 $8$ 步后经验二阶矩迅速衰减至 $4.453\times 10^{-3}$（理论值 $3.906\times 10^{-3}$）；而一旦越过边界取 $h=0.85>0.75$（虽仍小于确定性极限 $1$），仅 $8$ 步后二阶矩即跃升至 $7.705$（理论值 $10.40$），直接证实了命题 7.17 的均方稳定阈值。
 
 ## 第 8 章\quad有限差分、有限体积与双曲守恒律
 
@@ -1453,7 +1453,7 @@ MS h=0.85: emp=7.705e+00 theory=1.040e+01
 
 ### 8.2
 
-对无粘 Burgers 方程 $f(u)=u^2/2$，特征速度为 $f'(u)=u$，取凸熵 $\eta(u)=u^2/2$ 与熵通量 $q(u)=u^3/3$。由例 8.13，跳速与间断熵产生率分别为
+对无粘 Burgers 方程 $f(u)=u^2/2$，特征速度为 $f'(u)=u$，取凸熵 $\eta(u)=u^2/2$ 与熵通量 $q(u)=u^3/3$。由例 8.15，跳速与间断熵产生率分别为
 
 $$
 s = \frac{u_L + u_R}{2}, \qquad
@@ -1724,7 +1724,7 @@ $$
 
 ### 9.4
 
-令状态残差 $R(U,m) \coloneqq K U - B m = 0$，则 $\partial_U R = K$、$\partial_m R = -B$、$\nabla_U J = C^T(C U - d)$、$\nabla_m J = \alpha m$。代入定理 9.12 中的 (9.9) 与 (9.10)：先求解伴随线性系统
+令状态残差 $R(U,m) \coloneqq K U - B m = 0$，则 $\partial_U R = K$、$\partial_m R = -B$、$\nabla_U J = C^T(C U - d)$、$\nabla_m J = \alpha m$。代入定理 9.19 中的 (9.19) 与 (9.20)：先求解伴随线性系统
 
 $$
 K^T \lambda = C^T(C U - d),
@@ -2162,7 +2162,7 @@ $$
   Ax = b,\quad 0\le x\le u.
 $$
 
-将约束改写为不等式系统 $\tilde{A}x\le\tilde{b},\ x\ge 0$，其中 $\tilde{A} = (A^T, -A^T, I_n)^T$ 且 $\tilde{b} = (b^T, -b^T, u^T)^T\in{\mathbb{Z}}^{2m+n}$。由上述封闭性，$\tilde{A}$ 仍为全幺模矩阵。根据定理 11.19，可行多面体 $P(\tilde{b})$ 的所有顶点皆为整数向量；由于 $0\le x\le u$ 使可行域有界（只要可行必有界），线性目标必在至少一个顶点处达到最小值，因此最小费用网络流的 LP 松弛必存在精确整数最优解，无需任何整数规划分支操作。
+将约束改写为不等式系统 $\tilde{A}x\le\tilde{b},\ x\ge 0$，其中 $\tilde{A} = (A^T, -A^T, I_n)^T$ 且 $\tilde{b} = (b^T, -b^T, u^T)^T\in{\mathbb{Z}}^{2m+n}$。由上述封闭性，$\tilde{A}$ 仍为全幺模矩阵。根据定理 11.20，可行多面体 $P(\tilde{b})$ 的所有顶点皆为整数向量；由于 $0\le x\le u$ 使可行域有界（只要可行必有界），线性目标必在至少一个顶点处达到最小值，因此最小费用网络流的 LP 松弛必存在精确整数最优解，无需任何整数规划分支操作。
 
 ### 11.4
 
@@ -2283,7 +2283,7 @@ Lasso k=200: P=0.49296 gap=2.22e-16
 
 ### 12.1
 
-(1) 当 $h(x)=\frac{1}{2}\|x\|_2^2$ 时，$\nabla h(y)=y$，得 $D_h(x,y)=\frac{1}{2}\|x\|_2^2-\frac{1}{2}\|y\|_2^2-\langle y, x-y\rangle=\frac{1}{2}\|x-y\|_2^2$。代入 (12.9) 并配方得 $\eta\langle g_t, x\rangle + \frac{1}{2}\|x-x_t\|_2^2 = \frac{1}{2}\|x-(x_t-\eta g_t)\|_2^2 + \text{常数}$，故极小点为欧氏投影 $x_{t+1} = \operatorname{Proj}_{\mathcal{X}}(x_t - \eta g_t)$。
+(1) 当 $h(x)=\frac{1}{2}\|x\|_2^2$ 时，$\nabla h(y)=y$，得 $D_h(x,y)=\frac{1}{2}\|x\|_2^2-\frac{1}{2}\|y\|_2^2-\langle y, x-y\rangle=\frac{1}{2}\|x-y\|_2^2$。代入 (12.14) 并配方得 $\eta\langle g_t, x\rangle + \frac{1}{2}\|x-x_t\|_2^2 = \frac{1}{2}\|x-(x_t-\eta g_t)\|_2^2 + \text{常数}$，故极小点为欧氏投影 $x_{t+1} = \operatorname{Proj}_{\mathcal{X}}(x_t - \eta g_t)$。
 
 (2) 当 $\mathcal{X}=\Delta_d$ 且 $h(x)=\sum_{i=1}^d x_i\log x_i$（$0\log 0=0$）时，$\nabla h(y)_i = 1+\log y_i$。因 $\sum_i x_i=\sum_i y_i=1$，常数项相消得
 
@@ -2351,7 +2351,7 @@ $$
 
 将未知总轮数 $T$ 划分为长度按 $2$ 的幂次增长的连续时段（epoch）$m=0,1,\dots,M-1$，第 $m$ 个时段包含 $T_m = 2^m$ 轮（最后一个时段长度至多 $2^{M-1}$，总轮数满足 $\sum_{m=0}^{M-2}2^m = 2^{M-1}-1 < T \le 2^M - 1$，故 $2^{M-1}\le T$）。在每个时段 $m$ 起始处将迭代点重置为满足 $D_h(u,x_1)\le B$ 的初点 $x_1$，并按该时段预设长度 $T_m$ 设定学习率 $\eta_m = \frac{\sqrt{2B}}{G\sqrt{T_m}}$。
 
-对每个时段 $m$ 分别应用定理 12.8（即使最后时段提前截断，非负上界 $\frac{B}{\eta_m}+\frac{\eta_m G^2 T_m}{2}$ 对较短步数仍成立），得单段遗憾不超过 $G\sqrt{2B T_m} = G\sqrt{2B}\cdot(\sqrt{2})^m$。对全部 $M$ 个时段求和：
+对每个时段 $m$ 分别应用定理 12.10（即使最后时段提前截断，非负上界 $\frac{B}{\eta_m}+\frac{\eta_m G^2 T_m}{2}$ 对较短步数仍成立），得单段遗憾不超过 $G\sqrt{2B T_m} = G\sqrt{2B}\cdot(\sqrt{2})^m$。对全部 $M$ 个时段求和：
 
 $$
 \operatorname{Regret}_T(u)
@@ -2718,12 +2718,12 @@ $$
 
 已知 $\gamma = 0.95$，故 $1-\gamma = 0.05$。
 
-1. 由定理 14.12 的第一重误差界 $\|v-v^*\|_\infty \le \frac{\|Tv-v\|_\infty}{1-\gamma}$，欲保证 $\|v-v^*\|_\infty \le 0.01$，只需控制 Bellman 残差满足
+1. 由定理 14.16 的第一重误差界 $\|v-v^*\|_\infty \le \frac{\|Tv-v\|_\infty}{1-\gamma}$，欲保证 $\|v-v^*\|_\infty \le 0.01$，只需控制 Bellman 残差满足
 
 $$
 \|Tv - v\|_\infty \le (1-\gamma)\cdot 0.01 = 0.05 \times 0.01 = 5\times 10^{-4}.
 $$
-2. 将定理 14.12 的两重不等式 (14.10) 联立，可得贪心策略次优性关于残差的直接上界：
+2. 将定理 14.16 的两重不等式 (14.13) 联立，可得贪心策略次优性关于残差的直接上界：
 
 $$
 \|v^{\pi_v} - v^*\|_\infty
@@ -2797,7 +2797,7 @@ $$
   = \frac{70}{121}.
 $$
 
-现用定理 14.13 的式 (14.11) 逐项验证。记检修为动作 $a_1$、运行至停机为动作 $a_0$，其对数策略导数为 $\partial_\theta \ln\pi_\theta(a_1\mid s_0) = 1-p$ 与 $\partial_\theta \ln\pi_\theta(a_0\mid s_0) = -p$。在 $\theta=0$ 处，两动作的 $q$ 值为 $q^\pi(s_0,a_1) = 1 + 0.9\cdot\frac{40}{11} = \frac{47}{11}$ 与 $q^\pi(s_0,a_0) = 3 = \frac{33}{11}$，故单次访问 $s_0$ 的得分贡献为
+现用定理 14.17 的式 (14.14) 逐项验证。记检修为动作 $a_1$、运行至停机为动作 $a_0$，其对数策略导数为 $\partial_\theta \ln\pi_\theta(a_1\mid s_0) = 1-p$ 与 $\partial_\theta \ln\pi_\theta(a_0\mid s_0) = -p$。在 $\theta=0$ 处，两动作的 $q$ 值为 $q^\pi(s_0,a_1) = 1 + 0.9\cdot\frac{40}{11} = \frac{47}{11}$ 与 $q^\pi(s_0,a_0) = 3 = \frac{33}{11}$，故单次访问 $s_0$ 的得分贡献为
 
 $$
 p(1-p)\bigl(q^\pi(s_0,a_1) - q^\pi(s_0,a_0)\bigr)
@@ -2981,7 +2981,7 @@ $$
 
 (b) 固定 $r$ 维子空间 $V\subseteq{\mathbb{R}}^d$，其单位球面 $S_V \coloneqq \{v\in V : \|v\|_2=1\}$ 等距同构于 $S^{r-1}$。由线性齐次性，全体 $v\in V$ 满足 $(1-\varepsilon)\|v\|_2^2 \le \|Gv\|_2^2 \le (1+\varepsilon)\|v\|_2^2$ 等价于令 $P_V:{\mathbb{R}}^r\to V$ 为 $V$ 的正交基矩阵、对称矩阵 $M \coloneqq (GP_V)^T(GP_V) - I_r\in{\mathbb{R}}^{r\times r}$ 满足 $\|M\|_{\mathrm{op}}\le \varepsilon$。
 
-取 $S^{r-1}$ 上的 $\frac{1}{4}$-网 $\mathcal{N}_{1/4}$，由定理 15.14(1) 有 $|\mathcal{N}_{1/4}|\le (1+8)^r = 9^r$ 且 $\|M\|_{\mathrm{op}} \le 2\max_{u\in\mathcal{N}_{1/4}} |\langle Mu,u\rangle|$。因此只要对所有 $u\in\mathcal{N}_{1/4}$ 同时成立 $|\|GP_V u\|_2^2 - 1| \le \varepsilon/2$，即保证 $\|M\|_{\mathrm{op}}\le \varepsilon$。由定理 15.9 证明中的单向量 $\chi_k^2$ 尾界，单个网点违背 $\varepsilon/2$ 精度（$\varepsilon\in(0,1)$）的概率至多为 $2\exp(-k(\varepsilon/2)^2/8) = 2\exp(-k\varepsilon^2/32)$。对至多 $9^r$ 个网点取并界，令
+取 $S^{r-1}$ 上的 $\frac{1}{4}$-网 $\mathcal{N}_{1/4}$，由定理 15.21(1) 有 $|\mathcal{N}_{1/4}|\le (1+8)^r = 9^r$ 且 $\|M\|_{\mathrm{op}} \le 2\max_{u\in\mathcal{N}_{1/4}} |\langle Mu,u\rangle|$。因此只要对所有 $u\in\mathcal{N}_{1/4}$ 同时成立 $|\|GP_V u\|_2^2 - 1| \le \varepsilon/2$，即保证 $\|M\|_{\mathrm{op}}\le \varepsilon$。由定理 15.9 证明中的单向量 $\chi_k^2$ 尾界，单个网点违背 $\varepsilon/2$ 精度（$\varepsilon\in(0,1)$）的概率至多为 $2\exp(-k(\varepsilon/2)^2/8) = 2\exp(-k\varepsilon^2/32)$。对至多 $9^r$ 个网点取并界，令
 
 $$
 9^r \cdot 2\exp\!\left(-\frac{k\varepsilon^2}{32}\right) \le \delta
@@ -3116,7 +3116,7 @@ th=2.0: lam1=3.295 (th=3.375)
 
 ### 16.1
 
-(a) 对恒等转移矩阵 $P=I$，当 $x\neq y$ 时 $\pi(x)P(x,y) = 0 = \pi(y)P(y,x)$，当 $x=y$ 时恒等成立，故对任意正分布 $\pi$ 均满足细致平衡。然而 $P^t = I$，链永远停留在初始状态，永不收敛至 $\pi$。失效的前提是定理 16.3 中的**不可约性**（此时特征值 $\lambda_1=\lambda_2=\cdots=\lambda_n=1$，谱隙 $\gamma_\star = 0$，弛豫时间 $t_{\mathrm{rel}}=\infty$）。
+(a) 对恒等转移矩阵 $P=I$，当 $x\neq y$ 时 $\pi(x)P(x,y) = 0 = \pi(y)P(y,x)$，当 $x=y$ 时恒等成立，故对任意正分布 $\pi$ 均满足细致平衡。然而 $P^t = I$，链永远停留在初始状态，永不收敛至 $\pi$。失效的前提是定理 16.4 中的**不可约性**（此时特征值 $\lambda_1=\lambda_2=\cdots=\lambda_n=1$，谱隙 $\gamma_\star = 0$，弛豫时间 $t_{\mathrm{rel}}=\infty$）。
 
 (b) 目标分布 $\pi=(\frac{1}{4},\frac{3}{4})$，提议对称（$Q_{12}=Q_{21}=1$）。按公式 (16.1)：
 
@@ -3616,7 +3616,7 @@ $$
 
 ### 18.4
 
-由基本最优性不等式 (18.13)，利用 $\|\frac{1}{n}X^T\xi\|_\infty\le c\lambda$ 与 $\|\beta^*\|_1 - \|\beta^*+\Delta\|_1 \le \|\Delta_S\|_1 - \|\Delta_{S^c}\|_1$ 得
+由基本最优性不等式 (18.22)，利用 $\|\frac{1}{n}X^T\xi\|_\infty\le c\lambda$ 与 $\|\beta^*\|_1 - \|\beta^*+\Delta\|_1 \le \|\Delta_S\|_1 - \|\Delta_{S^c}\|_1$ 得
 
 $$
 \frac{1}{2n}\|X\Delta\|_2^2
@@ -3643,7 +3643,7 @@ $$
 
 ### 18.5
 
-(i) 对任意固定 $m\in{\mathbb{R}}^d$，作平移换元 $\widetilde{X} \coloneqq X - m \sim \mathcal{N}(\theta - m,\ \sigma^2 I_d)$，并记 $\widetilde\theta \coloneqq \theta - m$。于是 $\widehat\theta_m(X) - \theta = \widehat\theta_{\mathrm{JS}}(\widetilde{X}) - \widetilde\theta$，直接套用定理 18.13 的 (18.17) 得
+(i) 对任意固定 $m\in{\mathbb{R}}^d$，作平移换元 $\widetilde{X} \coloneqq X - m \sim \mathcal{N}(\theta - m,\ \sigma^2 I_d)$，并记 $\widetilde\theta \coloneqq \theta - m$。于是 $\widehat\theta_m(X) - \theta = \widehat\theta_{\mathrm{JS}}(\widetilde{X}) - \widetilde\theta$，直接套用定理 18.23 的 (18.26) 得
 
 $$
 \mathbb{E}_\theta\|\widehat\theta_m(X)-\theta\|_2^2
@@ -3663,7 +3663,7 @@ $$
   = \frac{1}{d-2}.
 $$
 
-于是 $\mathbb{E}_0[\|X\|_2^{-2}] = \frac{1}{(d-2)\sigma^2}$，代入 (18.17) 得精确风险 $\mathbb{E}_0\|\widehat\theta_{\mathrm{JS}}\|_2^2 = d\sigma^2 - (d-2)^2\sigma^4\cdot\frac{1}{(d-2)\sigma^2} = 2\sigma^2$。对一般 $\theta\in{\mathbb{R}}^d$，因函数 $t\mapsto 1/t$ 在 $(0,\infty)$ 上严格凸，由 Jensen 不等式有
+于是 $\mathbb{E}_0[\|X\|_2^{-2}] = \frac{1}{(d-2)\sigma^2}$，代入 (18.26) 得精确风险 $\mathbb{E}_0\|\widehat\theta_{\mathrm{JS}}\|_2^2 = d\sigma^2 - (d-2)^2\sigma^4\cdot\frac{1}{(d-2)\sigma^2} = 2\sigma^2$。对一般 $\theta\in{\mathbb{R}}^d$，因函数 $t\mapsto 1/t$ 在 $(0,\infty)$ 上严格凸，由 Jensen 不等式有
 
 $$
 \mathbb{E}_\theta\!\left[\frac{1}{\|X\|_2^2}\right]
@@ -3671,7 +3671,7 @@ $$
   = \frac{1}{d\sigma^2 + \|\theta\|_2^2}.
 $$
 
-将其代入 (18.17)（注意负号改变不等号方向），立得对一切 $\theta\in{\mathbb{R}}^d$ 成立的显式风险上界：
+将其代入 (18.26)（注意负号改变不等号方向），立得对一切 $\theta\in{\mathbb{R}}^d$ 成立的显式风险上界：
 
 $$
 \mathbb{E}_\theta\|\widehat\theta_{\mathrm{JS}}(X)-\theta\|_2^2
@@ -3730,7 +3730,7 @@ Incoherent r=2: rel_err=3.80e-13 rank=2
 Spiky e1e1^T  : rel_err=1.00e+00 rank=0
 ```
 
-实验结果直观验证了命题 18.12 的两大支柱：对于能量均匀分散的 $40\times 40$ 非相干秩-$2$ 矩阵，即便缺失了 $55\%$ 的矩阵元素，核范数 ADMM–SVT 求解器仍在 $300$ 步内以 $3.80\times 10^{-13}$ 的机器精度精确恢复出原矩阵及准确秩 $2$；而对于仅在单个未观测位置 $(0,0)$ 非零的极端相干尖峰矩阵 $e_1 e_1^T$，所有观测条目全为 $0$，核范数最小解只能输出零矩阵（相对误差 $100\%$、秩 $0$），确证非相干条件是低秩补全可辨识性的硬前提。
+实验结果直观验证了命题 18.22 的两大支柱：对于能量均匀分散的 $40\times 40$ 非相干秩-$2$ 矩阵，即便缺失了 $55\%$ 的矩阵元素，核范数 ADMM–SVT 求解器仍在 $300$ 步内以 $3.80\times 10^{-13}$ 的机器精度精确恢复出原矩阵及准确秩 $2$；而对于仅在单个未观测位置 $(0,0)$ 非零的极端相干尖峰矩阵 $e_1 e_1^T$，所有观测条目全为 $0$，核范数最小解只能输出零矩阵（相对误差 $100\%$、秩 $0$），确证非相干条件是低秩补全可辨识性的硬前提。
 
 ## 第 19 章\quad信息论极小极大下界与统计学习理论
 
@@ -3766,7 +3766,7 @@ $$
 
 ### 19.2
 
-按定义式 (19.11) 将 $\mathcal{F}_B$ 代入，并交换内积与求和次序：
+按定义式 (19.13) 将 $\mathcal{F}_B$ 代入，并交换内积与求和次序：
 
 $$
 \widehat{\mathfrak{R}}_n(\mathcal{F}_B; X)
@@ -3814,7 +3814,7 @@ p_e \ge 1 - \frac{\frac{1}{4}\log d + \frac{1}{2}\log d}{\log d} = \frac{1}{4},
   \mathfrak{M}_n(\Theta_1,\|\cdot\|_2^2) \ge a^2 p_e = \frac{r^2}{2}\cdot\frac{1}{4} = \frac{\sigma^2\log d}{16 n}.
 $$
 
-对照第 18 章定理 18.11 在 $s=1$（正交设计 $\kappa=1$）时给出的 Lasso 平方误差上界 $O\bigl(\frac{\sigma^2\log d}{n}\bigr)$，可见二者仅差常数因子，从而证明 Lasso 在 $1$-稀疏回归中达到极小极大最优速率（区别于稠密全坐标估计的 $\Theta(\sigma^2 d/n)$）。
+对照第 18 章定理 18.21 在 $s=1$（正交设计 $\kappa=1$）时给出的 Lasso 平方误差上界 $O\bigl(\frac{\sigma^2\log d}{n}\bigr)$，可见二者仅差常数因子，从而证明 Lasso 在 $1$-稀疏回归中达到极小极大最优速率（区别于稠密全坐标估计的 $\Theta(\sigma^2 d/n)$）。
 
 ### 19.5
 
@@ -3939,7 +3939,7 @@ $$
   \qquad \tilde{y} \coloneqq y - Xw^{(0)}, \quad \delta^{(0)} = 0.
 $$
 
-因 $y\in\operatorname{range}(X)$，必有 $\tilde{y}\in\operatorname{range}(X)$。直接对 $\delta^{(k)}$ 应用定理 20.7(1)，在 $0<\eta<2/\|X\|_2^2$ 时 $\delta^{(k)}$ 收敛至欠定方程 $X\delta = \tilde{y}$ 的唯一最小 $\ell_2$ 范数解 $\delta^\infty = X^\dagger \tilde{y} = X^\dagger(y - Xw^{(0)})$，其中 $X^\dagger = V\Sigma^{-1}U^T$ 为 Moore–Penrose 伪逆。于是
+因 $y\in\operatorname{range}(X)$，必有 $\tilde{y}\in\operatorname{range}(X)$。直接对 $\delta^{(k)}$ 应用定理 20.9(1)，在 $0<\eta<2/\|X\|_2^2$ 时 $\delta^{(k)}$ 收敛至欠定方程 $X\delta = \tilde{y}$ 的唯一最小 $\ell_2$ 范数解 $\delta^\infty = X^\dagger \tilde{y} = X^\dagger(y - Xw^{(0)})$，其中 $X^\dagger = V\Sigma^{-1}U^T$ 为 Moore–Penrose 伪逆。于是
 
 $$
 w^\infty = w^{(0)} + \delta^\infty
@@ -3988,7 +3988,7 @@ $$
   = \sigma^2 \sum_{j} \frac{v_j^T C v_j}{\sigma_j^2}.
 $$
 
-考察 $2\times 2$ 对角设计 $X=\operatorname{diag}(1,\varepsilon)$（$\varepsilon\ll 1$），有 $\sigma_1=1,\sigma_2=\varepsilon$ 与 $v_1=e_1, v_2=e_2$。若新输入各向同性 $C=I_2$，则预测方差为 $\sigma^2(1+\varepsilon^{-2})\to\infty$（小奇异值引发方差发散）；若测试分布与训练小奇异方向一致衰减，取 $C=\operatorname{diag}(1,\varepsilon^2)$，则预测方差化为 $\sigma^2(1 + \frac{\varepsilon^2}{\varepsilon^2}) = 2\sigma^2$，完全消除 $\varepsilon^{-2}$ 奇异性——这正是命题 20.9 良性过拟合中测试协方差抑制尾空间噪声的微观模型。
+考察 $2\times 2$ 对角设计 $X=\operatorname{diag}(1,\varepsilon)$（$\varepsilon\ll 1$），有 $\sigma_1=1,\sigma_2=\varepsilon$ 与 $v_1=e_1, v_2=e_2$。若新输入各向同性 $C=I_2$，则预测方差为 $\sigma^2(1+\varepsilon^{-2})\to\infty$（小奇异值引发方差发散）；若测试分布与训练小奇异方向一致衰减，取 $C=\operatorname{diag}(1,\varepsilon^2)$，则预测方差化为 $\sigma^2(1 + \frac{\varepsilon^2}{\varepsilon^2}) = 2\sigma^2$，完全消除 $\varepsilon^{-2}$ 奇异性——这正是命题 20.11 良性过拟合中测试协方差抑制尾空间噪声的微观模型。
 
 ### 20.5
 
@@ -4007,13 +4007,13 @@ $$
   = -\nabla G\bigl(\tilde{w}(\tau)\bigr).
 $$
 
-可见两条梯度流仅相差正标量时钟速度，在参数空间 ${\mathbb{R}}^d$ 中严格沿着*同一条几何轨道*演进。进而检查总重参数化时长 $\tau(\infty) = \int_0^\infty F(w(s))\,\mathrm{d} s$：由定理 20.7 证明中的下界 $\|\nabla F(w)\|_2 = F(w)\|\nabla G(w)\|_2 \ge \gamma^* F(w)$，反设 $\tau(\infty) < \infty$，则沿轨迹 $\tilde{w}(\tau)$ 停留在有限时刻 $\tau(\infty)$，从而 $F(w(t))\to c > 0$，与 $\int_0^\infty F(w(s))\,\mathrm{d} s < \infty$ 矛盾。故 $\tau(t)\to +\infty$（$t\to\infty$），从而原生指数梯度流同样满足 $\frac{w(t)}{\|w(t)\|_2}\to u^*$。
+可见两条梯度流仅相差正标量时钟速度，在参数空间 ${\mathbb{R}}^d$ 中严格沿着*同一条几何轨道*演进。进而检查总重参数化时长 $\tau(\infty) = \int_0^\infty F(w(s))\,\mathrm{d} s$：由定理 20.9 证明中的下界 $\|\nabla F(w)\|_2 = F(w)\|\nabla G(w)\|_2 \ge \gamma^* F(w)$，反设 $\tau(\infty) < \infty$，则沿轨迹 $\tilde{w}(\tau)$ 停留在有限时刻 $\tau(\infty)$，从而 $F(w(t))\to c > 0$，与 $\int_0^\infty F(w(s))\,\mathrm{d} s < \infty$ 矛盾。故 $\tau(t)\to +\infty$（$t\to\infty$），从而原生指数梯度流同样满足 $\frac{w(t)}{\|w(t)\|_2}\to u^*$。
 
-最后估计原生时间 $t$ 下的增长速率：沿 $\dot{w}=-\nabla F(w)$ 有 $\frac{\mathrm{d}}{\mathrm{d} t}F(w(t)) = -\|\nabla F(w(t))\|_2^2 \le -(\gamma^*)^2 F(w(t))^2$，解该微分不等式 $\frac{\mathrm{d}}{\mathrm{d} t}(F^{-1}) \ge (\gamma^*)^2$ 得 $F(w(t)) \le \frac{1}{F(w(0))^{-1}+(\gamma^*)^2 t} = O(t^{-1})$；同时取 $M \coloneqq \max_i\|x_i\|_2$ 有 $\|\nabla F(w)\|_2 \le M F(w)$，同理得 $F(w(t)) \ge \frac{1}{F(w(0))^{-1}+M^2 t} = \Omega(t^{-1})$。于是 $G(w(t)) = \log(\frac{1}{n}F(w(t))) = -\log t + O(1)$，结合定理 20.7 中 $\min_i y_i x_i^T w(t) = -G(w(t)) + O(1) = \log t + O(1)$ 与 $\min_i y_i x_i^T w(t) \sim \gamma^*\|w(t)\|_2$，立得 $\|w(t)\|_2 = \Theta(\log t)$。
+最后估计原生时间 $t$ 下的增长速率：沿 $\dot{w}=-\nabla F(w)$ 有 $\frac{\mathrm{d}}{\mathrm{d} t}F(w(t)) = -\|\nabla F(w(t))\|_2^2 \le -(\gamma^*)^2 F(w(t))^2$，解该微分不等式 $\frac{\mathrm{d}}{\mathrm{d} t}(F^{-1}) \ge (\gamma^*)^2$ 得 $F(w(t)) \le \frac{1}{F(w(0))^{-1}+(\gamma^*)^2 t} = O(t^{-1})$；同时取 $M \coloneqq \max_i\|x_i\|_2$ 有 $\|\nabla F(w)\|_2 \le M F(w)$，同理得 $F(w(t)) \ge \frac{1}{F(w(0))^{-1}+M^2 t} = \Omega(t^{-1})$。于是 $G(w(t)) = \log(\frac{1}{n}F(w(t))) = -\log t + O(1)$，结合定理 20.9 中 $\min_i y_i x_i^T w(t) = -G(w(t)) + O(1) = \log t + O(1)$ 与 $\min_i y_i x_i^T w(t) \sim \gamma^*\|w(t)\|_2$，立得 $\|w(t)\|_2 = \Theta(\log t)$。
 
 ### 20.6
 
-(a) 在无信号各向同性高斯模型中，定理 20.8 预测的精确期望风险在欠参数区为 $\frac{p}{n-p-1}$、过参数区为 $\frac{n}{p-n-1}$。(b) 对线性可分二维数据，精确硬间隔 SVM 归结为凸二次规划 $\min \frac{1}{2}\|w\|_2^2$ s.t. $y_i x_i^T w \ge 1$，可用 `scipy.optimize.minimize`（SLSQP）求解并与逻辑回归梯度下降方向对比。自包含验证程序如下：
+(a) 在无信号各向同性高斯模型中，定理 20.10 预测的精确期望风险在欠参数区为 $\frac{p}{n-p-1}$、过参数区为 $\frac{n}{p-n-1}$。(b) 对线性可分二维数据，精确硬间隔 SVM 归结为凸二次规划 $\min \frac{1}{2}\|w\|_2^2$ s.t. $y_i x_i^T w \ge 1$，可用 `scipy.optimize.minimize`（SLSQP）求解并与逻辑回归梯度下降方向对比。自包含验证程序如下：
 
 ```python
 import numpy as np
@@ -4098,4 +4098,4 @@ LogGD k=5000: ||w||= 8.60 cos=0.99617 gap=0.0234
 LogExp k=300: ||w||=95.43 cos=0.999931 gap=0.00269
 ```
 
-实验结果双向印证了定理 20.8、定理 20.7 与题20.5：(1) 在无信号高斯回归（$n=40$）中，最小范数插值经验风险紧贴理论公式（如 $p=10,30,60,120$ 实测 $0.35,3.39,2.11,0.50$ 对理论 $0.34,3.33,2.11,0.51$），在插值阈值两侧 $p=36,44$ 处升至 $12.44$ 与 $12.00$，精确呈现对称双下降峰；(2) 无显式正则的原生逻辑回归梯度下降在 $k=10,200,5000$ 步间权重范数仅按对数缓慢增长（$3.52\to 5.61\to 8.60$），与硬间隔 SVM 方向的余弦相似度单调升至 $0.99617$、间隔误差降至 $0.0234$；而采用题20.5 对数指数损失（时间重参数化加速）仅 $300$ 步权重范数即线性推进至 $95.43$，余弦相似度达 $0.999931$、间隔误差降至 $0.00269$。
+实验结果双向印证了定理 20.10、定理 20.9 与题20.5：(1) 在无信号高斯回归（$n=40$）中，最小范数插值经验风险紧贴理论公式（如 $p=10,30,60,120$ 实测 $0.35,3.39,2.11,0.50$ 对理论 $0.34,3.33,2.11,0.51$），在插值阈值两侧 $p=36,44$ 处升至 $12.44$ 与 $12.00$，精确呈现对称双下降峰；(2) 无显式正则的原生逻辑回归梯度下降在 $k=10,200,5000$ 步间权重范数仅按对数缓慢增长（$3.52\to 5.61\to 8.60$），与硬间隔 SVM 方向的余弦相似度单调升至 $0.99617$、间隔误差降至 $0.0234$；而采用题20.5 对数指数损失（时间重参数化加速）仅 $300$ 步权重范数即线性推进至 $95.43$，余弦相似度达 $0.999931$、间隔误差降至 $0.00269$。

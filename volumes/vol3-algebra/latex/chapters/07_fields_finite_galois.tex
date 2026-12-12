@@ -619,7 +619,7 @@ example : (2 : ZMod 7) ^ 3 = 1 := by decide
   前四个陈述都直接引用库中的定理。序同构的构造正是以 \texttt{fixedField} 与 \texttt{fixingSubgroup} 为互逆映射，其互逆性由后两条给出，而这两条的证明路线与正文一致：一侧利用 $L/M$ 为 Galois 扩张时 $L^{\Gal(L/M)} = M$，另一侧利用 Artin 引理的维数估计 $[E:E^H] \le |H|$。第四个陈述对应定理~\ref{thm:ch7-finite-field}(2) 证明中由 $|E^\times| = q - 1$ 推出 $a^q = a$ 的一步；最后一行由 \texttt{decide} 在 $\Z/7$ 中直接计算，结合 $2 \ne 1$ 即得 $\ord_7(2) = 3$。
 \end{codemirror}
 
-\subsection{\texorpdfstring{SymPy：$\F_p$ 上的分解与 Möbius 计数}{SymPy: factorization over Fp and Moebius counting}}
+\subsection{\texorpdfstring{SymPy：$\F_p$ 上的分解与 Möbius 计数}{SymPy：Fp 上的分解与 Möbius 计数}}
 
 \begin{codemirror}[Python / SymPy：分解 $x^{p^n} - x$ 与 $\Phi_n \bmod p$]
   脚本在 $\F_p$ 上完整分解 $x^{p^n} - x$，按次数统计首一不可约因子，并与公式~\eqref{eq:ch7-mobius} 对照；再分解若干 $\Phi_n \bmod p$，检验定理~\ref{thm:ch7-cyclo-mod} 中的因子次数 $\ord_n(p)$，并对 $2 \le n \le 30$、素数 $p \le 31$（$p \nmid n$）的全部情形批量检验；最后搜索使 $\Phi_8$ 模 $p$ 不可约的奇素数 $p < 200$。

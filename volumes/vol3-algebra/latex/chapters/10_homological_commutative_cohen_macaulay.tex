@@ -368,6 +368,63 @@
   对有限生成分次 $S$-模 $M$，可构造极小分次自由分解 $0 \to F_m \to \cdots \to F_0 \to M \to 0$，$F_i = \bigoplus_j S(-j)^{\beta_{ij}}$，其中 $\beta_{ij} = \dim_k \Tor_i^S(k, M)_j$；由于 Koszul 复形分解 $k$，$\Tor_i^S(k, M) \cong H_i(x_1, \dots, x_n; M)$，于是 $m \le n$。整体上，Noether 环 $A$ 的整体维数等于各 $A_\fm$ 整体维数的上确界；正则 Noether 环若 Krull 维数无穷（这样的例子存在），则整体维数也无穷，所以“正则”与“整体维数有限”只在局部环或有限维情形下等价。
 \end{remark}
 
+\subsection{平坦性的局部判据与切片法则}
+
+在几何中，判断一族概形是否平坦（见第~13.2 节对光滑与平展态射的刻画）往往难以直接检验对一切模的张量正合性。在 Noether 局部环情形下，$\Tor_1$ 在单个剩余域或理想处的消失便足以保证平坦性。
+
+\begin{theorem}[平坦性的局部判据]\label{thm:ch10-local-flatness}
+  \idxtarget{idx:ch10-local-flatness}设 $(A, \fm, \kappa) \to (B, \fn)$ 为 Noether 局部环之间的局部环同态，$I \subseteq \fm$ 为理想，$M$ 为有限生成 $B$-模。下列条件等价：
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item $M$ 是平坦 $A$-模；
+    \item $M/IM$ 是平坦 $A/I$-模，且 $\Tor_1^A(A/I, M) = 0$；
+    \item 对一切 $n \ge 1$，$M/I^n M$ 是平坦 $A/I^n$-模；
+    \item $M/IM$ 是平坦 $A/I$-模，且典范满射 $\gr_I(A) \otimes_{A/I} (M/IM) \to \gr_I(M)$ 是同构。
+  \end{enumerate}
+  特别地，取 $I = \fm$ 时：$M$ 是平坦 $A$-模当且仅当 $\Tor_1^A(\kappa, M) = 0$。
+\end{theorem}
+
+\begin{proof}
+  (1)$\Rightarrow$(2) 与 (1)$\Rightarrow$(3) 由平坦性对基变换保持及 $\Tor_1(-, M) = 0$ 直接得到。(1)$\Rightarrow$(4)：对每个 $k \ge 0$，由 $M$ 的平坦性得 $(I^k/I^{k+1}) \otimes_{A/I} (M/IM) \cong (I^k/I^{k+1}) \otimes_A M \xrightarrow{\sim} I^k M/I^{k+1} M$。
+
+  (2)$\Rightarrow$(1)：先证对任意 $A/I$-模 $N$ 有 $\Tor_1^A(N, M) = 0$。取 $A/I$-模短正合列 $0 \to K \to F \to N \to 0$，其中 $F$ 是自由 $A/I$-模。由 $\Tor_1^A(A/I, M) = 0$ 与直和交换性得 $\Tor_1^A(F, M) = 0$；长正合列给出
+  \[
+    0 \to \Tor_1^A(N, M) \to K \otimes_A M \to F \otimes_A M.
+  \]
+  右端映射即 $K \otimes_{A/I} (M/IM) \to F \otimes_{A/I} (M/IM)$，由 $M/IM$ 的 $A/I$-平坦性它是单射，故 $\Tor_1^A(N, M) = 0$。对满足 $I^m N = 0$ 的任意 $A$-模 $N$，沿滤链 $0 = I^m N \subseteq I^{m-1}N \subseteq \cdots \subseteq N$ 对 $m$ 归纳即得 $\Tor_1^A(N, M) = 0$。现设 $\fa \subseteq A$ 为任意理想，记 $K_\fa \coloneqq \Ker(\fa \otimes_A M \to M)$。对任意 $n \ge 1$，由 Artin--Rees 引理（引理~\ref{lem:ch9-artin-rees}）存在 $m \ge n$ 使 $\fa \cap I^m \subseteq I^n \fa$。对短正合列 $0 \to \fa/(\fa \cap I^m) \to A/I^m \to A/(\fa + I^m) \to 0$ 取 $- \otimes_A M$，由 $\Tor_1^A(A/(\fa + I^m), M) = 0$ 知 $(\fa/(\fa \cap I^m)) \otimes_A M \to M/I^m M$ 为单射。于是在交换图
+  \[
+    \begin{tikzcd}
+      \fa \otimes_A M \ar[r] \ar[d] & M \ar[d] \\
+      (\fa/(\fa \cap I^m)) \otimes_A M \ar[r, hook] & M/I^m M
+    \end{tikzcd}
+  \]
+  中，$K_\fa$ 落在左竖箭头的核内，后者由右正合性等于 $(\fa \cap I^m) \otimes_A M$ 在 $\fa \otimes_A M$ 中的像，含于 $I^n(\fa \otimes_A M)$。由于 $\fa$ 有限生成，$\fa \otimes_A M$ 是有限生成 $B$-模，且 $IB \subseteq \fn$，由 Krull 交定理（定理~\ref{thm:ch9-krull-intersection}）得 $K_\fa \subseteq \bigcap_{n \ge 1} I^n(\fa \otimes_A M) = 0$。由平坦性的理想判据，$M$ 是平坦 $A$-模。
+
+  (3)$\Rightarrow$(1)：在上述交换图中，将底部箭头写为 $(\fa/(\fa \cap I^m)) \otimes_{A/I^m} (M/I^m M) \to M/I^m M$，其单射性直接来自 $M/I^m M$ 的 $A/I^m$-平坦性，其余论证不变。
+
+  (4)$\Rightarrow$(3)：固定 $n \ge 1$，记 $A_n \coloneqq A/I^n$、$M_n \coloneqq M/I^n M$、$J_k \coloneqq I^k/I^n$，需证对一切 $A_n$-模 $N$ 有 $\Tor_1^{A_n}(N, M_n) = 0$。与 (2)$\Rightarrow$(1) 相同，沿 $I^k N$ 滤链只需验证 $N$ 为 $A/I$-模，进而只需验证 $\Tor_1^{A_n}(A/I, M_n) = 0$，它等价于典范满射 $J_1 \otimes_{A_n} M_n \to I M_n$ 为单射。对 $k = n-1, n-2, \dots, 1$ 作递降归纳证明 $\alpha_k \colon J_k \otimes_{A_n} M_n \to I^k M_n$ 为单射：$k = n - 1$ 即由 (4) 给出的同构 $\gr^{n-1}_I(A) \otimes_{A/I} M_1 \xrightarrow{\sim} \gr^{n-1}_I(M)$；一般步考察交换图（顶行张量均在 $A_n$ 上，右列张量在 $A/I$ 上，且 $I^k M_n/I^{k+1}M_n \cong \gr^k_I(M)$）：
+  \[
+    \begin{tikzcd}[column sep=small]
+      & J_{k+1}\!\otimes\! M_n \ar[r] \ar[d, "\alpha_{k+1}"'] & J_k\!\otimes\! M_n \ar[r] \ar[d, "\alpha_k"] & \gr^k_I(A)\!\otimes\! M_1 \ar[r] \ar[d, "\sim"] & 0 \\
+      0 \ar[r] & I^{k+1} M_n \ar[r] & I^k M_n \ar[r] & \gr^k_I(M) \ar[r] & 0
+    \end{tikzcd}
+  \]
+  其中两行均正合。若 $\alpha_k(u) = 0$，则 $u$ 在右端像为零，故来自某 $v \in J_{k+1} \otimes_{A_n} M_n$；此时 $\alpha_{k+1}(v) = 0$，由归纳假设 $v = 0$，从而 $u = 0$。取 $k = 1$ 即得结论。末句因 $A/\fm = \kappa$ 为域，任何 $\kappa$-模自动平坦。
+\end{proof}
+
+\begin{corollary}[纤维正则元的平坦切片法则]\label{cor:ch10-flat-slicing}
+  设 $(A, \fm, \kappa) \to (B, \fn)$ 为 Noether 局部环之间的局部同态，$M$ 为有限生成 $B$-模且在 $A$ 上平坦。若 $x \in \fn$ 是纤维模 $M/\fm M$ 上的非零因子，则 $x$ 是 $M$ 上的非零因子，且 $M/xM$ 仍是平坦 $A$-模。
+\end{corollary}
+
+\begin{proof}
+  由定理~\ref{thm:ch10-local-flatness}(4)（取 $I = \fm$），对每个 $k \ge 0$ 有同构 $\fm^k M/\fm^{k+1}M \cong (\fm^k/\fm^{k+1}) \otimes_\kappa (M/\fm M)$。因 $\fm^k/\fm^{k+1}$ 是 $\kappa$-线性空间且乘以 $x$ 在 $M/\fm M$ 上单射，乘以 $x$ 在每个 $\fm^k M/\fm^{k+1}M$ 上均为单射。若 $0 \neq m \in M$ 满足 $xm = 0$，由 Krull 交定理 $\bigcap_k \fm^k M \subseteq \bigcap_k \fn^k M = 0$，存在唯一的 $k \ge 0$ 使 $m \in \fm^k M \setminus \fm^{k+1}M$，于是 $xm = 0$ 于 $\fm^k M/\fm^{k+1}M$，矛盾。故 $x$ 是 $M$ 上的非零因子。对短正合列 $0 \to M \xrightarrow{x} M \to M/xM \to 0$ 取 $\Tor_\bullet^A(\kappa, -)$ 长正合列：
+  \[
+    0 = \Tor_1^A(\kappa, M) \to \Tor_1^A(\kappa, M/xM) \to M/\fm M \xrightarrow{x} M/\fm M.
+  \]
+  右端映射单射，故 $\Tor_1^A(\kappa, M/xM) = 0$；再由定理~\ref{thm:ch10-local-flatness} 得 $M/xM$ 在 $A$ 上平坦。
+\end{proof}
+
+结合第~9.2 节命题~\ref{prop:ch9-flat-going-down}（平坦态射的 Going-down 性质），平坦局部同态 $(A, \fm) \to (B, \fn)$ 还满足\textbf{纤维维数公式} $\dim B = \dim A + \dim(B/\fm B)$（证明要点：上界对 $\dim A$ 归纳并取 $\fm$ 的参数系，下界用 Going-down 把 $A$ 的极大素理想链提升到 $B$ 中极小含 $\fm B$ 的素理想之下再与纤维链拼接）。推论~\ref{cor:ch10-flat-slicing} 则是第~13.2 节中由纤维的 Jacobi 条件推出光滑态射平坦的关键代数引理。
+
 % ============================================================================
 \section{Cohen--Macaulay 环、局部上同调与 Gorenstein 环}\label{sec:ch10-cm-gorenstein}
 % ============================================================================
@@ -485,7 +542,7 @@
 \end{proof}
 
 \begin{proof}[(2) 的证明要点]
-  取 $x_1, \dots, x_d \in \fm$ 使 $\dim M/(\mathbf x)M = 0$，则 $\sqrt{(\mathbf x) + \Ann M} = \fm$。局部上同调只依赖于 $M$ 作为 $A/\Ann M$-模的结构，故可在 $A/\Ann M$ 上用 $\mathbf x$ 的像计算，命题~\ref{prop:ch10-cech} 中长度为 $d$ 的 \v{C}ech 复形给出 $i > d$ 时的消失性。由 \v{C}ech 复形的最高次项，$H^d_\fm(M) \cong \varinjlim_s M/(x_1^s, \dots, x_d^s)M$，转移映射为乘以 $x_1\cdots x_d$。$M$ 为 Cohen--Macaulay 模时 $\mathbf x$ 是 $M$-正则序列，这些转移映射都是单射，故极限非零。一般情形证明从略：关键困难在于说明 $M/(\mathbf x)M$ 中的元素不会在极限中消失；标准做法是完备化后把 $\hat A$ 写成正则局部环 $R$ 的商，由局部对偶把 $H^d_\fm(M)$ 的 Matlis 对偶化为 $\Ext^{\dim R - d}_R(M, R)$，再由 $R$ 为 Cohen--Macaulay 环得到后者非零。
+  取 $x_1, \dots, x_d \in \fm$ 使 $\dim M/(\mathbf x)M = 0$，则 $\sqrt{(\mathbf x) + \Ann M} = \fm$。局部上同调只依赖于 $M$ 作为 $A/\Ann M$-模的结构，故可在 $A/\Ann M$ 上用 $\mathbf x$ 的像计算，命题~\ref{prop:ch10-cech} 中长度为 $d$ 的 \v{C}ech 复形给出 $i > d$ 时的消失性。由 \v{C}ech 复形的最高次项，$H^d_\fm(M) \cong \varinjlim_s M/(x_1^s, \dots, x_d^s)M$，转移映射为乘以 $x_1\cdots x_d$。$M$ 为 Cohen--Macaulay 模时 $\mathbf x$ 是 $M$-正则序列，这些转移映射都是单射，故极限非零。一般情形证明从略：关键困难在于说明 $M/(\mathbf x)M$ 中的元素不会在极限中消失；标准做法是完备化后由 Cohen 结构定理（定理~\ref{thm:ch9-cohen-structure}）把 $\hat A$ 写成完备正则局部环 $R$ 的商，由局部对偶把 $H^d_\fm(M)$ 的 Matlis 对偶化为 $\Ext^{\dim R - d}_R(M, R)$，再由 $R$ 为 Cohen--Macaulay 环得到后者非零。
 \end{proof}
 
 \begin{example}[局部上同调的计算]\label{ex:ch10-local-cohomology}
@@ -656,7 +713,7 @@ end KoszulMirror
     \item \textbf{深度的等价刻画}：对 Noether 局部环上的有限模 $M$，$\Depth M$ 等于 $\fm$ 中极大 $M$-正则序列的公共长度，等于 $\min\{i : \Ext^i_A(\kappa, M) \ne 0\}$，等于 $n - \max\{i : H_i(\mathbf x; M) \ne 0\}$（$\mathbf x$ 生成 $\fm$），也等于 $\min\{i : H^i_\fm(M) \ne 0\}$；而 $\dim M = \max\{i : H^i_\fm(M) \ne 0\}$。
     \item \textbf{同调维数}：有限模的投射维数由 Betti 数 $\dim_\kappa \Tor_i^A(\kappa, M)$ 决定，Auslander--Buchsbaum 公式 $\pd M + \Depth M = \Depth A$ 把它与深度联系起来；局部环的整体维数等于 $\pd \kappa$。
     \item \textbf{分层}：正则（$\gldim A < \infty$，等价地 $\pd \kappa < \infty$）$\Rightarrow$ 完全交 $\Rightarrow$ Gorenstein（$\operatorname{inj.dim} A < \infty$，等价地 Cohen--Macaulay 且型为 $1$）$\Rightarrow$ Cohen--Macaulay（$\Depth = \dim$，等价地局部上同调只在一个次数非零）。三大宇宙中的代表：$\Z_{(p)}$ 与 $k[x_1, \dots, x_n]$ 正则；$\Z[\sqrt5]_{(2, 1+\sqrt5)}$ 与尖点是完全交而非正则；$k[x,y]/(x,y)^2$ 是 Cohen--Macaulay 而非 Gorenstein；$k[x,y]/(x^2, xy)$ 与两张平面不是 Cohen--Macaulay；半单的 $M_n(k)$ 整体维数为 $0$。
-    \item \textbf{跨章接口}：$\Ext$、$\Tor$ 与维数移位见第~5 章，Krull 维数、高度定理与参数系见第~9 章；导出函子的一般框架见卷一·第~10 章。局部对偶与典范模在第~13.1 节化为射影概形上的 Serre 对偶。$\Sym(V)$ 与 $\bigwedge(V^*)$ 的 Koszul 复形及 Hilbert 级数恒等式 $H_{\bigwedge V^*}(-t) H_{\Sym V}(t) = 1$ 是第~17 章 Koszul 对偶的出发点。对上同调集中在偶数次的闭定向流形，例如 $H^*(\C\mathrm{P}^n; k) = k[h]/(h^{n+1})$，Poincaré 对偶表现为这个 Artin 局部环的基座一维，即 Gorenstein 性（见卷四·第~10 章）。
+    \item \textbf{跨章接口}：$\Ext$、$\Tor$ 与维数移位见第~5 章，Krull 维数、高度定理、平坦 Going-down 与 Cohen 结构定理见第~9 章；导出函子的一般框架见卷一·第~10 章。平坦性的局部判据与切片法则（定理~\ref{thm:ch10-local-flatness}、推论~\ref{cor:ch10-flat-slicing}）支撑第~13.2 节对光滑与平展态射的刻画；局部对偶与典范模在第~13.1 节化为射影概形上的 Serre 对偶。$\Sym(V)$ 与 $\bigwedge(V^*)$ 的 Koszul 复形及 Hilbert 级数恒等式 $H_{\bigwedge V^*}(-t) H_{\Sym V}(t) = 1$ 是第~17 章 Koszul 对偶的出发点。对上同调集中在偶数次的闭定向流形，例如 $H^*(\C\mathrm{P}^n; k) = k[h]/(h^{n+1})$，Poincaré 对偶表现为这个 Artin 局部环的基座一维，即 Gorenstein 性（见卷四·第~10 章）。
   \end{itemize}
 \end{masterbox}
 

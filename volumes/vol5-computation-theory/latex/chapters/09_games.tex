@@ -16,16 +16,21 @@
 \section{策略博弈、Nash 均衡、\texorpdfstring{$\cPPAD$}{PPAD} 与平滑性无悔框架}\label{sec:ch9-equilibria}
 % ----------------------------------------------------------------------------
 
-\begin{definition}[有限策略博弈、Nash 均衡与粗相关均衡]\label{def:ch9-games}\idxtarget{idx:ch9-nash-equilibrium}\idxtarget{idx:ch9-mixed-strategy}\idxtarget{idx:ch9-coarse-correlated-equilibrium}
+\begin{definition}[有限策略博弈、Nash 均衡、相关均衡与粗相关均衡]\label{def:ch9-games}\idxtarget{idx:ch9-nash-equilibrium}\idxtarget{idx:ch9-mixed-strategy}\idxtarget{idx:ch9-coarse-correlated-equilibrium}\idxtarget{idx:ch9-correlated-equilibrium}
 一个有限 $n$ 人\term{策略式博弈}由参与者集 $[n]$、有限纯策略集 $A_1,\dots,A_n$（记 $A=\prod_{i=1}^n A_i$）与收益函数 $u_i:A\to\R$（或代价函数 $c_i:A\to\R_{\ge 0}$）构成。参与者 $i$ 的\term{混合策略}是 $A_i$ 上的概率分布 $x_i\in\Delta(A_i)$，收益按乘积分布线性延拓为 $u_i(x)\coloneqq\E_{a\sim\prod_j x_j}[u_i(a)]$。
 \begin{enumerate}
   \item 称乘积分布 $x=(x_1,\dots,x_n)$ 为\term{混合 Nash 均衡}，若对一切 $i\in[n]$ 及偏离行动 $a_i'\in A_i$ 均有 $u_i(x_i,x_{-i})\ge u_i(a_i',x_{-i})$。
-  \item 称联合分布 $\sigma\in\Delta(A)$ 为\term{$\varepsilon$-粗相关均衡}（$\varepsilon$-CCE，$\varepsilon\ge 0$），若对一切 $i\in[n]$ 及固定偏离行动 $a_i'\in A_i$ 均有
+  \item 称联合分布 $\sigma\in\Delta(A)$ 为\term{相关均衡}（Aumann correlated equilibrium，CE），若由可信协调者按 $\sigma$ 抽取行动组合 $a=(a_1,\dots,a_n)$ 并仅向参与者 $i$ 私下建议 $a_i$ 时，任何参与者在看到建议 $a_i$ 后均无动机按任意条件偏离映射 $\delta_i:A_i\to A_i$ 改换行动，即对一切 $i\in[n]$ 与 $a_i,a_i'\in A_i$ 成立
+  \begin{equation}\label{eq:ch9-ce}
+    \sum_{a_{-i}\in A_{-i}} \sigma(a_i,a_{-i})\,u_i(a_i,a_{-i})
+    \ge \sum_{a_{-i}\in A_{-i}} \sigma(a_i,a_{-i})\,u_i(a_i',a_{-i}).
+  \end{equation}
+  \item 称联合分布 $\sigma\in\Delta(A)$ 为\term{$\varepsilon$-粗相关均衡}（$\varepsilon$-CCE，$\varepsilon\ge 0$），若对一切 $i\in[n]$ 及\emph{观测建议之前}的固定偏离行动 $a_i'\in A_i$ 均有
   \[
     \E_{a\sim\sigma}\bigl[u_i(a)\bigr]
     \ge \E_{a\sim\sigma}\bigl[u_i(a_i', a_{-i})\bigr] - \varepsilon.
   \]
-  当 $\varepsilon=0$ 时称为\term{粗相关均衡}（CCE）。所有混合 Nash 均衡皆为 CCE，反之不成立（联合分布可引入相关性）。
+  当 $\varepsilon=0$ 时称为\term{粗相关均衡}（CCE）。上述解概念满足严格包含链 $\mathrm{Pure\ NE}\subseteq\mathrm{Mixed\ NE}\subseteq\mathrm{CE}\subseteq\mathrm{CCE}$：与 $\cPPAD$-完全的 Nash 均衡不同，式 \eqref{eq:ch9-ce} 关于 $\sigma$ 是一组多项式规模线性不等式，故相关均衡不仅总存在且可在多项式时间内借线性规划（或无交换遗憾学习）求得。
 \end{enumerate}
 \end{definition}
 
@@ -174,6 +179,34 @@
 故 $\bar{\sigma}$ 恰为 $\varepsilon$-CCE（且结合定理~\ref{thm:ch9-poa-smooth}(1)，平滑博弈中无悔动态的时间平均社会代价自动落入最优解的 $\frac{\lambda}{1-\mu}$ 倍之内）。
 \end{proof}
 
+策略式博弈假设参与者同时一次性行动、知晓全部收益矩阵且追求静态最优化。放宽这三项假设，便自然衍生出博弈论的三大延伸分支：动态序贯博弈、不完全信息博弈与演化博弈动力学。
+
+\begin{definition}[扩展式博弈（SPE）、贝叶斯博弈与演化稳定策略]\label{def:ch9-extended-games}\idxtarget{idx:ch9-subgame-perfect-equilibrium}
+\begin{enumerate}
+  \item \textbf{扩展式博弈与子博弈精炼均衡（SPE）}：用博弈树刻画多阶段序贯决策，并将不可区分的决策节点归为同一\term{信息集}（information set）。称策略组合为\term{子博弈精炼均衡}（subgame perfect equilibrium，SPE），若它在博弈树的\emph{每一个子博弈}上诱导的策略组合均构成 Nash 均衡，从而剔除了依赖“不可置信威胁”的病态 Nash 均衡。对有限完全信息扩展式博弈，自叶向根的\term{逆向归纳法}（backward induction）总能构造出纯策略 SPE（Zermelo--Kuhn 定理）。
+  \item \textbf{贝叶斯博弈（Harsanyi 框架）}：当参与者拥有私有信息时，为每位参与者 $i$ 赋予\term{类型空间} $\Theta_i$ 及公共先验分布 $F\in\Delta(\prod_j\Theta_j)$，策略为从类型到行动的映射 $s_i:\Theta_i\to\Delta(A_i)$。称 $s=(s_1,\dots,s_n)$ 为\term{贝叶斯--Nash 均衡}（Bayes--Nash equilibrium，BNE），若对每个 $i$ 与每种类型 $\theta_i\in\Theta_i$，$s_i(\theta_i)$ 均最大化关于条件后验分布 $F(\theta_{-i}\mid\theta_i)$ 的条件期望收益 $\E_{\theta_{-i}\mid\theta_i}[u_i(s_i(\theta_i),s_{-i}(\theta_{-i});\theta_i,\theta_{-i})]$。
+  \item \textbf{演化稳定策略（ESS）与复制者动力学}：考虑由对称收益矩阵 $A\in\R^{m\times m}$ 刻画的大群体随机配对博弈，群体策略占比为 $x\in\Delta(m)$。称 $x^*\in\Delta(m)$ 为\term{演化稳定策略}（evolutionarily stable strategy，ESS），若：(i) $x^*$ 为对称 Nash 均衡，即对一切 $y\in\Delta(m)$ 有 $(x^*)^\top A x^* \ge y^\top A x^*$；(ii) 对一切使上式取等的突变策略 $y\neq x^*$，严格成立 $(x^*)^\top A y > y^\top A y$（保证小比例 $\varepsilon$ 的突变体入侵 $(1-\varepsilon)x^*+\varepsilon y$ 时，原住民适应度严格高于突变体）。连续时间群体占比演化遵循\term{复制者动力学}（replicator dynamics）：
+  \begin{equation}\label{eq:ch9-replicator}
+    \dot{x}_i = x_i\bigl((Ax)_i - x^\top A x\bigr), \qquad i=1,\dots,m.
+  \end{equation}
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[内点 ESS 在复制者动力学下的全局渐近稳定性]\label{prop:ch9-ess-replicator}\idxtarget{idx:ch9-evolutionarily-stable-strategy}
+在复制者动力学 \eqref{eq:ch9-replicator} 下，单纯形 $\Delta(m)$ 及其内部 $\mathrm{int}(\Delta(m))$ 均为正向不变集，每个对称 Nash 均衡皆为不动点；进一步，若 $x^*\in\mathrm{int}(\Delta(m))$ 是一个内点演化稳定策略，则从任意内部初值 $x(0)\in\mathrm{int}(\Delta(m))$ 出发的轨迹均收敛至 $x^*$。
+\end{proposition}
+
+\begin{proof}
+求和 $\sum_i\dot{x}_i = x^\top Ax - (\sum_i x_i)x^\top Ax = 0$ 且 $x_i=0\Rightarrow\dot{x}_i=0$，故 $\Delta(m)$ 与 $\mathrm{int}(\Delta(m))$ 保持不变。设 $x^*\in\mathrm{int}(\Delta(m))$ 为内点 ESS：由对称 Nash 均衡无差异条件，所有纯策略对 $x^*$ 收益相同，故对任意 $x\in\Delta(m)$ 均有 $x^\top A x^*=(x^*)^\top A x^*$；代入 ESS 条件 (ii) 立得对一切 $x\neq x^*$ 严格成立 $(x^*)^\top A x > x^\top A x$。在 $\mathrm{int}(\Delta(m))$ 上取相对熵（KL 散度）作为 Lyapunov 函数 $V(x)\coloneqq\sum_{i=1}^m x_i^*\ln(x_i^*/x_i)\ge 0$（仅在 $x=x^*$ 处取零），沿 \eqref{eq:ch9-replicator} 求时间导数：
+\[
+  \frac{\dd}{\dd t} V\bigl(x(t)\bigr)
+  = -\sum_{i=1}^{m} x_i^*\,\frac{\dot{x}_i}{x_i}
+  = -\sum_{i=1}^{m} x_i^*\bigl((Ax)_i - x^\top Ax\bigr)
+  = -\bigl((x^*)^\top A x - x^\top A x\bigr) < 0
+\]
+对全部 $x\in\mathrm{int}(\Delta(m))\setminus\{x^*\}$ 严格成立。由 Lyapunov 稳定性定理，$x^*$ 在 $\mathrm{int}(\Delta(m))$ 上全局渐近稳定。
+\end{proof}
+
 % ----------------------------------------------------------------------------
 \section{机制设计：DSIC、VCG 机制、Myerson 最优拍卖与稳定匹配}\label{sec:ch9-mechanism}
 % ----------------------------------------------------------------------------
@@ -295,6 +328,63 @@ VCG 机制最大化社会总福利，却未必最大化卖方收益（例如仅 
 \textbf{提议方最优性}：称 $w$ 是 $m$ 的\term{有效伴侣}，若存在至少一个稳定匹配将 $(m,w)$ 配对。反设算法中曾有提议者被其有效伴侣拒绝，取\emph{首次}发生此类拒绝的时刻：$w$ 为暂留 $m'$ 而拒绝了其有效伴侣 $m$（即 $w$ 偏好 $m'$ 胜过 $m$）。设 $\mu^*$ 为包含 $(m,w)$ 的某个稳定匹配，记 $w'=\mu^*(m')$。因 $w'$ 是 $m'$ 的有效伴侣且此前尚无任何有效伴侣拒绝发生，故 $m'$ 必未曾被 $w'$ 拒绝，这意味着 $m'$ 先向 $w$ 提议，即 $m'$ 偏好 $w$ 胜过 $w'=\mu^*(m')$。于是 $(m',w)$ 构成 $\mu^*$ 的阻塞对，矛盾。故算法中无人被有效伴侣拒绝，每位 $m\in M$ 均获得其最优有效伴侣（相应地，每位接收方得到最差有效伴侣）。
 \end{proof}
 
+VCG 与 Myerson 机制高度依赖准线性货币转移；一旦取消货币转移，一般无限制偏好域上的防策略社会选择将面临与第~5 章 Arrow 定理相呼应的不可能性壁垒。与此同时，在资源切分与结盟合作场景下，拓扑组合与线性规划对偶分别提供了强有力的公平分配与收益分摊机制。
+
+\begin{theorem}[Gibbard--Satterthwaite 定理与无嫉妒切蛋糕定理]\label{thm:ch9-gs-fair-division}\idxtarget{idx:ch9-gibbard-satterthwaite}
+\begin{enumerate}
+  \item \textbf{Gibbard--Satterthwaite 不可能性定理}：设候选结果集满足 $|\Omega|\ge 3$，确定性社会选择函数 $f:\mathcal{L}(\Omega)^n\to\Omega$ 将 $n$ 名参与者的严格全序偏好组合映至单一获胜结果，满足满射性（$\Omega$ 中每个结果均可被选出）与\term{防策略性}（strategy-proof，即诚实申报真实偏好对所有参与者为弱占优策略）。则 $f$ 必为\term{独裁函数}：存在固定参与者 $k\in[n]$，使得 $f$ 恒输出 $k$ 最偏好的结果。
+  \item \textbf{无嫉妒公平切蛋糕定理（Stromquist--Su）}：将连续区间蛋糕 $[0,1]$ 经 $n-1$ 刀切为 $n$ 块相连切片，设 $n$ 名参与者的偏好满足连续性与\term{饥饿性}（永远严格偏好任意非空切片胜过零长空切片）。则必存在一种切分与分配，使得每位参与者均认为自己分得的切片不劣于其他任何一块（\term{无嫉妒分配}，envy-free division）。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 可借由将防策略选择函数提升为满足全体一致与 IIA 的社会排序函数，直接归约至第~5 章定理~\ref{thm:ch5-arrow} 的 Arrow 不可能定理（反之亦释明了为何 VCG 机制需要货币支付、而 Gale--Shapley 仅在受限配对偏好下维持提议方单边防策略性）。
+
+(2) 以 $n=3$ 为例演示引理~\ref{lem:ch9-sperner}（Sperner 引理）的拓扑构造（一般 $n$ 维完全平行）。将切分长度组合 $(x_1,x_2,x_3)\in\Delta^2\coloneqq\{x\in\R_{\ge 0}^3 : x_1+x_2+x_3=1\}$ 对应标准二维单纯形：将 $\Delta^2$ 作任意细的对称三角剖分（如 Kuhn / 重心细化剖分），使得每个小三角形的三个顶点恰可分别指派给 $3$ 名互异参与者 $\{1,2,3\}$（称为\term{所有者标记}）。对剖分中的每个顶点 $v=(x_1,x_2,x_3)$，询问其所有者在该切分下最偏好的某块非空切片编号 $c(v)\in\{1,2,3\}$。由饥饿性，落在边 $x_j=0$ 上的顶点第 $j$ 块长度为 $0$，绝不会染颜色 $j$；这恰好满足标准的 Sperner 着色条件（大三角形顶点 $e_j$ 必染 $j$，且对边 $x_j=0$ 上仅出现其余两顶点之色）。直接应用引理~\ref{lem:ch9-sperner}，存在至少一个全色小三角形 $T_m$，其三个顶点分别由参与者 $1,2,3$ 持有，且分别最偏好互异的三块切片 $\{1,2,3\}$。令剖分网格直径 $\delta_m\to 0$，由单纯形 $\Delta^2$ 的紧致性，取收敛子列得极限切分点 $x^*\in\Delta^2$（同时子列中各参与者与所选切片编号的对应关系保持恒定）；由偏好连续性，在 $x^*$ 处每位参与者对所分配的切片均不劣于其余切片，即得无嫉妒切蛋糕方案。
+\end{proof}
+
+若参与者不仅竞争，还能组成联盟共同创造收益，便进入\term{合作博弈论}（cooperative game theory）的范畴，其两大基石是刻画联盟稳定性的“核”与刻画公平边际贡献的“Shapley 值”。
+
+\begin{definition}[可转移效用合作博弈、核与平衡族]\label{def:ch9-coop-game}
+一个 $n$ 人\term{可转移效用（TU）合作博弈}由参与者集 $N=[n]$ 与\term{特征函数} $v:2^N\to\R$（满足 $v(\emptyset)=0$）构成，$v(S)$ 表示联盟 $S$ 合作可得总收益。
+\begin{enumerate}
+  \item 收益分配向量 $x\in\R^N$ 的全体稳定解构成博弈的\term{核}（core）：
+  \begin{equation}\label{eq:ch9-core}
+    \mathrm{Core}(N,v) \coloneqq \bigl\{x\in\R^N : x(N)=v(N),\ \forall S\subseteq N,\ x(S)\ge v(S)\bigr\},
+  \end{equation}
+  其中 $x(S)\coloneqq\sum_{i\in S} x_i$（约束 $x(S)\ge v(S)$ 保证任何子联盟均无动机脱离大联盟单干）。
+  \item 称非负权函数 $\delta:2^N\setminus\{\emptyset\}\to\R_{\ge 0}$ 为\term{平衡权系统}，若对每个参与者 $i\in N$ 均满足 $\sum_{S\ni i}\delta_S = 1$。
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Bondareva--Shapley 核非空定理与 Shapley 值公理唯一性]\label{thm:ch9-core-shapley}\idxtarget{idx:ch9-core-shapley}
+\begin{enumerate}
+  \item \textbf{Bondareva--Shapley 定理}：$\mathrm{Core}(N,v)\neq\emptyset$，当且仅当对一切平衡权系统 $\delta$ 均成立平衡不等式
+  \[
+    \sum_{\emptyset\neq S\subseteq N} \delta_S\,v(S) \le v(N).
+  \]
+  \item \textbf{Shapley 值公理唯一性定理}：在全体 $n$ 人 TU 博弈空间上，存在唯一满足\term{效率性}（$\sum_{i=1}^n \phi_i(v)=v(N)$）、\term{对称性}（等价参与者获同值）、\term{哑元性}（若 $\forall S,\,v(S\cup\{i\})=v(S)$ 则 $\phi_i(v)=0$）与\term{可加性}（$\phi(v+w)=\phi(v)+\phi(w)$）的值映射 $\phi$，称为 \term{Shapley 值}（Shapley value），其显式公式为随机入盟次序下的平均边际贡献：
+  \begin{equation}\label{eq:ch9-shapley}
+    \phi_i(v)
+    = \sum_{S\subseteq N\setminus\{i\}}
+      \frac{|S|!\,(n-|S|-1)!}{n!}\bigl(v(S\cup\{i\}) - v(S)\bigr).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 考察线性规划 $\text{(P)}\ \min_{x\in\R^N} x(N)$，约束条件为 $x(S)\ge v(S)$（$\forall \emptyset\neq S\subseteq N$）。显然 (P) 可行且目标值有下界（$\ge v(N)$），且 $\mathrm{Core}(N,v)\neq\emptyset$ 当且仅当 (P) 的最优值恰好等于 $v(N)$（因满足 $x(S)\ge v(S)$ 且 $x(N)\le v(N)$ 即迫使 $x(N)=v(N)$）。写出 (P) 的线性规划对偶（卷六·第~11 章）：
+\[
+  \text{(D)}\quad \max_{\delta\ge 0} \sum_{\emptyset\neq S\subseteq N} \delta_S v(S)
+  \quad\text{s.t.}\quad
+  \sum_{S\ni i} \delta_S = 1\quad (\forall i\in N).
+\]
+(D) 的可行域恰为全体平衡权系统；由 LP 强对偶性，$\min\text{(P)}\le v(N)\iff \max\text{(D)}\le v(N)$，定理获证。
+
+(2) \textbf{存在性}：易直接验证公式 \eqref{eq:ch9-shapley} 满足对称性、哑元性与可加性；由于随机排列 $\pi\in S_n$ 中依次入盟的边际贡献之望远镜和恒等于 $v(N)-v(\emptyset)=v(N)$，取期望立得效率性。
+\textbf{唯一性}：对每个非空子集 $T\subseteq N$ 定义\term{一致博弈} $u_T(S)\coloneqq\mathbf{1}_{T\subseteq S}$。由第~1 章布尔格 $B_n$ 的 M\"obius 反演，任意特征函数 $v$ 均可唯一展开为 $v=\sum_{\emptyset\neq T\subseteq N} c_T u_T$（其中 $c_T=\sum_{R\subseteq T}(-1)^{|T\setminus R|}v(R)$）。对单项博弈 $c_T u_T$：任意 $i\notin T$ 皆为哑元故 $\phi_i(c_T u_T)=0$；所有 $i\in T$ 彼此对称，结合效率性唯一迫使 $\phi_i(c_T u_T)=c_T/|T|$。再由可加性即唯一确定全体博弈上的 $\phi_i(v)=\sum_{T\ni i}\frac{c_T}{|T|}$。
+\end{proof}
+
 % ----------------------------------------------------------------------------
 \section{分布式共识：FLP 异步不可能性与 BFT \texorpdfstring{$n\ge 3f+1$}{n >= 3f+1} 下界}\label{sec:ch9-consensus}
 % ----------------------------------------------------------------------------
@@ -361,6 +451,57 @@ VCG 机制最大化社会总福利，却未必最大化卖方收益（例如仅 
 \begin{example}[四节点容错 $f=1$ 与三节点裂脑的鲜明对比]\label{ex:ch9-bft-4node}
 设 $f=1$（允许 $1$ 个节点任意作恶）。当 $n=3$（节点 $\{A,B,C\}$）时，每个法定人数至多取 $q=2$（否则 $1$ 节点离线即停摆）；若恶意节点 $C$ 同时向 $A$ 签名确认值 $0$、向 $B$ 签名确认值 $1$，并阻断 $A,B$ 间通信，则 $\{A,C\}$ 与 $\{B,C\}$ 各自形成合法 $2$-证书，交集仅含恶意节点 $C$，系统发生不可逆裂脑。一旦扩充至 $n=4$（$3f+1=4$）并取 $q=3$（$2f+1=3$）：任意 $1$ 节点停机时其余 $3$ 个诚实节点仍可出块；任意两个 $3$-证书的交集至少含 $3+3-4=2$ 个节点，其中至少 $1$ 个必为诚实节点，同轮内不可能同时签出两个矛盾证书。
 \end{example}
+
+\subsection*{差分隐私：抗推断的定量隐私边界}
+
+分布式多方数据发布与聚合不仅面临节点故障，还面临对手通过聚合查询反推单条个体记录的隐私威胁。\term{差分隐私}（differential privacy，DP）以严谨的概率不可区分性定义，为统计查询的隐私保护与精度极限建立了精确的数学框架。
+
+\begin{definition}[$(\varepsilon,\delta)$-差分隐私与全局敏感度]\label{def:ch9-dp}\idxtarget{idx:ch9-differential-privacy}
+设数据库空间为 $\mathcal{X}^n$，称两个数据库 $D,D'\in\mathcal{X}^n$ \term{相邻}（记作 $D\sim D'$），若它们至多在一条个体记录上不同（Hamming 距离 $\le 1$）。
+\begin{enumerate}
+  \item 给定隐私预算 $\varepsilon\ge 0$ 与失效率 $\delta\in[0,1)$，称随机化算法 $\mathcal{M}:\mathcal{X}^n\to\mathcal{R}$ 满足\term{$(\varepsilon,\delta)$-差分隐私}，若对任意相邻数据库 $D\sim D'$ 及任意可测输出事件 $S\subseteq\mathcal{R}$ 均成立
+  \begin{equation}\label{eq:ch9-dp}
+    \Prob\bigl[\mathcal{M}(D)\in S\bigr]
+    \le e^\varepsilon\,\Prob\bigl[\mathcal{M}(D')\in S\bigr] + \delta.
+  \end{equation}
+  当 $\delta=0$ 时称为\term{纯 $\varepsilon$-差分隐私}。
+  \item 对确定性查询函数 $f:\mathcal{X}^n\to\R^d$，定义其\term{$\ell_p$-全局敏感度}（$p\in\{1,2\}$）为 $\Delta_p f \coloneqq \max_{D\sim D'}\|f(D)-f(D')\|_p$。
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Laplace 与高斯机制、后处理不变性与组合定理]\label{thm:ch9-dp-mechanisms}
+\begin{enumerate}
+  \item \textbf{Laplace 机制（纯 $\varepsilon$-DP）}：对查询 $f:\mathcal{X}^n\to\R^d$，输出 $\mathcal{M}_{\mathrm{Lap}}(D)\coloneqq f(D)+(\eta_1,\dots,\eta_d)$，其中 $\eta_j\stackrel{\mathrm{i.i.d.}}{\sim}\mathrm{Lap}(b)$（密度 $\frac{1}{2b}e^{-|z|/b}$）且尺度 $b\coloneqq \Delta_1 f/\varepsilon$。则 $\mathcal{M}_{\mathrm{Lap}}$ 满足 $(\varepsilon,0)$-差分隐私。
+  \item \textbf{高斯机制（近似 $(\varepsilon,\delta)$-DP）}：对 $\varepsilon,\delta\in(0,1)$，输出 $\mathcal{M}_{\mathrm{G}}(D)\coloneqq f(D)+\mathcal{N}(0,\sigma^2 I_d)$，其中 $\sigma\ge \frac{\Delta_2 f}{\varepsilon}\sqrt{2\ln(1.25/\delta)}$，则 $\mathcal{M}_{\mathrm{G}}$ 满足 $(\varepsilon,\delta)$-差分隐私（高维下 $\Delta_2 f$ 较 $\Delta_1 f$ 可节省 $\sqrt{d}$ 因子）。
+  \item \textbf{后处理不变性}：若 $\mathcal{M}$ 满足 $(\varepsilon,\delta)$-DP，则对任意不依赖原始数据的（可随机化）后处理映射 $g$，复合算法 $g\circ\mathcal{M}$ 依然满足 $(\varepsilon,\delta)$-DP。
+  \item \textbf{基础组合与高级组合}：自适应顺序执行 $k$ 个满足 $(\varepsilon_j,\delta_j)$-DP 的机制，其整体输出满足 $(\sum_{j=1}^k\varepsilon_j,\ \sum_{j=1}^k\delta_j)$-DP（基础组合）。进一步，若全部 $k$ 个机制均为 $(\varepsilon,\delta)$-DP，则对任意额外容差 $\delta'\in(0,1)$，联合机制满足 $(\varepsilon_{\mathrm{tot}},\ k\delta+\delta')$-DP，其中
+  \begin{equation}\label{eq:ch9-adv-comp}
+    \varepsilon_{\mathrm{tot}}
+    = \varepsilon\sqrt{2k\ln(1/\delta')} + k\varepsilon(e^\varepsilon - 1)
+    = O\!\bigl(\varepsilon\sqrt{k\ln(1/\delta')}\bigr) \quad (\varepsilon\ll 1/\sqrt{k}).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+仅证 (1)、(3) 及 (2)、(4) 的核心步骤。(1) 对任意相邻 $D\sim D'$ 与任意 $z\in\R^d$，由三角不等式 $\|z-f(D')\|_1-\|z-f(D)\|_1\le \|f(D)-f(D')\|_1\le\Delta_1 f$，密度比满足
+\[
+  \frac{p_{\mathcal{M}_{\mathrm{Lap}}(D)}(z)}{p_{\mathcal{M}_{\mathrm{Lap}}(D')}(z)}
+  = \exp\!\left(\frac{\|z-f(D')\|_1 - \|z-f(D)\|_1}{b}\right)
+  \le \exp\!\left(\frac{\Delta_1 f}{b}\right) = e^\varepsilon,
+\]
+在任意可测集 $S$ 上积分立得 \eqref{eq:ch9-dp}（$\delta=0$）。
+
+(2) 对高斯机制，沿向量 $v=f(D)-f(D')$ 旋转坐标系，隐私损失随机变量 $L(z)\coloneqq\ln\frac{p_D(z)}{p_{D'}(z)}$ 服从 $\mathcal{N}(\frac{\|v\|_2^2}{2\sigma^2},\frac{\|v\|_2^2}{\sigma^2})$，利用标准高斯尾界保证 $\Prob[L>\varepsilon]\le\delta$ 即可。
+
+(3) 对确定性 $g$，直接对原像 $g^{-1}(S)$ 应用 \eqref{eq:ch9-dp}；随机化 $g$ 视为确定性映射的凸组合，线性叠加不等式即得。
+
+(4) 记第 $j$ 步的隐私损失 $L_j\coloneqq\ln\frac{\Prob[\mathcal{M}_j(D)=y_j\mid y_{<j}]}{\Prob[\mathcal{M}_j(D')=y_j\mid y_{<j}]}$：在纯 $\varepsilon$-DP 情形下 $|L_j|\le\varepsilon$ 且由 KL 散度非负与对称性有 $\E[L_j\mid y_{<j}]\le \varepsilon(e^\varepsilon-1)$；于是 $\sum_{j=1}^k(L_j-\E[L_j\mid y_{<j}])$ 构成条件取值区间长度不超过 $2\varepsilon$ 的鞅差之和，应用 Azuma--Hoeffding 集中不等式（卷六·第~15 章）立得 \eqref{eq:ch9-adv-comp}（一般 $\delta>0$ 情形借最大耦合剥离概率 $k\delta$ 的失败事件）。
+\end{proof}
+
+\begin{remark}[R\'enyi 差分隐私（RDP）与重构下界直觉]\label{rem:ch9-rdp-reconstruction}
+在迭代优化与随机梯度下降（如 DP-SGD）中追踪数千轮高斯机制的累积隐私损失时，直接使用 \eqref{eq:ch9-adv-comp} 仍有常数松弛。引入阶为 $\alpha>1$ 的 R\'enyi 散度 $D_\alpha(P\|Q)\coloneqq\frac{1}{\alpha-1}\ln\E_{y\sim Q}[(P(y)/Q(y))^\alpha]$，称机制满足 \term{$(\alpha,\gamma)$-R\'enyi 差分隐私（RDP）}，若一切 $D\sim D'$ 均有 $D_\alpha(\mathcal{M}(D)\|\mathcal{M}(D'))\le\gamma$。RDP 在自适应组合下严格线性可加（$\gamma_{\mathrm{tot}}=\sum_j\gamma_j$），高斯机制具有简洁解析值 $\gamma=\frac{\alpha(\Delta_2 f)^2}{2\sigma^2}$，且任何 $(\alpha,\gamma)$-RDP 机制自动满足 $\bigl(\gamma+\frac{\ln(1/\delta)}{\alpha-1},\,\delta\bigr)$-DP。另一方面，高级组合中噪声随查询数呈 $\Omega(\sqrt{k})$ 增长并非技术瓶颈，而是信息论本质下界：依据 \term{Dinur--Nissim 数据库重构定理}，若对 $n$ 位私有数据库 $D\in\{0,1\}^n$ 以严格小于 $o(\sqrt{n})$ 的误差回答 $\Omega(n)$ 个随机子集和查询，攻击者仅需解一个线性规划即可高概率重构出 $1-o(1)$ 比例的原始私有比特——噪声的 $\Theta(\sqrt{n})$ 门槛构成了统计效用与个体隐私之间不可逾越的物理界线。
+\end{remark}
 
 \begin{pitfall}[均衡概念与分布式安全性的两类经典混淆]
 \begin{enumerate}

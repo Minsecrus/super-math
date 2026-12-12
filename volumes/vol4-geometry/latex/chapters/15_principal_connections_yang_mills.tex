@@ -160,6 +160,12 @@
 设 $(M,g)$ 为定向 $n$ 维黎曼流形，$P = F_{\SO}(M)\to M$ 为其定向标准正交标架丛（主 $\SO(n)$-丛）。切丛正是伴随向量丛 $TM \cong F_{\SO}(M)\times_{\SO(n)}\R^n$。任取局部定向标准正交标架 $e = (e_1,\dots,e_n)\colon U\to F_{\SO}(M)$，Levi-Civita 联络（见第~4.2 节）满足 $\nabla e_j = \sum_{i=1}^n \omega^i{}_j e_i$，其中矩阵 $A_e = (\omega^i{}_j)$ 由度量相容性满足 $\omega^i{}_j + \omega^j{}_i = 0$，即 $A_e\in\Omega^1(U;\fso(n))$。标架变换 $e' = e\cdot h$（$h\colon U\to\SO(n)$）下满足 $A_{e'} = h^{-1}A_e h + h^{-1}\dd h$，故由命题~\ref{prop:ch15-local-gauge-potential} 确定了 $F_{\SO}(M)$ 上的典范主联络 $\omega_{\mathrm{LC}}$，其诱导到 $TM$ 及一切张量丛上的协变导数恰为第~4 章的 Levi-Civita 联络。
 \end{example}
 
+\begin{remark}[$G$-结构、内蕴挠率与 Cartan 联络]\label{rem:ch15-cartan-g-structure}
+若将流形 $M^n$ 的线性标架丛 $\mathrm{Fr}(TM)$ 约化为闭子群 $G\le\GL_n(\R)$ 的主子丛 $P_G\subset\mathrm{Fr}(TM)$（参见第~14.2 节表~\ref{tab:ch14-reduction-dict}），称 $P_G$ 为 $M$ 上的一个 \term{$G$-结构}（$G$-structure）。每个 $G$-结构自带典范\term{焊接 $1$-形式}（soldering $1$-form）$\theta\in\Omega^1_{\mathrm{bas}}(P_G;\R^n)$（定义为 $\theta_p(v)\coloneqq p^{-1}(\dd\pi_p(v))$）；对 $P_G$ 上任一主联络 $\omega$，其\term{挠率 $2$-形式} $\Theta \coloneqq \dd\theta + \omega\wedge\theta$ 模去改变联络 $\omega$ 所能消去的分量后所得的商类称为\term{内蕴挠率}（intrinsic torsion），它恰好度量 $P_G$ 能否容许无挠 $G$-联络（例如 $G=\Orth(n)$ 时内蕴挠率恒为零，对应 Levi-Civita 联络；$G=\U(m)$ 时内蕴挠率为零当且仅当殆 Hermite 流形为第~18 章的 K\"ahler 流形）。
+
+进一步，若将 Ehresmann 联络与焊接形式合二为一，以一般 Klein 齐性空间 $G/H$（$\dim(G/H)=\dim M$）为局部模型，便得到 \term{Cartan 联络}（Cartan connection）：它是主 $H$-丛 $P\to M$ 上的 $\fg$-值 $1$-形式 $\varpi\in\Omega^1(P;\fg)$，满足 $\varpi(X^\#)=X$（$\forall X\in\fh$）、$R_h^*\varpi = \Ad_{h^{-1}}\varpi$（$\forall h\in H$），以及\term{绝对平行化条件}——在每点 $p\in P$，映射 $\varpi_p\colon T_p P\xrightarrow{\sim}\fg$ 为线性同构。其 \term{Cartan 曲率} $\Omega \coloneqq \dd\varpi + \frac{1}{2}[\varpi\wedge\varpi]$ 恒为零当且仅当 $(P,\varpi)$ 局部同构于平坦齐性模型 $(G\to G/H, \theta_L)$，由此将黎曼几何（$E(n)/\Orth(n)$）、共形几何（$\SO^+(n+1,1)/P$）与射影几何（$\PGL_{n+1}(\R)/P$）纳入统一的主丛微分几何框架。
+\end{remark}
+
 \section{曲率 2-形式、结构方程与 Bianchi 恒等式}\label{sec:ch15-curvature}
 
 对 $\fg$-值形式 $\alpha\in\Omega^p(P;\fg)$ 与 $\beta\in\Omega^q(P;\fg)$，定义分次李括号 $[\alpha\wedge\beta]\in\Omega^{p+q}(P;\fg)$，在可分解元素上由
@@ -418,6 +424,47 @@
 \]
 故拓扑荷 $k = +1$。当 $|x|\to\infty$ 时，$A(x) \sim \frac{x}{|x|}\dd\bigl(\frac{\bar x}{|x|}\bigr) = g^{-1}\dd g$，其中 $g(x) = \bar x/|x|\colon S^3\to \SU(2)$ 为度数为 $-1$ 的映射；因此借由粘合函数 $g$，该联络光滑延拓到 $S^4 = \R^4\cup\{\infty\}$ 上的非平凡四元数 Hopf $\SU(2)$-丛。若以 $\bar x\,\dd x$ 取代 $x\,\dd\bar x$，则得反自对偶瞬子 $*F = -F$，其 $k=-1$（$c_2 = +1$），改变瞬子中心 $x_0\in\R^4$ 与尺度 $\lambda>0$ 构成 5 维开球模空间——这正是第~13.3 节 Donaldson 四维光滑不变量理论的原型。
 \end{example}
+
+在复几何与代数几何中，四维反自对偶瞬子方程具有深刻的高维推广与二维约化，分别通向 \term{Hermite--Einstein 联络}与 \term{Higgs 丛}理论。设 $(M^{2m},\omega)$ 为复 $m$ 维紧致 K\"ahler 流形（详见第~18 章），$E\to M$ 为秩 $r$ 全纯向量丛。定义 $E$ 的 \term{$\omega$-度数}与\term{斜率}（slope）为
+\[
+  \deg_\omega(E) \coloneqq \int_M c_1(E)\wedge\omega^{m-1},
+  \qquad
+  \mu(E) \coloneqq \frac{\deg_\omega(E)}{\rank E}.
+\]
+称 $E$ 为\term{$\omega$-斜率稳定}（slope-stable），若对 $E$ 的任意非零真凝聚子层 $\mathcal{F}\subset E$（$0<\rank\mathcal{F}<\rank E$）皆满足 $\mu(\mathcal{F}) < \mu(E)$；称 $E$ 为\term{多稳定}（polystable），若它是若干具有相同斜率的稳定全纯向量丛之直和。另一方面，对 $E$ 上任意 Hermite 纤维度规 $h$，存在唯一与全纯结构（$\dd_A^{0,1}=\dbar_E$）及度规 $h$ 同时相容的 \term{Chern 联络} $A_h$，其曲率 $F_{A_h}\in\Omega^{1,1}(M;\End E)$。若 $h$ 满足一阶非线性椭圆方程（\term{Hermite--Einstein} 或 \term{Hermite Yang--Mills 方程}）
+\begin{equation}\label{eq:ch15-hermite-einstein}
+  i\Lambda_\omega F_{A_h} = \lambda\,\id_E,
+  \qquad \lambda = \frac{2\pi}{(m-1)!\,\Vol(M)}\,\mu(E),
+\end{equation}
+其中 $\Lambda_\omega$ 为第~18.2 节的 K\"ahler 对偶 Lefschetz 缩并算子，则称 $h$ 为 $E$ 上的\term{Hermite--Einstein 度规}。特别地，在 K\"ahler 曲面（$m=2$）上，当 $c_1(E)=0$ 时 $\lambda=0$，方程 $F_A^{0,2}=0$ 与 $\Lambda_\omega F_A=0$ 合并起来恰好等价于 $F_A$ 为本原 $(1,1)$-形式——由第~18.2 节 Hodge 星算子作用可知这正是反自对偶瞬子方程 $F_A^+ = 0$。
+
+\begin{theorem}[Donaldson--Uhlenbeck--Yau（Hitchin--Kobayashi）对应]\label{thm:ch15-duy}\idxtarget{idx:ch15-duy-correspondence}
+设 $(M^{2m},\omega)$ 为紧致 K\"ahler 流形，$E\to M$ 为全纯向量丛。则 $E$ 容许 Hermite--Einstein 度规，当且仅当 $E$ 是 $\omega$-斜率多稳定的；进一步，当 $E$ 稳定时该度规在正实常数倍意义下唯一。
+\end{theorem}
+
+当 $m=1$（紧 Riemann 曲面 $\Sigma_g$）且 $\deg(E)=0$ 时，$\lambda=0$ 迫使 $F_{A_h}=0$，定理~\ref{thm:ch15-duy} 退化为经典的\term{Narasimhan--Seshadri 定理}：零度稳定全纯向量丛与基本群不可约酉表示 $\pi_1(\Sigma_g)\to\U(r)$（平坦酉联络）一一对应。若把四维反自对偶方程沿两个平移不变方向作维数约化至二维 Riemann 曲面 $\Sigma_g$（$g\ge 2$），余下两个规范势分量合并为全纯辅助场，便得 Hitchin 的自对偶方程与 Higgs 丛理论：
+
+\begin{definition}[Higgs 丛与 Hitchin 自对偶方程]\label{def:ch15-higgs-bundle}\idxtarget{idx:ch15-higgs-bundle}
+设 $\Sigma_g$ 为亏格 $g\ge 2$ 的紧 Riemann 曲面，$K_{\Sigma_g} = \Lambda^{1,0}T^*\Sigma_g$ 为其典范全纯线丛。
+\begin{enumerate}
+  \item 一个\term{Higgs 丛}（Higgs bundle）是二元组 $(E,\Phi)$，其中 $E\to\Sigma_g$ 为全纯向量丛，$\Phi\in H^0(\Sigma_g,\End(E)\otimes K_{\Sigma_g})$ 为全纯 $\End(E)$-值 $(1,0)$-形式（称为 \term{Higgs 场}；在一般复 $m$ 维 K\"ahler 流形上还须满足可积条件 $\Phi\wedge\Phi=0$）。若对一切保持 $\Phi$ 不变（$\Phi(F)\subseteq F\otimes K_{\Sigma_g}$）的非零真全纯子丛 $F\subset E$ 皆有 $\mu(F)<\mu(E)$，则称 $(E,\Phi)$ 稳定。
+  \item 在 $E$ 上配备 Hermite 度规 $h$（记 Chern 联络为 $A$，$\Phi$ 的 Hermite 共轭为 $\Phi^{*_h}\in\Omega^{0,1}(\Sigma_g;\End E)$），如下耦合非线性方程组称为 \term{Hitchin 自对偶方程}：
+  \begin{equation}\label{eq:ch15-hitchin-eq}
+    F_A + \bigl[\Phi, \Phi^{*_h}\bigr] = 0, \qquad \dbar_A \Phi = 0.
+  \end{equation}
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Hitchin--Simpson 非阿贝尔 Hodge 对应]\label{thm:ch15-nonabelian-hodge}
+在紧 Riemann 曲面 $\Sigma_g$（$g\ge 2$）上（以及一般紧致 K\"ahler 流形上满足 $c_1(E)=c_2(E)=0$ 的情形），以下三类对象的等价类之间存在典范一一对应（模空间的实解析微分同胚）：
+\begin{enumerate}
+  \item 零度多稳定 Higgs 丛 $(E,\Phi)$；
+  \item Hitchin 方程~\eqref{eq:ch15-hitchin-eq} 的解 $(A,\Phi)$ 模去酉规范变换；
+  \item $E$ 上的完全可约平坦 $\GL_r(\C)$-联络 $\nabla \coloneqq \dd_A + \Phi + \Phi^{*_h}$（等价于基本群的半单复表示 $\rho\colon\pi_1(\Sigma_g)\to\GL_r(\C)$）。
+\end{enumerate}
+\end{theorem}
+
+直接验证 $\nabla^2 = (F_A + [\Phi,\Phi^{*_h}]) + \dd'_A\Phi^{*_h} + \dbar_A\Phi = 0$ 即见 Hitchin 方程正是 $\nabla$ 平坦的充要条件。进一步，取 Higgs 场特征多项式系数诱导出\term{Hitchin 纤维化} $\mathcal{M}_{\mathrm{Higgs}} \to \bigoplus_{j=1}^r H^0(\Sigma_g, K_{\Sigma_g}^{\otimes j})$，赋予 Higgs 丛模空间以超 K\"ahler 度规与代数完全可积系统结构，将规范场论、辛几何与表示簇深层融为一体。
 
 \begin{masterbox}[无坐标整体观、局部规范势与跨章贯通]
 主丛联络展现了一个贯通全卷的双重框架：

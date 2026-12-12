@@ -257,6 +257,37 @@ Chern--Weil 同态落于实系数的 de Rham 上同调 $H^{2\bullet}_{\dR}(M)\co
   \]
 \end{itemize}
 
+当空间 $X$ 携带连续李群 $G$-对称作用但该作用存在不动点（非自由作用）时，普通商空间 $X/G$ 往往带有奇点且丢失稳定子信息；借用第~14 章的万有主丛 $EG\to BG$，可构造保持全部对称拓扑信息的等变上同调与局部化积分公式。
+
+\begin{definition}[Borel 等变上同调]\label{def:ch16-equivariant-cohom}\idxtarget{idx:ch16-equivariant-cohomology}
+设拓扑群（或紧李群）$G$ 连续作用于空间 $X$，$EG\to BG$ 为万有主 $G$-丛。定义 $X$ 的\term{同伦商}（Borel 构造）为伴随纤维丛 $X_G \coloneqq EG\times_G X \coloneqq (EG\times X)/G$（典型纤维为 $X$，底空间为 $BG$），定义 $X$ 的 \term{Borel 等变上同调}（Borel equivariant cohomology）为
+\begin{equation}\label{eq:ch16-borel-cohom}
+  H^*_G(X; R) \coloneqq H^*\bigl(EG\times_G X;\, R\bigr).
+\end{equation}
+\end{definition}
+
+自然投影 $X_G\to BG$ 使 $H^*_G(X;R)$ 成为 $H^*_G(\pt;R) = H^*(BG;R)$ 上的分次代数（对环面 $T=(S^1)^r$，有 $H^*_T(\pt;\R)\cong\R[u_1,\dots,u_r]$，$|u_j|=2$）；当 $G$ 自由作用于 $X$ 时，$X_G\to X/G$ 的纤维 $EG$ 可缩，故退化为普通商上同调 $H^*_G(X;R)\cong H^*(X/G;R)$。对紧李群 $G$ 光滑作用于流形 $M$ 的情形，\term{Cartan 模型}用微分形式显式实现实等变上同调 $H^*_G(M;\R)$：取 $G$-不变多项式值形式 $\Omega^\bullet_G(M)\coloneqq(\Omega^\bullet(M)\otimes\Sym(\fg^*))^G$，配等变外微分 $(\dd_G\alpha)(X)\coloneqq \dd(\alpha(X)) - \iota_{X^\#}(\alpha(X))$（$X\in\fg$，满足 $\dd_G^2 = -\LieL_{X^\#}=0$ 于不变形式上）。在此框架下，环面作用上的整体积分可完全局域化到不动点集：
+
+\begin{theorem}[Atiyah--Bott--Berline--Vergne 局部化定理]\label{thm:ch16-ab-localization}
+设环面 $T=(S^1)^r$ 光滑作用于闭定向流形 $M$，其不动点集分解为连通闭定向子流形之无交并 $M^T = \bigsqcup_F F$（每个分支 $F$ 具有偶数余维及等变法丛 $\nu_F$）。则：
+\begin{enumerate}
+  \item 限制同态 $\iota^*\colon H^*_T(M;\R)\to H^*_T(M^T;\R)$ 在将 $H^*_T(\pt;\R)$ 中非零权反演（局部化）后成为同构；
+  \item 对任意等变闭形式（等变上同调类）$\alpha\in H^*_T(M;\R)$，其在 $M$ 上的积分精确局部化为不动点分支之和：
+  \begin{equation}\label{eq:ch16-ab-loc}
+    \int_M \alpha = \sum_{F\subset M^T} \int_F \frac{\iota_F^*\alpha}{e_T(\nu_F)},
+  \end{equation}
+  其中 $e_T(\nu_F)\in H^{\operatorname{codim} F}_T(F;\R)$ 为法丛 $\nu_F$ 的等变 Euler 类。
+\end{enumerate}
+\end{theorem}
+
+例如，考虑 $S^1=\R/\Z$ 绕 $z$-轴以角速度 $2\pi$ 旋转单位球面 $S^2$（不动点为南北两极 $N,S$，切空间权分别为 $+u,-u$）。记正规化面积形式 $\tilde\omega = \frac{1}{2\pi}\dd\theta\wedge\dd z$，则 $\dd_{S^1}(\tilde\omega + u z) = 0$（此处 $\dd_{S^1}=\dd-u\,\iota_{2\pi\partial_\theta}$），故等变闭形式 $\alpha = e^{\tilde\omega + uz}$ 在式~\eqref{eq:ch16-ab-loc} 中直接给出经典的 Duistermaat--Heckman 精确积分公式：
+\[
+  \int_{S^2} e^{\tilde\omega + uz}
+  = \int_{-1}^1 e^{uz}\,\dd z
+  = \frac{e^u}{+u} + \frac{e^{-u}}{-u}
+  = \frac{e^u - e^{-u}}{u}.
+\]
+
 \section{Clifford 代数、\texorpdfstring{$\Spin(n)$}{Spin(n)} 双覆叠、旋量丛与 Dirac 算子}\label{sec:ch16-spin-dirac}
 
 调用卷三·第~1 章构造，设 $(V,g)$ 为 $n$ 维实欧氏向量空间。其\term{Clifford 代数} $\Cliff(V,g)$（简记 $\Cliff_n$）是由 $V$ 生成、受关系
@@ -396,6 +427,42 @@ $\Cliff_n$ 中由全体单位向量 $u\in S^{n-1}\subset V$（满足 $u^2 = -1$�
 \end{proof}
 
 这一推论给出了明确的非存在性障碍：例如 K3 曲面是紧单连通 $\Spin$ 四维流形，其 $\Ahat(\mathrm{K3}) = -\frac{1}{24}p_1(\mathrm{K3}) = 2 \neq 0$，因此 K3 曲面上\emph{不可能赋予任何正标量曲率黎曼度量}。
+
+Lichnerowicz--Weitzenb\"ock 公式 \eqref{eq:ch16-lichnerowicz} 不仅统治着紧致流形上的正标量曲率障碍，也在非紧渐近平坦流形上给出了广义相对论核心定理——\term{正质量定理}（positive mass theorem）的简短旋量证明。衔接第~6 章的广义相对论背景，称完备 $n$ 维（$n\ge 3$）黎曼流形 $(M^n, g)$ 是\term{渐近平坦的}（asymptotically flat），若除去紧集 $K\subset M$ 后存在微分同胚 $M\setminus K \cong \R^n\setminus B_{R_0}(0)$，在该渐近欧氏坐标系下度规满足 $g_{ij}(x) = \delta_{ij} + O(r^{-\tau})$、$\partial g_{ij} = O(r^{-\tau-1})$、$\partial^2 g_{ij} = O(r^{-\tau-2})$（衰减阶 $\tau > \frac{n-2}{2}$）且 $\Scal_g\in L^1(M)$。记单位球面面积 $\omega_{n-1}=\Area(S^{n-1})$，定义孤立引力系统的 \term{ADM 质量}（Arnowitt--Deser--Misner mass）为无穷远球面通量极限：
+\begin{equation}\label{eq:ch16-adm-mass}
+  m_{\mathrm{ADM}}(M,g) \coloneqq \frac{1}{2(n-1)\omega_{n-1}}
+  \lim_{R\to\infty}\int_{S_R} \sum_{i,j=1}^n \bigl(\partial_j g_{ij} - \partial_i g_{jj}\bigr)\,\nu^i\,\dd A
+\end{equation}
+（三维物理情形 $n=3$ 时常数分母为 $16\pi$，对空间 Schwarzschild 度规 $g_{ij}=(1+\frac{M}{2r})^4\delta_{ij}$ 直接算出 $m_{\mathrm{ADM}} = M$）。
+
+\begin{theorem}[正质量定理与 Witten 旋量证明]\label{thm:ch16-positive-mass}\idxtarget{idx:ch16-positive-mass}
+设 $(M^n, g)$（$n\ge 3$）为完备渐近平坦的 $\Spin$ 黎曼流形（特别地，一切可定向三维流形均自动为 $\Spin$ 流形）。若其标量曲率处处非负 $\Scal_g \ge 0$，则必有
+\[
+  m_{\mathrm{ADM}}(M, g) \ge 0.
+\]
+进一步，等号 $m_{\mathrm{ADM}}(M, g) = 0$ 成立当且仅当 $(M, g)$ 全局等距于平坦欧氏空间 $(\R^n, \delta)$。
+\end{theorem}
+
+\begin{proof}[Witten 旋量证明骨架]
+在渐近欧氏端上任选一个模长为 $1$ 的常值旋量 $\psi_0$（$|\psi_0|=1$）。因 $\Scal_g\ge 0$，由定理~\ref{thm:ch16-lichnerowicz} 易知 Dirac 算子 $D$ 在衰减加权 Sobolev 旋量空间上核为零；椭圆 Fredholm 理论由此保证存在唯一调和旋量 $\psi\in\Gamma(\mathbb{S})$ 满足 $D\psi = 0$ 且在无穷远处渐近趋于 $\psi_0$（$\psi - \psi_0 = O(r^{-\tau})$）。
+
+定义实向量场 $W\in\XX(M)$ 使对任意切向量 $X$ 有 $\langle W, X\rangle \coloneqq \operatorname{Re}\langle \nabla^{\mathbb{S}}_X \psi + X\cdot D\psi,\,\psi\rangle$。在每点取同步标准正交标架 $\{e_i\}$，利用 Clifford 乘法的反自伴性直接求散度：
+\[
+  \divv W = \operatorname{Re}\bigl\langle \bigl(D^2 - (\nabla^{\mathbb{S}})^*\nabla^{\mathbb{S}}\bigr)\psi,\,\psi\bigr\rangle
+  + |\nabla^{\mathbb{S}}\psi|^2 - |D\psi|^2.
+\]
+代入 Lichnerowicz 公式 \eqref{eq:ch16-lichnerowicz}（$D^2 - (\nabla^{\mathbb{S}})^*\nabla^{\mathbb{S}} = \frac{1}{4}\Scal$）及 $D\psi=0$，在半径为 $R$ 的大球域 $B_R$ 上积分并应用散度定理：
+\[
+  \int_{S_R} \langle W, \nu\rangle\,\dd A
+  = \int_{B_R} \left(|\nabla^{\mathbb{S}}\psi|^2 + \frac{1}{4}\Scal\,|\psi|^2\right)\dd\Vol_g.
+\]
+利用 $\psi = \psi_0 + O(r^{-\tau})$、$\tau > \frac{n-2}{2}$ 与 Spin 联络公式 \eqref{eq:ch16-spin-conn} 展开大球面 $S_R$ 上的边界通量（其中切向边界 Dirac 算子在闭球面 $S_R$ 上积分为零，仅留存度规一阶导数的径向主项），令 $R\to\infty$ 即得精确的 \term{Witten 质量恒等式}：
+\begin{equation}\label{eq:ch16-witten-id}
+  \frac{n-1}{2}\omega_{n-1}\,m_{\mathrm{ADM}}\,|\psi_0|^2
+  = \int_M \left(|\nabla^{\mathbb{S}}\psi|^2 + \frac{1}{4}\Scal\,|\psi|^2\right)\dd\Vol_g \ge 0
+\end{equation}
+（$n=3$ 时左端为 $4\pi m_{\mathrm{ADM}}|\psi_0|^2$）。因右端非负，立得 $m_{\mathrm{ADM}}\ge 0$。若 $m_{\mathrm{ADM}}=0$，则由式~\eqref{eq:ch16-witten-id} 迫使 $\nabla^{\mathbb{S}}\psi\equiv 0$；令 $\psi_0$ 遍历无穷远旋量空间的一组基，便得到满秩的全局平行旋量标架，从而流形完整群平凡、曲率张量恒零，结合完备性与渐近平坦性即得 $(M,g)\cong(\R^n,\delta)$。
+\end{proof}
 
 \begin{masterbox}[从曲率多项式到指标定理：示性类与旋量分析的汇流]
 本章完成了第四卷中微分几何与代数拓扑的深度交汇：

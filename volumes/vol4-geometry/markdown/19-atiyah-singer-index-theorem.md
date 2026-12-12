@@ -378,7 +378,7 @@ $$
 > [!IMPORTANT] 推论 19.11（Lichnerowicz 正标量曲率障碍定理）
 > 设 $M^{4k}$ 为紧连通 Spin 流形。若 $\widehat{A}(M) \neq 0$，则 $M$ 上不存在任何标量曲率处处非负且不恒为零（特别地，处处严格为正 $\operatorname{Scal}_g > 0$）的黎曼度规 $g$。特别地，$K3$ 曲面不允许正标量曲率度规。
 
-**证明.** 反设 $M$ 上存在黎曼度规 $g$ 满足 $\operatorname{Scal}_g \ge 0$ 且不恒为零。直接调用第 16 章的 Lichnerowicz 消失定理（推论 16.17），立得 $\ker D^+ = \ker D^- = 0$。结合指标公式 (19.9)，推出 $\widehat{A}(M) = \operatorname{ind}(D^+) = 0$，与假设矛盾。
+**证明.** 反设 $M$ 上存在黎曼度规 $g$ 满足 $\operatorname{Scal}_g \ge 0$ 且不恒为零。直接调用第 16 章的 Lichnerowicz 消失定理（推论 16.19），立得 $\ker D^+ = \ker D^- = 0$。结合指标公式 (19.9)，推出 $\widehat{A}(M) = \operatorname{ind}(D^+) = 0$，与假设矛盾。
 
 对 $K3$ 曲面（可实现为 ${\mathbb{CP}}^3$ 中光滑 4 次超曲面 $X_4$），由伴随公式 $T{\mathbb{CP}}^3|_{X_4} \cong TX_4 \oplus {\mathcal{O}}(4)|_{X_4}$ 得全 Chern 类
 
@@ -430,7 +430,7 @@ D = \begin{pmatrix} 0 & D^- \\ D^+ & 0 \end{pmatrix},
   \quad D^2 = \begin{pmatrix} D^- D^+ & 0 \\ 0 & D^+ D^- \end{pmatrix}.
 $$
 
-记 $\Delta^+ \coloneqq D^- D^+$、$\Delta^- \coloneqq D^+ D^-$，二者皆为二阶非负自伴椭圆算子。由紧流形上椭圆算子谱定理（参见第 17.1 节与卷二·第 12、16 章），$L^2(E^\pm)$ 有由光滑特征截面构成的标准正交基，对应离散特征值 $0 \le \lambda_0^\pm \le \lambda_1^\pm \le \cdots \to +\infty$，且满足 Weyl 计数渐近 $N(\Lambda) \coloneqq \#\{\lambda_j \le \Lambda\} = O(\Lambda^{n/2})$。因此对任意 $t>0$，热半群 $e^{-t D^2}$ 皆为迹类算子（级数 $\sum_j e^{-t\lambda_j}$ 绝对收敛），且具有光滑积分核（热核）$k_t(x,y) \in \operatorname{Hom}(E_y, E_x)$，满足
+记 $\Delta^+ \coloneqq D^- D^+$、$\Delta^- \coloneqq D^+ D^-$，二者皆为二阶非负自伴椭圆算子。由紧流形上椭圆算子谱定理（参见第 17.1 节与卷二·第 12、16 章），$L^2(E^\pm)$ 有由光滑特征截面构成的标准正交基，对应离散特征值 $0 \le \lambda_0^\pm \le \lambda_1^\pm \le \cdots \to +\infty$，且由第 17.1 节的 Weyl 特征值渐近律（定理 17.9）满足 $N(\Lambda) \coloneqq \#\{\lambda_j \le \Lambda\} \sim \frac{\omega_n}{(2\pi)^n}\operatorname{rank}(E^\pm)\operatorname{Vol}(M)\,\Lambda^{n/2}$。因此对任意 $t>0$，热半群 $e^{-t D^2}$ 皆为迹类算子（级数 $\sum_j e^{-t\lambda_j}$ 绝对收敛），且具有光滑积分核（热核）$k_t(x,y) \in \operatorname{Hom}(E_y, E_x)$，满足
 
 $$
 \bigl(e^{-t D^2} u\bigr)(x) = \int_M k_t(x,y)\,u(y)\,\mathrm{d}\operatorname{Vol}_g(y),
@@ -464,7 +464,7 @@ $$
 \dim E_\lambda^+ = \dim E_\lambda^-. \tag{19.11}
 $$
 
-又由 $\Delta^\pm$ 的特征空间分解及热迹级数的绝对收敛性（由 Weyl 定律 $N(\Lambda) = O(\Lambda^{n/2})$ 保证），对任意 $t > 0$ 可将两项绝对收敛级数按特征值 $\lambda$ 合并：
+又由 $\Delta^\pm$ 的特征空间分解及热迹级数的绝对收敛性（由定理 17.9 的 Weyl 渐近律保证），对任意 $t > 0$ 可将两项绝对收敛级数按特征值 $\lambda$ 合并：
 
 $$
 \begin{aligned}
@@ -510,7 +510,7 @@ $$
   \quad (t \to 0^+).
 $$
 
-由于左端为常数整数，右端一切含负幂 $t^{j-n/2}$（$j < n/2$）的奇异项积分必定全部消失，仅当 $n=2m$ 为偶数且 $j=m$ 时余下常数项 $\operatorname{ind}(D^+) = (4\pi)^{-m}\int_M \operatorname{str}(a_m(x))\,\mathrm{d}\operatorname{Vol}_g(x)$。
+由于左端为常数整数，右端一切含负幂 $t^{j-n/2}$（$j < n/2$）的奇异项积分必定全部消失，仅当 $n=2m$ 为偶数且 $j=m$ 时余下常数项 $\operatorname{ind}(D^+) = (4\pi)^{-m}\int_M \operatorname{str}(a_m(x))\,\mathrm{d}\operatorname{Vol}_g(x)$。顺便指出，若对式 (19.12) 不取超迹而取普通迹 $\operatorname{tr}(e^{-t\Delta}) \sim (4\pi t)^{-n/2}\sum_{j=0}^\infty t^j \int_M \operatorname{tr}(a_j(x))\,\mathrm{d}\operatorname{Vol}_g(x)$，其首项 $\int_M a_0 = \operatorname{Vol}(M)$ 经第 17.1 节 Karamata Tauber 定理即直接给出 Weyl 特征值渐近律，次项 $\int_M a_1 = \frac{1}{6}\int_M \operatorname{Scal}\,\mathrm{d}\operatorname{Vol}_g$ 则给出总标量曲率的谱不变量刻画——局部热核展开由此同时统领了谱几何与指标理论。
 
 从表面上看，系数 $a_m(x)$ 涉及高阶曲率导数，其复杂度随维数急剧增长；然而对几何 Dirac 算子而言，实际上连**逐点超迹** $\operatorname{str}(a_j(x))$ 对一切 $j < m$ 皆恒等于零，且 $j=m$ 时曲率导数项全部相消，仅留存 Chern–Weil 曲率多项式。这一现象在文献中常称为热核展开的**超迹抵消**（fantastic cancellations），构成了**局部指标定理**的核心：
 
@@ -527,6 +527,64 @@ H_0 = -\sum_{j=1}^{2m}\!\left(\partial_j - \frac{1}{4}\sum_k (\Omega_{x_0})_{jk}
 $$
 
 借助经典 Mehler 谐振子热核公式，直接求出 $H_0$ 在原点处 $t=1$ 的热核值，其行列式因子正是 $\det^{1/2}\!\left(\frac{\Omega_{x_0}/2}{\sinh(\Omega_{x_0}/2)}\right) = \widehat{A}(\Omega_{x_0})$，而外部曲率指数给出 $\operatorname{tr}(e^{-F^E_{x_0}}) = \operatorname{ch}(F^E_{x_0})$，直接证出局部指标定理。
+
+### 19.3.3 带边流形的 Atiyah–Patodi–Singer 指标定理与族指标定理
+
+标准 Atiyah–Singer 指标定理要求流形无边且针对单个固定算子；当流形带有非空边界，或算子沿参数空间连续变动时，指标理论分别延伸出边界谱不对称修正项与 $K$-理论族指标两项核心推广。
+
+**带边流形与 APS 边界条件**：设 $(W^{2m}, g)$ 为紧定向偶数维带边黎曼流形，边界 $\partial W = Y^{2m-1}$，并设度规与向量丛在边界领口邻域 $Y\times[0,1)$（$u\in[0,1)$ 为内法向坐标）上呈乘积形式。在此领口上，手征扭转 Dirac 算子分解为
+
+$$
+D^+ = \sigma\Bigl(\frac{\partial}{\partial u} + A\Bigr),
+$$
+
+其中 $\sigma\colon S^+|_{Y}\xrightarrow{\sim} S^-|_{Y}$ 为酉丛同构（沿内法向的 Clifford 乘法），而 $A\colon \Gamma(Y, S^+|_Y)\to\Gamma(Y, S^+|_Y)$ 是边界 $Y$ 上的一阶自伴椭圆 Dirac 型算子。与 Laplace 算子的 Dirichlet/Neumann 条件不同，对一般手征 Dirac 算子 $D^+$ 存在纯拓扑障碍（主符号绕数障碍）阻止任何局部椭圆边值条件的存在。Atiyah、Patodi 与 Singer 引入了**全局谱边界条件**（APS boundary condition）：按 $A$ 的离散实谱将 $L^2(Y, S^+|_Y)$ 分解为特征子空间之和，令 $P_{\ge 0}$ 为向 $A$ 的全部非负特征值（$\lambda\ge 0$）特征空间之正交投影，规定解空间满足
+
+$$
+P_{\ge 0}\bigl(\psi|_Y\bigr) = 0.
+$$
+
+在此非局部边值条件下，$D^+_{\mathrm{APS}}$ 成为 Fredholm 算子，且其指标除体内的局部示性积分外，精确出现一项度量边界算子 $A$ 谱不对称性的全局谱不变量。
+
+> [!NOTE] 定义 19.14（$\eta$-函数与 $\eta$-不变量）
+> 设 $A$ 为闭奇维黎曼流形 $Y$ 上的一阶自伴椭圆微分算子，其非零实特征值（计重数）记为 $\{\lambda_j\neq 0\}$。定义 $A$ 的 **$\eta$-函数**（eta function）为 Dirichlet 级数
+>
+> $$
+> \eta_A(s) \coloneqq \sum_{\lambda_j \neq 0} \operatorname{sgn}(\lambda_j)\,|\lambda_j|^{-s},
+>   \qquad \operatorname{Re}(s) > \dim Y. \tag{19.13}
+> $$
+>
+> 可证 $\eta_A(s)$ 亚纯延拓至全复平面且在原点 $s=0$ 处正则（无极点）；称实数 $\eta(A) \coloneqq \eta_A(0) \in {\mathbb{R}}$ 为 $A$ 的**$\eta$-不变量**（eta invariant），并记零模维数 $h(A) \coloneqq \dim\ker A$。
+
+> [!IMPORTANT] 定理 19.15（Atiyah–Patodi–Singer 带边指标定理）
+> 在上述乘积领口条件下，装备 APS 全局谱边界条件的手征 Dirac 算子 $D^+_{\mathrm{APS}}$ 的解析指标满足
+>
+> $$
+> \operatorname{ind}\bigl(D^+_{\mathrm{APS}}\bigr)
+>   = \int_W \widehat{A}(\Omega^{TW})\,\operatorname{ch}(F^E) - \frac{h(A) + \eta(A)}{2}. \tag{19.14}
+> $$
+>
+> 特别地，应用于 $4k$ 维紧定向带边流形 $W^{4k}$ 上的符号差算子时，零模项自动与上同调边界贡献抵消，给出带边 **Hirzebruch 符号差亏格公式**：
+>
+> $$
+> \sigma(W^{4k}) = \int_W \mathrm{L}(\Omega^{TW}) - \eta(A_{\mathrm{sig}}),
+> $$
+>
+> 其中 $A_{\mathrm{sig}}$ 是边界 $Y^{4k-1}$ 上的奇符号差算子（在偶次形式上取 $(-1)^{k+p+1}(*\mathrm{d} - \mathrm{d}*)$）。
+
+式 (19.14) 中整数指标减去分数局部积分恰锁定了 $\frac{h(A)+\eta(A)}{2}\bmod{\mathbb{Z}}$ 的拓扑意义：当边界度规连续形变时，仅当 $A$ 的特征值穿越零点（产生**谱流**，spectral flow）时 $\eta(A)$ 发生 $\pm 2$ 跳跃，因此约化 $\eta$-不变量与 Chern–Simons 二次示性类直接相连。
+
+**参数族上的族指标定理**：现在设 $\pi\colon X\to B$ 是光滑纤维丛，底空间 $B$ 紧致，典型纤维 $Z$ 为偶数维闭流形，记铅直切丛为 $T^{\mathrm{vert}}X \coloneqq \ker(\mathrm{d}\pi)\subset TX$。给定 $X$ 上的扭转旋量丛 $S^\pm\otimes E$ 与一族沿每条纤维 $Z_b = \pi^{-1}(b)$ 作用的连续变分椭圆 Dirac 算子 $D = \{D_b^+\}_{b\in B}$。尽管单个维数 $\dim\ker D_b^+$ 与 $\dim\operatorname{coker} D_b^+$ 随 $b\in B$ 变化时可能发生跳跃（因此 $\ker D_b^+$ 未必直接拼成向量丛），但因两者的差局部稳定，借由在紧底空间 $B$ 上添加足够高秩的平凡丛对 $D_b^+$ 作稳定满射化后，形式差 $[\ker D] - [\operatorname{coker} D]$ 唯一确定了底空间复 $K$-群中的一个元素，称为**解析族指标** $\operatorname{ind}(D) \in K^0(B)$（当 $B=\mathrm{pt}$ 时 $K^0(\mathrm{pt})\cong{\mathbb{Z}}$ 即退化为单个整数指标）。
+
+> [!IMPORTANT] 定理 19.16（Atiyah–Singer 族指标定理）
+> 设 $\pi\colon X\to B$ 如上，记 $\pi_!\colon H^\bullet(X;{\mathbb{Q}})\to H^{\bullet-\dim Z}(B;{\mathbb{Q}})$ 为沿纤维 $Z$ 的积分映射（上同调推前）。则解析族指标的 Chern 示性标满足
+>
+> $$
+> \operatorname{ch}\bigl(\operatorname{ind}(D)\bigr)
+>   = \pi_!\bigl(\widehat{A}(T^{\mathrm{vert}}X)\,\operatorname{ch}(E)\bigr) \in H^{\mathrm{even}}(B;{\mathbb{Q}}). \tag{19.15}
+> $$
+
+在 $0$ 次分量上，式 (19.15) 还原单条纤维的指标公式 (19.4)；在 $2$ 次分量上，它精确给出**指标行列式线丛** $\det(\operatorname{ind} D) \coloneqq \det(\ker D)\otimes\det(\operatorname{coker} D)^* \to B$ 的第一 Chern 类 $c_1(\det\operatorname{ind} D) = \bigl[\pi_!(\widehat{A}(T^{\mathrm{vert}}X)\operatorname{ch}(E))\bigr]_2$（其对偶 $\det(\ker D)^*\otimes\det(\operatorname{coker} D)$ 即 Quillen 行列式线丛，第一 Chern 类差一负号；在量子场论中精确刻画手征费米子的非微扰规范反常），而 Bismut 进一步借超联络（superconnection）曲率给出了式 (19.15) 在微分形式层的局部几何证明。
 
 > [!NOTE] 热核分析证明与 $K$-理论拓扑证明的双重视角
 > Atiyah–Singer 指标定理之所以成为现代几何的枢纽，在于它拥有两条相得益彰的证明路线，打通了全卷几乎所有核心分支：

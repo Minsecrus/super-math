@@ -1,7 +1,7 @@
 # 第三卷《超级代数学：对称、分类、几何对偶与算术前沿》
 
 > **Super Algebra: Symmetry, Classification, Geometric Duality, and Arithmetic Frontiers**  
-> 规格：**六编 20 章**（完备精装版 · 主书 140 页 + 独立《习题全解》38 页全 120 题） · 镜像语言：**Lean 4 (+ Python / SymPy)**（`Mathlib` 类型类形式化 + Gröbner 基算法） · 状态：**已完成（双册 6 项门禁全零通过；全部 Lean 4 代码已对 Mathlib 实际编译通过，全部 Python / SymPy 代码已实际运行）**
+> 规格：**六编 20 章**（完备精装版 · 主书 161 页 + 独立《习题全解》38 页全 120 题 · 400 条英中索引） · 镜像语言：**Lean 4 (+ Python / SymPy)**（`Mathlib` 类型类形式化 + Gröbner 基算法） · 状态：**已完成（双册 6 项门禁全零通过；全部 Lean 4 代码已对 Mathlib 实际编译通过，全部 Python / SymPy 代码已实际运行）**
 
 ## 前言与定制教学组件
 - 代数学原著蓝本与结构骨架；环含幺与左右模约定；三套阅读路线。

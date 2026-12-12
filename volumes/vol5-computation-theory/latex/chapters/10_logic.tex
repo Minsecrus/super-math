@@ -80,6 +80,44 @@
 \end{enumerate}
 \end{example}
 
+完备性与紧致性构成了现代\term{模型论}（model theory）的起点。模型论进一步借助组合博弈刻画一阶语言的表达极限，通过超积给出紧致性的纯代数构造，并按完备理论在不同基数上的同构刚性（范畴性）与可定义集几何（稳定性与 $o$-极小性）对数学结构进行精细分类。
+
+\begin{definition}[Ehrenfeucht--Fra\"iss\'e 往返博弈与超积构造]\label{def:ch10-ef-ultraproduct}\idxtarget{idx:ch10-ef-game}
+\begin{enumerate}
+  \item \textbf{Ehrenfeucht--Fra\"iss\'e（EF）博弈}：设 $\mathcal{A},\mathcal{B}$ 为同一有限关系语言 $\mathcal{L}$ 的两个结构，$r\in\N$。$r$-轮 \term{EF 往返博弈} $\mathrm{EF}_r(\mathcal{A},\mathcal{B})$ 在破坏者（Spoiler）与复制者（Duplicator）之间进行：第 $k$ 轮（$1\le k\le r$），破坏者任选一结构并在其中挑选一元素（$a_k\in A$ 或 $b_k\in B$），复制者在另一结构中回应一元素。$r$ 轮结束后，复制者获胜当且仅当对应关系 $a_k\mapsto b_k$（$1\le k\le r$）构成\term{部分同构}（保持等号与全部关系符号）。
+  \item \textbf{超滤子与超积}：非空指标集 $I$ 上的\term{超滤子}（ultrafilter）$\mathcal{U}\subseteq 2^I$ 是满足 $\emptyset\notin\mathcal{U}$、向上封闭、对有限交封闭且对任意 $S\subseteq I$ 恰有 $S\in\mathcal{U}$ 或 $I\setminus S\in\mathcal{U}$ 其一成立的极大真滤子。给定 $\mathcal{L}$-结构族 $\{\mathcal{M}_i\}_{i\in I}$，在笛卡尔积 $\prod_{i\in I} M_i$ 上定义等价关系 $f\sim_{\mathcal{U}} g\iff \{i\in I : f(i)=g(i)\}\in\mathcal{U}$，商集 $M\coloneqq (\prod_i M_i)/{\sim_{\mathcal{U}}}$ 上按 $\mathcal{U}$-大集逐点定义函数与关系解释（如 $R^{\mathcal{M}}([f_1],\dots,[f_k])\iff \{i : \mathcal{M}_i\models R(f_1(i),\dots,f_k(i))\}\in\mathcal{U}$），所得结构称为\term{超积}（ultraproduct），记作 $\prod_{i\in I}\mathcal{M}_i/\mathcal{U}$。
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Ehrenfeucht--Fra\"iss\'e 表达定理与 \L{}o\'s 超积定理]\label{thm:ch10-ef-los}\idxtarget{idx:ch10-ultraproduct-los}
+\begin{enumerate}
+  \item \textbf{EF 表达定理}：对有限关系语言 $\mathcal{L}$ 与任意 $r\in\N$，复制者在 $\mathrm{EF}_r(\mathcal{A},\mathcal{B})$ 中存在必胜策略，当且仅当 $\mathcal{A}$ 与 $\mathcal{B}$ 满足完全相同的量词嵌套深度（quantifier rank）不超过 $r$ 的一阶句子（记作 $\mathcal{A}\equiv_r\mathcal{B}$）。
+  \item \textbf{\L{}o\'s 定理}：对超积 $\mathcal{M}=\prod_{i\in I}\mathcal{M}_i/\mathcal{U}$、任意一阶公式 $\varphi(x_1,\dots,x_k)$ 及 $[f_1],\dots,[f_k]\in M$，成立
+  \begin{equation}\label{eq:ch10-los}
+    \mathcal{M}\models\varphi([f_1],\dots,[f_k])
+    \iff \bigl\{i\in I : \mathcal{M}_i\models\varphi(f_1(i),\dots,f_k(i))\bigr\}\in\mathcal{U}.
+  \end{equation}
+  由此可不经语法证明系统直接给出紧致性定理的纯代数证明。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 对轮数 $r$ 作归纳。有限关系语言中给定自由变元个数与量词深度 $\le r$ 的公式在逻辑等价意义下仅有有限个（由有限个特征 Scott/Hintikka 句刻画）。当 $r=0$ 时，复制者获胜即空元组满足相同无量词句。从 $r$ 到 $r+1$：破坏者选取 $a\in A$（或 $b\in B$），复制者可回应 $b\in B$ 使 $(\mathcal{A},a)\equiv_r(\mathcal{B},b)$，恰等价于 $\mathcal{A}$ 与 $\mathcal{B}$ 对任意深度 $\le r$ 公式 $\psi(x)$ 的存在量化 $\exists x\,\psi(x)$ 具有相同真值。利用 EF 博弈可立即证明有限图的“连通性”与“顶点数为偶数”均不可用任何一阶句子定义（直接衔接第~12 章的描述复杂度与 Fagin 定理）。
+
+(2) 对公式 $\varphi$ 的结构作归纳。原子公式由超积定义直接成立；合取 $\varphi_1\land\varphi_2$ 由超滤子对有限交封闭与向上封闭传递；否定 $\neg\varphi$ 由超滤子极大性（$S\notin\mathcal{U}\iff I\setminus S\in\mathcal{U}$）传递；存在量词 $\exists y\,\psi(\vec{x},y)$：若右端集合 $A\coloneqq\{i : \mathcal{M}_i\models\exists y\,\psi(\vec{f}(i),y)\}\in\mathcal{U}$，借助选择公理对每个 $i\in A$ 选取见证元 $g(i)\in M_i$ 使 $\mathcal{M}_i\models\psi(\vec{f}(i),g(i))$（对 $i\notin A$ 任取元素），则由归纳假设 $\mathcal{M}\models\psi([\vec{f}],[g])$，反向显然。
+
+\textbf{紧致性的超积证明}：设句子集 $\Gamma$ 有限可满足。取指标集 $I\coloneqq\mathcal{P}_{\mathrm{fin}}(\Gamma)$（$\Gamma$ 的全部有限子集），对每个 $s\in I$ 任取模型 $\mathcal{M}_s\models s$。令 $U_\varphi\coloneqq\{s\in I : \varphi\in s\}$（$\varphi\in\Gamma$）。任意有限族 $U_{\varphi_1}\cap\dots\cap U_{\varphi_m}$ 均包含 $\{\varphi_1,\dots,\varphi_m\}$ 而非空，故族 $\{U_\varphi\}$ 具备有限交性质，由 Zorn 引理可扩张为 $I$ 上的超滤子 $\mathcal{U}$。对每个 $\varphi\in\Gamma$ 均有 $\{s\in I : \mathcal{M}_s\models\varphi\}\supseteq U_\varphi\in\mathcal{U}$，由 \eqref{eq:ch10-los} 立得超积 $\prod_{s\in I}\mathcal{M}_s/\mathcal{U}\models\Gamma$。
+\end{proof}
+
+\begin{theorem}[Ryll--Nardzewski 可数范畴性、Morley 范畴性定理与稳定性/$o$-极小性]\label{thm:ch10-categoricity-stability}\idxtarget{idx:ch10-morley-categoricity}
+设 $T$ 为可数一阶语言中的完备理论且无有限模型。称 $T$ 为\term{$\kappa$-范畴的}（$\kappa$-categorical），若 $T$ 的全部基数为 $\kappa$ 的模型彼此同构。记 $S_n(T)$ 为 $T$ 上全部极大一致 $n$-变元公式集（即\term{完备 $n$-型}，complete $n$-types）构成的空间。
+\begin{enumerate}
+  \item \textbf{Ryll--Nardzewski 定理}：$T$ 是 $\aleph_0$-范畴的，当且仅当对一切 $n\ge 1$，完备 $n$-型空间 $S_n(T)$ 有限（等价地，每个 $n$ 上仅有有限个不等价的 $n$-元公式；典型范例是无端点稠密全序理论 $\mathrm{DLO}$，Cantor 往返论证给出其唯一可数模型 $(\Q,<)$）。
+  \item \textbf{Morley 范畴性定理}：若 $T$ 对\emph{某一个}不可数基数 $\kappa$ 是 $\kappa$-范畴的，则 $T$ 对\emph{一切}不可数基数 $\lambda$ 均为 $\lambda$-范畴的（例如特征 $p$ 代数闭域理论 $\mathrm{ACF}_p$ 并非 $\aleph_0$-范畴，但对任意不可数基数 $\kappa$ 均由超越次数唯一决定同构型，参见卷三·第~8 章）。
+  \item \textbf{稳定性与 $o$-极小性}：在 Shelah 分类理论中，称 $T$ 为\term{$\kappa$-稳定的}，若对任意模型 $\mathcal{M}\models T$ 及基数 $\le\kappa$ 的参数集 $A\subseteq M$，带参数 $1$-型空间满足 $|S_1(A)|\le\kappa$；稳定性等价于禁止一阶公式在模型内定义无限线性序（如 $\mathrm{ACF}_p$ 稳定而 $\mathrm{DLO},\mathrm{PA}$ 不稳定）。在不稳定的有序结构一侧，若稠密线性序结构 $(M,<,\dots)$ 中一切带参数一阶可定义的一元子集皆为有限个点与开区间之并，则称其为\term{$o$-极小结构}（$o$-minimal structure）：例如实闭域 $(\R,0,1,+,\cdot,<)$ 由 Tarski--Seidenberg 量词消去（命题~\ref{prop:ch10-qe}(2)）具备 $o$-极小性，其全部高维可定义集享有胞腔分解与驯顺拓扑性质，彻底排除了 $\Z\subset\R$ 等病理离散集的出现。
+\end{enumerate}
+\end{theorem}
+
 % ----------------------------------------------------------------------------
 \section{Gentzen 矢列演算切消、量词消去与 \texorpdfstring{\texttt{DPLL(T)}}{DPLL(T)} SMT}\label{sec:ch10-proof-smt}
 % ----------------------------------------------------------------------------
@@ -121,6 +159,24 @@ Hilbert 式公理系统虽便于元定理归纳，却极不适于逆向搜索证
 
 \begin{remark}[切消与 Craig 插值定理]\label{rem:ch10-craig}
 对无切 $\mathbf{LK}$ 推导作结构归纳，还能直接证明 \term{Craig 插值定理}：若 $\models A\to B$，则必存在仅使用 $A$ 与 $B$ 公共非逻辑符号的公式 $I$（插值公式），使 $\models A\to I$ 且 $\models I\to B$。在现代软件模型检验与 SMT 求解中，理论冲突证明的 Craig 插值被广泛用于自动合成循环不变量与抽象精化谓词。
+\end{remark}
+
+\begin{remark}[Gentzen $\varepsilon_0$ 序数分析与逆向数学五大系统]\label{rem:ch10-ordinal-reverse}\idxtarget{idx:ch10-reverse-mathematics}
+将切消方法从纯一阶逻辑推进至含算术归纳公理的 Peano 算术 $\mathrm{PA}$ 时，普通有限归纳不足以消除归纳切。Gentzen 引入 Cantor 范式下的超限序数直至首个指数不动点
+\[
+  \varepsilon_0 \coloneqq \sup\bigl\{\omega,\ \omega^\omega,\ \omega^{\omega^\omega},\ \dots\bigr\}
+  \qquad (\omega^{\varepsilon_0}=\varepsilon_0),
+\]
+为每个 $\mathrm{PA}$ 推导指派小于 $\varepsilon_0$ 的序数（每次将切阶降 $1$ 伴随序数指数抬升 $\alpha\mapsto\omega^\alpha$），从而在极弱的原始递归算术 $\mathrm{PRA}$ 中仅借助至 $\varepsilon_0$ 的无量词超限归纳 $\mathrm{QF}\text{-}\mathrm{TI}(\varepsilon_0)$ 便证明了 $\mathrm{PA}$ 的一致性 $\mathrm{Con}_{\mathrm{PA}}$。结合第~10.3 节 G\"odel 第二不完备定理，$\mathrm{PA}$ 可证每个严格小于 $\varepsilon_0$ 序数的超限归纳，却恰恰无法证明至 $\varepsilon_0$ 的超限归纳——$\varepsilon_0$ 因而被称为 $\mathrm{PA}$ 的\term{证明论序数}（并在组合上直接体现为 $\mathrm{PA}$ 不可证的 Goodstein 序列终止定理与 Paris--Harrington 强化 Ramsey 定理）。
+
+在现代证明论的另一主线\term{逆向数学}（reverse mathematics）中，数学家在二阶算术框架下按公理强弱将经典数学定理与五套核心子系统（“五大系统”，Big Five）建立逻辑等价：
+\begin{enumerate}
+  \item $\mathrm{RCA}_0$（递归概括与 $\Sigma^0_1$ 归纳，对应可计算数学）：介值定理、可数域的代数闭包存在性；
+  \item $\mathrm{WKL}_0$（$\mathrm{RCA}_0$ 加弱 K\"onig 引理：无限二叉树必有无限路径）：$[0,1]$ 的 Heine--Borel 紧性、Peano 常微分方程解存在性、可数一阶完备性定理与 Brouwer 不动点定理；
+  \item $\mathrm{ACA}_0$（算术概括公理）：Bolzano--Weierstrass 定理、单调有界数列收敛、一般有限分支树 K\"onig 引理与三元 Ramsey 定理；
+  \item $\mathrm{ATR}_0$（算术超限递归）：可数良序可比性、Luzin 解析集分离定理与开博弈决定性；
+  \item $\Pi^1_1\text{-CA}_0$（$\Pi^1_1$ 概括公理）：Cantor--Bendixson 闭集分解定理与 $\Sigma^0_1\land\Pi^0_1$ 博弈决定性。
+\end{enumerate}
 \end{remark}
 
 上述语法与语义性质之间的对应关系可概括为如下交换图：
@@ -320,6 +376,16 @@ Hilbert 式公理系统虽便于元定理归纳，却极不适于逆向搜索证
 (2) 在 L\"ob 定理中取 $\varphi\coloneqq\bot$：因 $\mathrm{Con}_T=\neg\Box\bot$ 与 $\Box\bot\to\bot$ 在经典逻辑下等价，若 $T\vdash\mathrm{Con}_T$，则由 (1) 立得 $T\vdash\bot$，与 $T$ 一致性矛盾。
 \end{proof}
 
+Hilbert--Bernays--L\"ob 条件 (D1)--(D3) 与 L\"ob 定理具有纯粹的模态结构，这催生了以\term{模态逻辑}（modal logic）精确定理化算术可证性的可证性逻辑分支。
+
+\begin{theorem}[模态逻辑 Kripke 完备性与 Solovay 可证性逻辑 $\mathbf{GL}$ 完备定理]\label{thm:ch10-modal-gl}\idxtarget{idx:ch10-provability-logic-gl}
+在命题逻辑中添入一元必然算子 $\Box$（记 $\Diamond\varphi\coloneqq\neg\Box\neg\varphi$）。一个 \term{Kripke 框架} $(W,R)$ 由可能世界集 $W$ 与可达关系 $R\subseteq W\times W$ 构成；附加命题赋值 $V$ 得 Kripke 模型 $\mathcal{K}=(W,R,V)$，其模态语义定义为 $w\models\Box\varphi \iff \forall u\in W\,(w R u \Rightarrow u\models\varphi)$。正规模态逻辑 $\mathbf{K}$ 由命题重言式、分配公理 $\Box(\varphi\to\psi)\to(\Box\varphi\to\Box\psi)$ 及分离与必然化规则（$\vdash\varphi\Rightarrow\vdash\Box\varphi$）生成。
+\begin{enumerate}
+  \item \textbf{Kripke 完备性与框架对应}：$\mathbf{K}$ 对全体 Kripke 框架可靠且完备（通过极大一致集构成的典范模型获证）；附加公理 $\mathbf{T}:\Box\varphi\to\varphi$ 对应自反框架，$\mathbf{4}:\Box\varphi\to\Box\Box\varphi$ 对应传递框架，组合即得经典系统 $\mathbf{S4}$（预序框架）与 $\mathbf{S5}$（等价关系框架）。
+  \item \textbf{G\"odel--L\"ob 可证性逻辑 $\mathbf{GL}$ 与 Solovay 定理}：在 $\mathbf{K}$ 上添入 \term{L\"ob 公理} $\Box(\Box\varphi\to\varphi)\to\Box\varphi$ 得系统 $\mathbf{GL}$（可推出 $\mathbf{4}$ 但拒绝 $\mathbf{T}$）。$\mathbf{GL}$ 对一切\emph{有限、反自反且传递}的 Kripke 框架（即有限严格偏序集；经展开亦对有限严格偏序树）可靠且完备；进一步，\term{Solovay 算术完备性定理}断言：模态公式 $A$ 在 $\mathbf{GL}$ 中可证，当且仅当对任意将命题变元映为 $\mathcal{L}_A$-句子、将 $\Box$ 解释为 $\mathrm{Prov}_{\mathrm{PA}}$ 的算术实现 $*$，均有 $\mathrm{PA}\vdash A^*$。
+\end{enumerate}
+\end{theorem}
+
 作为对角引理的另一项重要推论，算术语言不仅无法完备公理化自身定理，甚至无法在标准模型 $\N$ 中用任何一阶公式\emph{定义}自身的“真句子集合”。
 
 \begin{theorem}[Tarski 真理不可定义定理]\label{thm:ch10-tarski}\idxtarget{idx:ch10-tarski-undefinability}
@@ -329,6 +395,16 @@ Hilbert 式公理系统虽便于元定理归纳，却极不适于逆向搜索证
 \begin{proof}
 反设存在此类真理谓词 $\mathrm{Tr}(x)$。对公式 $\neg\mathrm{Tr}(x)$ 在 $Q$ 中调用引理~\ref{lem:ch10-diagonal}，得说谎者句子 $\lambda$ 使 $Q\vdash \lambda\leftrightarrow\neg\mathrm{Tr}(\overline{\ulcorner\lambda\urcorner})$。因为标准模型 $\N\models Q$，故 $\N\models\lambda\leftrightarrow\neg\mathrm{Tr}(\overline{\ulcorner\lambda\urcorner})$，与 $\mathrm{Tr}$ 定义所要求的 $\N\models\lambda\leftrightarrow\mathrm{Tr}(\overline{\ulcorner\lambda\urcorner})$ 直接矛盾。
 \end{proof}
+
+从算术转向整个现代数学的基础——公理化集合论 $\mathrm{ZFC}$（Zermelo--Fraenkel 集合论加选择公理 $\mathrm{AC}$）——不完备性不再局限于构造性的自指句子，而是直接触及实数连续统基数等核心数学命题：\term{连续统假设}（CH：$2^{\aleph_0}=\aleph_1$）与选择公理 $\mathrm{AC}$ 本身均独立于 $\mathrm{ZF}$。
+
+\begin{theorem}[G\"odel 可构造宇宙 $L$、Cohen 力迫法与 Borel 决定性]\label{thm:ch10-set-forcing}\idxtarget{idx:ch10-cohen-forcing}
+\begin{enumerate}
+  \item \textbf{G\"odel 可构造宇宙 $L$（相对一致性）}：沿全部序数超限递归定义\term{可构造层级}：$L_0\coloneqq\emptyset$，$L_{\alpha+1}\coloneqq\mathrm{Def}(L_\alpha)$（$L_\alpha$ 上全部一阶带参数可定义子集之族），对极限序数 $L_\lambda\coloneqq\bigcup_{\alpha<\lambda} L_\alpha$，记 $L\coloneqq\bigcup_{\alpha\in\mathrm{Ord}} L_\alpha$。$L$ 是满足 $\mathrm{ZF}$ 的最小内模型且在内部满足\term{可构造公理} $V=L$，由此推出 $L\models\mathrm{ZFC}+\mathrm{GCH}$（广义连续统假设 $2^{\aleph_\alpha}=\aleph_{\alpha+1}$）。从而 $\mathrm{Con}(\mathrm{ZF})\implies\mathrm{Con}(\mathrm{ZFC}+\mathrm{CH})$。
+  \item \textbf{Cohen 力迫法（Forcing）与 $\mathrm{CH}$ 的独立性}：设 $M$ 为 $\mathrm{ZFC}$ 的可数传递基模型，$(\mathbb{P},\le)\in M$ 为\term{力迫偏序集}（条件集），取与 $M$ 中每个稠密子集相交的 \term{$M$-泛型滤子} $G\subseteq\mathbb{P}$（由 $M$ 可数性确保存在，但 $G\notin M$），并递归赋值 $\mathbb{P}$-名字生成\term{泛型扩张模型} $M[G]\models\mathrm{ZFC}$。核心\term{力迫定理}表明：对任意公式 $\varphi$，$M[G]\models\varphi[\tau_G]$ 当且仅当存在条件 $p\in G$ 使 $M\models(p\Vdash\varphi(\tau))$（力迫关系在基模型 $M$ 内一阶可定义）。取 $\mathbb{P}$ 为从 $\aleph_2^M\times\omega$ 到 $\{0,1\}$ 的有限部分函数偏序集，它满足\term{可数链条件}（c.c.c.：无不可数反链），从而保持 $M$ 的全部基数与共尾性不塌缩，却向 $M[G]$ 注入 $\aleph_2^M$ 个互异新实数，证得 $M[G]\models\mathrm{ZFC}+\neg\mathrm{CH}$（对称子模型进一步给出 $\mathrm{Con}(\mathrm{ZF}+\neg\mathrm{AC})$）。从范畴拓扑视角看，Cohen 力迫恰与卷一·第~11 章中的 Lawvere--Tierney 双重否定拓扑及层拓朴斯 $\mathrm{Sh}_{\neg\neg}(\mathbb{P})$ 精确对应。
+  \item \textbf{Martin Borel 决定性定理}：考察无穷双人完全信息博弈 $G(A)$（$A\subseteq\omega^\omega$）：甲、乙交替选取自然数 $n_0,n_1,n_2,\dots$，甲胜当且仅当所得无穷序列落入 $A$。尽管利用 $\mathrm{AC}$ 可构造非决定集合，但 Martin 在 $\mathrm{ZFC}$ 中证明：对赋予乘积拓扑的 Baire 空间 $\omega^\omega$ 中任意 \term{Borel 集合} $A$，博弈 $G(A)$ 均\term{决定}（必有一方存在必胜策略）。值得注意的是，Friedman 证明了建立高阶 Borel 决定性本质上需要超限多次迭代幂集公理（远超无替换公理的 Zermelo 集合论 $\mathrm{ZC}$），直观展示了高阶集合论公理对描述集合论的实质性支撑。
+\end{enumerate}
+\end{theorem}
 
 \begin{pitfall}[关于完备性与不完备性的两类经典误解]
 \begin{enumerate}

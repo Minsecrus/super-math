@@ -120,7 +120,7 @@ Lie 多项式性的证明需要 $U(\fg)$ 的余乘法，放在第~\ref{subsec:ch
 
 对表示论的直接推论是：若 $G$ 单连通，取 $H=\GL(V)$，则 $G$ 的有限维表示与 $\fg$ 的有限维表示一一对应。$\SU(n)$ 单连通（由纤维化 $\SU(n)/\SU(n-1)\cong S^{2n-1}$ 归纳），$\SL_n(\C)$ 经极分解形变收缩到 $\SU(n)$，也单连通，所以 $\fsl_n(\C)$ 的有限维表示就是 $\SL_n(\C)$ 的全纯表示，也是 $\SU(n)$ 的连续表示。
 
-\subsection{\texorpdfstring{$\SU(2)\to\SO(3)$}{SU(2) to SO(3)} 的二重覆叠}
+\subsection{\texorpdfstring{$\SU(2)\to\SO(3)$}{SU(2) → SO(3)} 的二重覆叠}
 
 取 $\mathfrak{su}(2)$ 的基 $e_k=-\frac i2\sigma_k$，其中 $\sigma_1,\sigma_2,\sigma_3$ 为 Pauli 矩阵。由 $\sigma_j\sigma_k=\delta_{jk}I+i\sum_l\epsilon_{jkl}\sigma_l$ 得 $[e_1,e_2]=e_3$ 及其轮换，且 $\langle X,Y\rangle=-2\tr(XY)$ 使 $\{e_k\}$ 标准正交。这与 $\R^3$ 上叉积 $e_1\times e_2=e_3$ 的结构常数相同，即 $\mathfrak{su}(2)\cong(\R^3,\times)\cong\fso(3)$；复化后 $\mathfrak{su}(2)\otimes\C\cong\fsl_2(\C)$。
 
@@ -268,6 +268,34 @@ $x\mapsto x\otimes1+1\otimes x$ 是李代数同态 $\fg\to(U(\fg)\otimes U(\fg))
   $\fg=\fsl_2$，$\fh^*\cong\C$（$\lambda\leftrightarrow\lambda(h)$）。$M(\lambda)$ 有基 $v_j=f^jv_\lambda$（$j\ge0$），$hv_j=(\lambda-2j)v_j$，$fv_j=v_{j+1}$，由引理~\ref{lem:ch15-efk}，$ev_j=j(\lambda-j+1)v_{j-1}$。若 $\lambda\notin\Z_{\ge0}$，则 $j\ge1$ 时 $ev_j\neq0$；非零子模是权模，含某个 $v_j$，反复作用 $e$ 得到 $v_0$，所以 $M(\lambda)=L(\lambda)$ 不可约。若 $\lambda=n\in\Z_{\ge0}$，则 $ev_{n+1}=0$，$v_{n+1}$ 是权 $-n-2$ 的最高权向量，由命题~\ref{prop:ch15-verma}(1) 得 $M(-n-2)\to M(n)$，其像为 $\mathrm{span}\{v_j\mid j>n\}$。相应的商有基 $v_0,\dots,v_n$，同构于不可约的 $V(n)$，故这个像是极大真子模，即 $N(n)\cong M(-n-2)$，$L(n)\cong V(n)$。子模 $M(-n-2)$ 在 $M(n)$ 中没有补：补必含权 $n$ 的非零向量，即 $v_0$ 的倍数，而 $v_0$ 生成整个 $M(n)$。这说明 Weyl 完全可约定理（第~14.2 节）中有限维的条件不能去掉。
 \end{example}
 
+\subsection{BGG 范畴 \texorpdfstring{$\mathcal{O}$}{O} 与 BGG 互反律}\label{subsec:ch15-cat-o}
+
+为了系统研究 Verma 模、有限维模及其之间的非分裂扩张，Bernstein--Gelfand--Gelfand 引入了如下满子范畴。
+
+\begin{definition}[BGG 范畴 $\mathcal{O}$]\label{def:ch15-cat-o}
+  \idxtarget{idx:ch15-category-o}设 $\fg = \fn^- \oplus \fh \oplus \fn^+$ 为复半单李代数的三角分解。\textbf{BGG 范畴 $\mathcal{O}$}（BGG category $\mathcal{O}$）由满足以下三条的 $U(\fg)$-模 $M$ 组成：
+  \begin{enumerate}[leftmargin=2em, label=(\arabic*)]
+    \item $M$ 是有限生成 $U(\fg)$-模；
+    \item $M$ 作为 $\fh$-模半单，即 $M = \bigoplus_{\mu \in \fh^*} M_\mu$；
+    \item $M$ 局部 $U(\fn^+)$-有限，即对每个 $v \in M$ 有 $\dim_\C U(\fn^+)v < \infty$。
+  \end{enumerate}
+\end{definition}
+
+所有有限维模、Verma 模 $M(\lambda)$ 与不可约最高权模 $L(\lambda)$ 均属于 $\mathcal{O}$。$\mathcal{O}$ 对子模、商模、有限直和以及与有限维模作张量积封闭，并且每个 $M \in \mathcal{O}$ 的权空间皆有限维、长度有限（既是 Noether 又是 Artin 阿贝尔范畴）。由 \textbf{Harish-Chandra 同态} $Z(U(\fg)) \xrightarrow{\sim} \Sym(\fh)^W$（关于移位 Weyl 作用 $w \cdot \lambda \coloneqq w(\lambda + \rho) - \rho$，使得 $Z(U(\fg))$ 在 $M(\lambda)$ 与 $M(\mu)$ 上有相同中心特征标 $\chi_\lambda = \chi_\mu$ 当且仅当 $\mu \in W \cdot \lambda$），范畴 $\mathcal{O}$ 按广义中心特征标直和分解为\textbf{块}（blocks）$\mathcal{O} = \bigoplus_\chi \mathcal{O}_\chi$，每个块仅有有限个单对象 $\{L(w \cdot \lambda)\}$。此外，每个 $L(\lambda)$ 在 $\mathcal{O}$ 中存在唯一的不可分解投射覆盖 $P(\lambda) \onto L(\lambda)$，故 $\mathcal{O}$ 具有足够多投射对象。
+
+\begin{theorem}[BGG 互反律]\label{thm:ch15-bgg-reciprocity}
+  对每个 $\lambda \in \fh^*$，不可分解投射模 $P(\lambda) \in \mathcal{O}$ 拥有有限长的 \textbf{Verma 旗}（标准滤链）$0 = F_0 \subset F_1 \subset \cdots \subset F_k = P(\lambda)$，使各逐次商 $F_i/F_{i-1} \cong M(\mu_i)$。记 $M(\mu)$ 在 $P(\lambda)$ 的 Verma 旗中出现的重数为 $(P(\lambda) : M(\mu))$，记 $L(\lambda)$ 在 $M(\mu)$ 的合成列中出现的重数为 $[M(\mu) : L(\lambda)]$。则二者与旗或合成列的选取无关，且满足 \textbf{BGG 互反律}（BGG reciprocity）：
+  \[
+    (P(\lambda) : M(\mu)) = [M(\mu) : L(\lambda)].
+  \]
+\end{theorem}
+
+证明从略（关键是利用 $\mathcal{O}$ 上的反变正合对偶函子 $M \mapsto M^\vee$ 保持单对象 $L(\lambda)^\vee \cong L(\lambda)$，结合 $\Ext^1_{\mathcal{O}}(M(\mu), M(\nu)^\vee) = 0$，由同调维数计算 $\dim \Hom_{\mathcal{O}}(P(\lambda), M(\mu)^\vee)$ 得到左右两边的相等）。
+
+\begin{example}[$\fsl_2$ 主块 $\mathcal{O}_0$]\label{ex:ch15-cat-o-sl2}
+  对 $\fg = \fsl_2$，主块 $\mathcal{O}_0$（与平凡表示 $L(0)$ 同中心特征标）含两个单对象 $L(0)$ 与 $L(-2) = M(-2)$，以及非分裂短正合列 $0 \to M(-2) \to M(0) \to L(0) \to 0$。由于 $0$ 在 $W \cdot 0 = \{0, -2\}$ 中极大，$M(0)$ 在 $\mathcal{O}_0$ 中投射，即 $P(0) = M(0)$，对应 $(P(0):M(0)) = 1 = [M(0):L(0)]$ 与 $(P(0):M(-2)) = 0 = [M(-2):L(0)]$；而 $L(-2)$ 的投射覆盖 $P(-2)$ 位于非分裂正合列 $0 \to M(0) \to P(-2) \to M(-2) \to 0$ 中，其 Verma 旗重数 $(P(-2):M(-2)) = (P(-2):M(0)) = 1$ 恰与合成重数 $[M(-2):L(-2)] = [M(0):L(-2)] = 1$ 一致。对一般半单李代数，合成重数 $[M(w \cdot 0) : L(y \cdot 0)]$ 由第~16.3 节 Kazhdan--Lusztig 多项式在 $q = 1$ 处的值给出（Kazhdan--Lusztig 猜想，由 Beilinson--Bernstein 局部化与 $D$-模理论证明）。
+\end{example}
+
 % ============================================================================
 \section{最高权理论与紧李群}\label{sec:ch15-highest-weight}
 % ============================================================================
@@ -399,6 +427,35 @@ $K=S^1$ 时 $\widehat K=\{z\mapsto z^n\}$，定理就是 Fourier 级数的完备
 \end{theorem}
 
 证明从略；关键是把截面空间等同为诱导模 $\{\varphi\colon G\to\C\mid\varphi(gb)=\lambda(b)\varphi(g)\}$（$\lambda$ 经 $B\to T$ 视为 $B$ 的特征标，$G$ 以左平移作用），再由 Frobenius 互反律与最高权理论确定这个 $G$-模；Bott 部分则用 $\PP^1$-纤维化逐个单反射地移动权。$\SL_2$ 时这些 $\varphi$ 恰是 $g$ 的第一列分量的 $n$ 次齐次多项式。在 $\SL_2$ 情形 $G/B=\PP^1$，$\mathcal L_n=\OO(n)$，$\rho=1$：$\lambda=-1$ 时 $\lambda+\rho=0$ 被反射固定，上同调全为零；$\lambda=-n-2$ 时 $s(\lambda+\rho)=n+1$，$\ell(s)=1$，$H^1\cong V(n)^*$，与上面的直接计算一致。
+
+\subsection{非紧实李群表示与 Harish-Chandra \texorpdfstring{$(\fg, K)$}{(g, K)}-模}\label{subsec:ch15-gk-modules}
+
+与紧李群（定理~\ref{thm:ch15-peter-weyl}）截然不同，非紧单李群不存在非平凡的有限维酉表示：例如对连续同态 $\rho \colon \SL_2(\R) \to \mathrm{U}(n)$，共轭关系 $\mathrm{diag}(a, a^{-1})\begin{psmallmatrix}1 & t \\ 0 & 1\end{psmallmatrix}\mathrm{diag}(a^{-1}, a) = \begin{psmallmatrix}1 & a^2 t \\ 0 & 1\end{psmallmatrix}$ 在 $a \to 0$ 时结合 $\mathrm{U}(n)$ 的紧性迫使幺幂元落入 $\Ker\rho$，从而 $\rho$ 平凡。因此，非紧半单李群的酉表示论本质上是无穷维的。Harish-Chandra 发现，借助极大紧子群 $K$ 的有限向量，可把无穷维分析表示精确转化为纯代数对象。
+
+\begin{definition}[Harish-Chandra $(\fg, K)$-模]\label{def:ch15-gk-module}
+  \idxtarget{idx:ch15-harish-chandra}设 $G$ 为中心有限的连通实半单李群，$K \subset G$ 为极大紧子群（来自第~14.3 节 Cartan 与 Iwasawa 分解 $G = KAN$），$\fg = (\Lie G) \otimes_\R \C$，$\mathfrak{k} = (\Lie K) \otimes_\R \C$。一个 $\fg$-模 $V$ 若同时配有局部有限的连续 $K$-表示结构（即 $V$ 是有限维 $K$-表示的代数直和），满足：(1) $K$-作用的微分与 $\mathfrak{k} \subset \fg$ 的作用一致；(2) 对一切 $k \in K$、$X \in \fg$、$v \in V$ 有 $k \cdot (X \cdot v) = (\Ad_k X) \cdot (k \cdot v)$，则称为 \textbf{$(\fg, K)$-模}（$(\fg, K)$-module）。若 $V$ 作为 $U(\fg)$-模有限生成且每个不可约 $K$-表示在 $V$ 中至多出现有限次（\textbf{容许性}，admissibility），则称 $V$ 为 \textbf{Harish-Chandra 模}（Harish-Chandra module）。
+\end{definition}
+
+\begin{theorem}[Harish-Chandra 容许性与代数化定理，陈述]\label{thm:ch15-harish-chandra}
+  设 $(\pi, \mathcal{H})$ 为 $G$ 在 Hilbert 空间上的不可约酉表示。令 $\mathcal{H}_{K\text{-fin}}$ 为其 $K$-有限向量（生成有限维 $K$-不变子空间的向量）全体。则 $\mathcal{H}_{K\text{-fin}}$ 含于光滑向量空间中，构成不可约的 Harish-Chandra $(\fg, K)$-模；并且两个不可约酉表示酉等价当且仅当它们的 Harish-Chandra $(\fg, K)$-模同构。
+\end{theorem}
+
+最小而最具代表性的非紧实单李群是 $G = \SL_2(\R)$，其极大紧子群 $K = \SO(2)$（由 $k_\theta = \begin{psmallmatrix}\cos\theta & -\sin\theta \\ \sin\theta & \cos\theta\end{psmallmatrix}$ 组成）。在 $\fg = \fsl_2(\C)$ 中取 Cayley 变换基
+\[
+  \begin{aligned}
+    H &= \begin{pmatrix}0 & i \\ -i & 0\end{pmatrix} \in \mathfrak{k}, \\
+    E &= \frac12\begin{pmatrix}1 & -i \\ -i & -1\end{pmatrix}, \qquad
+    F = \frac12\begin{pmatrix}1 & i \\ i & -1\end{pmatrix},
+  \end{aligned}
+\]
+则 $[H, E] = 2E$、$[H, F] = -2F$、$[E, F] = H$，且 $k_\theta = \exp(i\theta H)$ 在 $H$ 的特征值 $m \in \Z$ 空间 $V_m$ 上作用为 $e^{im\theta}$。按 $K$-权集 $\{m : V_m \neq 0\}$（每重数至多为 $1$）与 Casimir 算子特征值，Bargmann 完整分类了 $\SL_2(\R)$ 的全部不可约酉表示：
+\begin{enumerate}[leftmargin=2em, label=(\arabic*)]
+  \item \textbf{主系列表示}（principal series）$\mathcal{P}_{\varepsilon, i\tau}$（$\varepsilon \in \{0, 1\}$，$\tau \in \R$；经 Iwasawa 分解的抛物诱导 $\Ind_{MAN}^G(\sgn^\varepsilon \otimes |\cdot|^{i\tau} \otimes 1)$ 得到）：$K$-权取遍全部满足 $m \equiv \varepsilon \pmod 2$ 的整数（$\varepsilon = 1, \tau = 0$ 时裂为两个极限离散系列）；
+  \item \textbf{补系列表示}（complementary series）$\mathcal{C}_\nu$（$0 < \nu < 1$）：$K$-权为全部偶数 $2\Z$；
+  \item \textbf{离散系列表示}（discrete series）$\mathcal{D}_n^+$ 与 $\mathcal{D}_n^-$（整数 $n \ge 2$，实现为 $L^2(\SL_2(\R))$ 的不可约闭子表示）：$\mathcal{D}_n^+$ 的 $K$-权为 $n, n+2, n+4, \dots$（最低权向量被 $F$ 零化），$\mathcal{D}_n^-$ 的 $K$-权为 $-n, -n-2, -n-4, \dots$（最高权向量被 $E$ 零化）；另有极限离散系列 $\mathcal{D}_1^\pm$；
+  \item 平凡表示 $\C$（唯一有限维酉表示）。
+\end{enumerate}
+在紧情形的 Peter--Weyl 定理（定理~\ref{thm:ch15-peter-weyl}）处，$L^2(K)$ 是纯离散直和；对非紧群 $\SL_2(\R)$，Plancherel 分解将 $L^2(\SL_2(\R))$ 拆为离散系列 $\mathcal{D}_n^\pm$ 的直和加上主系列 $\mathcal{P}_{\varepsilon, i\tau}$ 的连续直积分。在算术中，第~18.2 节权 $n$ 的全纯模形式恰对应于 $L^2(\Gamma \backslash \SL_2(\R))$ 中由离散系列 $\mathcal{D}_n^+$ 产生的自守表示。
 
 % ============================================================================
 \section{符号镜像：Freudenthal 重数公式}\label{sec:ch15-code}
@@ -562,7 +619,7 @@ end Sl2Verma
 \begin{masterbox}[分类不变量账本与跨章贯通]
   \begin{itemize}[leftmargin=1.6em]
     \item \textbf{李群的完全不变量}：单连通李群 $\leftrightarrow$ 有限维李代数（范畴等价）；以 $\fg$ 为李代数的连通李群 $\leftrightarrow$ 单连通群 $\tilde G$ 的离散中心子群 $\Gamma\cong\pi_1$。复半单情形 $Z(\tilde G)$ 与 $P/Q$ 对偶（$\SL_{n+1}$ 的中心为 $\mu_{n+1}$，$[P:Q]=n+1$），$L(\lambda)$ 下降到 $\tilde G/\Gamma$ 当且仅当 $\Gamma$ 在其上平凡。
-    \item \textbf{表示的完全不变量}：复半单 $\fg$ 的有限维不可约表示 $\leftrightarrow$ 支配整权 $P^+$；一般有限维表示由重数函数 $P^+\to\Z_{\ge0}$ 或特征标 $\operatorname{ch}V\in\Z[P]^W$ 完全决定，特征标由 Weyl 公式、Kostant 公式或 Freudenthal 递推计算。$\fsl_2$ 的表示由 $\chi_V(q)$ 决定，等价于 $e$ 的 Jordan 型。紧连通李群 $K$ 的不可约表示 $\leftrightarrow$ $X^*(T)$ 中的支配权，$L^2(K)$ 按 $\widehat K$ 分解。
+    \item \textbf{表示的完全不变量}：复半单 $\fg$ 的有限维不可约表示 $\leftrightarrow$ 支配整权 $P^+$；一般有限维表示由重数函数 $P^+\to\Z_{\ge0}$ 或特征标 $\operatorname{ch}V\in\Z[P]^W$ 完全决定，特征标由 Weyl 公式、Kostant 公式或 Freudenthal 递推计算。$\fsl_2$ 的表示由 $\chi_V(q)$ 决定，等价于 $e$ 的 Jordan 型。在无穷维方面，BGG 范畴 $\mathcal{O}$ 经 BGG 互反律将投射覆盖的 Verma 旗重数与 Verma 模合成重数对偶起来；紧连通李群 $K$ 的不可约表示 $\leftrightarrow$ $X^*(T)$ 中的支配权，$L^2(K)$ 按 $\widehat K$ 离散分解，而非紧半单李群的酉表示经 Harish-Chandra $(\fg, K)$-模代数化（$\SL_2(\R)$ 含主系列、补系列与离散系列）。
     \item \textbf{障碍}：群表示积分的障碍是 $\Gamma$ 的作用（$\SO(3)$ 上只有偶数最高权）；无限维完全可约性的失效由 $M(n)\supset M(-n-2)$ 的非分裂扩张体现；特征 $p$ 中 $x^p$ 是本原元，BCH 公式的分母 $1/n$ 无法使用。
     \item \textbf{跨章接口}：根系、Weyl 群与 Cartan 矩阵来自第~14 章；$U(\fg)$ 是余交换 Hopf 代数的基本例子，其 $q$-形变 $U_q(\fsl_2)$ 的 $n+1$ 维不可约表示把定理~\ref{thm:ch15-sl2}(1) 中的整数系数换成量子数，$K$ 在其上的迹 $q^n+q^{n-2}+\cdots+q^{-n}=[n+1]_q$ 正是 $\chi_{V(n)}(q)$（第~16.2--16.3 节），Borel 子群与 Bruhat 分解见第~16.1 节；$\fgl_N$ 的最高权与 Schur--Weyl 对偶中的分拆相对应，Weyl 特征标公式对 $\fsl_N$ 化为 Schur 多项式的双交错式（第~3.3 节，习题~15.5）；$\PP^1$ 的上同调计算见第~13.1 节。$U\dashv$ 遗忘与诱导 $\dashv$ 限制见卷一·第~6 章；Peter--Weyl 定理依赖紧自伴算子的谱定理（卷二·第~12 章），$S^1$ 情形即 Fourier 级数（卷二·第~9 章）；紧李群作为主丛的结构群与规范群、$\Spin(3)=\SU(2)$ 与旋量出现在卷四·第~14--16 章。
   \end{itemize}

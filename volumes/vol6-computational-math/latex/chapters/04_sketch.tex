@@ -174,6 +174,58 @@
 考虑 $8$ 个环形等距节点上的三点平滑算子（每个节点保留自身权重 $\frac{1}{2}$ 并各取左右邻权重 $\frac{1}{4}$，真迹为 $\Tr(S)=4$）。将下标按模 $8$ 循环，合并对称边项得 $Q = 4 + \frac{1}{2}\sum_{i=1}^8 z_i z_{i+1}$。任意两条不同相邻边至少含一个非共享端点，故边积之间两两不相关（方差均为 $1$），从而精确方差 $\Var(Q) = \frac{1}{4}\cdot 8 = 2$；进一步记相邻异号边数为 $D$（闭环上 $D$ 必为偶数），则 $Q = 8 - D\in\{0,2,4,6,8\}$。独立平均 $s=32$ 次黑盒探针即可把标准差压降至 $\sqrt{2/32} = \frac{1}{4}$，全过程无需读取矩阵任何单个元素。
 \end{example}
 
+在例~\ref{ex:ch4-hutchinson-trace} 的经典 Hutchinson 迹估计中，中心极限定理决定了要将相对误差降至 $\varepsilon$ 需要 $O(1/\varepsilon^2)$ 次矩阵-向量乘探针。若矩阵具有哪怕温和衰减的谱，将随机化低秩缩减（定理~\ref{thm:ch4-rsvd-frob}）与剩余空间上的 Hutchinson 估计结合，即可把查询复杂度由 $O(1/\varepsilon^2)$ 显著降为 $O(1/\varepsilon)$。
+
+\begin{theorem}[Hutch++ 随机迹估计与 $O(1/\varepsilon)$ 矩阵-向量乘复杂度]\label{thm:ch4-hutchpp}\idxtarget{idx:ch4-hutchpp}
+设 $A\in\R^{n\times n}$ 对称半正定（$A\succeq 0$），总矩阵-向量乘预算为 $m = 3s$（$s\ge 4$）。\textbf{Hutch++ 算法}（Hutch++ stochastic trace estimator）独立抽取两个标准高斯（或 Rademacher）随机测试阵 $S, G \in \R^{n\times s}$：先对 $Y = A S$ 作精简 QR 得到标准正交基 $Q\in\R^{n\times s}$（$P_Q \coloneqq Q Q^T$），精确计算低秩投影迹 $\Tr(Q^T A Q)$，再在正交补上对余项 $R \coloneqq (I - P_Q) A (I - P_Q)$ 用 $G = [g_1,\dots,g_s]$ 执行 Hutchinson 估计：
+\begin{equation}\label{eq:ch4-hutchpp}
+  \widehat{T}_{\mathrm{Hutch++}}(A)
+  \coloneqq \Tr(Q^T A Q) + \frac{1}{s}\sum_{j=1}^{s} g_j^T (I - P_Q) A (I - P_Q) g_j.
+\end{equation}
+总计仅需 $3s$ 次 $Av$ 运算（$AS$、$AQ$ 与 $A((I-P_Q)G)$ 各 $s$ 次），且满足：
+\begin{enumerate}
+  \item \textbf{严格无偏性}：$\E\bigl[\widehat{T}_{\mathrm{Hutch++}}(A)\bigr] = \Tr(A)$；
+  \item \textbf{二次加速均方误差界}：存在绝对常数 $C > 0$（对标准高斯测试阵可取 $C \le 16$），使得
+  \begin{equation}\label{eq:ch4-hutchpp-var}
+    \E\Bigl[\bigl(\widehat{T}_{\mathrm{Hutch++}}(A) - \Tr(A)\bigr)^2\Bigr]
+    \le \frac{C}{s^2}\,\bigl(\Tr(A)\bigr)^2.
+  \end{equation}
+  由 Chebyshev 不等式，欲以至少 $1-\delta$ 的概率达到 $|\widehat{T}_{\mathrm{Hutch++}}(A) - \Tr(A)| \le \varepsilon\Tr(A)$，仅需 $m = O\bigl(\frac{1}{\varepsilon\sqrt{\delta}}\bigr)$ 次矩阵-向量乘（独立重复取中位数可将 $\delta$ 依赖进一步降为 $O\bigl(\frac{1}{\varepsilon}\log\frac{1}{\delta}\bigr)$），较朴素 Hutchinson 的 $O(1/\varepsilon^2)$ 实现平方级加速。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 固定第一阶段随机阵 $S$（从而固定 $Q$ 与 $R = (I-P_Q)A(I-P_Q)$）。由于 $G$ 与 $S$ 独立且每列满足 $\E[g_j g_j^T] = I_n$，条件期望为
+\[
+  \E\bigl[\widehat{T}_{\mathrm{Hutch++}}(A)\mid S\bigr]
+  = \Tr(Q^T A Q) + \Tr(R)
+  = \Tr(P_Q A) + \Tr\bigl((I-P_Q)A\bigr) = \Tr(A),
+\]
+其中利用了迹的循环不变性与投影幂等性 $P_Q^2 = P_Q$、$(I-P_Q)^2 = I-P_Q$。再对 $S$ 取全期望即得无偏性。
+
+(2) 由正交分解，条件方差恰等于第二项关于 $G$ 的条件方差。对任意对称矩阵 $R$ 与独立标准高斯向量 $g\sim\mathcal{N}(0,I_n)$，将其正交对角化为 $R = U\Lambda U^T$ 并利用高斯旋转不变性得 $g^T R g \overset{d}{=} \sum_i \lambda_i z_i^2$（$z_i\overset{\mathrm{i.i.d.}}{\sim}\mathcal{N}(0,1)$），因 $\Var(z_i^2) = 2$ 故 $\Var(g^T R g) = 2\sum_i \lambda_i^2 = 2\|R\|_F^2$（Rademacher 向量下亦有 $\Var(g^T R g) = 2\sum_{i\neq j} R_{ij}^2 \le 2\|R\|_F^2$）。于是
+\[
+  \E\Bigl[\bigl(\widehat{T}_{\mathrm{Hutch++}}(A)-\Tr(A)\bigr)^2 \mid S\Bigr]
+  = \frac{1}{s}\Var(g_1^T R g_1\mid S)
+  \le \frac{2}{s}\,\|R\|_F^2.
+\]
+接着用半正定谱尾控界与定理~\ref{thm:ch4-rsvd-frob} 估计 $\E\|R\|_F^2$。设 $A$ 的特征值为 $\lambda_1\ge\cdots\ge\lambda_n\ge 0$。对任意整数 $1\le k < s-1$，由单调性 $k\lambda_{k+1} \le \sum_{i=1}^k \lambda_i \le \Tr(A)$ 得 $\lambda_{k+1} \le \Tr(A)/k$，从而截断尾 Frobenius 范数平方满足确定性上界
+\[
+  \sum_{j > k} \lambda_j^2
+  \le \lambda_{k+1}\sum_{j > k}\lambda_j
+  \le \frac{\Tr(A)}{k}\cdot\Tr(A) = \frac{\bigl(\Tr(A)\bigr)^2}{k}.
+\]
+另一方面，因正交投影不增大 Frobenius 范数，有 $\|R\|_F^2 = \|(I-P_Q)A(I-P_Q)\|_F^2 \le \|(I-P_Q)A\|_F^2$。取 $k \coloneqq \lfloor s/2 \rfloor$ 与过采样 $p \coloneqq s - k \ge s/2$，对标准高斯草图 $S\in\R^{n\times(k+p)}$ 应用定理~\ref{thm:ch4-rsvd-frob} 式 \eqref{eq:ch4-rsvd-exp}（此处 $s\ge 4$ 保证 $p\ge 2$ 且 $\frac{k}{p-1}\le 2$）：
+\[
+  \E\|R\|_F^2
+  \le \E\|(I - P_Q) A\|_F^2
+  \le \left(1 + \frac{k}{p-1}\right)\sum_{j > k}\lambda_j^2
+  \le 3\cdot\frac{\bigl(\Tr(A)\bigr)^2}{\lfloor s/2\rfloor}
+  \le \frac{8}{s}\,\bigl(\Tr(A)\bigr)^2.
+\]
+代入条件方差并对 $S$ 取期望，立得 $\E\bigl[(\widehat{T}_{\mathrm{Hutch++}}(A)-\Tr(A))^2\bigr] \le \frac{16}{s^2}(\Tr(A))^2$，式 \eqref{eq:ch4-hutchpp-var} 证毕。
+\end{proof}
+
 % ----------------------------------------------------------------------------
 \section{Nystr\"om 低秩核逼近与杠杆分数采样}\label{sec:ch4-nystrom-leverage}
 % ----------------------------------------------------------------------------
@@ -265,6 +317,45 @@
   \item \textbf{杠杆分数采样}赋予第 $100$ 行概率 $p_{100} = \frac{\ell_{100}}{2} = \frac{1}{2}$，遗漏该行的概率降至 $2^{-10} < 0.1\%$，同时将缩放方差 \eqref{eq:ch4-lev-var} 从均匀采样的 $\frac{1}{s}\bigl(100(1+\frac{1}{99})-2\bigr)\approx \frac{99}{s}$ 降至最优值 $\frac{2}{s}$。
 \end{itemize}
 \end{example}
+
+行重要性采样的思想同样能把经典的逐行投影迭代法转化为不依赖行排列顺序、具备显式指数收敛速率的现代随机线性方程求解器。
+
+\begin{theorem}[随机 Kaczmarz 算法与 Strohmer--Vershynin 指数收敛定理]\label{thm:ch4-rand-kaczmarz}\idxtarget{idx:ch4-randomized-kaczmarz}
+设相容线性方程组 $Ax = b$（$A\in\R^{m\times n}$ 列满秩，所有行向量 $a_i^T\neq 0$，$x_*$ 为唯一解）。定义按行欧氏范数平方加权的重要性分布 $p_i \coloneqq \frac{\|a_i\|_2^2}{\|A\|_F^2}$（$i=1,\dots,m$）。\textbf{随机 Kaczmarz 算法}（randomized Kaczmarz method）从任一初值 $x_0\in\R^n$ 出发，每步独立抽取行指标 $i_k\sim p$，并将当前点正交投影至第 $i_k$ 条超平面 $a_{i_k}^T x = b_{i_k}$：
+\begin{equation}\label{eq:ch4-rk-update}
+  x_{k+1} = x_k + \frac{b_{i_k} - a_{i_k}^T x_k}{\|a_{i_k}\|_2^2}\,a_{i_k}.
+\end{equation}
+记缩放 Frobenius 条件数 $\cond_F(A) \coloneqq \|A\|_F \|A^+\|_2 = \frac{\|A\|_F}{\sigma_{\min}(A)}$（满足 $\sqrt{n}\le \cond_F(A)\le \sqrt{n}\,\cond_2(A)$）。则对任意 $k\ge 0$，均方误差严格满足指数收敛界
+\begin{equation}\label{eq:ch4-rk-rate}
+  \E\|x_k - x_*\|_2^2
+  \le \left(1 - \frac{1}{\cond_F(A)^2}\right)^k \|x_0 - x_*\|_2^2.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+记误差 $e_k \coloneqq x_k - x_*$。因系统相容满足 $b_i = a_i^T x_*$，式 \eqref{eq:ch4-rk-update} 改写为
+\[
+  e_{k+1} = e_k - \frac{a_{i_k}^T e_k}{\|a_{i_k}\|_2^2}\,a_{i_k}
+  = \left(I_n - \frac{a_{i_k} a_{i_k}^T}{\|a_{i_k}\|_2^2}\right) e_k.
+\]
+由于 $\frac{a_{i_k} a_{i_k}^T}{\|a_{i_k}\|_2^2}$ 为正交投影阵，勾股定理给出精确单步收缩恒等式
+\[
+  \|e_{k+1}\|_2^2 = \|e_k\|_2^2 - \frac{(a_{i_k}^T e_k)^2}{\|a_{i_k}\|_2^2}.
+\]
+条件于 $x_k$ 对随机行指标 $i_k \sim p$ 取期望，采样权重中的 $\|a_i\|_2^2$ 恰好与分母相消：
+\[
+  \E\bigl[\|e_{k+1}\|_2^2 \mid x_k\bigr]
+  = \|e_k\|_2^2 - \sum_{i=1}^{m} \frac{\|a_i\|_2^2}{\|A\|_F^2}\cdot\frac{(a_i^T e_k)^2}{\|a_i\|_2^2}
+  = \|e_k\|_2^2 - \frac{\|A e_k\|_2^2}{\|A\|_F^2}.
+\]
+利用列满秩矩阵的最小奇异值下界 $\|A e_k\|_2^2 \ge \sigma_{\min}(A)^2 \|e_k\|_2^2$ 得
+\[
+  \E\bigl[\|e_{k+1}\|_2^2 \mid x_k\bigr]
+  \le \left(1 - \frac{\sigma_{\min}(A)^2}{\|A\|_F^2}\right)\|e_k\|_2^2
+  = \left(1 - \frac{1}{\cond_F(A)^2}\right)\|e_k\|_2^2.
+\]
+两边取全期望并对 $k$ 递推即证式 \eqref{eq:ch4-rk-rate}。与循环遍历行的确定性 Kaczmarz 算法可能因相邻行高度共线而严重停滞不同，随机 Kaczmarz 的收敛率与行排列顺序无关、对行缩放完全不变，且单步仅需 $O(\operatorname{nnz}(a_{i_k}))$ 运算，无需扫描整个矩阵；若系统带噪声不相容（$b = Ax_* + r$），同样分析表明均方误差指数收敛至 $\frac{\|r\|_2^2}{\sigma_{\min}(A)^2}$ 邻域（对应欧氏半径 $\frac{\|r\|_2}{\sigma_{\min}(A)}$）。
+\end{proof}
 
 \begin{pitfall}[后验误差诊断陷阱：切忌复用训练草图]
 定理~\ref{thm:ch4-rsvd-frob} 给出的是期望误差界，单次随机运行仍需轻量级的\term{后验误差验证}。令残差 $E \coloneqq A - Q Q^T A$，抽取少量与 $\Omega$ \emph{独立}的标准高斯测试向量 $g_1,\dots,g_r\sim\mathcal{N}(0, I_n)$，则 $\frac{1}{r}\sum_{j=1}^r \|E g_j\|_2^2$ 是 $\|E\|_F^2$ 的无偏估计（详见习题~\ref{ex:ch4-5}），且 $\max_j \|E g_j\|_2$ 可高概率圈定 $\|E\|_2$。不可把原训练草图 $\Omega$ 的列当作误差检验向量——因为按定义 $(I - Q Q^T)A\Omega \equiv 0$，复用训练草图会恒给出“零误差”的误导结果。

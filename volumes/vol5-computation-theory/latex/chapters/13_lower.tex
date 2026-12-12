@@ -13,7 +13,7 @@
 \end{intuition}
 
 % ----------------------------------------------------------------------------
-\section{非一致电路、\texorpdfstring{$\AC^0$}{AC0} 切换引理、归结证明下界与自然证明障碍}\label{sec:ch13-circuits-proofs}
+\section{非一致电路、\texorpdfstring{$\AC^0$}{AC0} 切换引理、归结证明下界与三大障碍}\label{sec:ch13-circuits-proofs}
 % ----------------------------------------------------------------------------
 
 图灵机以同一份有限代码处理一切长度的输入（一致计算）；若允许为每个长度 $n$ 独立定制逻辑电路，便进入非一致电路复杂度世界。
@@ -101,6 +101,39 @@
 另一方面，幸存自由变元数 $N_*$ 服从二项分布 $\mathrm{Bin}(n, p_{\mathrm{tot}})$，均值 $\mu = n p_{\mathrm{tot}}$。只要 $M \le 2^{\frac{1}{30} n^{1/(d-1)}}$（对充分大 $n$），就有 $s \le \frac{1}{25} n^{1/(d-1)}$，从而 $\mu = \frac{n}{10(10s)^{d-2}} > 4s$。由 Chebyshev 不等式，$\Prob[N_* \le s] < \frac{1}{4}$。故必存在某个具体限制 $\rho$ 同时满足：(a) 限制后电路仅依赖至多 $s$ 个变元；(b) 幸存自由变元数 $N_* > s$。但 $\mathrm{PARITY}_n|_\rho$ 仍是全部 $N_*$ 个幸存变元的异或（或其取反），翻转任意一个幸存变元都会反转输出，不可能仅由至多 $s < N_*$ 个变元决定。矛盾表明必有 $M = 2^{\Omega(n^{1/(d-1)})}$。
 \end{proof}
 
+在常深度无模门电路 $\AC^0$ 与一般多项式电路 $\cPpoly$ 之间，存在着一片结构丰富的电路复杂度“中间地带”：一方面放宽门基（引入模门 $\mathrm{MOD}_m$ 或取消非门得到单调电路）或改用有界宽分支程序，可借助多项式法、向日葵引理、非可解群对称性与算法到下界桥梁获得一系列标志性精确刻画与下界。
+
+\begin{theorem}[电路复杂度中间地带的四大标志性定理]\label{thm:ch13-circuit-middle}\idxtarget{idx:ch13-smolensky-polynomial}\idxtarget{idx:ch13-barrington-theorem}
+记 $\AC^0[m]$ 为在 $\AC^0$ 基础上增配无界扇入模 $m$ 门（当输入和不被 $m$ 整除时输出 $1$）的常深度多项式电路类，令 $\mathsf{ACC}^0 \coloneqq \bigcup_{m\ge 2}\AC^0[m]$。成立以下四项结果：
+\begin{enumerate}
+  \item \textbf{Smolensky 多项式法（$\AC^0[p]$ 下界）}：对任意两个互异素数 $p\neq q$，有 $\mathrm{MOD}_q \notin \AC^0[p]$；具体地，任意计算 $\mathrm{MOD}_q$ 的深度-$d$ $\AC^0[p]$ 电路规模必为 $2^{\Omega(n^{1/(2d)})}$。
+  \item \textbf{Razborov 单调电路下界}：仅含 $\{\land,\lor\}$（无 $\neg$ 门）的单调布尔电路判定 $n$ 顶点图是否含 $k$-团（取 $k=\lfloor n^{1/3}\rfloor$）至少需要规模 $2^{\Omega(n^{1/6})}$（经 Alon--Boppana 强化；由此单调 $\cNP$ 与单调 $\cP$ 严格分离）。
+  \item \textbf{Barrington 定理（$\NC^1 = \mathrm{BWBP}$）}：任何语言 $L$ 属于 $\NC^1$，当且仅当它可由\emph{固定宽度 $5$}、多项式长度的分层\term{分支程序}（bounded-width branching program, $\mathrm{BWBP}$）计算。
+  \item \textbf{Williams 算法到下界定理（$\mathsf{NEXP}\not\subseteq\mathsf{ACC}^0$）}：存在属于 $\mathsf{NEXP}$ 的语言不能由任何非一致 $\mathsf{ACC}^0$ 电路族计算。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+下面逐项给出核心证明结构（重点展示多项式法与非可解群对易子构造的完整机制）：
+
+(1) \textbf{Smolensky 多项式法}：设深度为 $d$、规模为 $S$ 的 $\AC^0[p]$ 电路 $C$ 计算 $\mathrm{MOD}_q$。第一步（低次概率逼近）：在 $\F_p$ 上将每个 $\mathrm{MOD}_p$ 门精确写为 $(p-1)$ 次多项式 $(\sum y_i)^{p-1}$；对每个无界扇入 $\lor(y_1,\dots,y_m)$ 门，独立均匀抽取 $r$ 个子集 $I_1,\dots,I_r\subseteq[m]$，构造 $r(p-1)$ 次多项式 $1-\prod_{j=1}^r\bigl(1-(\sum_{i\in I_j} y_i)^{p-1}\bigr)$——若全零则恒出 $0$，若至少有一位为 $1$ 则每组随机模 $p$ 和非零概率至少 $1/2$，故单门失误率至多 $2^{-r}$。取 $r=\lceil\log_2(10 q S)\rceil$ 沿 $d$ 层复合，可对全部 $q$ 个添置常数 $1$ 位的平移电路 $C_a(x)\coloneqq 1-C(x, 1^a)$（$a=0,\dots,q-1$，分别指示 $\sum x_i\equiv -a\pmod q$）构造次数 $D\le (r(p-1))^d = O((\log S)^d)$ 的多项式 $P_a\in\F_p[x_1,\dots,x_n]$，使每个 $P_a$ 的误差率至多 $\frac{1}{10q}$。第二步（维数上界矛盾）：取含本原 $q$ 次单位根 $\omega$ 的扩域 $\F_{p^s}$（因 $p\neq q$ 必存在），作线性换元 $z_i\coloneqq 1+(\omega-1)x_i\in\{1,\omega\}$，于是单片乘积 $z_1\cdots z_n = \omega^{\sum x_i} = \sum_{a=0}^{q-1}\omega^{-a} C_a(x)$ 在至少 $\frac{9}{10}$ 比例的集合 $U\subseteq\{1,\omega\}^n$ 上与次数 $\le D$ 的线性组合多项式 $\widetilde{P}(z)\coloneqq\sum_{a=0}^{q-1}\omega^{-a} P_a(x(z))$ 一致。由于在 $\{1,\omega\}$ 上恒有仿射逆关系 $z_i^{-1}=1+\omega^{-1}-\omega^{-1}z_i$，在 $U$ 上任何次数 $>n/2$ 的多线性单项式 $z_S$ 均可写为 $\widetilde{P}(z)\prod_{i\notin S} z_i^{-1}$，把全部函数 $g:U\to\F_{p^s}$ 的次数压低至 $n/2+D$。故 $|U|$ 不超过次数 $\le n/2+D$ 的多线性单项式总数 $\sum_{j=0}^{\lfloor n/2+D\rfloor}\binom{n}{j}$；但 $|U|\ge \frac{9}{10}\cdot 2^n$ 结合中心二项分布尾部迫使 $D=\Omega(\sqrt{n})$，即 $(\log S)^d = \Omega(\sqrt{n}) \implies S=2^{\Omega(n^{1/(2d)})}$。
+
+(2) \textbf{Razborov 近似法与向日葵引理}：对单调电路按拓扑序逐门用“小规模 $k$-顶点集族的并”近似每个门计算的单调函数。遇到 $\lor$ 或 $\land$ 合并导致族规模超限时，反复调用组合极值中的\term{Erd\H{o}s--Rado 向日葵引理}（任意含超过 $\ell!(w-1)^\ell$ 个大小 $\le \ell$ 集合的族中必含 $w$ 个两两交集相同的“向日葵”），将 $w$ 片花瓣收缩为公共花心。每步在两类测试分布——随机 $k$-团（正例）与随机完全 $(k-1)$-部图（负例）——上引入的误差极小，而最终经收缩得到的近似器无法同时接受高比例 $k$-团并拒绝高比例完全 $(k-1)$-部图，迫使总门数至少 $2^{\Omega(n^{1/6})}$。
+
+(3) \textbf{Barrington 定理}：反向 $\mathrm{BWBP}\subseteq\NC^1$ 只需将长度 $L=\poly(n)$ 的 $5\times 5$ 转移置换矩阵按二叉树作 $O(\log L)=O(\log n)$ 深度并行乘积即得。正向核心在于利用非可解群 $S_5$（其交错子群 $A_5$ 为最小非阿贝尔单群）中 $5$-轮换的对易子闭合性：取两个 $5$-轮换 $\sigma_1\coloneqq(1\,2\,3\,4\,5)$ 与 $\sigma_2\coloneqq(1\,3\,5\,4\,2)$，按分支程序自左向右复合直接计算其对易子得
+\[
+  [\sigma_1,\sigma_2] \coloneqq \sigma_1\sigma_2\sigma_1^{-1}\sigma_2^{-1} = (1\,3\,2\,5\,4),
+\]
+仍为一个 $5$-轮换，且 $S_5$ 中任意两个 $5$-轮换彼此共轭。称一个宽度 $5$、长度为 $L$ 的置换分支程序 $P$ \emph{$\tau$-计算}布尔函数 $f$（$\tau$ 为 $5$-轮换），若 $f(x)=0$ 时 $P(x)=e$（恒等置换）而 $f(x)=1$ 时 $P(x)=\tau$。对电路深度 $d$ 归纳证明长度上界 $L\le 4^d$：
+\begin{itemize}
+  \item $d=0$（单变量 $x_i$）：单条指令读 $x_i$，取 $0$ 映 $e$、取 $1$ 映 $\tau$（长度 $1$）。
+  \item $\neg f$：将 $\tau^{-1}$-计算 $f$ 的程序末层置换全部右乘 $\tau$，即得 $\tau$-计算 $\neg f$（长度不变）。
+  \item $f_1\land f_2$：由共轭性可任取 $5$-轮换 $\alpha,\beta$ 使 $[\alpha,\beta]=\tau$。顺序拼接四段递归子程序 $P_1^{(\alpha)},\ P_2^{(\beta)},\ P_1^{(\alpha^{-1})},\ P_2^{(\beta^{-1})}$：若 $f_1(x)=f_2(x)=1$，总置换为 $\alpha\beta\alpha^{-1}\beta^{-1}=\tau$；若 $f_1(x)=0$，总置换为 $e\cdot\beta^{f_2}\cdot e\cdot\beta^{-f_2}=e$；若 $f_2(x)=0$，总置换为 $\alpha^{f_1}\cdot e\cdot\alpha^{-f_1}\cdot e=e$。深度增 $1$ 长度乘 $4$，故深度 $O(\log n)$ 对应多项式长度 $4^{O(\log n)}=\poly(n)$。
+\end{itemize}
+
+(4) \textbf{Williams 算法到下界框架}：先建立普适元定理——若电路类 $\mathcal{C}$ 的电路可满足性问题存在 $O(2^n/n^{\omega(1)})$ 时间非平凡算法，则 $\mathsf{NEXP}\not\subseteq\mathcal{C}$（反设 $\mathsf{NEXP}\subseteq\mathcal{C}$，则简洁见证电路存在，结合 $\mathcal{C}\text{-}\mathrm{SAT}$ 提速可压垮非确定时间层级定理 $\mathsf{NTIME}(2^n)\subsetneq\mathsf{NTIME}(2^n\cdot n)$）。对 $\mathsf{ACC}^0$，利用 Beigel--Tarui 定理将其化为亚指数规模的 $\mathrm{SYM}\circ\mathrm{AND}$ 电路，再用快速偏序卷积/Walsh 变换批量求值给出 $2^n/2^{n^\delta}$ 时间的 $\mathsf{ACC}^0\text{-}\mathrm{SAT}$ 算法，从而无条件推出 $\mathsf{NEXP}\not\subseteq\mathsf{ACC}^0$。
+\end{proof}
+
 与电路下界相对应，\term{证明复杂度}追问：在固定推理规则下，反驳一个不可满足命题公式（如 $\mathrm{PHP}_n^{n+1}$）的最短证明究竟有多长？由 Cook--Reckhow 框架，$\mathrm{UNSAT}$ 存在多项式规模命题证明系统当且仅当 $\cNP=\ccoNP$。最基础且直接支配 CDCL SAT 求解器性能的系统是\term{归结证明}。
 
 \begin{definition}[归结证明与鸽笼原理公式 $\mathrm{PHP}_n^{n+1}$]\label{def:ch13-resolution}\idxtarget{idx:ch13-resolution-proof}\idxtarget{idx:ch13-pigeonhole-principle}
@@ -143,7 +176,24 @@
 反设存在针对 $\cPpoly$ 的自然性质 $\mathcal{C}=\{\mathcal{C}_n\}$。将可构造性判定算法视作区分器 $D$：输入某个待测函数 $f:\{0,1\}^n\to\{0,1\}$ 的完整真值表，耗时 $2^{c_1 n}$ 输出 $1$ 当且仅当 $f\in\mathcal{C}_n$。设 $\{f_k\}$ 是安全参数 $\kappa$ 下抗 $2^{\kappa^\varepsilon}$-时间攻击且可由 $\poly(\kappa)$ 规模电路计算的伪随机函数族，取输入长度 $n \coloneqq \lceil \kappa^{\varepsilon/(2 c_1)}\rceil$。对真随机函数 $R$，大测度性给出 $\Prob[D(R)=1]\ge 2^{-c_2 n}$；对伪随机函数 $f_k\in\cPpoly$，有用性强制 $\Prob[D(f_k)=1]=0$。于是 $D$ 在次指数时间 $2^{c_1 n} \ll 2^{\kappa^\varepsilon}$ 内以显著优势 $\ge 2^{-c_2 n}$ 区分了 $f_k$ 与真随机函数，与伪随机函数族的密码学安全性矛盾。
 \end{proof}
 
-H\aa{}stad 切换引理本质上属于自然证明（随机函数在随机限制下高概率不简化为浅决策树，具有大测度与可构造性），它之所以不触发矛盾，恰恰因为 $\AC^0$ 弱到无法计算伪随机函数；而欲证 $\cNP\not\subseteq\cPpoly$，证明技术必须同时绕开相对化障碍与自然证明障碍。
+H\aa{}stad 切换引理本质上属于自然证明（随机函数在随机限制下高概率不简化为浅决策树，具有大测度与可构造性），它之所以不触发矛盾，恰恰因为 $\AC^0$ 弱到无法计算伪随机函数；而欲证 $\cNP\not\subseteq\cPpoly$，证明技术必须绕开相对化障碍、自然证明障碍以及下文刻画的\term{代数化障碍}——三者合称复杂度下界理论的\textbf{三大障碍}。
+
+\begin{theorem}[Aaronson--Wigderson 代数化障碍]\label{thm:ch13-algebrization}\idxtarget{idx:ch13-algebrization-barrier}
+对任意神谕语言 $A\subseteq\{0,1\}^*$（在长度 $n$ 上记特征函数 $A_n:\{0,1\}^n\to\{0,1\}$），称一族有限域低次多元多项式 $\widetilde{A}=\{\widetilde{A}_{n,q}:\F_q^n\to\F_q\}$（单变元次数受限于常数或 $\poly(n)$）为 $A$ 的\term{代数扩张}（algebraic extension），若对一切 $x\in\{0,1\}^n$ 均有 $\widetilde{A}_{n,q}(x)=A_n(x)$。称包含关系 $\mathcal{C}_1\subseteq\mathcal{C}_2$ \term{代数化}（algebrizes），若对一切神谕 $A$ 及其任意低次代数扩张 $\widetilde{A}$ 皆有 $\mathcal{C}_1^A\subseteq\mathcal{C}_2^{\widetilde{A}}$；称分离关系 $\mathcal{C}_1\not\subseteq\mathcal{C}_2$ 代数化，若对一切 $A$ 与 $\widetilde{A}$ 皆有 $\mathcal{C}_1^{\widetilde{A}}\not\subseteq\mathcal{C}_2^A$。则：
+\begin{enumerate}
+  \item 第~15 章基于算术化的非相对化定理（如 $\cPSPACE\subseteq\cIP$，其带扩张神谕形式为 $\cPSPACE^A\subseteq\cIP^{\widetilde{A}}$）均属于代数化技术；
+  \item 存在神谕 $A$ 与低次代数扩张 $\widetilde{A}$ 使 $\cNP^{\widetilde{A}}\subseteq\cP^A\subseteq\cPpoly^A$，亦存在神谕 $B$ 使其低次代数扩张 $\widetilde{B}$ 满足 $\cNP^B\not\subseteq\cP^{\widetilde{B}}$（乃至 $\cNP^B\not\subseteq\cPpoly^{\widetilde{B}}$）。因此，任何能够代数化的证明技术（包括纯算术化与和校验方法）既无法证明分离 $\cP\neq\cNP$ 或 $\cNP\not\subseteq\cPpoly$，也无法证明包含 $\cP=\cNP$ 或 $\cNP\subseteq\cPpoly$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+（证明要点）(1) 在 Shamir 协议与 Toda 定理中，算术化仅要求将神谕 $A$ 替换为低次多线性扩张 $\widetilde{A}$，从而验证者可在 $\F_q^n$ 任意点查询 $\widetilde{A}$ 并沿用原有和校验证明，故其自然代数化。
+(2) 令神谕 $A$ 取为 $\cPSPACE$-完全语言 $\mathrm{TQBF}$，并取其可在 $\cPSPACE$ 内直接计算的多线性扩张 $\widetilde{A}$，立得 $\cNP^{\widetilde{A}}\subseteq\cPSPACE=\cP^A\subseteq\cPpoly^A$，故任何代数化分离都无法证得 $\cP\neq\cNP$ 或 $\cNP\not\subseteq\cPpoly$。反之，取随机神谕 $B$ 及其多线性扩张 $\widetilde{B}$，借助低次多项式在少量查询下的局部限制（或由通信复杂度中 $\mathrm{DISJ}$ 的多项式协议下界），可证 $\cNP^B\not\subseteq\cP^{\widetilde{B}}$ 与 $\cNP^B\not\subseteq\cPpoly^{\widetilde{B}}$，故任何代数化包含也无法证得 $\cP=\cNP$ 或 $\cNP\subseteq\cPpoly$。定理~\ref{thm:ch13-circuit-middle}(4) 的 Williams 证明之所以成功突破，正是因为其依赖了图灵机非确定时间层级与具体电路可满足性算法的非代数化组合。
+\end{proof}
+
+\begin{remark}[元复杂度与最小电路规模问题（$\mathrm{MCSP}$）]\label{rem:ch13-mcsp}
+自然证明障碍（定理~\ref{thm:ch13-natural-proofs}）促使理论界直接把“判定一个函数的电路复杂度”本身作为核心研究对象，形成\term{元复杂度}（meta-complexity）方向。定义\term{最小电路规模问题}（Minimum Circuit Size Problem, $\mathrm{MCSP}$）：输入为 $n$ 元布尔函数 $f:\{0,1\}^n\to\{0,1\}$ 的完整真值表（长度 $N=2^n$）与阈值 $s$（一元编码），判定 $f$ 是否可由规模不超过 $s$ 的布尔电路计算。显然 $\mathrm{MCSP}\in\cNP$（以电路为证书并在全部 $N$ 个输入上核验），但其是否属于 $\cP$ 或 $\cNP$-完全至今仍是重大公开问题：一方面，若 $\mathrm{MCSP}\in\cP$，则“电路规模 $>s$”本身即构成针对 $\cPpoly$ 的自然性质，从而直接攻破一切拟多项式安全伪随机函数；另一方面，近期关于 $\mathrm{MCSP}$ 及第~11 章时间有界 Kolmogorov 复杂度 $K^t$ 的平均情形困难性研究证明，密码学单向函数的存在性与 $K^t$ 的平均情形难解性严格等价（见第~19 章）。
+\end{remark}
 
 % ----------------------------------------------------------------------------
 \section{双人通信复杂度：单色矩形、愚弄集、秩下界与随机通信}\label{sec:ch13-communication}
@@ -220,7 +270,7 @@ H\aa{}stad 切换引理本质上属于自然证明（随机函数在随机限制
 \end{example}
 
 % ----------------------------------------------------------------------------
-\section{细粒度复杂度（\texorpdfstring{$\ETH/\SETH$}{ETH/SETH}）与参数化算法（\texorpdfstring{$\FPT$}{FPT}、核化与树宽 DP）}\label{sec:ch13-fine-fpt}
+\section{细粒度复杂度（\texorpdfstring{$\ETH/\SETH/\mathrm{OMv}$}{ETH/SETH/OMv}）与参数化复杂度（\texorpdfstring{$\FPT$}{FPT}、\texorpdfstring{$\mathsf{W}$}{W}-层级与树宽 DP）}\label{sec:ch13-fine-fpt}
 % ----------------------------------------------------------------------------
 
 传统的 $\cP\neq\cNP$ 仅区分多项式与超多项式，既无法解释为何诸多 $\cP$ 内问题（如编辑距离、直径计算）长期未能突破 $O(n^2)$，也无法辨识哪些 $\cNP$-困难问题在结构参数受限时其实高效可解。细粒度复杂度与参数化复杂度正从这两端给出精确标尺。
@@ -263,6 +313,27 @@ H\aa{}stad 切换引理本质上属于自然证明（随机函数在随机限制
 因 $\delta/4 > 0$ 与 $k$ 无关，对一切 $k\ge 3$ 均有 $s_k\le 1-\delta/4 < 1$，与 $\SETH$ 矛盾。
 \end{proof}
 
+$\ETH/\SETH$ 主要用于确立静态图论与字符串问题（如编辑距离、直径计算）的多项式下界；针对边或点随时间实时增删的\emph{动态图数据结构}，细粒度复杂度进一步引入了\term{在线矩阵—向量乘法猜想}（$\mathrm{OMv}$ Conjecture）。
+
+\begin{proposition}[在线矩阵—向量乘法猜想（$\mathrm{OMv}$）与动态图条件时间下界]\label{prop:ch13-omv}\idxtarget{idx:ch13-omv-conjecture}
+\begin{enumerate}
+  \item \textbf{$\mathrm{OMv}$ 问题与猜想}：先给定 $n\times n$ 布尔矩阵 $M\in\{0,1\}^{n\times n}$ 并允许任意 $\poly(n)$ 时间预处理；随后在线逐个到达 $n$ 个布尔向量 $v_1,\dots,v_n\in\{0,1\}^n$，算法必须在收到 $v_{t+1}$ 之前先输出布尔半环乘积 $M v_t\in\{0,1\}^n$（其中 $(Mv_t)_i \coloneqq \bigvee_{j=1}^n (M_{i,j}\land (v_t)_j)$）。\textbf{$\mathrm{OMv}$ 猜想}断言：对任意常数 $\varepsilon > 0$，不存在以多项式预处理与总在线时间 $O(n^{3-\varepsilon})$ 解决 $\mathrm{OMv}$ 的算法（即便离线矩阵乘 $M[v_1\cdots v_n]$ 可在 $O(n^\omega)$ 内完成，在线依赖阻断了批量加速）。
+  \item \textbf{动态 $s$-$t$ 可达性下界}：假设 $\mathrm{OMv}$ 猜想成立，则不存在任何动态有向图数据结构同时实现多项式预处理、单次边插入/删除均摊时间 $O(n^{1-\varepsilon})$ 与两点可达性查询时间 $O(n^{1-\varepsilon})$（其中 $n$ 为顶点数）。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+仅需证 (2) 的归约。反设存在预处理 $\poly(n)$、更新与查询均摊时间均为 $O(n^{1-\varepsilon})$ 的动态有向图可达性数据结构 $\mathcal{D}$。给定 $\mathrm{OMv}$ 实例矩阵 $M\in\{0,1\}^{n\times n}$，在预处理阶段构造 $2n+1$ 顶点的有向图 $G=(V,E)$：顶点集分为左部 $L=\{l_1,\dots,l_n\}$、右部 $R=\{r_1,\dots,r_n\}$ 与源点 $s$；在 $L$ 与 $R$ 之间连有向边 $l_j\to r_i$ 当且仅当 $M_{i,j}=1$（源点 $s$ 初始无出边），并用 $\mathcal{D}$ 预处理 $G$。
+
+当第 $t$ 个在线向量 $v_t\in\{0,1\}^n$ 抵达时：
+\begin{itemize}
+  \item 对全部 $j\in[n]$，按 $(v_t)_j=1$ 插入有向边 $s\to l_j$（共至多 $n$ 次插入）；
+  \item 对全部 $i\in[n]$，调用 $\mathcal{D}$ 查询 $s$ 能否到达 $r_i$（共 $n$ 次查询）——显然 $s$ 经两步可达 $r_i$ 当且仅当存在 $j$ 使 $(v_t)_j=1$ 且 $M_{i,j}=1$，即精确等于 $(M v_t)_i$；
+  \item 删去本轮插入的全部 $s$ 的出边（至多 $n$ 次删除），恢复原图以迎接 $v_{t+1}$。
+\end{itemize}
+全部 $n$ 轮共执行 $O(n^2)$ 次边更新与 $n^2$ 次可达性查询，总在线耗时 $O(n^2\cdot n^{1-\varepsilon})=O(n^{3-\varepsilon})$，与 $\mathrm{OMv}$ 猜想矛盾。
+\end{proof}
+
 另一方面，面对 $\cNP$-困难问题，若关注除输入总规模 $n$ 之外的附加\term{结构参数} $k$（如解的大小或图的树宽），许多难题便展现出高效结构。
 
 \begin{definition}[$\FPT$、多项式核与优美树分解]\label{def:ch13-fpt-tw}\idxtarget{idx:ch13-fixed-parameter-tractable}\idxtarget{idx:ch13-polynomial-kernel}\idxtarget{idx:ch13-tree-decomposition}
@@ -281,6 +352,55 @@ H\aa{}stad 切换引理本质上属于自然证明（随机函数在随机限制
   \item \textbf{Buss 多项式核}：反复执行两条规约规则：(a) 若某顶点 $v$ 的度 $\deg(v) > k$，则不选 $v$ 就必须选入其全部超过 $k$ 个邻居，故 $v$ 必入选——删去 $v$ 并令 $k\leftarrow k-1$；(b) 删除全部孤立点。规约稳定后若 $k<0$ 直接否决；此时每个剩余顶点度至多为 $k$，故 $k$ 个顶点至多覆盖 $k^2$ 条边。若剩余边数 $|E'| > k^2$ 直接否决；否则所有非孤立点总数 $|V'|\le 2|E'|\le 2k^2$，立得 $O(k^2)$ 多项式核。
 \end{enumerate}
 \end{example}
+
+与 $k$-顶点覆盖落入 $\FPT$ 形成鲜明对照，另一些经典参数化问题（如 $k$-团与 $k$-支配集）虽对每个固定 $k$ 均可暴力在 $O(n^k)$ 多项式时间内解决，却似乎无法将指数中的 $k$ 从底数 $n$ 上剥离。刻画这类参数化不可解性的标准框架是 Downey--Fellows 的\term{$\mathsf{W}$-层级}（$\mathsf{W}$-hierarchy）。
+
+\begin{definition}[$\FPT$ 归约、$\mathsf{XP}$ 类、电路纬数与 $\mathsf{W}$-层级]\label{def:ch13-w-hierarchy}\idxtarget{idx:ch13-w-hierarchy}
+\begin{enumerate}
+  \item \textbf{$\FPT$ 归约}（parameterized reduction）：称参数化问题 $A$ 可 $\FPT$ 归约至 $B$（记作 $A\le_{\FPT} B$），若存在可计算函数 $f, g$、常数 $c$ 与算法 $\mathcal{R}$，对任意 $(x,k)$ 在时间 $f(k)\cdot |x|^c$ 内输出 $(x', k')$，满足：(a) $(x,k)\in A\iff (x',k')\in B$；(b) 新参数仅受原参数控制：$k'\le g(k)$。显然若 $A\le_{\FPT} B$ 且 $B\in\FPT$，则 $A\in\FPT$。
+  \item \textbf{切片多项式类 $\mathsf{XP}$}：参数化问题 $L\in\mathsf{XP}$，若存在可计算函数 $f$ 与算法在 $O(|x|^{f(k)})$ 时间内判定 $(x,k)\in L$。
+  \item \textbf{电路纬数与 $\mathsf{W}[t]$ 类}：考察由输入变元（及非门）、扇入至多 $2$ 的\emph{小门}与无界扇入的\emph{大门}（$\land,\lor$）构成的布尔电路 $C$。从任意输入到输出门的所有有向路径中，所经大门个数的最大值称为 $C$ 的\term{纬数}（weft）。定义\term{加权电路可满足性问题} $\mathrm{WCS}[t,d]$：给定纬数至多 $t$、深度至多 $d$ 的电路 $C$ 与参数 $k$，判定是否存在 Hamming 重量恰为 $k$ 的输入赋值使 $C(x)=1$。对每个整数 $t\ge 1$，定义类 $\mathsf{W}[t]$ 为所有能 $\FPT$ 归约至某个常数深度 $d$ 的 $\mathrm{WCS}[t,d]$ 之参数化问题集合。由此形成参数化复杂度层级：
+  \[
+    \FPT \subseteq \mathsf{W}[1] \subseteq \mathsf{W}[2] \subseteq \cdots \subseteq \mathsf{W}[t] \subseteq \cdots \subseteq \mathsf{XP}.
+  \]
+\end{enumerate}
+\end{definition}
+
+$\mathsf{W}[1]$ 与 $\mathsf{W}[2]$ 在参数化复杂度中的地位恰如 $\cNP$ 在经典复杂度中的地位，其两大最核心的代表完全问题分别是 $k$-团与 $k$-支配集。
+
+\begin{theorem}[$k$-$\mathrm{CLIQUE}$ 的 $\mathsf{W}\lbrack 1\rbrack$-完全性与 $k$-$\mathrm{DOMINATING\text{-}SET}$ 的 $\mathsf{W}\lbrack 2\rbrack$-完全性]\label{thm:ch13-w1-w2-complete}
+以目标顶点子集大小 $k$ 为参数：
+\begin{enumerate}
+  \item $k$-团问题（$k$-$\mathrm{CLIQUE}$）与 $k$-独立集问题（$k$-$\mathrm{IS}$）均为 $\mathsf{W}[1]$-完全问题；
+  \item $k$-支配集问题（$k$-$\mathrm{DOMINATING\text{-}SET}$：判定图 $G=(V,E)$ 是否存在大小至多 $k$ 的子集 $D\subseteq V$ 使每个 $v\in V\setminus D$ 均至少有一邻居在 $D$ 中）为 $\mathsf{W}[2]$-完全问题。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{成员性}：(1) 对 $k$-$\mathrm{IS}$，给定图 $G=(V,E)$，为每个顶点设变元 $x_v$，构造深度 $2$、纬数 $1$ 的反单调 $2$-CNF 电路
+\[
+  C_G(x) \coloneqq \bigwedge_{uv\in E} (\neg x_u \lor \neg x_v).
+\]
+该电路顶层仅有 $1$ 个无界扇入 $\bigwedge$ 大门，下层全部为扇入 $2$ 的小门，故属 $\mathrm{WCS}[1,2]$；其重量恰为 $k$ 的满足赋值与 $G$ 的 $k$-独立集一一对应。在补图 $\overline{G}$ 上即得 $k$-$\mathrm{CLIQUE}\in\mathsf{W}[1]$。
+
+(2) 对 $k$-$\mathrm{DOMINATING\text{-}SET}$（设 $|V|\ge k$，否则平凡可解），记 $N[v]\coloneqq\{v\}\cup\{u : uv\in E\}$ 为闭邻域，构造深度 $2$、纬数 $2$ 的单调 CNF 电路
+\[
+  C_{\mathrm{DS}}(x) \coloneqq \bigwedge_{v\in V}\Bigl(\bigvee_{u\in N[v]} x_u\Bigr).
+\]
+该电路含两层无界扇入门（$\bigwedge\circ\bigvee$），属 $\mathrm{WCS}[2,2]$；任意大小 $\le k$ 的支配集可任意增补顶点至大小恰为 $k$ 而不破坏支配性，故 $G$ 存在大小 $\le k$ 的支配集当且仅当 $C_{\mathrm{DS}}$ 存在重量恰为 $k$ 的满足赋值，因此 $k$-$\mathrm{DOMINATING\text{-}SET}\in\mathsf{W}[2]$。
+
+\textbf{困难性}：(1) \textbf{$k$-$\mathrm{CLIQUE}$ 的 $\mathsf{W}[1]$-困难性}：设待归约问题为任一常数深度 $d$ 的 $\mathrm{WCS}[1,d]$。首先经\term{规范化引理}将纬数 $1$ 电路化简：大门层上方仅有常数深度有界扇入门，按真值表展为常数规模析取分支；大门层下方每个子电路仅依赖至多 $2^d=O(1)$ 个输入变元，展为常数宽度子句。随后归约至\textbf{短非确定图灵机停机问题}（给定非确定图灵机 $M$ 与参数 $k$，判定其在空输入上是否存在至多 $k$ 步的接受计算）：机器非确定猜测 $k$ 个置 $1$ 坐标位置，并利用常数层小门结构逐项核查全部局部兼容性。最后通过\term{多色团}（Multicolored Clique）编码将该 $k$ 步接受计算归约至 $k'$-$\mathrm{CLIQUE}$：令 $k'=O(k)$，为计算过程中的每步转移（含当前状态、读写头位置、读写符号）与被触及带格的最终写入历史建立 $k'$ 个互不相交的候选顶点类 $V_1,\dots,V_{k'}$；在不同类顶点 $u\in V_a, v\in V_b$（$a\neq b$）间连边当且仅当二者对所有共享时刻与带格的描述完全兼容。于是新图存在 $k'$-团（因同类无边，必在每个 $V_a$ 中恰选一点）当且仅当存在一致的 $k$ 步接受计算，且新参数 $k'$ 仅依赖 $k$，确立 $k$-$\mathrm{CLIQUE}$ 与补图 $k$-$\mathrm{IS}$ 的 $\mathsf{W}[1]$-完全性。
+
+(2) \textbf{$k$-$\mathrm{DOMINATING\text{-}SET}$ 的 $\mathsf{W}[2]$-困难性}：经纬数 $2$ 规范化，$\mathrm{WCS}[2,d]$ 可 $\FPT$ 归约至\term{$k$-击中集问题}（$k$-$\mathrm{HITTING\text{-}SET}$：给定全集 $U$ 与集族 $\mathcal{F}=\{S_1,\dots,S_m\}\subseteq 2^U$，判定是否存在大小为 $k$ 的子集 $H\subseteq U$ 使 $\forall j\in[m],\ H\cap S_j\neq\emptyset$，即单调 CNF 的权-$k$ 满足性）。由 $(U,\mathcal{F},k)$ 构造无向图 $G$：
+\begin{itemize}
+  \item 取 $U$ 中全部元素为顶点，并在 $U$ 内部两两连边使 $U$ 构成完全团 $K_{|U|}$；
+  \item 为每个集合 $S_j\in\mathcal{F}$ 建一个顶点 $s_j$，连边 $u s_j$ 当且仅当 $u\in S_j$（所有 $s_j$ 之间无边）；
+  \item 额外增设两个互不相邻的辅助顶点 $z_1, z_2$，并将 $z_1, z_2$ 各自与 $U$ 中全部顶点相连。
+\end{itemize}
+检验等价性（参数保持 $k'=k\ge 1$）：若 $H\subseteq U$ 为大小 $k$ 的击中集，因 $H$ 非空且 $U$ 为团并连遍 $z_1,z_2$，$H$ 自动支配 $U\cup\{z_1,z_2\}$，又击中全部 $S_j$ 而支配全部 $s_j$，故 $H$ 是大小 $k$ 的支配集。反之，设 $D$ 是 $G$ 中大小至多 $k$ 的支配集。若 $D\cap U = \emptyset$，则为了支配无其他邻居的 $z_1,z_2$ 必有 $\{z_1,z_2\}\subseteq D$，此时将 $z_1,z_2$ 替换为 $U$ 中任意单个顶点 $u_0$，大小严格减小且仍支配 $U\cup\{z_1,z_2\}$；此后因已有 $D\cap U\neq\emptyset$，若 $D$ 中仍含 $z_1$ 或 $z_2$ 则直接删去，若仍含某集合顶点 $s_j$（不妨设 $S_j\neq\emptyset$，空集情形直接判否），将 $s_j$ 替换为任意 $u\in S_j\subseteq U$，因 $N[s_j]=\{s_j\}\cup S_j\subseteq N[u]$，支配范围不减。经有限步替换即得 $D'\subseteq U$（$|D'|\le k$）支配全部 $s_j$，即为合法击中集。归约耗时多项式且 $k'=k$，证毕。
+\end{proof}
+
+若 $\FPT=\mathsf{W}[1]$，则可推出指数时间假设 $\ETH$ 失败（事实上在 $\ETH$ 下，$k$-$\mathrm{CLIQUE}$ 与 $k$-$\mathrm{DOMINATING\text{-}SET}$ 均不存在 $f(k)\cdot n^{o(k)}$ 时间算法），因此证明一个参数化问题是 $\mathsf{W}[1]$-或 $\mathsf{W}[2]$-困难的，构成了排除其存在 $\FPT$ 算法的标准证据。
 
 在有界树宽图上，大量 $\cNP$-困难图问题皆可沿优美树分解自底向上动态规划求解，下面给出最大独立集（$\mathrm{MIS}$）的完整转移与证明。
 

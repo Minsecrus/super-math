@@ -97,7 +97,7 @@
 \begin{example}[两种粘合]\label{ex:ch12-gluing}
   概形可以沿同构的开子概形粘合；只要两两粘合映射在三重交上满足上循环条件，就可粘合任意多个（层的粘合见卷一·第~11 章）。设 $X = \Spec k[t]$，$Y = \Spec k[u]$，开子概形 $D(t) = \Spec k[t, t^{-1}]$ 与 $D(u) = \Spec k[u, u^{-1}]$。
   (1) 沿 $t \mapsto u^{-1}$ 粘合得到\textbf{射影直线}（projective line）$\PP^1_k$。整体函数是满足 $a(t) = b(t^{-1})$（在 $k[t, t^{-1}]$ 中）的多项式对，故 $\Gamma(\PP^1_k, \OO) = k[t] \cap k[t^{-1}] = k$。
-  (2) 沿 $t \mapsto u$ 粘合得到\textbf{双原点直线}（line with doubled origin），其整体函数环为 $k[t]$，而两个原点都映到 $\Spec k[t]$ 的同一点。这类似于 Hausdorff 性的失效，由分离性条件排除（本章不展开）。
+  (2) 沿 $t \mapsto u$ 粘合得到\textbf{双原点直线}（line with doubled origin），其整体函数环为 $k[t]$，而两个原点都映到 $\Spec k[t]$ 的同一点。这类似于 Hausdorff 性的失效，由第~\ref{subsec:ch12-separated-proper} 小节的分离性条件排除。
   两者都不是仿射概形：若是，由下面的定理~\ref{thm:ch12-anti-equivalence}，$\PP^1_k$ 将同构于 $\Spec k$，双原点直线将同构于 $\A^1_k$，都与点集不符。
 \end{example}
 
@@ -321,6 +321,47 @@
   $\Z[i] \cong \Z[x]/(x^2 + 1)$，在 $(p)$ 上的纤维是 $\Spec \F_p[x]/(x^2 + 1)$。$p = 2$ 时 $x^2 + 1 = (x + 1)^2$，纤维是一个非约化点（分歧）；$p \equiv 1 \pmod 4$ 时 $-1$ 是平方，纤维是两个 $\F_p$-点（分裂）；$p \equiv 3 \pmod 4$ 时纤维是 $\Spec \F_{p^2}$，一个剩余域次数为 $2$ 的点（惯性）；泛纤维是 $\Spec \Q(i)$。这正是第~11 章素理想在二次域中分解规律的几何表述。另一方面，$\Spec \C \times_{\Spec \R} \Spec \C = \Spec(\C \otimes_\R \C) \cong \Spec(\C \times \C)$ 有两个点：纤维积的底空间不是底空间的积。类似地 $\A^1_k \times_k \A^1_k = \A^2_k$ 含有对角线的泛点等不是“点对”的点。
 \end{example}
 
+\subsection{分离态射、真态射与赋值判据}\label{subsec:ch12-separated-proper}
+
+在拓扑学中，空间 $X$ 是 Hausdorff 的当且仅当对角线在 $X \times X$ 中闭，紧性则等价于向单点空间的投影是泛闭映射（即对任意拓扑空间 $T$，$X \times T \to T$ 皆闭）。Zariski 拓扑几乎从不 Hausdorff，但借助纤维积，上述两条刻画完整平移到概形范畴中。
+
+\begin{definition}[分离态射与真态射]\label{def:ch12-separated-proper}
+  \idxtarget{idx:ch12-separated-proper}设 $f \colon X \to Y$ 为概形态射，由 $(\id_X, \id_X)$ 诱导的态射 $\Delta_{X/Y} \colon X \to X \times_Y X$ 称为\textbf{对角态射}（diagonal morphism）。
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item 若 $\Delta_{X/Y}$ 是闭浸入，称 $f$ 为\textbf{分离态射}（separated morphism）；特别地，若 $X \to \Spec \Z$ 分离，称 $X$ 为\textbf{分离概形}（separated scheme）。
+    \item 若 $f$ 有限型、分离且\textbf{泛闭}（universally closed，即对任意基变换 $Y' \to Y$，态射 $X \times_Y Y' \to Y'$ 为闭映射），称 $f$ 为\textbf{真态射}（proper morphism）。
+  \end{enumerate}
+\end{definition}
+
+由于 $\Delta_{X/Y}$ 总是浸入（局部为闭浸入），$f$ 分离等价于 $\Delta_{X/Y}(X)$ 在 $X \times_Y X$ 中闭。仿射概形之间的态射 $\Spec B \to \Spec A$ 必然分离，因为 $\Delta$ 对应乘法满同态 $B \otimes_A B \onto B$，$b_1 \otimes b_2 \mapsto b_1 b_2$。更重要地，若 $X$ 是分离概形，则任意两个仿射开集 $U, V \subseteq X$ 之交 $U \cap V \cong \Delta_X^{-1}(U \times V)$ 是仿射概形 $U \times V$ 的闭子概形，因而仍是仿射开集——这正是第~13.1 节用仿射开覆盖计算 \v{C}ech 上同调时要求分离性的根源。分离性与真性在基变换、复合以及闭浸入下保持；射影态射（特别地，$\PP^n_A \to \Spec A$ 及其闭子概形）都是真态射。
+
+检验分离性与真性的核心几何工具是用赋值环的谱（一元形式曲线芽的代数类比）探测极限的唯一性与存在性。
+
+\begin{theorem}[分离性与真性的赋值判据]\label{thm:ch12-valuative-criteria}
+  \idxtarget{idx:ch12-valuative-criteria}设 $f \colon X \to Y$ 为 Noether 概形之间的有限型态射（对分离性可弱化为拟分离）。对任意离散赋值环 $R$（一般非 Noether 情形需取任意赋值环）及其分式域 $K = \Frac R$，考察任意交换图
+  \[
+    \begin{tikzcd}
+      \Spec K \ar[r, "g"] \ar[d, hook] & X \ar[d, "f"] \\
+      \Spec R \ar[r, "h"] \ar[ur, dashed, "\tilde h"] & Y
+    \end{tikzcd}
+  \]
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{分离性的赋值判据}（valuative criterion of separatedness）：$f$ 分离当且仅当对一切这样的交换图，虚线提升 $\tilde h \colon \Spec R \to X$ 至多存在一个。
+    \item \textbf{真性的赋值判据}（valuative criterion of properness）：$f$ 真当且仅当对一切这样的交换图，虚线提升 $\tilde h \colon \Spec R \to X$ 存在且唯一。
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}[证明要点]
+  (1) 若 $f$ 分离且 $\tilde h_1, \tilde h_2 \colon \Spec R \to X$ 均使图交换，则 $(\tilde h_1, \tilde h_2) \colon \Spec R \to X \times_Y X$ 将泛点 $\eta \in \Spec K$ 映入闭子概形 $\Delta_{X/Y}(X)$；因 $\Spec R$ 整且 $\overline{\{\eta\}} = \Spec R$，整个态射穿过 $\Delta_{X/Y}$，故 $\tilde h_1 = \tilde h_2$。反向用对角态射的像在局部化下对特殊化封闭等价于闭（Noether 情形中闭集的特殊化闭包可由离散赋值环支配局部环的极大理想来探测）。(2) 若 $f$ 真，基变换到 $\Spec R$ 后可设 $Y = \Spec R$，$g$ 的像点 $x \in X$ 满足闭包 $Z = \overline{\{x\}}$ 在 $f$ 下闭，而 $f(Z)$ 含 $\Spec R$ 的泛点，故 $f(Z) = \Spec R$；取 $Z$ 中映到闭点的点 $z$，以 $Z$ 的约化结构有局部环支配 $R \subseteq \OO_{Z,z} \subseteq K$，而 $R$ 是极大支配子环（赋值环性质），故 $\OO_{Z,z} = R$，给出提升 $\tilde h$。反向由特殊化判据导出泛闭性，细节从略。
+\end{proof}
+
+\begin{example}[赋值判据的直接验证]\label{ex:ch12-valuative-examples}
+  (1) \textbf{$\PP^n_A \to \Spec A$ 为真态射}：给定 $g \colon \Spec K \to \PP^n_A$（$R$ 为一致化元为 $\pi$ 的离散赋值环，赋值 $v$），取齐次代表元 $(a_0 : \cdots : a_n) \in K^{n+1} \setminus \{0\}$；令 $m = \min_i v(a_i)$，改写为 $(\pi^{-m}a_0 : \cdots : \pi^{-m}a_n)$，则所有分量落入 $R$ 且至少一个分量 $b_{i_0} \in R^\times$，由此唯一延拓为 $\Spec R \to D_+(x_{i_0}) \subset \PP^n_A$。
+  (2) \textbf{双原点直线不分离}：取 $R = k[t]_{(t)}$，$K = k(t)$，则 $\Spec K \to X$ 有两个不同的提升 $\Spec R \to X$，分别将闭点 $(t)$ 映至两个原点，违背唯一性。
+  (3) \textbf{$\A^1_k \to \Spec k$ 不真}：环同态 $k[x] \to k(t)$，$x \mapsto t^{-1}$，不能穿过 $k[t]_{(t)} \subset k(t)$，故无提升，违背存在性。
+  (4) \textbf{光滑曲线上的有理映射}：对光滑曲线 $C$ 上每点 $P$，$\OO_{C,P}$ 是离散赋值环；由真性赋值判据，任意从 $C$ 到真概形（如射影簇）的有理映射都唯一延拓为处处有定义的态射。
+\end{example}
+
 \subsection{准凝聚层}\label{subsec:ch12-qcoh}
 
 \begin{definition}[准凝聚层与可逆层]\label{def:ch12-qcoh}
@@ -419,7 +460,72 @@
   故全变换为 $\pi^*C = 2E + \widetilde C$，$\widetilde C : x = t^2 - 1$，它与 $E = V(x)$ 交于 $t = \pm 1$ 两点，恰对应两条切线方向。另一卡中 $x = sy$ 给出 $y^2(1 - s^2 - s^3y)$，在 $y = 0$ 处 $1 - s^2 = 0$ 给出同样两点，而 $E$ 上 $s = 0$ 处（竖直方向）不在 $\widetilde C$ 上。于是 $\widetilde C \cong \A^1_t$ 光滑，$\pi|_{\widetilde C} : t \mapsto (t^2 - 1, t(t^2 - 1))$ 在 $t \ne \pm 1$ 处单，把 $t = \pm 1$ 都送到结点：吹胀消解了奇点，并给出 $C$ 的有理参数化。
 \end{example}
 
-曲面的双有理几何以吹胀为基本操作。$\PP^2_k$ 与 $\PP^1_k \times \PP^1_k$ 都含 $\A^2_k$ 为稠密开集，故双有理；但 $\Pic \PP^2_k \cong \Z$，而 $\Pic(\PP^1 \times \PP^1) \cong \Z^2$（由两族直线的类生成，证明从略），故两者不同构。把 $\PP^1 \times \PP^1$ 经 Segre 嵌入看成二次曲面 $V_+(x_0x_3 - x_1x_2) \subseteq \PP^3$，从其上一点 $a$ 投影到平面，给出同构 $\Bl_a(\PP^1 \times \PP^1) \cong \Bl_{b, c}\PP^2$：过 $a$ 的两条直线被压缩为两点 $b, c$。类似地，Cremona 变换 $(x{:}y{:}z) \dashrightarrow (yz{:}xz{:}xy)$ 是 $\PP^2$ 的双有理对合，在三个坐标点处无定义，提升为在三点吹胀上的自同构。一般地有下述结论（证明从略）：光滑射影曲面之间的双有理映射可分解为若干次单点吹胀及其逆的复合；而光滑射影曲线之间的双有理映射总是同构，原因是光滑曲线的局部环是离散赋值环，从而光滑曲线到射影簇的有理映射在每点都有定义（第~13 章讨论的曲线即属此类）。
+曲面的双有理几何以吹胀为基本操作。$\PP^2_k$ 与 $\PP^1_k \times \PP^1_k$ 都含 $\A^2_k$ 为稠密开集，故双有理；但 $\Pic \PP^2_k \cong \Z$，而 $\Pic(\PP^1 \times \PP^1) \cong \Z^2$（由两族直线的类生成，证明从略），故两者不同构。把 $\PP^1 \times \PP^1$ 经 Segre 嵌入看成二次曲面 $V_+(x_0x_3 - x_1x_2) \subseteq \PP^3$，从其上一点 $a$ 投影到平面，给出同构 $\Bl_a(\PP^1 \times \PP^1) \cong \Bl_{b, c}\PP^2$：过 $a$ 的两条直线被压缩为两点 $b, c$。类似地，Cremona 变换 $(x{:}y{:}z) \dashrightarrow (yz{:}xz{:}xy)$ 是 $\PP^2$ 的双有理对合，在三个坐标点处无定义，提升为在三点吹胀上的自同构。一般地有下述结论（证明从略）：光滑射影曲面之间的双有理映射可分解为若干次单点吹胀及其逆的复合；而由例~\ref{ex:ch12-valuative-examples}(4)，光滑射影曲线之间的双有理映射总是同构。
+
+将单点吹胀推广到任意概形与闭子概形，需要用到第~9.3 节 Artin--Rees 引理中出现过的 Rees 代数。
+
+\begin{definition}[一般吹胀与泛性质]\label{def:ch12-general-blowup}
+  \idxtarget{idx:ch12-general-blowup}设 $X$ 为 Noether 概形，$Z \subseteq X$ 为由凝聚理想层 $\mathcal{I} \subseteq \OO_X$ 定义的闭子概形。$X$ \textbf{沿 $Z$ 的吹胀}（blow-up of $X$ along $Z$）定义为相对 $\Proj$ 概形
+  \[
+    \pi \colon \Bl_Z X \coloneqq \underline{\Proj}_X \Bigl(\bigoplus_{d \ge 0} \mathcal{I}^d\Bigr) \to X,
+  \]
+  其中 $\mathcal{I}^0 \coloneqq \OO_X$；在仿射开集 $U = \Spec A$ 上记 $I = \mathcal{I}(U)$，则 $\pi^{-1}(U) = \Proj \bigoplus_{d \ge 0} I^d$。例外除子为 $E \coloneqq \pi^{-1}(Z)$，其理想层 $\mathcal{I}\OO_{\Bl_Z X} \cong \OO_{\Bl_Z X}(1)$ 是可逆层。
+\end{definition}
+
+态射 $\pi \colon \Bl_Z X \to X$ 是射影（因而真）的双有理态射，在 $X \setminus Z$ 上是同构，并满足\textbf{泛性质}：任何使拉回理想层 $f^{-1}\mathcal{I} \cdot \OO_W$ 为可逆理想层的态射 $f \colon W \to X$ 都唯一地分解经过 $\pi$（仿射局部上，若 $I B = (a)$ 为非零因子生成的主理想，则分次代数同态 $\bigoplus I^d \to B[t]$ 诱导 $\Spec B \to \Proj\bigoplus I^d$）。取 $A = k[x, y]$、$I = (x, y)$，Rees 代数 $\bigoplus_{d \ge 0} I^d \cong k[x,y][u,v]/(xv - yu)$ 恰回到定义~\ref{def:ch12-blowup}。
+
+一般吹胀是高维奇点消解与双有理分类的基本手术。
+
+\begin{theorem}[Hironaka 奇点消解定理]\label{thm:ch12-hironaka}
+  \idxtarget{idx:ch12-hironaka}设 $k$ 为特征 $0$ 域，$X$ 为 $k$ 上既约有限型分离概形。则存在光滑簇 $\widetilde X$ 与真双有理态射 $\pi \colon \widetilde X \to X$（称为\textbf{奇点消解}，resolution of singularities），使 $\pi$ 在光滑轨迹 $X_{\mathrm{sm}}$ 上为同构，且 $\pi$ 可分解为有限次沿光滑闭中心的吹胀之复合（并可进一步使 $\pi^{-1}(X_{\mathrm{sing}})$ 为简单正规交叉除子）。
+\end{theorem}
+
+证明从略（核心是对奇点局部重数与 Hilbert--Samuel 函数的字典序不变量作诱导下降；特征 $p > 0$ 时曲线、曲面与三维簇已解决，四维及以上仍是公开问题）。
+
+对光滑射影簇的双有理分类，曲面上收缩自交数为 $-1$ 的有理曲线（Castelnuovo 收缩定理）在高维推广为\textbf{极小模型纲领}（Minimal Model Program，MMP）。设 $X$ 为特征 $0$ 域上的光滑射影簇，$N_1(X)_\R \coloneqq (Z_1(X)/\equiv_{\mathrm{num}}) \otimes_\Z \R$ 为 $1$-循环模数值等价的有限维实向量空间（两循环数值等价指它们与一切 Cartier 除子的相交数相同），$\overline{\mathrm{NE}}(X) \subseteq N_1(X)_\R$ 为有效曲线类张成的闭凸锥（\textbf{Mori 锥}，Mori cone of curves），$K_X$ 为典范除子（见第~13.1 节）。
+
+\begin{theorem}[Mori 锥定理与极小模型纲领概述]\label{thm:ch12-mori-cone}
+  \idxtarget{idx:ch12-mmp}对特征 $0$ 光滑射影簇 $X$，闭锥 $\overline{\mathrm{NE}}(X)$ 在 $K_X < 0$ 一侧局部多面体：
+  \[
+    \overline{\mathrm{NE}}(X) = \overline{\mathrm{NE}}(X)_{K_X \ge 0} + \sum\nolimits_i \R_{\ge 0}[C_i],
+  \]
+  其中每条极射线 $R = \R_{\ge 0}[C_i]$ 均由满足 $0 < -K_X \cdot C_i \le \dim X + 1$ 的有理曲线 $C_i$ 张成，且对应一个正规射影收缩态射 $c_R \colon X \to Y$（恰将类落入 $R$ 的曲线压成点）。
+\end{theorem}
+
+按例外轨迹的维数，极值收缩 $c_R$ 分三类：(1) $\dim Y < \dim X$，得\textbf{Mori 纤维空间}（如 $\PP^n$ 或有理直纹面，纲领终止）；(2) 例外轨迹余维数为 $1$（\textbf{除子收缩}，曲面情形即 $(-1)$-曲线收缩）；(3) 例外轨迹余维数 $\ge 2$（\textbf{小收缩}，small contraction），此时 $K_Y$ 不再 $\Q$-Cartier，须实施\textbf{翻转}（flip）替换小收缩轨迹并继续迭代。在允许温和奇点（终端奇点）的范畴内，翻转的存在性与对一般型簇的终止性已由 Birkar--Cascini--Hacon--McKernan 证明：极小模型纲领旨在将每个射影簇双有理地归结为 $K_X$ 数值有效（即对一切有效曲线 $C$ 有 $K_X \cdot C \ge 0$）的\textbf{极小模型}或 Mori 纤维空间。
+
+\subsection{环面簇：扇与组合代数几何}\label{subsec:ch12-toric}
+
+与高维一般簇的复杂性相对照，\textbf{环面簇}（toric variety）提供了一个由凸多面体组合学完全控制的试验场，几乎所有概形性质——正规性、光滑性、真性、除子类群与吹胀——都能翻译为格点与锥的初等条件。
+
+\begin{definition}[锥、扇与环面簇]\label{def:ch12-toric}
+  \idxtarget{idx:ch12-toric-variety}设 $N \cong \Z^n$ 为秩 $n$ 自由阿贝尔群，$M \coloneqq \Hom_\Z(N, \Z)$ 为其对偶格，$N_\R \coloneqq N \otimes_\Z \R$，$T \coloneqq \Spec k[M] \cong \Gm^n$ 为代数环面。
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item $N_\R$ 中由有限个格向量生成的\textbf{强凸有理多面锥}（不含整条直线）$\sigma$ 的对偶锥 $\sigma^\vee \coloneqq \{m \in M_\R : \langle m, u\rangle \ge 0,\ \forall u \in \sigma\}$ 截 $M$ 得到有限生成饱和交换幺半群 $S_\sigma \coloneqq \sigma^\vee \cap M$（Gordan 引理）。其幺半群代数的素谱 $U_\sigma \coloneqq \Spec k[S_\sigma]$ 称为\textbf{仿射环面簇}（affine toric variety）。
+    \item $N_\R$ 中的\textbf{扇}（fan）$\Sigma$ 是强凸有理多面锥的有限集合，满足每个锥的面仍属于 $\Sigma$，且任意两锥之交为二者的公共面。对任意面 $\tau \preceq \sigma$，包含 $S_\sigma \subseteq S_\tau$ 诱导主开浸入 $U_\tau \into U_\sigma$；将 $\{U_\sigma\}_{\sigma \in \Sigma}$ 沿 $\{U_{\sigma \cap \sigma'}\}$ 粘合得到的正规分离概形 $X_\Sigma$ 称为与扇 $\Sigma$ 对应的\textbf{环面簇}。
+  \end{enumerate}
+\end{definition}
+
+每个 $U_\sigma$ 都含 $U_{\{0\}} = \Spec k[M] = T$ 为稠密开子概形，且 $T$ 的乘法延拓为 $T$ 在 $X_\Sigma$ 上的代数作用。扇的几何与 $X_\Sigma$ 的代数几何之间存在如下精确字典（证明要点：光滑性化为 $S_\sigma \cong \N^r \times \Z^{n-r}$，真性由单参数子群 $N = \Hom(\Gm, T)$ 施于定理~\ref{thm:ch12-valuative-criteria}(2) 看出）。
+
+\begin{proposition}[环面簇的组合字典]\label{prop:ch12-toric-dict}
+  设 $\Sigma$ 为 $N_\R$ 中的扇，$\Sigma(k)$ 为其 $k$ 维锥之集。
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item （轨道--锥对应）$\sigma \in \Sigma(k)$ 与 $X_\Sigma$ 中的 $(n - k)$ 维 $T$-轨道 $O(\sigma)$ 一一对应，且 $\tau \preceq \sigma \iff O(\sigma) \subseteq \overline{O(\tau)}$。特别地，每条射线 $\rho \in \Sigma(1)$ 对应一个 $T$-不变素除子 $D_\rho = \overline{O(\rho)}$。
+    \item （光滑与真性）$X_\Sigma$ 光滑当且仅当每个 $\sigma \in \Sigma$ 可由 $N$ 的某组 $\Z$-基的一部分生成（单模锥）；$X_\Sigma$ 在 $k$ 上真当且仅当扇的支集 $|\Sigma| \coloneqq \bigcup_{\sigma \in \Sigma} \sigma = N_\R$（完备扇）。
+    \item （类群与吹胀）设 $\Sigma(1)$ 张成 $N_\R$，对每条射线 $\rho$ 取本原格生成元 $u_\rho \in N$，定义 $\alpha(m) \coloneqq \sum_\rho \langle m, u_\rho\rangle D_\rho$，则有正合列
+    \[
+      0 \to M \xrightarrow{\ \alpha\ } \bigoplus_{\rho \in \Sigma(1)} \Z D_\rho \to \Cl(X_\Sigma) \to 0.
+    \]
+    此外，向锥 $\sigma$ 内部添加一条本原射线并对扇作星形细分，恰对应沿轨道闭包 $\overline{O(\sigma)}$ 的吹胀（或加权吹胀）。
+  \end{enumerate}
+\end{proposition}
+
+\begin{example}[仿射空间、射影空间与二次锥面的扇]\label{ex:ch12-toric-examples}
+  (1) $N = \Z^n$ 中正象限 $\sigma = \operatorname{Cone}(e_1, \dots, e_n)$ 给出 $S_\sigma = \N^n$，$U_\sigma = \A^n_k$。
+  (2) 取射线 $e_1, \dots, e_n$ 及 $e_0 = -(e_1 + \cdots + e_n)$，以任 $n$ 条射线所张锥为极大锥构成完备单模扇，粘合结果恰为光滑真簇 $\PP^n_k$，上述正合列复现 $\Cl(\PP^n_k) \cong \Z$。
+  (3) 在 $N = \Z^2$ 中取锥 $\sigma = \operatorname{Cone}((1, 0), (1, 2))$。其对偶锥由 $(0, 1)$ 与 $(2, -1)$ 生成，饱和幺半群 $S_\sigma$ 的极小生成元为 $m_1 = (0, 1)$、$m_2 = (2, -1)$、$m_3 = (1, 0)$，满足唯一关系 $m_1 + m_2 = 2m_3$，故 $U_\sigma \cong \Spec k[x, y, z]/(xy - z^2)$ 正是定理~\ref{thm:ch12-cone} 中的二次锥面。两生成元行列式为 $2 \neq \pm 1$，故顶点奇异；由命题~\ref{prop:ch12-toric-dict}(3) 立即读出 $\Cl(U_\sigma) \cong \Z^2 / \mathrm{im}\begin{psmallmatrix} 1 & 0 \\ 1 & 2 \end{psmallmatrix} \cong \Z/2$。沿射线 $(1, 1)$ 细分 $\sigma$ 为两个行列式为 $1$ 的单模锥，即一步消解了顶点奇点。
+\end{example}
 
 % ============================================================================
 \section{形式化与符号镜像}\label{sec:ch12-code}
@@ -529,7 +635,7 @@ print("q(e1e2 + e3e4) =", q(w))
     \item \textbf{仿射概形与模}：$X \mapsto \Gamma(X, \OO_X)$ 是仿射概形的完全不变量（定理~\ref{thm:ch12-anti-equivalence}）；$\Spec A$ 上的准凝聚层由 $A$-模完全决定（定理~\ref{thm:ch12-qcoh-affine}）；一般概形由其点函子决定（米田引理，卷一·第~4 章）。
     \item \textbf{射影子概形}：Hilbert 多项式给出离散不变量，即维数（多项式次数）与次数（首项系数乘以 $r!$）；平面曲线的总相交数由次数之积决定（Bézout）。$\Gr(2,4)$ 是 $\PP^5$ 中的二次超曲面。
     \item \textbf{线丛与除子}：$\Pic \PP^n_k \cong \Cl \PP^n_k \cong \Z$（由次数分类）；$\Cl \A^n_k = 0$；局部唯一分解时 $\Pic = \Cl$；锥面 $xy = z^2$ 有 $\Cl = \Z/2$ 而 $\Pic = 0$；Dedekind 整环 $A$ 有 $\Pic(\Spec A) = \Cl(A)$（第~11 章）。
-    \item \textbf{双有理分类}：簇在双有理意义下由函数域 $K(X)/k$ 分类；光滑射影曲线的双有理类即同构类，曲面之间由吹胀及其逆相连。
+    \item \textbf{分离性、真性与双有理分类}：分离性与真性由对角闭性与泛闭性定义，并由赋值判据化为离散赋值环提升的唯一性与存在性；簇在双有理意义下由函数域 $K(X)/k$ 分类，一般吹胀 $\Bl_Z X = \underline{\Proj}_X \bigoplus \mathcal{I}^d$ 支撑特征 $0$ 的 Hironaka 奇点消解与高维极小模型纲领（Mori 锥定理）；环面簇 $X_\Sigma$ 则将光滑、真性、类群与吹胀完全编码为扇 $\Sigma$ 的组合结构。
     \item \textbf{跨章接口}：素谱的拓扑与维数依赖第~9 章，Bézout 定理用到第~10 章的正则序列；$\Spec$ 对偶与 Stone 对偶、Gelfand 对偶并列（第~4.3 节，卷二·第~13 章）；米田引理、层的粘合与纤维化分别见卷一·第~4、11、16 章；$\OO(n)$、Hilbert 多项式与除子将在第~13 章由层上同调、Serre 对偶与 Riemann--Roch 重新解释；全纯线丛与吹胀的应用见卷四·第~18 章。
   \end{itemize}
 \end{masterbox}

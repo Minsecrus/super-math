@@ -297,11 +297,131 @@ $$
 > [!WARNING] 非正规矩阵与特征值后向误差的错觉
 > 对正规矩阵（如实对称阵），微小特征残差 $\|Ax-\lambda x\|_2 \le \delta\|x\|_2$ 立即蕴含存在真特征值满足 $|\lambda-\lambda_*|\le\delta$。但对高度非正规矩阵（如对流占优离散算子、伴随矩阵或 Jordan 块），即便某算法把特征方程残差压至 $10^{-15}$，算得的特征值仍可能完全失真，因为 $\Lambda_{10^{-15}}(A)$ 在复平面上可以覆盖极广的区域。此类问题的诊断标准绝非单一谱 $\Lambda(A)$，而应借助正交不变的 Schur 分解与 $\varepsilon$-伪谱等高线共同刻画。
 
+### 2.2.1 矩阵函数 $f(A)$ 与 Sylvester / Lyapunov 矩阵方程
+
+在线性微分方程求解、控制论稳定性分析（第 14 章）以及指数积分器（第 7 章）中，核心算子不仅包括求逆与特征值分解，还包括计算一般解析**矩阵函数**（matrix function）$f(A)$（尤以矩阵指数 $\exp(A)$ 最为关键）以及求解线性矩阵方程。
+
+> [!NOTE] 定义 2.12（矩阵函数 $f(A)$、Sylvester 方程与 Lyapunov 方程）
+> 1. **矩阵函数**：设 $A\in{\mathbb{C}}^{n\times n}$，标量函数 $f$ 在包含谱 $\Lambda(A)$ 的开区域内解析。通过围道包含 $\Lambda(A)$ 的正向简单闭曲线 $\Gamma$，由 Cauchy 积分公式定义
+>
+> $$
+> f(A) \coloneqq \frac{1}{2\pi\mathrm{i}} \oint_{\Gamma} f(z)\,(zI - A)^{-1}\,\mathrm{d} z.
+> $$
+>
+>   该定义与多项式 Hermite 插值及 Jordan 块导数公式严格一致，满足相似不变性 $f(S A S^{-1}) = S f(A) S^{-1}$ 与交换律 $A f(A) = f(A) A$。特别地，**矩阵指数**（matrix exponential）定义为 $\exp(A) \coloneqq \sum_{k=0}^\infty \frac{A^k}{k!}$。
+> 2. **Sylvester 方程与 Lyapunov 方程**：给定 $A\in{\mathbb{C}}^{m\times m},\ B\in{\mathbb{C}}^{n\times n},\ C\in{\mathbb{C}}^{m\times n}$，未知矩阵 $X\in{\mathbb{C}}^{m\times n}$ 的线性方程
+>
+> $$
+> A X + X B = C \tag{2.8}
+> $$
+>
+>   称为 **Sylvester 方程**（Sylvester equation）。当 $m=n$、在 (2.8) 中取 $(A^T, A, -Q)$（$A\in{\mathbb{R}}^{n\times n},\ Q=Q^T$）且记未知矩阵为 $P$ 时，特化为连续时间 **Lyapunov 方程**（Lyapunov equation）
+>
+> $$
+> A^T P + P A = -Q \tag{2.9}
+> $$
+>
+>   （对称地，取 $(A, A^T, -Q)$ 则得对偶可控性 Lyapunov 方程 $A W + W A^T = -Q$），它是第 14 章线性系统二次 Lyapunov 函数与可控/可观 Gram 矩阵的代数基础。
+
+计算 $\exp(A)$ 绝不可直接对幂级数截断：若 $A$ 含大负特征值（如 $\lambda = -30$），级数中间项 $\frac{30^k}{k!}$ 高达 $10^{12}$ 而真值 $e^{-30}\approx 10^{-13}$，灾难性相消会彻底摧毁全部双精度有效数字。标准高精度算法利用指数半群性质将范数先缩至 $O(1)$ 再平方还原。
+
+> [!IMPORTANT] 命题 2.13（矩阵指数的缩放-平方 Padé 逼近（Scaling-and-Squaring Padé））
+> 对 $m\ge 1$，令 $R_{m,m}(z) \coloneqq q_m(z)^{-1} p_m(z)$ 为 $e^z$ 的 $[m/m]$ 阶对角 Padé 有理逼近，其中
+>
+> $$
+> p_m(z) = \sum_{j=0}^{m} \frac{(2m-j)!\,m!}{(2m)!\,j!\,(m-j)!}\,z^j,
+>   \qquad
+>   q_m(z) = p_m(-z),
+> $$
+>
+> 其截断误差首项为 $e^z - R_{m,m}(z) = (-1)^m \frac{(m!)^2}{(2m)!(2m+1)!} z^{2m+1} + O(z^{2m+2})$。**缩放-平方 Padé 算法**（scaling-and-squaring Padé method）选取非负整数 $s$ 使缩放矩阵 $B \coloneqq 2^{-s} A$ 满足 $\|B\|_1 \le \theta_m$（例如双精度下常用 $m=13,\ \theta_{13}\approx 5.37$），计算 $R_{m,m}(B) = q_m(B)^{-1} p_m(B)$，再经 $s$ 次连续矩阵平方输出 $\widehat{E} \coloneqq \bigl(R_{m,m}(B)\bigr)^{2^s}$。则当 $\|B\|_1$ 充分小使 $R_{m,m}(B)$ 非奇异且可取主对数时，存在与 $A$ 可交换的扰动 $\Delta A$ 使
+>
+> $$
+> \widehat{E} = \exp(A + \Delta A),
+>   \qquad
+>   \frac{\|\Delta A\|_1}{\|A\|_1} \le c_m\,\|2^{-s} A\|_1^{2m}, \tag{2.10}
+> $$
+>
+> 其中 $c_m \approx \frac{(m!)^2}{(2m)!(2m+1)!}$。对 $m=13$，选定 $\theta_{13}$ 即可保证 $c_{13}\theta_{13}^{26} \le u$，整套算法仅需 $6$ 次矩阵乘（通过 Paterson–Stockmeyer 奇偶多项式求值）、$1$ 次 LU 求解与 $s$ 次平方。
+
+**证明.** 记误差函数 $h_{2m+1}(z) \coloneqq \log\bigl(e^{-z} R_{m,m}(z)\bigr)$。由于 $R_{m,m}(z) = e^z\bigl(1 + (-1)^{m+1} \frac{(m!)^2}{(2m)!(2m+1)!} z^{2m+1} + O(z^{2m+2})\bigr)$，当 $|z|\le \theta_m$（落于 $q_m$ 与 $p_m$ 全部零点圆盘内部）时，$h_{2m+1}(z) = \sum_{k=2m+1}^\infty \alpha_k z^k$ 绝对收敛，且系数界给出 $\|h_{2m+1}(B)\|_1 \le \sum_{k=2m+1}^\infty |\alpha_k|\,\|B\|_1^k \le c_m \|B\|_1^{2m+1}$。令 $\Delta B \coloneqq h_{2m+1}(B)$，因 $B$ 与 $\Delta B$ 可交换，有 $R_{m,m}(B) = \exp(B)\exp(\Delta B) = \exp(B + \Delta B)$。连续平方 $s$ 次即得
+
+$$
+\widehat{E} = \bigl(\exp(B + \Delta B)\bigr)^{2^s} = \exp\bigl(2^s B + 2^s \Delta B\bigr) = \exp(A + \Delta A),
+$$
+
+其中 $\Delta A \coloneqq 2^s \Delta B$ 满足 $\|\Delta A\|_1 \le 2^s c_m \|2^{-s} A\|_1^{2m+1} = c_m \|2^{-s} A\|_1^{2m}\,\|A\|_1$，证毕。 $\blacksquare$
+
+对于一般矩阵方程 (2.8) 与一般解析函数 $f(A)$，正交 Schur 分解将问题完全化归为稳定、可逐块回代的三角结构。
+
+> [!IMPORTANT] 定理 2.14（Bartels–Stewart 算法与 Schur–Parlett 矩阵函数递推）
+> 1. **Sylvester 方程唯一性与 Bartels–Stewart 算法**：方程 $AX + XB = C$ 对任意右端 $C\in{\mathbb{C}}^{m\times n}$ 存在唯一解，当且仅当 $\Lambda(A)\cap\Lambda(-B) = \emptyset$（即对一切特征值 $\lambda\in\Lambda(A),\ \mu\in\Lambda(B)$ 均有 $\lambda+\mu\neq 0$）。**Bartels–Stewart 算法**（Bartels–Stewart algorithm）先求 Schur 分解 $A = U T_A U^*$、$B = V T_B V^*$，令 $\widetilde{X} \coloneqq U^* X V,\ \widetilde{C} \coloneqq U^* C V$，将方程化为三角形式 $T_A \widetilde{X} + \widetilde{X} T_B = \widetilde{C}$。按列序号 $j=1,\dots,n$ 依次求解上三角系统
+>
+> $$
+> \bigl(T_A + (T_B)_{jj} I_m\bigr)\,\widetilde{x}_j
+>     = \widetilde{c}_j - \sum_{k=1}^{j-1} (T_B)_{kj}\,\widetilde{x}_k, \tag{2.11}
+> $$
+>
+>   最终还原 $X = U \widetilde{X} V^*$（实矩阵采用实 Schur 形式，对 $2\times 2$ 对角块解 $2m\times 2m$ 耦合上三角系统），总算术代价为 $O(m^3 + n^3)$。特别地，对 Lyapunov 方程 (2.9)，若 $A$ 为 Hurwitz 稳定阵（所有特征值满足 $\operatorname{Re}\lambda < 0$），则唯一解可显式表为 $P = \int_0^\infty e^{A^T t} Q e^{A t}\,\mathrm{d} t$，且 $Q\succ 0$ 蕴含 $P\succ 0$。
+> 2. **Schur–Parlett 分块递推**：计算一般解析矩阵函数 $f(A)$ 时，先求**重排分块 Schur 分解** $A = Q T Q^*$，使聚集于阈值 $\delta$ 内的相近特征值归入同一对角块 $T_{ii}$ 而不同块间谱严格分离（$\Lambda(T_{ii})\cap\Lambda(T_{jj})=\emptyset,\ i\neq j$）。令 $F \coloneqq f(T)$（同样为分块上三角阵）。对角块 $F_{ii} = f(T_{ii})$ 因谱紧密聚集于均值 $\sigma_i = \frac{1}{n_i}\operatorname{Tr}(T_{ii})$，可直接用围绕 $\sigma_i$ 的高阶 Taylor 级数稳定求值；各超对角块 $F_{ij}$（$i<j$）按超对角线层 $j-i = 1,2,\dots$ 依次解良态 Sylvester 方程
+>
+> $$
+> T_{ii} F_{ij} - F_{ij} T_{jj}
+>     = F_{ii} T_{ij} - T_{ij} F_{jj}
+>       + \sum_{k=i+1}^{j-1} \bigl(F_{ik} T_{kj} - T_{ik} F_{kj}\bigr), \tag{2.12}
+> $$
+>
+>   最后输出 $f(A) = Q F Q^*$。
+
+**证明.** (1) 将矩阵按列拉直，方程 $AX+XB=C$ 等价于线性系统 $(I_n\otimes A + B^T\otimes I_m)\operatorname{vec}(X) = \operatorname{vec}(C)$。利用 Schur 分解 $A = U T_A U^*$、$B = V T_B V^*$，算子 $(V^T\otimes U^*)(I_n\otimes A + B^T\otimes I_m)(\overline{V}\otimes U) = I_n\otimes T_A + T_B^T\otimes I_m$ 为块下三角矩阵（其对角块 $T_A + (T_B)_{jj}I_m$ 均为上三角阵），全部特征值恰为 $\lambda_i(A)+\mu_j(B)$（$1\le i\le m,\ 1\le j\le n$），故唯一可解当且仅当 $\Lambda(A)\cap\Lambda(-B)=\emptyset$。将 $U T_A U^* X + X V T_B V^* = C$ 左乘 $U^*$、右乘 $V$ 即得 $T_A \widetilde{X} + \widetilde{X} T_B = \widetilde{C}$，取第 $j$ 列并利用 $T_B$ 上三角性（$(T_B)_{kj}=0$ 对 $k>j$）立得式 (2.11)；每步系数矩阵 $T_A + (T_B)_{jj} I_m$ 主对角元为 $\lambda_i(A)+\mu_j(B)\neq 0$，直接回代即解。对于 Hurwitz 阵 $A$，积分 $P = \int_0^\infty e^{A^T t} Q e^{A t}\,\mathrm{d} t$ 指数绝对收敛，直接分部积分验算：
+
+$$
+A^T P + P A = \int_0^\infty \frac{\mathrm{d}}{\mathrm{d} t}\bigl(e^{A^T t} Q e^{A t}\bigr)\,\mathrm{d} t
+  = \Bigl[e^{A^T t} Q e^{A t}\Bigr]_0^\infty = -Q,
+$$
+
+且对任意非零 $x\in{\mathbb{R}}^n$，若 $Q\succ 0$ 则 $x^T P x = \int_0^\infty (e^{At}x)^T Q (e^{At}x)\,\mathrm{d} t > 0$。
+
+(2) 由 $f(A) = Q f(T) Q^*$，且 $T$ 分块上三角蕴含多项式与 Cauchy 积分 $(zI-T)^{-1}$ 均分块上三角，故 $F = f(T)$ 分块上三角且对角块为 $F_{ii} = f(T_{ii})$。比较交换恒等式 $T F = F T$ 的第 $(i,j)$ 块（$i<j$）：
+
+$$
+\sum_{k=i}^{j} T_{ik} F_{kj} = \sum_{k=i}^{j} F_{ik} T_{kj}.
+$$
+
+将 $k=i$ 与 $k=j$ 两项移至左端与右端整理，即得 Sylvester 方程 (2.12)。由于分块重排保证了 $\Lambda(T_{ii})\cap\Lambda(T_{jj})=\emptyset$ 且谱距大于 $\delta$，由 (1) 知每个方程均唯一可解且条件数受 $\delta^{-1}$ 良好控制。 $\blacksquare$
+
+### 2.2.2 广义特征值问题与 QZ 算法
+
+在有限元结构振动（$K x = \lambda M x$，刚度阵与质量阵）、广义主成分分析与控制理论描述符系统中，特征值问题以**矩阵束**（matrix pencil）$(A,B)$ 的**广义特征值问题**（generalized eigenvalue problem）形式出现：
+
+$$
+A x = \lambda B x, \qquad A, B\in{\mathbb{C}}^{n\times n},\ x\neq 0. \tag{2.13}
+$$
+
+若 $B$ 奇异，问题可能包含无穷大特征值（对应 $B x = 0,\ Ax\neq 0$）；即使 $B$ 非奇异，显式求逆形成 $B^{-1}A$ 也会在 $\kappa_2(B)\gg 1$ 时引发严重舍入损失，并破坏对称性。
+
+> [!IMPORTANT] 命题 2.15（对称正定束 Cholesky 约化与一般矩阵束 QZ 算法）
+> 1. **对称正定束约化**：设 $A = A^T\in{\mathbb{R}}^{n\times n}$ 且 $B = B^T \succ 0$。对 $B$ 作 Cholesky 分解 $B = L L^T$ 并令 $y \coloneqq L^T x$，则式 (2.13) 等价于标准实对称特征值问题
+>
+> $$
+> \widetilde{A} y = \lambda y, \qquad \widetilde{A} \coloneqq L^{-1} A L^{-T}.
+> $$
+>
+>   由此立知全部广义特征值皆为实数，且存在完备的 $B$-正交特征向量基满足 $x_i^T B x_j = \delta_{ij}$ 与 $x_i^T A x_j = \lambda_i \delta_{ij}$。但当 $\kappa_2(B)\gg 1$ 时，$\widetilde{A}$ 构造步骤误差按 $\kappa_2(B) u$ 放大，须谨慎监测。
+> 2. **广义 Schur 分解与 QZ 算法**：对任意一般矩阵束 $(A,B)\in{\mathbb{C}}^{n\times n}\times{\mathbb{C}}^{n\times n}$，存在酉矩阵 $Q, Z\in{\mathbb{C}}^{n\times n}$ 使得 $S \coloneqq Q^* A Z$ 与 $T \coloneqq Q^* B Z$ 同时为上三角矩阵（称为**广义 Schur 分解**，generalized Schur decomposition；实矩阵束则有实正交阵 $Q,Z$ 使 $S$ 为拟上三角、$T$ 为上三角）。矩阵束的广义特征值由对角元比值给出：$\lambda_i = S_{ii}/T_{ii}$（若 $T_{ii}=0$ 且 $S_{ii}\neq 0$ 则为 $\lambda_i=\infty$；若 $S_{ii}=T_{ii}=0$ 则束为奇异束）。**QZ 算法**（QZ algorithm）分两阶段正交实现：(a) 先用正交等价变换将 $B$ 化为上三角，再交替以左侧 Givens 旋转消去 $A$ 下三角元素并以右侧 Givens 旋转恢复 $B$ 的上三角性，有限步将 $(A,B)$ 约化为**Hessenberg–三角形式**（$H$ 上 Hessenberg、$T$ 上三角）；(b) 对 $(H,T)$ 执行隐式双位移 QZ 追赶凸起迭代，在完全不求 $T^{-1}$ 的前提下等价复现对 $H T^{-1}$ 的隐式 QR 迭代，总代价 $O(n^3)$ 且无条件后向稳定，计算结果满足 $Q^*(A+\Delta A)Z = \widehat{S},\ Q^*(B+\Delta B)Z = \widehat{T}$ 且 $\|\Delta A\|_F = O(u\|A\|_F),\ \|\Delta B\|_F = O(u\|B\|_F)$。
+
+**证明.** (1) 将 $B = L L^T$ 与 $x = L^{-T} y$ 代入 $A x = \lambda B x$，左乘 $L^{-1}$ 即得 $L^{-1} A L^{-T} y = \lambda y$。因 $\widetilde{A}^T = \widetilde{A}$，由实对称谱定理存在正交特征阵 $Y=[y_1,\dots,y_n]$ 满足 $Y^T Y = I_n$ 与 $Y^T \widetilde{A} Y = \Lambda$。还原 $X = L^{-T} Y$，立得 $X^T B X = Y^T L^{-1} L L^T L^{-T} Y = I_n$ 及 $X^T A X = \Lambda$。
+
+(2) 对复矩阵束广义 Schur 存在性作归纳证明（$n=1$ 平凡）。若存在标量 $\mu$ 使 $\det(A-\mu B)=0$（或 $B$ 奇异取 $\beta=0,\ \alpha=1$），必存在非零对 $(\alpha,\beta)\neq(0,0)$ 与单位向量 $z_1$ 满足 $\beta A z_1 = \alpha B z_1$。取首列为 $z_1$ 的酉阵 $Z_1$，令 $w$ 为 $A z_1, B z_1$ 中非零者的单位化方向（若皆零则任取单位向量）并扩充为首列为 $w$ 的酉阵 $Q_1$。因 $A z_1, B z_1$ 均与 $w$ 共线，$Q_1^* A Z_1$ 与 $Q_1^* B Z_1$ 的第一列除 $(1,1)$ 元外全为零。对其右下角 $(n-1)\times(n-1)$ 子束应用归纳假设即完成广义 Schur 构造。QZ 算法的每步均仅作左右酉/正交变换，无矩阵求逆，故满足严格双矩阵后向稳定性。 $\blacksquare$
+
+> **注 2.16（实用 SVD 计算：Golub–Kahan 双对角化与隐式零位移 QR）**：
+尽管 SVD 在理论上与 $A^T A$ 的特征值分解等价，但由定理 2.5 可知显式构造 $A^T A$ 会使小奇异值 $\sigma_i < \sqrt{u}\sigma_1$ 彻底淹没于舍入误差。工业标准 **Golub–Kahan–Reinsch SVD 算法**完全避开 $A^T A$，分两阶段执行：(1) **双对角化约化**：对 $A\in{\mathbb{R}}^{m\times n}$（$m\ge n$）交替施以左侧与右侧 Householder 反射，在 $4mn^2 - \frac{4}{3}n^3$ 次运算内将 $A$ 正交化归为上双对角矩阵 $B = U_0^T A V_0$（仅主对角与第一超对角非零）；(2) **隐式双对角 QR 迭代**：通过 Givens 旋转在双对角阵 $B$ 上直接追赶凸起，隐式实现对称三对角阵 $B^T B$ 的 Wilkinson 位移 QR（在接近零奇异值时采用 Demmel–Kahan 隐式零位移步骤），不仅对所有奇异值无条件后向稳定，甚至能将极小奇异值算至高*相对*精度。第 3 章的稀疏最小二乘算法 LSQR 正是该双对角化过程在大型稀疏矩阵上的 Krylov 化版本。
+
 ## 2.3 非线性方程组、同伦延拓与非线性最小二乘
 
 当方程化为非线性映射 $F:{\mathbb{R}}^n\to{\mathbb{R}}^n$ 的求根问题 $F(x)=0$，或超定残差 $r:{\mathbb{R}}^n\to{\mathbb{R}}^m$（$m\ge n$）的最小二乘拟合 $\min_x \frac{1}{2}\|r(x)\|_2^2$ 时，稠密矩阵分解构成每步局部线性化模型的核心求解步骤。
 
-> [!NOTE] 定义 2.12（Newton 线性化、全局阻尼与同伦延拓）
+> [!NOTE] 定义 2.17（Newton 线性化、全局阻尼与同伦延拓）
 > 设 $F:{\mathbb{R}}^n\to{\mathbb{R}}^n$ 连续可微，Jacobian 矩阵为 $J_F(x)\in{\mathbb{R}}^{n\times n}$。
 >
 > 1. **Newton 迭代**：在当前点 $x_k$ 作一阶 Taylor 线性化 $F(x_k)+J_F(x_k)p = 0$，通过选主元 LU（或 QR）解线性方程 $J_F(x_k)p_k = -F(x_k)$，并更新 $x_{k+1} = x_k + \alpha_k p_k$。纯 Newton 取 $\alpha_k=1$；为实现全局收敛，引入评价函数 $\phi(x) \coloneqq \frac{1}{2}\|F(x)\|_2^2$，由于 $\nabla\phi(x_k)^T p_k = (J_F(x_k)^T F(x_k))^T(-J_F(x_k)^{-1}F(x_k)) = -\|F(x_k)\|_2^2 < 0$，Newton 方向恒为 $\phi$ 的严格下降方向，可通过 Armijo 回溯线搜索选取步长 $\alpha_k\in(0,1]$。
@@ -309,17 +429,17 @@ $$
 
 下面的定理一方面给出 Newton 法在单根邻域的严格二次收敛证明，另一方面陈述无须预知根存在性的半局部 Newton–Kantorovich 判据。
 
-> [!IMPORTANT] 定理 2.13（Newton 法的局部二次收敛与 Newton–Kantorovich 定理）
+> [!IMPORTANT] 定理 2.18（Newton 法的局部二次收敛与 Newton–Kantorovich 定理）
 > 设 $F:U\subseteq{\mathbb{R}}^n\to{\mathbb{R}}^n$ 在开集 $U$ 上连续可微，且 $J_F$ 满足 $L$-Lipschitz 连续：$\|J_F(x)-J_F(y)\|_2 \le L\|x-y\|_2$（$\forall x,y\in U$）。
 >
 > 1. **局部二次收敛**：设 $x^*\in U$ 为单根，即 $F(x^*)=0$ 且 $J_F(x^*)$ 非奇异，记 $\beta \coloneqq \|J_F(x^*)^{-1}\|_2$。取半径 $\delta > 0$ 使闭球 $\overline{B}_\delta(x^*)\subseteq U$ 且 $\delta < \frac{1}{2\beta L}$。则对任意初值 $x_0\in \overline{B}_\delta(x^*)$，纯 Newton 序列 $x_{k+1}=x_k - J_F(x_k)^{-1}F(x_k)$ 良定义、始终留在 $\overline{B}_\delta(x^*)$ 内，且满足二次收敛估计
 >
 > $$
-> \|x_{k+1} - x^*\|_2 \le \beta L\,\|x_k - x^*\|_2^2, \qquad \forall k\ge 0. \tag{2.8}
+> \|x_{k+1} - x^*\|_2 \le \beta L\,\|x_k - x^*\|_2^2, \qquad \forall k\ge 0. \tag{2.14}
 > $$
 > 2. **Newton–Kantorovich 半局部定理**：若仅在初值 $x_0$ 处已知 $J_F(x_0)$ 可逆，$\|J_F(x_0)^{-1}\|_2\le\beta_0$，首步步长 $\|J_F(x_0)^{-1}F(x_0)\|_2\le \eta_0$，且无量纲判据 $h_0 \coloneqq \beta_0 L \eta_0 \le \frac{1}{2}$，记 $r_- \coloneqq \frac{1-\sqrt{1-2h_0}}{h_0}\eta_0$。只要 $\overline{B}_{r_-}(x_0)\subseteq U$，则无需预先假设根存在，Newton 迭代即保证良定义并收敛至 $\overline{B}_{r_-}(x_0)$ 内的唯一根 $x^*$，且满足先验误差界 $\|x_k - x^*\|_2 \le \frac{(2h_0)^{2^k - 1}}{2^{k-1}}\eta_0$（该半局部判据与卷二·第 3 章压缩映射及 Newton 迭代代码镜像相互印证）。
 
-**证明.** 证明 (1)。记误差 $e_k \coloneqq x_k - x^*$，对 $k$ 归纳证明 $\|e_k\|_2 \le \delta$ 且 (2.8) 成立。初始步 $\|e_0\|_2 \le \delta$ 已知。设第 $k$ 步满足 $\|e_k\|_2\le\delta$。首先由 Lipschitz 条件得
+**证明.** 证明 (1)。记误差 $e_k \coloneqq x_k - x^*$，对 $k$ 归纳证明 $\|e_k\|_2 \le \delta$ 且 (2.14) 成立。初始步 $\|e_0\|_2 \le \delta$ 已知。设第 $k$ 步满足 $\|e_k\|_2\le\delta$。首先由 Lipschitz 条件得
 
 $$
 \|J_F(x^*)^{-1}\bigl(J_F(x_k) - J_F(x^*)\bigr)\|_2
@@ -329,7 +449,7 @@ $$
 由 Banach 扰动引理（第 1 章习题 1.5），$J_F(x_k) = J_F(x^*)\bigl(I + J_F(x^*)^{-1}(J_F(x_k)-J_F(x^*))\bigr)$ 非奇异，且其逆一致有界：
 
 $$
-\|J_F(x_k)^{-1}\|_2 \le \frac{\beta}{1 - \beta L\|e_k\|_2} < 2\beta. \tag{2.9}
+\|J_F(x_k)^{-1}\|_2 \le \frac{\beta}{1 - \beta L\|e_k\|_2} < 2\beta. \tag{2.15}
 $$
 
 接着利用 $F(x^*)=0$ 与微积分基本定理写出误差递推式：
@@ -343,7 +463,7 @@ e_{k+1}
 \end{aligned}
 $$
 
-结合 (2.9) 与 $J_F$ 的 $L$-Lipschitz 连续性取范数：
+结合 (2.15) 与 $J_F$ 的 $L$-Lipschitz 连续性取范数：
 
 $$
 \begin{aligned}
@@ -357,13 +477,13 @@ $$
 
 当观测数 $m$ 大于参数维数 $n$ 时，通常不存在精确零点，需转向非线性最小二乘拟合。
 
-> [!NOTE] 定义 2.14（Gauss–Newton 法与 Levenberg–Marquardt 方法）
+> [!NOTE] 定义 2.19（Gauss–Newton 法与 Levenberg–Marquardt 方法）
 > 设光滑残差映射 $r:{\mathbb{R}}^n\to{\mathbb{R}}^m$（$m\ge n$），目标是极小化 $\phi(x) \coloneqq \frac{1}{2}\|r(x)\|_2^2$。记 Jacobian 矩阵 $J(x)\coloneqq J_r(x)\in{\mathbb{R}}^{m\times n}$，则精确梯度与 Hessian 为
 >
 > $$
 > \nabla\phi(x) = J(x)^T r(x),
 >   \qquad
->   \nabla^2\phi(x) = J(x)^T J(x) + \sum_{i=1}^{m} r_i(x)\,\nabla^2 r_i(x). \tag{2.10}
+>   \nabla^2\phi(x) = J(x)^T J(x) + \sum_{i=1}^{m} r_i(x)\,\nabla^2 r_i(x). \tag{2.16}
 > $$
 >
 >
@@ -375,7 +495,7 @@ $$
 >     \coloneqq \operatorname*{arg\,min}_{p\in{\mathbb{R}}^n} \frac{1}{2}\left\|
 >       \begin{pmatrix} J_k \\ \sqrt{\lambda_k}\,I_n \end{pmatrix} p
 >       + \begin{pmatrix} r_k \\ 0 \end{pmatrix}
->     \right\|_2^2, \tag{2.11}
+>     \right\|_2^2, \tag{2.17}
 > $$
 >
 >   其正规方程为 $(J_k^T J_k + \lambda_k I_n)p = -J_k^T r_k$。实现上直接对 $(m+n)\times n$ 增广矩阵做 Householder QR（或利用 $J_k$ 的 QR 后用 Givens 旋转消去 $\sqrt{\lambda_k}I_n$），避免 $J_k^T J_k$ 的条件数平方。迭代中计算**信赖域增益比**
@@ -389,7 +509,7 @@ $$
 
 下面的命题揭示了 Levenberg–Marquardt 阻尼参数的双重几何与谱意义：它既是球面信赖域约束的精确 Lagrange 乘子，又是对病态奇异方向实施的 Tikhonov 谱滤波。
 
-> [!IMPORTANT] 命题 2.15（Levenberg–Marquardt 的信赖域最优性与谱滤波机制）
+> [!IMPORTANT] 命题 2.20（Levenberg–Marquardt 的信赖域最优性与谱滤波机制）
 > 固定当前点处的 $r\in{\mathbb{R}}^m$ 与 $J\in{\mathbb{R}}^{m\times n}$，记局部模型 $m(p) \coloneqq \frac{1}{2}\|r + Jp\|_2^2$。
 >
 > 1. **信赖域全局最优性**：若存在 $\lambda\ge 0$ 与向量 $p\in{\mathbb{R}}^n$ 满足
@@ -404,7 +524,7 @@ $$
 > 2. **奇异谱滤波与增益上界**：设 $J = \sum_{i=1}^n \sigma_i u_i v_i^T$ 为精简 SVD（$\sigma_i\ge 0$）。对任意 $\lambda > 0$，LM 步具有显式展开
 >
 > $$
-> p(\lambda) = -\sum_{i=1}^{n} \frac{\sigma_i}{\sigma_i^2 + \lambda}\,(u_i^T r)\,v_i. \tag{2.12}
+> p(\lambda) = -\sum_{i=1}^{n} \frac{\sigma_i}{\sigma_i^2 + \lambda}\,(u_i^T r)\,v_i. \tag{2.18}
 > $$
 >
 >   每个奇异方向的滤波增益满足一致上界 $\frac{\sigma_i}{\sigma_i^2 + \lambda} \le \frac{1}{2\sqrt{\lambda}}$；当 $\lambda\to 0^+$ 时 $p(\lambda)\to -J^+ r$（最小范数 Gauss–Newton 步），当 $\lambda\to+\infty$ 时 $p(\lambda) = -\frac{1}{\lambda} J^T r + O(\lambda^{-2})$（沿负梯度的小步最速下降）。
@@ -417,17 +537,17 @@ $$
 
 因此 $p$ 在球 $\|v\|_2\le\Delta$ 上全局极小化 $m$。
 
-(2) 将 $J = U\Sigma V^T$（$U^T U = I_n$）代入 $(J^T J + \lambda I_n)p = -J^T r$，得 $V(\Sigma^2 + \lambda I_n)V^T p = -V\Sigma U^T r$。左乘 $V(\Sigma^2+\lambda I_n)^{-1}V^T$ 立得 (2.12)。由初等不等式 $(\sigma_i - \sqrt{\lambda})^2 \ge 0$ 展开即得 $\sigma_i^2 + \lambda \ge 2\sigma_i\sqrt{\lambda}$，故 $\frac{\sigma_i}{\sigma_i^2+\lambda}\le \frac{1}{2\sqrt{\lambda}}$（等号在 $\sigma_i=\sqrt{\lambda}$ 处取得）。极限行为直接由式 (2.12) 令 $\lambda\to 0^+$ 与 $\lambda\to+\infty$ 读出。 $\blacksquare$
+(2) 将 $J = U\Sigma V^T$（$U^T U = I_n$）代入 $(J^T J + \lambda I_n)p = -J^T r$，得 $V(\Sigma^2 + \lambda I_n)V^T p = -V\Sigma U^T r$。左乘 $V(\Sigma^2+\lambda I_n)^{-1}V^T$ 立得 (2.18)。由初等不等式 $(\sigma_i - \sqrt{\lambda})^2 \ge 0$ 展开即得 $\sigma_i^2 + \lambda \ge 2\sigma_i\sqrt{\lambda}$，故 $\frac{\sigma_i}{\sigma_i^2+\lambda}\le \frac{1}{2\sqrt{\lambda}}$（等号在 $\sigma_i=\sqrt{\lambda}$ 处取得）。极限行为直接由式 (2.18) 令 $\lambda\to 0^+$ 与 $\lambda\to+\infty$ 读出。 $\blacksquare$
 
-#### 例 2.16（大残差与近奇异 Jacobian 下 Gauss–Newton 失速与 LM 修复）
+#### 例 2.21（大残差与近奇异 Jacobian 下 Gauss–Newton 失速与 LM 修复）
 
 考虑两类典型的非线性最小二乘陷阱：
 
 1. **大残差发散**：一维拟合模型 $r_1(x) = x + 1,\ r_2(x) = \gamma x^2 + x - 1$，极小点在 $x^*=0$（此时 $r(0)=(1,-1)^T$ 非零）。计算得 $J(0)^T J(0) = 2$，而二阶残差曲率项 $\sum r_i(0)r_i''(0) = (-1)(2\gamma) = -2\gamma$，精确 Hessian 为 $2(1-\gamma)$（取 $0<\gamma<1$ 使 $x^*=0$ 仍为严格局部极小点）。Gauss–Newton 在 $x^*=0$ 邻域的一阶渐近迭代因子为 $\bigl|(J^T J)^{-1}\sum r_i r_i''\bigr| = \gamma$：当 $\gamma = 0.9$ 时降为极慢线性收敛；若取稍大曲率使 $\gamma>1$ 的鞍点/大残差情形，Gauss–Newton 步甚至直接发散，而 LM 通过阻尼项 $\lambda I$ 与增益比拒绝机制强制保证目标函数单调下降。
-2. **指数衰减参数拟合**：拟合 $y_i \approx \theta_0 e^{-\theta_1 t_i}\cos(\theta_2 t_i + \theta_3)$ 时，远离真值处的 Jacobian 矩阵常高度病态（如 $\theta_0\approx 0$ 处关于 $\theta_1,\theta_2,\theta_3$ 的偏导同时退化）。纯 Gauss–Newton 会沿近零奇异方向产生过大越界步，而 LM 的谱滤波器 (2.12) 自动把小奇异方向压回安全步幅，在逼近最优解后将 $\lambda\to 0$ 恢复快速收敛。
+2. **指数衰减参数拟合**：拟合 $y_i \approx \theta_0 e^{-\theta_1 t_i}\cos(\theta_2 t_i + \theta_3)$ 时，远离真值处的 Jacobian 矩阵常高度病态（如 $\theta_0\approx 0$ 处关于 $\theta_1,\theta_2,\theta_3$ 的偏导同时退化）。纯 Gauss–Newton 会沿近零奇异方向产生过大越界步，而 LM 的谱滤波器 (2.18) 自动把小奇异方向压回安全步幅，在逼近最优解后将 $\lambda\to 0$ 恢复快速收敛。
 
 > [!WARNING] 重根退化与大残差线性化陷阱
-> 定理 2.13 的二次收敛高度依赖 $J_F(x^*)$ 非奇异。若方程存在重根（如 $f(x)=(x-1)^2=0$），Newton 迭代化为 $x_{k+1}-1 = \frac{1}{2}(x_k-1)$，退化为因子 $1/2$ 的线性收敛，且在浮点下因根附近函数值平坦，精度极限从 $O(u)$ 恶化至 $O(\sqrt{u})\approx 10^{-8}$。同理，在非线性最小二乘中，仅当残差很小（模型与数据高度吻合）时 Gauss–Newton / LM 才呈现超线性收敛；若观测噪声导致大残差，忽略 $\sum_i r_i \nabla^2 r_i$ 会使收敛退化为线性，此时应改用拟 Newton 法（第 12 章）或精确二阶 Hessian 方法。
+> 定理 2.18 的二次收敛高度依赖 $J_F(x^*)$ 非奇异。若方程存在重根（如 $f(x)=(x-1)^2=0$），Newton 迭代化为 $x_{k+1}-1 = \frac{1}{2}(x_k-1)$，退化为因子 $1/2$ 的线性收敛，且在浮点下因根附近函数值平坦，精度极限从 $O(u)$ 恶化至 $O(\sqrt{u})\approx 10^{-8}$。同理，在非线性最小二乘中，仅当残差很小（模型与数据高度吻合）时 Gauss–Newton / LM 才呈现超线性收敛；若观测噪声导致大残差，忽略 $\sum_i r_i \nabla^2 r_i$ 会使收敛退化为线性，此时应改用拟 Newton 法（第 12 章）或精确二阶 Hessian 方法。
 
 ## 2.4 数值镜像：手写 Householder QR、位移 Hessenberg QR 与 LM 求解器
 
@@ -616,7 +736,7 @@ LM fit: [2.5021, 0.4496, 3.1989, 0.4015]
 >
 > 1. **代数与几何接口**：Householder/Givens 正交群作用对应卷三·第 1 章的欧氏等距群 $O(n)$；定理 2.8 的 SVD 低秩分解则是双边正交坐标下的极值几何刻画。
 > 2. **稀疏与随机化接口**：定义 2.9 的 Hessenberg 约化将在第 3 章通过 Arnoldi/Lanczos 迭代延拓到百万维稀疏矩阵的 Krylov 子空间；Eckart–Young 截断界则是第 4 章随机化 SVD 与张量列车误差评估的精确基准。
-> 3. **优化与可微编程接口**：定理 2.13 的 Newton–Kantorovich 论证是卷二·第 3 章 Banach 压缩定理的二阶深化；式 (2.11) 的 Levenberg–Marquardt 阻尼思想直接演化为第 12 章的拟 Newton 曲率近似、第 18 章的 Fisher–Rao 自然梯度（KL 信赖域最速下降）以及第 20 章的神经网络梯度流分析。
+> 3. **优化与可微编程接口**：定理 2.18 的 Newton–Kantorovich 论证是卷二·第 3 章 Banach 压缩定理的二阶深化；式 (2.17) 的 Levenberg–Marquardt 阻尼思想直接演化为第 12 章的拟 Newton 曲率近似、第 18 章的 Fisher–Rao 自然梯度（KL 信赖域最速下降）以及第 20 章的神经网络梯度流分析。
 
 ## 本章习题
 

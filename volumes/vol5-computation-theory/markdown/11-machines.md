@@ -95,11 +95,42 @@ LTL 与 CTL 的表达力互不包含。例如在一个允许无限重试的打�
 
 考虑活性性质 $\varphi=\mathrm{G}(r\to\mathrm{F}a)$（每次请求 $r$ 在当前或未来必有应答 $a$），其否定为 $\neg\varphi\equiv \mathrm{F}(r\land\mathrm{G}\neg a)$（某次请求后永无应答）。用 $2$ 状态 NBA $\mathcal{A}_{\neg\varphi}$ 识别它：初态 $q_{\mathrm{seek}}$ 读任意字母均可自环等待，当读到含 $r$ 且不含 $a$ 的字母时可非确定跳转至接受态 $q_{\mathrm{wait}}$；状态 $q_{\mathrm{wait}}$ 仅在读到不含 $a$ 的字母时维持自环。任何接受运行必无穷次经过 $q_{\mathrm{wait}}$，而进入 $q_{\mathrm{wait}}$ 后无法返回，故首次跳转时刻恰好见证一次永未获答的请求。注意：在乘积图中，孤立无自环的接受顶点虽然自成平凡 SCC，但不含非空闭路，不能作为无限反例。
 
+将有限自动机从线性词推广至树结构与更一般的无穷接受条件，同时从时序逻辑上升至不动点演算与程序逻辑，便构成形式化验证的完整理论谱系。
+
+> [!IMPORTANT] 定理 11.7（树与奇偶自动机及 Büchi–Elgot–Trakhtenbrot 定理（$\mathrm{MSO}=\mathrm{Reg}$））
+> 1. **树自动机与奇偶自动机**：在有限标号树上，自底向上（或自顶向下）有限树自动机识别正则树语言（例如上下文无关文法的全部语法分析树集合恰构成正则树语言）。在无穷字与无穷树上，**奇偶自动机**（parity automaton）为每个状态赋予有限整数优先级 $\Omega:Q\to\{0,1,\dots,d\}$，一条无穷运行被接受当且仅当无穷次出现的状态中最小（或最大）优先级为*偶数*。奇偶条件既严格统一了 Büchi（优先级 $\{0,1\}$）与余 Büchi（优先级 $\{1,2\}$）条件，又在确定奇偶自动机下仅凭优先级加 $1$ 即可线性时间求补，并直接与双人无穷**奇偶博弈**（具有无记忆位置决定性）及 Rabin 无穷树理论 $\mathrm{S2S}$ 的可判定性相连。
+> 2. **Büchi–Elgot–Trakhtenbrot 定理（$\mathrm{MSO}=\mathrm{Reg}$）**：将非空有限字 $w=a_1\cdots a_n\in\Sigma^+$ 视作有限关系结构 $\mathcal{M}_w\coloneqq(\{1,\dots,n\}, <, \{P_a\}_{a\in\Sigma})$（$P_a(i)\iff a_i=a$）。记**一元二阶逻辑**（$\mathrm{MSO}$）为一阶逻辑添入对位置子集的量化 $\exists X,\forall X$。则语言 $L\subseteq\Sigma^+$ 是正则语言，当且仅当存在 $\mathrm{MSO}$ 句子 $\varphi$ 使得 $L=\{w\in\Sigma^+ : \mathcal{M}_w\models\varphi\}$（在无穷字上同理有 $\mathrm{MSO}=\omega\text{-}\mathrm{Reg}$）。
+
+**证明.** 简述 $\mathrm{MSO}=\mathrm{Reg}$ 的双向核心论证：（$\mathrm{Reg}\Rightarrow\mathrm{MSO}$）给定识别 $L$ 的 DFA $M=(Q,\Sigma,\delta,q_0,F)$，引入 $|Q|$ 个一元集合变元 $\{X_q\}_{q\in Q}$ 表示运行中处于状态 $q$ 的位置集合，用 $\exists X_{q_0}\cdots\exists X_{q_m}$ 断言 $\{X_q\}$ 构成位置集的划分、首位置按 $q_0$ 与 $a_1$ 进入正确状态、相邻位置遵循转移表 $\delta$ 且末位置落入 $\bigcup_{q\in F} X_q$，该 $\mathrm{MSO}$ 句子精确定义 $L(M)$。（$\mathrm{MSO}\Rightarrow\mathrm{Reg}$）将含自由变元的公式编码为扩张字母表 $\Sigma\times\{0,1\}^k$ 上的语言，对公式结构作归纳：原子公式显然正则，布尔联结词对应正则语言的并、补封闭性，存在量词 $\exists X\,\psi$ 对应删除新比特轨的同态投影（非确定化后由子集构造仍正则）。 $\blacksquare$
+
+> [!NOTE] 定义 11.8（互模拟与模态 $\mu$-演算）
+> 1. **互模拟（Bisimulation）**：设 $K_1=(S_1,R_1,\ell_1)$ 与 $K_2=(S_2,R_2,\ell_2)$ 为 Kripke 结构。二元关系 $Z\subseteq S_1\times S_2$ 称为**互模拟**，若对一切 $(s,t)\in Z$ 均满足：(i) $\ell_1(s)=\ell_2(t)$；(ii) *正向模拟*：若 $(s,s')\in R_1$，则存在 $t'$ 使 $(t,t')\in R_2$ 且 $(s',t')\in Z$；(iii) *逆向模拟*：若 $(t,t')\in R_2$，则存在 $s'$ 使 $(s,s')\in R_1$ 且 $(s',t')\in Z$。互模拟状态满足完全相同的模态、CTL 与 $\mu$-演算公式；van Benthem 定理进一步刻画了基本模态逻辑恰是一阶逻辑中对互模拟保持不变的片段。
+> 2. **模态 $\mu$-演算（Modal $\mu$-Calculus，$L_\mu$）**：在模态逻辑中引入针对*正出现*集合变元 $X$ 的最小不动点算子 $\mu X.\,\varphi(X)$ 与最大不动点算子 $\nu X.\,\varphi(X)$。因为正出现保证状态集算子 $\Phi_\varphi:2^S\to 2^S$ 单调，由完备格上的 Knaster–Tarski 不动点定理，最小与最大不动点总唯一存在且分别为 $\bigcap\{T : \Phi_\varphi(T)\subseteq T\}$ 与 $\bigcup\{T : T\subseteq\Phi_\varphi(T)\}$。所有常规时序逻辑均可嵌入 $L_\mu$，例如 $\mathrm{EF}\,p \equiv \mu X.\,(p\lor\Diamond X)$（可达性为最小不动点）与 $\mathrm{AG}\,p \equiv \nu X.\,(p\land\Box X)$（不变性为最大不动点），其模型检验问题精确等价于求解有限奇偶博弈。
+
+除了对反应式状态机作模型检验，验证指令式与堆内存程序的经典演绎系统分别是 Hoare 逻辑与分离逻辑。
+
+> [!NOTE] 定义 11.9（Hoare 逻辑与分离逻辑（Separation Logic））
+> 1. **Hoare 逻辑**：核心判断为部分正确性 **Hoare 三元组** $\{P\}\,C\,\{Q\}$，意为“若执行前满足前置条件 $P$ 且程序 $C$ 终止，则终止状态必满足后置条件 $Q$”。其推理系统由赋值公理 $\{P[e/x]\}\,x\coloneqq e\,\{P\}$、顺序复合、条件分支、弱化/强化后件的后果规则，以及刻画循环的核心**循环不变式规则**构成：
+>
+> $$
+> \frac{\{I\land B\}\,C\,\{I\}}{\{I\}\,\mathbf{while}\;B\;\mathbf{do}\;C\,\{I\land\neg B\}},
+> $$
+>
+>   （若再配以在良基序上严格递减的循环变体，则升级为保证终止的完全正确性证明；该系统相对底论域完备，即 Cook 相对完备性）。
+> 2. **分离逻辑**：面对指针别名（aliasing）与动态堆内存修改，在断言语言中引入**分离合取**（separating conjunction）$P * Q$：堆 $h$ 满足 $P*Q$ 当且仅当 $h$ 可拆为两个定义域不相交的子堆 $h=h_1\uplus h_2$ 使 $h_1\models P$ 且 $h_2\models Q$（并配以伴随蕴含魔杖 $P\mathrel{-\!*}Q$）。分离合取赋予程序验证局部模块化的**框架规则**（Frame Rule）：
+>
+> $$
+> \frac{\{P\}\,C\,\{Q\}}{\{P * R\}\,C\,\{Q * R\}}
+>     \qquad\bigl(\text{要求 }C\text{ 修改的变量与 }R\text{ 的自由变元不相交}\bigr),
+> $$
+>
+>   使只需在程序触及的最小足迹（footprint）上验证局部规约，即可自动组合到全局内存状态。
+
 ## 11.2 图灵机、通用图灵机与计算模型的等价性
 
 为了刻画最一般的算法概念，将有限控制与单向延伸（或双向无界）的可读写纸带结合，得到图灵机模型。
 
-> [!NOTE] 定义 11.7（确定单带图灵机与可判定性）
+> [!NOTE] 定义 11.10（确定单带图灵机与可判定性）
 > 一台**确定单带图灵机**是七元组 $M=(Q,\Sigma,\Gamma,\delta,q_0,q_{\mathrm{acc}},q_{\mathrm{rej}})$，其中 $Q$ 为有限状态集，$q_0,q_{\mathrm{acc}},q_{\mathrm{rej}}\in Q$ 互异；$\Sigma\subsetneq\Gamma$ 为不含空白符 $\sqcup\in\Gamma\setminus\Sigma$ 的输入字母表；转移函数 $\delta:(Q\setminus\{q_{\mathrm{acc}},q_{\mathrm{rej}}\})\times\Gamma \to Q\times\Gamma\times\{\mathrm{L},\mathrm{R}\}$ 依据当前状态与读写头下带符，指定下一状态、写入符号及读写头左移或右移一格。图灵机的**格局**（configuration）记录当前状态、纸带非空有限段内容及读写头位置。输入 $w\in\Sigma^*$ 初始置于带首，其余全为 $\sqcup$；若从初格局出发经有限步到达 $q_{\mathrm{acc}}$ 或 $q_{\mathrm{rej}}$，称 $M$ 在 $w$ 上**停机**。称语言 $L\subseteq\Sigma^*$：
 >
 > - **图灵可识别**（递归可枚举，记 $L\in\mathsf{RE}$），若存在图灵机 $M$ 使 $w\in L\iff M(w)$ 到达 $q_{\mathrm{acc}}$（当 $w\notin L$ 时允许永不停机）；
@@ -107,7 +138,7 @@ LTL 与 CTL 的表达力互不包含。例如在一个允许无限重试的打�
 
 图灵机模型对结构细节高度稳健：增加有限多条独立纸带或改为双向无限带，均不改变可识别与可判定语言类，仅引入多项式时间开销。
 
-> [!IMPORTANT] 命题 11.8（多带模拟与 Post 判定准则）
+> [!IMPORTANT] 命题 11.11（多带模拟与 Post 判定准则）
 > 1. 任意 $k$ 带图灵机 $M$ 在时间 $T(n)$ 内完成的计算，均可由单带图灵机 $M'$ 在 $O(T(n)^2)$ 时间与 $O(S(n))$ 空间内模拟。
 > 2. 语言 $L\subseteq\Sigma^*$ 可判定（$L\in\mathsf{R}$），当且仅当 $L$ 与其补语言 $\overline{L}\coloneqq\Sigma^*\setminus L$ 均图灵可识别（$L\in\mathsf{RE}\cap\mathsf{coRE}$）。
 
@@ -117,16 +148,16 @@ LTL 与 CTL 的表达力互不包含。例如在一个允许无限重试的打�
 
 图灵机最深刻的突破在于“程序即数据”：每一台具体图灵机的转移表都是有限离散对象，可以编码为二进制串，并由一台固定不变的机器解释执行。
 
-> [!IMPORTANT] 定理 11.9（通用图灵机定理）
+> [!IMPORTANT] 定理 11.12（通用图灵机定理）
 > 存在一台固定的图灵机 $U$（称为**通用图灵机**，UTM），对任意图灵机 $M$ 及其二进制编码 $\langle M\rangle\in\{0,1\}^*$ 与任意输入 $w\in\{0,1\}^*$，均有 $U(\langle M,w\rangle)$ 精确模拟 $M(w)$ 的行为：即 $U(\langle M,w\rangle)$ 接受、拒绝或永不停机，分别当且仅当 $M(w)$ 接受、拒绝或永不停机。若 $M(w)$ 在 $T$ 步内停机，则多带通用机可在 $O(c_M\, T\log T)$ 步内（单带机在 $O(c_M\, T^2)$ 步内）完成模拟，其中常数 $c_M$ 仅依赖 $\langle M\rangle$。
 
 **证明.** 首先固定一种前缀无歧义的二进制编码方案：将 $M$ 的状态编号为 $0,1,\dots,|Q|-1$（约定 $0$ 为初态、$1$ 为接受态、$2$ 为拒绝态），带字母表编号为 $0,1,\dots,|\Gamma|-1$（$0$ 为空白符），每条转移 $\delta(q,a)=(q',b,d)$ 编为固定分隔符界定的五元组二进制串，整张转移表按字典序拼接为 $\langle M\rangle$，再用自界定前缀（如将 $\langle M\rangle$ 的每位复写两遍后接 $01$）把配对编码为 $\langle M,w\rangle$。
 
-先构造三带通用机 $U_3$：带 $1$ 模拟 $M$ 的纸带，每格用等长 $b=\lceil\log_2|\Gamma|\rceil$ 比特块存放一个带符；带 $2$ 静态存放解析后的转移表 $\langle M\rangle$；带 $3$ 保存 $M$ 当前状态的二进制编号。$U_3$ 先检验输入格式合法性（非法则直接拒绝），将 $w$ 按块写入带 $1$ 并在带 $3$ 置初态 $0$。随后循环执行：读取带 $1$ 当前读写头下的 $b$ 比特带符与带 $3$ 的状态号，扫描带 $2$ 查表定位对应转移 $(q',b',d)$；改写带 $1$ 的当前块为 $b'$ 并按 $d\in\{\mathrm{L},\mathrm{R}\}$ 移动 $b$ 格，将带 $3$ 更新为 $q'$。一旦带 $3$ 变为 $1$ 或 $2$，分别转入 $U_3$ 的接受或拒绝态。每步模拟耗时 $O(|\langle M\rangle|)$，故总步数 $O(|\langle M\rangle|\cdot T)$；经命题 11.8(1) 压缩至单带机 $U$，时间开销为 $O(|\langle M\rangle|^2 T^2)$（若采用两带块移位技巧可进一步压至 $O(c_M\,T\log T)$）。 $\blacksquare$
+先构造三带通用机 $U_3$：带 $1$ 模拟 $M$ 的纸带，每格用等长 $b=\lceil\log_2|\Gamma|\rceil$ 比特块存放一个带符；带 $2$ 静态存放解析后的转移表 $\langle M\rangle$；带 $3$ 保存 $M$ 当前状态的二进制编号。$U_3$ 先检验输入格式合法性（非法则直接拒绝），将 $w$ 按块写入带 $1$ 并在带 $3$ 置初态 $0$。随后循环执行：读取带 $1$ 当前读写头下的 $b$ 比特带符与带 $3$ 的状态号，扫描带 $2$ 查表定位对应转移 $(q',b',d)$；改写带 $1$ 的当前块为 $b'$ 并按 $d\in\{\mathrm{L},\mathrm{R}\}$ 移动 $b$ 格，将带 $3$ 更新为 $q'$。一旦带 $3$ 变为 $1$ 或 $2$，分别转入 $U_3$ 的接受或拒绝态。每步模拟耗时 $O(|\langle M\rangle|)$，故总步数 $O(|\langle M\rangle|\cdot T)$；经命题 11.11(1) 压缩至单带机 $U$，时间开销为 $O(|\langle M\rangle|^2 T^2)$（若采用两带块移位技巧可进一步压至 $O(c_M\,T\log T)$）。 $\blacksquare$
 
 与此同时，逻辑学家从完全不同的起点提出了另外两套刻画“机械可计算”的纯数学形式系统：基于数论递推的**$\mu$-递归函数**与基于纯函数抽象替换的**无类型 $\lambda$-演算**。
 
-> [!NOTE] 定义 11.10（$\mu$-递归函数与无类型 $\lambda$-演算）
+> [!NOTE] 定义 11.13（$\mu$-递归函数与无类型 $\lambda$-演算）
 > 1. **部分 $\mu$-递归函数**（partial $\mu$-recursive functions）是包含零函数 $Z(x)=0$、后继 $S(x)=x+1$ 与投影 $\pi_i^k(x_1,\dots,x_k)=x_i$，且在以下三种运算下封闭的最小部分函数族 ${\mathbb{N}}^k\rightharpoonup{\mathbb{N}}$：
 >
 > - *复合*：$h(\vec{x})=f(g_1(\vec{x}),\dots,g_m(\vec{x}))$；
@@ -144,7 +175,7 @@ LTL 与 CTL 的表达力互不包含。例如在一个允许无限重试的打�
 
 卷一·第 9 章表明，简单类型 $\lambda$-演算禁止给自应用 $x\,x$ 指派有限简单类型，因而具有强规范化性质（所有归约必终止，无法表达一切可计算函数）；放开类型约束后，无类型 $\lambda$-演算立刻获得与图灵机完全同等的图灵完备性。
 
-> [!IMPORTANT] 定理 11.11（三类计算模型的等价性）
+> [!IMPORTANT] 定理 11.14（三类计算模型的等价性）
 > 对任意部分数论函数 $f:{\mathbb{N}}^k\rightharpoonup{\mathbb{N}}$，以下三者等价：
 >
 > 1. $f$ 是图灵机可计算的；
@@ -167,14 +198,45 @@ $(2)\Rightarrow(3)$：在 $\lambda$-演算中，布尔值 $\mathrm{T}\coloneqq\l
 
 $(3)\Rightarrow(1)$：将 $\lambda$-项编码为有限语法树，设计图灵机不断寻找当前项中*最左最外*的可约红式（redex）$(\lambda x.e_1)e_2$ 并执行避捕获 $\beta$-替换（必要时生成新变量名作 $\alpha$-改名）。由 Church–Rosser 合流定理与标准化定理，只要 $F\,\underline{n_1}\cdots\underline{n_k}$ 存在 $\beta$-范式 $\underline{m}$，最左最外归约策略必在有限步内终止于该唯一范式；若无范式则机器永不停机。这就闭合了三模型的等价循环。 $\blacksquare$
 
-> **注 11.12（Church–Turing 论题与 Kleene 范式）**：
-定理 11.11 证明了所有已知合理计算形式体系外延一致，这构成了 **Church–Turing 论题**（一切直观上有效可计算的函数皆可由图灵机计算）的强力技术支撑；该论题本身连接非形式直觉与形式定义，属于可证伪的科学论断而非数学定理。证明中顺带得到的 Kleene 范式 $\varphi_e(\vec{x})=U(\mu s\,[T_k(e,\vec{x},s)=0])$ 表明一个基本事实：任意多层嵌套循环皆可压平为*至多一次*无界 `while` 搜索加上原始递归核查。
+> **注 11.15（Church–Turing 论题与 Kleene 范式）**：
+定理 11.14 证明了所有已知合理计算形式体系外延一致，这构成了 **Church–Turing 论题**（一切直观上有效可计算的函数皆可由图灵机计算）的强力技术支撑；该论题本身连接非形式直觉与形式定义，属于可证伪的科学论断而非数学定理。证明中顺带得到的 Kleene 范式 $\varphi_e(\vec{x})=U(\mu s\,[T_k(e,\vec{x},s)=0])$ 表明一个基本事实：任意多层嵌套循环皆可压平为*至多一次*无界 `while` 搜索加上原始递归核查。
+
+在固定程序的可接受 Gödel 编号 $\{\varphi_e\}_{e\in{\mathbb{N}}}$（即由通用图灵机索引的全部一元或多元部分可计算函数）下，程序的部分求值与自引用由递归论的两条基础元定理刻画。
+
+> [!IMPORTANT] 定理 11.16（$s$-$m$-$n$ 参数定理与 Kleene 第二递归定理）
+> 1. **$s$-$m$-$n$ 定理（参数固化定理）**：对任意正整数 $m,n\ge 1$，存在全可计算（且原始递归、单射）函数 $s^m_n:{\mathbb{N}}^{m+1}\to{\mathbb{N}}$，使得对一切程序编号 $e$ 及参数 $\vec{y}\in{\mathbb{N}}^m,\ \vec{x}\in{\mathbb{N}}^n$ 成立部分函数恒等式（两边同有定义且相等，或同无定义）：
+>
+> $$
+> \varphi_{s^m_n(e, y_1,\dots,y_m)}(x_1,\dots,x_n)
+>     \simeq \varphi_e(y_1,\dots,y_m, x_1,\dots,x_n). \tag{11.1}
+> $$
+> 2. **Kleene 递归定理（程序不动点定理）**：对任意全可计算函数 $f:{\mathbb{N}}\to{\mathbb{N}}$，存在程序编号 $e^*\in{\mathbb{N}}$，使得
+>
+> $$
+> \varphi_{e^*} \simeq \varphi_{f(e^*)}. \tag{11.2}
+> $$
+
+**证明.** (1) 给定编号 $e$ 与具体常量 $(y_1,\dots,y_m)$，纯语法地构造一台新图灵机编码：它先在输入 $\vec{x}$ 前写入固定常数串 $(y_1,\dots,y_m)$，再转入编号 $e$ 的转移表执行。这一代码合成过程仅作有限字符串拼接，是原始递归全函数，即得 $s^m_n$。
+
+(2) 考察二元部分可计算函数 $\psi(u,x) \simeq \varphi_{f(s^1_1(u,u))}(x)$：因为 $s^1_1$ 与 $f$ 皆为全可计算函数，对任意输入 $(u,x)$ 可先有效算出指标 $k\coloneqq f(s^1_1(u,u))$，再调用通用图灵机模拟 $\varphi_k(x)$。记 $\psi$ 的某个程序编号为 $a$，则对一切 $u,x\in{\mathbb{N}}$ 有 $\varphi_a(u,x)\simeq \varphi_{f(s^1_1(u,u))}(x)$。令不动点指标为 $e^*\coloneqq s^1_1(a,a)$，由 (11.1) 对一切 $x\in{\mathbb{N}}$ 立即算出
+
+$$
+\varphi_{e^*}(x)
+  = \varphi_{s^1_1(a,a)}(x)
+  \simeq \varphi_a(a,x)
+  \simeq \varphi_{f(s^1_1(a,a))}(x)
+  = \varphi_{f(e^*)}(x),
+$$
+
+式 (11.2) 获证。 $\blacksquare$
+
+Kleene 递归定理说明任何程序在语法上皆可“获取自身源码”并对其作任意可计算变换：直接推论包括自打印程序（quine：存在 $e^*$ 使 $\varphi_{e^*}(x)\equiv e^*$），以及 Rice 定理的极简反证（若非平凡语义性质 $L_{\mathcal{P}}$ 可判定，任取 $a\in L_{\mathcal{P}}, b\notin L_{\mathcal{P}}$ 并定义 $f(e)=b$ 当 $e\in L_{\mathcal{P}}$ 否则 $a$，则不动点 $\varphi_{e^*}\simeq\varphi_{f(e^*)}$ 立即导出矛盾）。
 
 ## 11.3 对角线法、停机问题、Rice 定理与 Kolmogorov 复杂度
 
 既然全体图灵机可由有限二进制串可数枚举，而全体语言 $\mathcal{P}(\Sigma^*)$ 不可数，从基数比较立知绝大多数语言不可判定。对角线法进一步给出具体、自然且处于软件工程核心的不可判定问题。
 
-> [!IMPORTANT] 定理 11.13（停机问题的不可判定性）
+> [!IMPORTANT] 定理 11.17（停机问题的不可判定性）
 > 定义**停机语言** $\mathrm{HALT}_{\mathrm{TM}} \coloneqq \{\langle M,w\rangle : M\text{ 在输入 } w\text{ 上停机}\}$ 与**接受语言** $A_{\mathrm{TM}} \coloneqq \{\langle M,w\rangle : M\text{ 接受 } w\}$。则 $\mathrm{HALT}_{\mathrm{TM}}$ 与 $A_{\mathrm{TM}}$ 均属于 $\mathsf{RE}\setminus\mathsf{R}$（图灵可识别但不可判定），且其补语言 $\overline{\mathrm{HALT}_{\mathrm{TM}}}$ 与 $\overline{A_{\mathrm{TM}}}$ 甚至不可图灵识别（$\notin\mathsf{RE}$）。
 
 **证明.** 通用图灵机 $U$ 在输入 $\langle M,w\rangle$ 上直接模拟 $M(w)$，一旦 $M(w)$ 停机（或接受）即转入接受态，故 $\mathrm{HALT}_{\mathrm{TM}}, A_{\mathrm{TM}}\in\mathsf{RE}$。
@@ -189,11 +251,11 @@ D(\langle D\rangle)\text{ 停机}
 \end{aligned}
 $$
 
-产生直接矛盾。故 $\mathrm{HALT}_{\mathrm{TM}}$ 不可判定。若 $A_{\mathrm{TM}}$ 可由判定器 $A$ 判定，则可在 $D$ 中改为“若 $A(\langle x,x\rangle)$ 接受则拒绝，否则接受”，在 $\langle D\rangle$ 处同样得矛盾，故 $A_{\mathrm{TM}}\notin\mathsf{R}$。最后由命题 11.8(2)（Post 准则），既然 $\mathrm{HALT}_{\mathrm{TM}}\in\mathsf{RE}\setminus\mathsf{R}$，必有 $\overline{\mathrm{HALT}_{\mathrm{TM}}}\notin\mathsf{RE}$（$\overline{A_{\mathrm{TM}}}$ 同理）。 $\blacksquare$
+产生直接矛盾。故 $\mathrm{HALT}_{\mathrm{TM}}$ 不可判定。若 $A_{\mathrm{TM}}$ 可由判定器 $A$ 判定，则可在 $D$ 中改为“若 $A(\langle x,x\rangle)$ 接受则拒绝，否则接受”，在 $\langle D\rangle$ 处同样得矛盾，故 $A_{\mathrm{TM}}\notin\mathsf{R}$。最后由命题 11.11(2)（Post 准则），既然 $\mathrm{HALT}_{\mathrm{TM}}\in\mathsf{RE}\setminus\mathsf{R}$，必有 $\overline{\mathrm{HALT}_{\mathrm{TM}}}\notin\mathsf{RE}$（$\overline{A_{\mathrm{TM}}}$ 同理）。 $\blacksquare$
 
 停机问题并非孤立的病态构造。事实上，程序的*任何*非平凡输入-输出语义性质都不可判定——这构成了自动程序分析的根本理论限制。
 
-> [!IMPORTANT] 定理 11.14（Rice 定理）
+> [!IMPORTANT] 定理 11.18（Rice 定理）
 > 设 $\mathcal{P}\subseteq\mathsf{RE}$ 为图灵可识别语言族的一个**非平凡**子族（即 $\mathcal{P}\neq\emptyset$ 且 $\mathcal{P}\neq\mathsf{RE}$）。则对应的**语义性质指标语言**
 >
 > $$
@@ -214,18 +276,58 @@ $$
 - 若 $\langle M,w\rangle\in\mathrm{HALT}_{\mathrm{TM}}$，则第 1 步总在有限步内结束，对一切 $x$ 均有 $M_{M,w}(x)=Q(x)$，故 $L(M_{M,w})=L(Q)\in\mathcal{P}$，即 $\langle M_{M,w}\rangle\in L_{\mathcal{P}}$；
 - 若 $\langle M,w\rangle\notin\mathrm{HALT}_{\mathrm{TM}}$，则第 1 步对一切 $x$ 永不停机，故 $L(M_{M,w})=\emptyset\notin\mathcal{P}$，即 $\langle M_{M,w}\rangle\notin L_{\mathcal{P}}$。
 
-因此判定器 $H(\langle M,w\rangle)$ 只需生成 $\langle M_{M,w}\rangle$ 并返回 $R_{\mathcal{P}}(\langle M_{M,w}\rangle)$ 的答案，便判定了 $\mathrm{HALT}_{\mathrm{TM}}$，与定理 11.13 矛盾。 $\blacksquare$
+因此判定器 $H(\langle M,w\rangle)$ 只需生成 $\langle M_{M,w}\rangle$ 并返回 $R_{\mathcal{P}}(\langle M_{M,w}\rangle)$ 的答案，便判定了 $\mathrm{HALT}_{\mathrm{TM}}$，与定理 11.17 矛盾。 $\blacksquare$
 
 由 Rice 定理直接推出：判定一台给定程序“识别的语言是否为空 / 有限 / 正则 / 上下文无关 / 全集 $\Sigma^*$”或者“两台程序是否等价”全皆不可判定。与之紧密相关的另一个极端现象是**忙碌海狸函数**（Busy Beaver）：在全部拥有 $n$ 个工作态（外加停机态）、二元带字母表 $\{0,1\}$ 且从全 $0$ 空白带出发最终*停机*的单带图灵机中，记最大运行步数为 $S(n)$、停机时纸带上最多 $1$ 的个数为 $\Sigma(n)$。
 
-> [!IMPORTANT] 命题 11.15（忙碌海狸函数的不可计算与超递归增长）
+> [!IMPORTANT] 命题 11.19（忙碌海狸函数的不可计算与超递归增长）
 > 忙碌海狸步数函数 $S(n)$ 不可计算，且对任意全可计算函数 $f:{\mathbb{N}}\to{\mathbb{N}}$，存在 $N_0\in{\mathbb{N}}$ 使对一切 $n\ge N_0$ 均有 $S(n)>f(n)$。
 
 **证明.** 若存在全可计算函数 $f$ 使对无穷多 $n$ 有 $S(n)\le f(n)$，不妨先取单调递增的全可计算上界 $g(n)\coloneqq\max_{k\le n} f(k)$，则可由一台图灵机 $M_g$ 计算 $g$。事实上，若能由全可计算函数 $h(n)\ge S(n)$ 对一切 $n$ 给出上界，则判定一台 $n$ 状态机是否在空白带上停机只需模拟至多 $h(n)$ 步，这会直接判定空带停机问题（由 $\mathrm{HALT}_{\mathrm{TM}}$ 归约易知空带停机同样不可判定），矛盾。更精细地，对任意全可计算 $f$，构造仅含 $c_f$ 个状态的常值机先算出 $n$ 再执行 $f(2n)+1$ 步，可证明存在常数 $c$ 使对一切 $n$ 有 $S(n+c) > f(n)$，故 $S(n)$ 最终严格压制任何全可计算函数。已知精确小值有 $S(1)=1, S(2)=6, S(3)=21$（此时 $\Sigma(3)=6$ 在 $13$ 或 $14$ 步达成）与 $S(4)=107$（$\Sigma(4)=13$）。 $\blacksquare$
 
+停机问题远非不可判定性的终点，而是通向无穷阶不可计算谱系的第一级台阶。**递归论**（computability / recursion theory）通过算术与解析层级、图灵度及优先权方法精细刻画不可计算问题的相对难度。
+
+> [!NOTE] 定义 11.20（算术层级、解析层级、图灵度与图灵跳跃）
+> 1. **算术层级（Arithmetical Hierarchy）**：集合 $A\subseteq{\mathbb{N}}$ 属于 $\Sigma^0_0=\Pi^0_0=\Delta^0_0$，若 $A$ 可计算；对 $n\ge 1$，称 $A\in\Sigma^0_n$（分别 $\Pi^0_n$），若 $A$ 可由带 $n$ 个交替无界自然数量词且首量词为 $\exists$（分别 $\forall$）的可计算关系定义：
+>
+> $$
+> x\in A \iff \exists y_1\,\forall y_2\cdots Q_n y_n\,R(x,y_1,\dots,y_n),
+> $$
+>
+>   记 $\Delta^0_n\coloneqq\Sigma^0_n\cap\Pi^0_n$（特别地，$\Sigma^0_1=\mathsf{RE}$、$\Delta^0_1=\mathsf{R}$）。若进一步允许对实数/集合变元 $\alpha\in{\mathbb{N}}^{\mathbb{N}}$ 作二阶交替量化（如 $\exists\alpha_1\forall\alpha_2\cdots$），则得到**解析层级**（Analytical Hierarchy）$\Sigma^1_n, \Pi^1_n, \Delta^1_n$（衔接第 10 章逆向数学中的 $\Pi^1_1\text{-CA}_0$ 与可计算良基树判定）。
+> 2. **图灵归约、图灵度与图灵跳跃**：称 $A$ **图灵归约**于 $B$（记作 $A\le_T B$），若存在带神谕 $B$ 的图灵机判定 $A$。等价关系 $A\equiv_T B\iff(A\le_T B\land B\le_T A)$ 的等价类 $\deg_T(A)$ 称为**图灵度**（Turing degree），全体图灵度在 $\le_T$ 下构成具最小元 $\mathbf{0}=\deg_T(\emptyset)$ 与并运算 $\mathbf{a}\oplus\mathbf{b}$ 的上半格。对任意 $A\subseteq{\mathbb{N}}$，定义其**图灵跳跃**（Turing jump）为相对化停机集
+>
+> $$
+> A' \coloneqq \bigl\{e\in{\mathbb{N}} : \varphi_e^A(e)\text{ 停机}\bigr\},
+> $$
+>
+>   迭代记作 $\emptyset^{(0)}\coloneqq\emptyset$、$\emptyset^{(n+1)}\coloneqq(\emptyset^{(n)})'$，对应严格递增的图灵度链 $\mathbf{0} <_T \mathbf{0}' <_T \mathbf{0}'' <_T \cdots$。
+
+> [!IMPORTANT] 定理 11.21（Post 算术层级定理与 Friedberg–Muchnik 优先权定理）
+> 1. **Post 定理**：对一切 $n\ge 0$，$A\in\Sigma^0_{n+1}$ 当且仅当 $A$ 相对 $\emptyset^{(n)}$ 递归可枚举，$A\in\Delta^0_{n+1}$ 当且仅当 $A\le_T \emptyset^{(n)}$；且对每个 $n\ge 1$，$\emptyset^{(n)}$ 均是 $\Sigma^0_n$-完全集（例如全部停机程序集 $\mathrm{TOT}=\{e : \forall x\,\varphi_e(x)\downarrow\}$ 是 $\Pi^0_2$-完全的，余有限集 $\mathrm{COF}$ 是 $\Sigma^0_3$-完全的），从而算术层级在每层均严格扩张：$\Sigma^0_n\subsetneq\Delta^0_{n+1}\subsetneq\Sigma^0_{n+1}$。
+> 2. **Friedberg–Muchnik 定理（Post 问题的解决）**：存在两个图灵不可比的递归可枚举集合 $A,B\in\mathsf{RE}$（即 $A\not\le_T B$ 且 $B\not\le_T A$）；特别地，二者的图灵度均严格介于可计算度与停机度之间：$\mathbf{0} <_T \deg_T(A), \deg_T(B) <_T \mathbf{0}'$。
+
+**证明.** (1) 对 $n$ 归纳：相对化对角线法证 $A<_T A'$（且 $A'$ 相对 $A$ 为 $\Sigma^0_1$-完全），而存在量词前缀与相对化 Kleene $T$-谓词恰好将量词交替层数与图灵跳跃次数一一对齐。
+
+(2) **有限损伤优先权构造（finite-injury priority method）骨架**：分阶段 $s=0,1,2,\dots$ 同时枚举集合 $A=\bigcup_s A_s$ 与 $B=\bigcup_s B_s$，使之逐一满足全部对角化需求（按优先级从高到低排为 $R_0 > R_1 > R_2 > \dots$）：
+
+$$
+R_{2e}:\ \varphi_e^B \neq \mathbf{1}_A,
+  \qquad
+  R_{2e+1}:\ \varphi_e^A \neq \mathbf{1}_B.
+$$
+
+每个需求 $R_{2e}$ 维护一个专属见证元 $x_e$（尚未放入 $A$）。在阶段 $s$，若运行 $s$ 步神谕模拟发现 $\varphi_{e,s}^{B_s}(x_e)\downarrow = 0$（而目前 $x_e\notin A_s$），且 $x_e$ 超过所有更高优先级需求施加的冻结门槛，则 $R_{2e}$ 立即**采取行动**：将 $x_e$ 放入 $A_{s+1}$（使 $\mathbf{1}_A(x_e)=1\neq 0$），同时施加**约束门槛** $r(2e,s)$，冻结 $B_s$ 上在本次计算中被查询过的有限初段，禁止一切*低优先级*需求向该初段添入元素（对 $R_{2e+1}$ 完全对称）。若某更高优先级需求日后行动并向该初段添入元素，称 $R_{2e}$ 遭受一次**损伤**（injury），此时 $R_{2e}$ 废弃旧见证并选取更大新见证。对优先级序号 $k$ 归纳可知：每个需求在无损伤时至多行动一次，因而 $R_k$ 至多被高于它的 $k$ 个需求损伤有限次（不超过 $2^k-1$ 次）；在最后一次损伤之后，$R_k$ 所选见证与冻结初段永久保持，从而全部需求皆获满足，$A\not\le_T B$ 且 $B\not\le_T A$。 $\blacksquare$
+
+> **注 11.22（连续实数计算的两种模型：BSS 模型与第二类可计算分析）**：
+经典图灵机处理离散有限符号串；将可计算性理论桥接至卷二连续分析与卷六科学计算时，存在两套互补的实数计算范式：
+
+1. **Blum–Shub–Smale（BSS）代数实数机**：将每个实数（或复数）视为原子寄存器，单步允许精确四则运算与序分支判断 $x\ge 0$。由此定义实数复杂度类 $\mathsf{P}_{\mathbb{R}}, \mathsf{NP}_{\mathbb{R}}$（其中判断四次实多项式方程组有无实根的 $\mathrm{4\text{-}FEAS}$ 是 $\mathsf{NP}_{\mathbb{R}}$-完全问题）；因 BSS 停机集必为半代数集的可数并，Mandelbrot 集等分形集在 BSS 模型下亦不可判定。
+2. **第二类有效性理论（TTE / 可计算分析）**：忠实于离散比特实现，将实数 $x\in{\mathbb{R}}$ 编码为快速收敛的有理 Cauchy 逼近流 $(q_n)_{n\ge 0}$（满足 $|x-q_n|\le 2^{-n}$），由读写无限流的第二类图灵机逐步吐出输出实数的逼近流。其核心元定理指出：*凡 TTE 可计算的实函数 $f:{\mathbb{R}}\to{\mathbb{R}}$ 必连续*（因为输出任意有限精度 $2^{-k}$ 仅能读取输入流的有限前缀，无法在 $x=0$ 处精确区分 $0$ 与任意小的正数）。这一“可计算必连续”原则不仅在理论上区分了理想代数模型与比特流模型，也解释了卷六·第 1 章浮点数值分析中条件数与后向稳定性的根本必要性。
+
 现在我们把“最短程序”的视角聚焦到单个有限字符串本身，建立**Kolmogorov 复杂度**理论。
 
-> [!NOTE] 定义 11.16（Kolmogorov 复杂度与最优不变性）
+> [!NOTE] 定义 11.23（Kolmogorov 复杂度与最优不变性）
 > 对任意用作解压器的图灵机 $V$，定义字符串 $x\in\{0,1\}^*$ 关于 $V$ 的**普通 Kolmogorov 复杂度**为
 >
 > $$
@@ -234,7 +336,7 @@ $$
 >
 > 若无程序输出 $x$ 则置 $C_V(x)=+\infty$。（若要求合法程序集为前缀无歧义码，则得前缀复杂度 $K_V(x)$。）
 
-> [!IMPORTANT] 命题 11.17（Kolmogorov 不变性定理）
+> [!IMPORTANT] 命题 11.24（Kolmogorov 不变性定理）
 > 存在一台**加法最优通用机** $U$，使得对任意图灵机 $V$，存在仅依赖 $V$（与 $x$ 无关）的常数 $c_V\in{\mathbb{N}}$，满足
 >
 > $$
@@ -247,13 +349,13 @@ $$
 
 固定一台最优通用机 $U$，简记 $C(x)\coloneqq C_U(x)$。恒等机给出平凡上界 $C(x)\le |x|+c_{\mathrm{id}}$。下面证明几乎所有长字符串都不可压缩，并且 $C(x)$ 本身不可计算——并利用不可压缩性给出素数无穷性的信息论证明。
 
-> [!IMPORTANT] 定理 11.18（不可压缩性存在定理与 $C(x)$ 的不可计算性）
+> [!IMPORTANT] 定理 11.25（不可压缩性存在定理与 $C(x)$ 的不可计算性）
 > 1. **不可压缩字符串的存在性与高密度**：对任意长度 $n\ge 1$ 与整数 $c\ge 1$，长度为 $n$ 的 $2^n$ 个二进制串中至少有 $(1 - 2^{-c})2^n$ 个满足 $C(x)\ge n-c$；特别地，对每个 $n\ge 1$ 均存在满足 $C(x)\ge n$ 的**不可压缩串**。
 > 2. **$C(x)$ 不可计算**：不存在任何图灵机能对一切输入 $x\in\{0,1\}^*$ 计算出精确值 $C(x)$（事实上，对任何无界递增的全可计算函数 $b(x)$，甚至不存在可计算的非平凡下界函数 $g(x)\le C(x)$ 满足 $\sup_x g(x)=\infty$）。
 
 **证明.** (1) 长度严格小于 $m$ 的全部二进制程序总数为 $\sum_{k=0}^{m-1} 2^k = 2^m - 1 < 2^m$。因为确定机 $U$ 在每个程序上至多产生一个输出串，故 $C(x) < n-c$ 的 $n$ 位串至多有 $2^{n-c}-1$ 个。余下至少 $2^n - (2^{n-c}-1) > (1-2^{-c})2^n$ 个串必满足 $C(x)\ge n-c$。取 $c=0$（长度 $<n$ 的程序至多 $2^n-1$ 个），立知至少有一个 $n$ 位串满足 $C(x)\ge n$。
 
-(2) 这正是 Berry 悖论的严格化。反设存在全可计算函数 $g:\{0,1\}^*\to{\mathbb{N}}$ 满足对所有 $x$ 有 $g(x)\le C(x)$ 且 $g$ 无界（特别包括 $g=C$ 情形）。构造机器 $V$：给定正整数 $m$ 的二进制表示（长 $\lfloor\log_2 m\rfloor+1$ 位），$V$ 按长度-字典序依次枚举全体 $x\in\{0,1\}^*$，计算 $g(x)$ 并输出首个满足 $g(x) > m$ 的字符串 $x_m$。因 $g$ 无界，该搜索必然停机。由不变性定理（命题 11.17），存在与 $m$ 无关的常数 $c_V$ 使
+(2) 这正是 Berry 悖论的严格化。反设存在全可计算函数 $g:\{0,1\}^*\to{\mathbb{N}}$ 满足对所有 $x$ 有 $g(x)\le C(x)$ 且 $g$ 无界（特别包括 $g=C$ 情形）。构造机器 $V$：给定正整数 $m$ 的二进制表示（长 $\lfloor\log_2 m\rfloor+1$ 位），$V$ 按长度-字典序依次枚举全体 $x\in\{0,1\}^*$，计算 $g(x)$ 并输出首个满足 $g(x) > m$ 的字符串 $x_m$。因 $g$ 无界，该搜索必然停机。由不变性定理（命题 11.24），存在与 $m$ 无关的常数 $c_V$ 使
 
 $$
 m < g(x_m) \le C(x_m) \le \lfloor\log_2 m\rfloor + 1 + c_V.
@@ -261,7 +363,7 @@ $$
 
 当 $m$ 充分大时 $\log_2 m + 1 + c_V < m$，导出矛盾。故不仅 $C(x)$ 不可计算，任何可计算的无界下界亦不存在。 $\blacksquare$
 
-> [!IMPORTANT] 定理 11.19（素数无穷性的 Kolmogorov 复杂度证明）
+> [!IMPORTANT] 定理 11.26（素数无穷性的 Kolmogorov 复杂度证明）
 > 素数有无穷多个；更定量地，不超过 $N$ 的素数个数 $\pi(N)$ 满足 $\pi(N)=\Omega(\frac{\log N}{\log\log N})$（对无穷多 $N$ 成立）。
 
 **证明.** 将正整数 $N\ge 2$ 等同于其无前导零的二进制表示（长度为 $\lfloor\log_2 N\rfloor+1$）。设不超过 $N$ 的素数按升序排列为 $p_1 < p_2 < \dots < p_k$（其中 $k=\pi(N)$）。由算术基本定理，存在唯一非负指数向量 $(e_1,\dots,e_k)$ 使
@@ -270,21 +372,21 @@ $$
 N = \prod_{i=1}^{k} p_i^{e_i}, \qquad 0 \le e_i \le \log_2 N.
 $$
 
-设每个指数 $e_i$ 用等宽 $w \coloneqq \lceil\log_2(\lfloor\log_2 N\rfloor + 1)\rceil \le \log_2\log_2 N + 2$ 位二进制串表示。设计固定解码机 $V$：它读取自界定的 $(k,w)$ 头部（长至多 $2\lceil\log_2 k\rceil + 2\lceil\log_2 w\rceil + 6$ 位），再用埃拉托斯特尼筛法生成前 $k$ 个素数 $p_1,\dots,p_k$，按块每 $w$ 位读出 $e_1,\dots,e_k$ 并乘积还原 $N$。由命题 11.17，对所有 $N\ge 4$ 均有
+设每个指数 $e_i$ 用等宽 $w \coloneqq \lceil\log_2(\lfloor\log_2 N\rfloor + 1)\rceil \le \log_2\log_2 N + 2$ 位二进制串表示。设计固定解码机 $V$：它读取自界定的 $(k,w)$ 头部（长至多 $2\lceil\log_2 k\rceil + 2\lceil\log_2 w\rceil + 6$ 位），再用埃拉托斯特尼筛法生成前 $k$ 个素数 $p_1,\dots,p_k$，按块每 $w$ 位读出 $e_1,\dots,e_k$ 并乘积还原 $N$。由命题 11.24，对所有 $N\ge 4$ 均有
 
 $$
-C(N) \le k(\log_2\log_2 N + 2) + 2\log_2 k + 2\log_2\log_2\log_2 N + c_0, \tag{11.1}
+C(N) \le k(\log_2\log_2 N + 2) + 2\log_2 k + 2\log_2\log_2\log_2 N + c_0, \tag{11.3}
 $$
 
 其中 $c_0$ 为与 $N$ 无关的常数。
 
-另一方面，对任意充分大整数 $m$，考察区间 $[2^{m-1}, 2^m)$ 内恰有 $m$ 位二进制串（首比特固定为 $1$，余下 $m-1$ 位任意，共 $2^{m-1}$ 个整数）。由定理 11.18(1) 的计数论证（长度 $< m-1$ 的程序仅 $2^{m-1}-1$ 个），必存在 $N\in [2^{m-1}, 2^m)$ 满足 $C(N) \ge m-1 \ge \log_2 N - 1$。若素数仅有有限个 $k_0$（即 $\pi(N)\le k_0$ 恒成立），则对上述不可压缩整数 $N$ 代入 (11.1) 得
+另一方面，对任意充分大整数 $m$，考察区间 $[2^{m-1}, 2^m)$ 内恰有 $m$ 位二进制串（首比特固定为 $1$，余下 $m-1$ 位任意，共 $2^{m-1}$ 个整数）。由定理 11.25(1) 的计数论证（长度 $< m-1$ 的程序仅 $2^{m-1}-1$ 个），必存在 $N\in [2^{m-1}, 2^m)$ 满足 $C(N) \ge m-1 \ge \log_2 N - 1$。若素数仅有有限个 $k_0$（即 $\pi(N)\le k_0$ 恒成立），则对上述不可压缩整数 $N$ 代入 (11.3) 得
 
 $$
 \log_2 N - 1 \le C(N) \le k_0 \log_2\log_2 N + O(\log\log\log N),
 $$
 
-当 $m\to\infty$（即 $N\to\infty$）时左端线性增长于 $\log_2 N$ 而右端仅对数增长于 $\log_2\log_2 N$，矛盾。这就证明素数必有无穷多个。同时将一般 $k=\pi(N)$ 代回 (11.1)，对任意足够大的不可压缩 $N$ 立得 $\pi(N)\cdot(\log_2\log_2 N + 3) \ge \tfrac12 \log_2 N$，即 $\pi(N)=\Omega(\frac{\log N}{\log\log N})$。 $\blacksquare$
+当 $m\to\infty$（即 $N\to\infty$）时左端线性增长于 $\log_2 N$ 而右端仅对数增长于 $\log_2\log_2 N$，矛盾。这就证明素数必有无穷多个。同时将一般 $k=\pi(N)$ 代回 (11.3)，对任意足够大的不可压缩 $N$ 立得 $\pi(N)\cdot(\log_2\log_2 N + 3) \ge \tfrac12 \log_2 N$，即 $\pi(N)=\Omega(\frac{\log N}{\log\log N})$。 $\blacksquare$
 
 > [!WARNING] 自动机、可计算性与不可压缩性的两类经典误区
 > 1. **误将语法性质套用 Rice 定理，或把有限步仿真当成停机证据**：Rice 定理仅适用于依赖*所识别语言 $L(M)$* 的语义性质；诸如“图灵机状态数 $\le 10$”“在空输入上于 $10^6$ 步内访问某状态”均属于可判定的语法或有界资源性质。反之，若在有限步（如 $10^6$ 步）内未观测到停机，绝不能据此断言图灵机永不停机——即便仅 $5$ 个状态的忙碌海狸也需运行 $47\,176\,870$ 步才停机。
@@ -509,7 +611,7 @@ Fixed Kripke check: safe=true
 > 1. **范畴商构造与最小自动机**：Myhill–Nerode 右同余正是卷一·第 5 章余等化子与商对象思想在自动机范畴中的体现——右不变性确保状态转移与商投影自然交换，而可区分后缀构成唯一的终端观测映射。
 > 2. **类型系统与停机边界**：卷一·第 9 章中的简单类型 $\lambda$-演算强制所有项强规范化，从而无法定义任意递归；本章撤除类型约束后，$Y$-组合子带来图灵完备性，同时也导致停机不可判定与 Rice 障碍。
 > 3. **不完备性与算法信息论**：第 10 章的 Gödel 第一不完备定理可直接由 Kolmogorov 复杂度导出——任何一致递归公理系统 $T$ 自身仅占固定比特数 $c_T$，故无法证明任何形如“$C(x) > L$”（当 $L > c_T + O(1)$）的真命题，这正是 Chaitin 不完备定理的信息论版本。
-> 4. **从可计算走向复杂度**：定理 11.9 给出带时间开销的通用模拟；第 12 章将在此通用机上引入显式时钟与空间计数器，用资源受限对角化区分 $\mathsf{P},\mathsf{NP},\mathsf{PSPACE}$ 与时间空间层级。
+> 4. **从可计算走向复杂度**：定理 11.12 给出带时间开销的通用模拟；第 12 章将在此通用机上引入显式时钟与空间计数器，用资源受限对角化区分 $\mathsf{P},\mathsf{NP},\mathsf{PSPACE}$ 与时间空间层级。
 
 ## 本章习题
 
@@ -519,5 +621,5 @@ Fixed Kripke check: safe=true
 4. **11.4** **[进阶]**  判定以下两个关于图灵机编码的语言是否可判定，并分别给出严格证明（若不可判定请同时说明能否直接套用 Rice 定理并给出从 $\mathrm{HALT}_{\mathrm{TM}}$ 的显式归约）：
   (a) $L_{\mathrm{reg}} \coloneqq \{\langle M\rangle : L(M)\text{ 是正则语言}\}$；
   (b) $L_{100} \coloneqq \{\langle M\rangle : M\text{ 在空输入 }\varepsilon\text{ 上前 }100\text{ 步内访问过指定状态 }q^*\}$。
-5. **11.5** **[挑战]**  设 $U$ 为命题 11.17 中的加法最优通用机，构造非最优通用机 $V$：仅接受每个比特均成对重复的输入程序 $p_1 p_1 p_2 p_2\cdots p_k p_k$，解码出 $p=p_1\cdots p_k$ 后模拟 $U(p)$（其余输入均不停机）。证明 $C_V(x)=2C_U(x)$，并证明差值 $C_V(x)-C_U(x)$ 在 $x\in\{0,1\}^*$ 上无界。进一步证明：若 $S(n)$ 为忙碌海狸步数函数，则对任意全可计算函数 $f:{\mathbb{N}}\to{\mathbb{N}}$，存在常数 $c_f$ 使对所有 $n\ge 1$ 有 $S(n+c_f) > f(n)$（且由此推出 $\lim_{n\to\infty} S(n)/f(n)=\infty$）。
+5. **11.5** **[挑战]**  设 $U$ 为命题 11.24 中的加法最优通用机，构造非最优通用机 $V$：仅接受每个比特均成对重复的输入程序 $p_1 p_1 p_2 p_2\cdots p_k p_k$，解码出 $p=p_1\cdots p_k$ 后模拟 $U(p)$（其余输入均不停机）。证明 $C_V(x)=2C_U(x)$，并证明差值 $C_V(x)-C_U(x)$ 在 $x\in\{0,1\}^*$ 上无界。进一步证明：若 $S(n)$ 为忙碌海狸步数函数，则对任意全可计算函数 $f:{\mathbb{N}}\to{\mathbb{N}}$，存在常数 $c_f$ 使对所有 $n\ge 1$ 有 $S(n+c_f) > f(n)$（且由此推出 $\lim_{n\to\infty} S(n)/f(n)=\infty$）。
 6. **11.6** **[编程]**  编写自包含 Rust 程序完成两项验证：(1) 用 Moore 分划细化算法对二进制模 $5$ 与一个故意冗余的 $10$ 状态模 $5$ DFA 作极小化，实测二者均化简为 $5$ 个等价类并验证可区分后缀；(2) 扩展本节嵌套 DFS 模型检验器，在 $4$ 状态打印任务模型（$0$ 等待 $\to 1$ 处理 $\to \{2\text{ 缺纸},3\text{ 完成}\}$，$2\to 1$，$3\to 3$）上检出 $\mathrm{G}(\text{start}\to\mathrm{F}\,\text{done})$ 的无限重试套索反例，再将重试上限改为至多 $1$ 次（增设状态 $4$，$2\to 4\to 3$）并验证反例消失。

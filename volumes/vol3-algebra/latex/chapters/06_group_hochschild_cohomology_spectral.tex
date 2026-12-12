@@ -210,6 +210,75 @@
   (2) 将在第~\ref{sec:ch6-spectral} 节由 Lyndon--Hochschild--Serre 谱序列导出（推论~\ref{cor:ch6-lhs-five-term}）。
 \end{proof}
 
+\subsection{群同调、Tate 上同调与杯积}
+
+与群上同调对偶的是群同调；对有限群，二者可经范数映射首尾拼接成双向无限的 Tate 上同调，而杯积则赋予上同调以分次环结构。
+
+\begin{definition}[群同调]\label{def:ch6-group-homology}
+  \idxtarget{idx:ch6-group-homology}设 $M$ 为左 $\Z[G]$-模，把 $\Z$ 视为平凡右 $\Z[G]$-模。定义 $G$ 以 $M$ 为系数的第 $n$ 个\textbf{群同调群}（group homology）为
+  \[
+    H_n(G, M) \coloneqq \Tor_n^{\Z[G]}(\Z, M) \qquad (n \ge 0).
+  \]
+  它是右正合的\textbf{余不变量}（coinvariants）函子 $M \mapsto M_G \coloneqq M/\langle gm - m : g \in G,\ m \in M \rangle \cong \Z \otimes_{\Z[G]} M$ 的左导出函子，可用标准分解 $P_\bullet \otimes_{\Z[G]} M$ 计算。
+\end{definition}
+
+\begin{proposition}[低次群同调与 Hopf 公式]\label{prop:ch6-low-homology}
+  (1) $H_0(G, M) = M_G$。(2) $H_1(G, \Z) \cong G^{\mathrm{ab}} = G/[G, G]$。(3) 若 $G \cong F/R$（$F$ 为自由群），则有 \textbf{Hopf 公式} $H_2(G, \Z) \cong (R \cap [F, F])/[F, R]$；当 $G$ 有限时，由万有系数定理（第~5.3 节定理~\ref{thm:ch5-uct}），Schur 乘子满足 $H^2(G, \C^\times) \cong \Hom(H_2(G, \Z), \C^\times) \cong H_2(G, \Z)$（非典范）。
+\end{proposition}
+\begin{proof}[证明要点]
+  (1) 由 $\Tor_0$ 的定义即得。(2) 记增广理想 $I_G \coloneqq \Ker(\varepsilon \colon \Z[G] \to \Z)$。对短正合列 $0 \to I_G \to \Z[G] \to \Z \to 0$ 施以 $-\otimes_{\Z[G]} \Z$，因 $\Z[G]$ 自由且 $\Z \otimes_{\Z[G]} \Z \cong \Z$，得 $H_1(G, \Z) = \Tor_1^{\Z[G]}(\Z, \Z) \cong \Ker(I_G \otimes_{\Z[G]} \Z \to \Z[G] \otimes_{\Z[G]} \Z) = I_G/I_G^2$。由恒等式 $(gh - 1) - (g - 1) - (h - 1) = (g - 1)(h - 1) \in I_G^2$ 知 $g \mapsto (g - 1) \bmod I_G^2$ 诱导群同态 $G^{\mathrm{ab}} \to I_G/I_G^2$，其逆由 $g - 1 \mapsto g \bmod [G, G]$ 给出。(3) Hopf 公式可对扩张 $1 \to R \to F \to G \to 1$ 应用同调型 LHS 五项正合列（利用自由群满足 $H_2(F, \Z) = 0$ 与 $H_1(F, \Z) = F^{\mathrm{ab}}$）直接推出；有限群的最后同构因 $H_2(G, \Z)$ 有限且 $\C^\times$ 可除。
+\end{proof}
+
+有限指数子群 $H \le G$ 的同调转移（限制）映射 $\mathrm{tr} \colon H_1(G, \Z) \to H_1(H, \Z)$（即下文 Tate 上同调中的限制映射 $\mathrm{Res} \colon \widehat{H}^{-2}(G, \Z) \to \widehat{H}^{-2}(H, \Z)$）恰好就是第~2.1 节定义~\ref{def:ch2-transfer} 的转移同态 $V_{G \to H} \colon G^{\mathrm{ab}} \to H^{\mathrm{ab}}$。
+
+当 $G$ 有限时，范数元 $\Nm_G \coloneqq \sum_{g \in G} g \in \Z[G]$ 零化 $I_G M$ 且像落入 $M^G$，从而诱导出范数映射 $\overline{\Nm}_G \colon M_G \to M^G$。沿 $\overline{\Nm}_G$ 将群同调与群上同调拼接，便得到 Tate 上同调。
+
+\begin{definition}[Tate 上同调]\label{def:ch6-tate}
+  \idxtarget{idx:ch6-tate-cohomology}设 $G$ 为有限群，$M$ 为 $G$-模。对任意整数 $n \in \Z$，定义 \textbf{Tate 上同调群}（Tate cohomology group）为
+  \[
+    \widehat{H}^n(G, M) \coloneqq \begin{cases}
+      H^n(G, M), & n \ge 1, \\
+      \Coker(\overline{\Nm}_G) = M^G / \Nm_G M, & n = 0, \\
+      \Ker(\overline{\Nm}_G) = \Ker(\Nm_G \colon M \to M) / I_G M, & n = -1, \\
+      H_{-n-1}(G, M), & n \le -2.
+    \end{cases}
+  \]
+\end{definition}
+
+等价地，将 $\Z$ 的投射分解 $P_\bullet \to \Z$ 与其 $\Z$-对偶 $\Z \to P^\bullet = \Hom_\Z(P_\bullet, \Z)$ 沿复合 $P_0 \xrightarrow{\varepsilon} \Z \xrightarrow{\varepsilon^*} P_0^*$ 拼接成覆盖一切整数次的无环自由 $\Z[G]$-复形（\textbf{完全分解}，complete resolution）$F_\bullet$，则 $\widehat{H}^n(G, M) \cong H^n(\Hom_{\Z[G]}(F_\bullet, M))$ 对一切 $n \in \Z$ 统一成立。于是每个 $G$-模短正合列 $0 \to M' \to M \to M'' \to 0$ 皆诱导双向无限长正合列 $\cdots \to \widehat{H}^{-1}(G, M'') \to \widehat{H}^0(G, M') \to \widehat{H}^0(G, M) \to \widehat{H}^0(G, M'') \to \widehat{H}^1(G, M') \to \cdots$。特别地，对有限循环群 $G = \langle\sigma\rangle$，命题~\ref{prop:ch6-cyclic} 的周期性延拓到全体整数：$\widehat{H}^{k+2}(G, M) \cong \widehat{H}^k(G, M)$（$\forall\, k \in \Z$）。
+
+在局部类域论（第~11.3 节）中，设 $L/K$ 为局部域的有限 Galois 扩张、$G = \Gal(L/K)$，局部基本类 $u_{L/K} \in H^2(G, L^\times)$（$H^2(G, L^\times) \cong \tfrac{1}{[L:K]}\Z/\Z$ 的生成元）经下述杯积诱导对一切 $n \in \Z$ 成立的 \textbf{Tate 同构} $\widehat{H}^n(G, \Z) \xrightarrow{\sim} \widehat{H}^{n+2}(G, L^\times)$；取 $n = -2$ 即得局部 Artin 互反同构：
+\[
+  \begin{aligned}
+    G^{\mathrm{ab}} &= H_1(G, \Z) = \widehat{H}^{-2}(G, \Z) \\
+    &\xrightarrow{\;\sim\;} \widehat{H}^0(G, L^\times) = K^\times/\Nm_{L/K}(L^\times).
+  \end{aligned}
+\]
+
+\begin{definition}[杯积]\label{def:ch6-cup-product}
+  \idxtarget{idx:ch6-cup-product}设 $M, N$ 为 $G$-模，$M \otimes_\Z N$ 配备对角 $G$-作用 $g(m \otimes n) = gm \otimes gn$。对非齐次上链 $f \in C^p(G, M)$ 与 $h \in C^q(G, N)$，定义其\textbf{杯积}（cup product）$f \smile h \in C^{p+q}(G, M \otimes_\Z N)$ 为
+  \[
+    \begin{aligned}
+      &(f \smile h)(g_1, \dots, g_{p+q}) \\
+      &\quad \coloneqq f(g_1, \dots, g_p) \otimes (g_1 \cdots g_p)\, h(g_{p+1}, \dots, g_{p+q}).
+    \end{aligned}
+  \]
+\end{definition}
+
+\begin{proposition}[杯积的 Leibniz 法则与上同调环]\label{prop:ch6-cup-product}
+  (1) 对 $f \in C^p(G, M)$、$h \in C^q(G, N)$，有 $d(f \smile h) = (df) \smile h + (-1)^p f \smile (dh)$，故杯积下降为双线性配对
+  \[
+    \smile \colon H^p(G, M) \times H^q(G, N) \longrightarrow H^{p+q}(G, M \otimes_\Z N)
+  \]
+  （有限群上并可一致延拓至全部整数次的 Tate 上同调）。
+  (2) 杯积满足结合律、以 $1 \in H^0(G, \Z)$ 为单位元，且在交换因子 $M \otimes N \xrightarrow{\sim} N \otimes M$ 下\textbf{分次交换}：$a \smile b = (-1)^{pq} b \smile a$（$a \in H^p, b \in H^q$）。特别地，当 $R$ 为平凡 $G$-作用的交换环时，与乘法 $R \otimes_\Z R \to R$ 复合使 $H^\bullet(G, R) = \bigoplus_{n \ge 0} H^n(G, R)$ 成为分次交换 $R$-代数。
+\end{proposition}
+\begin{proof}[证明要点]
+  (1) 由~\eqref{eq:ch6-inhom-d} 展开 $(df) \smile h + (-1)^p f \smile (dh)$ 在 $(g_1, \dots, g_{p+q+1})$ 处的值：前一项的末项 $(-1)^{p+1} f(g_1, \dots, g_p) \otimes (g_1\cdots g_{p+1})h(g_{p+2}, \dots, g_{p+q+1})$ 与后一项的首项 $(-1)^p f(g_1, \dots, g_p) \otimes (g_1\cdots g_p)\bigl(g_{p+1}h(g_{p+2}, \dots, g_{p+q+1})\bigr)$ 恰好抵消，其余各项逐一拼成 $d(f \smile h)$。(2) 结合律直接由定义验证；分次交换性来自标准分解上对角逼近 $\Delta \colon P_\bullet \to P_\bullet \otimes_\Z P_\bullet$ 与其交换版本链同伦（比较定理，第~5.3 节引理~\ref{lem:ch5-comparison}）。
+\end{proof}
+
+例如：$H^\bullet(\Z/n, \Z) \cong \Z[u]/(nu)$（$\deg u = 2$），与生成元 $u$ 作杯积恰给出有限循环群 Tate 上同调的 $2$-周期同构 $\widehat{H}^k \xrightarrow{\sim} \widehat{H}^{k+2}$；$H^\bullet(\Z/2, \F_2) \cong \F_2[x]$（$\deg x = 1$）；而对奇素数 $p$，分次交换性迫使一次元平方为零，故 $H^\bullet(\Z/p, \F_p) \cong \bigwedge_{\F_p}(y) \otimes_{\F_p} \F_p[x]$（$\deg y = 1, \deg x = 2$）。
+
 % ============================================================================
 \section{Hochschild（上）同调}\label{sec:ch6-hochschild}
 % ============================================================================
@@ -347,6 +416,53 @@
 \begin{proof}[证明要点]
   多项式情形：$A^e \cong k[x_1, \dots, x_n, y_1, \dots, y_n]$，$\Ker\mu$ 由正则序列 $x_1 - y_1, \dots, x_n - y_n$ 生成，故其 Koszul 复形 $A^e \otimes \bigwedge^\bullet k^n$ 是 $A$ 的自由 $A^e$-分解（例~\ref{ex:ch6-kx} 是 $n = 1$ 的情形）。由于 $x_i - y_i$ 在 $A$ 上作用为 $x_i - x_i = 0$，$\Hom_{A^e}(A^e \otimes \bigwedge^m k^n, A) \cong A \otimes \bigwedge^m (k^n)^*$ 上的微分全为零，得 $\HH^m(A)$ 为秩 $\binom{n}{m}$ 的自由模；同调情形同理得 $A \otimes \bigwedge^m k^n \cong \Omega^m_{A/k}$。与反对称化映射的比较及光滑情形证明从略。
 \end{proof}
+
+\subsection{循环同调、Connes \texorpdfstring{$B$}{B}-算子与 SBI 长正合列}
+
+定理~\ref{thm:ch6-hkr} 把光滑交换代数的 Hochschild 同调识别为微分形式 $\Omega^m_{A/k}$。要在非交换代数上进一步模拟 de Rham 外微分 $\mathrm{d} \colon \Omega^m \to \Omega^{m+1}$ 与 de Rham 上同调，需要引入 Connes 的循环同调。
+
+设 $A$ 为含幺 $k$-代数，记约化 Hochschild 链复形 $\overline{C}_n(A) \coloneqq A \otimes \overline{A}^{\otimes n}$（$\overline{A} \coloneqq A/(k\cdot 1)$），微分仍为命题~\ref{prop:ch6-hochschild-complex} 的 $b$（它与 $C_\bullet(A, A)$ 拟同构，从而计算 $\HH_n(A)$）。在 $C_n(A) = A^{\otimes(n+1)}$ 上定义带符号\textbf{循环置换算子} $t_n(a_0 \otimes \cdots \otimes a_n) \coloneqq (-1)^n a_n \otimes a_0 \otimes \cdots \otimes a_{n-1}$、范数算子 $N_n \coloneqq \sum_{i=0}^{n} t_n^i$ 与退化算子 $s(a_0 \otimes \cdots \otimes a_n) \coloneqq 1 \otimes a_0 \otimes \cdots \otimes a_n$。
+
+\begin{definition}[Connes $B$-算子与循环同调]\label{def:ch6-cyclic-homology}
+  \idxtarget{idx:ch6-cyclic-homology}定义 \textbf{Connes $B$-算子}（Connes's $B$-operator）$B \coloneqq (1 - t_{n+1})s N_n \colon C_n(A) \to C_{n+1}(A)$；它在约化复形 $\overline{C}_\bullet(A)$ 上简化为
+  \[
+    \begin{aligned}
+      &B(a_0 \otimes a_1 \otimes \cdots \otimes a_n) \\
+      &\quad = \sum_{i=0}^{n} (-1)^{ni}\, 1 \otimes a_i \otimes \cdots \otimes a_n \otimes a_0 \otimes \cdots \otimes a_{i-1}.
+    \end{aligned}
+  \]
+  直接验证得 $b^2 = 0$、$B^2 = 0$ 且 $bB + Bb = 0$。构造第一象限 \textbf{$(b, B)$-双复形} $\mathcal{B}(A)$：对 $q \ge p \ge 0$ 令 $\mathcal{B}_{p,q}(A) \coloneqq \overline{C}_{q-p}(A)$（其余为零），竖直微分为 $b \colon \mathcal{B}_{p,q} \to \mathcal{B}_{p,q-1}$，水平微分为 $B \colon \mathcal{B}_{p,q} \to \mathcal{B}_{p-1,q}$。定义 $A$ 的\textbf{循环同调}（cyclic homology）为该双复形全复形的同调：
+  \[
+    HC_n(A) \coloneqq H_n\bigl(\mathrm{Tot}\,\mathcal{B}(A)\bigr) \qquad (n \ge 0).
+  \]
+\end{definition}
+
+当 $\Char k = 0$ 时，$HC_n(A)$ 也可更简明地用 \textbf{Connes 商复形} $C^\lambda_n(A) \coloneqq C_n(A)/(1 - t_n)C_n(A)$（$b$ 下降至此商复形）的同调计算：$HC_n(A) \cong H_n(C^\lambda_\bullet(A), b)$。由定义立得 $HC_0(A) = \HH_0(A) = A/[A, A]$；对基域 $k$，$\overline{C}_0(k) = k$ 且 $\overline{C}_{>0}(k) = 0$，故 $HC_{2m}(k) \cong k$、$HC_{2m+1}(k) = 0$。
+
+\begin{theorem}[Connes SBI 长正合列]\label{thm:ch6-sbi}
+  对任意含幺 $k$-代数 $A$，存在自然长正合列（\textbf{SBI 长正合列}）
+  \begin{multline*}
+    \cdots \to \HH_n(A) \xrightarrow{\,I\,} HC_n(A) \xrightarrow{\,S\,} HC_{n-2}(A) \\
+    \xrightarrow{\,B\,} \HH_{n-1}(A) \xrightarrow{\,I\,} HC_{n-1}(A) \to \cdots,
+  \end{multline*}
+  其中 $I$ 由 $p = 0$ 列嵌入诱导，$S$ 为次数 $-2$ 的周期性算子，连接同态 $B$ 由 Connes $B$-算子诱导。
+\end{theorem}
+\begin{proof}
+  在双复形 $\mathcal{B}(A)$ 中，第 $0$ 列 $\mathcal{B}_{0,\bullet}(A) = \overline{C}_\bullet(A)$ 是子双复形；商去第 $0$ 列后，剩余各列 $p \ge 1$ 与 $\mathcal{B}(A)$ 本身同构，但总次数 $p + q$ 向上平移了 $2$（第 $p$ 列变为第 $p - 1$ 列，第 $q$ 行变为第 $q - 1$ 行）。按同调分次平移约定 $C[2]_n \coloneqq C_{n-2}$（与第~17.1 节一致），全复形有短正合列
+  \[
+    0 \to \overline{C}_\bullet(A) \xrightarrow{\,I\,} \mathrm{Tot}\,\mathcal{B}(A) \xrightarrow{\,S\,} \mathrm{Tot}\,\mathcal{B}(A)[2] \to 0.
+  \]
+  取其同调长正合列即得 SBI 正合列；由蛇引理，连接同态恰由水平微分 $B \colon \mathcal{B}_{1,q} \to \mathcal{B}_{0,q}$ 诱导。
+\end{proof}
+
+在 $\Char k = 0$ 且 $A$ 为光滑交换 $k$-代数时，定理~\ref{thm:ch6-hkr} 将 $\HH_n(A)$ 识别为 $\Omega^n_{A/k}$，而 Connes $B$-算子恰好对应外微分 $\mathrm{d} \colon \Omega^n_{A/k} \to \Omega^{n+1}_{A/k}$（例如 $B(a_0) = 1 \otimes a_0 \leftrightarrow \mathrm{d} a_0$）。由 $(b, B)$-双复形可得 Loday--Quillen 分解
+\[
+  \begin{aligned}
+    HC_n(A) &\cong \Omega^n_{A/k}/\mathrm{d}\Omega^{n-1}_{A/k} \\
+    &\quad \oplus H^{n-2}_{\mathrm{dR}}(A) \oplus H^{n-4}_{\mathrm{dR}}(A) \oplus \cdots,
+  \end{aligned}
+\]
+沿周期性算子 $S$ 取逆极限所得的周期循环同调 $HP_\bullet(A)$ 恰复原 $A$ 的代数 de Rham 上同调（按奇偶次折叠）。由此，循环同调成为非交换几何中的 de Rham 理论，并与代数 $K$-理论之间通过 Dennis 迹与 Chern 特征相连。
 
 % ============================================================================
 \section{谱序列工具箱}\label{sec:ch6-spectral}
@@ -589,10 +705,10 @@ theorem section_hom_iff (f : G -> M) :
 
 \begin{masterbox}[分类不变量账本与跨章贯通]
   \begin{itemize}[leftmargin=1.6em]
-    \item \textbf{群扩张}：交换核、作用给定的扩张 $1 \to M \to E \to G \to 1$ 在等价下由 $H^2(G, M)$ 中的类完全分类，可裂扩张对应 $0$；可裂扩张中补群的共轭类由 $H^1(G, M)$ 完全分类；非交换核的扩张另有 $H^3(G, Z(N))$ 中的障碍。互素情形 $H^n = 0$ 给出 Schur--Zassenhaus 定理的交换核情形（习题~6.3，第~2.2 节）。
-    \item \textbf{代数形变}：无穷小形变在等价下由 $\HH^2(A)$ 分类，延拓的障碍在 $\HH^3(A)$，$\HH^2(A) = 0$ 蕴含刚性；$\HH^1$ 是外导子，$\HH^0$ 是中心。可分代数（如 $M_n(k)$、$\Char k$ 不整除 $|G|$ 时的 $k[G]$、可分域扩张）对一切系数满足 $\HH^{\ge 1} = 0$；光滑交换代数的 $\HH^\bullet$ 由 HKR 定理给出为多向量场。交换代数的形变与余切复形见第~17 章。
-    \item \textbf{计算工具}：$H^n = \Ext^n$（第~5.3 节）可由标准分解、周期分解或 Koszul 分解计算；循环群上同调 $2$-周期；有限群上同调被 $|G|$ 零化；LHS 谱序列与五项正合列把 $G$ 的上同调拆成 $N$ 与 $G/N$ 的上同调，但 $E_\infty$ 只确定分次对象。
-    \item \textbf{跨章接口}：$H^1(\Gal(L/K), L^\times) = 0$ 即 Hilbert 定理 90（第~8.2 节）；$H^2(\Gal(L/K), L^\times)$ 是相对 Brauer 群，循环情形化为范数商，是类域论的上同调表述（第~11.3 节）；导出函子与导出范畴分别见卷一·第~10、17 章。Serre 谱序列与分类空间 $BG$ 分别见卷四·第~11、14 章。
+    \item \textbf{群（上）同调、Tate 上同调与杯积}：交换核、作用给定的群扩张由 $H^2(G, M)$ 分类，补群共轭类由 $H^1(G, M)$ 分类；对偶的群同调满足 $H_1(G, \Z) \cong G^{\mathrm{ab}}$ 与 Hopf 公式 $H_2(G, \Z) \cong (R \cap [F, F])/[F, R]$（有限群时对应 Schur 乘子，第~3.2 节）。对有限群，Tate 上同调 $\widehat{H}^n(G, M)$ 沿范数映射统一正负次数；杯积赋予 $H^\bullet(G, R)$ 分次交换代数结构，并在局部类域论中借基本类诱导 Tate 同构与局部 Artin 互反律（第~11.3 节）。
+    \item \textbf{代数形变与循环同调}：无穷小形变由 $\HH^2(A)$ 分类，障碍在 $\HH^3(A)$，$\HH^1$ 是外导子，$\HH^0$ 是中心；可分代数满足 $\HH^{\ge 1} = 0$；光滑交换代数的 $\HH_\bullet$ 与 $\HH^\bullet$ 由 HKR 定理给出为微分形式与多向量场。结合 Connes $B$-算子构造的循环同调 $HC_n(A)$ 经 SBI 长正合列与 $\HH_n(A)$ 相连，在光滑交换情形复原 de Rham 上同调。交换代数的形变与余切复形见第~17 章。
+    \item \textbf{计算工具}：$H^n = \Ext^n$、$H_n = \Tor_n$（第~5.3 节）可由标准分解、周期分解或 Koszul 分解计算；循环群 Tate 上同调在全部整数次上 $2$-周期；有限群上同调被 $|G|$ 零化；LHS 谱序列与五项正合列把 $G$ 的上同调拆成 $N$ 与 $G/N$ 的上同调，但 $E_\infty$ 只确定分次对象。
+    \item \textbf{跨章接口}：$H^1(\Gal(L/K), L^\times) = 0$ 即 Hilbert 定理 90（第~8.2 节）；$H^2(\Gal(L/K), L^\times)$ 是相对 Brauer 群，循环情形化为范数商；导出函子与导出范畴分别见卷一·第~10、17 章；Serre 谱序列与分类空间 $BG$ 分别见卷四·第~11、14 章。
   \end{itemize}
 \end{masterbox}
 

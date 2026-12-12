@@ -3238,7 +3238,7 @@ $$
 
 先明确记号：记 $i_k^A \colon \operatorname{ker}(d_k^A) \hookrightarrow A_k$ 为核嵌入，$q_k^A \colon A_k \twoheadrightarrow \operatorname{coker}(d_{k+1}^A)$ 为余核投影（$B, C$ 同理）。因为由公理 (AB3)，$d_{k+1}^A$ 分解为满态射 $A_{k+1} \twoheadrightarrow \operatorname{coim}(d_{k+1}^A) \xrightarrow{\cong} \operatorname{im}(d_{k+1}^A)$ 接单态射 $\operatorname{im}(d_{k+1}^A) \hookrightarrow A_k$，故一个态射 $p \colon A_k \to W$ 满足 $p \circ d_{k+1}^A = 0$ 当且仅当 $p \circ (\operatorname{im}(d_{k+1}^A) \hookrightarrow A_k) = 0$，从而 $A_k/\operatorname{im}(d_{k+1}^A) \coloneqq \operatorname{coker}(\operatorname{im}(d_{k+1}^A) \hookrightarrow A_k) \cong \operatorname{coker}(d_{k+1}^A)$。
 
-以下给出**两种完全严格的纯范畴证明**：先给出直接基于泛性质的初等证明（完全独立，不借用蛇引理），再指出用蛇引理的一行快捷推导，最后补全竖直态射 $\bar{d}_n$ 与同调的识别，完成定理 10.18 的证明。
+以下给出**两种完全严格的纯范畴证明**：先给出直接基于泛性质的初等证明（完全独立，不借用蛇引理），再指出用蛇引理的一行快捷推导，最后补全竖直态射 $\bar{d}_n$ 与同调的识别，完成定理 10.24 的证明。
 
 **第一步：证明下行 $0 \to \operatorname{ker}(d_{n-1}^A) \xrightarrow{f'_{n-1}} \operatorname{ker}(d_{n-1}^B) \xrightarrow{g'_{n-1}} \operatorname{ker}(d_{n-1}^C)$ 正合。**
 
@@ -3280,7 +3280,7 @@ $$
 - 任意态射 $p \colon \operatorname{ker}(d_{n-1}^A) \to W$ 满足 $p \circ \bar{d}_n^A = 0 \iff p \circ \bar{d}_n^A \circ q_n^A = p \circ \tilde{d}_n^A = 0$，故 $\operatorname{coker}(\bar{d}_n^A) \cong \operatorname{coker}(\tilde{d}_n^A) = \operatorname{ker}(d_{n-1}^A)/\operatorname{im}(d_n^A) = H_{n-1}(A_\bullet)$；
 - 由对偶性与核的泛性质，考察短正合列 $0 \to \operatorname{im}(d_{n+1}^A) \to \operatorname{ker}(d_n^A) \to H_n(A_\bullet) \to 0$ 与 $0 \to \operatorname{im}(d_{n+1}^A) \to A_n \to \operatorname{coker}(d_{n+1}^A) \to 0$，由蛇引理（或直接核验证）立得 $\operatorname{ker}(\bar{d}_n^A) \cong \operatorname{ker}(d_n^A)/\operatorname{im}(d_{n+1}^A) = H_n(A_\bullet)$。
 
-至此，定理 10.18 证明中蛇引理的全部前提严格闭合。
+至此，定理 10.24 证明中蛇引理的全部前提严格闭合。
 
 **10.6.** **第一部分：空心四面体表面 $S^2$ 的定向单纯复形与边界矩阵。**
 
@@ -3419,7 +3419,7 @@ console.log("S^2 complex valid:", isValid, "Betti numbers:", betti);
 
 ## 第 11 章
 
-**11.1.** 在 Sierpiński 空间 $S = \{0, 1\}$ 上，开集格 $\mathrm{Open}(S) = \{\emptyset, \{1\}, S\}$ 是三元全序格 $\emptyset \subset \{1\} \subset S$，交为 $\cap$（取小），并为 $\cup$（取大）。按定义 11.12，蕴含 $U \Rightarrow V$ 是满足 $R \cap U \subseteq V$ 的最大开集 $R \in \mathrm{Open}(S)$：
+**11.1.** 在 Sierpiński 空间 $S = \{0, 1\}$ 上，开集格 $\mathrm{Open}(S) = \{\emptyset, \{1\}, S\}$ 是三元全序格 $\emptyset \subset \{1\} \subset S$，交为 $\cap$（取小），并为 $\cup$（取大）。按定义 11.16，蕴含 $U \Rightarrow V$ 是满足 $R \cap U \subseteq V$ 的最大开集 $R \in \mathrm{Open}(S)$：
 
 - 若 $U \subseteq V$，则 $S \cap U = U \subseteq V$，故 $U \Rightarrow V = S$；
 - $\{1\} \Rightarrow \emptyset$：条件 $R \cap \{1\} = \emptyset$ 在 $\mathrm{Open}(S)$ 中仅有 $R = \emptyset$ 满足，故 $\{1\} \Rightarrow \emptyset = \emptyset$；
@@ -3488,7 +3488,7 @@ $$
 
   因此，预层 $F \colon \mathrm{Open}(\{*\})^{\mathrm{op}} \to \mathbf{Set}$ 是层当且仅当 $F(\emptyset)$ 是单点集（此时限制映射 $F(\{*\}) \to F(\emptyset)$ 唯一存在）。定义全局截面函子 $\Gamma \colon \mathbf{Sh}(\{*\}) \to \mathbf{Set},\; F \mapsto F(\{*\})$ 与反方向函子 $K \colon \mathbf{Set} \to \mathbf{Sh}(\{*\})$：对集合 $A$，令 $(KA)(\{*\}) = A,\; (KA)(\emptyset) = \{()\}$。显然 $\Gamma \circ K = \mathrm{id}_{\mathbf{Set}}$；对任意层 $F \in \mathbf{Sh}(\{*\})$，令 $\eta_F \colon F \Rightarrow K(\Gamma F)$ 在 $\{*\}$ 处为 $\mathrm{id}_{F(\{*\})}$，在 $\emptyset$ 处为单点集间的唯一双射 $F(\emptyset) \xrightarrow{\cong} \{()\}$，自然性自动成立，故 $K \circ \Gamma \cong \mathrm{id}_{\mathbf{Sh}(\{*\})}$，确立等价 $\mathbf{Sh}(\{*\}) \simeq \mathbf{Set}$。
 
-  由定理 11.9，子对象分类子 $\Omega \in \mathbf{Sh}(\{*\})$ 在 $\{*\}$ 处的取值为 $\Omega(\{*\}) = \{U' \in \mathrm{Open}(\{*\}) \mid U' \subseteq \{*\}\} = \{\emptyset, \{*\}\} \cong \mathbf{2}$（而在 $\emptyset$ 处 $\Omega(\emptyset) = \{\emptyset\} \cong 1$），对应 $\mathbf{Set}$ 的经典二元布尔真值集。
+  由定理 11.11，子对象分类子 $\Omega \in \mathbf{Sh}(\{*\})$ 在 $\{*\}$ 处的取值为 $\Omega(\{*\}) = \{U' \in \mathrm{Open}(\{*\}) \mid U' \subseteq \{*\}\} = \{\emptyset, \{*\}\} \cong \mathbf{2}$（而在 $\emptyset$ 处 $\Omega(\emptyset) = \{\emptyset\} \cong 1$），对应 $\mathbf{Set}$ 的经典二元布尔真值集。
 2. **证明 $\mathbf{Sh}(S) \simeq \mathbf{Set}^{\to}$（Sierpiński 空间 $S = \{0, 1\}$）**：
   开集偏序为三元链 $\mathrm{Open}(S) = (\emptyset \subset \{1\} \subset S)$。逐一检视所有可能开覆盖：
   
@@ -3517,7 +3517,7 @@ $$
 **11.4.** 记唯一对象为 $* \in BM$，则 $\operatorname{Hom}_{BM}(*, *) = \mathbb{N}$，态射复合为自然数加法 $+$，恒等态射为 $0$。一个预层 $X \colon (BM)^{\mathrm{op}} \to \mathbf{Set}$ 对应集合 $X = X(*)$ 连同右作用 $X(1) = \alpha \colon X \to X$（一般态射 $n \in \mathbb{N}$ 作用为迭代 $\alpha^n \colon X \to X$）。
 
 **1. 用米田公式计算底层集合 $\Omega(*) = \mathrm{Sieve}(*)$：**
-按定理 11.5，$*$ 上的一个筛 $S \subseteq \operatorname{Hom}_{BM}(*, *) = \mathbb{N}$ 是在右复合下封闭的子集，即满足
+按定理 11.7，$*$ 上的一个筛 $S \subseteq \operatorname{Hom}_{BM}(*, *) = \mathbb{N}$ 是在右复合下封闭的子集，即满足
 
 $$
 \forall k \in S,\; \forall m \in \mathbb{N}, \qquad k + m \in S
@@ -3541,7 +3541,7 @@ $$
 是一个双射。
 
 **2. 计算 $\Omega$ 上的演化映射 $\sigma \coloneqq \Omega(1) \colon \Omega(*) \to \Omega(*)$：**
-按定理 11.5，态射 $1 \in \operatorname{Hom}_{BM}(*, *)$ 诱导的限制映射为拉回筛 $1^*(S) = \{u \in \mathbb{N} \mid 1 + u \in S\}$。逐类计算：
+按定理 11.7，态射 $1 \in \operatorname{Hom}_{BM}(*, *)$ 诱导的限制映射为拉回筛 $1^*(S) = \{u \in \mathbb{N} \mid 1 + u \in S\}$。逐类计算：
 
 - $1^*(\emptyset) = \{u \in \mathbb{N} \mid 1 + u \in \emptyset\} = \emptyset$，对应 $\sigma(\infty) = \infty$；
 - $1^*(S_0) = 1^*(\mathbb{N}) = \{u \in \mathbb{N} \mid 1 + u \ge 0\} = \mathbb{N} = S_0$，对应 $\sigma(0) = 0$；
@@ -3554,11 +3554,11 @@ $$
 $$
 
 **3. 真值态射 $\mathrm{true} \colon 1 \to \Omega$ 与特征映射的动力系统意义：**
-终对象 $1$ 是单点集 $\{*\}$ 配备恒等演化。按定理 11.5，$\mathrm{true}(*)$ 选取极大筛 $t_* = \mathbb{N} = S_0$，在 $\mathbb{N} \cup \{\infty\}$ 中对应元素 $\mathbf{0}$（验证它是动力系统同态：$\sigma(0) = 0$）。
+终对象 $1$ 是单点集 $\{*\}$ 配备恒等演化。按定理 11.7，$\mathrm{true}(*)$ 选取极大筛 $t_* = \mathbb{N} = S_0$，在 $\mathbb{N} \cup \{\infty\}$ 中对应元素 $\mathbf{0}$（验证它是动力系统同态：$\sigma(0) = 0$）。
 
 进一步，对任意离散动力系统 $(X, \alpha)$ 及其不变子系统 $A \subseteq X$（满足 $\alpha(A) \subseteq A$），特征态射 $\chi_A \colon X \to \Omega$ 将 $x \in X$ 映到筛 $\{k \in \mathbb{N} \mid \alpha^k(x) \in A\}$：若存在 $k \in \mathbb{N}$ 使 $\alpha^k(x) \in A$，则由 $A$ 的不变性该筛恰为 $S_{n_0}$（$n_0 = \min\{k \in \mathbb{N} \mid \alpha^k(x) \in A\}$，即“经过多少步演化首次落入 $A$”），否则为 $\emptyset \leftrightarrow \infty$（“永不落入 $A$”）。显然 $\chi_A(x) = 0 \iff x \in A$，且 $\chi_A(\alpha(x)) = \sigma(\chi_A(x))$（演化一步后倒计时减 $1$）。
 
-**11.5.** 设 $\mathcal{E}$ 满足 Giraud 公理（注 11.11）：局部小、具有所有有限极限、具有不交且泛的小余积、等价关系有效且其余等化子泛、以及拥有一个小分离集 $\mathcal{G} \subseteq \operatorname{Ob}(\mathcal{E})$。
+**11.5.** 设 $\mathcal{E}$ 满足 Giraud 公理（定理 11.14）：局部小、具有所有有限极限、具有不交且泛的小余积、等价关系有效且其余等化子泛、以及拥有一个小分离集 $\mathcal{G} \subseteq \operatorname{Ob}(\mathcal{E})$。
 
 首先建立切片范畴 $\mathcal{E}/B$ 的结构引理：考察遗忘函子 $\Sigma_B \colon \mathcal{E}/B \to \mathcal{E},\; (p \colon X \to B) \mapsto X$。
 
@@ -4011,7 +4011,7 @@ $$
 综上，当 $|W| \ge 2$ 时，虽然 $\mathrm{Const}_W$ 借由 $\mathrm{unit}(*) = e$ 与 $\mathrm{mult}(w_1, w_2) = w_1 w_2$ 构成完全合法的 Lax 幺半 / `Applicative` 函子，却不可能配备满足单子单位律的 $\mathrm{join}$ 成为单子（唯有平凡单元素幺半群 $|W| = 1$ 除外）。
 
 **12.4.** **(1)严格辫幺半范畴中的 Yang–Baxter 方程：**
-在严格辫幺半范畴中结合子 $\alpha$ 皆为恒等态射，定义 12.11 中的两条六边形公理分别化简为：
+在严格辫幺半范畴中结合子 $\alpha$ 皆为恒等态射，定义 12.13 中的两条六边形公理分别化简为：
 
 $$
 \begin{aligned}
@@ -4124,7 +4124,7 @@ $$
 \end{aligned}
 $$
 
-验证定义 12.12 的两条蛇形等式：
+验证定义 12.14 的两条蛇形等式：
 
 1. *关于 $A \otimes B$ 的蛇形等式*：注意到 $\eta_B$ 与 $\varepsilon_A$ 作用于不相交导线，由互换律交换次序后依次消去 $A$ 与 $B$ 的蛇形等式：
   
@@ -4269,7 +4269,7 @@ $$
 
 同理第二条蛇形等式 $(\varepsilon_{A^*} \otimes \mathrm{id}_A) \circ (\mathrm{id}_A \otimes \eta_{A^*}) = (\mathrm{id}_A \otimes \varepsilon_A) \circ (\eta_A \otimes \mathrm{id}_A) = \mathrm{id}_A$。
 
-据此（再次用迹与对偶选取无关）计算 $\operatorname{Tr}(f^*)$，并调用命题 12.13 证明中的帽滑动引理 $\varepsilon_A \circ (f^* \otimes \mathrm{id}_A) = \varepsilon_A \circ (\mathrm{id}_{A^*} \otimes f)$：
+据此（再次用迹与对偶选取无关）计算 $\operatorname{Tr}(f^*)$，并调用命题 12.15 证明中的帽滑动引理 $\varepsilon_A \circ (f^* \otimes \mathrm{id}_A) = \varepsilon_A \circ (\mathrm{id}_{A^*} \otimes f)$：
 
 $$
 \begin{aligned}
@@ -4283,7 +4283,7 @@ $$
 \end{aligned}
 $$
 
-最后，对任意同构 $h : A \xrightarrow{\cong} B$ 与自态射 $f : A \to A$，对态射对 $h \circ f : A \to B$ 与 $h^{-1} : B \to A$ 应用迹的循环不变性（命题 12.13）立得共轭不变性：
+最后，对任意同构 $h : A \xrightarrow{\cong} B$ 与自态射 $f : A \to A$，对态射对 $h \circ f : A \to B$ 与 $h^{-1} : B \to A$ 应用迹的循环不变性（命题 12.15）立得共轭不变性：
 
 $$
 \operatorname{Tr}(h \circ f \circ h^{-1})
@@ -4367,7 +4367,7 @@ mkUserEither name age =
 
 **(2)TypeScript 复数紧闭矩阵引擎、全 4 支 Pauli 隐形传态与自动断言：**
 
-下面将第 12 章代码镜像的紧闭引擎升级为复数矩阵 `CMat`，并按例 12.15 实现完整归一化因子 $\frac{1}{2}$ 与共轭转置校正 $U_k^\dagger$（特别注意 $(XZ)^\dagger = ZX = -XZ$），同时对 $d = 2, 3$ 的蛇形等式及非方阵 $A \in \mathbb{C}^{2 \times 3},\; B \in \mathbb{C}^{3 \times 2}$ 的迹循环性 $\operatorname{Tr}(AB) = \operatorname{Tr}(BA)$ 执行自动断言：
+下面将第 12 章代码镜像的紧闭引擎升级为复数矩阵 `CMat`，并按例 12.17 实现完整归一化因子 $\frac{1}{2}$ 与共轭转置校正 $U_k^\dagger$（特别注意 $(XZ)^\dagger = ZX = -XZ$），同时对 $d = 2, 3$ 的蛇形等式及非方阵 $A \in \mathbb{C}^{2 \times 3},\; B \in \mathbb{C}^{3 \times 2}$ 的迹循环性 $\operatorname{Tr}(AB) = \operatorname{Tr}(BA)$ 执行自动断言：
 
 ```typescript
 type C = readonly [number, number]; // 复数 [re, im]
@@ -4851,7 +4851,7 @@ $$
 
 合并两情形即得 $\operatorname{str}(g \circ f) = (-1)^{|f||g|} \operatorname{str}(f \circ g)$。
 
-*证法二与负号的本质解释（Koszul 编织与超互换）*：从块结构看，奇映射翻转奇偶性，使得闭合回路 $V_{\bar{0}} \xrightarrow{f} W_{\bar{1}} \xrightarrow{g} V_{\bar{0}}$ 在 $g \circ f$ 中落入**偶部**（带 $+$ 号），在 $f \circ g$ 中却落入**奇部**（带 $-$ 号），偶奇角色整体倒置从而翻号。从紧闭超范畴与 Koszul 编织 $\sigma$ 的视角看，定义超对偶映射 $f^* : W^* \to V^*$ 为 $f^*(\psi)(v) = (-1)^{|f||\psi|}\psi(f(v))$（则 $|f^*| = |f|$ 且杯帽滑动引理严格无额外符号地成立）。将命题 12.13 的循环性证明搬到 $\mathbf{FdSVect}_k$ 中，关键一步是用 Koszul 编织 $\sigma_{V,V^*}$ 交换两个齐次态射 $g$ 与 $f^*$，直接在齐次元 $w \otimes \psi$ 上核验即得带 Koszul 符号的编织自然性：
+*证法二与负号的本质解释（Koszul 编织与超互换）*：从块结构看，奇映射翻转奇偶性，使得闭合回路 $V_{\bar{0}} \xrightarrow{f} W_{\bar{1}} \xrightarrow{g} V_{\bar{0}}$ 在 $g \circ f$ 中落入**偶部**（带 $+$ 号），在 $f \circ g$ 中却落入**奇部**（带 $-$ 号），偶奇角色整体倒置从而翻号。从紧闭超范畴与 Koszul 编织 $\sigma$ 的视角看，定义超对偶映射 $f^* : W^* \to V^*$ 为 $f^*(\psi)(v) = (-1)^{|f||\psi|}\psi(f(v))$（则 $|f^*| = |f|$ 且杯帽滑动引理严格无额外符号地成立）。将命题 12.15 的循环性证明搬到 $\mathbf{FdSVect}_k$ 中，关键一步是用 Koszul 编织 $\sigma_{V,V^*}$ 交换两个齐次态射 $g$ 与 $f^*$，直接在齐次元 $w \otimes \psi$ 上核验即得带 Koszul 符号的编织自然性：
 
 $$
 \sigma_{V, V^*} \circ (g \otimes f^*) = (-1)^{|f||g|}\, (f^* \otimes g) \circ \sigma_{W, W^*}.
@@ -7553,8 +7553,8 @@ $$
 L(i) \pitchfork p \;\iff\; i \pitchfork R(p).
 $$
 
-**第二部分：证明定义 17.16 中 (a)、(b)、(c) 两两等价。**
-记模型范畴 $\mathcal{M}, \mathcal{N}$ 的三类态射分别为 $(\mathcal{W}_{\mathcal{M}}, \mathcal{C}_{\mathcal{M}}, \mathcal{F}_{\mathcal{M}})$ 与 $(\mathcal{W}_{\mathcal{N}}, \mathcal{C}_{\mathcal{N}}, \mathcal{F}_{\mathcal{N}})$。由模型范畴公理 (MC2)（定义 17.10），$(\mathcal{C} \cap \mathcal{W}, \mathcal{F})$ 与 $(\mathcal{C}, \mathcal{F} \cap \mathcal{W})$ 均为弱分解系统，故在 $\mathcal{M}$ 与 $\mathcal{N}$ 中皆成立四条提升刻画（定义 17.9(2)）：
+**第二部分：证明定义 17.21 中 (a)、(b)、(c) 两两等价。**
+记模型范畴 $\mathcal{M}, \mathcal{N}$ 的三类态射分别为 $(\mathcal{W}_{\mathcal{M}}, \mathcal{C}_{\mathcal{M}}, \mathcal{F}_{\mathcal{M}})$ 与 $(\mathcal{W}_{\mathcal{N}}, \mathcal{C}_{\mathcal{N}}, \mathcal{F}_{\mathcal{N}})$。由模型范畴公理 (MC2)（定义 17.14），$(\mathcal{C} \cap \mathcal{W}, \mathcal{F})$ 与 $(\mathcal{C}, \mathcal{F} \cap \mathcal{W})$ 均为弱分解系统，故在 $\mathcal{M}$ 与 $\mathcal{N}$ 中皆成立四条提升刻画（定义 17.13(2)）：
 
 $$
 \begin{aligned}
@@ -7588,7 +7588,7 @@ $$
 \end{aligned}
 $$
 
-对照定义 17.16 的三条条件：
+对照定义 17.21 的三条条件：
 
 - **(a)**：$L(\mathcal{C}_{\mathcal{M}}) \subseteq \mathcal{C}_{\mathcal{N}}$ 且 $L(\mathcal{C}_{\mathcal{M}} \cap \mathcal{W}_{\mathcal{M}}) \subseteq \mathcal{C}_{\mathcal{N}} \cap \mathcal{W}_{\mathcal{N}}$；
 - **(b)**：$R(\mathcal{F}_{\mathcal{N}}) \subseteq \mathcal{F}_{\mathcal{M}}$ 且 $R(\mathcal{F}_{\mathcal{N}} \cap \mathcal{W}_{\mathcal{N}}) \subseteq \mathcal{F}_{\mathcal{M}} \cap \mathcal{W}_{\mathcal{M}}$；
@@ -7970,7 +7970,7 @@ f_* &\coloneqq \bigl(A \xleftarrow{\;\mathrm{id}_A\;} A \xrightarrow{\;f\;} B\bi
 \end{aligned}
 $$
 
-按定义 18.9，构造全部四个绑定 2-方框如下（方框内部写出顶点集合上的映射）：
+按定义 18.11，构造全部四个绑定 2-方框如下（方框内部写出顶点集合上的映射）：
 
   
 ```mermaid
@@ -8033,7 +8033,7 @@ flowchart LR
 - $\tilde{\eta}_f = \mathrm{id}_A : A \to A$：左腿 $f \circ \mathrm{id}_A = f \circ \mathrm{id}_A$，右腿 $\mathrm{id}_A \circ \mathrm{id}_A = \mathrm{id}_A \circ \mathrm{id}_A$；
 - $\tilde{\varepsilon}_f = f : A \to B$：左腿 $\mathrm{id}_B \circ f = \mathrm{id}_B \circ f$，右腿 $\mathrm{id}_B \circ f = f \circ \mathrm{id}_A$。
 
-再验证定义 18.9 的全部粘贴恒等式：
+再验证定义 18.11 的全部粘贴恒等式：
 
 1. **伴侣的竖直与水平粘贴**：
   竖直复合 $\varepsilon_f \circ \eta_f$ 顶为 $1_A$、底为 $1_B$、左右皆为 $f$，顶点映射为 $f \circ \mathrm{id}_A = f = U_f$。
@@ -8089,7 +8089,7 @@ f_* \odot f^* &= \bigl(A \xleftarrow{\;\pi_1\;} A \times_B A \xrightarrow{\;\pi_
 \end{aligned}
 $$
 
-其中核对 $A \times_B A = \{(a_1, a_2) \in A \times A \mid f(a_1) = f(a_2)\}$，而 $A \times_A A = \{(a, a) \mid a \in A\}$。按例 18.10 的拼接构造，直接定义跨度态射（球形 2-胞）作为单位 $\eta : 1_A \Rightarrow f_* \odot f^*$ 与余单位 $\varepsilon : f^* \odot f_* \Rightarrow 1_B$：
+其中核对 $A \times_B A = \{(a_1, a_2) \in A \times A \mid f(a_1) = f(a_2)\}$，而 $A \times_A A = \{(a, a) \mid a \in A\}$。按例 18.12 的拼接构造，直接定义跨度态射（球形 2-胞）作为单位 $\eta : 1_A \Rightarrow f_* \odot f^*$ 与余单位 $\varepsilon : f^* \odot f_* \Rightarrow 1_B$：
 
 $$
 \begin{aligned}
@@ -8158,7 +8158,7 @@ $$
 因此 $(\eta, \varepsilon)$ 使 $f_* \dashv f^*$ 成为水平双范畴 $\mathbf{Span}(\mathbf{Set})$ 中的内部伴随（也表明 $\mathbb{S}\mathbf{pan}(\mathbf{Set})$ 是标架双范畴／装备）。
 
 **18.3.** **(1)左同伦 $\simeq_L$ 与右同伦 $\simeq$ 的等价性：**
-先由单纯恒等式（定义 18.11）记下对任意 1-单纯形 $f : x \to y$（即 $d_1 f = x,\; d_0 f = y$）两个退化 2-单纯形的三面：
+先由单纯恒等式（定义 18.13）记下对任意 1-单纯形 $f : x \to y$（即 $d_1 f = x,\; d_0 f = y$）两个退化 2-单纯形的三面：
 
 $$
 \begin{aligned}
@@ -8281,7 +8281,7 @@ $$
 
   恰等于 $(\eta_{\mathcal{C}})_m(\mathcal{C}(\theta)\sigma)$。因此 $\eta_{\mathcal{C}}$ 是单纯映射，且对任意 $F : \mathcal{C} \to \mathcal{D}$ 显然满足自然性 $N(hF) \circ \eta_{\mathcal{C}} = \eta_{\mathcal{D}} \circ F$。
 3. **自然双射 $\operatorname{Fun}(h\mathcal{C}, \mathcal{A}) \cong \operatorname{Hom}_{\mathbf{sSet}}(\mathcal{C}, N(\mathcal{A}))$**：
-  对任意小范畴 $\mathcal{A}$，由命题 18.12 知 $N(\mathcal{A})$ 是拟范畴。若 $\sigma \in N(\mathcal{A})_2$ 见证 $f \simeq g$，则 $(d_2, d_1, d_0)(\sigma) = (f, g, \mathrm{id}_y)$，按神经定义必有 $g = d_1(\sigma) = \mathrm{id}_y \circ f = f$，故同伦类均为单点集；由此得典范范畴同构 $\varepsilon_{\mathcal{A}} : h(N(\mathcal{A})) \xrightarrow{\cong} \mathcal{A}$，$x \mapsto x,\; [f] \mapsto f$。
+  对任意小范畴 $\mathcal{A}$，由命题 18.14 知 $N(\mathcal{A})$ 是拟范畴。若 $\sigma \in N(\mathcal{A})_2$ 见证 $f \simeq g$，则 $(d_2, d_1, d_0)(\sigma) = (f, g, \mathrm{id}_y)$，按神经定义必有 $g = d_1(\sigma) = \mathrm{id}_y \circ f = f$，故同伦类均为单点集；由此得典范范畴同构 $\varepsilon_{\mathcal{A}} : h(N(\mathcal{A})) \xrightarrow{\cong} \mathcal{A}$，$x \mapsto x,\; [f] \mapsto f$。
 
   定义一对互逆映射：
   
@@ -8323,7 +8323,7 @@ $$
   故 $\Phi$ 在 $\mathcal{C}$ 与 $\mathcal{A}$ 中均自然，从而 $h \dashv N$ 成立。
 
 **18.4.** **(1)用内号角 $\Lambda^2[3]$ 证明神经复合的结合律：**
-沿用命题 18.12 充分性证明的记号：单纯集 $X$ 对所有内号角存在唯一填补；对可复合对 $a \xrightarrow{u} b \xrightarrow{v} c$，$\sigma_{v, u} \in X_2$ 为 $(d_2, d_0)(\sigma_{v,u}) = (u, v)$ 的唯一 $\Lambda^1[2]$-填补，且定义 $v \circ u \coloneqq d_1(\sigma_{v, u})$。
+沿用命题 18.14 充分性证明的记号：单纯集 $X$ 对所有内号角存在唯一填补；对可复合对 $a \xrightarrow{u} b \xrightarrow{v} c$，$\sigma_{v, u} \in X_2$ 为 $(d_2, d_0)(\sigma_{v,u}) = (u, v)$ 的唯一 $\Lambda^1[2]$-填补，且定义 $v \circ u \coloneqq d_1(\sigma_{v, u})$。
 
 任取三条可复合 1-单纯形 $x \xrightarrow{f} y \xrightarrow{g} z \xrightarrow{h} w$。在顶点 $(0, 1, 2, 3) = (x, y, z, w)$ 上构造 $\Lambda^2[3]$-号角（给定 $d_0, d_1, d_3$ 面而缺失 $d_2$ 面）：
 
@@ -8394,7 +8394,7 @@ $$
 由结合律立得 $g = g \circ (f \circ r) = (g \circ f) \circ r = r$，故 $f$ 可逆。因 $f$ 任意，$\mathcal{C}$ 为群胚。
 
 **充分性（$\Leftarrow$）：**
-设 $\mathcal{C}$ 为群胚。由命题 18.12，$N(\mathcal{C})$ 对全部内号角 $\Lambda^k[n]$（$n \ge 2,\; 0 < k < n$）已有唯一填补，现证全部外号角 $\Lambda^0[n]$ 与 $\Lambda^n[n]$（$n \ge 2$）亦存在唯一填补。
+设 $\mathcal{C}$ 为群胚。由命题 18.14，$N(\mathcal{C})$ 对全部内号角 $\Lambda^k[n]$（$n \ge 2,\; 0 < k < n$）已有唯一填补，现证全部外号角 $\Lambda^0[n]$ 与 $\Lambda^n[n]$（$n \ge 2$）亦存在唯一填补。
 
 1. **情形 $n = 2$**：
   对 $\Lambda^0[2] \to N(\mathcal{C})$，给定公共起点的 $d_2 = (f : x \to y)$ 与 $d_1 = (h : x \to z)$。令 $g \coloneqq h \circ f^{-1} : y \to z$，则 $g \circ f = h$，故 $\sigma \coloneqq (f, g) \in N(\mathcal{C})_2$ 给出唯一填补。对 $\Lambda^2[2] \to N(\mathcal{C})$，给定公共终点的 $d_0 = (g : y \to z)$ 与 $d_1 = (h : x \to z)$，令 $f \coloneqq g^{-1} \circ h : x \to y$，则 $\sigma \coloneqq (f, g) \in N(\mathcal{C})_2$ 给出唯一填补。
@@ -8418,7 +8418,7 @@ $$
 
 综上，$N(\mathcal{C})$ 是 Kan 复形当且仅当 $\mathcal{C}$ 是群胚。
 
-**18.5.** 全题严格限定在 Martin-Löf 依值类型论中，仅使用 $\mathrm{refl}$ 与路径归纳规则 $J$（定义 18.19），绝不假定 UIP 或 $K$-公理；每次调用 $J$ 时被消去路径的两个端点均保持为自由变量。
+**18.5.** 全题严格限定在 Martin-Löf 依值类型论中，仅使用 $\mathrm{refl}$ 与路径归纳规则 $J$（定义 18.27），绝不假定 UIP 或 $K$-公理；每次调用 $J$ 时被消去路径的两个端点均保持为自由变量。
 
 **(1)道路逆 $\mathrm{inv}$ 与串联 $\cdot$ 的显式构造：**\nopagebreak
 

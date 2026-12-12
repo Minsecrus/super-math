@@ -151,11 +151,20 @@ $$
 > 1. **把发散形式级数当作解析函数代入求值**：例 1.5(3) 中的 $\widehat{A}(z)=\sum_{n\ge 0} 2^{\binom{n}{2}}\frac{z^n}{n!}$ 相邻项系数之比为 $\frac{2^n}{n+1}\to\infty$，其复平面收敛半径为 $0$。尽管 $\widehat{C}(z)=\log\widehat{A}(z)$ 在 ${\mathbb{Q}}[[z]]$ 中完全合法并精确给出所有 $c_n$，却不能向 $\widehat{A}(z)$ 代入任何非零实数或复数作数值求值。
 > 2. **忽略局部有限性强行作无限和或复合**：若组合类 $\mathcal{A}$ 允许规模为 $0$ 的空对象（$a_0\ge 1$），则无限序列类 $\sum_{k\ge 0} A(z)^k$ 的常数项为 $\sum_{k\ge 0} a_0^k = \infty$，在 $R[[z]]$ 中无定义；即使将代数式写成 $(1-A(z))^{-1}$，当 $a_0=1$ 时 $1-A(z)$ 常数项为 $0$ 而不可逆，当 $a_0=2$ 时虽在环内可逆，其系数却为负值，不再解释原序列计数。
 
+> **注 1.6（Joyal 组合种与函子化计数的统一视角）**：
+普通与指数生成函数中的运算并非巧合，它们在范畴论框架下统一为**组合种**（combinatorial species）。记 $\mathbf{Bij}$ 为有限集及其间双射构成的群胚（参见卷一·第 2 章与第 4 章）；一个组合种即函子 $F:\mathbf{Bij}\to{\mathbf{FinSet}}$，它将每个有限标号集 $U$ 映为 $U$ 上全部 $F$-结构之有限集 $F[U]$，并将双射 $\sigma:U\xrightarrow{\sim}V$ 映为结构重标号（传输）双射 $F[\sigma]:F[U]\xrightarrow{\sim}F[V]$。令 $F[n]\coloneqq F[\{1,\dots,n\}]$，则 $F$ 同时绑定三类生成函数：
+
+1. **指数生成函数**：$F(z)\coloneqq\sum_{n\ge 0}|F[n]|\frac{z^n}{n!}$，统计带标号结构；
+2. **无标号普通生成函数**：$\widetilde{F}(z)\coloneqq\sum_{n\ge 0}|F[n]/S_n|\,z^n$，对 $S_n$ 的重标号作用取商；
+3. **轮换指标级数**：$Z_F(s_1,s_2,\dots)\coloneqq\sum_{n\ge 0}\frac{1}{n!}\sum_{\sigma\in S_n}|\mathrm{Fix}(F[\sigma])|\prod_{j\ge 1}s_j^{c_j(\sigma)}$，满足 $F(z)=Z_F(z,0,0,\dots)$ 与 $\widetilde{F}(z)=Z_F(z,z^2,z^3,\dots)$（衔接第 1.3 节的 P\'olya 理论）。
+
+种层面的自然构造——不相交并 $(F+G)[U]\coloneqq F[U]\sqcup G[U]$、标号积 $(F\cdot G)[U]\coloneqq\bigsqcup_{U=S\sqcup T}F[S]\times G[T]$、部分分拆复合 $(F\circ G)[U]\coloneqq\bigsqcup_{\pi\in\Pi(U)} F[\pi]\times\prod_{B\in\pi} G[B]$（要求 $G[\emptyset]=\emptyset$）与指点求导 $F'[U]\coloneqq F[U\sqcup\{*\}]$——在取基数时精确降维为形式幂级数的 $+,\cdot,\circ,D$。特别地，取 $F=E$（常值集合种，$E[U]=\{U\}$，$E(z)=e^z$）与连通种 $D$，同构 $H\cong E\circ D$ 直接把定理 1.4 的指数公式提升为结构性的自然同构。
+
 ## 1.2 容斥原理、偏序集 Möbius 反演与 Dilworth/Sperner 极值定理
 
 从普通集合上的容斥原理到数论中的 Möbius 反演，其共同代数根源是局部有限偏序集上的关联代数。
 
-> [!NOTE] 定义 1.6（局部有限偏序集与关联代数）
+> [!NOTE] 定义 1.7（局部有限偏序集与关联代数）
 > 设 $(P,\le)$ 为偏序集。若对任意 $x\le y$，闭区间 $[x,y]\coloneqq\{t\in P : x\le t\le y\}$ 均为有限集，则称 $P$ 为**局部有限偏序集**，记全部非空闭区间之集为 $\mathrm{Int}(P)$。固定域 $K$，定义 $P$ 上的**关联代数**（incidence algebra）$I(P,K)$ 为全体函数 $f:\mathrm{Int}(P)\to K$（简记 $f(x,y)\coloneqq f([x,y])$）组成的 $K$-向量空间，配备**卷积乘法**
 >
 > $$
@@ -164,7 +173,7 @@ $$
 
 局部有限性保证上述求和为有限和，直接验证可知卷积满足结合律，且 Kronecker 单位函数 $\delta(x,y)\coloneqq\mathbf{1}_{x=y}$ 为双边单位元。当 $P$ 有限时，任取 $P$ 的一个线性扩张 $p_1,\dots,p_m$（即 $p_i < p_j \Rightarrow i < j$），则映射 $f\mapsto (f(p_i,p_j))_{1\le i,j\le m}$（对 $p_i\not\le p_j$ 置 $0$）给出 $I(P,K)$ 到 $m\times m$ 上三角矩阵子代数的同构。由此可直接得出可逆性判准。
 
-> [!IMPORTANT] 命题 1.7（关联代数的可逆元与 Möbius 函数）
+> [!IMPORTANT] 命题 1.8（关联代数的可逆元与 Möbius 函数）
 > 设 $(P,\le)$ 为局部有限偏序集，$f\in I(P,K)$。则 $f$ 在 $I(P,K)$ 中可逆（左逆、右逆等价且唯一）当且仅当对所有 $x\in P$ 均有 $f(x,x)\neq 0$。特别地，**Zeta 函数** $\zeta(x,y)\equiv 1$（$x\le y$）存在唯一双边逆元，称为 $P$ 的**Möbius 函数** $\mu=\mu_P\coloneqq\zeta^{-1}$，其等价于递归定义
 >
 > $$
@@ -180,7 +189,7 @@ $$
 
 右端仅涉及真子区间 $[t,y]\subsetneq [x,y]$，良定义且满足 $fg=\delta$。同理可按区间基数构造左逆 $h$ 使 $hf=\delta$；结合律推出 $h = h(fg) = (hf)g = g$，故 $g$ 为唯一双边逆元。将 $f=\zeta$ 代入左逆方程 $(\mu\zeta)(x,y)=\delta(x,y)$ 即得 (1.3)。 $\blacksquare$
 
-> [!IMPORTANT] 定理 1.8（偏序集 Möbius 反演定理与乘积法则）
+> [!IMPORTANT] 定理 1.9（偏序集 Möbius 反演定理与乘积法则）
 > 1. **Möbius 反演公式**：设局部有限偏序集 $P$ 中每个主序理想 $\{y\in P : y\le x\}$ 均为有限集，$f,g:P\to K$ 为任意函数。则
 >
 > $$
@@ -213,7 +222,7 @@ $$
 
 乘积法则可直接导出离散数学中最常用的三个 Möbius 函数：
 
-#### 例 1.9（布尔格容斥、车多项式禁位与经典数论 Möbius 反演）
+#### 例 1.10（布尔格容斥、车多项式禁位与经典数论 Möbius 反演）
 
 1. **布尔子集格 $B_n$ 与容斥原理**：$B_n \cong C_2^n$ 为 $n$ 份两元链 $C_2=\{0<1\}$ 的直积。在 $C_2$ 上显然 $\mu(0,0)=\mu(1,1)=1$、$\mu(0,1)=-1$。由乘积法则，对任意 $S\subseteq T\subseteq [n]$ 有 $\mu_{B_n}(S,T) = (-1)^{|T\setminus S|}$。对有限集 $U$ 及性质族 $A_1,\dots,A_n\subseteq U$，令 $f(S)$ 表示*恰好*满足 $S$ 中性质的对象数，$g(S)=\sum_{T\supseteq S} f(T) = \bigl|\bigcap_{i\in S} A_i\bigr|$ 表示*至少*满足 $S$ 中性质的对象数。由对偶反演公式即得**容斥原理**：
 
@@ -226,7 +235,7 @@ $$
 
 在偏序集理论中，另一类核心极值问题关心链（全序子集）与**反链**（antichain，任意两元素不可比的子集）之间的对偶界限。
 
-> [!IMPORTANT] 定理 1.10（LYM 不等式与 Sperner 定理）
+> [!IMPORTANT] 定理 1.11（LYM 不等式与 Sperner 定理）
 > 设 $\mathcal{F}\subseteq 2^{[n]}$ 是布尔子集格 $B_n$ 中的一个反链（即 $\mathcal{F}$ 中无两集合满足真包含 $A\subsetneq B$）。记 $f_k \coloneqq |\{A\in\mathcal{F} : |A|=k\}|$。则成立 **LYM（Lubell–Yamamoto–Meshalkin）不等式**
 >
 > $$
@@ -253,7 +262,7 @@ $$
 
 布尔格的最大反链大小恰等于将 $B_n$ 分解为对称链所需的最小链数。对一般有限偏序集，这一极小极大对偶普遍成立。
 
-> [!IMPORTANT] 定理 1.11（Dilworth 链覆盖定理）
+> [!IMPORTANT] 定理 1.12（Dilworth 链覆盖定理）
 > 在任意有限偏序集 $(P,\le)$ 中，将 $P$ 划分为若干条不相交链所需的最小链数，等于 $P$ 中最大反链的基数（即 $P$ 的宽度 $w(P)$）。
 
 **证明.** 显然每条链至多包含任意反链中的一个元素，故任意链覆盖的链数必 $\ge w(P)$。下对 $|P|$ 作归纳证明存在规模为 $w(P)$ 的链覆盖（当 $|P|=0$ 时平凡成立）。
@@ -263,25 +272,65 @@ $$
 - **情形一（存在“中间”最大反链）**：存在大小为 $w$ 的反链 $A\subseteq P$，既不全由 $P$ 的极大元构成，也不全由 $P$ 的极小元构成。定义上集 $U(A)\coloneqq\{x\in P : \exists a\in A,\ a\le x\}$ 与下集 $L(A)\coloneqq\{x\in P : \exists a\in A,\ x\le a\}$。因 $A$ 是最大反链，$P$ 中每个元素必与 $A$ 中至少一个元素可比，故 $P=U(A)\cup L(A)$ 且 $U(A)\cap L(A)=A$。因为 $A$ 既不含全部极小元之外无下方元素、也不含全部极大元之外无上方元素（即存在 $x\in P\setminus A$ 在 $A$ 之上与 $y\in P\setminus A$ 在 $A$ 之下），故 $U(A)$ 与 $L(A)$ 均为 $P$ 的真子集且宽度皆为 $w$。由归纳假设，$U(A)$ 与 $L(A)$ 各自可划分为 $w$ 条不相交链；由于 $A$ 恰为 $U(A)$ 的极小元集与 $L(A)$ 的极大元集，每个 $a\in A$ 恰是 $U(A)$ 中某条链的起点与 $L(A)$ 中某条链的终点。在每个 $a\in A$ 处将这两条链首尾粘接，即得 $P$ 的 $w$ 条不相交链覆盖。
 - **情形二（所有最大反链皆位于顶层或底层）**：若 $P$ 中所有大小为 $w$ 的反链都完全由极大元构成或完全由极小元构成，任取一个极小元 $b$ 并向上延伸至某个极大元 $a\ge b$，构成链 $C_0=\{b,a\}$（若 $a=b$ 则为单点链 $\{a\}$）。此时 $P\setminus C_0$ 中不存在任何大小为 $w$ 的反链：因为任意大小为 $w$ 的反链若全由 $P$ 的极大元构成，则必包含 $a$（否则添入 $a$ 可得大小为 $w+1$ 的反链，矛盾）；若全由 $P$ 的极小元构成，则必包含 $b$。因此 $w(P\setminus C_0)\le w-1$。由归纳假设将 $P\setminus C_0$ 覆盖为至多 $w-1$ 条链，再并入 $C_0$ 即得 $P$ 的 $w$-链覆盖。 $\blacksquare$
 
-> **注 1.12（Dilworth 定理的算法化归约）**：
+> **注 1.13（Dilworth 定理的算法化归约）**：
 构造证明之外，Dilworth 定理还可通过二分图匹配在多项式时间内显式求解：把 $P$ 复制为左右两部分 $P^-, P^+$，对所有严格可比对 $x<y$ 连边 $(x^-, y^+)$。大小为 $m$ 的匹配将 $P$ 接成 $n-m$ 条不相交路径（即链，因严格偏序无环），故最小链覆盖数等于 $n-\nu$（$\nu$ 为最大匹配数）。由第 7 章的 König 定理，最小点覆盖大小亦为 $\nu$；左右副本均未被该点覆盖选中的元素至少有 $n-\nu$ 个且两两不可比，直接读出最大反链。
+
+除了偏序集上的 Möbius 反演，容斥思想在枚举组合中的另一大推广是**符号反转对合**（sign-reversing involution）：通过把带正负号的交错和中的“坏对象”两两配对抵消，仅留下纯粹无交叠的“好对象”。其在格路径计数与行列式恒等式中的经典结晶如下。
+
+> [!IMPORTANT] 定理 1.14（Lindström–Gessel–Viennot（LGV）不相交格路径引理）
+> 设 $G=(V,E)$ 为有限有向无环图（DAG），边权 $w:E\to R$ 取值于交换环 $R$。定义一条有向路径 $P$ 的权为 $w(P)\coloneqq\prod_{e\in P}w(e)$。给定 $k$ 个起点 $A=(a_1,\dots,a_k)$ 与 $k$ 个终点 $B=(b_1,\dots,b_k)$，构造 $k\times k$ 路径权矩阵 $M=(m_{ij})_{1\le i,j\le k}$，其中
+>
+> $$
+> m_{ij} \coloneqq \sum_{P:\,a_i\to b_j} w(P).
+> $$
+>
+> 对任意置换 $\pi\in S_k$，记 $\mathcal{N}(A,B_\pi)$ 为全体由 $k$ 条顶点两两不相交的有向路径 $P_i:a_i\to b_{\pi(i)}$（$1\le i\le k$）组成的 $k$-元组 $\mathbf{P}=(P_1,\dots,P_k)$ 之集，其权为 $w(\mathbf{P})\coloneqq\prod_{i=1}^k w(P_i)$。则
+>
+> $$
+> \det M = \sum_{\pi\in S_k} \operatorname{sgn}(\pi)
+>            \sum_{\mathbf{P}\in\mathcal{N}(A,B_\pi)} w(\mathbf{P}). \tag{1.5}
+> $$
+>
+> 特别地，若 $(A,B)$ 满足平面无交错条件（即仅当 $\pi=\mathrm{id}$ 时 $\mathcal{N}(A,B_\pi)$ 非空），则 $\det M = \sum_{\mathbf{P}\in\mathcal{N}(A,B_{\mathrm{id}})} w(\mathbf{P})$ 精确给出不相交路径族的带权计数。
+
+**证明.** 按 Leibniz 行列式展开式将 $\det M$ 写成全部路径元组（允许相交）的带符号和：
+
+$$
+\det M = \sum_{(\pi,\mathbf{P})\in\mathcal{P}} \operatorname{sgn}(\pi)\,w(\mathbf{P}),
+$$
+
+其中 $\mathcal{P}$ 由全部满足 $P_i:a_i\to b_{\pi(i)}$（$1\le i\le k$）的对 $(\pi,\mathbf{P})$ 构成。将 $\mathcal{P}$ 分为无交子集 $\mathcal{N}\coloneqq\bigsqcup_{\pi\in S_k}\{\pi\}\times\mathcal{N}(A,B_\pi)$ 与有交子集 $\mathcal{I}\coloneqq\mathcal{P}\setminus\mathcal{N}$。固定顶点集 $V$ 上的任意一个全序 $\prec$，在 $\mathcal{I}$ 上构造映射 $\Phi:\mathcal{I}\to\mathcal{I}$ 如下：
+
+对任意 $(\pi,\mathbf{P})\in\mathcal{I}$，由于至少存在两条路径共享顶点，集合 $S(\mathbf{P})\coloneqq\{v\in V : |\{i\in[k] : v\in P_i\}|\ge 2\}$ 非空。取 $S(\mathbf{P})$ 中关于 $\prec$ 的最小顶点 $v^*$，再在包含 $v^*$ 的路径指标集中取最小的两个指标 $i < j$。因 $G$ 无环，$v^*$ 在 $P_i$ 与 $P_j$ 中均恰出现一次。将 $P_i$ 拆分为 $a_i\to v^*$ 的前缀 $P_i^-$ 与 $v^*\to b_{\pi(i)}$ 的后缀 $P_i^+$，同样将 $P_j$ 拆分为 $P_j^-$ 与 $P_j^+$，互换两者的后缀并令
+
+$$
+P_i' \coloneqq P_i^- \circ P_j^+,\qquad
+  P_j' \coloneqq P_j^- \circ P_i^+,\qquad
+  \pi' \coloneqq \pi\circ (i\,j),
+$$
+
+其余路径保持不变，定义 $\Phi(\pi,\mathbf{P})\coloneqq(\pi',\mathbf{P}')$。
+
+直接检验 $\Phi$ 的三项性质：(1) **权不变性**：$\mathbf{P}'$ 与 $\mathbf{P}$ 的边多重集完全相同，故 $w(\mathbf{P}')=w(\mathbf{P})$；(2) **符号反转性**：$\pi'$ 与 $\pi$ 差一个对换，故 $\operatorname{sgn}(\pi')=-\operatorname{sgn}(\pi)$；(3) **无不动点对合性**：后缀互换不改变任何顶点在路径元组中的总出现次数（特别地，$v^*$ 仍属 $P_i', P_j'$ 且不含其他变更），因此 $S(\mathbf{P}')=S(\mathbf{P})$，最小交点仍为 $v^*$，包含 $v^*$ 的最小两指标仍为 $i<j$，故再施一次 $\Phi$ 恰好复原 $(\pi,\mathbf{P})$。由此 $\mathcal{I}$ 上所有项两两配对精确相消，仅余 $\mathcal{N}$ 给出 (1.5)。 $\blacksquare$
+
+作为直接推论，在二维整数格 ${\mathbb{Z}}^2$（允许向右 $(1,0)$ 与向上 $(0,1)$ 步）上，令起点 $a_i=(-i,0)$、终点 $b_j=(0,j)$（$0\le i,j<k$），则 $m_{ij}=\binom{i+j}{i}$，且平面拓扑保证仅恒等置换 $\pi=\mathrm{id}$ 存在唯一的不相交路径族，立即导出二项式 Hankel 行列式 $\det\bigl(\binom{i+j}{i}\bigr)_{0\le i,j<k}=1$；类似地，在半平面 $y\le x$ 上取 $a_i=(-i,-i)$、$b_j=(j,j)$ 即得 Catalan 数 Hankel 行列式 $\det(C_{i+j})_{0\le i,j<k}=1$，配合网格边权更可导出半标准 Young 表计数的 Jacobi–Trudi 行列式公式。
 
 ## 1.3 群作用、Burnside 引理与 P\'olya 计数定理
 
 当组合构型在某种对称群（如旋转、反射、顶点置换）下被视为等价时，直接计数会因不同构型的对称程度各异而无法简单除以群阶。设有限群 $G$ 左作用于有限集 $X$（参见卷三·第 2 章），记点 $x\in X$ 的轨道为 $Gx \coloneqq \{gx : g\in G\}$，**稳定子**（stabilizer）为 $G_x \coloneqq \{g\in G : gx=x\}$，群元 $g\in G$ 的不动点集为 $\mathrm{Fix}(g) \coloneqq \{x\in X : gx=x\}$，全体左作用轨道之集 $G\backslash X$ 按组合惯例仍记作 $X/G$。
 
-> [!IMPORTANT] 定理 1.13（Cauchy–Frobenius / Burnside 轨道计数引理）
+> [!IMPORTANT] 定理 1.15（Cauchy–Frobenius / Burnside 轨道计数引理）
 > 设有限群 $G$ 左作用于有限集 $X$，则轨道总数等于各群元不动点数的算术平均（无权情形亦见卷三·第 2 章引理 2.3）：
 >
 > $$
-> |X/G| = \frac{1}{|G|} \sum_{g\in G} |\mathrm{Fix}(g)|. \tag{1.5}
+> |X/G| = \frac{1}{|G|} \sum_{g\in G} |\mathrm{Fix}(g)|. \tag{1.6}
 > $$
 >
 > 更一般地，若权函数 $w:X\to R$（取值于含 ${\mathbb{Q}}$ 的交换环 $R$）在每条轨道上取常值（即 $w(gx)=w(x)$），记轨道 $\mathcal{O}\in X/G$ 的公共权为 $w(\mathcal{O})$，则带权轨道和满足
 >
 > $$
 > \sum_{\mathcal{O}\in X/G} w(\mathcal{O})
->   = \frac{1}{|G|} \sum_{g\in G} \sum_{x\in\mathrm{Fix}(g)} w(x). \tag{1.6}
+>   = \frac{1}{|G|} \sum_{g\in G} \sum_{x\in\mathrm{Fix}(g)} w(x). \tag{1.7}
 > $$
 
 **证明.** 对集合 $S \coloneqq \{(g,x)\in G\times X : gx=x\}$ 按权 $w(x)$ 作双计数。先固定 $g\in G$ 求和得 $\sum_{g\in G}\sum_{x\in\mathrm{Fix}(g)} w(x)$。再先固定 $x\in X$ 求和，注意到映射 $g\mapsto gx$ 的每根纤维都是左**陪集**（coset）$g G_x$，由轨道-稳定子定理（卷三·第 2 章）有 $|G_x| = |G|/|Gx|$。于是
@@ -295,11 +344,11 @@ $$
 \end{aligned}
 $$
 
-两端除以 $|G|$ 即得 (1.6)；取 $w\equiv 1$ 即退化为 (1.5)。 $\blacksquare$
+两端除以 $|G|$ 即得 (1.7)；取 $w\equiv 1$ 即退化为 (1.6)。 $\blacksquare$
 
 在实际计数中，有限集 $X$ 往往是某个标号位置集 $D$（$|D|=n$）到颜色集 $C$（$|C|=q$）的全部着色映射集合 $C^D$，而群 $G\le S_D$ 通过置换定义域作用于着色：$(g\cdot f)(d) \coloneqq f(g^{-1}d)$。此时不动着色易于用置换的轮换结构完全刻画。
 
-> [!NOTE] 定义 1.14（轮换指标多项式）
+> [!NOTE] 定义 1.16（轮换指标多项式）
 > 设有限群 $G$ 作用于 $n$ 元集 $D$。对每个 $g\in G$，将其诱导的 $D$ 上置换分解为不相交轮换，记长为 $j$ 的轮换个数为 $c_j(g)$（满足 $\sum_{j=1}^n j\,c_j(g)=n$）。定义 $G$ 在 $D$ 上的**轮换指标多项式**（cycle index polynomial）为 ${\mathbb{Q}}[s_1,\dots,s_n]$ 中的多项式
 >
 > $$
@@ -307,12 +356,12 @@ $$
 >   \coloneqq \frac{1}{|G|} \sum_{g\in G} \prod_{j=1}^{n} s_j^{c_j(g)}.
 > $$
 
-> [!IMPORTANT] 定理 1.15（P\'olya 计数定理）
+> [!IMPORTANT] 定理 1.17（P\'olya 计数定理）
 > 设有限群 $G$ 作用于 $n$ 元位置集 $D$，颜色集 $C$ 上赋予形式权 $w:C\to R$（如给第 $i$ 种颜色赋独立变量 $x_i$），定义着色 $f\in C^D$ 的总权为 $W(f)\coloneqq\prod_{d\in D} w(f(d))$。记 $p_j \coloneqq \sum_{c\in C} w(c)^j$ 为颜色权的 $j$ 次幂和。则 $G$-等价着色轨道的带权生成函数等于将 $s_j\mapsto p_j$ 代入轮换指标多项式：
 >
 > $$
 > \sum_{\mathcal{O}\in C^D / G} W(\mathcal{O})
->   = Z_G\!\left(\sum_{c\in C} w(c),\ \sum_{c\in C} w(c)^2,\ \dots,\ \sum_{c\in C} w(c)^n\right). \tag{1.7}
+>   = Z_G\!\left(\sum_{c\in C} w(c),\ \sum_{c\in C} w(c)^2,\ \dots,\ \sum_{c\in C} w(c)^n\right). \tag{1.8}
 > $$
 >
 > 特别取 $w\equiv 1$（所有颜色等权），得 $q$ 色等价着色总数为 $Z_G(q, q, \dots, q)$。
@@ -326,7 +375,7 @@ $$
   = \prod_{j=1}^{n} p_j^{c_j(g)}.
 $$
 
-代入带权 Burnside 公式 (1.6) 即得 (1.7)。 $\blacksquare$
+代入带权 Burnside 公式 (1.7) 即得 (1.8)。 $\blacksquare$
 
 从结构视角看，P\'olya 定理可用下面的交换图概括：先按群元把 $C^D$ 投影至不动点子集再按轮换展开，与先取群作用商集 $C^D/G$ 再对轨道求和完全一致：
 
@@ -342,7 +391,7 @@ flowchart LR
     n1_0 -->|"\frac1|G|\sum_gFix(g)"| n1_1
 ```
 
-#### 例 1.16（颈链、手链与正方体着色的精确计数）
+#### 例 1.18（颈链、手链与正方体着色的精确计数）
 
 1. **循环群 $C_n$（颈链）与**二面体群** $D_n$（手链）**：在 $C_n$ 中，旋转 $k$ 格把 $n$ 个顶点分为 $\gcd(k,n)$ 个长为 $n/\gcd(k,n)$ 的轮换；按阶 $d\mid n$ 分组（恰有 $\varphi(d)$ 个阶为 $d$ 的旋转），立得
 
@@ -368,6 +417,38 @@ Z_{\mathrm{cube}}(s_1,\dots,s_6)
 $$
 
   代入 $s_j=2$ 得 $2$-色方案数 $240/24=10$；代入 $s_j=3$ 得 $3$-色方案数 $1368/24=57$。
+
+在对称群 $S_n$ 与对称函数的表示论接口上，除了轮换指标多项式外，最具结构深度的双射计数工具是连接排列、非负整数矩阵与 Young 表（参见卷三·第 3 章）的 Robinson–Schensted–Knuth 对应。
+
+> [!NOTE] 定义 1.19（Young 图、标准与半标准 Young 表及行插入）
+> 设 $\lambda=(\lambda_1\ge\lambda_2\ge\dots\ge\lambda_\ell>0)$ 为 $n$ 的一个整数分拆（记作 $\lambda\vdash n$），其 **Young 图**（Young diagram）由左对齐的 $\ell$ 行方格构成，第 $r$ 行含 $\lambda_r$ 格。
+>
+> 1. 在 $\lambda$ 的方格中填入正整数，若每行从左到右*弱递增*、每列从上到下*严格递增*，称为形为 $\lambda$ 的**半标准 Young 表**（semistandard Young tableau，SSYT）；若恰好将 $1,2,\dots,n$ 各填一次（从而行、列皆严格递增），则称为**标准 Young 表**（standard Young tableau，SYT），记全体形为 $\lambda$ 的标准 Young 表集合为 $\mathrm{SYT}(\lambda)$，$f^\lambda\coloneqq|\mathrm{SYT}(\lambda)|$。
+> 2. **Schensted 行插入**（row insertion）$P\leftarrow x$：向半标准 Young 表 $P$ 插入正整数 $x$ 时，在第 $1$ 行寻找最左端严格大于 $x$ 的元素 $y$；若存在，则用 $x$ 替换 $y$（称为**挤出** $y$），并递归将 $y$ 插入第 $2$ 行；若不存在（即 $x$ 不小于该行所有元素），则将 $x$ 追加到第 $1$ 行末尾并终止，新表比原表恰多出一个外角方格。
+
+> [!IMPORTANT] 定理 1.20（Robinson–Schensted–Knuth（RSK）对应与 Cauchy 恒等式）
+> 1. **排列的 RS 双射**：对任意置换 $\pi=(\pi_1,\dots,\pi_n)\in S_n$，从空表 $P_0=Q_0=\emptyset$ 出发，第 $t$ 步令 $P_t\coloneqq P_{t-1}\leftarrow\pi_t$，并在 $Q_{t-1}$ 的同一新增外角位置填入 $t$ 得 $Q_t$（分别称为**插入表**与**记录表**）。映射 $\pi\mapsto(P_n,Q_n)$ 给出双射
+>
+> $$
+> \mathrm{RS}:\, S_n \xrightarrow{\;\sim\;} \bigsqcup_{\lambda\vdash n} \mathrm{SYT}(\lambda)\times\mathrm{SYT}(\lambda), \tag{1.9}
+> $$
+>
+>   立即推出维数平方和恒等式 $\sum_{\lambda\vdash n}(f^\lambda)^2 = n!$（与卷三·第 3 章中 $S_n$ 群代数 ${\mathbb{C}}[S_n]\cong\bigoplus_{\lambda\vdash n}\operatorname{End}(S^\lambda)$ 的 Artin–Wedderburn 分解精确对应）。此外，若 $\mathrm{RS}(\pi)=(P,Q)$，则 $\mathrm{RS}(\pi^{-1})=(Q,P)$，且形状 $\lambda$ 的第一行长度 $\lambda_1$ 恰等于 $\pi$ 的最长递增子序列长度，第一列高度 $\ell(\lambda)$ 恰等于 $\pi$ 的最长递减子序列长度。
+> 2. **矩阵 RSK 与 Schur 函数 Cauchy 恒等式**：将有限支撑非负整数矩阵 $A=(a_{ij})_{1\le i\le m,\,1\le j\le n}\in{\mathbb{N}}^{m\times n}$ 编码为按第一行升序（第一行相同时第二行升序）排列的双行字，其中数对 $(i,j)$ 重复出现 $a_{ij}$ 次；依次将底行字母行插入 $P$ 并在对应新增格的 $Q$ 中填入顶行字母，便得到 ${\mathbb{N}}^{m\times n}$ 到同形半标准 Young 表对 $(P,Q)$（$P$ 填自 $[n]$，$Q$ 填自 $[m]$）的双射。定义 **Schur 多项式** $s_\lambda(x_1,\dots,x_m)\coloneqq\sum_{T\in\mathrm{SSYT}_m(\lambda)}\prod_{i=1}^m x_i^{\#\{i\in T\}}$，比较双射两侧的多元生成函数立得 **Cauchy 恒等式**：
+>
+> $$
+> \prod_{i=1}^{m}\prod_{j=1}^{n}\frac{1}{1 - x_i y_j}
+>     = \sum_{\lambda} s_\lambda(x_1,\dots,x_m)\,s_\lambda(y_1,\dots,y_n). \tag{1.10}
+> $$
+
+**证明.** (1) **良定义与可逆性**：每次行插入均保持每行弱递增（对排列因元素互异故严格递增）；若第 $r$ 行第 $c$ 格的元素 $y$ 被 $x<y$ 挤出，因原表第 $r+1$ 行第 $c$ 格（若存在）必严格大于 $y$，故 $y$ 在第 $r+1$ 行的落位必在第 $c$ 列或更左侧，这保证了第 $r+1$ 行与第 $r$ 行之间的列严格递增性不被破坏。逆映射由**逆向挤出**唯一确定：在 $Q_n$ 中定位最大标号 $n$ 所在的唯一外角格 $(r,c)$，取出 $P_n$ 中该格元素 $z$；若 $r>1$，在第 $r-1$ 行中寻找最右端严格小于 $z$ 的元素 $w$（由于列严格递增，$P_n(r-1,c)<z$ 必存在）并用 $z$ 替换 $w$，逐行向上挤出直至从第 $1$ 行弹出 $\pi_n$，得到 $(P_{n-1},Q_{n-1})$。该过程与正向行插入逐行互逆，故 $\mathrm{RS}$ 为双射。
+
+**最长递增子序列刻画**：用归纳法验证第 $t$ 步时 $P_t$ 第 $1$ 行第 $k$ 格的数值，恰等于前缀 $(\pi_1,\dots,\pi_t)$ 中全部长为 $k$ 的递增子序列之最小末项。事实上，插入新数 $\pi_t$ 时，它能接在长为 $k-1$ 的递增子序列之后当且仅当 $\pi_t$ 严格大于第 $1$ 行第 $k-1$ 格；若它又小于第 $1$ 行第 $k$ 格，便将其替换为更小的长为 $k$ 递增子序列末项；若大于整行，则末尾新增一格使最长递增子序列长度加 $1$。由此 $\lambda_1$ 必等于 $\pi$ 的最长递增子序列长度。由 $\lambda_1\cdot\ell(\lambda)\ge n$ 立即推得 Erd\H{o}s–Szekeres 定理：任意长为 $ab+1$ 的互异实数列必含长 $a+1$ 的递增子序列或长 $b+1$ 的递减子序列。
+
+(2) 当双行字中同一顶行标号 $i$ 连续出现时，对应的底行标号按弱递增次序依次行插入，每次挤出路径严格向右移动，故记录表 $Q$ 中填入相同数字 $i$ 的方格形成水平条（每列至多一格），从而 $Q$ 为合法半标准 Young 表；逆向挤出时只需总是选取 $Q$ 中最大标号所占方格的最右端者，即可唯一还原整个矩阵 $A$。最后对矩阵 $A$ 赋权 $\prod_{i,j}(x_i y_j)^{a_{ij}}$，左端按项求和为 $\prod_{i,j}\sum_{a_{ij}\ge 0}(x_i y_j)^{a_{ij}}=\prod_{i,j}(1-x_i y_j)^{-1}$，右端按同形 SSYT 对 $(P,Q)$ 分组求和即得 (1.10)。 $\blacksquare$
+
+> **注 1.21（LGV 引理与 Schur 多项式的交汇）**：
+将定理 1.14 的 LGV 引理应用于带水平边权 $x_1,\dots,x_m$ 的网格图，每个半标准 Young 表 $T\in\mathrm{SSYT}_m(\lambda)$ 均唯一对应一族从起点 $a_i=(1-i,1)$ 到终点 $b_i=(\lambda_i+1-i,m)$ 的不相交格路径，从而立得 Schur 多项式的 **Jacobi–Trudi 行列式恒等式** $s_\lambda(x)=\det\bigl(h_{\lambda_i-i+j}(x)\bigr)_{1\le i,j\le \ell}$（其中 $h_k$ 为完全齐次对称多项式）。这把生成函数、不相交格路径、RSK 双射与卷三·第 3 章对称群不可约表示紧密焊为一体。
 
 ## 1.4 算法镜像：Rust 形式幂级数 Newton 求逆与 P\'olya 颈链计数
 

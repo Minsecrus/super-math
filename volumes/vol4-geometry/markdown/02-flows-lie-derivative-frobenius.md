@@ -416,9 +416,15 @@ $$
 
 故第三项消失，剩余两项均可提出右因子 $\omega^\beta$，即 $\mathrm{d}\omega^\alpha=\sum_\beta\theta^\alpha_\beta\wedge\omega^\beta$。余维数 $1$ 情形见习题 2.3。 $\blacksquare$
 
+> **注 2.14（整体叶状结构、Reeb 叶状结构与稳定性定理）**：
+Frobenius 定理保证了完全可积分布的*局部*平坦图卡，但各片极大连通积分子流形（叶）的*整体*拓扑行为可以相当复杂：一片叶通常仅为浸入而非嵌入子流形（例如二维环面 $T^2={\mathbb{R}}^2/{\mathbb{Z}}^2$ 上无理斜率常向量场 $\partial_x+\alpha\partial_y$ 的每片叶均在 $T^2$ 中稠密）。对余维数 $1$ 的叶状结构，两类核心整体现象尤为重要：
+
+1. **Reeb 叶状结构**（Reeb foliation）：在实心环面 $D^2\times S^1$（坐标 $(r,\varphi,\theta)$，$r\le 1$）内部，取一族向边界环面 $T^2=\partial(D^2\times S^1)$ 渐近贴靠的平面叶（例如 $r<1$ 上函数 $\theta - e^{1/(1-r^2)}$ 的水平集），并把边界 $T^2$ 自身作为唯一紧叶；将两份这样的实心环面沿边界交换经纬粘合，便在闭单连通三维球面 $S^3=(D^2\times S^1)\cup_{T^2}(S^1\times D^2)$ 上构造出光滑余维数 $1$ 叶状结构。此例说明单连通闭流形上也可存在含非紧叶的非平凡叶状结构，且所有非紧叶均螺旋累积于紧叶 $T^2$ 上。
+2. **Reeb 稳定性定理**（Reeb stability）：沿叶 $L$ 中的闭环追踪邻近叶的横截返回映射芽，可定义 $L$ 的**叶和乐群**（leaf holonomy group，为 $\pi_1(L)$ 的商群在横截微分同胚芽群中的像）。**Reeb 局部稳定性定理**断言：若紧叶 $L$ 具有有限和乐群（特别当 $\pi_1(L)$ 有限时），则 $L$ 在 $M$ 中存在饱和管状邻域，其中每片邻近叶均紧致且为 $L$ 的有限覆叠。**Reeb 整体稳定性定理**进一步表明：在闭连通流形 $M$ 的余维数 $1$ 叶状结构中，只要存在一片紧叶 $L$ 满足 $\pi_1(L)$ 有限，则 $M$ 的全部叶均紧致、具有有限基本群且共享同一紧致万有覆叠——当叶状结构横截可定向时，所有叶皆微分同胚于 $L$ 且 $M$ 纤维化为底 $S^1$、纤维 $L$ 的纤维丛；一般情形下（取横截定向二重覆叠可知）除至多两片为一般叶的 ${\mathbb{Z}}/2$-商的例外叶外，其余各叶均彼此微分同胚。特别地，$S^3$ 的任意余维数 $1$ 叶状结构都不可能含有 $S^2$ 叶（因 $\pi_1(S^2)=0$ 而 $S^3$ 既不以 $S^2$ 纤维化于 $S^1$，亦不等于 ${\mathbb{RP}}^3\#{\mathbb{RP}}^3$），Reeb 叶状结构的紧叶必为 $T^2$ 且携带非平凡单侧和乐。
+
 当 Frobenius 条件失效时，分布呈现出不同的几何结构——非完整几何与接触几何。
 
-#### 例 2.14（接触分布、海森堡群与非完整运动）
+#### 例 2.15（接触分布、海森堡群与非完整运动）
 
 在 ${\mathbb{R}}^3$（坐标 $(x,y,z)$）上考虑 1-形式 $\alpha = \mathrm{d} z - x\,\mathrm{d} y$（与之等价地亦可取 $\mathrm{d} z - y\,\mathrm{d} x$）。二维平面分布 $\mathcal{D}=\ker\alpha$ 处处由光滑基
 
@@ -446,6 +452,45 @@ $$
 
 由定理 2.12 与定理 2.13，$\mathcal{D}$ 在 ${\mathbb{R}}^3$ 上不存在任何局部二维积分子流形。进一步地，若在 ${\mathbb{R}}^3$ 上赋予三维**海森堡群**（Heisenberg group）乘法 $(x_1,y_1,z_1)\cdot(x_2,y_2,z_2)=(x_1+x_2, y_1+y_2, z_1+z_2+x_1 y_2)$，则 $X,Y$ 及 $[X,Y]=\partial_z$ 恰为左不变向量场。即便质点只能沿容许平面 $\mathcal{D}$ 移动，绕一个边长 $\varepsilon$ 的闭合方形控制循环 $\Phi_Y^{-\varepsilon}\circ\Phi_X^{-\varepsilon}\circ\Phi_Y^{\varepsilon}\circ\Phi_X^{\varepsilon}(0)$ 后，$(x,y)$ 回到原点，却在“禁行方向” $z$ 上产生精确净位移 $\Delta z = \varepsilon^2$。这正是汽车平行泊车等非完整系统能够横向移位的微分几何机制。
 
+例 2.15 表明：当分布强烈违背 Frobenius 对合性时，禁止运动的方向恰恰可以通过容许方向的 Lie 括号生成，从而将“不可积障碍”转化为“全局可控性”。将这一现象系统度量化的理论，正是次黎曼几何与 Chow–Rashevskii 连通性定理。
+
+> [!NOTE] 定义 2.16（括号生成条件与次黎曼（Carnot–Carathéodory）几何）
+> 设 $M$ 为 $n$ 维连通光滑流形，$\mathcal{D}\subseteq TM$ 为 $k$ 维光滑分布（称为**水平分布**，horizontal distribution）。按归纳法定义向量场模滤链：
+>
+> $$
+> \mathcal{D}^{(1)} \coloneqq \Gamma(\mathcal{D}), \qquad
+>   \mathcal{D}^{(j+1)} \coloneqq \mathcal{D}^{(j)} + \bigl[\mathcal{D}^{(1)},\, \mathcal{D}^{(j)}\bigr]
+>   \quad (j\ge 1).
+> $$
+>
+>
+> 1. 若对每点 $p\in M$ 均存在正整数 $r(p)$ 使得 $\mathcal{D}^{(r(p))}_p = T_p M$，则称 $\mathcal{D}$ 满足**括号生成条件**（bracket-generating condition，亦称 **Hörmander 条件**），最小此类 $r(p)$ 称为分布在该点的**阶**（step）。
+> 2. 若在分布 $\mathcal{D}$ 上额外配备光滑逐点正定内积 $g_{\mathcal{D}}$，称三元组 $(M,\mathcal{D},g_{\mathcal{D}})$ 为**次黎曼流形**（sub-Riemannian manifold）。称分段光滑曲线 $\gamma:[a,b]\to M$ 为**水平曲线**（horizontal curve），若 $\dot\gamma(t)\in\mathcal{D}_{\gamma(t)}$ 几乎处处成立。定义**Carnot–Carathéodory 距离**为
+>
+> $$
+> d_{\mathrm{CC}}(p, q)
+>     \coloneqq \inf\left\{\int_a^b \bigl|\dot\gamma(t)\bigr|_{g_{\mathcal{D}}}\,\mathrm{d} t
+>     : \gamma \text{ 为连接 } p, q \text{ 的水平曲线}\right\}
+> $$
+>
+>   （无水平曲线连接时约定为 $+\infty$）。
+
+> [!IMPORTANT] 定理 2.17（Chow–Rashevskii 连通性定理）
+> 设 $M$ 为连通光滑流形，光滑分布 $\mathcal{D}\subseteq TM$ 处处满足 Hörmander 括号生成条件。则：
+>
+> 1. $M$ 中任意两点 $p, q$ 均可由一条分段光滑水平曲线（由 $\mathcal{D}$ 的有限个局部截面之积分曲线段拼接而成）相连接；
+> 2. 对 $\mathcal{D}$ 上任意次黎曼度量 $g_{\mathcal{D}}$，Carnot–Carathéodory 距离 $d_{\mathrm{CC}}$ 处处有限，且其诱导的度量拓扑与 $M$ 原有的流形拓扑一致。
+
+**证明.** (1) 记 $\mathcal{O}_p$ 为从 $p$ 出发经有限步局部截面流复合 $\Phi_{t_m}^{X_m}\circ\cdots\circ\Phi_{t_1}^{X_1}(p)$（$X_i\in\Gamma_{\mathrm{loc}}(\mathcal{D})$）所能到达的点集（水平可达轨道）。显然 $q\in\mathcal{O}_p$ 是 $M$ 上的等价关系；因 $M$ 连通，只需证明对每点 $p\in M$，$\mathcal{O}_p$ 均包含 $p$ 的某个开邻域（从而每个等价类既开又闭，必等于全流形 $M$）。
+
+取 $p$ 的开邻域 $U$ 使 $\mathcal{D}|_U=\operatorname{span}\{X_1,\dots,X_k\}$。我们归纳构造维数严格递增的嵌入子流形 $N_d\subset \mathcal{O}_p\cap U$（$0\le d\le n$），每个 $N_d$ 均由映射 $\Psi_d(t_1,\dots,t_d)=\Phi_{t_d}^{Y_d}\circ\cdots\circ\Phi_{t_1}^{Y_1}(p)$（$Y_j\in\Gamma(U,\mathcal{D})$）在某开立方体 $W_d\subset{\mathbb{R}}^d$ 上的像给出。初始取 $N_0=\{p\}$。假设已构得 $d<n$ 维嵌入子流形 $N_d=\Psi_d(W_d)$，断言存在点 $q=\Psi_d(t^*)\in N_d$ 与向量场 $Y_{d+1}\in\Gamma(U,\mathcal{D})$ 满足 $Y_{d+1}(q)\notin T_q N_d$：否则全部基向量场 $X_1,\dots,X_k$ 处处切于 $N_d$，由命题 2.4(4) 对包含映射 $N_d\hookrightarrow U$ 应用自然性，切于子流形的向量场关于 Lie 括号封闭，由此归纳推出一切高阶迭代括号 $\mathcal{D}^{(r)}$ 在 $N_d$ 上仍落入 $T N_d$ 内，与 $d<n$ 及 Hörmander 条件 $\mathcal{D}^{(r)}_q=T_q M$ 矛盾。
+
+于是取定 $q=\Psi_d(t^*)$ 与 $Y_{d+1}\in\Gamma(U,\mathcal{D})$ 使 $Y_{d+1}(q)\notin T_q N_d$。考虑映射 $\Psi_{d+1}(t_1,\dots,t_d,s)\coloneqq \Phi_s^{Y_{d+1}}(\Psi_d(t_1,\dots,t_d))$：它在 $(t^*,0)$ 处的微分的像为 $T_q N_d \oplus {\mathbb{R}} Y_{d+1}(q)$，维数为 $d+1$。由常秩定理，在 $(t^*,0)$ 的充分小开立方体邻域 $W_{d+1}$ 上，$\Psi_{d+1}(W_{d+1})$ 是 $(d+1)$ 维嵌入子流形 $N_{d+1}\subset\mathcal{O}_p\cap U$。归纳至 $d=n$，得含某点 $q_0=\Phi_{s_n}^{Y_n}\circ\cdots\circ\Phi_{s_1}^{Y_1}(p)$ 的 $n$ 维开集 $N_n\subset\mathcal{O}_p\cap U$。最后施加逆流微分同胚 $F\coloneqq \Phi_{-s_1}^{Y_1}\circ\cdots\circ\Phi_{-s_n}^{Y_n}$：因 $F$ 仅拼接有限段水平流，故 $F(N_n)\subseteq\mathcal{O}_p$，且 $F(q_0)=p$，从而 $F(N_n)$ 即含于 $\mathcal{O}_p$ 内的 $p$ 之开邻域。
+
+(2) 任意将 $g_{\mathcal{D}}$ 延拓为 $M$ 上的整体黎曼度量 $g$（第 4.1 节），则对每条水平曲线有 $|\dot\gamma|_{g_{\mathcal{D}}}=|\dot\gamma|_g$，故 $d_g\le d_{\mathrm{CC}}$，从而流形开集必为 $d_{\mathrm{CC}}$-开集。反之，在上述归纳构造的每一步中，反证论证适用于 $N_d$ 上围绕当前基准点的任意小开邻域，故总可选取任意小的步长参数 $|t_j|,|s_j|$，使 $F(N_n)$ 中每点均可由总长度 $<\varepsilon$ 的水平折线与 $p$ 相连，即 $F(N_n)\subseteq B_{\mathrm{CC}}(p,\varepsilon)$。因此每个 $d_{\mathrm{CC}}$-开球包含 $p$ 的流形开邻域，两种拓扑一致。 $\blacksquare$
+
+需要指出的是，尽管 $d_{\mathrm{CC}}$ 与流形拓扑等价，其度量几何却呈现显著的**各向异性标度**：在海森堡群（$2$ 阶分布，例 2.15）中，沿允许方向移动 $\varepsilon$ 级水平弧长在 $z$ 轴产生 $\varepsilon^2$ 级净位移，故 $d_{\mathrm{CC}}((0,0,0),(0,0,z))\asymp |z|^{1/2}$，导致次黎曼球的体积按 $r^4$ 缩放、Hausdorff 维数为 $4$（严格大于拓扑维数 $3$）。同样地，第 2.4 节的独轮车模型（$2$ 阶括号生成）与习题 2.6 的四维前轮转向汽车（$3$ 阶括号生成 $\{X_1,X_2,[X_1,X_2],[X_1,[X_1,X_2]]\}$ 满秩）均满足 Chow–Rashevskii 条件，这正是任意狭小空间内完成平行泊车的严格存在性保障。
+
 > [!NOTE] 微分几何中的可积性门槛：对合、曲率与规范场
 > Frobenius 定理是微分几何中遇到的第一个“局部可积性障碍”定理，它揭示了一条贯穿全卷的深层主线：
 >
@@ -457,7 +502,7 @@ $$
 
 ## 2.4 几何镜像：非完整约束的 Lie 括号生成与 RK4 环路漂移
 
-本节用纯 `numpy` 对两个经典三维非完整系统进行数值实验：(1) 例 2.14 中的海森堡接触分布 $X=\partial_x,\ Y=\partial_y+x\partial_z$；(2) 三维独轮车（平行泊车简化模型），构型空间 $Q={\mathbb{R}}^2\times S^1$（坐标 $(x,y,\theta)$），仅允许前进 $X_1=\cos\theta\,\partial_x+\sin\theta\,\partial_y$ 与原地转向 $X_2=\partial_\theta$。我们用中心差分数值计算 Lie 括号 $[X,Y]$，再用四阶 Runge–Kutta（RK4）积分四段闭合控制环路
+本节用纯 `numpy` 对两个经典三维非完整系统进行数值实验：(1) 例 2.15 中的海森堡接触分布 $X=\partial_x,\ Y=\partial_y+x\partial_z$；(2) 三维独轮车（平行泊车简化模型），构型空间 $Q={\mathbb{R}}^2\times S^1$（坐标 $(x,y,\theta)$），仅允许前进 $X_1=\cos\theta\,\partial_x+\sin\theta\,\partial_y$ 与原地转向 $X_2=\partial_\theta$。我们用中心差分数值计算 Lie 括号 $[X,Y]$，再用四阶 Runge–Kutta（RK4）积分四段闭合控制环路
 
 $$
 c(\varepsilon) = \Phi_Y^{-\varepsilon}\circ\Phi_X^{-\varepsilon}

@@ -165,6 +165,10 @@ d\bigl(H(x,t), H(y,s)\bigr)
 \end{enumerate}
 \end{pitfall}
 
+\begin{remark}[Finsler 度量：非内积型光滑长度空间]\label{rem:ch7-finsler}
+在黎曼流形与一般长度空间之间存在一类重要的光滑中间结构——\term{Finsler 流形}（Finsler manifold）。流形 $M$ 上的\term{Finsler 度量}是连续函数 $F\colon TM \to [0,\infty)$，满足：(1) 在去零切丛 $TM\setminus 0$ 上光滑；(2) 正一阶齐次：$F(x,\lambda v) = \lambda F(x,v)$（$\forall\lambda > 0$）；(3) 强凸性：基本张量 $g_{ij}(x,v) \coloneqq \frac{1}{2}\frac{\partial^2(F^2)}{\partial v^i\partial v^j}(x,v)$ 在 $TM\setminus 0$ 上处处正定（等价于每点切空间中的单位球 $\{v\in T_x M : F(x,v)\le 1\}$ 为严格凸体）。曲线弧长定义为 $L_F(\gamma) \coloneqq \int_a^b F(\gamma(t),\dot\gamma(t))\,\dd t$，诱导长度空间结构（若 $F(x,-v)\neq F(x,v)$，如带有漂移项的 Randers 度量 $F(x,v)=\sqrt{g_x(v,v)}+\beta_x(v)$，$|\beta|_g < 1$，则诱导非对称度量）。黎曼度量恰是 $g_{ij}(x,v)$ 不依赖方向 $v$ 的二次特例，而一般有限维 Banach 空间 $(\R^n,\|\cdot\|)$（Minkowski 空间）构成平坦 Finsler 几何模型，这正对应第~7.3 节 $\CD(K,N)$ 与 $\mathrm{RCD}(K,N)$ 的关键分水岭。
+\end{remark}
+
 % ============================================================================
 \section{Gromov--Hausdorff 距离、Gromov 预紧性定理与流形塌缩}\label{sec:ch7-gh-convergence}
 % ============================================================================
@@ -305,7 +309,7 @@ R_n \coloneqq \bigl\{(x, w) \in X_n \times X_\infty :
 推论~\ref{cor:ch7-ricci-precompact} 保证存在收敛子列，但极限空间不必是同维光滑流形，甚至可能发生\term{塌缩}（collapsing，体积趋于 $0$ 且维数下降）：
 \begin{enumerate}
   \item \textbf{平坦环面塌缩}：考虑乘积流形 $T_\varepsilon = S^1_1 \times S^1_\varepsilon$（两圆周半径分别为 $1$ 与 $\varepsilon$），截面曲率恒为 $0$。令 $R_\pi = \{((u,v), u) : u \in S^1_1,\, v \in S^1_\varepsilon\}$ 为自然投影诱导的对应关系，其失真度为 $\sup |\sqrt{d_1^2+d_\varepsilon^2} - d_1| = \pi\varepsilon$，故由定理~\ref{thm:ch7-gh-distortion} 有 $\dGH(T_\varepsilon, S^1_1) \le \frac{\pi}{2}\varepsilon \to 0$。二维流形在曲率有界下塌缩为一维圆周 $S^1_1$。
-  \item \textbf{Berger 球面塌缩}：在单位三维球面 $S^3 \subset \C^2$ 上沿 Hopf 纤维化 $S^1 \into S^3 \to S^2(\frac{1}{2})$ 将度量分解为 $g_1 = g_{\mathrm{vert}} + g_{\mathrm{horiz}}$，构造单参数\term{Berger 度量} $g_\varepsilon \coloneqq \varepsilon^2 g_{\mathrm{vert}} + g_{\mathrm{horiz}}$（$\varepsilon \in (0, 1]$）。由 O'Neill 曲率公式可算得，含垂直方向的平面截面曲率为 $\varepsilon^2$，水平平面的截面曲率为 $4 - 3\varepsilon^2$，故截面曲率一致有界于 $[0, 4]$。然而当 $\varepsilon \to 0^+$ 时，纤维长度 $2\pi\varepsilon \to 0$，$(S^3, g_\varepsilon) \xrightarrow{\dGH} S^2(\frac{1}{2})$（半径 $\frac{1}{2}$、常曲率 $4$ 的二维球面），三维球面在有界截面曲率下塌缩为二维球面。
+  \item \textbf{Berger 球面塌缩}：在单位三维球面 $S^3 \subset \C^2$ 上沿 Hopf 纤维化 $S^1 \into S^3 \to S^2(\frac{1}{2})$ 将度量分解为 $g_1 = g_{\mathrm{vert}} + g_{\mathrm{horiz}}$，构造单参数\term{Berger 度量} $g_\varepsilon \coloneqq \varepsilon^2 g_{\mathrm{vert}} + g_{\mathrm{horiz}}$（$\varepsilon \in (0, 1]$）。由 O'Neill 曲率公式（第~4.2 节）可算得，含垂直方向的平面截面曲率为 $\varepsilon^2$，水平平面的截面曲率为 $4 - 3\varepsilon^2$，故截面曲率一致有界于 $[0, 4]$。然而当 $\varepsilon \to 0^+$ 时，纤维长度 $2\pi\varepsilon \to 0$，$(S^3, g_\varepsilon) \xrightarrow{\dGH} S^2(\frac{1}{2})$（半径 $\frac{1}{2}$、常曲率 $4$ 的二维球面），三维球面在有界截面曲率下塌缩为二维球面。
 \end{enumerate}
 \end{example}
 
@@ -455,6 +459,97 @@ U'(t) + U(t)^2 + R(t) = 0.
 
 (3) 反证：若存在 $x_0, x_1 \in \supp(\mathfrak{m})$ 满足 $d(x_0, x_1) > \pi\sqrt{(N-1)/K}$，则存在 $\varepsilon > 0$ 使 $B_\varepsilon(x_0)$ 与 $B_\varepsilon(x_1)$ 之间任意两点距离仍严格大于 $\pi\sqrt{(N-1)/K}$。取 $\mu_0, \mu_1$ 分别为两小球上的归一化参考测度，此时在 $\pi$ 支集上处处有 $\tau^{(1/2)}_{K,N}(d(y_0,y_1)) = +\infty$，于是 \eqref{eq:ch7-cd-kn} 右端为 $-\infty$，与有限概率测度满足 $\mathcal{S}_N(\mu_{1/2}|\mathfrak{m}) \ge -1$ 矛盾。
 \end{proof}
+
+\subsection{凸几何、凸多胞形与积分几何}\label{subsec:ch7-convex-integral}
+
+在平坦欧氏空间 $\R^n$ 中，度量几何与测度论交汇出经典而活跃的\textbf{凸几何}与\textbf{积分几何}：紧凸体空间 $\mathcal{K}^n$ 在 Hausdorff 度量下具备局部紧致性（Blaschke 选择定理），Minkowski 线性组合体积的凹性恰是 $\CD(0,n)$ 位移凸性的欧氏原型，而刚体不变测度下的相交积分则将体积、表面积与 Euler 示性数统一为赋值不变量。
+
+\begin{theorem}[组合凸性三定理：Carath\'eodory、Radon 与 Helly 定理]\label{thm:ch7-combinatorial-convexity}
+设 $S \subseteq \R^n$ 为任意子集，记其凸包为 $\operatorname{conv}(S)$。
+\begin{enumerate}
+  \item \textbf{Carath\'eodory 定理}：任意点 $x \in \operatorname{conv}(S)$ 均可表为 $S$ 中至多 $n+1$ 个点的凸组合。
+  \item \textbf{Radon 定理}：$\R^n$ 中任意至少含 $n+2$ 个点的集合 $X$ 均可划分为两个非空不交子集 $X = X_1 \sqcup X_2$，使得 $\operatorname{conv}(X_1) \cap \operatorname{conv}(X_2) \neq \emptyset$。
+  \item \textbf{Helly 定理}：设 $\mathcal{F}$ 为 $\R^n$ 中一族非空凸集（$\mathcal{F}$ 有限，或其中每个集合均紧）。若 $\mathcal{F}$ 中任意至多 $n+1$ 个集合的交均非空，则总交 $\bigcap_{C\in\mathcal{F}} C \neq \emptyset$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 设 $x = \sum_{i=1}^m \lambda_i x_i$（$x_i \in S$，$\lambda_i > 0$，$\sum\lambda_i = 1$）为项数极小的凸组合表示。若 $m \ge n+2$，则 $\R^{n+1}$ 中 $m$ 个向量 $(x_i, 1)$ 线性相关，存在不全为零的实数 $c_i$ 满足 $\sum c_i x_i = 0$ 与 $\sum c_i = 0$（不妨设至少有一个 $c_i > 0$）。置 $t_0 \coloneqq \min\{\lambda_i/c_i : c_i > 0\} > 0$，则新系数 $\lambda_i - t_0 c_i \ge 0$ 和为 $1$ 且至少有一项为零，减少项数，矛盾；故 $m \le n+1$。
+
+(2) 对 $X = \{x_1,\dots,x_m\}$（$m \ge n+2$），同理存在不全为零的 $\alpha_i$ 满足 $\sum \alpha_i x_i = 0$ 与 $\sum \alpha_i = 0$。令 $I_+ = \{i : \alpha_i > 0\}$、$I_- = \{i : \alpha_i \le 0\}$，两者均非空且 $A \coloneqq \sum_{i\in I_+}\alpha_i = \sum_{j\in I_-}(-\alpha_j) > 0$。于是公共点 $y \coloneqq \sum_{i\in I_+}(\alpha_i/A)x_i = \sum_{j\in I_-}(-\alpha_j/A)x_j$ 同时属于 $\operatorname{conv}(X_1)$ 与 $\operatorname{conv}(X_2)$。
+
+(3) 由有限交性质，紧集情形归结于有限族 $\mathcal{F}=\{C_1,\dots,C_m\}$，对 $m \ge n+1$ 施归纳。当 $m = n+1$ 时平凡；设对 $m-1$ 成立（$m \ge n+2$），则对每个 $i \in \{1,\dots,m\}$ 可取 $x_i \in \bigcap_{j\neq i} C_j$。对 $\{x_1,\dots,x_m\}$ 应用 Radon 定理 (2) 得划分 $I_1 \sqcup I_2$ 及点 $y \in \operatorname{conv}\{x_i : i\in I_1\} \cap \operatorname{conv}\{x_j : j\in I_2\}$。对任意 $k \in \{1,\dots,m\}$，若 $k \in I_1$ 则一切 $j \in I_2$ 均有 $x_j \in C_k$，由凸性得 $y \in C_k$；若 $k \in I_2$ 则一切 $i \in I_1$ 均有 $x_i \in C_k$，亦得 $y \in C_k$。故 $y \in \bigcap_{k=1}^m C_k$。
+\end{proof}
+
+\begin{theorem}[Brunn--Minkowski 不等式、混合体积与 Steiner 公式]\label{thm:ch7-brunn-minkowski}\idxtarget{idx:ch7-brunn-minkowski}
+记 $\mathcal{K}^n$ 为 $\R^n$ 中全体非空紧凸体，$A + B \coloneqq \{a+b : a\in A, b\in B\}$ 为 Minkowski 和。
+\begin{enumerate}
+  \item \textbf{Brunn--Minkowski 不等式}：对任意非空紧集 $A, B \subset \R^n$，恒有
+  \begin{equation}\label{eq:ch7-brunn-minkowski}
+    \Vol_n(A + B)^{1/n} \ge \Vol_n(A)^{1/n} + \Vol_n(B)^{1/n},
+  \end{equation}
+  当 $\Vol_n(A), \Vol_n(B) > 0$ 时等号成立当且仅当 $A, B$ 在差零测集意义下为位似凸体（$B = \lambda A + v$）。直接取 $B = \varepsilon B_1^n$ 并令 $\varepsilon \to 0^+$，立得\term{欧氏等周不等式} $\Area(\partial A) \ge n\,\alpha_n^{1/n}\Vol_n(A)^{(n-1)/n}$（$\alpha_k \coloneqq \Vol_k(B_1^k)$）。同时，等价形式 $\Vol_n((1-t)A+tB)^{1/n} \ge (1-t)\Vol_n(A)^{1/n} + t\Vol_n(B)^{1/n}$ 正是欧氏空间满足 $\CD(0,n)$ 条件 \eqref{eq:ch7-cd-kn} 的几何源头。
+  \item \textbf{混合体积与 Steiner 公式}：对 $K_1,\dots,K_m \in \mathcal{K}^n$ 与 $\lambda_1,\dots,\lambda_m \ge 0$，体积展开为 $n$ 次齐次多项式
+  \[
+    \Vol_n\Bigl(\sum_{i=1}^m \lambda_i K_i\Bigr)
+    = \sum_{i_1,\dots,i_n=1}^m V(K_{i_1},\dots,K_{i_n})\,\lambda_{i_1}\cdots\lambda_{i_n},
+  \]
+  其中唯一确定的对称非负系数 $V(K_{i_1},\dots,K_{i_n})$ 称为\term{混合体积}（mixed volume；且满足广义凹性 \term{Alexandrov--Fenchel 不等式} $V(K_1,K_2,K_3,\dots,K_n)^2 \ge V(K_1,K_1,K_3,\dots,K_n)V(K_2,K_2,K_3,\dots,K_n)$）。特例 $K + r B_1^n$（$r \ge 0$）给出\term{Steiner 公式}：
+  \begin{equation}\label{eq:ch7-steiner}
+    \Vol_n(K + r B_1^n)
+    = \sum_{j=0}^n \binom{n}{j} W_j(K)\,r^j
+    = \sum_{k=0}^n \alpha_{n-k} V_k(K)\,r^{n-k},
+  \end{equation}
+  其中 $W_j(K) \coloneqq V(K,\dots,K,B_1^n,\dots,B_1^n)$（含 $j$ 个单位球）称为横截积分（Quermassintegral），$V_k(K) \coloneqq \frac{\binom{n}{k}}{\alpha_{n-k}}W_{n-k}(K)$ 称为不依赖环境维数的\term{内蕴体积}（intrinsic volume：$V_n = \Vol_n$，$V_{n-1} = \frac{1}{2}\Area(\partial K)$，$V_0 = \chi(K) = 1$）。
+\end{enumerate}
+\end{theorem}
+
+当紧凸体为有限个半空间的交（或等价地，由 Weyl--Minkowski 定理，为有限点集的凸包）时，便得到\term{凸多胞形}（convex polytope）。若 $0 \in \operatorname{int}(P)$，其极多胞形 $P^\circ \coloneqq \{y\in\R^n : \langle x,y\rangle \le 1,\;\forall x\in P\}$ 反序对偶地交换 $i$ 维面与 $(n-1-i)$ 维面。
+
+\begin{theorem}[凸多胞形：$f/h$-向量、Dehn--Sommerville 方程与 Steinitz 定理]\label{thm:ch7-polytopes}\idxtarget{idx:ch7-dehn-sommerville}
+设 $P \subset \R^n$ 为 $n$ 维凸多胞形，记 $f_i(P)$ 为其 $i$ 维面的数目（$-1 \le i \le n-1$，约定 $f_{-1}(P) = 1$ 对应空面），称为 $P$ 的\term{$f$-向量}。
+\begin{enumerate}
+  \item \textbf{Euler--Poincar\'e 公式}：$\sum_{i=0}^{n-1}(-1)^i f_i(P) = 1 - (-1)^n$（$n=3$ 即经典 $V - E + F = 2$）。
+  \item \textbf{$h$-向量与 Dehn--Sommerville 方程}：若 $P$ 为\term{单纯多胞形}（simplicial polytope，每个真维面皆为单纯形；其极对偶恰为每个顶点连出 $n$ 条棱的\term{简单多胞形}），通过多项式恒等式定义其\term{$h$-向量} $(h_0,h_1,\dots,h_n)$：
+  \[
+    \sum_{k=0}^n h_k(P)\,t^{n-k}
+    \coloneqq \sum_{i=0}^n f_{i-1}(P)\,(t - 1)^{n-i}.
+  \]
+  则 $h$-向量满足对称的\term{Dehn--Sommerville 方程}：
+  \begin{equation}\label{eq:ch7-dehn-sommerville}
+    h_k(P) = h_{n-k}(P), \qquad k = 0, 1, \dots, n.
+  \end{equation}
+  （$k=0$ 时 $h_n = h_0 = 1$ 回收 Euler--Poincar\'e 公式；几何上 $h_k(P)$ 恰为对单纯多胞形 $P$ 的维面作壳剖分时沿 $k$ 条脊面贴合的维面计数，对偶地等于极对偶简单多胞形 $P^\circ$ 沿一般线性高度函数的指标 $k$ 顶点计数，翻转高度函数立得对称性；在第~8.2 节中对简单 Delzant 多胞形 $\Delta$ 对应的辛环面流形 $M_\Delta$，$h_k(\Delta^\circ)$ 又精确等于偶维 Betti 数 $b_{2k}(M_\Delta)$。）
+  \item \textbf{Steinitz 定理}：一个有限简单图 $G$ 同构于某个三维凸多胞形的 $1$-骨架（顶点-棱图），当且仅当 $G$ 是\term{平面图且 $3$-顶点连通的}（planar and $3$-connected）。
+\end{enumerate}
+\end{theorem}
+
+最后，用欧氏刚体群 $\mathrm{ISO}(n)$ 的不变测度对几何相交数求平均，可得连接度量几何、凸几何与调和分析的积分几何核心定理。
+
+\begin{theorem}[积分几何：Crofton 公式、Hadwiger 赋值定理与 Radon 变换]\label{thm:ch7-integral-geometry}\idxtarget{idx:ch7-crofton-radon}
+\begin{enumerate}
+  \item \textbf{Crofton 公式}：在 $\R^2$ 上用 $(\theta, p) \in [0,\pi)\times\R$ 参数化仿射直线 $L(\theta, p) = \{x\cos\theta + y\sin\theta = p\}$，其刚体不变测度为 $\dd L = \dd p\,\dd\theta$。对任意可求长曲线 $\gamma \subset \R^2$，记交点数 $n_\gamma(L) \coloneqq \#(\gamma \cap L)$，则
+  \[
+    \Len(\gamma) = \frac{1}{2}\int_0^\pi\int_{-\infty}^\infty
+      n_\gamma\bigl(L(\theta, p)\bigr)\,\dd p\,\dd\theta.
+  \]
+  高维推广中，关于仿射 $(n-k)$-平面的刚体不变测度积分交点/相交示性数即可精确重构第 $k$ 内蕴体积 $V_k$。
+  \item \textbf{Hadwiger 赋值定理}：称泛函 $\mu\colon \mathcal{K}^n \to \R$ 为\term{赋值}（valuation），若对一切满足 $K\cup L \in \mathcal{K}^n$ 的凸体成立有限可加律 $\mu(K\cup L) + \mu(K\cap L) = \mu(K) + \mu(L)$（含 $\mu(\emptyset)=0$）。则任意关于 Hausdorff 度量连续且在欧氏刚体群 $\mathrm{ISO}(n)$ 下不变的赋值 $\mu$，必唯一表示为 $(n+1)$ 个内蕴体积 \eqref{eq:ch7-steiner} 的线性组合：
+  \[
+    \mu(K) = \sum_{k=0}^n c_k\, V_k(K) \qquad (c_k \in \R).
+  \]
+  \item \textbf{Radon 变换与反演公式}：对速降函数 $f \in \mathcal{S}(\R^n)$，定义其沿全体仿射超平面 $H(\omega, s) = \{x\in\R^n : \langle x,\omega\rangle = s\}$（$\omega\in S^{n-1},\, s\in\R$）的\term{Radon 变换}与对偶反投影算子 $\mathcal{R}^*$：
+  \begin{align*}
+    (\mathcal{R} f)(\omega, s) &\coloneqq \int_{\langle x,\omega\rangle = s} f(x)\,\dd\mathcal{H}^{n-1}(x), \\
+    (\mathcal{R}^* g)(x) &\coloneqq \int_{S^{n-1}} g\bigl(\omega, \langle x,\omega\rangle\bigr)\,\dd\omega.
+  \end{align*}
+  由\term{Fourier 切片定理}（对变量 $s$ 作一维 Fourier 变换得 $\widehat{\mathcal{R} f}(\omega, \sigma) = \hat f(\sigma\omega)$）与极坐标 Fourier 反演，成立精确反演公式：
+  \begin{equation}\label{eq:ch7-radon-inv}
+    f = \frac{1}{2(2\pi)^{n-1}}\,(-\Delta)^{\frac{n-1}{2}}(\mathcal{R}^* \mathcal{R} f).
+  \end{equation}
+  当 $n$ 为奇数时，$(-\Delta)^{(n-1)/2}$ 为纯局部微分算子；当 $n$ 为偶数时则涉及非局部 Hilbert 变换核，该反演公式正是层析重建与对称空间积分几何的分析基础。
+\end{enumerate}
+\end{theorem}
 
 \begin{masterbox}[三层曲率观的统一谱系与 $\mathrm{RCD}(K,N)$ 展望]
 本章完成了“微分曲率 $\to$ 比较曲率 $\to$ 传输曲率”的两次概念跃迁。下表对比三套框架的结构特征：

@@ -57,12 +57,42 @@
   \end{enumerate}
 \end{definition}
 
-\begin{remark}[幂对象等价定义与 Paré 定理]
+\begin{remark}[幂对象等价定义]
   \label{rem:ch11-power-pare}
   初等 Topos 还存在一个更为凝练的等价定义：$\cat{E}$ 是初等 Topos 当且仅当它具有有限极限，且对每个对象 $A$ 存在\textbf{幂对象}（power object） $PA$（表出函子 $\Sub(- \times A) \iso \Hom_{\cat{E}}(-, PA)$，直观上就是 $PA = \Omega^A$，特别地 $\Omega = P1$）。
-
-  定义中并未假定余极限存在，然而 Paré 定理表明：逆变幂集函子 $P = \Omega^{(-)} : \cat{E}\op \to \cat{E}$ 是\textbf{单子性的}（monadic，可由第~7 章的 Beck 单子性定理证明）。由于单子性函子创造所有极限，而 $\cat{E}$ 具有有限极限，故 $\cat{E}\op$ 亦具有有限极限——换言之，\textbf{每一个初等 Topos 都自动拥有所有有限余极限}（始对象、余积、推出、余等化子）以及唯一的满--单分解（epi-mono factorization）。
 \end{remark}
+
+初等 Topos 的公理并未显式假定任何余极限存在，亦未规定切片范畴的封闭性；然而以下两条奠基性定理表明，有限余极限、像分解以及局部笛卡尔闭性皆由公理自动蕴含。
+
+\begin{theorem}[Par\'e 单子性定理与有限余完备性]
+  \label{thm:ch11-pare}
+  \idxtarget{idx:pare_thm}设 $\cat{E}$ 为初等 Topos，记逆变幂对象函子为 $P = \Omega^{(-)} : \cat{E}\op \to \cat{E}$。则 $P$ 构成自伴随对 $P\op \adj P$，并且 $P$ 是\textbf{单子性的}（monadic）。由此直接推出：
+  \begin{enumerate}[leftmargin=2em]
+    \item $\cat{E}$ 自动拥有\textbf{所有有限余极限}（始对象 $0$、二元余积、推出与余等化子）；
+    \item $\cat{E}$ 是正则且 Barr-正合范畴（第~14 章），每条态射皆有唯一的满--单分解，且同时为满态射与单态射的态射皆为同构（平衡性）。
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}[证明梗概]
+  由 $\Hom_{\cat{E}}(X, PY) \iso \Sub(X \times Y) \iso \Hom_{\cat{E}}(Y, PX) = \Hom_{\cat{E}\op}(PX, Y)$ 立得 $P\op \adj P$。应用第~7 章的 Beck 单子性定理（定理~\ref{thm:ch7-beck}）：首先，由单点嵌入 $\{\cdot\}_A : A \hookrightarrow PA$（分类对角线 $\Delta_A \hookrightarrow A \times A$）为单态射且 $P$ 在单态射上反映相等性，可证 $P$ 保守（反映同构）；其次，利用幂对象对拉回与子对象分类子的内蕴刻画，可验证对任何 $P$-分裂平行对 $A \rightrightarrows B$，其在 $\cat{E}$ 中的等化子（即 $\cat{E}\op$ 中的余等化子）被 $P$ 创造。故 $P$ 单子性。由于单子性函子创造所有极限，而 $\cat{E}$ 具有所有有限极限，从而 $\cat{E}\op$ 亦具有所有有限极限，即 $\cat{E}$ 拥有所有有限余极限。
+\end{proof}
+
+\begin{theorem}[Topos 理论基本定理]
+  \label{thm:ch11-fundamental-topos}
+  \idxtarget{idx:fundamental_topos}设 $\cat{E}$ 为初等 Topos，$B \in \Obj(\cat{E})$ 为任意对象。则：
+  \begin{enumerate}[leftmargin=2em]
+    \item 切片范畴 $\cat{E}/B$ 依然是一个初等 Topos，其子对象分类子为投影 $\pi_2 : \Omega \times B \to B$；
+    \item 对任意态射 $f : A \to B$，拉回函子 $f^* : \cat{E}/B \to \cat{E}/A$ 同时存在左伴随 $\Sigma_f$（后复合）与右伴随 $\Pi_f$（依值积），因此每个初等 Topos 都是\textbf{局部笛卡尔闭范畴}（LCCC，参见第~16 章定理~\ref{thm:ch16-lccc-triple}）。
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}[证明要点]
+  $\cat{E}/B$ 的有限极限由 $\cat{E}$ 中的拉回与纤维积直接给出；对切片对象 $p : X \to B$，其子对象即 $X$ 的子对象，由 $\cat{E}(X, \Omega) \iso (\cat{E}/B)(p, \pi_2)$ 立知 $\pi_2 : \Omega \times B \to B$ 为 $\cat{E}/B$ 的子对象分类子。关键在于构造 $\cat{E}/B$ 中的指数对象或幂对象 $P_B(p)$：对 $p : X \to B$，利用 $\cat{E}$ 的内部语言构造“完全落入单根纤维 $p^{-1}(b)$ 内的子集对象”
+  \[
+    P_B(p) \;\coloneqq\; \bigl\{\, (b, S) \in B \times PX \;\big|\; \forall x \in S,\; p(x) = b \,\bigr\} \longrightarrow B,
+  \]
+  形式上可写成两个态射 $B \times PX \rightrightarrows P(X \times B)$ 的等化子。易验 $\Sub_{\cat{E}/B}(q \times_B p) \iso \Hom_{\cat{E}/B}(q, P_B(p))$，故 $\cat{E}/B$ 具全部幂对象从而为初等 Topos（亦即笛卡尔闭）。再由定理~\ref{thm:ch16-lccc-triple}，切片皆笛卡尔闭等价于每个拉回函子 $f^*$ 皆存在右伴随 $\Pi_f$。
+\end{proof}
 
 下面借助米田引理分析最基础的一类 Topos——\textbf{预层 Topos}。
 
@@ -173,10 +203,39 @@
   \end{enumerate}
 \end{definition}
 
-\begin{remark}[Giraud 定理、无点拓扑（Locale）与分类 Topos]
+\begin{proposition}[两步层化函子 $a = (-)^{++}$ 构造]
+  \label{prop:ch11-sheafification}
+  \idxtarget{idx:sheafification}设 $(\cat{C}, J)$ 为小景。称预层 $F \in [\cat{C}\op, \Set]$ 为\textbf{分离预层}（separated presheaf），若对每个覆盖筛 $S \in J(c)$，限制映射 $F(c) \to \mathrm{Match}(S, F) \coloneqq \Nat(S, F)$ 是单射（相容截面族至多有一种粘合）；$F$ 为\textbf{层}当且仅当该映射总为双射。定义\textbf{加构造}（plus construction）自函子 $(-)^+ : [\cat{C}\op, \Set] \to [\cat{C}\op, \Set]$ 为过滤余极限：
+  \[
+    F^+(c) \;\coloneqq\; \Colim_{S \in J(c)\op} \mathrm{Match}(S, F)
+  \]
+  （$J(c)\op$ 按筛包含逆序构成有向偏序集）。则：
+  \begin{enumerate}[leftmargin=2em]
+    \item $(-)^+$ 保持一切有限极限（因 $\Set$ 中有限极限与过滤余极限可交换，见第~14 章定理~\ref{thm:ch14-finlim-filtered}）；
+    \item 对任意预层 $F$，$F^+$ 必为分离预层（第一步商去局部重合的截面）；
+    \item 若 $F$ 已分离，则 $F^+$ 必为层（第二步补全所有局部相容截面族的粘合）。
+  \end{enumerate}
+  因此两次复合 $a \coloneqq (-)^{++} : [\cat{C}\op, \Set] \to \Sh(\cat{C}, J)$ 是层范畴包含的\textbf{左正合左伴随}（层化反射子），从而 $\Sh(\cat{C}, J)$ 确为 $[\cat{C}\op, \Set]$ 的子 Topos。
+\end{proposition}
+
+\begin{theorem}[Giraud 刻画定理]
+  \label{thm:ch11-giraud}
+  \idxtarget{idx:giraud_thm}局部小范畴 $\cat{E}$ 等价于某个小景上的 Grothendieck Topos $\Sh(\cat{C}, J)$，\textbf{当且仅当}满足下列 Giraud 公理：
+  \begin{enumerate}[leftmargin=2em]
+    \item $\cat{E}$ 具有所有有限极限；
+    \item $\cat{E}$ 具有所有小余积，且余积是\textbf{不交的}（注入态射为单态射，且 $i \neq j$ 时拉回 $A_i \times_{\coprod A_k} A_j \iso 0$）并\textbf{拉回稳定}（泛的）；
+    \item $\cat{E}$ 中所有内部等价关系均有余等化子且皆\textbf{有效}（是其余等化子的核对），且正则满态射（结合 (2) 自动推出一切满态射皆正则）对拉回稳定（即 $\cat{E}$ 为 Barr-正合范畴，见第~14 章）；
+    \item $\cat{E}$ 存在一个小\textbf{生成集}（分离集）$\mathcal{G} \subseteq \Obj(\cat{E})$（对任意 $u \neq v : X \rightrightarrows Y$，存在 $G \in \mathcal{G}$ 与 $h : G \to X$ 使 $u \circ h \neq v \circ h$）。
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}[证明梗概]
+  必要性在预层范畴 $[\cat{C}\op, \Set]$ 中逐点成立（以可表预层集 $\{\yon(c)\}$ 为生成集），经由左正合反射子 $a = (-)^{++}$（命题~\ref{prop:ch11-sheafification}）传递至 $\Sh(\cat{C}, J)$。充分性：视生成集 $\mathcal{G}$ 为 $\cat{E}$ 的小满子范畴，在其上赋予\textbf{典范拓扑} $J_{\mathrm{can}}$（覆盖筛为 $\cat{E}$ 中的联合满态射族），则限制函子 $X \mapsto \Hom_{\cat{E}}(-, X)|_{\mathcal{G}}$ 给出等价 $\cat{E} \xrightarrow{\eqv} \Sh(\mathcal{G}, J_{\mathrm{can}})$。注意 $\FinSet$ 虽是初等 Topos，但因缺乏无穷余积而\textbf{不是} Grothendieck Topos。
+\end{proof}
+
+\begin{remark}[无点拓扑（Locale）与分类 Topos]
   \label{rem:ch11-giraud-locale-classifying}
   \begin{itemize}[leftmargin=1.8em]
-    \item \idxtarget{idx:giraud_thm}\textbf{Giraud 刻画定理}：局部小范畴 $\cat{E}$ 是 Grothendieck Topos，当且仅当它具有有限极限、不交且泛的小余积、有效且泛的等价关系余等化子，以及一个小分离集（generating set）。注意 $\FinSet$ 是初等 Topos，但因缺乏无穷余积而\textbf{不是} Grothendieck Topos。
     \item \textbf{无点拓扑}（Locales）：层定义只用到了开集格 $\mathrm{Open}(X)$（具有任意并与有限交且满足无限分配律的\textbf{帧}，Frame），而未提及“点”。定义 $\mathbf{Loc} = \mathbf{Frame}\op$。对一切清醒空间（包含所有 Hausdorff 空间），开集帧可由 $\mathrm{Open}(X) \iso \Sub_{\Sh(X)}(1)$ 提取，进而由其点空间 $X \iso \mathrm{pt}(\mathrm{Open}(X)) \iso \mathrm{Geom}(\Set, \Sh(X))$ 无损复原，且 $\mathbf{Loc}$ 反射全忠实嵌入 $\mathbf{Topos}$。
     \item \idxtarget{idx:classifying_topos}\textbf{分类 Topos}（Classifying Toposes）：正如 Lawvere 理论是有限积范畴中的代数理论，对任意一阶几何理论 $\mathbb{T}$，存在唯一\textbf{分类 Topos} $\cat{E}[\mathbb{T}]$，使得对任意 Grothendieck Topos $\cat{F}$，$\cat{F}$ 中的 $\mathbb{T}$-模型自然对应于几何态射 $\cat{F} \to \cat{E}[\mathbb{T}]$。例如群的分类 Topos 正是 $\Set^{\Grp_{\mathrm{fp}}}$（有限表示群上的协变函子），而“对象理论”的分类 Topos 是 $\Set^{\FinSet}$。
   \end{itemize}
@@ -248,10 +307,94 @@
 \end{example}
 
 \begin{pitfall}[直觉主义逻辑源自连续性与局部性]
-  Topos 中的直觉主义逻辑源于几何连续性与局部性：真值开集 $U$ 表示命题“在某个开邻域内局部成立”，因此边界点既不在 $U$ 内部、也不在 $X \setminus U$ 内部，无法在开邻域内被局部证实或证伪。唯有当 $\Omega$ 退化为布尔代数（即对一切 $p$ 有 $p \lor \neg p = \top$，称为\textbf{布尔 Topos}，如 $\Set$ 或离散空间上的层）时，经典排中律才重新成立。此外，双重否定算子 $j = \neg\neg : \Omega \to \Omega$ 满足 $p \le j(p)$、$j(j(p)) = j(p)$ 与 $j(p \land q) = j(p) \land j(q)$，构成一个\textbf{Lawvere--Tierney 拓扑}（模态算子）；取其 $j$-层可从任意 Topos 构造出一个布尔子 Topos，这一构造与集合论中的 Cohen 力迫法相对应。
+  Topos 中的直觉主义逻辑源于几何连续性与局部性：真值开集 $U$ 表示命题“在某个开邻域内局部成立”，因此边界点既不在 $U$ 内部、也不在 $X \setminus U$ 内部，无法在开邻域内被局部证实或证伪。唯有当 $\Omega$ 退化为布尔代数（即对一切 $p$ 有 $p \lor \neg p = \top$，称为\textbf{布尔 Topos}，如 $\Set$ 或离散空间上的层）时，经典排中律才重新成立。
 \end{pitfall}
 
-\idxtarget{idx:internal_language}\idxtarget{idx:kripke_joyal}有了 Heyting 联结词，再加上由拉回与满--单分解给出的量词 $\forall, \exists$（在 $\Sh(X)$ 中，全称 $\forall(t:T).\,p(s,t)$ 是对 $s|_V$ 与所有局部 $t \in T(V)$ 都恒成立的最大开集 $V$，而存在 $\exists(t:T).\,p(s,t)$ 是存在\textbf{开覆盖} $\{V_i\}$ 及局部见证 $t_i \in T(V_i)$ 的并集），每个 Topos 都配备了完整的\textbf{Mitchell--Bénabou 内部语言}与\textbf{Kripke--Joyal 语义}。
+\subsection{Lawvere--Tierney 拓扑、\texorpdfstring{$j$}{j}-层与双否定力迫}
+\label{subsec:ch11-lt-topology}
+
+为了在任意初等 Topos（不必来自小景）内部统一刻画子 Topos、层化以及集合论中的 Cohen 力迫法，Lawvere 与 Tierney 将 Grothendieck 拓扑内化为真值对象 $\Omega$ 上的模态算子。
+
+\begin{definition}[Lawvere--Tierney 拓扑与 $j$-层]
+  \label{def:ch11-lt-topology}
+  \idxtarget{idx:lawvere_tierney}设 $\cat{E}$ 为初等 Topos。
+  \begin{enumerate}[leftmargin=2em]
+    \item 一个\textbf{Lawvere--Tierney 拓扑}（又称局部算子，local operator）是态射 $j : \Omega \to \Omega$，满足三条公理：
+    \[
+      j \circ \mathrm{true} = \mathrm{true}, \qquad
+      j \circ j = j, \qquad
+      j \circ \land = \land \circ (j \times j)
+    \]
+    （在内部逻辑中即 $j(\top) = \top$、$j(j(p)) = j(p)$ 与 $j(p \land q) = j(p) \land j(q)$，由此自动导出扩张性 $p \le j(p)$ 与保序单调性）。
+    \item 每个 $j$ 对任意 $X \in \cat{E}$ 诱导子对象闭包算子 $\overline{(-)} : \Sub(X) \to \Sub(X)$，使 $\chi_{\overline{A}} = j \circ \chi_A$。若 $\overline{A} = X$，称单态射 $m : A \hookrightarrow X$ 是\textbf{$j$-稠密的}（$j$-dense）。
+    \item 称对象 $F \in \cat{E}$ 为\textbf{$j$-层}（$j$-sheaf），若对每个 $j$-稠密单态射 $m : A \hookrightarrow X$，预复合 $m^* : \Hom_{\cat{E}}(X, F) \to \Hom_{\cat{E}}(A, F)$ 皆为双射。
+  \end{enumerate}
+\end{definition}
+
+\begin{proposition}[子 Topos 分类与双否定力迫]
+  \label{prop:ch11-double-negation}
+  设 $\cat{E}$ 为初等 Topos。
+  \begin{enumerate}[leftmargin=2em]
+    \item 对任意 Lawvere--Tierney 拓扑 $j$，$j$-层满子范畴 $\Sh_j(\cat{E}) \hookrightarrow \cat{E}$ 是 $\cat{E}$ 的左正合反射子 Topos；反之，$\cat{E}$ 的一切子 Topos 皆唯一对应于一个 Lawvere--Tierney 拓扑 $j$（在预层 Topos $[\cat{C}\op, \Set]$ 中，Lawvere--Tierney 拓扑与 $\cat{C}$ 上的 Grothendieck 拓扑 $J$ 一一对应）。
+    \item 双重否定算子 $j = \neg\neg : \Omega \to \Omega$ 恒为 Lawvere--Tierney 拓扑，且其层范畴 $\Sh_{\neg\neg}(\cat{E})$ 必为\textbf{布尔 Topos}（满足排中律）。
+  \end{enumerate}
+\end{proposition}
+
+\textbf{双否定力迫法梗概}：给定偏序条件集 $(\mathbb{P}, \le)$（如连续统假设独立性证明中从 $\aleph_2 \times \N$ 到 $\{0, 1\}$ 的有限偏函数偏序），先构造预层 Topos $[\mathbb{P}\op, \Set]$，再取双否定子 Topos $\cat{F} \coloneqq \Sh_{\neg\neg}([\mathbb{P}\op, \Set])$。由命题~\ref{prop:ch11-double-negation}(2)，$\cat{F}$ 是满足经典排中律的布尔 Topos；将偏序上的泛型滤子化为内部单射，即可在 $\cat{F}$ 内构造 $\aleph_2 \hookrightarrow 2^{\N}$ 同时保持选择公理与基数不坍缩，这正是集合论 Cohen 力迫法的范畴化表述。
+
+\subsection{Kripke--Joyal 力迫语义与三大逻辑定理}
+\label{subsec:ch11-kripke-joyal-theorems}
+
+\idxtarget{idx:internal_language}\idxtarget{idx:kripke_joyal}在任意初等 Topos $\cat{E}$ 中，利用广义元素 $\alpha : U \to X$（称 $U$ 为\textbf{阶段}，stage），定义\textbf{力迫关系} $U \Vdash \varphi(\alpha)$ 表示 $\alpha$ 分解通过解释子对象 $\llbracket x : X \mid \varphi(x) \rrbracket \hookrightarrow X$。这就是 \textbf{Mitchell--B\'enabou 内部语言}的 \textbf{Kripke--Joyal 语义}，其递归展开法则归纳于表~\ref{tab:ch11-kripke-joyal}。
+
+\begin{table}[htbp]
+  \centering
+  \caption{Topos 内部语言的 Kripke--Joyal 力迫语义表（在 $\cat{E}$ 或 $\Sh(\cat{C}, J)$ 中）}
+  \label{tab:ch11-kripke-joyal}
+  \footnotesize\setlength{\tabcolsep}{3.5pt}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    内部逻辑公式 & 力迫条件 $U \Vdash \cdots$（对广义元素 $\alpha : U \to X$） \\
+    \midrule
+    $\varphi(\alpha) \land \psi(\alpha)$ & $U \Vdash \varphi(\alpha)$ 且 $U \Vdash \psi(\alpha)$ \\
+    $\varphi(\alpha) \lor \psi(\alpha)$ & 存在覆盖 $\{p_i : U_i \to U\}$（联合满态射族 / 覆盖筛），使对每个 $i$ 有 $U_i \Vdash \varphi(\alpha p_i)$ 或 $U_i \Vdash \psi(\alpha p_i)$ \\
+    $\varphi(\alpha) \Rightarrow \psi(\alpha)$ & 对任意 $p : V \to U$，若 $V \Vdash \varphi(\alpha p)$ 则 $V \Vdash \psi(\alpha p)$ \\
+    $\neg \varphi(\alpha)$ & 对任意 $p : V \to U$，若 $V \Vdash \varphi(\alpha p)$ 则 $V \iso 0$（空筛覆盖 $V$） \\
+    $\forall y : Y,\, \varphi(\alpha, y)$ & 对任意 $p : V \to U$ 与 $\beta : V \to Y$，皆有 $V \Vdash \varphi(\alpha p, \beta)$ \\
+    $\exists y : Y,\, \varphi(\alpha, y)$ & 存在覆盖 $\{p_i : U_i \to U\}$ 及局部见证 $\beta_i : U_i \to Y$，使对每个 $i$ 有 $U_i \Vdash \varphi(\alpha p_i, \beta_i)$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+表~\ref{tab:ch11-kripke-joyal} 中存在量词 $\exists$ 的语义尤为关键：$U \Vdash \exists y\,\varphi(\alpha, y)$ 并不意味着在整体阶段 $U$ 上存在单个全局见证 $\beta : U \to Y$，而只要求在某个\textbf{覆盖}上存在\textbf{局部见证}（例如复变函数在 $\C \setminus \{0\}$ 上局部处处有平方根，却无全局连续平方根）。
+
+在 Topos 内部逻辑与经典逻辑之间，以下三条深刻定理刻画了选择公理、点完备性与保守扩张的边界：
+
+\begin{theorem}[Diaconescu 定理、Deligne 完备性定理与 Barr 定理]
+  \label{thm:ch11-logic-theorems}
+  \idxtarget{idx:diaconescu_thm}\idxtarget{idx:deligne_barr}
+  \begin{enumerate}[leftmargin=2em]
+    \item \textbf{Diaconescu 定理（选择公理蕴含排中律）}：若初等 Topos $\cat{E}$ 满足选择公理（每条满态射皆有截面），则 $\cat{E}$ 必为\textbf{布尔 Topos}，即排中律 $\forall p \in \Omega,\, (p \lor \neg p)$ 在内部逻辑中成立。
+    \item \textbf{Deligne 完备性定理}：任何\textbf{凝聚 Grothendieck Topos}（coherent topos，特别是一切有限一阶凝聚理论的分类 Topos）皆拥有\textbf{足够多的点}——即点逆像族 $\{x^* : \cat{E} \to \Set\}$ 联合反映同构（逻辑上对应一阶凝聚/有穷几何理论的 Gödel 完备性定理）。
+    \item \textbf{Barr 定理}：对任意 Grothendieck Topos $\cat{E}$，存在某个完备布尔代数 $B$（使 $\Sh(B)$ 满足选择公理与排中律）以及一条\textbf{满几何态射} $p : \Sh(B) \twoheadrightarrow \cat{E}$（即逆像 $p^*$ 忠实且反映同构）。由此推出\textbf{Barr 元定理}：任何几何理论中的几何相继式若在经典逻辑与选择公理（如 ZFC 框架）下可证，则它亦在无选择公理的直觉主义几何逻辑中成立（从而对所有 Grothendieck Topos 成立）。
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}[Diaconescu 定理的内部语言证明]
+  在 $\cat{E}$ 的内部语言中，令 $2 \coloneqq 1 + 1 = \{0, 1\}$（其上等词可判定：$0 \neq 1$ 且 $\forall x, y \in 2,\, x = y \lor x \neq y$）。任取真值 $p \in \Omega$，构造 $2$ 的两个非空子集
+  \[
+    U \coloneqq \{x \in 2 \mid x = 0 \lor p\}, \qquad
+    V \coloneqq \{x \in 2 \mid x = 1 \lor p\}.
+  \]
+  显然 $0 \in U$、$1 \in V$，故到二元族 $\{U, V\} \subseteq P(2)$ 的投影为满态射。由选择公理，存在选择函数 $f : \{U, V\} \to 2$ 满足 $f(U) \in U$ 且 $f(V) \in V$。因 $2$ 上等词可判定，有 $f(U) = f(V)$ 或 $f(U) \neq f(V)$：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 若 $f(U) = f(V)$，结合 $(f(U) = 0 \lor p)$ 与 $(f(V) = 1 \lor p)$ 及 $0 \neq 1$，必推得 $p$ 成立；
+    \item 若 $f(U) \neq f(V)$，假设 $p$ 成立则 $U = 2 = V$ 从而 $f(U) = f(V)$ 矛盾，故 $\neg p$ 成立。
+  \end{itemize}
+  因此恒有 $p \lor \neg p$，$\cat{E}$ 为布尔 Topos。
+\end{proof}
+
+凭借内部语言与 Kripke--Joyal 语义，Topos 在基础数学与工程建模中展现出三类典型应用：
 
 \begin{enumerate}[leftmargin=2em]
   \item \textbf{用初等集合语言证明任意 Topos 中的定理}：利用广义元素 $x : S \to X$，任意一条\textbf{构造性证明}（不使用排中律与选择公理）都自动在一切 Topos 中成立。例如，要证明任意有限积范畴里的内部群满足 $(xy)^{-1} = y^{-1}x^{-1}$，用纯交换图需拼接十余个小方框，但在内部语言中只需直接写出逐元素推导 $(xy)(y^{-1}x^{-1}) = x(yy^{-1})x^{-1} = e$ 即可严格完成。
@@ -352,6 +495,6 @@ function glueSections<X extends string, Y>(
   \item \easy \textbf{Heyting 代数的基本定律}：直接利用伴随公理 $c \le (a \Rightarrow b) \iff a \land c \le b$ 与 $\neg a = (a \Rightarrow \bot)$，证明在任意 Heyting 代数中均有：(1) $a \land \neg a = \bot$；(2) $a \le \neg\neg a$；(3) 若 $a \le b$ 则 $\neg b \le \neg a$；(4) $\neg\neg\neg a = \neg a$（三重否定恒化为一重否定）。
   \item \med \textbf{简单空间上的层范畴辨识}：(1) 证明单点空间 $\{*\}$ 上的层范畴 $\Sh(\{*\})$ 等价于 $\Set$，且 $\Omega(\{*\})$ 对应经典二元布尔集；(2) 证明 Sierpiński 空间 $S$ 上的层范畴 $\Sh(S)$ 等价于箭头范畴 $\Set^{\to}$（对象为集合映射 $A \to B$，态射为交换方框）。提示：注意检查空集覆盖条件 $F(\emptyset) \iso 1$。
   \item \med \textbf{离散动力系统 Topos 的子对象分类子}：将加法幺半群 $M = (\N, +, 0)$ 视为单对象范畴 $BM$，则预层范畴 $\Set^{BM\op}$ 的对象恰为带自映射的集合 $(X, \alpha : X \to X)$（离散动力系统）。利用米田公式 $\Omega(*) = \mathrm{Sieve}(*)$ 计算子对象分类子 $\Omega$，证明其底层集合同构于 $\N \cup \{\infty\}$（记录“经过多少步演化才落入不变子系统”），并写出其上的演化映射与真值态射 $\mathrm{true} : 1 \to \Omega$。
-  \item \hard \textbf{切片 Topos 与 Giraud 公理}：设 $\cat{E}$ 是满足 Giraud 公理（注~\ref{rem:ch11-giraud-locale-classifying}）的 Grothendieck Topos，$B \in \Obj(\cat{E})$。利用 Giraud 六条公理证明切片范畴 $\cat{E}/B$ 依然是一个 Grothendieck Topos（这是“Topos 理论基本定理”的 Grothendieck 版本）。
+  \item \hard \textbf{切片 Topos 与 Giraud 公理}：设 $\cat{E}$ 是满足 Giraud 公理（定理~\ref{thm:ch11-giraud}）的 Grothendieck Topos，$B \in \Obj(\cat{E})$。利用 Giraud 公理证明切片范畴 $\cat{E}/B$ 依然是一个 Grothendieck Topos（这是定理~\ref{thm:ch11-fundamental-topos} 的 Grothendieck 版本）。
   \item \codeex \textbf{有限拓扑的 Heyting 伴随与布尔性检测程序}：扩展本章的 Haskell 或 TypeScript 代码，对任意给定有限拓扑 $\mathrm{Open}(X)$ 穷举验证伴随律 $c \le (a \Rightarrow b) \iff (a \land c) \le b$ 与三重否定恒等式 $\neg\neg\neg a = \neg a$，并编写判定函数检查 $\mathrm{Open}(X)$ 何时退化为布尔代数（提示：测试离散拓扑、平庸拓扑、Sierpiński 拓扑以及 $X = \{1, 2, 3\}$ 上的三开集链 $\{\emptyset, \{1\}, \{1,2\}, X\}$）。
 \end{exercises}

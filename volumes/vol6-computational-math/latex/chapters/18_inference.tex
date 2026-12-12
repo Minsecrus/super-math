@@ -6,17 +6,19 @@
 \begin{intuition}[从参数坐标依赖性到高维几何与收缩估计]
 估计一枚硬币的正面概率时，既可用概率 $p\in(0,1)$ 参数化，也可用对数胜算 $\theta=\log\frac{p}{1-p}\in\R$ 参数化。当 $p$ 靠近 $0$ 时，$p$ 的微小变动对应 $\theta$ 的剧烈跃迁；若直接按欧氏步长作梯度下降，优化轨迹会随参数写法剧烈变形。与此同时，现代统计学在维度 $d$ 远超样本量 $n$ 时，以及在经典欧氏多维均值估计（$d\ge 3$）中，均偏离了低维直觉：在 $d\gg n$ 的线性回归里，全局设计阵秩亏却不妨碍 $\ell_1$ 正则（Lasso）以接近神谕速率恢复稀疏真值；而在三维以上各向同性高斯均值估计中，样本均值在全部参数空间上均被一个带有偏差的非线性收缩估计量严格占优。
 
-本章围绕三条核心主线建立现代数理统计的几何与非渐近骨架：
+本章系统构建现代数理统计学的完整理论体系，涵盖经典参数推断、信息几何、分布无关不确定性量化、高维估计、因果推断与应用建模桥梁：
 \begin{enumerate}
-  \item \textbf{指数族与渐近理论}：以充分统计量与对数配分函数的 Legendre--Bregman 凸对偶统一极大似然估计，并刻画一般 M-估计的渐近线性化与三明治协方差；
-  \item \textbf{信息下界与信息几何}：建立多元 Cram\'er--Rao 精度极限，引入 Fisher--Rao 黎曼度规、$\alpha$-联络对偶平坦几何与重参数化协变的自然梯度法；
-  \item \textbf{高维估计与收缩现象}：严格证明限制特征值（RE）条件下的高维 Lasso 非渐近误差界、核范数低秩补全机制，以及 $d\ge 3$ 时的 James--Stein 严格占优定理。
+  \item \textbf{经典参数推断、假设检验与线性/广义线性模型}：以指数族对数配分函数的 Legendre--Bregman 凸对偶统一极大似然与 M-估计，证明 Rao--Blackwell 与 Lehmann--Scheff\'e 一致最小方差无偏估计（UMVUE）、Neyman--Pearson 基本引理、三大渐近检验（Wilks 似然比、Wald、Rao 得分）、置信集对偶、Gauss--Markov BLUE 与广义线性模型（GLM / IRLS）；
+  \item \textbf{信息几何、重采样、保形预测与多重检验}：建立多元 Cram\'er--Rao 精度极限、Fisher--Rao 度规与 $\alpha$-联络自然梯度，并系统展开 Bootstrap/Jackknife、基于可交换性的有限样本分布无关分裂保形预测，以及控制错误发现率（FDR）的 Benjamini--Hochberg 过程；
+  \item \textbf{高维估计、因果推断与现代统计建模桥梁}：证明限制特征值（RE）下的 Lasso 非渐近界、核范数低秩补全与 James--Stein 严格占优定理，统一 Pearl 结构因果模型（$d$-分离与 $do$-演算）与 Rubin 潜在结果框架（倾向得分、双重稳健 AIPW、工具变量与去偏机器学习 DML），并贯通时间序列与空间统计、生存分析、贝叶斯渐近与 Dirichlet 过程、稳健统计及极值理论。
 \end{enumerate}
 \end{intuition}
 
 % ----------------------------------------------------------------------------
-\section{指数族、充分统计量、凸对偶与 M-估计渐近}\label{sec:ch18-exp-family}
+\section{经典参数推断：指数族、UMVUE、假设检验与广义线性模型}\label{sec:ch18-exp-family}
 % ----------------------------------------------------------------------------
+
+\subsection{指数族、充分统计量、凸对偶与 M-估计渐近}\label{subsec:ch18-exp-m}
 
 指数族囊括了高斯、Bernoulli、Poisson、Gamma 与多项分布等绝大多数参数统计模型，其解析简洁性源于对数配分函数的凸几何结构。
 
@@ -106,9 +108,192 @@
 (3) \textbf{不等时长 Poisson 计数}：独立观测 $Y_k\sim\mathrm{Poisson}(t_k\lambda)$（固定曝光时长 $t_k>0$，$k=1,\dots,m$），总时长 $T=\sum_k t_k$。联合对数似然 $\ell(\lambda)=\bigl(\sum_k Y_k\bigr)\log\lambda - T\lambda + \text{const}$ 仅通过总计数 $S=\sum_k Y_k$ 依赖数据，故汇总估计 $\widehat\lambda_{\mathrm{MLE}}=S/T$ 为充分统计量函数，其方差 $\lambda/T$ 精确达到 Cram\'er--Rao 下界；若误用各段速率等权平均 $\widetilde\lambda = \frac{1}{m}\sum_k Y_k/t_k$，虽仍无偏，方差却膨胀为 $\frac{\lambda}{m^2}\sum_k t_k^{-1} \ge \lambda/T$（由 Cauchy--Schwarz 不等式，仅当各 $t_k$ 相等时取等）。
 \end{example}
 
+\subsection{Rao--Blackwell 与 Lehmann--Scheff\'e 一致最小方差无偏估计}\label{subsec:ch18-umvue}
+
+例~\ref{ex:ch18-bernoulli-gauss}(3) 展示了充分统计量在方差缩减中的决定性作用。在有限样本下，如何从任意粗糙无偏估计构造出在全体参数空间上方差一致最小的\textbf{一致最小方差无偏估计}（UMVUE）？关键概念是充分统计量的\textbf{完备性}。
+
+\begin{definition}[完备充分统计量]\label{def:ch18-complete-suff}
+设参数分布族 $\{P_\theta : \theta\in\Theta\}$ 下统计量 $T = T(X)$ 为充分统计量。称 $T$ 为\textbf{完备统计量}（complete statistic），若对任意可测函数 $g$，只要对一切 $\theta\in\Theta$ 皆有 $\E_\theta[g(T)] = 0$，必推出对一切 $\theta\in\Theta$ 成立 $P_\theta(g(T)=0)=1$（即 $T$ 不存在非平凡零期望无偏估计）。
+\end{definition}
+
+\begin{theorem}[Rao--Blackwell 定理与 Lehmann--Scheff\'e UMVUE 定理]\label{thm:ch18-rb-ls}\idxtarget{idx:ch18-umvue}
+设统计量 $T = T(X)$ 是参数 $\theta\in\Theta$ 的充分统计量，$\delta(X)$ 是可估函数 $\gamma(\theta)\in\R$ 的任一有限方差无偏估计量（$\E_\theta[\delta(X)]=\gamma(\theta)$）。定义条件期望 $\delta^*(T) \coloneqq \E[\delta(X)\mid T]$。则：
+\begin{enumerate}
+  \item \textbf{Rao--Blackwell 方差缩减}：$\delta^*(T)$ 与 $\theta$ 无关（是合法统计量）、仍是 $\gamma(\theta)$ 的无偏估计，且对一切 $\theta\in\Theta$ 与任意凸损失函数 $L(\cdot,\gamma(\theta))$ 成立
+  \begin{equation}\label{eq:ch18-rb}
+  \begin{aligned}
+    \Var_\theta\bigl(\delta^*(T)\bigr) &\le \Var_\theta\bigl(\delta(X)\bigr), \\
+    \E_\theta\bigl[L(\delta^*(T),\gamma(\theta))\bigr] &\le \E_\theta\bigl[L(\delta(X),\gamma(\theta))\bigr],
+  \end{aligned}
+  \end{equation}
+  方差等号成立当且仅当 $\delta(X)=\delta^*(T)$ 几乎必然成立。
+  \item \textbf{Lehmann--Scheff\'e 唯一性}：若 $T$ 进一步是\textbf{完备充分统计量}，则 $\delta^*(T)$（以及任意基于 $T$ 构造的 $\gamma(\theta)$ 的无偏估计量）是 $\gamma(\theta)$ 几乎必然唯一的\textbf{一致最小方差无偏估计量（UMVUE）}。
+  \item \textbf{满秩指数族的完备性}：若正则指数族 \eqref{eq:ch18-exp-fam} 的自然参数空间 $\Theta\subseteq\R^d$ 包含一个非空 $d$ 维开球，则对独立同分布样本，充分统计量 $S_n = \sum_{i=1}^n T(X_i)$ 必为完备充分统计量。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 因 $T$ 充分，给定 $T$ 时 $X$ 的条件分布不依赖 $\theta$，故 $\delta^*(T)=\E[\delta(X)\mid T]$ 为与 $\theta$ 无关的统计量。由条件期望塔性质，$\E_\theta[\delta^*(T)] = \E_\theta[\E[\delta(X)\mid T]] = \E_\theta[\delta(X)] = \gamma(\theta)$。由全方差公式，
+\[
+  \Var_\theta\bigl(\delta(X)\bigr)
+  = \Var_\theta\bigl(\E[\delta(X)\mid T]\bigr) + \E_\theta\bigl[\Var_\theta(\delta(X)\mid T)\bigr]
+  \ge \Var_\theta\bigl(\delta^*(T)\bigr),
+\]
+取等当且仅当 $\Var_\theta(\delta(X)\mid T)=0$ a.s.，即 $\delta(X)=\delta^*(T)$ a.s.。对一般凸损失 $L$，直接应用条件 Jensen 不等式 $L(\E[\delta(X)\mid T],\gamma(\theta)) \le \E[L(\delta(X),\gamma(\theta))\mid T]$ 并取外层期望即得 \eqref{eq:ch18-rb}。
+
+(2) 设 $\widetilde\delta(X)$ 为 $\gamma(\theta)$ 的任一其他有限方差无偏估计量，作 Rao--Blackwell 化得 $\widetilde\delta^*(T)\coloneqq\E[\widetilde\delta(X)\mid T]$。因 $\E_\theta[\delta^*(T)-\widetilde\delta^*(T)] = \gamma(\theta)-\gamma(\theta) = 0$ 对一切 $\theta\in\Theta$ 成立，由 $T$ 的完备性立得 $\delta^*(T) = \widetilde\delta^*(T)$（$P_\theta$-a.s.），结合 (1) 便有 $\Var_\theta(\delta^*(T)) = \Var_\theta(\widetilde\delta^*(T)) \le \Var_\theta(\widetilde\delta(X))$，故 $\delta^*(T)$ 为唯一 UMVUE。
+
+(3) 设 $S_n$ 诱导测度为 $p_\theta(s) = \exp(\langle\theta, s\rangle - n A(\theta))\,\dd\nu_S(s)$。若 $\E_\theta[g(S_n)]=0$ 对 $\Theta$ 内开球 $B(\theta_0, r)$ 中所有 $\theta$ 成立，则将 $g = g^+ - g^-$ 拆为正负部，立知两个非负有限测度 $e^{\langle\theta_0,s\rangle}g^\pm(s)\,\dd\nu_S(s)$ 的双边 Laplace 变换在原点邻域上处处相等；由 Laplace 变换唯一性知两测度相等，即 $g(S_n)=0$ a.s.。
+\end{proof}
+
+\subsection{假设检验理论、三大渐近检验与置信集对偶}\label{subsec:ch18-testing}
+
+除点估计外，统计推断的另一大支柱是对参数假设 $H_0:\theta\in\Theta_0$（零假设）与 $H_1:\theta\in\Theta_1$（备择假设）作出决策。一个\textbf{随机化检验函数}（randomized test）为可测映射 $\phi:\mathcal{X}\to[0,1]$，观测到 $x$ 时以概率 $\phi(x)$ 拒绝 $H_0$。记\textbf{功效函数}（power function）为 $\beta_\phi(\theta) \coloneqq \E_\theta[\phi(X)]$：当 $\theta\in\Theta_0$ 时 $\beta_\phi(\theta)$ 为第一类错误概率（拒真），若 $\sup_{\theta\in\Theta_0}\beta_\phi(\theta)\le\alpha$ 则称 $\phi$ 为水平（level）$\alpha$ 检验；当 $\theta\in\Theta_1$ 时 $1-\beta_\phi(\theta)$ 为第二类错误概率（纳伪）。若水平 $\alpha$ 检验 $\phi^*$ 对一切水平 $\alpha$ 检验 $\phi$ 及一切 $\theta\in\Theta_1$ 均满足 $\beta_{\phi^*}(\theta)\ge\beta_\phi(\theta)$，称 $\phi^*$ 为\textbf{一致最大功效（UMP）检验}。
+
+\begin{theorem}[Neyman--Pearson 基本引理]\label{thm:ch18-neyman-pearson}\idxtarget{idx:ch18-neyman-pearson}
+考虑简单零假设 $H_0: X\sim P_0$ 对简单备择假设 $H_1: X\sim P_1$，记 $f_0,f_1$ 为关于支配测度 $\mu$（如 $\mu=P_0+P_1$）的密度函数。对任意显著性水平 $\alpha\in(0,1)$：
+\begin{enumerate}
+  \item \textbf{存在性}：存在临界阈值 $k\ge 0$ 与边界随机化概率 $\gamma\in[0,1]$，使\textbf{似然比检验}
+  \begin{equation}\label{eq:ch18-np-test}
+    \phi^*(x) \coloneqq \begin{cases}
+      1, & f_1(x) > k\, f_0(x), \\
+      \gamma, & f_1(x) = k\, f_0(x), \\
+      0, & f_1(x) < k\, f_0(x)
+    \end{cases}
+  \end{equation}
+  精确达到大小（size）$\E_{P_0}[\phi^*(X)] = \alpha$。
+  \item \textbf{最优性}：若检验 $\phi^*$ 具形式 \eqref{eq:ch18-np-test} 且满足 $\E_{P_0}[\phi^*] = \alpha$，则对一切满足 $\E_{P_0}[\phi]\le\alpha$ 的检验 $\phi$，必有功效占优 $\E_{P_1}[\phi^*] \ge \E_{P_1}[\phi]$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 定义生存函数 $G(t) \coloneqq P_0\bigl(f_1(X) > t f_0(X)\bigr)$（$t\ge 0$）。$G(t)$ 单调非增、右连续且 $\lim_{t\to\infty} G(t) = P_0(f_0(X)=0, f_1(X)>0) = 0$。令 $k \coloneqq \inf\{t\ge 0 : G(t) \le \alpha\} \in [0,\infty)$。当 $k>0$ 时左极限 $G(k^-) = P_0(f_1(X)\ge k f_0(X)) \ge \alpha \ge G(k)$；当 $k=0$ 时约定 $G(0^-)\coloneqq 1 \ge \alpha \ge G(0) = P_0(f_1(X)>0)$。记边界质量 $p_k \coloneqq G(k^-) - G(k) = P_0(f_1(X) = k f_0(X))$：若 $p_k = 0$ 取 $\gamma=0$，否则取 $\gamma \coloneqq \frac{\alpha - G(k)}{p_k} \in [0,1]$。则直接计算得 $\E_{P_0}[\phi^*] = G(k) + \gamma\, p_k = \alpha$。
+
+(2) 任取满足 $\E_{P_0}[\phi]\le\alpha$ 的检验 $\phi:\mathcal{X}\to[0,1]$。逐点核验乘积 $(\phi^*(x)-\phi(x))(f_1(x)-k f_0(x))$ 的符号：
+\begin{itemize}
+  \item 当 $f_1(x) > k f_0(x)$ 时，$\phi^*(x)=1\ge\phi(x)$，两因子皆非负；
+  \item 当 $f_1(x) < k f_0(x)$ 时，$\phi^*(x)=0\le\phi(x)$，两因子皆非正；
+  \item 当 $f_1(x) = k f_0(x)$ 时，第二因子为零。
+\end{itemize}
+因此对一切 $x\in\mathcal{X}$ 恒有 $\bigl(\phi^*(x)-\phi(x)\bigr)\bigl(f_1(x)-k f_0(x)\bigr) \ge 0$。两端关于 $\mu$ 积分：
+\[
+  \E_{P_1}[\phi^*] - \E_{P_1}[\phi]
+  \ge k\bigl(\E_{P_0}[\phi^*] - \E_{P_0}[\phi]\bigr)
+  = k\bigl(\alpha - \E_{P_0}[\phi]\bigr)
+  \ge 0,
+\]
+其中最后一步用到 $k\ge 0$ 与 $\E_{P_0}[\phi]\le\alpha$。即证 $\phi^*$ 具有最大功效。
+\end{proof}
+
+当一维参数族具有\textbf{单调似然比}（MLR）性质（例如任意单参数正则指数族）时，\textbf{Karlin--Rubin 定理}将 Neyman--Pearson 引理直接推广至单侧复合假设 $H_0:\theta\le\theta_0$ 对 $H_1:\theta>\theta_0$，给出关于充分统计量 $T(X)$ 的单侧 UMP 检验。对于高维参数与一般光滑约束的复合假设检验，经典渐近统计给出了互为等价的三大检验统计量。
+
+\begin{proposition}[三大渐近检验：Wilks 似然比、Wald 与 Rao 得分检验]\label{prop:ch18-test-triad}\idxtarget{idx:ch18-lrt-wald-score}
+设 $X_1,\dots,X_n\stackrel{\mathrm{i.i.d.}}{\sim} p_\theta$（$\theta\in\Theta\subseteq\R^d$ 满足定义~\ref{def:ch18-fisher} 的正则条件且 $I(\theta)\succ 0$），总对数似然 $\ell_n(\theta) \coloneqq \sum_{i=1}^n \log p_\theta(X_i)$。考虑光滑等式约束零假设 $H_0: g(\theta) = 0$（$g:\R^d\to\R^r$，在真值 $\theta_0$ 处 Jacobian $J_g(\theta_0)\in\R^{r\times d}$ 行满秩，$1\le r\le d$）。记无约束极大似然估计为 $\widehat\theta_n$，在 $g(\theta)=0$ 约束下的极大似然估计为 $\widetilde\theta_n$。定义三大检验统计量：
+\begin{enumerate}
+  \item \textbf{Wilks 似然比统计量}（LRT）：$\Lambda_n \coloneqq 2\bigl[\ell_n(\widehat\theta_n) - \ell_n(\widetilde\theta_n)\bigr]$；
+  \item \textbf{Wald 统计量}（仅需无约束解 $\widehat\theta_n$）：$W_n \coloneqq n\, g(\widehat\theta_n)^T \bigl[J_g(\widehat\theta_n) I(\widehat\theta_n)^{-1} J_g(\widehat\theta_n)^T\bigr]^{-1} g(\widehat\theta_n)$；
+  \item \textbf{Rao 得分统计量}（Lagrange 乘子检验，仅需约束解 $\widetilde\theta_n$）：$S_n \coloneqq \frac{1}{n}\grad\ell_n(\widetilde\theta_n)^T I(\widetilde\theta_n)^{-1} \grad\ell_n(\widetilde\theta_n)$。
+\end{enumerate}
+则在零假设 $H_0$ 成立时，三者渐近等价且均依分布收敛于自由度为 $r$ 的卡方分布：
+\begin{equation}\label{eq:ch18-triad-chisq}
+  \Lambda_n,\, W_n,\, S_n \xrightarrow{d} \chi_r^2,
+  \qquad
+  \Lambda_n - W_n = o_{\Prob}(1),
+  \qquad
+  \Lambda_n - S_n = o_{\Prob}(1).
+\end{equation}
+\end{proposition}
+
+\begin{proof}[二次局部渐近正态展开论证]
+在真值 $\theta_0$ 处记标准化得分 $Z_n \coloneqq n^{-1/2} I(\theta_0)^{-1/2}\grad\ell_n(\theta_0) \xrightarrow{d} \mathcal{N}(0, I_d)$，并定义白化坐标 $u \coloneqq n^{1/2} I(\theta_0)^{1/2}(\theta - \theta_0)$ 与约束矩阵 $A \coloneqq J_g(\theta_0) I(\theta_0)^{-1/2} \in \R^{r\times d}$（行满秩）。记向 $A$ 的行空间正交投影的秩-$r$ 投影阵为 $P_A \coloneqq A^T(A A^T)^{-1} A$。由命题~\ref{prop:ch18-m-est}，二阶 Taylor 展开给出局部二次近似 $\ell_n(\theta) - \ell_n(\theta_0) = \langle Z_n, u\rangle - \frac{1}{2}\|u\|_2^2 + o_{\Prob}(1)$，线性化约束化为 $A u = 0$。于是：
+\begin{itemize}
+  \item 无约束极大值点为 $\widehat u_n = Z_n + o_{\Prob}(1)$，目标值 $\frac{1}{2}\|Z_n\|_2^2 + o_{\Prob}(1)$；
+  \item 约束极大值点为 $Z_n$ 在 $\ker(A)$ 上的正交投影 $\widetilde u_n = (I_d - P_A) Z_n + o_{\Prob}(1)$，目标值 $\frac{1}{2}\|(I_d - P_A) Z_n\|_2^2 + o_{\Prob}(1)$。
+\end{itemize}
+直接核对三大统计量：(1) $\Lambda_n = \|Z_n\|_2^2 - \|(I_d - P_A)Z_n\|_2^2 + o_{\Prob}(1) = \|P_A Z_n\|_2^2 + o_{\Prob}(1)$；(2) 由 Delta 方法 $n^{1/2} g(\widehat\theta_n) = A \widehat u_n + o_{\Prob}(1) = A Z_n + o_{\Prob}(1)$，代入得 $W_n = (A Z_n)^T (A A^T)^{-1}(A Z_n) + o_{\Prob}(1) = \|P_A Z_n\|_2^2 + o_{\Prob}(1)$；(3) 约束点得分满足 $n^{-1/2} I(\theta_0)^{-1/2}\grad\ell_n(\widetilde\theta_n) = Z_n - \widetilde u_n + o_{\Prob}(1) = P_A Z_n + o_{\Prob}(1)$，故 $S_n = \|P_A Z_n\|_2^2 + o_{\Prob}(1)$。因为 $Z_n\xrightarrow{d}\mathcal{N}(0,I_d)$ 且 $P_A$ 为秩-$r$ 正交投影，故 $\|P_A Z_n\|_2^2 \xrightarrow{d} \chi_r^2$，证毕。
+\end{proof}
+
+假设检验与区间估计构成精确对偶：接受域的集合反演即是置信集，而枢轴量则为构造精确有限样本置信区间提供直接途径。
+
+\begin{proposition}[置信集、枢轴量与检验--置信集对偶]\label{prop:ch18-ci-duality}
+\begin{enumerate}
+  \item \textbf{检验与置信集的精确对偶}：对每个 $\theta_0\in\Theta$，设 $A(\theta_0)\subseteq\mathcal{X}$ 为检验 $H_0:\theta=\theta_0$ 的水平 $\alpha$ 接受域（即 $P_{\theta_0}(X\in A(\theta_0)) \ge 1-\alpha$）。定义随机集 $C(X) \coloneqq \{\theta_0\in\Theta : X\in A(\theta_0)\}$，则 $C(X)$ 是覆盖概率至少为 $1-\alpha$ 的\textbf{置信集}（$\inf_{\theta\in\Theta} P_\theta(\theta\in C(X))\ge 1-\alpha$）。反之，给定任意 $1-\alpha$ 置信集 $C(X)$，令 $A(\theta_0) \coloneqq \{x : \theta_0\in C(x)\}$ 即得一族水平 $\alpha$ 检验的接受域。
+  \item \textbf{枢轴量法}（pivotal quantity）：若函数 $Q(X,\theta)$ 的概率分布完全不依赖未知参数 $\theta$，选取该已知分布的上下分位点 $q_1, q_2$ 使 $\Prob(q_1 \le Q(X,\theta) \le q_2) = 1-\alpha$，则反解集合 $\{\theta : q_1 \le Q(X,\theta) \le q_2\}$ 直接给出精确的 $1-\alpha$ 置信集。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+对任意 $\theta\in\Theta$，由定义事件 $\{\theta\in C(X)\}$ 与 $\{X\in A(\theta)\}$ 恒等，故 $P_\theta(\theta\in C(X)) = P_\theta(X\in A(\theta)) \ge 1-\alpha$，反之亦然；(2) 为取 $A(\theta_0)=\{x : q_1\le Q(x,\theta_0)\le q_2\}$ 的直接特例。
+\end{proof}
+
+\subsection{经典线性模型与广义线性模型（GLM）}\label{subsec:ch18-lm-glm}
+
+线性回归及其向非高斯指数族响应变量的推广——广义线性模型，是应用统计建模的核心支柱。
+
+\begin{theorem}[Gauss--Markov BLUE 定理与正态线性模型的精确 $t$/$F$ 分布]\label{thm:ch18-gauss-markov}\idxtarget{idx:ch18-gauss-markov}
+考察经典线性模型 $y = X\beta + \varepsilon$，其中设计矩阵 $X\in\R^{n\times p}$ 列满秩（$n > p$），误差向量满足零均值与同方差不相关假设 $\E[\varepsilon]=0$、$\Cov(\varepsilon)=\sigma^2 I_n$。记普通最小二乘（OLS）估计为 $\widehat\beta \coloneqq (X^T X)^{-1} X^T y$，投影阵 $P_X \coloneqq X(X^T X)^{-1} X^T$，残差平方和 $\mathrm{RSS} \coloneqq \|(I_n - P_X)y\|_2^2$ 与无偏方差估计 $\widehat\sigma^2 \coloneqq \frac{\mathrm{RSS}}{n-p}$。
+\begin{enumerate}
+  \item \textbf{Gauss--Markov 定理}：无需任何分布正态性假设，$\widehat\beta$ 是\textbf{最佳线性无偏估计量（BLUE）}——对任意线性无偏估计 $\widetilde\beta = C y$（满足 $\E[Cy]=\beta\ \forall\beta\iff CX=I_p$），在半正定序下恒有
+  \begin{equation}\label{eq:ch18-blue}
+    \Cov(\widetilde\beta) \succeq \Cov(\widehat\beta) = \sigma^2 (X^T X)^{-1}.
+  \end{equation}
+  \item \textbf{正态误差下的精确 $t$/$F$ 枢轴推断}：若进一步假定 $\varepsilon\sim\mathcal{N}(0,\sigma^2 I_n)$，则 $\widehat\beta \sim \mathcal{N}(\beta, \sigma^2(X^T X)^{-1})$ 与 $\mathrm{RSS}/\sigma^2 \sim \chi_{n-p}^2$ 相互独立，从而每个系数对应精确 Student-$t$ 枢轴量：
+  \[
+    T_j \coloneqq \frac{\widehat\beta_j - \beta_j}{\widehat\sigma\sqrt{[(X^T X)^{-1}]_{jj}}} \sim t_{n-p}.
+  \]
+  更一般地，对线性零假设 $H_0: R\beta = r_0$（$R\in\R^{q\times p}$ 行满秩，记约束最小二乘残差平方和为 $\mathrm{RSS}_0$），$F$ 检验统计量精确服从 $F$ 分布：
+  \[
+    F \coloneqq \frac{(\mathrm{RSS}_0 - \mathrm{RSS})/q}{\mathrm{RSS}/(n-p)} \sim F_{q,\, n-p}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 令 $D \coloneqq C - (X^T X)^{-1} X^T \in \R^{p\times n}$。由无偏条件 $CX=I_p$ 得 $DX = CX - (X^T X)^{-1}X^T X = 0$。从而交叉项 $D\bigl((X^T X)^{-1}X^T\bigr)^T = D X (X^T X)^{-1} = 0$，直接展开协方差：
+\[
+  \Cov(\widetilde\beta)
+  = \sigma^2 C C^T
+  = \sigma^2 (X^T X)^{-1} + \sigma^2 D D^T
+  \succeq \sigma^2 (X^T X)^{-1},
+\]
+取等当且仅当 $D=0$ 即 $\widetilde\beta = \widehat\beta$。
+
+(2) 令 $e \coloneqq (I_n - P_X) y = (I_n - P_X)\varepsilon$。因 $(X^T X)^{-1} X^T (I_n - P_X) = 0$，联合高斯向量 $(\widehat\beta, e)$ 互不相关故相互独立。投影阵 $I_n - P_X$ 对称幂等且迹为 $n - p$，故 $\mathrm{RSS}/\sigma^2 = \|(I_n-P_X)\varepsilon/\sigma\|_2^2 \sim \chi_{n-p}^2$，立得 $T_j\sim t_{n-p}$。对 $H_0: R\beta = r_0$，约束子空间与无约束列空间之正交补维数为 $q$，由 Cochran 正交分解，$(\mathrm{RSS}_0 - \mathrm{RSS})/\sigma^2 \sim \chi_q^2$ 且独立于 $\mathrm{RSS}/\sigma^2\sim\chi_{n-p}^2$，比值即服从 $F_{q,n-p}$。
+\end{proof}
+
+当响应变量 $Y_i$ 为二值分类、计数或正偏态分布时，线性高斯假设不再适用。广义线性模型将线性预测子通过单调连接函数嵌入离散型或连续型指数族。
+
+\begin{proposition}[广义线性模型（GLM）：典范连接、偏差与 IRLS / Fisher 得分迭代]\label{prop:ch18-glm}\idxtarget{idx:ch18-glm}
+设独立观测 $Y_i$ 服从单参数分散指数族
+\[
+  p(y_i;\theta_i,\phi) = \exp\!\left(\frac{y_i\theta_i - b(\theta_i)}{a(\phi)} + c(y_i,\phi)\right),
+\]
+其均值与方差由定理~\ref{thm:ch18-exp-duality} 给出：$\mu_i = b'(\theta_i)$、$\Var(Y_i) = a(\phi) b''(\theta_i) \eqqcolon a(\phi) V(\mu_i)$。给定光滑严格单调\textbf{连接函数}（link function）$g$ 将均值连结至线性预测子 $\eta_i \coloneqq x_i^T\beta = g(\mu_i)$：
+\begin{enumerate}
+  \item \textbf{典范连接}（canonical link）：当选取 $g = (b')^{-1}$ 使自然参数直接等于线性预测子 $\theta_i = \eta_i = x_i^T\beta$（如高斯取恒等、Bernoulli 取 logit、Poisson 取对数）时，$X^T y$ 为 $\beta$ 的充分统计量，对数似然 $\ell(\beta)$ 严格凹，得分方程化为残差正交条件 $X^T(y - \mu(\beta)) = 0$，且观测负 Hessian 与期望 Fisher 信息阵精确相等。
+  \item \textbf{偏差与 Bregman 散度}：定义\textbf{偏差}（deviance）为拟合模型与饱和模型（$\widetilde\mu_i = y_i$）两倍缩放对数似然差，由式~\eqref{eq:ch18-kl-bregman} 恰等于 Bregman 散度和：
+  \[
+    D(y;\widehat\mu)
+    \coloneqq 2 a(\phi)\bigl[\ell_{\mathrm{sat}}(y) - \ell(\widehat\mu;y)\bigr]
+    = 2\sum_{i=1}^n D_{b^*}(y_i, \widehat\mu_i).
+  \]
+  \item \textbf{Fisher 得分法与迭代重加权最小二乘（IRLS）}：对一般连接函数 $g$，记工作权重对角阵 $W_{ii}(\beta) \coloneqq \bigl[V(\mu_i) g'(\mu_i)^2\bigr]^{-1}$ 与工作响应 $z_i^{(t)} \coloneqq \eta_i^{(t)} + g'(\mu_i^{(t)})(y_i - \mu_i^{(t)})$。则得分梯度为 $\grad\ell(\beta) = \frac{1}{a(\phi)} X^T W \diag(g'(\mu))(y-\mu)$，期望 Fisher 信息阵为 $\mathcal{I}(\beta) = \frac{1}{a(\phi)} X^T W X$，故 Fisher 得分一步更新 $\beta^{(t+1)} = \beta^{(t)} + \mathcal{I}(\beta^{(t)})^{-1}\grad\ell(\beta^{(t)})$ 精确化为加权最小二乘步（\textbf{IRLS}）：
+  \begin{equation}\label{eq:ch18-irls}
+    \beta^{(t+1)} = \bigl(X^T W^{(t)} X\bigr)^{-1} X^T W^{(t)} z^{(t)}.
+  \end{equation}
+  在典范连接下 $W_{ii} = V(\mu_i)$，IRLS 与 Newton--Raphson 法完全重合。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[(3) 的链式法则验证]
+由链式法则，$\frac{\partial\ell}{\partial\beta_j} = \sum_{i=1}^n \frac{y_i-\mu_i}{a(\phi)}\frac{\dd\theta_i}{\dd\mu_i}\frac{\dd\mu_i}{\dd\eta_i} x_{ij} = \sum_{i=1}^n \frac{y_i-\mu_i}{a(\phi) V(\mu_i) g'(\mu_i)} x_{ij}$。因 $W_{ii} g'(\mu_i) = [V(\mu_i)g'(\mu_i)]^{-1}$，写成矩阵形式即 $\grad\ell(\beta) = a(\phi)^{-1} X^T W \diag(g'(\mu))(y-\mu)$。利用 $\Cov(y) = a(\phi)\diag(V(\mu_i))$ 计算得分协方差即得 $\mathcal{I}(\beta) = a(\phi)^{-1} X^T W X$。代入 $\beta^{(t+1)} = \beta^{(t)} + (X^T W^{(t)} X)^{-1} X^T W^{(t)} \diag(g'(\mu^{(t)}))(y-\mu^{(t)})$ 并提出 $(X^T W^{(t)} X)^{-1} X^T W^{(t)}$（利用 $\eta^{(t)} = X\beta^{(t)}$）即证 \eqref{eq:ch18-irls}。
+\end{proof}
+
 % ----------------------------------------------------------------------------
-\section{Fisher 信息、Cram\'er--Rao 下界与信息几何}\label{sec:ch18-info-geometry}
+\section{信息几何、重采样推断、保形预测与多重检验}\label{sec:ch18-info-geometry}
 % ----------------------------------------------------------------------------
+
+\subsection{Fisher 信息、Cram\'er--Rao 下界与信息几何}\label{subsec:ch18-info-geom}
 
 渐近协方差 $I(\theta_0)^{-1}$ 并非偶然出现的极限，而是所有正则无偏估计量在有限样本下都无法逾越的精度下界，同时它赋予参数空间以自然的黎曼度规。
 
@@ -230,9 +415,104 @@
 \end{itemize}
 \end{pitfall}
 
+\subsection{重采样推断：Bootstrap、Jackknife 与保形预测}\label{subsec:ch18-resampling-conformal}
+
+经典渐近推断依赖解析推导信息矩阵与正态极限；当统计量复杂（如中位数、特征值或黑箱机器学习预测器）或样本量有限时，基于数据再抽样与样本可交换性的非参数不确定性量化方法发挥关键作用。
+
+\begin{proposition}[Efron 自助法（Bootstrap）与刀切法（Jackknife）]\label{prop:ch18-bootstrap-jackknife}\idxtarget{idx:ch18-bootstrap-jackknife}
+设 $X_1,\dots,X_n\stackrel{\mathrm{i.i.d.}}{\sim} F$，经验分布 $\widehat{F}_n \coloneqq \frac{1}{n}\sum_{i=1}^n \delta_{X_i}$，目标统计泛函为 $\theta = T(F)$，代入估计为 $\widehat\theta = T(\widehat{F}_n)$。
+\begin{enumerate}
+  \item \textbf{非参数自助法}（Efron bootstrap）：以经验分布 $\widehat{F}_n$ 替代未知总体 $F$，有放回抽取自助样本 $X_1^*,\dots,X_n^*\stackrel{\mathrm{i.i.d.}}{\sim}\widehat{F}_n$（经验分布 $\widehat{F}_n^*$），用条件分布 $\Law\bigl(\sqrt{n}(T(\widehat{F}_n^*)-T(\widehat{F}_n))\mid X_{1:n}\bigr)$ 逼近真实抽样分布 $\Law\bigl(\sqrt{n}(T(\widehat{F}_n)-T(F))\bigr)$。若泛函 $T$ 在 $F$ 处沿经验过程方向满足 Hadamard 可微（例如光滑函数、分位数与正则 M-估计），则自助分布依概率弱收敛至相同极限高斯分布，从而保证方差估计与分位数置信区间的一阶（在学生化自助下更达二阶 $O(n^{-1})$）一致性；但在边界奇异统计量（如 $\mathrm{Unif}[0,\theta]$ 的样本最大值 $\max_i X_i$，自助样本恰以概率 $1-(1-1/n)^n\to 1-e^{-1}$ 重复命中原最大值）上自助法失效。
+  \item \textbf{刀切法}（Jackknife）：记删去第 $i$ 个样本后的留一估计为 $\widehat\theta_{(-i)}$，均值 $\bar\theta_{(\cdot)} \coloneqq \frac{1}{n}\sum_{i=1}^n \widehat\theta_{(-i)}$。定义刀切偏差校正与方差估计：
+  \[
+    \widehat{\mathrm{Bias}}_{\mathrm{jack}} \coloneqq (n-1)\bigl(\bar\theta_{(\cdot)} - \widehat\theta\bigr),
+    \qquad
+    \widehat{V}_{\mathrm{jack}} \coloneqq \frac{n-1}{n}\sum_{i=1}^n \bigl(\widehat\theta_{(-i)} - \bar\theta_{(\cdot)}\bigr)^2.
+  \]
+  当 $\E[\widehat\theta] = \theta + c_1/n + O(n^{-2})$ 时，$\widehat\theta - \widehat{\mathrm{Bias}}_{\mathrm{jack}}$ 精确消去一阶 $O(1/n)$ 偏差；且对任意 $(n-1)$ 样本对称统计量 $\widehat\theta_{n-1}$，由 Efron--Stein 不等式恒有期望保守界 $\frac{n}{n-1}\E[\widehat{V}_{\mathrm{jack}}] = \E\bigl[\sum_{i=1}^n(\widehat\theta_{(-i)}-\bar\theta_{(\cdot)})^2\bigr] \ge \Var(\widehat\theta_{n-1})$（在光滑统计量上渐近无偏，而对非光滑中位数等统计量刀切方差可能不一致）。
+\end{enumerate}
+\end{proposition}
+
+自助法与刀切法仍依赖大样本渐近一致性；相反，\textbf{分裂保形预测}（split conformal prediction）对预测模型的结构与底层数据分布不作任何参数假设，仅凭样本可交换性即可提供精确的有限样本覆盖保证。
+
+\begin{theorem}[分裂保形预测的有限样本分布无关覆盖定理]\label{thm:ch18-conformal}\idxtarget{idx:ch18-conformal-prediction}
+设预先在独立训练集 $\mathcal{D}_{\mathrm{tr}}$ 上拟合了任意预测模型 $\widehat{f}$ 并定义非一致性得分函数 $s(x,y)\in\R$（例如回归残差 $s(x,y) = |y - \widehat{f}(x)|$）。设校准集 $\mathcal{D}_{\mathrm{cal}} = \{(X_1,Y_1),\dots,(X_n,Y_n)\}$ 与待测点 $(X_{n+1},Y_{n+1})$ 联合满足\textbf{可交换性}（exchangeability，即任意置换不改变联合分布，弱于独立同分布假设）。记校准得分 $S_i \coloneqq s(X_i,Y_i)$（$i=1,\dots,n$），对任意目标误覆盖率 $\alpha\in(0,1)$，令 $k \coloneqq \lceil(1-\alpha)(n+1)\rceil$，定义阈值 $\widehat{q}_{1-\alpha}$ 为 $\{S_1,\dots,S_n\}$ 的第 $k$ 小顺序统计量 $S_{(k)}$（当 $k > n$ 时令 $\widehat{q}_{1-\alpha}\coloneqq +\infty$），并构造预测集合
+\begin{equation}\label{eq:ch18-conformal-set}
+  \widehat{C}(x) \coloneqq \bigl\{y : s(x,y) \le \widehat{q}_{1-\alpha}\bigr\}.
+\end{equation}
+则对任意样本量 $n\ge 1$、任意联合分布与任意预测器 $\widehat{f}$，精确成立有限样本覆盖下界：
+\begin{equation}\label{eq:ch18-conformal-bound}
+  \Prob\bigl(Y_{n+1} \in \widehat{C}(X_{n+1})\bigr) \ge 1 - \alpha.
+\end{equation}
+进一步，若得分 $(S_1,\dots,S_{n+1})$ 几乎必然两两互异（连续分布），则同时成立紧上界：
+\[
+  1 - \alpha \le \Prob\bigl(Y_{n+1} \in \widehat{C}(X_{n+1})\bigr) < 1 - \alpha + \frac{1}{n+1}.
+\]
+\end{theorem}
+
+\begin{proof}
+若 $k > n$ 则 $\widehat{q}_{1-\alpha}=+\infty$，覆盖概率为 $1 \ge 1-\alpha$。下设 $1\le k\le n$。记全部 $n+1$ 个得分 $\{S_1,\dots,S_n,S_{n+1}\}$ 排序后的顺序统计量为 $\widetilde{S}_{(1)}\le\cdots\le\widetilde{S}_{(n+1)}$，校准集 $n$ 个得分排序后为 $S_{(1)}\le\cdots\le S_{(n)}$。先证一个对含结（重值）情形亦严格成立的确定性等价关系：
+\[
+  S_{n+1} \le S_{(k)} \iff S_{n+1} \le \widetilde{S}_{(k)}.
+\]
+事实上，若 $S_{n+1} \le \widetilde{S}_{(k)}$，从全体 $n+1$ 个数中删去 $S_{n+1}$ 后，剩余 $n$ 个数的第 $k$ 小值必为 $\widetilde{S}_{(k+1)} \ge \widetilde{S}_{(k)} \ge S_{n+1}$，即 $S_{n+1}\le S_{(k)}$；反之，若 $S_{n+1} > \widetilde{S}_{(k)}$，则 $\widetilde{S}_{(1)},\dots,\widetilde{S}_{(k)}$ 均严格小于 $S_{n+1}$，因而全落于 $\{S_1,\dots,S_n\}$ 中，故 $S_{(k)} = \widetilde{S}_{(k)} < S_{n+1}$。
+
+由定义，$Y_{n+1}\in\widehat{C}(X_{n+1}) \iff S_{n+1}\le S_{(k)} \iff S_{n+1}\le\widetilde{S}_{(k)}$。因得分函数固定且 $(X_1,Y_1),\dots,(X_{n+1},Y_{n+1})$ 可交换，得分向量 $(S_1,\dots,S_{n+1})$ 亦严格可交换。给定无序多重集 $\mathcal{M} = \{\!\{S_1,\dots,S_{n+1}\}\!\}$ 时，$S_{n+1}$ 等可能取 $\mathcal{M}$ 中的任意一个元素。而 $\mathcal{M}$ 中至少有 $k$ 个元素不超过 $\widetilde{S}_{(k)}$，故条件概率满足
+\[
+  \Prob\bigl(S_{n+1}\le\widetilde{S}_{(k)} \mid \mathcal{M}\bigr)
+  \ge \frac{k}{n+1}
+  = \frac{\lceil(1-\alpha)(n+1)\rceil}{n+1}
+  \ge 1 - \alpha.
+\]
+对 $\mathcal{M}$ 取期望即证 \eqref{eq:ch18-conformal-bound}。当得分几乎必然无重值时，$\mathcal{M}$ 中\emph{恰好}有 $k$ 个元素不超过 $\widetilde{S}_{(k)}$，故覆盖概率精确等于 $\frac{k}{n+1} < \frac{(1-\alpha)(n+1)+1}{n+1} = 1 - \alpha + \frac{1}{n+1}$。
+\end{proof}
+
+\subsection{多重假设检验与 Benjamini--Hochberg 错误发现率控制}\label{subsec:ch18-fdr}
+
+在基因组学、高维特征筛选与大规模实验评估中，常需同时检验成千上万个假设 $H_{0,1},\dots,H_{0,m}$。记真实零假设指标集为 $\mathcal{H}_0$（基数 $m_0 \coloneqq |\mathcal{H}_0|$），拒绝总数为 $R$，误拒数（假阳性数）为 $V \coloneqq |\{i\in\mathcal{H}_0 : H_{0,i}\text{ 被拒绝}\}|$。经典 Bonferroni 校正控制\textbf{族系错误率}（FWER $\coloneqq \Prob(V\ge 1)\le\alpha$）要求单次阈值低至 $\alpha/m$，在大规模检验中功效急剧丧失。现代大规模多重检验转而控制\textbf{错误发现比例} $\mathrm{FDP} \coloneqq \frac{V}{\max(R,1)}$ 的期望——\textbf{错误发现率}（False Discovery Rate, FDR）：
+\[
+  \mathrm{FDR} \coloneqq \E[\mathrm{FDP}] = \E\!\left[\frac{V}{\max(R, 1)}\right].
+\]
+
+\begin{theorem}[Benjamini--Hochberg（BH）过程与严格 FDR 控制]\label{thm:ch18-bh}\idxtarget{idx:ch18-fdr-bh}
+设 $m$ 个检验对应的 $p$-值排序为 $p_{(1)} \le p_{(2)} \le \cdots \le p_{(m)}$，给定目标水平 $q\in(0,1)$。\textbf{Benjamini--Hochberg（BH）过程}求最大指标
+\begin{equation}\label{eq:ch18-bh-rule}
+  k^* \coloneqq \max\left\{k\in\{1,\dots,m\} : p_{(k)} \le \frac{k}{m}\, q\right\}
+\end{equation}
+（若集合为空则令 $k^*=0$），并拒绝对应最小 $k^*$ 个 $p$-值的全部零假设（故 $R = k^*$）。假设全部真实零假设的 $p$-值 $\{p_i : i\in\mathcal{H}_0\}$ 满足超均匀性（$\Prob(p_i\le t)\le t$，$\forall t\in[0,1]$），且每个 $p_i$（$i\in\mathcal{H}_0$）独立于其余全部 $p$-值 $p_{-i}$。则 BH 过程严格满足有限样本控制：
+\begin{equation}\label{eq:ch18-bh-fdr}
+  \mathrm{FDR} \le \frac{m_0}{m}\, q \le q.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+将 FDR 拆解为全部真实零假设的逐项贡献：
+\[
+  \mathrm{FDR}
+  = \sum_{i\in\mathcal{H}_0} \E\!\left[\frac{\mathbf{1}\{H_{0,i}\text{ 被拒绝}\}}{\max(R, 1)}\right].
+\]
+固定任意 $i\in\mathcal{H}_0$，构造留一向量 $p^{(i\to 0)}$——将第 $i$ 位 $p_i$ 强行替换为 $0$ 而保持其余分量 $p_{-i}$ 不变，记在 $p^{(i\to 0)}$ 上运行 BH 过程所得的拒绝总数为 $R_i \coloneqq R(p^{(i\to 0)}) \ge 1$（因第 $i$ 项为 $0\le \frac{1}{m}q$，必至少拒绝 $1$ 个）。
+
+关键确定性观察：若在原向量 $p$ 上 $H_{0,i}$ 被 BH 拒绝（从而 $R\ge 1$ 且 $p_i \le \frac{R}{m} q$），则必有 $R = R_i$。理由如下：将 $p_i$ 减至 $0$ 只会使顺序统计量非增，故 $R_i \ge R$；反之若 $R_i = k > R$，则 $p^{(i\to 0)}$ 中至少有 $k$ 个分量不超过 $\frac{k}{m}q$（含 $p_i^{(i\to 0)}=0$ 及 $p_{-i}$ 中至少 $k-1$ 个分量），而原值亦满足 $p_i \le \frac{R}{m}q < \frac{k}{m}q$，这意味着原向量 $p$ 中也有至少 $k$ 个分量不超过 $\frac{k}{m}q$，与 \eqref{eq:ch18-bh-rule} 中 $R$ 的极大性矛盾。因此事件 $\{H_{0,i}\text{ 被拒绝}\}$ 蕴含 $R = R_i$ 与 $p_i \le \frac{R_i}{m}q$。
+
+注意到 $R_i$ 仅是 $p_{-i}$ 的函数，故与 $p_i$ 相互独立。对 $p_{-i}$ 取条件期望并利用超均匀性：
+\begin{align*}
+  \E\!\left[\frac{\mathbf{1}\{H_{0,i}\text{ 被拒绝}\}}{\max(R, 1)}\right]
+  &\le \E\!\left[\frac{\mathbf{1}\{p_i \le \frac{R_i}{m}q\}}{R_i}\right]
+   = \E\!\left[\frac{\Prob(p_i \le \frac{R_i}{m}q \mid p_{-i})}{R_i}\right] \\
+  &\le \E\!\left[\frac{(R_i q/m)}{R_i}\right]
+   = \frac{q}{m}.
+\end{align*}
+对全部 $m_0$ 个 $i\in\mathcal{H}_0$ 求和即证 \eqref{eq:ch18-bh-fdr}。
+\end{proof}
+
+需要补充的是：BH 过程在正相依（PRDS）条件下依然保持 \eqref{eq:ch18-bh-fdr} 有效；而在任意未知相依结构下，将阈值 $q$ 替换为 $q / H_m$（$H_m \coloneqq \sum_{k=1}^m k^{-1}\approx \ln m$）即可由 Benjamini--Yekutieli 过程保证无条件 FDR 控制。
+
 % ----------------------------------------------------------------------------
-\section{高维估计：Lasso 限制特征值界、低秩补全与 James--Stein 收缩}\label{sec:ch18-highdim}
+\section{高维估计、因果推断与现代统计建模桥梁}\label{sec:ch18-highdim}
 % ----------------------------------------------------------------------------
+
+\subsection{高维估计：Lasso 限制特征值界、低秩补全与 James--Stein 收缩}\label{subsec:ch18-highdim-lasso}
 
 当特征维数 $d$ 远大于样本数 $n$ 时，线性模型 $y = X\beta^* + \xi$ 的经验 Gram 矩阵 $\frac{1}{n}X^T X\in\R^{d\times d}$ 秩至多为 $n < d$，全局最小特征值必为 $0$，普通最小二乘不再唯一可解。然而若真参数 $\beta^*$ 具有低维结构（如仅有 $s\ll n$ 个非零坐标），我们只需在误差实际落入的低维锥上保证曲率非退化即可。
 
@@ -372,19 +652,227 @@
 只要 $\mu < \frac{1}{16s-1}$，即可显式取 $\kappa^2 = 1 - (16s-1)\mu > 0$。
 \end{example}
 
+\subsection{因果推断统一框架：结构因果模型、潜在结果与去偏机器学习}\label{subsec:ch18-causal}
+
+以上统计推断均围绕观测分布 $P(Y\mid X)$ 展开，但“相关性不等同于因果性”：预测在自然观测 $X=x$ 下 $Y$ 的条件均值，与主动施加外部干预将变量强制设为 $X=x$ 后 $Y$ 的分布截然不同。现代因果推断由 \textbf{Pearl 结构因果模型（SCM）}与 \textbf{Rubin 潜在结果框架}两大支柱构成，两者在数学上完全相容并共同支撑起高维去偏机器学习。
+
+\begin{definition}[Pearl 结构因果模型、干预与 $d$-分离]\label{def:ch18-scm}
+\begin{enumerate}
+  \item \textbf{结构因果模型}（Structural Causal Model, SCM）：四元组 $\mathcal{M} = (U, V, F, P(U))$，其中 $U$ 为外生隐变量，内生变量 $V = (V_1,\dots,V_m)$ 按有向无环图（因果 DAG）$G=(V,E)$ 的拓扑序由确定性结构方程生成：$V_i = f_i(\mathrm{pa}_i, U_i)$。当外生噪声 $U_i$ 相互独立（Markovian 模型）时，联合分布分解为 $p(v) = \prod_{i=1}^m p(v_i\mid \mathrm{pa}_i)$。
+  \item \textbf{$do$-干预与截断因子分解}：施加干预 $\mathrm{do}(X=x)$（$X\subseteq V$）对应将 $X$ 的结构方程替换为常数 $X \coloneqq x$、删去 $G$ 中所有指向 $X$ 的入边得到截断图 $G_{\overline{X}}$，从而诱导干预分布
+  \begin{equation}\label{eq:ch18-truncated-fac}
+    p\bigl(v \mid \mathrm{do}(X=x)\bigr)
+    = \begin{cases}
+      \displaystyle \prod_{V_i\notin X} p(v_i \mid \mathrm{pa}_i), & v_X = x, \\
+      0, & v_X \neq x.
+    \end{cases}
+  \end{equation}
+  \item \textbf{$d$-分离}（$d$-separation）：设 $\pi$ 是 $G$ 中连接节点 $a,b$ 的一条无向路径，$Z\subseteq V\setminus\{a,b\}$。称路径 $\pi$ 被 $Z$ \textbf{阻断}（blocked），若 $\pi$ 上存在节点 $w$ 满足以下两者之一：(a) $w$ 为非对撞点（链 $u\to w\to v$ 或分叉 $u\leftarrow w\to v$）且 $w\in Z$；(b) $w$ 为\textbf{对撞点}（collider，$u\to w\leftarrow v$），且 $w$ 本身及其全部后代节点均不属于 $Z$。若 $A,B$ 间所有路径均被 $Z$ 阻断，称 $Z$ 在 $G$ 中 $d$-分离 $A$ 与 $B$，记作 $(A\perp B\mid Z)_G$；它蕴含条件独立性 $A\perp B\mid Z$。
+\end{enumerate}
+\end{definition}
+
+借助 $d$-分离与图截断操作（记 $G_{\overline{X}}$ 为删去指向 $X$ 的所有入边之图，$G_{\underline{X}}$ 为删去自 $X$ 出发的所有出边之图），Pearl 建立了从纯观测数据识别干预分布的完备公理体系。
+
+\begin{theorem}[后门准则、前门准则与 $do$-演算三条规则]\label{thm:ch18-do-calculus}\idxtarget{idx:ch18-scm-do-calculus}
+设因果图 $G$ 与观测分布相容，记 $Z(W)$ 为 $Z$ 中在 $G_{\overline{X}}$ 里不是 $W$ 任意节点祖先的子集。
+\begin{enumerate}
+  \item \textbf{$do$-演算三条规则}（对任意互不相交子集 $X,Y,Z,W\subseteq V$）：
+  \begin{itemize}
+    \item \textbf{规则 1（观测插入/删除）}：若 $(Y\perp Z\mid X,W)_{G_{\overline{X}}}$，则 $p(y\mid\mathrm{do}(x),z,w) = p(y\mid\mathrm{do}(x),w)$；
+    \item \textbf{规则 2（干预与观测互换）}：若 $(Y\perp Z\mid X,W)_{G_{\overline{X}\underline{Z}}}$，则 $p(y\mid\mathrm{do}(x),\mathrm{do}(z),w) = p(y\mid\mathrm{do}(x),z,w)$；
+    \item \textbf{规则 3（干预插入/删除）}：若 $(Y\perp Z\mid X,W)_{G_{\overline{X}\overline{Z(W)}}}$，则 $p(y\mid\mathrm{do}(x),\mathrm{do}(z),w) = p(y\mid\mathrm{do}(x),w)$。
+  \end{itemize}
+  \item \textbf{后门准则与调整公式}（Backdoor Criterion）：若变量集 $Z$ 不含 $X$ 的任何后代，且阻断了 $X$ 与 $Y$ 间所有含指向 $X$ 箭头的路径（后门路径），则因果效应可由观测分布识别：
+  \begin{equation}\label{eq:ch18-backdoor}
+    p\bigl(y\mid\mathrm{do}(x)\bigr) = \sum_z p(y\mid x, z)\, p(z).
+  \end{equation}
+  \item \textbf{前门准则与调整公式}（Frontdoor Criterion）：即便 $X$ 与 $Y$ 间存在未观测混杂 $U$，若中介变量集 $M$ 拦截了所有 $X\to\cdots\to Y$ 的有向路径、$X$ 到 $M$ 无未阻断后门路径且 $X$ 阻断了 $M$ 到 $Y$ 的全部后门路径，则
+  \begin{equation}\label{eq:ch18-frontdoor}
+    p\bigl(y\mid\mathrm{do}(x)\bigr) = \sum_m p(m\mid x)\sum_{x'} p(y\mid m, x')\, p(x').
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[由 $do$-演算导出后门与前门调整公式]
+(2) 由全概率公式 $p(y\mid\mathrm{do}(x)) = \sum_z p(y\mid\mathrm{do}(x),z)p(z\mid\mathrm{do}(x))$。因 $Z$ 不含 $X$ 的后代，$(Z\perp X)_{G_{\overline{X}}}$，由规则 3 得 $p(z\mid\mathrm{do}(x))=p(z)$；又因 $Z$ 阻断 $X,Y$ 间全部后门路径，删去 $X$ 出边后 $(Y\perp X\mid Z)_{G_{\underline{X}}}$，由规则 2 得 $p(y\mid\mathrm{do}(x),z)=p(y\mid x,z)$，即证 \eqref{eq:ch18-backdoor}。
+(3) 类似地，$p(y\mid\mathrm{do}(x)) = \sum_m p(m\mid\mathrm{do}(x)) p(y\mid\mathrm{do}(x), m)$。由规则 2 得 $p(m\mid\mathrm{do}(x))=p(m\mid x)$ 及 $p(y\mid\mathrm{do}(x),m)=p(y\mid\mathrm{do}(x),\mathrm{do}(m))$；因 $M$ 拦截所有 $X\to Y$ 有向路，由规则 3 消去 $\mathrm{do}(x)$ 得 $p(y\mid\mathrm{do}(m))$；最后以 $X$ 为 $M\to Y$ 的后门调整集套用 \eqref{eq:ch18-backdoor} 即得 $p(y\mid\mathrm{do}(m)) = \sum_{x'}p(y\mid m,x')p(x')$，证得 \eqref{eq:ch18-frontdoor}。
+\end{proof}
+
+在随机对照试验与观测研究统计推断中，\textbf{Rubin 潜在结果框架}（Neyman--Rubin Potential Outcomes）直接将反事实结果定义为随机变量，与 SCM 精确对应（$Y(a) \equiv Y_{\mathrm{do}(A=a)}$）。
+
+\begin{definition}[潜在结果、SUTVA、可忽略性与倾向得分]\label{def:ch18-potential-outcomes}
+设每个个体对应二元处理 $A\in\{0,1\}$、协变量 $X\in\R^p$ 及一对潜在结果 $(Y(0), Y(1))$，目标因果量为\textbf{平均处理效应}（ATE）$\tau \coloneqq \E[Y(1) - Y(0)]$。建立如下三项核心识别假设：
+\begin{enumerate}
+  \item \textbf{稳定个体处理值假设}（SUTVA）：个体间无干扰且处理版本唯一，故观测结果满足一致性 $Y = A Y(1) + (1-A) Y(0) = Y(A)$；
+  \item \textbf{条件可忽略性}（无未观测混杂，ignorability）：$(Y(0), Y(1)) \perp A \mid X$；
+  \item \textbf{重叠性 / 正性}（positivity）：定义\textbf{倾向得分}（propensity score）$e(x) \coloneqq \Prob(A=1\mid X=x)$，存在常数 $\eta > 0$ 使 $\eta \le e(X) \le 1-\eta$ 几乎必然成立。
+\end{enumerate}
+\end{definition}
+
+在观测数据中当协变量 $X$ 维数较高时，直接按 $X$ 分层调整面临维数灾难。Rosenbaum--Rubin 定理指出，一维标量倾向得分 $e(X)$ 足以平衡全部混杂协变量；而将结果回归模型与逆概率加权结合，便得到具有二阶偏差抵消性质的双重稳健估计量。
+
+\begin{theorem}[Rosenbaum--Rubin 倾向得分定理与双重稳健 AIPW 估计]\label{thm:ch18-propensity-aipw}\idxtarget{idx:ch18-potential-outcomes-aipw}
+在定义~\ref{def:ch18-potential-outcomes} 的三项假设下，记真实条件结果回归函数 $\mu_a(x) \coloneqq \E[Y\mid A=a, X=x]$（$a\in\{0,1\}$），观测样本 $W_i=(X_i,A_i,Y_i)\stackrel{\mathrm{i.i.d.}}{\sim} P$。
+\begin{enumerate}
+  \item \textbf{倾向得分平衡与降维识别}：条件独立性 $(Y(0),Y(1))\perp A\mid X$ 严格蕴含 $(Y(0),Y(1))\perp A\mid e(X)$。由此 $\tau$ 可经一维倾向得分或\textbf{逆概率加权（IPW）}识别：
+  \[
+    \tau
+    = \E\!\left[\frac{A Y}{e(X)} - \frac{(1-A)Y}{1-e(X)}\right].
+  \]
+  \item \textbf{增广逆概率加权（AIPW）与双重稳健性}：对任意候选干扰函数 $\widetilde\mu = (\widetilde\mu_0,\widetilde\mu_1)$ 与 $\widetilde e\in(0,1)$，定义 AIPW 影响得分：
+  \begin{equation}\label{eq:ch18-aipw}
+  \begin{aligned}
+    \psi_{\mathrm{AIPW}}(W;\widetilde\mu,\widetilde e)
+    &\coloneqq \widetilde\mu_1(X) - \widetilde\mu_0(X) \\
+    &\quad + \frac{A\bigl(Y - \widetilde\mu_1(X)\bigr)}{\widetilde e(X)}
+      - \frac{(1-A)\bigl(Y - \widetilde\mu_0(X)\bigr)}{1 - \widetilde e(X)}.
+  \end{aligned}
+  \end{equation}
+  其期望偏差满足精确的\textbf{乘积误差恒等式}：
+  \begin{equation}\label{eq:ch18-dr-prod}
+  \begin{aligned}
+    \E\bigl[\psi_{\mathrm{AIPW}}(W;\widetilde\mu,\widetilde e)\bigr] - \tau
+    &= \E\!\left[\frac{\widetilde e(X) - e(X)}{\widetilde e(X)}\bigl(\widetilde\mu_1(X) - \mu_1(X)\bigr)\right] \\
+    &\quad + \E\!\left[\frac{\widetilde e(X) - e(X)}{1 - \widetilde e(X)}\bigl(\widetilde\mu_0(X) - \mu_0(X)\bigr)\right].
+  \end{aligned}
+  \end{equation}
+  因此，只要 $\widetilde\mu = \mu$ 或 $\widetilde e = e$ \emph{二者之一}正确设定，AIPW 估计量 $\widehat\tau_{\mathrm{AIPW}} \coloneqq \frac{1}{n}\sum_{i=1}^n \psi_{\mathrm{AIPW}}(W_i;\widehat\mu,\widehat e)$ 即严格无偏/一致（\textbf{双重稳健性}，double robustness）；当两者均正确时，它达到半参数有效方差下界。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 利用塔性质与可忽略性直接计算条件处理概率：
+\begin{align*}
+  \Prob\bigl(A=1\mid Y(0),Y(1),e(X)\bigr)
+  &= \E\bigl[\Prob(A=1\mid Y(0),Y(1),X)\mid Y(0),Y(1),e(X)\bigr] \\
+  &= \E\bigl[\Prob(A=1\mid X)\mid Y(0),Y(1),e(X)\bigr] \\
+  &= \E\bigl[e(X)\mid Y(0),Y(1),e(X)\bigr] = e(X),
+\end{align*}
+同理 $\Prob(A=1\mid e(X)) = e(X)$，故 $(Y(0),Y(1))\perp A\mid e(X)$。再由一致性和可忽略性，$\E[\frac{A Y}{e(X)}] = \E\bigl[\frac{1}{e(X)}\E[A Y(1)\mid X]\bigr] = \E\bigl[\frac{e(X)\E[Y(1)\mid X]}{e(X)}\bigr] = \E[Y(1)]$，对 $a=0$ 同理即证 IPW 识别式。
+
+(2) 由 (1) 知 $\tau = \E[\mu_1(X)-\mu_0(X)]$。对处理组（$a=1$）项先关于 $X$ 取条件期望，利用 $\E[A Y\mid X] = e(X)\mu_1(X)$ 与 $\E[A\mid X]=e(X)$：
+\begin{align*}
+  \E\!\left[\widetilde\mu_1(X) + \frac{A(Y-\widetilde\mu_1(X))}{\widetilde e(X)} - \mu_1(X)\right]
+  &= \E\!\left[\bigl(\widetilde\mu_1(X)-\mu_1(X)\bigr)\!\left(1 - \frac{e(X)}{\widetilde e(X)}\right)\right] \\
+  &= \E\!\left[\frac{\widetilde e(X) - e(X)}{\widetilde e(X)}\bigl(\widetilde\mu_1(X)-\mu_1(X)\bigr)\right].
+\end{align*}
+对称地，对对照组（$a=0$）减去项计算得
+\begin{align*}
+  &-\E\!\left[\widetilde\mu_0(X) + \frac{(1-A)(Y-\widetilde\mu_0(X))}{1-\widetilde e(X)} - \mu_0(X)\right] \\
+  &\qquad = -\E\!\left[\frac{e(X)-\widetilde e(X)}{1-\widetilde e(X)}\bigl(\widetilde\mu_0(X)-\mu_0(X)\bigr)\right],
+\end{align*}
+合并两项即证乘积恒等式 \eqref{eq:ch18-dr-prod}。
+\end{proof}
+
+当存在未观测混杂（可忽略性失效）时，需借助\textbf{工具变量}（IV）；而当混杂协变量高维非线性、必须用机器学习拟合 $(\widehat\mu,\widehat e)$ 时，如何消除正则化偏差并恢复经典 $\sqrt{n}$-渐近正态推断？答案正是基于 Neyman 正交性的\textbf{双重/去偏机器学习}（DML）。
+
+\begin{proposition}[工具变量（IV）与去偏机器学习（DML）]\label{prop:ch18-iv-dml}\idxtarget{idx:ch18-dml-iv}
+\begin{enumerate}
+  \item \textbf{工具变量识别}（Instrumental Variables, IV）：设存在未观测混杂 $\varepsilon$ 使线性结构方程 $Y = \tau A + \varepsilon$ 满足 $\Cov(A,\varepsilon)\neq 0$（OLS 有偏）。若随机变量 $Z$ 满足\textbf{相关性}（$\Cov(Z,A)\neq 0$）与\textbf{外生性/排他限制}（$\Cov(Z,\varepsilon)=0$，即 $Z$ 仅通过 $A$ 影响 $Y$），则因果效应可由 Wald / IV 比值精确识别：
+  \[
+    \tau = \frac{\Cov(Z, Y)}{\Cov(Z, A)}.
+  \]
+  在非参数二元工具变量模型中，若进一步满足单调性（无违逆者 $A(1)\ge A(0)$），Wald 比值 $\frac{\E[Y\mid Z=1]-\E[Y\mid Z=0]}{\E[A\mid Z=1]-\E[A\mid Z=0]}$ 精确识别依从者的\textbf{局部平均处理效应}（LATE）；在多元线性情形中，用第一阶段投影 $\widehat A = P_Z A$ 替换 $A$ 即得\textbf{两阶段最小二乘}（2SLS）估计 $\widehat\tau_{\mathrm{2SLS}} = (A^T P_Z A)^{-1} A^T P_Z Y$。
+  \item \textbf{去偏机器学习}（Double/Debiased Machine Learning, DML）：设目标参数 $\tau_0$ 由矩方程 $\E[\psi(W;\tau_0,\eta_0)] = 0$ 确定，其中 $\eta_0$ 为高维/非参数干扰函数（如部分线性模型 $Y = \tau_0 A + g_0(X) + \varepsilon$ 中的 Robinson 得分 $\psi(W;\tau,(\ell,m)) \coloneqq (Y - \ell(X) - \tau(A - m(X)))(A - m(X))$，其中 $\ell_0(x)=\E[Y\mid X=x]$、$m_0(x)=\E[A\mid X=x]$；或式~\eqref{eq:ch18-aipw} 中的 AIPW 得分）。若得分满足 \textbf{Neyman 正交性}（一阶 Gateaux 导数为零）：
+  \begin{equation}\label{eq:ch18-neyman-orth}
+    \left.\partial_r \E\bigl[\psi\bigl(W;\,\tau_0,\, \eta_0 + r(\eta - \eta_0)\bigr)\bigr]\right|_{r=0} = 0,
+  \end{equation}
+  并采用 $K$-折\textbf{交叉拟合}（cross-fitting，在第 $k$ 折外训练机器学习干扰估计 $\widehat\eta^{(-k)}$ 并在第 $k$ 折上评估得分以消除过拟合相关），则由 \eqref{eq:ch18-neyman-orth} 干扰估计偏差仅以\emph{二阶乘积} $O\bigl(\|\widehat\eta_1-\eta_{1,0}\|_{L^2}\|\widehat\eta_2-\eta_{2,0}\|_{L^2}\bigr)$ 进入。只要两个机器学习干扰估计量的收敛速率均达到较慢的 $o_{\Prob}(n^{-1/4})$，乘积误差即为 $o_{\Prob}(n^{-1/2})$，从而 DML 估计量 $\widehat\tau_{\mathrm{DML}}$ 仍保持经典 $\sqrt{n}$-一致与渐近正态性。
+\end{enumerate}
+\end{proposition}
+
+\subsection{应用统计建模桥梁：时间序列、生存分析、贝叶斯渐近、稳健统计与极值理论}\label{subsec:ch18-applied-bridges}
+
+现实观测数据往往突破独立同分布、完全观测、轻尾或有限维参数假设：时间与空间相关、右删失事件时间、无限维贝叶斯先验、重尾异常值以及极端最大值分别对应五个核心统计分支。本小节以紧凑的定理结构建立通往这些分支的数学桥梁。
+
+\begin{proposition}[时间序列谱分析与空间统计 Kriging]\label{prop:ch18-ts-spatial}
+\begin{enumerate}
+  \item \textbf{弱平稳 ARMA、Yule--Walker 方程与 Whittle 谱似然}：实时间序列 $\{X_t\}_{t\in\Z}$ 称为\textbf{弱平稳}（weakly stationary）的，若 $\E[X_t]\equiv\mu$ 且自协方差 $\gamma(h)\coloneqq\Cov(X_{t+h},X_t)$ 仅依赖滞后 $h$。自回归滑动平均过程 $\mathrm{ARMA}(p,q)$ 定义为 $\phi(B)X_t = \theta(B)\varepsilon_t$（$B X_t \coloneqq X_{t-1}$ 为滞后算子，$\varepsilon_t\sim\mathrm{WN}(0,\sigma^2)$）；当特征多项式 $\phi(z)=1-\sum_{j=1}^p\phi_j z^j$ 的根全在复单位圆外时，过程存在因果平稳解。对纯 $\mathrm{AR}(p)$ 过程，两端乘 $X_{t-k}$（$k=1,\dots,p$）取期望立得 Toeplitz 线性系统——\textbf{Yule--Walker 方程} $\Gamma_p \phi = \gamma_p$（$(\Gamma_p)_{jk} = \gamma(j-k)$，$(\gamma_p)_k = \gamma(k)$）。由 Herglotz 定理，若 $\sum_h|\gamma(h)|<\infty$，过程具非负\textbf{谱密度} $f(\omega) \coloneqq \frac{1}{2\pi}\sum_{h\in\Z}\gamma(h)e^{-\mathrm{i}h\omega}$（$\omega\in[-\pi,\pi]$）；借助周期图 $I_n(\omega_j) \coloneqq \frac{1}{2\pi n}\bigl|\sum_{t=1}^n X_t e^{-\mathrm{i}t\omega_j}\bigr|^2$（Fourier 频率 $\omega_j = 2\pi j/n$），高斯对数似然在频域渐近对角化为 \textbf{Whittle 近似对数似然} $-\frac{1}{2}\sum_j \bigl[\log f_\theta(\omega_j) + \frac{I_n(\omega_j)}{f_\theta(\omega_j)}\bigr]$，将 $O(n^3)$ 协方差求逆降为 $O(n\log n)$ FFT 复杂度。
+  \item \textbf{空间统计与 Kriging 最优线性无偏预测}：设空间随机场 $\{Z(s) : s\in D\subseteq\R^d\}$ 具有常均值 $\mu$ 与半变异函数 $\gamma_Z(h) \coloneqq \frac{1}{2}\E[(Z(s+h)-Z(s))^2]$（平稳时满足 $\gamma_Z(h)=k(0)-k(h)$，$k$ 为正定协方差核）。给定观测 $Z = (Z(s_1),\dots,Z(s_n))^T$ 与协方差阵 $K_{ij}=k(s_i,s_j)$、向量 $k_0 = (k(s_0,s_1),\dots,k(s_0,s_n))^T$，在新位置 $s_0$ 处最小化均方预测误差的\textbf{简单 Kriging 预测器}（已知 $\mu$）为 $\widehat{Z}_{\mathrm{SK}}(s_0) = \mu + k_0^T K^{-1}(Z - \mu\mathbf{1})$；当 $\mu$ 未知而施加无偏约束 $\sum_i w_i = 1$ 时即得\textbf{普通 Kriging}（BLUP），其在数学上与第~10 章高斯过程回归的后验均值精确等价。
+\end{enumerate}
+\end{proposition}
+
+\begin{proposition}[生存分析：Kaplan--Meier 估计与 Cox 比例风险部分似然]\label{prop:ch18-survival}\idxtarget{idx:ch18-survival-analysis}
+设真实事件时间 $T_i^* > 0$（生存函数 $S(t)\coloneqq\Prob(T^* > t)$，风险函数 $\lambda(t)\coloneqq -\frac{\dd}{\dd t}\log S(t)$）受独立右删失时间 $C_i$ 截断，仅观测到 $(T_i, \Delta_i)$，其中 $T_i \coloneqq \min(T_i^*, C_i)$、指示变量 $\Delta_i \coloneqq \mathbf{1}\{T_i^* \le C_i\}$。记风险集 $\mathcal{R}(t) \coloneqq \{i : T_i \ge t\}$。
+\begin{enumerate}
+  \item \textbf{Kaplan--Meier 乘积极限估计}：设互异观测事件时刻为 $t_1 < t_2 < \cdots < t_m$，在 $t_j$ 时刻处于风险集的个体数为 $n_j \coloneqq |\mathcal{R}(t_j)|$，发生事件的个体数为 $d_j$。独立右删失下的非参数极大似然估计由条件生存概率连乘给出：
+  \[
+    \widehat{S}_{\mathrm{KM}}(t) \coloneqq \prod_{j : t_j \le t}\left(1 - \frac{d_j}{n_j}\right),
+  \]
+  其渐近方差由 Greenwood 公式 $\widehat{\Var}(\widehat{S}_{\mathrm{KM}}(t)) = \widehat{S}_{\mathrm{KM}}(t)^2 \sum_{t_j\le t}\frac{d_j}{n_j(n_j-d_j)}$ 估计。
+  \item \textbf{Cox 比例风险模型与部分似然}：给定协变量 $x_i\in\R^p$，假设条件风险函数按乘积分解为 $\lambda(t\mid x_i) = \lambda_0(t)\exp(\beta^T x_i)$，其中非参数基准风险 $\lambda_0(t) > 0$ 完全未知。在事件发生时刻 $T_i$（$\Delta_i=1$），风险集 $\mathcal{R}(T_i)$ 中恰由个体 $i$ 发生事件的条件概率精确消去无限维干扰函数 $\lambda_0(T_i)$，连乘即得 \textbf{Cox 部分似然}：
+  \[
+    L_{\mathrm{part}}(\beta)
+    \coloneqq \prod_{i : \Delta_i = 1} \frac{\exp(\beta^T x_i)}{\sum_{j\in\mathcal{R}(T_i)} \exp(\beta^T x_j)}.
+  \]
+  极大化 $\log L_{\mathrm{part}}(\beta)$ 所得估计 $\widehat\beta$ 仍满足半参数 $\sqrt{n}$-渐近正态性与有效性。
+\end{enumerate}
+\end{proposition}
+
+\begin{theorem}[贝叶斯渐近（Bernstein--von Mises）与 Dirichlet 过程非参数先验]\label{thm:ch18-bvm-dp}\idxtarget{idx:ch18-bvm-dirichlet-process}
+\begin{enumerate}
+  \item \textbf{Bernstein--von Mises 定理}：在满足正则局部渐近正态（LAN）条件与一致检验存在性的参数模型 $\{P_\theta : \theta\in\Theta\subseteq\R^d\}$ 中，设先验密度 $\pi(\theta)$ 在真值 $\theta_0$ 的邻域内连续且严格正（$\pi(\theta_0) > 0$），记后验分布为 $\Pi_n(\cdot\mid X_{1:n})$，极大似然估计为 $\widehat\theta_n$。则当 $n\to\infty$ 时，后验分布与以 $\widehat\theta_n$ 为中心、$(n I(\theta_0))^{-1}$ 为协方差的高斯分布在总变差距离下依概率趋零：
+  \begin{equation}\label{eq:ch18-bvm}
+    \Bigl\|\Pi_n(\cdot \mid X_{1:n}) - \mathcal{N}\bigl(\widehat\theta_n,\, (n I(\theta_0))^{-1}\bigr)\Bigr\|_{\TV} \xrightarrow{\Prob_{\theta_0}} 0.
+  \end{equation}
+  该定理揭示了频率派与贝叶斯派在大样本正则模型下的渐近融合：先验影响被数据淹没，贝叶斯 $1-\alpha$ 可信集渐近具有精确的 $1-\alpha$ 频率覆盖率。
+  \item \textbf{Dirichlet 过程（DP）及其折棍构造}：给定集中度参数 $\alpha > 0$ 与基概率测度 $G_0$，称随机概率测度 $G\sim\mathrm{DP}(\alpha, G_0)$ 为 \textbf{Dirichlet 过程}，若对样本空间的任意有限可测划分 $(A_1,\dots,A_k)$ 均有 $(G(A_1),\dots,G(A_k))\sim\mathrm{Dir}(\alpha G_0(A_1),\dots,\alpha G_0(A_k))$。由 Sethuraman \textbf{折棍表示}（stick-breaking representation），$G$ 几乎必然是离散随机测度：
+  \begin{align*}
+    G &= \sum_{k=1}^\infty w_k\,\delta_{\theta_k},
+    \qquad
+    w_k \coloneqq v_k \prod_{j=1}^{k-1}(1 - v_j), \\
+    v_k &\stackrel{\mathrm{i.i.d.}}{\sim} \mathrm{Beta}(1,\alpha),
+    \qquad
+    \theta_k \stackrel{\mathrm{i.i.d.}}{\sim} G_0.
+  \end{align*}
+  而且 DP 具有精确非参数共轭性：若 $X_1,\dots,X_n\mid G \stackrel{\mathrm{i.i.d.}}{\sim} G$，则后验仍为 Dirichlet 过程 $G\mid X_{1:n} \sim \mathrm{DP}\bigl(\alpha + n,\, \frac{\alpha G_0 + \sum_{i=1}^n \delta_{X_i}}{\alpha + n}\bigr)$（边际抽样过程对应中国餐馆过程聚簇机制，用于无须预设簇数的贝叶斯非参数混合模型）。
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[稳健统计、均值中位数（MoM）与 Fisher--Tippett--Gnedenko 极值定理]\label{thm:ch18-robust-evt}\idxtarget{idx:ch18-extreme-value-theory}
+\begin{enumerate}
+  \item \textbf{Huber M-估计与崩溃点}：有限样本\textbf{崩溃点}（breakdown point）$\varepsilon^*(\widehat\theta;X)$ 定义为使估计量 $\widehat\theta$ 偏离至无穷大所需污染的最小样本比例（样本均值 $\varepsilon^*=1/n\to 0$，样本中位数 $\varepsilon^*=\lfloor (n+1)/2\rfloor/n \to 1/2$）。为兼顾高斯下的高效率与对抗异常值的稳健性，\textbf{Huber M-估计}极小化分段二次--线性损失 $\sum_{i=1}^n \rho_\delta(X_i - \theta)$（其中 $|r|\le\delta$ 时 $\rho_\delta(r)=\frac{1}{2}r^2$，$|r|>\delta$ 时 $\rho_\delta(r)=\delta(|r|-\frac{\delta}{2})$），其影响函数正比于截断得分 $\psi_\delta(r)=\mathrm{clip}(r,-\delta,\delta)$ 一致有界。
+  \item \textbf{均值中位数（Median-of-Means, MoM）重尾亚高斯界}：设 $X_1,\dots,X_n$ 独立同分布，仅假设均值 $\mu$ 与方差 $\sigma^2 < \infty$ 有限（无需任何指数矩或亚高斯假设）。给定置信度 $\delta\in(0,1)$，取块数 $K \coloneqq \lceil 8\ln(1/\delta)\rceil$（设 $n\ge 2K$），将样本均分为 $K$ 组（每组大小 $m = \lfloor n/K\rfloor$），计算各组均值 $\bar{X}_1,\dots,\bar{X}_K$ 并输出其中位数 $\widehat\mu_{\mathrm{MoM}} \coloneqq \mathrm{median}(\bar{X}_1,\dots,\bar{X}_K)$。则以至少 $1-\delta$ 的概率成立亚高斯型偏差界：
+  \begin{equation}\label{eq:ch18-mom}
+    \bigl|\widehat\mu_{\mathrm{MoM}} - \mu\bigr|
+    \le \frac{2\sigma}{\sqrt{m}}
+    \le 2\sigma\sqrt{\frac{2\lceil 8\ln(1/\delta)\rceil}{n}}
+    = O\!\left(\sigma\sqrt{\frac{\ln(1/\delta)}{n}}\right).
+  \end{equation}
+  在 $d$ 维重尾均值估计（$\Cov(X)=\Sigma$）中，将中位数推广为高维竞赛中位数（Lugosi--Mendelson 估计）即可在仅有限二阶矩下实现最优亚高斯速率 $O\bigl(\sqrt{\frac{\Tr\Sigma}{n}} + \sqrt{\frac{\|\Sigma\|_{\mathrm{op}}\ln(1/\delta)}{n}}\bigr)$。
+  \item \textbf{极值理论（Fisher--Tippett--Gnedenko 定理）}：设 $X_1,\dots,X_n$ 独立同分布，记样本最大值 $M_n \coloneqq \max_{1\le i\le n} X_i$。若存在归一化常数列 $a_n>0, b_n\in\R$ 使 $a_n^{-1}(M_n - b_n) \xrightarrow{d} G$（$G$ 为非退化分布），则 $G$ 在仿射位置--尺度变换下必属于\textbf{广义极值分布（GEV）}族：
+  \begin{equation}\label{eq:ch18-gev}
+    G_\xi(x) = \exp\!\left(-(1 + \xi x)_+^{-1/\xi}\right)
+  \end{equation}
+  （$\xi=0$ 按极限理解为 $\exp(-e^{-x})$），按形状参数 $\xi$ 精确归为三类吸引域：\textbf{Gumbel 型}（$\xi=0$，指数/高斯轻尾）、\textbf{Fr\'echet 型}（$\xi>0$，Pareto/Student-$t$ 多项式重尾）与 \textbf{Weibull 型}（$\xi<0$，均匀/Beta 有界右端点）。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[(2) 的重尾均值中位数证明]
+记 $\epsilon \coloneqq 2\sigma/\sqrt{m}$。对每一独立分组 $b\in\{1,\dots,K\}$，因 $\Var(\bar{X}_b) = \sigma^2/m$，由 Chebyshev 不等式得 $p \coloneqq \Prob(|\bar{X}_b - \mu| > \epsilon) \le \frac{\sigma^2/m}{4\sigma^2/m} = \frac{1}{4}$。令独立示性变量 $B_b \coloneqq \mathbf{1}\{|\bar{X}_b-\mu| > \epsilon\}$。若中位数越界 $|\widehat\mu_{\mathrm{MoM}}-\mu| > \epsilon$，则至少有一半（$\ge K/2$）组均值越界，即 $\sum_{b=1}^K (B_b - \E[B_b]) \ge \frac{K}{2} - \frac{K}{4} = \frac{K}{4}$。直接套用第~15 章 Hoeffding 不等式 \eqref{eq:ch15-hoeffding}（$B_b\in[0,1]$）：
+\begin{align*}
+  \Prob\bigl(|\widehat\mu_{\mathrm{MoM}}-\mu| > \epsilon\bigr)
+  &\le \Prob\!\left(\sum_{b=1}^K (B_b - \E[B_b]) \ge \frac{K}{4}\right) \\
+  &\le \exp\!\left(-\frac{2(K/4)^2}{K}\right)
+   = e^{-K/8} \le \delta.
+\end{align*}
+又因 $n\ge 2K$ 时 $m=\lfloor n/K\rfloor \ge \frac{n}{2K}$，即证 \eqref{eq:ch18-mom}。
+\end{proof}
+
 \begin{table}[H]
   \centering
   \footnotesize
-  \caption{低维渐近推断、信息几何与高维估计核心范式对比}\label{tab:ch18-compare}
+  \caption{经典参数推断、分布无关不确定性、高维与因果推断核心范式对比}\label{tab:ch18-compare}
   \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{1.85cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
     \toprule
-    范式 & 核心对象与条件 & 误差 / 收敛性质 & 典型局限 \\
+    范式 & 核心对象与条件 & 误差 / 理论保证 & 典型局限 \\
     \midrule
-    指数族 MLE & $\grad A(\widehat\theta)=\bar{T}_n$、$D_{A^*}$ & $\sqrt{n}$-渐近正态，$I(\theta_0)^{-1}$ & 边界无内点解；$d\gg n$ 秩亏失效 \\
+    指数族 / GLM & $\grad A(\widehat\theta)=\bar{T}_n$、UMVUE、IRLS & $\sqrt{n}$-渐近正态，$I(\theta_0)^{-1}$ & 边界无内点解；$d\gg n$ 秩亏失效 \\
+    检验与置信集 & NP 引理、LRT/Wald/Score & UMP 最优；$\chi_r^2$ 渐近等价 & 依赖模型正则性与正确设定 \\
+    保形与 BH & 可交换性、排序 $p$-值 & 有限样本 $1-\alpha$ 覆盖与 $\mathrm{FDR}\le q$ & 分布偏移破坏可交换性 \\
     自然梯度 & $I(\theta)^{-1}\grad L$、$\pm 1$ 联络 & 重参数化协变；条件数无关 & 高维 $I(\theta)$ 求逆代价高 \\
-    Lasso 回归 & $\ell_1$ 正则 + $\mathrm{RE}(S,3)$ & $\ell_2$ 误差 $O(\sigma\sqrt{s\log d/n})$ & 高度共线特征违背 RE \\
-    核范数补全 & $\|M\|_*$ + 非相干条件 & $m\gtrsim \mu_0 r n\log^2 n$ 精确恢复 & 尖峰稀疏低秩矩阵不可恢复 \\
-    James--Stein & $(1-\frac{(d-2)\sigma^2}{\|X\|^2})_+ X$ & $d\ge 3$ 处处严格占优 MLE & 依赖总风险，单坐标可增大 \\
+    Lasso / JS & $\mathrm{RE}(S,3)$、正部收缩 & $O(\sigma\sqrt{s\log d/n})$；$d\ge 3$ 占优 & 共线违背 RE；JS 依赖总风险 \\
+    因果与 DML & $do$-演算、AIPW、Neyman 正交 & 双重稳健；$o(n^{-1/4})$ 干扰下 $\sqrt{n}$ & 未观测混杂需前门或有效 IV \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -505,12 +993,12 @@ n=480 d=800 err=0.1054 err/sc=1.60 cone=0.00
 \end{verbatim}
 实验结果从三方面定量印证了本章理论：(1) 在条件数为 $100$ 的非对角高斯族上，欧氏梯度经 $30$ 步后误差仍高达 $2.812$，而自然梯度经 $30$ 步已降至 $3.358\times 10^{-9}$，步长 $\tau=1$ 更在单步内以 $5.77\times 10^{-15}$ 机器精度收敛至真值；(2) 高维 Lasso 在 $(n,d)=(120,200),(240,400),(480,800)$ 三档尺度下，归一化误差比 $\|\widehat\beta-\beta^*\|_2 / (\sigma\sqrt{s\log d/n})$ 稳定保持在 $1.60\text{--}1.82$ 之间，平均锥比 $\|\Delta_{S^c}\|_1/\|\Delta_S\|_1\le 0.01\ll 3$；(3) 在 $d=10$ 高斯均值估计中，无论 $\|\theta\|_2$ 为 $0,2,5$ 还是 $10$，James--Stein（风险 $2.02,4.37,7.93,9.34$）与正部收缩估计（$1.26,3.95,7.93,9.34$）均严格占优 MLE（约 $10.0$），且与定理~\ref{thm:ch18-james-stein} 的 Stein 理论风险（$1.99,4.34,7.96,9.40$）精确吻合。
 
-\begin{masterbox}[多维视角与跨卷贯通：凸对偶、黎曼几何与高维统计的汇流]
-本章的核心结构衔接了前五卷与本卷前文的多条主线：
+\begin{masterbox}[多维视角与跨卷贯通：参数几何、分布无关保证与因果推断的汇流]
+本章构建了贯穿经典与当代数理统计的统一理论框架，与前后各卷紧密衔接：
 \begin{enumerate}
-  \item \textbf{凸分析与优化接口}：定理~\ref{thm:ch18-exp-duality} 的对数配分函数与负熵互为第~11 章意义下的 Legendre 凸共轭；命题~\ref{prop:ch18-nat-grad} 则表明，指数族上的自然梯度本质上是第~12 章 Bregman 镜像下降在信息流形上的黎曼对应。
-  \item \textbf{微分几何接口}：Fisher--Rao 度规与 Amari--Chentsov $\alpha$-联络直接接入卷四·第~4 章的黎曼联络理论，并通过互为对偶的 $(\pm 1)$-平坦联络将 KL 散度与广义勾股定理几何化。
-  \item \textbf{高维概率与信息论接口}：定理~\ref{thm:ch18-lasso-bound} 的高斯最大值并集界与亚高斯设计阵高概率满足 RE 条件，直接承接第~15 章的高维集中不等式；而如何证明 $O(\sigma\sqrt{s\log d/n})$ 与 $d\sigma^2/n$ 是\emph{任何}算法都无法突破的极限，正是下一章（第~19 章）信息论极小极大下界的主题。
+  \item \textbf{凸分析与优化接口}：定理~\ref{thm:ch18-exp-duality} 的对数配分函数与负熵互为第~11 章意义下的 Legendre 凸共轭，GLM 偏差恰为 Bregman 散度和；命题~\ref{prop:ch18-nat-grad} 则表明，指数族上的自然梯度本质上是第~12 章镜像下降在信息流形上的黎曼对应。
+  \item \textbf{微分几何与图模型接口}：Fisher--Rao 度规与 Amari--Chentsov $\alpha$-联络直接接入卷四·第~4 章的黎曼联络理论；Pearl 结构因果模型的 DAG 与 $d$-分离承接第~16 章的贝叶斯网络分解，而空间 Kriging 与第~10 章高斯过程回归精确重合。
+  \item \textbf{高维概率与信息极限接口}：定理~\ref{thm:ch18-lasso-bound} 的高斯最大值界与定理~\ref{thm:ch18-robust-evt} 的均值中位数重尾界均直接调用第~15 章集中不等式；而如何证明 $O(\sigma\sqrt{s\log d/n})$、$d\sigma^2/n$ 以及非参数光滑函数类速率是\emph{任何}算法都无法突破的极限，正是下一章（第~19 章）信息论极小极大下界与经验过程理论的主题。
 \end{enumerate}
 \end{masterbox}
 

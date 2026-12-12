@@ -1,7 +1,7 @@
 # 第五卷《超级计算理论：组合、逻辑、复杂度与现代密码》
 
 > **Super Theory of Computation: Combinatorics, Logic, Complexity, and Cryptography**  
-> 规格：**六编 20 章**（完备精装版 · 主书 **112 页** + 独立《习题全解》**25 页**全 120 题 · **316 条**英中可点击索引） · 镜像语言：**Rust 2021 (`std`) / Python (`NumPy` / `SciPy`)**（全卷 40 段零外部依赖自包含代码镜像） · 状态：**已完成（双册 6 项硬门禁全零通过；全部 40 段代码真机编译实跑通过且实测输出逐字对齐）**
+> 规格：**六编 20 章**（完备精装版 · 主书 **134 页** + 独立《习题全解》**25 页**全 120 题 · **391 条**英中可点击索引） · 镜像语言：**Rust 2021 (`std`) / Python (`NumPy` / `SciPy`)**（全卷 40 段零外部依赖自包含代码镜像） · 状态：**已完成（双册 6 项硬门禁全零通过；全部 40 段代码真机编译实跑通过且实测输出逐字对齐）**
 
 [主书 PDF](./超级计算理论.pdf)　·　[全解 PDF](./超级计算理论_习题全解.pdf)　·　[分卷前言](./markdown/00-preface.md)　·　[阅读目录](./markdown/SUMMARY.md)　·　[习题全解](./markdown/solutions.md)
 
@@ -47,7 +47,7 @@
 ### 书末附录与索引
 - **[附录 A 核心术语中英对照与“定义—复杂度—代码”速查词典](./markdown/app-a-glossary.md)**
 - **[附录 B 原著蓝本定位与跨卷接口溯源表](./markdown/app-b-reading-guide.md)**
-- **[名词索引（英中对照，316 条）](./markdown/app-d-index.md)**
+- **[名词索引（英中对照，391 条）](./markdown/app-d-index.md)**
 
 ## 复现构建与真机校验
 从仓库根目录运行以下命令即可完整重编本卷双册 PDF、同步全套 Markdown 并真机实跑全部 40 段 Rust / Python 代码：

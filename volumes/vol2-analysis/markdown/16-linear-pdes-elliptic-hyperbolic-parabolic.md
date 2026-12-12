@@ -147,9 +147,21 @@ $$
 
   由差分商的 $H^1$ 刻画，令 $h \to 0$ 立知 $\partial_k(\nabla u) \in L^2(V)$（$\forall k = 1, \dots, n$），即 $u \in H^2(V)$。最后再以一次 Caccioppoli 估计（在 (16.2) 中取 $v = \tilde{\zeta}^2 u$）将右端 $\|u\|_{H^1(W)}$ 进一步压低为 $\|f\|_{L^2(\Omega)} + \|u\|_{L^2(\Omega)}$ 即完证。 $\blacksquare$
 
+> **注 16.4（边界 $H^2$ 正则性与边界局部拉直）**：
+  若进一步假定 $\partial\Omega \in C^2$、$a_{ij} \in C^1(\overline{\Omega})$、$b_i, c \in L^\infty(\Omega)$、$f \in L^2(\Omega)$，则齐次 Dirichlet 弱解 $u \in H_0^1(\Omega)$ 具备全局正则性 $u \in H^2(\Omega)$，且满足 $\|u\|_{H^2(\Omega)} \le C\bigl(\|f\|_{L^2(\Omega)} + \|u\|_{L^2(\Omega)}\bigr)$。其核心技巧是**边界局部拉直**（flattening the boundary）：在边界点附近通过 $C^2$ 微分同胚 $\Phi$ 将 $\Omega$ 局部映至上半空间 $\mathbb{R}^n_+ = \{y_n > 0\}$（保持一致椭圆性与零边值条件 $u|_{y_n = 0} = 0$）。对切向方向 $k = 1, \dots, n-1$，切向差分商 $D_k^h u$ 仍保持零边值，故可照搬定理 16.3 证明所有切向与混合二阶导数 $\partial_{y_k}\nabla u \in L^2$；最后将变换后的低阶项并入右端 $\tilde{f} \in L^2$（同式 (16.2)），借原散度型方程 $-\sum_{i,j}\partial_{y_i}(\tilde{a}_{ij}\partial_{y_j} u) = \tilde{f}$ 将纯法向二阶导数代数解出：
+  
+$$
+\begin{aligned}
+\partial_{y_n}^2 u &= \frac{1}{\tilde{a}_{nn}}\Biggl(-\tilde{f} - \sum_{(i,j)\neq(n,n)} \tilde{a}_{ij}\partial_{y_i y_j} u \\
+    &\quad - \sum_{i,j} (\partial_{y_i}\tilde{a}_{ij})\partial_{y_j} u\Biggr),
+\end{aligned}
+$$
+
+  因一致椭圆性保证 $\tilde{a}_{nn} \ge \tilde{\theta} > 0$，右端已全部受 $L^2$ 控制，从而立刻导出 $\partial_{y_n}^2 u \in L^2$。再由紧边界有限覆盖与单位分解拼合即得全局 $H^2(\Omega)$ 估计。
+
 反复对微分后的方程迭代定理 16.3（正则性自举，bootstrapping），配以第 15 章 Morrey 嵌入，立得：**若 $a_{ij}, b_i, c, f \in C^\infty(\Omega)$，则一切弱解均属 $C^\infty(\Omega)$。** 若要在古典 $C^k$ 范畴中获精确阶跃，则须进入 Hölder 空间（注意 $f \in C^0$ 并**不能**保证 $-\Delta u = f$ 的解属 $C^2$）：
 
-> [!IMPORTANT] 定理 16.4（Schauder $C^{2,\alpha}$ 估计与 De Giorgi–Nash–Moser 定理）
+> [!IMPORTANT] 定理 16.5（Schauder $C^{2,\alpha}$ 估计与 De Giorgi–Nash–Moser 定理）
 > 设 $L$ 为 $\Omega \subset \mathbb{R}^n$ 上的一致椭圆算子（常数 $\theta, \Lambda$），$V \subset\subset \Omega$。
 >
 > 1. **Schauder 内部估计**：若 $\alpha \in (0, 1)$ 且 $a_{ij} \in C^{1,\alpha}(\Omega)$、$b_i, c, f \in C^{0,\alpha}(\Omega)$（对非散度型方程 $-\sum a_{ij}\partial_i\partial_j u + \sum b_i\partial_i u + c u = f$ 仅需 $a_{ij} \in C^{0,\alpha}(\Omega)$），则弱解 $u \in C^{2,\alpha}_{\mathrm{loc}}(\Omega)$ 且满足 $\|u\|_{C^{2,\alpha}(V)} \le C\bigl(\|f\|_{C^{0,\alpha}(\Omega)} + \|u\|_{C^0(\Omega)}\bigr)$。
@@ -159,8 +171,139 @@ $$
 > \sup_{V} u \le C(n, \Lambda/\theta, V, \Omega)\,\inf_{V} u.
 > $$
 
-> **注 16.5（Hilbert 第 19 问题的解决与跨卷输出）**：
+> **注 16.6（Hilbert 第 19 问题的解决与跨卷输出）**：
   De Giorgi–Nash–Moser 定理解决了 **Hilbert 第 19 问题**（一致凸光滑变分泛函 $\int_\Omega F(\nabla u)\,\mathrm{d} x$ 的极小元是否必为光滑或解析函数）：对 Euler–Lagrange 方程 $\nabla\cdot(\nabla F(\nabla u)) = 0$ 作方向求导，可知 $w = \partial_k u$ 满足散度型线性方程 $-\nabla\cdot\bigl(D^2 F(\nabla u)\nabla w\bigr) = 0$。此时系数 $A_{ij} = \partial_{p_i p_j}F(\nabla u)$ 起初仅属 $L^\infty$；De Giorgi–Nash–Moser 定理将 $w = \partial_k u$ 提升至 $C^{0,\alpha}$，从而使 $A_{ij} \in C^{0,\alpha}$，随后由散度型 Schauder 估计得 $w \in C^{1,\alpha}$（即 $u \in C^{2,\alpha}$），进而经由 Schauder 自举提升至 $C^\infty$。此外，本章椭圆正则性与 Fredholm 理论直接输出至**卷四·第 17 章 Hodge 调和分解**以及**卷六·第 9 章有限元方法**。
+
+### 16.1.3 椭圆极值原理、Hopf 边界点引理与 Harnack 不等式
+
+除了 $L^2$ 能量与 Sobolev 估计外，二阶椭圆方程还遵循另一套纯逐点几何定性理论——**极值原理**与 **Harnack 不等式**，它们直接给出古典解的唯一性、比较原理与非负解的定量刚性。本小节考察一般非散度型二阶一致椭圆算子
+
+$$
+Lu \coloneqq -\sum_{i,j=1}^{n} a_{ij}(x)\,\partial_{ij} u + \sum_{i=1}^{n} b_i(x)\,\partial_i u + c(x)\,u,
+$$
+
+其中 $a_{ij} = a_{ji}, b_i, c$ 在有界开集 $\Omega \subset \mathbb{R}^n$ 上有界，且一致椭圆：$\sum_{i,j=1}^n a_{ij}(x)\xi_i\xi_j \ge \theta|\xi|^2$（$\theta > 0$）。
+
+> [!IMPORTANT] 定理 16.7（椭圆弱极值原理）
+> 设 $\Omega \subset \mathbb{R}^n$ 为有界开集，$u \in C^2(\Omega) \cap C(\overline{\Omega})$ 在 $\Omega$ 内满足 $Lu \le 0$（称 $u$ 为 $L$-次解）。
+>
+> 1. 若 $c \equiv 0$，则 $\max_{\overline{\Omega}} u = \max_{\partial\Omega} u$；
+> 2. 若 $c \ge 0$，则 $\max_{\overline{\Omega}} u \le \max_{\partial\Omega} u^+$（其中 $u^+ \coloneqq \max(u, 0)$）。
+>
+>   对称地，若 $Lu \ge 0$ 且 $c \equiv 0$（或 $c \ge 0$），则 $\min_{\overline{\Omega}} u = \min_{\partial\Omega} u$（或 $\min_{\overline{\Omega}} u \ge -\max_{\partial\Omega} u^-$）。特别地，当 $c \ge 0$ 时，Dirichlet 边值问题 $Lu = f,\; u|_{\partial\Omega} = g$ 至多存在一个古典解。
+
+**证明.** **(1)** 先考虑严格不等式 $Lu < 0$ 的情形。若 $u$ 在内点 $x_0 \in \Omega$ 达到最大值，则 $\nabla u(x_0) = 0$ 且 Hessian 矩阵 $D^2 u(x_0) \preceq 0$。由于实对称矩阵 $A(x_0) = (a_{ij}(x_0)) \succeq \theta I \succ 0$，取正交阵 $O$ 将 $A(x_0)$ 对角化为 $\operatorname{diag}(\mu_1, \dots, \mu_n)$（$\mu_k \ge \theta > 0$），令 $H = O^\top D^2 u(x_0) O \preceq 0$（对角元 $h_{kk} \le 0$），则
+  
+$$
+Lu(x_0) = -\operatorname{tr}\bigl(A(x_0) D^2 u(x_0)\bigr) = -\sum_{k=1}^{n} \mu_k h_{kk} \ge 0,
+$$
+
+  与 $Lu(x_0) < 0$ 矛盾，故最大值必在 $\partial\Omega$ 上取达。对一般情形 $Lu \le 0$（$c \equiv 0$），取常数 $\lambda > \|b_1\|_\infty / \theta$ 并对任意 $\varepsilon > 0$ 构造辅助函数 $v_\varepsilon(x) \coloneqq u(x) + \varepsilon e^{\lambda x_1}$。直接计算得
+  
+$$
+\begin{aligned}
+Lv_\varepsilon(x) &= Lu(x) + \varepsilon e^{\lambda x_1}\bigl(-\lambda^2 a_{11}(x) + \lambda b_1(x)\bigr) \\
+    &\le \varepsilon e^{\lambda x_1}\bigl(-\theta\lambda^2 + \|b_1\|_\infty \lambda\bigr) < 0.
+\end{aligned}
+$$
+
+  由严格情形得 $\max_{\overline{\Omega}} v_\varepsilon = \max_{\partial\Omega} v_\varepsilon$。令 $\varepsilon \to 0^+$，由 $\overline{\Omega}$ 有界立得 $\max_{\overline{\Omega}} u = \max_{\partial\Omega} u$。
+
+  **(2)** 记正集 $\Omega^+ \coloneqq \{x \in \Omega \mid u(x) > 0\}$。若 $\Omega^+ = \emptyset$ 则 $u \le 0$，结论平凡；否则在开集 $\Omega^+$ 上因 $c \ge 0$ 与 $u > 0$，记主部加一阶项 $L_0 u \coloneqq Lu - cu$，有 $L_0 u = Lu - cu \le 0$。对 $L_0$ 在 $\Omega^+$ 上应用 (1) 得 $\max_{\overline{\Omega^+}} u = \max_{\partial\Omega^+} u$。由于 $\partial\Omega^+ \subseteq \partial\Omega \cup \{x \in \Omega \mid u(x) = 0\}$，故 $\max_{\partial\Omega^+} u \le \max_{\partial\Omega} u^+$，证毕。 $\blacksquare$
+
+弱极值原理只排除了“严格高于边界”的内点极大值，尚未排除非常值次解在内部达到与边界相同的最大值。跨越弱极值到强极值的桥梁是精细的障碍函数估计——**Hopf 边界点引理**：
+
+> [!IMPORTANT] 引理 16.8（Hopf 边界点引理（Hopf's Lemma））
+> 设 $B = B_R(y) \subset \mathbb{R}^n$ 为开球，$u \in C^2(B) \cap C^1(\overline{B})$ 满足 $Lu \le 0$ 于 $B$（其中 $c \ge 0$）。假设在边界点 $x_0 \in \partial B$ 处有 $u(x_0) > u(x)$（$\forall x \in B$），且满足以下二者之一：$c \equiv 0$，或 $u(x_0) \ge 0$。则 $u$ 在 $x_0$ 处沿单位外法向 $\nu = (x_0 - y)/R$ 的法向导数严格为正：
+>
+> $$
+> \frac{\partial u}{\partial\nu}(x_0) > 0.
+> $$
+
+**证明.** 在球壳环形域 $A \coloneqq B_R(y) \setminus \overline{B}_{R/2}(y)$ 上构造径向障碍函数
+  
+$$
+v(x) \coloneqq e^{-\alpha |x - y|^2} - e^{-\alpha R^2} \qquad (\alpha > 0 \text{ 待定}).
+$$
+
+  记 $r = |x - y| \in (R/2, R)$。直接计算偏导 $\partial_i v = -2\alpha(x_i - y_i)e^{-\alpha r^2}$ 与 $\partial_{ij} v = \bigl(4\alpha^2(x_i-y_i)(x_j-y_j) - 2\alpha\delta_{ij}\bigr)e^{-\alpha r^2}$，代入 $L$ 并利用一致椭圆性与 $c e^{-\alpha R^2} \ge 0$：
+  
+$$
+\begin{aligned}
+Lv(x) &= e^{-\alpha r^2}\Biggl(-4\alpha^2\sum_{i,j} a_{ij}(x_i-y_i)(x_j-y_j) \\
+          &\quad + 2\alpha\sum_{i} a_{ii} - 2\alpha\sum_{i} b_i(x_i-y_i) + c\Biggr) - c e^{-\alpha R^2} \\
+          &\le e^{-\alpha r^2}\Bigl(-\alpha^2 \theta R^2 \\
+          &\quad + 2\alpha\bigl(\|\operatorname{tr} A\|_\infty + R\|b\|_\infty\bigr) + \|c\|_\infty\Bigr).
+\end{aligned}
+$$
+
+  选取充分大的 $\alpha > 0$ 使右端括号恒为负，即在 $A$ 上处处 $Lv < 0$。
+
+  现在对参数 $\varepsilon > 0$ 考虑辅助函数 $w(x) \coloneqq u(x) - u(x_0) + \varepsilon v(x)$ 于 $A$ 上。由条件（$c \equiv 0$ 或 $c \ge 0$ 且 $u(x_0) \ge 0$）得 $L(u - u(x_0)) = Lu - c u(x_0) \le 0$，从而 $Lw = L(u - u(x_0)) + \varepsilon Lv < 0$ 于 $A$。检查环形域 $\partial A = \partial B_R(y) \cup \partial B_{R/2}(y)$ 上的边值：
+  
+- 在外球面 $\partial B_R(y)$ 上，$v = 0$ 且 $u \le u(x_0)$，故 $w \le 0$；
+- 在紧内球面 $\partial B_{R/2}(y) \subset B$ 上，因连续函数 $u(x) - u(x_0) < 0$，其最大值 $-m < 0$，取充分小 $\varepsilon > 0$ 使 $\varepsilon \max_{\partial B_{R/2}} v \le m$，即保证 $w \le 0$ 于 $\partial B_{R/2}(y)$。
+
+  由弱极值原理（定理 16.7(2)）知 $w \le 0$ 遍及整个 $A$。又因 $w(x_0) = 0$，沿外法向必有 $\frac{\partial w}{\partial\nu}(x_0) \ge 0$，移项即得
+  
+$$
+\begin{aligned}
+\frac{\partial u}{\partial\nu}(x_0)
+    &\ge -\varepsilon\frac{\partial v}{\partial\nu}(x_0) \\
+    &= 2\varepsilon\alpha R\, e^{-\alpha R^2} > 0. \qedhere
+\end{aligned}
+$$ $\blacksquare$
+
+> [!IMPORTANT] 定理 16.9（椭圆强极值原理）
+> 设 $\Omega \subset \mathbb{R}^n$ 为**连通**开集，$u \in C^2(\Omega)$ 满足 $Lu \le 0$（$c \ge 0$）。若 $u$ 在某内点 $x_0 \in \Omega$ 达到全局最大值 $M \coloneqq \sup_\Omega u$，且 $c \equiv 0$ 或 $M \ge 0$，则 $u \equiv M$ 在整个 $\Omega$ 上恒为常数。
+
+**证明.** 令最大值点集 $E \coloneqq \{x \in \Omega \mid u(x) = M\}$，显然 $E$ 非空且在 $\Omega$ 中相对闭。反证假设 $E \subsetneq \Omega$。因 $\Omega$ 连通，必存在点 $z \in \Omega \setminus E$ 满足 $r \coloneqq \operatorname{dist}(z, E) < \operatorname{dist}(z, \partial\Omega)$（取 $\Omega \setminus E$ 中充分靠近 $\partial E \cap \Omega$ 的点即可）。由此构造完全含于 $\Omega$ 内的开球 $B \coloneqq B_r(z) \subset\subset \Omega$：球内处处满足 $u(x) < M$，而球面 $\partial B$ 上至少存在一点 $p \in \partial B \cap E$ 使得 $u(p) = M$。在球 $B$ 与边界点 $p$ 上调用 Hopf 引理（引理 16.8），得 $\frac{\partial u}{\partial\nu}(p) > 0$。然而 $p \in \Omega$ 是 $u$ 的内点最大值，必然满足 $\nabla u(p) = 0$，矛盾。故 $E = \Omega$，即 $u \equiv M$。 $\blacksquare$
+
+强极值原理定性断言：连通域上的非负调和（或椭圆）解只要在某内点为零，就必处处为零。下面的 **Harnack 不等式**将这一定性结论精确量化，给出非负解在紧子域上极值的常数比例控制：
+
+> [!IMPORTANT] 定理 16.10（椭圆与抛物 Harnack 不等式）
+> 1. **调和与椭圆 Harnack 不等式**：设 $u \in C^2(\Omega)$ 为连通开集 $\Omega \subset \mathbb{R}^n$ 上的非负调和函数（$-\Delta u = 0,\; u \ge 0$）。对任意连通紧子域 $V \subset\subset \Omega$，存在仅依赖 $n, V, \Omega$ 的常数 $C > 0$ 使
+>
+> $$
+> \sup_{V} u \le C\,\inf_{V} u.
+> $$
+>
+>     （对一般一致椭圆方程，散度型有界系数情形即定理 16.5(2) 的 Moser Harnack 不等式，非散度型有界系数情形则为第 17 章的 Krylov–Safonov Harnack 不等式。）
+> 2. **抛物 Harnack 不等式（时间滞后结构）**：设 $u(x, t) = (K_t * g)(x)$ 为全空间热方程 $u_t - \Delta u = 0$ 对应非负初值 $g \ge 0$ 的解（见第 16.3 节式 (16.7)）。则对任意空间点 $x, y \in \mathbb{R}^n$ 与严格递增时刻 $0 < t_1 < t_2$，成立精确全局抛物 Harnack 不等式：
+>
+> $$
+> u(x, t_1) \le \left(\frac{t_2}{t_1}\right)^{n/2} \exp\!\left(\frac{|x - y|^2}{4(t_2 - t_1)}\right) u(y, t_2).
+> $$
+>
+>     一般地，对有界连通域 $\Omega$ 上一致抛物方程 $u_t - \nabla\cdot(A\nabla u) = 0$ 的任意非负弱解及 $V \subset\subset \Omega$、$0 < t_1 < t_2 \le T$，均有 $\sup_{V} u(\cdot, t_1) \le C(n, \Lambda/\theta, V, \Omega, t_1, t_2)\inf_{V} u(\cdot, t_2)$（Moser 抛物 Harnack 定理）。
+
+**证明.** **(1)** 先对球 $B_R(x_0) \subset\subset \Omega$ 证明局部尖锐界。任取 $x, y \in B_{R/4}(x_0)$，由三角不等式有包含关系 $B_{R/4}(x) \subset B_{3R/4}(y) \subset B_R(x_0)$。对调和函数调用球平均值性质并利用非负性 $u \ge 0$：
+  
+$$
+u(x) = \overline{\int}_{B_{R/4}(x)} u\,\mathrm{d} z
+    \le \frac{|B_{3R/4}(y)|}{|B_{R/4}(x)|} \overline{\int}_{B_{3R/4}(y)} u\,\mathrm{d} z
+    = 3^n u(y).
+$$
+
+  对一般连通紧子域 $V \subset\subset \Omega$，取 $r < \frac{1}{4}\operatorname{dist}(V, \partial\Omega)$，用有限个半径为 $r$ 的开球 $\{B_r(x_k)\}_{k=1}^N$ 覆盖 $V$（满足 $B_{4r}(x_k) \subset\subset \Omega$）。因 $V$ 连通，任意两点 $p, q \in V$ 可由至多 $N$ 个两两相交的球链连接，沿链逐球叠乘因子 $3^n$ 即得 $u(p) \le 3^{nN} u(q)$。
+
+  **(2)** 设 $0 < t_1 < t_2$，记 $\delta \coloneqq (t_2 - t_1)/t_1 > 0$，则 $1 + \delta = t_2 / t_1$ 且 $1 + \delta^{-1} = t_2 / (t_2 - t_1)$。对任意 $x, y, z \in \mathbb{R}^n$，将 $y - z = (x - z) + (y - x)$ 展开并应用 Cauchy–Schwarz 与 Young 不等式 $2a\cdot b \le \delta|a|^2 + \delta^{-1}|b|^2$：
+  
+$$
+|y - z|^2 \le (1 + \delta)|x - z|^2 + (1 + \delta^{-1})|x - y|^2
+    = \frac{t_2}{t_1}|x - z|^2 + \frac{t_2}{t_2 - t_1}|x - y|^2.
+$$
+
+  两边同除以 $4t_2$ 后取负指数，并乘以 $(4\pi t_1)^{-n/2} = (t_2/t_1)^{n/2}(4\pi t_2)^{-n/2}$，得到热核的逐点比较界：
+  
+$$
+K_{t_1}(x - z) \le \left(\frac{t_2}{t_1}\right)^{n/2} \exp\!\left(\frac{|x - y|^2}{4(t_2 - t_1)}\right) K_{t_2}(y - z).
+$$
+
+  因 $g(z) \ge 0$，两边关于 $z \in \mathbb{R}^n$ 与 $g(z)\,\mathrm{d} z$ 积分即证结论。 $\blacksquare$
+
+> **注 16.11（抛物时间滞后的必然性与 Li–Yau 微分 Harnack 估计）**：
+  定理 16.10(2) 中时间严格滞后 $t_1 < t_2$ 不可省略：同一时刻 $t_1 = t_2 = t$ 下，热核自身即给出 $\sup_{|x|\le 1} K_t(x) / \inf_{|x|\le 1} K_t(x) = e^{1/(4t)} \to +\infty$（$t \to 0^+$），不存在与 $t$ 无关的同刻 Harnack 常数。进一步地，对正热解沿路径积分 **Li–Yau 微分 Harnack 不等式** $\frac{|\nabla u|^2}{u^2} - \frac{u_t}{u} \le \frac{n}{2t}$ 即可直接导出上述精确抛物 Harnack 常数，这一思想也是卷四 Ricci 流与几何分析中热核估计的核心引擎。
 
 ## 16.2 二阶双曲波动方程：能量守恒、有限传播速度与 Huygens 原理
 
@@ -186,7 +329,7 @@ $$
 
 特别地，自由波（$f \equiv 0$）满足严格的**能量守恒** $E(t) \equiv E(0)$；对非齐次波，由 Cauchy–Schwarz 得 $E'(t) \le \sqrt{2}\|f(\cdot, t)\|_{L^2}\sqrt{E(t)}$，积分即得双曲能量估计 $\sqrt{E(t)} \le \sqrt{E(0)} + \frac{1}{\sqrt{2}}\int_0^t \|f(\cdot, s)\|_{L^2}\,\mathrm{d} s$。进一步将积分域限制在特征光锥截面上，上述能量方法即可导出有限传播速度：
 
-> [!IMPORTANT] 定理 16.6（波动方程的有限传播速度）
+> [!IMPORTANT] 定理 16.12（波动方程的有限传播速度）
 > 固定观测时空点 $(x_0, t_0) \in \mathbb{R}^n \times (0, \infty)$，定义向后**特征依赖光锥**
 >
 > $$
@@ -288,7 +431,7 @@ $$
 \Gamma_T \coloneqq \overline{U}_T \setminus U_T = \bigl(\Omega \times \{0\}\bigr) \cup \bigl(\partial\Omega \times [0, T]\bigr).
 $$
 
-> [!IMPORTANT] 定理 16.7（抛物弱极值原理）
+> [!IMPORTANT] 定理 16.13（抛物弱极值原理）
 > 设 $u \in C^{2,1}(U_T) \cap C(\overline{U}_T)$ 满足热传导不等式 $u_t - \Delta u \le 0$ 于 $U_T$（即次热函数）。则 $u$ 在闭柱体上的最大值必在抛物边界上取达：
 >
 > $$
@@ -314,7 +457,7 @@ $$
 
 如何将第 14 章有限维矩阵指数 $e^{tA}$ 统一推广至热方程、波方程乃至随机 Markov 过程等无穷维线性演化方程 $u'(t) = A u(t)$？由于微分算子 $A = \Delta$ 无界，算子指数无法按算子范数级数收敛（$t \mapsto e^{t\Delta}$ 并不*一致连续*），正确框架是**强连续单参数半群**：
 
-> [!NOTE] 定义 16.8（$C_0$-半群与无穷小生成元）
+> [!NOTE] 定义 16.14（$C_0$-半群与无穷小生成元）
 > 设 $X$ 为 Banach 空间。有界线性算子族 $\{T(t)\}_{t \ge 0} \subset \mathcal{B}(X)$ 称为**强连续（$C_0$-）半群**，若满足：
 >
 > 1. $T(0) = I$，且满足半群律 $T(t + s) = T(t)T(s)$（$\forall t, s \ge 0$）；
@@ -329,7 +472,7 @@ $$
 
 对每个 $x \in D(A)$，轨道 $u(t) = T(t)x$ 满足 $u \in C^1([0, \infty), X)$ 且 $u'(t) = Au(t) = T(t)Ax$；而对 $x \notin D(A)$，$T(t)x$ 仅为连续广义解（对非齐次方程 $u' = Au + g$，Duhamel 积分 $u(t) = T(t)x_0 + \int_0^t T(t-s)g(s)\,\mathrm{d} s$ 给出**温和解**（mild solution））。究竟哪些无界算子 $A$ 能生成良定义压缩 $C_0$-半群？Hille–Yosida 定理给出了完整刻画：
 
-> [!IMPORTANT] 定理 16.9（Hille–Yosida 生成元定理）
+> [!IMPORTANT] 定理 16.15（Hille–Yosida 生成元定理）
 > 设 $X$ 为 Banach 空间。线性算子 $A : D(A) \subseteq X \to X$ 是某个**压缩 $C_0$-半群** $\{T(t)\}_{t \ge 0}$ 的无穷小生成元，当且仅当：
 >
 > 1. $A$ 是**闭算子**且定义域 $D(A)$ 在 $X$ 中**稠密**；

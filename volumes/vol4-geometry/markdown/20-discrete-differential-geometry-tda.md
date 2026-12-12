@@ -110,6 +110,30 @@ $$
 
 其次，每个 $V_p$ 与 $B_r(p)$ 均为 ${\mathbb{R}}^d$ 中的闭凸集，故每个 $D_p^r = V_p\cap B_r(p)$ 及任意非空有限交 $\bigcap_{i=0}^k D_{p_i}^r$ 仍是欧氏空间中的非空闭凸集。任意非空凸集关于其中任一点作直线段形变收缩，皆可缩。直接应用神经定理(1)，立得 $|\mathrm{Alpha}_r(P)| = |\mathcal{N}(\{D_p^r\})| \simeq \bigcup_p D_p^r = \bigcup_p B_r(p)$。 $\blacksquare$
 
+### 20.1.4 计算几何核心算法：扫描线、区域检索、平面点定位与几何 $\varepsilon$-网
+
+除凸包与 Voronoi–Delaunay 剖分外，现代计算几何依托四类核心数据结构与组合几何定理，将高维点集与多面体查询由平凡多项式复杂度降至近线性或对数复杂度。
+
+1. **扫描线与 Bentley–Ottmann 线段求交算法**：给定平面上 $n$ 条处于一般位置的闭线段，设其两两交点总数为 $k$（最坏可达 $\Theta(n^2)$，但实际几何场景常满足 $k\ll n^2$）。**Bentley–Ottmann 算法**沿垂直扫描线 $x=x_0$ 自左向右推进，维护两个动态结构：(a) 按 $(x,y)$ 字典序排列的**事件队列**（优先队列，存放线段端点及已发现的交点）；(b) 按当前扫描线交点 $y$ 坐标排序的**状态平衡二叉搜索树**（维护当前与扫描线相交的活跃线段）。核心几何引理在于：任意两条相交线段在交点前必在状态树中成为相邻元素；因此每个事件只需检验至多常数对新相邻线段的交点，总计 $O(n+k)$ 个事件、每步耗时 $O(\log n)$，以输出敏感时间 $O((n+k)\log n)$ 报告全部交点。
+2. **正交区域检索、$kd$-树与区域树**：给定 $P\subset{\mathbb{R}}^d$（$|P|=n$），需反复报告落入轴对齐超矩形 $R=\prod_{j=1}^d[a_j,b_j]$ 内的全部 $k$ 个点。
+  
+- **$kd$-树**（$kd$-tree）轮流按各坐标维度的中位数递归二分点集，预处理耗时 $O(n\log n)$、仅占线性空间 $O(n)$。查询时对完全包含于 $R$ 的子树直接全量报告，仅向被 $R$ 边界切穿的子树递归；在二维情形下，任一条水平或铅直边界线最多同时穿过深度加 $2$ 层的 $4$ 个孙区域中的 $2$ 个，满足递推 $Q(n)\le 2Q(n/4)+O(1)$，解得 $Q(n)=O(\sqrt{n})$，一般 $d$ 维查询时间为 $O(n^{1-1/d}+k)$。
+- **区域树**（range tree）以多级嵌套平衡搜索树换取多对数查询时间：占空间 $O(n\log^{d-1}n)$，支持 $O(\log^d n + k)$ 时间查询；对 $d\ge 2$ 配合**分数级联**（fractional cascading）共享最末维有序指针，查询时间进一步降至 $O(\log^{d-1}n + k)$。
+3. **平面点定位与梯形剖分**：给定具 $n$ 条无内部交叉边的平面直线图（将平面划分为若干多边形面），欲以 $O(\log n)$ 时间定位任意查询点 $q\in{\mathbb{R}}^2$ 所属的面。从每个顶点向上、下发射铅直射线段直至撞击首条线段，便将包围盒细分为至多 $3n+1$ 个**梯形单元**（**梯形剖分**，trapezoidal decomposition）。将 $n$ 条线段按均匀随机排列逐条插入，同时用历史有向无环图（DAG）记录每次插入引发的梯形分裂：由倒向分析（backward analysis），对任意固定查询点 $q$，第 $i$ 步插入的随机线段改变包含 $q$ 的梯形的概率至多为 $4/i$（梯形由至多 $4$ 条线段界定），故 DAG 期望深度为 $\sum_{i=1}^n O(1/i) = O(\log n)$，从而以期望 $O(n\log n)$ 预处理时间与 $O(n)$ 空间实现期望 $O(\log n)$ 点定位查询。
+4. **超平面排列与几何 $\varepsilon$-网**：${\mathbb{R}}^d$ 中 $n$ 个超平面族 $H$ 切分出的胞腔复合体称为**超平面排列**（hyperplane arrangement）$\mathcal{A}(H)$，一般位置下其顶维胞腔数为 $\sum_{j=0}^d\binom{n}{j}=\Theta(n^d)$。**区域定理**（Zone Theorem）断言：任意新增超平面 $h$ 所穿过的全部胞腔的各维面总数仅为 $O(n^{d-1})$，由此增量构造整个排列仅需最优时间 $O(n^d)$。将有限点集 $X\subset{\mathbb{R}}^d$ 与一族几何区域 $\mathcal{R}$（如半空间或欧氏球）组成**区域空间** $(X,\mathcal{R})$，其 **VC 维** $d_{\mathrm{VC}}$ 定义为能被 $\mathcal{R}$ 打散（切出全部 $2^{|A|}$ 个子集）的最大子集 $A\subseteq X$ 的基数（由 Radon 定理，${\mathbb{R}}^d$ 中半空间族与球族皆有 $d_{\mathrm{VC}}=d+1$）。称子集 $N\subseteq X$ 为**$\varepsilon$-网**（$\varepsilon$-net），若对任意满足 $|R\cap X|\ge\varepsilon|X|$ 的区域 $R\in\mathcal{R}$ 均有 $N\cap R\neq\emptyset$。
+
+> [!IMPORTANT] 定理 20.6（Haussler–Welzl 几何 $\varepsilon$-网定理）
+> 设区域空间 $(X,\mathcal{R})$ 具有有限 VC 维 $d_{\mathrm{VC}}$，$\varepsilon,\delta\in(0,1)$。从 $X$ 中独立均匀随机抽样规模满足
+>
+> $$
+> m \ge \max\!\left\{\frac{4}{\varepsilon}\log_2\frac{2}{\delta},\; \frac{8 d_{\mathrm{VC}}}{\varepsilon}\log_2\frac{13}{\varepsilon}\right\}
+>   = O\!\left(\frac{d_{\mathrm{VC}}}{\varepsilon}\log\frac{1}{\varepsilon} + \frac{1}{\varepsilon}\log\frac{1}{\delta}\right)
+> $$
+>
+> 的样本集 $N$，则 $N$ 以不低于 $1-\delta$ 的概率构成 $(X,\mathcal{R})$ 的 $\varepsilon$-网（与点集规模 $|X|$ 完全无关）。
+
+$\varepsilon$-网定理通过极小代表样本以恒定概率击穿一切大体积几何区域，不仅构成计算几何中随机分治与切分引理（cutting lemma）的基石，也直接衔接统计学习理论中的样本复杂度分析。
+
 ## 20.2 离散外微积分（DEC）、余切 Laplacian 与测地线热方法
 
 光滑流形上的微积分建立在切向量、微分形式、外微分 $\mathrm{d}$ 与 Hodge 星 $*$ 四大支柱之上。离散外微积分（Discrete Exterior Calculus, DEC）的核心原则是**保结构离散化**：不直接用有限差分近似偏导数，而是把 $k$-形式离散化为在 $k$-单纯形上的积分（上链），从而使 $\mathrm{d}^2=0$、Stokes 定理与 Gauss–Bonnet 定理在任意粗糙网格上都精确成立。
@@ -126,7 +150,7 @@ $$
 
 给出，满足 $\partial_{k-1}\partial_k = 0$，其矩阵元素为相对定向关联数 $\pm 1, 0$。
 
-> [!NOTE] 定义 20.6（离散 $k$-形式、离散外微分与离散 Hodge 星）
+> [!NOTE] 定义 20.7（离散 $k$-形式、离散外微分与离散 Hodge 星）
 > 设 $K$ 为嵌入（或带内蕴分段欧氏度规）的定向 $n$-维单纯网格，$K^\star$ 为其正交外心对偶网格（每个原始 $k$-单纯形 $\sigma\in K_k$ 对应一个与之正交的对偶 $(n-k)$-胞腔 $\sigma^\star$）。
 >
 > 1. **离散 $k$-形式**空间定义为实上链空间 $\Omega^k_d(K) \coloneqq C^k(K;{\mathbb{R}}) = \operatorname{Hom}(C_k(K;{\mathbb{R}}),{\mathbb{R}})$。光滑 $k$-形式 $\omega$ 通过单纯形积分映射为离散 $k$-形式 $\hat{\omega}(\sigma) \coloneqq \int_\sigma \omega$（$0$-形式即顶点采样值 $\hat{f}(v)=f(v)$）。
@@ -157,7 +181,7 @@ $$
 
 ### 20.2.2 余切 Laplacian 的 DEC 与 FEM 双重推导
 
-> [!IMPORTANT] 定理 20.7（二维余切 Laplacian 公式及 FEM 等价性）
+> [!IMPORTANT] 定理 20.8（二维余切 Laplacian 公式及 FEM 等价性）
 > 设 $K$ 为二维定向三角网格（每条内部边 $e_{ij}$ 由两个三角形共享，其相对的两个内角记为 $\alpha_{ij}$ 与 $\beta_{ij}$）。则：
 >
 > 1. 在外心对偶网格下，每条对偶边 $e_{ij}^\star$ 垂直平分原始边 $e_{ij}$，且其有向长度比精确等于余切权重：
@@ -228,7 +252,7 @@ $$
 
 其中 $\theta_{i,f}$ 为三角形 $f$ 在顶点 $i$ 处的内角。
 
-> [!IMPORTANT] 命题 20.8（离散 Gauss–Bonnet 定理）
+> [!IMPORTANT] 命题 20.9（离散 Gauss–Bonnet 定理）
 > 对任意有限闭单纯曲面 $K = (V,E,F)$，全部顶点角亏之和精确等于 $2\pi$ 倍 Euler 示性数：
 >
 > $$
@@ -272,7 +296,7 @@ $$
 
 ### 20.3.1 Čech 复形与 Vietoris–Rips 复形的夹逼关系
 
-> [!NOTE] 定义 20.9（Čech 复形与 Vietoris–Rips 复形）
+> [!NOTE] 定义 20.10（Čech 复形与 Vietoris–Rips 复形）
 > 设 $P$ 为度量空间 $(M,d)$ 中的有限子集。
 >
 > 1. 对 $\varepsilon \ge 0$，**Čech 复形** $\check{C}_\varepsilon(P)$ 是闭度量球族 $\{B_\varepsilon(p)\}_{p\in P}$ 的神经：$\sigma=\{p_0,\dots,p_k\}\in \check{C}_\varepsilon(P) \iff \bigcap_{i=0}^k B_\varepsilon(p_i) \neq \emptyset$。
@@ -284,7 +308,7 @@ $$
 
 在欧氏空间中，由神经定理知 $|\check{C}_\varepsilon(P)| \simeq \bigcup_{p\in P} B_\varepsilon(p)$；然而判定高维多球公共交计算代价高昂。相比之下，$\operatorname{VR}_\delta(P)$ 仅依赖两两距离矩阵，且与 Čech 复形构成紧致的交织夹逼：
 
-> [!IMPORTANT] 命题 20.10（Čech–Vietoris–Rips 夹逼定理）
+> [!IMPORTANT] 命题 20.11（Čech–Vietoris–Rips 夹逼定理）
 > 对任意度量空间 $(M,d)$ 中的有限子集 $P$ 及任意 $\varepsilon \ge 0$，均有单纯复形包含关系
 >
 > $$
@@ -309,7 +333,7 @@ $$
 \emptyset = K_0 \subseteq K_1 \subseteq K_2 \subseteq \cdots \subseteq K_m = K.
 $$
 
-> [!NOTE] 定义 20.11（持续同调群、条形码与持续图）
+> [!NOTE] 定义 20.12（持续同调群、条形码与持续图）
 > 对每个同调阶数 $k\ge 0$ 及 $0\le i \le j \le m$，记包含映射 $\iota^{i,j}: K_i \hookrightarrow K_j$ 诱导的线性映射为 $\iota_*^{i,j}: H_k(K_i;\mathbb{F}) \to H_k(K_j;\mathbb{F})$。
 >
 > 1. 第 $k$ 阶**持续同调群**定义为像空间 $H_k^{i,j} \coloneqq \operatorname{im}(\iota_*^{i,j})$，其维数 $\beta_k^{i,j} \coloneqq \dim_{\mathbb{F}} H_k^{i,j}$ 称为**持续 Betti 数**。
@@ -342,7 +366,7 @@ $$
 
 要让持续同调成为有噪数据上的可靠工具，必须量化数据微扰对持续图的影响。
 
-> [!NOTE] 定义 20.12（瓶颈距离）
+> [!NOTE] 定义 20.13（瓶颈距离）
 > 设 $D_1, D_2$ 为两个持续图（均包含无穷重数对角线 $\Delta$）。对任意两点 $p=(b_1,d_1),\, q=(b_2,d_2)$，定义其 $\ell_\infty$ 距离 $\|p-q\|_\infty \coloneqq \max(|b_1-b_2|, |d_1-d_2|)$（约定 $\infty-\infty=0$）。$D_1$ 与 $D_2$ 之间的**瓶颈距离**（bottleneck distance）定义为所有双射 $\gamma: D_1 \xrightarrow{\sim} D_2$ 上的极小极大匹配代价：
 >
 > $$
@@ -352,7 +376,7 @@ $$
 
 注意每个有限点 $p=(b,d)$ 到对角线 $\Delta$ 的最近 $\ell_\infty$ 距离恰为其半寿命 $\frac{1}{2}(d-b)$（投影点为 $(\frac{b+d}{2}, \frac{b+d}{2})$）。因此若微扰引入一条极短的噪声条，双射 $\gamma$ 可将其以极小代价 $\frac{1}{2}(d-b)$ 直接配对到对角线上，而不会破坏全局距离。
 
-> [!IMPORTANT] 定理 20.13（持续同调稳定性定理）
+> [!IMPORTANT] 定理 20.14（持续同调稳定性定理）
 > 设 $f, g: K \to {\mathbb{R}}$ 是有限单纯复形 $K$ 上的两个单调滤过函数（或可三角化紧空间上的两个驯服函数），记 $\|f-g\|_\infty \coloneqq \max_{\sigma\in K}|f(\sigma)-g(\sigma)|$。则对一切阶数 $k\ge 0$，恒有
 >
 > $$
@@ -398,6 +422,61 @@ d_{\mathrm{B}}\bigl(\mathrm{Dgm}_k(f),\mathrm{Dgm}_k(g)\bigr)
 $$
 
 对于 Vietoris–Rips 滤过，滤过函数 $f_X(\sigma) = \max_{i,j\in\sigma} d_X(i,j)$ 与 $f_Y(\sigma) = \max_{i,j\in\sigma} d_Y(i,j)$ 在完全单纯复形 $2^V\setminus\{\emptyset\}$ 上满足 $\|f_X - f_Y\|_\infty = \max_{i,j}|d_X(i,j)-d_Y(i,j)|$，直接代入即得推论。 $\blacksquare$
+
+### 20.3.4 现代 TDA 与离散曲率：Mapper、多参数持续性、离散 Morse 与图 Ricci 曲率
+
+单参数 Vietoris–Rips 持续同调虽有完备条形码与稳定性保证，但在处理高维带离群点数据、超大规模复形压缩以及离散网络曲率刻画时，需要以下四类现代拓扑数据分析与离散几何工具。
+
+**Mapper 算法与 Reeb 图**：面对高维点云 $X$，**Mapper 算法**（Singh–Mémoli–Carlsson）按四步提取低维组合骨架：(1) 选定连续**滤波（透镜）函数** $f\colon X\to{\mathbb{R}}^k$（如局部密度估计、主成分坐标或离心率）；(2) 取值域 $f(X)$ 的重叠开覆盖 $\mathcal{U}=\{U_\alpha\}$；(3) 对每个原像 $f^{-1}(U_\alpha)$ 单独执行聚类算法，分解为互不相交的局部簇族 $\mathcal{V}=\{V_{\alpha,j}\}$；(4) 输出覆盖 $\mathcal{V}$ 的神经复形 $\mathcal{N}(\mathcal{V})$。当 $k=1$ 且覆盖与采样加密时，Mapper 复形收敛至拓扑空间关于 $f$ 的 **Reeb 图**（将每条等值集 $f^{-1}(c)$ 的连通分支压成单点所得商图），以直观图结构揭示高维数据的分叉、环路与亚群。
+
+**多参数持续同调**（multiparameter persistence）：单参数 Vietoris–Rips 滤过对离群点极为敏感——环内哪怕仅混入一个噪声离群点，便可能大幅缩短真实 $H_1$ 环的寿命。若同时沿尺度参数 $s$ 与局部密度阈值 $t$ 滤过，便得偏序集 $({\mathbb{R}}^2,\le)$ 索引的双滤过复形 $\{K_{s,t}\}$ 及其**多参数持续模** $\mathbb{M}\colon ({\mathbb{R}}^d,\le)\to{\mathbf{FdVect}}$（$d\ge 2$）。与定义 20.12(3) 中单参数 $A_m$ 箭图存在唯一区间条形码形成根本反差：当 $d\ge 2$ 时，二维网格箭图属于**野表示型**（wild representation type），不存在像一维条形码那样完备的离散不变量。实践中的标准替代不变量包括：(1) **秩不变量**（rank invariant）$\operatorname{rk}_{\mathbb{M}}(u,v)\coloneqq\operatorname{rank}\bigl(\mathbb{M}(u\le v)\bigr)$（$u\le v\in{\mathbb{R}}^d$），当 $d=2$ 时它等价于沿所有正斜率直线限制所得的一族一维条形码（**纤维条形码**，fibered barcode）；(2) **多参数交织距离** $d_I(\mathbb{M},\mathbb{N})$，仍严格满足与式 (20.8) 平行的稳定性上界 $d_I\le\|f-g\|_\infty$。
+
+**Forman 离散 Morse 理论**：将第 17 章光滑流形上的 Morse 理论组合化至任意单纯复形 $K$，不仅给出无损拓扑压缩算法，也是加速大规模持续同调矩阵约简的标准预处理引擎。
+
+> [!NOTE] 定义 20.15（离散 Morse 函数与离散梯度向量场）
+> 设 $K$ 为有限单纯复形，以 $\tau^{(p-1)}\prec\sigma^{(p)}$ 表示余维 $1$ 面关系。函数 $f\colon K\to{\mathbb{R}}$ 称为 **Forman 离散 Morse 函数**（discrete Morse function），若对每个 $p$-单纯形 $\alpha^{(p)}\in K$ 同时满足
+>
+> $$
+> \begin{aligned}
+> \#\bigl\{\beta^{(p+1)}\succ\alpha^{(p)} \mid f(\beta)\le f(\alpha)\bigr\} &\le 1, \\
+>   \#\bigl\{\gamma^{(p-1)}\prec\alpha^{(p)} \mid f(\gamma)\ge f(\alpha)\bigr\} &\le 1.
+> \end{aligned}
+> $$
+>
+> 若上述两集合均为空集，则称 $\alpha^{(p)}$ 为 $f$ 的**临界 $p$-单纯形**（critical simplex）。将每个存在满足 $f(\beta)\le f(\alpha)$ 之共面的单纯形 $\alpha^{(p)}$ 与该唯一共面 $\beta^{(p+1)}$ 配对，所得不含非平凡闭交替路径的局部配对集合 $V=\{(\alpha^{(p)},\beta^{(p+1)})\}$ 称为**离散梯度向量场**（discrete gradient vector field）。
+
+> [!IMPORTANT] 定理 20.16（Forman 离散 Morse 基本定理）
+> 设 $f\colon K\to{\mathbb{R}}$ 为有限单纯复形 $K$ 上的离散 Morse 函数，记临界 $p$-单纯形个数为 $m_p$。则：
+>
+> 1. $K$ 同伦等价于一个在每个维数 $p$ 恰有 $m_p$ 个 $p$-胞腔的 CW 复形；
+> 2. 对任意系数域 $\mathbb{F}$，成立离散强、弱 Morse 不等式（$m_p\ge b_p(K;\mathbb{F})$）与 Euler 等式 $\sum_p (-1)^p m_p = \chi(K)$；
+> 3. 以临界单纯形为生成元、以相邻维临界单纯形间的带符号交替 $V$-路径计数为边界算子所构成的**离散 Morse 链复形**，其同调与 $H_*(K;{\mathbb{Z}})$ 精确同构。
+
+**图与单纯复形上的离散 Ricci 曲率**：将第 7 章的综合 Ricci 曲率与第 16–17 章的 Bochner–Weitzenböck 公式移植至离散图与网络，产出两类互补的离散边曲率。
+
+> [!NOTE] 定义 20.17（Ollivier–Ricci 曲率与 Forman–Ricci 曲率）
+> 设 $G=(V,E)$ 为连通简单图（记最短路图距离为 $d$，顶点 $x$ 的度为 $\deg(x)$）。
+>
+> 1. **Ollivier–Ricci 曲率**（Ollivier–Ricci curvature）：对每个顶点 $x\in V$ 赋予惰性随机游走概率测度 $\mu_x^\alpha$（在 $x$ 处放质量 $\alpha\in[0,1)$，在其每个邻点均匀分配质量 $(1-\alpha)/\deg(x)$）。利用第 7 章与卷六·第 17 章中的 $1$-Wasserstein 最优传输距离 $W_1$，定义任意边 $e=(x,y)\in E$ 的 Ollivier–Ricci 曲率为
+>
+> $$
+> \kappa_{\mathrm{OR}}(x,y) \coloneqq 1 - \frac{W_1(\mu_x^\alpha,\mu_y^\alpha)}{d(x,y)}. \tag{20.9}
+> $$
+>
+>   $\kappa_{\mathrm{OR}}>0$ 刻画邻域测度的正曲率收缩（如完全图与社区内部边），$\kappa_{\mathrm{OR}}=0$ 对应平坦格点 ${\mathbb{Z}}^d$，$\kappa_{\mathrm{OR}}<0$ 识别双曲瓶颈与跨社区桥边（如树结构）；当全局满足 $\kappa_{\mathrm{OR}}\ge\kappa_0>0$ 时，成立离散版 Bonnet–Myers 直径上界与 Lichnerowicz 谱隙下界。
+> 2. **Forman–Ricci 曲率**（Forman–Ricci curvature）：通过对 CW 复形上离散 Bochner–Weitzenböck 分解 $\Delta_1 = \nabla^*\nabla + \operatorname{Ric}$ 直接提取组合曲率项，在无权纯图上每条边 $e=(u,v)$ 的 Forman–Ricci 曲率为
+>
+> $$
+> F(e) = 4 - \deg(u) - \deg(v); \tag{20.10}
+> $$
+>
+>   若将含于 $e$ 的二维三角形面（个数记为 $\#\triangle(e)$）一并纳入 $2$-复形结构，则得**增广 Forman–Ricci 曲率**
+>
+> $$
+> F_{\mathrm{aug}}(e) = 4 - \deg(u) - \deg(v) + 3\,\#\triangle(e).
+> $$
+
+Ollivier–Ricci 曲率通过局部线性规划求解最优传输问题，与连续黎曼几何中的 Ricci 曲率渐近收敛；Forman–Ricci 曲率则仅需 $O(1)$ 局部度数与三角形计数即可求得，二者结合离散 Ricci 流演化已成为复杂网络社区发现与几何图表示学习的核心分析工具。
 
 > [!NOTE] 从连续流形到离散网格与点云数据的统一语法
 > 回顾全卷二十章的理论演进，光滑几何、代数拓扑与本章的离散计算理论并非割裂的三套语言，而是同一套结构在不同尺度与载体上的投影：
@@ -580,6 +659,6 @@ print(f'dB0={d_b0:.4f}, dB1={d_b1:.4f} <= d_inf={d_inf:.4f}')
 $$
 \sum_{v\in\mathrm{int}(K)} K_v + \sum_{v\in\partial K} k_g(v) = 2\pi\chi(K).
 $$
-4. **20.4** **[进阶]**  设 $P=\{p_1,p_2,p_3\}\subset{\mathbb{R}}^2$ 为边长为 $1$ 的正三角形的三个顶点。显式写出所有 $\varepsilon\ge 0$ 下的 Čech 复形 $\check{C}_\varepsilon(P)$ 与 Vietoris–Rips 复形 $\operatorname{VR}_\varepsilon(P)$，指出 $2$-单纯形 $\{p_1,p_2,p_3\}$ 分别在何临界阈值出现，从而检验命题 20.10 的夹逼关系 $\check{C}_\varepsilon(P) \subseteq \operatorname{VR}_{2\varepsilon}(P) \subseteq \check{C}_{2\varepsilon}(P)$（并说明为何在欧氏平面上右端因子 $2$ 可由 Jung 定理改进为 $\frac{2}{\sqrt{3}}$，但对一般抽象度量空间不可改进）。
-5. **20.5** **[挑战]**  考虑由 $4$ 个顶点 $\{0,1,2,3\}$（滤过值皆为 $0$）、$5$ 条边及 $2$ 个三角形构成的滤过单纯复形 $K$，滤过值依次为 $e_{01}:1,\ e_{12}:1,\ e_{23}:2,\ e_{30}:2,\ e_{02}:3,\ t_{012}:4,\ t_{023}:5$。(a) 写出该滤过在 $\mathbb{F}_2$ 上的边缘矩阵 $\partial_1$ 与 $\partial_2$，手动逐步执行标准列约简算法，标出每个非零列的 $\mathrm{low}(j)$ 及全部生灭配对，写出完整的 $H_0$ 与 $H_1$ 持续图；(b) 若将对角边 $e_{02}$ 的滤过值由 $3$ 微扰至 $3.4$（其余单形值不变），重新求出新的 $H_1$ 持续图，计算新旧 $H_1$ 持续图之间的精确瓶颈距离 $d_{\mathrm{B}}$，并与定理 20.13 的上界 $\|f-g\|_\infty = 0.4$ 对比。
+4. **20.4** **[进阶]**  设 $P=\{p_1,p_2,p_3\}\subset{\mathbb{R}}^2$ 为边长为 $1$ 的正三角形的三个顶点。显式写出所有 $\varepsilon\ge 0$ 下的 Čech 复形 $\check{C}_\varepsilon(P)$ 与 Vietoris–Rips 复形 $\operatorname{VR}_\varepsilon(P)$，指出 $2$-单纯形 $\{p_1,p_2,p_3\}$ 分别在何临界阈值出现，从而检验命题 20.11 的夹逼关系 $\check{C}_\varepsilon(P) \subseteq \operatorname{VR}_{2\varepsilon}(P) \subseteq \check{C}_{2\varepsilon}(P)$（并说明为何在欧氏平面上右端因子 $2$ 可由 Jung 定理改进为 $\frac{2}{\sqrt{3}}$，但对一般抽象度量空间不可改进）。
+5. **20.5** **[挑战]**  考虑由 $4$ 个顶点 $\{0,1,2,3\}$（滤过值皆为 $0$）、$5$ 条边及 $2$ 个三角形构成的滤过单纯复形 $K$，滤过值依次为 $e_{01}:1,\ e_{12}:1,\ e_{23}:2,\ e_{30}:2,\ e_{02}:3,\ t_{012}:4,\ t_{023}:5$。(a) 写出该滤过在 $\mathbb{F}_2$ 上的边缘矩阵 $\partial_1$ 与 $\partial_2$，手动逐步执行标准列约简算法，标出每个非零列的 $\mathrm{low}(j)$ 及全部生灭配对，写出完整的 $H_0$ 与 $H_1$ 持续图；(b) 若将对角边 $e_{02}$ 的滤过值由 $3$ 微扰至 $3.4$（其余单形值不变），重新求出新的 $H_1$ 持续图，计算新旧 $H_1$ 持续图之间的精确瓶颈距离 $d_{\mathrm{B}}$，并与定理 20.14 的上界 $\|f-g\|_\infty = 0.4$ 对比。
 6. **20.6** **[编程]**  利用自包含的 `numpy`/`scipy` 代码，在单位球面 $S^2$ 的 $2, 3, 4$ 级正八面体细分网格上实现第 20.2 节的测地线热方法（Heat Method）：以北极点 $p_0=(0,0,1)$ 为源点，组装余切 Laplacian $L$ 与质量矩阵 $M$，取 $t=h^2$（$h$ 为平均边长）依次求解隐式热方程 $(M+tL)u=\delta_{p_0}$、归一化面梯度 $X=-\nabla u/|\nabla u|$ 与稀疏 Poisson 方程 $L\phi = -\operatorname{div} X$，将所得测地距离 $\phi$ 与解析大圆距离 $\arccos(z)$ 对比，报告各层级网格的平均误差、最大误差与南极点逼近值。

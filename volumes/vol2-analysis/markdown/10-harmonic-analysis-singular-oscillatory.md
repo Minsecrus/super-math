@@ -216,7 +216,7 @@ Hf(x) \coloneqq \frac{1}{\pi}\operatorname{p.v.}\int_\mathbb{R} \frac{f(y)}{x - 
     = \lim_{\varepsilon \to 0^+} \frac{1}{\pi}\int_{|x-y|>\varepsilon} \frac{f(y)}{x - y}\,\mathrm{d} y.
 $$
 
-  直接调用第 9 章例 9.15(2) 中的主值 Fourier 变换 $\widehat{\operatorname{p.v.}(1/x)}(\xi) = -i\pi\operatorname{sgn}(\xi)$，立得 Fourier 乘子表达：
+  直接调用第 9 章例 9.19(2) 中的主值 Fourier 变换 $\widehat{\operatorname{p.v.}(1/x)}(\xi) = -i\pi\operatorname{sgn}(\xi)$，立得 Fourier 乘子表达：
   
 $$
 \widehat{Hf}(\xi) = -i\operatorname{sgn}(\xi)\,\widehat{f}(\xi).
@@ -299,13 +299,108 @@ $$
 
   对 $\|h\|_{L^{p'}} \le 1$ 取上确界即得 $\|f\|_{L^p} \lesssim_{n,p} \|Sf\|_{L^p}$。 $\blacksquare$
 
- 频率局域化的核心优势在于**导数等价于尺度乘法**（**Bernstein 不等式**）：因 $\widehat{P_j f}$ 支集在 $|\xi| \asymp 2^j$，Young 卷积不等式给出 $\|\partial^\alpha P_j f\|_{L^q} \lesssim 2^{j(|\alpha| + n(\frac{1}{p}-\frac{1}{q}))}\|P_j f\|_{L^p}$（$1 \le p \le q \le \infty$），这是第 15 章 Sobolev/Besov 嵌入与第 17 章非线性 PDE 频率分析的基本工具。
+ 频率局域化的核心优势在于**导数等价于尺度乘法**（**Bernstein 不等式**）：因 $\widehat{P_j f}$ 支集在 $|\xi| \asymp 2^j$，Young 卷积不等式给出 $\|\partial^\alpha P_j f\|_{L^q} \lesssim 2^{j(|\alpha| + n(\frac{1}{p}-\frac{1}{q}))}\|P_j f\|_{L^p}$（$1 \le p \le q \le \infty$），这是第 15 章 Sobolev/Besov 嵌入（定理 15.11）与第 17 章非线性 PDE 频率分析的基本工具。
 
-### 10.3.2 端点空间 $H^1(\mathbb{R}^n)$ 与 $\mathrm{BMO}(\mathbb{R}^n)$ 及其 Fefferman 对偶
+将上述二进频壳分解与 Calder\'on–Zygmund 奇异积分定理 10.6 相结合，即可在频率空间直接给出判定 $L^p$ 有界乘子的标准准则——**Mikhlin–Hörmander 乘子定理**：
+
+> [!IMPORTANT] 定理 10.10（Mikhlin–Hörmander Fourier 乘子定理）
+> 设 $m \in L^\infty(\mathbb{R}^n)$，定义 $L^2(\mathbb{R}^n)$ 上的有界线性乘子算子 $\widehat{T_m f}(\xi) \coloneqq m(\xi)\widehat{f}(\xi)$。假设存在常数 $B > 0$ 使下列条件之一成立：
+>
+> 1. **（Mikhlin 逐点条件）** 令 $k \coloneqq \lfloor n/2 \rfloor + 1$，$m \in C^k(\mathbb{R}^n \setminus \{0\})$ 且对一切多重指标 $|\alpha| \le k$ 均有
+>
+> $$
+> \sup_{\xi \neq 0} |\xi|^{|\alpha|} \bigl|\partial^\alpha m(\xi)\bigr| \le B;
+> $$
+> 2. **（Hörmander Sobolev 条件）** 对上述光滑圆环截断 $\psi \in C_c^\infty(\{\frac{1}{2} \le |\xi| \le 2\})$ 及某个 Sobolev 指标 $s > n/2$，成立一致二进界
+>
+> $$
+> \sup_{j \in \mathbb{Z}} \bigl\|m(2^j \cdot)\,\psi(\cdot)\bigr\|_{H^s(\mathbb{R}^n)} \le B.
+> $$
+>
+>   则 $T_m$ 是弱 $(1, 1)$ 型算子，并对一切 $1 < p < \infty$ 唯一延拓为 $L^p(\mathbb{R}^n)$ 上的有界算子：$\|T_m f\|_{L^p(\mathbb{R}^n)} \le C_{n, p, s}\,B\,\|f\|_{L^p(\mathbb{R}^n)}$。
+
+**证明.** 显然条件 (1) 蕴含 $s = \lfloor n/2 \rfloor + 1 > n/2$ 时的条件 (2)，且因 $\sum_j \psi(2^{-j}\xi) = 1$ 与 $H^s(\mathbb{R}^n) \hookrightarrow L^\infty(\mathbb{R}^n)$（$s > n/2$），恒有 $\|m\|_\infty \lesssim B$，从而 $\|T_m\|_{L^2 \to L^2} \lesssim B$。下证核 $K = \mathcal{F}^{-1} m$ 满足定理 10.6 的 Hörmander 条件。
+
+  按二进单位分解拆写 $m(\xi) = \sum_{j \in \mathbb{Z}} m_j(\xi)$（$m_j(\xi) \coloneqq m(\xi)\psi(2^{-j}\xi)$），空间核相应拆为 $K(x) = \sum_{j \in \mathbb{Z}} K_j(x)$，其中 $K_j(x) = 2^{nj}\widetilde{K}_j(2^j x)$ 且 $\widetilde{K}_j \coloneqq \mathcal{F}^{-1}\bigl(m(2^j \cdot)\psi\bigr)$。由 Cauchy–Schwarz 不等式与 Plancherel 定理，对任意半径 $R \ge 0$（注意 $s > n/2$ 保证 $(1+|x|)^{-2s}$ 可积）：
+  
+$$
+\begin{aligned}
+\int_{|x| \ge R} |\widetilde{K}_j(x)|\,\mathrm{d} x
+    &\le \left(\int_{|x| \ge R} (1 + |x|)^{-2s}\,\mathrm{d} x\right)^{1/2} \bigl\|(1 + |x|)^s \widetilde{K}_j\bigr\|_{L^2} \\
+    &\lesssim (1 + R)^{-(s - n/2)}\,\|m(2^j\cdot)\psi\|_{H^s}
+     \lesssim B\,(1 + R)^{-(s - n/2)}.
+\end{aligned}
+$$
+
+  特别取 $R = 0$ 并对 $\nabla\widetilde{K}_j = \mathcal{F}^{-1}\bigl(2\pi i \xi\, m(2^j\xi)\psi(\xi)\bigr)$ 重复同一步骤（$\psi$ 紧支故乘以 $2\pi i \xi$ 不破坏 $H^s$ 界），得 $\|\nabla \widetilde{K}_j\|_{L^1} \lesssim B$。现固定 $y \neq 0$，将级数按频率与 $|y|^{-1}$ 的大小拆为低频与高频两段：
+  
+- *低频段 $2^j |y| \le 1$*：由中值积分估计 $\int_{\mathbb{R}^n} |K_j(x-y) - K_j(x)|\,\mathrm{d} x \le |y|\,\|\nabla K_j\|_{L^1} = 2^j |y|\,\|\nabla\widetilde{K}_j\|_{L^1} \lesssim B\, 2^j |y|$，对 $2^j |y| \le 1$ 几何求和得 $\lesssim B$；
+- *高频段 $2^j |y| > 1$*：在 $|x| \ge 2|y|$ 上恒有 $|x - y| \ge |y|$，故 $\int_{|x|\ge 2|y|} |K_j(x-y) - K_j(x)|\,\mathrm{d} x \le 2\int_{|u|\ge |y|} |K_j(u)|\,\mathrm{d} u = 2\int_{|v|\ge 2^j|y|} |\widetilde{K}_j(v)|\,\mathrm{d} v \lesssim B\,(2^j|y|)^{-(s - n/2)}$，因 $s - n/2 > 0$ 几何求和亦得 $\lesssim B$。
+
+  两段相加即证 $\int_{|x|\ge 2|y|} |K(x-y) - K(x)|\,\mathrm{d} x \lesssim B$。调用定理 10.6 即得全部 $1 < p < \infty$ 有界性（例 10.8 的 Riesz 乘子 $-i\xi_j/|\xi|$ 与 Bessel 位势 $(1+|\xi|^2)^{-s/2}$ 皆为其直接特例）。 $\blacksquare$
+
+### 10.3.2 Besov 空间、Triebel–Lizorkin 空间与 Bony 仿积分解
+
+为对标第 15 章 Sobolev 空间并处理第 17 章非线性 PDE 及第 21 章奇异随机微分方程中的函数乘积，我们引入非齐次 Littlewood–Paley 块算子：令低频投影 $\Delta_0 f \coloneqq \mathcal{F}^{-1}(\varphi\widehat{f})$（频域支集 $\{|\xi| \le 2\}$），对 $j \ge 1$ 令 $\Delta_j f \coloneqq P_j f = \mathcal{F}^{-1}(\psi_j \widehat{f})$（频域支集 $\{2^{j-1} \le |\xi| \le 2^{j+1}\}$），其中 $\varphi(\xi) + \sum_{j=1}^\infty \psi_j(\xi) \equiv 1$ 给出全空间分解 $f = \sum_{j=0}^\infty \Delta_j f$（在 $\mathcal{S}'(\mathbb{R}^n)$ 中）；同时记低频部分和 $S_m f \coloneqq \sum_{j=0}^{m-1} \Delta_j f$（$m \ge 1$，频域支集 $\{|\xi| \le 2^m\}$）。
+
+> [!NOTE] 定义 10.11（Besov 空间 $B^s_{p,q}$ 与 Triebel–Lizorkin 空间 $F^s_{p,q}$）
+> 设正则度指标 $s \in \mathbb{R}$，$1 \le p, q \le \infty$。对缓增分布 $f \in \mathcal{S}'(\mathbb{R}^n)$，按“先空间 $L^p$、后频率 $\ell^q$”与“先频率 $\ell^q$、后空间 $L^p$”两种次序分别定义 **Besov 空间**（Besov space）与 **Triebel–Lizorkin 空间**（Triebel–Lizorkin space，要求 $p < \infty$）：
+>
+> $$
+> \begin{aligned}
+> \|f\|_{B^s_{p, q}(\mathbb{R}^n)} &\coloneqq \left(\sum_{j=0}^{\infty} \Bigl(2^{js}\|\Delta_j f\|_{L^p(\mathbb{R}^n)}\Bigr)^q\right)^{1/q}, \\
+>     \|f\|_{F^s_{p, q}(\mathbb{R}^n)} &\coloneqq \left\|\left(\sum_{j=0}^{\infty} \Bigl(2^{js}|\Delta_j f(\cdot)|\Bigr)^q\right)^{1/q}\right\|_{L^p(\mathbb{R}^n)}
+> \end{aligned}
+> $$
+>
+>   （当 $q = \infty$ 时 $\ell^q$ 求和改为 $\sup_{j \ge 0}$）。上述两空间均在等价范数意义下不依赖截断函数 $\varphi$ 的选取，且均为 Banach 空间。
+
+> [!IMPORTANT] 命题 10.12（经典函数空间的 Littlewood–Paley 统一刻画）
+> 在范数等价意义下，有如下核心等同与嵌入（与第 15 章分数阶 Sobolev 与 Besov 理论完全衔接，参见定义 15.10 与定理 15.11）：
+>
+> 1. **$L^2$-Sobolev 空间**：对一切 $s \in \mathbb{R}$，有 $B^s_{2, 2}(\mathbb{R}^n) = F^s_{2, 2}(\mathbb{R}^n) = H^s(\mathbb{R}^n)$（直接由 Plancherel 定理即见）；
+> 2. **$L^p$-Sobolev 与 Bessel 位势空间**：对 $1 < p < \infty$ 与 $s \in \mathbb{R}$，由定理 10.9 与定理 10.10 得 $F^s_{p, 2}(\mathbb{R}^n) = (I - \Delta)^{-s/2} L^p(\mathbb{R}^n)$；特别地，对任意整数 $k \in \mathbb{N}_0$ 与 $1 < p < \infty$ 有 $F^k_{p, 2}(\mathbb{R}^n) = W^{k, p}(\mathbb{R}^n)$；
+> 3. **Hölder–Zygmund 空间**：对非整数 $s > 0$，有 $B^s_{\infty, \infty}(\mathbb{R}^n) = C^{\lfloor s\rfloor,\, s - \lfloor s\rfloor}(\mathbb{R}^n)$（整数阶 $B^k_{\infty,\infty}$ 给出 Zygmund 空间 $\mathcal{C}^k_*$）；
+> 4. **临界嵌入**：由 Bernstein 不等式，若 $1 \le p_1 \le p_2 \le \infty$ 且 $s_1 - \frac{n}{p_1} = s_2 - \frac{n}{p_2}$，则 $B^{s_1}_{p_1, q}(\mathbb{R}^n) \hookrightarrow B^{s_2}_{p_2, q}(\mathbb{R}^n)$；特别在临界阶处对 $1 \le p < \infty$ 有 $B^{n/p}_{p, 1}(\mathbb{R}^n) \hookrightarrow C_0(\mathbb{R}^n) \cap L^\infty(\mathbb{R}^n)$（$p = \infty$ 时为 $B^0_{\infty,1}(\mathbb{R}^n) \hookrightarrow C_b(\mathbb{R}^n)$），弥补了 $W^{n/p, p} \not\hookrightarrow L^\infty$ 的端点缺口。
+
+当非线性偏微分方程或随机偏微分方程中出现两个低正则函数的乘积 $f g$ 时，借助非齐次二进块将其按频率高低关系拆分为三项，即为 **Bony 仿积分解**（paraproduct decomposition）：
+
+> [!IMPORTANT] 定理 10.13（Bony 仿积分解与双线性正则估计）
+> 对两个缓增分布 $f, g \in \mathcal{S}'(\mathbb{R}^n)$，将乘积 $fg = \sum_{j, k \ge 0} \Delta_j f \cdot \Delta_k g$ 形式地拆分为三项：
+>
+> $$
+> f g = T_f g + T_g f + R(f, g),
+> $$
+>
+>   其中**仿积算子**（paraproduct）与**共振余项**（resonant remainder）分别定义为
+>
+> $$
+> \begin{aligned}
+> T_f g &\coloneqq \sum_{k = 3}^{\infty} (S_{k-2} f)\,(\Delta_k g), \\
+>     T_g f &\coloneqq \sum_{j = 3}^{\infty} (S_{j-2} g)\,(\Delta_j f), \\
+>     R(f, g) &\coloneqq \sum_{|j - k| \le 2} (\Delta_j f)\,(\Delta_k g).
+> \end{aligned}
+> $$
+>
+>   则成立如下频率局域化与正则估计（设 $1 \le p, p_1, p_2, q, q_1, q_2 \le \infty$ 且 $\frac{1}{p} = \frac{1}{p_1} + \frac{1}{p_2},\; \frac{1}{q} = \frac{1}{q_1} + \frac{1}{q_2}$）：
+>
+> 1. **仿积无条件良定义**：每项 $(S_{k-2} f)(\Delta_k g)$ 的频率支集仍严格落在二进圆环 $\{2^{k-2} \le |\zeta| \le \frac{9}{4} \cdot 2^k\}$ 内。对一切 $s \in \mathbb{R}$ 有 $\|T_f g\|_{B^s_{p,q}} \lesssim \|f\|_{L^\infty}\|g\|_{B^s_{p,q}}$；更一般地，当 $s_1 < 0$ 时有 $\|T_f g\|_{B^{s_1 + s_2}_{p, q}} \lesssim \|f\|_{B^{s_1}_{p_1, q_1}} \|g\|_{B^{s_2}_{p_2, q_2}}$。
+> 2. **共振项需正正则度之和**：每项 $(\Delta_j f)(\Delta_k g)$（$|j-k| \le 2$）的频率支集落入包含原点的球 $\{|\zeta| \le 5 \cdot 2^{\min(j,k)+1}\}$（高频相互抵消产生低频）。当且仅当**正则度之和严格为正** $s_1 + s_2 > 0$ 时，共振级数绝对收敛并满足
+>
+> $$
+> \|R(f, g)\|_{B^{s_1 + s_2}_{p, q}} \lesssim \|f\|_{B^{s_1}_{p_1, q_1}}\,\|g\|_{B^{s_2}_{p_2, q_2}}.
+> $$
+
+**证明核心机制.** (1) 由卷积频率支集加法，$(S_{k-2} f)(\Delta_k g)$ 的 Fourier 支集位于 $\{|\xi| \le 2^{k-2}\} + \{2^{k-1} \le |\eta| \le 2^{k+1}\} \subseteq \{2^{k-2} \le |\zeta| \le \frac{9}{4}\cdot 2^k\}$，故对每个固定的 $\ell$，$\Delta_\ell(T_f g)$ 至多与有限个相邻指标 $|k - \ell| \le 3$ 相互作用。利用 Hölder 不等式与 $\|S_{k-2} f\|_{L^\infty} \lesssim \|f\|_{L^\infty}$（当 $s_1 < 0$ 时，由 $2^{k s_1}\|S_{k-2} f\|_{L^{p_1}} \le \sum_{j < k-2} 2^{(k-j)s_1}\bigl(2^{j s_1}\|\Delta_j f\|_{L^{p_1}}\bigr)$ 对 $k$ 施用离散 Young 卷积得 $\ell^{q_1}$ 界，再与 $\Delta_k g$ 的 $\ell^{q_2}$ 界作 Hölder 配对）即得仿积界。
+  (2) 对共振项，$\Delta_\ell(R(f, g))$ 仅接收满足 $2^{\min(j,k)} \gtrsim 2^\ell$ 的高频对贡献。于是 $2^{\ell(s_1+s_2)}\|\Delta_\ell R(f,g)\|_{L^p} \lesssim \sum_{k \ge \ell - 4} 2^{(\ell - k)(s_1 + s_2)} \bigl(2^{k s_1}\|\Delta_k f\|_{L^{p_1}}\bigr)\bigl(2^{k s_2}\|\widetilde{\Delta}_k g\|_{L^{p_2}}\bigr)$；因 $s_1 + s_2 > 0$，离散卷积核 $2^{-m(s_1+s_2)}\mathbf{1}_{m \ge -4} \in \ell^1$，应用 Young 离散卷积不等式即证。 $\blacksquare$
+
+Bony 分解在现代非线性分析中具有两项标志性推论：(1) 对 $s > 0$，合并三项立得第 17 章非线性 PDE 常用的**温和乘积估计（Moser 估计）** $\|fg\|_{H^s} \lesssim \|f\|_{L^\infty}\|g\|_{H^s} + \|g\|_{L^\infty}\|f\|_{H^s}$（从而 $H^s(\mathbb{R}^n)$ 在 $s > n/2$ 时构成 Banach 代数）；(2) 当 $s_1 + s_2 \le 0$ 时，仿积 $T_f g$ 与 $T_g f$ 仍无障碍良定义，全部奇异性仅集中于共振项 $R(f, g)$——例如对正则度为 $\alpha$ 的随机路径与 $\alpha - 1$ 阶导数的乘积，条件 $s_1 + s_2 = 2\alpha - 1 > 0 \iff \alpha > \frac{1}{2}$ 正是第 21 章 Young 积分与粗糙路径理论的精确临界阈值。
+
+### 10.3.3 端点空间 $H^1(\mathbb{R}^n)$ 与 $\mathrm{BMO}(\mathbb{R}^n)$ 及其 Fefferman 对偶
 
 奇异积分算子在 $p = 1$ 与 $p = \infty$ 端点处均不再强有界，例如 $H(\mathbf{1}_{[0,1]})(x) = \frac{1}{\pi}\ln\left|\frac{x}{x-1}\right|$ 既无界又不可积。为此，现代调和分析引入以下两个端点替代空间：
 
-> [!NOTE] 定义 10.10（有界平均振荡空间 $\mathrm{BMO}(\mathbb{R}^n)$ 与实变 Hardy 空间 $H^1(\mathbb{R}^n)$）
+> [!NOTE] 定义 10.14（有界平均振荡空间 $\mathrm{BMO}(\mathbb{R}^n)$ 与实变 Hardy 空间 $H^1(\mathbb{R}^n)$）
 > 1. 对 $f \in L^1_{\mathrm{loc}}(\mathbb{R}^n)$ 与立方体 $Q \subset \mathbb{R}^n$，记均值 $f_Q \coloneqq \frac{1}{|Q|}\int_Q f$。称 $f \in \mathrm{BMO}(\mathbb{R}^n)$（**有界平均振荡**），若
 >
 > $$
@@ -321,7 +416,7 @@ $$
 >
 >     $H^1(\mathbb{R}^n)$ 严格含于 $L^1(\mathbb{R}^n)$（任何 $f \in H^1$ 必具零均值 $\int_{\mathbb{R}^n} f = 0$），并等价地刻画为：① Riesz 变换刻画：$f \in L^1$ 且 $R_j f \in L^1$（$j=1,\dots,n$）；② **原子分解**：$f = \sum_k \lambda_k a_k$（$\sum|\lambda_k| < \infty$），其中每个**原子**满足 $\operatorname{supp} a_k \subseteq Q_k$、$\|a_k\|_\infty \le |Q_k|^{-1}$ 且 $\int_{Q_k} a_k = 0$。
 
-> [!IMPORTANT] 命题 10.11（Calder\'on–Zygmund 算子映 $L^\infty(\mathbb{R}^n)$ 入 $\mathrm{BMO}(\mathbb{R}^n)$）
+> [!IMPORTANT] 命题 10.15（Calder\'on–Zygmund 算子映 $L^\infty(\mathbb{R}^n)$ 入 $\mathrm{BMO}(\mathbb{R}^n)$）
 > 设 $T$ 为定理 10.6 中的奇异积分算子。若 $f \in L^\infty(\mathbb{R}^n)$，则（在模去常数意义下）$Tf \in \mathrm{BMO}(\mathbb{R}^n)$ 且 $\|Tf\|_{\mathrm{BMO}} \le C_n(A + B)\|f\|_{L^\infty}$。
 
 **证明.** 采用等价的球面 $\mathrm{BMO}$ 范数：任取球 $B = B_r(x_0)$，只需寻找常数 $c_B$ 使 $\frac{1}{|B|}\int_B |Tf - c_B| \lesssim (A+B)\|f\|_\infty$（三角不等式随即给出 $\frac{1}{|B|}\int_B |Tf - (Tf)_B| \le \frac{2}{|B|}\int_B |Tf - c_B|$）。将 $f$ 拆为近部 $f_1 \coloneqq f\mathbf{1}_{2B}$ 与远部 $f_2 \coloneqq f\mathbf{1}_{\mathbb{R}^n\setminus 2B}$。对近部由 Cauchy–Schwarz 与 $L^2$ 有界性：
@@ -345,7 +440,7 @@ $$
 
   在 $B$ 上取平均并与近部相加，得球面平均振荡不超过 $2(2^{n/2}A + B)\|f\|_{L^\infty}$，从而 $\|Tf\|_{\mathrm{BMO}} \le C_n(A + B)\|f\|_{L^\infty}$。 $\blacksquare$
 
-> [!IMPORTANT] 定理 10.12（John–Nirenberg 指数衰减与 Fefferman 对偶定理）
+> [!IMPORTANT] 定理 10.16（John–Nirenberg 指数衰减与 Fefferman 对偶定理）
 > 1. **John–Nirenberg 不等式**：存在仅依赖维数的常数 $c_1, c_2 > 0$，使对一切 $f \in \mathrm{BMO}(\mathbb{R}^n)$、立方体 $Q \subset \mathbb{R}^n$ 及 $\lambda > 0$，
 >
 > $$
@@ -359,14 +454,14 @@ $$
 > \bigl(H^1(\mathbb{R}^n)\bigr)^* \cong \mathrm{BMO}(\mathbb{R}^n).
 > $$
 
- 在原子分解下，Fefferman 对偶的“简单方向”一目了然：对支集在 $Q$ 上且零均值的 $H^1$-原子 $a$，有 $|\int f a| = |\int_Q (f - f_Q) a| \le |Q|^{-1}\int_Q |f - f_Q| \le \|f\|_{\mathrm{BMO}}$；由此借助命题 10.11 的对偶性立见 Calder\'on–Zygmund 算子同样有界地将 $H^1(\mathbb{R}^n)$ 映入 $L^1(\mathbb{R}^n)$（乃至 $H^1(\mathbb{R}^n)$），补全了端点谱系：
+ 在原子分解下，Fefferman 对偶的“简单方向”一目了然：对支集在 $Q$ 上且零均值的 $H^1$-原子 $a$，有 $|\int f a| = |\int_Q (f - f_Q) a| \le |Q|^{-1}\int_Q |f - f_Q| \le \|f\|_{\mathrm{BMO}}$；由此借助命题 10.15 的对偶性立见 Calder\'on–Zygmund 算子同样有界地将 $H^1(\mathbb{R}^n)$ 映入 $L^1(\mathbb{R}^n)$（乃至 $H^1(\mathbb{R}^n)$），补全了端点谱系：
 
 | **空间谱系** | $H^1 \subsetneq L^1$ | $L^p$（$1<p<\infty$） | $L^\infty \subsetneq \mathrm{BMO}$ |
 | --- | --- | --- | --- |
 | **C–Z 算子映射** | $H^1 \to H^1 \hookrightarrow L^1$；$L^1 \to L^{1,\infty}$ | $L^p \to L^p$（强有界） | $L^\infty \to \mathrm{BMO}$；$\mathrm{BMO} \to \mathrm{BMO}$ |
 | **对偶配对** | $(H^1)^* \cong \mathrm{BMO}$ | $(L^p)^* \cong L^{p'}$ | $(L^1)^* \cong L^\infty$ |
 
-### 10.3.3 振荡积分、van der Corput 引理与稳相渐近法
+### 10.3.4 振荡积分、van der Corput 引理与稳相渐近法
 
 考察含大频率参数 $\lambda > 0$ 的**振荡积分**
 
@@ -376,7 +471,7 @@ $$
 
 其中实相位 $\phi \in C^\infty(\mathbb{R}^n, \mathbb{R})$，振幅 $a \in C_c^\infty(\mathbb{R}^n, \mathbb{C})$。当 $\lambda \to +\infty$ 时，复指数 $e^{i\lambda\phi(x)}$ 高速旋转，除非相位停驻（$\nabla\phi = 0$），相邻贡献将相互抵消。
 
-> [!IMPORTANT] 命题 10.13（非驻相快速衰减原理）
+> [!IMPORTANT] 命题 10.17（非驻相快速衰减原理）
 > 若对一切 $x \in \operatorname{supp} a$ 均有 $\nabla\phi(x) \neq 0$，则对任意整数 $N \ge 0$ 存在 $C_N > 0$ 使 $|I(\lambda)| \le C_N (1 + \lambda)^{-N}$（$\forall \lambda > 0$）。
 
 **证明.** 在 $\operatorname{supp} a$ 邻域内定义一阶微分算子 $L \coloneqq \frac{1}{i\lambda|\nabla\phi|^2}\nabla\phi \cdot \nabla$，显然 $L(e^{i\lambda\phi}) = e^{i\lambda\phi}$。连续分部积分 $N$ 次（因 $a \in C_c^\infty$ 无边界项）得
@@ -389,7 +484,7 @@ $$
 
 若相位存在驻点（$\phi'(x_0) = 0$），相消速度就取决于相位在驻点处“有多弯曲”（高阶导数非零阶数 $k$）。一维定量估计的基石是如下引理：
 
-> [!IMPORTANT] 引理 10.14（van der Corput 引理（$k = 1, 2$ 完整证明））
+> [!IMPORTANT] 引理 10.18（van der Corput 引理（$k = 1, 2$ 完整证明））
 > 设实函数 $\phi \in C^2([a, b], \mathbb{R})$，$k \in \{1, 2\}$，满足 $|\phi^{(k)}(x)| \ge 1$（$\forall x \in [a, b]$）；当 $k = 1$ 时额外假设 $\phi'$ 在 $[a, b]$ 上单调。则对一切 $\lambda > 0$，有与区间长度无关的一致界：
 >
 > $$
@@ -442,7 +537,7 @@ $$
 
 当高维相位 $\phi$ 的驻点为非退化临界点时，我们甚至可以写出精确主项与任意高阶渐近展开：
 
-> [!IMPORTANT] 定理 10.15（高维稳相渐近公式（Method of Stationary Phase））
+> [!IMPORTANT] 定理 10.19（高维稳相渐近公式（Method of Stationary Phase））
 > 设 $\phi \in C^\infty(\mathbb{R}^n, \mathbb{R})$ 在 $a \in C_c^\infty(\mathbb{R}^n)$ 的支集内仅有唯一的**非退化驻点** $x_0$（即 $\nabla\phi(x_0) = 0$ 且 Hessian 矩阵 $H \coloneqq D^2\phi(x_0)$ 可逆），记 $H$ 的符号差为 $\sigma \coloneqq n_+ - n_-$（正、负特征值个数之差）。则当 $\lambda \to +\infty$ 时，
 >
 > $$
@@ -453,7 +548,7 @@ $$
 > \end{aligned}
 > $$
 
- **推导骨架**：先用单位分解将 $a$ 拆成 $x_0$ 的小邻域部分与外部部分（后者由命题 10.13 呈 $O(\lambda^{-N})$ 衰减）。在 $x_0$ 附近借 Morse 引理作局部光滑变量替换将相位拉直为标准二次型 $\phi(y) = \phi(x_0) + \frac{1}{2}\sum_{j=1}^n \mu_j y_j^2$（$\mu_j$ 为 $H$ 的特征值，Jacobian 在 $0$ 处为 $1$）。利用一维 Fresnel 高斯积分的 Fourier 变换（$\varepsilon \to 0^+$ 正则化）：
+ **推导骨架**：先用单位分解将 $a$ 拆成 $x_0$ 的小邻域部分与外部部分（后者由命题 10.17 呈 $O(\lambda^{-N})$ 衰减）。在 $x_0$ 附近借 Morse 引理作局部光滑变量替换将相位拉直为标准二次型 $\phi(y) = \phi(x_0) + \frac{1}{2}\sum_{j=1}^n \mu_j y_j^2$（$\mu_j$ 为 $H$ 的特征值，Jacobian 在 $0$ 处为 $1$）。利用一维 Fresnel 高斯积分的 Fourier 变换（$\varepsilon \to 0^+$ 正则化）：
 
 $$
 \begin{aligned}
@@ -465,7 +560,7 @@ $$
 
 将右端指数按 $\lambda^{-1}$ Taylor 展开，首项 $\int \widehat{b}(\xi)\,\mathrm{d}\xi = b(0)$ 恰给出主项系数，次项为 $O(\lambda^{-3/2})$，逐维相乘即得定理公式。
 
-> **注 10.16（与第 17 章色散 PDE 及第 18 章微局部分析的联系）**：
+> **注 10.20（与第 17 章色散 PDE 及第 18 章微局部分析的联系）**：
   自由 Schrödinger 方程 $i\partial_t u + \Delta u = 0$ 的解由卷积核 $K_t(x) = \int_{\mathbb{R}^n} e^{2\pi i x\cdot\xi - 4\pi^2 i t|\xi|^2}\,\mathrm{d}\xi$ 给出。相位对 $\xi$ 的 Hessian 恰为 $-8\pi^2 t I_n$，由稳相/Fresnel 公式立即读出关键的**色散衰减估计** $\|e^{it\Delta}f\|_{L^\infty(\mathbb{R}^n)} \le (4\pi|t|)^{-n/2}\|f\|_{L^1(\mathbb{R}^n)}$——它将与第 6 章插值结合，在第 17 章导出 Strichartz 估计；同时，稳相展开也是第 18 章拟微分算子复合符号渐近展开的计算核心。
 
 ## 10.4 数值镜像：Hilbert 变换、Littlewood–Paley 频带拆解与稳相衰减
@@ -573,7 +668,7 @@ if __name__ == "__main__":
 1. **10.1** **[基础]**
     设 $f \in L^1(\mathbb{R}^n)$ 满足 $\|f\|_{L^1(\mathbb{R}^n)} > 0$。证明存在常数 $c > 0$ 与 $R > 0$，使得对一切 $|x| \ge R$ 均有 $Mf(x) \ge c|x|^{-n}$，由此严格推出 $Mf \notin L^1(\mathbb{R}^n)$（故 Hardy–Littlewood 极大算子不在 $L^1(\mathbb{R}^n)$ 上有界）。
 2. **10.2** **[基础]**
-    显式计算区间示性函数 $\mathbf{1}_{[a, b]}$（$a < b$）的 Hilbert 变换 $H(\mathbf{1}_{[a, b]})(x)$，验证其既不属于 $L^1(\mathbb{R})$ 也不属于 $L^\infty(\mathbb{R})$，并直接利用命题 10.11（或直接计算）说明 $H(\mathbf{1}_{[a, b]}) \in \mathrm{BMO}(\mathbb{R})$。
+    显式计算区间示性函数 $\mathbf{1}_{[a, b]}$（$a < b$）的 Hilbert 变换 $H(\mathbf{1}_{[a, b]})(x)$，验证其既不属于 $L^1(\mathbb{R})$ 也不属于 $L^\infty(\mathbb{R})$，并直接利用命题 10.15（或直接计算）说明 $H(\mathbf{1}_{[a, b]}) \in \mathrm{BMO}(\mathbb{R})$。
 3. **10.3** **[进阶]**
     证明：(a) 对任意维数 $n \ge 1$，无界函数 $f(x) = \ln|x|$ 属于 $\mathrm{BMO}(\mathbb{R}^n)$（提示：利用伸缩与平移不变性将所有球分为“靠近原点”与“远离原点”两类）；(b) 与之相反，在一维实直线上，函数 $g(x) = \operatorname{sgn}(x)\ln|x|$ **不属于** $\mathrm{BMO}(\mathbb{R})$（说明符号翻转会破坏对数奇性的均值抵消）。
 4. **10.4** **[进阶]**
@@ -592,6 +687,6 @@ $$
 \end{aligned}
 $$
 
-    将积分轴拆分为中段 $[-1/2, 0] \cup [0, 1/2]$（满足 $|\phi'(u)| \ge \frac{3}{4}$ 且 $\phi'$ 在两半段各自单调）与两侧 $|u| \ge \frac{1}{2}$（含两驻点 $u = \pm 1$，满足 $|\phi''(u)| = 2|u| \ge 1$），直接施用 van der Corput 引理（引理 10.14，在无穷远处取截断极限）证明一致衰减界 $|\operatorname{Ai}(-R)| \lesssim R^{-1/4}$（$\forall R \ge 1$）。
+    将积分轴拆分为中段 $[-1/2, 0] \cup [0, 1/2]$（满足 $|\phi'(u)| \ge \frac{3}{4}$ 且 $\phi'$ 在两半段各自单调）与两侧 $|u| \ge \frac{1}{2}$（含两驻点 $u = \pm 1$，满足 $|\phi''(u)| = 2|u| \ge 1$），直接施用 van der Corput 引理（引理 10.18，在无穷远处取截断极限）证明一致衰减界 $|\operatorname{Ai}(-R)| \lesssim R^{-1/4}$（$\forall R \ge 1$）。
 6. **10.6** **[编程]**
     编写 Python 脚本：(a) 在二维周期网格 $[-8, 8]^2$ 上通过 2D FFT 构造 Riesz 乘子 $R_1, R_2$，对测试函数 $u(x, y) = (xy + \frac{1}{2}x^2)e^{-\frac{1}{2}(x^2+y^2)}$ 数值验证恒等式 $\partial_x\partial_y u = -R_1 R_2(\Delta u)$ 及习题 10.4(b) 中的 Hessian $L^2$ 等距 $\sum_{j,k}\|\partial_j\partial_k u\|_2^2 = \|\Delta u\|_2^2$；(b) 对 $R \in [2, 100]$ 比较 Airy 函数 $\operatorname{Ai}(-R)$（调用 `scipy.special.airy`）、截断振荡积分数值计算与稳相渐近公式 $\pi^{-1/2} R^{-1/4}\sin(\frac{2}{3}R^{3/2} + \frac{\pi}{4})$，检验各窗口内最大包络 $\max R^{1/4}|\operatorname{Ai}(-R)|$ 精确逼近 $\pi^{-1/2} \approx 0.56419$。

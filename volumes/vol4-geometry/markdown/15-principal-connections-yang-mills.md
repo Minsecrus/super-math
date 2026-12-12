@@ -171,6 +171,11 @@ $$
 
 设 $(M,g)$ 为定向 $n$ 维黎曼流形，$P = F_{\mathrm{SO}}(M)\to M$ 为其定向标准正交标架丛（主 $\mathrm{SO}(n)$-丛）。切丛正是伴随向量丛 $TM \cong F_{\mathrm{SO}}(M)\times_{\mathrm{SO}(n)}{\mathbb{R}}^n$。任取局部定向标准正交标架 $e = (e_1,\dots,e_n)\colon U\to F_{\mathrm{SO}}(M)$，Levi-Civita 联络（见第 4.2 节）满足 $\nabla e_j = \sum_{i=1}^n \omega^i{}_j e_i$，其中矩阵 $A_e = (\omega^i{}_j)$ 由度量相容性满足 $\omega^i{}_j + \omega^j{}_i = 0$，即 $A_e\in\Omega^1(U;{\mathfrak{so}}(n))$。标架变换 $e' = e\cdot h$（$h\colon U\to\mathrm{SO}(n)$）下满足 $A_{e'} = h^{-1}A_e h + h^{-1}\mathrm{d} h$，故由命题 15.5 确定了 $F_{\mathrm{SO}}(M)$ 上的典范主联络 $\omega_{\mathrm{LC}}$，其诱导到 $TM$ 及一切张量丛上的协变导数恰为第 4 章的 Levi-Civita 联络。
 
+> **注 15.9（$G$-结构、内蕴挠率与 Cartan 联络）**：
+若将流形 $M^n$ 的线性标架丛 $\mathrm{Fr}(TM)$ 约化为闭子群 $G\le\mathrm{GL}_n({\mathbb{R}})$ 的主子丛 $P_G\subset\mathrm{Fr}(TM)$（参见第 14.2 节表 14.1），称 $P_G$ 为 $M$ 上的一个 **$G$-结构**（$G$-structure）。每个 $G$-结构自带典范**焊接 $1$-形式**（soldering $1$-form）$\theta\in\Omega^1_{\mathrm{bas}}(P_G;{\mathbb{R}}^n)$（定义为 $\theta_p(v)\coloneqq p^{-1}(\mathrm{d}\pi_p(v))$）；对 $P_G$ 上任一主联络 $\omega$，其**挠率 $2$-形式** $\Theta \coloneqq \mathrm{d}\theta + \omega\wedge\theta$ 模去改变联络 $\omega$ 所能消去的分量后所得的商类称为**内蕴挠率**（intrinsic torsion），它恰好度量 $P_G$ 能否容许无挠 $G$-联络（例如 $G=\mathrm{O}(n)$ 时内蕴挠率恒为零，对应 Levi-Civita 联络；$G=\mathrm{U}(m)$ 时内蕴挠率为零当且仅当殆 Hermite 流形为第 18 章的 Kähler 流形）。
+
+进一步，若将 Ehresmann 联络与焊接形式合二为一，以一般 Klein 齐性空间 $G/H$（$\dim(G/H)=\dim M$）为局部模型，便得到 **Cartan 联络**（Cartan connection）：它是主 $H$-丛 $P\to M$ 上的 ${\mathfrak{g}}$-值 $1$-形式 $\varpi\in\Omega^1(P;{\mathfrak{g}})$，满足 $\varpi(X^\#)=X$（$\forall X\in{\mathfrak{h}}$）、$R_h^*\varpi = \operatorname{Ad}_{h^{-1}}\varpi$（$\forall h\in H$），以及**绝对平行化条件**——在每点 $p\in P$，映射 $\varpi_p\colon T_p P\xrightarrow{\sim}{\mathfrak{g}}$ 为线性同构。其 **Cartan 曲率** $\Omega \coloneqq \mathrm{d}\varpi + \frac{1}{2}[\varpi\wedge\varpi]$ 恒为零当且仅当 $(P,\varpi)$ 局部同构于平坦齐性模型 $(G\to G/H, \theta_L)$，由此将黎曼几何（$E(n)/\mathrm{O}(n)$）、共形几何（$\mathrm{SO}^+(n+1,1)/P$）与射影几何（$\mathrm{PGL}_{n+1}({\mathbb{R}})/P$）纳入统一的主丛微分几何框架。
+
 ## 15.2 曲率 2-形式、结构方程与 Bianchi 恒等式
 
 对 ${\mathfrak{g}}$-值形式 $\alpha\in\Omega^p(P;{\mathfrak{g}})$ 与 $\beta\in\Omega^q(P;{\mathfrak{g}})$，定义分次李括号 $[\alpha\wedge\beta]\in\Omega^{p+q}(P;{\mathfrak{g}})$，在可分解元素上由
@@ -187,7 +192,7 @@ $$
 
 从而 $\frac{1}{2}[\omega\wedge\omega](u,v) = [\omega(u),\omega(v)]$；对矩阵李代数 ${\mathfrak{g}}\subset{\mathfrak{gl}}(N,{\mathbb{C}})$，记矩阵外积 $(\omega\wedge\omega)(u,v) = \omega(u)\omega(v) - \omega(v)\omega(u)$，则 $\frac{1}{2}[\omega\wedge\omega] = \omega\wedge\omega$。
 
-> [!NOTE] 定义 15.9（曲率 2-形式）
+> [!NOTE] 定义 15.10（曲率 2-形式）
 > 主 $G$-丛 $P\to M$ 上联络 $\omega$ 的**曲率 2-形式**定义为
 >
 > $$
@@ -205,7 +210,7 @@ $$
 
 因此，$\Omega = 0$ 当且仅当任意两水平向量场的李括号仍是水平的——由第 2.3 节 Frobenius 定理，*曲率精确刻画了水平分布 $HP$ 偏离局部可积性的障碍*。
 
-> [!IMPORTANT] 定理 15.10（Cartan 第二结构方程）
+> [!IMPORTANT] 定理 15.11（Cartan 第二结构方程）
 > 对任意主联络 $\omega\in\Omega^1(P;{\mathfrak{g}})$，其曲率 2-形式满足
 >
 > $$
@@ -255,7 +260,7 @@ $$
 
 代入 $A_\beta = g^{-1}A_\alpha g + \eta$ 展开 $\mathrm{d} A_\beta + A_\beta\wedge A_\beta$，交叉项 $\pm\eta\wedge(g^{-1}A_\alpha g)$ 与 $\pm(g^{-1}A_\alpha g)\wedge\eta$ 及 $\mathrm{d}\eta+\eta\wedge\eta$ 全部抵消，余下 $F_\beta = g^{-1}(\mathrm{d} A_\alpha + A_\alpha\wedge A_\alpha)g = g^{-1}F_\alpha g$。 $\blacksquare$
 
-> [!IMPORTANT] 定理 15.11（第二 Bianchi 恒等式）
+> [!IMPORTANT] 定理 15.12（第二 Bianchi 恒等式）
 > 主联络 $\omega$ 的曲率 $\Omega$ 满足
 >
 > $$
@@ -291,18 +296,18 @@ $$
 
 矩阵群情形即 $\dot g(t) + A_\alpha(\dot\gamma(t)) g(t) = 0$。因 $G$ 是李群，该线性的右平移不变方程在任意有限区间 $[0,1]$ 上存在唯一整体解；对一般曲线覆以有限个平凡化开集拼接，即得水平提升的存在唯一性，从而定义 $G$-等变的**平行移动** $\Pi_\gamma\colon P_{\gamma(0)}\to P_{\gamma(1)}$（$\Pi_\gamma(p_0) = \tilde\gamma(1)$）。
 
-> [!NOTE] 定义 15.12（完整群与受限完整群）
+> [!NOTE] 定义 15.13（完整群与受限完整群）
 > 固定 $p_0\in P$，令 $x_0=\pi(p_0)$。主联络 $\omega$ 在 $p_0$ 处的**完整群**定义为
 >
 > $$
 > \operatorname{Hol}_{p_0}(\omega) \coloneqq \bigl\{g\in G \mid \exists\text{ 闭路 }\gamma\text{ 基于 }x_0,\; \Pi_\gamma(p_0) = p_0\cdot g\bigr\},
 > $$
 >
-> 仅取底流形中可缩闭路所成的正规子群称为**受限完整群** $\operatorname{Hol}^0_{p_0}(\omega)$（当主丛取为黎曼流形的定向标准正交标架丛时，本定义即退化为第 4 章定义 4.13 的黎曼完整群）。
+> 仅取底流形中可缩闭路所成的正规子群称为**受限完整群** $\operatorname{Hol}^0_{p_0}(\omega)$（当主丛取为黎曼流形的定向标准正交标架丛时，本定义即退化为第 4 章定义 4.17 的黎曼完整群）。
 
 不难验证 $\operatorname{Hol}_{p_0}(\omega)$ 是 $G$ 的子群（由曲线拼接与逆行），且改换基点 $p_0\mapsto p_0\cdot h$ 使完整群共轭为 $h^{-1}\operatorname{Hol}_{p_0}(\omega)h$。对连通底流形 $M$，记 $P(p_0)\subset P$ 为所有能用水平分段光滑曲线与 $p_0$ 相连的点之集合（称为**完整约化子丛**）。
 
-> [!IMPORTANT] 定理 15.13（Ambrose–Singer 完整群定理）
+> [!IMPORTANT] 定理 15.14（Ambrose–Singer 完整群定理）
 > 设 $M$ 连通且 $p_0\in P$。则 $\operatorname{Hol}_{p_0}(\omega)$ 是 $G$ 的浸入李子群，其单位连通分支恰为 $\operatorname{Hol}^0_{p_0}(\omega)$；并且其李代数 ${\mathfrak{h}} \coloneqq \operatorname{Lie}(\operatorname{Hol}_{p_0}(\omega))\subset{\mathfrak{g}}$ 恰好由曲率在完整子丛上的全体取值张成：
 >
 > $$
@@ -323,7 +328,7 @@ $$
 
 在物理场论与四维拓扑中，联络并非独立观测量，通过改变局部标架而彼此等价的联络构成同一几何状态。
 
-> [!NOTE] 定义 15.14（规范变换群）
+> [!NOTE] 定义 15.15（规范变换群）
 > 主 $G$-丛 $\pi\colon P\to M$ 的**规范变换群** ${\mathcal{G}}(P)$ 是覆盖 $\mathrm{id}_M$ 的 $G$-等变丛自同构群：
 >
 > $$
@@ -348,7 +353,7 @@ $$
 
 容易核对，对 2-形式 $\alpha = \sum_{1\le i<j\le 4}\alpha_{ij}\,e^i\wedge e^j$，有 $-\operatorname{tr}(\alpha\wedge *\alpha) = \sum_{i<j}|\alpha_{ij}|_{{\mathfrak{g}}}^2\,\mathrm{d}\operatorname{Vol} = |\alpha|^2\,\mathrm{d}\operatorname{Vol}$。
 
-> [!NOTE] 定义 15.15（Yang–Mills 泛函）
+> [!NOTE] 定义 15.16（Yang–Mills 泛函）
 > 定义 $\mathcal{A}(P)$ 上的**Yang–Mills 作用量（泛函）**为
 >
 > $$
@@ -357,7 +362,7 @@ $$
 
 由于内积 $\operatorname{Ad}$-不变且 $F_{u^*A} = u^{-1}F_A u$，$\mathcal{YM}(A)$ 在整个规范变换群 ${\mathcal{G}}(P)$ 下严格不变。
 
-> [!IMPORTANT] 定理 15.16（Yang–Mills 方程的变分推导）
+> [!IMPORTANT] 定理 15.17（Yang–Mills 方程的变分推导）
 > 设 $M$ 为闭定向黎曼流形，联络 $A\in\mathcal{A}(P)$ 是 $\mathcal{YM}$ 的临界点，当且仅当它满足二阶非线性偏微分方程（**Yang–Mills 方程**）
 >
 > $$
@@ -404,7 +409,7 @@ $$
 
 分别称为**自对偶**（SD）与**反自对偶**（ASD）2-形式。任意曲率分解为 $F_A = F_A^+ + F_A^-$，其中 $F_A^\pm = \frac{1}{2}(F_A \pm *F_A)$。因 2-形式外积可交换且 $\operatorname{tr}(XY)=\operatorname{tr}(YX)$，交叉项满足 $-\operatorname{tr}(F_A^+\wedge *F_A^-) = \operatorname{tr}(F_A^+\wedge F_A^-) = \operatorname{tr}(F_A^-\wedge F_A^+) = \operatorname{tr}(F_A^-\wedge *F_A^+)$，即 $\operatorname{tr}(F_A^+\wedge F_A^-) = 0$。
 
-> [!IMPORTANT] 定理 15.17（拓扑能量下界（BPS 界）与瞬子方程）
+> [!IMPORTANT] 定理 15.18（拓扑能量下界（BPS 界）与瞬子方程）
 > 设 $(M^4, g)$ 为闭定向四维黎曼流形，$P\to M$ 为主 $\mathrm{SU}(n)$-丛。定义拓扑荷（第 16 章将证明它是第二 Chern 数的相反数，恒为整数且与联络无关）
 >
 > $$
@@ -439,9 +444,9 @@ $$
 \mathcal{YM}(A) \mp 4\pi^2 k = \int_M |F_A^\mp|^2\,\mathrm{d}\operatorname{Vol} \ge 0,
 $$
 
-合并即得 (15.18)。等号当且仅当 $F_A^- \equiv 0$（此时 $k\ge 0$，$*F_A = F_A$）或 $F_A^+ \equiv 0$（此时 $k\le 0$，$*F_A = -F_A$）时取到。最后，若 $F_A = \pm *F_A$，由第二 Bianchi 恒等式（定理 15.11）立刻有 $\mathrm{d}_A *F_A = \pm \mathrm{d}_A F_A = 0$。 $\blacksquare$
+合并即得 (15.18)。等号当且仅当 $F_A^- \equiv 0$（此时 $k\ge 0$，$*F_A = F_A$）或 $F_A^+ \equiv 0$（此时 $k\le 0$，$*F_A = -F_A$）时取到。最后，若 $F_A = \pm *F_A$，由第二 Bianchi 恒等式（定理 15.12）立刻有 $\mathrm{d}_A *F_A = \pm \mathrm{d}_A F_A = 0$。 $\blacksquare$
 
-#### 例 15.18（$S^4 = {\mathbb{R}}^4\cup\{\infty\}$ 上的 BPST 1-瞬子）
+#### 例 15.19（$S^4 = {\mathbb{R}}^4\cup\{\infty\}$ 上的 BPST 1-瞬子）
 
 将 ${\mathbb{R}}^4$ 与四元数体 ${\mathbb{H}}$ 等同：$x = x_0 + x_1\mathbf{i} + x_2\mathbf{j} + x_3\mathbf{k}$，共轭 $\bar x = x_0 - x_1\mathbf{i} - x_2\mathbf{j} - x_3\mathbf{k}$，模方 $r^2 = |x|^2 = x\bar x$。把纯虚四元数 $\Im{\mathbb{H}}$ 通过 $\mathbf{i}\mapsto -i\sigma_1,\; \mathbf{j}\mapsto -i\sigma_2,\; \mathbf{k}\mapsto -i\sigma_3$ 等同于 ${\mathfrak{su}}(2)$（其中 $\sigma_1,\sigma_2,\sigma_3$ 为 Pauli 矩阵，且 $-\operatorname{tr}((-i\sigma_a)^2) = 2$）。给定尺度参数 $\lambda > 0$，定义 ${\mathbb{R}}^4$ 上的 ${\mathfrak{su}}(2)$-值规范势（**BPST 1-瞬子**）
 
@@ -468,6 +473,47 @@ $$
 $$
 
 故拓扑荷 $k = +1$。当 $|x|\to\infty$ 时，$A(x) \sim \frac{x}{|x|}\mathrm{d}\bigl(\frac{\bar x}{|x|}\bigr) = g^{-1}\mathrm{d} g$，其中 $g(x) = \bar x/|x|\colon S^3\to \mathrm{SU}(2)$ 为度数为 $-1$ 的映射；因此借由粘合函数 $g$，该联络光滑延拓到 $S^4 = {\mathbb{R}}^4\cup\{\infty\}$ 上的非平凡四元数 Hopf $\mathrm{SU}(2)$-丛。若以 $\bar x\,\mathrm{d} x$ 取代 $x\,\mathrm{d}\bar x$，则得反自对偶瞬子 $*F = -F$，其 $k=-1$（$c_2 = +1$），改变瞬子中心 $x_0\in{\mathbb{R}}^4$ 与尺度 $\lambda>0$ 构成 5 维开球模空间——这正是第 13.3 节 Donaldson 四维光滑不变量理论的原型。
+
+在复几何与代数几何中，四维反自对偶瞬子方程具有深刻的高维推广与二维约化，分别通向 **Hermite–Einstein 联络**与 **Higgs 丛**理论。设 $(M^{2m},\omega)$ 为复 $m$ 维紧致 Kähler 流形（详见第 18 章），$E\to M$ 为秩 $r$ 全纯向量丛。定义 $E$ 的 **$\omega$-度数**与**斜率**（slope）为
+
+$$
+\deg_\omega(E) \coloneqq \int_M c_1(E)\wedge\omega^{m-1},
+  \qquad
+  \mu(E) \coloneqq \frac{\deg_\omega(E)}{\operatorname{rank} E}.
+$$
+
+称 $E$ 为**$\omega$-斜率稳定**（slope-stable），若对 $E$ 的任意非零真凝聚子层 $\mathcal{F}\subset E$（$0<\operatorname{rank}\mathcal{F}<\operatorname{rank} E$）皆满足 $\mu(\mathcal{F}) < \mu(E)$；称 $E$ 为**多稳定**（polystable），若它是若干具有相同斜率的稳定全纯向量丛之直和。另一方面，对 $E$ 上任意 Hermite 纤维度规 $h$，存在唯一与全纯结构（$\mathrm{d}_A^{0,1}=\bar{\partial}_E$）及度规 $h$ 同时相容的 **Chern 联络** $A_h$，其曲率 $F_{A_h}\in\Omega^{1,1}(M;\operatorname{End} E)$。若 $h$ 满足一阶非线性椭圆方程（**Hermite–Einstein** 或 **Hermite Yang–Mills 方程**）
+
+$$
+i\Lambda_\omega F_{A_h} = \lambda\,\mathrm{id}_E,
+  \qquad \lambda = \frac{2\pi}{(m-1)!\,\operatorname{Vol}(M)}\,\mu(E), \tag{15.20}
+$$
+
+其中 $\Lambda_\omega$ 为第 18.2 节的 Kähler 对偶 Lefschetz 缩并算子，则称 $h$ 为 $E$ 上的**Hermite–Einstein 度规**。特别地，在 Kähler 曲面（$m=2$）上，当 $c_1(E)=0$ 时 $\lambda=0$，方程 $F_A^{0,2}=0$ 与 $\Lambda_\omega F_A=0$ 合并起来恰好等价于 $F_A$ 为本原 $(1,1)$-形式——由第 18.2 节 Hodge 星算子作用可知这正是反自对偶瞬子方程 $F_A^+ = 0$。
+
+> [!IMPORTANT] 定理 15.20（Donaldson–Uhlenbeck–Yau（Hitchin–Kobayashi）对应）
+> 设 $(M^{2m},\omega)$ 为紧致 Kähler 流形，$E\to M$ 为全纯向量丛。则 $E$ 容许 Hermite–Einstein 度规，当且仅当 $E$ 是 $\omega$-斜率多稳定的；进一步，当 $E$ 稳定时该度规在正实常数倍意义下唯一。
+
+当 $m=1$（紧 Riemann 曲面 $\Sigma_g$）且 $\deg(E)=0$ 时，$\lambda=0$ 迫使 $F_{A_h}=0$，定理 15.20 退化为经典的**Narasimhan–Seshadri 定理**：零度稳定全纯向量丛与基本群不可约酉表示 $\pi_1(\Sigma_g)\to\mathrm{U}(r)$（平坦酉联络）一一对应。若把四维反自对偶方程沿两个平移不变方向作维数约化至二维 Riemann 曲面 $\Sigma_g$（$g\ge 2$），余下两个规范势分量合并为全纯辅助场，便得 Hitchin 的自对偶方程与 Higgs 丛理论：
+
+> [!NOTE] 定义 15.21（Higgs 丛与 Hitchin 自对偶方程）
+> 设 $\Sigma_g$ 为亏格 $g\ge 2$ 的紧 Riemann 曲面，$K_{\Sigma_g} = \Lambda^{1,0}T^*\Sigma_g$ 为其典范全纯线丛。
+>
+> 1. 一个**Higgs 丛**（Higgs bundle）是二元组 $(E,\Phi)$，其中 $E\to\Sigma_g$ 为全纯向量丛，$\Phi\in H^0(\Sigma_g,\operatorname{End}(E)\otimes K_{\Sigma_g})$ 为全纯 $\operatorname{End}(E)$-值 $(1,0)$-形式（称为 **Higgs 场**；在一般复 $m$ 维 Kähler 流形上还须满足可积条件 $\Phi\wedge\Phi=0$）。若对一切保持 $\Phi$ 不变（$\Phi(F)\subseteq F\otimes K_{\Sigma_g}$）的非零真全纯子丛 $F\subset E$ 皆有 $\mu(F)<\mu(E)$，则称 $(E,\Phi)$ 稳定。
+> 2. 在 $E$ 上配备 Hermite 度规 $h$（记 Chern 联络为 $A$，$\Phi$ 的 Hermite 共轭为 $\Phi^{*_h}\in\Omega^{0,1}(\Sigma_g;\operatorname{End} E)$），如下耦合非线性方程组称为 **Hitchin 自对偶方程**：
+>
+> $$
+> F_A + \bigl[\Phi, \Phi^{*_h}\bigr] = 0, \qquad \bar{\partial}_A \Phi = 0. \tag{15.21}
+> $$
+
+> [!IMPORTANT] 定理 15.22（Hitchin–Simpson 非阿贝尔 Hodge 对应）
+> 在紧 Riemann 曲面 $\Sigma_g$（$g\ge 2$）上（以及一般紧致 Kähler 流形上满足 $c_1(E)=c_2(E)=0$ 的情形），以下三类对象的等价类之间存在典范一一对应（模空间的实解析微分同胚）：
+>
+> 1. 零度多稳定 Higgs 丛 $(E,\Phi)$；
+> 2. Hitchin 方程 (15.21) 的解 $(A,\Phi)$ 模去酉规范变换；
+> 3. $E$ 上的完全可约平坦 $\mathrm{GL}_r({\mathbb{C}})$-联络 $\nabla \coloneqq \mathrm{d}_A + \Phi + \Phi^{*_h}$（等价于基本群的半单复表示 $\rho\colon\pi_1(\Sigma_g)\to\mathrm{GL}_r({\mathbb{C}})$）。
+
+直接验证 $\nabla^2 = (F_A + [\Phi,\Phi^{*_h}]) + \mathrm{d}'_A\Phi^{*_h} + \bar{\partial}_A\Phi = 0$ 即见 Hitchin 方程正是 $\nabla$ 平坦的充要条件。进一步，取 Higgs 场特征多项式系数诱导出**Hitchin 纤维化** $\mathcal{M}_{\mathrm{Higgs}} \to \bigoplus_{j=1}^r H^0(\Sigma_g, K_{\Sigma_g}^{\otimes j})$，赋予 Higgs 丛模空间以超 Kähler 度规与代数完全可积系统结构，将规范场论、辛几何与表示簇深层融为一体。
 
 > [!NOTE] 无坐标整体观、局部规范势与跨章贯通
 > 主丛联络展现了一个贯通全卷的双重框架：
@@ -599,8 +645,8 @@ for N in [8, 16, 32, 64]:
 1. **15.1** **[基础]**  设 $P = M\times G$ 为平凡主 $G$-丛，给定底流形上的 1-形式 $A\in\Omega^1(M;{\mathfrak{g}})$，在 $P$ 上定义 $\omega_{(x,g)} \coloneqq \operatorname{Ad}_{g^{-1}}(\pi^*A) + \theta_L$（矩阵群下写为 $g^{-1}Ag + g^{-1}\mathrm{d} g$）。直接验证 $\omega$ 满足联络 1-形式的两条公理 (15.2)–(15.3)，并计算其曲率 $\Omega$。
 2. **15.2** **[基础]**  考察 Hopf 纤维化 $\pi\colon S^3\to {\mathbb{CP}}^1 = S^2$（$S^3 = \{(z_1,z_2)\in{\mathbb{C}}^2 \mid |z_1|^2+|z_2|^2=1\}$，$\mathrm{U}(1)$ 经右乘 $(z_1,z_2)\cdot e^{i\theta} = (z_1e^{i\theta}, z_2e^{i\theta})$ 作用）。验证 $\omega \coloneqq \bar z_1\mathrm{d} z_1 + \bar z_2\mathrm{d} z_2$ 是 $S^3$ 上的 ${\mathfrak{u}}(1)$-值（纯虚）联络 1-形式；在两个标准仿射开集 $U_0=\{z_1\neq 0\}$ 与 $U_1=\{z_2\neq 0\}$ 上用归一化截面求局部规范势 $A_0, A_1$，验证变换律，并计算曲率 $F$ 及通量积分 $\frac{i}{2\pi}\int_{S^2} F$。
 3. **15.3** **[进阶]**  设 $\omega$ 是主 $G$-丛 $P\to M$ 上的联络，$\mathrm{d}_A\colon \Omega^k(M;\operatorname{Ad} P)\to \Omega^{k+1}(M;\operatorname{Ad} P)$ 为伴随丛上的外协变微分。证明对任意 $\eta\in\Omega^k(M;\operatorname{Ad} P)$ 成立 Ricci 型恒等式 $\mathrm{d}_A^2\eta = [F_A\wedge \eta]$；由此说明仅当联络平坦（$F_A=0$）时 $(\Omega^\bullet(M;\operatorname{Ad} P), \mathrm{d}_A)$ 才构成上链复形。
-4. **15.4** **[进阶]**  证明在定向四维黎曼流形 $(M^4, g)$ 上，对任意正光滑函数 $e^{2f}$，共形度量 $\tilde g = e^{2f}g$ 诱导的 Hodge 星算子在 2-形式上满足 $\tilde * = *$；由此推出 Yang–Mills 泛函 $\mathcal{YM}(A)$ 及瞬子方程 $F_A = \pm *F_A$ 在四维共形变换下严格不变，并利用球极投影说明例 15.18 中的 BPST 1-瞬子在标准圆球面 $S^4$ 上亦为光滑自对偶瞬子。
+4. **15.4** **[进阶]**  证明在定向四维黎曼流形 $(M^4, g)$ 上，对任意正光滑函数 $e^{2f}$，共形度量 $\tilde g = e^{2f}g$ 诱导的 Hodge 星算子在 2-形式上满足 $\tilde * = *$；由此推出 Yang–Mills 泛函 $\mathcal{YM}(A)$ 及瞬子方程 $F_A = \pm *F_A$ 在四维共形变换下严格不变，并利用球极投影说明例 15.19 中的 BPST 1-瞬子在标准圆球面 $S^4$ 上亦为光滑自对偶瞬子。
 5. **15.5** **[挑战]**  设 $(M^4, g)$ 为闭定向四维黎曼流形，$A\in\mathcal{A}(P)$ 为反自对偶瞬子（$F_A^+ = 0$）。定义线性化算子 $\mathrm{d}_A^+\colon \Omega^1(M;\operatorname{Ad} P)\to \Omega^2_+(M;\operatorname{Ad} P)$ 为 $\mathrm{d}_A^+ a \coloneqq (\mathrm{d}_A a)^+ = \frac{1}{2}(1+*)\mathrm{d}_A a$。证明：
   (a) $\mathrm{d}_A^+ a = 0$ 恰是 $F_{A+ta}^+ = 0$ 在 $t=0$ 处的一阶线性化方程；
   (b) $\Omega^0(M;\operatorname{Ad} P) \xrightarrow{\mathrm{d}_A} \Omega^1(M;\operatorname{Ad} P) \xrightarrow{\mathrm{d}_A^+} \Omega^2_+(M;\operatorname{Ad} P)$ 构成复形（即 $\mathrm{d}_A^+\circ \mathrm{d}_A = 0$），且 $H^1_A \coloneqq \ker\mathrm{d}_A^+ / \operatorname{im}\mathrm{d}_A$ 对应瞬子模空间在 $[A]$ 处的切空间。
-6. **15.6** **[编程]**  编写纯 `numpy`/`scipy` 程序数值验证例 15.18 中 ${\mathbb{R}}^4$ 上 BPST 1-瞬子（$\lambda = 1$）的性质：(a) 用中心有限差分计算非阿贝尔曲率 $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu + [A_\mu, A_\nu]$，在采样点验证自对偶误差 $\|F - *F\|_\infty < 10^{-8}$ 及与解析模方 $48/(r^2+1)^4$ 的吻合度，同时对比删去 $[A_\mu, A_\nu]$ 后自对偶性的破坏；(b) 利用 $\mathrm{SO}(4)$ 径向对称性与 `scipy.integrate.quad` 数值积分计算 $\mathcal{YM}(A)$ 与拓扑荷 $k = -\frac{1}{8\pi^2}\int_{{\mathbb{R}}^4}\operatorname{tr}(F\wedge F)$，验证 $\mathcal{YM}(A) = 4\pi^2$ 与 $k = 1$（误差 $< 10^{-8}$）。
+6. **15.6** **[编程]**  编写纯 `numpy`/`scipy` 程序数值验证例 15.19 中 ${\mathbb{R}}^4$ 上 BPST 1-瞬子（$\lambda = 1$）的性质：(a) 用中心有限差分计算非阿贝尔曲率 $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu + [A_\mu, A_\nu]$，在采样点验证自对偶误差 $\|F - *F\|_\infty < 10^{-8}$ 及与解析模方 $48/(r^2+1)^4$ 的吻合度，同时对比删去 $[A_\mu, A_\nu]$ 后自对偶性的破坏；(b) 利用 $\mathrm{SO}(4)$ 径向对称性与 `scipy.integrate.quad` 数值积分计算 $\mathcal{YM}(A)$ 与拓扑荷 $k = -\frac{1}{8\pi^2}\int_{{\mathbb{R}}^4}\operatorname{tr}(F\wedge F)$，验证 $\mathcal{YM}(A) = 4\pi^2$ 与 $k = 1$（误差 $< 10^{-8}$）。

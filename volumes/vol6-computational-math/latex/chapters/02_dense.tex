@@ -295,6 +295,119 @@ $(\subseteq)$ 设 $\|(zI-A)^{-1}\|_2 \ge \varepsilon^{-1}$，等价于最小奇�
 对正规矩阵（如实对称阵），微小特征残差 $\|Ax-\lambda x\|_2 \le \delta\|x\|_2$ 立即蕴含存在真特征值满足 $|\lambda-\lambda_*|\le\delta$。但对高度非正规矩阵（如对流占优离散算子、伴随矩阵或 Jordan 块），即便某算法把特征方程残差压至 $10^{-15}$，算得的特征值仍可能完全失真，因为 $\Lambda_{10^{-15}}(A)$ 在复平面上可以覆盖极广的区域。此类问题的诊断标准绝非单一谱 $\Lambda(A)$，而应借助正交不变的 Schur 分解与 $\varepsilon$-伪谱等高线共同刻画。
 \end{pitfall}
 
+\subsection{矩阵函数 \texorpdfstring{$f(A)$}{f(A)} 与 Sylvester / Lyapunov 矩阵方程}\label{subsec:ch2-matfun-eq}
+
+在线性微分方程求解、控制论稳定性分析（第~14 章）以及指数积分器（第~7 章）中，核心算子不仅包括求逆与特征值分解，还包括计算一般解析\textbf{矩阵函数}（matrix function）$f(A)$（尤以矩阵指数 $\exp(A)$ 最为关键）以及求解线性矩阵方程。
+
+\begin{definition}[矩阵函数 $f(A)$、Sylvester 方程与 Lyapunov 方程]\label{def:ch2-matfun-eq}\idxtarget{idx:ch2-matrix-function}
+\begin{enumerate}
+  \item \textbf{矩阵函数}：设 $A\in\C^{n\times n}$，标量函数 $f$ 在包含谱 $\Lambda(A)$ 的开区域内解析。通过围道包含 $\Lambda(A)$ 的正向简单闭曲线 $\Gamma$，由 Cauchy 积分公式定义
+  \[
+    f(A) \coloneqq \frac{1}{2\pi\mathrm{i}} \oint_{\Gamma} f(z)\,(zI - A)^{-1}\,\dd z.
+  \]
+  该定义与多项式 Hermite 插值及 Jordan 块导数公式严格一致，满足相似不变性 $f(S A S^{-1}) = S f(A) S^{-1}$ 与交换律 $A f(A) = f(A) A$。特别地，\textbf{矩阵指数}（matrix exponential）定义为 $\exp(A) \coloneqq \sum_{k=0}^\infty \frac{A^k}{k!}$。
+  \item \textbf{Sylvester 方程与 Lyapunov 方程}：给定 $A\in\C^{m\times m},\ B\in\C^{n\times n},\ C\in\C^{m\times n}$，未知矩阵 $X\in\C^{m\times n}$ 的线性方程
+  \begin{equation}\label{eq:ch2-sylvester}
+    A X + X B = C
+  \end{equation}
+  称为 \textbf{Sylvester 方程}（Sylvester equation）。当 $m=n$、在 \eqref{eq:ch2-sylvester} 中取 $(A^T, A, -Q)$（$A\in\R^{n\times n},\ Q=Q^T$）且记未知矩阵为 $P$ 时，特化为连续时间 \textbf{Lyapunov 方程}（Lyapunov equation）
+  \begin{equation}\label{eq:ch2-lyapunov}
+    A^T P + P A = -Q
+  \end{equation}
+  （对称地，取 $(A, A^T, -Q)$ 则得对偶可控性 Lyapunov 方程 $A W + W A^T = -Q$），它是第~14 章线性系统二次 Lyapunov 函数与可控/可观 Gram 矩阵的代数基础。
+\end{enumerate}
+\end{definition}
+
+计算 $\exp(A)$ 绝不可直接对幂级数截断：若 $A$ 含大负特征值（如 $\lambda = -30$），级数中间项 $\frac{30^k}{k!}$ 高达 $10^{12}$ 而真值 $e^{-30}\approx 10^{-13}$，灾难性相消会彻底摧毁全部双精度有效数字。标准高精度算法利用指数半群性质将范数先缩至 $O(1)$ 再平方还原。
+
+\begin{proposition}[矩阵指数的缩放-平方 Padé 逼近（Scaling-and-Squaring Padé）]\label{prop:ch2-scaling-squaring}
+对 $m\ge 1$，令 $R_{m,m}(z) \coloneqq q_m(z)^{-1} p_m(z)$ 为 $e^z$ 的 $[m/m]$ 阶对角 Padé 有理逼近，其中
+\[
+  p_m(z) = \sum_{j=0}^{m} \frac{(2m-j)!\,m!}{(2m)!\,j!\,(m-j)!}\,z^j,
+  \qquad
+  q_m(z) = p_m(-z),
+\]
+其截断误差首项为 $e^z - R_{m,m}(z) = (-1)^m \frac{(m!)^2}{(2m)!(2m+1)!} z^{2m+1} + O(z^{2m+2})$。\textbf{缩放-平方 Padé 算法}（scaling-and-squaring Padé method）选取非负整数 $s$ 使缩放矩阵 $B \coloneqq 2^{-s} A$ 满足 $\|B\|_1 \le \theta_m$（例如双精度下常用 $m=13,\ \theta_{13}\approx 5.37$），计算 $R_{m,m}(B) = q_m(B)^{-1} p_m(B)$，再经 $s$ 次连续矩阵平方输出 $\widehat{E} \coloneqq \bigl(R_{m,m}(B)\bigr)^{2^s}$。则当 $\|B\|_1$ 充分小使 $R_{m,m}(B)$ 非奇异且可取主对数时，存在与 $A$ 可交换的扰动 $\Delta A$ 使
+\begin{equation}\label{eq:ch2-pade-bwd}
+  \widehat{E} = \exp(A + \Delta A),
+  \qquad
+  \frac{\|\Delta A\|_1}{\|A\|_1} \le c_m\,\|2^{-s} A\|_1^{2m},
+\end{equation}
+其中 $c_m \approx \frac{(m!)^2}{(2m)!(2m+1)!}$。对 $m=13$，选定 $\theta_{13}$ 即可保证 $c_{13}\theta_{13}^{26} \le u$，整套算法仅需 $6$ 次矩阵乘（通过 Paterson--Stockmeyer 奇偶多项式求值）、$1$ 次 LU 求解与 $s$ 次平方。
+\end{proposition}
+
+\begin{proof}
+记误差函数 $h_{2m+1}(z) \coloneqq \log\bigl(e^{-z} R_{m,m}(z)\bigr)$。由于 $R_{m,m}(z) = e^z\bigl(1 + (-1)^{m+1} \frac{(m!)^2}{(2m)!(2m+1)!} z^{2m+1} + O(z^{2m+2})\bigr)$，当 $|z|\le \theta_m$（落于 $q_m$ 与 $p_m$ 全部零点圆盘内部）时，$h_{2m+1}(z) = \sum_{k=2m+1}^\infty \alpha_k z^k$ 绝对收敛，且系数界给出 $\|h_{2m+1}(B)\|_1 \le \sum_{k=2m+1}^\infty |\alpha_k|\,\|B\|_1^k \le c_m \|B\|_1^{2m+1}$。令 $\Delta B \coloneqq h_{2m+1}(B)$，因 $B$ 与 $\Delta B$ 可交换，有 $R_{m,m}(B) = \exp(B)\exp(\Delta B) = \exp(B + \Delta B)$。连续平方 $s$ 次即得
+\[
+  \widehat{E} = \bigl(\exp(B + \Delta B)\bigr)^{2^s} = \exp\bigl(2^s B + 2^s \Delta B\bigr) = \exp(A + \Delta A),
+\]
+其中 $\Delta A \coloneqq 2^s \Delta B$ 满足 $\|\Delta A\|_1 \le 2^s c_m \|2^{-s} A\|_1^{2m+1} = c_m \|2^{-s} A\|_1^{2m}\,\|A\|_1$，证毕。
+\end{proof}
+
+对于一般矩阵方程 \eqref{eq:ch2-sylvester} 与一般解析函数 $f(A)$，正交 Schur 分解将问题完全化归为稳定、可逐块回代的三角结构。
+
+\begin{theorem}[Bartels--Stewart 算法与 Schur--Parlett 矩阵函数递推]\label{thm:ch2-bartels-stewart-parlett}\idxtarget{idx:ch2-sylvester-lyapunov}
+\begin{enumerate}
+  \item \textbf{Sylvester 方程唯一性与 Bartels--Stewart 算法}：方程 $AX + XB = C$ 对任意右端 $C\in\C^{m\times n}$ 存在唯一解，当且仅当 $\Lambda(A)\cap\Lambda(-B) = \emptyset$（即对一切特征值 $\lambda\in\Lambda(A),\ \mu\in\Lambda(B)$ 均有 $\lambda+\mu\neq 0$）。\textbf{Bartels--Stewart 算法}（Bartels--Stewart algorithm）先求 Schur 分解 $A = U T_A U^*$、$B = V T_B V^*$，令 $\widetilde{X} \coloneqq U^* X V,\ \widetilde{C} \coloneqq U^* C V$，将方程化为三角形式 $T_A \widetilde{X} + \widetilde{X} T_B = \widetilde{C}$。按列序号 $j=1,\dots,n$ 依次求解上三角系统
+  \begin{equation}\label{eq:ch2-bs-col}
+    \bigl(T_A + (T_B)_{jj} I_m\bigr)\,\widetilde{x}_j
+    = \widetilde{c}_j - \sum_{k=1}^{j-1} (T_B)_{kj}\,\widetilde{x}_k,
+  \end{equation}
+  最终还原 $X = U \widetilde{X} V^*$（实矩阵采用实 Schur 形式，对 $2\times 2$ 对角块解 $2m\times 2m$ 耦合上三角系统），总算术代价为 $O(m^3 + n^3)$。特别地，对 Lyapunov 方程 \eqref{eq:ch2-lyapunov}，若 $A$ 为 Hurwitz 稳定阵（所有特征值满足 $\operatorname{Re}\lambda < 0$），则唯一解可显式表为 $P = \int_0^\infty e^{A^T t} Q e^{A t}\,\dd t$，且 $Q\succ 0$ 蕴含 $P\succ 0$。
+  \item \textbf{Schur--Parlett 分块递推}：计算一般解析矩阵函数 $f(A)$ 时，先求\textbf{重排分块 Schur 分解} $A = Q T Q^*$，使聚集于阈值 $\delta$ 内的相近特征值归入同一对角块 $T_{ii}$ 而不同块间谱严格分离（$\Lambda(T_{ii})\cap\Lambda(T_{jj})=\emptyset,\ i\neq j$）。令 $F \coloneqq f(T)$（同样为分块上三角阵）。对角块 $F_{ii} = f(T_{ii})$ 因谱紧密聚集于均值 $\sigma_i = \frac{1}{n_i}\Tr(T_{ii})$，可直接用围绕 $\sigma_i$ 的高阶 Taylor 级数稳定求值；各超对角块 $F_{ij}$（$i<j$）按超对角线层 $j-i = 1,2,\dots$ 依次解良态 Sylvester 方程
+  \begin{equation}\label{eq:ch2-schur-parlett}
+    T_{ii} F_{ij} - F_{ij} T_{jj}
+    = F_{ii} T_{ij} - T_{ij} F_{jj}
+      + \sum_{k=i+1}^{j-1} \bigl(F_{ik} T_{kj} - T_{ik} F_{kj}\bigr),
+  \end{equation}
+  最后输出 $f(A) = Q F Q^*$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 将矩阵按列拉直，方程 $AX+XB=C$ 等价于线性系统 $(I_n\otimes A + B^T\otimes I_m)\operatorname{vec}(X) = \operatorname{vec}(C)$。利用 Schur 分解 $A = U T_A U^*$、$B = V T_B V^*$，算子 $(V^T\otimes U^*)(I_n\otimes A + B^T\otimes I_m)(\overline{V}\otimes U) = I_n\otimes T_A + T_B^T\otimes I_m$ 为块下三角矩阵（其对角块 $T_A + (T_B)_{jj}I_m$ 均为上三角阵），全部特征值恰为 $\lambda_i(A)+\mu_j(B)$（$1\le i\le m,\ 1\le j\le n$），故唯一可解当且仅当 $\Lambda(A)\cap\Lambda(-B)=\emptyset$。将 $U T_A U^* X + X V T_B V^* = C$ 左乘 $U^*$、右乘 $V$ 即得 $T_A \widetilde{X} + \widetilde{X} T_B = \widetilde{C}$，取第 $j$ 列并利用 $T_B$ 上三角性（$(T_B)_{kj}=0$ 对 $k>j$）立得式 \eqref{eq:ch2-bs-col}；每步系数矩阵 $T_A + (T_B)_{jj} I_m$ 主对角元为 $\lambda_i(A)+\mu_j(B)\neq 0$，直接回代即解。对于 Hurwitz 阵 $A$，积分 $P = \int_0^\infty e^{A^T t} Q e^{A t}\,\dd t$ 指数绝对收敛，直接分部积分验算：
+\[
+  A^T P + P A = \int_0^\infty \frac{\dd}{\dd t}\bigl(e^{A^T t} Q e^{A t}\bigr)\,\dd t
+  = \Bigl[e^{A^T t} Q e^{A t}\Bigr]_0^\infty = -Q,
+\]
+且对任意非零 $x\in\R^n$，若 $Q\succ 0$ 则 $x^T P x = \int_0^\infty (e^{At}x)^T Q (e^{At}x)\,\dd t > 0$。
+
+(2) 由 $f(A) = Q f(T) Q^*$，且 $T$ 分块上三角蕴含多项式与 Cauchy 积分 $(zI-T)^{-1}$ 均分块上三角，故 $F = f(T)$ 分块上三角且对角块为 $F_{ii} = f(T_{ii})$。比较交换恒等式 $T F = F T$ 的第 $(i,j)$ 块（$i<j$）：
+\[
+  \sum_{k=i}^{j} T_{ik} F_{kj} = \sum_{k=i}^{j} F_{ik} T_{kj}.
+\]
+将 $k=i$ 与 $k=j$ 两项移至左端与右端整理，即得 Sylvester 方程 \eqref{eq:ch2-schur-parlett}。由于分块重排保证了 $\Lambda(T_{ii})\cap\Lambda(T_{jj})=\emptyset$ 且谱距大于 $\delta$，由 (1) 知每个方程均唯一可解且条件数受 $\delta^{-1}$ 良好控制。
+\end{proof}
+
+\subsection{广义特征值问题与 QZ 算法}\label{subsec:ch2-gevp-qz}
+
+在有限元结构振动（$K x = \lambda M x$，刚度阵与质量阵）、广义主成分分析与控制理论描述符系统中，特征值问题以\textbf{矩阵束}（matrix pencil）$(A,B)$ 的\textbf{广义特征值问题}（generalized eigenvalue problem）形式出现：
+\begin{equation}\label{eq:ch2-gevp}
+  A x = \lambda B x, \qquad A, B\in\C^{n\times n},\ x\neq 0.
+\end{equation}
+若 $B$ 奇异，问题可能包含无穷大特征值（对应 $B x = 0,\ Ax\neq 0$）；即使 $B$ 非奇异，显式求逆形成 $B^{-1}A$ 也会在 $\cond_2(B)\gg 1$ 时引发严重舍入损失，并破坏对称性。
+
+\begin{proposition}[对称正定束 Cholesky 约化与一般矩阵束 QZ 算法]\label{prop:ch2-gevp-qz}\idxtarget{idx:ch2-qz-algorithm}
+\begin{enumerate}
+  \item \textbf{对称正定束约化}：设 $A = A^T\in\R^{n\times n}$ 且 $B = B^T \succ 0$。对 $B$ 作 Cholesky 分解 $B = L L^T$ 并令 $y \coloneqq L^T x$，则式 \eqref{eq:ch2-gevp} 等价于标准实对称特征值问题
+  \[
+    \widetilde{A} y = \lambda y, \qquad \widetilde{A} \coloneqq L^{-1} A L^{-T}.
+  \]
+  由此立知全部广义特征值皆为实数，且存在完备的 $B$-正交特征向量基满足 $x_i^T B x_j = \delta_{ij}$ 与 $x_i^T A x_j = \lambda_i \delta_{ij}$。但当 $\cond_2(B)\gg 1$ 时，$\widetilde{A}$ 构造步骤误差按 $\cond_2(B) u$ 放大，须谨慎监测。
+  \item \textbf{广义 Schur 分解与 QZ 算法}：对任意一般矩阵束 $(A,B)\in\C^{n\times n}\times\C^{n\times n}$，存在酉矩阵 $Q, Z\in\C^{n\times n}$ 使得 $S \coloneqq Q^* A Z$ 与 $T \coloneqq Q^* B Z$ 同时为上三角矩阵（称为\textbf{广义 Schur 分解}，generalized Schur decomposition；实矩阵束则有实正交阵 $Q,Z$ 使 $S$ 为拟上三角、$T$ 为上三角）。矩阵束的广义特征值由对角元比值给出：$\lambda_i = S_{ii}/T_{ii}$（若 $T_{ii}=0$ 且 $S_{ii}\neq 0$ 则为 $\lambda_i=\infty$；若 $S_{ii}=T_{ii}=0$ 则束为奇异束）。\textbf{QZ 算法}（QZ algorithm）分两阶段正交实现：(a) 先用正交等价变换将 $B$ 化为上三角，再交替以左侧 Givens 旋转消去 $A$ 下三角元素并以右侧 Givens 旋转恢复 $B$ 的上三角性，有限步将 $(A,B)$ 约化为\textbf{Hessenberg--三角形式}（$H$ 上 Hessenberg、$T$ 上三角）；(b) 对 $(H,T)$ 执行隐式双位移 QZ 追赶凸起迭代，在完全不求 $T^{-1}$ 的前提下等价复现对 $H T^{-1}$ 的隐式 QR 迭代，总代价 $O(n^3)$ 且无条件后向稳定，计算结果满足 $Q^*(A+\Delta A)Z = \widehat{S},\ Q^*(B+\Delta B)Z = \widehat{T}$ 且 $\|\Delta A\|_F = O(u\|A\|_F),\ \|\Delta B\|_F = O(u\|B\|_F)$。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) 将 $B = L L^T$ 与 $x = L^{-T} y$ 代入 $A x = \lambda B x$，左乘 $L^{-1}$ 即得 $L^{-1} A L^{-T} y = \lambda y$。因 $\widetilde{A}^T = \widetilde{A}$，由实对称谱定理存在正交特征阵 $Y=[y_1,\dots,y_n]$ 满足 $Y^T Y = I_n$ 与 $Y^T \widetilde{A} Y = \Lambda$。还原 $X = L^{-T} Y$，立得 $X^T B X = Y^T L^{-1} L L^T L^{-T} Y = I_n$ 及 $X^T A X = \Lambda$。
+
+(2) 对复矩阵束广义 Schur 存在性作归纳证明（$n=1$ 平凡）。若存在标量 $\mu$ 使 $\det(A-\mu B)=0$（或 $B$ 奇异取 $\beta=0,\ \alpha=1$），必存在非零对 $(\alpha,\beta)\neq(0,0)$ 与单位向量 $z_1$ 满足 $\beta A z_1 = \alpha B z_1$。取首列为 $z_1$ 的酉阵 $Z_1$，令 $w$ 为 $A z_1, B z_1$ 中非零者的单位化方向（若皆零则任取单位向量）并扩充为首列为 $w$ 的酉阵 $Q_1$。因 $A z_1, B z_1$ 均与 $w$ 共线，$Q_1^* A Z_1$ 与 $Q_1^* B Z_1$ 的第一列除 $(1,1)$ 元外全为零。对其右下角 $(n-1)\times(n-1)$ 子束应用归纳假设即完成广义 Schur 构造。QZ 算法的每步均仅作左右酉/正交变换，无矩阵求逆，故满足严格双矩阵后向稳定性。
+\end{proof}
+
+\begin{remark}[实用 SVD 计算：Golub--Kahan 双对角化与隐式零位移 QR]\label{rem:ch2-gk-bidiag-svd}
+尽管 SVD 在理论上与 $A^T A$ 的特征值分解等价，但由定理~\ref{thm:ch2-ls-cond} 可知显式构造 $A^T A$ 会使小奇异值 $\sigma_i < \sqrt{u}\sigma_1$ 彻底淹没于舍入误差。工业标准 \textbf{Golub--Kahan--Reinsch SVD 算法}完全避开 $A^T A$，分两阶段执行：(1) \textbf{双对角化约化}：对 $A\in\R^{m\times n}$（$m\ge n$）交替施以左侧与右侧 Householder 反射，在 $4mn^2 - \frac{4}{3}n^3$ 次运算内将 $A$ 正交化归为上双对角矩阵 $B = U_0^T A V_0$（仅主对角与第一超对角非零）；(2) \textbf{隐式双对角 QR 迭代}：通过 Givens 旋转在双对角阵 $B$ 上直接追赶凸起，隐式实现对称三对角阵 $B^T B$ 的 Wilkinson 位移 QR（在接近零奇异值时采用 Demmel--Kahan 隐式零位移步骤），不仅对所有奇异值无条件后向稳定，甚至能将极小奇异值算至高\emph{相对}精度。第~3 章的稀疏最小二乘算法 LSQR 正是该双对角化过程在大型稀疏矩阵上的 Krylov 化版本。
+\end{remark}
+
 % ----------------------------------------------------------------------------
 \section{非线性方程组、同伦延拓与非线性最小二乘}\label{sec:ch2-nonlinear}
 % ----------------------------------------------------------------------------

@@ -56,11 +56,30 @@ $$
 
 (3) 链复形短正合列 $0\to C_*(A\cap B)\to C_*(A)\oplus C_*(B)\to C_*(A)+C_*(B)\to 0$ 的长正合列中，利用上一步链同伦等价将 $H_n(C_*(A)+C_*(B))$ 替换为 $H_n(X)$ 即得 Mayer–Vietoris 序列。 $\blacksquare$
 
+奇异同调与上同调满足的上述结构性质，恰可以抽离为一组公理体系，在 CW 复形范畴上唯一刻画普通同调与上同调理论。
+
+> [!NOTE] 定义 10.3（Eilenberg–Steenrod 公理体系）
+> 设 $\{h_n\}_{n\in{\mathbb{Z}}}$ 是一族定义在拓扑空间对范畴上的协变函子 $h_n\colon {\mathbf{Top}}^{(2)} \to {\mathbf{Ab}}$，配备自然边缘同态 $\partial_n\colon h_n(X,A)\to h_{n-1}(A)$（记 $h_n(X) \coloneqq h_n(X,\emptyset)$）。称 $(h_*,\partial_*)$ 为**普通同调理论**，若它满足以下五条 **Eilenberg–Steenrod 公理**：
+>
+> 1. **同伦公理**：若连续映射 $f\simeq g\colon (X,A)\to(Y,B)$ 同伦，则 $f_* = g_*\colon h_n(X,A)\to h_n(Y,B)$；
+> 2. **正合性公理**：对任意空间对 $(X,A)$，包含 $i\colon A\hookrightarrow X$ 与 $j\colon (X,\emptyset)\hookrightarrow(X,A)$ 诱导出长正合列
+>
+> $$
+> \cdots\to h_n(A)\xrightarrow{i_*} h_n(X)\xrightarrow{j_*} h_n(X,A)\xrightarrow{\partial_n} h_{n-1}(A)\to\cdots;
+> $$
+> 3. **切除公理**：若 $Z\subseteq A\subseteq X$ 且 $\overline Z\subseteq\operatorname{int}(A)$，则包含 $(X\setminus Z, A\setminus Z)\hookrightarrow(X,A)$ 诱导同构 $h_n(X\setminus Z, A\setminus Z)\xrightarrow{\sim} h_n(X,A)$；
+> 4. **可加性公理**：对任意不交并 $X = \bigsqcup_\alpha X_\alpha$，包含诱导同构 $\bigoplus_\alpha h_n(X_\alpha)\xrightarrow{\sim} h_n(X)$；
+> 5. **维数公理**：对单点空间 $\{\mathrm{pt}\}$，当 $n \neq 0$ 时 $h_n(\mathrm{pt}) = 0$（而 $G \coloneqq h_0(\mathrm{pt})$ 称为该理论的系数群）。
+>
+> 对偶地，将函子改为逆变 $h^n\colon ({\mathbf{Top}}^{(2)})^{\mathrm{op}}\to{\mathbf{Ab}}$、边缘改为上边缘 $\delta^n\colon h^n(A)\to h^{n+1}(X,A)$、可加性改为直积同构 $h^n(\bigsqcup_\alpha X_\alpha)\xrightarrow{\sim}\prod_\alpha h^n(X_\alpha)$（约化形式即为楔和公理 $\tilde h^n(\bigvee_\alpha X_\alpha)\xrightarrow{\sim}\prod_\alpha\tilde h^n(X_\alpha)$），即得**普通上同调理论**的公理体系。
+
+定理 10.2 与奇异链复形的构造表明，奇异同调 $H_*(-;G)$ 与奇异上同调 $H^*(-;G)$ 满足全部五条公理。反之，**Eilenberg–Steenrod 唯一性定理**断言：在 CW 复形范畴上，任意满足上述五条公理且系数群为 $G$ 的同调/上同调理论都自然同构于 $H_*(-;G)$ / $H^*(-;G)$（证明思想正是下文定理 10.4 的胞腔归纳）。第 11 章将借此公理体系证明 Eilenberg–MacLane 空间对上同调的可表性 $H^n(X;G)\cong[X, K(G,n)]$，而第 12 章放弃第 (5) 条维数公理后，便开启了 $K$-理论与配边等广义上同调理论。
+
 由定理 10.2，对 $S^n$（$n\ge 1$）覆盖以南北两个开半球（交集同伦于 $S^{n-1}$），归纳立得 $\tilde H_k(S^n)\cong{\mathbb{Z}}$（$k=n$）且其余维数为 $0$。对映射 $f:S^n\to S^n$，诱导同态 $f_*:\tilde H_n(S^n)\to\tilde H_n(S^n)$ 为乘以整数 $\deg(f)$，称为**映射度**（degree）；它满足同伦不变性、$\deg(f\circ g)=\deg(f)\deg(g)$、反射度为 $-1$、对径映射度为 $(-1)^{n+1}$ 以及局部度求和公式 $\deg(f)=\sum_{x\in f^{-1}(y)}\deg(f|_x)$。
 
 为高效计算任意 CW 复形的同调，需要胞腔链复形。
 
-> [!IMPORTANT] 定理 10.3（胞腔同调与胞腔边缘公式）
+> [!IMPORTANT] 定理 10.4（胞腔同调与胞腔边缘公式）
 > 设 $X$ 为 CW 复形。令 $C_n^{\mathrm{CW}}(X)=H_n(X^n,X^{n-1})$，其为以 $X$ 的全部 $n$-胞腔为基的自由阿贝尔群。定义 $d_n:C_n^{\mathrm{CW}}(X)\to C_{n-1}^{\mathrm{CW}}(X)$ 为相对长正合列边缘与包含的复合
 >
 > $$
@@ -109,7 +128,7 @@ flowchart LR
 
 第三步：对特征映射 $\Phi_\alpha:(D^n_\alpha,\partial D^n_\alpha)\to(X^n,X^{n-1})$，边界算子自然性给出 $d_n(e^n_\alpha)=j_{n-1}\varphi_{\alpha*}(\partial[D^n_\alpha])$。复合投影 $q_{\beta*}:\tilde H_{n-1}(X^{n-1}/X^{n-2})\to\tilde H_{n-1}(S^{n-1}_\beta)\cong{\mathbb{Z}}$ 恰好读出 $d_n(e^n_\alpha)$ 在基元 $e^{n-1}_\beta$ 上的整数系数，它由映射 $q_\beta\circ\varphi_\alpha:S^{n-1}_\alpha\to S^{n-1}_\beta$ 的度 $d_{\alpha\beta}$ 给出。 $\blacksquare$
 
-#### 例 10.4（四类标本与复射影空间的同调群）
+#### 例 10.5（四类标本与复射影空间的同调群）
 
 1. **复射影空间 ${\mathbb{CP}}^n$**：标准 CW 构造在每个偶维数 $0,2,4,\dots,2n$ 各有一个胞腔，奇维数无胞腔。所有胞腔边缘算子 $d_k$ 必为零，立得
   
@@ -140,7 +159,7 @@ $$
 
   而在 ${\mathbb{Z}}/2$ 系数下，所有乘 $2$ 映射全变为零，故对一切 $0\le k\le n$ 均有 $H_k({\mathbb{RP}}^n;{\mathbb{Z}}/2)\cong{\mathbb{Z}}/2$。
 
-> [!IMPORTANT] 定理 10.5（Hopf 迹公式与 Lefschetz 不动点定理）
+> [!IMPORTANT] 定理 10.6（Hopf 迹公式与 Lefschetz 不动点定理）
 > 1. **Hopf 迹公式**：设 $(C_*,d)$ 是有限长有限维 ${\mathbb{Q}}$-链复形，$\phi_\#:C_*\to C_*$ 是链映射，则
 >
 > $$
@@ -188,7 +207,7 @@ $$
 
 上同调群与同调群之间的精确关系由万有系数定理给出，它是卷三·第 5 章（定理 5.35）中一般主理想整环（PID）上链复形万有系数定理在 $R={\mathbb{Z}}$ 与奇异链复形上的特化（导出函子 $\operatorname{Ext}^1_{\mathbb{Z}}$ 与 $\operatorname{Tor}_1^{\mathbb{Z}}$ 亦见卷三·第 5 章）。
 
-> [!IMPORTANT] 定理 10.6（万有系数定理（UCT））
+> [!IMPORTANT] 定理 10.7（万有系数定理（UCT））
 > 对任意拓扑空间 $X$（或空间对）与阿贝尔群 $G$，存在自然短正合列
 >
 > $$
@@ -233,7 +252,7 @@ $$
 
 上同调超越同调的核心新结构是定义在交换幺环 $R$ 系数上的**杯积**（cup product）。
 
-> [!NOTE] 定义 10.7（杯积与上同调环）
+> [!NOTE] 定义 10.8（杯积与上同调环）
 > 设 $R$ 为交换幺环。对上链 $\varphi\in C^p(X;R)$ 与 $\psi\in C^q(X;R)$，定义 $\varphi\smile\psi\in C^{p+q}(X;R)$ 为
 >
 > $$
@@ -242,7 +261,7 @@ $$
 >
 > 其中 $\sigma:\Delta^{p+q}\to X$ 为任意奇异 $(p+q)$-单纯形。
 
-> [!IMPORTANT] 定理 10.8（上同调环结构与分级交换性）
+> [!IMPORTANT] 定理 10.9（上同调环结构与分级交换性）
 > 1. 杯积满足分次 Leibniz 法则：对 $\varphi\in C^p(X;R),\psi\in C^q(X;R)$ 有
 >
 > $$
@@ -290,7 +309,7 @@ $$
 - **${\mathbb{CP}}^2$ 与 $S^2\vee S^4$**：二者同调群均在 $0,2,4$ 维为 ${\mathbb{Z}}$、余维为零。在 $H^*(S^2\vee S^4;{\mathbb{Z}})$ 中，任何 $2$-维类 $\alpha$ 满足 $\alpha\smile\alpha=0$；但在下一节将证 $H^*({\mathbb{CP}}^2;{\mathbb{Z}})\cong{\mathbb{Z}}[\alpha]/(\alpha^3)$，生成元平方 $\alpha^2\ne 0$，故二者不同伦等价（从而 ${\mathbb{CP}}^2$ 的 $4$-胞腔贴附映射即 Hopf 映射 $S^3\to S^2$ 非零伦）。
 - **$T^2$ 与 $S^1\vee S^1\vee S^2$**：二者同调群均为 $({\mathbb{Z}},{\mathbb{Z}}^2,{\mathbb{Z}})$。在 $H^*(S^1\vee S^1\vee S^2;{\mathbb{Z}})$ 中任意两正维数类杯积皆零；但在环面 $T^2$ 上，下一定理与第 10.4 节计算表明 $H^*(T^2;{\mathbb{Z}})\cong\Lambda_{\mathbb{Z}}[\alpha,\beta]$，满足 $\alpha\smile\beta=-\beta\smile\alpha\ne 0$，故二者不同伦等价。
 
-> [!IMPORTANT] 定理 10.9（上同调 Künneth 公式）
+> [!IMPORTANT] 定理 10.10（上同调 Künneth 公式）
 > 设 $R$ 为交换幺环，投影 $p_1:X\times Y\to X, p_2:X\times Y\to Y$ 定义外部叉积 $\times:H^p(X;R)\times H^q(Y;R)\to H^{p+q}(X\times Y;R)$，$a\times b=p_1^*(a)\smile p_2^*(b)$。若 $X,Y$ 为 CW 复形（或一般拓扑空间）且对每个 $k$，$H^k(Y;R)$ 为有限生成自由 $R$-模（特别地 $R$ 为域且各 $H^k(Y;R)$ 有限维），则叉积诱导分次 $R$-代数同构
 >
 > $$
@@ -309,13 +328,66 @@ $$
 \end{aligned}
 $$ $\blacksquare$
 
-对 $T^n=(S^1)^n$ 反复应用定理 10.9，因 $H^*(S^1;{\mathbb{Z}})\cong\Lambda_{\mathbb{Z}}[\alpha]$（$|\alpha|=1$）每维均有限生成自由，立得 $H^*(T^n;{\mathbb{Z}})\cong\Lambda_{\mathbb{Z}}[\alpha_1,\dots,\alpha_n]$（外代数）。
+对 $T^n=(S^1)^n$ 反复应用定理 10.10，因 $H^*(S^1;{\mathbb{Z}})\cong\Lambda_{\mathbb{Z}}[\alpha]$（$|\alpha|=1$）每维均有限生成自由，立得 $H^*(T^n;{\mathbb{Z}})\cong\Lambda_{\mathbb{Z}}[\alpha_1,\dots,\alpha_n]$（外代数）。
 
 > [!WARNING] UCT 分裂的非自然性与非循环空间的盲区
 > 使用万有系数定理与同调群时须注意两个常见误区：
 >
 > 1. **UCT 短正合列虽分裂，但分裂不自然**：考虑商映射 $q:{\mathbb{RP}}^2\to {\mathbb{RP}}^2/{\mathbb{RP}}^1\cong S^2$。在 $2$ 维整系数上同调上，$H^2(S^2;{\mathbb{Z}})\cong{\mathbb{Z}}$ 而 $H^2({\mathbb{RP}}^2;{\mathbb{Z}})\cong{\mathbb{Z}}/2$。通过胞腔上链可知 $q^*:H^2(S^2;{\mathbb{Z}})\to H^2({\mathbb{RP}}^2;{\mathbb{Z}})$ 是满同态 ${\mathbb{Z}}\twoheadrightarrow{\mathbb{Z}}/2$（非零）。然而 $H_2({\mathbb{RP}}^2;{\mathbb{Z}})=0$ 且 $H_1(S^2;{\mathbb{Z}})=0$，故在 (10.3) 中，$\operatorname{Hom}(H_2(q),{\mathbb{Z}})=0$ 且 $\operatorname{Ext}^1_{\mathbb{Z}}(H_1(q),{\mathbb{Z}})=0$。若 (10.3) 存在自然分裂，则 $q^*$ 必等于上述两个零映射之直和即为零，矛盾。
 > 2. **全零约化同调不蕴含可缩**：将两个 $2$-胞腔沿字 $a^5b^{-3}$ 与 $b^3(ab)^{-2}$ 附着到 $S^1\vee S^1$ 所得 $2$-复形 $X$，其胞腔边缘矩阵 $d_2=\bigl(\begin{smallmatrix}5&-2\\-3&1\end{smallmatrix}\bigr)$ 行列式为 $-1$，故对一切 $k$ 均有 $\tilde H_k(X;{\mathbb{Z}})=0$（无圈空间）；但其基本群 $\pi_1(X)=\langle a,b\mid a^5=b^3=(ab)^2\rangle$ 满射到正十二面体旋转群 $A_5$（实为阶 $120$ 的二元二十面体群），故 $X$ 远非可缩。
+
+在光滑流形上，第 3 章通过外微分形式建立了纯分析的 de Rham 上同调 $H^*_{\mathrm{dR}}(M)$，而本节通过连续奇异单纯形建立了纯拓扑的奇异上同调 $H^*(M;{\mathbb{R}})$。下面的 de Rham 定理证明两者不仅逐维同构，而且保持乘法环结构。
+
+> [!IMPORTANT] 定理 10.11（de Rham 定理）
+> 设 $M$ 为光滑流形。记 $C_k^{\mathrm{sm}}(M)$ 为由光滑奇异 $k$-单纯形（即能延拓为 $\Delta^k\subset{\mathbb{R}}^k$ 某开邻域上光滑映射的 $\sigma\colon\Delta^k\to M$）生成的自由阿贝尔群，$C^k_{\mathrm{sm}}(M;{\mathbb{R}})\coloneqq\operatorname{Hom}_{\mathbb{Z}}(C_k^{\mathrm{sm}}(M),{\mathbb{R}})$。定义积分映射
+>
+> $$
+> \mathcal{I}\colon \Omega^k(M) \longrightarrow C^k_{\mathrm{sm}}(M;{\mathbb{R}}),
+>   \qquad
+>   \mathcal{I}(\omega)(\sigma) \coloneqq \int_{\Delta^k} \sigma^*\omega.
+> $$
+>
+> 则 $\mathcal{I}$ 是上链映射，且结合光滑逼近诱导的典范同构 $H^*(M;{\mathbb{R}})\xrightarrow{\sim} H^*_{\mathrm{sm}}(M;{\mathbb{R}})$，诱导出自然分次 ${\mathbb{R}}$-线性同构（进而为分次 ${\mathbb{R}}$-代数同构，将楔积映为杯积）：
+>
+> $$
+> \mathcal{I}^*\colon H^k_{\mathrm{dR}}(M) \xrightarrow{\;\sim\;} H^k(M; {\mathbb{R}}),
+>   \qquad \forall\, k \ge 0. \tag{10.7}
+> $$
+
+**证明.** 先说明两点预备事实：(a) 由 Whitney 光滑逼近定理，任意连续奇异单纯形可逐维相对边界光滑逼近，从而包含 $C_*^{\mathrm{sm}}(M)\hookrightarrow C_*(M)$ 是链同伦等价，诱导自然同构 $H^*(M;{\mathbb{R}})\xrightarrow{\sim} H^*_{\mathrm{sm}}(M;{\mathbb{R}})$（以下将二者等同）；(b) 对任意光滑 $(k+1)$-单纯形 $\sigma$ 与 $\omega\in\Omega^k(M)$，由第 3 章 Stokes 定理，
+
+$$
+\mathcal{I}(\mathrm{d}\omega)(\sigma)
+  = \int_{\Delta^{k+1}} \sigma^*\mathrm{d}\omega
+  = \int_{\partial\Delta^{k+1}} \sigma^*\omega
+  = \mathcal{I}(\omega)(\partial\sigma)
+  = \bigl(\delta\mathcal{I}(\omega)\bigr)(\sigma),
+$$
+
+故 $\mathcal{I}$ 为自然上链映射，在一切开子集 $U\subseteq M$ 上诱导自然同态 $\mathcal{I}^*_U\colon H^k_{\mathrm{dR}}(U)\to H^k(U;{\mathbb{R}})$。下面分四步由局部拼合证明 $\mathcal{I}^*_M$ 为同构。
+
+**第 1 步（好覆盖与凸开集基例）**：赋予 $M$ 任意黎曼度规（第 4.1 节）。由 Whitehead 测地凸邻域定理，每点存在任意小的测地凸开邻域，且有限个测地凸球的非空交仍测地凸（从而微分同胚于 ${\mathbb{R}}^n$ 且可缩）。由第二可数性，$M$ 存在可数**好覆盖**（good cover）$\mathcal{U}=\{U_\alpha\}$，其每个非空有限交均微分同胚于 ${\mathbb{R}}^n$。对任意凸开集 $U\cong{\mathbb{R}}^n$，当 $k>0$ 时由 Poincaré 引理（第 3.3 节）与同伦不变性有 $H^k_{\mathrm{dR}}(U)=0=H^k(U;{\mathbb{R}})$；当 $k=0$ 时二者均为常函数空间 ${\mathbb{R}}$，且 $\mathcal{I}^0_U(1)(\sigma_0)=1$，故 $\mathcal{I}^*_U$ 是同构。
+
+**第 2 步（Mayer–Vietoris 粘合步）**：若开集 $U=V\cup W$ 满足 $\mathcal{I}^*_V,\mathcal{I}^*_W,\mathcal{I}^*_{V\cap W}$ 均为同构。de Rham 上同调（借光滑单位分解，第 3.3 节）与光滑奇异上同调（借小链等价 $C_*^{\mathrm{sm}}(V)+C_*^{\mathrm{sm}}(W)\simeq C_*^{\mathrm{sm}}(U)$）均满足 Mayer–Vietoris 长正合列，且积分映射 $\mathcal{I}$ 在两序列间诱导出（至多差符号的）交换梯图（对连接同态 $\delta$，将 $V\cap W$ 上闭形式 $\eta$ 借从属于 $\{V,W\}$ 的光滑单位分解 $\{\rho_V,\rho_W\}$ 写为 $\eta = (\rho_W\eta) - (-\rho_V\eta)$，与上链层拆分严格匹配）。应用五引理立知 $\mathcal{I}^*_U$ 是同构。
+
+**第 3 步（好覆盖的有限并）**：设 $U=U_1\cup\cdots\cup U_m$ 为好覆盖中有限个开集之并（或有限个非空有限交之并），对 $m$ 施数学归纳法：$m=1$ 已由第 1 步证毕；若对 $m-1$ 成立，令 $V=U_1\cup\cdots\cup U_{m-1}$、$W=U_m$，则 $V\cap W = \bigcup_{j=1}^{m-1}(U_j\cap U_m)$ 仍是 $m-1$ 个可缩交集之并，故 $\mathcal{I}^*_{V\cap W}$ 与 $\mathcal{I}^*_V$ 均由归纳假设同构，再由第 2 步得 $\mathcal{I}^*_U$ 同构。特别地，对任意紧致光滑流形已证毕。
+
+**第 4 步（一般非紧流形的奇偶不交化）**：在非紧流形 $M$ 上，借单位分解构造光滑真耗尽函数 $f\colon M\to[0,\infty)$（每个 $f^{-1}([a,b])$ 均紧致）。对每个整数 $m\ge 0$，紧片 $A_m\coloneqq f^{-1}([m,m+1])$ 可被好覆盖 $\mathcal{U}$ 中有限个含于开条带 $f^{-1}(m-\frac{1}{3}, m+\frac{4}{3})$ 内的开集覆盖，记该有限并为 $W_m$。构造两个开集：
+
+$$
+V_{\mathrm{even}} \coloneqq \bigsqcup_{k=0}^\infty W_{2k},
+  \qquad
+  V_{\mathrm{odd}} \coloneqq \bigsqcup_{k=0}^\infty W_{2k+1}.
+$$
+
+因同奇偶的 $W_m$ 落入互不相交的函数值区间，上述均为*两两不交并*；两种上同调均将不交并变为直积 $\prod_k$，结合第 3 步立知 $\mathcal{I}^*_{V_{\mathrm{even}}}$ 与 $\mathcal{I}^*_{V_{\mathrm{odd}}}$ 均为同构。进一步，交叉项
+
+$$
+V_{\mathrm{even}} \cap V_{\mathrm{odd}}
+  = \bigsqcup_{m=0}^\infty (W_m \cap W_{m+1})
+$$
+
+亦为两两不交并（因 $W_m\cap W_{m+1}\subseteq f^{-1}(m+\frac{2}{3}, m+\frac{4}{3})$ 两两不交），且每块 $W_m\cap W_{m+1}$ 是有限个好覆盖交集之并，故由第 3 步知 $\mathcal{I}^*_{V_{\mathrm{even}}\cap V_{\mathrm{odd}}}$ 亦为同构。最后因 $M = V_{\mathrm{even}}\cup V_{\mathrm{odd}}$，再施一次第 2 步五引理即证 $\mathcal{I}^*_M$ 是同构。 $\blacksquare$
 
 ## 10.3 定向流形基本类、Poincaré 对偶与向量丛 Thom 同构
 
@@ -331,12 +403,12 @@ $$
 
 为简洁起见，常记 $H_i(M\mid A;R)=H_i(M,M\setminus A;R)$。
 
-> [!NOTE] 定义 10.10（流形定向与基本类）
+> [!NOTE] 定义 10.12（流形定向与基本类）
 > 设 $R$ 为交换幺环。流形 $M$ 在 $x$ 处的**局部 $R$-定向**是指 $H_n(M\mid x;R)\cong R$ 的一个生成元（即与 $R$ 中可逆元对应的元素）$\mu_x$。流形 $M$ 的一个**整体 $R$-定向**是指逐点选取 $x\mapsto\mu_x$，满足局部相容条件：每点 $x\in M$ 有坐标开球 $B\ni x$ 及生成元 $\mu_B\in H_n(M\mid B;R)$，使一切 $y\in B$ 处的 $\mu_y$ 均为 $\mu_B$ 在包含诱导同态 $H_n(M\mid B;R)\to H_n(M\mid y;R)$ 下的像。当 $R={\mathbb{Z}}$ 时简称为定向。若 $M$ 为闭 $n$-流形，称类 $[M]\in H_n(M;R)$ 为**基本类**（fundamental class），若其对每一点 $x\in M$ 映为 $H_n(M\mid x;R)$ 的生成元 $\mu_x$。
 
 令 $\tilde M=\{\mu_x:x\in M,\;\mu_x\text{ 为 }H_n(M\mid x;{\mathbb{Z}})\text{ 的生成元}\}$，以 $U(\mu_B)=\{\mu_y:y\in B,\;\mu_B\mapsto\mu_y\}$ 为基赋予拓扑，即得 $2$ 叶**定向覆叠** $\tilde M\to M$。连通流形 $M$ 可定向当且仅当 $\tilde M$ 有两个连通分支（特别地，任意单连通流形均可定向，且任意流形均 ${\mathbb{Z}}/2$-可定向）。
 
-> [!IMPORTANT] 定理 10.11（基本类存在唯一性）
+> [!IMPORTANT] 定理 10.13（基本类存在唯一性）
 > 设 $M$ 为连通 $n$-流形，$R$ 为交换幺环。
 >
 > 1. 对任意紧子集 $A\subseteq M$，有 $H_i(M\mid A;R)=0$（$i>n$）；且若 $M$ 已给 $R$-定向 $\{x\mapsto\mu_x\}$，则存在唯一类 $\mu_A\in H_n(M\mid A;R)$ 在一切 $x\in A$ 处映为 $\mu_x$。
@@ -358,7 +430,7 @@ $$
 为表述 Poincaré 对偶，引入联系上同调与同调的**帽积**（cap product）：对 $\varphi\in C^k(X;R)$ 与奇异 $n$-单纯形 $\sigma:\Delta^n\to X$（$k\le n$），定义 $\varphi\frown\sigma\in C_{n-k}(X;R)$ 为
 
 $$
-\varphi\frown\sigma=\varphi\bigl(\sigma\big|_{[v_{n-k},\dots,v_n]}\bigr)\,\sigma\big|_{[v_0,\dots,v_{n-k}]}. \tag{10.7}
+\varphi\frown\sigma=\varphi\bigl(\sigma\big|_{[v_{n-k},\dots,v_n]}\bigr)\,\sigma\big|_{[v_0,\dots,v_{n-k}]}. \tag{10.8}
 $$
 
 直接展开边缘运算可得
@@ -385,17 +457,17 @@ $$
 H^k_c(U;R)=\varinjlim_{K\subseteq U\text{ 紧}} H^k(U,U\setminus K;R).
 $$
 
-当 $U=M$ 紧致时，$K=M$ 为最大元，故 $H^k_c(M;R)=H^k(M;R)$。对任意 $R$-定向 $n$-流形 $M$ 的开子集 $U$ 及紧子集 $K\subseteq U$，切除给出 $H_n(U,U\setminus K;R)\cong H_n(M\mid K;R)$，从而由定理 10.11(1) 有唯一局部基本类 $\mu_K\in H_n(U,U\setminus K;R)$。相对帽积 $\alpha\mapsto\alpha\frown\mu_K:H^k(U,U\setminus K;R)\to H_{n-k}(U;R)$ 在 $K\subseteq K'$ 时由投影公式与 $\mu_{K'}\mapsto\mu_K$ 相容，从而诱导极限同态
+当 $U=M$ 紧致时，$K=M$ 为最大元，故 $H^k_c(M;R)=H^k(M;R)$。对任意 $R$-定向 $n$-流形 $M$ 的开子集 $U$ 及紧子集 $K\subseteq U$，切除给出 $H_n(U,U\setminus K;R)\cong H_n(M\mid K;R)$，从而由定理 10.13(1) 有唯一局部基本类 $\mu_K\in H_n(U,U\setminus K;R)$。相对帽积 $\alpha\mapsto\alpha\frown\mu_K:H^k(U,U\setminus K;R)\to H_{n-k}(U;R)$ 在 $K\subseteq K'$ 时由投影公式与 $\mu_{K'}\mapsto\mu_K$ 相容，从而诱导极限同态
 
 $$
 D_U:H^k_c(U;R)\longrightarrow H_{n-k}(U;R).
 $$
 
-> [!IMPORTANT] 定理 10.12（Poincaré 对偶定理）
+> [!IMPORTANT] 定理 10.14（Poincaré 对偶定理）
 > 设 $M$ 是 $R$-定向的 $n$ 维拓扑流形。则对任意开集 $U\subseteq M$ 与一切 $k\in{\mathbb{Z}}$，映射 $D_U:H^k_c(U;R)\to H_{n-k}(U;R)$ 是同构。特别地，若 $M$ 为闭 $R$-定向 $n$-流形，基本类为 $[M]\in H_n(M;R)$，则
 >
 > $$
-> D_M:H^k(M;R)\xrightarrow{\;\sim\;} H_{n-k}(M;R),\qquad D_M(\alpha)=\alpha\frown[M] \tag{10.8}
+> D_M:H^k(M;R)\xrightarrow{\;\sim\;} H_{n-k}(M;R),\qquad D_M(\alpha)=\alpha\frown[M] \tag{10.9}
 > $$
 >
 > 对一切 $k\in{\mathbb{Z}}$ 均为同构。
@@ -436,7 +508,7 @@ flowchart LR
 
 **第 5 步（一般非紧流形）**：对按包含偏序的全体满足 $D_U$ 同构的开子集族应用 Zorn 引理（链的并由紧支直极限保持同构），若极大开集 $U\ne M$，取含 $x\in M\setminus U$ 的图卡 $W\cong{\mathbb{R}}^n$，因 $U\cap W\subseteq W$ 由第 3 步同构，第 2 步给出 $U\cup W$ 亦满足条件，矛盾。故 $U=M$。 $\blacksquare$
 
-> [!IMPORTANT] 推论 10.13（奇数维流形示性数与射影空间上同调环）
+> [!IMPORTANT] 推论 10.15（奇数维流形示性数与射影空间上同调环）
 > 1. 任意奇数维闭流形 $M^{2m+1}$（无论是否可定向）满足 $\chi(M)=0$。
 > 2. 复射影空间与实射影空间的上同调环分别为截断多项式环：
 >
@@ -447,13 +519,13 @@ flowchart LR
 > \end{aligned}
 > $$
 
-**证明.** (1) 取系数域 $R={\mathbb{Z}}/2$，则任意闭流形均 ${\mathbb{Z}}/2$-可定向。由 UCT 与定理 10.12，各维 $\mathbb{F}_2$-Betti 数满足 $b_k(M;\mathbb{F}_2)=\dim_{\mathbb{F}_2} H^k(M;{\mathbb{Z}}/2)=\dim_{\mathbb{F}_2} H_{2m+1-k}(M;{\mathbb{Z}}/2)=b_{2m+1-k}(M;\mathbb{F}_2)$。于是
+**证明.** (1) 取系数域 $R={\mathbb{Z}}/2$，则任意闭流形均 ${\mathbb{Z}}/2$-可定向。由 UCT 与定理 10.14，各维 $\mathbb{F}_2$-Betti 数满足 $b_k(M;\mathbb{F}_2)=\dim_{\mathbb{F}_2} H^k(M;{\mathbb{Z}}/2)=\dim_{\mathbb{F}_2} H_{2m+1-k}(M;{\mathbb{Z}}/2)=b_{2m+1-k}(M;\mathbb{F}_2)$。于是
 
 $$
 \chi(M)=\sum_{k=0}^{2m+1}(-1)^k b_k(M;\mathbb{F}_2)=\sum_{k=0}^{m}\bigl((-1)^k+(-1)^{2m+1-k}\bigr)b_k(M;\mathbb{F}_2)=0.
 $$
 
-(2) 对 ${\mathbb{CP}}^n$ 沿 $n$ 归纳，$n=0,1$ 显然。设对 ${\mathbb{CP}}^{n-1}$ 成立。包含 $i:{\mathbb{CP}}^{n-1}\hookrightarrow{\mathbb{CP}}^n$ 在 $2(n-1)$ 维以下为胞腔同构，故对生成元 $\alpha\in H^2({\mathbb{CP}}^n;{\mathbb{Z}})$，其幂 $\alpha^k$（$0\le k\le n-1$）生成 $H^{2k}({\mathbb{CP}}^n;{\mathbb{Z}})\cong{\mathbb{Z}}$。为证 $\alpha^n=\alpha\smile\alpha^{n-1}$ 生成 $H^{2n}({\mathbb{CP}}^n;{\mathbb{Z}})\cong{\mathbb{Z}}$，由定理 10.12 与求值伴随律，对偶配对
+(2) 对 ${\mathbb{CP}}^n$ 沿 $n$ 归纳，$n=0,1$ 显然。设对 ${\mathbb{CP}}^{n-1}$ 成立。包含 $i:{\mathbb{CP}}^{n-1}\hookrightarrow{\mathbb{CP}}^n$ 在 $2(n-1)$ 维以下为胞腔同构，故对生成元 $\alpha\in H^2({\mathbb{CP}}^n;{\mathbb{Z}})$，其幂 $\alpha^k$（$0\le k\le n-1$）生成 $H^{2k}({\mathbb{CP}}^n;{\mathbb{Z}})\cong{\mathbb{Z}}$。为证 $\alpha^n=\alpha\smile\alpha^{n-1}$ 生成 $H^{2n}({\mathbb{CP}}^n;{\mathbb{Z}})\cong{\mathbb{Z}}$，由定理 10.14 与求值伴随律，对偶配对
 
 $$
 H^2({\mathbb{CP}}^n;{\mathbb{Z}})\times H^{2n-2}({\mathbb{CP}}^n;{\mathbb{Z}})\longrightarrow {\mathbb{Z}},\qquad
@@ -462,9 +534,103 @@ $$
 
 是幺模非退化配对（因 $H_2({\mathbb{CP}}^n;{\mathbb{Z}})\cong{\mathbb{Z}}$ 无挠，$D_{{\mathbb{CP}}^n}$ 将生成元 $\alpha^{n-1}$ 映至 $H_2({\mathbb{CP}}^n;{\mathbb{Z}})$ 的生成元，而 $\alpha$ 为其对偶基）。故 $\langle \alpha\smile\alpha^{n-1},[{\mathbb{CP}}^n]\rangle=\pm 1$，表明 $\alpha^n$ 为 $H^{2n}({\mathbb{CP}}^n;{\mathbb{Z}})$ 的生成元。${\mathbb{RP}}^n$ 在 ${\mathbb{Z}}/2$ 系数下的归纳证明完全相同，只需将每步维数步长由 $2$ 改为 $1$。 $\blacksquare$
 
+射影空间的 $\mathbb{F}_2$-上同调环结构（推论 10.15(2)）立即将第 9 章二维的 Borsuk–Ulam 定理推广到任意维数。
+
+> [!IMPORTANT] 定理 10.16（一般 $n$ 维 Borsuk–Ulam 定理）
+> 对任意正整数 $n\ge 1$ 与任意连续映射 $g\colon S^n\to{\mathbb{R}}^n$，必存在对径点对 $x,-x\in S^n$ 使得 $g(x)=g(-x)$。等价地，不存在连续奇映射 $f\colon S^n\to S^{n-1}$（即满足 $f(-x)=-f(x)$）。
+
+**证明.** 若 $g(x)\neq g(-x)$ 处处成立，则 $f(x)\coloneqq \frac{g(x)-g(-x)}{\|g(x)-g(-x)\|}$ 为连续奇映射 $S^n\to S^{n-1}$，故两命题等价。当 $n=1$ 时由介值定理显然。设 $n\ge 2$ 且反设存在连续奇映射 $f\colon S^n\to S^{n-1}$。商去对径作用得连续映射 $\bar f\colon{\mathbb{RP}}^n\to{\mathbb{RP}}^{n-1}$。取 $S^n$ 中连接基点 $x_0$ 与 $-x_0$ 的路径 $\gamma$，其投影 $\bar\gamma$ 生成 $H_1({\mathbb{RP}}^n;\mathbb{F}_2)\cong\mathbb{F}_2$。因 $f$ 为奇映射，提升路径 $f\circ\gamma$ 连接 $f(x_0)$ 与 $-f(x_0)$，故其投影 $\bar f\circ\bar\gamma$ 在 $2$-叶覆叠 $S^{n-1}\to{\mathbb{RP}}^{n-1}$ 下对应非平凡叠变换，从而生成 $H_1({\mathbb{RP}}^{n-1};\mathbb{F}_2)\cong\mathbb{F}_2$。即 $\bar f_*\colon H_1({\mathbb{RP}}^n;\mathbb{F}_2)\to H_1({\mathbb{RP}}^{n-1};\mathbb{F}_2)$ 是同构；由域系数万有系数定理对偶，上同调拉回 $\bar f^*\colon H^1({\mathbb{RP}}^{n-1};\mathbb{F}_2)\to H^1({\mathbb{RP}}^n;\mathbb{F}_2)$ 亦为同构。记推论 10.15(2) 中的生成元为 $\alpha\in H^1({\mathbb{RP}}^{n-1};\mathbb{F}_2)$ 与 $\beta\in H^1({\mathbb{RP}}^n;\mathbb{F}_2)$，则 $\bar f^*(\alpha)=\beta$。然而在 $H^*({\mathbb{RP}}^{n-1};\mathbb{F}_2)$ 中 $\alpha^n=0$，而 $\bar f^*$ 为环同态，故
+
+$$
+\beta^n = \bigl(\bar f^*(\alpha)\bigr)^n = \bar f^*(\alpha^n) = 0,
+$$
+
+与 $H^n({\mathbb{RP}}^n;\mathbb{F}_2) = \mathbb{F}_2\cdot\beta^n \neq 0$ 矛盾。 $\blacksquare$
+
+直接推论包括经典**火腿三明治定理**：${\mathbb{R}}^n$ 中任意 $n$ 个有限测度可测集可被同一张仿射超平面同时平分体积。
+
+将定理 10.14 的非紧形式应用于带边流形的内部，以及球面内紧子集的补空间，可得 Poincaré 对偶的两个核心衍生形式。
+
+> [!IMPORTANT] 定理 10.17（带边流形的 Poincaré–Lefschetz 对偶定理）
+> 设 $M$ 为紧致 $R$-定向带边 $n$-流形，边界 $\partial M$ 具有开领邻域 $\partial M\times[0,1)\subseteq M$。
+>
+> 1. 存在唯一的**相对基本类** $[M,\partial M]\in H_n(M,\partial M;R)$，其在每内点 $x\in M\setminus\partial M$ 处限制为局部定向生成元 $\mu_x$，且在边缘同态 $\partial_*\colon H_n(M,\partial M;R)\to H_{n-1}(\partial M;R)$ 下满足 $\partial_*[M,\partial M]=[\partial M]$。
+> 2. 对一切 $k\in{\mathbb{Z}}$，与 $[M,\partial M]$ 作帽积诱导出两族同构：
+>
+> $$
+> \begin{aligned}
+> -\frown[M,\partial M] &\colon H^k(M,\partial M;R) \xrightarrow{\;\sim\;} H_{n-k}(M;R), \\
+>     -\frown[M,\partial M] &\colon H^k(M;R) \xrightarrow{\;\sim\;} H_{n-k}(M,\partial M;R).
+> \end{aligned} \tag{10.10}
+> $$
+
+**证明.** 记内部无边流形为 $\mathring M\coloneqq M\setminus\partial M$。利用边界开领 $\partial M\times[0,1)$，紧集族 $K_\varepsilon\coloneqq M\setminus(\partial M\times[0,\varepsilon))$ 在 $\mathring M$ 中共尾；由形变收缩与切除定理，$(M,\partial M)\simeq(M, M\setminus K_\varepsilon)$，故存在相对基本类 $[M,\partial M]\in H_n(M,\partial M;R)\cong H_n(\mathring M,\mathring M\setminus K_\varepsilon;R)$ 且
+
+$$
+H^k_c(\mathring M;R)
+  = \varinjlim_{\varepsilon\to 0^+} H^k(\mathring M,\mathring M\setminus K_\varepsilon;R)
+  \cong H^k(M,\partial M;R).
+$$
+
+又 $\mathring M\hookrightarrow M$ 是同伦等价（沿领部向内推入），故 $H_{n-k}(\mathring M;R)\xrightarrow{\sim} H_{n-k}(M;R)$。将非紧 Poincaré 对偶（定理 10.14）应用于 $\mathring M$，立得式 (10.10) 的第一族同构。
+
+为证第二族同构，将帽积 $-\frown[M,\partial M]$ 与闭边界的 $-\frown[\partial M]$（由 $\partial_*[M,\partial M]=[\partial M]$ 兼容）作用于空间对 $(M,\partial M)$ 的上同调长正合列与同调长正合列之间，构成（至多差符号的）交换梯图：
+
+```mermaid
+flowchart LR
+    n0_0["H^k(M,\partial M)"]
+    n0_1["H^k(M)"]
+    n0_2["H^k(\partial M)"]
+    n0_3["H^k+1(M,\partial M)"]
+    n1_0["H_n-k(M)"]
+    n1_1["H_n-k(M,\partial M)"]
+    n1_2["H_n-k-1(\partial M)"]
+    n1_3["H_n-k-1(M)"]
+    n0_0 --> n0_1
+    n0_0 -->|"\sim"| n1_0
+    n0_1 --> n0_2
+    n0_1 --> n1_1
+    n0_2 --> n0_3
+    n0_2 -->|"\sim"| n1_2
+    n0_3 -->|"\sim"| n1_3
+    n1_0 --> n1_1
+    n1_1 --> n1_2
+    n1_2 --> n1_3
+```
+
+其中第一、四列为已证第一族同构，第三列为闭流形 $\partial M$ 的 Poincaré 对偶同构。由五引理立得中间竖箭头 $H^k(M;R)\xrightarrow{\sim} H_{n-k}(M,\partial M;R)$ 亦为同构。 $\blacksquare$
+
+作为重要应用，若闭定向流形 $M^{4k}$ 是紧定向带边流形 $N^{4k+1}$ 的边界（$M=\partial N$），则上述梯图与杯积自然性立即表明：包含诱导的像 $\operatorname{im}\bigl(i^*\colon H^{2k}(N;{\mathbb{R}})\to H^{2k}(M;{\mathbb{R}})\bigr)$ 是 $M$ 上非退化相交型的半维数自正交子空间，迫使符号差 $\sigma(M)=0$——这将在第 19 章作为符号差为定向配边不变量的核心拓扑依据。
+
+> [!IMPORTANT] 定理 10.18（Alexander 对偶定理与 Jordan–Brouwer 分离定理）
+> 1. **Alexander 对偶定理**：设 $K\subsetneq S^n$ 为非空紧致局部可缩子空间（例如紧致嵌入子流形或有限 CW 子复形）。则对一切 $k\in{\mathbb{Z}}$，存在同构
+>
+> $$
+> \tilde H_k(S^n \setminus K; {\mathbb{Z}}) \cong \tilde H^{n - k - 1}(K; {\mathbb{Z}}). \tag{10.11}
+> $$
+> 2. **Jordan–Brouwer 分离定理**：对任意 $n\ge 2$ 及任意拓扑嵌入 $h\colon S^{n-1}\hookrightarrow S^n$（或嵌入 ${\mathbb{R}}^n$ 中），补空间 $S^n\setminus h(S^{n-1})$ 恰好有**两个**连通分支，且 $h(S^{n-1})$ 是这两个分支的公共边界（在 ${\mathbb{R}}^n$ 中分为有界内部与无界外部；$n=2$ 即经典 **Jordan 曲线定理**）。
+
+**证明.** (1) 对开定向 $n$-流形 $S^n\setminus K$ 应用非紧 Poincaré 对偶（定理 10.14），得 $H_{n-j}(S^n\setminus K;{\mathbb{Z}})\xleftarrow{\sim} H^j_c(S^n\setminus K;{\mathbb{Z}})$。任何紧子集 $L\subseteq S^n\setminus K$ 的补集 $U\coloneqq S^n\setminus L$ 均为 $K$ 在 $S^n$ 中的开邻域。对空间对 $(S^n, U)$ 切除闭集 $K\subset U$，得同构 $H^j(S^n\setminus K, U\setminus K;{\mathbb{Z}})\xrightarrow{\sim} H^j(S^n, U;{\mathbb{Z}})$；对所有 $U\supset K$ 取直极限即得
+
+$$
+H_{n-j}(S^n\setminus K;{\mathbb{Z}}) \cong \varinjlim_{U\supset K} H^j(S^n, U;{\mathbb{Z}}).
+$$
+
+在 $(S^n, U)$（$U\subsetneq S^n$）的约化上同调长正合列 $\tilde H^{j-1}(S^n)\to\tilde H^{j-1}(U)\xrightarrow{\delta} H^j(S^n,U)\to\tilde H^j(S^n)$ 中：当 $1\le j\le n-1$ 时两端均零，故 $\tilde H^{j-1}(U)\xrightarrow{\sim} H^j(S^n,U)$；当 $j=n$ 时，取点 $x_0\in S^n\setminus U$，由 $H^n(S^n,S^n\setminus\{x_0\})\xrightarrow{\sim} H^n(S^n)\cong{\mathbb{Z}}$ 分解通过 $H^n(S^n,U)$ 知 $H^n(S^n,U)\twoheadrightarrow{\mathbb{Z}}$ 满射且核为 $\tilde H^{n-1}(U)$，其在对偶下与增广映射 $H_0(S^n\setminus K)\twoheadrightarrow{\mathbb{Z}}$ 相容，从而 $\tilde H_0(S^n\setminus K;{\mathbb{Z}})\cong\varinjlim_{U\supset K}\tilde H^{n-1}(U;{\mathbb{Z}})$；当 $j=0$ 时两边均为零。由于 $K$ 紧致局部可缩（存在趋近于 $K$ 的邻域系满足 $\varinjlim_{U\supset K}\tilde H^m(U;{\mathbb{Z}})\cong\tilde H^m(K;{\mathbb{Z}})$），置 $k=n-j$ 即证式 (10.11)。
+
+(2) 先对任意嵌入圆盘 $h\colon D^m\hookrightarrow S^n$ 应用式 (10.11)：因 $D^m$ 可缩，故 $\tilde H_i(S^n\setminus h(D^m);{\mathbb{Z}})\cong\tilde H^{n-i-1}(D^m;{\mathbb{Z}})=0$，特别地 $S^n\setminus h(D^m)$ 连通。现设 $K=h(S^{n-1})\subset S^n$，式 (10.11) 给出
+
+$$
+\tilde H_0(S^n\setminus K;{\mathbb{Z}}) \cong \tilde H^{n-1}(S^{n-1};{\mathbb{Z}}) \cong {\mathbb{Z}},
+$$
+
+故 $S^n\setminus K$ 恰有两个连通分支 $U_1, U_2$。最后证 $K = \partial U_1 = \partial U_2$：显然 $\partial U_i\subseteq K$；反之任取 $p\in K$ 及 $p$ 在 $S^n$ 中的开邻域 $V$，在 $S^{n-1}$ 中取含 $h^{-1}(p)$ 的小开盘 $D$ 使 $h(D)\subseteq V$。剩余部分 $K'\coloneqq h(S^{n-1}\setminus D)\cong D^{n-1}$ 满足 $S^n\setminus K'$ 连通，故可在 $S^n\setminus K'$ 中用道路连接 $U_1$ 与 $U_2$ 中的两点；该道路必在 $K\setminus K' = h(D)\subseteq V$ 内穿出 $U_1$ 与 $U_2$，从而 $V$ 同时与 $U_1, U_2$ 相交，即 $p\in\overline{U_1}\cap\overline{U_2}$。 $\blacksquare$
+
+同样由 Alexander 对偶立即可得：任意闭不可定向 $(n-1)$-流形（如 ${\mathbb{RP}}^2$ 或 Klein 瓶之于 ${\mathbb{R}}^3$）均不能拓扑嵌入 ${\mathbb{R}}^n$（否则其 $H^{n-1}(K;{\mathbb{Z}})$ 含 $2$-挠，迫使 $\tilde H_0(S^n\setminus K;{\mathbb{Z}})$ 含挠，与约化 $0$-维同调必为自由阿贝尔群矛盾）。
+
 作为 Poincaré 对偶向纤维丛的自然推广，考察流形（或仿紧空间）$M$ 上的实秩 $r$ 向量丛 $\pi:E\to M$，记零截面 $s_0:M\hookrightarrow E$，去零空间 $E_0=E\setminus s_0(M)$，纤维 $E_x=\pi^{-1}(x)\cong{\mathbb{R}}^r$。称 $E$ 为**$R$-定向向量丛**，若对每点 $x\in M$ 选取纤维相对上同调 $H^r(E_x,E_x\setminus\{0\};R)\cong R$ 的生成元 $u_x$，使得在任意局部平凡化 $\pi^{-1}(U)\cong U\times{\mathbb{R}}^r$ 下 $u_x$ 来自常数生成元 $1\times u_0\in H^r(U\times({\mathbb{R}}^r,{\mathbb{R}}^r\setminus\{0\});R)$（等价于转移函数落入 $\mathrm{GL}^+_r({\mathbb{R}})$ 当 $R={\mathbb{Z}}$；而对 $R={\mathbb{Z}}/2$ 任何向量丛皆可定向）。
 
-> [!IMPORTANT] 定理 10.14（Thom 同构定理与 Euler 类）
+> [!IMPORTANT] 定理 10.19（Thom 同构定理与 Euler 类）
 > 设 $\pi:E\to M$ 为实秩 $r$ 的 $R$-定向向量丛（$M$ 具有限平凡化开覆盖，如紧流形）。
 >
 > 1. 存在唯一的**Thom 类** $u_E\in H^r(E,E_0;R)$，其在每根纤维上的限制 $i_x^*(u_E)\in H^r(E_x,E_x\setminus\{0\};R)$ 恰为给定定向生成元 $u_x$（且对 $k<r$ 有 $H^k(E,E_0;R)=0$）。
@@ -503,7 +669,7 @@ $$
 Euler 类 $e(E)$ 是阻碍向量丛存在无零点截面的第一拓扑不变量，将在第 16 章中作为示性类体系的核心成员出现，并在该章的 Chern–Weil 理论中与流形曲率 Pfaffian 形式精确对接（Gauss–Bonnet–Chern 定理）。
 
 > [!NOTE] 拓扑对偶与微分分析对偶的跨章贯通
-> 在光滑定向 $n$-流形 $M$ 上，第 3 章建立的 de Rham 上同调与本章奇异上同调满足 de Rham 同构 $H^k_\mathrm{dR}(M)\cong H^k(M;{\mathbb{R}})$（证明要点：沿光滑奇异单形积分 $\omega\mapsto\bigl(\sigma\mapsto\int_\sigma\omega\bigr)$ 由 Stokes 定理给出上链映射；两边都满足 Mayer–Vietoris 序列，且在凸开集及其有限交上由 Poincaré 引理同为 ${\mathbb{R}}$（$k=0$）或 $0$（$k>0$），对好覆盖的开集个数归纳并取极限即得同构）。在此桥梁下，本章两大对偶定理展现出清晰的分析镜像：
+> 在光滑定向 $n$-流形 $M$ 上，第 3 章建立的 de Rham 上同调与本章奇异上同调满足 de Rham 同构 $H^k_\mathrm{dR}(M)\cong H^k(M;{\mathbb{R}})$（定理 10.11）。在此桥梁下，本章两大对偶定理展现出清晰的分析镜像：
 >
 > - **Poincaré 对偶**：拓扑端由帽积 $D_M(\alpha)=\alpha\frown[M]$ 给出 $H^k_c(M;{\mathbb{R}})\xrightarrow{\sim} H_{n-k}(M;{\mathbb{R}})$；分析端在紧支微分形式 $\Omega^{\bullet}_c(M)$ 上定义 Kronecker 积分配对 $\langle\omega,\eta\rangle_\kappa=\int_M\omega\wedge\eta$，经 Stokes 公式降为非退化配对 $H^k_\mathrm{dR}(M)\times H^{n-k}_{\mathrm{dR},c}(M)\to{\mathbb{R}}$，给出同构 $H^k_\mathrm{dR}(M)\xrightarrow{\sim}\bigl(H^{n-k}_{\mathrm{dR},c}(M)\bigr)^*$。
 > - **Thom 同构**：对光滑定向秩 $r$ 向量丛 $\pi:E\to M$，紧支 de Rham 形式的沿纤维积分 $\pi_*:\Omega^{\bullet}_{cv}(E)\to\Omega^{\bullet-r}(M)$ 恰为 Thom 同构 $\Phi(\omega)=\pi^*\omega\wedge u_E$ 的逆映射（其中 $u_E$ 由每根纤维上积分为 $1$ 的闭形式代表）；当 $M$ 为闭流形且 $E=TM$ 时，$\int_M e(TM)=\chi(M)$ 预告了流形曲率积分的拓扑刚性。
@@ -518,7 +684,7 @@ Euler 类 $e(E)$ 是阻碍向量丛存在无零点截面的第一拓扑不变量
 
 1. 构造 $3\times 3$ 周期网格三角化的闭环面 $T^2$（$V=9,E=27,F=18$）与 $6$ 顶点最小三角化的实射影平面 ${\mathbb{RP}}^2$（二十面体对径商，$V=6,E=15,F=10$），按全局顶点全序组装整系数边界矩阵 $\partial_1,\partial_2$ 并验证 $\partial_1\partial_2=0$。
 2. 分别用实数矩阵秩与 $\mathbb{F}_2$ 上 Gauss 消元计算 Betti 数 $(b_0,b_1,b_2)$，直接观测 ${\mathbb{RP}}^2$ 的 ${\mathbb{Z}}/2$ 挠跳变：$b_1({\mathbb{R}})=0$ 而 $b_1(\mathbb{F}_2)=1$，$b_2({\mathbb{R}})=0$ 而 $b_2(\mathbb{F}_2)=1$。
-3. 通过奇异值分解求取 $T^2$ 的整系数基本类 $2$-闭链 $[T^2]\in\operatorname{ker}\partial_2$，构造经纬穿越 $1$-上循环 $\alpha,\beta\in\operatorname{ker}\partial_2^T$，按定义 10.7 的 Alexander–Whitney 顶点序公式 $(\alpha\smile\beta)([v_0,v_1,v_2])=\alpha([v_0,v_1])\beta([v_1,v_2])$ 显式计算杯积求值，验证反对称性与非退化性。
+3. 通过奇异值分解求取 $T^2$ 的整系数基本类 $2$-闭链 $[T^2]\in\operatorname{ker}\partial_2$，构造经纬穿越 $1$-上循环 $\alpha,\beta\in\operatorname{ker}\partial_2^T$，按定义 10.8 的 Alexander–Whitney 顶点序公式 $(\alpha\smile\beta)([v_0,v_1,v_2])=\alpha([v_0,v_1])\beta([v_1,v_2])$ 显式计算杯积求值，验证反对称性与非退化性。
 
 ——
 
@@ -642,11 +808,11 @@ RP2: Betti(R)=(1, 0, 0), Betti(F2)=(1, 1, 1)
 
 ## 本章习题
 
-1. **10.1** **[基础]**  用胞腔同调与万有系数定理（定理 10.6）计算乘积流形 $S^2\times S^3$ 与闭不可定向曲面 $N_k$（$k\ge 1$）的全部整系数同调群 $H_i(-;{\mathbb{Z}})$ 与上同调群 $H^i(-;{\mathbb{Z}})$。
-2. **10.2** **[基础]**  应用 Lefschetz 不动点定理（定理 10.5）证明：(a) 任意连续映射 $f:{\mathbb{CP}}^{2m}\to{\mathbb{CP}}^{2m}$ 必有不动点，并构造一个无不动点的连续自映射 $g:{\mathbb{CP}}^{2m+1}\to{\mathbb{CP}}^{2m+1}$；(b) 偶数维球面 $S^{2m}$ 不存在处处非零的连续切向量场（毛球定理）。
-3. **10.3** **[进阶]**  利用上同调环结构（推论 10.13）证明：(a) ${\mathbb{CP}}^2$ 不存在定向反转的连续自同伦等价（即对任意连续映射 $f:{\mathbb{CP}}^2\to{\mathbb{CP}}^2$，在 $H^4({\mathbb{CP}}^2;{\mathbb{Z}})$ 上的诱导乘法因子必为非负完全平方数）；(b) 若 $m>n\ge 1$，则任意连续映射 $f:{\mathbb{RP}}^m\to{\mathbb{RP}}^n$ 在一切 $k\ge 1$ 维 ${\mathbb{Z}}/2$-上同调上均诱导零同态。
-4. **10.4** **[进阶]**  设 $M$ 为闭连通可定向流形。利用 Poincaré 对偶（定理 10.12）与 UCT 证明：(a) 若 $\dim M=4$ 且 $H_1(M;{\mathbb{Z}})\cong{\mathbb{Z}}^r\oplus T$（$T$ 为有限阿贝尔群），完全确定全部 $H_k(M;{\mathbb{Z}})$ 与 $H^k(M;{\mathbb{Z}})$（用 $r,T$ 及 $b_2(M)$ 表示）；(b) 若 $\dim M=4k+2$，证明杯积配对在 $H^{2k+1}(M;{\mathbb{Q}})$ 上反对称非退化，从而 $b_{2k+1}(M)$ 与 Euler 示性数 $\chi(M)$ 必均为偶数。
-5. **10.5** **[挑战]**  （Gysin 长正合列与复射影空间上同调环的独立推导）设 $\pi:E\to M$ 是实秩 $r$ 的 ${\mathbb{Z}}$-定向向量丛，Euler 类为 $e(E)\in H^r(M;{\mathbb{Z}})$，其单位球面丛 $S(E)\subset E_0$ 为 $E_0$ 的形变收缩核。结合空间对 $(E,E_0)$ 的长正合列与 Thom 同构（定理 10.14），推导 **Gysin 长正合列**
+1. **10.1** **[基础]**  用胞腔同调与万有系数定理（定理 10.7）计算乘积流形 $S^2\times S^3$ 与闭不可定向曲面 $N_k$（$k\ge 1$）的全部整系数同调群 $H_i(-;{\mathbb{Z}})$ 与上同调群 $H^i(-;{\mathbb{Z}})$。
+2. **10.2** **[基础]**  应用 Lefschetz 不动点定理（定理 10.6）证明：(a) 任意连续映射 $f:{\mathbb{CP}}^{2m}\to{\mathbb{CP}}^{2m}$ 必有不动点，并构造一个无不动点的连续自映射 $g:{\mathbb{CP}}^{2m+1}\to{\mathbb{CP}}^{2m+1}$；(b) 偶数维球面 $S^{2m}$ 不存在处处非零的连续切向量场（毛球定理）。
+3. **10.3** **[进阶]**  利用上同调环结构（推论 10.15）证明：(a) ${\mathbb{CP}}^2$ 不存在定向反转的连续自同伦等价（即对任意连续映射 $f:{\mathbb{CP}}^2\to{\mathbb{CP}}^2$，在 $H^4({\mathbb{CP}}^2;{\mathbb{Z}})$ 上的诱导乘法因子必为非负完全平方数）；(b) 若 $m>n\ge 1$，则任意连续映射 $f:{\mathbb{RP}}^m\to{\mathbb{RP}}^n$ 在一切 $k\ge 1$ 维 ${\mathbb{Z}}/2$-上同调上均诱导零同态。
+4. **10.4** **[进阶]**  设 $M$ 为闭连通可定向流形。利用 Poincaré 对偶（定理 10.14）与 UCT 证明：(a) 若 $\dim M=4$ 且 $H_1(M;{\mathbb{Z}})\cong{\mathbb{Z}}^r\oplus T$（$T$ 为有限阿贝尔群），完全确定全部 $H_k(M;{\mathbb{Z}})$ 与 $H^k(M;{\mathbb{Z}})$（用 $r,T$ 及 $b_2(M)$ 表示）；(b) 若 $\dim M=4k+2$，证明杯积配对在 $H^{2k+1}(M;{\mathbb{Q}})$ 上反对称非退化，从而 $b_{2k+1}(M)$ 与 Euler 示性数 $\chi(M)$ 必均为偶数。
+5. **10.5** **[挑战]**  （Gysin 长正合列与复射影空间上同调环的独立推导）设 $\pi:E\to M$ 是实秩 $r$ 的 ${\mathbb{Z}}$-定向向量丛，Euler 类为 $e(E)\in H^r(M;{\mathbb{Z}})$，其单位球面丛 $S(E)\subset E_0$ 为 $E_0$ 的形变收缩核。结合空间对 $(E,E_0)$ 的长正合列与 Thom 同构（定理 10.19），推导 **Gysin 长正合列**
   
 $$
 \cdots\to H^{k-r}(M)\xrightarrow{\;\smile e(E)\;} H^k(M)\xrightarrow{\;\pi^*\;} H^k(S(E))\to H^{k-r+1}(M)\to\cdots,

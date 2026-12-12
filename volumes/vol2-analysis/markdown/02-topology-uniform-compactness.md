@@ -40,11 +40,106 @@ $$
 
   常函数 $\mathbf{1} \in X$ 属于闭包 $\overline{A}$：事实上，$\mathbf{1}$ 的任意基本邻域仅约束有限点集 $F \subset [0, 1]$ 上的取值，而指示函数 $\mathbf{1}_F \in A$ 恰落入该邻域中（按有限子集包含排序的网 $(\mathbf{1}_F)_{F \subset\subset [0,1]}$ 逐点收敛于 $\mathbf{1}$）。然而**没有任何序列 $(f_n)_{n\ge 1} \subseteq A$ 能逐点收敛于 $\mathbf{1}$**。因为 $S = \bigcup_{n=1}^\infty \{t \mid f_n(t) = 1\}$ 是可数个有限集之并，必为可数集；由于 $[0, 1]$ 不可数，任取 $t_0 \in [0, 1] \setminus S$，即有 $f_n(t_0) = 0 \not\to 1$。
 
-### 2.1.2 一致空间与一致完备性
+### 2.1.2 连通性、道路连通性与商拓扑
+
+与初拓扑对偶地，给定满射 $q : X \to Y$（典型情形为模去等价关系 $\sim$ 的自然投射 $q : X \to X/\!\sim$），使 $q$ 连续的**最细**拓扑称为**商拓扑**（quotient topology），其中 $V \subseteq Y$ 开当且仅当 $q^{-1}(V)$ 在 $X$ 中开。同时，刻画空间“不可拆分性”与“弧线可达性”的两个基本拓扑不变量如下：
+
+> [!NOTE] 定义 2.4（连通性、道路连通性与商空间）
+> 设 $X$ 为拓扑空间。
+>
+> 1. **连通性**（connectedness）：称 $X$ 是**连通的**，若不存在非空不相交开集 $U, V \subseteq X$ 满足 $X = U \cup V$（等价地，既开又闭的子集只有 $\emptyset$ 与 $X$，或任意连续映射 $f : X \to \{0, 1\}$ 必为常值）。$X$ 的极大连通子集称为**连通分支**（connected components），它们构成 $X$ 的闭分划。
+> 2. **道路连通性**（path-connectedness）：称 $X$ 是**道路连通的**，若对任意 $x, y \in X$ 存在连续道路 $\gamma : [0, 1] \to X$ 使 $\gamma(0) = x$ 且 $\gamma(1) = y$。
+> 3. **商拓扑泛性质**：设 $q : X \to Y$ 为商映射（满射且 $V$ 开 $\iff q^{-1}(V)$ 开）。对任意拓扑空间 $Z$，映射 $g : Y \to Z$ 连续，当且仅当复合 $g \circ q : X \to Z$ 连续。
+
+> [!IMPORTANT] 命题 2.5（连通性与商空间的基本性质）
+> 1. **连续像与闭包**：若 $f : X \to Y$ 连续且 $X$ 连通（或道路连通），则 $f(X)$ 连通（或道路连通）；若 $A \subseteq X$ 连通且 $A \subseteq B \subseteq \overline{A}$，则 $B$ 亦连通。
+> 2. **道路连通蕴含连通，但逆不成立**：任意道路连通空间必连通；但在 $\mathbb{R}^2$ 中，拓扑学家正弦曲线闭包 $S \coloneqq \{(x, \sin(1/x)) \mid x \in (0, 1]\} \cup (\{0\} \times [-1, 1])$ 连通（因是连通曲线之闭包）却非道路连通。
+> 3. **常见商构造**：环面 $\mathbb{T}^n = \mathbb{R}^n / \mathbb{Z}^n$、实射影空间 $\mathbb{R} P^n = S^n / \{x \sim -x\}$ 及球面 $S^n \cong \overline{\mathbb{B}}^n / \partial\overline{\mathbb{B}}^n$ 皆为商空间。须留意商映射一般**不保持 Hausdorff 性**（如将 $\mathbb{R}$ 模去子集 $(0, 1)$ 的等价关系，或在两条实直线粘合除原点外的点所得“双原点直线”）；当 $X$ 紧 Hausdorff 且等价关系在 $X \times X$ 中闭时，$X/\!\sim$ 必为紧 Hausdorff 空间。
+
+**证明.** (1) 若 $f(X) = (U \cap f(X)) \sqcup (V \cap f(X))$ 为非空不交开分划，则 $f^{-1}(U), f^{-1}(V)$ 给出 $X$ 的非平凡开分划，矛盾。若 $A \subseteq B \subseteq \overline{A}$ 且 $g : B \to \{0, 1\}$ 连续，因 $A$ 连通故 $g|_A \equiv c$ 恒常，由 $A$ 在 $B$ 中稠密与 $\{0, 1\}$ 离散得 $g \equiv c$。
+  (2) 若 $X$ 道路连通且 $g : X \to \{0, 1\}$ 连续，对任意 $x, y \in X$ 取连续道路 $\gamma : [0, 1] \to X$ 连接 $x, y$，由 $[0, 1]$ 连通（第 1 章定理 1.8）知 $g \circ \gamma$ 恒常，故 $g(x) = g(y)$。对拓扑学家正弦曲线 $S$，若存在连续道路 $\gamma(t) = (x(t), y(t))$ 从 $(0, 0)$ 连至 $(1, \sin 1)$，记 $t_0 \coloneqq \sup\{t \in [0, 1] \mid x(t) = 0\} < 1$，则对任意 $\delta > 0$，$x([t_0, t_0+\delta])$ 包含某区间 $(0, \eta)$，迫使 $y(t) = \sin(1/x(t))$ 在 $t_0^+$ 附近在 $[-1, 1]$ 间无限振荡，违背 $\gamma$ 在 $t_0$ 处的连续性。
+  (3) 紧 Hausdorff 空间上的闭等价关系导出紧闭映射，从而分离商点并保持 Hausdorff 性（详见卷四·第 9 章覆叠与商空间构造）。 $\blacksquare$
+
+### 2.1.3 分离公理、Urysohn 引理与 Tietze 延拓定理
+
+要确保空间拥有足够丰富的连续实值函数（如第 4 章 Lusin 延拓与局部紧空间单位分解），需要通过分离公理衡量开集区分点与闭集的能力。
+
+> [!NOTE] 定义 2.6（分离公理层次（$T_0$–$T_4$））
+> 设 $X$ 为拓扑空间。
+>
+> 1. **$T_0$**（Kolmogorov）：对任意 $x \neq y$，存在开集含其一而不含另一；**$T_1$**（Fréchet）：对任意 $x \neq y$，存在含 $x$ 不含 $y$ 的开集（等价于一切单点集 $\{x\}$ 皆闭）。
+> 2. **$T_2$**（Hausdorff）：任意两点 $x \neq y$ 均有不相交开邻域 $U \ni x,\, V \ni y$。
+> 3. **正则与 $T_3$**：称 $X$ 为**正则空间**（regular），若任意闭集 $F \subseteq X$ 与点 $x \notin F$ 均有不相交开邻域 $U \ni x,\, V \supseteq F$（等价于每点 $x$ 的开邻域 $W$ 内均含闭邻域：$x \in U \subseteq \overline{U} \subseteq W$）。正则且 $T_1$ 称为 **$T_3$ 空间**。
+> 4. **完全正则与 $T_{3\frac{1}{2}}$（Tychonoff）**：称 $X$ 为**完全正则空间**，若对任意闭集 $F$ 与 $x \notin F$ 存在连续函数 $f : X \to [0, 1]$ 使 $f(x) = 0$ 且 $f|_F \equiv 1$。完全正则且 $T_1$ 称为 **Tychonoff 空间**（$T_{3\frac{1}{2}}$）。
+> 5. **正规与 $T_4$**：称 $X$ 为**正规空间**（normal），若任意两个不相交闭集 $A, B \subseteq X$ 均有不相交开邻域 $U \supseteq A,\, V \supseteq B$（等价于每对闭集 $A$ 与开集 $W \supseteq A$ 间均存在开集 $U$ 使 $A \subseteq U \subseteq \overline{U} \subseteq W$）。正规且 $T_1$ 称为 **$T_4$ 空间**。
+
+在拓扑空间谱系中有严格蕴含链：
+
+$$
+\text{度量空间} \Rightarrow T_4 \Rightarrow T_{3\frac{1}{2}} \Rightarrow T_3 \Rightarrow T_2 \Rightarrow T_1 \Rightarrow T_0,
+$$
+
+其中紧 Hausdorff 空间自动为 $T_4$（对点与闭集先用 $T_2$ 与紧有限覆盖得正则，再对两闭集重复有限覆盖得正规），而一般度量空间 $(X, d)$ 对不交闭集 $A, B$ 直接构造连续函数 $f(x) = \frac{\operatorname{dist}(x, A)}{\operatorname{dist}(x, A) + \operatorname{dist}(x, B)}$ 即可分离。在无度量的抽象正规空间中，从纯开集分离构造连续函数是点集拓扑的核心定理——Urysohn 引理（它直接证明了 $T_4 \Rightarrow T_{3\frac{1}{2}}$）：
+
+> [!IMPORTANT] 定理 2.7（Urysohn 引理）
+> 设 $X$ 为正规空间（特别是任意 $T_4$ 空间），$A, B \subseteq X$ 为两个不相交闭集。则存在连续函数 $f : X \to [0, 1]$，使得 $f|_A \equiv 0$ 且 $f|_B \equiv 1$。
+
+**证明.** 利用 $[0, 1]$ 中全体二进有理数 $D \coloneqq \{k / 2^n \mid n \ge 0,\; 0 \le k \le 2^n\}$ 构造一族嵌套开集 $\{U_r\}_{r \in D}$，满足当 $r < s$ 时总有 $\overline{U_r} \subseteq U_s$：
+
+  **第一步（二进归纳构造）**。先令 $U_1 \coloneqq X \setminus B$，它是包含闭集 $A$ 的开集。由正规性，存在开集 $U_0$ 满足 $A \subseteq U_0 \subseteq \overline{U_0} \subseteq U_1$。假设对所有形如 $k/2^{n-1}$（$0 \le k \le 2^{n-1}$）的二进有理数已构造好满足嵌套条件 $\overline{U_r} \subseteq U_s$（$r < s$）的开集族。对每个奇数分子 $2j + 1$（$0 \le j < 2^{n-1}$），因闭集 $\overline{U_{j/2^{n-1}}}$ 含于开集 $U_{(j+1)/2^{n-1}}$，由正规性选取开集 $U_{(2j+1)/2^n}$ 使
+  
+$$
+\begin{aligned}
+\overline{U_{j/2^{n-1}}}
+    &\subseteq U_{(2j+1)/2^n} \\
+    &\subseteq \overline{U_{(2j+1)/2^n}}
+    \subseteq U_{(j+1)/2^{n-1}}.
+\end{aligned}
+$$
+
+  由此递推即得全族 $\{U_r\}_{r \in D}$，对任意 $r < s$（$r, s \in D$）皆有 $\overline{U_r} \subseteq U_s$。
+
+  **第二步（下确界定义与边界取值）**。对每个 $x \in X$ 定义
+  
+$$
+f(x) \coloneqq \inf\{r \in D \mid x \in U_r\} \qquad (\text{约定 } \inf\emptyset \coloneqq 1).
+$$
+
+  显然 $0 \le f(x) \le 1$。若 $x \in A \subseteq U_0$，则 $f(x) = 0$；若 $x \in B = X \setminus U_1$，由单调性对一切 $r \in D$ 均有 $x \notin U_r$，故 $f(x) = 1$。
+
+  **第三步（检验连续性）**。只需检验 $\mathbb{R}$ 的子基开区间 $(-\infty, b)$ 与 $(a, +\infty)$ 的原像皆开：
+  
+- 对 $b \in (0, 1]$，由下确界定义知 $f(x) < b \iff \exists r \in D$ 使 $r < b$ 且 $x \in U_r$，故 $f^{-1}((-\infty, b)) = \bigcup_{r \in D,\, r < b} U_r$ 为开集（$b \le 0$ 时为空集，$b > 1$ 时为全空间 $X$）。
+- 对 $a \in [0, 1)$，断言 $f(x) > a \iff \exists r \in D$ 使 $r > a$ 且 $x \notin \overline{U_r}$。事实上，若 $r > a$ 且 $x \notin \overline{U_r}$，则对一切 $s \le r$ 有 $x \notin U_s$，故 $f(x) \ge r > a$；反之若 $f(x) > a$，由 $D$ 在 $[0, 1]$ 中稠密，可选两个二进有理数 $a < r < s < \min(f(x), 1)$（若 $f(x) = 1$ 则取 $a < r < s < 1$），因 $s < f(x)$ 故 $x \notin U_s$，结合 $\overline{U_r} \subseteq U_s$ 立得 $x \notin \overline{U_r}$。从而 $f^{-1}((a, +\infty)) = \bigcup_{r \in D,\, r > a} (X \setminus \overline{U_r})$ 亦为开集（$a < 0$ 时为 $X$，$a \ge 1$ 时为空集）。
+
+  因此 $f : X \to [0, 1]$ 连续。 $\blacksquare$
+
+反复叠加 Urysohn 函数并利用几何级数的一致收敛性，即可把闭子集上的任意连续函数无损延拓至整个正规空间：
+
+> [!IMPORTANT] 定理 2.8（Tietze 延拓定理）
+> 设 $X$ 为正规空间（特别是任意 $T_4$ 空间），$A \subseteq X$ 为闭子集。
+>
+> 1. 若 $f : A \to [-M, M]$（$M > 0$）连续，则存在连续延拓 $F : X \to [-M, M]$ 使 $F|_A = f$。
+> 2. 若 $f : A \to \mathbb{R}$ 连续（未必有界），亦存在连续延拓 $F : X \to \mathbb{R}$ 使 $F|_A = f$。
+
+**证明.** **(1)** 经标度缩放不妨设 $M = 1$。令 $f_0 \coloneqq f$，下面归纳构造连续函数列 $g_n \in C(X)$ 与残差列 $f_n \in C(A)$（$n \ge 1$），满足 $\|g_n\|_{C(X)} \le c_n \coloneqq \frac{1}{3}(\frac{2}{3})^{n-1}$ 及 $\|f_n\|_{C(A)} \le (\frac{2}{3})^n$。设已构造至 $f_{n-1}$ 且 $|f_{n-1}| \le 3 c_n = (\frac{2}{3})^{n-1}$。在闭集 $A$ 中取两个不相交闭子集（从而亦为 $X$ 的闭集）：
+  
+$$
+E_n^- \coloneqq \{x \in A \mid f_{n-1}(x) \le -c_n\}, \qquad
+    E_n^+ \coloneqq \{x \in A \mid f_{n-1}(x) \ge c_n\}.
+$$
+
+  由 Urysohn 引理（定理 2.7）并作线性仿射变换 $[0, 1] \to [-c_n, c_n]$，存在 $g_n \in C(X, [-c_n, c_n])$ 使 $g_n|_{E_n^-} = -c_n$ 且 $g_n|_{E_n^+} = c_n$（若 $E_n^-$ 或 $E_n^+$ 为空则取常值即可）。令 $f_n \coloneqq f_{n-1} - g_n|_A$：在 $E_n^+$ 上 $0 \le f_n \le 2c_n$，在 $E_n^-$ 上 $-2c_n \le f_n \le 0$，而在 $A \setminus (E_n^- \cup E_n^+)$ 上 $|f_{n-1}| < c_n$ 且 $|g_n| \le c_n$，故同样有 $|f_n| \le 2c_n = (\frac{2}{3})^n$。
+
+  级数 $F(x) \coloneqq \sum_{n=1}^\infty g_n(x)$ 受几何级数 $\sum_{n=1}^\infty \frac{1}{3}(\frac{2}{3})^{n-1} = 1$ 控制，从而在 $X$ 上一致收敛于连续函数 $F \in C(X, [-1, 1])$。同时在 $A$ 上，$|f(x) - \sum_{k=1}^n g_k(x)| = |f_n(x)| \le (\frac{2}{3})^n \to 0$，故 $F|_A = f$。
+
+  **(2)** 选同胚 $\phi : \mathbb{R} \xrightarrow{\sim} (-1, 1)$（如 $\phi(t) = t/(1 + |t|)$），按 (1) 将 $\phi \circ f : A \to (-1, 1)$ 延拓为 $G \in C(X, [-1, 1])$。令闭集 $Z \coloneqq G^{-1}(\{-1, 1\})$；因 $G(A) \subseteq (-1, 1)$，有 $Z \cap A = \emptyset$。再由 Urysohn 引理取 $h \in C(X, [0, 1])$ 使 $h|_A \equiv 1$ 且 $h|_Z \equiv 0$。则 $\widetilde{G} \coloneqq h G$ 取值严格落在 $(-1, 1)$ 内且 $\widetilde{G}|_A = \phi \circ f$，从而 $F \coloneqq \phi^{-1} \circ \widetilde{G} \in C(X, \mathbb{R})$ 为所求延拓。 $\blacksquare$
+
+### 2.1.4 一致空间与一致完备性
 
 度量空间让我们能说“$x$ 与 $y$ 的距离小于 $\varepsilon$”且这个 $\varepsilon$ 在全空间通用；纯拓扑空间剥离了不同点邻域大小的横向比较。André Weil 的**一致空间**保留了“全空间统一邻近尺度”而无需假定可数度量基。
 
-> [!NOTE] 定义 2.4（一致空间（Uniform Space））
+> [!NOTE] 定义 2.9（一致空间（Uniform Space））
 > 集合 $X$ 上的一个**一致结构**（uniformity）是 $X \times X$ 上的滤子 $\mathcal{U}$（其元素称为**近邻 / entourages**），满足：
 >
 > 1. **自反性**：每个 $U \in \mathcal{U}$ 包含对角线 $\Delta_X = \{(x, x) \mid x \in X\}$；
@@ -59,7 +154,7 @@ $$
 
 紧致性是分析学中最核心的拓扑性质之一：它将无限对象化归为有限控制。
 
-> [!IMPORTANT] 引理 2.5（超滤子判准与扩展引理）
+> [!IMPORTANT] 引理 2.10（超滤子判准与扩展引理）
 > 设 $\mathcal{U}$ 为集合 $X$ 上的滤子。
 >
 > 1. $\mathcal{U}$ 是超滤子，当且仅当对任意子集 $A \subseteq X$，恰有 $A \in \mathcal{U}$ 或 $X \setminus A \in \mathcal{U}$。
@@ -70,7 +165,7 @@ $$
   (2) 包含 $\mathcal{F}$ 的全部滤子在 $\subseteq$ 下非空，且任何滤子链之并仍不含 $\emptyset$ 并对有限交和超集封闭，由 Zorn 引理即得极大元。
   (3) 易见 $f_*(\mathcal{U})$ 为滤子；且对任意 $B \subseteq Y$，$f^{-1}(Y \setminus B) = X \setminus f^{-1}(B)$，由 (1) 知 $f^{-1}(B)$ 与其补恰有一者属 $\mathcal{U}$，故 $B$ 与 $Y \setminus B$ 恰有一者属 $f_*(\mathcal{U})$。 $\blacksquare$
 
-> [!IMPORTANT] 命题 2.6（紧致性的四大等价刻画）
+> [!IMPORTANT] 命题 2.11（紧致性的四大等价刻画）
 > 对任意拓扑空间 $X$，以下四条等价：
 >
 > 1. **有限子覆盖**：$X$ 的任意开覆盖皆有有限子覆盖；
@@ -78,19 +173,60 @@ $$
 > 3. **超滤子收敛**：$X$ 上*每一个*超滤子都至少收敛于 $X$ 中某一点；
 > 4. **子网收敛**：$X$ 中每个网都存在收敛子网。
 
-**证明.** (i) $\Leftrightarrow$ (ii) 取补集立得。(ii) $\Rightarrow$ (iii)：设 $\mathcal{U}$ 为超滤子，则闭集族 $\{\overline{A} \mid A \in \mathcal{U}\}$ 对有限交满足 $\overline{A_1} \cap \cdots \cap \overline{A_m} \supseteq A_1 \cap \cdots \cap A_m \neq \emptyset$，由 (ii) 存在 $x \in \bigcap_{A \in \mathcal{U}} \overline{A}$。对任意 $x$ 的开邻域 $V$，若 $V \notin \mathcal{U}$，由引理 2.5(1) 知 $X \setminus V \in \mathcal{U}$，故 $x \in \overline{X \setminus V} = X \setminus V$，矛盾。因此 $\mathcal{N}(x) \subseteq \mathcal{U}$，即 $\mathcal{U} \to x$。
-  (iii) $\Rightarrow$ (ii)：设闭集族 $\{K_i\}$ 具 FIP，则其有限交生成滤子 $\mathcal{F}$，由引理 2.5(2) 扩为超滤子 $\mathcal{U} \supseteq \mathcal{F}$。由 (iii) 有 $\mathcal{U} \to x$；对每个 $K_i \in \mathcal{U}$ 及任意邻域 $V \in \mathcal{N}(x) \subseteq \mathcal{U}$，有 $V \cap K_i \neq \emptyset$，故 $x \in \overline{K_i} = K_i$，即 $x \in \bigcap_i K_i$。(iii) $\Leftrightarrow$ (iv) 由网与滤子对偶转化直接得到。 $\blacksquare$
+**证明.** (i) $\Leftrightarrow$ (ii) 取补集立得。(ii) $\Rightarrow$ (iii)：设 $\mathcal{U}$ 为超滤子，则闭集族 $\{\overline{A} \mid A \in \mathcal{U}\}$ 对有限交满足 $\overline{A_1} \cap \cdots \cap \overline{A_m} \supseteq A_1 \cap \cdots \cap A_m \neq \emptyset$，由 (ii) 存在 $x \in \bigcap_{A \in \mathcal{U}} \overline{A}$。对任意 $x$ 的开邻域 $V$，若 $V \notin \mathcal{U}$，由引理 2.10(1) 知 $X \setminus V \in \mathcal{U}$，故 $x \in \overline{X \setminus V} = X \setminus V$，矛盾。因此 $\mathcal{N}(x) \subseteq \mathcal{U}$，即 $\mathcal{U} \to x$。
+  (iii) $\Rightarrow$ (ii)：设闭集族 $\{K_i\}$ 具 FIP，则其有限交生成滤子 $\mathcal{F}$，由引理 2.10(2) 扩为超滤子 $\mathcal{U} \supseteq \mathcal{F}$。由 (iii) 有 $\mathcal{U} \to x$；对每个 $K_i \in \mathcal{U}$ 及任意邻域 $V \in \mathcal{N}(x) \subseteq \mathcal{U}$，有 $V \cap K_i \neq \emptyset$，故 $x \in \overline{K_i} = K_i$，即 $x \in \bigcap_i K_i$。(iii) $\Leftrightarrow$ (iv) 由网与滤子对偶转化直接得到。 $\blacksquare$
 
 借助超滤子刻画，Tychonoff 定理的证明极为简短（这也呼应卷一·第 7–8 章的结论：紧 Hausdorff 空间范畴 $\mathbf{cHaus}$ 等价于超滤子单子 $\beta$ 的 Eilenberg–Moore 代数范畴 $\mathbf{Set}^\beta$，其中 $\beta$-代数结构映射 $\alpha : \beta X \to X$ 将每个超滤子映到其唯一极限点）。
 
-> [!IMPORTANT] 定理 2.7（Tychonoff 乘积紧致性定理）
+> [!IMPORTANT] 定理 2.12（Tychonoff 乘积紧致性定理）
 > 任意一族紧致拓扑空间 $\{X_i\}_{i \in I}$ 的笛卡尔乘积 $X = \prod_{i \in I} X_i$ 在乘积拓扑下必为紧致空间。
 
-**证明.** 任取 $X$ 上的超滤子 $\mathcal{U}$。对每个指标 $i \in I$，设 $\pi_i : X \to X_i$ 为坐标投影。由引理 2.5(3)，推出族 $(\pi_i)_*(\mathcal{U})$ 是 $X_i$ 上的超滤子。因为 $X_i$ 紧致，由命题 2.6(iii) 存在极限点 $x_i \in X_i$ 使 $(\pi_i)_*(\mathcal{U}) \to x_i$（对任意 $I$ 同步选取 $x_i$ 用到选择公理）。令 $x = (x_i)_{i\in I} \in X$。对 $x$ 的任意乘积基本开邻域 $W = \bigcap_{k=1}^m \pi_{i_k}^{-1}(U_{i_k})$（其中 $U_{i_k} \in \mathcal{N}(x_{i_k})$），因 $(\pi_{i_k})_*(\mathcal{U}) \to x_{i_k}$ 故 $\pi_{i_k}^{-1}(U_{i_k}) \in \mathcal{U}$；滤子对有限交封闭，立得 $W \in \mathcal{U}$。因此 $\mathcal{U} \to x$。再由命题 2.6(iii) 知 $X$ 紧致。 $\blacksquare$
+**证明.** 任取 $X$ 上的超滤子 $\mathcal{U}$。对每个指标 $i \in I$，设 $\pi_i : X \to X_i$ 为坐标投影。由引理 2.10(3)，推出族 $(\pi_i)_*(\mathcal{U})$ 是 $X_i$ 上的超滤子。因为 $X_i$ 紧致，由命题 2.11(iii) 存在极限点 $x_i \in X_i$ 使 $(\pi_i)_*(\mathcal{U}) \to x_i$（对任意 $I$ 同步选取 $x_i$ 用到选择公理）。令 $x = (x_i)_{i\in I} \in X$。对 $x$ 的任意乘积基本开邻域 $W = \bigcap_{k=1}^m \pi_{i_k}^{-1}(U_{i_k})$（其中 $U_{i_k} \in \mathcal{N}(x_{i_k})$），因 $(\pi_{i_k})_*(\mathcal{U}) \to x_{i_k}$ 故 $\pi_{i_k}^{-1}(U_{i_k}) \in \mathcal{U}$；滤子对有限交封闭，立得 $W \in \mathcal{U}$。因此 $\mathcal{U} \to x$。再由命题 2.11(iii) 知 $X$ 紧致。 $\blacksquare$
 
-### 2.2.1 局部紧空间的紧化：从一点紧化到 Stone–Čech 紧化
+### 2.2.1 紧致性变体与 Urysohn 度量化定理
 
-> [!NOTE] 定义 2.8（紧化、Alexandroff 一点紧化与 Stone–Čech 紧化）
+在一般拓扑空间中，以序列、可数覆盖和开覆盖表述的几种紧致性概念不再等价，厘清其边界有助于避免在无穷维弱拓扑中误用序列论证。
+
+> [!NOTE] 定义 2.13（序列紧致、可数紧致与 Lindelöf 空间）
+> 设 $X$ 为拓扑空间。
+>
+> 1. 称 $X$ 为**序列紧致**（sequentially compact），若 $X$ 中每个序列都有收敛子列。
+> 2. 称 $X$ 为**可数紧致**（countably compact），若 $X$ 的任意*可数*开覆盖皆有有限子覆盖（等价于每个序列都有聚点）。
+> 3. 称 $X$ 为 **Lindelöf 空间**（Lindelöf space），若 $X$ 的任意开覆盖皆有*可数*子覆盖。
+
+> [!IMPORTANT] 命题 2.14（紧致性变体间的关系与度量等价性）
+> 1. 对一般拓扑空间，恒有**紧致 $\iff$ 可数紧致且 Lindelöf**，以及**序列紧致 $\implies$ 可数紧致**；此外，任何第二可数空间（拥有可数拓扑基）必为 Lindelöf 空间。
+> 2. 在**度量空间** $(X, d)$ 中，**紧致 $\iff$ 序列紧致 $\iff$ 可数紧致 $\iff$ 完备且完全有界**。
+> 3. **非度量分离反例**：由 Tychonoff 定理，不可数立方体 $[0, 1]^{[0, 1]}$ 紧致却**非序列紧致**（取 $f_n(x)$ 为实数 $x \in [0, 1]$ 二进制展开的第 $n$ 位，对任意递增子列 $n_k$ 均可构造 $x^*$ 使 $f_{n_k}(x^*) = k \bmod 2$ 振荡不收敛）；反过来，带序拓扑的首个不可数序数空间 $[0, \omega_1)$ 序列紧致且可数紧致，却**非紧致**（亦非 Lindelöf）。
+
+**证明.** (1) 若 $X$ 既 Lindelöf 又可数紧致，任一开覆盖先抽可数子覆盖，再抽有限子覆盖，故紧致；反之显然。若 $X$ 序列紧致，任一序列的收敛子列极限即为原序列聚点，故可数紧致。若 $\mathcal{B}$ 为可数基且 $\mathcal{U}$ 为开覆盖，对每个包含于某 $U \in \mathcal{U}$ 的基元 $B \in \mathcal{B}$ 各选一个 $U_B \in \mathcal{U}$，即得可数子覆盖。
+  (2) 若度量空间可数紧致，则必完全有界（否则存在 $\varepsilon > 0$ 与满足 $d(x_m, x_n) \ge \varepsilon$ 的无穷列，无聚点）从而可分且第二可数，故 Lindelöf，由 (1) 立得紧致；紧致蕴含完备且完全有界，而对完全有界空间中的序列用二进网格抽子列结合完备性立得序列紧致。 $\blacksquare$
+
+何时一个抽象拓扑空间可由某个度量诱导？将第二可数性、正则性与 Urysohn 引理结合，即得经典的 Urysohn 度量化定理：
+
+> [!IMPORTANT] 定理 2.15（Urysohn 度量化定理）
+> 每个第二可数且正则 Hausdorff（$T_3$）的拓扑空间 $X$ 必为正规空间（$T_4$），且**可度量化**（拓扑嵌入为 Hilbert 立方体 $[0, 1]^\mathbb{N}$ 的子空间）。
+
+**证明.** **第一步（证 $X$ 正规）**。因 $X$ 第二可数，其任意子空间仍第二可数从而是 Lindelöf 空间（命题 2.14(1)）。设 $A, B \subseteq X$ 为不相交闭集。由正则性，对每个 $x \in A$ 取开邻域 $U_x$ 使 $\overline{U_x} \cap B = \emptyset$，由 $A$ 的 Lindelöf 性抽可数覆盖 $A \subseteq \bigcup_{n=1}^\infty U_n$；同理对 $B$ 抽可数开覆盖 $B \subseteq \bigcup_{n=1}^\infty V_n$ 使 $\overline{V_n} \cap A = \emptyset$。构造削减开集
+  
+$$
+U'_n \coloneqq U_n \setminus \bigcup_{k=1}^{n} \overline{V_k}, \qquad
+    V'_n \coloneqq V_n \setminus \bigcup_{k=1}^{n} \overline{U_k}.
+$$
+
+  令 $U \coloneqq \bigcup_{n=1}^\infty U'_n$ 与 $V \coloneqq \bigcup_{n=1}^\infty V'_n$。显然 $U, V$ 皆开且 $A \subseteq U,\, B \subseteq V$；对任意 $n, m \ge 1$，若 $n \le m$ 则 $V'_m$ 与 $\overline{U_n}$ 不交，若 $m \le n$ 则 $U'_n$ 与 $\overline{V_m}$ 不交，故 $U \cap V = \emptyset$。因此 $X$ 正规。
+
+  **第二步（嵌入 Hilbert 立方体 $[0, 1]^\mathbb{N}$）**。取 $X$ 的可数基 $\mathcal{B}$，枚举全部满足 $\overline{B_1} \subseteq B_2$ 的有序基元对 $\{(U_n, V_n)\}_{n=1}^\infty \subseteq \mathcal{B} \times \mathcal{B}$。对每个 $n \ge 1$，闭集 $\overline{U_n}$ 与 $X \setminus V_n$ 不交，由 Urysohn 引理（定理 2.7）存在连续函数 $f_n : X \to [0, 1]$ 使 $f_n|_{\overline{U_n}} \equiv 0$ 且 $f_n|_{X \setminus V_n} \equiv 1$。在乘积空间 $[0, 1]^\mathbb{N}$ 上赋予诱导乘积拓扑的度量
+  
+$$
+\rho\bigl((a_n), (b_n)\bigr) \coloneqq \sum_{n=1}^{\infty} 2^{-n}\,|a_n - b_n|,
+$$
+
+  并定义映射 $\Phi : X \to [0, 1]^\mathbb{N}$ 为 $\Phi(x) \coloneqq (f_n(x))_{n=1}^\infty$。因每个分量 $f_n$ 连续，$\Phi$ 连续。对任意开集 $W \subseteq X$ 与 $x \in W$，由正则性与基定义存在 $V_n, U_n \in \mathcal{B}$ 使 $x \in U_n \subseteq \overline{U_n} \subseteq V_n \subseteq W$：一方面取 $W = X \setminus \{y\}$（$y \neq x$）立得 $f_n(x) = 0 \neq 1 = f_n(y)$，故 $\Phi$ 单射；另一方面，点 $\Phi(x)$ 落入相对开集 $\{z \in \Phi(X) \mid z_n < 1\} \subseteq \Phi(V_n) \subseteq \Phi(W)$，故 $\Phi : X \to \Phi(X)$ 为开映射。综上 $\Phi$ 是到子空间 $\Phi(X)$ 的同胚，从而 $d(x, y) \coloneqq \rho(\Phi(x), \Phi(y))$ 精确诱导 $X$ 的原拓扑。 $\blacksquare$
+
+### 2.2.2 局部紧空间的紧化：从一点紧化到 Stone–Čech 紧化
+
+> [!NOTE] 定义 2.16（紧化、Alexandroff 一点紧化与 Stone–Čech 紧化）
 > 空间 $X$ 的一个**紧化**是一个紧致 Hausdorff 空间 $Y$ 连同稠密拓扑嵌入 $\iota : X \hookrightarrow Y$。
 >
 > 1. **Alexandroff 一点紧化（最小紧化）**：设 $X$ 局部紧且 Hausdorff 但非紧。添加单点 $\infty \notin X$ 令 $X^* = X \cup \{\infty\}$，规定开集为 $X$ 的原开集以及形如 $(X \setminus K) \cup \{\infty\}$（$K \subseteq X$ 紧致）的集合。则 $X^*$ 为紧 Hausdorff 空间且 $X$ 在其中稠密（例如 $(\mathbb{R}^n)^* \cong S^n$）。
@@ -116,7 +252,7 @@ flowchart LR
 
 称拓扑空间 $X$ 中的子集 $E$ 为**无处稠密**（nowhere dense），若其闭包无内点（$\operatorname{int}(\overline{E}) = \emptyset$）；可数个无处稠密集之并称为**第一纲集**（meager / 贫集），其补集（必包含可数个稠密开集之交）称为**残差集**（residual / 泛型集）。
 
-> [!IMPORTANT] 定理 2.9（Baire 纲定理）
+> [!IMPORTANT] 定理 2.17（Baire 纲定理）
 > 设 $(X, d)$ 为完备度量空间（或局部紧 Hausdorff 空间）。若 $\{U_n\}_{n=1}^\infty$ 是一列稠密开集，则其交集 $\bigcap_{n=1}^\infty U_n$ 仍在 $X$ 中稠密。等价地，完备度量空间中的非空开集不可能是第一纲集。
 
 **证明.** 任取非空开集 $W \subseteq X$，须证 $W \cap \bigcap_{n=1}^\infty U_n \neq \emptyset$。因 $U_1$ 稠密且开，$W \cap U_1$ 为非空开集，故存在 $x_1 \in W \cap U_1$ 与半径 $0 < r_1 < 1/2$ 使闭球 $\overline{B}_{r_1}(x_1) \subseteq W \cap U_1$。归纳地，已知 $\overline{B}_{r_n}(x_n) \subseteq W \cap \bigcap_{k=1}^n U_k$ 且 $r_n < 2^{-n}$，因 $U_{n+1}$ 稠密且开，开球 $B_{r_n}(x_n) \cap U_{n+1}$ 非空开，故可取 $x_{n+1}$ 与 $0 < r_{n+1} < 2^{-(n+1)}$ 使
@@ -127,7 +263,7 @@ $$
 
   对任意 $m \ge n$，因 $x_m \in \overline{B}_{r_n}(x_n)$，有 $d(x_m, x_n) \le r_n < 2^{-n}$，故 $(x_n)$ 为 Cauchy 序列。由 $X$ 完备，存在极限 $x^* = \lim_{n\to\infty} x_n$。对每个固定的 $n$，当 $m \ge n$ 时 $x_m \in \overline{B}_{r_n}(x_n)$，闭球保极限故 $x^* \in \overline{B}_{r_n}(x_n) \subseteq W \cap U_n$。从而 $x^* \in W \cap \bigcap_{n=1}^\infty U_n$。 $\blacksquare$
 
-> [!IMPORTANT] 推论 2.10（Baire 纲定理的两项经典应用）
+> [!IMPORTANT] 推论 2.18（Baire 纲定理的两项经典应用）
 > 1. **间断点集的拓扑限制**：对任意函数 $f : \mathbb{R} \to \mathbb{R}$，其连续点集必为 $G_\delta$ 集（$\bigcap_{m=1}^\infty \{x \mid \operatorname{osc}_f(x) < 1/m\}$）。因 $\mathbb{Q}$ 是可数个单点闭无处稠密集之并（第一纲集），若 $\mathbb{Q}$ 为 $G_\delta$ 集，则 $\mathbb{Q} \cap (\mathbb{R} \setminus \mathbb{Q}) = \emptyset$ 将是两个稠密 $G_\delta$ 集之交，这与 Baire 纲定理矛盾。因此**不存在在 $\mathbb{Q}$ 上连续而在 $\mathbb{R}\setminus\mathbb{Q}$ 上间断的函数**（与第 1 章 Thomae 函数形成对照）。
 > 2. **Banach–Mazurkiewicz 定理**：在配备一致范数 $\|f\|_\infty = \sup_{x\in[0,1]}|f(x)|$ 的完备空间 $C([0,1])$ 中，**处处不可微函数包含一个稠密 $G_\delta$ 子集（因而是残差集）**。证明思路：记 $E_n = \{f \in C([0,1]) \mid \exists x \in [0, 1],\, \forall y \in [0, 1],\, |f(y)-f(x)| \le n|y-x|\}$。利用 $[0,1]$ 的紧致性易验证每个 $E_n$ 是闭集；且对任意 $f \in C([0,1])$ 与 $\varepsilon > 0$，先用分段线性函数 $p$ 在 $\varepsilon/2$ 内逼近 $f$，再叠加振幅不超过 $\varepsilon/2$、各段斜率绝对值严格大于 $n + \|p'\|_\infty$ 的高频锯齿波 $s$，即得 $g = p + s \notin E_n$ 且 $\|g - f\|_\infty < \varepsilon$，故 $E_n$ 无处稠密。由 Baire 纲定理，$\bigcap_{n=1}^\infty (C([0,1]) \setminus E_n)$ 是稠密 $G_\delta$ 集，其中每个函数在 $[0,1]$ 上处处不可微——因而在 Baire 纲意义下，处处不可微函数是连续函数空间的典型情形。
 
@@ -135,10 +271,10 @@ $$
 
 在有限维 $\mathbb{R}^d$ 中，“闭且有界 $\Leftrightarrow$ 紧致”（Heine–Borel）。但在无穷维空间 $C([0,1])$ 中，单位闭球虽闭且有界却非紧致（例如高频振荡族 $\sin(nx)$ 无收敛子列）。要在函数空间中恢复相对紧性，必须排除高频无限振荡，这正是**等度连续性**的作用。
 
-> [!NOTE] 定义 2.11（等度连续性与相对紧）
+> [!NOTE] 定义 2.19（等度连续性与相对紧）
 > 设 $(K, d)$ 为紧致度量空间，在 $C(K, \mathbb{R})$ 上赋予一致范数 $\|f\|_\infty = \sup_{x\in K}|f(x)|$，设 $\mathcal{F} \subseteq C(K, \mathbb{R})$。称 $\mathcal{F}$ 在 $K$ 上**等度连续**（equicontinuous），若对任意 $x \in K$ 与 $\varepsilon > 0$，存在*仅依赖 $x, \varepsilon$ 而与 $f \in \mathcal{F}$ 无关*的 $\delta > 0$，使得对一切 $f \in \mathcal{F}$ 与 $y \in K$，只要 $d(x, y) < \delta$ 就有 $|f(x) - f(y)| < \varepsilon$。称 $\mathcal{F}$ 在 $C(K, \mathbb{R})$ 中**相对紧（预紧）**，若其闭包 $\overline{\mathcal{F}}$ 紧致（等价于 $\mathcal{F}$ 中每个序列均有在 $C(K, \mathbb{R})$ 中一致收敛的子列）。
 
-> [!IMPORTANT] 定理 2.12（Arzelà–Ascoli 定理）
+> [!IMPORTANT] 定理 2.20（Arzelà–Ascoli 定理）
 > 设 $(K, d)$ 为紧致度量空间。函数族 $\mathcal{F} \subseteq C(K, \mathbb{R})$ 关于一致范数 $\|f\|_\infty$ 相对紧，当且仅当：
 >
 > 1. **逐点有界**（在紧空间加上 (ii) 后自动等价于一致有界）：对每个 $x \in K$，$\sup_{f\in\mathcal{F}}|f(x)| < \infty$；
@@ -160,7 +296,7 @@ $$
 
 Weierstrass 最初用热核卷积证明了多项式在 $C([a,b])$ 中稠密；Marshall Stone 指出其本质依赖于代数与序结构，从而将其推广到任意紧致 Hausdorff 空间。
 
-> [!IMPORTANT] 定理 2.13（实 Stone–Weierstrass 逼近定理）
+> [!IMPORTANT] 定理 2.21（实 Stone–Weierstrass 逼近定理）
 > 设 $K$ 为紧致 Hausdorff 空间，$\mathcal{A} \subseteq C(K, \mathbb{R})$ 是一个实子代数（对线性组合与逐点乘法封闭），满足：
 >
 > 1. **含常函数**：$\mathbf{1} \in \mathcal{A}$；

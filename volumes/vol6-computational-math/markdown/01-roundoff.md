@@ -165,11 +165,115 @@ $$
 > - **经典 Gram–Schmidt**（CGS）一次性减去新列对所有已得基的投影 $r_j = a_j - \sum_{i<j}(q_i^T a_j)q_i$：首步 $\operatorname{fl}(\|a_1\|_2)=\operatorname{fl}(\sqrt{1+\varepsilon^2})=1$，故 $q_1\approx a_1$；第二步 $a_2 - (q_1^T a_2)q_1 = \varepsilon(e_3-e_2)$，归一化得 $q_2\approx \frac{e_3-e_2}{\sqrt{2}}$；第三步计算 $q_2^T a_3$ 时，因 $a_3=e_1+\varepsilon e_4$ 与 $q_2$ 精确正交，$q_2^T a_3 = 0$，于是 $r_3 = a_3 - (q_1^T a_3)q_1 = \varepsilon(e_4-e_2)$，归一化得 $q_3\approx \frac{e_4-e_2}{\sqrt{2}}$。结果 $|q_2^T q_3|\approx \mathbf{0.5}$，正交性严重丧失。
 > - **修正 Gram–Schmidt**（MGS）在减去 $q_1$ 分量后，改对*剩余向量* $r_3^{(1)}=a_3-(q_1^T a_3)q_1=\varepsilon(e_4-e_2)$ 再与 $q_2$ 作内积，立即检出非零重叠 $-\varepsilon/\sqrt{2}$ 并将其消去，从而将正交误差压回 $O(\kappa(A)u)\approx 10^{-8}$；而第 2 章的 Householder QR 更可无条件保证 $\|Q^TQ-I\|=O(u)\approx 10^{-16}$。
 
+### 1.1.1 混合精度算术、三精度迭代精化与区间算术
+
+现代加速器（如张量核心）在低精度浮点格式（如半精度 `binary16`，$u_f \approx 4.88\times 10^{-4}$；或单精度 `binary32`，$u_f \approx 5.96\times 10^{-8}$）上的算术吞吐量与访存带宽远高于双精度。如何在低精度下执行占主导的 $O(n^3)$ 矩阵分解，同时仍将线性系统 $Ax=b$ 的最终解恢复至双精度，正是混合精度迭代精化的核心目标；而当科学计算要求对浮点误差提供可证明的严格数学包络时，则需借助定向舍入建立区间算术。
+
+> [!NOTE] 定义 1.6（三精度迭代精化与 GMRES-IR）
+> 设非奇异线性系统 $Ax=b$（$A\in{\mathbb{R}}^{n\times n}$）配置三种递增的浮点精度，其单位舍入满足 $u_f \ge u \ge u_r$（典型如 $u_f \gg u \gg u_r$）：**分解精度**（factorization precision）$u_f$、**工作精度**（working precision）$u$ 与**残差精度**（residual precision）$u_r$。
+>
+> 1. **三精度迭代精化**（three-precision iterative refinement）：先在低精度 $u_f$ 下计算部分选主元分解 $PA \approx \widehat{L}\widehat{U}$ 并求初解 $x_0$；随后对 $k=0,1,\dots$ 依次执行：
+>
+> $$
+> \begin{aligned}
+> r_k &= \operatorname{fl}_{u_r}(b - A x_k), && \text{（高精度 $u_r$ 计算残差）} \\
+>     A d_k &= r_k, && \text{（利用 $\widehat{L},\widehat{U}$ 近似求校正量 $d_k$）} \\
+>     x_{k+1} &= \operatorname{fl}_u(x_k + d_k). && \text{（工作精度 $u$ 更新解）}
+> \end{aligned}
+> $$
+> 2. **GMRES 预条件迭代精化**（GMRES-IR）：若直接用低精度三角因子回代求 $d_k = \widehat{U}^{-1}\widehat{L}^{-1}P r_k$，称为标准 LU-IR；若改以 $M \coloneqq \widehat{U}^{-1}\widehat{L}^{-1}P$ 作左预条件子，在工作精度 $u$ 下对预条件系统 $MA d_k = M r_k$ 运行第 3 章的重启 GMRES（其中 $M$ 的应用通过工作精度三角回代完成），则称为 **GMRES-IR**。
+
+> [!IMPORTANT] 命题 1.7（三精度迭代精化与 GMRES-IR 的收敛与误差界）
+> 设低精度分解满足 $\widehat{L}\widehat{U} = PA + \Delta A$，其中 $\|\Delta A\|_\infty \le c_n u_f \|A\|_\infty$（$c_n$ 为与维度温和相关的常数），记 $\kappa_\infty(A) \coloneqq \|A\|_\infty \|A^{-1}\|_\infty$。
+>
+> 1. **标准 LU-IR 收缩条件**：令误差放大矩阵 $G \coloneqq I - (\widehat{L}\widehat{U})^{-1}PA = (\widehat{L}\widehat{U})^{-1}\Delta A$。当条件数满足 $c_n \kappa_\infty(A) u_f < \frac{1}{2}$ 时，有 $\|G\|_\infty \le \frac{c_n \kappa_\infty(A) u_f}{1 - c_n \kappa_\infty(A) u_f} < 1$，标准三精度 LU-IR 线性收敛，极限相对前向误差满足
+>
+> $$
+> \frac{\|\widehat{x} - x\|_\infty}{\|x\|_\infty}
+>     = O\bigl(u + \kappa_\infty(A)\, u_r\bigr), \tag{1.4}
+> $$
+>
+>   且相对后向误差降至工作精度 $O(u)$。特别地，取 $u_r = u^2$ 时，即使 $\kappa_\infty(A)$ 高达 $u^{-1}$ 量级（只要 $c_n \kappa_\infty(A) u_f \ll 1$），前向误差仍可收敛至 $O(u)$。
+> 2. **GMRES-IR 的 Higham–Mary 放宽条件**：在 GMRES-IR 中，无需单步矩阵 $G$ 严格压缩，只要满足 $c_n \kappa_\infty(A) u_f < 1$（使预条件算子 $MA = I - (\widehat{L}\widehat{U})^{-1}\Delta A = I - G$ 非奇异且有效条件数受控；若高精度 $u_r = u^2$ 同时用于预条件矩阵-向量乘且低精度因子不奇异，Carson–Higham 与 Higham–Mary 的进一步分析可将条件数容忍范围放宽至 $\kappa_\infty(A) \ll u_f^{-1} u^{-1/2}$），工作精度 GMRES 即能消除低精度因子中的孤立病态误差模态，在常数步内使后向误差降至 $O(u)$、极限前向误差同样达到式 (1.4)。当 $u_f$ 取半精度、$u$ 取双精度、$u_r$ 取四倍精度时，可在 $O(n^3)$ 主导开销全部落于半精度的前提下，稳定求解条件数接近 $u_f^{-1}$ 甚至更高量级的线性系统。
+
+**证明.** (1) 由 $\widehat{L}\widehat{U} = PA + \Delta A = PA\bigl(I + A^{-1}P^T \Delta A\bigr)$ 且 $\|A^{-1}P^T \Delta A\|_\infty \le \kappa_\infty(A) c_n u_f < \frac{1}{2}$，按 Neumann 级数引理可知 $\widehat{L}\widehat{U}$ 非奇异，且
+
+$$
+\|G\|_\infty
+  = \bigl\|(I + A^{-1}P^T\Delta A)^{-1} A^{-1}P^T\Delta A\bigr\|_\infty
+  \le \frac{c_n \kappa_\infty(A) u_f}{1 - c_n \kappa_\infty(A) u_f} < 1.
+$$
+
+在每步迭代中，精确残差 $b - A x_k = A(x - x_k)$ 在精度 $u_r$ 下求值满足 $r_k = A(x - x_k) + \delta r_k$，其中 $\|\delta r_k\|_\infty \le \gamma_{n+1}^{(r)}(\|b\|_\infty + \|A\|_\infty\|x_k\|_\infty) = O(u_r\|A\|_\infty\|x\|_\infty)$。将 $d_k = (\widehat{L}\widehat{U})^{-1} P r_k + \delta d_k$ 代入 $x_{k+1} = x_k + d_k + \delta x_k$（其中加法舍入 $\|\delta x_k\|_\infty \le u(\|x_k\|_\infty + \|d_k\|_\infty)$），并记 $e_k \coloneqq x - x_k$，得误差递推
+
+$$
+e_{k+1} = G e_k - (\widehat{L}\widehat{U})^{-1} P \delta r_k - \delta d_k - \delta x_k.
+$$
+
+由于 $\|G\|_\infty < 1$，线性递推稳定收缩，不动点误差受强迫项范数控制：残差舍入项经 $\|(\widehat{L}\widehat{U})^{-1}\|_\infty = O(\|A^{-1}\|_\infty)$ 放大为 $O(\kappa_\infty(A) u_r \|x\|_\infty)$，而最终加法舍入项为 $O(u\|x\|_\infty)$，由此立得 (1.4)。
+
+(2) 当 $c_n\kappa_\infty(A) u_f < 1$（且 $\|\Delta A\|_\infty \le c_n u_f \|A\|_\infty$）时，预条件算子 $MA = (I + A^{-1}P^T\Delta A)^{-1} = I - (\widehat{L}\widehat{U})^{-1}\Delta A$ 非奇异且谱与奇异值聚集于 $1$ 的有界邻域内，不存在零特征值。尽管当 $c_n\kappa_\infty(A)u_f \in [\frac{1}{2},1)$ 时可能存在少量偏离 $1$ 较远的误差方向使 $\|I - MA\|_\infty = \|G\|_\infty \ge 1$（导致固定点迭代 LU-IR 发散），GMRES 通过构造在 $MA$ 谱上自适应消零的极小多项式（第 3 章），在少数步内即可将校正方程残差降至工作精度水平，从而保持与 (1) 相同的极限前向与后向精度界。 $\blacksquare$
+
+迭代精化致力于将点估计逼近真值，而**验证数值计算**（validated numerics）则反其道而行之：通过维护实数集合的严谨上下界，在有限精度计算机上输出具有数学证明效力的确定性包含区间。
+
+> [!NOTE] 定义 1.8（定向舍入、区间算术与包含单调性）
+> 记实闭区间集合为 $\mathbb{IR} \coloneqq \{[\underline{x},\overline{x}] : \underline{x}\le\overline{x},\ \underline{x},\overline{x}\in{\mathbb{R}}\}$，区间 $\mathbf{x}=[\underline{x},\overline{x}]$ 的**宽度**（width）为 $w(\mathbf{x})\coloneqq \overline{x}-\underline{x}$，中点为 $m(\mathbf{x})\coloneqq\frac{1}{2}(\underline{x}+\overline{x})$。
+>
+> 1. **定向舍入**（directed rounding）：IEEE 754 标准除最近舍入外，还规定向下舍入 $\operatorname{fl}_{\nabla}(x)$（不大于 $x$ 的最大浮点数）与向上舍入 $\operatorname{fl}_{\triangle}(x)$（不小于 $x$ 的最小浮点数），恒满足 $\operatorname{fl}_{\nabla}(x)\le x \le \operatorname{fl}_{\triangle}(x)$。
+> 2. **区间算术**（interval arithmetic）：对 $\mathbf{x}=[\underline{x},\overline{x}],\ \mathbf{y}=[\underline{y},\overline{y}]\in\mathbb{IR}$ 与 $\circ\in\{+,-,\times,\div\}$（除法要求 $0\notin\mathbf{y}$），定义精确集合运算 $\mathbf{x}\circ\mathbf{y}\coloneqq\{x\circ y : x\in\mathbf{x},\ y\in\mathbf{y}\}$。由端点单调性可直接以端点计算：
+>
+> $$
+> \begin{aligned}
+> \mathbf{x} + \mathbf{y} &= [\underline{x}+\underline{y},\ \overline{x}+\overline{y}], &
+>     \mathbf{x} - \mathbf{y} &= [\underline{x}-\overline{y},\ \overline{x}-\underline{y}], \\
+>     \mathbf{x}\times\mathbf{y} &= [\min S,\ \max S], &
+>     S &\coloneqq \{\underline{x}\underline{y},\ \underline{x}\overline{y},\ \overline{x}\underline{y},\ \overline{x}\overline{y}\},
+> \end{aligned}
+> $$
+>
+>   以及 $\mathbf{x}/\mathbf{y} = \mathbf{x}\times[1/\overline{y},\, 1/\underline{y}]$。在浮点实现中对左端点施以 $\operatorname{fl}_{\nabla}$、对右端点施以 $\operatorname{fl}_{\triangle}$（**外向舍入**，outward rounding），保证机器区间恒包含精确集合运算结果。
+> 3. **自然区间扩张与包含单调性**：将有理函数或基本初等函数表达式 $f(x)$ 中的实变量与实算子替换为对应区间与区间算子所得映射 $F:\mathbb{IR}\to\mathbb{IR}$ 称为**自然区间扩张**（natural interval extension）。区间四则运算与单调初等函数均满足**包含单调性**（inclusion isotonicity）：若 $\mathbf{x}\subseteq\mathbf{x}'$ 且 $\mathbf{y}\subseteq\mathbf{y}'$，则 $\mathbf{x}\circ\mathbf{y}\subseteq\mathbf{x}'\circ\mathbf{y}'$。
+
+区间算术需注意**变量依赖性膨胀**（dependency problem）：自然区间扩张将表达式中多次出现的同一变量视作彼此独立，例如对 $\mathbf{x}=[-1,1]$ 有 $\mathbf{x}-\mathbf{x}=[-2,2]\supsetneq\{0\}$。通过改写为中点展开（中心形式）或结合导数包络，可显著抑制宽度膨胀并实现严格求根认证。
+
+> [!IMPORTANT] 命题 1.9（区间包含基本定理与区间 Newton 算子）
+> 1. **包含基本定理**：若 $F$ 是函数 $f$ 由满足包含单调性的基本区间算子复合而成的自然区间扩张（且求值过程无除零等定义域越界），则对任意 $\mathbf{x}\in\mathbb{IR}$ 有 $f(\mathbf{x}) \coloneqq \{f(x): x\in\mathbf{x}\} \subseteq F(\mathbf{x})$。
+> 2. **区间 Newton 算子与严格存在唯一性认证**：设 $f:\mathbf{x}\to{\mathbb{R}}$ 连续可微，$F'(\mathbf{x})\in\mathbb{IR}$ 为导数像集的区间包络（$f'(\mathbf{x})\subseteq F'(\mathbf{x})$）且满足 $0\notin F'(\mathbf{x})$。取中点 $m = m(\mathbf{x})$，定义**区间 Newton 算子**（interval Newton operator）
+>
+> $$
+> N(\mathbf{x}) \coloneqq m - \frac{f(m)}{F'(\mathbf{x})}. \tag{1.5}
+> $$
+>
+>   则：(a) $f$ 在 $\mathbf{x}$ 中的任意零点 $x^*$ 必满足 $x^*\in N(\mathbf{x})$，故若 $N(\mathbf{x})\cap\mathbf{x}=\emptyset$，则严格证明 $f$ 在 $\mathbf{x}$ 内无根；(b) 若 $N(\mathbf{x})\subseteq\mathbf{x}$，则 $f$ 在 $\mathbf{x}$ 内存在*唯一*零点 $x^*$ 且 $x^*\in N(\mathbf{x})$；(c) 在 (b) 的条件下（初区间 $\mathbf{x}_0$ 满足 $N(\mathbf{x}_0)\subseteq\mathbf{x}_0$），若包含单调的导数包络 $F'$ 满足宽度 Lipschitz 界 $w(F'(\mathbf{y}))\le C\,w(\mathbf{y})$（$\forall\mathbf{y}\subseteq\mathbf{x}_0$），则区间 Newton 迭代 $\mathbf{x}_{k+1} \coloneqq N(\mathbf{x}_k)\cap\mathbf{x}_k$ 的区间宽度二次收敛至零：$w(\mathbf{x}_{k+1}) = O\bigl(w(\mathbf{x}_k)^2\bigr)$。
+
+**证明.** (1) 对表达式的计算图深度作结构归纳：对任意 $x\in\mathbf{x}$，退化点区间 $[x,x]\subseteq\mathbf{x}$。由每个基本算子的包含单调性归纳得 $f(x)\in F([x,x])\subseteq F(\mathbf{x})$，取遍 $x\in\mathbf{x}$ 即得 $f(\mathbf{x})\subseteq F(\mathbf{x})$。
+
+(2) 对 (a)，设 $x^*\in\mathbf{x}$ 且 $f(x^*)=0$。由中值定理，存在 $\xi\in\mathbf{x}$ 使 $f(m) = f(m)-f(x^*) = f'(\xi)(m - x^*)$。因 $f'(\xi)\in F'(\mathbf{x})$ 且 $0\notin F'(\mathbf{x})$，故 $x^* = m - \frac{f(m)}{f'(\xi)} \in m - \frac{f(m)}{F'(\mathbf{x})} = N(\mathbf{x})$。
+
+对 (b)，不妨设 $F'(\mathbf{x}) = [a,b]$ 且 $0 < a \le b$（$b<0$ 情形对 $-f$ 同样适用）。此时对所有 $t\in\mathbf{x}$ 有 $f'(t)\ge a > 0$，故 $f$ 在 $\mathbf{x}$ 上严格单调递增，零点至多一个。若 $f(m)=0$ 则结论平凡。若 $f(m)>0$，则 $N(\mathbf{x}) = [m - f(m)/a,\ m - f(m)/b]$；由 $N(\mathbf{x})\subseteq[\underline{x},\overline{x}]$ 得 $m - f(m)/a \ge \underline{x}$，即 $a(m-\underline{x})\ge f(m)$。由中值定理存在 $\xi_1\in(\underline{x},m)$ 使
+
+$$
+f(\underline{x}) = f(m) - f'(\xi_1)(m - \underline{x}) \le f(m) - a(m - \underline{x}) \le 0 < f(m).
+$$
+
+若 $f(m)<0$，同理 $m - f(m)/a \le \overline{x}$ 蕴含 $f(\overline{x}) \ge f(m) + a(\overline{x}-m) \ge 0 > f(m)$。由介值定理必存在零点 $x^*\in\mathbf{x}$，结合严格单调性与 (a) 即得 $x^*$ 唯一且 $x^*\in N(\mathbf{x})$。
+
+对 (c)，设 $F'(\mathbf{x}_k) = [a_k, b_k]\subseteq [a,b]$（$a>0$）。由 $x^*\in\mathbf{x}_k$ 知 $|f(m_k)| = |f(m_k)-f(x^*)| \le b|m_k - x^*| \le \frac{b}{2} w(\mathbf{x}_k)$。计算 $N(\mathbf{x}_k)$ 的宽度：
+
+$$
+w\bigl(N(\mathbf{x}_k)\bigr)
+  = |f(m_k)|\left(\frac{1}{a_k} - \frac{1}{b_k}\right)
+  = |f(m_k)|\,\frac{w\bigl(F'(\mathbf{x}_k)\bigr)}{a_k b_k}
+  \le \frac{b C}{2 a^2}\,w(\mathbf{x}_k)^2.
+$$
+
+由于 $\mathbf{x}_{k+1}\subseteq N(\mathbf{x}_k)$，故 $w(\mathbf{x}_{k+1}) = O\bigl(w(\mathbf{x}_k)^2\bigr)$，证毕。 $\blacksquare$
+
 ## 1.2 计算图上的前向模式（JVP）与反向模式（VJP）自动微分
 
 数值求导长期存在三种思路：有限差分、符号微分与自动微分（AD）。中心差分 $\frac{f(x+hv)-f(x-hv)}{2h}$ 同时承受截断误差 $O(h^2)$ 与相消舍入误差 $O(u/h)$，两者平衡于 $h\sim u^{1/3}\approx 6\times 10^{-6}$，即便在双精度下也仅能达到约 $u^{2/3}\approx 10^{-11}$ 的精度，且求 $n$ 维梯度需 $O(n)$ 次函数求值；符号微分则在复合函数下易引发表达式指数膨胀。自动微分既非近似差分，也非展开单一闭式表达式，而是直接对程序执行的有向无环计算图逐节点应用精确链式法则。
 
-> [!NOTE] 定义 1.6（计算图、对偶数环与前向/反向模式 AD）
+> [!NOTE] 定义 1.10（计算图、对偶数环与前向/反向模式 AD）
 > 设可微映射 $f:{\mathbb{R}}^n\to{\mathbb{R}}^m$ 由一个有向无环图（DAG）程序表达：输入节点为 $v_{1-n},\dots,v_0$（对应 $x_1,\dots,x_n$），中间及输出节点依次按拓扑序计算 $v_k = \varphi_k\bigl((v_j)_{j\in\mathrm{Pa}(k)}\bigr)$（$k=1,\dots,L$），其中每个 $\varphi_k$ 为已知偏导的基本原语（加、乘、初等函数或矩阵算子），最后 $m$ 个节点输出 $y = f(x)$。
 >
 > 1. **对偶数环与前向模式**（JVP）：构造交换代数 ${\mathbb{R}}[\varepsilon]/(\varepsilon^2)$（即满足 $\varepsilon^2=0$ 的形式元 $\varepsilon$，运算 $(a+b\varepsilon)(c+d\varepsilon)=ac+(ad+bc)\varepsilon$）。沿给定切方向 $\dot{x}=v\in{\mathbb{R}}^n$ 初始化 $\dot{v}_{i-n}=v_i$，按前向拓扑序同步递推切量
@@ -184,7 +288,7 @@ $$
 >
 > $$
 > \bar{v}_j \;\mathrel{+}=\; \bar{v}_k\,\frac{\partial \varphi_k}{\partial v_j},
->     \qquad \forall j\in\mathrm{Pa}(k), \tag{1.4}
+>     \qquad \forall j\in\mathrm{Pa}(k), \tag{1.6}
 > $$
 >
 >   等价地 $\bar{v}_j = \sum_{k\in\mathrm{Ch}(j)} \bar{v}_k \frac{\partial \varphi_k}{\partial v_j}$。回扫结束时，输入节点的伴随向量 $(\bar{v}_{1-n},\dots,\bar{v}_0)^T$ 恰为**向量 Jacobian 积**（VJP）$J_f(x)^T w$。
@@ -201,8 +305,8 @@ flowchart LR
     n1_1 -->|"VJP:  J_f(x)^T"| n1_0
 ```
 
-> [!IMPORTANT] 命题 1.7（前向/反向模式精确性、点积检验与 Hessian 向量积）
-> 在定义 1.6 的计算图设定下（所有原语 $\varphi_k$ 在求值点邻域 $C^1$）：
+> [!IMPORTANT] 命题 1.11（前向/反向模式精确性、点积检验与 Hessian 向量积）
+> 在定义 1.10 的计算图设定下（所有原语 $\varphi_k$ 在求值点邻域 $C^1$）：
 >
 > 1. 前向模式输出精确等于 $J_f(x)v$；反向模式输出精确等于 $J_f(x)^T w$。
 > 2. 对任意 $v\in{\mathbb{R}}^n, w\in{\mathbb{R}}^m$，两套模式必满足**点积一致性检验**
@@ -228,10 +332,10 @@ $$
 
 反向模式适用于大规模参数优化与深度学习，其理论基础是下面的复杂度定理：求全部 $n$ 个偏导数的总算术工作量与输入维数 $n$ 无关。
 
-> [!IMPORTANT] 定理 1.8（廉价梯度原理（Baur–Strassen 定理））
+> [!IMPORTANT] 定理 1.12（廉价梯度原理（Baur–Strassen 定理））
 > 设 $f:{\mathbb{R}}^n\to{\mathbb{R}}$ 可由含 $S$ 个二元算术门（加、减、乘、除）的算术计算图求值。则存在计算值与完整梯度 $(f(x),\nabla f(x))\in{\mathbb{R}}^{n+1}$ 的算术计算图，其总运算次数不超过 $5S$（更一般地，对一般基本原语 DAG，若每类原语的局部偏导求值与乘加开销不超过原语自身的常数倍 $c_0$，则反向模式求 $\nabla f(x)$ 的总时间不超过前向求值的 $(1+c_0)$ 倍，与输入维数 $n$ 无关）。
 
-**证明.** 沿拓扑序 $k=1,\dots,S$ 追踪前向计算图的每个门 $v_k = \varphi_k(v_a, v_b)$（总计 $S$ 次运算）。在反向回扫中，每个节点 $k$ 按 (1.4) 仅须更新其至多两个父节点 $a,b$ 的伴随量：
+**证明.** 沿拓扑序 $k=1,\dots,S$ 追踪前向计算图的每个门 $v_k = \varphi_k(v_a, v_b)$（总计 $S$ 次运算）。在反向回扫中，每个节点 $k$ 按 (1.6) 仅须更新其至多两个父节点 $a,b$ 的伴随量：
 
 - 若 $v_k = v_a \pm v_b$，则局部偏导为 $\pm 1$，更新 $\bar{v}_a \mathrel{+}= \bar{v}_k$、$\bar{v}_b \mathrel{+}= \pm\bar{v}_k$ 共耗 $2$ 次加/减法；
 - 若 $v_k = v_a \cdot v_b$，则更新 $\bar{v}_a \mathrel{+}= \bar{v}_k v_b$、$\bar{v}_b \mathrel{+}= \bar{v}_k v_a$ 共耗 $2$ 次乘法与 $2$ 次加法（共 $4$ 次运算）；
@@ -258,7 +362,7 @@ $$
 
 在物理仿真与可微优化中，状态变量 $z^*(\theta)\in{\mathbb{R}}^d$ 往往不是参数 $\theta\in{\mathbb{R}}^p$ 的显式复合，而是由非线性方程 $F(z^*,\theta)=0$、不动点方程 $z^*=T(z^*,\theta)$ 或最优性条件 $\nabla_z g(z^*,\theta)=0$ 隐式刻画。若直接把迭代求解器展开 $K$ 步再做反向 AD，不仅磁带内存随 $K$ 线性增长，还会受制于迭代截断与条件分支。借助卷二·第 3 章的隐函数定理，可直接基于收敛解求导而无需展开迭代历史。
 
-> [!IMPORTANT] 定理 1.9（隐式层伴随微分定理）
+> [!IMPORTANT] 定理 1.13（隐式层伴随微分定理）
 > 设 $F:{\mathbb{R}}^d\times{\mathbb{R}}^p\to{\mathbb{R}}^d$ 与标量损失 $L:{\mathbb{R}}^d\times{\mathbb{R}}^p\to{\mathbb{R}}$ 在 $(z^*,\theta)$ 邻域内连续可微，满足 $F(z^*,\theta)=0$ 且偏 Jacobian 矩阵 $A \coloneqq \partial_z F(z^*,\theta)\in{\mathbb{R}}^{d\times d}$ 可逆。令 $B \coloneqq \partial_\theta F(z^*,\theta)\in{\mathbb{R}}^{d\times p}$，记总损失 $\ell(\theta) \coloneqq L(z^*(\theta),\theta)$。则：
 >
 > 1. 解映射 $\theta\mapsto z^*(\theta)$ 在 $\theta$ 邻域内唯一存在且 $C^1$，其 Jacobian 满足线性系统
@@ -269,13 +373,13 @@ $$
 > 2. 总损失关于参数的梯度可由**伴随线性系统**单次求解给出：先解 $d\times d$ 线性方程
 >
 > $$
-> A^T \lambda = -\nabla_z L(z^*, \theta), \tag{1.5}
+> A^T \lambda = -\nabla_z L(z^*, \theta), \tag{1.7}
 > $$
 >
 >   再按单次 VJP 合成最终梯度
 >
 > $$
-> \nabla \ell(\theta) = \nabla_\theta L(z^*, \theta) + B^T \lambda. \tag{1.6}
+> \nabla \ell(\theta) = \nabla_\theta L(z^*, \theta) + B^T \lambda. \tag{1.8}
 > $$
 > 3. 特别地，对不动点层 $z^* = T(z^*,\theta)$（取 $F(z,\theta)=z-T(z,\theta)$），当局部压缩系数 $\|\partial_z T(z^*,\theta)\|\le q < 1$ 时，$I-\partial_z T$ 由 Neumann 级数自动可逆，且伴随方程化为 $(I-\partial_z T)^T \mu = \nabla_z L$，$\nabla\ell(\theta)=\nabla_\theta L + (\partial_\theta T)^T\mu$（此处 $\mu=-\lambda$）。
 
@@ -290,15 +394,15 @@ $$
   = \nabla_\theta L + B^T \lambda,
 $$
 
-其中 $\lambda \coloneqq -A^{-T}\nabla_z L$ 恰为 (1.5) 的唯一解。注意整个过程仅须知道收敛后的最终解 $z^*$，无需保存求解器的任何中间迭代轨迹，且当 $d$ 很大时，方程 (1.5) 只需用反向 AD 提供矩阵-向量乘 $v\mapsto A^T v$，交由第 3 章的 Krylov 迭代求解器（如 GMRES/CG）即可。
+其中 $\lambda \coloneqq -A^{-T}\nabla_z L$ 恰为 (1.7) 的唯一解。注意整个过程仅须知道收敛后的最终解 $z^*$，无需保存求解器的任何中间迭代轨迹，且当 $d$ 很大时，方程 (1.7) 只需用反向 AD 提供矩阵-向量乘 $v\mapsto A^T v$，交由第 3 章的 Krylov 迭代求解器（如 GMRES/CG）即可。
 
-(3) 当 $F(z,\theta)=z-T(z,\theta)$ 时，$A = I-\partial_z T$、$B=-\partial_\theta T$。由 $\|\partial_z T\|\le q<1$，Neumann 级数 $\sum_{k=0}^\infty (\partial_z T)^k$ 绝对收敛且为 $A^{-1}$（同时满足 $\|A^{-1}\|\le \frac{1}{1-q}$）。令 $\mu=-\lambda$ 代入 (1.5) 与 (1.6) 即得结论。 $\blacksquare$
+(3) 当 $F(z,\theta)=z-T(z,\theta)$ 时，$A = I-\partial_z T$、$B=-\partial_\theta T$。由 $\|\partial_z T\|\le q<1$，Neumann 级数 $\sum_{k=0}^\infty (\partial_z T)^k$ 绝对收敛且为 $A^{-1}$（同时满足 $\|A^{-1}\|\le \frac{1}{1-q}$）。令 $\mu=-\lambda$ 代入 (1.7) 与 (1.8) 即得结论。 $\blacksquare$
 
 该定理对无约束极小化层 $z^*(\theta)=\operatorname*{arg\,min}_z g(z,\theta)$ 同样直接适用：取 $F(z,\theta)=\nabla_z g(z,\theta)=0$，则 $A=\nabla^2_{zz} g(z^*,\theta)$ 为对称正定 Hessian，伴随系统 $( \nabla^2_{zz} g )\lambda = -\nabla_z L$ 可直接用共轭梯度法高效求解。
 
 那么，将不动点迭代 $z_{k+1}=T(z_k,\theta)$ 展开 $k$ 步直接做反向 AD（称为**展开求导**，unrolling），其导数与真实隐式导数 $\partial_\theta z^*$ 之间有多大偏差？下面的命题给出精确的收敛率刻画。
 
-> [!IMPORTANT] 命题 1.10（展开求导与隐式导数的定量收敛比较）
+> [!IMPORTANT] 命题 1.14（展开求导与隐式导数的定量收敛比较）
 > 设不动点算子 $T:{\mathbb{R}}^d\times{\mathbb{R}}^p\to{\mathbb{R}}^d$ 在闭球内 $C^2$ 且对所有 $(z,\theta)$ 一致满足收缩条件 $\|\partial_z T(z,\theta)\|\le q < 1$，并设 $\partial_z T, \partial_\theta T$ 均关于 $z$ 满足 Lipschitz 连续。记 $z_{k+1}(\theta)=T(z_k(\theta),\theta)$（初值 $z_0$ 与 $\theta$ 无关），$J_k \coloneqq \partial_\theta z_k(\theta)$，$J_* \coloneqq \partial_\theta z^*(\theta)$。则：
 >
 > 1. 在线性特例 $T(z,\theta)=Mz + C\theta$（$\|M\|\le q<1$，$z_0=0$）下，精确成立
@@ -321,7 +425,7 @@ $$
 由 Banach 压缩定理（卷二·第 3 章），$\|z_k - z^*\|\le q^k \|z_0 - z^*\|$；结合 $A_k, B_k$ 关于 $z$ 的 Lipschitz 连续性，存在常数 $M_1>0$ 使 $\|(A_k-A_*)J_* + (B_k-B_*)\| \le M_1 q^k$。令 $e_k \coloneqq \|J_k - J_*\|$，则 $e_{k+1} \le q e_k + M_1 q^k$。两边同除以 $q^{k+1}$ 得 $\frac{e_{k+1}}{q^{k+1}} \le \frac{e_k}{q^k} + \frac{M_1}{q}$，累加 $k$ 步即得 $e_k \le \bigl(e_0 + \frac{M_1}{q} k\bigr)q^k = O(k q^{k-1})$。 $\blacksquare$
 
 > [!WARNING] 按状态残差早停导致的单步梯度失真
-> 自动微分只求取*实际执行代码路径*的导数，而非数学极限的导数。考虑一维收缩映射 $z_{k+1} = 0.99 z_k + \theta$，在 $\theta=0$、初值 $z_0=0$ 处启动带容差停机的迭代求解器：第 $1$ 步后 $z_1=0$，状态残差 $|z_1-z_0|=0$ 随即触发早停。然而对该单步执行路径做反向 AD 返回 $\frac{\mathrm{d} z_1}{\mathrm{d}\theta}=1$，而真实不动点 $z^*(\theta)=\frac{\theta}{1-0.99}=100\theta$ 的导数为 $100$，相对梯度误差达 $\mathbf{99\%}$。由此可见，隐式层的梯度精度不仅依赖状态残差 $\|z_k-T(z_k,\theta)\|$，还须独立监控伴随方程 (1.5) 的线性残差 $\|A^T\lambda + \nabla_z L\|$。
+> 自动微分只求取*实际执行代码路径*的导数，而非数学极限的导数。考虑一维收缩映射 $z_{k+1} = 0.99 z_k + \theta$，在 $\theta=0$、初值 $z_0=0$ 处启动带容差停机的迭代求解器：第 $1$ 步后 $z_1=0$，状态残差 $|z_1-z_0|=0$ 随即触发早停。然而对该单步执行路径做反向 AD 返回 $\frac{\mathrm{d} z_1}{\mathrm{d}\theta}=1$，而真实不动点 $z^*(\theta)=\frac{\theta}{1-0.99}=100\theta$ 的导数为 $100$，相对梯度误差达 $\mathbf{99\%}$。由此可见，隐式层的梯度精度不仅依赖状态残差 $\|z_k-T(z_k,\theta)\|$，还须独立监控伴随方程 (1.7) 的线性残差 $\|A^T\lambda + \nabla_z L\|$。
 
 ## 1.4 数值镜像：失正交对比、自包含反向 AD 引擎与隐式层求导
 
@@ -329,7 +433,7 @@ $$
 
 1. 在 $\varepsilon=10^{-8}$ 的 Läuchli 矩阵上对比经典 Gram–Schmidt（CGS）、修正 Gram–Schmidt（MGS）与 Householder QR 的正交误差 $\|Q^TQ-I\|_\infty$；
 2. 从零编写支持动态计算图磁带的标量/向量反向模式自动微分引擎 `Var` 与对偶数前向引擎 `Dual`，检验复合函数与 Log-Sum-Exp 的梯度精确度、点积一致性以及中心差分随步长 $h$ 变化的 V 形截断-舍入曲线；
-3. 对非线性收缩不动点层 $z = \frac{1}{2}\tanh(W z + \theta)$ 比较展开求导（$k=1,5,20$ 步）与定理 1.9 隐式伴随求导的梯度误差衰减。
+3. 对非线性收缩不动点层 $z = \frac{1}{2}\tanh(W z + \theta)$ 比较展开求导（$k=1,5,20$ 步）与定理 1.13 隐式伴随求导的梯度误差衰减。
 
 ### 失正交对比、自包含反向 AD / 对偶数引擎与隐式伴随求导
 
@@ -508,7 +612,7 @@ Unroll K=15: rel_grad_err=3.138e-08
 > 本章建立的“灵敏度—稳定性—伴随”三元组贯穿整个第六卷并与前五卷紧密相连：
 >
 > 1. **分析与几何接口**：反向模式 AD 是卷四·第 1 章微分映射余切拉回 $\mathrm{d} f^*$ 的离散计算图实现；隐式层求导是卷二·第 3 章压缩映射与隐函数定理的算法化推论。
-> 2. **数值线代与 PDE 接口**：本章的 $\gamma_k$ 后向误差分析是第 2 章 LU/QR/SVD 稳定性与第 3 章 Krylov 迭代误差控制的地基；定理 1.9 的有限维伴随系统 $A^T\lambda=-\nabla_z L$，将在第 9 章直接推广为偏微分方程约束优化中的连续/离散伴随状态法。
+> 2. **数值线代与 PDE 接口**：本章的 $\gamma_k$ 后向误差分析是第 2 章 LU/QR/SVD 稳定性与第 3 章 Krylov 迭代误差控制的地基；定理 1.13 的有限维伴随系统 $A^T\lambda=-\nabla_z L$，将在第 9 章直接推广为偏微分方程约束优化中的连续/离散伴随状态法。
 > 3. **优化与机器学习接口**：Baur–Strassen 廉价梯度定理保证了第 12–13 章全部一阶优化算法与第 20 章深度神经网络反向传播的可行性，而例 1.5 的稳定 Log-Sum-Exp 将反复出现在第 17 章对数域 Sinkhorn 传输与第 18 章指数族推断中。
 
 ## 本章习题

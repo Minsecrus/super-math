@@ -1,4 +1,4 @@
-# build.ps1 — 第四卷《超级几何学》主书与《习题全解》双 PDF 构建 + 6 项质量门禁 + Markdown 同步
+﻿# build.ps1 — 第四卷《超级几何学》主书与《习题全解》双 PDF 构建 + 6 项质量门禁 + Markdown 同步
 param(
   [switch]$SingleColumn,
   [switch]$SoftGate

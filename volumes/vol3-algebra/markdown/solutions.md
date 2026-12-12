@@ -30,11 +30,11 @@ $$
 \beta(S, S') = \sum_{i,j} s_{ij}s'_{ij}, \qquad \beta(K, K') = -\sum_{i,j} k_{ij}k'_{ij}.
 $$
 
-  在 $\mathcal{S}$ 中取基 $E_{ii}$（$1 \le i \le n$）与 $(E_{ij} + E_{ji})/\sqrt2$（$i < j$），在 $\mathcal{K}$ 中取基 $(E_{ij} - E_{ji})/\sqrt2$（$i < j$）。同一子空间中不同基元素的支集不相交，每个基元素的元素平方和为 $1$，因此在合并的基下 $\beta$ 的 Gram 矩阵为 $\operatorname{diag}(I_{n(n+1)/2}, -I_{n(n-1)/2})$。其行列式非零，$\beta$ 非退化；由定理 1.25，惯性指数为 $\bigl(\tfrac{n(n+1)}2, \tfrac{n(n-1)}2\bigr)$。例如 $n = 2$ 时 $\operatorname{tr}(A^2) = a_{11}^2 + a_{22}^2 + \tfrac12(a_{12} + a_{21})^2 - \tfrac12(a_{12} - a_{21})^2$，惯性指数为 $(3, 1)$。
+  在 $\mathcal{S}$ 中取基 $E_{ii}$（$1 \le i \le n$）与 $(E_{ij} + E_{ji})/\sqrt2$（$i < j$），在 $\mathcal{K}$ 中取基 $(E_{ij} - E_{ji})/\sqrt2$（$i < j$）。同一子空间中不同基元素的支集不相交，每个基元素的元素平方和为 $1$，因此在合并的基下 $\beta$ 的 Gram 矩阵为 $\operatorname{diag}(I_{n(n+1)/2}, -I_{n(n-1)/2})$。其行列式非零，$\beta$ 非退化；由定理 1.30，惯性指数为 $\bigl(\tfrac{n(n+1)}2, \tfrac{n(n-1)}2\bigr)$。例如 $n = 2$ 时 $\operatorname{tr}(A^2) = a_{11}^2 + a_{22}^2 + \tfrac12(a_{12} + a_{21})^2 - \tfrac12(a_{12} - a_{21})^2$，惯性指数为 $(3, 1)$。
 
   **(b)** 对 $\alpha = u + v\sqrt d$（$u, v \in {\mathbb{Q}}$）有 $\operatorname{Tr}_{K/{\mathbb{Q}}}(\alpha) = 2u$。于是 $\operatorname{Tr}(1) = 2$，$\operatorname{Tr}(\sqrt d) = 0$，$\operatorname{Tr}(\sqrt d \cdot \sqrt d) = \operatorname{Tr}(d) = 2d$，迹型在基 $1, \sqrt d$ 下的 Gram 矩阵为 $\operatorname{diag}(2, 2d)$，即迹型 $\cong \langle 2, 2d\rangle$。$d \ne 0$ 故非退化，判别式 $4d \equiv d \pmod{{\mathbb{Q}}^{\times 2}}$。扩张到 ${\mathbb{R}}$ 后 $\langle 2, 2d\rangle \cong \langle 1, \operatorname{sgn} d\rangle$：$d > 0$ 时惯性指数为 $(2, 0)$，$d < 0$ 时为 $(1, 1)$。
 
-  范数型 $\langle 1, -d\rangle$（例 1.22）的判别式为 $-d$，$d > 0$ 时惯性指数为 $(1, 1)$，$d < 0$ 时为 $(2, 0)$，与迹型恰好相反。由于 $-1$ 不是 ${\mathbb{Q}}$ 中的平方，判别式类 $d$ 与 $-d$ 不同，两型在 ${\mathbb{Q}}$ 上不等距。二者的关系如下：记 $\sigma$ 为共轭 $\sqrt d \mapsto -\sqrt d$，$\operatorname{N}(\alpha) = \alpha\sigma(\alpha)$ 对应的对称双线性型是 $\beta_{\operatorname{N}}(\alpha, \gamma) = \tfrac12\operatorname{Tr}\bigl(\alpha\sigma(\gamma)\bigr)$（它对称，且 $\beta_{\operatorname{N}}(\alpha, \alpha) = \tfrac12\operatorname{Tr}(\operatorname{N}\alpha) = \operatorname{N}\alpha$），所以 $\operatorname{Tr}(\alpha\gamma) = 2\beta_{\operatorname{N}}(\alpha, \sigma(\gamma))$；$\sigma$ 在基 $1, \sqrt d$ 下的矩阵为 $\operatorname{diag}(1, -1)$，于是迹型的 Gram 矩阵为 $2\operatorname{diag}(1, -d)\operatorname{diag}(1, -1) = \operatorname{diag}(2, 2d)$。迹型的实惯性指数还可以从例 1.39(2) 读出：$d > 0$ 时 $K \otimes_{\mathbb{Q}} {\mathbb{R}} \cong {\mathbb{R}} \times {\mathbb{R}}$，迹型为 $\langle 1, 1\rangle$；$d < 0$ 时 $K \otimes_{\mathbb{Q}} {\mathbb{R}} \cong {\mathbb{C}}$，$\operatorname{Tr}_{{\mathbb{C}}/{\mathbb{R}}}\bigl((a + bi)^2\bigr) = 2a^2 - 2b^2$，惯性指数为 $(1, 1)$。因此迹型的惯性指数区分实二次域与虚二次域。
+  范数型 $\langle 1, -d\rangle$（例 1.26）的判别式为 $-d$，$d > 0$ 时惯性指数为 $(1, 1)$，$d < 0$ 时为 $(2, 0)$，与迹型恰好相反。由于 $-1$ 不是 ${\mathbb{Q}}$ 中的平方，判别式类 $d$ 与 $-d$ 不同，两型在 ${\mathbb{Q}}$ 上不等距。二者的关系如下：记 $\sigma$ 为共轭 $\sqrt d \mapsto -\sqrt d$，$\operatorname{N}(\alpha) = \alpha\sigma(\alpha)$ 对应的对称双线性型是 $\beta_{\operatorname{N}}(\alpha, \gamma) = \tfrac12\operatorname{Tr}\bigl(\alpha\sigma(\gamma)\bigr)$（它对称，且 $\beta_{\operatorname{N}}(\alpha, \alpha) = \tfrac12\operatorname{Tr}(\operatorname{N}\alpha) = \operatorname{N}\alpha$），所以 $\operatorname{Tr}(\alpha\gamma) = 2\beta_{\operatorname{N}}(\alpha, \sigma(\gamma))$；$\sigma$ 在基 $1, \sqrt d$ 下的矩阵为 $\operatorname{diag}(1, -1)$，于是迹型的 Gram 矩阵为 $2\operatorname{diag}(1, -d)\operatorname{diag}(1, -1) = \operatorname{diag}(2, 2d)$。迹型的实惯性指数还可以从例 1.48(2) 读出：$d > 0$ 时 $K \otimes_{\mathbb{Q}} {\mathbb{R}} \cong {\mathbb{R}} \times {\mathbb{R}}$，迹型为 $\langle 1, 1\rangle$；$d < 0$ 时 $K \otimes_{\mathbb{Q}} {\mathbb{R}} \cong {\mathbb{C}}$，$\operatorname{Tr}_{{\mathbb{C}}/{\mathbb{R}}}\bigl((a + bi)^2\bigr) = 2a^2 - 2b^2$，惯性指数为 $(1, 1)$。因此迹型的惯性指数区分实二次域与虚二次域。
 
 **1.3.** 记 $g = x^2 + 1$，$f = g^2 = x^4 + 2x^2 + 1$。$g$ 在 ${\mathbb{Q}}$ 中无根（$-1$ 不是有理数的平方），次数为 $2$，故在 ${\mathbb{Q}}[x]$ 中不可约。
 
@@ -78,7 +78,7 @@ $$
 (sE_1 + tE_2)^2 = s^2a + t^2b + st(E_1E_2 + E_2E_1) = q(v),
 $$
 
-  由定义 1.45 的泛性质得代数同态 $\Phi\colon \operatorname{C\ell}(k^2, \langle a, b\rangle) \to A$，$e_i \mapsto E_i$。
+  由定义 1.54 的泛性质得代数同态 $\Phi\colon \operatorname{C\ell}(k^2, \langle a, b\rangle) \to A$，$e_i \mapsto E_i$。
 
   **(a)** 对 $x^2 + y^2 = \langle 1, 1\rangle$，取 $E_1 = \left(\begin{smallmatrix} 1 & 0 \\ 0 & -1 \end{smallmatrix}\right)$，$E_2 = \left(\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\right)$；对 $x^2 - y^2 = \langle 1, -1\rangle$，取同一个 $E_1$ 与 $E_2' = \left(\begin{smallmatrix} 0 & 1 \\ -1 & 0 \end{smallmatrix}\right)$。直接计算得 $E_1^2 = E_2^2 = I$，$E_2'^2 = -I$，$E_1E_2 = E_2' = -E_2E_1$，$E_1E_2' = E_2 = -E_2'E_1$。两种情形下 $\Phi$ 的像都含 $I, E_1, E_2, E_2'$，而
   
@@ -86,11 +86,11 @@ $$
 E_{11} = \tfrac12(I + E_1), \quad E_{22} = \tfrac12(I - E_1), \quad E_{12} = \tfrac12(E_2 + E_2'), \quad E_{21} = \tfrac12(E_2 - E_2'),
 $$
 
-  故 $\Phi$ 满射到 $M_2({\mathbb{R}})$。由定理 1.46，两个 Clifford 代数的维数都是 $4 = \dim M_2({\mathbb{R}})$，所以 $\Phi$ 是同构。$\operatorname{C\ell}({\mathbb{R}}^2, -x^2 - y^2) \cong \mathbb{H}$ 即例 1.47(2)。对 $h = u + v\mathbf{i} + w\mathbf{j} + z\mathbf{k}$，令 $\bar h = u - v\mathbf{i} - w\mathbf{j} - z\mathbf{k}$。由 $\mathbf{i}^2 = \mathbf{j}^2 = \mathbf{k}^2 = -1$ 及 $\mathbf{i}, \mathbf{j}, \mathbf{k}$ 两两反交换，$h\bar h$ 中的交叉项两两相消，$h\bar h = u^2 + v^2 + w^2 + z^2$，它在 $h \ne 0$ 时为正实数，故 $h^{-1} = \bar h/(h\bar h)$，$\mathbb{H}$ 是可除代数。$M_2({\mathbb{R}})$ 中 $E_{11}E_{22} = 0$，有零因子，所以前两个代数不同构于 $\mathbb{H}$。
+  故 $\Phi$ 满射到 $M_2({\mathbb{R}})$。由定理 1.55，两个 Clifford 代数的维数都是 $4 = \dim M_2({\mathbb{R}})$，所以 $\Phi$ 是同构。$\operatorname{C\ell}({\mathbb{R}}^2, -x^2 - y^2) \cong \mathbb{H}$ 即例 1.56(2)。对 $h = u + v\mathbf{i} + w\mathbf{j} + z\mathbf{k}$，令 $\bar h = u - v\mathbf{i} - w\mathbf{j} - z\mathbf{k}$。由 $\mathbf{i}^2 = \mathbf{j}^2 = \mathbf{k}^2 = -1$ 及 $\mathbf{i}, \mathbf{j}, \mathbf{k}$ 两两反交换，$h\bar h$ 中的交叉项两两相消，$h\bar h = u^2 + v^2 + w^2 + z^2$，它在 $h \ne 0$ 时为正实数，故 $h^{-1} = \bar h/(h\bar h)$，$\mathbb{H}$ 是可除代数。$M_2({\mathbb{R}})$ 中 $E_{11}E_{22} = 0$，有零因子，所以前两个代数不同构于 $\mathbb{H}$。
 
-  判别式在 ${\mathbb{R}}^\times/{\mathbb{R}}^{\times 2} = \{\pm 1\}$ 中取值：$\operatorname{disc}\langle 1, 1\rangle = \operatorname{disc}\langle -1, -1\rangle = 1$，$\operatorname{disc}\langle 1, -1\rangle = -1$。于是 $\langle 1, 1\rangle$ 与 $\langle -1, -1\rangle$ 判别式相同而 Clifford 代数不同构，$\langle 1, 1\rangle$ 与 $\langle 1, -1\rangle$ 判别式不同而 Clifford 代数同构。可见 Clifford 代数与判别式互不决定。二元型 $\langle a, b\rangle$ 的 Clifford 代数是四元数代数 $(a, b)$（例 1.47(3)）；${\mathbb{R}}$ 上 $\langle a, b\rangle \cong \langle \operatorname{sgn} a, \operatorname{sgn} b\rangle$，由以上计算，$(a, b)_{\mathbb{R}} \cong \mathbb{H}$ 当且仅当 $a, b$ 都为负，否则 $(a, b)_{\mathbb{R}} \cong M_2({\mathbb{R}})$。这一信息由本章不变量账本中的 Hasse 不变量记录，而不由判别式记录。
+  判别式在 ${\mathbb{R}}^\times/{\mathbb{R}}^{\times 2} = \{\pm 1\}$ 中取值：$\operatorname{disc}\langle 1, 1\rangle = \operatorname{disc}\langle -1, -1\rangle = 1$，$\operatorname{disc}\langle 1, -1\rangle = -1$。于是 $\langle 1, 1\rangle$ 与 $\langle -1, -1\rangle$ 判别式相同而 Clifford 代数不同构，$\langle 1, 1\rangle$ 与 $\langle 1, -1\rangle$ 判别式不同而 Clifford 代数同构。可见 Clifford 代数与判别式互不决定。二元型 $\langle a, b\rangle$ 的 Clifford 代数是四元数代数 $(a, b)$（例 1.56(3)）；${\mathbb{R}}$ 上 $\langle a, b\rangle \cong \langle \operatorname{sgn} a, \operatorname{sgn} b\rangle$，由以上计算，$(a, b)_{\mathbb{R}} \cong \mathbb{H}$ 当且仅当 $a, b$ 都为负，否则 $(a, b)_{\mathbb{R}} \cong M_2({\mathbb{R}})$。这一信息由本章不变量账本中的 Hasse 不变量记录，而不由判别式记录。
 
-  **(b)** 由定理 1.46，$1, e_1, e_2, e_1e_2$ 是 $\operatorname{C\ell}(k^2, \langle a, b\rangle)$ 的基，偶部分 $\operatorname{C\ell}^0 = k \oplus k\,e_1e_2$ 是二维的，且 $(e_1e_2)^2 = -e_1^2e_2^2 = -ab$。代数同态 $k[t] \to \operatorname{C\ell}^0$，$t \mapsto e_1e_2$ 是满射，其核含 $t^2 + ab$；$k[t]/(t^2 + ab)$ 与 $\operatorname{C\ell}^0$ 都是二维的，故 $\operatorname{C\ell}^0 \cong k[t]/(t^2 + ab)$。
+  **(b)** 由定理 1.55，$1, e_1, e_2, e_1e_2$ 是 $\operatorname{C\ell}(k^2, \langle a, b\rangle)$ 的基，偶部分 $\operatorname{C\ell}^0 = k \oplus k\,e_1e_2$ 是二维的，且 $(e_1e_2)^2 = -e_1^2e_2^2 = -ab$。代数同态 $k[t] \to \operatorname{C\ell}^0$，$t \mapsto e_1e_2$ 是满射，其核含 $t^2 + ab$；$k[t]/(t^2 + ab)$ 与 $\operatorname{C\ell}^0$ 都是二维的，故 $\operatorname{C\ell}^0 \cong k[t]/(t^2 + ab)$。
 
   若 $-ab$ 不是平方，则对 $(u, v) \ne (0, 0)$，$(u + vt)(u - vt) = u^2 + ab v^2 \ne 0$（$v \ne 0$ 时否则 $-ab = (u/v)^2$；$v = 0$ 时它等于 $u^2 \ne 0$），于是 $u + vt$ 可逆，$k[t]/(t^2 + ab)$ 是域。若 $-ab = c^2$，则 $c \ne 0$，$(t - c)(t + c) = t^2 + ab = 0$，而 $t \pm c \ne 0$，有零因子，不是域。另一方面，若 $ay_1^2 + by_2^2 = 0$ 且 $(y_1, y_2) \ne (0, 0)$，则 $y_1, y_2$ 都非零（$a, b \ne 0$），$-ab = a^2(y_1/y_2)^2$ 是平方；反之若 $-ab = c^2$，则 $a c^2 + b a^2 = a(c^2 + ab) = 0$，$(c, a)$ 是非零迷向向量。所以 $\langle a, b\rangle$ 各向异性当且仅当 $-ab$ 不是平方，当且仅当 $\operatorname{C\ell}^0$ 是域。对照 (a)：$\langle 1, 1\rangle$ 与 $\langle -1, -1\rangle$ 的偶部分为 ${\mathbb{R}}[t]/(t^2 + 1) \cong {\mathbb{C}}$，$\langle 1, -1\rangle$ 的偶部分为 ${\mathbb{R}}[t]/(t^2 - 1) \cong {\mathbb{R}} \times {\mathbb{R}}$，后者对应的型是双曲平面。
 
@@ -215,9 +215,9 @@ print("rank over R:", R8.rank(), " s1 s2 s3 =", prods[7].tolist())
 
   **解读 (a)**。$J$ 的初等因子为 $(x - 1)^3, x - 1, x + 1$，按“每个不可约因子取最高幂组成 $d_r$，余下的再组成 $d_{r-1}$”得不变因子 $d_1 = x - 1$，$d_2 = (x - 1)^3(x + 1)$，与两种算法的输出一致（定理 1.15），且 $d_1d_2 = (x-1)^4(x+1) = D_5 = \chi_A$。$d_2(A) = 0$，而 $d_2$ 的 $7$ 个首一真因子 $(x-1)^a(x+1)^b$ 都不零化 $A$，这验证了 $m_A = d_r$（定理 1.13）。`jordan_form` 给出的块 $J_1(-1), J_3(1), J_1(1)$ 与三个初等因子一一对应，只是排列次序不同。
 
-  **解读 (b)**。数据提示：$n \ge 2$ 时 $q_n = \sum_{i<j}x_ix_j$ 在 ${\mathbb{R}}$ 上的惯性指数为 $(1, n - 1)$，且 $q_n$ 非退化。证明：$2q_n(x) = \bigl(\sum_i x_i\bigr)^2 - \sum_i x_i^2$。在 $n - 1$ 维超平面 $H = \{\sum_i x_i = 0\}$ 上 $q_n = -\tfrac12\sum_i x_i^2$，负定，由定理 1.25 中 $s$ 的刻画得 $s \ge n - 1$；又 $q_n(1, \dots, 1) = n(n - 1)/2 > 0$，故 $p \ge 1$。由 $p + s + z = n$ 得 $p = 1$，$s = n - 1$，$z = 0$。由于 $E^{\mathsf T}GE$ 是以输出各数为对角元的对角阵，且 $\det E = \pm 1$（$E$ 由单位阵经列互换与“把一列的倍数加到另一列”得到），输出的对角元之积等于 $\det G$，例如 $n = 4$ 时为 $1 \cdot (-\tfrac14)(-1)(-\tfrac34) = -\tfrac{3}{16}$。
+  **解读 (b)**。数据提示：$n \ge 2$ 时 $q_n = \sum_{i<j}x_ix_j$ 在 ${\mathbb{R}}$ 上的惯性指数为 $(1, n - 1)$，且 $q_n$ 非退化。证明：$2q_n(x) = \bigl(\sum_i x_i\bigr)^2 - \sum_i x_i^2$。在 $n - 1$ 维超平面 $H = \{\sum_i x_i = 0\}$ 上 $q_n = -\tfrac12\sum_i x_i^2$，负定，由定理 1.30 中 $s$ 的刻画得 $s \ge n - 1$；又 $q_n(1, \dots, 1) = n(n - 1)/2 > 0$，故 $p \ge 1$。由 $p + s + z = n$ 得 $p = 1$，$s = n - 1$，$z = 0$。由于 $E^{\mathsf T}GE$ 是以输出各数为对角元的对角阵，且 $\det E = \pm 1$（$E$ 由单位阵经列互换与“把一列的倍数加到另一列”得到），输出的对角元之积等于 $\det G$，例如 $n = 4$ 时为 $1 \cdot (-\tfrac14)(-1)(-\tfrac34) = -\tfrac{3}{16}$。
 
-  **解读 (c)**。${\mathbb{R}}$-线性映射 $f\colon {\mathbb{R}}^3 \to M_2({\mathbb{C}})$，$e_j \mapsto \sigma_j$，由反交换关系满足 $f(v)^2 = \sum_j x_j^2\sigma_j^2 + \sum_{i<j}x_ix_j(\sigma_i\sigma_j + \sigma_j\sigma_i) = (x_1^2 + x_2^2 + x_3^2)I$。把 $M_2({\mathbb{C}})$ 看作 $8$ 维 ${\mathbb{R}}$-代数，由定义 1.45 的泛性质得 ${\mathbb{R}}$-代数同态 $\Phi\colon \operatorname{C\ell}({\mathbb{R}}^3, x^2 + y^2 + z^2) \to M_2({\mathbb{C}})$，$\Phi(e_I) = \sigma_I$。秩为 $8$ 说明 $8$ 个 $\sigma_I$ 在 ${\mathbb{R}}$ 上张成 $M_2({\mathbb{C}})$，$\Phi$ 满射；由定理 1.46，$\dim_{\mathbb{R}}\operatorname{C\ell}({\mathbb{R}}^3, x^2 + y^2 + z^2) = 2^3 = 8$，故 $\Phi$ 是同构。输出 $\sigma_1\sigma_2\sigma_3 = iI$ 说明：$e_1e_2e_3$ 与每个 $e_j$ 交换（与 $e_j$ 交换位置需越过另两个因子，符号为 $+$），因而属于中心，它在同构下对应 $M_2({\mathbb{C}})$ 的中心 ${\mathbb{C}} I$ 中的 $iI$。
+  **解读 (c)**。${\mathbb{R}}$-线性映射 $f\colon {\mathbb{R}}^3 \to M_2({\mathbb{C}})$，$e_j \mapsto \sigma_j$，由反交换关系满足 $f(v)^2 = \sum_j x_j^2\sigma_j^2 + \sum_{i<j}x_ix_j(\sigma_i\sigma_j + \sigma_j\sigma_i) = (x_1^2 + x_2^2 + x_3^2)I$。把 $M_2({\mathbb{C}})$ 看作 $8$ 维 ${\mathbb{R}}$-代数，由定义 1.54 的泛性质得 ${\mathbb{R}}$-代数同态 $\Phi\colon \operatorname{C\ell}({\mathbb{R}}^3, x^2 + y^2 + z^2) \to M_2({\mathbb{C}})$，$\Phi(e_I) = \sigma_I$。秩为 $8$ 说明 $8$ 个 $\sigma_I$ 在 ${\mathbb{R}}$ 上张成 $M_2({\mathbb{C}})$，$\Phi$ 满射；由定理 1.55，$\dim_{\mathbb{R}}\operatorname{C\ell}({\mathbb{R}}^3, x^2 + y^2 + z^2) = 2^3 = 8$，故 $\Phi$ 是同构。输出 $\sigma_1\sigma_2\sigma_3 = iI$ 说明：$e_1e_2e_3$ 与每个 $e_j$ 交换（与 $e_j$ 交换位置需越过另两个因子，符号为 $+$），因而属于中心，它在同构下对应 $M_2({\mathbb{C}})$ 的中心 ${\mathbb{C}} I$ 中的 $iI$。
 
 ## 第 2 章
 
@@ -237,7 +237,7 @@ $$
 
   $k = 2$ 时得 $(16 + 16 + 12 + 4)/8 = 6$。用黑白两色，按顶点 $1, 2, 3, 4$ 的顺序写出代表元，六个等价类及其所含着色数为：全白 $\mathrm{WWWW}$（$1$）；全黑 $\mathrm{BBBB}$（$1$）；一黑三白 $\mathrm{BWWW}$（$4$）；一白三黑 $\mathrm{WBBB}$（$4$）；两黑相邻 $\mathrm{BBWW}$（$4$）；两黑相对 $\mathrm{BWBW}$（$2$）。这六类两两不等价：黑顶点个数在 $D_4$ 作用下不变，而 $D_4$ 的元素把正方形的边映为边，因此保持两个黑顶点是否相邻。各类所含着色数之和 $1 + 1 + 4 + 4 + 4 + 2 = 16 = 2^4$，与全部着色数一致。
 
-**2.2.** $45 = 3^2 \cdot 5$。由定理 2.10(3)，$n_5 \mid 9$ 且 $n_5 \equiv 1 \pmod 5$；$9$ 的因子 $1, 3, 9$ 模 $5$ 分别为 $1, 3, 4$，故 $n_5 = 1$。同样 $n_3 \mid 5$ 且 $n_3 \equiv 1 \pmod 3$；$5$ 的因子 $1, 5$ 模 $3$ 分别为 $1, 2$，故 $n_3 = 1$。Sylow 子群的共轭仍是同阶子群，因而仍是 Sylow 子群，所以唯一的 Sylow $3$-子群 $P$（阶 $9$）与唯一的 Sylow $5$-子群 $Q$（阶 $5$）都正规。由定理 2.23，$G \cong P \times Q$。
+**2.2.** $45 = 3^2 \cdot 5$。由定理 2.10(3)，$n_5 \mid 9$ 且 $n_5 \equiv 1 \pmod 5$；$9$ 的因子 $1, 3, 9$ 模 $5$ 分别为 $1, 3, 4$，故 $n_5 = 1$。同样 $n_3 \mid 5$ 且 $n_3 \equiv 1 \pmod 3$；$5$ 的因子 $1, 5$ 模 $3$ 分别为 $1, 2$，故 $n_3 = 1$。Sylow 子群的共轭仍是同阶子群，因而仍是 Sylow 子群，所以唯一的 Sylow $3$-子群 $P$（阶 $9$）与唯一的 Sylow $5$-子群 $Q$（阶 $5$）都正规。由定理 2.27，$G \cong P \times Q$。
 
   由定理 2.7，$P$ 交换且 $P \cong {\mathbb{Z}}/9$ 或 $({\mathbb{Z}}/3)^2$；$Q$ 的阶为素数，由 Lagrange 定理它由任一非单位元生成，$Q \cong {\mathbb{Z}}/5$。交换群的直积交换，所以 $G$ 交换。
 
@@ -277,9 +277,9 @@ $$
 
   这里列出 $4 + 12 = 16$ 种。若 $c = a_1 a_2 \cdots a_{2r}$ 是偶数长的既约字，则 $c = (a_1a_2)(a_3a_4)\cdots(a_{2r-1}a_{2r}) \in H$。所以 $\operatorname{ker}\alpha = H$。
 
-  **(b)** $\alpha$ 是满同态，故 $[F : \operatorname{ker}\alpha] = |{\mathbb{Z}}/2| = 2$。由定理 2.31，取 $n = 2$、$i = 2$，$\operatorname{ker}\alpha$ 是秩为 $1 + 2(2 - 1) = 3$ 的自由群；由于自由群的秩是同构不变量，这个秩是确定的。于是秩 $2$ 的自由群 $F$ 含有与 $F_3$ 同构的子群。
+  **(b)** $\alpha$ 是满同态，故 $[F : \operatorname{ker}\alpha] = |{\mathbb{Z}}/2| = 2$。由定理 2.36，取 $n = 2$、$i = 2$，$\operatorname{ker}\alpha$ 是秩为 $1 + 2(2 - 1) = 3$ 的自由群；由于自由群的秩是同构不变量，这个秩是确定的。于是秩 $2$ 的自由群 $F$ 含有与 $F_3$ 同构的子群。
 
-  从定理 2.31 证明要点中的图的角度看：$F$ 的 Cayley 图是 $4$ 正则树 $T$，商图 $\operatorname{ker}\alpha\backslash T$ 有 $i = 2$ 个顶点（偶长字与奇长字两类）与 $in = 4$ 条边，其基本群的秩为 $4 - 2 + 1 = 3$。具体地，取右陪集代表系 $\{1, x\}$（它对应商图中由连接两顶点的一条 $x$-边构成的极大树），记 $\overline{g}$ 为 $(\operatorname{ker}\alpha)\, g$ 的代表元，Schreier 生成元 $t s\,\overline{ts}^{\,-1}$（$t \in \{1, x\}$，$s \in \{x, y\}$）依次为 $1$、$yx^{-1}$、$x^2$、$xy$，平凡的那个对应极大树中的边，非平凡的三个恰是 $w, u, v$，对应不在极大树中的其余三条边；按证明要点中的构造，它们构成 $\operatorname{ker}\alpha$ 的一组自由基，这与 (a) 中给出的生成元一致，也与秩 $3$ 相符。
+  从定理 2.36 证明要点中的图的角度看：$F$ 的 Cayley 图是 $4$ 正则树 $T$，商图 $\operatorname{ker}\alpha\backslash T$ 有 $i = 2$ 个顶点（偶长字与奇长字两类）与 $in = 4$ 条边，其基本群的秩为 $4 - 2 + 1 = 3$。具体地，取右陪集代表系 $\{1, x\}$（它对应商图中由连接两顶点的一条 $x$-边构成的极大树），记 $\overline{g}$ 为 $(\operatorname{ker}\alpha)\, g$ 的代表元，Schreier 生成元 $t s\,\overline{ts}^{\,-1}$（$t \in \{1, x\}$，$s \in \{x, y\}$）依次为 $1$、$yx^{-1}$、$x^2$、$xy$，平凡的那个对应极大树中的边，非平凡的三个恰是 $w, u, v$，对应不在极大树中的其余三条边；按证明要点中的构造，它们构成 $\operatorname{ker}\alpha$ 的一组自由基，这与 (a) 中给出的生成元一致，也与秩 $3$ 相符。
 
 **2.5.** 置换按从右到左复合。对 $\sigma \in S_n$ 记 $\operatorname{Fix}(\sigma) = \{i \mid \sigma(i) = i\}$。先记下共轭公式：对 $g \in S_n$，
   
@@ -323,7 +323,7 @@ $$
 
   设 $K \trianglelefteq S_n$。$K \cap A_n$ 正规于 $A_n$，故等于 $1$ 或 $A_n$。若 $K \cap A_n = A_n$，则 $A_n \subseteq K$，而 $[S_n : A_n] = 2$，故 $K = A_n$ 或 $S_n$。若 $K \cap A_n = 1$，则 $K \to S_n/A_n \cong {\mathbb{Z}}/2$ 是单射，$|K| \le 2$。若 $K = \{1, \kappa\}$，正规性给出 $g\kappa g^{-1} = \kappa$ 对一切 $g \in S_n$ 成立，即 $\kappa \in Z(S_n)$。但 $Z(S_n) = 1$：若 $\kappa(i) = j \ne i$，取 $l \notin \{i, j\}$ 及 $\rho = (j\,l)$，则 $\rho\kappa\rho^{-1}(i) = \rho(j) = l \ne j = \kappa(i)$。故 $K = 1$。所以 $S_n$ 的正规子群只有 $1$、$A_n$、$S_n$。由此 $S_n \trianglerighteq A_n \trianglerighteq 1$ 是 $S_n$ 唯一的合成列：任一合成列的第二项 $G_1$ 是 $S_n$ 的真正规子群且 $S_n/G_1$ 为单群，而 $S_n/1 = S_n$ 不是单群，故 $G_1 = A_n$；$A_n$ 是单群，故下一项只能是 $1$。
 
-**2.6.** 先说明 (a) 中最后一个群的构造。令 $a = (123)$，$b = (12)(4567)$。由共轭公式 $bab^{-1} = (b(1)\,b(2)\,b(3)) = (213) = a^{-1}$，所以 $\langle a\rangle$ 被 $b$ 正规化，$\langle a\rangle\langle b\rangle$ 是子群；$b$ 的幂 $b, b^2 = (46)(57), b^3$ 都不在 $\langle a\rangle$ 中，故 $\langle a\rangle \cap \langle b\rangle = 1$，$|\langle a, b\rangle| = 3 \cdot 4 = 12$。由命题 2.25，它是 ${\mathbb{Z}}/3 \rtimes {\mathbb{Z}}/4$，其中 ${\mathbb{Z}}/4$ 的生成元以取逆作用于 ${\mathbb{Z}}/3$。脚本（SymPy 中点从 $0$ 编号，$D_6$ 取 $12$ 阶二面体群）如下：
+**2.6.** 先说明 (a) 中最后一个群的构造。令 $a = (123)$，$b = (12)(4567)$。由共轭公式 $bab^{-1} = (b(1)\,b(2)\,b(3)) = (213) = a^{-1}$，所以 $\langle a\rangle$ 被 $b$ 正规化，$\langle a\rangle\langle b\rangle$ 是子群；$b$ 的幂 $b, b^2 = (46)(57), b^3$ 都不在 $\langle a\rangle$ 中，故 $\langle a\rangle \cap \langle b\rangle = 1$，$|\langle a, b\rangle| = 3 \cdot 4 = 12$。由命题 2.29，它是 ${\mathbb{Z}}/3 \rtimes {\mathbb{Z}}/4$，其中 ${\mathbb{Z}}/4$ 的生成元以取逆作用于 ${\mathbb{Z}}/3$。脚本（SymPy 中点从 $0$ 编号，$D_6$ 取 $12$ 阶二面体群）如下：
 
 ```python
 from sympy.combinatorics import Permutation, PermutationGroup
@@ -390,9 +390,9 @@ print("lengths:", sorted(set(len(w) for w in found)), "count:", len(found))
 | ${\mathbb{Z}}/3 \rtimes {\mathbb{Z}}/4$ | $3$ | $1$ | $2, 2, 3$ | 否 | $1$ | $6$ |
 
   
-  解读：每个群都有 $n_2 = 1$ 或 $n_3 = 1$，且 $n_3 = 4$ 只出现在 $A_4$ 中、此时 $n_2 = 1$，与命题 2.12 中阶 $12$ 的论证一致，所以这些群都不是单群。幂零的恰是 $n_2 = n_3 = 1$ 的两个交换群，与定理 2.23 一致：${\mathbb{Z}}/12 \cong {\mathbb{Z}}/4 \times {\mathbb{Z}}/3$，${\mathbb{Z}}/2 \times {\mathbb{Z}}/6 \cong ({\mathbb{Z}}/2)^2 \times {\mathbb{Z}}/3$。五个群的合成因子（计重数）都是 $\{{\mathbb{Z}}/2, {\mathbb{Z}}/2, {\mathbb{Z}}/3\}$，再次说明合成因子不决定群。四元组 $(n_2, n_3, 2\text{ 阶元个数}, \text{最大阶})$ 依次为 $(1,1,1,12)$、$(1,1,3,6)$、$(1,4,3,3)$、$(3,1,7,6)$、$(3,1,1,6)$，两两不同，而它们都是同构不变量，所以五个群互不同构。
+  解读：每个群都有 $n_2 = 1$ 或 $n_3 = 1$，且 $n_3 = 4$ 只出现在 $A_4$ 中、此时 $n_2 = 1$，与命题 2.12 中阶 $12$ 的论证一致，所以这些群都不是单群。幂零的恰是 $n_2 = n_3 = 1$ 的两个交换群，与定理 2.27 一致：${\mathbb{Z}}/12 \cong {\mathbb{Z}}/4 \times {\mathbb{Z}}/3$，${\mathbb{Z}}/2 \times {\mathbb{Z}}/6 \cong ({\mathbb{Z}}/2)^2 \times {\mathbb{Z}}/3$。五个群的合成因子（计重数）都是 $\{{\mathbb{Z}}/2, {\mathbb{Z}}/2, {\mathbb{Z}}/3\}$，再次说明合成因子不决定群。四元组 $(n_2, n_3, 2\text{ 阶元个数}, \text{最大阶})$ 依次为 $(1,1,1,12)$、$(1,1,3,6)$、$(1,4,3,3)$、$(3,1,7,6)$、$(3,1,1,6)$，两两不同，而它们都是同构不变量，所以五个群互不同构。
 
-  **运行结果 (b)**：输出 `k = 2 reduced words checked: 1062880 trivial: 0` 与 `k = 3 reduced words checked: 1062880 trivial: 0`。长度为 $l$ 的非空既约字有 $4 \cdot 3^{l-1}$ 个，$\sum_{l=1}^{12} 4 \cdot 3^{l-1} = 2(3^{12} - 1) = 1062880$，所以全部长度不超过 $12$ 的非空既约字都检查过，没有一个等于单位阵。这与乒乓引理相符：对整数 $k \ge 2$，例 2.37 中的估计 $|x + kny| \ge k|y| - |x| > |y|$（$|x| < |y|$，$n \ne 0$）照样成立，故 $\langle g, h\rangle$ 对一切 $k \ge 2$ 都是秩 $2$ 自由群；有限枚举只是检验。
+  **运行结果 (b)**：输出 `k = 2 reduced words checked: 1062880 trivial: 0` 与 `k = 3 reduced words checked: 1062880 trivial: 0`。长度为 $l$ 的非空既约字有 $4 \cdot 3^{l-1}$ 个，$\sum_{l=1}^{12} 4 \cdot 3^{l-1} = 2(3^{12} - 1) = 1062880$，所以全部长度不超过 $12$ 的非空既约字都检查过，没有一个等于单位阵。这与乒乓引理相符：对整数 $k \ge 2$，例 2.42 中的估计 $|x + kny| \ge k|y| - |x| > |y|$（$|x| < |y|$，$n \ne 0$）照样成立，故 $\langle g, h\rangle$ 对一切 $k \ge 2$ 都是秩 $2$ 自由群；有限枚举只是检验。
 
   $k = 1$ 时（大写字母表示逆元，$G = g^{-1}$，$H = h^{-1}$）输出 `lengths: [6] count: 12`，即长度不超过 $6$ 的平凡既约字恰有 $12$ 个，且都长为 $6$：
   
@@ -404,7 +404,7 @@ $$
     \end{aligned}
 $$
 
-  它们恰是例 2.37 中的关系 $r = gh^{-1}ghg^{-1}h$（即 $\mathrm{gHghGh}$）的 $6$ 个循环置换，以及 $r^{-1} = h^{-1}gh^{-1}g^{-1}hg^{-1}$（即 $\mathrm{HgHGhG}$）的 $6$ 个循环置换。循环置换是共轭，故 $r = 1$ 推出这 $12$ 个字都等于 $1$；枚举表明长度 $6$ 的平凡既约字没有其他的。
+  它们恰是例 2.42 中的关系 $r = gh^{-1}ghg^{-1}h$（即 $\mathrm{gHghGh}$）的 $6$ 个循环置换，以及 $r^{-1} = h^{-1}gh^{-1}g^{-1}hg^{-1}$（即 $\mathrm{HgHGhG}$）的 $6$ 个循环置换。循环置换是共轭，故 $r = 1$ 推出这 $12$ 个字都等于 $1$；枚举表明长度 $6$ 的平凡既约字没有其他的。
 
 ## 第 3 章
 
@@ -445,7 +445,7 @@ $$
   \end{aligned}
 $$
 
-  $\langle \pi_2, \chi^{(2,1,1)} \rangle = \frac{18 - 12 - 6}{24} = 0$。故 $\pi_2 = \chi^{(4)} + \chi^{(3,1)} + \chi^{(2,2)}$，即 ${\mathbb{C}}[X_2] \cong {\mathbb{C}} \otimes (S^{(4)} \oplus S^{(3,1)} \oplus S^{(2,2)})$，维数 $1 + 3 + 2 = 6$，逐列相加也恢复 $(6, 2, 2, 0, 0)$。形状 $(2,2)$ 的 tabloid 由第一行这一二元子集决定，故 ${\mathbb{C}}[X_2] \cong {\mathbb{C}} \otimes_{\mathbb{Q}} U^{(2,2)}$，这正是命题 3.37 在 $\lambda = (2,2)$ 时的情形（$K_{(3,1),(2,2)} = K_{(4),(2,2)} = 1$）。
+  $\langle \pi_2, \chi^{(2,1,1)} \rangle = \frac{18 - 12 - 6}{24} = 0$。故 $\pi_2 = \chi^{(4)} + \chi^{(3,1)} + \chi^{(2,2)}$，即 ${\mathbb{C}}[X_2] \cong {\mathbb{C}} \otimes (S^{(4)} \oplus S^{(3,1)} \oplus S^{(2,2)})$，维数 $1 + 3 + 2 = 6$，逐列相加也恢复 $(6, 2, 2, 0, 0)$。形状 $(2,2)$ 的 tabloid 由第一行这一二元子集决定，故 ${\mathbb{C}}[X_2] \cong {\mathbb{C}} \otimes_{\mathbb{Q}} U^{(2,2)}$，这正是命题 3.42 在 $\lambda = (2,2)$ 时的情形（$K_{(3,1),(2,2)} = K_{(4),(2,2)} = 1$）。
 
   **完美匹配。** $g$ 固定匹配 $\{P, Q\}$ 当且仅当 $\{gP, gQ\} = \{P, Q\}$。$(12)$ 只固定 $\{\{1,2\},\{3,4\}\}$；$(12)(34)$ 固定全部三个；$(123)$ 把三个匹配轮换；$(1234)$ 只固定 $\{\{1,3\},\{2,4\}\}$。故 $\pi_3 = (3, 1, 3, 0, 1)$，且
   
@@ -457,7 +457,7 @@ $$
 
   记 $\varphi\colon S_4 \to \operatorname{Sym}(X_3) \cong S_3$ 为作用给出的同态。由 $\pi_3$ 的值，固定全部三个匹配的元素恰为 $e$ 与三个 $(12)(34)$ 型元素，故 $\operatorname{ker}\varphi = V_4$，$|\operatorname{im}\varphi| = 24/4 = 6$，$\varphi$ 是满射。按定义 $g e_m = e_{\varphi(g)m}$，${\mathbb{C}}[X_3]$ 就是 $S_3$ 在三元集上的自然置换表示经 $\varphi$ 的拉回。由例 3.16，后者为 $\chi^{(3)} + \chi^{(2,1)}$；$\varphi(g)$ 的不动点数 $\pi_3(g) = 3, 1, 3, 0, 1$ 表明 $\varphi(g)$ 分别是恒等、对换、恒等、3-轮换、对换，故 $\chi^{(2,1)} \circ \varphi = (2, 0, 2, -1, 0) = \chi^{(2,2)}$，与上面的分解一致。
 
-**3.3.** **(a)** 设 $V$ 是 $G$ 的不可约复表示。由 Maschke 定理与推论 3.6，$\operatorname{Res}^G_A V$ 是一维表示的直和，取其中一个一维子表示 $W$，则 $\operatorname{Hom}_A(W, \operatorname{Res}^G_A V) \ne 0$。由 Frobenius 互反律（定理 3.22），存在非零的 $G$-同态 $f\colon \operatorname{Ind}_A^G W \to V$。$\operatorname{im} f$ 是 $V$ 的非零子表示，由不可约性 $f$ 是满射，于是由命题 3.21(1)，$\dim V \le \dim \operatorname{Ind}_A^G W = [G : A]$。
+**3.3.** **(a)** 设 $V$ 是 $G$ 的不可约复表示。由 Maschke 定理与推论 3.6，$\operatorname{Res}^G_A V$ 是一维表示的直和，取其中一个一维子表示 $W$，则 $\operatorname{Hom}_A(W, \operatorname{Res}^G_A V) \ne 0$。由 Frobenius 互反律（定理 3.24），存在非零的 $G$-同态 $f\colon \operatorname{Ind}_A^G W \to V$。$\operatorname{im} f$ 是 $V$ 的非零子表示，由不可约性 $f$ 是满射，于是由命题 3.23(1)，$\dim V \le \dim \operatorname{Ind}_A^G W = [G : A]$。
 
   **(b)** 记 $D_n = \langle r, s \mid r^n = s^2 = 1,\ srs^{-1} = r^{-1} \rangle$，$|D_n| = 2n$。由 $srs^{-1}r^{-1} = r^{-2}$ 得 $\langle r^2 \rangle \subseteq [D_n, D_n]$；$\langle r^2 \rangle$ 是循环正规子群 $\langle r \rangle$ 的子群，因而在 $D_n$ 中正规（$s r^2 s^{-1} = r^{-2}$）。商群中 $\bar r^2 = 1$，故 $\bar s\bar r\bar s^{-1} = \bar r^{-1} = \bar r$，商群交换，从而 $[D_n, D_n] = \langle r^2 \rangle$。$n$ 奇时 $\langle r^2 \rangle = \langle r \rangle$，$D_n^{\mathrm{ab}} \cong {\mathbb{Z}}/2$；$n$ 偶时 $\langle r^2 \rangle$ 的阶为 $n/2$，$D_n^{\mathrm{ab}} \cong {\mathbb{Z}}/2 \times {\mathbb{Z}}/2$。
 
@@ -467,7 +467,7 @@ $$
 
 **3.4.** 记 $A = {\mathbb{Q}}[S_n]$，$n \ge 2$。
 
-  **(a)** $T_{(n-1,1)}$ 的行群为 $\{1, \dots, n-1\}$ 上的对称群 $S_{n-1}$，故 $U^{(n-1,1)} = \operatorname{Ind}_{S_{n-1}}^{S_n}{\mathbb{Q}} \cong {\mathbb{Q}}^n$ 是自然置换表示（命题 3.21(3)）。字典序大于 $(n-1,1)$ 的分拆 $\mu$ 必有 $\mu_1 = n$，即只有 $(n)$，而 $S^{(n)} = {\mathbb{Q}}$ 是平凡表示（例 3.36）。由命题 3.37，${\mathbb{Q}}^n \cong S^{(n-1,1)} \oplus {\mathbb{Q}}^{\oplus K}$。不变向量 $({\mathbb{Q}}^n)^{S_n}$ 由常向量组成（$S_n$ 传递），故 $\dim\operatorname{Hom}_A({\mathbb{Q}}, {\mathbb{Q}}^n) = 1$；又 $S^{(n)} \not\cong S^{(n-1,1)}$（定理 3.35(2)），由 Schur 引理 $\operatorname{Hom}_A({\mathbb{Q}}, S^{(n-1,1)}) = 0$，比较得 $K = 1$。
+  **(a)** $T_{(n-1,1)}$ 的行群为 $\{1, \dots, n-1\}$ 上的对称群 $S_{n-1}$，故 $U^{(n-1,1)} = \operatorname{Ind}_{S_{n-1}}^{S_n}{\mathbb{Q}} \cong {\mathbb{Q}}^n$ 是自然置换表示（命题 3.23(3)）。字典序大于 $(n-1,1)$ 的分拆 $\mu$ 必有 $\mu_1 = n$，即只有 $(n)$，而 $S^{(n)} = {\mathbb{Q}}$ 是平凡表示（例 3.41）。由命题 3.42，${\mathbb{Q}}^n \cong S^{(n-1,1)} \oplus {\mathbb{Q}}^{\oplus K}$。不变向量 $({\mathbb{Q}}^n)^{S_n}$ 由常向量组成（$S_n$ 传递），故 $\dim\operatorname{Hom}_A({\mathbb{Q}}, {\mathbb{Q}}^n) = 1$；又 $S^{(n)} \not\cong S^{(n-1,1)}$（定理 3.40(2)），由 Schur 引理 $\operatorname{Hom}_A({\mathbb{Q}}, S^{(n-1,1)}) = 0$，比较得 $K = 1$。
 
   另一方面，$L = {\mathbb{Q}}(1, \dots, 1)$ 与 $E = \{x : \sum_i x_i = 0\}$ 都是子表示，$(c, \dots, c) \in E$ 当且仅当 $nc = 0$，故 $L \cap E = 0$，比较维数得 ${\mathbb{Q}}^n = L \oplus E$。对每个不可约 $A$-模 $U$，$\operatorname{Hom}_A(U, -)$ 与直和交换，由两种分解得
   
@@ -483,7 +483,7 @@ $$
 \langle \chi^{(n-1,1)}, \chi^{(n-1,1)} \rangle = \frac{1}{n!}\sum_\sigma \bigl(\operatorname{fix}(\sigma)^2 - 2\operatorname{fix}(\sigma) + 1\bigr) = 2 - 2 + 1 = 1.
 $$
 
-  **(c)** 设 $n \ge 4$。对 $\lambda = (n-2, 2)$，$\lambda'$ 的前两列长 $2$，其余 $n-4$ 列长 $1$。第一行钩长为 $n-1, n-2$ 以及 $n-4, n-5, \dots, 1$，第二行为 $2, 1$，乘积为 $2(n-1)(n-2)(n-4)!$。由定理 3.38，
+  **(c)** 设 $n \ge 4$。对 $\lambda = (n-2, 2)$，$\lambda'$ 的前两列长 $2$，其余 $n-4$ 列长 $1$。第一行钩长为 $n-1, n-2$ 以及 $n-4, n-5, \dots, 1$，第二行为 $2, 1$，乘积为 $2(n-1)(n-2)(n-4)!$。由定理 3.43，
   
 $$
 \dim S^{(n-2,2)} = \frac{n!}{2(n-1)(n-2)(n-4)!} = \frac{n(n-3)}{2}.
@@ -513,7 +513,7 @@ $$
 
   **(d)** 设在某组基下所有 $\rho(g)$ 都是实矩阵，把 $V$ 等同于 ${\mathbb{C}}^d$，令 $B(x, y) = \sum_{g \in G}(\rho(g)x)^{\mathsf T}\rho(g)y$。它是对称双线性型，且以 $gh$ 代换 $g$ 得 $B(\rho(h)x, \rho(h)y) = B(x, y)$。对实向量 $x = e_1$，每个 $\rho(g)e_1$ 是非零实向量，$B(e_1, e_1) = \sum_g \|\rho(g)e_1\|^2 > 0$，故 $B \ne 0$，由 (c) 得 $\nu(\chi) = 1$。例 3.19 算出 $Q_8$ 的二维不可约表示 $\nu = -1 \ne 1$，故它不能由实矩阵实现；相应的不变交错型可以具体写出：取 $i \mapsto \operatorname{diag}(i, -i)$，$j \mapsto \left(\begin{smallmatrix} 0 & 1 \\ -1 & 0 \end{smallmatrix}\right)$，像落在 $\mathrm{SL}_2({\mathbb{C}})$ 中，$B(x, y) = x_1y_2 - x_2y_1 = \det(x, y)$ 不变。
 
-**3.6.** 理论依据先说明 (b)。$r(g) = |\{x \in G : x^2 = g\}|$ 是类函数（$x \mapsto hxh^{-1}$ 把 $g$ 的平方根双射到 $hgh^{-1}$ 的平方根）。按 $x$ 重排求和，$\langle r, \chi \rangle_G = \frac{1}{|G|}\sum_{x}\overline{\chi(x^2)} = \overline{\nu(\chi)} = \nu(\chi)$，由定理 3.13，$r = \sum_{\chi \in \operatorname{Irr}(G)} \nu(\chi)\chi$。在 $g = 1$ 处取值：满足 $x^2 = 1$ 的元素个数等于 $\sum_\chi \nu(\chi)\chi(1)$。对 $S_n$，由定理 3.35(3) 每个不可约表示可由有理矩阵实现，由习题 3.5(d) 全部 $\nu = 1$，结合钩长公式得 $\sum_{\lambda \vdash n} f^\lambda = |\{\sigma \in S_n : \sigma^2 = 1\}|$。下面的程序沿用第 3.4 节由 Young 规则生成特征标表的算法，另加轮换型函数以求 $g^2$ 所在的类，用于计算 $\nu$ 与 (c) 中的 $\operatorname{Sym}^2$、$\bigwedge^2$。
+**3.6.** 理论依据先说明 (b)。$r(g) = |\{x \in G : x^2 = g\}|$ 是类函数（$x \mapsto hxh^{-1}$ 把 $g$ 的平方根双射到 $hgh^{-1}$ 的平方根）。按 $x$ 重排求和，$\langle r, \chi \rangle_G = \frac{1}{|G|}\sum_{x}\overline{\chi(x^2)} = \overline{\nu(\chi)} = \nu(\chi)$，由定理 3.13，$r = \sum_{\chi \in \operatorname{Irr}(G)} \nu(\chi)\chi$。在 $g = 1$ 处取值：满足 $x^2 = 1$ 的元素个数等于 $\sum_\chi \nu(\chi)\chi(1)$。对 $S_n$，由定理 3.40(3) 每个不可约表示可由有理矩阵实现，由习题 3.5(d) 全部 $\nu = 1$，结合钩长公式得 $\sum_{\lambda \vdash n} f^\lambda = |\{\sigma \in S_n : \sigma^2 = 1\}|$。下面的程序沿用第 3.4 节由 Young 规则生成特征标表的算法，另加轮换型函数以求 $g^2$ 所在的类，用于计算 $\nu$ 与 (c) 中的 $\operatorname{Sym}^2$、$\bigwedge^2$。
 
 ```python
 from itertools import combinations, permutations
@@ -640,7 +640,7 @@ $$
 
   故 ${\mathfrak{p}}^2 = (2) $。于是 ${\mathfrak{p}}$ 不是主理想而 ${\mathfrak{p}}^2$ 是，${\mathfrak{p}}$ 的类在理想类群中的阶为 $2$（第 11 章）。
 
-**4.2.** 布尔环 $B$ 交换且 $2x = 0$（见定义 4.52 后的说明），并且由 $x^2 = x$ 归纳得 $x^n = x$ 对一切 $n \ge 1$ 成立。
+**4.2.** 布尔环 $B$ 交换且 $2x = 0$（见定义 4.62 后的说明），并且由 $x^2 = x$ 归纳得 $x^n = x$ 对一切 $n \ge 1$ 成立。
 
   **(a)** 令 $c = a + b + ab$。由 $a^2 = a$、$b^2 = b$ 与 $2ab = 0$，
   
@@ -650,7 +650,7 @@ $$
 
   故 $a, b \in (c)$；又 $c \in (a, b)$，所以 $(a, b) = (c)$。对生成元个数归纳：若 $(a_1, \dots, a_{m-1}) = (c')$，则 $(a_1, \dots, a_m) = (c', a_m)$，再用两个生成元的情形即得它是主理想。
 
-  **(b)** 若 $x^n = 0$，则 $x = x^n = 0$，故 $\operatorname{nil}(B) = 0$。设 $x \in J(B)$。由定理 4.11(3)（取 $r = s = 1$），$e = 1 - x$ 是单位；而 $e^2 = 1 - 2x + x^2 = 1 - x = e$，两边乘以 $e^{-1}$ 得 $e = 1$，即 $x = 0$。故 $J(B) = \operatorname{nil}(B) = 0$。也可以这样看：由命题 4.54，$B$ 的素理想都是极大理想，于是作为极大理想之交的 $J(B)$ 与作为素理想之交的 $\operatorname{nil}(B)$（定理 4.2(3)）是同一族理想之交。
+  **(b)** 若 $x^n = 0$，则 $x = x^n = 0$，故 $\operatorname{nil}(B) = 0$。设 $x \in J(B)$。由定理 4.11(3)（取 $r = s = 1$），$e = 1 - x$ 是单位；而 $e^2 = 1 - 2x + x^2 = 1 - x = e$，两边乘以 $e^{-1}$ 得 $e = 1$，即 $x = 0$。故 $J(B) = \operatorname{nil}(B) = 0$。也可以这样看：由命题 4.64，$B$ 的素理想都是极大理想，于是作为极大理想之交的 $J(B)$ 与作为素理想之交的 $\operatorname{nil}(B)$（定理 4.2(3)）是同一族理想之交。
 
   **(c)** 设 $B$ 有限。若 $B = 0$，则 $B = {\mathbb{F}}_2^0$。否则 $B$ 有极大理想（定理 4.2(1)），且只有有限多个，记为 ${\mathfrak{m}}_1, \dots, {\mathfrak{m}}_n$。两个不同的极大理想满足 ${\mathfrak{m}}_i + {\mathfrak{m}}_j = B$，由中国剩余定理，
   
@@ -658,17 +658,17 @@ $$
 B / ({\mathfrak{m}}_1 \cap \cdots \cap {\mathfrak{m}}_n) \cong B/{\mathfrak{m}}_1 \times \cdots \times B/{\mathfrak{m}}_n.
 $$
 
-  由 (b)，${\mathfrak{m}}_1 \cap \cdots \cap {\mathfrak{m}}_n = J(B) = 0$；由命题 4.54，每个 $B/{\mathfrak{m}}_l \cong {\mathbb{F}}_2$。故 $B \cong {\mathbb{F}}_2^n$，其中 $n = |\operatorname{Spec} B|$，$|B| = 2^n$。在定理 4.53 的对应下，这就是“有限布尔代数同构于幂集”：${\mathbb{F}}_2^n \cong \mathcal{P}(\{1, \dots, n\})$（例 4.55(1)）。
+  由 (b)，${\mathfrak{m}}_1 \cap \cdots \cap {\mathfrak{m}}_n = J(B) = 0$；由命题 4.64，每个 $B/{\mathfrak{m}}_l \cong {\mathbb{F}}_2$。故 $B \cong {\mathbb{F}}_2^n$，其中 $n = |\operatorname{Spec} B|$，$|B| = 2^n$。在定理 4.63 的对应下，这就是“有限布尔代数同构于幂集”：${\mathbb{F}}_2^n \cong \mathcal{P}(\{1, \dots, n\})$（例 4.65(1)）。
 
 **4.3.** **(a)** $p$ 为奇素数时 $x \ne -x$（$x \ne 0$），而 $x^2 = y^2 \iff y = \pm x$，故平方映射在 ${\mathbb{F}}_p^\times$ 上是 $2$ 对 $1$ 的，非零平方恰有 $(p-1)/2$ 个，连同 $0$ 得 $|\{x^2\}| = (p+1)/2$。$\{-1 - y^2\}$ 是 $\{y^2\}$ 在双射 $t \mapsto -1 - t$ 下的像，也有 $(p+1)/2$ 个元素。两集合元素个数之和 $p + 1 > p$，故二者相交：有 $x, y$ 使 $x^2 = -1 - y^2$，即 $x^2 + y^2 = -1$。
 
-  $\operatorname{char} {\mathbb{F}}_p \ne 2$，对 $(-1, -1)_{{\mathbb{F}}_p}$，命题 4.26 中的范数为 $\operatorname{N}(w + x_1 i + x_2 j + x_3 ij) = w^2 + x_1^2 + x_2^2 + x_3^2$。取 $z = 1 + x i + y j \ne 0$，则 $\operatorname{N}(z) = 1 + x^2 + y^2 = 0$，由该命题的二择一，$(-1, -1)_{{\mathbb{F}}_p} \cong M_2({\mathbb{F}}_p)$。这与 Wedderburn 小定理（定理 4.28(2)）相符：若它是除代数，则作为有限除环必交换，但 $ij = -ji \ne ji$。
+  $\operatorname{char} {\mathbb{F}}_p \ne 2$，对 $(-1, -1)_{{\mathbb{F}}_p}$，命题 4.31 中的范数为 $\operatorname{N}(w + x_1 i + x_2 j + x_3 ij) = w^2 + x_1^2 + x_2^2 + x_3^2$。取 $z = 1 + x i + y j \ne 0$，则 $\operatorname{N}(z) = 1 + x^2 + y^2 = 0$，由该命题的二择一，$(-1, -1)_{{\mathbb{F}}_p} \cong M_2({\mathbb{F}}_p)$。这与 Wedderburn 小定理（定理 4.33(2)）相符：若它是除代数，则作为有限除环必交换，但 $ij = -ji \ne ji$。
 
   **(b)** 对扩域 $L/k$，$(a, b)_k \otimes_k L$ 以 $1 \otimes 1, i \otimes 1, j \otimes 1, ij \otimes 1$ 为 $L$-基，结构常数与 $(a, b)_k$ 相同，故 $(a, b)_k \otimes_k L \cong (a, b)_L$。
 
-  取 $L = {\mathbb{Q}}(\sqrt{-1})$，记标量 $\iota = \sqrt{-1} \in L$（以区别于四元数单位 $i$）。$z = \iota + i \ne 0$ 的范数为 $\iota^2 + 1 = 0$，由命题 4.26，$(-1, -1)_L \cong M_2(L)$。
+  取 $L = {\mathbb{Q}}(\sqrt{-1})$，记标量 $\iota = \sqrt{-1} \in L$（以区别于四元数单位 $i$）。$z = \iota + i \ne 0$ 的范数为 $\iota^2 + 1 = 0$，由命题 4.31，$(-1, -1)_L \cong M_2(L)$。
 
-  取 $L = {\mathbb{Q}}(\sqrt 2) \subset {\mathbb{R}}$。对 $x \in (-1, -1)_L$，$\operatorname{N}(x) = w^2 + x_1^2 + x_2^2 + x_3^2$ 是实数的平方和，为零当且仅当 $x = 0$；由命题 4.26，$(-1, -1)_L$ 是除代数。区别在于 ${\mathbb{Q}}(\sqrt{-1})$ 中 $-1$ 是平方，而 ${\mathbb{Q}}(\sqrt 2)$ 可嵌入 ${\mathbb{R}}$，范数在其上仍正定。
+  取 $L = {\mathbb{Q}}(\sqrt 2) \subset {\mathbb{R}}$。对 $x \in (-1, -1)_L$，$\operatorname{N}(x) = w^2 + x_1^2 + x_2^2 + x_3^2$ 是实数的平方和，为零当且仅当 $x = 0$；由命题 4.31，$(-1, -1)_L$ 是除代数。区别在于 ${\mathbb{Q}}(\sqrt{-1})$ 中 $-1$ 是平方，而 ${\mathbb{Q}}(\sqrt 2)$ 可嵌入 ${\mathbb{R}}$，范数在其上仍正定。
 
   **(c)** 记 $A = (a, b)_k$。$x \mapsto \bar x$ 是 $k$-线性的且 $\bar{\bar x} = x$，因而是双射。只需证 $\overline{xy} = \bar y\,\bar x$，这正说明它是 $A$ 到 $A^{\mathrm{op}}$ 的代数同构。两边关于 $(x, y)$ 双线性，只需对基元 $u, v \in \{1, i, j, ij\}$ 验证；$u$ 或 $v$ 为 $1$ 时显然。对 $u, v \in \{i, j, ij\}$ 有 $\bar v\,\bar u = (-v)(-u) = vu$，需证 $\overline{uv} = vu$。若 $u = v$，则 $u^2 \in \{a, b, -ab\} \subseteq k$，$\overline{u^2} = u^2$。若 $u \ne v$，由
   
@@ -678,9 +678,9 @@ $$
 
   与 $ij = -ji$ 知 $i, j, ij$ 两两反交换，且 $uv$ 落在 $i, j, ij$ 的张成中，于是 $\overline{uv} = -uv = vu$。
 
-  由定义 4.24，$[A]^{-1} = [A^{\mathrm{op}}] = [A]$，故 $[A]^2 = 1$，$[A]$ 的阶整除 $2$。取 $k = {\mathbb{Q}}$、$A = (-1, -1)_{\mathbb{Q}}$：它是 $4$ 维中心除代数（例 4.27(1)），按定义 4.24，$[A] = [{\mathbb{Q}}]$ 当且仅当 $A$ 的中心除代数部分同构于 ${\mathbb{Q}}$，而这里该部分就是 $A$ 本身，$\dim_{\mathbb{Q}} A = 4 \ne 1$。故 $[A] \ne [{\mathbb{Q}}]$，$[A]$ 是 $\operatorname{Br}({\mathbb{Q}})$ 中的 $2$ 阶元。由 (b)，它在基变换到 ${\mathbb{Q}}(\sqrt{-1})$ 后变为平凡类，在基变换到 ${\mathbb{Q}}(\sqrt 2)$ 后仍非平凡。
+  由定义 4.29，$[A]^{-1} = [A^{\mathrm{op}}] = [A]$，故 $[A]^2 = 1$，$[A]$ 的阶整除 $2$。取 $k = {\mathbb{Q}}$、$A = (-1, -1)_{\mathbb{Q}}$：它是 $4$ 维中心除代数（例 4.32(1)），按定义 4.29，$[A] = [{\mathbb{Q}}]$ 当且仅当 $A$ 的中心除代数部分同构于 ${\mathbb{Q}}$，而这里该部分就是 $A$ 本身，$\dim_{\mathbb{Q}} A = 4 \ne 1$。故 $[A] \ne [{\mathbb{Q}}]$，$[A]$ 是 $\operatorname{Br}({\mathbb{Q}})$ 中的 $2$ 阶元。由 (b)，它在基变换到 ${\mathbb{Q}}(\sqrt{-1})$ 后变为平凡类，在基变换到 ${\mathbb{Q}}(\sqrt 2)$ 后仍非平凡。
 
-**4.4.** **(a)** $K$ 的两个箭头都满足 $s = 1$、$t = 2$。由命题 4.34，
+**4.4.** **(a)** $K$ 的两个箭头都满足 $s = 1$、$t = 2$。由命题 4.41，
   
 $$
 \langle x, y \rangle = x_1 y_1 + x_2 y_2 - 2 x_1 y_2,
@@ -698,7 +698,7 @@ $$
 
   $\varphi$ 是同构当且仅当 $\varphi_1, \varphi_2 \ne 0$。若存在这样的 $\varphi$，令 $c = \varphi_2/\varphi_1 \in k^\times$，交换条件化为 $(\lambda', \mu') = c(\lambda, \mu)$，即 $[\lambda : \mu] = [\lambda' : \mu']$。反之，若 $(\lambda', \mu') = c(\lambda, \mu)$，$c \in k^\times$，则 $(\varphi_1, \varphi_2) = (1, c)$ 是同构。
 
-  **(c)** $\underline{\dim}\, V = (1, 1)$ 且 $q_K(1, 1) = 0$，由命题 4.34 与 (b)，
+  **(c)** $\underline{\dim}\, V = (1, 1)$ 且 $q_K(1, 1) = 0$，由命题 4.41 与 (b)，
   
 $$
 \dim \operatorname{Ext}^1(V, V) = \dim \operatorname{End}(V) - q_K(1, 1) = 1.
@@ -706,7 +706,7 @@ $$
 
   非平凡的自扩张可以具体写出。设 $\lambda \ne 0$（$\mu \ne 0$ 时交换两个箭头的角色），令 $E_1 = E_2 = k^2$，$E_\alpha = \lambda I$，$E_\beta = \mu I + N$，$N = \left(\begin{smallmatrix} 0 & 1 \\ 0 & 0 \end{smallmatrix}\right)$。两顶点处的第一个坐标轴构成同构于 $V$ 的子表示，商表示也同构于 $V$。若 $E \cong V \oplus V$，同构 $(\varphi_1, \varphi_2)$ 满足 $\lambda\varphi_1 = \varphi_2 \lambda$ 与 $\mu\varphi_1 = \varphi_2 E_\beta$，于是 $\varphi_1 = \varphi_2$，$E_\beta = \varphi_1^{-1}\mu\varphi_1 = \mu I$，与 $N \ne 0$ 矛盾。
 
-  当 $k$ 无限时 ${\mathbb{P}}^1(k)$ 是无限集，由 (b)，$[\lambda : \mu]$ 取遍 ${\mathbb{P}}^1(k)$ 时 $V_{\lambda, \mu}$ 给出无穷多个两两不同构的不可分解表示，$K$ 不是有限表示型。这与 Gabriel 定理一致：$K$ 的底图有二重边，$q_K(1, 1) = 0$，$q_K$ 不正定，不是 ADE 型；对代数闭的 $k$，定理 4.40(1) 断言不可分解表示有无穷多个，上面对任意无限域直接给出了这样的族。从 Gabriel 定理证明第四步的角度看：$\alpha = (1, 1)$ 时 $G(\alpha) = (k^\times)^2$ 以 $(g_1, g_2) \cdot (\lambda, \mu) = (g_2 g_1^{-1}\lambda, g_2 g_1^{-1}\mu)$ 作用在 $2$ 维空间 $k^2$ 上，标量平凡地作用，轨道至多 $1$ 维；非零向量 $(\lambda, \mu)$ 的轨道是 $k^\times(\lambda, \mu)$，即过原点的直线去掉原点，这些轨道恰由 $[\lambda : \mu] \in {\mathbb{P}}^1(k)$ 标记。
+  当 $k$ 无限时 ${\mathbb{P}}^1(k)$ 是无限集，由 (b)，$[\lambda : \mu]$ 取遍 ${\mathbb{P}}^1(k)$ 时 $V_{\lambda, \mu}$ 给出无穷多个两两不同构的不可分解表示，$K$ 不是有限表示型。这与 Gabriel 定理一致：$K$ 的底图有二重边，$q_K(1, 1) = 0$，$q_K$ 不正定，不是 ADE 型；对代数闭的 $k$，定理 4.47(1) 断言不可分解表示有无穷多个，上面对任意无限域直接给出了这样的族。从 Gabriel 定理证明第四步的角度看：$\alpha = (1, 1)$ 时 $G(\alpha) = (k^\times)^2$ 以 $(g_1, g_2) \cdot (\lambda, \mu) = (g_2 g_1^{-1}\lambda, g_2 g_1^{-1}\mu)$ 作用在 $2$ 维空间 $k^2$ 上，标量平凡地作用，轨道至多 $1$ 维；非零向量 $(\lambda, \mu)$ 的轨道是 $k^\times(\lambda, \mu)$，即过原点的直线去掉原点，这些轨道恰由 $[\lambda : \mu] \in {\mathbb{P}}^1(k)$ 标记。
 
 **4.5.** **(a)** 设 $R$ 是欧氏整环但不是域，则非零非单位之集非空；$\delta$ 取值于 ${\mathbb{N}}$，可在其中取 $\delta(u)$ 最小的 $u$。对 $x \in R$ 作带余除法 $x = qu + r$，$r = 0$ 或 $\delta(r) < \delta(u)$。后一情形 $r \ne 0$，由 $u$ 的最小性 $r$ 不是非零非单位，故 $r$ 是单位。所以 $u$ 是万有旁因子。
 
@@ -812,9 +812,9 @@ $$
 \begin{gathered} 0001,\ 0010,\ 0100,\ 1000,\ 0011,\ 0101, \\ 1001,\ 0111,\ 1011,\ 1101,\ 1111,\ 1112, \end{gathered}
 $$
 
-  个数 $12 = n(n-1)$（$n = 4$），与定理 4.40(2) 相符。`positive or negative: True` 印证引理 4.38(2)；`highest root: [(1, 1, 1, 2)]` 说明 $(1,1,1,2)$ 逐坐标大于等于每个正根，手算 $q(1,1,1,2) = 7 - 2 \cdot 3 = 1$。`orbit of simple roots == roots: True`：单根在 Weyl 群下的轨道恰为全部 $24$ 个根；Gabriel 定理证明的第三步正是对每个正根具体找出这样的单反射序列。由例 4.43，最高根对应 $k^2$ 中三条两两不同的直线。
+  个数 $12 = n(n-1)$（$n = 4$），与定理 4.47(2) 相符。`positive or negative: True` 印证引理 4.45(2)；`highest root: [(1, 1, 1, 2)]` 说明 $(1,1,1,2)$ 逐坐标大于等于每个正根，手算 $q(1,1,1,2) = 7 - 2 \cdot 3 = 1$。`orbit of simple roots == roots: True`：单根在 Weyl 群下的轨道恰为全部 $24$ 个根；Gabriel 定理证明的第三步正是对每个正根具体找出这样的单反射序列。由例 4.50，最高根对应 $k^2$ 中三条两两不同的直线。
 
-  (b) 输出 `J(L): [2, 3, 4, 5, 8, 9]`，即素数幂 $2 < 4 < 8$、$3 < 9$ 与 $5$ 三条链；下集个数与因子个数都是 $24 = 4 \cdot 3 \cdot 2$。`eta onto down-sets: True` 表明 $\eta$ 是满射，两边元素个数相同，故为双射；`lattice map: True` 表明 $\eta$ 把 $\operatorname{lcm}$ 变为并、$\gcd$ 变为交。这正是定理 4.49 与例 4.50 在 $n = 360 = 2^3 \cdot 3^2 \cdot 5$ 时的情形。
+  (b) 输出 `J(L): [2, 3, 4, 5, 8, 9]`，即素数幂 $2 < 4 < 8$、$3 < 9$ 与 $5$ 三条链；下集个数与因子个数都是 $24 = 4 \cdot 3 \cdot 2$。`eta onto down-sets: True` 表明 $\eta$ 是满射，两边元素个数相同，故为双射；`lattice map: True` 表明 $\eta$ 把 $\operatorname{lcm}$ 变为并、$\gcd$ 变为交。这正是定理 4.59 与例 4.60 在 $n = 360 = 2^3 \cdot 3^2 \cdot 5$ 时的情形。
 
   (c) 输出 `q = (x1 - x2)**2`，与习题 4.4(a) 一致；$\{-2, \dots, 2\}^2$ 中的非零迷向向量为 $\pm(1, 1)$、$\pm(2, 2)$，即 $\delta = (1, 1)$ 的倍数。$C = \left(\begin{smallmatrix} 2 & -2 \\ -2 & 2 \end{smallmatrix}\right)$ 的主子式为 $2, 2$（$1 \times 1$）与 $0$（$2 \times 2$），全部非负，故 $q$ 半正定；$\det C = 0$，故 $q$ 不正定。特征值为 $4$ 与 $0$，核由 $(1, 1) = \delta$ 张成，与 $q(\delta) = 0$ 相符。与 (a) 对照：$D_4$ 的最小特征值 $2 - \sqrt3 > 0$，$q$ 正定，正根有限；Kronecker 箭图的最小特征值为 $0$，$q$ 在 $\delta$ 方向退化，对应习题 4.4 中以 ${\mathbb{P}}^1(k)$ 为参数的不可分解表示族。
 
@@ -1075,7 +1075,7 @@ $$
 
   由 (2)，$C_a$ 与 $C_b$ 共轭当且仅当 $f_a - f_b \in B^1$，即 $a \equiv b \pmod 2$。所以补群恰好分成两个共轭类：$a$ 为偶数的一类含 $C_0 = \{(0, 1), (0, \tau)\}$，$a$ 为奇数的一类含 $C_1 = \{(0, 1), (1, \tau)\}$。直接验算也可看出这一点：$(m, 1)(a, \tau)(m, 1)^{-1} = (m + a, \tau)(-m, 1) = (a + 2m, \tau)$。几何上，$(m, g)$ 经 $t \mapsto m + gt$（$\tau t = -t$）忠实地作用于 ${\mathbb{R}}$，$(a, \tau)$ 是关于 $a/2$ 的反射；两个共轭类分别由以整数点为中心与以半整数点为中心的反射组成。
 
-**6.2.** $A = k[x]/(x^2)$ 以 $1, x$ 为基。$A$ 交换，故 $Z(A) = A$，$[A, A] = 0$；由命题 6.17，$\mathit{HH}^0(A) = Z(A)$，$\mathit{HH}_0(A) = A/[A, A] = A$，三者的维数都是 $2$，与 $\operatorname{char} k$ 无关。
+**6.2.** $A = k[x]/(x^2)$ 以 $1, x$ 为基。$A$ 交换，故 $Z(A) = A$，$[A, A] = 0$；由命题 6.22，$\mathit{HH}^0(A) = Z(A)$，$\mathit{HH}_0(A) = A/[A, A] = A$，三者的维数都是 $2$，与 $\operatorname{char} k$ 无关。
 
   设 $D \in \operatorname{Der}_k(A)$。由 $D(1) = D(1 \cdot 1) = 2D(1)$ 得 $D(1) = 0$，故 $D$ 由 $u = D(x)$ 决定。反之对 $u \in A$，令 $D_u(c_0 + c_1x) = c_1u$。取 $p = a_0 + a_1x$、$q = b_0 + b_1x$，则 $pq = a_0b_0 + (a_0b_1 + a_1b_0)x$，
   
@@ -1091,7 +1091,7 @@ $$
 - $\operatorname{char} k \ne 2$：$\alpha = 0$，$\operatorname{Der}_k(A) = k \cdot x\frac{\mathrm{d}}{\mathrm{d}x}$，维数为 $1$。
 - $\operatorname{char} k = 2$：没有限制，$\operatorname{Der}_k(A) = k\frac{\mathrm{d}}{\mathrm{d}x} \oplus k \cdot x\frac{\mathrm{d}}{\mathrm{d}x}$，维数为 $2$。
 
-  差别的来源是：$\frac{\mathrm{d}}{\mathrm{d}x}$ 下降为商代数 $k[x]/(x^2)$ 的导子当且仅当它保持理想 $(x^2)$，即 $2x \in (x^2)$，这恰好等价于 $\operatorname{char} k = 2$。$A$ 交换，内导子 $a \mapsto am - ma$ 全为零，由命题 6.17，$\mathit{HH}^1(A) = \operatorname{Der}_k(A)$，维数在 $\operatorname{char} k \ne 2$ 时为 $1$，在 $\operatorname{char} k = 2$ 时为 $2$。两种情形都有 $\mathit{HH}^1(A) \ne 0$，由命题 6.24，$A$ 不是可分代数。
+  差别的来源是：$\frac{\mathrm{d}}{\mathrm{d}x}$ 下降为商代数 $k[x]/(x^2)$ 的导子当且仅当它保持理想 $(x^2)$，即 $2x \in (x^2)$，这恰好等价于 $\operatorname{char} k = 2$。$A$ 交换，内导子 $a \mapsto am - ma$ 全为零，由命题 6.22，$\mathit{HH}^1(A) = \operatorname{Der}_k(A)$，维数在 $\operatorname{char} k \ne 2$ 时为 $1$，在 $\operatorname{char} k = 2$ 时为 $2$。两种情形都有 $\mathit{HH}^1(A) \ne 0$，由命题 6.29，$A$ 不是可分代数。
 
 **6.3.** **(a)** 记 $r = |G|$，$s = |M|$。由 Lagrange 定理 $sM = 0$。因 $\gcd(r, s) = 1$，存在整数 $a, b$ 使 $ar + bs = 1$。设 $n \ge 1$，$f \in Z^n(G, M)$。由定理 6.11，存在 $c \in C^{n-1}(G, M)$ 使 $rf = d^{n-1}c$；又 $f$ 取值于 $M$，故 $sf = 0$。于是
   
@@ -1132,17 +1132,17 @@ $$
 - $\operatorname{char} k = 2$：微分全为零，$\mathit{HH}^n(A) \cong A$，$\dim_k\mathit{HH}^n(A) = 2$ 对一切 $n \ge 0$ 成立。
 - $\operatorname{char} k \ne 2$：$2x\cdot(\alpha + \beta x) = 2\alpha x$，核与像都是 $kx$。于是 $\mathit{HH}^0(A) = A$（维数 $2$）；$n$ 为奇数时 $\mathit{HH}^n(A) = \operatorname{ker}(2x\cdot) = kx$；$n \ge 2$ 为偶数时 $\mathit{HH}^n(A) = A/kx$。$n \ge 1$ 时维数都是 $1$。
 
-  *与习题 6.2 对照*。$\mathit{HH}^0$ 的维数 $2$ 与 $Z(A)$ 一致。对 $\mathit{HH}^1$，取提升 $\mathrm{id}_A$ 的链映射 $P_\bullet \to B_\bullet$（命题 6.14 的 Bar 分解）：$P_0 = A^e = B_0$ 上取恒等，$P_1 \to B_1$ 取 $1 \mapsto 1 \otimes x \otimes 1$，因为 $b'(1 \otimes x \otimes 1) = x \otimes 1 - 1 \otimes x = u$；由比较定理（第 5.3 节），它可延拓为链映射并诱导上同调同构。在一次上，Hochschild $1$-上循环（即导子 $D$）被送到 $D(x) \in A$。故 $\mathit{HH}^1(A) \cong \operatorname{ker}(2x\cdot)$，$D \mapsto D(x)$，条件 $2x\,D(x) = 0$ 正是习题 6.2 中的条件 $2xu = 0$，维数 $1$ 或 $2$ 与那里一致。
+  *与习题 6.2 对照*。$\mathit{HH}^0$ 的维数 $2$ 与 $Z(A)$ 一致。对 $\mathit{HH}^1$，取提升 $\mathrm{id}_A$ 的链映射 $P_\bullet \to B_\bullet$（命题 6.19 的 Bar 分解）：$P_0 = A^e = B_0$ 上取恒等，$P_1 \to B_1$ 取 $1 \mapsto 1 \otimes x \otimes 1$，因为 $b'(1 \otimes x \otimes 1) = x \otimes 1 - 1 \otimes x = u$；由比较定理（第 5.3 节），它可延拓为链映射并诱导上同调同构。在一次上，Hochschild $1$-上循环（即导子 $D$）被送到 $D(x) \in A$。故 $\mathit{HH}^1(A) \cong \operatorname{ker}(2x\cdot)$，$D \mapsto D(x)$，条件 $2x\,D(x) = 0$ 正是习题 6.2 中的条件 $2xu = 0$，维数 $1$ 或 $2$ 与那里一致。
 
-  与 $k[x]$（例 6.21，$\mathit{HH}^{\ge 2} = 0$）不同，$\mathit{HH}^n(A)$ 对一切 $n$ 非零，分解无限长且以 $2$ 为周期，HKR 定理的光滑性假设在此不成立。$\mathit{HH}^2(A) \ne 0$ 可由具体形变看出：令 $\mu_1(x, x) = 1$，$\mu_1$ 在其余基元对上为 $0$，则 $\mu + t\mu_1$ 就是 $k[x, t]/(x^2 - t, t^2) \cong k[x]/(x^4)$ 的乘法，结合，故 $\delta\mu_1 = 0$。若它等价于平凡形变，则有 $\phi = \mathrm{id} + t\phi_1$ 使 $\phi(x) \ast \phi(x) = \phi(x^2) = 0$；但写 $\phi_1(x) = \alpha + \beta x$，有 $\phi(x) \ast \phi(x) = x \ast x + 2tx(\alpha + \beta x) = t + 2\alpha tx \ne 0$。由定理 6.19，$[\mu_1] \ne 0$；$\operatorname{char} k \ne 2$ 时它张成 $\mathit{HH}^2(A) \cong k$。
+  与 $k[x]$（例 6.26，$\mathit{HH}^{\ge 2} = 0$）不同，$\mathit{HH}^n(A)$ 对一切 $n$ 非零，分解无限长且以 $2$ 为周期，HKR 定理的光滑性假设在此不成立。$\mathit{HH}^2(A) \ne 0$ 可由具体形变看出：令 $\mu_1(x, x) = 1$，$\mu_1$ 在其余基元对上为 $0$，则 $\mu + t\mu_1$ 就是 $k[x, t]/(x^2 - t, t^2) \cong k[x]/(x^4)$ 的乘法，结合，故 $\delta\mu_1 = 0$。若它等价于平凡形变，则有 $\phi = \mathrm{id} + t\phi_1$ 使 $\phi(x) \ast \phi(x) = \phi(x^2) = 0$；但写 $\phi_1(x) = \alpha + \beta x$，有 $\phi(x) \ast \phi(x) = x \ast x + 2tx(\alpha + \beta x) = t + 2\alpha tx \ne 0$。由定理 6.24，$[\mu_1] \ne 0$；$\operatorname{char} k \ne 2$ 时它张成 $\mathit{HH}^2(A) \cong k$。
 
-**6.5.** **(a)** 由定理 6.30，有收敛的谱序列 $E_2^{p,q} = H^p({\mathbb{Z}}/2, H^q(N, {\mathbb{F}}_3)) \Rightarrow H^{p+q}(S_3, {\mathbb{F}}_3)$。$V = H^q(N, {\mathbb{F}}_3)$ 是 ${\mathbb{F}}_3$-向量空间。设 $p \ge 1$。由定理 6.11，$2H^p({\mathbb{Z}}/2, V) = 0$；又取值于 $V$ 的上链都被 $3$ 零化，故 $3H^p({\mathbb{Z}}/2, V) = 0$。于是 $H^p({\mathbb{Z}}/2, V)$ 被 $3 - 2 = 1$ 零化，为零。所以 $E_2$ 页只有第 $0$ 列 $E_2^{0,q} = H^q(N, {\mathbb{F}}_3)^{{\mathbb{Z}}/2}$。$d_r$（$r \ge 2$）从第 $0$ 列出发落到第 $r$ 列，进入第 $0$ 列的来自第 $-r$ 列，都为零，故 $E_\infty = E_2$。由定理 6.27 (2)，$H^n(S_3, {\mathbb{F}}_3)$ 的滤过在 $p \ge 1$ 的各层 $E_\infty^{p,n-p}$ 全为零，故 $F^1H^n = 0$，
+**6.5.** **(a)** 由定理 6.37，有收敛的谱序列 $E_2^{p,q} = H^p({\mathbb{Z}}/2, H^q(N, {\mathbb{F}}_3)) \Rightarrow H^{p+q}(S_3, {\mathbb{F}}_3)$。$V = H^q(N, {\mathbb{F}}_3)$ 是 ${\mathbb{F}}_3$-向量空间。设 $p \ge 1$。由定理 6.11，$2H^p({\mathbb{Z}}/2, V) = 0$；又取值于 $V$ 的上链都被 $3$ 零化，故 $3H^p({\mathbb{Z}}/2, V) = 0$。于是 $H^p({\mathbb{Z}}/2, V)$ 被 $3 - 2 = 1$ 零化，为零。所以 $E_2$ 页只有第 $0$ 列 $E_2^{0,q} = H^q(N, {\mathbb{F}}_3)^{{\mathbb{Z}}/2}$。$d_r$（$r \ge 2$）从第 $0$ 列出发落到第 $r$ 列，进入第 $0$ 列的来自第 $-r$ 列，都为零，故 $E_\infty = E_2$。由定理 6.34 (2)，$H^n(S_3, {\mathbb{F}}_3)$ 的滤过在 $p \ge 1$ 的各层 $E_\infty^{p,n-p}$ 全为零，故 $F^1H^n = 0$，
   
 $$
 H^n(S_3, {\mathbb{F}}_3) \cong E_\infty^{0,n} = H^n(N, {\mathbb{F}}_3)^{{\mathbb{Z}}/2},
 $$
 
-  且由命题 6.29 (1) 与定理 6.30，这个同构就是限制映射。
+  且由命题 6.36 (1) 与定理 6.37，这个同构就是限制映射。
 
   **(b)** 令 $\alpha\colon N \to N$，$\alpha(x) = \tau^{-1}x\tau$。由 $\tau = \tau^{-1}$ 与 $\tau\sigma\tau^{-1} = \sigma^{-1}$ 得 $\alpha(\sigma) = \sigma^{-1}$；把 $\alpha$ 线性延拓为 ${\mathbb{Z}}[N]$ 的环自同构，仍记为 $\alpha$。$Q_n = {\mathbb{Z}}[N]$，记 $\delta_n = \sigma - 1$（$n$ 奇）或 $\operatorname{N}$（$n \ge 2$ 偶），则 $Q_n \to Q_{n-1}$ 为乘以 $\delta_n$。
 
@@ -1220,7 +1220,7 @@ for p in (2, 3):
 
   **运行结果**。全部 `assert` 通过，输出七行：`S3, F3: dim H0..H3 = [1, 0, 0, 1]`，`C3, F3: dim H0..H3 = [1, 1, 1, 1]`，`V4, F2: dim H0..H3 = [1, 2, 3, 4]`，`S3, F2: dim H0..H3 = [1, 1, 1, 1]`，`C2, F2: dim H0..H3 = [1, 1, 1, 1]`；`F2[x]/(x*x): dim HH0..HH4 = [2, 2, 2, 2, 2], rank d0..d4 = [0, 2, 4, 10, 20]`；`F3[x]/(x*x): dim HH0..HH4 = [2, 1, 1, 1, 1], rank d0..d4 = [0, 3, 4, 11, 20]`。
 
-  **(a) 的解读**。$\dim H^3(S_3, {\mathbb{F}}_3) = 1$，与习题 6.5 (c) 一致（$3 \equiv 3 \pmod 4$），$H^1 = H^2 = 0$ 也一致。$\dim H^3({\mathbb{Z}}/2 \times {\mathbb{Z}}/2, {\mathbb{F}}_2) = 4 = 3 + 1$，与命题 6.32 一致。对 $H^n(S_3, {\mathbb{F}}_2)$：它是 ${\mathbb{F}}_2$-向量空间，整个是 $2$-准素的。$P = \langle\tau\rangle \cong {\mathbb{Z}}/2$ 是 Sylow $2$-子群，指数为 $3$。由定理 6.11 之后所述的 $\operatorname{Cor}\circ\operatorname{Res} = [S_3 : P] = 3$，若 $\operatorname{Res}(z) = 0$，则 $3z = 0$，而在 ${\mathbb{F}}_2$-向量空间中 $3z = z$，故 $z = 0$：$\operatorname{Res}\colon H^n(S_3, {\mathbb{F}}_2) \to H^n(P, {\mathbb{F}}_2)$ 单。由例 6.9 (b)（输出中 `C2, F2` 一行），$H^n(P, {\mathbb{F}}_2) \cong {\mathbb{F}}_2$，所以 $\dim H^n(S_3, {\mathbb{F}}_2) \le 1$。同理，到 Sylow $3$-子群 $A_3$ 的限制在 $H^n(S_3, {\mathbb{F}}_3)$ 上单（$\operatorname{Cor}\circ\operatorname{Res} = 2$ 在 ${\mathbb{F}}_3$-向量空间上可逆），与 `C3, F3` 一行一起说明了那里的维数也不超过 $1$。等号也可解释：$N = A_3$ 的阶 $3$ 与 $2$ 互素，由习题 6.3 (a)，$H^j(N, {\mathbb{F}}_2) = 0$（$j \ge 1$），推论 6.31 给出膨胀同构 $H^n({\mathbb{Z}}/2, {\mathbb{F}}_2) \cong H^n(S_3, {\mathbb{F}}_2)$，故一切维数都是 $1$。
+  **(a) 的解读**。$\dim H^3(S_3, {\mathbb{F}}_3) = 1$，与习题 6.5 (c) 一致（$3 \equiv 3 \pmod 4$），$H^1 = H^2 = 0$ 也一致。$\dim H^3({\mathbb{Z}}/2 \times {\mathbb{Z}}/2, {\mathbb{F}}_2) = 4 = 3 + 1$，与命题 6.39 一致。对 $H^n(S_3, {\mathbb{F}}_2)$：它是 ${\mathbb{F}}_2$-向量空间，整个是 $2$-准素的。$P = \langle\tau\rangle \cong {\mathbb{Z}}/2$ 是 Sylow $2$-子群，指数为 $3$。由定理 6.11 之后所述的 $\operatorname{Cor}\circ\operatorname{Res} = [S_3 : P] = 3$，若 $\operatorname{Res}(z) = 0$，则 $3z = 0$，而在 ${\mathbb{F}}_2$-向量空间中 $3z = z$，故 $z = 0$：$\operatorname{Res}\colon H^n(S_3, {\mathbb{F}}_2) \to H^n(P, {\mathbb{F}}_2)$ 单。由例 6.9 (b)（输出中 `C2, F2` 一行），$H^n(P, {\mathbb{F}}_2) \cong {\mathbb{F}}_2$，所以 $\dim H^n(S_3, {\mathbb{F}}_2) \le 1$。同理，到 Sylow $3$-子群 $A_3$ 的限制在 $H^n(S_3, {\mathbb{F}}_3)$ 上单（$\operatorname{Cor}\circ\operatorname{Res} = 2$ 在 ${\mathbb{F}}_3$-向量空间上可逆），与 `C3, F3` 一行一起说明了那里的维数也不超过 $1$。等号也可解释：$N = A_3$ 的阶 $3$ 与 $2$ 互素，由习题 6.3 (a)，$H^j(N, {\mathbb{F}}_2) = 0$（$j \ge 1$），推论 6.38 给出膨胀同构 $H^n({\mathbb{Z}}/2, {\mathbb{F}}_2) \cong H^n(S_3, {\mathbb{F}}_2)$，故一切维数都是 $1$。
 
   **(b) 的解读**。$\dim C^n(A, A) = 2^{n+1}$，由所列秩得 $\dim\mathit{HH}^n = 2^{n+1} - r_n - r_{n-1}$：$p = 2$ 时为 $2, 2, 2, 2, 2$，$p = 3$ 时为 $2, 1, 1, 1, 1$，与习题 6.4 (b) 的两种情形逐项一致。低次可手算核对：$A$ 交换，故 $d^0 = 0$；由 (6.3)，$\delta f(1, 1) = f(1)$，$\delta f(1, x) = f(1)x$，$\delta f(x, 1) = xf(1)$，$\delta f(x, x) = 2xf(x)$，所以 $d^1$ 的秩在 $p = 3$ 时为 $3$、在 $p = 2$ 时为 $2$，$\operatorname{ker} d^1$ 即习题 6.2 中求出的导子空间。
 
@@ -1447,7 +1447,7 @@ $$
 
 **8.2.** **(a)** $d$ 不是有理数的平方：若 $d = (m/n)^2$，$\gcd(m, n) = 1$，则 $n^2 d = m^2$，$n^2 \mid m^2$ 迫使 $n = 1$，$d$ 是平方数，矛盾。故 $x^2 - d$ 在 ${\mathbb{Q}}$ 上不可约，$L = {\mathbb{Q}}(\sqrt d)$ 是它的分裂域，$1, \sqrt d$ 为 ${\mathbb{Q}}$-基，$L/{\mathbb{Q}}$ 是 $2$ 次循环扩张，$\operatorname{Gal}(L/{\mathbb{Q}}) = \{1, \sigma\}$，$\sigma(\sqrt d) = -\sqrt d$。对 $\gamma = u + v\sqrt d$，$\operatorname{N}_{L/{\mathbb{Q}}}(\gamma) = \gamma\,\sigma(\gamma) = u^2 - dv^2$。
 
-  由推论 8.23(1)，$\operatorname{N}(\gamma) = 1$ 当且仅当存在 $\beta \in L^\times$ 使 $\gamma = \beta/\sigma(\beta)$。写 $\beta = s + t\sqrt d$，则 $\beta \ne 0$ 即 $(s, t) \ne (0, 0)$，此时 $\sigma(\beta) = s - t\sqrt d \ne 0$。所以 $L$ 中范数为 $1$ 的元素恰为 $(s + t\sqrt d)/(s - t\sqrt d)$，$(s, t) \in {\mathbb{Q}}^2 \setminus \{(0,0)\}$。两个 $\beta, \beta'$ 给出同一元素，当且仅当 $\beta/\beta'$ 被 $\sigma$ 固定，即 $\beta/\beta' \in {\mathbb{Q}}^\times$；故 $\beta \mapsto \beta/\sigma(\beta)$ 诱导同构 $L^\times/{\mathbb{Q}}^\times \cong \operatorname{ker}(\operatorname{N}_{L/{\mathbb{Q}}})$，参数 $(s, t)$ 只在相差非零有理数倍时给出同一个元素。
+  由推论 8.26(1)，$\operatorname{N}(\gamma) = 1$ 当且仅当存在 $\beta \in L^\times$ 使 $\gamma = \beta/\sigma(\beta)$。写 $\beta = s + t\sqrt d$，则 $\beta \ne 0$ 即 $(s, t) \ne (0, 0)$，此时 $\sigma(\beta) = s - t\sqrt d \ne 0$。所以 $L$ 中范数为 $1$ 的元素恰为 $(s + t\sqrt d)/(s - t\sqrt d)$，$(s, t) \in {\mathbb{Q}}^2 \setminus \{(0,0)\}$。两个 $\beta, \beta'$ 给出同一元素，当且仅当 $\beta/\beta'$ 被 $\sigma$ 固定，即 $\beta/\beta' \in {\mathbb{Q}}^\times$；故 $\beta \mapsto \beta/\sigma(\beta)$ 诱导同构 $L^\times/{\mathbb{Q}}^\times \cong \operatorname{ker}(\operatorname{N}_{L/{\mathbb{Q}}})$，参数 $(s, t)$ 只在相差非零有理数倍时给出同一个元素。
 
   **(b)** $(x, y) \mapsto x + y\sqrt d$ 是 ${\mathbb{Q}}^2 \to L$ 的双射，且 $x^2 - dy^2 = \operatorname{N}(x + y\sqrt d)$，故 $x^2 - dy^2 = 1$ 的有理解与 $L$ 中范数为 $1$ 的元素一一对应。由 (a)，后者恰为
   
@@ -1461,7 +1461,7 @@ $$
 
 **8.3.** **(a)** 每个 $q \in {\mathbb{Q}}^\times$ 唯一地写成 $q = \pm\prod_p p^{v_p(q)}$，且 $q \in {\mathbb{Q}}^{\times 2}$ 当且仅当 $q > 0$ 且每个 $v_p(q)$ 为偶数。若 $2^a 3^b 5^c \in {\mathbb{Q}}^{\times 2}$，$a, b, c \in \{0, 1\}$，则 $a = v_2$、$b = v_3$、$c = v_5$ 都是偶数，故 $a = b = c = 0$。这正是 $2, 3, 5$ 的类在 ${\mathbb{F}}_2$-向量空间 ${\mathbb{Q}}^\times/{\mathbb{Q}}^{\times 2}$ 中线性无关。
 
-  取 $K = {\mathbb{Q}}$，$n = 2$（$\mu_2 = \{\pm 1\} \subseteq {\mathbb{Q}}$）。令 $B = \langle 2, 3, 5 \rangle {\mathbb{Q}}^{\times 2}$，则 $B/{\mathbb{Q}}^{\times 2} \cong {\mathbb{F}}_2^3$。$B$ 的元素形如 $2^a3^b5^c r^2$，其平方根为 $\pm\sqrt2^{\,a}\sqrt3^{\,b}\sqrt5^{\,c} r$，故 ${\mathbb{Q}}(B^{1/2}) = L$。由定理 8.27，$B_L = B$，$[L : {\mathbb{Q}}] = (B : {\mathbb{Q}}^{\times 2}) = 8$。
+  取 $K = {\mathbb{Q}}$，$n = 2$（$\mu_2 = \{\pm 1\} \subseteq {\mathbb{Q}}$）。令 $B = \langle 2, 3, 5 \rangle {\mathbb{Q}}^{\times 2}$，则 $B/{\mathbb{Q}}^{\times 2} \cong {\mathbb{F}}_2^3$。$B$ 的元素形如 $2^a3^b5^c r^2$，其平方根为 $\pm\sqrt2^{\,a}\sqrt3^{\,b}\sqrt5^{\,c} r$，故 ${\mathbb{Q}}(B^{1/2}) = L$。由定理 8.30，$B_L = B$，$[L : {\mathbb{Q}}] = (B : {\mathbb{Q}}^{\times 2}) = 8$。
 
   设 $E \subseteq L$ 是二次子域，则 $E/{\mathbb{Q}}$ 是群为 ${\mathbb{Z}}/2$ 的 Galois 扩张，$B_E = {\mathbb{Q}}^\times \cap E^{\times 2} \subseteq {\mathbb{Q}}^\times \cap L^{\times 2} = B$，且 $(B_E : {\mathbb{Q}}^{\times 2}) = 2$。反之，$B$ 中每个满足 $(B' : {\mathbb{Q}}^{\times 2}) = 2$ 的子群 $B'$ 给出二次域 ${\mathbb{Q}}(B'^{1/2}) \subseteq {\mathbb{Q}}(B^{1/2}) = L$。由 Kummer 对应的双射性，$L$ 的二次子域与 $B/{\mathbb{Q}}^{\times 2} \cong {\mathbb{F}}_2^3$ 的七个非零元一一对应：
   
@@ -1477,7 +1477,7 @@ $$
 
   因 $-1 = (-1)^3$，$q \in {\mathbb{Q}}^{\times 3}$ 当且仅当每个 $v_p(q)$ 被 $3$ 整除；故 $2^a3^b$ 是立方当且仅当 $3 \mid a$ 且 $3 \mid b$，即 $2, 3$ 的类在 ${\mathbb{F}}_3$-向量空间 ${\mathbb{Q}}^\times/{\mathbb{Q}}^{\times 3}$ 中线性无关。由 $\iota$ 单，它们在 $K^\times/K^{\times 3}$ 中仍线性无关：$[2]$ 与 $[3]$ 都是 $3$ 阶元，且 $\langle [2] \rangle \ne \langle [3] \rangle$。又 $[4] = [2]^2$ 与 $[2] = [4]^2$ 生成同一子群。
 
-  对 $a \in K^\times \setminus K^{\times 3}$，令 $B_a = \langle a \rangle K^{\times 3}$。满足 $\alpha^3 = a^j c^3$（$c \in K^\times$）的 $\alpha$ 形如 $\xi\sqrt[3]{a}^{\,j} c$，$\xi \in \mu_3 \subseteq K$，故 $K(B_a^{1/3}) = K(\sqrt[3]a)$，与立方根的选取无关。由 $B_2 = B_4$ 得 $K(\sqrt[3]2) = K(\sqrt[3]4)$（也可直接看出：$\sqrt[3]4 = \xi\sqrt[3]2^{\,2}$，$\sqrt[3]2 = \xi'\sqrt[3]4^{\,2}/2$）；由 $B_2 \ne B_3$ 与定理 8.27 中 $B \mapsto K(B^{1/3})$ 的单射性得 $K(\sqrt[3]2) \ne K(\sqrt[3]3)$。二者都是 $K$ 的 $3$ 次循环扩张，次数为 $(B_a : K^{\times 3}) = 3$。进一步，$\langle 2, 3 \rangle K^{\times 3}/K^{\times 3} \cong {\mathbb{F}}_3^2$ 有四个一维子空间，对应 $K(\sqrt[3]2, \sqrt[3]3)$（$9$ 次）的四个 $3$ 次子扩张 $K(\sqrt[3]2)$、$K(\sqrt[3]3)$、$K(\sqrt[3]6)$、$K(\sqrt[3]{12})$。
+  对 $a \in K^\times \setminus K^{\times 3}$，令 $B_a = \langle a \rangle K^{\times 3}$。满足 $\alpha^3 = a^j c^3$（$c \in K^\times$）的 $\alpha$ 形如 $\xi\sqrt[3]{a}^{\,j} c$，$\xi \in \mu_3 \subseteq K$，故 $K(B_a^{1/3}) = K(\sqrt[3]a)$，与立方根的选取无关。由 $B_2 = B_4$ 得 $K(\sqrt[3]2) = K(\sqrt[3]4)$（也可直接看出：$\sqrt[3]4 = \xi\sqrt[3]2^{\,2}$，$\sqrt[3]2 = \xi'\sqrt[3]4^{\,2}/2$）；由 $B_2 \ne B_3$ 与定理 8.30 中 $B \mapsto K(B^{1/3})$ 的单射性得 $K(\sqrt[3]2) \ne K(\sqrt[3]3)$。二者都是 $K$ 的 $3$ 次循环扩张，次数为 $(B_a : K^{\times 3}) = 3$。进一步，$\langle 2, 3 \rangle K^{\times 3}/K^{\times 3} \cong {\mathbb{F}}_3^2$ 有四个一维子空间，对应 $K(\sqrt[3]2, \sqrt[3]3)$（$9$ 次）的四个 $3$ 次子扩张 $K(\sqrt[3]2)$、$K(\sqrt[3]3)$、$K(\sqrt[3]6)$、$K(\sqrt[3]{12})$。
 
 **8.4.** 记 $\pi_n : \widehat{\mathbb{Z}} \to {\mathbb{Z}}/n$ 为投影，${\mathbb{Z}} \to \widehat{\mathbb{Z}}$，$m \mapsto (m \bmod n)_n$ 为自然映射。
 
@@ -1489,19 +1489,19 @@ $$
 c_n(x_n) = (x_n \bmod p^{e_p})_{p \mid n} = (x_{p^{e_p}})_{p \mid n}. \tag{$\ast$}
 $$
 
-  *单射*：若 $\Phi(x) = 0$，由 ($\ast$) 每个 $c_n(x_n) = 0$，故 $x = 0$。*满射*：给定 $y = (y^{(p)})_p$，$y^{(p)} = (y^{(p)}_k)_k \in {\mathbb{Z}}_p$，令 $x_n = c_n^{-1}\bigl((y^{(p)}_{e_p})_{p \mid n}\bigr)$。若 $m = \prod p^{f_p}$ 整除 $n$，则 $x_n \bmod p^{f_p} = y^{(p)}_{e_p} \bmod p^{f_p} = y^{(p)}_{f_p}$，故 $c_m(x_n \bmod m) = c_m(x_m)$，$x_n \bmod m = x_m$。于是 $x \in \widehat{\mathbb{Z}}$ 且 $x_{p^k} = y^{(p)}_k$，即 $\Phi(x) = y$。最后，$\widehat{\mathbb{Z}}$ 紧（命题 8.35(1)），$\prod_p {\mathbb{Z}}_p$ Hausdorff，连续双射是同胚。所以 $\Phi$ 是拓扑环同构。
+  *单射*：若 $\Phi(x) = 0$，由 ($\ast$) 每个 $c_n(x_n) = 0$，故 $x = 0$。*满射*：给定 $y = (y^{(p)})_p$，$y^{(p)} = (y^{(p)}_k)_k \in {\mathbb{Z}}_p$，令 $x_n = c_n^{-1}\bigl((y^{(p)}_{e_p})_{p \mid n}\bigr)$。若 $m = \prod p^{f_p}$ 整除 $n$，则 $x_n \bmod p^{f_p} = y^{(p)}_{e_p} \bmod p^{f_p} = y^{(p)}_{f_p}$，故 $c_m(x_n \bmod m) = c_m(x_m)$，$x_n \bmod m = x_m$。于是 $x \in \widehat{\mathbb{Z}}$ 且 $x_{p^k} = y^{(p)}_k$，即 $\Phi(x) = y$。最后，$\widehat{\mathbb{Z}}$ 紧（命题 8.38(1)），$\prod_p {\mathbb{Z}}_p$ Hausdorff，连续双射是同胚。所以 $\Phi$ 是拓扑环同构。
 
-  **(b)** 按例 8.39 把 $G = \operatorname{Gal}(\overline{\mathbb{F}}_q/{\mathbb{F}}_q)$ 与 $\widehat{\mathbb{Z}}$ 等同，限制到 ${\mathbb{F}}_{q^m}$ 对应 $\pi_m$，故 $\operatorname{Gal}(\overline{\mathbb{F}}_q/{\mathbb{F}}_{q^m}) = \operatorname{ker}\pi_m$。$H_\ell$ 是连续投影 $\prod_p {\mathbb{Z}}_p \to {\mathbb{Z}}_\ell$ 的核，因而是闭子群，且 $G$ 交换，$H_\ell$ 正规。设 $u \in \overline{\mathbb{F}}_q$，${\mathbb{F}}_q(u) = {\mathbb{F}}_{q^m}$。$H_\ell$ 固定 $u$ 当且仅当它固定 ${\mathbb{F}}_q(u)$，即 $\Phi^{-1}(H_\ell) \subseteq \operatorname{ker}\pi_m$。由 ($\ast$)，对 $y \in \prod_p {\mathbb{Z}}_p$，$\Phi^{-1}(y) \in \operatorname{ker}\pi_m$ 当且仅当对每个 $p \mid m$ 有 $y^{(p)}_{v_p(m)} = 0$。若 $m$ 有素因子 $p \ne \ell$，取 $y^{(p)} = 1$、其余分量为 $0$，则 $y \in H_\ell$ 而 $y^{(p)}_{v_p(m)} = 1 \ne 0$；若 $m = \ell^k$，条件只涉及 $y^{(\ell)}_k$，它对 $y \in H_\ell$ 为零。故 $u$ 被 $H_\ell$ 固定当且仅当 $m$ 是 $\ell$ 的幂，即
+  **(b)** 按例 8.42 把 $G = \operatorname{Gal}(\overline{\mathbb{F}}_q/{\mathbb{F}}_q)$ 与 $\widehat{\mathbb{Z}}$ 等同，限制到 ${\mathbb{F}}_{q^m}$ 对应 $\pi_m$，故 $\operatorname{Gal}(\overline{\mathbb{F}}_q/{\mathbb{F}}_{q^m}) = \operatorname{ker}\pi_m$。$H_\ell$ 是连续投影 $\prod_p {\mathbb{Z}}_p \to {\mathbb{Z}}_\ell$ 的核，因而是闭子群，且 $G$ 交换，$H_\ell$ 正规。设 $u \in \overline{\mathbb{F}}_q$，${\mathbb{F}}_q(u) = {\mathbb{F}}_{q^m}$。$H_\ell$ 固定 $u$ 当且仅当它固定 ${\mathbb{F}}_q(u)$，即 $\Phi^{-1}(H_\ell) \subseteq \operatorname{ker}\pi_m$。由 ($\ast$)，对 $y \in \prod_p {\mathbb{Z}}_p$，$\Phi^{-1}(y) \in \operatorname{ker}\pi_m$ 当且仅当对每个 $p \mid m$ 有 $y^{(p)}_{v_p(m)} = 0$。若 $m$ 有素因子 $p \ne \ell$，取 $y^{(p)} = 1$、其余分量为 $0$，则 $y \in H_\ell$ 而 $y^{(p)}_{v_p(m)} = 1 \ne 0$；若 $m = \ell^k$，条件只涉及 $y^{(\ell)}_k$，它对 $y \in H_\ell$ 为零。故 $u$ 被 $H_\ell$ 固定当且仅当 $m$ 是 $\ell$ 的幂，即
   
 $$
 \overline{\mathbb{F}}_q^{\,H_\ell} = \bigcup_{k \ge 0} {\mathbb{F}}_{q^{\ell^k}}
 $$
 
-  （若 $u \in {\mathbb{F}}_{q^{\ell^k}}$，则 ${\mathbb{F}}_q(u) = {\mathbb{F}}_{q^m}$，$m \mid \ell^k$）。由定理 8.38(3)，此域在 ${\mathbb{F}}_q$ 上的 Galois 群与 $G/H_\ell$ 拓扑同构；投影 $\prod_p {\mathbb{Z}}_p \to {\mathbb{Z}}_\ell$ 连续、满、核为 $H_\ell$，诱导的连续双射 $G/H_\ell \to {\mathbb{Z}}_\ell$ 从紧空间到 Hausdorff 空间，是同胚。故其 Galois 群 $\cong {\mathbb{Z}}_\ell$。这也可由命题 8.37 直接看出：诸 ${\mathbb{F}}_{q^{\ell^k}}$ 在其有限子扩张中共尾，Galois 群为 $\varprojlim_k {\mathbb{Z}}/\ell^k = {\mathbb{Z}}_\ell$。
+  （若 $u \in {\mathbb{F}}_{q^{\ell^k}}$，则 ${\mathbb{F}}_q(u) = {\mathbb{F}}_{q^m}$，$m \mid \ell^k$）。由定理 8.41(3)，此域在 ${\mathbb{F}}_q$ 上的 Galois 群与 $G/H_\ell$ 拓扑同构；投影 $\prod_p {\mathbb{Z}}_p \to {\mathbb{Z}}_\ell$ 连续、满、核为 $H_\ell$，诱导的连续双射 $G/H_\ell \to {\mathbb{Z}}_\ell$ 从紧空间到 Hausdorff 空间，是同胚。故其 Galois 群 $\cong {\mathbb{Z}}_\ell$。这也可由命题 8.40 直接看出：诸 ${\mathbb{F}}_{q^{\ell^k}}$ 在其有限子扩张中共尾，Galois 群为 $\varprojlim_k {\mathbb{Z}}/\ell^k = {\mathbb{Z}}_\ell$。
 
-  **(c)** 设 $U \subseteq \widehat{\mathbb{Z}}$ 为开子群。由命题 8.35(1)，诸 $\operatorname{ker}\pi_m = m\widehat{\mathbb{Z}}$ 构成 $0$ 的邻域基，故有 $m$ 使 $m\widehat{\mathbb{Z}} \subseteq U$。$\pi_m(U)$ 是循环群 ${\mathbb{Z}}/m$ 的子群，形如 $d{\mathbb{Z}}/m{\mathbb{Z}}$，$d \mid m$；又 $U \supseteq \operatorname{ker}\pi_m$，故 $U = \pi_m^{-1}(d{\mathbb{Z}}/m{\mathbb{Z}})$。显然 $d\widehat{\mathbb{Z}} \subseteq \pi_m^{-1}(d{\mathbb{Z}}/m{\mathbb{Z}})$；反之若 $\pi_m(u) = dc \bmod m$，$c \in {\mathbb{Z}}$，则 $u - dc \in \operatorname{ker}\pi_m = m\widehat{\mathbb{Z}} \subseteq d\widehat{\mathbb{Z}}$，故 $u \in d\widehat{\mathbb{Z}}$。所以 $U = d\widehat{\mathbb{Z}}$。反过来 $n\widehat{\mathbb{Z}} = \operatorname{ker}\pi_n$ 是开子群，指数为 $|{\mathbb{Z}}/n| = n$；且 $n\widehat{\mathbb{Z}} \subseteq m\widehat{\mathbb{Z}}$ 当且仅当 $m \mid n$（必要性：$\pi_m(n) = n \bmod m = 0$）。
+  **(c)** 设 $U \subseteq \widehat{\mathbb{Z}}$ 为开子群。由命题 8.38(1)，诸 $\operatorname{ker}\pi_m = m\widehat{\mathbb{Z}}$ 构成 $0$ 的邻域基，故有 $m$ 使 $m\widehat{\mathbb{Z}} \subseteq U$。$\pi_m(U)$ 是循环群 ${\mathbb{Z}}/m$ 的子群，形如 $d{\mathbb{Z}}/m{\mathbb{Z}}$，$d \mid m$；又 $U \supseteq \operatorname{ker}\pi_m$，故 $U = \pi_m^{-1}(d{\mathbb{Z}}/m{\mathbb{Z}})$。显然 $d\widehat{\mathbb{Z}} \subseteq \pi_m^{-1}(d{\mathbb{Z}}/m{\mathbb{Z}})$；反之若 $\pi_m(u) = dc \bmod m$，$c \in {\mathbb{Z}}$，则 $u - dc \in \operatorname{ker}\pi_m = m\widehat{\mathbb{Z}} \subseteq d\widehat{\mathbb{Z}}$，故 $u \in d\widehat{\mathbb{Z}}$。所以 $U = d\widehat{\mathbb{Z}}$。反过来 $n\widehat{\mathbb{Z}} = \operatorname{ker}\pi_n$ 是开子群，指数为 $|{\mathbb{Z}}/n| = n$；且 $n\widehat{\mathbb{Z}} \subseteq m\widehat{\mathbb{Z}}$ 当且仅当 $m \mid n$（必要性：$\pi_m(n) = n \bmod m = 0$）。
 
-  由定理 8.38(3)，$\overline{\mathbb{F}}_q$ 中 ${\mathbb{F}}_q$ 的有限扩张恰是开子群的不动域，即 $n\widehat{\mathbb{Z}} = \operatorname{Gal}(\overline{\mathbb{F}}_q/{\mathbb{F}}_{q^n})$ 的不动域；由该定理 (1)，它就是 ${\mathbb{F}}_{q^n}$，次数为 $(\widehat{\mathbb{Z}} : n\widehat{\mathbb{Z}}) = n$。于是每个次数 $n$ 恰对应一个子域 ${\mathbb{F}}_{q^n}$，且 ${\mathbb{F}}_{q^m} \subseteq {\mathbb{F}}_{q^n}$ 当且仅当 $m \mid n$。
+  由定理 8.41(3)，$\overline{\mathbb{F}}_q$ 中 ${\mathbb{F}}_q$ 的有限扩张恰是开子群的不动域，即 $n\widehat{\mathbb{Z}} = \operatorname{Gal}(\overline{\mathbb{F}}_q/{\mathbb{F}}_{q^n})$ 的不动域；由该定理 (1)，它就是 ${\mathbb{F}}_{q^n}$，次数为 $(\widehat{\mathbb{Z}} : n\widehat{\mathbb{Z}}) = n$。于是每个次数 $n$ 恰对应一个子域 ${\mathbb{F}}_{q^n}$，且 ${\mathbb{F}}_{q^m} \subseteq {\mathbb{F}}_{q^n}$ 当且仅当 $m \mid n$。
 
 **8.5.** 对 $j \ge 1$ 记 $G_j = ({\mathbb{Z}}/p^j)^\times$，$U_j = \{a \in G_j : a \equiv 1 \pmod p\}$ 为约化 $G_j \to G_1 = {\mathbb{F}}_p^\times$ 的核；$|G_j| = p^{j-1}(p-1)$，$|U_j| = p^{j-1}$。
 
@@ -1529,11 +1529,11 @@ $$
 
   乘法映射 $\mu_{p-1} \times (1 + p{\mathbb{Z}}_p) \to {\mathbb{Z}}_p^\times$ 是连续的双射同态，由紧性是拓扑同构。具体地，$x \in {\mathbb{Z}}_p^\times$ 的 $\mu_{p-1}$-分量是唯一满足 $\omega \equiv x \pmod p$ 的 $\omega \in \mu_{p-1}$。（也可用 Hensel 引理：$x^{p-1} - 1$ 模 $p$ 有 $p - 1$ 个单根，每个提升为 ${\mathbb{Z}}_p$ 中的根，见第 11.3 节。）结合 (a)，${\mathbb{Z}}_p^\times \cong {\mathbb{Z}}/(p-1) \times {\mathbb{Z}}_p$。
 
-  **(c)** 由例 8.40 的分圆特征标与 (a)(b)，$G = \operatorname{Gal}({\mathbb{Q}}(\zeta_{p^\infty})/{\mathbb{Q}}) \cong \Delta \times \Gamma$（拓扑群同构），$\Delta \cong {\mathbb{Z}}/(p-1)$，$\Gamma \cong {\mathbb{Z}}_p$；以下用加法记号。$G$ 交换，每个闭子群都正规。由定理 8.38(3)，满足“$M/{\mathbb{Q}}$ 是 $p^k$ 次循环扩张”的子域 $M$ 与满足 $G/H \cong {\mathbb{Z}}/p^k$ 的开子群 $H$ 一一对应。
+  **(c)** 由例 8.43 的分圆特征标与 (a)(b)，$G = \operatorname{Gal}({\mathbb{Q}}(\zeta_{p^\infty})/{\mathbb{Q}}) \cong \Delta \times \Gamma$（拓扑群同构），$\Delta \cong {\mathbb{Z}}/(p-1)$，$\Gamma \cong {\mathbb{Z}}_p$；以下用加法记号。$G$ 交换，每个闭子群都正规。由定理 8.41(3)，满足“$M/{\mathbb{Q}}$ 是 $p^k$ 次循环扩张”的子域 $M$ 与满足 $G/H \cong {\mathbb{Z}}/p^k$ 的开子群 $H$ 一一对应。
 
   *唯一性。*设 $H$ 是子群，$q : G \to G/H \cong {\mathbb{Z}}/p^k$。$q(\Delta)$ 的阶同时整除 $p - 1$ 与 $p^k$，故 $\Delta \subseteq H$，从而 $H = \Delta \times H'$，$H' = H \cap \Gamma$（对 $(\delta, \gamma) \in H$ 有 $(0, \gamma) = (\delta, \gamma) - (\delta, 0) \in H$）。$q|_\Gamma$ 满，故 $\Gamma/H' \cong {\mathbb{Z}}/p^k$，于是 $p^k\Gamma \subseteq H'$。由习题 8.4 解答中的准备，$\Gamma/p^k\Gamma \cong {\mathbb{Z}}_p/p^k{\mathbb{Z}}_p \cong {\mathbb{Z}}/p^k$，指数相同迫使 $H' = p^k\Gamma$，即 $H = H_k \coloneqq \Delta \times p^k\Gamma$。*存在性。*$\Delta$ 有限离散，$p^k{\mathbb{Z}}_p = \operatorname{ker}({\mathbb{Z}}_p \to {\mathbb{Z}}/p^k)$ 开，故 $H_k \supseteq \{0\} \times p^k\Gamma$ 是开子群，且 $G/H_k \cong \Gamma/p^k\Gamma \cong {\mathbb{Z}}/p^k$。所以 ${\mathbb{Q}}_k = {\mathbb{Q}}(\zeta_{p^\infty})^{H_k}$ 是唯一的 $p^k$ 次循环子扩张。（$H_k$ 含 $\operatorname{Gal}({\mathbb{Q}}(\zeta_{p^\infty})/{\mathbb{Q}}(\zeta_{p^{k+1}}))$，它对应 $\operatorname{ker}({\mathbb{Z}}_p^\times \to ({\mathbb{Z}}/p^{k+1})^\times) = e(p^k{\mathbb{Z}}_p)$，故 ${\mathbb{Q}}_k \subseteq {\mathbb{Q}}(\zeta_{p^{k+1}})$。）
 
-  *并。*$H_{k+1} \subseteq H_k$，故 ${\mathbb{Q}}_k \subseteq {\mathbb{Q}}_{k+1}$，${\mathbb{Q}}_\infty = \bigcup_k {\mathbb{Q}}_k$ 是域。$\sigma$ 固定 ${\mathbb{Q}}_\infty$ 当且仅当它固定每个 ${\mathbb{Q}}_k$，故 $\operatorname{Gal}({\mathbb{Q}}(\zeta_{p^\infty})/{\mathbb{Q}}_\infty) = \bigcap_k H_k = \Delta \times \bigcap_k p^k\Gamma = \Delta$，因为 $\bigcap_k p^k{\mathbb{Z}}_p = 0$（其元素的每个分量都为零）。由定理 8.38(1)，${\mathbb{Q}}_\infty = {\mathbb{Q}}(\zeta_{p^\infty})^\Delta$；$\Delta$ 闭且正规，由该定理 (3)，$\operatorname{Gal}({\mathbb{Q}}_\infty/{\mathbb{Q}}) \cong G/\Delta \cong \Gamma \cong {\mathbb{Z}}_p$。
+  *并。*$H_{k+1} \subseteq H_k$，故 ${\mathbb{Q}}_k \subseteq {\mathbb{Q}}_{k+1}$，${\mathbb{Q}}_\infty = \bigcup_k {\mathbb{Q}}_k$ 是域。$\sigma$ 固定 ${\mathbb{Q}}_\infty$ 当且仅当它固定每个 ${\mathbb{Q}}_k$，故 $\operatorname{Gal}({\mathbb{Q}}(\zeta_{p^\infty})/{\mathbb{Q}}_\infty) = \bigcap_k H_k = \Delta \times \bigcap_k p^k\Gamma = \Delta$，因为 $\bigcap_k p^k{\mathbb{Z}}_p = 0$（其元素的每个分量都为零）。由定理 8.41(1)，${\mathbb{Q}}_\infty = {\mathbb{Q}}(\zeta_{p^\infty})^\Delta$；$\Delta$ 闭且正规，由该定理 (3)，$\operatorname{Gal}({\mathbb{Q}}_\infty/{\mathbb{Q}}) \cong G/\Delta \cong \Gamma \cong {\mathbb{Z}}_p$。
 
 **8.6.** 脚本如下。(a) 用引理 8.15(2) 的一般公式计算预解三次式并核对其分解，按定理 8.16 判定群，与 `galois_group` 对照，并检验下文证明的 $C_4$ 判据；(b) 对每个 $u$ 列出 $|R_k|$（模 $2^k$ 的根数）与 $R_{17}$ 在 ${\mathbb{Z}}/2^k$ 中的像的大小；(c) 由 Newton 多面体求单项式基，按系数比较写出 Gram 矩阵。
 
@@ -1601,7 +1601,7 @@ $$
 
   故 $a$ 总是 $g$ 的有理根，$g$ 可约，定理 8.16 表中要求 $g$ 不可约的 $S_4$、$A_4$ 两行不会出现。$f$ 不可约且特征为 $0$，故可分，$D(g) = D(f) \ne 0$。$g$ 分裂为一次因子当且仅当 $b \in {\mathbb{Q}}^{\times 2}$，此时 $G_f = V$（$12$ 例，$b \in \{1, 4\}$，如 $x^4 + 1$）；否则 $g$ 恰有一个有理根，$G_f \in \{D_4, C_4\}$，由 $f$ 在 ${\mathbb{Q}}(\sqrt D) = {\mathbb{Q}}(\sqrt b)$ 上是否可约区分。
 
-  脚本检验的判据是：$b$ 非平方时，$G_f = C_4$ 当且仅当 $b(a^2 - 4b) \in {\mathbb{Q}}^{\times 2}$。证明：设 $r = a^2 - 4b$，$f$ 的根为 $\pm\alpha, \pm\beta$，$\alpha^2, \beta^2 = (-a \pm \sqrt r)/2$，$\alpha^2\beta^2 = b$。$r$ 不是平方，否则 $f$ 在 ${\mathbb{Q}}$ 上分解为两个二次因子。于是 ${\mathbb{Q}}(\sqrt r) = {\mathbb{Q}}(\alpha^2)$ 与 ${\mathbb{Q}}(\sqrt b) = {\mathbb{Q}}(\alpha\beta)$ 都是分裂域的二次子域。若 $G_f = C_4$，循环群只有一个指数为 $2$ 的子群，分裂域只有一个二次子域，故 ${\mathbb{Q}}(\sqrt b) = {\mathbb{Q}}(\sqrt r)$，由例 8.28 即 $br \in {\mathbb{Q}}^{\times 2}$。反之若 $br \in {\mathbb{Q}}^{\times 2}$，则 ${\mathbb{Q}}(\sqrt b) = {\mathbb{Q}}(\alpha^2)$，而在 ${\mathbb{Q}}(\alpha^2)$ 上 $f = (x^2 - \alpha^2)(x^2 - \beta^2)$（$\beta^2 = -a - \alpha^2$）可约，由定理 8.16，$G_f = C_4$。在本范围内 $C_4$ 的四例是 $x^4 \pm 4x^2 + 2$ 与 $x^4 \pm 5x^2 + 5$；例如 $b = 2$，$a = 4$ 时 $b(a^2 - 4b) = 16$，这就是例 8.17(5)。
+  脚本检验的判据是：$b$ 非平方时，$G_f = C_4$ 当且仅当 $b(a^2 - 4b) \in {\mathbb{Q}}^{\times 2}$。证明：设 $r = a^2 - 4b$，$f$ 的根为 $\pm\alpha, \pm\beta$，$\alpha^2, \beta^2 = (-a \pm \sqrt r)/2$，$\alpha^2\beta^2 = b$。$r$ 不是平方，否则 $f$ 在 ${\mathbb{Q}}$ 上分解为两个二次因子。于是 ${\mathbb{Q}}(\sqrt r) = {\mathbb{Q}}(\alpha^2)$ 与 ${\mathbb{Q}}(\sqrt b) = {\mathbb{Q}}(\alpha\beta)$ 都是分裂域的二次子域。若 $G_f = C_4$，循环群只有一个指数为 $2$ 的子群，分裂域只有一个二次子域，故 ${\mathbb{Q}}(\sqrt b) = {\mathbb{Q}}(\sqrt r)$，由例 8.31 即 $br \in {\mathbb{Q}}^{\times 2}$。反之若 $br \in {\mathbb{Q}}^{\times 2}$，则 ${\mathbb{Q}}(\sqrt b) = {\mathbb{Q}}(\alpha^2)$，而在 ${\mathbb{Q}}(\alpha^2)$ 上 $f = (x^2 - \alpha^2)(x^2 - \beta^2)$（$\beta^2 = -a - \alpha^2$）可约，由定理 8.16，$G_f = C_4$。在本范围内 $C_4$ 的四例是 $x^4 \pm 4x^2 + 2$ 与 $x^4 \pm 5x^2 + 5$；例如 $b = 2$，$a = 4$ 时 $b(a^2 - 4b) = 16$，这就是例 8.17(5)。
 
   (b) 对 $u = 1, 9, 17, 33$（均 $\equiv 1 \pmod 8$），根数为 $1, 2, 4, 4, \dots, 4$，能提升的根数为 $1, 2, 2, \dots, 2$，最后一项为 `True`；对 $u = 3, 7$，根数为 $1, 0, 0, \dots$；对 $u = 5$，根数为 $1, 2, 0, \dots$；三者能提升的根数全为 $0$，最后一项为 `False`。这与下述证明一致。*必要性*：奇数 $x = 2c + 1$ 满足 $x^2 = 4c(c+1) + 1 \equiv 1 \pmod 8$；若 $u = x^2$，$x \in {\mathbb{Z}}_2$，则 $x$ 的第一个分量为 $1$，看第三个分量得 $u \equiv 1 \pmod 8$。*充分性*：设 $u \equiv 1 \pmod 8$，$k \ge 3$，$x_k$ 为奇数且 $x_k^2 \equiv u \pmod{2^k}$。由
   
@@ -1613,7 +1613,7 @@ $$
 
   (c) 输出 New$(S)$ 的顶点为 $(0,4), (2,0), (4,2)$，$S$ 的第四个指数 $(2,2)$ 是三角形的重心；$\tfrac12\operatorname{New}(S)$ 是以 $(0,2), (1,0), (2,1)$ 为顶点的三角形，由 $y \ge 2 - 2x$、$y \ge x - 1$、$x + 2y \le 4$ 刻画，逐一检查 $[0,2]^2$ 中的九个格点，只有 $(0,2), (1,0), (1,1), (2,1)$ 满足，与输出一致，对应基 $(y^2, x, xy, x^2y)$。十个两两乘积 $y^4, xy^2, xy^3, x^2y^3, x^2, x^2y, x^3y, x^2y^2, x^3y^2, x^4y^2$ 互不相同（`True`），Gram 矩阵被迫为 $\operatorname{diag}(1, 1, -3, 1)$，且 $\mathbf m^{\mathsf T} Q\,\mathbf m = S$（`True`），$S(1,1) = 0$。
 
-  结论的证明：对非负数 $x^4y^2, y^4, x^2$ 用算术–几何平均不等式，$x^4y^2 + y^4 + x^2 \ge 3(x^6y^6)^{1/3} = 3x^2y^2$，故 $S$ 在 ${\mathbb{R}}^2$ 上半正定，在 $(\pm1, \pm1)$ 处取零。若 $S = \sum_i g_i^2$，由引理 8.50，每个 $g_i$ 只含 $y^2, x, xy, x^2y$；$x^2y^2$ 只能由 $(xy)^2$ 产生，故 $\sum g_i^2$ 中 $x^2y^2$ 的系数为 $\sum_i c_i^2 \ge 0$（$c_i$ 为 $g_i$ 中 $xy$ 的系数），不等于 $-3$。等价地，由引理 8.49，平方和表示要求存在半正定的 Gram 矩阵，而乘积互异使 Gram 矩阵唯一，即上面不半正定的对角阵。所以 $S$ 半正定但不是 ${\mathbb{R}}[x, y]$ 中的平方和；由定理 8.48，它是 ${\mathbb{R}}(x, y)$ 中的平方和。
+  结论的证明：对非负数 $x^4y^2, y^4, x^2$ 用算术–几何平均不等式，$x^4y^2 + y^4 + x^2 \ge 3(x^6y^6)^{1/3} = 3x^2y^2$，故 $S$ 在 ${\mathbb{R}}^2$ 上半正定，在 $(\pm1, \pm1)$ 处取零。若 $S = \sum_i g_i^2$，由引理 8.53，每个 $g_i$ 只含 $y^2, x, xy, x^2y$；$x^2y^2$ 只能由 $(xy)^2$ 产生，故 $\sum g_i^2$ 中 $x^2y^2$ 的系数为 $\sum_i c_i^2 \ge 0$（$c_i$ 为 $g_i$ 中 $xy$ 的系数），不等于 $-3$。等价地，由引理 8.52，平方和表示要求存在半正定的 Gram 矩阵，而乘积互异使 Gram 矩阵唯一，即上面不半正定的对角阵。所以 $S$ 半正定但不是 ${\mathbb{R}}[x, y]$ 中的平方和；由定理 8.51，它是 ${\mathbb{R}}(x, y)$ 中的平方和。
 
 ## 第 9 章
 
@@ -1657,7 +1657,7 @@ $$
 
 **9.4.** 由习题 9.2，把 $A$ 等同于 $B = k[t^2, t^3] = k \oplus \bigoplus_{j \ge 2} kt^j$，此时 ${\mathfrak{m}} = (t^2, t^3)B$。
 
-  **(a)** $k[t]$ 是有限 $B$-模（习题 9.2(b)），从而在 $B$ 上整。由命题 9.40 与定理 9.41，$\dim A = \dim k[t] = 1$。由定义 9.37 后的说明，$\dim R = \operatorname{ht}{\mathfrak{m}} \le \dim A = 1$；而 $A$ 是整环且 ${\mathfrak{m}} \ne 0$，$0 \subsetneq {\mathfrak{m}}$ 是素理想链，故 $\dim R = 1$。
+  **(a)** $k[t]$ 是有限 $B$-模（习题 9.2(b)），从而在 $B$ 上整。由命题 9.41 与定理 9.42，$\dim A = \dim k[t] = 1$。由定义 9.38 后的说明，$\dim R = \operatorname{ht}{\mathfrak{m}} \le \dim A = 1$；而 $A$ 是整环且 ${\mathfrak{m}} \ne 0$，$0 \subsetneq {\mathfrak{m}}$ 是素理想链，故 $\dim R = 1$。
 
   **(b)** 先证：对 $n \ge 1$ 有 ${\mathfrak{m}}^n = \bigoplus_{j \ge 2n} kt^j$。${\mathfrak{m}}^n$ 作为理想由 $t^{2a+3b}$（$a + b = n$），即 $t^{2n}, t^{2n+1}, \dots, t^{3n}$ 生成，作为 $k$-线性空间由它们与 $B$ 的基元 $t^i$（$i = 0$ 或 $i \ge 2$）之积张成，这些积的指数都不小于 $2n$。反之，$2n \le j \le 3n$ 时 $t^j$ 是生成元；$j > 3n$ 时 $j - 2n > n \ge 1$，故 $t^{j-2n} \in B$，$t^j = t^{2n} \cdot t^{j-2n} \in {\mathfrak{m}}^n$。特别地 $B/{\mathfrak{m}} \cong k$，${\mathfrak{m}}$ 是极大理想，$\kappa = k$；且 ${\mathfrak{m}}^n/{\mathfrak{m}}^{n+1}$ 以 $t^{2n}, t^{2n+1}$ 的像为基，维数为 $2$。
 
@@ -1667,9 +1667,9 @@ $$
 \begin{aligned} \ell_R(R/{\mathfrak{m}}^nR) &= \sum\nolimits_{i=0}^{n-1} \dim_k {\mathfrak{m}}^i/{\mathfrak{m}}^{i+1} \\ &= 1 + 2(n - 1) = 2n - 1. \end{aligned}
 $$
 
-  这是一次多项式，首项 $2n = e\,n^1/1!$ 给出 $e(R) = 2$；$d(R) = 1$ 与 (a) 及定理 9.51 一致。
+  这是一次多项式，首项 $2n = e\,n^1/1!$ 给出 $e(R) = 2$；$d(R) = 1$ 与 (a) 及定理 9.53 一致。
 
-  **(c)** $\dim_\kappa {\mathfrak{m}} R/{\mathfrak{m}}^2R = 2 > 1 = \dim R$，由推论 9.39，$R$ 不是正则局部环。由例 9.52(2)，结点的局部环 $B' = k[x,y]_{(x,y)}/(y^2 - x^2 - x^3)$ 满足 $\ell(B'/{\mathfrak{m}}^nB') = 2n - 1$，与 $R$ 的 Hilbert–Samuel 函数完全相同，因而维数、重数与嵌入维数 $\chi(2) - \chi(1) = 2$ 都相同。
+  **(c)** $\dim_\kappa {\mathfrak{m}} R/{\mathfrak{m}}^2R = 2 > 1 = \dim R$，由推论 9.40，$R$ 不是正则局部环。由例 9.54(2)，结点的局部环 $B' = k[x,y]_{(x,y)}/(y^2 - x^2 - x^3)$ 满足 $\ell(B'/{\mathfrak{m}}^nB') = 2n - 1$，与 $R$ 的 Hilbert–Samuel 函数完全相同，因而维数、重数与嵌入维数 $\chi(2) - \chi(1) = 2$ 都相同。
 
   完备化则不同。令 $C = \{\sum_j c_jt^j \in k[[t]] \mid c_1 = 0\}$（即 $k[[t^2, t^3]]$），它是 $k[[t]]$ 的子环：乘积中 $t$ 的系数为 $a_0b_1 + a_1b_0 = 0$。由 (b)，$B/{\mathfrak{m}}^n \to k[t]/(t^{2n})$ 是单射，$C/(C \cap t^{2n}k[[t]]) \to k[[t]]/(t^{2n}) = k[t]/(t^{2n})$ 也是单射，二者的像都以 $t^j$（$j < 2n$，$j \ne 1$）为基，且对 $n$ 相容。幂级数由其各阶截断唯一确定，任一相容的截断族也来自一个幂级数，故
   
@@ -1677,7 +1677,7 @@ $$
 \begin{aligned} \widehat R &= \varprojlim\nolimits_n R/{\mathfrak{m}}^nR \cong \varprojlim\nolimits_n B/{\mathfrak{m}}^n \\ &\cong \varprojlim\nolimits_n C/(C \cap t^{2n}k[[t]]) \cong C, \end{aligned}
 $$
 
-  它是整环 $k[[t]]$ 的子环，因而是整环。对结点（$\operatorname{char} k \ne 2$），例 9.48 给出 $\widehat{B'} \cong k[[x,y]]/((y - xu)(y + xu))$，其中 $y \pm xu$ 的阶为 $1$，不属于由阶为 $2$ 的元素生成的理想，故 $\widehat{B'}$ 不是整环。所以 Hilbert–Samuel 函数不能区分尖点与结点：尖点在形式邻域中只有一个分支，结点有两个。二者的切锥也不同：由例 9.52(2) 的论证，$\operatorname{gr}_{\mathfrak{m}}(R) \cong k[x,y]/(y^2)$ 是一条二重直线，而结点的切锥 $k[x,y]/(y^2 - x^2)$ 是两条不同的直线，两者的 Hilbert 函数都是 $1, 2, 2, \dots$。
+  它是整环 $k[[t]]$ 的子环，因而是整环。对结点（$\operatorname{char} k \ne 2$），例 9.49 给出 $\widehat{B'} \cong k[[x,y]]/((y - xu)(y + xu))$，其中 $y \pm xu$ 的阶为 $1$，不属于由阶为 $2$ 的元素生成的理想，故 $\widehat{B'}$ 不是整环。所以 Hilbert–Samuel 函数不能区分尖点与结点：尖点在形式邻域中只有一个分支，结点有两个。二者的切锥也不同：由例 9.54(2) 的论证，$\operatorname{gr}_{\mathfrak{m}}(R) \cong k[x,y]/(y^2)$ 是一条二重直线，而结点的切锥 $k[x,y]/(y^2 - x^2)$ 是两条不同的直线，两者的 Hilbert 函数都是 $1, 2, 2, \dots$。
 
 **9.5.** 先说明两条初等事实（$A$ 为整环）。(i) 唯一分解整环中不可约元是素元：设 $\pi \mid bc$，$bc = \pi q$；$b, c$ 中有零或单位时结论显然，否则 $q \neq 0$，把 $b, c$ 写成不可约元之积，$q$ 写成单位与不可约元之积（$q$ 为单位时不可约因子个数为零），由唯一性，$\pi$ 与 $b$ 或 $c$ 的某个不可约因子相伴。(ii) 若 $A$ 的每个非零非单位元都是不可约元之积，且不可约元都是素元，则 $A$ 是唯一分解整环：设 $\pi_1\cdots\pi_r = u\rho_1\cdots\rho_s$（$u$ 为单位，$\pi_i, \rho_j$ 不可约），素元 $\pi_1$ 不整除单位 $u$，故整除某个 $\rho_j$（特别地 $s \ge 1$），由 $\rho_j$ 不可约得 $\rho_j = v\pi_1$，$v$ 为单位；在整环中消去 $\pi_1$，对 $r$ 归纳即得 $r = s$ 且因子在相伴与重排意义下一致（$r = 0$ 时右端为单位，故 $s = 0$）。
 
@@ -1685,9 +1685,9 @@ $$
 
   **充分性，第一步：分解的存在。** 假设非零非单位且不能写成不可约元之积的元素存在。由定义 9.10(c)，这些元素生成的主理想之集有极大元 $(a)$。$a$ 不是不可约元，故 $a = bc$，$b, c$ 非零且都不是单位。若 $(a) = (b)$，则 $b = ad = bcd$，消去 $b$ 得 $cd = 1$，与 $c$ 不是单位矛盾；故 $(a) \subsetneq (b)$，同理 $(a) \subsetneq (c)$。由极大性，$b, c$ 都是不可约元之积，从而 $a$ 也是，矛盾。
 
-  **充分性，第二步：不可约元是素元。** 设 $a$ 不可约，则 $(a)$ 是非零真理想。由定理 9.18 与定理 9.19 后的说明，存在含 $(a)$ 的极小素理想 ${\mathfrak{p}}$。由 Krull 主理想定理（定理 9.38(1)），$\operatorname{ht}{\mathfrak{p}} \le 1$；又 $A$ 是整环，$0 \subsetneq {\mathfrak{p}}$ 是素理想链，故 $\operatorname{ht}{\mathfrak{p}} = 1$。由假设 ${\mathfrak{p}} = (\pi)$。由 $a \in (\pi)$ 写 $a = \pi c$；$\pi$ 不是单位，$a$ 不可约，故 $c$ 是单位，$(a) = (\pi) = {\mathfrak{p}}$ 是素理想，即 $a$ 是素元。由第一、二步与 (ii)，$A$ 是唯一分解整环。
+  **充分性，第二步：不可约元是素元。** 设 $a$ 不可约，则 $(a)$ 是非零真理想。由定理 9.18 与定理 9.19 后的说明，存在含 $(a)$ 的极小素理想 ${\mathfrak{p}}$。由 Krull 主理想定理（定理 9.39(1)），$\operatorname{ht}{\mathfrak{p}} \le 1$；又 $A$ 是整环，$0 \subsetneq {\mathfrak{p}}$ 是素理想链，故 $\operatorname{ht}{\mathfrak{p}} = 1$。由假设 ${\mathfrak{p}} = (\pi)$。由 $a \in (\pi)$ 写 $a = \pi c$；$\pi$ 不是单位，$a$ 不可约，故 $c$ 是单位，$(a) = (\pi) = {\mathfrak{p}}$ 是素理想，即 $a$ 是素元。由第一、二步与 (ii)，$A$ 是唯一分解整环。
 
-  **例。** 设 $A = {\mathbb{Z}}[\sqrt{-5}] \cong {\mathbb{Z}}[s]/(s^2 + 5)$，${\mathfrak{p}} = (2, 1 + \sqrt{-5})$。因 $s^2 + 1 = (s + 1)^2$ 于 ${\mathbb{F}}_2[s]$，$A/{\mathfrak{p}} \cong {\mathbb{F}}_2[s]/(s + 1) \cong {\mathbb{F}}_2$，${\mathfrak{p}}$ 是非零极大理想；$A$ 在 ${\mathbb{Z}}$ 上整，由命题 9.40，$\dim A = 1$，故 $\operatorname{ht}{\mathfrak{p}} = 1$。若 ${\mathfrak{p}} = (\alpha)$，则范数 $N(\alpha) = a^2 + 5b^2$ 整除 $N(2) = 4$ 与 $N(1 + \sqrt{-5}) = 6$，从而整除 $2$；$N(\alpha) = 1$ 使 $\alpha = \pm 1$，$N(\alpha) = 2$ 无整数解，均矛盾。所以 $A$ 不是唯一分解整环；具体地，$2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5})$ 中四个因子的范数为 $4, 9, 6, 6$，而范数为 $2$ 或 $3$ 的元素不存在，故它们都不可约，且 $2$ 与 $1 \pm \sqrt{-5}$ 不相伴。$A$ 是正规的（例 9.26(2)），可见正规性不保证唯一分解；对 Dedekind 整环，这一障碍由理想类群 $\operatorname{Cl}(A)$ 度量，$A$ 是唯一分解整环当且仅当 $\operatorname{Cl}(A) = 0$（见第 11 章）。
+  **例。** 设 $A = {\mathbb{Z}}[\sqrt{-5}] \cong {\mathbb{Z}}[s]/(s^2 + 5)$，${\mathfrak{p}} = (2, 1 + \sqrt{-5})$。因 $s^2 + 1 = (s + 1)^2$ 于 ${\mathbb{F}}_2[s]$，$A/{\mathfrak{p}} \cong {\mathbb{F}}_2[s]/(s + 1) \cong {\mathbb{F}}_2$，${\mathfrak{p}}$ 是非零极大理想；$A$ 在 ${\mathbb{Z}}$ 上整，由命题 9.41，$\dim A = 1$，故 $\operatorname{ht}{\mathfrak{p}} = 1$。若 ${\mathfrak{p}} = (\alpha)$，则范数 $N(\alpha) = a^2 + 5b^2$ 整除 $N(2) = 4$ 与 $N(1 + \sqrt{-5}) = 6$，从而整除 $2$；$N(\alpha) = 1$ 使 $\alpha = \pm 1$，$N(\alpha) = 2$ 无整数解，均矛盾。所以 $A$ 不是唯一分解整环；具体地，$2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5})$ 中四个因子的范数为 $4, 9, 6, 6$，而范数为 $2$ 或 $3$ 的元素不存在，故它们都不可约，且 $2$ 与 $1 \pm \sqrt{-5}$ 不相伴。$A$ 是正规的（例 9.26(2)），可见正规性不保证唯一分解；对 Dedekind 整环，这一障碍由理想类群 $\operatorname{Cl}(A)$ 度量，$A$ 是唯一分解整环当且仅当 $\operatorname{Cl}(A) = 0$（见第 11 章）。
 
 **9.6.** 在第 9.4 节脚本的基础上固定 $S = {\mathbb{Q}}[x,y,z,w]$ 与 grevlex 序，并增加两个函数：`intersect` 用消元公式 $I \cap J = (sI + (1 - s)J) \cap S$（在 $S[s]$ 中取 lex 序消去 $s$，见第 19 章）计算理想之交；`quotient` 由 $(I : f) = f^{-1}(I \cap (f))$ 计算理想商。作为对照，脚本还处理 $I_3 = (x, y)(x, z) = (x^2, xy, xz, yz)$，即习题 9.3 的理想在 $S$ 中的扩张。
 
@@ -1748,7 +1748,7 @@ print("(I3 : z) =", quotient(I3, z), " (I3 : y) =", quotient(I3, y),
 
   **(a)** 输出可以手算核对。$I_1$ 是单项式理想，$t \ge 1$ 次标准单项式是只含 $x, y$ 或只含 $z, w$ 的单项式，共 $2(t + 1)$ 个。grevlex 序下 $y^2 > xz$，$I_2$ 的首单项式为 $y^2$ 与 $w$，$t$ 次标准单项式为 $x^az^c$（$t + 1$ 个）与 $x^ayz^c$（$t$ 个），共 $2t + 1$ 个。
 
-  **(b)** 两者的 Hilbert 多项式都是一次的，首项系数都是 $2$：$S/I_1$ 与 $S/I_2$ 的 Krull 维数都是 $2$，对应的射影曲线维数都是 $1$、次数都是 $2$。维数也可直接核对：$S/I_1$ 的极小素理想为 $(x, y)$、$(z, w)$，维数为 $\max\{2, 2\} = 2$（同例 9.43(2)）；$S/I_2 \cong {\mathbb{Q}}[x,y,z]/(xz - y^2)$ 的维数为 $2$（例 9.43(1)）。常数项不同。按 $P(t) = et + 1 - g$，平面二次曲线有 $g = 0$，与平面曲线公式 $g = (e - 1)(e - 2)/2$ 一致；它是 ${\mathbb{P}}^1$ 在 $[u : v] \mapsto [u^2 : uv : v^2 : 0]$ 下的像，$t$ 次部分对应 $u, v$ 的 $2t$ 次单项式，共 $2t + 1$ 个。两条异面直线有 $g = -1$：在次数 $t \ge 1$ 处，$(S/I_1)_t \to (S/(x, y))_t \oplus (S/(z, w))_t$ 是单射（$I_1$ 是两者之交），两端维数同为 $2t + 2$，故为同构，$P_1(t) = (t + 1) + (t + 1)$，常数项 $2$ 来自两个连通分支各贡献的 $1$。两条异面直线不在同一平面内（平面内两条直线必相交），平面曲线公式对它不适用；这里 $g = -1 < 0$：算术亏格可以为负，对不连通的曲线它不再能解释为某个连通曲面的拓扑亏格。
+  **(b)** 两者的 Hilbert 多项式都是一次的，首项系数都是 $2$：$S/I_1$ 与 $S/I_2$ 的 Krull 维数都是 $2$，对应的射影曲线维数都是 $1$、次数都是 $2$。维数也可直接核对：$S/I_1$ 的极小素理想为 $(x, y)$、$(z, w)$，维数为 $\max\{2, 2\} = 2$（同例 9.44(2)）；$S/I_2 \cong {\mathbb{Q}}[x,y,z]/(xz - y^2)$ 的维数为 $2$（例 9.44(1)）。常数项不同。按 $P(t) = et + 1 - g$，平面二次曲线有 $g = 0$，与平面曲线公式 $g = (e - 1)(e - 2)/2$ 一致；它是 ${\mathbb{P}}^1$ 在 $[u : v] \mapsto [u^2 : uv : v^2 : 0]$ 下的像，$t$ 次部分对应 $u, v$ 的 $2t$ 次单项式，共 $2t + 1$ 个。两条异面直线有 $g = -1$：在次数 $t \ge 1$ 处，$(S/I_1)_t \to (S/(x, y))_t \oplus (S/(z, w))_t$ 是单射（$I_1$ 是两者之交），两端维数同为 $2t + 2$，故为同构，$P_1(t) = (t + 1) + (t + 1)$，常数项 $2$ 来自两个连通分支各贡献的 $1$。两条异面直线不在同一平面内（平面内两条直线必相交），平面曲线公式对它不适用；这里 $g = -1 < 0$：算术亏格可以为负，对不连通的曲线它不再能解释为某个连通曲面的拓扑亏格。
 
   **(c)** $(x, y)$ 与 $(z, w)$ 是素理想（商环为 ${\mathbb{Q}}[z,w]$ 与 ${\mathbb{Q}}[x,y]$），互不包含，脚本验证了 $I_1 = (x, y) \cap (z, w)$，所以这是极小准素分解。由定理 9.19，$\operatorname{Ass}(S/I_1) = \{(x, y), (z, w)\}$；两者都是含 $I_1$ 的极小素理想，故 $I_1$ 没有嵌入素理想。输出中的 $(I_1 : z) = (x, y)$ 与 $(I_1 : x) = (z, w)$ 说明它们分别是 $\bar z$ 与 $\bar x$ 的零化子。
 
@@ -1774,7 +1774,7 @@ print("(I3 : z) =", quotient(I3, z), " (I3 : y) =", quotient(I3, y),
 
   **(b)** 记 $\varphi(a) = (ya, -xa)$，$\psi(a, b) = x^2a + xyb$。则 $\psi\varphi(a) = x^2ya - xyxa = 0$；$\varphi$ 单射，因为 $A$ 是整环且 $y \ne 0$；$\operatorname{coker}\psi = A/J = M$。在 $A^2$ 处正合：设 $x^2a + xyb = 0$，约去 $x$ 得 $xa = -yb \in yA$。$A/yA \cong k[x]_{(x)}$ 是整环且 $\bar x \ne 0$，故 $a \in yA$，写 $a = yc$，代回并约去 $y$ 得 $b = -xc$，即 $(a, b) = \varphi(c)$。于是该复形是 $M$ 的自由分解。矩阵元素 $x^2, xy, y, -x$ 都在 ${\mathfrak{m}}$ 中，即 $d(F_i) \subseteq {\mathfrak{m}} F_{i-1}$，故它是极小自由分解，Betti 数为 $b_0 = 1$，$b_1 = 2$，$b_2 = 1$。
 
-  **(c)** 由引理 10.20(3)，$\operatorname{pd} M = \max\{i : b_i \ne 0\} = 2$。$x, y$ 是 ${\mathfrak{m}}$ 中长度为 $2$ 的正则序列（$A/xA \cong k[y]_{(y)}$ 是整环），而 $\operatorname{depth} A \le \dim A = 2$（定理 10.32），故 $\operatorname{depth} A = 2$。于是
+  **(c)** 由引理 10.20(3)，$\operatorname{pd} M = \max\{i : b_i \ne 0\} = 2$。$x, y$ 是 ${\mathfrak{m}}$ 中长度为 $2$ 的正则序列（$A/xA \cong k[y]_{(y)}$ 是整环），而 $\operatorname{depth} A \le \dim A = 2$（定理 10.34），故 $\operatorname{depth} A = 2$。于是
   
 $$
 \operatorname{pd} M + \operatorname{depth} M = 2 + 0 = 2 = \operatorname{depth} A,
@@ -1788,11 +1788,11 @@ $$
 \operatorname{Ass}_A M = \{(x), (x, y)\},
 $$
 
-  对应准素分解 $J = (x) \cap (x^2, y)$（若 $xf \in (x^2, y)$，在 $A/(x^2, y) \cong k[x]/(x^2)$ 中 $x\bar f = 0$ 推出 $f \in (x, y)$，故 $xf \in J$），其中 ${\mathfrak{m}}$ 是嵌入素理想。由于 $\dim M = \dim A/xA = 1 > 0 = \operatorname{depth} M$，$M$ 不是 Cohen–Macaulay 模，这与例 10.36(3) 一致。
+  对应准素分解 $J = (x) \cap (x^2, y)$（若 $xf \in (x^2, y)$，在 $A/(x^2, y) \cong k[x]/(x^2)$ 中 $x\bar f = 0$ 推出 $f \in (x, y)$，故 $xf \in J$），其中 ${\mathfrak{m}}$ 是嵌入素理想。由于 $\dim M = \dim A/xA = 1 > 0 = \operatorname{depth} M$，$M$ 不是 Cohen–Macaulay 模，这与例 10.38(3) 一致。
 
 **10.3.** 记 $B_0 = k[t^2, t^3]$，$C_0 = k[t^3, t^4, t^5]$。$B_0$ 由单项式 $t^{2a+3b}$ 张成，而 $\{2a + 3b : a, b \ge 0\} = \{0\} \cup \{n \ge 2\}$（偶数 $n = 2a$，奇数 $n = 3 + 2a$），故 $B_0$ 以 $t^n$（$n = 0$ 或 $n \ge 2$）为 $k$-基；同理每个 $n \ge 3$ 可写成 $3a$、$4 + 3a$ 或 $5 + 3a$，$C_0$ 以 $t^n$（$n = 0$ 或 $n \ge 3$）为 $k$-基。常数项为零的元素构成极大理想 ${\mathfrak{m}}_0 = (t^2, t^3) \subseteq B_0$ 与 ${\mathfrak{n}}_0 = (t^3, t^4, t^5) \subseteq C_0$，商都是 $k$；$B = (B_0)_{{\mathfrak{m}}_0}$，$C = (C_0)_{{\mathfrak{n}}_0}$。
 
-  **(a)** $B_0, C_0$ 是域 $k(t)$ 的子环，为整环；作为有限生成 $k$-代数，它们是 Noether 环；分式域都是 $k(t)$（$t = t^3/t^2 = t^4/t^3$），超越次数为 $1$。由第 9.3 节，有限生成整环的维数等于超越次数，且每个极大理想的高度都等于该维数，故 $\dim B = \operatorname{ht} {\mathfrak{m}}_0 = 1$，同理 $\dim C = 1$。整环的局部化仍是整环，$B$ 的极大理想中任一非零元都是非零因子，故 $\operatorname{depth} B \ge 1 = \dim B$；结合定理 10.32 得 $\operatorname{depth} B = \dim B$。所以 $B$ 是一维 Cohen–Macaulay 局部整环，$C$ 同理（这也是例 10.36(2) 的特例）。
+  **(a)** $B_0, C_0$ 是域 $k(t)$ 的子环，为整环；作为有限生成 $k$-代数，它们是 Noether 环；分式域都是 $k(t)$（$t = t^3/t^2 = t^4/t^3$），超越次数为 $1$。由第 9.3 节，有限生成整环的维数等于超越次数，且每个极大理想的高度都等于该维数，故 $\dim B = \operatorname{ht} {\mathfrak{m}}_0 = 1$，同理 $\dim C = 1$。整环的局部化仍是整环，$B$ 的极大理想中任一非零元都是非零因子，故 $\operatorname{depth} B \ge 1 = \dim B$；结合定理 10.34 得 $\operatorname{depth} B = \dim B$。所以 $B$ 是一维 Cohen–Macaulay 局部整环，$C$ 同理（这也是例 10.38(2) 的特例）。
 
   考虑满射 $\phi\colon k[x,y] \to B_0$，$x \mapsto t^2$，$y \mapsto t^3$，显然 $y^2 - x^3 \in \operatorname{ker}\phi$。$y^2 - x^3$ 作为 $y$ 的多项式首项系数为 $1$，用它作带余除法，每个 $f \in k[x,y]$ 模 $y^2 - x^3$ 同余于某个 $g(x) + yh(x)$。$\phi(g + yh) = g(t^2) + t^3h(t^2)$ 中前一项只含 $t$ 的偶次幂，后一项只含奇次幂，故它为零当且仅当 $g = h = 0$。于是 $\operatorname{ker}\phi = (y^2 - x^3)$，$B_0 \cong k[x,y]/(y^2 - x^3)$，且 ${\mathfrak{m}}_0$ 对应 $(x, y)$。局部化与取商可交换，得 $B \cong k[x,y]_{(x,y)}/(y^2 - x^3)$。
 
@@ -1802,7 +1802,7 @@ $$
 
   $t^3C_0$ 以 $t^3, t^6, t^7, t^8, \dots$ 为基，故 $C_0/t^3C_0$ 以 $1, \bar t^4, \bar t^5$ 为基，其理想 $\bar{\mathfrak{n}} = k\bar t^4 \oplus k\bar t^5$ 中任意两个基元之积的次数 $\ge 8$，落在 $t^3C_0$ 中，故 $\bar{\mathfrak{n}}^2 = 0$。同上 $C/t^3C = C_0/t^3C_0$。$\bar{\mathfrak{n}}^2 = 0$ 说明 $\bar{\mathfrak{n}}$ 含于基座；而 $a \ne 0$ 时 $u = a + b\bar t^4 + c\bar t^5$ 满足 $\bar t^4 u = a\bar t^4 \ne 0$。故基座为 $k\bar t^4 \oplus k\bar t^5$，维数为 $2$。
 
-  **(c)** 由 (a)，$B, C$ 都是 Cohen–Macaulay 局部环。$B$ 有参数系 $t^2$ 使 $B/t^2B$ 的基座一维，由定理 10.43 的条件 (iv)，$B$ 是 Gorenstein 环；这与 $B$ 是正则局部环 $k[x,y]_{(x,y)}$ 模去非零元 $y^2 - x^3$ 所得的完全交相符。若 $C$ 是 Gorenstein 环，则由同一条件中的“从而每个”，$C/t^3C$ 的基座应为一维，与 (b) 矛盾；故 $C$ 不是 Gorenstein 环。按习题 10.5(c)，其型为 $r(C) = 2$。
+  **(c)** 由 (a)，$B, C$ 都是 Cohen–Macaulay 局部环。$B$ 有参数系 $t^2$ 使 $B/t^2B$ 的基座一维，由定理 10.45 的条件 (iv)，$B$ 是 Gorenstein 环；这与 $B$ 是正则局部环 $k[x,y]_{(x,y)}$ 模去非零元 $y^2 - x^3$ 所得的完全交相符。若 $C$ 是 Gorenstein 环，则由同一条件中的“从而每个”，$C/t^3C$ 的基座应为一维，与 (b) 矛盾；故 $C$ 不是 Gorenstein 环。按习题 10.5(c)，其型为 $r(C) = 2$。
 
 **10.4.** 记 $I = (f_1, \dots, f_r)$，$d_J = \sum_{j \in J} d_j$。先注意 $d_i \ge 1$：若 $d_i = 0$，则 $f_i$ 是常数；它是非零模 $S/(f_1, \dots, f_{i-1})$ 上的非零因子，故 $f_i \ne 0$ 是单位，于是 $S/(f_1, \dots, f_i) = 0$，与正则序列定义中的条件 (2) 矛盾。
 
@@ -1879,13 +1879,13 @@ $$
 
   后一同构是归纳假设，并用到 $M_1/(x_2, \dots, x_r)M_1 = M/(\mathbf x)M$。这里没有用到诸 $x_i$ 是 $A$ 上的非零因子。
 
-  **(c)** 由定理 10.35(2)，参数系 $\mathbf x = x_1, \dots, x_d$ 是 $A$-正则序列，且 $\mathbf x \subseteq {\mathfrak{m}} = \operatorname{Ann}\kappa$。对 $N = \kappa$、$M = A$ 用 (b)：$\operatorname{Ext}^i_A(\kappa, A) = 0$（$i < d$），且
+  **(c)** 由定理 10.37(2)，参数系 $\mathbf x = x_1, \dots, x_d$ 是 $A$-正则序列，且 $\mathbf x \subseteq {\mathfrak{m}} = \operatorname{Ann}\kappa$。对 $N = \kappa$、$M = A$ 用 (b)：$\operatorname{Ext}^i_A(\kappa, A) = 0$（$i < d$），且
   
 $$
 \operatorname{Ext}^d_A(\kappa, A) \cong \operatorname{Hom}_A\bigl(\kappa, A/(\mathbf x)\bigr) \cong \bigl(0 :_{A/(\mathbf x)} {\mathfrak{m}}\bigr),
 $$
 
-  后一同构为 $\varphi \mapsto \varphi(1)$。$A/(\mathbf x)$ 是以 ${\mathfrak{m}}/(\mathbf x)$ 为极大理想的 Artin 局部环，右端正是它的基座。两端都被 ${\mathfrak{m}}$ 零化，同构是 $\kappa$-线性的，故基座维数等于 $\dim_\kappa \operatorname{Ext}^d_A(\kappa, A) = r(A)$，与参数系的选取无关。这给出定理 10.43 中 (iii)$\Leftrightarrow$(iv) 所需的同构。
+  后一同构为 $\varphi \mapsto \varphi(1)$。$A/(\mathbf x)$ 是以 ${\mathfrak{m}}/(\mathbf x)$ 为极大理想的 Artin 局部环，右端正是它的基座。两端都被 ${\mathfrak{m}}$ 零化，同构是 $\kappa$-线性的，故基座维数等于 $\dim_\kappa \operatorname{Ext}^d_A(\kappa, A) = r(A)$，与参数系的选取无关。这给出定理 10.45 中 (iii)$\Leftrightarrow$(iv) 所需的同构。
 
 **10.6.** 脚本沿用第 10.4 节的基（指标子集与单项式）写出各分次片上的微分矩阵，改为四个变量，并用 SymPy 的 `DomainMatrix` 在 ${\mathbb{Q}}$ 上精确求秩；除题目要求的两组外，还计算前两个生成元的 Koszul 同调作为对照，并用级数展开复核习题 10.4 的公式。
 
@@ -1971,7 +1971,7 @@ $$
 
 **11.1.** **必要性。** 平方数模 $4$ 只取 $0, 1$，故 $a^2 + b^2$ 模 $4$ 只取 $0, 1, 2$。$p$ 为奇数，若 $p = a^2 + b^2$，则 $p \equiv 1 \pmod 4$。
 
-  **充分性。** 设 $p \equiv 1 \pmod 4$。${\mathbb{F}}_p^\times$ 是 $p - 1$ 阶循环群（第 7.3 节），$4 \mid p - 1$，故有 $4$ 阶元，取其代表 $w \in {\mathbb{Z}}$；$\bar w^2$ 是 $2$ 阶元，而循环群中 $2$ 阶元唯一，即 $-1$，所以 $w^2 \equiv -1 \pmod p$，$\bigl(\frac{-1}p\bigr) = 1$。对 $K = {\mathbb{Q}}(i)$（$d = -1$）应用命题 11.34(1)：$(p) = {\mathfrak{p}}\bar{\mathfrak{p}}$，${\mathfrak{p}} = (p, w + i)$，$\bar{\mathfrak{p}} = (p, w - i)$ 是两个不同的素理想。由定理 11.30，$e_1f_1 + e_2f_2 = 2$，故 $f({\mathfrak{p}}/p) = 1$，由命题 11.21(3)，$\operatorname{N}({\mathfrak{p}}) = p$。${\mathbb{Z}}[i]$ 是主理想整环（例 11.26），写 ${\mathfrak{p}} = (\pi)$，$\pi = a + bi$；由命题 11.21(1)，$a^2 + b^2 = \operatorname{N}_{K/{\mathbb{Q}}}(\pi) = \operatorname{N}({\mathfrak{p}}) = p$。
+  **充分性。** 设 $p \equiv 1 \pmod 4$。${\mathbb{F}}_p^\times$ 是 $p - 1$ 阶循环群（第 7.3 节），$4 \mid p - 1$，故有 $4$ 阶元，取其代表 $w \in {\mathbb{Z}}$；$\bar w^2$ 是 $2$ 阶元，而循环群中 $2$ 阶元唯一，即 $-1$，所以 $w^2 \equiv -1 \pmod p$，$\bigl(\frac{-1}p\bigr) = 1$。对 $K = {\mathbb{Q}}(i)$（$d = -1$）应用命题 11.38(1)：$(p) = {\mathfrak{p}}\bar{\mathfrak{p}}$，${\mathfrak{p}} = (p, w + i)$，$\bar{\mathfrak{p}} = (p, w - i)$ 是两个不同的素理想。由定理 11.34，$e_1f_1 + e_2f_2 = 2$，故 $f({\mathfrak{p}}/p) = 1$，由命题 11.21(3)，$\operatorname{N}({\mathfrak{p}}) = p$。${\mathbb{Z}}[i]$ 是主理想整环（例 11.26），写 ${\mathfrak{p}} = (\pi)$，$\pi = a + bi$；由命题 11.21(1)，$a^2 + b^2 = \operatorname{N}_{K/{\mathbb{Q}}}(\pi) = \operatorname{N}({\mathfrak{p}}) = p$。
 
   **唯一性。** 设 $p = a^2 + b^2 = c^2 + d^2$，令 $\alpha = a + bi$，$\gamma = c + di$。由命题 11.21(1)，${\mathbb{Z}}[i]/(\alpha)$ 恰有 $p$ 个元素；$p$ 元环的加法群由 $1$ 生成，环同构于 ${\mathbb{F}}_p$，故 $(\alpha)$ 是极大理想。它含 $\alpha\bar\alpha = p$，从而包含 ${\mathfrak{p}}\bar{\mathfrak{p}}$；素理想包含两个理想之积必包含其一，再由 ${\mathfrak{p}}, \bar{\mathfrak{p}}$ 的极大性得 $(\alpha) \in \{{\mathfrak{p}}, \bar{\mathfrak{p}}\}$。又 $(\alpha)(\bar\alpha) = (p) = {\mathfrak{p}}\bar{\mathfrak{p}}$，在分式理想群中消去（定理 11.15）得 $\{(\alpha), (\bar\alpha)\} = \{{\mathfrak{p}}, \bar{\mathfrak{p}}\}$。同理 $(\gamma) \in \{{\mathfrak{p}}, \bar{\mathfrak{p}}\}$，故 $(\gamma) = (\alpha)$ 或 $(\gamma) = (\bar\alpha)$，即 $\gamma = u\alpha$ 或 $\gamma = u\bar\alpha$，$u \in {\mathbb{Z}}[i]^\times$。由引理 11.27(1)，单位满足 $x^2 + y^2 = 1$，即 $u \in \{\pm 1, \pm i\}$。逐一计算
   
@@ -1981,7 +1981,7 @@ $$
 
   可见 $(|c|, |d|)$ 等于 $(|a|, |b|)$ 或 $(|b|, |a|)$。所以表示法在不计符号与次序的意义下唯一；若计入符号与次序，$p$ 恰有 $8 = |{\mathbb{Z}}[i]^\times|\cdot 2$ 种表示，因子 $2$ 对应 ${\mathfrak{p}}$ 与 $\bar{\mathfrak{p}}$ 两种选择。例如 $13 = 2^2 + 3^2$，$29 = 2^2 + 5^2$。
 
-**11.2.** **(a)** $-7 = 1 - 8 \equiv 1 \pmod 8$ 是 $2$ 进单位，由推论 11.44(2)，它是 ${\mathbb{Z}}_2$ 中的平方。具体地，对 $f = x^2 + 7$ 取 $a = 1$：$|f(1)|_2 = |8|_2 = \frac18 < \frac14 = |f'(1)|_2^2$。由定理 11.43，满足 $|\alpha - 1|_2 < |f'(1)|_2 = \frac12$（即 $\alpha \equiv 1 \pmod 4$）的根 $\alpha$ 存在且唯一，这就是题中的根，另一根 $-\alpha \equiv 3 \pmod 4$；并且 $|\alpha - 1|_2 = |8/2|_2 = \frac14$，故 $\alpha \equiv 5 \pmod 8$。这与命题 11.34(2) 相符：$-7 \equiv 1 \pmod 8$，$2$ 在 ${\mathbb{Q}}(\sqrt{-7})$ 中分裂。
+**11.2.** **(a)** $-7 = 1 - 8 \equiv 1 \pmod 8$ 是 $2$ 进单位，由推论 11.48(2)，它是 ${\mathbb{Z}}_2$ 中的平方。具体地，对 $f = x^2 + 7$ 取 $a = 1$：$|f(1)|_2 = |8|_2 = \frac18 < \frac14 = |f'(1)|_2^2$。由定理 11.47，满足 $|\alpha - 1|_2 < |f'(1)|_2 = \frac12$（即 $\alpha \equiv 1 \pmod 4$）的根 $\alpha$ 存在且唯一，这就是题中的根，另一根 $-\alpha \equiv 3 \pmod 4$；并且 $|\alpha - 1|_2 = |8/2|_2 = \frac14$，故 $\alpha \equiv 5 \pmod 8$。这与命题 11.38(2) 相符：$-7 \equiv 1 \pmod 8$，$2$ 在 ${\mathbb{Q}}(\sqrt{-7})$ 中分裂。
 
   求 $\alpha \bmod 2^5$。写 $\alpha = 1 + 4\tau$，$\tau \in {\mathbb{Z}}_2$，则 $0 = \alpha^2 + 7 = 8(1 + \tau + 2\tau^2)$，故 $1 + \tau + 2\tau^2 \equiv 0 \pmod 8$。这一同余只依赖于 $\tau \bmod 8$；$\tau \equiv 0, 1, \dots, 7$ 时 $1 + \tau + 2\tau^2$ 模 $8$ 依次为 $1, 4, 3, 6, 5, 0, 7, 2$，只有 $\tau \equiv 5$ 满足。于是
   
@@ -1989,15 +1989,15 @@ $$
 \alpha \equiv 1 + 4\cdot 5 = 21 \pmod{32},\qquad 21^2 + 7 = 448 = 7\cdot 2^6.
 $$
 
-  用 Newton 迭代可得同一结果：$a_1 = 1$，$a_2 = 1 - \frac82 = -3$，$a_3 = -3 - \frac{16}{-6} = -\frac13$，$f(a_3) = \frac{64}9$。由 $3\cdot 3 \equiv 1 \pmod 4$，$a_3 = -\frac13 \equiv -3 \equiv 1 \pmod 4$。在 $a_3$ 处再用定理 11.43：$|f(a_3)|_2 = 2^{-6} < 2^{-2} = |f'(a_3)|_2^2$，所得根 $\alpha'$ 满足 $|\alpha' - a_3|_2 < \frac12$，从而 $\alpha' \equiv 1 \pmod 4$，由上面的唯一性 $\alpha' = \alpha$，且 $|\alpha - a_3|_2 = |f(a_3)/f'(a_3)|_2 = 2^{-5}$。由 $3\cdot 11 = 33 \equiv 1 \pmod{32}$，$\alpha \equiv -11 \equiv 21 \pmod{32}$。
+  用 Newton 迭代可得同一结果：$a_1 = 1$，$a_2 = 1 - \frac82 = -3$，$a_3 = -3 - \frac{16}{-6} = -\frac13$，$f(a_3) = \frac{64}9$。由 $3\cdot 3 \equiv 1 \pmod 4$，$a_3 = -\frac13 \equiv -3 \equiv 1 \pmod 4$。在 $a_3$ 处再用定理 11.47：$|f(a_3)|_2 = 2^{-6} < 2^{-2} = |f'(a_3)|_2^2$，所得根 $\alpha'$ 满足 $|\alpha' - a_3|_2 < \frac12$，从而 $\alpha' \equiv 1 \pmod 4$，由上面的唯一性 $\alpha' = \alpha$，且 $|\alpha - a_3|_2 = |f(a_3)/f'(a_3)|_2 = 2^{-5}$。由 $3\cdot 11 = 33 \equiv 1 \pmod{32}$，$\alpha \equiv -11 \equiv 21 \pmod{32}$。
 
   注意不能只解同余式 $x^2 \equiv -7 \pmod{32}$：它在 $x \equiv 1 \pmod 4$ 中有两个解 $5$ 与 $21$（$5^2 + 7 = 32$）。但若 $\beta \equiv 5 \pmod{32}$，写 $\beta = 5 + 32s$，则 $\beta^2 + 7 = 32 + 320s + 1024s^2 \equiv 32 \pmod{64}$，故 $5$ 不是任何 $2$ 进根的约化；上面由精确方程 $1 + \tau + 2\tau^2 = 0$ 确定 $\tau \bmod 8$，正是为了排除这种近似根。
 
-  **(b)** 若 $x = y^2$，$y \in {\mathbb{Q}}_p^\times$，则 $v_p(x) = 2v_p(y)$ 为偶数；对 $p$ 进单位，推论 11.44(1) 把问题化为模 $p$ 是否为平方。
+  **(b)** 若 $x = y^2$，$y \in {\mathbb{Q}}_p^\times$，则 $v_p(x) = 2v_p(y)$ 为偶数；对 $p$ 进单位，推论 11.48(1) 把问题化为模 $p$ 是否为平方。
 
-  在 ${\mathbb{Q}}_7$ 中：$2, 3, 5$ 都是 $7$ 进单位，${\mathbb{F}}_7^\times$ 中的平方为 $\{1^2, 2^2, 3^2\} = \{1, 4, 2\}$。故 $2 \equiv 3^2$ 是 ${\mathbb{Q}}_7$ 中的平方（其根的展开见例 11.45(1)），$3$ 与 $5$ 不是。
+  在 ${\mathbb{Q}}_7$ 中：$2, 3, 5$ 都是 $7$ 进单位，${\mathbb{F}}_7^\times$ 中的平方为 $\{1^2, 2^2, 3^2\} = \{1, 4, 2\}$。故 $2 \equiv 3^2$ 是 ${\mathbb{Q}}_7$ 中的平方（其根的展开见例 11.49(1)），$3$ 与 $5$ 不是。
 
-  在 ${\mathbb{Q}}_5$ 中：$v_5(5) = 1$ 为奇数，$5$ 不是平方；$2, 3$ 是 $5$ 进单位，${\mathbb{F}}_5^\times$ 中的平方为 $\{1, 4\}$，故 $2, 3$ 也不是平方。所以 $2, 3, 5$ 在 ${\mathbb{Q}}_5$ 中都不是平方。按推论 11.44(1) 取 $\epsilon = 2$，${\mathbb{Q}}_5^\times/{\mathbb{Q}}_5^{\times 2}$ 的代表元为 $1, 2, 5, 10$；由 $3/2 \equiv 3\cdot 3 = 9 \equiv 2^2 \pmod 5$，$3$ 与 $2$ 属于同一个平方类。
+  在 ${\mathbb{Q}}_5$ 中：$v_5(5) = 1$ 为奇数，$5$ 不是平方；$2, 3$ 是 $5$ 进单位，${\mathbb{F}}_5^\times$ 中的平方为 $\{1, 4\}$，故 $2, 3$ 也不是平方。所以 $2, 3, 5$ 在 ${\mathbb{Q}}_5$ 中都不是平方。按推论 11.48(1) 取 $\epsilon = 2$，${\mathbb{Q}}_5^\times/{\mathbb{Q}}_5^{\times 2}$ 的代表元为 $1, 2, 5, 10$；由 $3/2 \equiv 3\cdot 3 = 9 \equiv 2^2 \pmod 5$，$3$ 与 $2$ 属于同一个平方类。
 
 **11.3.** $\theta$ 的极小多项式为 $f = x^2 - x + 6$，$\bar\theta = 1 - \theta$，$\theta\bar\theta = 6$，于是 $\operatorname{N}(x + y\theta) = x^2 + xy + 6y^2$，且
   
@@ -2007,13 +2007,13 @@ $$
 
   **(a)** $d_K = -23$，$s = 1$。由定理 11.24，每个理想类含整理想 ${\mathfrak{a}}$，$\operatorname{N}({\mathfrak{a}}) \leq \frac2\pi\sqrt{23} \approx 3.05$，即 $\operatorname{N}({\mathfrak{a}}) \in \{1, 2, 3\}$。$\operatorname{N}({\mathfrak{a}}) = 1$ 时 ${\mathfrak{a}} = {\mathcal{O}}_K$。若 $\operatorname{N}({\mathfrak{a}}) = m \in \{2, 3\}$，由定理 11.24 证明的第三步 $m \in {\mathfrak{a}}$，故 ${\mathfrak{a}} \supseteq (m)$，由推论 11.17，${\mathfrak{a}}$ 整除 $(m)$；又 $m$ 是素数，${\mathfrak{a}}$ 不能分解为两个范数大于 $1$ 的理想之积，所以 ${\mathfrak{a}}$ 是 $m$ 上方的素理想。因此 $\operatorname{Cl}(K)$ 由 $2$、$3$ 上方的素理想的类生成，并且每个类都含 ${\mathcal{O}}_K$ 或其中之一。
 
-  ${\mathcal{O}}_K = {\mathbb{Z}}[\theta]$，指数为 $1$，定理 11.31 对一切 $p$ 适用。模 $2$ 有 $\bar f = x^2 + x = x(x + 1)$，模 $3$ 有 $\bar f = x^2 - x = x(x - 1)$，故
+  ${\mathcal{O}}_K = {\mathbb{Z}}[\theta]$，指数为 $1$，定理 11.35 对一切 $p$ 适用。模 $2$ 有 $\bar f = x^2 + x = x(x + 1)$，模 $3$ 有 $\bar f = x^2 - x = x(x - 1)$，故
   
 $$
 \begin{aligned} (2) &= {\mathfrak{p}}_2{\mathfrak{p}}_2', & {\mathfrak{p}}_2 &= (2, \theta),\ {\mathfrak{p}}_2' = (2, \theta + 1),\\ (3) &= {\mathfrak{p}}_3{\mathfrak{p}}_3', & {\mathfrak{p}}_3 &= (3, \theta),\ {\mathfrak{p}}_3' = (3, \theta - 1), \end{aligned}
 $$
 
-  四个素理想两两不同，剩余次数均为 $1$，$\operatorname{N}({\mathfrak{p}}_2) = \operatorname{N}({\mathfrak{p}}_2') = 2$，$\operatorname{N}({\mathfrak{p}}_3) = \operatorname{N}({\mathfrak{p}}_3') = 3$。由 $\theta - 1 = -\bar\theta$ 可知 ${\mathfrak{p}}_2' = \bar{\mathfrak{p}}_2$，${\mathfrak{p}}_3' = \bar{\mathfrak{p}}_3$。这与命题 11.34 一致：$-23 \equiv 1 \pmod 8$，$\bigl(\frac{-23}3\bigr) = \bigl(\frac13\bigr) = 1$。
+  四个素理想两两不同，剩余次数均为 $1$，$\operatorname{N}({\mathfrak{p}}_2) = \operatorname{N}({\mathfrak{p}}_2') = 2$，$\operatorname{N}({\mathfrak{p}}_3) = \operatorname{N}({\mathfrak{p}}_3') = 3$。由 $\theta - 1 = -\bar\theta$ 可知 ${\mathfrak{p}}_2' = \bar{\mathfrak{p}}_2$，${\mathfrak{p}}_3' = \bar{\mathfrak{p}}_3$。这与命题 11.38 一致：$-23 \equiv 1 \pmod 8$，$\bigl(\frac{-23}3\bigr) = \bigl(\frac13\bigr) = 1$。
 
   **(b)** *范数方程。* 若 $m \leq 5$，则 $(2x + y)^2 + 23y^2 = 4m < 23$ 迫使 $y = 0$，$x^2 = m$。于是范数为 $2$、$3$ 的元素不存在，范数为 $4$ 的元素只有 $\pm 2$。
 
@@ -2027,7 +2027,7 @@ $$
 
   *直接验证 $c^3 = 1$。* 包含 $1 + \theta$ 的素理想含 $\operatorname{N}(1 + \theta) = (1 + \theta)(1 + \bar\theta) = 8$，故在 $2$ 上方。由于 $\theta \in {\mathfrak{p}}_2$ 而 $1 \notin {\mathfrak{p}}_2$，$1 + \theta \notin {\mathfrak{p}}_2$。所以 $(1 + \theta)$ 是 ${\mathfrak{p}}_2'$ 的幂，比较范数得 $(1 + \theta) = {\mathfrak{p}}_2'^3$，$c^{-3} = 1$。这与第 11.4 节约化型计数给出的 $h(-23) = 3$ 一致，三个约化型为 $x^2 + xy + 6y^2$、$2x^2 \pm xy + 3y^2$。
 
-**11.4.** 记 $\alpha = \sqrt[3]{2}$，$f = x^3 - 2$。${\mathcal{O}}_K = {\mathbb{Z}}[\alpha]$，指数为 $1$，定理 11.31 对每个 $p$ 适用；只需在 ${\mathbb{F}}_p[x]$ 中分解 $\bar f$。
+**11.4.** 记 $\alpha = \sqrt[3]{2}$，$f = x^3 - 2$。${\mathcal{O}}_K = {\mathbb{Z}}[\alpha]$，指数为 $1$，定理 11.35 对每个 $p$ 适用；只需在 ${\mathbb{F}}_p[x]$ 中分解 $\bar f$。
 
   **$p = 2$。** $\bar f = x^3$，$(2) = (2, \alpha)^3$；由 $\alpha^3 = 2$，$(2, \alpha) = (\alpha)$，即 $(2) = (\alpha)^3$。$(e, f) = (3, 1)$，$3\cdot 1 = 3$。
 
@@ -2045,11 +2045,11 @@ $$
 
   **$p = 31$。** $31 \equiv 1 \pmod 3$，由 $2^{10} = 1024 = 33\cdot 31 + 1$，$2$ 属于立方子群（${\mathbb{F}}_{31}^\times$ 中 $x \mapsto x^{10}$ 的核）。具体地，$4^3 = 64 \equiv 2$；$5^3 = 125 \equiv 1$ 是本原三次单位根，另两根为 $4\cdot 5 = 20$，$4\cdot 25 = 100 \equiv 7$。于是 $\bar f = (x - 4)(x - 7)(x - 20)$，$(31) = (31, \alpha - 4)(31, \alpha - 7)(31, \alpha - 20)$ 完全分裂，$(e_i, f_i) = (1, 1)$ 三次，和为 $3$。
 
-  **非 Galois。** 若 $K/{\mathbb{Q}}$ 是 Galois 扩张，由定理 11.30，同一素数上方各素理想的剩余次数相等；而 $5$ 上方的两个素理想剩余次数为 $1$ 与 $2$，故 $K/{\mathbb{Q}}$ 不是 Galois 扩张。这也可从 $K \subset {\mathbb{R}}$ 而 $x^3 - 2$ 的另两个根不是实数看出；其 Galois 闭包是 $K(\zeta_3)$，在习题 11.6 中出现。
+  **非 Galois。** 若 $K/{\mathbb{Q}}$ 是 Galois 扩张，由定理 11.34，同一素数上方各素理想的剩余次数相等；而 $5$ 上方的两个素理想剩余次数为 $1$ 与 $2$，故 $K/{\mathbb{Q}}$ 不是 Galois 扩张。这也可从 $K \subset {\mathbb{R}}$ 而 $x^3 - 2$ 的另两个根不是实数看出；其 Galois 闭包是 $K(\zeta_3)$，在习题 11.6 中出现。
 
-  **分歧。** $d_K = -108 = -2^2\cdot 3^3$。由定理 11.33，分歧素数恰为 $2, 3$，与上面 $2, 3$ 完全分歧（$e = 3$）而 $5, 7, 31$ 不分歧相符。对 $p \geq 5$，上述讨论给出一般规律：$p \equiv 2 \pmod 3$ 时分解型为 $(1, 2)$；$p \equiv 1 \pmod 3$ 时，$2^{(p-1)/3} \equiv 1$ 则完全分裂，否则惯性。
+  **分歧。** $d_K = -108 = -2^2\cdot 3^3$。由定理 11.37，分歧素数恰为 $2, 3$，与上面 $2, 3$ 完全分歧（$e = 3$）而 $5, 7, 31$ 不分歧相符。对 $p \geq 5$，上述讨论给出一般规律：$p \equiv 2 \pmod 3$ 时分解型为 $(1, 2)$；$p \equiv 1 \pmod 3$ 时，$2^{(p-1)/3} \equiv 1$ 则完全分裂，否则惯性。
 
-**11.5.** **(a)** 对 $m \in {\mathbb{Z}}$，$m\cdot 1 \in k$，故 $|m\cdot 1| \in \{0, 1\}$。由命题 11.38，$|\cdot|$ 非阿基米德。以下反复使用：若 $|x| < |y|$，则 $|x + y| = |y|$。这是因为 $|x + y| \leq \max\{|x|, |y|\} = |y|$，而 $|y| \leq \max\{|x + y|, |x|\}$ 且 $|x| < |y|$，迫使 $|y| \leq |x + y|$。
+**11.5.** **(a)** 对 $m \in {\mathbb{Z}}$，$m\cdot 1 \in k$，故 $|m\cdot 1| \in \{0, 1\}$。由命题 11.42，$|\cdot|$ 非阿基米德。以下反复使用：若 $|x| < |y|$，则 $|x + y| = |y|$。这是因为 $|x + y| \leq \max\{|x|, |y|\} = |y|$，而 $|y| \leq \max\{|x + y|, |x|\}$ 且 $|x| < |y|$，迫使 $|y| \leq |x + y|$。
 
   **(b)** 设 $|t| > 1$。对 $g = \sum_{i=0}^dc_it^i$，$c_d \neq 0$：当 $c_i \neq 0$ 时 $|c_it^i| = |t|^i$，故 $\bigl|\sum_{i<d}c_it^i\bigr| \leq \max_{i<d}|t|^i < |t|^d = |c_dt^d|$，从而 $|g| = |t|^{\deg g}$。令 $\lambda = \log|t| > 0$。对 $f = g/h$ 得
   
@@ -2057,7 +2057,7 @@ $$
 |f| = |t|^{\deg g - \deg h} = e^{\lambda\deg f} = |f|_\infty^\lambda.
 $$
 
-  其中 $v_\infty = -\deg$ 满足 $v_\infty(fg) = v_\infty(f) + v_\infty(g)$，并且（通分后比较分子次数）$v_\infty(f + g) \geq \min\{v_\infty(f), v_\infty(g)\}$，是离散赋值，故 $|\cdot|_\infty = e^{-v_\infty}$ 是绝对值（定义 11.37 后的例子）。所以 $|\cdot|$ 与 $|\cdot|_\infty$ 等价。
+  其中 $v_\infty = -\deg$ 满足 $v_\infty(fg) = v_\infty(f) + v_\infty(g)$，并且（通分后比较分子次数）$v_\infty(f + g) \geq \min\{v_\infty(f), v_\infty(g)\}$，是离散赋值，故 $|\cdot|_\infty = e^{-v_\infty}$ 是绝对值（定义 11.41 后的例子）。所以 $|\cdot|$ 与 $|\cdot|_\infty$ 等价。
 
   **(c)** 设 $|t| \leq 1$。对 $g = \sum c_it^i \in k[t]$ 有 $|g| \leq \max_i|c_i||t|^i \leq 1$。令 ${\mathfrak{p}} = \{g \in k[t] : |g| < 1\}$。由非阿基米德性质 ${\mathfrak{p}}$ 对加法封闭；$g \in {\mathfrak{p}}$，$h \in k[t]$ 时 $|gh| = |g||h| < 1$；$|1| = 1$，故 ${\mathfrak{p}}$ 是真理想。若 $|gh| < 1$，由 $|g|, |h| \leq 1$ 知二者之一小于 $1$，故 ${\mathfrak{p}}$ 是素理想。若 ${\mathfrak{p}} = 0$，则一切非零多项式的绝对值为 $1$，$|g/h| = 1$，$|\cdot|$ 平凡，矛盾。所以 ${\mathfrak{p}}$ 是主理想整环 $k[t]$ 的非零素理想，${\mathfrak{p}} = (\pi)$，$\pi$ 首一不可约，且 $|\pi| < 1$。若首一不可约的 $\pi'$ 也满足 $|\pi'| < 1$，则 $\pi' \in (\pi)$，$\pi \mid \pi'$，二者都首一不可约，故 $\pi' = \pi$。这证明了唯一性。
 
@@ -2077,7 +2077,7 @@ $$
 |\pi_0|_\infty|\pi_0|_{\pi_0}\prod_{\pi\neq\pi_0}|\pi_0|_\pi = e^{\deg\pi_0}\cdot e^{-\deg\pi_0}\cdot 1 = 1.
 $$
 
-  *与推论 11.40 比较。* 在 ${\mathbb{Q}}$ 中 $|x|_p = p^{-v_p(x)}$，底数 $p = |{\mathbb{Z}}/p|$；在 $k(t)$ 中，$\deg\pi$ 起着 $\log p$ 的作用。当 $k = {\mathbb{F}}_q$ 时 $|k[t]/(\pi)| = q^{\deg\pi}$，自然的规范化是 $|f|_\pi = q^{-\deg\pi\cdot v_\pi(f)}$，$|f|_\infty = q^{\deg f}$，相当于把底数 $e$ 换成 $q$，乘积公式不变。两者的差别在于无穷远位：${\mathbb{Q}}$ 的 $|\cdot|_\infty$ 是阿基米德的，不来自任何素理想；而 $k(t)$ 的一切位都是非阿基米德的，令 $u = 1/t$，则 $k(t) = k(u)$，$v_\infty$ 就是 $k[u]$ 中素元 $u$ 给出的赋值，$\infty$ 与其余的位地位相同。于是 (b)(c) 说明 $k(t)$ 的位与 ${\mathbb{P}}^1_k$ 的闭点一一对应（$\deg\pi$ 是闭点的次数），而乘积公式取对数后成为 $\sum_P\deg(P)\,v_P(f) = 0$，即 ${\mathbb{P}}^1_k$ 上主除子的次数为零（第 12.3 节）。
+  *与推论 11.44 比较。* 在 ${\mathbb{Q}}$ 中 $|x|_p = p^{-v_p(x)}$，底数 $p = |{\mathbb{Z}}/p|$；在 $k(t)$ 中，$\deg\pi$ 起着 $\log p$ 的作用。当 $k = {\mathbb{F}}_q$ 时 $|k[t]/(\pi)| = q^{\deg\pi}$，自然的规范化是 $|f|_\pi = q^{-\deg\pi\cdot v_\pi(f)}$，$|f|_\infty = q^{\deg f}$，相当于把底数 $e$ 换成 $q$，乘积公式不变。两者的差别在于无穷远位：${\mathbb{Q}}$ 的 $|\cdot|_\infty$ 是阿基米德的，不来自任何素理想；而 $k(t)$ 的一切位都是非阿基米德的，令 $u = 1/t$，则 $k(t) = k(u)$，$v_\infty$ 就是 $k[u]$ 中素元 $u$ 给出的赋值，$\infty$ 与其余的位地位相同。于是 (b)(c) 说明 $k(t)$ 的位与 ${\mathbb{P}}^1_k$ 的闭点一一对应（$\deg\pi$ 是闭点的次数），而乘积公式取对数后成为 $\sum_P\deg(P)\,v_P(f) = 0$，即 ${\mathbb{P}}^1_k$ 上主除子的次数为零（第 12.3 节）。
 
 **11.6.** 脚本沿用第 11.4 节的 `is_fundamental` 与 `class_number`，输出为实际运行所得。
 
@@ -2152,13 +2152,13 @@ print("(c) solutions mod 3^12:", sorted(nthroot_mod(10, 3, M, all_roots=True)))
 
   **(a)** 共有 $18$ 个类数为 $2$ 的基本判别式，其中 $-20$ 对应例 11.26 的 ${\mathbb{Q}}(\sqrt{-5})$。绝对值最大的是 $-427$，在所查范围之内；Baker 与 Stark 的定理断言类数为 $2$ 的虚二次域恰好就是这 $18$ 个。
 
-  **(b)** 先说明分解型与共轭类的对应。记 $f = x^3 - 2$，$K = {\mathbb{Q}}(\sqrt[3]2)$，令 $L = K(\zeta_3)$ 为 $f$ 的分裂域，$G = \operatorname{Gal}(L/{\mathbb{Q}}) \cong S_3$ 作用于三个根 $\alpha_1, \alpha_2, \alpha_3$。对 $p \geq 5$，$p$ 在 $L$ 中不分歧：记 $\alpha = \sqrt[3]2$，$\alpha^a\zeta_3^b$（$0 \leq a < 3$，$0 \leq b < 2$）构成 $L/{\mathbb{Q}}$ 的基，并张成 ${\mathcal{O}}_L$ 的子环 ${\mathbb{Z}}[\alpha, \zeta_3]$。$L$ 的 $6$ 个嵌入由 $(\alpha, \zeta_3) \mapsto (\alpha_i, \zeta_3^{\pm 1})$ 给出，故矩阵 $\bigl(\sigma(\alpha^a\zeta_3^b)\bigr)$ 是两个 Vandermonde 矩阵的 Kronecker 积；由引理 11.5(2)，这组基的判别式为 $\operatorname{disc}(x^3 - 2)^2\operatorname{disc}(x^2 + x + 1)^3 = -108^2\cdot 3^3$，只含素因子 $2, 3$。与正文中指数公式 $D(1, \alpha, \alpha^2) = [{\mathcal{O}}_K : {\mathbb{Z}}[\alpha]]^2d_K$ 的推导相同（Smith 标准型），它等于 $[{\mathcal{O}}_L : {\mathbb{Z}}[\alpha, \zeta_3]]^2d_L$，故 $p \nmid d_L$，由定理 11.33，$p$ 在 $L$ 中不分歧。取 ${\mathfrak{P}} \mid p$ 与 $\sigma = \operatorname{Frob}_{\mathfrak{P}}$，则 $\sigma(\alpha_i) \equiv \alpha_i^p \pmod{\mathfrak{P}}$。$\prod_{i<j}(\alpha_i - \alpha_j)^2 = -108 \notin {\mathfrak{P}}$，故约化把三个根双射到 $\bar f$ 在 ${\mathcal{O}}_L/{\mathfrak{P}}$ 中的三个根，并把 $\sigma$ 在根上的置换变为 $p$ 次幂映射。$\bar f$ 的 $d$ 次不可约因子的根恰组成 $p$ 次幂映射的一条长为 $d$ 的轨道，所以 $\sigma$ 的轮换型等于 $\bar f$ 的分解型：$(1, 1, 1)$ 对应单位元（占 $\frac16$），$(1, 2)$ 对应 $3$ 个对换（占 $\frac12$），$(3)$ 对应 $2$ 个三轮换（占 $\frac13$）。
+  **(b)** 先说明分解型与共轭类的对应。记 $f = x^3 - 2$，$K = {\mathbb{Q}}(\sqrt[3]2)$，令 $L = K(\zeta_3)$ 为 $f$ 的分裂域，$G = \operatorname{Gal}(L/{\mathbb{Q}}) \cong S_3$ 作用于三个根 $\alpha_1, \alpha_2, \alpha_3$。对 $p \geq 5$，$p$ 在 $L$ 中不分歧：记 $\alpha = \sqrt[3]2$，$\alpha^a\zeta_3^b$（$0 \leq a < 3$，$0 \leq b < 2$）构成 $L/{\mathbb{Q}}$ 的基，并张成 ${\mathcal{O}}_L$ 的子环 ${\mathbb{Z}}[\alpha, \zeta_3]$。$L$ 的 $6$ 个嵌入由 $(\alpha, \zeta_3) \mapsto (\alpha_i, \zeta_3^{\pm 1})$ 给出，故矩阵 $\bigl(\sigma(\alpha^a\zeta_3^b)\bigr)$ 是两个 Vandermonde 矩阵的 Kronecker 积；由引理 11.5(2)，这组基的判别式为 $\operatorname{disc}(x^3 - 2)^2\operatorname{disc}(x^2 + x + 1)^3 = -108^2\cdot 3^3$，只含素因子 $2, 3$。与正文中指数公式 $D(1, \alpha, \alpha^2) = [{\mathcal{O}}_K : {\mathbb{Z}}[\alpha]]^2d_K$ 的推导相同（Smith 标准型），它等于 $[{\mathcal{O}}_L : {\mathbb{Z}}[\alpha, \zeta_3]]^2d_L$，故 $p \nmid d_L$，由定理 11.37，$p$ 在 $L$ 中不分歧。取 ${\mathfrak{P}} \mid p$ 与 $\sigma = \operatorname{Frob}_{\mathfrak{P}}$，则 $\sigma(\alpha_i) \equiv \alpha_i^p \pmod{\mathfrak{P}}$。$\prod_{i<j}(\alpha_i - \alpha_j)^2 = -108 \notin {\mathfrak{P}}$，故约化把三个根双射到 $\bar f$ 在 ${\mathcal{O}}_L/{\mathfrak{P}}$ 中的三个根，并把 $\sigma$ 在根上的置换变为 $p$ 次幂映射。$\bar f$ 的 $d$ 次不可约因子的根恰组成 $p$ 次幂映射的一条长为 $d$ 的轨道，所以 $\sigma$ 的轮换型等于 $\bar f$ 的分解型：$(1, 1, 1)$ 对应单位元（占 $\frac16$），$(1, 2)$ 对应 $3$ 个对换（占 $\frac12$），$(3)$ 对应 $2$ 个三轮换（占 $\frac13$）。
 
   $[5, 2000)$ 中共 $301$ 个素数，观测比例 $0.1528, 0.5083, 0.3389$ 与 $\frac16 \approx 0.1667$、$\frac12$、$\frac13 \approx 0.3333$ 接近，Chebotarev 定理只断言当上界趋于无穷时比例收敛。`rule agrees: True` 说明习题 11.4 末尾的判别法对全部 $301$ 个素数成立。其中 $(1, 2)$ 型恰为 $p \equiv 2 \pmod 3$ 的 $153$ 个素数，由 Dirichlet 定理其密度为 $\frac12$；$p \equiv 1 \pmod 3$ 的 $148$ 个素数按 $2$ 是否为模 $p$ 的立方分为 $46$ 与 $102$，接近 $1:2$。
 
-  **(c)** 记 $f = x^3 - 10$，$\alpha \in {\mathbb{Z}}_3$ 为从 $a_1 = 4$ 出发的 Newton 迭代的极限。由 $f(4) = 54$，$f'(4) = 48$，$|f(4)|_3 = \frac1{27} < \frac19 = |f'(4)|_3^2$，定理 11.43 适用。输出 `v3(alpha-4) = 2` 与 $v_3(54/48) = 3 - 1 = 2$ 一致，即 $|\alpha - 4|_3 = |f(4)/f'(4)|_3 = \frac19$；数字表明 $\alpha \equiv 1 + 3 + 9 = 13 \pmod{27}$，$\alpha \equiv 4 \pmod 9$ 而 $\alpha \not\equiv 4 \pmod{27}$，与例 11.45(2) 相符。
+  **(c)** 记 $f = x^3 - 10$，$\alpha \in {\mathbb{Z}}_3$ 为从 $a_1 = 4$ 出发的 Newton 迭代的极限。由 $f(4) = 54$，$f'(4) = 48$，$|f(4)|_3 = \frac1{27} < \frac19 = |f'(4)|_3^2$，定理 11.47 适用。输出 `v3(alpha-4) = 2` 与 $v_3(54/48) = 3 - 1 = 2$ 一致，即 $|\alpha - 4|_3 = |f(4)/f'(4)|_3 = \frac19$；数字表明 $\alpha \equiv 1 + 3 + 9 = 13 \pmod{27}$，$\alpha \equiv 4 \pmod 9$ 而 $\alpha \not\equiv 4 \pmod{27}$，与例 11.49(2) 相符。
 
-  赋值序列 $3, 5, 9, 17, 33$ 满足 $v_{k+1} = 2v_k - 1$。设 $h = -f(a_k)/f'(a_k)$，由定理 11.43 的证明 $v_3(f'(a_k)) = v_3(48) = 1$，故 $v_3(h) = v_k - 1$；又
+  赋值序列 $3, 5, 9, 17, 33$ 满足 $v_{k+1} = 2v_k - 1$。设 $h = -f(a_k)/f'(a_k)$，由定理 11.47 的证明 $v_3(f'(a_k)) = v_3(48) = 1$，故 $v_3(h) = v_k - 1$；又
   
 $$
 f(a_k + h) = 3a_kh^2 + h^3,
@@ -2166,7 +2166,7 @@ $$
 
   $a_k$ 是 $3$ 进单位，$v_3(3a_kh^2) = 2v_k - 1 < 3(v_k - 1) = v_3(h^3)$（因 $v_k \geq 3$），故 $v_{k+1} = 2v_k - 1$。这比证明中的一般估计 $v_k \geq 2 + 2^{k-1}$（即 $3, 4, 6, 10, 18$）更好，原因是 $f$ 的二阶 Taylor 系数 $3a_k$ 被 $3$ 整除。由 $v_3(\alpha - a_5) = v_5 - 1 = 32 \geq 12$，$a_5$ 模 $3^{12}$ 的值就是 $\alpha \bmod 3^{12} = 371074$。
 
-  最后一行说明同余式 $x^3 \equiv 10 \pmod{3^{12}}$ 有三个解，$16780 = \alpha - 2\cdot 3^{11}$，$193927 = \alpha - 3^{11}$。这是因为 $v_3(\eta) \geq 11$ 时 $(\alpha + \eta)^3 - 10 = 3\alpha^2\eta + 3\alpha\eta^2 + \eta^3$ 被 $3^{12}$ 整除，而 $v_3(\eta) = 11$ 时它恰被 $3^{12}$ 整除，不被 $3^{13}$ 整除。所以另两个解只是模 $3^{12}$ 的近似根，不是任何 $3$ 进根的约化：$|f'(\alpha)|_3 = \frac13 < 1$，模 $p^n$ 的解数不能反映 $p$ 进根的个数。${\mathbb{Q}}_3$ 中 $10$ 的立方根只有 $\alpha$（例 11.45(2)），其模 $3^{12}$ 的约化是 $371074$。
+  最后一行说明同余式 $x^3 \equiv 10 \pmod{3^{12}}$ 有三个解，$16780 = \alpha - 2\cdot 3^{11}$，$193927 = \alpha - 3^{11}$。这是因为 $v_3(\eta) \geq 11$ 时 $(\alpha + \eta)^3 - 10 = 3\alpha^2\eta + 3\alpha\eta^2 + \eta^3$ 被 $3^{12}$ 整除，而 $v_3(\eta) = 11$ 时它恰被 $3^{12}$ 整除，不被 $3^{13}$ 整除。所以另两个解只是模 $3^{12}$ 的近似根，不是任何 $3$ 进根的约化：$|f'(\alpha)|_3 = \frac13 < 1$，模 $p^n$ 的解数不能反映 $p$ 进根的个数。${\mathbb{Q}}_3$ 中 $10$ 的立方根只有 $\alpha$（例 11.49(2)），其模 $3^{12}$ 的约化是 $371074$。
 
 ## 第 12 章
 
@@ -2212,13 +2212,13 @@ $$
 
   它们恰是 $\left(\begin{smallmatrix} x_0 & x_1 & x_2 \\ x_1 & x_2 & x_3 \end{smallmatrix}\right)$ 的三个 $2$ 阶子式。单项式 $x_0x_2$、$x_1x_3$、$x_0x_3$ 各只出现在其中一个多项式中，故三者线性无关。另一方面 $\dim_k S_2 = \binom{5}{2} = 10$，由 (a)，$\dim_k (S/I)_2 = 7$，故 $\dim_k I_2 = 3$。所以这三个二次型构成 $I_2$ 的一组基。
 
-**12.3.** **(a)** ${\mathbb{P}}^n_k$ 是 Noether 正规整概形。由定理 12.30 的证明，$g$ 不可约时 $Y = V_+(g)$ 是素除子，$U$ 是其非空开补。由命题 12.29(1)，有正合列
+**12.3.** **(a)** ${\mathbb{P}}^n_k$ 是 Noether 正规整概形。由定理 12.33 的证明，$g$ 不可约时 $Y = V_+(g)$ 是素除子，$U$ 是其非空开补。由命题 12.32(1)，有正合列
   
 $$
 {\mathbb{Z}} \xrightarrow{1 \mapsto [Y]} \operatorname{Cl} {\mathbb{P}}^n_k \to \operatorname{Cl} U \to 0 .
 $$
 
-  由定理 12.30，$\deg : \operatorname{Cl} {\mathbb{P}}^n_k \to {\mathbb{Z}}$ 是同构，且把 $[Y]$ 送到 $d$。因此 $\operatorname{Cl} U \cong {\mathbb{Z}}/d{\mathbb{Z}}$，由任一超平面与 $U$ 之交的类生成。
+  由定理 12.33，$\deg : \operatorname{Cl} {\mathbb{P}}^n_k \to {\mathbb{Z}}$ 是同构，且把 $[Y]$ 送到 $d$。因此 $\operatorname{Cl} U \cong {\mathbb{Z}}/d{\mathbb{Z}}$，由任一超平面与 $U$ 之交的类生成。
 
   **(b)** $F = x_0^2 + x_1^2$ 在 ${\mathbb{R}}$ 上不可约，否则其一次因子给出满足 $a^2 + b^2 = 0$ 的实点 $(a{:}b)$。故 $Y = V_+(F)$ 是 ${\mathbb{P}}^1_{\mathbb{R}}$ 的 $2$ 次素除子（一个剩余域为 ${\mathbb{C}}$ 的闭点），由 (a)，$\operatorname{Cl} U \cong {\mathbb{Z}}/2$。
 
@@ -2240,7 +2240,7 @@ $$
 
   由 $\tau^2(\alpha - 1) + (\alpha + 1) = 0$ 且 $\alpha \ne 1$，$\tau$ 在 ${\mathbb{R}}(\alpha)$ 上代数；若 $\alpha$ 在 ${\mathbb{R}}$ 上代数，则 $\tau$ 也在 ${\mathbb{R}}$ 上代数，矛盾。故 $\alpha$ 在 ${\mathbb{R}}$ 上超越。${\mathbb{R}}(\tau)$ 的自同构 $\sigma : \tau \mapsto -\tau$ 满足 $\sigma(\alpha) = \alpha$，$\sigma(\beta) = -\beta$。若 $p(\alpha) + \beta q(\alpha) = 0$，作用 $\sigma$ 得 $p(\alpha) - \beta q(\alpha) = 0$，相加得 $p(\alpha) = 0$，故 $p = 0$；再由 $\beta \ne 0$ 得 $q(\alpha) = 0$，$q = 0$。所以 $\theta$ 是同构，$U \cong \operatorname{Spec} B$。
 
-  *Dedekind 性与类群。*$B$ 是有限生成 ${\mathbb{R}}$-代数，因而 Noether；它同构于域 $K$ 的子环，因而是整环。$U$ 被 $U \cap D_+(x_0)$ 与 $U \cap D_+(x_1)$ 覆盖，而 $D_+(x_i)$ 同构于主理想整环 ${\mathbb{R}}[\tau_i]$ 的谱（$\tau_i$ 为另一坐标与 $x_i$ 之比），故 $B$ 在非零素理想处的局部化是 ${\mathbb{R}}[\tau_i]$ 在非零素理想处的局部化，即离散赋值环。于是 $B$ 的非零素理想高度都是 $1$，$\dim B = 1$；又 $B = \bigcap_{\mathfrak{m}} B_{\mathfrak{m}}$ 是一族整闭整环之交，故整闭。所以 $B$ 是 Dedekind 整环（第 11.1 节）。$B$ 的局部环都是唯一分解整环，由定理 12.32(3)，$\operatorname{Cl} U \cong \operatorname{Pic} U$，后者即 $B$ 的理想类群（第 12.3.2 小节末的说明）。因此 $B$ 的理想类群为 ${\mathbb{Z}}/2$；由命题 12.29(2)，$B$ 不是唯一分解整环。
+  *Dedekind 性与类群。*$B$ 是有限生成 ${\mathbb{R}}$-代数，因而 Noether；它同构于域 $K$ 的子环，因而是整环。$U$ 被 $U \cap D_+(x_0)$ 与 $U \cap D_+(x_1)$ 覆盖，而 $D_+(x_i)$ 同构于主理想整环 ${\mathbb{R}}[\tau_i]$ 的谱（$\tau_i$ 为另一坐标与 $x_i$ 之比），故 $B$ 在非零素理想处的局部化是 ${\mathbb{R}}[\tau_i]$ 在非零素理想处的局部化，即离散赋值环。于是 $B$ 的非零素理想高度都是 $1$，$\dim B = 1$；又 $B = \bigcap_{\mathfrak{m}} B_{\mathfrak{m}}$ 是一族整闭整环之交，故整闭。所以 $B$ 是 Dedekind 整环（第 11.1 节）。$B$ 的局部环都是唯一分解整环，由定理 12.35(3)，$\operatorname{Cl} U \cong \operatorname{Pic} U$，后者即 $B$ 的理想类群（第 12.3.3 小节末的说明）。因此 $B$ 的理想类群为 ${\mathbb{Z}}/2$；由命题 12.32(2)，$B$ 不是唯一分解整环。
 
   具体地，点 $P = (1{:}0) \in U$ 对应的极大理想是 ${\mathfrak{m}} = (u - 1, v)$：赋值 $G/F^m \mapsto G(1, 0)$ 的核含 $\alpha - 1$ 与 $\beta$，而 $B/(u - 1, v) \cong {\mathbb{R}}$。$P = V_+(x_1)$ 的次数为 $1$，其类生成 $\operatorname{Cl} U$，故 ${\mathfrak{m}}$ 不是主理想。记 $Q = (0{:}1)$。由 $1 - \alpha = 2x_1^2/F$，$1 + \alpha = 2x_0^2/F$，$\beta = 2x_0x_1/F$，且 $F$ 在 $U$ 上可逆，三者在 $U$ 上的除子依次为 $2P$、$2Q$、$P + Q$；特别地 ${\mathfrak{m}}^2 = (u - 1)$。在 $v^2 = (1 - u)(1 + u)$ 中，$v$、$1 \mp u$ 都不可约：若其一可分解为两个非单位之积，两个因子的除子都是非零有效除子，其和为 $P + Q$、$2P$ 或 $2Q$，于是 $P$ 或 $Q$ 是主除子，而 $P$、$Q$ 的次数都是 $1$，其类非零。三者的除子 $P + Q$、$2P$、$2Q$ 两两不同，而相伴元的除子相同，故它们互不相伴。这是唯一分解的失效，与 ${\mathbb{Z}}[\sqrt{-5}]$ 中 $2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5})$ 同型。
 
@@ -2256,7 +2256,7 @@ $$
 f = x^2(t^2 - x), \qquad f = y^2(1 - s^3y) .
 $$
 
-  由命题 12.35，$E$ 在两卡中分别为 $V(x)$ 与 $V(y)$，故全变换为 $\pi^*C = 2E + \widetilde C$，其中 $\widetilde C$ 在两卡中分别由 $x - t^2$ 与 $1 - s^3y$ 定义。理由如下。对开集 $W$，闭包与 $W$ 之交等于在 $W$ 中取的闭包。在第一卡中 $\pi^{-1}(C \setminus \{0\}) = V(x - t^2) \setminus V(x)$；$V(x - t^2)$ 的坐标环 $k[x, t]/(x - t^2) \cong k[t]$ 是整环，故 $V(x - t^2)$ 不可约，其非空开子集 $V(x - t^2) \setminus V(x)$ 在其中稠密，闭包为 $V(x - t^2)$。在第二卡中 $1 - s^3y = 0$ 蕴含 $y \ne 0$，故 $\pi^{-1}(C \setminus \{0\}) = V(1 - s^3y)$ 已是闭集。
+  由命题 12.38，$E$ 在两卡中分别为 $V(x)$ 与 $V(y)$，故全变换为 $\pi^*C = 2E + \widetilde C$，其中 $\widetilde C$ 在两卡中分别由 $x - t^2$ 与 $1 - s^3y$ 定义。理由如下。对开集 $W$，闭包与 $W$ 之交等于在 $W$ 中取的闭包。在第一卡中 $\pi^{-1}(C \setminus \{0\}) = V(x - t^2) \setminus V(x)$；$V(x - t^2)$ 的坐标环 $k[x, t]/(x - t^2) \cong k[t]$ 是整环，故 $V(x - t^2)$ 不可约，其非空开子集 $V(x - t^2) \setminus V(x)$ 在其中稠密，闭包为 $V(x - t^2)$。在第二卡中 $1 - s^3y = 0$ 蕴含 $y \ne 0$，故 $\pi^{-1}(C \setminus \{0\}) = V(1 - s^3y)$ 已是闭集。
 
   *$\widetilde C \cong {\mathbb{A}}^1_k$。*第二卡中不属于第一卡的点满足 $s = 0$，此时 $1 - s^3y = 1 \ne 0$，故 $\widetilde C$ 整个落在第一卡中，$\widetilde C = V(x - t^2) \cong \operatorname{Spec} k[t] = {\mathbb{A}}^1_k$，光滑，且 $\pi|_{\widetilde C}$ 是 $t \mapsto (t^2, t^3)$。
 
@@ -2268,7 +2268,7 @@ $$
 
   即 $\widetilde C$ 与 $E$ 在该点相切。
 
-  与例 12.36 对照：结点的严格变换与 $E$ 横截地交于两点，尖点的严格变换与 $E$ 相切于一点。$\pi|_{\widetilde C}$ 在闭点上是双射，但不是同构：坐标环映射 $k[x,y]/(y^2 - x^3) \to k[t]$ 的像是 $k[t^2, t^3]$，不含 $t$。
+  与例 12.39 对照：结点的严格变换与 $E$ 横截地交于两点，尖点的严格变换与 $E$ 相切于一点。$\pi|_{\widetilde C}$ 在闭点上是双射，但不是同构：坐标环映射 $k[x,y]/(y^2 - x^3) \to k[t]$ 的像是 $k[t^2, t^3]$，不含 $t$。
 
 **12.5.** **(a)** 令 $\psi : k[x, y, z] \to k[s, t]$，$x \mapsto s^n$，$y \mapsto t^n$，$z \mapsto st$。$\psi(xy - z^n) = 0$，故 $\psi$ 诱导满射 $\bar\psi : A \to B = k[s^n, t^n, st]$。在 $A$ 中用 $xy = z^n$ 可把 $x^ay^bz^c$ 化为 $x^{a-j}y^{b-j}z^{c+nj}$，$j = \min(a, b)$，故 $A$ 由 $x^az^c$（$a, c \ge 0$）与 $y^bz^c$（$b \ge 1$，$c \ge 0$）的像张成。它们在 $\bar\psi$ 下分别变为 $s^{na+c}t^c$ 与 $s^ct^{nb+c}$。对所得单项式 $s^\alpha t^\beta$，前者 $\alpha - \beta = na \ge 0$，后者 $\alpha - \beta = -nb < 0$，且 $(a, c)$ 或 $(b, c)$ 可由 $(\alpha, \beta)$ 读出，故这些像是两两不同的单项式，线性无关。张成组被映为线性无关组，故 $\bar\psi$ 是单射，$A \cong B$。同时得到：
 
@@ -2282,17 +2282,17 @@ $$
 
   $y$ 在 $A/{\mathfrak{p}} = k[y]$ 中的像非零，故 $y \notin {\mathfrak{p}}$，在 $A_{\mathfrak{p}}$ 中可逆，$x = z^ny^{-1}$。于是 ${\mathfrak{p}} A_{\mathfrak{p}} = (x, z)A_{\mathfrak{p}} = zA_{\mathfrak{p}}$，$z$ 是一致化元：$v_L(z) = 1$，$v_L(x) = n\,v_L(z) - v_L(y) = n$。对其他素除子 $Y = V({\mathfrak{q}})$，$x \in A$ 给出 $v_Y(x) \ge 0$，而 $v_Y(x) > 0$ 当且仅当 $x \in {\mathfrak{q}}$，即 ${\mathfrak{q}} \supseteq {\mathfrak{p}}$，由二者高度均为 $1$ 得 ${\mathfrak{q}} = {\mathfrak{p}}$，与 $Y \ne L$ 矛盾。故 $\operatorname{div}(x) = nL$。
 
-  $X \setminus L = D(x) \cong \operatorname{Spec} A_x \cong \operatorname{Spec} k[x^{\pm 1}, z]$，后者是唯一分解整环 $k[x, z]$ 的局部化，仍是 Noether 唯一分解整环，由命题 12.29(2)，$\operatorname{Cl} D(x) = 0$。由命题 12.29(1) 的正合列 ${\mathbb{Z}} \to \operatorname{Cl} X \to \operatorname{Cl} D(x) = 0$，$\operatorname{Cl} X$ 由 $[L]$ 生成，且 $n[L] = [\operatorname{div}(x)] = 0$。
+  $X \setminus L = D(x) \cong \operatorname{Spec} A_x \cong \operatorname{Spec} k[x^{\pm 1}, z]$，后者是唯一分解整环 $k[x, z]$ 的局部化，仍是 Noether 唯一分解整环，由命题 12.32(2)，$\operatorname{Cl} D(x) = 0$。由命题 12.32(1) 的正合列 ${\mathbb{Z}} \to \operatorname{Cl} X \to \operatorname{Cl} D(x) = 0$，$\operatorname{Cl} X$ 由 $[L]$ 生成，且 $n[L] = [\operatorname{div}(x)] = 0$。
 
   **(c)** 设 $0 < m < n$，$mL = \operatorname{div}(f)$，$f \in (\operatorname{Frac} A)^\times$。
 
-  *第一步：$f \in A$。*对每个高度 $1$ 素理想 ${\mathfrak{q}}$，$v_{\mathfrak{q}}(f) \ge 0$，即 $f \in A_{\mathfrak{q}}$；由代数 Hartogs 性质（第 12.3.3 小节开头），$f \in \bigcap_{\operatorname{ht} {\mathfrak{q}} = 1} A_{\mathfrak{q}} = A$。
+  *第一步：$f \in A$。*对每个高度 $1$ 素理想 ${\mathfrak{q}}$，$v_{\mathfrak{q}}(f) \ge 0$，即 $f \in A_{\mathfrak{q}}$；由代数 Hartogs 性质（第 12.3.4 小节开头），$f \in \bigcap_{\operatorname{ht} {\mathfrak{q}} = 1} A_{\mathfrak{q}} = A$。
 
   *第二步：$s$-进赋值等于 $v_L$。*令 $w$ 为 $k(s, t)$ 上由 $k[s,t]$ 的素元 $s$ 给出的离散赋值，限制到 $\operatorname{Frac} A \subseteq k(s, t)$。$k[s,t]$ 中 $sk[s,t]$ 由 $\alpha \ge 1$ 的单项式张成，故由 ($\ast$)，$A \cap sk[s, t]$ 由满足 $\alpha \ge 1$、$\alpha \equiv \beta \pmod n$ 的单项式张成。这样的单项式在 $\alpha \ge \beta$ 时等于 $x^{(\alpha-\beta)/n}z^\beta$，其中 $\beta \ge 1$ 或 $(\alpha - \beta)/n \ge 1$（若 $\beta = 0$，则 $n \mid \alpha \ge 1$）；在 $\alpha < \beta$ 时等于 $y^{(\beta-\alpha)/n}z^\alpha$，$\alpha \ge 1$。它们都属于 ${\mathfrak{p}}$；又 $x, z \in sk[s, t]$，故 $A \cap sk[s, t] = {\mathfrak{p}}$，即 $a \in A \setminus {\mathfrak{p}}$ 时 $w(a) = 0$。任取 $\gamma \in (\operatorname{Frac} A)^\times$，记 $j = v_L(\gamma)$，则 $\gamma = z^j a/b$，$a, b \in A \setminus {\mathfrak{p}}$（$a/b$ 是 $A_{\mathfrak{p}}$ 的单位），于是 $w(\gamma) = j\,w(z) = j\,w(st) = j$。所以 $w = v_L$。这正是提示所说：$w$ 的赋值环包含 $A_{\mathfrak{p}}$。
 
   *第三步：$f = cs^m$。*由第二步，$w(f) = v_L(f) = m$，写 $f = s^mg$，$g \in k[s, t]$，$s \nmid g$。若 $g$ 不是常数，取其不可约因子 $h$，它与 $s$ 不相伴。$P = hk[s, t] \cap A$ 是 $A$ 的素理想，含 $f$。$P$ 包含 $(f)$ 的某个极小素理想 ${\mathfrak{q}}$，由 Krull 主理想定理与 $f \ne 0$，$\operatorname{ht} {\mathfrak{q}} = 1$。于是 $v_{V({\mathfrak{q}})}(f) \ge 1$，而 $\operatorname{div}(f) = mL$，故 $V({\mathfrak{q}}) = L$，${\mathfrak{q}} = {\mathfrak{p}}$。由此 $st = z \in {\mathfrak{p}} \subseteq hk[s, t]$，$h$ 整除 $st$，只能与 $t$ 相伴；但 $x = s^n \in {\mathfrak{p}} \subseteq tk[s, t]$ 不成立，矛盾。所以 $g = c \in k^\times$，$f = cs^m$。
 
-  *第四步：矛盾。*$f = cs^m \in A = B$，但 $s^m$ 的指数 $(m, 0)$ 满足 $m \not\equiv 0 \pmod n$，不在 ($\ast$) 的基中；单项式在 $k[s, t]$ 中线性无关，故 $cs^m \notin B$，矛盾。所以 $0 < m < n$ 时 $m[L] \ne 0$，$[L]$ 的阶恰为 $n$。结合 (b)，$\operatorname{Cl} X \cong {\mathbb{Z}}/n{\mathbb{Z}}$。$n = 2$ 时即定理 12.33。
+  *第四步：矛盾。*$f = cs^m \in A = B$，但 $s^m$ 的指数 $(m, 0)$ 满足 $m \not\equiv 0 \pmod n$，不在 ($\ast$) 的基中；单项式在 $k[s, t]$ 中线性无关，故 $cs^m \notin B$，矛盾。所以 $0 < m < n$ 时 $m[L] \ne 0$，$[L]$ 的阶恰为 $n$。结合 (b)，$\operatorname{Cl} X \cong {\mathbb{Z}}/n{\mathbb{Z}}$。$n = 2$ 时即定理 12.36。
 
 **12.6.** 脚本如下，输出为实际运行所得。字典 `p` 以下标对 $(i, j)$（$0 \le i < j \le 4$）存放一般 $2 \times 5$ 矩阵的 $2$ 阶子式；`h(m)` 列出全部 $\binom{m+9}{m}$ 个 $m$ 次 Plücker 单项式，按矩阵元素的单项式展开成系数矩阵，在 ${\mathbb{Q}}$ 上求秩。
 
@@ -2399,7 +2399,7 @@ $$
 
   换一个提升，差属于 $\check C^0({\mathcal{O}}(-2))$ 的像，所得 $1$-上链相差一个上边缘，类不变。满足 $i, j \le -1$、$i + j = -2$ 的 Laurent 单项式 $x_0^ix_1^j$ 只有 $(x_0x_1)^{-1}$，它的类是 $H^1({\mathbb{P}}^1, {\mathcal{O}}(-2))$ 的基。故 $\ker\delta = \{(a, a)\}$ 恰为 $H^0({\mathcal{O}})$ 的像，且 $\delta$ 满，与 (b) 一致。
 
-**13.2.** 设 $f\colon X \to Y$ 为曲线间的非常值可分态射，$n = \deg f \ge 1$。由第 13.2 节，$\delta_P \ge e_P - 1 \ge 0$，故 $\deg R \ge 0$，Riemann–Hurwitz 公式（定理 13.19）给出
+**13.2.** 设 $f\colon X \to Y$ 为曲线间的非常值可分态射，$n = \deg f \ge 1$。由第 13.2 节，$\delta_P \ge e_P - 1 \ge 0$，故 $\deg R \ge 0$，Riemann–Hurwitz 公式（定理 13.21）给出
   
 $$
 2g_X - 2 = n(2g_Y - 2) + \deg R \ge n(2g_Y - 2).
@@ -2409,11 +2409,11 @@ $$
 
   **(b)** 设 $Y = {\mathbb{P}}^1$、$R = 0$，则 $2g_X - 2 = -2n$。由 $g_X \ge 0$ 得 $n \le 1$，故 $n = 1$、$g_X = 0$，$f^*\colon k({\mathbb{P}}^1) \to k(X)$ 是域同构。$f$ 由非常值有理函数 $f^*t$ 给出，是有限态射：对 ${\mathbb{P}}^1$ 的仿射开集 $V = \operatorname{Spec} A$，$f^{-1}(V) = \operatorname{Spec} B$，$B$ 是有限 $A$-模，且 $A \subseteq B \subseteq k(X) = \operatorname{Frac} A$。$B$ 在 $A$ 上整，而 $A$ 的局部环都是离散赋值环，$A$ 整闭，所以 $B = A$。$f$ 在每个 $V$ 上是同构，从而是同构。
 
-  **(c)** 若 $g_X = 0$ 而 $g_Y \ge 1$，上式右边 $\ge 0$，左边为 $-2$，矛盾；故 $g_Y = 0$，再由推论 13.17(3)（$k$ 代数闭，$Y(k) \ne \varnothing$）得 $Y \cong {\mathbb{P}}^1$。这是 Lüroth 定理（可分情形）的几何形式。
+  **(c)** 若 $g_X = 0$ 而 $g_Y \ge 1$，上式右边 $\ge 0$，左边为 $-2$，矛盾；故 $g_Y = 0$，再由推论 13.19(3)（$k$ 代数闭，$Y(k) \ne \varnothing$）得 $Y \cong {\mathbb{P}}^1$。这是 Lüroth 定理（可分情形）的几何形式。
 
-  **(d)** 记目标坐标为 $u$，Frobenius $F$ 满足 $F^*u = t^p$。在闭点上 $F(a) = a^p$，$F(\infty) = \infty$；$k$ 代数闭，$a \mapsto a^p$ 是 $k$ 的双射（单：它是域同态；满：$x^p - a$ 有根），故 $F$ 在闭点上是双射。$\deg F$ 等于 $t^p$ 的极点除子 $p\infty$ 的次数 $p$，所以 $[k(t):k(t^p)] = p > 1$，$F^*$ 不是函数域的同构，$F$ 不是同构。$t$ 在 $k(t^p)$ 上的极小多项式是 $X^p - t^p = (X - t)^p$，有重根，扩张不可分。对任意有理微分 $h\,du$，$F^*(h\,du) = (h \circ F)\,d(t^p) = (h \circ F)\,pt^{p-1}\,dt = 0$。定理 13.19 的证明依赖 $f^*\omega \ne 0$，此处不成立；逐点看，$F^*(u - a^p) = (t - a)^p$，每点 $e = p$，而 $d(F^*t_Q)/dt_P = 0$，$\delta_P$ 无定义。所以 (b) 的论证不适用。
+  **(d)** 记目标坐标为 $u$，Frobenius $F$ 满足 $F^*u = t^p$。在闭点上 $F(a) = a^p$，$F(\infty) = \infty$；$k$ 代数闭，$a \mapsto a^p$ 是 $k$ 的双射（单：它是域同态；满：$x^p - a$ 有根），故 $F$ 在闭点上是双射。$\deg F$ 等于 $t^p$ 的极点除子 $p\infty$ 的次数 $p$，所以 $[k(t):k(t^p)] = p > 1$，$F^*$ 不是函数域的同构，$F$ 不是同构。$t$ 在 $k(t^p)$ 上的极小多项式是 $X^p - t^p = (X - t)^p$，有重根，扩张不可分。对任意有理微分 $h\,du$，$F^*(h\,du) = (h \circ F)\,d(t^p) = (h \circ F)\,pt^{p-1}\,dt = 0$。定理 13.21 的证明依赖 $f^*\omega \ne 0$，此处不成立；逐点看，$F^*(u - a^p) = (t - a)^p$，每点 $e = p$，而 $d(F^*t_Q)/dt_P = 0$，$\delta_P$ 无定义。所以 (b) 的论证不适用。
 
-  再取 $f\colon {\mathbb{P}}^1 \to {\mathbb{P}}^1$，$f^*x = y^p - y$。其极点除子为 $p\infty$，故 $\deg f = p$；$y$ 是 $X^p - X - x \in k(x)[X]$ 的根，该多项式次数为 $p = [k(y):k(x)]$，是极小多项式，其导数为 $-1$，故 $k(y)/k(x)$ 可分。在 ${\mathbb{A}}^1$ 上，$f^{-1}({\mathbb{A}}^1) = {\mathbb{A}}^1$，对应 $k[x] \to k[y] = k[x][X]/(X^p - X - x)$，导数 $-1$ 可逆，由定义 13.12 是标准平展的；逐点地，对 $P\colon y = b$，取 $t_P = y - b$，则 $f^*(x - b^p + b) = t_P^p - t_P$，$d(f^*t_Q)/dt_P = -1$，$\delta_P = 0$。在 $\infty$ 处（$\infty$ 的唯一原像）取 $v = 1/y$、$w = 1/x$：
+  再取 $f\colon {\mathbb{P}}^1 \to {\mathbb{P}}^1$，$f^*x = y^p - y$。其极点除子为 $p\infty$，故 $\deg f = p$；$y$ 是 $X^p - X - x \in k(x)[X]$ 的根，该多项式次数为 $p = [k(y):k(x)]$，是极小多项式，其导数为 $-1$，故 $k(y)/k(x)$ 可分。在 ${\mathbb{A}}^1$ 上，$f^{-1}({\mathbb{A}}^1) = {\mathbb{A}}^1$，对应 $k[x] \to k[y] = k[x][X]/(X^p - X - x)$，导数 $-1$ 可逆，由定义 13.14 是标准平展的；逐点地，对 $P\colon y = b$，取 $t_P = y - b$，则 $f^*(x - b^p + b) = t_P^p - t_P$，$d(f^*t_Q)/dt_P = -1$，$\delta_P = 0$。在 $\infty$ 处（$\infty$ 的唯一原像）取 $v = 1/y$、$w = 1/x$：
   
 $$
 f^*w = \frac{v^p}{1 - v^{p-1}}, \qquad \frac{d(f^*w)}{dv} = \frac{-\,v^{2p-2}}{(1 - v^{p-1})^2},
@@ -2421,13 +2421,13 @@ $$
 
   这里用了特征 $p$ 中 $p = 0$、$p - 1 = -1$。故 $e_\infty = p$，$\delta_\infty = 2p - 2$，分歧除子 $R = (2p - 2)\infty$。验证：$2 \cdot 0 - 2 = p(-2) + (2p - 2)$。由于 $\delta_\infty = 2p - 2 > p - 1 = e_\infty - 1$，这是野分歧。$f$ 在 ${\mathbb{A}}^1$ 上平展，次数 $p \ge 2$，不是同构；它的分歧全部集中在 $\infty$。所以 (b) 中“分歧除子为零”不能减弱为“在 ${\mathbb{A}}^1$ 上不分歧”（特征 $0$ 中可以，见第 13.2 节的误区分析）。
 
-**13.3.** 两种情形下 ${\mathcal{O}}$ 都是秩 $2$ 的自由 ${\mathbb{Z}}$-模，故 $\operatorname{Spec}{\mathcal{O}} \to \operatorname{Spec}{\mathbb{Z}}$ 平坦且有限表现。由定理 13.13(2)，它在开集 $U$ 上平展当且仅当 $\Omega_{{\mathcal{O}}/{\mathbb{Z}}}|_U = 0$。$\Omega_{{\mathcal{O}}/{\mathbb{Z}}}$ 是凝聚层，与局部化交换（定义 13.10），其支集闭，所以“在 ${\mathfrak{P}}$ 处平展”（在 ${\mathfrak{P}}$ 的某个开邻域上平展）当且仅当 $(\Omega_{{\mathcal{O}}/{\mathbb{Z}}})_{\mathfrak{P}} = 0$。又对理想 $I$，$({\mathcal{O}}/I)_{\mathfrak{P}} = 0$ 当且仅当 $I \not\subseteq {\mathfrak{P}}$。
+**13.3.** 两种情形下 ${\mathcal{O}}$ 都是秩 $2$ 的自由 ${\mathbb{Z}}$-模，故 $\operatorname{Spec}{\mathcal{O}} \to \operatorname{Spec}{\mathbb{Z}}$ 平坦且有限表现。由定理 13.15(2)，它在开集 $U$ 上平展当且仅当 $\Omega_{{\mathcal{O}}/{\mathbb{Z}}}|_U = 0$。$\Omega_{{\mathcal{O}}/{\mathbb{Z}}}$ 是凝聚层，与局部化交换（定义 13.12），其支集闭，所以“在 ${\mathfrak{P}}$ 处平展”（在 ${\mathfrak{P}}$ 的某个开邻域上平展）当且仅当 $(\Omega_{{\mathcal{O}}/{\mathbb{Z}}})_{\mathfrak{P}} = 0$。又对理想 $I$，$({\mathcal{O}}/I)_{\mathfrak{P}} = 0$ 当且仅当 $I \not\subseteq {\mathfrak{P}}$。
 
-  **(a)** 由命题 13.11，$\Omega_{{\mathcal{O}}/{\mathbb{Z}}} = {\mathcal{O}}\,dT/(2T\,dT) \cong {\mathcal{O}}/(2\sqrt d)$。故在 ${\mathfrak{P}}$ 处平展当且仅当 $2\sqrt d \notin {\mathfrak{P}}$。${\mathfrak{P}}$ 为素理想，$2\sqrt d \in {\mathfrak{P}}$ 当且仅当 $2 \in {\mathfrak{P}}$ 或 $\sqrt d \in {\mathfrak{P}}$，而 $\sqrt d \in {\mathfrak{P}} \iff d = (\sqrt d)^2 \in {\mathfrak{P}}$。由 ${\mathfrak{P}} \cap {\mathbb{Z}} = (p)$，$2 \in {\mathfrak{P}} \iff p = 2$，$d \in {\mathfrak{P}} \iff p \mid d$。所以 $\operatorname{Spec}{\mathcal{O}} \to \operatorname{Spec}{\mathbb{Z}}$ 在 ${\mathfrak{P}}$ 处平展当且仅当 $p \nmid 2d$。（在零理想处 $\Omega \otimes_{\mathbb{Z}} {\mathbb{Q}} = 0$，也平展。）
+  **(a)** 由命题 13.13，$\Omega_{{\mathcal{O}}/{\mathbb{Z}}} = {\mathcal{O}}\,dT/(2T\,dT) \cong {\mathcal{O}}/(2\sqrt d)$。故在 ${\mathfrak{P}}$ 处平展当且仅当 $2\sqrt d \notin {\mathfrak{P}}$。${\mathfrak{P}}$ 为素理想，$2\sqrt d \in {\mathfrak{P}}$ 当且仅当 $2 \in {\mathfrak{P}}$ 或 $\sqrt d \in {\mathfrak{P}}$，而 $\sqrt d \in {\mathfrak{P}} \iff d = (\sqrt d)^2 \in {\mathfrak{P}}$。由 ${\mathfrak{P}} \cap {\mathbb{Z}} = (p)$，$2 \in {\mathfrak{P}} \iff p = 2$，$d \in {\mathfrak{P}} \iff p \mid d$。所以 $\operatorname{Spec}{\mathcal{O}} \to \operatorname{Spec}{\mathbb{Z}}$ 在 ${\mathfrak{P}}$ 处平展当且仅当 $p \nmid 2d$。（在零理想处 $\Omega \otimes_{\mathbb{Z}} {\mathbb{Q}} = 0$，也平展。）
 
-  **(b)** $\omega$ 满足首一多项式 $f(T) = T^2 - T - \frac{d-1}{4} \in {\mathbb{Z}}[T]$。$T \mapsto \omega$ 给出的环同态 ${\mathbb{Z}}[T]/(f) \to {\mathcal{O}}$ 把 ${\mathbb{Z}}[T]/(f)$ 的 ${\mathbb{Z}}$-基 $1, T$ 映为 ${\mathcal{O}} = {\mathbb{Z}} \oplus {\mathbb{Z}}\omega$ 的 ${\mathbb{Z}}$-基 $1, \omega$，故是同构，${\mathcal{O}} = {\mathbb{Z}}[T]/(f)$。命题 13.11 给出 $\Omega_{{\mathcal{O}}/{\mathbb{Z}}} \cong {\mathcal{O}}/(f'(\omega)) = {\mathcal{O}}/(2\omega - 1) = {\mathcal{O}}/(\sqrt d)$。同 (a)，$\sqrt d \in {\mathfrak{P}} \iff p \mid d$，所以不平展的点恰是 $p \mid d$ 上方的素理想，即分歧素数恰为 $p \mid d$；$d$ 为奇数，$2$ 不分歧。
+  **(b)** $\omega$ 满足首一多项式 $f(T) = T^2 - T - \frac{d-1}{4} \in {\mathbb{Z}}[T]$。$T \mapsto \omega$ 给出的环同态 ${\mathbb{Z}}[T]/(f) \to {\mathcal{O}}$ 把 ${\mathbb{Z}}[T]/(f)$ 的 ${\mathbb{Z}}$-基 $1, T$ 映为 ${\mathcal{O}} = {\mathbb{Z}} \oplus {\mathbb{Z}}\omega$ 的 ${\mathbb{Z}}$-基 $1, \omega$，故是同构，${\mathcal{O}} = {\mathbb{Z}}[T]/(f)$。命题 13.13 给出 $\Omega_{{\mathcal{O}}/{\mathbb{Z}}} \cong {\mathcal{O}}/(f'(\omega)) = {\mathcal{O}}/(2\omega - 1) = {\mathcal{O}}/(\sqrt d)$。同 (a)，$\sqrt d \in {\mathfrak{P}} \iff p \mid d$，所以不平展的点恰是 $p \mid d$ 上方的素理想，即分歧素数恰为 $p \mid d$；$d$ 为奇数，$2$ 不分歧。
 
-  **(c)** 由第 11.1 节，$d \equiv 2, 3 \pmod 4$ 时 $d_K = 4d$，$d \equiv 1 \pmod 4$ 时 $d_K = d$；由第 11.2 节，$p$ 在 $K$ 中分歧当且仅当 $p \mid d_K$。(a) 中 $p \mid 2d \iff p \mid 4d$，(b) 中条件即 $p \mid d$，两种刻画一致。逐点地，由定理 13.13(2)，在 ${\mathfrak{P}}$ 处平展当且仅当 $p{\mathcal{O}}_{\mathfrak{P}} = {\mathfrak{P}}{\mathcal{O}}_{\mathfrak{P}}$（剩余域是有限域，扩张自动可分），即 $e({\mathfrak{P}}/p) = 1$；所以 $\operatorname{Supp}\Omega_{{\mathcal{O}}/{\mathbb{Z}}}$ 恰为分歧素理想之集。数量上还有更精确的对应：$\Omega_{{\mathcal{O}}/{\mathbb{Z}}} \cong {\mathcal{O}}/(\beta)$，$\beta = 2\sqrt d$ 或 $\sqrt d$，而 $\#{\mathcal{O}}/(\beta)$ 等于乘法映射 $m_\beta$ 在 ${\mathbb{Z}}$-基下行列式的绝对值 $|\operatorname{N}(\beta)|$（Smith 标准型，第 5.1 节）：
+  **(c)** 由第 11.1 节，$d \equiv 2, 3 \pmod 4$ 时 $d_K = 4d$，$d \equiv 1 \pmod 4$ 时 $d_K = d$；由第 11.2 节，$p$ 在 $K$ 中分歧当且仅当 $p \mid d_K$。(a) 中 $p \mid 2d \iff p \mid 4d$，(b) 中条件即 $p \mid d$，两种刻画一致。逐点地，由定理 13.15(2)，在 ${\mathfrak{P}}$ 处平展当且仅当 $p{\mathcal{O}}_{\mathfrak{P}} = {\mathfrak{P}}{\mathcal{O}}_{\mathfrak{P}}$（剩余域是有限域，扩张自动可分），即 $e({\mathfrak{P}}/p) = 1$；所以 $\operatorname{Supp}\Omega_{{\mathcal{O}}/{\mathbb{Z}}}$ 恰为分歧素理想之集。数量上还有更精确的对应：$\Omega_{{\mathcal{O}}/{\mathbb{Z}}} \cong {\mathcal{O}}/(\beta)$，$\beta = 2\sqrt d$ 或 $\sqrt d$，而 $\#{\mathcal{O}}/(\beta)$ 等于乘法映射 $m_\beta$ 在 ${\mathbb{Z}}$-基下行列式的绝对值 $|\operatorname{N}(\beta)|$（Smith 标准型，第 5.1 节）：
   
 $$
 |\operatorname{N}(2\sqrt d)| = 4|d|, \qquad |\operatorname{N}(\sqrt d)| = |d|.
@@ -2435,9 +2435,9 @@ $$
 
   两者都等于 $|d_K|$，即 $\#\Omega_{{\mathcal{O}}/{\mathbb{Z}}} = |d_K|$。
 
-**13.4.** 记 $G = \operatorname{Gal}(k^s/k)$。由定理 13.25(2) 与定理 13.26，$(\operatorname{Spec} k)_{\text{ét}}$ 上的阿贝尔群层即离散 $G$-模，平展上同调即 Galois 上同调；${\mathbb{G}_m}$ 对应 $(k^s)^\times$，$\mu_n$ 对应 $\mu_n(k^s)$。
+**13.4.** 记 $G = \operatorname{Gal}(k^s/k)$。由定理 13.30(2) 与定理 13.31，$(\operatorname{Spec} k)_{\text{ét}}$ 上的阿贝尔群层即离散 $G$-模，平展上同调即 Galois 上同调；${\mathbb{G}_m}$ 对应 $(k^s)^\times$，$\mu_n$ 对应 $\mu_n(k^s)$。
 
-  **(a)** 因 $n \in k^\times$，由命题 13.24，Kummer 列在 $(\operatorname{Spec} k)_{\text{ét}}$ 上正合，对应 $G$-模正合列 $1 \to \mu_n(k^s) \to (k^s)^\times \xrightarrow{n} (k^s)^\times \to 1$（对 $a \in (k^s)^\times$，$T^n - a$ 与其导数 $nT^{n-1}$ 无公共根，可分，根在 $k^s$ 中）。由 $H^0(k, {\mathbb{G}_m}) = ((k^s)^\times)^G = k^\times$，长正合列的前段为
+  **(a)** 因 $n \in k^\times$，由命题 13.29，Kummer 列在 $(\operatorname{Spec} k)_{\text{ét}}$ 上正合，对应 $G$-模正合列 $1 \to \mu_n(k^s) \to (k^s)^\times \xrightarrow{n} (k^s)^\times \to 1$（对 $a \in (k^s)^\times$，$T^n - a$ 与其导数 $nT^{n-1}$ 无公共根，可分，根在 $k^s$ 中）。由 $H^0(k, {\mathbb{G}_m}) = ((k^s)^\times)^G = k^\times$，长正合列的前段为
   
 $$
 \begin{aligned}
@@ -2450,7 +2450,7 @@ $$
 
   **(b)** $\mu_2(\bar{\mathbb{Q}}) = \{\pm 1\} \subseteq {\mathbb{Q}}$，$G_{\mathbb{Q}}$ 平凡作用，故 $\mu_2 \cong {\mathbb{Z}}/2$。平凡作用下上闭链就是连续同态，上边缘为零，所以 $H^1({\mathbb{Q}}, {\mathbb{Z}}/2) = \operatorname{Hom}_{\mathrm{cont}}(G_{\mathbb{Q}}, {\mathbb{Z}}/2) \cong {\mathbb{Q}}^\times/{\mathbb{Q}}^{\times 2}$。由唯一分解，$r \in {\mathbb{Q}}^\times$ 模平方的类由符号与各 $v_p(r)$ 的奇偶性决定，故每个类恰含一个无平方因子整数 $d$，非零元对应 $d \ne 1$。$d$ 对应 $\chi_d(\sigma) = \sigma(\sqrt d)/\sqrt d$，$\ker\chi_d = \operatorname{Gal}(\bar{\mathbb{Q}}/{\mathbb{Q}}(\sqrt d))$；反之非零 $\chi$ 的核是指数 $2$ 的开子群，其不动域是二次域。又 ${\mathbb{Q}}(\sqrt d) = {\mathbb{Q}}(\sqrt{d'})$ 当且仅当 $dd' \in {\mathbb{Q}}^{\times 2}$，即 $d = d'$。于是非零元与二次域一一对应。
 
-  平展覆盖的解释：由定理 13.25(1)，有限平展 $\operatorname{Spec} A \to \operatorname{Spec}{\mathbb{Q}}$ 对应有限连续 $G_{\mathbb{Q}}$-集 $X_A = \operatorname{Hom}_{\mathbb{Q}}(A, \bar{\mathbb{Q}})$，$\# X_A = \dim_{\mathbb{Q}} A$；$A$ 的域因子对应 $X_A$ 的轨道，故 $\operatorname{Spec} A$ 连通当且仅当 $X_A$ 传递。二元集 $X$ 上的连续作用就是连续同态 $\rho\colon G_{\mathbb{Q}} \to \operatorname{Sym}(X) \cong {\mathbb{Z}}/2$（此同构典范），$\operatorname{Sym}(X)$ 交换，故两个二元 $G_{\mathbb{Q}}$-集同构当且仅当对应的 $\rho$ 相同。因此平展二次覆盖的同构类与 $H^1({\mathbb{Q}}, {\mathbb{Z}}/2)$ 一一对应，连通者恰对应 $\rho \ne 0$。具体地，$\chi_d$ 对应 $\operatorname{Spec}{\mathbb{Q}}(\sqrt d)$：$\sigma$ 交换两个嵌入 $\sqrt d \mapsto \pm\sqrt d$ 当且仅当 $\chi_d(\sigma) = -1$；零元对应不连通的平凡覆盖 $\operatorname{Spec}({\mathbb{Q}} \times {\mathbb{Q}}) = \operatorname{Spec}{\mathbb{Q}} \sqcup \operatorname{Spec}{\mathbb{Q}}$。
+  平展覆盖的解释：由定理 13.30(1)，有限平展 $\operatorname{Spec} A \to \operatorname{Spec}{\mathbb{Q}}$ 对应有限连续 $G_{\mathbb{Q}}$-集 $X_A = \operatorname{Hom}_{\mathbb{Q}}(A, \bar{\mathbb{Q}})$，$\# X_A = \dim_{\mathbb{Q}} A$；$A$ 的域因子对应 $X_A$ 的轨道，故 $\operatorname{Spec} A$ 连通当且仅当 $X_A$ 传递。二元集 $X$ 上的连续作用就是连续同态 $\rho\colon G_{\mathbb{Q}} \to \operatorname{Sym}(X) \cong {\mathbb{Z}}/2$（此同构典范），$\operatorname{Sym}(X)$ 交换，故两个二元 $G_{\mathbb{Q}}$-集同构当且仅当对应的 $\rho$ 相同。因此平展二次覆盖的同构类与 $H^1({\mathbb{Q}}, {\mathbb{Z}}/2)$ 一一对应，连通者恰对应 $\rho \ne 0$。具体地，$\chi_d$ 对应 $\operatorname{Spec}{\mathbb{Q}}(\sqrt d)$：$\sigma$ 交换两个嵌入 $\sqrt d \mapsto \pm\sqrt d$ 当且仅当 $\chi_d(\sigma) = -1$；零元对应不连通的平凡覆盖 $\operatorname{Spec}({\mathbb{Q}} \times {\mathbb{Q}}) = \operatorname{Spec}{\mathbb{Q}} \sqcup \operatorname{Spec}{\mathbb{Q}}$。
 
   **(c)** $G = \operatorname{Gal}(\bar{\mathbb{F}}_q/{\mathbb{F}}_q) \cong \widehat{\mathbb{Z}}$ 由 $\varphi(x) = x^q$ 拓扑生成。$x^n - 1$ 在 $\bar{\mathbb{F}}_q$ 上可分，$M = \mu_n(\bar{\mathbb{F}}_q)$ 是域的乘法群的 $n$ 阶子群，从而循环。取生成元把 $M$ 写成加法群 ${\mathbb{Z}}/n$，$\varphi$ 作用为乘 $q$，$\varphi - 1$ 作用为乘 $q - 1$。第一种方法：
   
@@ -2460,15 +2460,15 @@ $$
 
   第二种方法：由 (a)，$H^1({\mathbb{F}}_q, \mu_n) \cong {\mathbb{F}}_q^\times/{\mathbb{F}}_q^{\times n}$。${\mathbb{F}}_q^\times \cong {\mathbb{Z}}/(q-1)$，$n$ 次幂映射的像是 $\gcd(n, q-1){\mathbb{Z}}/(q-1){\mathbb{Z}}$，商的阶为 $\gcd(n, q-1)$。两种方法都给出 $\#H^1({\mathbb{F}}_q, \mu_n) = \gcd(n, q-1)$；特别地 $n \mid q - 1$ 时为 $n$。
 
-**13.5.** 记 $h = \#\operatorname{Pic}^0(C)$。由定理 13.32 的证明：固定一次除子 $D_1$，$D \mapsto D + nD_1$ 给出 $\operatorname{Pic}^0 \cong \operatorname{Pic}^n$，故每个次数恰有 $h$ 个除子类；类 $[D]$ 中有效除子的个数为 $(q^{\ell(D)} - 1)/(q - 1)$。
+**13.5.** 记 $h = \#\operatorname{Pic}^0(C)$。由定理 13.37 的证明：固定一次除子 $D_1$，$D \mapsto D + nD_1$ 给出 $\operatorname{Pic}^0 \cong \operatorname{Pic}^n$，故每个次数恰有 $h$ 个除子类；类 $[D]$ 中有效除子的个数为 $(q^{\ell(D)} - 1)/(q - 1)$。
 
-  **(a)** 由命题 13.30，$Z(T) = \prod_x \sum_{j \ge 0} T^{j\deg x} = \sum_{D \ge 0} T^{\deg D}$，求和过有效除子。按除子类分组得
+  **(a)** 由命题 13.35，$Z(T) = \prod_x \sum_{j \ge 0} T^{j\deg x} = \sum_{D \ge 0} T^{\deg D}$，求和过有效除子。按除子类分组得
   
 $$
 Z(T) = \sum_{[D],\ \deg D \ge 0} \frac{q^{\ell(D)} - 1}{q - 1}\, T^{\deg D}.
 $$
 
-  若 $g = 0$，一切 $\deg D \ge 0 > 2g - 2$，由推论 13.17(2) 得 $\ell(D) = \deg D + 1$，$Z(T) = h/((1 - T)(1 - qT))$，直接代入即得 $Z(1/(qT)) = qT^2Z(T)$。下设 $g \ge 1$。把 $q^{\ell(D)}$ 项与 $-1$ 项分开，并对 $\deg D \ge 2g - 1$ 用 $\ell(D) = \deg D + 1 - g$，得 $(q - 1)Z(T) = F(T) + G(T)$，其中
+  若 $g = 0$，一切 $\deg D \ge 0 > 2g - 2$，由推论 13.19(2) 得 $\ell(D) = \deg D + 1$，$Z(T) = h/((1 - T)(1 - qT))$，直接代入即得 $Z(1/(qT)) = qT^2Z(T)$。下设 $g \ge 1$。把 $q^{\ell(D)}$ 项与 $-1$ 项分开，并对 $\deg D \ge 2g - 1$ 用 $\ell(D) = \deg D + 1 - g$，得 $(q - 1)Z(T) = F(T) + G(T)$，其中
   
 $$
 \begin{aligned}
@@ -2478,7 +2478,7 @@ $$
     \end{aligned}
 $$
 
-  $F$ 是多项式，$G$ 是有理函数，故 $Z \in {\mathbb{Q}}(T)$，以下代换在 ${\mathbb{Q}}(T)$ 中进行。典范除子 $K$ 由 ${\mathbb{F}}_q$ 上的非零有理微分给出，$\deg K = 2g - 2$；$[D] \mapsto [K - D]$ 是次数在 $[0, 2g - 2]$ 中的除子类之集上的对合。由 Riemann–Roch 定理（定理 13.16），$\ell(K - D') = \ell(D') - \deg D' - 1 + g$。在 $F(1/(qT))$ 中令 $D = K - D'$，
+  $F$ 是多项式，$G$ 是有理函数，故 $Z \in {\mathbb{Q}}(T)$，以下代换在 ${\mathbb{Q}}(T)$ 中进行。典范除子 $K$ 由 ${\mathbb{F}}_q$ 上的非零有理微分给出，$\deg K = 2g - 2$；$[D] \mapsto [K - D]$ 是次数在 $[0, 2g - 2]$ 中的除子类之集上的对合。由 Riemann–Roch 定理（定理 13.18），$\ell(K - D') = \ell(D') - \deg D' - 1 + g$。在 $F(1/(qT))$ 中令 $D = K - D'$，
   
 $$
 \begin{aligned}
@@ -2510,7 +2510,7 @@ $$
     \end{aligned}
 $$
 
-  即 $P(T) = q^gT^{2g}P(1/(qT))$。写 $P(T) = \prod_{i=1}^{2g}(1 - \alpha_iT)$，由定理 13.32，$T^{2g}$ 的系数 $\prod_i(-\alpha_i) = q^g$，各 $\alpha_i \ne 0$，从而
+  即 $P(T) = q^gT^{2g}P(1/(qT))$。写 $P(T) = \prod_{i=1}^{2g}(1 - \alpha_iT)$，由定理 13.37，$T^{2g}$ 的系数 $\prod_i(-\alpha_i) = q^g$，各 $\alpha_i \ne 0$，从而
   
 $$
 q^gT^{2g}P\bigl(\tfrac{1}{qT}\bigr) = q^g\prod_i\Bigl(T - \frac{\alpha_i}{q}\Bigr) = \prod_i\Bigl(1 - \frac{q}{\alpha_i}T\Bigr).
@@ -2518,11 +2518,11 @@ $$
 
   所以函数方程等价于：多重集 $\{\alpha_i\}$ 在 $\alpha \mapsto q/\alpha$ 下不变。
 
-  **(b)** 由定理 13.32，$h = P(1) = \prod_{i=1}^{2g}(1 - \alpha_i)$。由 $|\alpha_i| = \sqrt q$ 与三角不等式，$0 < \sqrt q - 1 \le |1 - \alpha_i| \le \sqrt q + 1$。$h$ 是正整数，$h = \prod_i|1 - \alpha_i|$，逐项相乘得 $(\sqrt q - 1)^{2g} \le h \le (\sqrt q + 1)^{2g}$。
+  **(b)** 由定理 13.37，$h = P(1) = \prod_{i=1}^{2g}(1 - \alpha_i)$。由 $|\alpha_i| = \sqrt q$ 与三角不等式，$0 < \sqrt q - 1 \le |1 - \alpha_i| \le \sqrt q + 1$。$h$ 是正整数，$h = \prod_i|1 - \alpha_i|$，逐项相乘得 $(\sqrt q - 1)^{2g} \le h \le (\sqrt q + 1)^{2g}$。
 
-  **(c)** 设 $E$ 为 ${\mathbb{F}}_q$ 上的椭圆曲线，$O \in E({\mathbb{F}}_q)$ 是一次除子。由推论 13.17(4)（取 $k = {\mathbb{F}}_q$），$P \mapsto [P - O]$ 是双射 $E({\mathbb{F}}_q) \to \operatorname{Pic}^0(E)$，故 $h = \#E({\mathbb{F}}_q)$。(b) 取 $g = 1$ 得 $q + 1 - 2\sqrt q \le \#E({\mathbb{F}}_q) \le q + 1 + 2\sqrt q$，即 $|\#E({\mathbb{F}}_q) - q - 1| \le 2\sqrt q$。也可直接由式 (13.2)：$\#E({\mathbb{F}}_q) = N_1 = q + 1 - (\alpha_1 + \alpha_2)$，而 $|\alpha_1 + \alpha_2| \le 2\sqrt q$。
+  **(c)** 设 $E$ 为 ${\mathbb{F}}_q$ 上的椭圆曲线，$O \in E({\mathbb{F}}_q)$ 是一次除子。由推论 13.19(4)（取 $k = {\mathbb{F}}_q$），$P \mapsto [P - O]$ 是双射 $E({\mathbb{F}}_q) \to \operatorname{Pic}^0(E)$，故 $h = \#E({\mathbb{F}}_q)$。(b) 取 $g = 1$ 得 $q + 1 - 2\sqrt q \le \#E({\mathbb{F}}_q) \le q + 1 + 2\sqrt q$，即 $|\#E({\mathbb{F}}_q) - q - 1| \le 2\sqrt q$。也可直接由式 (13.2)：$\#E({\mathbb{F}}_q) = N_1 = q + 1 - (\alpha_1 + \alpha_2)$，而 $|\alpha_1 + \alpha_2| \le 2\sqrt q$。
 
-**13.6.** **准备。**(a) 由例 13.20(a)，$d = \deg h$ 为偶数时无穷远片为 $z^2 = u^dh(1/u)$，右边在 $u = 0$ 处取值为首项系数 $c \ne 0$。无穷远点是满足 $z^2 = c$ 的 $(0, z)$，在 ${\mathbb{F}}_{q^m}$ 中有 $1 + \chi(c)$ 个；仿射部分中每个 $x$ 贡献 $1 + \chi(h(x))$ 个点（$\chi(0) = 0$）。$h = x^6 + x + 1$ 的首项系数为 $1$，故对一切 $m$ 无穷远处有 $2$ 个有理点。$h$ 无重根时 Riemann–Hurwitz 给出 $g = \lceil 6/2 \rceil - 1 = 2$（分支点数 $6 = 2g + 2$）。(b) $3 \nmid 4$，偏导数 $4x^3, 4y^3, 4z^3$ 只在原点同时为零，曲线光滑，由命题 13.21，$g = (4-1)(4-2)/2 = 3$。射影点数等于 ${\mathbb{F}}_{3^m}^3$ 中非零解的个数除以 $3^m - 1$；脚本先统计四次幂的取值分布，再对取值对求和。由 $N_1, \dots, N_g$ 求 $P(T)$ 的方法同第 13.4 节，其余系数由习题 13.5(a) 的函数方程 $a_{2g-i} = q^{g-i}a_i$ 补全。
+**13.6.** **准备。**(a) 由例 13.22(a)，$d = \deg h$ 为偶数时无穷远片为 $z^2 = u^dh(1/u)$，右边在 $u = 0$ 处取值为首项系数 $c \ne 0$。无穷远点是满足 $z^2 = c$ 的 $(0, z)$，在 ${\mathbb{F}}_{q^m}$ 中有 $1 + \chi(c)$ 个；仿射部分中每个 $x$ 贡献 $1 + \chi(h(x))$ 个点（$\chi(0) = 0$）。$h = x^6 + x + 1$ 的首项系数为 $1$，故对一切 $m$ 无穷远处有 $2$ 个有理点。$h$ 无重根时 Riemann–Hurwitz 给出 $g = \lceil 6/2 \rceil - 1 = 2$（分支点数 $6 = 2g + 2$）。(b) $3 \nmid 4$，偏导数 $4x^3, 4y^3, 4z^3$ 只在原点同时为零，曲线光滑，由命题 13.23，$g = (4-1)(4-2)/2 = 3$。射影点数等于 ${\mathbb{F}}_{3^m}^3$ 中非零解的个数除以 $3^m - 1$；脚本先统计四次幂的取值分布，再对取值对求和。由 $N_1, \dots, N_g$ 求 $P(T)$ 的方法同第 13.4 节，其余系数由习题 13.5(a) 的函数方程 $a_{2g-i} = q^{g-i}a_i$ 补全。
 
 ```python
 from itertools import product
@@ -2691,7 +2691,7 @@ $$
     \end{aligned}
 $$
 
-  故每个正根是 $\alpha_1,\dots,\alpha_n$ 的非负整系数组合，其高度 $\mathrm{ht}$（系数和）为正整数且对加法可加。若 $\alpha_k=\beta+\gamma$，$\beta,\gamma\in\Phi^+$，则 $1=\mathrm{ht}\,\beta+\mathrm{ht}\,\gamma\ge2$，矛盾；故每个 $\alpha_k\in\Delta$。由定理 14.31(3)，$\Delta$ 是 $E$ 的基，$|\Delta|=n$，所以 $\Delta=\{\alpha_1,\dots,\alpha_n\}$。
+  故每个正根是 $\alpha_1,\dots,\alpha_n$ 的非负整系数组合，其高度 $\mathrm{ht}$（系数和）为正整数且对加法可加。若 $\alpha_k=\beta+\gamma$，$\beta,\gamma\in\Phi^+$，则 $1=\mathrm{ht}\,\beta+\mathrm{ht}\,\gamma\ge2$，矛盾；故每个 $\alpha_k\in\Delta$。由定理 14.33(3)，$\Delta$ 是 $E$ 的基，$|\Delta|=n$，所以 $\Delta=\{\alpha_1,\dots,\alpha_n\}$。
 
   内积为 $(\alpha_k,\alpha_k)=2$（$k<n$），$(\alpha_n,\alpha_n)=1$，$(\alpha_k,\alpha_{k+1})=-1$，其余为零。于是 $a_{k,k+1}=a_{k+1,k}=-1$（$k\le n-2$），而
   
@@ -2699,7 +2699,7 @@ $$
 a_{n-1,n}=\frac{2\cdot(-1)}{1}=-2,\qquad a_{n,n-1}=\frac{2\cdot(-1)}{2}=-1,
 $$
 
-  其余非对角元为零。例如 $A(B_4)=\left(\begin{smallmatrix}2&-1&0&0\\-1&2&-1&0\\0&-1&2&-2\\0&0&-1&2\end{smallmatrix}\right)$；$n=2$ 时得到例 14.33 中的 $\left(\begin{smallmatrix}2&-2\\-1&2\end{smallmatrix}\right)$。
+  其余非对角元为零。例如 $A(B_4)=\left(\begin{smallmatrix}2&-1&0&0\\-1&2&-1&0\\0&-1&2&-2\\0&0&-1&2\end{smallmatrix}\right)$；$n=2$ 时得到例 14.35 中的 $\left(\begin{smallmatrix}2&-2\\-1&2\end{smallmatrix}\right)$。
 
   **(c)** 令 $H$ 为带号置换矩阵（每行每列恰有一个非零元且为 $\pm1$）之集。它对乘法与求逆（即转置）封闭，是群；每个元素唯一地写成 $DP$，$P$ 为置换矩阵（记录非零元的位置），$D$ 为对角元 $\pm1$ 的对角矩阵（记录符号），故 $|H|=2^nn!$。由 (a) 中 $s_\alpha$ 的具体形式，$s_{\varepsilon_i}$、$s_{\varepsilon_i-\varepsilon_j}$、$s_{\varepsilon_i+\varepsilon_j}$ 都属于 $H$，故 $W\subseteq H$。反之，置换矩阵是对换矩阵 $s_{\varepsilon_i-\varepsilon_j}$ 之积，$D$ 是单个变号 $s_{\varepsilon_i}$ 之积，故 $H\subseteq W$。所以 $W=H$，$|W|=2^nn!$。
 
@@ -2709,7 +2709,7 @@ $$
 \Phi^\vee=\{\pm\varepsilon_i\pm\varepsilon_j\ (i<j)\}\cup\{\pm2\varepsilon_i\},
 $$
 
-  恰是例 14.27 中 ${\mathfrak{sp}}_{2n}$ 的根集，即 $C_n$ 型。$\Phi^\vee$ 满足 (R1)–(R4)：由 $(\alpha^\vee,\alpha^\vee)=4/(\alpha,\alpha)$ 得 $(\alpha^\vee)^\vee=\alpha$；$s_{\alpha^\vee}=s_\alpha$（同一超平面的反射），且 $s_\alpha$ 正交，故 $s_\alpha(\beta^\vee)=(s_\alpha\beta)^\vee\in\Phi^\vee$；又 $\langle\beta^\vee,(\alpha^\vee)^\vee\rangle=(\beta^\vee,\alpha)=\langle\alpha,\beta^\vee\rangle\in{\mathbb{Z}}$；(R1)(R2) 显然。
+  恰是例 14.29 中 ${\mathfrak{sp}}_{2n}$ 的根集，即 $C_n$ 型。$\Phi^\vee$ 满足 (R1)–(R4)：由 $(\alpha^\vee,\alpha^\vee)=4/(\alpha,\alpha)$ 得 $(\alpha^\vee)^\vee=\alpha$；$s_{\alpha^\vee}=s_\alpha$（同一超平面的反射），且 $s_\alpha$ 正交，故 $s_\alpha(\beta^\vee)=(s_\alpha\beta)^\vee\in\Phi^\vee$；又 $\langle\beta^\vee,(\alpha^\vee)^\vee\rangle=(\beta^\vee,\alpha)=\langle\alpha,\beta^\vee\rangle\in{\mathbb{Z}}$；(R1)(R2) 显然。
 
   $(t,\alpha^\vee)$ 与 $(t,\alpha)$ 同号，故同一个 $t$ 给出正根系 $\{\alpha^\vee\mid\alpha\in\Phi^+\}$。其中 $\alpha_k^\vee=\alpha_k$（$k<n$），$\alpha_n^\vee=2\varepsilon_n$，并且
   
@@ -2730,9 +2730,9 @@ $$
 
 **14.4.** **准备。**令 $S_n$ 以 $w\varepsilon_i=\varepsilon_{w(i)}$ 作用于 ${\mathbb{R}}^n$；由 $(\sigma\tau)(i)=\sigma(\tau(i))$，这是单同态 $S_n\to\mathrm{GL}_n({\mathbb{R}})$，它保持 $E=\{\sum x_i=0\}$ 与 $\Phi=\{\varepsilon_i-\varepsilon_j\mid i\neq j\}$；限制到 $E$ 仍是单射，因为固定一切 $\varepsilon_i-\varepsilon_j$ 的置换只有恒等（$n\ge2$）。$s_{\varepsilon_i-\varepsilon_j}$ 交换 $\varepsilon_i,\varepsilon_j$，对应对换 $(i\ j)$；对换生成 $S_n$，反射生成 $W$，故 $S_n\cong W$。取 $t\in E$，$t_i=\tfrac{n+1}2-i$，则 $(t,\varepsilon_i-\varepsilon_j)=j-i$，$\Phi^+=\{\varepsilon_i-\varepsilon_j\mid i<j\}$。由 $\varepsilon_i-\varepsilon_j=\sum_{k=i}^{j-1}\alpha_k$ 与习题 14.3(b) 的高度论证，$\Delta=\{\alpha_i=\varepsilon_i-\varepsilon_{i+1}\}$，而 $s_{\alpha_i}$ 对应 $s_i=(i\ i{+}1)$。同构把生成元对应到生成元，故两边的长度函数相同。
 
-  **(a)** 由定理 14.38(3)，$\ell(w)=n(w)$。对 $i<j$，$w(\varepsilon_i-\varepsilon_j)=\varepsilon_{w(i)}-\varepsilon_{w(j)}$ 为负根当且仅当 $w(i)>w(j)$，故 $\ell(w)=\#\{i<j\mid w(i)>w(j)\}$。
+  **(a)** 由定理 14.40(3)，$\ell(w)=n(w)$。对 $i<j$，$w(\varepsilon_i-\varepsilon_j)=\varepsilon_{w(i)}-\varepsilon_{w(j)}$ 为负根当且仅当 $w(i)>w(j)$，故 $\ell(w)=\#\{i<j\mid w(i)>w(j)\}$。
 
-  **(b)** 逆序数至多为 $\binom n2$，等号成立当且仅当一切 $i<j$ 都有 $w(i)>w(j)$，即 $w$ 严格递减，$w(i)=n+1-i$。故 $w_0\colon i\mapsto n+1-i$，即 $w_0=(1\ n)(2\ n{-}1)\cdots$，$\ell(w_0)=\binom n2=|\Phi^+|$，且 $w_0\Phi^+=-\Phi^+$，与定理 14.38(4) 一致。例如 $n=3$ 时 $w_0=(1\ 3)=s_1s_2s_1=s_2s_1s_2$。
+  **(b)** 逆序数至多为 $\binom n2$，等号成立当且仅当一切 $i<j$ 都有 $w(i)>w(j)$，即 $w$ 严格递减，$w(i)=n+1-i$。故 $w_0\colon i\mapsto n+1-i$，即 $w_0=(1\ n)(2\ n{-}1)\cdots$，$\ell(w_0)=\binom n2=|\Phi^+|$，且 $w_0\Phi^+=-\Phi^+$，与定理 14.40(4) 一致。例如 $n=3$ 时 $w_0=(1\ 3)=s_1s_2s_1=s_2s_1s_2$。
 
   **(c)** 把 $w$ 写成一行记号 $(w(1),\dots,w(n))$，令 $p=w^{-1}(n)$ 为数 $n$ 所在的位置。含位置 $p$ 的数对中，$(p,j)$（$j>p$）都是逆序，共 $n-p$ 个；$(i,p)$（$i<p$）都不是逆序。从一行记号中删去 $n$ 得到 $w'\in S_{n-1}$，删除不改变其余各数的相对次序，故 $\ell(w)=\ell(w')+(n-p)$。$w\mapsto(w',p)$ 是 $S_n\to S_{n-1}\times\{1,\dots,n\}$ 的双射（逆映射为把 $n$ 插入第 $p$ 位）。记 $P_n(q)=\sum_{w\in S_n}q^{\ell(w)}$，则
   
@@ -2742,7 +2742,7 @@ $$
 
   由 $P_1=1$ 归纳得 $P_n(q)=\prod_{i=1}^n(1+q+\cdots+q^{i-1})$。核对：$q=1$ 给出 $n!$；次数 $\sum_i(i-1)=\binom n2$ 且首项系数为 $1$，对应 (b) 中唯一的 $w_0$；$n=3$ 时为 $1+2q+2q^2+q^3$。又 $|\mathrm{GL}_n({\mathbb{F}}_q)|=q^{\binom n2}\prod_{i=1}^n(q^i-1)$，而上三角可逆矩阵群 $B$ 的阶为 $(q-1)^nq^{\binom n2}$，二者之比恰为 $P_n(q)$，与第 16.1 节的 Bruhat 分解计数一致。
 
-  **(d)** $w=s_1s_2s_1=(1\ 3)$，$w(\varepsilon_2-\varepsilon_3)=\varepsilon_2-\varepsilon_1\in-\Phi^+$，交换条件适用，其中 $(i_1,i_2,i_3)=(1,2,1)$，$j=2$。按定理 14.38(2) 的证明，
+  **(d)** $w=s_1s_2s_1=(1\ 3)$，$w(\varepsilon_2-\varepsilon_3)=\varepsilon_2-\varepsilon_1\in-\Phi^+$，交换条件适用，其中 $(i_1,i_2,i_3)=(1,2,1)$，$j=2$。按定理 14.40(2) 的证明，
   
 $$
 \begin{aligned}
@@ -2751,7 +2751,7 @@ $$
     \end{aligned}
 $$
 
-  符号在 $\beta_1>0$、$\beta_0<0$ 处改变，故 $m=1$，且 $\beta_1=\alpha_{i_1}$，预言 $ws_2=s_2s_1$。直接验证：$ws_2=(1\ 3)(2\ 3)$ 把 $1,2,3$ 映为 $3,1,2$，$s_2s_1=(2\ 3)(1\ 2)$ 也把 $1,2,3$ 映为 $3,1,2$，二者相等。删去其他字母不成立：删去 $s_{i_2}$ 得 $s_1s_1=1\neq ws_2$，删去 $s_{i_3}$ 得 $s_1s_2$，它把 $1$ 映为 $2$，而 $ws_2$ 把 $1$ 映为 $3$。长度上，$w$ 的一行记号 $(3,2,1)$ 有 $3$ 个逆序，$ws_2$ 的一行记号 $(3,1,2)$ 有 $2$ 个，与定理 14.38(3) 相符。
+  符号在 $\beta_1>0$、$\beta_0<0$ 处改变，故 $m=1$，且 $\beta_1=\alpha_{i_1}$，预言 $ws_2=s_2s_1$。直接验证：$ws_2=(1\ 3)(2\ 3)$ 把 $1,2,3$ 映为 $3,1,2$，$s_2s_1=(2\ 3)(1\ 2)$ 也把 $1,2,3$ 映为 $3,1,2$，二者相等。删去其他字母不成立：删去 $s_{i_2}$ 得 $s_1s_1=1\neq ws_2$，删去 $s_{i_3}$ 得 $s_1s_2$，它把 $1$ 映为 $2$，而 $ws_2$ 把 $1$ 映为 $3$。长度上，$w$ 的一行记号 $(3,2,1)$ 有 $3$ 个逆序，$ws_2$ 的一行记号 $(3,1,2)$ 有 $2$ 个，与定理 14.40(3) 相符。
 
 **14.5.** 记 $C_\Gamma=2I-\mathrm{Adj}(\Gamma)$，其中 $\mathrm{Adj}$ 为邻接矩阵。因 $x^{\mathsf T}\mathrm{Adj}(\Gamma)x=2\sum_{\text{边}}x_ix_j$，有 $q_\Gamma(x)=\tfrac12x^{\mathsf T}C_\Gamma x$。若 $C_\Gamma\delta=0$，即对每个顶点 $i$ 有 $2\delta_i=\sum_{j\text{ 与 }i\text{ 相邻}}\delta_j$，则 $q_\Gamma(\delta)=0$。
 
@@ -2781,13 +2781,13 @@ $$
 
   于是 $\Gamma$ 是路 $A_n$，或是 $T_{p,q,r}$（$2\le p\le q\le r$）。截短臂可知：$T_{p,q,r}$ 含 $T_{p',q',r'}$ 作为子图，只要 $p'\le p$，$q'\le q$，$r'\le r$。若 $p\ge3$，则 $\Gamma\supseteq T_{3,3,3}=\tilde E_6$；故 $p=2$。若 $q\ge4$，则 $\Gamma\supseteq T_{2,4,4}=\tilde E_7$；故 $q\in\{2,3\}$。$q=2$ 时 $T_{2,2,r}=D_{r+2}$（$r+2\ge4$）。$q=3$ 时若 $r\ge6$，则 $\Gamma\supseteq T_{2,3,6}=\tilde E_8$；故 $r\in\{3,4,5\}$，分别是 $E_6,E_7,E_8$。
 
-  反之，由定理 14.34，$A_n,D_n,E_6,E_7,E_8$ 都由根系实现（$A_n,D_n$ 见例 14.27，$E_8$ 及其子根系 $E_7,E_6$ 见第 14.3.3 小节分类证明的末段）。设 $\Gamma$ 为其中之一，$\Delta=\{\alpha_1,\dots,\alpha_n\}$ 为相应单根。相邻顶点有 $a_{ij}a_{ji}=1$，故 $a_{ij}=a_{ji}=-1$，而 $a_{ij}/a_{ji}=(\alpha_i,\alpha_i)/(\alpha_j,\alpha_j)$，相邻单根等长；$\Gamma$ 连通，故全体单根等长，可把内积放缩使 $(\alpha_i,\alpha_i)=2$。于是 $(\alpha_i,\alpha_j)=a_{ij}$ 是 $C_\Gamma$ 的 $(i,j)$ 元，
+  反之，由定理 14.36，$A_n,D_n,E_6,E_7,E_8$ 都由根系实现（$A_n,D_n$ 见例 14.29，$E_8$ 及其子根系 $E_7,E_6$ 见第 14.3.3 小节分类证明的末段）。设 $\Gamma$ 为其中之一，$\Delta=\{\alpha_1,\dots,\alpha_n\}$ 为相应单根。相邻顶点有 $a_{ij}a_{ji}=1$，故 $a_{ij}=a_{ji}=-1$，而 $a_{ij}/a_{ji}=(\alpha_i,\alpha_i)/(\alpha_j,\alpha_j)$，相邻单根等长；$\Gamma$ 连通，故全体单根等长，可把内积放缩使 $(\alpha_i,\alpha_i)=2$。于是 $(\alpha_i,\alpha_j)=a_{ij}$ 是 $C_\Gamma$ 的 $(i,j)$ 元，
   
 $$
 q_\Gamma(x)=\tfrac12\Bigl(\textstyle\sum_ix_i\alpha_i,\ \sum_ix_i\alpha_i\Bigr).
 $$
 
-  由定理 14.31(3)，$\alpha_i$ 线性无关；$E$ 上内积正定，故 $x\neq0$ 时 $q_\Gamma(x)>0$。这说明 $C_\Gamma$ 就是 Cartan 矩阵，同一组计算也是第 4.2 节 Gabriel 定理中 Tits 型正定性的判定。
+  由定理 14.33(3)，$\alpha_i$ 线性无关；$E$ 上内积正定，故 $x\neq0$ 时 $q_\Gamma(x)>0$。这说明 $C_\Gamma$ 就是 Cartan 矩阵，同一组计算也是第 4.2 节 Gabriel 定理中 Tits 型正定性的判定。
 
 **14.6.** 脚本沿用第 14.4.1 小节的根串算法与轨道递推，增加 $F_4,E_6,E_7$ 的 Cartan 矩阵、最高根与 Coxeter 数、Coxeter 矩阵及其独立核对。$E_6,E_7$ 采用与 $E_8$ 相同的编号（链 $1$–$3$–$4$–$5$–$6$（–$7$），$2$ 接于 $4$）；$F_4$ 为链 $1$–$2$–$3$–$4$，$\alpha_1,\alpha_2$ 长、$\alpha_3,\alpha_4$ 短，按约定 $a_{23}=2(\alpha_2,\alpha_3)/(\alpha_3,\alpha_3)=-2$，$a_{32}=-1$。
 
@@ -2898,13 +2898,13 @@ for t in ["G2", "F4"]:
 - `F4 Coxeter [[1, 3, 2, 2], [3, 1, 4, 2], [2, 4, 1, 3], [2, 2, 3, 1]] orders match True`。
 }
 
-  **解读。**(a) $E_6,E_7$ 的 Cartan 矩阵对称，非对角元在所列边处为 $-1$；$F_4$ 的矩阵如输出所示，$a_{23}=-2$ 在 $\alpha_3$ 一侧标出短根。三者的正根数 $24,36,63$ 与定理 14.34 的表一致。
+  **解读。**(a) $E_6,E_7$ 的 Cartan 矩阵对称，非对角元在所列边处为 $-1$；$F_4$ 的矩阵如输出所示，$a_{23}=-2$ 在 $\alpha_3$ 一侧标出短根。三者的正根数 $24,36,63$ 与定理 14.36 的表一致。
 
   (b) 每种类型高度最大的正根只有一个，即最高根 $\theta$：$F_4$ 为 $2\alpha_1+3\alpha_2+4\alpha_3+2\alpha_4$，$E_6$ 为 $(1,2,2,3,2,1)$，$E_7$ 为 $(2,2,3,4,3,2,1)$，高度分别为 $11,11,17$，Coxeter 数 $h=12,12,18$，而 $rh=48,72,126$ 恰等于 $|\Phi|=2|\Phi^+|$。
 
-  (c) 由定理 14.38(5)，$\omega_r$ 的稳定子群是删去顶点 $r$ 后的图的 Weyl 群，于是 $|W(\Gamma)|=|W\omega_r|\cdot|W(\Gamma\setminus\{r\})|$，轨道长序列之积即 $|W|$，三者都与 $1152,51840,2903040$ 一致。各项可逐一辨认：$F_4$ 逐次删去末顶点，依次得到 $B_3$（$\alpha_3$ 短）、$A_2$、$A_1$ 与空图，相应的指数为 $24=1152/48$、$8=48/6$、$3=6/2$、$2$；$E_6$ 依次得到 $D_5$、$A_4$、$A_2\times A_1$、$A_1\times A_1$、$A_1$ 与空图，指数为 $27=51840/1920$、$16=1920/120$、$10=120/12$、$3=12/4$、$2$、$2$；$E_7$ 的序列以 $56=|W(E_7)|/|W(E_6)|$ 开头，其余与 $E_6$ 相同，这也与正文中 $E_8$ 的序列 $[240,56,27,\dots]$ 相衔接。
+  (c) 由定理 14.40(5)，$\omega_r$ 的稳定子群是删去顶点 $r$ 后的图的 Weyl 群，于是 $|W(\Gamma)|=|W\omega_r|\cdot|W(\Gamma\setminus\{r\})|$，轨道长序列之积即 $|W|$，三者都与 $1152,51840,2903040$ 一致。各项可逐一辨认：$F_4$ 逐次删去末顶点，依次得到 $B_3$（$\alpha_3$ 短）、$A_2$、$A_1$ 与空图，相应的指数为 $24=1152/48$、$8=48/6$、$3=6/2$、$2$；$E_6$ 依次得到 $D_5$、$A_4$、$A_2\times A_1$、$A_1\times A_1$、$A_1$ 与空图，指数为 $27=51840/1920$、$16=1920/120$、$10=120/12$、$3=12/4$、$2$、$2$；$E_7$ 的序列以 $56=|W(E_7)|/|W(E_6)|$ 开头，其余与 $E_6$ 相同，这也与正文中 $E_8$ 的序列 $[240,56,27,\dots]$ 相衔接。
 
-  (d) $m_{ij}$ 按 $a_{ij}a_{ji}=0,1,2,3$ 取 $2,3,4,6$（定理 14.39(3)）。脚本另外在基本权坐标下构造单反射矩阵，求出 $s_is_j$ 的实际阶，与 $m_{ij}$ 全部相符（$W$ 忠实地作用于 $E$，基本权坐标只是 $E$ 的一组坐标，故矩阵的阶就是 $s_is_j$ 在 $W$ 中的阶），这是定理 14.39(3) 中 $m_{ij}$ 与 $a_{ij}a_{ji}$ 对应关系的数值核对。$F_4$ 的 Coxeter 矩阵对称，丢失了 $a_{23}\neq a_{32}$ 所记录的长短根信息，这正是正文误区中 Coxeter 图与 Dynkin 图的区别。
+  (d) $m_{ij}$ 按 $a_{ij}a_{ji}=0,1,2,3$ 取 $2,3,4,6$（定理 14.41(3)）。脚本另外在基本权坐标下构造单反射矩阵，求出 $s_is_j$ 的实际阶，与 $m_{ij}$ 全部相符（$W$ 忠实地作用于 $E$，基本权坐标只是 $E$ 的一组坐标，故矩阵的阶就是 $s_is_j$ 在 $W$ 中的阶），这是定理 14.41(3) 中 $m_{ij}$ 与 $a_{ij}a_{ji}$ 对应关系的数值核对。$F_4$ 的 Coxeter 矩阵对称，丢失了 $a_{23}\neq a_{32}$ 所记录的长短根信息，这正是正文误区中 Coxeter 图与 Dynkin 图的区别。
 
 ## 第 15 章
 
@@ -3007,15 +3007,15 @@ $$
     \end{aligned}
 $$
 
-  $j$ 的各项相消。$\lambda=n$ 与 $\lambda=-n-2$ 都给出 $\frac12n(n+2)$。（Killing 型为 $4\operatorname{tr}(xy)$，相应的 Casimir 元为 $\Omega=\frac14C$，取值 $\frac18\lambda(\lambda+2)$ 与命题 15.29 一致。）$C$ 居中心，非零同态 $\varphi\colon M(\mu)\to M(\lambda)$ 满足 $\varphi(Cv_\mu)=C\varphi(v_\mu)$ 且 $\varphi(v_\mu)\neq0$，故 $\mu(\mu+2)=\lambda(\lambda+2)$，即 $(\mu-\lambda)(\mu+\lambda+2)=0$。这正是 (a) 中 $\mu$ 的两种可能，也就是 $\mu+\rho\in\{\pm(\lambda+\rho)\}=W(\lambda+\rho)$（$\rho=1$）。纯量相等只是必要条件：$\lambda=-3$、$\mu=1$ 时纯量相同，但 $\lambda\notin{\mathbb{Z}}_{\ge0}$，$\operatorname{Hom}(M(1),M(-3))=0$，而反方向 $\operatorname{Hom}(M(-3),M(1))\neq0$。
+  $j$ 的各项相消。$\lambda=n$ 与 $\lambda=-n-2$ 都给出 $\frac12n(n+2)$。（Killing 型为 $4\operatorname{tr}(xy)$，相应的 Casimir 元为 $\Omega=\frac14C$，取值 $\frac18\lambda(\lambda+2)$ 与命题 15.34 一致。）$C$ 居中心，非零同态 $\varphi\colon M(\mu)\to M(\lambda)$ 满足 $\varphi(Cv_\mu)=C\varphi(v_\mu)$ 且 $\varphi(v_\mu)\neq0$，故 $\mu(\mu+2)=\lambda(\lambda+2)$，即 $(\mu-\lambda)(\mu+\lambda+2)=0$。这正是 (a) 中 $\mu$ 的两种可能，也就是 $\mu+\rho\in\{\pm(\lambda+\rho)\}=W(\lambda+\rho)$（$\rho=1$）。纯量相等只是必要条件：$\lambda=-3$、$\mu=1$ 时纯量相同，但 $\lambda\notin{\mathbb{Z}}_{\ge0}$，$\operatorname{Hom}(M(1),M(-3))=0$，而反方向 $\operatorname{Hom}(M(-3),M(1))\neq0$。
 
   **(d)** 设 $M(\lambda)=Y\oplus Y'$。$Y,Y'$ 都是权模，故 ${\mathbb{C}} v_0=M(\lambda)_\lambda=Y_\lambda\oplus Y'_\lambda$，一维空间只能落在其中之一，不妨 $v_0\in Y$。$v_0$ 生成 $M(\lambda)$，故 $Y=M(\lambda)$，$Y'=0$。
 
-**15.4.** **(a)** 设 $\lambda\in P^+$，$V=L(\lambda)$，由定理 15.21(2) 它是有限维的。$V^*$ 不可约：若 $X\subseteq V^*$ 是子模，则 $X^\perp=\{v\mid f(v)=0,\ \forall f\in X\}$ 是子模（$f(xv)=-(xf)(v)=0$），故 $X^\perp\in\{0,V\}$，$X\in\{V^*,0\}$。取 $V$ 的权向量基及其对偶基，对权为 $\mu$ 的基向量 $v$ 与 $t\in{\mathfrak{h}}$，$(tv^*)(u)=-v^*(tu)$，逐个检验基向量 $u$ 得 $tv^*=-\mu(t)v^*$；故 $\dim(V^*)_{-\mu}=\dim V_\mu$。由第 14.3 节，$w_0\Phi^+=-\Phi^+$，从而 $w_0Q^+=-Q^+$。对 $V$ 的任一权 $\mu$，$w_0\mu$ 也是权（命题 15.20），故 $\lambda-w_0\mu\in Q^+$，作用 $w_0$ 得 $\mu-w_0\lambda\in Q^+$；而 $w_0\lambda$ 是权。于是 $-w_0\lambda$ 是 $V^*$ 的权，且 $V^*$ 的每个权 $-\mu$ 都满足 $-\mu\le-w_0\lambda$，所以权 $-w_0\lambda$ 的向量被诸 $e_i$ 零化，是最高权向量。由定理 15.21(1)，$L(\lambda)^*\cong L(-w_0\lambda)$。
+**15.4.** **(a)** 设 $\lambda\in P^+$，$V=L(\lambda)$，由定理 15.24(2) 它是有限维的。$V^*$ 不可约：若 $X\subseteq V^*$ 是子模，则 $X^\perp=\{v\mid f(v)=0,\ \forall f\in X\}$ 是子模（$f(xv)=-(xf)(v)=0$），故 $X^\perp\in\{0,V\}$，$X\in\{V^*,0\}$。取 $V$ 的权向量基及其对偶基，对权为 $\mu$ 的基向量 $v$ 与 $t\in{\mathfrak{h}}$，$(tv^*)(u)=-v^*(tu)$，逐个检验基向量 $u$ 得 $tv^*=-\mu(t)v^*$；故 $\dim(V^*)_{-\mu}=\dim V_\mu$。由第 14.3 节，$w_0\Phi^+=-\Phi^+$，从而 $w_0Q^+=-Q^+$。对 $V$ 的任一权 $\mu$，$w_0\mu$ 也是权（命题 15.23），故 $\lambda-w_0\mu\in Q^+$，作用 $w_0$ 得 $\mu-w_0\lambda\in Q^+$；而 $w_0\lambda$ 是权。于是 $-w_0\lambda$ 是 $V^*$ 的权，且 $V^*$ 的每个权 $-\mu$ 都满足 $-\mu\le-w_0\lambda$，所以权 $-w_0\lambda$ 的向量被诸 $e_i$ 零化，是最高权向量。由定理 15.24(1)，$L(\lambda)^*\cong L(-w_0\lambda)$。
 
   对 ${\mathfrak{sl}}_3$，$W=S_3$ 置换 $\varepsilon_1,\varepsilon_2,\varepsilon_3$，$w_0$ 把 $\varepsilon_i$ 送到 $\varepsilon_{4-i}$（它把每个 $\varepsilon_i-\varepsilon_j$，$i<j$，变为负根）。于是 $-w_0\omega_1=-\varepsilon_3=\varepsilon_1+\varepsilon_2=\omega_2$，$-w_0\omega_2=-\varepsilon_3-\varepsilon_2=\omega_1$（$\varepsilon_1+\varepsilon_2+\varepsilon_3=0$），$-w_0(a\omega_1+b\omega_2)=b\omega_1+a\omega_2$，即 $L(a,b)^*\cong L(b,a)$。
 
-  **(b)** 记 $x_i=e^{\varepsilon_i}$，$x_1x_2x_3=1$。$\operatorname{ch}{\mathbb{C}}^3=x_1+x_2+x_3$。由例 15.22，$L(2,0)=\operatorname{Sym}^2{\mathbb{C}}^3$，$L(0,1)=\bigwedge^2{\mathbb{C}}^3$，其特征标分别为 $\sum_{i\le j}x_ix_j$ 与 $\sum_{i<j}x_ix_j$，二者之和为 $(x_1+x_2+x_3)^2=\operatorname{ch}({\mathbb{C}}^3\otimes{\mathbb{C}}^3)$。特征标对张量积可乘，且决定有限维模，故 ${\mathbb{C}}^3\otimes{\mathbb{C}}^3\cong L(2,0)\oplus L(0,1)$。同理
+  **(b)** 记 $x_i=e^{\varepsilon_i}$，$x_1x_2x_3=1$。$\operatorname{ch}{\mathbb{C}}^3=x_1+x_2+x_3$。由例 15.25，$L(2,0)=\operatorname{Sym}^2{\mathbb{C}}^3$，$L(0,1)=\bigwedge^2{\mathbb{C}}^3$，其特征标分别为 $\sum_{i\le j}x_ix_j$ 与 $\sum_{i<j}x_ix_j$，二者之和为 $(x_1+x_2+x_3)^2=\operatorname{ch}({\mathbb{C}}^3\otimes{\mathbb{C}}^3)$。特征标对张量积可乘，且决定有限维模，故 ${\mathbb{C}}^3\otimes{\mathbb{C}}^3\cong L(2,0)\oplus L(0,1)$。同理
   
 $$
 \operatorname{ch}\bigl({\mathbb{C}}^3\otimes({\mathbb{C}}^3)^*\bigr)=\sum_{i,j}x_ix_j^{-1}=3+\sum_{\alpha\in\Phi}e^\alpha .
@@ -3025,7 +3025,7 @@ $$
 
   **(c)** 用 Dynkin 标号，$\alpha_1=(2,-1)$，$\alpha_2=(-1,2)$，$\theta=(1,1)$。$V=L(1,1)$ 的权为 $0$（重数 $2$）与六个根（重数 $1$）。$(V\otimes V)_\nu$ 的维数为 $\sum_{\mu}\dim V_\mu\dim V_{\nu-\mu}$，对支配权 $\nu$ 逐一计数有序对：$(2,2)=\theta+\theta$，得 $1$；$(3,0)=\alpha_1+\theta=\theta+\alpha_1$，得 $2$；$(0,3)$ 同理得 $2$；$(1,1)=\theta$ 来自 $(0,\theta)$、$(\theta,0)$（各 $2$）与 $(\alpha_1,\alpha_2)$、$(\alpha_2,\alpha_1)$（各 $1$），得 $6$；$(0,0)$ 来自 $(0,0)$（$4$）与六对 $(\alpha,-\alpha)$，得 $10$。轨道长分别为 $6,3,3,6,1$，核对 $6+6+6+36+10=64$。
 
-  第 15.4 节的输出给出：$L(2,2)$ 的支配权重数 $(2,2){:}1$，$(3,0){:}1$，$(0,3){:}1$，$(1,1){:}2$，$(0,0){:}3$；$L(3,0)$ 为 $(3,0){:}1$，$(1,1){:}1$，$(0,0){:}1$；$L(1,1)$ 为 $(1,1){:}1$，$(0,0){:}2$。由 (a)，$\dim L(\lambda)^*_\mu=\dim L(\lambda)_{-\mu}=\dim L(\lambda)_{-w_0\mu}$，故 $L(0,3)=L(3,0)^*$ 的支配权重数为 $(0,3){:}1$，$(1,1){:}1$，$(0,0){:}1$。设 $V\otimes V\cong\bigoplus_\nu L(\nu)^{\oplus c_\nu}$（定理 15.21）。$L(\nu)$ 的权都 $\le\nu$ 且 $\nu$ 的重数为 $1$，故按从高到低的顺序，$c_\nu$ 等于 $\nu$ 处的重数减去已确定的更高成分在 $\nu$ 处的贡献：
+  第 15.4 节的输出给出：$L(2,2)$ 的支配权重数 $(2,2){:}1$，$(3,0){:}1$，$(0,3){:}1$，$(1,1){:}2$，$(0,0){:}3$；$L(3,0)$ 为 $(3,0){:}1$，$(1,1){:}1$，$(0,0){:}1$；$L(1,1)$ 为 $(1,1){:}1$，$(0,0){:}2$。由 (a)，$\dim L(\lambda)^*_\mu=\dim L(\lambda)_{-\mu}=\dim L(\lambda)_{-w_0\mu}$，故 $L(0,3)=L(3,0)^*$ 的支配权重数为 $(0,3){:}1$，$(1,1){:}1$，$(0,0){:}1$。设 $V\otimes V\cong\bigoplus_\nu L(\nu)^{\oplus c_\nu}$（定理 15.24）。$L(\nu)$ 的权都 $\le\nu$ 且 $\nu$ 的重数为 $1$，故按从高到低的顺序，$c_\nu$ 等于 $\nu$ 处的重数减去已确定的更高成分在 $\nu$ 处的贡献：
   
 $$
 \begin{aligned}
@@ -3061,9 +3061,9 @@ $$
 
   两式合并即 Weyl 分母公式。
 
-  **(c)** 同理 $\lambda+\rho=\sum_j(\lambda_j+N-j)\varepsilon_j$ 给出 $\sum_w(-1)^{\ell(w)}e^{w(\lambda+\rho)}=\det(x_i^{\lambda_j+N-j})$。在 ${\mathbb{Z}}[x_1,\dots,x_N]$ 中，后者是交错多项式，按 (b) 的论证被 Vandermonde 积整除，商为 Schur 多项式 $s_\lambda$（第 3.3 节）。设 $\pi\colon{\mathbb{Z}}[x_1,\dots,x_N]\to{\mathbb{Z}}[P]$ 为 $x_i\mapsto e^{\varepsilon_i}$。由定理 15.23，$\pi(\det(x_i^{N-j}))\operatorname{ch}L(\lambda)=\pi(\det(x_i^{\lambda_j+N-j}))=\pi(\det(x_i^{N-j}))\,\pi(s_\lambda)$。$P$ 是秩 $N-1$ 的自由交换群，${\mathbb{Z}}[P]$ 是 Laurent 多项式环，为整环；分母非零（$\rho$ 严格支配，诸 $e^{w\rho}$ 互不相同）。消去得 $\operatorname{ch}L(\lambda)=s_\lambda(x_1,\dots,x_N)$。各 $\lambda_i$ 同加 $c$ 时 $s_\lambda$ 乘以 $(x_1\cdots x_N)^c$，在 ${\mathbb{Z}}[P]$ 中不变，与 $\lambda$ 的选取无关。
+  **(c)** 同理 $\lambda+\rho=\sum_j(\lambda_j+N-j)\varepsilon_j$ 给出 $\sum_w(-1)^{\ell(w)}e^{w(\lambda+\rho)}=\det(x_i^{\lambda_j+N-j})$。在 ${\mathbb{Z}}[x_1,\dots,x_N]$ 中，后者是交错多项式，按 (b) 的论证被 Vandermonde 积整除，商为 Schur 多项式 $s_\lambda$（第 3.3 节）。设 $\pi\colon{\mathbb{Z}}[x_1,\dots,x_N]\to{\mathbb{Z}}[P]$ 为 $x_i\mapsto e^{\varepsilon_i}$。由定理 15.26，$\pi(\det(x_i^{N-j}))\operatorname{ch}L(\lambda)=\pi(\det(x_i^{\lambda_j+N-j}))=\pi(\det(x_i^{N-j}))\,\pi(s_\lambda)$。$P$ 是秩 $N-1$ 的自由交换群，${\mathbb{Z}}[P]$ 是 Laurent 多项式环，为整环；分母非零（$\rho$ 严格支配，诸 $e^{w\rho}$ 互不相同）。消去得 $\operatorname{ch}L(\lambda)=s_\lambda(x_1,\dots,x_N)$。各 $\lambda_i$ 同加 $c$ 时 $s_\lambda$ 乘以 $(x_1\cdots x_N)^c$，在 ${\mathbb{Z}}[P]$ 中不变，与 $\lambda$ 的选取无关。
 
-  **(d)** 对 $\alpha=\varepsilon_i-\varepsilon_j$（$i<j$），$\langle\lambda+\rho,\alpha^\vee\rangle=(\lambda_i+N-i)-(\lambda_j+N-j)=\lambda_i-\lambda_j+j-i$，$\langle\rho,\alpha^\vee\rangle=j-i$。代入推论 15.24：
+  **(d)** 对 $\alpha=\varepsilon_i-\varepsilon_j$（$i<j$），$\langle\lambda+\rho,\alpha^\vee\rangle=(\lambda_i+N-i)-(\lambda_j+N-j)=\lambda_i-\lambda_j+j-i$，$\langle\rho,\alpha^\vee\rangle=j-i$。代入推论 15.27：
   
 $$
 \dim L(\lambda)=\prod_{1\le i<j\le N}\frac{\lambda_i-\lambda_j+j-i}{j-i}.
@@ -3198,7 +3198,7 @@ $$
     \end{aligned}
 $$
 
-  $\varepsilon(T^n-1)=1-1=0$，$S(T^n-1)=T^{-n}-1=-T^{-n}(T^n-1)\in J$。由于 $\Delta,\varepsilon,S$ 都是代数同态（${\mathcal{O}}({\mathbb{G}_m})$ 交换，由定理 16.16(1)，反同态 $S$ 即同态），而 $J\otimes{\mathcal{O}}({\mathbb{G}_m})+{\mathcal{O}}({\mathbb{G}_m})\otimes J$ 是 ${\mathcal{O}}({\mathbb{G}_m})\otimes{\mathcal{O}}({\mathbb{G}_m})$ 的理想，对生成元成立的三条包含对整个 $J$ 成立。记 $\pi\colon{\mathcal{O}}({\mathbb{G}_m})\to{\mathcal{O}}({\mathbb{G}_m})/J$，域上有 $\operatorname{ker}(\pi\otimes\pi)=J\otimes{\mathcal{O}}({\mathbb{G}_m})+{\mathcal{O}}({\mathbb{G}_m})\otimes J$，故 $\Delta,\varepsilon,S$ 下降到商代数上；(16.1) 在上方成立且 $\pi$ 满射，故在商上也成立。函子地看，$\mu_n(R)=\{t\in R^\times\mid t^n=1\}$ 是 ${\mathbb{G}_m}(R)$ 的子群，下降后的结构正是命题 16.3 中这一子群的乘法、单位与逆 $t\mapsto t^{n-1}$。
+  $\varepsilon(T^n-1)=1-1=0$，$S(T^n-1)=T^{-n}-1=-T^{-n}(T^n-1)\in J$。由于 $\Delta,\varepsilon,S$ 都是代数同态（${\mathcal{O}}({\mathbb{G}_m})$ 交换，由定理 16.20(1)，反同态 $S$ 即同态），而 $J\otimes{\mathcal{O}}({\mathbb{G}_m})+{\mathcal{O}}({\mathbb{G}_m})\otimes J$ 是 ${\mathcal{O}}({\mathbb{G}_m})\otimes{\mathcal{O}}({\mathbb{G}_m})$ 的理想，对生成元成立的三条包含对整个 $J$ 成立。记 $\pi\colon{\mathcal{O}}({\mathbb{G}_m})\to{\mathcal{O}}({\mathbb{G}_m})/J$，域上有 $\operatorname{ker}(\pi\otimes\pi)=J\otimes{\mathcal{O}}({\mathbb{G}_m})+{\mathcal{O}}({\mathbb{G}_m})\otimes J$，故 $\Delta,\varepsilon,S$ 下降到商代数上；(16.1) 在上方成立且 $\pi$ 满射，故在商上也成立。函子地看，$\mu_n(R)=\{t\in R^\times\mid t^n=1\}$ 是 ${\mathbb{G}_m}(R)$ 的子群，下降后的结构正是命题 16.3 中这一子群的乘法、单位与逆 $t\mapsto t^{n-1}$。
 
   **(b)** 按定义 16.4，$\operatorname{Lie}(\mu_n)$ 由 $\mu_n(k[\delta])$ 中在 $\delta\mapsto0$ 下变为 $1$ 的元素组成，它们形如 $1+a\delta$（$a\in k$）。由二项式定理与 $\delta^2=0$，$(1+a\delta)^n=1+na\delta$。因 $1,\delta$ 是 $k[\delta]$ 的基，$(1+a\delta)^n=1$ 当且仅当 $na=0$ 在 $k$ 中成立。又 $(1+a\delta)(1+b\delta)=1+(a+b)\delta$，故 $a\mapsto1+a\delta$ 给出 $\{a\in k\mid na=0\}\cong\operatorname{Lie}(\mu_n)$。若 $\operatorname{char} k\nmid n$，$n$ 在 $k$ 中可逆，$\operatorname{Lie}(\mu_n)=0$；若 $\operatorname{char} k=p\mid n$，$n=0$ 于 $k$，$\operatorname{Lie}(\mu_n)=k$。这与 $I/I^2$ 的描述（命题 16.5(1)）一致：$I=(T-1)$，而 $T^n-1=(T-1)(1+T+\dots+T^{n-1})\equiv n(T-1)\pmod{(T-1)^2}$，故 $I/I^2\cong k/nk$。
 
@@ -3206,7 +3206,7 @@ $$
 
   Frobenius 映射 $F_R\colon R^\times\to R^\times$，$t\mapsto t^p$ 是群同态（$R$ 交换），且关于 $R$ 自然，故 $F\colon{\mathbb{G}_m}\to{\mathbb{G}_m}$ 是同态，对应 Hopf 代数同态 $T\mapsto T^p$。其核是子群函子 $R\mapsto\operatorname{ker} F_R=\{t\in R^\times\mid t^p=1\}$；由于 $t^p=1$ 蕴含 $t$ 可逆，它恰为 $\mu_p(R)$。等价地，核的坐标环为 ${\mathcal{O}}({\mathbb{G}_m})\otimes_{{\mathcal{O}}({\mathbb{G}_m})}k=k[T,T^{-1}]/(T^p-1)={\mathcal{O}}(\mu_p)$，其中 ${\mathcal{O}}({\mathbb{G}_m})$ 经 $T\mapsto T^p$ 作用于左因子、经 $\varepsilon$ 作用于 $k$。于是 $F$ 在任意域值点上都是单射，却有非平凡的核 $\mu_p$：${\mathcal{O}}(\mu_p)=k[T]/(T-1)^p$ 含非零幂零元 $T-1$，而 $F_{k[\delta]}(1+\delta)=1$。
 
-**16.2.** **(a)** 由例 16.18，$S(1)=1$，$S(g)=g$，$S(x)=-gx$。由定理 16.16(1)，$S(gx)=S(x)S(g)=-gxg$，而 $xg=-gx$ 给出 $gxg=-g^2x=-x$，故 $S(gx)=x$。于是
+**16.2.** **(a)** 由例 16.22，$S(1)=1$，$S(g)=g$，$S(x)=-gx$。由定理 16.20(1)，$S(gx)=S(x)S(g)=-gxg$，而 $xg=-gx$ 给出 $gxg=-g^2x=-x$，故 $S(gx)=x$。于是
   
 $$
 S\colon 1\mapsto1,\quad g\mapsto g,\quad x\mapsto-gx,\quad gx\mapsto x,
@@ -3224,7 +3224,7 @@ $$
     \tag{$*$}
 $$
 
-  $H_4\otimes H_4$ 以 $16$ 个 $e\otimes e'$（$e,e'\in\{1,g,x,gx\}$）为基，$h\otimes h$ 中 $e\otimes e'$ 的系数是 $h_eh_{e'}$。比较 $x\otimes x$、$gx\otimes gx$、$1\otimes g$ 的系数，$\Delta h=h\otimes h$ 迫使 $c^2=d^2=ab=0$，即 $c=d=0$、$ab=0$；再比较 $1\otimes1$ 与 $g\otimes g$ 得 $a=a^2$、$b=b^2$。连同 $\varepsilon(h)=a+b=1$，只有 $(a,b)=(1,0)$ 或 $(0,1)$。故 $H_4$ 的类群元恰为 $1$ 与 $g$。作为核对：$h$ 是类群元当且仅当求值 $f\mapsto f(h)$ 是对偶 Hopf 代数 $H_4^*$（命题 16.19）到 $k$ 的代数同态；$H_4^*\cong H_4$，而 $H_4\to k$ 的代数同态必把幂零元 $x$ 送到 $0$、把 $g$ 送到 $\pm1$，恰有两个。
+  $H_4\otimes H_4$ 以 $16$ 个 $e\otimes e'$（$e,e'\in\{1,g,x,gx\}$）为基，$h\otimes h$ 中 $e\otimes e'$ 的系数是 $h_eh_{e'}$。比较 $x\otimes x$、$gx\otimes gx$、$1\otimes g$ 的系数，$\Delta h=h\otimes h$ 迫使 $c^2=d^2=ab=0$，即 $c=d=0$、$ab=0$；再比较 $1\otimes1$ 与 $g\otimes g$ 得 $a=a^2$、$b=b^2$。连同 $\varepsilon(h)=a+b=1$，只有 $(a,b)=(1,0)$ 或 $(0,1)$。故 $H_4$ 的类群元恰为 $1$ 与 $g$。作为核对：$h$ 是类群元当且仅当求值 $f\mapsto f(h)$ 是对偶 Hopf 代数 $H_4^*$（命题 16.23）到 $k$ 的代数同态；$H_4^*\cong H_4$，而 $H_4\to k$ 的代数同态必把幂零元 $x$ 送到 $0$、把 $g$ 送到 $\pm1$，恰有两个。
 
   **(c)** 对 $y=a+bg+cx+d\,gx$，
   
@@ -3277,7 +3277,7 @@ $$
 
 **16.4.** **(a)** 二次关系改写为 $T_i\bigl(T_i-(q-1)\bigr)=q=\bigl(T_i-(q-1)\bigr)T_i$。$q$ 可逆，两边乘 $q^{-1}$ 得 $T_i\cdot X=X\cdot T_i=1$，其中 $X=q^{-1}T_i-(1-q^{-1})$。故 $T_i$ 可逆且 $T_i^{-1}=q^{-1}T_i-(1-q^{-1})$。
 
-  **(b)** 一维表示即 $A$-代数同态 $\varphi\colon H_q(S_n)\to\operatorname{End}_A(A)=A$。由定义 16.28 的展示，给出这样的 $\varphi$ 等价于给出 $t_i=\varphi(T_i)\in A$，使其满足全部定义关系。若 $t_i=c$ 对一切 $i$ 成立，辫关系变为 $c^3=c^3$ 与 $c^2=c^2$，自动成立；二次关系 $(c-q)(c+1)=0$ 在 $c=q$ 与 $c=-1$ 时成立。故 $T_i\mapsto q$ 与 $T_i\mapsto-1$ 都是一维表示，在标准基上分别为 $T_w\mapsto q^{\ell(w)}$ 与 $T_w\mapsto(-1)^{\ell(w)}$；$q=1$ 时它们是 $S_n$ 的平凡表示与符号表示。前者也可由引理 16.30(1) 看出：$\mathcal T_s$ 把 ${\mathbb{C}}[G/B]$ 中所有旗之和乘以 $q$。
+  **(b)** 一维表示即 $A$-代数同态 $\varphi\colon H_q(S_n)\to\operatorname{End}_A(A)=A$。由定义 16.32 的展示，给出这样的 $\varphi$ 等价于给出 $t_i=\varphi(T_i)\in A$，使其满足全部定义关系。若 $t_i=c$ 对一切 $i$ 成立，辫关系变为 $c^3=c^3$ 与 $c^2=c^2$，自动成立；二次关系 $(c-q)(c+1)=0$ 在 $c=q$ 与 $c=-1$ 时成立。故 $T_i\mapsto q$ 与 $T_i\mapsto-1$ 都是一维表示，在标准基上分别为 $T_w\mapsto q^{\ell(w)}$ 与 $T_w\mapsto(-1)^{\ell(w)}$；$q=1$ 时它们是 $S_n$ 的平凡表示与符号表示。前者也可由引理 16.34(1) 看出：$\mathcal T_s$ 把 ${\mathbb{C}}[G/B]$ 中所有旗之和乘以 $q$。
 
   反之设 $A$ 为域，$q\neq-1$，$\varphi$ 为一维表示。每个 $t_i$ 是 $(t-q)(t+1)$ 的根，故 $t_i\in\{q,-1\}$，特别地 $t_i\neq0$。$n=2$ 时只有 $t_1$，结论成立。$n\ge3$ 时由辫关系 $t_i^2t_{i+1}=t_it_{i+1}^2$，即 $t_it_{i+1}(t_i-t_{i+1})=0$，得 $t_i=t_{i+1}$。所以诸 $t_i$ 全等于 $q$ 或全等于 $-1$；又 $q\neq-1$，这是两个不同的表示。若 $q=-1$，二者重合；若 $A$ 有零因子，$(t-q)(t+1)=0$ 可能有别的根，故域的假设不可去。
 
@@ -3335,7 +3335,7 @@ $$
 
   除以 $D$ 后与前一项相消，故 $FC=CF$。最后 $K^{-1}C=K^{-1}CKK^{-1}=CK^{-1}$。$C$ 与全部生成元交换，属于中心。
 
-  **(b)** 在 $V_n$ 上（命题 16.35），对 $1\le j\le n$ 有 $FEv_j=[n-j+1]F v_{j-1}=[n-j+1][j]v_j$；$j=0$ 时 $Ev_0=0$，而 $[0]=0$，同一公式成立。$Zv_j=(q^{n-2j+1}+q^{2j-n-1})v_j$。展开
+  **(b)** 在 $V_n$ 上（命题 16.41），对 $1\le j\le n$ 有 $FEv_j=[n-j+1]F v_{j-1}=[n-j+1][j]v_j$；$j=0$ 时 $Ev_0=0$，而 $[0]=0$，同一公式成立。$Zv_j=(q^{n-2j+1}+q^{2j-n-1})v_j$。展开
   
 $$
 \begin{aligned}
@@ -3348,7 +3348,7 @@ $$
 
   设 $n,m\ge0$ 且 $c_n=c_m$。令 $a=q^{n+1}$，$b=q^{m+1}$，则 $(a+a^{-1})-(b+b^{-1})=(a-b)(1-a^{-1}b^{-1})=0$。若 $a=b$，则 $q^{n-m}=1$；若 $ab=1$，则 $q^{n+m+2}=1$，而 $n+m+2\ge2$。$q$ 不是单位根，后者不可能，前者给出 $n=m$。故 $n\neq m$ 时 $c_n\neq c_m$。
 
-  **(c)** 沿用例 16.40 的记号，$v_\pm$ 的权为 $q^{\pm1}$，$Ev_-=v_+$，$Fv_+=v_-$，$Ev_+=Fv_-=0$，并简写 $v_\pm v_\pm=v_\pm\otimes v_\pm$。由命题 16.34 的余乘法，
+  **(c)** 沿用例 16.46 的记号，$v_\pm$ 的权为 $q^{\pm1}$，$Ev_-=v_+$，$Fv_+=v_-$，$Ev_+=Fv_-=0$，并简写 $v_\pm v_\pm=v_\pm\otimes v_\pm$。由命题 16.40 的余乘法，
   
 $$
 \begin{aligned}
@@ -3381,7 +3381,7 @@ $$
 
   即 $\check R_0$ 在 $V_2$ 上作用为 $q$，在 $V_0$ 上作用为 $-q^{-1}$。
 
-**16.6.** 脚本分三部分。(a) 对 $(n,p)=(3,3),(4,2)$ 枚举 $p^{n^2}$ 个矩阵，用模 $p$ 的 Gauss 消元挑出可逆者，取出上三角子群 $B$，对每个尚未覆盖的 $g$ 计算轨道 $BgB$，记录其中置换矩阵的个数、对应置换的逆序数与轨道大小。(b) 按定理 16.41 计算 $\beta=(\sigma_1\sigma_2^{-1})^2\in B_3$ 的不变量；$e(\beta)=0$，故 $J(\beta)=\operatorname{tr}(\rho_3(\beta)K^{\otimes3})/(q+q^{-1})$，再代入 $q^{-1}=-t^{1/2}$。(c) 在 $V_1^{\otimes3}$ 上令 $T_i=q(\check R_0)_{i,i+1}$，检验 $H_{q^2}(S_3)$ 的二次关系与辫关系。
+**16.6.** 脚本分三部分。(a) 对 $(n,p)=(3,3),(4,2)$ 枚举 $p^{n^2}$ 个矩阵，用模 $p$ 的 Gauss 消元挑出可逆者，取出上三角子群 $B$，对每个尚未覆盖的 $g$ 计算轨道 $BgB$，记录其中置换矩阵的个数、对应置换的逆序数与轨道大小。(b) 按定理 16.47 计算 $\beta=(\sigma_1\sigma_2^{-1})^2\in B_3$ 的不变量；$e(\beta)=0$，故 $J(\beta)=\operatorname{tr}(\rho_3(\beta)K^{\otimes3})/(q+q^{-1})$，再代入 $q^{-1}=-t^{1/2}$。(c) 在 $V_1^{\otimes3}$ 上令 $T_i=q(\check R_0)_{i,i+1}$，检验 $H_{q^2}(S_3)$ 的二次关系与辫关系。
 
 ```python
 import itertools
@@ -3472,7 +3472,7 @@ print("Hecke H_{q^2}(S_3): quadratic", quad, " braid", braid)
 
   (b) 8 字结的不变量为 $V(t)=t^{-2}-t^{-1}+1-t+t^2$，在 $t\mapsto t^{-1}$ 下不变。镜像对应 $t\mapsto t^{-1}$，这与 8 字结和其镜像同痕相容；而正文中三叶结的 $t+t^3-t^4$ 不具有这一对称性。注意多项式的对称性只是同痕于镜像的必要条件。
 
-  (c) 二次关系与辫关系都成立。这与理论一致：$(T_i-q^2)(T_i+1)=q^2(\check R_0-q)(\check R_0+q^{-1})$ 在 $V_1\otimes V_1$ 上为零（习题 5(c) 给出 $\check R_0$ 的两个特征值 $q$ 与 $-q^{-1}$），辫关系则是定理 16.38 的证明中由 Yang–Baxter 方程推出的 $\check R_{12}\check R_{23}\check R_{12}=\check R_{23}\check R_{12}\check R_{23}$；$\check R_0$ 与 $c_{V,V}$ 只差纯量 $q^{1/2}$，两边再同乘 $q^3$ 都不影响这一齐次等式。
+  (c) 二次关系与辫关系都成立。这与理论一致：$(T_i-q^2)(T_i+1)=q^2(\check R_0-q)(\check R_0+q^{-1})$ 在 $V_1\otimes V_1$ 上为零（习题 5(c) 给出 $\check R_0$ 的两个特征值 $q$ 与 $-q^{-1}$），辫关系则是定理 16.44 的证明中由 Yang–Baxter 方程推出的 $\check R_{12}\check R_{23}\check R_{12}=\check R_{23}\check R_{12}\check R_{23}$；$\check R_0$ 与 $c_{V,V}$ 只差纯量 $q^{1/2}$，两边再同乘 $q^3$ 都不影响这一齐次等式。
 
 ## 第 17 章
 
@@ -3716,7 +3716,7 @@ $$
 
   **(c)** 模 $3$：$\tilde E\colon y^2 = x^3 + x$，$x = 0, 1, 2$ 时右边为 $0, 2, 1$，${\mathbb{F}}_3$ 中的平方为 $0, 1$，仿射点为 $(0, 0)$、$(2, \pm 1)$，故 $\#\tilde E({\mathbb{F}}_3) = 4$。模 $5$：$\tilde E\colon y^2 = x^3 - x$，$x = 0, \dots, 4$ 时右边为 $0, 0, 1, 4, 0$，${\mathbb{F}}_5$ 中的平方为 $0, 1, 4$，仿射点为 $(0, 0)$、$(1, 0)$、$(4, 0)$、$(2, \pm 1)$、$(3, \pm 2)$，故 $\#\tilde E({\mathbb{F}}_5) = 8$。$3$ 与 $5$ 是好约化素数且 $\ge 3$，由第 18.1.4 小节，约化映射在 $E({\mathbb{Q}})_{\mathrm{tors}}$ 上单射，于是 $\#E({\mathbb{Q}})_{\mathrm{tors}}$ 整除 $\gcd(4, 8) = 4$。(b) 中已找到 $4$ 个挠点，二者一致；模 $3$ 时四个挠点的像 $O$、$(0, 0)$、$(2, \pm 1)$ 恰是 $\tilde E({\mathbb{F}}_3)$ 的全部点。
 
-**18.2.** **(a)** 由推论 18.24(3)，$\dim M_8 = \lfloor 8/12\rfloor + 1 = 1$。$E_4^2$ 与 $E_8$ 都属于 $M_8$，常数项都是 $1$，故 $E_4^2 = E_8$。由定理 18.21，$E_8 = 1 + C\sum_{n \ge 1}\sigma_7(n)q^n$，$C = -16/B_8 = 480$（$B_8 = -\frac1{30}$）；也可以不用 $B_8$：比较 $q$ 的系数，左边为 $2 \cdot 240 = 480$，右边为 $C\sigma_7(1) = C$。另一方面
+**18.2.** **(a)** 由推论 18.26(3)，$\dim M_8 = \lfloor 8/12\rfloor + 1 = 1$。$E_4^2$ 与 $E_8$ 都属于 $M_8$，常数项都是 $1$，故 $E_4^2 = E_8$。由定理 18.23，$E_8 = 1 + C\sum_{n \ge 1}\sigma_7(n)q^n$，$C = -16/B_8 = 480$（$B_8 = -\frac1{30}$）；也可以不用 $B_8$：比较 $q$ 的系数，左边为 $2 \cdot 240 = 480$，右边为 $C\sigma_7(1) = C$。另一方面
   
 $$
 E_4^2 = 1 + 480\sum_{n \ge 1}\sigma_3(n)q^n + 240^2\sum_{n \ge 2}\Bigl(\sum_{m=1}^{n-1}\sigma_3(m)\sigma_3(n - m)\Bigr)q^n .
@@ -3724,7 +3724,7 @@ $$
 
   比较 $q^n$（$n \ge 1$）的系数并除以 $480$，由 $240^2/480 = 120$ 得所求恒等式（$n = 1$ 时内层和为空，恒等式为 $1 = 1$）。
 
-  **(b)** $E_{12}$ 与 $E_6^2$ 属于 $M_{12}$，常数项都是 $1$，故 $E_{12} - E_6^2 \in S_{12}$。由推论 18.24(2)，$S_{12} = \Delta M_0 = {\mathbb{C}}\Delta$，写 $E_{12} - E_6^2 = c\Delta$。比较 $q$ 的系数：$E_6^2$ 的 $q$ 系数为 $2 \cdot (-504) = -1008$，$\Delta$ 的为 $\tau(1) = 1$，故
+  **(b)** $E_{12}$ 与 $E_6^2$ 属于 $M_{12}$，常数项都是 $1$，故 $E_{12} - E_6^2 \in S_{12}$。由推论 18.26(2)，$S_{12} = \Delta M_0 = {\mathbb{C}}\Delta$，写 $E_{12} - E_6^2 = c\Delta$。比较 $q$ 的系数：$E_6^2$ 的 $q$ 系数为 $2 \cdot (-504) = -1008$，$\Delta$ 的为 $\tau(1) = 1$，故
   
 $$
 c = \frac{65520}{691} + 1008 = \frac{65520 + 1008 \cdot 691}{691}.
@@ -3736,7 +3736,7 @@ $$
 65520\,\sigma_{11}(n) - 691\,e(n) = (65520 + 1008 \cdot 691)\,\tau(n).
 $$
 
-  由定理 18.22，$\tau(n) \in {\mathbb{Z}}$。模 $691$ 得 $65520\bigl(\sigma_{11}(n) - \tau(n)\bigr) \equiv 0 \pmod{691}$。$691$ 是素数（不被不超过 $\sqrt{691} < 27$ 的素数整除），而 $65520 = 2^4 \cdot 3^2 \cdot 5 \cdot 7 \cdot 13$ 与 $691$ 互素，故 $\tau(n) \equiv \sigma_{11}(n) \pmod{691}$。例如 $\sigma_{11}(2) - \tau(2) = 2049 + 24 = 3 \cdot 691$。
+  由定理 18.24，$\tau(n) \in {\mathbb{Z}}$。模 $691$ 得 $65520\bigl(\sigma_{11}(n) - \tau(n)\bigr) \equiv 0 \pmod{691}$。$691$ 是素数（不被不超过 $\sqrt{691} < 27$ 的素数整除），而 $65520 = 2^4 \cdot 3^2 \cdot 5 \cdot 7 \cdot 13$ 与 $691$ 互素，故 $\tau(n) \equiv \sigma_{11}(n) \pmod{691}$。例如 $\sigma_{11}(2) - \tau(2) = 2049 + 24 = 3 \cdot 691$。
 
 **18.3.** **(a)** $\gamma = \bigl(\begin{smallmatrix} a & b\\ c & d\end{smallmatrix}\bigr) \in \mathrm{SL}_2({\mathbb{Z}})$ 的第二行满足 $\gcd(c, d) = 1$，故 $(c, d) \bmod p \ne (0, 0)$，$[c : d] \in {\mathbb{P}}^1({\mathbb{F}}_p)$ 有定义。对 $\gamma'$（第二行 $(c', d')$），直接相乘得
   
@@ -3756,7 +3756,7 @@ $$
 
   它（或其负元）属于 $\Gamma_0(p)$ 当且仅当 $p \mid h$，宽度为 $p$。宽度与 $\alpha$ 的选取无关：另一选择形如 $\alpha' = g\alpha(\pm T^m)$，$g \in \Gamma_0(p)$，此时 $\alpha'^{-1}\Gamma_0(p)\alpha' = T^{-m}(\alpha^{-1}\Gamma_0(p)\alpha)T^m$，而 $T^m$ 与 $T^h$ 交换。宽度之和 $1 + p$ 等于指数。一般地，$\Gamma_\infty$ 中稳定陪集 $\Gamma_0(p)\alpha$ 的子群是 $\Gamma_\infty \cap \alpha^{-1}\Gamma_0(p)\alpha$，它由 $\pm I$ 与 $T^h$ 生成（$h$ 为宽度），所以轨道长度等于宽度，各轨道长度之和就是陪集个数；本题两个轨道的长度 $1$ 与 $p$ 正是上面算出的宽度。
 
-**18.4.** **(a)** $\Delta$ 在 $\mathfrak{H}$ 上无零点（推论 18.24(2)），$E_4^3$ 与 $\Delta$ 都是权 $12$，故 $j = E_4^3/\Delta$ 是 $\mathfrak{H}$ 上 $\mathrm{SL}_2({\mathbb{Z}})$-不变的全纯函数，在轨道上有定义。固定 $\lambda \in {\mathbb{C}}$，令 $f_\lambda = E_4^3 - \lambda\Delta \in M_{12}$。其常数项为 $1$，故 $f_\lambda \ne 0$ 且 $v_\infty(f_\lambda) = 0$。由定理 18.23，
+**18.4.** **(a)** $\Delta$ 在 $\mathfrak{H}$ 上无零点（推论 18.26(2)），$E_4^3$ 与 $\Delta$ 都是权 $12$，故 $j = E_4^3/\Delta$ 是 $\mathfrak{H}$ 上 $\mathrm{SL}_2({\mathbb{Z}})$-不变的全纯函数，在轨道上有定义。固定 $\lambda \in {\mathbb{C}}$，令 $f_\lambda = E_4^3 - \lambda\Delta \in M_{12}$。其常数项为 $1$，故 $f_\lambda \ne 0$ 且 $v_\infty(f_\lambda) = 0$。由定理 18.25，
   
 $$
 \tfrac12 v_i(f_\lambda) + \tfrac13 v_\rho(f_\lambda) + \sideset{}{^*}\sum_{p} v_p(f_\lambda) = 1 .
@@ -3884,7 +3884,7 @@ p=17: N=16, orders {1: 1, 2: 3, 4: 12}, cyclic False, Z/4 x Z/4, E[2] orders [2,
 p=29: N=40, orders {1: 1, 2: 3, 4: 4, 5: 4, 10: 12, 20: 16}, cyclic False, Z/2 x Z/20, E[2] orders [2, 2, 2]
 ```
 
-  **结果解读。**(a) 对全部 $24$ 个奇素数 $p < 100$，$a_p$ 与乘积的第 $p$ 个系数相同，这是定理 18.36 对导子 $32$ 的数值体现。乘积等于 $q\,h(q^4)$，$h$ 为幂级数，非零系数只出现在指数 $\equiv 1 \pmod 4$ 处（脚本最后一项检验），所以模形式一侧 $c(p) = 0$（$p \equiv 3 \pmod 4$）是自动的。
+  **结果解读。**(a) 对全部 $24$ 个奇素数 $p < 100$，$a_p$ 与乘积的第 $p$ 个系数相同，这是定理 18.38 对导子 $32$ 的数值体现。乘积等于 $q\,h(q^4)$，$h$ 为幂级数，非零系数只出现在指数 $\equiv 1 \pmod 4$ 处（脚本最后一项检验），所以模形式一侧 $c(p) = 0$（$p \equiv 3 \pmod 4$）是自动的。
 
   (b) 理论解释：记 $\chi$ 为模 $p$ 的 Legendre 符号，$\chi(0) = 0$，则 $y^2 = c$ 在 ${\mathbb{F}}_p$ 中有 $1 + \chi(c)$ 个解，故
   
@@ -3936,7 +3936,7 @@ $$
 
   正规形 $\overline{f}^G = 2y + 1 \ne 0$，由命题 19.14，$f \notin (f_1, f_2)$。(a) 中的两个余式满足 $x + y + 1 = (x - y) + (2y + 1)$，$2x + 1 = 2(x - y) + (2y + 1)$，正规形都是 $2y + 1$。这是必然的：两个余式都与 $f$ 模 $I$ 同余，而正规形由同余类唯一确定。
 
-**19.2.** **(a)** 在 ${\mathbb{F}}_2[x]$ 中 $f' = 5x^4 + 4x^3 = x^4$。$f(0) = 1$，故 $x \nmid f$，$\gcd(f, f') = \gcd(f, x^4) = 1$。由命题 19.42，$f$ 无平方因子。
+**19.2.** **(a)** 在 ${\mathbb{F}}_2[x]$ 中 $f' = 5x^4 + 4x^3 = x^4$。$f(0) = 1$，故 $x \nmid f$，$\gcd(f, f') = \gcd(f, x^4) = 1$。由命题 19.44，$f$ 无平方因子。
 
   **(b)** $q = 2$。模 $x^2 + x$ 有 $x^m \equiv x$（$m \ge 1$），故 $f \equiv 1$，$D_1 = \gcd(f, x^2 + x) = 1$（即 $f(0) = f(1) = 1$，$f$ 没有一次因子），$f_1 = f$。模 $x^4 + x$ 有 $x^4 \equiv x$、$x^5 \equiv x^2$，故 $f \equiv x^2 + x + 1$；又 $x^4 + x = x(x + 1)(x^2 + x + 1)$，于是
   
@@ -3944,7 +3944,7 @@ $$
 D_2 = \gcd(x^4 + x,\ x^2 + x + 1) = x^2 + x + 1.
 $$
 
-  作除法得 $f_2 = f/D_2 = x^3 + x + 1$。$\deg f_2 = 3 < 2(2 + 1)$，由命题 19.43，$f_2$ 不可约。所以 $f = (x^2 + x + 1)(x^3 + x + 1)$ 是不可约分解。
+  作除法得 $f_2 = f/D_2 = x^3 + x + 1$。$\deg f_2 = 3 < 2(2 + 1)$，由命题 19.45，$f_2$ 不可约。所以 $f = (x^2 + x + 1)(x^3 + x + 1)$ 是不可约分解。
 
   **(c)** 第 $i$ 行（$i = 0, \dots, 4$）是 $x^{2i} \bmod f$ 关于 $1, x, \dots, x^4$ 的系数。由 $x^5 \equiv x^4 + 1$ 得 $x^6 \equiv x^5 + x \equiv x^4 + x + 1$，$x^8 = x^2x^6 \equiv x^6 + x^3 + x^2 \equiv x^4 + x^3 + x^2 + x + 1$，故
   
@@ -3952,13 +3952,13 @@ $$
 Q = \begin{pmatrix} 1&0&0&0&0 \\ 0&0&1&0&0 \\ 0&0&0&0&1 \\ 1&1&0&0&1 \\ 1&1&1&1&1 \end{pmatrix}.
 $$
 
-  $v(Q - I) = 0$ 的五个分量方程依次为 $v_3 + v_4 = 0$，$v_1 + v_3 + v_4 = 0$，$v_1 + v_2 + v_4 = 0$，$v_3 + v_4 = 0$，$v_2 + v_3 = 0$，解为 $v_1 = 0$，$v_2 = v_3 = v_4$，$v_0$ 任意。于是 $\operatorname{rank}(Q - I) = 3$，由定理 19.44(1)，$\dim B = 2$，$f$ 恰有两个不可约因子。取 $v = (0, 0, 1, 1, 1)$，即 $h = x^4 + x^3 + x^2$；直接验证 $h^2 = x^8 + x^6 + x^4 \equiv h$。由于
+  $v(Q - I) = 0$ 的五个分量方程依次为 $v_3 + v_4 = 0$，$v_1 + v_3 + v_4 = 0$，$v_1 + v_2 + v_4 = 0$，$v_3 + v_4 = 0$，$v_2 + v_3 = 0$，解为 $v_1 = 0$，$v_2 = v_3 = v_4$，$v_0$ 任意。于是 $\operatorname{rank}(Q - I) = 3$，由定理 19.46(1)，$\dim B = 2$，$f$ 恰有两个不可约因子。取 $v = (0, 0, 1, 1, 1)$，即 $h = x^4 + x^3 + x^2$；直接验证 $h^2 = x^8 + x^6 + x^4 \equiv h$。由于
   
 $$
 h = x^2(x^2 + x + 1), \qquad h + 1 = (x + 1)(x^3 + x + 1),
 $$
 
-  且 $x$、$x + 1$ 不整除 $f$，得 $\gcd(f, h) = x^2 + x + 1$，$\gcd(f, h + 1) = x^3 + x + 1$，由定理 19.44(2)，$f = (x^2 + x + 1)(x^3 + x + 1)$，与 (b) 一致。在中国剩余定理的分解 $A \cong {\mathbb{F}}_2[x]/(x^2 + x + 1) \times {\mathbb{F}}_2[x]/(x^3 + x + 1)$ 下，$h$ 对应于 $(0, 1) \in {\mathbb{F}}_2^2$。
+  且 $x$、$x + 1$ 不整除 $f$，得 $\gcd(f, h) = x^2 + x + 1$，$\gcd(f, h + 1) = x^3 + x + 1$，由定理 19.46(2)，$f = (x^2 + x + 1)(x^3 + x + 1)$，与 (b) 一致。在中国剩余定理的分解 $A \cong {\mathbb{F}}_2[x]/(x^2 + x + 1) \times {\mathbb{F}}_2[x]/(x^3 + x + 1)$ 下，$h$ 对应于 $(0, 1) \in {\mathbb{F}}_2^2$。
 
 **19.3.** **(a)** 记 $g_1 = x^2 + y^2 - 5$，$g_2 = xy - 2$。grevlex 下 $x^2 > xy > y^2$，$\operatorname{LM}(g_1) = x^2$，$\operatorname{LM}(g_2) = xy$。$S(g_1, g_2) = yg_1 - xg_2 = y^3 + 2x - 5y$，首项 $y^3$ 不被 $x^2$、$xy$ 整除，令 $g_3 = y^3 + 2x - 5y \in I$。对 $G = \{g_1, g_2, g_3\}$ 检查新的对：
   
@@ -4004,7 +4004,7 @@ $$
 
   $\bar F(-1) = -1 \ne 0$，故 $x + 1 \nmid \bar F$。由定理 19.37，${\mathbb{Z}}[\alpha]$ 是 $2$-极大与 $3$-极大的。又由 (19.1)，$[{\mathcal{O}}_K : {\mathbb{Z}}[\alpha]]^2$ 整除 $108$，其素因子只能是 $2, 3$，所以指数为 $1$，${\mathcal{O}}_K = {\mathbb{Z}}[\alpha]$，$d_K = \operatorname{disc}(f) = -108$。
 
-  **(b)** 友矩阵 $C = C_f$ 的三列为 $e_2, e_3, 2e_1$；$C^2$ 是乘以 $\alpha^2$ 的矩阵。由命题 19.40，$\beta = a + b\alpha + c\alpha^2$ 的乘法矩阵为
+  **(b)** 友矩阵 $C = C_f$ 的三列为 $e_2, e_3, 2e_1$；$C^2$ 是乘以 $\alpha^2$ 的矩阵。由命题 19.42，$\beta = a + b\alpha + c\alpha^2$ 的乘法矩阵为
   
 $$
 M_\beta = aI + bC + cC^2 = \begin{pmatrix} a & 2c & 2b \\ b & a & 2c \\ c & b & a \end{pmatrix},
@@ -4048,7 +4048,7 @@ $$
 
   则 $h_j(p_i) = \delta_{ij}$。若 $\sum_jc_j\operatorname{ev}_{p_j} = 0$，作用在 $[h_i]$ 上得 $c_i = 0$。所以 $\operatorname{ev}_{p_1}, \dots, \operatorname{ev}_{p_N}$ 在 $(S/I)^*$ 中线性无关，$N \le \dim_k(S/I)^* = D$。这对 $V(I)$ 的任意有限子集成立，故 $V(I)$ 有限且 $|V(I)| \le D$。论证不用 $k$ 代数闭。由于 $d_i = \deg\operatorname{LM}(f_i) \le \deg f_i$，这在本题情形下证明了第 19.2 节所说的 Bézout 型上界 $\prod_i\deg f_i$（单项式序为分次序时 $d_i = \deg f_i$）。在 $k$ 代数闭的假设下，上界可以达到：$\operatorname{char} k \nmid d_i$ 时取 $f_i = x_i^{d_i} - 1$，$V(I)$ 由各坐标取遍 $d_i$ 次单位根的 $D$ 个点组成；也可以严格：$d_i$ 不全为 $1$ 时取 $f_i = x_i^{d_i}$，$V(I) = \{0\}$ 只有一个点，此时 $I$ 不是根理想。
 
-**19.6.** 算法按正文的四步组织。(i) 对首一无平方因子的 $f$，取最小的奇素数 $p \nmid \operatorname{disc}(f)$（(a) 中指定 $p = 3$），此时 $\bar f$ 无平方因子。(ii) 用命题 19.43 与定理 19.46 分解 $\bar f = \bar g_1\cdots\bar g_r$。(iii) 系数界：记 $B = \max_i|a_i|$，$f$ 的首一真因子 $G$ 满足 $\bar G = \prod_{i \in S}\bar g_i$，其次数 $m$ 是某个非空真子集 $S$ 的次数和，系数不超过 $\binom mj(1 + B)^j$；取 $C$ 为这些数在全部可能的 $m$ 与 $j$ 上的最大值，$k$ 为使 $p^k > 2C$ 的最小整数。多因子提升：对 $(\bar g_1, \bar g_2\cdots\bar g_r)$ 应用定理 19.47（$\bar f$ 无平方因子保证互素），得 $f \equiv G_1H_1 \pmod{p^k}$，再对 $H_1$ 与 $(\bar g_2, \bar g_3\cdots\bar g_r)$ 重复。(iv) 重组：对当前指标集 $T$，按 $s = 1, 2, \dots$（$2s \le |T|$）取 $s$ 元子集，把乘积的系数取到 $(-p^k/2, p^k/2]$ 中，在 ${\mathbb{Z}}[x]$ 中试除。只需 $2s \le |T|$：真因子与其余因子中总有一个对应的子集不超过 $|T|/2$。子集 $S$ 在较早的（较大的）$f$ 上试除失败，在当前 $f$ 上也失败，故循环结束时剩下的 $f$ 不可约。
+**19.6.** 算法按正文的四步组织。(i) 对首一无平方因子的 $f$，取最小的奇素数 $p \nmid \operatorname{disc}(f)$（(a) 中指定 $p = 3$），此时 $\bar f$ 无平方因子。(ii) 用命题 19.45 与定理 19.48 分解 $\bar f = \bar g_1\cdots\bar g_r$。(iii) 系数界：记 $B = \max_i|a_i|$，$f$ 的首一真因子 $G$ 满足 $\bar G = \prod_{i \in S}\bar g_i$，其次数 $m$ 是某个非空真子集 $S$ 的次数和，系数不超过 $\binom mj(1 + B)^j$；取 $C$ 为这些数在全部可能的 $m$ 与 $j$ 上的最大值，$k$ 为使 $p^k > 2C$ 的最小整数。多因子提升：对 $(\bar g_1, \bar g_2\cdots\bar g_r)$ 应用定理 19.49（$\bar f$ 无平方因子保证互素），得 $f \equiv G_1H_1 \pmod{p^k}$，再对 $H_1$ 与 $(\bar g_2, \bar g_3\cdots\bar g_r)$ 重复。(iv) 重组：对当前指标集 $T$，按 $s = 1, 2, \dots$（$2s \le |T|$）取 $s$ 元子集，把乘积的系数取到 $(-p^k/2, p^k/2]$ 中，在 ${\mathbb{Z}}[x]$ 中试除。只需 $2s \le |T|$：真因子与其余因子中总有一个对应的子集不超过 $|T|/2$。子集 $S$ 在较早的（较大的）$f$ 上试除失败，在当前 $f$ 上也失败，故循环结束时剩下的 $f$ 不可约。
 
 ```python
 import random
@@ -4145,7 +4145,7 @@ check(f, 23)
 
   **运行结果与解读。**脚本用 `random.Random(19)` 固定随机种子，每次运行输出相同；末尾与 `sympy.factor_list` 的五次对照都输出 `same as sympy: True`。
 
-  (a) $x^4 + 1$：模 $9$ 的提升为 $x^2 + 4x - 1$ 与 $x^2 - 4x - 1$；系数界 $C = 4$，$p^k = 9$，与例 19.48 相同；两个单元子集试除都失败（`tried=2`），输出 $x^4 + 1$ 本身，即它在 ${\mathbb{Z}}[x]$ 中不可约。$x^4 + 4$：模 $9$ 的提升为 $x^2 \pm 2x + 2$，与例中相同；这里 $B = 4$，$C = \binom22 5^2 = 25$，脚本提升到 $p^k = 81$，所得提升仍是 $x^2 \pm 2x + 2$（它们是 ${\mathbb{Z}}[x]$ 中的真因子，由提升的唯一性，模 $3^k$ 的提升就是它们模 $3^k$ 的约化，$k \ge 2$ 时取对称代表即为它们本身），第一次试除即成功（`tried=1`）。
+  (a) $x^4 + 1$：模 $9$ 的提升为 $x^2 + 4x - 1$ 与 $x^2 - 4x - 1$；系数界 $C = 4$，$p^k = 9$，与例 19.50 相同；两个单元子集试除都失败（`tried=2`），输出 $x^4 + 1$ 本身，即它在 ${\mathbb{Z}}[x]$ 中不可约。$x^4 + 4$：模 $9$ 的提升为 $x^2 \pm 2x + 2$，与例中相同；这里 $B = 4$，$C = \binom22 5^2 = 25$，脚本提升到 $p^k = 81$，所得提升仍是 $x^2 \pm 2x + 2$（它们是 ${\mathbb{Z}}[x]$ 中的真因子，由提升的唯一性，模 $3^k$ 的提升就是它们模 $3^k$ 的约化，$k \ge 2$ 时取对称代表即为它们本身），第一次试除即成功（`tried=1`）。
 
   (b) 八次多项式 $x^8 + 3x^6 + 2x^5 - x^4 + 6x^3 - 2x^2 + 3$ 的判别式为 $-222192612096$，被 $3$ 整除（$x^2 + 3$ 的判别式是 $-12$），脚本取 $p = 5$。模 $5$ 有 $r = 4$ 个因子：$x^2 + 3$ 与 $x^3 + x + 1$ 模 $5$ 仍不可约，而 $x^3 - x + 1 \equiv (x + 2)(x^2 + 3x + 3)$。$C = 7^7 = 823543$，$p^k = 5^9 = 1953125$；后两个模 $5$ 因子的提升为 $x + 942522$ 与 $x^2 - 942522x + 64233$，系数很大，都不是 ${\mathbb{Z}}[x]$ 中的因子，它们的乘积才给出 $x^3 - x + 1$。共试除 $7$ 次，得到 $(x^2 + 3)(x^3 + x + 1)(x^3 - x + 1)$。对 $x^4 - 10x^2 + 1$，判别式 $147456 = 2^{14}3^2$，$p = 5$，$r = 2$，$C = 121$，$p^k = 625$，提升为 $x^2 + 213$ 与 $x^2 - 223$（乘积 $x^4 - 10x^2 - 47499$，模 $625$ 同余于 $f$），两次试除失败，故 $f$ 不可约。
 

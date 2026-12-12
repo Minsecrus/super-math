@@ -296,6 +296,80 @@
   对一维高斯核 $f(x) = e^{-\pi t x^2}$（$t > 0$）施用定理~\ref{thm:ch9-poisson-sum}，即得 Jacobi $\theta$ 模变换 $\sum_{k\in\Z} e^{-\pi t k^2} = t^{-1/2}\sum_{m\in\Z} e^{-\pi m^2/t}$，这正是第~8 章证明 Riemann $\zeta(s)$ 函数方程的关键工具；此外，$\R$ 上的 Poisson 核 $P_y(x) = \frac{1}{\pi}\frac{y}{x^2+y^2}$ 满足 $\widehat{P_y}(\xi) = e^{-2\pi y|\xi|}$（习题~9.2），其周期化 $\sum_{k\in\Z} P_y(x+k)$ 恰好得到第~7 章单位圆盘上的调和 Poisson 核。
 \end{remark}
 
+\subsection{局部紧阿贝尔群上的抽象调和分析、Bochner 定理与经典积分变换}
+
+回顾前两节的环面 Fourier 级数（$\T^n \leftrightarrow \Z^n$）、欧氏 Fourier 变换（$\R^n \leftrightarrow \R^n$）以及数值计算中的离散 Fourier 变换（$\Z/N\Z \leftrightarrow \Z/N\Z$），它们实为同一套结构定理——\textbf{局部紧阿贝尔群}（LCA 群）上的抽象调和分析——在不同群上的具体实例化。
+
+\begin{theorem}[Haar 测度的存在唯一性]\label{thm:ch9-haar}
+  \idxtarget{idx:haar_measure}设 $G$ 为局部紧 Hausdorff 拓扑群（群乘法与求逆均连续）。则 $G$ 上存在非零左平移不变的正则正 Borel 测度 $\mu_G$（称为\textbf{左 Haar 测度}，满足 $\mu_G(g E) = \mu_G(E)$ 对一切 $g \in G$ 与 Borel 集 $E$ 成立），且在相差正常数倍的意义下\textbf{唯一}。记右平移诱导的模函数 $\Delta_G : G \to (\R_{>0}, \times)$（$\mu_G(E g) = \Delta_G(g)\mu_G(E)$）；当 $\Delta_G \equiv 1$ 时称 $G$ 为\textbf{幺模群}（特别地，一切紧群、离散群与阿贝尔群均幺模；若 $G$ 紧则常归一化为 $\mu_G(G) = 1$）。
+\end{theorem}
+
+当 $G$ 为局部紧 Hausdorff 阿贝尔群（记作 LCA 群，乘法常写作加法）时，其\textbf{Pontryagin 对偶群}（Pontryagin dual）定义为全部连续群特征标（到单位圆周群 $S^1 = \{z \in \C \mid |z| = 1\}$ 的连续同态）构成之阿贝尔群
+\[
+  \widehat{G} \coloneqq \Hom_{\mathrm{cont}}(G, S^1),
+\]
+赋予紧致开拓扑（在 $G$ 的紧子集上一致收敛）。此时 $\widehat{G}$ 仍是 LCA 群，且 $G$ 紧当且仅当 $\widehat{G}$ 离散；对 $f \in L^1(G, \mu_G)$，抽象 Fourier 变换定义为
+\[
+  \widehat{f}(\chi) \coloneqq \int_G f(x)\,\overline{\chi(x)}\,\dd\mu_G(x), \qquad \chi \in \widehat{G}.
+\]
+
+\begin{theorem}[Pontryagin 对偶、抽象 Plancherel 与 Poisson 求和]\label{thm:ch9-pontryagin}
+  \idxtarget{idx:pontryagin_duality}设 $G$ 为局部紧阿贝尔群，配备 Haar 测度 $\mu_G$。
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{（Pontryagin 对偶定理）} 典范求值同态 $\Phi : G \to \widehat{\widehat{G}}$（$\Phi(x)(\chi) \coloneqq \chi(x)$）是拓扑群同构：$\widehat{\widehat{G}} \cong G$。
+    \item \textbf{（抽象 Plancherel 与逆转定理）} 在 $\widehat{G}$ 上存在唯一与之配对的\textbf{对偶 Haar 测度} $\mu_{\widehat{G}}$，使得对一切 $f \in L^1(G) \cap L^2(G)$ 有 $\|\widehat{f}\|_{L^2(\widehat{G})} = \|f\|_{L^2(G)}$，且 $\mathcal{F}$ 唯一延拓为酉同构 $L^2(G, \mu_G) \xrightarrow{\sim} L^2(\widehat{G}, \mu_{\widehat{G}})$；对满足 $f \in L^1(G),\, \widehat{f} \in L^1(\widehat{G})$ 的连续函数成立逆转公式 $f(x) = \int_{\widehat{G}} \widehat{f}(\chi)\chi(x)\,\dd\mu_{\widehat{G}}(\chi)$。
+    \item \textbf{（一般 Poisson 求和）} 若 $H \le G$ 为闭子群，定义其\textbf{零化子} $H^\perp \coloneqq \{\chi \in \widehat{G} \mid \chi|_H \equiv 1\} \cong \widehat{G/H}$。在适当归一化 Haar 测度及正则衰减条件下，有 $\int_H f(h)\,\dd\mu_H(h) = \int_{H^\perp} \widehat{f}(\chi)\,\dd\mu_{H^\perp}(\chi)$（取 $G = \R^n,\; H = \Z^n$ 即得定理~\ref{thm:ch9-poisson-sum}）。
+  \end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{四类基本 LCA 群的 Pontryagin 对偶与 Fourier 分析统一对照}
+  \begin{adjustbox}{max width=\linewidth}
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    \textbf{原群 $G$} & \textbf{对偶群 $\widehat{G}$} & \textbf{配对特征标 $\chi(x)$} & \textbf{Plancherel / 逆转实例化} \\
+    \midrule
+    $\R^n$ & $\R^n$ & $e^{2\pi i x\cdot\xi}$ & 欧氏 Fourier 变换（定理~\ref{thm:ch9-plancherel}） \\
+    $\T^n = (\R/\Z)^n$ & $\Z^n$ & $e^{2\pi i k\cdot x}$ & 环面 Fourier 级数（定理~\ref{thm:ch9-parseval}） \\
+    $\Z^n$ & $\T^n$ & $e^{2\pi i k\cdot\theta}$ & 离散时间 Fourier 变换（DTFT） \\
+    $\Z/N\Z$ & $\Z/N\Z$ & $e^{2\pi i jk/N}$ & 离散 Fourier 变换（DFT / FFT） \\
+    \bottomrule
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+哪些连续函数恰好是某正有限 Borel 测度的 Fourier 变换？Bochner 定理用纯粹的矩阵正定性给出了完整刻画（第~19 章概率特征函数判准的源头）：
+
+\begin{theorem}[Bochner 正定函数表示定理]\label{thm:ch9-bochner}
+  \idxtarget{idx:bochner_theorem}设 $G$ 为 LCA 群。连续函数 $f : G \to \C$ 称为\textbf{正定函数}（positive-definite function），若对任意有限点集 $x_1, \dots, x_m \in G$ 与复数 $c_1, \dots, c_m \in \C$ 均有
+  \[
+    \sum_{j, k = 1}^{m} c_j \bar{c}_k\, f(x_j - x_k) \ge 0.
+  \]
+  则 $f$ 是连续正定函数，当且仅当存在对偶群 $\widehat{G}$ 上唯一的有限正正则 Borel 测度 $\mu \in \mathcal{M}_+(\widehat{G})$ 使得
+  \[
+    f(x) = \int_{\widehat{G}} \chi(x)\,\dd\mu(\chi) \qquad (\forall x \in G)
+  \]
+  （特别地，$\mu(\widehat{G}) = f(0)$，当 $f(0) = 1$ 时 $\mu$ 为概率测度；在 $G = \R^n$ 上即 $f(x) = \int_{\R^n} e^{2\pi i x\cdot\xi}\,\dd\mu(\xi)$）。
+\end{theorem}
+
+\begin{proof}[证明核心路径]
+  \textbf{充分性}直接检验：$\sum_{j,k} c_j \bar{c}_k f(x_j - x_k) = \int_{\widehat{G}} \bigl|\sum_j c_j \chi(x_j)\bigr|^2\,\dd\mu(\chi) \ge 0$，且由控制收敛知 $f$ 连续。
+  \textbf{必要性}将群卷积代数接入第~13 章交换 Banach 代数与 GNS 框架：对任意 $\varphi \in L^1(G)$，由正定性（用 Riemann 和逼近）得 $\Lambda_f(\varphi^* * \varphi) \coloneqq \iint f(x - y)\varphi(x)\overline{\varphi(y)}\,\dd x\,\dd y \ge 0$，其中 $\varphi^*(x) = \overline{\varphi(-x)}$。因此 $\Lambda_f(\varphi) \coloneqq \int_G f(x)\varphi(-x)\,\dd x$ 定义了交换 Banach $*$-代数 $L^1(G)$（其极大理想空间恰为 $\widehat{G}$）上的连续正线性泛函，满足 $|\Lambda_f(\varphi)| \le f(0)\|\widehat{\varphi}\|_\infty$（借 $C^*(G) \cong C_0(\widehat{G})$ 的 Gelfand 表示或 Krein--Milman 极点分解）。由第~5 章 Riesz--Markov--Kakutani 表示定理~\ref{thm:ch5-rmk}，存在唯一有限正 Borel 测度 $\mu$ 于 $\widehat{G}$ 上使 $\int_G f(x)\varphi(-x)\,\dd x = \int_{\widehat{G}} \widehat{\varphi}(\chi)\,\dd\mu(\chi)$；利用 Fubini 换序与 $f$ 的连续性即证 $f(x) = \int_{\widehat{G}} \chi(x)\,\dd\mu(\chi)$。
+\end{proof}
+
+\begin{remark}[Laplace/Mellin 变换与径向 Fourier 变换下的 Bessel 函数与球谐函数]\label{rem:ch9-laplace-mellin-bessel}
+  \begin{enumerate}[leftmargin=1.8em, label=(\arabic*)]
+    \item \textbf{Laplace 与 Mellin 变换}：对半轴函数 $f$，\textbf{Laplace 变换} $(\mathcal{L}f)(s) \coloneqq \int_0^\infty f(t) e^{-st}\,\dd t$ 实质上是给 $e^{-\sigma t} f(t)\mathbf{1}_{t\ge 0}$ 做 $\R$ 上 Fourier 变换并作复解析延拓（已用于第~8 章 Newman 陶伯定理，亦用于第~16 章半群预解式）；而\textbf{Mellin 变换} $(\mathcal{M}f)(s) \coloneqq \int_0^\infty f(t)\,t^s\,\frac{\dd t}{t}$ 通过同构 $t = e^u$ 恰为乘法 LCA 群 $(\R_{>0}, \times)$（Haar 测度 $\frac{\dd t}{t}$）上的 Fourier--Laplace 变换（例如第~8 章的 $\Gamma(s) = \mathcal{M}(e^{-t})(s)$ 与完备函数 $\xi(s) = \mathcal{M}(\psi)(s/2)$）。
+    \item \textbf{旋转对称、Bessel 函数与球谐函数}：$\R^n$ 上的 Fourier 变换与正交群 $O(n)$ 交换，故将径向函数 $f(x) = f_0(|x|)$（$n \ge 2$）仍映为径向函数，球面角积分给出精确的\textbf{Hankel--Bessel 变换公式}：
+    \[
+      \widehat{f}(\xi) = 2\pi\,|\xi|^{1 - \frac{n}{2}} \int_{0}^{\infty} f_0(r)\,J_{\frac{n}{2} - 1}\bigl(2\pi r|\xi|\bigr)\,r^{\frac{n}{2}}\,\dd r,
+    \]
+    其中 $J_\nu(z) = \sum_{m=0}^\infty \frac{(-1)^m}{m!\,\Gamma(m+\nu+1)}(z/2)^{2m+\nu}$ 为 $\nu$ 阶第一类 Bessel 函数（$n = 2$ 时为 $J_0$，$n = 3$ 时退化为初等函数 $J_{1/2}(z) = \sqrt{\frac{2}{\pi z}}\sin z$）。更一般地，将 $L^2(S^{n-1})$ 按球面 Laplace--Beltrami 算子 $-\Delta_{S^{n-1}}$ 的特征子空间正交分解为各次\textbf{球谐函数}（$k$ 次齐次调和多项式 $P_k(x)$ 在 $S^{n-1}$ 上的限制，特征值 $k(k+n-2)$），则有 \textbf{Bochner--Hecke 恒等式}：$\mathcal{F}\bigl(P_k(x) e^{-\pi|x|^2}\bigr)(\xi) = (-i)^k P_k(\xi) e^{-\pi|\xi|^2}$，且 $f_0(|x|)P_k(x)$ 的变换只需将上述 Hankel 阶数移位为 $\frac{n}{2} + k - 1$。这一径向--球谐分解是求解高维波动、热与 Schr\"odinger 方程显式核及原子角动量谱的核心工具。
+  \end{enumerate}
+\end{remark}
+
 % ============================================================================
 \section{缓增分布、基本解、Paley--Wiener 与不确定性原理}\label{sec:ch9-distributions}
 % ============================================================================

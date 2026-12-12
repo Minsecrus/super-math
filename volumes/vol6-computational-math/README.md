@@ -1,7 +1,7 @@
 # 第六卷《超级计算数学：逼近、数值、优化与高维随机》
 
 > **Super Computational Mathematics: Approximation, Numerics, Optimization, and High-Dimensional Probability**  
-> 规格：**五编 20 章**（完备精装版 · 主书 **113 页** + 独立《习题全解》**25 页**全 120 题 · **324 条**英中可点击索引） · 镜像语言：**Python (`NumPy` / `SciPy`)**（全卷 40 段零额外依赖自包含数值仿真镜像；正文客观对照 `JAX`/`Optax`/`FEniCS`/`CVXPY` 工业接口） · 状态：**已完成（双册 6 项硬门禁全零通过；全部 40 段代码真机实跑通过且实测输出逐字对齐）**
+> 规格：**五编 20 章**（完备精装版 · 主书 **143 页** + 独立《习题全解》**25 页**全 120 题 · **404 条**英中可点击索引） · 镜像语言：**Python (`NumPy` / `SciPy`)**（全卷 40 段零额外依赖自包含数值仿真镜像；正文客观对照 `JAX`/`Optax`/`FEniCS`/`CVXPY` 工业接口） · 状态：**已完成（双册 6 项硬门禁全零通过；全部 40 段代码真机实跑通过且实测输出逐字对齐）**
 
 [主书 PDF](./超级计算数学.pdf)　·　[全解 PDF](./超级计算数学_习题全解.pdf)　·　[分卷前言](./markdown/00-preface.md)　·　[阅读目录](./markdown/SUMMARY.md)　·　[习题全解](./markdown/solutions.md)
 
@@ -45,7 +45,7 @@
 ### 书末附录与索引
 - **[附录 A 核心术语中英对照与“定义—误差/收敛—Python”速查词典](./markdown/app-a-glossary.md)**
 - **[附录 B 原著蓝本定位与跨卷接口溯源表](./markdown/app-b-reading-guide.md)**
-- **[名词索引（英中对照，324 条）](./markdown/app-d-index.md)**
+- **[名词索引（英中对照，404 条）](./markdown/app-d-index.md)**
 
 ## 复现构建与真机校验
 从仓库根目录运行以下命令即可完整重编本卷双册 PDF、同步全套 Markdown 并真机实跑全部 40 段 Python 数值仿真代码：

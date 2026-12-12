@@ -240,6 +240,115 @@
 对 $n=1$（圆周 $S^1$），$\mathcal{H}^0(S^1)=\R\cdot 1$，$\mathcal{H}^1(S^1)=\R\cdot\dd x$；对 $n=2$（环面 $T^2$），$(b_0,b_1,b_2)=(1,2,1)$，恰由 $\{1\}$、$\{\dd x^1,\dd x^2\}$、$\{\dd x^1\wedge\dd x^2\}$ 显式实现。
 \end{example}
 
+\subsection{黎曼流形的谱几何：Weyl 渐近律、Cheeger--Buser 不等式与等谱流形}
+
+定理~\ref{thm:ch17-hodge-decomp} 不仅刻画了 $\Delta$ 的零特征空间（调和形式），由椭圆先验估计 \eqref{eq:ch17-elliptic-est} 与 Rellich--Kondrachov 紧嵌入可知，预解算子 $(\Delta + \id)^{-1}\colon L^2\Omega^k(M)\to L^2\Omega^k(M)$ 是紧自伴算子。调用卷二·第~12 章紧自伴算子谱定理，立得闭定向 Riemann 流形 $(M^n,g)$ 上标量 Laplace--Beltrami 算子 $\Delta = \dd^*\dd = -\divv\grad$ 的特征值构成离散非负递增列（计重数）
+\[
+  0 = \lambda_0 < \lambda_1 \le \lambda_2 \le \cdots \le \lambda_j \to +\infty
+\]
+（当 $M$ 连通时 $\lambda_0=0$ 单重，对应常数函数），相应光滑特征函数 $\{\varphi_j\}_{j\ge 0}$ 构成 $L^2(M)$ 的标准正交基；首个正特征值（谱隙）由 Rayleigh 商变分刻画：
+\begin{equation}\label{eq:ch17-rayleigh}
+  \lambda_1(M) = \inf\left\{\frac{\int_M |\nabla u|^2\,\dd\Vol}{\int_M u^2\,\dd\Vol}
+  \;\middle|\; u\in C^\infty(M)\setminus\{0\},\; \int_M u\,\dd\Vol = 0\right\}.
+\end{equation}
+\term{谱几何}（spectral geometry）的核心问题是：Laplacian 的特征值谱 $\Spec(\Delta_M)$ 能在多大程度上反推出流形的几何与拓扑？首先，高频特征值的增长率精确锁定流形的维数与体积。
+
+\begin{theorem}[Weyl 特征值渐近律]\label{thm:ch17-weyl-law}\idxtarget{idx:ch17-weyl-law}
+设 $(M^n,g)$ 为闭连通 $n$ 维 Riemann 流形，记标量 Laplace--Beltrami 算子 $\Delta$ 的\term{特征值计数函数}为 $N(\Lambda) \coloneqq \#\{j\ge 0 \mid \lambda_j \le \Lambda\}$，并记 $\R^n$ 单位球体积为 $\omega_n \coloneqq \frac{\pi^{n/2}}{\Gamma(n/2+1)}$。则当 $\Lambda\to+\infty$ 时成立
+\begin{equation}\label{eq:ch17-weyl-law}
+  N(\Lambda) \sim \frac{\omega_n}{(2\pi)^n}\Vol(M)\,\Lambda^{n/2}.
+\end{equation}
+（对秩 $r$ 向量丛上的广义 Laplacian，右端相应乘以纤维秩 $r$。）
+\end{theorem}
+
+\begin{proof}[热核与 Tauber 定理证明要点]
+考虑热半群算子 $e^{-t\Delta}$（$t>0$），其光滑积分核（热核）$k_t(x,y) = \sum_{j=0}^\infty e^{-t\lambda_j}\varphi_j(x)\varphi_j(y)$ 满足\term{热迹恒等式}：
+\[
+  Z(t) \coloneqq \tr\bigl(e^{-t\Delta}\bigr)
+  = \sum_{j=0}^\infty e^{-t\lambda_j}
+  = \int_0^\infty e^{-t\lambda}\,\dd N(\lambda)
+  = \int_M k_t(x,x)\,\dd\Vol_g(x).
+\]
+利用 Riemann 法坐标中度规与 Euclid 度规二阶吻合的性质，通过 Minakshisundaram--Pleijel 参数核展开（详见第~19.3 节式~\eqref{eq:ch19-heat-asymp}），当 $t\to 0^+$ 时对角热核有一致渐近展开
+\[
+  k_t(x,x) \sim (4\pi t)^{-n/2}\Bigl(1 + \frac{1}{6}\Scal(x)\,t + a_2(x)\,t^2 + \cdots\Bigr),
+\]
+在 $M$ 上积分即得热迹短时渐近式 $Z(t) \sim (4\pi t)^{-n/2}\Vol(M)$（并附带二阶项 $\frac{1}{6}(4\pi t)^{-n/2}t\int_M \Scal\,\dd\Vol_g$，故谱不仅决定 $\dim M$ 与 $\Vol(M)$，亦决定总标量曲率）。调用实分析中的 \term{Karamata Tauber 定理}：若 $[0,\infty)$ 上非降右连续函数 $N(\lambda)$ 的 Laplace--Stieltjes 变换满足 $\int_0^\infty e^{-t\lambda}\,\dd N(\lambda) \sim C\,t^{-\alpha}$（$t\to 0^+$，$\alpha>0$），则 $N(\Lambda) \sim \frac{C}{\Gamma(\alpha+1)}\Lambda^\alpha$（$\Lambda\to+\infty$）。取 $\alpha = n/2$ 与 $C = (4\pi)^{-n/2}\Vol(M)$，注意 $(4\pi)^{-n/2} = \pi^{n/2}/(2\pi)^n$，立得
+\[
+  N(\Lambda) \sim \frac{\pi^{n/2}}{(2\pi)^n\Gamma(n/2+1)}\Vol(M)\,\Lambda^{n/2}
+  = \frac{\omega_n}{(2\pi)^n}\Vol(M)\,\Lambda^{n/2}. \qedhere
+\]
+\end{proof}
+
+对照例~\ref{ex:ch17-torus-fourier} 的标准平坦环面 $T^n=\R^n/\Z^n$（$\Vol(T^n)=1$），特征值 $4\pi^2|m|^2\le\Lambda$ 恰等价于整格点落入半径 $\frac{\sqrt{\Lambda}}{2\pi}$ 的球内，格点数渐近为 $\omega_n(\frac{\sqrt{\Lambda}}{2\pi})^n = \frac{\omega_n}{(2\pi)^n}\Lambda^{n/2}$，与式~\eqref{eq:ch17-weyl-law} 精确吻合。
+
+低频端，第一非零特征值 $\lambda_1(M)$ 与流形最窄“瓶颈”截面的等周几何定量等价。对闭连通 Riemann 流形 $(M^n,g)$，定义 \term{Cheeger 等周常数}（Cheeger isoperimetric constant）为
+\begin{equation}\label{eq:ch17-cheeger-const}
+  h(M) \coloneqq \inf_{S}\frac{\Area_{n-1}(S)}{\min\bigl(\Vol(A),\,\Vol(B)\bigr)},
+\end{equation}
+下确界遍历一切将 $M$ 分割为两个非空开区域 $A,B$（且 $\partial A = \partial B = S$）的光滑闭超曲面 $S\subset M$。
+
+\begin{theorem}[Cheeger--Buser 不等式]\label{thm:ch17-cheeger-buser}\idxtarget{idx:ch17-cheeger-buser}
+设 $(M^n,g)$ 为闭连通 $n$ 维 Riemann 流形。
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{Cheeger 下界}：第一非零特征值满足普适下界（不依赖任何曲率假设）
+  \begin{equation}\label{eq:ch17-cheeger}
+    \lambda_1(M) \ge \frac{1}{4}\,h(M)^2.
+  \end{equation}
+  \item \textbf{Buser 上界}：若 Ricci 曲率满足下界 $\Ric_g \ge -(n-1)\kappa^2 g$（$\kappa\ge 0$），则存在仅依赖维数 $n$ 的常数（如 $2(n-1)\kappa\,h(M)+10\,h(M)^2$），使
+  \begin{equation}\label{eq:ch17-buser}
+    \lambda_1(M) \le 2(n-1)\kappa\,h(M) + 10\,h(M)^2.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Cheeger 下界 (1) 的完整证明]
+设 $u\in C^\infty(M)$ 是对应 $\lambda_1(M)$ 的非零特征函数，满足 $\Delta u = \lambda_1 u$ 且 $\int_M u\,\dd\Vol = 0$，故 $u$ 必在 $M$ 上变号。必要时以 $-u$ 取代 $u$，可设 $\Omega_+ \coloneqq \{u>0\}$ 满足 $\Vol(\Omega_+)\le \frac{1}{2}\Vol(M)$。令截断函数 $f \coloneqq \max(u,0)$，其支集为 $\overline{\Omega_+}$ 且 $f|_{\partial\Omega_+}=0$。将 $\Delta u = \lambda_1 u$ 乘以 $f$ 在 $\Omega_+$ 上分部积分（对正则逼近或借助 Green 公式在光滑等值域 $\{u>\varepsilon\}$ 上取极限 $\varepsilon\to 0^+$），得
+\[
+  \int_M |\nabla f|^2\,\dd\Vol = \lambda_1 \int_M f^2\,\dd\Vol.
+\]
+对 $f^2$ 运用链式法则 $|\nabla(f^2)| = 2f|\nabla f|$ 与 Cauchy--Schwarz 不等式：
+\[
+  \int_M |\nabla(f^2)|\,\dd\Vol
+  \le 2\biggl(\int_M f^2\,\dd\Vol\biggr)^{1/2}\biggl(\int_M |\nabla f|^2\,\dd\Vol\biggr)^{1/2}
+  = 2\sqrt{\lambda_1}\int_M f^2\,\dd\Vol.
+\]
+另一方面，对非负函数 $f^2$ 应用几何测度论中的\term{余面积公式}（coarea formula，在 Sard 几乎所有正则值 $t>0$ 处水平集 $S_t \coloneqq \{f^2=t\}$ 为光滑超曲面）：
+\[
+  \int_M |\nabla(f^2)|\,\dd\Vol
+  = \int_0^\infty \Area_{n-1}\bigl(\{f^2 = t\}\bigr)\,\dd t.
+\]
+对每个正则值 $t>0$，开集 $\{f^2>t\}\subseteq\Omega_+$ 的体积不超过 $\frac{1}{2}\Vol(M)$，故由定义 \eqref{eq:ch17-cheeger-const} 有 $\Area_{n-1}(\{f^2=t\}) \ge h(M)\,\Vol(\{f^2>t\})$。代入上式并结合层饼表示 $\int_0^\infty \Vol(\{f^2>t\})\,\dd t = \int_M f^2\,\dd\Vol$，立即得到
+\[
+  h(M)\int_M f^2\,\dd\Vol
+  \le \int_M |\nabla(f^2)|\,\dd\Vol
+  \le 2\sqrt{\lambda_1}\int_M f^2\,\dd\Vol.
+\]
+约去正数 $\int_M f^2\,\dd\Vol$ 并平方即证 $\lambda_1(M) \ge \frac{1}{4}h(M)^2$。（Buser 上界 (2) 需在双侧法测地管状邻域上结合第~5 章 Bishop--Gromov 体积比较构造测试函数代入式~\eqref{eq:ch17-rayleigh}，证明从略。）
+\end{proof}
+
+既然谱决定了维数、体积与总标量曲率并双向控制等周瓶颈，人们自然追问：两个具有完全相同特征值谱（计重数）的闭 Riemann 流形（称为\term{等谱流形}，isospectral manifolds）是否必彼此等距？答案是否定的。Milnor 首先借 $16$ 维偶幺模格 $\Gamma_{E_8\oplus E_8}$ 与 $\Gamma_{D_{16}^+}$（两者 $\theta$-级数相同却不同构）构造了一对等谱而不等距的 $16$ 维平坦环面；Sunada 随后借助有限群表示论给出了普适构造机制：
+
+\begin{theorem}[Sunada 等谱流形构造定理]\label{thm:ch17-sunada}\idxtarget{idx:ch17-sunada-theorem}
+设 $\pi\colon M\to M_0$ 是闭 Riemann 流形间的有限正规 Riemann 覆叠，覆叠变换群为 $G$（以等距作用于 $M$）。设 $H_1, H_2 \le G$ 是两个满足\term{Gassmann 等价}（几乎共轭）条件的子群，即对 $G$ 的每个共轭类 $[g]$ 成立
+\begin{equation}\label{eq:ch17-gassmann}
+  \bigl|[g] \cap H_1\bigr| = \bigl|[g] \cap H_2\bigr|.
+\end{equation}
+则中间商流形 $M_1 \coloneqq M/H_1$ 与 $M_2 \coloneqq M/H_2$ 赋予诱导度规后严格等谱：$\Spec(\Delta_{M_1}) = \Spec(\Delta_{M_2})$（含重数）。若 $H_1, H_2$ 在 $G$ 中不共轭，则对一般底度规 $M_1$ 与 $M_2$ 不等距。
+\end{theorem}
+
+\begin{proof}
+对任意特征值 $\lambda\ge 0$，记 $V_\lambda \coloneqq \ker(\Delta_M - \lambda\,\id)\subset C^\infty(M)$。因 $G$ 以等距作用于 $M$，$G$ 与 $\Delta_M$ 交换，使 $V_\lambda$ 成为有限维复 $G$-表示（记其特征标为 $\chi_\lambda$）。又拉回映射将 $M/H_i$ 上的 $\lambda$-特征函数精确等同于 $M$ 上 $H_i$-不变的 $\lambda$-特征函数，即 $\ker(\Delta_{M_i}-\lambda\,\id) \cong V_\lambda^{H_i}$。由有限群表示论中不变子空间维数的特征标平均公式（卷三·第~3 章），
+\[
+  \dim V_\lambda^{H_i}
+  = \frac{1}{|H_i|}\sum_{h\in H_i} \chi_\lambda(h)
+  = \frac{1}{|H_i|}\sum_{[g]} \bigl|[g]\cap H_i\bigr|\,\chi_\lambda(g).
+\]
+在 \eqref{eq:ch17-gassmann} 中对所有共轭类求和立即得 $|H_1|=|H_2|$，从而右端对 $i=1,2$ 完全相等。因此 $\dim\ker(\Delta_{M_1}-\lambda\,\id) = \dim\ker(\Delta_{M_2}-\lambda\,\id)$ 对一切 $\lambda\ge 0$ 成立，证毕。
+\end{proof}
+
+例如，取 $G = \SL_3(\mathbb{F}_2)$（$168$ 阶单群）及其两个互不共轭但 Gassmann 等价的 $24$ 阶子群（均同构于 $S_4$、指数为 $7$，分别对应 Fano 射影平面的点稳定子与线稳定子），便可系统构造出等谱不等距的闭双曲曲面，进一步结合折纸对称反射甚至可构造出平面上等谱不同形的欧氏多边形区域，从几何上否定了“特征值谱唯一决定黎曼度规”的直觉猜想。
+
 \begin{pitfall}[非紧流形与不可定向流形上 Hodge 理论的失效]
 定理~\ref{thm:ch17-hodge-decomp} 强烈依赖流形的\textbf{紧致无边}与\textbf{可定向}条件：
 \begin{enumerate}[label=(\arabic*)]
@@ -517,6 +626,77 @@ Morse 函数不仅存在，而且在函数空间中是稠密的：
   \]
 \end{enumerate}
 \end{example}
+
+\subsection[Morse--Smale、Witten 形变与相交同调]{Morse--Smale 链复形、Witten 超对称形变与奇异空间相交同调}
+
+定理~\ref{thm:ch17-morse-ineq} 仅依赖临界点个数 $c_k(f)$ 给出同调维数上界；若要从 Morse 函数直接完整重构整系数同调群 $H_*(M;\Z)$，必须计入相邻指标临界点之间的梯度流线，从而搭建起联结动力系统、椭圆分析与代数拓扑的桥梁。
+
+设 $f\colon M\to\R$ 为闭流形上的 Morse 函数，$g$ 为 Riemann 度规，记负梯度流 $\varphi_t$ 为常微分方程 $\dot\gamma(t) = -\grad_g f(\gamma(t))$ 生成的单参数微分同胚群。对每个临界点 $p\in\Crit(f)$，定义其\term{不稳定流形}（descending manifold）与\term{稳定流形}（ascending manifold）为
+\[
+  W^u(p) \coloneqq \bigl\{x\in M \mid \lim_{t\to-\infty}\varphi_t(x)=p\bigr\}, \quad
+  W^s(p) \coloneqq \bigl\{x\in M \mid \lim_{t\to+\infty}\varphi_t(x)=p\bigr\}.
+\]
+由稳定流形定理，$W^u(p)\cong\R^{\lambda(p)}$ 与 $W^s(p)\cong\R^{n-\lambda(p)}$ 为单射浸入子流形。若对任意一对临界点 $p,q\in\Crit(f)$ 均成立横截相交条件 $W^u(p)\pitchfork W^s(q)$，则称 $(f,g)$ 满足 \term{Morse--Smale 条件}（对固定 Morse 函数 $f$，满足此条件的度规在 $C^\infty$ 空间中稠密）。此时对任意 $p\neq q$，连接 $p$ 到 $q$ 的非平凡负梯度流线模去时间平移构成的光滑流形
+\[
+  \widehat{\mathcal{M}}(p,q) \coloneqq \bigl(W^u(p)\cap W^s(q)\bigr)/\R
+\]
+具有维数 $\dim\widehat{\mathcal{M}}(p,q) = \lambda(p) - \lambda(q) - 1$。
+
+\begin{theorem}[Morse--Smale 链复形与同调同构]\label{thm:ch17-morse-smale}
+设 $(f,g)$ 满足 Morse--Smale 条件。为每个临界点 $p$ 的不稳定流形 $W^u(p)$ 选定定向，定义 $k$ 阶 \term{Morse 链群}为自由阿贝尔群 $C_k^{\mathrm{Morse}}(f,g) \coloneqq \bigoplus_{\lambda(p)=k}\Z\cdot p$，并定义边界算子 $\partial_k\colon C_k^{\mathrm{Morse}}(f,g)\to C_{k-1}^{\mathrm{Morse}}(f,g)$ 为
+\begin{equation}\label{eq:ch17-morse-boundary}
+  \partial_k p \coloneqq \sum_{\lambda(q)=k-1} n(p,q)\,q,
+  \qquad n(p,q) \coloneqq \sum_{\gamma\in\widehat{\mathcal{M}}(p,q)} \varepsilon(\gamma) \in \Z,
+\end{equation}
+其中 $\lambda(p)-\lambda(q)=1$ 时 $\widehat{\mathcal{M}}(p,q)$ 为有限点集，$\varepsilon(\gamma)\in\{\pm 1\}$ 比较沿流线 $\gamma$ 的自然定向与 $W^u(p), W^u(q)$ 的选定定向。则：
+\begin{enumerate}[label=(\arabic*)]
+  \item $\partial_{k-1}\circ\partial_k = 0$，即 $(C_\bullet^{\mathrm{Morse}}(f,g),\partial)$ 构成链复形；
+  \item 其同调与流形的奇异同调自然同构：$H_k\bigl(C_\bullet^{\mathrm{Morse}}(f,g),\partial\bigr) \cong H_k(M;\Z)$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[核心几何机制（$\partial^2=0$ 的断裂流线紧化）]
+展开 $(\partial_{k-1}\circ\partial_k)(p) = \sum_{\lambda(r)=k-2}\bigl(\sum_{\lambda(q)=k-1} n(p,q)n(q,r)\bigr)r$。固定 $\lambda(p)=k$ 与 $\lambda(r)=k-2$，此时模空间 $\widehat{\mathcal{M}}(p,r)$ 是光滑定向 $1$ 维流形。由梯度流能量单调性及 Morse--Smale 横截胶合定理，$\widehat{\mathcal{M}}(p,r)$ 容许自然紧化为带边紧致定向 $1$ 维流形 $\overline{\mathcal{M}}(p,r)$，其边界恰好由在中间指标 $k-1$ 临界点 $q$ 处断裂的\term{一次断裂流线}（broken trajectories）组成：
+\[
+  \partial\overline{\mathcal{M}}(p,r)
+  \cong \bigsqcup_{\lambda(q)=k-1} \widehat{\mathcal{M}}(p,q)\times\widehat{\mathcal{M}}(q,r),
+\]
+且诱导边界定向恰赋予每对 $(\gamma_1,\gamma_2)$ 符号 $\varepsilon(\gamma_1)\varepsilon(\gamma_2)$。由于任意紧致定向 $1$ 维流形是有限个闭圆周与闭区间之并，其带符号边界点数之和恒为零，故 $\sum_{\lambda(q)=k-1} n(p,q)n(q,r) = 0$，从而 $\partial^2=0$。对 (2)，沿递增临界值比较不稳定流形所构成的胞腔分解与第~10 章胞腔链复形，即见 $\partial_k$ 与胞腔边界映射一致（此机制也是第~8 章辛 Floer 同调与第~13 章 Heegaard Floer 同调的有限维原型）。
+\end{proof}
+
+Witten 给出了另一条纯分析路线，用 Hodge 理论的单参数形变直接导出 Morse 不等式与 Morse--Smale 边界算子：
+
+\begin{theorem}[Witten 形变、半经典局部化与瞬子隧穿]\label{thm:ch17-witten-deform}\idxtarget{idx:ch17-witten-deformation}
+设 $f\colon M^n\to\R$ 为闭定向 Riemann 流形 $(M,g)$ 上的 Morse 函数。对任意实参数 $t\ge 0$，定义\term{Witten 形变外微分}、其 $L^2$ 形式伴随与\term{Witten Laplacian} 为
+\begin{equation}\label{eq:ch17-witten-ops}
+  \dd_t \coloneqq e^{-tf}\dd e^{tf} = \dd + t\,\dd f\wedge,\quad
+  \dd_t^* = e^{tf}\dd^* e^{-tf} = \dd^* + t\,\iota_{\grad f},
+\end{equation}
+以及 $\Delta_t \coloneqq \dd_t\dd_t^* + \dd_t^*\dd_t$。则：
+\begin{enumerate}[label=(\arabic*)]
+  \item 在局部标准正交标架 $\{e_i\}$ 及对偶余标架 $\{e^i\}$ 下，成立 Bochner--Witten 恒等式
+  \begin{equation}\label{eq:ch17-witten-lap}
+    \Delta_t = \Delta + t^2|\dd f|^2
+      + t\sum_{i,j=1}^n \Hess(f)(e_i,e_j)\bigl[e^i\wedge,\,\iota_{e_j}\bigr],
+  \end{equation}
+  且对一切 $t\ge 0$ 有 $\dim\ker(\Delta_t|_{\Omega^k}) = b_k(M)$。
+  \item 当 $t\to+\infty$ 时，势能项 $t^2|\dd f|^2$ 将低能特征形式局部化至临界点集 $\Crit(f)$ 附近：存在常数 $c_0,C_0>0$ 与 $t_0>0$，使对 $t>t_0$，特征值落入 $[0, e^{-c_0 t}]$ 的小特征空间 $\Omega^k_{\mathrm{small}}(t)$ 维数精确等于 $c_k(f)$（其余特征值均 $\ge C_0 t$），从而 $(\Omega^\bullet_{\mathrm{small}}(t),\dd_t)$ 构成有限维上链复形，直接重证全部强、弱 Morse 不等式；进一步，在 Morse--Smale 条件下，$\dd_t$ 在小特征基底上的指数衰减矩阵元由沿负梯度流线的半经典瞬子隧穿（权重 $e^{-t(f(p)-f(q))}$）主导，渐近还原对偶的 Morse--Smale 上链复形。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[(1) 与半经典谐振子谱的计算要点]
+因乘以光滑正函数 $e^{-tf}$ 给出链复形同构 $(\Omega^\bullet(M),\dd)\xrightarrow{\sim}(\Omega^\bullet(M),\dd_t)$，由椭圆 Hodge 理论 $\ker(\Delta_t|_{\Omega^k})\cong H^k(\Omega^\bullet,\dd_t)\cong H^k_{\dR}(M)$，故 $\dim\ker\Delta_t|_{\Omega^k}=b_k(M)$ 与 $t$ 无关。直接展开 $\Delta_t = (\dd+t\,\dd f\wedge)(\dd^*+t\,\iota_{\grad f}) + (\dd^*+t\,\iota_{\grad f})(\dd+t\,\dd f\wedge)$，利用反交换关系 $(\dd f\wedge)\iota_{\grad f}+\iota_{\grad f}(\dd f\wedge)=|\dd f|^2$ 与 Cartan 公式计算一阶交叉项即得 \eqref{eq:ch17-witten-lap}。
+
+当 $t\to+\infty$ 时，远离 $\Crit(f)$ 处 $|\dd f|^2\ge\delta>0$ 使算子能量以 $O(t^2)$ 增长。在指标为 $\lambda$ 的临界点 $p$ 附近取 Morse 坐标（并设度规在 $p$ 附近欧氏化）使 $f(y)=f(p)+\sum_{i=1}^n \varepsilon_i (y^i)^2$（前 $\lambda$ 个 $\varepsilon_i=-1$，后 $n-\lambda$ 个 $\varepsilon_i=+1$），此时 $\Hess(f)=\mathrm{diag}(2\varepsilon_1,\dots,2\varepsilon_n)$，注意到在 $e^I$ 上 $[e^i\wedge,\iota_{e_i}] = e^i\wedge\iota_{e_i}-\iota_{e_i}e^i\wedge$ 取值 $+1$（若 $i\in I$）或 $-1$（若 $i\notin I$），故 \eqref{eq:ch17-witten-lap} 在局部退化为 $n$ 维超对称谐振子算子
+\[
+  H_t = \sum_{i=1}^n \Bigl(-\partial_i^2 + 4t^2(y^i)^2 + 2t\,\varepsilon_i\bigl[e^i\wedge,\iota_{e_i}\bigr]\Bigr).
+\]
+一维谐振子 $-\partial_i^2 + 4t^2(y^i)^2$ 的特征值为 $2t(2m_i+1)$（$m_i\in\Z_{\ge 0}$），叠加自旋项 $\pm 2t$ 后总特征值为 $2t\sum_{i=1}^n(2m_i + 1 \pm 1)\ge 0$。零特征值当且仅当所有 $m_i=0$ 且每个 $i$ 均取负号（即 $i\in I \iff \varepsilon_i=-1$）时唯一取到——恰对应唯一的 $\lambda$-形式高斯基态 $\psi_p = e^{-t|y|^2}\dd y^1\wedge\cdots\wedge\dd y^\lambda$。因此每个指标为 $k$ 的临界点精确贡献一个近似零特征形式，而所有激发态能量均 $\ge 4t$，由此得到 $\dim\Omega^k_{\mathrm{small}}(t)=c_k(f)$ 与有限维复形 $(\Omega^\bullet_{\mathrm{small}}(t),\dd_t)$。
+\end{proof}
+
+\begin{remark}[奇异分层空间上的相交同调与反常层桥梁]\label{rem:ch17-ih-perverse}
+定理~\ref{thm:ch17-hodge-decomp} 与 Poincar\'e 对偶均以流形光滑无奇点为前提；在带奇点的代数簇或分层伪流形 $X$（如奇异射影超曲面、圆锥空间）上，普通奇异同调与上同调一般不再满足 Poincar\'e 对偶与硬 Lefschetz 定理。Goresky 与 MacPherson 通过引入\term{反常度}（perversity）函数 $\bar p\colon\Z_{\ge 2}\to\Z_{\ge 0}$（满足 $\bar p(2)=0$ 与 $\bar p(c)\le \bar p(c+1)\le \bar p(c)+1$），将链复形限制为与各余维 $c$ 奇异层 $S_{n-c}$ 满足维数截断 $\dim(\sigma\cap S_{n-c}) \le k - c + \bar p(c)$ 的容许链，构造了\term{相交同调}（intersection homology）$IH^{\bar p}_k(X;\Q)$。它不仅为互补反常度 $\bar p+\bar q=\bar t$（$\bar t(c)=c-2$）精确恢复了广义 Poincar\'e 对偶 $IH^{\bar p}_k(X;\Q)\cong IH^{\bar q}_{n-k}(X;\Q)$，而且在可构层导出范畴 $D^b_c(X)$（参见卷一·第~10 章与卷三·第~13 章）中，中反常度相交上同调对应于对象 $\mathrm{IC}_X$——它们恰是 $D^b_c(X)$ 中由中反常 $t$-结构切出的阿贝尔子范畴\term{反常层范畴}（perverse sheaves）$\mathrm{Perv}(X)$ 的单对象。Beilinson--Bernstein--Deligne--Gabber 分解定理进一步将光滑 K\"ahler 流形的 Hodge 理论与硬 Lefschetz 定理整体推广到了奇异射影簇的 $\mathrm{IC}_X$ 上。
+\end{remark}
 
 \begin{masterbox}[从 Hodge 与 Morse 到 Morse--Smale 复形、Floer 同调与 Witten 形变]
 \idxtarget{idx:ch17-morse-complex}

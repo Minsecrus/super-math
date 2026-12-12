@@ -55,11 +55,76 @@ $$
 
 由此立得常系数系统的完整稳定性判准：零解指数稳定当且仅当谱横坐标 $\max_{\lambda \in \sigma(A)} \operatorname{Re}\lambda < 0$；零解稳定当且仅当一切 $\lambda \in \sigma(A)$ 满足 $\operatorname{Re}\lambda \le 0$ 且所有 $\operatorname{Re}\lambda = 0$ 的特征值其代数重数等于几何重数（无高阶 Jordan 块）。
 
+在常微分方程与偏微分方程的先验估计中，用于将微分或积分型线性增长不等式化为显式指数上界的核心工具是 **Grönwall 不等式**（Grönwall's inequality）。
+
+> [!IMPORTANT] 引理 14.2（Grönwall 不等式（微分形式与积分形式））
+> 设 $[t_0, T] \subset \mathbb{R}$ 为紧区间。
+>
+> 1. **微分形式**：若 $u \in C^1([t_0, T], \mathbb{R})$ 且 $a, b \in C([t_0, T], \mathbb{R})$ 满足微分不等式 $u'(t) \le a(t)u(t) + b(t)$（$\forall t \in [t_0, T]$），则对一切 $t \in [t_0, T]$ 均有
+>
+> $$
+> \begin{aligned}
+> u(t) &\le u(t_0)\exp\!\left(\int_{t_0}^{t} a(s)\,\mathrm{d} s\right) \\
+>       &\quad + \int_{t_0}^{t} b(s)\exp\!\left(\int_{s}^{t} a(\tau)\,\mathrm{d}\tau\right)\mathrm{d} s.
+> \end{aligned}
+> $$
+> 2. **积分形式**：若 $u, \alpha \in C([t_0, T], \mathbb{R})$ 与 $\beta \in C([t_0, T], [0, \infty))$ 满足积分不等式
+>
+> $$
+> u(t) \le \alpha(t) + \int_{t_0}^{t} \beta(s)u(s)\,\mathrm{d} s \qquad (\forall t \in [t_0, T]),
+> $$
+>
+>     则对一切 $t \in [t_0, T]$ 均有
+>
+> $$
+> \begin{aligned}
+> u(t) &\le \alpha(t) \\
+>       &\quad + \int_{t_0}^{t} \alpha(s)\beta(s)\exp\!\left(\int_{s}^{t} \beta(\tau)\,\mathrm{d}\tau\right)\mathrm{d} s.
+> \end{aligned}
+> $$
+>
+>     特别地，当 $\alpha$ 在 $[t_0, T]$ 上单调不减时，上式化简为
+>
+> $$
+> u(t) \le \alpha(t)\exp\!\left(\int_{t_0}^{t} \beta(s)\,\mathrm{d} s\right).
+> $$
+
+**证明.** **(1)** 引入积分因子 $E(t) \coloneqq \exp\!\bigl(-\int_{t_0}^t a(s)\,\mathrm{d} s\bigr) > 0$。直接求导并利用假设得
+  
+$$
+\frac{\mathrm{d}}{\mathrm{d} t}\bigl(E(t)u(t)\bigr) = E(t)\bigl(u'(t) - a(t)u(t)\bigr) \le E(t)b(t).
+$$
+
+  将上式在 $[t_0, t]$ 上积分得 $E(t)u(t) - u(t_0) \le \int_{t_0}^t E(s)b(s)\,\mathrm{d} s$，两边同乘 $E(t)^{-1} = \exp\!\bigl(\int_{t_0}^t a(\tau)\,\mathrm{d}\tau\bigr)$ 即证 (1)。
+
+  **(2)** 置 $v(t) \coloneqq \int_{t_0}^t \beta(s)u(s)\,\mathrm{d} s \in C^1([t_0, T], \mathbb{R})$，则 $v(t_0) = 0$ 且原积分不等式写作 $u(t) \le \alpha(t) + v(t)$。因为 $\beta(t) \ge 0$，两边同乘 $\beta(t)$ 得微分不等式
+  
+$$
+v'(t) = \beta(t)u(t) \le \beta(t)v(t) + \beta(t)\alpha(t).
+$$
+
+  对 $v$ 应用已证的微分形式 (1)（此处 $a = \beta,\; b = \beta\alpha,\; v(t_0) = 0$），即得
+  
+$$
+v(t) \le \int_{t_0}^{t} \alpha(s)\beta(s)\exp\!\left(\int_{s}^{t} \beta(\tau)\,\mathrm{d}\tau\right)\mathrm{d} s,
+$$
+
+  代回 $u(t) \le \alpha(t) + v(t)$ 便证得一般积分形式。若 $\alpha$ 单调不减，因 $\beta(s) \ge 0$ 与指数因子为正，在积分中用 $\alpha(s) \le \alpha(t)$ 放缩并利用原函数 $-\frac{\mathrm{d}}{\mathrm{d} s}\exp\!\bigl(\int_s^t \beta(\tau)\,\mathrm{d}\tau\bigr) = \beta(s)\exp\!\bigl(\int_s^t \beta(\tau)\,\mathrm{d}\tau\bigr)$ 直接积出：
+  
+$$
+\begin{aligned}
+u(t) &\le \alpha(t)\left(1 + \int_{t_0}^t \beta(s)\exp\!\left(\int_s^t \beta(\tau)\,\mathrm{d}\tau\right)\mathrm{d} s\right) \\
+    &= \alpha(t)\exp\!\left(\int_{t_0}^t \beta(s)\,\mathrm{d} s\right). \qedhere
+\end{aligned}
+$$ $\blacksquare$
+
+由引理 14.2(2) 立得非线性方程 $x' = f(t, x)$（关于 $x$ 满足 $L$-Lipschitz 条件）解对初值的连续依赖性与唯一性：任意两解 $x, y$ 满足 $|x(t) - y(t)| \le |x(t_0) - y(t_0)| + L\int_{t_0}^t |x(s) - y(s)|\,\mathrm{d} s$，从而 $|x(t) - y(t)| \le |x(t_0) - y(t_0)|e^{L|t - t_0|}$；若进一步满足线性增长 $|f(t, x)| \le C(1 + |x|)$，则 $|x(t)|$ 在任意有限区间上一致有界，保证解可全局延拓。
+
 ### 14.1.2 周期线性系统与 Floquet 定理
 
 考虑 $T$-周期连续系数系统 $x'(t) = A(t)x(t)$，其中 $A(t + T) = A(t)$（$T > 0$）。对初始时刻 $t_0$，称 $M(t_0) \coloneqq \Phi(t_0 + T, t_0) = \Phi(t_0 + T)\Phi(t_0)^{-1}$（取主基本解矩阵 $\Phi(0) = I_n$ 时即 $M(0) = \Phi(T)$）为**单值矩阵**（monodromy matrix）。若改换初始时刻 $t_1$，由状态转移群性质与周期性 $\Phi(t_1+T, t_0+T) = \Phi(t_1, t_0)$ 得 $M(t_1) = \Phi(t_1, t_0) M(t_0) \Phi(t_1, t_0)^{-1}$，故单值矩阵的相似类、特征值（称为 **Floquet 乘子** $\mu_j \in \sigma(M)$）及 Jordan 结构均与 $t_0$ 无关。称满足 $e^{T\rho_j} = \mu_j$ 的复数 $\rho_j$（在模 $\frac{2\pi i}{T}\mathbb{Z}$ 意义下）为 **Floquet 指数**。
 
-> [!IMPORTANT] 定理 14.2（Floquet 定理）
+> [!IMPORTANT] 定理 14.3（Floquet 定理）
 > 设 $A \in C(\mathbb{R}, M_n(\mathbb{C}))$ 满足 $A(t + T) = A(t)$（$T > 0$）。则系统 $x' = A(t)x$ 的任意基本解矩阵 $\Phi(t)$ 均可分解为
 >
 > $$
@@ -86,8 +151,8 @@ $$
 
   对 $\Phi(t) = P(t)e^{tB}$ 求导得 $A(t)P(t)e^{tB} = \Phi'(t) = (P'(t) + P(t)B)e^{tB}$，消去可逆阵 $e^{tB}$ 得 $P' + PB = AP$。于是对 $x(t) = P(t)y(t)$ 求导有 $P'y + Py' = APy = (P' + PB)y$，左乘 $P(t)^{-1}$ 立得 $y'(t) = B y(t)$。 $\blacksquare$
 
-> **注 14.3（实系数系统的双倍周期实分解）**：
-  即使 $A(t)$ 为实矩阵，若单值矩阵 $C$ 含有负实特征值（如单重 $-1$），则 $T$-周期分解中的 $B$ 必为复矩阵。但由于 $A$ 同时以 $2T$ 为周期，对应单值矩阵为 $C^2$（$C$ 的负实特征值平方后转为正实特征值，而共轭纯虚特征值平方后所得负实特征值的各阶 Jordan 块必成对出现），故 $C^2$ 总存在实矩阵对数，从而存在**实**$2T$-周期可逆矩阵 $\widetilde{P}(t)$ 与实矩阵 $\widetilde{B}$ 使 $\Phi(t) = \widetilde{P}(t)e^{t\widetilde{B}}$。此外，由定理 14.2 知周期系统渐近稳定当且仅当一切 Floquet 乘子满足 $|\mu_j| < 1$（即 $\operatorname{Re}\rho_j < 0$）。
+> **注 14.4（实系数系统的双倍周期实分解）**：
+  即使 $A(t)$ 为实矩阵，若单值矩阵 $C$ 含有负实特征值（如单重 $-1$），则 $T$-周期分解中的 $B$ 必为复矩阵。但由于 $A$ 同时以 $2T$ 为周期，对应单值矩阵为 $C^2$（$C$ 的负实特征值平方后转为正实特征值，而共轭纯虚特征值平方后所得负实特征值的各阶 Jordan 块必成对出现），故 $C^2$ 总存在实矩阵对数，从而存在**实**$2T$-周期可逆矩阵 $\widetilde{P}(t)$ 与实矩阵 $\widetilde{B}$ 使 $\Phi(t) = \widetilde{P}(t)e^{t\widetilde{B}}$。此外，由定理 14.3 知周期系统渐近稳定当且仅当一切 Floquet 乘子满足 $|\mu_j| < 1$（即 $\operatorname{Re}\rho_j < 0$）。
 
 > [!WARNING] 冻结时刻特征值全负不保证周期系统稳定
 > 直觉常误以为“若对每个固定时刻 $t$，瞬时矩阵 $A(t)$ 的特征值实部均为严格负数，则 $x' = A(t)x$ 必然衰减”。这一直觉并不成立。考察 $\pi$-周期实矩阵族
@@ -123,7 +188,7 @@ $$
 
 其中 $|\alpha_1| + |\alpha_2| > 0$、$|\beta_1| + |\beta_2| > 0$（含 Dirichlet $u=0$、Neumann $u'=0$ 与 Robin 边值）。在加权 Hilbert 空间 $L^2_w([a, b])$（配内积 $\langle u, v \rangle_w \coloneqq \int_a^b u(x)\overline{v(x)}\,w(x)\,\mathrm{d} x$）上，取经典定义域 $\mathcal{D}(\mathcal{L}) \coloneqq \{u \in C^2([a, b]) \mid u \text{ 满足 } (14.1)\}$。
 
-> [!IMPORTANT] 引理 14.4（Lagrange 恒等式与对称性）
+> [!IMPORTANT] 引理 14.5（Lagrange 恒等式与对称性）
 > 记修正 Wronskian $W_x(u, v) \coloneqq p(x)\bigl(u(x)v'(x) - u'(x)v(x)\bigr)$。对任意 $u, v \in C^2([a, b])$，成立 **Lagrange–Green 恒等式**：
 >
 > $$
@@ -144,7 +209,7 @@ $$
 
 微分算子 $\mathcal{L}$ 本身无界，但它的预解逆算子是**紧自伴积分算子**，从而可直接应用第 12 章 Hilbert 空间紧自伴算子谱定理。
 
-> [!IMPORTANT] 定理 14.5（正则 Sturm–Liouville 谱展开定理）
+> [!IMPORTANT] 定理 14.6（正则 Sturm–Liouville 谱展开定理）
 > 正则 Sturm–Liouville 边值问题 $\mathcal{L}u = \lambda u$ 配分离边值 (14.1) 拥有可数无穷个严格递增的单实特征值
 >
 > $$
@@ -169,7 +234,7 @@ $$
 
   **第二步：调用第 12 章紧自伴谱定理。** 因 $G(x, s)$ 在紧正方形 $[a, b]^2$ 上连续实值且对称 $G(x, s) = G(s, x)$，有 $\iint_{[a,b]^2} |G(x, s)|^2 w(x)w(s)\,\mathrm{d} x\,\mathrm{d} s < \infty$，故 $T$ 是 $L^2_w([a, b])$ 上的**自伴 Hilbert–Schmidt 算子**，从而是**紧自伴算子**。进一步验证 $\ker T = \{0\}$：若 $Tf = 0$，则对一切 $h \in C([a, b])$ 有 $\langle f, Th \rangle_w = \langle Tf, h \rangle_w = 0$，而 $T(C([a,b])) = \mathcal{D}(\mathcal{L}) \supseteq C_c^2((a,b))$ 在 $L^2_w([a,b])$ 中稠密，迫使 $f = 0$。
 
-  由第 12 章紧自伴算子谱定理，$L^2_w([a, b])$ 存在由 $T$ 的特征函数构成的完备规范正交基 $\{e_k\}_{k=1}^\infty$，对应非零实特征值 $\nu_k \to 0$。由 $T e_k = \nu_k e_k$（$\nu_k \neq 0$）立知 $e_k = \nu_k^{-1} T e_k \in \mathcal{D}(\mathcal{L})$ 且 $\mathcal{L} e_k = (\nu_k^{-1} - \mu) e_k \eqqcolon \lambda_k e_k$。结合引理 14.4 知各 $\lambda_k$ 均为单重且 $|\lambda_k| \to \infty$；再由能量下界（变分 Rayleigh 商在 $p>0$ 时下方有界）知 $\lambda_k$ 下方有界，故必可重排为 $\lambda_1 < \lambda_2 < \cdots \to +\infty$。 $\blacksquare$
+  由第 12 章紧自伴算子谱定理，$L^2_w([a, b])$ 存在由 $T$ 的特征函数构成的完备规范正交基 $\{e_k\}_{k=1}^\infty$，对应非零实特征值 $\nu_k \to 0$。由 $T e_k = \nu_k e_k$（$\nu_k \neq 0$）立知 $e_k = \nu_k^{-1} T e_k \in \mathcal{D}(\mathcal{L})$ 且 $\mathcal{L} e_k = (\nu_k^{-1} - \mu) e_k \eqqcolon \lambda_k e_k$。结合引理 14.5 知各 $\lambda_k$ 均为单重且 $|\lambda_k| \to \infty$；再由能量下界（变分 Rayleigh 商在 $p>0$ 时下方有界）知 $\lambda_k$ 下方有界，故必可重排为 $\lambda_1 < \lambda_2 < \cdots \to +\infty$。 $\blacksquare$
 
 ## 14.2 非线性定性理论：不变流形、Lyapunov 方法与分岔
 
@@ -177,7 +242,7 @@ $$
 
 ### 14.2.1 Hartman–Grobman 线性化与不变流形定理
 
-> [!IMPORTANT] 定理 14.6（Hartman–Grobman 拓扑共轭线性化定理）
+> [!IMPORTANT] 定理 14.7（Hartman–Grobman 拓扑共轭线性化定理）
 > 设 $x^*$ 为 $x' = f(x)$（$f \in C^1$）的双曲平衡点，$A = Df(x^*)$。则存在 $x^*$ 的开邻域 $V$、$0 \in \mathbb{R}^n$ 的开邻域 $W$ 与同胚映射 $h : V \to W$（$h(x^*) = 0$），在有定义的时刻范围内将非线性流拓扑共轭于线性化流：
 >
 > $$
@@ -188,13 +253,13 @@ $$
 
 若要追寻光滑几何结构，则需将目光聚焦于切于各谱子空间的**不变流形**。将 $\mathbb{R}^n$ 按 $A = Df(x^*)$ 的广义特征空间分解为 $\mathbb{R}^n = E^s \oplus E^u \oplus E^c$，分别对应 $\operatorname{Re}\lambda < 0$、$\operatorname{Re}\lambda > 0$ 与 $\operatorname{Re}\lambda = 0$。
 
-> [!IMPORTANT] 定理 14.7（稳定、不稳定与中心流形定理）
+> [!IMPORTANT] 定理 14.8（稳定、不稳定与中心流形定理）
 > 设 $f \in C^r(U, \mathbb{R}^n)$（$r \ge 1$），$f(x^*) = 0$。则在 $x^*$ 某小邻域 $V$ 内：
 >
 > 1. 存在唯一的局部 $C^r$ **稳定流形** $W_{\mathrm{loc}}^s(x^*) = \{x \in V \mid \forall t \ge 0,\; \varphi_t(x) \in V \text{ 且 } \varphi_t(x) \to x^*\}$（相切于 $E^s$）与唯一的局部 $C^r$ **不稳定流形** $W_{\mathrm{loc}}^u(x^*)$（时间反演定义，相切于 $E^u$），且流在其上呈指数收缩/扩张；
 > 2. 存在局部 $C^r$ 不变**中心流形** $W_{\mathrm{loc}}^c(x^*)$ 在 $x^*$ 处相切于 $E^c$（$W_{\mathrm{loc}}^c$ 一般**不唯一**）。当 $E^u = \{0\}$ 时，原点在原系统中的稳定性完全等价于流限制在低维中心流形 $W_{\mathrm{loc}}^c$ 上的稳定性（中心流形约化原理）。
 
-#### 例 14.8（中心流形的非唯一性）
+#### 例 14.9（中心流形的非唯一性）
 
   考察平面系统 $x' = -x^2,\; y' = -y$。原点处线性化为 $\operatorname{diag}(0, -1)$，故 $E^c$ 为 $x$ 轴、$E^s$ 为 $y$ 轴。直接积分轨线得 $y = C e^{-1/x}$（$x > 0$）。对任意实常数 $C \in \mathbb{R}$，分段光滑曲线
   
@@ -208,7 +273,7 @@ $$
 
 称平衡点 $x^*$ **Lyapunov 稳定**，若对任意 $\varepsilon > 0$ 存在 $\delta > 0$，使 $\|x - x^*\| < \delta \implies \|\varphi_t(x) - x^*\| < \varepsilon$（$\forall t \ge 0$）；若此外存在 $\delta_0 > 0$ 使 $\|x - x^*\| < \delta_0 \implies \lim_{t\to+\infty}\varphi_t(x) = x^*$，称 $x^*$ **渐近稳定**。（注意：仅具吸引性 $\varphi_t(x) \to x^*$ 并不足以保证 Lyapunov 稳定，轨线可能先远离平衡点再收敛回来。）
 
-> [!IMPORTANT] 定理 14.9（Lyapunov 直接稳定性判准）
+> [!IMPORTANT] 定理 14.10（Lyapunov 直接稳定性判准）
 > 设 $x^* \in U$ 为 $x' = f(x)$ 的平衡点，$V \in C^1(U, \mathbb{R})$ 满足正定性 $V(x^*) = 0$ 且 $V(x) > 0$（$\forall x \in U \setminus \{x^*\}$）。记 $V$ 沿向量场的轨道导数为 $\dot{V}(x) \coloneqq \nabla V(x)\cdot f(x)$。
 >
 > 1. 若 $\dot{V}(x) \le 0$（$\forall x \in U$），则 $x^*$ 是 Lyapunov 稳定的；
@@ -235,14 +300,14 @@ $$
 
   与 $V \ge 0$ 矛盾。故 $L = 0$。最后验证 $\varphi_t(x_0) \to x^*$：对任意 $\eta \in (0, \varepsilon_0)$，记 $m_\eta \coloneqq \min_{\eta \le \|y - x^*\| \le \varepsilon_0} V(y) > 0$。由 $V(\varphi_t(x_0)) \to 0$，存在 $T > 0$ 使 $t \ge T$ 时 $V(\varphi_t(x_0)) < m_\eta$，迫使 $\|\varphi_t(x_0) - x^*\| < \eta$。 $\blacksquare$
 
-> **注 14.10（LaSalle 不变性原理）**：
+> **注 14.11（LaSalle 不变性原理）**：
   实际阻尼力学系统（如 $x'' + c x' + U'(x) = 0$ 配能量 $V = \frac{1}{2}(x')^2 + U(x)$）中，常仅得半负定 $\dot{V} = -c(x')^2 \le 0$（沿 $x' = 0$ 轴为零）。**LaSalle 不变性原理**指出：若正半轨落入紧致正不变集 $\Omega$ 且 $\dot{V} \le 0$，则该轨线的 $\omega$-极限集必包含于 $E \coloneqq \{y \in \Omega \mid \dot{V}(y) = 0\}$ 内的**最大不变子集** $M$ 中。只要 $E$ 中除原点外不含任何完整轨线，原点依然渐近稳定。
 
 ### 14.2.3 平面 Poincaré–Bendixson 定理与局部分岔
 
 点 $x_0$ 的 **$\omega$-极限集**定义为 $\omega(x_0) \coloneqq \{y \in U \mid \exists t_k \to +\infty,\; \varphi_{t_k}(x_0) \to y\}$；若正半轨包含于 $U$ 内某紧集中，则 $\omega(x_0)$ 非空、紧致、连通且流不变。在二维平面中，Jordan 曲线定理（任何简单闭曲线将平面分割为内外两个不连通区域）对光滑自治流施加了很强的拓扑限制：
 
-> [!IMPORTANT] 定理 14.11（Poincaré–Bendixson 定理）
+> [!IMPORTANT] 定理 14.12（Poincaré–Bendixson 定理）
 > 设 $f \in C^1(U, \mathbb{R}^2)$（$U \subseteq \mathbb{R}^2$ 开）。若轨线的正半轨 $\gamma^+(x_0)$ 滞留于 $U$ 内某紧集 $K$ 中，且其 $\omega$-极限集 $\omega(x_0)$ 不含任何平衡点，则 $\omega(x_0)$ 必为一条**周期轨道**（若 $\gamma^+(x_0)$ 本身非周期，则称为**极限环**）。
 
 **几何机制**：在任一非平衡点 $p \in \omega(x_0)$ 处作横截弧段 $\Sigma$。由流盒定理，轨线 $\gamma^+(x_0)$ 必沿单调序列 $p_1, p_2, \dots \in \Sigma$ 依次单向穿越 $\Sigma$（一段轨线与 $\Sigma$ 围成的 Jordan 闭环构成不可逆“陷阱区域”）。故若点 $q \in \omega(x_0)$ 所在轨线再次切过 $\Sigma$，只能重合于同一点，从而封闭为周期轨道；进一步由连通性知整条 $\omega(x_0)$ 即该周期轨道。由此可见，**二维光滑自治常微分方程不会出现混沌行为**；混沌吸引子（如 Lorenz 吸引子）所需的最低自治连续维数为 $n = 3$。
@@ -252,7 +317,7 @@ $$
 - **单实特征值过零**：标准一维中心流形范式包括**鞍结分岔** $x' = \mu - x^2$（$\mu < 0$ 无平衡点，$\mu > 0$ 出现一稳一不稳平衡点对）与**叉式分岔** $x' = \mu x \mp x^3$（对称破缺产生双稳态）。
 - **共轭纯虚特征值横截穿越虚轴**：产生周期振荡。
 
-> [!IMPORTANT] 定理 14.12（Poincaré–Andronov–Hopf 极限环分岔定理）
+> [!IMPORTANT] 定理 14.13（Poincaré–Andronov–Hopf 极限环分岔定理）
 > 设平面参数系统 $x' = f(x, \mu)$（$f \in C^4$）满足 $f(0, \mu) \equiv 0$，线性化 $D_x f(0, \mu)$ 在 $\mu = 0$ 附近有共轭复特征值 $\lambda(\mu) = \alpha(\mu) \pm i\omega(\mu)$，满足：
 >
 > 1. **纯虚与横截条件**：$\alpha(0) = 0$，$\omega(0) = \omega_0 > 0$，$\alpha'(0) \neq 0$；
@@ -260,13 +325,83 @@ $$
 >
 >   则在 $\mu = 0$ 邻域内满足 $\alpha'(0)\ell_1(0)\mu < 0$ 的一侧分岔出唯一一族周期轨道，振幅为 $r(\mu) = \sqrt{-\alpha'(0)\mu / \ell_1(0)} + O(|\mu|)$，周期为 $T(\mu) = 2\pi/\omega_0 + O(|\mu|)$。特别地，当 $\alpha'(0) > 0$ 且 $\ell_1(0) < 0$ 时（**超临界 Hopf 分岔**），原点在 $\mu > 0$ 失稳并生出稳定极限环。
 
+### 14.2.4 奇异摄动、WKB 渐近与 Poincaré–Dulac 正规形
+
+实际分析与物理模型常含小参数 $0 < \varepsilon \ll 1$ 或高阶非线性微扰，三类基本渐近约化方法将复杂微分方程转化为可显式把握的标准模型。
+
+**一、奇异摄动与边界层匹配渐近**。当小参数 $\varepsilon$ 乘在方程最高阶导数上时，令 $\varepsilon = 0$ 会降低方程阶数并丢失边值条件，构成**奇异摄动**（singular perturbation）。以二阶边值问题
+
+$$
+\varepsilon u''(x) + a(x)u'(x) + b(x)u(x) = 0, \qquad u(0) = \alpha,\quad u(1) = \beta
+$$
+
+为例（设 $a(x) \ge a_0 > 0$ 于 $[0, 1]$）。在远离 $x = 0$ 的**外区域**，作正则展开 $u_{\mathrm{out}}(x) \sim u_0(x) + \varepsilon u_1(x) + \cdots$，首阶满足退化一阶方程 $a(x)u_0' + b(x)u_0 = 0$ 并只能满足右端条件 $u_0(1) = \beta$。因左端条件 $u_0(0) \neq \alpha$ 失配，解在 $x = 0$ 附近形成厚度 $O(\varepsilon)$ 的急剧过渡区，称为**边界层**（boundary layer）。引入拉伸内变量 $X \coloneqq x / \varepsilon$，原方程改写为 $U''(X) + a(\varepsilon X)U'(X) + \varepsilon b(\varepsilon X)U(X) = 0$，首阶**内解**满足 $U_0'' + a(0)U_0' = 0$ 与 $U_0(0) = \alpha$，即 $U_0(X) = C + (\alpha - C)e^{-a(0)X}$。按**匹配渐近展开**（matched asymptotic expansions）原则，令内解外极限与外解内极限相合：
+
+$$
+\lim_{X \to +\infty} U_0(X) = \lim_{x \to 0^+} u_0(x) \implies C = u_0(0).
+$$
+
+叠加内外解并减去公共匹配值 $u_0(0)$，即得在 $[0, 1]$ 上一致有效的首阶合成近似 $u_{\mathrm{comp}}(x) = u_0(x) + (\alpha - u_0(0))e^{-a(0)x/\varepsilon} + O(\varepsilon)$。在非线性快慢动力系统 $\dot{x} = f(x, y),\; \varepsilon\dot{y} = g(x, y)$ 中，退化极限 $g(x, y) = 0$ 定义临界流形；当法向 Jacobian $D_y g$ 双曲时，Fenichel 几何奇异摄动理论保证对充分小 $\varepsilon > 0$ 存在附近保持不变的慢流形，将边界层直觉推广至高维相空间。
+
+**二、WKB 渐近展开与半经典桥接**。考虑高频振荡或半经典 Schrödinger 型方程
+
+$$
+\varepsilon^2 u''(x) + Q(x)u(x) = 0 \qquad (0 < \varepsilon \ll 1,\; Q \in C^2).
+$$
+
+代入 **WKB 渐近形式**（Wentzel–Kramers–Brillouin ansatz）$u(x) \sim \exp\!\bigl(\frac{1}{\varepsilon}\sum_{k=0}^\infty \varepsilon^k S_k(x)\bigr)$，求导消去指数因子后按 $\varepsilon$ 的幂次逐阶收集系数：
+
+- $O(\varepsilon^0)$ 阶给出**程函方程**（eikonal equation）$(S_0')^2 + Q(x) = 0$，在振荡区 $Q(x) > 0$ 解得 $S_0(x) = \pm i\int_{x_0}^x \sqrt{Q(s)}\,\mathrm{d} s$；
+- $O(\varepsilon^1)$ 阶给出**输运方程**（transport equation）$2 S_0' S_1' + S_0'' = 0$，积分得 $S_1(x) = -\frac{1}{2}\ln|S_0'(x)| = -\frac{1}{4}\ln|Q(x)|$。
+
+由此在不含零点的区域（$Q(x) > 0$）获得首阶 WKB 近似：
+
+$$
+u_{\mathrm{WKB}}(x) \sim Q(x)^{-1/4}\exp\!\left(\pm\frac{i}{\varepsilon}\int_{x_0}^{x} \sqrt{Q(s)}\,\mathrm{d} s\right),
+$$
+
+而在禁区 $Q(x) < 0$ 中则呈现指数衰减/增长 $|Q(x)|^{-1/4}\exp(\pm\frac{1}{\varepsilon}\int |Q|^{1/2}\,\mathrm{d} s)$。在**转折点**（turning point）$Q(x_*) = 0$ 处，振幅 $|Q|^{-1/4}$ 发散，需在 $x_*$ 邻域作线性近似 $Q(x) \approx Q'(x_*)(x - x_*)$ 并借 Airy 方程 $Y'' - zY = 0$ 的渐近公式连接两侧 WKB 解（由此在双转折点势阱中导出 Bohr–Sommerfeld 半经典量子化条件）。此处小参数 $\varepsilon$ 正对应第 18 章的半经典参数 $h$，而程函方程与输运方程将在第 18 章推广为高维相空间上的半经典拟微分算子主符号与双特征线奇性传播方程。
+
+**三、Poincaré–Dulac 正规形理论**。在非双曲或共振平衡点附近，Hartman–Grobman 拓扑线性化失效或无法保持光滑性；**正规形理论**通过近恒等光滑坐标变换尽可能消除非线性项，仅保留由特征值代数共振锁定的核心项（例如定理 14.13 中的 Hopf 极坐标范式）。
+
+> [!IMPORTANT] 定理 14.14（Poincaré–Dulac 共振正规形定理）
+> 考察解析（或 $C^\infty$）自治系统 $x' = Ax + f(x)$（$x \in \mathbb{C}^n,\; f(x) = O(|x|^2)$），设 $A$ 可对角化且特征值为 $\lambda = (\lambda_1, \dots, \lambda_n)$（取特征基使 $A = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$）。对多重指标 $m = (m_1, \dots, m_n) \in \mathbb{N}_0^n$（$|m| \ge 2$）与分量 $j \in \{1, \dots, n\}$，若满足**共振关系**
+>
+> $$
+> \lambda_j = m \cdot \lambda \coloneqq \sum_{k=1}^{n} m_k \lambda_k,
+> $$
+>
+>   则称向量单项式 $x^m e_j$ 为**共振单项式**（resonant monomial）。对任意正整数 $N \ge 2$，存在近恒等多项式坐标变换 $x = y + P(y)$（$P(y) = O(|y|^2)$），将原系统化为
+>
+> $$
+> y' = Ay + w(y) + O(|y|^{N+1}),
+> $$
+>
+>   其中 $w(y)$ 仅由次数介于 $2$ 与 $N$ 之间的共振单项式线性组合而成。
+
+**逐阶同调方程约化.** 按齐次次数 $k = 2, 3, \dots, N$ 归纳。设已将低于 $k$ 阶的非共振项消除，当前方程为 $x' = Ax + w_{<k}(x) + f_k(x) + O(|x|^{k+1})$，其中 $f_k$ 为 $k$ 次齐次向量多项式。作变换 $x = y + h_k(y)$（$h_k$ 待定 $k$ 次齐次多项式），代入并保留至 $k$ 阶，比较齐次项系数即得**同调方程**（homological equation）：
+  
+$$
+L_A(h_k)(y) \coloneqq Dh_k(y)\,Ay - A\,h_k(y) = f_k(y) - w_k(y).
+$$
+
+  直接对单项式基元 $y^m e_j$（$|m| = k$）作用线性算子 $L_A$：
+  
+$$
+L_A(y^m e_j) = (m \cdot \lambda - \lambda_j)\,y^m e_j.
+$$
+
+  因此 $L_A$ 在 $k$ 次齐次向量多项式空间上自动对角化，特征值恰为 $m \cdot \lambda - \lambda_j$。对一切非共振项（$m\cdot\lambda - \lambda_j \neq 0$），取 $h_k$ 的对应系数为 $(m\cdot\lambda - \lambda_j)^{-1}$ 倍的 $f_k$ 系数即可将其精确消去；仅在共振核 $\ker L_A$（$m\cdot\lambda = \lambda_j$）中保留余项 $w_k$。重复至 $k = N$ 即证。 $\blacksquare$
+
+正规形定理直接揭示了局部分岔与 KAM 小分母的统一根源：(1) 在定理 14.13 的 Hopf 临界点处，$\lambda_{1,2} = \pm i\omega_0$ 满足恒定共振 $i\omega_0 = (p+1)(i\omega_0) + p(-i\omega_0)$（$p \ge 1$），因此在复坐标 $z = x_1 + i x_2$ 下，全部偶数次项均可消去，仅存奇数次共振项 $z' = i\omega_0 z + c_1 z|z|^2 + c_2 z|z|^4 + \cdots$，化为极坐标即得 $r' = \operatorname{Re}(c_1)r^3 + O(r^5)$；(2) 若 $\lambda$ 无共振且位于 **Poincaré 域**（$\{\lambda_j\}$ 凸包不含原点），则 $|m\cdot\lambda - \lambda_j|$ 远离零，形式级数收敛为局部解析线性化（Poincaré 线性化定理）；而在保守哈密顿系统等 **Siegel 域**情形（原点落入凸包内），即便无精确共振，分母 $|m\cdot\lambda - \lambda_j|$ 仍可任意趋近于零，须借助 Diophantine 条件与快速迭代控制小分母——这正是下文定理 14.19（KAM 理论）的核心主题。
+
 ## 14.3 光滑动力系统、符号动力学与混沌
 
 借助 Poincaré 截面映射，连续流的高维复杂行为常化归为离散微分同胚 $f : M \to M$ 的迭代。混沌的本质在于**局部指数拉伸与全局折叠回注**的结合。
 
 ### 14.3.1 Smale 马蹄与符号动力学共轭
 
-> [!NOTE] 定义 14.13（Smale 马蹄与双向移位空间）
+> [!NOTE] 定义 14.15（Smale 马蹄与双向移位空间）
 > 考察单位正方形 $Q = [0, 1]^2$ 上的光滑映射 $f$：先将 $Q$ 沿水平方向一致压缩（因子 $\lambda < \frac{1}{2}$）、沿竖直方向一致拉伸（因子 $\mu > 2$），再弯曲成马蹄形叠回 $Q$ 上，使 $f(Q) \cap Q$ 由两条不相交的竖直带 $V_0, V_1$ 组成，而其原像 $Q \cap f^{-1}(Q) = H_0 \cup H_1$ 为两条不相交的水平带。定义最大不变集 $\Lambda \coloneqq \bigcap_{n \in \mathbb{Z}} f^n(Q)$。另一方面，定义**双向符号空间** $\Sigma_2 \coloneqq \{0, 1\}^\mathbb{Z}$，配乘积度量
 >
 > $$
@@ -277,7 +412,7 @@ $$
 
 在几何上，$\Lambda$ 是两个 Cantor 三分集的直积（故紧致、完全不连通且不可数）。定义行程编码映射 $h : \Lambda \to \Sigma_2$：$(h(x))_k = j \iff f^k(x) \in H_j$（$j \in \{0, 1\},\; k \in \mathbb{Z}$）。由于水平向一致压缩而竖直向一致拉伸，每个符号序列对应嵌套收缩闭矩形的唯一交点，故 $h$ 为**同胚**，且满足**拓扑共轭** $h \circ f|_\Lambda = \sigma \circ h$。由此，马蹄上的动力学性质可直接归结为移位映射 $\sigma$ 的性质：
 
-> [!IMPORTANT] 命题 14.14（移位映射 $\sigma$ 的严格混沌性）
+> [!IMPORTANT] 命题 14.16（移位映射 $\sigma$ 的严格混沌性）
 > 动力系统 $(\Sigma_2, \sigma)$ 同时具备 Devaney 混沌的三项特征：
 >
 > 1. **周期轨道稠密**：周期点集在 $\Sigma_2$ 中稠密（且对任意 $m \ge 1$ 恰有 $2^m$ 个满足 $\sigma^m s = s$ 的点）；
@@ -290,7 +425,7 @@ $$
 
 ### 14.3.2 一致双曲、Anosov 映射、Lyapunov 指数与拓扑熵
 
-> [!NOTE] 定义 14.15（Anosov 微分同胚）
+> [!NOTE] 定义 14.17（Anosov 微分同胚）
 > 紧致光滑流形 $M$（配黎曼度量）上的微分同胚 $f : M \to M$ 称为 **Anosov 微分同胚**（全流形一致双曲），若存在连续且 $Df$-不变的切丛直和分解 $TM = E^s \oplus E^u$ 及常数 $C \ge 1,\; \lambda \in (0, 1)$，使对一切 $x \in M$ 与 $n \ge 0$ 有
 >
 > $$
@@ -298,7 +433,7 @@ $$
 >     \|Df^{-n}_x w\| \le C\lambda^n \|w\| \; (w \in E^u_x).
 > $$
 
-#### 例 14.16（Arnold 猫映射与精确 Lyapunov 指数）
+#### 例 14.18（Arnold 猫映射与精确 Lyapunov 指数）
 
   二维环面 $\mathbb{T}^2 = \mathbb{R}^2 / \mathbb{Z}^2$ 上由幺模整数矩阵
   
@@ -324,7 +459,7 @@ $$
 h_{\mathrm{top}}(f) \coloneqq \lim_{\varepsilon \to 0^+} \limsup_{n \to \infty} \frac{1}{n} \ln s(n, \varepsilon).
 $$
 
-直观而言，拓扑熵量化了随时间流逝能分辨出的不同轨道数目的指数增长率：对移位映射有 $h_{\mathrm{top}}(\sigma|_{\Sigma_2}) = \ln 2$；对 Arnold 猫映射有 $h_{\mathrm{top}}(f_A) = \ln\lambda_+ = \chi_+ = \ln\frac{3+\sqrt{5}}{2}$——这也是 Pesin 熵公式（对光滑保测系统，测度熵等于正 Lyapunov 指数之和）的典型例子。
+直观而言，拓扑熵量化了随时间流逝能分辨出的不同轨道数目的指数增长率：对移位映射有 $h_{\mathrm{top}}(\sigma|_{\Sigma_2}) = \ln 2$；对 Arnold 猫映射有 $h_{\mathrm{top}}(f_A) = \ln\lambda_+ = \chi_+ = \ln\frac{3+\sqrt{5}}{2}$——这也是 Pesin 熵公式（对光滑保测系统，测度熵等于正 Lyapunov 指数之和；测度熵与变分原理详见第 19 章定义 19.14 与定理 19.15）的典型例子。
 
 ### 14.3.3 保守哈密顿系统的 KAM 环面保持理论掠影
 
@@ -336,7 +471,7 @@ $$
 
 时，经典摄动级数展开中不可避免地出现形如 $\frac{1}{i k \cdot \omega(I)}$（$k \in \mathbb{Z}^n \setminus \{0\}$）的**小分母**（small divisors）——共振频率 $k \cdot \omega = 0$ 在相空间中稠密，曾使天体力学长期稳定性问题长期悬而未决。
 
-> [!IMPORTANT] 定理 14.17（KAM 环面保持定理（Kolmogorov–Arnold–Moser））
+> [!IMPORTANT] 定理 14.19（KAM 环面保持定理（Kolmogorov–Arnold–Moser））
 > 设解析哈密顿量 $H_0$ 在有界开域 $D \subset \mathbb{R}^n$ 上满足非退化扭转条件 $\det\!\bigl(\frac{\partial^2 H_0}{\partial I^2}\bigr) \neq 0$，并记满足 **Diophantine 无理条件**
 >
 > $$
@@ -455,7 +590,7 @@ if __name__ == "__main__":
    (a) 通过分部积分证明所有特征值均严格大于零（$\lambda > 0$）；
    (b) 推导特征值满足的超越方程 $\tan\sqrt{\lambda} = -\sqrt{\lambda}$，并证明第 $n$ 个特征值满足渐近估计 $\lambda_n = \bigl(n - \frac{1}{2}\bigr)^2\pi^2 + O(1)$（$n \to \infty$）。
 3. **14.3** **[进阶]**
-    考察非线性阻尼振子（Liénard 型方程）$x'' + g(x') + h(x) = 0$，其中 $g, h \in C^1(\mathbb{R})$ 满足 $v g(v) > 0$（$\forall v \neq 0$）、$x h(x) > 0$（$\forall x \neq 0$），且势能 $H(x) \coloneqq \int_0^x h(s)\,\mathrm{d} s \to +\infty$（$|x| \to \infty$）。取能量函数 $V(x, v) = \frac{1}{2}v^2 + H(x)$，利用定理 14.9 与 LaSalle 不变性原理证明原点 $(0, 0)$ 是全局渐近稳定的。
+    考察非线性阻尼振子（Liénard 型方程）$x'' + g(x') + h(x) = 0$，其中 $g, h \in C^1(\mathbb{R})$ 满足 $v g(v) > 0$（$\forall v \neq 0$）、$x h(x) > 0$（$\forall x \neq 0$），且势能 $H(x) \coloneqq \int_0^x h(s)\,\mathrm{d} s \to +\infty$（$|x| \to \infty$）。取能量函数 $V(x, v) = \frac{1}{2}v^2 + H(x)$，利用定理 14.10 与 LaSalle 不变性原理证明原点 $(0, 0)$ 是全局渐近稳定的。
 4. **14.4** **[进阶]**
     
    (a) （**Bendixson 判准**）设 $U \subseteq \mathbb{R}^2$ 单连通，$f \in C^1(U, \mathbb{R}^2)$ 且散度 $\operatorname{div} f$ 在 $U$ 上严格保号（恒正或恒负）。利用 Green 公式证明 $x' = f(x)$ 在 $U$ 内不存在任何非常值周期轨道，并据此断定 $x' = y,\; y' = -x - (1 + x^2)y$ 无极限环。

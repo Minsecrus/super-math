@@ -263,6 +263,54 @@ Killing 型有以下性质：(a) 若 $\fa$ 是理想，则 $\fa^\perp=\{x\mid K(
 
 特别地，对 $\fsl_n\subseteq\fgl_n$，抽象 Jordan 分解与矩阵的 Jordan 分解一致（$\tr x_n=0$ 保证 $x_s\in\fsl_n$）。需注意：$x=\begin{psmallmatrix}a&1\\0&-a\end{psmallmatrix}$（$a\neq0$）有两个互异特征值，故 $x_s=x$、$x_n=0$，严格上三角部分并不是幂零部分。对非半单的线性李代数，矩阵 Jordan 分解的两部分可能不在 $\fg$ 中：$\fg=\C x\subseteq\fgl_2$，$x=\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$，两部分 $I$ 与 $E_{12}$ 都不在 $\fg$ 中。
 
+\subsection{李代数上同调与 Whitehead 引理}\label{subsec:ch14-cohomology}
+
+注~\ref{rem:ch14-ext} 的导子障碍与第~14.1 节 Levi 分解的扩张障碍均统一于李代数上同调。
+
+\begin{definition}[Chevalley--Eilenberg 复形与李代数上同调]\label{def:ch14-ce}
+  \idxtarget{idx:ch14-chevalley-eilenberg}设 $\fg$ 为域 $k$ 上的李代数，$M$ 为 $\fg$-模。\textbf{Chevalley--Eilenberg 复形}（Chevalley--Eilenberg complex）$C^\bullet(\fg, M)$ 的第 $p$ 项为 $C^p(\fg, M) \coloneqq \Hom_k\bigl(\bigwedge^p \fg, M\bigr)$（即 $\fg^p \to M$ 的交错多重线性映射空间），上边缘算子 $d \colon C^p(\fg, M) \to C^{p+1}(\fg, M)$ 定义为
+  \[
+    \begin{aligned}
+      (df)(x_0, \dots, x_p) &= \sum_{i=0}^p (-1)^i x_i \cdot f(x_0, \dots, \widehat{x_i}, \dots, x_p) \\
+      &\quad + \sum_{0 \le i < j \le p} (-1)^{i+j} f\bigl([x_i, x_j],\, x_0, \\
+      &\qquad\qquad \dots, \widehat{x_i}, \dots, \widehat{x_j}, \dots, x_p\bigr).
+    \end{aligned}
+  \]
+  复形满足 $d^2 = 0$，其上同调 $H^p(\fg, M) \coloneqq H^p(C^\bullet(\fg, M))$ 称为 $\fg$ 取值于 $M$ 的\textbf{李代数上同调}（Lie algebra cohomology）。
+\end{definition}
+
+验证 $d^2 = 0$ 可用 Cartan 魔术公式：对 $x \in \fg$，定义缩并 $(\iota_x f)(x_1, \dots, x_{p-1}) \coloneqq f(x, x_1, \dots, x_{p-1})$ 与李导数作用
+\[
+  \begin{aligned}
+    (L_x f)(x_1, \dots, x_p) &\coloneqq x \cdot f(x_1, \dots, x_p) \\
+    &\quad - \sum_{j=1}^p f(x_1, \dots, [x, x_j], \dots, x_p).
+  \end{aligned}
+\]
+直接展开即得 $L_x = d\iota_x + \iota_x d$、$[L_x, L_y] = L_{[x, y]}$ 与 $[L_x, \iota_y] = \iota_{[x, y]}$，且 $L_x d = d L_x$（对次数归纳：由 $\iota_x d^2 = (L_x - d\iota_x)d = d^2 \iota_x$ 及零次情形 $(d^2 m)(x, y) = x(ym) - y(xm) - [x, y]m = 0$ 推出 $d^2 = 0$）。从同调代数角度，$H^p(\fg, M) \cong \Ext^p_{U(\fg)}(k, M)$（对应 Chevalley--Eilenberg 自由分解 $U(\fg) \otimes_k \bigwedge^\bullet \fg \to k$，见第~15.2 节与第~17.2 节）。低次上同调具有直接代数意义：
+\begin{itemize}[leftmargin=1.4em]
+  \item $H^0(\fg, M) = M^\fg$ 为不变元子空间；
+  \item $H^1(\fg, M) = \Der(\fg, M)/\mathrm{InnDer}(\fg, M)$，分类模扩张（注~\ref{rem:ch14-ext}）；
+  \item $H^2(\fg, M)$ 分类以阿贝尔理想 $M$ 为核的李代数扩张 $0 \to M \to \widetilde\fg \to \fg \to 0$ 的等价类（$2$-上闭链 $\omega \in C^2(\fg, M)$ 在 $\fg \oplus M$ 上定义括号 $[(x, m), (y, n)] = ([x, y],\, xn - ym + \omega(x, y))$，上闭链条件恰为 Jacobi 恒等式）；特别地，$H^2(\fg, k)$ 分类 $\fg$ 的\textbf{中心扩张}（central extension）。
+\end{itemize}
+
+\begin{theorem}[Whitehead 第一与第二引理]\label{thm:ch14-whitehead}
+  \idxtarget{idx:ch14-whitehead-lemmas}设 $\fg$ 为特征 $0$ 域上的有限维半单李代数，$M$ 为有限维 $\fg$-模。
+  \begin{enumerate}[leftmargin=2em, label=(\arabic*)]
+    \item 若 $M$ 不可约且非平凡，则对一切 $p \ge 0$ 有 $H^p(\fg, M) = 0$。
+    \item （\textbf{Whitehead 第一引理}）$H^1(\fg, M) = 0$；
+    \item （\textbf{Whitehead 第二引理}）$H^2(\fg, M) = 0$。
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  (1) 设 $\rho \colon \fg \to \fgl(M)$ 为非平凡不可约表示。由定理~\ref{thm:ch14-simple-decomposition}，$\Ker\rho$ 是理想直和项，写 $\fg = \overline\fg \oplus \Ker\rho$，其中 $\overline\fg \neq 0$ 半单且忠实作用于 $M$。取 $\overline\fg$ 上关于迹型 $\beta_M$ 的 Casimir 元 $c_M \in Z(U(\overline\fg)) \subseteq Z(U(\fg))$（命题~\ref{prop:ch14-casimir}）。作为 $U(\fg)$ 的中心元，$c_M$ 经第一变元 $k$ 或第二变元 $M$ 在 $H^p(\fg, M) \cong \Ext^p_{U(\fg)}(k, M)$ 上诱导同一作用（第~5.3 节）。在平凡模 $k$ 上 $c_M$ 作用为零；在不可约模 $M$ 上，由 Schur 引理与命题~\ref{prop:ch14-casimir}，$c_M$ 作用为非零纯量 $\dim\overline\fg/\dim M$。故 $H^p(\fg, M) = 0$。
+
+  (2)(3) 由 Weyl 完全可约定理，$M$ 分解为平凡模与非平凡不可约模的直和。结合 (1)，只需证 $H^1(\fg, k) = H^2(\fg, k) = 0$。因 $d$ 与 $\fg$-作用 $L_x$ 交换，$C^\bullet(\fg, k)$ 按 Weyl 定理分解为同型子复形直和 $C^\bullet(\fg, k)^\fg \oplus \bigoplus_{\tau \neq k} C^\bullet(\fg, k)_\tau$。对任一非平凡不可约类型 $\tau$，取 $\fg/\Ker\rho_\tau$ 的迹型 Casimir $c_\tau = \sum_a u_a v_a$，则 $L_{c_\tau} = \sum_a L_{u_a}L_{v_a} = d h + h d$（$h = \sum_a \iota_{u_a}L_{v_a}$）在复形上零伦，同时在 $C^\bullet(\fg, k)_\tau$ 上作用为非零纯量，故 $H^\bullet(C^\bullet(\fg, k)_\tau) = 0$。于是 $H^p(\fg, k) \cong H^p(C^\bullet(\fg, k)^\fg)$。
+  当 $p = 1$ 时，$C^1(\fg, k)^\fg = (\fg/[\fg, \fg])^* = 0$（定理~\ref{thm:ch14-simple-decomposition}(3)），故 $H^1(\fg, k) = 0$。当 $p = 2$ 时，设 $f \in C^2(\fg, k)^\fg$，则由 $L_x f = 0$ 与交错性得 $f([x, y], z) = -f(y, [x, z]) = f([x, z], y)$，同时 $L_y f = 0$ 给出 $f([x, y], z) = -f([y, z], x)$；轮换三次得 $f([x, y], z) = f([x, z], y) = -f([z, x], y) = -f([z, y], x) = f([y, z], x) = -f([x, y], z)$，在特征 $0$ 下迫使 $f([x, y], z) = 0$。由 $[\fg, \fg] = \fg$ 得 $f = 0$，即 $C^2(\fg, k)^\fg = 0$，故 $H^2(\fg, k) = 0$。
+\end{proof}
+
+注意 $p = 3$ 时 $H^3(\fg, k)$ 对非零半单李代数不为零：Cartan 三形式 $\omega(x, y, z) \coloneqq K([x, y], z) \in C^3(\fg, k)^\fg$ 满足 $d\omega = 0$ 且非零（对应紧单李群的 $H^3(K, \R) \neq 0$，例如 $H^3(\SU(2), \R) = H^3(S^3, \R) \cong \R$）。Whitehead 第一与第二引理分别给出 Weyl 完全可约定理与 Levi 分解的完整上同调解释。
+
 % ============================================================================
 \section{根系与 Dynkin 图分类}\label{sec:ch14-roots}
 % ============================================================================
@@ -458,6 +506,76 @@ $G_2$ & \tikz[baseline=-0.6ex,x=3mm,y=3mm]{\draw (0,0)--(1,0) (0,0.18)--(1,0.18)
   (1) Coxeter 图丢失长短根信息：$B_n$ 与 $C_n$ 的 Weyl 群都是 $2^nn!$ 阶带号置换群，但 $n\ge3$ 时 $\fso_{2n+1}\not\cong\fsp_{2n}$；区分它们的不变量是 Cartan 矩阵本身，$A(C_n)=A(B_n)^{\mathsf T}$，二者互为对偶根系 $\{\alpha^\vee\}$。小秩时出现例外同构 $D_2=A_1\times A_1$、$D_3=A_3$、$B_2=C_2$，即 $\fso_4\cong\fsl_2\oplus\fsl_2$、$\fso_6\cong\fsl_4$、$\fso_5\cong\fsp_4$，这解释了分类表中的下标范围。(2) $H_3,H_4,I_2(5)$ 是有限反射群却不是 Weyl 群：Weyl 群保持根格 $\Z\Phi$，其中 $s_is_j$ 在 $\alpha_i,\alpha_j$ 张成的平面上是转角 $2\pi/m$ 的旋转、在正交补上恒等，其迹 $(r-2)+2\cos(2\pi/m)$ 必为整数，迫使 $m\in\{2,3,4,6\}$；$4\cos^2(\pi/5)=(3+\sqrt5)/2\notin\Z$，障碍是二次无理数 $\sqrt5$。(3) 极大交换子代数不必是 Cartan 子代数：$\fsl_2$ 中 $\C e$ 是极大交换的，但 $\ad e$ 幂零，$\C e$ 不是环面子代数。
 \end{pitfall}
 
+\subsection{实半单李代数：Cartan 分解与 Iwasawa 分解}\label{subsec:ch14-real-semisimple}
+
+实数域上的半单李代数不再仅由其复化的 Dynkin 图决定：同一个复半单李代数 $\fg_\C$ 可以拥有多个不同构的\textbf{实形式}（real form），即满足 $\fg_0 \otimes_\R \C \cong \fg_\C$ 的实李代数 $\fg_0$（例如 $\fsl_n(\C)$ 有紧实形式 $\mathfrak{su}(n)$、分裂实形式 $\fsl_n(\R)$ 以及 $\mathfrak{su}(p, q)$ 等）。由 Weyl 定理，每个复半单李代数都存在同构意义下唯一的\textbf{紧实形式}（compact real form）$\mathfrak{u}$，其 Killing 型负定。研究一般实半单李代数的两把结构钥匙是 Cartan 分解与 Iwasawa 分解。
+
+\begin{definition}[Cartan 对合与 Cartan 分解]\label{def:ch14-cartan-decomp}
+  \idxtarget{idx:ch14-cartan-decomp}设 $\fg$ 为实半单李代数，$B$ 为其 Killing 型。$\fg$ 的对合自同构 $\theta$（即 $\theta^2 = \id$）称为 \textbf{Cartan 对合}（Cartan involution），若对称双线性型 $B_\theta(x, y) \coloneqq -B(x, \theta y)$ 在 $\fg$ 上正定。将 $\fg$ 按 $\theta$ 的 $+1$ 与 $-1$ 特征空间分解为
+  \[
+    \begin{aligned}
+      \fg &= \mathfrak{k} \oplus \mathfrak{p}, \\
+      [\mathfrak{k}, \mathfrak{k}] \subseteq \mathfrak{k}, &\quad [\mathfrak{k}, \mathfrak{p}] \subseteq \mathfrak{p}, \quad [\mathfrak{p}, \mathfrak{p}] \subseteq \mathfrak{k},
+    \end{aligned}
+  \]
+  称为 $\fg$ 的 \textbf{Cartan 分解}（Cartan decomposition）。
+\end{definition}
+
+每个实半单李代数都存在 Cartan 对合，且任意两个 Cartan 对合在内自同构群下共轭（证明从略，利用复化 $\fg_\C$ 上紧实形式对应的共轭对合）。在 Cartan 分解中，$B|_{\mathfrak{k}}$ 负定、$B|_{\mathfrak{p}}$ 正定，且 $\mathfrak{u} = \mathfrak{k} \oplus i\mathfrak{p}$ 恰是 $\fg_\C$ 的紧实形式；若 $G$ 为以 $\fg$ 为李代数、中心有限的连通实半单李群，则对应 $\mathfrak{k}$ 的连通子群 $K$ 是 $G$ 的极大紧子群，且映射 $K \times \mathfrak{p} \to G$，$(k, X) \mapsto k\exp X$ 是全局微分同胚（极分解的推广）。
+
+进一步取 $\mathfrak{p}$ 中的极大交换子空间 $\mathfrak{a} \subseteq \mathfrak{p}$。对任意 $H \in \mathfrak{a}$，由 $\theta H = -H$ 与 $B$ 的不变性得 $B_\theta(\ad H(x), y) = B_\theta(x, \ad H(y))$，即 $\ad \mathfrak{a}$ 是关于正定内积 $B_\theta$ 对称的交换算子族，从而可在 $\fg$ 上同时实对角化：$\fg = \fg_0 \oplus \bigoplus_{\lambda \in \Sigma} \fg_\lambda$（$\Sigma \subset \mathfrak{a}^* \setminus \{0\}$ 为\textbf{限制根系}，restricted root system）。选定正限制根集 $\Sigma^+$，令 $\mathfrak{n} \coloneqq \bigoplus_{\lambda \in \Sigma^+} \fg_\lambda$（幂零子代数）。
+
+\begin{theorem}[Iwasawa 分解]\label{thm:ch14-iwasawa}
+  \idxtarget{idx:ch14-iwasawa-decomp}在以上记号下：
+  \begin{enumerate}[leftmargin=2em, label=(\arabic*)]
+    \item （李代数层）$\fg = \mathfrak{k} \oplus \mathfrak{a} \oplus \mathfrak{n}$ 为向量空间直和，且 $\mathfrak{a} \oplus \mathfrak{n}$ 是可解子代数。
+    \item （李群层）设 $G$ 为以 $\fg$ 为李代数的连通实半单李群，$K, A, N$ 分别为对应 $\mathfrak{k}, \mathfrak{a}, \mathfrak{n}$ 的连通解析子群，则乘法映射
+    \[
+      K \times A \times N \xrightarrow{\ \sim\ } G, \qquad (k, a, n) \mapsto kan
+    \]
+    是全局微分同胚。
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}[(1) 的证明]
+  对任意 $x \in \fg_{-\lambda}$（$\lambda \in \Sigma^+$），有 $\theta x \in \fg_\lambda \subseteq \mathfrak{n}$，故 $x = (x + \theta x) - \theta x \in \mathfrak{k} + \mathfrak{n}$。又 $\fg_0 = (\fg_0 \cap \mathfrak{k}) \oplus (\fg_0 \cap \mathfrak{p})$，而由 $\mathfrak{a}$ 在 $\mathfrak{p}$ 中的极大性有 $\fg_0 \cap \mathfrak{p} = \mathfrak{a}$，故 $\fg_0 \subseteq \mathfrak{k} + \mathfrak{a}$，从而 $\fg = \mathfrak{k} + \mathfrak{a} + \mathfrak{n}$。设 $k + a + n = 0$（$k \in \mathfrak{k}, a \in \mathfrak{a}, n \in \mathfrak{n}$）。作用 $\theta$ 得 $k - a + \theta n = 0$，相减得 $2a + (n - \theta n) = 0$。由于 $\mathfrak{a} \subseteq \fg_0$、$n \in \bigoplus_{\lambda > 0} \fg_\lambda$、$\theta n \in \bigoplus_{\lambda > 0} \fg_{-\lambda}$ 位于不同 $\ad\mathfrak{a}$-权空间，三者各自为零，即 $a = n = 0$，从而 $k = 0$。故直和成立。群层微分同胚的证明从略（利用 $A \times N$ 的单连通可解性与 $G/K$ 上的轨道论证）。
+\end{proof}
+
+\begin{example}[$\fsl_n(\R)$ 与 $\SL_n(\R)$ 的分解]\label{ex:ch14-slnr-iwasawa}
+  在 $\fg = \fsl_n(\R)$ 上取 Cartan 对合 $\theta(X) = -X^{\mathsf T}$，则 $\mathfrak{k} = \fso(n)$（反对称阵），$\mathfrak{p}$ 为迹零对称阵；取 $\mathfrak{a}$ 为迹零实对角阵，$\mathfrak{n}$ 为严格上三角阵。相应的群分解 $\SL_n(\R) = \SO(n) \cdot A \cdot N$ 正是线性代数中对可逆矩阵列向量作 Gram--Schmidt 正交化得到的 $QR$ 分解（将上三角阵拆为正对角阵与单位上三角阵之积）。特别地，当 $n = 2$ 时，$K = \SO(2)$，$G/K \cong \mathbb{H} = \{\tau \in \C : \operatorname{Im}\tau > 0\}$ 为上半平面；这一分解是第~15.3 节 $\SL_2(\R)$ 表示与第~18.2 节模形式分析的共同基础。
+\end{example}
+
+\subsection{Kac--Moody 代数、仿射李代数与 Virasoro 代数}\label{subsec:ch14-kac-moody}
+
+回顾第~\ref{subsec:ch14-dynkin} 小节，Dynkin 图分类中通过正定性排除了半正定二次型对应的仿射图 $\tilde A_n, \tilde D_n, \tilde E_{6,7,8}$。若保留 Serre 展示而放弃正定性，便自然进入无限维李代数的核心领域。
+
+\begin{definition}[广义 Cartan 矩阵与 Kac--Moody 代数]\label{def:ch14-kac-moody}
+  \idxtarget{idx:ch14-kac-moody}整数矩阵 $A = (a_{ij})_{n \times n}$ 称为\textbf{广义 Cartan 矩阵}（generalized Cartan matrix），若对一切 $i, j$ 满足 $a_{ii} = 2$，$i \neq j$ 时 $a_{ij} \le 0$，且 $a_{ij} = 0 \Leftrightarrow a_{ji} = 0$。取维数为 $2n - \rank A$ 的复向量空间 $\fh$ 连同线性无关集 $\{\alpha_1, \dots, \alpha_n\} \subset \fh^*$ 与 $\{h_1, \dots, h_n\} \subset \fh$ 使 $\alpha_j(h_i) = a_{ji}$，由 $\fh$ 与生成元 $e_i, f_i$（$1 \le i \le n$）按定理~\ref{thm:ch14-serre} 的关系 $[h, h'] = 0$、$[h, e_j] = \alpha_j(h)e_j$、$[h, f_j] = -\alpha_j(h)f_j$、$[e_i, f_j] = \delta_{ij}h_i$ 以及 Serre 关系 $(\ad e_i)^{1-a_{ji}}e_j = (\ad f_i)^{1-a_{ji}}f_j = 0$（$i \neq j$）定义的李代数 $\fg(A)$ 称为 \textbf{Kac--Moody 代数}（Kac--Moody algebra）。
+\end{definition}
+
+不可分解对称化广义 Cartan 矩阵按特征值符号恰分三类：有限型（即定理~\ref{thm:ch14-dynkin} 中的有限维单李代数）、\textbf{仿射型}（affine type，所有真主子式为正而 $\det A = 0$）与不定型。仿射型 Kac--Moody 代数具有极为具体的中心扩张实现：
+
+\begin{example}[未扭仿射李代数]\label{ex:ch14-affine-lie}
+  设 $\fg$ 为复有限维单李代数，$(\cdot, \cdot)$ 为规范化不变对称双线性型（使最高根 $\theta$ 满足 $(\theta, \theta) = 2$）。考虑\textbf{环路代数}（loop algebra）$L\fg \coloneqq \fg \otimes_\C \C[t, t^{-1}]$（括号为 $[x \otimes f, y \otimes g] = [x, y] \otimes fg$）。其上 $2$-上闭链 $\omega(x \otimes f, y \otimes g) \coloneqq (x, y)\operatorname{Res}_{t=0}(f'\,g\,dt)$ 给出 $H^2(L\fg, \C)$ 的生成元，相应的中心扩张再配以次数导子 $d = t\frac{d}{dt}$ 得到\textbf{未扭仿射李代数}（untwisted affine Lie algebra）
+  \[
+    \widehat{\fg} \coloneqq \bigl(\fg \otimes_\C \C[t, t^{-1}]\bigr) \oplus \C K \oplus \C d,
+  \]
+  括号由 $[K, \widehat{\fg}] = 0$、$[d, x \otimes t^m] = m\,(x \otimes t^m)$ 及
+  \[
+    [x \otimes t^m, y \otimes t^n] = [x, y] \otimes t^{m+n} + m\,\delta_{m+n,0}\,(x, y)\,K
+  \]
+  给出。$\widehat{\fg}$ 的 Cartan 子代数为 $\widehat{\fh} = \fh \oplus \C K \oplus \C d$，根系由实根 $\{\alpha + n\delta : \alpha \in \Phi, n \in \Z\}$ 与重数为 $\rank\fg$ 的虚根 $\{n\delta : n \in \Z \setminus \{0\}\}$ 组成（$\delta(d) = 1, \delta(\fh \oplus \C K) = 0$），增补单根 $\alpha_0 = \delta - \theta$ 后恰对应仿射 Dynkin 图 $\tilde X_r$（如 $\widehat{\fsl}_2$ 对应 $\tilde A_1$，广义 Cartan 矩阵为 $\begin{psmallmatrix}2 & -2 \\ -2 & 2\end{psmallmatrix}$）。仿射 Weyl 群为 $W_{\mathrm{aff}} = W \ltimes Q^\vee$，Weyl--Kac 分母公式给出 Dedekind $\eta$ 函数的乘积展开与 Macdonald 恒等式（衔接第~18.2 节模形式）。
+\end{example}
+
+与环路代数密切伴生的是圆周微分同胚的无穷小对称代数。复环面 $\C^\times$ 上的多项式向量场构成 \textbf{Witt 代数} $\mathfrak{w} \coloneqq \Der(\C[t, t^{-1}]) = \bigoplus_{n \in \Z} \C L_n$，其中 $L_n = -t^{n+1}\frac{d}{dt}$，满足 $[L_m, L_n] = (m - n)L_{m+n}$。可以计算 $H^2(\mathfrak{w}, \C) \cong \C$，其唯一的非平凡中心扩张即 \idxtarget{idx:ch14-virasoro}\textbf{Virasoro 代数}（Virasoro algebra）：
+\[
+  \mathrm{Vir} \coloneqq \bigoplus_{n \in \Z} \C L_n \oplus \C c, \qquad [c, L_n] = 0,
+\]
+\[
+  [L_m, L_n] = (m - n)L_{m+n} + \frac{m^3 - m}{12}\,\delta_{m+n,0}\,c.
+\]
+在 $\widehat{\fg}$ 的非临界水平（中心元 $K$ 作用为纯量 $k \neq -h^\vee$，$h^\vee$ 为对偶 Coxeter 数）最高权表示上，\textbf{Sugawara 构造}由正规序二次表达式自然构造出 $\mathrm{Vir}$ 的作用，其中心荷（$c$ 的特征值）为 $c = k\dim\fg/(k + h^\vee)$；这一联系构成了二维共形场论与顶点算子代数的代数支柱。
+
 % ============================================================================
 \section{符号镜像：由 Cartan 矩阵生成根系与 Weyl 群}\label{sec:ch14-code}
 % ============================================================================
@@ -582,7 +700,7 @@ theorem sl2_ef : br sl2E sl2F = sl2H := by decide
 \begin{masterbox}[分类不变量账本与跨章贯通]
   \begin{itemize}[leftmargin=1.6em]
     \item \textbf{完全不变量}：复半单李代数在同构下由根系完全分类，根系由 Cartan 矩阵（同时重排行列）或 Dynkin 图完全分类；单李代数对应连通图 $A_n,B_n,C_n,D_n,E_{6,7,8},F_4,G_2$。有限维表示完全可约（Weyl），不可约表示由支配整权分类（第~15.3 节）。有限 Coxeter 群由正定 Coxeter 图分类，Weyl 群恰为其中 $m_{ij}\in\{2,3,4,6\}$ 者。
-    \item \textbf{可解部分与障碍}：一般李代数由 Levi 分解约化为根基、Levi 子代数及其作用；分裂障碍在 $H^2$，模扩张障碍在 $H^1(\fg,\Hom(W,U))$，对半单 $\fg$ 均为零。可解李代数本身没有有限分类。
+    \item \textbf{可解部分、上同调与推广}：一般李代数由 Levi 分解约化为根基、Levi 子代数及其作用；Chevalley--Eilenberg 上同调与 Whitehead 第一、第二引理（$H^1 = H^2 = 0$）统一刻画 Weyl 完全可约性与 Levi 分裂，而 $H^2$ 的非零类导出仿射 Kac--Moody 代数 $\widehat\fg$ 与 Virasoro 代数的中心扩张；实半单李代数则由 Cartan 分解 $\fg = \mathfrak{k} \oplus \mathfrak{p}$ 与 Iwasawa 分解 $G = KAN$ 掌控。
     \item \textbf{ADE 的再现}：单边 Dynkin 图 $A_n,D_n,E_6,E_7,E_8$ 同时分类有限表示型箭图（第~4.2 节 Gabriel 定理，不可分解表示对应正根），其判据是同一个二次型的正定性。
     \item \textbf{长度函数的去向}：$\ell(w)$ 给出 $\GL_n$ 的 Bruhat 分解计数 $|\GL_n(\F_q)|=|B|\sum_{w\in S_n}q^{\ell(w)}$（第~16.1 节）；Coxeter 展示的二次形变给出 Hecke 代数，Serre 关系的 $q$-形变给出量子群 $U_q(\fg)$（第~16.3 节）。
     \item \textbf{几何与物理接口}：Casimir 元在 $U(\fg)$ 中居中心（第~15.2 节），紧李群 $\SU(n)$、$\Spin(n)$ 作为规范群与旋量结构出现于卷四·第~15--16 章；$B_n,D_n$ 的旋量表示来自 Clifford 代数（第~1.3 节）。

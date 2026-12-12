@@ -268,7 +268,95 @@
   对 $\|h\|_{L^{p'}} \le 1$ 取上确界即得 $\|f\|_{L^p} \lesssim_{n,p} \|Sf\|_{L^p}$。
 \end{proof}
 
-\noindent 频率局域化的核心优势在于\textbf{导数等价于尺度乘法}（\textbf{Bernstein 不等式}）：因 $\widehat{P_j f}$ 支集在 $|\xi| \asymp 2^j$，Young 卷积不等式给出 $\|\partial^\alpha P_j f\|_{L^q} \lesssim 2^{j(|\alpha| + n(\frac{1}{p}-\frac{1}{q}))}\|P_j f\|_{L^p}$（$1 \le p \le q \le \infty$），这是第~15 章 Sobolev/Besov 嵌入与第~17 章非线性 PDE 频率分析的基本工具。
+\noindent 频率局域化的核心优势在于\textbf{导数等价于尺度乘法}（\textbf{Bernstein 不等式}）：因 $\widehat{P_j f}$ 支集在 $|\xi| \asymp 2^j$，Young 卷积不等式给出 $\|\partial^\alpha P_j f\|_{L^q} \lesssim 2^{j(|\alpha| + n(\frac{1}{p}-\frac{1}{q}))}\|P_j f\|_{L^p}$（$1 \le p \le q \le \infty$），这是第~15 章 Sobolev/Besov 嵌入（定理~\ref{thm:ch15-fractional-embedding}）与第~17 章非线性 PDE 频率分析的基本工具。
+
+将上述二进频壳分解与 Calder\'on--Zygmund 奇异积分定理~\ref{thm:ch10-cz-sio} 相结合，即可在频率空间直接给出判定 $L^p$ 有界乘子的标准准则——\textbf{Mikhlin--H\"ormander 乘子定理}：
+
+\begin{theorem}[Mikhlin--H\"ormander Fourier 乘子定理]\label{thm:ch10-mikhlin-hormander}
+  \idxtarget{idx:mikhlin_hormander}设 $m \in L^\infty(\R^n)$，定义 $L^2(\R^n)$ 上的有界线性乘子算子 $\widehat{T_m f}(\xi) \coloneqq m(\xi)\widehat{f}(\xi)$。假设存在常数 $B > 0$ 使下列条件之一成立：
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{（Mikhlin 逐点条件）} 令 $k \coloneqq \lfloor n/2 \rfloor + 1$，$m \in C^k(\R^n \setminus \{0\})$ 且对一切多重指标 $|\alpha| \le k$ 均有
+    \[
+      \sup_{\xi \neq 0} |\xi|^{|\alpha|} \bigl|\partial^\alpha m(\xi)\bigr| \le B;
+    \]
+    \item \textbf{（H\"ormander Sobolev 条件）} 对上述光滑圆环截断 $\psi \in C_c^\infty(\{\frac{1}{2} \le |\xi| \le 2\})$ 及某个 Sobolev 指标 $s > n/2$，成立一致二进界
+    \[
+      \sup_{j \in \Z} \bigl\|m(2^j \cdot)\,\psi(\cdot)\bigr\|_{H^s(\R^n)} \le B.
+    \]
+  \end{enumerate}
+  则 $T_m$ 是弱 $(1, 1)$ 型算子，并对一切 $1 < p < \infty$ 唯一延拓为 $L^p(\R^n)$ 上的有界算子：$\|T_m f\|_{L^p(\R^n)} \le C_{n, p, s}\,B\,\|f\|_{L^p(\R^n)}$。
+\end{theorem}
+
+\begin{proof}
+  显然条件 (1) 蕴含 $s = \lfloor n/2 \rfloor + 1 > n/2$ 时的条件 (2)，且因 $\sum_j \psi(2^{-j}\xi) = 1$ 与 $H^s(\R^n) \hookrightarrow L^\infty(\R^n)$（$s > n/2$），恒有 $\|m\|_\infty \lesssim B$，从而 $\|T_m\|_{L^2 \to L^2} \lesssim B$。下证核 $K = \mathcal{F}^{-1} m$ 满足定理~\ref{thm:ch10-cz-sio} 的 H\"ormander 条件。
+
+  按二进单位分解拆写 $m(\xi) = \sum_{j \in \Z} m_j(\xi)$（$m_j(\xi) \coloneqq m(\xi)\psi(2^{-j}\xi)$），空间核相应拆为 $K(x) = \sum_{j \in \Z} K_j(x)$，其中 $K_j(x) = 2^{nj}\widetilde{K}_j(2^j x)$ 且 $\widetilde{K}_j \coloneqq \mathcal{F}^{-1}\bigl(m(2^j \cdot)\psi\bigr)$。由 Cauchy--Schwarz 不等式与 Plancherel 定理，对任意半径 $R \ge 0$（注意 $s > n/2$ 保证 $(1+|x|)^{-2s}$ 可积）：
+  \begin{align*}
+    \int_{|x| \ge R} |\widetilde{K}_j(x)|\,\dd x
+    &\le \left(\int_{|x| \ge R} (1 + |x|)^{-2s}\,\dd x\right)^{1/2} \bigl\|(1 + |x|)^s \widetilde{K}_j\bigr\|_{L^2} \\
+    &\lesssim (1 + R)^{-(s - n/2)}\,\|m(2^j\cdot)\psi\|_{H^s}
+     \lesssim B\,(1 + R)^{-(s - n/2)}.
+  \end{align*}
+  特别取 $R = 0$ 并对 $\nabla\widetilde{K}_j = \mathcal{F}^{-1}\bigl(2\pi i \xi\, m(2^j\xi)\psi(\xi)\bigr)$ 重复同一步骤（$\psi$ 紧支故乘以 $2\pi i \xi$ 不破坏 $H^s$ 界），得 $\|\nabla \widetilde{K}_j\|_{L^1} \lesssim B$。现固定 $y \neq 0$，将级数按频率与 $|y|^{-1}$ 的大小拆为低频与高频两段：
+  \begin{itemize}[leftmargin=1.6em]
+    \item \emph{低频段 $2^j |y| \le 1$}：由中值积分估计 $\int_{\R^n} |K_j(x-y) - K_j(x)|\,\dd x \le |y|\,\|\nabla K_j\|_{L^1} = 2^j |y|\,\|\nabla\widetilde{K}_j\|_{L^1} \lesssim B\, 2^j |y|$，对 $2^j |y| \le 1$ 几何求和得 $\lesssim B$；
+    \item \emph{高频段 $2^j |y| > 1$}：在 $|x| \ge 2|y|$ 上恒有 $|x - y| \ge |y|$，故 $\int_{|x|\ge 2|y|} |K_j(x-y) - K_j(x)|\,\dd x \le 2\int_{|u|\ge |y|} |K_j(u)|\,\dd u = 2\int_{|v|\ge 2^j|y|} |\widetilde{K}_j(v)|\,\dd v \lesssim B\,(2^j|y|)^{-(s - n/2)}$，因 $s - n/2 > 0$ 几何求和亦得 $\lesssim B$。
+  \end{itemize}
+  两段相加即证 $\int_{|x|\ge 2|y|} |K(x-y) - K(x)|\,\dd x \lesssim B$。调用定理~\ref{thm:ch10-cz-sio} 即得全部 $1 < p < \infty$ 有界性（例~\ref{ex:ch10-riesz} 的 Riesz 乘子 $-i\xi_j/|\xi|$ 与 Bessel 位势 $(1+|\xi|^2)^{-s/2}$ 皆为其直接特例）。
+\end{proof}
+
+\subsection{Besov 空间、Triebel--Lizorkin 空间与 Bony 仿积分解}
+
+为对标第~15 章 Sobolev 空间并处理第~17 章非线性 PDE 及第~21 章奇异随机微分方程中的函数乘积，我们引入非齐次 Littlewood--Paley 块算子：令低频投影 $\Delta_0 f \coloneqq \mathcal{F}^{-1}(\varphi\widehat{f})$（频域支集 $\{|\xi| \le 2\}$），对 $j \ge 1$ 令 $\Delta_j f \coloneqq P_j f = \mathcal{F}^{-1}(\psi_j \widehat{f})$（频域支集 $\{2^{j-1} \le |\xi| \le 2^{j+1}\}$），其中 $\varphi(\xi) + \sum_{j=1}^\infty \psi_j(\xi) \equiv 1$ 给出全空间分解 $f = \sum_{j=0}^\infty \Delta_j f$（在 $\Sch'(\R^n)$ 中）；同时记低频部分和 $S_m f \coloneqq \sum_{j=0}^{m-1} \Delta_j f$（$m \ge 1$，频域支集 $\{|\xi| \le 2^m\}$）。
+
+\begin{definition}[Besov 空间 $B^s_{p,q}$ 与 Triebel--Lizorkin 空间 $F^s_{p,q}$]\label{def:ch10-besov-tl}
+  \idxtarget{idx:besov_triebel_lizorkin}设正则度指标 $s \in \R$，$1 \le p, q \le \infty$。对缓增分布 $f \in \Sch'(\R^n)$，按“先空间 $L^p$、后频率 $\ell^q$”与“先频率 $\ell^q$、后空间 $L^p$”两种次序分别定义 \textbf{Besov 空间}（Besov space）与 \textbf{Triebel--Lizorkin 空间}（Triebel--Lizorkin space，要求 $p < \infty$）：
+  \begin{align*}
+    \|f\|_{B^s_{p, q}(\R^n)} &\coloneqq \left(\sum_{j=0}^{\infty} \Bigl(2^{js}\|\Delta_j f\|_{L^p(\R^n)}\Bigr)^q\right)^{1/q}, \\
+    \|f\|_{F^s_{p, q}(\R^n)} &\coloneqq \left\|\left(\sum_{j=0}^{\infty} \Bigl(2^{js}|\Delta_j f(\cdot)|\Bigr)^q\right)^{1/q}\right\|_{L^p(\R^n)}
+  \end{align*}
+  （当 $q = \infty$ 时 $\ell^q$ 求和改为 $\sup_{j \ge 0}$）。上述两空间均在等价范数意义下不依赖截断函数 $\varphi$ 的选取，且均为 Banach 空间。
+\end{definition}
+
+\begin{proposition}[经典函数空间的 Littlewood--Paley 统一刻画]\label{prop:ch10-besov-identities}
+  在范数等价意义下，有如下核心等同与嵌入（与第~15 章分数阶 Sobolev 与 Besov 理论完全衔接，参见定义~\ref{def:ch15-fractional-sobolev} 与定理~\ref{thm:ch15-fractional-embedding}）：
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{$L^2$-Sobolev 空间}：对一切 $s \in \R$，有 $B^s_{2, 2}(\R^n) = F^s_{2, 2}(\R^n) = H^s(\R^n)$（直接由 Plancherel 定理即见）；
+    \item \textbf{$L^p$-Sobolev 与 Bessel 位势空间}：对 $1 < p < \infty$ 与 $s \in \R$，由定理~\ref{thm:ch10-littlewood-paley} 与定理~\ref{thm:ch10-mikhlin-hormander} 得 $F^s_{p, 2}(\R^n) = (I - \Delta)^{-s/2} L^p(\R^n)$；特别地，对任意整数 $k \in \N_0$ 与 $1 < p < \infty$ 有 $F^k_{p, 2}(\R^n) = W^{k, p}(\R^n)$；
+    \item \textbf{H\"older--Zygmund 空间}：对非整数 $s > 0$，有 $B^s_{\infty, \infty}(\R^n) = C^{\lfloor s\rfloor,\, s - \lfloor s\rfloor}(\R^n)$（整数阶 $B^k_{\infty,\infty}$ 给出 Zygmund 空间 $\mathcal{C}^k_*$）；
+    \item \textbf{临界嵌入}：由 Bernstein 不等式，若 $1 \le p_1 \le p_2 \le \infty$ 且 $s_1 - \frac{n}{p_1} = s_2 - \frac{n}{p_2}$，则 $B^{s_1}_{p_1, q}(\R^n) \hookrightarrow B^{s_2}_{p_2, q}(\R^n)$；特别在临界阶处对 $1 \le p < \infty$ 有 $B^{n/p}_{p, 1}(\R^n) \hookrightarrow C_0(\R^n) \cap L^\infty(\R^n)$（$p = \infty$ 时为 $B^0_{\infty,1}(\R^n) \hookrightarrow C_b(\R^n)$），弥补了 $W^{n/p, p} \not\hookrightarrow L^\infty$ 的端点缺口。
+  \end{enumerate}
+\end{proposition}
+
+当非线性偏微分方程或随机偏微分方程中出现两个低正则函数的乘积 $f g$ 时，借助非齐次二进块将其按频率高低关系拆分为三项，即为 \textbf{Bony 仿积分解}（paraproduct decomposition）：
+
+\begin{theorem}[Bony 仿积分解与双线性正则估计]\label{thm:ch10-bony}
+  \idxtarget{idx:bony_paraproduct}对两个缓增分布 $f, g \in \Sch'(\R^n)$，将乘积 $fg = \sum_{j, k \ge 0} \Delta_j f \cdot \Delta_k g$ 形式地拆分为三项：
+  \[
+    f g = T_f g + T_g f + R(f, g),
+  \]
+  其中\textbf{仿积算子}（paraproduct）与\textbf{共振余项}（resonant remainder）分别定义为
+  \begin{align*}
+    T_f g &\coloneqq \sum_{k = 3}^{\infty} (S_{k-2} f)\,(\Delta_k g), \\
+    T_g f &\coloneqq \sum_{j = 3}^{\infty} (S_{j-2} g)\,(\Delta_j f), \\
+    R(f, g) &\coloneqq \sum_{|j - k| \le 2} (\Delta_j f)\,(\Delta_k g).
+  \end{align*}
+  则成立如下频率局域化与正则估计（设 $1 \le p, p_1, p_2, q, q_1, q_2 \le \infty$ 且 $\frac{1}{p} = \frac{1}{p_1} + \frac{1}{p_2},\; \frac{1}{q} = \frac{1}{q_1} + \frac{1}{q_2}$）：
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{仿积无条件良定义}：每项 $(S_{k-2} f)(\Delta_k g)$ 的频率支集仍严格落在二进圆环 $\{2^{k-2} \le |\zeta| \le \frac{9}{4} \cdot 2^k\}$ 内。对一切 $s \in \R$ 有 $\|T_f g\|_{B^s_{p,q}} \lesssim \|f\|_{L^\infty}\|g\|_{B^s_{p,q}}$；更一般地，当 $s_1 < 0$ 时有 $\|T_f g\|_{B^{s_1 + s_2}_{p, q}} \lesssim \|f\|_{B^{s_1}_{p_1, q_1}} \|g\|_{B^{s_2}_{p_2, q_2}}$。
+    \item \textbf{共振项需正正则度之和}：每项 $(\Delta_j f)(\Delta_k g)$（$|j-k| \le 2$）的频率支集落入包含原点的球 $\{|\zeta| \le 5 \cdot 2^{\min(j,k)+1}\}$（高频相互抵消产生低频）。当且仅当\textbf{正则度之和严格为正} $s_1 + s_2 > 0$ 时，共振级数绝对收敛并满足
+    \[
+      \|R(f, g)\|_{B^{s_1 + s_2}_{p, q}} \lesssim \|f\|_{B^{s_1}_{p_1, q_1}}\,\|g\|_{B^{s_2}_{p_2, q_2}}.
+    \]
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}[证明核心机制]
+  (1) 由卷积频率支集加法，$(S_{k-2} f)(\Delta_k g)$ 的 Fourier 支集位于 $\{|\xi| \le 2^{k-2}\} + \{2^{k-1} \le |\eta| \le 2^{k+1}\} \subseteq \{2^{k-2} \le |\zeta| \le \frac{9}{4}\cdot 2^k\}$，故对每个固定的 $\ell$，$\Delta_\ell(T_f g)$ 至多与有限个相邻指标 $|k - \ell| \le 3$ 相互作用。利用 H\"older 不等式与 $\|S_{k-2} f\|_{L^\infty} \lesssim \|f\|_{L^\infty}$（当 $s_1 < 0$ 时，由 $2^{k s_1}\|S_{k-2} f\|_{L^{p_1}} \le \sum_{j < k-2} 2^{(k-j)s_1}\bigl(2^{j s_1}\|\Delta_j f\|_{L^{p_1}}\bigr)$ 对 $k$ 施用离散 Young 卷积得 $\ell^{q_1}$ 界，再与 $\Delta_k g$ 的 $\ell^{q_2}$ 界作 H\"older 配对）即得仿积界。
+  (2) 对共振项，$\Delta_\ell(R(f, g))$ 仅接收满足 $2^{\min(j,k)} \gtrsim 2^\ell$ 的高频对贡献。于是 $2^{\ell(s_1+s_2)}\|\Delta_\ell R(f,g)\|_{L^p} \lesssim \sum_{k \ge \ell - 4} 2^{(\ell - k)(s_1 + s_2)} \bigl(2^{k s_1}\|\Delta_k f\|_{L^{p_1}}\bigr)\bigl(2^{k s_2}\|\widetilde{\Delta}_k g\|_{L^{p_2}}\bigr)$；因 $s_1 + s_2 > 0$，离散卷积核 $2^{-m(s_1+s_2)}\mathbf{1}_{m \ge -4} \in \ell^1$，应用 Young 离散卷积不等式即证。
+\end{proof}
+
+Bony 分解在现代非线性分析中具有两项标志性推论：(1) 对 $s > 0$，合并三项立得第~17 章非线性 PDE 常用的\textbf{温和乘积估计（Moser 估计）} $\|fg\|_{H^s} \lesssim \|f\|_{L^\infty}\|g\|_{H^s} + \|g\|_{L^\infty}\|f\|_{H^s}$（从而 $H^s(\R^n)$ 在 $s > n/2$ 时构成 Banach 代数）；(2) 当 $s_1 + s_2 \le 0$ 时，仿积 $T_f g$ 与 $T_g f$ 仍无障碍良定义，全部奇异性仅集中于共振项 $R(f, g)$——例如对正则度为 $\alpha$ 的随机路径与 $\alpha - 1$ 阶导数的乘积，条件 $s_1 + s_2 = 2\alpha - 1 > 0 \iff \alpha > \frac{1}{2}$ 正是第~21 章 Young 积分与粗糙路径理论的精确临界阈值。
 
 \subsection{端点空间 \texorpdfstring{$H^1(\R^n)$}{H1(Rn)} 与 \texorpdfstring{$\BMO(\R^n)$}{BMO(Rn)} 及其 Fefferman 对偶}
 

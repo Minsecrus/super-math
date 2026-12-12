@@ -96,6 +96,82 @@
 (2) 令 $v$ 接地（电势置零），电势方程化为 $L_{-v}\phi=e_u$（删去 $v$ 分量），故有效电阻 $R_{\mathrm{eff}}(u,v)=\phi_u = e_u^\top L_{-v}^{-1} e_u = (e_u-e_v)^\top L^+(e_u-e_v)$。补加边 $uv$ 使接地矩阵变为 $L_{-v}+e_u e_u^\top$，由矩阵行列式引理 $\det(L_{-v}+e_u e_u^\top)=\det(L_{-v})\bigl(1+e_u^\top L_{-v}^{-1}e_u\bigr)=\tau(G)\bigl(1+R_{\mathrm{eff}}(u,v)\bigr)$。
 \end{proof}
 
+有效电阻不仅是随机生成树边缘概率（在无权连通图中，由矩阵树定理知边 $e$ 落入均匀随机生成树的概率恰为 $R_{\mathrm{eff}}(e)$），更是稠密图\term{谱稀疏化}（spectral sparsification）的核心重要性权重。对一般正权连通图 $G=(V,E,w)$，其组合 Laplacian 为 $L_G\coloneqq\sum_{e\in E} w_e b_e b_e^\top$（$b_e=e_u-e_v$），边 $e$ 的无量纲\term{电学杠杆分数}定义为 $\tau_e\coloneqq w_e R_{\mathrm{eff}}(e)=w_e b_e^\top L_G^+ b_e$。对全图求和立得 \term{Foster 恒等式}：
+\begin{equation}\label{eq:ch6-foster}
+  \sum_{e\in E} w_e R_{\mathrm{eff}}(e)
+  = \Tr\!\Bigl(L_G^+\sum_{e\in E} w_e b_e b_e^\top\Bigr)
+  = \Tr(L_G^+ L_G) = n - 1.
+\end{equation}
+
+\begin{definition}[$(1\pm\varepsilon)$-谱稀疏化图]\label{def:ch6-spectral-sparsifier}\idxtarget{idx:ch6-spectral-sparsifier}
+设 $G=(V,E,w)$ 为正权无向图，$\varepsilon\in(0,1)$。若带正权子图 $H=(V,E_H,w_H)$（$E_H\subseteq E$）在半正定 Loewner 序下满足
+\begin{equation}\label{eq:ch6-spec-spar}
+\begin{aligned}
+  &(1-\varepsilon)\,L_G \preceq L_H \preceq (1+\varepsilon)\,L_G \\
+  &\Longleftrightarrow\ \forall x\in\R^n,\ (1-\varepsilon)\,x^\top L_G x \le x^\top L_H x \le (1+\varepsilon)\,x^\top L_G x,
+\end{aligned}
+\end{equation}
+则称 $H$ 为 $G$ 的 \term{$(1\pm\varepsilon)$-谱稀疏化图}（spectral sparsifier）。
+\end{definition}
+
+谱稀疏化严格强于割稀疏化（后者仅对指示向量 $x\in\{0,1\}^n$ 要求近似）：由 Courant--Fischer 变分原理，\eqref{eq:ch6-spec-spar} 同时在 $1\pm\varepsilon$ 因子内保持全部 Laplacian 特征值、任意割容量、任意顶点对的有效电阻以及二次型能量。下面的定理表明，任何稠密至 $\Theta(n^2)$ 条边的图都存在近线性乃至严格线性边数的谱稀疏化图。
+
+\begin{theorem}[有效电阻采样与 BSS 线性规模谱稀疏化定理]\label{thm:ch6-spectral-sparsification}\idxtarget{idx:ch6-bss-sparsification}
+设 $G=(V,E,w)$ 为 $n$ 顶点正权连通无向图，$\varepsilon\in(0,1)$。
+\begin{enumerate}
+  \item \textbf{有效电阻采样（$O(n\log n/\varepsilon^2)$ 条边）}：按概率分布 $p_e\coloneqq \frac{w_e R_{\mathrm{eff}}(e)}{n-1}$（由 \eqref{eq:ch6-foster} 归一化）独立有放回抽取 $q\ge \lceil 6\varepsilon^{-2}(n-1)\ln(2n/\delta)\rceil$ 条边 $e_1,\dots,e_q$，每次将所抽边以重加权系数 $\frac{w_{e_t}}{q p_{e_t}}$ 累加入图 $H$（即 $L_H=\frac{1}{q}\sum_{t=1}^q \frac{w_{e_t}}{p_{e_t}} b_{e_t} b_{e_t}^\top$）。则以至少 $1-\delta$ 的概率，$H$ 是 $G$ 的 $(1\pm\varepsilon)$-谱稀疏化图（合并重边后至多含 $q=O(\varepsilon^{-2}n\log n)$ 条边）。
+  \item \textbf{Batson--Spielman--Srivastava（BSS）线性规模谱稀疏化（$O(n/\varepsilon^2)$ 条边）}：对任意参数 $d>1$，存在可在多项式时间内确定性构造的重加权子图 $H$，其边数至多为 $\lceil d(n-1)\rceil$，且满足谱近似界
+  \begin{equation}\label{eq:ch6-bss}
+    \left(1 - \frac{1}{\sqrt{d}}\right)^2 L_G
+    \preceq L_H \preceq
+    \left(1 + \frac{1}{\sqrt{d}}\right)^2 L_G
+  \end{equation}
+  （适当缩放权重并取 $d=\Theta(\varepsilon^{-2})$ 即得边数为 $O(n/\varepsilon^2)$ 的 $(1\pm\varepsilon)$-谱稀疏化图）。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(1) 各向同性归约与矩阵 Chernoff 界}：令投影阵 $\Pi\coloneqq L_G^+ L_G = I - \frac{1}{n}\mathbf{1}\mathbf{1}^\top$（即 $\mathbf{1}^\perp$ 上的正交投影），并对每条边定义归一化向量 $v_e\coloneqq \sqrt{w_e}\,(L_G^+)^{1/2} b_e\in\mathbf{1}^\perp$。直接检验：
+\[
+  \sum_{e\in E} v_e v_e^\top = (L_G^+)^{1/2} L_G (L_G^+)^{1/2} = \Pi,
+  \qquad
+  \|v_e\|_2^2 = w_e b_e^\top L_G^+ b_e = w_e R_{\mathrm{eff}}(e) = (n-1)p_e.
+\]
+由于 $\ker L_H\supseteq \operatorname{span}\{\mathbf{1}\}=\ker L_G$，不等式 \eqref{eq:ch6-spec-spar} 等价于在子空间 $\mathbf{1}^\perp$ 上成立 $(1-\varepsilon)\Pi \preceq (L_G^+)^{1/2} L_H (L_G^+)^{1/2} \preceq (1+\varepsilon)\Pi$。将左端写成独立同分布随机半正定矩阵之和 $\sum_{t=1}^q Y_t$，其中 $Y_t\coloneqq \frac{1}{q p_{e_t}} v_{e_t} v_{e_t}^\top$。计算期望与一致谱范数上界：
+\[
+  \E\Bigl[\sum_{t=1}^q Y_t\Bigr] = \sum_{e\in E} p_e\cdot\frac{v_e v_e^\top}{p_e} = \Pi,
+  \qquad
+  \|Y_t\|_2 = \frac{\|v_{e_t}\|_2^2}{q p_{e_t}} = \frac{n-1}{q} \eqqcolon R.
+\]
+按有效电阻采样恰使每个随机秩一矩阵 $Y_t$ 的算子范数都精准对齐为同一极小常数 $R=(n-1)/q$（参见卷六·第~4 章杠杆分数采样）。调用矩阵 Chernoff 不等式（卷六·第~15 章）：对独立半正定矩阵之和 $\sum_{t=1}^q Y_t$（满足 $0\preceq Y_t\preceq R\Pi$ 与 $\E[\sum Y_t]=\Pi$），其全部非零特征值偏离 $1$ 超过 $\varepsilon$ 的概率满足
+\[
+  \Prob\!\bigl[\|\textstyle\sum_{t=1}^q Y_t - \Pi\|_2 > \varepsilon\bigr]
+  \le 2(n-1)\exp\!\left(-\frac{\varepsilon^2}{3R}\right)
+  = 2(n-1)\exp\!\left(-\frac{\varepsilon^2 q}{3(n-1)}\right).
+\]
+代入 $q\ge 6\varepsilon^{-2}(n-1)\ln(2n/\delta)$（实际 $3\varepsilon^{-2}(n-1)\ln(2n/\delta)$ 已足），失效概率不超过 $\delta$。
+
+\textbf{(2) BSS 双障碍势函数论证骨架}：在各向同性化后（$\sum_{e\in E} v_e v_e^\top=\Pi$，工作于 $n-1$ 维空间 $\mathbf{1}^\perp$），从 $A_0=0$ 出发逐次选取一条边 $e_t$ 与正权 $s_t>0$ 更新 $A_{t+1}=A_t + s_t v_{e_t} v_{e_t}^\top$，共行 $T=\lceil d(n-1)\rceil$ 步。引入控制最大与最小特征值的上下\term{障碍势函数}（barrier potentials）：
+\[
+  \Phi^u(A) \coloneqq \Tr\bigl((u\Pi - A)^{-1}\bigr),
+  \qquad
+  \Phi_\ell(A) \coloneqq \Tr\bigl((A - \ell\Pi)^{-1}\bigr),
+\]
+要求全程保持 $\ell_t\Pi \prec A_t \prec u_t\Pi$ 且 $\Phi^{u_t}(A_t)\le \varepsilon_u$、$\Phi_{\ell_t}(A_t)\le \varepsilon_\ell$。每步将上界右移 $\delta_u$、下界右移 $\delta_\ell$（满足 $0<\delta_\ell<\delta_u$），由 Sherman--Morrison 秩一求逆公式，加入 $s v_e v_e^\top$ 保持双障碍不增的充要条件可化为两个关于 $v_e$ 的二次型不等式 $L(v_e)\ge s^{-1} \ge U(v_e)$。对所有边 $e\in E$ 求和并利用 $\sum_{e\in E} v_e v_e^\top = \Pi$ 与迹恒等式，可证当 $\delta_u,\delta_\ell,\varepsilon_u,\varepsilon_\ell$ 满足临界配平条件时必有 $\sum_e L(v_e) \ge \sum_e U(v_e)$，从而由平均原理必存在至少一条边 $e$ 与权 $s>0$ 同时满足 $L(v_e)\ge s^{-1}\ge U(v_e)$。迭代 $T=\lceil d(n-1)\rceil$ 步后，上界特征值与下界特征值之比不超过 $\bigl(\frac{\sqrt{d}+1}{\sqrt{d}-1}\bigr)^2$，适当常数重标即得 \eqref{eq:ch6-bss}。
+\end{proof}
+
+当取 $G=K_n$ 时，定理~\ref{thm:ch6-spectral-sparsification}(2) 给出的稀疏化图仅有 $O(n/\varepsilon^2)$ 条边却在 $1\pm\varepsilon$ 内逼近完全图的所有非零特征值，其谱性质与第~6.3 节的 Ramanujan 扩图遥相呼应。
+
+\begin{remark}[近线性时间 Laplacian 线性方程组求解器]\label{rem:ch6-laplacian-solver}\idxtarget{idx:ch6-laplacian-solver}
+对称对角占优（SDD）线性系统与图 Laplacian 方程 $L_G x = b$（$b\perp\mathbf{1}$）的求解是图算法、电网络分析与离散偏微分方程的核心子程序。将谱稀疏化与数值线性代数相结合，可将求解精度 $\varepsilon$ 的时间复杂度从稠密消元的 $O(n^3)$ 降至近线性 $\widetilde{O}(m\log(1/\varepsilon))$（Spielman--Teng 框架及其简化版本），其三大技术支柱环环相扣：
+\begin{enumerate}
+  \item \textbf{谱预处理与低伸展生成树}：借助低伸展生成树（low-stretch spanning tree）加少量非树边构造超稀疏谱预处理器 $L_H$，使广义条件数 $\kappa(L_H^+ L_G)$ 降至常数或 $\polylog n$，从而配合预条件共轭梯度法（卷六·第~3 章）在 $O(\sqrt{\kappa}\log(1/\varepsilon))$ 次稀疏矩阵-向量乘内收敛；
+  \item \textbf{稀疏 Cholesky / Schur 补递归消除}：在消去低度顶点（或树状分支）时，利用定理~\ref{thm:ch6-spectral-sparsification} 对消元产生的稠密 Schur 补团边作局部谱稀疏化，防止边数膨胀，从而以对数层递归保持每层 $O(n\,\polylog n)$ 边规模；
+  \item \textbf{Johnson--Lindenstrauss 近似有效电阻}：注意到 $R_{\mathrm{eff}}(u,v)=\|(L_G^+)^{1/2}(e_u-e_v)\|_2^2 = \|W^{1/2} B L_G^+ (e_u-e_v)\|_2^2$，借助卷六·第~15 章的 Johnson--Lindenstrauss 随机投影矩阵 $Q\in\R^{k\times m}$（$k=O(\varepsilon^{-2}\log n)$），仅需求解 $k$ 个形如 $L_G z_j = (Q W^{1/2} B)^\top e_j$ 的 Laplacian 方程，即可在 $\widetilde{O}(m/\varepsilon^2)$ 时间内同时近似全图所有边的有效电阻，从而与采样稀疏化形成自举闭环。
+\end{enumerate}
+近线性 Laplacian 求解器进而成为第~7 章现代近线性时间最大流、最小费用流与内点法（卷六·第~11 章）的底层数值引擎。
+\end{remark}
+
 \begin{example}[$n$-圈 $C_n$ 的完整谱与 $3$-维立方体 $Q_3$ 的谱分解]\label{ex:ch6-cycle-cube}
 \begin{enumerate}
   \item 在 $2$-正则 $n$-圈 $C_n$（顶点标号 $\Z/n\Z$）上，由第~5 章循环群特征标 $u_k(j)=e^{2\pi i kj/n}$ 立得 $A u_k = 2\cos(\frac{2\pi k}{n})u_k$（$0\le k<n$）。于是归一化 Laplacian 特征值为 $\lambda=1-\cos(\frac{2\pi k}{n})$，第二小特征值为

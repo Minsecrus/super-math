@@ -306,7 +306,40 @@ $$
 
 由此每个 $c \downarrow G$ 均有始对象，故 $G$ 必有左伴随。 $\blacksquare$
 
-凭借 GAFT（以及进一步去掉解集假设的**特殊伴随函子定理 SAFT**），无需手写繁复的生成元与关系，即可直接证明常见代数遗忘函子（如 $\mathbf{Grp} \to \mathbf{Set}$、$\mathbf{Grp} \to \mathbf{Mon}$、$\mathbf{Ring} \to \mathbf{Set}$）皆有左伴随（利用生成子群基数上界 $\max(|\mathbb{N}|, |A|)$ 构造弱始集），并由 SAFT 直接导出拓扑学中的 **Stone–\v{C}ech 紧化** $\beta : \mathbf{Top} \to \mathbf{CptHff}$（嵌入到 $[0,1]^{\mathbf{Top}(X,[0,1])}$ 的闭包）。
+借助 GAFT，无需手写繁复的生成元与关系，即可直接证明常见代数遗忘函子（如 $\mathbf{Grp} \to \mathbf{Set}$、$\mathbf{Grp} \to \mathbf{Mon}$、$\mathbf{Ring} \to \mathbf{Set}$）皆有左伴随（利用生成子群基数上界 $\max(|\mathbb{N}|, |A|)$ 构造弱始集）。在拓扑学与泛函分析中，解集条件往往不易直接验证；如果对源范畴 $\mathcal{D}$ 施加更强的“余生成”与“良幂”小性控制，则可彻底消去解集假设，得到更加易用的特殊伴随函子定理。
+
+称范畴 $\mathcal{D}$ 为**良幂的**（well-powered），若其每个对象的子对象同构类 $\operatorname{Sub}_{\mathcal{D}}(d)$ 皆为小集合；称对象小集 $\mathcal{G} \subseteq \operatorname{Ob}(\mathcal{D})$ 为**余生成集**（cogenerating set，亦称余分离集），若对 $\mathcal{D}$ 中任意两条不同平行态射 $u \neq v : x \rightrightarrows y$，都存在 $g \in \mathcal{G}$ 与态射 $h : y \to g$ 使 $h \circ u \neq h \circ v$。
+
+> [!IMPORTANT] 定理 6.11（Freyd 特殊伴随函子定理（SAFT））
+> 设 $\mathcal{D}$ 为局部小、完备且良幂的范畴，并且拥有一个小余生成集 $\mathcal{G}$；设 $\mathcal{C}$ 为局部小范畴，$G : \mathcal{D} \to \mathcal{C}$ 为函子。则：
+>
+> $$
+> G \text{ 存在左伴随} \quad \Longleftrightarrow \quad G \text{ 保持一切小极限}.
+> $$
+
+**证明主干.** 只需证充分性。固定 $c \in \mathcal{C}$，分三步构造逗号范畴 $c \downarrow G$ 的始对象：
+
+1. **逗号范畴完备且良幂**：因 $G$ 保持小极限，遗忘投影 $P_c : (c \downarrow G) \to \mathcal{D}$ 创造一切小极限，故 $c \downarrow G$ 局部小且完备；又 $P_c$ 保持并反映单态射（单态射可由拉回刻画），故由 $\mathcal{D}$ 良幂推知 $c \downarrow G$ 亦良幂。
+2. **构造极小子对象 $0_c$**：因 $\mathcal{G}$ 与每个态射集 $\mathcal{C}(c, Gg)$ 均为小集合，在 $c \downarrow G$ 中形成小积
+    
+$$
+P \;\coloneqq\; \prod_{g \in \mathcal{G}} \prod_{f \in \mathcal{C}(c, Gg)} (g, f).
+$$
+
+    再由 $c \downarrow G$ 良幂，$P$ 的全体子对象构成小集，取其广义拉回（交）得极小子对象 $m : 0_c \hookrightarrow P$。
+3. **验证 $0_c$ 为始对象**：*唯一性*——对任意平行对 $u, v : 0_c \rightrightarrows x$，其等化子 $e : E \hookrightarrow 0_c$ 复合 $m$ 仍为 $P$ 的子对象，故 $m$ 分解通过 $m \circ e$，即存在 $s : 0_c \to E$ 使 $m \circ e \circ s = m$；由 $m$ 单得 $e \circ s = \mathrm{id}_{0_c}$，从而 $e$ 既为单态射又为分裂满态射（同构），故 $u = v$。*存在性*——对任意对象 $(d, \alpha : c \to Gd)$，形成小积 $K \coloneqq \prod_{g \in \mathcal{G}} \prod_{h \in \mathcal{D}(d, g)} (g, Gh \circ \alpha)$。由于 $\mathcal{G}$ 为余生成集，典范态射 $\iota : (d, \alpha) \to K$（分量为 $h$）必为单态射；另一方面，将每个 $(g, h)$-分量取为 $P$ 到因子 $(g, Gh \circ \alpha)$ 的投影，给出态射 $q : P \to K$。作 $\iota$ 沿 $q$ 的拉回得子对象 $Q = P \times_K (d, \alpha) \hookrightarrow P$；因 $0_c$ 为 $P$ 的最小子对象，$m$ 分解通过 $Q$，复合拉回投影即得态射 $0_c \to Q \to (d, \alpha)$。
+
+故每个 $c \downarrow G$ 皆有始对象，$G$ 必存在左伴随。 $\blacksquare$
+
+#### 例 6.12（SAFT 与 Stone–\v{C}ech 紧化）
+
+考察紧 Hausdorff 空间满包含 $U : \mathbf{cHaus} \hookrightarrow \mathbf{Top}$（$\mathbf{cHaus}$ 亦记作 $\mathbf{CptHff}$）：
+
+- **完备与保极限**：由 Tychonoff 定理，任意族紧 Hausdorff 空间的乘积仍紧 Hausdorff；平行连续映射的等化子为闭子空间，仍紧 Hausdorff。故 $\mathbf{cHaus}$ 完备且 $U$ 保持一切小极限。
+- **良幂性**：$\mathbf{cHaus}$ 中的单态射为单射连续映射，因源紧靶 Hausdorff 故必为闭嵌入，从而任一对象 $X$ 的子对象与其闭子集族一一对应（构成小集合），故良幂。
+- **单对象余生成集**：由 Urysohn 引理，任意紧 Hausdorff 空间皆正规，连续函数 $X \to [0, 1]$ 分离任意两点，因此单元素集 $\{[0, 1]\}$ 构成余生成集。
+
+由定理 6.11，包含函子 $U$ 必有左伴随反射子 $\beta : \mathbf{Top} \to \mathbf{cHaus}$，即 **Stone–\v{C}ech 紧化**（详见卷二·第 2 章）；而且 SAFT 证明中的极小子对象构造直接给出了显式模型：$\beta X$ 恰为求值映射 $X \to [0, 1]^{\mathbf{Top}(X, [0, 1])}$ 之像在积空间中的闭包。
 
 ## 6.5 代码与类型镜像：Haskell 的 Adjunction 类型类与单子伏笔
 
@@ -392,10 +425,10 @@ const galoisCeil = (r: number, n: number): boolean =>
 > [!WARNING] 伴随理论的三大高频误区
 > 1. **左右方向与对偶反转**：在 $\mathcal{D}(Fc, d) \cong \mathcal{C}(c, Gd)$ 中，$F$ 在 $\operatorname{Hom}$ 的**左**边故为左伴随，$G$ 在**右**边故为右伴随。牢记口诀 **RAPL / LAPC**（右伴随保极限，左伴随保余极限）。特别注意：对偶化伴随 $F \dashv G$ 时，我们同时反转了 $\mathcal{C}$ 与 $\mathcal{D}$ 的箭头，因此得到 $G^{\mathrm{op}} \dashv F^{\mathrm{op}}$——左伴随是把余极限映成*余极限*，切勿与逆变可表函子“把余极限变成极限”混淆。
 > 2. **范畴等价的 $(\eta, \varepsilon)$ 未必自动满足三角恒等式**：若 $(F, G, \eta, \varepsilon)$ 是一个范畴等价，虽必有 $F \dashv G$ 且 $G \dashv F$，但原始给定的 $\eta$ 和 $\varepsilon$ 未必恰好满足三角恒等式，必须按命题 6.5(3) 修正其中一个才能构成伴随等价。
-> 3. **保极限并不自动推出存在左伴随**：仅靠 $G : \mathcal{D} \to \mathcal{C}$ 连续不足以保证左伴随存在（即使 $\mathcal{C} = \mathbf{1}$，$G : \mathcal{D} \to \mathbf{1}$ 永远保极限，却仅当 $\mathcal{D}$ 有始对象时才有左伴随）。必须同时具备 $\mathcal{D}$ 的完备性与解集等大小控制条件（定理 6.10）。
+> 3. **保极限并不自动推出存在左伴随**：仅靠 $G : \mathcal{D} \to \mathcal{C}$ 连续不足以保证左伴随存在（即使 $\mathcal{C} = \mathbf{1}$，$G : \mathcal{D} \to \mathbf{1}$ 永远保极限，却仅当 $\mathcal{D}$ 有始对象时才有左伴随）。必须同时具备 $\mathcal{D}$ 的完备性与解集或良幂余生成集等大小控制条件（定理 6.10 与定理 6.11）。
 
 > [!NOTE] 多维透视：理解伴随函子的四重视角
-> - **转置与存在性视角**：以态射集自然双射与“拉直 S 形弦图”的三角恒等式建立直接运算直觉，再以四行米田论证证明 RAPL 定理，并经由弱始解集构造出 Freyd 一般伴随函子存在定理（GAFT）。
+> - **转置与存在性视角**：以态射集自然双射与“拉直 S 形弦图”的三角恒等式建立直接运算直觉，再以四行米田论证证明 RAPL 定理，并经由弱始解集与良幂余生成集构造出 Freyd 一般与特殊伴随函子定理（GAFT / SAFT）。
 > - **高阶结构与反射视角**：将自由构造、Frobenius 互反、Lawvere 逻辑量词、反射子范畴、同调正合性与单纯集神经嵌入统一到伴随演算框架之中，揭示伴随在 2-范畴与现代数学中的核心地位。
 > - **具体模型与序论视角**：借助自由路径范畴 $P \dashv U$ 将单位嵌入、余单位求值与三角恒等式细算到底，并经由偏序集伴随定理与 Galois 连接直观呈现凸包、拓扑闭包等最优逼近构造。
 > - **等价弱化与计算视角**：把伴随视为“范畴等价向单向最优妥协的自然松弛”，统摄乘积、余积与指数柯里化，并借 `Adjunction` 引出下一编核心——**单子与余单子**。

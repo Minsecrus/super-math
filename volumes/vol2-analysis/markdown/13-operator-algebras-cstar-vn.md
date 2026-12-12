@@ -55,7 +55,7 @@ $$
 
 注意我们甚至*无需事先假设 $\chi$ 连续*：因为任意 $\chi \in \Delta(A)$ 必满足 $\chi(1) = 1$ 且 $a - \chi(a)1 \in \ker\chi$ 必不可逆（否则 $1 \in \ker\chi$），故 $\chi(a) \in \sigma_A(a)$，立得自动连续界 $|\chi(a)| \le r(a) \le \|a\|$ 且 $\|\chi\|_{A^*} = 1$。而且映射 $\chi \mapsto \ker\chi$ 建立起 $\Delta(A)$ 与 $A$ 的全体极大理想 $\operatorname{Max}(A)$ 之间的一一对应（若 $\mathfrak{m}$ 为极大理想，其闭包因不含可逆元开球 $B_1(1)$ 故仍为真理想，因此 $\mathfrak{m}$ 自动闭；商空间 $A/\mathfrak{m}$ 为 Banach 域，由 Gelfand–Mazur 定理 13.2(2) 得 $A/\mathfrak{m} \cong \mathbb{C}$，商投影即为对应特征标 $\chi$）。
 
-进一步，$\Delta(A)$ 作为对偶闭单位球 $B_{A^*}$ 中的子集，由条件 $\chi(1) = 1$ 与 $\chi(ab) - \chi(a)\chi(b) = 0$（$\forall a, b \in A$）截出，因而在弱$^*$ 拓扑 $\sigma(A^*, A)$ 下必为闭集——由 Banach–Alaoglu 定理（定理 11.11），**$\Delta(A)$ 是非空紧致 Hausdorff 空间**。定义 **Gelfand 变换** $\Gamma : A \to C(\Delta(A))$ 为
+进一步，$\Delta(A)$ 作为对偶闭单位球 $B_{A^*}$ 中的子集，由条件 $\chi(1) = 1$ 与 $\chi(ab) - \chi(a)\chi(b) = 0$（$\forall a, b \in A$）截出，因而在弱$^*$ 拓扑 $\sigma(A^*, A)$ 下必为闭集——由 Banach–Alaoglu 定理（定理 11.12），**$\Delta(A)$ 是非空紧致 Hausdorff 空间**。定义 **Gelfand 变换** $\Gamma : A \to C(\Delta(A))$ 为
 
 $$
 \Gamma(a)(\chi) = \widehat{a}(\chi) \coloneqq \chi(a) \qquad (a \in A,\; \chi \in \Delta(A)).
@@ -99,7 +99,7 @@ $$
 
   故 $\|\widehat{b}\|_\infty = \|b\|$。等距性自动保证 $\Gamma$ 单射且像 $\Gamma(A)$ 在 $C(\Delta(A))$ 中范数闭。
 
-  **第三步（满射性）**：$\Gamma(A) \subseteq C(\Delta(A))$ 是含常函数 $\mathbf{1} = \widehat{1}$、对复共轭封闭（第一步）且分离 $\Delta(A)$ 点的闭子代数（若 $\chi_1 \neq \chi_2$ 则必存在 $a \in A$ 使 $\widehat{a}(\chi_1) \neq \widehat{a}(\chi_2)$）。由复数版 Stone–Weierstrass 定理（定理 2.13 及第 2.3 节陷阱注记），$\Gamma(A) = C(\Delta(A))$。 $\blacksquare$
+  **第三步（满射性）**：$\Gamma(A) \subseteq C(\Delta(A))$ 是含常函数 $\mathbf{1} = \widehat{1}$、对复共轭封闭（第一步）且分离 $\Delta(A)$ 点的闭子代数（若 $\chi_1 \neq \chi_2$ 则必存在 $a \in A$ 使 $\widehat{a}(\chi_1) \neq \widehat{a}(\chi_2)$）。由复数版 Stone–Weierstrass 定理（定理 2.21 及第 2.3 节陷阱注记），$\Gamma(A) = C(\Delta(A))$。 $\blacksquare$
 
 调用**卷一·第 3 章**的范畴等价语言，交换 Gelfand–Naimark 定理给出了代数与拓扑之间的**逆变范畴等价**（其中 $\mathbf{CommC^*_1}$ 为交换幺 $C^*$-代数与保单位 $*$-同态范畴）：
 
@@ -134,7 +134,7 @@ flowchart LR
 > 设 $A$ 为幺 $C^*$-代数。
 >
 > 1. 元素 $a \in A$ 称为**正元**（positive element），记 $a \ge 0$，若 $a = a^*$ 且 $\sigma_A(a) \subseteq [0, \infty)$。由推论 13.4 施加函数 $\sqrt{t}$，正元等价于存在唯一正平方根 $a^{1/2} \ge 0$ 使 $a = (a^{1/2})^2$（也等价于 $a = b^* b$，$b \in A$）。
-> 2. 线性泛函 $\omega : A \to \mathbb{C}$ 称为**正泛函**，若对一切 $a \in A$ 均有 $\omega(a^* a) \ge 0$。若正泛函还满足归一化条件 $\omega(1) = 1$，则称 $\omega$ 为 $A$ 上的**态**（state）。全体态构成 $B_{A^*}$ 中的弱$^*$ 紧凸子集 $\mathcal{S}(A)$，其 Krein–Milman 极点（定理 11.16）称为**纯态**（pure states）。
+> 2. 线性泛函 $\omega : A \to \mathbb{C}$ 称为**正泛函**，若对一切 $a \in A$ 均有 $\omega(a^* a) \ge 0$。若正泛函还满足归一化条件 $\omega(1) = 1$，则称 $\omega$ 为 $A$ 上的**态**（state）。全体态构成 $B_{A^*}$ 中的弱$^*$ 紧凸子集 $\mathcal{S}(A)$，其 Krein–Milman 极点（定理 11.20）称为**纯态**（pure states）。
 
 正泛函在幺 $C^*$-代数上具有三条基本性质：(1) **半内积 Cauchy–Schwarz 不等式**：$|\omega(a^* b)|^2 \le \omega(a^* a)\,\omega(b^* b)$ 且 $\omega(a^*) = \overline{\omega(a)}$（由 $\omega((a + t b)^*(a + tb)) \ge 0$ 对任意 $t \in \mathbb{C}$ 成立立得）；(2) **自动有界**：$\|\omega\|_{A^*} = \omega(1)$（证：对任意 $a \in A$，因 $\|a\|^2 1 - a^* a \ge 0$ 有 $\omega(a^* a) \le \|a\|^2 \omega(1)$，结合 $|\omega(a)|^2 = |\omega(1^* a)|^2 \le \omega(1)\,\omega(a^* a) \le \|a\|^2 \omega(1)^2$ 即得）；(3) **关键左乘控制界**：对一切 $a, b \in A$，
 

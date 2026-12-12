@@ -385,7 +385,7 @@ $$
 
   (3) 对任意 $a \in \mathbb{D}$，当 $|z|=1$ 时 $|\psi_a(z)| = \left|\frac{z-a}{z\overline{(z-a)}}\right| = 1$ 且 $\psi_a(a) = 0$，又易验 $\psi_a \circ \psi_{-a} = \mathrm{id}_{\mathbb{D}}$，故 $e^{i\theta}\psi_a \in \operatorname{Aut}(\mathbb{D})$。反之，任取 $f \in \operatorname{Aut}(\mathbb{D})$，记 $a = f^{-1}(0) \in \mathbb{D}$，则 $h \coloneqq f \circ \psi_{-a} \in \operatorname{Aut}(\mathbb{D})$ 满足 $h(0) = 0$ 且逆映射 $h^{-1}$ 也满足 $h^{-1}(0)=0$。对 $h$ 与 $h^{-1}$ 分别用 Schwarz 引理得 $|h(z)| \le |z|$ 与 $|z| = |h^{-1}(h(z))| \le |h(z)|$，故 $|h(z)| \equiv |z|$，由 (2) 得 $h(z) = e^{i\theta} z$，从而 $f = h \circ \psi_a = e^{i\theta}\psi_a$。 $\blacksquare$
 
-将第 2 章的 Arzelà–Ascoli 定理（定理 2.12）与 Cauchy 估计结合，即可通过变分极值方法证明单复变的核心几何分类定理。
+将第 2 章的 Arzelà–Ascoli 定理（定理 2.20）与 Cauchy 估计结合，即可通过变分极值方法证明单复变的核心几何分类定理。
 
 > [!IMPORTANT] 定理 7.16（Montel 正规族与 Riemann 映射定理）
 > 1. **Montel 定理**：若全纯函数族 $\mathcal{F} \subseteq \mathcal{O}(\Omega)$ 在 $\Omega$ 的每个紧子集上一致有界（即局部一致有界），则 $\mathcal{F}$ 中任意序列均含在 $\Omega$ 上局部一致收敛的子列。

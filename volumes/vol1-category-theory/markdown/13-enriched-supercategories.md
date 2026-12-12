@@ -232,7 +232,7 @@ flowchart LR
   
 1. **超代数与 Clifford 代数 $Cl_n$**：$\mathbf{SVect}_k$ 中的幺半群对象即**超代数**，等价于单对象超范畴 $\mathbf{B}A$，如外代数 $\Lambda(V)$ 与由奇生成元 $e_i e_j + e_j e_i = -2\delta_{ij}$ 生成的 Clifford 代数 $Cl_n$。
 2. **奇偶移位超函子 $\Pi$**：定义 $\Pi V \coloneqq k^{\bar{1}} \otimes V$（互换偶奇部），由超互换律在齐次态射上自然附带符号 $\Pi(f) = (-1)^{|f|} f$。尽管 $\Pi V$ 与 $V$ 一般无偶同构，但存在典范**奇同构** $\pi_V : V \xrightarrow{\cong} \Pi V$（构成奇超自然变换 $\mathrm{id} \Rightarrow \Pi$）。
-3. **紧闭超迹 $\operatorname{str}$ 与超维数**：在紧闭超范畴 $\mathbf{FdSVect}_k$ 中，把命题 12.13 的范畴迹改用 Koszul 编织 $\sigma_{V, V^*}$ 计算（取齐次基 $\{e_i\}$ 与对偶基 $\{e^i\}$，$|e^i| = |e_i|$），对任意偶自态射 $f = f_{\bar{0}} \oplus f_{\bar{1}}$ 有（对奇自态射自然延拓为 $\operatorname{str}(f) = 0$）：
+3. **紧闭超迹 $\operatorname{str}$ 与超维数**：在紧闭超范畴 $\mathbf{FdSVect}_k$ 中，把命题 12.15 的范畴迹改用 Koszul 编织 $\sigma_{V, V^*}$ 计算（取齐次基 $\{e_i\}$ 与对偶基 $\{e^i\}$，$|e^i| = |e_i|$），对任意偶自态射 $f = f_{\bar{0}} \oplus f_{\bar{1}}$ 有（对奇自态射自然延拓为 $\operatorname{str}(f) = 0$）：
     
 $$
 \begin{aligned}

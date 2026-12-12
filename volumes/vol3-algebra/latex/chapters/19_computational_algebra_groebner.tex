@@ -294,7 +294,24 @@ $\OO_K$ 中作为 $\Z$-模秩为 $n$ 的子环称为\textbf{序}（order），�
 \end{proof}
 \begin{remark}[扩大序与 Round 2 算法]\label{rem:ch19-round2}
   判据不成立时，记 $\bar T = \gcd(\bar F, \bar g, \bar h)$，$U \in \Z[x]$ 为 $\bar f/\bar T$ 的提升，则 $\OO' = \Z[\alpha] + p^{-1}U(\alpha)\Z[\alpha]$ 是序，$[\OO' : \Z[\alpha]] = p^{\deg\bar T}$（证明从略）。对一般的序 $\OO$，令 $I_p = \{x \in \OO : x^m \in p\OO \text{ 对某个 } m\}$ 为 $p$ 的根理想，$\OO' = \{x \in K : xI_p \subseteq I_p\}$，则 $\OO \subseteq \OO' \subseteq p^{-1}\OO$，且 $\OO$ 是 $p$-极大的当且仅当 $\OO' = \OO$（Pohst--Zassenhaus）。证明要点：$p \in I_p$ 给出 $p\OO' \subseteq \OO$；行列式技巧给出 $\OO' \subseteq \OO_K$；若 $\OO$ 是 $p$-极大的，则 $\OO'/\OO$ 是 $\OO_K/\OO$ 中被 $p$ 零化的子群，只能为零。反之若 $\OO$ 不是 $p$-极大的，取 $\beta \in \OO_K \setminus \OO$ 使 $p\beta \in \OO$；$I_p/p\OO$ 是有限环 $\OO/p\OO$ 的诣零根，故 $I_p^j \subseteq p\OO$ 对充分大的 $j$ 成立，取使 $\beta I_p^j \subseteq \OO$ 的最小 $j \ge 1$，则 $\beta I_p^{j-1}$ 中不属于 $\OO$ 的元素 $\gamma$ 满足 $\gamma I_p \subseteq \OO$，且 $\gamma I_p$ 中元素的幂落在 $p\OO_K \cap \OO$ 中。由 Lying over 定理（第~9.2 节），$\OO$ 的每个含 $p$ 的素理想都是 $\OO_K$ 的某个素理想与 $\OO$ 之交，从而包含 $p\OO_K \cap \OO$；所以 $p\OO_K \cap \OO \subseteq I_p$，于是 $\gamma I_p \subseteq I_p$，$\gamma \in \OO' \setminus \OO$。反复以 $\OO'$ 代替 $\OO$ 便得到 $p$-极大序，再对 $\disc(f)$ 的每个平方因子素数执行一遍，得到 $\OO_K$ 的整基；经 Hermite 标准形，整基可取成三角形状 $\omega_i = \bigl(\sum_{j \le i}a_{ij}\alpha^{j-1}\bigr)/N_i$，$a_{ij}, N_i \in \Z$。整个算法中通常最费时的一步是分解 $\disc(f)$ 以找出其平方因子。
-\end{remark}
+  \end{remark}
+\begin{definition}[行 Hermite 标准形]\label{def:ch19-hnf}
+  \idxtarget{idx:ch19-hnf}设 $H = (h_{ij}) \in \Z^{m \times n}$ 的秩为 $r$。称 $H$ 处于\textbf{行 Hermite 标准形}（row Hermite normal form，HNF），若：(1) 前 $r$ 行非零，后 $m - r$ 行为零；(2) 记第 $i$ 行首个非零元所在列为 $j_i$（$1 \le i \le r$），则主元列严格递增 $1 \le j_1 < j_2 < \cdots < j_r \le n$，且每个主元 $h_{i, j_i} > 0$；(3) 对任意 $1 \le k < i \le r$，主元正上方的元素满足 $0 \le h_{k, j_i} < h_{i, j_i}$。
+\end{definition}
+\begin{theorem}[Hermite 标准形的存在与唯一]\label{thm:ch19-hnf}
+  对每个整数矩阵 $A \in \Z^{m \times n}$，存在幺模矩阵 $U \in \GL_m(\Z)$ 使 $H = UA$ 处于行 Hermite 标准形，且 $H$ 仅由行格 $L \coloneqq \Z^m A \subseteq \Z^n$ 唯一确定。特别地：
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item 当 $\rank A = n$ 时，$H$ 的前 $n$ 行构成上三角方阵，给出 $L$ 的规范 $\Z$-基，且指数 $[\Z^n : L] = \prod_{j=1}^n h_{jj}$；
+    \item 任意向量 $v \in \Z^n$ 属于 $L$，当且仅当按 $i = 1, \dots, r$ 依次以主元 $h_{i, j_i}$ 对 $v$ 作整除消去时每次均整除且最终余向量为零。
+  \end{enumerate}
+\end{theorem}
+\begin{proof}
+  \textbf{存在}。对主元行 $i = 1, \dots, r$ 依次作 $\GL_m(\Z)$ 中的初等整行变换（换行、某行取负、一行的整数倍加到另一行）：在第 $i, \dots, m$ 行中取最左边的非零列 $j_i$；只要该列在 $i, \dots, m$ 行中有至少两个非零元，便取绝对值最小的正元素所在行，用带余除法消去其余行的该列分量，使最小正绝对值严格下降，有限步后仅剩一个非零元，换至第 $i$ 行并化正。随后对每个 $k < i$ 从第 $k$ 行减去 $\lfloor h_{k, j_i}/h_{i, j_i} \rfloor$ 倍第 $i$ 行，使 $0 \le h_{k, j_i} < h_{i, j_i}$；因 $h_{i, j} = 0$（$j < j_i$），这一步不破坏已约化的前序主元列。
+
+  \textbf{唯一}。设 $H, H'$ 为行格同为 $L$ 的两个行 Hermite 标准形，其秩必相等。记 $H_1, \dots, H_r$ 为 $H$ 的非零行。对非零向量 $w = \sum_{s=1}^r c_s H_s \in L$，取最小下标 $i_0$ 使 $c_{i_0} \ne 0$，则 $w$ 的首个非零坐标必在第 $j_{i_0}$ 列且为 $c_{i_0} h_{i_0, j_{i_0}}$。由此，全体非零向量 $w \in L$ 的首非零列指标集合恰为 $\{j_1, \dots, j_r\}$，故 $H$ 与 $H'$ 的主元列完全一致；且对每个 $i$，令 $L_{j_i} \coloneqq \{w \in L : w_1 = \cdots = w_{j_i - 1} = 0\}$，则 $h_{i, j_i} = \min\{w_{j_i} > 0 : w \in L_{j_i}\} = h'_{i, j_i}$。再对 $i = r, r - 1, \dots, 1$ 逆向归纳证明 $H_i = H'_i$：设 $t > i$ 时已有 $H_t = H'_t$。由于 $H_i - H'_i \in L_{j_i}$ 且其第 $j_i$ 坐标为零，可写 $H_i - H'_i = \sum_{t = i+1}^r c_t H_t$（$c_t \in \Z$）。若系数不全为零，取最小下标 $t_0 > i$ 使 $c_{t_0} \ne 0$，比较第 $j_{t_0}$ 坐标得 $h_{i, j_{t_0}} - h'_{i, j_{t_0}} = c_{t_0} h_{t_0, j_{t_0}}$，但 $|h_{i, j_{t_0}} - h'_{i, j_{t_0}}| < h_{t_0, j_{t_0}}$，矛盾。故 $H_i = H'_i$。最后，(1)(2) 由上三角基与首非零坐标刻画直接得出。
+\end{proof}
+
+在矩阵消元中，朴素的整行变换可能引起中间系数指数膨胀；当已知满秩格指数的正整数倍数 $D$（例如数域序算法中的 $D = |\disc(f)|$）时，在模 $D$ 意义下执行消元（模行列式 HNF 算法），即可在关于 $m, n$ 与输入位长的多项式时间内算出 $H$，并给出注记~\ref{rem:ch19-round2} 中的三角整基。
 \begin{example}[Dedekind 的三次域]\label{ex:ch19-dedekind-cubic}
   $f = x^3 + x^2 - 2x + 8$，$\disc(f) = -2012 = -2^2\cdot503$，只需检查 $p = 2$。$\bar f = x^2(x + 1)$，取 $g_1 = x$（$e_1 = 2$），$g_2 = x + 1$，$f - x^2(x + 1) = -2x + 8$，$F = -x + 4$，$\bar F = x$ 被 $\bar g_1$ 整除，故 $2 \mid [\OO_K : \Z[\alpha]]$。$\bar T = x$，$U = x^2 + x$，$\beta = (\alpha^2 + \alpha)/2 \in \OO_K$，其极小多项式为 $x^3 - 2x^2 + 3x - 10$。$\Z + \Z\alpha + \Z\beta$ 的判别式为 $-2012/4 = -503$，无平方因子，故它就是 $\OO_K$，$d_K = -503$。对二次域 $\Q(\sqrt d)$，同样的计算表明 $\Z[\sqrt d]$ 是 $2$-极大的当且仅当 $d \not\equiv 1 \pmod 4$，与第~11.1 节一致。
 \end{example}
@@ -384,7 +401,74 @@ $f = x^n + a_1x^{n-1} + \cdots + a_n$ 的\textbf{友矩阵}（companion matrix�
   取 $p = 3$（两者判别式为 $2^8$ 与 $2^{14}$）。模 $3$ 两者相同：$x^4 + 1 \equiv x^4 + 4 \equiv (x^2 + x + 2)(x^2 + 2x + 2)$，$r = 2$，可能的首一因子是二次的。对 $x^4 + 1$，$B = 1$，二次首一因子的系数不超过 $\binom2j2^j \le 4$，取 $p^k = 9 > 8$；对 $x^4 + 4$，试除成功本身就给出分解，不需要系数界。提升到模 $9$：$x^4 + 1 \equiv (x^2 + 4x - 1)(x^2 - 4x - 1)$，而 $(x^2 + 4x - 1)(x^2 - 4x - 1) = x^4 - 18x^2 + 1 \ne x^4 + 1$，试除失败，故 $x^4 + 1$ 在 $\Z[x]$ 中不可约；$x^4 + 4 \equiv (x^2 - 2x + 2)(x^2 + 2x + 2)$，试除成功，这就是 $x^4 + 4$ 在 $\Z[x]$ 中的分解。
 \end{example}
 
-步骤 (iv) 在最坏情形下要检查 $2^{r-1}$ 个子集。$x^4 - 10x^2 + 1$（$\sqrt2 + \sqrt3$ 的极小多项式）在 $\Q$ 上不可约，但其 Galois 群 $(\Z/2)^2$ 不含 $4$-轮换，故模每个不整除判别式 $2^{14}\cdot3^2$ 的素数都至少有两个不可约因子（模 $2$、$3$ 时它分别是 $(x + 1)^4$ 与 $(x^2 + 1)^2$）；对 $m$ 个互异素数的平方根之和的极小多项式（次数 $2^m$，Galois 群 $(\Z/2)^m$），模每个不整除判别式的素数 $p$ 都至少有 $2^{m-1}$ 个因子，重组的代价关于次数是指数的。Lenstra--Lenstra--Lovász 的格基约化算法把重组改写为格中短向量问题，给出 $\Q[x]$ 上的多项式时间分解（格基约化见卷五·第~20 章）。
+步骤 (iv) 在最坏情形下要检查 $2^{r-1}$ 个子集。$x^4 - 10x^2 + 1$（$\sqrt2 + \sqrt3$ 的极小多项式）在 $\Q$ 上不可约，但其 Galois 群 $(\Z/2)^2$ 不含 $4$-轮换，故模每个不整除判别式 $2^{14}\cdot3^2$ 的素数都至少有两个不可约因子（模 $2$、$3$ 时它分别是 $(x + 1)^4$ 与 $(x^2 + 1)^2$）；对 $m$ 个互异素数的平方根之和的极小多项式（次数 $2^m$，Galois 群 $(\Z/2)^m$），模每个不整除判别式的素数 $p$ 都至少有 $2^{m-1}$ 个因子，重组的代价关于次数是指数的。
+
+\textbf{LLL 多项式时间分解算法。}为了消除步骤 (iv) 的指数重组瓶颈，Lenstra--Lenstra--Lovász 利用格基约化（卷五·第~20 章）将因子重组转化为低维格中的短向量搜索。对 $u = \sum_j u_j x^j \in \Z[x]$，记其 Euclid 范数 $\|u\|_2 \coloneqq \bigl(\sum_j u_j^2\bigr)^{1/2}$。由 Landau--Mignotte 不等式，若 $g \in \Z[x]$ 整除 $f \in \Z[x]$ 且 $\deg g = s$，则 $\|g\|_2 \le 2^s \|f\|_2$。
+\begin{theorem}[{$\Z[x]$ 上的 LLL 多项式时间分解}]\label{thm:ch19-lll-factoring}
+  \idxtarget{idx:ch19-lll-factoring}设 $f \in \Z[x]$ 为 $n$ 次本原无平方多项式（$n \ge 2$），首项系数为 $a_n > 0$，素数 $p \nmid a_n\disc(f)$。设 $\bar h \in \F_p[x]$ 为 $\bar f$ 的一个 $d$ 次首一不可约因子（$d < n$），$h_k \in \Z[x]$ 是其按定理~\ref{thm:ch19-hensel} 提升至模 $p^k$ 的首一因子（$h_k \mid f \pmod{p^k}$），其中 $k$ 取使
+  \[ p^{kd} > 2^{5n^2/2}\|f\|_2^{2n} \]
+  成立的最小正整数。对每个试探次数 $m \in \{d, d + 1, \dots, n - 1\}$，在 $\Z[x]_{\le m} \cong \Z^{m+1}$ 中定义满秩格
+  \[ L_m \coloneqq \{u \in \Z[x] : \deg u \le m,\ h_k \mid u \pmod{p^k}\}, \]
+  其一组显式 $\Z$-基为 $\{p^k, p^k x, \dots, p^k x^{d-1}, h_k, xh_k, \dots, x^{m-d}h_k\}$。按 $m = d, d + 1, \dots, n - 1$ 递增对 $L_m$ 运行 LLL 格基约化并取首基向量 $b_1$：
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item 若存在首次使 $(2^n\|f\|_2)^m \|b_1\|_2^n < p^{kd}$ 成立的 $m$，则 $b_1$ 的本原部分 $\pm g_0$ 恰是 $f$ 在 $\Z[x]$ 中满足 $\bar h \mid \bar g_0$ 的唯一本原不可约因子，且 $\deg g_0 = m$；
+    \item 若对一切 $m < n$ 上述不等式皆不成立，则 $f$ 在 $\Z[x]$ 中不可约。
+  \end{enumerate}
+  反复提取不可约因子，即可在关于 $n$ 与 $\log\|f\|_2$ 的确定性多项式时间内完成 $f$ 在 $\Z[x]$ 中的完全分解。
+\end{theorem}
+\begin{proof}
+  因 $h_k$ 首一且次数为 $d$，每个 $u \in \Z[x]_{\le m}$ 在 $\Z[x]$ 中唯一地写为 $u = q h_k + r$（$\deg q \le m - d$，$\deg r < d$），于是 $h_k \mid u \pmod{p^k}$ 当且仅当 $p^k \mid r$，这证明给定集合确为 $L_m$ 的 $\Z$-基。
+
+  因 $\bar f$ 无平方因子，$f$ 在 $\Z[x]$ 中恰有一个本原不可约因子 $g_0$ 满足 $\bar h \mid \bar g_0$；由 Hensel 提升的唯一性有 $h_k \mid g_0 \pmod{p^k}$。记 $s = \deg g_0 \in [d, n]$，由 Landau--Mignotte 界得 $\|g_0\|_2 \le 2^s \|f\|_2 \le 2^n \|f\|_2$。我们先证关键断言：对任意非零 $u \in L_m$，若 $\|g_0\|_2^m \|u\|_2^s < p^{kd}$，则必有 $g_0 \mid u$。反设 $g_0 \nmid u$，因 $g_0$ 本原不可约，故 $\gcd(g_0, u) = 1$。记 $m' = \deg u \le m$，由引理~\ref{lem:ch19-resultant}(2) 知结式 $\operatorname{Res}(g_0, u) \in \Z$ 非零。考虑 Sylvester 线性映射 $\varphi : \Z[x]_{<m'} \times \Z[x]_{<s} \to \Z[x]_{<s+m'}$，$(A, B) \mapsto A g_0 + B u$，其像在 $\Z[x]_{<s+m'}$ 中的指数等于 $|\det\varphi| = |\operatorname{Res}(g_0, u)|$。因 $s + m' \ge s \ge d$，自然商映射 $\pi : \Z[x]_{<s+m'} \to (\Z/p^k\Z)[x]/(h_k)$ 是满射，且像环的阶为 $p^{kd}$；又因 $h_k$ 模 $p^k$ 同时整除 $g_0$ 与 $u$，故 $\Img(\varphi) \subseteq \Ker(\pi)$，从而 $p^{kd} \mid |\operatorname{Res}(g_0, u)|$。另一方面，对 Sylvester 矩阵的列应用 Hadamard 不等式（由列向量的 Gram--Schmidt 正交化即得）给出
+  \[
+    p^{kd} \le |\operatorname{Res}(g_0, u)| \le \|g_0\|_2^{m'} \|u\|_2^s \le \|g_0\|_2^m \|u\|_2^s,
+  \]
+  与假设矛盾，断言得证。
+
+  现在按 $m = d, \dots, n - 1$ 递增检验。当 $m < s$ 时，$\deg b_1 \le m < \deg g_0$，故 $g_0 \nmid b_1$；由断言与 $\|b_1\|_2 \ge 1$ 必有 $(2^n\|f\|_2)^m \|b_1\|_2^n \ge \|g_0\|_2^m \|b_1\|_2^s \ge p^{kd}$，不等式必不成立。当 $s = n$ 时对一切 $m < n$ 均落入此情形，证得 (2)。若 $s < n$，则当 $m = s$ 时 $g_0 \in L_s \setminus \{0\}$；由 $\rank L_s = s + 1$ 及 LLL 约化基的短向量上界（卷五·第~20 章）得 $\|b_1\|_2 \le 2^{s/2}\|g_0\|_2 \le 2^{3s/2}\|f\|_2$。于是
+  \[ \begin{aligned}
+    (2^n\|f\|_2)^s \|b_1\|_2^n &\le (2^n\|f\|_2)^{n-1}\bigl(2^{3(n-1)/2}\|f\|_2\bigr)^n \\
+    &= 2^{5n(n-1)/2}\|f\|_2^{2n-1} < 2^{5n^2/2}\|f\|_2^{2n} < p^{kd},
+  \end{aligned} \]
+  不等式必然成立；由断言推出 $g_0 \mid b_1$。再由 $b_1 \ne 0$ 且 $\deg b_1 \le s = \deg g_0$，知 $b_1$ 是 $g_0$ 的非零整数倍，其本原部分恰为 $\pm g_0$，证得 (1)。最后，因 $|\disc(f)| \le n^n\|f\|_2^{2n-2}$，最小素数 $p \nmid a_n\disc(f)$ 满足 $p = O(n\log(n\|f\|_2))$，故在 $\F_p[x]$ 上用 Berlekamp 算法分解、Hensel 提升至 $k = O(n^2 + n\log\|f\|_2)$ 以及至多 $n$ 次 LLL 约化的总位运算数均为 $n$ 与 $\log\|f\|_2$ 的确定性多项式。
+\end{proof}
+
+\subsection{微分域与 Risch 符号积分算法}\label{subsec:ch19-risch}
+
+在微积分中，许多初等函数（如 $e^{-x^2}$、$(\sin x)/x$ 与 $1/\ln x$）不存在初等原函数。第~8.1 节用微分域与 Picard--Vessiot 扩张刻画了线性微分方程的解结构（定义~\ref{def:ch8-picard-vessiot}、定理~\ref{thm:ch8-diff-galois}）；将同一微分代数视角应用于不定积分方程 $y' = f$，便得到 Liouville 结构定理与 \textbf{Risch 符号积分算法}（Risch algorithm）。
+\begin{definition}[初等微分扩张]\label{def:ch19-elem-ext}
+  设 $(K, \partial)$ 为特征零的微分域，常数域 $C \coloneqq \Ker\partial$。微分域扩张 $L/K$ 称为\textbf{初等扩张}（elementary extension），若存在有限塔 $K = K_0 \subset K_1 \subset \cdots \subset K_r = L$，使每一步 $K_i = K_{i-1}(t_i)$ 满足以下三种情形之一：
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{对数扩张}（logarithmic）：存在 $a_i \in K_{i-1}^\times$ 使 $\partial t_i = \partial a_i / a_i$（记作 $t_i = \log a_i$）；
+    \item \textbf{指数扩张}（exponential）：存在 $a_i \in K_{i-1}$ 使 $\partial t_i = (\partial a_i)\,t_i$（记作 $t_i = \exp a_i$）；
+    \item \textbf{代数扩张}（algebraic）：$t_i$ 在 $K_{i-1}$ 上代数。
+  \end{enumerate}
+\end{definition}
+
+在 $\C$ 上，三角函数与反三角函数均可通过 $\exp(\pm ix)$ 与 $\log$ 纳入初等扩张。不定积分是否“能用初等函数表出”，由下面的定理给出精确的代数刻画（证明可沿扩张塔对每步的超越或代数生成元作分式分解与留数比较，此处略去一般情形的证明细节）。
+\begin{theorem}[Liouville 初等积分定理]\label{thm:ch19-liouville}
+  \idxtarget{idx:ch19-liouville-risch}设 $(K, \partial)$ 为特征零的微分域，常数域 $C = \Ker\partial$ 代数闭，$f \in K$。则存在保持常数域仍为 $C$ 的初等扩张 $L/K$ 以及 $y \in L$ 使 $\partial y = f$，当且仅当存在 $v_0 \in K$、常数 $c_1, \dots, c_m \in C$ 与非零元 $u_1, \dots, u_m \in K^\times$，使得
+  \[ f = \partial v_0 + \sum_{i=1}^m c_i \frac{\partial u_i}{u_i}. \]
+\end{theorem}
+
+Liouville 定理将无穷多种可能的初等扩张塔压缩为单个有限对数和：新引入的超越元只能以常数倍对数的形式出现，不可能引入新的指数或嵌套对数。
+\begin{example}[$\int e^{-x^2}\,dx$ 的非初等性]\label{ex:ch19-non-elem}
+  取 $K = \C(x, t)$，$\partial x = 1$，$\partial t = -2xt$（对应 $t = e^{-x^2}$，在 $\C(x)$ 上超越，且常数域为 $\C$）。设 $t$ 在初等扩张中有原函数，由定理~\ref{thm:ch19-liouville} 存在 $v_0 \in \C(x, t)$、$c_i \in \C$ 与 $u_i \in \C(x, t)^\times$ 使 $t = \partial v_0 + \sum_i c_i\,\partial u_i / u_i$。将每个 $u_i$ 在 $\C(x)[t]$ 中分解为 $t$ 的幂与首一不可约多项式 $p_j(t) \ne t$ 之积，因 $\partial t / t = -2x \in \C(x)$ 且 $\partial p_j$ 在 $t$ 中的次数不超过 $\deg_t p_j$，故 $\sum_i c_i\,\partial u_i / u_i$ 对 $t$ 作部分分式展开时，多项式部分仅含 $t^0$ 项，且在任何 $p_j \ne t$ 处极点阶数至多为 $1$。若 $v_0$ 在某个 $p_j \ne t$ 处有 $r \ge 1$ 阶极点，因 $p_j \nmid \partial p_j$（否则 $p_j/t^{\deg p_j}$ 导数为零，迫使 $p_j$ 为 $t$ 的幂），$\partial v_0$ 在 $p_j$ 处产生 $r + 1 \ge 2$ 阶极点，无法与其余项抵消。故 $v_0 \in \C(x)[t, t^{-1}]$；写 $v_0 = \sum_k a_k(x)t^k$（$a_k \in \C(x)$），比较 $t^1$ 的系数得
+  \[ a_1'(x) - 2x\,a_1(x) = 1. \]
+  若 $a_1 \in \C(x)$ 有有限极点 $x_0$（阶为 $r \ge 1$），则 $a_1'$ 在 $x_0$ 处有 $r + 1$ 阶极点，与 $-2x a_1$ 的阶 $\le r$ 矛盾；故 $a_1 \in \C[x]$。但此时 $\deg(-2x a_1) = \deg a_1 + 1 > \deg a_1'$，左端次数至少为 $1$，不可能等于 $1$。因此 $\int e^{-x^2}\,dx$ 不是初等函数。
+\end{example}
+
+\textbf{Risch 算法框架。}对于由有理函数 $C(x)$ 出发、逐步添加超越对数或指数生成元构成的纯超越初等塔 $K_0 = C(x) \subset K_1 \subset \cdots \subset K_r$（要求每步不引入新常数），Risch 算法按扩张层数递归判定 $f \in K_r$ 是否存在初等原函数，并在存在时将其显式求出：
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{基底层 $K_0 = C(x)$（Hermite 约化与 Rothstein--Trager 算法）}：对有理函数 $f = p/q \in C(x)$，先经无平方分解（命题~\ref{prop:ch19-squarefree}）与扩展 Euclid 算法作\textbf{Hermite 约化}（Hermite reduction），仅在基域运算下将 $f$ 写为 $f = \partial v_0 + g/h$，其中 $h \in C[x]$ 无平方因子且 $\deg g < \deg h$；随后构造结式 $R(z) \coloneqq \operatorname{Res}_x(h, g - z h') \in C[z]$，其互异根 $c_1, \dots, c_m \in C$ 恰为全部对数留数，且对应自变量为 $u_i = \gcd(h, g - c_i h')$（无需完全分解 $h$）。
+  \item \textbf{对数步 $K = K_0(t)$（$\partial t = \partial a / a$）}：将 $f \in K_0(t)$ 分解为多项式部分与真分式部分。真分式部分同样以 Hermite 约化与 Rothstein--Trager 结式处理，并检验所有留数是否属于常数域 $C$；多项式部分 $\sum_{j=0}^N f_j t^j$ 按 $j$ 降幂递归，每一步归结为低层域 $K_0$ 中的积分问题。
+  \item \textbf{指数步 $K = K_0(t)$（$\partial t = (\partial a)\,t$）}：将 $f \in K_0(t)$ 分解为 Laurent 多项式部分 $\sum_{k} f_k t^k \in K_0[t, t^{-1}]$ 与不含 $t = 0$ 极点的真分式部分；后者仍由 Hermite 约化与结式处理，$k = 0$ 项下放至 $K_0$ 积分，而每个 $k \ne 0$ 项则归结为在低层域 $K_0$ 中求解 \textbf{Risch 微分方程}（Risch differential equation）
+  \[ \partial y + (k\,\partial a)\,y = f_k \qquad (y \in K_0), \]
+  正如例~\ref{ex:ch19-non-elem} 中的 $a_1' - 2x a_1 = 1$。该方程同样沿塔递归求解，无解即证原积分非初等。
+\end{itemize}
+\begin{remark}[常数零判定与代数情形的边界]\label{rem:ch19-risch-limits}
+  在纯超越初等扩张塔上，Risch 算法的每一步都归结为多项式最大公因式、结式与线性方程组求解，前提是能判定常数表达式是否为零（\textbf{常数问题}，与 Richardson 不可判定定理及超越数论中的 Schanuel 猜想相连）。当被积函数涉及代数扩张（如椭圆积分 $\int dx/\sqrt{x^3 + ax + b}$）时，对数项的留数条件转化为代数曲线 Jacobian 中的挠点判定问题（第~12--13 章、第~18 章），构成了符号积分与算术代数几何的深刻交汇。
+\end{remark}
 % ============================================================================
 \section{代码镜像：Buchberger 算法与 Cantor--Zassenhaus 分解}\label{sec:ch19-code}
 % ============================================================================
@@ -521,8 +605,8 @@ print(f"r=2, q^d=25: failure rate {fails / N:.4f}, exact {1 / 25**2 + (24 / 25)*
   \begin{itemize}[leftmargin=1.4em]
     \item \textbf{理想的完全不变量}。取定单项式序，理想 $I \subseteq k[x_1, \dots, x_n]$ 由其约化 Gröbner 基完全确定（定理~\ref{thm:ch19-reduced}）；$I = J$、$I \subseteq J$、$f \in I$ 都化为正规形计算。标准单项式给出 $S/I$ 的基与 Hilbert 函数，从而给出维数与次数（第~9.3 节）；零维时，交换矩阵族 $(m_{x_1}, \dots, m_{x_n})$ 的联合特征值就是 $V(I)$ 的点（命题~\ref{prop:ch19-eigen}）。$n = 1$ 时不变量是首一的 $\gcd$，线性情形是简化行阶梯形。
     \item \textbf{实半代数集}。适配于 $\mathcal F$ 的柱形代数分解把 $\R^n$ 按 $\mathcal F$ 的符号条件分类；Tarski--Seidenberg 定理即量词消去，它支撑第~8.3 节的转移原理与 Hilbert 第 17 问题，二次方程的消去实例见卷五·第~10 章，平方和证书的半定规划方法见卷六·第~11 章。
-    \item \textbf{数域}。次数与判别式不是数域的完全不变量（例~\ref{ex:ch19-4027}）。素数 $p$ 的分解型由 $\F_p$-代数 $\OO_K/p\OO_K$ 决定；$p \nmid [\OO_K : \Z[\alpha]]$ 时由 $f \bmod p$ 读出（第~11.2 节），否则由 Dedekind 判据与 Round 2 先求 $p$-极大序。
-    \item \textbf{有限域上的多项式}。无平方多项式的不可约因子个数等于 Berlekamp 子代数的维数 $n - \rank(Q - I)$；不同次分解给出因子次数的多重集，它也是 Frobenius 在根集上的轮换型（第~7.3、8.1 节）。
+    \item \textbf{数域与整数格}。次数与判别式不是数域的完全不变量（例~\ref{ex:ch19-4027}）。素数 $p$ 的分解型由 $\F_p$-代数 $\OO_K/p\OO_K$ 决定；$p \nmid [\OO_K : \Z[\alpha]]$ 时由 $f \bmod p$ 读出（第~11.2 节），否则由 Dedekind 判据、Round 2 与行 Hermite 标准形（定理~\ref{thm:ch19-hnf}）求 $p$-极大序与规范整基。
+    \item \textbf{多项式分解与符号积分}。有限域上无平方多项式的不可约因子个数等于 Berlekamp 子代数的维数 $n - \rank(Q - I)$，不同次分解对应 Frobenius 轮换型（第~7.3、8.1 节）；经 Hensel 提升后，LLL 格基约化将 $\Z[x]$ 上的因子重组化为多项式时间算法（定理~\ref{thm:ch19-lll-factoring}）。微分域上，Liouville 定理与 Risch 算法（定理~\ref{thm:ch19-liouville}）延续第~8.1 节的 Picard--Vessiot 框架，将初等函数的不定积分归结为有理函数约化、结式与 Risch 微分方程。
     \item \textbf{跨卷接口}。结式与 Bézout 计数见第~12 章；有限域变换、求值码与格基约化分别见卷五·第~17、18、20 章；乘法矩阵的数值特征值计算见卷六·第~2 章。
   \end{itemize}
 \end{masterbox}

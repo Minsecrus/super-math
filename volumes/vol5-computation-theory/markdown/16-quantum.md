@@ -107,11 +107,78 @@ $$
 
 将 Bell 态混入比例 $1-v$ 的白噪声，得双比特**Werner 态** $\rho_v \coloneqq v\ket{\Phi^+}\bra{\Phi^+} + (1-v)\frac{I_4}{4}$（$v\in[0,1]$）。由于 Pauli 算子张量积均无迹（$\operatorname{Tr}(A_x\otimes B_y)=0$），白噪声项对 CHSH 关联期望贡献为 $0$，于是 $\operatorname{Tr}(\rho_v\mathcal{B}) = 2\sqrt{2}\,v$，对应量子胜率为 $\frac{1}{2}+\frac{v}{2\sqrt{2}}$。超越经典界 $\tfrac34$ 的精确可见度阈值为 $v > \frac{1}{\sqrt{2}}\approx 0.7071$。
 
+纠缠不仅是检验非局域性的理论工具，更是量子通信协议的核心消耗资源。在卷一·第 12 章匕首紧闭范畴的图形推导之上，下面给出量子隐形传态与超密编码的 Hilbert 空间显式协议，随后建立量子信源压缩、量子信道容量与量子密钥分发的信息论边界。
+
+> [!IMPORTANT] 命题 16.6（量子隐形传态与超密编码的资源对偶）
+> 记四个两比特正交 Bell 基态为 $\ket{\Phi^\pm}\coloneqq\frac{1}{\sqrt{2}}(\ket{00}\pm\ket{11})$ 与 $\ket{\Psi^\pm}\coloneqq\frac{1}{\sqrt{2}}(\ket{01}\pm\ket{10})$。设 Alice 与 Bob 预先共享一对最大纠缠 Bell 态 $\ket{\Phi^+}_{AB}$：
+>
+> 1. **量子隐形传态**（Quantum Teleportation）：Alice 持有未知量子比特纯态 $\ket{\psi}_C = \alpha\ket{0}+\beta\ket{1}$。Alice 对 $(C,A)$ 实施 Bell 基测量（依次施加 $\mathrm{CNOT}_{C\to A}$ 与 $H_C$ 后在计算基测量）并将 $2$ 比特经典结果 $(m_1, m_2)\in\{0,1\}^2$ 发给 Bob；Bob 对己方比特 $B$ 施加局域 Pauli 修正门 $Z^{m_1} X^{m_2}$，即可将比特 $B$ 精确复原为 $\ket{\psi}$。
+> 2. **超密编码**（Superdense Coding）：Alice 欲发送 $2$ 比特经典消息 $(m_1, m_2)\in\{0,1\}^2$，只需对己方纠缠比特 $A$ 施加对应 Pauli 门 $Z^{m_1} X^{m_2}\in\{I, X, Z, ZX\}$，再将单个物理量子比特 $A$ 经无噪量子信道发给 Bob；Bob 对联合系统 $(A,B)$ 作 Bell 基测量，即可零误差读出全部 $2$ 比特经典信息。
+
+**证明.** (1) 将三比特联合态按 $(C,A)$ 的 Bell 基作纯代数重排：
+
+$$
+\begin{aligned}
+\ket{\psi}_C\ket{\Phi^+}_{AB}
+  &= \frac{1}{\sqrt{2}}\bigl(\alpha\ket{000}+\alpha\ket{011}+\beta\ket{100}+\beta\ket{111}\bigr) \\
+  &= \frac{1}{2}\Bigl[\ket{\Phi^+}_{CA}(\alpha\ket{0}+\beta\ket{1})_B
+     + \ket{\Phi^-}_{CA}(\alpha\ket{0}-\beta\ket{1})_B \\
+  &\quad + \ket{\Psi^+}_{CA}(\beta\ket{0}+\alpha\ket{1})_B
+     + \ket{\Psi^-}_{CA}(\alpha\ket{1}-\beta\ket{0})_B\Bigr].
+\end{aligned}
+$$
+
+四个分支分别对应 $(m_1,m_2)=(0,0),(1,0),(0,1),(1,1)$，且各自残留在 $B$ 上的态恰为 $I\ket{\psi}, Z\ket{\psi}, X\ket{\psi}, XZ\ket{\psi}$。由于 $Z^{m_1}X^{m_2}$ 恰好精确抵消对应 Pauli 算子（例如 $ZX(XZ\ket{\psi})=\ket{\psi}$），Bob 恒精确复原 $\ket{\psi}$。在收到经典比特前，四个测量结果各占概率 $\tfrac14$，Bob 端约化态恒为 $\tfrac14\sum_P P\ket{\psi}\bra{\psi}P^\dagger = \tfrac12 I_2$，不传递任何超光速信号，且原态 $\ket{\psi}_C$ 已被测量坍缩，严格遵守不可克隆定理。
+
+(2) 直接作用单比特 Pauli 门得 $(I\otimes I)\ket{\Phi^+}=\ket{\Phi^+}$、$(X\otimes I)\ket{\Phi^+}=\ket{\Psi^+}$、$(Z\otimes I)\ket{\Phi^+}=\ket{\Phi^-}$、$(ZX\otimes I)\ket{\Phi^+}=\ket{\Psi^-}$，四态两两正交，故 Bob 的 Bell 基投影测量以概率 $1$ 区分全部 $4$ 条消息。两协议构成资源不等式对偶：$1\text{ ebit}+2\text{ cbit}\ge 1\text{ qubit}$（传态）与 $1\text{ ebit}+1\text{ qubit}\ge 2\text{ cbit}$（超密编码，借预共享纠缠突破单比特无辅助时的 Holevo $1$-比特上限）。 $\blacksquare$
+
+进一步将第 18 章的经典 Shannon 信源与信道编码推广至量子载体，核心信息量由 von Neumann 熵、Holevo 量与相干信息主导。
+
+> [!IMPORTANT] 定理 16.7（Schumacher 量子压缩与量子信道容量（HSW / LSD 定理））
+> 1. **Schumacher 量子无损压缩定理**：设无记忆量子信源以概率 $p_x$ 独立输出纯态 $\ket{\psi_x}$，平均密度矩阵为 $\rho\coloneqq\sum_x p_x\ket{\psi_x}\bra{\psi_x}$。对任意压缩率 $R > S(\rho)$，存在将 $n$ 份信源态压缩至 $\lfloor Rn\rfloor$ 量子比特的编码/译码信道族使平均态保真度随 $n\to\infty$ 趋于 $1$；反之若 $R < S(\rho)$，任何压缩方案的平均保真度必趋于 $0$。
+> 2. **HSW 经典容量定理**：对量子信道 $\mathcal{E}:\mathcal{L}(\mathcal{H}_A)\to\mathcal{L}(\mathcal{H}_B)$，定义单次 Holevo 容量 $\chi(\mathcal{E})\coloneqq\max_{\{p_x,\rho_x\}}\chi\bigl(\{p_x,\mathcal{E}(\rho_x)\}\bigr)$。则经由 $\mathcal{E}$ 可靠传输经典信息的经典容量（允许跨次纠缠输入态）为正则化极限
+>
+> $$
+> C(\mathcal{E}) = \lim_{n\to\infty}\frac{1}{n}\,\chi(\mathcal{E}^{\otimes n})
+> $$
+>
+>   （一般不可略去正则化极限，因存在使 $\chi(\mathcal{E}\otimes\mathcal{E}')>\chi(\mathcal{E})+\chi(\mathcal{E}')$ 严格超可加的信道）。
+> 3. **LSD 量子容量定理**：对输入态 $\rho_A$ 取参考纯化 $\ket{\phi}_{RA}$ 并令 $\sigma_{RB}\coloneqq(\mathrm{id}_R\otimes\mathcal{E})(\ket{\phi}\bra{\phi}_{RA})$，定义**相干信息**（coherent information）
+>
+> $$
+> I_c(\rho_A,\mathcal{E}) \coloneqq S(\sigma_B) - S(\sigma_{RB}).
+> $$
+>
+>   则信道 $\mathcal{E}$ 可靠传输任意量子态的**量子容量**（quantum capacity）精确等于正则化最大相干信息：
+>
+> $$
+> Q(\mathcal{E}) = \lim_{n\to\infty}\frac{1}{n}\max_{\rho^{(n)}} I_c\bigl(\rho^{(n)},\mathcal{E}^{\otimes n}\bigr).
+> $$
+
+**证明.** 仅给出 (1) 的完整证明骨架（(2)(3) 分别通过随机码本联合典型投影测量与随机子空间解耦定理证明）。将平均态作谱分解 $\rho=\sum_i \lambda_i\ket{e_i}\bra{e_i}$，则 $\rho^{\otimes n}$ 的特征值为乘积 $\lambda_{i^n}=\prod_{k=1}^n \lambda_{i_k}$，对应正交基 $\ket{e_{i^n}}$。仿照第 18 章渐近均分性（引理 18.5），对 $\varepsilon>0$ 定义**$\varepsilon$-典型子空间**
+
+$$
+\mathcal{T}_\varepsilon^{(n)} \coloneqq \operatorname{span}\Bigl\{\ket{e_{i^n}} : 2^{-n(S(\rho)+\varepsilon)} \le \lambda_{i^n} \le 2^{-n(S(\rho)-\varepsilon)}\Bigr\},
+$$
+
+记其正交投影为 $\Pi_\varepsilon$。由弱大数定律，当 $n\to\infty$ 时有 $\operatorname{Tr}(\Pi_\varepsilon\rho^{\otimes n})\ge 1-\delta_n\to 1$，且维数满足 $\dim\mathcal{T}_\varepsilon^{(n)}=\operatorname{Tr}(\Pi_\varepsilon)\le 2^{n(S(\rho)+\varepsilon)}$。当 $R > S(\rho)$ 时取 $\varepsilon < R-S(\rho)$，编码器对输入态 $\ket{\psi_{x^n}}$ 执行二元投影测量 $\{\Pi_\varepsilon, I-\Pi_\varepsilon\}$：若落入典型子空间则通过等距映射压缩进 $\lfloor Rn\rfloor$ 量子比特，否则输出固定哑态 $\ket{0}^{\otimes \lfloor Rn\rfloor}$。直接由平均保真度界算得 $\bar{F}_n \ge \sum_{x^n} p_{x^n}\bra{\psi_{x^n}}\Pi_\varepsilon\ket{\psi_{x^n}}^2 \ge \bigl(\operatorname{Tr}(\Pi_\varepsilon\rho^{\otimes n})\bigr)^2 \ge (1-\delta_n)^2\to 1$；逆定理则利用维数不超过 $2^{nR}$ 的任意子空间投影与高概率典型子空间的重叠上界导出。 $\blacksquare$
+
+量子态的不可克隆性与非正交测量扰动亦催生了信息论安全的密钥协商协议。
+
+> [!IMPORTANT] 命题 16.8（BB84 量子密钥分发协议与物理安全原理）
+> 在 BB84 量子密钥分发（QKD）协议中：(1) Alice 随机抽取比特 $b_i\in\{0,1\}$ 与测量基 $\theta_i\in\{Z,X\}$，制备相应单量子比特态（$Z$ 基取 $\ket{0},\ket{1}$；$X$ 基取 $\ket{\pm}=\frac{\ket{0}\pm\ket{1}}{\sqrt{2}}$）经量子信道发往 Bob；(2) Bob 独立随机选基 $\theta'_i\in\{Z,X\}$ 测量并记录结果；(3) 双方在认证经典信道公开基序列 $(\theta_i,\theta'_i)$，仅保留 $\theta_i=\theta'_i$ 的筛选位，并公开抽样部分比特估计量子比特误码率（QBER）；若误码率低于安全阈值，再执行经典纠错与隐私放大输出最终共享密钥。该协议满足：
+>
+> 1. 若窃听者 Eve 实施截获—重发攻击（随机选 $Z$ 或 $X$ 基测量再重发），其在筛选位上必然引入恰好 $25\%$ 的期望误码率；
+> 2. 在一般量子窃听攻击下，安全性由不可克隆定理与**纠缠单配性**（monogamy of entanglement）共同保证，无需任何计算困难性假设。
+
+**证明.** (1) 在已筛选事件 $\theta_i=\theta'_i$ 下，Eve 猜中正确基的概率为 $\tfrac12$（此时不引入误差）；Eve 选错共轭基的概率为 $\tfrac12$，此时原态在共轭基下坍缩为等概率的 $\ket{0}/\ket{1}$ 或 $\ket{+}/\ket{-}$，随后 Bob 用原基测量时有 $\tfrac12$ 概率出错，故总期望误码率为 $\tfrac12\cdot 0 + \tfrac12\cdot\tfrac12 = \tfrac14 = 25\%$。
+(2) 由不可克隆定理（定理 16.18），Eve 无法在不知基 $\theta_i$ 的情形下无损复制非正交态 $\{\ket{0},\ket{1},\ket{+},\ket{-}\}$；在等价的纠缠纯化视角（Shor–Preskill 归约）中，Alice 制备 Bell 态 $\ket{\Phi^+}$ 并将半数发给 Bob，只要抽检证实 $Z$ 基与 $X$ 基误码率均满足 Shor–Preskill 界（如对称噪声下 $Q < 11\%$，即 $1-2h_2(Q)>0$），借助第 16.3 节的 CSS 量子纠错码即可在虚拟层把双方共享态纯化为近乎完美的纯纠缠态 $\ket{\Phi^+}^{\otimes m}$。因为纯态与外界环境（Eve）的联合态必分解为直积 $\ket{\Phi^+}\bra{\Phi^+}_{AB}^{\otimes m}\otimes\rho_E$（纠缠单配性：最大纠缠的两方不可能与第三方共享任何量子或经典关联），从而确保最终密钥与 Eve 的互信息指数级趋零。 $\blacksquare$
+
 ## 16.2 量子 Fourier 变换、Shor 分解、Grover 搜索与查询下界
 
 量子算法之所以能取得指数或平方根级加速，根源于以多项式门深度操作 $2^m$ 维振幅向量并利用相位干涉将概率质量汇聚于隐含结构。
 
-> [!NOTE] 定义 16.6（量子 Fourier 变换（QFT））
+> [!NOTE] 定义 16.9（量子 Fourier 变换（QFT））
 > 设 $Q=2^m$，记 $Q$ 次本原单位根 $\omega_Q \coloneqq e^{2\pi i/Q}$。$m$ 量子比特上的**量子 Fourier 变换**定义为酉算子
 >
 > $$
@@ -121,7 +188,7 @@ $$
 
 虽然 $\mathrm{QFT}_Q$ 是 $2^m\times 2^m$ 阶稠密酉阵，其作用在计算基态上的像却完全退化为无纠缠的单比特张量积，因而可用二次多项式门电路精确实现。
 
-> [!IMPORTANT] 命题 16.7（QFT 乘积展开与 $O(m^2)$ 门线路分解）
+> [!IMPORTANT] 命题 16.10（QFT 乘积展开与 $O(m^2)$ 门线路分解）
 > 将 $x\in\{0,\dots,2^m-1\}$ 写成二进制 $x=\sum_{j=1}^m x_j 2^{m-j}$，并记二进制小数 $0.x_j\cdots x_m \coloneqq \sum_{k=j}^m x_k 2^{j-k-1}$。则
 >
 > $$
@@ -150,7 +217,7 @@ $$
 
 将 QFT 的逆变换与受控幂运算结合，便得到量子算法的核心子程序——相位估计与 Shor 周期分解。
 
-> [!IMPORTANT] 定理 16.8（量子相位估计（QPE）与 Shor 阶查找分解算法）
+> [!IMPORTANT] 定理 16.11（量子相位估计（QPE）与 Shor 阶查找分解算法）
 > 1. **相位估计精度与峰宽**：设酉算子 $U$ 满足 $U\ket{u}=e^{2\pi i\phi}\ket{u}$（$\phi\in[0,1)$）。引入 $m$ 量子比特**辅助寄存器**（$Q=2^m$）初始化为 $\ket{0}^{\otimes m}\ket{u}$，依次施加 $H^{\otimes m}$、受控算子 $\sum_{x=0}^{Q-1}\ket{x}\bra{x}\otimes U^x$（拆为 $m$ 次受控 $U^{2^j}$）与逆变换 $\mathrm{QFT}_Q^\dagger$，然后测量辅助寄存器得 $y\in\{0,\dots,Q-1\}$。若 $Q\phi\in{\mathbb{Z}}$，则以概率 $1$ 精确读出 $y=Q\phi$；一般情形下，距 $Q\phi$ 最近的整数 $y^*$（按模 $Q$ 计）被测得的概率至少为 $\frac{4}{\pi^2}\approx 0.4053$。
 > 2. **Shor 整数分解**：给定 $L$-比特奇合数 $N$（含至少两个互异素因子），随机选取 $\gcd(a,N)=1$ 的底数 $a\in\{2,\dots,N-1\}$，令模乘酉算子 $U_a\ket{z}=\ket{az\bmod N}$。取 $Q=2^m > N^2$，在初态 $\ket{1}$ 上运行 QPE 并对测得有理数 $y/Q$ 作连分数展开，可在 $O(L^3)$ 门复杂度内以常数概率恢复 $a$ 模 $N$ 的乘法阶 $r$；当 $r$ 为偶数且 $a^{r/2}\not\equiv -1\pmod N$（随机 $a$ 满足此条件的概率 $\ge\tfrac12$）时，$\gcd(a^{r/2}\pm 1, N)$ 给出 $N$ 的非平凡因子。
 
@@ -182,13 +249,13 @@ $$
 
 由经典数论 Legendre 连分数定理，满足 $\bigl|\frac{y}{Q}-\frac{s}{r}\bigr|<\frac{1}{2r^2}$ 的既约分数 $s/r$ 必出现在 $y/Q$ 的连分数渐近分数序列中。只要 $\gcd(s,r)=1$（发生概率 $\varphi(r)/r=\Omega(1/\log\log N)$），即可直接从渐近分数分母读出真阶 $r$ 并经经典快速模幂验证 $a^r\equiv 1\pmod N$。 $\blacksquare$
 
-#### 例 16.9（Shor 算法分解 $N=15$ 的相位峰与连分数提取）
+#### 例 16.12（Shor 算法分解 $N=15$ 的相位峰与连分数提取）
 
 取 $N=15$ 与互素底数 $a=7$。模乘轨道为 $7^0\equiv 1,\ 7^1\equiv 7,\ 7^2\equiv 4,\ 7^3\equiv 13,\ 7^4\equiv 1\pmod{15}$，真阶 $r=4$。选 $m=4$ 位计数寄存器（$Q=16$，本例恰满足 $r\mid Q$），受控模乘在四个本征相位 $\phi_s = s/4$（$s=0,1,2,3$）上各赋予精确权重 $\tfrac14$。逆 $\mathrm{QFT}_{16}^\dagger$ 干涉后，概率质量全部集中到四个峰位 $y\in\{0,4,8,12\}$（每个峰概率精确为 $0.25$）。当测得 $y=4$ 或 $12$ 时，既约分数 $4/16=1/4$ 与 $12/16=3/4$ 直接给出分母 $r=4$；于是算得 $\gcd(7^2-1, 15)=\gcd(48,15)=3$ 与 $\gcd(7^2+1, 15)=\gcd(50,15)=5$，完成分解 $15=3\times 5$。若不幸测得 $y=8$（$8/16=1/2$）则仅得真因子 $r'=2$，验算 $7^2\equiv 4\not\equiv 1\pmod{15}$ 即察觉失败并重抽。
 
 不同于 Shor 算法依赖群周期结构，Grover 算法针对完全无结构的布尔搜索实现了普适平方根加速。
 
-> [!IMPORTANT] 定理 16.10（Grover 振幅放大旋转定理）
+> [!IMPORTANT] 定理 16.13（Grover 振幅放大旋转定理）
 > 设 $f:\{0,\dots,N-1\}\to\{0,1\}$ 恰有 $M$ 个标记目标（$1\le M<N$），相位预言机定义为 $O_f\ket{x}\coloneqq(-1)^{f(x)}\ket{x}$。令均匀叠加态 $\ket{s}\coloneqq\frac{1}{\sqrt{N}}\sum_{x=0}^{N-1}\ket{x}$，**扩散算子** $D\coloneqq2\ket{s}\bra{s}-I$，记角度 $\theta\coloneqq\arcsin\sqrt{M/N}\in(0,\pi/2)$。从 $\ket{s}$ 出发重复施加 $k$ 次 Grover 迭代 $G\coloneqq D O_f$ 后，测量命中目标的概率精确为
 >
 > $$
@@ -214,7 +281,7 @@ $$
 
 能否把无结构搜索进一步从 $\Theta(\sqrt{N})$ 加速至 $O(\operatorname{polylog} N)$？BBBV 混合论证下界给出了否定结论。
 
-> [!IMPORTANT] 定理 16.11（BBBV 量子查询下界）
+> [!IMPORTANT] 定理 16.14（BBBV 量子查询下界）
 > 任意使用 $T$ 次量子相位预言机查询的算法，若能以至多 $\tfrac13$ 的错误率区分全零输入 $0^N$ 与每个单标记输入 $e_w$（$w\in\{1,\dots,N\}$），则必满足
 >
 > $$
@@ -248,13 +315,13 @@ $$
 
 由查询模型过渡到一致线路模型，便定义了量子复杂度理论的两大基石类。
 
-> [!NOTE] 定义 16.12（量子复杂度类 $\mathsf{BQP}$ 与 $\mathsf{QMA}$）
+> [!NOTE] 定义 16.15（量子复杂度类 $\mathsf{BQP}$ 与 $\mathsf{QMA}$）
 > 1. **$\mathsf{BQP}$**（有界误差量子多项式时间）：语言 $L\in\mathsf{BQP}$ 当且仅当存在多项式时间可生成的统一量子线路族 $\{C_n\}$（由通用有限门集如 $\{H, T, \mathrm{CNOT}\}$ 构成，门数 $\operatorname{poly}(n)$），在初态 $\ket{x}\ket{0\cdots 0}$ 上运行后测量首比特，满足 $x\in L\Rightarrow \mathbb{P}[1]\ge\tfrac23$ 且 $x\notin L\Rightarrow \mathbb{P}[1]\le\tfrac13$。
 > 2. **$\mathsf{QMA}$**（量子 Merlin–Arthur）：语言 $L\in\mathsf{QMA}$ 当且仅当存在一致多项式规模量子验证线路族 $\{V_n\}$，接收输入 $x$ 与 $m=\operatorname{poly}(n)$ 量子比特的*量子见证态* $\ket{\xi}\in({\mathbb{C}}^2)^{\otimes m}$，满足：若 $x\in L$，存在见证态 $\ket{\xi}$ 使 $V_n$ 接受概率 $\ge\tfrac23$；若 $x\notin L$，对*所有*量子态 $\ket{\xi}$ 接受概率皆 $\le\tfrac13$。
 
-已知基本包含链为 $\mathsf{P}\subseteq\mathsf{BPP}\subseteq\mathsf{BQP}\subseteq\mathsf{P}^{\sharpP}\subseteq\mathsf{PSPACE}$（而 Kitaev 定理证明了计算局域哈密顿量基态能量的 $k$-局域哈密顿问题构成 $\mathsf{QMA}$-完全问题，是 Cook–Levin 定理的量子对应）。下面给出 $\mathsf{BQP}$ 经典上界的 Feynman 路径求和证明。
+已知基本包含链为 $\mathsf{P}\subseteq\mathsf{BPP}\subseteq\mathsf{BQP}\subseteq\mathsf{P}^{\sharpP}\subseteq\mathsf{PSPACE}$，而在量子见证验证层面，$k$-局域哈密顿量问题扮演着量子版 $\mathrm{SAT}$ 的核心完全问题角色（定理 16.17）。下面先给出 $\mathsf{BQP}$ 经典上界的 Feynman 路径求和证明，再给出 Kitaev 时钟构造的 $\mathsf{QMA}$-完全性证明。
 
-> [!IMPORTANT] 命题 16.13（Feynman 路径求和与 $\mathsf{BQP}\subseteq\mathsf{P}^{\sharpP}\subseteq\mathsf{PSPACE}$）
+> [!IMPORTANT] 命题 16.16（Feynman 路径求和与 $\mathsf{BQP}\subseteq\mathsf{P}^{\sharpP}\subseteq\mathsf{PSPACE}$）
 > 任意多项式规模量子线路的接受概率均可归约为多项式项有理路径振幅之和，从而 $\mathsf{BQP}\subseteq\mathsf{P}^{\sharpP}\subseteq\mathsf{PSPACE}$。
 
 **证明.** 不失一般性选用实通用门集 $\{H, \mathrm{Toffoli}\}$（将复数振幅拆为实部与虚部仅增 $1$ 比特，所有基本门矩阵元乘以 $\sqrt{2}$ 后均落入 $\{-1,0,1\}$）。设 $m$-比特量子线路含 $T=\operatorname{poly}(n)$ 个基本门 $U_1,\dots,U_T$，由矩阵乘法展开末态在计算基 $\ket{z}$ 上的振幅：
@@ -267,11 +334,55 @@ $$
 
 其中 $y_0=(x,0\cdots 0), y_T=z$。每条路径 $(y_1,\dots,y_{T-1})$ 的乘积项可由确定性多项式时间算出，化去公共因子 $2^{-h/2}$（$h$ 为 Hadamard 门数）后取值为 $+1,-1$ 或 $0$。接受概率 $\sum_{z_1=1}|\bra{z}U_T\cdots U_1\ket{y_0}|^2$ 展开为成对路径 $(y, y')$ 的符号乘积和，正项数与负项数皆为 $\sharpP$ 函数，故两次查询 $\sharpP$ 预言机（或深度优先枚举成对路径累加，仅耗 $O(Tm)=\operatorname{poly}(n)$ 工作空间）即可精确判定接受概率是否 $\ge\tfrac23$。 $\blacksquare$
 
+> [!IMPORTANT] 定理 16.17（Kitaev 定理：$5$-局域哈密顿量问题的 $\mathsf{QMA}$-完全性）
+> 定义**$k$-局域哈密顿量承诺问题**（$k$-LH）：输入为 $N$ 量子比特系统上的局域哈密顿量 $H=\sum_{j=1}^M H_j$（每项 Hermitian 算子 $H_j$ 满足 $0\preceq H_j\preceq I$ 且仅非平凡作用于至多 $k$ 个量子比特，$M=\operatorname{poly}(N)$）以及满足 $b-a \ge 1/\operatorname{poly}(N)$ 的实阈值 $a<b$，承诺 $H$ 的最小特征值（基态能量）$\lambda_{\min}(H)$ 满足 $\lambda_{\min}(H)\le a$（是例）或 $\lambda_{\min}(H)\ge b$（否例），判定其所属情形。则对 $k=5$，$k$-LH 是 $\mathsf{QMA}$-完全问题（经微扰小工具可进一步降至 $k=2$）。
+
+**证明.** **成员性（$k$-LH $\in\mathsf{QMA}$）**：给定见证态 $\ket{\psi}$，验证者均匀随机抽取下标 $j\in\{1,\dots,M\}$，利用仅涉及 $k$ 比特的小电路实现二元 POVM $\{H_j, I-H_j\}$ 并作用于 $\ket{\psi}$——测得 $H_j$ 时拒绝，测得 $I-H_j$ 时接受。验证者拒绝总概率精确等于 $\frac{1}{M}\sum_{j=1}^M \bra{\psi}H_j\ket{\psi} = \frac{1}{M}\bra{\psi}H\ket{\psi}$。于是是例存在基态 $\ket{\psi_0}$ 使接受率 $\ge 1-a/M$；否例对一切态接受率皆 $\le 1-b/M$。二者存在多项式倒数间隙 $(b-a)/M = 1/\operatorname{poly}(N)$，经多项式次独立重复放大即可拉大至 $(\tfrac23, \tfrac13)$。
+
+**困难性（Kitaev 一元时钟与历史态构造）**：任取 $L\in\mathsf{QMA}$，设其验证线路对输入 $x$（$|x|=n$）由 $T=\operatorname{poly}(n)$ 个二比特门 $U_1,\dots,U_T$ 构成，作用于工作寄存器（含输入 $x$、见证态 $\ket{\xi}$ 及 $q$ 个辅助零比特 $\ket{0}^{\otimes q}$），末态测量输出比特 $\ket{1}_{\mathrm{out}}$ 接受；借预放大设是例接受率 $\ge 1-\varepsilon$、否例接受率 $\le \varepsilon$（其中 $\varepsilon \ll 1/T^2$）。引入 $T$ 比特**一元时钟寄存器** $C=(c_1,\dots,c_T)$，定义 $T+1$ 个合法时钟基态 $\ket{\hat{t}} \coloneqq \ket{1^t 0^{T-t}}_C$（$t=0,1,\dots,T$）。对任意见证 $\ket{\xi}$，令其第 $t$ 步演化态为 $\ket{\psi_t(\xi)}\coloneqq U_t\cdots U_1\ket{x,\xi,0^{\otimes q}}$，定义**Feynman–Kitaev 历史态**（history state）：
+
+$$
+\ket{\eta_\xi} \coloneqq \frac{1}{\sqrt{T+1}}\sum_{t=0}^{T} \ket{\psi_t(\xi)}\otimes\ket{\hat{t}}_C.
+$$
+
+构造总哈密顿量 $H \coloneqq H_{\mathrm{clock}} + H_{\mathrm{in}} + H_{\mathrm{prop}} + H_{\mathrm{out}}$（每一子项均为正半定且至多 $5$-局域）：
+
+1. **时钟合法性惩罚**：$H_{\mathrm{clock}}\coloneqq\sum_{t=1}^{T-1}\ket{01}\bra{01}_{c_t, c_{t+1}}$（$2$-局域；仅当钟态不含 $01$ 子串、即恰为合法一元态 $\ket{\hat{t}}$ 时能量为 $0$）。
+2. **初态惩罚**：$H_{\mathrm{in}}\coloneqq\bigl(\sum_{j\in\mathrm{anc}}\ket{1}\bra{1}_j + \sum_{i=1}^n \ket{1-x_i}\bra{1-x_i}_{w_i}\bigr)\otimes\ket{0}\bra{0}_{c_1}$（$2$-局域；强制 $t=0$ 时输入恰为 $x$ 且全部辅助比特为 $\ket{0}$）。
+3. **单步演化传播惩罚**：$H_{\mathrm{prop}}\coloneqq\frac{1}{2}\sum_{t=1}^T H_{\mathrm{prop},t}$，其中
+
+$$
+\begin{aligned}
+H_{\mathrm{prop},t} &\coloneqq I\otimes\ket{\hat{t}}\bra{\hat{t}} + I\otimes\ket{\widehat{t-1}}\bra{\widehat{t-1}} \\
+    &\quad - U_t\otimes\ket{\hat{t}}\bra{\widehat{t-1}} - U_t^\dagger\otimes\ket{\widehat{t-1}}\bra{\hat{t}}.
+\end{aligned}
+$$
+
+  关键局域性技巧在于：在合法时钟空间 $\operatorname{ker}(H_{\mathrm{clock}})$ 内，只需检测三个相邻时钟位 $(c_{t-1}, c_t, c_{t+1})$ 处于 $\ket{100}$ 或 $\ket{110}$ 即可唯一标定 $\ket{\widehat{t-1}}\leftrightarrow\ket{\hat{t}}$ 跳变（端点 $t=1,T$ 仅需两位），连同二比特门 $U_t$ 每项至多为 $5$-局域。
+4. **输出接受惩罚**：$H_{\mathrm{out}}\coloneqq \ket{0}\bra{0}_{\mathrm{out}}\otimes\ket{1}\bra{1}_{c_T}$（$2$-局域；仅在 $t=T$ 时惩罚输出比特为 $0$）。
+
+**完备性与可靠性分析**：
+
+- **是例**：取使验证者以概率 $\ge 1-\varepsilon$ 接受的见证态 $\ket{\xi}$，直接验算历史态 $\ket{\eta_\xi}$ 同时落入 $H_{\mathrm{clock}}, H_{\mathrm{in}}, H_{\mathrm{prop}}$ 的零能核空间，仅 $H_{\mathrm{out}}$ 在 $t=T$ 项贡献能量：
+
+$$
+\lambda_{\min}(H) \le \bra{\eta_\xi}H\ket{\eta_\xi}
+    = \frac{1}{T+1}\bra{\psi_T(\xi)}\ket{0}\bra{0}_{\mathrm{out}}\ket{\psi_T(\xi)}
+    \le \frac{\varepsilon}{T+1}.
+$$
+- **否例**：因各子项与合法时钟空间 $\mathcal{S}_{\mathrm{clk}}=\operatorname{ker}(H_{\mathrm{clock}})$ 块对角化（非合法时钟态能量至少 $1$），仅需在 $\mathcal{S}_{\mathrm{clk}}$ 上界定 $\lambda_{\min}(H)$。施加酉基变换 $W\coloneqq\sum_{t=0}^T (U_t\cdots U_1)\otimes\ket{\hat{t}}\bra{\hat{t}}$ 把动态演化拉直：变换后 $W^\dagger H_{\mathrm{prop}} W = I_{\mathrm{work}}\otimes \frac{1}{2}L_{P_{T+1}}$，其中 $L_{P_{T+1}}$ 是 $(T+1)$-顶点路径图的 Laplacian 矩阵（第 6 章），其零能核为均匀时钟叠加态，最小非零特征值为 $\gamma_{\mathrm{prop}} = 1 - \cos\!\bigl(\frac{\pi}{T+1}\bigr) = \Omega(1/T^2)$。另一方面，将 $A\coloneqq W^\dagger H_{\mathrm{prop}} W$ 与 $B\coloneqq W^\dagger(H_{\mathrm{in}}+H_{\mathrm{out}})W$ 配对：若 $x\notin L$（对一切见证接受概率 $\le\varepsilon$），则任何满足 $A\ket{\phi}=0$ 的单位态（即某个完整历史态的拉直像）在 $t=0$ 与 $t=T$ 两端不可能同时使初态合法且终态高概率接受，从而在 $\operatorname{ker}(A)$ 与 $\operatorname{ker}(B)$ 之间形成角度下界 $\sin^2\theta \ge \frac{1-\sqrt{\varepsilon}}{T+1}$。应用 **Kitaev 几何引理**（对两正半定算子 $A,B\succeq 0$，若其非零特征值均 $\ge\gamma$ 且核空间夹角为 $\theta$，则 $\lambda_{\min}(A+B)\ge 2\gamma\sin^2(\theta/2)$），立得
+
+$$
+\lambda_{\min}(H) \ge \Omega\!\left(\frac{1}{T^3}\right).
+$$
+
+取放大误差 $\varepsilon \ll 1/T^2$，设 $a\coloneqq \frac{\varepsilon}{T+1}$、$b\coloneqq c_0/T^3$，即得多项式倒数级谱间隙 $b-a = \Omega(1/T^3)$，完成 $5$-LH 的 $\mathsf{QMA}$-完全性归约。 $\blacksquare$
+
 ## 16.3 不可克隆、Knill–Laflamme 条件与稳定子量子纠错
 
 经典纠错的起点是冗余复制 $0\mapsto 000, 1\mapsto 111$。在量子世界，量子力学的线性性首先排除了通用复制操作。
 
-> [!IMPORTANT] 定理 16.14（量子不可克隆定理）
+> [!IMPORTANT] 定理 16.18（量子不可克隆定理）
 > 不存在酉算子 $U$（即使允许附带辅助空白态 $\ket{0}$ 与随输入变化的环境末态 $\ket{e_\psi}$）能同时克隆两个既不正交也不共线的纯态 $\ket{\psi},\ket{\phi}$（即 $0<|\braket{\psi}{\phi}|<1$），使
 >
 > $$
@@ -293,7 +404,7 @@ $$
 
 量子纠错的核心刻画由 Knill–Laflamme 充要条件精确给出：错误必须把码空间等距映入相互正交（或可对角化重整）的误差子空间，且误差测量绝不泄露任何逻辑态信息。
 
-> [!IMPORTANT] 定理 16.15（Knill–Laflamme 量子纠错充要条件）
+> [!IMPORTANT] 定理 16.19（Knill–Laflamme 量子纠错充要条件）
 > 设码空间 $\mathcal{C}\subseteq\mathcal{H}$ 的正交投影算子为 $P_{\mathcal{C}}$，噪声信道的 Kraus 误差算子集合为 $\mathcal{E}=\{E_a\}$。则存在 CPTP 修复信道 $\mathcal{R}$ 使对一切支集在 $\mathcal{C}$ 上的态 $\rho$ 均有 $(\mathcal{R}\circ\mathcal{E})(\rho)\propto\rho$，当且仅当存在与逻辑态无关的 Hermitian 矩阵 $(c_{ab})$，满足
 >
 > $$
@@ -331,7 +442,7 @@ $$
 
 将 Knill–Laflamme 条件群论化，便得到量子纠错最具系统性的代数架构——稳定子形式化。
 
-> [!NOTE] 定义 16.16（Pauli 群与稳定子码）
+> [!NOTE] 定义 16.20（Pauli 群与稳定子码）
 > $n$ 量子比特**Pauli 群** $\mathcal{P}_n$ 由所有形如 $i^c P_1\otimes\cdots\otimes P_n$（$c\in\{0,1,2,3\}, P_j\in\{I,X,Y,Z\}$）的算子构成，任意两元要么对易要么反对易。取不包含 $-I$ 的阿贝尔子群 $\mathcal{S}=\langle g_1,\dots,g_r\rangle\le\mathcal{P}_n$（$r$ 个独立生成元），定义**稳定子码空间**为它们的共同 $+1$ 本征空间：
 >
 > $$
@@ -340,7 +451,7 @@ $$
 >
 > 码空间投影算子为 $P_{\mathcal{C}}=\frac{1}{2^r}\prod_{j=1}^r(I+g_j)$；因非单位 Pauli 算子迹皆为 $0$，展开取迹立得 $\dim\mathcal{C}(\mathcal{S})=\operatorname{Tr}(P_{\mathcal{C}})=2^{n-r}$，可编码 $k\coloneqq n-r$ 个逻辑量子比特。记 $\mathcal{S}$ 在 $\mathcal{P}_n$ 中的中心化子为 $N(\mathcal{S})$，码距定义为 $d\coloneqq\min\{\mathrm{wt}(E) : E\in N(\mathcal{S})\setminus\mathcal{S}\}$（记作 $[[n,k,d]]$ 码）。若 Pauli 误差 $E$ 与某个生成元 $g_j$ 反对易，则 $g_j(E\ket{\psi})=-E\ket{\psi}$，测量症状向量 $(s_1,\dots,s_r)\in\mathbb{F}_2^r$ 直接标定误差而不坍缩逻辑态。
 
-> [!IMPORTANT] 命题 16.17（稳定子码的 Knill–Laflamme 纠错判准）
+> [!IMPORTANT] 命题 16.21（稳定子码的 Knill–Laflamme 纠错判准）
 > 设 $\mathcal{C}(\mathcal{S})$ 为稳定子码，$\mathcal{E}\subseteq\mathcal{P}_n$ 为一组 Pauli 误差。若对一切 $E_a, E_b\in\mathcal{E}$ 均满足
 >
 > $$
@@ -350,7 +461,7 @@ $$
 >
 > 则 $\mathcal{C}(\mathcal{S})$ 可精确纠正 $\mathrm{span}(\mathcal{E})$ 中的任意误差信道。特别地，$[[n,k,d]]$ 码可纠正任意权重不超过 $t=\lfloor(d-1)/2\rfloor$ 的量子错误。
 
-**证明.** 任取 $E_a, E_b\in\mathcal{E}$ 并记 $F\coloneqq E_a^\dagger E_b\in\mathcal{P}_n$，检验定理 16.15 的条件 (16.6)：
+**证明.** 任取 $E_a, E_b\in\mathcal{E}$ 并记 $F\coloneqq E_a^\dagger E_b\in\mathcal{P}_n$，检验定理 16.19 的条件 (16.6)：
 
 - 若 $F\in\mathcal{S}$（允许相差相位 $\pm 1,\pm i$），则在码空间 $\mathcal{C}(\mathcal{S})$ 上 $F$ 恒作用为标量 $c_{ab}I$，故 $P_{\mathcal{C}} F P_{\mathcal{C}} = c_{ab} P_{\mathcal{C}}$；
 - 若存在 $g\in\mathcal{S}$ 与 $F$ 反对易（$Fg=-gF$），利用 $g P_{\mathcal{C}} = P_{\mathcal{C}} g = P_{\mathcal{C}}$ 得
@@ -382,7 +493,7 @@ flowchart LR
     n1_2 --- n1_1
 ```
 
-#### 例 16.18（Steane {$[[7,1,3）
+#### 例 16.22（Steane {$[[7,1,3）
 
 ]$} 码与拓扑表面码]
 
@@ -398,12 +509,41 @@ $$
   由于 $H$ 满足自正交条件 $HH^\top=0\pmod 2$（同行重合 $4$ 位、异行重合 $2$ 位），任意 $g_a^X$ 与 $g_b^Z$ 均对易，编码 $k=7-6=1$ 个逻辑比特（逻辑算子 $\overline{X}=X^{\otimes 7},\ \overline{Z}=Z^{\otimes 7}$ 亦等价于权 $3$ 算子 $X_1 X_2 X_3, Z_1 Z_2 Z_3$，故码距 $d=3$）。单个比特翻转 $X_j$ 在三项 $Z$-稳定子中读出的症状恰是编号 $j$ 的二进制表示；单个相位翻转 $Z_j$ 在三项 $X$-稳定子中读出 $j$；而 $Y_j=i X_j Z_j$ 在两组症状中同时读出 $j$。全部 $1+21=22$ 种无错与单比特 Pauli 误差症状两两互异，可精确纠正任意单比特错误。
 2. **环面码与平面表面码**：在 $L\times L$ 环面方格网的 $2L^2$ 条边上放置物理量子比特，对每个顶点 $v$ 定义星形稳定子 $A_v\coloneqq\prod_{e\ni v} X_e$（权 $4$），对每个面 $p$ 定义面片稳定子 $B_p\coloneqq\prod_{e\in\partial p} Z_e$（权 $4$）。任意星形与面片共享 $0$ 条或 $2$ 条边，故全体稳定子两两对易且*严格几何局域*。恒等约束 $\prod_v A_v = \prod_p B_p = I$ 使独立生成元数为 $r=2L^2-2$，编码 $k=2$ 个逻辑比特；逻辑算子对应环面两条非平凡同调圈（卷四·第 10 章），最小权即码距 $d=L$，构成参数 $[[2L^2, 2, L]]$ 的拓扑稳定子码（剪开边界即得平面 $[[L^2+(L-1)^2, 1, L]]$ 表面码）。
 
+稳定子形式化不仅支撑了量子纠错码构造，还从反面精确界定了“何种量子线路能被经典计算机高效模拟”，进而指明容错通用量子计算必须跨越的代数与物理门槛。
+
+> [!IMPORTANT] 定理 16.23（Gottesman–Knill 定理）
+> 定义 $n$ 比特**Clifford 群**（Clifford group）$\mathcal{C}_n \coloneqq \{U\in\mathrm{U}(2^n) : U\mathcal{P}_n U^\dagger = \mathcal{P}_n\}$ 为 Pauli 群的正规化子，它由基本门集 $\{H, S=\mathrm{diag}(1,i), \mathrm{CNOT}\}$ 生成。则任何仅由计算基初态 $\ket{0}^{\otimes n}$、$T$ 个 Clifford 门、Pauli 计算基测量以及依赖测量结果的经典条件控制构成的量子线路，均可在经典计算机上以 $O(n^2 T)$ 多项式时间精确模拟（精确按量子分布采样全部测量输出）。
+
+**证明.** 采用海森堡绘景下的**稳定子表**（stabilizer tableau）追踪。纯态 $\ket{\psi}$ 若唯一由 $n$ 个对易独立 Pauli 生成元 $\mathcal{S}=\langle g_1,\dots,g_n\rangle$ 稳定，则无需记录 $2^n$ 个复振幅，只需把每个生成元 $g_j = (-1)^{r_j} i^{\alpha}\bigotimes_{q=1}^n X_q^{x_{j,q}} Z_q^{z_{j,q}}$（其中 $\alpha=\sum_{q=1}^n x_{j,q} z_{j,q}\bmod 2$ 由 $g_j^2=I$ 唯一确定）存为 $2n+1$ 比特行向量 $(x_{j,1},\dots,x_{j,n},\, z_{j,1},\dots,z_{j,n},\, r_j)\in\mathbb{F}_2^{2n+1}$，全表仅占 $n(2n+1)=O(n^2)$ 比特。
+
+1. **初始化**：$\ket{0}^{\otimes n}$ 唯一由 $g_j = Z_j$（$j=1,\dots,n$）稳定，建表耗时 $O(n^2)$。
+2. **Clifford 门更新**：态演化 $\ket{\psi}\mapsto U\ket{\psi}$ 等价于将稳定子生成元共轭更新为 $g_j\mapsto U g_j U^\dagger$。因 $U\in\mathcal{C}_n$，每个基本门将单/双比特 Pauli 算子映为单个 Pauli 串：$H: X\leftrightarrow Z$；$S: X\mapsto Y,\ Z\mapsto Z$；$\mathrm{CNOT}_{a\to b}: X_a\mapsto X_a X_b,\ Z_b\mapsto Z_a Z_b$（其余 $Z_a, X_b$ 不变）。对全部 $n$ 行逐行作常数次 $\mathbb{F}_2$ 异或与相位位更新，单门耗时仅 $O(n)$。
+3. **测量第 $q$ 位算子 $Z_q$**：扫描全部 $n$ 行检查 $g_j$ 是否与 $Z_q$ 反对易（即 $x_{j,q}=1$ 否）。
+
+- *情形 A（存在反对易生成元）*：取首个满足 $x_{p,q}=1$ 的行 $g_p$，对所有其余满足 $x_{j,q}=1$ 的行令 $g_j\gets g_p g_j$（消去其他行的反对易性，不改变群 $\mathcal{S}$）。因 $g_p Z_q = -Z_q g_p$，算子 $g_p$ 将 $Z_q$ 的 $+1$ 与 $-1$ 本征空间等距互换，迫使 $\bra{\psi}Z_q\ket{\psi} = \bra{\psi}g_p^\dagger Z_q g_p\ket{\psi} = -\bra{\psi}Z_q\ket{\psi} = 0$，故测量结果严格以 $(\tfrac12, \tfrac12)$ 均匀随机产生。经典掷币采样结果 $s\in\{+1,-1\}$ 后，将第 $p$ 行替换为 $s Z_q$ 即可精确描述坍缩后新稳定子群，耗时 $O(n^2)$。
+- *情形 B（全部生成元与 $Z_q$ 对易）*：此时 $Z_q$ 或 $-Z_q$ 必属于 $\mathcal{S}$，测量结果为确定性。在 $\mathbb{F}_2$ 表格上求线性组合使乘积等于 $\pm Z_q$（借助对偶去稳定子表可在 $O(n^2)$ 内算出符号），直接输出确定结果而不改表。
+
+综上，总经典模拟时间为 $O(n^2 T)$。该定理揭示出：即使线路高度纠缠（如制备 Bell 态、GHZ 态与 Steane 编码），仅靠 Clifford 门也绝不可能产生超越 $\mathsf{BPP}$ 的量子计算优势，必须引入非 Clifford 门（如 $T=\mathrm{diag}(1, e^{i\pi/4})$）方能达到量子通用性。 $\blacksquare$
+
+将编码态上的纠错与逻辑门操作同时置于含噪物理器件下执行，构成**容错量子计算**（fault-tolerant quantum computation）的核心挑战，其理论基石概括为以下三条原则。
+
+> [!IMPORTANT] 命题 16.24（横截逻辑门、Eastin–Knill 不可行定理与容错阈值定理）
+> 1. **横截门与错误隔离**：若作用于 $m$ 个物理码块的逻辑门 $\overline{U}$ 可分解为仅跨码块对应位置并行执行的张量积 $\bigotimes_{j=1}^n U_j$（同码块内部无跨比特耦合），称 $\overline{U}$ 为**横截门**（transversal gate）。横截门保证了单次物理门故障至多在每个码块内引入 $1$ 个物理错误，从而杜绝错误雪崩扩散（例如 Steane $[[7,1,3]]$ 码天然支持全部 Clifford 门 $\{H, S, \mathrm{CNOT}\}$ 的横截实现）。
+> 2. **Eastin–Knill 不可行定理**：不存在任何能够检测任意单比特局域错误的量子纠错码，能仅凭横截逻辑门实现一个*通用*量子门集（本质在于保持码空间的局域横截酉群构成有限维紧李群，其单位连通分支的生成元均为单比特局域 Hermitian 算子之和，由纠错检测条件在码空间上恒退化为标量，故有效逻辑横截群必为有限群，无法在 $\mathrm{SU}(2^k)$ 中稠密）。
+> 3. **魔术态蒸馏与容错阈值定理**（Threshold Theorem）：为在容错架构下补全非 Clifford 门 $T$，标准方法是借助横截 Clifford 门将预先制备的辅助**魔术态**（magic state）$\ket{A}\coloneqq T\ket{+}=\frac{\ket{0}+e^{i\pi/4}\ket{1}}{\sqrt{2}}$ 经态注入线路转化为逻辑 $T$ 门；而含噪魔术态可通过 Bravyi–Kitaev 魔术态蒸馏协议（基于 $[[15,1,3]]$ Reed–Muller 量子码）将 $15$ 份错误率 $p$ 的输入态提纯为 $1$ 份错误率 $O(p^3)$ 的高纯魔术态。在独立局域随机门故障模型下，只要单门物理错误率 $p$ 低于绝对常数**容错阈值** $p_{\mathrm{th}}$（对级联 Steane 码约 $10^{-4}$–$10^{-3}$，对二维表面码可达约 $1\%$），第 $L$ 层级联后的逻辑门错误率满足双指数压制
+>
+> $$
+> p_L \le \frac{1}{c}(c p)^{2^L} \qquad (c \coloneqq p_{\mathrm{th}}^{-1}), \tag{16.7}
+> $$
+>
+>   于是仅需 $L=O(\log\log(T/\varepsilon))$ 阶级联（或增大表面码码距 $d=O(\log(T/\varepsilon))$），即可以多对数时空开销 $O(\operatorname{polylog}(T/\varepsilon))$、总误差至多 $\varepsilon$ 容错运行任意规模 $T$ 的量子算法。
+
 ## 16.4 算法镜像：Python 量子模拟器——Shor、Grover 与 Steane 纠错
 
 本节以自包含 Python（NumPy）态矢量与密度矩阵模拟器同屏跑通本章四大核心验证：
 
 1. **密度矩阵约化态与熵**：构造 Bell 态 $\ket{\Phi^+}$ 的密度矩阵，经偏迹求单方约化态 $\rho_A=I_2/2$，验证整体纯态熵 $S(\rho_{AB})=0$ 而约化态熵 $S(\rho_A)=1$ 比特；
-2. **QFT 门分解 + 相位估计分解 $N=15$**：在 $4$ 比特计数寄存器（$Q=16$）与 $4$ 比特工作寄存器（总计 $8$ 量子比特，$256$ 维态矢量）上，对 $a=7\bmod 15$ 逐门实现受控模乘与命题 16.7 的逆 $\mathrm{QFT}_{16}^\dagger$ 线路，通过连分数精确提取阶 $r=4$ 并输出因子 $\gcd(7^2\pm 1, 15)=(3,5)$；
+2. **QFT 门分解 + 相位估计分解 $N=15$**：在 $4$ 比特计数寄存器（$Q=16$）与 $4$ 比特工作寄存器（总计 $8$ 量子比特，$256$ 维态矢量）上，对 $a=7\bmod 15$ 逐门实现受控模乘与命题 16.10 的逆 $\mathrm{QFT}_{16}^\dagger$ 线路，通过连分数精确提取阶 $r=4$ 并输出因子 $\gcd(7^2\pm 1, 15)=(3,5)$；
 3. **Grover 振幅放大**：在 $N=64$（$6$ 比特）空间单目标 $w=42$ 上追踪 $k=1,\dots,6$ 次迭代，核对实测概率与解析公式 $\sin^2((2k+1)\theta)$ 吻合至机器精度；
 4. **Steane $[[7,1,3]]$ 稳定子纠错**：在完整 $2^7=128$ 维 Hilbert 空间构造逻辑态 $\ket{0_L},\ket{1_L}$，对任意复叠加逻辑态注入全部 $21$ 种单比特 Pauli 误差（$X_j,Y_j,Z_j$），经 $6$ 位症状测量与二进制解码修复，检验保真度恒为 $1.000000$。
 
@@ -568,7 +708,7 @@ Steane [[7,1,3]]: 21 Paulis min_fid=1.000000
 1. **16.1** **[基础]**  证明 Grover 扩散算子 $D=2\ket{s}\bra{s}-I$ 既是 Hermitian 算子又是自逆酉算子（$D^\dagger=D$ 且 $D^2=I$）；进而对 $N=4, M=1$ 算出 $k=1$ 与 $k=2$ 次 Grover 迭代后的成功概率，说明过度旋转为何使成功率回落。
 2. **16.2** **[基础]**  计算两量子比特纯态 $\ket{\psi_p}=\sqrt{p}\ket{00}+\sqrt{1-p}\ket{11}$（$p\in[0,1]$）的单方约化密度矩阵 $\rho_A=\operatorname{Tr}_B(\ket{\psi_p}\bra{\psi_p})$ 及其 von Neumann 熵 $S(\rho_A)$，验证 $S(\rho_A)$ 在 $p\in\{0,1\}$（可分直积态）处为 $0$ 而在 $p=\tfrac12$（Bell 态）处达到极大值 $1$ 比特。
 3. **16.3** **[进阶]**  证明 $3$ 量子比特相位翻转码 $\ket{0_L}=\ket{+++},\ \ket{1_L}=\ket{---}$（稳定子生成元 $X_1 X_2, X_2 X_3$）可定位并纠正任意单比特 $Z_j$ 误差；由此说明将 $3$ 比特相位码与 $3$ 比特比特翻转码级联如何得到 Shor $[[9,1,3]]$ 码，写出其全部 $8$ 个独立稳定子生成元并验证它们两两对易。
-4. **16.4** **[进阶]**  结合定理 16.8 中的连分数恢复机制，证明若两有理数 $y/Q$ 与既约分数 $s/r$ 满足 $|y/Q-s/r|<\frac{1}{2r^2}$，则 $s/r$ 必为 $y/Q$ 连分数展开的某个渐近分数（可提示用反证法考察连续两渐近分数之间的夹逼界）；并结合 $s/r=2/6$ 说明为何单次抽样可能仅输出 $r$ 的真因子，以及如何通过多次独立运行取最小公倍数恢复真阶 $r$。
+4. **16.4** **[进阶]**  结合定理 16.11 中的连分数恢复机制，证明若两有理数 $y/Q$ 与既约分数 $s/r$ 满足 $|y/Q-s/r|<\frac{1}{2r^2}$，则 $s/r$ 必为 $y/Q$ 连分数展开的某个渐近分数（可提示用反证法考察连续两渐近分数之间的夹逼界）；并结合 $s/r=2/6$ 说明为何单次抽样可能仅输出 $r$ 的真因子，以及如何通过多次独立运行取最小公倍数恢复真阶 $r$。
 5. **16.5** **[挑战]**  证明非退化 $[[n,k,2t+1]]$ 量子纠错码（所有权 $\le t$ 的 Pauli 误差映入两两正交子空间）必满足**量子 Hamming 界**
 
 $$

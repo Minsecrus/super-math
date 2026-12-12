@@ -159,6 +159,104 @@
 \end{itemize}
 \end{pitfall}
 
+\subsection{混合精度算术、三精度迭代精化与区间算术}\label{subsec:ch1-mixed-interval}
+
+现代加速器（如张量核心）在低精度浮点格式（如半精度 \texttt{binary16}，$u_f \approx 4.88\times 10^{-4}$；或单精度 \texttt{binary32}，$u_f \approx 5.96\times 10^{-8}$）上的算术吞吐量与访存带宽远高于双精度。如何在低精度下执行占主导的 $O(n^3)$ 矩阵分解，同时仍将线性系统 $Ax=b$ 的最终解恢复至双精度，正是混合精度迭代精化的核心目标；而当科学计算要求对浮点误差提供可证明的严格数学包络时，则需借助定向舍入建立区间算术。
+
+\begin{definition}[三精度迭代精化与 GMRES-IR]\label{def:ch1-mixed-precision-ir}\idxtarget{idx:ch1-mixed-precision-ir}
+设非奇异线性系统 $Ax=b$（$A\in\R^{n\times n}$）配置三种递增的浮点精度，其单位舍入满足 $u_f \ge u \ge u_r$（典型如 $u_f \gg u \gg u_r$）：\textbf{分解精度}（factorization precision）$u_f$、\textbf{工作精度}（working precision）$u$ 与\textbf{残差精度}（residual precision）$u_r$。
+\begin{enumerate}
+  \item \textbf{三精度迭代精化}（three-precision iterative refinement）：先在低精度 $u_f$ 下计算部分选主元分解 $PA \approx \widehat{L}\widehat{U}$ 并求初解 $x_0$；随后对 $k=0,1,\dots$ 依次执行：
+  \begin{align*}
+    r_k &= \fl_{u_r}(b - A x_k), && \text{（高精度 $u_r$ 计算残差）} \\
+    A d_k &= r_k, && \text{（利用 $\widehat{L},\widehat{U}$ 近似求校正量 $d_k$）} \\
+    x_{k+1} &= \fl_u(x_k + d_k). && \text{（工作精度 $u$ 更新解）}
+  \end{align*}
+  \item \textbf{GMRES 预条件迭代精化}（GMRES-IR）：若直接用低精度三角因子回代求 $d_k = \widehat{U}^{-1}\widehat{L}^{-1}P r_k$，称为标准 LU-IR；若改以 $M \coloneqq \widehat{U}^{-1}\widehat{L}^{-1}P$ 作左预条件子，在工作精度 $u$ 下对预条件系统 $MA d_k = M r_k$ 运行第~3 章的重启 GMRES（其中 $M$ 的应用通过工作精度三角回代完成），则称为 \textbf{GMRES-IR}。
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[三精度迭代精化与 GMRES-IR 的收敛与误差界]\label{prop:ch1-ir-convergence}
+设低精度分解满足 $\widehat{L}\widehat{U} = PA + \Delta A$，其中 $\|\Delta A\|_\infty \le c_n u_f \|A\|_\infty$（$c_n$ 为与维度温和相关的常数），记 $\cond_\infty(A) \coloneqq \|A\|_\infty \|A^{-1}\|_\infty$。
+\begin{enumerate}
+  \item \textbf{标准 LU-IR 收缩条件}：令误差放大矩阵 $G \coloneqq I - (\widehat{L}\widehat{U})^{-1}PA = (\widehat{L}\widehat{U})^{-1}\Delta A$。当条件数满足 $c_n \cond_\infty(A) u_f < \frac{1}{2}$ 时，有 $\|G\|_\infty \le \frac{c_n \cond_\infty(A) u_f}{1 - c_n \cond_\infty(A) u_f} < 1$，标准三精度 LU-IR 线性收敛，极限相对前向误差满足
+  \begin{equation}\label{eq:ch1-ir-fwd}
+    \frac{\|\widehat{x} - x\|_\infty}{\|x\|_\infty}
+    = O\bigl(u + \cond_\infty(A)\, u_r\bigr),
+  \end{equation}
+  且相对后向误差降至工作精度 $O(u)$。特别地，取 $u_r = u^2$ 时，即使 $\cond_\infty(A)$ 高达 $u^{-1}$ 量级（只要 $c_n \cond_\infty(A) u_f \ll 1$），前向误差仍可收敛至 $O(u)$。
+  \item \textbf{GMRES-IR 的 Higham--Mary 放宽条件}：在 GMRES-IR 中，无需单步矩阵 $G$ 严格压缩，只要满足 $c_n \cond_\infty(A) u_f < 1$（使预条件算子 $MA = I - (\widehat{L}\widehat{U})^{-1}\Delta A = I - G$ 非奇异且有效条件数受控；若高精度 $u_r = u^2$ 同时用于预条件矩阵-向量乘且低精度因子不奇异，Carson--Higham 与 Higham--Mary 的进一步分析可将条件数容忍范围放宽至 $\cond_\infty(A) \ll u_f^{-1} u^{-1/2}$），工作精度 GMRES 即能消除低精度因子中的孤立病态误差模态，在常数步内使后向误差降至 $O(u)$、极限前向误差同样达到式 \eqref{eq:ch1-ir-fwd}。当 $u_f$ 取半精度、$u$ 取双精度、$u_r$ 取四倍精度时，可在 $O(n^3)$ 主导开销全部落于半精度的前提下，稳定求解条件数接近 $u_f^{-1}$ 甚至更高量级的线性系统。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) 由 $\widehat{L}\widehat{U} = PA + \Delta A = PA\bigl(I + A^{-1}P^T \Delta A\bigr)$ 且 $\|A^{-1}P^T \Delta A\|_\infty \le \cond_\infty(A) c_n u_f < \frac{1}{2}$，按 Neumann 级数引理可知 $\widehat{L}\widehat{U}$ 非奇异，且
+\[
+  \|G\|_\infty
+  = \bigl\|(I + A^{-1}P^T\Delta A)^{-1} A^{-1}P^T\Delta A\bigr\|_\infty
+  \le \frac{c_n \cond_\infty(A) u_f}{1 - c_n \cond_\infty(A) u_f} < 1.
+\]
+在每步迭代中，精确残差 $b - A x_k = A(x - x_k)$ 在精度 $u_r$ 下求值满足 $r_k = A(x - x_k) + \delta r_k$，其中 $\|\delta r_k\|_\infty \le \gamma_{n+1}^{(r)}(\|b\|_\infty + \|A\|_\infty\|x_k\|_\infty) = O(u_r\|A\|_\infty\|x\|_\infty)$。将 $d_k = (\widehat{L}\widehat{U})^{-1} P r_k + \delta d_k$ 代入 $x_{k+1} = x_k + d_k + \delta x_k$（其中加法舍入 $\|\delta x_k\|_\infty \le u(\|x_k\|_\infty + \|d_k\|_\infty)$），并记 $e_k \coloneqq x - x_k$，得误差递推
+\[
+  e_{k+1} = G e_k - (\widehat{L}\widehat{U})^{-1} P \delta r_k - \delta d_k - \delta x_k.
+\]
+由于 $\|G\|_\infty < 1$，线性递推稳定收缩，不动点误差受强迫项范数控制：残差舍入项经 $\|(\widehat{L}\widehat{U})^{-1}\|_\infty = O(\|A^{-1}\|_\infty)$ 放大为 $O(\cond_\infty(A) u_r \|x\|_\infty)$，而最终加法舍入项为 $O(u\|x\|_\infty)$，由此立得 \eqref{eq:ch1-ir-fwd}。
+
+(2) 当 $c_n\cond_\infty(A) u_f < 1$（且 $\|\Delta A\|_\infty \le c_n u_f \|A\|_\infty$）时，预条件算子 $MA = (I + A^{-1}P^T\Delta A)^{-1} = I - (\widehat{L}\widehat{U})^{-1}\Delta A$ 非奇异且谱与奇异值聚集于 $1$ 的有界邻域内，不存在零特征值。尽管当 $c_n\cond_\infty(A)u_f \in [\frac{1}{2},1)$ 时可能存在少量偏离 $1$ 较远的误差方向使 $\|I - MA\|_\infty = \|G\|_\infty \ge 1$（导致固定点迭代 LU-IR 发散），GMRES 通过构造在 $MA$ 谱上自适应消零的极小多项式（第~3 章），在少数步内即可将校正方程残差降至工作精度水平，从而保持与 (1) 相同的极限前向与后向精度界。
+\end{proof}
+
+迭代精化致力于将点估计逼近真值，而\textbf{验证数值计算}（validated numerics）则反其道而行之：通过维护实数集合的严谨上下界，在有限精度计算机上输出具有数学证明效力的确定性包含区间。
+
+\begin{definition}[定向舍入、区间算术与包含单调性]\label{def:ch1-interval-arith}\idxtarget{idx:ch1-interval-arithmetic}
+记实闭区间集合为 $\mathbb{IR} \coloneqq \{[\underline{x},\overline{x}] : \underline{x}\le\overline{x},\ \underline{x},\overline{x}\in\R\}$，区间 $\mathbf{x}=[\underline{x},\overline{x}]$ 的\textbf{宽度}（width）为 $w(\mathbf{x})\coloneqq \overline{x}-\underline{x}$，中点为 $m(\mathbf{x})\coloneqq\frac{1}{2}(\underline{x}+\overline{x})$。
+\begin{enumerate}
+  \item \textbf{定向舍入}（directed rounding）：IEEE 754 标准除最近舍入外，还规定向下舍入 $\fl_{\nabla}(x)$（不大于 $x$ 的最大浮点数）与向上舍入 $\fl_{\triangle}(x)$（不小于 $x$ 的最小浮点数），恒满足 $\fl_{\nabla}(x)\le x \le \fl_{\triangle}(x)$。
+  \item \textbf{区间算术}（interval arithmetic）：对 $\mathbf{x}=[\underline{x},\overline{x}],\ \mathbf{y}=[\underline{y},\overline{y}]\in\mathbb{IR}$ 与 $\circ\in\{+,-,\times,\div\}$（除法要求 $0\notin\mathbf{y}$），定义精确集合运算 $\mathbf{x}\circ\mathbf{y}\coloneqq\{x\circ y : x\in\mathbf{x},\ y\in\mathbf{y}\}$。由端点单调性可直接以端点计算：
+  \begin{align*}
+    \mathbf{x} + \mathbf{y} &= [\underline{x}+\underline{y},\ \overline{x}+\overline{y}], &
+    \mathbf{x} - \mathbf{y} &= [\underline{x}-\overline{y},\ \overline{x}-\underline{y}], \\
+    \mathbf{x}\times\mathbf{y} &= [\min S,\ \max S], &
+    S &\coloneqq \{\underline{x}\underline{y},\ \underline{x}\overline{y},\ \overline{x}\underline{y},\ \overline{x}\overline{y}\},
+  \end{align*}
+  以及 $\mathbf{x}/\mathbf{y} = \mathbf{x}\times[1/\overline{y},\, 1/\underline{y}]$。在浮点实现中对左端点施以 $\fl_{\nabla}$、对右端点施以 $\fl_{\triangle}$（\textbf{外向舍入}，outward rounding），保证机器区间恒包含精确集合运算结果。
+  \item \textbf{自然区间扩张与包含单调性}：将有理函数或基本初等函数表达式 $f(x)$ 中的实变量与实算子替换为对应区间与区间算子所得映射 $F:\mathbb{IR}\to\mathbb{IR}$ 称为\textbf{自然区间扩张}（natural interval extension）。区间四则运算与单调初等函数均满足\textbf{包含单调性}（inclusion isotonicity）：若 $\mathbf{x}\subseteq\mathbf{x}'$ 且 $\mathbf{y}\subseteq\mathbf{y}'$，则 $\mathbf{x}\circ\mathbf{y}\subseteq\mathbf{x}'\circ\mathbf{y}'$。
+\end{enumerate}
+\end{definition}
+
+区间算术需注意\textbf{变量依赖性膨胀}（dependency problem）：自然区间扩张将表达式中多次出现的同一变量视作彼此独立，例如对 $\mathbf{x}=[-1,1]$ 有 $\mathbf{x}-\mathbf{x}=[-2,2]\supsetneq\{0\}$。通过改写为中点展开（中心形式）或结合导数包络，可显著抑制宽度膨胀并实现严格求根认证。
+
+\begin{proposition}[区间包含基本定理与区间 Newton 算子]\label{prop:ch1-interval-newton}
+\begin{enumerate}
+  \item \textbf{包含基本定理}：若 $F$ 是函数 $f$ 由满足包含单调性的基本区间算子复合而成的自然区间扩张（且求值过程无除零等定义域越界），则对任意 $\mathbf{x}\in\mathbb{IR}$ 有 $f(\mathbf{x}) \coloneqq \{f(x): x\in\mathbf{x}\} \subseteq F(\mathbf{x})$。
+  \item \textbf{区间 Newton 算子与严格存在唯一性认证}：设 $f:\mathbf{x}\to\R$ 连续可微，$F'(\mathbf{x})\in\mathbb{IR}$ 为导数像集的区间包络（$f'(\mathbf{x})\subseteq F'(\mathbf{x})$）且满足 $0\notin F'(\mathbf{x})$。取中点 $m = m(\mathbf{x})$，定义\textbf{区间 Newton 算子}（interval Newton operator）
+  \begin{equation}\label{eq:ch1-interval-newton}
+    N(\mathbf{x}) \coloneqq m - \frac{f(m)}{F'(\mathbf{x})}.
+  \end{equation}
+  则：(a) $f$ 在 $\mathbf{x}$ 中的任意零点 $x^*$ 必满足 $x^*\in N(\mathbf{x})$，故若 $N(\mathbf{x})\cap\mathbf{x}=\emptyset$，则严格证明 $f$ 在 $\mathbf{x}$ 内无根；(b) 若 $N(\mathbf{x})\subseteq\mathbf{x}$，则 $f$ 在 $\mathbf{x}$ 内存在\emph{唯一}零点 $x^*$ 且 $x^*\in N(\mathbf{x})$；(c) 在 (b) 的条件下（初区间 $\mathbf{x}_0$ 满足 $N(\mathbf{x}_0)\subseteq\mathbf{x}_0$），若包含单调的导数包络 $F'$ 满足宽度 Lipschitz 界 $w(F'(\mathbf{y}))\le C\,w(\mathbf{y})$（$\forall\mathbf{y}\subseteq\mathbf{x}_0$），则区间 Newton 迭代 $\mathbf{x}_{k+1} \coloneqq N(\mathbf{x}_k)\cap\mathbf{x}_k$ 的区间宽度二次收敛至零：$w(\mathbf{x}_{k+1}) = O\bigl(w(\mathbf{x}_k)^2\bigr)$。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) 对表达式的计算图深度作结构归纳：对任意 $x\in\mathbf{x}$，退化点区间 $[x,x]\subseteq\mathbf{x}$。由每个基本算子的包含单调性归纳得 $f(x)\in F([x,x])\subseteq F(\mathbf{x})$，取遍 $x\in\mathbf{x}$ 即得 $f(\mathbf{x})\subseteq F(\mathbf{x})$。
+
+(2) 对 (a)，设 $x^*\in\mathbf{x}$ 且 $f(x^*)=0$。由中值定理，存在 $\xi\in\mathbf{x}$ 使 $f(m) = f(m)-f(x^*) = f'(\xi)(m - x^*)$。因 $f'(\xi)\in F'(\mathbf{x})$ 且 $0\notin F'(\mathbf{x})$，故 $x^* = m - \frac{f(m)}{f'(\xi)} \in m - \frac{f(m)}{F'(\mathbf{x})} = N(\mathbf{x})$。
+
+对 (b)，不妨设 $F'(\mathbf{x}) = [a,b]$ 且 $0 < a \le b$（$b<0$ 情形对 $-f$ 同样适用）。此时对所有 $t\in\mathbf{x}$ 有 $f'(t)\ge a > 0$，故 $f$ 在 $\mathbf{x}$ 上严格单调递增，零点至多一个。若 $f(m)=0$ 则结论平凡。若 $f(m)>0$，则 $N(\mathbf{x}) = [m - f(m)/a,\ m - f(m)/b]$；由 $N(\mathbf{x})\subseteq[\underline{x},\overline{x}]$ 得 $m - f(m)/a \ge \underline{x}$，即 $a(m-\underline{x})\ge f(m)$。由中值定理存在 $\xi_1\in(\underline{x},m)$ 使
+\[
+  f(\underline{x}) = f(m) - f'(\xi_1)(m - \underline{x}) \le f(m) - a(m - \underline{x}) \le 0 < f(m).
+\]
+若 $f(m)<0$，同理 $m - f(m)/a \le \overline{x}$ 蕴含 $f(\overline{x}) \ge f(m) + a(\overline{x}-m) \ge 0 > f(m)$。由介值定理必存在零点 $x^*\in\mathbf{x}$，结合严格单调性与 (a) 即得 $x^*$ 唯一且 $x^*\in N(\mathbf{x})$。
+
+对 (c)，设 $F'(\mathbf{x}_k) = [a_k, b_k]\subseteq [a,b]$（$a>0$）。由 $x^*\in\mathbf{x}_k$ 知 $|f(m_k)| = |f(m_k)-f(x^*)| \le b|m_k - x^*| \le \frac{b}{2} w(\mathbf{x}_k)$。计算 $N(\mathbf{x}_k)$ 的宽度：
+\[
+  w\bigl(N(\mathbf{x}_k)\bigr)
+  = |f(m_k)|\left(\frac{1}{a_k} - \frac{1}{b_k}\right)
+  = |f(m_k)|\,\frac{w\bigl(F'(\mathbf{x}_k)\bigr)}{a_k b_k}
+  \le \frac{b C}{2 a^2}\,w(\mathbf{x}_k)^2.
+\]
+由于 $\mathbf{x}_{k+1}\subseteq N(\mathbf{x}_k)$，故 $w(\mathbf{x}_{k+1}) = O\bigl(w(\mathbf{x}_k)^2\bigr)$，证毕。
+\end{proof}
+
 % ----------------------------------------------------------------------------
 \section{计算图上的前向模式（JVP）与反向模式（VJP）自动微分}\label{sec:ch1-autodiff}
 % ----------------------------------------------------------------------------

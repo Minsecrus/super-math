@@ -107,7 +107,7 @@ Beck 分配律同时刻画了复合单子、代数范畴提升与 Kleisli 范畴
 \section{自由单子、单子变换器与代数效应处理器}
 \label{sec:ch15-free-effects}
 
-\idxtarget{idx:monad_transformer}既然任意两个单子未必存在分配律，函数式编程如何模块化地组合多种计算效应？两条主流技术路线依次登场：\textbf{单子变换器}（monad transformers）与基于\textbf{自由单子}的\textbf{代数效应与处理器}（algebraic effects and handlers）。
+既然任意两个单子未必存在分配律，函数式编程如何模块化地组合多种计算效应？两条主流技术路线依次登场：\textbf{单子变换器}（monad transformers）与基于\textbf{自由单子}的\textbf{代数效应与处理器}（algebraic effects and handlers）。
 
 \begin{theorem}[自由单子即初始代数与伴随构造]
   \label{thm:ch15-free-monad}
@@ -140,7 +140,7 @@ Beck 分配律同时刻画了复合单子、代数范畴提升与 Kleisli 范畴
 
 \subsection{单子变换器与顺序敏感性}
 
-实践中常用的\textbf{单子变换器}（monad transformers）为任意基底单子 $m$ 穿上一层新效应，并配备单子态射 $\mathrm{lift} : m \Rightarrow t(m)$：
+\idxtarget{idx:monad_transformer}实践中常用的\textbf{单子变换器}（monad transformers）为任意基底单子 $m$ 穿上一层新效应，并配备单子态射 $\mathrm{lift} : m \Rightarrow t(m)$：
 \begin{align*}
   \texttt{ReaderT}\; r\; m\; a &\;=\; r \to m\; a, \\
   \texttt{ExceptT}\; e\; m\; a &\;=\; m\; (\texttt{Either}\; e\; a), \\

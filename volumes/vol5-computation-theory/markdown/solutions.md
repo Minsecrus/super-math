@@ -72,7 +72,7 @@ $$
 
 ### 1.4
 
-设反链 $\mathcal{F}\subseteq \binom{[n]}{k}\cup\binom{[n]}{k+1}$，记 $f_k=|\mathcal{F}\cap\binom{[n]}{k}|$、$f_{k+1}=|\mathcal{F}\cap\binom{[n]}{k+1}|$，令 $a=\binom{n}{k}, b=\binom{n}{k+1}$。直接应用定理 1.10 的 LYM 不等式 (1.4) 得
+设反链 $\mathcal{F}\subseteq \binom{[n]}{k}\cup\binom{[n]}{k+1}$，记 $f_k=|\mathcal{F}\cap\binom{[n]}{k}|$、$f_{k+1}=|\mathcal{F}\cap\binom{[n]}{k+1}|$，令 $a=\binom{n}{k}, b=\binom{n}{k+1}$。直接应用定理 1.11 的 LYM 不等式 (1.4) 得
 
 $$
 \frac{f_k}{a} + \frac{f_{k+1}}{b} \le 1.
@@ -550,7 +550,7 @@ $$
 
 ### 3.6
 
-利用 $\mathbb{F}_2$ 高斯消元（按位异或行消去）验证 Oddtown 与 Eventown 的矩阵秩对比，并在完全图、Tur\'an 图 $T_{n,3}$ 与固定种子伪随机图上计算精确三角形数与推论 3.16 的 Shearer 上界 $(2m)^{3/2}/6$ 之比。自包含 Python 程序如下：
+利用 $\mathbb{F}_2$ 高斯消元（按位异或行消去）验证 Oddtown 与 Eventown 的矩阵秩对比，并在完全图、Tur\'an 图 $T_{n,3}$ 与固定种子伪随机图上计算精确三角形数与推论 3.25 的 Shearer 上界 $(2m)^{3/2}/6$ 之比。自包含 Python 程序如下：
 
 ```python
 import math
@@ -951,7 +951,7 @@ $$
 \operatorname{Inf}(f) - \operatorname{Var}(f) = \sum_{|S|\ge 2} (|S|-1)\widehat{f}(S)^2 \ge 0.
 $$
 
-等号成立当且仅当对一切 $|S|\ge 2$ 均有 $\widehat{f}(S)=0$，即 $f(x)=a_0+\sum_{i=1}^n a_i x_i$ 为次数不超过 $1$ 的仿射线性函数（若限定 $f$ 取布尔值 $\{-1,1\}$，由定理 5.18 末尾的系数比较立知等号仅在常值函数 $\pm 1$ 及独裁/反独裁函数 $\pm x_k$ 处达到）。
+等号成立当且仅当对一切 $|S|\ge 2$ 均有 $\widehat{f}(S)=0$，即 $f(x)=a_0+\sum_{i=1}^n a_i x_i$ 为次数不超过 $1$ 的仿射线性函数（若限定 $f$ 取布尔值 $\{-1,1\}$，由定理 5.23 末尾的系数比较立知等号仅在常值函数 $\pm 1$ 及独裁/反独裁函数 $\pm x_k$ 处达到）。
 
 ### 5.3
 
@@ -967,7 +967,7 @@ $$
 \operatorname{dist}(f,\chi_S) = \frac{1 - \widehat{f}(S)}{2}.
 $$
 
-若 $\operatorname{dist}(f,\mathcal{L})\ge\varepsilon$，由定理 5.16(3) 的可靠性界 $\operatorname{dist}(f,\mathcal{L})\le\delta$，单轮拒绝概率满足 $\delta\ge\varepsilon$，从而单轮接受概率至多 $1-\varepsilon$。由于 $r$ 轮抽样相互独立，全部接受（即漏报）的概率满足
+若 $\operatorname{dist}(f,\mathcal{L})\ge\varepsilon$，由定理 5.18(3) 的可靠性界 $\operatorname{dist}(f,\mathcal{L})\le\delta$，单轮拒绝概率满足 $\delta\ge\varepsilon$，从而单轮接受概率至多 $1-\varepsilon$。由于 $r$ 轮抽样相互独立，全部接受（即漏报）的概率满足
 
 $$
 \mathbb{P}[\text{连续 }r\text{ 轮均接受}]
@@ -978,7 +978,7 @@ $$
 
 ### 5.4
 
-令 $g\coloneqq\mathrm{T}_{\sqrt{3}} f$（形式定义为 $\widehat{g}(S)\coloneqq3^{|S|/2}\widehat{f}(S)$），则 $\mathrm{T}_{1/\sqrt{3}} g = f$。对 $g$ 应用定理 5.12 的 $(2,4)$-超压缩得
+令 $g\coloneqq\mathrm{T}_{\sqrt{3}} f$（形式定义为 $\widehat{g}(S)\coloneqq3^{|S|/2}\widehat{f}(S)$），则 $\mathrm{T}_{1/\sqrt{3}} g = f$。对 $g$ 应用定理 5.14 的 $(2,4)$-超压缩得
 
 $$
 \|f\|_4 = \|\mathrm{T}_{1/\sqrt{3}} g\|_4 \le \|g\|_2.
@@ -1152,7 +1152,7 @@ $$
 
 另一方面，当 $S=\{0,1,\dots,m-1\}$ 取圈上 $m$ 个连续顶点时，仅 $(m-1,m)$ 与 $(2m-1,0)$ 两条边跨出 $S$，恰有 $|\partial S|=2$ 且 $|S|=m$，故精确电导为 $h(C_{2m})=\frac{1}{m}$。
 
-由例 6.5(1)，$C_{2m}$ 的归一化 Laplacian 全部特征值为 $1-\cos\!\left(\frac{2\pi k}{2m}\right)=1-\cos\!\left(\frac{\pi k}{m}\right)$（$0\le k<2m$），其中最小非零值在 $k=1$ 与 $k=2m-1$ 处取得：
+由例 6.8(1)，$C_{2m}$ 的归一化 Laplacian 全部特征值为 $1-\cos\!\left(\frac{2\pi k}{2m}\right)=1-\cos\!\left(\frac{\pi k}{m}\right)$（$0\le k<2m$），其中最小非零值在 $k=1$ 与 $k=2m-1$ 处取得：
 
 $$
 \lambda_2(C_{2m}) = 1 - \cos\!\left(\frac{\pi}{m}\right)
@@ -1186,7 +1186,7 @@ $$
 
 ### 6.4
 
-设 $S\subseteq V$ 为 $G$ 的一个非空独立集，则 $S$ 内部无边，即 $e(S,S)=\mathbf{1}_S^\top A\mathbf{1}_S=0$。仿照定理 6.8 的正交分解，将指示向量写作
+设 $S\subseteq V$ 为 $G$ 的一个非空独立集，则 $S$ 内部无边，即 $e(S,S)=\mathbf{1}_S^\top A\mathbf{1}_S=0$。仿照定理 6.11 的正交分解，将指示向量写作
 
 $$
 \mathbf{1}_S = \frac{|S|}{n}\mathbf{1} + u,
@@ -1207,11 +1207,11 @@ $$
   \implies (d - \alpha_n)\frac{|S|}{n} \le -\alpha_n,
 $$
 
-从而 $|S|\le \frac{-\alpha_n}{d-\alpha_n}n$，此即 Hoffman 独立数界。若直接对 $S=T$ 套用定理 6.8 的无符号形式 $\frac{d|S|^2}{n}\le \alpha(G)|S|(1-|S|/n)$，整理亦立得 $|S|\le \frac{\alpha(G)}{d+\alpha(G)}n$。因为 $-\alpha_n\le\alpha(G)$ 且函数 $x\mapsto\frac{x}{d+x}$ 在 $[0,\infty)$ 上严格单调递增，带符号的 Hoffman 界总不劣于无符号界（例如在奇圈 $C_5$ 上 $-\alpha_5=\frac{1+\sqrt{5}}{2}$ 给出精确上界 $\frac{\sqrt{5}+1}{5+\sqrt{5}}\cdot 5=\sqrt{5}\implies \alpha_{\mathrm{ind}}(C_5)\le 2$）。
+从而 $|S|\le \frac{-\alpha_n}{d-\alpha_n}n$，此即 Hoffman 独立数界。若直接对 $S=T$ 套用定理 6.11 的无符号形式 $\frac{d|S|^2}{n}\le \alpha(G)|S|(1-|S|/n)$，整理亦立得 $|S|\le \frac{\alpha(G)}{d+\alpha(G)}n$。因为 $-\alpha_n\le\alpha(G)$ 且函数 $x\mapsto\frac{x}{d+x}$ 在 $[0,\infty)$ 上严格单调递增，带符号的 Hoffman 界总不劣于无符号界（例如在奇圈 $C_5$ 上 $-\alpha_5=\frac{1+\sqrt{5}}{2}$ 给出精确上界 $\frac{\sqrt{5}+1}{5+\sqrt{5}}\cdot 5=\sqrt{5}\implies \alpha_{\mathrm{ind}}(C_5)\le 2$）。
 
 ### 6.5
 
-联立定理 6.7 的下界 $\lambda_2\ge h(G)^2/2$ 与定理 6.9 的总变差界 (6.8)，对任意初始分布 $p_0$ 与步数 $t\ge 0$ 均有
+联立定理 6.10 的下界 $\lambda_2\ge h(G)^2/2$ 与定理 6.12 的总变差界 (6.11)，对任意初始分布 $p_0$ 与步数 $t\ge 0$ 均有
 
 $$
 \|p_t-\pi\|_{\mathrm{TV}}
@@ -1225,9 +1225,9 @@ $$
 t \ge \frac{4}{h(G)^2}\ln\!\left(\frac{\sqrt{n}}{2\varepsilon}\right).
 $$
 
-在 $(m-1)$-正则哑铃图 $D_m$（例 6.11）上，上述 $h^{-2}$ 依赖并**不紧致**：
+在 $(m-1)$-正则哑铃图 $D_m$（例 6.14）上，上述 $h^{-2}$ 依赖并**不紧致**：
 
-- 由例 6.11，$D_m$ 的电导为 $h(D_m)=\Theta(m^{-2})$，故通用界 $\frac{4}{h^2}\ln\frac{\sqrt{n}}{2\varepsilon}$ 会给出高达 $\Theta(m^4\ln m)$ 步的过度保守估计；
+- 由例 6.14，$D_m$ 的电导为 $h(D_m)=\Theta(m^{-2})$，故通用界 $\frac{4}{h^2}\ln\frac{\sqrt{n}}{2\varepsilon}$ 会给出高达 $\Theta(m^4\ln m)$ 步的过度保守估计；
 - 然而 $D_m$ 的真实谱隙满足 $\lambda_2(D_m)=\Theta(m^{-2})=\Theta(h(D_m))$（贴近 Cheeger 线性上界而非二次下界），直接套用谱隙界 $\frac{2}{\lambda_2}\ln\frac{\sqrt{n}}{2\varepsilon}$ 仅需 $O(m^2\ln m)$ 步；且由于每次跨团概率为 $\Theta(m^{-2})$、团内一步即近乎均匀，真实混合步数恰为 $\Theta(m^2)$，与 $h(D_m)^{-2}=\Theta(m^4)$ 相差一个 $\Theta(m^2)$ 因子。
 
 真正令 $h^{-2}$ 紧致的图族是 $n$-圈 $C_n$：其 $h(C_n)=\Theta(n^{-1})$ 而 $\lambda_2(C_n)=\Theta(n^{-2})=\Theta(h^2)$，懒惰游走扩散至全环确需 $\Theta(n^2)$ 步。
@@ -1316,7 +1316,7 @@ $$
 
 考察网络顶点集 $V=\{s,a,b,t\}$ 与全部 $5$ 条弧：$(s,a):3$、$(s,b):4$、$(a,b):5$、$(b,a):4$、$(b,t):2$。直接构造可行流：沿路径 $s\to b\to t$ 送流 $2$，其余弧流为 $0$，得可行流值 $|f|=2$。
 
-另一方面，取 $s$-$t$ 割 $S=\{s,a,b\}$、$T=\{t\}$。从 $S$ 指向 $T$ 的唯一出割弧为 $(b,t)$，其容量为 $c(S,T)=c(b,t)=2$；且不存在从 $T$ 指向 $S$ 的入割弧。由引理 7.5，任意可行流的值均不超过 $c(S,T)=2$，而上述流满足唯一出割弧 $(b,t)$ 饱和（$f(b,t)=2=c(b,t)$）、入割流为 $0$，等号条件精确成立。因此最大流值与最小割容量均为 $2$（新增弧 $(s,b)$ 与 $(b,a)$ 并未拓宽汇点 $t$ 的入度瓶颈）。
+另一方面，取 $s$-$t$ 割 $S=\{s,a,b\}$、$T=\{t\}$。从 $S$ 指向 $T$ 的唯一出割弧为 $(b,t)$，其容量为 $c(S,T)=c(b,t)=2$；且不存在从 $T$ 指向 $S$ 的入割弧。由引理 7.7，任意可行流的值均不超过 $c(S,T)=2$，而上述流满足唯一出割弧 $(b,t)$ 饱和（$f(b,t)=2=c(b,t)$）、入割流为 $0$，等号条件精确成立。因此最大流值与最小割容量均为 $2$（新增弧 $(s,b)$ 与 $(b,a)$ 并未拓宽汇点 $t$ 的入度瓶颈）。
 
 ### 7.3
 
@@ -1328,13 +1328,13 @@ $$
 d|U| \le d|N(U)| \implies |N(U)| \ge |U|.
 $$
 
-由定理 7.13(2)（Hall 婚配定理），$G$ 必存在覆盖全部左侧顶点（因 $|L|=|R|$ 即覆盖全图）的完美匹配 $M_1$。
+由定理 7.17(2)（Hall 婚配定理），$G$ 必存在覆盖全部左侧顶点（因 $|L|=|R|$ 即覆盖全图）的完美匹配 $M_1$。
 
 对度数 $d\ge 1$ 作归纳：从 $G$ 中删去 $M_1$ 的全部边后，每个顶点的度数恰减 $1$，所得子图 $G-M_1$ 是 $(d-1)$-正则二分图。当 $d=1$ 时 $G=M_1$ 结论已成；当 $d\ge 2$ 时由归纳假设 $G-M_1$ 可分解为 $d-1$ 个两两不相交的完美匹配 $M_2,\dots,M_d$，并入 $M_1$ 即得 $G$ 的 $d$-完美匹配分解。
 
 ### 7.4
 
-记 $f_0, f_1, \dots$ 为 Edmonds–Karp 每次沿剩余图最短 $s$-$t$ 路增广后的流序列，对应最短弧数距离记作 $\ell_k(v)\coloneqq\operatorname{dist}_{G_{f_k}}(s,v)$。由引理 7.11(1)，对任意顶点 $v\in V$，距离序列 $\ell_k(v)$ 关于 $k$ 单调不减。
+记 $f_0, f_1, \dots$ 为 Edmonds–Karp 每次沿剩余图最短 $s$-$t$ 路增广后的流序列，对应最短弧数距离记作 $\ell_k(v)\coloneqq\operatorname{dist}_{G_{f_k}}(s,v)$。由引理 7.13(1)，对任意顶点 $v\in V$，距离序列 $\ell_k(v)$ 关于 $k$ 单调不减。
 
 固定一条有向弧 $(u,v)$，假设它在第 $k$ 次增广中首次（或某次）成为最短增广路的瓶颈弧。此时 $(u,v)$ 位于分层图 $L_{f_k}$ 中，故
 
@@ -1352,7 +1352,7 @@ $$
 
 ### 7.5
 
-设 $G=(V,E)$ 为无桥 $3$-正则简单图。先验 $3|V|=2|E|$ 表明 $|V|$ 必为偶数。欲由定理 7.14 的 Tutte $1$-因子条件证 $G$ 存在完美匹配，只需对任意子集 $U\subseteq V$ 证明 $o(G-U)\le |U|$。
+设 $G=(V,E)$ 为无桥 $3$-正则简单图。先验 $3|V|=2|E|$ 表明 $|V|$ 必为偶数。欲由定理 7.19 的 Tutte $1$-因子条件证 $G$ 存在完美匹配，只需对任意子集 $U\subseteq V$ 证明 $o(G-U)\le |U|$。
 
 设 $K$ 是 $G-U$ 的任意一个奇数阶连通分量（$|V(K)|$ 为奇数），记 $m_K\coloneqq|\partial_G(V(K))|$ 为连接 $K$ 与 $U$ 的跨割边数。在 $K$ 内部对所有顶点的原图度数求和：
 
@@ -1498,13 +1498,13 @@ $$
   = \Delta_j(T),
 $$
 
-因为 $A_j\setminus \bigcup_{i\in T} A_i \subseteq A_j\setminus \bigcup_{i\in S} A_i$。由定义 8.7 的边际递减性，$f$ 为次模函数。
+因为 $A_j\setminus \bigcup_{i\in T} A_i \subseteq A_j\setminus \bigcup_{i\in S} A_i$。由定义 8.9 的边际递减性，$f$ 为次模函数。
 
-取 $U=\{1,2,3,4,5,6\}$ 及三个集合 $A_1=\{1,2,3,4\}$、$A_2=\{1,2,5\}$、$A_3=\{3,4,6\}$，限选 $k=2$ 个。贪心第 $1$ 步选最大集合 $A_1$（覆 $4$ 户）；第 $2$ 步 $A_2$ 与 $A_3$ 的边际增益均为 $1$，任选其一总覆盖数为 $5$。而最优解取 $\{A_2,A_3\}$，覆满全部 $6$ 户。贪心比值为 $5/6\approx 0.8333$，严格优于定理 8.10 在 $k=2$ 处的最坏情况保证 $1-(1-1/2)^2=3/4=0.75$（后者在 $A_1=\{1,2\}, A_2=\{1,3\}, A_3=\{2,4\}$ 且适当加权极限中趋紧）。
+取 $U=\{1,2,3,4,5,6\}$ 及三个集合 $A_1=\{1,2,3,4\}$、$A_2=\{1,2,5\}$、$A_3=\{3,4,6\}$，限选 $k=2$ 个。贪心第 $1$ 步选最大集合 $A_1$（覆 $4$ 户）；第 $2$ 步 $A_2$ 与 $A_3$ 的边际增益均为 $1$，任选其一总覆盖数为 $5$。而最优解取 $\{A_2,A_3\}$，覆满全部 $6$ 户。贪心比值为 $5/6\approx 0.8333$，严格优于定理 8.12 在 $k=2$ 处的最坏情况保证 $1-(1-1/2)^2=3/4=0.75$（后者在 $A_1=\{1,2\}, A_2=\{1,3\}, A_3=\{2,4\}$ 且适当加权极限中趋紧）。
 
 ### 8.2
 
-按 $(x_1,x_2)\in [0,1]^2$ 的坐标大小划分两个三角形区域，代入式 (8.4)：
+按 $(x_1,x_2)\in [0,1]^2$ 的坐标大小划分两个三角形区域，代入式 (8.5)：
 
 - 当 $x_1\ge x_2$ 时，前缀集为 $\{1\},\{1,2\}$，故 $\hat{f}(x_1,x_2) = (x_1-x_2)a + x_2 c = a x_1 + (c-a)x_2$；
 - 当 $x_2\ge x_1$ 时，前缀集为 $\{2\},\{1,2\}$，故 $\hat{f}(x_1,x_2) = (x_2-x_1)b + x_1 c = (c-b)x_1 + b x_2$。
@@ -1570,7 +1570,7 @@ $$
   \le f\,\mathrm{OPT}.
 $$
 
-当 $f=2$（每条边恰含 $2$ 个端点）时即退化为定理 8.12。
+当 $f=2$（每条边恰含 $2$ 个端点）时即退化为定理 8.14。
 
 ### 8.5
 
@@ -1955,16 +1955,16 @@ $$
 
 ### 10.5
 
-(1) 设 $T\vdash H\leftrightarrow\Box H$，特别地其反向蕴含为 $T\vdash\Box H\to H$。直接对句子 $\varphi\coloneqq H$ 调用定理 10.18(1)（Löb 定理），立即推出 $T\vdash H$。（可见与不可证的 Gödel 句 $G\leftrightarrow\neg\Box G$ 相反，“断言自身可证”的 Henkin 句恰是可证定理。）
+(1) 设 $T\vdash H\leftrightarrow\Box H$，特别地其反向蕴含为 $T\vdash\Box H\to H$。直接对句子 $\varphi\coloneqq H$ 调用定理 10.22(1)（Löb 定理），立即推出 $T\vdash H$。（可见与不可证的 Gödel 句 $G\leftrightarrow\neg\Box G$ 相反，“断言自身可证”的 Henkin 句恰是可证定理。）
 
-(2) 考察 $\bot$ 的否定 $\neg\bot$（即 $0\neq S(0)$，恰为 Robinson $Q$ 的公理之一），它是 $T$ 的定理。取 $\neg\bot$ 的一个固定 $T$-证明编码 $q_0\in{\mathbb{N}}$，则由 $\mathrm{Prf}_T$ 的表示性有 $T\vdash \mathrm{Prf}_T(\overline{q_0},\overline{\ulcorner\neg\bot\urcorner})$。又因 $T$ 一致，对每个有限自然数 $k<q_0$，$k$ 都不是 $\bot$ 的证明编码，故 $T\vdash\neg\mathrm{Prf}_T(\overline{k},\overline{\ulcorner\bot\urcorner})$，合并得 $T\vdash\forall y<\overline{q_0}\,\neg\mathrm{Prf}_T(y,\overline{\ulcorner\bot\urcorner})$。正如定理 10.17 第二步那样，对任意 $y$ 分 $y<\overline{q_0}$ 与 $\overline{q_0}\le y$ 两种情形：前者否决 $\mathrm{Prf}_T(y,\overline{\ulcorner\bot\urcorner})$，后者由 $z=\overline{q_0}\le y$ 否决 $\forall z\le y\,\neg\mathrm{Prf}_T(z,\overline{\ulcorner\neg\bot\urcorner})$。因此
+(2) 考察 $\bot$ 的否定 $\neg\bot$（即 $0\neq S(0)$，恰为 Robinson $Q$ 的公理之一），它是 $T$ 的定理。取 $\neg\bot$ 的一个固定 $T$-证明编码 $q_0\in{\mathbb{N}}$，则由 $\mathrm{Prf}_T$ 的表示性有 $T\vdash \mathrm{Prf}_T(\overline{q_0},\overline{\ulcorner\neg\bot\urcorner})$。又因 $T$ 一致，对每个有限自然数 $k<q_0$，$k$ 都不是 $\bot$ 的证明编码，故 $T\vdash\neg\mathrm{Prf}_T(\overline{k},\overline{\ulcorner\bot\urcorner})$，合并得 $T\vdash\forall y<\overline{q_0}\,\neg\mathrm{Prf}_T(y,\overline{\ulcorner\bot\urcorner})$。正如定理 10.21 第二步那样，对任意 $y$ 分 $y<\overline{q_0}$ 与 $\overline{q_0}\le y$ 两种情形：前者否决 $\mathrm{Prf}_T(y,\overline{\ulcorner\bot\urcorner})$，后者由 $z=\overline{q_0}\le y$ 否决 $\forall z\le y\,\neg\mathrm{Prf}_T(z,\overline{\ulcorner\neg\bot\urcorner})$。因此
 
 $$
 T \vdash \neg\exists y\,\Bigl(\mathrm{Prf}_T(y,\overline{\ulcorner\bot\urcorner})
   \land \forall z\le y\,\neg\mathrm{Prf}_T(z,\overline{\ulcorner\neg\bot\urcorner})\Bigr),
 $$
 
-即 $T\vdash \neg\mathrm{Prov}_T^R(\overline{\ulcorner\bot\urcorner})$。这与第二不完备定理并不矛盾，因为 Rosser 谓词 $\Box^R$ 破坏了 Hilbert–Bernays–Löb 条件中的 **(D2)**（分离封闭性）与 **(D3)**（形式化正内省）：若 (D1)–(D3) 同时对 $\Box^R$ 成立，则定理 10.18 的证明照样适用并会导出 $T\vdash\bot$ 的矛盾。
+即 $T\vdash \neg\mathrm{Prov}_T^R(\overline{\ulcorner\bot\urcorner})$。这与第二不完备定理并不矛盾，因为 Rosser 谓词 $\Box^R$ 破坏了 Hilbert–Bernays–Löb 条件中的 **(D2)**（分离封闭性）与 **(D3)**（形式化正内省）：若 (D1)–(D3) 同时对 $\Box^R$ 成立，则定理 10.22 的证明照样适用并会导出 $T\vdash\bot$ 的矛盾。
 
 ### 10.6
 
@@ -2127,13 +2127,13 @@ $$
 
 ### 11.4
 
-**(a) $L_{\mathrm{reg}}$ 不可判定**。由于空语言 $\emptyset$ 是正则语言，而上下文无关语言 $\{0^n 1^n : n\ge 0\}\in\mathsf{RE}$ 不是正则语言，故 $\mathcal{P}_{\mathrm{reg}}$ 是 $\mathsf{RE}$ 的非平凡语义子族，由定理 11.14（Rice 定理）立知 $L_{\mathrm{reg}}$ 不可判定。给出从 $\mathrm{HALT}_{\mathrm{TM}}$ 的显式归约：给定 $\langle M,w\rangle$，构造新机器 $M'$，在输入 $x$ 上先模拟 $M(w)$；若 $M(w)$ 停机，则检查 $x$ 是否形如 $0^n 1^n$（是则接受，否则拒绝）。于是若 $M(w)$ 停机，则 $L(M')=\{0^n 1^n\}$ 非正则（$\langle M'\rangle\notin L_{\mathrm{reg}}$）；若 $M(w)$ 不停机，则 $L(M')=\emptyset$ 正则（$\langle M'\rangle\in L_{\mathrm{reg}}$）。故若 $L_{\mathrm{reg}}$ 可判定，翻转其输出便判定 $\mathrm{HALT}_{\mathrm{TM}}$，矛盾。
+**(a) $L_{\mathrm{reg}}$ 不可判定**。由于空语言 $\emptyset$ 是正则语言，而上下文无关语言 $\{0^n 1^n : n\ge 0\}\in\mathsf{RE}$ 不是正则语言，故 $\mathcal{P}_{\mathrm{reg}}$ 是 $\mathsf{RE}$ 的非平凡语义子族，由定理 11.18（Rice 定理）立知 $L_{\mathrm{reg}}$ 不可判定。给出从 $\mathrm{HALT}_{\mathrm{TM}}$ 的显式归约：给定 $\langle M,w\rangle$，构造新机器 $M'$，在输入 $x$ 上先模拟 $M(w)$；若 $M(w)$ 停机，则检查 $x$ 是否形如 $0^n 1^n$（是则接受，否则拒绝）。于是若 $M(w)$ 停机，则 $L(M')=\{0^n 1^n\}$ 非正则（$\langle M'\rangle\notin L_{\mathrm{reg}}$）；若 $M(w)$ 不停机，则 $L(M')=\emptyset$ 正则（$\langle M'\rangle\in L_{\mathrm{reg}}$）。故若 $L_{\mathrm{reg}}$ 可判定，翻转其输出便判定 $\mathrm{HALT}_{\mathrm{TM}}$，矛盾。
 
 **(b) $L_{100}$ 可判定**。Rice 定理不适用于 $L_{100}$，因为“前 $100$ 步访问状态 $q^*$”依赖机器的内部执行轨迹与状态名（语法/计算过程性质），而非仅依赖最终语言 $L(M)$——两台识别同一空语言的图灵机完全可能一台在 $100$ 步内经过 $q^*$ 而另一台不经过。其判定器较为简单：在输入 $\langle M\rangle$ 上用通用机 $U$ 模拟 $M(\varepsilon)$ 至多 $100$ 步，实时监控当前状态是否等于 $q^*$；若 $100$ 步内触及 $q^*$ 则接受，否则（含提前停机或满 $100$ 步未触及）一律拒绝。该模拟器总在有限步内终止，故 $L_{100}\in\mathsf{R}$。
 
 ### 11.5
 
-对每个 $x\in\{0,1\}^*$，使 $V(r)=x$ 的合法程序 $r$ 恰好与使 $U(p)=x$ 的程序 $p$ 一一对应（经比特复写映射 $p\mapsto r$），且恒有 $|r|=2|p|$。取最短程序立得 $C_V(x)=2C_U(x)$，从而 $C_V(x)-C_U(x)=C_U(x)$。由定理 11.18(1)，对任意正整数 $n$ 存在 $n$ 位串 $x_n$ 满足 $C_U(x_n)\ge n$，于是 $C_V(x_n)-C_U(x_n)\ge n\to\infty$，差值无界。这表明：仅有“可计算模拟”并不足以保证常数不变性，必须要求模拟机能以固定长前缀接原样程序执行。
+对每个 $x\in\{0,1\}^*$，使 $V(r)=x$ 的合法程序 $r$ 恰好与使 $U(p)=x$ 的程序 $p$ 一一对应（经比特复写映射 $p\mapsto r$），且恒有 $|r|=2|p|$。取最短程序立得 $C_V(x)=2C_U(x)$，从而 $C_V(x)-C_U(x)=C_U(x)$。由定理 11.25(1)，对任意正整数 $n$ 存在 $n$ 位串 $x_n$ 满足 $C_U(x_n)\ge n$，于是 $C_V(x_n)-C_U(x_n)\ge n\to\infty$，差值无界。这表明：仅有“可计算模拟”并不足以保证常数不变性，必须要求模拟机能以固定长前缀接原样程序执行。
 
 现证忙碌海狸函数的超可计算增长性质。给定任意全可计算函数 $f:{\mathbb{N}}\to{\mathbb{N}}$，定义单调严格递增全可计算函数 $F(n)\coloneqq1+\sum_{k=0}^{n} f(k)$，并取一台计算 $F$ 的确定单带图灵机 $M_F$（设其有 $c_1$ 个状态，以一元记法 $1^n$ 为输入并输出 $1^{F(n)}$ 后停机）。另构造固定状态数 $c_2$ 的翻倍机 $M_{\mathrm{dbl}}$（将 $1^n$ 变为 $1^{2n}$）与空带生成机 $G_n$（用 $n$ 个状态在空白带上连续写 $n$ 个 $1$）。将机器串接为复合单带机 $N_n \coloneqq G_n \to M_{\mathrm{dbl}} \to M_F$：总状态数为 $n + c_f$（其中常数 $c_f\coloneqq c_1+c_2$ 仅依赖 $f$）。机器 $N_n$ 从空白带出发必然停机，且停机时至少已向纸带输出 $F(2n)$ 个 $1$，故其步数至少为 $F(2n) > f(2n) \ge f(n)$，即对一切 $n\ge 1$ 有 $S(n+c_f) \ge F(2n) > f(n)$。取新全可计算函数 $\tilde{f}(n)\coloneqq n\cdot f(n+c_f)$ 重复上述论证，对所有 $m\ge c_{\tilde{f}}+c_f$（令 $n=m-c_{\tilde{f}}$）可得 $S(m) > \tilde{f}(m-c_{\tilde{f}})$，由此立得 $\lim_{n\to\infty} S(n)/f(n)=\infty$。
 
@@ -2494,7 +2494,7 @@ $$
 
 ### 13.3
 
-考察对角集合 $D\coloneqq\{(x,x) : x\in\{0,1\}^n\}$（共 $2^n$ 对，均满足 $\mathrm{EQ}_n(x,x)=1$）。由引理 13.9，最优协议的每片 $1$-叶子对应单色矩形 $A_\ell\times B_\ell$。若某片 $1$-叶子同时包含两条不同的对角输入 $(x,x)$ 与 $(x',x')$（$x\neq x'$），则矩形闭包性迫使 $(x,x')\in A_\ell\times B_\ell$，于是协议对 $(x,x')$ 也输出 $1$，与 $\mathrm{EQ}_n(x,x')=0$ 矛盾。因此每片 $1$-叶子至多覆盖 $D$ 中的 $1$ 个元素，协议至少有 $2^n$ 片 $1$-叶子。当 $n\ge 1$ 时存在不等输入对 $(0^n, 10^{n-1})$，故至少还须有 $1$ 片 $0$-叶子。总叶数 $L\ge 2^n+1$，于是树深 $D(\mathrm{EQ}_n)\ge\lceil\log_2(2^n+1)\rceil = n+1$。
+考察对角集合 $D\coloneqq\{(x,x) : x\in\{0,1\}^n\}$（共 $2^n$ 对，均满足 $\mathrm{EQ}_n(x,x)=1$）。由引理 13.12，最优协议的每片 $1$-叶子对应单色矩形 $A_\ell\times B_\ell$。若某片 $1$-叶子同时包含两条不同的对角输入 $(x,x)$ 与 $(x',x')$（$x\neq x'$），则矩形闭包性迫使 $(x,x')\in A_\ell\times B_\ell$，于是协议对 $(x,x')$ 也输出 $1$，与 $\mathrm{EQ}_n(x,x')=0$ 矛盾。因此每片 $1$-叶子至多覆盖 $D$ 中的 $1$ 个元素，协议至少有 $2^n$ 片 $1$-叶子。当 $n\ge 1$ 时存在不等输入对 $(0^n, 10^{n-1})$，故至少还须有 $1$ 片 $0$-叶子。总叶数 $L\ge 2^n+1$，于是树深 $D(\mathrm{EQ}_n)\ge\lceil\log_2(2^n+1)\rceil = n+1$。
 
 匹配上界的 $(n+1)$ 位协议：甲直接发送全部 $n$ 位输入 $x$，乙比较 $x=y$ 后回传 $1$ 位答案，双方共同获知输出。若放宽为仅需乙输出，乙收到 $x$ 后无需回传，总通信降至 $n$ 位；此时同一片叶子（对话历史 $x$）上乙可根据本地输入 $y$ 输出不同答案，不再要求叶子单色，故额外的 $0$-叶子计数不再适用。
 
@@ -2634,7 +2634,7 @@ Buss k=5: forced=[0], kerV=11
 3SAT->OV (N=8, d=6): ov=25, sat=25
 ```
 
-在 $12$ 顶点图上，Buss 核化在 $k=5$ 时立即识别高次点 $0$（度 $6>5$）强制入解并缩减预算，而有界搜索树求出精确最小顶点覆盖大小 $7$，与全量 $2^{12}=4096$ 暴力核验完全一致；在 $6$ 变元 $3$-CNF 的中间相遇归约中，左右两半生成的 $8\times 6$ 布尔矩阵 $A,B$ 满足 $A B^\top$ 中零元素个数与全部满足赋值总数同为 $25$，直观印证定理 13.15 的等价性。
+在 $12$ 顶点图上，Buss 核化在 $k=5$ 时立即识别高次点 $0$（度 $6>5$）强制入解并缩减预算，而有界搜索树求出精确最小顶点覆盖大小 $7$，与全量 $2^{12}=4096$ 暴力核验完全一致；在 $6$ 变元 $3$-CNF 的中间相遇归约中，左右两半生成的 $8\times 6$ 布尔矩阵 $A,B$ 满足 $A B^\top$ 中零元素个数与全部满足赋值总数同为 $25$，直观印证定理 13.18 的等价性。
 
 ## 第 14 章\quad计数复杂度与代数复杂度
 
@@ -3028,7 +3028,7 @@ $$
 
 故 $D^\dagger D = D^2 = I$，即 $D$ 是自逆酉算子。
 
-对 $N=4, M=1$，旋转基准角满足 $\sin\theta=\frac{1}{\sqrt{4}}=\frac{1}{2}$，故 $\theta=\frac{\pi}{6}$。由定理 16.10 公式 (16.5)：
+对 $N=4, M=1$，旋转基准角满足 $\sin\theta=\frac{1}{\sqrt{4}}=\frac{1}{2}$，故 $\theta=\frac{\pi}{6}$。由定理 16.13 公式 (16.5)：
 
 - $k=1$ 时：$(2\cdot 1+1)\theta = 3\cdot\frac{\pi}{6} = \frac{\pi}{2}$，命中概率 $p_1 = \sin^2(\pi/2) = 1$（单次查询即可确定性找出目标）；
 - $k=2$ 时：$(2\cdot 2+1)\theta = 5\cdot\frac{\pi}{6}$，命中概率 $p_2 = \sin^2(5\pi/6) = \frac{1}{4}$。
@@ -3117,7 +3117,7 @@ $$
 
 因此权重不超过 $t$ 的全部独立 Pauli 误差（含恒等算子 $j=0$）总数为 $\sum_{j=0}^t 3^j\binom{n}{j}$。
 
-由于该码是非退化纠错码，由定理 16.15 的 Knill–Laflamme 条件 (16.6)（且 $c_{ab}=\delta_{ab}$），任意两个不同误差 $E_a\neq E_b$ 将 $2^k$ 维码空间 $\mathcal{C}$ 等距映为全空间 $({\mathbb{C}}^2)^{\otimes n}$ 中两个*两两正交*的 $2^k$ 维子空间 $E_a(\mathcal{C})\perp E_b(\mathcal{C})$。全部正交子空间维数之和不能超过总空间维数 $2^n$：
+由于该码是非退化纠错码，由定理 16.19 的 Knill–Laflamme 条件 (16.6)（且 $c_{ab}=\delta_{ab}$），任意两个不同误差 $E_a\neq E_b$ 将 $2^k$ 维码空间 $\mathcal{C}$ 等距映为全空间 $({\mathbb{C}}^2)^{\otimes n}$ 中两个*两两正交*的 $2^k$ 维子空间 $E_a(\mathcal{C})\perp E_b(\mathcal{C})$。全部正交子空间维数之和不能超过总空间维数 $2^n$：
 
 $$
 \Bigl(\sum_{j=0}^{t} 3^j \binom{n}{j}\Bigr)\cdot 2^k \le 2^n,
@@ -3412,7 +3412,7 @@ $$
 
 因为每个符号概率均为 $2$ 的负整数幂（二进分布），取 $\ell_i = -\log p_i$ 得码长 $(1,2,3,3)$，对应前缀码如 $\{0, 10, 110, 111\}$，Kraft 和为 $2^{-1}+2^{-2}+2^{-3}+2^{-3}=1$，平均码长 $L = \tfrac12\cdot 1 + \tfrac14\cdot 2 + \tfrac28\cdot 3 = 1.75 = H(X)$。在定理 18.2 证明的恒等式 $L-H(X)=D_{\mathrm{KL}}(p\|q)+\log(1/K)$ 中，此时 $K=1$ 且 $q_i=2^{-\ell_i}=p_i$ 使相对熵为零，故精确取等。
 
-对于 $[7,4,3]_2$ 码（$d=3$），由定理 18.8(1)，最多可唯一纠正 $t=\lfloor(3-1)/2\rfloor=1$ 个未知错误，最多可唯一恢复 $d-1=2$ 个已知位置的擦除。
+对于 $[7,4,3]_2$ 码（$d=3$），由定理 18.10(1)，最多可唯一纠正 $t=\lfloor(3-1)/2\rfloor=1$ 个未知错误，最多可唯一恢复 $d-1=2$ 个已知位置的擦除。
 
 ### 18.2
 
@@ -3422,7 +3422,7 @@ $$
 
 ### 18.3
 
-由 $n=7, d=3$ 得唯一译码半径 $t=\lfloor(3-1)/2\rfloor=1$。二元半径 $1$ 的 Hamming 球体积为 $V_2(7,1)=\binom{7}{0}+\binom{7}{1}=1+7=8$。由定理 18.8(1) 的 Hamming 球装填界，任意（无论是否线性）码满足
+由 $n=7, d=3$ 得唯一译码半径 $t=\lfloor(3-1)/2\rfloor=1$。二元半径 $1$ 的 Hamming 球体积为 $V_2(7,1)=\binom{7}{0}+\binom{7}{1}=1+7=8$。由定理 18.10(1) 的 Hamming 球装填界，任意（无论是否线性）码满足
 
 $$
 |C|\cdot 8 \le 2^7 = 128 \implies |C| \le 16.
@@ -3590,7 +3590,7 @@ Decoded list (a,b,err): [(3, 2, 9), (7, 5, 8)]
 
 ### 19.1
 
-对 $T=\{1,2\}$，$x_1=1, x_2=2$，由式 (19.5) 得 Lagrange 重构权重：
+对 $T=\{1,2\}$，$x_1=1, x_2=2$，由式 (19.6) 得 Lagrange 重构权重：
 
 $$
 \lambda_1 = \frac{-x_2}{x_1 - x_2} = \frac{-2}{1-2} = 2,
@@ -3650,13 +3650,13 @@ $$
 
 故 $[c]+d[b]+e[a]+de$ 是 $xy$ 的有效 $(t,n)$-门限共享，完全避免了直接相乘导致的次数翻倍。
 
-**(2) 信息论隐私**：设任意联盟 $U$ 满足 $|U|\le t-1$。记联盟在协议前持有的初始份额为 $V_U = (f_x|_U, f_y|_U, f_a|_U, f_b|_U, f_c|_U)$。在线阶段新增公开值为 $(d, e)=(x-a, y-b)$。固定任意输入 $(x,y)$ 与联盟观察到的份额 $(f_a|_U, f_b|_U, f_c|_U)$：由于 $a, b$ 是独立均匀于 $\mathbb{F}_q$ 的一次性随机掩码，在定理 19.13 下，给定任意联盟份额 $f_a|_U$（点数 $|U|\le t-1$），秘密 $a=f_a(0)$ 的条件分布依然严格均匀于 $\mathbb{F}_q$（$b$ 同理，且 $c=ab$ 由 $f_c|_U$ 结合随机系数隐藏了 $ab$）。因此对固定 $(x,y)$，$(d, e)=(x-a, y-b)$ 条件于联盟初始份额仍严格服从 $\mathbb{F}_q^2$ 上的均匀分布，与 $(x, y)$ 完全统计独立，零信息泄露。
+**(2) 信息论隐私**：设任意联盟 $U$ 满足 $|U|\le t-1$。记联盟在协议前持有的初始份额为 $V_U = (f_x|_U, f_y|_U, f_a|_U, f_b|_U, f_c|_U)$。在线阶段新增公开值为 $(d, e)=(x-a, y-b)$。固定任意输入 $(x,y)$ 与联盟观察到的份额 $(f_a|_U, f_b|_U, f_c|_U)$：由于 $a, b$ 是独立均匀于 $\mathbb{F}_q$ 的一次性随机掩码，在定理 19.16 下，给定任意联盟份额 $f_a|_U$（点数 $|U|\le t-1$），秘密 $a=f_a(0)$ 的条件分布依然严格均匀于 $\mathbb{F}_q$（$b$ 同理，且 $c=ab$ 由 $f_c|_U$ 结合随机系数隐藏了 $ab$）。因此对固定 $(x,y)$，$(d, e)=(x-a, y-b)$ 条件于联盟初始份额仍严格服从 $\mathbb{F}_q^2$ 上的均匀分布，与 $(x, y)$ 完全统计独立，零信息泄露。
 
 ### 19.5
 
-假设 PPT 敌手 $\mathcal{A}$ 在收到 SRS $\bigl(g_1, g_1^\tau,\dots,g_1^{\tau^D};\, g_2, g_2^\tau\bigr)$ 后，输出同一承诺 $C\in\mathbb{G}_1$、同一点 $z\in\mathbb{F}_p$ 以及两份值不同（$v\neq v'\in\mathbb{F}_p$）但均通过配对校验 (19.4) 的开启证明 $(v,\pi)$ 与 $(v',\pi')$。若 $z=\tau$（表现为 $g_2^\tau = g_2^z$），则已直接求得秘密 $\tau$，任选 $z'\neq\tau$ 即可轻易计算 $g_1^{1/(\tau-z')}$ 求解 $D$-SDH。
+假设 PPT 敌手 $\mathcal{A}$ 在收到 SRS $\bigl(g_1, g_1^\tau,\dots,g_1^{\tau^D};\, g_2, g_2^\tau\bigr)$ 后，输出同一承诺 $C\in\mathbb{G}_1$、同一点 $z\in\mathbb{F}_p$ 以及两份值不同（$v\neq v'\in\mathbb{F}_p$）但均通过配对校验 (19.5) 的开启证明 $(v,\pi)$ 与 $(v',\pi')$。若 $z=\tau$（表现为 $g_2^\tau = g_2^z$），则已直接求得秘密 $\tau$，任选 $z'\neq\tau$ 即可轻易计算 $g_1^{1/(\tau-z')}$ 求解 $D$-SDH。
 
-下设 $z\neq\tau$。由两份开启均满足 (19.4)：
+下设 $z\neq\tau$。由两份开启均满足 (19.5)：
 
 $$
 e\bigl(C\cdot g_1^{-v},\, g_2\bigr) = e\bigl(\pi,\, g_2^{\tau-z}\bigr),

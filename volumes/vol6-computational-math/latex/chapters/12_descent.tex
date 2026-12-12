@@ -185,6 +185,100 @@ Nesterov 加速梯度法在不增加单步算术复杂度的前提下，以显�
 对 $f(x,y)=\frac{1}{2}(x^2 + 100y^2)$（$L=100, \mu=1, \cond=100$），从 $z_0=(1, 0.01)^T$ 出发，初始梯度 $g_0=(1,1)^T$ 几乎垂直于狭长谷底方向。每步精确一维线搜索取步长 $\alpha_* = \frac{g^T g}{g^T H g} = \frac{2}{101}$，导致相邻梯度严格正交（$g_{k+1}^T g_k = 0$），迭代点沿谷壁来回折返且 $f(z_k)/f(z_0) = (99/101)^{2k}$，降至 $10^{-6}$ 需要 $346$ 步。相反，Nesterov 加速把条件数依赖从 $\cond=100$ 压至 $\sqrt{\cond}=10$；而做坐标预条件 $(s,t)=(x,10y)$ 或施加单步 Newton/拟 Newton 更新 $d=-H^{-1}g$，则可一步直接抵达原点。
 \end{example}
 
+\subsection{坐标下降法与无投影 Frank--Wolfe 算法}\label{subsec:ch12-cd-fw}
+
+在超高维稀疏统计回归（如第~18 章的 Lasso 求解）与低秩矩阵补全问题中，计算完整梯度或执行全维欧氏投影（例如对核范数球投影需做完整 $O(n^3)$ SVD）往往成为主要瓶颈。\textbf{坐标下降法}通过每次只更新单个坐标或坐标块将单步开销压至 $O(1)$ 级，而 \textbf{Frank--Wolfe（条件梯度）算法}则以廉价的线性极小化预言机彻底免除欧氏投影。
+
+\begin{theorem}[随机与循环坐标下降法（CD）收敛定理与 Lasso 闭式更新]\label{thm:ch12-coord-descent}\idxtarget{idx:ch12-coordinate-descent}
+考虑可分复合凸优化问题 $\min_{x\in\R^d} F(x) \coloneqq f(x) + \sum_{i=1}^d g_i(x_i)$（亦可推广至 $m$ 个不交坐标块），其中 $f$ 凸且沿第 $i$ 坐标满足\textbf{分量光滑性} $|\grad_i f(x + h e_i) - \grad_i f(x)| \le L_i |h|$（$\forall h\in\R,\ L_i > 0$），每个 $g_i:\R\to\R\cup\{+\infty\}$ 为正常闭凸函数。记总分量光滑常数 $\bar{L} \coloneqq \sum_{i=1}^d L_i$。
+\begin{enumerate}
+  \item \textbf{单坐标近端更新与 Lasso 闭式解}：选中坐标 $i$ 时执行
+  \begin{equation}\label{eq:ch12-cd-step}
+    x_i^+ \coloneqq \prox_{\frac{1}{L_i} g_i}\!\left(x_i - \frac{1}{L_i}\grad_i f(x)\right),
+    \qquad x_j^+ = x_j\ (j\neq i).
+  \end{equation}
+  对 Lasso 目标 $\frac{1}{2}\|Ax - b\|_2^2 + \lambda\|x\|_1$（列向量记作 $a_i$），$L_i = \|a_i\|_2^2$，式 \eqref{eq:ch12-cd-step} 恰好等于第 $i$ 坐标的精确一维极小解（软阈值闭式更新，直接构成第~18 章高维 Lasso 坐标下降求解器的核心步）：
+  \[
+    x_i^+ = \frac{1}{\|a_i\|_2^2}\,\mathcal{S}_\lambda\!\left(a_i^T\Bigl(b - \sum_{j\neq i} a_j x_j\Bigr)\right).
+  \]
+  \item \textbf{随机坐标下降（RCD）收敛率}（设光滑情形 $g_i \equiv 0$；一般可分复合情形在对应近端梯度映射下成立同阶收敛）：第 $k$ 步独立按光滑度比例概率 $p_i \coloneqq L_i / \bar{L}$ 抽取坐标 $i_k$ 并执行 \eqref{eq:ch12-cd-step}。则：
+  \begin{itemize}
+    \item 若 $f$ 凸且水平集半径 $R_0 \coloneqq \sup\{\|x - x^*\|_2 : f(x)\le f(x_0)\} < \infty$，则
+    \begin{equation}\label{eq:ch12-rcd-cvx}
+      \E\bigl[f(x_k)\bigr] - f^* \le \frac{2 \bar{L} R_0^2}{k}, \qquad \forall k\ge 1;
+    \end{equation}
+    \item 若 $f$ 同时为 $\mu$-强凸（$\mu>0$），则对一切 $k\ge 0$ 成立线性收敛
+    \begin{equation}\label{eq:ch12-rcd-sc}
+      \E\bigl[f(x_k) - f^*\bigr]
+      \le \left(1 - \frac{\mu}{\bar{L}}\right)^k \bigl(f(x_0) - f^*\bigr).
+    \end{equation}
+  \end{itemize}
+  由于平均分量光滑常数 $\bar{L}/d = \frac{1}{d}\sum_{i=1}^d L_i \le L$（常远小于全梯度光滑常数 $L$），执行一轮 $d$ 次坐标更新（与一次全梯度计算量相当）的收缩率约为 $\exp\bigl(-\frac{\mu}{\bar{L}/d}\bigr)$，可显著优于全梯度下降。
+  \item \textbf{循环坐标下降（Cyclic CD）}：按固定顺序 $i = 1,2,\dots,d$ 逐轮扫描同样单调下降且对凸光滑问题具有 $O\bigl(\frac{d L_{\max}(1 + d L^2/L_{\min}^2)}{k}\bigr)$ 确定性收敛界；最坏情形下因对抗性坐标顺序可能比 RCD 慢至多 $O(d)$ 倍，实践中采用每轮随机洗牌（random reshuffling）或贪心 Gauss--Southwell 规则常兼具高速缓存局部性与优异收敛表现。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+仅证 (2)（光滑情形 $g_i\equiv 0$）。对给定 $x_k$ 与抽中坐标 $i = i_k$，单坐标 $L_i$-光滑下降引理给出确定性单步下降
+\[
+  f(x_{k+1}) \le f(x_k) - \frac{1}{2 L_i}\bigl(\grad_i f(x_k)\bigr)^2.
+\]
+条件于 $x_k$ 对 $i_k \sim p$（$p_i = L_i / \bar{L}$）取期望，分母中的 $L_i$ 与采样概率分子精确相消：
+\[
+  \E\bigl[f(x_{k+1}) \mid x_k\bigr]
+  \le f(x_k) - \sum_{i=1}^{d} \frac{L_i}{\bar{L}}\cdot\frac{1}{2L_i}\bigl(\grad_i f(x_k)\bigr)^2
+  = f(x_k) - \frac{1}{2\bar{L}}\|\grad f(x_k)\|_2^2.
+\]
+当 $f$ 为 $\mu$-强凸时，由 Polyak--\L{}ojasiewicz 不等式 $\|\grad f(x_k)\|_2^2 \ge 2\mu(f(x_k)-f^*)$，立即得 $\E[f(x_{k+1})-f^*\mid x_k] \le \bigl(1 - \frac{\mu}{\bar{L}}\bigr)(f(x_k)-f^*)$，取全期望递推即证 \eqref{eq:ch12-rcd-sc}。
+
+当 $f$ 仅凸时，因每步均单调不增故始终有 $f(x_k)\le f(x_0)$ 及 $\|x_k - x^*\|_2 \le R_0$。由凸性与 Cauchy--Schwarz 得 $f(x_k) - f^* \le \langle\grad f(x_k), x_k - x^*\rangle \le R_0 \|\grad f(x_k)\|_2$。记 $\delta_k \coloneqq \E[f(x_k) - f^*]$，利用 Jensen 不等式 $\E[\|\grad f(x_k)\|_2^2] \ge \bigl(\E[\|\grad f(x_k)\|_2]\bigr)^2 \ge \delta_k^2 / R_0^2$，得递推 $\delta_{k+1} \le \delta_k - \frac{1}{2\bar{L} R_0^2}\delta_k^2$。若 $\delta_k = 0$ 则结论平凡；否则同除以 $\delta_k \delta_{k+1}$（利用 $\delta_{k+1}\le\delta_k$）得
+\[
+  \frac{1}{\delta_{k+1}} - \frac{1}{\delta_k}
+  = \frac{\delta_k - \delta_{k+1}}{\delta_k \delta_{k+1}}
+  \ge \frac{\delta_k}{2\bar{L} R_0^2\,\delta_{k+1}}
+  \ge \frac{1}{2\bar{L} R_0^2}.
+\]
+对 $j=0,\dots,k-1$ 求和得 $\frac{1}{\delta_k} \ge \frac{1}{\delta_0} + \frac{k}{2\bar{L} R_0^2} \ge \frac{k}{2\bar{L} R_0^2}$，取倒数即证 \eqref{eq:ch12-rcd-cvx}。
+\end{proof}
+
+\begin{theorem}[Frank--Wolfe（条件梯度）无投影算法与 $O(1/k)$ 收敛]\label{thm:ch12-frank-wolfe}\idxtarget{idx:ch12-frank-wolfe}
+设 $\mathcal{X}\subset\R^d$ 为有界闭凸集，欧氏直径记作 $D \coloneqq \max_{x,y\in\mathcal{X}}\|x-y\|_2 < \infty$（例如多面体、$\ell_1$ 球或矩阵核范数球 $\{X : \|X\|_* \le \tau\}$），$f:\mathcal{X}\to\R$ 凸且 $L$-光滑。\textbf{Frank--Wolfe（条件梯度）算法}从任一 $x_0\in\mathcal{X}$ 出发，每步仅调用一次\textbf{线性极小化预言机}（LMO），无需任何欧氏投影：
+\begin{equation}\label{eq:ch12-fw}
+  s_k \coloneqq \argmin_{s\in\mathcal{X}} \langle \grad f(x_k),\, s\rangle,
+  \qquad
+  x_{k+1} \coloneqq (1 - \gamma_k) x_k + \gamma_k s_k,
+  \qquad \gamma_k \coloneqq \frac{2}{k + 2}.
+\end{equation}
+则：
+\begin{enumerate}
+  \item \textbf{免费对偶间隙证书}：量 $g_{\mathrm{FW}}(x_k) \coloneqq \langle\grad f(x_k), x_k - s_k\rangle$ 恒满足 $g_{\mathrm{FW}}(x_k) \ge f(x_k) - f^*$，实时提供严格上界停机判据；
+  \item \textbf{全局 $O(1/k)$ 收敛与结构稀疏性}：对一切 $k\ge 1$ 成立
+  \begin{equation}\label{eq:ch12-fw-rate}
+    f(x_k) - f^* \le \frac{2 L D^2}{k + 2},
+  \end{equation}
+  且迭代点 $x_k$ 天然是至多 $k+1$ 个可行域极点（在 $\ell_1$ 球上即至多 $k+1$ 稀疏向量，在核范数球上即秩不超过 $k+1$ 的低秩矩阵）的凸组合。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 由凸性与 $s_k$ 的极小化定义，对最优解 $x^*\in\mathcal{X}$ 有 $f(x_k) - f^* \le \langle\grad f(x_k), x_k - x^*\rangle \le \max_{s\in\mathcal{X}}\langle\grad f(x_k), x_k - s\rangle = \langle\grad f(x_k), x_k - s_k\rangle = g_{\mathrm{FW}}(x_k)$。
+
+(2) 记 $\delta_k \coloneqq f(x_k) - f^*$。将 $x_{k+1} - x_k = \gamma_k(s_k - x_k)$ 代入 $L$-光滑下降引理并利用 (1) 与 $\|s_k - x_k\|_2 \le D$：
+\begin{align*}
+  f(x_{k+1})
+  &\le f(x_k) + \gamma_k\langle\grad f(x_k), s_k - x_k\rangle + \frac{L\gamma_k^2}{2}\|s_k - x_k\|_2^2 \\
+  &\le f(x_k) - \gamma_k\bigl(f(x_k) - f^*\bigr) + \frac{L D^2}{2}\gamma_k^2.
+\end{align*}
+两端减 $f^*$ 得递推 $\delta_{k+1} \le (1-\gamma_k)\delta_k + \frac{L D^2}{2}\gamma_k^2$。对 $k\ge 1$ 施以归纳：当 $k=0$ 时 $\gamma_0 = 1$，立即给出 $\delta_1 \le 0 + \frac{L D^2}{2} < \frac{2 L D^2}{3}$，基例成立。设 $\delta_k \le \frac{2 L D^2}{k+2}$，代入 $\gamma_k = \frac{2}{k+2}$ 得
+\[
+  \delta_{k+1}
+  \le \frac{k}{k+2}\cdot\frac{2 L D^2}{k+2} + \frac{L D^2}{2}\cdot\frac{4}{(k+2)^2}
+  = \frac{2(k+1)}{(k+2)^2} L D^2
+  < \frac{2 L D^2}{k + 3},
+\]
+最后一步因 $(k+1)(k+3) = k^2 + 4k + 3 < (k+2)^2$，式 \eqref{eq:ch12-fw-rate} 证毕。对于矩阵核范数球，LMO 仅需计算 $-\grad f(x_k)$ 的单个最大奇异值对应秩一外积 $u_1 v_1^T$（通过第~3 章 Lanczos/幂迭代完成），比每步完整 SVD 投影快数个量级。
+\end{proof}
+
 % ----------------------------------------------------------------------------
 \section{Bregman 散度、镜像下降与在线凸优化遗憾界}\label{sec:ch12-bregman-oco}
 % ----------------------------------------------------------------------------
@@ -412,6 +506,71 @@ ADMM 迭代依次交替更新：
 最后处理交叉项 $-2\rho\bigl(B(z_{k+1}-z_k)\bigr)^T r_{k+1}$：因为 $-B^T y_{k+1}\in\subdiff g(z_{k+1})$ 且 $-B^T y_k\in\subdiff g(z_k)$，次微分单调性给出 $\langle -B^T(y_{k+1}-y_k), z_{k+1}-z_k\rangle \ge 0$，由 $y_{k+1}-y_k=\rho r_{k+1}$ 恰知 $-\rho\bigl(B(z_{k+1}-z_k)\bigr)^T r_{k+1}\ge 0$。舍去此非负交叉项即得 \eqref{eq:ch12-admm-lyap}。
 
 (2) 将 \eqref{eq:ch12-admm-lyap} 从 $k=0$ 累加至 $\infty$ 得 $\sum_{k=1}^\infty\bigl(\rho\|r_k\|_2^2 + \rho\|B(z_k-z_{k-1})\|_2^2\bigr)\le V_0 < \infty$，故 $r_k\to 0$ 且 $B(z_k-z_{k-1})\to 0$，从而对偶残差 $s_k=\rho A^T B(z_k-z_{k-1})\to 0$。同时 $V_k\le V_0$ 保证序列 $\{y_k\}$ 与 $\{B(z_k-z^*)\}$ 一致有界。将 $r_{k+1}\to 0$ 与 $B(z_{k+1}-z_k)\to 0$ 代入双边夹逼式 \eqref{eq:ch12-admm-s1}--\eqref{eq:ch12-admm-s2}，两端同时趋于 $0$，立证 $\lim_{k\to\infty} p_k = p^*$。
+\end{proof}
+
+\subsection{极大单调算子、Douglas--Rachford 分裂与 Chambolle--Pock PDHG}\label{subsec:ch12-monotone-pdhg}
+
+近端梯度法、ADMM 与外梯度法均可统一于更高抽象层级的\textbf{极大单调算子包含问题} $0\in (A + B)(x)$ 之中；这一算子视角同时导出在处理成像全变差（TV）等大型不可逆线性算子 $K$ 时无需任何线性方程组求解的 Chambolle--Pock 原始--对偶混合梯度法。
+
+\begin{definition}[极大单调算子、预解演算与 Douglas--Rachford 分裂]\label{def:ch12-monotone-dr}\idxtarget{idx:ch12-douglas-rachford}
+设集值算子 $T:\R^d\rightrightarrows\R^d$。
+\begin{enumerate}
+  \item \textbf{极大单调算子}（maximal monotone operator）：若对所有 $u\in T(x), v\in T(y)$ 均有 $\langle u - v,\, x - y\rangle \ge 0$，称 $T$ 单调；若其图在包含序下极大（无法在保持单调性下增添任何点对），称 $T$ \textbf{极大单调}。典型实例包括：正常闭凸函数的次微分 $\subdiff f$，以及凸--凹鞍点算子 $(x,y)\mapsto \bigl(\subdiff_x L(x,y),\, -\subdiff_y L(x,y)\bigr)$。
+  \item \textbf{预解算子与反射算子}：对步长 $\gamma>0$，定义\textbf{预解式}（resolvent）$J_{\gamma T} \coloneqq (I + \gamma T)^{-1}$ 与\textbf{Cayley 反射算子} $R_{\gamma T} \coloneqq 2 J_{\gamma T} - I$。由 Minty 定理，$T$ 极大单调当且仅当 $J_{\gamma T}$ 全局单值定义且强非扩张（故 $R_{\gamma T}$ 为 $1$-Lipschitz 非扩张算子）；当 $T = \subdiff f$ 时，预解式恰好退化为近端映射 $J_{\gamma\subdiff f} = \prox_{\gamma f}$。
+  \item \textbf{Douglas--Rachford（DR）分裂}：求解 $0\in (A + B)(x)$（$A, B$ 极大单调）的 DR 迭代定义为不动点映射 $T_{\mathrm{DR}} \coloneqq \frac{1}{2}(I + R_{\gamma A} R_{\gamma B})$：
+  \[
+    z_{k+1} = T_{\mathrm{DR}}(z_k)
+    = z_k + J_{\gamma A}\bigl(2 J_{\gamma B}(z_k) - z_k\bigr) - J_{\gamma B}(z_k).
+  \]
+  由于 $R_{\gamma A} R_{\gamma B}$ 非扩张，$T_{\mathrm{DR}}$ 为 $\frac{1}{2}$-平均（强非扩张）算子；由 Krasnosel'skii--Mann 不动点定理，$z_k\to z^*$ 且 $x^* = J_{\gamma B}(z^*)$ 满足 $0\in (A+B)(x^*)$。特别地，定义~\ref{def:ch12-admm} 中的 \textbf{ADMM 严格等价于在 Fenchel 对偶问题上执行 Douglas--Rachford 分裂}。
+\end{enumerate}
+\end{definition}
+
+当目标形如 $\min_{x\in\R^n} f(x) + g(K x)$（如二维图像去噪中的各向同性总变差 $g(\grad x)$），直接应用 ADMM 须在每步求解线性系统 $(I + \rho K^T K)x = \text{rhs}$；若 $K$ 无快速对角化结构（如非结构网格或 Radon 层析算子），求解线性系统将极其昂贵。\textbf{Chambolle--Pock 算法}通过显式解耦 $K$ 与 $K^T$，彻底避免矩阵求逆。
+
+\begin{theorem}[Chambolle--Pock 原始--对偶混合梯度法（PDHG）收敛定理]\label{thm:ch12-chambolle-pock}\idxtarget{idx:ch12-pdhg}
+考虑复合凸鞍点问题
+\[
+  \min_{x\in\R^n}\; f(x) + g(K x)
+  \;\Longleftrightarrow\;
+  \min_{x\in\R^n}\max_{y\in\R^m}\; \mathcal{L}(x, y) \coloneqq f(x) + \langle K x, y\rangle - g^*(y),
+\]
+其中 $f, g$ 为正常闭凸函数，$K\in\R^{m\times n}$，且存在鞍点 $u^*=(x^*, y^*)$。选定步长 $\tau, \sigma > 0$，\textbf{Chambolle--Pock（PDHG）算法}每步仅执行两次近端映射与两次矩阵--向量乘（无任何线性求解）：
+\begin{equation}\label{eq:ch12-pdhg}
+  \begin{aligned}
+    x_{k+1} &= \prox_{\tau f}\bigl(x_k - \tau K^T y_k\bigr), \\
+    \bar{x}_{k+1} &= 2 x_{k+1} - x_k, \\
+    y_{k+1} &= \prox_{\sigma g^*}\bigl(y_k + \sigma K \bar{x}_{k+1}\bigr).
+  \end{aligned}
+\end{equation}
+记联合变量 $u_k \coloneqq (x_k, y_k)$ 与分块对称矩阵 $M \coloneqq \begin{pmatrix}\frac{1}{\tau} I_n & -K^T \\ -K & \frac{1}{\sigma} I_m\end{pmatrix}$。若步长满足 $\tau\sigma\|K\|_2^2 < 1$，则：
+\begin{enumerate}
+  \item $M\succ 0$ 严格对称正定，迭代 \eqref{eq:ch12-pdhg} 等价于针对极大单调鞍点算子 $\mathcal{T}(x,y) \coloneqq \bigl(\subdiff f(x) + K^T y,\ \subdiff g^*(y) - K x\bigr)$ 的预条件近端点步 $0 \in \mathcal{T}(u_{k+1}) + M(u_{k+1} - u_k)$；
+  \item \textbf{$M$-度量 Fej\'er 单调与遍历 $O(1/N)$ 对偶间隙}：对一切 $k\ge 0$ 成立 $\|u_{k+1} - u^*\|_M^2 \le \|u_k - u^*\|_M^2 - \|u_{k+1} - u_k\|_M^2$（故 $u_k\to \tilde{u}^*$ 收敛至鞍点），且遍历均值 $\widehat{x}_N \coloneqq \frac{1}{N}\sum_{k=1}^N x_k,\ \widehat{y}_N \coloneqq \frac{1}{N}\sum_{k=1}^N y_k$ 对任意固定 $u=(x,y)$ 满足
+  \begin{equation}\label{eq:ch12-pdhg-gap}
+    \mathcal{L}(\widehat{x}_N, y) - \mathcal{L}(x, \widehat{y}_N)
+    \le \frac{1}{2N}\|u_0 - u\|_M^2.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 由 Schur 补判据，$M\succ 0$ 当且仅当 $\frac{1}{\tau}I_n\succ 0$ 且 $\frac{1}{\sigma}I_m - \tau K K^T \succ 0$，这精确等价于 $\tau\sigma\|K\|_2^2 < 1$。将近端映射 \eqref{eq:ch12-pdhg} 按一阶最优性条件展开：
+\begin{align*}
+  0 &\in \subdiff f(x_{k+1}) + \frac{1}{\tau}(x_{k+1} - x_k) + K^T y_k \\
+    &= \bigl(\subdiff f(x_{k+1}) + K^T y_{k+1}\bigr) + \frac{1}{\tau}(x_{k+1}-x_k) - K^T(y_{k+1}-y_k), \\
+  0 &\in \subdiff g^*(y_{k+1}) + \frac{1}{\sigma}(y_{k+1} - y_k) - K(2x_{k+1} - x_k) \\
+    &= \bigl(\subdiff g^*(y_{k+1}) - K x_{k+1}\bigr) - K(x_{k+1} - x_k) + \frac{1}{\sigma}(y_{k+1} - y_k).
+\end{align*}
+叠写为向量形式恰为 $M(u_k - u_{k+1}) \in \mathcal{T}(u_{k+1})$。
+
+(2) 对任意 $u=(x,y)$，由 $f$ 与 $g^*$ 的凸性及上式次梯度包含关系得
+\begin{align*}
+  &\mathcal{L}(x_{k+1}, y) - \mathcal{L}(x, y_{k+1})
+  \le \langle M(u_k - u_{k+1}),\, u_{k+1} - u\rangle \\
+  &\quad = \frac{1}{2}\Bigl(\|u_k - u\|_M^2 - \|u_{k+1} - u\|_M^2 - \|u_{k+1} - u_k\|_M^2\Bigr),
+\end{align*}
+其中用到 $M$-内积余弦恒等式 $2\langle a-b, b-c\rangle_M = \|a-c\|_M^2 - \|b-c\|_M^2 - \|a-b\|_M^2$。取 $u = u^*$，由鞍点性质 $\mathcal{L}(x_{k+1}, y^*) - \mathcal{L}(x^*, y_{k+1}) \ge 0$ 立得 Fej\'er 收缩 $\|u_{k+1}-u^*\|_M^2 \le \|u_k-u^*\|_M^2 - \|u_{k+1}-u_k\|_M^2$。对一般固定 $u=(x,y)$，将上式对 $k=0,\dots,N-1$ 求和、裂项相消并利用 $\mathcal{L}(\cdot,y)$ 的凸性与 $\mathcal{L}(x,\cdot)$ 的凹性（Jensen 不等式）即得 \eqref{eq:ch12-pdhg-gap}。
 \end{proof}
 
 表~\ref{tab:ch12-engines} 汇总了本章五大优化引擎的适用结构、单步开销与收敛速度。

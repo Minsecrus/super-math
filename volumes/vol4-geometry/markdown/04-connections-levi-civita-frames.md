@@ -250,6 +250,105 @@ $$
 
 立得 ${\mathbb{H}}^2$ 具有常 Gauss 曲率 $K \equiv -1$。
 
+在一般 $n$ 维黎曼流形 $(M, g)$ 上，对任意标准正交切向量 $X, Y \in T_p M$，其张成二维平面的**截面曲率**为 $K(X, Y) \coloneqq g(R(X, Y)Y, X)$（更系统的代数对称性、Ricci 曲率 $\operatorname{Ric}(X, Y) = \sum_{i=1}^n g(R(e_i, X)Y, e_i)$ 与标量曲率 $\operatorname{Scal} = \operatorname{tr}_g \operatorname{Ric}$ 将在第 5 章展开）。作为 Koszul 公式的直接应用，下面建立在商空间与纤维丛几何中关键的黎曼淹没曲率公式与曲率的共形分解。
+
+> [!NOTE] 定义 4.10（黎曼淹没与 O'Neill 积分张量）
+> 设 $\pi : (M, g_M) \to (B, g_B)$ 为黎曼流形之间的光滑满淹没。对每点 $p \in M$，令**垂直空间** $\mathcal{V}_p \coloneqq \ker(\mathrm{d}\pi_p)$（切于纤维 $\pi^{-1}(\pi(p))$）及**水平空间** $\mathcal{H}_p \coloneqq \mathcal{V}_p^\perp$，并记切向量的垂直、水平投影为 $(\cdot)^v$ 与 $(\cdot)^h$。若对每点 $p \in M$，限制映射 $\mathrm{d}\pi_p|_{\mathcal{H}_p} : (\mathcal{H}_p, g_M) \to (T_{\pi(p)} B, g_B)$ 均为线性等距同构，称 $\pi$ 为**黎曼淹没**（Riemannian submersion）。底流形上每个向量场 $X \in {\mathfrak{X}}(B)$ 存在唯一的**基本水平提升** $\tilde X \in \Gamma(\mathcal{H})$ 使 $\mathrm{d}\pi(\tilde X) = X$。定义 **O'Neill 积分张量** $A$ 与纤维形状张量 $T$：
+>
+> $$
+> A_E F \coloneqq (\nabla^M_{E^h} F^h)^v + (\nabla^M_{E^h} F^v)^h,
+>   \qquad
+>   T_E F \coloneqq (\nabla^M_{E^v} F^v)^h + (\nabla^M_{E^v} F^h)^v.
+> $$
+
+注意 $T \equiv 0$ 等价于每根纤维均为全测地子流形，而 $A \equiv 0$ 等价于水平分布 $\mathcal{H}$ 对合（局部等距于黎曼乘积）。
+
+> [!IMPORTANT] 定理 4.11（O'Neill 黎曼淹没曲率公式）
+> 设 $\pi : (M, g_M) \to (B, g_B)$ 为黎曼淹没，$X, Y \in {\mathfrak{X}}(B)$ 为局部标准正交向量场，$\tilde X, \tilde Y$ 为其基本水平提升。则：
+>
+> 1. 联络分解：$(\nabla^M_{\tilde X}\tilde Y)^h = \widetilde{\nabla^B_X Y}$，且 $A_{\tilde X}\tilde Y = (\nabla^M_{\tilde X}\tilde Y)^v = \frac{1}{2}[\tilde X, \tilde Y]^v$；
+> 2. **水平截面曲率公式**（淹没不降曲率）：
+>
+> $$
+> K_B(X, Y)
+>     = K_M(\tilde X, \tilde Y) + \frac{3}{4}\bigl|[\tilde X, \tilde Y]^v\bigr|^2_{g_M}
+>     = K_M(\tilde X, \tilde Y) + 3|A_{\tilde X}\tilde Y|^2_{g_M}; \tag{4.10}
+> $$
+> 3. 若纤维全测地（$T \equiv 0$），则对任意单位水平向量 $\tilde X$ 与单位垂直向量 $V$，混合截面曲率为
+>
+> $$
+> K_M(\tilde X, V) = |A_{\tilde X} V|^2_{g_M} \ge 0. \tag{4.11}
+> $$
+
+**证明.** (1) 设 $V \in \Gamma(\mathcal{V})$ 为垂直向量场。因 $\tilde X, \tilde Y$ 与 $X, Y$ 是 $\pi$-相关的，而 $V$ 与 $0$ 是 $\pi$-相关的，由第 2.1 节关于相关向量场括号的自然性知 $[\tilde X, V]$ 与 $[\tilde Y, V]$ 均垂直，且 $[\tilde X, \tilde Y]^h = \widetilde{[X, Y]}$。又 $g_M(\tilde X, \tilde Y) = g_B(X, Y)\circ\pi$ 沿纤维常值，故 $V g_M(\tilde X, \tilde Y) = 0$。代入 Koszul 公式 (4.4) 计算 $2g_M(\nabla^M_{\tilde X}\tilde Y, V)$，所有度规导数项与含 $V$ 的括号内积皆消去，仅余 $g_M([\tilde X, \tilde Y], V)$，故 $(\nabla^M_{\tilde X}\tilde Y)^v = \frac{1}{2}[\tilde X, \tilde Y]^v$。类似地，取任意基本水平提升 $\tilde Z$ 代入 Koszul 公式，每项均与底流形 $B$ 上的 Koszul 项逐点重合，立得 $(\nabla^M_{\tilde X}\tilde Y)^h = \widetilde{\nabla^B_X Y}$。
+
+(2) 由 (1)，$\nabla^M_{\tilde Y}\tilde Y = \widetilde{\nabla^B_Y Y}$ 纯水平，且 $\nabla^M_{\tilde X}\tilde Y = \widetilde{\nabla^B_X Y} + A_{\tilde X}\tilde Y$。直接展开 $K_M(\tilde X, \tilde Y) = g_M(R^M(\tilde X, \tilde Y)\tilde Y, \tilde X)$ 的三项：
+
+- $g_M(\nabla^M_{\tilde X}\nabla^M_{\tilde Y}\tilde Y, \tilde X) = g_B(\nabla^B_X\nabla^B_Y Y, X)$；
+- 由 $g_M(A_{\tilde X}\tilde Y, \tilde X) = 0$ 及 $A_{\tilde Y}\tilde X = -A_{\tilde X}\tilde Y$，有
+  
+$$
+\begin{aligned}
+-g_M(\nabla^M_{\tilde Y}\nabla^M_{\tilde X}\tilde Y, \tilde X)
+    &= -g_B(\nabla^B_Y\nabla^B_X Y, X) + g_M(A_{\tilde X}\tilde Y, \nabla^M_{\tilde Y}\tilde X) \\
+    &= -g_B(\nabla^B_Y\nabla^B_X Y, X) - |A_{\tilde X}\tilde Y|^2_{g_M};
+\end{aligned}
+$$
+- 记 $W \coloneqq [\tilde X, \tilde Y]^v = 2 A_{\tilde X}\tilde Y$。因 $[W, \tilde Y] \in \mathcal{V}$ 与 $\tilde X$ 正交，无挠性给出 $g_M(\nabla^M_W \tilde Y, \tilde X) = g_M(\nabla^M_{\tilde Y} W, \tilde X) = -g_M(W, \nabla^M_{\tilde Y}\tilde X) = +2|A_{\tilde X}\tilde Y|^2_{g_M}$，从而
+  
+$$
+-g_M(\nabla^M_{[\tilde X,\tilde Y]}\tilde Y, \tilde X)
+    = -g_B(\nabla^B_{[X,Y]} Y, X) - 2|A_{\tilde X}\tilde Y|^2_{g_M}.
+$$
+
+三项相加得 $K_M(\tilde X, \tilde Y) = K_B(X, Y) - 3|A_{\tilde X}\tilde Y|^2_{g_M}$，即式 (4.10)。
+
+(3) 当 $T \equiv 0$ 时，$\nabla^M_V V$ 垂直，且由 $[\tilde X, V]\in\mathcal{V}$ 有 $\nabla^M_V \tilde X = (\nabla^M_{\tilde X} V)^h = A_{\tilde X} V$（纯水平），同时 $g_M(A_{\tilde X} V, \tilde X) = -g_M(V, A_{\tilde X}\tilde X) = 0$。在 $K_M(\tilde X, V) = g_M(R^M(\tilde X, V)V, \tilde X)$ 中，首项 $g_M(\nabla^M_{\tilde X}\nabla^M_V V, \tilde X) = -g_M(\nabla^M_V V, A_{\tilde X}\tilde X) = 0$，末项因 $[\tilde X, V]\in\mathcal{V}$ 及 $T=0$ 亦为零，仅余中项
+
+$$
+-g_M\bigl(\nabla^M_V(A_{\tilde X} V + (\nabla^M_{\tilde X} V)^v), \tilde X\bigr)
+  = g_M(A_{\tilde X} V, \nabla^M_V \tilde X) = |A_{\tilde X} V|^2_{g_M},
+$$
+
+即得式 (4.11)。 $\blacksquare$
+
+#### 例 4.12（Berger 球面的截面曲率计算）
+
+考虑 Hopf 纤维化 $\pi : S^3 \to S^2(\frac{1}{2})$（单位圆球 $S^3$ 到半径 $\frac{1}{2}$、常曲率 $4$ 的二维球面的黎曼淹没），将标准圆度规分解为 $g_1 = g_{\mathrm{vert}} + g_{\mathrm{horiz}}$，定义单参数 **Berger 球面度规** $g_\varepsilon \coloneqq \varepsilon^2 g_{\mathrm{vert}} + g_{\mathrm{horiz}}$（$\varepsilon > 0$）。对每个 $\varepsilon > 0$，$\pi : (S^3, g_\varepsilon) \to S^2(\frac{1}{2})$ 仍是具有全测地 $S^1$-纤维的黎曼淹没。取 $\varepsilon = 1$ 代入式 (4.10)（$K_B = 4, K_{g_1} = 1$）得 $|[\tilde X, \tilde Y]^v|_{g_1}^2 = 4$。垂直度规缩放 $\varepsilon^2$ 倍后，$|[\tilde X, \tilde Y]^v|_{g_\varepsilon}^2 = 4\varepsilon^2$，代入式 (4.10) 立得水平截面曲率
+
+$$
+K_{g_\varepsilon}(\tilde X, \tilde Y) = 4 - \frac{3}{4}(4\varepsilon^2) = 4 - 3\varepsilon^2.
+$$
+
+对单位垂直向量 $V_\varepsilon = \varepsilon^{-1} V_1$，由 $g_\varepsilon(A_{\tilde X} V_\varepsilon, \tilde Y) = -g_\varepsilon(V_\varepsilon, \frac{1}{2}[\tilde X, \tilde Y]^v) = -\varepsilon\, g_1(V_1, \frac{1}{2}[\tilde X, \tilde Y]^v)$ 知 $|A_{\tilde X} V_\varepsilon|_{g_\varepsilon} = \varepsilon$，故式 (4.11) 给出混合截面曲率 $K_{g_\varepsilon}(\tilde X, V_\varepsilon) = \varepsilon^2$。当 $\varepsilon \to 0^+$ 时，截面曲率一致落于 $[0, 4]$，这将在第 7 章构成有界曲率下流形塌缩的核心典范。
+
+进一步，在共形变换 $\tilde g = e^{2u} g$ 下，曲率张量如何拆解为纯共形不变量与迹部分？引入对称 $(0,2)$-张量 $h, k$ 的**Kulkarni–Nomizu 积**：
+
+$$
+\begin{gathered}
+(h \odot k)(X,Y,Z,W) \coloneqq h(X,Z)k(Y,W) + h(Y,W)k(X,Z) \\
+  - h(X,W)k(Y,Z) - h(Y,Z)k(X,W).
+\end{gathered}
+$$
+
+记 $(0,4)$-曲率张量为 $R(X,Y,Z,W) \coloneqq g(R(X,Y)W, Z)$（从而 $K(e_1,e_2) = R(e_1,e_2,e_1,e_2)$），以及无迹 Ricci 张量 $\operatorname{Ric}_0 \coloneqq \operatorname{Ric} - \frac{\operatorname{Scal}}{n}g$。
+
+> [!IMPORTANT] 定理 4.13（曲率张量的共形分解与 Weyl 曲率张量）
+> 设 $(M^n, g)$ 为 $n \ge 3$ 维黎曼流形。则 $(0,4)$-曲率张量具有关于 $\mathrm{O}(n)$-作用正交不可约的**共形分解**（记作 $R = W \oplus \operatorname{Ric}_0 \oplus \operatorname{Scal}$）：
+>
+> $$
+> R = W + \frac{1}{n - 2}\,\operatorname{Ric}_0 \odot g
+>       + \frac{\operatorname{Scal}}{2n(n - 1)}\, g \odot g, \tag{4.12}
+> $$
+>
+> 等价地写作 $R = W + P \odot g$，其中 $P \coloneqq \frac{1}{n-2}\bigl(\operatorname{Ric} - \frac{\operatorname{Scal}}{2(n-1)}g\bigr)$ 称为**Schouten 张量**，余项 $W$ 称为**Weyl 曲率张量**（Weyl curvature tensor）。该分解满足：
+>
+> 1. $W$ 具有与 $R$ 相同的代数对称性且一切缩并迹全为零；
+> 2. **共形不变性**：在共形变换 $\tilde g = e^{2u} g$ 下，$(1,3)$-型 Weyl 张量严格不变（$\tilde W^\ell{}_{kij} = W^\ell{}_{kij}$，相应 $(0,4)$-型满足 $\tilde W = e^{2u} W$）；
+> 3. **Weyl–Schouten 局部共形平坦定理**：当 $n = 3$ 时恒有 $W \equiv 0$，$(M^3, g)$ 局部共形平坦当且仅当 **Cotton 张量** $C_{ijk} \coloneqq \nabla_k P_{ij} - \nabla_j P_{ik} \equiv 0$；当 $n \ge 4$ 时，$(M^n, g)$ 局部共形平坦（每点邻域存在光滑函数 $u$ 使 $e^{2u} g$ 平坦）当且仅当 $W \equiv 0$。
+
+利用直接缩并 $\sum_{i=1}^n (h\odot g)(e_i, X, e_i, Z) = (n-2)h(X,Z) + (\operatorname{tr}_g h)g(X,Z)$ 立可验证式 (4.12) 右端后两项之迹恰好还原 $\operatorname{Ric}_0 + \frac{\operatorname{Scal}}{n}g = \operatorname{Ric}$，从而 $W$ 无迹。特别当 $n=4$ 且流形定向时，Hodge 星算子将 $W$ 进一步分裂为自对偶与反自对偶分量 $W = W^+ \oplus W^-$，构成四维几何与广义相对论中自由引力潮汐场的纯共形核心。
+
 > [!NOTE] 联络的三重视角：Christoffel、Koszul 与规范场前奏
 > 同一几何对象 Levi-Civita 联络在本节呈现三重互补面貌：(1) **局部坐标层**用 $\Gamma^k_{ij}$ 显式编码二阶测地 ODE，便于数值积分；(2) **无坐标公理层**用 Koszul 公式脱离任何坐标与标架选择，使全局证明简洁透明；(3) **活动标架层**将联络写成 ${\mathfrak{so}}(n)$-值 $1$-形式 $\omega$，将曲率写成 $\Omega = \mathrm{d}\omega + \omega\wedge\omega$（即 $\mathrm{d}\omega + \frac{1}{2}[\omega,\omega]$），并揭示其非齐次规范变换律 $\tilde\omega = h^{-1}\omega h + h^{-1}\mathrm{d} h$ 与曲率的齐次协变变换律 $\tilde\Omega = h^{-1}\Omega h$。这正是第 15 章主丛 Ehresmann 联络与 Yang–Mills 场强 $F = \mathrm{d} A + \frac{1}{2}[A,A]$ 的黎曼原型。
 
@@ -257,11 +356,11 @@ $$
 
 给定光滑曲线 $\gamma : I \to M$（$I \subset {\mathbb{R}}$ 为区间），沿 $\gamma$ 的切向量场 $V$ 是指满足 $V(t) \in T_{\gamma(t)}M$ 的光滑映射 $V : I \to TM$（即拉回丛 $\gamma^*TM$ 的截面）。
 
-> [!IMPORTANT] 命题 4.10（沿曲线协变导数与平行移动）
+> [!IMPORTANT] 命题 4.14（沿曲线协变导数与平行移动）
 > Levi-Civita 联络 $\nabla$ 唯一诱导出沿曲线 $\gamma : I \to M$ 的**协变导数算子** $D_t = \nabla_{\dot\gamma(t)}$，在局部坐标中对 $V(t) = V^k(t)\partial_k|_{\gamma(t)}$ 表现为
 >
 > $$
-> (D_t V)^k = \frac{\mathrm{d} V^k}{\mathrm{d} t} + \Gamma^k_{ij}(\gamma(t))\,\dot\gamma^i(t)\,V^j(t), \tag{4.10}
+> (D_t V)^k = \frac{\mathrm{d} V^k}{\mathrm{d} t} + \Gamma^k_{ij}(\gamma(t))\,\dot\gamma^i(t)\,V^j(t), \tag{4.13}
 > $$
 >
 > 且满足度规相容律 $\frac{\mathrm{d}}{\mathrm{d} t} g(V(t), W(t)) = g(D_t V, W) + g(V, D_t W)$。
@@ -278,25 +377,25 @@ $$
 
 反之，协变导数亦可由平行移动作为无穷小极限恢复：对任意沿 $\gamma$ 的向量场 $V$，有 $(D_t V)(t_0) = \lim_{h \to 0}\frac{1}{h}\bigl(P_{\gamma|_{[t_0, t_0+h]}}^{-1}V(t_0+h) - V(t_0)\bigr)$。对分段光滑曲线，依次复合各光滑段的平行移动即得其平行移动。
 
-> [!NOTE] 定义 4.11（测地线、指数映射与法坐标）
+> [!NOTE] 定义 4.15（测地线、指数映射与法坐标）
 > 光滑曲线 $\gamma : I \to M$ 称为**测地线**，若其切向量场沿自身平行，即 $D_t \dot\gamma = 0$。在局部坐标下等价于二阶非线性 ODE 组：
 >
 > $$
-> \ddot\gamma^k + \Gamma^k_{ij}(\gamma)\,\dot\gamma^i\,\dot\gamma^j = 0 \qquad (k = 1,\dots,n). \tag{4.11}
+> \ddot\gamma^k + \Gamma^k_{ij}(\gamma)\,\dot\gamma^i\,\dot\gamma^j = 0 \qquad (k = 1,\dots,n). \tag{4.14}
 > $$
 
 由 Picard–Lindelöf 定理，对任意 $(p, v) \in TM$ 存在唯一的极大测地线 $\gamma_{p,v}$ 满足 $\gamma_{p,v}(0) = p, \dot\gamma_{p,v}(0) = v$。因 $\frac{\mathrm{d}}{\mathrm{d} t}|\dot\gamma|_g^2 = 2g(D_t\dot\gamma, \dot\gamma) = 0$，测地线自动以**恒定速率**运行。利用齐次伸缩 $\gamma_{p, sv}(t) = \gamma_{p, v}(st)$，可在 $0 \in T_p M$ 的小邻域 $W$ 上定义**指数映射** $\exp_p : W \to M$，$\exp_p(v) \coloneqq \gamma_{p,v}(1)$。因 $\mathrm{d}(\exp_p)_0 = \mathrm{id}_{T_p M}$，由反函数定理，$\exp_p$ 将小球 $B_\varepsilon(0) \subset T_p M$ 微分同胚地映到 $p$ 的开邻域上。取 $T_p M$ 的标准正交基 $\{e_i\}$，定义**黎曼法坐标** $(x^1,\dots,x^n)$ 为 $q = \exp_p(x^i e_i)$。
 
-> [!IMPORTANT] 命题 4.12（法坐标的一阶欧氏接触）
+> [!IMPORTANT] 命题 4.16（法坐标的一阶欧氏接触）
 > 在点 $p \in M$ 的法坐标 $(x^1,\dots,x^n)$ 下，有 $g_{ij}(p) = \delta_{ij}$、$\Gamma^k_{ij}(p) = 0$ 以及 $\partial_\ell g_{ij}(p) = 0$（对一切 $i, j, k, \ell$）。
 
-**证明.** 由 $\mathrm{d}(\exp_p)_0 = \mathrm{id}_{T_p M}$，在 $p$ 点处 $\partial_{x^i}|_p = e_i$ 标准正交，故 $g_{ij}(p) = \delta_{ij}$。对任意常向量 $(v^1,\dots,v^n) \in {\mathbb{R}}^n$，射线 $x^k(t) = t v^k$ 是测地线，代入式 (4.11) 在 $t=0$ 处得 $\Gamma^k_{ij}(p) v^i v^j = 0$。因 $\Gamma^k_{ij}(p)$ 关于 $(i,j)$ 对称，极化即得 $\Gamma^k_{ij}(p) = 0$。最后由度规相容 $\partial_\ell g_{ij} = g(\nabla_{\partial_\ell}\partial_i, \partial_j) + g(\partial_i, \nabla_{\partial_\ell}\partial_j) = g_{mj}\Gamma^m_{\ell i} + g_{im}\Gamma^m_{\ell j}$，在 $p$ 点处立得 $\partial_\ell g_{ij}(p) = 0$。 $\blacksquare$
+**证明.** 由 $\mathrm{d}(\exp_p)_0 = \mathrm{id}_{T_p M}$，在 $p$ 点处 $\partial_{x^i}|_p = e_i$ 标准正交，故 $g_{ij}(p) = \delta_{ij}$。对任意常向量 $(v^1,\dots,v^n) \in {\mathbb{R}}^n$，射线 $x^k(t) = t v^k$ 是测地线，代入式 (4.14) 在 $t=0$ 处得 $\Gamma^k_{ij}(p) v^i v^j = 0$。因 $\Gamma^k_{ij}(p)$ 关于 $(i,j)$ 对称，极化即得 $\Gamma^k_{ij}(p) = 0$。最后由度规相容 $\partial_\ell g_{ij} = g(\nabla_{\partial_\ell}\partial_i, \partial_j) + g(\partial_i, \nabla_{\partial_\ell}\partial_j) = g_{mj}\Gamma^m_{\ell i} + g_{im}\Gamma^m_{\ell j}$，在 $p$ 点处立得 $\partial_\ell g_{ij}(p) = 0$。 $\blacksquare$
 
 注意法坐标虽能将度规一阶导数与全部 Christoffel 符号在单点消去，却无法一般地消去二阶导数——其不可消除的障碍恰是第 5 章将系统研究的黎曼曲率张量。
 
 当曲线回到起点构成闭环时，平行移动不再必然是恒等映射，而记录了沿途累积的弯曲信息。
 
-> [!NOTE] 定义 4.13（完整群与受限完整群）
+> [!NOTE] 定义 4.17（完整群与受限完整群）
 > 设 $(M, g)$ 为连通黎曼流形，$p \in M$。定义在点 $p$ 处的**完整群**（holonomy group）为所有以 $p$ 为基点的分段光滑闭环 $\gamma : [0,1] \to M$（$\gamma(0) = \gamma(1) = p$）诱导的平行移动之集合：
 >
 > $$
@@ -305,7 +404,7 @@ $$
 >
 > 仅限零伦闭环（可在 $M$ 中连续缩为常值点 $p$）所得子群记为 $\operatorname{Hol}^0_p(M, g)$，称为**受限完整群**。
 
-> [!IMPORTANT] 命题 4.14（完整群的基本性质与完整原理）
+> [!IMPORTANT] 命题 4.18（完整群的基本性质与完整原理）
 > 设 $(M, g)$ 连通，$p, q \in M$。则：
 >
 > 1. $\operatorname{Hol}_p(M, g)$ 是正交群 $\mathrm{O}(T_p M)$ 的子群，$\operatorname{Hol}^0_p(M, g) \subset \mathrm{SO}(T_p M)$ 是其正规子群；
@@ -318,7 +417,7 @@ $$
 (3) 若 $\gamma_1 \simeq \gamma_2$（保基点同伦），则 $\gamma_2^{-1} * \gamma_1$ 零伦，故 $P_{\gamma_2}^{-1} P_{\gamma_1} \in \operatorname{Hol}^0_p$，映至同一陪集，显然满同态。
 (4) 若 $\nabla S = 0$，则 $S$ 沿一切曲线平行，从而 $S_p$ 为 $\operatorname{Hol}_p$-不变；反之给定 $\operatorname{Hol}_p$-不变张量 $S_p$，对任一点 $q$ 沿路径 $\delta$ 定义 $S_q \coloneqq P_\delta(S_p)$，由不变性它与路径选取无关且满足 $\nabla S = 0$。 $\blacksquare$
 
-#### 例 4.15（单位球面 $S^2$ 上的平行移动与球面三角形角亏）
+#### 例 4.19（单位球面 $S^2$ 上的平行移动与球面三角形角亏）
 
 **(1) 沿纬圈平行移动**：在例 4.9 的球坐标正交标架 $(e_1, e_2) = (\partial_\varphi, \frac{1}{\sin\varphi}\partial_\psi)$ 中，考虑定余纬圈 $\gamma(t) = (\varphi_0, t)$（$t \in [0, 2\pi]$）。设单位切向量 $V(t) = \cos\alpha(t)\,e_1 + \sin\alpha(t)\,e_2$。由 $\omega^1{}_2(\dot\gamma) = -\cos\varphi_0$ 与 $\omega^2{}_1(\dot\gamma) = +\cos\varphi_0$，算得
 
@@ -346,6 +445,56 @@ $$
 $$
 
 （最后等号即 Girard 球面面积公式，也是局部 Gauss–Bonnet 公式 $\Delta\theta = \iint_{\triangle} K\,\mathrm{d} A$ 的特例。）若将闭环缩为由两正交切向量 $X, Y$ 张成的边长为 $\varepsilon$ 的无穷小平行四边形，其面积为 $\varepsilon^2$，旋转角偏移为 $\varepsilon^2 K + O(\varepsilon^3)$，一般地 $P_{\partial\square_{\varepsilon}} = I - \varepsilon^2 R(X, Y) + O(\varepsilon^3)$——这从几何上阐明了**曲率正是无穷小完整**。对比之下，平坦环面 $T^2$ 完整群平凡 $\operatorname{Hol}_p(T^2) = \{I\}$，而不可定向流形 ${\mathbb{RP}}^2$（配备球面诱导圆度规）绕非零伦闭环翻转定向，故 $\operatorname{Hol}^0_p({\mathbb{RP}}^2) = \mathrm{SO}(2)$ 而 $\operatorname{Hol}_p({\mathbb{RP}}^2) = \mathrm{O}(2)$。
+
+完整群不仅度量局部弯曲，还能在整体上对所有黎曼流形的几何结构作出纲领性分类。首先，若完整群在切空间上的表示可约，流形便会分裂为黎曼乘积。
+
+> [!IMPORTANT] 定理 4.20（de Rham 完整群分解定理）
+> 设 $(M^n, g)$ 为连通、单连通且测地完备的黎曼流形。将 $T_p M$ 在 $\operatorname{Hol}_p(M, g)$ 作用下正交分解为
+>
+> $$
+> T_p M = V_0 \oplus V_1 \oplus \cdots \oplus V_k,
+> $$
+>
+> 其中 $V_0$ 为 $\operatorname{Hol}_p(M, g)$ 平凡作用的极大子空间，每个 $V_i$（$1 \le i \le k$）均为 $\operatorname{Hol}_p(M, g)$-不可约非平凡子空间。则 $(M, g)$ 整体等距于黎曼乘积
+>
+> $$
+> (M, g) \cong ({\mathbb{R}}^{n_0}, g_{\mathrm{Euc}}) \times (M_1, g_1) \times \cdots \times (M_k, g_k),
+> $$
+>
+> 其中 $n_0 = \dim V_0$，每个 $(M_i, g_i)$ 均为单连通、完备且完整群作用不可约的黎曼流形，且 $\operatorname{Hol}_p(M, g) \cong \{\mathrm{id}\} \times \operatorname{Hol}(M_1) \times \cdots \times \operatorname{Hol}(M_k)$。
+
+其几何机制直指第 2 章与命题 4.18(4) 的汇合：将不变子空间 $V_i$ 平行移动至全流形，得到两两正交的平行分布 $\mathcal{D}_i \subset TM$；平行性自动推出对合性，故由 Frobenius 定理局部积分为正交乘积图卡，再借完备性与单连通性延拓为全局等距分解。
+
+由此，完整群分类只需聚焦于**单连通、不可约**的黎曼流形。这类流形分为两支：具有高度对称性的黎曼对称空间，以及一般非对称流形。
+
+> [!NOTE] 定义 4.21（黎曼对称空间与 Cartan 对偶）
+> 1. 若黎曼流形 $(M, g)$ 的曲率张量整体平行，即 $\nabla R \equiv 0$，称 $(M, g)$ 为**局部对称空间**（locally symmetric space，等价于每点 $p$ 处的测地反射 $s_p(\exp_p v) = \exp_p(-v)$ 为局部等距）。
+> 2. 若对每点 $p \in M$ 均存在整体等距对合 $s_p \in \operatorname{Isom}(M, g)$ 满足 $s_p(p) = p$ 且 $\mathrm{d}(s_p)_p = -\mathrm{id}_{T_p M}$，称 $(M, g)$ 为**黎曼对称空间**（Riemannian symmetric space）。
+
+任意黎曼对称空间必测地完备（沿测地反射可无限延拓测地线），且等距群单位分支 $G = \operatorname{Isom}^0(M, g)$ 传递作用，使 $M \cong G/K$（$K$ 为紧稳定子群）。对合共轭 $\sigma(g) = s_o g s_o$ 在李代数上诱导出**对称分解** ${\mathfrak{g}} = \mathfrak{k} \oplus \mathfrak{p}$（$\mathfrak{k}, \mathfrak{p}$ 分别为 $\mathrm{d}\sigma$ 的 $+1, -1$ 特征空间），满足
+
+$$
+[\mathfrak{k}, \mathfrak{k}] \subseteq \mathfrak{k}, \qquad
+  [\mathfrak{k}, \mathfrak{p}] \subseteq \mathfrak{p}, \qquad
+  [\mathfrak{p}, \mathfrak{p}] \subseteq \mathfrak{k},
+$$
+
+且在 $T_o(G/K) \cong \mathfrak{p}$ 处曲率张量退化为纯代数双括号 $R(X, Y)Z = -[[X, Y], Z]$。进一步，对任意非平坦不可约对称分解 ${\mathfrak{g}} = \mathfrak{k} \oplus \mathfrak{p}$，在复化李代数 ${\mathfrak{g}}_{\mathbb{C}}$ 中取**Cartan 对偶** ${\mathfrak{g}}^* \coloneqq \mathfrak{k} \oplus i\mathfrak{p}$，则 $[\mathfrak{p}^*, \mathfrak{p}^*]$ 变号，将**紧型**对称空间（$K \ge 0$）与**非紧型**对称空间（$K \le 0$）一一配对：例如球面 $S^n = \mathrm{SO}(n+1)/\mathrm{SO}(n)$ 对偶于双曲空间 ${\mathbb{H}}^n = \mathrm{SO}^+(n,1)/\mathrm{SO}(n)$，复射影空间 ${\mathbb{CP}}^m = \mathrm{SU}(m+1)/\mathrm{S}(\mathrm{U}(m)\times\mathrm{U}(1))$ 对偶于复双曲空间 ${\mathbb{C}}{\mathbb{H}}^m = \mathrm{SU}(m,1)/\mathrm{S}(\mathrm{U}(m)\times\mathrm{U}(1))$。
+
+排除了局部对称空间之后，不可约完整群的可能候选严格收束为一张仅有七族的完备清单。
+
+> [!IMPORTANT] 定理 4.22（Berger 完整群分类定理）
+> 设 $(M^n, g)$ 为单连通、不可约且**非局部对称**（$\nabla R \not\equiv 0$）的黎曼流形。则其完整群 $\operatorname{Hol}(M, g) \subseteq \mathrm{SO}(n)$ 必同构于下列七族之一：
+>
+> 1. $\mathrm{SO}(n)$（任意 $n \ge 2$）：一般定向黎曼流形；
+> 2. $\mathrm{U}(m)$（$n = 2m \ge 4$）：Kähler 流形（存在平行复结构 $J$，第 18 章）；
+> 3. $\mathrm{SU}(m)$（$n = 2m \ge 4$）：Calabi–Yau 流形（Ricci 平坦 Kähler 流形）；
+> 4. $\mathrm{Sp}(m)$（$n = 4m \ge 8$）：超 Kähler（hyperkähler）流形（Ricci 平坦，具三个满足四元数关系的平行复结构）；
+> 5. $\mathrm{Sp}(m)\cdot\mathrm{Sp}(1)$（$n = 4m \ge 8$）：四元数 Kähler 流形（自动为 Einstein 流形）；
+> 6. $G_2$（$n = 7$）：七维例外完整群流形（Ricci 平坦，保持典范平行 $3$-形式）；
+> 7. $\mathrm{Spin}(7)$（$n = 8$）：八维例外完整群流形（Ricci 平坦，保持典范平行 $4$-形式）。
+
+除一般情形 $\mathrm{SO}(n)$ 外，其余六族称为**特殊完整群**（special holonomy）；其中 $\mathrm{SU}(m)$、$\mathrm{Sp}(m)$、$G_2$ 与 $\mathrm{Spin}(7)$ 均自动 Ricci 平坦且允许整体平行旋量，成为第 16 章旋量几何与第 18 章复 Kähler / Calabi–Yau 理论的核心舞台。
 
 ## 4.4 几何镜像：球面与环面测地线 ODE 及球面三角形完整角亏验证
 

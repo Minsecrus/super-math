@@ -277,6 +277,48 @@ Lebesgue 积分的核心优势不仅在于扩大了可积函数类，更在于�
   因 $\int_X 2g\,\dd\mu < \infty$，两边消去得 $\limsup_{n\to\infty} \int_X |f_n - f|\,\dd\mu \le 0$，即 $\int_X |f_n - f|\,\dd\mu \to 0$；再由 $|\int f_n - \int f| \le \int |f_n - f|$ 即证极限换序。
 \end{proof}
 
+控制收敛定理给出了 $L^1$ 收敛的充分条件，但在概率论与鞅论（第~20 章）中往往无法找到单一控制函数 $g \in L^1$。精确刻画 $L^1$ 收敛的充要条件需要引入\textbf{依测度收敛}与\textbf{一致可积性}：
+
+\begin{definition}[依测度收敛与一致可积性]\label{def:ch4-ui-measure-conv}
+  设 $(X, \mathcal{F}, \mu)$ 为测度空间，$\{f_n\}_{n=1}^\infty$ 与 $f$ 为实/复值可测函数。
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item 称 $f_n$ \textbf{依测度收敛}（convergence in measure）于 $f$，记作 $f_n \xrightarrow{\mu} f$，若对一切 $\eta > 0$ 均有 $\lim_{n\to\infty} \mu\bigl(\{|f_n - f| > \eta\}\bigr) = 0$。
+    \item 称集族 $\mathcal{C} \subseteq L^1(X, \mu)$ 是\textbf{等度可积的}（equi-integrable），若对任意 $\varepsilon > 0$ 存在 $\delta > 0$，使对一切满足 $\mu(E) < \delta$ 的 $E \in \mathcal{F}$ 皆有 $\sup_{f \in \mathcal{C}} \int_E |f|\,\dd\mu < \varepsilon$。在有限测度空间（$\mu(X) < \infty$）中，称 $\mathcal{C}$ \textbf{一致可积}（uniformly integrable, UI），若
+    \[
+      \lim_{K \to \infty} \sup_{f \in \mathcal{C}} \int_{\{|f| > K\}} |f|\,\dd\mu = 0.
+    \]
+  \end{enumerate}
+\end{definition}
+
+容易验证，当 $\mu(X) < \infty$ 时，\textbf{一致可积等价于 $L^1$ 一致有界（$\sup_{f \in \mathcal{C}} \|f\|_1 < \infty$）且等度可积}：若一致可积，取 $K$ 使截断尾部积分 $< \varepsilon/2$，立得 $\|f\|_1 \le K\mu(X) + \varepsilon/2$，且当 $\mu(E) < \delta \coloneqq \varepsilon/(2K)$ 时 $\int_E |f| \le K\mu(E) + \varepsilon/2 < \varepsilon$；反之由 Markov 不等式 $\mu(\{|f|>K\}) \le K^{-1}\sup\|f\|_1$，取 $K$ 充分大使测度小于 $\delta$ 即得截断尾趋零。典型例子包括被单一 $g \in L^1$ 控制的族，以及 $L^p$（$p > 1$）一致有界族（由 $\int_{\{|f|>K\}} |f| \le K^{1-p}\|f\|_p^p \to 0$）。
+
+\begin{theorem}[Vitali 收敛定理]\label{thm:ch4-vitali-convergence}
+  \idxtarget{idx:vitali_convergence}设 $(X, \mathcal{F}, \mu)$ 为有限测度空间（$\mu(X) < \infty$），$\{f_n\}_{n=1}^\infty \subseteq L^1(X, \mu)$，$f$ 为可测函数。则以下两条等价：
+  \begin{enumerate}[leftmargin=2.0em, label=(\roman*)]
+    \item $f \in L^1(X, \mu)$ 且 $f_n \to f$ 于 $L^1(X, \mu)$ 中强收敛（$\lim_{n\to\infty} \int_X |f_n - f|\,\dd\mu = 0$）；
+    \item $f_n \xrightarrow{\mu} f$ 且函数列 $\{f_n\}_{n=1}^\infty$ \textbf{一致可积}。
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \textbf{(i) $\Rightarrow$ (ii)}：由 Markov 不等式，$\mu(\{|f_n - f| > \eta\}) \le \eta^{-1}\|f_n - f\|_1 \to 0$，故 $f_n \xrightarrow{\mu} f$，且明显 $\sup_n \|f_n\|_1 < \infty$。任给 $\varepsilon > 0$，取 $N$ 使对一切 $n > N$ 有 $\|f_n - f\|_1 < \varepsilon/2$。对单个 $L^1$ 函数 $h$，由 DCT 易知 $\lim_{\mu(E)\to 0} \int_E |h|\,\dd\mu = 0$（可先截断 $|h|\wedge M$）。对有限族 $\{f, f_1, \dots, f_N\}$ 选取公共 $\delta > 0$，使当 $\mu(E) < \delta$ 时有 $\int_E |f|\,\dd\mu < \varepsilon/2$ 且 $\max_{1\le n\le N}\int_E |f_n|\,\dd\mu < \varepsilon$。对 $n > N$，则有 $\int_E |f_n|\,\dd\mu \le \|f_n - f\|_1 + \int_E |f|\,\dd\mu < \varepsilon$，故 $\{f_n\}$ 等度可积，从而一致可积。
+
+  \textbf{(ii) $\Rightarrow$ (i)}：先证 $f \in L^1(\mu)$。因 $f_n \xrightarrow{\mu} f$，可逐项抽取递增下标 $n_k$ 使 $\mu(A_k) < 2^{-k}$，其中 $A_k \coloneqq \{|f_{n_k} - f| > 2^{-k}\}$。由命题~\ref{prop:ch4-measure-continuity}(1)，对任意 $N$ 有 $\mu\bigl(\bigcap_{m=1}^\infty \bigcup_{k=m}^\infty A_k\bigr) \le \sum_{k=N}^\infty 2^{-k} = 2^{1-N} \to 0$，故子列 $f_{n_k} \to f$ $\mu$-a.e.。再由 Fatou 引理~\ref{lem:ch4-fatou} 与一致可积蕴含的 $L^1$ 有界性，立得 $\int_X |f|\,\dd\mu \le \liminf_{k\to\infty} \int_X |f_{n_k}|\,\dd\mu \le \sup_n \|f_n\|_1 < \infty$，即 $f \in L^1(\mu)$。
+
+  现任取 $\varepsilon > 0$。由 $\{f_n\}$ 等度可积及 $f \in L^1(\mu)$，取 $\delta > 0$ 使当 $\mu(E) < \delta$ 时同时有 $\sup_n \int_E |f_n|\,\dd\mu < \varepsilon/3$ 与 $\int_E |f|\,\dd\mu < \varepsilon/3$。令 $\eta \coloneqq \frac{\varepsilon}{3(\mu(X)+1)}$ 并记 $E_n \coloneqq \{|f_n - f| > \eta\}$。因 $f_n \xrightarrow{\mu} f$，存在 $N$ 使对一切 $n \ge N$ 均有 $\mu(E_n) < \delta$。于是对一切 $n \ge N$：
+  \begin{align*}
+    \int_X |f_n - f|\,\dd\mu
+    &= \int_{E_n} |f_n - f|\,\dd\mu + \int_{X \setminus E_n} |f_n - f|\,\dd\mu \\
+    &\le \int_{E_n} |f_n|\,\dd\mu + \int_{E_n} |f|\,\dd\mu + \eta\,\mu(X) \\
+    &< \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} = \varepsilon,
+  \end{align*}
+  即证 $f_n \to f$ 于 $L^1(X, \mu)$。
+\end{proof}
+
+\begin{remark}[一般测度空间上的 Vitali 定理]\label{rem:ch4-vitali-infinite}
+  当 $\mu(X) = \infty$ 时，除等度可积性外，还需排除质量逃向无穷远，即补充\textbf{一致胎紧条件}（uniform tightness）：对任意 $\varepsilon > 0$，存在有限测度集 $F \in \mathcal{F}$（$\mu(F) < \infty$）使 $\sup_n \int_{X \setminus F} |f_n|\,\dd\mu < \varepsilon$。在此两条与 $f_n \xrightarrow{\mu} f$ 同时成立时，仍有 $f_n \to f$ 于 $L^1(X, \mu)$（反之亦然）；控制收敛定理~\ref{thm:ch4-dct} 恰为其特例。该定理将在第~20 章一致可积闭鞅定理中直接作为核心工具使用。
+\end{remark}
+
 \subsection{Littlewood 三原则：Egorov 与 Lusin 定理}
 
 Littlewood 曾精辟总结测度论的几何直觉：在有限测度空间上，\emph{几乎每个可测集近乎有限个区间之并，几乎每个可测函数近乎连续函数，几乎每个逐点收敛序列近乎一致收敛}。后两条分别对应下面的 Egorov 定理与 Lusin 定理。
@@ -315,7 +357,7 @@ Littlewood 曾精辟总结测度论的几何直觉：在有限测度空间上，
   在 $K$ 上，连续函数列 $\varphi_n|_K$ 一致收敛于 $f|_K$，故 $f|_K$ 连续。
 \end{proof}
 
-注意 Lusin 定理断言的是\emph{限制} $f|_K$ 连续，而非 $f$ 在 $K$ 中各点作为 $\R^d$ 上函数连续：例如 Dirichlet 函数 $D = \mathbf{1}_\Q$ 处处不连续，但挖去零测集 $\Q$ 后 $D|_{\R\setminus\Q} \equiv 0$ 连续。结合 Tietze 延拓定理，甚至可构造全局连续函数 $g \in C(\R^d)$ 使 $m(\{f \neq g\}) < \varepsilon$。
+注意 Lusin 定理断言的是\emph{限制} $f|_K$ 连续，而非 $f$ 在 $K$ 中各点作为 $\R^d$ 上函数连续：例如 Dirichlet 函数 $D = \mathbf{1}_\Q$ 处处不连续，但挖去零测集 $\Q$ 后 $D|_{\R\setminus\Q} \equiv 0$ 连续。结合第~2 章 Tietze 延拓定理（定理~\ref{thm:ch2-tietze-extension}），甚至可构造全局连续函数 $g \in C(\R^d)$ 使 $m(\{f \neq g\}) < \varepsilon$。
 
 % ============================================================================
 \section{乘积测度、单调类思路与 Fubini--Tonelli 换序定理}\label{sec:ch4-fubini}
@@ -399,6 +441,40 @@ Littlewood 曾精辟总结测度论的几何直觉：在有限测度空间上，
     \item \textbf{丢失 $\sigma$-有限条件}：在 $[0,1] \times [0,1]$ 上令 $\mu = m$（Lebesgue 测度）、$\nu = \#$（不可数集上的计数测度，\textbf{非 $\sigma$-有限}），取对角线示性函数 $f(x,y) = \mathbf{1}_{\{x=y\}}$。则 $\int_0^1 (\int_0^1 f\,\dd\nu(y))\,\dd\mu(x) = \int_0^1 1\,\dd x = 1$，而 $\int_0^1 (\int_0^1 f\,\dd\mu(x))\,\dd\nu(y) = \int_0^1 0\,\dd\#(y) = 0$，即使 $f \ge 0$ 也不能交换积分次序。
   \end{enumerate}
 \end{pitfall}
+
+\subsection{无穷乘积概率空间与 Kolmogorov 扩张定理}
+
+定理~\ref{thm:ch4-product-measure} 处理了有限个空间的乘积测度。要严格构造随机序列 $(X_1, X_2, \dots)$ 或连续时间随机过程 $(X_t)_{t \in [0, \infty)}$（第~19--21 章），必须在任意指标集 $T$ 的无穷乘积空间 $\Omega \coloneqq \prod_{t \in T} S_t$ 上，从相容的有限维分布拼装出唯一的全局概率测度。
+
+对每个非空有限有序元组 $F = (t_1, \dots, t_k) \subseteq T$，记有限乘积 $S_F \coloneqq \prod_{j=1}^k S_{t_j}$ 及典范投影 $\pi_F : \Omega \to S_F$（以及 $F \subseteq G$ 时的坐标投影 $\pi_{G, F} : S_G \to S_F$）。无穷乘积 $\sigma$-代数 $\bigotimes_{t \in T} \mathcal{B}(S_t)$ 定义为由全部\textbf{可测柱集}（cylinder sets）$\pi_F^{-1}(B)$（$F \Subset T,\; B \in \mathcal{B}(S_F)$）生成的 $\sigma$-代数。
+
+\begin{theorem}[Kolmogorov 扩张（相容性）定理]\label{thm:ch4-kolmogorov-extension}
+  \idxtarget{idx:kolmogorov_extension}设 $T$ 为任意非空指标集，对每个 $t \in T$ 设 $(S_t, d_t)$ 为 \textbf{Polish 空间}（完备可分度量空间，如 $\R^d$），配 Borel $\sigma$-代数 $\mathcal{B}(S_t)$。假设对每个有限有序元组 $F = (t_1, \dots, t_k) \subseteq T$ 均给定概率测度 $\mu_F$ 于 $(S_F, \mathcal{B}(S_F))$ 上，满足以下两条\textbf{相容性条件}：
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{置换不变性}：对任意置换 $\sigma \in S_k$，坐标重排映射 $\tau_\sigma(x_1, \dots, x_k) \coloneqq (x_{\sigma(1)}, \dots, x_{\sigma(k)})$ 满足 $(\tau_\sigma)_* \mu_{(t_1,\dots,t_k)} = \mu_{(t_{\sigma(1)},\dots,t_{\sigma(k)})}$；
+    \item \textbf{边缘相容性}：对任意 $F = (t_1, \dots, t_k)$ 与新增指标 $t_{k+1} \notin F$，边缘投影满足
+    \[
+      \mu_{(t_1,\dots,t_k, t_{k+1})}(B \times S_{t_{k+1}}) = \mu_F(B), \qquad \forall B \in \mathcal{B}(S_F).
+    \]
+  \end{enumerate}
+  则存在\textbf{唯一的}概率测度 $\Prob$ 于 $\bigl(\prod_{t\in T} S_t,\, \bigotimes_{t\in T} \mathcal{B}(S_t)\bigr)$ 上，使得对一切有限元组 $F \subseteq T$ 均有 $(\pi_F)_* \Prob = \mu_F$。
+\end{theorem}
+
+\begin{proof}
+  令 $\mathcal{A}_0$ 为全部可测柱集 $\pi_F^{-1}(B)$ 构成的布尔代数。由两条相容性条件，集合函数 $\Prob_0(\pi_F^{-1}(B)) \coloneqq \mu_F(B)$ 不依赖表示元组 $F$ 的选取，在 $\mathcal{A}_0$ 上良定义且有限可加，并满足 $\Prob_0(\Omega) = 1$。若能证明 $\Prob_0$ 是 $\mathcal{A}_0$ 上的预测度（等价于对递降柱集列 $C_1 \supseteq C_2 \supseteq \cdots$，若 $\bigcap_{m=1}^\infty C_m = \emptyset$ 则 $\lim_{m\to\infty} \Prob_0(C_m) = 0$），则由 Hahn--Kolmogorov 扩张（定理~\ref{thm:ch4-caratheodory}）立得 $\sigma(\mathcal{A}_0) = \bigotimes_{t\in T}\mathcal{B}(S_t)$ 上的扩张 $\Prob$，且因 $\mathcal{A}_0$ 是 $\pi$-系，由 Dynkin $\pi$-$\lambda$ 引理~\ref{lem:ch4-pi-lambda} 立得唯一性。
+
+  采用逆否法证空交连续性：设递降柱集列 $C_1 \supseteq C_2 \supseteq \cdots$ 满足 $\Prob_0(C_m) \ge \varepsilon > 0$（$\forall m \ge 1$），须证 $\bigcap_{m=1}^\infty C_m \neq \emptyset$。按需扩充有限指标集（补乘全空间因子），不妨设 $C_m = \pi_{F_m}^{-1}(B_m)$，其中递增有限集 $F_1 \subseteq F_2 \subseteq \cdots$（记并集 $\bigcup_{m=1}^\infty F_m = \{t_1, t_2, \dots\}$）。因有限乘积 $S_{F_m}$ 仍是 Polish 空间，其上任意 Borel 概率测度具有\textbf{内紧正则性}（Ulam 胎紧引理：借可分性将空间覆以可数个半径 $1/j$ 闭球，由测度下连续性逐级取有限并之交，结合完备性即得任意逼近的紧子集）。从而对每个 $m \ge 1$ 可选紧子集 $K_m \subseteq B_m$ 使 $\mu_{F_m}(B_m \setminus K_m) < \varepsilon / 2^{m+1}$。
+
+  令截断紧柱集 $\widetilde{K}_m \coloneqq \bigcap_{j=1}^m \pi_{F_j}^{-1}(K_j) \subseteq C_m$。由有限次可加性，
+  \begin{align*}
+    \Prob_0(C_m \setminus \widetilde{K}_m)
+    &\le \sum_{j=1}^{m} \Prob_0\bigl(\pi_{F_j}^{-1}(B_j \setminus K_j)\bigr) \\
+    &< \sum_{j=1}^{m} \frac{\varepsilon}{2^{j+1}} < \frac{\varepsilon}{2},
+  \end{align*}
+  故 $\Prob_0(\widetilde{K}_m) > \varepsilon/2 > 0$，特别地 $\widetilde{K}_m \neq \emptyset$。对每个 $m \ge 1$ 任取一点 $x^{(m)} \in \widetilde{K}_m$。对每个指标 $t_r \in \bigcup_m F_m$，记首次含 $t_r$ 的阶数为 $m_r$，则一切 $m \ge m_r$ 均满足 $x^{(m)}_{t_r} \in \pi_{F_{m_r}, \{t_r\}}(K_{m_r})$（该投影作为紧集连续像仍为紧致度量空间）。应用 Cantor 对角线抽取法，得子列 $(x^{(m_\ell)})_{\ell \ge 1}$ 使得对每一个 $r \ge 1$ 均有坐标收敛 $x^{(m_\ell)}_{t_r} \to x^*_{t_r} \in S_{t_r}$；对 $t \notin \bigcup_m F_m$ 任定一值 $x^*_t \in S_t$，拼得全局点 $x^* \in \Omega$。对每个固定 $j \ge 1$，当 $m_\ell \ge j$ 时有 $\pi_{F_j}(x^{(m_\ell)}) \in K_j$；因 $K_j$ 紧（从而闭），令 $\ell \to \infty$ 得 $\pi_{F_j}(x^*) \in K_j \subseteq B_j$，故 $x^* \in \bigcap_{j=1}^\infty C_j \neq \emptyset$。证毕。
+\end{proof}
+
+Kolmogorov 扩张定理以 Polish 空间的拓扑完备性为支撑，奠定了现代随机过程理论的测度基础：一方面，它直接保证独立同分布随机变量列、离散/连续时间 Markov 链及一般高斯过程（第~19--20 章）的存在性；另一方面，当 $T = [0, 1]$ 不可数时，乘积 $\sigma$-代数 $\bigotimes_{t \in [0, 1]} \mathcal{B}(\R)$ 中的任意事件仅依赖至多可数个时刻，因此“轨道连续”集 $C([0, 1])$ 甚至不是 $\bigotimes_{t\in[0,1]}\mathcal{B}(\R)$-可测集——这正是第~21 章构造布朗运动时，必须在 Kolmogorov 扩张之外进一步借助 Kolmogorov 连续性修正定理或 Prokhorov 紧性（第~5 章定理~\ref{thm:ch5-prokhorov}）的原因。
 
 % ============================================================================
 \section{数值镜像：胖 Cantor 集可积性对照与 Fubini 奇异核检验}\label{sec:ch4-code}

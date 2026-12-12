@@ -121,7 +121,7 @@ $$
 > [!WARNING] 同一个李代数，不同的群
 > (1) 李代数同构不蕴含李群同构：${\mathbb{R}}$ 与 $S^1$、$\mathrm{SU}(2)$ 与 $\mathrm{SO}(3)$ 都有同构的李代数。差别是离散中心子群 $\Gamma\cong\pi_1$，表示能否从李代数积分到群，其障碍就是 $\Gamma$ 在表示上的作用：${\mathbb{R}}$ 的表示 $t\mapsto e^{2\pi ict}$ 下降到 $S^1={\mathbb{R}}/{\mathbb{Z}}$ 当且仅当 $c\in{\mathbb{Z}}$；$V(1)$ 不是 $\mathrm{SO}(3)$ 的表示。
 >
->   (2) 连通李群的指数映射不必满射。在 $\mathrm{SL}_2({\mathbb{R}})$ 中取 $A=\left(\begin{smallmatrix}-1&1\\0&-1\end{smallmatrix}\right)$。若 $A=e^X$，$X\in{\mathfrak{sl}}_2({\mathbb{R}})$，则 $X$ 的特征值为 $\pm a$（$a>0$ 实数）、$\pm ib$（$b>0$）或 $0,0$。第一种情形 $\operatorname{tr} e^X=2\cosh a>2$；第三种情形 $X^2=0$，$\operatorname{tr} e^X=\operatorname{tr}(I+X)=2$；第二种情形 $X$ 可对角化，$\operatorname{tr} e^X=2\cos b=-2$ 迫使 $e^X$ 的两个特征值都是 $-1$ 且 $e^X$ 可对角化，即 $e^X=-I\neq A$。所以 $A\notin\exp({\mathfrak{sl}}_2({\mathbb{R}}))$。对比之下，$\exp\colon\mathfrak{su}(2)\to\mathrm{SU}(2)$ 满射（酉矩阵可酉对角化），紧连通李群的指数映射都满射（定理 15.26）。
+>   (2) 连通李群的指数映射不必满射。在 $\mathrm{SL}_2({\mathbb{R}})$ 中取 $A=\left(\begin{smallmatrix}-1&1\\0&-1\end{smallmatrix}\right)$。若 $A=e^X$，$X\in{\mathfrak{sl}}_2({\mathbb{R}})$，则 $X$ 的特征值为 $\pm a$（$a>0$ 实数）、$\pm ib$（$b>0$）或 $0,0$。第一种情形 $\operatorname{tr} e^X=2\cosh a>2$；第三种情形 $X^2=0$，$\operatorname{tr} e^X=\operatorname{tr}(I+X)=2$；第二种情形 $X$ 可对角化，$\operatorname{tr} e^X=2\cos b=-2$ 迫使 $e^X$ 的两个特征值都是 $-1$ 且 $e^X$ 可对角化，即 $e^X=-I\neq A$。所以 $A\notin\exp({\mathfrak{sl}}_2({\mathbb{R}}))$。对比之下，$\exp\colon\mathfrak{su}(2)\to\mathrm{SU}(2)$ 满射（酉矩阵可酉对角化），紧连通李群的指数映射都满射（定理 15.29）。
 >
 >   (3) 李子群不必闭：$t\mapsto(e^{it},e^{i\sqrt2t})$ 是 $T^2$ 中对应李子代数 ${\mathbb{R}}(1,\sqrt2)$ 的连通李子群，在 $T^2$ 中稠密。也不是每个李群都同构于矩阵群：$\mathrm{SL}_2({\mathbb{R}})$ 的万有覆叠没有忠实的有限维表示（证明从略），Lie 第三定理中的群一般只是线性群的覆叠。
 
@@ -200,7 +200,7 @@ $$
 > 3. 特征标 $\chi_V(q)=\sum_m\dim V_m\,q^m\in{\mathbb{Z}}[q,q^{-1}]$ 决定 $V$，且 $\chi_{V(n)}=q^n+q^{n-2}+\cdots+q^{-n}=[n+1]_q$。
 > 4. （Clebsch–Gordan）$V(m)\otimes V(n)\cong\bigoplus_{i=0}^{\min(m,n)}V(m+n-2i)$。
 
-**证明.** (1) 有限维不可约表示的分类、唯一性与基 $v_0,\dots,v_n$ 的作用公式直接调用第 14 章引理 14.25。存在性由 ${\mathbb{C}}[x,y]_n$ 实现：$e=x\partial_y$、$f=y\partial_x$、$h=x\partial_x-y\partial_y$ 给出 ${\mathfrak{sl}}_2$-作用（第 14.1 节），$v_j=\binom nj x^{n-j}y^j$ 满足上述公式。按这些公式作用的 $n+1$ 维模不可约：非零子模是 $h$-稳定的，含某个 $v_j$（诸 $n-2j$ 互异），反复作用 $e$（系数 $n-j+1\neq0$）得 $v_0$，再作用 $f$ 得全部 $v_j$。
+**证明.** (1) 有限维不可约表示的分类、唯一性与基 $v_0,\dots,v_n$ 的作用公式直接调用第 14 章引理 14.27。存在性由 ${\mathbb{C}}[x,y]_n$ 实现：$e=x\partial_y$、$f=y\partial_x$、$h=x\partial_x-y\partial_y$ 给出 ${\mathfrak{sl}}_2$-作用（第 14.1 节），$v_j=\binom nj x^{n-j}y^j$ 满足上述公式。按这些公式作用的 $n+1$ 维模不可约：非零子模是 $h$-稳定的，含某个 $v_j$（诸 $n-2j$ 互异），反复作用 $e$（系数 $n-j+1\neq0$）得 $v_0$，再作用 $f$ 得全部 $v_j$。
 
   (2) $C=ef+fe+\frac12h^2$ 在 $U({\mathfrak{sl}}_2)$ 中居中心（如 $[e,ef]=eh$、$[e,fe]=he$、$[e,\frac12h^2]=-eh-he$），在 $V(n)$ 上作用为 $\frac12n(n+2)$（在 $v_0$ 上计算），不同的 $n$ 给出不同的值。$V$ 是 $C$ 的广义特征空间之直和，各项为子模；任取其一 $W\neq0$，其合成因子都是 $V(n)$，$n$ 固定。设合成因子个数为 $r$，则 $h$ 在 $W$ 上的广义特征值为 $n,n-2,\dots,-n$，各广义特征空间维数为 $r$，$\dim W=r(n+1)$。令 $U=W^{(n)}$，则 $eU=0$，$f^{n+1}U=0$，引理 15.14 给出 $h(h-1)\cdots(h-n)$ 在 $U$ 上为零；此多项式无重根，$h|_U$ 可对角化，而唯一的广义特征值是 $n$，故 $h|_U=n$。对 $0\le j\le n$，$e^jf^ju=j!\,n(n-1)\cdots(n-j+1)u$，故 $f^j$ 在 $U$ 上单射。取 $U$ 的基 $u_1,\dots,u_r$，$W_i=\mathrm{span}\{f^ju_i\mid0\le j\le n\}$ 是子模且同构于 $V(n)$；在权 $n-2j$ 处 $f^ju_1,\dots,f^ju_r$ 线性无关，故和 $\sum W_i$ 是直和，维数 $r(n+1)=\dim W$，$W=\bigoplus_iW_i$。$m_n$ 的公式由各 $V(m)$ 的权逐一计数得到。
 
@@ -228,23 +228,49 @@ $$
 
   ${\mathfrak{g}}={\mathfrak{sl}}_2$，${\mathfrak{h}}^*\cong{\mathbb{C}}$（$\lambda\leftrightarrow\lambda(h)$）。$M(\lambda)$ 有基 $v_j=f^jv_\lambda$（$j\ge0$），$hv_j=(\lambda-2j)v_j$，$fv_j=v_{j+1}$，由引理 15.14，$ev_j=j(\lambda-j+1)v_{j-1}$。若 $\lambda\notin{\mathbb{Z}}_{\ge0}$，则 $j\ge1$ 时 $ev_j\neq0$；非零子模是权模，含某个 $v_j$，反复作用 $e$ 得到 $v_0$，所以 $M(\lambda)=L(\lambda)$ 不可约。若 $\lambda=n\in{\mathbb{Z}}_{\ge0}$，则 $ev_{n+1}=0$，$v_{n+1}$ 是权 $-n-2$ 的最高权向量，由命题 15.17(1) 得 $M(-n-2)\to M(n)$，其像为 $\mathrm{span}\{v_j\mid j>n\}$。相应的商有基 $v_0,\dots,v_n$，同构于不可约的 $V(n)$，故这个像是极大真子模，即 $N(n)\cong M(-n-2)$，$L(n)\cong V(n)$。子模 $M(-n-2)$ 在 $M(n)$ 中没有补：补必含权 $n$ 的非零向量，即 $v_0$ 的倍数，而 $v_0$ 生成整个 $M(n)$。这说明 Weyl 完全可约定理（第 14.2 节）中有限维的条件不能去掉。
 
+### 15.2.5 BGG 范畴 $\mathcal{O}$ 与 BGG 互反律
+
+为了系统研究 Verma 模、有限维模及其之间的非分裂扩张，Bernstein–Gelfand–Gelfand 引入了如下满子范畴。
+
+> [!NOTE] 定义 15.19（BGG 范畴 $\mathcal{O}$）
+> 设 ${\mathfrak{g}} = {\mathfrak{n}}^- \oplus {\mathfrak{h}} \oplus {\mathfrak{n}}^+$ 为复半单李代数的三角分解。**BGG 范畴 $\mathcal{O}$**（BGG category $\mathcal{O}$）由满足以下三条的 $U({\mathfrak{g}})$-模 $M$ 组成：
+>
+> 1. $M$ 是有限生成 $U({\mathfrak{g}})$-模；
+> 2. $M$ 作为 ${\mathfrak{h}}$-模半单，即 $M = \bigoplus_{\mu \in {\mathfrak{h}}^*} M_\mu$；
+> 3. $M$ 局部 $U({\mathfrak{n}}^+)$-有限，即对每个 $v \in M$ 有 $\dim_{\mathbb{C}} U({\mathfrak{n}}^+)v < \infty$。
+
+所有有限维模、Verma 模 $M(\lambda)$ 与不可约最高权模 $L(\lambda)$ 均属于 $\mathcal{O}$。$\mathcal{O}$ 对子模、商模、有限直和以及与有限维模作张量积封闭，并且每个 $M \in \mathcal{O}$ 的权空间皆有限维、长度有限（既是 Noether 又是 Artin 阿贝尔范畴）。由 **Harish-Chandra 同态** $Z(U({\mathfrak{g}})) \xrightarrow{\sim} \operatorname{Sym}({\mathfrak{h}})^W$（关于移位 Weyl 作用 $w \cdot \lambda \coloneqq w(\lambda + \rho) - \rho$，使得 $Z(U({\mathfrak{g}}))$ 在 $M(\lambda)$ 与 $M(\mu)$ 上有相同中心特征标 $\chi_\lambda = \chi_\mu$ 当且仅当 $\mu \in W \cdot \lambda$），范畴 $\mathcal{O}$ 按广义中心特征标直和分解为**块**（blocks）$\mathcal{O} = \bigoplus_\chi \mathcal{O}_\chi$，每个块仅有有限个单对象 $\{L(w \cdot \lambda)\}$。此外，每个 $L(\lambda)$ 在 $\mathcal{O}$ 中存在唯一的不可分解投射覆盖 $P(\lambda) \twoheadrightarrow L(\lambda)$，故 $\mathcal{O}$ 具有足够多投射对象。
+
+> [!IMPORTANT] 定理 15.20（BGG 互反律）
+> 对每个 $\lambda \in {\mathfrak{h}}^*$，不可分解投射模 $P(\lambda) \in \mathcal{O}$ 拥有有限长的 **Verma 旗**（标准滤链）$0 = F_0 \subset F_1 \subset \cdots \subset F_k = P(\lambda)$，使各逐次商 $F_i/F_{i-1} \cong M(\mu_i)$。记 $M(\mu)$ 在 $P(\lambda)$ 的 Verma 旗中出现的重数为 $(P(\lambda) : M(\mu))$，记 $L(\lambda)$ 在 $M(\mu)$ 的合成列中出现的重数为 $[M(\mu) : L(\lambda)]$。则二者与旗或合成列的选取无关，且满足 **BGG 互反律**（BGG reciprocity）：
+>
+> $$
+> (P(\lambda) : M(\mu)) = [M(\mu) : L(\lambda)].
+> $$
+
+证明从略（关键是利用 $\mathcal{O}$ 上的反变正合对偶函子 $M \mapsto M^\vee$ 保持单对象 $L(\lambda)^\vee \cong L(\lambda)$，结合 $\operatorname{Ext}^1_{\mathcal{O}}(M(\mu), M(\nu)^\vee) = 0$，由同调维数计算 $\dim \operatorname{Hom}_{\mathcal{O}}(P(\lambda), M(\mu)^\vee)$ 得到左右两边的相等）。
+
+#### 例 15.21（${\mathfrak{sl}}_2$ 主块 $\mathcal{O}_0$）
+
+  对 ${\mathfrak{g}} = {\mathfrak{sl}}_2$，主块 $\mathcal{O}_0$（与平凡表示 $L(0)$ 同中心特征标）含两个单对象 $L(0)$ 与 $L(-2) = M(-2)$，以及非分裂短正合列 $0 \to M(-2) \to M(0) \to L(0) \to 0$。由于 $0$ 在 $W \cdot 0 = \{0, -2\}$ 中极大，$M(0)$ 在 $\mathcal{O}_0$ 中投射，即 $P(0) = M(0)$，对应 $(P(0):M(0)) = 1 = [M(0):L(0)]$ 与 $(P(0):M(-2)) = 0 = [M(-2):L(0)]$；而 $L(-2)$ 的投射覆盖 $P(-2)$ 位于非分裂正合列 $0 \to M(0) \to P(-2) \to M(-2) \to 0$ 中，其 Verma 旗重数 $(P(-2):M(-2)) = (P(-2):M(0)) = 1$ 恰与合成重数 $[M(-2):L(-2)] = [M(0):L(-2)] = 1$ 一致。对一般半单李代数，合成重数 $[M(w \cdot 0) : L(y \cdot 0)]$ 由第 16.3 节 Kazhdan–Lusztig 多项式在 $q = 1$ 处的值给出（Kazhdan–Lusztig 猜想，由 Beilinson–Bernstein 局部化与 $D$-模理论证明）。
+
 ## 15.3 最高权理论与紧李群
 
 本节 ${\mathfrak{g}}$ 仍为复半单李代数，$(\cdot,\cdot)$ 为 Killing 型诱导的 ${\mathfrak{h}}^*$ 上的型，它在根的实张成 $E$ 上正定（第 14.3 节）；$W$ 为 Weyl 群，$\ell$ 为长度函数。
 
 ### 15.3.1 权格与最高权分类定理
 
-> [!NOTE] 定义 15.19（权格与支配整权）
+> [!NOTE] 定义 15.22（权格与支配整权）
 > **整权格**（weight lattice）$P=\{\lambda\in{\mathfrak{h}}^*\mid\langle\lambda,\alpha^\vee\rangle\in{\mathbb{Z}},\ \forall\alpha\in\Phi\}$，**根格**（root lattice）$Q={\mathbb{Z}}\Phi\subseteq P$。**基本权**（fundamental weight）$\omega_1,\dots,\omega_r$ 由 $\langle\omega_i,\alpha_j^\vee\rangle=\delta_{ij}$ 定义，$P=\bigoplus_i{\mathbb{Z}}\omega_i$。**支配整权**（dominant integral weight）的集合为 $P^+=\bigoplus_i{\mathbb{Z}}_{\ge0}\omega_i=\{\lambda\in P\mid\langle\lambda,\alpha_i^\vee\rangle\ge0,\ \forall i\}$。$\lambda=\sum_ic_i\omega_i$ 的坐标 $(c_1,\dots,c_r)$ 称为 Dynkin 标号。
 
 由于诸 $\alpha^\vee$ 是 $\alpha_i^\vee$ 的整系数组合（余根构成以 $\alpha_i^\vee$ 为单根的根系），$P$ 只需对单根检验。$\alpha_i=\sum_ja_{ij}\omega_j$（$a_{ij}$ 为 Cartan 矩阵），故 $[P:Q]=|\det(a_{ij})|$。$s_i$ 置换 $\Phi^+\setminus\{\alpha_i\}$ 而 $s_i\alpha_i=-\alpha_i$，故 $\rho=\frac12\sum_{\alpha\in\Phi^+}\alpha$ 满足 $s_i\rho=\rho-\alpha_i$，即 $\langle\rho,\alpha_i^\vee\rangle=1$，$\rho=\sum_i\omega_i$。对 ${\mathfrak{sl}}_{n+1}$，${\mathfrak{h}}$ 为迹零对角矩阵，$\alpha_i=\varepsilon_i-\varepsilon_{i+1}$，$\omega_i=\varepsilon_1+\cdots+\varepsilon_i$（模 $\varepsilon_1+\cdots+\varepsilon_{n+1}=0$），$P/Q\cong{\mathbb{Z}}/(n+1)$。
 
-> [!IMPORTANT] 命题 15.20（有限维模的权）
+> [!IMPORTANT] 命题 15.23（有限维模的权）
 > 有限维 ${\mathfrak{g}}$-模 $V$ 是权模，其权都属于 $P$，且对 $w\in W$ 有 $\dim V_\mu=\dim V_{w\mu}$。
 
 **证明.** 对每个 $i$，$V$ 是有限维 $\mathfrak{s}_i$-模，由定理 15.15(2)，$h_i$ 可对角化且特征值为整数。$h_1,\dots,h_r$ 是 ${\mathfrak{h}}$ 的基且两两交换，可同时对角化，且 $\mu(h_i)=\langle\mu,\alpha_i^\vee\rangle\in{\mathbb{Z}}$。只需对 $s_i$ 证明 $W$-不变性。不妨 $m=\langle\mu,\alpha_i^\vee\rangle\ge0$。$N=\bigoplus_{k\in{\mathbb{Z}}}V_{\mu+k\alpha_i}$ 是 $\mathfrak{s}_i$-子模，$h_i$ 在 $V_{\mu+k\alpha_i}$ 上作用为 $m+2k$，故 $V_\mu$ 与 $V_{s_i\mu}=V_{\mu-m\alpha_i}$ 分别是 $N$ 中 $h_i$ 的 $m$ 与 $-m$ 特征空间。在每个 $V(n)$ 中 $f^m\colon V(n)_m\to V(n)_{-m}$ 是双射，故 $\dim V_\mu=\dim V_{s_i\mu}$。 $\blacksquare$
 
-> [!IMPORTANT] 定理 15.21（最高权定理）
+> [!IMPORTANT] 定理 15.24（最高权定理）
 > 1. 有限维不可约 ${\mathfrak{g}}$-模 $V$ 有在相差纯量意义下唯一的最高权向量，其权 $\lambda\in P^+$，$V$ 的权都 $\le\lambda$，$\dim V_\lambda=1$，且 $V\cong L(\lambda)$。
 > 2. 对 $\lambda\in P^+$，$L(\lambda)$ 是有限维的。
 >
@@ -252,9 +278,9 @@ $$
 
 **证明.** (1) 取 $t_0\in{\mathfrak{h}}$ 使 $\alpha_i(t_0)=1$（$i=1,\dots,r$），则 $P$ 中元素在 $t_0$ 处取有理值。在 $V$ 的有限个权中取 $\lambda$ 使 $\lambda(t_0)$ 最大，则 $\lambda+\alpha_i$ 不是权，$e_iV_\lambda=0$，$V_\lambda$ 中非零向量都是最高权向量。$V$ 不可约，由任一非零向量生成，故是 $M(\lambda)$ 的不可约商，$V\cong L(\lambda)$，权 $\le\lambda$ 与 $\dim V_\lambda=1$ 由命题 15.17 得到。最高权向量 $v$ 生成的 $\mathfrak{s}_i$-模有限维，$v$ 在其中的 $h_i$-特征值 $\langle\lambda,\alpha_i^\vee\rangle$ 是其中某个不可约成分的最高权，由定理 15.15，它是非负整数，故 $\lambda\in P^+$。若 $v'$ 是权 $\lambda'$ 的最高权向量，$V=U({\mathfrak{n}}^-)v'$ 的权都 $\le\lambda'$，于是 $\lambda\le\lambda'\le\lambda$。
 
-  (2) 记 $v=v_\lambda\in L(\lambda)$，$m_i=\langle\lambda,\alpha_i^\vee\rangle\in{\mathbb{Z}}_{\ge0}$。**第一步**：$w=f_i^{m_i+1}v=0$。对 $j\neq i$，$\alpha_j-\alpha_i$ 既非根也非零，$[e_j,f_i]=0$，$e_jw=f_i^{m_i+1}e_jv=0$；由引理 15.14，$e_iw=(m_i+1)f_i^{m_i}(h_i-m_i)v=0$。若 $w\neq0$，它是权 $\lambda-(m_i+1)\alpha_i$ 的最高权向量，生成的子模的权都 $\le\lambda-(m_i+1)\alpha_i$，是真子模，与不可约矛盾。**第二步**：固定 $i$，令 $L'$ 为 $L(\lambda)$ 中落在某个有限维 $\mathfrak{s}_i$-子模中的向量之集。它是子空间；若 $F$ 是有限维 $\mathfrak{s}_i$-稳定子空间，则由 $y(xu)=[y,x]u+x(yu)$，${\mathfrak{g}} F$ 也是，故 $L'$ 是 ${\mathfrak{g}}$-子模。由第一步与引理 15.14，$\mathrm{span}\{f_i^kv\mid k\le m_i\}$ 是 $\mathfrak{s}_i$-稳定的，故 $v\in L'$，$L'=L(\lambda)$。**第三步**：命题 15.20 的证明只用到 $V$ 是权模、且每个向量落在有限维 $\mathfrak{s}_i$-子模中（此时 $N$ 是有限维不可约 $\mathfrak{s}_i$-模之和），故 $L(\lambda)$ 的权重数 $W$-不变。**第四步**：$W\mu$ 中使 $t_0$ 值最大的元素是支配的（否则作 $s_i$ 使值增大），故每个权与某个支配权共轭。若 $\mu\in P^+$ 且 $\mu=\lambda-\beta$，$\beta\in Q^+$，则 $(\lambda,\lambda)-(\mu,\mu)=(\lambda+\mu,\beta)\ge0$，这样的 $\mu$ 落在格 $P$ 的有界区域中，只有有限个。所以 $L(\lambda)$ 只有有限个权，每个权空间的维数不超过 $p(\lambda-\mu)$，$\dim L(\lambda)<\infty$。 $\blacksquare$
+  (2) 记 $v=v_\lambda\in L(\lambda)$，$m_i=\langle\lambda,\alpha_i^\vee\rangle\in{\mathbb{Z}}_{\ge0}$。**第一步**：$w=f_i^{m_i+1}v=0$。对 $j\neq i$，$\alpha_j-\alpha_i$ 既非根也非零，$[e_j,f_i]=0$，$e_jw=f_i^{m_i+1}e_jv=0$；由引理 15.14，$e_iw=(m_i+1)f_i^{m_i}(h_i-m_i)v=0$。若 $w\neq0$，它是权 $\lambda-(m_i+1)\alpha_i$ 的最高权向量，生成的子模的权都 $\le\lambda-(m_i+1)\alpha_i$，是真子模，与不可约矛盾。**第二步**：固定 $i$，令 $L'$ 为 $L(\lambda)$ 中落在某个有限维 $\mathfrak{s}_i$-子模中的向量之集。它是子空间；若 $F$ 是有限维 $\mathfrak{s}_i$-稳定子空间，则由 $y(xu)=[y,x]u+x(yu)$，${\mathfrak{g}} F$ 也是，故 $L'$ 是 ${\mathfrak{g}}$-子模。由第一步与引理 15.14，$\mathrm{span}\{f_i^kv\mid k\le m_i\}$ 是 $\mathfrak{s}_i$-稳定的，故 $v\in L'$，$L'=L(\lambda)$。**第三步**：命题 15.23 的证明只用到 $V$ 是权模、且每个向量落在有限维 $\mathfrak{s}_i$-子模中（此时 $N$ 是有限维不可约 $\mathfrak{s}_i$-模之和），故 $L(\lambda)$ 的权重数 $W$-不变。**第四步**：$W\mu$ 中使 $t_0$ 值最大的元素是支配的（否则作 $s_i$ 使值增大），故每个权与某个支配权共轭。若 $\mu\in P^+$ 且 $\mu=\lambda-\beta$，$\beta\in Q^+$，则 $(\lambda,\lambda)-(\mu,\mu)=(\lambda+\mu,\beta)\ge0$，这样的 $\mu$ 落在格 $P$ 的有界区域中，只有有限个。所以 $L(\lambda)$ 只有有限个权，每个权空间的维数不超过 $p(\lambda-\mu)$，$\dim L(\lambda)<\infty$。 $\blacksquare$
 
-#### 例 15.22（${\mathfrak{sl}}_{n+1}$ 的基本表示与对称幂）
+#### 例 15.25（${\mathfrak{sl}}_{n+1}$ 的基本表示与对称幂）
 
   $V={\mathbb{C}}^{n+1}$。$\bigwedge^rV$ 的权 $\varepsilon_{i_1}+\cdots+\varepsilon_{i_r}$ 重数均为 $1$，构成一个 $W=S_{n+1}$-轨道，最高者为 $\omega_r$。$\bigwedge^rV$ 含 $L(\omega_r)$ 为直和项，由 $W$-不变性 $L(\omega_r)$ 已含全部权，故 $\bigwedge^rV=L(\omega_r)$。在几何宇宙中，$\operatorname{Sym}^kV={\mathbb{C}}[x_1,\dots,x_{n+1}]_k$，$E_{i,i+1}$ 作用为 $x_i\partial_{x_{i+1}}$，权向量是单项式，被所有 $x_i\partial_{x_{i+1}}$ 零化的单项式只有 $x_1^k$；每个不可约直和项含最高权向量，故 $\operatorname{Sym}^kV=L(k\omega_1)$ 不可约。伴随表示是 $L(\theta)$，$\theta=\alpha_1+\cdots+\alpha_n=\omega_1+\omega_n$ 为最高根。对 ${\mathfrak{sl}}_3$：${\mathbb{C}}^3=L(1,0)$，$\bigwedge^2{\mathbb{C}}^3\cong({\mathbb{C}}^3)^*=L(0,1)$，${\mathfrak{sl}}_3=L(1,1)$，$\operatorname{Sym}^2{\mathbb{C}}^3=L(2,0)$。按第 3.3 节，${\mathfrak{gl}}_N$ 在 $({\mathbb{C}}^N)^{\otimes d}$ 中的成分 $S_\lambda{\mathbb{C}}^N$ 恰是最高权为 $\lambda=(\lambda_1\ge\cdots\ge\lambda_N\ge0)$（即 $\sum_i\lambda_i\varepsilon_i$）的不可约表示。
 
@@ -268,7 +294,7 @@ $$
 
 （在允许 $\lambda-Q^+$ 方向无穷求和的完备化中）。
 
-> [!IMPORTANT] 定理 15.23（Weyl 特征标公式）
+> [!IMPORTANT] 定理 15.26（Weyl 特征标公式）
 > 对 $\lambda\in P^+$，
 >
 > $$
@@ -277,9 +303,9 @@ $$
 >
 >   且分母满足 **Weyl 分母公式** $\sum_{w\in W}(-1)^{\ell(w)}e^{w\rho}=e^\rho\prod_{\alpha\in\Phi^+}(1-e^{-\alpha})$。
 
-**证明要点.** 记 $D=e^\rho\prod_{\alpha>0}(1-e^{-\alpha})$。(i) $s_i$ 置换 $\Phi^+\setminus\{\alpha_i\}$ 且 $s_i\rho=\rho-\alpha_i$，故 $s_iD=-D$，$D$ 是 $W$-反不变的，从而 $A=D\cdot\operatorname{ch}L(\lambda)=\sum_\nu c_\nu e^\nu$ 也是：$c_{w\nu}=(-1)^{\ell(w)}c_\nu$；若 $\nu$ 被某个反射固定则 $c_\nu=0$。每个 $W$-轨道恰含一个支配元，故 $A$ 是交错和 $\sum_w(-1)^{\ell(w)}e^{w\nu}$（$\nu$ 严格支配）的组合，且 $c_{\lambda+\rho}=1$。(ii) Casimir 元在最高权为 $\mu$ 的最高权模上作用为 $|\mu+\rho|^2-|\rho|^2$（命题 15.29）。对 $L(\lambda)$ 反复取权最高的向量、用 Verma 模覆盖并取核与余核，可把 $\operatorname{ch}L(\lambda)$ 写成有限和 $\sum_\mu b_\mu\operatorname{ch}M(\mu)$，其中 $b_\lambda=1$，$b_\mu\neq0$ 仅当 $\mu\le\lambda$ 且 $|\mu+\rho|=|\lambda+\rho|$。由 $D\operatorname{ch}M(\mu)=e^{\mu+\rho}$ 得 $A=\sum_\mu b_\mu e^{\mu+\rho}$。(iii) 若 $\nu=\lambda+\rho-\beta$ 严格支配且 $0\neq\beta\in Q^+$，则 $|\lambda+\rho|^2-|\nu|^2=(\lambda+\rho+\nu,\beta)>0$，故 $c_\nu=0$。于是 $A=\sum_w(-1)^{\ell(w)}e^{w(\lambda+\rho)}$。取 $\lambda=0$ 得分母公式。 $\blacksquare$
+**证明要点.** 记 $D=e^\rho\prod_{\alpha>0}(1-e^{-\alpha})$。(i) $s_i$ 置换 $\Phi^+\setminus\{\alpha_i\}$ 且 $s_i\rho=\rho-\alpha_i$，故 $s_iD=-D$，$D$ 是 $W$-反不变的，从而 $A=D\cdot\operatorname{ch}L(\lambda)=\sum_\nu c_\nu e^\nu$ 也是：$c_{w\nu}=(-1)^{\ell(w)}c_\nu$；若 $\nu$ 被某个反射固定则 $c_\nu=0$。每个 $W$-轨道恰含一个支配元，故 $A$ 是交错和 $\sum_w(-1)^{\ell(w)}e^{w\nu}$（$\nu$ 严格支配）的组合，且 $c_{\lambda+\rho}=1$。(ii) Casimir 元在最高权为 $\mu$ 的最高权模上作用为 $|\mu+\rho|^2-|\rho|^2$（命题 15.34）。对 $L(\lambda)$ 反复取权最高的向量、用 Verma 模覆盖并取核与余核，可把 $\operatorname{ch}L(\lambda)$ 写成有限和 $\sum_\mu b_\mu\operatorname{ch}M(\mu)$，其中 $b_\lambda=1$，$b_\mu\neq0$ 仅当 $\mu\le\lambda$ 且 $|\mu+\rho|=|\lambda+\rho|$。由 $D\operatorname{ch}M(\mu)=e^{\mu+\rho}$ 得 $A=\sum_\mu b_\mu e^{\mu+\rho}$。(iii) 若 $\nu=\lambda+\rho-\beta$ 严格支配且 $0\neq\beta\in Q^+$，则 $|\lambda+\rho|^2-|\nu|^2=(\lambda+\rho+\nu,\beta)>0$，故 $c_\nu=0$。于是 $A=\sum_w(-1)^{\ell(w)}e^{w(\lambda+\rho)}$。取 $\lambda=0$ 得分母公式。 $\blacksquare$
 
-> [!IMPORTANT] 推论 15.24（Weyl 维数公式）
+> [!IMPORTANT] 推论 15.27（Weyl 维数公式）
 > 对 $\lambda\in P^+$，$\dim L(\lambda)=\prod_{\alpha\in\Phi^+}\dfrac{\langle\lambda+\rho,\alpha^\vee\rangle}{\langle\rho,\alpha^\vee\rangle}$。
 
 **证明.** 令 $\rho^\vee=\frac12\sum_{\alpha>0}\alpha^\vee$，对实参数 $s$ 用同态 $e^\nu\mapsto e^{s(\nu,\rho^\vee)}$ 求值。分子变为 $\sum_w(-1)^{\ell(w)}e^{s(\lambda+\rho,\,w^{-1}\rho^\vee)}$，对余根系 $\Phi^\vee$（Weyl 群相同）用分母公式，并以 $e^\gamma\mapsto e^{s(\lambda+\rho,\gamma)}$ 求值，得 $\prod_{\alpha>0}2\sinh\frac s2\langle\lambda+\rho,\alpha^\vee\rangle$；分母是 $\lambda=0$ 的情形。二者之比在 $s\to0$ 时趋于所述乘积，而左边趋于 $\dim L(\lambda)$。 $\blacksquare$
@@ -292,7 +318,7 @@ $$
 
 依次得 $\dim L(1,0)=3$、$L(1,1)=8$、$L(2,0)=6$、$L(2,1)=15$、$L(3,0)=10$、$L(2,2)=27$。展开 $\prod_{\alpha>0}(1-e^{-\alpha})^{-1}=\sum_\beta p(\beta)e^{-\beta}$，特征标公式等价于 **Kostant 重数公式** $\dim L(\lambda)_\mu=\sum_{w\in W}(-1)^{\ell(w)}p\bigl(w(\lambda+\rho)-(\mu+\rho)\bigr)$（约定 $\beta\notin Q^+$ 时 $p(\beta)=0$）。
 
-#### 例 15.25（${\mathfrak{sl}}_3$ 中的 Kostant 计数）
+#### 例 15.28（${\mathfrak{sl}}_3$ 中的 Kostant 计数）
 
   对 ${\mathfrak{sl}}_3$，$\rho=\alpha_1+\alpha_2$。把 $m\alpha_1+n\alpha_2$（$m,n\ge0$）写成 $\alpha_1,\alpha_2,\alpha_1+\alpha_2$ 的非负整系数组合时，$\alpha_1+\alpha_2$ 的个数 $k$ 可取 $0,\dots,\min(m,n)$，其余系数由 $k$ 决定，故 $p(m\alpha_1+n\alpha_2)=\min(m,n)+1$。$\rho$ 的 $W$-轨道为 $\rho$、$s_1\rho=\alpha_2$、$s_2\rho=\alpha_1$、$s_1s_2\rho=-\alpha_1$、$s_2s_1\rho=-\alpha_2$、$w_0\rho=-\rho$。取伴随表示 $\lambda=\theta=\rho$ 与 $\mu=0$：$w(\lambda+\rho)-\rho=2w\rho-\rho$ 依次为 $\alpha_1+\alpha_2$、$\alpha_2-\alpha_1$、$\alpha_1-\alpha_2$、$-3\alpha_1-\alpha_2$、$-\alpha_1-3\alpha_2$、$-3\rho$，只有第一项属于 $Q^+$，故 $\dim L(1,1)_0=p(\alpha_1+\alpha_2)=2$，与 $\dim{\mathfrak{h}}=2$ 一致。取 $\mu=\alpha_1$，只有 $w=1$ 的项 $p(\alpha_2)=1$ 非零，所以根 $\alpha_1$ 的权空间是一维的。$\lambda$ 增大时 Kostant 公式中的非零项迅速增多且符号交错，第 15.4 节改用 Freudenthal 递推计算重数。
 
@@ -305,12 +331,12 @@ $$
 
 紧连通交换李群都是环面 $(S^1)^r$（$\exp$ 是满同态，核为格）。紧连通李群 $K$ 中极大的环面称为**极大环面**（maximal torus）$T$，$W(K,T)=N_K(T)/T$ 称为 $K$ 的 Weyl 群。
 
-> [!IMPORTANT] 定理 15.26（极大环面定理）
+> [!IMPORTANT] 定理 15.29（极大环面定理）
 > 设 $K$ 为紧连通李群，$T$ 为极大环面。(1) $K$ 的每个元素都与 $T$ 中某元素共轭；(2) 任意两个极大环面共轭；(3) $\exp\colon\mathfrak k\to K$ 满射；(4) $W(K,T)$ 有限，忠实地作用于 $\mathfrak t=\operatorname{Lie} T$，并同构于 $(\mathfrak k\otimes{\mathbb{C}},\mathfrak t\otimes{\mathbb{C}})$ 的根系的 Weyl 群；$K$ 上的类函数与 $T$ 上的 $W$-不变函数一一对应。
 
 证明从略。关键困难是 (1)：需证明 $K/T\times T\to K$，$(kT,t)\mapsto ktk^{-1}$ 满射，可用 Lefschetz 不动点定理（$K/T$ 的 Euler 示性数为 $|W|\neq0$）或复化群的极分解与 Cartan 子代数的共轭定理。$K=\mathrm{U}(n)$ 时，$T$ 为对角酉矩阵，(1) 即酉矩阵的谱定理（卷二·第 12 章）；正规化 $T$ 的矩阵必置换 $T$ 的公共特征线（坐标轴），故 $N(T)$ 由单项酉矩阵组成，$W=S_n$，$\mathrm{U}(n)$ 上的类函数就是特征值的对称函数。$K=\mathrm{SU}(2)$ 时 $T=\{\mathrm{diag}(z,z^{-1})\}$，$W={\mathbb{Z}}/2$ 由 $\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ 生成，作用为 $z\mapsto z^{-1}$。$K$ 的不可约表示由特征标格 $X^*(T)=\operatorname{Hom}(T,S^1)$ 中的支配权分类；$K$ 半单单连通时 $X^*(T)=P$。
 
-> [!IMPORTANT] 定理 15.27（Peter–Weyl）
+> [!IMPORTANT] 定理 15.30（Peter–Weyl）
 > 设 $K$ 为紧李群，$\widehat K$ 为不可约连续表示的同构类集合，每个 $V\in\widehat K$ 取不变内积与标准正交基 $\{v_i\}$，矩阵系数 $\psi^V_{ij}(k)=\langle v_i,kv_j\rangle$。
 >
 > 1. （Schur 正交关系）$V\not\cong V'$ 时 $\int_K\psi^V_{ij}\overline{\psi^{V'}_{kl}}\,dk=0$，且 $\int_K\psi^V_{ij}\overline{\psi^V_{kl}}\,dk=\delta_{ik}\delta_{jl}/\dim V$。
@@ -337,7 +363,7 @@ $$
 
 由 Serre 对偶（第 13.1 节），$H^1({\mathbb{P}}^1,{\mathcal{O}}(-n-2))\cong H^0({\mathbb{P}}^1,{\mathcal{O}}(n))^*\cong V(n)$，而 ${\mathcal{O}}(-1)$ 的上同调全为零。
 
-> [!IMPORTANT] 定理 15.28（Borel–Weil–Bott）
+> [!IMPORTANT] 定理 15.31（Borel–Weil–Bott）
 > 设 $G$ 为单连通复半单李群，$B\subseteq G$ 为以 ${\mathfrak{b}}$ 为李代数的 Borel 子群，$G/B$ 为射影簇（旗簇）。对 $\lambda\in P$，取 $G$-等变线丛 $\mathcal L_\lambda$，符号约定使 $\lambda$ 支配时有非零整体截面。则：
 >
 > 1. （Borel–Weil）$\lambda\in P^+$ 时 $H^0(G/B,\mathcal L_\lambda)\cong L(\lambda)^*$，否则为零。
@@ -345,18 +371,47 @@ $$
 
 证明从略；关键是把截面空间等同为诱导模 $\{\varphi\colon G\to{\mathbb{C}}\mid\varphi(gb)=\lambda(b)\varphi(g)\}$（$\lambda$ 经 $B\to T$ 视为 $B$ 的特征标，$G$ 以左平移作用），再由 Frobenius 互反律与最高权理论确定这个 $G$-模；Bott 部分则用 ${\mathbb{P}}^1$-纤维化逐个单反射地移动权。$\mathrm{SL}_2$ 时这些 $\varphi$ 恰是 $g$ 的第一列分量的 $n$ 次齐次多项式。在 $\mathrm{SL}_2$ 情形 $G/B={\mathbb{P}}^1$，$\mathcal L_n={\mathcal{O}}(n)$，$\rho=1$：$\lambda=-1$ 时 $\lambda+\rho=0$ 被反射固定，上同调全为零；$\lambda=-n-2$ 时 $s(\lambda+\rho)=n+1$，$\ell(s)=1$，$H^1\cong V(n)^*$，与上面的直接计算一致。
 
+### 15.3.5 非紧实李群表示与 Harish-Chandra $({\mathfrak{g}}, K)$-模
+
+与紧李群（定理 15.30）截然不同，非紧单李群不存在非平凡的有限维酉表示：例如对连续同态 $\rho \colon \mathrm{SL}_2({\mathbb{R}}) \to \mathrm{U}(n)$，共轭关系 $\mathrm{diag}(a, a^{-1})\left(\begin{smallmatrix}1 & t \\ 0 & 1\end{smallmatrix}\right)\mathrm{diag}(a^{-1}, a) = \left(\begin{smallmatrix}1 & a^2 t \\ 0 & 1\end{smallmatrix}\right)$ 在 $a \to 0$ 时结合 $\mathrm{U}(n)$ 的紧性迫使幺幂元落入 $\operatorname{ker}\rho$，从而 $\rho$ 平凡。因此，非紧半单李群的酉表示论本质上是无穷维的。Harish-Chandra 发现，借助极大紧子群 $K$ 的有限向量，可把无穷维分析表示精确转化为纯代数对象。
+
+> [!NOTE] 定义 15.32（Harish-Chandra $({\mathfrak{g}}, K)$-模）
+> 设 $G$ 为中心有限的连通实半单李群，$K \subset G$ 为极大紧子群（来自第 14.3 节 Cartan 与 Iwasawa 分解 $G = KAN$），${\mathfrak{g}} = (\operatorname{Lie} G) \otimes_{\mathbb{R}} {\mathbb{C}}$，$\mathfrak{k} = (\operatorname{Lie} K) \otimes_{\mathbb{R}} {\mathbb{C}}$。一个 ${\mathfrak{g}}$-模 $V$ 若同时配有局部有限的连续 $K$-表示结构（即 $V$ 是有限维 $K$-表示的代数直和），满足：(1) $K$-作用的微分与 $\mathfrak{k} \subset {\mathfrak{g}}$ 的作用一致；(2) 对一切 $k \in K$、$X \in {\mathfrak{g}}$、$v \in V$ 有 $k \cdot (X \cdot v) = (\operatorname{Ad}_k X) \cdot (k \cdot v)$，则称为 **$({\mathfrak{g}}, K)$-模**（$({\mathfrak{g}}, K)$-module）。若 $V$ 作为 $U({\mathfrak{g}})$-模有限生成且每个不可约 $K$-表示在 $V$ 中至多出现有限次（**容许性**，admissibility），则称 $V$ 为 **Harish-Chandra 模**（Harish-Chandra module）。
+
+> [!IMPORTANT] 定理 15.33（Harish-Chandra 容许性与代数化定理，陈述）
+> 设 $(\pi, \mathcal{H})$ 为 $G$ 在 Hilbert 空间上的不可约酉表示。令 $\mathcal{H}_{K\text{-fin}}$ 为其 $K$-有限向量（生成有限维 $K$-不变子空间的向量）全体。则 $\mathcal{H}_{K\text{-fin}}$ 含于光滑向量空间中，构成不可约的 Harish-Chandra $({\mathfrak{g}}, K)$-模；并且两个不可约酉表示酉等价当且仅当它们的 Harish-Chandra $({\mathfrak{g}}, K)$-模同构。
+
+最小而最具代表性的非紧实单李群是 $G = \mathrm{SL}_2({\mathbb{R}})$，其极大紧子群 $K = \mathrm{SO}(2)$（由 $k_\theta = \left(\begin{smallmatrix}\cos\theta & -\sin\theta \\ \sin\theta & \cos\theta\end{smallmatrix}\right)$ 组成）。在 ${\mathfrak{g}} = {\mathfrak{sl}}_2({\mathbb{C}})$ 中取 Cayley 变换基
+
+$$
+\begin{aligned}
+    H &= \begin{pmatrix}0 & i \\ -i & 0\end{pmatrix} \in \mathfrak{k}, \\
+    E &= \frac12\begin{pmatrix}1 & -i \\ -i & -1\end{pmatrix}, \qquad
+    F = \frac12\begin{pmatrix}1 & i \\ i & -1\end{pmatrix},
+  \end{aligned}
+$$
+
+则 $[H, E] = 2E$、$[H, F] = -2F$、$[E, F] = H$，且 $k_\theta = \exp(i\theta H)$ 在 $H$ 的特征值 $m \in {\mathbb{Z}}$ 空间 $V_m$ 上作用为 $e^{im\theta}$。按 $K$-权集 $\{m : V_m \neq 0\}$（每重数至多为 $1$）与 Casimir 算子特征值，Bargmann 完整分类了 $\mathrm{SL}_2({\mathbb{R}})$ 的全部不可约酉表示：
+
+1. **主系列表示**（principal series）$\mathcal{P}_{\varepsilon, i\tau}$（$\varepsilon \in \{0, 1\}$，$\tau \in {\mathbb{R}}$；经 Iwasawa 分解的抛物诱导 $\operatorname{Ind}_{MAN}^G(\operatorname{sgn}^\varepsilon \otimes |\cdot|^{i\tau} \otimes 1)$ 得到）：$K$-权取遍全部满足 $m \equiv \varepsilon \pmod 2$ 的整数（$\varepsilon = 1, \tau = 0$ 时裂为两个极限离散系列）；
+2. **补系列表示**（complementary series）$\mathcal{C}_\nu$（$0 < \nu < 1$）：$K$-权为全部偶数 $2{\mathbb{Z}}$；
+3. **离散系列表示**（discrete series）$\mathcal{D}_n^+$ 与 $\mathcal{D}_n^-$（整数 $n \ge 2$，实现为 $L^2(\mathrm{SL}_2({\mathbb{R}}))$ 的不可约闭子表示）：$\mathcal{D}_n^+$ 的 $K$-权为 $n, n+2, n+4, \dots$（最低权向量被 $F$ 零化），$\mathcal{D}_n^-$ 的 $K$-权为 $-n, -n-2, -n-4, \dots$（最高权向量被 $E$ 零化）；另有极限离散系列 $\mathcal{D}_1^\pm$；
+4. 平凡表示 ${\mathbb{C}}$（唯一有限维酉表示）。
+
+在紧情形的 Peter–Weyl 定理（定理 15.30）处，$L^2(K)$ 是纯离散直和；对非紧群 $\mathrm{SL}_2({\mathbb{R}})$，Plancherel 分解将 $L^2(\mathrm{SL}_2({\mathbb{R}}))$ 拆为离散系列 $\mathcal{D}_n^\pm$ 的直和加上主系列 $\mathcal{P}_{\varepsilon, i\tau}$ 的连续直积分。在算术中，第 18.2 节权 $n$ 的全纯模形式恰对应于 $L^2(\Gamma \backslash \mathrm{SL}_2({\mathbb{R}}))$ 中由离散系列 $\mathcal{D}_n^+$ 产生的自守表示。
+
 ## 15.4 符号镜像：Freudenthal 重数公式
 
 ### 15.4.1 Casimir 元与 Freudenthal 公式
 
 取 ${\mathfrak{h}}$ 关于 Killing 型 $K$ 的标准正交基 $\{x_j\}$，对 $\alpha\in\Phi^+$ 取 $e_\alpha\in{\mathfrak{g}}_\alpha$、$f_\alpha\in{\mathfrak{g}}_{-\alpha}$ 使 $K(e_\alpha,f_\alpha)=1$，则 $[e_\alpha,f_\alpha]=t_\alpha$（第 14.3 节）。基 $\{x_j,e_\alpha,f_\alpha\}$ 的对偶基为 $\{x_j,f_\alpha,e_\alpha\}$，故 Casimir 元为 $\Omega=\sum_jx_j^2+\sum_{\alpha>0}(e_\alpha f_\alpha+f_\alpha e_\alpha)$。
 
-> [!IMPORTANT] 命题 15.29
+> [!IMPORTANT] 命题 15.34
 > $\Omega$ 在最高权为 $\lambda$ 的最高权模上作用为纯量 $(\lambda,\lambda+2\rho)=|\lambda+\rho|^2-|\rho|^2$。
 
 **证明.** 在最高权向量 $v$ 上，$f_\alpha e_\alpha v=0$，$e_\alpha f_\alpha v=t_\alpha v=(\lambda,\alpha)v$；又 $t_\lambda=\sum_j\lambda(x_j)x_j$，故 $\sum_jx_j^2v=\sum_j\lambda(x_j)^2v=(\lambda,\lambda)v$。于是 $\Omega v=(\lambda,\lambda+2\rho)v$；$\Omega$ 居中心而 $v$ 生成该模。 $\blacksquare$
 
-> [!IMPORTANT] 定理 15.30（Freudenthal 重数公式）
+> [!IMPORTANT] 定理 15.35（Freudenthal 重数公式）
 > 设 $\lambda\in P^+$，$m(\mu)=\dim L(\lambda)_\mu$。对一切 $\mu\in P$，
 >
 > $$
@@ -374,7 +429,7 @@ $$
 \operatorname{tr}\bigl((e_\alpha f_\alpha+f_\alpha e_\alpha)|_{V_\mu}\bigr)=(\mu,\alpha)m(\mu)+2\sum_{k\ge1}(\mu+k\alpha,\alpha)m(\mu+k\alpha).
 $$
 
-  对 $\alpha$ 求和并与左边比较，整理即得公式。若 $\mu\neq\lambda$ 是权，则 $|\lambda+\rho|^2-|\mu+\rho|^2=(|\lambda|^2-|\mu|^2)+2(\lambda-\mu,\rho)$；第一项非负（$\mu$ 的支配共轭 $\mu'$ 满足 $|\mu'|^2\le|\lambda|^2$，见定理 15.21 第四步），第二项为正，因为 $\rho$ 与 $Q^+\setminus\{0\}$ 中元素的内积为正。 $\blacksquare$
+  对 $\alpha$ 求和并与左边比较，整理即得公式。若 $\mu\neq\lambda$ 是权，则 $|\lambda+\rho|^2-|\mu+\rho|^2=(|\lambda|^2-|\mu|^2)+2(\lambda-\mu,\rho)$；第一项非负（$\mu$ 的支配共轭 $\mu'$ 满足 $|\mu'|^2\le|\lambda|^2$，见定理 15.24 第四步），第二项为正，因为 $\rho$ 与 $Q^+\setminus\{0\}$ 中元素的内积为正。 $\blacksquare$
 
 实际计算只需对支配权递推：$m$ 是 $W$-不变的，$m(\mu+k\alpha)$ 取其支配共轭处的值；并且 $\mu$ 是 $L(\lambda)$ 的权当且仅当其支配共轭 $\le\lambda$（证明从略），由此判断 $\alpha$-串在何处终止。
 
@@ -479,7 +534,7 @@ $$
 
 #### 数值与代码镜像：Lean 4：Verma 模的括号关系、Casimir 常数与奇异向量
 
-按例 15.18，$M(\lambda)$ 的基 $v_j=f^jv_\lambda$ 上 $h$ 作用为 $\lambda-2j$，$f$ 把 $v_j$ 送到 $v_{j+1}$，$e$ 把 $v_j$ 送到 $j(\lambda-j+1)v_{j-1}$。于是 $efv_j=c_{j+1}v_j$，$fev_j=c_jv_j$，$c_j=j(\lambda-j+1)$。下面的代码把这些系数写成整数函数，并陈述三件事：$[e,f]=h$ 在每个 $v_j$ 上成立；$2C$ 在每个 $v_j$ 上的值 $\lambda(\lambda+2)$ 与 $j$ 无关（与命题 15.29 一致）；$\lambda=n$ 时 $ev_{n+1}=0$。三者都是关于 $\lambda,j$ 的多项式恒等式，先展开定义，再用 Mathlib 的 `ring` 证明。
+按例 15.18，$M(\lambda)$ 的基 $v_j=f^jv_\lambda$ 上 $h$ 作用为 $\lambda-2j$，$f$ 把 $v_j$ 送到 $v_{j+1}$，$e$ 把 $v_j$ 送到 $j(\lambda-j+1)v_{j-1}$。于是 $efv_j=c_{j+1}v_j$，$fev_j=c_jv_j$，$c_j=j(\lambda-j+1)$。下面的代码把这些系数写成整数函数，并陈述三件事：$[e,f]=h$ 在每个 $v_j$ 上成立；$2C$ 在每个 $v_j$ 上的值 $\lambda(\lambda+2)$ 与 $j$ 无关（与命题 15.34 一致）；$\lambda=n$ 时 $ev_{n+1}=0$。三者都是关于 $\lambda,j$ 的多项式恒等式，先展开定义，再用 Mathlib 的 `ring` 证明。
 
 ```lean
 import Mathlib.Tactic.Ring
@@ -514,7 +569,7 @@ end Sl2Verma
 
 > [!NOTE] 分类不变量账本与跨章贯通
 > - **李群的完全不变量**：单连通李群 $\leftrightarrow$ 有限维李代数（范畴等价）；以 ${\mathfrak{g}}$ 为李代数的连通李群 $\leftrightarrow$ 单连通群 $\tilde G$ 的离散中心子群 $\Gamma\cong\pi_1$。复半单情形 $Z(\tilde G)$ 与 $P/Q$ 对偶（$\mathrm{SL}_{n+1}$ 的中心为 $\mu_{n+1}$，$[P:Q]=n+1$），$L(\lambda)$ 下降到 $\tilde G/\Gamma$ 当且仅当 $\Gamma$ 在其上平凡。
-> - **表示的完全不变量**：复半单 ${\mathfrak{g}}$ 的有限维不可约表示 $\leftrightarrow$ 支配整权 $P^+$；一般有限维表示由重数函数 $P^+\to{\mathbb{Z}}_{\ge0}$ 或特征标 $\operatorname{ch}V\in{\mathbb{Z}}[P]^W$ 完全决定，特征标由 Weyl 公式、Kostant 公式或 Freudenthal 递推计算。${\mathfrak{sl}}_2$ 的表示由 $\chi_V(q)$ 决定，等价于 $e$ 的 Jordan 型。紧连通李群 $K$ 的不可约表示 $\leftrightarrow$ $X^*(T)$ 中的支配权，$L^2(K)$ 按 $\widehat K$ 分解。
+> - **表示的完全不变量**：复半单 ${\mathfrak{g}}$ 的有限维不可约表示 $\leftrightarrow$ 支配整权 $P^+$；一般有限维表示由重数函数 $P^+\to{\mathbb{Z}}_{\ge0}$ 或特征标 $\operatorname{ch}V\in{\mathbb{Z}}[P]^W$ 完全决定，特征标由 Weyl 公式、Kostant 公式或 Freudenthal 递推计算。${\mathfrak{sl}}_2$ 的表示由 $\chi_V(q)$ 决定，等价于 $e$ 的 Jordan 型。在无穷维方面，BGG 范畴 $\mathcal{O}$ 经 BGG 互反律将投射覆盖的 Verma 旗重数与 Verma 模合成重数对偶起来；紧连通李群 $K$ 的不可约表示 $\leftrightarrow$ $X^*(T)$ 中的支配权，$L^2(K)$ 按 $\widehat K$ 离散分解，而非紧半单李群的酉表示经 Harish-Chandra $({\mathfrak{g}}, K)$-模代数化（$\mathrm{SL}_2({\mathbb{R}})$ 含主系列、补系列与离散系列）。
 > - **障碍**：群表示积分的障碍是 $\Gamma$ 的作用（$\mathrm{SO}(3)$ 上只有偶数最高权）；无限维完全可约性的失效由 $M(n)\supset M(-n-2)$ 的非分裂扩张体现；特征 $p$ 中 $x^p$ 是本原元，BCH 公式的分母 $1/n$ 无法使用。
 > - **跨章接口**：根系、Weyl 群与 Cartan 矩阵来自第 14 章；$U({\mathfrak{g}})$ 是余交换 Hopf 代数的基本例子，其 $q$-形变 $U_q({\mathfrak{sl}}_2)$ 的 $n+1$ 维不可约表示把定理 15.15(1) 中的整数系数换成量子数，$K$ 在其上的迹 $q^n+q^{n-2}+\cdots+q^{-n}=[n+1]_q$ 正是 $\chi_{V(n)}(q)$（第 16.2–16.3 节），Borel 子群与 Bruhat 分解见第 16.1 节；${\mathfrak{gl}}_N$ 的最高权与 Schur–Weyl 对偶中的分拆相对应，Weyl 特征标公式对 ${\mathfrak{sl}}_N$ 化为 Schur 多项式的双交错式（第 3.3 节，习题 15.5）；${\mathbb{P}}^1$ 的上同调计算见第 13.1 节。$U\dashv$ 遗忘与诱导 $\dashv$ 限制见卷一·第 6 章；Peter–Weyl 定理依赖紧自伴算子的谱定理（卷二·第 12 章），$S^1$ 情形即 Fourier 级数（卷二·第 9 章）；紧李群作为主丛的结构群与规范群、$\mathrm{Spin}(3)=\mathrm{SU}(2)$ 与旋量出现在卷四·第 14–16 章。
 
@@ -529,6 +584,6 @@ end Sl2Verma
 4. **15.4** **[进阶]**
     设 ${\mathfrak{g}}={\mathfrak{sl}}_3$。(a) 对 $\lambda\in P^+$，证明 $L(\lambda)^*\cong L(-w_0\lambda)$，其中 $w_0$ 为 $W$ 的最长元，并由此得 $L(a,b)^*\cong L(b,a)$。(b) 利用特征标证明 ${\mathbb{C}}^3\otimes{\mathbb{C}}^3\cong L(2,0)\oplus L(0,1)$ 与 ${\mathbb{C}}^3\otimes({\mathbb{C}}^3)^*\cong L(1,1)\oplus L(0,0)$。(c) 利用第 15.4 节脚本输出的重数，证明 $L(1,1)\otimes L(1,1)\cong L(2,2)\oplus L(3,0)\oplus L(0,3)\oplus L(1,1)^{\oplus2}\oplus L(0,0)$，并核对维数 $64=27+10+10+8+8+1$。
 5. **15.5** **[挑战]**
-    （Weyl 特征标公式与 Schur 多项式）设 ${\mathfrak{g}}={\mathfrak{sl}}_N$，${\mathfrak{h}}$ 为迹零对角矩阵，$\varepsilon_i$ 为第 $i$ 个对角元，记 $x_i=e^{\varepsilon_i}$，于是 ${\mathbb{Z}}[P]={\mathbb{Z}}[x_1^{\pm1},\dots,x_N^{\pm1}]/(x_1\cdots x_N-1)$。整数列 $\lambda_1\ge\cdots\ge\lambda_N$ 给出支配整权 $\sum_i\lambda_i\varepsilon_i$，各 $\lambda_i$ 加同一常数不改变这个权，故可设 $\lambda_N\ge0$，即 $\lambda$ 是至多 $N$ 行的分拆。(a) 证明 $\rho=\sum_i(N-i)\varepsilon_i$。(b) 证明 $e^\rho\prod_{i<j}(1-e^{-(\varepsilon_i-\varepsilon_j)})=\prod_{i<j}(x_i-x_j)=\det(x_i^{N-j})$，从而直接验证 Weyl 分母公式。(c) 由定理 15.23 推出 $\operatorname{ch}L(\lambda)=\det(x_i^{\lambda_j+N-j})/\det(x_i^{N-j})=s_\lambda(x_1,\dots,x_N)$。(d) 由推论 15.24 推出 $\dim L(\lambda)=\prod_{i<j}\frac{\lambda_i-\lambda_j+j-i}{j-i}$，并与第 3.3 节 Schur–Weyl 对偶中 $\dim S_\lambda V$ 的公式比较。
+    （Weyl 特征标公式与 Schur 多项式）设 ${\mathfrak{g}}={\mathfrak{sl}}_N$，${\mathfrak{h}}$ 为迹零对角矩阵，$\varepsilon_i$ 为第 $i$ 个对角元，记 $x_i=e^{\varepsilon_i}$，于是 ${\mathbb{Z}}[P]={\mathbb{Z}}[x_1^{\pm1},\dots,x_N^{\pm1}]/(x_1\cdots x_N-1)$。整数列 $\lambda_1\ge\cdots\ge\lambda_N$ 给出支配整权 $\sum_i\lambda_i\varepsilon_i$，各 $\lambda_i$ 加同一常数不改变这个权，故可设 $\lambda_N\ge0$，即 $\lambda$ 是至多 $N$ 行的分拆。(a) 证明 $\rho=\sum_i(N-i)\varepsilon_i$。(b) 证明 $e^\rho\prod_{i<j}(1-e^{-(\varepsilon_i-\varepsilon_j)})=\prod_{i<j}(x_i-x_j)=\det(x_i^{N-j})$，从而直接验证 Weyl 分母公式。(c) 由定理 15.26 推出 $\operatorname{ch}L(\lambda)=\det(x_i^{\lambda_j+N-j})/\det(x_i^{N-j})=s_\lambda(x_1,\dots,x_N)$。(d) 由推论 15.27 推出 $\dim L(\lambda)=\prod_{i<j}\frac{\lambda_i-\lambda_j+j-i}{j-i}$，并与第 3.3 节 Schur–Weyl 对偶中 $\dim S_\lambda V$ 的公式比较。
 6. **15.6** **[编程]**
     推广第 15.4 节的脚本到 $B_2$：采用第 14 章的约定 $A=\left(\begin{smallmatrix}2&-2\\-1&2\end{smallmatrix}\right)$（$\alpha_1$ 为长根），取 $(\alpha_1,\alpha_1)=2$、$(\alpha_2,\alpha_2)=1$，令基本权的 Gram 矩阵为 $DA^{-\mathsf T}$，$D=\mathrm{diag}(1,\frac12)$，用第 14.4 节的根串算法生成正根。(a) 计算 $L(\omega_1)$、$L(\omega_2)$、$L(\omega_1+\omega_2)$ 的支配权重数，验证维数为 $5$、$4$、$16$，并与 Weyl 维数公式比较。(b) 在 $\varepsilon$-坐标中打印三者的权图，说明 $L(\omega_1)$ 是 ${\mathfrak{so}}_5$ 的向量表示、$L(\omega_2)$ 是旋量表示。(c) 实现 Kostant 分拆函数 $p(\beta)$，用 Kostant 重数公式独立核对 (a) 的结果。

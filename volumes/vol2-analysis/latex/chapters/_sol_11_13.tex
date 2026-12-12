@@ -168,22 +168,42 @@ if __name__ == "__main__":
 \end{solution}
 
 \begin{solution}[12.5]
-  因 $A, B$ 对称且 $\mathcal{D}(A) \subseteq \mathcal{D}(B)$，算子 $T \coloneqq A + B$ 在稠密定义域 $\mathcal{D}(A)$ 上对称。对任意 $\mu > 0$ 与 $x \in \mathcal{D}(A)$，由自伴算子 $A$ 的毕达哥拉斯等式
-  \[
-    \|(A \pm i\mu I)x\|^2 = \|Ax\|^2 + \mu^2\|x\|^2,
-  \]
-  立得两个先验界 $\|Ax\| \le \|(A \pm i\mu I)x\|$ 与 $\|x\| \le \mu^{-1}\|(A \pm i\mu I)x\|$。因 $A$ 自伴，$\pm i\mu \in \rho(A)$，将 $x = (A \pm i\mu I)^{-1} y$（任意 $y \in H$）代入题设相对有界不等式，有
+  \textbf{(a) 三维 $H^2(\R^3) \hookrightarrow L^\infty(\R^3)$ 的插值型定量界。}
+  沿用第~9 章酉归一化 Fourier 变换 $\widehat{\psi}(\xi) = \int_{\R^3} \psi(x) e^{-2\pi i x\cdot\xi}\,\dd x$。对任意 $\psi \in H^2(\R^3)$，由 Plancherel 定理（定理~\ref{thm:ch9-plancherel}）有 $\|\widehat{\psi}\|_{L^2(\R^3)} = \|\psi\|_{L^2(\R^3)}$ 以及 $\|4\pi^2|\xi|^2\widehat{\psi}\|_{L^2(\R^3)} = \|\Delta\psi\|_{L^2(\R^3)}$。
+
+  任取缩放参数 $R > 0$，先计算权重函数 $(1 + R|\xi|^2)^{-1}$ 的 $L^2(\R^3)$ 范数：作变量替换 $\eta = \sqrt{R}\,\xi$（$\dd\xi = R^{-3/2}\,\dd\eta$）并转球坐标（再令 $r = \tan\theta$）：
   \begin{align*}
-    \bigl\|B(A \pm i\mu I)^{-1} y\bigr\|
-    &\le a\,\bigl\|A(A \pm i\mu I)^{-1} y\bigr\|
-       + b\,\bigl\|(A \pm i\mu I)^{-1} y\bigr\| \\
-    &\le \Bigl(a + \frac{b}{\mu}\Bigr)\|y\|.
+    \int_{\R^3} \frac{\dd\xi}{(1 + R|\xi|^2)^2}
+    &= R^{-3/2} \cdot 4\pi \int_0^\infty \frac{r^2\,\dd r}{(1 + r^2)^2} \\
+    &= 4\pi R^{-3/2} \int_0^{\pi/2} \sin^2\theta\,\dd\theta = \pi^2 R^{-3/2},
   \end{align*}
-  由于 $0 \le a < 1$，可选取充分大的 $\mu > 0$ 使 $q \coloneqq a + b/\mu < 1$，于是有界算子 $K_\pm \coloneqq B(A \pm i\mu I)^{-1} \in \mathcal{B}(H)$ 满足 $\|K_\pm\| \le q < 1$。由 Neumann 级数（引理~\ref{lem:ch3-neumann}），$I + K_\pm$ 在 $\mathcal{B}(H)$ 中可逆（特别是满射）。在 $\mathcal{D}(A)$ 上分解：
+  故 $\|(1 + R|\xi|^2)^{-1}\|_{L^2(\R^3)} = \pi R^{-3/4} < \infty$。对 $\widehat{\psi}$ 乘除权因子并应用 Cauchy--Schwarz 不等式与 $L^2$ 三角不等式，得
+  \begin{align*}
+    \|\widehat{\psi}\|_{L^1(\R^3)}
+    &= \int_{\R^3} \frac{1}{1 + R|\xi|^2}\,(1 + R|\xi|^2)|\widehat{\psi}(\xi)|\,\dd\xi \\
+    &\le \pi R^{-3/4}\,\bigl\|(1 + R|\xi|^2)\widehat{\psi}\bigr\|_{L^2(\R^3)} \\
+    &\le \pi R^{-3/4}\Bigl(\|\widehat{\psi}\|_{L^2(\R^3)} + R\bigl\||\xi|^2\widehat{\psi}\bigr\|_{L^2(\R^3)}\Bigr) \\
+    &= \frac{R^{1/4}}{4\pi}\|\Delta\psi\|_{L^2(\R^3)} + \pi R^{-3/4}\|\psi\|_{L^2(\R^3)}.
+  \end{align*}
+  特别地，$\widehat{\psi} \in L^1(\R^3)$，故由 Fourier 逆转定理（定理~\ref{thm:ch9-inversion}），$\psi$ 几乎处处等于连续函数 $x \mapsto \int_{\R^3} \widehat{\psi}(\xi) e^{2\pi i x\cdot\xi}\,\dd\xi \in C_0(\R^3)$，从而 $\|\psi\|_{L^\infty(\R^3)} \le \|\widehat{\psi}\|_{L^1(\R^3)}$。对任意给定 $\varepsilon > 0$，选取 $R \coloneqq (4\pi\varepsilon)^4 > 0$，即有 $\frac{R^{1/4}}{4\pi} = \varepsilon$ 与 $C_\varepsilon \coloneqq \pi R^{-3/4} = (64\pi^2\varepsilon^3)^{-1}$，证得
   \[
-    A + B \pm i\mu I = \bigl(I + B(A \pm i\mu I)^{-1}\bigr)(A \pm i\mu I).
+    \|\psi\|_{L^\infty(\R^3)} \le \varepsilon\|\Delta\psi\|_{L^2(\R^3)} + C_\varepsilon\|\psi\|_{L^2(\R^3)}.
   \]
-  因为 $A \pm i\mu I : \mathcal{D}(A) \to H$ 与 $I + K_\pm : H \to H$ 均为满射，故 $\operatorname{ran}(A + B \pm i\mu I) = H$。由与定理~\ref{thm:ch12-von-neumann}(1) 相同的自伴基本判准（将 $i$ 伸缩为 $i\mu$，亦即检验 $y \in \mathcal{D}(T^*)$ 必属 $\mathcal{D}(A)$），立得 $A + B$ 在 $\mathcal{D}(A)$ 上自伴。
+
+  \textbf{(b) 无穷小相对界与三维 Schr\"odinger 算子的自伴下半有界性。}
+  由 Plancherel 定理，自由动能算子 $A = -\Delta$（定义域 $\mathcal{D}(A) = H^2(\R^3)$）经酉算子 $\mathcal{F}$ 酉等价于 $L^2(\R^3)$ 上的非负实函数极大乘法算子 $(M_{4\pi^2|\xi|^2}\phi)(\xi) = 4\pi^2|\xi|^2\phi(\xi)$。与习题~12.4(a) 同理，$M_{4\pi^2|\xi|^2}$ 自伴且非负，故 $A = -\Delta$ 在 $H^2(\R^3)$ 上\textbf{自伴且下半有界}（$A \ge 0$，即下界 $m = 0$）。
+
+  设实势函数 $V = V_1 + V_2$，其中 $V_1 \in L^2(\R^3)$、$V_2 \in L^\infty(\R^3)$（对实势可取实部保持二者为实值）。对三维氢原子 Coulomb 势 $V(x) = -Z/|x|$，拆分为 $V_1(x) \coloneqq -Z|x|^{-1}\mathbf{1}_{\{|x|\le 1\}}$ 与 $V_2(x) \coloneqq -Z|x|^{-1}\mathbf{1}_{\{|x|>1\}}$，直接计算球坐标积分得 $\|V_1\|_{L^2(\R^3)}^2 = 4\pi Z^2 \int_0^1 r^{-2} r^2\,\dd r = 4\pi Z^2 < \infty$ 且 $\|V_2\|_{L^\infty(\R^3)} = |Z| < \infty$，确属 $L^2(\R^3) + L^\infty(\R^3)$。
+
+  对任意 $\psi \in H^2(\R^3)$，由 (a) 知 $\psi \in L^\infty(\R^3)$，因而 $V_1\psi \in L^2(\R^3)$ 且 $V_2\psi \in L^2(\R^3)$，表明 $\mathcal{D}(A) = H^2(\R^3) \subseteq \mathcal{D}(V)$；又 $V$ 为实值函数，乘法算子 $V$ 在 $\mathcal{D}(V)$ 上对称。任给 $\varepsilon > 0$，令 $\tilde{\varepsilon} \coloneqq \varepsilon / (\|V_1\|_{L^2(\R^3)} + 1) > 0$，结合 (a) 估计：
+  \begin{align*}
+    \|V\psi\|_{L^2(\R^3)}
+    &\le \|V_1\psi\|_{L^2(\R^3)} + \|V_2\psi\|_{L^2(\R^3)} \\
+    &\le \|V_1\|_{L^2(\R^3)}\|\psi\|_{L^\infty(\R^3)} + \|V_2\|_{L^\infty(\R^3)}\|\psi\|_{L^2(\R^3)} \\
+    &\le \|V_1\|_2\bigl(\tilde{\varepsilon}\|\Delta\psi\|_2 + C_{\tilde{\varepsilon}}\|\psi\|_2\bigr) + \|V_2\|_\infty\|\psi\|_2 \\
+    &\le \varepsilon\|A\psi\|_{L^2(\R^3)} + b_\varepsilon\|\psi\|_{L^2(\R^3)},
+  \end{align*}
+  其中 $b_\varepsilon \coloneqq \|V_1\|_2 C_{\tilde{\varepsilon}} + \|V_2\|_\infty < \infty$。由此证明 $V$ 关于 $A = -\Delta$ 具有无穷小相对界（相对界 $a = 0$）。任取 $\varepsilon \in (0, 1)$（例如 $\varepsilon = 1/2$），应用 Kato--Rellich 微扰定理（定理~\ref{thm:ch12-kato-rellich}），立得 $H = -\Delta + V$ 在 $\mathcal{D}(H) = \mathcal{D}(A) = H^2(\R^3)$ 上\textbf{自伴}（且 $C_c^\infty(\R^3)$ 与 $\Sch(\R^3)$ 仍为 $H$ 的核）；再由 $A \ge 0$ 与定理~\ref{thm:ch12-kato-rellich} 的下界估计，得 $H \ge -\frac{b_\varepsilon}{1 - \varepsilon} I$（例如 $H \ge -2 b_{1/2} I$），故 $H$ \textbf{下半有界}（确保三维氢原子基态能量存在有限下界）。
 \end{solution}
 
 \begin{solution}[12.6]

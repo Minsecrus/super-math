@@ -82,7 +82,7 @@ $$
 
   两边除以 $\|f+g\|_p^{p-1}$ 即证。
 
-  (3) 令 $h(x) \coloneqq \int_Y F(x, y)\,\mathrm{d}\nu(y)$。当 $p=1$ 时直接即为 Tonelli 定理 4.16(1)。对 $1 < p < \infty$，先设 $\|h\|_p < \infty$（一般情形可对截断 $F_N = \min(F, N)\mathbf{1}_{X_N \times Y_N}$ 证毕后借 MCT 过渡）。由 Tonelli 与 Hölder：
+  (3) 令 $h(x) \coloneqq \int_Y F(x, y)\,\mathrm{d}\nu(y)$。当 $p=1$ 时直接即为 Tonelli 定理 4.19(1)。对 $1 < p < \infty$，先设 $\|h\|_p < \infty$（一般情形可对截断 $F_N = \min(F, N)\mathbf{1}_{X_N \times Y_N}$ 证毕后借 MCT 过渡）。由 Tonelli 与 Hölder：
   
 $$
 \begin{aligned}
@@ -144,7 +144,7 @@ $$
 \end{aligned}
 $$
 
-  两边取 $r$ 次方并对 $x \in \mathbb{R}^d$ 积分，借助 Tonelli 定理 4.16(1) 换序：
+  两边取 $r$ 次方并对 $x \in \mathbb{R}^d$ 积分，借助 Tonelli 定理 4.19(1) 换序：
   
 $$
 \begin{aligned}
@@ -156,9 +156,108 @@ $$
 
   由此既知 $f * g$ 几乎处处有限（绝对收敛），且两边开 $r$ 次方即得 $\|f * g\|_r \le \|f\|_p \|g\|_q$。 $\blacksquare$
 
+### 6.1.3 Hardy 不等式与 Prékopa–Leindler / Brunn–Minkowski 不等式
+
+除 Hölder 与 Young 卷积外，分析与几何中还有两类经常出现的基本估计：一类控制带有奇异权 $x^{-1}$ 的平均或梯度（**Hardy 不等式**），另一类刻画欧氏体积与对数凹函数的几何凸性（**Prékopa–Leindler 与 Brunn–Minkowski 不等式**）。
+
+> [!IMPORTANT] 定理 6.4（Hardy 不等式（积分、离散与高维梯度形式））
+> 1. **（一维积分与离散形式）** 设 $1 < p < \infty$。对 $(0, \infty)$ 上任意非负可测函数 $f$，定义 Hardy 平均 $(Hf)(x) \coloneqq \frac{1}{x}\int_0^x f(t)\,\mathrm{d} t$，则成立尖锐估计
+>
+> $$
+> \|Hf\|_{L^p(0,\infty)} \le \frac{p}{p - 1}\,\|f\|_{L^p(0,\infty)}.
+> $$
+>
+>     将 $(|a_n|)$ 按非增重排后取阶梯函数立得离散版本：对任意数列 $(a_n)_{n \ge 1} \in \ell^p$，
+>
+> $$
+> \left(\sum_{n=1}^{\infty} \left(\frac{1}{n}\sum_{k=1}^{n} |a_k|\right)^p\right)^{1/p}
+>       \le \frac{p}{p - 1}\left(\sum_{n=1}^{\infty} |a_n|^p\right)^{1/p}.
+> $$
+> 2. **（高维梯度 Hardy 不等式）** 设 $1 < p < d$，则对任意 $u \in C_c^\infty(\mathbb{R}^d)$ 成立尖锐加权估计
+>
+> $$
+> \int_{\mathbb{R}^d} \frac{|u(x)|^p}{|x|^p}\,\mathrm{d} x
+>       \le \left(\frac{p}{d - p}\right)^p \int_{\mathbb{R}^d} |\nabla u(x)|^p\,\mathrm{d} x.
+> $$
+
+**证明.** (1) 在 $(Hf)(x) = \int_0^1 f(s x)\,\mathrm{d} s$ 中直接施用 Minkowski 积分不等式（定理 6.2(3)）及伸缩换元 $\|f(s\cdot)\|_{L^p(0,\infty)} = s^{-1/p}\|f\|_{L^p(0,\infty)}$，立得
+  
+$$
+\begin{aligned}
+\|Hf\|_{L^p(0,\infty)}
+    &\le \int_0^1 s^{-1/p}\,\mathrm{d} s \cdot \|f\|_{L^p(0,\infty)} \\
+    &= \frac{p}{p - 1}\,\|f\|_{L^p(0,\infty)}
+\end{aligned}
+$$
+
+  （与 Marcinkiewicz 插值常数的渐近对照见习题 6.5）。对离散情形，因 $(a_n) \in \ell^p$ 故 $|a_n| \to 0$，可将 $(|a_n|)$ 重排为非增数列 $a_1^* \ge a_2^* \ge \cdots \ge 0$，它保持 $\ell^p$ 范数不变且使每个部分和满足 $\sum_{k=1}^n a_k^* \ge \sum_{k=1}^n |a_k|$。令非增阶梯函数 $f \coloneqq \sum_{n=1}^\infty a_n^*\mathbf{1}_{(n-1, n]}$，则均值函数 $x \mapsto \frac{1}{x}\int_0^x f$ 亦单调不增，从而对一切 $x \in (n-1, n]$ 均有 $\frac{1}{x}\int_0^x f \ge \frac{1}{n}\int_0^n f = \frac{1}{n}\sum_{k=1}^n a_k^* \ge \frac{1}{n}\sum_{k=1}^n |a_k|$，分段积分并套用积分形式即证。
+
+  (2) 注意在 $\mathbb{R}^d \setminus \{0\}$ 上散度 $\operatorname{div}\bigl(|x|^{-p} x\bigr) = (d - p)|x|^{-p}$。因 $p < d$，$|x|^{-p}$ 与 $|x|^{1-p}$ 均在原点附近局部可积，在挖球域 $\{|x| > \varepsilon\}$ 上分部积分并令 $\varepsilon \to 0^+$，再施用 Hölder 不等式（共轭指标 $p$ 与 $p' = \frac{p}{p-1}$）：
+  
+$$
+\begin{aligned}
+\int_{\mathbb{R}^d} \frac{|u|^p}{|x|^p}\,\mathrm{d} x
+    &= \frac{1}{d - p}\int_{\mathbb{R}^d} |u|^p \operatorname{div}\!\left(\frac{x}{|x|^p}\right)\mathrm{d} x \\
+    &= -\frac{p}{d - p}\int_{\mathbb{R}^d} |u|^{p-2}\operatorname{Re}\bigl(\bar{u}\,\nabla u \cdot x\bigr)\,\frac{\mathrm{d} x}{|x|^p} \\
+    &\le \frac{p}{d - p}\left(\int_{\mathbb{R}^d} \frac{|u|^p}{|x|^p}\,\mathrm{d} x\right)^{1 - \frac{1}{p}} \|\nabla u\|_{L^p(\mathbb{R}^d)},
+\end{aligned}
+$$
+
+  两边约去非负因子并取 $p$ 次方即得证（$p = 2, d \ge 3$ 时给出量子力学不确定性界 $\int |\nabla u|^2 \ge \frac{(d-2)^2}{4}\int |x|^{-2}|u|^2$）。 $\blacksquare$
+
+下面的函数型不等式从一维单调传输出发，不仅统一了对数凹测度的乘积凸性，而且几行之内即可推导出凸几何中的 Brunn–Minkowski 定理与第 5 章的尖锐欧氏等周不等式。
+
+> [!IMPORTANT] 定理 6.5（Prékopa–Leindler 不等式与 Brunn–Minkowski 不等式）
+> 1. **（Prékopa–Leindler 不等式）** 设 $\theta \in (0, 1)$，非负可测函数 $f, g, h : \mathbb{R}^d \to [0, \infty)$ 满足
+>
+> $$
+> h\bigl((1 - \theta) x + \theta y\bigr) \ge f(x)^{1 - \theta}\, g(y)^\theta \qquad (\forall x, y \in \mathbb{R}^d).
+> $$
+>
+>     则
+>
+> $$
+> \int_{\mathbb{R}^d} h(z)\,\mathrm{d} z \ge \left(\int_{\mathbb{R}^d} f(x)\,\mathrm{d} x\right)^{1-\theta} \left(\int_{\mathbb{R}^d} g(y)\,\mathrm{d} y\right)^\theta.
+> $$
+> 2. **（Brunn–Minkowski 不等式）** 对任意非空紧集（或满足 $A+B$ 可测的非空可测集）$A, B \subseteq \mathbb{R}^d$ 及 Minkowski 和 $A + B \coloneqq \{a + b \mid a \in A,\; b \in B\}$，有
+>
+> $$
+> m^d(A + B)^{1/d} \ge m^d(A)^{1/d} + m^d(B)^{1/d}.
+> $$
+
+**证明.** **(1) 维数归纳证明**。不妨设 $I \coloneqq \int_{\mathbb{R}^d} f > 0$ 且 $J \coloneqq \int_{\mathbb{R}^d} g > 0$（且有限；无穷情形可通过截断逼近处理）。经归一化 $\tilde{f} = f/I,\, \tilde{g} = g/J,\, \tilde{h} = h/(I^{1-\theta} J^\theta)$，问题化归为：若 $\int \tilde{f} = \int \tilde{g} = 1$ 且 $\tilde{h}((1-\theta)x + \theta y) \ge \tilde{f}(x)^{1-\theta}\tilde{g}(y)^\theta$，则 $\int \tilde{h} \ge 1$。
+
+  *基础步 $d = 1$*：利用稠密逼近与单调收敛，不妨设 $\tilde{f}, \tilde{g}$ 为紧支正连续函数（更一般情形定义分位数右逆 $u(t) = \inf\{x \mid \int_{-\infty}^x \tilde{f} \ge t\}$ 即可，其单调递增故几乎处处可微）。在 $(0, 1)$ 上由 $\int_{-\infty}^{u(t)} \tilde{f}(x)\,\mathrm{d} x = t$ 与 $\int_{-\infty}^{v(t)} \tilde{g}(y)\,\mathrm{d} y = t$ 唯一确定单调递增映射 $u, v$，满足 $\tilde{f}(u(t)) u'(t) = 1$ 与 $\tilde{g}(v(t)) v'(t) = 1$ a.e.。令 $w(t) \coloneqq (1 - \theta) u(t) + \theta v(t)$，则 $w$ 单调递增且由加权算术–几何平均不等式（Young 不等式）得 $w'(t) = (1 - \theta) u'(t) + \theta v'(t) \ge u'(t)^{1-\theta} v'(t)^\theta$ a.e.。作单调换元：
+  
+$$
+\begin{aligned}
+\int_\mathbb{R} \tilde{h}(z)\,\mathrm{d} z
+    &\ge \int_0^1 \tilde{h}\bigl(w(t)\bigr)\,w'(t)\,\mathrm{d} t \\
+    &\ge \int_0^1 \tilde{f}\bigl(u(t)\bigr)^{1-\theta}\tilde{g}\bigl(v(t)\bigr)^\theta\, u'(t)^{1-\theta} v'(t)^\theta\,\mathrm{d} t
+     = \int_0^1 1\,\mathrm{d} t = 1.
+\end{aligned}
+$$
+
+  *归纳步 $d - 1 \to d$*：将 $z \in \mathbb{R}^d$ 记为 $(z', z_d) \in \mathbb{R}^{d-1} \times \mathbb{R}$。对任意固定 $x_d, y_d \in \mathbb{R}$ 与 $z_d = (1 - \theta)x_d + \theta y_d$，切片函数满足 $d-1$ 维假设，故由归纳假设得 $H(z_d) \coloneqq \int_{\mathbb{R}^{d-1}} h(z', z_d)\,\mathrm{d} z' \ge F(x_d)^{1-\theta} G(y_d)^\theta$（其中 $F(x_d) = \int f(\cdot, x_d)$、$G(y_d) = \int g(\cdot, y_d)$）。对一维函数 $F, G, H$ 施用 $d = 1$ 结论并由 Tonelli 定理即完成归纳。
+
+  **(2) 推演 Brunn–Minkowski 与欧氏等周不等式**。先在 (1) 中取 $f = \mathbf{1}_A,\, g = \mathbf{1}_B,\, h = \mathbf{1}_{(1-\theta)A + \theta B}$，立得乘性形式 $m^d((1-\theta)A + \theta B) \ge m^d(A)^{1-\theta} m^d(B)^\theta$。若 $m^d(A), m^d(B) > 0$，作单位体积缩放 $\widetilde{A} \coloneqq m^d(A)^{-1/d} A$、$\widetilde{B} \coloneqq m^d(B)^{-1/d} B$，并选取 $\theta \coloneqq \frac{m^d(B)^{1/d}}{m^d(A)^{1/d} + m^d(B)^{1/d}} \in (0, 1)$，则 $(1-\theta)\widetilde{A} + \theta\widetilde{B} = \frac{A + B}{m^d(A)^{1/d} + m^d(B)^{1/d}}$。代入乘性不等式得
+  
+$$
+\frac{m^d(A + B)}{\bigl(m^d(A)^{1/d} + m^d(B)^{1/d}\bigr)^d} \ge 1^{1-\theta}\cdot 1^\theta = 1,
+$$
+
+  开 $d$ 次方即得 Brunn–Minkowski 不等式。进一步，取 $B = \varepsilon \mathbb{B}^d$（半径 $\varepsilon$ 的欧氏球，$m^d(B) = \varepsilon^d \omega_d$），二项展开右端得 $m^d(A + \varepsilon \mathbb{B}^d) \ge m^d(A) + d\,\varepsilon\,\omega_d^{1/d} m^d(A)^{\frac{d-1}{d}}$，由此立得 Minkowski 外表面积下界
+  
+$$
+\liminf_{\varepsilon \to 0^+} \frac{m^d(A + \varepsilon \mathbb{B}^d) - m^d(A)}{\varepsilon}
+    \ge d\,\omega_d^{1/d}\, m^d(A)^{\frac{d-1}{d}},
+$$
+
+  直接衔接第 5 章定理 5.15 的尖锐欧氏等周不等式。 $\blacksquare$
+
 ## 6.2 $L^p$ 空间完备性、对偶性与弱 $L^{p,\infty}$ 几何
 
-> [!NOTE] 定义 6.4（$L^p(X, \mu)$ 空间）
+> [!NOTE] 定义 6.6（$L^p(X, \mu)$ 空间）
 > 设 $(X, \mathcal{F}, \mu)$ 为测度空间，$1 \le p \le \infty$。将满足 $\|f\|_p < \infty$ 的复值（或实值）可测函数按“几乎处处相等”（$f \sim g \iff \mu(\{f \neq g\}) = 0$）取商等价类，所得赋范线性空间记为 $L^p(X, \mu)$（Minkowski 不等式保证 $\|\cdot\|_p$ 满足三角不等式）。
 
 不同底空间上 $L^p$ 的包含方向截然相反，常令初学者混淆，特归纳如下：
@@ -182,7 +281,7 @@ $$
 
 正是下面这条定理彻底弥补了 Riemann 积分空间不完备的历史缺口。
 
-> [!IMPORTANT] 定理 6.5（Riesz–Fischer 完备性定理）
+> [!IMPORTANT] 定理 6.7（Riesz–Fischer 完备性定理）
 > 对任意测度空间 $(X, \mathcal{F}, \mu)$ 与任意 $1 \le p \le \infty$，$L^p(X, \mu)$ 是**完备赋范空间**（Banach 空间）。而且若 $f_n \to f$ 于 $L^p$ 中收敛，必存在子列 $f_{n_k} \to f$ $\mu$-a.e.。
 
 **证明.** **情形一：$1 \le p < \infty$**。设 $\{f_n\}$ 为 $L^p(\mu)$ 中的 Cauchy 序列。逐项抽取递增下标 $n_1 < n_2 < \cdots$ 使
@@ -206,14 +305,14 @@ $$
 
   显然 $\mu(N) = 0$，而在 $X \setminus N$ 上 $\{f_n\}$ 为**一致 Cauchy 列**，故在 $X \setminus N$ 上一致收敛于某有界可测函数 $f$（在 $N$ 上补定义 $0$），从而 $\|f_n - f\|_\infty = \sup_{X \setminus N} |f_n - f| \to 0$。 $\blacksquare$
 
-> [!IMPORTANT] 命题 6.6（$L^p$ 的稠密子空间与可分性）
+> [!IMPORTANT] 命题 6.8（$L^p$ 的稠密子空间与可分性）
 > 对 $1 \le p < \infty$：(1) 有限测度支集上的简单函数在 $L^p(X, \mu)$ 中稠密；(2) 在欧氏空间 $\mathbb{R}^d$ 上，紧支连续函数空间 $C_c(\mathbb{R}^d)$ 与紧支光滑函数空间 $C_c^\infty(\mathbb{R}^d)$（借由标准磨光子 $\eta_\varepsilon * f \to f$）均在 $L^p(\mathbb{R}^d)$ 中稠密，且 $L^p(\mathbb{R}^d)$ 是**可分 Banach 空间**；(3) 反观端点 $L^\infty(\mathbb{R}^d)$ 既不含稠密连续子空间，也**不可分**（见习题 6.4）。
 
 ### 6.2.2 对偶空间 $(L^p)^* \cong L^{p'}$ 与非自反性
 
 由 Hölder 不等式，每个 $g \in L^{p'}(X, \mu)$ 通过配对 $\Lambda_g(f) \coloneqq \int_X f g\,\mathrm{d}\mu$ 诱导出 $L^p(X, \mu)$ 上范数不超过 $\|g\|_{p'}$ 的有界线性泛函。利用 Radon–Nikodym 定理可以证明：当 $1 \le p < \infty$ 且测度空间 $\sigma$-有限时，这就是全部连续线性泛函。
 
-> [!IMPORTANT] 定理 6.7（$L^p$ 空间的对偶表示定理）
+> [!IMPORTANT] 定理 6.9（$L^p$ 空间的对偶表示定理）
 > 设 $(X, \mathcal{F}, \mu)$ 为 $\sigma$-有限测度空间，$1 \le p < \infty$，共轭指标 $p'$ 满足 $\frac{1}{p} + \frac{1}{p'} = 1$。则映射 $g \mapsto \Lambda_g$（$\Lambda_g(f) \coloneqq \int_X f g\,\mathrm{d}\mu$）给出等距同构
 >
 > $$
@@ -226,24 +325,77 @@ $$
 
   **第二步（满射：借 Radon–Nikodym 构造 $g$）**。任取 $\Lambda \in (L^p(\mu))^*$。对每个 $E \in \mathcal{F}$，因 $\mu(X) < \infty$ 故 $\mathbf{1}_E \in L^p(\mu)$，定义复（或实）集函数 $\nu(E) \coloneqq \Lambda(\mathbf{1}_E)$。若 $\{E_k\}$ 两两不交且 $E = \bigsqcup_{k=1}^\infty E_k$，记部分和 $S_N = \sum_{k=1}^N \mathbf{1}_{E_k}$，则 $\|\mathbf{1}_E - S_N\|_p^p = \mu(\bigsqcup_{k>N} E_k) \to 0$（此处**关键依赖 $p < \infty$**），由 $\Lambda$ 连续性立得 $\nu(E) = \sum_{k=1}^\infty \nu(E_k)$，故 $\nu$ 的实部与虚部均为有限符号测度。
 
-  且若 $\mu(E) = 0$ 则 $\mathbf{1}_E = 0$ 于 $L^p$ 中，故 $\nu(E) = 0$，即 $\nu \ll \mu$。对实虚部分别应用 Radon–Nikodym 定理 5.4，存在唯一 $g \in L^1(\mu)$ 使 $\Lambda(\mathbf{1}_E) = \int_E g\,\mathrm{d}\mu$，由线性性推广至一切简单函数。为证 $g \in L^{p'}(\mu)$，对每个 $n \ge 1$ 置截断集 $A_n = \{0 < |g| \le n\}$ 与有界测试函数 $f_n \coloneqq \mathbf{1}_{A_n} |g|^{p'-2}\overline{g}$（$p>1$）。由简单函数在 $L^\infty$ 中的一致逼近，有 $\Lambda(f_n) = \int_{A_n} |g|^{p'}\,\mathrm{d}\mu$，同时 $|\Lambda(f_n)| \le \|\Lambda\|\,\|f_n\|_p = \|\Lambda\| (\int_{A_n} |g|^{p'}\,\mathrm{d}\mu)^{1/p}$。整理得 $(\int_{A_n} |g|^{p'}\,\mathrm{d}\mu)^{1/p'} \le \|\Lambda\|$；令 $n \to \infty$ 借 MCT 得 $\|g\|_{p'} \le \|\Lambda\| < \infty$（$p=1$ 时同理验证 $|g| \le \|\Lambda\|$ a.e.）。最后因简单函数在 $L^p$ 稠密（命题 6.6），$\Lambda$ 与 $\Lambda_g$ 在整个 $L^p(\mu)$ 上一致。 $\blacksquare$
+  且若 $\mu(E) = 0$ 则 $\mathbf{1}_E = 0$ 于 $L^p$ 中，故 $\nu(E) = 0$，即 $\nu \ll \mu$。对实虚部分别应用 Radon–Nikodym 定理 5.4，存在唯一 $g \in L^1(\mu)$ 使 $\Lambda(\mathbf{1}_E) = \int_E g\,\mathrm{d}\mu$，由线性性推广至一切简单函数。为证 $g \in L^{p'}(\mu)$，对每个 $n \ge 1$ 置截断集 $A_n = \{0 < |g| \le n\}$ 与有界测试函数 $f_n \coloneqq \mathbf{1}_{A_n} |g|^{p'-2}\overline{g}$（$p>1$）。由简单函数在 $L^\infty$ 中的一致逼近，有 $\Lambda(f_n) = \int_{A_n} |g|^{p'}\,\mathrm{d}\mu$，同时 $|\Lambda(f_n)| \le \|\Lambda\|\,\|f_n\|_p = \|\Lambda\| (\int_{A_n} |g|^{p'}\,\mathrm{d}\mu)^{1/p}$。整理得 $(\int_{A_n} |g|^{p'}\,\mathrm{d}\mu)^{1/p'} \le \|\Lambda\|$；令 $n \to \infty$ 借 MCT 得 $\|g\|_{p'} \le \|\Lambda\| < \infty$（$p=1$ 时同理验证 $|g| \le \|\Lambda\|$ a.e.）。最后因简单函数在 $L^p$ 稠密（命题 6.8），$\Lambda$ 与 $\Lambda_g$ 在整个 $L^p(\mu)$ 上一致。 $\blacksquare$
 
 当 $1 < p < \infty$ 时，$(L^p)^{**} \cong (L^{p'})^* \cong L^p$，即 $L^p$ 是**自反 Banach 空间**；但 $p = 1$ 时上述可数可加性证明在 $L^\infty$ 处断裂（$\|\mathbf{1}_E - S_N\|_\infty = 1 \not\to 0$），事实上 $L^1([0,1]) \subsetneq (L^\infty([0,1]))^*$（见习题 6.4 与第 11 章 Hahn–Banach 延拓），$L^1$ 与 $L^\infty$ 皆**非自反**。
+
+从单位球几何来看，$L^p$（$1 < p < \infty$）不仅自反，还具有定量圆润的**一致凸性**（第 11 章 Milman–Pettis 定理表明任意一致凸 Banach 空间皆自动自反）。定量刻画这一几何性质的正是平行四边形法则的 $L^p$ 推广——**Clarkson 不等式**：
+
+> [!IMPORTANT] 定理 6.10（Clarkson 不等式与 $L^p$ 的一致凸性）
+> 设 $(X, \mathcal{F}, \mu)$ 为测度空间，$f, g \in L^p(X, \mu)$，$p' = \frac{p}{p-1}$。
+>
+> 1. 当 $2 \le p < \infty$ 时，有
+>
+> $$
+> \left\|\frac{f + g}{2}\right\|_p^p + \left\|\frac{f - g}{2}\right\|_p^p
+>       \le \frac{1}{2}\bigl(\|f\|_p^p + \|g\|_p^p\bigr).
+> $$
+> 2. 当 $1 < p \le 2$ 时，有
+>
+> $$
+> \left\|\frac{f + g}{2}\right\|_p^{p'} + \left\|\frac{f - g}{2}\right\|_p^{p'}
+>       \le \left(\frac{\|f\|_p^p + \|g\|_p^p}{2}\right)^{p' - 1}.
+> $$
+>
+>   由此立得：对一切 $1 < p < \infty$，$L^p(X, \mu)$ 是**一致凸 Banach 空间**（即对任意 $\varepsilon \in (0, 2]$ 存在 $\delta(\varepsilon) > 0$，使只要 $\|f\|_p, \|g\|_p \le 1$ 且 $\|f - g\|_p \ge \varepsilon$ 就有 $\bigl\|\frac{f+g}{2}\bigr\|_p \le 1 - \delta(\varepsilon)$）。
+
+**证明.** **(1) $2 \le p < \infty$ 情形**。因 $q \coloneqq p/2 \ge 1$，初等不等式 $u^q + v^q \le (u+v)^q$（$u, v \ge 0$）与凸性 $\bigl(\frac{s+t}{2}\bigr)^q \le \frac{s^q + t^q}{2}$ 配合平行四边形法则给出对任意复数 $a, b \in \mathbb{C}$ 的逐点估计：
+  
+$$
+\begin{aligned}
+|a + b|^p + |a - b|^p
+    &\le \bigl(|a + b|^2 + |a - b|^2\bigr)^{p/2}
+     = 2^{p/2}\bigl(|a|^2 + |b|^2\bigr)^{p/2} \\
+    &\le 2^{p - 1}\bigl(|a|^p + |b|^p\bigr).
+\end{aligned}
+$$
+
+  两边除以 $2^p$ 后令 $a = f(x),\, b = g(x)$ 并对 $X$ 积分即得 (1)。
+
+  **(2) $1 < p \le 2$ 情形**。考察二维线性变换 $S(a, b) \coloneqq (a + b,\, a - b)$：显然 $\|S\|_{\ell^1 \to \ell^\infty} = 1$（$\max(|a+b|, |a-b|) \le |a| + |b|$），而由平行四边形法则有 $\|S\|_{\ell^2 \to \ell^2} = \sqrt{2}$。对 $S$ 在 $(1, \infty)$ 与 $(2, 2)$ 间施用下文 Riesz–Thorin 复插值定理 6.15（参数 $\theta = 2/p'$，不依赖本定理），立得逐点界 $\bigl(|a+b|^{p'} + |a-b|^{p'}\bigr)^{1/p'} \le 2^{1/p'}\bigl(|a|^p + |b|^p\bigr)^{1/p}$，整理即
+  
+$$
+\left(\left|\frac{a+b}{2}\right|^{p'} + \left|\frac{a-b}{2}\right|^{p'}\right)^{p/p'}
+    \le \frac{|a|^p + |b|^p}{2}.
+$$
+
+  记 $r \coloneqq p'/p = p' - 1 \ge 1$，$h_1 \coloneqq \bigl|\frac{f+g}{2}\bigr|^p$ 与 $h_2 \coloneqq \bigl|\frac{f-g}{2}\bigr|^p$。对二点计数空间与 $(X, \mu)$ 施用指数 $r \ge 1$ 的 Minkowski 积分不等式（定理 6.2(3)），再代入上述逐点界：
+  
+$$
+\begin{aligned}
+\left(\left\|\frac{f+g}{2}\right\|_p^{p'} + \left\|\frac{f-g}{2}\right\|_p^{p'}\right)^{1/r}
+    &= \left[\left(\int_X h_1\,\mathrm{d}\mu\right)^r + \left(\int_X h_2\,\mathrm{d}\mu\right)^r\right]^{1/r} \\
+    &\le \int_X \bigl(h_1^r + h_2^r\bigr)^{1/r}\,\mathrm{d}\mu
+     \le \frac{\|f\|_p^p + \|g\|_p^p}{2}.
+\end{aligned}
+$$
+
+  两边取 $r = p' - 1$ 次方即证 (2)。最后，若 $\|f\|_p, \|g\|_p \le 1$ 且 $\|f - g\|_p \ge \varepsilon$，由 (1) 得 $\|\frac{f+g}{2}\|_p \le \bigl(1 - (\varepsilon/2)^p\bigr)^{1/p}$（$p \ge 2$），由 (2) 得 $\|\frac{f+g}{2}\|_p \le \bigl(1 - (\varepsilon/2)^{p'}\bigr)^{1/p'}$（$1 < p \le 2$），故 $L^p$ 一致凸。 $\blacksquare$
 
 ### 6.2.3 层蛋糕公式与弱 $L^{p,\infty}$（Marcinkiewicz）空间几何
 
 调和分析中许多核心算子（如第 10 章的 Hardy–Littlewood 极大函数与 Hilbert 变换）在 $L^1$ 上并无界，但仍映射到更宽的**弱 $L^p$（Marcinkiewicz）空间**。理解它的钥匙是分布函数 $\lambda_f(\alpha) \coloneqq \mu(\{x \in X \mid |f(x)| > \alpha\})$（$\alpha > 0$）。
 
-> [!IMPORTANT] 命题 6.8（层蛋糕表示公式（Layer-Cake Formula））
+> [!IMPORTANT] 命题 6.11（层蛋糕表示公式（Layer-Cake Formula））
 > 设 $(X, \mathcal{F}, \mu)$ 为 $\sigma$-有限测度空间，$f$ 可测，$0 < p < \infty$。则
 >
 > $$
 > \int_X |f(x)|^p\,\mathrm{d}\mu(x) = p \int_0^{\infty} \alpha^{p-1}\,\lambda_f(\alpha)\,\mathrm{d}\alpha.
 > $$
 
-**证明.** 直接改写 $|f(x)|^p = \int_0^{|f(x)|} p\,\alpha^{p-1}\,\mathrm{d}\alpha = \int_0^\infty p\,\alpha^{p-1}\,\mathbf{1}_{\{|f(x)| > \alpha\}}\,\mathrm{d}\alpha$，两边对 $\mathrm{d}\mu(x)$ 积分并用 Tonelli 定理 4.16(1) 交换积分次序即证。 $\blacksquare$
+**证明.** 直接改写 $|f(x)|^p = \int_0^{|f(x)|} p\,\alpha^{p-1}\,\mathrm{d}\alpha = \int_0^\infty p\,\alpha^{p-1}\,\mathbf{1}_{\{|f(x)| > \alpha\}}\,\mathrm{d}\alpha$，两边对 $\mathrm{d}\mu(x)$ 积分并用 Tonelli 定理 4.19(1) 交换积分次序即证。 $\blacksquare$
 
-> [!NOTE] 定义 6.9（弱 $L^{p,\infty}$ 空间（Marcinkiewicz 空间））
+> [!NOTE] 定义 6.12（弱 $L^{p,\infty}$ 空间（Marcinkiewicz 空间））
 > 对 $0 < p < \infty$，定义可测函数 $f$ 的 **弱 $L^p$ 拟范数**为
 >
 > $$
@@ -260,13 +412,42 @@ $$
 
 满足 $\lambda_f(\alpha) = m^d(B_{\alpha^{-p/d}}(0)) = \omega_d \alpha^{-p}$，从而 $\|f\|_{L^{p,\infty}} = \omega_d^{1/p} < \infty$，但它在原点与无穷远处双双对数发散，不属于任何强 $L^p(\mathbb{R}^d)$。此外，由包含关系 $\{|f+g| > \alpha\} \subseteq \{|f| > \alpha/2\} \cup \{|g| > \alpha/2\}$ 可得拟三角不等式：对 $p \ge 1$ 有 $\|f + g\|_{L^{p,\infty}} \le 2(\|f\|_{L^{p,\infty}} + \|g\|_{L^{p,\infty}})$（对 $0 < p < 1$ 常数改为 $2^{1/p}$）；当 $p > 1$ 时它等价于一个真范数，而 $p = 1$ 时 $L^{1,\infty}$ 距可范化恰好差一个对数因子 $\log N$。
 
+为统一强 $L^p$、弱 $L^{p,\infty}$ 以及高维概率论中的亚高斯/次指数尾估计，现代分析将 $L^p$ 推广为**Lorentz 空间**与 **Orlicz 空间**两类精细尺度：
+
+> [!NOTE] 定义 6.13（Lorentz 空间 $L^{p,q}$ 与 Orlicz 空间 $L^\Phi$）
+> 设 $(X, \mathcal{F}, \mu)$ 为 $\sigma$-有限测度空间。
+>
+> 1. **递减重排与 Lorentz 空间**（Lorentz space）：定义可测函数 $f$ 的**递减重排**（decreasing rearrangement）为 $f^*(t) \coloneqq \inf\{\alpha > 0 \mid \lambda_f(\alpha) \le t\}$（$t > 0$）。对 $0 < p < \infty$ 与 $0 < q \le \infty$，定义 Lorentz 拟范数与空间 $L^{p, q}(X, \mu)$ 为
+>
+> $$
+> \|f\|_{L^{p,q}} \coloneqq
+>       \begin{cases}
+>         \displaystyle\left(\int_0^{\infty} \bigl(t^{1/p} f^*(t)\bigr)^q\,\frac{\mathrm{d} t}{t}\right)^{1/q}, & 0 < q < \infty, \\[8pt]
+>         \displaystyle\sup_{t > 0} t^{1/p} f^*(t) = \|f\|_{L^{p,\infty}}, & q = \infty.
+>       \end{cases}
+> $$
+>
+>     由层蛋糕公式易验证 $L^{p, p} = L^p$（严格等距：$\|f\|_{L^{p,p}} = \|f^*\|_{L^p(0,\infty)} = \|f\|_{L^p}$），$L^{p, \infty}$ 即弱 $L^p$ 空间，且对次指标单调嵌入：$0 < q_1 < q_2 \le \infty \implies L^{p, q_1} \hookrightarrow L^{p, q_2}$（故 $L^{p, 1} \hookrightarrow L^p \hookrightarrow L^{p, \infty}$）。
+> 2. **Orlicz 空间与 Luxemburg 范数**（Orlicz space）：设 $\Phi : [0, \infty) \to [0, \infty)$ 为递增凸函数，满足 $\Phi(0) = 0$ 与 $\lim_{t\to\infty}\Phi(t) = \infty$（称为 **Orlicz / Young 函数**）。定义 **Luxemburg 范数**
+>
+> $$
+> \begin{aligned}
+> \|f\|_{L^\Phi} \coloneqq \inf\Bigl\{\lambda > 0 \;\Big|\;
+>       &\int_X \Phi\!\left(\frac{|f(x)|}{\lambda}\right)\mathrm{d}\mu(x) \le 1\Bigr\},
+> \end{aligned}
+> $$
+>
+>     相应空间 $L^\Phi(X, \mu) \coloneqq \{f \mid \|f\|_{L^\Phi} < \infty\}$ 构成 Banach 空间。
+
+Lorentz 空间把 Marcinkiewicz 实插值细化为 Hunt 插值尺度，且对卷积有 O'Neil 精细不等式（解释了为何下文 $|x|^{\alpha-d} \in L^{\frac{d}{d-\alpha}, \infty}$ 与 $L^p$ 卷积能升级入强 $L^q$）。而 Orlicz 空间在 $\Phi(t) = t^p$ 时退化为 $L^p$，在 $\Phi(t) = t\ln(1+t)$ 时给出 $L\log L$ 空间（恰好刻画局部 Hardy–Littlewood 极大函数可积性）；在概率空间上取指数 Orlicz 函数 $\psi_2(t) = e^{t^2} - 1$ 与 $\psi_1(t) = e^t - 1$，所得 Luxemburg 范数 $\|X\|_{\psi_2}$ 与 $\|X\|_{\psi_1}$ 正是**卷六·第 15 章**中刻画亚高斯（sub-Gaussian）与次指数（sub-exponential）随机变量及高维集中不等式的标准范数。
+
 ## 6.3 算子插值引擎：Riesz–Thorin 复插值与 Marcinkiewicz 实插值
 
 算子插值理论是现代调和分析与 PDE 估计的核心工具，主要包含两类互补的方法：依赖复分析最大模原理的**复插值**（Riesz–Thorin）与依赖水平集实截断的**实插值**（Marcinkiewicz）。
 
 ### 6.3.1 Hadamard 三线引理与 Riesz–Thorin 复插值定理
 
-> [!IMPORTANT] 引理 6.10（Hadamard 三线引理）
+> [!IMPORTANT] 引理 6.14（Hadamard 三线引理）
 > 设函数 $F(z)$ 在闭带形域 $S = \{z \in \mathbb{C} \mid 0 \le \operatorname{Re} z \le 1\}$ 上连续且有界，在开带形域 $0 < \operatorname{Re} z < 1$ 上全纯。若在两条边界直线上满足
 >
 > $$
@@ -289,7 +470,7 @@ $$
 
   关于 $x \in [0, 1]$ 一致成立。于是选取充分大的 $R > 0$ 使上下水平边 $|y| = R$ 上亦有 $|F_\varepsilon| \le 1$。在有界矩形 $[0, 1] \times [-R, R]$ 上应用全纯函数最大模原理（见第 7 章），立得 $|F_\varepsilon(z)| \le 1$ 对矩形内一切点成立；令 $R \to \infty$ 再令 $\varepsilon \to 0^+$，即得 $|F(\theta + it)| \le M_0^{1-\theta} M_1^\theta$。 $\blacksquare$
 
-> [!IMPORTANT] 定理 6.11（Riesz–Thorin 复插值定理）
+> [!IMPORTANT] 定理 6.15（Riesz–Thorin 复插值定理）
 > 设 $(X, \mu)$ 与 $(Y, \nu)$ 为 $\sigma$-有限测度空间，$1 \le p_0, p_1, q_0, q_1 \le \infty$。设 $T$ 是定义在复值简单可积函数空间 $\mathcal{S}_0(X)$ 上的线性算子，在两端点均满足强型界：
 >
 > $$
@@ -308,7 +489,7 @@ $$
 > \|Tf\|_{L^{q_\theta}(Y)} \le M_0^{1-\theta} M_1^\theta\,\|f\|_{L^{p_\theta}(X)}.
 > $$
 
-**证明.** 不妨设 $M_0, M_1 > 0$（否则 $T \equiv 0$ 显然）；若 $p_0 = p_1$ 且 $q_0 = q_1$ 亦显然。由对偶性（定理 6.7 及简单函数稠密性），只需对一切满足 $\|f\|_{p_\theta} = 1$ 与 $\|g\|_{q_\theta'} = 1$ 的非零简单函数
+**证明.** 不妨设 $M_0, M_1 > 0$（否则 $T \equiv 0$ 显然）；若 $p_0 = p_1$ 且 $q_0 = q_1$ 亦显然。由对偶性（定理 6.9 及简单函数稠密性），只需对一切满足 $\|f\|_{p_\theta} = 1$ 与 $\|g\|_{q_\theta'} = 1$ 的非零简单函数
   
 $$
 f = \sum_{j=1}^m a_j e^{i\alpha_j}\,\mathbf{1}_{A_j}, \qquad g = \sum_{k=1}^\ell b_k e^{i\beta_k}\,\mathbf{1}_{B_k}
@@ -348,7 +529,7 @@ $$
 |F(it)| \le \|T f_{it}\|_{q_0}\,\|g_{it}\|_{q_0'} \le M_0\,\|f_{it}\|_{p_0}\,\|g_{it}\|_{q_0'} = M_0.
 $$
 
-  完全对称地，在右边界 $z = 1 + it$ 上有 $|F(1 + it)| \le M_1$。应用 Hadamard 三线引理 6.10 于 $z = \theta$，立即证得
+  完全对称地，在右边界 $z = 1 + it$ 上有 $|F(1 + it)| \le M_1$。应用 Hadamard 三线引理 6.14 于 $z = \theta$，立即证得
   
 $$
 \Bigl|\int_Y (Tf)\,g\,\mathrm{d}\nu\Bigr| = |F(\theta)| \le M_0^{1-\theta} M_1^\theta. \qedhere
@@ -360,7 +541,7 @@ Riesz–Thorin 定理的直观几何图像是**算子型图**（type diagram）�
 
 然而在奇异积分与极大函数理论（第 10 章）中，端点往往**不再满足强型界**（例如 Hilbert 变换与 Hardy–Littlewood 极大算子在 $L^1$ 上无界），而仅满足**弱型 $(p, q)$ 界**：$\|Tf\|_{L^{q,\infty}} \le A \|f\|_{L^p}$。此时 Riesz–Thorin 定理不再适用，而 **Marcinkiewicz 实插值定理**不仅只需两端弱型估计，还可放宽至**次线性算子**（$|T(f+g)| \le |Tf| + |Tg|$）。
 
-> [!IMPORTANT] 定理 6.12（Marcinkiewicz 实插值定理）
+> [!IMPORTANT] 定理 6.16（Marcinkiewicz 实插值定理）
 > 设 $(X, \mu)$ 与 $(Y, \nu)$ 为 $\sigma$-有限测度空间，$1 \le p_0 < p_1 \le \infty$。设 $T$ 为定义在 $L^{p_0}(X) + L^{p_1}(X)$ 上的次线性算子，同时满足弱型 $(p_0, p_0)$ 与弱型 $(p_1, p_1)$ 估计（当 $p_1 = \infty$ 时即强型 $(\infty, \infty)$）：
 >
 > $$
@@ -390,7 +571,7 @@ $$
 \lambda_{Tf}(\alpha) \le \lambda_{T f_0^\alpha}\Bigl(\frac{\alpha}{2}\Bigr) + \lambda_{T f_1^\alpha}\Bigl(\frac{\alpha}{2}\Bigr).
 $$
 
-  **情形一：$p_1 < \infty$**。将两端弱型界代入层蛋糕公式（命题 6.8）：
+  **情形一：$p_1 < \infty$**。将两端弱型界代入层蛋糕公式（命题 6.11）：
   
 $$
 \begin{aligned}
@@ -401,7 +582,7 @@ $$
 \end{aligned}
 $$
 
-  对两项分别应用 Tonelli 定理 4.16(1) 交换 $\mathrm{d}\alpha$ 与 $\mathrm{d}\mu(x)$：
+  对两项分别应用 Tonelli 定理 4.19(1) 交换 $\mathrm{d}\alpha$ 与 $\mathrm{d}\mu(x)$：
   
 - 第一项内层积分（因 $p > p_0$ 收敛）：$\int_0^{|f(x)|/\gamma} \alpha^{p - p_0 - 1}\,\mathrm{d}\alpha = \frac{(|f(x)|/\gamma)^{p - p_0}}{p - p_0}$；
 - 第二项内层积分（因 $p < p_1$ 收敛）：$\int_{|f(x)|/\gamma}^\infty \alpha^{p - p_1 - 1}\,\mathrm{d}\alpha = \frac{(|f(x)|/\gamma)^{p - p_1}}{p_1 - p}$。
@@ -431,6 +612,84 @@ $$
 $$
 
   两边开 $p$ 次方即得证。 $\blacksquare$
+
+当端点算子改变可积指标（即非对角情形：$T$ 满足弱型 $(p_0, q_0)$ 与弱型 $(p_1, q_1)$，其中 $1 \le p_0 < p_1 < \infty$、$q_0 \neq q_1$ 且 $p_i \le q_i$）时，借助上述水平截断配合指数 $r_i \coloneqq q_i/p_i \ge 1$ 的 Minkowski 积分不等式，同样可导出中间指标 $(p_\theta, q_\theta)$ 上的强型 $(p_\theta, q_\theta)$ 界。其最核心的应用之一是如下分数阶积分不等式——它在第 15 章用于推导 Sobolev 嵌入，在第 17 章直接驱动色散方程的 Strichartz 估计：
+
+> [!IMPORTANT] 定理 6.17（Hardy–Littlewood–Sobolev（HLS）分数阶积分不等式）
+> 设 $d \ge 1$，$0 < \alpha < d$。定义 $\mathbb{R}^d$ 上的 **Riesz 位势（分数阶积分算子）**
+>
+> $$
+> (I_\alpha f)(x) \coloneqq \int_{\mathbb{R}^d} \frac{f(y)}{|x - y|^{d - \alpha}}\,\mathrm{d} y.
+> $$
+>
+>   设 $1 < p < q < \infty$ 满足标度临界关系
+>
+> $$
+> \frac{1}{p} - \frac{1}{q} = \frac{\alpha}{d}.
+> $$
+>
+>   则存在仅依赖 $d, \alpha, p$ 的常数 $C_{d, \alpha, p} > 0$，使得对一切 $f \in L^p(\mathbb{R}^d)$ 均有
+>
+> $$
+> \|I_\alpha f\|_{L^q(\mathbb{R}^d)} \le C_{d, \alpha, p}\,\|f\|_{L^p(\mathbb{R}^d)}.
+> $$
+>
+>   （端点 $p = 1,\, q = \frac{d}{d - \alpha}$ 处则成立弱型估计 $\|I_\alpha f\|_{L^{q,\infty}} \le C_{d,\alpha}\|f\|_{L^1}$。）
+
+**证明.** 首先检验量纲标度：$(I_\alpha f_\lambda)(x) = \lambda^{-\alpha}(I_\alpha f)(\lambda x)$，故 $\|I_\alpha f_\lambda\|_q = \lambda^{-\alpha - d/q}\|I_\alpha f\|_q$ 与 $\|f_\lambda\|_p = \lambda^{-d/p}\|f\|_p$ 匹配唯一确定 $\frac{1}{p} - \frac{1}{q} = \frac{\alpha}{d}$。完整证明分两步：
+
+  **第一步（核截断拆分导出全范围弱型 $(p, q)$ 界）**。对任意 $1 \le p < d/\alpha$（令 $\frac{1}{q} = \frac{1}{p} - \frac{\alpha}{d}$），不妨设 $f \ge 0$ 且 $\|f\|_p = 1$。给定阈值 $\lambda > 0$ 与待定截断半径 $R > 0$，将奇异核拆为近部与远部：$K(x) \coloneqq |x|^{\alpha - d} = K_1(x) + K_\infty(x)$，其中
+  
+$$
+K_1(x) \coloneqq |x|^{\alpha - d}\,\mathbf{1}_{|x| \le R}, \qquad
+    K_\infty(x) \coloneqq |x|^{\alpha - d}\,\mathbf{1}_{|x| > R}.
+$$
+
+  分别计算两核范数（记单位球面面积 $d\omega_d$）：
+  
+- 近核 $K_1 \in L^1(\mathbb{R}^d)$：$\|K_1\|_1 = d\omega_d \int_0^R r^{\alpha - 1}\,\mathrm{d} r = \frac{d\omega_d}{\alpha} R^\alpha \eqqcolon c_1 R^\alpha$。由 Young 卷积不等式（定理 6.3），$\|K_1 * f\|_p \le c_1 R^\alpha \|f\|_p = c_1 R^\alpha$。
+- 远核 $K_\infty \in L^{p'}(\mathbb{R}^d)$：当 $p = 1$ 时 $\|K_\infty\|_\infty = R^{\alpha - d} = R^{-d/q}$；当 $1 < p < d/\alpha$ 时，因 $(d - \alpha)p' - d = \frac{d - \alpha p}{p - 1} > 0$，极坐标积分得
+    
+$$
+\begin{aligned}
+\|K_\infty\|_{p'}
+      &= \left(\frac{d\omega_d}{(d-\alpha)p' - d}\right)^{1/p'}
+         R^{\frac{d}{p'} - (d - \alpha)} \\
+      &\eqqcolon c_2 R^{-d/q}.
+\end{aligned}
+$$
+
+    由 Hölder 不等式，处处有 $|(K_\infty * f)(x)| \le \|K_\infty\|_{p'}\|f\|_p = c_2 R^{-d/q}$。
+
+  现选定平衡半径 $R \coloneqq (2 c_2 / \lambda)^{q/d}$，使 $\|K_\infty * f\|_\infty \le \lambda/2$，从而 $\{I_\alpha f > \lambda\} \subseteq \{K_1 * f > \lambda/2\}$。由 Chebyshev 不等式，
+  
+$$
+\bigl|\{I_\alpha f > \lambda\}\bigr|
+    \le \left(\frac{2}{\lambda}\right)^p \|K_1 * f\|_p^p
+    \le (2 c_1)^p \lambda^{-p} \left(\frac{2 c_2}{\lambda}\right)^{\frac{\alpha p q}{d}}.
+$$
+
+  由 $\frac{\alpha}{d} = \frac{1}{p} - \frac{1}{q}$ 算得总幂次 $p + \frac{\alpha p q}{d} = q$，故对一切 $1 \le p < d/\alpha$ 均成立弱型估计 $\|I_\alpha f\|_{L^{q,\infty}} \le A_p \|f\|_p$。
+
+  **第二步（非对角 Marcinkiewicz 插值升级至强型 $(p, q)$）**。给定 $1 < p < d/\alpha$，选取两端点 $1 \le p_0 < p < p_1 < d/\alpha$ 及对应 $q_0 < q < q_1$（满足 $\frac{1}{p_i} - \frac{1}{q_i} = \frac{\alpha}{d}$，故 $r_i \coloneqq q_i/p_i > 1$）。对 $\|f\|_p = 1$ 与高度 $\lambda > 0$，沿标度阈值 $\lambda^{q/p}$ 拆分 $f = f_0^\lambda + f_1^\lambda$（$f_0^\lambda = f\mathbf{1}_{\{|f| > \lambda^{q/p}\}}$，$f_1^\lambda = f\mathbf{1}_{\{|f| \le \lambda^{q/p}\}}$）。代入层蛋糕公式与两弱型界得
+  
+$$
+\begin{aligned}
+\|I_\alpha f\|_q^q
+    &\le q \int_0^{\infty} \lambda^{q - q_0 - 1} (2 A_{p_0})^{q_0} \|f_0^\lambda\|_{p_0}^{q_0}\,\mathrm{d}\lambda \\
+    &\quad + q \int_0^{\infty} \lambda^{q - q_1 - 1} (2 A_{p_1})^{q_1} \|f_1^\lambda\|_{p_1}^{q_1}\,\mathrm{d}\lambda.
+\end{aligned}
+$$
+
+  对第一项中的 $\int_0^\infty \lambda^{q - q_0 - 1} \bigl(\int_{\{|f|>\lambda^{q/p}\}} |f|^{p_0}\,\mathrm{d} x\bigr)^{r_0}\,\mathrm{d}\lambda$ 应用指数 $r_0 = q_0/p_0 > 1$ 的 Minkowski 积分不等式（定理 6.2(3)）：先取 $1/r_0$ 次方，交换积分后内层 $\lambda$-积分为 $\int_0^{|f|^{p/q}} \lambda^{q - q_0 - 1}\,\mathrm{d}\lambda = \frac{1}{q - q_0} |f|^{\frac{p}{q}(q - q_0)}$；开 $r_0$ 次方与 $|f|^{p_0}$ 相乘，指数恰为
+  
+$$
+p_0 + \frac{p_0}{q_0}\cdot\frac{p}{q}(q - q_0)
+    = p_0\Bigl(1 + p\Bigl(\frac{1}{q_0} - \frac{1}{q}\Bigr)\Bigr)
+    = p_0\Bigl(1 + p\Bigl(\frac{1}{p_0} - \frac{1}{p}\Bigr)\Bigr) = p,
+$$
+
+  故第一项受控于 $C_0 \|f\|_p^{p q_0 / p_0} = C_0$。完全对称地，因 $q < q_1$，对第二项施用指数 $r_1 = q_1/p_1 > 1$ 的 Minkowski 积分不等式，内层 $\int_{|f|^{p/q}}^\infty \lambda^{q - q_1 - 1}\,\mathrm{d}\lambda$ 的指数亦精确化归为 $p$，从而第二项受控于 $C_1 \|f\|_p^{p q_1 / p_1} = C_1$。汇总开 $q$ 次方并由齐次性即证 $\|I_\alpha f\|_q \le C_{d,\alpha,p}\|f\|_p$。 $\blacksquare$
 
   
   
@@ -553,6 +812,6 @@ $$
 \|Hf\|_{L^p(0,\infty)} \le \frac{p}{p - 1}\,\|f\|_{L^p(0,\infty)};
 $$
 
-    (b) 证明 $H$ 在 $L^1(0, \infty)$ 上无界，却满足弱型 $(1, 1)$ 界 $\|Hf\|_{L^{1,\infty}} \le \|f\|_{L^1}$ 与强型 $(\infty, \infty)$ 界 $\|Hf\|_\infty \le \|f\|_\infty$；对比 Marcinkiewicz 插值定理 6.12 给出的常数 $2(\frac{p}{p-1})^{1/p}$ 与尖锐常数 $\frac{p}{p-1}$ 在 $p \to 1^+$ 与 $p \to \infty$ 时的渐近行为。
+    (b) 证明 $H$ 在 $L^1(0, \infty)$ 上无界，却满足弱型 $(1, 1)$ 界 $\|Hf\|_{L^{1,\infty}} \le \|f\|_{L^1}$ 与强型 $(\infty, \infty)$ 界 $\|Hf\|_\infty \le \|f\|_\infty$；对比 Marcinkiewicz 插值定理 6.16 给出的常数 $2(\frac{p}{p-1})^{1/p}$ 与尖锐常数 $\frac{p}{p-1}$ 在 $p \to 1^+$ 与 $p \to \infty$ 时的渐近行为。
 6. **6.6** **[编程]**
     编写 Python 脚本完成两项实验：(a) 在 $(0, 1]$ 上采用对数网格 $x = e^s$（$s \in [-200, 0]$）对测试族 $f_\varepsilon(x) = x^{-1/p + \varepsilon}$（$\varepsilon \in \{0.2, 0.05, 0.01\}$）数值计算 $\|Hf_\varepsilon\|_p / \|f_\varepsilon\|_p$，验证当 $\varepsilon \to 0^+$ 时比值逼近习题 6.5 的尖锐 Hardy 常数 $p/(p-1)$（测试 $p = 1.5, 2.0, 3.0$）；(b) 对 $N = 16$ 维归一化离散 Fourier 变换矩阵 $(F_N)_{jk} = N^{-1/2} e^{-2\pi i jk / N}$，数值验证 Riesz–Thorin 插值界 $\|F_N\|_{\ell^p \to \ell^{p'}} \le N^{\frac{1}{2} - \frac{1}{p}}$（$p \in \{1, 1.25, 1.5, 1.75, 2\}$）及标准基向量 $e_0$ 精确取等。

@@ -212,7 +212,76 @@ $$
 
 **证明.** (1) $\operatorname{Inf}$ 单：设 $f\colon G/N \to M^N$ 为交叉同态，且其拉回 $f\circ\pi$ 为主交叉同态：$f(\pi(g)) = gm - m$。取 $g \in N$ 得 $nm = m$ 对一切 $n \in N$ 成立，即 $m \in M^N$，故 $f$ 本身在 $Z^1(G/N, M^N)$ 中是主交叉同态。$\operatorname{Res} \circ \operatorname{Inf} = 0$ 是因为拉回的交叉同态在 $N$ 上取值 $f(1) = 0$。反之设 $f \in Z^1(G, M)$ 在 $N$ 上为主交叉同态：$f(n) = nm_0 - m_0$。令 $f' = f - d^0 m_0$，它与 $f$ 同类且 $f'|_N = 0$。于是 $f'(gn) = f'(g) + gf'(n) = f'(g)$，$f'$ 在陪集 $gN$ 上为常值；又 $ng \in gN$，故 $f'(g) = f'(ng) = f'(n) + nf'(g) = nf'(g)$，即 $f'(g) \in M^N$。因此 $f'$ 来自交叉同态 $G/N \to M^N$，即 $[f] \in \operatorname{im}\operatorname{Inf}$。
 
-  (2) 将在第 6.3 节由 Lyndon–Hochschild–Serre 谱序列导出（推论 6.31）。 $\blacksquare$
+  (2) 将在第 6.3 节由 Lyndon–Hochschild–Serre 谱序列导出（推论 6.38）。 $\blacksquare$
+
+### 6.1.5 群同调、Tate 上同调与杯积
+
+与群上同调对偶的是群同调；对有限群，二者可经范数映射首尾拼接成双向无限的 Tate 上同调，而杯积则赋予上同调以分次环结构。
+
+> [!NOTE] 定义 6.13（群同调）
+> 设 $M$ 为左 ${\mathbb{Z}}[G]$-模，把 ${\mathbb{Z}}$ 视为平凡右 ${\mathbb{Z}}[G]$-模。定义 $G$ 以 $M$ 为系数的第 $n$ 个**群同调群**（group homology）为
+>
+> $$
+> H_n(G, M) \coloneqq \operatorname{Tor}_n^{{\mathbb{Z}}[G]}({\mathbb{Z}}, M) \qquad (n \ge 0).
+> $$
+>
+>   它是右正合的**余不变量**（coinvariants）函子 $M \mapsto M_G \coloneqq M/\langle gm - m : g \in G,\ m \in M \rangle \cong {\mathbb{Z}} \otimes_{{\mathbb{Z}}[G]} M$ 的左导出函子，可用标准分解 $P_\bullet \otimes_{{\mathbb{Z}}[G]} M$ 计算。
+
+> [!IMPORTANT] 命题 6.14（低次群同调与 Hopf 公式）
+> (1) $H_0(G, M) = M_G$。(2) $H_1(G, {\mathbb{Z}}) \cong G^{\mathrm{ab}} = G/[G, G]$。(3) 若 $G \cong F/R$（$F$ 为自由群），则有 **Hopf 公式** $H_2(G, {\mathbb{Z}}) \cong (R \cap [F, F])/[F, R]$；当 $G$ 有限时，由万有系数定理（第 5.3 节定理 5.35），Schur 乘子满足 $H^2(G, {\mathbb{C}}^\times) \cong \operatorname{Hom}(H_2(G, {\mathbb{Z}}), {\mathbb{C}}^\times) \cong H_2(G, {\mathbb{Z}})$（非典范）。
+
+**证明要点.** (1) 由 $\operatorname{Tor}_0$ 的定义即得。(2) 记增广理想 $I_G \coloneqq \operatorname{ker}(\varepsilon \colon {\mathbb{Z}}[G] \to {\mathbb{Z}})$。对短正合列 $0 \to I_G \to {\mathbb{Z}}[G] \to {\mathbb{Z}} \to 0$ 施以 $-\otimes_{{\mathbb{Z}}[G]} {\mathbb{Z}}$，因 ${\mathbb{Z}}[G]$ 自由且 ${\mathbb{Z}} \otimes_{{\mathbb{Z}}[G]} {\mathbb{Z}} \cong {\mathbb{Z}}$，得 $H_1(G, {\mathbb{Z}}) = \operatorname{Tor}_1^{{\mathbb{Z}}[G]}({\mathbb{Z}}, {\mathbb{Z}}) \cong \operatorname{ker}(I_G \otimes_{{\mathbb{Z}}[G]} {\mathbb{Z}} \to {\mathbb{Z}}[G] \otimes_{{\mathbb{Z}}[G]} {\mathbb{Z}}) = I_G/I_G^2$。由恒等式 $(gh - 1) - (g - 1) - (h - 1) = (g - 1)(h - 1) \in I_G^2$ 知 $g \mapsto (g - 1) \bmod I_G^2$ 诱导群同态 $G^{\mathrm{ab}} \to I_G/I_G^2$，其逆由 $g - 1 \mapsto g \bmod [G, G]$ 给出。(3) Hopf 公式可对扩张 $1 \to R \to F \to G \to 1$ 应用同调型 LHS 五项正合列（利用自由群满足 $H_2(F, {\mathbb{Z}}) = 0$ 与 $H_1(F, {\mathbb{Z}}) = F^{\mathrm{ab}}$）直接推出；有限群的最后同构因 $H_2(G, {\mathbb{Z}})$ 有限且 ${\mathbb{C}}^\times$ 可除。 $\blacksquare$
+
+有限指数子群 $H \le G$ 的同调转移（限制）映射 $\mathrm{tr} \colon H_1(G, {\mathbb{Z}}) \to H_1(H, {\mathbb{Z}})$（即下文 Tate 上同调中的限制映射 $\mathrm{Res} \colon \widehat{H}^{-2}(G, {\mathbb{Z}}) \to \widehat{H}^{-2}(H, {\mathbb{Z}})$）恰好就是第 2.1 节定义 2.15 的转移同态 $V_{G \to H} \colon G^{\mathrm{ab}} \to H^{\mathrm{ab}}$。
+
+当 $G$ 有限时，范数元 $\operatorname{N}_G \coloneqq \sum_{g \in G} g \in {\mathbb{Z}}[G]$ 零化 $I_G M$ 且像落入 $M^G$，从而诱导出范数映射 $\overline{\operatorname{N}}_G \colon M_G \to M^G$。沿 $\overline{\operatorname{N}}_G$ 将群同调与群上同调拼接，便得到 Tate 上同调。
+
+> [!NOTE] 定义 6.15（Tate 上同调）
+> 设 $G$ 为有限群，$M$ 为 $G$-模。对任意整数 $n \in {\mathbb{Z}}$，定义 **Tate 上同调群**（Tate cohomology group）为
+>
+> $$
+> \widehat{H}^n(G, M) \coloneqq \begin{cases}
+>       H^n(G, M), & n \ge 1, \\
+>       \operatorname{coker}(\overline{\operatorname{N}}_G) = M^G / \operatorname{N}_G M, & n = 0, \\
+>       \operatorname{ker}(\overline{\operatorname{N}}_G) = \operatorname{ker}(\operatorname{N}_G \colon M \to M) / I_G M, & n = -1, \\
+>       H_{-n-1}(G, M), & n \le -2.
+>     \end{cases}
+> $$
+
+等价地，将 ${\mathbb{Z}}$ 的投射分解 $P_\bullet \to {\mathbb{Z}}$ 与其 ${\mathbb{Z}}$-对偶 ${\mathbb{Z}} \to P^\bullet = \operatorname{Hom}_{\mathbb{Z}}(P_\bullet, {\mathbb{Z}})$ 沿复合 $P_0 \xrightarrow{\varepsilon} {\mathbb{Z}} \xrightarrow{\varepsilon^*} P_0^*$ 拼接成覆盖一切整数次的无环自由 ${\mathbb{Z}}[G]$-复形（**完全分解**，complete resolution）$F_\bullet$，则 $\widehat{H}^n(G, M) \cong H^n(\operatorname{Hom}_{{\mathbb{Z}}[G]}(F_\bullet, M))$ 对一切 $n \in {\mathbb{Z}}$ 统一成立。于是每个 $G$-模短正合列 $0 \to M' \to M \to M'' \to 0$ 皆诱导双向无限长正合列 $\cdots \to \widehat{H}^{-1}(G, M'') \to \widehat{H}^0(G, M') \to \widehat{H}^0(G, M) \to \widehat{H}^0(G, M'') \to \widehat{H}^1(G, M') \to \cdots$。特别地，对有限循环群 $G = \langle\sigma\rangle$，命题 6.8 的周期性延拓到全体整数：$\widehat{H}^{k+2}(G, M) \cong \widehat{H}^k(G, M)$（$\forall\, k \in {\mathbb{Z}}$）。
+
+在局部类域论（第 11.3 节）中，设 $L/K$ 为局部域的有限 Galois 扩张、$G = \operatorname{Gal}(L/K)$，局部基本类 $u_{L/K} \in H^2(G, L^\times)$（$H^2(G, L^\times) \cong \tfrac{1}{[L:K]}{\mathbb{Z}}/{\mathbb{Z}}$ 的生成元）经下述杯积诱导对一切 $n \in {\mathbb{Z}}$ 成立的 **Tate 同构** $\widehat{H}^n(G, {\mathbb{Z}}) \xrightarrow{\sim} \widehat{H}^{n+2}(G, L^\times)$；取 $n = -2$ 即得局部 Artin 互反同构：
+
+$$
+\begin{aligned}
+    G^{\mathrm{ab}} &= H_1(G, {\mathbb{Z}}) = \widehat{H}^{-2}(G, {\mathbb{Z}}) \\
+    &\xrightarrow{\;\sim\;} \widehat{H}^0(G, L^\times) = K^\times/\operatorname{N}_{L/K}(L^\times).
+  \end{aligned}
+$$
+
+> [!NOTE] 定义 6.16（杯积）
+> 设 $M, N$ 为 $G$-模，$M \otimes_{\mathbb{Z}} N$ 配备对角 $G$-作用 $g(m \otimes n) = gm \otimes gn$。对非齐次上链 $f \in C^p(G, M)$ 与 $h \in C^q(G, N)$，定义其**杯积**（cup product）$f \smile h \in C^{p+q}(G, M \otimes_{\mathbb{Z}} N)$ 为
+>
+> $$
+> \begin{aligned}
+>       &(f \smile h)(g_1, \dots, g_{p+q}) \\
+>       &\quad \coloneqq f(g_1, \dots, g_p) \otimes (g_1 \cdots g_p)\, h(g_{p+1}, \dots, g_{p+q}).
+>     \end{aligned}
+> $$
+
+> [!IMPORTANT] 命题 6.17（杯积的 Leibniz 法则与上同调环）
+> (1) 对 $f \in C^p(G, M)$、$h \in C^q(G, N)$，有 $d(f \smile h) = (df) \smile h + (-1)^p f \smile (dh)$，故杯积下降为双线性配对
+>
+> $$
+> \smile \colon H^p(G, M) \times H^q(G, N) \longrightarrow H^{p+q}(G, M \otimes_{\mathbb{Z}} N)
+> $$
+>
+>   （有限群上并可一致延拓至全部整数次的 Tate 上同调）。
+>   (2) 杯积满足结合律、以 $1 \in H^0(G, {\mathbb{Z}})$ 为单位元，且在交换因子 $M \otimes N \xrightarrow{\sim} N \otimes M$ 下**分次交换**：$a \smile b = (-1)^{pq} b \smile a$（$a \in H^p, b \in H^q$）。特别地，当 $R$ 为平凡 $G$-作用的交换环时，与乘法 $R \otimes_{\mathbb{Z}} R \to R$ 复合使 $H^\bullet(G, R) = \bigoplus_{n \ge 0} H^n(G, R)$ 成为分次交换 $R$-代数。
+
+**证明要点.** (1) 由 (6.1) 展开 $(df) \smile h + (-1)^p f \smile (dh)$ 在 $(g_1, \dots, g_{p+q+1})$ 处的值：前一项的末项 $(-1)^{p+1} f(g_1, \dots, g_p) \otimes (g_1\cdots g_{p+1})h(g_{p+2}, \dots, g_{p+q+1})$ 与后一项的首项 $(-1)^p f(g_1, \dots, g_p) \otimes (g_1\cdots g_p)\bigl(g_{p+1}h(g_{p+2}, \dots, g_{p+q+1})\bigr)$ 恰好抵消，其余各项逐一拼成 $d(f \smile h)$。(2) 结合律直接由定义验证；分次交换性来自标准分解上对角逼近 $\Delta \colon P_\bullet \to P_\bullet \otimes_{\mathbb{Z}} P_\bullet$ 与其交换版本链同伦（比较定理，第 5.3 节引理 5.28）。 $\blacksquare$
+
+例如：$H^\bullet({\mathbb{Z}}/n, {\mathbb{Z}}) \cong {\mathbb{Z}}[u]/(nu)$（$\deg u = 2$），与生成元 $u$ 作杯积恰给出有限循环群 Tate 上同调的 $2$-周期同构 $\widehat{H}^k \xrightarrow{\sim} \widehat{H}^{k+2}$；$H^\bullet({\mathbb{Z}}/2, {\mathbb{F}}_2) \cong {\mathbb{F}}_2[x]$（$\deg x = 1$）；而对奇素数 $p$，分次交换性迫使一次元平方为零，故 $H^\bullet({\mathbb{Z}}/p, {\mathbb{F}}_p) \cong \bigwedge_{{\mathbb{F}}_p}(y) \otimes_{{\mathbb{F}}_p} {\mathbb{F}}_p[x]$（$\deg y = 1, \deg x = 2$）。
 
 ## 6.2 Hochschild（上）同调
 
@@ -220,7 +289,7 @@ $$
 
 ### 6.2.1 包络代数与 Hochschild 复形
 
-> [!NOTE] 定义 6.13（包络代数与 Hochschild（上）同调）
+> [!NOTE] 定义 6.18（包络代数与 Hochschild（上）同调）
 > $A$ 的**包络代数**（enveloping algebra）是 $A^e = A \otimes A^{\mathrm{op}}$。$A$-双模 $M$ 等同于左 $A^e$-模：$(a \otimes b)m = amb$；也等同于右 $A^e$-模：$m(a \otimes b) = bma$。乘法 $\mu\colon A^e \to A$，$a \otimes b \mapsto ab$ 是左 $A^e$-模满同态。定义 $A$ 以 $M$ 为系数的 **Hochschild 同调**与 **Hochschild 上同调**为
 >
 > $$
@@ -229,7 +298,7 @@ $$
 >
 >   其中 $\operatorname{Tor}$ 的第一个变元 $A$ 按上述方式视为右 $A^e$-模：$x(a \otimes b) = bxa$。简记 $\mathit{HH}_n(A) = \mathit{HH}_n(A, A)$、$\mathit{HH}^n(A) = \mathit{HH}^n(A, A)$。
 
-> [!IMPORTANT] 命题 6.14（$A$ 的 Bar 分解）
+> [!IMPORTANT] 命题 6.19（$A$ 的 Bar 分解）
 > 令 $B_n = A^{\otimes(n+2)}$，以外侧两个因子作为 $A$-双模，
 >
 > $$
@@ -240,7 +309,7 @@ $$
 
 **证明.** $b'$ 是双模同态，$b'b' = 0$ 的验证与引理 6.2 相同（两次相邻收缩的符号抵消）。令 $s(a_0 \otimes \cdots \otimes a_{n+1}) = 1 \otimes a_0 \otimes \cdots \otimes a_{n+1}$（$k$-线性），$s(a) = 1 \otimes a$。$b's$ 的 $i = 0$ 项为恒等，其余各项恰为 $-sb'$，故 $b's + sb' = \mathrm{id}$（在 $B_0$ 上为 $b's + s\mu = \mathrm{id}$），且 $\mu s = \mathrm{id}$：增广复形作为 $k$-向量空间复形可缩，从而正合。$B_n = A \otimes A^{\otimes n} \otimes A$ 作为 $A^e$-模同构于 $A^e \otimes A^{\otimes n}$，而 $A^{\otimes n}$ 是自由 $k$-模，故 $B_n$ 是自由 $A^e$-模。 $\blacksquare$
 
-> [!IMPORTANT] 命题 6.15（Hochschild 复形）
+> [!IMPORTANT] 命题 6.20（Hochschild 复形）
 > 令 $C^n(A, M) = \operatorname{Hom}_k(A^{\otimes n}, M)$（$C^0 = M$），
 >
 > $$
@@ -265,20 +334,20 @@ $$
 
 **证明.** $A^e$-线性映射 $F\colon A \otimes A^{\otimes n} \otimes A \to M$ 由 $f(a_1, \dots, a_n) = F(1 \otimes a_1 \otimes \cdots \otimes a_n \otimes 1)$ 决定，逆为 $F(a_0 \otimes \cdots \otimes a_{n+1}) = a_0 f(a_1, \dots, a_n)a_{n+1}$，故 $\operatorname{Hom}_{A^e}(B_n, M) \cong C^n(A, M)$。把 $b'$ 作用于 $1 \otimes a_1 \otimes \cdots \otimes a_{n+1} \otimes 1$：$i = 0$ 项给出 $a_1 \otimes a_2 \otimes \cdots \otimes 1$，对应 $a_1 f(a_2, \dots)$；$1 \le i \le n$ 项对应 $(-1)^i f(\dots, a_ia_{i+1}, \dots)$；$i = n + 1$ 项给出 $1 \otimes a_1 \otimes \cdots \otimes a_n \otimes a_{n+1}$，对应 $(-1)^{n+1}f(a_1, \dots, a_n)a_{n+1}$。这就是 (6.3)。同调情形同理：把 $B_\bullet$ 视为右 $A^e$-模的分解（$x(a \otimes b) = bxa$），用 $B_n \otimes_{A^e} M \cong M \otimes A^{\otimes n}$，$(a_0 \otimes x \otimes a_{n+1}) \otimes m \mapsto a_{n+1}ma_0 \otimes x$，$b'$ 变为 $b$。 $\blacksquare$
 
-> **注 6.16（群代数）**：
+> **注 6.21（群代数）**：
   对群代数 $A = k[G]$，有 $\mathit{HH}^n(k[G], M) \cong H^n(G, M^{\mathrm{ad}})$，其中 $M^{\mathrm{ad}}$ 是 $M$ 配以共轭作用 $g \cdot m = gmg^{-1}$。证明要点：$k[G]^{\mathrm{op}} \cong k[G]$（$g \mapsto g^{-1}$），故 $k[G]^e \cong k[G \times G]$，双模 $M$ 成为 $G \times G$-模 $(g, h)m = gmh^{-1}$；$k[G]$ 作为 $k[G \times G]$-模是对角子群 $\Delta \cong G$ 上平凡模的诱导模 $k[G \times G] \otimes_{k[\Delta]} k$（$G \times G$ 在 $G$ 上传递作用，$1$ 的稳定子群为 $\Delta$），再由 Shapiro 引理的诱导模形式 $\operatorname{Ext}^n_{k[G \times G]}(k[G \times G] \otimes_{k[\Delta]} k, M) \cong \operatorname{Ext}^n_{k[\Delta]}(k, M)$（证明与引理 6.10 相同，用 $\otimes$–$\operatorname{Hom}$ 伴随）即得，$\Delta$ 在 $M$ 上的作用正是共轭。因此 Hochschild 上同调是群上同调在一般结合代数上的推广。
 
 ### 6.2.2 低次 Hochschild 上同调与形变
 
 由 (6.3)，$(\delta m)(a) = am - ma$，$(\delta f)(a, b) = af(b) - f(ab) + f(a)b$，$(\delta\varphi)(a, b, c) = a\varphi(b, c) - \varphi(ab, c) + \varphi(a, bc) - \varphi(a, b)c$。立即得到：
 
-> [!IMPORTANT] 命题 6.17（零次与一次）
+> [!IMPORTANT] 命题 6.22（零次与一次）
 > $\mathit{HH}^0(A, M) = \{m \in M \mid am = ma,\ \forall a\}$，特别地 $\mathit{HH}^0(A) = Z(A)$ 为中心；$\mathit{HH}^1(A, M) = \operatorname{Der}_k(A, M)/\operatorname{InnDer}(A, M)$ 为**外导子**（outer derivation）之群，其中 $\operatorname{InnDer}$ 由内导子 $a \mapsto am - ma$ 组成；$\mathit{HH}_0(A, M) = M/[A, M]$，特别地 $\mathit{HH}_0(A) = A/[A, A]$。若 $A$ 交换，则 $\mathit{HH}^1(A) = \operatorname{Der}_k(A)$。
 
-> [!NOTE] 定义 6.18（无穷小形变）
+> [!NOTE] 定义 6.23（无穷小形变）
 > 记 $\mu(a, b) = ab$。$A$ 的**无穷小形变**（infinitesimal deformation）是 $A[t]/(t^2) = A \oplus tA$ 上形如 $\mu_t = \mu + t\mu_1$ 的 $k[t]/(t^2)$-双线性结合乘法，其中 $\mu_1 \in C^2(A, A)$。两个无穷小形变 $\mu + t\mu_1$ 与 $\mu + t\mu_1'$ **等价**，若存在 $k[t]/(t^2)$-线性映射 $\phi = \mathrm{id} + t\phi_1$（$\phi_1 \in C^1(A, A)$）使 $\phi(\mu_t'(a, b)) = \mu_t(\phi(a), \phi(b))$。
 
-> [!IMPORTANT] 定理 6.19（$\mathit{HH}^2$ 分类无穷小形变）
+> [!IMPORTANT] 定理 6.24（$\mathit{HH}^2$ 分类无穷小形变）
 > $\mu + t\mu_1$ 结合当且仅当 $\delta\mu_1 = 0$；两个无穷小形变等价当且仅当 $\mu_1' - \mu_1 \in \operatorname{im}\delta$。因此无穷小形变的等价类与 $\mathit{HH}^2(A)$ 一一对应，平凡形变对应 $0$。
 
 **证明.** 模 $t^2$ 展开：$(a \ast b) \ast c = (ab)c + t\bigl(\mu_1(ab, c) + \mu_1(a, b)c\bigr)$，$a \ast (b \ast c) = a(bc) + t\bigl(\mu_1(a, bc) + a\mu_1(b, c)\bigr)$。二者相等当且仅当 $a\mu_1(b, c) - \mu_1(ab, c) + \mu_1(a, bc) - \mu_1(a, b)c = 0$，即 $\delta\mu_1 = 0$。对等价：$\phi$ 必可逆（逆为 $\mathrm{id} - t\phi_1$），且
@@ -294,20 +363,20 @@ $$
 
 与定理 6.7 平行，$\mathit{HH}^2(A, M)$ 还分类 $A$ 被双模 $M$ 的 **Hochschild 扩张**：$k$-代数满同态 $E \to A$，其核 $I$ 满足 $I^2 = 0$ 并作为 $A$-双模同构于 $M$；取 $k$-线性截面，乘法的偏差给出 2-上循环，证明与群的情形逐字平行，从略。
 
-形变可以继续推进。**形式形变**（formal deformation）是 $A[[t]]$ 上的 $k[[t]]$-双线性结合乘法 $\mu_t = \mu + \sum_{i \ge 1} t^i\mu_i$（$\mu_i \in C^2(A, A)$）；两个形式形变的等价按定义 6.18 的方式定义，只是 $\phi = \mathrm{id} + \sum_{i \ge 1} t^i\phi_i$ 为 $k[[t]]$-线性映射（它自动可逆）。对 $f, g \in C^2(A, A)$ 令 $(f \circ g)(a, b, c) = f(g(a, b), c) - f(a, g(b, c))$。比较 $(a \ast b) \ast c - a \ast (b \ast c)$ 的 $t^n$ 系数，并把 $i = 0$ 或 $j = 0$ 的项归并为 $-\delta\mu_n$，得结合性等价于
+形变可以继续推进。**形式形变**（formal deformation）是 $A[[t]]$ 上的 $k[[t]]$-双线性结合乘法 $\mu_t = \mu + \sum_{i \ge 1} t^i\mu_i$（$\mu_i \in C^2(A, A)$）；两个形式形变的等价按定义 6.23 的方式定义，只是 $\phi = \mathrm{id} + \sum_{i \ge 1} t^i\phi_i$ 为 $k[[t]]$-线性映射（它自动可逆）。对 $f, g \in C^2(A, A)$ 令 $(f \circ g)(a, b, c) = f(g(a, b), c) - f(a, g(b, c))$。比较 $(a \ast b) \ast c - a \ast (b \ast c)$ 的 $t^n$ 系数，并把 $i = 0$ 或 $j = 0$ 的项归并为 $-\delta\mu_n$，得结合性等价于
 
 $$
 \delta\mu_n = \sum_{i + j = n,\ i, j \ge 1} \mu_i \circ \mu_j \qquad (n \ge 1). \tag{6.4}
 $$
 
-> [!IMPORTANT] 定理 6.20（Gerstenhaber 障碍理论）
+> [!IMPORTANT] 定理 6.25（Gerstenhaber 障碍理论）
 > 设 $\mu_1, \dots, \mu_{n-1}$ 使 (6.4) 对 $1, \dots, n - 1$ 成立（即 $\mu + \sum_{i<n} t^i\mu_i$ 模 $t^n$ 结合）。则 $\mathrm{Ob}_n = \sum_{i+j=n,\, i,j\ge1} \mu_i \circ \mu_j$ 是 Hochschild 3-上循环，且存在 $\mu_n$ 使乘法模 $t^{n+1}$ 结合当且仅当 $[\mathrm{Ob}_n] = 0 \in \mathit{HH}^3(A)$。特别地：若 $\mathit{HH}^3(A) = 0$，每个 2-上循环 $\mu_1$ 都可延拓为形式形变；若 $\mathit{HH}^2(A) = 0$，每个形式形变都等价于平凡形变（称 $A$ **刚性**，rigid）。
 
-**证明要点.** “当且仅当”直接来自 (6.4)。关键是 $\delta\mathrm{Ob}_n = 0$。Gerstenhaber 在 $C^\bullet(A, A)$ 上引入预李积 $f \circ g = \sum_i \pm f(\dots, g(\dots), \dots)$ 与括号 $[f, g] = f \circ g - (-1)^{(p-1)(q-1)}g \circ f$（$f \in C^p$，$g \in C^q$），它使 $C^{\bullet+1}(A, A)$ 成为分次李代数，且 $\delta f = (-1)^{q-1}[\mu, f]$；结合性等价于 $\mu_t \circ \mu_t = 0$（$\operatorname{char} k \ne 2$ 时即 $[\mu_t, \mu_t] = 0$）。于是 $\mathrm{Ob}_n$ 是各 $\mu_i \circ \mu_j$ 之和。Gerstenhaber 给出了用 $f \circ \delta g$、$\delta f \circ g$ 与杯积表示 $\delta(f \circ g)$ 的公式；对 $\mathrm{Ob}_n$ 求和时杯积项成对抵消，再代入低阶方程 $\delta\mu_j = \sum \mu_a \circ \mu_b$，$\delta\mathrm{Ob}_n$ 化为形如 $(\mu_a \circ \mu_b) \circ \mu_c - \mu_a \circ (\mu_b \circ \mu_c)$（$a + b + c = n$）的结合子之和，由预李恒等式（结合子关于后两个变元对称）而相消。刚性的证明是对 $n$ 归纳：若形变的最低非零项为 $\mu_n$，则由 (6.4)，$\mu_n$ 是 2-上循环，$\mathit{HH}^2(A) = 0$ 给出 $\mu_n = \delta\psi$。重复定理 6.19 的计算可知，以 $\phi = \mathrm{id} - t^n\psi$ 作等价所得的形变 $\mu_t'$（即 $\phi(\mu_t'(a, b)) = \mu_t(\phi(a), \phi(b))$）的 $t^n$ 项为 $\mu_n - \delta\psi = 0$，最低非零项的次数升高；这些等价的无穷复合在 $t$-进拓扑下收敛，给出到平凡形变的等价。 $\blacksquare$
+**证明要点.** “当且仅当”直接来自 (6.4)。关键是 $\delta\mathrm{Ob}_n = 0$。Gerstenhaber 在 $C^\bullet(A, A)$ 上引入预李积 $f \circ g = \sum_i \pm f(\dots, g(\dots), \dots)$ 与括号 $[f, g] = f \circ g - (-1)^{(p-1)(q-1)}g \circ f$（$f \in C^p$，$g \in C^q$），它使 $C^{\bullet+1}(A, A)$ 成为分次李代数，且 $\delta f = (-1)^{q-1}[\mu, f]$；结合性等价于 $\mu_t \circ \mu_t = 0$（$\operatorname{char} k \ne 2$ 时即 $[\mu_t, \mu_t] = 0$）。于是 $\mathrm{Ob}_n$ 是各 $\mu_i \circ \mu_j$ 之和。Gerstenhaber 给出了用 $f \circ \delta g$、$\delta f \circ g$ 与杯积表示 $\delta(f \circ g)$ 的公式；对 $\mathrm{Ob}_n$ 求和时杯积项成对抵消，再代入低阶方程 $\delta\mu_j = \sum \mu_a \circ \mu_b$，$\delta\mathrm{Ob}_n$ 化为形如 $(\mu_a \circ \mu_b) \circ \mu_c - \mu_a \circ (\mu_b \circ \mu_c)$（$a + b + c = n$）的结合子之和，由预李恒等式（结合子关于后两个变元对称）而相消。刚性的证明是对 $n$ 归纳：若形变的最低非零项为 $\mu_n$，则由 (6.4)，$\mu_n$ 是 2-上循环，$\mathit{HH}^2(A) = 0$ 给出 $\mu_n = \delta\psi$。重复定理 6.24 的计算可知，以 $\phi = \mathrm{id} - t^n\psi$ 作等价所得的形变 $\mu_t'$（即 $\phi(\mu_t'(a, b)) = \mu_t(\phi(a), \phi(b))$）的 $t^n$ 项为 $\mu_n - \delta\psi = 0$，最低非零项的次数升高；这些等价的无穷复合在 $t$-进拓扑下收敛，给出到平凡形变的等价。 $\blacksquare$
 
 ### 6.2.3 例子：多项式代数、可分代数与 HKR 定理
 
-#### 例 6.21（多项式代数 $k[x]$）
+#### 例 6.26（多项式代数 $k[x]$）
 
   令 $A = k[x]$，则 $A^e = k[x] \otimes k[x] \cong k[x, y]$（$x \otimes 1 \mapsto x$，$1 \otimes x \mapsto y$），$\mu$ 为 $f(x, y) \mapsto f(x, x)$。$\operatorname{ker}\mu = (x - y)$：对 $y$ 作带余除法 $f(x, y) = (y - x)q(x, y) + f(x, x)$ 即见。又 $x - y$ 是整环 $k[x, y]$ 中的非零元，因而不是零因子，故
   
@@ -315,9 +384,9 @@ $$
 0 \to A^e \xrightarrow{\ x \otimes 1 - 1 \otimes x\ } A^e \xrightarrow{\ \mu\ } A \to 0
 $$
 
-  是长度 $1$ 的自由分解。用它计算：$\mathit{HH}^0(A, M) = \{m \mid xm = mx\}$，$\mathit{HH}^1(A, M) = M/\{xm - mx\}$，$\mathit{HH}^n(A, M) = 0$（$n \ge 2$）。对 $M = A$：$\mathit{HH}^0(A) = \mathit{HH}^1(A) = k[x]$，后者即 $\operatorname{Der}_k(k[x]) = k[x]\,\frac{\mathrm{d}}{\mathrm{d} x}$；同理 $\mathit{HH}_0(A) = \mathit{HH}_1(A) = k[x]$，后者即 Kähler 微分 $k[x]\,\mathrm{d} x$。由 $\mathit{HH}^2(A) = 0$ 与定理 6.20，$k[x]$ 是刚性的。
+  是长度 $1$ 的自由分解。用它计算：$\mathit{HH}^0(A, M) = \{m \mid xm = mx\}$，$\mathit{HH}^1(A, M) = M/\{xm - mx\}$，$\mathit{HH}^n(A, M) = 0$（$n \ge 2$）。对 $M = A$：$\mathit{HH}^0(A) = \mathit{HH}^1(A) = k[x]$，后者即 $\operatorname{Der}_k(k[x]) = k[x]\,\frac{\mathrm{d}}{\mathrm{d} x}$；同理 $\mathit{HH}_0(A) = \mathit{HH}_1(A) = k[x]$，后者即 Kähler 微分 $k[x]\,\mathrm{d} x$。由 $\mathit{HH}^2(A) = 0$ 与定理 6.25，$k[x]$ 是刚性的。
 
-#### 例 6.22（Weyl 代数作为 $k[x, y]$ 的形变）
+#### 例 6.27（Weyl 代数作为 $k[x, y]$ 的形变）
 
   设 $\operatorname{char} k = 0$，$A = k[x, y]$。在 $A[t]$ 上定义
   
@@ -327,26 +396,81 @@ $$
 
   （对多项式只有有限项）。记 $D_{ij}$ 为在三重张量积上对第 $i$ 个因子作 $\partial_x$、第 $j$ 个因子作 $\partial_y$ 的算子，由 Leibniz 法则，$(f \star g) \star h$ 与 $f \star (g \star h)$ 都等于对 $f \otimes g \otimes h$ 作用 $\exp\bigl(t(D_{12} + D_{13} + D_{23})\bigr)$ 后相乘（各 $D_{ij}$ 两两交换），故 $\star$ 结合。其一阶项 $\mu_1(f, g) = \partial_xf\,\partial_yg$ 因而是 2-上循环。它不是上边缘：$A$ 交换时一切 $\delta\phi(a, b) = a\phi(b) - \phi(ab) + \phi(a)b$ 关于 $a, b$ 对称，而 $\mu_1(x, y) = 1 \ne 0 = \mu_1(y, x)$。在 $t = 1$ 处 $x \star y - y \star x = 1$，得到 Weyl 代数。
 
-> [!NOTE] 定义 6.23（可分代数）
+> [!NOTE] 定义 6.28（可分代数）
 > 若 $A$ 作为左 $A^e$-模投射，称 $A$ 为**可分代数**（separable algebra）。
 
-> [!IMPORTANT] 命题 6.24（可分性的刻画与上同调消失）
+> [!IMPORTANT] 命题 6.29（可分性的刻画与上同调消失）
 > 下列条件等价：(i) $A$ 可分；(ii) $\mu\colon A^e \to A$ 作为 $A^e$-模同态可裂；(iii) 存在**可分幂等元**（separability idempotent）$e \in A \otimes A$，满足 $\mu(e) = 1$ 且 $ae = ea$（双模作用 $a(x \otimes y)b = ax \otimes yb$）对一切 $a \in A$ 成立。此时对一切双模 $M$ 与 $n \ge 1$，$\mathit{HH}^n(A, M) = 0$ 且 $\mathit{HH}_n(A, M) = 0$。
 
 **证明.** (i)$\Rightarrow$(ii)：到投射模的满射可裂。(ii)$\Rightarrow$(iii)：若 $\sigma$ 是双模截面，令 $e = \sigma(1)$，则 $ae = \sigma(a) = ea$，$\mu(e) = 1$。(iii)$\Rightarrow$(i)：$\sigma(a) = ae$ 满足 $\sigma(abc) = ab(ce) = ab(ec) = a\sigma(b)c$，是双模截面，故 $A$ 是自由模 $A^e$ 的直和项。$A$ 投射时 $\operatorname{Ext}^n_{A^e}(A, -)$ 与 $\operatorname{Tor}_n^{A^e}(A, -)$ 在 $n \ge 1$ 时为零。 $\blacksquare$
 
-例如：$M_n(k)$ 以 $e = \sum_i E_{i1} \otimes E_{1i}$ 为可分幂等元（$E_{pq}e = E_{p1} \otimes E_{1q} = eE_{pq}$，$\mu(e) = \sum_i E_{ii} = 1$），因此 $M_n(k)$ 到任意双模的导子都是内导子，乘法刚性，平方零扩张都可裂。$\operatorname{char} k$ 不整除 $|G|$ 时，$k[G]$ 以 $e = |G|^{-1}\sum_{g} g \otimes g^{-1}$ 为可分幂等元，这是 Maschke 定理的同调形式。有限可分域扩张 $L/K$ 也是可分 $K$-代数：$L \otimes_K L$ 是有限个域的直积，$\mu$ 是向其中一个直因子的投影。反之 $k[x]$ 与 $k[x]/(x^2)$ 都不可分（例 6.21 与习题 6.2）。
+例如：$M_n(k)$ 以 $e = \sum_i E_{i1} \otimes E_{1i}$ 为可分幂等元（$E_{pq}e = E_{p1} \otimes E_{1q} = eE_{pq}$，$\mu(e) = \sum_i E_{ii} = 1$），因此 $M_n(k)$ 到任意双模的导子都是内导子，乘法刚性，平方零扩张都可裂。$\operatorname{char} k$ 不整除 $|G|$ 时，$k[G]$ 以 $e = |G|^{-1}\sum_{g} g \otimes g^{-1}$ 为可分幂等元，这是 Maschke 定理的同调形式。有限可分域扩张 $L/K$ 也是可分 $K$-代数：$L \otimes_K L$ 是有限个域的直积，$\mu$ 是向其中一个直因子的投影。反之 $k[x]$ 与 $k[x]/(x^2)$ 都不可分（例 6.26 与习题 6.2）。
 
-> [!IMPORTANT] 定理 6.25（Hochschild–Kostant–Rosenberg）
+> [!IMPORTANT] 定理 6.30（Hochschild–Kostant–Rosenberg）
 > 设 $k$ 为域，$A = k[x_1, \dots, x_n]$（更一般地，$A$ 为 $k$ 上有限生成光滑交换代数）。则反对称化映射 $a_0\,\mathrm{d} a_1 \wedge \cdots \wedge \mathrm{d} a_m \mapsto \sum_{\sigma \in S_m} \operatorname{sgn}(\sigma)\, a_0 \otimes a_{\sigma(1)} \otimes \cdots \otimes a_{\sigma(m)}$ 诱导同构 $\Omega^m_{A/k} \cong \mathit{HH}_m(A)$，并有 $\mathit{HH}^m(A) \cong \bigwedge^m_A \operatorname{Der}_k(A)$（$m$ 重多向量场）。对 $A = k[x_1, \dots, x_n]$，$\mathit{HH}^m(A)$ 是秩为 $\binom{n}{m}$ 的自由 $A$-模，基为 $\partial_{i_1} \wedge \cdots \wedge \partial_{i_m}$（$i_1 < \cdots < i_m$）。
 
-**证明要点.** 多项式情形：$A^e \cong k[x_1, \dots, x_n, y_1, \dots, y_n]$，$\operatorname{ker}\mu$ 由正则序列 $x_1 - y_1, \dots, x_n - y_n$ 生成，故其 Koszul 复形 $A^e \otimes \bigwedge^\bullet k^n$ 是 $A$ 的自由 $A^e$-分解（例 6.21 是 $n = 1$ 的情形）。由于 $x_i - y_i$ 在 $A$ 上作用为 $x_i - x_i = 0$，$\operatorname{Hom}_{A^e}(A^e \otimes \bigwedge^m k^n, A) \cong A \otimes \bigwedge^m (k^n)^*$ 上的微分全为零，得 $\mathit{HH}^m(A)$ 为秩 $\binom{n}{m}$ 的自由模；同调情形同理得 $A \otimes \bigwedge^m k^n \cong \Omega^m_{A/k}$。与反对称化映射的比较及光滑情形证明从略。 $\blacksquare$
+**证明要点.** 多项式情形：$A^e \cong k[x_1, \dots, x_n, y_1, \dots, y_n]$，$\operatorname{ker}\mu$ 由正则序列 $x_1 - y_1, \dots, x_n - y_n$ 生成，故其 Koszul 复形 $A^e \otimes \bigwedge^\bullet k^n$ 是 $A$ 的自由 $A^e$-分解（例 6.26 是 $n = 1$ 的情形）。由于 $x_i - y_i$ 在 $A$ 上作用为 $x_i - x_i = 0$，$\operatorname{Hom}_{A^e}(A^e \otimes \bigwedge^m k^n, A) \cong A \otimes \bigwedge^m (k^n)^*$ 上的微分全为零，得 $\mathit{HH}^m(A)$ 为秩 $\binom{n}{m}$ 的自由模；同调情形同理得 $A \otimes \bigwedge^m k^n \cong \Omega^m_{A/k}$。与反对称化映射的比较及光滑情形证明从略。 $\blacksquare$
+
+### 6.2.4 循环同调、Connes $B$-算子与 SBI 长正合列
+
+定理 6.30 把光滑交换代数的 Hochschild 同调识别为微分形式 $\Omega^m_{A/k}$。要在非交换代数上进一步模拟 de Rham 外微分 $\mathrm{d} \colon \Omega^m \to \Omega^{m+1}$ 与 de Rham 上同调，需要引入 Connes 的循环同调。
+
+设 $A$ 为含幺 $k$-代数，记约化 Hochschild 链复形 $\overline{C}_n(A) \coloneqq A \otimes \overline{A}^{\otimes n}$（$\overline{A} \coloneqq A/(k\cdot 1)$），微分仍为命题 6.20 的 $b$（它与 $C_\bullet(A, A)$ 拟同构，从而计算 $\mathit{HH}_n(A)$）。在 $C_n(A) = A^{\otimes(n+1)}$ 上定义带符号**循环置换算子** $t_n(a_0 \otimes \cdots \otimes a_n) \coloneqq (-1)^n a_n \otimes a_0 \otimes \cdots \otimes a_{n-1}$、范数算子 $N_n \coloneqq \sum_{i=0}^{n} t_n^i$ 与退化算子 $s(a_0 \otimes \cdots \otimes a_n) \coloneqq 1 \otimes a_0 \otimes \cdots \otimes a_n$。
+
+> [!NOTE] 定义 6.31（Connes $B$-算子与循环同调）
+> 定义 **Connes $B$-算子**（Connes's $B$-operator）$B \coloneqq (1 - t_{n+1})s N_n \colon C_n(A) \to C_{n+1}(A)$；它在约化复形 $\overline{C}_\bullet(A)$ 上简化为
+>
+> $$
+> \begin{aligned}
+>       &B(a_0 \otimes a_1 \otimes \cdots \otimes a_n) \\
+>       &\quad = \sum_{i=0}^{n} (-1)^{ni}\, 1 \otimes a_i \otimes \cdots \otimes a_n \otimes a_0 \otimes \cdots \otimes a_{i-1}.
+>     \end{aligned}
+> $$
+>
+>   直接验证得 $b^2 = 0$、$B^2 = 0$ 且 $bB + Bb = 0$。构造第一象限 **$(b, B)$-双复形** $\mathcal{B}(A)$：对 $q \ge p \ge 0$ 令 $\mathcal{B}_{p,q}(A) \coloneqq \overline{C}_{q-p}(A)$（其余为零），竖直微分为 $b \colon \mathcal{B}_{p,q} \to \mathcal{B}_{p,q-1}$，水平微分为 $B \colon \mathcal{B}_{p,q} \to \mathcal{B}_{p-1,q}$。定义 $A$ 的**循环同调**（cyclic homology）为该双复形全复形的同调：
+>
+> $$
+> HC_n(A) \coloneqq H_n\bigl(\mathrm{Tot}\,\mathcal{B}(A)\bigr) \qquad (n \ge 0).
+> $$
+
+当 $\operatorname{char} k = 0$ 时，$HC_n(A)$ 也可更简明地用 **Connes 商复形** $C^\lambda_n(A) \coloneqq C_n(A)/(1 - t_n)C_n(A)$（$b$ 下降至此商复形）的同调计算：$HC_n(A) \cong H_n(C^\lambda_\bullet(A), b)$。由定义立得 $HC_0(A) = \mathit{HH}_0(A) = A/[A, A]$；对基域 $k$，$\overline{C}_0(k) = k$ 且 $\overline{C}_{>0}(k) = 0$，故 $HC_{2m}(k) \cong k$、$HC_{2m+1}(k) = 0$。
+
+> [!IMPORTANT] 定理 6.32（Connes SBI 长正合列）
+> 对任意含幺 $k$-代数 $A$，存在自然长正合列（**SBI 长正合列**）
+>
+> $$
+> \begin{gathered}
+> \cdots \to \mathit{HH}_n(A) \xrightarrow{\,I\,} HC_n(A) \xrightarrow{\,S\,} HC_{n-2}(A) \\
+>     \xrightarrow{\,B\,} \mathit{HH}_{n-1}(A) \xrightarrow{\,I\,} HC_{n-1}(A) \to \cdots,
+> \end{gathered}
+> $$
+>
+>   其中 $I$ 由 $p = 0$ 列嵌入诱导，$S$ 为次数 $-2$ 的周期性算子，连接同态 $B$ 由 Connes $B$-算子诱导。
+
+**证明.** 在双复形 $\mathcal{B}(A)$ 中，第 $0$ 列 $\mathcal{B}_{0,\bullet}(A) = \overline{C}_\bullet(A)$ 是子双复形；商去第 $0$ 列后，剩余各列 $p \ge 1$ 与 $\mathcal{B}(A)$ 本身同构，但总次数 $p + q$ 向上平移了 $2$（第 $p$ 列变为第 $p - 1$ 列，第 $q$ 行变为第 $q - 1$ 行）。按同调分次平移约定 $C[2]_n \coloneqq C_{n-2}$（与第 17.1 节一致），全复形有短正合列
+  
+$$
+0 \to \overline{C}_\bullet(A) \xrightarrow{\,I\,} \mathrm{Tot}\,\mathcal{B}(A) \xrightarrow{\,S\,} \mathrm{Tot}\,\mathcal{B}(A)[2] \to 0.
+$$
+
+  取其同调长正合列即得 SBI 正合列；由蛇引理，连接同态恰由水平微分 $B \colon \mathcal{B}_{1,q} \to \mathcal{B}_{0,q}$ 诱导。 $\blacksquare$
+
+在 $\operatorname{char} k = 0$ 且 $A$ 为光滑交换 $k$-代数时，定理 6.30 将 $\mathit{HH}_n(A)$ 识别为 $\Omega^n_{A/k}$，而 Connes $B$-算子恰好对应外微分 $\mathrm{d} \colon \Omega^n_{A/k} \to \Omega^{n+1}_{A/k}$（例如 $B(a_0) = 1 \otimes a_0 \leftrightarrow \mathrm{d} a_0$）。由 $(b, B)$-双复形可得 Loday–Quillen 分解
+
+$$
+\begin{aligned}
+    HC_n(A) &\cong \Omega^n_{A/k}/\mathrm{d}\Omega^{n-1}_{A/k} \\
+    &\quad \oplus H^{n-2}_{\mathrm{dR}}(A) \oplus H^{n-4}_{\mathrm{dR}}(A) \oplus \cdots,
+  \end{aligned}
+$$
+
+沿周期性算子 $S$ 取逆极限所得的周期循环同调 $HP_\bullet(A)$ 恰复原 $A$ 的代数 de Rham 上同调（按奇偶次折叠）。由此，循环同调成为非交换几何中的 de Rham 理论，并与代数 $K$-理论之间通过 Dennis 迹与 Chern 特征相连。
 
 ## 6.3 谱序列工具箱
 
 ### 6.3.1 滤过复形的谱序列与收敛
 
-> [!NOTE] 定义 6.26（谱序列）
+> [!NOTE] 定义 6.33（谱序列）
 > （上同调型）**谱序列**（spectral sequence）是一族双分次对象 $E_r^{p,q}$（$r \ge r_0$）连同微分 $d_r\colon E_r^{p,q} \to E_r^{p+r,\, q-r+1}$，$d_r^2 = 0$，以及同构 $E_{r+1}^{p,q} \cong \operatorname{ker} d_r / \operatorname{im} d_r$（在 $(p, q)$ 处）。称第 $r$ 个双分次对象为第 $r$ **页**（page）。若 $E_r^{p,q} = 0$ 对 $p < 0$ 或 $q < 0$ 成立，称其为**第一象限**（first-quadrant）谱序列。
 
 设 $C^\bullet$ 为阿贝尔群（或任意阿贝尔范畴中）的上链复形，带递减滤过 $\cdots \supseteq F^pC^\bullet \supseteq F^{p+1}C^\bullet \supseteq \cdots$，$d(F^pC^n) \subseteq F^pC^{n+1}$。它诱导 $H^n(C)$ 上的滤过 $F^pH^n(C) = \operatorname{im}\bigl(H^n(F^pC) \to H^n(C)\bigr)$。称滤过**有界**（bounded），若对每个 $n$ 存在 $a \le b$ 使 $F^aC^n = C^n$、$F^bC^n = 0$。令
@@ -360,7 +484,7 @@ $$
 
 其中约定 $Z_{-1}^{p,q} = F^pC^{p+q}$。
 
-> [!IMPORTANT] 定理 6.27（滤过复形的谱序列）
+> [!IMPORTANT] 定理 6.34（滤过复形的谱序列）
 > 上述 $E_r^{p,q}$ 连同由 $d$ 诱导的 $d_r$ 构成谱序列，且：
 >
 > 1. $E_0^{p,q} = \operatorname{gr}^pC^{p+q} = F^pC^{p+q}/F^{p+1}C^{p+q}$，$d_0$ 为诱导微分；$E_1^{p,q} = H^{p+q}(\operatorname{gr}^pC)$，$d_1$ 是短正合列 $0 \to \operatorname{gr}^{p+1}C \to F^pC/F^{p+2}C \to \operatorname{gr}^pC \to 0$ 的连接同态。
@@ -370,13 +494,13 @@ $$
 
 最常用的来源是**双复形**（double complex）：$K^{p,q}$ 带 $d_h\colon K^{p,q} \to K^{p+1,q}$、$d_v\colon K^{p,q} \to K^{p,q+1}$，$d_h^2 = d_v^2 = 0$，$d_hd_v + d_vd_h = 0$。全复形 $\mathrm{Tot}^n = \bigoplus_{p+q=n}K^{p,q}$，$d = d_h + d_v$。按列滤过 $F^p\mathrm{Tot}^n = \bigoplus_{i \ge p}K^{i,\,n-i}$ 得 $E_1^{p,q} = H_v^q(K^{p,\bullet})$、$E_2^{p,q} = H_h^pH_v^q(K)$；按行滤过得另一个谱序列，其 $E_2$ 页为先取水平上同调再取竖直上同调。$K$ 位于第一象限时两种滤过都有界，两个谱序列都收敛到 $H^\bullet(\mathrm{Tot})$。
 
-#### 例 6.28（$\operatorname{Ext}$ 的平衡性）
+#### 例 6.35（$\operatorname{Ext}$ 的平衡性）
 
   设 $P_\bullet \to M$ 为投射分解，$N \to I^\bullet$ 为内射分解，$K^{p,q} = \operatorname{Hom}(P_p, I^q)$（竖直微分适当加符号）。按列滤过：$\operatorname{Hom}(P_p, -)$ 正合，故 $E_1^{p,q}$ 只在 $q = 0$ 处非零，等于 $\operatorname{Hom}(P_p, N)$，于是 $E_2 = E_\infty$ 集中在一行，$H^n(\mathrm{Tot}) \cong H^n(\operatorname{Hom}(P_\bullet, N))$。按行滤过：$\operatorname{Hom}(-, I^q)$ 正合，同理 $H^n(\mathrm{Tot}) \cong H^n(\operatorname{Hom}(M, I^\bullet))$。因此用投射分解第一变元与用内射分解第二变元算出的 $\operatorname{Ext}^n(M, N)$ 一致（第 5.3 节）。原则是：$E_2$ 页集中在一行或一列时，谱序列直接给出全复形的上同调。
 
 ### 6.3.2 边缘映射与五项正合列
 
-> [!IMPORTANT] 命题 6.29（边缘映射与五项正合列）
+> [!IMPORTANT] 命题 6.36（边缘映射与五项正合列）
 > 设 $E_2^{p,q} \Rightarrow H^{p+q}$ 为收敛的第一象限谱序列。则：
 >
 > 1. 有**边缘映射**（edge map）$E_2^{p,0} \twoheadrightarrow E_\infty^{p,0} \hookrightarrow H^p$ 与 $H^q \twoheadrightarrow E_\infty^{0,q} \hookrightarrow E_2^{0,q}$；
@@ -391,7 +515,7 @@ $$
 
 ### 6.3.3 Lyndon–Hochschild–Serre 谱序列
 
-> [!IMPORTANT] 定理 6.30（Lyndon–Hochschild–Serre 谱序列）
+> [!IMPORTANT] 定理 6.37（Lyndon–Hochschild–Serre 谱序列）
 > 设 $N$ 为 $G$ 的正规子群，$M$ 为 $G$-模，$G/N$ 按第 6.1 节所述的共轭作用作用于 $H^q(N, M)$。则存在收敛的第一象限谱序列
 >
 > $$
@@ -400,10 +524,10 @@ $$
 >
 >   其边缘映射 $E_2^{p,0} = H^p(G/N, M^N) \to H^p(G, M)$ 为膨胀，$H^q(G, M) \to E_2^{0,q} = H^q(N, M)^{G/N}$ 为限制。
 
-**证明要点.** 这是 Grothendieck 复合函子谱序列的特例：若 $\Phi\colon \mathcal{A} \to \mathcal{B}$、$\Psi\colon \mathcal{B} \to \mathcal{C}$ 为阿贝尔范畴间的左正合函子，$\mathcal{A}, \mathcal{B}$ 有足够内射对象，且 $\Phi$ 把内射对象映为 $\Psi$-零调对象，则有收敛谱序列 $R^p\Psi(R^q\Phi(X)) \Rightarrow R^{p+q}(\Psi\Phi)(X)$；它来自对复形 $\Phi(I^\bullet)$ 取 Cartan–Eilenberg 内射分解所得双复形的两种滤过（例 6.28 是同一思想的最简情形）。取 $\Phi = (-)^N\colon {\mathbf{Mod}}_{{\mathbb{Z}}[G]} \to {\mathbf{Mod}}_{{\mathbb{Z}}[G/N]}$，$\Psi = (-)^{G/N}$，则 $\Psi\Phi = (-)^G$。内射 ${\mathbb{Z}}[G]$-模限制为内射 ${\mathbb{Z}}[N]$-模（限制函子有正合左伴随 ${\mathbb{Z}}[G] \otimes_{{\mathbb{Z}}[N]} -$），故 $R^q\Phi(M) = H^q(N, M)$，其 $G/N$-作用与共轭作用一致（验证从略）。若 $I$ 为内射 $G$-模，则对 $G/N$-模 $X$ 有 $\operatorname{Hom}_{G/N}(X, I^N) = \operatorname{Hom}_G(X, I)$ 关于 $X$ 正合，故 $I^N$ 是内射 $G/N$-模。边缘映射的识别从略。 $\blacksquare$
+**证明要点.** 这是 Grothendieck 复合函子谱序列的特例：若 $\Phi\colon \mathcal{A} \to \mathcal{B}$、$\Psi\colon \mathcal{B} \to \mathcal{C}$ 为阿贝尔范畴间的左正合函子，$\mathcal{A}, \mathcal{B}$ 有足够内射对象，且 $\Phi$ 把内射对象映为 $\Psi$-零调对象，则有收敛谱序列 $R^p\Psi(R^q\Phi(X)) \Rightarrow R^{p+q}(\Psi\Phi)(X)$；它来自对复形 $\Phi(I^\bullet)$ 取 Cartan–Eilenberg 内射分解所得双复形的两种滤过（例 6.35 是同一思想的最简情形）。取 $\Phi = (-)^N\colon {\mathbf{Mod}}_{{\mathbb{Z}}[G]} \to {\mathbf{Mod}}_{{\mathbb{Z}}[G/N]}$，$\Psi = (-)^{G/N}$，则 $\Psi\Phi = (-)^G$。内射 ${\mathbb{Z}}[G]$-模限制为内射 ${\mathbb{Z}}[N]$-模（限制函子有正合左伴随 ${\mathbb{Z}}[G] \otimes_{{\mathbb{Z}}[N]} -$），故 $R^q\Phi(M) = H^q(N, M)$，其 $G/N$-作用与共轭作用一致（验证从略）。若 $I$ 为内射 $G$-模，则对 $G/N$-模 $X$ 有 $\operatorname{Hom}_{G/N}(X, I^N) = \operatorname{Hom}_G(X, I)$ 关于 $X$ 正合，故 $I^N$ 是内射 $G/N$-模。边缘映射的识别从略。 $\blacksquare$
 
-> [!IMPORTANT] 推论 6.31（五项正合列与膨胀–限制）
-> 在定理 6.30 的记号下有正合列
+> [!IMPORTANT] 推论 6.38（五项正合列与膨胀–限制）
+> 在定理 6.37 的记号下有正合列
 >
 > $$
 > \begin{aligned}
@@ -414,18 +538,18 @@ $$
 >
 >   其中 $\operatorname{tg} = d_2$ 称为**超渡**（transgression）。若 $H^j(N, M) = 0$（$1 \le j \le n - 1$），则 $0 \to H^n(G/N, M^N) \to H^n(G, M) \to H^n(N, M)^{G/N}$ 正合。
 
-**证明.** 对定理 6.30 的谱序列应用命题 6.29 (2) 与 (3)。后者也完成了定理 6.12 (2) 的证明。 $\blacksquare$
+**证明.** 对定理 6.37 的谱序列应用命题 6.36 (2) 与 (3)。后者也完成了定理 6.12 (2) 的证明。 $\blacksquare$
 
 把 $G$ 视为离散群时，分类空间 $BG$ 是 $K(G,1)$（卷四·第 14 章）。此时 $H^n(G,{\mathbb{Z}})\cong H^n(BG;{\mathbb{Z}})$。纤维化 $BN \to BG \to B(G/N)$ 的 Serre 谱序列（卷四·第 11 章）给出 LHS 谱序列，其中要保留商群对纤维上同调的作用。
 
 ### 6.3.4 算例：${\mathbb{Z}}/p^2$ 与 ${\mathbb{Z}}/p \times {\mathbb{Z}}/p$
 
-> [!IMPORTANT] 命题 6.32
+> [!IMPORTANT] 命题 6.39
 > 设 $p$ 为素数，${\mathbb{F}}_p$ 为平凡模。则对一切 $j \ge 0$，$H^j({\mathbb{Z}}/p^2, {\mathbb{F}}_p) \cong {\mathbb{F}}_p$，$H^j({\mathbb{Z}}/p \times {\mathbb{Z}}/p, {\mathbb{F}}_p) \cong {\mathbb{F}}_p^{\,j+1}$。
 
 **证明.** 第一式即例 6.9 (b)（$p \mid p^2$）。对第二式，设 $C = \langle\sigma\rangle$、$C' = \langle\sigma'\rangle$ 为 $p$ 阶循环群，$Q_\bullet, Q'_\bullet$ 为命题 6.8 的周期分解。全复形 $T = Q \otimes_{\mathbb{Z}} Q'$ 由自由 ${\mathbb{Z}}[C] \otimes {\mathbb{Z}}[C'] = {\mathbb{Z}}[C \times C']$-模组成；$Q, Q'$ 是自由交换群的复形且同调都只有零次的 ${\mathbb{Z}}$，由 ${\mathbb{Z}}$ 上的 Künneth 公式，$T$ 的同调也只有零次的 ${\mathbb{Z}}$，故 $T$ 是 ${\mathbb{Z}}$ 的自由 ${\mathbb{Z}}[C \times C']$-分解，$T_j$ 是 $j + 1$ 个 ${\mathbb{Z}}[C \times C']$ 的直和。$\operatorname{Hom}_{C \times C'}(T_j, {\mathbb{F}}_p) \cong {\mathbb{F}}_p^{\,j+1}$，其微分由乘以 $\sigma - 1$、$\operatorname{N}$、$\sigma' - 1$、$\operatorname{N}'$ 诱导，在 ${\mathbb{F}}_p$ 上依次作用为 $0, p, 0, p$，全为零。 $\blacksquare$
 
-#### 例 6.33（相同的 $E_2$ 页，不同的微分）
+#### 例 6.40（相同的 $E_2$ 页，不同的微分）
 
   取 $G_1 = {\mathbb{Z}}/p \times {\mathbb{Z}}/p \supseteq N_1 = {\mathbb{Z}}/p \times 0$，$G_2 = {\mathbb{Z}}/p^2 \supseteq N_2 = p{\mathbb{Z}}/p^2$。两种情形下 $N \cong G/N \cong {\mathbb{Z}}/p$，且 $G$ 交换、系数平凡，故 $G/N$ 在 $H^b(N, {\mathbb{F}}_p)$ 上作用平凡。为避免与素数 $p$ 混淆，记双次数为 $(a, b)$：
   
@@ -436,7 +560,7 @@ $$
   两个 $E_2$ 页完全相同。对 $G_1$，总次数 $j$ 的 $E_2$ 项维数之和为 $j + 1 = \dim H^j(G_1, {\mathbb{F}}_p)$，而 $E_\infty^{a,b}$ 是 $E_2^{a,b}$ 的子商，故 $E_\infty = E_2$，一切微分为零。对 $G_2$，$\dim H^j(G_2, {\mathbb{F}}_p) = 1 < j + 1$（$j \ge 1$），必有非零微分。五项正合列给出最低的一个：$H^1(G_2, {\mathbb{F}}_p) = \operatorname{Hom}({\mathbb{Z}}/p^2, {\mathbb{F}}_p) \cong {\mathbb{F}}_p$，单射 $\operatorname{Inf}\colon H^1(G_2/N_2, {\mathbb{F}}_p) \to H^1(G_2, {\mathbb{F}}_p)$ 在一维空间之间，因而是同构；于是 $\operatorname{Res} = 0$（任一同态 ${\mathbb{Z}}/p^2 \to {\mathbb{F}}_p$ 在 $p{\mathbb{Z}}/p^2$ 上为零），$\operatorname{tg} = d_2\colon E_2^{0,1} \to E_2^{2,0}$ 是同构，$\operatorname{Inf}\colon H^2(G_2/N_2, {\mathbb{F}}_p) \to H^2(G_2, {\mathbb{F}}_p)$ 为零。直观上，$E_2^{2,0}$ 的生成元是扩张 $0 \to N_2 \to {\mathbb{Z}}/p^2 \to {\mathbb{Z}}/p \to 0$ 的类（例 6.9 (d)），把它拉回到 $G_2$ 上后，对角映射 $g \mapsto (g, g)$ 给出拉回扩张的截面，故膨胀后变为零。取 $p = 2$ 得 $H^j({\mathbb{Z}}/2 \times {\mathbb{Z}}/2, {\mathbb{F}}_2)$ 的维数 $1, 2, 3, \dots$，与第 6.4 节的计算一致。
 
 > [!WARNING] $E_\infty$ 只给出分次对象：扩张问题
-> 谱序列收敛只说明 $H^n$ 有一个滤过，其分次块是 $E_\infty^{p,n-p}$；由分次块复原 $H^n$ 本身还需解扩张问题。以整系数为例：对 $G = {\mathbb{Z}}/4$ 与 $G = {\mathbb{Z}}/2 \times {\mathbb{Z}}/2$，取 $N \cong {\mathbb{Z}}/2$，由例 6.9 (a)，$H^q({\mathbb{Z}}/2, {\mathbb{Z}}) = {\mathbb{Z}}, 0, {\mathbb{Z}}/2, 0, \dots$，两者在总次数 $2$ 处都有 $E_2^{2,0} = {\mathbb{Z}}/2$、$E_2^{1,1} = 0$、$E_2^{0,2} = {\mathbb{Z}}/2$，且相关微分的源或靶 $E_2^{0,1}, E_2^{2,1}, E_2^{3,0}$ 都为零，故 $E_\infty$ 相同，都给出 $0 \to {\mathbb{Z}}/2 \to H^2(G, {\mathbb{Z}}) \to {\mathbb{Z}}/2 \to 0$。但由 $0 \to {\mathbb{Z}} \to {\mathbb{Q}} \to {\mathbb{Q}}/{\mathbb{Z}} \to 0$ 及 $H^n(G, {\mathbb{Q}}) = 0$（定理 6.11）得 $H^2(G, {\mathbb{Z}}) \cong H^1(G, {\mathbb{Q}}/{\mathbb{Z}}) = \operatorname{Hom}(G, {\mathbb{Q}}/{\mathbb{Z}})$，它对 ${\mathbb{Z}}/4$ 是 ${\mathbb{Z}}/4$，对 ${\mathbb{Z}}/2 \times {\mathbb{Z}}/2$ 是 $({\mathbb{Z}}/2)^2$。系数为域时只需维数，扩张问题不出现，这正是例 6.33 用 ${\mathbb{F}}_p$ 系数的原因。
+> 谱序列收敛只说明 $H^n$ 有一个滤过，其分次块是 $E_\infty^{p,n-p}$；由分次块复原 $H^n$ 本身还需解扩张问题。以整系数为例：对 $G = {\mathbb{Z}}/4$ 与 $G = {\mathbb{Z}}/2 \times {\mathbb{Z}}/2$，取 $N \cong {\mathbb{Z}}/2$，由例 6.9 (a)，$H^q({\mathbb{Z}}/2, {\mathbb{Z}}) = {\mathbb{Z}}, 0, {\mathbb{Z}}/2, 0, \dots$，两者在总次数 $2$ 处都有 $E_2^{2,0} = {\mathbb{Z}}/2$、$E_2^{1,1} = 0$、$E_2^{0,2} = {\mathbb{Z}}/2$，且相关微分的源或靶 $E_2^{0,1}, E_2^{2,1}, E_2^{3,0}$ 都为零，故 $E_\infty$ 相同，都给出 $0 \to {\mathbb{Z}}/2 \to H^2(G, {\mathbb{Z}}) \to {\mathbb{Z}}/2 \to 0$。但由 $0 \to {\mathbb{Z}} \to {\mathbb{Q}} \to {\mathbb{Q}}/{\mathbb{Z}} \to 0$ 及 $H^n(G, {\mathbb{Q}}) = 0$（定理 6.11）得 $H^2(G, {\mathbb{Z}}) \cong H^1(G, {\mathbb{Q}}/{\mathbb{Z}}) = \operatorname{Hom}(G, {\mathbb{Q}}/{\mathbb{Z}})$，它对 ${\mathbb{Z}}/4$ 是 ${\mathbb{Z}}/4$，对 ${\mathbb{Z}}/2 \times {\mathbb{Z}}/2$ 是 $({\mathbb{Z}}/2)^2$。系数为域时只需维数，扩张问题不出现，这正是例 6.40 用 ${\mathbb{F}}_p$ 系数的原因。
 
 ## 6.4 符号与形式化镜像
 
@@ -515,7 +639,7 @@ print("V4 extensions by F2:", dict(Counter(types)))
 print("normalized Q8 cocycle:", cls[types.index("Q8")].reshape(4, 4).tolist())
 ```
 
-  **运行结果**。前五行输出依次为 $(\dim H^1, \dim H^2) = (1, 1)$（${\mathbb{Z}}/4$，${\mathbb{F}}_2$）、$(2, 3)$（${\mathbb{Z}}/2 \times {\mathbb{Z}}/2$，${\mathbb{F}}_2$）、$(1, 1)$（$S_3$，${\mathbb{F}}_2$）、$(0, 0)$（$S_3$，平凡模 ${\mathbb{F}}_3$）、$(1, 1)$（$S_3$，符号模 ${\mathbb{F}}_3$）。前两行与例 6.9 (b)、命题 6.32 一致；平凡系数时 $H^1 = \operatorname{Hom}(G, {\mathbb{F}}_p)$，故 $S_3$ 对 ${\mathbb{F}}_2$ 给出 $1$（符号同态）、对 ${\mathbb{F}}_3$ 给出 $0$。$H^2(S_3, {\mathbb{F}}_3) = 0$ 与习题 6.5 的谱序列论证相符；而符号模给出 $H^2(S_3, {\mathbb{F}}_3^{\operatorname{sgn}}) \cong {\mathbb{F}}_3$，其非零类由 $18$ 阶二面体群 $D_9$ 实现：$D_9$ 的 $3$ 阶子群 $\langle r^3\rangle$ 正规，商为 $S_3$，反射作用为取逆，且 $D_9$ 的 $3$ 阶元都在 $\langle r^3\rangle$ 中，故没有补群。第六行 `Z/4 carry cocycle is a coboundary: False` 说明进位上循环（对应扩张 ${\mathbb{Z}}/8$）生成 $H^2({\mathbb{Z}}/4, {\mathbb{F}}_2)$。第七行 `{'C2\^{}3': 1, 'C4xC2': 3, 'D4': 3, 'Q8': 1}` 正是误区盒中所述的 $1 + 3 + 3 + 1$ 分布。最后一行给出 $Q_8$ 类的正规化代表；按 $2a + b \leftrightarrow (a, b)$ 编号读表，它是双线性型 $c((a, b), (a', b')) = aa' + ab' + bb'$，其对角 $c(g, g) = a^2 + ab + b^2$ 在三个非单位元上都等于 $1$，即每个非单位元的提升都是 $4$ 阶元，这刻画了 $Q_8$。
+  **运行结果**。前五行输出依次为 $(\dim H^1, \dim H^2) = (1, 1)$（${\mathbb{Z}}/4$，${\mathbb{F}}_2$）、$(2, 3)$（${\mathbb{Z}}/2 \times {\mathbb{Z}}/2$，${\mathbb{F}}_2$）、$(1, 1)$（$S_3$，${\mathbb{F}}_2$）、$(0, 0)$（$S_3$，平凡模 ${\mathbb{F}}_3$）、$(1, 1)$（$S_3$，符号模 ${\mathbb{F}}_3$）。前两行与例 6.9 (b)、命题 6.39 一致；平凡系数时 $H^1 = \operatorname{Hom}(G, {\mathbb{F}}_p)$，故 $S_3$ 对 ${\mathbb{F}}_2$ 给出 $1$（符号同态）、对 ${\mathbb{F}}_3$ 给出 $0$。$H^2(S_3, {\mathbb{F}}_3) = 0$ 与习题 6.5 的谱序列论证相符；而符号模给出 $H^2(S_3, {\mathbb{F}}_3^{\operatorname{sgn}}) \cong {\mathbb{F}}_3$，其非零类由 $18$ 阶二面体群 $D_9$ 实现：$D_9$ 的 $3$ 阶子群 $\langle r^3\rangle$ 正规，商为 $S_3$，反射作用为取逆，且 $D_9$ 的 $3$ 阶元都在 $\langle r^3\rangle$ 中，故没有补群。第六行 `Z/4 carry cocycle is a coboundary: False` 说明进位上循环（对应扩张 ${\mathbb{Z}}/8$）生成 $H^2({\mathbb{Z}}/4, {\mathbb{F}}_2)$。第七行 `{'C2\^{}3': 1, 'C4xC2': 3, 'D4': 3, 'Q8': 1}` 正是误区盒中所述的 $1 + 3 + 3 + 1$ 分布。最后一行给出 $Q_8$ 类的正规化代表；按 $2a + b \leftrightarrow (a, b)$ 编号读表，它是双线性型 $c((a, b), (a', b')) = aa' + ab' + bb'$，其对角 $c(g, g) = a^2 + ab + b^2$ 在三个非单位元上都等于 $1$，即每个非单位元的提升都是 $4$ 阶元，这刻画了 $Q_8$。
 
 ——
 
@@ -577,10 +701,10 @@ theorem section_hom_iff (f : G -> M) :
 ——
 
 > [!NOTE] 分类不变量账本与跨章贯通
-> - **群扩张**：交换核、作用给定的扩张 $1 \to M \to E \to G \to 1$ 在等价下由 $H^2(G, M)$ 中的类完全分类，可裂扩张对应 $0$；可裂扩张中补群的共轭类由 $H^1(G, M)$ 完全分类；非交换核的扩张另有 $H^3(G, Z(N))$ 中的障碍。互素情形 $H^n = 0$ 给出 Schur–Zassenhaus 定理的交换核情形（习题 6.3，第 2.2 节）。
-> - **代数形变**：无穷小形变在等价下由 $\mathit{HH}^2(A)$ 分类，延拓的障碍在 $\mathit{HH}^3(A)$，$\mathit{HH}^2(A) = 0$ 蕴含刚性；$\mathit{HH}^1$ 是外导子，$\mathit{HH}^0$ 是中心。可分代数（如 $M_n(k)$、$\operatorname{char} k$ 不整除 $|G|$ 时的 $k[G]$、可分域扩张）对一切系数满足 $\mathit{HH}^{\ge 1} = 0$；光滑交换代数的 $\mathit{HH}^\bullet$ 由 HKR 定理给出为多向量场。交换代数的形变与余切复形见第 17 章。
-> - **计算工具**：$H^n = \operatorname{Ext}^n$（第 5.3 节）可由标准分解、周期分解或 Koszul 分解计算；循环群上同调 $2$-周期；有限群上同调被 $|G|$ 零化；LHS 谱序列与五项正合列把 $G$ 的上同调拆成 $N$ 与 $G/N$ 的上同调，但 $E_\infty$ 只确定分次对象。
-> - **跨章接口**：$H^1(\operatorname{Gal}(L/K), L^\times) = 0$ 即 Hilbert 定理 90（第 8.2 节）；$H^2(\operatorname{Gal}(L/K), L^\times)$ 是相对 Brauer 群，循环情形化为范数商，是类域论的上同调表述（第 11.3 节）；导出函子与导出范畴分别见卷一·第 10、17 章。Serre 谱序列与分类空间 $BG$ 分别见卷四·第 11、14 章。
+> - **群（上）同调、Tate 上同调与杯积**：交换核、作用给定的群扩张由 $H^2(G, M)$ 分类，补群共轭类由 $H^1(G, M)$ 分类；对偶的群同调满足 $H_1(G, {\mathbb{Z}}) \cong G^{\mathrm{ab}}$ 与 Hopf 公式 $H_2(G, {\mathbb{Z}}) \cong (R \cap [F, F])/[F, R]$（有限群时对应 Schur 乘子，第 3.2 节）。对有限群，Tate 上同调 $\widehat{H}^n(G, M)$ 沿范数映射统一正负次数；杯积赋予 $H^\bullet(G, R)$ 分次交换代数结构，并在局部类域论中借基本类诱导 Tate 同构与局部 Artin 互反律（第 11.3 节）。
+> - **代数形变与循环同调**：无穷小形变由 $\mathit{HH}^2(A)$ 分类，障碍在 $\mathit{HH}^3(A)$，$\mathit{HH}^1$ 是外导子，$\mathit{HH}^0$ 是中心；可分代数满足 $\mathit{HH}^{\ge 1} = 0$；光滑交换代数的 $\mathit{HH}_\bullet$ 与 $\mathit{HH}^\bullet$ 由 HKR 定理给出为微分形式与多向量场。结合 Connes $B$-算子构造的循环同调 $HC_n(A)$ 经 SBI 长正合列与 $\mathit{HH}_n(A)$ 相连，在光滑交换情形复原 de Rham 上同调。交换代数的形变与余切复形见第 17 章。
+> - **计算工具**：$H^n = \operatorname{Ext}^n$、$H_n = \operatorname{Tor}_n$（第 5.3 节）可由标准分解、周期分解或 Koszul 分解计算；循环群 Tate 上同调在全部整数次上 $2$-周期；有限群上同调被 $|G|$ 零化；LHS 谱序列与五项正合列把 $G$ 的上同调拆成 $N$ 与 $G/N$ 的上同调，但 $E_\infty$ 只确定分次对象。
+> - **跨章接口**：$H^1(\operatorname{Gal}(L/K), L^\times) = 0$ 即 Hilbert 定理 90（第 8.2 节）；$H^2(\operatorname{Gal}(L/K), L^\times)$ 是相对 Brauer 群，循环情形化为范数商；导出函子与导出范畴分别见卷一·第 10、17 章；Serre 谱序列与分类空间 $BG$ 分别见卷四·第 11、14 章。
 
 ## 本章习题
 
@@ -593,6 +717,6 @@ theorem section_hom_iff (f : G -> M) :
 4. **6.4** **[进阶]**
     设 $A = k[x]/(x^2)$，$u = x \otimes 1 - 1 \otimes x$，$v = x \otimes 1 + 1 \otimes x \in A^e$。(a) 证明 $\cdots \xrightarrow{u} A^e \xrightarrow{v} A^e \xrightarrow{u} A^e \xrightarrow{\mu} A \to 0$ 是 $A$ 的自由 $A^e$-分解（提示：$A^e \cong k[x, y]/(x^2, y^2)$ 以 $1, x, y, xy$ 为基）。(b) 由此对一切 $n \ge 0$ 求 $\dim_k \mathit{HH}^n(A)$，分 $\operatorname{char} k = 2$ 与 $\operatorname{char} k \ne 2$ 两种情形，并与习题 6.2 对照。
 5. **6.5** **[挑战]**
-    （$S_3$ 的模 $3$ 上同调）设 $N = A_3 = \langle\sigma\rangle \cong {\mathbb{Z}}/3$，$S_3/N = \langle\bar\tau\rangle \cong {\mathbb{Z}}/2$，系数为平凡模 ${\mathbb{F}}_3$。(a) 用定理 6.30 与定理 6.11 证明 $H^n(S_3, {\mathbb{F}}_3) \cong H^n(N, {\mathbb{F}}_3)^{{\mathbb{Z}}/2}$。(b) $\tau$ 的共轭作用在 $N$ 上为 $\sigma \mapsto \sigma^{-1}$。在命题 6.8 的周期分解 $Q_\bullet$ 上构造满足 $\phi_n(\sigma x) = \sigma^{-1}\phi_n(x)$ 且提升 $\mathrm{id}_{\mathbb{Z}}$ 的链映射，验证可取 $\phi_n(1) = 1, -\sigma^{-1}, -1, \sigma^{-1}$（按 $n \bmod 4 = 0, 1, 2, 3$），并说明它计算了 $\bar\tau$ 在 $H^n(N, {\mathbb{F}}_3) \cong {\mathbb{F}}_3$ 上的作用。(c) 推出：$n \ge 1$ 时，$H^n(S_3, {\mathbb{F}}_3) \cong {\mathbb{F}}_3$ 当且仅当 $n \equiv 0, 3 \pmod 4$，否则为 $0$。
+    （$S_3$ 的模 $3$ 上同调）设 $N = A_3 = \langle\sigma\rangle \cong {\mathbb{Z}}/3$，$S_3/N = \langle\bar\tau\rangle \cong {\mathbb{Z}}/2$，系数为平凡模 ${\mathbb{F}}_3$。(a) 用定理 6.37 与定理 6.11 证明 $H^n(S_3, {\mathbb{F}}_3) \cong H^n(N, {\mathbb{F}}_3)^{{\mathbb{Z}}/2}$。(b) $\tau$ 的共轭作用在 $N$ 上为 $\sigma \mapsto \sigma^{-1}$。在命题 6.8 的周期分解 $Q_\bullet$ 上构造满足 $\phi_n(\sigma x) = \sigma^{-1}\phi_n(x)$ 且提升 $\mathrm{id}_{\mathbb{Z}}$ 的链映射，验证可取 $\phi_n(1) = 1, -\sigma^{-1}, -1, \sigma^{-1}$（按 $n \bmod 4 = 0, 1, 2, 3$），并说明它计算了 $\bar\tau$ 在 $H^n(N, {\mathbb{F}}_3) \cong {\mathbb{F}}_3$ 上的作用。(c) 推出：$n \ge 1$ 时，$H^n(S_3, {\mathbb{F}}_3) \cong {\mathbb{F}}_3$ 当且仅当 $n \equiv 0, 3 \pmod 4$，否则为 $0$。
 6. **6.6** **[编程]**
-    (a) 把第 6.4 节的脚本推广到 $n = 3$，计算 $\dim H^3(S_3, {\mathbb{F}}_3)$ 与 $\dim H^3({\mathbb{Z}}/2 \times {\mathbb{Z}}/2, {\mathbb{F}}_2)$，分别与习题 6.5 和命题 6.32 对照；再计算 $\dim H^n(S_3, {\mathbb{F}}_2)$（$n \le 3$），并利用“到 Sylow $2$-子群的限制在 $2$-准素部分上单”这一事实，解释这些维数都不超过 $1$。(b) 对 $A = {\mathbb{F}}_p[x]/(x^2)$（$p = 2, 3$），以 $1, x$ 为基写出 Hochschild 上链复形 $C^n(A, A) = \operatorname{Hom}(A^{\otimes n}, A)$（$n \le 4$）的微分矩阵，计算 $\dim \mathit{HH}^n(A)$，并与习题 6.4 对照。
+    (a) 把第 6.4 节的脚本推广到 $n = 3$，计算 $\dim H^3(S_3, {\mathbb{F}}_3)$ 与 $\dim H^3({\mathbb{Z}}/2 \times {\mathbb{Z}}/2, {\mathbb{F}}_2)$，分别与习题 6.5 和命题 6.39 对照；再计算 $\dim H^n(S_3, {\mathbb{F}}_2)$（$n \le 3$），并利用“到 Sylow $2$-子群的限制在 $2$-准素部分上单”这一事实，解释这些维数都不超过 $1$。(b) 对 $A = {\mathbb{F}}_p[x]/(x^2)$（$p = 2, 3$），以 $1, x$ 为基写出 Hochschild 上链复形 $C^n(A, A) = \operatorname{Hom}(A^{\otimes n}, A)$（$n \le 4$）的微分矩阵，计算 $\dim \mathit{HH}^n(A)$，并与习题 6.4 对照。

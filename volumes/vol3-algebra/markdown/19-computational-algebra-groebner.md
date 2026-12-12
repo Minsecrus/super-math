@@ -314,7 +314,22 @@ ${\mathcal{O}}_K$ 中作为 ${\mathbb{Z}}$-模秩为 $n$ 的子环称为**序**�
 > **注 19.38（扩大序与 Round 2 算法）**：
   判据不成立时，记 $\bar T = \gcd(\bar F, \bar g, \bar h)$，$U \in {\mathbb{Z}}[x]$ 为 $\bar f/\bar T$ 的提升，则 ${\mathcal{O}}' = {\mathbb{Z}}[\alpha] + p^{-1}U(\alpha){\mathbb{Z}}[\alpha]$ 是序，$[{\mathcal{O}}' : {\mathbb{Z}}[\alpha]] = p^{\deg\bar T}$（证明从略）。对一般的序 ${\mathcal{O}}$，令 $I_p = \{x \in {\mathcal{O}} : x^m \in p{\mathcal{O}} \text{ 对某个 } m\}$ 为 $p$ 的根理想，${\mathcal{O}}' = \{x \in K : xI_p \subseteq I_p\}$，则 ${\mathcal{O}} \subseteq {\mathcal{O}}' \subseteq p^{-1}{\mathcal{O}}$，且 ${\mathcal{O}}$ 是 $p$-极大的当且仅当 ${\mathcal{O}}' = {\mathcal{O}}$（Pohst–Zassenhaus）。证明要点：$p \in I_p$ 给出 $p{\mathcal{O}}' \subseteq {\mathcal{O}}$；行列式技巧给出 ${\mathcal{O}}' \subseteq {\mathcal{O}}_K$；若 ${\mathcal{O}}$ 是 $p$-极大的，则 ${\mathcal{O}}'/{\mathcal{O}}$ 是 ${\mathcal{O}}_K/{\mathcal{O}}$ 中被 $p$ 零化的子群，只能为零。反之若 ${\mathcal{O}}$ 不是 $p$-极大的，取 $\beta \in {\mathcal{O}}_K \setminus {\mathcal{O}}$ 使 $p\beta \in {\mathcal{O}}$；$I_p/p{\mathcal{O}}$ 是有限环 ${\mathcal{O}}/p{\mathcal{O}}$ 的诣零根，故 $I_p^j \subseteq p{\mathcal{O}}$ 对充分大的 $j$ 成立，取使 $\beta I_p^j \subseteq {\mathcal{O}}$ 的最小 $j \ge 1$，则 $\beta I_p^{j-1}$ 中不属于 ${\mathcal{O}}$ 的元素 $\gamma$ 满足 $\gamma I_p \subseteq {\mathcal{O}}$，且 $\gamma I_p$ 中元素的幂落在 $p{\mathcal{O}}_K \cap {\mathcal{O}}$ 中。由 Lying over 定理（第 9.2 节），${\mathcal{O}}$ 的每个含 $p$ 的素理想都是 ${\mathcal{O}}_K$ 的某个素理想与 ${\mathcal{O}}$ 之交，从而包含 $p{\mathcal{O}}_K \cap {\mathcal{O}}$；所以 $p{\mathcal{O}}_K \cap {\mathcal{O}} \subseteq I_p$，于是 $\gamma I_p \subseteq I_p$，$\gamma \in {\mathcal{O}}' \setminus {\mathcal{O}}$。反复以 ${\mathcal{O}}'$ 代替 ${\mathcal{O}}$ 便得到 $p$-极大序，再对 $\operatorname{disc}(f)$ 的每个平方因子素数执行一遍，得到 ${\mathcal{O}}_K$ 的整基；经 Hermite 标准形，整基可取成三角形状 $\omega_i = \bigl(\sum_{j \le i}a_{ij}\alpha^{j-1}\bigr)/N_i$，$a_{ij}, N_i \in {\mathbb{Z}}$。整个算法中通常最费时的一步是分解 $\operatorname{disc}(f)$ 以找出其平方因子。
 
-#### 例 19.39（Dedekind 的三次域）
+> [!NOTE] 定义 19.39（行 Hermite 标准形）
+> 设 $H = (h_{ij}) \in {\mathbb{Z}}^{m \times n}$ 的秩为 $r$。称 $H$ 处于**行 Hermite 标准形**（row Hermite normal form，HNF），若：(1) 前 $r$ 行非零，后 $m - r$ 行为零；(2) 记第 $i$ 行首个非零元所在列为 $j_i$（$1 \le i \le r$），则主元列严格递增 $1 \le j_1 < j_2 < \cdots < j_r \le n$，且每个主元 $h_{i, j_i} > 0$；(3) 对任意 $1 \le k < i \le r$，主元正上方的元素满足 $0 \le h_{k, j_i} < h_{i, j_i}$。
+
+> [!IMPORTANT] 定理 19.40（Hermite 标准形的存在与唯一）
+> 对每个整数矩阵 $A \in {\mathbb{Z}}^{m \times n}$，存在幺模矩阵 $U \in \mathrm{GL}_m({\mathbb{Z}})$ 使 $H = UA$ 处于行 Hermite 标准形，且 $H$ 仅由行格 $L \coloneqq {\mathbb{Z}}^m A \subseteq {\mathbb{Z}}^n$ 唯一确定。特别地：
+>
+> 1. 当 $\operatorname{rank} A = n$ 时，$H$ 的前 $n$ 行构成上三角方阵，给出 $L$ 的规范 ${\mathbb{Z}}$-基，且指数 $[{\mathbb{Z}}^n : L] = \prod_{j=1}^n h_{jj}$；
+> 2. 任意向量 $v \in {\mathbb{Z}}^n$ 属于 $L$，当且仅当按 $i = 1, \dots, r$ 依次以主元 $h_{i, j_i}$ 对 $v$ 作整除消去时每次均整除且最终余向量为零。
+
+**证明.** **存在**。对主元行 $i = 1, \dots, r$ 依次作 $\mathrm{GL}_m({\mathbb{Z}})$ 中的初等整行变换（换行、某行取负、一行的整数倍加到另一行）：在第 $i, \dots, m$ 行中取最左边的非零列 $j_i$；只要该列在 $i, \dots, m$ 行中有至少两个非零元，便取绝对值最小的正元素所在行，用带余除法消去其余行的该列分量，使最小正绝对值严格下降，有限步后仅剩一个非零元，换至第 $i$ 行并化正。随后对每个 $k < i$ 从第 $k$ 行减去 $\lfloor h_{k, j_i}/h_{i, j_i} \rfloor$ 倍第 $i$ 行，使 $0 \le h_{k, j_i} < h_{i, j_i}$；因 $h_{i, j} = 0$（$j < j_i$），这一步不破坏已约化的前序主元列。
+
+  **唯一**。设 $H, H'$ 为行格同为 $L$ 的两个行 Hermite 标准形，其秩必相等。记 $H_1, \dots, H_r$ 为 $H$ 的非零行。对非零向量 $w = \sum_{s=1}^r c_s H_s \in L$，取最小下标 $i_0$ 使 $c_{i_0} \ne 0$，则 $w$ 的首个非零坐标必在第 $j_{i_0}$ 列且为 $c_{i_0} h_{i_0, j_{i_0}}$。由此，全体非零向量 $w \in L$ 的首非零列指标集合恰为 $\{j_1, \dots, j_r\}$，故 $H$ 与 $H'$ 的主元列完全一致；且对每个 $i$，令 $L_{j_i} \coloneqq \{w \in L : w_1 = \cdots = w_{j_i - 1} = 0\}$，则 $h_{i, j_i} = \min\{w_{j_i} > 0 : w \in L_{j_i}\} = h'_{i, j_i}$。再对 $i = r, r - 1, \dots, 1$ 逆向归纳证明 $H_i = H'_i$：设 $t > i$ 时已有 $H_t = H'_t$。由于 $H_i - H'_i \in L_{j_i}$ 且其第 $j_i$ 坐标为零，可写 $H_i - H'_i = \sum_{t = i+1}^r c_t H_t$（$c_t \in {\mathbb{Z}}$）。若系数不全为零，取最小下标 $t_0 > i$ 使 $c_{t_0} \ne 0$，比较第 $j_{t_0}$ 坐标得 $h_{i, j_{t_0}} - h'_{i, j_{t_0}} = c_{t_0} h_{t_0, j_{t_0}}$，但 $|h_{i, j_{t_0}} - h'_{i, j_{t_0}}| < h_{t_0, j_{t_0}}$，矛盾。故 $H_i = H'_i$。最后，(1)(2) 由上三角基与首非零坐标刻画直接得出。 $\blacksquare$
+
+在矩阵消元中，朴素的整行变换可能引起中间系数指数膨胀；当已知满秩格指数的正整数倍数 $D$（例如数域序算法中的 $D = |\operatorname{disc}(f)|$）时，在模 $D$ 意义下执行消元（模行列式 HNF 算法），即可在关于 $m, n$ 与输入位长的多项式时间内算出 $H$，并给出注记注 19.38 中的三角整基。
+
+#### 例 19.41（Dedekind 的三次域）
 
   $f = x^3 + x^2 - 2x + 8$，$\operatorname{disc}(f) = -2012 = -2^2\cdot503$，只需检查 $p = 2$。$\bar f = x^2(x + 1)$，取 $g_1 = x$（$e_1 = 2$），$g_2 = x + 1$，$f - x^2(x + 1) = -2x + 8$，$F = -x + 4$，$\bar F = x$ 被 $\bar g_1$ 整除，故 $2 \mid [{\mathcal{O}}_K : {\mathbb{Z}}[\alpha]]$。$\bar T = x$，$U = x^2 + x$，$\beta = (\alpha^2 + \alpha)/2 \in {\mathcal{O}}_K$，其极小多项式为 $x^3 - 2x^2 + 3x - 10$。${\mathbb{Z}} + {\mathbb{Z}}\alpha + {\mathbb{Z}}\beta$ 的判别式为 $-2012/4 = -503$，无平方因子，故它就是 ${\mathcal{O}}_K$，$d_K = -503$。对二次域 ${\mathbb{Q}}(\sqrt d)$，同样的计算表明 ${\mathbb{Z}}[\sqrt d]$ 是 $2$-极大的当且仅当 $d \not\equiv 1 \pmod 4$，与第 11.1 节一致。
 
@@ -322,7 +337,7 @@ ${\mathcal{O}}_K$ 中作为 ${\mathbb{Z}}$-模秩为 $n$ 的子环称为**序**�
 
 $f = x^n + a_1x^{n-1} + \cdots + a_n$ 的**友矩阵**（companion matrix）$C_f$ 是乘以 $\alpha$ 在基 $1, \alpha, \dots, \alpha^{n-1}$ 下的矩阵：前 $n - 1$ 列为 $e_2, \dots, e_n$，最后一列为 $(-a_n, \dots, -a_1)^\top$。
 
-> [!IMPORTANT] 命题 19.40（范数、迹与判别式的计算）
+> [!IMPORTANT] 命题 19.42（范数、迹与判别式的计算）
 > 设 $g \in {\mathbb{Q}}[x]$，$\beta = g(\alpha)$，$\alpha_1, \dots, \alpha_n$ 为 $f$ 在 ${\mathbb{C}}$ 中的根。则 $\beta$ 的乘法矩阵为 $g(C_f)$，且
 >
 > $$
@@ -341,20 +356,20 @@ $$ $\blacksquare$
 
 **素理想分解。**确定 ${\mathbb{Z}}[\alpha]$ 是 $p$-极大之后（定理 19.37），在 ${\mathbb{F}}_p[x]$ 中分解 $\bar f = \prod_i\bar g_i^{e_i}$，由第 11.2 节的 Dedekind–Kummer 定理，$p{\mathcal{O}}_K = \prod_i(p, g_i(\alpha))^{e_i}$，剩余次数为 $\deg g_i$。$p$ 整除指数时，设 $p{\mathcal{O}}_K = \prod_i{\mathfrak{P}}_i^{e_i}$，改为在整基下计算有限维 ${\mathbb{F}}_p$-代数 ${\mathcal{O}}_K/p{\mathcal{O}}_K \cong \prod_i{\mathcal{O}}_K/{\mathfrak{P}}_i^{e_i}$：它的诣零根非零当且仅当 $p$ 分歧；模去诣零根后的约化代数同构于 $\prod_i{\mathcal{O}}_K/{\mathfrak{P}}_i$，是有限域之积，其各因子可用下一小节 Berlekamp 方法中的子代数 $\{h : h^p = h\}$ 分开。于是素理想分解的核心是有限域上的多项式分解。
 
-#### 例 19.41（判别式相同的两个三次域）
+#### 例 19.43（判别式相同的两个三次域）
 
   $f_1 = x^3 + 10x + 1$ 与 $f_2 = x^3 - 8x + 15$ 的判别式都是 $-4027$（素数），两者的根生成的域 $K_1, K_2$ 都有 ${\mathcal{O}}_{K_i} = {\mathbb{Z}}[\alpha_i]$，$d_{K_i} = -4027$。模 $17$：$f_1$ 不可约，而 $f_2 \equiv (x + 4)(x + 6)(x + 7)$。故 $17$ 在 $K_1$ 中惯性、在 $K_2$ 中完全分裂，两个域不同构：次数与判别式不是数域的完全不变量。模 $4027$ 两者都形如（一次）$\cdot$（一次）$^2$，例如 $f_1 \equiv (x - 403)(x - 1812)^2$，与 $4027 \mid d_K$ 时分歧相符。
 
 同样的模 $p$ 分解也用于计算 Galois 群：若 $p \nmid \operatorname{disc}(f)$，$\bar f$ 的不可约因子次数给出 Galois 群中某个元素在根集上的轮换型（第 8.1 节）。例如 $x^5 - x - 1$（判别式 $2869 = 19\cdot151$）模 $2$ 分解为 $(x^2 + x + 1)(x^3 + x^2 + 1)$、模 $3$ 不可约。后者说明它在 ${\mathbb{Q}}$ 上不可约，Galois 群在 $5$ 个根上传递并含 $5$-轮换；前者给出 $(2, 3)$ 型元素，其立方是对换。素数次传递置换群含对换时必为全对称群，故 Galois 群为 $S_5$。
 
 > [!WARNING] $p$ 整除指数时，$f$ 模 $p$ 的分解不反映 $p$ 的分解
-> 在例 19.39 的域中 $\bar f = x^2(x + 1)$ 有重因子，若照搬 Dedekind–Kummer 定理会得出“$2$ 分歧”。但 $2 \nmid d_K = -503$，$2$ 不分歧。事实上，在整基 $1, \alpha, \beta$ 下 $\alpha^2 = -\alpha + 2\beta$，$\alpha\beta = \alpha - 4$，$\beta^2 = \beta - 2\alpha - 2$，模 $2$ 后 $\bar\alpha^2 = \bar\alpha$，$\bar\beta^2 = \bar\beta$，$\bar\alpha\bar\beta = \bar\alpha$，${\mathcal{O}}_K/2{\mathcal{O}}_K$ 的 $8$ 个元素都是幂等元，故 ${\mathcal{O}}_K/2{\mathcal{O}}_K \cong {\mathbb{F}}_2^3$，$2$ 完全分裂为三个剩余次数为 $1$ 的素理想。更进一步，对任何生成 $K$ 的 $\gamma \in {\mathcal{O}}_K$，若 $2 \nmid [{\mathcal{O}}_K : {\mathbb{Z}}[\gamma]]$，Dedekind–Kummer 定理要求 $\gamma$ 的极小多项式模 $2$ 有三个互异的一次因子，而 ${\mathbb{F}}_2[x]$ 中只有 $x$ 与 $x + 1$ 两个首一一次多项式；所以 $2$ 整除每个 $[{\mathcal{O}}_K : {\mathbb{Z}}[\gamma]]$，${\mathcal{O}}_K$ 不是单生成的（第 11.2 节对同一个域有相同的讨论）。障碍由指数 $[{\mathcal{O}}_K : {\mathbb{Z}}[\alpha]]$ 度量，正确的对象是 ${\mathbb{F}}_p$-代数 ${\mathcal{O}}_K/p{\mathcal{O}}_K$，而不是 $\bar f$。
+> 在例 19.41 的域中 $\bar f = x^2(x + 1)$ 有重因子，若照搬 Dedekind–Kummer 定理会得出“$2$ 分歧”。但 $2 \nmid d_K = -503$，$2$ 不分歧。事实上，在整基 $1, \alpha, \beta$ 下 $\alpha^2 = -\alpha + 2\beta$，$\alpha\beta = \alpha - 4$，$\beta^2 = \beta - 2\alpha - 2$，模 $2$ 后 $\bar\alpha^2 = \bar\alpha$，$\bar\beta^2 = \bar\beta$，$\bar\alpha\bar\beta = \bar\alpha$，${\mathcal{O}}_K/2{\mathcal{O}}_K$ 的 $8$ 个元素都是幂等元，故 ${\mathcal{O}}_K/2{\mathcal{O}}_K \cong {\mathbb{F}}_2^3$，$2$ 完全分裂为三个剩余次数为 $1$ 的素理想。更进一步，对任何生成 $K$ 的 $\gamma \in {\mathcal{O}}_K$，若 $2 \nmid [{\mathcal{O}}_K : {\mathbb{Z}}[\gamma]]$，Dedekind–Kummer 定理要求 $\gamma$ 的极小多项式模 $2$ 有三个互异的一次因子，而 ${\mathbb{F}}_2[x]$ 中只有 $x$ 与 $x + 1$ 两个首一一次多项式；所以 $2$ 整除每个 $[{\mathcal{O}}_K : {\mathbb{Z}}[\gamma]]$，${\mathcal{O}}_K$ 不是单生成的（第 11.2 节对同一个域有相同的讨论）。障碍由指数 $[{\mathcal{O}}_K : {\mathbb{Z}}[\alpha]]$ 度量，正确的对象是 ${\mathbb{F}}_p$-代数 ${\mathcal{O}}_K/p{\mathcal{O}}_K$，而不是 $\bar f$。
 
 ### 19.3.3 有限域上的分解：无平方、不同次与 Berlekamp
 
 设 $q$ 为素数 $p$ 的幂。${\mathbb{F}}_q$ 是完全域，$a \mapsto a^p$ 是 ${\mathbb{F}}_q$ 的自同构，${\mathbb{F}}_q$ 上的不可约多项式都可分（第 7.2–7.3 节）。分解首一的 $f \in {\mathbb{F}}_q[x]$ 分三步：无平方分解、不同次分解、等次分解。
 
-> [!IMPORTANT] 命题 19.42（无平方部分）
+> [!IMPORTANT] 命题 19.44（无平方部分）
 > 设 $f = \prod_iP_i^{a_i}$，$P_i$ 为互异首一不可约多项式。则
 >
 > $$
@@ -367,12 +382,12 @@ $$ $\blacksquare$
 
 由此得到无平方分解算法：令 $u = \gcd(f, f')$，$w = f/u = \prod_{p \nmid a_i}P_i$；反复计算 $y = \gcd(w, u)$，第 $j$ 次得到 $w/y = \prod_{a_i = j,\, p \nmid a_i}P_i$，再以 $y$、$u/y$ 代替 $w$、$u$；当 $w = 1$ 时剩下的 $u$ 满足 $u' = 0$，对系数开 $p$ 次方（$c \mapsto c^{q/p}$，$x^{pk} \mapsto x^k$）后递归。以下设 $f$ 首一无平方因子，$\deg f = n$。
 
-> [!IMPORTANT] 命题 19.43（不同次分解）
+> [!IMPORTANT] 命题 19.45（不同次分解）
 > 令 $f_0 = f$，对 $d = 1, 2, \dots$ 令 $D_d = \gcd(f_{d-1}, x^{q^d} - x)$，$f_d = f_{d-1}/D_d$。则 $D_d$ 是 $f$ 的全部 $d$ 次不可约因子之积。若 $f_d \ne 1$ 且 $\deg f_d < 2(d + 1)$，则 $f_d$ 不可约。
 
 **证明.** 由第 7.3 节，$x^{q^d} - x$ 是 ${\mathbb{F}}_q$ 上全部次数整除 $d$ 的首一不可约多项式之积。归纳地，$f_{d-1}$ 无平方因子且其不可约因子的次数都至少为 $d$，故 $D_d$ 是其中次数恰为 $d$ 的因子之积。$f_d$ 的不可约因子次数都至少为 $d + 1$，若它可约则次数至少为 $2(d + 1)$。$x^{q^d} \bmod f_{d-1}$ 由前一步的结果作一次 $q$ 次幂（反复平方，$O(\log q)$ 次模乘）得到。 $\blacksquare$
 
-> [!IMPORTANT] 定理 19.44（Berlekamp）
+> [!IMPORTANT] 定理 19.46（Berlekamp）
 > 设 $f = P_1\cdots P_r$，$P_i$ 为互异首一不可约多项式，$A = {\mathbb{F}}_q[x]/(f)$。令 $Q = (q_{ij})_{0 \le i, j < n}$，$x^{iq} \equiv \sum_jq_{ij}x^j \pmod f$。
 >
 > 1. $B = \{h \in A : h^q = h\}$ 是 $A$ 的 $r$ 维 ${\mathbb{F}}_q$-子代数，$h = \sum_iv_ix^i$ 属于 $B$ 当且仅当行向量 $v$ 满足 $v(Q - I) = 0$；故 $r = n - \operatorname{rank}(Q - I)$。
@@ -381,7 +396,7 @@ $$ $\blacksquare$
 
 **证明.** 由中国剩余定理 $A \cong \prod_i{\mathbb{F}}_q[x]/(P_i)$，每个因子是有限域 ${\mathbb{F}}_{q^{\deg P_i}}$，其中满足 $c^q = c$ 的元素恰为 ${\mathbb{F}}_q$。故 $B \cong {\mathbb{F}}_q^r$，$\dim B = r$。对 $h = \sum_iv_ix^i$，由 $v_i^q = v_i$ 与 Frobenius 的可加性，$h^q = \sum_iv_ix^{iq} \equiv \sum_j(vQ)_jx^j$，得 (1)。设 $h \in B$ 的分量为 $(c_1, \dots, c_r) \in {\mathbb{F}}_q^r$，则 $P_i \mid h - c$ 当且仅当 $c = c_i$，故 $\gcd(f, h - c) = \prod_{c_i = c}P_i$，乘起来得 $f$；$h \notin {\mathbb{F}}_q$ 即诸 $c_i$ 不全相等，分解非平凡。若每个 $h_l$ 的第 $i$、$j$ 分量都相等，则 $B$ 的每个元素亦然，但 $B \cong {\mathbb{F}}_q^r$ 含第 $i$ 分量为 $1$、其余为 $0$ 的元素，矛盾，得 (3)。 $\blacksquare$
 
-#### 例 19.45（$x^4 + 1$ 在 ${\mathbb{F}}_3$ 上）
+#### 例 19.47（$x^4 + 1$ 在 ${\mathbb{F}}_3$ 上）
 
   $f = x^4 + 1$，$q = 3$：$x^0 = 1$，$x^3$，$x^6 \equiv -x^2$，$x^9 \equiv x$，故 $Q$ 的四行为 $(1,0,0,0)$、$(0,0,0,1)$、$(0,0,2,0)$、$(0,1,0,0)$。$vQ = v$ 化为 $v_2 = 0$，$v_1 = v_3$，故 $r = 2$，$B$ 由 $1$ 与 $h = x^3 + x$ 张成。在 ${\mathbb{F}}_3[x]/(x^2 + x + 2)$ 中 $h \equiv 2$，在 ${\mathbb{F}}_3[x]/(x^2 + 2x + 2)$ 中 $h \equiv 1$，于是 $\gcd(f, h - 1) = x^2 + 2x + 2$，$\gcd(f, h - 2) = x^2 + x + 2$，$\gcd(f, h) = 1$。
 
@@ -391,7 +406,7 @@ $$ $\blacksquare$
 
 不同次分解之后，只需分解不可约因子次数都等于 $d$ 的无平方多项式。
 
-> [!IMPORTANT] 定理 19.46（Cantor–Zassenhaus 等次分解）
+> [!IMPORTANT] 定理 19.48（Cantor–Zassenhaus 等次分解）
 > 设 $q$ 为奇数，$f \in {\mathbb{F}}_q[x]$ 首一无平方因子，$\deg f = n = rd$，$r \ge 2$，其不可约因子 $P_1, \dots, P_r$ 的次数都是 $d$。在 $\deg a < n$ 的多项式中均匀随机地取 $a$，令 $b \equiv a^{(q^d-1)/2} \pmod f$。则 $\gcd(f, a)$ 与 $\gcd(f, b - 1)$ 都不是 $f$ 的真因子的概率等于 $q^{-dr} + 2^{1-r}(1 - q^{-d})^r$，不超过 $2^{1-r} \le \frac12$。
 
 **证明.** 由中国剩余定理，$a \mapsto (a \bmod P_1, \dots, a \bmod P_r)$ 是 $\deg a < n$ 的多项式到 $\prod_i{\mathbb{F}}_q[x]/(P_i) \cong {\mathbb{F}}_{q^d}^r$ 的双射，故各分量 $a_i$ 独立且在 ${\mathbb{F}}_{q^d}$ 中均匀分布。${\mathbb{F}}_{q^d}^\times$ 是偶数阶 $q^d - 1$ 的循环群，$c \mapsto c^{(q^d-1)/2}$ 取值 $\pm1$，取 $1$ 当且仅当 $c$ 是平方，平方元恰有 $(q^d-1)/2$ 个。$\gcd(f, a) = \prod_{a_i = 0}P_i$，$\gcd(f, b - 1) = \prod_{b_i = 1}P_i$。若部分而非全部 $a_i = 0$，前者是真因子。若 $a_i$ 全不为零，则各 $b_i$ 独立地以概率 $\frac12$ 取 $\pm1$，后者不是真因子当且仅当 $b_i$ 全相等，概率为 $2^{1-r}$。$a = 0$ 时两者都不是真因子。合计得失败概率 $q^{-dr} + 2^{1-r}(1 - q^{-d})^r$。由 $(1 - q^{-d})^r \le 1 - q^{-d}$ 与 $q^{-dr} \le 2^{1-r}q^{-d}$（因 $q^d \ge 3$），它不超过 $2^{1-r}$。 $\blacksquare$
@@ -400,7 +415,7 @@ $$ $\blacksquare$
 
 回到 ${\mathbb{Z}}[x]$：模 $p$ 的分解经 Hensel 提升成为模 $p^k$ 的分解。这是第 11.3 节 Hensel 引理在因子层面的形式。
 
-> [!IMPORTANT] 定理 19.47（Hensel 提升）
+> [!IMPORTANT] 定理 19.49（Hensel 提升）
 > 设 $f \in {\mathbb{Z}}[x]$，$p$ 为素数，$g, h \in {\mathbb{Z}}[x]$，$g$ 首一，$f \equiv gh \pmod p$，且 $\bar g, \bar h$ 在 ${\mathbb{F}}_p[x]$ 中互素。则对每个 $k \ge 1$，存在 $g_k, h_k \in {\mathbb{Z}}[x]$，$g_k$ 首一且 $\deg g_k = \deg g$，$g_k \equiv g$，$h_k \equiv h \pmod p$，$f \equiv g_kh_k \pmod{p^k}$；并且 $g_k, h_k$ 模 $p^k$ 唯一。
 
 **证明.** **存在**：对 $k$ 归纳，$k = 1$ 取 $g, h$。设 $g_k, h_k$ 已有，$m = \deg g$，$e = (f - g_kh_k)/p^k \in {\mathbb{Z}}[x]$。取 $s, t$ 使 $\bar s\bar g + \bar t\bar h = 1$。在 ${\mathbb{F}}_p[x]$ 中写 $\bar e\bar t = \bar c\bar g + \bar u$，$\deg\bar u < m$，令 $\bar v = \bar e\bar s + \bar c\bar h$，则 $\bar u\bar h + \bar v\bar g = \bar e$。取 $u, v$ 为提升（$\deg u < m$），令 $g_{k+1} = g_k + p^ku$，$h_{k+1} = h_k + p^kv$。由 $2k \ge k + 1$，
@@ -411,13 +426,103 @@ $$
 
   且 $g_{k+1}$ 首一、次数为 $m$。**唯一**：设 $(g', h')$ 也满足条件，且已知 $g' \equiv g_k$，$h' \equiv h_k \pmod{p^j}$，$1 \le j < k$。写 $g' = g_k + p^ju$，$h' = h_k + p^jv$，$\deg u < m$。由 $g'h' - g_kh_k = p^j(uh_k + vg_k) + p^{2j}uv \equiv 0 \pmod{p^k}$ 得 $\bar u\bar h + \bar v\bar g = 0$，于是 $\bar g \mid \bar u$，由次数 $\bar u = 0$，进而 $\bar v = 0$，即同余对 $p^{j+1}$ 成立。归纳到 $j = k$。 $\blacksquare$
 
-**Zassenhaus 方法**。设 $f \in {\mathbb{Z}}[x]$ 首一且无平方因子（先在 ${\mathbb{Q}}[x]$ 中做无平方分解；首项系数为 $c$ 的 $n$ 次本原多项式 $f$ 经 $c^{n-1}f(x/c)$ 化为首一情形，再把所得因子 $g_j$ 换成 $g_j(cx)$ 的本原部分）。(i) 取素数 $p \nmid \operatorname{disc}(f)$，于是 $\bar f$ 无平方因子；(ii) 在 ${\mathbb{F}}_p[x]$ 中分解 $\bar f = \bar g_1\cdots\bar g_r$；(iii) 反复应用定理 19.47 得 $f \equiv g_1\cdots g_r \pmod{p^k}$，其中 $p^k > 2C$，$C$ 是 $f$ 的首一因子的系数绝对值的上界；(iv) 对 $\{1, \dots, r\}$ 的子集 $S$ 按大小递增，取 $\prod_{i \in S}g_i \bmod p^k$ 的系数落在 $(-p^k/2, p^k/2]$ 中的代表 $G_S$，在 ${\mathbb{Z}}[x]$ 中试除 $f$，成功则记录因子 $G_S$，以 $f/G_S$ 代替 $f$，并从指标集中去掉 $S$。正确性：若 $f = GH$，$G$ 首一，则 $\bar G = \prod_{i \in S}\bar g_i$ 对某个 $S$ 成立，由提升的唯一性 $G \equiv \prod_{i \in S}g_i \pmod{p^k}$，而 $G$ 的系数绝对值不超过 $C < p^k/2$，故 $G = G_S$。系数界可取如下：若 $f = x^n + a_1x^{n-1} + \cdots + a_n$，$B = \max_i|a_i|$，则 $f$ 的复根 $z$ 满足 $|z| < 1 + B$（否则 $|a_1z^{n-1} + \cdots + a_n| \le B\frac{|z|^n - 1}{|z| - 1} < |z|^n$），故 $m$ 次首一因子的 $x^{m-j}$ 项系数不超过 $\binom mj(1 + B)^j$。
+**Zassenhaus 方法**。设 $f \in {\mathbb{Z}}[x]$ 首一且无平方因子（先在 ${\mathbb{Q}}[x]$ 中做无平方分解；首项系数为 $c$ 的 $n$ 次本原多项式 $f$ 经 $c^{n-1}f(x/c)$ 化为首一情形，再把所得因子 $g_j$ 换成 $g_j(cx)$ 的本原部分）。(i) 取素数 $p \nmid \operatorname{disc}(f)$，于是 $\bar f$ 无平方因子；(ii) 在 ${\mathbb{F}}_p[x]$ 中分解 $\bar f = \bar g_1\cdots\bar g_r$；(iii) 反复应用定理 19.49 得 $f \equiv g_1\cdots g_r \pmod{p^k}$，其中 $p^k > 2C$，$C$ 是 $f$ 的首一因子的系数绝对值的上界；(iv) 对 $\{1, \dots, r\}$ 的子集 $S$ 按大小递增，取 $\prod_{i \in S}g_i \bmod p^k$ 的系数落在 $(-p^k/2, p^k/2]$ 中的代表 $G_S$，在 ${\mathbb{Z}}[x]$ 中试除 $f$，成功则记录因子 $G_S$，以 $f/G_S$ 代替 $f$，并从指标集中去掉 $S$。正确性：若 $f = GH$，$G$ 首一，则 $\bar G = \prod_{i \in S}\bar g_i$ 对某个 $S$ 成立，由提升的唯一性 $G \equiv \prod_{i \in S}g_i \pmod{p^k}$，而 $G$ 的系数绝对值不超过 $C < p^k/2$，故 $G = G_S$。系数界可取如下：若 $f = x^n + a_1x^{n-1} + \cdots + a_n$，$B = \max_i|a_i|$，则 $f$ 的复根 $z$ 满足 $|z| < 1 + B$（否则 $|a_1z^{n-1} + \cdots + a_n| \le B\frac{|z|^n - 1}{|z| - 1} < |z|^n$），故 $m$ 次首一因子的 $x^{m-j}$ 项系数不超过 $\binom mj(1 + B)^j$。
 
-#### 例 19.48（$x^4 + 1$ 与 $x^4 + 4$）
+#### 例 19.50（$x^4 + 1$ 与 $x^4 + 4$）
 
   取 $p = 3$（两者判别式为 $2^8$ 与 $2^{14}$）。模 $3$ 两者相同：$x^4 + 1 \equiv x^4 + 4 \equiv (x^2 + x + 2)(x^2 + 2x + 2)$，$r = 2$，可能的首一因子是二次的。对 $x^4 + 1$，$B = 1$，二次首一因子的系数不超过 $\binom2j2^j \le 4$，取 $p^k = 9 > 8$；对 $x^4 + 4$，试除成功本身就给出分解，不需要系数界。提升到模 $9$：$x^4 + 1 \equiv (x^2 + 4x - 1)(x^2 - 4x - 1)$，而 $(x^2 + 4x - 1)(x^2 - 4x - 1) = x^4 - 18x^2 + 1 \ne x^4 + 1$，试除失败，故 $x^4 + 1$ 在 ${\mathbb{Z}}[x]$ 中不可约；$x^4 + 4 \equiv (x^2 - 2x + 2)(x^2 + 2x + 2)$，试除成功，这就是 $x^4 + 4$ 在 ${\mathbb{Z}}[x]$ 中的分解。
 
-步骤 (iv) 在最坏情形下要检查 $2^{r-1}$ 个子集。$x^4 - 10x^2 + 1$（$\sqrt2 + \sqrt3$ 的极小多项式）在 ${\mathbb{Q}}$ 上不可约，但其 Galois 群 $({\mathbb{Z}}/2)^2$ 不含 $4$-轮换，故模每个不整除判别式 $2^{14}\cdot3^2$ 的素数都至少有两个不可约因子（模 $2$、$3$ 时它分别是 $(x + 1)^4$ 与 $(x^2 + 1)^2$）；对 $m$ 个互异素数的平方根之和的极小多项式（次数 $2^m$，Galois 群 $({\mathbb{Z}}/2)^m$），模每个不整除判别式的素数 $p$ 都至少有 $2^{m-1}$ 个因子，重组的代价关于次数是指数的。Lenstra–Lenstra–Lovász 的格基约化算法把重组改写为格中短向量问题，给出 ${\mathbb{Q}}[x]$ 上的多项式时间分解（格基约化见卷五·第 20 章）。
+步骤 (iv) 在最坏情形下要检查 $2^{r-1}$ 个子集。$x^4 - 10x^2 + 1$（$\sqrt2 + \sqrt3$ 的极小多项式）在 ${\mathbb{Q}}$ 上不可约，但其 Galois 群 $({\mathbb{Z}}/2)^2$ 不含 $4$-轮换，故模每个不整除判别式 $2^{14}\cdot3^2$ 的素数都至少有两个不可约因子（模 $2$、$3$ 时它分别是 $(x + 1)^4$ 与 $(x^2 + 1)^2$）；对 $m$ 个互异素数的平方根之和的极小多项式（次数 $2^m$，Galois 群 $({\mathbb{Z}}/2)^m$），模每个不整除判别式的素数 $p$ 都至少有 $2^{m-1}$ 个因子，重组的代价关于次数是指数的。
+
+**LLL 多项式时间分解算法。**为了消除步骤 (iv) 的指数重组瓶颈，Lenstra–Lenstra–Lovász 利用格基约化（卷五·第 20 章）将因子重组转化为低维格中的短向量搜索。对 $u = \sum_j u_j x^j \in {\mathbb{Z}}[x]$，记其 Euclid 范数 $\|u\|_2 \coloneqq \bigl(\sum_j u_j^2\bigr)^{1/2}$。由 Landau–Mignotte 不等式，若 $g \in {\mathbb{Z}}[x]$ 整除 $f \in {\mathbb{Z}}[x]$ 且 $\deg g = s$，则 $\|g\|_2 \le 2^s \|f\|_2$。
+
+> [!IMPORTANT] 定理 19.51（${\mathbb{Z}}[x]$ 上的 LLL 多项式时间分解）
+> 设 $f \in {\mathbb{Z}}[x]$ 为 $n$ 次本原无平方多项式（$n \ge 2$），首项系数为 $a_n > 0$，素数 $p \nmid a_n\operatorname{disc}(f)$。设 $\bar h \in {\mathbb{F}}_p[x]$ 为 $\bar f$ 的一个 $d$ 次首一不可约因子（$d < n$），$h_k \in {\mathbb{Z}}[x]$ 是其按定理 19.49 提升至模 $p^k$ 的首一因子（$h_k \mid f \pmod{p^k}$），其中 $k$ 取使
+>
+> $$
+> p^{kd} > 2^{5n^2/2}\|f\|_2^{2n}
+> $$
+>
+>   成立的最小正整数。对每个试探次数 $m \in \{d, d + 1, \dots, n - 1\}$，在 ${\mathbb{Z}}[x]_{\le m} \cong {\mathbb{Z}}^{m+1}$ 中定义满秩格
+>
+> $$
+> L_m \coloneqq \{u \in {\mathbb{Z}}[x] : \deg u \le m,\ h_k \mid u \pmod{p^k}\},
+> $$
+>
+>   其一组显式 ${\mathbb{Z}}$-基为 $\{p^k, p^k x, \dots, p^k x^{d-1}, h_k, xh_k, \dots, x^{m-d}h_k\}$。按 $m = d, d + 1, \dots, n - 1$ 递增对 $L_m$ 运行 LLL 格基约化并取首基向量 $b_1$：
+>
+> 1. 若存在首次使 $(2^n\|f\|_2)^m \|b_1\|_2^n < p^{kd}$ 成立的 $m$，则 $b_1$ 的本原部分 $\pm g_0$ 恰是 $f$ 在 ${\mathbb{Z}}[x]$ 中满足 $\bar h \mid \bar g_0$ 的唯一本原不可约因子，且 $\deg g_0 = m$；
+> 2. 若对一切 $m < n$ 上述不等式皆不成立，则 $f$ 在 ${\mathbb{Z}}[x]$ 中不可约。
+>
+>   反复提取不可约因子，即可在关于 $n$ 与 $\log\|f\|_2$ 的确定性多项式时间内完成 $f$ 在 ${\mathbb{Z}}[x]$ 中的完全分解。
+
+**证明.** 因 $h_k$ 首一且次数为 $d$，每个 $u \in {\mathbb{Z}}[x]_{\le m}$ 在 ${\mathbb{Z}}[x]$ 中唯一地写为 $u = q h_k + r$（$\deg q \le m - d$，$\deg r < d$），于是 $h_k \mid u \pmod{p^k}$ 当且仅当 $p^k \mid r$，这证明给定集合确为 $L_m$ 的 ${\mathbb{Z}}$-基。
+
+  因 $\bar f$ 无平方因子，$f$ 在 ${\mathbb{Z}}[x]$ 中恰有一个本原不可约因子 $g_0$ 满足 $\bar h \mid \bar g_0$；由 Hensel 提升的唯一性有 $h_k \mid g_0 \pmod{p^k}$。记 $s = \deg g_0 \in [d, n]$，由 Landau–Mignotte 界得 $\|g_0\|_2 \le 2^s \|f\|_2 \le 2^n \|f\|_2$。我们先证关键断言：对任意非零 $u \in L_m$，若 $\|g_0\|_2^m \|u\|_2^s < p^{kd}$，则必有 $g_0 \mid u$。反设 $g_0 \nmid u$，因 $g_0$ 本原不可约，故 $\gcd(g_0, u) = 1$。记 $m' = \deg u \le m$，由引理 19.25(2) 知结式 $\operatorname{Res}(g_0, u) \in {\mathbb{Z}}$ 非零。考虑 Sylvester 线性映射 $\varphi : {\mathbb{Z}}[x]_{<m'} \times {\mathbb{Z}}[x]_{<s} \to {\mathbb{Z}}[x]_{<s+m'}$，$(A, B) \mapsto A g_0 + B u$，其像在 ${\mathbb{Z}}[x]_{<s+m'}$ 中的指数等于 $|\det\varphi| = |\operatorname{Res}(g_0, u)|$。因 $s + m' \ge s \ge d$，自然商映射 $\pi : {\mathbb{Z}}[x]_{<s+m'} \to ({\mathbb{Z}}/p^k{\mathbb{Z}})[x]/(h_k)$ 是满射，且像环的阶为 $p^{kd}$；又因 $h_k$ 模 $p^k$ 同时整除 $g_0$ 与 $u$，故 $\operatorname{im}(\varphi) \subseteq \operatorname{ker}(\pi)$，从而 $p^{kd} \mid |\operatorname{Res}(g_0, u)|$。另一方面，对 Sylvester 矩阵的列应用 Hadamard 不等式（由列向量的 Gram–Schmidt 正交化即得）给出
+  
+$$
+p^{kd} \le |\operatorname{Res}(g_0, u)| \le \|g_0\|_2^{m'} \|u\|_2^s \le \|g_0\|_2^m \|u\|_2^s,
+$$
+
+  与假设矛盾，断言得证。
+
+  现在按 $m = d, \dots, n - 1$ 递增检验。当 $m < s$ 时，$\deg b_1 \le m < \deg g_0$，故 $g_0 \nmid b_1$；由断言与 $\|b_1\|_2 \ge 1$ 必有 $(2^n\|f\|_2)^m \|b_1\|_2^n \ge \|g_0\|_2^m \|b_1\|_2^s \ge p^{kd}$，不等式必不成立。当 $s = n$ 时对一切 $m < n$ 均落入此情形，证得 (2)。若 $s < n$，则当 $m = s$ 时 $g_0 \in L_s \setminus \{0\}$；由 $\operatorname{rank} L_s = s + 1$ 及 LLL 约化基的短向量上界（卷五·第 20 章）得 $\|b_1\|_2 \le 2^{s/2}\|g_0\|_2 \le 2^{3s/2}\|f\|_2$。于是
+  
+$$
+\begin{aligned}
+    (2^n\|f\|_2)^s \|b_1\|_2^n &\le (2^n\|f\|_2)^{n-1}\bigl(2^{3(n-1)/2}\|f\|_2\bigr)^n \\
+    &= 2^{5n(n-1)/2}\|f\|_2^{2n-1} < 2^{5n^2/2}\|f\|_2^{2n} < p^{kd},
+  \end{aligned}
+$$
+
+  不等式必然成立；由断言推出 $g_0 \mid b_1$。再由 $b_1 \ne 0$ 且 $\deg b_1 \le s = \deg g_0$，知 $b_1$ 是 $g_0$ 的非零整数倍，其本原部分恰为 $\pm g_0$，证得 (1)。最后，因 $|\operatorname{disc}(f)| \le n^n\|f\|_2^{2n-2}$，最小素数 $p \nmid a_n\operatorname{disc}(f)$ 满足 $p = O(n\log(n\|f\|_2))$，故在 ${\mathbb{F}}_p[x]$ 上用 Berlekamp 算法分解、Hensel 提升至 $k = O(n^2 + n\log\|f\|_2)$ 以及至多 $n$ 次 LLL 约化的总位运算数均为 $n$ 与 $\log\|f\|_2$ 的确定性多项式。 $\blacksquare$
+
+### 19.3.5 微分域与 Risch 符号积分算法
+
+在微积分中，许多初等函数（如 $e^{-x^2}$、$(\sin x)/x$ 与 $1/\ln x$）不存在初等原函数。第 8.1 节用微分域与 Picard–Vessiot 扩张刻画了线性微分方程的解结构（定义 8.21、定理 8.22）；将同一微分代数视角应用于不定积分方程 $y' = f$，便得到 Liouville 结构定理与 **Risch 符号积分算法**（Risch algorithm）。
+
+> [!NOTE] 定义 19.52（初等微分扩张）
+> 设 $(K, \partial)$ 为特征零的微分域，常数域 $C \coloneqq \operatorname{ker}\partial$。微分域扩张 $L/K$ 称为**初等扩张**（elementary extension），若存在有限塔 $K = K_0 \subset K_1 \subset \cdots \subset K_r = L$，使每一步 $K_i = K_{i-1}(t_i)$ 满足以下三种情形之一：
+>
+> 1. **对数扩张**（logarithmic）：存在 $a_i \in K_{i-1}^\times$ 使 $\partial t_i = \partial a_i / a_i$（记作 $t_i = \log a_i$）；
+> 2. **指数扩张**（exponential）：存在 $a_i \in K_{i-1}$ 使 $\partial t_i = (\partial a_i)\,t_i$（记作 $t_i = \exp a_i$）；
+> 3. **代数扩张**（algebraic）：$t_i$ 在 $K_{i-1}$ 上代数。
+
+在 ${\mathbb{C}}$ 上，三角函数与反三角函数均可通过 $\exp(\pm ix)$ 与 $\log$ 纳入初等扩张。不定积分是否“能用初等函数表出”，由下面的定理给出精确的代数刻画（证明可沿扩张塔对每步的超越或代数生成元作分式分解与留数比较，此处略去一般情形的证明细节）。
+
+> [!IMPORTANT] 定理 19.53（Liouville 初等积分定理）
+> 设 $(K, \partial)$ 为特征零的微分域，常数域 $C = \operatorname{ker}\partial$ 代数闭，$f \in K$。则存在保持常数域仍为 $C$ 的初等扩张 $L/K$ 以及 $y \in L$ 使 $\partial y = f$，当且仅当存在 $v_0 \in K$、常数 $c_1, \dots, c_m \in C$ 与非零元 $u_1, \dots, u_m \in K^\times$，使得
+>
+> $$
+> f = \partial v_0 + \sum_{i=1}^m c_i \frac{\partial u_i}{u_i}.
+> $$
+
+Liouville 定理将无穷多种可能的初等扩张塔压缩为单个有限对数和：新引入的超越元只能以常数倍对数的形式出现，不可能引入新的指数或嵌套对数。
+
+#### 例 19.54（$\int e^{-x^2}\,dx$ 的非初等性）
+
+  取 $K = {\mathbb{C}}(x, t)$，$\partial x = 1$，$\partial t = -2xt$（对应 $t = e^{-x^2}$，在 ${\mathbb{C}}(x)$ 上超越，且常数域为 ${\mathbb{C}}$）。设 $t$ 在初等扩张中有原函数，由定理 19.53 存在 $v_0 \in {\mathbb{C}}(x, t)$、$c_i \in {\mathbb{C}}$ 与 $u_i \in {\mathbb{C}}(x, t)^\times$ 使 $t = \partial v_0 + \sum_i c_i\,\partial u_i / u_i$。将每个 $u_i$ 在 ${\mathbb{C}}(x)[t]$ 中分解为 $t$ 的幂与首一不可约多项式 $p_j(t) \ne t$ 之积，因 $\partial t / t = -2x \in {\mathbb{C}}(x)$ 且 $\partial p_j$ 在 $t$ 中的次数不超过 $\deg_t p_j$，故 $\sum_i c_i\,\partial u_i / u_i$ 对 $t$ 作部分分式展开时，多项式部分仅含 $t^0$ 项，且在任何 $p_j \ne t$ 处极点阶数至多为 $1$。若 $v_0$ 在某个 $p_j \ne t$ 处有 $r \ge 1$ 阶极点，因 $p_j \nmid \partial p_j$（否则 $p_j/t^{\deg p_j}$ 导数为零，迫使 $p_j$ 为 $t$ 的幂），$\partial v_0$ 在 $p_j$ 处产生 $r + 1 \ge 2$ 阶极点，无法与其余项抵消。故 $v_0 \in {\mathbb{C}}(x)[t, t^{-1}]$；写 $v_0 = \sum_k a_k(x)t^k$（$a_k \in {\mathbb{C}}(x)$），比较 $t^1$ 的系数得
+  
+$$
+a_1'(x) - 2x\,a_1(x) = 1.
+$$
+
+  若 $a_1 \in {\mathbb{C}}(x)$ 有有限极点 $x_0$（阶为 $r \ge 1$），则 $a_1'$ 在 $x_0$ 处有 $r + 1$ 阶极点，与 $-2x a_1$ 的阶 $\le r$ 矛盾；故 $a_1 \in {\mathbb{C}}[x]$。但此时 $\deg(-2x a_1) = \deg a_1 + 1 > \deg a_1'$，左端次数至少为 $1$，不可能等于 $1$。因此 $\int e^{-x^2}\,dx$ 不是初等函数。
+
+**Risch 算法框架。**对于由有理函数 $C(x)$ 出发、逐步添加超越对数或指数生成元构成的纯超越初等塔 $K_0 = C(x) \subset K_1 \subset \cdots \subset K_r$（要求每步不引入新常数），Risch 算法按扩张层数递归判定 $f \in K_r$ 是否存在初等原函数，并在存在时将其显式求出：
+
+- **基底层 $K_0 = C(x)$（Hermite 约化与 Rothstein–Trager 算法）**：对有理函数 $f = p/q \in C(x)$，先经无平方分解（命题 19.44）与扩展 Euclid 算法作**Hermite 约化**（Hermite reduction），仅在基域运算下将 $f$ 写为 $f = \partial v_0 + g/h$，其中 $h \in C[x]$ 无平方因子且 $\deg g < \deg h$；随后构造结式 $R(z) \coloneqq \operatorname{Res}_x(h, g - z h') \in C[z]$，其互异根 $c_1, \dots, c_m \in C$ 恰为全部对数留数，且对应自变量为 $u_i = \gcd(h, g - c_i h')$（无需完全分解 $h$）。
+- **对数步 $K = K_0(t)$（$\partial t = \partial a / a$）**：将 $f \in K_0(t)$ 分解为多项式部分与真分式部分。真分式部分同样以 Hermite 约化与 Rothstein–Trager 结式处理，并检验所有留数是否属于常数域 $C$；多项式部分 $\sum_{j=0}^N f_j t^j$ 按 $j$ 降幂递归，每一步归结为低层域 $K_0$ 中的积分问题。
+- **指数步 $K = K_0(t)$（$\partial t = (\partial a)\,t$）**：将 $f \in K_0(t)$ 分解为 Laurent 多项式部分 $\sum_{k} f_k t^k \in K_0[t, t^{-1}]$ 与不含 $t = 0$ 极点的真分式部分；后者仍由 Hermite 约化与结式处理，$k = 0$ 项下放至 $K_0$ 积分，而每个 $k \ne 0$ 项则归结为在低层域 $K_0$ 中求解 **Risch 微分方程**（Risch differential equation）
+  
+$$
+\partial y + (k\,\partial a)\,y = f_k \qquad (y \in K_0),
+$$
+
+  正如例 19.54 中的 $a_1' - 2x a_1 = 1$。该方程同样沿塔递归求解，无解即证原积分非初等。
+
+> **注 19.55（常数零判定与代数情形的边界）**：
+  在纯超越初等扩张塔上，Risch 算法的每一步都归结为多项式最大公因式、结式与线性方程组求解，前提是能判定常数表达式是否为零（**常数问题**，与 Richardson 不可判定定理及超越数论中的 Schanuel 猜想相连）。当被积函数涉及代数扩张（如椭圆积分 $\int dx/\sqrt{x^3 + ax + b}$）时，对数项的留数条件转化为代数曲线 Jacobian 中的挠点判定问题（第 12–13 章、第 18 章），构成了符号积分与算术代数几何的深刻交汇。
 
 ## 19.4 代码镜像：Buchberger 算法与 Cantor–Zassenhaus 分解
 
@@ -501,7 +606,7 @@ print("  roots of", E(G[0], (x, y, z)), ":", Poly(E(G[0], (x, y, z)), z).nroots(
 
 #### 数值与代码镜像：Python / SymPy：${\mathbb{F}}_5$ 上的不同次分解与随机等次分解
 
-取 $f = (x^{12} - 1)\Phi_{31}(x) \in {\mathbb{F}}_5[x]$，$\deg f = 42$。由第 7.3 节，$\Phi_m$ 模 $5$ 的不可约因子次数为 $5$ 在 $({\mathbb{Z}}/m)^\times$ 中的阶，故预期 $f$ 有 $4$ 个一次因子（来自 $\Phi_1, \Phi_2, \Phi_4$）、$4$ 个二次因子（来自 $\Phi_3, \Phi_6, \Phi_{12}$）与 $10$ 个三次因子（来自 $\Phi_{31}$，$5^3 \equiv 1 \pmod{31}$）。`ddf` 实现命题 19.43，`cz_try` 是定理 19.46 中的一次随机尝试，`edf` 对两个真因子递归。最后对 $x^4 + x^2 + 1 = \Phi_3\Phi_6$（${\mathbb{F}}_5$ 上两个二次不可约因子之积）作 $4000$ 次独立尝试，比较失败频率与定理中的精确概率。
+取 $f = (x^{12} - 1)\Phi_{31}(x) \in {\mathbb{F}}_5[x]$，$\deg f = 42$。由第 7.3 节，$\Phi_m$ 模 $5$ 的不可约因子次数为 $5$ 在 $({\mathbb{Z}}/m)^\times$ 中的阶，故预期 $f$ 有 $4$ 个一次因子（来自 $\Phi_1, \Phi_2, \Phi_4$）、$4$ 个二次因子（来自 $\Phi_3, \Phi_6, \Phi_{12}$）与 $10$ 个三次因子（来自 $\Phi_{31}$，$5^3 \equiv 1 \pmod{31}$）。`ddf` 实现命题 19.45，`cz_try` 是定理 19.48 中的一次随机尝试，`edf` 对两个真因子递归。最后对 $x^4 + x^2 + 1 = \Phi_3\Phi_6$（${\mathbb{F}}_5$ 上两个二次不可约因子之积）作 $4000$ 次独立尝试，比较失败频率与定理中的精确概率。
 
 ```python
 import random
@@ -562,15 +667,15 @@ fails = sum(cz_try(g2, 2, rng) is None for _ in range(N))
 print(f"r=2, q^d=25: failure rate {fails / N:.4f}, exact {1 / 25**2 + (24 / 25)**2 / 2:.4f}")
 ```
 
-  **运行结果**：第一行为 `deg f = 42 squarefree: True`。不同次分解给出三行：`d=1: deg g_d = 4, factors = 4, trials = 5`，`d=2: deg g_d = 8, factors = 4, trials = 3`，`d=3: deg g_d = 30, factors = 10, trials = 9`，因子个数与上面由分圆多项式得出的预期一致。把 $r$ 个因子完全分开恰需 $r - 1$ 次成功的分裂，故 $d = 2, 3$ 时每次尝试都成功，$d = 1$ 时有 $2$ 次失败，这与定理 19.46 相容：$q^d = 5$、$r = 2$ 时单次失败概率为 $5^{-2} + \frac12(\frac45)^2 = 0.36$，$r$ 更大时失败概率更小。下一行 `matches sympy factor_list: True` 表明得到的 $18$ 个首一因子与 SymPy 的完全分解相同。最后一行 `failure rate 0.4632, exact 0.4624`：$4000$ 次尝试的失败频率与定理 19.46 的精确值 $25^{-2} + \frac12(\frac{24}{25})^2 = 0.4624$ 相差约 $0.0008$，在一个标准差（约 $0.008$）之内，且低于上界 $2^{1-r} = 0.5$。
+  **运行结果**：第一行为 `deg f = 42 squarefree: True`。不同次分解给出三行：`d=1: deg g_d = 4, factors = 4, trials = 5`，`d=2: deg g_d = 8, factors = 4, trials = 3`，`d=3: deg g_d = 30, factors = 10, trials = 9`，因子个数与上面由分圆多项式得出的预期一致。把 $r$ 个因子完全分开恰需 $r - 1$ 次成功的分裂，故 $d = 2, 3$ 时每次尝试都成功，$d = 1$ 时有 $2$ 次失败，这与定理 19.48 相容：$q^d = 5$、$r = 2$ 时单次失败概率为 $5^{-2} + \frac12(\frac45)^2 = 0.36$，$r$ 更大时失败概率更小。下一行 `matches sympy factor_list: True` 表明得到的 $18$ 个首一因子与 SymPy 的完全分解相同。最后一行 `failure rate 0.4632, exact 0.4624`：$4000$ 次尝试的失败频率与定理 19.48 的精确值 $25^{-2} + \frac12(\frac{24}{25})^2 = 0.4624$ 相差约 $0.0008$，在一个标准差（约 $0.008$）之内，且低于上界 $2^{1-r} = 0.5$。
 
 ——
 
 > [!NOTE] 分类账本与跨章联系：计算代数
 > - **理想的完全不变量**。取定单项式序，理想 $I \subseteq k[x_1, \dots, x_n]$ 由其约化 Gröbner 基完全确定（定理 19.22）；$I = J$、$I \subseteq J$、$f \in I$ 都化为正规形计算。标准单项式给出 $S/I$ 的基与 Hilbert 函数，从而给出维数与次数（第 9.3 节）；零维时，交换矩阵族 $(m_{x_1}, \dots, m_{x_n})$ 的联合特征值就是 $V(I)$ 的点（命题 19.29）。$n = 1$ 时不变量是首一的 $\gcd$，线性情形是简化行阶梯形。
 > - **实半代数集**。适配于 $\mathcal F$ 的柱形代数分解把 ${\mathbb{R}}^n$ 按 $\mathcal F$ 的符号条件分类；Tarski–Seidenberg 定理即量词消去，它支撑第 8.3 节的转移原理与 Hilbert 第 17 问题，二次方程的消去实例见卷五·第 10 章，平方和证书的半定规划方法见卷六·第 11 章。
-> - **数域**。次数与判别式不是数域的完全不变量（例 19.41）。素数 $p$ 的分解型由 ${\mathbb{F}}_p$-代数 ${\mathcal{O}}_K/p{\mathcal{O}}_K$ 决定；$p \nmid [{\mathcal{O}}_K : {\mathbb{Z}}[\alpha]]$ 时由 $f \bmod p$ 读出（第 11.2 节），否则由 Dedekind 判据与 Round 2 先求 $p$-极大序。
-> - **有限域上的多项式**。无平方多项式的不可约因子个数等于 Berlekamp 子代数的维数 $n - \operatorname{rank}(Q - I)$；不同次分解给出因子次数的多重集，它也是 Frobenius 在根集上的轮换型（第 7.3、8.1 节）。
+> - **数域与整数格**。次数与判别式不是数域的完全不变量（例 19.43）。素数 $p$ 的分解型由 ${\mathbb{F}}_p$-代数 ${\mathcal{O}}_K/p{\mathcal{O}}_K$ 决定；$p \nmid [{\mathcal{O}}_K : {\mathbb{Z}}[\alpha]]$ 时由 $f \bmod p$ 读出（第 11.2 节），否则由 Dedekind 判据、Round 2 与行 Hermite 标准形（定理 19.40）求 $p$-极大序与规范整基。
+> - **多项式分解与符号积分**。有限域上无平方多项式的不可约因子个数等于 Berlekamp 子代数的维数 $n - \operatorname{rank}(Q - I)$，不同次分解对应 Frobenius 轮换型（第 7.3、8.1 节）；经 Hensel 提升后，LLL 格基约化将 ${\mathbb{Z}}[x]$ 上的因子重组化为多项式时间算法（定理 19.51）。微分域上，Liouville 定理与 Risch 算法（定理 19.53）延续第 8.1 节的 Picard–Vessiot 框架，将初等函数的不定积分归结为有理函数约化、结式与 Risch 微分方程。
 > - **跨卷接口**。结式与 Bézout 计数见第 12 章；有限域变换、求值码与格基约化分别见卷五·第 17、18、20 章；乘法矩阵的数值特征值计算见卷六·第 2 章。
 
 ## 本章习题
@@ -578,7 +683,7 @@ print(f"r=2, q^d=25: failure rate {fails / N:.4f}, exact {1 / 25**2 + (24 / 25)*
 1. **19.1** **[基础]**
     在 $k[x, y]$ 中取 lex（$x > y$），$f = x^2y + xy^2 + y^2$，$f_1 = xy - 1$，$f_2 = y^2 - 1$。(a) 分别按 $(f_1, f_2)$ 与 $(f_2, f_1)$ 的次序作带余除法，写出商与余式，验证两个余式不同。(b) 用 Buchberger 判据说明 $\{f_1, f_2\}$ 不是 Gröbner 基，并求 $(f_1, f_2)$ 的约化 Gröbner 基。(c) 判定 $f$ 是否属于 $(f_1, f_2)$，并验证 (a) 中两个余式关于约化 Gröbner 基的正规形相同。
 2. **19.2** **[基础]**
-    设 $f = x^5 + x^4 + 1 \in {\mathbb{F}}_2[x]$。(a) 验证 $\gcd(f, f') = 1$。(b) 按命题 19.43 求 $D_1, D_2$，并说明余下的因子不可约。(c) 写出 Berlekamp 矩阵 $Q$，求 Berlekamp 子代数 $B$ 的维数与一个非常数元素 $h$，由 $\gcd(f, h)$ 与 $\gcd(f, h + 1)$ 得到 $f$ 的分解，并与 (b) 对照。
+    设 $f = x^5 + x^4 + 1 \in {\mathbb{F}}_2[x]$。(a) 验证 $\gcd(f, f') = 1$。(b) 按命题 19.45 求 $D_1, D_2$，并说明余下的因子不可约。(c) 写出 Berlekamp 矩阵 $Q$，求 Berlekamp 子代数 $B$ 的维数与一个非常数元素 $h$，由 $\gcd(f, h)$ 与 $\gcd(f, h + 1)$ 得到 $f$ 的分解，并与 (b) 对照。
 3. **19.3** **[进阶]**
     设 $I = (x^2 + y^2 - 5,\ xy - 2) \subseteq {\mathbb{C}}[x, y]$。(a) 证明在 grevlex（$x > y$）下 $\{x^2 + y^2 - 5,\ xy - 2,\ y^3 + 2x - 5y\}$ 是 $I$ 的约化 Gröbner 基，并列出标准单项式。(b) 在标准单项式基下写出乘法矩阵 $m_x$ 与 $m_y$，验证二者交换并求其特征值。(c) 由命题 19.29 与公共特征向量求出 $V(I)$ 的全部点，再用 lex（$x > y$）Gröbner 基 $\{2x + y^3 - 5y,\ y^4 - 5y^2 + 4\}$ 核对。
 4. **19.4** **[进阶]**
@@ -586,4 +691,4 @@ print(f"r=2, q^d=25: failure rate {fails / N:.4f}, exact {1 / 25**2 + (24 / 25)*
 5. **19.5** **[挑战]**
     （乘积判据）设 $f, g \in S$ 非零，$\operatorname{LC}(f) = \operatorname{LC}(g) = 1$，且 $\operatorname{LM}(f)$ 与 $\operatorname{LM}(g)$ 互素。(a) 记 $f = \operatorname{LM}(f) + f'$，$g = \operatorname{LM}(g) + g'$。证明 $S(f, g) = f'g - g'f$，且当 $f', g'$ 都非零时 $f'g$ 与 $g'f$ 的多重次数不同；由此 $S(f, g)$ 关于 $\{f, g\}$ 有标准表示。(b) 设 $f_1, \dots, f_n \in k[x_1, \dots, x_n]$ 关于某个单项式序满足 $\operatorname{LM}(f_i) = x_i^{d_i}$，$d_i \ge 1$。证明 $\{f_1, \dots, f_n\}$ 是 $I = (f_1, \dots, f_n)$ 的 Gröbner 基，且 $\dim_kS/I = d_1\cdots d_n$。(c) 设 $k$ 代数闭，在 (b) 的条件下证明 $V(I)$ 至多有 $d_1\cdots d_n$ 个点。（提示：$V(I)$ 中互异的点给出 $S/I$ 上线性无关的赋值泛函。）
 6. **19.6** **[编程]**
-    用 SymPy 实现 Zassenhaus 方法：对首一无平方因子的 $f \in {\mathbb{Z}}[x]$，选取奇素数 $p \nmid \operatorname{disc}(f)$，在 ${\mathbb{F}}_p$ 上分解 $\bar f$（可调用第 19.4 节的不同次分解与等次分解），按定理 19.47 把因子提升到模 $p^k$，使 $p^k$ 大于正文系数界的两倍，再对因子子集重组试除。(a) 对 $x^4 + 1$ 与 $x^4 + 4$ 取 $p = 3$，复现例 19.48。(b) 对 $(x^3 + x + 1)(x^3 - x + 1)(x^2 + 3)$ 与 $x^4 - 10x^2 + 1$ 运行，并与 `sympy.factor_list` 对照。(c) 对 $x^4 - 10x^2 + 1$ 统计每个素数 $p < 200$（$p \nmid \operatorname{disc}$）下模 $p$ 的不可约因子个数，说明重组步骤为何不能省略。
+    用 SymPy 实现 Zassenhaus 方法：对首一无平方因子的 $f \in {\mathbb{Z}}[x]$，选取奇素数 $p \nmid \operatorname{disc}(f)$，在 ${\mathbb{F}}_p$ 上分解 $\bar f$（可调用第 19.4 节的不同次分解与等次分解），按定理 19.49 把因子提升到模 $p^k$，使 $p^k$ 大于正文系数界的两倍，再对因子子集重组试除。(a) 对 $x^4 + 1$ 与 $x^4 + 4$ 取 $p = 3$，复现例 19.50。(b) 对 $(x^3 + x + 1)(x^3 - x + 1)(x^2 + 3)$ 与 $x^4 - 10x^2 + 1$ 运行，并与 `sympy.factor_list` 对照。(c) 对 $x^4 - 10x^2 + 1$ 统计每个素数 $p < 200$（$p \nmid \operatorname{disc}$）下模 $p$ 的不可约因子个数，说明重组步骤为何不能省略。

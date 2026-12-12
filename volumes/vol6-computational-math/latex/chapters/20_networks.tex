@@ -6,17 +6,64 @@
 \begin{intuition}[过参数化泛化机制与物理方程的神经算子化]
 在现代深度学习中，拥有数百万乃至数千亿参数的神经网络能够以零训练误差完全记住训练集，却依然在未见测试集上取得良好泛化——这与经典统计的偏差--方差 U 形权衡以及第~19 章的一致收敛直觉正面冲突。究竟是什么机制让梯度下降在无穷多个零误差插值解中选出了泛化良好的解？而在科学计算前沿，当我们试图用神经网络直接逼近偏微分方程（PDE）的解场乃至整个输入--解算子时，又如何从有限配点残差严格推出连续能量误差界，并实现跨网格分辨率的零样本泛化？
 
-作为全卷的收官之章，本章融合优化动力学、随机矩阵谱论、Wasserstein 梯度流与数值 PDE 稳定性理论，系统讨论深度学习与科学机器学习的三项核心理论：
+作为全卷的收官之章，本章融合逼近论、优化动力学、随机矩阵谱论、Wasserstein 梯度流、组合图论与数值 PDE 稳定性理论，系统建立深度学习与科学机器学习的数学骨架：
 \begin{enumerate}
-  \item \textbf{宽度极限与特征学习}：对比神经切线核（NTK）惰性区与平均场 Wasserstein 梯度流区，严格证明无限宽 NTK 的核冻结与指数收敛，并以最大更新参数化（$\mu$P）标定跨宽度一致的特征演化尺度；
-  \item \textbf{隐式偏置与双下降}：证明线性插值的最小范数隐式偏置与逻辑/指数损失的最大间隔隐式偏置，推导无岭回归在 $p/n\to 1$ 处的精确方差发散公式，阐明双下降尖峰与良性过拟合的谱机理；
-  \item \textbf{物理信息学习与神经算子}：建立椭圆 PDE 上 PINN 的稳定性--求积误差分解定理，剖析高频谱偏置陷阱，并形式化 DeepONet 与 Fourier 神经算子（FNO）的分辨率无关算子学习结构。
+  \item \textbf{表达能力、宽度极限与特征学习}：证明 Cybenko/Hornik 通用逼近定理与深浅网络指数级深度分离，对比神经切线核（NTK）惰性区与平均场 Wasserstein 梯度流区，并以最大更新参数化（$\mu$P）标定跨宽度一致的特征演化尺度；
+  \item \textbf{过参数化泛化、自适应优化与神经标度律}：证明最小范数与最大间隔隐式偏置、无岭回归精确双下降与良性过拟合谱机理，剖析自适应优化器 Adam 与稳定性边缘（EoS）的自稳定动力学，并由核/数据谱幂律衰减推导计算最优神经标度律；
+  \item \textbf{现代架构理论与科学机器学习}：建立 Transformer 自注意力（核平滑、球面粒子流、双指数秩坍缩与上下文内隐式梯度下降）与图神经网络（MPNN 与 $1$-WL/$k$-WL 表达能力层次）的严格理论，并推导椭圆 PDE 上 PINN 的稳定性--求积误差分解及 DeepONet/FNO 神经算子的跨分辨率泛化机制。
 \end{enumerate}
 \end{intuition}
 
 % ----------------------------------------------------------------------------
-\section{神经切线核（NTK）、平均场极限与最大更新参数化}\label{sec:ch20-ntk-meanfield}
+\section{通用逼近、神经切线核（NTK）、平均场极限与最大更新参数化}\label{sec:ch20-ntk-meanfield}
 % ----------------------------------------------------------------------------
+
+\subsection{通用逼近定理与深度分离}\label{subsec:ch20-uat-depth}
+
+分析神经网络训练动力学之前，首先回答最基本的表达能力问题：单隐层网络究竟能逼近哪些函数？增加网络深度相对增加宽度又带来了何种本质的定量优势？
+
+\begin{theorem}[Cybenko--Hornik 通用逼近定理]\label{thm:ch20-uat}\idxtarget{idx:ch20-universal-approximation}
+设激活函数 $\sigma\in C(\R)$ 为非多项式函数（特别包括任意连续 S 型函数 $\lim_{t\to-\infty}\sigma(t)=0,\,\lim_{t\to+\infty}\sigma(t)=1$ 以及 ReLU 函数 $\sigma(t)=\max(0,t)$）。对任意紧致子集 $K\subset\R^d$，单隐层神经网络函数类
+\[
+  \mathcal{N}_1(\sigma)
+  \coloneqq \left\{x\mapsto \sum_{j=1}^{m} a_j\,\sigma(w_j^T x + b_j) : m\in\N,\ a_j,b_j\in\R,\ w_j\in\R^d\right\}
+\]
+在连续函数空间 $(C(K), \|\cdot\|_\infty)$ 中稠密：即对任意 $f\in C(K)$ 与容差 $\varepsilon>0$，存在有限宽度单隐层网络 $g\in\mathcal{N}_1(\sigma)$ 使 $\sup_{x\in K}|f(x)-g(x)| < \varepsilon$。
+\end{theorem}
+
+\begin{proof}[连续 S 型激活的 Hahn--Banach 证明概要]
+反设 $\overline{\mathcal{N}_1(\sigma)} \neq C(K)$。由 Hahn--Banach 分离定理与 Riesz 表示定理（卷二·第~15 章），存在非零有限带号正则 Borel 测度 $\mu\in\mathcal{M}(K)$ 湮灭整个子空间 $\mathcal{N}_1(\sigma)$，即对一切 $w\in\R^d,\, b\in\R$ 均有 $\int_K \sigma(w^T x + b)\,\dd\mu(x) = 0$。对任意给定 $w\in\R^d,\, b\in\R$ 与缩放参数 $\lambda > 0$，函数 $x\mapsto\sigma(\lambda(w^T x + b) + c)$ 一致有界，当 $\lambda\to+\infty$ 时逐点收敛至 $\mathbf{1}_{\{w^T x+b>0\}} + \sigma(c)\mathbf{1}_{\{w^T x+b=0\}}$。应用控制收敛定理（并令 $c\to-\infty$ 消去超平面项）立得对一切开半空间均有 $\mu(\{x\in K : w^T x + b > 0\}) = 0$，进而对任意一维有界连续函数 $h$ 均有 $\int_K h(w^T x)\,\dd\mu(x) = 0$。特别地取 $h(t) = e^{\mathrm{i}t}$ 即得 $\mu$ 的 Fourier 变换 $\widehat{\mu}(w) = \int_K e^{\mathrm{i}w^T x}\,\dd\mu(x) \equiv 0$（$\forall w\in\R^d$），迫使 $\mu = 0$，矛盾。（对 ReLU 激活，只需用差分 $\sigma(t+1)-\sigma(t)$ 构造连续分段线性 S 型函数即可直接归约至上证。）
+\end{proof}
+
+尽管单隐层宽网络理论上可逼近任意连续函数，其所需神经元数却可能随目标复杂度或输入维数呈指数爆炸。下面的深度分离定理定量确立了深度复合相对浅层加宽的指数级表达优势。
+
+\begin{theorem}[深度分离定理：深层复合对浅层宽度的指数级优势]\label{thm:ch20-depth-sep}\idxtarget{idx:ch20-depth-separation}
+\begin{enumerate}
+  \item \textbf{一维锯齿复合的指数深度分离}（Telgarsky）：在 $[0,1]$ 上定义三角波函数 $\tau(x) \coloneqq \max(0, 2x) - 2\max(0, 2x - 1)$（$x\in[0,1]$ 时取值于 $[0,1]$，恰由 $2$ 个 ReLU 单元构成）。其 $k$ 重复合 $\tau^{\circ k} = \tau\circ\cdots\circ\tau$ 可由深度 $L=k+1$（$k$ 个隐层）、每层宽度至多 $2$（总参数 $O(k)$）的深层 ReLU 网络精确表示；相反，任何单隐层（两层）宽度为 $m$ 的 ReLU 网络 $g$ 满足下界
+  \begin{equation}\label{eq:ch20-sawtooth-lb}
+    \int_0^1 \bigl|\tau^{\circ k}(x) - g(x)\bigr|\,\dd x
+    \ge \frac{1}{4}\!\left(1 - \frac{m}{2^{k-1}}\right).
+  \end{equation}
+  因此欲使 $L^1$ 逼近误差严格小于 $1/8$，浅层网络至少需要指数级宽度 $m > 2^{k-2} = \Omega(2^k)$。
+  \item \textbf{高维径向函数的三层--两层深度分离}（Eldan--Shamir）：存在 $\R^d$ 上光滑径向函数 $f_d(x) = \psi(\|x\|_2)$，可由三层（双隐层）多项式宽度 $\mathrm{poly}(d)$ 的 ReLU 网络以常数精度逼近，但任意两层（单隐层）网络欲达到相同 $L^2$ 精度均至少需要指数宽度 $\exp(\Omega(d))$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[(1) 的完整证明]
+$\tau^{\circ k}$ 将 $[0,1]$ 均分为 $2^{k-1}$ 个长度为 $2^{1-k}$ 的帐篷子区间 $J_r = [(r-1)2^{1-k}, r 2^{1-k}]$（$r=1,\dots,2^{k-1}$），在每个 $J_r$ 上先从 $0$ 线性升至中点值 $1$ 再线性降至 $0$。宽度为 $m$ 的单隐层 ReLU 网络 $g$ 在 $[0,1]$ 上是连续分段仿射函数，至多含有 $m$ 个折点，故至少有 $2^{k-1} - m$ 个帐篷区间 $J_r$ 内部不含任何折点（即 $g$ 在该 $J_r$ 上为纯仿射函数 $\ell(x)=ax+b$）。
+
+将任一此类 $J_r$ 仿射缩放至 $[0,1]$，帐篷化为对称函数 $T(u) = 1 - |2u - 1|$。由对称性 $T(u)=T(1-u)$ 与三角不等式，令常数 $c \coloneqq \frac{1}{2}(\ell(u)+\ell(1-u)) = \ell(1/2)$，有 $|T(u)-\ell(u)| + |T(1-u)-\ell(1-u)| \ge 2|T(u)-c|$，故
+\[
+  \int_0^1 |T(u) - \ell(u)|\,\dd u
+  \ge \int_0^1 |T(u) - c|\,\dd u
+  = 2\int_0^{1/2} |2u - c|\,\dd u
+  = \int_0^1 |v - c|\,\dd v
+  \ge \frac{1}{4}
+\]
+（当 $c=1/2$ 时取等）。缩放回长度为 $2^{1-k}$ 的 $J_r$，每个无折点区间至少贡献 $\frac{1}{4}\cdot 2^{1-k}$ 的 $L^1$ 误差。对至少 $2^{k-1}-m$ 个此类区间求和即证 \eqref{eq:ch20-sawtooth-lb}。
+\end{proof}
+
+\subsection{神经切线核（NTK）、平均场极限与最大更新参数化}\label{subsec:ch20-ntk-mf}
 
 设参数化神经网络 $f_\theta:\R^d\to\R$（参数 $\theta\in\R^P$）在训练集 $\{(x_i,y_i)\}_{i=1}^n$ 上最小化经验平方损失 $L(\theta)\coloneqq\frac{1}{2}\|f_\theta(X)-y\|_2^2$，其中 $f_\theta(X)\coloneqq(f_\theta(x_1),\dots,f_\theta(x_n))^T\in\R^n$。将动力学从庞大的参数空间投影至 $n$ 维输出空间，核心对象便是神经切线核。
 
@@ -142,8 +189,10 @@
 \end{example}
 
 % ----------------------------------------------------------------------------
-\section{过参数化泛化：隐式偏置、双下降与良性过拟合}\label{sec:ch20-overparam}
+\section{过参数化泛化、自适应优化与神经标度律}\label{sec:ch20-overparam}
 % ----------------------------------------------------------------------------
+
+\subsection{隐式偏置、双下降与良性过拟合}\label{subsec:ch20-overparam-dd}
 
 当参数维数 $p$ 超过样本数 $n$ 时，存在一个 $(p-n)$ 维仿射子空间上的无穷多解均达到零经验损失。梯度下降为何不选出一个泛化极差的插值解？答案在于算法本身的\term{隐式偏置}（implicit bias）。
 
@@ -242,9 +291,199 @@
 取样本量 $n=40$、噪声 $\sigma=1$、零信号 $\theta^*=0$ 的各向同性高斯回归。代入定理~\ref{thm:ch20-double-descent} 精确公式 \eqref{eq:ch20-dd-exact}：当特征数 $p$ 依次取 $10,36,44,120$ 时，期望超额风险依次为 $\frac{10}{29}\approx 0.345$、$\frac{36}{3}=12.0$、$\frac{40}{3}\approx 13.33$ 与 $\frac{40}{79}\approx 0.506$——在 $p=40$ 两侧呈对称尖峰并在远端过参数区显著回落。进一步，若将 $p$ 个特征的协方差设为“$k=1$ 维主方向 $\lambda_1=1$ 加 $p-1$ 维极小各向同性尾 $\lambda_2=\cdots=\lambda_p=\varepsilon$”（取 $\varepsilon = n^{-3/2}$ 与 $p = n^2$），则尾部有效秩 $R_1(\Sigma) = p - 1 \approx n^2 \gg n$，且尾总能量 $(p-1)\varepsilon \approx n^{1/2}$，既能在训练集上零误差吸收全部高斯噪声，又把测试预测方差压至 $O(1/n)\to 0$。
 \end{example}
 
+\subsection{自适应优化器（Adam）与稳定性边缘}\label{subsec:ch20-adam-eos}
+
+在大规模深度学习（尤其是 Transformer 预训练）中，各层与各参数坐标的梯度尺度及 Hessian 曲率往往跨越数个数量级。标准固定步长梯度下降难以兼顾不同块曲率，实践与理论因而聚焦于按坐标自适应预条件的 \textbf{Adam} 算法，以及有限步长非线性训练中反常却普遍存在的\textbf{稳定性边缘}（Edge of Stability）现象。
+
+\begin{proposition}[Adam 自适应预条件、SignGD 极限与非收敛警示]\label{prop:ch20-adam}\idxtarget{idx:ch20-adam-optimizer}
+给定第 $t$ 步随机梯度 $g_t\in\R^P$、指数滑动衰减系数 $\beta_1,\beta_2\in[0,1)$ 与数值稳定项 $\epsilon > 0$，\textbf{Adam 优化器}维护一阶动量 $m_t$ 与二阶逐坐标平方矩 $v_t$：
+\begin{equation}\label{eq:ch20-adam}
+\begin{aligned}
+  m_t &= \beta_1 m_{t-1} + (1-\beta_1) g_t,
+  \qquad
+  v_t = \beta_2 v_{t-1} + (1-\beta_2) g_t^{\odot 2}, \\
+  \theta_t &= \theta_{t-1} - \eta\,\frac{\widehat{m}_t}{\sqrt{\widehat{v}_t} + \epsilon},
+\end{aligned}
+\end{equation}
+其中偏差校正项为 $\widehat{m}_t \coloneqq m_t/(1-\beta_1^t)$、$\widehat{v}_t \coloneqq v_t/(1-\beta_2^t)$（$\odot$ 与除、开方均逐坐标运算）。
+\begin{enumerate}
+  \item \textbf{SignGD 极限与 $\ell_\infty$ 最速下降}：当 $\beta_1=\beta_2=0$ 且 $\epsilon\to 0^+$ 时，式 \eqref{eq:ch20-adam} 退化为符号梯度下降 $\theta_t = \theta_{t-1} - \eta\operatorname{sign}(g_t)$，它精确对应 $\ell_\infty$ 球约束下的最速下降方向 $\argmin_{\|u\|_\infty\le 1}\langle g_t, u\rangle$。对任意逐坐标正缩放梯度 $\widetilde{g}_t = D g_t$（$D\succ 0$ 为正对角阵），Adam（$\epsilon=0$）的每步更新量 $-\eta\,\widehat{m}_t/\sqrt{\widehat{v}_t}$ 完全不变（梯度尺度不变性），使不同曲率块获得均衡的 $O(\eta)$ 步幅，有效缓解了 Transformer 注意力层与前馈层间极端的分块 Hessian 异质性。
+  \item \textbf{在线凸非收敛性与修正}：当 $\beta_2$ 过小导致二阶矩 $v_t$ 快速遗忘罕见大梯度时，存在一维在线凸问题使 Adam 步长有效扩大并违背遗憾收敛（Reddi--Kale--Kumar 反例）；可通过单调化历史二阶矩（AMSGrad：$\widehat{v}_t^{\max} = \max(\widehat{v}_{t-1}^{\max}, \widehat{v}_t)$）或取足够大的 $\beta_2$ 加以消除。在施加权重衰减时，\textbf{AdamW} 将权重衰减从预条件梯度中解耦（直接执行 $\theta_t \gets (1-\eta\lambda)\theta_{t-1} - \eta\,\widehat{m}_t/(\sqrt{\widehat{v}_t}+\epsilon)$），恢复了与 $\ell_2$ 收缩半径一致的正则化尺度。
+\end{enumerate}
+\end{proposition}
+
+对于全批量梯度下降 $\theta_{t+1} = \theta_t - \eta\grad L(\theta_t)$，经典凸光滑优化理论（第~12 章）断言：一旦局部最大曲率（\textbf{锐度}，sharpness）$S(\theta) \coloneqq \lambda_{\max}(\Hess L(\theta))$ 超过稳定性阈值 $2/\eta$，迭代就会发散。然而在深度非线性神经网络中，梯度下降反而自动在 $2/\eta$ 附近达成动态平衡。
+
+\begin{proposition}[稳定性边缘（Edge of Stability）与三次自稳定机理]\label{prop:ch20-eos}\idxtarget{idx:ch20-edge-of-stability}
+在光滑非线性神经网络上以固定步长 $\eta$ 运行全批量梯度下降时，轨迹典型经历两个阶段：(1) \textbf{渐进锐化}（progressive sharpening），锐度 $S(\theta_t)$ 随训练单调攀升直至触及临界阈值 $2/\eta$；(2) \textbf{稳定性边缘（EoS）}，一旦 $S(\theta_t) \ge 2/\eta$，迭代并不发散，而是沿最大特征向量 $u_1$ 产生有界振荡，锐度 $S(\theta_t)$ 在 $2/\eta$ 上下小幅徘徊，同时训练损失虽非单调但长期持续下降。
+
+其局部数学机理源自目标函数的三阶导数耦合：记 $\theta_t = \theta_t^\parallel + x_t u_1$（$x_t$ 为沿最陡特征方向 $u_1$ 的振荡坐标，$\theta_t^\parallel$ 位于低曲率极小流形切方向）。对 $L$ 在极小流形附近作三阶 Taylor 展开，梯度包含耦合项 $\frac{1}{2} x_t^2 \grad S(\theta_t^\parallel)$。因此当 $S > 2/\eta$ 触发振幅 $x_t$ 指数放大时，沿锐度负梯度方向的附加漂移
+\[
+  \Delta\theta_t^\parallel \approx -\frac{\eta}{2}\, x_t^2\,\grad S(\theta_t^\parallel)
+\]
+将参数主动推向锐度更低的平坦区域，直至 $S(\theta)$ 回落至 $2/\eta$ 以下使振荡重新阻尼——形成非线性\textbf{自稳定反馈循环}，从动力学角度将步长 $\eta$ 直接转化为偏向平坦极小值的隐式正则化。
+\end{proposition}
+
+\subsection{神经标度律与数据/核谱幂律衰减}\label{subsec:ch20-scaling-laws}
+
+现代大规模深度学习（尤其是大语言模型）呈现出跨越多达数个数量级的平滑幂律经验规律：测试交叉熵损失随模型参数量 $N$、训练数据量 $D$ 与总算力 $C$ 呈稳定幂律下降。这一\textbf{神经标度律}（neural scaling laws）既服从约束优化的算力分配律，又能从高维核与数据的谱幂律衰减中获得第一性原理推导。
+
+\begin{proposition}[计算最优神经标度律与核谱幂律推导]\label{prop:ch20-scaling-laws}\idxtarget{idx:ch20-neural-scaling-laws}
+\begin{enumerate}
+  \item \textbf{算力最优参数--数据分配}：设超额测试损失遵循可加幂律分解
+  \begin{equation}\label{eq:ch20-scaling-law}
+    L(N, D) = L_\infty + A\, N^{-\alpha_N} + B\, D^{-\alpha_D}
+  \end{equation}
+  （$L_\infty$ 为数据内在不可约熵，$A,B,\alpha_N,\alpha_D > 0$），且单遍训练总浮点算力近似满足 $C \approx c_0 N D$（对标准密集 Transformer，$c_0 \approx 6$）。在固定算力预算 $C$ 下极小化 \eqref{eq:ch20-scaling-law}，由 Lagrange 乘子法立得最优模型规模、最优数据量与最优超额损失的精确幂律：
+  \begin{align*}
+    N^*(C) &\propto C^{\frac{\alpha_D}{\alpha_N + \alpha_D}},
+    \qquad
+    D^*(C) \propto C^{\frac{\alpha_N}{\alpha_N + \alpha_D}}, \\
+    L(N^*, D^*) - L_\infty &\propto C^{-\frac{\alpha_N \alpha_D}{\alpha_N + \alpha_D}}.
+  \end{align*}
+  特别地，当 $\alpha_N \approx \alpha_D$ 时，参数量与数据量应按\emph{相同比例} $N^*, D^* \propto C^{1/2}$ 同步扩张（即算力最优缩放律）。
+  \item \textbf{从数据/核谱衰减推导幂律指数}：考虑高维核回归或随机特征模型，设总体协方差（或核积分算子）特征值按幂律衰减 $\lambda_k \asymp k^{-a}$（$a > 1$），真实目标函数在特征基上的展开能量按幂律衰减 $\lambda_k (w_k^*)^2 \asymp k^{-b}$（$b > 1$，等价于第~19 章 Sobolev 光滑度 $2\beta/d = b - 1$）。
+  \begin{itemize}
+    \item \textbf{模型容量截断}：宽度/参数量 $N$ 仅能解析前 $N$ 个主特征模态，截断尾和给出逼近误差 $\sum_{k>N}\lambda_k (w_k^*)^2 \asymp \sum_{k>N} k^{-b} \asymp N^{-(b-1)}$，故模型标度指数为 $\alpha_N = b - 1$；
+    \item \textbf{样本统计误差}：给定 $D$ 个带噪样本（方差 $\sigma^2 > 0$），平衡有效截断模态 $k_{\mathrm{eff}}$ 的平方偏差 $k_{\mathrm{eff}}^{-(b-1)}$ 与方差 $\sigma^2 k_{\mathrm{eff}} / D$ 得 $k_{\mathrm{eff}} \asymp D^{1/b}$，导出数据标度指数 $\alpha_D = \frac{b-1}{b}$（与第~19 章定理~\ref{thm:ch19-nonparam-minimax} 中非参数极小极大率 $D^{-\frac{2\beta}{2\beta+d}}$ 在 $2\beta/d = b-1$ 处精确重合；而在无噪极限下 $\alpha_D = b-1$）。
+  \end{itemize}
+\end{enumerate}
+\end{proposition}
+
 % ----------------------------------------------------------------------------
-\section{科学机器学习：PINN 稳定性误差分解与神经算子}\label{sec:ch20-sciml}
+\section{现代架构数学理论与科学机器学习}\label{sec:ch20-sciml}
 % ----------------------------------------------------------------------------
+
+\subsection{Transformer 与自注意力机制的数学理论}\label{subsec:ch20-transformer}
+
+与仅处理定长向量或局部卷积邻域的传统网络不同，\textbf{Transformer} 通过\textbf{自注意力}（self-attention）在序列全部词元之间建立置换等变的全局动态耦合。从数学视角看，自注意力同时是数据依赖的核平滑算子、球面上的相互作用粒子系统，以及能够在前向推理中隐式执行梯度下降的元学习器。
+
+\begin{definition}[缩放点积自注意力与球面相互作用粒子流]\label{def:ch20-transformer}
+设输入词元矩阵为 $X = [x_1,\dots,x_T]^T \in \R^{T\times d}$，查询、键、值投影矩阵分别为 $W_Q, W_K\in\R^{d\times d_k}$ 与 $W_V\in\R^{d\times d_v}$，逆温度 $\beta \coloneqq d_k^{-1/2}$。
+\begin{enumerate}
+  \item \textbf{自注意力作为核平滑}：单头缩放点积自注意力定义为
+  \begin{equation}\label{eq:ch20-attn}
+  \begin{aligned}
+    \mathrm{Attn}(X)_i
+    &\coloneqq \sum_{j=1}^{T} P_{ij}(X)\, W_V^T x_j, \\
+    P_{ij}(X)
+    &\coloneqq \frac{\exp\!\bigl(\beta \langle W_Q^T x_i,\, W_K^T x_j\rangle\bigr)}{\sum_{\ell=1}^{T}\exp\!\bigl(\beta \langle W_Q^T x_i,\, W_K^T x_\ell\rangle\bigr)}.
+  \end{aligned}
+  \end{equation}
+  矩阵 $P(X) = (P_{ij}(X))$ 为依赖数据的行随机 Markov 转移阵（各行和为 $1$），故 \eqref{eq:ch20-attn} 正是第~19 章 Nadaraya--Watson 核回归在学习内积核上的非对称推广；多头注意力则是多个平行子空间核平滑的线性拼接。
+  \item \textbf{球面相互作用粒子动力学}：将残差连接与层归一化（LayerNorm，将每个词元投影至单位球面 $S^{d-1}$）取连续深度极限，词元经验测度 $\mu_t = \frac{1}{T}\sum_{i=1}^T \delta_{x_i(t)}$ 的演化遵循球面切空间上的相互作用常微分方程：
+  \[
+    \dot{x}_i(t)
+    = \Proj_{T_{x_i} S^{d-1}}\!\left(\sum_{j=1}^{T} \frac{e^{\beta\langle x_i, x_j\rangle}}{\sum_{\ell=1}^T e^{\beta\langle x_i, x_\ell\rangle}}\, V x_j\right).
+  \]
+  当值矩阵 $V = I_d$ 且采用对称归一化时，该系统恰是球面交互能量 $\mathcal{E}(\mu) \coloneqq \frac{1}{2\beta}\iint_{S^{d-1}\times S^{d-1}} e^{\beta\langle x,y\rangle}\,\dd\mu(x)\dd\mu(y)$ 在球面 Wasserstein 几何下的梯度流，解释了深层注意力词元自发聚簇（亚稳态聚类）的动力学行为。
+\end{enumerate}
+\end{definition}
+
+如果仅堆叠纯自注意力层而不加入残差连接与逐位置 MLP，所有词元会以双指数速度坍缩至同一向量，彻底丧失表达能力。
+
+\begin{theorem}[纯自注意力的双指数秩坍缩与残差/LayerNorm 稳定机理]\label{thm:ch20-rank-collapse}\idxtarget{idx:ch20-transformer-rank-collapse}
+设词元矩阵 $X\in\R^{T\times d}$，记行均值投影阵 $J \coloneqq \frac{1}{T}\mathbf{1}\mathbf{1}^T$ 与去中心化残差矩阵 $X_\perp \coloneqq (I_T - J) X$（衡量 $X$ 距秩一共识子空间 $\{\mathbf{1} c^T : c\in\R^d\}$ 的 Frobenius 距离）。考察纯自注意力迭代 $X^{(\ell+1)} = P(X^{(\ell)}) X^{(\ell)} W_V$（设各层权重满足 $\beta\|W_Q W_K^T\|_2 \|W_V\|_2 \le M$）。则单层迭代满足三次收缩界：
+\begin{equation}\label{eq:ch20-cubic-collapse}
+  \bigl\|X_\perp^{(\ell+1)}\bigr\|_F
+  \le M\,\bigl\|X_\perp^{(\ell)}\bigr\|_F^3.
+\end{equation}
+由此，只要初值满足 $\gamma_0 \coloneqq \sqrt{M}\,\|X_\perp^{(0)}\|_F < 1$，经过 $L$ 层纯自注意力后残差按\textbf{双指数速度}坍缩至秩一：
+\[
+  \bigl\|X_\perp^{(L)}\bigr\|_F \le M^{-1/2}\,\gamma_0^{3^L}.
+\]
+相反，标准 Transformer 块 $X^{(\ell+1)} = \mathrm{LN}\bigl(X^{(\ell)} + \mathrm{Attn}(X^{(\ell)})\bigr)$ 再接残差 MLP 通过三项机制阻止坍缩：(a) 恒等跳跃连接 $I_T$ 使雅可比谱远离零点、保留词元差异；(b) 逐词元非线性 MLP 打破纯行凸组合限制、重新注入高秩分量；(c) LayerNorm 约束词元范数、防止权重或激活爆炸引发的注意力熵退化。
+\end{theorem}
+
+\begin{proof}
+记 $A \coloneqq W_Q W_K^T$，将第 $i$ 个词元分解为 $x_i = \bar{x} + \tilde{x}_i$（其中 $\bar{x} = \frac{1}{T}\sum_j x_j$，$\tilde{x}_i^T$ 为 $X_\perp$ 的第 $i$ 行）。第 $i$ 行注意力 logits 为
+\[
+  s_{ij} \coloneqq \beta x_i^T A x_j
+  = \underbrace{\beta(\bar{x}^T A \bar{x} + \tilde{x}_i^T A \bar{x})}_{\text{与 } j \text{ 无关}}
+    + \beta\bar{x}^T A \tilde{x}_j + \beta\tilde{x}_i^T A \tilde{x}_j.
+\]
+因 $\mathrm{Softmax}$ 对每个向量加上常数偏移不变，故 $P_{i,\cdot} = \mathrm{Softmax}\bigl(u + \delta_i\bigr)$，其中向量 $u_j \coloneqq \beta\bar{x}^T A\tilde{x}_j$ 完全不依赖行指标 $i$，而 $(\delta_i)_j \coloneqq \beta\tilde{x}_i^T A\tilde{x}_j$。令与行指标无关的基准概率分布 $q \coloneqq \mathrm{Softmax}(u)$。由于 $\mathrm{Softmax}(z)$ 的 Jacobian 矩阵 $\diag(p) - p p^T \preceq \diag(p) \preceq I_T$ 谱范数不超过 $1$，故 $\mathrm{Softmax}$ 是 $\ell_2$-到-$\ell_2$ 的 $1$-Lipschitz 映射，从而
+\[
+  \|P_{i,\cdot} - q\|_2
+  \le \|\delta_i\|_2
+  = \beta\,\|X_\perp A^T \tilde{x}_i\|_2
+  \le \beta\|A\|_2\,\|\tilde{x}_i\|_2\,\|X_\perp\|_F.
+\]
+对 $i=1,\dots,T$ 平方求和并开方，得 $\|P - \mathbf{1} q^T\|_F \le \beta\|A\|_2 \|X_\perp\|_F^2$。最后，注意到行随机阵满足 $P\mathbf{1}=\mathbf{1}$ 且 $(I_T - J)\mathbf{1}=0$，故 $(I_T - J)\mathbf{1}q^T = 0$ 且 $P X = P(\mathbf{1}\bar{x}^T + X_\perp) = \mathbf{1}\bar{x}^T + P X_\perp$，直接算得
+\begin{align*}
+  \bigl\|(I_T - J) P X W_V\bigr\|_F
+  &= \bigl\|(I_T - J)(P - \mathbf{1}q^T) X_\perp W_V\bigr\|_F \\
+  &\le \|P - \mathbf{1}q^T\|_F\,\|X_\perp\|_F\,\|W_V\|_2
+   \le \beta\|A\|_2\|W_V\|_2\,\|X_\perp\|_F^3,
+\end{align*}
+即证 \eqref{eq:ch20-cubic-collapse}；递推 $L$ 次即得双指数衰减 $\gamma_0^{3^L}$。
+\end{proof}
+
+自注意力架构的一项重要涌现能力是\textbf{上下文学习}（in-context learning, ICL）：无需更新模型权重，仅将若干输入--标签演示对拼入提示词（prompt），前向传播即可准确预测新查询的标签。下面的构造揭示：线性自注意力层在前向传播中精确模拟了对上下文损失的梯度下降。
+
+\begin{proposition}[上下文学习作为隐式梯度下降]\label{prop:ch20-icl}\idxtarget{idx:ch20-in-context-learning}
+给定上下文回归演示集 $\{(x_i, y_i)\}_{i=1}^n$ 与查询向量 $x_{\mathrm{query}}\in\R^d$，将其打包为 $(d+1)\times(n+1)$ 提示词矩阵
+\[
+  E^{(0)} \coloneqq \begin{pmatrix}
+    x_1 & \cdots & x_n & x_{\mathrm{query}} \\
+    -y_1 & \cdots & -y_n & 0
+  \end{pmatrix}.
+\]
+考虑 $L$ 层带上下文掩码（仅对前 $n$ 列演示词元求和）的残差线性自注意力更新：
+\[
+  E^{(\ell+1)}
+  = E^{(\ell)} + W_P W_V E^{(\ell)} M_{\mathrm{ctx}} \frac{(W_K E^{(\ell)})^T (W_Q E^{(\ell)})}{n},
+\]
+其中掩码矩阵 $M_{\mathrm{ctx}} \coloneqq \diag(1,\dots,1,0)$。选取分块权重矩阵 $W_Q^T W_K = \bigl(\begin{smallmatrix} I_d & 0 \\ 0 & 0 \end{smallmatrix}\bigr)$ 与 $W_P W_V = \bigl(\begin{smallmatrix} 0 & 0 \\ 0 & -\eta \end{smallmatrix}\bigr)$（$\eta > 0$）。则前向传递 $L$ 层后，输出矩阵 $E^{(L)}$ 的右下角（查询标签槽位）精确等于从零出发对上下文经验平方损失 $\widehat{L}_{\mathrm{ctx}}(w) \coloneqq \frac{1}{2n}\sum_{i=1}^n (\langle w, x_i\rangle - y_i)^2$ 执行 $L$ 步步长为 $\eta$ 的梯度下降所得预测 $\langle w^{(L)}, x_{\mathrm{query}}\rangle$。
+\end{proposition}
+
+\begin{proof}
+对 $\ell$ 归纳证明：$E^{(\ell)}$ 的前 $d$ 行恒为 $[x_1,\dots,x_n,x_{\mathrm{query}}]$，最后一行（记作 $[r_1^{(\ell)},\dots,r_n^{(\ell)}, r_{n+1}^{(\ell)}]$）满足 $r_j^{(\ell)} = \langle w^{(\ell)}, x_j\rangle - y_j$（$1\le j\le n$）与 $r_{n+1}^{(\ell)} = \langle w^{(\ell)}, x_{\mathrm{query}}\rangle$，其中 $w^{(0)}=0$、$w^{(\ell+1)} = w^{(\ell)} - \eta\grad\widehat{L}_{\mathrm{ctx}}(w^{(\ell)})$。$\ell=0$ 时按初值构造直接成立。由分块矩阵乘法，前 $d$ 行增量为零，最后一行第 $j$ 列按如下更新：
+\begin{align*}
+  r_j^{(\ell+1)}
+  &= r_j^{(\ell)} - \frac{\eta}{n}\sum_{i=1}^{n} r_i^{(\ell)}\langle x_i, x_j\rangle \\
+  &= r_j^{(\ell)} + \left\langle -\frac{\eta}{n}\sum_{i=1}^{n} \bigl(\langle w^{(\ell)}, x_i\rangle - y_i\bigr) x_i,\; x_j\right\rangle.
+\end{align*}
+记括号内增量向量为 $\Delta w^{(\ell)} = -\eta\grad\widehat{L}_{\mathrm{ctx}}(w^{(\ell)})$，则 $w^{(\ell+1)} = w^{(\ell)} + \Delta w^{(\ell)}$，立得对 $j\le n$ 有 $r_j^{(\ell+1)} = \langle w^{(\ell+1)}, x_j\rangle - y_j$，对查询位 $j=n+1$ 有 $r_{n+1}^{(\ell+1)} = \langle w^{(\ell+1)}, x_{\mathrm{query}}\rangle$，归纳完成。（若允许 $W_Q^T W_K$ 学习一般对称正定块 $M$，则实现带预条件矩阵 $M$ 的预处理梯度下降。）
+\end{proof}
+
+\subsection{图神经网络（MPNN）与 Weisfeiler--Leman 表达能力定理}\label{subsec:ch20-gnn-wl}
+
+当数据自然呈现为不规则拓扑图（如分子图、社交网络或有限元网格）时，神经网络必须尊重顶点重排的置换等变性。\textbf{消息传递图神经网络}（MPNN）的图区分能力与经典图论中的 \textbf{Weisfeiler--Leman（WL）颜色细化测试}存在精确代数等价。
+
+\begin{definition}[消息传递图神经网络（MPNN）与 $1$-WL 颜色细化]\label{def:ch20-gnn-wl}
+设带节点初始特征的图 $G=(V,E,\{x_v\}_{v\in V})$，记节点 $v$ 的邻域为 $N(v)$，多重集记作 $\{\!\{\cdot\}\!\}$。
+\begin{enumerate}
+  \item \textbf{消息传递图神经网络}（MPNN）：自 $h_v^{(0)} = x_v$ 出发，逐层按邻域多重集置换不变聚合与更新生成节点嵌入，最终汇总为图级表示：
+  \begin{equation}\label{eq:ch20-mpnn}
+  \begin{aligned}
+    h_v^{(\ell+1)}
+    &= \mathrm{UPD}^{(\ell)}\!\left(h_v^{(\ell)},\;
+        \mathrm{AGG}^{(\ell)}\bigl(\{\!\{h_u^{(\ell)} : u\in N(v)\}\!\}\bigr)\right), \\
+    h_G &= \mathrm{READOUT}\bigl(\{\!\{h_v^{(L)} : v\in V\}\!\}\bigr).
+  \end{aligned}
+  \end{equation}
+  \item \textbf{$1$-WL 颜色细化测试}（$1$-dimensional Weisfeiler--Leman test）：自 $c_v^{(0)} = x_v$ 起，用全局单射哈希函数迭代更新颜色 $c_v^{(\ell+1)} = \mathrm{HASH}\bigl(c_v^{(\ell)},\, \{\!\{c_u^{(\ell)} : u\in N(v)\}\!\}\bigr)$；若两图 $G,H$ 在第 $\ell$ 轮后的颜色多重集不同，则判定为非同构。
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[MPNN 与 Weisfeiler--Leman（$1$-WL / $k$-WL）表达能力定理]\label{thm:ch20-gnn-wl}\idxtarget{idx:ch20-gnn-wl}
+\begin{enumerate}
+  \item \textbf{$1$-WL 表达能力上界}：任意 $L$ 层消息传递神经网络 \eqref{eq:ch20-mpnn} 的区分能力均严格不超过 $L$ 轮 $1$-WL 测试：若对两节点（或两图）满足 $c_v^{(L)} = c_w^{(L)}$（或颜色多重集相等），则必有 $h_v^{(L)} = h_w^{(L)}$（及 $h_G = h_H$）。特别地，任何标准 MPNN 均无法区分 $1$-WL 等价的非同构图（例如单 $6$-圈 $C_6$ 与两个不交三角形 $C_3\sqcup C_3$ 皆为 $2$-正则图，每轮 $1$-WL 对全部顶点赋予完全相同颜色）。
+  \item \textbf{图同构网络（GIN）达到 $1$-WL 上界}：在可数特征空间上，若 $\mathrm{AGG}$、$\mathrm{UPD}$ 与 $\mathrm{READOUT}$ 在多重集上均为单射（例如 \textbf{GIN 架构}采用求和聚合 $h_v^{(\ell+1)} = \mathrm{MLP}^{(\ell)}\bigl((1+\epsilon^{(\ell)})h_v^{(\ell)} + \sum_{u\in N(v)} h_u^{(\ell)}\bigr)$，其中 $\epsilon^{(\ell)}$ 为无理数或可学标量），则 MPNN 与 $1$-WL 具有完全相同的图区分能力；相反，均值聚合或最大值聚合丢失多重集基数/重数信息，表达能力严格弱于 $1$-WL。
+  \item \textbf{高阶 $k$-WL 严格层次}：将颜色细化从单顶点推广至全体 $k$-元组 $V^k$（聚合单坐标邻接切换），形成严格递增的表达能力层次
+  \[
+    1\text{-WL} = 2\text{-WL} < 3\text{-WL} < \cdots < k\text{-WL}.
+  \]
+  高阶 $k$-GNN 与置换等变张量网络可匹配 $k$-WL 表达能力（如 $3$-WL 即可数三角形并区分 $C_6$ 与 $C_3\sqcup C_3$），代价是计算与显存复杂度升至 $O(|V|^k)$；而 Cai--F\"urer--Immerman 图族表明对任意固定 $k$，仍存在 $k$-WL 无法区分的非同构图对。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[(1) 的归纳证明]
+对层数 $\ell = 0,1,\dots,L$ 归纳证明：存在仅依赖参数与层数的函数 $\varphi_\ell$ 使 $h_v^{(\ell)} = \varphi_\ell(c_v^{(\ell)})$。$\ell=0$ 时 $h_v^{(0)} = x_v = c_v^{(0)}$ 直接成立。假设第 $\ell$ 层成立；因 $\mathrm{HASH}$ 单射，由 $c_v^{(\ell+1)}$ 可唯一反推出二元组 $\bigl(c_v^{(\ell)}, \{\!\{c_u^{(\ell)} : u\in N(v)\}\!\}\bigr)$，进而通过 $\varphi_\ell$ 唯一确定 $\bigl(h_v^{(\ell)}, \{\!\{h_u^{(\ell)} : u\in N(v)\}\!\}\bigr)$，从而唯一确定 $h_v^{(\ell+1)} = \mathrm{UPD}^{(\ell)}(\cdots) \eqqcolon \varphi_{\ell+1}(c_v^{(\ell+1)})$。由此 $1$-WL 颜色相同必蕴含 MPNN 嵌入完全一致。
+\end{proof}
+
+\subsection{科学机器学习：PINN 稳定性误差分解与神经算子}\label{subsec:ch20-pinn-fno}
 
 将神经网络引入偏微分方程求解（科学机器学习，SciML），主要有两大范式：用网络直接参数化单个 PDE 解函数 $u_\theta(x)$ 的\term{物理信息神经网络}（PINN），以及直接学习从系数/初值函数空间映射到解函数空间的\term{神经算子}。
 
@@ -316,7 +555,7 @@
 \[
 \begin{tikzcd}[column sep=2.6em, row sep=1.9em]
   v_\ell(x) \arrow[r, "\mathcal{F}"] \arrow[d, "W_\ell"']
-  & \widehat{v}_\ell(k) \arrow[r, "R_\ell(k)\,\cdot\ \ (|k|\le k_{\max})"]
+  & \widehat{v}_\ell(k) \arrow[r, "{R_\ell(k)\,\cdot\ \ (|k|\le k_{\max})}"]
   & \widehat{u}_\ell(k) \arrow[d, "\mathcal{F}^{-1}"] \\
   W_\ell v_\ell(x) \arrow[rr, "\text{相加并施激活 }\sigma"']
   & & v_{\ell+1}(x)
@@ -341,16 +580,16 @@
 \begin{table}[H]
   \centering
   \footnotesize
-  \caption{深度学习与科学机器学习五大理论范式对比}\label{tab:ch20-compare}
+  \caption{深度学习与科学机器学习核心理论范式对比}\label{tab:ch20-compare}
   \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{1.85cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
     \toprule
     范式 & 核心数学机理 & 关键尺度 / 理论保证 & 主要局限 \\
     \midrule
-    NTK 惰性区 & 核冻结 $K_t\approx K_0$ & $m^{-1/2}$ 缩放；指数收敛 & 丧失特征学习；高维指标灾难 \\
-    平均场 / $\mu$P & Wasserstein 梯度流 & 特征更新 $\Theta(1)$ 跨宽度稳定 & 有限宽非凸全局分析困难 \\
-    过参数化插值 & 隐式偏置 + 尾部有效秩 & 双下降；$R_k(\Sigma)\gg n$ 良性 & $p/n\to 1$ 无岭方差发散 \\
-    PINN 求解器 & 自动微分 + 配点残差 & $\|e'\|_{L^2}\lesssim \|r_h\|+Mh$ & 高频谱偏置；单次 PDE 求解 \\
-    DeepONet / FNO & 算子逼近 + 频域卷积 & 参数与网格 $N$ 无关；跨分辨率 & 需预先生成大量真解训练对 \\
+    逼近与深度分离 & Hahn--Banach + 锯齿复合 & $C(K)$ 稠密；深度指数省宽 & 仅刻画表达存在性，非优化保证 \\
+    NTK / $\mu$P & 核冻结 vs Wasserstein 流 & $m^{-1/2}$ 惰性；$\mu$P 特征 $\Theta(1)$ & 惰性区失特征学习；有限宽分析难 \\
+    插值 / EoS / 标度 & 隐式偏置、$S\approx 2/\eta$、谱衰减 & 双下降；$N^*,D^*\propto C^{1/2}$ & 无岭 $p/n\to 1$ 发散；Adam 需稳健 $\beta_2$ \\
+    Transformer / GNN & 核粒子流、ICL 隐式 GD、WL & 残差防 $3^L$ 坍缩；GIN $= 1$-WL & $O(T^2)$ 注意力；高阶 $k$-WL 代价 $O(|V|^k)$ \\
+    PINN / FNO & 配点残差 + 频域谱卷积 & $\|e'\|_{L^2}\lesssim\|r_h\|+Mh$；跨分辨率 & 高频谱偏置；FNO 需真解数据对 \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -501,8 +740,8 @@ Mini-FNO zero-shot N=128: rel_L2=5.92e-16
 至此，本卷各章以及全套六卷《超级数学》的理论脉络相互衔接：
 \begin{enumerate}
   \item \textbf{线代、谱论与随机矩阵接口}：定理~\ref{thm:ch20-implicit-bias} 的最小范数隐式偏置直接建基于第~2 章奇异值分解；定理~\ref{thm:ch20-double-descent} 的双下降发散峰与良性过拟合尾部有效秩，则与第~15 章随机矩阵极端奇异值集中理论密切相关。
-  \item \textbf{最优传输、优化与统计学习接口}：命题~\ref{prop:ch20-mf-wgf} 将宽神经网络的特征学习还原为第~17 章的 Wasserstein 梯度流；定理~\ref{thm:ch20-implicit-bias} 与命题~\ref{prop:ch20-benign} 则回应了第~19 章警示盒提出的问题——在一致收敛界失效的过参数化插值区，优化算法的隐式几何偏置接管了泛化保障。
-  \item \textbf{PDE、Fourier 分析与科学计算接口}：PINN 稳定性误差分解对接第~9 章有限元与伴随法，FNO 谱卷积层则把第~6 章快速 Fourier 变换升级为无限维函数空间上的可学习积分算子，与卷一至卷五的范畴对偶、实复分析、代数结构、微分几何和计算复杂度共同构筑起当代数学的统一图景。
+  \item \textbf{最优传输、优化与统计学习接口}：命题~\ref{prop:ch20-mf-wgf} 与定义~\ref{def:ch20-transformer} 将宽神经网络的特征学习与球面自注意力演化统一还原为第~17 章的 Wasserstein 梯度流；定理~\ref{thm:ch20-implicit-bias}、命题~\ref{prop:ch20-benign} 与神经标度律（命题~\ref{prop:ch20-scaling-laws}）则与第~19 章非参数 Sobolev 速率及过参数化一致收敛失效深度呼应。
+  \item \textbf{图论、PDE 与科学计算接口}：MPNN 的 $1$-WL/$k$-WL 表达能力层次直接衔接卷五图论与计算复杂性；PINN 稳定性误差分解对接第~9 章有限元与伴随法，FNO 谱卷积层则把第~6 章快速 Fourier 变换升级为无限维函数空间上的可学习积分算子，与卷一至卷五的范畴对偶、实复分析、代数结构、微分几何和计算复杂度共同构筑起当代数学的统一图景。
 \end{enumerate}
 \end{masterbox}
 

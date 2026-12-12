@@ -100,10 +100,29 @@ $\PSL_2(\R)$ 的离散子群 $\Gamma$ 称为\term{Fuchsian 群}。若 $\Gamma$ �
 \[
   \mathcal{T}(\Sigma_g) \xrightarrow{\;\sim\;} (\R_{>0})^{3g-3} \times \R^{3g-3} \cong \R^{6g-6}.
 \]
-沿一般非分离简单闭曲线的 Dehn 扭转全体生成 $\mathrm{MCG}(\Sigma_g)$；进一步，Nielsen--Thurston 分类定理表明，$\mathrm{MCG}(\Sigma_g)$ 中任一元素必属三类之一：有限阶（等距实现）、可约（保持某个本质多曲线）或伪 Anosov（同时拉伸与压缩一对横向测度层叠）。
+沿一条本质简单闭曲线 $\alpha \subset \Sigma_g$ 取环形邻域 $A \cong S^1 \times [0,1]$，在 $A$ 上施作扭转 $(\theta, t) \mapsto (\theta + 2\pi t, t)$ 而在外部保持恒等，所得保定向微分同胚的同痕类称为沿 $\alpha$ 的 \term{Dehn 扭转}（Dehn twist），记作 $T_\alpha \in \mathrm{MCG}(\Sigma_g)$。若两条简单闭曲线的几何交数 $i(\alpha,\beta)=0$，则 $T_\alpha T_\beta = T_\beta T_\alpha$；若 $i(\alpha,\beta)=1$，则满足辫关系 $T_\alpha T_\beta T_\alpha = T_\beta T_\alpha T_\beta$。进一步，$\mathrm{MCG}(\Sigma_g)$ 在一维同调上保持代数交截辛形式，诱导满同态 $\Psi: \mathrm{MCG}(\Sigma_g) \onto \Sp(2g,\Z)$，其核称为 \term{Torelli 群}（Torelli group）。映射类群的代数生成结构与元素动力分类由以下两项基本定理刻画：
+
+\begin{theorem}[Dehn--Lickorish 有限生成与 Nielsen--Thurston 分类定理]\label{thm:ch13-mcg-nt}
+设 $\Sigma_g$ 为亏格 $g \ge 2$ 的闭可定向曲面。
+\begin{enumerate}
+  \item \textbf{Dehn--Lickorish--Humphries 有限生成定理}：$\mathrm{MCG}(\Sigma_g)$ 由有限个沿非分离简单闭曲线的 Dehn 扭转生成（Lickorish 给出一组显式的 $3g-1$ 条曲线，Humphries 进一步证明极小生成曲线数为 $2g+1$）。
+  \item \textbf{Nielsen--Thurston 三分分类定理}：任意映射类 $\phi \in \mathrm{MCG}(\Sigma_g)$ 必属于以下三类之一（前两类可能重叠于有限阶可约元素，伪 Anosov 类与前两类互斥）：
+  \begin{enumerate}
+    \item \textbf{周期型}（periodic）：存在整数 $k \ge 1$ 使 $\phi^k = \id$；由 Nielsen 实现定理，$\phi$ 可由 $\Sigma_g$ 上某个双曲度量的保定向等距实现；
+    \item \textbf{可约型}（reducible）：存在非空本质不相交多曲线族 $C = \gamma_1 \sqcup \cdots \sqcup \gamma_r \subset \Sigma_g$ 使 $\phi(C)$ 同痕于 $C$（沿 $C$ 剪开可将问题归约至低复杂度的带洞子曲面）；
+    \item \textbf{伪 Anosov 型}（pseudo-Anosov）：存在一对带横向测度的横截奇异叶状结构 $(\mathcal{F}^u, \mu_u)$、$(\mathcal{F}^s, \mu_s)$ 及拉伸因子 $\lambda > 1$，以及代表元 $f \in \phi$ 使
+    \[
+      f(\mathcal{F}^u, \mu_u) = (\mathcal{F}^u, \lambda\mu_u), \qquad
+      f(\mathcal{F}^s, \mu_s) = (\mathcal{F}^s, \lambda^{-1}\mu_s).
+    \]
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+这一三分与 $\PSL_2(\R)$ 元素的椭圆、抛物、双曲三分及环面 $\SL_2(\Z)$ 元素的阶有限、抛物、Anosov 三分严格呼应；在三维流形中，以 $\phi \in \mathrm{MCG}(\Sigma_g)$ 为单值映射构造映射环面 $M_\phi = (\Sigma_g \times [0,1])/(x,1)\sim(f(x),0)$ 时，Thurston 纤维化双曲定理断言 $M_\phi$ 容许双曲度量当且仅当 $\phi$ 为伪 Anosov 型。
 
 % ============================================================================
-\section{纽结与链环理论：Reidemeister 移动、纽结群、Alexander 与 Jones 多项式}\label{sec:ch13-knots-invariants}
+\section[纽结与链环：纽结群、多项式与同调不变量]{纽结与链环理论：Reidemeister 移动、纽结群、Alexander 与 Jones 多项式}\label{sec:ch13-knots-invariants}
 % ============================================================================
 
 \subsection{平面投影图、Reidemeister 定理与 Wirtinger 展示}
@@ -241,6 +260,74 @@ $\PSL_2(\R)$ 的离散子群 $\Gamma$ 称为\term{Fuchsian 群}。若 $\Gamma$ �
 严格证明三叶结具有\term{手性}（不能经由 $S^3$ 的保定向环境同痕变为自身镜像）。
 \end{example}
 
+\subsection{Seifert 曲面、HOMFLY-PT 多项式、Khovanov 范畴化与 Chern--Simons 理论}
+
+尽管绞纱关系提供了计算 Alexander 多项式的递归规则，其深层三维拓扑含义来自纽结所界定的可定向曲面。
+
+\begin{definition}[Seifert 曲面、纽结亏格与 Seifert 矩阵]\label{def:ch13-seifert}\idxtarget{idx:ch13-seifert-surface}
+设 $K \subset S^3$ 为定向纽结。
+\begin{enumerate}
+  \item $K$ 的一个 \term{Seifert 曲面}（Seifert surface）是嵌入在 $S^3$ 中的紧连通可定向曲面 $\Sigma$，其带诱导定向的边界恰为 $\partial \Sigma = K$。所有 Seifert 曲面的最小亏格称为 $K$ 的\term{纽结亏格}（knot genus）：$g(K) \coloneqq \min\{g(\Sigma)\}$（显然 $g(K)=0 \iff K$ 为平凡结）。
+  \item 选取 $\Sigma$ 的双侧法向量场，将任意闭曲线 $y \subset \Sigma$ 沿正法方向微小推移至 $\Sigma$ 外得 $y^+$。定义 \term{Seifert 双线性型} $\theta: H_1(\Sigma;\Z) \times H_1(\Sigma;\Z) \to \Z$ 为环绕数 $\theta(x, y) \coloneqq \lk(x, y^+)$。对 $H_1(\Sigma;\Z) \cong \Z^{2g}$ 的一组基 $\{a_1,\dots,a_{2g}\}$，矩阵 $V_{ij} \coloneqq \theta(a_i, a_j)$ 称为 \term{Seifert 矩阵}（Seifert matrix）。
+\end{enumerate}
+\end{definition}
+
+任意定向纽结皆存在 Seifert 曲面（\term{Seifert 算法}：将定向投影图 $D$ 的全部交叉按定向平滑拆解为若干互不相交的 Seifert 圆周，为每个圆周张起互不相交的圆盘并按嵌套次序在高度上错开，再在原交叉处用半扭带连接相邻圆盘即得可定向曲面 $\Sigma$）。由于 $a_i$ 与 $a_j^+ - a_j^-$ 在 $S^3\setminus\Sigma$ 中恰围出沿 $\Sigma$ 穿过 $a_j$ 的薄带，故 $V_{ij} - V_{ji} = \lk(a_i, a_j^+) - \lk(a_i, a_j^-) = a_i \cdot_{\Sigma} a_j$ 恰为 $\Sigma$ 上的幺模辛交截矩阵（行列式为 $1$）。
+
+\begin{theorem}[Seifert 矩阵计算 Alexander 多项式与亏格下界]\label{thm:ch13-seifert-alex}
+设 $V$ 为定向纽结 $K \subset S^3$ 对应亏格 $g$ 的 Seifert 曲面的 $2g\times 2g$ 阶 Seifert 矩阵。则 Conway 规范化的 Alexander 多项式满足
+\begin{equation}\label{eq:ch13-seifert-alex}
+  \Delta_K(t) = \det\!\bigl(t^{1/2} V - t^{-1/2} V^\top\bigr).
+\end{equation}
+由此立得对称性 $\Delta_K(t^{-1}) = \Delta_K(t)$、规范化 $\Delta_K(1) = \det(V-V^\top) = 1$，以及经典亏格下界：记 $\Delta_K(t)$ 中 $t$ 的最高正幂次为 $\deg\Delta_K$，则 $\deg\Delta_K \le g(K)$。此外，对称矩阵 $V + V^\top$ 的符号差 $\sigma(K) \coloneqq \sgn(V + V^\top) \in 2\Z$ 亦为纽结不变量（称\term{纽结符号差}）。
+\end{theorem}
+
+例如，右手三叶结 $3_1$ 由两个圆盘与三条正半扭带构成亏格 $1$ 的 Seifert 曲面，取标准基得 Seifert 矩阵 $V = \begin{pmatrix}-1 & 1 \\ 0 & -1\end{pmatrix}$，于是 $V - V^\top = \begin{pmatrix}0&1\\-1&0\end{pmatrix}$，代入 \eqref{eq:ch13-seifert-alex} 立即给出
+\[
+  \Delta_{3_1}(t) = \det\begin{pmatrix}-(t^{1/2}-t^{-1/2}) & t^{1/2}\\ -t^{-1/2} & -(t^{1/2}-t^{-1/2})\end{pmatrix}
+  = (t^{1/2}-t^{-1/2})^2 + 1 = t - 1 + t^{-1},
+\]
+结合 $\deg\Delta_{3_1} = 1 \le g(3_1) \le 1$ 立刻确定 $g(3_1) = 1$，且 $\sigma(3_1) = \sgn\begin{pmatrix}-2&1\\1&-2\end{pmatrix} = -2$。
+
+将 Alexander 多项式与 Jones 多项式的绞纱关系纳入同一双变量框架，便得到 \term{HOMFLY-PT 多项式}（HOMFLY-PT polynomial）$P_L(v, z) \in \Z[v^{\pm 1}, z^{\pm 1}]$，它由以下两条公理唯一确定：
+\begin{equation}\label{eq:ch13-homfly}
+  P_{0_1}(v, z) = 1, \qquad
+  v^{-1} P_{L_+}(v, z) - v P_{L_-}(v, z) = z P_{L_0}(v, z).
+\end{equation}
+令 $(v,z) = (1, t^{1/2}-t^{-1/2})$ 即还原 Alexander 多项式 $\Delta_L(t)$，令 $(v,z) = (t, t^{1/2}-t^{-1/2})$ 则还原 Jones 多项式 $V_L(t)$（在量子群视角下，$P_L$ 统一编码了全系列 $\fsl_N$ 基本表示对应的量子链环不变量）。
+
+20 世纪末，Khovanov 发现 Jones 多项式可进一步\term{范畴化}（categorification）为双分次同调群——如同 Euler 示性数是 Betti 数的交错和，多项式不变量只是更精细同调不变量的量子分次 Euler 示性数。
+
+\begin{definition}[Khovanov 链复形与 Khovanov 同调]\label{def:ch13-khovanov}\idxtarget{idx:ch13-khovanov-homology}
+设 $D$ 为有 $n$ 个交叉（其中 $n_+$ 个正交叉、$n_-$ 个负交叉）的定向链环图。固定分次 Frobenius 代数 $V \coloneqq \Z\cdot v_+ \oplus \Z\cdot v_-$（分次 $\deg v_\pm = \pm 1$，从而分次维数 $\mathrm{qdim}\,V = q + q^{-1}$），配备乘法 $m: V\otimes V \to V$（以 $v_+$ 为单位元且 $m(v_-, v_-) = 0$）与余乘法 $\Delta: V \to V\otimes V$（$\Delta(v_+) = v_+\otimes v_- + v_-\otimes v_+$，$\Delta(v_-) = v_-\otimes v_-$）。
+\begin{enumerate}
+  \item 将所有 $2^n$ 个 Kauffman 平滑态记为 $n$ 维超立方体 $\{0,1\}^n$ 的顶点 $\alpha$（$0$ 表 $A$-平滑，$1$ 表 $B$-平滑，高度 $|\alpha| \coloneqq \sum \alpha_r$）。给顶点 $\alpha$ 赋予分次自由阿贝尔群 $V_\alpha(D) \coloneqq V^{\otimes k(\alpha)}\{|\alpha|\}$，其中 $k(\alpha)$ 为该平滑态的闭圈条数，$\{\cdot\}$ 表示量子分次移位。
+  \item 对每条将单坐标由 $0$ 变为 $1$ 的有向立方体棱 $\alpha \to \alpha'$，闭圈数恰变 $\pm 1$：两圈合并为一圈时赋以映射 $m$，一圈分裂为两圈时赋以映射 $\Delta$。在各棱上附以标准交错符号（使每个二维面反交换），定义 $r$ 阶链群 $C^r(D) \coloneqq \bigoplus_{|\alpha|=r} V_\alpha(D)$ 及微分 $d^r: C^r(D) \to C^{r+1}(D)$，满足 $d^{r+1}\circ d^r = 0$ 且保持量子分次。
+  \item 定义\term{Khovanov 同调}（Khovanov homology）为经移位规范化后的双分次上同调群
+  \[
+    Kh^{i,j}(D) \coloneqq H^{i + n_-}\bigl(C^\bullet(D)\{n_+ - 2n_-\}\bigr)^j.
+  \]
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Khovanov 范畴化定理与平凡结探测]\label{thm:ch13-khovanov}
+双分次同调群 $Kh^{i,j}(L)$ 在 Reidemeister 移动下同构不变，是定向链环的环境同痕不变量，且满足：
+\begin{enumerate}
+  \item \textbf{Jones 多项式范畴化}：其量子分次 Euler 示性数精确还原未规范化的 Jones 多项式：
+  \begin{equation}\label{eq:ch13-kh-euler}
+    \sum_{i,j\in\Z} (-1)^i q^j\,\rank Kh^{i,j}(L) = (q + q^{-1})\,V_L(q^2).
+  \end{equation}
+  \item \textbf{严格更强的分辨力与平凡结探测}：$Kh(L)$ 能严格区分具有相同 Jones 多项式的非等价纽结（如 $5_1$ 与 $10_{132}$），其由 Lee 谱序列导出的整数 $s$-不变量给出光滑四维切片亏格下界（组合地重证 Milnor 环面结切片亏格猜想）；进一步（Kronheimer--Mrowka），Khovanov 同调探测平凡结：$\rank Kh(K) = 2 \iff K = 0_1$。
+\end{enumerate}
+\end{theorem}
+
+从物理场论与三维流形不变量的视角看，Jones 多项式及其高阶表示推广还与规范场论紧密相连：在闭定向三维流形 $Y$ 的平凡主 $\SU(2)$-丛上，以联络 $A \in \Omega^1(Y;\fsu(2))$ 构造 \term{Chern--Simons 作用量}（Chern--Simons functional，参见第~16 章习题~16.3 的超越 $3$-形式）
+\begin{equation}\label{eq:ch13-cs-action}
+  S_{\mathrm{CS}}(A) \coloneqq \frac{k}{4\pi}\int_Y \tr\!\left(A\wedge\dd A + \frac{2}{3}A\wedge A\wedge A\right),
+  \qquad k\in\Z.
+\end{equation}
+形式上，对带标架链环 $L\subset Y$ 插入 Wilson 圈观测量 $\tr_R\operatorname{P}\exp\oint_L A$ 的路径积分在单位根 $q = e^{2\pi i/(k+2)}$ 处精确重现着色 Jones 多项式；数学上，这一结构由利用量子群 $U_q(\fsl_2)$（卷三·第~16 章）模张量范畴与链环 Dehn 手术构造的 \term{Witten--Reshetikhin--Turaev（WRT）不变量} $\tau_r(Y)$ 严格实现，进而构成一套 $(2+1)$ 维 \term{拓扑量子场论}（TQFT）：按 Atiyah 公理，它为每个闭定向曲面 $\Sigma_g$ 指派有限维复 Hilbert 空间 $Z(\Sigma_g)$，为配边 $W:\Sigma_0\to\Sigma_1$ 指派线性算子 $Z(W):Z(\Sigma_0)\to Z(\Sigma_1)$，并将无交并映为张量积、将沿边界粘合映为算子复合。
+
 % ============================================================================
 \section{三维流形拓扑与四维流形光滑结构}\label{sec:ch13-3d-4d-manifolds}
 % ============================================================================
@@ -304,6 +391,96 @@ $\mathrm{Sol}$ & 非 Seifert（Anosov 丛） & $|\tr A|>2$ 的 $T^2$ 映射环�
 \end{theorem}
 
 Mostow 刚性意味着当 $n\ge 3$ 时，闭双曲流形的几何量（如双曲体积 $\Vol(M)$、最短闭测地线长）都是纯粹的拓扑不变量，其度量模空间退化为孤立点，与二维 $\mathcal{T}(\Sigma_g) \cong \R^{6g-6}$ 形成鲜明反差。
+
+除了刚性之外，三维流形的二阶同调与尖点双曲流形的 Dehn 填充还具有两项深刻的结构定理。对紧定向三维流形 $Y$（允许环面边界），任意闭（或真嵌入）可定向曲面 $S = \bigsqcup_i S_i$ 的负 Euler 示性数复杂度定义为 $\chi_-(S) \coloneqq \sum_i \max(0, -\chi(S_i))$（忽略球面与圆盘分支）。在整同调类 $\alpha \in H_2(Y,\partial Y;\Z)$ 上定义
+\begin{equation}\label{eq:ch13-thurston-norm}
+  x(\alpha) \coloneqq \min\bigl\{\chi_-(S) \mid S \subset Y\text{ 真嵌入可定向曲面},\; [S] = \alpha\bigr\},
+\end{equation}
+按齐次性与连续性延拓至实向量空间 $H_2(Y,\partial Y;\R)$，即得 \term{Thurston 范数}（Thurston norm，严格而言为半范数，在环面与球面类上取零）。对非平凡纽结补 $Y_K = S^3\setminus\operatorname{int}N(K)$，$H_2(Y_K,\partial Y_K;\Z) \cong \Z$ 由极小亏格 Seifert 曲面生成，此时 $x([\Sigma]) = 2g(K)-1$。Thurston 证明单位球 $B_x = \{\alpha \mid x(\alpha)\le 1\}$ 是具有有理顶点的有限凸多面体，且 $Y$ 在 $S^1$ 上的全部纤维化（其纤维 $F$ 定义类 $[F] \in H_2(Y,\partial Y;\Z)$）恰好对应于 $\partial B_x$ 上某些顶维面（称为\term{纤维化面}）所张开的开锥中的全部本原整格点。
+
+另一方面，对带环面尖点的有限体积双曲三维流形施作 Dehn 填充，几乎所有斜率都会产出新的闭双曲三维流形：
+
+\begin{theorem}[Thurston 双曲 Dehn 填充定理]\label{thm:ch13-hyp-dehn-filling}
+设 $M$ 是具有 $k \ge 1$ 个环面尖点的有限体积完备可定向双曲三维流形。则对每个尖点 $i = 1,\dots,k$，存在一个有限的\term{例外斜率集} $E_i \subset \Q\cup\{\infty\}$，使得只要所选斜率对全部满足 $p_i/q_i \notin E_i$（$i=1,\dots,k$），Dehn 填充所得流形 $M(p_1/q_1,\dots,p_k/q_k)$ 皆容许完备有限体积双曲度量；进一步，其双曲体积严格下降并逼近原尖点流形体积：
+\[
+  \Vol\bigl(M(p_1/q_1,\dots,p_k/q_k)\bigr) < \Vol(M),
+\]
+且当 $\min_i(|p_i|+|q_i|) \to \infty$ 时 $\Vol\bigl(M(p_1/q_1,\dots,p_k/q_k)\bigr) \to \Vol(M)$。
+\end{theorem}
+
+其证明核心是在复双曲结构形变空间（$\PSL_2(\C)$ 完整表示簇）上分析尖点完整元的对数参数，将复二维邻域内的 Dehn 填充完备化条件化归为复解析隐函数定理。例如，$8$ 字结补空间 $S^3\setminus 4_1$ 可由两个正理想双曲四面体粘合而成（$\Vol(S^3\setminus 4_1) = 6\Lambda(\pi/3) \approx 2.02988$），在全部无穷多个 Dehn 填充斜率中仅有 $10$ 个例外斜率非双曲，其余全部给出闭双曲三维流形。由此亦见三维双曲流形的体积谱在 $\R_{>0}$ 中构成良序集（序型为 $\omega^\omega$），每个尖点体积皆为下方闭流形体积的聚点。
+
+\subsection{Heegaard Floer 同调与纽结 Floer 同调}
+
+将第~8 章的拉格朗日 Floer 交截同调思想与本节的 Heegaard 图相结合，Ozsv\'ath 与 Szab\'o 构造了三维流形与纽结的强力不变量——\term{Heegaard Floer 同调}（Heegaard Floer homology），它在保持与 Seiberg--Witten 规范理论等价威力的同时，拥有纯粹的组合与辛几何入口。
+
+\begin{definition}[带基点 Heegaard 图、对称积与链复形 $\widehat{CF}$]\label{def:ch13-heegaard-floer}\idxtarget{idx:ch13-heegaard-floer}
+设 $(\Sigma_g, \alpha, \beta, z)$ 为闭定向三维流形 $Y$ 的\term{带基点 Heegaard 图}，其中 $z \in \Sigma_g \setminus (\bigcup_i \alpha_i \cup \bigcup_j \beta_j)$ 为基点（当 $b_1(Y)>0$ 时附加标准容许性条件以保证求和有限）。
+\begin{enumerate}
+  \item 构造 $g$ 重\term{对称积}（symmetric product）$\Sym^g(\Sigma_g) \coloneqq (\Sigma_g)^g / S_g$。赋予 $\Sigma_g$ 复结构后，$\Sym^g(\Sigma_g)$ 是光滑复 $g$ 维流形（可赋相容辛结构）；曲线族 $\alpha, \beta$ 分别决定两个半维（实 $g$ 维）完全实子流形（拉格朗日环面）
+  \[
+    \T_\alpha \coloneqq \alpha_1\times\cdots\times\alpha_g, \qquad
+    \T_\beta \coloneqq \beta_1\times\cdots\times\beta_g \subset \Sym^g(\Sigma_g),
+  \]
+  基点 $z$ 决定复余维 $1$ 子流形 $V_z \coloneqq \{z\}\times\Sym^{g-1}(\Sigma_g)$。
+  \item 在一般位置下，$\T_\alpha \cap \T_\beta$ 为有限交点集（每个交点 $\mathbf{x} = \{x_1,\dots,x_g\}$ 对应置换 $\sigma\in S_g$ 使 $x_i\in\alpha_i\cap\beta_{\sigma(i)}$）。定义 $\mathbb{F}_2 = \Z/2\Z$ 上自由向量空间 $\widehat{CF}(\Sigma_g,\alpha,\beta,z) \coloneqq \bigoplus_{\mathbf{x}\in\T_\alpha\cap\T_\beta} \mathbb{F}_2\cdot\mathbf{x}$，微分 $\partial$ 计数避开 $V_z$ 的刚性伪全纯 Whitney 圆盘：
+  \begin{equation}\label{eq:ch13-hf-diff}
+    \partial\mathbf{x} \coloneqq \sum_{\mathbf{y}\in\T_\alpha\cap\T_\beta}
+    \sum_{\substack{\phi\in\pi_2(\mathbf{x},\mathbf{y})\\ \mu(\phi)=1,\; n_z(\phi)=0}}
+    \#\widehat{\mathcal{M}}(\phi)\,\mathbf{y} \pmod 2,
+  \end{equation}
+  其中 $\pi_2(\mathbf{x},\mathbf{y})$ 为以 $\mathbf{x},\mathbf{y}$ 为顶点、上下边界分落 $\T_\alpha,\T_\beta$ 的 Whitney 圆盘同伦类，$\mu(\phi)$ 为 Maslov 指标，$n_z(\phi) \coloneqq \phi \cdot V_z \ge 0$ 为与 $V_z$ 的代数交数，$\widehat{\mathcal{M}}(\phi) = \mathcal{M}(\phi)/\R$ 为伪全纯圆盘模空间商去自同构平移。
+\end{enumerate}
+\end{definition}
+
+类似地，若不强加 $n_z(\phi)=0$ 而在 $\mathbb{F}_2[U]$-模（$\deg U = -2$）上以 $U^{n_z(\phi)}$ 加权计数，便得链复形 $CF^-$（及其局部化 $CF^\infty$ 与商复形 $CF^+$），它们经短正合列 $0\to CF^-\xrightarrow{\cdot U} CF^-\to\widehat{CF}\to 0$ 与 $\widehat{CF}$ 紧密耦合。每个交点 $\mathbf{x}\in\T_\alpha\cap\T_\beta$ 自然诱导出 $Y$ 上的一个 $\Spinc$ 结构 $\mathfrak{s}_z(\mathbf{x})\in\Spinc(Y)$（由关联的无零点向量场同伦类给出，参见第~16 章），且相连圆盘保持 $\Spinc$ 结构不变，故链复形按 $\Spinc(Y)$ 直和分解。
+
+\begin{theorem}[Heegaard Floer 同调拓扑不变性（Ozsv\'ath--Szab\'o）]\label{thm:ch13-heegaard-floer}
+式~\eqref{eq:ch13-hf-diff} 满足 $\partial^2 = 0$，其同调群
+\[
+  \widehat{HF}(Y) \coloneqq H_*\bigl(\widehat{CF}(\Sigma_g,\alpha,\beta,z),\partial\bigr)
+  = \bigoplus_{\mathfrak{s}\in\Spinc(Y)} \widehat{HF}(Y,\mathfrak{s})
+\]
+（以及 $HF^-(Y), HF^+(Y), HF^\infty(Y)$）在 Heegaard 曲线同痕、柄滑动、稳定化及殆复结构选取下均同构不变，是闭定向三维流形 $Y$ 的拓扑不变量。进一步：
+\begin{enumerate}
+  \item 当 $Y$ 为有理同调球面（$b_1(Y)=0$）时，对每个 $\mathfrak{s}\in\Spinc(Y)$ 有 $\chi(\widehat{HF}(Y,\mathfrak{s})) = \pm 1$，从而恒有维数下界 $\dim_{\mathbb{F}_2}\widehat{HF}(Y) \ge |H_1(Y;\Z)|$。取等号的三维流形称为 \term{L-空间}（L-space），包括 $S^3$（$\widehat{HF}(S^3)\cong\mathbb{F}_2$）及全部透镜空间 $L(p,q)$（$\widehat{HF}(L(p,q))\cong\mathbb{F}_2^p$，由例~\ref{ex:ch13-genus1-3mfd} 亏格 $1$ 图上 $\alpha\cap\beta$ 恰有 $p$ 个交点且无有效圆盘直接读出）；
+  \item 对 $S^1\times S^2$，取亏格 $1$ 容许图（$\beta$ 经轻微哈密顿扰动与 $\alpha$ 交于两点，两道大圆盘模 $2$ 抵消）得 $\widehat{HF}(S^1\times S^2) \cong \mathbb{F}_2\oplus\mathbb{F}_2$；
+  \item 四维光滑配边 $W:Y_0\to Y_1$ 诱导同调间的函子映射 $F_{W,\mathfrak{s}}: HF^\circ(Y_0,\mathfrak{s}|_{Y_0}) \to HF^\circ(Y_1,\mathfrak{s}|_{Y_1})$，进而产出与 Seiberg--Witten 不变量等价的闭四维流形混合不变量。
+\end{enumerate}
+\end{theorem}
+
+在 Heegaard 图上再添入第二个基点 $w$，使 $\Sigma_g \setminus (\alpha\cup\beta)$ 中在 $H_1$ 内连接 $w$ 至 $z$、在 $H_2$ 内连接 $z$ 至 $w$ 的两条弧拼接成零同调纽结 $K \subset Y$，即得\term{双基点 Heegaard 图} $(\Sigma_g, \alpha, \beta, w, z)$。特别地对 $K\subset S^3$，在交点生成空间 $\widehat{CFK}(\Sigma_g,\alpha,\beta,w,z)$ 上保留同时避开两基点除子的圆盘（$n_w(\phi)=n_z(\phi)=0$）定义微分，并为每个交点赋予绝对\term{Maslov 分次}（同调分次）$m(\mathbf{x})\in\Z$ 与\term{Alexander 分次} $a(\mathbf{x})\in\Z$（相对差满足 $a(\mathbf{x})-a(\mathbf{y}) = n_z(\phi) - n_w(\phi)$，整体由对称性规范化），其同调记为双分次向量空间
+\[
+  \widehat{HFK}(S^3, K) = \bigoplus_{m,a\in\Z} \widehat{HFK}_m(S^3, K, a),
+\]
+称为\term{纽结 Floer 同调}（knot Floer homology）。
+
+\begin{theorem}[纽结 Floer 同调的范畴化、亏格与纤维化探测定理]\label{thm:ch13-knot-floer}\idxtarget{idx:ch13-knot-floer}
+双分次同调群 $\widehat{HFK}(S^3, K)$ 是纽结 $K \subset S^3$ 的环境同痕不变量，并严格强化了 Alexander 多项式的全部经典性质：
+\begin{enumerate}
+  \item \textbf{Alexander 多项式的范畴化}：其分次 Euler 示性数精确还原对称化 Alexander 多项式：
+  \begin{equation}\label{eq:ch13-hfk-alex}
+    \Delta_K(t) = \sum_{m,a\in\Z} (-1)^m \dim_{\mathbb{F}_2}\widehat{HFK}_m(S^3, K, a)\,t^a.
+  \end{equation}
+  \item \textbf{精准探测 Seifert 亏格（Ozsv\'ath--Szab\'o）}：Alexander 多项式仅给出下界 $\deg\Delta_K \le g(K)$，而纽结 Floer 同调精确锁定纽结亏格：
+  \begin{equation}\label{eq:ch13-hfk-genus}
+    g(K) = \max\bigl\{a \in \Z \;\big|\; \widehat{HFK}(S^3, K, a) \neq 0\bigr\}.
+  \end{equation}
+  特别地，$\widehat{HFK}$ 探测平凡结：$K = 0_1 \iff \dim_{\mathbb{F}_2}\widehat{HFK}(S^3, K) = 1$（例如 $\Delta_K(t)=1$ 的非平凡 Kinoshita--Terasaka 结仍具有非零高 Alexander 分次项）。
+  \item \textbf{精准探测纤维化（Ghiggini--Ni）}：纽结 $K \subset S^3$ 为纤维化纽结（即补空间 $S^3\setminus K$ 纤维化于 $S^1$ 之上），当且仅当最高 Alexander 分次层恰为一维：
+  \[
+    K\text{ 为纤维化纽结} \iff \dim_{\mathbb{F}_2}\widehat{HFK}\bigl(S^3, K, g(K)\bigr) = 1.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{example}[三叶结的纽结 Floer 同调与手性分辨]\label{ex:ch13-hfk-trefoil}
+对右手三叶结 $3_1$，其双基点 Heegaard 图（可取亏格 $1$ 环面上的标准图）中仅有 $3$ 个交点，且在 $n_w=n_z=0$ 约束下微分为零，三个非零分次位置 $(m,a)$ 依次为 $(0,+1)$、$(-1,0)$、$(-2,-1)$（各一维 $\mathbb{F}_2$）。由此立即读出：
+(1) 分次 Euler 示性数 $(-1)^0 t^1 + (-1)^{-1} t^0 + (-1)^{-2} t^{-1} = t - 1 + t^{-1} = \Delta_{3_1}(t)$；
+(2) 最高非零 Alexander 分次 $a_{\max} = 1$，确证 $g(3_1)=1$；
+(3) $\dim\widehat{HFK}(S^3,3_1,1) = 1$，确证 $3_1$ 为纤维化纽结。
+对镜像左手三叶结 $\overline{3_1}$，三个非零分次位置变为 $(m,a) = (2,+1),(1,0),(0,-1)$——虽然 Alexander 多项式 $\Delta_{\overline{3_1}}(t) = \Delta_{3_1}(t)$ 无法区分手性，但 $\widehat{HFK}$ 的 Maslov 分次移位直接将 $3_1$ 与 $\overline{3_1}$ 区分开来。
+\end{example}
 
 \subsection{四维流形：交截形式、Donaldson 定理与怪异 \texorpdfstring{$\R^4$}{R4}}
 

@@ -92,6 +92,22 @@ $$
 
   对 $i\neq j$，转移映射 $\varphi_j\circ\varphi_i^{-1}$ 在分母非零开集上是分式线性函数（例如 $y^k = u^k/u^j$），无穷次可微。由于 ${\mathbb{RP}}^n$ 亦可写成紧空间 $S^n$ 模对径等价关系 $x\sim -x$ 的商空间，其商拓扑为紧致、Hausdorff 且第二可数（详见习题 1.1），故 ${\mathbb{RP}}^n$ 是 $n$ 维闭光滑流形。
 
+> [!NOTE] 古典射影几何、射影对偶与 Klein 埃尔朗根纲领
+> 射影空间 ${\mathbb{RP}}^n$ 不仅是流形理论的重要标本，也是古典几何走向变换群统一纲领的枢纽。
+>
+> 1. **射影变换群与交比**（cross-ratio）：一般线性群在 ${\mathbb{R}}^{n+1}\setminus\{0\}$ 上的线性作用诱导**射影一般线性群** $\mathrm{PGL}(n+1,{\mathbb{R}})=\mathrm{GL}(n+1,{\mathbb{R}})/{\mathbb{R}}^\times$ 在 ${\mathbb{RP}}^n$ 上的光滑传递作用，保持所有射影线性子空间（特别是共线性）。在射影直线 ${\mathbb{RP}}^1$ 上，任意四个互异有序点 $p_i=[v_i]$（$v_i\in{\mathbb{R}}^2\setminus\{0\}$，仿射坐标为 $t_i$）的**交比**
+>
+> $$
+> (p_1,p_2;p_3,p_4)
+>     \coloneqq \frac{\det(v_1,v_3)\det(v_2,v_4)}{\det(v_1,v_4)\det(v_2,v_3)}
+>     = \frac{(t_1-t_3)(t_2-t_4)}{(t_1-t_4)(t_2-t_3)}
+> $$
+>
+>   在 $\mathrm{PGL}(2,{\mathbb{R}})$（分式线性变换）下严格不变，且构成四元组在射影等价下的完全不变量。
+> 2. **射影对偶**（projective duality）：将 ${\mathbb{R}}^{n+1}$ 的 $k$ 维子空间 $W$ 映为其零化子 $W^\circ\subset({\mathbb{R}}^{n+1})^*$，建立 ${\mathbb{RP}}^n$ 中 $(k-1)$ 维射影子空间与对偶射影空间 ${\mathbb{P}}(({\mathbb{R}}^{n+1})^*)\cong{\mathbb{RP}}^n$ 中 $(n-k)$ 维射影子空间的反序双射。在射影平面 ${\mathbb{RP}}^2$ 中，“点”与“直线”、“共线”与“共点”完全对偶互换。
+> 3. **Desargues 定理与 Pappus 定理**：在 ${\mathbb{RP}}^n$（$n\ge 2$）中，若两个三角形对应顶点的连线共点（点透视），则其对应边的交点必共线（线透视），反之亦然（此即 **Desargues 定理**，其逆命题恰为射影对偶，线性代数上可由代表向量关系 $a_i-b_i=c$ 直接证出）。在 ${\mathbb{RP}}^2$ 中，若六点 $A_1,A_2,A_3$ 与 $B_1,B_2,B_3$ 分别共线于两条直线，则三对交叉连线 $A_iB_j\cap A_jB_i$（$i\neq j$）的三个交点必共线（**Pappus 六边形定理**，在公理射影几何中恰好等价于底域乘法交换律）。
+> 4. **Klein 埃尔朗根纲领**（Erlangen Program）：任何齐性几何均可统一表述为李群 $G$ 在齐性空间 $X\cong G/H$（$H$ 为某点稳定子群）上的不变性质研究（即 **$G$-几何**）。古典几何谱系由此并置：欧氏几何对应 $({\mathbb{R}}^n\rtimes\mathrm{O}(n))/\mathrm{O}(n)$，仿射几何对应 $({\mathbb{R}}^n\rtimes\mathrm{GL}(n,{\mathbb{R}}))/\mathrm{GL}(n,{\mathbb{R}})$，射影几何对应 $\mathrm{PGL}(n+1,{\mathbb{R}})/P$（$P$ 为保某直线的抛物子群），球面与双曲几何分别对应 $\mathrm{O}(n+1)/\mathrm{O}(n)$ 与 $\mathrm{O}^+(n,1)/\mathrm{O}(n)$。这一观点将在第 4 章的黎曼对称空间与第 15 章的规范几何中进一步深化。
+
 流形上的光滑函数究竟有多少？仅凭定义似乎难以保证非常数整体光滑函数的存在。关键的粘合工具是欧氏空间上的光滑隆起函数与流形上的单位分解。
 
 > [!IMPORTANT] 引理 1.4（光滑隆起函数）
@@ -344,15 +360,32 @@ $$
 - **情形 $m = n$**：任取闭立方体 $Q\subseteq U$（边长 $L$），将其等分为 $k^n$ 个边长 $\delta=L/k$ 的小立方体 $Q_\nu$。由 $f$ 在 $Q$ 上二阶导数有界，存在常数 $M>0$ 使 $\|f(x)-f(a)-Df_a(x-a)\|\le M\|x-a\|^2$。若 $Q_\nu$ 含临界点 $a\in C_f$，则线性像 $Df_a({\mathbb{R}}^n)$ 含于某个 $(n-1)$ 维超平面 $H$ 中；在 $Q_\nu$ 上 $\|x-a\|\le\sqrt{n}\,\delta$，故 $f(Q_\nu)$ 落入 $H$ 内半径 $C_1\delta$ 的 $(n-1)$ 维盘与法向厚度 $2M n\delta^2$ 的乘积柱体中，其体积至多 $C_2 \delta^{n-1}\cdot\delta^2 = C_2\delta^{n+1}$。对全部与 $C_f$ 相交的至多 $k^n$ 个小立方体求和，总测度 $\le k^n C_2(L/k)^{n+1} = C_2 L^{n+1}/k \to 0$（$k\to\infty$）。
 - **情形 $m > n$（归纳骨架）**：对 $m$ 施数学归纳法。定义高阶临界点滤链 $C_f\supseteq C_1\supseteq C_2\supseteq\cdots$，其中 $C_r$ 为 $f$ 直到 $r$ 阶偏导数全为零的点集。步骤一：在 $C_f\setminus C_1$ 中每点至少有一个一阶偏导非零，借隐函数定理将 $f$ 局部化为 $(t,y)\mapsto(t, g_t(y))$，对每个固定切片 $t$ 应用 $(m-1)$ 维归纳假设，再由 Fubini 定理得 $f(C_f\setminus C_1)$ 测度为零。步骤二：对 $C_r\setminus C_{r+1}$，存在某 $r$ 阶偏导 $w$ 使 $w|_{C_r}=0$ 但 $\mathrm{d} w\neq 0$，从而局部把 $C_r$ 嵌入 $(m-1)$ 维超曲面 $w^{-1}(0)$ 中，再对 $f|_{w^{-1}(0)}$ 用归纳假设。步骤三：取 $r > m/n - 1$，在 $C_r$ 上 Taylor 展开余项为 $O(\delta^{r+1})$，小立方体覆盖体积之和为 $O(k^m (1/k)^{n(r+1)})\to 0$。三部分合并即证毕。 $\blacksquare$
 
+将横截性与 Sard 定理进一步提升至映射的高阶导数空间，便能对一般光滑映射的临界点奇性作出系统分类。
+
+> [!NOTE] 定义 1.16（$k$-阶射流空间与射流延拓）
+> 设 $M^m, N^n$ 为光滑流形，$k\ge 0$ 为整数。在点 $p\in M$ 处，称两个满足 $f(p)=g(p)=q$ 的光滑映射 $f,g:M\to N$ 具有**$k$-阶接触**，若在某对（等价于任意）图卡下二者在 $p$ 处的直至 $k$ 阶全部偏导数相等。等价类 $j^k f(p)$ 称为 $f$ 在 $p$ 处的**$k$-阶射流**（$k$-jet）；全体 $k$-阶射流构成光滑流形 $J^k(M,N)$（纤维化于 $M\times N$，当 $k=1$ 时纤维同构于线性映射空间 $\operatorname{Hom}(T_p M, T_q N)$）。每个光滑映射 $f\in C^\infty(M,N)$ 诱导其**$k$-阶射流延拓** $j^k f: M\to J^k(M,N)$，$p\mapsto j^k f(p)$。
+
+> [!IMPORTANT] 定理 1.17（Thom 射流横截性定理与 Whitney 平面奇点分类）
+> 1. **Thom 射流横截性定理**（Jet Transversality）：设 $W\subseteq J^k(M,N)$ 为嵌入子流形，则在 $C^\infty(M,N)$（赋以 Whitney $C^\infty$-拓扑）中，满足 $j^k f \pitchfork W$ 的映射集合是稠密的残集（可数个稠密开集之交；当 $W$ 闭且 $M$ 紧时即为稠密开集）。
+> 2. **一阶降秩分层**：在 $J^1(M^m,N^n)$ 中，对满足 $\max(0,m-n)\le r\le m$ 的整数 $r$，令 $\Sigma^r \coloneqq \{j^1 f(p) : \dim\ker\mathrm{d} f_p = r\}$（即秩降为 $m-r$）。则 $\Sigma^r$ 是 $J^1(M,N)$ 中余维数为 $r(n - m + r)$ 的嵌入子流形。特别当 $n=1$ 时，$\Sigma^m$（零截面）余维数为 $m$，故一般光滑函数 $f:M^m\to{\mathbb{R}}$ 满足 $j^1 f\pitchfork\Sigma^m$，所有临界点均孤立非退化（即第 17 章的 Morse 函数）。
+> 3. **Whitney 奇点定理**（折痕与尖点）：对紧致二维流形 $M^2$ 到 $N^2$ 的光滑映射 $f: M^2\to N^2$，在 $C^\infty(M^2,N^2)$ 中存在由稳定映射组成的稠密开集，其每一点 $p\in M^2$ 均存在源与像的局部坐标图卡，使 $f$ 化为以下三种局部典范型之一：
+>
+> - **正则点**（局部微分同胚）：$(x,y)\longmapsto (x,y)$；
+> - **折痕奇点**（fold，$\Sigma^{1,0}$）：$(x,y)\longmapsto (x, y^2)$，临界集为光滑曲线 $y=0$，像沿该曲线对折；
+> - **尖点奇点**（cusp，$\Sigma^{1,1,0}$）：$(x,y)\longmapsto (x, y^3 + xy)$，临界曲线 $3y^2+x=0$ 在像平面上的临界值轨线为半立方抛物线 $27v^2 + 4u^3 = 0$（其中 $u=x, v=y^3+xy$）。
+
+> **注 1.18（Whitney 奇点的余维数计数机制）**：
+由定理 1.17(2)，当 $m=n=2$ 时，零秩层 $\Sigma^2\subset J^1(M^2,N^2)$ 的余维数为 $2\cdot 2=4 > 2$，故一般映射的 $1$-射流完全避开 $\Sigma^2$；秩 $1$ 层 $\Sigma^1$ 的余维数为 $1\cdot 1=1$，由横截原像定理 1.14，临界集 $S(f)=(j^1 f)^{-1}(\Sigma^1)$ 是 $M^2$ 中的光滑一维曲线。在 $S(f)$ 上，核方向 $\ker\mathrm{d} f_p$ 一般横截于切线 $T_p S(f)$（对应折痕点）；核方向切于 $T_p S(f)$ 的二阶退化条件在 $J^2(M^2,N^2)$ 中定义余维数 $2$ 的子流形 $\Sigma^{1,1}$，故仅在孤立点处发生（对应尖点），而更高阶退化层 $\Sigma^{1,1,1}$ 余维数为 $3>2$，在一般微扰下自动消失。
+
 接下来，为给正则值原像赋予稳定符号，我们引入定向与 Brouwer 映射度。
 
-> [!NOTE] 定义 1.16（流形定向与带边流形）
+> [!NOTE] 定义 1.19（流形定向与带边流形）
 > 1. 若光滑流形 $M$ 存在光滑图册 $\mathcal{A}=\{(U_\alpha,\varphi_\alpha)\}$，使得所有转移映射的 Jacobian 行列式恒满足 $\det D(\varphi_\beta\circ\varphi_\alpha^{-1})>0$，则称 $M$ **可定向**（orientable）；此极大定向图册称为 $M$ 的一个**定向**。等价地，$M$ 可定向当且仅当行列式线丛 $\det TM=\bigwedge^n TM$ 存在处处非零光滑截面。
 > 2. 将模型空间 ${\mathbb{R}}^n$ 换为闭半空间 ${\mathbb{H}}^n_+=\{(x^1,\dots,x^n)\in{\mathbb{R}}^n : x^n\ge 0\}$，便得到**带边光滑流形** $W$，其边界 $\partial W$（对应 $x^n=0$）是 $(n-1)$ 维无边流形。若 $W$ 定向，在边界点处规定**外法向优先**法则：$(e_1,\dots,e_{n-1})$ 为 $T_p(\partial W)$ 的正定向基当且仅当 $(\nu_{\mathrm{out}}, e_1,\dots,e_{n-1})$ 为 $T_p W$ 的正定向基（$\nu_{\mathrm{out}}$ 指向外部）。
 
 注意上述“外法向优先”法则对定向紧区间 $[a,b]\subset{\mathbb{R}}$ 给出的边界定向为 $\partial[a,b] = \{+b\} \sqcup \{-a\}$：右端点 $b$ 处外法向 $+\partial_t$ 与标准定向一致故赋号 $+1$，左端点 $a$ 处外法向 $-\partial_t$ 与标准定向相反故赋号 $-1$。
 
-> [!IMPORTANT] 定理 1.17（Brouwer 映射度及其同伦不变性）
+> [!IMPORTANT] 定理 1.20（Brouwer 映射度及其同伦不变性）
 > 设 $M, N$ 为同维数 $n$ 的紧致、连通、定向无边光滑流形，$f:M\to N$ 为光滑映射。对任意正则值 $q\in N$，原像 $f^{-1}(q)$ 为有限集，定义
 >
 > $$
@@ -396,7 +429,7 @@ $$
 
 由映射度定义立得一项直接推论：若 $\deg(f)\neq 0$，则 $f$ 必为满射（否则漏掉的点 $q\notin f(M)$ 是平凡正则值，推出 $\deg(f)=0$）。结合同伦不变性，即得如下经典结论。
 
-> [!IMPORTANT] 推论 1.18（毛球定理）
+> [!IMPORTANT] 推论 1.21（毛球定理）
 > 偶数维球面 $S^{2m}$（$m\ge 1$）上不存在处处非零的光滑切向量场。相反，奇数维球面 $S^{2m-1}$ 上存在处处非零的光滑切向量场。
 
 **证明.** 假设 $S^{2m}\subset{\mathbb{R}}^{2m+1}$ 上存在处处非零光滑切向量场 $V$。归一化 $v(x)=V(x)/\|V(x)\|$，则对所有 $x\in S^{2m}$ 有 $\|v(x)\|=1$ 且 $\langle x,v(x)\rangle=0$。定义光滑同伦 $H:[0,1]\times S^{2m}\to S^{2m}$ 为
@@ -405,7 +438,7 @@ $$
 H(t,x) = \cos(\pi t)\,x + \sin(\pi t)\,v(x).
 $$
 
-直接检验 $\|H(t,x)\|^2 = \cos^2(\pi t)+\sin^2(\pi t)=1$，且 $H(0,x)=x$（恒等映射），$H(1,x)=-x$（对径映射 $A$）。由定理 1.17 必有 $\deg(A)=\deg(\mathrm{id}_{S^{2m}})=+1$。
+直接检验 $\|H(t,x)\|^2 = \cos^2(\pi t)+\sin^2(\pi t)=1$，且 $H(0,x)=x$（恒等映射），$H(1,x)=-x$（对径映射 $A$）。由定理 1.20 必有 $\deg(A)=\deg(\mathrm{id}_{S^{2m}})=+1$。
 
 然而对径映射是 ${\mathbb{R}}^{2m+1}$ 上线性变换 $-I_{2m+1}$ 的限制，其行列式为 $(-1)^{2m+1}=-1$；由于 $A$ 既将外法向量 $x$ 映为 $-x$（保外法向定义），对切空间 $T_x S^{2m}$ 的定向作用行列式必与环境空间行列式同号（详见习题 1.4），即 $\deg(A)=(-1)^{2m+1}=-1$，矛盾。
 
@@ -419,7 +452,7 @@ $$
 
 若切向量场允许出现孤立零点，则每个零点周围的“缠绕方式”可用球面映射度量化，其总和完全由流形的全局拓扑（Euler 示性数）决定。
 
-> [!NOTE] 定义 1.19（孤立零点的指标）
+> [!NOTE] 定义 1.22（孤立零点的指标）
 > 设 $X\in{\mathfrak{X}}(M)$ 为 $n$ 维流形上的光滑向量场，$p\in M$ 为 $X$ 的孤立零点。在 $p$ 的局部图卡 $(U,\varphi)$（$\varphi(p)=0$）下将 $X$ 视作映射 $\tilde{X}:\varphi(U)\to{\mathbb{R}}^n$，在充分小的球面 $S_\varepsilon^{n-1}=\{x\in{\mathbb{R}}^n:\|x\|=\varepsilon\}$ 上定义归一化映射
 >
 > $$
@@ -429,7 +462,7 @@ $$
 >
 > 定义 $X$ 在 $p$ 处的**指标**为 $\operatorname{ind}_p(X)\coloneqq\deg(g_X)\in{\mathbb{Z}}$。该整数与充分小半径 $\varepsilon$ 及局部图卡选取无关（改变图卡时，若反定向则域与值域同时反定向，映射度不变）。特别地，若线性化矩阵 $D\tilde{X}_0$ 可逆（称 $p$ 为**非退化零点**），则 $\tilde{X}$ 经线性同伦可化为 $x\mapsto D\tilde{X}_0 x$，从而 $\operatorname{ind}_p(X)=\operatorname{sgn}\det(D\tilde{X}_0)\in\{\pm 1\}$。
 
-> [!IMPORTANT] 定理 1.20（Poincaré–Hopf 向量场指标定理）
+> [!IMPORTANT] 定理 1.23（Poincaré–Hopf 向量场指标定理）
 > 设 $M$ 为紧致无边光滑流形，$X\in{\mathfrak{X}}(M)$ 仅有有限个孤立零点。则所有零点的指标之和与向量场 $X$ 的选取无关，恒等于 $M$ 的 Euler 示性数：
 >
 > $$
@@ -438,7 +471,7 @@ $$
 
 该定理的微分拓扑证明具有清晰的几何直观：利用 Whitney 嵌入将 $M$ 嵌入 ${\mathbb{R}}^N$，取充分小的 $\varepsilon$-管状邻域 $W_\varepsilon$（以光滑动球面边界 $\partial W_\varepsilon$ 包裹 $M$），将切向量场 $X$ 径向叠加外法向量得到 $W_\varepsilon$ 上沿边界向外指的向量场 $\widetilde{X}(x+v)=X(x)+v$。一方面，在挖去各零点周围小球后的 $W_\varepsilon\setminus\bigcup B_i$ 上，归一化映射 $\widetilde{X}/\|\widetilde{X}\|$ 把总边界映入 $S^{N-1}$，由映射度在有界区域边界上的可加性（同伦/配边论证），外边界 Gauss 映射度恰等于各零点指标之和 $\sum_i\operatorname{ind}_{p_i}(X)$；另一方面，外边界 Gauss 映射度仅依赖于流形 $M$ 本身，并与 Morse 函数梯度场指标和 $\sum_k (-1)^k c_k = \chi(M)$ 相等（将在第 17 章 Morse 理论中从临界点柄分解完整证出）。
 
-#### 例 1.21（$S^2$ 与 $T^2$ 上的 Poincaré–Hopf 验算）
+#### 例 1.24（$S^2$ 与 $T^2$ 上的 Poincaré–Hopf 验算）
 
 1. **球面 $S^2$ 上的偶极场**：将常向量 $e_3=(0,0,1)$ 正交投影至 $T_p S^2$，得 $X(p)=e_3 - p_3 p$。其零点恰为南极 $S$（源点，特征值均为正，指标 $+1$）与北极 $N$（汇点，特征值均为负，二维下行列式 $(-)(-)=+$，指标仍为 $+1$），故 $\operatorname{ind}_S(X)+\operatorname{ind}_N(X)=1+1=2=\chi(S^2)$。
 2. **球面 $S^2$ 上的单零点场**：将球极投影图卡 $\varphi_N$（覆盖 $S^2\setminus\{N\}$）下的常向量场 $\partial_u$ 通过 $\varphi_N^{-1}$ 推前，直接计算得 $V(x,y,z)=(1-z-x^2,-xy,x(1-z))$，它在北极处光滑延拓为零（等价于在复坐标下把 $\partial_z$ 借 $w=1/z$ 变作 $-w^2\partial_w$）。检验 $\langle V,p\rangle=0$，其唯一零点在北极 $N=(0,0,1)$，局部形如复映射 $w\mapsto -w^2$，环绕数为 $+2$，故指标和 $=2=\chi(S^2)$。
