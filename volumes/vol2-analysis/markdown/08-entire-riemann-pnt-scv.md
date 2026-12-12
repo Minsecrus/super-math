@@ -642,7 +642,7 @@ if __name__ == "__main__":
 
 ## 本章习题
 
-1. **8.1** **[基础]** 
+1. **8.1** **[基础]**
     利用正弦无穷乘积 $\sin(\pi z) = \pi z \prod_{n=1}^\infty \bigl(1 - \frac{z^2}{n^2}\bigr)$ 与倍角恒等式 $\cos(\pi z) = \frac{\sin(2\pi z)}{2\sin(\pi z)}$，严格导出余弦乘积展开
     
 $$
@@ -650,22 +650,22 @@ $$
 $$
 
     并代换 $z = \frac{1}{2}$ 于正弦乘积中导出经典的 **Wallis 乘积公式** $\frac{\pi}{2} = \prod_{n=1}^\infty \frac{(2n)^2}{(2n-1)(2n+1)}$。
-2. **8.2** **[基础]** 
+2. **8.2** **[基础]**
     利用 $\Gamma(s+1) = s\Gamma(s)$ 与 Euler 余元公式 $\Gamma(s)\Gamma(1-s) = \frac{\pi}{\sin(\pi s)}$，严格计算 $\Gamma(\frac{1}{2})$、$\Gamma(-\frac{3}{2})$，并证明对一切实数 $t \in \mathbb{R}$ 成立模长恒等式
     
 $$
 \left|\Gamma\!\left(\frac{1}{2} + it\right)\right|^2 = \frac{\pi}{\cosh(\pi t)}.
 $$
-3. **8.3** **[进阶]** 
+3. **8.3** **[进阶]**
     (a) 借助 $\ln\zeta(\sigma) = \sum_p \ln\bigl((1 - p^{-\sigma})^{-1}\bigr)$ 在 $\sigma \to 1^+$ 时的发散性及不等式 $\ln\frac{1}{1-x} \le 2x$（$0 \le x \le \frac{1}{2}$），证明 Euler 的**素数倒数发散定理** $\sum_{p \text{ 素数}} \frac{1}{p} = +\infty$；
     (b) 结合定理 8.10(2) 的延拓公式 $\zeta(s) = \frac{1}{s-1} + 1 - s\int_1^\infty \frac{x-\lfloor x\rfloor}{x^{s+1}}\,\mathrm{d} x$，证明 $\lim_{s \to 1}\bigl(\zeta(s) - \frac{1}{s-1}\bigr) = \gamma$（Euler–Mascheroni 常数 $\gamma = \lim_{N\to\infty}(\sum_{k=1}^N \frac{1}{k} - \ln N)$）。
-4. **8.4** **[进阶]** 
+4. **8.4** **[进阶]**
     设 $\Lambda = \mathbb{Z} \oplus i\mathbb{Z}$ 为正方形高斯整数格。利用旋转对称性 $i\Lambda = \Lambda$ 严格证明：
     (a) 模不变量满足 $g_3(\Lambda) = 0$ 而 $g_2(\Lambda) > 0$；
     (b) 恒等式 $\wp(iz) = -\wp(z)$ 成立，进而求得三个半周期值 $e_1 = \wp(\frac{1}{2}),\; e_2 = \wp(\frac{i}{2}),\; e_3 = \wp(\frac{1+i}{2})$ 满足 $e_3 = 0$ 与 $e_2 = -e_1$。
-5. **8.5** **[挑战]** 
+5. **8.5** **[挑战]**
     **Poincaré 定理：$\mathbb{B}^2$ 与 $\mathbb{D}^2$ 在 $\mathbb{C}^2$ 中不双全纯等价**。
     (a) 证明单位球面 $\partial\mathbb{B}^2 = S^3$ 不包含任何非常数解析圆盘：若全纯映射 $g = (g_1, g_2) : \mathbb{D} \to \mathbb{C}^2$ 满足 $|g_1(\zeta)|^2 + |g_2(\zeta)|^2 \equiv 1$，则 $g$ 必为常值映射（提示：作用二维 Laplacian $4\frac{\partial^2}{\partial\zeta\,\partial\bar\zeta}$）；
     (b) 反证：设存在双全纯映射 $F : \mathbb{D}^2 \to \mathbb{B}^2$（双全纯必为**真映射**，即逼近 $\partial\mathbb{D}^2$ 的序列之像的聚点皆落入 $\partial\mathbb{B}^2$）。固定任意 $e^{i\theta} \in \partial\mathbb{D}$ 与序列 $w_k \in \mathbb{D}$ 使 $w_k \to e^{i\theta}$，对 $g_k(\zeta) \coloneqq F(\zeta, w_k)$ 应用 Montel 定理与 (a) 证明 $\frac{\partial F}{\partial z_1}(\zeta, w_k) \to 0$，继而对全纯函数 $w \mapsto \frac{\partial F}{\partial z_1}(\zeta, w)$ 用最大模原理导出 $F$ 为常数的矛盾。
-6. **8.6** **[编程]** 
+6. **8.6** **[编程]**
     编写 Python 脚本完成两项数值验证：(a) 计算 $\sin(\pi z)$ 的有限 Weierstrass 乘积 $P_N(z) = \pi z \prod_{n=1}^N (1 - z^2/n^2)$ 在 $z = 0.5$ 与 $z = 0.3 + 0.4i$ 处（$N = 10, 100, 1000$）的误差以验证 $O(1/N)$ 收敛阶，并检验 Euler 余元公式 $\Gamma(s)\Gamma(1-s) = \pi/\sin(\pi s)$ 在 $s = 0.3 + 0.7i$ 处的机器精度；(b) 借助 Borwein 加速 $\zeta(s)$ 验证完备函数 $\xi(s) = \pi^{-s/2}\Gamma(s/2)\zeta(s)$ 在非对称点 $s = 0.3 + 5i$ 与 $s = 0.25 + 14.13i$ 处的函数方程对称性 $\xi(s) = \xi(1-s)$，并筛法计算第二 Chebyshev 函数 $\psi(x) = \sum_{p^k \le x} \ln p$ 在 $x = 10^2, \dots, 10^6$ 处检验 $\psi(x)/x \to 1$。

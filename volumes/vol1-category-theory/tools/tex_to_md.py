@@ -582,7 +582,7 @@ def convert_chapter(tex_path: Path, ch_num, labels: Dict[str, str]) -> str:
         return sub.read_text(encoding="utf-8") if sub.exists() else ""
 
     raw = re.sub(
-        r"\\IfFileExists\{chapters/([A-Za-z0-9_]+\.tex)\}\{[^{}]*\}\{[^{}]*\}",
+        r"\\IfFileExists\{chapters/([A-Za-z0-9_]+\.tex)\}\{\\input\{chapters/[A-Za-z0-9_]+(?:\.tex)?\}\}\{\}",
         expand_subinput,
         raw,
     )
@@ -654,7 +654,25 @@ def convert_chapter(tex_path: Path, ch_num, labels: Dict[str, str]) -> str:
     text = re.sub(r"\\providecommand\{\\catindex(?:head|item)\}.*?(?=\\setlength|\\begin\{multicols\}|\Z)", "", text, flags=re.S)
     text = re.sub(r"\\setlength\{[^{}]+\}\{[^{}]+\}", "", text)
     text = re.sub(r"\\catindexhead\{([^{}]+)\}", r"\n## \1\n", text)
-    text = re.sub(r"\\catindexitem(?:\[[^\]]*\])?\{([^{}]+)\}\{([^{}]+)\}", r"- **\1** — \2", text)
+    def replace_catindexitem(src: str) -> str:
+        out = []
+        i = 0
+        pat = re.compile(r"\\catindexitem(?:\[[^\]]*\])?\{")
+        while i < len(src):
+            m = pat.search(src, i)
+            if not m:
+                out.append(src[i:])
+                break
+            out.append(src[i : m.start()])
+            en, p1 = read_balanced_braces(src, m.end() - 1)
+            while p1 < len(src) and src[p1].isspace():
+                p1 += 1
+            cn, p2 = read_balanced_braces(src, p1)
+            out.append(f"- **{en}** — {cn}")
+            i = p2
+        return "".join(out)
+
+    text = replace_catindexitem(text)
 
     # 2. 转换 tikzcd -> Mermaid
     diagram_slots: List[str] = []
@@ -786,6 +804,8 @@ def convert_chapter(tex_path: Path, ch_num, labels: Dict[str, str]) -> str:
             out.append("\n## 本章习题\n")
             for idx, it in enumerate(items, 1):
                 prefix = f"**{ch_num}.{idx}** " if ch_num is not None else f"{idx}. "
+                # Preserve the exercise number when it contains a second list.
+                it = re.sub(r"(?m)^(\d+)\. (?!\*\*\[)", lambda m: "   (" + chr(96 + int(m[1])) + ") " if int(m[1]) <= 26 else m[0], it)
                 out.append(f"{idx}. {prefix}{it}")
         elif kind == "enumerate":
             for idx, it in enumerate(items, 1):
@@ -797,7 +817,7 @@ def convert_chapter(tex_path: Path, ch_num, labels: Dict[str, str]) -> str:
 
     for _ in range(3):
         text = re.sub(
-            r"\\begin\{(itemize|enumerate|exercises)\}(?:\[[^\]]*\])?(.*?)\\end\{\1\}",
+            r"\\begin\{(itemize|enumerate|exercises)\}(?:\[[^\]]*\])?((?:(?!\\begin\{(?:itemize|enumerate|exercises)\}).)*?)\\end\{\1\}",
             convert_list,
             text,
             flags=re.S,
@@ -886,6 +906,7 @@ def convert_chapter(tex_path: Path, ch_num, labels: Dict[str, str]) -> str:
 
     # 清理多余空行
     text = re.sub(r"\n{3,}", "\n\n", text).strip() + "\n"
+    text = re.sub(r"(?m)^(\d+\. \*\*\d+\.\d+\*\* \*\*\[[^\]]+\]\*\*) +$", r"\1", text)
     return text
 
 

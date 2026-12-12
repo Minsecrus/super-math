@@ -554,15 +554,15 @@ theorem bruhat_F3 : 216 * poin 3 = (27 - 1) * (27 - 3) * (27 - 9) := by decide
 
 ## 本章习题
 
-1. **16.1** **[基础]** 
+1. **16.1** **[基础]**
     设 $n\ge1$。(a) 写出 ${\mathcal{O}}(\mu_n)=k[T]/(T^n-1)$ 上的 $\Delta,\varepsilon,S$，并验证理想 $(T^n-1)\subseteq k[T,T^{-1}]$ 满足 $\Delta(T^n-1)\in(T^n-1)\otimes{\mathcal{O}}({\mathbb{G}_m})+{\mathcal{O}}({\mathbb{G}_m})\otimes(T^n-1)$、$\varepsilon(T^n-1)=0$、$S(T^n-1)\in(T^n-1)$。(b) 用对偶数证明 $\operatorname{Lie}(\mu_n)=\{a\in k\mid na=0\}$。(c) 设 $\operatorname{char} k=p$，证明对每个域 $K\supseteq k$ 都有 $\mu_p(K)=\{1\}$，而 $\operatorname{Lie}(\mu_p)=k$，并说明 Frobenius 同态 ${\mathbb{G}_m}\to{\mathbb{G}_m}$，$t\mapsto t^p$ 的核是 $\mu_p$。
-2. **16.2** **[基础]** 
+2. **16.2** **[基础]**
     考虑例 16.18 的 Sweedler 代数 $H_4$。(a) 计算 $S$ 在基 $1,g,x,gx$ 上的值，验证 $S^2\neq\mathrm{id}$ 而 $S^4=\mathrm{id}$。(b) 求 $H_4$ 的全部类群元。(c) 求满足 $\Delta(y)=y\otimes1+g\otimes y$ 的全部 $y\in H_4$，证明它们构成以 $x$ 与 $1-g$ 为基的二维空间。
-3. **16.3** **[进阶]** 
+3. **16.3** **[进阶]**
     设 $G=\mathrm{GL}_3(k)$，$B$ 为上三角子群，$s_1=(1\ 2)$，$s_2=(2\ 3)$。(a) 令 $P_1$（$P_2$）为在第 $1,2$ 行列（第 $2,3$ 行列）处有一个 $2\times2$ 对角块的分块上三角群。证明 $P_1$ 是平面 $\langle e_1,e_2\rangle$ 的稳定子群，$P_2$ 是直线 $\langle e_1\rangle$ 的稳定子群，并证明 $P_i=B\sqcup B\dot s_iB$。(b) 取 $k={\mathbb{F}}_q$，计算 $|P_1|,|P_2|$，并由 $G/P_i$ 的元素个数求出 ${\mathbb{F}}_q^3$ 中直线与平面的个数。(c) 利用纤维为 $P_i/B\cong{\mathbb{P}}^1({\mathbb{F}}_q)$ 的映射 $G/B\to G/P_i$，再次验证 $|G/B|=(q^2+q+1)(q+1)=\sum_{w\in S_3}q^{\ell(w)}$。
-4. **16.4** **[进阶]** 
+4. **16.4** **[进阶]**
     设 $A$ 为交换环，$q\in A^\times$。(a) 证明在 $H_q(S_n)$ 中 $T_i^{-1}=q^{-1}T_i-(1-q^{-1})$。(b) 证明 $T_i\mapsto q$（对一切 $i$）与 $T_i\mapsto-1$（对一切 $i$）定义 $H_q(S_n)$ 的一维表示；当 $n\ge2$ 且 $A$ 为域、$q\neq-1$ 时，证明这是仅有的两个一维表示。(c) 验证矩阵 $T_1=\left(\begin{smallmatrix}-1&0\\1&q\end{smallmatrix}\right)$、$T_2=\left(\begin{smallmatrix}q&q\\0&-1\end{smallmatrix}\right)$ 定义 $H_q(S_3)$ 的二维表示，并说明 $q=1$ 时它是 $S_3$ 的二维反射表示。
-5. **16.5** **[挑战]** 
+5. **16.5** **[挑战]**
     设 $q\in k^\times$ 不是单位根，$\operatorname{char} k=0$。(a) 证明量子 Casimir 元 $C=FE+\frac{qK+q^{-1}K^{-1}}{(q-q^{-1})^2}$ 属于 $U_q({\mathfrak{sl}}_2)$ 的中心。(b) 证明 $C$ 在 $V_n$ 上作用为纯量 $c_n=\frac{q^{n+1}+q^{-n-1}}{(q-q^{-1})^2}$，且 $n\neq m$ 时 $c_n\neq c_m$。(c) 证明 $V_1\otimes V_1\cong V_2\oplus V_0$，分别求出两个直和项的最高权向量，并验证例 16.40 中 $\check R_0$ 在 $V_2$ 上作用为 $q$、在 $V_0$ 上作用为 $-q^{-1}$。
-6. **16.6** **[编程]** 
+6. **16.6** **[编程]**
     推广第 16.4 节的脚本。(a) 枚举 $\mathrm{GL}_3({\mathbb{F}}_3)$ 与 $\mathrm{GL}_4({\mathbb{F}}_2)$，计算全部 $B\times B$ 轨道，验证轨道个数为 $|S_n|$、每个轨道恰含一个置换矩阵、大小为 $|B|q^{\ell(w)}$，并核对 $|\mathrm{GL}_3({\mathbb{F}}_3)|=11232$、$|\mathrm{GL}_4({\mathbb{F}}_2)|=20160$。(b) 按定理 16.41 计算 $(\sigma_1\sigma_2^{-1})^2\in B_3$ 的闭包（8 字结）的 Jones 多项式，验证它在 $t\mapsto t^{-1}$ 下不变。(c) 在 $V_1^{\otimes3}$ 上验证 $T_i=q(\check R_0)_{i,i+1}$（$i=1,2$）满足 $H_{q^2}(S_3)$ 的全部定义关系。

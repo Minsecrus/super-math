@@ -37,7 +37,7 @@
 | --- | --- | --- | --- |
 | 第 1 章 集合公理与实数完备性 | OLP Ch. 1–4；Axler MIRA §2D；Tao Measure §1.1–1.2 | IEEE-754 浮点非结合律与灾难性抵消、$\mathbb{R}((t))$ 反例、Cantor 魔鬼函数递归 | 承接卷一 Ch. 1 宇宙/偏序/选择公理；为全卷建立完备性基础 |
 | 第 2 章 点集拓扑与紧致性引擎 | Hatcher Top Ch. 1–3；Hunter–Nachtergaele Ch. 1–2；Axler MIRA §6E | $\{0,1\}^{[0,1]}$ 序列失灵、复圆盘 $\bar{z}$ 反例、Bernstein/Chebyshev vs Runge | 调用卷一 Ch. 6–8 伴随反射子与超滤子单子 $\mathbf{cHaus} \simeq \mathbf{Set}^\beta$ |
-| 第 3 章 度量不动点与非线性分析 | Hunter–Nachtergaele Ch. 3, 5；Teschl ODE Ch. 2；Olver CoV Ch. 1–2 | 线性压缩 vs Newton–Kantorovich 二次收敛、$u'=u^2$ 有限时间爆破、Hellmann–Feynman | 调用卷一 Thm. 3.3 Brouwer；输出至卷四 Ch. 1 常秩流形与卷六 Ch. 13 隐式微分 |
+| 第 3 章 度量不动点与非线性分析 | Hunter–Nachtergaele Ch. 3, 5；Teschl ODE Ch. 2；Olver CoV Ch. 1–2 | 线性压缩 vs Newton–Kantorovich 二次收敛、$u'=u^2$ 有限时间爆破、Hellmann–Feynman | 调用卷一 Thm. 3.3 Brouwer；输出至卷四 Ch. 1 常秩流形与卷六 Ch. 1 隐式微分 |
 | 第 4 章 测度构造与 Lebesgue 积分 | Axler MIRA Ch. 1B–3B, 5A–5B；Tao Measure §1.1–1.4, §1.7 | Vitali 不可测集、Fatou 严空隙、Fubini $\pm\pi/4$ 奇异核换序、胖 Cantor 采样 | 向下驱动全卷 Ch. 5–6, 9–10, 15, 19 及卷六 Monte Carlo 积分 |
 | 第 5 章 符号测度、GMT 与弱收敛 | Axler MIRA Ch. 4, 9；Simon GMT Ch. 1–2；Tao Measure §2.2；Durrett §3.2 | Cantor 盒维数回归、奇异测度矩计算、经验分布 $W_1$ 弱收敛 vs 全变差恒 $2$ | 衔接 Ch. 11/15/19–21；直供卷四 Ch. 5 极小曲面与卷六 Ch. 17 最优传输 |
 | 第 6 章 不等式、$L^p$ 与算子插值 | Axler MIRA Ch. 7A–7B；Tao 247A/B Notes 1–2, §6 | Young 卷积标度临界扫描、$p<1$ 单位球非凸、弱 $L^{1,\infty}$ 与 DFT Riesz–Thorin | 向上支撑 Ch. 9–11 调和与泛函、Ch. 15 Sobolev 与 Ch. 17 Strichartz |
@@ -67,7 +67,7 @@
 | 本卷章节 | 主要数学原著定位 | 数值镜像与反例亮点 | 跨卷接口（向上调用 / 向下输出） |
 | --- | --- | --- | --- |
 | 第 14 章 ODE 动力系统与混沌 | Teschl ODE Ch. 3, 5, 6–9, 13（Floquet、SL 谱、Lyapunov、P–B、不变流形、马蹄） | 冻结负特征值爆破反例、Van der Pol 极限环、Lorenz QR Lyapunov 谱、Mathieu 单值阵 | 衔接 Ch. 3/12/19；输出至卷四 Ch. 8 辛力学与卷六 Ch. 7 辛积分器 |
-| 第 15 章 Sobolev 与现代变分法 | Hunter PDE Ch. 3, §4.2, §4.4；Olver CoV §3, §11（Bolza 反例、Euler–Lagrange） | Bolza 非凸锯齿、3D 临界泡紧性失效、2D Dirichlet 有限元与双井势 NEB 山路鞍点 | 输出至 Ch. 16–17 PDE、卷四 Ch. 17 Morse 理论与卷六 Ch. 9–10 FEM/优化 |
+| 第 15 章 Sobolev 与现代变分法 | Hunter PDE Ch. 3, §4.2, §4.4；Olver CoV §3, §11（Bolza 反例、Euler–Lagrange） | Bolza 非凸锯齿、3D 临界泡紧性失效、2D Dirichlet 有限元与双井势 NEB 山路鞍点 | 输出至 Ch. 16–17 PDE、卷四 Ch. 17 Morse 理论与卷六 Ch. 9、13 FEM/优化 |
 | 第 16 章 经典线性 PDE 三大范式 | Hunter PDE Ch. 2, Ch. 4（§4.6–4.11）, Ch. 5（§5.1, §5.4 热核与 Hille–Yosida） | 逆热方程 Hadamard 病态性、间断系数 $a\in\{1,4\}$ 弱解、1D 波动精确光锥与 CFL 失稳 | 输出至 Ch. 17–19、卷四 Ch. 17/19 Hodge 与热核指标、卷六 Ch. 8–9 |
 | 第 17 章 非线性 PDE | CIL Viscosity §§1–3（粘性解与双变量比较）；Hunter PDE §5.6（NLS）, §6.7（NS） | Burgers 激波/稀疏波 Godunov vs LF、Kruzhkov $L^1$ 收缩、分裂步长 NLS 孤子碰撞 | 粘性解衔接 Ch. 21 HJB 控制；直供卷六 Ch. 8 有限体积法与 Ch. 14 最优控制 |
 | 第 18 章 微局部分析 | Zworski Lectures 2–7, 10–11, 18–19；Melrose Ch. 5；Dyatlov–Zworski App. E | 左 vs Weyl 自伴误差、半经典 $O(h)$ 交换子–Poisson 括号、STFT 与 Wigner 相空间追踪 | 承接 Ch. 9–10/16；直供卷四 Ch. 8 辛几何与 Ch. 19 Atiyah–Singer 指标定理 |

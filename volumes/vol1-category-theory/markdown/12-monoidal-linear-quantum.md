@@ -180,10 +180,9 @@ $$
 > 1. **Lax 幺半结构** $(\mathrm{unit} : 1 \to F(1),\; \mathrm{mult}_{A,B} : FA \times FB \to F(A \times B))$，满足定义 12.5 的结合律与左右单位律；
 > 2. **应用函子（`Applicative`）结构** $(\mathrm{pure}_A : A \to FA,\; \circledast_{A,B} : F(B^A) \times FA \to FB)$，满足函子相容律 $F(f)(v) = \mathrm{pure}(f) \circledast v$（等价于 $\mathrm{pure}$ 的自然性与 $\circledast$ 的自然/双自然性）及四条应用法则（记 $\circledast$ 左结合）：
 >
-> - 3. 恒等律 $\mathrm{pure}(\id_A) \circledast v = v$， 同态律 $\mathrm{pure}(f) \circledast \mathrm{pure}(a) = \mathrm{pure}(f(a))$；
-> 4. 互换律 $u \circledast \mathrm{pure}(a) = \mathrm{pure}(\lambda f.\, f(a)) \circledast u$；
-> 5. 复合律 $\mathrm{pure}(\circ) \circledast u \circledast v \circledast w = u \circledast (v \circledast w)$。
->
+> - 恒等律 $\mathrm{pure}(\id_A) \circledast v = v$， 同态律 $\mathrm{pure}(f) \circledast \mathrm{pure}(a) = \mathrm{pure}(f(a))$；
+> - 互换律 $u \circledast \mathrm{pure}(a) = \mathrm{pure}(\lambda f.\, f(a)) \circledast u$；
+> - 复合律 $\mathrm{pure}(\circ) \circledast u \circledast v \circledast w = u \circledast (v \circledast w)$。
 >
 >   （注：在一般对称闭幺半范畴 $\mathcal{V}$ 中，对应对象是**张量强 Lax 幺半函子**；在 $\mathbf{Set}$ 中，每个函子自动携带唯一张量强度 $\mathrm{st}_{A,B}(a, fb) = F(\lambda b.\,(a, b))(fb)$。）
 

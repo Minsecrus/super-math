@@ -624,7 +624,7 @@ if __name__ == "__main__":
 
 ## 本章习题
 
-1. **9.1** **[基础]** 
+1. **9.1** **[基础]**
     （**Riemann–Lebesgue 引理的平移证法**）设 $f \in L^1(\mathbb{R}^n)$。利用平移不变性证明：对任意 $\xi \in \mathbb{R}^n \setminus \{0\}$，有
     
 $$
@@ -636,17 +636,16 @@ $$
 $$
 
     并由此结合 $L^1(\mathbb{R}^n)$ 中平移的连续性证明 $\lim_{|\xi|\to\infty} \widehat{f}(\xi) = 0$。
-2. **9.2** **[基础]** 
+2. **9.2** **[基础]**
     计算 $\mathbb{R}$ 上双指数函数 $f_a(x) = e^{-a|x|}$（$a > 0$）的 Fourier 变换 $\widehat{f_a}(\xi)$。由此利用 Fourier 逆转定理求出 Poisson 核 $P_y(x) = \frac{1}{\pi}\frac{y}{x^2 + y^2}$（$y > 0$）的 Fourier 变换 $\widehat{P_y}(\xi) = e^{-2\pi y|\xi|}$，并立即验证卷积半群律 $P_s * P_t = P_{s+t}$（$s, t > 0$）。
-3. **9.3** **[进阶]** 
+3. **9.3** **[进阶]**
     对高斯函数 $f(x) = e^{-\pi t x^2}$（$t > 0$）与双指数函数 $g(x) = e^{-2\pi a|x|}$（$a > 0$）分别应用 Poisson 求和公式（定理 9.12），严格推导：
     
-1. 4. **9.4** Jacobi $\theta$ 变换：$\displaystyle\sum_{k\in\mathbb{Z}} e^{-\pi t k^2} = t^{-1/2}\sum_{m\in\mathbb{Z}} e^{-\pi m^2 / t}$；
-5. **9.5** 精确无穷级数求和：$\displaystyle\sum_{k\in\mathbb{Z}} \frac{1}{k^2 + a^2} = \frac{\pi}{a}\coth(\pi a)$。
-
-6. **9.6** **[进阶]** 
+   (a) Jacobi $\theta$ 变换：$\displaystyle\sum_{k\in\mathbb{Z}} e^{-\pi t k^2} = t^{-1/2}\sum_{m\in\mathbb{Z}} e^{-\pi m^2 / t}$；
+   (b) 精确无穷级数求和：$\displaystyle\sum_{k\in\mathbb{Z}} \frac{1}{k^2 + a^2} = \frac{\pi}{a}\coth(\pi a)$。
+4. **9.4** **[进阶]**
     设 $u \in \mathcal{S}'(\mathbb{R})$ 满足缓增分布方程 $x u = 0$（即对一切 $\varphi \in \mathcal{S}(\mathbb{R})$ 有 $\langle u, x\varphi\rangle = 0$）。取固定截断函数 $\chi \in C_c^\infty(\mathbb{R})$ 满足 $\chi(0) = 1$，令 $g(x) \coloneqq \varphi(x) - \varphi(0)\chi(x)$，将任意 $\varphi \in \mathcal{S}(\mathbb{R})$ 写成 $\varphi(x) = \varphi(0)\chi(x) + x\psi(x)$（其中 $\psi(x) = \int_0^1 g'(tx)\,\mathrm{d} t$），先验证 $\psi \in \mathcal{S}(\mathbb{R})$，再证明必存在常数 $c \in \mathbb{C}$ 使 $u = c\,\delta$。进一步归纳证明：$x^m u = 0$（$m \in \mathbb{N}$）在 $\mathcal{S}'(\mathbb{R})$ 中的通解为 $u = \sum_{j=0}^{m-1} c_j \delta^{(j)}$。
-7. **9.7** **[挑战]** 
+5. **9.5** **[挑战]**
     （**Shannon–Whittaker 带限采样定理**）设 $f \in L^2(\mathbb{R}) \cap C(\mathbb{R})$ 为带宽 $B > 0$ 的带限信号，即 $\operatorname{supp}\widehat{f} \subseteq [-B, B]$（从而 $\widehat{f} \in L^1(\mathbb{R})$）。将 $\widehat{f}$ 在区间 $[-B, B]$ 上展开为 $L^2([-B, B])$ Fourier 级数，再代回 Fourier 逆转公式，证明精确采样重构恒等式
     
 $$
@@ -654,5 +653,5 @@ f(x) = \sum_{k\in\mathbb{Z}} f\!\left(\frac{k}{2B}\right) \frac{\sin\bigl(\pi(2B
 $$
 
     且该级数同时在 $L^2(\mathbb{R})$ 范数意义下及 $\mathbb{R}$ 上**一致**收敛于 $f$。
-8. **9.8** **[编程]** 
+6. **9.6** **[编程]**
     编写 Python 脚本：(a) 对 $t \in \{0.01, 0.1, 1.0, 10.0\}$ 数值验证习题 9.3(a) 中的高斯 Poisson 求和恒等式，并比较仅取 $|k| \le 3$ 与 $|m| \le 3$ 截断项时空间域求和与频率域求和的指数加速差异；(b) 构造带限测试信号 $f(x) = \operatorname{sinc}(2x)^2 + \frac{1}{2}\operatorname{sinc}\bigl(3(x - 0.3)\bigr)$（带宽 $B = 2$，其中 $\operatorname{sinc}(u) = \frac{\sin(\pi u)}{\pi u}$），对比 Nyquist 临界采样 $f_s = 2B = 4$、过采样 $f_s = 5$ 与欠采样 $f_s = 2.5$ 的重构最大误差，观察混叠（aliasing）失真现象。

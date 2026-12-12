@@ -402,10 +402,9 @@ flowchart LR
 2. **Product / Reader 余单子**：$W_E(X) = X \times E$，其中 $\varepsilon_X(x,e) = x$（丢弃环境），$\delta_X(x,e) = (x,e,e)$（复制环境）。余 Kleisli 态射 $X \times E \to Y$ 是依赖隐藏环境参数 $E$ 的实验或计算。在 $\mathbf{Set}$（及 $\mathbf{Hask}$）中，以笛卡尔积为张量积的余幺半群是平凡的——余单位律迫使 $\delta(x)=(x,x)$——但换到自函子范畴 $\operatorname{End}(\mathcal{C})$ 后，余幺半群（即余单子）就变得极其丰富！
 3. **Stream（无限流）余单子与动力系统**：设 $S(X) = X^{\mathbb{N}}$ 为 $X$ 中无限序列 $\{x_0, x_1, x_2, \dots\}$ 的集合。定义 $\varepsilon(\{x_n\}) = x_0$（取当前值），$\delta(\{x_n\}_{n\in\mathbb{N}}) = \{\{x_{n+m}\}_{n\in\mathbb{N}}\}_{m\in\mathbb{N}}$（取所有向后位移的子流构成的流）。
   
-- 4. *信号处理视角*：余 Kleisli 态射 $S(X) \to Y$ 是数字滤波器（如计算前 $n$ 项的移动平均），`extend` 通过 $\delta$ 移动焦点得到滤波后的整条输出流；
-5. *动力系统视角*：容易验证，$S$-余代数 $(A, i \colon A \to A^{\mathbb{N}})$ 满足 $i_0(a) = a$ 且 $i_{n+m}(a) = i_n(i_m(a))$，由此推出 $i_n(a) = f^n(a)$（其中 $f = i_1 \colon A \to A$），故 **$S$-余代数范畴恰好同构于离散时间动力系统范畴**！
-
-6. **Store（余状态）余单子与伴随对偶**：回顾伴随 $L = (-\times S) \dashv R = (S \Rightarrow -)$。复合 $RL$ 给出了 State 单子 $S \Rightarrow (A \times S)$，而反向复合 $LR$ 恰好给出 **Store 余单子**：
+- *信号处理视角*：余 Kleisli 态射 $S(X) \to Y$ 是数字滤波器（如计算前 $n$ 项的移动平均），`extend` 通过 $\delta$ 移动焦点得到滤波后的整条输出流；
+- *动力系统视角*：容易验证，$S$-余代数 $(A, i \colon A \to A^{\mathbb{N}})$ 满足 $i_0(a) = a$ 且 $i_{n+m}(a) = i_n(i_m(a))$，由此推出 $i_n(a) = f^n(a)$（其中 $f = i_1 \colon A \to A$），故 **$S$-余代数范畴恰好同构于离散时间动力系统范畴**！
+4. **Store（余状态）余单子与伴随对偶**：回顾伴随 $L = (-\times S) \dashv R = (S \Rightarrow -)$。复合 $RL$ 给出了 State 单子 $S \Rightarrow (A \times S)$，而反向复合 $LR$ 恰好给出 **Store 余单子**：
   
 $$
 \mathrm{Store}_S(A) = (S \Rightarrow A) \times S, \qquad
@@ -414,7 +413,7 @@ $$
 $$
 
   它把“按坐标 $S$ 索引的容器 $S \to A$”与“当前光标位置 $s \in S$”配对。取 $S = \mathbb{Z} \times \mathbb{Z}$ 与 $A = \mathbf{Bool}$，即得康威生命游戏（Conway's Game of Life）的网格模型；而一个满足余代数公理的映射 $A \to \mathrm{Store}_S(A)$ 恰好等价于一对满足 Lens 定律的 `get :: a -> s` 与 `set :: a -> s -> a`！
-7. **万有覆叠余单子**：在道路连通局部可缩带基点空间范畴上，取万有覆叠 $U(X, x)$（以从 $x$ 出发道路的同伦类为点），覆叠投影 $p \colon UX \to X$ 为余单位，它构成幂等余单子，其余代数是单连通空间。复对数 $\log z = \int_1^z \frac{dz'}{z'}$ 和周期势中电子的 Bloch 波函数都不是普通函数，而是万有覆叠余单子的**余 Kleisli 态射**——因为结果依赖于“绕原点或晶胞走了多少圈”这一拓扑历史信息。
+5. **万有覆叠余单子**：在道路连通局部可缩带基点空间范畴上，取万有覆叠 $U(X, x)$（以从 $x$ 出发道路的同伦类为点），覆叠投影 $p \colon UX \to X$ 为余单位，它构成幂等余单子，其余代数是单连通空间。复对数 $\log z = \int_1^z \frac{dz'}{z'}$ 和周期势中电子的 Bloch 波函数都不是普通函数，而是万有覆叠余单子的**余 Kleisli 态射**——因为结果依赖于“绕原点或晶胞走了多少圈”这一拓扑历史信息。
 
 ## 7.4 $F$-代数、Lambek 引理与递归方案
 

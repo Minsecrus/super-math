@@ -484,11 +484,11 @@ if __name__ == "__main__":
 
 ## 本章习题
 
-1. **12.1** **[基础]** 
+1. **12.1** **[基础]**
     利用平行四边形法则（式 (定义 12.1)）证明：配备一致范数 $\|\cdot\|_\infty$ 的空间 $C([0,1])$ 以及当 $p \neq 2$ 时的序列空间 $\ell^p(\mathbb{N})$，其范数都**不可能**由任何内积诱导出来。
-2. **12.2** **[基础]** 
+2. **12.2** **[基础]**
     在 $\ell^2(\mathbb{N})$ 上考察右移位算子 $S(x_1, x_2, \dots) = (0, x_1, x_2, \dots)$ 与左移位算子 $S^*(x_1, x_2, \dots) = (x_2, x_3, \dots)$。精确求出 $S$ 与 $S^*$ 各自的点谱 $\sigma_p$、连续谱 $\sigma_c$ 与剩余谱 $\sigma_r$，并验证对一切正整数 $k$ 均有 $\operatorname{ind}(S^k) = -k$。
-3. **12.3** **[进阶]** 
+3. **12.3** **[进阶]**
     （**紧算子的奇异值 / Schmidt 分解**）设 $K \in \mathcal{K}(H_1, H_2)$ 是任意紧算子（*不必自伴*）。对紧自伴正算子 $K^* K \in \mathcal{K}(H_1)$ 应用定理 12.4，证明存在两套标准正交族 $\{e_n\} \subseteq H_1$、$\{f_n\} \subseteq H_2$ 与趋于 $0$ 的正奇异值序列 $s_1 \ge s_2 \ge \cdots > 0$，使得
     
 $$
@@ -496,11 +496,11 @@ K x = \sum_n s_n \langle e_n, x\rangle f_n \qquad (\forall x \in H_1)
 $$
 
     在算子范数意义下收敛（由此立得每个紧算子都是有限秩算子的范数极限）。
-4. **12.4** **[进阶]** 
+4. **12.4** **[进阶]**
     在 $H = L^2(\mathbb{R})$ 上考察**位置算子** $(Q\psi)(x) = x\psi(x)$，其定义域为 $\mathcal{D}(Q) = \{\psi \in L^2(\mathbb{R}) \mid x\psi \in L^2(\mathbb{R})\}$。
     (a) 证明 $Q$ 是自伴算子，具有纯连续谱 $\sigma(Q) = \sigma_c(Q) = \mathbb{R}$（无特征值），并显式写出其投影值测度 $E(\Delta)$ 与 Stone 酉群 $e^{-itQ}$。
     (b) 借助第 9 章 Plancherel 酉 Fourier 变换 $\widehat{\psi}(\xi) = \int_\mathbb{R} \psi(x) e^{-2\pi i x \xi}\,\mathrm{d} x$，证明动量算子 $P = -i\frac{\mathrm{d}}{\mathrm{d} x}$（定义于一维 Sobolev 空间 $H^1(\mathbb{R})$）酉等价于乘法算子 $2\pi Q$，从而 $P$ 自伴且 $\sigma(P) = \sigma_c(P) = \mathbb{R}$。
-5. **12.5** **[挑战]** 
+5. **12.5** **[挑战]**
     （**Kato–Rellich 微扰定理**）设 $(A, \mathcal{D}(A))$ 自伴，$(B, \mathcal{D}(B))$ 对称且满足 $\mathcal{D}(A) \subseteq \mathcal{D}(B)$ 与相对有界估计：存在常数 $0 \le a < 1$ 与 $b \ge 0$，使对一切 $x \in \mathcal{D}(A)$ 有
     
 $$
@@ -508,7 +508,7 @@ $$
 $$
 
     证明：和算子 $A + B$ 定义于 $\mathcal{D}(A)$ 上仍是**自伴算子**。（提示：对充分大的 $\mu > 0$，利用 $\|(A \pm i\mu I)x\|^2 = \|Ax\|^2 + \mu^2\|x\|^2$ 证 $\|B(A \pm i\mu I)^{-1}\| < 1$，再结合 Neumann 级数引理 3.10 推出 $\operatorname{ran}(A + B \pm i\mu I) = H$。）
-6. **12.6** **[编程]** 
+6. **12.6** **[编程]**
     编写 Python 脚本完成以下两项实验：
     (a) 离散化 $(0, 1)$ 上一维 Dirichlet 边值问题 $-u'' = f$ 的紧自伴 Green 积分算子 $(Kf)(x) = \int_0^1 (\min(x,y) - xy)f(y)\,\mathrm{d} y$（采用 $M = 200$ 个中点求积节点），数值求其前 $5$ 个最大特征值并与解析精确值 $\lambda_k = (k\pi)^{-2}$ 对比相对误差；
     (b) 构造 $N = 40$ 维的非正规一维对流扩散有限差分矩阵 $A = -\nu u'' + u'$（$\nu = 0.01$）与对称纯扩散矩阵 $S = -\nu u''$，在复点 $z = 10 + 15i$ 处计算二者的预解范数 $\|(zI - M)^{-1}\|_2$ 与 $1/\operatorname{dist}(z, \sigma(M))$ 之比，定量对比非正规性与自伴性对预解估计的决定性差异。

@@ -309,8 +309,8 @@ $$
 > 1. **（Gabriel–Ulmer 定理）**范畴 $\mathcal{C}$ 为局部 $\lambda$-可表示范畴，当且仅当 $\mathcal{C} \simeq \mathrm{Lex}_\lambda(\mathcal{A}, \mathbf{Set})$（其中 $\mathcal{A}$ 为 $\lambda$-可表示对象满子范畴对偶 $(\mathcal{C}_\lambda)^{\mathrm{op}}$ 的一个小骨架，具备 $\lambda$-小极限）。对 $\lambda = \aleph_0$，lfp 范畴恰为有限极限草图的模型范畴。
 > 2. **（伴随函子定理）**设 $F : \mathcal{C} \to \mathcal{D}$ 为局部可表示范畴间的函子，则：
 >
-> - 3. $F$ 是**左伴随** $\iff$ $F$ 保持所有小余极限；
-> 4. $F$ 是**右伴随** $\iff$ $F$ 保持所有小极限**且是可及函子**（对某 $\lambda$ 保持 $\lambda$-过滤余极限）。
+> - $F$ 是**左伴随** $\iff$ $F$ 保持所有小余极限；
+> - $F$ 是**右伴随** $\iff$ $F$ 保持所有小极限**且是可及函子**（对某 $\lambda$ 保持 $\lambda$-过滤余极限）。
 
 **核心证明（第 2 部分）.** **左伴随判定**：由 Gabriel–Ulmer 定理认同 $\mathcal{C} \simeq \mathrm{Lex}_\lambda(\mathcal{A}, \mathbf{Set})$，其中 $y : \mathcal{A}^{\mathrm{op}} \hookrightarrow \mathcal{C}$ 为小骨架包含，保 $\lambda$-小余极限。若 $F : \mathcal{C} \to \mathcal{D}$ 保所有小余极限，对任意 $D \in \mathcal{D}$ 令 $G(D) : \mathcal{A} \xrightarrow{y^{\mathrm{op}}} \mathcal{C}^{\mathrm{op}} \xrightarrow{F^{\mathrm{op}}} \mathcal{D}^{\mathrm{op}} \xrightarrow{\mathcal{D}(-, D)} \mathbf{Set}$，则 $G(D)$ 自动保 $\lambda$-小极限，从而落在 $\mathrm{Lex}_\lambda(\mathcal{A}, \mathbf{Set}) \simeq \mathcal{C}$ 中！将任意 $C \in \mathcal{C}$ 写为 $\lambda$-可表示对象的典范余极限 $C \cong \Colim_k y(A_k)$，由米田引理得
   

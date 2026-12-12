@@ -42,7 +42,7 @@
 自然数归纳法依赖于 $(\N, \le)$ 的最小元性质。将这一性质推广到任意无穷层级，便得到\textbf{良序集}与\textbf{超限归纳}。
 
 \begin{definition}[偏序集、全序集与良序集]\label{def:ch1-well-order}
-  \idxtarget{idx:well_order}设 $(P, \le)$ 为偏序集（自反、反对称、传递；见卷一·例~1.5）。
+  \idxtarget{idx:well_order}设 $(P, \le)$ 为偏序集（自反、反对称、传递；见卷一·例~1.8）。
   \begin{enumerate}[leftmargin=1.8em]
     \item 若对任意 $x, y \in P$ 均有 $x \le y$ 或 $y \le x$，称 $(P, \le)$ 为\textbf{全序集（或链，chain）}。
     \item 若 $P$ 的每个非空子集 $S \subseteq P$ 均含\textbf{最小元}（即存在 $m \in S$ 使 $\forall s \in S,\, m \le s$），称 $(P, \le)$ 为\textbf{良序集（well-ordered set）}（良序必为全序，因为双元素集 $\{x,y\}$ 有最小元）。
@@ -73,7 +73,7 @@
 
 \subsection{选择公理、Zorn 引理与良序定理的等价三角}
 
-在分析学中，很少有人直接使用良序定理，但几乎每个核心非构造性定理（Hahn--Banach 延拓、Tychonoff 乘积紧性、极大理想存在性、Hamel 基）都依赖 \textbf{Zorn 引理}。回想卷一·例~1.12：在范畴 $\Set$ 中，选择公理精确等价于“每个满态射都是分裂满态射”。
+在分析学中，很少有人直接使用良序定理，但几乎每个核心非构造性定理（Hahn--Banach 延拓、Tychonoff 乘积紧性、极大理想存在性、Hamel 基）都依赖 \textbf{Zorn 引理}。回想卷一·例~1.18：在范畴 $\Set$ 中，选择公理精确等价于“每个满态射都是分裂满态射”。
 
 \begin{definition}[上界与极大元]\label{def:ch1-maximal}
   设 $(P, \le)$ 为偏序集，$C \subseteq P$。若 $u \in P$ 满足 $\forall c \in C,\, c \le u$，称 $u$ 为 $C$ 的\textbf{上界}。若 $m \in P$ 满足“不存在 $x \in P$ 使 $m < x$”（即 $m \le x \Rightarrow x = m$），称 $m$ 为 $P$ 的\textbf{极大元（maximal element）}。

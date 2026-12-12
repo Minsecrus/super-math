@@ -21,10 +21,9 @@
 > $$
 > 2. 设 $\mathcal{D}\subseteq{\mathbb{R}}\times M$ 为包含 $\{0\}\times M$ 的开集，且对每点 $p\in M$，切片 $I_p=\{t\in{\mathbb{R}}: (t,p)\in\mathcal{D}\}$ 均为含 $0$ 的开区间。光滑映射 $\Phi:\mathcal{D}\to M$（记 $\Phi_t(p)=\Phi(t,p)$）称为 $X$ 生成的**局部流**（local flow），若对每点 $p\in M$：
 >
-> - 3. $\Phi_0(p)=p$，且 $t\mapsto\Phi_t(p)$ 是 $X$ 过 $p$ 的积分曲线；
-> 4. **局部群律**：只要 $(s,p),(t,\Phi_s(p)),(t+s,p)\in\mathcal{D}$，恒有 $\Phi_t(\Phi_s(p))=\Phi_{t+s}(p)$。
->
-> 5. 若极大局部流的定义域满足 $\mathcal{D}={\mathbb{R}}\times M$，则称 $X$ 为**完备向量场**（complete vector field），此时 $\{\Phi_t\}_{t\in{\mathbb{R}}}$ 构成群同态 ${\mathbb{R}}\to\operatorname{Diff}(M)$，称为**单参数微分同胚群**（亦简称**全局流**）。
+> - $\Phi_0(p)=p$，且 $t\mapsto\Phi_t(p)$ 是 $X$ 过 $p$ 的积分曲线；
+> - **局部群律**：只要 $(s,p),(t,\Phi_s(p)),(t+s,p)\in\mathcal{D}$，恒有 $\Phi_t(\Phi_s(p))=\Phi_{t+s}(p)$。
+> 3. 若极大局部流的定义域满足 $\mathcal{D}={\mathbb{R}}\times M$，则称 $X$ 为**完备向量场**（complete vector field），此时 $\{\Phi_t\}_{t\in{\mathbb{R}}}$ 构成群同态 ${\mathbb{R}}\to\operatorname{Diff}(M)$，称为**单参数微分同胚群**（亦简称**全局流**）。
 
 > [!IMPORTANT] 定理 2.2（极大局部流的存在唯一性与紧流形完备性）
 > 设 $X\in{\mathfrak{X}}(M)$ 为光滑流形 $M$ 上的光滑向量场。
@@ -193,8 +192,7 @@ $$
 
 下面定理揭示 Lie 导数如何把几何的“流拉回求导”与代数的“Lie 括号及张量导子”完美统一。
 
-> [!IMPORTANT] 定理 2.8（Lie 导数的基本恒等式与 $\LieL_X Y={[X,Y）
-> }$]
+> [!IMPORTANT] 定理 2.8（Lie 导数的基本恒等式与 $\mathcal{L}_X Y={[X,Y]}$）
 > 设 $X,Y\in{\mathfrak{X}}(M)$，$f\in C^\infty(M)$，$\omega\in\Omega^1(M)$，$S,T$ 为任意光滑张量场。则：
 >
 > 1. $\mathcal{L}_X f = X(f) = \mathrm{d} f(X)$；

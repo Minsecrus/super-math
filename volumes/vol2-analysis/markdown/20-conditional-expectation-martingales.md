@@ -16,8 +16,8 @@
 > 2. 随机过程 $(X_t)_{t \in I}$ 称为 **$(\mathcal{F}_t)$-适应的**，若对每个 $t \in I$，$X_t$ 均 $\mathcal{F}_t$-可测。在离散时间，若 $H_n$ 对一切 $n \ge 1$ 皆 $\mathcal{F}_{n-1}$-可测，称 $(H_n)$ 为**可预测过程（predictable）**。
 > 3. 设 $\mathcal{G} \subseteq \mathcal{F}$ 为子 $\sigma$-代数，$X \in L^1(\Omega, \mathcal{F}, \mathbb{P})$。称随机变量 $Y$ 为 $X$ 关于 $\mathcal{G}$ 的**条件期望**，记作 $Y = \mathbb{E}[X \mid \mathcal{G}]$，若满足：
 >
-> - 4. $Y$ 是 $\mathcal{G}$-可测且 $Y \in L^1(\Omega, \mathcal{G}, \mathbb{P})$；
-> 5. 对一切 $G \in \mathcal{G}$，均有局部平均守恒
+> - $Y$ 是 $\mathcal{G}$-可测且 $Y \in L^1(\Omega, \mathcal{G}, \mathbb{P})$；
+> - 对一切 $G \in \mathcal{G}$，均有局部平均守恒
 >
 > $$
 > \int_G Y\,\mathrm{d}\mathbb{P} = \int_G X\,\mathrm{d}\mathbb{P}.
@@ -316,7 +316,7 @@ if __name__ == "__main__":
 
 ## 本章习题
 
-1. **20.1** **[基础]** 
+1. **20.1** **[基础]**
     设 $X \in L^2(\Omega, \mathcal{F}, \mathbb{P})$，$\mathcal{G} \subseteq \mathcal{F}$ 为子 $\sigma$-代数。定义条件方差 $\operatorname{Var}(X \mid \mathcal{G}) \coloneqq \mathbb{E}[(X - \mathbb{E}[X \mid \mathcal{G}])^2 \mid \mathcal{G}]$。证明**全方差公式**
     
 $$
@@ -324,9 +324,9 @@ $$
 $$
 
     并说明此式在 Hilbert 空间 $L^2(\Omega, \mathcal{F}, \mathbb{P})$ 中正是正交投影的勾股定理。
-2. **20.2** **[基础]** 
+2. **20.2** **[基础]**
     设 $X_1, X_2, \dots$ 独立且 $\mathbb{E}[X_k] = 0$、$\operatorname{Var}(X_k) = \sigma_k^2 < \infty$，令 $S_n = \sum_{k=1}^n X_k$、$V_n = \sum_{k=1}^n \sigma_k^2$、$\mathcal{F}_n = \sigma(X_1, \dots, X_n)$。验证 $M_n \coloneqq S_n^2 - V_n$ 是 $(\mathcal{F}_n)$-鞅，并据此写出下鞅 $S_n^2$ 的离散 Doob 分解。
-3. **20.3** **[进阶]** 
+3. **20.3** **[进阶]**
     考察从 $S_0 = 0$ 出发的非对称简单随机游走 $S_n = \sum_{k=1}^n \xi_k$，其中 $\mathbb{P}(\xi_k = +1) = p \in (0, 1) \setminus \{\frac{1}{2}\}$、$\mathbb{P}(\xi_k = -1) = q = 1 - p$。先验证 $Z_n \coloneqq (q/p)^{S_n}$ 是鞅；再对双边界停时 $\tau = \inf\{n \ge 0 \mid S_n \in \{-a, b\}\}$（$a, b \in \mathbb{Z}_{>0}$）严格论证停时有界截断后可取极限，导出
     
 $$
@@ -334,17 +334,16 @@ $$
 $$
 
     并验证当 $p \to 1/2$ 时其极限恰为对称公式 $\frac{a}{a+b}$。
-4. **20.4** **[进阶]** 
+4. **20.4** **[进阶]**
     设 $(M_n)_{n \ge 0}$ 为非负鞅且 $M_0 = 1$。(a) 证明 $M_n$ 几乎必然收敛于某 $M_\infty \in L^1$ 且 $\mathbb{E}[M_\infty] \le 1$；(b) 若 $M_n = \prod_{k=1}^n Y_k$，其中 $Y_k > 0$ 独立同分布、$\mathbb{E}[Y_k] = 1$ 且 $\mathbb{P}(Y_k = 1) < 1$，结合严格 Jensen 不等式与 SLLN 证明 $M_n \to 0$ a.s.，进而断言 $\{M_n\}$ 必非一致可积。
-5. **20.5** **[挑战]** 
+5. **20.5** **[挑战]**
     （**Azuma–Hoeffding 鞅差集中不等式**）设 $(M_n)_{n \ge 0}$ 为鞅，满足有界鞅差条件 $|M_k - M_{k-1}| \le c_k$ a.s.（$k = 1, \dots, n$，常数 $c_k > 0$）。
     
-1. 6. **20.6** 先证条件 Hoeffding 引理：若 $\mathbb{E}[D \mid \mathcal{G}] = 0$ 且 $|D| \le c$ a.s.，利用 $x \mapsto e^{\lambda x}$ 在 $[-c, c]$ 上的凸性线性上界与 $\cosh(\lambda c) \le e^{\lambda^2 c^2 / 2}$，证得对一切 $\lambda \in \mathbb{R}$ 均有 $\mathbb{E}[e^{\lambda D} \mid \mathcal{G}] \le e^{\lambda^2 c^2 / 2}$；
-7. **20.7** 借助塔性质递推 $\mathbb{E}[e^{\lambda(M_n - M_0)}]$ 并优化 Chernoff 参数 $\lambda$，完整证明对任意 $t > 0$：
+   (a) 先证条件 Hoeffding 引理：若 $\mathbb{E}[D \mid \mathcal{G}] = 0$ 且 $|D| \le c$ a.s.，利用 $x \mapsto e^{\lambda x}$ 在 $[-c, c]$ 上的凸性线性上界与 $\cosh(\lambda c) \le e^{\lambda^2 c^2 / 2}$，证得对一切 $\lambda \in \mathbb{R}$ 均有 $\mathbb{E}[e^{\lambda D} \mid \mathcal{G}] \le e^{\lambda^2 c^2 / 2}$；
+   (b) 借助塔性质递推 $\mathbb{E}[e^{\lambda(M_n - M_0)}]$ 并优化 Chernoff 参数 $\lambda$，完整证明对任意 $t > 0$：
       
 $$
 \mathbb{P}\bigl(|M_n - M_0| \ge t\bigr) \le 2\exp\!\left(-\frac{t^2}{2\sum_{k=1}^n c_k^2}\right).
 $$
-
-8. **20.8** **[编程]** 
+6. **20.6** **[编程]**
     编写 Python 脚本：(a) 构造 $n = 100$ 步受历史状态符号调制的非独立有界鞅差和（$|D_k| \le 1$），通过 $10^5$ 次模拟验证实证尾概率在 $t = 10, 20, 30$ 处严格满足习题 20.5 的 Azuma–Hoeffding 指数上界；(b) 对简单对称随机游走无界停时 $\tau = \inf\{n \ge 1 \mid S_n = 1\}$ 施加截断上限 $T_{\max} \in \{10^2, 10^3, 10^4\}$，统计命中率、截断均值 $\mathbb{E}[\tau \wedge T_{\max}]$ 的 $\sqrt{T_{\max}}$ 增长趋势以及 $\mathbb{E}[S_{\tau \wedge T_{\max}}] \approx 0$ 的守恒现象。

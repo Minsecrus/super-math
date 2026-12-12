@@ -570,19 +570,19 @@ if __name__ == "__main__":
 
 ## 本章习题
 
-1. **10.1** **[基础]** 
+1. **10.1** **[基础]**
     设 $f \in L^1(\mathbb{R}^n)$ 满足 $\|f\|_{L^1(\mathbb{R}^n)} > 0$。证明存在常数 $c > 0$ 与 $R > 0$，使得对一切 $|x| \ge R$ 均有 $Mf(x) \ge c|x|^{-n}$，由此严格推出 $Mf \notin L^1(\mathbb{R}^n)$（故 Hardy–Littlewood 极大算子不在 $L^1(\mathbb{R}^n)$ 上有界）。
-2. **10.2** **[基础]** 
+2. **10.2** **[基础]**
     显式计算区间示性函数 $\mathbf{1}_{[a, b]}$（$a < b$）的 Hilbert 变换 $H(\mathbf{1}_{[a, b]})(x)$，验证其既不属于 $L^1(\mathbb{R})$ 也不属于 $L^\infty(\mathbb{R})$，并直接利用命题 10.11（或直接计算）说明 $H(\mathbf{1}_{[a, b]}) \in \mathrm{BMO}(\mathbb{R})$。
-3. **10.3** **[进阶]** 
+3. **10.3** **[进阶]**
     证明：(a) 对任意维数 $n \ge 1$，无界函数 $f(x) = \ln|x|$ 属于 $\mathrm{BMO}(\mathbb{R}^n)$（提示：利用伸缩与平移不变性将所有球分为“靠近原点”与“远离原点”两类）；(b) 与之相反，在一维实直线上，函数 $g(x) = \operatorname{sgn}(x)\ln|x|$ **不属于** $\mathrm{BMO}(\mathbb{R})$（说明符号翻转会破坏对数奇性的均值抵消）。
-4. **10.4** **[进阶]** 
+4. **10.4** **[进阶]**
     对任意 $u \in C_c^\infty(\mathbb{R}^n)$，利用例 10.8 中的 Riesz 变换恒等式 $\partial_j \partial_k u = -R_j R_k(\Delta u)$，证明：(a) 对每个 $1 < p < \infty$ 均有 Calder\'on–Zygmund 估计 $\sum_{j,k=1}^n \|\partial_j\partial_k u\|_{L^p(\mathbb{R}^n)} \le C_{n,p}\|\Delta u\|_{L^p(\mathbb{R}^n)}$；(b) 在 $p = 2$ 时借助 Plancherel 定理证明精确的 **Hessian $L^2$ 等距恒等式**：
     
 $$
 \sum_{j,k=1}^{n} \|\partial_j \partial_k u\|_{L^2(\mathbb{R}^n)}^2 = \|\Delta u\|_{L^2(\mathbb{R}^n)}^2.
 $$
-5. **10.5** **[挑战]** 
+5. **10.5** **[挑战]**
     （**Airy 振荡积分的色散衰减**）考虑 Airy 函数的反常振荡积分表示 $\operatorname{Ai}(s) = \frac{1}{2\pi}\int_{-\infty}^\infty e^{i(t^3/3 + s t)}\,\mathrm{d} t$。对 $s = -R < 0$（$R \ge 1$），作换元 $t = R^{1/2} u$ 化为
     
 $$
@@ -593,5 +593,5 @@ $$
 $$
 
     将积分轴拆分为中段 $[-1/2, 0] \cup [0, 1/2]$（满足 $|\phi'(u)| \ge \frac{3}{4}$ 且 $\phi'$ 在两半段各自单调）与两侧 $|u| \ge \frac{1}{2}$（含两驻点 $u = \pm 1$，满足 $|\phi''(u)| = 2|u| \ge 1$），直接施用 van der Corput 引理（引理 10.14，在无穷远处取截断极限）证明一致衰减界 $|\operatorname{Ai}(-R)| \lesssim R^{-1/4}$（$\forall R \ge 1$）。
-6. **10.6** **[编程]** 
+6. **10.6** **[编程]**
     编写 Python 脚本：(a) 在二维周期网格 $[-8, 8]^2$ 上通过 2D FFT 构造 Riesz 乘子 $R_1, R_2$，对测试函数 $u(x, y) = (xy + \frac{1}{2}x^2)e^{-\frac{1}{2}(x^2+y^2)}$ 数值验证恒等式 $\partial_x\partial_y u = -R_1 R_2(\Delta u)$ 及习题 10.4(b) 中的 Hessian $L^2$ 等距 $\sum_{j,k}\|\partial_j\partial_k u\|_2^2 = \|\Delta u\|_2^2$；(b) 对 $R \in [2, 100]$ 比较 Airy 函数 $\operatorname{Ai}(-R)$（调用 `scipy.special.airy`）、截断振荡积分数值计算与稳相渐近公式 $\pi^{-1/2} R^{-1/4}\sin(\frac{2}{3}R^{3/2} + \frac{\pi}{4})$，检验各窗口内最大包络 $\max R^{1/4}|\operatorname{Ai}(-R)|$ 精确逼近 $\pi^{-1/2} \approx 0.56419$。

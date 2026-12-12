@@ -12,8 +12,8 @@
 >
 > 1. 一个**（协变）函子（covariant functor）** $F : \mathcal{C} \to \mathcal{D}$ 由两部分数据构成：
 >
-> - 2. 对每个对象 $A \in \mathcal{C}$，指定对象 $FA \in \mathcal{D}$；
-> 3. 对每条态射 $f : A \to A'$（在 $\mathcal{C}$ 中），指定态射 $Ff : FA \to FA'$（在 $\mathcal{D}$ 中），
+> - 对每个对象 $A \in \mathcal{C}$，指定对象 $FA \in \mathcal{D}$；
+> - 对每条态射 $f : A \to A'$（在 $\mathcal{C}$ 中），指定态射 $Ff : FA \to FA'$（在 $\mathcal{D}$ 中），
 >
 >     满足两条**函子律（functoriality axioms）**：
 >
@@ -23,9 +23,9 @@
 > $$
 >
 >     当 $\mathcal{C} = \mathcal{D}$ 时，称 $F$ 为**自函子（endofunctor）**。
-> 4. 从 $\mathcal{C}$ 到 $\mathcal{D}$ 的**逆变函子（contravariant functor）**严格定义为对偶范畴上的协变函子 $F : \mathcal{C}^{\mathrm{op}} \to \mathcal{D}$。显式展开即：对 $\mathcal{C}$ 中每条 $f : A \to A'$，指定*反向*态射 $Ff : FA' \to FA$，满足 $F(g \circ f) = Ff \circ Fg$ 与 $F(\id_A) = \id_{FA}$。（作为良好规范，本书总是显式写出 $F : \mathcal{C}^{\mathrm{op}} \to \mathcal{D}$ 以杜绝变性混淆。）
-> 5. 取值于 $\mathbf{Set}$ 的逆变函子 $P : \mathcal{C}^{\mathrm{op}} \to \mathbf{Set}$ 称为 $\mathcal{C}$ 上的**预层（presheaf）**。
-> 6. 定义域为积范畴的函子 $F : \mathcal{C} \times \mathcal{D} \to \mathcal{E}$ 称为**双函子（bifunctor）**；特别地，形如 $P : \mathcal{C}^{\mathrm{op}} \times \mathcal{D} \to \mathbf{Set}$ 的双函子称为**副函子（profunctor）**。
+> 2. 从 $\mathcal{C}$ 到 $\mathcal{D}$ 的**逆变函子（contravariant functor）**严格定义为对偶范畴上的协变函子 $F : \mathcal{C}^{\mathrm{op}} \to \mathcal{D}$。显式展开即：对 $\mathcal{C}$ 中每条 $f : A \to A'$，指定*反向*态射 $Ff : FA' \to FA$，满足 $F(g \circ f) = Ff \circ Fg$ 与 $F(\id_A) = \id_{FA}$。（作为良好规范，本书总是显式写出 $F : \mathcal{C}^{\mathrm{op}} \to \mathcal{D}$ 以杜绝变性混淆。）
+> 3. 取值于 $\mathbf{Set}$ 的逆变函子 $P : \mathcal{C}^{\mathrm{op}} \to \mathbf{Set}$ 称为 $\mathcal{C}$ 上的**预层（presheaf）**。
+> 4. 定义域为积范畴的函子 $F : \mathcal{C} \times \mathcal{D} \to \mathcal{E}$ 称为**双函子（bifunctor）**；特别地，形如 $P : \mathcal{C}^{\mathrm{op}} \times \mathcal{D} \to \mathbf{Set}$ 的双函子称为**副函子（profunctor）**。
 
 全体小范畴与函子在常规复合下构成大范畴 $\mathbf{Cat}$（类似地，局部小范畴与函子构成 $\mathbf{CAT}$）。范畴论历史上的第一条引理便来自函子对等式的保持（最早见于 Eilenberg–Mac Lane 1942 年的奠基论文）：
 
@@ -420,23 +420,23 @@ export const safeHead = <A>(xs: readonly A[]): Maybe<A> =>
 
 ## 本章习题
 
-1. **3.1** **[基础]** 
+1. **3.1** **[基础]**
     对每个群 $G$，记其中心为 $Z(G) = \{h \in G \mid hg = gh,\; \forall g \in G\}$。
     (a) 证明无法将 $G \mapsto Z(G)$ 扩充为一个函子 $Z : \mathbf{Grp} \to \mathbf{Grp}$，使得每个群同态都诱导中心之间的同态（提示：考察嵌入 $\mathbb{Z}/2\mathbb{Z} \hookrightarrow S_3$ 及其与投射 $S_3 \twoheadrightarrow \mathbb{Z}/2\mathbb{Z}$ 的复合）。
     (b) 证明若将定义域限制为群与群同构构成的群胚 $\mathbf{Grp}^{\mathrm{iso}}$，则 $Z : \mathbf{Grp}^{\mathrm{iso}} \to \mathbf{Grp}$ 确实是函子！
-2. **3.2** **[基础]** 
+2. **3.2** **[基础]**
     (a) 设 $f, g : BG \rightrightarrows BH$ 是两个群同态（视作单对象范畴间的函子）。证明：从 $f$ 到 $g$ 的自然变换 $\alpha : f \Rightarrow g$ 恰为群 $H$ 中满足 $g(x) = h \cdot f(x) \cdot h^{-1}$（对一切 $x \in G$）的元素 $h \in H$（即同态之间的**共轭**！）。
     (b) 设 $f, g : (P, \le) \rightrightarrows (Q, \le)$ 为偏序集间的单调映射，验证自然变换 $f \Rightarrow g$ 至多有一条，且存在当且仅当对所有 $p \in P$ 有 $f(p) \le g(p)$。
-3. **3.3** **[进阶]** 
+3. **3.3** **[进阶]**
     (a) 证明：任何全忠实函子 $F : \mathcal{C} \to \mathcal{D}$ 既**反映（reflect）**同构（若 $Ff$ 是同构，则 $f$ 是同构），又在对象层面**创造（create）**同构（若 $FX \cong FY$，则 $X \cong Y$）。
     (b) 分别构造反例说明：仅忠实而不满的函子（例如遗忘函子 $U : \mathbf{Top} \to \mathbf{Set}$）和仅满而不忠实的函子，均未必反映同构。
-4. **3.4** **[进阶]** 
+4. **3.4** **[进阶]**
     (a) 证明函子范畴满足对偶同构：$[\mathcal{A}^{\mathrm{op}}, \mathcal{B}^{\mathrm{op}}] \cong [\mathcal{A}, \mathcal{B}]^{\mathrm{op}}$。
     (b) 记 $(-)_+ : \mathbf{Set} \to \mathbf{Set}$ 为给每个集合 $X$ 附加一个新不交元素 $*$ 的自函子。刻画全部自然变换 $\id_{\mathbf{Set}} \Rightarrow (-)_+$（共有几条？），并证明反方向 $(-)_+ \Rightarrow \id_{\mathbf{Set}}$ **不存在任何自然变换**（提示：考察空集分量 $\emptyset_+ \to \emptyset$！）。
-5. **3.5** **[挑战]** 
+5. **3.5** **[挑战]**
     (a) 证明：给出一个双函子 $F : \mathcal{A} \times \mathcal{B} \to \mathcal{C}$，完全等价于给出两族单变元函子 $(F^A : \mathcal{B} \to \mathcal{C})_{A\in\mathcal{A}}$ 与 $(F_B : \mathcal{A} \to \mathcal{C})_{B\in\mathcal{B}}$，满足 $F^A(B) = F_B(A)$ 以及对任意 $f : A \to A'$、$g : B \to B'$ 均有交换关系 $F^{A'}(g) \circ F_B(f) = F_{B'}(f) \circ F^A(g)$。
     (b) 设 $\mathbf{2} = (0 \to 1)$ 为箭头范畴。证明：从 $F$ 到 $G$（$F, G : \mathcal{C} \rightrightarrows \mathcal{D}$）的自然变换 $\alpha : F \Rightarrow G$ 一一对应于满足 $H(-, 0) = F$ 与 $H(-, 1) = G$ 的函子 $H : \mathcal{C} \times \mathbf{2} \to \mathcal{D}$（这揭示了自然变换恰是“范畴同伦”！）。
-6. **3.6** **[编程]** 
+6. **3.6** **[编程]**
     (a) 检验在 `Maybe` 上定义 `fmap _ _ = Nothing` 违背了哪一条函子律。
     (b) 运用等式推演证明读函子 `Reader r` 的两条函子律，并运用结构归纳法证明递归列表 `List` 的两条函子律。
     (c) 为非递归列表前驱类型 `data PreList a b = Nil | Cons a b` 实现 `Bifunctor` 实例（Haskell 或 TypeScript 均可），并编写测试验证 `safeHead` 对任意函数 $f$ 满足自然性方程。

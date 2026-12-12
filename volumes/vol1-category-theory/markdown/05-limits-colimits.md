@@ -49,20 +49,19 @@ flowchart LR
 >
 > 1. **极限（limit）**定义如下（下列三种表述等价）：
 >
-> - 2. *显式泛锥*：一个锥 $(L, p : \Delta L \Rightarrow D)$（称为**极限锥**，$p_j : L \to D(j)$ 称为**投影**），使得对任意锥 $(c, \lambda : \Delta c \Rightarrow D)$，存在**唯一**态射 $\bar{\lambda} : c \to L$ 使 $p_j \circ \bar{\lambda} = \lambda_j$ 对一切 $j \in \mathcal{J}$ 成立；
-> 3. *终对象表述*：锥范畴 $\operatorname{Cone}(D) = \int \operatorname{Cone}(-, D)$ 中的**终对象**；
-> 4. *可表函子表述*：预层 $\operatorname{Cone}(-, D) : \mathcal{C}^{\mathrm{op}} \to \mathbf{Set}$ 的表示，即对象 $L = \lim D \in \mathcal{C}$ 配以关于 $c$ 自然的同构
+> - *显式泛锥*：一个锥 $(L, p : \Delta L \Rightarrow D)$（称为**极限锥**，$p_j : L \to D(j)$ 称为**投影**），使得对任意锥 $(c, \lambda : \Delta c \Rightarrow D)$，存在**唯一**态射 $\bar{\lambda} : c \to L$ 使 $p_j \circ \bar{\lambda} = \lambda_j$ 对一切 $j \in \mathcal{J}$ 成立；
+> - *终对象表述*：锥范畴 $\operatorname{Cone}(D) = \int \operatorname{Cone}(-, D)$ 中的**终对象**；
+> - *可表函子表述*：预层 $\operatorname{Cone}(-, D) : \mathcal{C}^{\mathrm{op}} \to \mathbf{Set}$ 的表示，即对象 $L = \lim D \in \mathcal{C}$ 配以关于 $c$ 自然的同构
 >
 > $$
 > \mathcal{C}(c, \lim D) \cong \operatorname{Cone}(c, D) = [\mathcal{J}, \mathcal{C}](\Delta c, D).
 > $$
->
-> 5. **余极限（colimit）**为对偶概念：余锥范畴 $D \downarrow \Delta$ 中的**始对象**，等价于协变函子 $\operatorname{Cone}(D, -) = [\mathcal{J}, \mathcal{C}](D, \Delta(-))$ 的表示，即对象 $C = \operatorname{colim} D \in \mathcal{C}$ 配以余极限余锥（其腿 $q_j : D(j) \to C$ 称为**余投影/嵌入**）与自然同构
+> 2. **余极限（colimit）**为对偶概念：余锥范畴 $D \downarrow \Delta$ 中的**始对象**，等价于协变函子 $\operatorname{Cone}(D, -) = [\mathcal{J}, \mathcal{C}](D, \Delta(-))$ 的表示，即对象 $C = \operatorname{colim} D \in \mathcal{C}$ 配以余极限余锥（其腿 $q_j : D(j) \to C$ 称为**余投影/嵌入**）与自然同构
 >
 > $$
 > \mathcal{C}(\operatorname{colim} D, c) \cong \operatorname{Cone}(D, c) = [\mathcal{J}, \mathcal{C}](D, \Delta c).
 > $$
-> 6. 若 $\mathcal{C}$ 中任意形状为小范畴 $\mathcal{J}$ 的图都有极限（余极限），称 $\mathcal{C}$ **完备（complete）**（**余完备（cocomplete）**）；若对一切有限范畴 $\mathcal{J}$（仅有有限多态射）均存在，称 $\mathcal{C}$ 具有**有限极限（有限余极限）**。
+> 3. 若 $\mathcal{C}$ 中任意形状为小范畴 $\mathcal{J}$ 的图都有极限（余极限），称 $\mathcal{C}$ **完备（complete）**（**余完备（cocomplete）**）；若对一切有限范畴 $\mathcal{J}$（仅有有限多态射）均存在，称 $\mathcal{C}$ 具有**有限极限（有限余极限）**。
 
 由 推论 4.9（或终/始对象唯一性），极限与余极限若存在则在**与锥腿相容的唯一同构**意义下唯一。此外还有一个日常证明中高频使用的消去法则：映入极限的两条平行态射 $h, h' : X \rightrightarrows \lim D$ 相等，当且仅当它们与所有极限投影的复合均相等（$p_j \circ h = p_j \circ h',\; \forall j \in \mathcal{J}$）。更进一步，当 $\mathcal{C}$ 拥有全部 $\mathcal{J}$-形极限时，为每个图选取一个极限锥便能诱导出一个**极限函子** $\lim_{\mathcal{J}} : [\mathcal{J}, \mathcal{C}] \to \mathcal{C}$（将图的自然变换 $\alpha : D \Rightarrow D'$ 映至由锥 $\alpha \circ p : \Delta(\lim D) \Rightarrow D'$ 唯一诱导的态射 $\lim \alpha : \lim D \to \lim D'$），并且有伴随关系 $\Colim_{\mathcal{J}} \dashv \Delta \dashv \lim_{\mathcal{J}}$——我们将在第 6 章从伴随理论的高度再次审视这一绝妙结构。
 

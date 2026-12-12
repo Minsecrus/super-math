@@ -548,15 +548,15 @@ report("twisted cubic", [x*z - y**2, y*w - z**2, x*w - y*z], (x, y, z, w))
 
 ## 本章习题
 
-1. **9.1** **[基础]** 
+1. **9.1** **[基础]**
     设 $S$ 为 $A$ 的乘法子集，$I$ 为理想。(a) 证明 $S^{-1}\sqrt I = \sqrt{S^{-1}I}$。(b) 由此证明：$A$ 是约化环（无非零幂零元）当且仅当对每个极大理想 ${\mathfrak{m}}$，$A_{\mathfrak{m}}$ 是约化环。(c) 说明 $A = k \times k$ 在两个极大理想处的局部化都是域，但 $A$ 不是整环。
-2. **9.2** **[基础]** 
+2. **9.2** **[基础]**
     设 $A = k[x,y]/(y^2 - x^3)$。(a) 证明 $x \mapsto t^2$、$y \mapsto t^3$ 给出同构 $A \cong k[t^2, t^3] \subseteq k[t]$（提示：$A$ 的元素可唯一地写成 $p(x) + yq(x)$）。(b) 证明 $\operatorname{Frac}(A) = k(t)$，$t$ 在 $A$ 上整，$A$ 的整闭包是 $k[t]$，且 $k[t]$ 作为 $A$-模由 $1, t$ 生成。
-3. **9.3** **[进阶]** 
+3. **9.3** **[进阶]**
     在 $k[x,y,z]$ 中令 $I = (x, y)(x, z)$，${\mathfrak{m}} = (x, y, z)$。证明 $I = (x, y) \cap (x, z) \cap {\mathfrak{m}}^2$ 是极小准素分解，求 $\operatorname{Ass}(k[x,y,z]/I)$，指出哪个是嵌入素理想，并对每个相伴素理想 ${\mathfrak{p}}$ 给出 $b$ 使 $(I : b) = {\mathfrak{p}}$。
-4. **9.4** **[进阶]** 
+4. **9.4** **[进阶]**
     沿用习题 9.2 的 $A$，令 ${\mathfrak{m}} = (x, y)$，$R = A_{\mathfrak{m}}$。(a) 证明 $\dim R = 1$。(b) 证明对 $n \ge 1$ 有 $\dim_k {\mathfrak{m}}^n/{\mathfrak{m}}^{n+1} = 2$，从而 $\ell_R(R/{\mathfrak{m}}^nR) = 2n - 1$，重数 $e(R) = 2$。(c) 说明 $R$ 不是正则局部环；设 $\operatorname{char} k \neq 2$，与例 9.52 中的结点比较：两者的 Hilbert–Samuel 函数相同，但完备化一个是整环，一个不是（参看例 9.48）。
-5. **9.5** **[挑战]** 
+5. **9.5** **[挑战]**
     设 $A$ 为 Noether 整环。证明：$A$ 是唯一分解整环当且仅当 $A$ 的每个高度为 $1$ 的素理想都是主理想。（提示：充分性中，先用主理想的升链条件说明非零非单位元是有限个不可约元之积；再对不可约元 $a$ 取含 $(a)$ 的极小素理想 ${\mathfrak{p}}$，用 Krull 主理想定理说明 $\operatorname{ht} {\mathfrak{p}} = 1$，从而 $(a) = {\mathfrak{p}}$ 是素理想。）
-6. **9.6** **[编程]** 
+6. **9.6** **[编程]**
     改写第 9.4 节的脚本，在 ${\mathbb{Q}}[x,y,z,w]$ 中比较两条射影曲线：两条异面直线 $I_1 = (x,y) \cap (z,w) = (xz, xw, yz, yw)$ 与一条平面二次曲线 $I_2 = (w, xz - y^2)$。(a) 计算两者的 Gröbner 基与 $t \le 12$ 的 Hilbert 函数，拟合 Hilbert 多项式；(b) 验证两者的维数与次数相同，而常数项不同，并用 $P(t) = et + 1 - g$ 解释其中的算术亏格；(c) 记 $S = {\mathbb{Q}}[x,y,z,w]$，结合定理 9.19 说明 $I_1$ 没有嵌入素理想，并求 $\operatorname{Ass}(S/I_1)$。

@@ -517,7 +517,7 @@ if __name__ == "__main__":
 
 ## 本章习题
 
-1. **6.1** **[基础]** 
+1. **6.1** **[基础]**
     **（$L^p$ 范数的对数凸性与 $p \to \infty$ 极限）** 设 $0 < p_0 < p < p_1 \le \infty$ 且 $\frac{1}{p} = \frac{1-\theta}{p_0} + \frac{\theta}{p_1}$（$\theta \in (0, 1)$）。利用 Hölder 不等式证明 Lyapunov 插值不等式
     
 $$
@@ -525,11 +525,11 @@ $$
 $$
 
     进一步，若 $\mu(X) < \infty$ 且 $f \in L^\infty(X, \mu)$，证明 $\lim_{p \to \infty} \|f\|_p = \|f\|_\infty$。
-2. **6.2** **[基础]** 
+2. **6.2** **[基础]**
     **（$0 < p < 1$ 时的拟三角不等式与完备度量）** 设 $0 < p < 1$。
     (a) 证明对一切 $a, b \ge 0$ 有 $(a + b)^p \le a^p + b^p$，进而验证 $d_p(f, g) \coloneqq \int_X |f - g|^p\,\mathrm{d}\mu$ 定义 $L^p(X, \mu)$ 上的完备度量；
     (b) 证明拟三角不等式 $\|f + g\|_p \le 2^{\frac{1}{p} - 1}(\|f\|_p + \|g\|_p)$，并在 $[0, 1]$ 上构造显式非零函数对 $(f, g)$ 使等号成立。
-3. **6.3** **[进阶]** 
+3. **6.3** **[进阶]**
     **（Schur 积分算子有界性检验）** 设 $(X, \mu)$ 与 $(Y, \nu)$ 为 $\sigma$-有限测度空间，可测核 $K : X \times Y \to \mathbb{C}$ 满足行/列一致 $L^1$ 界：
     
 $$
@@ -541,11 +541,11 @@ $$
 $$
 \|T\|_{L^p(Y) \to L^p(X)} \le A^{1 - \frac{1}{p}} B^{\frac{1}{p}}.
 $$
-4. **6.4** **[进阶]** 
+4. **6.4** **[进阶]**
     **（$L^\infty$ 的不可分性与 $L^1$ 的非自反性）**
     (a) 构造 $L^\infty([0, 1])$ 中的不可数子集 $\{f_t\}_{t \in (0, 1)}$ 使任意 $s \neq t$ 满足 $\|f_s - f_t\|_\infty = 1$，由此证明 $L^\infty([0, 1])$ 不可分；
     (b) 在闭子空间 $C([0, 1]) \subset L^\infty([0, 1])$ 上定义点赋值泛函 $\delta_0(g) = g(0)$（第 11 章 Hahn–Banach 定理可将其保范延拓为 $\Lambda \in (L^\infty([0, 1]))^*$）。证明不存在任何 $h \in L^1([0, 1])$ 使得 $\int_0^1 g(x) h(x)\,\mathrm{d} x = g(0)$ 对一切 $g \in C([0, 1])$ 成立，从而 $L^1([0, 1]) \subsetneq (L^\infty([0, 1]))^*$。
-5. **6.5** **[挑战]** 
+5. **6.5** **[挑战]**
     **（Hardy 平均算子不等式：Minkowski 尖锐解 vs Marcinkiewicz 插值）** 对 $(0, \infty)$ 上的非负可测函数 $f$，定义 Hardy 平均算子 $(Hf)(x) \coloneqq \frac{1}{x} \int_0^x f(t)\,\mathrm{d} t$。
     (a) 对任意 $1 < p < \infty$，作变量替换 $t = s x$ 并应用 Minkowski 积分不等式（定理 6.2(3)），严格证明**尖锐 Hardy 不等式**：
     
@@ -554,5 +554,5 @@ $$
 $$
 
     (b) 证明 $H$ 在 $L^1(0, \infty)$ 上无界，却满足弱型 $(1, 1)$ 界 $\|Hf\|_{L^{1,\infty}} \le \|f\|_{L^1}$ 与强型 $(\infty, \infty)$ 界 $\|Hf\|_\infty \le \|f\|_\infty$；对比 Marcinkiewicz 插值定理 6.12 给出的常数 $2(\frac{p}{p-1})^{1/p}$ 与尖锐常数 $\frac{p}{p-1}$ 在 $p \to 1^+$ 与 $p \to \infty$ 时的渐近行为。
-6. **6.6** **[编程]** 
+6. **6.6** **[编程]**
     编写 Python 脚本完成两项实验：(a) 在 $(0, 1]$ 上采用对数网格 $x = e^s$（$s \in [-200, 0]$）对测试族 $f_\varepsilon(x) = x^{-1/p + \varepsilon}$（$\varepsilon \in \{0.2, 0.05, 0.01\}$）数值计算 $\|Hf_\varepsilon\|_p / \|f_\varepsilon\|_p$，验证当 $\varepsilon \to 0^+$ 时比值逼近习题 6.5 的尖锐 Hardy 常数 $p/(p-1)$（测试 $p = 1.5, 2.0, 3.0$）；(b) 对 $N = 16$ 维归一化离散 Fourier 变换矩阵 $(F_N)_{jk} = N^{-1/2} e^{-2\pi i jk / N}$，数值验证 Riesz–Thorin 插值界 $\|F_N\|_{\ell^p \to \ell^{p'}} \le N^{\frac{1}{2} - \frac{1}{p}}$（$p \in \{1, 1.25, 1.5, 1.75, 2\}$）及标准基向量 $e_0$ 精确取等。

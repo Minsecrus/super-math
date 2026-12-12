@@ -493,15 +493,15 @@ end DGMirror
 
 ## 本章习题
 
-1. **17.1** **[基础]** 
+1. **17.1** **[基础]**
     设 $A = k\langle x, y\rangle/(xy)$，$V = kx \oplus ky$。(a) 证明 $A$ 以 $y^ax^b$（$a, b \ge 0$）为基，并求 $A^!$ 的二次表现与一组基；(b) 验证 $H_A(t)H_{A^!}(-t) = 1$；(c) 证明 $A^{\text{!`}(m)} = 0$（$m \ge 3$），写出 Koszul 复形 $0 \to A^{\text{!`}(2)} \otimes A \to V \otimes A \to A \to k$，并证明 $A$ 是 Koszul 代数。
-2. **17.2** **[基础]** 
+2. **17.2** **[基础]**
     利用定理 17.28 与推论 17.29 计算下列同态的 ${\mathbb{L}}$，以及 $D_0$ 与 $D_1$（系数取在目标环中）：(a) ${\mathbb{Z}} \to {\mathbb{Z}}/n{\mathbb{Z}}$（$n \ge 2$）；(b) ${\mathbb{Z}} \to {\mathbb{Z}}[\sqrt{-5}]$，求 $\Omega_{{\mathbb{Z}}[\sqrt{-5}]/{\mathbb{Z}}}$ 的支集，并说明 ${\mathbb{Z}}[\tfrac1{10}] \to {\mathbb{Z}}[\sqrt{-5}, \tfrac1{10}]$ 是平展的；(c) $k \to B = k[x, y]/(xy)$（结点），证明 $D_1(B/k; B) = 0$，但 $B$ 在 $k$ 上不光滑。
-3. **17.3** **[进阶]** 
+3. **17.3** **[进阶]**
     （Heisenberg 模型的非形式性）在 ${\mathbb{Q}}$ 上考虑上同调分次的 CDGA $A = \Lambda(x, y, z)$，$|x| = |y| = |z| = 1$，$dx = dy = 0$，$dz = xy$。(a) 验证 $d^2 = 0$，并求 $H^*(A)$ 各次的维数与基（答案为 $1, 2, 2, 1$）；(b) 证明 Massey 积 $\langle [x], [y], [y]\rangle$ 有定义、不定性为零，且由单个非零类 $\pm[yz]$ 组成；(c) 由命题 17.11 推出 $A$ 不是形式的，并与例 17.12 对比。
-4. **17.4** **[进阶]** 
+4. **17.4** **[进阶]**
     设 $A = k[x]/(x^2)$，$x$ 的权为 $1$。(a) 证明 $A^{\text{!`}(m)} = kx^{\otimes m}$，$A^! = k[\xi]$；(b) 写出 Koszul 复形并证明 $A$ 是 Koszul 代数，求 $\operatorname{Tor}^A_n(k, k)$ 及其权，并验证 $H_A(t)H_{A^!}(-t) = 1$；(c) 验证 $P = \bigoplus_{n \ge 0}e_nA$（$|e_n| = n$，$de_0 = 0$，$de_n = e_{n-1}x$）连同 $e_0 \mapsto 1$ 是 $k$ 作为 dg 右 $A$-模的半自由分解，由此计算 $k \otimes^{\mathbf L}_A k$，并说明 $P$ 与第 17.1 节误区 (2) 中双向无限复形的区别。
-5. **17.5** **[挑战]** 
+5. **17.5** **[挑战]**
     （形式光滑性与 $\operatorname{Exal}$）设 $A \to B$ 为环同态，$B = P/I$，$P$ 为 $A$ 上多项式代数。称 $B$ 在 $A$ 上**形式光滑**（formally smooth），若对每个 $A$-代数 $E$、平方零理想 $J \subseteq E$ 与 $A$-代数同态 $u\colon B \to E/J$，存在提升 $B \to E$。证明以下等价：(i) $B$ 在 $A$ 上形式光滑；(ii) 对一切 $B$-模 $M$，$\operatorname{Exal}_A(B, M) = 0$；(iii) $0 \to I/I^2 \to \Omega_{P/A} \otimes_P B \to \Omega_{B/A} \to 0$ 是可裂短正合列。（提示：(ii)$\Rightarrow$(iii) 把定理 17.32 用于 $M = I/I^2$ 与扩张 $P/I^2$；(iii)$\Rightarrow$(i) 先任取提升 $\sigma\colon P \to E$，再用收缩 $\Omega_{P/A} \otimes B \to I/I^2$ 构造导子修正 $\sigma$。）
-6. **17.6** **[编程]** 
+6. **17.6** **[编程]**
     用 SymPy 完成：(a) 对 $f = y^2 - x^{k+1}$（$1 \le k \le 6$）、$f = x^2y - y^3$、$f = x^3 + y^4$、$f = x^3 + y^5$，借 `groebner` 计算 Tjurina 代数 ${\mathbb{Q}}[x,y]/(f, f_x, f_y)$ 的维数（应依次为 $k$、$4$、$6$、$8$），并对 $(f_x, f_y)$ 的 Gröbner 基用 `reduce` 验证 $f \in (f_x, f_y)$（直接对生成元 $f_x, f_y$ 作带余除法，余式未必为零），用加权 Euler 恒等式解释这一点；(b) 把 $f_{\mathrm{Com}}$、$f_{\mathrm{Lie}}$、$f_{\mathrm{Ass}}$ 展开到 $t^{10}$，验证定理 17.23 的三个级数关系，并由 $f_{\mathrm{Lie}}$ 读出 $\dim\mathrm{Lie}(n) = (n-1)!$。

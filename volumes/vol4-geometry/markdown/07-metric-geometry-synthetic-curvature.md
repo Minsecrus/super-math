@@ -154,10 +154,9 @@ $$
 1. **度量树（${\mathbb{R}}$-树）是 $\mathrm{CAT}(-\infty)$ 空间**：任何赋正边权的有限树图 $T$（以其图上内蕴最短路径度量）中，任意三点 $p,x,y$ 构成的测地三角形退化为三叉星（tripod），中心分叉点 $c$ 同时位于三条边上。对边 $[xy]$ 上任意点 $z$（不妨设 $z\in [xc]$），有 $d(p,z) = d(p,c)+d(c,z) = d(p,x)-d(x,z)$，由三角不等式该值总不超过任意模型平面 $M^2_k$ 中比较三角形的 $|\tilde{p}-\tilde{z}|$。因此度量树对一切 $k \in {\mathbb{R}}$ 均满足 $\mathrm{CAT}(k)$。
 2. **欧氏圆锥面 $C_\alpha$**：将扇形以总锥角 $\alpha > 0$ 粘合得到圆锥面 $C_\alpha = [0,\infty)\times ({\mathbb{R}}/\alpha{\mathbb{Z}})/(\{0\}\times\cdot)$，度量由 $d((r_1,\theta_1),(r_2,\theta_2))^2 = r_1^2+r_2^2-2r_1 r_2\cos(\min\{d_\alpha(\theta_1,\theta_2),\pi\})$ 给出，其中 $d_\alpha$ 为周长 $\alpha$ 的圆周弧长。
   
-- 3. 当 $0 < \alpha < 2\pi$ 时，锥顶集中了正奇异曲率 $2\pi-\alpha > 0$，故 $C_\alpha$ 属于 $\mathrm{CBB}(0)$ 而不属于 $\mathrm{CAT}(0)$（两个夹角恰为 $\alpha/2 < \pi$ 的射线之间存在两条等长极小测地线绕过锥顶两侧，违反测地线唯一性）。
-4. 当 $\alpha > 2\pi$ 时，锥顶集中了负奇异曲率，故 $C_\alpha$ 属于 $\mathrm{CAT}(0)$ 而不属于 $\mathrm{CBB}(0)$（任取与锥顶等距且两两角距为 $\alpha/3$ 的三点，若 $2\pi < \alpha < 3\pi$，三个欧氏模型角之和为 $\alpha > 2\pi$，违反四点比较 (定义 7.3)）。
-
-5. **等距商与 ${\mathbb{RP}}^n$**：若紧群 $G$ 等距作用于 $\mathrm{CBB}(k)$ 空间 $L$，则商映射 $L \to L/G$ 为**次等距**（submetry），由四点比较拉回立知 $L/G$ 是局部 $\mathrm{CBB}(k)$ 空间（当 $k\le 0$ 时整体 $\mathrm{CBB}(k)$）。特别地，实射影空间 ${\mathbb{RP}}^n = S^n/\{\pm 1\}$ 具有曲率下界 $\ge 1$。
+- 当 $0 < \alpha < 2\pi$ 时，锥顶集中了正奇异曲率 $2\pi-\alpha > 0$，故 $C_\alpha$ 属于 $\mathrm{CBB}(0)$ 而不属于 $\mathrm{CAT}(0)$（两个夹角恰为 $\alpha/2 < \pi$ 的射线之间存在两条等长极小测地线绕过锥顶两侧，违反测地线唯一性）。
+- 当 $\alpha > 2\pi$ 时，锥顶集中了负奇异曲率，故 $C_\alpha$ 属于 $\mathrm{CAT}(0)$ 而不属于 $\mathrm{CBB}(0)$（任取与锥顶等距且两两角距为 $\alpha/3$ 的三点，若 $2\pi < \alpha < 3\pi$，三个欧氏模型角之和为 $\alpha > 2\pi$，违反四点比较 (定义 7.3)）。
+3. **等距商与 ${\mathbb{RP}}^n$**：若紧群 $G$ 等距作用于 $\mathrm{CBB}(k)$ 空间 $L$，则商映射 $L \to L/G$ 为**次等距**（submetry），由四点比较拉回立知 $L/G$ 是局部 $\mathrm{CBB}(k)$ 空间（当 $k\le 0$ 时整体 $\mathrm{CBB}(k)$）。特别地，实射影空间 ${\mathbb{RP}}^n = S^n/\{\pm 1\}$ 具有曲率下界 $\ge 1$。
 
 > [!WARNING] 局部 $\mathrm{CAT}(0)$ 与测地存在性的两个经典边界
 > 1. **局部 $\mathrm{CAT}(0)$ 绝不意味着整体 $\mathrm{CAT}(0)$**：单位圆周 $S^1$ 与平坦环面 $T^2$ 的曲率恒为 $0$，在任意小邻域内皆等距于欧氏空间，因此都是局部 $\mathrm{CAT}(0)$ 空间；然而它们的基群非平凡，既不可缩，其对径点对之间又有两条极小测地线，因此都不是整体 $\mathrm{CAT}(0)$ 空间（第 7.4 节代码将直接观测 $S^1$ 上大三角形对不等式 (命题 7.4) 的大面积违背）。

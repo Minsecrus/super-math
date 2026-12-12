@@ -574,19 +574,19 @@ if __name__ == "__main__":
 
 ## 本章习题
 
-1. **17.1** **[基础]** 
+1. **17.1** **[基础]**
     考察无粘 Burgers 方程 $u_t + (\frac{1}{2}u^2)_x = 0$。利用定理 17.1 分别计算以下两个光滑初值的精确梯度爆破时间 $T^*$ 及首次形成激波的特征线出发位置 $x_0^*$：(a) $u_0(x) = (1 + x^2)^{-1}$；(b) $u_0(x) = -\arctan x$。
-2. **17.2** **[基础]** 
+2. **17.2** **[基础]**
     写出无粘 Burgers 方程对任意常值黎曼初值 $u_0(x) = u_L\,\mathbf{1}_{x < 0} + u_R\,\mathbf{1}_{x > 0}$（$u_L, u_R \in \mathbb{R}$）的唯一 Kruzhkov 熵解（分 $u_L > u_R$ 与 $u_L \le u_R$ 两种情形）。选取二次凸熵 $\eta(u) = \frac{1}{2}u^2$ 与熵流 $q(u) = \frac{1}{3}u^3$，直接验证在 Lax 激波情形（$u_L > u_R$）下分布熵产生率满足严格的耗散不等式 $\partial_t \eta(u) + \partial_x q(u) = -\frac{1}{12}(u_L - u_R)^3 \delta(x - st) < 0$，而在稀疏波情形下恒为零。
-3. **17.3** **[进阶]** 
+3. **17.3** **[进阶]**
     考虑一维程函方程 $|u'(x)| - 1 = 0$ 于区间 $(-1, 1)$ 上，配边值 $u(-1) = u(1) = 0$。严格依据 Crandall–Lions 粘性解定义（定义 17.7）证明：
     (a) 帐篷函数 $u_1(x) = 1 - |x|$ 是该边值问题的粘性解；
     (b) 倒尖角函数 $u_2(x) = |x| - 1$ 是粘性子解，但在 $x_0 = 0$ 处**违反**粘性超解条件，从而被粘性框架唯一淘汰。
-4. **17.4** **[进阶]** 
+4. **17.4** **[进阶]**
     对二次哈密顿量 $H(p) = \frac{1}{2}|p|^2$ 对应的 Hamilton–Jacobi 方程 $u_t + \frac{1}{2}|Du|^2 = 0,\; u(x,0) = g(x)$（$g \in \operatorname{Lip}(\mathbb{R}^n)$），其 Hopf–Lax 公式为 $u(x, t) = \inf_{y \in \mathbb{R}^n}\bigl\{g(y) + \frac{|x-y|^2}{2t}\bigr\}$。
     (a) 直接证明其满足半群性质 $u(x, t + s) = \inf_{z \in \mathbb{R}^n}\bigl\{u(z, t) + \frac{|x-z|^2}{2s}\bigr\}$（$\forall t, s > 0$）；
     (b) 显式计算一维初值 $g(x) = |x|$ 对应的粘性解 $u(x, t)$，并检验 $u_x(x, t)$ 恰是无粘 Burgers 方程对应初值 $\operatorname{sgn}(x)$ 的物理稀疏波。
-5. **17.5** **[挑战]** 
+5. **17.5** **[挑战]**
     （**聚焦三次 NLS 的维里恒等式与 Glassey 有限时间爆破**）设 $n \ge 2$，$u \in C^1\bigl([0, T); \mathcal{S}(\mathbb{R}^n)\bigr)$ 是聚焦三次 NLS 方程 $i u_t + \Delta u + |u|^2 u = 0$ 的光滑速降解。定义空间二阶矩（方差）泛函 $V(t) \coloneqq \int_{\mathbb{R}^n} |x|^2 |u(x, t)|^2\,\mathrm{d} x$。
     (a) 严格推导**维里（virial）恒等式**：
     
@@ -597,5 +597,5 @@ $$
 
     其中 $E[u] = \frac{1}{2}\int_{\mathbb{R}^n} |\nabla u|^2\,\mathrm{d} x - \frac{1}{4}\int_{\mathbb{R}^n} |u|^4\,\mathrm{d} x$；
     (b) 由此证明 **Glassey 爆破定理**：凡满足初值能量 $E[u_0] < 0$（且 $n \ge 2$）的速降初值，不存在全局光滑解 $u \in C^1([0, \infty); \mathcal{S}(\mathbb{R}^n))$。
-6. **17.6** **[编程]** 
+6. **17.6** **[编程]**
     编写自包含 Python（NumPy）数值脚本完成两项实验：(a) 在周期区间 $[-1, 1)$ 上用 Godunov 守恒格式求解无粘 Burgers 方程的两组邻近初值 $u_0(x) = -\sin(\pi x)$ 与 $v_0(x) = -\sin(\pi x) + 0.25\sin(2\pi x)$ 越过爆破时间 $T^* = 1/\pi$ 演进至 $T = 0.6$，数值检验 Kruzhkov $L^1$ 严格压缩性质 $\|u(T) - v(T)\|_{L^1} < \|u_0 - v_0\|_{L^1}$；(b) 用 Strang 分裂步长 Fourier 法模拟一维聚焦三次 NLS 两个相向运动的孤子 $u_0(x) = \sqrt{2}\operatorname{sech}(x+5)e^{ix} + \sqrt{2}\operatorname{sech}(x-5)e^{-ix}$ 在 $t \in [0, 5]$ 内的弹性碰撞过程，并检验碰撞前后质量 $M[u]$ 与能量 $E[u]$ 的高精度守恒。

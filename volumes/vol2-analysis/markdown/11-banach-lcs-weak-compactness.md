@@ -461,21 +461,21 @@ if __name__ == "__main__":
 
 ## 本章习题
 
-1. **11.1** **[基础]** 
+1. **11.1** **[基础]**
     设 $X$ 为赋范空间（*未必完备*）。
     (a) 证明拓扑对偶空间 $X^* = \mathcal{B}(X, \mathbb{K})$ 必为 Banach 空间。
     (b) 证明若 $X^*$ 可分，则 $X$ 也必可分（提示：取 $X^*$ 单位球面的可数稠密子集 $\{\varphi_n\}$，各挑 $x_n \in B_X$ 使 $|\varphi_n(x_n)| \ge 1/2$，再用推论 11.3(4) 证明 $\operatorname{span}\{x_n\}$ 在 $X$ 中稠密），并举例说明逆命题不成立（例如 $X = \ell^1$）。
-2. **11.2** **[基础]** 
+2. **11.2** **[基础]**
     （**Hellinger–Toeplitz 定理**）设 $H$ 为 Hilbert 空间，$T : H \to H$ 是定义在*全空间*上的线性算子，且对一切 $x, y \in H$ 满足对称性 $\langle Tx, y\rangle = \langle x, Ty\rangle$。利用闭图像定理（定理 11.9）证明：$T$ 必为有界算子。（由此立即看出，量子力学中无界自伴算子绝不可能定义在整个 Hilbert 空间上。）
-3. **11.3** **[进阶]** 
+3. **11.3** **[进阶]**
     考察无穷远趋零序列空间 $c_0(\mathbb{N}) = \{(a_n) \mid \lim_{n\to\infty} a_n = 0\}$（配备 $\|\cdot\|_\infty$ 范数）。
     (a) 证明 $c_0(\mathbb{N})$ 的闭单位球 $B_{c_0}$ **没有任何极点**（$\operatorname{ext}(B_{c_0}) = \emptyset$）。
     (b) 结合 Banach–Alaoglu 定理（定理 11.11）与 Krein–Milman 定理（定理 11.16），推导出 $c_0(\mathbb{N})$ **不可能等距同构于任何 Banach 空间 $Y$ 的对偶空间 $Y^*$**。
-4. **11.4** **[进阶]** 
+4. **11.4** **[进阶]**
     设 $X$ 为 Banach 空间，序列 $(x_n) \subseteq X$ 弱收敛于 $x \in X$（$x_n \rightharpoonup x$）。
     (a) 利用一致有界性原理（定理 11.5）与典范嵌入 $J : X \hookrightarrow X^{**}$ 证明：$(x_n)$ 必按范数有界，即 $\sup_n \|x_n\| < \infty$。
     (b) 利用 Hahn–Banach 推论 11.3(2) 证明范数的**弱下半连续性**：$\|x\| \le \liminf_{n\to\infty} \|x_n\|$，并给出严格不等号成立的实例。
-5. **11.5** **[挑战]** 
+5. **11.5** **[挑战]**
     （**Banach 广义极限**）在实有界序列空间 $\ell^\infty(\mathbb{N}, \mathbb{R})$ 上定义左移位算子 $(Sx)_k \coloneqq x_{k+1}$ 与泛函
     
 $$
@@ -483,7 +483,7 @@ p(x) \coloneqq \limsup_{n \to \infty} \frac{1}{n} \sum_{k=1}^{n} x_k.
 $$
 
     证明 $p$ 是次线性泛函，并借 Hahn–Banach 定理 11.2(1) 构造一个连续线性泛函 $\mathrm{LIM} \in (\ell^\infty(\mathbb{N}, \mathbb{R}))^*$（称为 **Banach 极限**），同时满足：(i) $\|\mathrm{LIM}\| = 1$ 且正性 $x_k \ge 0 \Rightarrow \mathrm{LIM}(x) \ge 0$；(ii) 对一切收敛序列有 $\mathrm{LIM}(x) = \lim_{k\to\infty} x_k$；(iii) 平移不变性 $\mathrm{LIM}(Sx) = \mathrm{LIM}(x)$。
-6. **11.6** **[编程]** 
+6. **11.6** **[编程]**
     编写 Python 脚本完成以下两项数值实验：
     (a) 对 $N \in \{4, 8, 16, 32, 64, 128, 256\}$，用高精度复合梯形求积计算环面 Dirichlet 核的 $L^1$-范数 $\|D_N\|_{L^1(\mathbb{T})} = \int_{-1/2}^{1/2} \bigl|\frac{\sin((2N+1)\pi t)}{\sin(\pi t)}\bigr|\,\mathrm{d} t$，并数值检验差值 $\|D_N\|_{L^1(\mathbb{T})} - \frac{4}{\pi^2}\ln N$ 趋于稳定常数（约 $1.270$），为一致有界性原理驱动的 Fourier 级数发散提供定量证据；
     (b) 利用 `scipy.optimize.linprog` 求解随机欠定线性系统 $Ax = b$（$A \in \mathbb{R}^{5\times 20}$）的 $\ell^1$ 极小解，统计非零元个数并与线性方程数 $m = 5$ 对比，验证 Krein–Milman 极点面上的稀疏性。

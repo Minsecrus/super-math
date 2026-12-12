@@ -234,7 +234,7 @@ $\ell(D) = \dim_k L(D)$，由定理~\ref{thm:ch13-serre-vanishing} 有限。基�
 (4) 中 $(x : y : 1)$ 把 $C$ 映到 Weierstrass 三次曲线 $W \subseteq \PP^2$；由 $[k(C):k(x)] = 2$、$[k(C):k(y)] = 3$ 知 $k(C) = k(x, y)$，映射是双有理的，再由 $\deg 3O = 3 \ge 2g + 1$ 时 $L(3O)$ 给出闭嵌入（证明要点：$\ell(3O - P - Q) = \ell(3O) - 2$ 对一切 $P, Q$ 成立，于是线性系分离点与切向量）得 $C \cong W$。经由 $C(k) \cong \Pic^0(C)$ 搬运过来的群结构就是第~18 章的弦切法群律，其结合律由此自动成立。
 
 \begin{example}[代数几何码]\label{ex:ch13-goppa}
-  设 $C$ 为 $\F_q$ 上亏格 $g$ 的曲线，$P_1, \dots, P_n \in C(\F_q)$ 互异，除子 $G$ 的支集不含 $P_i$，且 $\deg G < n$。赋值映射 $\mathrm{ev}\colon L(G) \to \F_q^n$，$f \mapsto (f(P_1), \dots, f(P_n))$ 的像称为\textbf{代数几何码}（algebraic-geometric code）。若非零 $f \in L(G)$ 在 $S \subseteq \{P_i\}$ 处为零，则 $f \in L(G - \sum_{P \in S} P)$，故 $|S| \le \deg G$。于是码的最小距离 $d \ge n - \deg G$，$\mathrm{ev}$ 单射，维数 $\ell(G) \ge \deg G + 1 - g$（$\deg G > 2g - 2$ 时取等号），从而 $\dim + d \ge n + 1 - g$。这一下界与 Singleton 界 $\dim + d \le n + 1$ 相差 $g$。$g = 0$ 时即 Reed--Solomon 码。这是卷五·第~18 章代数几何码的理论基础。
+  设 $C$ 为 $\F_q$ 上亏格 $g$ 的曲线，$P_1, \dots, P_n \in C(\F_q)$ 互异，除子 $G$ 的支集不含 $P_i$，且 $\deg G < n$。赋值映射 $\mathrm{ev}\colon L(G) \to \F_q^n$，$f \mapsto (f(P_1), \dots, f(P_n))$ 的像称为\textbf{代数几何码}（algebraic-geometric code）。若非零 $f \in L(G)$ 在 $S \subseteq \{P_i\}$ 处为零，则 $f \in L(G - \sum_{P \in S} P)$，故 $|S| \le \deg G$。于是码的最小距离 $d \ge n - \deg G$，$\mathrm{ev}$ 单射，维数 $\ell(G) \ge \deg G + 1 - g$（$\deg G > 2g - 2$ 时取等号），从而 $\dim + d \ge n + 1 - g$。这一下界与 Singleton 界 $\dim + d \le n + 1$ 相差 $g$。取 $C=\PP^1$、$G=(k-1)[\infty]$、$1\le k\le n$，并在仿射直线上选取互异的 $P_i$，则 $L(G)$ 由次数小于 $k$ 的多项式组成，求值后恰得卷五·第~18 章的 Reed--Solomon 码。
 \end{example}
 
 \subsection{Riemann--Hurwitz 公式与平面曲线的亏格}
@@ -409,7 +409,7 @@ $X_{\et}$ 上 Abel 群层范畴是有足够多内射对象的 Abel 范畴，定�
 Riemann--Roch 还给出函数方程 $P(T) = q^gT^{2g}P(1/(qT))$，即 $\alpha_i \mapsto q/\alpha_i$ 是 $\{\alpha_i\}$ 的置换（习题~13.5）。因此 $P(T) = 1 + a_1T + \cdots + a_{2g}T^{2g}$ 满足 $a_{2g-i} = q^{g-i}a_i$，只有 $a_1, \dots, a_g$ 未知，而它们由 $N_1, \dots, N_g$ 经 Newton 恒等式确定，所以前 $g$ 个点数决定一切 $N_m$。曲线的 Riemann 假设 $|\alpha_i| = \sqrt q$ 由 Weil 于 1948 年证明（证明从略：可用 Jacobi 簇上 Frobenius 与 Rosati 对合的正性，也有 Stepanov--Bombieri 的初等方法），它等价于对一切 $m$ 成立的 \textbf{Hasse--Weil 界}（Hasse--Weil bound）$|N_m - q^m - 1| \le 2g\, q^{m/2}$。$g = 1$ 时 $P(T) = 1 - aT + qT^2$，$a = q + 1 - N_1$，Riemann 假设即 Hasse 界 $|a| \le 2\sqrt q$，且 $P(1) = N_1 = \#E(\F_q)$ 与推论~\ref{cor:ch13-rr-consequences}(4) 一致（第~18 章）。
 
 \begin{remark}[亏格的多重身份]\label{rem:ch13-genus-dictionary}
-  对曲线，下列整数全都等于 $2g$：$2h^1(C, \OO_C)$；$2h^0(C, \Omega_C)$；$\dim H^1(C, \Q_\ell)$；$\deg P(T)$；当 $C$ 来自复曲线时 $b_1(C(\C))$。最后一条与 Hodge 分解 $H^1(C(\C), \C) = H^{1,0} \oplus H^{0,1}$、$h^{1,0} = h^{0,1} = g$ 相符（卷四·第~17 章）。
+  对曲线，下列整数全都等于 $2g$：$2h^1(C, \OO_C)$；$2h^0(C, \Omega_C)$；$\dim H^1(C, \Q_\ell)$；$\deg P(T)$；当 $C$ 来自复曲线时 $b_1(C(\C))$。最后一条与 Hodge 分解 $H^1(C(\C), \C) = H^{1,0} \oplus H^{0,1}$、$h^{1,0} = h^{0,1} = g$ 相符（卷四·第~18.2 节）。
 \end{remark}
 
 % ============================================================================
@@ -488,7 +488,7 @@ C : y^2 = x^5 + x^3 + x + 1 over F5, genus 2  P(T) = 25*T**4 + 5*T**3 + 4*T**2 +
   \begin{itemize}[leftmargin=1.4em]
     \item \textbf{完全不变量}：代数闭域上，亏格 $0$ 的曲线只有 $\PP^1$；带有理点的亏格 $1$ 曲线由 Weierstrass 方程给出，同构类由 $j$-不变量分类（第~18 章）；亏格 $g \ge 2$ 的曲线构成 $3g - 3$ 维模空间。曲线上的可逆层（取定一个闭点后）由次数与 $\Pic^0$（$g$ 维 Jacobi 簇）中的点完全分类。$\F_q$ 上的曲线 $C$，其全部点数 $\{N_m\}$ 等价于 $P(T)$，而 $P(T)$ 由 $N_1, \dots, N_g$ 决定，且 $P(1) = \#\Pic^0(C)$。
     \item \textbf{上同调作为障碍}：$H^1$ 度量粘合障碍（$H^1(\PP^1, \OO(-2))$、$\A^2 \setminus 0$ 的非仿射性）；平展 $H^1$ 分类扭形与挠子（$k^\times/k^{\times n}$ 分类 Kummer 扩张，$H^1(k, \PGL_n)$ 分类中心单代数）；$H^2(k, \Gm) = \Br(k)$ 接续第~4.2 节。
-    \item \textbf{跨章接口}：Serre 对偶与第~10.3 节 Gorenstein 环（$\omega$ 可逆）；Riemann--Hurwitz 的基本等式即第~11.2 节 $\sum e_if_i = n$，$\Omega_{\OO_L/\OO_K}$ 的支集即分歧素理想，$\Pic(\Spec\OO_K) = \Cl(K)$；除子与 Hilbert 多项式来自第~12 章；Hasse 界与 $\ell$-进 Galois 表示见第~18 章；Topos 与景见卷一·第~11 章；$b_1 = 2g$ 与 Hodge 分解见卷四·第~17 章；Riemann--Roch 给出卷五·第~18 章代数几何码的参数界 $\dim + d \ge n + 1 - g$。
+    \item \textbf{跨章接口}：Serre 对偶与第~10.3 节 Gorenstein 环（$\omega$ 可逆）；Riemann--Hurwitz 的基本等式即第~11.2 节 $\sum e_if_i = n$，$\Omega_{\OO_L/\OO_K}$ 的支集即分歧素理想，$\Pic(\Spec\OO_K) = \Cl(K)$；除子与 Hilbert 多项式来自第~12 章；Hasse 界与 $\ell$-进 Galois 表示见第~18 章；Topos 与景见卷一·第~11 章；实调和形式见卷四·第~17 章，推出 $b_1 = 2g$ 的复 Hodge 分解见卷四·第~18.2 节；Riemann--Roch 给出卷五·第~18 章代数几何码的参数界 $\dim + d \ge n + 1 - g$。
   \end{itemize}
 \end{masterbox}
 

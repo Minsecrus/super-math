@@ -207,7 +207,7 @@ $$
 
 #### 例 13.18（代数几何码）
 
-  设 $C$ 为 ${\mathbb{F}}_q$ 上亏格 $g$ 的曲线，$P_1, \dots, P_n \in C({\mathbb{F}}_q)$ 互异，除子 $G$ 的支集不含 $P_i$，且 $\deg G < n$。赋值映射 $\mathrm{ev}\colon L(G) \to {\mathbb{F}}_q^n$，$f \mapsto (f(P_1), \dots, f(P_n))$ 的像称为**代数几何码**（algebraic-geometric code）。若非零 $f \in L(G)$ 在 $S \subseteq \{P_i\}$ 处为零，则 $f \in L(G - \sum_{P \in S} P)$，故 $|S| \le \deg G$。于是码的最小距离 $d \ge n - \deg G$，$\mathrm{ev}$ 单射，维数 $\ell(G) \ge \deg G + 1 - g$（$\deg G > 2g - 2$ 时取等号），从而 $\dim + d \ge n + 1 - g$。这一下界与 Singleton 界 $\dim + d \le n + 1$ 相差 $g$。$g = 0$ 时即 Reed–Solomon 码。这是卷五·第 18 章代数几何码的理论基础。
+  设 $C$ 为 ${\mathbb{F}}_q$ 上亏格 $g$ 的曲线，$P_1, \dots, P_n \in C({\mathbb{F}}_q)$ 互异，除子 $G$ 的支集不含 $P_i$，且 $\deg G < n$。赋值映射 $\mathrm{ev}\colon L(G) \to {\mathbb{F}}_q^n$，$f \mapsto (f(P_1), \dots, f(P_n))$ 的像称为**代数几何码**（algebraic-geometric code）。若非零 $f \in L(G)$ 在 $S \subseteq \{P_i\}$ 处为零，则 $f \in L(G - \sum_{P \in S} P)$，故 $|S| \le \deg G$。于是码的最小距离 $d \ge n - \deg G$，$\mathrm{ev}$ 单射，维数 $\ell(G) \ge \deg G + 1 - g$（$\deg G > 2g - 2$ 时取等号），从而 $\dim + d \ge n + 1 - g$。这一下界与 Singleton 界 $\dim + d \le n + 1$ 相差 $g$。取 $C={\mathbb{P}}^1$、$G=(k-1)[\infty]$、$1\le k\le n$，并在仿射直线上选取互异的 $P_i$，则 $L(G)$ 由次数小于 $k$ 的多项式组成，求值后恰得卷五·第 18 章的 Reed–Solomon 码。
 
 ### 13.2.4 Riemann–Hurwitz 公式与平面曲线的亏格
 
@@ -355,7 +355,7 @@ $$
 Riemann–Roch 还给出函数方程 $P(T) = q^gT^{2g}P(1/(qT))$，即 $\alpha_i \mapsto q/\alpha_i$ 是 $\{\alpha_i\}$ 的置换（习题 13.5）。因此 $P(T) = 1 + a_1T + \cdots + a_{2g}T^{2g}$ 满足 $a_{2g-i} = q^{g-i}a_i$，只有 $a_1, \dots, a_g$ 未知，而它们由 $N_1, \dots, N_g$ 经 Newton 恒等式确定，所以前 $g$ 个点数决定一切 $N_m$。曲线的 Riemann 假设 $|\alpha_i| = \sqrt q$ 由 Weil 于 1948 年证明（证明从略：可用 Jacobi 簇上 Frobenius 与 Rosati 对合的正性，也有 Stepanov–Bombieri 的初等方法），它等价于对一切 $m$ 成立的 **Hasse–Weil 界**（Hasse–Weil bound）$|N_m - q^m - 1| \le 2g\, q^{m/2}$。$g = 1$ 时 $P(T) = 1 - aT + qT^2$，$a = q + 1 - N_1$，Riemann 假设即 Hasse 界 $|a| \le 2\sqrt q$，且 $P(1) = N_1 = \#E({\mathbb{F}}_q)$ 与推论 13.17(4) 一致（第 18 章）。
 
 > **注 13.33（亏格的多重身份）**：
-  对曲线，下列整数全都等于 $2g$：$2h^1(C, {\mathcal{O}}_C)$；$2h^0(C, \Omega_C)$；$\dim H^1(C, {\mathbb{Q}}_\ell)$；$\deg P(T)$；当 $C$ 来自复曲线时 $b_1(C({\mathbb{C}}))$。最后一条与 Hodge 分解 $H^1(C({\mathbb{C}}), {\mathbb{C}}) = H^{1,0} \oplus H^{0,1}$、$h^{1,0} = h^{0,1} = g$ 相符（卷四·第 17 章）。
+  对曲线，下列整数全都等于 $2g$：$2h^1(C, {\mathcal{O}}_C)$；$2h^0(C, \Omega_C)$；$\dim H^1(C, {\mathbb{Q}}_\ell)$；$\deg P(T)$；当 $C$ 来自复曲线时 $b_1(C({\mathbb{C}}))$。最后一条与 Hodge 分解 $H^1(C({\mathbb{C}}), {\mathbb{C}}) = H^{1,0} \oplus H^{0,1}$、$h^{1,0} = h^{0,1} = g$ 相符（卷四·第 18.2 节）。
 
 ## 13.4 符号镜像：有限域上的点数与 zeta 函数
 
@@ -435,19 +435,19 @@ C : y^2 = x^5 + x^3 + x + 1 over F5, genus 2  P(T) = 25*T**4 + 5*T**3 + 4*T**2 +
 > [!NOTE] 分类不变量账本与跨章贯通：上同调、亏格与 Frobenius 特征值
 > - **完全不变量**：代数闭域上，亏格 $0$ 的曲线只有 ${\mathbb{P}}^1$；带有理点的亏格 $1$ 曲线由 Weierstrass 方程给出，同构类由 $j$-不变量分类（第 18 章）；亏格 $g \ge 2$ 的曲线构成 $3g - 3$ 维模空间。曲线上的可逆层（取定一个闭点后）由次数与 $\operatorname{Pic}^0$（$g$ 维 Jacobi 簇）中的点完全分类。${\mathbb{F}}_q$ 上的曲线 $C$，其全部点数 $\{N_m\}$ 等价于 $P(T)$，而 $P(T)$ 由 $N_1, \dots, N_g$ 决定，且 $P(1) = \#\operatorname{Pic}^0(C)$。
 > - **上同调作为障碍**：$H^1$ 度量粘合障碍（$H^1({\mathbb{P}}^1, {\mathcal{O}}(-2))$、${\mathbb{A}}^2 \setminus 0$ 的非仿射性）；平展 $H^1$ 分类扭形与挠子（$k^\times/k^{\times n}$ 分类 Kummer 扩张，$H^1(k, \mathrm{PGL}_n)$ 分类中心单代数）；$H^2(k, {\mathbb{G}_m}) = \operatorname{Br}(k)$ 接续第 4.2 节。
-> - **跨章接口**：Serre 对偶与第 10.3 节 Gorenstein 环（$\omega$ 可逆）；Riemann–Hurwitz 的基本等式即第 11.2 节 $\sum e_if_i = n$，$\Omega_{{\mathcal{O}}_L/{\mathcal{O}}_K}$ 的支集即分歧素理想，$\operatorname{Pic}(\operatorname{Spec}{\mathcal{O}}_K) = \operatorname{Cl}(K)$；除子与 Hilbert 多项式来自第 12 章；Hasse 界与 $\ell$-进 Galois 表示见第 18 章；Topos 与景见卷一·第 11 章；$b_1 = 2g$ 与 Hodge 分解见卷四·第 17 章；Riemann–Roch 给出卷五·第 18 章代数几何码的参数界 $\dim + d \ge n + 1 - g$。
+> - **跨章接口**：Serre 对偶与第 10.3 节 Gorenstein 环（$\omega$ 可逆）；Riemann–Hurwitz 的基本等式即第 11.2 节 $\sum e_if_i = n$，$\Omega_{{\mathcal{O}}_L/{\mathcal{O}}_K}$ 的支集即分歧素理想，$\operatorname{Pic}(\operatorname{Spec}{\mathcal{O}}_K) = \operatorname{Cl}(K)$；除子与 Hilbert 多项式来自第 12 章；Hasse 界与 $\ell$-进 Galois 表示见第 18 章；Topos 与景见卷一·第 11 章；实调和形式见卷四·第 17 章，推出 $b_1 = 2g$ 的复 Hodge 分解见卷四·第 18.2 节；Riemann–Roch 给出卷五·第 18 章代数几何码的参数界 $\dim + d \ge n + 1 - g$。
 
 ## 本章习题
 
-1. **13.1** **[基础]** 
+1. **13.1** **[基础]**
     在 ${\mathbb{P}}^1_k$ 上取 $P = (1:0)$、$Q = (0:1)$。(a) 证明 $0 \to {\mathcal{O}}(-2) \xrightarrow{\cdot x_0x_1} {\mathcal{O}} \to \kappa(P) \oplus \kappa(Q) \to 0$ 是层的正合列，其中最后一个映射为在 $P, Q$ 处取值。(b) 写出其上同调长正合列，利用第 13.1 节的计算说明整体截面映射 $k \to k^2$ 不是满射。(c) 用覆盖 $U_0 = D_+(x_0)$、$U_1 = D_+(x_1)$ 的 Čech 复形显式求出连接同态 $\delta\colon k^2 \to H^1({\mathbb{P}}^1, {\mathcal{O}}(-2)) = k \cdot (x_0x_1)^{-1}$，验证 $\delta(a, b) = (b - a)(x_0x_1)^{-1}$。
-2. **13.2** **[基础]** 
+2. **13.2** **[基础]**
     设 $k$ 代数闭。用 Riemann–Hurwitz 公式证明：(a) 不存在从亏格 $2$ 曲线到亏格 $3$ 曲线的非常值可分态射；(b) 若非常值可分态射 $f\colon X \to {\mathbb{P}}^1$ 的分歧除子为零，则 $f$ 是同构；(c) 若 $g_X = 0$ 且存在非常值可分态射 $X \to Y$，则 $g_Y = 0$。(d) 设 $\operatorname{char} k = p > 0$。说明 Frobenius 态射 ${\mathbb{P}}^1 \to {\mathbb{P}}^1$（$t \mapsto t^p$）是次数为 $p$ 的双射但不是同构，且它把一切微分拉回为零，因而 (b) 的论证不适用；再对 $y \mapsto y^p - y$ 求出分歧除子，说明它在 ${\mathbb{A}}^1$ 上平展但次数为 $p$，所以 (b) 中“分歧除子为零”不能减弱为“在 ${\mathbb{A}}^1$ 上不分歧”。
-3. **13.3** **[进阶]** 
+3. **13.3** **[进阶]**
     （二次整数环的微分与分歧）设 $d \ne 0, 1$ 为无平方因子整数，${\mathcal{O}}$ 为 ${\mathbb{Q}}(\sqrt d)$ 的整数环。(a) 若 $d \equiv 2, 3 \pmod 4$，${\mathcal{O}} = {\mathbb{Z}}[T]/(T^2 - d)$，证明 $\Omega_{{\mathcal{O}}/{\mathbb{Z}}} \cong {\mathcal{O}}/(2\sqrt d)$，并证明 $\operatorname{Spec}{\mathcal{O}} \to \operatorname{Spec}{\mathbb{Z}}$ 在非零素理想 ${\mathfrak{P}}$ 处平展当且仅当 ${\mathfrak{P}} \cap {\mathbb{Z}} = (p)$ 满足 $p \nmid 2d$。(b) 若 $d \equiv 1 \pmod 4$，${\mathcal{O}} = {\mathbb{Z}}[\omega]$，$\omega = (1 + \sqrt d)/2$，证明 $\Omega_{{\mathcal{O}}/{\mathbb{Z}}} \cong {\mathcal{O}}/(\sqrt d)$，分歧素数恰为 $p \mid d$。(c) 把所得结论与第 11.2 节中判别式 $4d$ 或 $d$ 的素因子刻画分歧素数的结论对照。
-4. **13.4** **[进阶]** 
+4. **13.4** **[进阶]**
     （Kummer 理论的上同调形式）设 $k$ 为域，$\operatorname{char} k \nmid n$。(a) 由 Kummer 正合列与 Hilbert 定理 90 证明 $H^1(k, \mu_n) \cong k^\times/k^{\times n}$。(b) 取 $k = {\mathbb{Q}}$、$n = 2$，说明 $H^1({\mathbb{Q}}, {\mathbb{Z}}/2)$ 的非零元与二次域 ${\mathbb{Q}}(\sqrt d)$ 一一对应，并把它们解释为 $\operatorname{Spec}{\mathbb{Q}}$ 的连通平展二次覆盖。(c) 取 $k = {\mathbb{F}}_q$，利用 $H^1(\widehat{\mathbb{Z}}, M) = M/(\varphi - 1)M$（$\varphi$ 在 $\mu_n(\bar{\mathbb{F}}_q)$ 上作用为 $q$ 次幂）与 (a) 两种方法计算 $\#H^1({\mathbb{F}}_q, \mu_n) = \gcd(n, q - 1)$。
-5. **13.5** **[挑战]** 
+5. **13.5** **[挑战]**
     （曲线 zeta 函数的函数方程与类数估计）设 $C$ 为 ${\mathbb{F}}_q$ 上亏格 $g$ 的曲线，且存在次数 $1$ 的除子，沿用定理 13.32 的记号。(a) 把 $Z(T)$ 写成对除子类求和 $\sum_{[D]} \frac{q^{\ell(D)} - 1}{q - 1} T^{\deg D}$ 的形式（求和过一切次数 $\ge 0$ 的除子类；$\ell(D) = 0$ 时该项为零），利用 $D \mapsto K - D$ 与 Riemann–Roch 证明 $Z(1/(qT)) = q^{1-g}T^{2-2g}Z(T)$，进而 $P(T) = q^gT^{2g}P(1/(qT))$。(b) 假设 Riemann 假设 $|\alpha_i| = \sqrt q$ 成立，证明 $(\sqrt q - 1)^{2g} \le \#\operatorname{Pic}^0(C) \le (\sqrt q + 1)^{2g}$。(c) 对 $g = 1$ 推出 Hasse 界 $|\#E({\mathbb{F}}_q) - q - 1| \le 2\sqrt q$。
-6. **13.6** **[编程]** 
+6. **13.6** **[编程]**
     推广第 13.4 节的脚本。(a) 对偶次的 $h$，无穷远处有理点个数为 $1 + \chi(c)$，$c$ 为 $h$ 的首项系数，$\chi$ 为 ${\mathbb{F}}_{q^m}$ 上的二次特征。据此修改计数函数，对 ${\mathbb{F}}_7$ 上的 $y^2 = x^6 + x + 1$（先验证 $h$ 无重根）用 Riemann–Hurwitz 求亏格，计算 $N_1, \dots, N_4$，由 $N_1, N_2$ 确定 $P(T)$ 并验证 $N_3, N_4$ 的预测、$|\alpha_i| = \sqrt 7$ 以及 $P(1)$。(b) 对 ${\mathbb{F}}_3$ 上的 Fermat 四次曲线 $x^4 + y^4 + z^4 = 0$，由命题 13.21 写出亏格，在 ${\mathbb{P}}^2({\mathbb{F}}_{3^m})$ 中穷举计算 $N_1, \dots, N_4$，由 $N_1, N_2, N_3$ 确定 $P(T)$ 并验证 $N_4$，说明所得 $P(T)$ 的分解形式。

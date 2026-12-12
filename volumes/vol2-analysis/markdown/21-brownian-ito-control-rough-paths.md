@@ -354,7 +354,7 @@ $$
   当取 $u = u^*$ 时，极小化选取使上述不等式在每一 $(s, x)$ 逐点取等号，从而 $W(t, x) = J(t, x; u^*) \ge V(t, x) \ge W(t, x)$，全部等号同时成立。 $\blacksquare$
 
 > **注 21.12（与第 17 章粘性解及卷六强化学习的衔接）**：
-  当扩散矩阵 $\sigma$ 退化（甚至确定性 $\sigma = 0$）或动作集 $U$ 带约束时，值函数 $V$ 往往仅连续而出现“扭结”，不再属于 $C^{1,2}$。此时第 17 章的 **Crandall–Lions 粘性解理论**确保值函数 $V$ 仍是 HJB 方程的唯一粘性解；在卷六·第 14 章中，这一框架还将直接支撑连续时间强化学习与随机模型预测控制。
+  当扩散矩阵 $\sigma$ 退化（甚至确定性 $\sigma = 0$）或动作集 $U$ 带约束时，值函数 $V$ 往往仅连续而出现“扭结”，不再属于 $C^{1,2}$。此时第 17 章的 **Crandall–Lions 粘性解理论**在满足动态规划原理和比较原理等条件下，给出值函数 $V$ 的粘性解刻画与唯一性。连续时间最优控制与策略梯度可参见卷六·第 14 章。
 
 ## 21.4 超越半鞅：Lyons 粗糙路径、Signature 与奇异 SPDE
 
@@ -504,11 +504,11 @@ if __name__ == "__main__":
 
 ## 本章习题
 
-1. **21.1** **[基础]** 
+1. **21.1** **[基础]**
     利用 It\^o 公式（定理 21.5）显式求解下列两类核心 SDE：(a) 几何布朗运动 $\mathrm{d} X_t = \mu X_t\,\mathrm{d} t + \sigma X_t\,\mathrm{d} B_t$（$X_0 = x_0 > 0$，提示：对 $\ln X_t$ 求微分）；(b) Ornstein–Uhlenbeck 均值回归过程 $\mathrm{d} U_t = -\theta U_t\,\mathrm{d} t + \sigma\,\mathrm{d} B_t$（$U_0 = u_0,\, \theta > 0$，提示：对 $e^{\theta t} U_t$ 求微分），并计算 $U_t$ 当 $t \to \infty$ 时的平稳分布。
-2. **21.2** **[基础]** 
+2. **21.2** **[基础]**
     设 $(B_t)_{t \ge 0}$ 为标准一维布朗运动。利用 It\^o 公式验证 $M_t \coloneqq B_t^3 - 3t B_t$ 与指数过程 $N_t(\lambda) \coloneqq \exp(\lambda B_t - \frac{1}{2}\lambda^2 t)$（$\forall \lambda \in \mathbb{R}$）均为鞅；进一步将 $N_t(\lambda) = \sum_{n=0}^\infty \frac{\lambda^n}{n!} H_n(t, B_t)$ 按 $\lambda$ 幂级数展开，写出 $n = 1, 2, 3, 4$ 阶 Hermite 多项式鞅。
-3. **21.3** **[进阶]** 
+3. **21.3** **[进阶]**
     （**Girsanov 测度变换与带漂移布朗运动的越界概率**）设 $X_t \coloneqq \mu t + B_t$（$\mu \in \mathbb{R}$），令 $M_T \coloneqq \sup_{0 \le t \le T} X_t$。对任意阈值 $a > 0$，利用 Girsanov 定理构造测度 $\mathbb{Q}$ 使 $X_t$ 成为 $\mathbb{Q}$-标准布朗运动，再结合无漂移布朗运动的反射原理（$\mathbb{Q}(M_T \ge a,\, X_T \in \mathrm{d} x) = \mathbb{Q}(X_T \in 2a - \mathrm{d} x)$ 对 $x \le a$），推导联合密度表达式，并显式算得
     
 $$
@@ -516,7 +516,7 @@ $$
 $$
 
     其中 $\Phi$ 为标准正态累积分布函数。
-4. **21.4** **[进阶]** 
+4. **21.4** **[进阶]**
     （**一维 LQR 随机最优控制与 Riccati 方程**）考虑受控 SDE $\mathrm{d} X_s = u_s\,\mathrm{d} s + \sigma\,\mathrm{d} B_s$（$s \in [t, T],\, X_t = x$）与二次型成本
     
 $$
@@ -524,11 +524,10 @@ J(t, x; u) = \mathbb{E}^{t,x}\!\left[\int_t^T \bigl(q X_s^2 + r u_s^2\bigr)\,\ma
 $$
 
     写出对应的 HJB 方程，代入二次型猜测 $W(t, x) = \alpha(t) x^2 + \beta(t)$，导出 $\alpha(t)$ 满足的标量 Riccati 微分方程与噪声额外成本 $\beta(t) = \sigma^2 \int_t^T \alpha(s)\,\mathrm{d} s$，并依据验证定理 21.11 写出最优线性反馈策略 $u^*(t, x)$。
-5. **21.5** **[挑战]** 
+5. **21.5** **[挑战]**
     （**Chen 恒等式与二阶粗糙路径的洗牌积 / Lévy 面积**）设 $X : [0, T] \to \mathbb{R}^d$ 为分段光滑路径，定义 $X^1_{s,t} \coloneqq \int_s^t \mathrm{d} X_u = X_t - X_s$ 与二阶迭代积分矩阵 $X^2_{s,t} \coloneqq \int_s^t (X_u - X_s) \otimes \mathrm{d} X_u$。
     
-1. 6. **21.6** 证明 Chen 恒等式：$X^2_{s,t} = X^2_{s,u} + X^2_{u,t} + X^1_{s,u} \otimes X^1_{u,t}$（$\forall 0 \le s \le u \le t \le T$）；
-7. **21.7** 借助分部积分证明对称部满足洗牌积恒等式 $X^{2; i,j}_{s,t} + X^{2; j,i}_{s,t} = X^{1; i}_{s,t} X^{1; j}_{s,t}$，而反对称部 $A^{i,j}_{s,t} \coloneqq \frac{1}{2}(X^{2; i,j}_{s,t} - X^{2; j,i}_{s,t})$ 在 $d = 2$ 时由 Green 公式恰等于曲线 $(X^1, X^2)$ 与首尾弦围成的有向面积（Lévy 面积）。
-
-8. **21.8** **[编程]** 
+   (a) 证明 Chen 恒等式：$X^2_{s,t} = X^2_{s,u} + X^2_{u,t} + X^1_{s,u} \otimes X^1_{u,t}$（$\forall 0 \le s \le u \le t \le T$）；
+   (b) 借助分部积分证明对称部满足洗牌积恒等式 $X^{2; i,j}_{s,t} + X^{2; j,i}_{s,t} = X^{1; i}_{s,t} X^{1; j}_{s,t}$，而反对称部 $A^{i,j}_{s,t} \coloneqq \frac{1}{2}(X^{2; i,j}_{s,t} - X^{2; j,i}_{s,t})$ 在 $d = 2$ 时由 Green 公式恰等于曲线 $(X^1, X^2)$ 与首尾弦围成的有向面积（Lévy 面积）。
+6. **21.6** **[编程]**
     编写 Python 脚本：(a) 用四阶 Runge–Kutta 法逆时求解习题 21.4 的 Riccati 方程（取 $q = 2.0,\, r = 0.5,\, c = 0.2,\, \sigma = 0.8,\, T = 1.5,\, x_0 = 1.2$），通过 Monte Carlo 验证最优反馈策略 $u^*(t, x) = -(\alpha(t)/r)x$ 的期望成本精确吻合解析值 $\alpha(0)x_0^2 + \beta(0)$ 且显著优于常数增益 $u = -0.5 x$；(b) 对 $400$ 条二维布朗运动路径同时计算 It\^o 近似与 Stratonovich 近似的二阶面积矩阵，验证二者对称部之差均值收敛于 $\frac{1}{2} I_2$ 而反对称 Lévy 面积逐路径完全一致。

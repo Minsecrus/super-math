@@ -494,20 +494,20 @@ if __name__ == "__main__":
 
 ## 本章习题
 
-1. **4.1** **[基础]** 
+1. **4.1** **[基础]**
     **（第一 Borel–Cantelli 引理）** 设 $(X, \mathcal{F}, \mu)$ 为测度空间，$\{A_n\}_{n=1}^\infty \subseteq \mathcal{F}$ 满足 $\sum_{n=1}^\infty \mu(A_n) < \infty$。证明上极限集 $\limsup_{n\to\infty} A_n \coloneqq \bigcap_{N=1}^\infty \bigcup_{n=N}^\infty A_n$ 是零测集，即 $\mu(\limsup_{n\to\infty} A_n) = 0$。
-2. **4.2** **[基础]** 
+2. **4.2** **[基础]**
     **（积分号下求导与 Frullani 积分）** 设 $(X, \mathcal{F}, \mu)$ 为测度空间，$f : X \times (a, b) \to \mathbb{R}$ 对每个 $t \in (a, b)$ 满足 $f(\cdot, t) \in L^1(\mu)$，对每个 $x \in X$ 关于 $t$ 可微，且存在 $g \in L^1(\mu)$ 使 $|\partial_t f(x, t)| \le g(x)$ 对一切 $(x, t)$ 成立。利用 DCT 证明 $F(t) \coloneqq \int_X f(x, t)\,\mathrm{d}\mu(x)$ 可微且 $F'(t) = \int_X \partial_t f(x, t)\,\mathrm{d}\mu(x)$，并据此计算对任意 $0 < \alpha < \beta$：
     
 $$
 \int_0^{\infty} \frac{e^{-\alpha x} - e^{-\beta x}}{x}\,\mathrm{d} x = \ln\frac{\beta}{\alpha}.
 $$
-3. **4.3** **[进阶]** 
+3. **4.3** **[进阶]**
     **（Scheffé 引理）** 设 $\{f_n\}_{n=1}^\infty$ 与 $f$ 均为 $(X, \mathcal{F}, \mu)$ 上的非负可积函数，满足 $f_n \to f$ $\mu$-a.e. 且 $\lim_{n\to\infty} \int_X f_n\,\mathrm{d}\mu = \int_X f\,\mathrm{d}\mu$。证明 $f_n \to f$ 在 $L^1(\mu)$ 中强收敛：$\lim_{n\to\infty} \int_X |f_n - f|\,\mathrm{d}\mu = 0$（提示：考察 $g_n \coloneqq (f - f_n)^+ = \max(f - f_n, 0)$，利用 $|f - f_n| = 2(f - f_n)^+ - (f - f_n)$ 与 DCT）。
-4. **4.4** **[进阶]** 
+4. **4.4** **[进阶]**
     (a) 给出反例证明 Egorov 定理 4.12 中“$\mu(X) < \infty$”不可或缺；
     (b) 严格证明胖 Cantor 集（Smith–Volterra–Cantor 集）$C_{\text{fat}} \subset [0, 1]$ 满足 $m(C_{\text{fat}}) = 1/2$ 且其内点为空，进而证明示性函数 $\mathbf{1}_{C_{\text{fat}}}$ 的下 Darboux 积分为 $0$、上 Darboux 积分为 $1/2$（故 Riemann 不可积），但 Lebesgue 积分为 $1/2$。
-5. **4.5** **[挑战]** 
+5. **4.5** **[挑战]**
     **（Dirichlet 反常积分的 Fubini–DCT 严格求值）** 证明 $\frac{\sin x}{x} \notin L^1(0, \infty)$，但广义积分收敛于 $\pi/2$：
     
 $$
@@ -521,5 +521,5 @@ $$
 $$
 
     (b) 利用 DCT 证明当 $R \to \infty$ 时右端余项趋于 $0$。
-6. **4.6** **[编程]** 
+6. **4.6** **[编程]**
     编写 Python 脚本完成两项数值验证：(a) 在 $[0,1]$ 上对比 Fatou 严格空隙列 $f_n(x) = n\,\mathbf{1}_{(0, 1/n)}(x)$ 与 Scheffé 强收敛列 $g_n(x) = (1 + 1/n) x^{1/n}$（极限为 $1$），量化检验两者的积分与 $L^1$ 误差；(b) 对 $R \in \{10, 50, 200\}$ 用 `scipy.integrate.quad` 数值核对习题 4.5 中的 Fubini 精确恒等式，确认左右两端吻合至双精度机器误差（$< 10^{-14}$）。
