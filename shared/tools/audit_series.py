@@ -10,6 +10,11 @@ from urllib.parse import unquote
 
 import pymupdf as pdf
 
+if __package__:
+    from .build_book import exercise_heading
+else:
+    from build_book import exercise_heading
+
 ROOT = Path(__file__).resolve().parents[2]
 COUNTS = (18, 21, 20, 20, 20, 20)
 CROSS = re.compile(r"卷([一二三四五六])·?\s*(?:第|Ch\.)[~\s]*(\d+(?:(?:、|--|–)\d+)*)")
@@ -114,7 +119,7 @@ def audit_pdf(volume, count):
         for i, item in enumerate(exercises, 1):
             require(f"chapter.{i}" in labels, f"{main} missing chapter {i}")
             page = book[item[2]-1]
-            require(page.search_for("本章习题"), f"{main} misplaced exercise bookmark {i}")
+            exercise_heading(page)
             require(item[3].get("nameddest", "").startswith("section*."), f"{main} stale anchor {i}")
         keys = [int(m[1]) for _, title, _ in answers.get_toc()
                 if (m := re.search(r"第\s*(\d+)\s*章", title))]
@@ -159,10 +164,10 @@ def main():
                 require(len(keys) == len(exercises) == sum(COUNTS), "Missing exercise navigation")
                 for item, key in zip(exercises, keys):
                     page = combined[item[2]-1]
-                    boxes = page.search_for("本章习题")
+                    box = exercise_heading(page)
                     matches = [link for link in page.get_links()
                                if link["kind"] == pdf.LINK_GOTO and link["page"] == key[2]-1
-                               and any(link["from"].intersects(b) for b in boxes)]
+                               and link["from"].intersects(box)]
                     require(len(matches) == 1 and abs(matches[0]["to"] - key[3]["to"]) < 0.5,
                             f"Wrong answer link p.{item[2]} → {key[1]} p.{key[2]}")
                 require(merged["internal"] == status["internal"] + status["remote"] + len(keys),

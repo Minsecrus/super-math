@@ -441,6 +441,19 @@ def copy_links_with_offset(
     return internal_cnt, external_cnt
 
 
+def exercise_heading(page: pymupdf.Page) -> pymupdf.Rect:
+    """Use the heading's own text run. A phrase search may return a nearby exercise."""
+    flags = pymupdf.TEXTFLAGS_DICT & ~pymupdf.TEXT_PRESERVE_IMAGES
+    boxes = [pymupdf.Rect(span["bbox"])
+             for block in page.get_text("dict", flags=flags)["blocks"]
+             for line in block.get("lines", [])
+             for span in line["spans"]
+             if "".join(span["text"].split()) == "本章习题"]
+    if len(boxes) != 1:
+        raise ValueError(f"{page.parent.name} p.{page.number + 1}: 习题标题匹配数为 {len(boxes)}")
+    return boxes[0]
+
+
 def link_chapters(doc, volumes, solutions):
     """Link volume-qualified chapter numbers, plus exercises in the combined edition."""
     targets = {}
@@ -503,11 +516,8 @@ def link_chapters(doc, volumes, solutions):
             if int(re.search(r"第\s*(\d+)\s*章", key[1])[1]) != chapter:
                 raise ValueError(f"{bundle.spec.name} 解答目录章号错位")
             page = doc[base + item[2] - 1]
-            boxes = page.search_for("本章习题")
-            if not boxes:
-                raise ValueError(f"{bundle.spec.name} 第 {chapter} 章找不到习题标题")
             pt = _dest_point_for_mupdf(key[3]["kind"], key[3]["to"], answer[key[2]-1].rect.height)
-            page.insert_link({"kind": pymupdf.LINK_GOTO, "from": boxes[-1],
+            page.insert_link({"kind": pymupdf.LINK_GOTO, "from": exercise_heading(page),
                               "page": offset + key[2] - 1, "to": pt})
             linked += 1
     if linked:
