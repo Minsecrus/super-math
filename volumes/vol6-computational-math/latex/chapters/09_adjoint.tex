@@ -1,0 +1,210 @@
+\chapter{有限元、自适应网格、谱方法与伴随优化}\label{ch:9}
+
+\begin{intuition}
+一块导热板上只有几个温度传感器，却有数千个未知热源系数。
+如果给每个系数都作一次扰动并重新求解，求梯度的代价就与未知数个数成倍增长。
+先弄清有限元方程如何由测试函数产生，再把观测误差作为转置方程的载荷，可以一次得到全部方向的信息。
+\end{intuition}
+
+\section{弱形式与刚度矩阵}\label{sec:ch9-adjoint}
+
+\begin{definition}[弱形式与刚度矩阵]\label{def:ch9-adjoint}\idxtarget{idx:ch9-adjoint}
+在有界 Lipschitz 区域内考虑 $-\nabla\cdot(k\nabla u)=f$，边界取零，$k$ 有正下界和有限上界。
+令 $V=H_0^1$，记 $a(u,v)=\int k\nabla u\cdot\nabla v$，$L(v)=\int fv$。
+分部积分后要求对所有 $v\in V$ 有 $a(u,v)=L(v)$。
+取子空间 $V_h$ 的基 $\phi_i$，写 $u_h=\sum_j U_j\phi_j$，便得 $KU=F$，其中 $K_{ij}=a(\phi_j,\phi_i)$，$F_i=L(\phi_i)$。
+\end{definition}
+
+\begin{theorem}[Céa 估计]\label{thm:ch9-adjoint}
+设 $a$ 在实 Hilbert 空间上满足
+\[
+  \lvert a(w,v)\rvert\le M\lVert w\rVert\lVert v\rVert
+\]
+ 和 $a(v,v)\ge\alpha\lVert v\rVert^2$，$\alpha>0$。
+若连续问题与相容子空间问题均取同一形式及载荷，则
+\[
+  \lVert u-u_h\rVert\le(M/\alpha)\inf_{v_h\in V_h}\lVert u-v_h\rVert .
+\]
+
+\end{theorem}
+
+\begin{proof}
+对任意离散测试函数相减两式，得 $a(u-u_h,w_h)=0$。
+令 $e=u-u_h$，在 $a(e,e)$ 的第二槽中加减任意 $v_h$，利用正交性消掉 $v_h-u_h$。
+于是
+\[
+  \alpha\lVert e\rVert^2\le a(e,u-v_h)\le M\lVert e\rVert\lVert u-v_h\rVert .
+\]
+
+误差为零时结论显然，否则约去其范数再取下确界。
+若形式还对称，则在能量内积下是正交投影，最佳逼近常数可直接取一。
+\end{proof}
+
+\section{从三角形装配到误差指示}\label{sec:ch9-adjoint-1}
+
+\idxtarget{idx:ch9-barycentric-coordinates}线性三角形上的三个帽函数为重心坐标，梯度常值。
+常数 $k$ 下局部刚度为 $k$ 乘面积再乘梯度 Gram 矩阵。
+\idxtarget{idx:ch9-essential-boundary-condition}装配时按全局顶点编号累加，施加本质边界条件前，每个单元的行和都为零。
+\idxtarget{idx:ch9-flux-jump}对 Poisson 问题，残差型指示量的平方可取单元直径平方乘体残差二范数平方，加各内边长度乘法向通量跳跃二范数平方的一半。
+线性元在单元内的拉普拉斯为零，因而不能只查体残差。
+\idxtarget{idx:ch9-local-refinement}按贡献标记、局部加密并维持网格形状正则性，就形成自适应循环。
+
+\section{间断与全局基}\label{sec:ch9-adjoint-2}
+
+间断 Galerkin 允许相邻单元具有不同迹。
+\idxtarget{idx:ch9-normal-derivative}对扩散问题，对称内罚法在体积分之外减去平均法向导数与函数跳跃的两项对偶配对，再加 $\eta/h$ 倍跳跃乘积积分。
+固定次数下，依赖形状正则性的足够大罚参数给出强制性。
+若周期解很光滑，Fourier 谱法将常系数微分变为逐频率乘法。
+有限区间上可用 Chebyshev 基，边界条件通过消元或附加方程施加。
+局部奇性常使全局系数衰减变慢。
+
+\section{逆热传导与正则化}\label{sec:ch9-adjoint-3}
+
+零边界热方程在 $(0,1)$ 上将初值第 $j$ 个正弦模衰减为 $s_j=\exp(-j^2\pi^2T)$ 倍。
+反向逐项相除会放大高频噪声。
+对目标 $\lVert Sm-d\rVert^2/2+\alpha\lVert m\rVert^2/2$，最优频率系数为 $s_jd_j/(s_j^2+\alpha)$。
+\idxtarget{idx:ch9-posterior-mode}在有限维下，独立各向同性高斯观测噪声与零均值高斯先验给出同一后验众数，$\alpha$ 为噪声方差与先验方差之比。
+
+\section{离散伴随的推导}\label{sec:ch9-adjoint-4}
+
+设状态方程为 $R(U,m)=0$，目标为标量 $J(U,m)$，且 $R_U$ 可逆。
+沿参数方向 $v$，状态变化满足 $R_U\dot U=-R_m v$。
+定义伴随 $R_U^T\lambda=\nabla_UJ$，将 $\lambda^TR_U\dot U$ 代入目标全微分，得到梯度 $\nabla_mJ-R_m^T\lambda$。
+每个标量目标只需一次转置求解，写出所有分量及组装乘积的工作量仍受参数数目影响。
+
+\section{连续伴随与离散伴随}\label{sec:ch9-adjoint-5}
+
+若状态递推为 $U_{j+1}=B_jU_j$，末时刻损失的梯度从后向前乘 $B_j^T$。
+这是所实现离散映射的精确欧氏伴随。
+\idxtarget{idx:ch9-mass-matrix}若离散内积带质量矩阵 $M$，同一空间中的伴随改为 $M^{-1}B_j^TM$。
+先在连续层分部积分再离散时，边界条件、积分近似与时间步必须匹配。
+可用方向差分核对离散梯度，步长减半后去掉线性项的余差在舍入主导前应约缩小四倍。
+
+\section{单元残差为零时的通量跳跃}\label{sec:ch9-adjoint-6}
+
+在单位区间取零边界值，求 $-u''=1$，用两个等长线性元。
+唯一内部结点的刚度为四，载荷为 $1/2$，所以中点值为 $1/8$。
+精确解 $u=x(1-x)/2$ 也经过该点，然而两段的离散斜率是 $1/4$ 和 $-1/4$，在公共点跳了 $1/2$。
+直接积分得到能量误差平方 $2\int_0^{1/2}(1/4-x)^2\,dx=1/48$。
+\idxtarget{idx:ch9-weak-form}若把载荷换成中点单位集中力，即弱形式右端为 $v(1/2)$，两个开单元上的体残差都为零。
+此时真正要匹配的是界面处的斜率跳跃。
+方程给左斜率减右斜率为一，离散解中点值恰为 $1/4$，分段直线已经精确。
+由此可见，遇到集中源时应把源强也计入跳跃残差，不能把每一处梯度跳跃都判作误差。
+
+\section{一个步长参数的离散梯度}\label{sec:ch9-adjoint-7}
+
+为核对伴随符号，先看 $u_{n+1}=u_n/(1+\tau m)$，初值一，目标 $J=(u_2-d)^2/2$。
+取 $\tau=1/2$，$m=2$，$d=0$，得到 $u_1=1/2$、$u_2=1/4$。
+设 $B=(1+\tau m)^{-1}$，则 $\partial_m B=-\tau B^2=-1/8$。
+终点余切量为 $\lambda_2=1/4$，向前一层回传得到 $\lambda_1=B\lambda_2=1/8$。
+参数出现在两步，故梯度要累加 $\lambda_1(\partial_m B)u_0$ 和 $\lambda_2(\partial_m B)u_1$。
+每项都是 $-1/64$，总和 $-1/32$。
+由闭式 $J=(1+\tau m)^{-4}/2$ 直接求导也得到该值。
+只对最后一次求解求导会漏掉一半，这种错误在各步共享同一系数的反演中尤其隐蔽。
+
+\section{计算与诊断}\label{sec:ch9-adjoint-check}
+
+
+\begin{pitfall}[空间误差和代数误差]
+线性方程组的残差很小，只能说明离散系统解得足够准确。
+粗网格即使精确消元也可能漏掉尖角奇性。
+离散误差、迭代误差与观测噪声应分开估计。
+\end{pitfall}
+
+\begin{masterbox}[前后联系]
+卷二第 15 章的弱导数与零迹条件允许用分段一次函数逼近弱解。
+卷四第 20 章从离散几何讨论类似的能量离散。
+第 1 章的反向微分在这里具体化为转置方程。
+\end{masterbox}
+
+\begin{codemirror}[四片三角形的局部刚度与中心结点解]
+\begin{pythoncode}
+import numpy as np
+X = np.array([[0.,0.],[1.,0.],[1.,1.],
+              [0.,1.],[.5,.5]])
+K = np.zeros((5,5))
+F = np.zeros(5)
+for i in range(4):
+    ids = [i,i+1 if i < 3 else 0,4]
+    V = np.c_[np.ones(3),X[ids]]
+    area = abs(np.linalg.det(V))/2
+    G = np.linalg.inv(V)[1:,:]
+    K[np.ix_(ids,ids)] += area*(G.T@G)
+    F[ids] += area/3
+assert np.allclose(K.sum(axis=1),0)
+u = np.linalg.solve(K[4:,4:],F[4:])
+assert np.isclose(K[4,4],4)
+assert np.isclose(u[0],1/12)
+\end{pythoncode}
+\end{codemirror}
+
+
+\section{把有限元结点移向导数发散的端点}\label{sec:ch9-adjoint-case}
+
+在单位区间取零边界值，指定精确解 $u(x)=x^{3/4}-x$。
+它的导数在零点附近像 $x^{-1/4}$，平方可积，二阶导数却连绝对可积都不满足。
+若照搬光滑解的二阶导数估计，右端将是无穷大。
+我们比较两套自由度完全相同的网格，判断改变结点位置能否挽回能量范数下的收敛速度。
+
+
+为了准确说明问题，先在弱形式里定义载荷 $L(v)=\int_0^1u'v'\,dx$。
+由 Cauchy 不等式，它是零迹能量空间上的有界泛函。
+对远离零点的光滑测试函数，分部积分可将它写成源项 $3x^{-5/4}/16$ 的积分。
+零附近程序直接使用能量形式，避免把奇异载荷当作可在端点读取的普通函数。
+
+
+在任意网格上令 $I_hu$ 为分段线性插值。
+每个单元上，离散测试函数的导数为常数，而 $u-I_hu$ 在两个端点都等于零。
+因此 $\int(u-I_hu)'v_h'=0$ 在每段都成立。
+由弱解的唯一性，插值恰好就是本例的有限元解。
+这个等式依赖一维、常系数和相容线性元，通常不能推广到任意三角网格。
+
+
+计算能量误差时线性项 $-x$ 被精确再现，只需处理 $w=x^{3/4}$。
+在 $[a,b]$ 上，插值斜率是精确导数的平均值。
+将平方差展开并积分，得到单元误差平方
+\[E_{ab}^2=\tfrac98(\sqrt b-\sqrt a)-\frac{(w(b)-w(a))^2}{b-a}.\]
+首段取 $a=0,b=h$，误差平方正好是 $\sqrt h/8$。
+所以等距网格即使其他单元全都精确，能量误差也不可能比 $n^{-1/4}$ 更快。
+
+
+现在将结点改成 $x_j=(j/n)^6$。
+首段误差平方降为 $1/(8n^3)$。
+对 $j\ge2$，区间宽度至多 $6j^5/n^6$，区间内二阶导数的最大值由左端给出。
+用均值定理，导数与平均斜率之差至多为宽度乘该最大值。
+于是该段误差平方至多为宽度三次方乘二阶导数上界的平方，代入后为 $O(n^{-3})$，其中 $j/(j-1)\le2$。
+合计开方得一阶上界。
+
+
+程序把单元误差逐项求和，在每次网格加倍后估计收敛阶。
+最后两次加密应分别得到约 $0.25$ 与一。
+极端加密也会使刚度矩阵各行尺度相差很大。
+这里核算的是逼近误差，若要实测求解耗时，还应处理线性系统的条件数。
+
+\begin{codemirror}[按单元精确积分比较两种结点分布]
+\begin{pythoncode}
+import numpy as np
+def energy(n,p):
+    x = np.linspace(0,1,n+1)**p
+    h = np.diff(x)
+    a = 9*np.diff(np.sqrt(x))/8
+    b = np.diff(x**.75)**2/h
+    e = a-b
+    assert np.isclose(e[0],np.sqrt(h[0])/8)
+    return np.sqrt(e.sum())
+for p,rate in [(1,.25),(6,1.)]:
+    v = [energy(n,p) for n in (32,64,128,256)]
+    r = np.log2(v[-2]/v[-1])
+    print(p,v,r)
+    assert abs(r-rate)<.03
+\end{pythoncode}
+\end{codemirror}
+
+\begin{exercises}
+  \item \label{ex:ch9-1}\easy 求一维长 $h$ 线性元的局部刚度矩阵，令 $k=1$。
+  \item \label{ex:ch9-2}\easy 为何未施加边界条件的纯扩散矩阵行和为零？
+  \item \label{ex:ch9-3}\med 对称情形下，证明相容有限元解满足能量勾股公式。
+  \item \label{ex:ch9-4}\med 若 $R=KU-Bm$ 且 $J=\lVert CU-d\rVert^2/2$，写出参数梯度。
+  \item \label{ex:ch9-5}\hard 解释为什么病态离散反演在测量增多时仍可能困难。
+  \item \label{ex:ch9-6}\codeex 结合“四片三角形的局部刚度与中心结点解”程序，对隐式 Euler 热扩散的初值反演，用手写伴随与 JAX 核对梯度。
+\end{exercises}

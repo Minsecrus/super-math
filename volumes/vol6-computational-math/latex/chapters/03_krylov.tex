@@ -1,0 +1,220 @@
+\chapter{稀疏系统、Krylov 方法、多重网格与积分方程}\label{ch:3}
+
+\begin{intuition}
+二维热传导方程用五点格式离散，一行至多有五个非零元。
+直接消元却会在相距很远的结点间产生新的耦合。
+\idxtarget{idx:ch3-residual}若只允许程序询问“给定温度场后，各点的热流残差是多少”，还能怎样逼近精确温度？
+\end{intuition}
+
+\section{从残差生成子空间}\label{sec:ch3-krylov}
+
+\begin{definition}[从残差生成子空间]\label{def:ch3-krylov}\idxtarget{idx:ch3-krylov}
+设 $A$ 对称正定，$Ax_*=b$。
+给定 $x_0$，记 $r_0=b-Ax_0$，$\mathcal K_k=\mathrm{span}\{r_0,Ar_0,\ldots,A^{k-1}r_0\}$。
+能量范数取 $\lVert e\rVert_A^2=e^TAe$。
+\idxtarget{idx:ch3-conjugate-gradient-method}共轭梯度法在 $x_0+\mathcal K_k$ 内极小化 $\tfrac12 x^TAx-b^Tx$，配方后等价于最小化能量误差。
+最优点的残差与整个试探子空间在欧氏内积下正交。
+\end{definition}
+
+\begin{theorem}[共轭梯度法的谱区间界]\label{thm:ch3-krylov}
+精确算术下若 $A$ 的谱含于 $[a,b_0]$，$0<a<b_0$，置 $\kappa=b_0/a$，$q=(\sqrt\kappa-1)/(\sqrt\kappa+1)$。
+第 $k$ 步的能量误差至多为初值的 $2q^k$ 倍。
+\end{theorem}
+
+\begin{proof}
+写 $e_0=x_*-x_0$，有 $r_0=Ae_0$。
+候选误差恰为 $p(A)e_0$，其中 $p(0)=1$ 且次数至多 $k$。
+正交对角化将相对误差控制在谱上 $\lvert p\rvert$ 的最大值以内。
+令 $s(t)=(b_0+a-2t)/(b_0-a)$，取 $p(t)=T_k(s(t))/T_k(s(0))$。
+由 $T_k(\cos\theta)=\cos(k\theta)$ 知分子在谱区间上至多为一。
+三项递推给 $T_k((z+z^{-1})/2)=(z^k+z^{-k})/2$，代入 $z=q$ 即得分母至少为 $q^{-k}/2$。
+最小化所得误差不会更大。
+\end{proof}
+
+\section{稀疏消元与预处理}\label{sec:ch3-krylov-1}
+
+图中消去一个顶点时，Schur 补使其尚未消去的邻点可能两两相连。
+\idxtarget{idx:ch3-nested-dissection}嵌套剖分先递归处理被分隔开的子域，最后消去分隔面，以免过早填充。
+\idxtarget{idx:ch3-preconditioning}若 $M$ 对称正定且易求解，对 $M^{-1/2}AM^{-1/2}$ 应用谱界，就得到预条件共轭梯度法的估计。
+实际只需解 $Mz=r$。
+加性 Schwarz 把残差限制到重叠子域，局部求解后延拓求和。
+FETI 以乘子强制相邻子域的界面值一致，需要处理浮动子域的刚体模态。
+
+\section{从长递推到短递推}\label{sec:ch3-krylov-2}
+
+Arnoldi 过程从归一化残差开始，每次将 $Av_j$ 对已有基正交化，得到 $AV_k=V_{k+1}\overline H_k$，小矩阵为上 Hessenberg 形。
+GMRES 利用正交性求 $\min_y\lVert\lVert r_0\rVert e_1-\overline H_k y\rVert_2$，适合非对称系统。
+对称时投影矩阵又对称，故只有三条对角线，这就是 Lanczos 递推的来源。
+它的特征对可提升为大矩阵的 Ritz 近似，仍须检查真实残差。
+
+\section{平滑与粗格校正}\label{sec:ch3-krylov-3}
+
+一维 Poisson 矩阵的加权 Jacobi 对频率 $\theta$ 的放大因子为 $1-\omega(1-\cos\theta)$。
+取 $\omega=2/3$，半数高频的模至多为 $1/3$，低频却接近一。
+\idxtarget{idx:ch3-coarse-space}设 $P$ 为粗到细的满列秩插值矩阵，解 $(P^TAP)c=P^Tr$ 后将 $Pc$ 加到近似解上，剩余误差与粗空间能量正交。
+在粗层递归执行同一流程并前后平滑便得到 V 循环。
+\idxtarget{idx:ch3-algebraic-multigrid}几何多重网格依赖网格层次，代数多重网格从矩阵的强耦合与近零模构造插值。
+
+\section{远场压缩与无矩阵迭代}\label{sec:ch3-krylov-4}
+
+\idxtarget{idx:ch3-boundary-element-method}边界元借基本解把域内方程化为边界上的积分方程，未知量维数下降一维，离散矩阵却往往稠密。
+若核在相距较远的两个点簇间光滑，可用少数分离项逼近。
+\idxtarget{idx:ch3-fast-multipole-method}快速多极子法在树上合并源簇矩，转为目标簇的局部展开，近邻直接算。
+另一个只需乘积的场合是 Newton–Krylov 法，用 $(F(x+hv)-F(x))/h$ 近似 $Jv$，内层求解精度应与差分误差及当前非线性残差匹配。
+
+\section{三点网格上的一次粗格校正}\label{sec:ch3-krylov-5}
+
+令 $A$ 为对角二、相邻负一的三阶矩阵，右端 $b=(1,0,1)^T$，初值零。
+精确解为 $(1,1,1)^T$。
+只保留中间粗点，线性插值向量取 $P=(1/2,1,1/2)^T$。
+直接相乘得 $AP=(0,1,0)^T$，$P^TAP=1$，$P^Tb=1$，故校正量正是 $P$。
+此时误差变成 $(1/2,0,1/2)^T$，能量平方由二降到一。
+残差却从 $(1,0,1)^T$ 变为 $(1,-1,1)^T$，欧氏长度反而增大。
+粗格投影消掉了能由粗空间表达的部分，留下高频成分。
+再做一次权重 $2/3$ 的 Jacobi 修正，误差变为 $(1/6,1/3,1/6)^T$，能量平方只有 $1/9$。
+这也说明不能要求每个子步骤都减小同一种残差。
+
+\section{共轭方向的实际递推}\label{sec:ch3-krylov-6}
+
+从 $p_0=r_0$ 出发，沿 $p_k$ 极小化能量得到 $\alpha_k=r_k^Tp_k/(p_k^TAp_k)$。
+因为 $p_k$ 与 $r_k$ 只差先前方向的线性组合，分子等于 $r_k^Tr_k$。
+更新 $x_{k+1}=x_k+\alpha_kp_k$，$r_{k+1}=r_k-\alpha_kAp_k$。
+令 $p_{k+1}=r_{k+1}+\beta_kp_k$。
+要求新方向与 $p_k$ 在能量内积下正交，得到 $\beta_k=-r_{k+1}^TAp_k/(p_k^TAp_k)$。
+代入两次残差之差，并用 $r_{k+1}^Tr_k=0$，就化为 $\lVert r_{k+1}\rVert^2/\lVert r_k\rVert^2$。
+对更早的方向 $p_j$，因 $Ap_j$ 已落在当前 Krylov 空间中，新残差自动与之正交。
+这一归纳解释了为何只保留相邻两步的信息即可维持全部共轭关系。
+
+\section{计算与诊断}\label{sec:ch3-krylov-check}
+
+
+\begin{pitfall}[停止判据]
+小相对残差不自动保证小相对解误差，二者之间可能差一个条件数。
+采用预条件残差监测时，应另外重算原方程的真实残差。
+比较两类迭代时还要区分一次矩阵乘法和一次完整循环的成本。
+\end{pitfall}
+
+\begin{masterbox}[前后联系]
+卷五第 6 章中图 Laplacian 的常数零模会破坏正定性。
+这里取零 Dirichlet 边界将常值自由度固定。
+若改为纯 Neumann 边界，须先检查右端与零空间正交，再固定均值。
+\end{masterbox}
+
+\begin{codemirror}[在两种网格上比较共轭梯度与 V 循环次数]
+\begin{pythoncode}
+import numpy as np
+from scipy.sparse import diags, eye, kron
+from scipy.sparse import csr_matrix
+from scipy.sparse.linalg import cg, spsolve
+norm = np.linalg.norm
+def cycle(A,b,x,n):
+    if n <= 3:
+        return spsolve(A,b)
+    m = n//2
+    i = np.arange(n)[:,None]
+    j = 2*np.arange(m)+1
+    W = np.maximum(1-abs(i-j)/2,0)
+    P = kron(csr_matrix(W),W,format="csr")
+    d = (2/3)/A.diagonal()
+    for _ in range(2):
+        x += d*(b-A@x)
+    B = (P.T@A@P).tocsr()
+    g = P.T@(b-A@x)
+    x += P@cycle(B,g,np.zeros_like(g),m)
+    for _ in range(2):
+        x += d*(b-A@x)
+    return x
+for n in (15,31):
+    T = diags([-1.,2.,-1.],[-1,0,1],(n,n))
+    A = kron(T,eye(n))+kron(eye(n),T)
+    b = np.ones(n*n)
+    steps = []
+    u,info = cg(A,b,rtol=1e-7,
+        callback=lambda x: steps.append(1))
+    x = np.zeros_like(b)
+    for k in range(1,31):
+        x = cycle(A,b,x,n)
+        if norm(b-A@x) <= 1e-7*norm(b):
+            break
+    assert info == 0 and k < 30
+    assert norm(u-x) <= 1e-5*norm(u)
+    print(n,len(steps),k)
+\end{pythoncode}
+\end{codemirror}
+
+
+\section{重启怎样使两步可解的线性系统停滞}\label{sec:ch3-krylov-case}
+
+在平面上求解 $Ax=b$。
+矩阵 $A$ 把每个向量逆时针旋转直角，右端 $b=(1,0)^T$，初值取零。
+两列互相正交而且长度均为一，所以二范数条件数恰为一。
+系统的精确解为 $(0,-1)^T$。
+若只看条件数，似乎没有理由担心收敛。
+现在规定每次只保留一个 Krylov 方向，然后重新开始。
+
+
+首步的搜索空间由初始残差 $r=b$ 张成，更新只能是 $x_+=x+\alpha r$。
+残差变为 $r-\alpha Ar$。
+旋转保持长度，又把每个非零向量送至其正交方向，于是
+\[\lVert r-\alpha Ar\rVert^2=(1+\alpha^2)\lVert r\rVert^2.\]
+使这个量最小的唯一选择是 $\alpha=0$。
+若此时重启，初值、残差和方向与上轮完全相同。
+任意轮后残差仍为一。
+这个结论在精确算术下就成立，与机器精度无关。
+
+
+若保留第二个方向，搜索空间变为 $\mathrm{span}\{r,Ar\}$。
+对本例，$A^2=-I$，直接取更新量 $-Ar$ 就给出 $A(-Ar)=r$，因此至多两步残差为零。
+换成多项式语言，完整的两步可取 $p(t)=1+t^2$。
+每轮一步的重启过程只能把两个实一次式相乘。
+这个二次式没有实根，不能这样分解。
+更关键的是，局部最小化在第一步就把一次项系数选成了零。
+
+
+为观察停滞附近的行为，将旋转角改为六十度。
+仍有 $\lVert Ar\rVert=\lVert r\rVert$，但内积变成 $\lVert r\rVert^2\cos\theta$。
+对关于 $\alpha$ 的二次式求极小，每轮最优系数为 $\cos\theta$，残差长度恰乘 $\lvert\sin\theta\rvert$。
+四轮后剩余比例为 $9/16$。
+这两张矩阵的条件数相同，收敛曲线却明显不同。
+
+
+程序用一个一般的最小二乘子程序实现单轮更新。
+把已生成的方向排成列，再将矩阵乘到各列上，所求系数恰好使新残差的欧氏长度最小。
+为直接表现九十度旋转，矩阵中填入精确的零和正负一，避免把角度转成浮点弧度后引入微小的余弦值。
+第二个测试使用六十度旋转，独立核对理论比率。
+
+
+大规模系统中，完整保留所有正交方向需要不断增加存储和内积次数。
+这里的例子说明缩短重启周期可能丢失有用的方向。
+它不支持给所有问题预先指定同一个重启长度，实际应结合每轮的真实残差、矩阵乘法次数和可用内存决定。
+
+\begin{codemirror}[直接组装一轮最小残差问题]
+\begin{pythoncode}
+import numpy as np
+b = np.array([1.,0.])
+norm = np.linalg.norm
+def run(A,k,cycles):
+    x = np.zeros(2)
+    for _ in range(cycles):
+        r = b-A@x
+        S = np.column_stack([r,A@r])[:,:k]
+        z = np.linalg.lstsq(A@S,r,rcond=None)[0]
+        x += S@z
+    return norm(b-A@x)
+J = np.array([[0.,-1.],[1.,0.]])
+A = .5*np.eye(2)+np.sqrt(.75)*J
+assert run(J,1,4) == 1
+assert run(J,2,1) < 1e-14
+assert np.isclose(run(A,1,4),9/16)
+assert run(A,2,1) < 1e-14
+\end{pythoncode}
+\end{codemirror}
+
+\begin{exercises}
+  \item \label{ex:ch3-1}\easy 设实对称正定矩阵只有两个不同特征值，说明共轭梯度法在精确算术下为何至多两步求解。
+  \item \label{ex:ch3-2}\easy 一维加权 Jacobi 对 $\theta=\pi$ 和 $\theta=\pi/2$ 的放大因子是多少？
+  \item \label{ex:ch3-3}\med 证明精确粗格校正算子为投影。
+  \item \label{ex:ch3-4}\med 对 $\kappa=100$，由本章上界保证误差降至初始的 $10^{-6}$ 需要几步？
+  \item \label{ex:ch3-5}\hard 证明一维三对角 Poisson 矩阵条件数随网格宽度按平方倒数增长。
+  \item \label{ex:ch3-6}\codeex 结合“在两种网格上比较共轭梯度与 V 循环次数”程序，把代码增加到 $n=63$，记录两种迭代的步数及其意义。
+\end{exercises}

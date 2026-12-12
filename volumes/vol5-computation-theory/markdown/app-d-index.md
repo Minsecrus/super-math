@@ -1,0 +1,170 @@
+# 名词索引（英中对照）
+
+- **Accepting configuration** — 接受配置
+- **Adjacency matrix** — 邻接阵
+- **Alternating forest** — 交替森林
+- **Alternating path** — 交替路
+- **Amplitude amplification** — 振幅放大
+- **Antichain** — 反链
+- **Approximate counting** — 近似计数
+- **Arithmetic circuit** — 算术电路
+- **Augmentation axiom** — 增广公理
+- **Augmenting path** — 增广路
+- **Auxiliary register** — 辅助寄存器
+- **Binary symmetric channel** — 二元对称信道
+- **Binomial expansion** — 二项式展开
+- **Bit flip** — 比特翻转
+- **Breadth-first search** — 广度优先搜索
+- **Certificate** — 证书
+- **Channel coding theorem** — 信道编码定理
+- **Character** — 字符
+- **Chinese remainder theorem** — 中国剩余定理
+- **Chosen plaintext indistinguishability** — 选择明文不可区分性
+- **Coarse correlated equilibrium** — 粗相关均衡
+- **Communication cost** — 通信代价
+- **Compactness** — 紧致性
+- **Competitive ratio** — 竞争比
+- **Complete bipartite graph** — 完全二部图
+- **Conductance** — 电导
+- **Configuration graph** — 配置图
+- **Connected component** — 连通块
+- **Coset** — 陪集
+- **Counting oracle** — 计数预言机
+- **Covering tree** — 覆盖树
+- **Covolume** — 基本体积
+- **Cut elimination theorem** — 切消定理
+- **Decision problem** — 判别问题
+- **Decryption circuit** — 解密电路
+- **Derangement** — 错排
+- **Determinant** — 行列式
+- **Deterministic finite automaton** — 确定有限自动机
+- **Diagonal lemma** — 对角引理
+- **Dihedral group** — 二面体群
+- **Diminishing returns** — 边际递减
+- **Discrete derivative** — 离散导数
+- **Distinguishing suffix** — 可区分后缀
+- **Divisor sum** — 约数和
+- **Dominant singularity** — 主奇点
+- **Edge coloring** — 边着色
+- **Empirical joint distribution** — 经验联合分布
+- **Entanglement** — 纠缠
+- **Erasure** — 擦除
+- **Error locator polynomial** — 错误定位多项式
+- **Evaluation point** — 求值点
+- **Expander family** — 扩图族
+- **Exponential generating function** — 指数生成函数
+- **External regret** — 外部遗憾
+- **Extinction probability** — 灭绝概率
+- **Feasible region** — 可行域
+- **First moment** — 一阶矩
+- **First-order completeness** — 一阶完备性
+- **Formal power series ring** — 形式级数环
+- **Full-rank lattice** — 满秩格
+- **Fundamental parallelepiped** — 基本平行体
+- **Gaussian integral** — 高斯积分
+- **Generalized arithmetic progression** — 广义等差数列
+- **Geometric sum** — 等比和
+- **Giant component** — 巨分支
+- **Halting** — 停机
+- **Hierarchy theorem** — 层级定理
+- **Honest verifier zero knowledge** — 诚实验证者零知识
+- **Hybrid argument** — 混合论证
+- **Hypercontractivity** — 超压缩
+- **Independent set** — 独立集
+- **Induced subgraph** — 诱导子图
+- **Influence** — 影响量
+- **Integer partition** — 整数分拆
+- **Interactive proof** — 交互证明
+- **Isolated vertex** — 孤立点
+- **Lattice vector** — 格向量
+- **Least fixed-point logic** — 最小不动点逻辑
+- **Linear code** — 线性码
+- **List decoding** — 列表译码
+- **Local constraint** — 局部约束
+- **Matroid** — 拟阵
+- **Matroid intersection theorem** — 拟阵交定理
+- **Maximum cut** — 最大割
+- **Minimum cut** — 最小割
+- **Minimum distance** — 最小距离
+- **Mixed state** — 混态
+- **Mixed strategy** — 混合策略
+- **Monochromatic rectangle** — 单色矩形
+- **Negative cycle** — 负环
+- **Number theoretic transform** — 数论变换
+- **Online paging** — 在线分页
+- **Open neighborhood** — 开邻域
+- **Orbit counting** — 轨道计数
+- **Ordinary convolution** — 普通卷积
+- **Ordinary generating function** — 普通生成函数
+- **Orthogonal residual** — 正交残量
+- **Orthonormal basis** — 标准正交基
+- **Partition matroid** — 分区拟阵
+- **Perfect matching** — 完美匹配
+- **Perfect privacy** — 完美隐私
+- **Permanent** — 积和式
+- **Pigeonhole principle** — 鸽笼原理
+- **Planar graph** — 平面图
+- **Polynomial hierarchy** — 多项式层级
+- **Polynomial kernel** — 多项式核
+- **Polynomial-time many-one reduction** — 多项式多对一归约
+- **Prefix code** — 前缀码
+- **Price of anarchy** — 无政府代价
+- **Principal part** — 主部
+- **Proof of knowledge** — 知识证明
+- **Provability predicate** — 可证性谓词
+- **Pseudorandom function** — 伪随机函数
+- **Pseudorandom generator** — 伪随机生成器
+- **Pure state** — 纯态
+- **Pushdown automaton** — 下推机
+- **Quantifier elimination** — 量词消去
+- **Quantum channel** — 量子信道
+- **Radius of convergence** — 收敛半径
+- **Random bit** — 随机位
+- **Reduced state** — 约化态
+- **Relative variance** — 相对方差
+- **Repeated squaring** — 重复平方
+- **Repetition code** — 重复码
+- **Resampling** — 重采样
+- **Reserve price** — 保留价
+- **Residual network** — 剩余网络
+- **Residue** — 留数
+- **Residue class** — 剩余类
+- **Resolution proof** — 归结证明
+- **Right congruence** — 右同余
+- **Second moment method** — 二阶矩法
+- **Secret** — 秘密
+- **Self-reduction** — 自归约
+- **Sequent calculus** — 相继式演算
+- **Share** — 份额
+- **Shortest vector problem** — 最短向量问题
+- **Soundness** — 可靠性
+- **Soundness error** — 可靠性误差
+- **Spanning tree** — 生成树
+- **Sparsification lemma** — 稀疏化引理
+- **Spectral gap** — 归一化谱隙
+- **Stabilizer** — 稳定子
+- **Strongly connected component** — 强连通分量
+- **Submodularity** — 次模性
+- **Sum-check protocol** — 和校验
+- **Switching lemma** — 切换引理
+- **Three-term arithmetic progression** — 三项列
+- **Threshold sharing** — 阈值分享
+- **Total variation** — 总变差
+- **Transition table** — 转移表
+- **Tree decomposition** — 树分解
+- **Treewidth** — 树宽
+- **Triangle removal lemma** — 三角形移除引理
+- **Triangle-free graph** — 无三角图
+- **Turing machine** — 图灵机
+- **Two-sided error** — 双侧错误
+- **Uniform sampling** — 均匀采样
+- **Unique decoding** — 唯一译码
+- **Universal machine** — 通用机
+- **Universal quantifier** — 全称量词
+- **Vertex cover** — 点覆盖
+- **Virtual value** — 虚拟估值
+- **Walsh expansion** — Walsh 展开
+- **Weak dominance** — 弱占优
+- **Witness tree** — 见证树
+- **Zero padding** — 补零
+- **Zig-zag product** — 之字积

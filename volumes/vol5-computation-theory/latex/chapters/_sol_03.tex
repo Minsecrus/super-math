@@ -1,0 +1,60 @@
+\section*{第 3 章}
+
+\begin{solution}[\ref{ex:ch3-1}]
+\textbf{七点无三角图有几条边至多？}
+
+上界取整得十二，三点与四点完全相连达到。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch3-2}]
+\textbf{求五环的色数。}
+
+若只用两色，沿环交替后首尾冲突。
+单独给末点第三色即够。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch3-3}]
+\textbf{推出 Ramsey 对角上界。}
+
+由边界 $R(1,t)=1$ 和 Pascal 递推归纳得 $R(s,t)\le\binom{s+t-2}{s-1}$，取 $s=t$ 即可。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch3-4}]
+\textbf{证明偶数阶 Mantel 等号图唯一到同构。}
+
+等号迫使度全为 $n/2$。
+任取一点，其邻点独立且各自只能连补集，度数又迫使全部连满。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch3-5}]
+\textbf{集合族的偶交论证能否允许偶数大小？}
+
+把六元集分成三对，取任意若干对的并，有八个集合且交均为偶数。
+模二 Gram 矩阵为零，原秩界消失。
+
+这里“偶交”指两个不同成员的交含偶数个元素。
+原论证将成员指示向量排成矩阵 $A$ 的行，异行内积为零，奇数大小使每行自内积为一，于是 $AA^T=I$，推出行数至多为底集大小。
+若要求成员非空，仍可从反例中删去空集，余下七个成员多于六个。
+同样，在 $2m$ 元底集上固定 $m$ 对，两两相交的结果仍是若干整对的并，恰得 $2^m-1$ 个非空成员。
+奇偶条件改变后，最大可能规模已经可以随底集大小指数增长。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch3-6}]
+\textbf{结合“穷举五点图的邻接位集”程序，改为统计五点有标号极值图的数目。}
+
+记录所有通过检测且恰有六条边的掩码。
+最大度至少三，度四只能是星，度三时三个邻点独立，余下的一点必须连满这三点。
+因此全为 $K_{2,3}$，有 $\binom52=10$ 个。
+\end{solution}
+
+\begin{pythoncode}
+from itertools import combinations
+E = list(combinations(range(5),2))
+def good(edges):
+    edges = set(edges)
+    for t in combinations(range(5),3):
+        if set(combinations(t,2)) <= edges:
+            return False
+    return True
+assert sum(map(good,combinations(E,6)))==10
+\end{pythoncode}

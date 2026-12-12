@@ -1,0 +1,74 @@
+\section*{第 15 章}
+
+\begin{solution}[\ref{ex:ch15-1}]
+\textbf{独立对称正负一变量的和超过 $3\sqrt n$ 的单侧概率上界是多少？}
+
+每个区间长度为二，代入 Hoeffding 界得 $\exp(-18n/(4n))=e^{-9/2}$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch15-2}]
+\textbf{当 $d=300,n=100$，样本二阶矩阵至少有多少个零特征值？}
+
+秩至多为一百，故至少二百个零值。
+高斯样本几乎必然列满秩，此时零值恰占三分之二。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch15-3}]
+\textbf{为什么随机投影不能同时保持所有向量的长度？}
+
+当输出维数小于输入维数，投影矩阵必有非平凡核。
+选择核中的非零向量，投影后长度为零。
+此向量依赖投影，突破了有限点集预先固定的假设。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch15-4}]
+\textbf{推导单桶查询的碰撞方差。}
+
+令目标坐标为 $i$，其余误差项是 $1_{\{h(j)=h(i)\}}s_is_jx_j$。
+哈希与符号独立，各异项之积因符号均值零而消失。
+对角项只需乘碰撞概率 $1/b$，相加得 $\sum_{j\ne i}x_j^2/b$。
+
+方差公式还可以给出重复查询的误差保证。
+记 $R^2=\sum_{j\ne i}x_j^2$，先设 $R>0$。
+单次查询无偏，故由 Chebyshev 不等式，绝对误差超过 $2R/\sqrt b$ 的概率至多为四分之一。
+若 $R=0$，桶里没有其他非零项，查询本来就精确。
+
+现在使用五组彼此独立的哈希函数与符号，分别建立五份桶表，最后取五个估计的中位数。
+只要至少三次估计落在以 $x_i$ 为中心、半径为 $2R/\sqrt b$ 的区间内，中位数也在其中。
+故失败概率至多为
+\[
+\sum_{k=3}^5\binom5k(1/4)^k(3/4)^{5-k}=53/512 .
+\]
+这里用到失败次数的上尾概率随各次失败概率单调增加。
+若五张表共用全部随机选择，得到的五个估计完全相同，就不能按独立试验计算这个概率。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch15-5}]
+\textbf{精确计算高斯样本二阶矩阵 $S=XX^T/n$ 的期望归一化二阶谱矩。}
+
+以 $x_i$ 表示各列，$\mathrm{tr}(S^2)=\sum_{i,j}(x_i^Tx_j)^2/n^2$。
+同列项期望为 $d(d+2)$，异列由独立性得 $d$。
+计数再除 $d$ 得 $1+(d+1)/n$，比极限表达式多 $1/n$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch15-6}]
+\textbf{结合“用谱矩和直方图核对协方差展宽”程序，将纵横比改为四，如何比较直方图与理论密度？}
+
+交换 $d,n$ 的数值，保留按全部特征值个数归一化的直方图，连续部分总质量应约为四分之一。
+把原程序末行的目标一改为 $1/c$，再用接近零的特征值占比检查剩余四分之三。
+\end{solution}
+
+\begin{pythoncode}
+import numpy as np
+d,n = 400,100
+c = d/n
+X = np.random.default_rng(23).normal(size=(d,n))
+s = np.linalg.eigvalsh(X@X.T/n)
+a,b = (1-c**.5)**2,(1+c**.5)**2
+hist,e = np.histogram(s,bins=40,range=(a,b))
+x = (e[1:]+e[:-1])/2
+pdf = np.sqrt((b-x)*(x-a))/(2*np.pi*c*x)
+assert abs(pdf@np.diff(e)-1/c) < .01
+assert abs(hist.sum()/d-1/c) < .02
+assert np.isclose((abs(s)<1e-10).mean(),1-1/c)
+\end{pythoncode}

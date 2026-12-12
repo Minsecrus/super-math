@@ -1,0 +1,224 @@
+\chapter{一阶逻辑、证明论与可满足性}\label{ch:10}
+
+\begin{intuition}
+想给一张无限图涂三色。
+若所有有限子图都能涂，能否把这些涂法拼起来？
+随意选择的两个局部涂法可能冲突。
+证明的关键是让每一次选择都还有继续扩展的余地。
+\end{intuition}
+
+\section{语法和语义}\label{sec:ch10-logic}
+
+\begin{definition}[语法和语义]\label{def:ch10-logic}\idxtarget{idx:ch10-logic}
+结构给出非空论域，并解释常元、函数和关系。
+$\Gamma\models\varphi$ 表示每个满足前提的结构都满足结论。
+$\Gamma\vdash\varphi$ 指存在有限形式证明。
+\idxtarget{idx:ch10-first-order-completeness}\idxtarget{idx:ch10-soundness}可靠性从右推左，经典一阶完备性从左推右。
+\end{definition}
+
+\begin{theorem}[一阶紧致性]\label{thm:ch10-logic}
+一阶句子集的每个有限子集都有模型，则整个集合有模型。
+\end{theorem}
+
+\begin{proof}
+反设无模型，则语义上蕴含矛盾。
+调用一阶完备性得到矛盾的有限证明，其中只用有限多个前提。
+由可靠性，这些前提不可能有共同模型，矛盾。
+逆向由模型满足关系直接成立。
+\end{proof}
+
+\section{图着色与非标准元}\label{sec:ch10-logic-1}
+
+给每个顶点三个命题变量，要求恰有一个真，每条边禁止两端同时用某色。
+任意有限组约束只涉及有限子图，紧致性给整体着色。
+类似地给自然数的全部一阶真句加常元 $c$ 及每个 $c>n$。
+有限部分可实现，整体模型却含有超过所有标准数码的元素。
+向下 Löwenheim–Skolem 定理允许在可数语言下取可数无限模型。
+
+\section{证明搜索与理论判定}\label{sec:ch10-logic-2}
+
+\idxtarget{idx:ch10-sequent-calculus}相继式演算的切规则通过中间公式 $A$ 将两个推导拼接。
+\idxtarget{idx:ch10-cut-elimination-theorem}切消定理允许在纯逻辑中去掉这种中间引理，但推导长度可能剧增。
+SMT 把原子约束暂看成命题。
+若某布尔赋值要求 $x<y,y\le z,z\le x$，序理论给出矛盾，可学习三个原子的否定析取，排除整族赋值。
+
+\section{不完备性的量词}\label{sec:ch10-logic-3}
+
+有效公理化且一致、足以表达基本算术的理论不能判定全部算术句子。
+\idxtarget{idx:ch10-diagonal-lemma}对角引理把关于证明编码的断言变成关于句子自身的断言。
+经典 Gödel 句的不可证和其否定的不可证需要区分假设，Rosser 改造用更短反证的比较使一致性足够。
+\idxtarget{idx:ch10-provability-predicate}第二不完备定理还需使用适当的可证性谓词。
+
+\section{把存在量词消掉}\label{sec:ch10-logic-4}
+
+在实闭域上，$\exists x\;(x^2+bx+c=0)$ 可用判别式 $b^2-4c\ge0$ 代替。
+配方使必要性来自平方非负，充分性用到非负元有平方根。
+\idxtarget{idx:ch10-quantifier-elimination}卷三第 19 章的实闭域量词消去把这一现象推广到任意多项式等式和序关系构成的公式。
+整数加法则有另一种障碍，$\exists x\;(2x=y)$ 刻画偶数，在只含线性序和加法的无量词语言中不能用有限个区间给出。
+Presburger 算术的消去算法引入模同余谓词。
+加入一般乘法后，不能继续套用这个判定过程。
+
+\section{从布尔冲突到理论引理}\label{sec:ch10-logic-5}
+
+考虑三个原子 $p:(x-y\le-2)$，$q:(y-z\le1)$，$r:(z-x\le0)$。
+布尔骨架 $(p\lor q)\land r$ 允许三者同时真。
+把每条约束 $v-u\le b$ 写成弧 $u\to v$、权 $b$，得到负环，故可加入子句 $\neg p\lor\neg q\lor\neg r$。
+若随后取 $p$ 假而 $q,r$ 真，令三变量全零即可给出模型。
+DPLL(T) 分开维护命题搜索与理论一致性，返回冲突时尽量只指出涉及的少数原子。
+
+\section{算术中的自指}\label{sec:ch10-logic-6}
+
+给符号指定自然数码，将符号串和有限证明有效编码。
+令 $\mathrm{sub}(e,e)$ 表示把编号 $e$ 的单自由变量公式中该变量换成数码 $e$ 后的编号。
+若代入函数在理论内可表示，对公式 $\varphi$ 构造 $\psi(x)=\varphi(\mathrm{sub}(x,x))$，此处为可表示函数的简写。
+设 $e$ 是 $\psi$ 的编号，取 $G=\psi(\overline e)$，便在理论中得到
+\[
+  G\leftrightarrow\varphi(\ulcorner G\urcorner) .
+\]
+
+把 $\varphi$ 取成不可证谓词就得到 Gödel 句。
+卷一第 9 章的对角构造同样把二元求值限制在自变量相同的对角线上。
+
+\section{构造与检验}\label{sec:ch10-logic-check}
+
+
+\begin{pitfall}[完备性的对象]
+语义有效的句子可证，与固定算术理论能否判定每一句是两个问题。
+不同模型恰能在独立句上分歧。
+\end{pitfall}
+
+\begin{masterbox}[前后联系]
+卷一第 11 章考察内部逻辑。
+这里采用经典二值结构语义，排中律的使用依赖这一选择。
+\end{masterbox}
+
+\begin{codemirror}[从有限颜色赋值中寻找模型]
+\begin{pythoncode}
+from itertools import product
+def color(n,k):
+    return next((a for a in product(range(k),repeat=n)
+                 if all(a[i]!=a[i-1] for i in range(n))),None)
+assert color(5,2) is None
+assert color(5,3) is not None
+\end{pythoncode}
+\end{codemirror}
+
+
+\section{函数没有公式时怎样检查等式}\label{sec:ch10-logic-case}
+
+在一份形式化说明里，$a,b,c$ 是三个常量符号，$f$ 是一元函数，$g$ 是二元函数。
+说明没有约定函数的具体值，只要求相同的输入给出相同的输出。
+现在收到三条记录，前两条说 $a=b$ 和 $f(b)=c$，最后一条说 $g(f(a),a)\ne g(c,b)$。
+能否换一种对函数的解释，使三条记录同时成立？
+
+
+先手算一遍。
+由 $a=b$ 推出 $f(a)=f(b)$，再接上 $f(b)=c$ 得 $f(a)=c$。
+两个 $g$ 的第一参数和第二参数分别相等，故两个函数值相等，正与最后的记录冲突。
+即使函数的定义域是无限集，这几步也有效。
+用到的只有等号的传递性以及等价的参数可在函数中替换。
+
+
+如何让程序自动找到这条推理链？
+把问题中出现的所有项和子项编号。
+零至二号依次为 $a,b,c$，三、四号为 $f(a),f(b)$，五、六号为最后两个复合项。
+开始时每个编号自成一类，先合并已知相等的两对。
+为每个函数项建立签名，内容是函数名及按原顺序排列的各参数所属的类。
+两个签名相同，就必须把两个结果合并。
+每轮重新计算全部签名，直到再也没有变化。
+
+
+程序先比较外层的 $g$，第一遍还看不出冲突，合并两个 $f$ 以后，第二遍才合并两个 $g$。
+最后得到三类，分别是 $\{0,1\}$、$\{2,3,4\}$ 和 $\{5,6\}$。
+每次成功合并都会减少一类，故不会无限循环。
+若只扫一次便取答案，结果就会受扫描次序影响。
+
+
+若删去第一条记录，计算停止时五、六号仍在不同的类。
+此时可以把类本身当作论域，让每个已出现的参数类元组映到计算出的结果类，未出现的元组任取一个固定类作结果。
+签名检查保证这一定义没有歧义。
+对子项深度归纳，每个项都恰好解释为它自己的类，从而得到满足其余记录的模型。
+
+
+实验还单独输入 $f(a)=f(b)$，核实不会误合并 $a,b$。
+常值函数就能说明从输出反推输入为什么失败。
+若说明另有单射公理、算术规则或任意量词，单靠这里的有限子项合并就不能直接判定全部约束。
+
+\begin{codemirror}[由函数签名反复合并等价类]
+\begin{pythoncode}
+apps = [(5,'g',(3,0)),(6,'g',(2,1)),
+        (3,'f',(0,)),(4,'f',(1,))]
+def close(eqs):
+    q = list(range(7))
+    def join(i,j):
+        a,b = q[i],q[j]
+        for k,v in enumerate(q):
+            if v == b:
+                q[k] = a
+    for i,j in eqs:
+        join(i,j)
+    while True:
+        old = q.copy()
+        known = {}
+        for i,f,args in apps:
+            key = f,tuple(q[j] for j in args)
+            join(i,known.setdefault(key,i))
+        if old == q:
+            return q
+q = close([(0,1),(4,2)])
+assert q[5] == q[6] and len(set(q)) == 3
+q = close([(4,2)])
+assert q[5] != q[6]
+q = close([(3,4)])
+assert q[0] != q[1]
+\end{pythoncode}
+\end{codemirror}
+
+\section{在算术内部推导第二不完备定理}\label{sec:ch10-extension}
+
+一份写在纸上的证明可以说“若有这份证明，就还能拼出另一份证明”。
+要让算术理论谈论自身的一致性，需要把拼接过程也变成理论内部能够核验的算术断言。
+以下取 $T$ 为 Peano 算术，或含有它的有效公理化经典理论。
+令 $\bot$ 表示 $0=1$，用 $\Box A$ 简写句子“存在一个自然数，编码了 $A$ 在 $T$ 中的证明”。
+这里的 $A$ 在谓词内部要换成它的公式编号。
+
+明确列出推导所依赖的三个条件。
+第一，若 $T\vdash A$，则 $T\vdash\Box A$。
+第二、第三条均是要求 $T$ 自身可证的公式
+
+\[\Box(A\to B)\to(\Box A\to\Box B),\]
+
+\[\Box A\to\Box\Box A.\]
+
+第一条可用现成证明的编号作见证。
+第二条对应把两份证明接起来再用一次分离规则。
+第三条要求能从一份证明的编码构造出确认其可证性的证明。
+举例说，若取 $A$ 为 $1+1=2$，写下这条等式的证明后，第一条允许在外面另造一份“该等式可证”的证明。
+第三条则要在算术中对可能的证明编号统一论证这一转换，逻辑层次不同。
+下面把这三个可导性条件作为假设，分离出与具体编码无关的部分。
+
+由对角引理取句子 $G$，使 $T$ 证明 $G\leftrightarrow\neg\Box G$。
+将其中正向蕴含写成 $G\to(\Box G\to\bot)$，先用第一条，再用第二条，得到理论内的蕴含
+
+\[\Box G\to\Box(\Box G\to\bot).\]
+
+又由第二条，右侧能推出 $\Box\Box G\to\Box\bot$。
+若假定 $\Box G$，第三条正好补上这一前件，因此 $T$ 证明 $\Box G\to\Box\bot$。
+取逆否命题并接上对角等价式的反向蕴含，得到
+
+\[T\vdash\neg\Box\bot\to G.\]
+
+现在才从理论外部假定 $T$ 一致。
+若 $T$ 能证明通常的一致性句子 $\neg\Box\bot$，上式便给 $T\vdash G$。
+第一条于是给 $T\vdash\Box G$，而对角等价又给 $T\vdash\neg\Box G$，矛盾。
+这证明了一致的 $T$ 不能证明上述表达自身一致性的句子。
+论证并未阻止较强的理论验证较弱理论的一致性，也不能把 $\Box$ 任意换成一个只在标准自然数中碰巧有相同外延的谓词。
+
+\begin{exercises}
+  \item \label{ex:ch10-1}\easy 写出两个变量恰一为真的公式。
+  \item \label{ex:ch10-2}\easy 证明语义蕴含只需有限前提。
+  \item \label{ex:ch10-3}\med 为何一阶单句不能恰好刻画所有有限结构？
+  \item \label{ex:ch10-4}\med 用一条差分约束负环给出冲突。
+  \item \label{ex:ch10-5}\hard 对可数图不用逻辑完备性证明着色结论。
+  \item \label{ex:ch10-6}\codeex 结合“从有限颜色赋值中寻找模型”程序，将程序改成统计五环三色方案。
+\end{exercises}

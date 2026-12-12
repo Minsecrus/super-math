@@ -1,0 +1,220 @@
+\chapter{拟阵、次模优化与在线竞争}\label{ch:8}
+
+\begin{intuition}
+两个候选站点各自覆盖十户，若覆盖完全重合，建完第一个后第二个贡献为零。
+选择站点要反复更新新增覆盖。
+选择森林中最重的边却可一次排序。
+差别来自目标函数和可行集两方面。
+\end{intuition}
+
+\section{独立性与价值}\label{sec:ch8-greedy}
+
+\begin{definition}[独立性与价值]\label{def:ch8-greedy}\idxtarget{idx:ch8-greedy}
+\idxtarget{idx:ch8-matroid}\idxtarget{idx:ch8-augmentation-axiom}有限集上的拟阵是含空集、向下封闭的独立集族，并满足增广公理，较小独立集可加入较大独立集中的某个新元素。
+集合函数的边际 $\Delta_e(S)=f(S\cup\{e\})-f(S)$ 若对任意 $S\subseteq T$ 和 $e\notin T$ 满足 $\Delta_e(S)\ge\Delta_e(T)$，则称函数为次模函数。
+\end{definition}
+
+\begin{theorem}[覆盖型贪心]\label{thm:ch8-greedy}
+若 $f$ 单调次模且 $f(\varnothing)=0$，每轮选最大边际，选满 $k\ge1$ 个时得值至少为最优值的 $1-(1-1/k)^k$ 倍。
+设地集至少有 $k$ 个元素。
+\end{theorem}
+
+\begin{proof}
+记最优集为 $O$。
+由单调性把 $O$ 扩至 $O\cup S$，再从 $S$ 逐项加入 $O$ 的元素。
+\idxtarget{idx:ch8-submodularity}次模性将总收益控制在当前最大边际的 $k$ 倍以内。
+所以每一步消掉至少 $1/k$ 的剩余差距。
+迭代并用 $1-u\le e^{-u}$ 即得。
+\end{proof}
+
+\section{拟阵的精确性}\label{sec:ch8-greedy-1}
+
+按非负权降序逐个尝试加入，任一前缀中已选集极大。
+增广公理使极大集达到该前缀的秩。
+总权等于各相邻权差乘前缀已选数之和，末尾补零，故同时最大化所有前缀就最优。
+相反若增广失败，给小集元素权 $1+\epsilon$，大集其余元素权一，其他为零。
+充分小的正扰动使贪心输给大集。
+
+\section{从离散到连续}\label{sec:ch8-greedy-2}
+
+在单位立方体定义 Lovász 延拓 $\int_0^1 f(\{i:x_i\ge t\})\,dt$。
+按坐标排序，它是各前缀值乘相邻坐标差的和。
+次模性使按此顺序的边际向量在任意子集上的和至多为该集函数值，所以延拓是所有排列边际线性式的上确界，因而凸。
+这里取空集值零。
+
+\section{在线租赁}\label{sec:ch8-greedy-3}
+
+每日租金一，购买价为整数 $B$。
+未知天数时，先租 $B-1$ 天，第 $B$ 天购买。
+\idxtarget{idx:ch8-competitive-ratio}短期成本等于离线最优，长期成本为 $2B-1$，竞争比 $2-1/B$。
+这里比较的是最坏到达序列上的成本。
+
+\section{拟阵交与交换证书}\label{sec:ch8-greedy-4}
+
+两个拟阵在同一地集 $E$ 上的公共独立集 $I$，对每个 $U$ 都满足 $|I|\le r_1(U)+r_2(E\setminus U)$。
+\idxtarget{idx:ch8-matroid-intersection-theorem}Edmonds 拟阵交定理断言最小的这个上界可以达到。
+\idxtarget{idx:ch8-partition-matroid}取二部图的边为地集，按左端点与右端点各给一个容量一的分区拟阵。
+第一项数 $U$ 用到的左端点，第二项数剩余边用到的右端点，合起来正是一个点覆盖。
+反过来给定点覆盖，将左侧已覆盖的边都分到 $U$，余边由右侧覆盖，故该极小值就是最小点覆盖数。
+第 7 章因而是拟阵交的具体实例。
+
+\section{半正定舍入的一个积分}\label{sec:ch8-greedy-5}
+
+\idxtarget{idx:ch8-maximum-cut}最大割给每点一个单位向量，以随机过原点超平面的两侧确定割。
+两向量夹角为 $\theta$ 时，投到它们的平面后法向角均匀，有总长 $2\theta$ 的角度把两者分离，分离概率为 $\theta/\pi$。
+相比松弛贡献 $(1-\cos\theta)/2$，逐边比值下界是 $2\theta/(\pi(1-\cos\theta))$ 在 $(0,\pi]$ 上的最小值，约 $0.87856$。
+按非负边权求和即可得到期望保证。
+唯一博弈猜想下的相应硬度表明，改进这个常数还牵涉判定问题的困难性。
+卷六第 11 章给出三角形上的精确松弛差。
+
+\section{覆盖、分页与服务器}\label{sec:ch8-greedy-6}
+
+无权点覆盖可以每次选一条未覆盖边并取其两端。
+选出的边两两不交，构成最优代价的下界，故输出至多为两倍最优。
+带权线性松弛中，每条边要求 $x_u+x_v\ge1$，把至少一半的坐标向上取整仍覆盖全部边，逐点成本至多翻倍。
+\idxtarget{idx:ch8-online-paging}在线分页则把每次缺页视为在离散度量上移动一台服务器，空位可补虚拟页。
+将请求分成每段至多 $k$ 个不同页面的极大段，最近最少使用策略每段至多缺页 $k$ 次，前后两段交界处必须面对至少 $k+1$ 个不同页面。
+这种分段比较依赖请求顺序，离线舍入不直接适用。
+
+\section{构造与检验}\label{sec:ch8-greedy-check}
+
+
+\begin{pitfall}[约束交集]
+三边路径的匹配是两类分区拟阵之交。
+中间一边不能增广为两端两边，单拟阵贪心证明失效。
+拟阵交算法用交换路径恢复增广。
+\end{pitfall}
+
+\begin{masterbox}[前后联系]
+第 7 章的交替改派也要在一个可行解中先删后加。
+卷六第 12 章则把单轮损失与固定比较者的总损失相减，得到遗憾。
+\end{masterbox}
+
+\begin{codemirror}[寻找贪心覆盖的严格差距]
+\begin{pythoncode}
+from itertools import combinations
+A = [{1,2,3,4},{1,2,5},{3,4,6}]
+s = set()
+for _ in range(2):
+    s |= max(A, key=lambda t:len(t-s))
+opt = max(len(x|y) for x,y in combinations(A,2))
+assert (len(s),opt)==(5,6)
+\end{pythoncode}
+\end{codemirror}
+
+
+\section{截止时刻怎样约束贪心排程}\label{sec:ch8-greedy-case}
+
+一台仪器每天只有四个时段。
+六份样品 $A$ 至 $F$ 都在早晨送到，各占用一个完整时段。
+依字母顺序，最后允许使用的时段为 $1,1,3,2,2,4$，能获得的收益为 $9,8,7,6,5,4$。
+超期样品没有收益，可直接拒收。
+若按收益从高到低接单，该怎样判断一份新样品会不会使排程失效？
+
+
+记 $D_t$ 为所有截止时刻不晚于 $t$ 的样品。
+接收集合 $S$ 可行的充要条件是
+
+\[|S\cap D_t|\le t,\qquad t=1,2,3,4.\]
+
+必要性来自仪器容量。
+反过来，把入选样品按截止时刻非降序排列，连续从第一时段开始处理。
+若第 $j$ 份的截止时刻为 $t$，排在前面的连同它自己共 $j$ 份都属于 $D_t$，于是 $j\le t$。
+这给出了从集合恢复排程的方法，也解释了为什么试收新样品时允许改动已有安排。
+
+
+这族集合的关键在于各个 $D_t$ 依次嵌套。
+可行性向下封闭显然成立。
+要验证交换公理，取两个可行集 $I,J$，其中 $|I|<|J|$。
+令 $r$ 为满足 $|I\cap D_r|=r$ 的最大时刻，若无这样的正时刻就取 $r=0$ 并令 $D_0$ 为空。
+由于 $|J\cap D_r|\le r$，在 $D_r$ 外，$J$ 的元素严格多于 $I$。
+任选其中一个只在 $J$ 中的元素加入 $I$，前 $r$ 条约束不变，余下的每条都至少有一格余量。
+交换得证。
+
+
+现在逐个试收。
+接收 $A$ 后，$B$ 会让第一时段超载。
+再收 $C,D$，截至第二时段的两个位置已满，故拒收 $E$，最后收 $F$。
+按截止时刻排成 $A,D,C,F$，收益二十六。
+对每个收益前缀，贪心已取得其中极大的可行集，由交换公理这也就是最大基数。
+因此将收益写成相邻收益差乘以前缀入选数的和，便能逐项上界所有其他方案的收益。
+
+
+程序还用所有子集核算最佳收益。
+若处理时长可以不同，事情就会改变。
+设三个任务都在第二时段结束时到期，时长分别为二、一、一，收益分别为三、二、二。
+贪心只接第一个，后两个合做却可得四。
+单独的长任务不能从两个短任务中再加入任何一个，交换论证失效的位置恰好可以看见。
+
+\begin{codemirror}[从接单集合还原处理顺序]
+\begin{pythoncode}
+from itertools import combinations
+jobs = 'ABCDEF'
+d = dict(zip(jobs,[1,1,3,2,2,4]))
+w = dict(zip(jobs,[9,8,7,6,5,4]))
+def feasible(S):
+    return all(sum(d[x]<=t for x in S)<=t
+               for t in range(1,5))
+def value(S):
+    return sum(w[x] for x in S)
+S = set()
+for x in sorted(jobs,key=w.get,reverse=True):
+    if feasible(S|{x}):
+        S.add(x)
+order = sorted(S,key=d.get)
+assert ''.join(order) == 'ADCF'
+assert all(j<=d[x] for j,x in enumerate(order,1))
+opt = max(value(T) for k in range(7)
+          for T in combinations(jobs,k)
+          if feasible(T))
+assert value(S) == opt == 26
+\end{pythoncode}
+\end{codemirror}
+
+\section{用缓存次序证明最近最少使用的竞争比}\label{sec:ch8-extension}
+
+缓存能容纳 $k$ 个页面，初始为空。
+每次请求一页，命中不花代价，缺页付一并载入，满时须淘汰一个旧页。
+最近最少使用策略记为 LRU，它总淘汰上次访问最早的页。
+记预知完整序列的最优策略为 OPT。
+我们要在每条请求序列上证明，LRU 的缺页数至多是 OPT 的 $k$ 倍。
+
+给两个缓存都预填相同的 $k$ 张虚拟页，它们永远不会被请求。
+需要空位时可先逐出虚拟页，等价于从空缓存开始。
+在 LRU 表中，把最近用过的页放在首位，依次向后排列，位置 $j$ 的页权为 $k+1-j$。
+记当前两张表的页面集合为 $L,O$，用下式记录两者的差异
+
+\[\Phi=\sum_{p\in L\setminus O}(k+1-j(p)).\]
+
+初值为零，且始终非负。
+每个请求拆成两个动作，先让 OPT 服务，再让 LRU 服务。
+若 OPT 命中，势不变。
+若缺页，它淘汰的旧页至多使求和中新增一项，权不超过 $k$，载入的新页只可能让某一项消失。
+因此第一步的势增加至多为 OPT 本次代价的 $k$ 倍。
+
+此时所求页已经在 $O$ 中。
+若 LRU 命中，将它移至首位不会给求和增加新项，被挤到后面的页面权重只会下降。
+若 LRU 缺页，因两个集合大小相同而所求页在 $O$ 却不在 $L$，必有至少一张页属于 $L\setminus O$。
+其中每张留下的页都后退一位，权减一。
+若末页也在差集中，它被淘汰时正好丢掉权一。
+新页不参加求和，故势至少下降一，足以抵掉本次缺页代价。
+
+将两步合在一起，若本次两种策略的代价分别为 $a,b$，便有 $a+\Delta\Phi\le kb$。
+逐次求和，势的改变量只留下非负的末值，所求竞争界成立。
+
+常数还能否改小？
+循环请求 $1,2,\ldots,k+1$。
+每页再次到来以前已有另外 $k$ 页被访问，LRU 每次都缺页。
+离线策略可以先装满前 $k$ 页，以后每次缺页就淘汰上一次请求的页。
+此时唯一不在缓存的页恰在 $k$ 次请求后才会再来，所以以后每 $k$ 次只缺一次。
+以 $k=2$ 为例，请求 $1,2,3,1,2,3,1,2$ 时，后一策略在第一、二、三、五、七步缺页。
+让循环次数趋于无穷，初次装满的开销可以忽略，两个代价的比值趋于 $k$。
+
+\begin{exercises}
+  \item \label{ex:ch8-1}\easy 证明覆盖函数次模。
+  \item \label{ex:ch8-2}\easy 写出 $k=2$ 的保证。
+  \item \label{ex:ch8-3}\med 证明拟阵所有基等大。
+  \item \label{ex:ch8-4}\med 在两维计算非空指示函数的 Lovász 延拓。
+  \item \label{ex:ch8-5}\hard 证明上述租赁策略在确定性的固定购买日策略中最优。
+  \item \label{ex:ch8-6}\codeex 结合“寻找贪心覆盖的严格差距”程序，给第三个站点另加两户，重新比较。
+\end{exercises}

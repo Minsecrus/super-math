@@ -1,0 +1,58 @@
+\section*{第 1 章}
+
+\begin{solution}[\ref{ex:ch1-1}]
+\textbf{求 $[z^5](1-z)^{-3}$。}
+
+三个非负整数和为五。
+插入两块隔板，七个位置选二，得 $21$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch1-2}]
+\textbf{三色三珠有几类旋转轨道？}
+
+恒等转动固定 $27$ 个字，另外两个转动各固定三个单色字，平均为 $11$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch1-3}]
+\textbf{从指数生成函数推导错排递推。}
+
+容斥式给 $D(z)=e^{-z}/(1-z)$。
+比较 $(1-z)D(z)$ 的系数得 $D_n=nD_{n-1}+(-1)^n$，初值一。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch1-4}]
+\textbf{证明子集格中相邻两层组成的反链大小不超过较大一层。}
+
+设两层容量为 $a,b$，各取 $u,v$ 个。
+随机链论证给 $u/a+v/b\le1$，乘 $\max(a,b)$ 即得。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch1-5}]
+\textbf{长为素数 $p$ 的 $q$ 色圆排列中有多少轨道大小恰为 $p$？}
+
+非零转动均生成整个循环群，只有 $q$ 个常值字有非平凡稳定子。
+余下每轨道含 $p$ 个字，得 $(q^p-q)/p$，顺便说明整除性。
+
+若允许翻面，还能直接除以二吗？
+取 $p=5,q=2$，有三十个非常值字，旋转给六个大小为五的轨道。
+按黑珠数分类，一颗或四颗各一类，两颗或三颗各两类。
+两颗时只需知道短弧长度是一还是二，反射保持这一距离，所以六类都不会再合并。
+这个例子也能检查推导中群的选择。
+若把素数条件删去，例如长度四的交替字，转两格即固定，它的轨道大小为二，不能按四个一组计数。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch1-6}]
+\textbf{结合“枚举每种转动下保持不变的二元字”程序，另用最小旋转代表核对五珠二色计数。}
+
+将长度改为五，对每个字取所有切分后交换前后段的字典序最小值，放入集合。
+两个字有相同代表当且仅当属于同一轨道。
+集合大小应为 $(32+4\cdot2)/5=8$。
+\end{solution}
+
+\begin{pythoncode}
+from itertools import product
+def rep(x):
+    return min(x[k:]+x[:k] for k in range(len(x)))
+X = product(range(2),repeat=5)
+assert len({rep(x) for x in X})==8
+\end{pythoncode}

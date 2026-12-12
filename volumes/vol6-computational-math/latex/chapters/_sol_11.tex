@@ -1,0 +1,80 @@
+\section*{第 11 章}
+
+\begin{solution}[\ref{ex:ch11-1}]
+\textbf{计算 $f(x)=\vert x\vert$ 在零处的次微分。}
+
+要求 $\vert z\vert\ge sz$ 对全部 $z$ 成立。
+正数给 $s\le1$，负数给 $s\ge-1$，交集为闭区间 $[-1,1]$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch11-2}]
+\textbf{求 $f(x)=\lVert x\rVert^2/2$ 的共轭及取等条件。}
+
+配方得 $\langle s,x\rangle-f(x)=\lVert s\rVert^2/2-\lVert x-s\rVert^2/2$，故共轭为 $\lVert s\rVert^2/2$，恰在 $x=s$ 取等。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch11-3}]
+\textbf{证明近端映射满足 $\lVert p-q\rVert^2\le\langle p-q,x-y\rangle$。}
+
+令 $p,q$ 分别为 $x,y$ 的近端点。
+次梯度单调性给 $\langle(x-p)-(y-q),p-q\rangle\ge0$，移项即得。
+再用 Cauchy 不等式可得非扩张性。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch11-4}]
+\textbf{对纯整数表行 $x_B+\sum a_jx_j=b$ 推导一个割，设所有变量非负且 $b$ 非整数。}
+
+以 $\{a\}=a-\lfloor a\rfloor$ 记小数部分。
+$x_B+\sum\lfloor a_j\rfloor x_j$ 是不超过 $b$ 的整数，故至多为 $\lfloor b\rfloor$。
+用原等式相减得 $\sum\{a_j\}x_j\ge\{b\}$，当前非基变量全零的解不满足它。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch11-5}]
+\textbf{构造一个有最优解但没有 KKT 乘子的凸问题。}
+
+极小化 $x$，约束 $x^2\le0$。
+可行集仅含零，最优值为零。
+任意有限乘子下拉格朗日函数在零的导数为一，不满足平稳条件。
+此例没有严格可行点。
+
+这个例子也能把对偶间隙与乘子的存在性分开。
+对约束引入 $\lambda\ge0$，对偶函数为
+\[
+d(\lambda)=\inf_{x\in\mathbb R}(x+\lambda x^2).
+\]
+若 $\lambda=0$，取 $x$ 趋于负无穷即可知下确界为负无穷。
+若 $\lambda>0$，配方得
+\[
+x+\lambda x^2=\lambda\left(x+\frac1{2\lambda}\right)^2-\frac1{4\lambda}.
+\]
+所以对偶函数从下方逼近零，上确界等于原始最优值，却没有有限参数达到它。
+
+例如取 $\lambda=k$，内层极小点为 $x_k=-1/(2k)$。
+它的约束违反量是 $1/(4k^2)$，对偶下界距最优值仅有 $1/(4k)$，看起来都在稳定趋零。
+但这一列点满足平稳方程依靠的是 $2kx_k=-1$。
+若先把 $x_k$ 换成极限零，再代入任何有限乘子，这项抵消就消失了。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch11-6}]
+\textbf{结合“追踪三角形松弛的对数行列式中心路径”程序，用程序的 $X$ 构造半定规划对偶松弛矩阵并核对间隙。}
+
+取 $S=\mu X^{-1}$。
+$X$ 的两个特征值为 $1+2r,1-r$，后者重数二。
+由导数方程可得 $S$ 的非对角元均为 $1/4$，恰抵消目标矩阵的非对角元 $-1/4$。
+检查 $S$ 正定及 $\mathrm{tr}(SX)=3\mu$，后者就是中心路径的原始对偶间隙。
+\end{solution}
+
+\begin{pythoncode}
+import numpy as np
+from scipy.optimize import brentq
+for mu in (1., .1, .01, .001):
+    def deriv(r):
+        return -1.5 + mu*(2/(1+2*r)-2/(1-r))
+    r = brentq(deriv, -.49999999, 0.)
+    X = (1-r)*np.eye(3) + r*np.ones((3,3))
+    S = mu*np.linalg.inv(X)
+    off = S[np.triu_indices(3,1)]
+    assert np.allclose(off,.25)
+    assert np.linalg.eigvalsh(S).min() > 0
+    assert np.isclose(np.trace(S@X),3*mu)
+\end{pythoncode}

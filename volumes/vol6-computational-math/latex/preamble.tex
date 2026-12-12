@@ -1,5 +1,5 @@
 % ============================================================================
-% preamble.tex — 第六卷《超级计算数学》排版与宏配置（骨架就绪）
+% preamble.tex — 第六卷《超级计算数学》排版与宏配置
 % ============================================================================
 
 \input{../../../shared/latex/supermath-core.tex}
@@ -14,6 +14,11 @@
 \newcommand{\cond}{\kappa}
 \newcommand{\Prob}{\mathbb{P}}
 \newcommand{\E}{\mathbb{E}}
+
+% 较长的计算实验使用固定字号，避免嵌套环境将代码缩得过小。
+\ifnum\catcompact=1
+  \lstset{basicstyle=\ttfamily\fontsize{7.5pt}{9.2pt}\selectfont}
+\fi
 
 \hypersetup{
   pdftitle={超级计算数学：逼近、数值、优化与高维随机},

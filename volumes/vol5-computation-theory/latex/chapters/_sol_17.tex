@@ -1,0 +1,59 @@
+\section*{第 17 章}
+
+\begin{solution}[\ref{ex:ch17-1}]
+\textbf{证明四模十七的阶为四。}
+
+平方得十六即负一，四次幂为一，排除一和二。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch17-2}]
+\textbf{长度五和六的序列要补到哪个最小二次幂？}
+
+最高次数为九，至少十点，向上取二次幂为十六。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch17-3}]
+\textbf{计算 $X^3$ 与 $X^2$ 的四点循环卷积。}
+
+乘积 $X^5$ 在 $X^4=1$ 下化为 $X$。
+系数为零、一、零、零。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch17-4}]
+\textbf{给出整数恢复失败的例子。}
+
+模十七时九与负八相同。
+若只知绝对值不超过九便不能唯一恢复，正好违反 $M>2B$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch17-5}]
+\textbf{证明模素数的非零平方剩余恰有 $(p-1)/2$ 个，假定 $p$ 奇。}
+
+由 $x^2=y^2$ 得 $(x-y)(x+y)=0$。
+每个非零平方的根恰为一对互为相反数的元素，二者不同，故计数减半。
+
+也可由群结构得到更直接的检验。
+非零域元素构成乘法群，平方映射是群同态，核由 $1,-1$ 构成，故像为指数二的子群。
+若 $a$ 是非零平方，令 $a=x^2$，由 Fermat 小定理有 $a^{(p-1)/2}=1$。
+这个多项式方程至多有 $(p-1)/2$ 个根，前面已经找到这么多个，所以该条件也充分。
+例如 $p=7$ 时平方剩余为 $1,2,4$，它们的立方均为一。
+若改用合数模，零因子可使乘积为零而两个因子都非零，如模八时四个奇数的平方全等于一。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch17-6}]
+\textbf{结合“在十七元域内计算一次无混叠乘法”程序，把正变换根换成负一并检验反演。}
+
+用十六及其逆十六，归一化仍乘十三。
+第零与第二个输出相同，第一与第三个也相同。
+输入 $(1,0,-1,0)$ 的变换全零，不能恢复。
+\end{solution}
+
+\begin{pythoncode}
+def ntt(a,w):
+    return [sum(x*pow(w,j*k,17)
+                for j,x in enumerate(a))%17
+            for k in range(4)]
+x = [1,0,16,0]
+assert ntt(x,16)==[0]*4
+assert ntt(x,4)!=[0]*4
+\end{pythoncode}

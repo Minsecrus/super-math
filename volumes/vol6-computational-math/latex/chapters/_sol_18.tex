@@ -1,0 +1,74 @@
+\section*{第 18 章}
+
+\begin{solution}[\ref{ex:ch18-1}]
+\textbf{计算一枚 Bernoulli 硬币在概率坐标中的得分。}
+
+对 $X\log p+(1-X)\log(1-p)$ 求导，得 $X/p-(1-X)/(1-p)=(X-p)/(p(1-p))$，这里 $0<p<1$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch18-2}]
+\textbf{证明样本比例达到无偏估计下界。}
+
+独立性给方差 $p(1-p)/n$。
+单样本信息为 $1/(p(1-p))$，且 $g(p)=p$ 的导数为一，故与下界一致。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch18-3}]
+\textbf{为什么自然梯度方向在光滑可逆重参数化下相容？}
+
+令 $\theta=\theta(u)$，Jacobian 为可逆阵 $J$。
+新梯度为 $J^T\nabla_\theta L$，新信息阵为 $J^TIJ$。
+将新方向左乘 $J$ 即得到原方向。
+有限步更新需另计坐标变换的高阶项。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch18-4}]
+\textbf{详细推导稀疏回归中的锥条件。}
+
+最优性给平方预测误差除以 $2n$ 至多为噪声内积加 $\lambda(\lVert\beta\rVert_1-\lVert\beta+\Delta\rVert_1)$。
+前一项至多为 $\lambda\lVert\Delta\rVert_1/2$，后者至多为 $\lambda(\lVert\Delta_S\rVert_1-\lVert\Delta_{S^c}\rVert_1)$。
+合并丢掉非负平方项得 $\lVert\Delta_{S^c}\rVert_1\le3\lVert\Delta_S\rVert_1$。
+
+噪声界中的常数怎样影响这个锥？
+设 $\lambda>0$，把条件放宽或收紧为 $\lVert X^T\xi/n\rVert_\infty\le c\lambda$，其中 $0\le c<1$。
+将内积分拆到支撑内外，保留平方预测误差，可把同一推导写成
+\[
+\frac{\lVert X\Delta\rVert^2}{2n}
++(1-c)\lambda\lVert\Delta_{S^c}\rVert_1
+\le(1+c)\lambda\lVert\Delta_S\rVert_1 .
+\]
+于是锥的系数为 $(1+c)/(1-c)$，题中的三来自 $c=1/2$。
+例如在无噪声情形可以取 $c=0$，此时支撑外的一范数不超过支撑内的一范数。
+
+若真参数为零，支撑集为空，右端也为零。
+此时两个非负项只能同时为零，因而估计量必为零。
+当 $c$ 增至一时，支撑外项的系数消失，这个不等式单独已无法在具有非平凡零空间的设计上控制支撑外误差。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch18-5}]
+\textbf{设 $X$ 在 $[0,\theta]$ 上均匀，解释为何不能套用上述信息下界。}
+
+密度支撑随参数移动。
+忽略边界时对数密度导数恒为 $-1/\theta$，其期望非零。
+对积分求导必须补上上限的边界项，证明的第一步已经失效。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch18-6}]
+\textbf{结合“高斯均值族的欧氏梯度与自然梯度”程序，将程序推广到非对角协方差 $\Sigma$，核对自然梯度的一步结果。}
+
+取对角元二、非对角元一的二阶矩阵。
+损失为误差向量与 $\Sigma^{-1}$ 的二次型的一半。
+用线性求解得到欧氏梯度，再左乘 $\Sigma$，步长一应恰好到达目标。
+用特征值可知欧氏梯度在大方差方向只走三分之一。
+\end{solution}
+
+\begin{pythoncode}
+import numpy as np
+C = np.array([[2.,1.],[1.,2.]])
+target = np.array([3.,-1.])
+x = np.array([.5,1.])
+g = np.linalg.solve(C,x-target)
+assert np.allclose(x-C@g,target)
+v = np.ones(2)
+assert np.allclose(np.linalg.solve(C,v),v/3)
+\end{pythoncode}

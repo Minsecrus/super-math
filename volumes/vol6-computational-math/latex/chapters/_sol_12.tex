@@ -1,0 +1,71 @@
+\section*{第 12 章}
+
+\begin{solution}[\ref{ex:ch12-1}]
+\textbf{二次镜像函数 $h(x)=\lVert x\rVert^2/2$ 对应何种散度？}
+
+展开平方后线性项抵消，得到 $\lVert x-y\rVert^2/2$。
+在线更新的目标对 $x$ 配方，即把 $x_t-\eta g_t$ 投影回可行集。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch12-2}]
+\textbf{证明负熵散度在单纯形上化为相对熵。}
+
+将 $h(x)=\sum_i x_i\log x_i$ 的梯度 $1+\log y_i$ 代入。
+由于两向量坐标和均为一，常数项相消，余下 $\sum_i x_i\log(x_i/y_i)$，零坐标按极限取值。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch12-3}]
+\textbf{验证 BFGS 的割线条件。}
+
+由 $s^Ty=1/\rho$ 得 $V^Ty=0$。
+将更新式右乘 $y$，首项消失，次项为 $\rho s(s^Ty)=s$，恰满足条件。
+
+割线条件本身还不足以选定一次更新。
+例如在二维取 $s=(2,0)^T$，$y=(1,0)^T$。
+任意对角元为二和 $c$ 的对角阵都把 $y$ 映到 $s$，即使 $c$ 为负也不例外。
+若原来的逆 Hessian 近似为单位阵，则 $\rho=1/2$，$V$ 的对角元依次为零和一。
+更新的第一项保留第二方向的单位尺度，第二项只给第一方向补上二，故最终选中 $c=1$。
+
+还可以从割线条件反推为什么要检查曲率。
+设候选矩阵 $G$ 正定且 $Gy=s$，其中 $y\ne0$。
+两边左乘 $y^T$ 便知 $s^Ty=y^TGy>0$。
+若 $s^Ty<0$，任何精确满足割线条件的对称矩阵在方向 $y$ 上都已有负曲率。
+若内积恰为零，更新系数也失去定义。
+这两种情况下要维持正定性，可以跳过这对数据或先修正曲率向量。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch12-4}]
+\textbf{求使 Lasso 零向量最优的最小非负正则系数。}
+
+零处平稳条件为 $A^Tb\in\lambda[-1,1]^d$，即 $\lambda\ge\lVert A^Tb\rVert_\infty$。
+凸性保证这也是充分条件。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch12-5}]
+\textbf{不知道总轮数时如何保持平方根遗憾界？}
+
+将轮次分成长度一、二、四等依次加倍的区间，每段重置同一初点并按该段计划长度选步长。
+最后一段即使截断，非负的上界仍按计划长度成立。
+各段平方根构成公比 $\sqrt2$ 的几何级数，总和为 $O(\sqrt T)$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch12-6}]
+\textbf{结合“同一稀疏目标的三条误差序列”程序，改动程序，检查弱方向上达到百分之一相对误差的首个 ISTA 步数。}
+
+令循环上限至少为五百，记录第二坐标误差首度不超过 $0.08$ 的步数。
+解 $0.99^k\le0.01$ 得 $k=\lceil\log(0.01)/\log(0.99)\rceil=459$，数组从零起算时下标为 $458$。
+\end{solution}
+
+\begin{pythoncode}
+import numpy as np
+a = np.array([1.,.1])
+b = np.array([2.,1.])
+w = np.zeros(2)
+for k in range(1,501):
+    v = w-a*(a*w-b)
+    w = np.sign(v)*np.maximum(abs(v)-.02,0.)
+    if abs(w[1]-8) <= .08:
+        break
+assert k == 459
+assert np.isclose(8-w[1],8*.99**k)
+\end{pythoncode}

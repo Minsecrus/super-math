@@ -1,0 +1,59 @@
+\section*{第 8 章}
+
+\begin{solution}[\ref{ex:ch8-1}]
+\textbf{证明覆盖函数次模。}
+
+边际是本站覆盖而已有站点未覆盖的户数。
+已选站点增加只能删去这些户。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch8-2}]
+\textbf{写出 $k=2$ 的保证。}
+
+剩余差距至多乘两次二分之一，故保证为 $3/4$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch8-3}]
+\textbf{证明拟阵所有基等大。}
+
+基为极大独立集。
+若有一小一大，增广公理与小者极大矛盾。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch8-4}]
+\textbf{在两维计算非空指示函数的 Lovász 延拓。}
+
+水平集非空当且仅当阈值不超过较大坐标，积分为 $\max(x_1,x_2)$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch8-5}]
+\textbf{证明上述租赁策略在确定性的固定购买日策略中最优。}
+
+第 $t$ 天买，令使用期恰为 $t$，比值为 $(t-1+B)/\min(t,B)$。
+在 $t\le B$ 上不增，在 $t\ge B$ 上递增。
+永不买则比值无界。
+
+还须核实上述对手选的停止时间确实实现最坏情形。
+记实际使用天数为 $d$。
+若 $d<t$，比值为 $d/\min(d,B)$。
+当 $t\le B$ 时该值为一，当 $t>B$ 时至多为 $(t-1)/B$。
+若 $d\ge t$，分子恒为 $t-1+B$，分母随 $d$ 单调不减，最大值在 $d=t$ 取得。
+合并两段，最坏比值正是先前式子。
+代入 $t=B$ 得 $2-1/B$。
+例如 $B=4$，在第三、第四、第五天买入的最坏比值依次为 $2,7/4,2$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch8-6}]
+\textbf{结合“寻找贪心覆盖的严格差距”程序，给第三个站点另加两户，重新比较。}
+
+第三站先取五户，第二站余三户，第一站余两户。
+两步覆盖八户，等于全集大小，故达到最优。
+\end{solution}
+
+\begin{pythoncode}
+A = [{1,2,3,4},{1,2,5},{3,4,6,7,8}]
+S = set()
+for _ in range(2):
+    S.update(max(A,key=lambda x:len(x-S)))
+assert S==set(range(1,9))
+\end{pythoncode}

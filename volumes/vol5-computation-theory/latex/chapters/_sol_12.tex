@@ -1,0 +1,59 @@
+\section*{第 12 章}
+
+\begin{solution}[\ref{ex:ch12-1}]
+\textbf{为何 P 包含于 NP？}
+
+验证器忽略证书并直接运行确定算法。
+空证书已足够。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch12-2}]
+\textbf{证明 NP 包含于 PSPACE。}
+
+逐个枚举证书，每次只存当前候选和验证器工作带。
+运行多项式时间最多访问多项式个格子。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch12-3}]
+\textbf{怎样证明新问题 NP 困难？}
+
+将已知 NP 完全问题如 SAT 多项式归约到新问题，复合任意 NP 语言到 SAT 的归约即可。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch12-4}]
+\textbf{为何基例需允许零步？}
+
+路径可能比长度预算短。
+允许空步后每段都可用较宽的预算表示，特别是一条边可拆为一步和零步。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch12-5}]
+\textbf{推导中点法的粗略时间上界。}
+
+设 $N$ 个配置，每层至多 $2N$ 次子调用，深度 $\lceil\log_2 N\rceil$，总时间 $N^{O(\log N)}$ 乘局部检查开销，即 $2^{O(s^2)}$。
+
+设递归参数 $k$ 表示允许至多 $2^k$ 步，检查所有中点的非递归开销至多为 $Na$，其中 $a$ 包含配置复制和合法性判断。
+则 $T(k)\le2NT(k-1)+Na$。
+展开得 $T(k)\le (2N)^k T(0)+Na\sum_{i<k}(2N)^i$。
+在空间 $s$ 至少为输入长度的对数且机器固定时，$N\le2^{O(s)}$，故 $k=O(s)$。
+两个子调用按次序执行，保存一个中点即可反复利用空间，每层开销 $O(s)$，总空间 $O(s^2)$。
+这解释了巨大时间成本与较小工作空间为何可以并存。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch12-6}]
+\textbf{结合“用中点递归判断有向可达性”程序，加入回边后检查反向可达。}
+
+加入 $(4,1)$ 后从四到三经一、二共三步，所以第二层为真，第一层为假。
+零没有入边，四到零任意层都为假。
+\end{solution}
+
+\begin{pythoncode}
+E = {(0,1),(1,2),(2,3),(3,4),(4,1)}
+def reach(u,v,k):
+    if not k:
+        return u==v or (u,v) in E
+    return any(reach(u,w,k-1) and reach(w,v,k-1)
+               for w in range(5))
+assert reach(4,3,2) and not reach(4,3,1)
+assert not reach(4,0,3)
+\end{pythoncode}

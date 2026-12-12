@@ -1,0 +1,56 @@
+\section*{第 4 章}
+
+\begin{solution}[\ref{ex:ch4-1}]
+\textbf{求三角形数的期望。}
+
+每个三元组需三条边，同时存在概率 $p^3$，总和为 $\binom n3p^3$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch4-2}]
+\textbf{两孤立指标为何正相关？}
+
+共同缺少的边只需计算一次，联合概率比边缘概率积多因子 $1/q$，这里 $0<p<1$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch4-3}]
+\textbf{证明非负 $X$ 的二阶矩下界。}
+
+写 $\mathbb E X=\mathbb E[X1_{X>0}]$，用 Cauchy 不等式平方得 $\Pr(X>0)\ge(\mathbb E X)^2/\mathbb E X^2$，假设二阶矩有限且正。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch4-4}]
+\textbf{在 $p=c/n$ 下估计孤立点比例。}
+
+均值除 $n$ 趋于 $e^{-c}$，相对方差上界为 $O(1/n)$，所以比例依概率趋于该常数。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch4-5}]
+\textbf{求固定 $k$ 个有序不同孤立点的计数期望并取临界窗极限。}
+
+共有 $(n)_k$ 种选法，需缺 $k(n-k)+\binom k2$ 条边。
+当 $c_n=c$ 固定时，取对数得 $k\log n-k(\log n+c)+o(1)$，期望趋 $e^{-kc}$。
+
+具体写成 $\mathbb E(X)_k=(n)_k(1-p)^{kn-k(k+1)/2}$，其中 $X$ 为孤立点数。
+指数中减去的部分来自这些点相互之间的边，每条只应计一次。
+取 $k=2$ 可核对，禁边正好是 $2n-3$ 条。
+一般地，固定 $k$ 使 $\log (n)_k=k\log n+O(k^2/n)$，同时 $knp^2=O(k\log^2 n/n)\to0$，故对数展开的二阶余项可忽略。
+极限是一族 Poisson 阶乘矩，均值参数为 $e^{-c}$。
+若 $k$ 随 $n$ 增长，上述误差须重新估计。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch4-6}]
+\textbf{结合“计算临界窗中的精确均值与相对方差”程序，验证两点分量在临界窗消失。}
+
+程序令均值为 $n(n-1)p\exp((2n-4)\log(1-p))/2$。
+这是选两点、内部有边且无外连的概率和，固定 $c$ 时为 $O(\log n/n)$，逐次加倍规模应下降。
+\end{solution}
+
+\begin{pythoncode}
+from math import log,log1p,exp
+def pairs(n):
+    p = log(n)/n
+    q = exp((2*n-4)*log1p(-p))
+    return n*(n-1)*p*q/2
+a = [pairs(2**k) for k in range(8,18)]
+assert all(x>y for x,y in zip(a,a[1:]))
+\end{pythoncode}

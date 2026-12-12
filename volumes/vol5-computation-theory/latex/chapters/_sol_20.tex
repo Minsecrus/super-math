@@ -1,0 +1,58 @@
+\section*{第 20 章}
+
+\begin{solution}[\ref{ex:ch20-1}]
+\textbf{求对角基 $(2,3)$ 的基本体积和最短长度。}
+
+行列式绝对值六。
+非零坐标至少有一个绝对值不小于二，向量 $(2,0)$ 达到二。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch20-2}]
+\textbf{证明整数格中非零最短向量存在。}
+
+取任一非零格点长度为半径，闭球在逆基变换下有界，只含有限个整数点。
+有限非空候选可取最小。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch20-3}]
+\textbf{由凸体定理给出二维圆盘半径条件。}
+
+若 $\pi R^2>4D$，圆盘包含非零格点，即 $R>2\sqrt{D/\pi}$ 足够。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch20-4}]
+\textbf{当模数为六十四时，两个误差绝对值各至多七，和能否正确舍入？}
+
+总误差至多十四，严格小于十六，故能。
+若各为八就可能在分界点。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch20-5}]
+\textbf{取 $\delta=3/4$，证明约简首向量长至多为最短长度的 $2^{(n-1)/2}$ 倍。}
+
+约简条件给 $\|b_i^*\|^2\ge\|b_{i-1}^*\|^2/2$。
+任一非零整组合取最后一个非零系数位置 $j$，正交投影长度至少 $\|b_j^*\|$。
+逐项回推即得。
+
+写 $v=\sum_{i=1}^j z_i b_i$，$z_j$ 为非零整数。
+向前 $j-1$ 个基向量张成空间的正交补投影，前面所有项消失，最后一项留下 $z_jb_j^*$。
+所以 $\|v\|\ge |z_j|\|b_j^*\|\ge\|b_j^*\|$。
+另一方面，大小约简给 $|\mu_{i,i-1}|\le1/2$，Lovász 条件给相邻残量平方比至少为 $3/4-\mu_{i,i-1}^2\ge1/2$。
+连乘后得 $\|b_1\|\le2^{(j-1)/2}\|v\|$。
+令 $v$ 为最短非零向量，再用 $j\le n$ 即完成证明。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch20-6}]
+\textbf{结合“二维整数换基与体积核对”程序，在程序中继续约简到正交基。}
+
+先交换 $u,w$，再将长向量 $u$ 加上 $10w$ 得 $(0,1)$。
+结果基向量互相正交、长度均一，行列式绝对值仍为一。
+\end{solution}
+
+\begin{pythoncode}
+u,w = (10,1),(-1,0)
+z = tuple(a+10*b for a,b in zip(u,w))
+assert z==(0,1)
+assert abs(w[0]*z[1]-w[1]*z[0])==1
+assert sum(a*b for a,b in zip(w,z))==0
+\end{pythoncode}

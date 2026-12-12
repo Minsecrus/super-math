@@ -1,0 +1,57 @@
+\section*{第 2 章}
+
+\begin{solution}[\ref{ex:ch2-1}]
+\textbf{列出前五个 Catalan 数。}
+
+从一开始，以左右子树规模和为 $n-1$ 作卷积，依次得 $1,1,2,5,14$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch2-2}]
+\textbf{求 $(1-3z)^{-2}$ 的系数。}
+
+几何级数求导后除三，得 $(n+1)3^n$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch2-3}]
+\textbf{求 $1/(1-z^3)$ 的所有主奇点及系数。}
+
+三次单位根均为简单极点。
+三个几何级数 $1/(1-\omega z)$ 取平均，系数在三的倍数处为一，其余为零。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch2-4}]
+\textbf{为何树的方程不能取另一个根？}
+
+正号分子在零处等于二，除以 $2z$ 后出现负一次项，不属于普通生成函数环。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch2-5}]
+\textbf{证明 $C_n/4^n$ 的级数和为二。}
+
+对 $0<r<1/4$ 先用根式计算 $C(r)$。
+令 $r$ 单调趋近边界，非负项允许交换极限与求和，右端趋于二。
+
+可把交换极限的理由拆成两个不等式。
+取任意 $m$，有 $\sum_{n=0}^m C_n r^n\le C(r)$，先令 $r$ 趋于 $1/4$，再令 $m$ 趋于无穷，得边界和至多二。
+反过来，对于所有内点 $r$，边界和逐项控制 $C(r)$，取上确界得其至少为二。
+有限和这一步很重要，直接将 $1/4$ 代入形式级数恒等式还需要证明收敛。
+还可用渐近式查看截断精度，因 $C_n/4^n\sim1/(\sqrt\pi n^{3/2})$，截到第 $m$ 项的尾和约为 $2/\sqrt{\pi m}$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch2-6}]
+\textbf{结合“用整数递推检验归一化比值”程序，修改实验估计相对误差首项。}
+
+逐步加倍 $n$ 并输出 $n(r-1)$。
+中心二项式 Stirling 修正为 $1-1/(8n)+O(n^{-2})$，再乘 $n/(n+1)$，预期极限 $-9/8$。
+\end{solution}
+
+\begin{pythoncode}
+from math import comb,pi,sqrt
+def error(n):
+    c = comb(2*n,n)//(n+1)
+    r = c/4**n*n**1.5*sqrt(pi)
+    return n*(r-1)
+for n in (64,128,256,512):
+    print(n,error(n))
+assert abs(error(512)+9/8)<.003
+\end{pythoncode}

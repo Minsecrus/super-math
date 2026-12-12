@@ -1,0 +1,82 @@
+\section*{第 5 章}
+
+\begin{solution}[\ref{ex:ch5-1}]
+\textbf{写出 $T_3$ 并找出首一化后的四个交替极值点。}
+
+递推给 $T_3=4x^3-3x$。
+除四后，在 $1,1/2,-1/2,-1$ 的函数值依次为 $1/4,-1/4,1/4,-1/4$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch5-2}]
+\textbf{在 $[-1,1]$ 上推导两点 Gauss–Legendre 公式。}
+
+对称性给节点 $\pm a$ 和相同权重。
+对常数精确迫使两权均为一，对平方精确要求 $2a^2=2/3$，故 $a=1/\sqrt3$。
+奇次项自动精确。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch5-3}]
+\textbf{说明 $n$ 点高斯求积为何不能对所有 $2n$ 次多项式精确。}
+
+取节点多项式的平方。
+它在每个节点都是零，但在正权区间上积分严格为正，故任何使用这些节点函数值的加权和都失败。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch5-4}]
+\textbf{证明高斯求积的权重均为正。}
+
+第 $j$ 个 Lagrange 基函数的平方次数至多 $2n-2$，公式精确。
+它在所有节点的值只有第 $j$ 个为一，因此该权等于一个非零平方函数的正权积分。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch5-5}]
+\textbf{若 $f$ 为 Lipschitz 函数且常数为 $L$，改进 Bernstein 逼近误差估计。}
+
+由 Lipschitz 性，误差至多为 $L\mathbb E\lvert K/n-x\rvert$。
+Cauchy 不等式将其控制在 $L\sqrt{x(1-x)/n}$，再取上界得 $L/(2\sqrt n)$。
+
+在整个 Lipschitz 类上，能否把这个上界中的 $n^{-1/2}$ 换成 $n^{-1}$？
+取 $f(x)=\lvert x-1/2\rvert$，只看尖点处的误差。
+令 $n=2m$，由二项分布的对称性，
+\[
+B_{2m}f(1/2)=\frac{1}{m4^m}
+\sum_{j=m+1}^{2m}(j-m)\binom{2m}{j}.
+\]
+利用相邻两项之差
+\[
+(j-m)\binom{2m}{j}
+=m\left(\binom{2m-1}{j-1}-\binom{2m-1}{j}\right)
+\]
+作望远镜求和，约定超过上标的二项式系数为零。
+得到的值为 $\binom{2m}{m}/(2\cdot4^m)$。
+由 Stirling 公式，它等价于 $1/(2\sqrt{\pi m})$。
+原函数在该点恰为零，因而这一点的误差就已经达到上述阶数。
+要对这种逼近算子得到更快的一致收敛率，还须增加光滑性条件。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch5-6}]
+\textbf{结合“比较两种节点与重心有理逼近”程序，把代码中的二十次插值改成十次，比较两种节点对增加次数的反应。}
+
+将节点数改为十一，余弦分母改十，打印三种误差。
+等距误差约为 $1.92$，增至二十次后约为 $59.8$。
+余弦节点误差约从 $0.132$ 降至 $0.0177$。
+有理式的误差保持在舍入量级附近。
+\end{solution}
+
+\begin{pythoncode}
+import numpy as np
+import scipy.interpolate as ip
+z = np.linspace(-1,1,4001)
+def f(x):
+    return 1/(1+25*x*x)
+def err(p):
+    return np.max(abs(p(z)-f(z)))
+for n in (10,20):
+    x = np.linspace(-1,1,n+1)
+    y = np.cos(np.arange(n+1)*np.pi/n)
+    a = err(ip.BarycentricInterpolator(x,f(x)))
+    b = err(ip.BarycentricInterpolator(y,f(y)))
+    c = err(ip.AAA(x,f(x)))
+    print(n,a,b,c)
+    assert a > b > c and c < 1e-9
+\end{pythoncode}

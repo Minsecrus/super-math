@@ -1,0 +1,220 @@
+\chapter{形式语言、时序逻辑与不可计算性}\label{ch:11}
+
+\begin{intuition}
+读到一半的输入时，机器能丢掉多少历史？
+检查二进制数能否被三整除，记录余数就足够。
+检查任意长的左右括号是否配对，则必须分清尚未闭合的层数。
+\end{intuition}
+
+\section{右同余}\label{sec:ch11-machines}
+
+\begin{definition}[右同余]\label{def:ch11-machines}\idxtarget{idx:ch11-machines}
+语言 $L$ 上令 $u\sim v$ 当且仅当对每个后缀 $w$，$uw\in L$ 与 $vw\in L$ 等价。
+任何字母附在两者右侧后仍等价。
+\idxtarget{idx:ch11-deterministic-finite-automaton}确定有限自动机由初态、逐字母转移和接受态集指定。
+\end{definition}
+
+\begin{theorem}[Myhill–Nerode 判据]\label{thm:ch11-machines}
+\idxtarget{idx:ch11-right-congruence}语言可由有限自动机识别当且仅当右同余有有限指数，最少状态数等于等价类数。
+\end{theorem}
+
+\begin{proof}
+任意到达相同状态的两段前缀对所有后缀反应相同，因此状态数至少为类数。
+反向以类为状态，空字类为初态，读 $a$ 到 $[ua]$，右同余保证良定义。
+用空后缀知类内接受性一致，归纳得所识别语言正是 $L$。
+\end{proof}
+
+\section{栈与无限行为}\label{sec:ch11-machines-1}
+
+语言 $a^nb^n$ 的不同 $a$ 前缀可用相应数量的 $b$ 区分，却由文法 $S\to aSb\mid\epsilon$ 生成。
+\idxtarget{idx:ch11-pushdown-automaton}下推机用栈保存未匹配数。
+LTL 在一条无限迹上解释时序，如每次请求最终有响应。
+CTL 可在状态处量化分支。
+\idxtarget{idx:ch11-strongly-connected-component}有限系统与否定性质的 Büchi 自动机作积，存在可达且含接受态的有环强连通分量就给出循环反例。
+
+\section{通用模拟与对角线}\label{sec:ch11-machines-2}
+
+\idxtarget{idx:ch11-turing-machine}\idxtarget{idx:ch11-universal-machine}\idxtarget{idx:ch11-transition-table}图灵机的转移表可编码为有限字，通用机逐步解释。
+\idxtarget{idx:ch11-halting}若停机有总判定器 $H$，构造 $D(x)$ 在 $H(x,x)$ 为真时无限循环，否则停机。
+将 $D$ 的编码代回使两种答案均矛盾。
+正例仍可通过模拟半判定。
+两个方向均可半判定时交替模拟即可判定。
+
+\section{描述长度}\label{sec:ch11-machines-3}
+
+固定通用机，令 $C(x)$ 为输出 $x$ 并停机的最短程序长度。
+长度小于 $n-c$ 的程序少于 $2^{n-c}$，因此绝大多数长字无法显著压缩。
+若复杂度可计算，按长度再按字典序寻找首个 $C(x)>m$ 的字只需编码 $m$ 及固定搜索器，长度 $O(\log m)$，对大 $m$ 矛盾。
+
+\section{文法的限制与可用记忆}\label{sec:ch11-machines-4}
+
+右线性产生式 $A\to aB$ 对应一条标号转移，$A\to\epsilon$ 表示可在该状态结束。
+放宽为一般单非终结符左部，就得到上下文无关文法。
+推导 $S\Rightarrow aSb\Rightarrow aaSbb\Rightarrow aabb$ 展示了栈式嵌套。
+更高一层的上下文有关语言对应非确定线性有界自动机，再放开带长即进入递归可枚举语言。
+这些层次比较的是可识别的语言族。
+若问题指定常数内存、一遍读取和允许随机错误，还需重新分析。
+
+\section{从停机规约到语义性质}\label{sec:ch11-machines-5}
+
+设 $\mathcal P$ 为部分可计算函数的一种非平凡性质，先假定处处未定义函数不具有它。
+选一个具有该性质的程序 $Q$。
+给定程序 $M$ 与输入 $w$，有效生成新程序，它在任意输入 $x$ 上先模拟 $M(w)$，若停止就转去执行 $Q(x)$。
+新程序具有该性质当且仅当 $M(w)$ 停止；若空函数具有性质，则改看补性质。
+这就证明 Rice 定理。
+是否含某个字面指令属于语法性质，不能用这个归约断言不可判定。
+
+\section{替换、自应用与递归}\label{sec:ch11-machines-6}
+
+无类型演算中令 $W=\lambda x.xx$，则 $WW$ 一步归约到自身。
+再令
+\[
+  Y=\lambda f.(\lambda x.f(xx))(\lambda x.f(xx)) ,
+\]
+按需展开便有 $Yf$ 与 $f(Yf)$ 可转换。
+用自然数编码、条件分支和不动点可模拟机器的逐步转移。
+反过来机器只须存储有限语法树，按约定顺序查找可约子式并作避捕获替换。
+这里默认能对绑定变量改名。
+卷一第 9 章的简单类型系统禁止直接给 $xx$ 指派普通有限简单类型，这说明递归能力取决于演算的类型约束。
+
+\section{构造与检验}\label{sec:ch11-machines-check}
+
+
+\begin{pitfall}[有限仿真]
+在一百万步内没见到接受态，不足以判定图灵机永远不接受。
+有限确定系统才有由状态数给出的重复界。
+\end{pitfall}
+
+\begin{masterbox}[前后联系]
+卷一第 5 章的余等化子与商构造解释了为何转移能落到等价类上。
+判据中的所有后缀恰好保证商映射与转移可交换。
+\end{masterbox}
+
+\begin{codemirror}[逐位计算余数]
+\begin{rustcode}
+fn main() {
+    for n in 0..256u32 {
+        let mut r = 0;
+        for i in (0..8).rev() {
+            let b = (n >> i) & 1;
+            r = (2*r+b) % 3;
+        }
+        assert_eq!(r,n % 3);
+    }
+}
+\end{rustcode}
+\end{codemirror}
+
+
+\section{每次都能重试是否保证最终完成}\label{sec:ch11-machines-case}
+
+一项打印任务有四个状态。
+零表示等待，下一步一定进入状态一的处理阶段。
+状态一既可能完成而到达三，也可能缺纸而进入状态二。
+状态二补好纸后回到一。
+状态三只有指向自己的边，方便把已完成的执行也写成无限路径。
+假设每次缺纸都能补好，能否宣布从零出发的任务一定完成？
+
+
+让命题 $p$ 只在状态三成立。
+计算树逻辑中，$\mathrm{EF}\,p$ 表示从当前状态出发存在一条路径最终到达 $p$，$\mathrm{AF}\,p$ 表示每条路径最终都到达 $p$。
+这里的最终允许零步，所以状态三也满足这两个公式。
+再加外层的 $\mathrm{AG}$，就要求从起点出发的每条路径上的每个时刻都满足内层公式。
+
+
+用集合运算比较两种到达。
+记 $N(s)$ 为后继集合，定义 $E(X)$ 为至少有一个后继属于 $X$ 的状态，$A(X)$ 为全部后继都在 $X$ 中的状态。
+令 $X_0=\{3\}$，从下式逐轮计算，分别取 $P=E$ 与 $P=A$。
+
+
+\[X_{k+1}=X_k\cup P(X_k).\]
+
+对步数作归纳，第一种集合包含能在至多 $k$ 步内完成的状态，第二种包含无论如何都能在至多 $k$ 步内完成的状态。
+第一种先增加一，再增加零和二。
+第二种连第一轮都无法扩张，因为一仍可转去二。
+对稳定后的第二种集合，外面的每个状态都能选到一个仍在外面的后继。
+不断这样选就构造出永远不到达目标的路径，说明固定点确实捕捉到了全部必然完成的状态。
+
+
+于是从零看，$\mathrm{AG}\,\mathrm{EF}\,p$ 成立，$\mathrm{AF}\,p$ 却失败。
+沿 $0,1,2,1,2,\ldots$ 运行时，每次仍有机会完成，每次又都错过。
+若模型规定最多缺纸一次，必须记住是否已经补过纸。
+另设状态四表示补过纸后再次处理，令二改到四，四只能到三。
+此时零最迟四步完成。
+
+
+程序保留每一轮的集合，既检查原图的两个结论，也检查改图后的最坏步数。
+把重试描述成一个有小概率发生的事件并不会自动删掉图里的无限路径。
+即使独立重试使永不完成的概率为零，逐条路径的承诺仍需要额外假设。
+
+\begin{codemirror}[存在后继与所有后继的固定点]
+\begin{pythoncode}
+g = {0:{1},1:{2,3},2:{1},3:{3}}
+def layers(graph,quant):
+    history = [{3}]
+    while True:
+        x = history[-1]
+        y = x | {s for s,S in graph.items()
+                 if quant(t in x for t in S)}
+        if y == x:
+            return history
+        history.append(y)
+possible = layers(g,any)
+certain = layers(g,all)
+assert possible == [{3},{1,3},set(g)]
+assert certain == [{3}]
+h = g.copy()
+h[2] = {4}
+h[4] = {3}
+sure = layers(h,all)
+assert sure[-1] == set(h)
+assert 0 not in sure[3] and 0 in sure[4]
+\end{pythoncode}
+\end{codemirror}
+
+\section{请求永远没有响应的有限证据}\label{sec:ch11-extension}
+
+把系统的一次执行写成无限字，每个时刻记录当时成立的命题。
+用 $r$ 表示收到请求，$a$ 表示发出响应。
+要求每次请求都在当时或将来某个时刻得到响应，线性时序逻辑公式为 $\mathrm G(r\to\mathrm F a)$。
+同一个响应允许同时满足此前的多次请求。
+若协议要求按编号逐一应答，就还得在模型里保留编号或排队状态。
+
+要找出错的执行，先把公式取反。
+某次请求发生以后再也没有响应，恰好就是
+
+\[\mathrm F(r\land\mathrm G\neg a).\]
+
+这个否定式把两种时间要求分开了。
+外层只需猜一次请求出现的位置，内层却要求从那里开始的所有时刻都不出现响应。
+用两个状态造一台非确定 Büchi 自动机，初态 $q$ 表示仍在寻找，接受态 $w$ 表示已选定一次请求。
+读到任意字母时，$q$ 都可留在原地。
+若当前字母含 $r$ 且不含 $a$，还可改走 $w$。
+从 $w$ 出发，只允许读入不含 $a$ 的字母并返回自身。
+
+一次接受运行必须无穷多次经过 $w$。
+由于从 $w$ 无法返回 $q$，第一次进入它的时刻便是所求的请求位置。
+反过来，若确有一次永远得不到响应的请求，运行可以先忽略其他请求，恰在该处进入 $w$，此后再也不会中断。
+这就证明了自动机接受的无限字与否定式的模型完全一致。
+
+设系统有 $n$ 个状态、$m$ 条有向边，每个状态标有一个字母。
+将系统状态和读完其字母后的自动机状态配对，初始点要先读系统初态的字母。
+沿每条系统边移动时，自动机读入终点的字母。
+乘积图至多有 $2n$ 个顶点、$3m$ 条边。
+若存在接受路径，有限性保证某个接受顶点出现无穷多次，取它的两次出现便截出一段非空闭路。
+反过来，走到这个顶点后反复绕行闭路即可见证失败。
+因此只需寻找从初始点可达且含接受顶点和环的强连通分量。
+
+例如三个状态依次标为空集、$\{r\}$、$\{a\}$，有边 $0\to1\to2\to0$ 及 $1\to1$。
+读完状态一后进入 $w$，沿自环永远停留便是一份反例。
+删掉自环后，任何进入 $w$ 的运行都在下一步读到 $a$ 而中断。
+这个例子也说明，单个接受顶点固然自成强连通分量，若无自环却不足以见证无限运行。
+
+\begin{exercises}
+  \item \label{ex:ch11-1}\easy 偶数个一需要几个状态？
+  \item \label{ex:ch11-2}\easy 区分二进制模三的余数一和二。
+  \item \label{ex:ch11-3}\med 在系统与否定性质自动机的乘积图中，含接受态的可达有环强连通分量为何能给出 Büchi 反例？
+  \item \label{ex:ch11-4}\med 证明停机问题的补集不能半判定。
+  \item \label{ex:ch11-5}\hard 换通用机如何影响最短长度？
+  \item \label{ex:ch11-6}\codeex 结合“逐位计算余数”程序，改写为模五并证明状态最小。
+\end{exercises}

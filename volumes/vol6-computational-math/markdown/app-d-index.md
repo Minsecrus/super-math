@@ -1,0 +1,182 @@
+# 名词索引（英中对照）
+
+- **Absolute stability region** — 绝对稳定域
+- **Acquisition function** — 采集函数
+- **Algebraic multigrid** — 代数多重网格
+- **Algebraic variable** — 代数变量
+- **Amplification factor** — 放大因子
+- **Angular momentum** — 角动量
+- **Asymptotic covariance** — 渐近协方差
+- **Backward error** — 后向误差
+- **Barycentric coordinates** — 重心坐标
+- **Baseline** — 基线
+- **Basis pursuit** — 基追踪
+- **Bayesian optimization** — 贝叶斯优化
+- **Bellman operator** — Bellman 算子
+- **Bending energy** — 弯曲能量
+- **Benign overfitting** — 良性过拟合
+- **Best low-rank approximation** — 最优低秩逼近
+- **Best uniform approximation** — 最佳一致逼近
+- **Boundary element method** — 边界元
+- **Brownian path** — 布朗路径
+- **Central difference** — 中心差分
+- **Chain rule** — 链式法则
+- **Chi-square distribution** — 卡方分布
+- **Classification error rate** — 识别错误率
+- **Coarse space** — 粗空间
+- **Collocation point** — 配点
+- **Column space** — 列空间
+- **Complementary slackness** — 互补松弛
+- **Conductance** — 电导
+- **Confidence interval** — 置信区间
+- **Conjugate gradient method** — 共轭梯度法
+- **Continuity equation** — 连续性方程
+- **Contraction mapping theorem** — 压缩映射定理
+- **Detailed balance** — 细致平衡
+- **Discount factor** — 折扣因子
+- **Double descent** — 双下降
+- **Dual norm** — 对偶范数
+- **Duality gap** — 对偶间隙
+- **Effective sample size** — 有效样本量
+- **Elimination multiplier** — 消元乘子
+- **Empirical risk** — 经验风险
+- **Empirical spectral distribution** — 经验谱分布
+- **Energy norm** — 能量范数
+- **Ensemble Kalman filter** — 集合卡尔曼滤波
+- **Entropic transport** — 熵正则传输
+- **Entropy flux** — 熵通量
+- **Equioscillation** — 等振荡
+- **Essential boundary condition** — 本质边界条件
+- **Euclidean projection** — 欧氏投影
+- **Evidence lower bound** — 证据下界
+- **Exponential family** — 指数族
+- **Extragradient method** — 外梯度法
+- **Fast multipole method** — 快速多极子法
+- **Finite difference method** — 有限差分法
+- **Fisher information** — Fisher 信息
+- **Flux jump** — 通量跳跃
+- **Forward error** — 前向误差
+- **Fused multiply-add** — 融合乘加
+- **Galerkin orthogonality** — Galerkin 正交性
+- **Gaussian isoperimetric inequality** — 高斯等周不等式
+- **Gaussian process** — 高斯过程
+- **Gaussian quadrature node** — 高斯节点
+- **Geodesic** — 测地线
+- **Gradient flow** — 梯度流
+- **Half-space** — 半空间
+- **Hamiltonian** — 哈密顿量
+- **Internal rank** — 内部秩
+- **Joint distribution** — 联合分布
+- **Lazy training** — 惰性训练
+- **Leapfrog integration** — 蛙跳积分
+- **Learning rate** — 学习率
+- **Least squares** — 最小二乘
+- **Leverage score** — 杠杆分数
+- **Likelihood ratio** — 似然比
+- **Linearization** — 线性化
+- **Local refinement** — 局部加密
+- **Local truncation error** — 局部截断误差
+- **Marginal distribution** — 边缘
+- **Mass matrix** — 质量矩阵
+- **Maximal update parametrization** — 最大更新参数化
+- **Maximum likelihood solution** — 极大似然解
+- **Maximum principle** — 极大值原理
+- **Mean coordinates** — 均值坐标
+- **Mean squared error** — 均方误差
+- **Measurement operator** — 测量算子
+- **Minimax problem** — 极小极大问题
+- **Minimax risk** — 极小极大风险
+- **Mirror descent** — 镜像下降
+- **Mixing time** — 混合时间
+- **Modified equation** — 修正方程
+- **Modulus of continuity** — 连续模
+- **Moment generating function** — 矩母函数
+- **Monic polynomial** — 首一多项式
+- **Multilevel Monte Carlo** — 多层蒙特卡洛
+- **Natural gradient** — 自然梯度
+- **Natural spline** — 自然样条
+- **Negative curvature** — 负曲率
+- **Nested dissection** — 嵌套剖分
+- **Neural operator** — 神经算子
+- **Neural tangent kernel** — 神经切线核
+- **Node polynomial** — 节点多项式
+- **Normal derivative** — 法向导数
+- **Normal equations** — 正规方程
+- **Nuclear norm** — 核范数
+- **Null space property** — 零空间性质
+- **Numerical flux** — 数值通量
+- **Numerical rank** — 数值秩
+- **Operator norm** — 算子范数
+- **Optimal coupling** — 最优耦合
+- **Optimal map** — 最优映射
+- **Orthogonal polynomial** — 正交多项式
+- **Orthogonal projection** — 正交投影
+- **Oversampling** — 过采样
+- **Partial pivoting** — 部分选主元
+- **Particle filter** — 粒子滤波
+- **Phase error** — 相位误差
+- **Physics-informed neural network** — 物理信息神经网络
+- **Policy evaluation operator** — 策略评价算子
+- **Policy gradient** — 策略梯度
+- **Posterior distribution** — 后验
+- **Posterior mode** — 后验众数
+- **Preconditioning** — 预条件
+- **Prior distribution** — 先验
+- **Prior variance** — 先验方差
+- **Probability flow ordinary differential equation** — 概率流常微分方程
+- **Probability simplex** — 概率单纯形
+- **Proximal mapping** — 近端映射
+- **Random channel** — 随机通道
+- **Randomized range finding** — 随机值域逼近
+- **Rarefaction wave** — 稀疏波
+- **Reduced cost** — 约化成本
+- **Regret** — 遗憾
+- **Relative condition number** — 相对条件数
+- **Relative entropy** — 相对熵
+- **Reproducing kernel** — 再生核
+- **Residual** — 残差
+- **Restricted isometry** — 限制等距
+- **Retraction** — 回缩
+- **Reverse drift** — 反向漂移
+- **Reverse mode** — 反向模式
+- **Rounding** — 舍入
+- **Sample mean** — 样本均值
+- **Sampling variance** — 抽样方差
+- **Score** — 得分
+- **Secant condition** — 割线条件
+- **Semidefinite programming** — 半定规划
+- **Separating hyperplane** — 分离超平面
+- **Shock wave** — 激波
+- **Significand precision** — 有效位数
+- **Singular value decomposition** — 奇异值分解
+- **Slope** — 斜率
+- **Soft thresholding** — 软阈值
+- **Sparse vector** — 稀疏向量
+- **Stability function** — 稳定函数
+- **Star discrepancy** — 星差异度
+- **Stationary distribution** — 平稳分布
+- **Strict saddle** — 严格鞍点
+- **Strong convexity** — 强凸性
+- **Strong error** — 强误差
+- **Sub-Gaussian random variable** — 亚高斯变量
+- **Sub-Gaussian tail bound** — 亚高斯尾界
+- **Subgradient** — 次梯度
+- **Sufficient statistic** — 充分统计量
+- **Support set** — 支撑集
+- **Tangent vector** — 切向量
+- **Tensor train** — 张量列车
+- **Terminal cost** — 终端成本
+- **Total unimodularity** — 全幺模
+- **Total variation distance** — 总变差距离
+- **Transition matrix** — 转移矩阵
+- **Transport cost** — 运输成本
+- **Truncation** — 截断
+- **Uniform deviation** — 一致偏差
+- **Union bound** — 并界
+- **Uniqueness certificate** — 唯一性证书
+- **Upwind scheme** — 迎风格式
+- **Vanishing moment** — 消失矩
+- **Variance proxy** — 方差代理
+- **Weak duality** — 弱对偶
+- **Weak error** — 弱误差
+- **Weak form** — 弱形式

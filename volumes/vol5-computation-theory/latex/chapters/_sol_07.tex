@@ -1,0 +1,60 @@
+\section*{第 7 章}
+
+\begin{solution}[\ref{ex:ch7-1}]
+\textbf{单链容量为三、五、二，最大流是多少？}
+
+全链送二，末弧割容量二，上下界相同。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch7-2}]
+\textbf{势重权是否改变环权？}
+
+每个顶点势一正一负恰相消，环权不变。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch7-3}]
+\textbf{证明任意匹配不大于任意点覆盖。}
+
+每条匹配边至少选一个覆盖点，匹配边不交，所选点彼此不同。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch7-4}]
+\textbf{给出 Hall 条件失效的最小非平凡例子，要求左点均有邻居。}
+
+两左点共享唯一右点。
+单点均可匹配，两点的邻集只有一点，亏缺一。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch7-5}]
+\textbf{证明二部图中最大匹配留下的左点数恰等于最大亏缺。}
+
+固定割内左集 $U$，割内右集最省选 $N(U)$，容量为 $|L|-|U|+|N(U)|$。
+最小化并从 $|L|$ 减去即得 $\max_U(|U|-|N(U)|)$。
+
+例如左侧有 $a,b,c,d$，其中 $a,b,c$ 只能去岗位 $1,2$，而 $d$ 可去 $2,3$。
+选前三人作 $U$ 有亏缺一，故匹配至多三条。
+安排 $a$ 到 $1$、$b$ 到 $2$、$d$ 到 $3$ 就达到界。
+这个构造同时给出了两个独立可查的证书。
+还须说明割的选择为何不遗漏更优方案。
+把所有左点排在汇侧就有容量 $|L|$ 的割，故最小割不会切过容量大于总点数的中间弧。
+一旦选定 $U$，其邻点都必须留在源侧，其余右点留在源侧只会增加费用。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch7-6}]
+\textbf{结合“对两份工作执行交替改派”程序，加入第三人也只做第一份工作，记录失败原因。}
+
+追加邻表 $[0]$，第三次搜索访问工作零后不能再次访问。
+乙和新人的邻集只有零，亏缺一。
+已得的两个匹配即为最优。
+\end{solution}
+
+\begin{pythoncode}
+from itertools import product
+A = [[0,1],[0],[0]]
+m = 0
+for p in product(*[x+[None] for x in A]):
+    chosen = [i for i in p if i is not None]
+    if len(chosen)==len(set(chosen)):
+        m = max(m,len(chosen))
+assert m==2
+\end{pythoncode}

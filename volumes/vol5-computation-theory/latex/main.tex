@@ -1,0 +1,94 @@
+% ============================================================================
+% main.tex — 《超级计算理论：组合、逻辑、复杂度与现代密码》瑞士网格双栏版主文档
+% 编译命令：xelatex main.tex && xelatex main.tex
+% ============================================================================
+\ifdefined\catcompact\else\def\catcompact{1}\fi
+\ifnum\catcompact=1
+  \documentclass[UTF8,fontset=none,twocolumn,openany]{ctexbook}
+\else
+  \documentclass[UTF8,fontset=none,oneside,openany,zihao=5]{ctexbook}
+\fi
+
+\input{preamble}
+
+\begin{document}
+
+% ============================================================================
+% 封面页（单栏：瑞士极简黑白几何设计，复用 cover.tex）
+% ============================================================================
+\frontmatter
+\onecolumn
+\input{cover}
+
+% ============================================================================
+% 前言（单栏精读）与双栏紧凑目录
+% ============================================================================
+\clearpage
+\pagestyle{plain}
+\IfFileExists{chapters/00_preface.tex}{\input{chapters/00_preface}}{}
+
+\clearpage
+\makeatletter
+\begin{multicols}{2}[\chapter*{\contentsname}\markboth{\contentsname}{\contentsname}]
+  \ifnum\catcompact=1\linespread{1.035}\fi
+  \small
+  \@starttoc{toc}
+\end{multicols}
+\clearpage
+\makeatother
+
+% ============================================================================
+% 正文部分（8pt 双栏，展开 \mainmatter 避免 \cleardoublepage 空白页）
+% ============================================================================
+\makeatletter
+\ifnum\catcompact=1
+  \twocolumn
+\else
+  \onecolumn
+\fi
+\@mainmattertrue
+\pagenumbering{arabic}
+\makeatother
+\pagestyle{fancy}
+\ifnum\catcompact=1\linespread{1.22}\selectfont\fi
+
+\partpage{计数组合与解析组合学}{同一条递推有两种读法。把生成函数当作形式对象，可以提取精确计数。将它看成复函数，奇点位置和局部形状又决定大规模增长率。}
+\input{chapters/01_series}
+\input{chapters/02_asymptotics}
+\partpage{极值、概率、加性组合与谱图论}{从三角形和孤立点开始，依次用度数、随机见证、字符与特征向量研究全局结构。注意区分存在一个好构造与随机抽取几乎必然成功。}
+\input{chapters/03_extremal}
+\input{chapters/04_random}
+\input{chapters/05_fourier}
+\input{chapters/06_spectral}
+\partpage{组合优化、近似算法与博弈}{一组可行选择还需要最优性的证据。割、交换和边际收益分别给出精确解或近似保证。参与者各有目标时，还须考察单方偏离的收益。}
+\input{chapters/07_flow}
+\input{chapters/08_greedy}
+\input{chapters/09_games}
+\partpage{数理逻辑、证明论与可计算性}{公式、证明、程序都是有限记号串，却可以谈论无限对象。先看紧致性如何借助证明的有限性，再考察通用模拟为何存在不可判定的边界。}
+\input{chapters/10_logic}
+\input{chapters/11_machines}
+\partpage{计算复杂度与量子信息}{同一个问题可按时间、空间、通信量、随机位和量子查询分别计价。每给出一项界，先问算法能读取什么，允许何种误差。}
+\input{chapters/12_classes}
+\input{chapters/13_lower}
+\input{chapters/14_counting}
+\input{chapters/15_proofs}
+\input{chapters/16_quantum}
+\partpage{代数算法、编码与现代密码}{从同一个多项式在不同点的取值出发，考察精确卷积、冗余纠错和阈值隐私。最后引入格基和噪声，区分代数正确性与计算困难假设。}
+\input{chapters/17_ntt}
+\input{chapters/18_coding}
+\input{chapters/19_privacy}
+\input{chapters/20_lattices}
+
+\onecolumn
+\appendix
+\ctexset{
+  chapter = {
+    name = {附录\texorpdfstring{\,}{ },},
+    number = \Alph{chapter},
+  }
+}
+\input{chapters/app_a_glossary}
+\input{chapters/app_b_reading_guide}
+\backmatter
+\input{chapters/app_d_index}
+\end{document}

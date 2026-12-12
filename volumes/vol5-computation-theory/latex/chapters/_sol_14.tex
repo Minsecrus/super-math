@@ -1,0 +1,59 @@
+\section*{第 14 章}
+
+\begin{solution}[\ref{ex:ch14-1}]
+\textbf{全一矩阵的积和式是多少？}
+
+每个置换贡献一，共 $n!$ 项。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch14-2}]
+\textbf{二阶情形与行列式差多少？}
+
+相减消去主对角积，余 $2a_{12}a_{21}$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch14-3}]
+\textbf{证明块对角矩阵的积和式可乘。}
+
+跨块选择贡献零，保留的置换恰为两块上独立置换的配对，和分解为积。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch14-4}]
+\textbf{如何把 Ryser 的算术操作降到 $O(n2^n)$？}
+
+按 Gray 码遍历子集，相邻只差一列。
+每步更新所有行和并重新作乘积，各用线性次操作。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch14-5}]
+\textbf{证明有精确计数器时可均匀采样满足赋值。}
+
+按首位分别为零、一的解数比例选位，固定后递归。
+沿任一完整解路径条件概率望远镜相消得总解数的倒数。
+总数零时报告无解。
+
+取公式 $x\lor y$ 作检验，它有三个满足赋值。
+首位为零时只剩一个解，首位为一时有两个解。
+所以第一步以 $1/3$ 的概率选零，并在这条分支上必选 $y=1$。
+其余概率分到 $x=1$ 的分支后再等分，三个叶的概率都是 $1/3$。
+若在每个还可满足的分支间等概率选，结果变成 $1/2,1/4,1/4$。
+实现有理概率 $a/b$ 时可取 $\lceil\log_2 b\rceil$ 个随机位，读成非负整数，达到 $b$ 就拒绝重抽，小于 $a$ 则选第一支。
+每次接受概率超过一半，期望尝试次数小于二。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch14-6}]
+\textbf{结合“逐子集计算去对角三阶矩阵”程序，验证四阶错排。}
+
+对角填零，其余填一。
+由容斥 $24-24+12-4+1=9$，程序的十六项带符号求和也应得九。
+\end{solution}
+
+\begin{pythoncode}
+from itertools import permutations
+from math import prod
+n = 4
+a = [[int(i!=j) for j in range(n)] for i in range(n)]
+p = sum(prod(a[i][j] for i,j in enumerate(s))
+        for s in permutations(range(n)))
+assert p==9
+\end{pythoncode}

@@ -1,0 +1,208 @@
+\chapter{熵、信道容量与纠错码}\label{ch:18}
+
+\begin{intuition}
+通信时既希望消除多余比特，又希望加进足够的冗余。
+前者利用信源的不均匀性，后者对付信道的不可靠性。
+把消息先压缩再编码，就能分别衡量两种代价。
+\end{intuition}
+
+\section{码与距离}\label{sec:ch18-coding}
+
+\begin{definition}[码与距离]\label{def:ch18-coding}\idxtarget{idx:ch18-coding}
+在 $q$ 元字母表的长 $n$ 字中取子集 $C$。
+两字不同位置数称为 Hamming 距离，最小距离 $d$ 在不同码字间取最小。
+\idxtarget{idx:ch18-linear-code}线性码是有限域上的子空间，此时 $d$ 为非零码字的最小重量。
+\end{definition}
+
+\begin{theorem}[球界与穿孔界]\label{thm:ch18-coding}
+取 $t=\lfloor(d-1)/2\rfloor$。
+\idxtarget{idx:ch18-unique-decoding}半径 $t$ 的球内可以唯一译码，并有 $|C|\sum_{j=0}^{t}\binom nj(q-1)^j\le q^n$，以及 $|C|\le q^{n-d+1}$。
+\end{theorem}
+
+\begin{proof}
+若一点属于两个球，三角不等式给中心距离至多 $2t<d$，矛盾。
+一个球按改动位置数分层计数，所有球大小之和不超过空间大小。
+再删去任意 $d-1$ 位，不同码字仍不同，故向剩下坐标的投影单射，得到 Singleton 界。
+\end{proof}
+
+\section{多项式求值码}\label{sec:ch18-coding-1}
+
+取 $1\le k\le n$，选域上 $n$ 个不同点，发送次数小于 $k$ 的多项式在这些点的值。
+不同多项式之差最多有 $k-1$ 个根，故距离至少 $n-k+1$，穿孔界迫使取等。
+\idxtarget{idx:ch18-erasure}已知擦除位置时任意 $k$ 点可插值。
+\idxtarget{idx:ch18-error-locator-polynomial}未知位置时可同时寻找错误定位多项式 $E$ 与 $Q=Ef$，令 $Q(x_i)=E(x_i)y_i$，便把非线性问题改成线性方程。
+
+\section{前缀码与信源熵}\label{sec:ch18-coding-2}
+
+\idxtarget{idx:ch18-prefix-code}二元前缀码的叶子对应不交二进区间，故 $K=\sum 2^{-\ell_i}\le1$。
+用 $q_i=2^{-\ell_i}/K$ 写平均长度为 $H(p)+D(p\|q)-\log_2 K$，其中 $H=-\sum p_i\log_2p_i$，散度非负。
+取长度为 $-\log_2p_i$ 的上整可使平均小于熵加一，零概率项略去。
+
+\section{典型错误与最坏错误}\label{sec:ch18-coding-3}
+
+\idxtarget{idx:ch18-binary-symmetric-channel}无记忆二元对称信道独立以概率 $p$ 翻转。
+互信息为输出熵减去二元熵 $h_2(p)$，均匀输入使输出熵为一，容量为 $1-h_2(p)$。
+\idxtarget{idx:ch18-channel-coding-theorem}信道编码定理保证低于容量的速率可使平均错误率趋零。
+\idxtarget{idx:ch18-list-decoding}列表译码则允许返回有界多个候选，越过唯一译码半径时仍有意义。
+
+\section{从共轭零点到代数曲线}\label{sec:ch18-coding-4}
+
+长度 $n$ 与 $q$ 互素时，在扩域中取 $n$ 次本原根 $\alpha$。
+系数在 $\mathbb F_q$ 的多项式若在 $\alpha^j$ 处为零，在 $\alpha^{qj}$ 处也为零。
+反复乘 $q$ 模 $n$ 得到分圆陪集。
+二元长七时指数一带出二、四。
+BCH 码令连续 $\delta-1$ 个幂为零点。
+若非零字重量 $w<\delta$，取前 $w$ 个校验，得到由互异非零定位元组成的 Vandermonde 系统，列再乘非零因子，迫使全部非零系数为零，矛盾。
+更一般地，卷三第 13 章的曲线上取与除子 $G$ 支撑不交的 $n$ 个有理点。
+若 $\deg G<n$，则 $L(G)$ 中非零函数至多在 $\deg G$ 个求值点上消失，故代数几何码的距离至少 $n-\deg G$，维数由 Riemann–Roch 给下界 $\deg G+1-g$。
+
+\section{从唯一解到候选列表}\label{sec:ch18-coding-5}
+
+对接收点 $(x_i,y_i)$ 构造非零二元多项式 $Q$，给 $X,Y$ 分别赋权一和 $k-1$。
+若加权次数至多 $D$，代入次数小于 $k$ 的 $f$ 后，单变量次数至多 $D$。
+令 $Q$ 在每个接收点的消失重数至少 $s$，可通过消去局部展开中总次数小于 $s$ 的项施加线性约束。
+若 $f$ 在 $a$ 个位置吻合且 $as>D$，则 $Q(X,f(X))$ 恒为零，故 $Y-f(X)$ 是因子。
+Guruswami–Sudan 方法用未知单项式数大于 $ns(s+1)/2$ 来保证存在非零解，再分解并筛选候选码字。
+
+\section{稀疏校验、极化与局部读取}\label{sec:ch18-coding-6}
+
+在擦除信道上，LDPC 的 Tanner 图把变量连到它参与的奇偶约束。
+只剩一个未知量的校验可以补回该位并通知相邻校验。
+若所有剩余校验至少邻接两个未知位，迭代就停在停止集上。
+对擦除率 $\epsilon$ 的两路独立信道，极化变换发送 $u_1+u_2,u_2$。
+先解第一位需要两路都好，擦除率为 $2\epsilon-\epsilon^2$。
+已知第一位再解第二位，只要一路好即可，擦除率为 $\epsilon^2$。
+平均不变，差异增加。
+局部可译码关心读取一个消息位的查询量，例如在字符码中用随机 $x$ 与 $x+e_i$ 的符号乘积即可还原第 $i$ 位，错误比例为 $\epsilon$ 时失败概率至多 $2\epsilon$。
+
+\section{构造与检验}\label{sec:ch18-coding-check}
+
+
+\begin{pitfall}[擦除与错误]
+两字相距三，已知两处擦除仍可区分，但两个未知错误可能将接收字推得更靠近另一中心。
+\end{pitfall}
+
+\begin{masterbox}[前后联系]
+第 17 章的求值映射在此留下冗余。
+卷六第 19 章将同一互信息量用于证明数据不足时任何判别方法都可能出错。
+\end{masterbox}
+
+\begin{codemirror}[枚举五元域上全部一次及常数多项式]
+\begin{pythoncode}
+from itertools import product, combinations
+C = [tuple((a*x+b)%5 for x in range(5))
+     for a,b in product(range(5),repeat=2)]
+def dist(u,v):
+    return sum(x!=y for x,y in zip(u,v))
+assert min(dist(x,y) for x,y in combinations(C,2))==4
+\end{pythoncode}
+\end{codemirror}
+
+
+\section{两个符号合起来编码能省多少}\label{sec:ch18-coding-case}
+
+一台仪器每次报告 $A,B,C$ 三个符号之一，概率依次为 $0.6,0.3,0.1$。
+各次报告相互独立。
+若给每个符号单独分配二进制前缀码，可以把 $A$ 编成 $0$，把 $B,C$ 分别编成 $10,11$。
+平均每次要发 $0.6+2\cdot0.4=1.4$ 位。
+信源熵约为 $1.29546$ 位，差额能否靠两次合报来缩小？
+
+
+两次合报时，按字典序排出九个有序符号对。
+把概率统一乘一百作为整数权，依次是 $36,18,6,18,9,3,6,3,1$。
+画一棵二叉树，让叶子代表符号对，左、右分支各发一位。
+叶子深度就是码长。
+只要叶子互不为祖先，接收者一到叶子便能确定一对符号，随后回到根继续读。
+
+
+采用 Huffman 合并。
+每次取出最轻的两个结点，合成一个权为两者之和的父结点，再放回候选集。
+为什么这样选？
+所有正权叶子的最优树中不会有只有一个孩子的内部结点，删去这样的层会使代价下降。
+最深处总有一对兄弟叶。
+若其中放了较大权，可以同较浅的轻叶交换，较大权缩短的代价至少抵消较小权增长的代价。
+于是可令最轻两叶成为最深兄弟，收缩后只需解规模小一的同类问题。
+
+
+每合并一次，下面所有叶子的码长都增加一，故把历次父结点的权相加，就得到加权总码长。
+本例新权依次为 $4,7,12,16,28,36,64,100$，总计二百六十七。
+平均每对用 $2.67$ 位，每次用 $1.335$ 位。
+相对于逐个发送，平均每一千次报告少发六十五位，代价是先到的符号可能需要等待下一个符号。
+
+
+程序在权相同时优先取较早加入的结点，用叶深重新计算代价，再检查 Kraft 和等于一。
+若继续把 $m$ 个符号合报，给每块概率 $p$ 分配长度 $\lceil-\log_2 p\rceil$，所需 Kraft 和不超过一。
+最优树不会比这个可行方案更差，故平均每符号冗余小于 $1/m$ 位。
+不过候选叶数已达 $3^m$，而且以上节省没有包括传输码表、标明分块规则或处理末尾缺少一个符号的开销。
+
+\begin{codemirror}[用两种方式计算树的平均码长]
+\begin{pythoncode}
+from heapq import heapify, heappop, heappush
+from itertools import product
+from fractions import Fraction
+from math import log2
+w = [6,3,1]
+weights = [a*b for a,b in product(w,repeat=2)]
+q = [(a,i,[i]) for i,a in enumerate(weights)]
+heapify(q)
+length = [0]*9
+added = []
+for i in range(9,17):
+    a,_,x = heappop(q)
+    b,_,y = heappop(q)
+    for j in x+y:
+        length[j] += 1
+    added.append(a+b)
+    heappush(q,(a+b,i,x+y))
+assert added == [4,7,12,16,28,36,64,100]
+total = sum(a*d for a,d in zip(weights,length))
+assert total == sum(added) == 267
+assert sum(Fraction(1,2**d) for d in length)==1
+H = -sum(a/10*log2(a/10) for a in w)
+assert H < total/200 < 1.4
+\end{pythoncode}
+\end{codemirror}
+
+\section{擦除信道的两极为何吸走全部质量}\label{sec:ch18-extension}
+
+对一条擦除概率为 $z$ 的二元擦除信道，取两个独立副本，输入 $u_1+u_2$ 和 $u_2$，加法按模二计算。
+先译 $u_1$ 时两个输出缺一不可，擦除概率为 $2z-z^2$。
+在已知 $u_1$ 的条件下译 $u_2$，两个输出只要有一个可见就够了，擦除概率为 $z^2$。
+二者的平均仍为 $z$。
+一次变换增加了差异，却还不能保证反复变换后中间地带会消失。
+
+从初始擦除率 $Z_0=\epsilon$ 出发，在每一级独立等概率选择两个分支之一。
+深度 $n$ 的每个叶子被选中的概率恰为 $2^{-n}$，所以随机变量 $Z_n$ 的分布就给出了各类合成信道在整棵树中的比例。
+给定当前值 $z$，下一步可以统一写成
+
+\[Z_{n+1}=z\pm z(1-z).\]
+
+条件均值仍是 $z$，故每层的平均擦除率恒为 $\epsilon$。
+把上式平方再取条件均值，交叉项恰好消掉，得到二阶矩的增量。
+记 $V_n=Z_n(1-Z_n)$，则
+
+\[\mathbb E Z_{n+1}^2-\mathbb E Z_n^2=\mathbb E V_n^2.\]
+
+左端逐项相加时只剩首尾两项，并且 $Z_n^2\le1$。
+于是非负级数 $\sum_n\mathbb E V_n^2$ 有限，其通项必趋于零。
+任取 $0<\delta<1/2$，若 $Z_n$ 落在 $[\delta,1-\delta]$，就有 $V_n\ge\delta(1-\delta)$。
+故处于中段的比例至多为 $\mathbb E V_n^2/[\delta(1-\delta)]^2$，趋于零。
+
+还需确定分到两端的比例。
+将 $Z_n$ 换成指示量 $B_n=\mathbf1_{\{Z_n>1/2\}}$，逐点有 $|Z_n-B_n|\le2V_n$。
+由柯西不等式，平均替换误差至多 $2\sqrt{\mathbb E V_n^2}$，也趋于零。
+于是坏端所占比例趋于 $\epsilon$，好端趋于 $1-\epsilon$。
+
+例如初始值为一半，两轮后的四个值是 $1/16,7/16,9/16,15/16$。
+平均依旧是一半，已有两条信道相当接近端点。
+上面的证明适用于固定阈值。
+若希望整块译码失败概率也趋于零，还要控制随块长缩小的阈值和所有信息位的累计错误。
+
+\begin{exercises}
+  \item \label{ex:ch18-1}\easy 三位重复码能纠正几位错误？
+  \item \label{ex:ch18-2}\easy 信源的三个符号概率依次为一半、四分之一、四分之一。求二元前缀码的最短平均码长。
+  \item \label{ex:ch18-3}\med 证明二元长七、距离三的码至多有十六个码字。
+  \item \label{ex:ch18-4}\med 为何线性码只需搜索非零码字？
+  \item \label{ex:ch18-5}\hard 证明当 $n\ge k+2t$ 时错误定位法的任意非零解都恢复原多项式。
+  \item \label{ex:ch18-6}\codeex 结合“枚举五元域上全部一次及常数多项式”程序，删去最后一位后重算距离和码字数。
+\end{exercises}

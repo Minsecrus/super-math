@@ -1,0 +1,55 @@
+\section*{第 13 章}
+
+\begin{solution}[\ref{ex:ch13-1}]
+\textbf{通信深度三最多有几个叶？}
+
+每层至多翻倍，故最多八个。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch13-2}]
+\textbf{给出等值的 $n+1$ 位协议。}
+
+甲发送全部输入，乙比较后回传一位，双方据此输出。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch13-3}]
+\textbf{证明随机内积碰撞率。}
+
+固定差向量的一处非零坐标，将随机串按该位翻转配对。
+每对内积恰一为零。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch13-4}]
+\textbf{为什么归结是可靠的？}
+
+若结论假，两个剩余子句均假，前提分别迫使 $x$ 真、假，不可能同时成立。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch13-5}]
+\textbf{用单色矩形直接证明等值下界。}
+
+一叶若包含两对不同的相等输入，交叉配对也属于此叶却不相等。
+故每个一叶至多覆盖一个对角元，至少需要 $2^n$ 叶。
+
+在本章双方均应知道输出的模型里，还能把下界精确提高到 $n+1$ 位，假定 $n\ge1$。
+对角线上的 $2^n$ 对输入已经占满深度 $n$ 的二叉树所能容纳的所有叶，且这些叶都标一。
+然而不同的输入串确实存在，至少还需要一个标零的叶。
+因此深度至少是 $\lceil\log_2(2^n+1)\rceil=n+1$。
+让甲发送整串，乙比较后回送一位即达界。
+若只要求乙输出，则最后一位可以省去，这时输出依赖乙的私有输入，先前共同输出叶的计数须相应调整。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch13-6}]
+\textbf{结合“计算内积相位矩阵的秩”程序，把实验提升到四位，解释非对角项。}
+
+两处循环上界改十六，期望矩阵改为十六倍单位阵。
+两行内积为非零字符在全空间的和，逐对抵消。
+相位输出仍为单色常数，故秩论证同样适用。
+\end{solution}
+
+\begin{pythoncode}
+import numpy as np
+H = np.array([[(-1)**((x&y).bit_count())
+               for x in range(16)] for y in range(16)])
+assert np.array_equal(H@H.T,16*np.eye(16))
+\end{pythoncode}

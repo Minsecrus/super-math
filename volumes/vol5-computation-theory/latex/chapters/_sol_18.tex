@@ -1,0 +1,56 @@
+\section*{第 18 章}
+
+\begin{solution}[\ref{ex:ch18-1}]
+\textbf{三位重复码能纠正几位错误？}
+
+最小距离三，半径一的两个球不交，能纠一位。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch18-2}]
+\textbf{信源的三个符号概率依次为一半、四分之一、四分之一。求二元前缀码的最短平均码长。}
+
+熵为一点五，选码字零、一零、一一达到该值。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch18-3}]
+\textbf{证明二元长七、距离三的码至多有十六个码字。}
+
+半径一球大小八，空间共一百二十八个字，相除得十六。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch18-4}]
+\textbf{为何线性码只需搜索非零码字？}
+
+任意两码字的差仍在码中，其重量正是二者距离。
+反过来任一非零字可与零字配对。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch18-5}]
+\textbf{证明当 $n\ge k+2t$ 时错误定位法的任意非零解都恢复原多项式。}
+
+约束 $\deg E\le t,\deg Q<k+t$。
+在至少 $n-t$ 个正确位置 $Q-Ef$ 消失，根数不少于 $k+t$，故恒为零。
+若 $E=0$ 也有 $Q=0$，矛盾，所以可以整除。
+
+存在性还可从实际的错误位置说明。
+设错点集为 $S$，取 $E_0(X)=\prod_{i\in S}(X-x_i)$ 和 $Q_0=E_0 f$。
+在错误点，等式两边都因 $E_0$ 为零而消失，在其余点则由 $y_i=f(x_i)$ 成立。
+若错点数少于上限 $t$，用任意次数不超过 $t-|S|$ 的非零多项式同时乘这两个量仍是解，故线性方程的解无需唯一。
+解码时应检查 $Q$ 除以 $E$ 的余数、商的次数以及重新求值后与收到的字相差的位置数，这样才能在输入超出假设时发现不相容。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch18-6}]
+\textbf{结合“枚举五元域上全部一次及常数多项式”程序，删去最后一位后重算距离和码字数。}
+
+把求值范围缩成四个点。
+任意两个不同一次以下多项式至多在一点相同，可选差有一个根，故最小距离三，仍有二十五个码字。
+\end{solution}
+
+\begin{pythoncode}
+from itertools import combinations
+C = {tuple((a*x+b)%5 for x in range(4))
+     for a in range(5) for b in range(5)}
+d = min(sum(i!=j for i,j in zip(a,b))
+        for a,b in combinations(C,2))
+assert (len(C),d)==(25,3)
+\end{pythoncode}

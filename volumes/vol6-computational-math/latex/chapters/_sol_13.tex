@@ -1,0 +1,72 @@
+\section*{第 13 章}
+
+\begin{solution}[\ref{ex:ch13-1}]
+\textbf{外梯度法对单位双线性博弈的最佳常步长是多少？}
+
+令 $s=\eta^2$，收缩因子为 $(s-1/2)^2+3/4$，故 $\eta=1/\sqrt2$ 使半径平方每步乘 $3/4$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch13-2}]
+\textbf{若目标改为 $axy$ 且 $a\ne0$，给出稳定区间。}
+
+将 $J$ 换成 $aJ$ 后，平方因子中的 $\eta^2$ 换为 $a^2\eta^2$，所以需 $0<\eta<1/\vert a\vert$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch13-3}]
+\textbf{解释对不同样本计算快照差的问题。}
+
+若两样本独立，在 $x=\tilde x$ 时两梯度之差均值仍为零，方差却等于两倍样本梯度方差。
+共用样本使差逐次为零，才能得到随距离消失的方差界。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch13-4}]
+\textbf{验证极分解回缩不会破坏正交性。}
+
+将 $(X+Z)^T(X+Z)$ 展开，交叉项由切向条件抵消，余 $I+Z^TZ$。
+左右各乘其正定逆平方根即为单位阵。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch13-5}]
+\textbf{证明全列秩矩阵 $B$ 的双线性博弈 $x^TBy$ 可能有多个鞍点，并描述外梯度的极限。}
+
+鞍点须满足 $By=0,B^Tx=0$。
+当行数多于列数时 $y=0$ 且 $x$ 可取左零空间任一向量。
+作奇异值分解，各非零奇异方向变成独立的标量博弈。
+取 $0<\eta<1/\lVert B\rVert_2$，这些分量均趋零，初始 $x$ 在左零空间的投影不变。
+
+若各奇异方向的尺度差异很大，收敛到鞍点集合的过程也会分成快慢两段。
+取 $B$ 的两列为 $e_1$ 和 $\epsilon e_2$，其中 $e_i$ 是三维标准基，$0<\epsilon<1$。
+初始第三个坐标 $x_3$ 完全不动。
+步长取 $\eta=1/\sqrt2$，第一对坐标 $(x_1,y_1)$ 的平方和每步乘 $3/4$，第二对的平方和每步乘
+\[
+r=1-\epsilon^2/2+\epsilon^4/4 .
+\]
+两对平方和相加，恰是当前点到鞍点集合的距离平方。
+
+若初始只有第二对的平方和非零，要把距离平方降到原来的十分之一，至少需 $\lceil\log(10)/(-\log r)\rceil$ 步。
+当 $\epsilon$ 趋零，步数渐近于 $2\log(10)/\epsilon^2$。
+此时最大奇异值始终为一，允许的步长区间没有缩小，变化的是最慢方向的收缩率。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch13-6}]
+\textbf{结合“核对外梯度的半径和单位球上的切向更新”程序，把主成分实验初值换成第二坐标向量，再给第一坐标添加微扰。}
+
+精确初值 $(0,1)$ 的切投影为零，迭代停住。
+将 $(0.001,1)$ 归一化后，第一坐标在附近每步约乘 $1+0.15\cdot4=1.6$。
+增加到五十步可见其逼近一，说明对称初值会掩盖不稳定性。
+\end{solution}
+
+\begin{pythoncode}
+import numpy as np
+a = np.array([3.,1.])
+def ascend(e):
+    v = np.array([e,1.])
+    v /= np.linalg.norm(v)
+    for _ in range(50):
+        g = 2*a*v
+        v += .15*(g-v*(v@g))
+        v /= np.linalg.norm(v)
+    return v
+assert np.allclose(ascend(0.), [0.,1.])
+assert ascend(.001)[0] > .999
+\end{pythoncode}

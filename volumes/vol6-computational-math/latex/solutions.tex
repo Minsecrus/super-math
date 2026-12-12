@@ -1,0 +1,115 @@
+% ============================================================================
+% solutions.tex — 《超级计算数学：习题全解手册》独立配套册主控文档
+% 依赖：须先编译 main.tex 生成 main.aux，供 xr-hyper 自动解析主书全部交叉引用
+% ============================================================================
+\ifdefined\catcompact\else\def\catcompact{1}\fi
+\ifnum\catcompact=1
+  \documentclass[UTF8,fontset=none,twocolumn,openany]{ctexbook}
+\else
+  \documentclass[UTF8,fontset=none,oneside,openany,zihao=5]{ctexbook}
+\fi
+
+\usepackage{xr-hyper}
+\input{preamble}
+\ifnum\catcompact=1
+  \externaldocument{main}[超级计算数学.pdf]
+\else
+  \externaldocument{main}[超级计算数学_单栏精读版.pdf]
+\fi
+
+\hypersetup{
+  pdftitle={超级计算数学·习题全解（第 1--20 章全 120 题）},
+  pdfauthor={汇集诸家原著综合编订},
+  pdfsubject={逼近、数值、优化与高维随机, 习题全解, 完整证明, Python, NumPy, SciPy}
+}
+
+\begin{document}
+
+% ============================================================================
+% 配套册封面页（复用 cover_solutions.tex）
+% ============================================================================
+\frontmatter
+\onecolumn
+\input{cover_solutions}
+
+% ============================================================================
+% 配套册使用说明与紧凑双栏目录（合置一页）
+% ============================================================================
+\clearpage
+\pagestyle{plain}
+\vspace*{0.1cm}
+\noindent{\color{PrimaryNavy}\rule{\linewidth}{1.6pt}}\par
+\vspace{6pt}
+\noindent{\heiti\fontsize{18}{22}\selectfont\bfseries\color{PrimaryNavy} 习题全解目录}%
+\hfill{\sffamily\fontsize{9}{11}\selectfont\color{MutedText} SOLUTIONS CONTENTS}\par
+\vspace{4pt}
+\noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par
+\vspace{7pt}
+
+\begin{tcolorbox}[
+  enhanced,
+  colback=SoftNavyBg, colframe=PrimaryNavy,
+  boxrule=0pt, leftrule=2.2pt, arc=0pt,
+  left=9pt, right=9pt, top=5pt, bottom=5pt,
+  before skip=0pt, after skip=8pt
+]
+  \noindent 本册与《超级计算数学》逐章对应，共 120 题。各题先列题意，随后给出解答。点击题号可回查主书。建议先独立完成推导，再用每章最后一题检查程序在条件改变后的行为。
+\end{tcolorbox}
+
+\makeatletter
+\setlength{\columnsep}{7mm}
+\begin{multicols}{2}
+  \small
+  \@starttoc{toc}
+\end{multicols}
+\clearpage
+\makeatother
+
+% ============================================================================
+% 解答正文（与主书一致的 8pt 双栏，自动将 \section*{第 X 章} 接入书签、目录与页眉）
+% ============================================================================
+\makeatletter
+\ifnum\catcompact=1
+  \twocolumn
+\else
+  \onecolumn
+\fi
+\@mainmattertrue
+\pagenumbering{arabic}
+\let\cat@orig@section\section
+\renewcommand{\section}{\@ifstar\cat@sol@chap\cat@orig@section}
+\newcommand{\cat@sol@chap}[1]{%
+  \par\addvspace{9pt plus 3pt minus 2pt}%
+  \needspace{4\baselineskip}%
+  \phantomsection
+  \addcontentsline{toc}{section}{#1 参考解答}%
+  \markboth{#1 参考解答}{#1 参考解答}%
+  {\centering\large\bfseries\color{PrimaryNavy} #1\quad 参考解答\par}%
+  \nopagebreak\vspace{2pt}%
+  \noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par\nopagebreak\vspace{4pt}%
+}
+\makeatother
+\pagestyle{fancy}
+\ifnum\catcompact=1\linespread{1.23}\selectfont\fi
+
+\input{chapters/_sol_01}
+\input{chapters/_sol_02}
+\input{chapters/_sol_03}
+\input{chapters/_sol_04}
+\input{chapters/_sol_05}
+\input{chapters/_sol_06}
+\input{chapters/_sol_07}
+\input{chapters/_sol_08}
+\input{chapters/_sol_09}
+\input{chapters/_sol_10}
+\input{chapters/_sol_11}
+\input{chapters/_sol_12}
+\input{chapters/_sol_13}
+\input{chapters/_sol_14}
+\input{chapters/_sol_15}
+\input{chapters/_sol_16}
+\input{chapters/_sol_17}
+\input{chapters/_sol_18}
+\input{chapters/_sol_19}
+\input{chapters/_sol_20}
+\end{document}

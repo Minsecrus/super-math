@@ -1,0 +1,193 @@
+\chapter{集中、高维几何与随机矩阵谱}\label{ch:15}
+
+\begin{intuition}
+从一百维标准高斯总体中抽四百个样本。
+总体协方差是单位阵，样本协方差的特征值却会铺开相当宽的一段。
+沿预先指定的方向测得很准，与在所有方向中找最坏误差，是两个不同的概率问题。
+\end{intuition}
+
+\section{从矩母函数到尾概率}\label{sec:ch15-concentration}
+
+\begin{definition}[从矩母函数到尾概率]\label{def:ch15-concentration}\idxtarget{idx:ch15-concentration}
+\idxtarget{idx:ch15-sub-gaussian-random-variable}若中心化变量 $X$ 满足 $\mathbb E e^{tX}\le e^{t^2\sigma^2/2}$ 对所有实数 $t$ 成立，称其为参数 $\sigma$ 的亚高斯变量。
+用 Markov 不等式控制指数，再取 $t=u/\sigma^2$ 得 $\Pr(X\ge u)\le e^{-u^2/(2\sigma^2)}$。
+\idxtarget{idx:ch15-variance-proxy}独立和的方差代理可相加。
+\idxtarget{idx:ch15-moment-generating-function}若矩母函数估计仅在原点附近成立，最优 $t$ 受到限制，远尾通常只能得到指数衰减。
+\end{definition}
+
+\begin{theorem}[高斯投影的有限集保证]\label{thm:ch15-concentration}
+取 $M\ge2$ 个固定点，令 $A$ 的元素独立服从均值零、方差 $1/k$ 的高斯分布，$A$ 有 $k$ 行。
+对 $0<\epsilon,\delta<1$，若 $k\ge8\epsilon^{-2}\log(M^2/\delta)$，则以至少 $1-\delta$ 的概率，所有点对的平方距离都保持在原值的 $1\pm\epsilon$ 倍内。
+\end{theorem}
+
+\begin{proof}
+对任一非零差向量 $v$，$Z=k\lVert Av\rVert^2/\lVert v\rVert^2$ 是 $k$ 个独立标准正态平方之和。
+高斯积分给 $\mathbb E e^{tZ}=(1-2t)^{-k/2}$，$t<1/2$。
+上尾取 $t=\epsilon/(2(1+\epsilon))$，得到指数 $-k(\epsilon-\log(1+\epsilon))/2$。
+下尾同法取负参数，括号变为 $-\epsilon-\log(1-\epsilon)$。
+分别积分 $s/(1+s)$ 与 $s/(1-s)$ 可知二者均至少为 $\epsilon^2/4$。
+\idxtarget{idx:ch15-union-bound}两尾合并，再对少于 $M^2/2$ 个点对取并界即得。
+\end{proof}
+
+\section{标量界与矩阵界}\label{sec:ch15-concentration-1}
+
+独立有界变量 $X_i\in[a_i,b_i]$ 的中心和上尾由 Hoeffding 界 $e^{-2u^2/\sum_i(b_i-a_i)^2}$ 控制。
+若已知方差，可改用 Bernstein 界。
+\idxtarget{idx:ch15-operator-norm}独立中心化自伴阵 $Y_i$ 若算子范数至多 $R$，记 $v=\lVert\sum_i\mathbb E Y_i^2\rVert$，则和的算子范数超过 $u$ 的概率至多为 $2d\exp(-u^2/(2v+2Ru/3))$，$d$ 为矩阵阶数。
+这里方差用矩阵平方的期望，不能逐项套标量界后假设特征方向固定。
+
+\section{凸距离与流式投影}\label{sec:ch15-concentration-2}
+
+在独立乘积空间中，把 $x$ 与集合 $E$ 中各点的逐坐标失配向量取凸包，原点到它的距离记 $d_T(x,E)$。
+Talagrand 界给 $\Pr(E)\Pr(d_T\ge t)\le e^{-t^2/4}$。
+\idxtarget{idx:ch15-gaussian-isoperimetric-inequality}\idxtarget{idx:ch15-half-space}高斯等周不等式则说同测度集合的欧氏邻域以半空间增长最慢。
+另一种降维工具 CountSketch 把每坐标乘独立随机符号再哈希入桶。
+查询某一坐标时乘回该符号，碰撞项均值为零。
+用 $b$ 个均匀桶时，误差方差为其余坐标平方和除以 $b$，适合逐次累加数据流更新。
+
+\section{两种谱极限}\label{sec:ch15-concentration-3}
+
+\idxtarget{idx:ch15-empirical-spectral-distribution}实对称 Wigner 阵上三角独立同分布、中心化、单位方差，除以 $\sqrt d$ 后的经验谱分布趋于密度 $\sqrt{4-x^2}/(2\pi)$，支撑为 $[-2,2]$。
+若 $X$ 是 $d$ 行 $n$ 列的独立标准高斯阵，$d/n\to c>0$，则 $XX^T/n$ 的 Marchenko–Pastur 连续谱密度为 $\sqrt{(b-x)(x-a)}/(2\pi cx)$，支撑端点为 $a=(1-\sqrt c)^2,b=(1+\sqrt c)^2$。
+当 $c>1$ 时另有质量 $1-1/c$ 落在零点。
+开头的比例为四分之一，相应区间是 $[0.25,2.25]$。
+
+\section{从标量矩母函数到 Bernstein 界}\label{sec:ch15-concentration-4}
+
+设独立中心变量满足 $\vert X_i\vert\le R$，方差和为 $v>0$。
+对 $k\ge2$，有
+\[
+  \mathbb E\vert X_i\vert^k\le R^{k-2}\mathbb E X_i^2 ,
+\]
+且 $k!\ge2\cdot3^{k-2}$。
+将指数展开并消去一次项，对 $0<t<3/R$，剩余项可由几何级数相加。
+用 $\log(1+s)\le s$ 并按独立性相加，得到
+\[
+  \log\mathbb E\exp(t\sum_i X_i)\le vt^2/(2(1-tR/3)) .
+\]
+
+在指数尾界中代入 $t=u/(v+Ru/3)$，上尾至多为 $\exp(-u^2/(2v+2Ru/3))$。
+例如一千次独立稀有事件的发生概率均为 $0.01$，次数的均值为十，方差为 $9.9$。
+超过均值十五次的上界可取 $\exp(-225/29.8)$，约为 $0.00053$。
+只用区间长度的 Hoeffding 上界为 $e^{-0.45}$，会丢失小方差带来的信息。
+
+\section{用四步闭路看半圆律的第四矩}\label{sec:ch15-concentration-5}
+
+令 $W$ 为实对称 Wigner 阵，独立上三角元均值零、方差一且四阶矩一致有界，$H=W/\sqrt d$。
+把 $\mathbb E\,\mathrm{tr}(H^4)/d$ 写成所有闭路 $i\to j\to k\to l\to i$ 的边权乘积期望之和，再除以 $d^3$。
+某条无向边只出现一次时，独立性和零均值使贡献消失。
+因而至多有两条不同边，闭路连通，至多访问三个顶点。
+只访问一两个顶点的项共 $O(d^2)$ 个，归一化后趋零。
+恰有三个不同顶点时，两条边各走两次，只有 $i=k$ 或 $j=l$ 两种回返方式。
+各有 $d(d-1)(d-2)$ 个有标号选择，每项期望均为一。
+第四矩因此趋于二。
+一般偶数阶的主项由树上每条边恰走两次的闭路构成，其回返次序正与卷五第 2 章的 Catalan 数相连。
+
+\section{计算与诊断}\label{sec:ch15-concentration-check}
+
+
+\begin{pitfall}[平均与极值]
+经验测度弱收敛对有限个离群特征值并不敏感。
+用一张看起来吻合的直方图推断最大特征值也满足同一极限，还缺少控制谱边缘的论证。
+\end{pitfall}
+
+\begin{masterbox}[前后联系]
+卷五第 6 章用谱隙描述图上混合。
+本卷第 4 章的草图最小二乘则要求近似保距在整个相关子空间上成立。
+要从有限点集推广到子空间，可先对单位球的有限网格取并界，再控制网格间误差。
+\end{masterbox}
+
+\begin{codemirror}[用谱矩和直方图核对协方差展宽]
+\begin{pythoncode}
+import numpy as np
+rng = np.random.default_rng(23)
+d, n = 100, 400
+X = rng.normal(size=(d,n))
+s = np.linalg.eigvalsh(X@X.T/n)
+c = d/n
+a, b = (1-c**.5)**2, (1+c**.5)**2
+hist, edges = np.histogram(s, bins=16,
+                            range=(a,b))
+x = (edges[1:]+edges[:-1])/2
+pdf = np.sqrt((b-x)*(x-a))/(2*np.pi*c*x)
+mass = pdf*np.diff(edges)
+assert abs(s.mean()-1) < .04
+assert abs((s*s).mean()-1-c) < .1
+assert abs(mass.sum()-1) < .05
+\end{pythoncode}
+\end{codemirror}
+
+
+\section{从一百条噪声曲线中挑选最高的一条}\label{sec:ch15-concentration-case}
+
+每个通道在二十个时刻分别记录零或一。
+假设所有读数都是公平抛币的结果。
+观察者先看完整张表，再报告正面次数最多的那条曲线。
+若报告说某个通道有至少十六次正面，这在纯噪声条件下究竟有多少见？
+要回答这个问题，必须把挑选曲线的步骤也放入概率模型。
+
+
+从预先指定的一条曲线开始。
+记正面总数为 $S$，直接按二项式系数计数，得到
+\[p=\Pr(S\ge16)=2^{-20}\sum_{j=16}^{20}\binom{20}j.\]
+分子为 $6196$，所以 $p$ 约为 $0.00591$。
+若各通道独立，记一百个总数中的最大值为 $M$，全部低于阈值的概率为 $(1-p)^{100}$。
+因此 $\Pr(M\ge16)$ 约为 $0.447$。
+对一条事先指定的曲线颇为罕见的现象，在整张表中几乎有一半机会发生。
+
+
+现在只保留每条曲线内部二十次独立的假设，允许不同通道共享噪声。
+对各通道超限事件取并界，可得 $\Pr(M\ge16)\le100p\approx0.591$。
+这个保证没有用到通道之间的独立性。
+如果一百行全是第一行的复制品，真实概率就回到 $p$。
+同样的单行边缘分布，对最大值的含义可以差两个数量级。
+
+
+再看不依赖精确二项分布的做法。
+每次读数减去均值后落在长度为一的区间内。
+Hoeffding 不等式给单条曲线超出均值六次的概率至多为 $\exp(-2\cdot6^2/20)$。
+乘一百再与一取小，只得到平凡上界一。
+放松既来自单条曲线的尾估计，也来自最后的并界，不能把全部损失归结于比较次数。
+
+
+若要求任一通道误报的概率至多为 $0.05$，可以反过来求满足要求的最小整数阈值。
+阈值十七时，单条尾概率的分子是 $1351$。若各通道独立，至少一次误报的概率为 $1-(1-1351/2^{20})^{100}\approx0.121>0.05$，故十七不足以作统一保证。
+阈值十八时分子降至 $211$，并界小于 $0.021$。
+因此采用十八次为阈值，在任意通道依赖结构下都有保证。
+若每个通道内部的读数也有时间相关性，则二项模型本身需要重建。
+
+
+程序先用精确枚举和稳定的对数公式算出理论值，再独立模拟两万张表。
+只生成每一行的计数就足够，不必存下每个时刻的原始抛币结果。
+模拟用来检查选出最大值这一步，阈值证明仍以精确尾和为准。
+
+\begin{codemirror}[比较预先指定与事后挑选的超限概率]
+\begin{pythoncode}
+from math import comb
+import numpy as np
+def tail(k):
+    count = sum(comb(20,j) for j in range(k,21))
+    return count/2**20
+p = tail(16)
+q = -np.expm1(100*np.log1p(-p))
+assert .44<q<.45
+assert 100*tail(17)>.05
+assert 100*tail(18)<.021
+rng = np.random.default_rng(25)
+s = rng.binomial(20,.5,size=(20000,100))
+first = (s[:,0]>=16).mean()
+best = (s.max(axis=1)>=16).mean()
+print(p,q,first,best)
+assert abs(best-q)<.015
+assert abs(first-p)<.003
+\end{pythoncode}
+\end{codemirror}
+
+\begin{exercises}
+  \item \label{ex:ch15-1}\easy 独立对称正负一变量的和超过 $3\sqrt n$ 的单侧概率上界是多少？
+  \item \label{ex:ch15-2}\easy 当 $d=300,n=100$，样本二阶矩阵至少有多少个零特征值？
+  \item \label{ex:ch15-3}\med 为什么随机投影不能同时保持所有向量的长度？
+  \item \label{ex:ch15-4}\med 推导单桶查询的碰撞方差。
+  \item \label{ex:ch15-5}\hard 精确计算高斯样本二阶矩阵 $S=XX^T/n$ 的期望归一化二阶谱矩。
+  \item \label{ex:ch15-6}\codeex 结合“用谱矩和直方图核对协方差展宽”程序，将纵横比改为四，如何比较直方图与理论密度？
+\end{exercises}

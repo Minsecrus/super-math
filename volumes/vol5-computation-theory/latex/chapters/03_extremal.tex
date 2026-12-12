@@ -1,0 +1,242 @@
+\chapter{极值图、着色与熵方法}\label{ch:3}
+
+\begin{intuition}
+给十名参会者安排交流，每对至多一次，且不能出现三人两两见面。
+先分成两个五人组，只让跨组者见面，就排出了二十五场。
+把各人的日程表叠起来可以证明这已达极限。
+\end{intuition}
+
+\section{邻域与禁图}\label{sec:ch3-extremal}
+
+\begin{definition}[邻域与禁图]\label{def:ch3-extremal}\idxtarget{idx:ch3-extremal}
+\idxtarget{idx:ch3-open-neighborhood}简单图 $G$ 的开邻域记作 $N(v)$，度为 $d_v$。
+禁图 $H$ 的极值数 $\mathrm{ex}(n,H)$ 是所有不含 $H$ 作为子图的 $n$ 点图中边数的最大值。
+\idxtarget{idx:ch3-induced-subgraph}子图允许删边，诱导子图只可删点。
+\end{definition}
+
+\begin{theorem}[Mantel 界]\label{thm:ch3-extremal}
+\idxtarget{idx:ch3-complete-bipartite-graph}若 $G$ 无三角形，则边数 $m\le\lfloor n^2/4\rfloor$，平衡完全二部图取等。
+\end{theorem}
+
+\begin{proof}
+对每条边 $uv$，两端的开邻域不交，故 $d_u+d_v\le n$。
+逐边相加时每个度被加了 $d_v$ 次。
+于是
+\[
+  4m^2=(\sum_v d_v)^2\le n\sum_v d_v^2\le n^2m .
+\]
+
+零边情形单独成立。
+两侧规模取整即得匹配的下界。
+\end{proof}
+
+\section{着色迫出的稠密度}\label{sec:ch3-extremal-1}
+
+禁 $K_{r+1}$ 时，把顶点分成 $r$ 部就有 $(n^2-\sum n_i^2)/2$ 条跨部边。
+将最大部移一点到小两点以上的部会增加边数。
+Turán 定理断言平衡构造在全部禁图中最优。
+Erdős–Stone 定理把固定禁图的渐近边密度确定为 $1-1/(\chi(H)-1)$，二部情形仍需求次阶。
+
+\section{从局部鸽巢到整体}\label{sec:ch3-extremal-2}
+
+任取六点完全图的红蓝边染色。
+某点至少三条同色边，若三个邻点之间有同色边即成三角，否则它们构成另一色三角。
+五边形与其补图说明六不可减。
+一般递推 $R(s,t)\le R(s-1,t)+R(s,t-1)$ 同样按一个点划分。
+反向可用下一章的一阶矩。
+
+\section{线性代数与熵的两种压缩}\label{sec:ch3-extremal-3}
+
+若集合族两两交为偶数且每个集合为奇数大小，关联向量模二的 Gram 矩阵为单位阵，所以族大小至多为底集大小。
+\idxtarget{idx:ch3-independent-set}另看所有独立集，均匀抽取一个，其指示向量熵为独立集数的二进对数。
+按不交匹配边分组，每组至多三态。
+熵次可加给大小上界 $3^k2^{n-2k}$，其中 $k$ 是匹配边数。
+
+\section{正则对如何制造三角形}\label{sec:ch3-extremal-4}
+
+记跨两部的边密度为 $d(A,B)$。
+若任意占各部至少 $\epsilon$ 比例的子集对，其密度和整体相差不超过 $\epsilon$，称该对正则。
+设 $A,B,C$ 两两正则，三对密度均至少 $3\epsilon$。
+在 $A$ 中，对 $B$ 度小于 $2\epsilon|B|$ 的点不足 $\epsilon|A|$，否则这些点自身就违反正则性。
+对 $C$ 同理。
+其余每个点在 $B,C$ 中的邻域间密度至少 $2\epsilon$，故三角形数至少 $(1-2\epsilon)8\epsilon^3|A||B||C|$。
+\idxtarget{idx:ch3-triangle-removal-lemma}结合 Szemerédi 正则性引理，删去小例外集关联边、部内边、非正则对和低密度对中的边，即得三角形移除引理的基本机制。
+若剩下一个三角形，原图中就已有正比例的三元组构成三角形。
+
+\section{从着色到图子式}\label{sec:ch3-extremal-5}
+
+按任意次序给顶点贪心着色，最大度 $\Delta$ 意味着 $\Delta+1$ 色总够用。
+Brooks 定理把连通图的上界改为 $\Delta$，例外是完全图与奇环。
+\idxtarget{idx:ch3-edge-coloring}边着色在简单图上由 Vizing 定理夹在 $\Delta$ 和 $\Delta+1$ 之间。
+另一类结构由删边、删点、缩边定义的子式刻画。
+\idxtarget{idx:ch3-planar-graph}平面图不含 $K_5$ 或 $K_{3,3}$ 子式，Kuratowski 定理的等价描述则禁止这两个图的细分作为子图。
+树分解用树上的顶点袋覆盖各边，并要求含同一点的袋连成子树。
+\idxtarget{idx:ch3-treewidth}一条长环可固定一个点再依次放相邻两点，袋大小至多三，因而树宽至多二。
+第 13 章会把小袋换成少量边界状态。
+
+\section{Shearer 不等式的链式证明}\label{sec:ch3-extremal-6}
+
+设坐标集族 $\mathcal A$ 使每个坐标至少出现 $r$ 次。
+对每个 $A$ 按同一顺序展开 $H(X_A)$，每项条件于集合内靠前的坐标。
+补入所有靠前坐标只会减小条件熵，逐项累加便有 $\sum_A H(X_A)\ge rH(X)$。
+例如在 $d$ 正则图上取所有边作为坐标对，随机独立集每对只有三态。
+因此 $dH(X)\le(nd/2)\log_2 3$，即独立集总数至多 $3^{n/2}$。
+这里只需正则度为正，无需找完美匹配。
+
+\section{构造与检验}\label{sec:ch3-extremal-check}
+
+
+\begin{pitfall}[稳定性]
+删去完全二部图的一条边仍无三角。
+接近极值不代表每个顶点度数都接近平均值，孤立一点只损失线性条边。
+\end{pitfall}
+
+\begin{masterbox}[前后联系]
+卷三第 1 章的秩不等式也适用于有限域，切换到模二内积后须放弃正定性。
+边密度若只在大子集上近似均匀，可用正则分割研究三角形移除问题。
+\end{masterbox}
+
+\begin{codemirror}[穷举五点图的邻接位集]
+\begin{rustcode}
+fn main() {
+    let mut best = 0;
+    for mask in 0u32..1024 {
+        let mut a = [0u32; 5];
+        let mut k = 0;
+        let mut ok = true;
+        for i in 0..5 {
+            for j in 0..i {
+                if mask >> k & 1 == 1 {
+                    ok &= a[i] & a[j] == 0;
+                    a[i] |= 1 << j;
+                    a[j] |= 1 << i;
+                }
+                k += 1;
+            }
+        }
+        if ok { best = best.max(mask.count_ones()); }
+    }
+    assert_eq!(best, 6);
+}
+\end{rustcode}
+\end{codemirror}
+
+
+\section{七个站点的无四环布线}\label{sec:ch3-extremal-case}
+
+一侧有七个发送站，另一侧有七个中继站。
+任意两个发送站至多共享一个中继站，以便从两个不同中继收到的信号能唯一定位其共同来源。
+问最多能铺设多少条直连线。
+只允许跨两侧连边，同一对站点之间不重复铺线。
+这张二部图天然不含三角形，新限制恰好排除了长度四的环。
+
+
+记第 $j$ 个中继站的度为 $d_j$。
+它同时看见 $\binom{d_j}{2}$ 对发送站。
+每对发送站最多被一个中继站看见，而七个发送站总共只有二十一对。
+因此
+
+\[\sum_{j=0}^6\binom{d_j}{2}\le21.\]
+
+令边数为 $m=\sum_j d_j$。
+平方和满足 $\sum_j d_j^2\ge m^2/7$，代回得到 $m^2-7m-294\le0$，也就是 $(m-21)(m+14)\le0$。
+上界为二十一。
+若取等，则一方面每对发送站必须恰好共享一个中继，另一方面七个中继的度都必须是三。
+交换两侧再推一次，发送站也都得有三个邻居。
+
+
+要把这个上界变成设计方案，将七个发送站标为模七的剩余类。
+令零号中继连接 $D=\{0,1,3\}$，第 $j$ 个中继连接平移集 $D+j$。
+为什么偏偏取三而不取二？
+在 $D$ 中选两个不同元素，六个有序差依次覆盖模七的六个非零类。
+给定发送站 $x\ne y$，先找唯一的一对 $a,b\in D$ 满足 $a-b=x-y$，再取 $j=x-a$，便有 $y=b+j$。
+这样既证明存在共同中继，也排除了第二个可能。
+总边数为 $7\cdot3=21$。
+
+
+若改成连续三点 $\{0,1,2\}$，差一有两种表示。
+零号与一号中继同时连接发送站一和二，马上出现四环。
+虽然所有顶点的度都没有改变，先前的计数上界却只能作为必要条件，等度本身没有保证各个点对都被均匀覆盖。
+
+
+令关联矩阵 $B$ 的行对应发送站，列对应中继，连线处填一。
+则 $BB^T$ 的对角元记录各发送站的度，非对角元记录共同中继数。
+正确的布线使 $BB^T=2I+J$，其中 $J$ 是全一阵。
+其特征值为九和六个二，因此 $B$ 可逆，且 $\vert\det B\vert=24$。
+实验还把任意一条缺边逐一补回，验证每次都会破坏无四环条件。
+这一步只检查该构造的极大性，全局最优性仍由上面的双计数给出。
+
+\begin{codemirror}[通过关联矩阵枚举共享中继和额外连线]
+\begin{pythoncode}
+import numpy as np
+def incidence(D):
+    B = np.zeros((7,7),dtype=int)
+    for j in range(7):
+        for a in D:
+            B[(a+j)%7,j] = 1
+    return B
+def valid(B):
+    C = B@B.T
+    np.fill_diagonal(C,0)
+    return np.max(C) <= 1
+B = incidence([0,1,3])
+assert valid(B) and B.sum()==21
+assert np.array_equal(B@B.T,2*np.eye(7)+1)
+assert round(abs(np.linalg.det(B))) == 24
+assert not valid(incidence([0,1,2]))
+for i,j in zip(*np.where(B==0)):
+    C = B.copy()
+    C[i,j] = 1
+    assert not valid(C)
+\end{pythoncode}
+\end{codemirror}
+
+\section{把最大度顶点的非邻居移到同一部}\label{sec:ch3-extension}
+
+固定 $r\ge1$。
+记 $t_r(n)$ 为将 $n$ 个点尽量均分到 $r$ 部后所得完全多部图的边数，允许有空部。
+下面证明每张不含 $K_{r+1}$ 的简单图至多有 $t_r(n)$ 条边，并确定取等时的结构。
+关键是先找出一个可以整部替换的点集，替换后剩余问题禁止的团会缩小一阶。
+
+对 $r$ 归纳。
+$r=1$ 时禁止一条边，结论成立。
+设 $r\ge2$，顶点集为空的情形直接成立。
+取一个最大度顶点 $v$，记其邻域为 $A$，大小为 $d$，余下的点组成 $B$，特别地 $v\in B$。
+若 $A$ 中有 $r$ 团，补上 $v$ 就会违禁，故归纳假设给 $e(A)\le t_{r-1}(d)$，这里 $e(A)$ 表示两端都在 $A$ 内的边数。
+
+将 $B$ 内各点的度相加，跨部边数一次，$B$ 内部边数两次。
+为了只数一次，须扣回后者。
+这给出
+
+\[e(G)=e(A)+\sum_{x\in B}d(x)-e(B).\]
+
+每个 $d(x)$ 都不超过 $d$，因此
+
+\[e(G)\le t_{r-1}(d)+(n-d)d.\]
+
+右边恰是一张完全 $r$ 部图的边数。
+先把 $A$ 分成尽量均衡的 $r-1$ 部，再将 $B$ 当作独立的一部，与 $A$ 间全连。
+即使原图中 $B$ 有边，这种替换也不会减少总边数，更不会产生禁团。
+
+最后考虑任意完全 $r$ 部图。
+若有两部大小分别为 $a,b$ 且 $a\ge b+2$，从大部移一点到小部。
+该点与其余各部的邻接关系不变，在这两部中原来有 $b$ 个邻居，现在有 $a-1$ 个，净增至少一条边。
+有限次移动后各部相差至多一，故前式右端不超过 $t_r(n)$。
+
+若原图已达到上界，所有步骤均须取等。
+因此 $e(B)=0$，且 $B$ 的每一点度数恰为 $d$，只能与整个 $A$ 相连。
+归纳取等条件又使 $A$ 为平衡完全多部图，最后的移动论证迫使包括 $B$ 在内的各部也已平衡。
+这就确定了同构意义下唯一的极值图。
+
+例如十点禁四团时，三部大小为四、三、三，边数为 $12+12+9=33$。
+若某张图最大度恰为八，前式给出更紧的 $t_2(8)+16=32$。
+把一个顶点的度从七提高到八，反而使总边数无法达到极值。
+
+\begin{exercises}
+  \item \label{ex:ch3-1}\easy 七点无三角图有几条边至多？
+  \item \label{ex:ch3-2}\easy 求五环的色数。
+  \item \label{ex:ch3-3}\med 推出 Ramsey 对角上界。
+  \item \label{ex:ch3-4}\med 证明偶数阶 Mantel 等号图唯一到同构。
+  \item \label{ex:ch3-5}\hard 集合族的偶交论证能否允许偶数大小？
+  \item \label{ex:ch3-6}\codeex 结合“穷举五点图的邻接位集”程序，改为统计五点有标号极值图的数目。
+\end{exercises}

@@ -1,0 +1,78 @@
+\section*{第 17 章}
+
+\begin{solution}[\ref{ex:ch17-1}]
+\textbf{计算零点单位质量与正负一各半分布的 $W_2$。}
+
+唯一计划从零点各送一半，平均平方成本为一，开方仍为一。
+单值映射把原子送到一个点，无法满足目标边缘。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch17-2}]
+\textbf{比较 $\delta_0$ 到 $\delta_2$ 的位移中点和线性混合。}
+
+位移中点是 $\delta_1$。
+线性混合在零和二各放一半。
+两者均值同为一，方差分别为零和一。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch17-3}]
+\textbf{求一维两点缩放实验中无正则的最优计划。}
+
+令 $p=P_{11}$，则其余三元依次为 $0.6-p,0.3-p,0.1+p$，$0\le p\le0.3$。
+总成本 $2.5-2p$ 在 $p=0.3$ 最小，值为 $1.9$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch17-4}]
+\textbf{证明任意耦合给出 $W_1$ 的均值差下界。}
+
+对可积向量，由 Jensen 不等式 $\lVert\mathbb EX-\mathbb EY\rVert\le\mathbb E\lVert X-Y\rVert$。
+左端只依赖边缘，右端取所有耦合的下确界即得。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch17-5}]
+\textbf{若独立端点都服从一维标准正态，求直线流匹配速度。}
+
+令 $D=X_1-X_0$。
+联合高斯给 $\mathbb E[D\mid X_t=x]=\mathrm{Cov}(D,X_t)x/\mathrm{Var}(X_t)$。
+分子系数为 $2t-1$，分母为 $(1-t)^2+t^2$。
+中点速度处处为零，尽管单个粒子的速度几乎必然非零。
+
+利用算出的条件速度，可以直接解出相应的常微分方程。
+记 $s(t)=\sqrt{(1-t)^2+t^2}$，则 $s'(t)=(2t-1)/s(t)$。
+所以沿速度场运动的粒子 $Y_t$ 满足
+\[
+Y'_t=\frac{s'(t)}{s(t)}Y_t.
+\]
+由于 $s$ 始终为正，对 $Y_t/s(t)$ 求导即得零。
+由 $s(0)=1$ 得 $Y_t=s(t)Y_0$，若初态标准正态，各时刻的方差正好是原插值过程的方差。
+在中点，粒子离原点的距离缩为初始的 $1/\sqrt2$，随后沿原路返回。
+
+终点关系很能说明条件平均所保留的信息。
+由于 $s(1)=1$，有 $Y_1=Y_0$，首尾协方差为一。
+题设中的两个端点却独立，协方差为零。
+即使每一时刻的边缘密度完全吻合，也不能由此断定两种构造给出相同的首尾耦合。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch17-6}]
+\textbf{结合“一维两点缩放与位移插值的重心”程序，怎样检查程序确实求得正则计划，而不只是满足边缘？}
+
+对正矩阵检查 $\log(P_{11}P_{22}/(P_{12}P_{21}))$。
+两个缩放向量在比值中相消，余 $-(C_{11}+C_{22}-C_{12}-C_{21})/\epsilon=8$。
+结合边缘条件和唯一性即可验证。
+\end{solution}
+
+\begin{pythoncode}
+import numpy as np
+a,b = np.array([.6,.4]),np.array([.3,.7])
+C = np.array([[1.,4.],[0.,1.]])
+K = np.exp(-C/.25)
+v = np.ones(2)
+for _ in range(200):
+    u = a/(K@v)
+    v = b/(K.T@u)
+P = u[:,None]*K*v
+assert np.allclose(P.sum(1),a)
+assert np.allclose(P.sum(0),b)
+ratio = P[0,0]*P[1,1]/(P[0,1]*P[1,0])
+assert np.isclose(np.log(ratio),8.)
+\end{pythoncode}
