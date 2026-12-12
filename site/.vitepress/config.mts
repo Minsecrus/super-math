@@ -3,7 +3,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
 import container from 'markdown-it-container'
-import { katex } from '@mdit/plugin-katex'
+import { tex } from '@mdit/plugin-tex'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const sidebarPath = path.join(__dirname, 'sidebar.generated.json')
@@ -12,205 +12,13 @@ const sidebar = fs.existsSync(sidebarPath)
   ? JSON.parse(fs.readFileSync(sidebarPath, 'utf-8'))
   : {}
 
-const KATEX_MACROS: Record<string, string> = {
-  '\\cat': '\\mathcal{#1}',
-  '\\Set': '\\mathbf{Set}',
-  '\\FinSet': '\\mathbf{FinSet}',
-  '\\Grp': '\\mathbf{Grp}',
-  '\\Ab': '\\mathbf{Ab}',
-  '\\Mon': '\\mathbf{Mon}',
-  '\\Ring': '\\mathbf{Ring}',
-  '\\CRing': '\\mathbf{CRing}',
-  '\\Vect': '\\mathbf{Vect}',
-  '\\FdVect': '\\mathbf{FdVect}',
-  '\\Mat': '\\mathbf{Mat}',
-  '\\Mod': '\\mathbf{Mod}',
-  '\\Top': '\\mathbf{Top}',
-  '\\Met': '\\mathbf{Met}',
-  '\\Pos': '\\mathbf{Pos}',
-  '\\Preord': '\\mathbf{Preord}',
-  '\\Cat': '\\mathbf{Cat}',
-  '\\Hask': '\\mathbf{Hask}',
-  '\\Type': '\\mathbf{Type}',
-  '\\Rel': '\\mathbf{Rel}',
-  '\\Sh': '\\mathbf{Sh}',
-  '\\Grph': '\\mathbf{Grph}',
-  '\\Ch': '\\mathbf{Ch}',
-  '\\Ord': '\\mathbf{Ord}',
-  '\\SVect': '\\mathbf{SVect}',
-  '\\Poly': '\\mathbf{Poly}',
-  '\\Prof': '\\mathbf{Prof}',
-  '\\Span': '\\mathbf{Span}',
-  '\\Cospan': '\\mathbf{Cospan}',
-  '\\sSet': '\\mathbf{sSet}',
-  '\\Fib': '\\mathbf{Fib}',
-  '\\Bimod': '\\mathbf{Bimod}',
-  '\\Ho': '\\operatorname{Ho}',
-  '\\Alg': '\\operatorname{Alg}',
-  '\\Coalg': '\\operatorname{Coalg}',
-  '\\Tr': '\\operatorname{Tr}',
-  '\\Cone': '\\operatorname{Cone}',
-  '\\Hom': '\\operatorname{Hom}',
-  '\\Obj': '\\operatorname{Ob}',
-  '\\Mor': '\\operatorname{Mor}',
-  '\\Fun': '\\operatorname{Fun}',
-  '\\Nat': '\\operatorname{Nat}',
-  '\\End': '\\operatorname{End}',
-  '\\Aut': '\\operatorname{Aut}',
-  '\\Ker': '\\operatorname{ker}',
-  '\\Coker': '\\operatorname{coker}',
-  '\\Img': '\\operatorname{im}',
-  '\\Coim': '\\operatorname{coim}',
-  '\\Colim': '\\operatorname{colim}',
-  '\\Lan': '\\operatorname{Lan}',
-  '\\Ran': '\\operatorname{Ran}',
-  '\\Sub': '\\operatorname{Sub}',
-  '\\dom': '\\operatorname{dom}',
-  '\\cod': '\\operatorname{cod}',
-  '\\ev': '\\operatorname{ev}',
-  '\\curry': '\\operatorname{curry}',
-  '\\uncurry': '\\operatorname{uncurry}',
-  '\\yon': '\\mathbf{y}',
-  '\\op': '^{\\mathrm{op}}',
-  '\\id': '\\mathrm{id}',
-  '\\adj': '\\dashv',
-  '\\iso': '\\cong',
-  '\\eqv': '\\simeq',
-  '\\N': '\\mathbb{N}',
-  '\\Z': '\\mathbb{Z}',
-  '\\Q': '\\mathbb{Q}',
-  '\\R': '\\mathbb{R}',
-  '\\C': '\\mathbb{C}',
-  '\\T': '\\mathbb{T}',
-  '\\K': '\\mathbb{K}',
-  '\\E': '\\mathbb{E}',
-  '\\Prob': '\\mathbb{P}',
-  '\\Var': '\\operatorname{Var}',
-  '\\Cov': '\\operatorname{Cov}',
-  '\\supp': '\\operatorname{supp}',
-  '\\esssup': '\\operatorname*{ess\\,sup}',
-  '\\WF': '\\operatorname{WF}',
-  '\\Loc': '\\mathrm{loc}',
-  '\\dd': '\\mathrm{d}',
-  '\\diam': '\\operatorname{diam}',
-  '\\dist': '\\operatorname{dist}',
-  '\\osc': '\\operatorname{osc}',
-  '\\cl': '\\operatorname{cl}',
-  '\\intr': '\\operatorname{int}',
-  '\\Lip': '\\operatorname{Lip}',
-  '\\BV': '\\mathrm{BV}',
-  '\\BMO': '\\mathrm{BMO}',
-  '\\Sch': '\\mathcal{S}',
-  '\\cHaus': '\\mathbf{cHaus}',
-  '\\Unif': '\\mathbf{Unif}',
-  '\\Ban': '\\mathbf{Ban}',
-  '\\Hilb': '\\mathbf{Hilb}',
-  '\\fint': '\\overline{\\int}',
-  '\\Subset': '\\subset\\subset',
-  '\\F': '\\mathbb{F}',
-  '\\A': '\\mathbb{A}',
-  '\\PP': '\\mathbb{P}',
-  '\\Gm': '\\mathbb{G}_m',
-  '\\Ga': '\\mathbb{G}_a',
-  '\\Qbar': '\\overline{\\mathbb{Q}}',
-  '\\OO': '\\mathcal{O}',
-  '\\fa': '\\mathfrak{a}',
-  '\\fb': '\\mathfrak{b}',
-  '\\fg': '\\mathfrak{g}',
-  '\\fh': '\\mathfrak{h}',
-  '\\fn': '\\mathfrak{n}',
-  '\\ft': '\\mathfrak{t}',
-  '\\fm': '\\mathfrak{m}',
-  '\\fp': '\\mathfrak{p}',
-  '\\fq': '\\mathfrak{q}',
-  '\\fP': '\\mathfrak{P}',
-  '\\fsl': '\\mathfrak{sl}',
-  '\\fgl': '\\mathfrak{gl}',
-  '\\fso': '\\mathfrak{so}',
-  '\\fsp': '\\mathfrak{sp}',
-  '\\GL': '\\mathrm{GL}',
-  '\\SL': '\\mathrm{SL}',
-  '\\PGL': '\\mathrm{PGL}',
-  '\\PSL': '\\mathrm{PSL}',
-  '\\SO': '\\mathrm{SO}',
-  '\\SU': '\\mathrm{SU}',
-  '\\Sp': '\\mathrm{Sp}',
-  '\\Orth': '\\mathrm{O}',
-  '\\Spin': '\\mathrm{Spin}',
-  '\\Gal': '\\operatorname{Gal}',
-  '\\Stab': '\\operatorname{Stab}',
-  '\\Syl': '\\operatorname{Syl}',
-  '\\Inn': '\\operatorname{Inn}',
-  '\\Out': '\\operatorname{Out}',
-  '\\Ind': '\\operatorname{Ind}',
-  '\\Res': '\\operatorname{Res}',
-  '\\Irr': '\\operatorname{Irr}',
-  '\\sgn': '\\operatorname{sgn}',
-  '\\Frob': '\\operatorname{Frob}',
-  '\\Rep': '\\mathbf{Rep}',
-  '\\tr': '\\operatorname{tr}',
-  '\\Tr': '\\operatorname{Tr}',
-  '\\Nm': '\\operatorname{N}',
-  '\\rank': '\\operatorname{rank}',
-  '\\disc': '\\operatorname{disc}',
-  '\\Sym': '\\operatorname{Sym}',
-  '\\Cliff': '\\operatorname{C\\ell}',
-  '\\Char': '\\operatorname{char}',
-  '\\Frac': '\\operatorname{Frac}',
-  '\\Ann': '\\operatorname{Ann}',
-  '\\rad': '\\operatorname{rad}',
-  '\\nil': '\\operatorname{nil}',
-  '\\Tor': '\\operatorname{Tor}',
-  '\\Ext': '\\operatorname{Ext}',
-  '\\Der': '\\operatorname{Der}',
-  '\\HH': '\\mathit{HH}',
-  '\\pd': '\\operatorname{pd}',
-  '\\gldim': '\\operatorname{gl.dim}',
-  '\\Depth': '\\operatorname{depth}',
-  '\\htt': '\\operatorname{ht}',
-  '\\Ass': '\\operatorname{Ass}',
-  '\\Supp': '\\operatorname{Supp}',
-  '\\gr': '\\operatorname{gr}',
-  '\\lcm': '\\operatorname{lcm}',
-  '\\Lcot': '\\mathbb{L}',
-  '\\Br': '\\operatorname{Br}',
-  '\\Spec': '\\operatorname{Spec}',
-  '\\Specm': '\\operatorname{Specm}',
-  '\\Proj': '\\operatorname{Proj}',
-  '\\Cl': '\\operatorname{Cl}',
-  '\\Pic': '\\operatorname{Pic}',
-  '\\Div': '\\operatorname{Div}',
-  '\\divv': '\\operatorname{div}',
-  '\\ord': '\\operatorname{ord}',
-  '\\Gr': '\\operatorname{Gr}',
-  '\\Bl': '\\operatorname{Bl}',
-  '\\sHom': '\\mathcal{H}\\!\\mathit{om}',
-  '\\et': '\\text{ét}',
-  '\\Lie': '\\operatorname{Lie}',
-  '\\ad': '\\operatorname{ad}',
-  '\\Ad': '\\operatorname{Ad}',
-  '\\LT': '\\operatorname{LT}',
-  '\\LM': '\\operatorname{LM}',
-  '\\LC': '\\operatorname{LC}',
-  '\\multideg': '\\operatorname{multideg}',
-  '\\Alg': '\\mathbf{Alg}',
-  '\\CAlg': '\\mathbf{CAlg}',
-  '\\Schm': '\\mathbf{Sch}',
-  '\\Coh': '\\mathbf{Coh}',
-  '\\QCoh': '\\mathbf{QCoh}',
-  '\\into': '\\hookrightarrow',
-  '\\onto': '\\twoheadrightarrow',
-  '\\xlongequal': '\\overset{#1}{=}',
-  '\\qedhere': ''
-}
-
 function registerCustomContainer(md: any, name: string, defaultTitle: string) {
   md.use(container, name, {
-    render(tokens: any[], idx: number) {
+    render(tokens: any[], idx: number, _opts: unknown, env: any) {
       const token = tokens[idx]
       const info = token.info.trim().slice(name.length).trim()
       if (token.nesting === 1) {
-        const title = md.utils.escapeHtml(info || defaultTitle)
+        const title = md.renderInline(info || defaultTitle, { references: env.references })
         return `<div class="${name} custom-block"><p class="custom-block-title">${title}</p>\n`
       }
       return '</div>\n'
@@ -222,38 +30,35 @@ export default defineConfig({
   srcDir: './docs',
   lang: 'zh-CN',
   title: '超级数学',
-  description: '《超级数学》六卷合订蓝本：范畴论、分析学、代数学、几何学、计算理论与计算数学',
+  description: '《超级数学》六卷本，范畴论、分析学、代数学、几何学、计算理论与计算数学',
   base: '/super-math/',
   cleanUrls: true,
-  lastUpdated: true,
-  ignoreDeadLinks: true,
+  // 长章节的公式和图表按需加载，目录上的链接不预取整卷。
+  router: { prefetchLinks: false },
+  // docs 由分卷源文件生成，缺失的章节必须在发布前暴露。
+  ignoreDeadLinks: false,
+  lastUpdated: false,
 
   head: [
-    ['meta', { name: 'theme-color', content: '#16345c' }]
+    ['meta', { name: 'theme-color', content: '#16345c' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/super-math/favicon.svg' }]
   ],
 
   markdown: {
     config: (md) => {
-      // 使用 KaTeX 渲染公式，并在外层加 v-pre 避免 Vue 模板编译器遍历巨量数学 DOM 节点
-      md.use(katex, {
+      // 分卷程序均使用围栏。避免把行间公式后缩进四格的正文误认成程序。
+      md.disable('code')
+      // 保持公式源串紧凑，避免将十万余个 KaTeX DOM 树分别编入 Vue 页面。
+      // 传入转义后的 JS 字符串字面量，只有受限的 KaTeX 输出会写入 v-html。
+      md.use(tex, {
         delimiters: 'dollars',
-        output: 'html',
-        throwOnError: false,
-        strict: false,
-        macros: KATEX_MACROS
-      })
-
-      for (const ruleName of ['math_inline', 'math_block']) {
-        const orig = md.renderer.rules[ruleName]
-        if (orig) {
-          md.renderer.rules[ruleName] = (tokens, idx, options, env, self) => {
-            const html = orig(tokens, idx, options, env, self)
-            return ruleName === 'math_block'
-              ? `<div class="sm-math-block" v-pre>${html}</div>\n`
-              : `<span class="sm-math-inline" v-pre>${html}</span>`
-          }
+        render(source: string, display: boolean) {
+          const tag = display ? 'div' : 'span'
+          const css = display ? 'sm-math-block' : 'sm-math-inline'
+          const literal = md.utils.escapeHtml(JSON.stringify(source))
+          return `<${tag} class="${css}" v-html="$bookMath(${literal},${display})"></${tag}>` + (display ? '\n' : '')
         }
-      }
+      })
 
       registerCustomContainer(md, 'important', '核心定理')
 
@@ -276,25 +81,23 @@ export default defineConfig({
       label: '本页目录'
     },
     nav: [
-      { text: '首页', link: '/' },
+      { text: '总前言', link: '/guide/preface' },
       {
-        text: '全书统筹',
-        items: [
-          { text: '总前言', link: '/guide/preface' },
-          { text: '六卷蓝图与依赖图', link: '/guide/roadmap' },
-          { text: '全六卷原典总库', link: '/guide/sources' },
-          { text: '写作与排版规范', link: '/guide/style-guide' }
-        ]
+        text: '分卷阅读',
+        activeMatch: '^/vol',
+        items: Object.entries(sidebar)
+          .filter(([link]) => link.startsWith('/vol'))
+          .map(([link, entries]: [string, any]) => ({ text: entries[0].text, link }))
       },
-      { text: '第一卷·范畴论', link: '/vol1/' },
-      { text: '第二卷·分析学', link: '/vol2/' },
-      { text: '第三卷·代数学', link: '/vol3/' },
-      { text: '第四卷·几何学', link: '/vol4/' },
+      { text: '术语索引', link: '/guide/terms' },
+      { text: 'PDF 下载', link: '/guide/downloads' },
       {
-        text: '后两卷蓝本',
+        text: '阅读指南',
         items: [
-          { text: '第五卷·超级计算理论', link: '/vol5/' },
-          { text: '第六卷·超级计算数学', link: '/vol6/' }
+          { text: '跨卷阅读路线', link: '/guide/routes' },
+          { text: '章节总纲与依赖图', link: '/guide/roadmap' },
+          { text: '原典参考书目', link: '/guide/sources' },
+          { text: '编写与排版规范', link: '/guide/style-guide' }
         ]
       }
     ],
@@ -305,6 +108,8 @@ export default defineConfig({
     search: {
       provider: 'local',
       options: {
+        // 详细预览会在独立的空 Vue 应用中重绘长章节，无法访问数学渲染器。
+        detailedView: false,
         translations: {
           button: {
             buttonText: '搜索全书',
@@ -325,9 +130,6 @@ export default defineConfig({
     docFooter: {
       prev: '上一节',
       next: '下一节'
-    },
-    lastUpdated: {
-      text: '最后更新'
     },
     returnToTopLabel: '返回顶部',
     sidebarMenuLabel: '目录',

@@ -569,13 +569,13 @@ p=47: N=40 = {2: 3, 5: 1}, point orders [1, 2, 4, 5, 10, 20]
 > [!NOTE] 分类不变量账本与跨章贯通：$j$、秩、$a_p$ 与 Satake 参数
 > - **完全不变量**：代数闭域上的椭圆曲线由 $j$-不变量完全分类（定理 18.2）；$k$ 上 $j$ 相同的曲线由扭曲类 $H^1(G_k, \operatorname{Aut}_{\bar k}E)$ 区分，$j \ne 0, 1728$ 时即 $k^\times/k^{\times 2}$。复椭圆曲线即格的位似类，由 $\mathrm{SL}_2({\mathbb{Z}})\backslash\mathfrak{H} \xrightarrow{j} {\mathbb{C}}$ 参数化。$E({\mathbb{Q}}) \cong {\mathbb{Z}}^r \oplus T$，$T$ 在 Mazur 的 $15$ 个群之中。${\mathbb{Q}}$ 上椭圆曲线的同源类由 $L(E, s)$ 决定（Faltings），由模性定理又与有理系数的权 $2$ 新形式一一对应，后者由几乎所有 Hecke 特征值决定（重数一）。$\bigoplus M_k(\mathrm{SL}_2({\mathbb{Z}})) = {\mathbb{C}}[E_4, E_6]$。
 > - **障碍与度量**：Hasse 原理对亏格 $1$ 的失效与 Selmer 上界的误差由 $\text{Ш}$ 度量；$j$ 相同而不同构由 $H^1$ 中的扭曲类度量；$E_2$ 的非模性由非全纯修正项 $3/(\pi\operatorname{Im}z)$ 度量；BSD 猜想把秩、$\text{Ш}$、周期、调节子、Tamagawa 数与 $L(E, s)$ 在 $s = 1$ 处的 Taylor 展开联系起来。
-> - **跨章接口**：$E(k) \cong \operatorname{Pic}^0(E)$ 与 Weierstrass 方程来自第 13.2 节的 Riemann–Roch 定理；Hasse 界是第 13.3 节曲线 Riemann 假设的 $g = 1$ 情形，$1 - a_pT + pT^2$ 是 Frobenius 在 $H^1_{\text{ét}}$ 上的特征多项式；下降用到第 6.1 节的 $H^1$、第 8.2 节的 Kummer 理论与第 11.2 节的类数有限与单位定理；$\mathrm{GL}_1$ 的 Langlands 对应即第 11.3 节的 Artin 互反律；对偶群交换第 14.3 节的根与余根。$\wp$ 函数、$\zeta(k)$ 与 Bernoulli 数见卷二·第 8 章；有限域上椭圆曲线的离散对数问题是卷五·第 19 章椭圆曲线密码的基础，Hasse 界保证 $\#E({\mathbb{F}}_q)$ 接近 $q$；Hecke 算子的自伴性与谱分解对应卷二·第 12 章的 Hilbert 空间谱理论。
+> - **跨章接口**：$E(k) \cong \operatorname{Pic}^0(E)$ 与 Weierstrass 方程来自第 13.2 节的 Riemann–Roch 定理；Hasse 界是第 13.3 节曲线 Riemann 假设的 $g = 1$ 情形，$1 - a_pT + pT^2$ 是 Frobenius 在 $H^1_{\text{ét}}$ 上的特征多项式；下降用到第 6.1 节的 $H^1$、第 8.2 节的 Kummer 理论与第 11.2 节的类数有限与单位定理；$\mathrm{GL}_1$ 的 Langlands 对应即第 11.3 节的 Artin 互反律；对偶群交换第 14.3 节的根与余根。$\wp$ 函数与 $\zeta(s)$ 见卷二·第 8 章；有限域上椭圆曲线的离散对数问题是卷五·第 19 章椭圆曲线密码的基础，Hasse 界保证 $\#E({\mathbb{F}}_q)$ 接近 $q$；Hecke 算子的自伴性与谱分解对应卷二·第 12 章的 Hilbert 空间谱理论。
 
 ## 本章习题
 
-1. **18.1** **[基础]** 
+1. **18.1** **[基础]**
     设 $E\colon y^2 = x^3 + 4x$。(a) 求 $\Delta$ 与 $j(E)$，并指出 $E$ 的坏约化素数。(b) 用 Nagell–Lutz 定理列出 $E({\mathbb{Q}})$ 中全部挠点，并求每个挠点的阶，确定 $E({\mathbb{Q}})_{\mathrm{tors}}$。(c) 计算 $\#\tilde E({\mathbb{F}}_3)$ 与 $\#\tilde E({\mathbb{F}}_5)$，利用好约化素数 $p \ge 3$ 处约化映射在挠子群上的单射性复核 (b) 的结论。
-2. **18.2** **[基础]** 
+2. **18.2** **[基础]**
     （维数公式的算术推论）(a) 利用 $\dim M_8(\mathrm{SL}_2({\mathbb{Z}})) = 1$ 证明 $E_4^2 = E_8$，并由此推出对一切 $n \ge 1$，
     
 $$
@@ -583,11 +583,11 @@ $$
 $$
 
     (b) 已知 $E_{12} = 1 + \frac{65520}{691}\sum_{n \ge 1}\sigma_{11}(n)q^n$。利用 $E_{12} - E_6^2 \in S_{12} = {\mathbb{C}}\Delta$ 证明 Ramanujan 同余式 $\tau(n) \equiv \sigma_{11}(n) \pmod{691}$。
-3. **18.3** **[进阶]** 
+3. **18.3** **[进阶]**
     设 $p$ 为素数。(a) 证明 $\Gamma_0(p)$ 在 $\mathrm{SL}_2({\mathbb{Z}})$ 中的陪集 $\Gamma_0(p)\gamma$ 由 $\gamma$ 第二行 $(c, d)$ 在 ${\mathbb{P}}^1({\mathbb{F}}_p)$ 中的类决定，并由此证明 $[\mathrm{SL}_2({\mathbb{Z}}) : \Gamma_0(p)] = p + 1$，$I$ 与 $ST^j$（$0 \le j < p$）是一组右陪集代表元。(b) 证明 $\Gamma_0(p)$ 恰有两个尖点 $\infty$ 与 $0$，且它们的宽度（使 $\pm\bigl(\begin{smallmatrix} 1 & h\\ 0 & 1\end{smallmatrix}\bigr)$ 属于 $\alpha^{-1}\Gamma_0(p)\alpha$ 的最小 $h \ge 1$，其中 $\alpha \in \mathrm{SL}_2({\mathbb{Z}})$ 把 $\infty$ 映到该尖点）分别为 $1$ 与 $p$；验证宽度之和等于指数 $p + 1$。
-4. **18.4** **[进阶]** 
+4. **18.4** **[进阶]**
     （$j$ 是双射与复一致化）(a) 对 $\lambda \in {\mathbb{C}}$，对权 $12$ 的模形式 $E_4^3 - \lambda\Delta$ 应用价公式，证明它在 $\mathrm{SL}_2({\mathbb{Z}})\backslash\mathfrak{H}$ 中恰有一个零点（计入 $\frac12$、$\frac13$ 的权重），从而 $j\colon \mathrm{SL}_2({\mathbb{Z}})\backslash\mathfrak{H} \to {\mathbb{C}}$ 是双射。(b) 求 $j(i)$ 与 $j(\rho)$。(c) 结合 $j({\mathbb{Z}} z + {\mathbb{Z}}) = j(z)$ 与定理 18.2(3)，证明每条复椭圆曲线同构于某个 ${\mathbb{C}}/\Lambda$。
-5. **18.5** **[挑战]** 
+5. **18.5** **[挑战]**
     （$2$-下降：$y^2 = x^3 - x$ 的秩为零）设 $E\colon y^2 = (x - e_1)(x - e_2)(x - e_3)$，$e_i \in {\mathbb{Z}}$ 互异。定义 $\phi_1\colon E({\mathbb{Q}}) \to {\mathbb{Q}}^\times/{\mathbb{Q}}^{\times 2}$：$\phi_1(O) = 1$，$\phi_1(e_1, 0) = (e_1 - e_2)(e_1 - e_3)$，其余点 $\phi_1(x, y) = x - e_1$；类似定义 $\phi_2$。(a) 设 $P_1 + P_2 + P_3 = O$，三点都不是 $O$ 或 $(e_1, 0)$（含 $O$ 的情形是平凡的）。利用三点共线于 $y = \lambda x + \nu$ 时的恒等式 $\prod_i(x - e_i) - (\lambda x + \nu)^2 = \prod_i(x - x(P_i))$ 证明 $\prod_i\phi_1(P_i) = 1$，并说明在此情形下 $\phi_1(P_1 + P_2) = \phi_1(P_1)\phi_1(P_2)$。(b) 写 $x(P) = u/w^2$（既约）。证明若素数 $\ell$ 在 $u - e_1w^2$ 中的幂次为奇数，则 $\ell \mid (e_1 - e_2)(e_1 - e_3)$；由此 $\phi_1$ 的像含于由 $-1$ 与 $(e_1 - e_2)(e_1 - e_3)$ 的素因子生成的有限子群。(c) 已知 $\phi = (\phi_1, \phi_2)$ 是同态且 $\operatorname{ker}\phi = 2E({\mathbb{Q}})$。对 $y^2 = x^3 - x$（$e_1 = 0$，$e_2 = 1$，$e_3 = -1$），由 (b) 证明 $\phi_1$ 的像含于 $\{\pm 1\}$、$\phi_2$ 的像含于 $\{\pm 1, \pm 2\}$；再利用 $E({\mathbb{R}})$ 中 $x \in [-1, 0] \cup [1, \infty)$ 比较两个分量的符号，证明 $\phi$ 的像恰为 $\phi(E[2])$。由 $\#E({\mathbb{Q}})/2E({\mathbb{Q}}) = 2^{r+2}$ 推出秩 $r = 0$，并用 Nagell–Lutz 定理证明 $E({\mathbb{Q}}) = \{O, (0, 0), (\pm1, 0)\}$。
-6. **18.6** **[编程]** 
+6. **18.6** **[编程]**
     改写第 18.4 节的脚本，研究导子 $32$ 的曲线 $E\colon y^2 = x^3 - x$。(a) 对奇素数 $p \le 100$ 计算 $a_p = p + 1 - \#\tilde E({\mathbb{F}}_p)$，并与 $q\prod_{n \ge 1}(1 - q^{4n})^2(1 - q^{8n})^2$ 的第 $p$ 个系数比较。(b) 验证 $p \equiv 3 \pmod 4$ 时 $a_p = 0$，并对 $p \equiv 1 \pmod 4$ 验证 $|a_p| = 2|a|$，其中 $p = a^2 + b^2$、$a$ 为奇数；从理论上解释前者（提示：$x \mapsto -x$ 与 $\bigl(\frac{-1}p\bigr) = -1$）。(c) 对 $p = 13, 17, 29$ 求 $\tilde E({\mathbb{F}}_p)$ 中全部点的阶，判断群是否循环，并与 $E[2] \subseteq \tilde E({\mathbb{F}}_p)$ 对照。

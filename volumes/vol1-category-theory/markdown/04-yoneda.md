@@ -506,24 +506,24 @@ const result = lowerYonedaArray(
 
 ## 本章习题
 
-1. **4.1** **[基础]** 
+1. **4.1** **[基础]**
     (a) 设 $p$ 为素数，函子 $U_p : \mathbf{Grp} \to \mathbf{Set}$ 将每个群 $G$ 映至其中阶为 $1$ 或 $p$ 的元素集合。给出 $U_p$ 在群同态上的定义，并证明 $U_p \cong \mathbf{Grp}(\mathbb{Z}/p\mathbb{Z}, -)$。
     (b) 设 $S = \{0, 1\}$ 为 Sierpinski 空间（开集为 $\emptyset, \{1\}, S$）。证明对任意拓扑空间 $X$，$X$ 的开集与连续映射 $X \to S$ 之间存在自然双射，从而 $\mathcal{O} \cong \mathbf{Top}(-, S)$。
-2. **4.2** **[基础]** 
+2. **4.2** **[基础]**
     将幺半群 $M$ 视作单对象范畴，其逆变预层即右 $M$-集合。证明：
     (a) 唯一可表预层 $M^{\mathrm{op}} \to \mathbf{Set}$ 恰好对应右正则表示（$M$ 以右乘 $x \cdot m = xm$ 作用在自身上）；
     (b) 对任意右 $M$-集合 $X$ 与 $x \in X$，存在唯一右 $M$-等变映射 $\alpha : M \to X$ 满足 $\alpha(1) = x$；由此重新导出单对象范畴情形的米田引理。
-3. **4.3** **[进阶]** 
+3. **4.3** **[进阶]**
     (a) 证明：若协变函子 $F : \mathcal{C} \to \mathbf{Set}$ 可表，则 $F$ 保持单态射（将 $\mathcal{C}$ 中任意单态射映为单射）。利用逆否命题，给出一个你熟悉的非可表协变集合值函子（如 $\pi_0 : \mathbf{Top} \to \mathbf{Set}$）并严格证明其不可表。
     (b) 利用米田引理，分类并显式写出逆变幂集函子 $\mathcal{P} : \mathbf{Set}^{\mathrm{op}} \to \mathbf{Set}$ 的全部自然自同态 $\mathcal{P} \Rightarrow \mathcal{P}$。（提示：共有 $|\mathcal{P}(\Omega)| = 4$ 个，其中一个即“取补集”。）
-4. **4.4** **[进阶]** 
+4. **4.4** **[进阶]**
     仿照 例 4.10 的纯米田手法（不选取基），仅利用张量积的泛性质 $\Vect_k(V\otimes_k W, U) \cong \operatorname{Bilin}(V, W; U)$ 与 推论 4.9，证明对任意 $k$-向量空间 $U, V, W$ 均有自然同构：
     (a) $k \otimes_k V \cong V$； (b) $U \otimes_k (V \otimes_k W) \cong (U \otimes_k V) \otimes_k W$。
-5. **4.5** **[挑战]** 
+5. **4.5** **[挑战]**
     设 $\mathcal{B}, \mathcal{C}, \mathcal{D}$ 为范畴，$J : \mathcal{C} \to \mathcal{D}$ 为函子，考察后复合函子 $J \circ - : [\mathcal{B}, \mathcal{C}] \to [\mathcal{B}, \mathcal{D}]$。
     (a) 证明若 $J$ 满忠实，则 $J \circ -$ 也满忠实；
     (b) 推出若 $J$ 满忠实且 $G, G' : \mathcal{B} \to \mathcal{C}$ 满足 $J \circ G \cong J \circ G'$，则 $G \cong G'$；
     (c) 取 $J$ 为米田嵌入，严格证明右伴随的唯一性：若 $F \dashv G$ 且 $F \dashv G'$，则 $G \cong G'$（不仅是逐点同构，而是自然同构！）。
-6. **4.6** **[编程]** 
+6. **4.6** **[编程]**
     (a) 在 Haskell 中结合 `Functor` 法则与自由定理（自然性条件 `fmap f . alpha = alpha . (f .)`），严格推导 第 4.5 节 中的 `phi . psi = id` 与 `psi . phi = id`。
     (b) 单位类型列表 `[()]` 仅靠长度编码自然数（`[]` 表示 $0$，`[(), ()]` 表示 $2$）。对列表函子 `[]` 应用米田引理，构造等价类型 `forall x. (() -> x) -> [x]`，并写出它与 Church 自然数编码之间的联系；在 TypeScript 中实现 `Coyoneda` 并将它与 `YonedaArray` 做对比。

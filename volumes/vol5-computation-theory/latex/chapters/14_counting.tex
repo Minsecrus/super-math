@@ -1,0 +1,218 @@
+\chapter{计数复杂度与代数电路}\label{ch:14}
+
+\begin{intuition}
+\idxtarget{idx:ch14-perfect-matching}二部图的完美匹配可在多项式时间内判定。
+若要均匀抽一组匹配，第一条边的抽取概率却取决于剩余匹配的数量。
+存在性和计数的代价由此分开。
+\end{intuition}
+
+\section{计数与多项式}\label{sec:ch14-counting}
+
+\begin{definition}[计数与多项式]\label{def:ch14-counting}\idxtarget{idx:ch14-counting}
+$\#\mathrm P$ 函数统计多项式长度证书中通过给定多项式时间验证的个数，约定固定长度以免填充重复。
+积和式 $\mathrm{per}(A)=\sum_{\pi\in S_n}\prod_i a_{i,\pi(i)}$ 在零一矩阵上正好数完美匹配。
+\end{definition}
+
+\begin{theorem}[Ryser 公式]\label{thm:ch14-counting}
+对交换环上的方阵有 $\mathrm{per}(A)=\sum_{S\subseteq[n]}(-1)^{n-|S|}\prod_i\sum_{j\in S}a_{ij}$。
+\end{theorem}
+
+\begin{proof}
+展开乘积得到从行集到列集的所有函数。
+固定像为 $T$，其系数为所有包含 $T$ 的 $S$ 所对应符号之和。
+若漏掉一列，加入或去掉该列使项两两抵消。
+用满所有列的函数恰为置换，系数为一。
+\end{proof}
+
+\section{精确计数与近似}\label{sec:ch14-counting-1}
+
+零一积和式在多项式时间 Turing 归约下是计数完全的。
+按首行展开，每个非零列的子矩阵积和式给该选择的权重，递归即可精确采样。
+\idxtarget{idx:ch14-approximate-counting}近似计数要求以高概率给相对误差控制，零值必须单独处理。
+非负矩阵积和式存在全多项式随机近似方案，这与精确困难性相容。
+
+\section{算术电路}\label{sec:ch14-counting-2}
+
+\idxtarget{idx:ch14-arithmetic-circuit}固定域上，变量数、次数和算术电路规模均为指标多项式界的多项式族属于 VP。
+把 VP 族在多项式个布尔辅助变量上求和得到 VNP 的表示。
+置换可用零一矩阵编码，行列各恰有一个一的指示可写成多项式，故积和式属于 VNP。
+\idxtarget{idx:ch14-determinant}特征二时符号消失，积和式等于行列式。
+
+\section{恒等检验}\label{sec:ch14-counting-3}
+
+总次数不超过 $d$ 的非零多项式在有限集合 $S$ 上独立均匀取点为零的概率至多 $d/|S|$。
+按末变量最高次 $k$ 分解，首项系数次数至多 $d-k$，归纳控制其消失概率。
+条件于首项未消失，单变量至多 $k$ 个根。
+相加即证。
+
+\section{为什么近似比不能逐步失控}\label{sec:ch14-counting-4}
+
+\idxtarget{idx:ch14-self-reduction}令 $Z$ 为解数，顺着一条通向已知解的自归约路径，子问题解数为 $Z_0,\ldots,Z_m$，其中 $Z_0=Z,Z_m=1$。
+\idxtarget{idx:ch14-uniform-sampling}若每步都能从当前解集均匀采样，则下一分支概率 $p_i=Z_i/Z_{i-1}$，故 $Z=1/\prod_i p_i$。
+选择较大的分支能避免极小概率，实际可用预采样先选一个质量至少三分之一的分支。
+若每次相对误差至多 $\epsilon/(4m)$，对数乘积的误差至多 $\epsilon/2$，假设 $0<\epsilon<1$。
+各步失败概率还要分摊总预算。
+只有能在递归过程中持续生成近均匀样本时，这个思路才给高效算法。
+
+\section{一个可手算的自归约树}\label{sec:ch14-counting-5}
+
+求满足 $(x\lor y)\land(\neg x\lor z)$ 的赋值数。
+取 $x=0$ 时必须 $y=1$，$z$ 自由，得两个。
+取 $x=1$ 时必须 $z=1$，$y$ 自由，也得两个。
+随机生成解可先公平选 $x$ 再只抛一次硬币填自由位。
+若改为附加约束 $y=1$，两个分支的计数变成二和一。
+仍然公平地选 $x$ 就会把唯一的右分支解抽得过于频繁。
+这个偏差不能靠增加最终输出样本数消除。
+
+\section{计数预言机与代数恒等式}\label{sec:ch14-counting-6}
+
+Toda 定理给出 $\mathrm{PH}\subseteq\mathrm P^{\#\mathrm P}$。
+\idxtarget{idx:ch14-counting-oracle}允许的操作是向计数预言机发问再按答案继续确定性计算，这比断言任一层本身等于某个计数函数类准确。
+算术电路里也有对应的量词差别。
+只在所有零一点相等，无法证明两个形式多项式相同，$X^2-X$ 就是反例。
+将检测点扩到更大有限域，根数界才产生有意义的可靠性保证。
+选点集大小超过总次数两倍能把一次误判率压到一半以内。
+
+\section{构造与检验}\label{sec:ch14-counting-check}
+
+
+\begin{pitfall}[重数]
+保持可满足性的归约未必保持解数。
+例如附加一个不受约束的变量会使解数翻倍。
+\end{pitfall}
+
+\begin{masterbox}[前后联系]
+第 1 章的子集反演把阶乘项压缩到指数项。
+卷六第 16 章研究怎样控制使用马尔可夫链近似采样带来的误差。
+\end{masterbox}
+
+\begin{codemirror}[逐子集计算去对角三阶矩阵]
+\begin{pythoncode}
+from math import prod
+def per(a):
+    n = len(a)
+    def term(s):
+        js = [j for j in range(n) if s>>j&1]
+        return (-1)**(n-len(js))*prod(
+            sum(row[j] for j in js) for row in a)
+    return sum(map(term,range(1<<n)))
+assert per([[0,1,1],[1,0,1],[1,1,0]])==2
+\end{pythoncode}
+\end{codemirror}
+
+
+\section{隔座入场的票数分布}\label{sec:ch14-counting-case}
+
+一间小放映厅有三排座位，每排四座。
+共用扶手的左右邻座和紧挨着的前后邻座不能同时入座，斜对角则允许。
+若观众只关心哪些位置有人，不区分观众的身份，售出恰好三张票有几种安排？
+若票数尚未确定，能否一次求出从零到满场的所有答案？
+
+
+把每一列的占用情况由上而下写成三位二进制串。
+列内不能有相邻的一，故可用状态只有 $000,001,010,100,101$，换成整数就是 $0,1,2,4,5$。
+相邻两列 $a,b$ 可以拼接恰当且仅当按位与为零。
+更早的列不会与新列发生直接冲突，因而可以把所有具有相同末列的历史合并计数。
+
+
+用 $P_{j,b}(z)$ 记录前 $j$ 列以 $b$ 结尾的方案，$z$ 的次数记录已售票数。
+令 $w(b)$ 为该列中一的个数。
+初始时只有空历史，放在状态零且权为一。
+追加一列得到
+
+\[P_{j+1,b}(z)=z^{w(b)}\sum_{a\sim b}P_{j,a}(z).\]
+
+符号 $a\sim b$ 表示两列兼容。
+每份新安排删去末列后只剩一个前缀，故相加时既无遗漏也无重复。
+例如末列为 $101$ 时，前列只能取 $000$ 或 $010$。
+第二列以这个状态结尾的多项式就是 $z^2(1+z)$。
+
+
+先令 $z=1$ 手算。
+第一轮五个状态各有一种，第二轮变成 $(5,3,4,3,2)$，第三轮变成 $(17,12,13,12,9)$，第四轮为 $(63,42,50,42,30)$，合计二百二十七种。
+保留系数后，从常数项起依次得到 $1,12,49,84,61,18,2$，所以三张票有八十四种安排。
+二次项也可以独立检查。
+任取两座共六十六种，扣掉左右九对和前后八对，正好四十九种。
+
+
+程序将状态与次数一起作为字典键，再直接枚举十二个位核查每个系数。
+这个计算把多项式的中间结果反复复用，给出一个小型算术电路。
+固定三排并只求总数时，每多一列只须对五个状态更新一轮。
+若连排数也一起增大，光是在隔排的位置任选是否入座就有指数多种列状态，因而这项节省依赖狭窄的场地。
+
+\begin{codemirror}[以末列分组并核查每个票数]
+\begin{pythoncode}
+from collections import Counter
+from itertools import product
+M = [0,1,2,4,5]
+p = {(0,0):1}
+for j in range(4):
+    q = Counter()
+    for (a,k),n in p.items():
+        for b in M:
+            if not (a & b):
+                q[b,k+bin(b).count('1')] += n
+    p = q
+counts = Counter()
+for (a,k),n in p.items():
+    counts[k] += n
+brute = Counter()
+for x in product((0,1),repeat=12):
+    ok = all(not (x[i] and x[i+4])
+             for i in range(8))
+    ok &= all(not (x[i] and x[i+1])
+              for i in range(12) if i%4!=3)
+    if ok:
+        brute[sum(x)] += 1
+assert brute == counts
+ref = [1,12,49,84,61,18,2]
+assert [counts[k] for k in range(7)] == ref
+assert sum(counts.values()) == 227
+\end{pythoncode}
+\end{codemirror}
+
+\section{让行列式认出完美匹配}\label{sec:ch14-extension}
+
+二部图左右各有 $n$ 个顶点。
+把邻接关系写成零一方阵时，积和式统计完美匹配数，行列式却可能把两份不同的匹配抵消掉。
+例如二阶全一阵共有两份完美匹配，行列式为零。
+假如只需判断至少有没有一份匹配，能否仍然借用快速的行列式计算？
+
+给每条边 $(i,j)$ 一个独立的不定元 $x_{ij}$，把有边的格子换成对应的变量，无边处仍填零，记新矩阵为 $X$。
+展开 $D=\det X$。
+置换 $\pi$ 对应的乘积只有在所有边 $(i,\pi(i))$ 都存在时才留下来，这些边恰组成一份完美匹配。
+两个不同置换至少在某一行选择了不同的边，所以相应单项式的变量集合不同。
+由此可知
+
+\[D\not\equiv0\quad\Longleftrightarrow\quad\text{存在完美匹配}.\]
+
+这个等价甚至在特征二时仍成立。
+虽然两个符号此时相同，两个不同单项式仍是多项式环中不同的基元素。
+若把同一行的所有边共用一个变量，这一步就会失败。
+二阶全图的两项都将变成两个行变量之积，相减后又得到零。
+
+保留所有符号再做消元可能生成大量中间项。
+实际检验时取一个大小为 $q$ 的有限域，把每条边独立均匀地赋值为域元素，随后用数值消元计算行列式。
+若结果非零，原图一定有匹配。
+若确有匹配，总次数为 $n$ 的非零多项式在这次抽样中消失的概率至多 $n/q$。
+选 $q\ge 4n$，独立重复三次，只要一次非零就答有，误把有判成无的概率便至多 $1/64$。
+
+二阶全图还能算出精确的误判率。
+第一列有 $q^2-1$ 种非零选法。
+固定后第二列要避开它张成的直线，剩下 $q^2-q$ 种选择。
+因此随机行列式非零的概率为
+
+\[(1-q^{-2})(1-q^{-1}).\]
+
+取 $q=5$ 时，六百二十五种填法里有四百八十种非奇异，漏检率为 $29/125$，确实小于次数界 $2/5$。
+检验看的是某次随机求值能否证明多项式非零。
+即使消元得到域元素三，也不能据此推断恰有三份匹配，求值时边权和置换符号都参与了运算。
+
+\begin{exercises}
+  \item \label{ex:ch14-1}\easy 全一矩阵的积和式是多少？
+  \item \label{ex:ch14-2}\easy 二阶情形与行列式差多少？
+  \item \label{ex:ch14-3}\med 证明块对角矩阵的积和式可乘。
+  \item \label{ex:ch14-4}\med 如何把 Ryser 的算术操作降到 $O(n2^n)$？
+  \item \label{ex:ch14-5}\hard 证明有精确计数器时可均匀采样满足赋值。
+  \item \label{ex:ch14-6}\codeex 结合“逐子集计算去对角三阶矩阵”程序，验证四阶错排。
+\end{exercises}

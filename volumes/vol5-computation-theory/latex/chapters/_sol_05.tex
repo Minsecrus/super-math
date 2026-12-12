@@ -1,0 +1,58 @@
+\section*{第 5 章}
+
+\begin{solution}[\ref{ex:ch5-1}]
+\textbf{求常一的谱。}
+
+零频为一，非零字符正负各半，故其余为零。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch5-2}]
+\textbf{求单个字符的总影响。}
+
+翻转其支撑内任一位都改变符号，支撑外不变，所以等于支撑大小。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch5-3}]
+\textbf{求独立重复 $r$ 次仍未拒绝的概率。}
+
+各次使用新随机对，概率为 $(1-\delta)^r\le e^{-r\delta}$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch5-4}]
+\textbf{证明布尔函数与最近字符的距离公式。}
+
+逐点乘积在相异处为负一，平均即 $1-2d$。
+最小距离对应最大相关，故为 $(1-\max_s\widehat f(s))/2$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch5-5}]
+\textbf{在奇数阶 $N\ge3$ 的循环群中，若密度 $\alpha>0$ 的集合只有平凡三项等差数列，给出非零频最大 Fourier 系数的模的下界。}
+
+平均计数为 $\alpha/N$。
+非零频和绝对值至多 $M\sum|\widehat f(k)|^2=M\alpha$，其中 $M$ 是最大非零频模。
+故 $\alpha>0$ 时 $M\ge\alpha^2-1/N$。
+
+更具体地，令 $f$ 为集合的指示函数，频率归一化用平均。
+展开 $f(x)f(x+d)f(x+2d)$，对 $x,d$ 依次平均，三个频率 $a,b,c$ 必须满足 $a+b+c=0$ 和 $b+2c=0$，即 $(a,b,c)=(c,-2c,c)$。
+零频贡献 $\alpha^3$，其余各项为 $\widehat f(c)^2\widehat f(-2c)$。
+奇数阶保证 $c\ne0$ 时 $-2c\ne0$，于是可在最后一个因子上应用 $M$。
+这也解释了何时下界有信息，只有 $\alpha>N^{-1/2}$ 时所得右端才为正。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch5-6}]
+\textbf{结合“对多数函数同时算谱与拒绝概率”程序，核对三位多数函数的最近距离。}
+
+三个一次系数各为 $1/2$，三次为 $-1/2$，其余零。
+输出最大系数和拒绝率，得距离 $1/4$，拒绝率 $3/8$。
+\end{solution}
+
+\begin{pythoncode}
+V = range(8)
+def f(x):
+    return 1 if x.bit_count()<2 else -1
+def bad(s):
+    return sum(f(x)!=(-1)**((s&x).bit_count())
+               for x in V)
+D = sum(f(x)*f(y)!=f(x^y) for x in V for y in V)
+assert (min(map(bad,V))/8,D/64)==(.25,.375)
+\end{pythoncode}

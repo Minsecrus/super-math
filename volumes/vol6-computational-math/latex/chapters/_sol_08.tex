@@ -1,0 +1,77 @@
+\section*{第 8 章}
+
+\begin{solution}[\ref{ex:ch8-1}]
+\textbf{线性迎风格式在 $\nu=1$ 时一步做什么？}
+
+原单元系数为零，左邻系数为一，恰好向右移动一格。
+此时单元平均值与精确平移完全一致。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch8-2}]
+\textbf{求 $a=2,b=-1$ 的 Burgers 跳速及 Godunov 通量。}
+
+跳速为 $(2-1)/2=1/2$，界面左态决定通量，故为 $2^2/2=2$。
+用两端通量取最大也得二。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch8-3}]
+\textbf{证明共享界面通量的周期格式保持总质量。}
+
+求和后 $\sum_j(F_{j+1/2}-F_{j-1/2})$ 的第二项指标循环平移即为第一项。
+乘 $\Delta x$ 后总量每步不变，证明与通量是否线性无关。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch8-4}]
+\textbf{给出 Lax–Wendroff 在 $0<\nu<1$ 时破坏单调性的一个例子。}
+
+其右邻系数为 $(\nu^2-\nu)/2<0$。
+若当前点及左邻均为零、右邻为一，则一步后当前点为负，超出原有值域。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch8-5}]
+\textbf{验证 Lax–Wendroff 对 $\lvert\nu\rvert\le1$ 的二范数稳定性。}
+
+将实部写作 $1-2\nu^2\sin^2(\theta/2)$，虚部平方为 $4\nu^2\sin^2(\theta/2)\cos^2(\theta/2)$。
+两者平方和化为 $1-4\nu^2(1-\nu^2)\sin^4(\theta/2)$，由离散 Parseval 恒等式得证。
+
+把频率上的损失写回网格，就能看出哪些形状最受影响。
+设 $D^2U_j=U_{j-1}-2U_j+U_{j+1}$，这里不除以网格宽度的平方。
+它对频率 $\theta$ 的乘子为 $-4\sin^2(\theta/2)$。
+因此用同一种离散二范数，逐频率相加可得精确恒等式
+\[
+\lVert U\rVert_2^2-\lVert U^+\rVert_2^2
+=\frac{\nu^2(1-\nu^2)}4\lVert D^2U\rVert_2^2.
+\]
+当 $0<\lvert\nu\rvert<1$ 时，只有二阶差分处处为零才取等。
+这要求相邻增量恒定，周期性再迫使增量为零。
+若网格数为偶数，取交替信号 $U_j=(-1)^j$，一步之后原信号乘 $1-2\nu^2$。
+当 $\lvert\nu\rvert>1$ 时它立即增长，也就说明了稳定区间的必要性。
+逐点越界仍可能与总平方和下降同时出现。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch8-6}]
+\textbf{结合“追踪单位跳跃的激波位置并核算边界收支”程序，周期方波上比较迎风法与 Lax–Wendroff 的耗散、超调与总质量。}
+
+取二百格、$\nu=0.6$，初始中间一半格为一，运行五十步。
+用循环移位实现左右邻居，分别记录最大值、最小值、平方和及总和。
+迎风值域仍在零与一之间，平方和下降。
+Lax–Wendroff 会有正负超调，两者总和均应保持一百。
+\end{solution}
+
+\begin{pythoncode}
+import numpy as np
+u = np.zeros(200)
+u[50:150] = 1.
+v = u.copy()
+c = .6
+for _ in range(50):
+    u = (1-c)*u+c*np.roll(u,1)
+    l,r = np.roll(v,1),np.roll(v,-1)
+    v = v-c*(r-l)/2+c*c*(l-2*v+r)/2
+for w in (u,v):
+    print(w.min(),w.max(),w@w)
+    assert np.isclose(w.sum(),100)
+assert 0 <= u.min() and u.max() <= 1
+assert u@u < v@v < 100
+assert v.min() < 0 and v.max() > 1
+\end{pythoncode}

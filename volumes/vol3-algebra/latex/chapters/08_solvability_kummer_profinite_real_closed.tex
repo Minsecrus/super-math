@@ -500,7 +500,7 @@ $\Q$ 的实闭包是实代数数域 $\Qbar \cap \R$。$\Q(\sqrt 2)$ 的两个序
 \end{theorem}
 
 \begin{proof}[证明要点]
-  令 $K = R(x_1, \dots, x_n)$。$K$ 是形式实域：若 $-1 = \sum_i (g_i/h)^2$，取 $a \in R^n$ 使 $h(a) \ne 0$，代入得 $R$ 中的矛盾。设 $f \notin \Sigma K^2$，则 $f \ne 0$，由定理~\ref{thm:ch8-artin-schreier-order}(2)，$K$ 有一个序使 $f < 0$。取 $(K, <)$ 的实闭包 $R'$（定理~\ref{thm:ch8-real-closure}），则 $R \subseteq R'$ 都是实闭域，$R'$ 的序限制到 $R$ 上就是 $R$ 的唯一序。在 $R'$ 中点 $\xi = (x_1, \dots, x_n) \in R'^n$ 满足 $f(\xi) < 0$，即系数在 $R$ 中的一阶语句“$\exists y \in R^n,\ f(y) < 0$”在 $R'$ 中成立。由 Tarski--Seidenberg 转移原理（实闭域理论的模型完全性，卷五·第~10 章），该语句在 $R$ 中也成立，与 $f$ 半正定矛盾。关键的非初等步骤是转移原理，它是实闭域理论量词消去（Tarski）的推论。
+  令 $K = R(x_1, \dots, x_n)$。$K$ 是形式实域：若 $-1 = \sum_i (g_i/h)^2$，取 $a \in R^n$ 使 $h(a) \ne 0$，代入得 $R$ 中的矛盾。设 $f \notin \Sigma K^2$，则 $f \ne 0$，由定理~\ref{thm:ch8-artin-schreier-order}(2)，$K$ 有一个序使 $f < 0$。取 $(K, <)$ 的实闭包 $R'$（定理~\ref{thm:ch8-real-closure}），则 $R \subseteq R'$ 都是实闭域，$R'$ 的序限制到 $R$ 上就是 $R$ 的唯一序。在 $R'$ 中点 $\xi = (x_1, \dots, x_n) \in R'^n$ 满足 $f(\xi) < 0$，即带有 $R$ 中参数的语句“$\exists y_1\cdots\exists y_n,\ f(y_1,\dots,y_n)<0$”在 $R'$ 中成立。由第~19.2 节的 Tarski--Seidenberg 定理，可将它化为关于系数的无量词公式。扩域不改变这些系数间的等式与序关系，故同一语句在 $R$ 中也成立，与 $f$ 半正定矛盾。
 \end{proof}
 
 Pfister 进一步证明 $2^n$ 个有理函数的平方即足够。分母一般不可去掉，Motzkin 多项式是第一个显式例子。为说明这一点，记 $\operatorname{New}(f)$ 为 $f$ 的指数向量集的凸包（Newton 多面体）。
@@ -551,7 +551,7 @@ Artin 定理处理的是整个 $R^n$ 上的非负性。对由多项式不等式�
 
 各条中“当”的方向是初等的。例如 (2)：若 $a \in S$，则 $p(a), q(a) \ge 0$，$p(a)g(a) = 1 + q(a) \ge 1$，故 $p(a) > 0$ 且 $g(a) > 0$。“仅当”的方向证明从略：(1) 的证明与定理~\ref{thm:ch8-artin-h17} 同一思路，若 $-1 \notin T$，则 $T$ 可扩充为 $R[x]$ 的某个素理想剩余域上的序（实谱中的点），在其实闭包中 $S$ 有点，再由 Tarski--Seidenberg 转移原理得到 $R^n$ 中的点；(2)--(4) 把关于 $g$ 的条件（$-g \ge 0$、$g \ne 0$ 等）并入 $f_1, \dots, f_s$ 后化归为 (1)，其中条件 $g \ne 0$ 用添加新变量 $z$ 与方程 $gz = 1$ 的办法（Rabinowitsch 技巧）表达。取 $f_i = -h_i^2$（$1 \le i \le s$），则 $S$ 是 $h_1, \dots, h_s$ 的公共零点集，(4) 化为实零点定理：$g$ 在 $S$ 上恒为零，当且仅当存在 $m \ge 0$ 与 $\sigma \in \Sigma R[x]^2$ 使 $g^{2m} + \sigma \in (h_1, \dots, h_s)$。最小的例子：$f_1 = x$，$f_2 = -1 - x$ 时 $S = \varnothing$，证书为 $-1 = f_1 + f_2$；$f_1 = \tfrac14 - x^2$，$g = 1 - x^2$ 时 $g > 0$ 于 $S = [-\tfrac12, \tfrac12]$，证书为 $\tfrac43 g = 1 + \tfrac43 f_1$，其中 $\tfrac43$ 是平方。
 
-限定 $\sigma_e$ 的次数后，寻找证书是关于诸 $\sigma_e$ 的 Gram 矩阵的半定可行性问题（引理~\ref{lem:ch8-gram}），逐次提高次数得到半定规划层级；当 $f_1, \dots, f_s$ 生成的二次模 $\{\sigma_0 + \sum_i \sigma_i f_i\}$ 满足 Archimedes 条件（这蕴含 $S$ 紧）时，Putinar 定理给出不含乘积项的表示 $g = \sigma_0 + \sum_i \sigma_i f_i$（$g > 0$ 于 $S$）。这些数值方法见卷六·第~11 章；须注意求解器给出的近似 Gram 矩阵只在容差内满足约束，严格的证书还需有理化或精确验证；判定一般一阶实代数命题真假的 Tarski 算法见卷五·第~10 章，其计算实现柱形代数分解见第~19.2 节。
+限定 $\sigma_e$ 的次数后，寻找证书是关于诸 $\sigma_e$ 的 Gram 矩阵的半定可行性问题（引理~\ref{lem:ch8-gram}），逐次提高次数得到半定规划层级；当 $f_1, \dots, f_s$ 生成的二次模 $\{\sigma_0 + \sum_i \sigma_i f_i\}$ 满足 Archimedes 条件（这蕴含 $S$ 紧）时，Putinar 定理给出不含乘积项的表示 $g = \sigma_0 + \sum_i \sigma_i f_i$（$g > 0$ 于 $S$）。这些数值方法见卷六·第~11 章；须注意求解器给出的近似 Gram 矩阵只在容差内满足约束，严格的证书还需有理化或精确验证；实闭域的量词消去与柱形代数分解见本卷第~19.2 节。
 
 % ============================================================================
 \section{符号与形式化镜像}\label{sec:ch8-code}
@@ -663,7 +663,7 @@ example : forall a : ZMod 5, a ^ 5 - a = 0 := by decide
 example : forall a : ZMod 5, Not (a ^ 5 - a - 1 = 0) := by decide
 \end{leancode}
 
-  \textbf{形式化说明。}前三个陈述对应定理~\ref{thm:ch8-galois-solvable} 证明中用到的群论事实：交换群可解，可解性对子群与商群保持；它们分别由 Mathlib 的类型类实例与引理 \texttt{Group.isSolvable\_of\_isSolvable\_injective}、\texttt{Group.isSolvable\_of\_surjective} 给出（可解性类为 \texttt{Group.IsSolvable}）。第四个陈述 $S_5$ 不可解是例~\ref{ex:ch8-quintic} 中不可解性的来源，引用 Mathlib 定理 \texttt{Equiv.Perm.not\_isSolvable\_fin\_5}。最后两个陈述在 $\F_5 = $ \texttt{ZMod 5} 上逐点验证 $\wp(a) = a^5 - a = 0$，从而 $x^5 - x - 1$ 无根，再由定理~\ref{thm:ch8-artin-schreier}(1) 知它不可约，这正是注~\ref{rem:ch8-general-poly} 中用到的模 $5$ 不可约性；\texttt{decide} 对有限类型上的可判定命题穷举求值。
+  \textbf{形式化说明。}前三个陈述对应定理~\ref{thm:ch8-galois-solvable} 证明中用到的群论事实：交换群可解，可解性对子群与商群保持；它们分别由 Mathlib 的类型类实例与引理 \texttt{Group.isSolvable\_of\_isSolvable\_injective}、\texttt{Group.isSolvable\_of\_surjective} 给出（可解性类为 \texttt{Group.IsSolvable}）。第四个陈述 $S_5$ 不可解是例~\ref{ex:ch8-quintic} 中不可解性的来源，引用 Mathlib 定理 \texttt{Equiv.Perm.not\_isSolvable\_fin\_5}。最后两个陈述在 $\F_5 =$ \texttt{ZMod 5} 上逐点验证 $\wp(a) = a^5 - a = 0$，从而 $x^5 - x - 1$ 无根，再由定理~\ref{thm:ch8-artin-schreier}(1) 知它不可约，这正是注~\ref{rem:ch8-general-poly} 中用到的模 $5$ 不可约性；\texttt{decide} 对有限类型上的可判定命题穷举求值。
 \end{codemirror}
 
 \begin{masterbox}[分类不变量账本与跨章联系]
@@ -672,7 +672,7 @@ example : forall a : ZMod 5, Not (a ^ 5 - a - 1 = 0) := by decide
     \item \textbf{低次 Galois 群}：不可约三次式的 Galois 群由“$D$ 是否为平方”决定；不可约四次式的 Galois 群由三元组（预解三次式的分解型、$D$ 是否为平方、$f$ 在 $F(\sqrt D)$ 上是否不可约）完全决定。可作图与根式可解分别由“Galois 群是 $2$-群”“Galois 群可解”刻画。
     \item \textbf{无限扩张与序}：Galois 扩张的中间域与闭子群一一对应；有序域的实闭包由序唯一决定，实闭域由“绝对 Galois 群 $\cong \Z/2$”刻画；对形式实域 $K$，在每个序下都为正的元素恰为非零平方和。
     \item \textbf{本卷内的联系}：$H^1$ 的消失与第~6.1 节的群上同调；$H^2(\Gal(L/K), L^\times)$ 一般不为零，它同构于相对 Brauer 群 $\Br(L/K) = \Ker(\Br(K) \to \Br(L))$（Brauer 群见第~4.2 节）；$\Z_p$、Hensel 引理与 Kronecker--Weber 定理见第~11.3 节；射有限群的 $\ell$-进表示见第~13.3、18.3 节；第~1.2 节的 Sylvester 惯性定理与 $W(\R) \cong \Z$ 只用到 $\R^\times/\R^{\times 2} = \{\pm 1\}$ 与序，故对任意实闭域 $R$ 同样有 $W(R) \cong \Z$；柱形代数分解见第~19.2 节。
-    \item \textbf{跨卷联系}：实闭域的量词消去与 Tarski 判定算法见卷五·第~10 章；平方和、Gram 矩阵与 Positivstellensatz 层级通往卷六·第~11 章的半定规划；逆向极限是卷一·第~5 章意义下的极限。
+    \item \textbf{跨卷联系}：实闭域的量词消去与 Tarski 判定定理见本卷第~19.2 节，二次方程的消去实例见卷五·第~10 章；平方和、Gram 矩阵与 Positivstellensatz 层级通往卷六·第~11 章的半定规划；逆向极限是卷一·第~5 章意义下的极限。
   \end{itemize}
 \end{masterbox}
 

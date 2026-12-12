@@ -1,0 +1,79 @@
+\section*{第 7 章}
+
+\begin{solution}[\ref{ex:ch7-1}]
+\textbf{求显式 Euler 解 $y'=-1000y$ 时的严格衰减步长范围。}
+
+由 $\lvert1-1000h\rvert<1$ 得 $0<h<0.002$。
+端点 $h=0.002$ 只使符号翻转，模不下降。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch7-2}]
+\textbf{对隐式中点法证明 A 稳定。}
+
+比较分母与分子的模平方，其差为 $-2\mathrm{Re}\,z$。
+在左半平面非负，且分母零点在右半平面，故所求成立。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch7-3}]
+\textbf{当 $h=2$ 时 Verlet 格式能保证振子解有界吗？}
+
+此时 $b=0$，$p_+=-p$，$q_+=-q+2p$。
+迭代得 $q_n=(-1)^n(q_0-2np_0)$，若初动量非零则线性增长。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch7-4}]
+\textbf{在 $dX=-2X\,dt+X\,dW$ 中求 Euler–Maruyama 的均方稳定范围。}
+
+放大因子为 $(1-2h)^2+h=1-3h+4h^2$。
+令它小于一得到 $0<h<3/4$。
+精确二阶矩按 $e^{-3t}$ 衰减。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch7-5}]
+\textbf{求随机修正量 $(\Delta W)^2-h$ 的期望与二阶矩，并解释为何影响强误差。}
+
+正态增量的二阶矩为 $h$，四阶矩为 $3h^2$，故修正量均值零、二阶矩 $2h^2$。
+各步独立时把约 $1/h$ 个此类项相加，均方根达到 $\sqrt{2h}$，只看均值会漏掉这种路径误差。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch7-6}]
+\textbf{结合“检验刚性放大、修正能量与同路径强误差”程序，对几何布朗运动 $dX=X\,dW$，$X_0=1$，用耦合增量测量两法在终点一的强收敛阶。}
+
+先抽取最细网格的独立增量，相邻求和得到各粗步，精确终值为 $\exp(W_1-1/2)$。
+每种网格计算多条路径的均方根误差，取粗细误差比的二进对数。
+Euler–Maruyama 应接近半阶，Milstein 应接近一阶，少量路径会使斜率明显波动。
+
+还可为 Milstein 曲线算出一个独立的参照值。
+记单步增量为 $Z$，精确乘子为 $D=e^{Z-h/2}$，数值乘子为 $M=1+Z+(Z^2-h)/2$。
+利用正态变量的前四阶矩，得到 $\mathbb E M^2=1+h+h^2/2$。
+此外，用 $D$ 乘 $Z$ 的密度，相当于把均值从零移到 $h$ 而保持方差 $h$ 不变。
+故 $\mathbb E(DM)$ 也等于 $1+h+h^2/2$。
+
+将独立时间步上的乘子相乘，在 $N=1/h$ 为整数时，终点的均方误差为
+\[
+e-(1+h+h^2/2)^N.
+\]
+对括号取对数，得到 $h-h^3/6+O(h^4)$。
+因此均方根误差除以 $h$ 应趋于 $\sqrt{e/6}$。
+同一路径的要求体现在混合矩 $\mathbb E(DM)$ 中，若独立生成精确终值，这个混合矩便会被错误地替换成一。
+\end{solution}
+
+\begin{pythoncode}
+import numpy as np
+rng = np.random.default_rng(7)
+N = 256
+w = rng.normal(size=(12000,N))/np.sqrt(N)
+x = np.exp(w.sum(axis=1)-.5)
+def rms(v):
+    return np.mean((x-v)**2)**.5
+def test(n):
+    h = 1/n
+    d = w.reshape(len(w),n,-1).sum(axis=2)
+    e = np.prod(1+d,axis=1)
+    m = np.prod(1+d+(d*d-h)/2,axis=1)
+    return np.array([rms(e),rms(m)])
+p = np.log2(test(32)/test(256))/3
+print(p)
+assert abs(p[0]-.5) < .15
+assert abs(p[1]-1) < .15
+\end{pythoncode}

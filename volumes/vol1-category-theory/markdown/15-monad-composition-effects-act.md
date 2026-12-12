@@ -110,11 +110,10 @@ $$
 1. **环论即“乘法对加法的分配律”**：令 $S = \mathrm{Free}_{\mathbf{Mon}}$（自由幺半群单子）与 $T = \mathrm{Free}_{\mathbf{Ab}}$（自由阿贝尔群单子）。展开乘积之和的运算 $(a+b)(c+d) = ac + ad + bc + bd$ 正是一条 Beck 分配律 $\lambda : ST \Rightarrow TS$！由定理 15.2，$T(S(X)) \cong \mathbb{Z}\langle X \rangle$ 自动成为自由环单子，且 $\mathbf{Set}^{TS} \simeq \mathbf{Ring}$！
 2. **`List` 与 `Maybe` 的正例，以及著名的不可行定理（No-Go Theorems）**：
     
-- 3. 对异常单子 $E(X) = X + 1$（`Maybe`）与列表单子 $L(X) = X^*$（`List`），经典 `sequence :: [Maybe a] -> Maybe [a]`（任一元素为 `Nothing` 则整体失败）满足全部四条 Beck 分配律 $LE \Rightarrow EL$；反向 $\lambda : EL \Rightarrow LE$（将 `Nothing` 映为 `[Nothing]`）同样成立。
-4. 然而对**`List` 复合 `List`**，自然候选笛卡尔积 `sequence :: [[a]] -> [[a]]` 却在三层列表 $A = [[[x, y]],\; [[u], [v]]]$ 上**打破乘法律 2**：左侧 $L\mu^L$ 后得 $[[x,u],[x,v],[y,u],[y,v]]$，右侧却产生 $[[x,u],[y,u],[x,v],[y,v]]$（顺序不等！）。
-5. 更震撼的是**不可行定理**：Klin–Salamanca（2018）证明共变幂集单子自身**不存在任何分配律 $\mathcal{P}\mathcal{P} \Rightarrow \mathcal{P}\mathcal{P}$**——例如在 $\mathcal{Y} = \{\{\{x\},\{y\}\}, \{\{x,y\}\}\}$ 上，选择函数候选的乘法律 2 左侧 $\lambda \circ \mathcal{P}\mu$ 因外层集合并的幂等坍缩将 $\{\{x,y\},\{x,y\}\}$ 合并为 $\{\{x,y\}\}$，使结果收缩为 $\{\{x\},\{y\}\}$，而右侧则保留 $\{x,y\}$ 得到 $\{\{x\},\{y\},\{x,y\}\}$！类似地，有限概率分布单子 $\mathcal{D}$ 与有限幂集单子 $\mathcal{P}_{\mathrm{fin}}$ 之间亦不存在分配律：Varacca–Winskel（2006）排除了 $\mathcal{D}\mathcal{P}_{\mathrm{fin}} \Rightarrow \mathcal{P}_{\mathrm{fin}}\mathcal{D}$，而 Zwart–Marsden（2019）进一步排除了反向 $\mathcal{P}_{\mathrm{fin}}\mathcal{D} \Rightarrow \mathcal{D}\mathcal{P}_{\mathrm{fin}}$（非确定性与概率无法直接靠 Beck 分配律复合）。
-
-6. **Haskell 中的 `Traversable` 函子**：`sequenceA :: (Traversable t, Applicative f) => t (f a) -> f (t a)` 本质上是函子对应用函子/单子的弱分配律 $TF \Rightarrow FT$（满足单位与函子复合律）；但上述 `[[a]]` 反例提醒我们，即使 $T$ 同时是单子与 `Traversable`，`sequenceA` 也不一定满足 Beck 乘法五边形！
+- 对异常单子 $E(X) = X + 1$（`Maybe`）与列表单子 $L(X) = X^*$（`List`），经典 `sequence :: [Maybe a] -> Maybe [a]`（任一元素为 `Nothing` 则整体失败）满足全部四条 Beck 分配律 $LE \Rightarrow EL$；反向 $\lambda : EL \Rightarrow LE$（将 `Nothing` 映为 `[Nothing]`）同样成立。
+- 然而对**`List` 复合 `List`**，自然候选笛卡尔积 `sequence :: [[a]] -> [[a]]` 却在三层列表 $A = [[[x, y]],\; [[u], [v]]]$ 上**打破乘法律 2**：左侧 $L\mu^L$ 后得 $[[x,u],[x,v],[y,u],[y,v]]$，右侧却产生 $[[x,u],[y,u],[x,v],[y,v]]$（顺序不等！）。
+- 更震撼的是**不可行定理**：Klin–Salamanca（2018）证明共变幂集单子自身**不存在任何分配律 $\mathcal{P}\mathcal{P} \Rightarrow \mathcal{P}\mathcal{P}$**——例如在 $\mathcal{Y} = \{\{\{x\},\{y\}\}, \{\{x,y\}\}\}$ 上，选择函数候选的乘法律 2 左侧 $\lambda \circ \mathcal{P}\mu$ 因外层集合并的幂等坍缩将 $\{\{x,y\},\{x,y\}\}$ 合并为 $\{\{x,y\}\}$，使结果收缩为 $\{\{x\},\{y\}\}$，而右侧则保留 $\{x,y\}$ 得到 $\{\{x\},\{y\},\{x,y\}\}$！类似地，有限概率分布单子 $\mathcal{D}$ 与有限幂集单子 $\mathcal{P}_{\mathrm{fin}}$ 之间亦不存在分配律：Varacca–Winskel（2006）排除了 $\mathcal{D}\mathcal{P}_{\mathrm{fin}} \Rightarrow \mathcal{P}_{\mathrm{fin}}\mathcal{D}$，而 Zwart–Marsden（2019）进一步排除了反向 $\mathcal{P}_{\mathrm{fin}}\mathcal{D} \Rightarrow \mathcal{D}\mathcal{P}_{\mathrm{fin}}$（非确定性与概率无法直接靠 Beck 分配律复合）。
+3. **Haskell 中的 `Traversable` 函子**：`sequenceA :: (Traversable t, Applicative f) => t (f a) -> f (t a)` 本质上是函子对应用函子/单子的弱分配律 $TF \Rightarrow FT$（满足单位与函子复合律）；但上述 `[[a]]` 反例提醒我们，即使 $T$ 同时是单子与 `Traversable`，`sequenceA` 也不一定满足 Beck 乘法五边形！
 
 ## 15.2 自由单子、单子变换器与代数效应处理器
 

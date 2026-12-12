@@ -2,7 +2,7 @@
 # 用法：
 #   .\build.ps1                     # 默认构建第一卷（vol1）
 #   .\build.ps1 -Volume vol1        # 构建指定卷（vol1..vol6）
-#   .\build.ps1 -Volume all         # 构建所有已具备 latex/main.tex 的卷
+#   .\build.ps1 -Volume all         # 依序构建全部六卷
 #   .\build.ps1 -Volume book        # 构建整本《超级数学》合订本（调用 build-book.ps1）
 #   .\build.ps1 -SingleColumn       # 输出单栏精读版 PDF
 #   .\build.ps1 -SoftGate           # 忽略轻度日志告警继续执行
@@ -44,8 +44,7 @@ foreach ($key in $targets) {
   $mainTex = Join-Path $volDir 'latex\main.tex'
 
   if (-not (Test-Path $mainTex)) {
-    Write-Host "[SKIP] $($info.Title) 尚处于规划骨架阶段（缺少 latex\main.tex）" -ForegroundColor Yellow
-    continue
+    throw "未找到 $($info.Title) 的排版入口 $mainTex"
   }
   if (-not (Test-Path $volBuild)) {
     throw "未找到 $($info.Title) 的构建脚本: $volBuild"

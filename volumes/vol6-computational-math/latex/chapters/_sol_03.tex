@@ -1,0 +1,106 @@
+\section*{第 3 章}
+
+\begin{solution}[\ref{ex:ch3-1}]
+\textbf{设实对称正定矩阵只有两个不同特征值，说明共轭梯度法在精确算术下为何至多两步求解。}
+
+取 $p(t)=(1-t/\lambda_1)(1-t/\lambda_2)$。
+它在零取一且在整个谱上为零，由谱分解 $p(A)e_0=0$。
+两步最小化不可能产生更大误差。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch3-2}]
+\textbf{一维加权 Jacobi 对 $\theta=\pi$ 和 $\theta=\pi/2$ 的放大因子是多少？}
+
+取 $\omega=2/3$ 代入，分别为 $-1/3$ 与 $1/3$。
+最高频会交替变号，但振幅收缩。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch3-3}]
+\textbf{证明精确粗格校正算子为投影。}
+
+令 $B=P^TAP$，$Q=PB^{-1}P^TA$。
+代入可得 $Q^2=Q$，且 $Q^TA=AQ$，所以 $Q$ 为能量正交投影。
+误差算子 $I-Q$ 也是投影，并消掉所有在 $P$ 值域内的误差。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch3-4}]
+\textbf{对 $\kappa=100$，由本章上界保证误差降至初始的 $10^{-6}$ 需要几步？}
+
+解 $2(9/11)^k\le10^{-6}$，得 $k\ge\log(2\cdot10^6)/\log(11/9)$，向上取整为七十三。
+特征值成簇时实际可能更快。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch3-5}]
+\textbf{证明一维三对角 Poisson 矩阵条件数随网格宽度按平方倒数增长。}
+
+将 $v_j=\sin(j\ell\pi/(n+1))$ 代入对角二、相邻负一的矩阵，得特征值 $4\sin^2(\ell\pi/(2n+2))$。
+最小值渐近于 $\pi^2/(n+1)^2$，最大值趋于四。
+整体乘网格宽度平方的倒数不改变条件数。
+
+正弦向量的首尾条件也参与了推导。
+补上 $v_0=v_{n+1}=0$，令 $\theta=\ell\pi/(n+1)$。
+加法公式给 $v_{j-1}+v_{j+1}=2\cos\theta\,v_j$，对首行与末行同样成立。
+当 $\ell$ 从一增至 $n$，余弦严格递减，故所得特征值互不相同，已列尽全部谱。
+
+在单位区间令 $h=1/(n+1)$，$t=\pi h/2$。
+两个端点对应的特征值分别为 $4\sin^2t$ 与 $4\cos^2t$，从而 $\kappa_2=\cot^2t$。
+由 $2t/\pi\le\sin t\le t$ 及 $1/2\le\cos^2t\le1$，对每个 $n\ge1$ 都有
+\[
+2/(\pi^2 h^2)\le\kappa_2\le 1/h^2 .
+\]
+再用 $\sin t/t\to1$，可把增长率细化为 $h^2\kappa_2\to4/\pi^2$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch3-6}]
+\textbf{结合“在两种网格上比较共轭梯度与 V 循环次数”程序，把代码增加到 $n=63$，记录两种迭代的步数及其意义。}
+
+在网格列表末加入六十三并保持容差与右端不变。对 $n=15,31,63$，本例共轭梯度法分别用了 $26,55,109$ 步，V 循环均为九步。
+共轭梯度法的步数随加密增多，合理的粗空间能使 V 循环次数增长很慢。
+程序把构造插值和粗矩阵也放在循环里，计时比较时应先分离一次性建层成本，再报告每步耗时。
+\end{solution}
+
+\begin{pythoncode}
+import numpy as np
+from scipy.sparse import diags, eye, kron
+from scipy.sparse import csr_matrix
+from scipy.sparse.linalg import cg, spsolve
+def levels(n):
+    T = diags([-1.,2.,-1.],[-1,0,1],(n,n))
+    A = kron(T,eye(n))+kron(eye(n),T)
+    while n > 3:
+        i = np.arange(n)[:,None]
+        j = 2*np.arange(n//2)+1
+        W = np.maximum(1-abs(i-j)/2,0)
+        P = kron(csr_matrix(W),W,format="csr")
+        yield A,P
+        A = (P.T@A@P).tocsr()
+        n //= 2
+    yield A,None
+def step(b,x,k=0):
+    A,P = hierarchy[k]
+    if P is None:
+        return spsolve(A,b)
+    w = (2/3)/A.diagonal()
+    for _ in range(2):
+        x += w*(b-A@x)
+    g = P.T@(b-A@x)
+    x += P@step(g,np.zeros_like(g),k+1)
+    for _ in range(2):
+        x += w*(b-A@x)
+    return x
+for n in (15,31,63):
+    hierarchy = list(levels(n))
+    A = hierarchy[0][0]
+    b = np.ones(n*n)
+    counts = []
+    u,info = cg(A,b,rtol=1e-7,
+        callback=lambda x: counts.append(1))
+    x = np.zeros_like(b)
+    for k in range(1,31):
+        x = step(b,x)
+        if np.linalg.norm(b-A@x) < 1e-7*n:
+            break
+    print(n,len(counts),k)
+    assert info==0 and k<30
+    assert np.allclose(x,u,rtol=1e-5)
+\end{pythoncode}

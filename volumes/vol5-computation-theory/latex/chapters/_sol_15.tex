@@ -1,0 +1,58 @@
+\section*{第 15 章}
+
+\begin{solution}[\ref{ex:ch15-1}]
+\textbf{十轮、单次次数二、域大小一千零九时给出错误界。}
+
+将十个条件坏概率相加，至多 $20/1009$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch15-2}]
+\textbf{RP 独立运行五次有一次接受即接受，误判界是多少？}
+
+否例不误收，是例全拒概率至多 $1/32$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch15-3}]
+\textbf{为什么要检查次数？}
+
+否则可在所有非布尔点伪装成真值，仅改变零或一处的值。
+有限域插值允许构造这样的函数。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch15-4}]
+\textbf{从两侧都有 RP 算法构造 ZPP。}
+
+交替运行原语言及补语言的单侧算法，首次接受决定方向。
+每对至少一半概率结束，期望至多两对，结论无错。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch15-5}]
+\textbf{解释为何只需对数随机位就能列出全部 PCP 约束。}
+
+若用 $c\log_2 n$ 位则至多 $n^c$ 串。
+自适应常数次查询可展开成常数大小决策树，每串读取的位置并集仍为常数大小。
+
+设单次最多询问 $q$ 个二元位置，验证者看过先前答案后才选下一位置。
+固定随机串后，深度为 $i$ 的查询节点至多有 $2^i$ 个，全部查询位置至多 $2^q-1$ 个。
+将这些位置按编号去重，对局部布尔变量的每个赋值重放一次验证过程，即得到该约束的真值表。
+即使两条随机串恰好产生相同的真值表，也要保留两份或记录重复次数。
+若合并时丢掉重数，满足约束的比例就未必等于原来的接受概率。
+所述表的大小只依赖常数 $q$，每次重放时间为输入长度的多项式。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch15-6}]
+\textbf{结合“在模十七域验证两轮等式”程序，把首轮声明改为八，设计一次成功的伪造。}
+
+令假式为 $h(x)+x$，端点和多一，次数仍为一。
+枚举十七点，仅零点与真式相等。
+后续诚实求值时成功概率为 $1/17$。
+\end{solution}
+
+\begin{pythoncode}
+def h(x):
+    return (3*x+2)%17
+def fake(x):
+    return (h(x)+x)%17
+assert fake(0)+fake(1)==8
+assert [r for r in range(17) if fake(r)==h(r)]==[0]
+\end{pythoncode}

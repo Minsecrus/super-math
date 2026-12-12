@@ -1,0 +1,72 @@
+\section*{第 2 章}
+
+\begin{solution}[\ref{ex:ch2-1}]
+\textbf{对角阵 $\mathrm{diag}(5,3,1)$ 的最佳秩一逼近在两种范数下误差各是多少？}
+
+保留首项，谱误差为三，Frobenius 误差为 $\sqrt{10}$。
+对任意秩一候选，投到其列空间最多保留平方能量 $5^2$，故后一个值也最优。
+
+具体地，把非零秩一候选写成 $uv^T$，其中 $\lVert u\rVert=1$，尺度全部吸收到 $v$ 中。
+令 $P=uu^T$，则 $A-uv^T$ 的每一列都可正交分解成 $(I-P)A$ 和 $PA-uv^T$ 的对应列。
+逐列用勾股公式并相加，所得平方误差为
+\[
+35-\lVert A^Tu\rVert^2+\lVert A^Tu-v\rVert^2.
+\]
+中间的平方量为 $25u_1^2+9u_2^2+u_3^2$，要达到二十五，只能有 $u=\pm e_1$。
+最后一项还须为零，故 $v=A^Tu$，两个符号给出同一矩阵。
+
+谱范数下的最优解却可以不唯一。
+把首个对角元五改成 $t$，其余两项都置零，这个候选的谱误差为 $\max(\lvert5-t\rvert,3)$。
+所以整个区间 $2\le t\le8$ 都给出最优逼近。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch2-2}]
+\textbf{证明非零 $v$ 对应的反射阵正交。}
+
+设 $P=vv^T/(v^Tv)$，则 $P^T=P$ 且 $P^2=P$。
+所以 $(I-2P)^T(I-2P)=I-4P+4P^2=I$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch2-3}]
+\textbf{说明部分选主元为何能处理首项为零的可逆方阵。}
+
+可逆矩阵首列不能全零，交换最大绝对值元素到首位即可消元。
+消元后行列式为非零主元乘剩余方块行列式再乘置换符号，故剩余块也可逆，可归纳继续。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch2-4}]
+\textbf{对 $f(x)=x^2-a$，$a>0$，推导 Newton 迭代的精确误差式。}
+
+正初值时 $x_+=(x+a/x)/2$。
+两边减 $\sqrt a$，通分得 $x_+-\sqrt a=(x-\sqrt a)^2/(2x)$。
+分母在正根附近有正下界，故局部二次收敛。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch2-5}]
+\textbf{证明阻尼逆增益不超过 $1/(2\sqrt\lambda)$，并说明代价。}
+
+由 $(\sigma-\sqrt\lambda)^2\ge0$ 得 $\sigma^2+\lambda\ge2\sigma\sqrt\lambda$。
+等号在 $\sigma=\sqrt\lambda$ 达到。
+无噪声下沿该方向的真实参数也仅恢复一半，稳定性伴随偏差。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch2-6}]
+\textbf{结合“检验正规方程退化并拟合指数衰减”程序，把实验中的 $10^{-9}$ 依次改成 $10^{-5},10^{-7},10^{-10}$，解释何时正规方程失效。}
+
+记录 Gram 矩阵右下元减一与 $\epsilon^2$ 的比。
+双精度最近舍入下，$\epsilon^2$ 小于 $2^{-53}$ 时比值为零，第三组已达到这一情形。
+用 QR 解原系统仍能分辨第二行，因为该行未与一相加。
+\end{solution}
+
+\begin{pythoncode}
+import numpy as np
+for e in (1e-5,1e-7,1e-10):
+    A = np.array([[1.,1.],[0.,e]])
+    b = np.array([3.,2*e])
+    ratio = ((A.T@A)[1,1]-1)/e**2
+    Q,R = np.linalg.qr(A)
+    x = np.linalg.solve(R,Q.T@b)
+    print(e,ratio)
+    assert np.allclose(x,[1.,2.])
+    assert (ratio == 0) == (e < 1e-8)
+\end{pythoncode}

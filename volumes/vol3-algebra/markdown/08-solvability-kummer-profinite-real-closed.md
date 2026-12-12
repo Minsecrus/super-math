@@ -422,7 +422,7 @@ ${\mathbb{Q}}$ 的实闭包是实代数数域 ${\overline{\mathbb{Q}}} \cap {\ma
 > [!IMPORTANT] 定理 8.48（Artin, 1927）
 > 设 $R$ 实闭，$f \in R[x_1, \dots, x_n]$ 半正定。则 $f$ 是 $R(x_1, \dots, x_n)$ 中的平方和。
 
-**证明要点.** 令 $K = R(x_1, \dots, x_n)$。$K$ 是形式实域：若 $-1 = \sum_i (g_i/h)^2$，取 $a \in R^n$ 使 $h(a) \ne 0$，代入得 $R$ 中的矛盾。设 $f \notin \Sigma K^2$，则 $f \ne 0$，由定理 8.43(2)，$K$ 有一个序使 $f < 0$。取 $(K, <)$ 的实闭包 $R'$（定理 8.46），则 $R \subseteq R'$ 都是实闭域，$R'$ 的序限制到 $R$ 上就是 $R$ 的唯一序。在 $R'$ 中点 $\xi = (x_1, \dots, x_n) \in R'^n$ 满足 $f(\xi) < 0$，即系数在 $R$ 中的一阶语句“$\exists y \in R^n,\ f(y) < 0$”在 $R'$ 中成立。由 Tarski–Seidenberg 转移原理（实闭域理论的模型完全性，卷五·第 10 章），该语句在 $R$ 中也成立，与 $f$ 半正定矛盾。关键的非初等步骤是转移原理，它是实闭域理论量词消去（Tarski）的推论。 $\blacksquare$
+**证明要点.** 令 $K = R(x_1, \dots, x_n)$。$K$ 是形式实域：若 $-1 = \sum_i (g_i/h)^2$，取 $a \in R^n$ 使 $h(a) \ne 0$，代入得 $R$ 中的矛盾。设 $f \notin \Sigma K^2$，则 $f \ne 0$，由定理 8.43(2)，$K$ 有一个序使 $f < 0$。取 $(K, <)$ 的实闭包 $R'$（定理 8.46），则 $R \subseteq R'$ 都是实闭域，$R'$ 的序限制到 $R$ 上就是 $R$ 的唯一序。在 $R'$ 中点 $\xi = (x_1, \dots, x_n) \in R'^n$ 满足 $f(\xi) < 0$，即带有 $R$ 中参数的语句“$\exists y_1\cdots\exists y_n,\ f(y_1,\dots,y_n)<0$”在 $R'$ 中成立。由第 19.2 节的 Tarski–Seidenberg 定理，可将它化为关于系数的无量词公式。扩域不改变这些系数间的等式与序关系，故同一语句在 $R$ 中也成立，与 $f$ 半正定矛盾。 $\blacksquare$
 
 Pfister 进一步证明 $2^n$ 个有理函数的平方即足够。分母一般不可去掉，Motzkin 多项式是第一个显式例子。为说明这一点，记 $\operatorname{New}(f)$ 为 $f$ 的指数向量集的凸包（Newton 多面体）。
 
@@ -465,7 +465,7 @@ $$
 
 各条中“当”的方向是初等的。例如 (2)：若 $a \in S$，则 $p(a), q(a) \ge 0$，$p(a)g(a) = 1 + q(a) \ge 1$，故 $p(a) > 0$ 且 $g(a) > 0$。“仅当”的方向证明从略：(1) 的证明与定理 8.48 同一思路，若 $-1 \notin T$，则 $T$ 可扩充为 $R[x]$ 的某个素理想剩余域上的序（实谱中的点），在其实闭包中 $S$ 有点，再由 Tarski–Seidenberg 转移原理得到 $R^n$ 中的点；(2)–(4) 把关于 $g$ 的条件（$-g \ge 0$、$g \ne 0$ 等）并入 $f_1, \dots, f_s$ 后化归为 (1)，其中条件 $g \ne 0$ 用添加新变量 $z$ 与方程 $gz = 1$ 的办法（Rabinowitsch 技巧）表达。取 $f_i = -h_i^2$（$1 \le i \le s$），则 $S$ 是 $h_1, \dots, h_s$ 的公共零点集，(4) 化为实零点定理：$g$ 在 $S$ 上恒为零，当且仅当存在 $m \ge 0$ 与 $\sigma \in \Sigma R[x]^2$ 使 $g^{2m} + \sigma \in (h_1, \dots, h_s)$。最小的例子：$f_1 = x$，$f_2 = -1 - x$ 时 $S = \varnothing$，证书为 $-1 = f_1 + f_2$；$f_1 = \tfrac14 - x^2$，$g = 1 - x^2$ 时 $g > 0$ 于 $S = [-\tfrac12, \tfrac12]$，证书为 $\tfrac43 g = 1 + \tfrac43 f_1$，其中 $\tfrac43$ 是平方。
 
-限定 $\sigma_e$ 的次数后，寻找证书是关于诸 $\sigma_e$ 的 Gram 矩阵的半定可行性问题（引理 8.49），逐次提高次数得到半定规划层级；当 $f_1, \dots, f_s$ 生成的二次模 $\{\sigma_0 + \sum_i \sigma_i f_i\}$ 满足 Archimedes 条件（这蕴含 $S$ 紧）时，Putinar 定理给出不含乘积项的表示 $g = \sigma_0 + \sum_i \sigma_i f_i$（$g > 0$ 于 $S$）。这些数值方法见卷六·第 11 章；须注意求解器给出的近似 Gram 矩阵只在容差内满足约束，严格的证书还需有理化或精确验证；判定一般一阶实代数命题真假的 Tarski 算法见卷五·第 10 章，其计算实现柱形代数分解见第 19.2 节。
+限定 $\sigma_e$ 的次数后，寻找证书是关于诸 $\sigma_e$ 的 Gram 矩阵的半定可行性问题（引理 8.49），逐次提高次数得到半定规划层级；当 $f_1, \dots, f_s$ 生成的二次模 $\{\sigma_0 + \sum_i \sigma_i f_i\}$ 满足 Archimedes 条件（这蕴含 $S$ 紧）时，Putinar 定理给出不含乘积项的表示 $g = \sigma_0 + \sum_i \sigma_i f_i$（$g > 0$ 于 $S$）。这些数值方法见卷六·第 11 章；须注意求解器给出的近似 Gram 矩阵只在容差内满足约束，严格的证书还需有理化或精确验证；实闭域的量词消去与柱形代数分解见本卷第 19.2 节。
 
 ## 8.4 符号与形式化镜像
 
@@ -586,7 +586,7 @@ example : forall a : ZMod 5, a ^ 5 - a = 0 := by decide
 example : forall a : ZMod 5, Not (a ^ 5 - a - 1 = 0) := by decide
 ```
 
-  **形式化说明。**前三个陈述对应定理 8.9 证明中用到的群论事实：交换群可解，可解性对子群与商群保持；它们分别由 Mathlib 的类型类实例与引理 `Group.isSolvable_of_isSolvable_injective`、`Group.isSolvable_of_surjective` 给出（可解性类为 `Group.IsSolvable`）。第四个陈述 $S_5$ 不可解是例 8.19 中不可解性的来源，引用 Mathlib 定理 `Equiv.Perm.not_isSolvable_fin_5`。最后两个陈述在 ${\mathbb{F}}_5 = $ `ZMod 5` 上逐点验证 $\wp(a) = a^5 - a = 0$，从而 $x^5 - x - 1$ 无根，再由定理 8.29(1) 知它不可约，这正是注 8.20 中用到的模 $5$ 不可约性；`decide` 对有限类型上的可判定命题穷举求值。
+  **形式化说明。**前三个陈述对应定理 8.9 证明中用到的群论事实：交换群可解，可解性对子群与商群保持；它们分别由 Mathlib 的类型类实例与引理 `Group.isSolvable_of_isSolvable_injective`、`Group.isSolvable_of_surjective` 给出（可解性类为 `Group.IsSolvable`）。第四个陈述 $S_5$ 不可解是例 8.19 中不可解性的来源，引用 Mathlib 定理 `Equiv.Perm.not_isSolvable_fin_5`。最后两个陈述在 ${\mathbb{F}}_5 =$ `ZMod 5` 上逐点验证 $\wp(a) = a^5 - a = 0$，从而 $x^5 - x - 1$ 无根，再由定理 8.29(1) 知它不可约，这正是注 8.20 中用到的模 $5$ 不可约性；`decide` 对有限类型上的可判定命题穷举求值。
 
 ——
 
@@ -595,13 +595,13 @@ example : forall a : ZMod 5, Not (a ^ 5 - a - 1 = 0) := by decide
 > - **低次 Galois 群**：不可约三次式的 Galois 群由“$D$ 是否为平方”决定；不可约四次式的 Galois 群由三元组（预解三次式的分解型、$D$ 是否为平方、$f$ 在 $F(\sqrt D)$ 上是否不可约）完全决定。可作图与根式可解分别由“Galois 群是 $2$-群”“Galois 群可解”刻画。
 > - **无限扩张与序**：Galois 扩张的中间域与闭子群一一对应；有序域的实闭包由序唯一决定，实闭域由“绝对 Galois 群 $\cong {\mathbb{Z}}/2$”刻画；对形式实域 $K$，在每个序下都为正的元素恰为非零平方和。
 > - **本卷内的联系**：$H^1$ 的消失与第 6.1 节的群上同调；$H^2(\operatorname{Gal}(L/K), L^\times)$ 一般不为零，它同构于相对 Brauer 群 $\operatorname{Br}(L/K) = \operatorname{ker}(\operatorname{Br}(K) \to \operatorname{Br}(L))$（Brauer 群见第 4.2 节）；${\mathbb{Z}}_p$、Hensel 引理与 Kronecker–Weber 定理见第 11.3 节；射有限群的 $\ell$-进表示见第 13.3、18.3 节；第 1.2 节的 Sylvester 惯性定理与 $W({\mathbb{R}}) \cong {\mathbb{Z}}$ 只用到 ${\mathbb{R}}^\times/{\mathbb{R}}^{\times 2} = \{\pm 1\}$ 与序，故对任意实闭域 $R$ 同样有 $W(R) \cong {\mathbb{Z}}$；柱形代数分解见第 19.2 节。
-> - **跨卷联系**：实闭域的量词消去与 Tarski 判定算法见卷五·第 10 章；平方和、Gram 矩阵与 Positivstellensatz 层级通往卷六·第 11 章的半定规划；逆向极限是卷一·第 5 章意义下的极限。
+> - **跨卷联系**：实闭域的量词消去与 Tarski 判定定理见本卷第 19.2 节，二次方程的消去实例见卷五·第 10 章；平方和、Gram 矩阵与 Positivstellensatz 层级通往卷六·第 11 章的半定规划；逆向极限是卷一·第 5 章意义下的极限。
 
 ## 本章习题
 
-1. **8.1** **[基础]** 
+1. **8.1** **[基础]**
     （正七边形）令 $\zeta = e^{2\pi i/7}$，$\theta = \zeta + \zeta^{-1} = 2\cos(2\pi/7)$。(a) 由 $1 + \zeta + \cdots + \zeta^6 = 0$ 证明 $\theta$ 是 $x^3 + x^2 - 2x - 1$ 的根，并证明该多项式在 ${\mathbb{Q}}$ 上不可约；由此说明正七边形不能尺规作图。(b) 计算该多项式的判别式（答案为 $49$），确定其 Galois 群，并说明这与 ${\mathbb{Q}}(\theta) \subseteq {\mathbb{Q}}(\zeta)$ 且 $\operatorname{Gal}({\mathbb{Q}}(\zeta)/{\mathbb{Q}})$ 交换一致。
-2. **8.2** **[基础]** 
+2. **8.2** **[基础]**
     （Hilbert 定理 90 与二次曲线）设 $d \in {\mathbb{Z}}$ 不是平方数，$L = {\mathbb{Q}}(\sqrt d)$。(a) 用推论 8.23 证明：$L$ 中范数为 $1$ 的元素恰为 $(s + t\sqrt d)/(s - t\sqrt d)$，$(s, t) \in {\mathbb{Q}}^2 \setminus \{(0,0)\}$。(b) 推出 $x^2 - dy^2 = 1$ 的全部有理解为
     
 $$
@@ -609,11 +609,11 @@ x = \frac{s^2 + dt^2}{s^2 - dt^2}, \qquad y = \frac{2st}{s^2 - dt^2},
 $$
 
     并对 $d = 2$、$(s, t) = (1, 1)$ 写出对应的解。
-3. **8.3** **[进阶]** 
+3. **8.3** **[进阶]**
     （Kummer 对应的计算）(a) 证明 $2, 3, 5$ 的类在 ${\mathbb{F}}_2$-向量空间 ${\mathbb{Q}}^\times/{\mathbb{Q}}^{\times 2}$ 中线性无关，从而 $L = {\mathbb{Q}}(\sqrt2, \sqrt3, \sqrt5)$ 满足 $[L : {\mathbb{Q}}] = 8$，并列出 $L$ 的全部七个二次子域。(b) 判断 $\sqrt7$、$\sqrt{30}$ 是否属于 $L$。(c) 设 $K = {\mathbb{Q}}(\sqrt{-3})$。利用范数 $\operatorname{N}_{K/{\mathbb{Q}}}$ 证明 $2$ 与 $3$ 在 $K^\times/K^{\times 3}$ 中生成不同的循环子群，由此用定理 8.27 说明 $K(\sqrt[3]{2}) = K(\sqrt[3]{4}) \ne K(\sqrt[3]{3})$。
-4. **8.4** **[进阶]** 
+4. **8.4** **[进阶]**
     （射有限群 $\widehat{{\mathbb{Z}}}$）(a) 证明拓扑环同构 $\widehat{{\mathbb{Z}}} \cong \prod_p {\mathbb{Z}}_p$。(b) 在 $\operatorname{Gal}(\overline{{\mathbb{F}}}_q/{\mathbb{F}}_q) \cong \widehat{{\mathbb{Z}}}$ 中，对素数 $\ell$ 令 $H_\ell = \prod_{p \ne \ell}{\mathbb{Z}}_p$（视为 $\prod_p {\mathbb{Z}}_p$ 中第 $\ell$ 个分量为零的闭子群）。证明 $H_\ell$ 的不动域为 $\bigcup_{k \ge 0}{\mathbb{F}}_{q^{\ell^k}}$，其在 ${\mathbb{F}}_q$ 上的 Galois 群同构于 ${\mathbb{Z}}_\ell$。(c) 证明 $\widehat{{\mathbb{Z}}}$ 的每个开子群形如 $n\widehat{{\mathbb{Z}}}$，从而再次得到 $\overline{{\mathbb{F}}}_q$ 中 ${\mathbb{F}}_q$ 的有限扩张恰为诸 ${\mathbb{F}}_{q^n}$。
-5. **8.5** **[挑战]** 
+5. **8.5** **[挑战]**
     （分圆 ${\mathbb{Z}}_p$-扩张）设 $p$ 为奇素数。(a) 对 $k \ge 1$ 证明 $(1 + p)^{p^{k-1}} \equiv 1 + p^k \pmod{p^{k+1}}$，由此 $1 + p$ 生成 $({\mathbb{Z}}/p^{k+1})^\times$ 中由模 $p$ 余 $1$ 的类组成的 $p^k$ 阶子群；推出 $1 + p{\mathbb{Z}}_p$ 作为拓扑群由 $1 + p$ 生成，且 $1 + p{\mathbb{Z}}_p \cong {\mathbb{Z}}_p$。(b) 证明 ${\mathbb{Z}}_p^\times \cong \mu_{p-1} \times (1 + p{\mathbb{Z}}_p)$（提示：用 Hensel 引理或 $({\mathbb{Z}}/p^k)^\times$ 的循环性构造 $\mu_{p-1} \subseteq {\mathbb{Z}}_p^\times$）。(c) 推出 $\operatorname{Gal}({\mathbb{Q}}(\zeta_{p^\infty})/{\mathbb{Q}}) \cong {\mathbb{Z}}/(p-1) \times {\mathbb{Z}}_p$，并证明对每个 $k \ge 0$，${\mathbb{Q}}(\zeta_{p^\infty})$ 含唯一的子域 ${\mathbb{Q}}_k$ 使 ${\mathbb{Q}}_k/{\mathbb{Q}}$ 是 $p^k$ 次循环扩张，且 ${\mathbb{Q}}_\infty = \bigcup_k {\mathbb{Q}}_k$ 满足 $\operatorname{Gal}({\mathbb{Q}}_\infty/{\mathbb{Q}}) \cong {\mathbb{Z}}_p$。
-6. **8.6** **[编程]** 
+6. **8.6** **[编程]**
     编写 SymPy 脚本完成以下实验。(a) 对 $a, b \in \{-5, \dots, 5\}$、$b \ne 0$，筛选出在 ${\mathbb{Q}}$ 上不可约的 $f = x^4 + ax^2 + b$，用定理 8.16 判定其 Galois 群并统计各类出现次数；证明预解三次式总有有理根 $a$，从而 $S_4$、$A_4$ 不会出现。(b) 推广第 8.4 节的提升实验：对 $u \in \{1, 3, 5, 7, 9, 17, 33\}$ 计算 $x^2 - u$ 在 ${\mathbb{Z}}/2^k$（$k \le 16$）中能一直提升的根的个数，验证 $u \in {\mathbb{Z}}_2^\times$ 是平方当且仅当 $u \equiv 1 \pmod 8$。(c) 对 Choi–Lam 多项式 $S(x, y) = x^4y^2 + y^4 + x^2 - 3x^2y^2$，求半 Newton 多面体中的格点，验证相应单项式的两两乘积互不相同，写出被唯一确定的 Gram 矩阵并说明 $S$ 半正定但不是平方和。

@@ -1,0 +1,57 @@
+\section*{第 10 章}
+
+\begin{solution}[\ref{ex:ch10-1}]
+\textbf{写出两个变量恰一为真的公式。}
+
+$(p\lor q)\land(\neg p\lor\neg q)$，两个合取项各排除一种同值情形。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch10-2}]
+\textbf{证明语义蕴含只需有限前提。}
+
+对 $\Gamma\cup\{\neg\varphi\}$ 用紧致性的逆否形式，取不可满足的有限子集再移回结论。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch10-3}]
+\textbf{为何一阶单句不能恰好刻画所有有限结构？}
+
+若有此句，加入对每个 $n$ 都要求至少 $n$ 个元素的句子。
+每个有限子集有模型，整体模型却无限。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch10-4}]
+\textbf{用一条差分约束负环给出冲突。}
+
+取 $x-y\le-1,y-z\le0,z-x\le0$。
+相加得 $0\le-1$，因此至少有一项应被否定。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch10-5}]
+\textbf{对可数图不用逻辑完备性证明着色结论。}
+
+按顶点前缀构造合法涂色树，每层非空且有限分支。
+从根开始总选有任意深后代的孩子，否则父亲深度有界。
+所得无限路径的并满足每条边。
+
+写出第 $m$ 层到第 $m-1$ 层的父映射，即删去第 $m$ 个顶点的颜色。
+若有 $k$ 种颜色，每个节点至多有 $k$ 个孩子。
+一个节点若有任意深的后代，但每个孩子的后代深度都有界，取这有限多个界的最大值再加一即矛盾。
+故可从空着色递归地延长。
+对任意边 $v_iv_j$，一旦前缀长达到 $\max(i,j)$，两端已被赋予不同颜色，后续只允许延长，永远不会破坏该约束。
+这里选择有任意深后代的孩子属于存在性论证，一般无法只看当前这一层就作出判断。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch10-6}]
+\textbf{结合“从有限颜色赋值中寻找模型”程序，将程序改成统计五环三色方案。}
+
+将存在搜索换成合法元组计数，保留首尾检查。
+固定首色后，末色同首色和不同首色的数量由 $(a,b)\mapsto(b,2a+b)$ 更新，初始 $(1,0)$。
+四步后 $b=10$，乘三得三十。
+\end{solution}
+
+\begin{pythoncode}
+from itertools import product
+ways = sum(all(c[i]!=c[i-1] for i in range(5))
+           for c in product(range(3),repeat=5))
+assert ways==30
+\end{pythoncode}

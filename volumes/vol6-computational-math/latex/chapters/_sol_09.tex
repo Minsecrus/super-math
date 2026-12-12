@@ -1,0 +1,84 @@
+\section*{第 9 章}
+
+\begin{solution}[\ref{ex:ch9-1}]
+\textbf{求一维长 $h$ 线性元的局部刚度矩阵，令 $k=1$。}
+
+两基函数的导数是 $-1/h,1/h$。
+两两相乘再乘区间长，得到主对角为 $1/h$、非对角为 $-1/h$ 的二阶矩阵。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch9-2}]
+\textbf{为何未施加边界条件的纯扩散矩阵行和为零？}
+
+标准结点基函数之和恒为一，梯度和为零。
+固定测试函数后将试探函数逐项相加，就得到 $a(1,\phi_i)=0$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch9-3}]
+\textbf{对称情形下，证明相容有限元解满足能量勾股公式。}
+
+把 $u-v_h$ 写成 $u-u_h$ 与 $u_h-v_h$ 之和。
+交叉项由 Galerkin 正交性为零，故能量平方等于两项能量平方之和。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch9-4}]
+\textbf{若 $R=KU-Bm$ 且 $J=\lVert CU-d\rVert^2/2$，写出参数梯度。}
+
+先解 $K^T\lambda=C^T(CU-d)$。
+因 $R_m=-B$ 且目标没有显式参数项，所以参数梯度为 $B^T\lambda$。
+
+用一个非对称例子可检查转置是否放对。
+取
+\[
+K=\begin{pmatrix}2&1\\0&1\end{pmatrix},
+\qquad B=(0,1)^T,\qquad C=(1,0),\qquad d=1.
+\]
+第二行先给出 $U_2=m$，第一行再给出 $U_1=-m/2$。
+直接消元得到 $J(m)=(-m/2-1)^2/2$，在 $m=2$ 处导数为一。
+
+从伴随路径计算，此时观测残差为负二，转置方程第一行是 $2\lambda_1=-2$，第二行是 $\lambda_1+\lambda_2=0$。
+解为 $(-1,1)^T$，再由 $B^T$ 选取第二坐标，结果吻合。
+若误用 $K$ 解伴随方程，得到的第二坐标为零，等于丢掉了参数经第二个状态传到第一个状态的影响。
+只在对称扩散矩阵上检验代码时，这类错误很容易被掩盖。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch9-5}]
+\textbf{解释为什么病态离散反演在测量增多时仍可能困难。}
+
+对逆热问题，第 $j$ 模态的无正则化逆增益为 $\exp(j^2\pi^2T)$。
+即使观测数足够分辨该频率，固定幅度的噪声经恢复后仍指数增长。
+增加可辨别频率可能反而扩大未正则化解的方差。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch9-6}]
+\textbf{结合“四片三角形的局部刚度与中心结点解”程序，对隐式 Euler 热扩散的初值反演，用手写伴随与 JAX 核对梯度。}
+
+令一步矩阵 $B=(I+\tau K)^{-1}$，末态误差为 $e=B^Nm-d$，二次正则化系数为 $\alpha$。
+手算梯度为 $(B^T)^Ne+\alpha m$。
+逐步记录前向解，反向执行同样次数的转置线性求解，在双精度下与自动微分的各分量比较。
+\end{solution}
+
+\begin{pythoncode}
+import jax
+import jax.numpy as j
+jax.config.update("jax_enable_x64",True)
+n = 8
+A = j.eye(n)
+D = j.eye(n,k=1)
+K = (n+1)**2*(2*A-D-D.T)
+H = A+.01*K
+m = j.linspace(0.,1.,n)
+d = j.sin(m)
+def terminal(x):
+    for _ in range(5):
+        x = j.linalg.solve(H,x)
+    return x
+def loss(x):
+    e = terminal(x)-d
+    return (e@e+.1*(x@x))/2
+p = terminal(m)-d
+for _ in range(5):
+    p = j.linalg.solve(H.T,p)
+g = jax.grad(loss)(m)
+assert j.max(abs(g-p-.1*m)) < 1e-12
+\end{pythoncode}

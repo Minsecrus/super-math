@@ -1,0 +1,201 @@
+\chapter{非凸优化、鞍点博弈、流形与零阶方法}\label{ch:13}
+
+\begin{intuition}
+用一个参数追赶另一个参数时，两人都沿此刻看来最有利的方向走，距离却可能越来越大。
+例子只要两个实数。
+甲想让 $xy$ 小，乙想让它大。
+从 $(1,0)$ 出发，第一步乙改变 $y$，第二步甲才开始响应。
+这个延迟会积累成什么运动？
+\end{intuition}
+
+\section{博弈的向量场}\label{sec:ch13-nonconvex}
+
+\begin{definition}[博弈的向量场]\label{def:ch13-nonconvex}\idxtarget{idx:ch13-nonconvex}
+\idxtarget{idx:ch13-minimax-problem}可微的极小极大问题记 $z=(x,y)$、$F(z)=(\nabla_x f,-\nabla_y f)$。
+同时下降上升法取 $z^+=z-\eta F(z)$。
+外梯度先预测 $w=z-\eta F(z)$，再从原位置 $z$ 出发，用预测位置的方向修正为 $z^+=z-\eta F(w)$。
+\idxtarget{idx:ch13-strict-saddle}单目标的严格鞍点则指梯度为零且 Hessian 至少有一个负特征值的点。
+\end{definition}
+
+\begin{theorem}[双线性博弈的稳定区间]\label{thm:ch13-nonconvex}
+对 $f(x,y)=xy$ 及正步长 $\eta$，同时更新使半径平方乘 $1+\eta^2$。
+外梯度使之乘 $1-\eta^2+\eta^4$，故对任意非零初值恰在 $0<\eta<1$ 时收敛到零。
+\end{theorem}
+
+\begin{proof}
+写 $J(x,y)=(y,-x)$，则 $J^2=-I$，$Jz$ 与 $z$ 等长且正交。
+同时更新为 $z-\eta Jz$，由勾股定理得第一式。
+外梯度再代入预测点，得到 $(1-\eta^2)z-\eta Jz$。
+平方后系数为 $(1-\eta^2)^2+\eta^2$。
+减一得 $\eta^2(\eta^2-1)$，负、零、正分别对应收缩、等长、膨胀。
+连续时间的 $\dot z=-Jz$ 则保持半径不变。
+\end{proof}
+
+\section{随机步能保证什么}\label{sec:ch13-nonconvex-1}
+
+对下有界的 $L$ 光滑函数，以现在的历史为条件，假设 $g$ 无偏且条件方差
+\[
+  \mathbb E\lVert g-\nabla f\rVert^2\le\sigma^2 .
+\]
+
+第 12 章下降引理配合 $\eta\le1/L$ 得期望下降至少为 $\eta\lVert\nabla f\rVert^2/2-L\eta^2\sigma^2/2$。
+求和并均匀抽取前 $T$ 个迭代点之一，期望梯度平方至多为 $2(f_0-\inf f)/(\eta T)+L\eta\sigma^2$。
+当 $\eta$ 与 $T^{-1/2}$ 同阶时该界趋零，但它只保证近似驻点。
+
+\section{快照与扰动}\label{sec:ch13-nonconvex-2}
+
+若 $f$ 是有限平均，SVRG 使用 $\nabla f_i(x)-\nabla f_i(\tilde x)+\nabla f(\tilde x)$，其中 $i$ 均匀，$\tilde x$ 为快照。
+差项中的样本必须相同。
+各分量梯度的 Lipschitz 常数均不超过 $L$ 时，方差至多为 $L^2\lVert x-\tilde x\rVert^2$。
+\idxtarget{idx:ch13-negative-curvature}在负曲率 $-\alpha$ 方向，局部梯度步把微小位移放大为原来的约 $1+\eta\alpha$ 倍。
+随机扰动可使轨迹离开严格鞍点的稳定方向，定量逃逸还需控制 Hessian 的变化。
+
+\section{在正交约束下提取主成分}\label{sec:ch13-nonconvex-3}
+
+Stiefel 流形由 $X^TX=I$ 定义，求导得切向条件 $X^TZ+Z^TX=0$。
+\idxtarget{idx:ch13-tangent-vector}用环境 Frobenius 内积，梯度 $G$ 的切投影为 $G-X\,\mathrm{sym}(X^TG)$，被减去的法向项与任一切向量正交。
+\idxtarget{idx:ch13-retraction}回缩 $R_X(Z)=(X+Z)(I+Z^TZ)^{-1/2}$ 保持正交，且沿零点的一阶导数为恒等。
+最大化 $\mathrm{tr}(X^TAX)$ 时，取 $A$ 对称，投影梯度为 $2(I-XX^T)AX$。
+对右乘正交阵不变，故真正要找的子空间属于 Grassmann 流形。
+
+\section{不能取得导数时}\label{sec:ch13-nonconvex-4}
+
+对标准高斯方向 $u$，平滑函数 $f_\delta(x)=\mathbb E f(x+\delta u)$ 在适当可积条件下满足
+\[
+  \nabla f_\delta=\mathbb E[u(f(x+\delta u)-f(x-\delta u))/(2\delta)] .
+\]
+
+证明只需对卷积核求导并用对称性。
+方向数少时估计方差可能很大。
+\idxtarget{idx:ch13-bayesian-optimization}\idxtarget{idx:ch13-acquisition-function}若每次评估都昂贵，贝叶斯优化可用高斯过程后验均值和标准差构造采集函数，将评估预算分给预测值较好或尚不确定的位置。
+
+\section{外梯度的剩余项从哪里来}\label{sec:ch13-nonconvex-5}
+
+把双线性例子推广到 Lipschitz 常数为 $L$ 的单调场 $F$，即 $\langle F(a)-F(b),a-b\rangle\ge0$。
+设 $F(z_*)=0$，沿用预测点 $w$。
+展开 $\lVert z^+-z_*\rVert^2$ 后，将交叉项里的 $z-z_*$ 拆成 $w-z_*$ 与 $\eta F(z)$。
+第一项因单调性而非正。
+其余两项合并，得到距离平方的增量至多为 $\eta^2(\lVert F(w)-F(z)\rVert^2-\lVert F(z)\rVert^2)$。
+再用 $\lVert w-z\rVert=\eta\lVert F(z)\rVert$，便知每步至少减去 $\eta^2(1-\eta^2L^2)\lVert F(z)\rVert^2$。
+取 $0<\eta<1/L$ 后累加，可知前 $T$ 步最小残差平方至多为初始距离平方除以 $T\eta^2(1-\eta^2L^2)$。
+推导只用了单调性，并未要求 $F$ 是某个势函数的梯度。
+
+\section{手算一次流形更新}\label{sec:ch13-nonconvex-6}
+
+令 $A=\mathrm{diag}(3,1)$，$v=(3/5,4/5)$。
+Rayleigh 商为 $43/25$。
+沿单位圆的切向量 $e=(4/5,-3/5)$ 求导，得 $2e^TAv=48/25$。
+取步长 $25/192$，切向步正好为 $e/4$。
+未归一化的新向量为 $(4/5,13/20)$，平方长度是 $17/16$。
+回缩之后得到 $(16,13)/\sqrt{425}$，新 Rayleigh 商为 $937/425$，比旧值提高 $206/425$。
+\idxtarget{idx:ch13-geodesic}若改走相同弧长的测地线，终点为 $v\cos(1/4)+e\sin(1/4)$。
+归一化回缩对应的角度却是 $\arctan(1/4)$。
+两角在零附近的差为三阶小量。
+该比较给出一个不依赖坐标选择的检查办法，先量步的切向长度，再量回缩后与原点的夹角，便能识别误把法向偏移当作目标改进的实现。
+
+\section{计算与诊断}\label{sec:ch13-nonconvex-check}
+
+
+\begin{pitfall}[梯度很小的反例]
+对 $A=\mathrm{diag}(3,1)$，第二坐标轴上的单位向量有零切梯度，却给出最小的 Rayleigh 商。
+只看正交约束残差和梯度残差无法验证找到了最大主成分。
+\end{pitfall}
+
+\begin{masterbox}[前后联系]
+卷四第 4 章的联络可用于定义测地线和沿曲线的平行移动。
+用回缩代替指数映射时只要求起点及初速度相同，做二阶分析还要检查加速度。
+\end{masterbox}
+
+\begin{codemirror}[核对外梯度的半径和单位球上的切向更新]
+\begin{pythoncode}
+import numpy as np
+import jax.numpy as jnp
+from jax import grad
+J = np.array([[0.,1.],[-1.,0.]])
+z = w = np.array([1.,0.])
+for k in range(20):
+    z = z-.5*(J@z)
+    w = w-.5*(J@(w-.5*(J@w)))
+assert np.isclose(z@z, 1.25**20)
+assert np.isclose(w@w, .8125**20)
+a = jnp.array([3.,1.])
+g = grad(lambda v: jnp.dot(a,v*v))
+v = jnp.array([.6,.8])
+for k in range(15):
+    d = g(v)-v*jnp.dot(v,g(v))
+    v = v+.15*d
+    v = v/jnp.linalg.norm(v)
+assert float(v[0]) > .999
+\end{pythoncode}
+\end{codemirror}
+
+
+\section{两次函数查询能看清多少个梯度分量}\label{sec:ch13-nonconvex-case}
+
+假设实验装置接受一个 $d$ 维参数向量，返回标量读数，内部无法求导。
+若沿每个坐标作中心差分，一次完整梯度需要 $2d$ 次读数。
+能否同时扰动所有坐标，把一次估计所需的读数减到两次？
+为将随机误差与非线性偏差区分开，先取模型 $f(x)=a^Tx$，真实梯度恒为 $a$。
+
+
+令 $z$ 各坐标独立等概率取正负一。
+查询 $x+hz$ 和 $x-hz$，再把两次读数之差除以 $2h$，乘回 $z$，得到
+\[\widehat g=(a^Tz)z.\]
+由于 $\mathbb E zz^T=I$，它的均值恰为真实梯度。
+若只看一个坐标 $\widehat g_i$，展开后有常量 $a_i$ 和其他分量乘上符号积的干扰。
+干扰均值为零，交叉项期望也消失，所以该坐标的误差方差为 $\lVert a\rVert^2-a_i^2$。
+
+
+将这些方差相加，得到完整向量的均方误差为 $(d-1)\lVert a\rVert^2$。
+独立重复 $m$ 次再平均，误差平方期望缩小到原来的 $1/m$。
+取 $d=32$ 与 $a=e_1$。
+无论抽中什么方向，第一坐标永远精确等于一，其他三十一个坐标却各为正负一。
+单次估计的误差平方恒为三十一。
+即使平均六十四次，均方根误差仍约为 $0.696$。
+只展示第一个坐标会严重误判这个估计器的性能。
+
+
+再看非线性带来的偏差。
+把目标改成 $f(x)=x_1+x_1^3$，仍在原点求导。
+两个查询值的半差除以步长后是 $z_1(1+h^2)$，故第一个坐标的估计恒为 $1+h^2$。
+它与真实值一的差不会因多抽方向而消失。
+步长从 $0.1$ 减到 $0.05$，偏差才从 $0.01$ 降到 $0.0025$。
+
+
+程序对一千组独立的方向平均分别计算向量平方误差，再取组间均值与理论预言比较。
+这个试验采用确定的无噪声读数。
+若两次查询还各自叠加独立、方差为 $\sigma^2$ 的观测噪声，每个梯度分量就会再多出 $\sigma^2/(2h^2)$ 的方差。
+此时步长过小会抵消降低非线性偏差的好处。
+选择查询次数时也应记住，六十四个方向已花去一百二十八次读数，超过本例逐坐标中心差分的成本。
+
+\begin{codemirror}[逐坐标检验零偏差与整向量的均方误差]
+\begin{pythoncode}
+import numpy as np
+rng = np.random.default_rng(18)
+d,m = 32,64
+z = rng.choice([-1.,1.],(1000,m,d))
+a = np.eye(d)[0]
+g = (z@a)[:,:,None]*z
+assert np.all(g[:,:,0]==1)
+assert np.all(((g-a)**2).sum(axis=2)==31)
+e = g.mean(axis=1)-a
+risk = np.mean((e*e).sum(axis=1))
+print(risk,31/m)
+assert abs(risk-31/m)<.02
+def f(x):
+    return x+x**3
+for h in (.1,.05):
+    t = z[:,:,0]
+    q = (f(h*t)-f(-h*t))*t/(2*h)
+    assert np.allclose(q-1,h*h)
+\end{pythoncode}
+\end{codemirror}
+
+\begin{exercises}
+  \item \label{ex:ch13-1}\easy 外梯度法对单位双线性博弈的最佳常步长是多少？
+  \item \label{ex:ch13-2}\easy 若目标改为 $axy$ 且 $a\ne0$，给出稳定区间。
+  \item \label{ex:ch13-3}\med 解释对不同样本计算快照差的问题。
+  \item \label{ex:ch13-4}\med 验证极分解回缩不会破坏正交性。
+  \item \label{ex:ch13-5}\hard 证明全列秩矩阵 $B$ 的双线性博弈 $x^TBy$ 可能有多个鞍点，并描述外梯度的极限。
+  \item \label{ex:ch13-6}\codeex 结合“核对外梯度的半径和单位球上的切向更新”程序，把主成分实验初值换成第二坐标向量，再给第一坐标添加微扰。
+\end{exercises}

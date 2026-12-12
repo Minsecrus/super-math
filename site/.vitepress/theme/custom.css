@@ -1,5 +1,6 @@
 /* 瑞士学术克制配色体系：与 shared/latex/supermath-core.tex 保持视觉统一 */
 :root {
+  --vp-font-family-base: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
   --vp-c-brand-1: #16345c;
   --vp-c-brand-2: #1f487e;
   --vp-c-brand-3: #126c66;
@@ -79,4 +80,62 @@
   font-size: 0.85rem;
   color: var(--vp-c-danger-1);
   white-space: pre-wrap;
+}
+
+/* 页面栏宽保持不变。超长的行内算式、表格和程序各自滚动，不推宽正文。 */
+.vp-doc { overflow-wrap: anywhere }
+.vp-doc p, .vp-doc li { line-height: 1.95 }
+.vp-doc .sm-math-inline {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
+  scrollbar-width: thin;
+  padding-block: .15em;
+}
+.vp-doc .sm-math-inline > .katex { display: block; line-height: 1.25 }
+.sm-math-block .katex-display { min-width: max-content }
+.vp-doc .katex * { overflow-wrap: normal; word-break: normal }
+.vp-doc table { max-width: 100%; scrollbar-width: thin }
+.vp-doc td { min-width: 7rem }
+.vp-doc pre { tab-size: 4; max-width: 100%; overflow-x: auto }
+.vp-doc .custom-block { border-radius: 3px }
+.vp-doc .custom-block-title { line-height: 1.8 }
+.vp-doc h1 + p:has(a[href*="/solutions/"]) {
+  font-size: .875rem;
+  margin-bottom: 1.6rem;
+}
+.vp-doc :is(h3,h4)[id^="exercise-"],
+.vp-doc :is(h3,h4)[id^="answer-"] {
+  border-top: 1px solid var(--vp-c-divider);
+  padding-top: 1.25rem;
+  font-size: 1rem;
+  color: var(--vp-c-brand-1);
+  margin-top: 1.6rem;
+}
+.vp-doc :is(h3,h4)[id^="exercise-"] + p,
+.vp-doc :is(h3,h4)[id^="answer-"] + p {
+  position: relative;
+  z-index: 1;
+  text-align: right;
+  margin: -1.65rem 0 1.25rem auto;
+  width: max-content;
+  font-size: 14px;
+}
+.vp-doc :is(h3,h4)[id^="exercise-"]:target,
+.vp-doc :is(h3,h4)[id^="answer-"]:target { border-color: var(--vp-c-brand-3) }
+@media (max-width: 720px) {
+  .vp-doc .custom-block { padding: 14px }
+  .vp-doc h1 { font-size: 1.55rem; line-height: 1.5 }
+  .vp-doc h2 { font-size: 1.25rem; line-height: 1.55 }
+  .vp-doc h3 { font-size: 1.08rem; line-height: 1.55 }
+  .vp-doc th, .vp-doc td { padding: 6px 10px }
+  .mermaid-diagram-wrap { padding-inline: .5rem }
+  .mermaid-diagram-wrap svg { min-width: 420px }
+}
+@media print {
+  .VPNav, .VPSidebar, .VPLocalNav, .VPDocAside, .VPDocFooter { display: none !important }
+  .vp-doc { font-size: 11pt }
+  .vp-doc .custom-block, .sm-math-block { break-inside: avoid }
 }

@@ -161,7 +161,7 @@ $$
 \end{aligned}
 $$ $\blacksquare$
 
-要从有限维线性代数的正交直和过渡到无穷维微分形式空间，核心分析引擎是 $\Delta$ 的椭圆性。在任意点 $p\in M$ 的 Riemann 法坐标中，直接展开 $\mathrm{d}\mathrm{d}^*+\mathrm{d}^*\mathrm{d}$ 的二阶主部可得主象征 $\sigma_2(\Delta)(p,\xi) = |\xi|_g^2\,\mathrm{id}_{\Lambda^k T_p^*M}$（当 $\xi\neq 0$ 时为正定数乘），故 $\Delta$ 是二阶自伴椭圆微分算子。调用卷二·第 16 章的椭圆正则性定理与 Sobolev 紧嵌入定理，便得微分几何与全局分析的核心基石：
+要从有限维线性代数的正交直和过渡到无穷维微分形式空间，核心分析引擎是 $\Delta$ 的椭圆性。在任意点 $p\in M$ 的 Riemann 法坐标中，直接展开 $\mathrm{d}\mathrm{d}^*+\mathrm{d}^*\mathrm{d}$ 的二阶主部可得主象征 $\sigma_2(\Delta)(p,\xi) = |\xi|_g^2\,\mathrm{id}_{\Lambda^k T_p^*M}$（当 $\xi\neq 0$ 时为正定数乘），故 $\Delta$ 是二阶自伴椭圆微分算子。调用卷二·第 16 章的椭圆正则性定理与第 15 章的 Sobolev 紧嵌入定理，便得微分几何与全局分析的核心基石：
 
 > [!IMPORTANT] 定理 17.6（Hodge 分解定理）
 > 设 $(M,g)$ 为闭定向 $n$ 维 Riemann 流形。对每个 $0\le k\le n$：
@@ -184,7 +184,7 @@ $$ $\blacksquare$
 >
 >   其中 $H\colon \Omega^k(M)\to\mathcal{H}^k(M)$ 是 $L^2$-正交投影；且 $G$ 与 $\mathrm{d},\mathrm{d}^*,\Delta,*$ 均交换。
 
-**证明骨架.** 记 $L^2\Omega^k$ 为 $\Omega^k(M)$ 的 $L^2$ 完备化，$W^{s,2}\Omega^k$ 为 $s$ 阶 Sobolev 空间（见卷二·第 16 章）。分五步完成论证：
+**证明骨架.** 记 $L^2\Omega^k$ 为 $\Omega^k(M)$ 的 $L^2$ 完备化，$W^{s,2}\Omega^k$ 为 $s$ 阶 Sobolev 空间（见卷二·第 15 章）。分五步完成论证：
 
 *第一步（先验估计与有限维性）。*因 $\Delta$ 是二阶椭圆算子且 $M$ 紧致，由椭圆先验估计存在常数 $C>0$ 使
 

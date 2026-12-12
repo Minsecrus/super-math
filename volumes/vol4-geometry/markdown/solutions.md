@@ -1,7 +1,5 @@
 # 配套习题全解（第 1–20 章全 120 题）
 
-\IfFileExists{chapters/_sol_01.tex}{
-
 ## 第 1 章
 
 **1.1.** 先将 ${\mathbb{RP}}^n$ 视作 $S^n$ 在对径等价关系 $x\sim -x$ 下的商空间（因 ${\mathbb{R}}^{n+1}\setminus\{0\}\to S^n, x\mapsto x/\|x\|$ 连续满射且与等价关系相容，两商拓扑一致）。
@@ -61,7 +59,7 @@ $$
 
 (b) 反证法：假设存在光滑收缩 $r:D^n\to S^{n-1}$ 使 $r|_{S^{n-1}}=\mathrm{id}_{S^{n-1}}$。将 $D^n$ 视为带边紧致定向流形（$\partial D^n=S^{n-1}$），由 Sard 定理在 $S^{n-1}$ 中选取 $r$ 的正则值 $q$（$q$ 也是 $\mathrm{id}_{S^{n-1}}$ 的正则值）。于是 $W=r^{-1}(q)$ 是紧致带边 1 维流形，其边界 $\partial W = W\cap S^{n-1} = \{q\}$ 仅含**一个点**！但紧致带边 1 维流形的连通分支只能是无边界圆周或有两个端点的闭区间，边界点总数必为偶数，矛盾！
 
-若光滑映射 $f:D^n\to D^n$ 无不动点，则对每点 $x\in D^n$ 有 $f(x)\neq x$。从 $f(x)$ 出发过 $x$ 作射线，交球面 $S^{n-1}$ 于唯一一点 $r(x)=x+t(x)u(x)$，其中 $u(x)=(x-f(x))/\|x-f(x)\|$，正根 $t(x)=-\langle x,u\rangle+\sqrt{\langle x,u\rangle^2+1-\|x\|^2}$。由于 $\|x\|\le 1$ 且在 $\|x\|=1$ 处因 $f(x)\in D^n$ 必有 $\langle x, x-f(x)\rangle = 1-\langle x,f(x)\rangle>0$，根号内恒严格为正！故 $r:D^n\to S^{n-1}$ 光滑且 $r|_{S^{n-1}}=\mathrm{id}_{S^{n-1}}$，与无收缩定理矛盾。因此 $f$ 必有不动点。
+若光滑映射 $f:D^n\to D^n$ 无不动点，则对每点 $x\in D^n$ 有 $f(x)\neq x$。从 $x$ 沿远离 $f(x)$ 的方向 $u(x)=(x-f(x))/\|x-f(x)\|$ 作射线，交球面 $S^{n-1}$ 于唯一一点 $r(x)=x+t(x)u(x)$。取非负根 $t(x)=-\langle x,u\rangle+\sqrt{\langle x,u\rangle^2+1-\|x\|^2}$。由于 $\|x\|\le 1$ 且在 $\|x\|=1$ 处因 $f(x)\in D^n$ 必有 $\langle x, x-f(x)\rangle = 1-\langle x,f(x)\rangle>0$，根号内恒严格为正！故 $r:D^n\to S^{n-1}$ 光滑且 $r|_{S^{n-1}}=\mathrm{id}_{S^{n-1}}$，与无收缩定理矛盾。因此 $f$ 必有不动点。
 
 **1.5.** (a) 在 $S^2\cong{\mathbb{C}}\cup\{\infty\}$ 的北极邻域取定向坐标 $w=1/z$（使 $w=0$ 对应 $\infty$）。对 $w\neq 0$，局部表示化为
 
@@ -154,9 +152,6 @@ Torus T2: [1, -1, -1, 1] sum = 0
 ```
 
 在 $S^2$ 上，四极梯度场的极大值点 $(\pm 1,0,0)$ 与极小值点 $(0,\pm 1,0)$ 指标均为 $+1$，而两个鞍点 $(0,0,\pm 1)$ 指标均为 $-1$，六点总和 $4\times 1 + 2\times(-1)=2$；单零点场在北极的二阶退化零点由环绕数精准检出指标 $+2$，印证无论零点个数与阶数如何变化，指标总和恒等于 $\chi(S^2)=2$（环面上恒等于 $\chi(T^2)=0$）。
-
-}{}
-\IfFileExists{chapters/_sol_02.tex}{
 
 ## 第 2 章
 
@@ -410,8 +405,6 @@ eps=0.05: dy=+0.00012510, dy/e3=+1.000833, dth=+2.17e-19
 
 数值结果完全印证理论预测：矩阵满秩为 $4$，10 段闭合环路结束后车头朝向误差 $\Delta\theta$ 与方向盘转角误差 $\Delta\phi$ 均在机器零精度 $10^{-17}$–$10^{-19}$ 量级，而净侧移 $\Delta y$ 严格满足三次方标度律 $\Delta y/\varepsilon^3\to +1$（由 $\varepsilon=0.20$ 到 $0.10$ 再到 $0.05$，高阶误差按 $1/4$ 倍衰减，呈现 $O(\varepsilon^2)$ 修正），从计算层面精确解释了为何实际汽车平行泊车比理想独轮车需要更复杂的三阶“揉库”动作。
 
-}{}
-\IfFileExists{chapters/_sol_03.tex}{
 ## 第 3 章
 
 **3.1.** 记 $\alpha = P\,\mathrm{d} x + Q\,\mathrm{d} y + R\,\mathrm{d} z$，其中 $P = y^2 z + x$，$Q = 2xyz - z^3$，$R = xy^2 - 3yz^2 + 2z$。按外微分局部公式 (定理 3.3) 逐项求偏导：
@@ -595,8 +588,6 @@ S2_shifted: flux= -0.000000000, deg=-0.0000
 
 单位球面与包围原点的偏心椭球在 ${\mathbb{R}}^3 \setminus \{0\}$ 中彼此光滑同伦（径向投影即建立同伦），通量均精确等于 $4\pi \approx 12.566370614$，证得 $[\eta] \neq 0 \in H^2_{\mathrm{dR}}({\mathbb{R}}^3 \setminus \{0\}) \cong H^2_{\mathrm{dR}}(S^2) \cong {\mathbb{R}}$；而平移球面所围实心球不含奇点 $0$，由 Stokes 定理 $\int_{\Sigma}\eta = \int_B \mathrm{d}\eta = 0$，数值输出误差达机器零级。
 
-}{}
-\IfFileExists{chapters/_sol_04.tex}{
 ## 第 4 章
 
 **4.1.** 极坐标下 $g_{rr} = 1, g_{\theta\theta} = r^2, g_{r\theta} = 0$，逆矩阵 $g^{rr} = 1, g^{\theta\theta} = r^{-2}$。唯一非零偏导数为 $\partial_r g_{\theta\theta} = 2r$。代入式 (定理 4.7) 得全部非零 Christoffel 符号：
@@ -845,8 +836,6 @@ H2 geo: circ_err=3.78e-13, spd_drift=4.86e-14
 
 四条纬圈的数值旋转角与理论球冠面积 $2\pi(1-\cos\varphi_0)$ 均吻合至 $10^{-14}$ 以上（赤道 $\varphi_0 = \frac{\pi}{2}$ 旋转 $2\pi \equiv 0$，恰反映赤道作为测地线的无偏转性）；双曲测地线轨道与正交半圆 $(x - \frac{4}{3})^2 + y^2 = (\frac{5}{3})^2$ 最大偏差仅 $3.78 \times 10^{-13}$，双曲速率 $|\dot\gamma|_g = \sqrt{\dot x^2 + \dot y^2}/y \equiv 1$ 漂移为 $4.86 \times 10^{-14}$。
 
-}{}
-\IfFileExists{chapters/_sol_05.tex}{
 ## 第 5 章
 
 **5.1.** (a) 定义 $(0,4)$-张量 $R_0(X, Y, Z, W) := k\big(\langle Y, Z \rangle\langle X, W \rangle - \langle X, Z \rangle\langle Y, W \rangle\big)$，并设 $T := R - R_0$（此处 $R(X, Y, Z, W) = \langle R(X, Y)Z, W \rangle$）。易验证 $R_0$ 满足定理 5.2(1)–(4) 的全部代数对称性，故 $T$ 亦满足这四条对称性。由题设 $K_p(\pi) = k$ 知对任意 $X, Y \in T_p M$ 成立
@@ -1100,8 +1089,6 @@ for a in [0.7, 1.0, 1.5]:
 
 所有算例中 $s_{\mathrm{conj}}(a)$ 均严格落在比较区间 $[\pi/\sqrt{K_{\max}}, \pi/\sqrt{K_{\min}}]$ 内。几何解释如下：从赤道出发沿经线越过极点到对跖赤道点的距离恰为 $L_{\mathrm{merid}}(a)$。对长椭球（$a = 1.5$），极点处尖锐（$K_{\mathrm{pole}} = a^2 = 2.25$ 很大），经线经过极区时强烈汇聚，导致首个共轭点早在 $s_{\mathrm{conj}} = 2.701 < L_{\mathrm{merid}} = 3.966$ 处就提前出现；相反，对扁椭球（$a = 0.7$），极点附近平坦（$K_{\mathrm{pole}} = 0.49$ 较小），汇聚减弱，首个共轭点推迟至越过对跖点之后的 $s_{\mathrm{conj}} = 3.334 > L_{\mathrm{merid}} = 2.691$（但该经线在对跖点处即与经另一极点的对称经线等长交汇，因而对跖点已是割点，割点早于共轭点出现）。
 
-}{}
-\IfFileExists{chapters/_sol_06.tex}{
 ## 第 6 章
 
 **6.1.** (a) 因度规整体常数放缩不改变 Levi-Civita 联络与 $(1,3)$-型曲率张量，从而 $\operatorname{Ric}(c\, g_0) = \operatorname{Ric}(g_0)$ 对任意常数 $c > 0$ 成立。对 $g(t) = (1 - 2\lambda t)g_0$（在 $1 - 2\lambda t > 0$ 范围内）直接求导：
@@ -1347,8 +1334,6 @@ print(f"t(6M->2.001M)={t1:.4f}, t(6M->2.00001M)={t2:.4f}")
 - **Kretschmann 标量**：在 $r = 6.0, 3.0, 1.0$ 处数值结果分别为 $0.001029$、$0.065844$、$48.000002$，与精确公式 $48M^2/r^6$ 的相对误差均在 $10^{-8}$ 量级；在视界外极近处 $r = 2.01$ 处，$\mathcal{K}_{\mathrm{num}} = 0.730345$ 逼近精确值 $0.727889$（相对误差 $3.38 \times 10^{-3}$ 略增，恰因 $g_{rr} = (1 - 2M/r)^{-1}$ 在坐标奇点处剧烈变化放大了二阶差分截断误差），而视界内部 $r = 1.0$ 又恢复至 $4.41 \times 10^{-8}$ 精度，清晰印证 $r = 2M$ 并非曲率奇点，真奇点仅在 $r = 0$。
 - **固有时与坐标时对比**：粒子从 $r_0 = 6M$ 自由落入，仅需有限固有时 $\tau(6M \to 2M) = 14.826921 M$ 即平滑穿过事件视界，并于 $\tau(6M \to 0) = 16.324194 M$（与解析值 $\frac{\pi}{2}\sqrt{108} M = 16.324194 M$ 吻合至 7 位有效数字）抵达真奇点；然而无穷远静止观察者的坐标时从 $t(6M \to 2.001M) = 34.6719 M$ 激增至 $t(6M \to 2.00001M) = 43.8840 M$，每将 $r - 2M$ 缩小 $100$ 倍约增加 $2M\ln(100) \approx 9.2103 M$，对数发散至 $+\infty$。
 
-}{}
-\IfFileExists{chapters/_sol_07.tex}{
 ## 第 7 章
 
 **7.1.** 设 $x, y \in X$，记 $L = d(x, y)$。在二进有理点集 $D = \{k/2^m : m \ge 0,\; 0 \le k \le 2^m\} \subset [0, 1]$ 上递归定义 $\gamma\colon D \to X$：令 $\gamma(0) = x,\,\gamma(1) = y$；若 $\gamma(k/2^m)$ 与 $\gamma((k+1)/2^m)$ 已定义，则取它们的一个中点作为 $\gamma((2k+1)/2^{m+1})$。
@@ -1574,8 +1559,6 @@ t=1.00  Ent=0.2877  exact=0.2877  chord=0.2877
 
 离散线性规划所得 $W_2 = 0.520617$ 与解析值 $0.520416$ 吻合至 $2\times 10^{-4}$；在所有插值时刻 $t \in (0, 1)$，离散熵 $\operatorname{Ent}(\mu_t)$ 与精确熵高度一致且严格位于线性弦 `chord` 之下（如 $t=0.50$ 时 $0.6931 < 0.8370$），直观验证了欧氏区间上 $\mathrm{CD}(0,\infty)$ 的位移凸性。
 
-}{}
-\IfFileExists{chapters/_sol_08.tex}{
 ## 第 8 章
 
 **8.1.** 假设存在 $\beta \in \Omega^1(M)$ 使 $\omega = \mathrm{d}\beta$。因为 $\mathrm{d}\omega = 0$，由外微分 Leibniz 律立刻得
@@ -1772,8 +1755,6 @@ max|w0(Xorb, u)|   = 7.77e-16
 
 结果证实：在全部 50 组随机采样点与切向量对上，$i^*\omega_0$ 与 $\pi^*(\frac{1}{4}\omega_{S^2})$ 一致至 $1.18\times 10^{-9}$（仅受中心差分步长限制），而轨道切向量 $X^\#(z)$ 与 $T_z S^3$ 处处辛正交至机器精度 $7.77\times 10^{-16}$，精确验证了 Marsden–Weinstein 辛约化定理在 ${\mathbb{C}}^2/\!/\mathrm{U}(1) = {\mathbb{CP}}^1 \cong S^2$ 上的具体实现。
 
-}{}
-\IfFileExists{chapters/_sol_09.tex}{
 ## 第 9 章
 
 **9.1.** 设 $h_1,h_2$ 是 $X$ 中两条从 $x_0$ 到 $x_1$ 的道路。对任意 $[f]\in\pi_1(X,x_1)$，由命题 9.2 有
@@ -1955,8 +1936,6 @@ d=4: subgroups=71, unbased=26, normal=7, non-normal=19, Schreier=5
 }
 **结果解读**：数值结果对 $d=2,3$ 与习题 9.3 的手算完全一致；对 $d=4$，带基点子群总数 $N_4=71$ 吻合 Hall 递推式 $N_4=4\cdot 4!-(1!N_3+2!N_2+3!N_1)=96-(13+6+6)=71$，且 $7$ 个正规覆叠恰好来自商群 ${\mathbb{Z}}/4$（$(4^2-2^2)/2=6$ 个）与 Klein 四元群 ${\mathbb{Z}}/2\times{\mathbb{Z}}/2$（$|\mathrm{GL}_2(\mathbb{F}_2)|/6=1$ 个）之和；所有 $d$ 叶覆叠的基本群秩均为 $1+d$。
 
-}{}
-\IfFileExists{chapters/_sol_10.tex}{
 ## 第 10 章
 
 **10.1.** (1) **$S^2\times S^3$**：赋予乘积 CW 结构，它恰有 $1$ 个 $0$-胞腔、$1$ 个 $2$-胞腔、$1$ 个 $3$-胞腔与 $1$ 个 $5$-胞腔（$1,4$ 维无胞腔）。在胞腔链复形中，仅 $d_3:C_3^{\mathrm{CW}}\to C_2^{\mathrm{CW}}$ 可能非零；由于 $3$-胞腔 $e^0\times e^3$ 的贴附映射将边界 $\partial D^3$ 映入 $0$-胞腔 $e^0\times e^0$（不经过 $2$-胞腔），由胞腔边缘公式 (定理 10.3) 知 $d_3=0$。因此全部 $d_k=0$，立得
@@ -2216,8 +2195,6 @@ Klein Betti(F2)= (1, 2, 1)
 
 **结果解读**：在 ${\mathbb{RP}}^2$ 上，$\dim Z^1(\mathbb{F}_2)=6,\dim B^1(\mathbb{F}_2)=5$ 给出 $H^1({\mathbb{RP}}^2;{\mathbb{Z}}/2)\cong{\mathbb{Z}}/2$，其唯一非零类 $\alpha$ 的杯积平方在模 $2$ 基本类（全部 $10$ 个三角形之和）上求值为 $1$，直接数值印证 $H^*({\mathbb{RP}}^2;{\mathbb{Z}}/2)\cong{\mathbb{Z}}/2[\alpha]/(\alpha^3)$。对 Klein 瓶 $N_2$，习题 10.1 给出 $H_*(K;{\mathbb{Z}})=({\mathbb{Z}},{\mathbb{Z}}\oplus{\mathbb{Z}}/2,0)$，故实系数 Betti 数为 $(1,1,0)$，而在 $\mathbb{F}_2$ 下 $H_1$ 挠部分经 UCT 在 $H_1$ 与 $H_2$ 各贡献一维，变成 $(1,2,1)$，且两侧均满足 $\chi=9-27+18=0$。
 
-}{}
-\IfFileExists{chapters/_sol_11.tex}{
 ## 第 11 章
 
 **11.1.** (a) 商投影 $p:S^n\to{\mathbb{RP}}^n$ 是 $2$-叶覆叠映射，由定理 11.2(2) 直接得 $p_*:\pi_k(S^n)\xrightarrow{\sim}\pi_k({\mathbb{RP}}^n)$ 对一切 $k\ge 2$ 为群同构。对复射影空间，考虑 Hopf 型主 $S^1$-丛 $S^1\hookrightarrow S^{2n+1}\to{\mathbb{CP}}^n$，由定理 11.4 得同伦长正合列片段：
@@ -2425,8 +2402,6 @@ CP^3 Betti: [1, 0, 1, 0, 1, 0, 1, 0, 0]
 
 **解读**：(a) $100$ 组随机测试点的像范数误差与右 $S^3$ 不变性误差均在浮点机器精度 $10^{-16}$ 量级，数值验证了 $\pi_{{\mathbb{H}}}(q_1u,q_2u)=(2q_1u\bar u\bar q_2,|q_1u|^2-|q_2u|^2)=\pi_{{\mathbb{H}}}(q_1,q_2)$ 的纤维结构；(b) 对 ${\mathbb{CP}}^1,{\mathbb{CP}}^2,{\mathbb{CP}}^3$，极小模型微分矩阵的数值秩准确给出 $b_{2k}=1$（$0\le k\le n$）其余全为零，完整印证命题 11.17(3) 的拟同构计算。
 
-}{}
-\IfFileExists{chapters/_sol_12.tex}{
 ## 第 12 章
 
 **12.1.** (a) 将指数写成二进制：$5=(101)_2$，$7=(111)_2$。由式 (命题 12.4) 与 Lucas 定理（$\binom{m}{k}_2=1$ 当且仅当 $k$ 的二进制 $1$-位全包含于 $m$ 中）：
@@ -2642,9 +2617,6 @@ v2(3^n-1) ok (1..16); 2^n|(3^n-1) iff n in [1, 2, 4]
 ```
 
 **解读**：(a) 在 $1\le a<2b\le 12$ 范围内共计 $1+3+5+7+9+11=36$ 条 Adem 关系，全部 $36$ 条关系在 $\mathbb{F}_2[x,y]$ 的 $66$ 个总次 $\le 10$ 的基单项式上均零误差成立；(b) 对 $n=1,\dots,16$，计算得到的 $2$-进赋值序列 $v_2(3^n-1)$ 精确吻合定理 12.10 证明中的数论引理，且满足 $v_2(3^n-1)\ge n$ 的仅有 $n\in\{1,2,4\}$，对应偶维实除法代数 ${\mathbb{C}}({\mathbb{R}}^2),{\mathbb{H}}({\mathbb{R}}^4),\mathbb{O}({\mathbb{R}}^8)$。
-
-}{}
-\IfFileExists{chapters/_sol_13.tex}{
 
 ## 第 13 章
 
@@ -2865,9 +2837,6 @@ lb=0.545275, lc=0.283128, area=0.074800
 
 结果证实：$V_{5_1}(t) = t^2 + t^4 - t^5 + t^6 - t^7$ 非对称故五叶结具手性；正 Hopf 链环给出半整数幂 $V_{\mathrm{Hopf}_+}(t) = -t^{1/2} - t^{5/2}$，与题 13.3 镜像公式 $V_{\mathrm{Hopf}_-}(t) = V_{\mathrm{Hopf}_+}(t^{-1})$ 精确吻合。对 $(2,3,7)$ 双曲三角形，斜边长 $l_a = 0.620672$ 与圆盘距离公式吻合至 $3.33\times 10^{-16}$，面积为 $0.074800 = \frac{\pi}{42}$（这也是双曲曲面自同构群阶数上界 $84(g-1)$ 的几何根源）。
 
-}{}
-\IfFileExists{chapters/_sol_14.tex}{
-
 ## 第 14 章
 
 **14.1.** (a) 线丛的张量积由纤维张量积给出，其过渡函数为标量乘积 $g_{\alpha\beta} g'_{\alpha\beta}$。由于 $\mathrm{GL}_1({\mathbb{R}}) = {\mathbb{R}}^\times$ 乘法结合、交换且以 $1$ 为单位元，故 $\otimes$ 在 $\operatorname{Vect}^1_{\mathbb{R}}(B)$ 上结合、交换且以平凡丛 $\underline{{\mathbb{R}}}$ 为单位元；对任一实线丛 $L$，其对偶丛 $L^*$ 的过渡函数为 $g_{\alpha\beta}^{-1}$，故 $L\otimes L^*$ 过渡函数恒为 $1$，即 $L\otimes L^* \cong \underline{{\mathbb{R}}}$，从而 $\operatorname{Vect}^1_{\mathbb{R}}(B)$ 构成阿贝尔群。
@@ -3024,8 +2993,6 @@ V2(R12) min sv: H1=0.589135, H2=0.707107
 
 解读：在 $41 \times 96$ 网格上，$|\det H(t,\theta)|$ 严格锁定在 $1.000000$，两端误差不超 $1.73\times 10^{-16}$，精确实现题 14.5(b) 的贴合同伦。对 $\operatorname{Gr}_2({\mathbb{R}}^4)$ 中随机 2 维子空间，正交投影 $P = QQ^\top$ 在 $10^{-16}$ 精度内满足幂等性、对称性与 $\operatorname{tr} P = 2$（这正是 $\operatorname{Gr}_k({\mathbb{R}}^N)$ 嵌入对称矩阵空间作为万有分类空间的显式矩阵模型）。在 $V_2({\mathbb{R}}^{12})$ 中，$H_1$ 与 $H_2$ 的最小奇异值全程分别为 $0.589135 > 0$ 与 $0.707107 > 0$，保证标架永不降秩；特别地，因 $V_{\mathrm{ev}}$ 与 $E_{\mathrm{od}}$ 的列空间分居偶/奇坐标而严格正交，对任意单位向量 $u \in {\mathbb{R}}^2$ 有 $\|(1-t)V_{\mathrm{ev}}u + t E_{\mathrm{od}}u\| = \sqrt{(1-t)^2 + t^2}$，在 $t = \frac{1}{2}$ 处取精确极小值 $1/\sqrt{2} \approx 0.707107$，与数值结果完全吻合。
 
-}{}
-\IfFileExists{chapters/_sol_15.tex}{
 ## 第 15 章
 
 **15.1.** 在平凡主丛 $P = M\times G$ 上，右作用为 $R_h(x,g) = (x, gh)$，故基本向量场为 $X^\#_{(x,g)} = (0,\, (L_g)_* X)$。其中 $\theta_L = g^{-1}\mathrm{d} g$ 为左不变 Maurer–Cartan 形式，满足 $\theta_L((L_g)_*X) = X$ 及 $R_h^*\theta_L = \operatorname{Ad}_{h^{-1}}\theta_L$。
@@ -3263,8 +3230,6 @@ print(f"k ={k:.10f} err={abs(k - 1.0):.3e}")
 - 在采样点 $(0.3,-0.5,0.7,0.2)$ 与 $(1.2,0.4,-0.8,0.9)$ 处，完整非阿贝尔曲率的自对偶残差分别为 $8.682\times 10^{-11}$ 与 $7.963\times 10^{-11}$，与解析模方 $48/(r^2+1)^4$ 的偏差为 $1.571\times 10^{-10}$ 与 $2.644\times 10^{-11}$（达到中心差分截断精度 $O(h^2)$）；若删去交换子 $[A_\mu, A_\nu]$，自对偶残差立刻飙升至 $7.037\times 10^{-1}$ 与 $5.259\times 10^{-1}$，证实 BPST 瞬子是本质非阿贝尔解。
 - 径向数值积分给出 $\mathcal{YM}(A) = 39.4784176033$（与 $4\pi^2 = 39.4784176044$ 偏差 $1.017\times 10^{-9}$），拓扑荷 $k = 1.0000000000$（与整数 $1$ 偏差 $2.575\times 10^{-11}$），精确饱和了 BPS 拓扑能量下界。
 
-}{}
-\IfFileExists{chapters/_sol_16.tex}{
 ## 第 16 章
 
 **16.1.** 由分裂原理（定理 16.10），拉回至旗丛后只需在 $E = L_1\oplus\cdots\oplus L_r$（形式 Chern 根 $x_j = c_1(L_j)$）上验证等式。展开指数幂级数：
@@ -3508,8 +3473,6 @@ for tag, sh in specs:
 - 在 $(e_1,e_2)$ 平面旋转 $2\pi$ 后，Spin 群元满足 $\|s(2\pi)+I_4\| = 2.45\times 10^{-16}$（即 $s(2\pi)=-I_4$，需旋转 $4\pi$ 才复原），但它在 $\mathrm{SO}(4)$ 中的投影满足 $\|\lambda(s(2\pi))-I_4\| = 3.46\times 10^{-16}$（复原为单位旋转），且 $\lambda(s(\frac{\pi}{2}))$ 的前 $2\times 2$ 块为标准 $90^\circ$ 旋转矩阵 $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$。
 - 在平坦 $T^2$（$\operatorname{Scal}\equiv 0$）上，全部模态精确满足 $D_{\mathbf{k}}^2 = (k_1^2+k_2^2)I_2$（误差 $0.00$），验证 $D^2 = -\Delta$。周期 $\mathrm{Spin}$ 结构 $(0,0)$ 在 $\mathbf{k}=(0,0)$ 处有 2 维零空间（正负手征常值旋量各一，最低 6 个特征值为 $0,0,-1,-1,-1,-1$），而反周期 $\mathrm{Spin}$ 结构 $(\frac{1}{2},\frac{1}{2})$ 零模维数为 $0$（最低 6 个特征值为 $-\frac{\sqrt{2}}{2}\approx -0.7071$（四重）与 $+\frac{\sqrt{2}}{2}\approx +0.7071$（二重）），直观显示同一黎曼流形的不同 $\mathrm{Spin}$ 结构可产生截然不同的 Dirac 谱。
 
-}{}
-\IfFileExists{chapters/_sol_17.tex}{
 ## 第 17 章
 
 **17.1.** (1) 当 $n=3$ 时，由命题 17.2(1) 查偶置换 $(1,2,3)$ 得：
@@ -3709,8 +3672,6 @@ print(f'Pythagoras err={p_err:.2e}')
 - 上链复形恒等式与 Betti 数：`||D1 D0|| = 0.0e+00`，`b1 = 2`（最小 $5$ 个特征值为 $0, 0, 0.267949, 0.267949, 0.267949$），与环面的连续调和 $1$-形式空间维数 $\dim\mathcal{H}^1(T^2)=2$ 严格吻合。
 - 调和性与三项正交检验：`||L1 h|| = 2.37e-13`，三对内积分别为 $\langle h,\mathrm{d} f\rangle = 3.44\times 10^{-14}$、$\langle h,\mathrm{d}^*\beta\rangle = -3.28\times 10^{-15}$、$\langle\mathrm{d} f,\mathrm{d}^*\beta\rangle = 3.77\times 10^{-15}$，且勾股能量误差为 $9.95\times 10^{-14}$（三分量范数分别为 $\|h\|=0.6016$、$\|\mathrm{d} f\|=11.2786$、$\|\mathrm{d}^*\beta\|=10.9203$）。这在离散组合层面上完整实现了定理 17.6 的三项正交直和。
 
-}{}
-\IfFileExists{chapters/_sol_18.tex}{
 ## 第 18 章
 
 **18.1.** (1) 在 ${\mathbb{C}}^{2n}$ 上构造可逆分块矩阵 $P := \begin{pmatrix}I_n & I_n\\ -iI_n & iI_n\end{pmatrix}$，其逆为 $P^{-1} = \frac{1}{2}\begin{pmatrix}I_n & iI_n\\ I_n & -iI_n\end{pmatrix}$。直接作分块矩阵乘法：
@@ -3914,8 +3875,6 @@ print(f'min_eig={min_ev:.4f}, mean(phi)={np.mean(phi):.2e}')
 - 收敛性与残差：`ok = True`，标量乘子 `c = 8.51e-17`（由归一化条件 $\int e^F = \int \det(I_2+\frac{1}{2}\operatorname{Hess}\varphi) = 1$ 自动归零），方程最大点态残差 $\max|\det(I_2+\frac{1}{2}\operatorname{Hess}\varphi)-e^F| = 4.77\times 10^{-14} \ll 10^{-12}$。
 - 正定性与规范化：全网格最小特征值 `min_eig = 0.7148 > 0`，证明所得度规 $\omega_\varphi = \omega_0 + i\partial\bar{\partial}\varphi$ 处处严格正定（保持在 Kähler 锥内）；且均值 `mean(phi) = -1.08e-19`。数值实验直观印证了 Yau 定理中复 Monge–Ampère 方程解的存在、唯一与正定保锥特性。
 
-}{}
-\IfFileExists{chapters/_sol_19.tex}{
 ## 第 19 章
 
 **19.1.** 对 $f\in C^\infty(S^1)$ 及 $u\in C^\infty(S^1,{\mathbb{C}})$，直接计算换位子：
@@ -4164,8 +4123,6 @@ print(f'K3: sig={L_s[2]*p1_k3:.1f}, '
 - 射影空间符号差输出 `sigma(CP\^{}2) = 1.0000000000`、`sigma(CP\^{}4) = 1.0000000000`、`sigma(CP\^{}6) = 1.0000000000`，说明尽管 $L$-级数分母随维数急剧增大（$3, 45, 945$），在流形切丛上的组合积分总自动归整为精确整数 $1$。
 - ${\mathbb{CP}}^2$ 上 ${\mathcal{O}}(d)$（$d=-2,\dots,3$）的 HRR 积分依次输出 $0.0, 0.0, 1.0, 3.0, 6.0, 10.0$，与 $\frac{(d+2)(d+1)}{2}$ 严密吻合；$K3$ 曲面输出 `sig=-16.0, Ahat=2.0, chi(O)=2.0`，印证了 Rokhlin 整除性与正标量曲率障碍。
 
-}{}
-\IfFileExists{chapters/_sol_20.tex}{
 ## 第 20 章
 
 **20.1.** 当 $\varepsilon = 0$ 时，四点 $p_1(0,0),\, p_2(2,0),\, p_3(2,1),\, p_4(0,1)$ 构成矩形，四点共圆于以 $(1,\frac{1}{2})$ 为圆心、半径 $\frac{\sqrt{5}}{2}$ 的外接圆。Voronoi 图由垂直平分线 $x=1$ 与 $y=\frac{1}{2}$ 将平面分成四个象限（在中心 $(1,\frac{1}{2})$ 处退化交于一点）。两种剖分（对角线 $p_1 p_3$ 或 $p_2 p_4$）完全对称，各包含两个直角边为 $1$ 和 $2$ 的直角三角形，最小角皆为 $\arctan(\frac{1}{2}) \approx 26.565^\circ$。
@@ -4452,5 +4409,3 @@ for lv in [2, 3, 4]:
 - `lv=4 |V|=1026 mean=0.02628 max=0.05595 south=3.08564`
 
 随着球面网格每次细分边长 $h$ 减半，全网格平均测地距离误差与最大误差同步减半（稳定一阶线性收敛 $O(h)$），南极点测地距离由 $2.93903 \to 3.03728 \to 3.08564$ 稳步逼近精确大圆距离 $\pi \approx 3.14159$，表明仅需两次稀疏线性求解即可将热核短时渐近转化为实用的全局测地距离求解器。
-
-}{}

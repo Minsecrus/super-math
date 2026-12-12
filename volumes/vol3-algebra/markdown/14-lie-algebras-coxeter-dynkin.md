@@ -503,15 +503,15 @@ theorem sl2_ef : br sl2E sl2F = sl2H := by decide
 
 ## 本章习题
 
-1. **14.1** **[基础]** 
+1. **14.1** **[基础]**
     (a) 验证例 14.12 中 ${\mathfrak{sl}}_2$ 的 Killing 型 $K(x,y)=4\operatorname{tr}(xy)$，并由定理 14.15 推出 ${\mathfrak{sl}}_2$ 半单。(b) 证明 ${\mathfrak{sl}}_2$ 是单李代数：对非零理想中的元素 $x=ae+bh+cf$ 反复作用 $\operatorname{ad} e,\operatorname{ad} f$。(c) 写出 $(e,h,f)$ 关于 $K$ 的对偶基，并证明 Casimir 算子 $\tfrac14(\operatorname{ad} e\,\operatorname{ad} f+\operatorname{ad} f\,\operatorname{ad} e)+\tfrac18(\operatorname{ad} h)^2$ 在伴随表示上等于恒等映射。
-2. **14.2** **[基础]** 
+2. **14.2** **[基础]**
     (a) 计算 ${\mathfrak{b}}_2$ 与 ${\mathfrak{n}}_3$ 的导出列与下中心列，验证 ${\mathfrak{b}}_2$ 可解不幂零、${\mathfrak{n}}_3$ 幂零。(b) 求 ${\mathfrak{b}}_2$ 的 Killing 型，验证它在 $[{\mathfrak{b}}_2,{\mathfrak{b}}_2]\times{\mathfrak{b}}_2$ 上为零（推论 14.14）且退化。(c) 对 ${\mathfrak{n}}_3$ 在 ${\mathbb{C}}^3$ 上的标准表示与伴随表示，分别求出定理 14.5(1) 所断言的公共零化向量，并说明后者为何给出 $\mathfrak{z}({\mathfrak{n}}_3)\neq0$。
-3. **14.3** **[进阶]** 
+3. **14.3** **[进阶]**
     设 $E={\mathbb{R}}^n$（$n\ge2$），$\Phi=\{\pm\varepsilon_i\pm\varepsilon_j\ (i<j)\}\cup\{\pm\varepsilon_i\}$。(a) 验证 $\Phi$ 满足 (R1)–(R4)。(b) 取 $t=(n,n-1,\dots,1)$，求 $\Phi^+$ 与 $\Delta$，证明 $|\Phi^+|=n^2$，并按本章约定写出 Cartan 矩阵。(c) 证明 $W$ 是全体带号置换矩阵组成的群，阶为 $2^nn!$。(d) 证明对偶根系 $\Phi^\vee=\{\alpha^\vee\}$ 是 $C_n$ 型，且其 Cartan 矩阵是 (b) 中矩阵的转置。
-4. **14.4** **[进阶]** 
+4. **14.4** **[进阶]**
     在 $S_n=W(A_{n-1})$ 中取 $s_i=(i\ i{+}1)$。(a) 利用定理 14.38(3) 证明 $\ell(w)$ 等于逆序数 $\#\{i<j\mid w(i)>w(j)\}$。(b) 求最长元 $w_0$ 及 $\ell(w_0)$。(c) 证明 $\sum_{w\in S_n}q^{\ell(w)}=\prod_{i=1}^{n}(1+q+\cdots+q^{i-1})$（提示：按 $w^{-1}(n)$ 的位置分解）。(d) 对 $w=s_1s_2s_1\in S_3$ 与 $j=2$ 直接验证交换条件。
-5. **14.5** **[挑战]** 
+5. **14.5** **[挑战]**
     （单边图的 ADE 判定）设 $\Gamma$ 是有限连通单图，顶点 $1,\dots,n$，令 $q_\Gamma(x)=\sum_ix_i^2-\sum_{\{i,j\}\text{ 为边}}x_ix_j$。(a) 对 $\tilde A_n$（$n\ge2$，$n+1$ 个顶点的圈）、$\tilde D_4$（四个端点的星形）、$\tilde D_n$（$n\ge5$，$n-3$ 个顶点的链两端各接两个端点）、$\tilde E_6=T_{3,3,3}$、$\tilde E_7=T_{2,4,4}$、$\tilde E_8=T_{2,3,6}$ 各给出正整数向量 $\delta$ 使 $q_\Gamma(\delta)=0$（$T_{p,q,r}$ 表示中心加上长为 $p-1,q-1,r-1$ 的三条臂）。(b) 证明：若 $\Gamma$ 含上述某图作为子图（不要求是诱导子图），则 $q_\Gamma$ 不正定。(c) 由此证明 $q_\Gamma$ 正定的连通单图只能是 $A_n,D_n,E_6,E_7,E_8$，并利用第第 14.3.3 节 小节的根系实现说明它们确实正定。
-6. **14.6** **[编程]** 
+6. **14.6** **[编程]**
     推广第第 14.4.1 节 小节的脚本：(a) 按本章约定写出 $F_4,E_6,E_7$ 的 Cartan 矩阵，生成正根并验证 $|\Phi^+|=24,36,63$；(b) 求最高根 $\theta$ 与 Coxeter 数 $h=\mathrm{ht}(\theta)+1$，验证 $|\Phi|=rh$；(c) 用轨道递推计算 $|W|$ 并与 $1152$、$51840$、$2903040$ 比对，打印各自的轨道长序列；(d) 由 Cartan 矩阵构造 Coxeter 矩阵 $m_{ij}$，对 $G_2$ 与 $F_4$ 打印之。

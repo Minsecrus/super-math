@@ -1,0 +1,79 @@
+\section*{第 20 章}
+
+\begin{solution}[\ref{ex:ch20-1}]
+\textbf{证明切线核总为半正定。}
+
+任意向量 $a$ 有 $a^TKa=\lVert J^Ta\rVert^2\ge0$。
+当且仅当 $J$ 行满秩时它正定。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch20-2}]
+\textbf{若线性模型的初值非零，梯度下降会保留什么？}
+
+每步增量属于 $X^T$ 的像，故在 $\ker X$ 上的投影不变。
+满足同一步长条件时，极限为最小范数解加初始零空间投影。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch20-3}]
+\textbf{若切线核固定且特征值为一与十，哪个残差方向先衰减？}
+
+沿本征向量的系数分别乘 $e^{-t}$ 和 $e^{-10t}$，后者更快。
+同样初值下达到相同相对误差所需时间为前者的十分之一。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch20-4}]
+\textbf{给出配点残差为零而连续残差不为零的例子。}
+
+取 $f=0$，配点 $j/N$，令 $v(x)=\sin(N\pi x)$。
+两端及所有配点处函数和二阶导均为零，但连续残差二范数为 $(N\pi)^2/\sqrt2$，可随网格频率增大。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch20-5}]
+\textbf{推导各向同性标签噪声引起的预测方差。}
+
+设噪声向量均值零、协方差 $\sigma^2I$。
+参数扰动为 $V\Sigma^{-1}U^T\xi$，协方差 $\sigma^2V\Sigma^{-2}V^T$。
+对独立零均值新输入，若其协方差为 $C$，预测方差取迹得 $\sigma^2\sum_j(v_j^TCv_j)/\sigma_j^2$。
+这说明低方差输入方向可减轻部分小奇异值的影响。
+
+用二维例子可以看清测试分布的作用。
+取设计矩阵 $X=\mathrm{diag}(1,\epsilon)$，其中 $0<\epsilon<1$。
+若新输入的协方差为单位阵，预测方差是 $\sigma^2(1+\epsilon^{-2})$。
+若换成 $C=\mathrm{diag}(1,\epsilon^2)$，预测方差变成 $2\sigma^2$。
+两次拟合使用同一批数据，第二个参数的方差始终为 $\sigma^2/\epsilon^2$，但第二种测试分布很少在该方向上给出大幅输入。
+
+还可把上述平均拆成两步。
+固定新输入 $z$ 时，噪声引起的预测方差为
+\[
+\sigma^2\sum_j (v_j^Tz)^2/\sigma_j^2 .
+\]
+再对 $z$ 取期望，才得到答案中的加权和。
+若评价对象换成带有独立新噪声的标签，还要加上新噪声自身的方差。
+这项即使已知真实参数也无法由拟合过程消去。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch20-6}]
+\textbf{结合“用两通道谱层学习周期 Burgers 的一步更新”程序，用无信号的高斯线性回归检查双下降曲线，横轴取特征数。}
+
+固定四十个样本，取十、三十六、四十四和一百二十个独立标准正态特征，标签为独立标准正态噪声。
+逐次求最小二乘的最小范数解。
+新输入各向同性，故条件超额风险为参数范数平方。
+多次重复取中位数，检查接近四十的两点高于远端，再与正奇异值倒平方和的变化比较。
+\end{solution}
+
+\begin{pythoncode}
+import numpy as np
+rng = np.random.default_rng(31)
+n = 40
+curve = []
+for d in (10,36,44,120):
+    trials = []
+    for _ in range(100):
+        X = rng.normal(size=(n,d))
+        y = rng.normal(size=n)
+        w,_,_,s = np.linalg.lstsq(X,y,rcond=None)
+        trials.append([w@w,(1/s**2).sum()])
+    curve.append(np.median(trials,axis=0))
+a,b,c,d = curve
+assert np.all(np.minimum(b,c)>np.maximum(a,d))
+\end{pythoncode}

@@ -277,16 +277,16 @@ if __name__ == "__main__":
 
 ## 本章习题
 
-1. **2.1** **[基础]** 
+1. **2.1** **[基础]**
     设 $f : X \to Y$ 是从紧致空间 $X$ 到 Hausdorff 空间 $Y$ 的连续双射。证明 $f$ 必为同胚（即 $f^{-1}$ 自动连续），并举例说明若去掉“$X$ 紧致”或去掉“$Y$ 是 Hausdorff”结论如何失效。
-2. **2.2** **[基础]** 
+2. **2.2** **[基础]**
     证明：**紧致度量空间必满足 Lebesgue 数引理**——对紧致度量空间 $(K, d)$ 的任意开覆盖 $\mathcal{U}$，存在常数 $\delta > 0$（称为 Lebesgue 数），使得 $K$ 中任何直径小于 $\delta$ 的子集都完全含于 $\mathcal{U}$ 的某一个成员中。
-3. **2.3** **[进阶]** 
+3. **2.3** **[进阶]**
     设 $(X, d)$ 为完备度量空间。利用 Baire 纲定理证明：若 $X$ 非空且不含任何孤立点（完备集），则 $X$ 必为**不可数集**（由此立得 Cantor 集 $\mathcal{C}$ 与 $\mathbb{R}$ 不可数的纯拓扑证明）。
-4. **2.4** **[进阶]** 
+4. **2.4** **[进阶]**
     设 $f_n \in C([0, 1], \mathbb{R})$ 满足对每个 $n \ge 1$ 均有 $\|f_n\|_\infty \le M$ 且 $f_n \in C^1([0, 1])$、$\int_0^1 |f_n'(t)|^2\,\mathrm{d} t \le C$（其中 $M, C$ 为与 $n$ 无关的常数）。利用 Cauchy–Schwarz 不等式与 Arzelà–Ascoli 定理，证明 $(f_n)$ 必有在 $[0, 1]$ 上一致收敛的子列（这是一维 Sobolev 紧嵌入 $H^1(0,1) \hookrightarrow C([0,1])$ 的前奏）。
-5. **2.5** **[挑战]** 
+5. **2.5** **[挑战]**
     (a) 利用复数版 Stone–Weierstrass 定理证明：三角多项式代数 $\operatorname{span}_{\mathbb{C}}\{e^{2\pi i k x} \mid k \in \mathbb{Z}\}$ 在连续 $1$-周期函数空间 $C(\mathbb{T}, \mathbb{C})$（$\mathbb{T} = \mathbb{R}/\mathbb{Z}$）中关于一致范数稠密。
     (b) 进一步证明：若 $f \in C([0, 1], \mathbb{R})$ 满足对一切 $n \in \mathbb{N}$ 均有 $\int_0^1 x^n f(x)\,\mathrm{d} x = 0$，则 $f \equiv 0$（Hausdorff 矩问题唯一性）。
-6. **2.6** **[编程]** 
+6. **2.6** **[编程]**
     编写 Python 脚本，利用第 2.4 节的框架：(a) 验证在 $[0, 1]$ 上用 $n$ 阶 Bernstein 多项式逼近 $C^2$ 函数 $g(x) = \sin(\pi x)$ 时的最大误差随 $n$ 以 $O(n^{-1})$ 衰减（对照 $|x-0.5|$ 的 $O(n^{-1/2})$，契合 Voronovskaya 渐近定理）；(b) 对积分算子 $(Tf)(x) = \int_0^1 e^{-|x-y|} f(y)\,\mathrm{d} y$，随机生成 50 个 $\|f_k\|_\infty \le 1$ 的粗糙阶梯函数，数值检验像集 $\{Tf_k\}$ 的一致 Lipschitz 常数，直观演示紧积分算子如何将有界非等度连续族映射为满足 Arzelà–Ascoli 条件的相对紧族。

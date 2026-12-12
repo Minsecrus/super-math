@@ -117,7 +117,7 @@ $$
 由米田引理（卷一·第 4 章），$X \mapsto h_X$ 全忠实。由于任意概形被仿射开集覆盖且态射可粘合，只看 $h_X$ 在仿射概形上的限制，即函子 $R \mapsto X(R)$ 于 ${\mathbf{CRing}}$ 上，已能决定 $X$。由定理 12.8，若 $X = \operatorname{Spec} {\mathbb{Z}}[x_1, \dots, x_n]/(f_1, \dots, f_r)$，则 $X(R)$ 恰为方程组 $f_1 = \cdots = f_r = 0$ 在 $R^n$ 中的解集。例如 ${\mathbb{A}}^n(R) = R^n$，${\mathbb{G}_m}(R) = R^\times$（${\mathbb{G}_m} = \operatorname{Spec} {\mathbb{Z}}[x, x^{-1}]$），$\mu_n(R) = \{r : r^n = 1\}$，$\mathrm{GL}_n(R)$ 是行列式可逆的矩阵之集。射影空间的点函子较微妙：对局部环 $R$，${\mathbb{P}}^n(R)$ 是至少一个分量可逆的 $(r_0, \dots, r_n) \in R^{n+1}$ 模 $R^\times$ 的数乘，对一般环则需要线丛（第第 12.3.2 节 小节）来描述。
 
 > **注 12.10（层性与下降）**：
-  点函子 $F = h_X$ 是 Zariski 层：若 $f_1, \dots, f_n$ 生成 $R$ 的单位理想，则 $F(R) \to \prod_i F(R_{f_i}) \rightrightarrows \prod_{i,j} F(R_{f_if_j})$ 是等化子图。反之，一个函子 $F : {\mathbf{CRing}} \to {\mathbf{Set}}$ 是某个概形的点函子，当且仅当它是 Zariski 层且被可表的开子函子覆盖，这是“沿开覆盖粘合”的函子化表述。进一步，$h_X$ 对忠实平坦的环同态 $R \to R'$ 也满足等化子条件（忠实平坦下降，证明从略）。这是卷一·第 16 章下降观点的原型，也是第 13 章平展拓扑的出发点。
+  点函子 $F = h_X$ 是 Zariski 层：若 $f_1, \dots, f_n$ 生成 $R$ 的单位理想，则 $F(R) \to \prod_i F(R_{f_i}) \rightrightarrows \prod_{i,j} F(R_{f_if_j})$ 是等化子图。反之，一个函子 $F : {\mathbf{CRing}} \to {\mathbf{Set}}$ 是某个概形的点函子，当且仅当它是 Zariski 层且被可表的开子函子覆盖，这是“沿开覆盖粘合”的函子化表述。进一步，$h_X$ 对忠实平坦的环同态 $R \to R'$ 也满足等化子条件（忠实平坦下降，证明从略）。这种下降条件把卷一·第 11 章的层粘合条件推广到新的覆盖，也是第 13 章平展拓扑的出发点。
 
 ## 12.2 射影概形与 Hilbert 多项式
 
@@ -370,7 +370,7 @@ flowchart LR
 
 **证明.** 在 $u = 1$ 的卡中方程 $xv = yu$ 变为 $y = xt$，故该卡是 ${\mathbb{A}}^2_{(x,t)}$ 的同构像，另一卡同理。在 $x \ne 0$ 或 $y \ne 0$ 处 $(u{:}v) = (x{:}y)$ 被唯一确定，故 $\pi$ 在 ${\mathbb{A}}^2 \setminus \{0\}$ 上可逆；$x = y = 0$ 时方程不限制 $(u{:}v)$，故 $E \cong {\mathbb{P}}^1$。理想 $(x, y)$ 在第一卡中拉回为 $(x, xt) = (x)$，故 $E$ 局部由一个非零因子切出。两个卡都是不可约的 ${\mathbb{A}}^2$，且相交非空，故整体不可约，并且光滑。所述图像就是 $\pi^{-1}({\mathbb{A}}^2 \setminus \{0\})$，它是不可约空间的非空开集，因而稠密，故其闭包就是全空间。 $\blacksquare$
 
-吹胀满足泛性质：任意使 ${\mathfrak{m}}_0 = (x, y)$ 的拉回为可逆理想层的态射 $X' \to {\mathbb{A}}^2$ 都唯一地经过 $\pi$（证明从略）。第二个投影 $\operatorname{Bl}_0 {\mathbb{A}}^2_k \to {\mathbb{P}}^1_k$ 的纤维是过原点的直线，故 $\operatorname{Bl}_0 {\mathbb{A}}^2_k$ 是 ${\mathbb{P}}^1$ 上重言线丛 ${\mathcal{O}}(-1)$ 的全空间；复流形的吹胀有同样的描述（卷四·第 18 章）。吹胀的主要用途之一是分离奇点处的不同切方向。
+吹胀满足泛性质：任意使 ${\mathfrak{m}}_0 = (x, y)$ 的拉回为可逆理想层的态射 $X' \to {\mathbb{A}}^2$ 都唯一地经过 $\pi$（证明从略）。第二个投影 $\operatorname{Bl}_0 {\mathbb{A}}^2_k \to {\mathbb{P}}^1_k$ 的纤维是过原点的直线，故 $\operatorname{Bl}_0 {\mathbb{A}}^2_k$ 是 ${\mathbb{P}}^1$ 上重言线丛 ${\mathcal{O}}(-1)$ 的全空间；复曲面在一点的吹胀局部也有这一描述，其在 Kodaira 嵌入定理中的应用见卷四·第 18 章。吹胀的主要用途之一是分离奇点处的不同切方向。
 
 #### 例 12.36（结点三次曲线的严格变换）
 
@@ -502,19 +502,19 @@ print("q(e1e2 + e3e4) =", q(w))
 > - **射影子概形**：Hilbert 多项式给出离散不变量，即维数（多项式次数）与次数（首项系数乘以 $r!$）；平面曲线的总相交数由次数之积决定（Bézout）。$\operatorname{Gr}(2,4)$ 是 ${\mathbb{P}}^5$ 中的二次超曲面。
 > - **线丛与除子**：$\operatorname{Pic} {\mathbb{P}}^n_k \cong \operatorname{Cl} {\mathbb{P}}^n_k \cong {\mathbb{Z}}$（由次数分类）；$\operatorname{Cl} {\mathbb{A}}^n_k = 0$；局部唯一分解时 $\operatorname{Pic} = \operatorname{Cl}$；锥面 $xy = z^2$ 有 $\operatorname{Cl} = {\mathbb{Z}}/2$ 而 $\operatorname{Pic} = 0$；Dedekind 整环 $A$ 有 $\operatorname{Pic}(\operatorname{Spec} A) = \operatorname{Cl}(A)$（第 11 章）。
 > - **双有理分类**：簇在双有理意义下由函数域 $K(X)/k$ 分类；光滑射影曲线的双有理类即同构类，曲面之间由吹胀及其逆相连。
-> - **跨章接口**：素谱的拓扑与维数依赖第 9 章，Bézout 定理用到第 10 章的正则序列；$\operatorname{Spec}$ 对偶与 Stone 对偶、Gelfand 对偶并列（第 4.3 节，卷二·第 13 章）；层、下降与米田引理来自卷一·第 4、11、16 章；${\mathcal{O}}(n)$、Hilbert 多项式与除子将在第 13 章由层上同调、Serre 对偶与 Riemann–Roch 重新解释；复几何中的线丛、吹胀与解析化见卷四·第 18 章。
+> - **跨章接口**：素谱的拓扑与维数依赖第 9 章，Bézout 定理用到第 10 章的正则序列；$\operatorname{Spec}$ 对偶与 Stone 对偶、Gelfand 对偶并列（第 4.3 节，卷二·第 13 章）；米田引理、层的粘合与纤维化分别见卷一·第 4、11、16 章；${\mathcal{O}}(n)$、Hilbert 多项式与除子将在第 13 章由层上同调、Serre 对偶与 Riemann–Roch 重新解释；全纯线丛与吹胀的应用见卷四·第 18 章。
 
 ## 本章习题
 
-1. **12.1** **[基础]** 
+1. **12.1** **[基础]**
     设 $A = A_1 \times A_2$，$e_1 = (1, 0)$，$e_2 = (0, 1)$。(a) 证明 $\operatorname{Spec} A = D(e_1) \sqcup D(e_2)$，且开子概形 $D(e_i)$ 同构于 $\operatorname{Spec} A_i$。(b) 反之，设 $\operatorname{Spec} R = V(I) \sqcup V(J)$，$V(I), V(J)$ 非空。证明存在 $a \in I$、$b \in J$ 使 $a + b = 1$ 且 $ab$ 幂零，并由此构造 $R$ 的非平凡幂等元。
-2. **12.2** **[基础]** 
+2. **12.2** **[基础]**
     设 $\varphi : S = k[x_0, x_1, x_2, x_3] \to k[s, t]$，$x_i \mapsto s^{3-i}t^i$，$I = \operatorname{ker} \varphi$，$C = \operatorname{Proj}(S/I) \subseteq {\mathbb{P}}^3_k$（扭三次曲线）。(a) 证明 $(S/I)_m \cong k[s,t]_{3m}$，从而 $P_{S/I}(m) = 3m + 1$，并读出 $\dim C$ 与 $\deg C$。(b) 验证 $x_0x_2 - x_1^2$、$x_1x_3 - x_2^2$、$x_0x_3 - x_1x_2$ 属于 $I$，并说明它们构成 $I_2$ 的一组基。
-3. **12.3** **[进阶]** 
+3. **12.3** **[进阶]**
     设 $n \ge 1$，$g \in k[x_0, \dots, x_n]$ 为 $d$ 次不可约齐次多项式，$Y = V_+(g) \subseteq {\mathbb{P}}^n_k$，$U = {\mathbb{P}}^n_k \setminus Y$。(a) 证明 $\operatorname{Cl} U \cong {\mathbb{Z}}/d{\mathbb{Z}}$。(b) 取 $k = {\mathbb{R}}$，$n = 1$，$Y = V_+(x_0^2 + x_1^2)$，证明 $U \cong \operatorname{Spec} {\mathbb{R}}[u, v]/(u^2 + v^2 - 1)$（提示：考虑 $(x_0^2 - x_1^2)/(x_0^2 + x_1^2)$ 与 $2x_0x_1/(x_0^2 + x_1^2)$），从而这个 Dedekind 整环的理想类群为 ${\mathbb{Z}}/2$，它不是唯一分解整环。
-4. **12.4** **[进阶]** 
+4. **12.4** **[进阶]**
     设 $k$ 代数闭，$C = V_+(y^2 z - x^3) \subseteq {\mathbb{P}}^2_k$。(a) 求 $C$ 与直线 $V_+(y)$、$V_+(x)$ 的全部交点与相交重数，验证 Bézout 定理。(b) 在 $\pi : \operatorname{Bl}_0 {\mathbb{A}}^2_k \to {\mathbb{A}}^2_k$ 中求仿射曲线 $y^2 = x^3$ 的全变换与严格变换 $\widetilde C$，证明 $\widetilde C \cong {\mathbb{A}}^1_k$，$\widetilde C$ 与 $E$ 只交于一点，且在相应坐标卡 ${\mathbb{A}}^2$ 中该点处 $\widetilde C$ 与 $E$ 的相交重数为 $2$。
-5. **12.5** **[挑战]** 
+5. **12.5** **[挑战]**
     设 $n \ge 2$，$A = k[x, y, z]/(xy - z^n)$，$X = \operatorname{Spec} A$，$L = V(x, z)$。可承认 $A$ 是 Noether 正规整环。(a) 证明 $A \cong k[s^n, t^n, st] \subseteq k[s, t]$，且 $A_x \cong k[x^{\pm 1}, z]$。(b) 证明 $V(x) = L$，$v_L(z) = 1$，$v_L(x) = n$，并推出 $\operatorname{Cl} X$ 由 $[L]$ 生成且 $n[L] = 0$。(c) 设 $0 < m < n$ 且 $mL = \operatorname{div}(f)$。证明 $f \in A$，且在 $k[s,t]$ 中 $f = c\,s^m$（$c \in k^\times$），再由 $A$ 中单项式 $s^a t^b$ 满足 $a \equiv b \pmod n$ 导出矛盾。从而 $\operatorname{Cl} X \cong {\mathbb{Z}}/n{\mathbb{Z}}$。（提示：$k[s,t]$ 中素元 $s$ 给出的离散赋值限制到 $\operatorname{Frac} A$ 上，其赋值环包含 $A_{{\mathfrak{p}}}$，${\mathfrak{p}} = (x, z)$，因而这个赋值就是 $v_L$；若 $f$ 在 $k[s,t]$ 中有与 $s$ 不相伴的不可约因子 $g$，则 $(g) \cap A$ 是含 $f$ 的非零素理想，它包含 $(f)$ 的某个极小素理想。）
-6. **12.6** **[编程]** 
+6. **12.6** **[编程]**
     编写 SymPy 脚本：(a) 对一般 $2 \times 5$ 符号矩阵的 $10$ 个 Plücker 坐标，验证 $5$ 个关系 $p_{ij}p_{kl} - p_{ik}p_{jl} + p_{il}p_{jk} = 0$（$i < j < k < l$）恒成立；(b) 对 $m = 0, 1, 2, 3$，计算全部 $m$ 次 Plücker 单项式（作为矩阵元素的多项式）所张空间的维数 $h(m)$，即 $\operatorname{Gr}(2,5)$ 齐次坐标环的 $m$ 次部分的维数，与 $\frac{1}{144}(m+1)(m+2)^2(m+3)^2(m+4)$ 比较。假定此式对一切 $m$ 成立，由定理 12.16 读出 $\dim \operatorname{Gr}(2,5)$ 与 $\deg \operatorname{Gr}(2,5)$，并与命题 12.22 给出的维数 $r(n-r)$ 对照。

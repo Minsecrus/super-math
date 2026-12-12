@@ -1,7 +1,5 @@
 # 配套习题全解（第 1–20 章全 120 题）
 
-\IfFileExists{chapters/_sol_01.tex}{
-
 ## 第 1 章
 
 **1.1.** **(a)** 由定理 1.15，$A \sim B$ 当且仅当二者的不变因子组相同；由定理 1.13，不变因子 $d_1 \mid \cdots \mid d_r$ 满足 $d_r = m$，$d_1 \cdots d_r = \chi$。所以相似矩阵的 $\chi$ 与 $m$ 相同。反之设 $n \le 3$，只需说明不变因子组由 $(\chi, m)$ 决定。令 $h = \chi/m = d_1 \cdots d_{r-1}$，则 $\deg h = n - \deg m \le n - 1 \le 2$，且每个 $d_i$（$i < r$）是 $m$ 的非常数因子。
@@ -221,9 +219,6 @@ print("rank over R:", R8.rank(), " s1 s2 s3 =", prods[7].tolist())
 
   **解读 (c)**。${\mathbb{R}}$-线性映射 $f\colon {\mathbb{R}}^3 \to M_2({\mathbb{C}})$，$e_j \mapsto \sigma_j$，由反交换关系满足 $f(v)^2 = \sum_j x_j^2\sigma_j^2 + \sum_{i<j}x_ix_j(\sigma_i\sigma_j + \sigma_j\sigma_i) = (x_1^2 + x_2^2 + x_3^2)I$。把 $M_2({\mathbb{C}})$ 看作 $8$ 维 ${\mathbb{R}}$-代数，由定义 1.45 的泛性质得 ${\mathbb{R}}$-代数同态 $\Phi\colon \operatorname{C\ell}({\mathbb{R}}^3, x^2 + y^2 + z^2) \to M_2({\mathbb{C}})$，$\Phi(e_I) = \sigma_I$。秩为 $8$ 说明 $8$ 个 $\sigma_I$ 在 ${\mathbb{R}}$ 上张成 $M_2({\mathbb{C}})$，$\Phi$ 满射；由定理 1.46，$\dim_{\mathbb{R}}\operatorname{C\ell}({\mathbb{R}}^3, x^2 + y^2 + z^2) = 2^3 = 8$，故 $\Phi$ 是同构。输出 $\sigma_1\sigma_2\sigma_3 = iI$ 说明：$e_1e_2e_3$ 与每个 $e_j$ 交换（与 $e_j$ 交换位置需越过另两个因子，符号为 $+$），因而属于中心，它在同构下对应 $M_2({\mathbb{C}})$ 的中心 ${\mathbb{C}} I$ 中的 $iI$。
 
-}{}
-\IfFileExists{chapters/_sol_02.tex}{
-
 ## 第 2 章
 
 **2.1.** 把正方形的顶点依次记为 $1, 2, 3, 4$。着色是映射 $f \colon \{1, 2, 3, 4\} \to \{1, \dots, k\}$，$D_4$ 按 $(gf)(i) = f(g^{-1}(i))$ 作用于全部 $k^4$ 种着色。$gf = f$ 当且仅当 $f$ 在 $\langle g\rangle$ 的每个轨道上取常值，即在 $g$ 的每个轮换（含不动点）上取常值，所以 $g$ 固定的着色数为 $k^{c(g)}$，$c(g)$ 为 $g$ 的轮换个数。$D_4$ 的 $8$ 个元素作为顶点置换如下：
@@ -395,7 +390,7 @@ print("lengths:", sorted(set(len(w) for w in found)), "count:", len(found))
 | ${\mathbb{Z}}/3 \rtimes {\mathbb{Z}}/4$ | $3$ | $1$ | $2, 2, 3$ | 否 | $1$ | $6$ |
 
   
-  解读：每个群都有 $n_2 = 1$ 或 $n_3 = 1$，且 $n_3 = 4$ 只出现在 $A_4$ 中、此时 $n_2 = 1$，与命题 2.12 中阶 $12$ 的论证一致，所以这些群都不是单群。幂零的恰是 $n_2 = n_3 = 1$ 的两个交换群，与定理 2.23 一致：${\mathbb{Z}}/12 \cong {\mathbb{Z}}/4 \times {\mathbb{Z}}/3$，${\mathbb{Z}}/2 \times {\mathbb{Z}}/6 \cong ({\mathbb{Z}}/2)^2 \times {\mathbb{Z}}/3$。五个群的合成因子（计重数）都是 $\{{\mathbb{Z}}/2, {\mathbb{Z}}/2, {\mathbb{Z}}/3\}$，再次说明合成因子不决定群。四元组 $(n_2, n_3, \text{$2$ 阶元个数}, \text{最大阶})$ 依次为 $(1,1,1,12)$、$(1,1,3,6)$、$(1,4,3,3)$、$(3,1,7,6)$、$(3,1,1,6)$，两两不同，而它们都是同构不变量，所以五个群互不同构。
+  解读：每个群都有 $n_2 = 1$ 或 $n_3 = 1$，且 $n_3 = 4$ 只出现在 $A_4$ 中、此时 $n_2 = 1$，与命题 2.12 中阶 $12$ 的论证一致，所以这些群都不是单群。幂零的恰是 $n_2 = n_3 = 1$ 的两个交换群，与定理 2.23 一致：${\mathbb{Z}}/12 \cong {\mathbb{Z}}/4 \times {\mathbb{Z}}/3$，${\mathbb{Z}}/2 \times {\mathbb{Z}}/6 \cong ({\mathbb{Z}}/2)^2 \times {\mathbb{Z}}/3$。五个群的合成因子（计重数）都是 $\{{\mathbb{Z}}/2, {\mathbb{Z}}/2, {\mathbb{Z}}/3\}$，再次说明合成因子不决定群。四元组 $(n_2, n_3, 2\text{ 阶元个数}, \text{最大阶})$ 依次为 $(1,1,1,12)$、$(1,1,3,6)$、$(1,4,3,3)$、$(3,1,7,6)$、$(3,1,1,6)$，两两不同，而它们都是同构不变量，所以五个群互不同构。
 
   **运行结果 (b)**：输出 `k = 2 reduced words checked: 1062880 trivial: 0` 与 `k = 3 reduced words checked: 1062880 trivial: 0`。长度为 $l$ 的非空既约字有 $4 \cdot 3^{l-1}$ 个，$\sum_{l=1}^{12} 4 \cdot 3^{l-1} = 2(3^{12} - 1) = 1062880$，所以全部长度不超过 $12$ 的非空既约字都检查过，没有一个等于单位阵。这与乒乓引理相符：对整数 $k \ge 2$，例 2.37 中的估计 $|x + kny| \ge k|y| - |x| > |y|$（$|x| < |y|$，$n \ne 0$）照样成立，故 $\langle g, h\rangle$ 对一切 $k \ge 2$ 都是秩 $2$ 自由群；有限枚举只是检验。
 
@@ -410,9 +405,6 @@ $$
 $$
 
   它们恰是例 2.37 中的关系 $r = gh^{-1}ghg^{-1}h$（即 $\mathrm{gHghGh}$）的 $6$ 个循环置换，以及 $r^{-1} = h^{-1}gh^{-1}g^{-1}hg^{-1}$（即 $\mathrm{HgHGhG}$）的 $6$ 个循环置换。循环置换是共轭，故 $r = 1$ 推出这 $12$ 个字都等于 $1$；枚举表明长度 $6$ 的平凡既约字没有其他的。
-
-}{}
-\IfFileExists{chapters/_sol_03.tex}{
 
 ## 第 3 章
 
@@ -615,9 +607,6 @@ print("Alt2 =", alt2, dec(alt2))
   (b) 对 $n = 1, \dots, 8$，$\sum_\lambda f^\lambda$ 与对合（含单位元）个数都依次为 $1, 2, 4, 10, 26, 76, 232, 764$，每行末尾均输出 `True`，与上面的理论推导一致；$S_5$ 的七个指标全为 $1$ 也直接印证了所用的 $\nu = 1$。
 
   (c) 输出为 `chi\^{}2 = [9, 1, 1, 0, 1]`，分解为 $\chi^{(4)} + \chi^{(3,1)} + \chi^{(2,2)} + \chi^{(2,1,1)}$；按习题 3.5(a) 拆开，$\operatorname{Sym}^2$ 部分为 $[6, 2, 2, 0, 0] = \chi^{(4)} + \chi^{(3,1)} + \chi^{(2,2)}$，$\bigwedge^2$ 部分为 $[3, -1, -1, 0, 1] = \chi^{(2,1,1)}$。手算核对：例如 $\langle (\chi^{(3,1)})^2, \chi^{(3,1)} \rangle = \frac{27 + 6 - 3 - 6}{24} = 1$。$\operatorname{Sym}^2$ 部分恰为习题 3.2 中二元子集的置换特征标 $\pi_2$：由 ${\mathbb{C}}^4 = \mathbf{1} \oplus V$ 得 $\operatorname{Sym}^2{\mathbb{C}}^4 \cong \mathbf{1} \oplus V \oplus \operatorname{Sym}^2 V$，而 $\operatorname{Sym}^2{\mathbb{C}}^4$ 以单项式 $e_ie_j$ 为基，是 ${\mathbb{C}}^4$（$i = j$）与 ${\mathbb{C}}[X_2]$（$i \ne j$）的直和，消去 $\mathbf 1 \oplus V$ 即得 $\operatorname{Sym}^2 V \cong {\mathbb{C}}[X_2]$。
-
-}{}
-\IfFileExists{chapters/_sol_04.tex}{
 
 ## 第 4 章
 
@@ -828,9 +817,6 @@ $$
   (b) 输出 `J(L): [2, 3, 4, 5, 8, 9]`，即素数幂 $2 < 4 < 8$、$3 < 9$ 与 $5$ 三条链；下集个数与因子个数都是 $24 = 4 \cdot 3 \cdot 2$。`eta onto down-sets: True` 表明 $\eta$ 是满射，两边元素个数相同，故为双射；`lattice map: True` 表明 $\eta$ 把 $\operatorname{lcm}$ 变为并、$\gcd$ 变为交。这正是定理 4.49 与例 4.50 在 $n = 360 = 2^3 \cdot 3^2 \cdot 5$ 时的情形。
 
   (c) 输出 `q = (x1 - x2)**2`，与习题 4.4(a) 一致；$\{-2, \dots, 2\}^2$ 中的非零迷向向量为 $\pm(1, 1)$、$\pm(2, 2)$，即 $\delta = (1, 1)$ 的倍数。$C = \left(\begin{smallmatrix} 2 & -2 \\ -2 & 2 \end{smallmatrix}\right)$ 的主子式为 $2, 2$（$1 \times 1$）与 $0$（$2 \times 2$），全部非负，故 $q$ 半正定；$\det C = 0$，故 $q$ 不正定。特征值为 $4$ 与 $0$，核由 $(1, 1) = \delta$ 张成，与 $q(\delta) = 0$ 相符。与 (a) 对照：$D_4$ 的最小特征值 $2 - \sqrt3 > 0$，$q$ 正定，正根有限；Kronecker 箭图的最小特征值为 $0$，$q$ 在 $\delta$ 方向退化，对应习题 4.4 中以 ${\mathbb{P}}^1(k)$ 为参数的不可分解表示族。
-
-}{}
-\IfFileExists{chapters/_sol_05.tex}{
 
 ## 第 5 章
 
@@ -1066,9 +1052,6 @@ print("   invariant factors:", [factor(g.as_expr()) for g in f])
 
   (c) 七个矩阵的检验都返回 `True`。前六个随机矩阵各只有一个非平凡不变因子（即 $xI - A$ 的不变因子为 $1, 1, 1, \chi_A$）；第七个是 $B$ 经整数幺模矩阵共轭所得，不变因子 $x - 2$ 与 $(x-2)(x-1)^2$ 都非平凡，对应初等因子 $x - 2,\ x - 2,\ (x-1)^2$，检验覆盖了非循环的情形。这与习题 5.3(a) 的证明一致；数值检验只是核对，结论由 5.3(a) 的行列式因子论证给出。
 
-}{}
-\IfFileExists{chapters/_sol_06.tex}{
-
 ## 第 6 章
 
 **6.1.** **(a)** 在命题 6.8 中取群的阶为 $2$、$\sigma = \tau$，则 $\operatorname{N} = 1 + \tau$。在 ${\mathbb{Z}}_-$ 上，$\operatorname{N}$ 作用为 $m \mapsto m + (-m) = 0$，$\tau - 1$ 作用为 $m \mapsto -2m$。于是 $({\mathbb{Z}}_-)^G = \{m \mid -m = m\} = 0$，$\operatorname{ker}\operatorname{N} = {\mathbb{Z}}$，$(\tau - 1){\mathbb{Z}}_- = 2{\mathbb{Z}}$，$\operatorname{N}\,{\mathbb{Z}}_- = 0$。由该命题，$H^0(G, {\mathbb{Z}}_-) = 0$，且对 $i \ge 1$
@@ -1240,9 +1223,6 @@ for p in (2, 3):
   **(a) 的解读**。$\dim H^3(S_3, {\mathbb{F}}_3) = 1$，与习题 6.5 (c) 一致（$3 \equiv 3 \pmod 4$），$H^1 = H^2 = 0$ 也一致。$\dim H^3({\mathbb{Z}}/2 \times {\mathbb{Z}}/2, {\mathbb{F}}_2) = 4 = 3 + 1$，与命题 6.32 一致。对 $H^n(S_3, {\mathbb{F}}_2)$：它是 ${\mathbb{F}}_2$-向量空间，整个是 $2$-准素的。$P = \langle\tau\rangle \cong {\mathbb{Z}}/2$ 是 Sylow $2$-子群，指数为 $3$。由定理 6.11 之后所述的 $\operatorname{Cor}\circ\operatorname{Res} = [S_3 : P] = 3$，若 $\operatorname{Res}(z) = 0$，则 $3z = 0$，而在 ${\mathbb{F}}_2$-向量空间中 $3z = z$，故 $z = 0$：$\operatorname{Res}\colon H^n(S_3, {\mathbb{F}}_2) \to H^n(P, {\mathbb{F}}_2)$ 单。由例 6.9 (b)（输出中 `C2, F2` 一行），$H^n(P, {\mathbb{F}}_2) \cong {\mathbb{F}}_2$，所以 $\dim H^n(S_3, {\mathbb{F}}_2) \le 1$。同理，到 Sylow $3$-子群 $A_3$ 的限制在 $H^n(S_3, {\mathbb{F}}_3)$ 上单（$\operatorname{Cor}\circ\operatorname{Res} = 2$ 在 ${\mathbb{F}}_3$-向量空间上可逆），与 `C3, F3` 一行一起说明了那里的维数也不超过 $1$。等号也可解释：$N = A_3$ 的阶 $3$ 与 $2$ 互素，由习题 6.3 (a)，$H^j(N, {\mathbb{F}}_2) = 0$（$j \ge 1$），推论 6.31 给出膨胀同构 $H^n({\mathbb{Z}}/2, {\mathbb{F}}_2) \cong H^n(S_3, {\mathbb{F}}_2)$，故一切维数都是 $1$。
 
   **(b) 的解读**。$\dim C^n(A, A) = 2^{n+1}$，由所列秩得 $\dim\mathit{HH}^n = 2^{n+1} - r_n - r_{n-1}$：$p = 2$ 时为 $2, 2, 2, 2, 2$，$p = 3$ 时为 $2, 1, 1, 1, 1$，与习题 6.4 (b) 的两种情形逐项一致。低次可手算核对：$A$ 交换，故 $d^0 = 0$；由 (命题 6.15)，$\delta f(1, 1) = f(1)$，$\delta f(1, x) = f(1)x$，$\delta f(x, 1) = xf(1)$，$\delta f(x, x) = 2xf(x)$，所以 $d^1$ 的秩在 $p = 3$ 时为 $3$、在 $p = 2$ 时为 $2$，$\operatorname{ker} d^1$ 即习题 6.2 中求出的导子空间。
-
-}{}
-\IfFileExists{chapters/_sol_07.tex}{
 
 ## 第 7 章
 
@@ -1436,9 +1416,6 @@ $$
   若 $2 \equiv a^2$，则 $f \equiv (x^2 - 2ax - 1)(x^2 + 2ax - 1)$；若 $3 \equiv b^2$，则 $f \equiv (x^2 - 2bx + 1)(x^2 + 2bx + 1)$；若 $6 \equiv c^2$，则 $f \equiv (x^2 - 5 - 2c)(x^2 - 5 + 2c) \pmod p$。$p = 2, 3$ 时 $2$ 或 $3$ 同余于 $0 = 0^2$。$p \ge 5$ 时 ${\mathbb{F}}_p^\times$ 的平方子群指数为 $2$，两个非平方之积是平方，故 $2, 3, 6$ 中至少有一个是平方。脚本最后一项检验正是这一点；它对一切素数成立，不限于 $p < 1000$。“Frobenius 元落在某个 $2$ 阶子群中”在这里就是“$2, 3, 6$ 中某个 $d$ 是模 $p$ 的平方”。整除判别式的两个素数给出 $f \equiv (x+1)^4 \pmod 2$ 与 $f \equiv (x^2+1)^2 \pmod 3$，分别计入型 $(1,1,1,1)$ 与 $(2,2)$。
 
   (d) 输出的 $31$ 个 $n$ 为 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 13, 14, 17, 18, 19, 22, 23, 25, 26, 27, 29, 31, 34, 37, 38, 41, 43, 46, 47, 49, 50，且两项比较均为 `True`：它恰是 $n \le 50$ 中 $n = 1, 2, 4, \ell^k, 2\ell^k$ 的全体，限定 $p \nmid n$ 也不改变结果。理论上，对 $p \nmid n$，由定理 7.55，$\Phi_n$ 模 $p$ 不可约当且仅当 $p \bmod n$ 生成 $({\mathbb{Z}}/n)^\times$，这要求 $({\mathbb{Z}}/n)^\times$ 循环；反之若它循环，取生成元 $a$，由 Dirichlet 算术级数定理存在素数 $p \equiv a \pmod n$，脚本对每个这样的 $n$ 都在 $1000$ 以内找到了 $p$。对 $p \mid n$，写 $n = p^km$，$p \nmid m$，$k \ge 1$。在 ${\mathbb{F}}_p[x]$ 中 $x^n - 1 = (x^m - 1)^{p^k}$，故 $\Phi_n \bmod p$ 的不可约因子都整除某个 $\Phi_e \bmod p$（$e \mid m$），次数为 $\operatorname{ord}_e(p) \le \varphi(e) \le \varphi(m)$。若 $\Phi_n$ 模 $p$ 不可约，则 $\varphi(p^k)\varphi(m) = \varphi(n) \le \varphi(m)$，迫使 $p^k = 2$；此时 $\varphi(m) = \operatorname{ord}_e(2) \le \operatorname{ord}_m(2) \le \varphi(m)$，$2$ 生成 $({\mathbb{Z}}/m)^\times$，而 $({\mathbb{Z}}/2m)^\times \cong ({\mathbb{Z}}/m)^\times$ 也循环。例如 $\Phi_6 \equiv x^2 + x + 1 \pmod 2$ 不可约，但 $6$ 已由 $p = 5$ 计入。
-
-}{}
-\IfFileExists{chapters/_sol_08.tex}{
 
 ## 第 8 章
 
@@ -1638,9 +1615,6 @@ $$
 
   结论的证明：对非负数 $x^4y^2, y^4, x^2$ 用算术–几何平均不等式，$x^4y^2 + y^4 + x^2 \ge 3(x^6y^6)^{1/3} = 3x^2y^2$，故 $S$ 在 ${\mathbb{R}}^2$ 上半正定，在 $(\pm1, \pm1)$ 处取零。若 $S = \sum_i g_i^2$，由引理 8.50，每个 $g_i$ 只含 $y^2, x, xy, x^2y$；$x^2y^2$ 只能由 $(xy)^2$ 产生，故 $\sum g_i^2$ 中 $x^2y^2$ 的系数为 $\sum_i c_i^2 \ge 0$（$c_i$ 为 $g_i$ 中 $xy$ 的系数），不等于 $-3$。等价地，由引理 8.49，平方和表示要求存在半正定的 Gram 矩阵，而乘积互异使 Gram 矩阵唯一，即上面不半正定的对角阵。所以 $S$ 半正定但不是 ${\mathbb{R}}[x, y]$ 中的平方和；由定理 8.48，它是 ${\mathbb{R}}(x, y)$ 中的平方和。
 
-}{}
-\IfFileExists{chapters/_sol_09.tex}{
-
 ## 第 9 章
 
 **9.1.** 记 $S^{-1}I = \{a/s \mid a \in I,\ s \in S\}$；由命题 9.3(2)，它既是 $A$-模 $I$ 的局部化，也是 $S^{-1}A$ 的理想。
@@ -1779,9 +1753,6 @@ print("(I3 : z) =", quotient(I3, z), " (I3 : y) =", quotient(I3, y),
   **(c)** $(x, y)$ 与 $(z, w)$ 是素理想（商环为 ${\mathbb{Q}}[z,w]$ 与 ${\mathbb{Q}}[x,y]$），互不包含，脚本验证了 $I_1 = (x, y) \cap (z, w)$，所以这是极小准素分解。由定理 9.19，$\operatorname{Ass}(S/I_1) = \{(x, y), (z, w)\}$；两者都是含 $I_1$ 的极小素理想，故 $I_1$ 没有嵌入素理想。输出中的 $(I_1 : z) = (x, y)$ 与 $(I_1 : x) = (z, w)$ 说明它们分别是 $\bar z$ 与 $\bar x$ 的零化子。
 
   对照 $I_3$：输出 $(I_3 : x) = (x, y, z)$ 正是习题 9.3 中的嵌入素理想，此处对应交点 $[0 : 0 : 0 : 1]$。两条相交直线的约化理想 $(x, yz)$ 给出 $S/(x, yz) \cong {\mathbb{Q}}[y,z,w]/(yz)$，Hilbert 函数为 $2t + 1$；$I_3$ 在每个次数 $t \ge 1$ 处多出一维，由 $xw^{t-1}$ 张成，嵌入点恰好补足常数项的差额。再看 $\lambda \in {\mathbb{Q}}$，$\lambda \ne 0$ 时的线性自同构 $x \mapsto x$、$y \mapsto y$、$z \mapsto x - \lambda w$、$w \mapsto z$：它把 $I_1$ 变为异面直线 $\{x = y = 0\}$ 与 $\{x = \lambda w,\ z = 0\}$ 的理想 $(x(x - \lambda w), xz, y(x - \lambda w), yz)$，Hilbert 函数不变；令 $\lambda = 0$，生成元恰好变为 $I_3$ 的生成元，而 Hilbert 函数仍不变。所以两条异面直线靠拢到相交时，保持 Hilbert 多项式 $2t + 2$ 的是带嵌入点的 $I_3$，而不是约化的 $(x, yz)$。
-
-}{}
-\IfFileExists{chapters/_sol_10.tex}{
 
 ## 第 10 章
 
@@ -1996,9 +1967,6 @@ $$
 
   **(b) 的证明。**记 $x_1, \dots, x_4 = x, y, z, w$。对 $1 \le i \le 4$，$S/(x_1^2, \dots, x_{i-1}^2) \cong k[x_1, \dots, x_{i-1}]/(x_1^2, \dots, x_{i-1}^2) \otimes_k k[x_i, \dots, x_4]$ 是 $k[x_i, \dots, x_4]$ 上以无平方单项式 $x_1^{a_1}\cdots x_{i-1}^{a_{i-1}}$（$a_j \in \{0, 1\}$）为基的自由模，乘以 $x_i^2$ 在整环上的自由模上是单射；又 $S/(x^2, y^2, z^2, w^2) \ne 0$。故 $x^2, y^2, z^2, w^2$ 是正则序列，由定理 10.7，Koszul 复形在一切次数正合，与输出一致。由习题 10.4，$H_{S/I}(t) = (1 - t^2)^4/(1-t)^4 = (1+t)^4 = 1 + 4t + 6t^2 + 4t^3 + t^4$，系数正是输出中的 $1, 4, 6, 4, 1$；总维数 $16 = 2^4 = d_1d_2d_3d_4$，对应 $16$ 个无平方单项式。
 
-}{}
-\IfFileExists{chapters/_sol_11.tex}{
-
 ## 第 11 章
 
 **11.1.** **必要性。** 平方数模 $4$ 只取 $0, 1$，故 $a^2 + b^2$ 模 $4$ 只取 $0, 1, 2$。$p$ 为奇数，若 $p = a^2 + b^2$，则 $p \equiv 1 \pmod 4$。
@@ -2200,9 +2168,6 @@ $$
 
   最后一行说明同余式 $x^3 \equiv 10 \pmod{3^{12}}$ 有三个解，$16780 = \alpha - 2\cdot 3^{11}$，$193927 = \alpha - 3^{11}$。这是因为 $v_3(\eta) \geq 11$ 时 $(\alpha + \eta)^3 - 10 = 3\alpha^2\eta + 3\alpha\eta^2 + \eta^3$ 被 $3^{12}$ 整除，而 $v_3(\eta) = 11$ 时它恰被 $3^{12}$ 整除，不被 $3^{13}$ 整除。所以另两个解只是模 $3^{12}$ 的近似根，不是任何 $3$ 进根的约化：$|f'(\alpha)|_3 = \frac13 < 1$，模 $p^n$ 的解数不能反映 $p$ 进根的个数。${\mathbb{Q}}_3$ 中 $10$ 的立方根只有 $\alpha$（例 11.45(2)），其模 $3^{12}$ 的约化是 $371074$。
 
-}{}
-\IfFileExists{chapters/_sol_12.tex}{
-
 ## 第 12 章
 
 **12.1.** **(a)** 在 $A$ 中 $e_1 + e_2 = 1$，$e_1e_2 = 0$，$e_i^2 = e_i$。设 ${\mathfrak{p}} \in \operatorname{Spec} A$。由 $e_1e_2 = 0 \in {\mathfrak{p}}$，$e_1, e_2$ 中至少有一个属于 ${\mathfrak{p}}$；由 $e_1 + e_2 = 1 \notin {\mathfrak{p}}$，二者不同时属于 ${\mathfrak{p}}$。故 ${\mathfrak{p}}$ 恰属于 $D(e_1)$、$D(e_2)$ 之一，$\operatorname{Spec} A = D(e_1) \sqcup D(e_2)$，两者都是开集。
@@ -2396,9 +2361,6 @@ P(m) = \tfrac{1}{144}(m+1)(m+2)^2(m+3)^2(m+4) = \tfrac{1}{144}m^6 + \cdots .
 $$
 
   Plücker 像非空，由定理 12.16，$\dim \operatorname{Gr}(2, 5) = \deg P = 6$；首项系数 $\frac{1}{144} = \frac{e}{6!}$ 给出 $\deg \operatorname{Gr}(2, 5) = 720/144 = 5$，与输出 `LC * deg! = 5` 一致。另一方面，由命题 12.22(2)，Plücker 像与每个 $D_+(p_J)$ 之交是 ${\mathbb{A}}^{r(n-r)}_k = {\mathbb{A}}^{2 \cdot 3}_k = {\mathbb{A}}^6_k$ 的同构像，维数同为 $6$。
-
-}{}
-\IfFileExists{chapters/_sol_13.tex}{
 
 ## 第 13 章
 
@@ -2657,9 +2619,6 @@ $$
   它预测的 $N_3 = 339$、$N_4 = 2443$ 与在 ${\mathbb{F}}_{343}$、${\mathbb{F}}_{2401}$ 上的穷举一致；$|\alpha_i|$ 与 $\sqrt 7$ 的最大偏差为 $4.4 \times 10^{-16}$（浮点舍入量级）。$P(1) = 67 = \#\operatorname{Pic}^0(C)$，落在习题 13.5(b) 的区间 $[(\sqrt7 - 1)^4, (\sqrt7 + 1)^4] \approx [7.3, 176.7]$ 内。
 
   (b) $N_1 = 4$ 也可手算：${\mathbb{F}}_3^\times$ 中 $x^4 = 1$，$x^4 + y^4 + z^4 = 0$ 要求三个坐标都非零，得 $2^3/2 = 4$ 个射影点。由 $N_1, N_2, N_3$ 定出 $P(T) = (1 + 3T^2)^3$，预测的 $N_4 = 28$ 与在 ${\mathbb{F}}_{81}$ 上的穷举一致，$P(1) = 64 = \#\operatorname{Pic}^0(C)$。分解形式的含义如下。$P$ 的倒数根是 $\pm\sqrt{-3}$，各重 $3$，$|\alpha| = \sqrt 3$，符合 Riemann 假设。$1 + 3T^2$ 正是 ${\mathbb{F}}_3$ 上 $N_1 = 4$ 的椭圆曲线（例如 $y^2 = x^3 - x$，其仿射点为 $(0,0), (1,0), (2,0)$）的 $P(T)$，所以 $P(T)$ 是这样一条迹为 $0$ 的椭圆曲线的 $P(T)$ 的立方。由于一切 $\alpha_i^2 = -3$，在 ${\mathbb{F}}_9$ 上 Frobenius 的六个特征值都等于 $-3$，$N_2 = 9 + 1 + 6 \cdot 3 = 28$ 达到 Hasse–Weil 上界 $q^2 + 1 + 2g\,q$，即该曲线在 ${\mathbb{F}}_9$ 上是极大曲线（它就是 $x^{q+1} + y^{q+1} + z^{q+1} = 0$，$q = 3$）。在 ${\mathbb{F}}_{27}$ 上 $\sum\alpha_i^3 = 0$，$N_3 = 28 = 27 + 1$；在 ${\mathbb{F}}_{81}$ 上 $\alpha_i^4 = 9$，$N_4 = 82 - 54 = 28$ 达到下界。三个相同的点数 $28$ 都由这一分解形式解释。
-
-}{}
-\IfFileExists{chapters/_sol_14.tex}{
 
 ## 第 14 章
 
@@ -2947,9 +2906,6 @@ for t in ["G2", "F4"]:
 
   (d) $m_{ij}$ 按 $a_{ij}a_{ji}=0,1,2,3$ 取 $2,3,4,6$（定理 14.39(3)）。脚本另外在基本权坐标下构造单反射矩阵，求出 $s_is_j$ 的实际阶，与 $m_{ij}$ 全部相符（$W$ 忠实地作用于 $E$，基本权坐标只是 $E$ 的一组坐标，故矩阵的阶就是 $s_is_j$ 在 $W$ 中的阶），这是定理 14.39(3) 中 $m_{ij}$ 与 $a_{ij}a_{ji}$ 对应关系的数值核对。$F_4$ 的 Coxeter 矩阵对称，丢失了 $a_{23}\neq a_{32}$ 所记录的长短根信息，这正是正文误区中 Coxeter 图与 Dynkin 图的区别。
 
-}{}
-\IfFileExists{chapters/_sol_15.tex}{
-
 ## 第 15 章
 
 **15.1.** **(a)** 记 $u=e^xe^y-1=\sum_{n\ge1}u_n$，$u_n$ 为 $n$ 次齐次部分：
@@ -3224,9 +3180,6 @@ $$
   (b) $L(\omega_1)$ 的权为 $\pm\varepsilon_1,\pm\varepsilon_2,0$，重数均为 $1$。按第 14.3 节，${\mathfrak{so}}_5$ 的 Cartan 子代数 $\mathrm{diag}(t_1,t_2,-t_1,-t_2,0)$ 作用于 ${\mathbb{C}}^5$ 的标准基，权恰为 $\varepsilon_1,\varepsilon_2,-\varepsilon_1,-\varepsilon_2,0$；特征标相同，故向量表示 ${\mathbb{C}}^5\cong L(\omega_1)$。$L(\omega_2)$ 的权为 $(\pm\frac12,\pm\frac12)$，坐标是半整数；而 ${\mathbb{C}}^5$ 的任何张量幂及其子商的权都是整坐标，所以 $L(\omega_2)$ 不出现在其中。用群的语言：取 $t\in{\mathfrak{h}}$ 使 $\varepsilon_1(t)=1$、$\varepsilon_2(t)=0$，单连通群中的 $g=\exp(2\pi it)$ 在 $L(\lambda)$ 的权 $\mu$ 空间上作用为 $e^{2\pi i\mu(t)}$（定理 15.4(2)）。在 ${\mathbb{C}}^5$ 上诸 $\mu(t)$ 为整数，$g$ 作用为恒等，故 $g$ 属于覆叠 $\mathrm{Spin}(5)\to\mathrm{SO}(5)$ 的核；在 $L(\omega_2)$ 上 $\mu(t)=\pm\frac12$，$g$ 作用为 $-1$。所以 $L(\omega_2)$ 不能下降为 $\mathrm{SO}(5)$ 的表示，只是二重覆叠 $\mathrm{Spin}(5)$（第 1.3 节）的表示，与 $V(1)$ 之于 $\mathrm{SU}(2)\to\mathrm{SO}(3)$ 相同，这就是旋量表示。这与第 15.3 节误区 (4) 一致：$\mathrm{SO}(5)$ 中心平凡，是伴随型群，而 $Q={\mathbb{Z}}\varepsilon_1\oplus{\mathbb{Z}}\varepsilon_2$，$[P:Q]=\det A=2$，$\omega_2\notin Q$。经同构 ${\mathfrak{so}}_5\cong{\mathfrak{sp}}_4$（第 14.3 节），它是 ${\mathfrak{sp}}_4$ 在 ${\mathbb{C}}^4$ 上的标准表示：$C_2$ 的坐标 $\varepsilon'_1=\frac12(\varepsilon_1+\varepsilon_2)$、$\varepsilon'_2=\frac12(\varepsilon_1-\varepsilon_2)$ 下其权为 $\pm\varepsilon'_1,\pm\varepsilon'_2$。$L(\omega_1+\omega_2)$ 的外层 $8$ 个权重数为 $1$，内层 $4$ 个权（即 $L(\omega_2)$ 的权）重数为 $2$。
 
   (c) 对三个最高权的全部支配权，Kostant 公式的 $8$ 项交错和与 Freudenthal 递推给出相同的重数。以 $L(\omega_1)$ 的零权为例：$\lambda+\rho=(\frac52,\frac12)$ 的 $W$-轨道是 $(\pm\frac52,\pm\frac12)$ 与 $(\pm\frac12,\pm\frac52)$，减去 $\rho=(\frac32,\frac12)$ 后落在 $Q^+$ 中的只有 $w=1$ 给出的 $\varepsilon_1=\alpha_1+\alpha_2$（$p=2$：$\alpha_1+\alpha_2$ 本身或 $\alpha_1$ 与 $\alpha_2$ 之和）与 $w=s_2$ 给出的 $\varepsilon_1-\varepsilon_2=\alpha_1$（$p=1$，符号为负），重数为 $2-1=1$。
-
-}{}
-\IfFileExists{chapters/_sol_16.tex}{
 
 ## 第 16 章
 
@@ -3521,9 +3474,6 @@ print("Hecke H_{q^2}(S_3): quadratic", quad, " braid", braid)
 
   (c) 二次关系与辫关系都成立。这与理论一致：$(T_i-q^2)(T_i+1)=q^2(\check R_0-q)(\check R_0+q^{-1})$ 在 $V_1\otimes V_1$ 上为零（习题 5(c) 给出 $\check R_0$ 的两个特征值 $q$ 与 $-q^{-1}$），辫关系则是定理 16.38 的证明中由 Yang–Baxter 方程推出的 $\check R_{12}\check R_{23}\check R_{12}=\check R_{23}\check R_{12}\check R_{23}$；$\check R_0$ 与 $c_{V,V}$ 只差纯量 $q^{1/2}$，两边再同乘 $q^3$ 都不影响这一齐次等式。
 
-}{}
-\IfFileExists{chapters/_sol_17.tex}{
-
 ## 第 17 章
 
 **17.1.** **(a)** $T(V) = k\langle x, y\rangle$ 以字（$x, y$ 的有限序列）为基。双边理想 $(xy)$ 由全体 $u\,xy\,v$（$u, v$ 为字）张成，这些恰是含相邻子串 $xy$ 的字，是基的一个子集；故 $A$ 以不含子串 $xy$ 的字的像为基。字中不出现 $xy$ 意味着任何 $x$ 之后不再有 $y$，即全部 $y$ 排在全部 $x$ 之前，这样的字恰为 $y^ax^b$（$a, b \ge 0$）。于是 $\dim A^{(n)} = n + 1$，$H_A(t) = \sum_{n \ge 0}(n+1)t^n = (1-t)^{-2}$。
@@ -3743,9 +3693,6 @@ print("solved from relation:", [sol[a[n - 1]]*factorial(n) for n in range(1, N +
 
   (b) 三个关系在 $t^{10}$ 以内都给出 $-t$，与定理 17.23 一致：例如 $f_{\mathrm{Lie}}(-f_{\mathrm{Com}}(t)) = -\log(1 - (1 - e^t)) = -t$。$f_{\mathrm{Lie}}$ 中 $t^n$ 的系数为 $1/n$，乘以 $n!$ 得 $\dim\mathrm{Lie}(n) = (n-1)!$；$\dim\mathrm{Com}(n) = 1$，$\dim\mathrm{Ass}(n) = n!$（$n$ 个变量的全部排列）。最后一行表明，仅由 $\dim\mathrm{Com}(n) = 1$ 与级数关系就能逐项解出 $\dim\mathrm{Lie}(n) = (n-1)!$：$-f_{\mathrm{Com}}(t) = -t + O(t^2)$ 可复合求逆，关系式在 $t^n$ 处是关于 $a_n$ 的三角线性方程。这与 Hilbert 级数关系（定理 17.16）一样，是 Koszul 性的必要条件。
 
-}{}
-\IfFileExists{chapters/_sol_18.tex}{
-
 ## 第 18 章
 
 **18.1.** **(a)** 这里 $a = 4$，$b = 0$，$4a^3 + 27b^2 = 256 = 2^8$，故 $\Delta = -16 \cdot 256 = -2^{12}$。由定理 18.2(1)，$j(E) = 1728 \cdot 256/256 = 1728$。奇素数不整除 $\Delta$，$E$ 在每个奇素数处有好约化。该模型模 $2$ 约化为尖点三次曲线 $y^2 = x^3$；还要说明不存在 $2$ 进判别式更小的整模型。与定理 18.2(2) 的证明相同（比较 $L(2O)$ 与 $L(3O)$），$E$ 到另一 Weierstrass 模型的保持 $O$ 的同构形如 $x = u^2x' + r$，$y = u^3y' + u^2sx' + t$。代入 $y^2 = x^3 + 4x$ 并除以 $u^6$，得
@@ -3948,9 +3895,6 @@ $$
   $x^3 - x$ 是奇函数。$p \equiv 3 \pmod 4$ 时 $\chi(-1) = \bigl(\frac{-1}{p}\bigr) = -1$，故 $\chi\bigl((-x)^3 + x\bigr) = -\chi(x^3 - x)$；$x \mapsto -x$ 是 ${\mathbb{F}}_p$ 的双射，故和式 $\Sigma$ 满足 $\Sigma = -\Sigma$，$\Sigma = 0$，$a_p = 0$。$p \equiv 1 \pmod 4$ 时 ${\mathbb{F}}_p$ 含 $i = \sqrt{-1}$，$\iota(x, y) = (-x, iy)$ 是 $\tilde E$ 上定义在 ${\mathbb{F}}_p$ 上的自同态，$\iota^2 = -1$，它与 Frobenius $\varphi$ 交换。可以证明此时 $\tilde E$ 是寻常曲线，$\operatorname{End}(\tilde E)$ 是虚二次域 ${\mathbb{Q}}(\iota)$ 中含 ${\mathbb{Z}}[\iota]$ 的序，而 ${\mathbb{Z}}[\iota] \cong {\mathbb{Z}}[i]$ 已是极大序，故 $\varphi \in \operatorname{End}(\tilde E) = {\mathbb{Z}}[\iota]$。写 $\varphi = \alpha + \beta\iota$，则 $\alpha^2 + \beta^2 = \deg\varphi = p$，$a_p = \operatorname{Tr}\varphi = 2\alpha$。$\alpha$ 为奇数可由下面的 (c) 得到：$E[2] \subseteq \tilde E({\mathbb{F}}_p)$ 给出 $4 \mid p + 1 - a_p$，而 $p + 1 \equiv 2 \pmod 4$，故 $a_p \equiv 2 \pmod 4$，$\alpha$ 为奇数。素数 $p$ 表为两个平方数之和的方式在不计次序与符号时唯一，所以 $|\alpha| = |a|$，这就是 $|a_p| = 2|a|$。
 
   (c) $x^3 - x$ 的根 $0, \pm1$ 在 ${\mathbb{F}}_p$（$p$ 奇）中互异，故 $E[2] = \{O, (0, 0), (\pm 1, 0)\} \subseteq \tilde E({\mathbb{F}}_p)$，输出中这三点的阶都是 $2$。循环群至多有一个 $2$ 阶元，所以对一切奇素数 $p$，$\tilde E({\mathbb{F}}_p)$ 都不是循环群，输出的三个群都恰有 $3$ 个 $2$ 阶元。结构为 $\tilde E({\mathbb{F}}_{13}) \cong {\mathbb{Z}}/2 \times {\mathbb{Z}}/4$，$\tilde E({\mathbb{F}}_{17}) \cong {\mathbb{Z}}/4 \times {\mathbb{Z}}/4$（此时整个 $E[4]$ 都是 ${\mathbb{F}}_{17}$-有理的），$\tilde E({\mathbb{F}}_{29}) \cong {\mathbb{Z}}/2 \times {\mathbb{Z}}/20$。三种情形下 ${\mathbb{Z}}/n_1 \times {\mathbb{Z}}/n_2$ 都满足 $2 \mid n_1$ 与 $n_1 \mid p - 1$（$2 \mid 12$，$4 \mid 16$，$2 \mid 28$），与第 18.4 节所述的一般结构相符。
-
-}{}
-\IfFileExists{chapters/_sol_19.tex}{
 
 ## 第 19 章
 
@@ -4215,9 +4159,6 @@ $$
 
   于是对每个可用的素数，$\bar f$ 都至少有两个因子，而 $f$ 在 ${\mathbb{Z}}[x]$ 中不可约：模 $p$ 的因子个数不能直接给出整系数分解，提升后的单个因子（如 $x^2 + 213$）也不是整系数因子，只有逐一试除全部可能的子集并全部失败，才能断定不可约。最后一次运行取 $p = 23$，四个一次因子提升到 $p^k = 23^3$ 后，脚本试除了 $4$ 个单元子集与全部 $6$ 个二元子集（`tried=10`）；互补的两个二元子集中若有一个对应真因子，另一个也对应真因子，故二元子集实际上试 $3$ 个即可。对 $m$ 个互异素数的平方根之和，其极小多项式模每个可用素数至少有 $2^{m-1}$ 个因子，重组的子集数关于次数是指数的，这是格基约化方法要解决的问题。
 
-}{}
-\IfFileExists{chapters/_sol_20.tex}{
-
 ## 第 20 章
 
 **20.1.** **(a)** 任取 $a \in S$，取 $b$ 使 $ba = e$，令 $c = ab$。由结合律与 $eb = b$，
@@ -4443,5 +4384,3 @@ y^3 - 1 = -y^2\,(x^2 - y) + (xy + 1)(xy - 1),
 $$
 
   并通过 (b) 的检查器。这与手算一致：$S(f_1, f_2) = yf_1 - xf_2 = x - y^2$，而 $y^3 - 1 = f_2 - y(x - y^2)$，代入即得上式。余因子不唯一，可以相差合冲 $p\,(f_2, -f_1)$；次数不超过 $2$ 时解集是单参数族 $(-y^2 + t f_2,\ xy + 1 - t f_1)$，随 $t$ 变化的系数都是 $\pm t$，自由参数取零即 $t = 0$。$x - 1$ 的余式为 $y^2 - 1 \ne 0$，故不属于 $I$；与此相符，待定系数法在次数不超过 $4$ 时也无解。几何上，$V(I) = \{(\omega, \omega^2) : \omega^3 = 1\}$，$y^3 - 1$ 在三个点上都为零，$x - 1$ 在 $\omega \ne 1$ 的两点不为零，所以 $x - 1$ 连 $I$ 的根式也不属于。
-
-}{}

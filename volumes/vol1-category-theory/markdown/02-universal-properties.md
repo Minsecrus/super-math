@@ -137,9 +137,9 @@ $$
 4. **在 $\mathbf{Grp}$ 中**：积是群的直积 $G \times H$；但群的余积绝不是直积，而是由 $G$ 与 $H$ 的交替简约字构成的**自由积（free product）** $G * H$！
 5. **在偏序集 $(P, \le)$ 中**：因为所有图自动交换，积 $(z \le x,\, z \le y$ 且对一切下界 $a$ 有 $a \le z)$ 恰为**最大下界 / 交（meet）** $x \wedge y$；余积恰为**最小上界 / 并（join）** $x \vee y$！具体到三个熟知偏序：
     
-- 6. $(\mathbb{R}, \le)$ 中：积是 $\min\{x, y\}$，余积是 $\max\{x, y\}$（无穷族则对应 $\inf$ 与 $\sup$）；
-7. 幂集 $(\mathcal{P}(S), \subseteq)$ 中：积是交集 $X \cap Y$，余积是并集 $X \cup Y$；
-8. 整除偏序 $(\mathbb{N}, \mid)$ 中：积是最大公约数 $\gcd(x, y)$，余积是最小公倍数 $\mathrm{lcm}(x, y)$！
+- $(\mathbb{R}, \le)$ 中：积是 $\min\{x, y\}$，余积是 $\max\{x, y\}$（无穷族则对应 $\inf$ 与 $\sup$）；
+- 幂集 $(\mathcal{P}(S), \subseteq)$ 中：积是交集 $X \cap Y$，余积是并集 $X \cup Y$；
+- 整除偏序 $(\mathbb{N}, \mid)$ 中：积是最大公约数 $\gcd(x, y)$，余积是最小公倍数 $\mathrm{lcm}(x, y)$！
 
     至此，本章开篇的谜题迎刃而解：**最小公倍数 $\mathrm{lcm}(x, y)$ 与向量空间直和 $U \oplus V$，在范畴论的鸟瞰视野下竟然是同一个概念——余积！**
 
@@ -352,21 +352,21 @@ export const sumToProd = <A, B, C>(e: Either<readonly [A, B], readonly [A, C]>):
 
 ## 本章习题
 
-1. **2.1** **[基础]** 
+1. **2.1** **[基础]**
     设 $S$ 为集合，赋予 $S$ 平庸拓扑（仅 $\emptyset$ 与 $S$ 为开集），记所得拓扑空间为 $I(S)$。模仿例 2.8(2) 中离散空间 $D(S)$ 的泛性质，写出并证明 $I(S)$ 所满足的对偶（“映入”型）泛性质。
-2. **2.2** **[基础]** 
+2. **2.2** **[基础]**
     记 $\mathbb{Z}[x]$ 为整系数一元多项式环。
     (a) 证明：对任意幺环 $R$ 和任意元素 $r \in R$，存在唯一的环同态 $\phi : \mathbb{Z}[x] \to R$ 使得 $\phi(x) = r$。
     (b) 设 $A$ 是幺环且 $a \in A$，若偶对 $(A, a)$ 满足同样性质，证明存在唯一的环同构 $\iota : \mathbb{Z}[x] \xrightarrow{\sim} A$ 使得 $\iota(x) = a$。
-3. **2.3** **[进阶]** 
+3. **2.3** **[进阶]**
     固定群同态 $\theta : G \to H$，记 $\varepsilon : G \to H$ 为平凡同态（将一切元素映至 $1_H$），$\iota : \ker(\theta) \hookrightarrow G$ 为核的包含映射。显然 $\theta \circ \iota = \varepsilon \circ \iota$。请用纯态射语言写出并证明 $(\ker(\theta), \iota)$ 在 $\mathbf{Grp}$ 中所满足的泛性质（即作为 $\theta$ 与 $\varepsilon$ 的*等化子*）。
-4. **2.4** **[进阶]** 
+4. **2.4** **[进阶]**
     仅使用例 2.10 中张量积的泛性质（不得选取向量空间的基），构造并证明如下典范线性同构：
     (a) 对任意 $k$-向量空间 $V$，$k \otimes_k V \cong V$；
     (b) 对任意 $k$-向量空间 $U, V, W$，$U \otimes_k (V \otimes_k W) \cong (U \otimes_k V) \otimes_k W$。
-5. **2.5** **[挑战]** 
+5. **2.5** **[挑战]**
     (a) 设拓扑空间 $X = U \cup V$ 由两个开子集覆盖，设包含映射构成交换方块 $U \cap V \hookrightarrow U \hookrightarrow X$ 与 $U \cap V \hookrightarrow V \hookrightarrow X$。验证其黏合泛性质：对任意拓扑空间 $Y$ 及连续映射 $f : U \to Y,\; g : V \to Y$，只要 $f|_{U\cap V} = g|_{U\cap V}$，便存在唯一连续映射 $h : X \to Y$ 使 $h|_U = f$ 且 $h|_V = g$（提示：利用开覆盖的局部性检验连续性）。
     (b) 设范畴 $\mathcal{C}$ 具有二元积与终对象 $1$。仅利用积与终对象的泛性质，证明对任意 $A, B, C \in \mathcal{C}$ 均有典范同构 $(A \times B) \times C \cong A \times (B \times C)$ 与 $A \times 1 \cong A$。
-6. **2.6** **[编程]** 
+6. **2.6** **[编程]**
     (a) 在 Haskell 或 TypeScript 中写出显式互逆函数，见证类型同构 `Maybe a` $\cong$ `Either () a` 以及 `Either a a` $\cong$ `(Bool, a)`（即算术恒等式 $a + a = 2 \times a$）。
     (b) 考察 `Int` 与 `Bool` 的余积候选者 $C = \mathrm{Int}$，配注入 $i(n) = n$、$j(\mathrm{True}) = 0,\; j(\mathrm{False}) = 1$：写出使之分解通过 `Either Int Bool` 的唯一映射 $m : \mathrm{Either\ Int\ Bool} \to \mathrm{Int}$，并说明为何反向不存在唯一分解（因此 $C$ 劣于 `Either Int Bool`）。若把 $i$ 改为 $i(n) = \text{if } n < 0 \text{ then } n \text{ else } n + 2$，情况又会如何？

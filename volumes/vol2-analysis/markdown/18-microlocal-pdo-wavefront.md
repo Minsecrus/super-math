@@ -459,18 +459,18 @@ if __name__ == "__main__":
 
 ## 本章习题
 
-1. **18.1** **[基础]** 
+1. **18.1** **[基础]**
     考察线性符号 $a(x, \xi) = x_j \xi_j$（$1 \le j \le n$，固定指标不求和）。在全卷归一化 $D_{x_j} = \frac{1}{2\pi i}\partial_{x_j}$ 下：
     (a) 计算左量子化 $\operatorname{Op}(a) u = x_j D_{x_j} u$ 的形式 $L^2$ 伴随 $\operatorname{Op}(a)^*$，验证其不等于 $\operatorname{Op}(a)$；
     (b) 直接依据 (定义 18.3) 算出 Weyl 量子化 $\operatorname{Op}^w(a) u = \frac{1}{2}(x_j D_{x_j} + D_{x_j} x_j) u$，并验证其严格形式自伴。
-2. **18.2** **[基础]** 
+2. **18.2** **[基础]**
     利用例 18.12 与 Hörmander 分布乘法准则（定理 18.13），在 $\mathbb{R}^2$ 中精确计算以下三个分布的波前集：
     (a) $u_1(x_1, x_2) = \delta(x_1)$；
     (b) 乘积 $u_2(x_1, x_2) = \delta(x_1) \cdot \delta(x_2) = \delta_{(0,0)}$（验证乘法准则满足并给出结果）；
     (c) 单位圆盘特征函数 $u_3 = \mathbf{1}_{B_1(0)}$（提示：边界单位圆 $S^1$ 为光滑超曲面）。
-3. **18.3** **[进阶]** 
+3. **18.3** **[进阶]**
     设 $V \in C^\infty_b(\mathbb{R}^n)$ 为有界光滑势函数，考察二阶椭圆算子 $A = -\Delta + V(x) = \operatorname{Op}(a) \in \Psi^2$，其符号在全卷约定下为 $a(x, \xi) = 4\pi^2|\xi|^2 + V(x)$。利用定理 18.4 与定理 18.8，在高频区 $|\xi| \ge 1$ 上显式写出左参量 $B \sim \operatorname{Op}(b_0 + b_1 + b_2 + \cdots)$ 的前三项符号 $b_0 \in S^{-2},\; b_1 \in S^{-3},\; b_2 \in S^{-4}$，使得 $(b_0 + b_1 + b_2) \# a - 1 \in S^{-3}$。
-4. **18.4** **[进阶]** 
+4. **18.4** **[进阶]**
     设 $u \in \mathcal{S}(\mathbb{R})$，考察一维 Wigner 分布 $W_u(x, \xi) = \int_\mathbb{R} e^{-2\pi i v\xi} u(x + \frac{v}{2})\overline{u(x - \frac{v}{2})}\,\mathrm{d} v$。
     (a) 严格证明两条边缘分布恒等式：$\int_\mathbb{R} W_u(x, \xi)\,\mathrm{d}\xi = |u(x)|^2$ 与 $\int_\mathbb{R} W_u(x, \xi)\,\mathrm{d} x = |\widehat{u}(\xi)|^2$；
     (b) 若 $u(x, t)$ 求解谐振子 Schrödinger 方程 $i u_t = -\frac{1}{2}u_{xx} + \frac{1}{2}x^2 u$，直接对 $W_u(x, \xi, t)$ 求时间导数证明它精确满足经典 Liouville 输运方程（无高阶量子修正项）：
@@ -478,7 +478,7 @@ if __name__ == "__main__":
 $$
 \partial_t W_u + 2\pi\xi\,\partial_x W_u - \frac{x}{2\pi}\,\partial_\xi W_u = 0.
 $$
-5. **18.5** **[挑战]** 
+5. **18.5** **[挑战]**
     （**相干态与半经典锐 Gå rding 不等式**）设 $a \in S^0(\mathbb{R}^n \times \mathbb{R}^n)$ 为实值非负符号（$a(x, \xi) \ge 0$）。对每个 $h \in (0, 1]$ 与 $(q, p) \in \mathbb{R}^{2n}$，引入 $L^2$-单位归一化高斯相干态
     
 $$
@@ -494,5 +494,5 @@ $$
     (a) 证明 $\langle \operatorname{Op}_h^{\mathrm{AW}}(a) u, u \rangle_{L^2} \ge 0$ 对一切 $u \in \mathcal{S}(\mathbb{R}^n)$ 恒成立；
     (b) 证明 $\operatorname{Op}_h^{\mathrm{AW}}(a) = \operatorname{Op}_h^w(a * G_h)$，其中光滑高斯核为 $G_h(z) = (2/h)^n e^{-2\pi|z|^2/h}$（$z \in \mathbb{R}^{2n}$）；
     (c) 展开并证明 $h^{-1}(a * G_h - a)$ 在 $S^0_{0,0}$ 中关于 $h \in (0, 1]$ 一致有界，结合 Calder\'on–Vaillancourt 定理（定理 18.5），导出**半经典锐 Gå rding 不等式**：存在常数 $C > 0$ 使 $\langle \operatorname{Op}_h^w(a) u, u\rangle_{L^2} \ge -C h\|u\|_{L^2}^2$。
-6. **18.6** **[编程]** 
+6. **18.6** **[编程]**
     编写自包含 Python（NumPy）脚本完成两项数值验证：(a) 在周期区间 $[0, 1)$ 的 $N = 128$ 均匀网格上矩阵化构造左量子化 $\operatorname{Op}_h(a)$ 与 Weyl 量子化 $\operatorname{Op}_h^w(a)$（取实符号 $a(x,\eta) = (1 + 0.5\cos 4\pi x)\langle\eta\rangle^{-1}$ 与 $b(x,\eta) = \sin(4\pi x)\,\eta\langle\eta\rangle^{-2}$），检验 $\operatorname{Op}_h^w(a)$ 在机器精度下严格 Hermite 而 $\operatorname{Op}_h(a)$ 非自伴，并取 $h = 0.1, 0.05, 0.025$ 在光滑振荡态上验证 $\frac{2\pi i}{h}[\operatorname{Op}_h(a), \operatorname{Op}_h(b)] - \operatorname{Op}_h(\{a, b\}) = O(h)$ 的一阶收敛率；(b) 求解一维波动方程 $u_{tt} = c^2 u_{xx}$（$c = 2$，$u_0(x) = e^{-x^2/(2\cdot 0.6^2)}\cos(2\pi \cdot 1.5 x)$，$u_t(x, 0) = 0$）至 $T = 2.0$，用 Gabor STFT 频谱图验证相空间能量分裂至四条双特征支路 $(\pm cT, \pm \xi_0) = (\pm 4.0, \pm 1.5)$。

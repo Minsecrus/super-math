@@ -442,19 +442,19 @@ if __name__ == "__main__":
 
 ## 本章习题
 
-1. **19.1** **[基础]** 
+1. **19.1** **[基础]**
     设 $X_1, X_2, \dots$ 独立同分布且服从标准指数分布 $\mathrm{Exp}(1)$（即 $\mathbb{P}(X_1 > x) = e^{-x},\; x \ge 0$）。利用第一与第二 Borel–Cantelli 引理证明：
     
 $$
 \limsup_{n \to \infty} \frac{X_n}{\ln n} = 1 \qquad \text{a.s.}
 $$
-2. **19.2** **[基础]** 
+2. **19.2** **[基础]**
     设标准 Cauchy 随机变量 $X$ 具有密度 $f(x) = \frac{1}{\pi(1 + x^2)}$（$x \in \mathbb{R}$）。利用第 7 章留数定理（或 Fourier 逆转）验证其特征函数为 $\varphi_X(t) = e^{-|t|}$，并由此证明：若 $X_1, \dots, X_n$ 为独立标准 Cauchy 变量，则样本均值 $\bar{X}_n = \frac{1}{n}\sum_{k=1}^n X_k$ 与 $X_1$ 同分布（故弱/强大数定律均失效）。
-3. **19.3** **[进阶]** 
+3. **19.3** **[进阶]**
     显式计算下列两个分布的 Cramér 速率函数 $I(a) = \sup_{\theta \in \mathbb{R}}(\theta a - \Lambda(\theta))$：(a) $\mathrm{Exp}(1)$（$a > 0$）；(b) $\mathrm{Bernoulli}(p)$（$p \in (0, 1),\, a \in (0, 1)$），并指出后者恰等于二元相对熵 $D_{\mathrm{KL}}(\mathrm{Ber}(a) \,\|\, \mathrm{Ber}(p))$。最后证明对一般满足 $\Lambda$ 光滑且方差 $\sigma^2 > 0$ 的分布，在均值处必有 $I(\mu) = I'(\mu) = 0$ 与 $I''(\mu) = 1/\sigma^2$（阐释 LDP 速率函数在局部如何退化为 CLT 高斯二次指数）。
-4. **19.4** **[进阶]** 
+4. **19.4** **[进阶]**
     设 $\alpha \in \mathbb{R} \setminus \mathbb{Q}$，考察单位圆周 $\mathbb{T} = \mathbb{R}/\mathbb{Z}$ 配 Lebesgue 测度 $\mu$ 上的无理旋转 $T_\alpha(x) = (x + \alpha) \bmod 1$。(a) 利用 $L^2(\mathbb{T})$ 的 Fourier 展开证明 $T_\alpha$ 遍历；(b) 证明 $T_\alpha$ **并非强混合**（即存在可测集 $A$ 使 $\mu(A \cap T_\alpha^{-n} A)$ 不收敛于 $\mu(A)^2$，提示：取一列满足 $n_k \alpha \bmod 1 \to 0$ 的子列）。
-5. **19.5** **[挑战]** 
+5. **19.5** **[挑战]**
     （**二倍映射的强混合性与 Borel 正规数定理**）在 $([0, 1), \mathcal{B}, \lambda)$ 上考察保测二倍映射 $T(x) = 2x \bmod 1$。(a) 先验证对一切三角基元 $e_k(x) = e^{2\pi i k x}$ 有 $\langle e_k \circ T^n, e_\ell \rangle \to \langle e_k, 1\rangle \langle 1, e_\ell\rangle$，再由稠密性证明 $T$ 强混合（从而遍历）；(b) 将任意 $x \in [0, 1)$ 的二进制展开 $x = \sum_{j=1}^\infty \omega_j(x) 2^{-j}$ 与轨道 $\{T^n x\}$ 联系起来，应用 Birkhoff 逐点遍历定理证明：对 Lebesgue 几乎所有 $x \in [0, 1)$，数字 $0$ 与 $1$ 出现的渐近频率均为 $1/2$。
-6. **19.6** **[编程]** 
+6. **19.6** **[编程]**
     编写 Python 脚本：(a) 对 $\mathrm{Bernoulli}(0.2)$ 部分和在 $a = 0.5$ 处（$n = 20, 40, 80$）运行指数倾移重要抽样并与精确二项尾概率比较，同时验证次指数 Bahadur–Rao 修正因子 $\sqrt{n}\,\mathbb{P}(\bar{X}_n \ge a)\,e^{n I(a)}$ 趋近有限正极限；(b) 在 $200 \times 200$ 网格上计算 Arnold 猫映射对示性函数 $\mathbf{1}_{[0, 1/2)^2} - \frac{1}{4}$ 的自相关衰减，并与圆周无理旋转的不衰减振荡对照。

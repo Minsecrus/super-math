@@ -1,0 +1,57 @@
+\section*{第 9 章}
+
+\begin{solution}[\ref{ex:ch9-1}]
+\textbf{若只有四人且一人任意偏离，证书需几人？}
+
+三人。
+两组三人至少共享两人，其中至少一人诚实。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch9-2}]
+\textbf{单件物品的 VCG 胜者支付多少？}
+
+去掉胜者后其他人能取得第二高价，实际其他人所得为零，所以付第二高价，假设无保留价。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch9-3}]
+\textbf{证明人人走可变路是开头的唯一均衡流量。}
+
+若 $x<1$，固定路仍有车且严格慢，会有人改走。
+$x=1$ 时两路等时，没人能降低成本。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch9-4}]
+\textbf{若遗憾至多 $3\sqrt T$，怎样保证误差不超过 $0.01$？}
+
+需 $3/\sqrt T\le0.01$，故九万轮足够。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch9-5}]
+\textbf{若仅有 $3f$ 人且证书需 $2f$ 人，构造冲突。}
+
+取全部 $f$ 名偏离者为交集，另将 $2f$ 名诚实者平分。
+两边分别只签一个值，交集对两边都签，构成两个冲突证书。
+
+更一般地，设同轮总人数为 $n$，每份证书至少有 $q$ 个不同签名。
+两份证书的交至少为 $2q-n$。
+要强迫交内有一名诚实者，需 $2q>n+f$。
+若还要求全部偏离者都拒绝签名时，诚实者仍有足够人数形成证书，则须 $q\le n-f$。
+两式相容要求 $n>3f$。
+取 $n=3f+1,q=2f+1$ 就处在首次可行的整数点。
+这个推论只讨论同轮签名集合的交与人数，消息能否及时送达、不同轮次怎样保持一致还需要另外的协议和假设。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch9-6}]
+\textbf{结合“在离散网格上核算路网成本”程序，将可变时耗改为流量平方。}
+
+总成本为 $x^3+1-x$，导数 $3x^2-1$，最小点 $1/\sqrt3$。
+把网格改为千分之一，应得到 $0.577$，均衡仍为一。
+\end{solution}
+
+\begin{pythoncode}
+from fractions import Fraction as Q
+def cost(x):
+    return x**3+1-x
+r = min((Q(i,1000) for i in range(1001)),key=cost)
+assert r==Q(577,1000)
+\end{pythoncode}

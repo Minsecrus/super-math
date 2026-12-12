@@ -285,7 +285,7 @@ $$
 > \|u_k(\cdot, 0)\|_\infty = e^{4\pi^2 k^2 T}\,\|u_k(\cdot, T)\|_\infty.
 > $$
 >
->   即使 $T = 10^{-3}$、$k = 20$，截断误差也会被放大 $e^{1.6\pi^2} \approx 7.2 \times 10^6$ 倍；当 $k \to \infty$ 时连续依赖性完全丧失——这也是逆问题与图像去模糊需要 Tikhonov 正则化（卷六·第 5 章）的根本原因。
+>   即使 $T = 10^{-3}$、$k = 20$，截断误差也会被放大 $e^{1.6\pi^2} \approx 7.2 \times 10^6$ 倍；当 $k \to \infty$ 时连续依赖性完全丧失——这也是逆问题与图像去模糊需要 Tikhonov 正则化（卷六·第 9 章）的根本原因。
 
 ### 16.4.6 抛物极值原理
 
@@ -493,7 +493,7 @@ if __name__ == "__main__":
 
 ## 本章习题
 
-1. **16.1** **[基础]** 
+1. **16.1** **[基础]**
     设 $\Omega \subset \mathbb{R}^n$ 为有界 $C^1$ 开域，$a_{ij} \in L^\infty(\Omega)$ 满足一致椭圆条件（常数 $\theta > 0$），$c \in L^\infty(\Omega)$ 满足 $c(x) \ge c_0 > 0$，$\beta \in L^\infty(\partial\Omega)$ 满足 $\beta \ge 0$。写出 Robin 边值问题
     
 $$
@@ -501,13 +501,13 @@ $$
 $$
 
     在 $H^1(\Omega)$ 上的弱形式，并结合第 15 章迹定理与定理 16.1 证明对任意 $f \in L^2(\Omega)$ 存在唯一弱解 $u \in H^1(\Omega)$。
-2. **16.2** **[基础]** 
+2. **16.2** **[基础]**
     （**一维波动方程的能量均分定理**）设 $u(x, t)$ 为一维自由波动方程 $u_{tt} - c^2 u_{xx} = 0$ 对应紧支初值 $g \in C_c^2(\mathbb{R}),\; h \in C_c^1(\mathbb{R})$（支集含于 $[-R, R]$）的 d'Alembert 解。证明：当 $t > R/c$ 时，动能与势能精确相等且恒为总能量的一半：
     
 $$
 \frac{1}{2}\int_{\mathbb{R}} u_t(x, t)^2\,\mathrm{d} x = \frac{c^2}{2}\int_{\mathbb{R}} u_x(x, t)^2\,\mathrm{d} x = \frac{1}{2}E(0).
 $$
-3. **16.3** **[进阶]** 
+3. **16.3** **[进阶]**
     （**Hadamard 降维法导出二维 Poisson 波动公式与余波尾迹**）把二维初值 $g(x_1, x_2), h(x_1, x_2)$ 视作与 $x_3$ 无关的三维函数代入 Kirchhoff 公式 (第 16.2.2 节)，将球面 $\partial B_{ct}(x_1, x_2, 0)$ 上下两半球投影至圆盘 $B_{ct}(x_1, x_2) \subset \mathbb{R}^2$，推导二维波动公式：
     
 $$
@@ -518,7 +518,7 @@ u(x, t) &= \partial_t\!\left(\frac{1}{2\pi c}\int_{B_{ct}(x)} \frac{g(y)\,\mathr
 $$
 
     并说明为何当 $g \equiv 0$、$h \ge 0$ 紧支非零时，对一切充分大 $t$ 恒有 $u(x, t) > 0$（强 Huygens 原理失效）。
-4. **16.4** **[进阶]** 
+4. **16.4** **[进阶]**
     （**热半群的 $L^p$–$L^q$ 扩散衰减与梯度平滑估计**）利用热核显式公式 (第 16.3.1 节) 与第 6 章 Young 卷积不等式，证明对一切 $1 \le p \le q \le \infty$ 与 $t > 0$，均有
     
 $$
@@ -527,12 +527,11 @@ $$
       \|\nabla e^{t\Delta} g\|_{L^p(\mathbb{R}^n)} &\le C_n t^{-1/2}\, \|g\|_{L^p(\mathbb{R}^n)}.
 \end{aligned}
 $$
-5. **16.5** **[挑战]** 
+5. **16.5** **[挑战]**
     （**Hille–Yosida 定理的精确检验：左移半群**）在 Banach 空间 $X = C_0([0, \infty))$（无穷远处趋于零的连续函数，配一致范数 $\|\cdot\|_\infty$）上，定义左移算子族 $(T(t)f)(x) \coloneqq f(x + t)$（$t \ge 0$）。
     
-1. 6. **16.6** 证明 $\{T(t)\}_{t \ge 0}$ 是 $X$ 上的压缩 $C_0$-半群；
-7. **16.7** 证明其无穷小生成元为 $Af = f'$，精确定义域为 $D(A) = \{f \in C^1([0, \infty)) \cap C_0([0, \infty)) \mid f' \in C_0([0, \infty))\}$；
-8. **16.8** 对任意 $\lambda > 0$，显式求解预解方程 $(\lambda I - A)f = g$ 得 $(R(\lambda, A)g)(x) = \int_x^\infty e^{-\lambda(s-x)} g(s)\,\mathrm{d} s$，并直接验证 Hille–Yosida 压缩预解界 $\|R(\lambda, A)\| \le \lambda^{-1}$。
-
-9. **16.9** **[编程]** 
+   (a) 证明 $\{T(t)\}_{t \ge 0}$ 是 $X$ 上的压缩 $C_0$-半群；
+   (b) 证明其无穷小生成元为 $Af = f'$，精确定义域为 $D(A) = \{f \in C^1([0, \infty)) \cap C_0([0, \infty)) \mid f' \in C_0([0, \infty))\}$；
+   (c) 对任意 $\lambda > 0$，显式求解预解方程 $(\lambda I - A)f = g$ 得 $(R(\lambda, A)g)(x) = \int_x^\infty e^{-\lambda(s-x)} g(s)\,\mathrm{d} s$，并直接验证 Hille–Yosida 压缩预解界 $\|R(\lambda, A)\| \le \lambda^{-1}$。
+6. **16.6** **[编程]**
     编写 Python 脚本：(a) 在 $[-2, 2]$ 上对一维波动跳蛙格式测试 CFL 比 $\nu = c\Delta t/\Delta x \in \{0.8, 1.0, 1.05\}$，验证 $\nu \le 1$ 保持数值稳定而 $\nu = 1.05$（数值依赖域窄于真实光锥）在 120 步内指数发散；(b) 在大区间 $[-10, 10]$ 上用 FFT 求解一维热方程，对照检验习题 16.4 的 $L^1 \to L^\infty$ 衰减上界 $\|u(\cdot, t)\|_\infty \le (4\pi t)^{-1/2}\|g\|_{L^1}$ 在 $t = 0.05, 0.20, 0.80$ 时的紧致度。

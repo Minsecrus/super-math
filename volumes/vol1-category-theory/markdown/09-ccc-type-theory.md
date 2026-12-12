@@ -46,11 +46,10 @@ flowchart LR
 1. **集合范畴 $\mathbf{Set}$ 与小范畴范畴 $\mathbf{Cat}$**：在 $\mathbf{Set}$ 中 $B^A = \mathbf{Set}(A, B)$ 为函数集合，对有限集恰有 $|B^A| = |B|^{|A|}$；在 $\mathbf{Cat}$ 中，两小范畴 $\mathcal{A}, \mathcal{B}$ 的指数正是函子范畴 $\operatorname{Fun}(\mathcal{A}, \mathcal{B})$，对双变量函子 $F \colon \mathcal{C} \times \mathcal{A} \to \mathcal{B}$，$\lambda F$ 把对象 $c$ 映到函子 $F(c, -)$，把态射 $u \colon c \to c'$ 映到自然变换 $F(u, -)$。
 2. **布尔代数与 Heyting 代数**：每个偏序集 $(P, \le)$ 都可视作范畴，其中终对象是最大元 $1$，二元积是最大下界 $\wedge$。若一个带有限交与有限并的偏序集构成 CCC，则称为 **Heyting 代数**——它正是直觉主义命题逻辑的代数模型！特别地，任意**布尔代数** $B$ 都是 CCC，其指数由实质蕴涵 $[a \to b] \coloneqq \neg a \vee b$ 给出：
   
-- 3. 求值态射存在即 $(\neg a \vee b) \wedge a = (\neg a \wedge a) \vee (b \wedge a) = 0 \vee (b \wedge a) \le b$；
-4. 柯里化存在即若 $c \wedge a \le b$，则 $c = c \wedge (a \vee \neg a) = (c \wedge a) \vee (c \wedge \neg a) \le b \vee \neg a = [a \to b]$（唯一性在偏序范畴中自动成立）。
-
-5. **有向图范畴 $\mathbf{Grph}$ 与 $\omega$-CPO 范畴**：有向图与图同态范畴 $\mathbf{Grph}$ 是 CCC（它其实是预层范畴的特例，见下定理）；记 $\mathrm{No}$ 为单顶点无边图（即第 4 章的 $G_0$）、$\mathrm{Ar}$ 为单有向边图（即 $G_1$），则指数图 $[G \to H]$ 的顶点集是 $\Hom_{\mathbf{Grph}}(G \times \mathrm{No}, H)$（即从 $G$ 顶点集到 $H$ 顶点集的普通函数，而非图同态！），边集是 $\Hom_{\mathbf{Grph}}(G \times \mathrm{Ar}, H)$。此外，用于编程语言指称语义的 $\omega$-完备偏序集（$\omega$-CPO）与连续映射范畴也是 CCC（尽管严格 $\omega$-CPO 与严格连续映射子范畴不是）。
-6. **经典反例：$\Vect_k$ 不是笛卡尔闭范畴！**$\Vect_k$ 的有限积是直和 $\oplus$，终对象是零空间 $\{0\}$，同时 $\{0\}$ 也是始对象。假如 $\Vect_k$ 是 CCC，则对任意向量空间 $B$，左伴随 $(- \oplus B)$ 必保持始对象，导致 $\{0\} \oplus B \cong \{0\}$——对 $B \ne \{0\}$ 显然荒谬！虽然线性映射空间 $\Hom_k(V, W)$ 本身是向量空间，但它的左伴随是**张量积** $- \otimes_k V$ 而非笛卡尔积 $- \oplus V$，因此 $\Vect_k$ 是**幺半闭范畴**而非笛卡尔闭范畴！
+- 求值态射存在即 $(\neg a \vee b) \wedge a = (\neg a \wedge a) \vee (b \wedge a) = 0 \vee (b \wedge a) \le b$；
+- 柯里化存在即若 $c \wedge a \le b$，则 $c = c \wedge (a \vee \neg a) = (c \wedge a) \vee (c \wedge \neg a) \le b \vee \neg a = [a \to b]$（唯一性在偏序范畴中自动成立）。
+3. **有向图范畴 $\mathbf{Grph}$ 与 $\omega$-CPO 范畴**：有向图与图同态范畴 $\mathbf{Grph}$ 是 CCC（它其实是预层范畴的特例，见下定理）；记 $\mathrm{No}$ 为单顶点无边图（即第 4 章的 $G_0$）、$\mathrm{Ar}$ 为单有向边图（即 $G_1$），则指数图 $[G \to H]$ 的顶点集是 $\Hom_{\mathbf{Grph}}(G \times \mathrm{No}, H)$（即从 $G$ 顶点集到 $H$ 顶点集的普通函数，而非图同态！），边集是 $\Hom_{\mathbf{Grph}}(G \times \mathrm{Ar}, H)$。此外，用于编程语言指称语义的 $\omega$-完备偏序集（$\omega$-CPO）与连续映射范畴也是 CCC（尽管严格 $\omega$-CPO 与严格连续映射子范畴不是）。
+4. **经典反例：$\Vect_k$ 不是笛卡尔闭范畴！**$\Vect_k$ 的有限积是直和 $\oplus$，终对象是零空间 $\{0\}$，同时 $\{0\}$ 也是始对象。假如 $\Vect_k$ 是 CCC，则对任意向量空间 $B$，左伴随 $(- \oplus B)$ 必保持始对象，导致 $\{0\} \oplus B \cong \{0\}$——对 $B \ne \{0\}$ 显然荒谬！虽然线性映射空间 $\Hom_k(V, W)$ 本身是向量空间，但它的左伴随是**张量积** $- \otimes_k V$ 而非笛卡尔积 $- \oplus V$，因此 $\Vect_k$ 是**幺半闭范畴**而非笛卡尔闭范畴！
 
 > [!IMPORTANT] 定理 9.3（预层范畴是笛卡尔闭范畴）
 > 对任意小范畴 $\mathcal{A}$，其预层范畴 $\widehat{\mathcal{A}} \coloneqq \operatorname{Fun}(\mathcal{A}^{\mathrm{op}}, \mathbf{Set})$ 是笛卡尔闭范畴，其中两预层 $Y, Z \in \widehat{\mathcal{A}}$ 的指数预层 $Z^Y$ 显式定义为：
@@ -142,12 +141,11 @@ Alonzo Church 在 1930 年代创立的 $\lambda$-演算是函数式编程的语�
 > 1. **类型形成**：存在单位类型 $1$；若 $A, B$ 为类型，则有积类型 $A \times B$ 与函数类型 $[A \to B]$。
 > 2. **项形成**：
 >
-> - 3. 存在常量项 $* \colon 1$；对每个类型 $A$ 有可数多个变量 $x_i^A \colon A$；
-> 4. 若 $a \colon A,\; b \colon B$，则有配对 $(a, b) \colon A \times B$；若 $c \colon A \times B$，则有投影 $\pi_1(c) \colon A,\; \pi_2(c) \colon B$；
-> 5. **函数应用**：若 $f \colon [A \to B]$ 且 $a \colon A$，则有项 $f\,a \colon B$；
-> 6. **$\lambda$-抽象**：若 $x \colon A$ 为变量且 $\varphi(x) \colon B$ 为项，则有项 $(\lambda x \in A.\,\varphi(x)) \colon [A \to B]$（其中 $x$ 成为约束变量）。
->
-> 7. **核心等式公理**（除自反、对称、传递、上下文弱化及合同律外）：
+> - 存在常量项 $* \colon 1$；对每个类型 $A$ 有可数多个变量 $x_i^A \colon A$；
+> - 若 $a \colon A,\; b \colon B$，则有配对 $(a, b) \colon A \times B$；若 $c \colon A \times B$，则有投影 $\pi_1(c) \colon A,\; \pi_2(c) \colon B$；
+> - **函数应用**：若 $f \colon [A \to B]$ 且 $a \colon A$，则有项 $f\,a \colon B$；
+> - **$\lambda$-抽象**：若 $x \colon A$ 为变量且 $\varphi(x) \colon B$ 为项，则有项 $(\lambda x \in A.\,\varphi(x)) \colon [A \to B]$（其中 $x$ 成为约束变量）。
+> 3. **核心等式公理**（除自反、对称、传递、上下文弱化及合同律外）：
 >
 > $$
 > \begin{aligned}
@@ -216,8 +214,8 @@ $$
 - 再引入析取 $A \vee B$ 与假命题 $\bot$（空前提爆炸原理 $\mathrm{absurd} \colon \bot \to A$），就得到了有限余积；
 - 引入**逻辑蕴涵** $A \Rightarrow B$ 后，CCC 的指数公理直接对应自然演绎中蕴涵的两条核心推理规则：
   
-1. - 求值态射 $\operatorname{ev} \colon (A \Rightarrow B) \wedge A \to B$ 正是**肯定前件律（Modus Ponens）**：“若 $A \Rightarrow B$ 且 $A$ 成立，则 $B$ 成立”；
-- 柯里化对应 $\frac{f \colon C \wedge A \to B}{\lambda f \colon C \to (A \Rightarrow B)}$ 正是自然演绎的**蕴涵引入规则（演绎定理）**：“若在假设 $C$ 与 $A$ 下可证 $B$，则在假设 $C$ 下可证 $A \Rightarrow B$”！
+1. 求值态射 $\operatorname{ev} \colon (A \Rightarrow B) \wedge A \to B$ 正是**肯定前件律（Modus Ponens）**：“若 $A \Rightarrow B$ 且 $A$ 成立，则 $B$ 成立”；
+2. 柯里化对应 $\frac{f \colon C \wedge A \to B}{\lambda f \colon C \to (A \Rightarrow B)}$ 正是自然演绎的**蕴涵引入规则（演绎定理）**：“若在假设 $C$ 与 $A$ 下可证 $B$，则在假设 $C$ 下可证 $A \Rightarrow B$”！
 
 由此建立起直觉主义逻辑、简单类型 $\lambda$-演算与双笛卡尔闭范畴之间的 **Curry–Howard–Lambek 对应**：
 

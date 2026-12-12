@@ -1,0 +1,78 @@
+\section*{第 19 章}
+
+\begin{solution}[\ref{ex:ch19-1}]
+\textbf{两个参数有相同观测分布时，两点法给什么结论？}
+
+总变差为零，故风险至少 $a^2/2$。
+任何检验的两类错误概率之和均为一，再多同分布的观测也无济于事。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch19-2}]
+\textbf{计算两个等方差一维正态分布的 KL 散度。}
+
+把对数密度相减，归一化常数消失。
+对第一分布求期望，两项共同方差抵消，留下 $(\mu_1-\mu_2)^2/(2\sigma^2)$。
+独立重复 $n$ 次时对数比相加，结果乘 $n$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch19-3}]
+\textbf{证明线性单位球函数族的经验符号复杂度至多为 $\lVert X\rVert_F/n$。}
+
+上确界为 $\lVert X^T\sigma\rVert/n$，沿该向量归一化即可取到。
+用均方根控制均值，再用独立零均值符号消去交叉项，得到该界。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch19-4}]
+\textbf{为何一维实轴上的阈值分类器 VC 维为一？}
+
+右侧输出一的阈值对单点能实现两种标记。
+两个有序点只能产生单调标记，缺少左一右零的情形，故不能打散。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch19-5}]
+\textbf{从条件熵证明本章的 Fano 界。}
+
+令错误指示为 $E$，估计为观测的函数。
+链式法则给 $H(J\mid X)\le H(E\mid X)+H(J\mid E,X)$。
+首项至多为 $\log2$。
+正确时指标已知，错误时最多余 $M-1$ 种，故次项至多为 $\Pr(E=1)\log M$。
+再用 $H(J\mid X)=\log M-I(J;X)$ 移项。
+
+若希望判断小规模问题中下界损失了多少，可以暂时保留错误指示的实际熵。
+记错误概率为 $p_e$，二元熵为 $h(t)=-t\log t-(1-t)\log(1-t)$，端点按连续性取值。
+由条件熵不超过无条件熵，且错误时真指标不能等于报告值，得到
+\[
+\log M-I(J;X)\le h(p_e)+p_e\log(M-1).
+\]
+这是关于错误率的隐式不等式。
+在 $0<t<1-1/M$ 上，右侧函数的导数为 $\log((1-t)(M-1)/t)>0$，因而可在这段上用二分法反求下界。
+
+例如 $M=2$ 且观测与指标独立时，左侧为 $\log2$，右侧简化成 $h(p_e)$。
+二元熵只有在 $p_e=1/2$ 时达到这个值，正好还原随机猜测的错误率。
+若过早将二元熵换成常数并把 $\log(M-1)$ 放大成 $\log M$，此例只能得到零下界。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch19-6}]
+\textbf{结合“核对均值风险与线性函数族的符号复杂度”程序，固定 $d$，让样本量从二十逐次加倍至三百二十，估计风险的对数斜率并与下界比较。}
+
+将每组风险取对数，对 $\log n$ 作一次最小二乘拟合。
+样本均值风险 $d/n$ 与立方体下界 $d\Phi(-1)/n$ 的理论斜率同为负一。
+每组独立模拟数千次，检查估计斜率与负一相差小于 $0.05$。
+\end{solution}
+
+\begin{pythoncode}
+import numpy as np
+from scipy.special import ndtr
+rng = np.random.default_rng(18)
+n = np.array([20,40,80,160,320])
+risk = []
+d = 12
+for k in n:
+    e = rng.normal(size=(5000,d))/np.sqrt(k)
+    risk.append((e*e).sum(1).mean())
+lower = d*ndtr(-1)/n
+assert np.all(risk > lower)
+for r in (risk,lower):
+    m,b = np.polyfit(np.log(n),np.log(r),1)
+    assert abs(m+1) < .05
+\end{pythoncode}

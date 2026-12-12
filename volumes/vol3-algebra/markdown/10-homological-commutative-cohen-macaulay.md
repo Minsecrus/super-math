@@ -580,13 +580,13 @@ end KoszulMirror
 
 ## 本章习题
 
-1. **10.1** **[基础]** 
+1. **10.1** **[基础]**
     在 $k[x,y,z]$ 中，(a) 验证 $x, y(1-x), z(1-x)$ 是正则序列而 $y(1-x), z(1-x), x$ 不是；(b) 说明两者的 Koszul 复形同构，因而都有 $H_1 = 0$；(c) 证明在局部环 $k[x,y,z]_{(x,y,z)}$ 中两种次序都是正则序列，并指出 (a)(b) 与定理 10.10 不矛盾的原因。
-2. **10.2** **[基础]** 
+2. **10.2** **[基础]**
     设 $A = k[x,y]_{(x,y)}$，$M = A/(x^2, xy)$。(a) 证明 $\operatorname{depth} M = 0$；(b) 验证 $0 \to A \xrightarrow{(y,\, -x)^{\mathsf T}} A^2 \xrightarrow{(x^2,\ xy)} A \to M \to 0$ 是 $M$ 的极小自由分解；(c) 用 (a)(b) 验证 Auslander–Buchsbaum 公式，并求 $\operatorname{Ass}_A M$。
-3. **10.3** **[进阶]** 
+3. **10.3** **[进阶]**
     设 $B = k[t^2, t^3]$ 与 $C = k[t^3, t^4, t^5]$ 为 $k[t]$ 的子环，分别在由 $t$ 的正次幂生成的极大理想处局部化。(a) 证明二者都是一维 Cohen–Macaulay 局部整环，且 $B \cong k[x,y]_{(x,y)}/(y^2 - x^3)$；(b) 分别计算 Artin 环 $B/t^2B$ 与 $C/t^3C$ 的基座维数；(c) 由定理 10.43 判断 $B$ 是 Gorenstein 环而 $C$ 不是。
-4. **10.4** **[进阶]** 
+4. **10.4** **[进阶]**
     设 $S = k[x_1, \dots, x_n]$ 为标准分次多项式环，$f_1, \dots, f_r$ 是次数分别为 $d_1, \dots, d_r$ 的齐次正则序列。利用 Koszul 分解证明 Hilbert 级数
     
 $$
@@ -594,7 +594,7 @@ H_{S/(f_1, \dots, f_r)}(t) = \frac{\prod_{i=1}^r (1 - t^{d_i})}{(1 - t)^n},
 $$
 
     并推出当 $r = n$ 时 $\dim_k S/(f_1, \dots, f_n) = d_1 d_2 \cdots d_n$。
-5. **10.5** **[挑战]** 
+5. **10.5** **[挑战]**
     （**Rees 引理与型**）设 $(A, {\mathfrak{m}}, \kappa)$ 为 Noether 局部环，$M$ 为有限模，$N$ 为 $A$-模。(a) 设 $x \in \operatorname{Ann} N$ 同时是 $A$ 与 $M$ 上的非零因子，证明 $\operatorname{Hom}_A(N, M) = 0$，且对一切 $i \ge 0$ 有 $\operatorname{Ext}^{i+1}_A(N, M) \cong \operatorname{Ext}^i_{A/xA}(N, M/xM)$（提示：两边都是 $A/xA$-模范畴上的反变 $\delta$-函子，比较 $i = 0$ 的情形，并验证 $i \ge 1$ 时左边在自由 $A/xA$-模上为零）。(b) 不假设诸元素是 $A$ 上的非零因子，直接用长正合列证明：若 $x_1, \dots, x_r \in \operatorname{Ann} N$ 是 $M$-正则序列，则 $\operatorname{Ext}^i_A(N, M) = 0$（$i < r$）且 $\operatorname{Ext}^r_A(N, M) \cong \operatorname{Hom}_A(N, M/(\mathbf x)M)$。(c) 设 $A$ 为维数 $d$ 的 Cohen–Macaulay 局部环、$\mathbf x$ 为参数系，证明 $\operatorname{Ext}^d_A(\kappa, A)$ 同构于 $A/(\mathbf x)$ 的基座，从而基座维数与参数系的选取无关。
-6. **10.6** **[编程]** 
+6. **10.6** **[编程]**
     推广第 10.4 节的脚本到四个变量 $x, y, z, w$。(a) 对扭三次曲线的理想 $I = (xz - y^2,\ xw - yz,\ yw - z^2)$ 计算三个生成元的 Koszul 同调在次数 $0 \le t \le 7$ 的维数，验证在这些次数中 $H_2 = H_3 = 0$ 而 $H_1 \ne 0$；再证明 $xz - y^2,\ xw - yz$ 是 $I$ 中的正则序列，结合定理 10.13 得 $\operatorname{depth}_I S = 2$；最后说明这三个生成元不构成正则序列，且 $I$ 不能由 $2$ 个元素生成（提示：考虑 $\dim_k I/{\mathfrak{m}} I$，${\mathfrak{m}} = (x, y, z, w)$）；(b) 对 $(x^2, y^2, z^2, w^2)$ 验证 Koszul 复形正合，$H_0$ 的各次维数为 $1, 4, 6, 4, 1$，并与习题 10.4 的公式对照。

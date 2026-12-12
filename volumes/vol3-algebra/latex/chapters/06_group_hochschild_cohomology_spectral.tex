@@ -433,7 +433,7 @@
   对定理~\ref{thm:ch6-lhs} 的谱序列应用命题~\ref{prop:ch6-five-term} (2) 与 (3)。后者也完成了定理~\ref{thm:ch6-inf-res} (2) 的证明。
 \end{proof}
 
-拓扑上，$H^n(G, \Z)$ 是分类空间 $BG$ 的上同调，LHS 谱序列是纤维化 $BN \to BG \to B(G/N)$ 的 Serre 谱序列（卷四·第~11 章）。
+把 $G$ 视为离散群时，分类空间 $BG$ 是 $K(G,1)$（卷四·第~14 章）。此时 $H^n(G,\Z)\cong H^n(BG;\Z)$。纤维化 $BN \to BG \to B(G/N)$ 的 Serre 谱序列（卷四·第~11 章）给出 LHS 谱序列，其中要保留商群对纤维上同调的作用。
 
 \subsection{\texorpdfstring{算例：$\Z/p^2$ 与 $\Z/p \times \Z/p$}{算例：Z/p2 与 Z/p x Z/p}}
 
@@ -592,7 +592,7 @@ theorem section_hom_iff (f : G -> M) :
     \item \textbf{群扩张}：交换核、作用给定的扩张 $1 \to M \to E \to G \to 1$ 在等价下由 $H^2(G, M)$ 中的类完全分类，可裂扩张对应 $0$；可裂扩张中补群的共轭类由 $H^1(G, M)$ 完全分类；非交换核的扩张另有 $H^3(G, Z(N))$ 中的障碍。互素情形 $H^n = 0$ 给出 Schur--Zassenhaus 定理的交换核情形（习题~6.3，第~2.2 节）。
     \item \textbf{代数形变}：无穷小形变在等价下由 $\HH^2(A)$ 分类，延拓的障碍在 $\HH^3(A)$，$\HH^2(A) = 0$ 蕴含刚性；$\HH^1$ 是外导子，$\HH^0$ 是中心。可分代数（如 $M_n(k)$、$\Char k$ 不整除 $|G|$ 时的 $k[G]$、可分域扩张）对一切系数满足 $\HH^{\ge 1} = 0$；光滑交换代数的 $\HH^\bullet$ 由 HKR 定理给出为多向量场。交换代数的形变与余切复形见第~17 章。
     \item \textbf{计算工具}：$H^n = \Ext^n$（第~5.3 节）可由标准分解、周期分解或 Koszul 分解计算；循环群上同调 $2$-周期；有限群上同调被 $|G|$ 零化；LHS 谱序列与五项正合列把 $G$ 的上同调拆成 $N$ 与 $G/N$ 的上同调，但 $E_\infty$ 只确定分次对象。
-    \item \textbf{跨章接口}：$H^1(\Gal(L/K), L^\times) = 0$ 即 Hilbert 定理 90（第~8.2 节）；$H^2(\Gal(L/K), L^\times)$ 是相对 Brauer 群，循环情形化为范数商，是类域论的上同调表述（第~11.3 节）；导出函子、导出范畴与谱序列的范畴背景见卷一·第~10、17 章；$H^n(G, \Z) = H^n(BG; \Z)$ 与 Serre 谱序列见卷四·第~11 章。
+    \item \textbf{跨章接口}：$H^1(\Gal(L/K), L^\times) = 0$ 即 Hilbert 定理 90（第~8.2 节）；$H^2(\Gal(L/K), L^\times)$ 是相对 Brauer 群，循环情形化为范数商，是类域论的上同调表述（第~11.3 节）；导出函子与导出范畴分别见卷一·第~10、17 章。Serre 谱序列与分类空间 $BG$ 分别见卷四·第~11、14 章。
   \end{itemize}
 \end{masterbox}
 

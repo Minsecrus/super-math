@@ -1,0 +1,78 @@
+\section*{第 16 章}
+
+\begin{solution}[\ref{ex:ch16-1}]
+\textbf{自环概率很大时，细致平衡能否单独保证混合？}
+
+不能。
+恒等矩阵对任意正分布都满足细致平衡，但链一直停在初态，不可约条件失效。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch16-2}]
+\textbf{目标权重为一和三，提议总是切换状态。
+求接受率。}
+
+从第一态到第二态的比为三，全接受。
+反向比为三分之一，以三分之一概率接受。
+两个方向的平稳流都为四分之一。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch16-3}]
+\textbf{推导标准高斯 ULA 的平稳方差。}
+
+若方差为 $v$ 且创新项独立，则下一步方差为 $(1-h)^2v+2h$。
+令两者相等并要求 $\vert1-h\vert<1$，解得 $v=1/(1-h/2)$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch16-4}]
+\textbf{验证 ELBO 恒等式。}
+
+将联合密度分解为 $p(x)p(z\mid x)$，取 $q$ 期望。
+$\log p(x)$ 可移出期望，剩余为负相对熵。
+需 $q$ 对后验绝对连续并使积分有定义。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch16-5}]
+\textbf{若二维目标为单位边缘方差、相关系数 $r$ 的中心高斯，求平均场高斯的最优方差。}
+
+设 $\vert r\vert<1$，精度矩阵对角元均为 $1/(1-r^2)$。
+均值的二次型在零处最小。
+独立因子中每个方差 $v$ 的目标项为 $(v/(1-r^2)-\log v)/2$，求导得 $v=1-r^2$。
+相关性强时会低估边缘不确定性。
+
+把目标联合密度记为 $p$，独立近似记为 $q=q_1q_2$。
+上面求解的是变分推断中常用的 $\mathrm{KL}(q\Vert p)$。
+若把两个分布交换位置，答案也随之改变。
+记 $p_1,p_2$ 为真实边缘密度，在对数比中插入它们的乘积，得到
+\[
+\mathrm{KL}(p\Vert q_1q_2)
+=\mathrm{KL}(p\Vert p_1p_2)
++\sum_{i=1}^2\mathrm{KL}(p_i\Vert q_i).
+\]
+第一项与候选无关，后两项在分别取真实边缘时同时为零。
+本题的两个边缘都是标准正态，故换序后的最优方差都是一。
+
+例如取 $r=4/5$，原方向的最优方差只有 $9/25$，恰等于给定另一坐标后的条件方差。
+从几何上看，独立抽取的两坐标无法一起沿高相关的斜向区域移动。
+为了减少落在联合密度很低处的概率，原方向会压缩两个坐标各自的波动范围。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch16-6}]
+\textbf{结合“以高斯模型分离有效样本量与离散偏差”程序，将步长改成 $1.5$，解释有效样本量为何可能超过实际步数。}
+
+平稳自相关为 $(-1/2)^k$，几何级数给放大因子 $1/3$，故估计均值的渐近有效样本量为步数的三倍。
+用程序可核对方差已升至四，这一增益仅相对于同一偏移分布的独立采样。
+\end{solution}
+
+\begin{pythoncode}
+import numpy as np
+rng = np.random.default_rng(3)
+x = 2*rng.normal(size=6000)
+avg = np.zeros_like(x)
+for _ in range(500):
+    x = -.5*x+np.sqrt(3)*rng.normal(size=x.size)
+    avg += x/500
+tau = 500*avg.var()/x.var()
+assert abs(x.var()-4.) < .2
+assert abs(tau-1/3) < .04
+assert 500/tau > 500
+\end{pythoncode}

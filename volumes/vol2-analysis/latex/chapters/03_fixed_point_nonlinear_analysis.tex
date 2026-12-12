@@ -90,7 +90,7 @@
 
 \subsection{Schauder 与 Leray--Schauder 不动点定理}
 
-当算子 $T$ 不再压缩距离，我们转向拓扑与紧致性。卷一·定理~3.3 已用基本群 $\pi_1$ 函子性证出二维 Brouwer 不动点定理；一般维数中，任意紧凸体 $D^n$ 上的连续自映射 $T : D^n \to D^n$ 必有不动点（高维映射度证明见卷四·第~1 章）。Julius Schauder 用有限维逼近将其推广到无穷维 Banach 空间。
+当算子 $T$ 不再压缩距离，我们转向拓扑与紧致性。卷一·定理~3.3 用基本群 $\pi_1$ 的函子性证明了二维 Brouwer 不动点定理。一般维数下，闭单位球 $D^n$ 的光滑自映射必有不动点（见卷四·习题~1.4(b) 及其解答）。对连续自映射 $T$，取多项式映射 $P_j$ 使 $\|P_j-T\|_\infty\le 1/j$，则 $P_j/(1+1/j)$ 是光滑自映射且一致趋于 $T$。由紧性，各近似映射的不动点有收敛子列，其极限即为 $T$ 的不动点。对任一非空紧凸集，可先取包住它的闭球，再将自映射与到该集的最近点投影复合，便归结到闭球情形。Schauder 用有限维逼近将这一结论推广到 Banach 空间。
 
 \begin{theorem}[Schauder 不动点定理]\label{thm:ch3-schauder}
   \idxtarget{idx:schauder_fixed_point}设 $X$ 为 Banach 空间，$K \subseteq X$ 为非空\textbf{紧致凸}子集，$T : K \to K$ 连续。则 $T$ 在 $K$ 中至少存在一个不动点。
@@ -254,7 +254,7 @@
   \[
     F(x, y) = 0 \iff y = g(x),
   \]
-  且导数满足\textbf{隐式微分公式}（直供卷六·第~13 章伴随灵敏度与双层优化）：
+  且导数满足\textbf{隐式微分公式}（直供卷六·第~1、9 章的隐式微分和伴随灵敏度分析）：
   \[
     Dg(x) = -\bigl[D_y F(x, g(x))\bigr]^{-1} \circ D_x F(x, g(x)).
   \]
@@ -358,7 +358,7 @@ if __name__ == "__main__":
   \begin{itemize}[leftmargin=1.6em]
     \item \textbf{硬分析与定量算法视角}：Banach 压缩映射不仅证明存在唯一性，更给出显式几何收敛速率与 Bielecki 指数加权范数技巧；Neumann 级数则把线性扰动的定量逆界直接注入反函数定理。
     \item \textbf{软分析与拓扑度视角}：当压缩性缺失时，Schauder 投影把无穷维紧凸映射化归为有限维 Brouwer 定理，而 Leray--Schauder 择一将非线性 PDE 的存在性问题转化为建立一致先验估计。
-    \item \textbf{几何与优化接口（卷四 Ch.~1 / 卷六 Ch.~13）}：Fr\'echet 微分、隐函数微分公式 $Dg = -(D_y F)^{-1} D_x F$ 与常秩定理直接应用于流形几何的正则子流形刻画，以及科学计算中的隐式自动微分与伴随灵敏度法。
+    \item \textbf{几何与优化接口（卷四 Ch.~1 / 卷六 Ch.~1、9）}：Fr\'echet 微分、隐函数微分公式 $Dg = -(D_y F)^{-1} D_x F$ 与常秩定理直接应用于流形几何的正则子流形刻画，以及科学计算中的隐式自动微分与伴随灵敏度法。
   \end{itemize}
 \end{masterbox}
 

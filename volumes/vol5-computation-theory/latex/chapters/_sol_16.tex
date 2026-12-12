@@ -1,0 +1,56 @@
+\section*{第 16 章}
+
+\begin{solution}[\ref{ex:ch16-1}]
+\textbf{验证扩散算子自逆。}
+
+令 $P=ss^*$，因 $P^2=P$，故 $(2P-I)^2=4P^2-4P+I=I$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch16-2}]
+\textbf{求二阶最大混态的熵。}
+
+两个本征值均为二分之一，各贡献半比特，共一比特。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch16-3}]
+\textbf{四个候选做两次搜索的成功率是多少？}
+
+$\theta=\pi/6$，两次后角为 $5\pi/6$，成功率退到四分之一。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch16-4}]
+\textbf{列出三位重复码的翻转症状。}
+
+按第一二位、第二三位异或排序，无错为零零，首位错为一零，中位错为一一，末位错为零一。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch16-5}]
+\textbf{证明两种非正交且不共线的纯态不能由同一酉操作克隆。}
+
+辅助空白态固定，输入内积模为 $r$。
+复制后的张量积内积模为 $r^2$。
+酉性要求 $r=r^2$，与 $0<r<1$ 矛盾。
+
+若装置还允许留下依赖于输入的工作寄存器，设两个最终工作态的内积模为 $s$。
+理想复制得到的两个输出寄存器各处于指定纯态，故二者与工作寄存器分离。
+整体内积模变成 $r^2s\le r^2$，仍然无法等于 $r$。
+两端恰好揭示限制所在。
+若 $r=0$，在已知正交基上，可把基向量的标号复制到初始化的寄存器。
+若 $r=1$，两者只差整体相位，本来就是同一物理态。
+对正交基复制标号的酉算子作用在线性叠加上，一般会给出纠缠态。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch16-6}]
+\textbf{结合“四维实振幅上的一次搜索”程序，将目标改为两个并解释一次迭代。}
+
+同时翻转两个分量后均值为零，扩散只改变整体符号。
+测量总成功率仍为一半，与 $\theta=\pi/4$ 的旋转公式一致。
+\end{solution}
+
+\begin{pythoncode}
+a = [-.5,-.5,.5,.5]
+m = sum(a)/len(a)
+b = [2*m-t for t in a]
+assert b==[-x for x in a]
+assert sum(x*x for x in b[:2])==.5
+\end{pythoncode}

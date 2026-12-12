@@ -442,12 +442,12 @@ if __name__ == "__main__":
 
 > [!NOTE] 多维视角贯通：测度微分、几何测度与对偶拓扑
 > - **测度求导与概率条件化**：Radon–Nikodym 定理不仅统一了实分析微积分基本定理与分布密度，在第 20 章中它更直接定义了一般 $\sigma$-代数上的**条件期望** $\mathbb{E}[X \mid \mathcal{G}]$，并在第 21 章驱动 Girsanov 测度变换。
-> - **非光滑几何与 PDE**：Hausdorff 测度、面积/余面积公式与 $\mathrm{BV}$ 有限周长集将微分几何方法推广到非光滑对象（呼应卷四·第 5 章极小曲面与第 15 章 Sobolev 嵌入），让水平集方法与全变差变分法获得严格的理论基础。
+> - **非光滑几何与 PDE**：Hausdorff 测度、面积/余面积公式与 $\mathrm{BV}$ 有限周长集将微分几何方法推广到非光滑对象（呼应卷四·第 5 章极小曲面与本卷第 15 章 Sobolev 嵌入），让水平集方法与全变差变分法获得严格的理论基础。
 > - **对偶与弱紧性框架**：Riesz–Markov–Kakutani 表示将测度接入 Banach 对偶框架（第 11 章），而 Portmanteau 与 Prokhorov 定理为概率极限定理（第 19 章）及最优传输理论（卷六）提供了必不可少的弱紧性工具。
 
 ## 本章习题
 
-1. **5.1** **[基础]** 
+1. **5.1** **[基础]**
     设 $\nu$ 为 $(X, \mathcal{F})$ 上的有限符号测度。直接由 Hahn–Jordan 分解（定理 5.2）证明对偶刻画：
     
 $$
@@ -455,7 +455,7 @@ $$
 $$
 
     其中 $\int_X f\,\mathrm{d}\nu \coloneqq \int_X f\,\mathrm{d}\nu^+ - \int_X f\,\mathrm{d}\nu^-$。
-2. **5.2** **[基础]** 
+2. **5.2** **[基础]**
     **（Radon–Nikodym 链式法则）** 设 $\lambda, \nu, \mu$ 为 $(X, \mathcal{F})$ 上的 $\sigma$-有限正测度，满足 $\lambda \ll \nu \ll \mu$。证明 $\lambda \ll \mu$ 且几乎处处成立链式法则
     
 $$
@@ -463,9 +463,9 @@ $$
 $$
 
     特别地，若 $\nu \ll \mu$ 与 $\mu \ll \nu$ 同时成立，证明 $\frac{\mathrm{d}\mu}{\mathrm{d}\nu} = \bigl(\frac{\mathrm{d}\nu}{\mathrm{d}\mu}\bigr)^{-1}$ $\mu$-a.e.。
-3. **5.3** **[进阶]** 
+3. **5.3** **[进阶]**
     考察 $\mathbb{R}^2$ 中的 **Sierpi\'nski 垫片** $S$：从边长为 $1$ 的闭等边三角形出发，每步将每个小三角形分为 $4$ 个边长减半的全等子三角形并挖去中心开三角形，取无穷交集。仿照例 5.8，结合自相似概率测度与质量分布原理，严格证明 $\dim_{\mathcal{H}}(S) = \frac{\ln 3}{\ln 2}$。
-4. **5.4** **[进阶]** 
+4. **5.4** **[进阶]**
     **（由等周不等式推出尖锐 $L^1$ Sobolev 不等式）** 设 $n \ge 2$，已知整体等周不等式 $m^n(E)^{(n-1)/n} \le C_n P(E; \mathbb{R}^n)$（其中 $C_n = \frac{1}{n\omega_n^{1/n}}$）。对任意非负函数 $u \in C_c^\infty(\mathbb{R}^n)$，记分布函数 $V(t) \coloneqq m^n(\{u > t\})$，利用层蛋糕公式、单调函数微积分不等式
     
 $$
@@ -477,8 +477,8 @@ $$
 $$
 \|u\|_{L^{\frac{n}{n-1}}(\mathbb{R}^n)} \le \frac{1}{n\,\omega_n^{1/n}} \int_{\mathbb{R}^n} |\nabla u(x)|\,\mathrm{d} x.
 $$
-5. **5.5** **[挑战]** 
+5. **5.5** **[挑战]**
     (a) 设 $\mu_n, \mu \in \mathcal{P}(\mathbb{R})$ 对应的累积分布函数为 $F_n(x) \coloneqq \mu_n((-\infty, x])$ 与 $F(x) \coloneqq \mu((-\infty, x])$。利用 Portmanteau 定理 5.15 证明：$\mu_n \Rightarrow \mu$ 当且仅当在 $F$ 的每一个连续点 $x \in \mathbb{R}$ 处均有 $\lim_{n\to\infty} F_n(x) = F(x)$。
     (b) 若 $\{\mu_n\} \subseteq \mathcal{P}(\mathbb{R})$ 满足一致 $p$ 阶矩界 $\sup_{n \ge 1} \int_\mathbb{R} |x|^p\,\mathrm{d}\mu_n(x) \le M < \infty$（某 $p > 0$），证明 $\{\mu_n\}$ 胎紧，从而由 Prokhorov 定理必含弱收敛子列。
-6. **5.6** **[编程]** 
+6. **5.6** **[编程]**
     编写 Python 脚本完成两项计算实验：(a) 利用 Cantor 测度自相似律（例 5.6(iii)）推导出精确矩递推式 $M_m = \int_0^1 x^m\,\mathrm{d}\mu_\varphi$，求出 $m = 1, \dots, 6$ 的解析值并与 $k=12$ 阶中点原子逼近误差逐项对照；(b) 对指数分布 $\mathrm{Exp}(1)$ 生成 $N \in \{100, 400, 1600, 6400\}$ 的经验样本（每规模重复 $30$ 次取均值），利用分位数积分 $W_1 = \int_0^1 |F_N^{-1}(u) - F^{-1}(u)|\,\mathrm{d} u$ 验证 $\sqrt{N}\,W_1$ 趋于稳定常数。

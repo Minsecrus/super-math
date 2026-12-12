@@ -595,19 +595,19 @@ print("odd primes p < 200 with Phi_8 irreducible mod p:", bad)
 > - **完全不变量**。有限域由元素个数 $q = p^n$ 完全分类；在固定的 $\overline{{\mathbb{F}}}_p$ 中 ${\mathbb{F}}_{p^m} \subseteq {\mathbb{F}}_{p^n} \iff m \mid n$，${\mathbb{F}}_q$ 的 $n$ 次扩张唯一，Galois 群为 $\langle\operatorname{Frob}_q\rangle \cong {\mathbb{Z}}/n$。代数闭域由特征与在素域上的超越次数完全分类。有限生成扩张的超越次数就是几何维数（第 9.3 节）。
 > - **Galois 对应**。有限 Galois 扩张 $L/K$ 的中间域格与 $\operatorname{Gal}(L/K)$ 的子群格反序同构；$K$-同构的中间域对应共轭子群，Galois 子扩张对应正规子群。对一般有限扩张 $|\operatorname{Aut}(L/K)| \le [L:K]$，等号成立当且仅当 $L/K$ 是 Galois 扩张；偏差来自不正规（以正规闭包补救）与不可分（由不可分次数度量，无法补救）。
 > - **分圆与 Frobenius**。$\operatorname{Gal}({\mathbb{Q}}(\zeta_n)/{\mathbb{Q}}) \cong ({\mathbb{Z}}/n)^\times$；对素数 $p \nmid n$，$\Phi_n$ 模 $p$ 的分解型由 $\operatorname{ord}_n(p)$ 决定。计数公式 $\sum_{d\mid n} dN_q(d) = q^n$ 是 $x^{q^n} - x$ 分解的直接推论。
-> - **跨章接口**。根式可解、Kummer 与 Artin–Schreier 理论、Hilbert 定理 90、无限 Galois 理论与 $\operatorname{Gal}(\overline{{\mathbb{F}}}_q/{\mathbb{F}}_q) \cong \widehat{\mathbb{Z}}$ 见第 8 章；数域、素理想分解与 Frobenius 元见第 11 章；平展代数与 Galois 集合的对应见第 13.3 节；有限域上多项式的无平方分解、不同次分解与等次分解见第 19.3 节；有限域算法以及 BCH 码、Reed–Solomon 码中的分圆陪集见卷五·第 17–18 章。
+> - **跨章接口**。根式可解、Kummer 与 Artin–Schreier 理论、Hilbert 定理 90、无限 Galois 理论与 $\operatorname{Gal}(\overline{{\mathbb{F}}}_q/{\mathbb{F}}_q) \cong \widehat{\mathbb{Z}}$ 见第 8 章；数域、素理想分解与 Frobenius 元见第 11 章；平展代数与 Galois 集合的对应见第 13.3 节；有限域上多项式的无平方分解、不同次分解与等次分解见第 19.3 节；有限域上的数论变换见卷五·第 17 章。BCH 码中的分圆陪集与 Reed–Solomon 码的多项式求值构造见卷五·第 18 章。
 
 ## 本章习题
 
-1. **7.1** **[基础]** 
+1. **7.1** **[基础]**
     设 $L/K$ 为有限扩张，$G = \operatorname{Aut}(L/K)$，$F = L^G$。利用 Artin 定理证明 $|G| = [L:F]$，从而 $|\operatorname{Aut}(L/K)|$ 整除 $[L:K]$。求 $\operatorname{Aut}({\mathbb{Q}}(\sqrt[4]2)/{\mathbb{Q}})$，并验证它的阶整除 $4$ 但不等于 $4$。
-2. **7.2** **[基础]** 
+2. **7.2** **[基础]**
     考虑 ${\mathbb{F}}_{64} = {\mathbb{F}}_{2^6}$。(a) 列出它的全部子域及包含关系；(b) 求满足 ${\mathbb{F}}_2(\alpha) = {\mathbb{F}}_{64}$ 的元素 $\alpha$ 的个数；(c) 由 (b) 推出 $N_2(6) = 9$，并与公式 (定理 7.48) 对照。
-3. **7.3** **[进阶]** 
+3. **7.3** **[进阶]**
     设 $E/F$ 是有限 Galois 扩张，$G = \operatorname{Gal}(E/F)$，$H \le G$，$L = E^H$。证明 $\operatorname{Aut}(L/F) \cong N_G(H)/H$，其中 $N_G(H)$ 为 $H$ 在 $G$ 中的正规化子；由此重新得到“$L/F$ 是 Galois 扩张当且仅当 $H \trianglelefteq G$”。对例 7.42 中的 ${\mathbb{Q}}(\sqrt[3]2)$ 与例 7.43 中的 ${\mathbb{Q}}(\sqrt[4]2)$ 分别验证。
-4. **7.4** **[进阶]** 
+4. **7.4** **[进阶]**
     设 $p$ 为奇素数，$\zeta = e^{2\pi i/p}$，$G = \operatorname{Gal}({\mathbb{Q}}(\zeta)/{\mathbb{Q}}) \cong ({\mathbb{Z}}/p)^\times$，$H$ 为平方剩余构成的指数 $2$ 子群。令 $\eta_0 = \sum_{a \in H}\zeta^a$，$\eta_1 = \sum_{a \notin H}\zeta^a$（$a$ 跑遍 $({\mathbb{Z}}/p)^\times$），$g = \eta_0 - \eta_1 = \sum_{a=1}^{p-1}\bigl(\tfrac{a}{p}\bigr)\zeta^a$。(a) 证明 $\eta_0, \eta_1$ 被 $H$ 固定、被 $G \setminus H$ 交换，且 $\eta_0 + \eta_1 = -1$。(b) 证明 $g^2 = \bigl(\tfrac{-1}{p}\bigr)p$。（提示：$g^2 = \sum_{a,b}\bigl(\tfrac{ab}{p}\bigr)\zeta^{a+b}$，令 $b = ac$ 后先对 $a$ 求和。）(c) 推出 ${\mathbb{Q}}(\zeta)$ 唯一的二次子域是 ${\mathbb{Q}}(\sqrt{p^*})$，$p^* = (-1)^{(p-1)/2}p$，并与例 7.54(b) 对照。
-5. **7.5** **[挑战]** 
+5. **7.5** **[挑战]**
     （Steinitz 定理）(a) 证明有限扩张 $L/K$ 是单扩张当且仅当它只有有限多个中间域。（提示：若 $L = K(\gamma)$，中间域 $M$ 由 $m_{\gamma,M}$ 的系数在 $K$ 上生成，而 $m_{\gamma,M}$ 是 $m_{\gamma,K}$ 在 $L[x]$ 中的首一因子；反之，对无限的 $K$ 考察 $K(\alpha + c\beta)$，$c \in K$。）(b) 设 $K = {\mathbb{F}}_p(s, t)$，$s, t$ 在 ${\mathbb{F}}_p$ 上代数无关，$L = K(s^{1/p}, t^{1/p})$。证明 $[L:K] = p^2$，每个 $\gamma \in L$ 满足 $\gamma^p \in K$，从而 $L/K$ 不是单扩张；并直接验证 $c \in K$ 时 $K(s^{1/p} + c\,t^{1/p})$ 两两不同，构成无穷多个中间域。
-6. **7.6** **[编程]** 
+6. **7.6** **[编程]**
     用 SymPy 编写脚本：(a) 对 $p \in \{2, 3, 5, 7\}$ 与满足 $p^n \le 2500$ 的 $n$ 分解 $x^{p^n} - x$，检验 $\sum_{d\mid n} dN_p(d) = p^n$ 与公式 (定理 7.48)；(b) 对 $2 \le n \le 40$ 与素数 $p \le 50$（$p \nmid n$）检验定理 7.55；(c) 验证 $x^4 - 10x^2 + 1$ 模每个素数 $p < 1000$ 都可约，并用其 Galois 群 ${\mathbb{Z}}/2 \times {\mathbb{Z}}/2$ 解释；(d) 找出全部 $n \le 50$，使存在素数 $p < 1000$ 令 $\Phi_n$ 模 $p$ 不可约，并与“$({\mathbb{Z}}/n)^\times$ 是循环群当且仅当 $n = 1, 2, 4, \ell^k, 2\ell^k$（$\ell$ 为奇素数）”对照。

@@ -1,0 +1,75 @@
+\section*{第 6 章}
+
+\begin{solution}[\ref{ex:ch6-1}]
+\textbf{对四点信号 $(2,2,5,5)$ 完成两层 Haar 变换。}
+
+第一层平均项为 $2\sqrt2,5\sqrt2$，细节均为零。
+第二层总平均为七，差分为负三。
+平方和 $49+9=58$ 与原信号一致。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch6-2}]
+\textbf{为何程序拆成正负变量后目标等价？}
+
+写 $z=u-v$ 且 $u,v\ge0$。
+逐项有 $u_i+v_i\ge\lvert z_i\rvert$，取正负部分时等号成立。
+若某最优点两个分量同时为正，可一起减小而保持约束，矛盾。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch6-3}]
+\textbf{证明限制等距常数小于一可保证任意两个不同的 $s$ 稀疏向量读数不同，要求阶数为 $2s$。}
+
+它们的差 $v$ 非零且至多有 $2s$ 个非零坐标。
+故 $\lVert Av\rVert^2\ge(1-\delta)\lVert v\rVert^2>0$。
+这一结论只说明稀疏解唯一，尚未说明基追踪会选它。
+
+可以构造一组读数，使上述唯一性成立而基追踪选错。
+取 $s=1$，令 $A$ 的三列依次为
+\[
+a_1=(1/5,1/5)^T,\quad a_2=(1/2,0)^T,\quad a_3=(0,1/2)^T.
+\]
+任意两列都线性无关，且每个两列子阵的 Frobenius 范数平方至多为 $1/2$。
+所以相应的 Gram 矩阵最小特征值严格为正，最大特征值至多为 $1/2$。
+在有限个列对上取最小特征值的最小值 $\alpha>0$，二阶限制等距界可取 $\delta=1-\alpha<1$。
+
+现在用 $e_1$ 产生读数。
+因 $a_1=(2/5)a_2+(2/5)a_3$，向量 $(0,2/5,2/5)^T$ 也是可行解，一范数却只有 $4/5$。
+这说明允许候选使用更多坐标后，两个稀疏信号之间的距离保证不足以决定一范数最小者。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch6-4}]
+\textbf{对满秩正定 Gram 矩阵推导核岭回归系数方程。}
+
+代入展开后目标为 $\lVert Kc-y\rVert^2+\lambda c^TKc$。
+令导数为零，得 $K(Kc-y+\lambda c)=0$。
+左乘 $K^{-1}$ 即得，随后由严格凸性知极小点唯一。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch6-5}]
+\textbf{若零空间由全一向量张成，求能一致恢复的最大稀疏度。}
+
+对任意非零倍数，支撑内外的一范数分别与 $\lvert S\rvert$ 和 $n-\lvert S\rvert$ 成正比。
+严格不等价于 $2s<n$，故最大值为 $\lfloor(n-1)/2\rfloor$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch6-6}]
+\textbf{结合“把正负分量分开求解基追踪”程序，让矩阵第零列与第三列相同，解释程序为何不能再断言唯一恢复。}
+
+在算右端前赋值 $A[:,0]=A[:,3]$。
+把第三坐标的二移到第零坐标，测量值与一范数均不变。
+即便求解器碰巧输出原向量，$e_0-e_3$ 也已给出零空间性质失败的证据。
+\end{solution}
+
+\begin{pythoncode}
+import numpy as np
+rng = np.random.default_rng(7)
+A = rng.normal(size=(32,64))/np.sqrt(32)
+A[:,0] = A[:,3]
+x = np.zeros(64)
+x[[3,12,49]] = [2.,-1.,.5]
+z = x.copy()
+z[0],z[3] = x[3],0
+assert not np.array_equal(x,z)
+assert np.allclose(A@x,A@z)
+assert abs(x).sum() == abs(z).sum()
+\end{pythoncode}

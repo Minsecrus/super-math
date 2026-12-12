@@ -605,7 +605,7 @@ def convert_chapter(tex_path: Path, ch_num, labels: Dict[str, str]) -> str:
         return sub.read_text(encoding="utf-8") if sub.exists() else ""
 
     raw = re.sub(
-        r"\\IfFileExists\{chapters/([A-Za-z0-9_]+\.tex)\}\{[^{}]*\}\{[^{}]*\}",
+        r"\\IfFileExists\{chapters/([A-Za-z0-9_]+\.tex)\}\{\\input\{chapters/[A-Za-z0-9_]+(?:\.tex)?\}\}\{\}",
         expand_subinput,
         raw,
     )
@@ -825,6 +825,8 @@ def convert_chapter(tex_path: Path, ch_num, labels: Dict[str, str]) -> str:
             out.append("\n## 本章习题\n")
             for idx, it in enumerate(items, 1):
                 prefix = f"**{ch_num}.{idx}** " if ch_num is not None else f"{idx}. "
+                # Preserve the exercise number when it contains a second list.
+                it = re.sub(r"(?m)^(\d+)\. (?!\*\*\[)", lambda m: "   (" + chr(96 + int(m[1])) + ") " if int(m[1]) <= 26 else m[0], it)
                 out.append(f"{idx}. {prefix}{it}")
         elif kind == "enumerate":
             for idx, it in enumerate(items, 1):
@@ -836,7 +838,7 @@ def convert_chapter(tex_path: Path, ch_num, labels: Dict[str, str]) -> str:
 
     for _ in range(3):
         text = re.sub(
-            r"\\begin\{(itemize|enumerate|exercises)\}(?:\[[^\]]*\])?(.*?)\\end\{\1\}",
+            r"\\begin\{(itemize|enumerate|exercises)\}(?:\[[^\]]*\])?((?:(?!\\begin\{(?:itemize|enumerate|exercises)\}).)*?)\\end\{\1\}",
             convert_list,
             text,
             flags=re.S,
@@ -919,6 +921,7 @@ def convert_chapter(tex_path: Path, ch_num, labels: Dict[str, str]) -> str:
         text = text.replace(f"@@CODE{idx}@@", val)
 
     text = re.sub(r"\n{3,}", "\n\n", text).strip() + "\n"
+    text = re.sub(r"(?m)^(\d+\. \*\*\d+\.\d+\*\* \*\*\[[^\]]+\]\*\*) +$", r"\1", text)
     return text
 
 

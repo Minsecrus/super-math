@@ -1,0 +1,211 @@
+\chapter{浮点算术、后向稳定性与自动微分}\label{ch:1}
+
+\begin{intuition}
+在计算器里输入 $\sqrt{1+x}-1$，令 $x=10^{-16}$。
+\idxtarget{idx:ch1-rounding}双精度舍入可能使第一步的和变成一，最后得到零。
+改算 $x/(\sqrt{1+x}+1)$ 却能保留几乎全部有效数字。
+这个例子中，输入的微小扰动本来只会引起同量级的相对变化。
+大误差来自运算顺序。
+\end{intuition}
+
+\section{浮点模型与问题的灵敏度}\label{sec:ch1-roundoff}
+
+\begin{definition}[浮点模型与问题的灵敏度]\label{def:ch1-roundoff}\idxtarget{idx:ch1-roundoff}
+\idxtarget{idx:ch1-significand-precision}IEEE 754 二进制格式的有效位数为 $p$。
+向最近值舍入、平局取偶时，在无溢出且精确结果处于正规数范围的条件下，基本运算满足 $\mathrm{fl}(z)=z(1+\delta)$，$\lvert\delta\rvert\le u=2^{-p}$。
+双精度 $p=53$，一上方的间距是 $2u$。
+若计算值 $\widehat y=f(x+\Delta x)$，最小可行相对扰动的下确界称为相对后向误差。
+\idxtarget{idx:ch1-relative-condition-number}对非零输入输出，可微映射的局部相对条件数是
+\[
+  \kappa=\lVert Df(x)\rVert\lVert x\rVert/\lVert f(x)\rVert .
+\]
+
+\idxtarget{idx:ch1-forward-error}一阶展开给出相对前向误差上界 $\kappa\eta+o(\eta)$，其中 $\eta$ 是可行相对扰动。
+\end{definition}
+
+\begin{theorem}[顺序求和的后向误差]\label{thm:ch1-roundoff}
+对 $n$ 个已存储的实数顺序求和，若上述模型逐步成立且 $(n-1)u<1$，计算结果可写成 $\sum_i x_i(1+\theta_i)$，其中 $\lvert\theta_i\rvert\le\gamma_{n-1}$，$\gamma_k=ku/(1-ku)$。
+\end{theorem}
+
+\begin{proof}
+每做一次加法，此前所有项和新加入项均乘该步的 $1+\delta$。
+将递推逐层展开，每项至多经历 $k=n-1$ 次舍入。
+乘积下界为 $(1-u)^k\ge1-ku$。
+上界为 $(1+u)^k\le(1-u)^{-k}\le1/(1-ku)$。
+两端与一的距离均不超过 $\gamma_k$。
+若精确和非零，将绝对误差除以和的绝对值，就出现放大因子
+\[
+  \sum_i\lvert x_i\rvert/\lvert\sum_i x_i\rvert .
+\]
+
+\end{proof}
+
+\section{相消与失去正交性}\label{sec:ch1-roundoff-1}
+
+给矩阵的每列都加一个共同的大分量。
+设 $a_j=e_1+\epsilon e_{j+1}$，$j=1,2,3$。
+经典 Gram–Schmidt 将新列对全部已算基向量一次投影。
+若 $1+\epsilon^2$ 舍入为一，则 $q_1$ 数值上等于 $a_1$。
+第二列消去首项后得到近似 $q_2=(e_3-e_2)/\sqrt2$。
+因 $q_2^Ta_3=0$，第三列归一化后近似 $(e_4-e_2)/\sqrt2$，与 $q_2$ 内积达到一半。
+修正算法每次都对剩余向量重新求内积，能看到第二次消去所需的分量。
+病态时还可再正交化，或改用第 2 章的反射。
+
+\section{沿计算图正向传递}\label{sec:ch1-roundoff-2}
+
+引入满足 $\varepsilon^2=0$ 的形式元。
+乘法规则为
+\[
+  (a+\varepsilon b)(c+\varepsilon d)=ac+\varepsilon(ad+bc) .
+\]
+
+\idxtarget{idx:ch1-chain-rule}把初始量设为 $x+\varepsilon v$，逐节点按链式法则运算，终点的系数即 $J_f(x)v$。
+沿单一方向只需携带一份切量。
+\idxtarget{idx:ch1-central-difference}中心差分则要选择步长，典型误差为 $O(h^2)+O(u/h)$，平衡时 $h$ 为 $u^{1/3}$ 量级。
+
+\section{沿计算图反向累积}\label{sec:ch1-roundoff-3}
+
+令 $a=x^2$，$b=ax$，$L=b+\sin a$。
+从 $\bar L=1$ 出发，先得到 $\bar b=1$ 和 $\bar a=\cos a$。
+经过乘法节点，$\bar x$ 增加 $a$，$\bar a$ 增加 $x$。
+最后平方节点两条入边各贡献 $x\bar a$。
+这里同一个值的所有下游贡献必须求和。
+\idxtarget{idx:ch1-reverse-mode}反向模式一次回扫得到标量目标对全部输入的梯度，保存中间值不足时，可在部分节点存档并在回扫时重算。
+
+\section{隐式层的导数}\label{sec:ch1-roundoff-4}
+
+若 $z=T(z,\theta)$，映射连续可微且在邻域内 $\lVert T_z\rVert\le q<1$，则 $I-T_z$ 由 Neumann 级数可逆。
+微分得 $(I-T_z)z_\theta=T_\theta$。
+对标量损失，先解 $(I-T_z)^T\lambda=\nabla_z L$，再算 $\nabla_\theta L+T_\theta^T\lambda$，第一项指固定状态的偏导。
+若 $z$ 是无约束最优点，则可对驻点方程求导，此时要检查 Hessian 可逆以及局部分支确实对应所选最优点。
+
+\section{三位十进制的舍入实验}\label{sec:ch1-roundoff-5}
+
+在只有三位十进制有效数字的机器上，设 $a=1.01$，$b=0.990$，$c=-1.00$。
+先算乘积得精确值 $0.9999$，舍入为 $1.00$，再加 $c$ 就得到零。
+\idxtarget{idx:ch1-fused-multiply-add}若使用融合乘加指令，乘积和加数先精确合并，最后只将 $-0.0001$ 舍入一次。
+在指数范围充足时，这个数可以精确表示。
+设想同样的相消发生在多项式求值中。
+每一步 Horner 递推为 $r_j=a_j+xr_{j+1}$，普通实现中每次递推先乘后加，最深项将经过两倍次数的舍入。
+用融合乘加可将最深项的误差因子从 $\gamma_{2n}$ 降到 $\gamma_n$。
+但当不同单项的和十分接近零时，系数的相对扰动仍会被放大，这与本章求和定理的最后一步完全相同。
+
+\section{点积检验与二阶方向导数}\label{sec:ch1-roundoff-6}
+
+怎样在不构造整个 Jacobian 的情形下检查前向和反向代码？
+任取输入方向 $v$ 与输出余向量 $w$，两套实现应满足 $w^T(Jv)=(J^Tw)^Tv$。
+例如 $F(x,y)=(xy,x+y^2)$，在 $(2,3)$ 取 $v=(1,-1)$ 与 $w=(2,1)$。
+前向得到 $(1,-5)$，点积为负三。
+反向得到 $(7,10)$，与 $v$ 内积也为负三。
+若两套程序共享同一个错误的局部规则，点积仍可能通过，因而还应对 $w^TF$ 作独立方向差分。
+对二次连续可微的标量损失，先反向生成梯度函数，再沿 $v$ 对梯度函数作前向微分，就得到 Hessian 向量积。
+这一步只需输出一个与参数同维的向量，适合第 3 章只要求矩阵乘向量的 Krylov 求解器。
+
+\section{计算与诊断}\label{sec:ch1-roundoff-check}
+
+
+\begin{pitfall}[舍入与分支]
+自动微分按程序执行路径传播实函数的局部导数。
+一个按容差提前退出的求解器在某处只迭代一步，就可能返回一步迭代的导数。
+该值与精确不动点的导数是否接近，仍要看残差、导数迭代与逆算子范数。
+\end{pitfall}
+
+\begin{masterbox}[前后联系]
+卷二第 3 章的压缩映射给出状态误差界 $\lVert z-z_*\rVert\le\lVert z-T(z)\rVert/(1-q)$。
+第 9 章将同一个转置线性系统用于偏微分方程约束的反演。
+\end{masterbox}
+
+\begin{codemirror}[手写标量计算图的回扫并与 JAX 核对]
+\begin{pythoncode}
+import math
+import jax
+import jax.numpy as jnp
+jax.config.update("jax_enable_x64", True)
+x = 0.7
+a = x*x
+edges = [
+    [],
+    [(0,x),(0,x)],
+    [(1,x),(0,a)],
+    [(1,math.cos(a))],
+    [(2,1.),(3,1.)]
+]
+bar = [0.,0.,0.,0.,1.]
+for i in reversed(range(len(edges))):
+    for j,w in edges[i]:
+        bar[j] += bar[i]*w
+def loss(t):
+    return t**3 + jnp.sin(t*t)
+d = jax.grad(loss)(x)
+assert abs(bar[0]-d) < 1e-13
+\end{pythoncode}
+\end{codemirror}
+
+
+\section{把三个极大的对数权重归一化}\label{sec:ch1-roundoff-case}
+
+三个候选模型对同一批数据给出的对数权重为 $x=(1000,999,998)$。
+它们的绝对值依赖记录时选取的共同基准，推断时只关心各自所占比例。
+记 $Z=\sum_i e^{x_i}$，所求概率为 $p_i=e^{x_i}/Z$。
+若先调用指数函数，双精度下三个分子都会溢出。
+把每项除以三者之和将遇到无穷大除以无穷大，尽管精确答案明明在零与一之间。
+
+
+取 $m=\max_i x_i$，从每个指数中减去 $m$。
+由于分子分母都消去了相同的正因子，概率不变。
+新的指数项至多为一，而且至少有一个恰为一，分母便落在一与候选数之间。
+连同归一化常数的对数，可以一次算出
+\[s=\sum_i e^{x_i-m},\qquad \log Z=m+\log s.\]
+在本例，$s=1+e^{-1}+e^{-2}$，所以 $\log Z$ 约为 $1000.407606$，三项概率约为 $0.665241,0.244728,0.090031$。
+把输入全部减去两千，直接求指数会让分子全下溢成零，平移后的计算却与原来完全一致。
+
+
+再检查导数。
+记 $L(x)=\log Z$，沿任意方向 $v$ 对有限和求导，得到 $DL(x)v=\sum_i p_i v_i$。
+因此沿全一方向导数恰为一，沿只增加第二项的方向导数恰为第二项概率。
+再求一次导数可得
+\[D^2L(x)[v,v]=\sum_i p_i v_i^2-(p^Tv)^2.\]
+右端是用当前概率加权的方差。
+它非负，且所有权重有限时只在常量方向为零。
+这既解释了凸性，也解释了试图从概率反推绝对对数权重时丢失的一个自由度。
+程序用自动微分重新算出梯度和 Hessian，分别核对解析概率、最小特征值以及常量方向上的零曲率。
+
+
+减去最大值仍有适用边界。
+例如对 $(0,-1000)$，第二项概率在双精度下舍入成零。
+若任务要求该事件的负对数概率，应直接返回 $L(x)-x_2$，结果约为一千。
+先存储概率再取对数会得到无穷大。
+若所有输入本来都是负无穷，连相对权重都未指定，应由模型给出如何处理不可能事件的规则。
+这个情形不能靠更换求和次序解决。
+
+\begin{codemirror}[从概率、曲率和极小尾部检验平移公式]
+\begin{pythoncode}
+import jax
+import jax.numpy as j
+jax.config.update("jax_enable_x64", True)
+def L(x):
+    m = j.max(x)
+    return m+j.log(j.exp(x-m).sum())
+x = j.array([1000.,999.,998.])
+p = jax.grad(L)(x)
+H = jax.hessian(L)(x)
+a = j.exp(j.array([0.,-1.,-2.]))
+assert j.allclose(p,a/a.sum())
+assert j.allclose(p,jax.grad(L)(x-2000))
+assert abs(L(x)-1000.407606)<1e-6
+assert j.linalg.eigvalsh(H)[0]>-1e-13
+assert j.max(abs(H@j.ones(3)))<1e-13
+y = j.array([0.,-1000.])
+assert j.exp(y[1])==0
+assert L(y)-y[1]==1000
+\end{pythoncode}
+\end{codemirror}
+
+\begin{exercises}
+  \item \label{ex:ch1-1}\easy 求开头函数在 $x>0$ 的相对条件数，考察零右极限。
+  \item \label{ex:ch1-2}\easy 为什么加法后向稳定仍可能丢掉整个结果？
+  \item \label{ex:ch1-3}\med 证明平衡二叉求和把定理中的下标降到 $\lceil\log_2n\rceil$。
+  \item \label{ex:ch1-4}\med 从 $z_0=0$ 开始迭代 $z_{k+1}=az_k+\theta$，$\lvert a\rvert<1$。计算参数导数的截断误差。
+  \item \label{ex:ch1-5}\hard 设线性系统 $Ax=b$ 满足 $\lVert A^{-1}\Delta A\rVert=t<1$，右端不变。给出相对解误差界。
+  \item \label{ex:ch1-6}\codeex 结合“手写标量计算图的回扫并与 JAX 核对”程序，数值重现本章三列矩阵的失正交现象，给出检验量与预期结果。
+\end{exercises}

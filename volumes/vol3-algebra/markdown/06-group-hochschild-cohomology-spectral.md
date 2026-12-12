@@ -420,7 +420,7 @@ $$
 
 **证明.** 对定理 6.30 的谱序列应用命题 6.29 (2) 与 (3)。后者也完成了定理 6.12 (2) 的证明。 $\blacksquare$
 
-拓扑上，$H^n(G, {\mathbb{Z}})$ 是分类空间 $BG$ 的上同调，LHS 谱序列是纤维化 $BN \to BG \to B(G/N)$ 的 Serre 谱序列（卷四·第 11 章）。
+把 $G$ 视为离散群时，分类空间 $BG$ 是 $K(G,1)$（卷四·第 14 章）。此时 $H^n(G,{\mathbb{Z}})\cong H^n(BG;{\mathbb{Z}})$。纤维化 $BN \to BG \to B(G/N)$ 的 Serre 谱序列（卷四·第 11 章）给出 LHS 谱序列，其中要保留商群对纤维上同调的作用。
 
 ### 6.3.4 算例：${\mathbb{Z}}/p^2$ 与 ${\mathbb{Z}}/p \times {\mathbb{Z}}/p$
 
@@ -584,19 +584,19 @@ theorem section_hom_iff (f : G -> M) :
 > - **群扩张**：交换核、作用给定的扩张 $1 \to M \to E \to G \to 1$ 在等价下由 $H^2(G, M)$ 中的类完全分类，可裂扩张对应 $0$；可裂扩张中补群的共轭类由 $H^1(G, M)$ 完全分类；非交换核的扩张另有 $H^3(G, Z(N))$ 中的障碍。互素情形 $H^n = 0$ 给出 Schur–Zassenhaus 定理的交换核情形（习题 6.3，第 2.2 节）。
 > - **代数形变**：无穷小形变在等价下由 $\mathit{HH}^2(A)$ 分类，延拓的障碍在 $\mathit{HH}^3(A)$，$\mathit{HH}^2(A) = 0$ 蕴含刚性；$\mathit{HH}^1$ 是外导子，$\mathit{HH}^0$ 是中心。可分代数（如 $M_n(k)$、$\operatorname{char} k$ 不整除 $|G|$ 时的 $k[G]$、可分域扩张）对一切系数满足 $\mathit{HH}^{\ge 1} = 0$；光滑交换代数的 $\mathit{HH}^\bullet$ 由 HKR 定理给出为多向量场。交换代数的形变与余切复形见第 17 章。
 > - **计算工具**：$H^n = \operatorname{Ext}^n$（第 5.3 节）可由标准分解、周期分解或 Koszul 分解计算；循环群上同调 $2$-周期；有限群上同调被 $|G|$ 零化；LHS 谱序列与五项正合列把 $G$ 的上同调拆成 $N$ 与 $G/N$ 的上同调，但 $E_\infty$ 只确定分次对象。
-> - **跨章接口**：$H^1(\operatorname{Gal}(L/K), L^\times) = 0$ 即 Hilbert 定理 90（第 8.2 节）；$H^2(\operatorname{Gal}(L/K), L^\times)$ 是相对 Brauer 群，循环情形化为范数商，是类域论的上同调表述（第 11.3 节）；导出函子、导出范畴与谱序列的范畴背景见卷一·第 10、17 章；$H^n(G, {\mathbb{Z}}) = H^n(BG; {\mathbb{Z}})$ 与 Serre 谱序列见卷四·第 11 章。
+> - **跨章接口**：$H^1(\operatorname{Gal}(L/K), L^\times) = 0$ 即 Hilbert 定理 90（第 8.2 节）；$H^2(\operatorname{Gal}(L/K), L^\times)$ 是相对 Brauer 群，循环情形化为范数商，是类域论的上同调表述（第 11.3 节）；导出函子与导出范畴分别见卷一·第 10、17 章。Serre 谱序列与分类空间 $BG$ 分别见卷四·第 11、14 章。
 
 ## 本章习题
 
-1. **6.1** **[基础]** 
+1. **6.1** **[基础]**
     设 $G = \{1, \tau\}$ 为 $2$ 阶群，以 $\tau m = -m$ 作用于 ${\mathbb{Z}}$，记此模为 ${\mathbb{Z}}_-$。(a) 用命题 6.8 求出一切 $H^n(G, {\mathbb{Z}}_-)$（$n \ge 0$）。(b) 由定理 6.5 证明：无限二面体群 ${\mathbb{Z}}_- \rtimes G$ 中 ${\mathbb{Z}}_-$ 的补群恰好分成两个共轭类，分别以 $\{(0, 1), (0, \tau)\}$ 与 $\{(0, 1), (1, \tau)\}$ 为代表。
-2. **6.2** **[基础]** 
+2. **6.2** **[基础]**
     设 $A = k[x]/(x^2)$。直接由定义求 $Z(A)$、$\operatorname{Der}_k(A)$、$\mathit{HH}^0(A)$、$\mathit{HH}^1(A)$ 与 $\mathit{HH}_0(A)$ 的 $k$-维数，并说明答案如何依赖于 $\operatorname{char} k$ 是否为 $2$。
-3. **6.3** **[进阶]** 
+3. **6.3** **[进阶]**
     设 $G$ 为有限群，$M$ 为有限 $G$-模，$\gcd(|G|, |M|) = 1$。(a) 证明 $H^n(G, M) = 0$ 对一切 $n \ge 1$ 成立。(b) 推出：若有限群 $E$ 有交换正规子群 $M$ 且 $|M|$ 与 $[E : M]$ 互素，则 $M$ 在 $E$ 中有补群，且任意两个补群共轭（Schur–Zassenhaus 定理的交换核情形）。
-4. **6.4** **[进阶]** 
+4. **6.4** **[进阶]**
     设 $A = k[x]/(x^2)$，$u = x \otimes 1 - 1 \otimes x$，$v = x \otimes 1 + 1 \otimes x \in A^e$。(a) 证明 $\cdots \xrightarrow{u} A^e \xrightarrow{v} A^e \xrightarrow{u} A^e \xrightarrow{\mu} A \to 0$ 是 $A$ 的自由 $A^e$-分解（提示：$A^e \cong k[x, y]/(x^2, y^2)$ 以 $1, x, y, xy$ 为基）。(b) 由此对一切 $n \ge 0$ 求 $\dim_k \mathit{HH}^n(A)$，分 $\operatorname{char} k = 2$ 与 $\operatorname{char} k \ne 2$ 两种情形，并与习题 6.2 对照。
-5. **6.5** **[挑战]** 
+5. **6.5** **[挑战]**
     （$S_3$ 的模 $3$ 上同调）设 $N = A_3 = \langle\sigma\rangle \cong {\mathbb{Z}}/3$，$S_3/N = \langle\bar\tau\rangle \cong {\mathbb{Z}}/2$，系数为平凡模 ${\mathbb{F}}_3$。(a) 用定理 6.30 与定理 6.11 证明 $H^n(S_3, {\mathbb{F}}_3) \cong H^n(N, {\mathbb{F}}_3)^{{\mathbb{Z}}/2}$。(b) $\tau$ 的共轭作用在 $N$ 上为 $\sigma \mapsto \sigma^{-1}$。在命题 6.8 的周期分解 $Q_\bullet$ 上构造满足 $\phi_n(\sigma x) = \sigma^{-1}\phi_n(x)$ 且提升 $\mathrm{id}_{\mathbb{Z}}$ 的链映射，验证可取 $\phi_n(1) = 1, -\sigma^{-1}, -1, \sigma^{-1}$（按 $n \bmod 4 = 0, 1, 2, 3$），并说明它计算了 $\bar\tau$ 在 $H^n(N, {\mathbb{F}}_3) \cong {\mathbb{F}}_3$ 上的作用。(c) 推出：$n \ge 1$ 时，$H^n(S_3, {\mathbb{F}}_3) \cong {\mathbb{F}}_3$ 当且仅当 $n \equiv 0, 3 \pmod 4$，否则为 $0$。
-6. **6.6** **[编程]** 
+6. **6.6** **[编程]**
     (a) 把第 6.4 节的脚本推广到 $n = 3$，计算 $\dim H^3(S_3, {\mathbb{F}}_3)$ 与 $\dim H^3({\mathbb{Z}}/2 \times {\mathbb{Z}}/2, {\mathbb{F}}_2)$，分别与习题 6.5 和命题 6.32 对照；再计算 $\dim H^n(S_3, {\mathbb{F}}_2)$（$n \le 3$），并利用“到 Sylow $2$-子群的限制在 $2$-准素部分上单”这一事实，解释这些维数都不超过 $1$。(b) 对 $A = {\mathbb{F}}_p[x]/(x^2)$（$p = 2, 3$），以 $1, x$ 为基写出 Hochschild 上链复形 $C^n(A, A) = \operatorname{Hom}(A^{\otimes n}, A)$（$n \le 4$）的微分矩阵，计算 $\dim \mathit{HH}^n(A)$，并与习题 6.4 对照。

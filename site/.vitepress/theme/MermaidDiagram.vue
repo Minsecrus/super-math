@@ -22,7 +22,7 @@ async function renderDiagram() {
     }
     mermaidInstance.initialize({
       startOnLoad: false,
-      securityLevel: 'loose',
+      securityLevel: 'strict',
       theme: isDark.value ? 'dark' : 'neutral',
       flowchart: {
         useMaxWidth: true,

@@ -448,26 +448,23 @@ if __name__ == "__main__":
 
 ## 本章习题
 
-1. **14.1** **[基础]** 
+1. **14.1** **[基础]**
     对常矩阵 $A = \begin{pmatrix} -1 & 1 \\ 0 & -1 \end{pmatrix}$ 与 $B = \begin{pmatrix} -\alpha & -\omega \\ \omega & -\alpha \end{pmatrix}$（$\alpha, \omega \in \mathbb{R}$），显式计算矩阵指数 $e^{tA}$ 与 $e^{tB}$，并直接验证 Liouville 公式 $\det(e^{tA}) = e^{t\operatorname{tr} A}$ 与 $\det(e^{tB}) = e^{t\operatorname{tr} B}$。
-2. **14.2** **[基础]** 
+2. **14.2** **[基础]**
     考察 $[0, 1]$ 上的正则 Sturm–Liouville 边值问题 $-u'' = \lambda u$，配 Robin 边值条件 $u(0) = 0$ 与 $u'(1) + u(1) = 0$。
     
-1. 3. **14.3** 通过分部积分证明所有特征值均严格大于零（$\lambda > 0$）；
-4. **14.4** 推导特征值满足的超越方程 $\tan\sqrt{\lambda} = -\sqrt{\lambda}$，并证明第 $n$ 个特征值满足渐近估计 $\lambda_n = \bigl(n - \frac{1}{2}\bigr)^2\pi^2 + O(1)$（$n \to \infty$）。
-
-5. **14.5** **[进阶]** 
+   (a) 通过分部积分证明所有特征值均严格大于零（$\lambda > 0$）；
+   (b) 推导特征值满足的超越方程 $\tan\sqrt{\lambda} = -\sqrt{\lambda}$，并证明第 $n$ 个特征值满足渐近估计 $\lambda_n = \bigl(n - \frac{1}{2}\bigr)^2\pi^2 + O(1)$（$n \to \infty$）。
+3. **14.3** **[进阶]**
     考察非线性阻尼振子（Liénard 型方程）$x'' + g(x') + h(x) = 0$，其中 $g, h \in C^1(\mathbb{R})$ 满足 $v g(v) > 0$（$\forall v \neq 0$）、$x h(x) > 0$（$\forall x \neq 0$），且势能 $H(x) \coloneqq \int_0^x h(s)\,\mathrm{d} s \to +\infty$（$|x| \to \infty$）。取能量函数 $V(x, v) = \frac{1}{2}v^2 + H(x)$，利用定理 14.9 与 LaSalle 不变性原理证明原点 $(0, 0)$ 是全局渐近稳定的。
-6. **14.6** **[进阶]** 
+4. **14.4** **[进阶]**
     
-1. 7. **14.7** （**Bendixson 判准**）设 $U \subseteq \mathbb{R}^2$ 单连通，$f \in C^1(U, \mathbb{R}^2)$ 且散度 $\operatorname{div} f$ 在 $U$ 上严格保号（恒正或恒负）。利用 Green 公式证明 $x' = f(x)$ 在 $U$ 内不存在任何非常值周期轨道，并据此断定 $x' = y,\; y' = -x - (1 + x^2)y$ 无极限环。
-8. **14.8** 将参数平面系统 $x' = \mu x - y - x(x^2+y^2),\; y' = x + \mu y - y(x^2+y^2)$ 化为极坐标 $(r, \theta)$，精确求解 $\mu > 0$ 时的超临界 Hopf 极限环并验证其指数轨道稳定性。
-
-9. **14.9** **[挑战]** 
+   (a) （**Bendixson 判准**）设 $U \subseteq \mathbb{R}^2$ 单连通，$f \in C^1(U, \mathbb{R}^2)$ 且散度 $\operatorname{div} f$ 在 $U$ 上严格保号（恒正或恒负）。利用 Green 公式证明 $x' = f(x)$ 在 $U$ 内不存在任何非常值周期轨道，并据此断定 $x' = y,\; y' = -x - (1 + x^2)y$ 无极限环。
+   (b) 将参数平面系统 $x' = \mu x - y - x(x^2+y^2),\; y' = x + \mu y - y(x^2+y^2)$ 化为极坐标 $(r, \theta)$，精确求解 $\mu > 0$ 时的超临界 Hopf 极限环并验证其指数轨道稳定性。
+5. **14.5** **[挑战]**
     （**二维无迹周期系统的 Hill 判别式**）设 $A \in C(\mathbb{R}, M_2(\mathbb{R}))$ 为 $T$-周期矩阵且满足 $\operatorname{tr} A(t) \equiv 0$（例如 Hill / Mathieu 方程 $u'' + p(t)u = 0$ 的一阶化）。记主基本解矩阵在周期末端的值为单值矩阵 $M = \Phi(T)$，定义 **Hill 判别式** $\Delta \coloneqq \operatorname{tr} M$。
     
-1. 10. **14.10** 利用定理 14.1 证明 $\det M = 1$，并写出 $M$ 的特征多项式 $\mu^2 - \Delta \mu + 1 = 0$；
-11. **14.11** 证明：若 $|\Delta| > 2$，系统必存在指数增长的无界解（参量共振失稳）；若 $|\Delta| < 2$，则 $M$ 有共轭单位圆特征值 $e^{\pm i\theta}$（$\theta \in (0, \pi)$），所有解对一切 $t \in \mathbb{R}$ 均一致有界。
-
-12. **14.12** **[编程]** 
+   (a) 利用定理 14.1 证明 $\det M = 1$，并写出 $M$ 的特征多项式 $\mu^2 - \Delta \mu + 1 = 0$；
+   (b) 证明：若 $|\Delta| > 2$，系统必存在指数增长的无界解（参量共振失稳）；若 $|\Delta| < 2$，则 $M$ 有共轭单位圆特征值 $e^{\pm i\theta}$（$\theta \in (0, \pi)$），所有解对一切 $t \in \mathbb{R}$ 均一致有界。
+6. **14.6** **[编程]**
     编写 Python 脚本：(a) 用 `scipy.integrate.solve_ivp` 数值积分 Mathieu 方程 $u'' + (\delta + \varepsilon \cos 2t)u = 0$ 在周期 $[0, \pi]$ 上的单值矩阵 $M$，检验 $\det M = 1$ 并计算 Hill 判别式 $\Delta = \operatorname{tr} M$，对照 $(\delta, \varepsilon) = (1.0, 0.5)$（共振失稳）与 $(2.0, 0.5)$（稳定）；(b) 沿 Arnold 猫映射矩阵 $A = \begin{psmallmatrix}2 & 1 \\ 1 & 1\end{psmallmatrix}$ 对非特征初向量迭代重归一化，数值验证其最大 Lyapunov 指数精确逼近 $\ln\frac{3+\sqrt{5}}{2}$。

@@ -518,15 +518,15 @@ for sizes in ([2, 2], [2, 1, 1]):
 
 ## 本章习题
 
-1. **5.1** **[基础]** 
+1. **5.1** **[基础]**
     (a) 列出全部互不同构的 $72$ 阶阿贝尔群的初等因子形式与不变因子形式。(b) 判断 ${\mathbb{Z}}/6 \oplus {\mathbb{Z}}/12$ 与 ${\mathbb{Z}}/2 \oplus {\mathbb{Z}}/36$ 是否同构。(c) 用行列式因子求由 $a, b$ 生成、关系为 $4a + 6b = 0$、$6a + 4b = 0$ 的阿贝尔群的结构。
-2. **5.2** **[基础]** 
+2. **5.2** **[基础]**
     (a) 证明 $n \ge 2$ 时 ${\mathbb{Z}}/n$ 作为 ${\mathbb{Z}}$-模既不投射，也不内射，也不平坦。(b) 利用幂等元 $3, 4 \in {\mathbb{Z}}/6$ 证明：每个 ${\mathbb{Z}}/6$-模都既是投射模又是内射模，并说明 ${\mathbb{Z}}/2$（经 ${\mathbb{Z}}/6 \to {\mathbb{Z}}/2$ 视为 ${\mathbb{Z}}/6$-模）投射而不自由。
-3. **5.3** **[进阶]** 
+3. **5.3** **[进阶]**
     设 $k$ 为域，$A, B \in M_n(k)$。(a) 用行列式因子证明 $A$ 与其转置 $A^{\mathsf{T}}$ 相似。(b) 设 $L \supseteq k$ 为域扩张。证明若 $A$ 与 $B$ 在 $M_n(L)$ 中相似，则它们在 $M_n(k)$ 中相似。（提示：$k[x]$ 中多项式的最大公因式在 $L[x]$ 中不变。）(c) 求 $\left(\begin{smallmatrix} 0 & 0 & -1 \\ 1 & 0 & -3 \\ 0 & 1 & -3 \end{smallmatrix}\right) \in M_3({\mathbb{Q}})$ 的不变因子与 Jordan 标准型。
-4. **5.4** **[进阶]** 
+4. **5.4** **[进阶]**
     设 $p$ 为素数。(a) 利用定理 5.33 说明 ${\mathbb{Z}}/p$ 被 ${\mathbb{Z}}/p$ 的扩张恰有 $p$ 个等价类，并对每一类写出代表。(b) 证明这些扩张的中间项在同构意义下只有 ${\mathbb{Z}}/p^2$ 与 ${\mathbb{Z}}/p \oplus {\mathbb{Z}}/p$ 两种。(c) 计算 $\operatorname{Ext}^1_{\mathbb{Z}}({\mathbb{Z}}/4, {\mathbb{Z}}/2)$，并写出每个等价类的代表扩张及其中间项。
-5. **5.5** **[挑战]** 
+5. **5.5** **[挑战]**
     (a)（Schanuel 引理）设 $0 \to K \to P \to M \to 0$ 与 $0 \to K' \to P' \to M \to 0$ 正合，$P, P'$ 投射。证明 $K \oplus P' \cong K' \oplus P$。(b) 设 $\cdots \to P_1 \to P_0 \to M \to 0$ 为任一投射分解，$\Omega^n = \operatorname{ker}(P_{n-1} \to P_{n-2})$（约定 $P_{-1} = M$，$\Omega^0 = M$）。证明 $\operatorname{pd}_R M \le n$ 当且仅当 $\Omega^n$ 投射。(c) 设 $A = {\mathbb{Z}}/4$。对一切 $n \ge 0$ 计算 $\operatorname{Ext}^n_A({\mathbb{Z}}/2, {\mathbb{Z}}/2)$ 与 $\operatorname{Tor}_n^A({\mathbb{Z}}/2, {\mathbb{Z}}/2)$，由此求 $\operatorname{pd}_A {\mathbb{Z}}/2$，并证明 $A$ 作为 $A$-模是内射模。
-6. **5.6** **[编程]** 
+6. **5.6** **[编程]**
     编写 Python/SymPy 脚本：(a) 对 $\left(\begin{smallmatrix} 4 & 6 \\ 6 & 4 \end{smallmatrix}\right)$ 与 $\left(\begin{smallmatrix} 2 & 4 & 4 \\ -6 & 6 & 12 \\ 10 & -4 & -16 \end{smallmatrix}\right)$ 用 `smith_normal_decomp` 求 Smith 标准型与变换矩阵，验证 $SAT = D$，并写出相应余核的结构；(b) 对第二个矩阵 $A$ 的余核 $G$，在 $n = 2, \dots, 12$ 上用枚举计算 $|\operatorname{Hom}(G, {\mathbb{Z}}/n)|$ 与 $|\operatorname{Ext}^1_{\mathbb{Z}}(G, {\mathbb{Z}}/n)|$，与由不变因子给出的公式比较（注意 $A$ 是否为单射）；(c) 随机生成若干 $4\times 4$ 整数矩阵，验证 $xI - A$ 与 $xI - A^{\mathsf{T}}$ 在 ${\mathbb{Q}}[x]$ 上不变因子相同。

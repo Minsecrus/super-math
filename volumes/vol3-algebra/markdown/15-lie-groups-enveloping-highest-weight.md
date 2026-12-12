@@ -520,15 +520,15 @@ end Sl2Verma
 
 ## 本章习题
 
-1. **15.1** **[基础]** 
+1. **15.1** **[基础]**
     (a) 在 ${\mathbb{Q}}\langle\!\langle x,y\rangle\!\rangle$ 中把 $\log(e^xe^y)$ 展开到三次，验证 $H_3=\frac1{12}([x,[x,y]]+[y,[y,x]])$。(b) 设 $x,y\in M_n({\mathbb{C}})$，$z=[x,y]$ 与 $x,y$ 都交换（例如 $x,y$ 是 $3\times3$ 严格上三角矩阵），用定理 15.5 证明 $e^xe^y=e^{x+y+\frac12[x,y]}$。(c) 对 Heisenberg 群 $\left\{\left(\begin{smallmatrix}1&a&c\\0&1&b\\0&0&1\end{smallmatrix}\right)\right\}$，求 $\exp$ 在严格上三角矩阵上的显式公式，并验证 (b)。
-2. **15.2** **[基础]** 
+2. **15.2** **[基础]**
     (a) 对单位向量 $u\in{\mathbb{R}}^3$ 验证 $\exp(\theta X_u)=\cos\frac\theta2\,I-i\sin\frac\theta2\,(u\cdot\sigma)$，并直接验证 $\operatorname{Ad}_{\exp\theta X_u}$ 是绕 $u$ 转角 $\theta$ 的旋转。(b) 证明 $V(n)$ 是 $\mathrm{SO}(3)$ 的表示当且仅当 $n$ 为偶数，并说明 $\mathrm{SO}(3)$ 的不可约表示恰为 $V(2l)$（$l\ge0$）。(c) 证明 $Z(\mathrm{SU}(2))=\{\pm I\}$，$\exp\colon\mathfrak{su}(2)\to\mathrm{SU}(2)$ 满射，而 $\exp\colon{\mathfrak{sl}}_2({\mathbb{R}})\to\mathrm{SL}_2({\mathbb{R}})$ 的像不含 $-I$ 以外的迹为 $-2$ 的元素。
-3. **15.3** **[进阶]** 
+3. **15.3** **[进阶]**
     设 ${\mathfrak{g}}={\mathfrak{sl}}_2$，沿用例 15.18 的记号。(a) 证明 $\operatorname{Hom}_{\mathfrak{g}}(M(\mu),M(\lambda))\neq0$ 当且仅当 $\mu=\lambda$，或 $\lambda\in{\mathbb{Z}}_{\ge0}$ 且 $\mu=-\lambda-2$，且此时维数为 $1$。(b) 当 $\lambda=n\in{\mathbb{Z}}_{\ge0}$ 时，证明 $M(n)$ 的子模恰为 $0$、$M(-n-2)$ 与 $M(n)$。(c) 验证 $C=ef+fe+\frac12h^2$ 在 $M(n)$ 与 $M(-n-2)$ 上作用为同一纯量，并说明这与 (a) 的关系。(d) 证明对任意 $\lambda\in{\mathbb{C}}$，$M(\lambda)$ 不可分解。
-4. **15.4** **[进阶]** 
+4. **15.4** **[进阶]**
     设 ${\mathfrak{g}}={\mathfrak{sl}}_3$。(a) 对 $\lambda\in P^+$，证明 $L(\lambda)^*\cong L(-w_0\lambda)$，其中 $w_0$ 为 $W$ 的最长元，并由此得 $L(a,b)^*\cong L(b,a)$。(b) 利用特征标证明 ${\mathbb{C}}^3\otimes{\mathbb{C}}^3\cong L(2,0)\oplus L(0,1)$ 与 ${\mathbb{C}}^3\otimes({\mathbb{C}}^3)^*\cong L(1,1)\oplus L(0,0)$。(c) 利用第 15.4 节脚本输出的重数，证明 $L(1,1)\otimes L(1,1)\cong L(2,2)\oplus L(3,0)\oplus L(0,3)\oplus L(1,1)^{\oplus2}\oplus L(0,0)$，并核对维数 $64=27+10+10+8+8+1$。
-5. **15.5** **[挑战]** 
+5. **15.5** **[挑战]**
     （Weyl 特征标公式与 Schur 多项式）设 ${\mathfrak{g}}={\mathfrak{sl}}_N$，${\mathfrak{h}}$ 为迹零对角矩阵，$\varepsilon_i$ 为第 $i$ 个对角元，记 $x_i=e^{\varepsilon_i}$，于是 ${\mathbb{Z}}[P]={\mathbb{Z}}[x_1^{\pm1},\dots,x_N^{\pm1}]/(x_1\cdots x_N-1)$。整数列 $\lambda_1\ge\cdots\ge\lambda_N$ 给出支配整权 $\sum_i\lambda_i\varepsilon_i$，各 $\lambda_i$ 加同一常数不改变这个权，故可设 $\lambda_N\ge0$，即 $\lambda$ 是至多 $N$ 行的分拆。(a) 证明 $\rho=\sum_i(N-i)\varepsilon_i$。(b) 证明 $e^\rho\prod_{i<j}(1-e^{-(\varepsilon_i-\varepsilon_j)})=\prod_{i<j}(x_i-x_j)=\det(x_i^{N-j})$，从而直接验证 Weyl 分母公式。(c) 由定理 15.23 推出 $\operatorname{ch}L(\lambda)=\det(x_i^{\lambda_j+N-j})/\det(x_i^{N-j})=s_\lambda(x_1,\dots,x_N)$。(d) 由推论 15.24 推出 $\dim L(\lambda)=\prod_{i<j}\frac{\lambda_i-\lambda_j+j-i}{j-i}$，并与第 3.3 节 Schur–Weyl 对偶中 $\dim S_\lambda V$ 的公式比较。
-6. **15.6** **[编程]** 
+6. **15.6** **[编程]**
     推广第 15.4 节的脚本到 $B_2$：采用第 14 章的约定 $A=\left(\begin{smallmatrix}2&-2\\-1&2\end{smallmatrix}\right)$（$\alpha_1$ 为长根），取 $(\alpha_1,\alpha_1)=2$、$(\alpha_2,\alpha_2)=1$，令基本权的 Gram 矩阵为 $DA^{-\mathsf T}$，$D=\mathrm{diag}(1,\frac12)$，用第 14.4 节的根串算法生成正根。(a) 计算 $L(\omega_1)$、$L(\omega_2)$、$L(\omega_1+\omega_2)$ 的支配权重数，验证维数为 $5$、$4$、$16$，并与 Weyl 维数公式比较。(b) 在 $\varepsilon$-坐标中打印三者的权图，说明 $L(\omega_1)$ 是 ${\mathfrak{so}}_5$ 的向量表示、$L(\omega_2)$ 是旋量表示。(c) 实现 Kostant 分拆函数 $p(\beta)$，用 Kostant 重数公式独立核对 (a) 的结果。

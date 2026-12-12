@@ -1,0 +1,70 @@
+\section*{第 14 章}
+
+\begin{solution}[\ref{ex:ch14-1}]
+\textbf{开头的维护问题在哪个折扣因子处两种策略等价？}
+
+令 $3=1/(1-\gamma)$，得到 $\gamma=2/3$。
+代回 $v=\max(3,1+\gamma v)$，此时两项确实同为三。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch14-2}]
+\textbf{若 $\gamma=0.95$，要保证值误差不超过 $0.01$，残差须压到多少？}
+
+由停机界，要求残差至多 $(1-0.95)\cdot0.01=0.0005$ 即足够。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch14-3}]
+\textbf{证明按概率抽取的一臂损失估计无偏。}
+
+令 $I\sim p$ 且 $p_i>0$。
+固定当轮损失后，$\widehat\ell_i=1_{\{I=i\}}\ell_i/p_i$ 的期望为 $\ell_i$，二阶矩为 $\ell_i^2/p_i$。
+低概率臂的估计可能剧烈波动。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch14-4}]
+\textbf{对 $\dot x=x+u$ 及单位状态、控制代价求无限时域反馈。}
+
+方程 $2P-P^2+1=0$ 有根 $1\pm\sqrt2$。
+闭环系数 $1-P$ 必须为负，故取 $P=1+\sqrt2$，反馈为 $u=-Px$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch14-5}]
+\textbf{证明平稳加权二范数中的策略评价压缩性。}
+
+设 $d^TP^\pi=d^T$ 且 $d$ 处处正。
+由 Jensen，$\sum_s d_s(P^\pi h)_s^2\le\sum_s d_s(P^\pi h^2)_s=\sum_s d_sh_s^2$，平方逐坐标取。
+令 $h=v-w$ 并乘折扣因子即可。
+正交投影非扩张，复合后常数不变。
+
+若将平稳权重换成任意正权重，结论可能失败。
+取两个状态，转移矩阵每一行都是 $(9/10,1/10)$，折扣因子为 $9/10$。
+一次转移后，无论初态如何，状态分布都等于这行概率，因此平稳权重为 $d=(9/10,1/10)$。
+对两个值函数之差 $h=(1,0)^T$，折扣后的差为常向量 $(81/100,81/100)^T$。
+它的加权范数恒为 $81/100$，而原差在平稳权重下的范数为 $\sqrt{9/10}$，符合压缩估计。
+
+若改用采样权重 $w=(1/10,9/10)$，原差的范数变成 $\sqrt{1/10}$，更新反而放大了距离。
+问题正出在证明的求和步骤。
+Jensen 不等式仍然成立，但求和后使用的是 $w^TP$，这里它已变成 $d^T$，不能再换回 $w^T$。
+即使转移概率全部严格为正，也不能省去这一步检查。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch14-6}]
+\textbf{结合“检验连续摆的稳定解与离散维护的值函数”程序，把程序中的控制代价增至四倍，修改反馈与残差。}
+
+把求解器末项换成数值为四的单元素矩阵，即 $R=(4)$，再取 $K=B^TP/4$，残差中的二次项改成 $4K^TK$。
+重新检查 $A-BK$ 的特征值。
+角度增益从 $1+\sqrt2$ 变为 $1+\sqrt5/2$，可由 Riccati 方程左上元直接核对。
+\end{solution}
+
+\begin{pythoncode}
+import numpy as np
+from scipy.linalg import solve_continuous_are
+A = np.array([[0.,1.],[1.,0.]])
+B = np.array([[0.],[1.]])
+P = solve_continuous_are(A,B,np.eye(2),[[4.]])
+K = B.T@P/4
+res = A.T@P+P@A-4*(K.T@K)+np.eye(2)
+assert np.linalg.norm(res) < 1e-9
+assert max(np.linalg.eigvals(A-B@K).real) < 0
+assert np.isclose(K[0,0],1+np.sqrt(5)/2)
+\end{pythoncode}

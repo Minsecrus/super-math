@@ -11,7 +11,11 @@
 
 \usepackage{xr-hyper}
 \input{preamble}
-\externaldocument{main}
+\ifnum\catcompact=1
+  \externaldocument{main}[超级代数学.pdf]
+\else
+  \externaldocument{main}[超级代数学_单栏精读版.pdf]
+\fi
 
 \hypersetup{
   pdftitle={超级代数学·习题全解（第 1--20 章全 120 题）},

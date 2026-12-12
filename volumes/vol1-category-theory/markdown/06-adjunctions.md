@@ -149,8 +149,8 @@ $$
 1. **向量空间 $\Vect_k \rightleftarrows \mathbf{Set}$**：对集合 $S$，自由空间 $F(S)$ 由形式线性组合 $\sum_{s\in S} \lambda_s s$ 组成。单位 $\eta_S : S \to UF(S)$ 将每个元素映为单个基向量 $1\cdot s$；余单位 $\varepsilon_V : FU(V) \to V$ 将 $V$ 中向量的*形式*线性组合映至它在 $V$ 中的*实际运算结果*——例如对 $V = \mathbb{R}$，形式表达式“$2\cdot 3 + 2\cdot 1$”与“$8$”在 $FU(\mathbb{R})$ 中是两个完全不同的元素，而 $\varepsilon_{\mathbb{R}}(2\cdot 3 + 2\cdot 1) = 8$ 真正执行了线性运算！可见，余单位 $\varepsilon_V$ 本身正编码着 $V$ 之所以成为向量空间的代数结构（这将在第 7 章升级为“单子代数”理论）。
 2. **有向多重图与小范畴 $P \dashv U : \mathbf{MGraph} \rightleftarrows \mathbf{Cat}$**：遗忘函子 $U : \mathbf{Cat} \to \mathbf{MGraph}$ 忘掉恒等态射与复合律，只留下点与边。左伴随 $P(G)$（**自由路径范畴**）以 $G$ 的顶点为对象，以有限首尾相接边链 $(e_1, \dots, e_n)$（含长度为 0 的空链）为态射，以链拼接为复合。单位 $\eta_G : G \to UP(G)$ 把每条原始边 $e$ 嵌入为 1-链 $(e)$；余单位 $\varepsilon_{\mathcal{D}} : PU(\mathcal{D}) \to \mathcal{D}$ 把可复合态射链 $(f_1, \dots, f_n)$ 映为其在 $\mathcal{D}$ 中的真正复合 $f_n \circ \dots \circ f_1$。两条三角恒等式的验证直观得惊人：
     
-- 3. $(\varepsilon_{P(G)} \circ P\eta_G)(e_1, \dots, e_n) = \varepsilon_{P(G)}\bigl(((e_1), \dots, (e_n))\bigr) = (e_1, \dots, e_n)$（把单边链拼回原链！）；
-4. $(U\varepsilon_{\mathcal{D}} \circ \eta_{U\mathcal{D}})(f) = U\varepsilon_{\mathcal{D}}((f)) = f$（单箭头的平凡复合仍是自身！）。
+- $(\varepsilon_{P(G)} \circ P\eta_G)(e_1, \dots, e_n) = \varepsilon_{P(G)}\bigl(((e_1), \dots, (e_n))\bigr) = (e_1, \dots, e_n)$（把单边链拼回原链！）；
+- $(U\varepsilon_{\mathcal{D}} \circ \eta_{U\mathcal{D}})(f) = U\varepsilon_{\mathcal{D}}((f)) = f$（单箭头的平凡复合仍是自身！）。
 
 #### 例 6.3（Galois 连接与 Lawvere“量词即伴随”革命）
 
@@ -296,8 +296,8 @@ $$
 1. **第一步（逗号范畴完备）**：因为 $G$ 保小极限，遗忘函子 $P_c : (c \downarrow G) \to \mathcal{D}$ 严格创造一切小极限；又因 $\mathcal{D}$ 完备且局部小，故 $c \downarrow G$ 亦完备且局部小。
 2. **第二步（弱始集的极限即始对象）**：把小集合 $\mathcal{S}_c$ 视作 $c \downarrow G$ 的满子范畴（因局部小故它仍是小范畴），取包含函子 $\mathcal{S}_c \hookrightarrow (c \downarrow G)$ 的小极限锥 $(0,\, p_s : 0 \to s)_{s\in\mathcal{S}_c}$。断言 $0$ 是 $c \downarrow G$ 的始对象：
     
-- 3. *存在性*：对任意对象 $x$，取 $s \in \mathcal{S}_c$ 与态射 $j : s \to x$，复合 $j \circ p_s : 0 \to x$ 即得态射。
-4. *唯一性*：任取平行态射 $u, v : 0 \rightrightarrows x$，作它们的等化子 $e : E \to 0$。因 $\mathcal{S}_c$ 弱始，存在 $s \in \mathcal{S}_c$ 与 $h : s \to E$。考察自态射 $e \circ h \circ p_s : 0 \to 0$：对任意 $s' \in \mathcal{S}_c$，由于 $p_{s'} \circ e \circ h : s \to s'$ 是小满子范畴 $\mathcal{S}_c$ 中的态射，由极限锥条件有
+- *存在性*：对任意对象 $x$，取 $s \in \mathcal{S}_c$ 与态射 $j : s \to x$，复合 $j \circ p_s : 0 \to x$ 即得态射。
+- *唯一性*：任取平行态射 $u, v : 0 \rightrightarrows x$，作它们的等化子 $e : E \to 0$。因 $\mathcal{S}_c$ 弱始，存在 $s \in \mathcal{S}_c$ 与 $h : s \to E$。考察自态射 $e \circ h \circ p_s : 0 \to 0$：对任意 $s' \in \mathcal{S}_c$，由于 $p_{s'} \circ e \circ h : s \to s'$ 是小满子范畴 $\mathcal{S}_c$ 中的态射，由极限锥条件有
         
 $$
 p_{s'} \circ (e \circ h \circ p_s) = (p_{s'} \circ e \circ h) \circ p_s = p_{s'} = p_{s'} \circ \id_0.

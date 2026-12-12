@@ -66,7 +66,7 @@
 | 第 3 章 有限群表示、对称群与模表示 | Etingof Rep §1.3, Ch. 2–4；Milne GT Ch. 7 | SymPy：Young 规则生成 $S_4$ 特征标表、钩长公式；Lean：`Representation` 与 $S_3$ 特征标表核验；${\mathbb{F}}_p[{\mathbb{Z}}/p]$ 不可分解而非单 | 调用卷一·第 8 章 Kan 扩张（Frobenius 互反）；输出至本卷第 15–16 章与卷四·第 16 章 |
 | 第 4 章 结合环、箭图表示与格论对偶 | Milne CA §2–4；Gathmann CA Ch. 2；Stacks Algebra §19–20；Etingof Rep §1.8, 2, 5；Crawley-Boevey §1–3；Milne CFT Ch. IV | Lean：四元数的非交换乘法与 Euler 四平方恒等式；SymPy：$A_3$ 的 Tits 型与 6 个正根；${\mathbb{Z}}[\sqrt{-5}]$ 中不可约元非素 | Stone 对偶与卷二·第 13 章 Gelfand 对偶、卷一·第 3 章范畴等价并列；ADE 分类输出至本卷第 14 章 |
 | 第 5 章 模论与同调计算 | Conrad Modules over a PID；Milne CA §10–12；Stacks Algebra §39, 71, 75, 77–81；Stacks Derived §19, 27；Gathmann CA Ch. 3–5 | Lean：`Module.Free`、`Module.Projective`；SymPy：Smith 型、$\operatorname{Tor}$ 与 $\operatorname{Ext}$；${\mathbb{Q}}$ 平坦非投射、非主理想投射非自由 | 调用卷一·第 10、17 章导出函子与导出范畴；输出至本卷第 6、10、17 章 |
-| 第 6 章 群上同调、Hochschild 上同调与谱序列 | Milne CFT Ch. II；Milne GT Ch. 3；Loday–Vallette §2.2, 9.1；Stacks Derived §13, 21–22；Vakil §1.6；Milne LEC §14 | NumPy：${\mathbb{F}}_p$ 上解上链方程求 $H^1, H^2$ 并逐类识别扩张；Lean：交叉同态与补群；扩张等价类不等于群同构类 | 调用卷一·第 10、17 章；输出至卷四·第 11 章谱序列与本卷第 8、11、17 章 |
+| 第 6 章 群上同调、Hochschild 上同调与谱序列 | Milne CFT Ch. II；Milne GT Ch. 3；Loday–Vallette §2.2, 9.1；Stacks Derived §13, 21–22；Vakil §1.6；Milne LEC §14 | NumPy：${\mathbb{F}}_p$ 上解上链方程求 $H^1, H^2$ 并逐类识别扩张；Lean：交叉同态与补群；扩张等价类不等于群同构类 | 调用卷一·第 10、17 章；衔接卷四·第 11、14 章与本卷第 8、11、17 章 |
 
   
   
@@ -77,12 +77,12 @@
 | 本卷章节 | 主要数学原著定位 | 代码镜像与反例要点 | 跨卷接口（向上调用 / 向下输出） |
 | --- | --- | --- | --- |
 | 第 7 章 域扩张、有限域与 Galois 基本定理 | Milne FT Ch. 1–6, 8；Conrad Galois Correspondence；Stacks Algebra §42–45；Milne ANT（分圆域 Frobenius） | Lean：`IntermediateField`、`IsGalois`；SymPy：分解 $x^{p^n}-x$ 与 $\Phi_n \bmod p$；$x^4-10x^2+1$ 模每个素数可约 | 输出至卷五·第 17–18 章有限域算法与纠错码、本卷第 19.3 节 |
-| 第 8 章 根式可解、Kummer 理论、射有限群与实闭域 | Milne FT Ch. 1, 3–5, 7；Milne CFT II.1 与附录；Conrad（Galois 对应、Hensel）；Clark QF II §4 | SymPy：判别式与预解式、$2$-进相容根系、Gram 矩阵与 Motzkin 多项式；Lean：$S_5$ 不可解；非闭子群使 Galois 对应失效 | 输出至卷五·第 10 章 Tarski 判定与卷六·第 11 章 SDP |
+| 第 8 章 根式可解、Kummer 理论、射有限群与实闭域 | Milne FT Ch. 1, 3–5, 7；Milne CFT II.1 与附录；Conrad（Galois 对应、Hensel）；Clark QF II §4 | SymPy：判别式与预解式、$2$-进相容根系、Gram 矩阵与 Motzkin 多项式；Lean：$S_5$ 不可解；非闭子群使 Galois 对应失效 | 本卷第 19.2 节 Tarski 判定与卷六·第 11 章 SDP |
 | 第 9 章 交换代数核心 | Gathmann CA Ch. 6–11；Milne CA §3, 5–8, 13, 18–19, 21, 24；Stacks Algebra §9, 20, 31, 34, 36, 41, 60, 63 | Lean：Hilbert 基定理与局部化泛性质；SymPy：Hilbert 函数、维数与次数；$(x^2,xy)$ 的嵌入分支 | 调用卷一·第 6 章泛性质；输出至本卷第 10、12、19 章 |
 | 第 10 章 同调交换代数 | Stacks Algebra §59–60, 68–72, 75, 102–110；Milne CA §21–23；Vakil §9.5, 24.4；Loday–Vallette Ch. 3 | SymPy：分次 Koszul 同调判定正则序列；Lean：三元 Koszul 复形 $d^2=0$；两平面交于一点不是 Cohen–Macaulay | 调用卷一·第 10 章；输出至本卷第 13 章 Serre 对偶与第 17 章 Koszul 对偶 |
 | 第 11 章 Dedekind 整环、局部域与代数数论 | Milne ANT Ch. 1–7；Conrad（理想分解、Hensel、Ostrowski、${\mathbb{Q}}_p$ 展开、局部–整体）；Clark QF III–IV；Gathmann CA Ch. 12–13；Milne CFT 导言与 Ch. V–VI | SymPy：约化型计数类数、Newton 提升；Lean：Hensel 塔前几层；Selmer 三次型局部处处可解而整体无解 | 调用卷二·第 8 章 $\zeta$ 与素数定理；输出至本卷第 18 章与卷五·第 17 章 |
 | 第 12 章 概形理论 | Vakil §3–4, 6–7, 10, 15；Gathmann AG Ch. 8–9, 12–14；Stacks Algebra §17, 57–58；Milne CA §14；Milne EC Ch. I | Lean：`PrimeSpectrum` 与 Plücker 关系；SymPy：结式求相交重数与 Hilbert 函数；锥面上 Weil 除子非局部主 | 调用卷一·第 4、11、16 章；输出至卷四·第 18 章复几何 |
-| 第 13 章 层上同调、平展上同调与代数曲线 | Gathmann AG Ch. 15–16；Vakil §18–19, 21, 24.8；Milne LEC Ch. 1–2, 5–6, 9, 14, 25–27；Milne EC Ch. IV §9 | SymPy：椭圆曲线、亏格 $2$ 曲线与 Fermat 四次曲线的点数、zeta 有理性与 Riemann 假设检验；野分歧与平展非局部同构 | 调用卷一·第 11 章 Topos；输出至卷五·第 18 章代数几何码与卷四·第 17 章 Hodge 理论 |
+| 第 13 章 层上同调、平展上同调与代数曲线 | Gathmann AG Ch. 15–16；Vakil §18–19, 21, 24.8；Milne LEC Ch. 1–2, 5–6, 9, 14, 25–27；Milne EC Ch. IV §9 | SymPy：椭圆曲线、亏格 $2$ 曲线与 Fermat 四次曲线的点数、zeta 有理性与 Riemann 假设检验；野分歧与平展非局部同构 | 调用卷一·第 11 章 Topos；衔接卷五·第 18 章代数几何码与卷四·第 18 章 Hodge 分解 |
 
   
   

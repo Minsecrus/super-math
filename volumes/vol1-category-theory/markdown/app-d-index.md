@@ -198,7 +198,7 @@
 
 - **parametricity / free theorem** — 参数多态 / 免费定理
 - **pointwise Kan extension** — 逐点 Kan 扩张
-\catindexitem[idx:polynomial_functor]{polynomial functor ($\mathbf{Poly}$)}{多项式函子（$\mathbf{Poly}$）}
+- **polynomial functor ($\mathbf{Poly}$)** — 多项式函子（$\mathbf{Poly}$）
 - **preadditive category** — 预加性范畴
 - **preorder as thin category** — 预序（瘦范畴）
 - **presheaf** — 预层
@@ -237,7 +237,7 @@
 - **straightening / unstraightening** — 拉直 / 反拉直定理
 - **string diagram** — 弦图
 - **subobject classifier** — 子对象分类子
-\catindexitem[idx:supercategory]{supercategory ($\mathbf{SVect}$-enriched)}{超范畴（$\mathbf{SVect}$-丰富）}
+- **supercategory ($\mathbf{SVect}$-enriched)** — 超范畴（$\mathbf{SVect}$-丰富）
 - **supertrace / superdimension** — 超迹 / 超维数
 
 ## T

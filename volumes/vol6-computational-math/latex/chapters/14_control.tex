@@ -1,0 +1,216 @@
+\chapter{最优控制、多臂老虎机与强化学习}\label{ch:14}
+
+\begin{intuition}
+一台机器今天继续使用可获三元，随后便停机。
+立即检修只能赚一元，却能恢复原状态。
+若明天的一元只值今天的一半，继续使用更好。
+\idxtarget{idx:ch14-discount-factor}若折扣因子是九成，反复检修的现值达到十元。
+决策必须连同它制造的未来状态一起计价。
+\end{intuition}
+
+\section{有限状态决策}\label{sec:ch14-control}
+
+\begin{definition}[有限状态决策]\label{def:ch14-control}\idxtarget{idx:ch14-control}
+在状态 $s$ 采取行动 $a$，获得期望奖励 $r(s,a)$ 并按概率 $P(s'\mid s,a)$ 转移。
+折扣因子 $0\le\gamma<1$。
+对状态值向量 $v$，Bellman 最优算子为
+\[
+  (Tv)(s)=\max_a\{r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)v(s')\} .
+\]
+
+\idxtarget{idx:ch14-policy-evaluation-operator}若改为按固定策略的动作概率求平均，得到策略评价算子 $T^\pi$。
+\end{definition}
+
+\begin{theorem}[折扣不动点与停机误差]\label{thm:ch14-control}
+有限状态、有限行动且奖励有界时，$T$ 在无穷范数下为 $\gamma$ 压缩，唯一不动点 $v^*$ 等于最优值。
+任意近似值 $v$ 满足
+\[
+  \lVert v-v^*\rVert_\infty\le\lVert v-Tv\rVert_\infty/(1-\gamma) .
+\]
+
+\end{theorem}
+
+\begin{proof}
+两列数的最大值之差不超过对应差的最大绝对值。
+每一行动的转移概率和为一，故 $Tv,Tw$ 之差至多为 $\gamma\lVert v-w\rVert_\infty$。
+\idxtarget{idx:ch14-contraction-mapping-theorem}压缩映射定理给存在唯一性。
+从零迭代 $k$ 次按末端向前归纳，恰为 $k$ 步最优值。
+任意策略被截去的尾项均不超过 $\gamma^k\max\vert r\vert/(1-\gamma)$，故极限就是无限期最优值。
+逐状态选达到最大值的动作所得策略也固定 $v^*$。
+最后插入 $Tv$ 用三角不等式，把右侧的 $\gamma\lVert v-v^*\rVert_\infty$ 移回左边即得。
+\end{proof}
+
+\section{从一步展开到连续控制}\label{sec:ch14-control-1}
+
+连续时间改用最小成本。
+设漂移为 $b$、扩散阵为 $\sigma$、运行成本为 $\ell$。
+对短时间内的成本与末端值作 Itô 展开，在光滑条件下得 HJB 方程 $-V_t=\min_u\{\ell+b^T\nabla V+\mathrm{tr}(\sigma\sigma^T\nabla^2V)/2\}$。
+\idxtarget{idx:ch14-terminal-cost}终值由终端成本给定。
+确定性情形采用极大值约定 $H=p^Tb-\ell$，则 $p=-\nabla V$ 沿光滑最优轨迹满足 $\dot p=-\nabla_x H$。
+\idxtarget{idx:ch14-maximum-principle}极大值原理给必要条件，验证全局最优仍需额外论证。
+
+\section{二次值函数的闭合}\label{sec:ch14-control-2}
+
+对 $\dot x=Ax+Bu$ 与成本率 $x^TQx+u^TRu$，设 $Q\succeq0,R\succ0$。
+代入 $V=x^TPx$，对 $u$ 配方得到 $u=-R^{-1}B^TPx$，以及 $-\dot P=A^TP+PA-PBR^{-1}B^TP+Q$。
+无限时域稳定解取 $\dot P=0$，需检查闭环矩阵的特征值实部为负。
+下面用直立附近的简化摆 $\ddot\theta=\theta+u$ 核查。
+
+\section{只看到所选行动的回报}\label{sec:ch14-control-3}
+
+无状态的随机老虎机中，设各臂有独立同分布的单位区间奖励。
+每臂先拉一次，再最大化经验均值加 $\sqrt{2\log t/N_i}$。
+\idxtarget{idx:ch14-confidence-interval}对差距为 $\Delta_i>0$ 的臂，样本数超过 $8\log T/\Delta_i^2$ 后，若置信区间都有效就不会再选它。
+逐时刻对可能的样本数取并界，失效概率可求和，得到对数阶期望遗憾。
+Thompson 法则从后验抽取一组均值再选最大者。
+对预先固定的损失序列，EXP3 用所选臂损失除选择概率作无偏估计，并作指数权重更新，在适当学习率下期望遗憾为 $O(\sqrt{KT\log K})$，$K$ 为臂数。
+
+\section{从值表到策略梯度}\label{sec:ch14-control-4}
+
+有限时域轨迹概率由初始分布、策略和环境转移相乘。
+若环境不含策略参数且策略处处正，求导后只留下各步 $\nabla\log\pi_\theta(a_t\mid s_t)$ 的和。
+\idxtarget{idx:ch14-policy-gradient}用未来折扣回报乘对应得分，按起始时刻补折扣，再取期望即为策略梯度。
+\idxtarget{idx:ch14-baseline}条件期望为零使只依赖当前状态的基线不改变均值。
+固定策略下，若按平稳分布在二范数中作正交投影，Jensen 不等式保证投影评价算子仍压缩。
+任意采样分布或非线性拟合缺少这一保证。
+
+\section{从重要性加权推导 EXP3 遗憾}\label{sec:ch14-control-5}
+
+设有 $K$ 臂，损失固定在 $[0,1]$，初始化 $w_{1,i}=1$，每轮按 $p_{t,i}=w_{t,i}/W_t$ 选臂，$W_t$ 为总权重。
+令
+\[
+  \widehat\ell_{t,i}=1_{\{I_t=i\}}\ell_{t,i}/p_{t,i} ,
+\]
+取
+\[
+  w_{t+1,i}=w_{t,i}e^{-\eta\widehat\ell_{t,i}} .
+\]
+
+用 $e^{-s}\le1-s+s^2/2$ 对 $s\ge0$ 成立，再用 $\log u\le u-1$，可将 $\log(W_{t+1}/W_t)$ 上界为 $-\eta p_t^T\widehat\ell_t+\eta^2p_t^T\widehat\ell_t^2/2$，平方逐项取。
+累加后用任一固定臂的末权重下界总权重。
+给定历史，估计无偏，且加权二阶矩的期望为 $\sum_i\ell_{t,i}^2\le K$。
+移项得期望遗憾至多 $\log K/\eta+\eta KT/2$。
+取 $\eta=\sqrt{2\log K/(KT)}$ 即得 $\sqrt{2KT\log K}$。
+
+\section{维修决策的策略梯度}\label{sec:ch14-control-6}
+
+仍从可工作的状态起步。
+每次以概率 $p$ 检修、以概率 $1-p$ 使用至停机，且 $p$ 在各次决策间保持相同。
+条件于第一次选择，价值满足 $v=p(1+\gamma v)+3(1-p)$，故 $v=(3-2p)/(1-\gamma p)$。
+把 $p$ 写成 $\theta$ 的 Logistic 函数，求导得
+\[
+  dv/d\theta=p(1-p)(3\gamma-2)/(1-\gamma p)^2 .
+\]
+
+取 $\gamma=0.9,p=1/2$，得到 $v=40/11$，梯度为 $70/121$。
+还可逐步复算。
+每次到达可工作状态时，两个动作的价值差为 $1+\gamma v-3=14/11$，乘 $p(1-p)$ 得单次得分贡献 $7/22$。
+第 $t$ 步仍在工作的概率为 $p^t$，再计入折扣，所有贡献相加为 $(7/22)/(1-\gamma p)=70/121$。
+这解释了只计算第一步动作价值差会漏掉哪些因素。
+
+\section{计算与诊断}\label{sec:ch14-control-check}
+
+
+\begin{pitfall}[局部与全局]
+线性化摆的闭环特征值不能说明从任意初始角度都能回到直立。
+控制饱和与大角度非线性均未进入代数 Riccati 方程。
+\end{pitfall}
+
+\begin{masterbox}[前后联系]
+卷二第 3 章给出压缩映射定理，第 17 章给出处理非光滑值函数的粘性解语言，第 21 章的随机控制解释 HJB 方程的二阶项。
+\end{masterbox}
+
+\begin{codemirror}[检验连续摆的稳定解与离散维护的值函数]
+\begin{pythoncode}
+import numpy as np
+from scipy.linalg import solve_continuous_are
+A = np.array([[0.,1.],[1.,0.]])
+B = np.array([[0.],[1.]])
+Q = np.eye(2)
+P = solve_continuous_are(A,B,Q,[[1.]])
+K = B.T@P
+res = A.T@P + P@A - K.T@K + Q
+assert np.linalg.norm(res) < 1e-9
+eig = np.linalg.eigvals(A-B@K)
+assert max(eig.real) < 0
+v = 0.
+for _ in range(300):
+    v = max(3.,1.+.9*v)
+assert abs(v-10.) < 1e-9
+\end{pythoncode}
+\end{codemirror}
+
+
+\section{只剩两次选择时还值得探索吗}\label{sec:ch14-control-case}
+
+两台机器每次只能选择一台，成功得一分，失败得零分。
+甲的成功率已知为 $p=0.55$。
+乙的成功率 $\theta$ 在这场试验开始时从单位区间均匀选定，此后保持不变。
+给定 $\theta$，乙各次结果独立。
+若只剩一次机会，乙的预测成功率为 $1/2$，显然选择甲。
+但现在还剩两次，第一步是否仍应只看眼前收益？
+
+
+如果先用甲，观测不会改变我们对乙的认识。
+第二次仍用甲，总期望是 $2p=1.1$。
+若先用乙，成功与失败各有一半概率。
+成功后，参数的后验密度为 $2\theta$，这是用成功似然 $\theta$ 乘均匀密度再归一化得到的。
+于是乙下一次的成功率为
+\[\int_0^1 \theta\cdot2\theta\,d\theta=2/3.\]
+若第一次失败，后验密度为 $2(1-\theta)$，预测成功率为三分之一。
+第二步便可以按结果选择。
+成功后继续用乙，失败后改用甲。
+
+
+这样第一步选乙的总期望为
+\[V_B=\tfrac12+\tfrac12\cdot\tfrac23+\tfrac12p.\]
+代入 $p=0.55$ 得 $133/120$，比一直用甲多 $1/120$。
+第一步为获取信息付出的期望代价是 $p-1/2=0.05$，第二步因成功后改选乙而多得 $(2/3-p)/2=7/120$，相减后正好留下这点净收益。
+把两笔账分开，便能解释为何一个平均表现稍差的选项仍值得尝试。
+
+
+在 $1/2\le p\le2/3$ 的区间内，令 $V_B=2p$ 可解得临界值 $p=5/9$。
+超过该值时，未来的一次改选机会补不回首轮成本。
+若 $p\ge2/3$，即使乙首轮成功也无法使它比甲更有吸引力。
+若 $\theta$ 每轮独立重抽，则上一次结果对下一轮完全没有信息，临界机制也会消失。
+
+
+把乙的先验推广到密度正比于 $\theta^{a-1}(1-\theta)^{b-1}$ 的情形。
+成功使 $a$ 加一，失败使 $b$ 加一，预测概率为 $a/(a+b)$。
+程序将剩余轮数和这两个计数作为状态，分别求两种首步动作的期望，再递归取较大值。
+状态记忆化让不同次序到达的相同后验共享计算。
+这个有限时域结论针对指定先验和期望总奖励，不能直接当作对任意固定成功率的最坏遗憾保证。
+
+\begin{codemirror}[对照两步手算与有限时域的后验递推]
+\begin{pythoncode}
+from functools import lru_cache
+import numpy as np
+@lru_cache(None)
+def value(p,n,a,b):
+    if n==0:
+        return 0.
+    q = a/(a+b)
+    known = p+value(p,n-1,a,b)
+    win = value(p,n-1,a+1,b)
+    lose = value(p,n-1,a,b+1)
+    test = q*(1+win)+(1-q)*lose
+    return max(known,test)
+def V(p,n):
+    return value(p,n,1,1)
+assert np.isclose(V(.55,1),.55)
+assert np.isclose(V(.55,2),133/120)
+assert np.isclose(V(5/9,2),10/9)
+assert np.isclose(V(.6,2),1.2)
+assert V(.6,8)>8*.6
+print(V(.55,2),V(.6,8))
+\end{pythoncode}
+\end{codemirror}
+
+\begin{exercises}
+  \item \label{ex:ch14-1}\easy 开头的维护问题在哪个折扣因子处两种策略等价？
+  \item \label{ex:ch14-2}\easy 若 $\gamma=0.95$，要保证值误差不超过 $0.01$，残差须压到多少？
+  \item \label{ex:ch14-3}\med 证明按概率抽取的一臂损失估计无偏。
+  \item \label{ex:ch14-4}\med 对 $\dot x=x+u$ 及单位状态、控制代价求无限时域反馈。
+  \item \label{ex:ch14-5}\hard 证明平稳加权二范数中的策略评价压缩性。
+  \item \label{ex:ch14-6}\codeex 结合“检验连续摆的稳定解与离散维护的值函数”程序，把程序中的控制代价增至四倍，修改反馈与残差。
+\end{exercises}

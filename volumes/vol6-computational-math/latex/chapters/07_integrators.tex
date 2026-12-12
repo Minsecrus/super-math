@@ -1,0 +1,215 @@
+\chapter{刚性方程、随机微分方程与辛积分}\label{ch:7}
+
+\begin{intuition}
+一条轨道上可能同时有一毫秒衰减的瞬态和一小时变化的慢过程。
+瞬态已经看不见，显式算法仍可能因步长太大而把舍入噪声放大。
+换成天体轨道问题，过度衰减又会逐渐抹去本应保持的振荡。
+两个问题所需的稳定性不同。
+\end{intuition}
+
+\section{线性测试方程}\label{sec:ch7-integrators}
+
+\begin{definition}[线性测试方程]\label{def:ch7-integrators}\idxtarget{idx:ch7-integrators}
+将单步法用于 $y'=\lambda y$，记 $z=h\lambda$，若 $y_{n+1}=R(z)y_n$，绝对稳定域取 $\lvert R(z)\rvert\le1$ 的点。
+覆盖整个左半平面的称为 A 稳定。
+若还满足在左半平面趋向无穷时 $R(z)\to0$，则称 L 稳定。
+显式 Euler 的 $R=1+z$，隐式 Euler 的 $R=1/(1-z)$，隐式中点法的 $R=(1+z/2)/(1-z/2)$。
+后两者都 A 稳定，但中点法对极快衰减模趋向负一。
+\end{definition}
+
+\begin{theorem}[Verlet 格式的离散不变量]\label{thm:ch7-integrators}
+单位振子 $q'=p,p'=-q$ 用速度 Verlet 更新。
+对固定 $0<h<2$，每一步都精确保持正定二次型 $\widetilde H=(p^2+(1-h^2/4)q^2)/2$，这里忽略舍入。
+\end{theorem}
+
+\begin{proof}
+先取 $p_{1/2}=p-hq/2$，再取 $q_+=q+hp_{1/2}$ 和 $p_+=p_{1/2}-hq_+/2$。
+置 $a=1-h^2/2$，$b=1-h^2/4$，消去中间量得 $q_+=aq+hp$，$p_+=ap-hbq$。
+展开 $p_+^2+bq_+^2$ 时交叉项相消，其余项为 $(a^2+h^2b)(p^2+bq^2)$，括号内的系数恰为一。
+又 $b>0$，故轨道有界。
+由于 $H-\widetilde H=h^2q^2/8$，在步长远离二时原能量误差一致为 $O(h^2)$。
+\end{proof}
+
+\section{多级法与多步法}\label{sec:ch7-integrators-1}
+
+Runge–Kutta 法在一个时间步内用不同阶段评价右端。
+对系数阵 $A$、权重 $b$，解测试方程的阶段值可得 $R(z)=1+zb^T(I-zA)^{-1}\mathbf1$。
+\idxtarget{idx:ch7-stability-function}显式情形 $A$ 严格下三角，故稳定函数是多项式，无法在整个左半平面有界。
+线性多步法复用旧时刻的信息，要求零稳定特征多项式的根都在单位圆内或圆上，圆上的根必须单纯。
+Dahlquist 第二障碍指出 A 稳定线性多步法的阶数不超过二，这个限制不适用于所有隐式多级法。
+
+\section{代数约束与初始一致性}\label{sec:ch7-integrators-2}
+
+考虑 $y'=f(y,z),\,0=g(y,z)$。
+\idxtarget{idx:ch7-algebraic-variable}若 $g_z$ 可逆，局部可消去代数变量，这是半显式指标一情形。
+隐式 Euler 在新时刻同时解状态差分与 $g(y_+,z_+)=0$。
+若 $y'=-z,\,z=y^2$，初值 $(1,0)$ 不满足约束，应先取 $z_0=1$。
+离散后解 $hy_+^2+y_+-y=0$，选与旧值连续的分支，用 $2y/(1+\sqrt{1+4hy})$ 可避免相消。
+
+\section{辛形式与长期行为}\label{sec:ch7-integrators-3}
+
+\idxtarget{idx:ch7-hamiltonian}分离哈密顿量 $H=T(p)+V(q)$ 的两个子流分别保持 $p$ 或 $q$ 不变。
+另一分量沿固定梯度平移，其 Jacobian 的非对角块为对称 Hessian 的倍数，直接代入 $D\Phi^T J D\Phi=J$ 可知子流保辛。
+按势能半步、动能整步、势能半步复合即得到对称二阶 Verlet。
+通常的辛 Runge–Kutta 条件为 $b_i a_{ij}+b_j a_{ji}=b_i b_j$。
+一般解析系统的后向误差分析用截断的修正哈密顿量解释小固定步长、轨道留在紧区域时的长期近守恒。
+
+\section{一条噪声路径上的误差}\label{sec:ch7-integrators-4}
+
+对标量 Itô 方程 $dX=a(X)\,dt+b(X)\,dW$，Euler–Maruyama 增量为 $ah+b\Delta W$。
+Milstein 多保留 $\tfrac12 bb'((\Delta W)^2-h)$，因为迭代随机积分 $\int_t^{t+h}(W_s-W_t)\,dW_s$ 正好等于后一括号的一半。
+\idxtarget{idx:ch7-strong-error}全局 Lipschitz、所需导数与矩条件满足时，两法在固定终点的均方根强误差分别为 $O(h^{1/2})$ 与 $O(h)$。
+\idxtarget{idx:ch7-weak-error}对足够光滑的测试函数，Euler–Maruyama 的期望弱误差可达一阶。
+\idxtarget{idx:ch7-brownian-path}实测强误差必须在同一布朗路径上作差。
+
+\section{均方稳定的边界}\label{sec:ch7-integrators-5}
+
+取实常数 $a,b$，考察 $dX=aX\,dt+bX\,dW$。
+精确二阶矩以指数 $2a+b^2$ 演化。
+显式随机步将二阶矩乘 $(1+ah)^2+b^2h$。
+即使 $2a+b^2<0$，仍需 $a^2h<-(2a+b^2)$ 才能保证离散均方衰减。
+
+\section{从振子到二体相对轨道}\label{sec:ch7-integrators-6}
+
+取引力参数为一，相对坐标满足 $q'=p$，$p'=-q/\lVert q\rVert^3$。
+初值 $q=(1,0)$、$p=(0,1)$ 对应圆轨道。
+取步长 $0.1$，第一次半步动量为 $(-0.05,1)$，新位置为 $(0.995,0.1)$，半径平方为 $1.000025$。
+\idxtarget{idx:ch7-angular-momentum}第二个半步只沿新位置的径向修正动量，故不改变角动量。
+一般地，动量更新 $p\mapsto p+cq$ 与位置更新 $q\mapsto q+cp$ 都保持行列式 $q_1p_2-q_2p_1$。
+因此 Verlet 对中心力问题逐步精确保角动量。
+\idxtarget{idx:ch7-phase-error}比较四阶经典 Runge–Kutta 时，应在同一段轨道上分别记录最大能量偏差、角动量误差和相位误差，并报告每步力的评价次数。
+圆轨道上的结论不能直接代替高偏心率轨道的近心点分辨率检查。
+
+\section{强误差和弱误差的可计算对照}\label{sec:ch7-integrators-7}
+
+对 $dX=X\,dW$ 和 $X_0=1$，一个显式随机步把数值解乘 $1+\Delta W$。
+条件于旧值，乘子的均值为一，平方均值为 $1+h$。
+当 $Nh=1$，数值终值的均值与精确值一样都是一，因此只检验一次函数会误以为没有弱误差。
+改用平方函数，数值二阶矩为 $(1+h)^N$，精确二阶矩为 $e$。
+展开对数得差为 $eh/2+O(h^2)$。
+在同一路径上，精确乘子为 $\exp(\Delta W-h/2)$，它与数值乘子乘积的均值也是 $1+h$，可由正态矩母函数求导得到。
+于是终值差的二阶矩恰等于 $e-(1+h)^N$。
+取平方根后，强误差首项为 $\sqrt{eh/2}$。
+这给出了不依赖有限样本回归的半阶检验。
+
+\section{计算与诊断}\label{sec:ch7-integrators-check}
+
+
+\begin{pitfall}[能量与相位]
+振子例中每步相位角为 $\arccos(1-h^2/2)=h+h^3/24+O(h^5)$。
+经过 $T/h$ 步，累积相位偏差可达 $O(Th^2)$。
+能量曲线平稳并不能单独证明位置预测长期准确。
+\end{pitfall}
+
+\begin{masterbox}[前后联系]
+卷四第 8 章的辛形式解释了分裂算法为何能保留相空间结构。
+卷二第 21 章的 Itô 公式给出随机二阶项，其中布朗增量平方不能按普通微分的二阶小量丢弃。
+\end{masterbox}
+
+\begin{codemirror}[检验刚性放大、修正能量与同路径强误差]
+\begin{pythoncode}
+import numpy as np
+z = -1000*.01
+assert abs(1+z)>1>abs(1/(1-z))
+h = .2
+q,p = 1.,0.
+b = 1-h*h/4
+for _ in range(10000):
+    p -= h*q/2
+    q += h*p
+    p -= h*q/2
+assert abs(p*p+b*q*q-b) < 1e-10
+rng = np.random.default_rng(71)
+w = rng.normal(size=(4000,128))/np.sqrt(128)
+exact = np.exp(w.sum(axis=1)-.5)
+def rms(x):
+    return np.mean((x-exact)**2)**.5
+e = np.prod(1+w,axis=1)
+m = np.prod(1+w+(w*w-1/128)/2,axis=1)
+assert rms(m) < rms(e)/3
+\end{pythoncode}
+\end{codemirror}
+
+
+\section{一千个轨道周期之后的能量与相位}\label{sec:ch7-integrators-case}
+
+仍用单位引力参数，取相对位置 $(1,0)$，速度 $(0,1)$。
+精确轨道是单位圆，周期 $2\pi$，能量 $E=\lVert p\rVert^2/2-1/\lVert q\rVert$ 恒为 $-1/2$。
+在一个周期里走六十四步，重复一千个周期。
+现在有三种不同的误差可观察。
+每圈结束时的位置偏差反映相位累积，能量偏差反映轨道尺度，角动量偏差则能单独检测中心力更新有没有破坏旋转对称性。
+
+
+一种做法是将位置和速度合成四个实分量，对右端作四次评价。
+第一斜率在起点求，第二、三次用前一次斜率走半步再求，第四次走整步。
+最后按一、二、二、一的比例平均。
+这是经典四阶 Runge–Kutta 法。
+另一种做法将势能和动能的精确子流对称复合，即本章的 Verlet 法。
+比较时统一物理步长，并另外记录每步的运算量。
+四阶法每步评价四次引力，Verlet 在复用上一步末尾加速度时只需新评价一次。
+
+
+为什么高阶方法也值得看长期行为？
+若每个周期都留下同号能量偏差，重复很多次后可积累为明显变化。
+相反，有界的周期性误差即使短时幅度较大，也可能在整圈末尾几乎抵消。
+因此程序每一步都更新最大能量误差，另外记录终点误差。
+只在整数周期抽样，会低估轨道内部的波动。
+
+
+先核对相位所用的标尺。
+圆轨道在整千周期后应回到初始位置。
+若数值末点仍在单位圆上，弦长误差为 $2\lvert\sin(\Delta\theta/2)\rvert$。
+它不能区分相差整圈的两个角度。
+因此程序打印的末位置误差只是一个终点诊断。
+若需要知道总共超前或落后了几圈，应逐步累加相邻位置之间连续选取的有向夹角。
+
+
+程序用复数表示平面向量，角动量就是 $\overline q p$ 的虚部。
+除了核对两条方法的能量记录，还验证 Verlet 的角动量在整个试验末端仍接近一。
+对这组步长，四阶法的末能量偏差约为 $8.04\times10^{-4}$，大于 Verlet 的最大能量偏差 $1.14\times10^{-5}$，尽管前者一个周期内可能更准确。
+换成更细的步长或缩短观测区间，这个排序可能改变。
+偏心轨道的近心点有更短的时间尺度，也不能沿用本例的每圈步数来保证精度。
+
+\begin{codemirror}[逐步记录两个积分器的最大能量偏差]
+\begin{pythoncode}
+import numpy as np
+h = 2*np.pi/64
+def acc(q):
+    return -q/abs(q)**3
+def f(z):
+    q,p = z
+    return np.array([p,acc(q)])
+def rk(z):
+    a = f(z)
+    b = f(z+h*a/2)
+    c = f(z+h*b/2)
+    d = f(z+h*c)
+    return z+h*(a+2*b+2*c+d)/6
+def vv(z):
+    q,p = z
+    p += h*acc(q)/2
+    q += h*p
+    return np.array([q,p+h*acc(q)/2])
+def check(step):
+    z = np.array([1.+0j,1j])
+    peak = 0.
+    for _ in range(64000):
+        q,p = z = step(z)
+        e = abs(.5*abs(p)**2-1/abs(q)+.5)
+        peak = max(peak,e)
+    print(peak,e,abs(q-1))
+    return peak,e,(q.conjugate()*p).imag
+a,b,L = check(vv)
+assert abs(L-1)<1e-10
+assert check(rk)[1]>a
+\end{pythoncode}
+\end{codemirror}
+
+\begin{exercises}
+  \item \label{ex:ch7-1}\easy 求显式 Euler 解 $y'=-1000y$ 时的严格衰减步长范围。
+  \item \label{ex:ch7-2}\easy 对隐式中点法证明 A 稳定。
+  \item \label{ex:ch7-3}\med 当 $h=2$ 时 Verlet 格式能保证振子解有界吗？
+  \item \label{ex:ch7-4}\med 在 $dX=-2X\,dt+X\,dW$ 中求 Euler–Maruyama 的均方稳定范围。
+  \item \label{ex:ch7-5}\hard 求随机修正量 $(\Delta W)^2-h$ 的期望与二阶矩，并解释为何影响强误差。
+  \item \label{ex:ch7-6}\codeex 结合“检验刚性放大、修正能量与同路径强误差”程序，对几何布朗运动 $dX=X\,dW$，$X_0=1$，用耦合增量测量两法在终点一的强收敛阶。
+\end{exercises}

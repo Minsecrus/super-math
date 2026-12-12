@@ -400,23 +400,23 @@ if __name__ == "__main__":
 
 ## 本章习题
 
-1. **13.1** **[基础]** 
+1. **13.1** **[基础]**
     设 $A, B$ 为幺 $C^*$-代数。仅从 $C^*$-恒等式 (定义 13.1) 出发证明：
     (a) 对一切 $a \in A$ 有 $\|a^*\| = \|a\|$，且当 $A \neq \{0\}$ 时必有 $\|1\| = 1$；
     (b) 任意保单位 $*$-同态 $\Phi : A \to B$ **自动压缩**：$\|\Phi(a)\|_B \le \|a\|_A$（提示：先对自伴元用谱包含 $\sigma_B(\Phi(x)) \subseteq \sigma_A(x)$ 与谱半径公式 $r(x) = \|x\|$）；进一步若 $\Phi$ 单射则 $\Phi$ 必为**等距**（从而 $C^*$-代数上的范数是纯代数唯一确定的）。
-2. **13.2** **[基础]** 
+2. **13.2** **[基础]**
     （**Wiener $1/f$ 定理**）在绝对可和双边序列空间 $A = \ell^1(\mathbb{Z})$ 上配备卷积乘法 $(f * g)(n) = \sum_{k\in\mathbb{Z}} f(n-k) g(k)$ 与 $\ell^1$-范数，使其成为交换幺 Banach 代数（单位元为 $\delta_0$）。证明其极大理想空间 $\Delta(\ell^1(\mathbb{Z}))$ 同胚于单位圆周 $S^1$，且 Gelfand 变换恰为 Fourier 级数 $\widehat{f}(z) = \sum_{n\in\mathbb{Z}} f(n) z^n$（$z \in S^1$）；由此一行推导出著名的 **Wiener 定理**：若 $f \in \ell^1(\mathbb{Z})$ 满足 $\widehat{f}(z) \neq 0$（$\forall z \in S^1$），则 $1/\widehat{f}(z)$ 亦展开为绝对收敛的 Fourier 级数。
-3. **13.3** **[进阶]** 
+3. **13.3** **[进阶]**
     显式计算以下两个典范态的 GNS 表示三元组 $(\mathcal{H}_\omega, \pi_\omega, \Omega_\omega)$：
     (a) 交换情形：$A = C(K)$（$K$ 紧 Hausdorff），态 $\omega_\mu(f) = \int_K f\,\mathrm{d}\mu$（$\mu$ 为 Radon 概率测度）；
     (b) 非交换迹情形：$A = M_n(\mathbb{C})$，归一化迹态 $\tau(X) = \frac{1}{n}\operatorname{Tr}(X)$，并求出像代数 $\pi_\tau(A)$ 在 $\mathcal{B}(\mathcal{H}_\tau)$ 中的交换子 $\pi_\tau(A)'$。
-4. **13.4** **[进阶]** 
+4. **13.4** **[进阶]**
     在 $\mathcal{H} = L^2([0, 1])$ 上，考虑全体有界可测函数构成的乘法算子代数 $M \coloneqq \{M_f \mid f \in L^\infty([0, 1])\} \subseteq \mathcal{B}(\mathcal{H})$（其中 $(M_f u)(x) = f(x) u(x)$）。证明 $M$ 是**极大交换自伴代数（MASA）**，即 $M' = M$（特别地，$M = M''$ 为交换 von Neumann 代数）。
-5. **13.5** **[挑战]** 
+5. **13.5** **[挑战]**
     （**$\mathcal{B}(\ell^2(\mathbb{N}))$ 上迹态的不存在性与超有限 $\mathrm{II}_1$ 型因子构造**）
     (a) 证明在 $\mathcal{B}(\ell^2(\mathbb{N}))$ 上**不存在任何迹态**（即不存在满足 $\tau(AB) = \tau(BA)$ 的态 $\tau$）。（提示：将 $\ell^2(\mathbb{N})$ 拆分为奇偶下标两个等距副本，构造两等距算子 $V_1, V_2$ 使 $V_1^* V_1 = V_2^* V_2 = I$ 且 $V_1 V_1^* + V_2 V_2^* = I$。）
     (b) 相反，考察按块对角嵌入 $X \mapsto \operatorname{diag}(X, X)$ 嵌套而成的矩阵代数递增链 $M_{2^0}(\mathbb{C}) \hookrightarrow M_{2^1}(\mathbb{C}) \hookrightarrow M_{2^2}(\mathbb{C}) \hookrightarrow \cdots$ 及其并集范数闭包 $A \coloneqq \overline{\bigcup_{k=0}^\infty M_{2^k}(\mathbb{C})}$（CAR / UHF 代数）。证明各层归一化迹 $\tau_k(X) = 2^{-k}\operatorname{Tr}(X)$ 拼接成 $A$ 上唯一的忠实迹态 $\tau$，并指出其 GNS 强闭包 $\pi_\tau(A)''$ 构成一个具有连续维数像集 $[0, 1]$ 的 $\mathrm{II}_1$ 型因子。
-6. **13.6** **[编程]** 
+6. **13.6** **[编程]**
     编写 Python 脚本完成以下两项算子代数数值验证：
     (a) 在 $M_5(\mathbb{C})$ 中考察 $5$ 维含幺 $*$-子代数 $M = \{\operatorname{diag}(A, A, b) \mid A \in M_2(\mathbb{C}),\, b \in \mathbb{C}\}$。把交换方程 $X B_j - B_j X = 0$ 写成 Kronecker 线性方程组并用 SVD 求出交换子 $M'$ 的一组基，再同理求 $M''$ 的基，验证 $\dim M = \dim M' = \dim M'' = 5$ 且子空间重合误差 $< 10^{-14}$（有限维双交换子定理实测）；
     (b) 在 $\mathbb{C}^{200}$ 上构造截断右移位阵 $S$ 与左移位阵 $S^\top$，选取衰减矢量 $x_j \propto j^{-3/2},\, y_j \propto j^{-6/5}$，对 $k \in \{1, 5, 20, 60\}$ 对比 $\|(S^\top)^k x\|_2$、$\|S^k x\|_2$ 与 $|\langle y, S^k x\rangle|$，数值再现 SOT 与 WOT 的严格分离。

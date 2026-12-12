@@ -1,0 +1,92 @@
+% ============================================================================
+% main.tex — 《超级计算数学：逼近、数值、优化与高维随机》瑞士网格双栏版主文档
+% 编译命令：xelatex main.tex && xelatex main.tex
+% ============================================================================
+\ifdefined\catcompact\else\def\catcompact{1}\fi
+\ifnum\catcompact=1
+  \documentclass[UTF8,fontset=none,twocolumn,openany]{ctexbook}
+\else
+  \documentclass[UTF8,fontset=none,oneside,openany,zihao=5]{ctexbook}
+\fi
+
+\input{preamble}
+
+\begin{document}
+
+% ============================================================================
+% 封面页（单栏：瑞士极简黑白几何设计，复用 cover.tex）
+% ============================================================================
+\frontmatter
+\onecolumn
+\input{cover}
+
+% ============================================================================
+% 前言（单栏精读）与双栏紧凑目录
+% ============================================================================
+\clearpage
+\pagestyle{plain}
+\IfFileExists{chapters/00_preface.tex}{\input{chapters/00_preface}}{}
+
+\clearpage
+\makeatletter
+\begin{multicols}{2}[\chapter*{\contentsname}\markboth{\contentsname}{\contentsname}]
+  \small
+  \@starttoc{toc}
+\end{multicols}
+\clearpage
+\makeatother
+
+% ============================================================================
+% 正文部分（8pt 双栏，展开 \mainmatter 避免 \cleardoublepage 空白页）
+% ============================================================================
+\makeatletter
+\ifnum\catcompact=1
+  \twocolumn
+\else
+  \onecolumn
+\fi
+\@mainmattertrue
+\pagenumbering{arabic}
+\makeatother
+\pagestyle{fancy}
+\ifnum\catcompact=1\linespread{1.22}\selectfont\fi
+
+\partpage{误差、自动微分与数值线性代数}{一个很小的残差能否证明结果正确？先分清输入敏感性和算法误差，再比较直接分解、子空间迭代与随机压缩如何在不同代价下控制误差。}
+\input{chapters/01_roundoff}
+\input{chapters/02_dense}
+\input{chapters/03_krylov}
+\input{chapters/04_sketch}
+\partpage{函数逼近与快速变换}{采样点相同，换一组基就可能改变求解的稳定性。这里比较全局多项式、局部小波与核空间中的逼近，并追踪采样不足时的可辨识条件。}
+\input{chapters/05_approximation}
+\input{chapters/06_sparse}
+\partpage{微分方程数值解与高维积分}{连续流的耗散、守恒和辛结构在离散后各有不同的检验方式。从时间步到空间网格，再到随机样本，误差估计需要明确所用的范数和代价。}
+\input{chapters/07_integrators}
+\input{chapters/08_conservation}
+\input{chapters/09_adjoint}
+\input{chapters/10_integration}
+\partpage{凸分析、优化与序列决策}{从一个可以算出精确松弛间隙的割问题开始。随后考察光滑性、曲率、噪声和反馈信息如何影响一次更新以及整条迭代轨迹。}
+\input{chapters/11_duality}
+\input{chapters/12_descent}
+\input{chapters/13_nonconvex}
+\input{chapters/14_control}
+\partpage{高维概率、推断与学习}{从随机矩阵谱的涨落进入采样和传输。估计问题一端是可实现的算法，另一端是信息量给出的统计下界。最后考察学习动力学与科学计算中的近似误差。}
+\input{chapters/15_concentration}
+\input{chapters/16_sampling}
+\input{chapters/17_transport}
+\input{chapters/18_inference}
+\input{chapters/19_minimax}
+\input{chapters/20_networks}
+
+\onecolumn
+\appendix
+\ctexset{
+  chapter = {
+    name = {附录\texorpdfstring{\,}{ },},
+    number = \Alph{chapter},
+  }
+}
+\input{chapters/app_a_glossary}
+\input{chapters/app_b_reading_guide}
+\backmatter
+\input{chapters/app_d_index}
+\end{document}

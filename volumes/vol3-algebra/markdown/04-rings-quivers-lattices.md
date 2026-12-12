@@ -670,15 +670,15 @@ print("isoclasses with dim (1,2,1):", parts((1, 2, 1), roots))
 
 ## 本章习题
 
-1. **4.1** **[基础]** 
+1. **4.1** **[基础]**
     在 $R = {\mathbb{Z}}[\sqrt{-5}]$ 中利用范数 $\operatorname{N}(a + b\sqrt{-5}) = a^2 + 5b^2$：(a) 证明 $R^\times = \{\pm 1\}$，且 $2, 3, 1 \pm \sqrt{-5}$ 都是不可约元、两两不相伴；(b) 证明 $2$ 不是素元；(c) 证明 ${\mathfrak{p}} = (2, 1 + \sqrt{-5})$ 不是主理想，并验证 ${\mathfrak{p}}^2 = (2)$。
-2. **4.2** **[基础]** 
+2. **4.2** **[基础]**
     设 $B$ 为布尔环。(a) 证明 $B$ 的每个有限生成理想都是主理想（提示：$(a, b) = (a + b + ab)$）；(b) 证明 $J(B) = \operatorname{nil}(B) = 0$；(c) 利用命题 4.54 与中国剩余定理证明有限布尔环同构于某个 ${\mathbb{F}}_2^n$。
-3. **4.3** **[进阶]** 
+3. **4.3** **[进阶]**
     （四元数代数）(a) 设 $p$ 为奇素数，证明存在 $x, y \in {\mathbb{F}}_p$ 使 $x^2 + y^2 = -1$（提示：集合 $\{x^2\}$ 与 $\{-1 - y^2\}$ 各有 $(p+1)/2$ 个元素），并由命题 4.26 推出 $(-1, -1)_{{\mathbb{F}}_p} \cong M_2({\mathbb{F}}_p)$。(b) 证明 $(-1, -1)_{\mathbb{Q}} \otimes_{\mathbb{Q}} {\mathbb{Q}}(\sqrt{-1}) \cong M_2({\mathbb{Q}}(\sqrt{-1}))$，而 $(-1, -1)_{\mathbb{Q}} \otimes_{\mathbb{Q}} {\mathbb{Q}}(\sqrt 2)$ 仍是除代数。(c) 证明 $x \mapsto \bar x$ 是 $(a, b)_k$ 到其反代数的代数同构，从而 $[(a, b)_k]$ 在 $\operatorname{Br}(k)$ 中的阶整除 $2$；由此说明 $\operatorname{Br}({\mathbb{Q}})$ 含 $2$ 阶元。
-4. **4.4** **[进阶]** 
+4. **4.4** **[进阶]**
     （Kronecker 箭图）设 $k$ 为域，$K$ 为有两个箭头 $\alpha, \beta : 1 \to 2$ 的箭图。(a) 写出 $K$ 的 Euler 型并证明 $q_K(x) = (x_1 - x_2)^2$。(b) 对 $(\lambda, \mu) \in k^2 \setminus \{0\}$，令 $V_{\lambda, \mu}$ 为 $V_1 = V_2 = k$、$V_\alpha = \lambda$、$V_\beta = \mu$ 的表示。证明 $\operatorname{End}(V_{\lambda, \mu}) = k$，从而它不可分解；并证明 $V_{\lambda, \mu} \cong V_{\lambda', \mu'}$ 当且仅当 $[\lambda : \mu] = [\lambda' : \mu']$ 在 ${\mathbb{P}}^1(k)$ 中相等。(c) 用命题 4.34 计算 $\dim \operatorname{Ext}^1(V_{\lambda, \mu}, V_{\lambda, \mu})$，并说明 $k$ 无限时 $K$ 有无穷多个不可分解表示，这与 Gabriel 定理一致。
-5. **4.5** **[挑战]** 
+5. **4.5** **[挑战]**
     （PID 而非 ED）设 $\theta = (1 + \sqrt{-19})/2$，$R = {\mathbb{Z}}[\theta]$。称非零非单位 $u \in R$ 为*万有旁因子*，若每个 $x \in R$ 都可写成 $x = qu + r$，其中 $r = 0$ 或 $r$ 为单位。(a) 证明：不是域的欧氏整环必有万有旁因子（取 $\delta$ 值最小的非零非单位）。(b) 证明 $\operatorname{N}(a + b\theta) = a^2 + ab + 5b^2$，$R^\times = \{\pm 1\}$，且 $R$ 中没有范数为 $2$ 或 $3$ 的元素。(c) 利用 $|R/uR| = \operatorname{N}(u)$（$u \ne 0$）证明 $R$ 没有万有旁因子，从而 $R$ 不是欧氏整环。（$R$ 是 PID 这一事实来自第 11 章的类数计算。）
-6. **4.6** **[编程]** 
+6. **4.6** **[编程]**
     编写 SymPy 脚本：(a) 对箭头全部指向中心顶点的 $D_4$ 箭图，枚举 Tits 型的正根，验证共 $12$ 个且最高根为 $(1,1,1,2)$，并用单反射从单根生成全部根加以核对；(b) 对 $n = 360$ 的整除格，计算并不可约元集 $\mathcal{J}(L)$ 及其下集个数，验证它等于因子个数 $24$；(c) 对 Kronecker 箭图求非零整向量 $\delta$ 使 $q(\delta) = 0$，并计算其对称化矩阵的全部主子式与特征值，说明 $q$ 半正定而不正定。

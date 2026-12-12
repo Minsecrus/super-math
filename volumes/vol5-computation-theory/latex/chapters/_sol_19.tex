@@ -1,0 +1,55 @@
+\section*{第 19 章}
+
+\begin{solution}[\ref{ex:ch19-1}]
+\textbf{阈值二、点一和二的重构权重是什么？}
+
+线性插值到零的权为二和负一，斜率项抵消。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch19-2}]
+\textbf{为何最高次系数允许取零？}
+
+若强制非零，阈值二时任一非零点的值必异于秘密，排除一个候选就泄露信息。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch19-3}]
+\textbf{阈值三、域大小十一，两人观测一个指定向量的概率是多少？}
+
+固定秘密和两点后唯一确定二次以下多项式。
+随机系数共 $121$ 种，概率 $1/121$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch19-4}]
+\textbf{说明确定性公钥加密为何不能隐藏两条不同候选消息。}
+
+正确解密迫使两条消息的密文不同。
+公开算法可各自求值，与挑战比较即可区分，优势为二分之一。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch19-5}]
+\textbf{在素数阶群中，由两份首消息相同而挑战不同的有效记录导出知识提取式。}
+
+相除得 $g^{z-z'}=Y^{c-c'}$。
+素数阶下非零挑战差可逆，故 $x=(z-z')/(c-c')$ 在指数域内唯一，并满足公开关系。
+
+例如在阶为十一的群中，两次挑战与回答分别是 $(2,1)$ 和 $(5,2)$。
+验证方程相除后指数差满足 $-1=-3x\pmod{11}$，因三的逆元为四，得 $x=4$。
+代回第一份记录，首消息对应的随机量应为 $1-2\cdot4\equiv4$，第二份给 $2-5\cdot4\equiv4$，确实一致。
+提取时只用两个公开挑战和回答之差消掉了相同的首消息。
+单份记录没有这第二个独立关系，与诚实验证者可以模拟单份记录的结论相容。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch19-6}]
+\textbf{结合“穷举小域检验一份观察的条件分布”程序，改成阈值三，统计单点观测原像数。}
+
+枚举 $a,b$，对 $s+3a+9b$ 模七计数。
+固定 $b$ 后每个结果恰有一个 $a$，故七种结果各出现七次。
+\end{solution}
+
+\begin{pythoncode}
+from collections import Counter
+for s in range(7):
+    h = Counter((s+3*a+9*b)%7
+                for a in range(7) for b in range(7))
+    assert h=={y:7 for y in range(7)}
+\end{pythoncode}

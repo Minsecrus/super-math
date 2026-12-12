@@ -1,0 +1,209 @@
+\chapter{小波多分辨、再生核与压缩感知}\label{ch:6}
+
+\begin{intuition}
+一段信号前半恒为二，后半恒为五。
+逐点存储需要知道每个采样值，换到分层平均与差分坐标后，只需记录总平均和一次跳跃。
+若预先知道合适的表示基，是否可以在测量时就减少读数？
+\end{intuition}
+
+\section{稀疏恢复}\label{sec:ch6-sparse}
+
+\begin{definition}[稀疏恢复]\label{def:ch6-sparse}\idxtarget{idx:ch6-sparse}
+设 $A$ 有 $m$ 行、$n$ 列且 $m<n$。
+\idxtarget{idx:ch6-basis-pursuit}对于测量 $y=Ax$，基追踪在所有满足 $Az=y$ 的向量中极小化 $\lVert z\rVert_1=\sum_i\lvert z_i\rvert$。
+若 $x$ 的非零分量至多 $s$ 个，就称它为 $s$ 稀疏。
+记 $h_S$ 为仅保留指标集 $S$ 上分量的向量。
+\end{definition}
+
+\begin{theorem}[零空间判据]\label{thm:ch6-sparse}
+\idxtarget{idx:ch6-sparse-vector}基追踪唯一恢复每个 $s$ 稀疏向量，当且仅当对任一非零 $h\in\ker A$ 及任一大小不超过 $s$ 的 $S$，有 $\lVert h_S\rVert_1<\lVert h_{S^c}\rVert_1$。
+\end{theorem}
+
+\begin{proof}
+若条件成立，给定支撑在 $S$ 上的 $x$，任一不同的可行向量为 $x+h$。
+由反三角不等式，目标值至少为 $\lVert x\rVert_1-\lVert h_S\rVert_1+\lVert h_{S^c}\rVert_1$，严格大于原值。
+反之若条件失败，取 $x=-h_S$，则 $x+h=h_{S^c}$ 与它产生相同读数且目标值不增，因此不能唯一恢复。
+\end{proof}
+
+\section{多分辨与滤波器}\label{sec:ch6-sparse-1}
+
+设 $V_j$ 为按宽 $2^{-j}$ 的二进区间分段常值的平方可积函数空间，$V_j\subset V_{j+1}$。
+在每对相邻细区间上，Haar 变换把归一化坐标 $a,b$ 换为 $(a+b)/\sqrt2$ 与 $(a-b)/\sqrt2$，对应粗空间与正交细节空间。
+重复处理平均项，平方和逐层守恒。
+\idxtarget{idx:ch6-vanishing-moment}Daubechies 正交小波通过加长有限滤波器获得更多消失矩。
+若前 $r$ 个矩都为零，支撑内次数小于 $r$ 的多项式与该细节向量正交，光滑区只留下 Taylor 余项。
+
+\section{从点值到有限维解}\label{sec:ch6-sparse-2}
+
+\idxtarget{idx:ch6-reproducing-kernel}在再生核 Hilbert 空间中，点求值连续，故存在 $K_x$ 满足 $f(x)=\langle f,K_x\rangle$。
+把 $f$ 正交分为样本核截面张成空间中的 $g$ 与其正交补中的 $h$。
+所有训练点上 $h$ 都为零，而
+\[
+  \lVert f\rVert^2=\lVert g\rVert^2+\lVert h\rVert^2 .
+\]
+
+故仅依赖训练点取值的损失加严格递增的范数罚项，其极小解必形如 $\sum_i c_iK_{x_i}$。
+平方损失求和加 $\lambda\lVert f\rVert^2$ 时，可取 $(K+\lambda I)c=y$，$K$ 为 Gram 矩阵，$\lambda>0$。
+
+\section{高维积分表示}\label{sec:ch6-sparse-3}
+
+若函数有表示 $f(x)=\mathbb E_\omega\phi_\omega(x)$，且特征在输入分布下的平方范数期望不超过 $B^2$，以 $M$ 个独立特征求均值，展开误差平方，交叉项因独立与中心化消失，平均平方误差至多 $B^2/M$。
+这是 Barron 型逼近的一条基本思路。
+维数的影响可能藏在表示所需的 $B$ 中。
+
+\section{限制等距如何保证恢复}\label{sec:ch6-sparse-4}
+
+若对任意 $2s$ 稀疏的 $v$，
+\[
+  \lvert\lVert Av\rVert^2-\lVert v\rVert^2\rvert\le\delta\lVert v\rVert^2 ,
+\]
+\idxtarget{idx:ch6-restricted-isometry}称有相应的限制等距界。
+对不交支撑的两个单位 $s$ 稀疏向量作和与差，极化给出像的内积模至多 $\delta$。
+将 $h_{S^c}$ 按模降序每 $s$ 项分成 $S_1,S_2,\ldots$，置 $T=S\cup S_1$。
+由 $Ah=0$，把 $Ah_T$ 与余块的像作内积，再将 $T$ 分两组应用极化界，得
+\[
+  (1-\delta)\lVert h_T\rVert_2\le\sqrt2\delta\sum_{j\ge2}\lVert h_{S_j}\rVert_2 ,
+\]
+零向量情形直接成立。
+每块最大项不超过上一块平均绝对值，故右端的和至多为 $\lVert h_{S^c}\rVert_1/\sqrt s$。
+再用
+\[
+  \lVert h_S\rVert_1\le\sqrt s\lVert h_T\rVert_2 ,
+\]
+当 $\delta<\sqrt2-1$ 时即得严格零空间性质。
+
+\section{快速变换与测量}\label{sec:ch6-sparse-5}
+
+等距采样的 Fourier 和可按偶、奇指标拆成两个半长变换，合并只需线性次旋转与加法。
+长度为二次幂时总复杂度为 $O(n\log n)$。
+非均匀 FFT 常先用局部窗把不规则样本分配到过采样网格，再用 FFT 和频域去窗，截断宽度与过采样率控制误差。
+\idxtarget{idx:ch6-measurement-operator}若实际信号为 $x=\Psi c$，测量算子为 $M$，判据须用于 $A=M\Psi$。
+
+\section{用一个对偶向量核验恢复结果}\label{sec:ch6-sparse-6}
+
+\idxtarget{idx:ch6-support-set}给定支撑集 $S$，假设 $A_S$ 列满秩。
+\idxtarget{idx:ch6-uniqueness-certificate}若能找到 $w$，使 $A_S^Tw$ 恰为 $x_S$ 的符号向量，而支撑外每个 $\lvert a_j^Tw\rvert<1$，就得到唯一性证书。
+事实上任意可行 $z$ 都有
+\[
+  \lVert z\rVert_1\ge w^TAz=w^TAx=\lVert x\rVert_1 .
+\]
+
+欲取等，$z$ 必须在支撑外全为零，再由列满秩得到 $z=x$。
+例如取三列 $a_1=(1,0)^T,a_2=(0,1)^T,a_3=(1/3,1/3)^T$，要恢复 $(2,-1,0)^T$，只需取 $w=(1,-1)^T$。
+此时支撑外内积为零，下界等于三。
+若测量中有噪声，右端内积不再精确相等，但仍可用 $\lVert w\rVert_2$ 乘残差范数来界定这一步产生的误差。
+
+\section{两个观测点上的核收缩}\label{sec:ch6-sparse-7}
+
+考虑两点核矩阵，对角为一，非对角为 $0.9$。
+两条归一化特征向量沿样本和与样本差方向，特征值分别为 $1.9$ 和 $0.1$。
+设平方损失求和，惩罚系数为 $0.1$。
+拟合值为 $K(K+0.1I)^{-1}y$，所以和方向乘 $1.9/2=0.95$，差方向乘 $0.1/0.2=0.5$。
+对观测 $y=(2,0)^T$，拆成 $(1,1)^T+(1,-1)^T$ 后得到预测 $(1.45,0.45)^T$。
+若两点相距很近，小尺度的差异常夹杂观测噪声，收缩这一方向可改善稳定性。
+若真实函数在两点之间恰有跳变，收缩也会引入显著偏差。
+这里采用平方损失之和，若改为平均损失，保持同一拟合结果需要把惩罚系数也除以样本数。
+
+\section{计算与诊断}\label{sec:ch6-sparse-check}
+
+
+\begin{pitfall}[能量大不等于信息足]
+只测量前几个标准坐标时，未测坐标的单位向量就落入零空间。
+即使非零奇异值全为一，仍无法恢复所有单点脉冲。
+含噪测量还应将等式放宽为残差球约束。
+\end{pitfall}
+
+\begin{masterbox}[前后联系]
+卷二第 12 章的正交投影与 Riesz 表示给出核方法的有限维化。
+卷五第 17 章的数论变换也采用奇偶分解，但在有限域中选择单位根，不涉及实数舍入。
+\end{masterbox}
+
+\begin{codemirror}[把正负分量分开求解基追踪]
+\begin{pythoncode}
+import numpy as np
+from scipy.optimize import linprog
+g = np.random.default_rng(7)
+m,n = 32,64
+A = g.normal(size=(m,n))/np.sqrt(m)
+x = np.zeros(n)
+x[[3,12,49]] = [2.,-1.,.5]
+B = np.hstack([A,-A])
+res = linprog(np.ones(2*n),A_eq=B,b_eq=A@x,
+              bounds=(0,None),method="highs")
+assert res.success
+z = res.x[:n]-res.x[n:]
+assert np.linalg.norm(z-x) < 1e-7
+assert np.isclose(res.fun,3.5)
+\end{pythoncode}
+\end{codemirror}
+
+
+\section{轻微打乱采样时刻能否分辨两个频率}\label{sec:ch6-sparse-case}
+
+在一秒内测量八次复信号。
+候选频率只有每秒两周与每秒十周，记相应振幅为 $a,b$。
+第 $j$ 次读数的模型是
+\[y_j=a e^{4\pi i t_j}+b e^{20\pi i t_j}.\]
+若取 $t_j=j/8$，两列的比值为 $e^{2\pi i j}=1$，所以只能读出两个振幅之和。
+这是混叠的一个精确例子。
+即便已知至多一个频率有非零振幅，也不能决定究竟是哪一个。
+
+
+尝试交错采样。
+把偶数编号的采样时刻推迟 $\delta$，奇数编号的提前 $\delta$，取 $0<\delta<1/16$ 以保持时间顺序。
+记新的设计阵为 $A$。
+两列的长度仍是 $\sqrt8$，归一化内积则由四个正相角和四个负相角平均而成。
+故
+\[\rho=\tfrac18\sum_j e^{16\pi i t_j}=\cos(16\pi\delta).\]
+从二阶 Gram 矩阵立刻得到两个奇异值为 $\sqrt{8(1+\rho)}$ 与 $\sqrt{8(1-\rho)}$。
+当 $\delta=1/32$ 时，两个频率恰好正交。
+将读数分别乘相应列的共轭并取平均，就能取回各自的振幅。
+
+
+选择很小的正数虽然也能消除精确的列重合，却未必能承受测量误差。
+当 $\delta$ 约为零时，$1-\cos(16\pi\delta)$ 只有二阶大小，因此最小奇异值近似 $32\pi\delta$。
+若在归一化的最弱左奇异向量方向加上长度 $10^{-4}$ 的扰动，最小二乘解的变化恰为扰动长度除以最小奇异值。
+程序选取 $\delta=10^{-5}$ 和 $1/32$ 两组时间，前一组振幅误差接近 $0.1$，后一组只在 $10^{-5}$ 量级。
+
+
+还有一个容易忽略的边界。
+当 $\delta$ 趋近 $1/16$ 时，相邻的一对时刻即将重合，$\rho$ 趋向负一，原先能分辨的两个方向再次合并。
+可见增大时间扰动并不总能改善条件数。
+设计具体采样表时应先考察最容易混叠的候选频率对，若候选很多，还要检查多列合起来的奇异值。
+
+
+这里故意取很小的非均匀 Fourier 矩阵，使其可以直接分解。
+对大规模信号，快速非均匀变换能降低矩阵与向量相乘的成本，但不会改变由采样时刻决定的可辨识性。
+即使迭代求解器把拟合残差降为零，也应回头看最小奇异值和噪声尺度。
+
+\begin{codemirror}[在最弱奇异方向直接施加固定长度的噪声]
+\begin{pythoncode}
+import numpy as np
+j = np.arange(8)
+f = np.array([2.,10.])
+x = np.array([2.,-1.])
+def mat(d):
+    t = j/8+(-1.)**j*d
+    return np.exp(2j*np.pi*t[:,None]*f)
+assert np.allclose(mat(0)[:,0],mat(0)[:,1])
+for d in (1e-5,1/32):
+    A = mat(d)
+    U,s,Vh = np.linalg.svd(A,full_matrices=False)
+    y = A@x+1e-4*U[:,-1]
+    z = np.linalg.lstsq(A,y,rcond=None)[0]
+    err = np.linalg.norm(z-x)
+    rho = np.cos(16*np.pi*d)
+    assert np.isclose(s[-1]**2,8*(1-rho))
+    assert np.isclose(err,1e-4/s[-1])
+    print(d,s,err)
+\end{pythoncode}
+\end{codemirror}
+
+\begin{exercises}
+  \item \label{ex:ch6-1}\easy 对四点信号 $(2,2,5,5)$ 完成两层 Haar 变换。
+  \item \label{ex:ch6-2}\easy 为何程序拆成正负变量后目标等价？
+  \item \label{ex:ch6-3}\med 证明限制等距常数小于一可保证任意两个不同的 $s$ 稀疏向量读数不同，要求阶数为 $2s$。
+  \item \label{ex:ch6-4}\med 对满秩正定 Gram 矩阵推导核岭回归系数方程。
+  \item \label{ex:ch6-5}\hard 若零空间由全一向量张成，求能一致恢复的最大稀疏度。
+  \item \label{ex:ch6-6}\codeex 结合“把正负分量分开求解基追踪”程序，让矩阵第零列与第三列相同，解释程序为何不能再断言唯一恢复。
+\end{exercises}
