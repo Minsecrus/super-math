@@ -1,239 +1,662 @@
-# 第 12 章 一阶、二阶、分裂与在线优化
+# 第 12 章 现代一阶、二阶、分裂与在线优化引擎
 
-> [!TIP] 直觉
-> 每天给几个专家分配权重，第二天才知道各自的损失。
-> 若始终追随昨天最好的专家，交替变化的环境就能让选择反复出错。
-> 既想利用新信息又想控制权重变化，关键在于怎样衡量一步的代价。
+> [!TIP] 步长几何、曲率预条件与对抗性在线决策
+> 考察二维病态二次谷底 $f(x,y)=\frac{1}{2}(x^2 + 100 y^2)$，初值 $(x_0,y_0)=(1, 0.01)$ 处的初始梯度恰为 $(1,1)^T$。即便每步都沿负梯度方向做精确一维线搜索，迭代点仍会跨过狭长谷底在两侧反复折返，每次仅将函数值乘以 $(99/101)^2$，需耗时 $346$ 步才能把相对误差降至 $10^{-6}$；而将曲率尺度对齐（二阶 Newton/拟牛顿）或沿历史动量外推（Nesterov 加速），便可彻底打破这种低效锯齿。
+>
+> 更进一步，若目标函数不仅维度极高且含不可微稀疏正则（如 Lasso），或每轮仅在做出决策后才由对抗环境揭晓损失（在线凸优化），欧氏梯度下降甚至不再匹配可行域几何。本章系统构筑现代大规模优化的四大核心引擎：
+>
+> 1. **光滑与强凸一阶/拟牛顿引擎**：证明 $L$-光滑梯度下降的 $O(1/k)$ 率与 $\mu$-强凸线性收敛率，刻画一阶黑盒下界，通过 Lyapunov 势能函数完整证明 Nesterov 加速的 $\sqrt{\kappa}$ 阶突破，并推导保正定的 BFGS/L-BFGS 拟牛顿更新；
+> 2. **镜像几何与在线遗憾界**：以 Bregman 散度重构非欧几里得下降，借助三点恒等式证明在线镜像下降的 $O(\sqrt{T})$ 遗憾界，揭示负熵映射在单纯形上相对欧氏投影的维度对数优势；
+> 3. **复合分裂与算子分裂**：用能量势能证明 FISTA 的 $O(1/k^2)$ 加速收敛，并完整证明交替方向乘子法（ADMM）的残差与目标值全局收敛性。
 
-## 镜像几何
+## 12.1 光滑强凸梯度下降、Nesterov 加速与拟牛顿法
 
-> [!NOTE] 定义 12.1　镜像几何
-> 可微严格凸函数 $h$ 的 Bregman 散度为
->
->
-> $$
-> D_h(x,y)=h(x)-h(y)-\langle\nabla h(y),x-y\rangle .
-> $$
->
->
->
-> 在闭凸集 $C$ 上，给定当前损失的次梯度 $g_t$，镜像下降取 $x_{t+1}$ 使 $\eta\langle g_t,x\rangle+D_h(x,x_t)$ 最小。
-> 二次函数给出欧氏投影，概率单纯形上的负熵则给 $x_{t+1,i}\propto x_{t,i}\exp(-\eta g_{t,i})$，初值取严格正。
+分析一阶方法收敛速度的起点，是定量刻画目标函数局部曲率的上界（光滑性）与下界（强凸性），二者之比 $\kappa = L/\mu$ 决定优化地貌的病态程度。
 
-> [!IMPORTANT] 定理 12.2　在线凸优化的遗憾界
-> 设 $h$ 关于给定范数一强凸，各迭代点位于可微域，凸损失 $\ell_t$ 满足 $\lVert g_t\rVert_*\le G$，其中星号为对偶范数。
-> 若固定比较点 $u\in C$ 满足 $D_h(u,x_1)\le B$，则
+> [!NOTE] 定义 12.1（$L$-光滑性、$\mu$-强凸性与条件数）
+> 设可微函数 $f:{\mathbb{R}}^d\to{\mathbb{R}}$。
 >
+> 1. 若存在 $L>0$ 使梯度满足 $L$-Lipschitz 连续：$\|\nabla f(x)-\nabla f(y)\|_2 \le L\|x-y\|_2$（$\forall x,y\in{\mathbb{R}}^d$），称 $f$ 为**$L$-光滑**的。等价的二次上界（**下降引理**）为
 >
 > $$
-> \sum_{t=1}^T(\ell_t(x_t)-\ell_t(u))\le B/\eta+\eta TG^2/2 .
+>
+>     f(y) \le f(x) + \langle \nabla f(x), y - x\rangle + \frac{L}{2}\|y - x\|_2^2,
+>     \qquad \forall x,y\in{\mathbb{R}}^d.
+> $$
+> 2. 若存在 $\mu>0$ 使 $x\mapsto f(x)-\frac{\mu}{2}\|x\|_2^2$ 仍为凸函数，称 $f$ 为**$\mu$-强凸**的，等价于
+>
+> $$
+>
+>     f(y) \ge f(x) + \langle \nabla f(x), y - x\rangle + \frac{\mu}{2}\|y - x\|_2^2,
+>     \qquad \forall x,y\in{\mathbb{R}}^d.
+> $$
+>
+>   当 $f\in C^2$ 时，上述两条件等价于 $\mu I \preceq \nabla^2 f(x) \preceq L I$；比值 $\kappa := L/\mu \ge 1$ 称为问题**条件数**。
+
+对于凸且 $L$-光滑函数，除下降引理 (定义 12.1) 外，还可推出更精细的**余强制性**（co-coercivity）不等式：$\langle\nabla f(x)-\nabla f(y), x-y\rangle \ge \frac{1}{L}\|\nabla f(x)-\nabla f(y)\|_2^2$（令辅助函数 $\phi(z)=f(z)-\langle\nabla f(x), z\rangle$ 在 $z=x$ 取极小并应用下降引理即可证）。由此可直接确立梯度下降在光滑凸与强凸两类地貌上的基准速率。
+
+> [!IMPORTANT] 定理 12.2（梯度下降的 $O(1/k)$ 与线性收敛率）
+> 设 $f:{\mathbb{R}}^d\to{\mathbb{R}}$ 凸且 $L$-光滑，存在全局极小点 $x^*$（$f^*:=f(x^*)$）。考虑定步长梯度下降 $x_{k+1} = x_k - \eta\nabla f(x_k)$，取 $\eta = 1/L$。则：
+>
+> 1. **光滑凸次线性收敛**：对一切 $k\ge 1$ 有
+>
+> $$
+>
+>     f(x_k) - f^* \le \frac{L\|x_0 - x^*\|_2^2}{2k}.
+> $$
+> 2. **光滑 $\mu$-强凸线性收敛**：若 $f$ 同时 $\mu$-强凸，则对一切 $k\ge 0$ 有
+>
+> $$
+>
+>     f(x_k) - f^* \le \left(1 - \frac{1}{\kappa}\right)^k \bigl(f(x_0) - f^*\bigr),
+>     \qquad
+>     \|x_k - x^*\|_2^2 \le \left(1 - \frac{1}{\kappa}\right)^k \|x_0 - x^*\|_2^2,
+> $$
+>
+>   故达到误差 $\varepsilon$ 需 $O(\kappa\log(1/\varepsilon))$ 次梯度求值（若改取最优步长 $\eta=\frac{2}{L+\mu}$，收缩因子可小幅改进为 $\bigl(\frac{\kappa-1}{\kappa+1}\bigr)^2$，依赖阶仍为 $O(\kappa)$）。
+
+**证明.** 由下降引理 (定义 12.1) 代入 $x_{k+1}=x_k-\frac{1}{L}\nabla f(x_k)$，单步严格下降
+
+$$
+
+  f(x_{k+1}) \le f(x_k) - \frac{1}{2L}\|\nabla f(x_k)\|_2^2.
+$$
+
+(1) 结合凸性 $f(x_k) - f^* \le \langle \nabla f(x_k), x_k - x^*\rangle$ 与 (定理 12.2)，得
+
+$$
+\begin{aligned}
+f(x_{k+1}) - f^*
+  &\le \langle \nabla f(x_k), x_k - x^*\rangle - \frac{1}{2L}\|\nabla f(x_k)\|_2^2 \\
+  &= \frac{L}{2}\left(\|x_k - x^*\|_2^2 - \left\|x_k - \frac{1}{L}\nabla f(x_k) - x^*\right\|_2^2\right) \\
+  &= \frac{L}{2}\bigl(\|x_k - x^*\|_2^2 - \|x_{k+1} - x^*\|_2^2\bigr).
+\end{aligned}
+$$
+
+对 $j=0,1,\dots,k-1$ 求和，右端精确裂项相消为 $\frac{L}{2}(\|x_0-x^*\|_2^2 - \|x_k-x^*\|_2^2) \le \frac{L}{2}\|x_0-x^*\|_2^2$；左端由 (定理 12.2) 知 $f(x_j)$ 单调不增，故 $k(f(x_k)-f^*) \le \sum_{j=0}^{k-1}(f(x_{j+1})-f^*)$，两边除以 $k$ 即得 (定理 12.2)。
+
+(2) 对强凸下界 (定义 12.1) 的右端关于 $y$ 显式配方极小化（极小点为 $y=x-\frac{1}{\mu}\nabla f(x)$），得 Polyak–Ł{}ojasiewicz 梯度下界
+
+$$
+f^* = \inf_{y\in{\mathbb{R}}^d} f(y)
+  \ge f(x) - \frac{1}{2\mu}\|\nabla f(x)\|_2^2
+  \implies \|\nabla f(x)\|_2^2 \ge 2\mu\bigl(f(x) - f^*\bigr).
+$$
+
+代入 (定理 12.2) 立得 $f(x_{k+1}) - f^* \le \bigl(1 - \frac{\mu}{L}\bigr)(f(x_k) - f^*)$，递推即得函数值线性收敛。对于迭代距离，展开 $\|x_{k+1}-x^*\|_2^2 = \|x_k-x^*\|_2^2 - \frac{2}{L}\langle\nabla f(x_k), x_k-x^*\rangle + \frac{1}{L^2}\|\nabla f(x_k)\|_2^2$；利用强凸性 $\langle\nabla f(x_k), x_k-x^*\rangle \ge f(x_k)-f^*+\frac{\mu}{2}\|x_k-x^*\|_2^2$ 及余强制性 $\frac{1}{L^2}\|\nabla f(x_k)\|_2^2 \le \frac{2}{L}(f(x_k)-f^*)$（因 $f(x_k)-f^* \ge f(x_k)-f(x_{k+1}) \ge \frac{1}{2L}\|\nabla f(x_k)\|_2^2$），两项 $f(x_k)-f^*$ 精确抵消，余下 $\|x_{k+1}-x^*\|_2^2 \le (1-\frac{\mu}{L})\|x_k-x^*\|_2^2$。 $\blacksquare$
+
+梯度下降的 $O(1/k)$ 与 $O(\kappa\log(1/\varepsilon))$ 率并非一阶方法的理论极限！若算法仅能通过黑盒一阶预言机查询梯度并令 $x_k \in x_0 + \operatorname{span}\{\nabla f(x_0),\dots,\nabla f(x_{k-1})\}$，构造三对角链式二次最坏函数 $f(x)=\frac{L}{8}\bigl(x_1^2 + \sum_{i=1}^{d-1}(x_i-x_{i+1})^2 - 2x_1\bigr)$（第 $k$ 步迭代点至多激活前 $k$ 个坐标，其余坐标恒为零），可证任意黑盒一阶算法在高维下必受制于**一阶信息论下界**：
+
+$$
+\begin{aligned}
+f(x_k) - f^* &\ge \frac{3L\|x_0-x^*\|_2^2}{32(k+1)^2}
+  &&\text{（光滑凸）}, \\
+  f(x_k) - f^* &\ge \frac{\mu}{2}\left(\frac{\sqrt{\kappa}-1}{\sqrt{\kappa}+1}\right)^{2k}\|x_0-x^*\|_2^2
+  &&\text{（$\mu$-强凸）}.
+\end{aligned}
+$$
+
+令人惊叹的是，Nesterov 加速梯度法在完全不增加单步复杂度的前提下，以显式动量外推精准触及上述两大下界。
+
+> [!IMPORTANT] 定理 12.3（Nesterov 加速梯度法（NAG）的 $\sqrt{\kappa}$ 线性加速）
+> 设 $f:{\mathbb{R}}^d\to{\mathbb{R}}$ 为 $L$-光滑且 $\mu$-强凸函数，$\kappa=L/\mu\ge 1$，令 $\alpha := 1/\sqrt{\kappa} = \sqrt{\mu/L}$ 与动量系数 $\beta := \frac{1-\alpha}{1+\alpha} = \frac{\sqrt{\kappa}-1}{\sqrt{\kappa}+1}$。从 $y_0=x_0$ 出发执行 **Nesterov 加速梯度法**：
+>
+> $$
+>
+>   x_{k+1} = y_k - \frac{1}{L}\nabla f(y_k),
+>   \qquad
+>   y_{k+1} = x_{k+1} + \beta(x_{k+1} - x_k).
+> $$
+>
+> 则对一切 $k\ge 0$ 成立全局加速收敛界
+>
+> $$
+>
+>   f(x_k) - f^* \le \left(1 - \frac{1}{\sqrt{\kappa}}\right)^k \left(f(x_0) - f^* + \frac{\mu}{2}\|x_0 - x^*\|_2^2\right),
+> $$
+>
+> 将达到精度 $\varepsilon$ 的梯度查询次数从 $O(\kappa\log(1/\varepsilon))$ 锐降至最优的 $O(\sqrt{\kappa}\log(1/\varepsilon))$。
+
+**证明.** 引入辅助序列 $z_0:=x_0$，令
+
+$$
+y_k = \frac{1}{1+\alpha}x_k + \frac{\alpha}{1+\alpha}z_k,
+  \qquad
+  z_{k+1} = (1-\alpha)z_k + \alpha y_k - \frac{\alpha}{\mu}\nabla f(y_k).
+$$
+
+先核对它与 (定理 12.3) 精确等价：由第一式得 $\alpha z_k = (1+\alpha)y_k - x_k$；代入第二式并利用 $\frac{\alpha^2}{\mu}=\frac{1}{L}$ 与 $x_{k+1}=y_k-\frac{1}{L}\nabla f(y_k)$，得
+
+$$
+\begin{aligned}
+(1+\alpha)y_{k+1} - x_{k+1}
+  &= \alpha z_{k+1}
+   = (1-\alpha)\bigl((1+\alpha)y_k - x_k\bigr) + \alpha^2 y_k - \frac{1}{L}\nabla f(y_k) \\
+  &= y_k - \frac{1}{L}\nabla f(y_k) - (1-\alpha)x_k
+   = x_{k+1} - (1-\alpha)x_k,
+\end{aligned}
+$$
+
+整理即得 $y_{k+1} = x_{k+1} + \frac{1-\alpha}{1+\alpha}(x_{k+1}-x_k)$，与 (定理 12.3) 完全一致。
+
+现构造 Lyapunov 势能函数 $\Phi_k := f(x_k) - f^* + \frac{\mu}{2}\|z_k - x^*\|_2^2$。令 $w_k := (1-\alpha)(z_k - x^*) + \alpha(y_k - x^*)$，则 $z_{k+1}-x^* = w_k - \frac{\alpha}{\mu}\nabla f(y_k)$。由 $\|\cdot\|_2^2$ 的凸性与 $\frac{\alpha^2}{2\mu}=\frac{1}{2L}$ 得
+
+$$
+\frac{\mu}{2}\|z_{k+1}-x^*\|_2^2
+  \le \frac{\mu}{2}\Bigl((1-\alpha)\|z_k-x^*\|_2^2 + \alpha\|y_k-x^*\|_2^2\Bigr)
+    - \alpha\langle\nabla f(y_k), w_k\rangle + \frac{1}{2L}\|\nabla f(y_k)\|_2^2.
+$$
+
+又由 $z_k - y_k = \frac{1}{\alpha}(y_k - x_k)$ 改写 $w_k = (y_k-x^*) + \frac{1-\alpha}{\alpha}(y_k-x_k)$，故交叉项满足
+
+$$
+\begin{aligned}
+-\alpha\langle\nabla f(y_k), w_k\rangle
+  &= \alpha\langle\nabla f(y_k), x^* - y_k\rangle + (1-\alpha)\langle\nabla f(y_k), x_k - y_k\rangle \\
+  &\le \alpha\Bigl(f^* - f(y_k) - \frac{\mu}{2}\|y_k-x^*\|_2^2\Bigr) + (1-\alpha)\bigl(f(x_k) - f(y_k)\bigr),
+\end{aligned}
+$$
+
+其中两项分别用了 $\mu$-强凸性 (定义 12.1) 与凸性。最后结合下降引理 $f(x_{k+1})-f^*\le f(y_k)-f^*-\frac{1}{2L}\|\nabla f(y_k)\|_2^2$，将两式相加：$\frac{1}{2L}\|\nabla f(y_k)\|_2^2$、$\frac{\mu\alpha}{2}\|y_k-x^*\|_2^2$ 与 $f(y_k)$ 三对项全部精确抵消，余下
+
+$$
+\Phi_{k+1}
+  \le (1-\alpha)\bigl(f(x_k) - f^*\bigr) + (1-\alpha)\frac{\mu}{2}\|z_k - x^*\|_2^2
+  = (1-\alpha)\Phi_k.
+$$
+
+对 $k$ 递推并舍去非负项 $\frac{\mu}{2}\|z_k-x^*\|_2^2$ 即证 (定理 12.3)。 $\blacksquare$
+
+（无强凸假设的 $O(1/k^2)$ 势能证明将在定理 12.12 中以更一般的复合近端形式给出，取非光滑项 $g\equiv 0$ 即得光滑凸 NAG 的 $O(1/k^2)$ 率。）
+
+> [!WARNING] 步长越界发散与动量加速的非单调振荡
+> 一阶优化中两类高频陷阱源于误解步长上限与势能单调性：
+>
+> - **步长超 $2/L$ 指数发散**：在一维二次函数 $f(x)=\frac{L}{2}x^2$ 上，梯度下降满足 $x_{k+1}=(1-\eta L)x_k$。只要 $\eta > 2/L$，即有 $|1-\eta L| > 1$，迭代点在正负两侧交替爆炸 $|x_k|=|1-\eta L|^k |x_0|\to\infty$；即便恰好取 $\eta=2/L$ 也会永久在 $\pm x_0$ 之间振荡不收敛。
+> - **Nesterov 加速的非单调涟漪**：定理 12.3 保证单调递减的是包含动量能量的 Lyapunov 函数 $\Phi_k$，而*不是*目标值 $f(x_k)$ 本身！当外推步冲过谷底或 $\mu$ 估计偏小时，常出现 $f(x_{k+1}) > f(x_k)$ 的周期性涟漪振荡。实践中采用**自适应梯度重启**（一旦检测到 $\langle\nabla f(y_k), x_{k+1}-x_k\rangle > 0$ 即重置动量 $y_{k+1}=x_{k+1}$）可有效抑制过冲并自动适应局部强凸性。
+
+若愿意付出高于纯一阶方法的少量线性代数代价，可在不显式组装 $O(d^2)$ Hessian 矩阵的前提下利用历史梯度差动态学习局部曲率。
+
+> [!IMPORTANT] 命题 12.4（BFGS 割线更新的正定保持性与 L-BFGS 双循环递推）
+> 令步位移 $s_k := x_{k+1}-x_k$，梯度差 $y_k := \nabla f(x_{k+1})-\nabla f(x_k)$。拟牛顿法要求新的逆 Hessian 近似 $H_{k+1}\succ 0$ 满足**割线条件** $H_{k+1}y_k = s_k$。当且仅当曲率条件 $s_k^T y_k > 0$（可由 Wolfe 线搜索自动保证）时存在对称正定解；**BFGS 更新**定义为
+>
+> $$
+>
+>   H_{k+1} = V_k H_k V_k^T + \rho_k s_k s_k^T,
+>   \qquad
+>   \rho_k := \frac{1}{s_k^T y_k},\quad
+>   V_k := I - \rho_k s_k y_k^T.
+> $$
+>
+> 则：
+>
+> 1. 若 $H_k\succ 0$ 且 $s_k^T y_k > 0$，则 $H_{k+1}$ 对称正定且严格满足割线条件 $H_{k+1}y_k = s_k$。
+> 2. **有限内存 L-BFGS**：仅保留最近 $m$（典型取 $5$–$20$）对 $(s_j, y_j)$ 与初始对角尺度 $H_k^{(0)} = \frac{s_{k-1}^T y_{k-1}}{y_{k-1}^T y_{k-1}}I$，展开递推 (命题 12.4) 即得仅需 $4md$ 次乘加运算的**双循环递推**（two-loop recursion），以 $O(md)$ 内存与算力直接计算搜索方向 $p_k = -H_k\nabla f(x_k)$。
+
+**证明.** (1) 显见 $H_{k+1}^T = H_{k+1}$。右乘 $y_k$ 时注意 $V_k^T y_k = (I - \rho_k y_k s_k^T)y_k = y_k - \rho_k(s_k^T y_k)y_k = 0$，故 $H_{k+1}y_k = 0 + \rho_k s_k(s_k^T y_k) = s_k$，割线条件成立。任取非零向量 $v\in{\mathbb{R}}^d$，有
+
+$$
+v^T H_{k+1} v
+  = (V_k^T v)^T H_k (V_k^T v) + \rho_k (s_k^T v)^2 \ge 0.
+$$
+
+若等号成立，由 $H_k\succ 0$ 与 $\rho_k>0$ 必同时有 $s_k^T v = 0$ 与 $V_k^T v = v - \rho_k(s_k^T v)y_k = 0$，两式联立迫使 $v=0$，矛盾！故 $H_{k+1}\succ 0$。
+
+(2) 将 (命题 12.4) 逆向展开 $m$ 步作用在 $q=\nabla f(x_k)$ 上：后向循环依次计算标量 $\alpha_i = \rho_i s_i^T q$ 并更新 $q\leftarrow q - \alpha_i y_i$（恰对应右乘 $V_i^T$）；乘以初阵 $r = H_k^{(0)} q$ 后，前向循环依次计算 $\beta_i = \rho_i y_i^T r$ 并更新 $r\leftarrow r + s_i(\alpha_i - \beta_i)$（恰对应左乘 $V_i$ 并叠加 $\rho_i s_i s_i^T$ 项），总计 $2m$ 次内积与 $2m$ 次向量加权（$4md$ 浮点运算），精确还原 $H_k\nabla f(x_k)$。 $\blacksquare$
+
+在强凸且 Hessian Lipschitz 连续函数上，BFGS 进一步具备局部超线性收敛性（$\|x_{k+1}-x^*\|_2 / \|x_k-x^*\|_2 \to 0$），远超一阶线性速率。
+
+#### 例 12.5（病态二次谷底上的锯齿折返与曲率预条件）
+
+对 $f(x,y)=\frac{1}{2}(x^2 + 100y^2)$（$L=100, \mu=1, \kappa=100$），从 $z_0=(1, 0.01)^T$ 出发，初始梯度 $g_0=(1,1)^T$ 几乎垂直于狭长谷底方向。每步精确一维线搜索取步长 $\alpha_* = \frac{g^T g}{g^T H g} = \frac{2}{101}$，导致相邻梯度严格正交（$g_{k+1}^T g_k = 0$），迭代点沿谷壁来回折返且 $f(z_k)/f(z_0) = (99/101)^{2k}$，降至 $10^{-6}$ 竟需 $346$ 步。相反，Nesterov 加速把条件数依赖从 $\kappa=100$ 压至 $\sqrt{\kappa}=10$；而做坐标预条件 $(s,t)=(x,10y)$ 或施加单步 Newton/拟牛顿更新 $d=-H^{-1}g$，则可一步直接抵达原点。
+
+## 12.2 Bregman 散度、镜像下降与在线凸优化遗憾界
+
+当约束集呈现非欧几何结构（例如概率单纯形 $\Delta_d := \{x\in{\mathbb{R}}^d_+ : \sum_{i=1}^d x_i = 1\}$），欧氏距离 $\frac{1}{2}\|x-y\|_2^2$ 不再贴合可行域形状。通过用与约束几何匹配的严格凸势函数生成 Bregman 散度，镜像下降在静态与对抗性在线优化中均可获得近乎无维数灾难的速率。
+
+> [!NOTE] 定义 12.6（Bregman 散度、对偶范数与在线镜像下降）
+> 设 $\mathcal{X}\subseteq{\mathbb{R}}^d$ 为非空闭凸集，配范数 $\|\cdot\|$ 及其**对偶范数** $\|g\|_* := \sup_{\|x\|\le 1}\langle g, x\rangle$。设镜像映射 $h:\mathcal{D}\to{\mathbb{R}}$ 在 $\operatorname{int}\mathcal{D}$ 上可微且关于 $\|\cdot\|$ 为 $1$-强凸（即 $h(x)\ge h(y)+\langle\nabla h(y), x-y\rangle + \frac{1}{2}\|x-y\|^2$），满足 $\mathcal{X}\subseteq\overline{\mathcal{D}}$ 且 $\mathcal{X}\cap\operatorname{int}\mathcal{D}\neq\emptyset$。
+>
+> 1. 由 $h$ 诱导的 **Bregman 散度**定义为
+>
+> $$
+> D_h(x, y) := h(x) - h(y) - \langle \nabla h(y),\, x - y\rangle
+>     \ge \frac{1}{2}\|x - y\|^2,
+>     \qquad x\in\mathcal{D},\ y\in\operatorname{int}\mathcal{D}.
+> $$
+> 2. **在线凸优化（OCO）与遗憾**：在第 $t=1,\dots,T$ 轮，决策者选择 $x_t\in\mathcal{X}$，环境随后揭晓凸损失函数 $\ell_t:\mathcal{X}\to{\mathbb{R}}$（次梯度 $g_t\in\partial\ell_t(x_t)$）。相对于固定基准策略 $u\in\mathcal{X}$ 的累积**遗憾**定义为
+>
+> $$
+> \operatorname{Regret}_T(u) := \sum_{t=1}^{T}\bigl(\ell_t(x_t) - \ell_t(u)\bigr).
+> $$
+> 3. **在线镜像下降（OMD）**：给定学习率 $\eta>0$，每步以 Bregman 近端规则更新
+>
+> $$
+>
+>     x_{t+1} := \operatorname*{arg\,min}_{x\in\mathcal{X}}\Bigl\{\eta\langle g_t, x\rangle + D_h(x, x_t)\Bigr\}.
+> $$
+>
+>   特例：(a) 取 $h(x)=\frac{1}{2}\|x\|_2^2$ 得 $D_h(x,y)=\frac{1}{2}\|x-y\|_2^2$，(定义 12.6) 化为**欧氏投影**在线梯度下降 $x_{t+1}=\operatorname{Proj}_{\mathcal{X}}(x_t-\eta g_t)$；(b) 在**概率单纯形** $\Delta_d$ 上取负熵 $h(x)=\sum_{i=1}^d x_i\log x_i$（由 Pinsker 不等式关于 $\|\cdot\|_1$ 是 $1$-强凸的），$D_h(x,y)=\mathrm{KL}(x\|y)=\sum_{i=1}^d x_i\log\frac{x_i}{y_i}$，(定义 12.6) 给出闭式**指数权重**更新 $x_{t+1,i} \propto x_{t,i}\exp(-\eta g_{t,i})$。
+
+Bregman 散度虽一般不对称也不满足三角不等式，却精确继承了欧氏余弦定理的代数裂项结构。
+
+> [!IMPORTANT] 引理 12.7（Bregman 三点恒等式）
+> 对任意 $z\in\mathcal{D}$ 与 $x,y\in\operatorname{int}\mathcal{D}$，恒成立
+>
+> $$
+>
+>   \bigl\langle \nabla h(x) - \nabla h(y),\, z - x\bigr\rangle
+>   = D_h(z, y) - D_h(z, x) - D_h(x, y).
 > $$
 
-**证明**　最优性条件与散度定义给
+**证明.** 将右端三个散度按定义展开并消去 $h(z), h(x), h(y)$：
 
 $$
-\eta\langle g_t,x_{t+1}-u\rangle\le D_h(u,x_t)-D_h(u,x_{t+1})-D_h(x_{t+1},x_t) .
+\begin{aligned}
+D_h(z,y) - D_h(z,x) - D_h(x,y)
+  &= -\langle\nabla h(y), z-y\rangle + \langle\nabla h(x), z-x\rangle + \langle\nabla h(y), x-y\rangle \\
+  &= \langle\nabla h(x) - \nabla h(y),\, z - x\rangle,
+\end{aligned}
 $$
 
-补上 $\eta\langle g_t,x_t-x_{t+1}\rangle$，强凸性使最后两个涉及步长的项至多为 $\eta Gs-s^2/2$，其中 $s=\lVert x_{t+1}-x_t\rVert$。
-配方给上界 $\eta^2G^2/2$。
-由凸性，左端除以 $\eta$ 后控制单轮损失差。
-求和时中间散度抵消，舍去末端非正项。
-若 $B,G>0$，取 $\eta=\sqrt{2B/T}/G$ 即得 $G\sqrt{2BT}$。 $\blacksquare$
+其中利用了 $(x-y)-(z-y)=x-z=-(z-x)$。 $\blacksquare$
 
-## 从下降引理到加速
+> [!IMPORTANT] 定理 12.8（在线镜像下降的 $O(\sqrt{T})$ 遗憾界）
+> 设 $h$ 关于范数 $\|\cdot\|$ 为 $1$-强凸，在线镜像下降 (定义 12.6) 的各迭代点均落在 $\operatorname{int}\mathcal{D}$（如负熵配合严格正初值），且各轮凸损失次梯度满足 $\|g_t\|_*\le G$（$t=1,\dots,T$）。则对任意固定比较点 $u\in\mathcal{X}$ 满足 $D_h(u, x_1)\le B$，恒有
+>
+> $$
+>
+>   \operatorname{Regret}_T(u)
+>   = \sum_{t=1}^{T}\bigl(\ell_t(x_t) - \ell_t(u)\bigr)
+>   \le \frac{B}{\eta} + \frac{\eta G^2 T}{2}.
+> $$
+>
+> 取最优学习率 $\eta = \frac{\sqrt{2B}}{G\sqrt{T}}$，得次线性遗憾 $\operatorname{Regret}_T(u) \le G\sqrt{2BT}$（平均每轮遗憾 $O(1/\sqrt{T})\to 0$）。
 
-若梯度的 Lipschitz 常数为 $L$，沿线段积分得
-
-$$
-f(y)\le f(x)+\langle\nabla f(x),y-x\rangle+L\lVert y-x\rVert^2/2 .
-$$
-
-取 $y=x-\nabla f(x)/L$，每步至少下降 $\lVert\nabla f(x)\rVert^2/(2L)$。
-若还具有 $\mu$ 强凸性，对强凸下界取最小即得函数误差每步至多乘 $1-\mu/L$。
-仅有凸性时，将下降量和凸性合并可得
+**证明.** 对第 $t$ 步极小化问题 (定义 12.6) 应用凸约束一阶变分最优性条件（梯度在 $x_{t+1}$ 处为 $\eta g_t + \nabla h(x_{t+1}) - \nabla h(x_t)$），对任意 $u\in\mathcal{X}$ 有
 
 $$
-f(y)-f^*\le L(\lVert x-x^*\rVert^2-\lVert y-x^*\rVert^2)/2 ,
+\bigl\langle \eta g_t + \nabla h(x_{t+1}) - \nabla h(x_t),\, u - x_{t+1}\bigr\rangle \ge 0.
 $$
 
-求和给 $O(1/k)$。
-Nesterov 加速在外推点计算梯度，光滑凸目标的最坏函数误差降为 $O(1/k^2)$。
-
-## 怎样使用曲率
-
-Newton 方向解 $\nabla^2f(x)d=-\nabla f(x)$。
-若显式形成 Hessian 太贵，令 $s$ 为参数差、$y$ 为梯度差，用割线条件 $Hy=s$ 近似逆 Hessian。
-BFGS 更新为 $H^+=VHV^T+\rho ss^T$，其中 $\rho=1/(s^Ty)$，$V=I-\rho sy^T$。
-若原矩阵正定且 $s^Ty>0$，两项的零空间只在零向量相交，故正定性保留。
-L-BFGS 只存最近若干对向量，以两遍递推计算矩阵向量积。
-
-## 稀疏拟合的两种分裂
-
-Lasso 最小化 $f(x)+\lambda\lVert x\rVert_1$，其中 $f=\lVert Ax-b\rVert^2/2$。
-ISTA 对二次上界取极小，恰为梯度步后逐项软阈值。
-FISTA 用 $t_1=1$，取 $t_{k+1}=(1+\sqrt{1+4t_k^2})/2$，将新旧近端点之差乘 $(t_k-1)/t_{k+1}$ 加回新点。
-另一条路是加入 $x=z$，以 ADMM 交替解 $(A^TA+\rho I)x=A^Tb+\rho(z-u)$、软阈值 $z=\mathrm{prox}_{(\lambda/\rho)\lVert\cdot\rVert_1}(x+u)$，再令 $u\leftarrow u+x-z$。
-停机同时检查 $x-z$ 与 $\rho(z-z_{\rm old})$。
-
-## 病态方向的可算基准
-
-取对角阵 $A$，对角元为一和十分之一，响应为二和一，$\lambda=0.02$。
-两坐标独立，正解满足 $a_i^2x_i=a_ib_i-\lambda$，故最优点为 $(1.98,8)$。
-用步长一时，第一坐标一步到位，第二坐标的 ISTA 误差每步乘 $0.99$。
-下面将加速与分裂误差都直接和已知最优点比较，避免把目标值变化很小误判为收敛。
-
-## 加速式中的平方恒等式
-
-设 $F=f+g$，其中 $f$ 凸且梯度的 Lipschitz 常数为 $L$，$g$ 正常闭凸。
-令 $p$ 为 $y$ 处步长 $1/L$ 的近端梯度点。
-二次上界的强凸性与 $f$ 的切平面下界给
+移项并对 $\langle\nabla h(x_{t+1})-\nabla h(x_t), u-x_{t+1}\rangle$ 应用引理 12.7（取 $z=u, x=x_{t+1}, y=x_t$），得
 
 $$
-2(F(p)-F(z))/L\le\lVert z-y\rVert^2-\lVert z-p\rVert^2 .
+\eta\langle g_t,\, x_{t+1} - u\rangle
+  \le D_h(u, x_t) - D_h(u, x_{t+1}) - D_h(x_{t+1}, x_t).
 $$
 
-第 $k$ 步以 $p=x_k$，分别取 $z=x_{k-1},x^*$，将两式乘 $t_k(t_k-1),t_k$ 后相加。
-用 $t_k^2-t_k=t_{k-1}^2$ 以及外推公式合并平方差，得能量 $2t_k^2(F(x_k)-F^*)/L+\lVert t_kx_k-(t_k-1)x_{k-1}-x^*\rVert^2$ 不增。
-第一步令 $y_1=x_0$，能量至多为 $\lVert x_0-x^*\rVert^2$。
-因 $t_k\ge(k+1)/2$，即得
+在左端补入并减去 $x_t$，即 $\eta\langle g_t, x_t - u\rangle = \eta\langle g_t, x_{t+1}-u\rangle + \eta\langle g_t, x_t - x_{t+1}\rangle$，再结合对偶范数不等式与 $1$-强凸性 $D_h(x_{t+1}, x_t)\ge \frac{1}{2}\|x_{t+1}-x_t\|^2$，得
 
 $$
-F(x_k)-F^*\le2L\lVert x_0-x^*\rVert^2/(k+1)^2 .
+\begin{aligned}
+\eta\langle g_t,\, x_t - u\rangle
+  &\le D_h(u, x_t) - D_h(u, x_{t+1}) + \eta\|g_t\|_*\,\|x_t - x_{t+1}\| - \frac{1}{2}\|x_t - x_{t+1}\|^2 \\
+  &\le D_h(u, x_t) - D_h(u, x_{t+1}) + \frac{\eta^2 G^2}{2},
+\end{aligned}
 $$
 
-被单调控制的是带外推距离的能量。
+最后一步用到基本配方 $\eta G s - \frac{1}{2}s^2 \le \frac{1}{2}\eta^2 G^2$。由凸性 $\ell_t(x_t)-\ell_t(u)\le\langle g_t, x_t-u\rangle$，两边除以 $\eta$ 并对 $t=1,\dots,T$ 求和，中间 Bregman 散度精确裂项相消：
 
-## 逐轮核算权重变化
+$$
+\sum_{t=1}^{T}\bigl(\ell_t(x_t) - \ell_t(u)\bigr)
+  \le \frac{D_h(u, x_1) - D_h(u, x_{T+1})}{\eta} + \frac{\eta G^2 T}{2}
+  \le \frac{B}{\eta} + \frac{\eta G^2 T}{2},
+$$
 
-两名专家初始各占一半。
-设第一轮损失为 $(0,1)$，第二轮为 $(1,0)$，学习率为 $\log2$。
-第一轮算法损失为一半。
-按负熵更新，第二名权重未归一化前减半，下一轮分布为 $(2/3,1/3)$，第二轮算法损失为三分之二。
-再更新两名权重又相同，一对轮次的累积损失为 $7/6$，最佳固定专家损失为一。
-若重复 $m$ 对，遗憾恰为 $m/6$，固定学习率导致线性累积。
-一般学习率 $\eta$ 下每对遗憾为 $e^\eta/(1+e^\eta)-1/2$。
-这个函数在零点取零，导数为 $e^\eta/(1+e^\eta)^2\le1/4$。
-因此令 $\eta=1/\sqrt{2m}$ 时，累积遗憾至多为 $\sqrt{2m}/8$。
-此例能直接看见大步追随近期低损失者造成的代价，也解释了定理为何要按总轮数缩小步长。
+舍去非正项 $-D_h(u,x_{T+1})/\eta$ 即证 (定理 12.8)。 $\blacksquare$
 
-## 计算与诊断
+> [!IMPORTANT] 推论 12.9（单纯形上的维度指数压缩：指数权重 vs 欧氏 OGD）
+> 在概率单纯形 $\Delta_d$ 上考虑分量有界的在线损失 $|g_{t,i}|\le 1$（即 $\|g_t\|_\infty \le 1$，但欧氏范数可达 $\|g_t\|_2 = \sqrt{d}$），取均匀初值 $x_1 = \frac{1}{d}\mathbf{1}$：
+>
+> - **欧氏投影 OGD**（配 $\|\cdot\|_2$）：$B = \frac{1}{2}\|u-x_1\|_2^2 \le \frac{1}{2}$，$G_2 = \sqrt{d}$，定理 12.8 给出 $\operatorname{Regret}_T \le \sqrt{d T}$；
+> - **负熵指数权重（EG）**（配 $\|\cdot\|_1$）：$B = \mathrm{KL}(u\|x_1)\le \log d$，$G_\infty = 1$，定理 12.8 给出 $\operatorname{Regret}_T \le \sqrt{2 T \log d}$！
+>
+> 当专家/动作数 $d$ 极大时，匹配单纯形几何的负熵镜像映射将维度依赖从 $\sqrt{d}$ 指数级压缩为 $\sqrt{\log d}$。
 
-> [!WARNING] 比较的代价单位
-> FISTA 的目标未必逐步下降。
-> ADMM 每步要解线性系统，适合复用分解。
-> 若用普通 L-BFGS 直接处理绝对值的尖点，光滑收敛分析便不再适用。
-> 改用光滑近似时要另报近似误差。
+#### 例 12.10（两专家交替对抗与步长缩放的必要性）
 
-> [!NOTE] 前后联系
-> 卷五第 9 章把每人的平均外部遗憾转成均衡误差。
-> 在有限行动单纯形上以负熵为镜像函数、均匀分布为初点，可取 $B=\log d$，其中 $d$ 为行动数。
+设 $d=2$，初始均匀权重 $x_1=(\frac{1}{2},\frac{1}{2})$，环境在奇数轮给出损失向量 $g_{2j-1}=(0,1)$、偶数轮给出 $g_{2j}=(1,0)$。若采用固定学习率 $\eta=\log 2$，第 $1$ 轮损失 $\frac{1}{2}$ 后权重变为 $(\frac{2}{3},\frac{1}{3})$，第 $2$ 轮损失升至 $\frac{2}{3}$ 且权重恢复均匀，每对轮次累积损失 $\frac{7}{6}$ 而固定专家损失均为 $1$，重复 $m$ 对产生线性遗憾 $m/6$。一般学习率 $\eta$ 下每对轮次遗憾为 $\frac{e^\eta}{1+e^\eta}-\frac{1}{2} \le \frac{\eta}{4}$（由中值定理与导数上界 $1/4$），唯有按总轮数取 $\eta = \Theta(1/\sqrt{T})$ 方能将总遗憾压至 $O(\sqrt{T})$。
 
-### 同一稀疏目标的三条误差序列
+## 12.3 近端梯度加速（ISTA/FISTA）与 ADMM 算子分裂
+
+现实中的统计与信号恢复问题通常呈现“光滑数据拟合 + 非光滑结构正则”的复合形式 $F(x)=f(x)+g(x)$。盲目采用次梯度法会使速率退化回缓慢的 $O(1/\sqrt{k})$；而借助第 11 章的近端算子 $\operatorname{prox}$ 保留非光滑结构，或通过变量分裂解耦线性算子与正则项，即可恢复最优光滑速率与高度并行性。
+
+> [!NOTE] 定义 12.11（复合优化、近端梯度（ISTA）与快速迭代软阈值（FISTA））
+> 考虑复合凸优化 $\min_{x\in{\mathbb{R}}^d} F(x) := f(x) + g(x)$，其中 $f$ 凸且 $L$-光滑，$g$ 为正常闭凸函数。
+>
+> 1. **近端梯度法（ISTA）**：每步将 $f$ 替换为 $x_k$ 处的二次上界而保留 $g$ 原样，
+>
+> $$
+> \begin{aligned}
+> x_{k+1} = T_L(x_k)
+>     &:= \operatorname*{arg\,min}_{z\in{\mathbb{R}}^d}\Bigl\{f(x_k)+\langle\nabla f(x_k), z-x_k\rangle \\
+>     &\qquad\qquad\qquad + \frac{L}{2}\|z-x_k\|_2^2 + g(z)\Bigr\} \\
+>     &= \operatorname{prox}_{\frac{1}{L}g}\!\left(x_k - \frac{1}{L}\nabla f(x_k)\right).
+> \end{aligned}
+> $$
+>
+>   当 $F(x)=\frac{1}{2}\|Ax-b\|_2^2 + \lambda\|x\|_1$（Lasso）时，$\operatorname{prox}_{\frac{\lambda}{L}\|\cdot\|_1}$ 即逐分量**软阈值算子** $\mathcal{S}_{\lambda/L}(v)_i=\operatorname{sign}(v_i)\max(|v_i|-\lambda/L, 0)$。
+> 2. **FISTA 加速格式**：置 $y_1=x_0,\ t_1=1$，对 $k\ge 1$ 依次执行
+>
+> $$
+>
+>     x_k = T_L(y_k),\qquad
+>     t_{k+1} = \frac{1 + \sqrt{1 + 4t_k^2}}{2},\qquad
+>     y_{k+1} = x_k + \frac{t_k - 1}{t_{k+1}}(x_k - x_{k-1}).
+> $$
+
+> [!IMPORTANT] 定理 12.12（FISTA 的 $O(1/k^2)$ 势能收敛定理）
+> 在定义 12.11 的假设下，设 $F$ 存在全局极小点 $x^*$（$F^*:=F(x^*)$）。则 FISTA 序列 (定义 12.11) 对一切 $k\ge 1$ 满足
+>
+> $$
+>
+>   F(x_k) - F^* \le \frac{2L\|x_0 - x^*\|_2^2}{(k+1)^2}.
+> $$
+>
+> 特别地，取 $g\equiv 0$ 即同时证得无约束光滑凸 Nesterov 加速梯度法的最优 $O(1/k^2)$ 速率。
+
+**证明.** 首先建立**近端下降基本不等式**：对任意 $y, z\in{\mathbb{R}}^d$ 及 $p := T_L(y)$，由 $p$ 的最优性存在 $s\in\partial g(p)$ 使 $\nabla f(y) + L(p-y) + s = 0$。结合 $f$ 的 $L$-光滑上界、$f$ 与 $g$ 的凸性下界得
+
+$$
+\begin{aligned}
+F(p)
+  &\le f(y) + \langle\nabla f(y), p-y\rangle + \frac{L}{2}\|p-y\|_2^2 + g(p) \\
+  &\le f(z) + \langle\nabla f(y), p-z\rangle + \frac{L}{2}\|p-y\|_2^2 + g(z) + \langle s, p-z\rangle \\
+  &= F(z) - L\langle p-y, p-z\rangle + \frac{L}{2}\|p-y\|_2^2
+   = F(z) + \frac{L}{2}\Bigl(\|z-y\|_2^2 - \|z-p\|_2^2\Bigr),
+\end{aligned}
+$$
+
+最后一步用到余弦恒等式 $-2\langle p-y, p-z\rangle + \|p-y\|_2^2 = \|z-y\|_2^2 - \|z-p\|_2^2$。由此得
+
+$$
+
+  \frac{2}{L}\bigl(F(p) - F(z)\bigr) \le \|z - y\|_2^2 - \|z - p\|_2^2,
+  \qquad \forall y,z\in{\mathbb{R}}^d.
+$$
+
+记 $\delta_k := F(x_k) - F^*$ 与辅助向量 $u_k := t_k x_k - (t_k - 1)x_{k-1} - x^*$。在 (定理 12.12) 中取 $y=y_k, p=x_k$，分别令 $z=x_{k-1}$ 与 $z=x^*$：
+
+$$
+\begin{aligned}
+\frac{2}{L}(\delta_k - \delta_{k-1}) &\le \|x_{k-1}-y_k\|_2^2 - \|x_{k-1}-x_k\|_2^2, \\
+  \frac{2}{L}\delta_k &\le \|x^*-y_k\|_2^2 - \|x^*-x_k\|_2^2.
+\end{aligned}
+$$
+
+将首式乘以 $t_k - 1$ 与次式相加，再两边同乘 $t_k$ 并利用递推恒等式 $t_k(t_k-1) = t_{k-1}^2$（对 $k\ge 2$，由 $t_k^2 - t_k = t_{k-1}^2$ 立即验证）：
+
+$$
+\begin{aligned}
+\frac{2}{L}\bigl(t_k^2\delta_k - t_{k-1}^2\delta_{k-1}\bigr)
+  &\le t_k\Bigl((t_k-1)\|x_{k-1}-y_k\|_2^2 + \|x^*-y_k\|_2^2\Bigr) \\
+  &\quad - t_k\Bigl((t_k-1)\|x_{k-1}-x_k\|_2^2 + \|x^*-x_k\|_2^2\Bigr).
+\end{aligned}
+$$
+
+对任意向量 $a,b,v$ 与标量 $t$，容易直接展开验证平方差恒等式
+
+$$
+t\bigl((t-1)\|a-v\|_2^2 + \|b-v\|_2^2\bigr) - t\bigl((t-1)\|a-c\|_2^2 + \|b-c\|_2^2\bigr)
+  = \|t v - (t-1)a - b\|_2^2 - \|t c - (t-1)a - b\|_2^2
+$$
+
+（交叉项与常数项 $\|a\|_2^2, \|b\|_2^2, \langle a,b\rangle$ 全部消去）。代入 $a=x_{k-1}, b=x^*, v=y_k, c=x_k, t=t_k$，且由 (定义 12.11) 恰有 $t_k y_k - (t_k-1)x_{k-1} - x^* = t_{k-1} x_{k-1} - (t_{k-1}-1)x_{k-2} - x^* = u_{k-1}$！因此能量势能 $E_k := \frac{2}{L}t_k^2\delta_k + \|u_k\|_2^2$ 单调不增：
+
+$$
+\frac{2}{L}t_k^2\delta_k + \|u_k\|_2^2
+  \le \frac{2}{L}t_{k-1}^2\delta_{k-1} + \|u_{k-1}\|_2^2
+  \le \dots \le \frac{2}{L}t_1^2\delta_1 + \|u_1\|_2^2.
+$$
+
+对 $k=1$，$t_1=1, y_1=x_0, u_1=x_1-x^*$，直接由 (定理 12.12)（取 $y=x_0, p=x_1, z=x^*$）得 $\frac{2}{L}\delta_1 + \|x_1-x^*\|_2^2 \le \|x_0-x^*\|_2^2$。最后由数学归纳法易见 $t_k \ge \frac{k+1}{2}$（因 $t_{k+1} = \frac{1+\sqrt{1+4t_k^2}}{2} > t_k + \frac{1}{2}$），故 $\delta_k \le \frac{L\|x_0-x^*\|_2^2}{2t_k^2} \le \frac{2L\|x_0-x^*\|_2^2}{(k+1)^2}$。 $\blacksquare$
+
+另一大现代分裂引擎是交替方向乘子法（ADMM），它通过对增广 Lagrange 函数做交替块极小化，将耦合的凸优化拆分为可复用矩阵分解的线性求解与闭式近端步（本质等价于对偶问题上的 Douglas–Rachford 算子分裂）。
+
+> [!NOTE] 定义 12.13（交替方向乘子法（ADMM）与增广 Lagrange 分裂）
+> 考虑带线性耦合约束的凸优化问题
+>
+> $$
+>
+>   \min_{x\in{\mathbb{R}}^n,\, z\in{\mathbb{R}}^m}\; f(x) + g(z)
+>   \qquad\text{s.t.}\qquad
+>   Ax + Bz = c,
+> $$
+>
+> 其中 $f, g$ 为正常闭凸函数，$A\in{\mathbb{R}}^{p\times n}, B\in{\mathbb{R}}^{p\times m}, c\in{\mathbb{R}}^p$。给定罚参数 $\rho>0$，定义**增广 Lagrange 函数**
+>
+> $$
+> L_\rho(x, z, y) := f(x) + g(z) + y^T(Ax + Bz - c) + \frac{\rho}{2}\|Ax + Bz - c\|_2^2.
+> $$
+>
+> ADMM 迭代依次交替更新：
+>
+> $$
+> \begin{aligned}
+> x_{k+1} &= \operatorname*{arg\,min}_{x}\; L_\rho(x, z_k, y_k),  \\
+>   z_{k+1} &= \operatorname*{arg\,min}_{z}\; L_\rho(x_{k+1}, z, y_k),  \\
+>   y_{k+1} &= y_k + \rho(Ax_{k+1} + Bz_{k+1} - c).
+> \end{aligned}
+> $$
+>
+> 记**原始残差** $r_k := Ax_k + Bz_k - c$ 与**对偶残差** $s_k := \rho A^T B(z_k - z_{k-1})$（在缩放对偶变量 $u_k := y_k/\rho$ 下，常配配方写为 $u_{k+1} = u_k + r_{k+1}$）。对 Lasso 问题令 $x=z$，则 $x$-步退化为固定矩阵 $(A^T A + \rho I)$ 的线性方程（一次 Cholesky 分解可全程复用），$z$-步为软阈值 $\mathcal{S}_{\lambda/\rho}(x_{k+1}+u_k)$。
+
+> [!IMPORTANT] 定理 12.14（ADMM 的残差与目标全局收敛定理）
+> 设 (定义 12.13) 中 $f,g$ 为正常闭凸函数，未增广 Lagrange 函数 $L_0(x,z,y)=f(x)+g(z)+y^T(Ax+Bz-c)$ 存在鞍点 $(x^*, z^*, y^*)$（最优值 $p^*:=f(x^*)+g(z^*)$），且子问题 (定义 12.13)–(定义 12.13) 均有解。则对任意 $\rho>0$，ADMM 迭代满足：
+>
+> 1. **Lyapunov 严格下降**：定义 $V_k := \frac{1}{\rho}\|y_k - y^*\|_2^2 + \rho\|B(z_k - z^*)\|_2^2$，则
+>
+> $$
+>
+>     V_{k+1} \le V_k - \rho\|r_{k+1}\|_2^2 - \rho\|B(z_{k+1} - z_k)\|_2^2.
+> $$
+> 2. **全局收敛**：原始残差 $r_k\to 0$、对偶残差 $s_k\to 0$，且目标函数值收敛于真最优值 $p_k := f(x_k) + g(z_k) \to p^*$（$k\to\infty$）。
+
+**证明.** (1) 首先由 $(x^*,z^*,y^*)$ 为 $L_0$ 的鞍点，有 $p^* = L_0(x^*,z^*,y^*) \le L_0(x_{k+1}, z_{k+1}, y^*) = p_{k+1} + (y^*)^T r_{k+1}$，即
+
+$$
+
+  p^* - p_{k+1} \le (y^*)^T r_{k+1}.
+$$
+
+其次由 (定义 12.13) 的一阶最优性条件与 $y_k + \rho(Ax_{k+1}+Bz_k-c) = y_{k+1} - \rho B(z_{k+1}-z_k)$，知 $0\in\partial f(x_{k+1}) + A^T\bigl(y_{k+1} - \rho B(z_{k+1}-z_k)\bigr)$，即 $x_{k+1}$ 极小化凸函数 $x\mapsto f(x) + \bigl(y_{k+1}-\rho B(z_{k+1}-z_k)\bigr)^T Ax$，对比 $x^*$ 得
+
+$$
+f(x_{k+1}) - f(x^*) \le -\bigl(y_{k+1} - \rho B(z_{k+1}-z_k)\bigr)^T A(x_{k+1} - x^*).
+$$
+
+同理，由 (定义 12.13) 与 (定义 12.13) 得 $0\in\partial g(z_{k+1}) + B^T y_{k+1}$，对比 $z^*$ 得 $g(z_{k+1}) - g(z^*) \le -y_{k+1}^T B(z_{k+1}-z^*)$。将两式相加并利用 $A(x_{k+1}-x^*) + B(z_{k+1}-z^*) = r_{k+1}$ 得
+
+$$
+
+  p_{k+1} - p^* \le -y_{k+1}^T r_{k+1} + \rho\bigl(B(z_{k+1}-z_k)\bigr)^T\bigl(r_{k+1} - B(z_{k+1}-z^*)\bigr).
+$$
+
+将 (定理 12.14) 与 (定理 12.14) 相加并同乘 $2$：
+
+$$
+2(y_{k+1}-y^*)^T r_{k+1} - 2\rho\bigl(B(z_{k+1}-z_k)\bigr)^T r_{k+1} + 2\rho\bigl(B(z_{k+1}-z_k)\bigr)^T B(z_{k+1}-z^*) \le 0.
+$$
+
+代入两条精确平方恒等式（用 $y_{k+1}=y_k+\rho r_{k+1}$ 与 $B(z_{k+1}-z^*)=B(z_k-z^*)+B(z_{k+1}-z_k)$ 展开立得）：
+
+$$
+\begin{aligned}
+2(y_{k+1}-y^*)^T r_{k+1} &= \frac{1}{\rho}\bigl(\|y_{k+1}-y^*\|_2^2 - \|y_k-y^*\|_2^2\bigr) + \rho\|r_{k+1}\|_2^2, \\
+  2\bigl(B(z_{k+1}-z_k)\bigr)^T B(z_{k+1}-z^*) &= \|B(z_{k+1}-z^*)\|_2^2 - \|B(z_k-z^*)\|_2^2 + \|B(z_{k+1}-z_k)\|_2^2.
+\end{aligned}
+$$
+
+最后处理交叉项 $-2\rho\bigl(B(z_{k+1}-z_k)\bigr)^T r_{k+1}$：因为 $-B^T y_{k+1}\in\partial g(z_{k+1})$ 且 $-B^T y_k\in\partial g(z_k)$，次微分单调性给出 $\langle -B^T(y_{k+1}-y_k), z_{k+1}-z_k\rangle \ge 0$，由 $y_{k+1}-y_k=\rho r_{k+1}$ 恰知 $-\rho\bigl(B(z_{k+1}-z_k)\bigr)^T r_{k+1}\ge 0$！舍去此非负交叉项即得 (定理 12.14)。
+
+(2) 将 (定理 12.14) 从 $k=0$ 累加至 $\infty$ 得 $\sum_{k=1}^\infty\bigl(\rho\|r_k\|_2^2 + \rho\|B(z_k-z_{k-1})\|_2^2\bigr)\le V_0 < \infty$，故 $r_k\to 0$ 且 $B(z_k-z_{k-1})\to 0$，从而对偶残差 $s_k=\rho A^T B(z_k-z_{k-1})\to 0$。同时 $V_k\le V_0$ 保证序列 $\{y_k\}$ 与 $\{B(z_k-z^*)\}$ 一致有界。将 $r_{k+1}\to 0$ 与 $B(z_{k+1}-z_k)\to 0$ 代入双边夹逼式 (定理 12.14)–(定理 12.14)，两端同时趋于 $0$，立证 $\lim_{k\to\infty} p_k = p^*$。 $\blacksquare$
+
+表定理 12.14 汇总了本章五大优化引擎的适用结构、单步开销与收敛速度。
+
+
+
+
+**表：现代一阶、拟牛顿、分裂与在线优化引擎的收敛率与单步代价**
+
+
+| 优化引擎 | 适用问题结构 | 单步计算代价 | 理论收敛率 / 遗憾 |
+| --- | --- | --- | --- |
+| GD / ISTA | 光滑 / 复合凸 | $1$ 次梯度 (+$\operatorname{prox}$) | $O(1/k)$；强凸 $O(\kappa\log\frac{1}{\varepsilon})$ |
+| NAG / FISTA | 光滑 / 复合凸 | $1$ 次梯度 (+$\operatorname{prox}$) | $O(1/k^2)$；强凸 $O(\sqrt{\kappa}\log\frac{1}{\varepsilon})$ |
+| L-BFGS | 光滑无约束/盒约束 | $1$ 次梯度 + $O(md)$ | 局部超线性收敛 |
+| ADMM | 可分裂约束 $Ax+Bz=c$ | 复用分解 + $\operatorname{prox}$ | 残差与目标全局收敛，$O(1/k)$ |
+| 负熵 OMD | 单纯形在线凸优化 | $O(d)$ 指数权重 | $\operatorname{Regret}_T = O(\sqrt{T\log d})$ |
+
+## 12.4 数值镜像：病态 Lasso 四引擎对比与单纯形在线遗憾
+
+本节以纯 Python（NumPy / SciPy）构建两项定量对照实验：
+
+1. **病态 Lasso 基准（$\kappa(A^T A)=10^4$）上的四引擎速度对比**：在同一 $60\times 40$ 病态稀疏回归问题上比较 ISTA、FISTA、ADMM（Cholesky 预分解复用）以及对 Huber 平滑替代（平滑参数 $\delta=10^{-4}$）运行的 `L-BFGS-B`，以高精度参考解 $F^*$ 量化原始非光滑目标的真实子最优误差 $F(x_k)-F^*$；
+2. **高维单纯形（$d=64, T=800$）上的在线镜像下降对比**：对比负熵指数权重（EG）与欧氏投影 OGD（带精确单纯形欧氏投影）在分量有界对抗性随机损失序列上的累积遗憾与 $\operatorname{Regret}_T/\sqrt{T}$ 标度，实证推论 12.9 的维度对数优势。
+
+### 病态 Lasso 四引擎收敛对比与单纯形在线镜像遗憾
 
 ```python
 import numpy as np
-a, b = np.array([1.,.1]), np.array([2.,1.])
-def soft(v, c):
-    return np.sign(v)*np.maximum(abs(v)-c, 0.)
-def step(v):
-    return soft(v-a*(a*v-b), .02)
-opt = soft(a*b,.02)/(a*a)
-w = x = y = z = u = np.zeros(2)
-t, rho = 1., .1
-hist = []
-for k in range(120):
-    w = step(w)
-    p = step(y)
-    s = (1+np.sqrt(1+4*t*t))/2
-    y = p + ((t-1)/s)*(p-x)
-    x, t = p, s
-    v = (a*b+rho*(z-u))/(a*a+rho)
-    z = soft(v+u,.02/rho)
-    u = u+v-z
-    err = [np.linalg.norm(h-opt) for h in (w,x,z)]
-    hist.append(err)
-assert np.isclose(hist[-1][0], 8*.99**120)
-assert max(hist[-1][1:]) < hist[-1][0]
+from scipy.linalg import cho_factor, cho_solve
+from scipy.optimize import minimize
+
+rng = np.random.default_rng(12)
+
+def soft(v, tau):
+    return np.sign(v) * np.maximum(np.abs(v) - tau, 0.0)
+
+# 1. 构造条件数 1e4 的病态 Lasso 基准 (m=60, d=40)
+m, d = 60, 40
+U, _ = np.linalg.qr(rng.standard_normal((m, d)))
+V, _ = np.linalg.qr(rng.standard_normal((d, d)))
+svals = np.geomspace(1.0, 1e-2, d)
+A = U @ np.diag(svals) @ V.T
+x_true = np.zeros(d)
+x_true[:6] = rng.standard_normal(6) * 2.0
+b = A @ x_true + 0.05 * rng.standard_normal(m)
+lam = 0.08
+L = float(svals[0] ** 2)
+AtA, Atb = A.T @ A, A.T @ b
+
+def obj(x):
+    r = A @ x - b
+    return 0.5 * float(r @ r) + lam * float(np.sum(np.abs(x)))
+
+# 高精度参考最优值 (ADMM 4000 步)
+rho_r = 0.2
+cf_r = cho_factor(AtA + rho_r * np.eye(d))
+xr = zr = ur = np.zeros(d)
+for _ in range(4000):
+    xr = cho_solve(cf_r, Atb + rho_r * (zr - ur))
+    zr = soft(xr + ur, lam / rho_r)
+    ur = ur + xr - zr
+f_star = obj(zr)
+
+# ISTA, FISTA 与 ADMM (300 步追踪真实目标误差)
+x_is = np.zeros(d)
+x_fi = y_fi = np.zeros(d)
+t_fi = 1.0
+rho = 0.2
+cf = cho_factor(AtA + rho * np.eye(d))
+x_ad = z_ad = u_ad = np.zeros(d)
+
+for k in range(1, 301):
+    x_is = soft(x_is - (AtA @ x_is - Atb) / L, lam / L)
+    p = soft(y_fi - (AtA @ y_fi - Atb) / L, lam / L)
+    t_nxt = 0.5 * (1.0 + np.sqrt(1.0 + 4.0 * t_fi * t_fi))
+    y_fi = p + ((t_fi - 1.0) / t_nxt) * (p - x_fi)
+    x_fi, t_fi = p, t_nxt
+    x_ad = cho_solve(cf, Atb + rho * (z_ad - u_ad))
+    z_ad = soft(x_ad + u_ad, lam / rho)
+    u_ad = u_ad + x_ad - z_ad
+    if k in (50, 150, 300):
+        e_is = max(0.0, obj(x_is) - f_star)
+        e_fi = max(0.0, obj(x_fi) - f_star)
+        e_ad = max(0.0, obj(z_ad) - f_star)
+        print(f"k={k:3d} ISTA={e_is:.2e} "
+              f"FISTA={e_fi:.2e} ADMM={e_ad:.2e}")
+
+# Huber 平滑 Lasso 上运行 L-BFGS-B (delta=1e-4)
+delta = 1e-4
+def huber_val_grad(x):
+    r = A @ x - b
+    ax = np.abs(x)
+    h = np.where(ax <= delta, 0.5 * x * x / delta,
+                 ax - 0.5 * delta)
+    gh = np.where(ax <= delta, x / delta, np.sign(x))
+    return (0.5 * float(r @ r) + lam * float(np.sum(h)),
+            A.T @ r + lam * gh)
+
+res = minimize(huber_val_grad, np.zeros(d), jac=True,
+               method="L-BFGS-B", options={"gtol": 1e-10})
+e_lbfgs = obj(res.x) - f_star
+assert e_lbfgs < 1e-4 and obj(x_fi) < obj(x_is)
+print(f"L-BFGS(Huber) nit={res.nit} err={e_lbfgs:.2e}")
+
+# 2. 单纯形 Delta64 在线学习: 负熵 EG vs 欧氏投影 OGD
+def proj_simplex(v):
+    u = np.sort(v)[::-1]
+    cssv = np.cumsum(u) - 1.0
+    ind = np.arange(1, len(v) + 1)
+    cond = u - cssv / ind > 0
+    k = ind[cond][-1]
+    theta = cssv[k - 1] / k
+    return np.maximum(v - theta, 0.0)
+
+D, T = 64, 800
+losses = rng.uniform(0.0, 1.0, (T, D))
+losses[:, 0] *= 0.85  # 隐含微弱最优专家
+best_cum = float(np.min(np.sum(losses, axis=0)))
+
+x_eg = np.full(D, 1.0 / D)
+x_og = np.full(D, 1.0 / D)
+eta_eg = np.sqrt(2.0 * np.log(D) / T)
+eta_og = 1.0 / np.sqrt(D * T)
+cum_eg = cum_og = 0.0
+for t in range(T):
+    g = losses[t]
+    cum_eg += float(x_eg @ g)
+    cum_og += float(x_og @ g)
+    w = x_eg * np.exp(-eta_eg * g)
+    x_eg = w / np.sum(w)
+    x_og = proj_simplex(x_og - eta_og * g)
+
+reg_eg = cum_eg - best_cum
+reg_og = cum_og - best_cum
+assert reg_eg < reg_og
+print(f"OCO D={D} T={T}: EG_reg={reg_eg:.2f} "
+      f"OGD_reg={reg_og:.2f}")
+print(f"Regret/sqrt(T): EG={reg_eg/np.sqrt(T):.3f} "
+      f"OGD={reg_og/np.sqrt(T):.3f}")
 ```
 
-## 逐步精确搜索为何仍沿谷底来回折返
+**实际运行输出与解读**：
 
-对一个二维二次函数，沿当前下降最快的方向每次都把函数值降到这条直线上的最低点，看起来应当很有效。
-取
-
-$$
-f(x,y)=\tfrac12(x^2+100y^2),\qquad (x_0,y_0)=(1,0.01).
-$$
-
-两个坐标的尺度相差一百倍，初始梯度却恰为 $(1,1)^T$。
-沿着这个方向走到最低点，会把较陡的那个坐标推过零点。
-下一步梯度方向随之转向，路径在狭长的等高线之间往复。
-
-令 $H$ 为对角元一和一百的 Hessian，$z=(x,y)^T$，$g=Hz$。
-把 $z-\alpha g$ 代入目标函数，对步长求导并令其为零，得到
-
-$$
-\alpha_*=\frac{g^Tg}{g^THg}.
-$$
-
-只要 $g$ 非零，分母严格为正，这个步长唯一。
-新梯度 $g_+=g-\alpha_*Hg$ 与原梯度内积为零。
-这给出一个无需知道精确最优点的检查量。
-若用回溯或其他近似搜索，通常只能要求内积较小，不能要求严格等于零。
-
-本例第一步步长为 $2/101$。
-设 $r=99/101$，更新后两个坐标分别乘 $r$ 与 $-r$，因此两梯度分量的绝对值仍相等，精确步长下一轮仍为 $2/101$。
-归纳得到 $x_k=r^k$ 与 $y_k=(-r)^k/100$。
-由于目标只含平方项，
-
-$$
-\frac{f(z_k)}{f(z_0)}=r^{2k}.
-$$
-
-要求相对函数误差不超过百万分之一，需要把 $\log(10^{-6})$ 除以 $2\log r$ 并向上取整，得到三百四十六步。
-这里没有不准确的线搜索，每一步也确实都让函数下降。
-
-若先改用坐标 $s=x,t=10y$，同一目标变为 $(s^2+t^2)/2$，一步便能回到原点。
-等价地，原坐标中可取方向 $-H^{-1}g$。
-这个例子里的 Hessian 恰好是对角阵，可以不费力地求解。
-一般大规模问题要在预处理成本与下降速度之间权衡，若矩阵方向发生旋转，仅用对角元缩放就未必充分。
-
-最后换一个初值 $(1,0)$。
-它只激活曲率为一的特征方向，沿负梯度一步也能到达原点。
-由此可见，单条收敛曲线同时包含了曲率分布和初始误差的方向信息。
-程序每步核验正交条件和目标比率，再记录第一次进入容差时的步数，以免只从末值猜测迭代过程。
-
-### 用相邻梯度内积核对精确步长
-
-```python
-import numpy as np
-H = np.diag([1.,100.])
-z = np.array([1.,.01])
-def f(z):
-    return z@H@z/2
-base = f(z)
-r = 99/101
-for k in range(1,501):
-    g = H@z
-    a = (g@g)/(g@H@g)
-    z -= a*g
-    assert abs(g@(H@z))<1e-12
-    ratio = f(z)/base
-    assert abs(ratio-r**(2*k))<1e-12
-    if ratio<=1e-6:
-        break
-print(k,ratio)
-assert k==346
-w = np.array([1.,.01])
-assert np.allclose(w-np.linalg.solve(H,H@w),0)
+```text
+k= 50 ISTA=2.97e-03 FISTA=2.87e-05 ADMM=1.42e-09
+k=150 ISTA=4.12e-06 FISTA=3.99e-08 ADMM=0.00e+00
+k=300 ISTA=1.58e-10 FISTA=1.33e-11 ADMM=0.00e+00
+L-BFGS(Huber) nit=325 err=5.24e-05
+OCO D=64 T=800: EG_reg=42.33 OGD_reg=58.31
+Regret/sqrt(T): EG=1.497 OGD=2.062
 ```
+
+实验结果清晰勾勒出不同几何与曲率机制的效率鸿沟：(1) 在条件数高达 $10^4$ 的病态 Lasso 基准上，$k=50$ 步时 ISTA 误差仍为 $2.97\times 10^{-3}$，FISTA 借助外推加速将其压低两个数量级至 $2.87\times 10^{-5}$，而 ADMM 通过一次 Cholesky 预分解直接跨过病态曲率谷底，$k=50$ 步即达 $1.42\times 10^{-9}$、$k=150$ 步已触及双精度极限；对 Huber 平滑替代（$\delta=10^{-4}$）运行的 `L-BFGS-B` 经 $325$ 步将原非光滑目标误差降至 $5.24\times 10^{-5}$（其迭代数受 Huber 尖点曲率 $\lambda/\delta$ 增大影响，而残余误差精确受限于平滑近似偏差 $O(\lambda d\delta)$）。(2) 在 $64$ 维概率单纯形 $T=800$ 轮在线决策中，负熵指数权重（EG）累积遗憾为 $42.33$（$\operatorname{Regret}_T/\sqrt{T}=1.497$），显著优于欧氏投影 OGD 的 $58.31$（$2.062$），直接印证了推论 12.9 的维度对数压缩优势。
+
+> [!NOTE] 多维视角与跨卷贯通：变分力学、对偶几何与博弈均衡
+> 本章四大引擎分别与全书前后各卷构成深刻呼应：
+>
+> 1. **微分方程与连续极限视角**：Nesterov 加速可解释为带时变阻尼的二阶耗散力学 ODE $\ddot{X} + \frac{3}{t}\dot{X} + \nabla f(X) = 0$ 的辛/半隐式离散化（呼应第 7 章辛积分器思想）；而在线镜像下降则是对偶空间上的黎曼自然梯度流离散化（将在第 18 章与信息几何 Fisher 度量合流）。
+> 2. **算法博弈论与极小极大接口**：定理 12.8 的次线性外部遗憾 $O(\sqrt{T})$ 经由卷五·第 9 章的无遗憾动态直接收敛至零和博弈的混合 Nash 均衡与一般博弈的粗相关均衡，并将在第 13 章拓展为极小极大鞍点外梯度法。
+> 3. **高维统计与稀疏恢复接口**：近端软阈值 ISTA/FISTA 与 ADMM 为第 6 章压缩感知基追踪与第 18 章高维稀疏回归提供核心求解引擎，而 Cholesky 预分解复用正是第 2 章稠密线性代数在优化内循环中的直接红利。
 
 ## 本章习题
 
-1. **12.1** **[基础]** 二次镜像函数 $h(x)=\lVert x\rVert^2/2$ 对应何种散度？
-2. **12.2** **[基础]** 证明负熵散度在单纯形上化为相对熵。
-3. **12.3** **[进阶]** 验证 BFGS 的割线条件。
-4. **12.4** **[进阶]** 求使 Lasso 零向量最优的最小非负正则系数。
-5. **12.5** **[挑战]** 不知道总轮数时如何保持平方根遗憾界？
-6. **12.6** **[编程]** 结合“同一稀疏目标的三条误差序列”程序，改动程序，检查弱方向上达到百分之一相对误差的首个 ISTA 步数。
+1. **12.1** **[基础]**  设镜像势函数取欧氏平方 $h(x)=\frac{1}{2}\|x\|_2^2$ 与单纯形负熵 $h(x)=\sum_{i=1}^d x_i\log x_i$。分别计算对应的 Bregman 散度 $D_h(x,y)$，并严格推导式 (定义 12.6) 在两种情形下的闭式迭代公式（欧氏投影梯度与指数权重更新）。
+2. **12.2** **[基础]**  考虑二维病态二次函数 $f(x,y)=\frac{1}{2}(x^2 + \kappa y^2)$（$\kappa>1$），初值 $z_0=(1, 1/\kappa)^T$。求每步精确一维线搜索步长 $\alpha_* = \frac{g^T g}{g^T H g}$ 及第 $k$ 步函数比值 $f(z_k)/f(z_0)$ 的精确闭式表达式；当 $\kappa=100$ 时算出使 $f(z_k)/f(z_0)\le 10^{-6}$ 的最小步数。
+3. **12.3** **[进阶]**  设 Lasso 目标 $F(x)=\frac{1}{2}\|Ax-b\|_2^2+\lambda\|x\|_1$（$\lambda\ge 0$）。用次微分最优性条件求使零向量 $x^*=0$ 成为全局最优解的最小阈值 $\lambda_{\max}$；进一步验证在 $1$-维或正交设计 $A^T A = I$ 下，近端梯度 ISTA 仅需 $1$ 步即可精确命中全局最优解。
+4. **12.4** **[进阶]**  证明在无先验总轮数 $T$ 知识时，如何通过对定理 12.8 施用**倍增技巧**（doubling trick，依次在长度 $2^0, 2^1, 2^2,\dots$ 的时段内重启学习率）保持全局 $O(G\sqrt{BT})$ 遗憾界，并求出精确常数放大因子。
+5. **12.5** **[挑战]**  证明凸且 $L$-光滑函数必满足余强制性 $\langle\nabla f(x)-\nabla f(y), x-y\rangle \ge \frac{1}{L}\|\nabla f(x)-\nabla f(y)\|_2^2$；再利用该不等式证明在 $\mu$-强凸且 $L$-光滑条件下，梯度下降取步长 $\eta = \frac{2}{L+\mu}$ 时严格满足 $\|x_{k+1}-x^*\|_2 \le \frac{\kappa-1}{\kappa+1}\|x_k-x^*\|_2$。
+6. **12.6** **[编程]**  编写自包含 Python 程序验证两类典型现象：（a）在二维病态二次谷底 $f(x,y)=\frac{1}{2}(x^2+100y^2)$ 初值 $(1,0.01)$ 上比较精确线搜索 GD、步长越界 $\eta=2.05/L$ 发散与 Nesterov 加速（记录非单调目标反弹次数及加入梯度重启后的加速步数）；（b）在对角病态 Lasso 基准 $a=(1, 0.1), b=(2,1), \lambda=0.02$ 上验证 ISTA 沿弱方向达到 $1\%$ 相对误差的精确首步 $k=459$，并对比 FISTA 与 ADMM 步数。

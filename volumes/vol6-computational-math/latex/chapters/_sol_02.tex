@@ -1,72 +1,180 @@
-\section*{第 2 章}
+% ============================================================================
+% 第 2 章习题全解
+% ============================================================================
+\section*{第~2 章\texorpdfstring{\quad}{ }稠密分解与非线性求解}
 
 \begin{solution}[\ref{ex:ch2-1}]
-\textbf{对角阵 $\mathrm{diag}(5,3,1)$ 的最佳秩一逼近在两种范数下误差各是多少？}
-
-保留首项，谱误差为三，Frobenius 误差为 $\sqrt{10}$。
-对任意秩一候选，投到其列空间最多保留平方能量 $5^2$，故后一个值也最优。
-
-具体地，把非零秩一候选写成 $uv^T$，其中 $\lVert u\rVert=1$，尺度全部吸收到 $v$ 中。
-令 $P=uu^T$，则 $A-uv^T$ 的每一列都可正交分解成 $(I-P)A$ 和 $PA-uv^T$ 的对应列。
-逐列用勾股公式并相加，所得平方误差为
+按定理~\ref{thm:ch2-cholesky} 的分块 Schur 补公式逐列计算下三角阵 $L$：
+\begin{enumerate}
+  \item 第一步：$\alpha_1 = a_{11} = 4 > 0$，得 $\ell_{11} = \sqrt{4} = 2$。首列剩余向量为 $v_1 = (-2,0)^T$，于是 $w_1 = v_1/\ell_{11} = (-1,0)^T$。计算 $2\times 2$ Schur 补：
+  \[
+    S_1 = \begin{pmatrix} 5 & -2 \\ -2 & 5 \end{pmatrix}
+          - \begin{pmatrix} -1 \\ 0 \end{pmatrix}\begin{pmatrix} -1 & 0 \end{pmatrix}
+        = \begin{pmatrix} 4 & -2 \\ -2 & 5 \end{pmatrix}.
+  \]
+  因 $S_1$ 对称，首主子式 $4>0$ 且行列式 $4\times 5 - (-2)^2 = 16 > 0$，故 $S_1$ 严格对称正定。
+  \item 第二步：对 $S_1$ 取 $\ell_{22} = \sqrt{4} = 2$，得 $\ell_{32} = -2/2 = -1$。最终 $1\times 1$ Schur 补为
+  \[
+    S_2 = 5 - (-1)^2 = 4 > 0,
+  \]
+  仍严格正定，于是 $\ell_{33} = \sqrt{4} = 2$。
+\end{enumerate}
+综上得唯一 Cholesky 因子
 \[
-35-\lVert A^Tu\rVert^2+\lVert A^Tu-v\rVert^2.
+  L = \begin{pmatrix} 2 & 0 & 0 \\ -1 & 2 & 0 \\ 0 & -1 & 2 \end{pmatrix}.
 \]
-中间的平方量为 $25u_1^2+9u_2^2+u_3^2$，要达到二十五，只能有 $u=\pm e_1$。
-最后一项还须为零，故 $v=A^Tu$，两个符号给出同一矩阵。
-
-谱范数下的最优解却可以不唯一。
-把首个对角元五改成 $t$，其余两项都置零，这个候选的谱误差为 $\max(\lvert5-t\rvert,3)$。
-所以整个区间 $2\le t\le8$ 都给出最优逼近。
+直接验证 $L L^T = \begin{pmatrix} 4 & -2 & 0 \\ -2 & 1+4 & -2 \\ 0 & -2 & 1+4 \end{pmatrix} = A$，与原矩阵完全一致。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch2-2}]
-\textbf{证明非零 $v$ 对应的反射阵正交。}
+矩阵 $A=\diag(5,3,1)$ 的奇异值为 $\sigma_1=5,\ \sigma_2=3,\ \sigma_3=1$。由定理~\ref{thm:ch2-eckart-young}，截断秩 $1$ 矩阵 $A_1 = \diag(5,0,0)$ 在谱范数和 Frobenius 范数下的最小逼近误差分别为
+\[
+  \|A - A_1\|_2 = \sigma_2 = 3,
+  \qquad
+  \|A - A_1\|_F = \sqrt{\sigma_2^2 + \sigma_3^2} = \sqrt{3^2 + 1^2} = \sqrt{10}.
+\]
 
-设 $P=vv^T/(v^Tv)$，则 $P^T=P$ 且 $P^2=P$。
-所以 $(I-2P)^T(I-2P)=I-4P+4P^2=I$。
+\textbf{Frobenius 范数唯一性}：任意非零秩 $1$ 矩阵可写为 $B = u v^T$，其中 $\|u\|_2 = 1$（尺度吸收进 $v\in\R^3$）。令正交投影 $P := u u^T$，则对每列由勾股定理（因 $(I-P)A$ 与 $PA - uv^T$ 列正交）得
+\begin{align*}
+  \|A - uv^T\|_F^2
+  &= \|(I-P)A\|_F^2 + \|PA - uv^T\|_F^2 \\
+  &= \|A\|_F^2 - \|A^T u\|_2^2 + \|u(A^T u - v)^T\|_F^2 \\
+  &= 35 - (25u_1^2 + 9u_2^2 + u_3^2) + \|A^T u - v\|_2^2.
+\end{align*}
+因为 $u_1^2+u_2^2+u_3^2=1$，中间项满足 $25u_1^2+9u_2^2+u_3^2 \le 25$，等号成立当且仅当 $u_2=u_3=0$ 即 $u = \pm e_1$；最后一项非负且为零当且仅当 $v = A^T u = \pm 5 e_1$。无论取正负号，乘积均为唯一的 $B = uv^T = 5 e_1 e_1^T = A_1$。
+
+\textbf{谱范数非唯一性}：对任意实数 $t\in[2,8]$，取秩 $1$ 矩阵 $B(t) := \diag(t,0,0)$，则
+\[
+  \|A - B(t)\|_2 = \max(|5-t|,\, 3,\, 1) = 3 = \sigma_2,
+\]
+故整个闭区间 $[2,8]$ 内的无穷多个矩阵均为谱范数最佳秩 $1$ 逼近。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch2-3}]
-\textbf{说明部分选主元为何能处理首项为零的可逆方阵。}
+记 $s := \operatorname{sign}(x_1)\in\{+1,-1\}$，则 $s x_1 = |x_1| \ge 0$。展开 $\|v\|_2^2$：
+\[
+  \|v\|_2^2
+  = (x_1 + s\|x\|_2)^2 + \sum_{j=2}^{m} x_j^2
+  = \|x\|_2^2 + 2|x_1|\|x\|_2 + \|x\|_2^2
+  = 2\|x\|_2\bigl(\|x\|_2 + |x_1|\bigr) \ge 2\|x\|_2^2.
+\]
+由于两正数相加无相消，且 $\|v\|_2$ 与 $\|x\|_2$ 同量级，计算 $v$ 与 $\beta = 2/(v^Tv)$ 均具机器精度。
 
-可逆矩阵首列不能全零，交换最大绝对值元素到首位即可消元。
-消元后行列式为非零主元乘剩余方块行列式再乘置换符号，故剩余块也可逆，可归纳继续。
+相反，若错取 $v_- = x - s\|x\|_2 e_1$，考察 $x = (1,\, 10^{-8})^T$（双精度 $u=2^{-53}\approx 1.11\times 10^{-16}$）。其精确范数为 $\|x\|_2 = \sqrt{1+10^{-16}} = 1 + \frac{1}{2}\cdot 10^{-16} + O(10^{-32})$，但因 $\frac{1}{2}\cdot 10^{-16} < u$，浮点舍入后直接得到 $\fl(\|x\|_2) = 1.0$！于是首分量计算为 $\fl(x_1 - \|x\|_2) = 1.0 - 1.0 = 0$，导致计算出的反射向量变成 $\widehat{v}_- = (0,\, 10^{-8})^T$，对应的反射矩阵退化为 $\diag(1,-1)$，作用在 $x$ 上得到 $(1,\, -10^{-8})^T$——第二分量非但未被清零，反而完整保留（相对清零误差 $100\%$）。若必须采用同号目标方向，也可由恒等式 $x_1 - \|x\|_2 = -\frac{\sum_{j=2}^m x_j^2}{x_1 + \|x\|_2}$ 无相消地求得首分量。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch2-4}]
-\textbf{对 $f(x)=x^2-a$，$a>0$，推导 Newton 迭代的精确误差式。}
-
-正初值时 $x_+=(x+a/x)/2$。
-两边减 $\sqrt a$，通分得 $x_+-\sqrt a=(x-\sqrt a)^2/(2x)$。
-分母在正根附近有正下界，故局部二次收敛。
+对任意 $z\in\C\setminus\{0\}$，直接求逆得
+\[
+  (zI - J)^{-1}
+  = \begin{pmatrix} z & -1 \\ 0 & z \end{pmatrix}^{-1}
+  = \begin{pmatrix} z^{-1} & z^{-2} \\ 0 & z^{-1} \end{pmatrix}.
+\]
+记 $M := (zI-J)^{-1}$，其谱范数平方为 $M^* M$ 的最大特征值。令 $r := |z| > 0$，计算
+\[
+  M^* M = \begin{pmatrix} r^{-2} & r^{-2} z^{-1} \\ r^{-2}\bar{z}^{-1} & r^{-2} + r^{-4} \end{pmatrix}.
+\]
+其迹与行列式分别为 $\Tr(M^* M) = 2r^{-2} + r^{-4}$ 与 $\det(M^* M) = r^{-4}$。解二次特征方程 $\mu^2 - (2r^{-2}+r^{-4})\mu + r^{-4} = 0$ 得最大特征值：
+\[
+  \mu_{\max} = r^{-2} + \frac{1}{2}r^{-4} + \frac{1}{2}r^{-4}\sqrt{1 + 4r^2}
+  = \left(\frac{1 + \sqrt{1 + 4r^2}}{2r^2}\right)^2.
+\]
+于是精确预解范数为
+\[
+  \|(zI - J)^{-1}\|_2 = \frac{1 + \sqrt{1 + 4|z|^2}}{2|z|^2}.
+\]
+令该式等于 $\varepsilon^{-1}$，整理得 $2|z|^2 = \varepsilon(1 + \sqrt{1+4|z|^2})$。移项平方：
+\[
+  (2|z|^2 - \varepsilon)^2 = \varepsilon^2(1 + 4|z|^2)
+  \iff 4|z|^4 - 4\varepsilon |z|^2 = 4\varepsilon^2 |z|^2
+  \iff |z|^2 = \varepsilon(1 + \varepsilon).
+\]
+因此 $\Lambda_\varepsilon(J)$ 精确为以原点为圆心、半径 $R(\varepsilon) = \sqrt{\varepsilon + \varepsilon^2}$ 的闭圆盘。当 $\varepsilon\ll 1$ 时，$R(\varepsilon) = \sqrt{\varepsilon} + O(\varepsilon^{3/2})$ 按 $\sqrt{\varepsilon}$ 而非 $\varepsilon$ 缩放，根源在于 $J$ 的预解算子在 $0$ 处存在二阶极点 $(zI-J)^{-1}\sim z^{-2}$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch2-5}]
-\textbf{证明阻尼逆增益不超过 $1/(2\sqrt\lambda)$，并说明代价。}
+对 $f(x)=x^2-a$（$a>0$），Newton 迭代为 $x_{k+1} = x_k - \frac{x_k^2-a}{2x_k} = \frac{1}{2}\bigl(x_k + \frac{a}{x_k}\bigr)$。对任意 $x_0>0$，归纳知所有 $x_k>0$。两边同减 $\sqrt{a}$ 并通分：
+\[
+  x_{k+1} - \sqrt{a}
+  = \frac{x_k^2 - 2\sqrt{a}\,x_k + a}{2x_k}
+  = \frac{(x_k - \sqrt{a})^2}{2x_k} \ge 0.
+\]
+由此立得对所有 $k\ge 1$ 皆有 $x_k \ge \sqrt{a}$，且 $x_{k+1} - x_k = \frac{a - x_k^2}{2x_k} \le 0$，即序列从第 $1$ 步起单调递减并有下界 $\sqrt{a}$。进一步由 $x_k \ge \sqrt{a}$ 得相对误差递推
+\[
+  \frac{x_{k+1} - \sqrt{a}}{\sqrt{a}}
+  = \frac{\sqrt{a}}{2x_k}\left(\frac{x_k - \sqrt{a}}{\sqrt{a}}\right)^2
+  \le \frac{1}{2}\left(\frac{x_k - \sqrt{a}}{\sqrt{a}}\right)^2,
+\]
+以及直接单步收缩 $x_{k+1}-\sqrt{a} = \frac{x_k-\sqrt{a}}{2x_k}(x_k-\sqrt{a}) < \frac{1}{2}(x_k-\sqrt{a})$，故无论初值 $x_0>0$ 距离 $\sqrt{a}$ 多远，序列必先几何收敛至邻域再进入全局二次收敛。
 
-由 $(\sigma-\sqrt\lambda)^2\ge0$ 得 $\sigma^2+\lambda\ge2\sigma\sqrt\lambda$。
-等号在 $\sigma=\sqrt\lambda$ 达到。
-无噪声下沿该方向的真实参数也仅恢复一半，稳定性伴随偏差。
+对于重根方程 $g(x)=(x-1)^m=0$（$m\ge 2$），导数 $g'(x)=m(x-1)^{m-1}$，代入标准 Newton 公式得
+\[
+  x_{k+1} - 1 = (x_k - 1) - \frac{(x_k-1)^m}{m(x_k-1)^{m-1}}
+  = \left(1 - \frac{1}{m}\right)(x_k - 1),
+\]
+误差每步仅乘以常数 $1-\frac{1}{m}\in[\frac{1}{2},1)$，严格退化为线性收敛。若引入重数因子 $m$ 构造修正迭代 $x_{k+1} = x_k - m\frac{g(x_k)}{g'(x_k)}$（对一般含 $m$ 重根的光滑函数 $g(x)=(x-1)^m h(x)$，$h(1)\neq 0$），令迭代函数 $\Phi(x) := x - m\frac{g(x)}{g'(x)}$，代入 $\frac{g(x)}{g'(x)} = \frac{(x-1)h(x)}{m h(x) + (x-1)h'(x)}$ 展开得
+\[
+  \Phi(x) - 1 = (x-1) - \frac{m(x-1)h(x)}{m h(x) + (x-1)h'(x)}
+  = \frac{h'(x)}{m h(x) + (x-1)h'(x)}\,(x-1)^2,
+\]
+从而 $\Phi'(1) = 0$，重根处恢复局部二次收敛（纯幂函数 $h\equiv 1$ 时更一步精确命中）。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch2-6}]
-\textbf{结合“检验正规方程退化并拟合指数衰减”程序，把实验中的 $10^{-9}$ 依次改成 $10^{-5},10^{-7},10^{-10}$，解释何时正规方程失效。}
-
-记录 Gram 矩阵右下元减一与 $\epsilon^2$ 的比。
-双精度最近舍入下，$\epsilon^2$ 小于 $2^{-53}$ 时比值为零，第三组已达到这一情形。
-用 QR 解原系统仍能分辨第二行，因为该行未与一相加。
-\end{solution}
+自包含诊断程序同时扫描 L\"auchli 矩阵条件数平方阈值与 Wilkinson 多项式伴随矩阵特征值扰动：
 
 \begin{pythoncode}
 import numpy as np
-for e in (1e-5,1e-7,1e-10):
-    A = np.array([[1.,1.],[0.,e]])
-    b = np.array([3.,2*e])
-    ratio = ((A.T@A)[1,1]-1)/e**2
-    Q,R = np.linalg.qr(A)
-    x = np.linalg.solve(R,Q.T@b)
-    print(e,ratio)
-    assert np.allclose(x,[1.,2.])
-    assert (ratio == 0) == (e < 1e-8)
+
+# (a) Lauchli 矩阵扫描: 正规方程 vs Householder QR vs SVD
+x_ex = np.array([1.23, -2.47, 3.19, -4.51])
+nx = np.linalg.norm(x_ex)
+print("Lauchli LS relative error scan:")
+for eps in (1e-5, 1e-7, 1e-8, 1e-10):
+    A = np.vstack([np.ones(4), eps * np.eye(4)])
+    b = A @ x_ex
+    Q, R = np.linalg.qr(A)
+    x_qr = np.linalg.solve(R, Q.T @ b)
+    U, s, Vt = np.linalg.svd(A, full_matrices=False)
+    x_svd = Vt.T @ ((U.T @ b) / s)
+    e_qr = np.linalg.norm(x_qr - x_ex) / nx
+    e_svd = np.linalg.norm(x_svd - x_ex) / nx
+    try:
+        x_ne = np.linalg.solve(A.T @ A, A.T @ b)
+        ne_s = f"{np.linalg.norm(x_ne - x_ex) / nx:.2e}"
+    except np.linalg.LinAlgError:
+        ne_s = "SINGULAR"
+    print(f"  e={eps:.0e}: NE={ne_s:>8s} "
+          f"QR={e_qr:.2e} SVD={e_svd:.2e}")
+    assert e_qr < 1e-5 and e_svd < 1e-5
+
+# (b) 20 次 Wilkinson 多项式伴随矩阵特征值病态检验
+coeffs = np.poly(np.arange(1.0, 21.0))  # 首一多项式系数
+n = 20
+C = np.zeros((n, n))
+C[1:, :-1] = np.eye(n - 1)
+C[0, :] = -coeffs[1:]
+Cp = C.copy()
+Cp[0, 0] -= (-2.0 ** -23)  # 对首项后系数加 $-2^{-23}$ 扰动
+ev = np.linalg.eigvals(Cp)
+ev_sorted = ev[np.argsort(ev.real)]
+max_imag = np.max(np.abs(ev_sorted.imag))
+n_complex = int(np.sum(np.abs(ev_sorted.imag) > 1e-6))
+shift_15 = np.min(np.abs(ev_sorted - 15.0))
+assert max_imag > 2.5 and n_complex >= 10
+print(f"Wilkinson d=-2^-23: complex_roots={n_complex}")
+print(f"  max|Im|={max_imag:.4f}, dist_to_15={shift_15:.4f}")
 \end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+Lauchli LS relative error scan:
+  e=1e-05: NE=1.25e-07 QR=4.15e-16 SVD=6.71e-16
+  e=1e-07: NE=7.31e-03 QR=2.07e-16 SVD=2.16e-16
+  e=1e-08: NE=SINGULAR QR=1.90e-16 SVD=3.30e-16
+  e=1e-10: NE=SINGULAR QR=1.61e-16 SVD=7.19e-17
+Wilkinson d=-2^-23: complex_roots=10
+  max|Im|=2.8126, dist_to_15=2.7129
+\end{verbatim}
+（a）在双精度下临界阈值为 $\sqrt{u}\approx 1.05\times 10^{-8}$：当 $\varepsilon=10^{-5}$ 时正规方程相对误差已达 $1.25\times 10^{-7}$；到 $\varepsilon=10^{-7}$ 误差按 $\varepsilon^{-2}$ 飙升至 $7.31\times 10^{-3}$；至 $\varepsilon=10^{-8}$ 以下 $1+\varepsilon^2$ 在尾数中彻底舍入为 $1$，正规方程完全奇异失效，而 QR 与 SVD 即使在 $\varepsilon=10^{-10}$ 下仍保持 $10^{-16}$ 量级的高精度。（b）Wilkinson 多项式仅对 $x^{19}$ 系数施加 $-2^{-23}\approx -1.19\times 10^{-7}$ 的微小扰动，便有 $10$ 个实根崩裂为五对复共轭根，最大虚部高达 $2.8126$，与原根 $15$ 的最近距离偏移达 $2.7129$，直观印证了多项式求根的极端病态性。
+\end{solution}

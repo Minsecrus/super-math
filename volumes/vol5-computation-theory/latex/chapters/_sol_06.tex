@@ -1,60 +1,157 @@
-\section*{第 6 章}
+% ============================================================================
+% 第 6 章习题全解
+% ============================================================================
+\section*{第~6 章\texorpdfstring{\quad}{ }谱图论与扩图构造}
 
 \begin{solution}[\ref{ex:ch6-1}]
-\textbf{求完全图的归一化谱隙。}
-
-邻接阵为全一阵减单位阵，正交补上为负一，故谱隙为 $n/(n-1)$。
+完全图 $K_n$ 是 $(n-1)$-正则图，其邻接矩阵为 $A=J-I$（其中 $J=\mathbf{1}\mathbf{1}^\top$ 为全 $1$ 矩阵），故组合 Laplacian 为
+\[
+  L = (n-1)I - (J-I) = nI - J.
+\]
+显然 $L\mathbf{1}=n\mathbf{1}-n\mathbf{1}=0$；而对任意满足 $x\perp\mathbf{1}$ 的向量 $x\in\R^n$，有 $Jx=(\mathbf{1}^\top x)\mathbf{1}=0$，从而 $Lx=nx$。因此 $L$ 的特征值为 $0$（重数 $1$）与 $n$（重数 $n-1$）。归一化 Laplacian 为 $\mathcal{L}=\frac{1}{n-1}L$，其特征值为 $0$（重数 $1$）与 $\frac{n}{n-1}$（重数 $n-1$），故归一化谱隙为
+\[
+  \lambda_2(K_n) = \frac{n}{n-1}.
+\]
+考察任意非空真子集 $S\subsetneq V$，由对称性可设 $1\le k:=|S|\le\lfloor n/2\rfloor$。因为 $S$ 中每个顶点恰与 $V\setminus S$ 中全部 $n-k$ 个顶点相连，故边界边数为 $|\partial S|=k(n-k)$，体积为 $\operatorname{vol}(S)=(n-1)k\le \operatorname{vol}(V\setminus S)$，电导为
+\[
+  \phi(S) = \frac{k(n-k)}{(n-1)k} = \frac{n-k}{n-1}.
+\]
+该式关于 $k$ 严格递减，故在 $k=\lfloor n/2\rfloor$ 处达到全局最小，从而
+\[
+  h(K_n) = \frac{n-\lfloor n/2\rfloor}{n-1} = \frac{\lceil n/2\rceil}{n-1}.
+\]
+检验 Cheeger 双边不等式 $\frac{h^2}{2}\le\lambda_2\le 2h$：一方面 $h(K_n)\le 1$ 推出 $\frac{h(K_n)^2}{2}\le \frac{1}{2} < 1 < \frac{n}{n-1}=\lambda_2(K_n)$；另一方面 $2\lceil n/2\rceil\ge n$ 推出 $2h(K_n)=\frac{2\lceil n/2\rceil}{n-1}\ge \frac{n}{n-1}=\lambda_2(K_n)$。特别地，当 $n$ 为偶数时 $2\lceil n/2\rceil=n$，上界 $\lambda_2(K_n)=2h(K_n)$ 精确取等！
 \end{solution}
 
 \begin{solution}[\ref{ex:ch6-2}]
-\textbf{六环的电导是多少？}
+偶圈 $C_{2m}$ 是 $2$-正则图，总边数与总顶点数均为 $2m$，总体积 $\operatorname{vol}(V)=4m$。对任意满足 $1\le |S|\le m$ 的子集 $S$，因为 $C_{2m}$ 是 $2$-边连通的（删去任一条边图仍连通），任何非空真子集 $S$ 的边界至少含 $2$ 条边，即 $|\partial S|\ge 2$。于是
+\[
+  \phi(S) = \frac{|\partial S|}{2|S|} \ge \frac{2}{2m} = \frac{1}{m}.
+\]
+另一方面，当 $S=\{0,1,\dots,m-1\}$ 取圈上 $m$ 个连续顶点时，仅 $(m-1,m)$ 与 $(2m-1,0)$ 两条边跨出 $S$，恰有 $|\partial S|=2$ 且 $|S|=m$，故精确电导为 $h(C_{2m})=\frac{1}{m}$。
 
-真子集至少跨两条边，分母至多六，连续三点达到 $1/3$。
+由例~\ref{ex:ch6-cycle-cube}(1)，$C_{2m}$ 的归一化 Laplacian 全部特征值为 $1-\cos\!\left(\frac{2\pi k}{2m}\right)=1-\cos\!\left(\frac{\pi k}{m}\right)$（$0\le k<2m$），其中最小非零值在 $k=1$ 与 $k=2m-1$ 处取得：
+\[
+  \lambda_2(C_{2m}) = 1 - \cos\!\left(\frac{\pi}{m}\right)
+  = 2\sin^2\!\left(\frac{\pi}{2m}\right).
+\]
+计算比值并取 $m\to\infty$ 极限（利用 $\lim_{x\to 0}\frac{\sin x}{x}=1$）：
+\[
+  \lim_{m\to\infty} \frac{\lambda_2(C_{2m})}{h(C_{2m})^2}
+  = \lim_{m\to\infty} 2m^2\sin^2\!\left(\frac{\pi}{2m}\right)
+  = \frac{\pi^2}{2}\lim_{m\to\infty}\left(\frac{\sin(\pi/(2m))}{\pi/(2m)}\right)^2
+  = \frac{\pi^2}{2} \approx 4.935.
+\]
+该比值收敛至有限正常数（高于 Cheeger 下界常数 $1/2$），证实了 $\lambda_2=\Theta(h^2)$ 在圈图族上的阶数紧致性。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch6-3}]
-\textbf{证明归一化特征值二对应连通二部图的交替向量。}
+由广义 Rayleigh 商 \eqref{eq:ch6-rayleigh}，对任意非零 $y\in\R^n$ 有
+\[
+  2\,y^\top D y - y^\top L y
+  = \sum_{uv\in E}\bigl(2y_u^2 + 2y_v^2 - (y_u-y_v)^2\bigr)
+  = \sum_{uv\in E} (y_u+y_v)^2 \ge 0,
+\]
+故 $\frac{y^\top L y}{y^\top D y}\le 2$，由定理~\ref{thm:ch6-courant-fischer} 得 $\lambda_n(\mathcal{L})\le 2$。
 
-能量上界取等当且仅当每条边两端互为相反数。
-连通性传播相同绝对值，非零时符号给出二分。
+等号 $\lambda_n(\mathcal{L})=2$ 成立当且仅当存在非零 $y\in\R^n$ 使 $\sum_{uv\in E}(y_u+y_v)^2=0$，即对每条边 $uv\in E$ 均有 $y_u=-y_v$。因 $G$ 连通，一旦在某顶点 $v_0$ 处定出 $y_{v_0}=c\neq 0$，沿任意路径推进均有 $y_u = (-1)^{\text{路长}}c$，这良定义当且仅当 $G$ 不含奇圈，即 $G$ 为二部图（双分部为 $V_+, V_-$）。此时 $y=\mathbf{1}_{V_+}-\mathbf{1}_{V_-}$，对应 $\mathcal{L}$ 的特征向量为 $x=D^{1/2}(\mathbf{1}_{V_+}-\mathbf{1}_{V_-})$。反之，若 $G$ 为连通二部图，代入 $y=\mathbf{1}_{V_+}-\mathbf{1}_{V_-}$ 即得 $y^\top Ly = 2y^\top Dy$，从而 $\lambda_n(\mathcal{L})=2$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch6-4}]
-\textbf{怎样从实向量找出证明中的割？}
-
-按正部分量降序排，枚举不同正值结束处的前缀。
-水平集积分是这些割按相邻平方差加权的和，至少一个比率不超过总比率。
+设 $S\subseteq V$ 为 $G$ 的一个非空独立集，则 $S$ 内部无边，即 $e(S,S)=\mathbf{1}_S^\top A\mathbf{1}_S=0$。仿照定理~\ref{thm:ch6-eml} 的正交分解，将指示向量写作
+\[
+  \mathbf{1}_S = \frac{|S|}{n}\mathbf{1} + u,
+  \qquad u\perp\mathbf{1},
+  \qquad \|u\|_2^2 = \|\mathbf{1}_S\|_2^2 - \frac{|S|^2}{n} = |S|\!\left(1-\frac{|S|}{n}\right).
+\]
+利用 $A\mathbf{1}=d\mathbf{1}$ 与对称性 $u^\top A\mathbf{1}=0$，代入 $0=\mathbf{1}_S^\top A\mathbf{1}_S$ 得
+\[
+  0 = \frac{d|S|^2}{n} + u^\top A u.
+\]
+由于 $u\perp\mathbf{1}$，由定理~\ref{thm:ch6-courant-fischer}，对称阵 $A$ 限制在 $\mathbf{1}^\perp$ 上的最小特征值为 $\alpha_n$（必满足 $\alpha_n<0$，因为对角和 $\Tr(A)=\sum_{j=1}^n\alpha_j=0$ 且 $\alpha_1=d>0$），故 $u^\top A u \ge \alpha_n\|u\|_2^2 = \alpha_n|S|(1-|S|/n)$。代入上式并消去 $|S|>0$：
+\[
+  \frac{d|S|}{n} + \alpha_n\!\left(1-\frac{|S|}{n}\right) \le 0
+  \implies (d - \alpha_n)\frac{|S|}{n} \le -\alpha_n,
+\]
+从而 $|S|\le \frac{-\alpha_n}{d-\alpha_n}n$，此即 Hoffman 独立数界。若直接对 $S=T$ 套用定理~\ref{thm:ch6-eml} 的无符号形式 $\frac{d|S|^2}{n}\le \alpha(G)|S|(1-|S|/n)$，整理亦立得 $|S|\le \frac{\alpha(G)}{d+\alpha(G)}n$。因为 $-\alpha_n\le\alpha(G)$ 且函数 $x\mapsto\frac{x}{d+x}$ 在 $[0,\infty)$ 上严格单调递增，带符号的 Hoffman 界总不劣于无符号界（例如在奇圈 $C_5$ 上 $-\alpha_5=\frac{1+\sqrt{5}}{2}$ 给出精确上界 $\frac{\sqrt{5}+1}{5+\sqrt{5}}\cdot 5=\sqrt{5}\implies \alpha_{\mathrm{ind}}(C_5)\le 2$）。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch6-5}]
-\textbf{给出连通正则图的懒惰游走到总变差 $\epsilon$ 的充分步数。}
-
-初始差二范数至多一，用 $\sqrt n/2$ 倍的二范数控制总变差。
-取 $t\ge(2/\lambda)\log(\sqrt n/(2\epsilon))$，假设图连通。
-
-这里 $\lambda$ 是归一化 Laplace 算子的第二特征值。
-懒惰转移把原游走的每个特征值 $\mu$ 映到 $(1+\mu)/2$，故负特征值不会引起振荡。
-二范数收缩因子用 $1-\lambda/2\le e^{-\lambda/2}$ 放大即可。
-实际取步数时取上整并与零取较大值。
-例如四环的非懒惰转移谱为 $1,0,0,-1$，从一点出发，奇偶层支持永远轮换。
-加上停留后第二大特征值为 $1/2$，直接用幂界得四步后的总变差至多 $1/16$，比指数放宽更紧。
+联立定理~\ref{thm:ch6-cheeger} 的下界 $\lambda_2\ge h(G)^2/2$ 与定理~\ref{thm:ch6-mixing} 的总变差界 \eqref{eq:ch6-tv-bound}，对任意初始分布 $p_0$ 与步数 $t\ge 0$ 均有
+\[
+  \|p_t-\pi\|_{\mathrm{TV}}
+  \le \frac{\sqrt{n}}{2}\,e^{-\lambda_2 t/2}
+  \le \frac{\sqrt{n}}{2}\,e^{-h(G)^2 t/4}.
+\]
+令右端不超过 $\varepsilon$，两边取自然对数并解出 $t$，立得充分步数
+\[
+  t \ge \frac{4}{h(G)^2}\ln\!\left(\frac{\sqrt{n}}{2\varepsilon}\right).
+\]
+在 $(m-1)$-正则哑铃图 $D_m$（例~\ref{ex:ch6-dumbbell}）上，上述 $h^{-2}$ 依赖并\textbf{不紧致}：
+\begin{itemize}
+  \item 由例~\ref{ex:ch6-dumbbell}，$D_m$ 的电导为 $h(D_m)=\Theta(m^{-2})$，故通用界 $\frac{4}{h^2}\ln\frac{\sqrt{n}}{2\varepsilon}$ 会给出高达 $\Theta(m^4\ln m)$ 步的过度保守估计；
+  \item 然而 $D_m$ 的真实谱隙满足 $\lambda_2(D_m)=\Theta(m^{-2})=\Theta(h(D_m))$（贴近 Cheeger 线性上界而非二次下界），直接套用谱隙界 $\frac{2}{\lambda_2}\ln\frac{\sqrt{n}}{2\varepsilon}$ 仅需 $O(m^2\ln m)$ 步；且由于每次跨团概率为 $\Theta(m^{-2})$、团内一步即近乎均匀，真实混合步数恰为 $\Theta(m^2)$，与 $h(D_m)^{-2}=\Theta(m^4)$ 相差一个 $\Theta(m^2)$ 因子。
+\end{itemize}
+真正令 $h^{-2}$ 紧致的图族是 $n$-圈 $C_n$：其 $h(C_n)=\Theta(n^{-1})$ 而 $\lambda_2(C_n)=\Theta(n^{-2})=\Theta(h^2)$，懒惰游走扩散至全环确需 $\Theta(n^2)$ 步。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch6-6}]
-\textbf{结合“六环上枚举全部小割”程序，把六环改为八环并核验解析值。}
-
-矩阵阶数改八，掩码上界改 $256$，子集上限改四。
-Fourier 模给谱隙 $1-\cos(\pi/4)$，连续四点割比为 $1/4$。
-\end{solution}
+在 $Q_3$ 上将顶点 $7$（$111$）接地，删去 $L$ 的末行末列得 $7\times 7$ 可逆接地矩阵 $M$。由 Ohm 定律与电流守恒，从 $000$ 输入 $1$ 安培电流的电势向量满足 $Mv=e_0$，两端有效电阻为 $R=e_0^\top M^{-1}e_0$。在 $(000,111)$ 间补加单位权体对角线后，接地矩阵变为 $M'=M+e_0 e_0^\top$；由行列式矩阵引理，新旧生成树数之比为 $\frac{\det M'}{\det M}=\det(I+M^{-1}e_0e_0^\top)=1+e_0^\top M^{-1}e_0=1+R$。自包含 Python 代码如下：
 
 \begin{pythoncode}
 import numpy as np
-from itertools import product
-B = np.roll(np.eye(8),1,axis=1)
-L = np.eye(8)-(B+B.T)/2
-cuts = [x@L@x/sum(x) for x in
-        product(range(2),repeat=8) if 0<sum(x)<=4]
-assert min(cuts)==.25
-g = np.linalg.eigvalsh(L)[1]
-assert np.isclose(g,1-np.cos(np.pi/4))
+
+# (a) 8-圈 C8 的全谱、暴力枚举最小电导割与扫面割校验
+B = np.roll(np.eye(8), 1, axis=0)
+A8 = B + B.T
+L8 = np.eye(8) - A8 / 2.0
+vals, vecs = np.linalg.eigh(L8)
+lam2 = float(vals[1])
+assert abs(lam2 - (1.0 - np.cos(np.pi / 4.0))) < 1e-12
+
+def cond_c8(mask):
+    x = np.array([(mask >> i) & 1 for i in range(8)], float)
+    cut = float(x @ (2.0 * np.eye(8) - A8) @ x)
+    k = int(x.sum())
+    return cut / (2.0 * min(k, 8 - k))
+
+h_exact = min(cond_c8(m) for m in range(1, 255)
+              if bin(m).count("1") <= 4)
+ord8 = np.argsort(vecs[:, 1])
+h_sweep = min(
+    cond_c8(sum(1 << int(v) for v in ord8[:k]))
+    for k in range(1, 8)
+)
+assert abs(h_exact - 0.25) < 1e-12
+assert abs(h_sweep - h_exact) < 1e-12
+spec_str = " ".join(f"{x:.2f}" for x in vals)
+print(f"C8 spec: {spec_str}")
+print(f"C8: lam2={lam2:.4f}, h_exact={h_exact:.4f},"
+      f" h_sweep={h_sweep:.4f}")
+
+# (b) 3-立方体 Q3 有效电阻 R=5/6 与体对角线新增生成树
+AQ = np.zeros((8, 8), dtype=float)
+for i in range(8):
+    for bit in (1, 2, 4):
+        AQ[i, i ^ bit] = 1.0
+LQ = 3.0 * np.eye(8) - AQ
+M = LQ[:-1, :-1]
+e0 = np.zeros(7); e0[0] = 1.0
+v = np.linalg.solve(M, e0)
+R_eff = float(v[0])
+t_old = round(float(np.linalg.det(M)))
+t_new = round(float(np.linalg.det(M + np.outer(e0, e0))))
+assert abs(R_eff - 5.0 / 6.0) < 1e-12
+assert (t_old, t_new) == (384, 704)
+assert 6 * (t_new - t_old) == 5 * t_old
+print(f"Q3: R_eff={R_eff:.6f}, trees {t_old} -> {t_new}")
 \end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+C8 spec: 0.00 0.29 0.29 1.00 1.00 1.71 1.71 2.00
+C8: lam2=0.2929, h_exact=0.2500, h_sweep=0.2500
+Q3: R_eff=0.833333, trees 384 -> 704
+\end{verbatim}
+$C_8$ 上 $\lambda_2=1-\frac{\sqrt{2}}{2}\approx 0.2929$，Fiedler 向量扫面割精确命中半圈最优割 $h=1/4=0.2500$（满足 Cheeger 界 $\frac{0.25^2}{2}=0.03125\le 0.2929\le 0.5000$）；在 $3$-维立方体 $Q_3$ 上，从 $000$ 到 $111$ 的 $3$ 层串并联电阻恰为 $\frac{1}{3}+\frac{1}{6}+\frac{1}{3}=\frac{5}{6}\approx 0.833333$，与接地矩阵求解器吻合至机器精度，且在体对角线添边后生成树数由 $384$ 精确增至 $384\times(1+\frac{5}{6})=704$，其中恰有 $320$ 棵生成树包含该新增对角线。
+\end{solution}

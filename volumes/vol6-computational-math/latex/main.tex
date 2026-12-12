@@ -49,27 +49,45 @@
 \pagenumbering{arabic}
 \makeatother
 \pagestyle{fancy}
-\ifnum\catcompact=1\linespread{1.22}\selectfont\fi
 
-\partpage{误差、自动微分与数值线性代数}{一个很小的残差能否证明结果正确？先分清输入敏感性和算法误差，再比较直接分解、子空间迭代与随机压缩如何在不同代价下控制误差。}
+% --- 第一编（第 1--4 章） ---
+\partpage{误差分析、自动微分与现代数值线性代数}{%
+  科学计算的根基在于区分问题本身的条件敏感性与算法的后向稳定性。本编先从 IEEE 754 浮点舍入、$\gamma_k$ 后向误差界、前/反向模式自动微分（Baur--Strassen 廉价梯度定理）与隐式层伴随求导起步；继而建立选主元 LU、Cholesky、Householder QR、SVD 最佳低秩逼近（Eckart--Young）、带位移 QR 特征值与非线性最小二乘（Gauss--Newton/LM）；随后转向大规模稀疏系统，完整证明共轭梯度法（CG）切比雪夫界、GMRES、预条件与几何/代数多重网格，并串联边界积分与快速多极子（FMM）；最后引入随机数值线性代数（子空间嵌入、随机化 SVD、Nystr\"om 杠杆采样）与高阶张量分解（CP、Tucker 与 TT-SVD）。%
+}
 \input{chapters/01_roundoff}
 \input{chapters/02_dense}
 \input{chapters/03_krylov}
 \input{chapters/04_sketch}
-\partpage{函数逼近与快速变换}{采样点相同，换一组基就可能改变求解的稳定性。这里比较全局多项式、局部小波与核空间中的逼近，并追踪采样不足时的可辨识条件。}
+
+% --- 第二编（第 5--6 章） ---
+\partpage{函数逼近论与快速变换}{%
+  连续函数在计算机中的表示取决于基函数选择与稀疏结构利用。本编先从 Chebyshev 等振荡定理、Lebesgue 常数、Runge 振荡障碍与 Pad\'e/AAA 有理逼近出发，经由正交多项式三项递推、Golub--Welsch 特征值求积与 Clenshaw--Curtis 算法，证明自然三次样条的最小弯曲能量变分性质；随后跨越全局多项式转向多尺度与稀疏表示，依次建立多分辨分析（MRA）与 Daubechies 正交小波、再生核 Hilbert 空间（RKHS）表示定理与 Barron 空间，最终完整证明零空间性质（NSP）与限制等距性（RIP）保证 $\ell_1$ 基追踪精确恢复稀疏信号。%
+}
 \input{chapters/05_approximation}
 \input{chapters/06_sparse}
-\partpage{微分方程数值解与高维积分}{连续流的耗散、守恒和辛结构在离散后各有不同的检验方式。从时间步到空间网格，再到随机样本，误差估计需要明确所用的范数和代价。}
+
+% --- 第三编（第 7--10 章） ---
+\partpage{数值微分方程、高维积分与不确定性量化}{%
+  将连续演化方程与高维期望离散化时，稳定域、几何守恒律、弱解熵条件与抽样方差构成四道关卡。本编先剖析刚性 ODE 的 A/L-稳定性与 DAE 指标、保辛 St\"ormer--Verlet 积分器的修正哈密顿量守恒以及数值 SDE（Euler--Maruyama 与 Milstein）的强弱收敛阶；继而建立有限差分 von Neumann 稳定与 Lax--Richtmyer 等价定理，并深入有限体积双曲守恒律、Lax--Wendroff 弱解定理、熵条件与 TVD 通量限制器；随后在 Sobolev 弱形式下证明有限元 Galerkin 正交性、C\'ea 引理、Aubin--Nitsche 对偶超收敛与 PDE 约束伴随状态法；最后攻克高维积分与不确定性量化，贯通方差缩减、多层蒙特卡洛（MLMC）、Sobol 准随机 Koksma--Hlawka 界、高斯过程代理与集合卡尔曼/粒子滤波数据同化。%
+}
 \input{chapters/07_integrators}
 \input{chapters/08_conservation}
 \input{chapters/09_adjoint}
 \input{chapters/10_integration}
-\partpage{凸分析、优化与序列决策}{从一个可以算出精确松弛间隙的割问题开始。随后考察光滑性、曲率、噪声和反馈信息如何影响一次更新以及整条迭代轨迹。}
+
+% --- 第四编（第 11--14 章） ---
+\partpage{凸分析、现代优化与序列决策控制}{%
+  现代优化将极值原理、对偶几何与在线反馈合铸为可扩展的数值引擎。本编先以超平面分离奠基次微分、Fenchel--Moreau 共轭对偶、近端算子、Slater/KKT 强对偶、单纯形与半定规划（SDP）、自协调障碍内点法及全幺模整数规划；继而系统证明光滑/强凸梯度下降、Nesterov 加速、L-BFGS、Bregman 镜像下降与在线凸优化 $O(\sqrt{T})$ 遗憾、近端梯度（ISTA/FISTA）及 ADMM 算子分裂的收敛率；随后跨入非凸与博弈疆域，讨论 PL 条件、SVRG 方差缩减、逃离严格鞍点、双线性极小极大外梯度法、Stiefel 黎曼流形优化与贝叶斯优化；最后以 Pontryagin/HJB/LQR Riccati 最优控制、多臂老虎机（UCB/Thompson/EXP3）及 MDP Bellman 压缩与策略梯度定理收束序列决策主线。%
+}
 \input{chapters/11_duality}
 \input{chapters/12_descent}
 \input{chapters/13_nonconvex}
 \input{chapters/14_control}
-\partpage{高维概率、推断与学习}{从随机矩阵谱的涨落进入采样和传输。估计问题一端是可实现的算法，另一端是信息量给出的统计下界。最后考察学习动力学与科学计算中的近似误差。}
+
+% --- 第五编（第 15--20 章） ---
+\partpage{高维随机、计算推断、最优传输与现代学习理论}{%
+  高维统计与深度学习的数学机制扎根于测度集中、随机矩阵谱、概率空间几何与信息论下界。本编先证明亚高斯/次指数集中、矩阵 Bernstein、Johnson--Lindenstrauss 保距嵌入以及 Wigner 半圆律与 Marchenko--Pastur 谱极限；再从 MCMC 细致平衡与谱隙混合时间过渡至 Langevin（ULA/MALA）、HMC、对数 Sobolev 指数收敛与平均场变分推断（ELBO/CAVI）；继而展开计算最优传输（Brenier、Benamou--Brenier 动态公式、对数域 Sinkhorn 缩放）与反向 SDE、概率流 ODE 及条件流匹配（CFM）生成动力学；随后统一指数族凸对偶、Fisher--Rao 信息几何自然梯度、James--Stein 收缩与高维 Lasso 误差界，并用 Le Cam、Fano、Assouad、Rademacher、VC 维与 PAC--Bayes 刻画极小极大统计极限；最终落脚于神经切线核（NTK）、平均场特征学习、双下降良性过拟合、PINN 与 Fourier 神经算子（FNO）。%
+}
 \input{chapters/15_concentration}
 \input{chapters/16_sampling}
 \input{chapters/17_transport}
@@ -77,6 +95,9 @@
 \input{chapters/19_minimax}
 \input{chapters/20_networks}
 
+% ============================================================================
+% 附录与书末可点击索引（附录 A/B 宽表用单栏；习题全解独立成册 solutions.tex）
+% ============================================================================
 \onecolumn
 \appendix
 \ctexset{
@@ -87,6 +108,8 @@
 }
 \input{chapters/app_a_glossary}
 \input{chapters/app_b_reading_guide}
+
 \backmatter
 \input{chapters/app_d_index}
+
 \end{document}

@@ -1,74 +1,176 @@
+% ============================================================================
+% 第 1 章习题全解
+% ============================================================================
 \section*{第 1 章}
 
 \begin{solution}[\ref{ex:ch1-1}]
-\textbf{求开头函数在 $x>0$ 的相对条件数，考察零右极限。}
+对 $x>0$，$f(x)=\sqrt{1+x}-1$ 的导数为 $f'(x)=\frac{1}{2\sqrt{1+x}}$。代入定义~\ref{def:ch1-cond-backward} 并利用共轭恒等式 $f(x)=\frac{x}{\sqrt{1+x}+1}$ 化简：
+\[
+  \cond(f,x)
+  = \frac{|f'(x)|\,x}{|f(x)|}
+  = \frac{x}{2\sqrt{1+x}\,(\sqrt{1+x}-1)}
+  = \frac{\sqrt{1+x}+1}{2\sqrt{1+x}}.
+\]
+当 $x\to 0^+$ 时，$\lim_{x\to 0^+}\cond(f,x)=\frac{1+1}{2\cdot 1}=1$（注意在 $x=0$ 处 $f(0)=0$，相对输出误差本身无定义）。这说明在 $x\ll 1$ 处问题完全良态。
 
-导数为 $1/(2\sqrt{1+x})$。
-用共轭式化简条件数得 $(\sqrt{1+x}+1)/(2\sqrt{1+x})$，极限为一。
-函数在零点的相对输出误差本身无定义。
+在直接求值中，第一步计算 $t=\fl(1+x)=(1+x)(1+\delta_1)$ 引入绝对误差 $O(u)$，随后的开方与减 $1$ 令该 $O(u)$ 误差暴露于量级为 $x/2$ 的结果中，导致相对前向误差高达 $O(u/x)$；当 $x\le u$ 时有效数字全部丢失。相反，共轭式 $g(x)=x/(\sqrt{1+x}+1)$ 中唯一加法是对两个同号正数 $\sqrt{1+x}\ge 1$ 与 $1$ 相加，完全无相消，逐次应用模型 \eqref{eq:ch1-std-float} 与引理~\ref{lem:ch1-gamma-k} 可得 $\widehat{g}(x) = g(x)(1+\theta)$ 且 $|\theta|\le \gamma_4 = O(u)$，实现无条件前向精确。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch1-2}]
-\textbf{为什么加法后向稳定仍可能丢掉整个结果？}
+对任意单步浮点加法 $\fl(a+b)=(a+b)(1+\delta)$（$|\delta|\le u$），将其改写为 $\fl(a+b) = a(1+\delta) + b(1+\delta)$，即可视作精确计算了相对扰动不超过 $u$ 的输入之和，故单步加法严格后向稳定。
 
-在双精度下顺序累加 $2^{53},1,-2^{53}$，中间的平局舍入取偶，结果为零。
-把第一项扰动一便能把精确和改为零，所需相对量只有 $2^{-53}$，但相对前向误差达到一。
+但在双精度（$u=2^{-53}$）下顺序累加 $x=(2^{53}, 1, -2^{53})$ 时：
+\begin{enumerate}
+  \item 在区间 $[2^{53}, 2^{54}]$ 内相邻浮点数的间距为 $2^{53}\cdot 2u = 2$，精确和 $2^{53}+1$ 恰好落在两个相邻可表示浮点数 $2^{53}$ 与 $2^{53}+2$ 的正中点；
+  \item 依“向最近值舍入、平局取偶”规则，$2^{53}$ 尾数末位为 $0$（偶），故 $\fl(2^{53}+1) = 2^{53}$；
+  \item 第二步再加 $-2^{53}$ 得 $\widehat{s}=0$，相对前向误差 $\frac{|0-1|}{|1|}=100\%$。
+\end{enumerate}
+从后向误差角度看，该结果仍等价于将第一项 $2^{53}$ 扰动为 $2^{53}-1$（仅 $2^{-53}=u$ 的微小相对扰动），因此算法仍然后向稳定；大前向误差完全来自该求和问题的病态条件数 $\cond_{\mathrm{sum}}(x)=\frac{2^{53}+1+2^{53}}{1}=2^{54}+1\approx 1.8\times 10^{16}$，与公式 \eqref{eq:ch1-fwd-bwd} 中 $\cond\cdot u \approx 2$ 完全契合。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch1-3}]
-\textbf{证明平衡二叉求和把定理中的下标降到 $\lceil\log_2n\rceil$。}
+建立拓扑序计算图：输入 $v_{-1}=x_1,\ v_0=x_2$；中间与输出节点为
+\[
+  v_1 = v_{-1} v_0, \quad
+  v_2 = \sin(v_{-1}), \quad
+  v_3 = \log(v_0), \quad
+  v_4 = v_1 + v_2, \quad
+  v_5 = v_4 + v_3.
+\]
+\textbf{前向模式（沿 $v=(1,-1)^T$）}：置 $\dot{v}_{-1}=1,\ \dot{v}_0=-1$，前推得
+\begin{align*}
+  \dot{v}_1 &= \dot{v}_{-1}v_0 + v_{-1}\dot{v}_0 = x_2 - x_1, &
+  \dot{v}_2 &= \cos(x_1)\,\dot{v}_{-1} = \cos(x_1), \\
+  \dot{v}_3 &= \frac{\dot{v}_0}{x_2} = -\frac{1}{x_2}, &
+  \dot{v}_4 &= \dot{v}_1 + \dot{v}_2 = x_2 - x_1 + \cos(x_1),
+\end{align*}
+故 $\mathrm{JVP} = \dot{v}_5 = x_2 - x_1 + \cos(x_1) - \frac{1}{x_2}$。
 
-补零到最近的二次幂个数，每层配对相加。
-任意原始项到根只经过树高次运算，套用同样的乘积上下界即可。
-若各项相消严重，求和条件数依旧很大。
+\textbf{反向模式（求 $\grad f$）}：置 $\bar{v}_5=1$，其余伴随量初值为 $0$，按逆拓扑序回扫：
+\begin{align*}
+  \bar{v}_4 &\mathrel{+}= \bar{v}_5 = 1, &
+  \bar{v}_3 &\mathrel{+}= \bar{v}_5 = 1, \\
+  \bar{v}_1 &\mathrel{+}= \bar{v}_4 = 1, &
+  \bar{v}_2 &\mathrel{+}= \bar{v}_4 = 1, \\
+  \bar{v}_0 &\mathrel{+}= \bar{v}_3\cdot\frac{1}{x_2} = \frac{1}{x_2}, &
+  \bar{v}_{-1} &\mathrel{+}= \bar{v}_2\cos(x_1) = \cos(x_1), \\
+  \bar{v}_{-1} &\mathrel{+}= \bar{v}_1 x_2 = x_2, &
+  \bar{v}_0 &\mathrel{+}= \bar{v}_1 x_1 = x_1.
+\end{align*}
+汇合得 $\grad f(x) = (\bar{v}_{-1}, \bar{v}_0)^T = \bigl(x_2+\cos(x_1),\ x_1+\frac{1}{x_2}\bigr)^T$。检验点积：
+\[
+  \langle \grad f(x), v\rangle
+  = \bigl(x_2+\cos(x_1)\bigr)\cdot 1 + \Bigl(x_1+\frac{1}{x_2}\Bigr)\cdot(-1)
+  = x_2 - x_1 + \cos(x_1) - \frac{1}{x_2} = \dot{v}_5,
+\]
+两者恒等。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch1-4}]
-\textbf{从 $z_0=0$ 开始迭代 $z_{k+1}=az_k+\theta$，$\lvert a\rvert<1$。
-计算参数导数的截断误差。}
+对 $z_{k+1}=a z_k+\theta$（$z_0=0$）逐次关于 $\theta$ 求导得 $s_{k+1}=a s_k + 1$（$s_0=0$），直接解得
+\[
+  s_k = \sum_{j=0}^{k-1} a^j = \frac{1 - a^k}{1 - a}.
+\]
+而精确不动点 $z^*(\theta)=\frac{\theta}{1-a}$ 的隐式导数为 $s_* = \frac{1}{1-a}$。因此绝对误差与相对误差分别为
+\[
+  |s_k - s_*| = \frac{|a|^k}{|1-a|},
+  \qquad
+  \frac{|s_k - s_*|}{|s_*|} = |a|^k.
+\]
+当 $a=0.99,\ \theta=0$ 时，虽然第 $1$ 步即有状态残差 $|z_1-z_0|=0$，但欲使梯度相对误差满足 $0.99^k \le 10^{-3}$，取自然对数（注意 $\ln 0.99 < 0$ 改变不等号方向）得
+\[
+  k \ge \frac{\ln(10^{-3})}{\ln(0.99)} = \frac{-6.907755\dots}{-0.0100503\dots} \approx 687.32,
+\]
+故至少需要 $k = 688$ 步展开才能达到 $10^{-3}$ 的相对梯度精度。
 
-逐步微分得 $s_{k+1}=as_k+1$，故 $s_k=(1-a^k)/(1-a)$。
-隐式解的导数为 $1/(1-a)$，两者差的绝对值为 $\lvert a\rvert^k/\lvert1-a\rvert$。
-
-这里可以把状态的停机检验和导数的停机检验分开做。
-设 $a=0.99$，$\theta=0$。
-从零开始，每一步的状态都是零，第一次更新后状态残差已经完全消失。
-但沿参数方向轻推一个小量 $\delta$，第一步的输出变成 $\delta$，而新不动点是 $100\delta$。
-所以只回传一次得到的灵敏度为一，仍有百分之九十九的相对误差。
-
-若希望灵敏度的相对误差至多为 $10^{-3}$，应将绝对误差除以精确导数的模，得到条件 $0.99^k\le10^{-3}$。
-取对数时注意 $\log(0.99)<0$，故至少需要 $688$ 步。
-还有一种无需预知精确导数的检验。
-把 $s_k$ 代回微分后的固定点方程，残差 $1+as_k-s_k$ 恰为 $a^k$。
-在这个标量例子中，它的绝对值直接给出灵敏度的相对误差。
+无须预知 $s_*$ 的后验判据来自微分后的不动点方程 $(1-a)s = 1$：定义导数残差 $r_k := 1 + a s_k - s_k$。将 $s_k = \frac{1-a^k}{1-a}$ 代入可见 $r_k = a^k$，故在此标量问题中 $|r_k|$ 精确等于相对梯度误差；一般情形下由 $(1-a)(s_*-s_k)=r_k$ 及下界 $|1-a|\ge 1-|a|$，可由后验界 $|s_k - s_*| \le \frac{|r_k|}{1-|a|}$ 安全控制停机。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch1-5}]
-\textbf{设线性系统 $Ax=b$ 满足 $\lVert A^{-1}\Delta A\rVert=t<1$，右端不变。
-给出相对解误差界。}
-
-写 $E=A^{-1}\Delta A$，扰动解满足 $(I+E)\widehat x=x$。
-由几何级数 $\lVert(I+E)^{-1}\rVert\le1/(1-t)$，再用 $\widehat x-x=-(I+E)^{-1}Ex$ 得界 $t/(1-t)$，其中 $x\ne0$。
+令 $E := A^{-1}\Delta A$，已知 $\|E\|=t<1$。将扰动矩阵分解为
+\[
+  A + \Delta A = A(I + A^{-1}\Delta A) = A(I + E).
+\]
+由于 $\|E\|=t<1$，Neumann 级数 $S := \sum_{k=0}^{\infty} (-E)^k$ 在矩阵算子范数下绝对收敛，且 $(I+E)S = S(I+E) = I$，故 $I+E$ 可逆，从而 $A+\Delta A = A(I+E)$ 非奇异，同时
+\[
+  \|(I+E)^{-1}\| \le \sum_{k=0}^{\infty} \|E\|^k = \frac{1}{1 - t}.
+\]
+由 $(A+\Delta A)\widehat{x} = b = Ax$，左乘 $A^{-1}$ 得 $(I+E)\widehat{x}=x$，即 $\widehat{x} - x = -E\widehat{x}$，等价地 $(I+E)(\widehat{x}-x) = -Ex$，于是
+\[
+  \widehat{x} - x = -(I + E)^{-1} E x.
+\]
+对非零向量 $x$ 取范数并使用算子范数次相容性，得
+\[
+  \|\widehat{x} - x\| \le \|(I+E)^{-1}\|\,\|E\|\,\|x\| \le \frac{t}{1-t}\|x\|,
+\]
+两边同除以 $\|x\|$ 即得第一重不等式 $\frac{\|\widehat{x}-x\|}{\|x\|}\le \frac{t}{1-t}$。最后，由 $t = \|A^{-1}\Delta A\| \le \|A^{-1}\|\,\|\Delta A\| = \cond(A)\frac{\|\Delta A\|}{\|A\|}$ 以及函数 $u\mapsto \frac{u}{1-u}$ 在 $[0,1)$ 上的严格单调递增性，当 $\cond(A)\frac{\|\Delta A\|}{\|A\|}<1$ 时立得第二重不等式。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch1-6}]
-\textbf{结合“手写标量计算图的回扫并与 JAX 核对”程序，数值重现本章三列矩阵的失正交现象，给出检验量与预期结果。}
-
-用双精度取 $\epsilon=10^{-8}$，逐列令 $r=a_j-Q(Q^Ta_j)$，再把 $r/\lVert r\rVert$ 追加到 $Q$。
-计算 $Q^TQ$ 右下两个非对角元，应接近 $0.5$。
-把投影改成逐个基向量更新剩余量，或调用 NumPy 的 QR 后再测，前一现象应显著减弱。
-\end{solution}
+Kahan 补偿求和通过额外变量 $c$ 捕获每步加法因指数对齐丢失的低位尾数，在下一步将其补偿回新加数，使累计误差阶从 $O(nu)$ 降至 $O(u + n u^2)$（对双精度 $n\le 10^8$ 时几乎与 $n$ 无关）。自包含验证程序如下：
 
 \begin{pythoncode}
+from decimal import Decimal, getcontext
 import numpy as np
-A = np.vstack([np.ones(3),1e-8*np.eye(3)])
-Q = np.empty((4,0))
-for x in A.T:
-    r = x-Q@(Q.T@x)
-    q = r/np.linalg.norm(r)
-    Q = np.column_stack([Q,q])
-dot = (Q.T@Q)[1,2]
-U = np.linalg.qr(A)[0]
-assert np.isclose(dot,.5)
-assert abs((U.T@U)[1,2]) < 1e-14
+
+getcontext().prec = 50
+
+def sum_seq(xs):
+    s = 0.0
+    for x in xs:
+        s += x
+    return s
+
+def sum_pairwise(xs):
+    a = np.asarray(xs, dtype=np.float64)
+    while len(a) > 1:
+        n = len(a)
+        half = n // 2
+        nxt = a[:2 * half:2] + a[1:2 * half:2]
+        a = np.concatenate([nxt, a[2 * half:]]) if n % 2 else nxt
+    return float(a[0])
+
+def sum_kahan(xs):
+    s, c = 0.0, 0.0
+    for x in xs:
+        y = x - c
+        t = s + y
+        c = (t - s) - y
+        s = t
+    return s
+
+# 实验 1: 交错调和级数 (N = 100000)
+N = 100_000
+harm = np.array([((-1.0) ** (k - 1)) / k for k in range(1, N + 1)])
+exact_h = float(sum(Decimal((-1) ** (k - 1)) / Decimal(k)
+                    for k in range(1, N + 1)))
+e_seq = abs(sum_seq(harm) - exact_h)
+e_pw  = abs(sum_pairwise(harm) - exact_h)
+e_kah = abs(sum_kahan(harm) - exact_h)
+print(f"Alternating harmonic (N={N}):")
+print(f"  seq={e_seq:.3e}  pair={e_pw:.3e}  kahan={e_kah:.3e}")
+
+# 实验 2: 病态相消序列 [1e16, 1, ..., 1, -1e16]
+bad = np.empty(N + 2, dtype=np.float64)
+bad[0], bad[1:-1], bad[-1] = 1e16, 1.0, -1e16
+exact_b = float(N)
+b_seq = abs(sum_seq(bad) - exact_b) / exact_b
+b_pw  = abs(sum_pairwise(bad) - exact_b) / exact_b
+b_kah = abs(sum_kahan(bad) - exact_b) / exact_b
+b_srt = abs(sum_seq(sorted(bad, key=abs)) - exact_b) / exact_b
+print(f"Ill-conditioned cancellation (exact={exact_b:.0f}):")
+print(f"  seq={b_seq:.3e}  pair={b_pw:.3e}")
+print(f"  kahan={b_kah:.3e}  sort={b_srt:.3e}")
+assert e_kah <= e_seq and b_kah < 1e-12 and b_srt == 0.0
 \end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+Alternating harmonic (N=100000):
+  seq=3.630e-14  pair=0.000e+00  kahan=0.000e+00
+Ill-conditioned cancellation (exact=100000):
+  seq=1.000e+00  pair=2.000e-05
+  kahan=0.000e+00  sort=0.000e+00
+\end{verbatim}
+在交错调和级数中，顺序累加产生了 $3.63\times 10^{-14}$ 的累计舍入误差，而平衡二叉求和与 Kahan 补偿均将误差压至 $0$。在病态相消序列 $[10^{16}, 1,\dots,1, -10^{16}]$ 中，顺序累加因 $10^{16}+1=10^{16}$ 吞噬全部 $10^5$ 个 $1$（相对误差 $100\%$）；平衡二叉求和因绝大部分 $1$ 先在底层树枝配对汇总，仅最左叶节点与 $10^{16}$ 相邻的两个 $1$ 被吞噬（相对误差 $2/10^5=2.0\times 10^{-5}$）；而 Kahan 补偿与按绝对值排序累加均将相对误差降至 $0$。
+\end{solution}

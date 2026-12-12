@@ -1,42 +1,99 @@
 # 名词索引（英中对照）
 
+
+
+## A
+
+- **AAA rational approximation** — AAA 有理逼近算法
 - **Absolute stability region** — 绝对稳定域
 - **Acquisition function** — 采集函数
+- **Adjoint state method** — 伴随状态法
 - **Algebraic multigrid** — 代数多重网格
 - **Algebraic variable** — 代数变量
+- **Alpha-connection ($\alpha$-connection)** — $\alpha$-联络
+- **Alternating direction method of multipliers (ADMM)** — 交替方向乘子法
 - **Amplification factor** — 放大因子
 - **Angular momentum** — 角动量
+- **A posteriori error estimator** — 后验误差估计子
+- **Arnoldi and Lanczos processes** — Arnoldi 与 Lanczos 过程
+- **Assouad's lemma** — Assouad 引理
+- **A-stability and L-stability** — A-稳定性与 L-稳定性
 - **Asymptotic covariance** — 渐近协方差
+- **Aubin–Nitsche duality** — Aubin–Nitsche 对偶技巧
+
+## B
+
 - **Backward error** — 后向误差
+- **Barron space** — Barron 空间
 - **Barycentric coordinates** — 重心坐标
+- **Barycentric interpolation** — 重心插值公式
 - **Baseline** — 基线
 - **Basis pursuit** — 基追踪
+- **Baur–Strassen theorem** — Baur–Strassen 定理
 - **Bayesian optimization** — 贝叶斯优化
 - **Bellman operator** — Bellman 算子
+- **Benamou–Brenier formula** — Benamou–Brenier 公式
 - **Bending energy** — 弯曲能量
 - **Benign overfitting** — 良性过拟合
+- **Bernstein ellipse** — Bernstein 椭圆
+- **Bernstein's inequality** — Bernstein 不等式
 - **Best low-rank approximation** — 最优低秩逼近
 - **Best uniform approximation** — 最佳一致逼近
+- **BFGS quasi-Newton method** — BFGS 与 L-BFGS 拟牛顿法
 - **Boundary element method** — 边界元
+- **Bregman divergence** — Bregman 散度
+- **Bregman duality** — Bregman 对偶
+- **Brenier's theorem** — Brenier 定理
 - **Brownian path** — 布朗路径
+- **B-spline** — B-样条
+
+## C
+
+- **Canonical polyadic (CP) decomposition** — CP 分解
+- **Catastrophic cancellation** — 灾难性相消
+- **$c$-cyclical monotonicity** — $c$-循环单调性
+- **Céa's lemma** — Céa 引理
 - **Central difference** — 中心差分
+- **CFL condition** — CFL 条件
 - **Chain rule** — 链式法则
+- **Checkpointing** — 检查点重算
 - **Chi-square distribution** — 卡方分布
+- **Cholesky factorization** — Cholesky 分解
 - **Classification error rate** — 识别错误率
+- **Clenshaw–Curtis quadrature** — Clenshaw–Curtis 求积
 - **Coarse space** — 粗空间
 - **Collocation point** — 配点
 - **Column space** — 列空间
 - **Complementary slackness** — 互补松弛
+- **Conditional flow matching (CFM)** — 条件流匹配
 - **Conductance** — 电导
 - **Confidence interval** — 置信区间
 - **Conjugate gradient method** — 共轭梯度法
 - **Continuity equation** — 连续性方程
 - **Contraction mapping theorem** — 压缩映射定理
+- **Control variate** — 控制变量
+- **Coordinate ascent variational inference (CAVI)** — 坐标上升变分推断
+- **Cramér–Rao lower bound** — Cramér–Rao 下界
+- **Curse of dimensionality** — 维数灾难
+
+## D
+
+- **Dahlquist stability barrier** — Dahlquist 稳定障碍
+- **Data processing inequality** — 数据处理不等式
+- **Daubechies wavelet** — Daubechies 小波
+- **Deadly triad** — 死亡三角
 - **Detailed balance** — 细致平衡
+- **Differentiation index (DAE)** — 微分代数方程指标
+- **Discontinuous Galerkin method** — 间断 Galerkin 方法
 - **Discount factor** — 折扣因子
+- **Donoho–Tanner phase transition** — Donoho–Tanner 相变
 - **Double descent** — 双下降
-- **Dual norm** — 对偶范数
 - **Duality gap** — 对偶间隙
+- **Dual norm** — 对偶范数
+- **Dual numbers** — 对偶数
+
+## E
+
 - **Effective sample size** — 有效样本量
 - **Elimination multiplier** — 消元乘子
 - **Empirical risk** — 经验风险
@@ -45,79 +102,181 @@
 - **Ensemble Kalman filter** — 集合卡尔曼滤波
 - **Entropic transport** — 熵正则传输
 - **Entropy flux** — 熵通量
+- **Epsilon-net** — $\varepsilon$-网
 - **Equioscillation** — 等振荡
 - **Essential boundary condition** — 本质边界条件
 - **Euclidean projection** — 欧氏投影
+- **Euler–Maruyama scheme** — Euler–Maruyama 格式
 - **Evidence lower bound** — 证据下界
+- **EXP3 algorithm** — EXP3 算法
 - **Exponential family** — 指数族
 - **Extragradient method** — 外梯度法
+
+## F
+
+- **Fano's inequality** — Fano 不等式
+- **Fast Fourier transform** — 快速 Fourier 变换
+- **Fast iterative shrinkage-thresholding (ISTA/FISTA)** — 近端梯度法
 - **Fast multipole method** — 快速多极子法
+- **$f$-divergence** — $f$-散度
+- **Feature learning** — 特征学习
+- **Fenchel conjugate** — Fenchel 共轭
+- **Fenchel–Moreau theorem** — Fenchel–Moreau 定理
 - **Finite difference method** — 有限差分法
 - **Fisher information** — Fisher 信息
 - **Flux jump** — 通量跳跃
+- **Flux limiter** — 通量限制器
 - **Forward error** — 前向误差
+- **Fourier neural operator (FNO)** — Fourier 神经算子
 - **Fused multiply-add** — 融合乘加
+
+## G
+
 - **Galerkin orthogonality** — Galerkin 正交性
 - **Gaussian isoperimetric inequality** — 高斯等周不等式
 - **Gaussian process** — 高斯过程
 - **Gaussian quadrature node** — 高斯节点
+- **Generalized minimal residual method (GMRES)** — 广义最小残差法
 - **Geodesic** — 测地线
+- **Givens rotation** — Givens 旋转
+- **Godunov flux** — Godunov 数值通量
+- **Godunov order barrier** — Godunov 单调性障碍
+- **Golub–Welsch algorithm** — Golub–Welsch 算法
+- **Gomory cut** — Gomory 割
 - **Gradient flow** — 梯度流
+- **Grassmann manifold** — Grassmann 流形
+
+## H
+
 - **Half-space** — 半空间
 - **Hamiltonian** — 哈密顿量
+- **Hamiltonian Monte Carlo (HMC)** — Hamilton 蒙特卡洛
+- **Hamilton–Jacobi–Bellman equation** — HJB 方程
+- **Hierarchical low-rank matrix** — 层次低秩矩阵
+- **Hoeffding's inequality** — Hoeffding 不等式
+- **Householder reflection** — Householder 反射
+
+## I
+
+- **Implicit bias** — 隐式偏置
+- **Implicit differentiation** — 隐式微分
+- **Importance sampling** — 重要性采样
+- **Incomplete Cholesky factorization** — 不完全 Cholesky 分解
 - **Internal rank** — 内部秩
+
+## J
+
+- **Jacobian-free Newton–Krylov method (JFNK)** — 无雅可比 Newton–Krylov 方法
+- **James–Stein estimator** — James–Stein 估计量
+- **JKO scheme** — JKO 格式
+- **Johnson–Lindenstrauss lemma** — Johnson–Lindenstrauss 引理
 - **Joint distribution** — 联合分布
+- **JVP and VJP** — 雅可比向量积与向量雅可比积
+
+## K
+
+- **Kantorovich–Rubinstein duality** — Kantorovich–Rubinstein 对偶
+- **KKT conditions** — KKT 条件
+- **Koksma–Hlawka inequality** — Koksma–Hlawka 不等式
+
+## L
+
+- **Langevin dynamics** — Langevin 动力学
+- **Lasso error bound** — Lasso 误差界
+- **Lax–Richtmyer equivalence theorem** — Lax–Richtmyer 等价定理
 - **Lazy training** — 惰性训练
 - **Leapfrog integration** — 蛙跳积分
 - **Learning rate** — 学习率
 - **Least squares** — 最小二乘
+- **Lebesgue constant** — Lebesgue 常数
+- **Le Cam two-point method** — Le Cam 两点法
+- **Levenberg–Marquardt method** — Levenberg–Marquardt 方法
 - **Leverage score** — 杠杆分数
 - **Likelihood ratio** — 似然比
+- **Limit cycle** — 极限环
 - **Linearization** — 线性化
+- **Linear–quadratic regulator (LQR)** — 线性二次调节器
 - **Local refinement** — 局部加密
 - **Local truncation error** — 局部截断误差
+- **Log-partition function** — 对数配分函数
+- **Log-Sobolev inequality** — 对数 Sobolev 不等式
+
+## M
+
+- **Marchenko–Pastur law** — Marchenko–Pastur 律
 - **Marginal distribution** — 边缘
 - **Mass matrix** — 质量矩阵
+- **Matrix Bernstein inequality** — 矩阵 Bernstein 不等式
 - **Maximal update parametrization** — 最大更新参数化
 - **Maximum likelihood solution** — 极大似然解
 - **Maximum principle** — 极大值原理
+- **Max-margin classifier** — 最大间隔分类器
 - **Mean coordinates** — 均值坐标
+- **Mean-field limit** — 平均场极限
 - **Mean squared error** — 均方误差
 - **Measurement operator** — 测量算子
+- **M-estimator** — M-估计
+- **Metropolis–Hastings algorithm** — Metropolis–Hastings 算法
+- **Milstein scheme** — Milstein 格式
 - **Minimax problem** — 极小极大问题
 - **Minimax risk** — 极小极大风险
 - **Mirror descent** — 镜像下降
 - **Mixing time** — 混合时间
 - **Modified equation** — 修正方程
+- **Modified Hamiltonian** — 修正哈密顿量
 - **Modulus of continuity** — 连续模
 - **Moment generating function** — 矩母函数
 - **Monic polynomial** — 首一多项式
+- **Moreau envelope** — Moreau 包络
+- **Multi-armed bandit** — 多臂老虎机
 - **Multilevel Monte Carlo** — 多层蒙特卡洛
+- **Multiresolution analysis** — 多分辨分析
+
+## N
+
 - **Natural gradient** — 自然梯度
 - **Natural spline** — 自然样条
 - **Negative curvature** — 负曲率
 - **Nested dissection** — 嵌套剖分
+- **Nesterov acceleration** — Nesterov 加速梯度法
 - **Neural operator** — 神经算子
 - **Neural tangent kernel** — 神经切线核
+- **Newton–Kantorovich theorem** — Newton–Kantorovich 定理
 - **Node polynomial** — 节点多项式
 - **Normal derivative** — 法向导数
 - **Normal equations** — 正规方程
 - **Nuclear norm** — 核范数
 - **Null space property** — 零空间性质
+- **Null space property (exact recovery)** — 零空间性质（精确恢复）
 - **Numerical flux** — 数值通量
 - **Numerical rank** — 数值秩
+- **Nyström approximation** — Nyström 逼近
+
+## O
+
+- **Oblivious subspace embedding** — 遗忘子空间嵌入
+- **Online convex optimization** — 在线凸优化
 - **Operator norm** — 算子范数
 - **Optimal coupling** — 最优耦合
 - **Optimal map** — 最优映射
 - **Orthogonal polynomial** — 正交多项式
 - **Orthogonal projection** — 正交投影
+- **Otto calculus** — Otto 演算
 - **Oversampling** — 过采样
+
+## P
+
 - **Partial pivoting** — 部分选主元
 - **Particle filter** — 粒子滤波
+- **Perturbed gradient descent** — 扰动梯度下降
 - **Phase error** — 相位误差
 - **Physics-informed neural network** — 物理信息神经网络
+- **PINN error decomposition** — PINN 误差分解
+- **Pinsker's inequality** — Pinsker 不等式
 - **Policy evaluation operator** — 策略评价算子
 - **Policy gradient** — 策略梯度
+- **Polyak–Ł{}ojasiewicz condition** — Polyak–Ł{}ojasiewicz 条件
+- **Polynomial chaos expansion** — 多项式混沌展开
 - **Posterior distribution** — 后验
 - **Posterior mode** — 后验众数
 - **Preconditioning** — 预条件
@@ -126,35 +285,63 @@
 - **Probability flow ordinary differential equation** — 概率流常微分方程
 - **Probability simplex** — 概率单纯形
 - **Proximal mapping** — 近端映射
+- **Pseudospectrum** — 伪谱
+
+## R
+
+- **Rademacher complexity** — Rademacher 复杂度
 - **Random channel** — 随机通道
 - **Randomized range finding** — 随机值域逼近
+- **Randomized subspace iteration** — 随机化子空间幂迭代
+- **Randomized SVD** — 随机化奇异值分解
+- **Rankine–Hugoniot condition** — Rankine–Hugoniot 跳跃条件
 - **Rarefaction wave** — 稀疏波
 - **Reduced cost** — 约化成本
 - **Regret** — 遗憾
 - **Relative condition number** — 相对条件数
 - **Relative entropy** — 相对熵
+- **Representer theorem** — 表示定理
 - **Reproducing kernel** — 再生核
 - **Residual** — 残差
+- **Restricted eigenvalue condition** — 限制特征值条件
 - **Restricted isometry** — 限制等距
 - **Retraction** — 回缩
 - **Reverse drift** — 反向漂移
 - **Reverse mode** — 反向模式
+- **Riccati equation** — Riccati 方程
 - **Rounding** — 舍入
+
+## S
+
 - **Sample mean** — 样本均值
 - **Sampling variance** — 抽样方差
+- **Sauer–Shelah lemma** — Sauer–Shelah 引理
+- **Schrödinger bridge** — Schrödinger 桥
+- **Schur decomposition** — Schur 分解
+- **Schwarz domain decomposition** — Schwarz 区域分解
 - **Score** — 得分
 - **Secant condition** — 割线条件
+- **Self-concordant barrier** — 自协调障碍函数
 - **Semidefinite programming** — 半定规划
 - **Separating hyperplane** — 分离超平面
 - **Shock wave** — 激波
 - **Significand precision** — 有效位数
 - **Singular value decomposition** — 奇异值分解
+- **Sinkhorn divergence** — Sinkhorn 散度
+- **Slater condition** — Slater 条件
 - **Slope** — 斜率
+- **Smoothness** — $L$-光滑性
+- **Sobol sequence** — Sobol 序列
 - **Soft thresholding** — 软阈值
 - **Sparse vector** — 稀疏向量
+- **Spectral bias** — 谱偏置
+- **Spectral gap** — 谱隙
+- **Spectral method** — 谱方法
 - **Stability function** — 稳定函数
 - **Star discrepancy** — 星差异度
 - **Stationary distribution** — 平稳分布
+- **Stiefel manifold** — Stiefel 流形
+- **Stochastic variance reduced gradient (SVRG)** — 随机方差缩减梯度
 - **Strict saddle** — 严格鞍点
 - **Strong convexity** — 强凸性
 - **Strong error** — 强误差
@@ -163,20 +350,47 @@
 - **Subgradient** — 次梯度
 - **Sufficient statistic** — 充分统计量
 - **Support set** — 支撑集
+- **Symplectic integrator** — 辛积分器
+
+## T
+
+- **Talagrand convex distance inequality** — Talagrand 凸距离不等式
 - **Tangent vector** — 切向量
 - **Tensor train** — 张量列车
 - **Terminal cost** — 终端成本
+- **Thompson sampling** — Thompson 采样
+- **Tikhonov regularization** — Tikhonov 正则化
 - **Total unimodularity** — 全幺模
+- **Total variation diminishing (TVD)** — 总变差不增
 - **Total variation distance** — 总变差距离
 - **Transition matrix** — 转移矩阵
 - **Transport cost** — 运输成本
 - **Truncation** — 截断
+- **TT-SVD algorithm** — 张量列车奇异值分解算法
+- **Tucker decomposition and HOSVD** — Tucker 分解与高阶奇异值分解
+- **Two-grid convergence** — 二网格收敛性
+
+## U
+
 - **Uniform deviation** — 一致偏差
 - **Union bound** — 并界
 - **Uniqueness certificate** — 唯一性证书
+- **Upper confidence bound (UCB)** — 置信上界算法
 - **Upwind scheme** — 迎风格式
+
+## V
+
 - **Vanishing moment** — 消失矩
 - **Variance proxy** — 方差代理
+
+## W
+
 - **Weak duality** — 弱对偶
 - **Weak error** — 弱误差
 - **Weak form** — 弱形式
+- **Weight degeneracy** — 权重退化
+- **Wigner semicircle law** — Wigner 半圆律
+
+## Z
+
+- **Zeroth-order optimization** — 零阶优化

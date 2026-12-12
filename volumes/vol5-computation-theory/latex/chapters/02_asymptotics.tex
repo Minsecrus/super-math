@@ -1,223 +1,615 @@
-\chapter{解析组合学与奇点估计}\label{ch:2}
+% ============================================================================
+% 第 2 章：解析组合学：奇点分析与渐近估计
+% ============================================================================
+\chapter{解析组合学：奇点分析与渐近估计}\label{ch:2}
 
-\begin{intuition}
-二叉树每多一个内部结点，就多两个有顺序的子问题。
-递推只说明如何得到下一项。
-若想预估一百万个结点的存储位数，需要从方程中直接读出指数底数和幂次。
+\begin{intuition}[从形式符号到复平面地貌：为什么奇点主宰系数增长]
+第~1 章把组合对象装入形式幂级数 $A(z)=\sum_{n\ge 0} a_n z^n$，在不问收敛性的前提下推导精确恒等式与递推。然而在算法分析与大规模组合计数中，人们更关心规模 $n\to\infty$ 时 $a_n$ 的主导增长阶与次阶修正：例如含 $n$ 个内节点的二叉树总数 $C_n$ 随 $n$ 呈怎样的指数与多项式标度？将整数 $n$ 拆分为正整数之和的分拆数 $p(n)$ 为何既非多项式也非纯指数，而是亚指数 $\exp(\Theta(\sqrt{n}))$？
+
+将形式变元 $z$ 升格为复变量 $z\in\C$ 后，生成函数 $A(z)$ 成为复平面上的解析函数，其全局几何地貌直接编码了系数序列 $a_n$ 的渐近规律\idxtarget{idx:ch2-asymptotics}：
+\begin{enumerate}
+  \item \textbf{奇点位置决定指数底数}：若 $A(z)$ 的收敛半径为 $\rho\in(0,\infty)$，则系数必然满足指数标度 $a_n = \rho^{-n}\cdot\theta(n)$，其中 $\theta(n)$ 为亚指数因子。对于非负实系数级数，Pringsheim 定理保证了正实轴上的点 $z=\rho$ 必为奇点，使主奇点定位化归为一维实轴扫描。
+  \item \textbf{奇点形态决定多项式因子}：在收敛圆上的主奇点附近，$A(z)$ 的局部奇异展开（极点、代数分支点或对数奇点）可以通过 Hankel 围道变形“逐项迁移”为 $a_n$ 的渐近展开，例如平方根分支 $(1-z/\rho)^{1/2}$ 必然对应 $n^{-3/2}$ 标度。
+  \item \textbf{整函数与强奇点的鞍点地貌}：当 $A(z)$ 为整函数（$\rho=\infty$，如 $e^z$ 或对合置换 EGF）或在主奇点呈本质指数爆炸（如整数分拆 $P(z)$）时，Cauchy 围道无法贴近奇点；此时沿正实轴选取使 $|A(r)r^{-n}|$ 取极小的鞍点圆周 $|z|=r_n$，积分高度集中于实轴附近窄弧内，化为一维高斯积分。
+\end{enumerate}
+本章将上述三条主线锻造成严格的复分析引擎，使“从组合定义到渐近公式”的整个链条完全程序化、可验证。
 \end{intuition}
 
-\section{组合类的运算}\label{sec:ch2-asymptotics}
+% ----------------------------------------------------------------------------
+\section{组合类符号方法与递归结构转译}\label{sec:ch2-symbolic}
+% ----------------------------------------------------------------------------
 
-\begin{definition}[组合类的运算]\label{def:ch2-asymptotics}\idxtarget{idx:ch2-asymptotics}
-按大小计数，非空构件类 $A$ 的有限序列有生成函数 $1/(1-A)$。
-标号集合的指数生成函数为 $\exp A$，标号循环为 $\sum_{k\ge1}A^k/k$，因为 $k$ 个有序标号块绕圈恰好消去 $k$ 种起点。
-\idxtarget{idx:ch2-radius-of-convergence}收敛半径有限且非零时，收敛圆上的奇点称为主奇点。
+第~1 章分别引入了无标号组合类的普通生成函数（OGF）与带标号组合类的指数生成函数（EGF）。在解析组合学中，这一对应被系统化为一套与具体计数技巧解耦的\term{符号方法}\idxtarget{idx:ch2-symbolic-method}（symbolic method）：只要组合对象能由原子构件通过有限种容许构造（并、积、序列、多重集、集合与循环）递归装配而成，其生成函数方程便可机械地直接读出。
+
+\begin{definition}[组合类与容许构造]\label{def:ch2-symbolic-class}
+一个\term{组合类}（combinatorial class）是一个对 $(\mathcal{A}, |\cdot|)$，其中 $\mathcal{A}$ 为可数集合，大小函数 $|\cdot|:\mathcal{A}\to\Z_{\ge 0}$ 满足对每个 $n\ge 0$，子集 $\mathcal{A}_n := \{\alpha\in\mathcal{A} : |\alpha|=n\}$ 均为有限集，记 $a_n:=|\mathcal{A}_n|$。称规模为 $0$ 的单元素类 $\mathcal{E}=\{\varepsilon\}$ 为空类（生成函数 $1$），规模为 $1$ 的单元素类 $\mathcal{Z}=\{\bullet\}$ 为原子类（生成函数 $z$）。
+
+给定组合类 $\mathcal{A},\mathcal{B}$（约定构造序列、集合、多重集与循环时要求 $a_0=0$），定义以下基本构造：
+\begin{itemize}
+  \item \textbf{无交并} $\mathcal{A}+\mathcal{B}$ 与\textbf{笛卡尔积} $\mathcal{A}\times\mathcal{B}$（带标号情形为标号乘积 $\mathcal{A}\star\mathcal{B}$，重新分配 $1,\dots,|\alpha|+|\beta|$ 标号并保持内部相对顺序）；
+  \item \textbf{有限序列} $\mathrm{SEQ}(\mathcal{A}) := \sum_{k\ge 0} \mathcal{A}^k$（无标号与带标号通用，其中 $\mathcal{A}^0=\mathcal{E}$）；
+  \item \textbf{无标号多重集} $\mathrm{MSET}(\mathcal{A})$（允许同一构件重复出现的无序有限族）与\textbf{无标号幂集} $\mathrm{PSET}(\mathcal{A})$（构件互异的无序有限族）；
+  \item \textbf{无标号循环} $\mathrm{CYC}(\mathcal{A})$（非空有限序列在循环移位群 $C_k$ 作用下的等价类）；
+  \item \textbf{带标号集合} $\mathrm{SET}(\mathcal{A})$（无序非空带标号构件的标号组装，除以 $k!$ 消序）与\textbf{带标号循环} $\mathrm{CYC}(\mathcal{A})$（$k\ge 1$ 个带标号构件排成定向环，除以 $k$ 消去循环起点）。
+\end{itemize}
 \end{definition}
 
-\begin{theorem}[满二叉树的规模律]\label{thm:ch2-asymptotics}
-按内部结点计数，空叶树记一。
-第 $n$ 项为 $C_n=\binom{2n}n/(n+1)$，且 $C_n\sim4^n/(\sqrt{\pi}n^{3/2})$。
+在无标号情形中，构件可能彼此同构，因此多重集与循环必须借助 P\'olya 轮换结构处理重复对称性；在带标号情形中，各非空构件占据两两不相交的标号子集，彼此永不同构，从而消重因子退化为简单的 $1/k!$ 或 $1/k$。
+
+\begin{theorem}[符号转译定理]\label{thm:ch2-symbolic-translation}
+设无标号组合类 $\mathcal{A},\mathcal{B}$ 的 OGF 为 $A(z), B(z)$，带标号组合类 $\mathcal{A},\mathcal{B}$ 的 EGF 为 $\widehat{A}(z), \widehat{B}(z)$，且作复合构造时均满足 $a_0=0$。则在形式幂级数环 $\Q[[z]]$ 中成立如下转译字典：
+\begin{enumerate}
+  \item \textbf{无标号 OGF 转译}：
+  \begin{align*}
+    \mathcal{A}+\mathcal{B} &\longmapsto A(z)+B(z), &
+    \mathcal{A}\times\mathcal{B} &\longmapsto A(z)B(z), \\
+    \mathrm{SEQ}(\mathcal{A}) &\longmapsto \frac{1}{1-A(z)}, &
+    \mathrm{MSET}(\mathcal{A}) &\longmapsto \exp\!\Bigl(\sum_{k\ge 1}\frac{A(z^k)}{k}\Bigr),
+  \end{align*}
+  \begin{align*}
+    \mathrm{PSET}(\mathcal{A}) &\longmapsto \exp\!\Bigl(\sum_{k\ge 1}\frac{(-1)^{k-1}A(z^k)}{k}\Bigr), \\
+    \mathrm{CYC}(\mathcal{A}) &\longmapsto \sum_{k\ge 1}\frac{\varphi(k)}{k}\log\frac{1}{1-A(z^k)},
+  \end{align*}
+  其中 $\varphi$ 为 Euler 欧拉函数。
+  \item \textbf{带标号 EGF 转译}：
+  \begin{align*}
+    \mathcal{A}+\mathcal{B} &\longmapsto \widehat{A}(z)+\widehat{B}(z), &
+    \mathcal{A}\star\mathcal{B} &\longmapsto \widehat{A}(z)\widehat{B}(z), \\
+    \mathrm{SEQ}(\mathcal{A}) &\longmapsto \frac{1}{1-\widehat{A}(z)}, &
+    \mathrm{SET}(\mathcal{A}) &\longmapsto \exp\!\bigl(\widehat{A}(z)\bigr), \\
+    \mathrm{CYC}(\mathcal{A}) &\longmapsto \log\frac{1}{1-\widehat{A}(z)}.
+  \end{align*}
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
-按根分解得 $C=1+zC^2$。
-常数项有限迫使 $C=(1-\sqrt{1-4z})/(2z)$。
-展开根式，第 $n$ 项为 $-\binom{1/2}{n+1}(-4)^{n+1}/2$，将奇数连乘补入偶数因子便得闭式。
-对 $(2n)!/(n!)^2$ 分别用 Stirling 公式，指数因子相消，余下 $4^n/\sqrt{\pi n}$，再除 $n+1$。
+和、积、序列及带标号 $\mathrm{SET}$ 均已在第~1 章（含指数公式）中证明。下证剩余三项核心转译：
+
+\textbf{(a) 无标号多重集 $\mathrm{MSET}(\mathcal{A})$ 与幂集 $\mathrm{PSET}(\mathcal{A})$}。对每个构件 $\alpha\in\mathcal{A}$，在多重集中它可独立出现 $0,1,2,\dots$ 次，每次贡献因子 $z^{|\alpha|}$，故总体满足 Euler 乘积 $\mathrm{MSET}(\mathcal{A})\longmapsto \prod_{\alpha\in\mathcal{A}}(1-z^{|\alpha|})^{-1} = \prod_{m\ge 1}(1-z^m)^{-a_m}$。由于 $a_0=0$，该无穷乘积在 $\Q[[z]]$ 中局部有限。取形式对数并交换局部有限双重和：
+\[
+  \log \prod_{m\ge 1}(1-z^m)^{-a_m}
+  = \sum_{m\ge 1} a_m \sum_{k\ge 1}\frac{z^{mk}}{k}
+  = \sum_{k\ge 1}\frac{1}{k}\sum_{m\ge 1} a_m z^{mk}
+  = \sum_{k\ge 1}\frac{A(z^k)}{k}.
+\]
+两端取形式指数即得 $\mathrm{MSET}$ 的 P\'olya 指数公式。将 $(1-z^m)^{-a_m}$ 换为 $(1+z^m)^{a_m}$（每个构件至多出现一次）并利用 $\log(1+u)=\sum_{k\ge 1}(-1)^{k-1}u^k/k$，同理得 $\mathrm{PSET}$ 的公式。
+
+\textbf{(b) 无标号循环 $\mathrm{CYC}(\mathcal{A})$}。长 $r\ge 1$ 的无标号循环是 $\mathcal{A}^r$ 在循环群 $C_r$ 作用下的轨道。给构件 $\alpha\in\mathcal{A}$ 赋权 $w(\alpha)=z^{|\alpha|}$，则 $j$ 次幂和为 $p_j = \sum_{\alpha\in\mathcal{A}} z^{j|\alpha|} = A(z^j)$。由第~1 章的 P\'olya 计数定理与循环群轮换指标 $Z_{C_r}(s_1,\dots,s_r)=\frac{1}{r}\sum_{k\mid r}\varphi(k)s_k^{r/k}$，对所有 $r\ge 1$ 求和并令 $r=km$：
+\[
+  \sum_{r\ge 1} \frac{1}{r}\sum_{k\mid r}\varphi(k) A(z^k)^{r/k}
+  = \sum_{k\ge 1}\frac{\varphi(k)}{k}\sum_{m\ge 1}\frac{A(z^k)^m}{m}
+  = \sum_{k\ge 1}\frac{\varphi(k)}{k}\log\frac{1}{1-A(z^k)}.
+\]
+
+\textbf{(c) 带标号循环 $\mathrm{CYC}(\mathcal{A})$}。固定 $k\ge 1$，将 $k$ 个非空带标号构件按顺序列成 $k$-元组对应 $\widehat{A}(z)^k$。由于各构件占用互不相交的非空标号集，循环移位群 $C_k$ 作用在有序 $k$-元组上无任何非平凡不动点，每条定向环轨道恰含 $k$ 个有序 $k$-元组。除以 $k$ 并对 $k\ge 1$ 求和，得 $\sum_{k\ge 1}\widehat{A}(z)^k/k = \log\frac{1}{1-\widehat{A}(z)}$。
 \end{proof}
 
-\section{系数积分与转移}\label{sec:ch2-asymptotics-1}
+符号方法的真正威力在于\emph{递归规格说明}：当组合对象由与自身同类的子对象装配而成时，转译字典立即给出隐式代数或超越函数方程。
 
-\idxtarget{idx:ch2-residue}卷二第 7 章给出系数为 $A(z)/z^{n+1}$ 在零点的留数。
-\idxtarget{idx:ch2-binomial-expansion}若 $A=(1-z/\rho)^{-\alpha}$ 且 $\alpha>0$，二项式展开给 $\rho^{-n}\Gamma(n+\alpha)/(\Gamma(\alpha)n!)$。
-相邻 Gamma 函数的 Stirling 比值为 $n^{\alpha-1}(1+O(1/n))$。
-将局部展开用于一般函数时，还须控制裂域上的解析延拓和余项。
+\begin{example}[递归树族：无标号平面树与带标号 Cayley 有根树]\label{ex:ch2-trees}
+\begin{enumerate}
+  \item \textbf{无标号一般平面树与满二叉树}：一棵一般平面有根树由一个根节点与一列有序子树构成，规格为 $\mathcal{G} = \mathcal{Z}\times\mathrm{SEQ}(\mathcal{G})$，译为 $G(z) = \frac{z}{1-G(z)}$，解得 $G(z)=\frac{1-\sqrt{1-4z}}{2} = z C(z)$，其中 $C(z)=\frac{1-\sqrt{1-4z}}{2z}$ 为第~1 章的 Catalan 生成函数（满足 $C=1+z C^2$，对应满二叉树规格 $\mathcal{B} = \mathcal{E} + \mathcal{Z}\times\mathcal{B}\times\mathcal{B}$）。同理，\term{一元-二叉树}（每个节点有 $0,1$ 或 $2$ 棵有序子树）满足 $\mathcal{U} = \mathcal{Z}\times(\mathcal{E} + \mathcal{U} + \mathcal{U}\times\mathcal{U})$，即 $U(z) = z(1 + U(z) + U(z)^2)$，解得
+  \[
+    U(z) = \frac{1 - z - \sqrt{(1+z)(1-3z)}}{2z},
+  \]
+  其系数 $u_{n+1}=M_n$ 恰为 \term{Motzkin 数}（$1,1,2,4,9,21,51,\dots$）。
+  \item \textbf{带标号有根树（Cayley 树）}：给 $n$ 个顶点赋予标号 $[n]$ 并指定一个根，去掉根后剩余部分是若干无序带标号有根子树的集合，故规格为 $\mathcal{T} = \mathcal{Z}\star\mathrm{SET}(\mathcal{T})$。由定理~\ref{thm:ch2-symbolic-translation}(2)，其 EGF $T(z)=\sum_{n\ge 1} t_n\frac{z^n}{n!}$ 满足隐式超越方程
+  \begin{equation}\label{eq:ch2-cayley-eq}
+    T(z) = z e^{T(z)}.
+  \end{equation}
+  从第~2.2 节的围道留数（习题~\ref{ex:ch2-4}）可精确推出 $t_n = n^{n-1}$，进而无根标号树数为 $n^{n-2}$；更妙的是，无需先求闭式，仅分析映射 $z=u e^{-u}$ 的临界点 $u=1$ 即可直接读出 $T(z)$ 的主奇点 $\rho=e^{-1}$ 与平方根奇性。
+\end{enumerate}
+\end{example}
 
-\section{鞍点为何落在正轴}\label{sec:ch2-asymptotics-2}
+% ----------------------------------------------------------------------------
+\section{复平面主奇点、Pringsheim 定理与奇点迁移}\label{sec:ch2-singularity}
+% ----------------------------------------------------------------------------
 
-取 $z=re^{it}$。
-对于 $A=e^z$，积分相位的线性项是 $i(r-n)t$，故选 $r=n$。
-实部相对峰值下降 $n(1-\cos t)$。
-换元 $u=\sqrt n\,t$ 后核趋于 $e^{-u^2/2}$，在 $[-\pi,\pi]$ 上用 $1-\cos t\ge2t^2/\pi^2$ 控尾，得到 $[z^n]e^z\sim(e/n)^n/\sqrt{2\pi n}$。
+现在将变元 $z$ 视为复变量。设 $f(z)=\sum_{n\ge 0} f_n z^n$ 在原点附近解析，其\term{收敛半径}\idxtarget{idx:ch2-radius-of-convergence} $R = (\limsup_{n\to\infty}|f_n|^{1/n})^{-1} \in (0,\infty)$。回顾卷二·第~7 章的 Cauchy 积分公式：对任意包围原点且位于解析盘 $|z|<R$ 内的正向简单闭曲线 $\gamma$，第 $n$ 项系数正是 $f(z)/z^{n+1}$ 在原点的\term{留数}\idxtarget{idx:ch2-residue}：
+\begin{equation}\label{eq:ch2-cauchy-coeff}
+  f_n = [z^n]f(z) = \frac{1}{2\pi i}\oint_{\gamma} \frac{f(z)}{z^{n+1}}\,\dd z.
+\end{equation}
+\eqref{eq:ch2-cauchy-coeff} 立即将系数的指数增长率绑定在收敛圆 $|z|=R$ 上。
 
-\section{分拆的尺度}\label{sec:ch2-asymptotics-3}
+\begin{definition}[奇点与主奇点]\label{def:ch2-dominant-sing}\idxtarget{idx:ch2-dominant-singularity}
+设 $f(z)$ 在开盘 $|z|<R$（$0<R<\infty$）内解析。称边界点 $\zeta$（$|\zeta|=R$）为 $f$ 的\term{正则点}，若存在 $\zeta$ 的开邻域 $U$ 及 $U$ 上的解析函数 $g$，使得 $g$ 在 $U\cap\{|z|<R\}$ 上与 $f$ 一致；否则称 $\zeta$ 为 $f$ 在收敛圆周上的\term{奇点}，亦称为\term{主奇点}（dominant singularity）。
+\end{definition}
 
-\idxtarget{idx:ch2-integer-partition}整数分拆中每种部件可独立重复，故 $P(z)=\prod_{j\ge1}(1-z^j)^{-1}$。
-取 $z=e^{-t}$，展开对数得
+由紧圆周 $|z|=R$ 的有限覆盖性可知，收敛圆上至少存在一个主奇点（否则 $f$ 可解析延拓至更大的圆盘 $|z|<R+\delta$，与收敛半径定义矛盾）。由此给出解析组合的第一条定量法则。
+
+\begin{proposition}[指数增长律与 Cauchy 系数界]\label{prop:ch2-exp-growth}
+设 $f(z)=\sum_{n\ge 0} f_n z^n$ 在原点解析且主奇点模长为 $R\in(0,\infty)$。则：
+\begin{enumerate}
+  \item 对任意 $r\in(0,R)$ 与一切 $n\ge 0$，成立 Cauchy 系数上界 $|f_n| \le r^{-n}\max_{|z|=r}|f(z)|$；
+  \item 系数的指数增长阶严格由 $R^{-1}$ 决定，即对任意 $\varepsilon>0$，存在 $N_\varepsilon$ 使一切 $n\ge N_\varepsilon$ 满足 $|f_n| \le (R^{-1}+\varepsilon)^n$，且有无穷多个 $n$ 满足 $|f_n| \ge (R^{-1}-\varepsilon)^n$。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) 在 \eqref{eq:ch2-cauchy-coeff} 中取圆周 $\gamma=\{z:|z|=r\}$，利用积分模长不等式得 $|f_n| \le \frac{1}{2\pi}\int_0^{2\pi} \frac{|f(r e^{i\theta})|}{r^{n+1}} r\,\dd\theta \le r^{-n}\max_{|z|=r}|f(z)|$。
+(2) 由 Cauchy--Hadamard 公式 $\limsup_{n\to\infty}|f_n|^{1/n} = R^{-1}$ 直接即得。
+\end{proof}
+
+对于一般复幂级数，主奇点可能藏在收敛圆周的任意辐角上；然而组合生成函数的系数恒为非负实数，这一代数正性赋予了主奇点极强的几何刚性。
+
+\begin{theorem}[Pringsheim 定理]\label{thm:ch2-pringsheim}\idxtarget{idx:ch2-pringsheim-theorem}
+设幂级数 $f(z)=\sum_{n\ge 0} f_n z^n$ 的所有系数满足 $f_n\ge 0$，且收敛半径为有限正数 $R\in(0,\infty)$。则正实轴上的点 $z=R$ 必是 $f(z)$ 的一个主奇点。
+\end{theorem}
+
+\begin{proof}
+用反证法。假设 $z=R$ 是 $f$ 的正则点，则存在 $\delta\in(0,R)$ 使得 $f$ 在开盘 $D(R,2\delta)$ 内解析。取 $h\in(0,\delta/2)$ 并选定中心 $r := R-h\in(0,R)$。对任意满足 $|z-r|\le 2h$ 的点均有 $|z-R|\le |z-r|+h \le 3h < 2\delta$，从而闭盘 $\overline{D}(r,2h)$ 完全含于 $D(R,2\delta)$ 内。由此可知 $f$ 在中心 $r$ 处的 Taylor 级数在点 $z=r+2h = R+h$ 处绝对收敛：
 \[
-  t\log P=\sum_{k\ge1}t/(k(e^{kt}-1))\to\pi^2/6 ,
+  f(R+h) = \sum_{m=0}^{\infty} \frac{f^{(m)}(r)}{m!} (2h)^m < \infty.
 \]
-支配项为 $1/k^2$。
-从 $p(n)\le e^{nt}P(e^{-t})$ 优化得对数上界 $\pi\sqrt{2n/3}+o(\sqrt n)$。
-精确等价式还要求反向估计。
-
-\section{用留数读出多重极点}\label{sec:ch2-asymptotics-4}
-
-设 $A(z)=1/((1-z)^2(1+z))$。
-在一附近令 $u=1-z$，则 $A=u^{-2}(1/2+u/4+O(u^2))$。
-\idxtarget{idx:ch2-principal-part}在负一附近的主部是 $1/(4(1+z))$。
-减去三项主部，余式无有限极点且在无穷远趋零，因而恒为零。
-于是第 $n$ 项为 $(n+1)/2+1/4+(-1)^n/4$。
-若只需要相对误差趋零，可以丢掉两个常数量级的修正。
-若要复原精确整数，负一处的振荡项就不能丢掉。
-
-\section{分拆的前因子从何而来}\label{sec:ch2-asymptotics-5}
-
-记 $a=\pi^2/6$。
-为看清还需要哪些分析工具，这里调用两个经典估计。
-由 Dedekind 函数的模变换，$P(e^{-w})$ 在正实轴附近的主弧上等价于 $\sqrt{w/(2\pi)}\exp(a/w-w/24)$。
-由圆法的小弧估计，其余弧对系数的贡献是主项的小量。
-令 $t=\sqrt{a/n}$，取 $w=t-i\theta$，指数 $a/w+nw$ 的线性项消去，二次项为 $-a\theta^2/t^3$。
-故有效弧宽为 $t^{3/2}$。
-\idxtarget{idx:ch2-gaussian-integral}把主弧积分按此尺度展开，前因子与高斯积分给
+另一方面，因 $r\in(0,R)$，在收敛盘内逐项求导得 $f^{(m)}(r)/m! = \sum_{n\ge m}\binom{n}{m} f_n r^{n-m}$。注意到全部项均非负（$f_n\ge 0, r>0, 2h>0$），由非负级数的 Tonelli/Fubini 交换求和次序定理：
 \[
-  \sqrt{t/(2\pi)}\sqrt{\pi t^3/a}/(2\pi)=1/(4n\sqrt3) .
+  \sum_{m=0}^{\infty}\sum_{n=m}^{\infty} \binom{n}{m} f_n r^{n-m} (2h)^m
+  = \sum_{n=0}^{\infty} f_n \sum_{m=0}^{n} \binom{n}{m} r^{n-m} (2h)^m
+  = \sum_{n=0}^{\infty} f_n (r+2h)^n
+  = \sum_{n=0}^{\infty} f_n (R+h)^n.
 \]
+由于左端收敛，右端正项级数 $\sum_{n\ge 0} f_n(R+h)^n$ 必收敛，推出 $f$ 的收敛半径至少为 $R+h > R$，与已知收敛半径恰为 $R$ 矛盾。故 $z=R$ 必为奇点。
+\end{proof}
 
-合并指数便得 $p(n)\sim e^{\pi\sqrt{2n/3}}/(4n\sqrt3)$。
-这一推导明确使用了小弧估计，单凭正实轴上趋近奇点的行为不能逐项转移。
+确定主奇点位置后，进一步提取次指数因子需区分两类情形：若 $f$ 在包含收敛圆的更大圆盘上仅具极点（亚纯情形），留数定理直接给出主项；若主奇点是代数分支点（如 $\sqrt{1-z}$）或对数奇点，则需在缺口区域内沿 Hankel 围道作奇点分析。
 
-\section{从对数导数回到有限递推}\label{sec:ch2-asymptotics-6}
+\begin{corollary}[亚纯函数极点渐近]\label{cor:ch2-meromorphic}
+设 $f(z)$ 在闭盘 $|z|\le R_1$ 上亚纯且在边界 $|z|=R_1$ 上无极点，在开盘 $|z|<R_1$ 内具有有限个极点 $\alpha_1,\dots,\alpha_m$（模长均 $<R_1$）。记 $f(z)$ 在 $\alpha_j$ 处的\term{主部}\idxtarget{idx:ch2-principal-part}（Laurent 展开的负幂项和）为 $P_j(z) = \sum_{k=1}^{r_j} c_{j,k}(1-z/\alpha_j)^{-k}$。则存在多项式 $\Pi_j(n)$（次数为 $r_j-1$）使得
+\[
+  [z^n]f(z) = \sum_{j=1}^{m} \Pi_j(n)\,\alpha_j^{-n} + O(R_1^{-n}),
+  \qquad
+  \Pi_j(n) = \sum_{k=1}^{r_j} c_{j,k}\binom{n+k-1}{k-1}.
+\]
+\end{corollary}
 
-对形式乘积取对数导数，得 $zP'(z)/P(z)=\sum_{j\ge1}jz^j/(1-z^j)$。
-\idxtarget{idx:ch2-divisor-sum}右边的第 $k$ 项是约数和 $\sigma(k)$。
-交叉相乘后，$np(n)=\sum_{k=1}^n\sigma(k)p(n-k)$，其中 $p(0)=1$。
-例如 $4p(4)=1\cdot3+3\cdot2+4\cdot1+7\cdot1=20$。
-大规模估计和小规模精确验证由此有了两条独立的计算路径。
+\begin{proof}
+令 $g(z) := f(z) - \sum_{j=1}^m P_j(z)$。由于减去了每个极点处的全部负幂主部，$g(z)$ 在 $|z|\le R_1$ 上解析。由命题~\ref{prop:ch2-exp-growth}(1) 得 $[z^n]g(z) = O(R_1^{-n})$。而对每个单项 $(1-z/\alpha_j)^{-k}$，由\term{广义二项式展开}\idxtarget{idx:ch2-binomial-expansion}（binomial expansion）直接有 $[z^n](1-z/\alpha_j)^{-k} = \binom{n+k-1}{k-1}\alpha_j^{-n}$，逐项相加即得结论。
+\end{proof}
 
-\section{构造与检验}\label{sec:ch2-asymptotics-check}
+下面转向更普遍的代数-对数奇点。经变量缩放 $z\mapsto \rho z$（满足 $[z^n]f(z) = \rho^{-n}[u^n]f(\rho u)$），可将主奇点归一化至 $z=1$。奇点迁移需要函数在 $z=1$ 处具有一个向外张开的解析区域。
 
+\begin{definition}[$\Delta$-域与 $\Delta$-解析性]\label{def:ch2-delta-domain}\idxtarget{idx:ch2-delta-domain}
+给定实数 $R>1$ 与半张角 $\phi\in(0,\pi/2)$，定义 $z=1$ 处的\term{$\Delta$-域}（$\Delta$-domain）为缺口圆盘
+\[
+  \Delta(\phi, R) := \bigl\{z\in\C : |z|<R,\ z\neq 1,\ |\arg(z-1)| > \phi\bigr\}.
+\]
+若函数 $f(z)$ 在某个 $\Delta(\phi, R)$ 内解析，则称 $f$ 在 $z=1$ 处是\term{$\Delta$-解析}的。对任意 $\zeta\neq 0$，缩放像 $\zeta\cdot\Delta(\phi, R)$ 称为 $\zeta$ 处的 $\Delta$-域。
+\end{definition}
 
-\begin{pitfall}[周期性]
-$(1-z^2)^{-1}$ 在正负一处同时有极点，只取正极点会把奇数项也估作 $1/2$。
+先对标准尺度函数 $(1-z)^{-\alpha}$ 建立精确的围道渐近公式，再证明一般余项可在 $\Delta$-域中无损迁移。
+
+\begin{theorem}[标准幂函数的 Hankel 围道渐近]\label{thm:ch2-standard-scale}
+对任意 $\alpha\in\C\setminus\{0,-1,-2,\dots\}$，当 $n\to\infty$ 时成立渐近公式
+\begin{equation}\label{eq:ch2-standard-scale}
+  [z^n](1-z)^{-\alpha}
+  = \frac{n^{\alpha-1}}{\Gamma(\alpha)}\!\left(1 + \frac{\alpha(\alpha-1)}{2n} + O\!\left(\frac{1}{n^2}\right)\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+由广义二项式展开，$[z^n](1-z)^{-\alpha} = \binom{n+\alpha-1}{n} = \frac{\Gamma(n+\alpha)}{\Gamma(\alpha)\Gamma(n+1)}$，虽可借 Stirling 公式直接得出，但此处给出可无缝推广至对数因子与非整数幂的 \term{Hankel 围道}\idxtarget{idx:ch2-hankel-contour}证明。
+
+函数 $(1-z)^{-\alpha}$ 在割裂复平面 $\C\setminus[1,\infty)$ 上单值解析。在 Cauchy 系数公式 \eqref{eq:ch2-cauchy-coeff} 中，将原小圆周连续变形为顺着割线 $[1,\infty)$ 绕行点 $z=1$ 的正向 Hankel 围道 $\mathcal{H}_n$：它由绕 $1$ 的半径 $1/n$ 圆弧与距正实轴 $[1,\infty)$ 上下各 $1/n$ 的两条水平射线组成（沿下侧从 $+\infty$ 来、逆时针绕过 $1$、沿上侧回 $+\infty$；当半径趋无穷时大圆弧因 $|z|^{-n-1+\operatorname{Re}\alpha}$ 快速衰减而积分为零）。
+
+作标度变换 $z = 1 + t/n$（故 $1-z = -t/n$，$\dd z = \dd t/n$），围道 $\mathcal{H}_n$ 恰好映为与 $n$ 无关的标准 Hankel 围道 $\mathcal{H}$（沿距正实轴 $[0,\infty)$ 上下距离为 $1$ 的射线与单位圆弧正向绕行原点 $t=0$）。代入 \eqref{eq:ch2-cauchy-coeff} 得
+\[
+  [z^n](1-z)^{-\alpha}
+  = \frac{n^{\alpha-1}}{2\pi i}\int_{\mathcal{H}} (-t)^{-\alpha}\!\left(1 + \frac{t}{n}\right)^{-n-1}\dd t.
+\]
+将 $\mathcal{H}$ 截断为近端 $\mathcal{H}'=\{t\in\mathcal{H} : \operatorname{Re} t \le \ln^2 n\}$ 与远尾 $\mathcal{H}''=\{t\in\mathcal{H} : \operatorname{Re} t > \ln^2 n\}$：
+\begin{enumerate}
+  \item \textbf{远尾衰减}：在 $\mathcal{H}''$ 上，$|1+t/n| \ge 1 + (\operatorname{Re} t)/n$。当 $\operatorname{Re} t \in [\ln^2 n, n]$ 时，$(1+\operatorname{Re} t/n)^{-n} \le \exp(-c\operatorname{Re} t)$（取 $c=\ln 2$）；当 $\operatorname{Re} t > n$ 时，衰减更快如 $(\operatorname{Re} t/n)^{-n}$。因而远尾积分被 $O\bigl(\exp(-\tfrac{1}{2}\ln^2 n)\bigr)$ 压制，低于 $n$ 的任意负幂。
+  \item \textbf{近端展开}：在 $\mathcal{H}'$ 上 $|t|/n = O(\ln^2 n/n)\to 0$，一致展开得
+  \[
+    \left(1+\frac{t}{n}\right)^{-n-1}
+    = \exp\!\bigl(-(n+1)\ln(1+t/n)\bigr)
+    = e^{-t}\!\left(1 + \frac{t^2-2t}{2n} + O\!\left(\frac{|t|^4+1}{n^2}\right)\right).
+  \]
+  将近端积分补回全围道 $\mathcal{H}$（误差同为超多项式小量），并调用 Gamma 函数的 Hankel 围道表示（卷二·第~7 章）：对任意 $s\in\C$，
+  \[
+    \frac{1}{2\pi i}\int_{\mathcal{H}} (-t)^{-s} e^{-t}\,\dd t = \frac{1}{\Gamma(s)}.
+  \]
+  逐项代入首项（$s=\alpha$）与 $1/n$ 修正项（利用 $t^2(-t)^{-\alpha}=(-t)^{-(\alpha-2)}$ 与 $-2t(-t)^{-\alpha}=2(-t)^{-(\alpha-1)}$）：
+  \begin{align*}
+    \frac{1}{2\pi i}\int_{\mathcal{H}} (-t)^{-\alpha}\frac{t^2-2t}{2} e^{-t}\,\dd t
+    &= \frac{1}{2\Gamma(\alpha-2)} + \frac{1}{\Gamma(\alpha-1)} \\
+    &= \frac{(\alpha-1)(\alpha-2) + 2(\alpha-1)}{2\Gamma(\alpha)}
+     = \frac{\alpha(\alpha-1)}{2\Gamma(\alpha)}.
+  \end{align*}
+\end{enumerate}
+汇总近端主项与 $O(n^{-2})$ 误差，即证 \eqref{eq:ch2-standard-scale}。
+\end{proof}
+
+\begin{theorem}[Flajolet--Odlyzko 奇点迁移定理]\label{thm:ch2-transfer}\idxtarget{idx:ch2-transfer-theorem}
+设 $\alpha\in\R$，函数 $f(z)$ 在 $\Delta$-域 $\Delta(\phi, R)$ 内解析。
+\begin{enumerate}
+  \item \textbf{大 $O$ 迁移}：若在 $\Delta(\phi, R)$ 中当 $z\to 1$ 时满足 $f(z) = O\bigl((1-z)^{-\alpha}\bigr)$，则 $[z^n]f(z) = O(n^{\alpha-1})$。
+  \item \textbf{小 $o$ 迁移}：若在 $\Delta(\phi, R)$ 中当 $z\to 1$ 时满足 $f(z) = o\bigl((1-z)^{-\alpha}\bigr)$，则 $[z^n]f(z) = o(n^{\alpha-1})$。
+  \item \textbf{综合迁移律}：若 $f(z)$ 在缩放 $\Delta$-域 $\rho\cdot\Delta(\phi,R)$ 内解析，且当 $z\to\rho$ 时具有局部奇异展开 $f(z) = c_0 + c_1(1-z/\rho)^{-\alpha} + o\bigl((1-z/\rho)^{-\alpha}\bigr)$（其中 $\alpha\notin\{0,-1,-2,\dots\}$），则
+  \[
+    [z^n]f(z) = c_1\,\rho^{-n}\frac{n^{\alpha-1}}{\Gamma(\alpha)}\bigl(1 + o(1)\bigr).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+仅证 (1)（(2) 通过在 $|z-1|\le\delta$ 上令常数 $K_\delta\to 0$ 同样即得；(3) 将 $f(\rho u) - c_0 - c_1(1-u)^{-\alpha}$ 代入 (2) 并结合定理~\ref{thm:ch2-standard-scale} 立即推出）。
+
+因 $f$ 在 $\Delta(\phi,R)$ 解析且当 $z\to 1$ 时 $|f(z)|\le K|1-z|^{-\alpha}$，选定 $R'\in(1,R)$ 与 $\phi'\in(\phi,\pi/2)$，使该估计在闭子域 $\overline{\Delta}(\phi', R')\setminus\{1\}$ 上对某常数 $K>0$ 一致成立。对充分大的 $n$，将 Cauchy 系数积分 \eqref{eq:ch2-cauchy-coeff} 的围道取为四段拼接的正向闭路径 $\gamma = \gamma_1\cup\gamma_2\cup\gamma_3\cup\gamma_4 \subset \Delta(\phi',R')$：
+\begin{itemize}
+  \item $\gamma_1 = \{1 + \frac{1}{n}e^{i\theta} : \theta\in[\phi', 2\pi-\phi']\}$（绕 $1$ 的半径 $1/n$ 内圆弧）；
+  \item $\gamma_2, \gamma_4$ 为沿射线 $\arg(z-1)=\pm\phi'$ 从半径 $1/n$ 伸展至外圆 $|z|=R'$ 的两条直线段；
+  \item $\gamma_3$ 为外圆 $|z|=R'$ 上连接两直线段外端的优弧。
+\end{itemize}
+逐段估计 $I_j := \frac{1}{2\pi i}\int_{\gamma_j} f(z) z^{-n-1}\,\dd z$：
+\begin{enumerate}
+  \item 在 $\gamma_1$ 上，$|1-z|=1/n$，$|z|\ge 1-1/n$，弧长 $\le 2\pi/n$，故
+  \[
+    |I_1| \le \frac{1}{2\pi}\cdot \frac{2\pi}{n}\cdot K n^{\alpha}\!\left(1-\frac{1}{n}\right)^{-n-1} = O(n^{\alpha-1}).
+  \]
+  \item 在 $\gamma_2$（以及对称的 $\gamma_4$）上，参数化为 $z = 1 + \frac{t}{n} e^{i\phi'}$（$t\in[1, t_n]$，其中 $t_n = O(n)$）。此时 $|1-z|=t/n$，且由于 $\cos\phi' > 0$，
+  \[
+    |z| = \left|1 + \frac{t}{n}e^{i\phi'}\right| \ge 1 + \frac{t\cos\phi'}{n}.
+  \]
+  于是利用初等不等式 $\bigl(1+\frac{u}{n}\bigr)^{-n} \le (1+u/2)^{-2}$ 对大 $n$ 及 $\bigl(1+\frac{t\cos\phi'}{n}\bigr)^{-n} \le \exp(-c t)$（对 $t\le n$ 取 $c=\tfrac{1}{2}\cos\phi'$），得
+  \[
+    |I_2| \le \frac{K}{2\pi n}\int_{1}^{t_n} \left(\frac{t}{n}\right)^{-\alpha}\!\left(1+\frac{t\cos\phi'}{n}\right)^{-n-1}\dd t
+    \le C n^{\alpha-1}\int_{1}^{\infty} t^{-\alpha} e^{-c t}\,\dd t = O(n^{\alpha-1}).
+  \]
+  \item 在外圆弧 $\gamma_3$ 上，$|z|=R'>1$，$|f(z)|$ 有界，故 $|I_3| = O\bigl((R')^{-n}\bigr) = o(n^{\alpha-1})$。
+\end{enumerate}
+合并四段即证 $|[z^n]f(z)| \le \sum_{j=1}^4 |I_j| = O(n^{\alpha-1})$。
+\end{proof}
+
+\begin{example}[多重极点与一元-二叉树 Motzkin 数的奇点迁移]\label{ex:ch2-transfer-apps}
+\begin{enumerate}
+  \item \textbf{多重极点部分分式}：考虑 $A(z)=\frac{1}{(1-z)^2(1+z)}$，其在收敛圆 $|z|=1$ 上有两个主奇点 $z=1$（二阶极点）与 $z=-1$（一阶极点）。在 $z=1$ 附近令 $u=1-z$，得 $A(z) = u^{-2}(2-u)^{-1} = \frac{1}{2}u^{-2} + \frac{1}{4}u^{-1} + O(1)$；在 $z=-1$ 处留数主部为 $\frac{1}{4(1+z)}$。减去三项主部后余式在全平面无极点且无穷远趋零，故恒为零，得精确展开
+  \[
+    [z^n]A(z) = \frac{n+1}{2} + \frac{1}{4} + \frac{(-1)^n}{4}.
+  \]
+  二阶极点 $z=1$ 贡献线性增长主项 $\frac{n}{2}$，而同在收敛圆上的一阶极点 $z=-1$ 仅贡献常数量级振荡 $\frac{(-1)^n}{4}$。
+  \item \textbf{一元-二叉树（Motzkin 数）的平方根迁移}：回看例~\ref{ex:ch2-trees}(1) 的 $U(z)=\frac{1-z-\sqrt{(1+z)(1-3z)}}{2z}$。其代数分支点为 $z=1/3$ 与 $z=-1$，故唯一主奇点在 $\rho=1/3$，且 $U(z)$ 在 $\frac{1}{3}\cdot\Delta(\phi,R)$（取 $R<3$ 避开 $-1$）内解析。令 $z=\frac{1}{3}(1-\varepsilon)$（$\varepsilon=1-3z\to 0$）：
+  \[
+    \frac{\sqrt{1+z}}{2z} = \frac{\sqrt{4/3}}{2/3}\bigl(1 + O(\varepsilon)\bigr) = \sqrt{3}\bigl(1 + O(\varepsilon)\bigr),
+  \]
+  因而 $U(z) = 1 - \sqrt{3}(1-3z)^{1/2} + O(1-3z)$。取 $\alpha=-1/2$（注意 $\Gamma(-1/2)=-2\sqrt{\pi}$）直接调用定理~\ref{thm:ch2-transfer}(3)：
+  \[
+    u_n = [z^n]U(z)
+    = -\sqrt{3}\cdot 3^n \frac{n^{-3/2}}{-2\sqrt{\pi}}\bigl(1 + O(n^{-1})\bigr)
+    = \sqrt{\frac{3}{4\pi}}\,\frac{3^n}{n^{3/2}}\bigl(1 + O(n^{-1})\bigr).
+  \]
+\end{enumerate}
+\end{example}
+
+\begin{pitfall}[反例：多主奇点周期振荡导致单主奇点公式失效]
+Pringsheim 定理只保证 $z=R$ 是主奇点，绝不保证它是收敛圆上\emph{唯一}的同阶主奇点。考虑具有周期支持集的组合生成函数 $F(z)=(1-z^2)^{-1}$ 与 $H(z)=(1-z^3)^{-1}$：
+\begin{enumerate}
+  \item $F(z)=(1-z^2)^{-1}$ 在单位圆上有两个同为一阶极点的主奇点 $z=\pm 1$，主部分别为 $\frac{1/2}{1-z}$ 与 $\frac{1/2}{1+z}$。若错误地只保留正实轴主奇点 $z=1$，单点迁移会给出 $[z^n]F(z) \stackrel{?}{\sim} \frac{1}{2}$；然而真实系数为 $[z^n]F(z) = \frac{1+(-1)^n}{2}$，在 $1$ 与 $0$ 之间剧烈振荡，对一切奇数 $n$ 相对误差均无穷大！
+  \item 同理，$H(z)=(1-z^3)^{-1}$ 在三次单位根 $1, \omega, \omega^2$（$\omega=e^{2\pi i/3}$）处有三个同阶主奇点，各点贡献相加才给出 $[z^n]H(z)=\frac{1+\omega^{-n}+\omega^{-2n}}{3}=\mathbf{1}_{3\mid n}$。
+\end{enumerate}
+一般地，当收敛圆上存在多个同阶主奇点 $\zeta_1,\dots,\zeta_d$ 时，必须在多缺口域 $\bigcap_{j=1}^d \zeta_j\Delta(\phi,R)$ 内对每个主奇点分别迁移并\emph{线性叠加}，缺一不可。
 \end{pitfall}
 
-\begin{masterbox}[前后联系]
-第 1 章的形式恒等式决定系数。
-选择积分路径之前还要证明函数在路径及其内部全纯，原点的系数提取极点除外。
+% ----------------------------------------------------------------------------
+\section{鞍点法、Hayman 可容许性与整数分拆渐近}\label{sec:ch2-saddle}
+% ----------------------------------------------------------------------------
+
+许多核心组合生成函数并不适用于奇点迁移定理：例如指数级数 $e^z$、Bell 数 EGF $\exp(e^z-1)$ 与对合置换 EGF $\exp(z+z^2/2)$ 都是整函数（有限复平面内没有奇点）；而整数分拆 OGF $P(z)=\prod_{j\ge 1}(1-z^j)^{-1}$ 虽有收敛半径 $1$，但在 $z\to 1^-$ 时呈指数爆炸 $\exp\bigl(\frac{\pi^2}{6(1-z)}\bigr)$ 且整个单位圆都是自然边界，完全不存在 $\Delta$-域解析延拓。
+
+面对这类快速增长函数，应当回到 Cauchy 系数积分 \eqref{eq:ch2-cauchy-coeff}，不再将围道推向奇点，而是把圆周半径 $r\in(0,R)$ 精确选在正实轴上的\term{鞍点}处。设 $G(z)=\sum_{n\ge 0} g_n z^n$ 在 $|z|<R$（$0<R\le\infty$）解析且在正实轴 $(0,R)$ 上为正。记 $h(z):=\ln G(z)$，则沿圆周 $z=r e^{i\theta}$ 有
+\begin{equation}\label{eq:ch2-polar-cauchy}
+  g_n = [z^n]G(z) = \frac{1}{2\pi r^n}\int_{-\pi}^{\pi} G(r e^{i\theta})\,e^{-in\theta}\,\dd\theta.
+\end{equation}
+在 $\theta=0$ 附近展开对数相位 $\ln G(r e^{i\theta}) - in\theta$：
+\[
+  \ln G(r e^{i\theta}) - in\theta
+  = \ln G(r) + i\bigl(a(r) - n\bigr)\theta - \frac{b(r)}{2}\theta^2 + O\bigl(|\theta|^3\bigr),
+\]
+其中一阶与二阶对数矩函数定义为
+\begin{equation}\label{eq:ch2-hayman-ab}
+  a(r) := r\frac{G'(r)}{G(r)} = r h'(r),
+  \qquad
+  b(r) := r a'(r) = r^2 h''(r) + r h'(r).
+\end{equation}
+当 $g_n\ge 0$ 且不全集中在单次幂上时，随机变量 $X_r$（取 $k$ 的概率为 $g_k r^k / G(r)$）的均值与方差恰为 $\E[X_r]=a(r)$ 与 $\Var(X_r)=b(r)>0$！因此 $a(r)$ 在 $(0,R)$ 上严格递增，选取满足\term{鞍点方程} $a(r_n)=n$ 的唯一正根 $r_n$，正好同时消去相位中的线性振荡项 $i(a(r)-n)\theta$ 并使上界 $\frac{G(r)}{r^n}$ 达到极小。
+
+\begin{definition}[Hayman 可容许函数]\label{def:ch2-hayman}\idxtarget{idx:ch2-hayman-admissibility}
+设 $G(z)$ 在 $|z|<R$（$0<R\le\infty$）内解析且对某 $R_0\in[0,R)$ 在 $(R_0,R)$ 上恒正。称 $G$ 为\term{Hayman 可容许}（H-admissible）函数，若 $a(r), b(r)$ 如 \eqref{eq:ch2-hayman-ab} 定义，且存在定义在 $(R_0,R)$ 上的函数 $\theta_0(r)\in(0,\pi)$ 满足以下三条公理：
+\begin{enumerate}
+  \item[\textbf{(H1)}] \textbf{捕获条件}：$\lim_{r\to R^-} a(r)=+\infty$ 且 $\lim_{r\to R^-} b(r)=+\infty$；
+  \item[\textbf{(H2)}] \textbf{局部高斯条件}：当 $r\to R^-$ 时，在中心弧 $|\theta|\le\theta_0(r)$ 上一致成立
+  \[
+    G(r e^{i\theta}) \sim G(r)\exp\!\bigl(i\theta\, a(r) - \tfrac{1}{2}\theta^2 b(r)\bigr);
+  \]
+  \item[\textbf{(H3)}] \textbf{远尾衰减条件}：当 $r\to R^-$ 时，在余弧 $\theta_0(r)\le |\theta|\le\pi$ 上一致成立
+  \[
+    G(r e^{i\theta}) = o\!\left(\frac{G(r)}{\sqrt{b(r)}}\right).
+  \]
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Hayman 鞍点渐近定理]\label{thm:ch2-hayman-saddle}
+若 $G(z)=\sum_{n\ge 0} g_n z^n$ 是 Hayman 可容许函数，则对充分大的 $n$，鞍点方程 $a(r_n)=n$ 在 $(R_0,R)$ 内有解 $r_n\to R^-$，且成立统一渐近公式
+\begin{equation}\label{eq:ch2-hayman-formula}
+  g_n = [z^n]G(z) \sim \frac{G(r_n)}{r_n^n \sqrt{2\pi b(r_n)}}, \qquad n\to\infty.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+由条件 (H1) 与 $a(r)$ 的连续性，当 $n$ 充分大时存在 $r_n\in(R_0,R)$ 满足 $a(r_n)=n$ 且 $r_n\to R^-$。将 \eqref{eq:ch2-polar-cauchy} 在半径 $r=r_n$ 处的积分拆为中心弧 $J_0$（$|\theta|\le\theta_0(r_n)$）与远尾 $J_1$（$\theta_0(r_n)\le |\theta|\le\pi$）：
+\begin{enumerate}
+  \item \textbf{剪除远尾}：由条件 (H3)，在 $\theta_0(r_n)\le|\theta|\le\pi$ 上一致有 $|G(r_n e^{i\theta})| = o\bigl(G(r_n)/\sqrt{b(r_n)}\bigr)$，且积分区间总长不超过 $2\pi$，故
+  \[
+    |J_1| \le \frac{1}{2\pi r_n^n}\int_{\theta_0(r_n)\le|\theta|\le\pi} |G(r_n e^{i\theta})|\,\dd\theta
+    = o\!\left(\frac{G(r_n)}{r_n^n\sqrt{b(r_n)}}\right).
+  \]
+  \item \textbf{中心高斯近似}：因 $a(r_n)=n$，由条件 (H2) 在 $|\theta|\le\theta_0(r_n)$ 上一致有 $G(r_n e^{i\theta})e^{-in\theta} = G(r_n) e^{-\theta^2 b(r_n)/2}(1+o(1))$，故
+  \[
+    J_0 = \frac{G(r_n)}{2\pi r_n^n}\bigl(1+o(1)\bigr)\int_{-\theta_0(r_n)}^{\theta_0(r_n)} e^{-\theta^2 b(r_n)/2}\,\dd\theta.
+  \]
+  \item \textbf{补全高斯尾}：在边界点 $\theta=\theta_0(r_n)$ 同时比较 (H2) 与 (H3)，得 $G(r_n)e^{-\theta_0^2 b(r_n)/2} \sim |G(r_n e^{i\theta_0})| = o\bigl(G(r_n)/\sqrt{b(r_n)}\bigr)$，结合 (H1) 中 $b(r_n)\to\infty$ 迫使 $\theta_0(r_n)\sqrt{b(r_n)}\to +\infty$。作变量替换 $u=\theta\sqrt{b(r_n)}$ 并调用标准\term{高斯积分}\idxtarget{idx:ch2-gaussian-integral} $\int_{-\infty}^{\infty} e^{-u^2/2}\,\dd u = \sqrt{2\pi}$：
+  \[
+    \int_{-\theta_0(r_n)}^{\theta_0(r_n)} e^{-\theta^2 b(r_n)/2}\,\dd\theta
+    = \frac{1}{\sqrt{b(r_n)}}\int_{-\theta_0\sqrt{b}}^{\theta_0\sqrt{b}} e^{-u^2/2}\,\dd u
+    \sim \sqrt{\frac{2\pi}{b(r_n)}}.
+  \]
+\end{enumerate}
+将 $J_0$ 与 $J_1$ 相加即证 \eqref{eq:ch2-hayman-formula}。
+\end{proof}
+
+作为鞍点法与 Hayman 判据的典范检验，我们直接由 $G(z)=e^z$ 导出 Stirling 阶乘公式，全程无需 Wallis 乘积或 Euler--Maclaurin 求和。
+
+\begin{proposition}[鞍点法推导 Stirling 阶乘渐近]\label{prop:ch2-stirling-saddle}
+函数 $G(z)=e^z$ 为 Hayman 可容许函数，从而 $[z^n]e^z = \frac{1}{n!} \sim \frac{e^n}{n^n\sqrt{2\pi n}}$，等价于 \term{Stirling 公式}
+\[
+  n! = \sqrt{2\pi n}\left(\frac{n}{e}\right)^n\bigl(1 + O(n^{-1})\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+对 $G(z)=e^z$（$R=\infty$），直接算得 $a(r)=r$、$b(r)=r$，显然当 $r\to\infty$ 时二者均趋于 $+\infty$（(H1) 成立），且鞍点方程 $a(r_n)=n$ 的精确解为 $r_n=n$。选取截断角 $\theta_0(r):=r^{-2/5}$（注意满足尺度窗口 $b(r)^{-1/2} \ll \theta_0(r) \ll b(r)^{-1/3}$）：
+\begin{itemize}
+  \item 在中心弧 $|\theta|\le r^{-2/5}$ 上，$e^{i\theta} - 1 - i\theta + \frac{1}{2}\theta^2 = O(|\theta|^3)$，于是 $r|e^{i\theta} - 1 - i\theta + \frac{1}{2}\theta^2| = O(r\theta_0^3) = O(r^{-1/5})\to 0$ 一致成立，立即验证 (H2)。
+  \item 在余弧 $r^{-2/5}\le |\theta|\le\pi$ 上，利用凹性不等式 $1-\cos\theta \ge \frac{2}{\pi^2}\theta^2$，得
+  \[
+    \left|\frac{e^{r e^{i\theta}}}{e^r}\right|
+    = e^{-r(1-\cos\theta)}
+    \le \exp\!\left(-\frac{2}{\pi^2} r^{1/5}\right)
+    = o(r^{-1/2}),
+  \]
+  从而 (H3) 一致成立。
+\end{itemize}
+代入定理~\ref{thm:ch2-hayman-saddle}（$r_n=n, G(n)=e^n, b(n)=n$）立得 $\frac{1}{n!} \sim \frac{e^n}{n^n\sqrt{2\pi n}}$。进一步将中心弧泰勒展开保留至 $\theta^4$ 项（奇次项 $\theta^3$ 因对称性积分为零，$\theta^4$ 项积分提供 $O(n^{-1})$ 修正）即可确定余项为 $O(n^{-1})$。
+\end{proof}
+
+现在转向组合数论中最深刻的鞍点对象——\term{整数分拆}\idxtarget{idx:ch2-integer-partition}（integer partition）。记 $p(n)$ 为将正整数 $n$ 写为无序正整数之和的方案数（约定 $p(0)=1$）。每个分拆恰是正整数原子类 $\mathcal{I}=\{1,2,3,\dots\}$（其 OGF 为 $I(z)=\sum_{j\ge 1} z^j$）上的无标号多重集 $\mathcal{P}=\mathrm{MSET}(\mathcal{I})$，故由定理~\ref{thm:ch2-symbolic-translation}(1) 得 Euler 乘积生成函数
+\begin{equation}\label{eq:ch2-partition-ogf}
+  P(z) = \sum_{n=0}^{\infty} p(n) z^n = \prod_{j=1}^{\infty} \frac{1}{1 - z^j}, \qquad |z|<1.
+\end{equation}
+
+\begin{theorem}[整数分拆的约数和递推与 Hardy--Ramanujan 渐近]\label{thm:ch2-partition}
+设 $p(n)=[z^n]P(z)$ 为整数分拆数，$\sigma(k):=\sum_{d\mid k} d$ 为正整数 $k$ 的\term{约数和}\idxtarget{idx:ch2-divisor-sum}函数。则：
+\begin{enumerate}
+  \item \textbf{精确递推}：对一切 $n\ge 1$ 成立
+  \begin{equation}\label{eq:ch2-partition-rec}
+    n\,p(n) = \sum_{k=1}^{n} \sigma(k)\,p(n-k);
+  \end{equation}
+  \item \textbf{对数鞍点上界}：对一切 $n\ge 1$ 有 $p(n) \le \exp\!\left(\pi\sqrt{\frac{2n}{3}}\right)$；
+  \item \textbf{Hardy--Ramanujan 主项渐近}：当 $n\to\infty$ 时，
+  \begin{equation}\label{eq:ch2-hr-asymp}
+    p(n) \sim \frac{1}{4n\sqrt{3}}\exp\!\left(\pi\sqrt{\frac{2n}{3}}\right).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(1) 对数导数递推}。对 \eqref{eq:ch2-partition-ogf} 取形式对数导数并乘以 $z$：
+\[
+  \frac{z P'(z)}{P(z)}
+  = \sum_{j=1}^{\infty} \frac{j z^j}{1 - z^j}
+  = \sum_{j=1}^{\infty} \sum_{m=1}^{\infty} j z^{jm}
+  = \sum_{k=1}^{\infty} \Bigl(\sum_{j\mid k} j\Bigr) z^k
+  = \sum_{k=1}^{\infty} \sigma(k) z^k.
+\]
+交叉相乘 $z P'(z) = P(z)\sum_{k\ge 1}\sigma(k)z^k$ 并比较两端 $[z^n]$ 系数即得 \eqref{eq:ch2-partition-rec}。
+
+\textbf{(2) 实轴鞍点上界}。对任意实参数 $t>0$，令 $z=e^{-t}\in(0,1)$。因 $p(k)\ge 0$，显然 $p(n)e^{-nt} \le P(e^{-t})$，即 $p(n)\le e^{nt} P(e^{-t})$。对 \eqref{eq:ch2-partition-ogf} 取对数并换序：
+\[
+  \ln P(e^{-t})
+  = -\sum_{j=1}^{\infty} \ln(1 - e^{-jt})
+  = \sum_{k=1}^{\infty} \frac{1}{k}\sum_{j=1}^{\infty} e^{-kjt}
+  = \sum_{k=1}^{\infty} \frac{1}{k(e^{kt}-1)}.
+\]
+由初等不等式 $e^x - 1 > x$（对 $x>0$），立得逐项上界
+\[
+  \ln P(e^{-t}) < \sum_{k=1}^{\infty} \frac{1}{k\cdot kt} = \frac{1}{t}\sum_{k=1}^{\infty}\frac{1}{k^2} = \frac{\pi^2}{6t}.
+\]
+记 $A:=\pi^2/6$，从而对任意 $t>0$ 均有 $\ln p(n) < nt + A/t$。对 $t$ 求极小（鞍点 $t_n := \sqrt{A/n} = \frac{\pi}{\sqrt{6n}}$），代入即得精确初等上界 $\ln p(n) < 2\sqrt{An} = \pi\sqrt{2n/3}$。
+
+\textbf{(3) 主弧鞍点与高斯积分前因子}。要进一步捕获取决于 $P(e^{-w})$ 在 $w\to 0$（$\operatorname{Re} w>0$）处的精细展开（来自 Dedekind $\eta$-函数的模反演律 $\eta(i\tau)=\tau^{-1/2}\eta(i/\tau)$，将 $w=2\pi\tau$ 代入 $\eta(i\tau)=e^{-\pi\tau/12}P(e^{-2\pi\tau})^{-1}$）：
+\[
+  P(e^{-w}) = \sqrt{\frac{w}{2\pi}}\exp\!\left(\frac{A}{w} - \frac{w}{24}\right)\bigl(1 + O(e^{-4\pi^2/\operatorname{Re} w})\bigr),
+\]
+其中 $A=\pi^2/6$。在 Cauchy 积分中取半径 $r_n = e^{-t_n}$（$t_n = \sqrt{A/n}$），令 $z=e^{-w}$ 且 $w = t_n - i\theta$（$|\theta|\le\pi$），于是
+\[
+  p(n) = \frac{1}{2\pi}\int_{-\pi}^{\pi} P(e^{-t_n+i\theta})\,e^{n(t_n-i\theta)}\,\dd\theta.
+\]
+在 $w=t_n-i\theta$ 处将相位 $f(w) := \frac{A}{w} + nw$ 按 $\theta$ 展开：由 $f'(t_n) = -A/t_n^2 + n = 0$ 消去一阶项，二阶导数给出 $f''(t_n) = 2A/t_n^3$，故
+\[
+  \frac{A}{t_n - i\theta} + n(t_n - i\theta)
+  = 2\sqrt{An} - \frac{A}{t_n^3}\theta^2 + O\!\left(\frac{|\theta|^3}{t_n^4}\right).
+\]
+有效主弧宽度由二次项尺度 $\theta \asymp t_n^{3/2} \asymp n^{-3/4}$ 决定：取截断角 $\theta_0 = n^{-7/10}$，则二次项满足 $A\theta_0^2/t_n^3 \asymp n^{1/10}\to\infty$，同时三次余项满足 $\theta_0^3/t_n^4 \asymp n^{-1/10}\to 0$。在余弧 $\theta_0\le|\theta|\le\pi$ 上，利用逐项衰减 $|1-e^{-j(t_n-i\theta)}|^{-1} < (1-e^{-jt_n})^{-1}$ 结合小弧圆法估计，可证余弧总贡献较主项呈指数级小量（如对 $|\theta|\ge\theta_0$，前若干小因子 $j=1,2$ 已给出 $\exp(-c n^{1/10})$ 级压制）。在主弧 $|\theta|\le\theta_0$ 上，$w\sim t_n$ 且 $e^{-w/24}=1+o(1)$，代入高斯积分 $\int_{-\infty}^{\infty} e^{-A\theta^2/t_n^3}\,\dd\theta = \sqrt{\pi t_n^3/A}$ 得
+\[
+  p(n) \sim \frac{1}{2\pi}\sqrt{\frac{t_n}{2\pi}}\cdot\sqrt{\frac{\pi t_n^3}{A}}\cdot e^{2\sqrt{An}}
+  = \frac{t_n^2}{2\pi\sqrt{2A}}\,e^{2\sqrt{An}}.
+\]
+将 $t_n^2 = A/n$ 与 $A=\pi^2/6$ 代入前因子：
+\[
+  \frac{A/n}{2\pi\sqrt{2A}} = \frac{\sqrt{A}}{2\pi\sqrt{2}\,n} = \frac{\pi/\sqrt{6}}{2\pi\sqrt{2}\,n} = \frac{1}{4n\sqrt{3}},
+\]
+即证 \eqref{eq:ch2-hr-asymp}。
+\end{proof}
+
+\begin{example}[三类组合标度率的完整对照：代数分支、简单极点与本质奇点]\label{ex:ch2-three-scales}
+把本章三种机制并置，可清晰看见复平面奇性如何精准分层：
+\begin{enumerate}
+  \item \textbf{Catalan 数（平方根分支点 $\rho=1/4$）}：$C(z)=\frac{1-\sqrt{1-4z}}{2z} = 2 - 2(1-4z)^{1/2} + 2(1-4z) + O((1-4z)^{3/2})$。由定理~\ref{thm:ch2-standard-scale} 与 \ref{thm:ch2-transfer}（注意 $[z^n](1-4z)=0$ 对 $n\ge 2$），二阶展开给出
+  \[
+    C_n = \frac{4^n}{\sqrt{\pi}\,n^{3/2}}\!\left(1 - \frac{9}{8n} + O(n^{-2})\right).
+  \]
+  \item \textbf{错排数（简单极点 $\rho=1$）}：$\widehat{D}_{\mathrm{der}}(z)=\frac{e^{-z}}{1-z}$ 在全平面仅在 $z=1$ 有留数为 $-e^{-1}$ 的一阶极点，由推论~\ref{cor:ch2-meromorphic} 得 $[z^n]\widehat{D}_{\mathrm{der}}(z) = e^{-1} + O(R_1^{-n})$ 对任意大 $R_1$ 成立（实际上误差为 $\frac{(-1)^{n+1}}{(n+1)!}(1+o(1))$），故 $D_n = \mathrm{round}(n!/e)$。
+  \item \textbf{整数分拆（自然边界本质奇点 $\rho=1$）}：由 \eqref{eq:ch2-partition-rec} 逐项算得 $p(1)=1, p(2)=2, p(3)=3, p(4)=5, p(5)=7, p(10)=42, p(50)=204\,226$；由于 $p(n)$ 的次阶修正源于主弧前因子中的 $e^{-t_n/24}$ 与二阶项，Hardy--Ramanujan 主项 \eqref{eq:ch2-hr-asymp} 的相对误差以 $O(n^{-1/2})$ 的缓慢速率收敛（在 $n=50$ 处约 $6.5\%$，到 $n=100$ 处降至约 $4.5\%$）。
+\end{enumerate}
+\end{example}
+
+% ----------------------------------------------------------------------------
+\section{数值镜像：复平面 Cauchy 围道积分与渐近核验}\label{sec:ch2-code-mirror}
+% ----------------------------------------------------------------------------
+
+本节用 Python（NumPy/SciPy）将复平面 Cauchy 系数公式 \eqref{eq:ch2-cauchy-coeff} 转化为高精度数值提取器：在半径 $r$ 的圆周上对 $2\pi$-周期解析被积函数 $F(r e^{i\theta})e^{-in\theta}$ 实施等距梯形求积（周期解析函数的梯形律具几何阶收敛精度）。程序对三类代表对象——Catalan 数 $C_n$、错排数 $D_n$ 与整数分拆数 $p(n)$——同时计算：
+\begin{enumerate}
+  \item 精确整数值（由闭式或定理~\ref{thm:ch2-partition}(1) 约数和递推生成）；
+  \item 复平面 Cauchy 围道数值提取值（分拆数直接取鞍点半径 $r_n=e^{-\pi/\sqrt{6n}}$）；
+  \item 奇点迁移 / 极点主部 / Hardy--Ramanujan 鞍点渐近公式值及相对误差，并通过 \texttt{assert} 核验数值围道精度与理论渐近收敛率。
+\end{enumerate}
+
+\begin{codemirror}[Python 复平面 Cauchy 围道提取与迁移/鞍点渐近误差表]
+\begin{pythoncode}
+import math
+import numpy as np
+from scipy.special import gamma, gammaln
+
+
+def cauchy_coeff(func, n, radius, num_pts=1024):
+    # 等距圆周梯形律数值计算 Cauchy 围道系数积分
+    theta = np.linspace(0.0, 2.0 * np.pi, num_pts,
+                        endpoint=False)
+    z = radius * np.exp(1j * theta)
+    vals = func(z) * np.exp(-1j * n * theta)
+    return float(np.real(np.mean(vals)) / (radius ** n))
+
+
+def exact_partitions(max_n):
+    # 定理 2.10 约数和递推: n p(n) = sum sigma(k) p(n-k)
+    sigma = [0] * (max_n + 1)
+    for d in range(1, max_n + 1):
+        for m in range(d, max_n + 1, d):
+            sigma[m] += d
+    p = [0] * (max_n + 1)
+    p[0] = 1
+    for n in range(1, max_n + 1):
+        p[n] = sum(sigma[k] * p[n - k]
+                   for k in range(1, n + 1)) // n
+    return p
+
+
+def main():
+    # 1. Catalan 数: 平方根主奇点 rho=1/4
+    def cat_f(z):
+        return (1.0 - np.sqrt(1.0 - 4.0 * z)) / (2.0 * z)
+
+    g_nh = float(gamma(-0.5))
+    print("=== Catalan C(n): Singularity Transfer ===")
+    print("  n |   cauchy_err |   asym_err1 |   asym_err2")
+    for n in (10, 20, 40):
+        exact = math.comb(2 * n, n) // (n + 1)
+        est = cauchy_coeff(cat_f, n, 0.23, 1024)
+        a1 = (-2.0 * (4.0 ** n) * (n ** -1.5)) / g_nh
+        a2 = a1 * (1.0 - 9.0 / (8.0 * n))
+        ce = abs(est - exact) / exact
+        e1 = abs(a1 - exact) / exact
+        e2 = abs(a2 - exact) / exact
+        assert ce < 1e-10 and e2 < e1
+        print(
+            f"{n:3d} | {ce:12.2e} | {e1:11.2e} | {e2:11.2e}"
+        )
+
+    # 2. 错排数: 简单极点 rho=1, EGF = exp(-z)/(1-z)
+    der_f = lambda z: np.exp(-z) / (1.0 - z)
+    print("=== Derangement D(n): Simple Pole ===")
+    print("  n |   cauchy_err |    pole_err")
+    for n in (10, 20, 30):
+        # 精确错排递推 D(n) = (n-1)(D(n-1)+D(n-2))
+        d0, d1 = 1, 0
+        for k in range(2, n + 1):
+            d0, d1 = d1, (k - 1) * (d0 + d1)
+        exact = d1
+        log_fact = float(gammaln(n + 1))
+        coeff = cauchy_coeff(der_f, n, 0.85, 512)
+        est = coeff * math.exp(log_fact)
+        asy = math.exp(log_fact - 1.0)
+        ce = abs(est - exact) / exact
+        pe = abs(asy - exact) / exact
+        assert ce < 1e-11 and pe < 1e-6
+        print(f"{n:3d} | {ce:12.2e} | {pe:11.2e}")
+
+    # 3. 整数分拆 p(n): 鞍点圆周 r = exp(-pi/sqrt(6n))
+    p_tbl = exact_partitions(100)
+    print("=== Partition p(n): Saddle Point ===")
+    print("  n |     exact | cauchy_err |   hr_err")
+    prev_hr = 1.0
+    for n in (20, 50, 80, 100):
+        exact = p_tbl[n]
+        r_sad = math.exp(-math.pi / math.sqrt(6.0 * n))
+        def part_f(z, lim=n):
+            prod = np.ones_like(z, dtype=np.complex128)
+            for j in range(1, lim + 1):
+                prod /= (1.0 - z ** j)
+            return prod
+        est = cauchy_coeff(part_f, n, r_sad, 1024)
+        hr = (math.exp(math.pi * math.sqrt(2.0 * n / 3.0))
+              / (4.0 * n * math.sqrt(3.0)))
+        ce = abs(est - exact) / exact
+        he = abs(hr - exact) / exact
+        assert ce < 1e-12 and he < prev_hr
+        prev_hr = he
+        print(f"{n:3d} | {exact:9d} | {ce:10.2e} | {he:8.4f}")
+
+
+if __name__ == "__main__":
+    main()
+\end{pythoncode}
+\end{codemirror}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+=== Catalan C(n): Singularity Transfer ===
+  n |   cauchy_err |   asym_err1 |   asym_err2
+ 10 |     8.45e-15 |    1.14e-01 |    1.15e-02
+ 20 |     6.07e-14 |    5.66e-02 |    2.85e-03
+ 40 |     1.80e-13 |    2.82e-02 |    7.10e-04
+=== Derangement D(n): Simple Pole ===
+  n |   cauchy_err |    pole_err
+ 10 |     5.23e-16 |    6.28e-08
+ 20 |     1.17e-14 |    0.00e+00
+ 30 |     4.98e-15 |    6.28e-15
+=== Partition p(n): Saddle Point ===
+  n |     exact | cauchy_err |   hr_err
+ 20 |       627 |   1.27e-15 |   0.1043
+ 50 |    204226 |   2.14e-15 |   0.0654
+ 80 |  15796476 |   4.72e-15 |   0.0513
+100 | 190569292 |   6.88e-15 |   0.0457
+\end{verbatim}
+从实测结果可见三层清晰规律：其一，Cauchy 围道梯形积分在三类函数上均达到 $10^{-13}$–$10^{-16}$ 的近机器精度，尤其分拆数沿鞍点圆周 $r_n=e^{-\pi/\sqrt{6n}}$ 积分完全消除了指数灾难，在 $p(100)=190\,569\,292$ 处仍保持近 $15$ 位有效数字；其二，Catalan 数加上二阶修正 $1-\frac{9}{8n}$ 后，当 $n$ 翻倍（$20\to 40$）相对误差按 $1/4$ 缩小（$2.85\times 10^{-3}\to 7.10\times 10^{-4}$），精确印证 $O(n^{-2})$ 余项；其三，错排数单极点主项在 $n=20$ 已达双精度极限，而分拆数主项相对误差随 $n^{-1/2}$ 缓慢递减（$10.43\%\to 4.57\%$）。
+
+\begin{masterbox}[多维视角与跨卷贯通：解析组合学在代数、分析与算法中的枢纽地位]
+本章将第~1 章的形式代数与卷二的复分析融为一体，并向全卷后续主题延伸出三条主干接口：
+\begin{enumerate}
+  \item \textbf{复分析与微局部接口}：奇点迁移定理把卷二·第~7 章的 Cauchy 留数与围道变形系统化为 $\Delta$-域上的“局部展开 $\to$ 全局系数”线性泛函；Hayman 鞍点定理则是复平面上的最速下降法（鞍点法）在正系数生成函数上的自动判准，避免了手工构造下降路径的繁琐。
+  \item \textbf{概率极限与大偏差接口}：定义~\ref{def:ch2-hayman} 中的 $a(r), b(r)$ 本质上是指数倾斜分布 $X_r$ 的均值与方差（鞍点方程 $a(r_n)=n$ 即矩匹配条件）；这与第~4 章的 Chernoff 上界及随机图生成树计数、以及卷二·第~19 章的局部中心极限定理共享同一套 Saddle-Point / Cram\'er 倾斜机制。
+  \item \textbf{算法平均复杂度接口}：二叉树高度、随机排列轮换数与哈希碰撞深度的平均情形分析，都可先借符号方法写出二元生成函数 $F(z,u)$，再对参数 $u$ 求导并在主奇点处作奇点迁移，从而一步读出期望与方差的精确渐近常量。
+\end{enumerate}
 \end{masterbox}
 
-\begin{codemirror}[用整数递推检验归一化比值]
-\begin{pythoncode}
-from math import pi, sqrt
-c = 1
-for n in range(1, 501):
-    c = c * (4*n - 2) // (n+1)
-r = c / 4**n * n**1.5 * sqrt(pi)
-assert 0.997 < r < 1
-\end{pythoncode}
-\end{codemirror}
-
-
-\section{多久才会连续出现两次正面}\label{sec:ch2-asymptotics-case}
-
-每秒抛一次公平硬币，出现连续两个正面就停止。
-记停止时刻为 $T$。
-观察十秒还没停下的概率可以用枚举求出，但观察一千秒时，共有 $2^{1000}$ 个等长结果。
-若先求出尾概率的精确表达式，就能同时回答平均要等多久，以及为了把未结束的概率压到百分之一以下，至少应准备多少秒。
-
-
-以一记正面、零记反面。
-令 $a_n$ 为长度 $n$ 且没有相邻两个一的字数。
-空字也合规，所以 $a_0=1$，另有 $a_1=2$。
-长度至少为二的合规字要么以零结尾，要么以零一结尾。
-删去相应后缀后得到任一较短合规字，添回时也不会在连接处制造违例。
-故 $a_n=a_{n-1}+a_{n-2}$，乘 $z^n$ 求和得到
-
-\[\sum_{n\ge0}a_nz^n=\frac{1+z}{1-z-z^2}.\]
-
-设 $\phi=(1+\sqrt5)/2$，$\psi=(1-\sqrt5)/2$。
-分母分解为 $(1-\phi z)(1-\psi z)$。
-正极点 $\phi^{-1}$ 离原点最近，负极点 $\psi^{-1}$ 的模较大。
-作部分分式分解，或者核对递推及初值，即得
-
-\[\Pr(T>n)=\frac{\phi^{n+2}-\psi^{n+2}}{\sqrt5\,2^n}.\]
-
-保留第一项时，余项绝对值为 $\vert\psi\vert^{n+2}/(\sqrt5\,2^n)$。
-它的符号随奇偶交替。
-这个估计比只写指数阶多给出一个可查的截断误差，尤其适合判断临界概率附近应向哪个方向取整。
-十秒时为 $144/1024$，二十秒时为 $17711/1048576$。
-二十二秒的分子是 $46368$，仍大于分母的百分之一。
-二十三秒的分子为 $75025$，已经低于分母的百分之一。
-由于生存事件逐次缩小，二十三就是最小值。
-
-
-对正整数值的 $T$，将其写成各事件 $T>n$ 的指标之和，再用非负性交换期望与求和，得到 $\mathbb ET=\sum_{n\ge0}\Pr(T>n)$。
-在生成函数中代入 $z=1/2$，结果为六。
-若只观察互不相交的二秒组，每组成功率四分之一，平均等待八秒，原因是这种分组漏掉了跨组相邻的正面。
-
-
-实验先对短字直接枚举，再以整数递推查找穿越阈值的时刻。
-比较时将分子乘一百，避免浮点误差决定临界事件。
-用极点表达式检查到第三十项已经足以看到主项的作用。
-硬币若有偏，则长度相同的字不再等概率，仍可用后缀分解，但必须逐项加上概率权重。
-
-\begin{codemirror}[枚举短字并用精确整数判定尾概率阈值]
-\begin{pythoncode}
-from itertools import product
-from math import sqrt, isclose
-from fractions import Fraction
-a = [1,2]
-for n in range(2,31):
-    a.append(a[-1]+a[-2])
-for n in range(11):
-    words = product('01',repeat=n)
-    assert a[n] == sum('11' not in ''.join(w)
-                       for w in words)
-p,q = (1+sqrt(5))/2,(1-sqrt(5))/2
-for n,v in enumerate(a):
-    c = (p**(n+2)-q**(n+2))/sqrt(5)
-    assert isclose(c,v,rel_tol=1e-12)
-k = next(n for n,v in enumerate(a) if 100*v<2**n)
-assert k == 23
-z = Fraction(1,2)
-assert (1+z)/(1-z-z*z) == 6
-\end{pythoncode}
-\end{codemirror}
-
-\section{从有根树的隐式方程提取精确系数}\label{sec:ch2-extension}
-
-给每个顶点一个不同的标号，指定其中一点为根，孩子之间没有左右次序。
-记 $n$ 个点上的有根树数为 $t_n$，令 $T(z)=\sum_{n\ge1}t_nz^n/n!$。
-删去根之后，每个分量有一个原来与根相邻的顶点，恰好指定了子树的根。
-反过来，把这些根接到新顶点上就恢复了原树。
-无序集合允许为空，给出
-
-\[T=z\exp T.\]
-
-要从这条隐式等式取系数，可以把求导和留数配合起来。
-令 $z=g(u)=ue^{-u}$。
-因为 $g(0)=0$ 且 $g'(0)=1$，原点附近存在解析逆函数。
-它的展开常数项为零，而方程右侧已有一个 $z$，逐项递推时每一项都由前面的项确定，所以该逆函数的展开就是所求的 $T$。
-
-对 $n\ge1$，先取导数将目标改为 $[z^{n-1}]T'(z)$。
-用围绕原点的小正向圈积分，将路径换成充分小的 $u$ 圆周在 $g$ 下的像。
-局部可逆性保证新路径仍只绕原点一圈，且 $T'(z)\,dz=du$，于是
-
-\[n[z^n]T=\frac1{2\pi i}\oint u^{-n}e^{nu}\,du.\]
-
-右端只需取指数函数的第 $n-1$ 项，值为 $n^{n-1}/(n-1)!$。
-除以 $n$ 再乘 $n!$ 得 $t_n=n^{n-1}$。
-若不指定根，每张标号树有 $n$ 种选根方式，故有 $n^{n-2}$ 张。
-四点时四张星形树按中心区分，路径树有 $4!/2=12$ 张，两类合计十六，与公式相符。
-
-再看解析信息。
-Stirling 公式给出
-
-\[[z^n]T\sim\frac{e^n}{\sqrt{2\pi}\,n^{3/2}}.\]
-
-因此收敛半径恰为 $1/e$。
-从正实轴看，$g'(u)=e^{-u}(1-u)$，函数在零到一之间严格上升，并在 $u=1$ 处第一次失去局部可逆性。
-令 $u=1-v$，直接展开得 $1-eg(1-v)=v^2/2+O(v^3)$。
-故沿正轴靠近端点时，$1-T(z)$ 等价于 $\sqrt{2(1-ez)}$。
-虽然函数值仍趋于一，导数 $T'=e^T/(1-T)$ 却已发散，端点确为奇点。
-这里的平方根说明逆映射在那里如何失效，而系数估计已由精确留数推出，无须从一条实轴上的展开猜测其他方向的行为。
-
 \begin{exercises}
-  \item \label{ex:ch2-1}\easy 列出前五个 Catalan 数。
-  \item \label{ex:ch2-2}\easy 求 $(1-3z)^{-2}$ 的系数。
-  \item \label{ex:ch2-3}\med 求 $1/(1-z^3)$ 的所有主奇点及系数。
-  \item \label{ex:ch2-4}\med 为何树的方程不能取另一个根？
-  \item \label{ex:ch2-5}\hard 证明 $C_n/4^n$ 的级数和为二。
-  \item \label{ex:ch2-6}\codeex 结合“用整数递推检验归一化比值”程序，修改实验估计相对误差首项。
+  \item \label{ex:ch2-1}\easy 设 $\mathcal{W}$ 为不含相邻两个字符 \texttt{1} 的二元字（字母表 $\{\texttt{0},\texttt{1}\}$，按长度计规模）构成的组合类。用符号方法写出 $\mathcal{W}$ 的递归或非递归规格说明及其 OGF $W(z)=\frac{1+z}{1-z-z^2}$，定位全部极点与主奇点 $\rho=\frac{\sqrt{5}-1}{2}$，用推论~\ref{cor:ch2-meromorphic} 给出 $w_n=[z^n]W(z)$ 的精确闭式与渐近主项，并检验 $n=5$ 的精确值。
+  \item \label{ex:ch2-2}\easy 由满二叉树规格 $\mathcal{B}=\mathcal{E}+\mathcal{Z}\times\mathcal{B}\times\mathcal{B}$ 导出 $C(z)=\frac{1-\sqrt{1-4z}}{2z}$。证明为何不能选取二次方程的另一根 $\frac{1+\sqrt{1-4z}}{2z}$；再利用定理~\ref{thm:ch2-standard-scale} 推导 Catalan 数的二阶渐近展开 $C_n=\frac{4^n}{\sqrt{\pi}\,n^{3/2}}\bigl(1-\frac{9}{8n}+O(n^{-2})\bigr)$。
+  \item \label{ex:ch2-3}\med 分别求出有理函数 $F(z)=\frac{1}{1-z^3}$ 与 $G(z)=\frac{1}{(1-z)^2(1+z)}$ 的收敛半径、全部主奇点及各主奇点处的主部，写出 $[z^n]F(z)$ 与 $[z^n]G(z)$ 的精确公式，并说明为何仅保留正实轴主奇点对 $F(z)$ 完全失效、而对 $G(z)$ 仍使相对误差为 $O(n^{-1})$。
+  \item \label{ex:ch2-4}\med 对例~\ref{ex:ch2-trees}(2) 中带标号有根树的隐式方程 $T(z)=z e^{T(z)}$，作变量代换 $z=u e^{-u}$ 并结合 Cauchy 围道积分证明 $t_n = n![z^n]T(z) = n^{n-1}$（$n\ge 1$）；进一步在临界点 $u=1$（即 $z=e^{-1}$）处展开，证明当 $z\to e^{-1}$ 时成立 $1-T(z)=\sqrt{2(1-ez)}+O(1-ez)$，并验证奇点迁移给出的 $[z^n]T(z)$ 主项与 Stirling 公式完全吻合。
+  \item \label{ex:ch2-5}\hard 称满足 $\pi^2=\id$ 的 $n$-元置换 $\pi\in S_n$ 为\term{对合置换}（involution），记其总数为 $I_n$。利用符号转译定理导出对合置换的 EGF 为 $\widehat{I}(z)=\exp(z+z^2/2)$；证明 $\widehat{I}(z)$ 满足定义~\ref{def:ch2-hayman} 的 Hayman 可容许条件（可取 $\theta_0(r)=r^{-5/6}$）；进而由定理~\ref{thm:ch2-hayman-saddle} 与 Stirling 公式推导
+  \[
+    I_n \sim \frac{1}{\sqrt{2}}\,n^{n/2}\exp\!\left(-\frac{n}{2} + \sqrt{n} - \frac{1}{4}\right).
+  \]
+  \item \label{ex:ch2-6}\codeex 编写自包含 Python（NumPy/SciPy）程序验证习题~\ref{ex:ch2-5}：对 $n\in\{10,20,40,60\}$，用递推 $I_n=I_{n-1}+(n-1)I_{n-2}$ 计算精确对合数，在鞍点圆周 $r_n=(\sqrt{4n+1}-1)/2$ 上用复平面 Cauchy 围道积分提取 $I_n$，并将两者与精确鞍点 Hayman 公式 $I_n^{\mathrm{Hay}}(r_n)$ 及渐近闭式 $I_n^{\mathrm{asy}}$ 逐项对比，打印相对误差表并用 \texttt{assert} 检验两种近似的误差阶差异。
 \end{exercises}

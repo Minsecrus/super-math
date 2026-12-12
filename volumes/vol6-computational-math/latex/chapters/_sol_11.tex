@@ -1,80 +1,175 @@
-\section*{第 11 章}
+% ============================================================================
+% 第 11 章习题全解
+% ============================================================================
+\section*{第~11 章\texorpdfstring{\quad}{ }凸分析、Fenchel 对偶、单纯形与锥/整数规划}
 
 \begin{solution}[\ref{ex:ch11-1}]
-\textbf{计算 $f(x)=\vert x\vert$ 在零处的次微分。}
+由 H\"older 不等式，对任意 $x,s\in\R^n$ 有 $\langle s, x\rangle \le \|s\|_q \|x\|_p$（当 $p=1$ 时 $q=\infty$，反之亦然）。
+\begin{itemize}
+  \item 若 $\|s\|_q \le 1$，则对一切 $x\in\R^n$ 均有 $\langle s, x\rangle - \|x\|_p \le (\|s\|_q - 1)\|x\|_p \le 0$，且在 $x=0$ 处精确达到 $0$，故上确界为 $f^*(s)=0$。
+  \item 若 $\|s\|_q > 1$，取达到 H\"older 等号的单位向量 $u\in\R^n$（当 $1<p<\infty$ 时令 $u_i = \operatorname{sign}(s_i)|s_i|^{q-1}/\|s\|_q^{q/p}$；当 $p=1$ 时取 $|s_k|=\|s\|_\infty$ 处的单位坐标向量 $\operatorname{sign}(s_k)e_k$；当 $p=\infty$ 时取 $u_i=\operatorname{sign}(s_i)$），满足 $\|u\|_p=1$ 且 $\langle s, u\rangle=\|s\|_q$。沿射线 $x=tu$（$t>0$）代入得 $\langle s, tu\rangle - \|tu\|_p = t(\|s\|_q - 1)\to +\infty$（$t\to+\infty$），故 $f^*(s)=+\infty$。
+\end{itemize}
+综上，范数的共轭恰为对偶单位球 $B_q := \{s\in\R^n : \|s\|_q\le 1\}$ 的示性函数 $f^*(s) = \iota_{B_q}(s)$。进而由次微分定义，$s\in\subdiff f(0)$ 当且仅当对一切 $z\in\R^n$ 满足 $\|z\|_p\ge \langle s, z\rangle$，等价于 $\sup_{\|z\|_p\le 1}\langle s,z\rangle = \|s\|_q \le 1$，故 $\subdiff f(0) = B_q$。
 
-要求 $\vert z\vert\ge sz$ 对全部 $z$ 成立。
-正数给 $s\le1$，负数给 $s\ge-1$，交集为闭区间 $[-1,1]$。
+对于 $h(x)=\frac{1}{2}\|x\|_2^2$，通过完全平方配方得
+\[
+  \langle s, x\rangle - \frac{1}{2}\|x\|_2^2
+  = \frac{1}{2}\|s\|_2^2 - \frac{1}{2}\|x - s\|_2^2
+  \le \frac{1}{2}\|s\|_2^2,
+\]
+上确界恰在 $x=s$ 处唯一达到，故 $h^*(s)=\frac{1}{2}\|s\|_2^2$（唯一在 Fenchel 共轭下自对偶的正常闭凸函数）。Fenchel--Young 等式 $\frac{1}{2}\|x\|_2^2 + \frac{1}{2}\|s\|_2^2 = \langle s, x\rangle$ 移项即为 $\frac{1}{2}\|x-s\|_2^2=0$，成立当且仅当 $x=s$（即 $s=\grad h(x)$）。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch11-2}]
-\textbf{求 $f(x)=\lVert x\rVert^2/2$ 的共轭及取等条件。}
-
-配方得 $\langle s,x\rangle-f(x)=\lVert s\rVert^2/2-\lVert x-s\rVert^2/2$，故共轭为 $\lVert s\rVert^2/2$，恰在 $x=s$ 取等。
+由定理~\ref{thm:ch11-moreau-identity}(1)，$p=\prox_{\tau f}(x)$ 满足 $\frac{1}{\tau}(x-p)\in\lambda\subdiff|p|$，其中 $\subdiff|0|=[-1,1]$，$\subdiff|p|=\{\operatorname{sign}(p)\}$（$p\neq 0$）。分三种情形求解：
+\begin{itemize}
+  \item 若 $p>0$，则 $x-p=\tau\lambda$，即 $p=x-\tau\lambda$，要求 $x>\tau\lambda$；
+  \item 若 $p<0$，则 $x-p=-\tau\lambda$，即 $p=x+\tau\lambda$，要求 $x<-\tau\lambda$；
+  \item 若 $p=0$，则 $|x|\le\tau\lambda$。
+\end{itemize}
+合并即得软阈值算子 $\prox_{\tau f}(x)=\operatorname{sign}(x)\max(|x|-\tau\lambda, 0)$。代回包络定义：当 $|x|\le\tau\lambda$ 时 $p=0$，故 $e_\tau f(x)=\frac{x^2}{2\tau}$；当 $|x|>\tau\lambda$ 时 $|p|=|x|-\tau\lambda$ 且 $|p-x|=\tau\lambda$，故
+\[
+  e_\tau f(x)
+  = \lambda(|x|-\tau\lambda) + \frac{\tau^2\lambda^2}{2\tau}
+  = \lambda|x| - \frac{\tau\lambda^2}{2}.
+\]
+这就是经典的 Huber 光滑损失函数。另一方面，$f^*(s)=\iota_{[-\lambda,\lambda]}(s)$，故 $\prox_{\tau^{-1}f^*}(x/\tau) = \Proj_{[-\lambda,\lambda]}(x/\tau) = \operatorname{clip}(x/\tau, -\lambda, \lambda)$。易验
+\[
+  \prox_{\tau f}(x) + \tau\operatorname{clip}\!\left(\frac{x}{\tau},-\lambda,\lambda\right)
+  = \begin{cases}
+    0 + x = x, & |x|\le\tau\lambda, \\
+    (x-\tau\lambda\operatorname{sign}(x)) + \tau\lambda\operatorname{sign}(x) = x, & |x|>\tau\lambda,
+  \end{cases}
+\]
+精确验证了 Moreau 恒等式 \eqref{eq:ch11-moreau-id}。直接对分段式求导亦得
+\[
+  (e_\tau f)'(x) = \begin{cases}
+    x/\tau, & |x|\le\tau\lambda, \\
+    \lambda\operatorname{sign}(x), & |x|>\tau\lambda,
+  \end{cases}
+\]
+在接点 $|x|=\tau\lambda$ 处左右导数同为 $\pm\lambda$，故 $e_\tau f\in C^1(\R)$ 且处处等于 $\frac{1}{\tau}(x-\prox_{\tau f}(x))$，导数的 Lipschitz 常数恰为 $1/\tau$。这直观展示了 Moreau 包络如何用曲率 $1/\tau$ 的抛物线平滑替换原点处的尖点，同时保留原函数在远离原点处的线性增长与唯一全局极小点 $x=0$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch11-3}]
-\textbf{证明近端映射满足 $\lVert p-q\rVert^2\le\langle p-q,x-y\rangle$。}
+对子方阵阶数 $k\ge 1$ 作数学归纳。当 $k=1$ 时，$A$ 的每个元素属于 $\{-1,0,+1\}$，结论显然成立。假设对所有 $(k-1)\times(k-1)$ 子阵结论成立，考察任意 $k\times k$ 子阵 $M$。因 $A$ 每列至多含一个 $+1$ 与一个 $-1$，$M$ 的每一列所含非零元个数只能为 $0, 1, 2$：
+\begin{enumerate}
+  \item 若某列全为 $0$，则 $\det M = 0\in\{-1,0,+1\}$；
+  \item 若某列恰含 $1$ 个非零元（必为 $\pm 1$），沿该列按 Laplace 展开得 $\det M = \pm\det M'$，其中 $M'$ 为 $(k-1)\times(k-1)$ 子阵，由归纳假设知 $\det M'\in\{-1,0,+1\}$，故 $\det M\in\{-1,0,+1\}$；
+  \item 若每列恰含 $2$ 个非零元，则该列必同时包含原矩阵的 $+1$ 与 $-1$，于是 $M$ 的所有行之和恒为零向量 $\mathbf{1}^T M = 0$，行线性相关导致 $\det M = 0$。
+\end{enumerate}
+综上，$A$ 必全幺模。进一步验证全幺模性对附加操作的封闭性：若矩阵 $A$ 全幺模，则其转置 $A^T$、附加负副本 $\binom{A}{-A}$ 以及拼接单位阵块 $[A, I_m]$ 与 $\binom{A}{I_n}$ 皆保持全幺模性（任何含同一行正负两副本的子阵行列式为 $0$，含单位阵行/列的子阵按该行/列展开即归约到更低阶子阵）。
 
-令 $p,q$ 分别为 $x,y$ 的近端点。
-次梯度单调性给 $\langle(x-p)-(y-q),p-q\rangle\ge0$，移项即得。
-再用 Cauchy 不等式可得非扩张性。
+考虑整数供给 $b\in\Z^m$ 与整数容量上界 $u\in\Z^n_+$ 下的最小费用网络流 LP：
+\[
+  \min_{x\in\R^n}\; c^T x
+  \qquad\text{s.t.}\qquad
+  Ax = b,\quad 0\le x\le u.
+\]
+将约束改写为不等式系统 $\tilde{A}x\le\tilde{b},\ x\ge 0$，其中 $\tilde{A} = (A^T, -A^T, I_n)^T$ 且 $\tilde{b} = (b^T, -b^T, u^T)^T\in\Z^{2m+n}$。由上述封闭性，$\tilde{A}$ 仍为全幺模矩阵。根据定理~\ref{thm:ch11-hoffman-kruskal}，可行多面体 $P(\tilde{b})$ 的所有顶点皆为整数向量；由于 $0\le x\le u$ 使可行域有界（只要可行必有界），线性目标必在至少一个顶点处达到最小值，因此最小费用网络流的 LP 松弛必存在精确整数最优解，无需任何整数规划分支操作。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch11-4}]
-\textbf{对纯整数表行 $x_B+\sum a_jx_j=b$ 推导一个割，设所有变量非负且 $b$ 非整数。}
+令整数部分与小数部分分解为 $a_j = \lfloor a_j\rfloor + \{a_j\}$、$b = \lfloor b\rfloor + \{b\}$，其中 $\{a_j\}\in[0,1)$ 且 $\{b\}\in(0,1)$（因 $b\notin\Z$）。将原等式改写为
+\[
+  \underbrace{x_B + \sum_{j\in N}\lfloor a_j\rfloor x_j - \lfloor b\rfloor}_{=: K}
+  = \{b\} - \sum_{j\in N}\{a_j\} x_j.
+\]
+对任意可行整数解 $x\in\Z^n_+$，左端 $K$ 必为整数；右端由 $\{a_j\}\ge 0, x_j\ge 0$ 知满足 $\{b\} - \sum_{j\in N}\{a_j\} x_j \le \{b\} < 1$。严格小于 $1$ 的整数至多为 $0$，故 $K\le 0$，移项即得有效不等式 $\sum_{j\in N}\{a_j\} x_j \ge \{b\}$。而在当前松弛基本可行解处，全部非基变量 $x_j=0$（$j\in N$），代回左端得 $0 < \{b\}$，故该分数顶点被严格切掉。
 
-以 $\{a\}=a-\lfloor a\rfloor$ 记小数部分。
-$x_B+\sum\lfloor a_j\rfloor x_j$ 是不超过 $b$ 的整数，故至多为 $\lfloor b\rfloor$。
-用原等式相减得 $\sum\{a_j\}x_j\ge\{b\}$，当前非基变量全零的解不满足它。
+对具体表行 $x_1 + \frac{5}{4}x_3 - \frac{2}{3}x_4 = \frac{7}{4}$，注意负数的向下取整为 $\lfloor -\frac{2}{3}\rfloor = -1$，故小数部分依次为 $\{\frac{5}{4}\}=\frac{1}{4}$、$\{-\frac{2}{3}\}=-\frac{2}{3}-(-1)=\frac{1}{3}$、$\{\frac{7}{4}\}=\frac{3}{4}$。由此得显式 Gomory 割
+\[
+  \frac{1}{4}x_3 + \frac{1}{3}x_4 \ge \frac{3}{4}
+  \quad\Longleftrightarrow\quad
+  3x_3 + 4x_4 \ge 9.
+\]
+容易检验：当前松弛基本可行解 $(x_1,x_3,x_4)=(\frac{7}{4},0,0)$ 处左端为 $0<9$，被严格切掉；而任意满足原方程的非负整数解（例如 $(x_1,x_3,x_4)=(0,3,3)$，代回原式得 $0+\frac{15}{4}-2=\frac{7}{4}$）代入割平面得 $3\cdot 3+4\cdot 3=21\ge 9$，完整保留。若将该割作为新行引入单纯形表并对偶单纯形重优化，即可逐步削去分数区域。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch11-5}]
-\textbf{构造一个有最优解但没有 KKT 乘子的凸问题。}
-
-极小化 $x$，约束 $x^2\le0$。
-可行集仅含零，最优值为零。
-任意有限乘子下拉格朗日函数在零的导数为一，不满足平稳条件。
-此例没有严格可行点。
-
-这个例子也能把对偶间隙与乘子的存在性分开。
-对约束引入 $\lambda\ge0$，对偶函数为
+约束 $x^2\le 0$ 迫使可行集仅含单点 $\{0\}$，因此原始最优值为 $p^* = 0$（在唯一可行点 $x^*=0$ 处达到），且对一切 $x\in\R$ 均有 $x^2\ge 0$，不存在严格可行点（Slater 条件失效）。引入乘子 $\lambda\ge 0$，Lagrange 函数为 $L(x,\lambda)=x+\lambda x^2$，对偶函数为
 \[
-d(\lambda)=\inf_{x\in\mathbb R}(x+\lambda x^2).
+  g(\lambda) = \inf_{x\in\R}\bigl(x + \lambda x^2\bigr).
 \]
-若 $\lambda=0$，取 $x$ 趋于负无穷即可知下确界为负无穷。
-若 $\lambda>0$，配方得
-\[
-x+\lambda x^2=\lambda\left(x+\frac1{2\lambda}\right)^2-\frac1{4\lambda}.
-\]
-所以对偶函数从下方逼近零，上确界等于原始最优值，却没有有限参数达到它。
+分两种情形求下确界：
+\begin{itemize}
+  \item 当 $\lambda=0$ 时，$L(x,0)=x$ 在 $\R$ 上无下界，故 $g(0)=-\infty$。
+  \item 当 $\lambda>0$ 时，对二次函数配方得
+  \[
+    x + \lambda x^2
+    = \lambda\left(x + \frac{1}{2\lambda}\right)^2 - \frac{1}{4\lambda},
+  \]
+  在 $x_\lambda = -\frac{1}{2\lambda}$ 处取得唯一最小值 $g(\lambda) = -\frac{1}{4\lambda}$。
+\end{itemize}
+因此对偶最优值为 $d^* = \sup_{\lambda>0}\bigl(-\frac{1}{4\lambda}\bigr) = 0 = p^*$，强对偶（零对偶间隙）依然成立！然而对任意有限 $\lambda\ge 0$ 皆严格有 $g(\lambda) < 0$，对偶上确界仅在 $\lambda\to+\infty$ 时渐近逼近而无法在有限乘子处达到；从 KKT 视角看，Lagrange 函数在 $x^*=0$ 处的梯度为 $\partial_x L(0,\lambda) = 1 + 2\lambda\cdot 0 = 1 \neq 0$，故不存在任何有限 KKT 乘子。注意极小化序列 $(x_k, \lambda_k)=(-\frac{1}{2k}, k)$ 之所以能把对偶下界推近 $0$，全靠乘积 $2\lambda_k x_k = -1$ 抵消了目标梯度 $1$；一旦把 $x_k$ 取极限为 $0$ 再代入有限 $\lambda$，该抵消即告消失。
 
-例如取 $\lambda=k$，内层极小点为 $x_k=-1/(2k)$。
-它的约束违反量是 $1/(4k^2)$，对偶下界距最优值仅有 $1/(4k)$，看起来都在稳定趋零。
-但这一列点满足平稳方程依靠的是 $2kx_k=-1$。
-若先把 $x_k$ 换成极限零，再代入任何有限乘子，这项抵消就消失了。
+对比正文中 $\min e^{-x}$ s.t. $x^2/y\le 0$（$y>0$）的反例：二者均属 Slater 条件失效的凸规划，但后者在 $x\to+\infty, y\to+\infty$ 逃逸方向上产生严格对偶间隙 $p^*=1>0=d^*$；本例则进一步揭示，强对偶 $p^*=d^*$ 与“对偶最优乘子可达（KKT 必要性成立）”在无约束规范时是两个独立层次的性质。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch11-6}]
-\textbf{结合“追踪三角形松弛的对数行列式中心路径”程序，用程序的 $X$ 构造半定规划对偶松弛矩阵并核对间隙。}
-
-取 $S=\mu X^{-1}$。
-$X$ 的两个特征值为 $1+2r,1-r$，后者重数二。
-由导数方程可得 $S$ 的非对角元均为 $1/4$，恰抵消目标矩阵的非对角元 $-1/4$。
-检查 $S$ 正定及 $\mathrm{tr}(SX)=3\mu$，后者就是中心路径的原始对偶间隙。
-\end{solution}
+自包含验证程序分别测试 $C_5, C_6$ 环覆盖整数规划与 Lasso 残差对偶证书：
 
 \begin{pythoncode}
+from itertools import product
 import numpy as np
-from scipy.optimize import brentq
-for mu in (1., .1, .01, .001):
-    def deriv(r):
-        return -1.5 + mu*(2/(1+2*r)-2/(1-r))
-    r = brentq(deriv, -.49999999, 0.)
-    X = (1-r)*np.eye(3) + r*np.ones((3,3))
-    S = mu*np.linalg.inv(X)
-    off = S[np.triu_indices(3,1)]
-    assert np.allclose(off,.25)
-    assert np.linalg.eigvalsh(S).min() > 0
-    assert np.isclose(np.trace(S@X),3*mu)
+from scipy.optimize import linprog
+
+# (a) C5 vs C6 顶点覆盖: 行列式、松弛、整数值与加割
+for n in (5, 6):
+    I = np.eye(n)
+    A = I + np.roll(I, 1, axis=1)
+    c = np.ones(n)
+    lp_val = linprog(c, -A, -c, bounds=(0, 1)).fun
+    feas = [sum(x) for x in product([0, 1], repeat=n)
+            if np.all(A @ x >= 1)]
+    ilp_val = min(feas)
+    B = np.vstack([A, c])
+    rhs = np.r_[c, np.ceil(n / 2)]
+    cut_val = linprog(c, -B, -rhs, bounds=(0, 1)).fun
+    det_a = abs(np.linalg.det(A))
+    print(f"C{n}: |det|={det_a:.0f} LP={lp_val:.2f} "
+          f"ILP={ilp_val} CutLP={cut_val:.2f}")
+    assert np.isclose(cut_val, ilp_val)
+
+# (b) Lasso 对偶证书: 标量精确算例与 5x8 随机算例
+A1, b1, lam1, x1 = 2.0, 3.0, 1.0, 1.0
+r1 = A1 * x1 - b1
+y1 = r1 / max(1.0, abs(A1 * r1) / lam1)
+P1 = 0.5 * r1 * r1 + lam1 * abs(x1)
+D1 = -0.5 * y1 * y1 - b1 * y1
+P1_opt = 0.5 * (2.0 * 1.25 - 3.0) ** 2 + 1.25
+assert np.isclose(P1 - D1, 0.125) and D1 <= P1_opt <= P1
+print(f"1D Lasso: P={P1:.4f} D={D1:.4f} opt={P1_opt:.4f}")
+
+rng = np.random.default_rng(11)
+A2 = rng.standard_normal((5, 8))
+b2 = rng.standard_normal(5)
+lam2 = 0.5
+L2 = float(np.linalg.norm(A2, 2) ** 2)
+x2 = np.zeros(8)
+for k in range(1, 201):
+    g = A2.T @ (A2 @ x2 - b2)
+    z = x2 - g / L2
+    x2 = np.sign(z) * np.maximum(np.abs(z) - lam2 / L2, 0.0)
+    if k in (10, 50, 200):
+        r2 = A2 @ x2 - b2
+        sc = max(1.0, float(np.max(np.abs(A2.T @ r2))) / lam2)
+        y2 = r2 / sc
+        P2 = (0.5 * float(r2 @ r2)
+              + lam2 * float(np.sum(np.abs(x2))))
+        D2 = -0.5 * float(y2 @ y2) - float(b2 @ y2)
+        assert P2 >= D2 - 1e-12
+        print(f"Lasso k={k:3d}: P={P2:.5f} gap={P2-D2:.2e}")
 \end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+C5: |det|=2 LP=2.50 ILP=3 CutLP=3.00
+C6: |det|=0 LP=3.00 ILP=3 CutLP=3.00
+1D Lasso: P=1.5000 D=1.3750 opt=1.3750
+Lasso k= 10: P=0.50439 gap=3.64e-02
+Lasso k= 50: P=0.49296 gap=4.61e-06
+Lasso k=200: P=0.49296 gap=2.22e-16
+\end{verbatim}
+输出精确印证了本章的离散与连续对偶结论：(a) 奇环 $C_5$ 的覆盖矩阵满足 $|\det A_5|=2$（违反全幺模性），LP 松弛值为 $2.50$ 而穷举精确整数最优值为 $3$，存在 $0.50$ 的严格整性间隙；加入 Chv\'atal--Gomory 割 $\sum_{i=0}^4 x_i\ge 3$ 后，新松弛下界精确升至 $3.00$，完全闭合间隙。偶环 $C_6$ 为二分图且关联矩阵全幺模（$|\det A_6|=0$），其 LP 松弛值直接等于整数最优值 $3.00$。(b) 一维 Lasso 在试探点 $x=1$ 处原始值为 $1.5000$，缩放残差所得对偶下界 $D=1.3750$ 恰等于解析最优值 $11/8=1.3750$，证明当前子最优性严格不超过 $0.125$；在 $5\times 8$ 随机 Lasso 问题上，随着软阈值近端梯度迭代推进，由残差实时构造的对偶间隙从 $k=10$ 时的 $3.64\times 10^{-2}$、$k=50$ 时的 $4.61\times 10^{-6}$ 单调压至 $k=200$ 时的双精度极限 $2.22\times 10^{-16}$，提供了无需预知真值的严格停机证书。
+\end{solution}

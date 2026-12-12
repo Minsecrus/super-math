@@ -1,78 +1,190 @@
-\section*{第 16 章}
+% ============================================================================
+% 第 16 章习题全解
+% ============================================================================
+\section*{第~16 章\texorpdfstring{\quad}{ }马尔可夫链采样、扩散动力学与变分推断}
 
 \begin{solution}[\ref{ex:ch16-1}]
-\textbf{自环概率很大时，细致平衡能否单独保证混合？}
+(a) 对恒等转移矩阵 $P=I$，当 $x\neq y$ 时 $\pi(x)P(x,y) = 0 = \pi(y)P(y,x)$，当 $x=y$ 时恒等成立，故对任意正分布 $\pi$ 均满足细致平衡。然而 $P^t = I$，链永远停留在初始状态，永不收敛至 $\pi$。失效的前提是定理~\ref{thm:ch16-spectral-cheeger} 中的\textbf{不可约性}（此时特征值 $\lambda_1=\lambda_2=\cdots=\lambda_n=1$，谱隙 $\gamma_\star = 0$，弛豫时间 $t_{\mathrm{rel}}=\infty$）。
 
-不能。
-恒等矩阵对任意正分布都满足细致平衡，但链一直停在初态，不可约条件失效。
+(b) 目标分布 $\pi=(\frac{1}{4},\frac{3}{4})$，提议对称（$Q_{12}=Q_{21}=1$）。按公式 \eqref{eq:ch16-mh-alpha}：
+\[
+  \alpha_{12} = \min\!\left(1, \frac{3/4}{1/4}\right) = 1,
+  \qquad
+  \alpha_{21} = \min\!\left(1, \frac{1/4}{3/4}\right) = \frac{1}{3}.
+\]
+故转移矩阵为
+\[
+  P = \begin{pmatrix} 0 & 1 \\ 1/3 & 2/3 \end{pmatrix}.
+\]
+由迹 $\Tr(P)=\frac{2}{3}=1+\lambda_2$ 得第二特征值 $\lambda_2 = -\frac{1}{3}$（绝对谱隙 $\gamma_\star = \frac{2}{3}$）。双向平稳流为 $\pi_1 P_{12} = \frac{1}{4}\cdot 1 = \frac{1}{4}$ 与 $\pi_2 P_{21} = \frac{3}{4}\cdot\frac{1}{3} = \frac{1}{4}$，严格相等。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch16-2}]
-\textbf{目标权重为一和三，提议总是切换状态。
-求接受率。}
+(a) 由细致平衡 $\pi_1\cdot 0.01 = \pi_2\cdot 0.03$ 及 $\pi_1+\pi_2=1$，解得平稳分布 $\pi = (\frac{3}{4}, \frac{1}{4})$。由 $\Tr(P)=0.99+0.97=1.96=1+\lambda_2$ 得 $\lambda_2 = 0.96$。记 $p_t := \Prob(X_t=1)$，则一步递推为
+\[
+  p_{t+1} = 0.99 p_t + 0.03(1 - p_t) = 0.03 + 0.96 p_t
+  \implies p_t - \frac{3}{4} = 0.96^t\!\left(p_0 - \frac{3}{4}\right).
+\]
 
-从第一态到第二态的比为三，全接受。
-反向比为三分之一，以三分之一概率接受。
-两个方向的平稳流都为四分之一。
+(b) 从状态 $2$ 出发即 $p_0=0$，故第 $t$ 步总变差距离精确为
+\[
+  \|P^t(2,\cdot) - \pi\|_{\TV}
+  = \left|p_t - \frac{3}{4}\right|
+  = \frac{3}{4}\cdot 0.96^t.
+\]
+令 $\frac{3}{4}\cdot 0.96^t \le 0.05 \iff 0.96^t \le \frac{1}{15}$，取对数（$\ln 0.96 < 0$）得
+\[
+  t \ge \frac{\ln(1/15)}{\ln(0.96)} = \frac{-2.70805\dots}{-0.040822\dots} \approx 66.34,
+\]
+故精确最小步数为 $t = 67$。
+
+(c) 对二态链，中心化指示函数 $g(x) := \mathbf{1}_{\{x=1\}} - \frac{3}{4}$ 恰为对应 $\lambda_2=0.96$ 的右特征向量（$Pg = 0.96 g$），故平稳自相关精确为 $\rho_k = 0.96^k$（$k\ge 0$）。代入积分自相关时间公式：
+\[
+  \tau_{\mathrm{int}}
+  = 1 + 2\sum_{k=1}^\infty 0.96^k
+  = 1 + \frac{2\times 0.96}{1 - 0.96}
+  = \frac{1 + 0.96}{1 - 0.96} = 49.
+\]
+两者含义截然不同：$t_{\mathrm{mix}}$（$67$ 步）刻画从最坏初态消除初始分布偏差所需的\textbf{预热（burn-in）步数}；而 $\tau_{\mathrm{int}}$（$49$ 倍）刻画进入平稳态后因样本正相关导致的\textbf{蒙特卡洛方差膨胀因子}（有效样本量缩为 $N/49$）。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch16-3}]
-\textbf{推导标准高斯 ULA 的平稳方差。}
+(a) 设 $X_0\sim\mathcal{N}(0, v_h)$ 已处于平稳态（$v_h = (1-h/2)^{-1}$，$0<h<2$），令 $a := 1-h\in(-1,1)$。递推 $k$ 步得 $X_k = a^k X_0 + \sqrt{2h}\sum_{j=0}^{k-1} a^{k-1-j}\xi_j$。因 $\xi_j$ 独立于 $X_0$ 且均值为零，平稳自协方差为 $\Cov(X_0, X_k) = a^k \Var(X_0) = a^k v_h$，故滞后 $k$ 自相关精确为 $\rho_k = a^k = (1-h)^k$。利用几何级数（$|a|<1$）：
+\[
+  \tau_{\mathrm{int}}
+  = 1 + 2\sum_{k=1}^\infty a^k
+  = 1 + \frac{2a}{1-a}
+  = \frac{1+a}{1-a}
+  = \frac{2 - h}{h}.
+\]
 
-若方差为 $v$ 且创新项独立，则下一步方差为 $(1-h)^2v+2h$。
-令两者相等并要求 $\vert1-h\vert<1$，解得 $v=1/(1-h/2)$。
+(b) 当 $h = 1.5$ 时，$a = 1 - 1.5 = -\frac{1}{2}$，故
+\[
+  v_{1.5} = \frac{1}{1 - 0.75} = 4,
+  \qquad
+  \tau_{\mathrm{int}} = \frac{2 - 1.5}{1.5} = \frac{1}{3},
+  \qquad
+  \mathrm{ESS} = \frac{N}{\tau_{\mathrm{int}}} = 3N.
+\]
+有效样本量反超实际步数 $3$ 倍，是因为 $a=-0.5<0$ 使相邻样本呈负相关（在原点两侧高频交替振荡），样本均值 $\bar{X}_N$ 的正负涨落相互抵消，从而相对于从同一\emph{错误}分布 $\mathcal{N}(0,4)$ 独立抽样反而具有更小方差。然而它的真实平稳方差已畸变为目标方差的 $4$ 倍，任意二阶统计量（如方差、尾部概率）均严重失真，故依然是极差的采样器。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch16-4}]
-\textbf{验证 ELBO 恒等式。}
+(a) 目标精度矩阵为 $\Lambda = \Sigma^{-1} = \frac{1}{1-\rho^2}\bigl(\begin{smallmatrix} 1 & -\rho \\ -\rho & 1 \end{smallmatrix}\bigr)$，且 $\det\Sigma = 1-\rho^2$。对独立零均值高斯 $q = \mathcal{N}(0, \diag(v_1, v_2))$，套用多元高斯 KL 散度闭式公式：
+\begin{align*}
+  \KL(q\Vert p)
+  &= \frac{1}{2}\Bigl(\Tr(\Lambda\diag(v_1,v_2)) - 2 + \ln\frac{\det\Sigma}{v_1 v_2}\Bigr) \\
+  &= \frac{1}{2}\left(\frac{v_1 + v_2}{1-\rho^2} - \ln v_1 - \ln v_2 + \ln(1-\rho^2) - 2\right).
+\end{align*}
+关于 $v_1,v_2 > 0$ 求偏导并令为零：
+\[
+  \frac{\partial}{\partial v_i}\KL(q\Vert p)
+  = \frac{1}{2}\left(\frac{1}{1-\rho^2} - \frac{1}{v_i}\right) = 0
+  \implies v_1^* = v_2^* = 1 - \rho^2.
+\]
+二阶偏导 $\frac{1}{2v_i^2}>0$ 保证唯一全局极小。代入 $\rho=0.8$ 得 $v_1^*=v_2^* = 1 - 0.64 = 0.36$（恰为给定另一坐标时的条件方差 $\Var(Z_1\mid Z_2)$）。
 
-将联合密度分解为 $p(x)p(z\mid x)$，取 $q$ 期望。
-$\log p(x)$ 可移出期望，剩余为负相对熵。
-需 $q$ 对后验绝对连续并使积分有定义。
+(b) 记 $p_1, p_2$ 为 $p$ 的真实边际密度（本题皆为 $\mathcal{N}(0,1)$）。在前向 KL 中插入乘积 $p_1(z_1)p_2(z_2)$：
+\begin{align*}
+  \KL(p\Vert q_1 q_2)
+  &= \int p(z)\ln\frac{p(z)}{p_1(z_1)p_2(z_2)}\,\dd z
+   + \int p(z)\ln\frac{p_1(z_1)p_2(z_2)}{q_1(z_1)q_2(z_2)}\,\dd z \\
+  &= \KL(p\Vert p_1 p_2) + \KL(p_1\Vert q_1) + \KL(p_2\Vert q_2).
+\end{align*}
+第一项（即互信息 $I(Z_1;Z_2)$）与 $q_1,q_2$ 无关，后两项均为非负 KL 散度，当且仅当 $q_1=p_1, q_2=p_2$ 时同时归零，故前向 KL 极小点精确匹配真实边际方差 $v_1^*=v_2^*=1$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch16-5}]
-\textbf{若二维目标为单位边缘方差、相关系数 $r$ 的中心高斯，求平均场高斯的最优方差。}
-
-设 $\vert r\vert<1$，精度矩阵对角元均为 $1/(1-r^2)$。
-均值的二次型在零处最小。
-独立因子中每个方差 $v$ 的目标项为 $(v/(1-r^2)-\log v)/2$，求导得 $v=1-r^2$。
-相关性强时会低估边缘不确定性。
-
-把目标联合密度记为 $p$，独立近似记为 $q=q_1q_2$。
-上面求解的是变分推断中常用的 $\mathrm{KL}(q\Vert p)$。
-若把两个分布交换位置，答案也随之改变。
-记 $p_1,p_2$ 为真实边缘密度，在对数比中插入它们的乘积，得到
+令同步耦合差过程为 $\Delta_t := X_t - Y_t$。由于两条 SDE 共享同一布朗运动 $W_t$，扩散项 $\sqrt{2}\,\dd W_t$ 在相减时精确抵消，故 $\Delta_t$ 满足绝对连续的随机系数常微分方程：
 \[
-\mathrm{KL}(p\Vert q_1q_2)
-=\mathrm{KL}(p\Vert p_1p_2)
-+\sum_{i=1}^2\mathrm{KL}(p_i\Vert q_i).
+  \frac{\dd}{\dd t}\Delta_t = -\bigl(\grad U(X_t) - \grad U(Y_t)\bigr).
 \]
-第一项与候选无关，后两项在分别取真实边缘时同时为零。
-本题的两个边缘都是标准正态，故换序后的最优方差都是一。
-
-例如取 $r=4/5$，原方向的最优方差只有 $9/25$，恰等于给定另一坐标后的条件方差。
-从几何上看，独立抽取的两坐标无法一起沿高相关的斜向区域移动。
-为了减少落在联合密度很低处的概率，原方向会压缩两个坐标各自的波动范围。
+对欧氏平方距离 $\|\Delta_t\|_2^2$ 求时间导数：
+\[
+  \frac{\dd}{\dd t}\|X_t - Y_t\|_2^2
+  = -2\bigl\langle X_t - Y_t,\; \grad U(X_t) - \grad U(Y_t)\bigr\rangle.
+\]
+因为 $U\in C^2(\R^d)$ 满足 $\Hess U \succeq m I_d$，由微积分基本定理，
+\[
+  \grad U(X_t) - \grad U(Y_t)
+  = \left(\int_0^1 \Hess U\bigl(Y_t + s(X_t-Y_t)\bigr)\,\dd s\right)(X_t - Y_t),
+\]
+代入内积得 $\langle X_t - Y_t, \grad U(X_t)-\grad U(Y_t)\rangle \ge m\|X_t-Y_t\|_2^2$。因此几乎必然成立
+\[
+  \frac{\dd}{\dd t}\|X_t - Y_t\|_2^2 \le -2m\|X_t - Y_t\|_2^2.
+\]
+应用 Gr\"onwall 不等式得 $\|X_t - Y_t\|_2^2 \le e^{-2mt}\|X_0 - Y_0\|_2^2$。两边取期望，并注意 $(X_t, Y_t)$ 构成 $(\rho_t,\nu_t)$ 的一个合法耦合而初值 $(X_0,Y_0)$ 已取最优 $\Wass_2$-耦合（$\E[\|X_0-Y_0\|_2^2]=\Wass_2^2(\rho_0,\nu_0)$），立得
+\[
+  \Wass_2^2(\rho_t, \nu_t)
+  \le \E\bigl[\|X_t - Y_t\|_2^2\bigr]
+  \le e^{-2mt}\,\E\bigl[\|X_0 - Y_0\|_2^2\bigr]
+  = e^{-2mt}\,\Wass_2^2(\rho_0, \nu_0),
+\]
+两边开方即证 $\Wass_2(\rho_t,\nu_t) \le e^{-mt}\Wass_2(\rho_0,\nu_0)$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch16-6}]
-\textbf{结合“以高斯模型分离有效样本量与离散偏差”程序，将步长改成 $1.5$，解释有效样本量为何可能超过实际步数。}
-
-平稳自相关为 $(-1/2)^k$，几何级数给放大因子 $1/3$，故估计均值的渐近有效样本量为步数的三倍。
-用程序可核对方差已升至四，这一增益仅相对于同一偏移分布的独立采样。
-\end{solution}
+自包含验证程序分别用矩阵幂检验不对称提议失衡与细致平衡，以及用 $4000$ 条并行链实测 ULA 在 $h\in\{0.1, 1.0, 1.5\}$ 下的平稳方差与积分自相关时间 $\tau_{\mathrm{int}}$：
 
 \begin{pythoncode}
 import numpy as np
-rng = np.random.default_rng(3)
-x = 2*rng.normal(size=6000)
-avg = np.zeros_like(x)
-for _ in range(500):
-    x = -.5*x+np.sqrt(3)*rng.normal(size=x.size)
-    avg += x/500
-tau = 500*avg.var()/x.var()
-assert abs(x.var()-4.) < .2
-assert abs(tau-1/3) < .04
-assert 500/tau > 500
+
+# (a) 三态直线图不对称提议 MH: 遗漏 vs 补回 Hastings 比率
+pi = np.array([0.2, 0.3, 0.5])
+Q = np.array([[0.0, 1.0, 0.0],
+              [0.5, 0.0, 0.5],
+              [0.0, 1.0, 0.0]])
+
+def build_mh(use_hastings):
+    P = np.zeros_like(Q)
+    for i, j in zip(*np.nonzero(Q)):
+        r = pi[j] / pi[i]
+        if use_hastings:
+            r *= Q[j, i] / Q[i, j]
+        P[i, j] = Q[i, j] * min(1.0, r)
+    P += np.diag(1.0 - P.sum(axis=1))
+    return P
+
+P_bad, P_ok = build_mh(False), build_mh(True)
+flow_ok = pi[:, None] * P_ok
+assert np.allclose(flow_ok, flow_ok.T)
+v_bad = np.linalg.matrix_power(P_bad, 200)[0]
+v_ok = np.linalg.matrix_power(P_ok, 200)[0]
+wrong = np.array([2.0, 6.0, 5.0]) / 13.0
+assert np.allclose(v_bad, wrong) and np.allclose(v_ok, pi)
+eb = float(np.max(np.abs(v_bad - wrong)))
+eo = float(np.max(np.abs(v_ok - pi)))
+print(f"MH bad={np.round(v_bad, 4)} err={eb:.1e}")
+print(f"MH ok ={np.round(v_ok, 4)} err={eo:.1e}")
+
+# (b) 一维标准高斯 ULA: 检验平稳方差与自相关时间 (含 h=1.5)
+rng = np.random.default_rng(166)
+M, T = 4000, 500
+for h in (0.1, 1.0, 1.5):
+    a = 1.0 - h
+    v_th = 1.0 / (1.0 - 0.5 * h)
+    tau_th = (2.0 - h) / h
+    x = np.sqrt(v_th) * rng.normal(size=M)
+    avg = np.zeros(M)
+    sd = np.sqrt(2.0 * h)
+    for _ in range(T):
+        x = a * x + sd * rng.normal(size=M)
+        avg += x / T
+    v_emp = float(x.var())
+    tau_emp = float(T * avg.var() / v_emp)
+    assert abs(v_emp / v_th - 1.0) < 0.08
+    assert abs(tau_emp / tau_th - 1.0) < 0.12
+    print(f"h={h:.1f}: var={v_emp:.3f} (th={v_th:.3f}) "
+          f"tau={tau_emp:.2f} (th={tau_th:.2f})")
 \end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+MH bad=[0.1538 0.4615 0.3846] err=1.5e-15
+MH ok =[0.2 0.3 0.5] err=2.7e-15
+h=0.1: var=1.074 (th=1.053) tau=18.36 (th=19.00)
+h=1.0: var=1.980 (th=2.000) tau=1.00 (th=1.00)
+h=1.5: var=3.911 (th=4.000) tau=0.34 (th=0.33)
+\end{verbatim}
+输出精确验证了全部理论公式：（1）遗漏 Hastings 比率的不对称提议链以 $1.5\times 10^{-15}$ 机器精度收敛至偏差分布 $(2,6,5)/13\approx(0.1538,0.4615,0.3846)$，补回比率后以 $2.7\times 10^{-15}$ 精度收敛至真实目标 $(0.2,0.3,0.5)$；（2）一维高斯 ULA 在 $h=0.1, 1.0, 1.5$ 下实测方差 $(1.074, 1.980, 3.911)$ 与积分自相关时间 $(18.36, 1.00, 0.34)$ 均紧密吻合理论值 $(1.053, 2.000, 4.000)$ 与 $(19.00, 1.00, 0.33)$；特别在 $h=1.5$ 处，$\tau_{\mathrm{int}}=0.34$ 使有效样本量达 $N/0.34\approx 2.94N$，却伴随着接近 $4$ 倍的方差严重失真。
+\end{solution}

@@ -1,72 +1,155 @@
-\section*{第 13 章}
+% ============================================================================
+% 第 13 章习题全解
+% ============================================================================
+\section*{第~13 章\texorpdfstring{\quad}{ }非凸优化、鞍点博弈、黎曼流形与零阶优化}
 
 \begin{solution}[\ref{ex:ch13-1}]
-\textbf{外梯度法对单位双线性博弈的最佳常步长是多少？}
+(1) 对 $f(x,y)=a x y$，算子矩阵为 $a J$，其中 $J=\begin{pmatrix}0 & 1\\ -1 & 0\end{pmatrix}$。外梯度更新为 $z_{k+1}=(I-\eta^2 a^2 I - \eta a J)z_k$，于是
+\[
+  \|z_{k+1}\|_2^2 = \bigl(1 - (a\eta)^2 + (a\eta)^4\bigr)\|z_k\|_2^2.
+\]
+令 $s:=(a\eta)^2 > 0$，收缩因子为 $\phi(s) = 1 - s + s^2 = \bigl(s-\frac{1}{2}\bigr)^2 + \frac{3}{4}$。因此严格收缩 $\phi(s)<1$ 等价于 $0<s<1$，即稳定步长区间为 $0 < \eta < \frac{1}{|a|}$；当 $s=\frac{1}{2}$ 即最优步长 $\eta^* = \frac{1}{\sqrt{2}\,|a|}$ 时，取得最小单步收缩因子 $\frac{3}{4}$。
 
-令 $s=\eta^2$，收缩因子为 $(s-1/2)^2+3/4$，故 $\eta=1/\sqrt2$ 使半径平方每步乘 $3/4$。
+(2) 交替 GDA 迭代矩阵为 $M_{\mathrm{alt}} = \begin{pmatrix}1 & -\eta a \\ \eta a & 1-\eta^2 a^2\end{pmatrix}$，其行列式 $\det M_{\mathrm{alt}} = 1$，特征多项式为 $\lambda^2 - (2-\eta^2 a^2)\lambda + 1 = 0$。当判别式 $(2-\eta^2 a^2)^2 - 4 = \eta^2 a^2(\eta^2 a^2 - 4) < 0$ 即 $0 < \eta < \frac{2}{|a|}$ 时，两特征值为共轭单位模复根，轨道有界。直接代入检验二次型 $Q(x,y):=x^2 + y^2 - \eta a x y$：
+\begin{align*}
+  Q(x^+, y^+)
+  &= (x-\eta a y)^2 + \bigl(y+\eta a(x-\eta a y)\bigr)^2 - \eta a(x-\eta a y)\bigl(y+\eta a(x-\eta a y)\bigr) \\
+  &= x^2 + y^2 - \eta a x y = Q(x,y),
+\end{align*}
+可见 $Q(x,y)$ 精确守恒，当 $0<\eta<\frac{2}{|a|}$ 时为正定椭圆，迫使轨迹永久困于极限环。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch13-2}]
-\textbf{若目标改为 $axy$ 且 $a\ne0$，给出稳定区间。}
+(1) 设 $f$ 为 $\mu$-强凸，取极小点 $x^*$（$f^*=f(x^*)$）。由强凸不等式并配方：
+\begin{align*}
+  f(x) - f^*
+  &\le \langle\grad f(x), x - x^*\rangle - \frac{\mu}{2}\|x - x^*\|_2^2 \\
+  &= \frac{1}{2\mu}\|\grad f(x)\|_2^2 - \frac{1}{2}\left\|\sqrt{\mu}(x-x^*) - \frac{1}{\sqrt{\mu}}\grad f(x)\right\|_2^2
+   \le \frac{1}{2\mu}\|\grad f(x)\|_2^2,
+\end{align*}
+移项即得 $\frac{1}{2}\|\grad f(x)\|_2^2 \ge \mu(f(x)-f^*)$，故强凸必蕴含同常数的 PL 条件。
 
-将 $J$ 换成 $aJ$ 后，平方因子中的 $\eta^2$ 换为 $a^2\eta^2$，所以需 $0<\eta<1/\vert a\vert$。
+(2) 对 $f(t)=t^2+3\sin^2 t$，有 $f^*=f(0)=0$，一阶与二阶导数为
+\[
+  f'(t) = 2t + 3\sin(2t), \qquad
+  f''(t) = 2 + 6\cos(2t).
+\]
+在 $t=\frac{\pi}{2}+k\pi$（$k\in\Z$）处 $f''(t)=-4<0$，故函数在无穷多个区间上严格非凸。然而在 $t\neq 0$ 时利用 $\sin(2t)$ 符号：
+\begin{itemize}
+  \item 当 $|t|\in(0, \frac{\pi}{2}]$ 时，$t$ 与 $\sin(2t)$ 同号（或由 $f'(t)$ 对奇偶性仅看 $t>0$：在 $(0,\frac{\pi}{2}]$ 上 $\sin(2t)\ge 0$，故 $f'(t)\ge 2t$，而 $f(t)\le t^2+3t^2=4t^2$，从而 $\frac{1}{2}(f'(t))^2\ge 2t^2\ge \frac{1}{2}f(t)$）；
+  \item 当 $|t|\in(\frac{\pi}{2}, 3]$ 时，直接检验可知 $f'(t)=2t+3\sin(2t)$ 的最小值发生在 $\cos(2t)=-\frac{1}{3}$ 即 $2t_0 = \pi + \arccos(\frac{1}{3})\approx 4.372$（$t_0\approx 2.186$），此处 $f'(t_0) = 2t_0 - 2\sqrt{2}\approx 1.544 > 0$，故在 $(\frac{\pi}{2}, 3]$ 上 $f'(t)\ge 1.54$ 而 $f(t)\le 12$，得 $\frac{1}{2}(f'(t))^2/f(t) \ge \frac{1.54^2}{24} > 0.09$；
+  \item 当 $|t|>3$ 时，$|f'(t)|\ge 2|t|-3 > |t|$，且 $f(t)\le t^2+3 < \frac{4}{3}t^2$，故 $\frac{1}{2}(f'(t))^2 \ge \frac{1}{2}t^2 > \frac{3}{8}f(t)$。
+\end{itemize}
+综上，$f$ 在整个 $\R$ 上全局满足 $\mu$-PL 条件（至少可取 $\mu = \frac{1}{12} > 0$）。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch13-3}]
-\textbf{解释对不同样本计算快照差的问题。}
-
-若两样本独立，在 $x=\tilde x$ 时两梯度之差均值仍为零，方差却等于两倍样本梯度方差。
-共用样本使差逐次为零，才能得到随距离消失的方差界。
+因为 $i_t, j_t$ 独立且均服从 $\{1,\dots,m\}$ 上的均匀分布，先求期望：
+\[
+  \E[\tilde{v}_t\mid x_t]
+  = \E[\grad f_{i_t}(x_t)] - \E[\grad f_{j_t}(\tilde{x})] + \grad f(\tilde{x})
+  = \grad f(x_t) - \grad f(\tilde{x}) + \grad f(\tilde{x})
+  = \grad f(x_t),
+\]
+故 $\tilde{v}_t$ 仍为无偏估计。然而计算其在 $x_t=\tilde{x}=x^*$ 处的方差时，记单样本梯度在 $x^*$ 处的方差为 $\sigma_*^2 := \E_i\|\grad f_i(x^*)-\grad f(x^*)\|_2^2$（一般严格为正，除非各样本在 $x^*$ 同时梯度为零）。由独立性，两独立随机变量之差的方差等于方差之和：
+\[
+  \E\|\tilde{v}_t - \grad f(x^*)\|_2^2
+  = \E\|\grad f_{i_t}(x^*)\|_2^2 + \E\|\grad f_{j_t}(x^*)\|_2^2
+  = 2\sigma_*^2 > 0!
+\]
+可见独立抽样不但未能消去方差，反而使最优解处的噪声方差加倍为 $2\sigma_*^2$！具体地，若采用定步长 $\eta$，迭代误差平方的期望将在半径 $O(\eta\sigma_*^2/\mu)$ 的噪声球外停滞不前，完全退化为比普通 SGD 方差还差两倍的慢算法。相反，共享同一样本 $i_t$ 时，$\grad f_{i_t}(x_t) - \grad f_{i_t}(\tilde{x})$ 在 $x_t\to\tilde{x}\to x^*$ 时逐样本严格趋于零，结合分量 $L$-光滑性得方差界
+\[
+  \E\bigl\|\grad f_{i_t}(x_t) - \grad f_{i_t}(\tilde{x}) + \grad f(\tilde{x}) - \grad f(x_t)\bigr\|_2^2
+  \le \E\|\grad f_{i_t}(x_t) - \grad f_{i_t}(\tilde{x})\|_2^2
+  \le L^2\|x_t - \tilde{x}\|_2^2,
+\]
+从而梯度方差随迭代点趋近最优点自动熄灭，成就常数步长下的线性收敛。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch13-4}]
-\textbf{验证极分解回缩不会破坏正交性。}
+由 $X\in\operatorname{St}(n,p)$ 与 $Z\in T_X\operatorname{St}(n,p)$，有 $X^T X = I_p$ 且 $X^T Z + Z^T X = 0$。令 $M := I_p + Z^T Z \succ 0$，展开 $(X+Z)^T(X+Z) = X^T X + (X^T Z + Z^T X) + Z^T Z = M$。于是
+\[
+  R_X^{\mathrm{pol}}(Z)^T R_X^{\mathrm{pol}}(Z)
+  = M^{-1/2}(X+Z)^T(X+Z)M^{-1/2}
+  = M^{-1/2} M M^{-1/2} = I_p,
+\]
+严格保持正交性。
 
-将 $(X+Z)^T(X+Z)$ 展开，交叉项由切向条件抵消，余 $I+Z^TZ$。
-左右各乘其正定逆平方根即为单位阵。
+在单位圆 $\operatorname{St}(2,1)$ 上，对 $A=\diag(3,1)$、$v=(\frac{3}{5},\frac{4}{5})^T$，目标 $f(v)=v^T A v = \frac{43}{25}$，单位切向量为 $e=(\frac{4}{5},-\frac{3}{5})^T$。切方向梯度投影为 $\operatorname{grad} f(v) = (2e^T A v)\,e = \frac{48}{25}e$。取步长 $\eta = \frac{25}{192}$ 得切步 $Z = \frac{1}{4}e$（长度 $s=\frac{1}{4}$）：
+\begin{itemize}
+  \item \textbf{极分解/单位化回缩}：$v + \frac{1}{4}e = (\frac{4}{5}, \frac{13}{20})^T$，模长 $\sqrt{1+\frac{1}{16}}=\frac{\sqrt{17}}{4}$，归一化得 $v_{\mathrm{ret}} = \frac{1}{\sqrt{425}}(16, 13)^T$，与起点 $v$ 的旋转角为 $\theta_{\mathrm{ret}} = \arctan(\frac{1}{4})$；
+  \item \textbf{等弧长测地线}：沿单位圆转过弧长 $s=\frac{1}{4}$，终点 $v_{\mathrm{geo}} = v\cos(\frac{1}{4}) + e\sin(\frac{1}{4})$，旋转角 $\theta_{\mathrm{geo}} = \frac{1}{4}$。
+\end{itemize}
+利用 Taylor 展开 $\arctan s = s - \frac{s^3}{3} + O(s^5)$，两角之差为 $|\theta_{\mathrm{geo}}-\theta_{\mathrm{ret}}| = |\frac{1}{4}-\arctan\frac{1}{4}| \approx \frac{1}{3\cdot 64} \approx 5.2\times 10^{-3} = O(s^3)$，严格相差三阶小量。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch13-5}]
-\textbf{证明全列秩矩阵 $B$ 的双线性博弈 $x^TBy$ 可能有多个鞍点，并描述外梯度的极限。}
+鞍点条件为 $F(x,y)=(By, -B^T x)=(0,0)$。因 $B\in\R^{m\times n}$ 列满秩（$\rank B = n < m$），$By=0\iff y=0$，而 $B^T x=0\iff x\in\Null(B^T)$（维数 $m-n\ge 1$）。故鞍点集为仿射子空间 $\mathcal{Z}^* = \Null(B^T)\times\{0\}$，存在无穷多鞍点。
 
-鞍点须满足 $By=0,B^Tx=0$。
-当行数多于列数时 $y=0$ 且 $x$ 可取左零空间任一向量。
-作奇异值分解，各非零奇异方向变成独立的标量博弈。
-取 $0<\eta<1/\lVert B\rVert_2$，这些分量均趋零，初始 $x$ 在左零空间的投影不变。
+作全奇异值分解 $B = U\Sigma V^T$（$U=[U_1, U_2]\in O(m)$，$V\in O(n)$，$\Sigma = \binom{\Sigma_1}{0}$，$\Sigma_1=\diag(\sigma_1,\dots,\sigma_n)$ 且 $\sigma_1\ge\dots\ge\sigma_n>0$，其中 $U_2$ 的列张成 $\Null(B^T)$）。作正交变量变换 $\tilde{x}_1 := U_1^T x\in\R^n$、$\tilde{x}_2 := U_2^T x\in\R^{m-n}$ 与 $\tilde{y} := V^T y\in\R^n$。因 $B^T U_2=0$，每步外梯度更新中 $\tilde{x}_2$ 的梯度分量恒为零，故 $\tilde{x}_2^{(k)}\equiv\tilde{x}_2^{(0)}$ 保持不变，即 $P_{\Null(B^T)} x_k \equiv P_{\Null(B^T)} x_0$！
 
-若各奇异方向的尺度差异很大，收敛到鞍点集合的过程也会分成快慢两段。
-取 $B$ 的两列为 $e_1$ 和 $\epsilon e_2$，其中 $e_i$ 是三维标准基，$0<\epsilon<1$。
-初始第三个坐标 $x_3$ 完全不动。
-步长取 $\eta=1/\sqrt2$，第一对坐标 $(x_1,y_1)$ 的平方和每步乘 $3/4$，第二对的平方和每步乘
-\[
-r=1-\epsilon^2/2+\epsilon^4/4 .
-\]
-两对平方和相加，恰是当前点到鞍点集合的距离平方。
-
-若初始只有第二对的平方和非零，要把距离平方降到原来的十分之一，至少需 $\lceil\log(10)/(-\log r)\rceil$ 步。
-当 $\epsilon$ 趋零，步数渐近于 $2\log(10)/\epsilon^2$。
-此时最大奇异值始终为一，允许的步长区间没有缩小，变化的是最慢方向的收缩率。
+对其余 $n$ 对耦合标量 $(\tilde{x}_{1,j}, \tilde{y}_j)$（$j=1,\dots,n$），目标彻底解耦为 $n$ 个独立的标量双线性博弈 $\sigma_j \tilde{x}_{1,j}\tilde{y}_j$。由习题~\ref{ex:ch13-1}，当 $0<\eta<1/\sigma_1 = 1/\|B\|_2$ 时，每对坐标平方和按因子 $r_j := 1 - \eta^2\sigma_j^2 + \eta^4\sigma_j^4 \in (0,1)$ 严格收缩，从而 $(\tilde{x}_1^{(k)}, \tilde{y}^{(k)})\to(0,0)$，原空间迭代点必线性收敛至唯一极限 $(P_{\Null(B^T)}x_0,\, 0)$。记 $\rho_{\max} := \max_{1\le j\le n}(1-\eta^2\sigma_j^2+\eta^4\sigma_j^4)$，当 $\sigma_n \ll \sigma_1$ 且取 $\eta\approx \frac{1}{\sqrt{2}\sigma_1}$ 时，最慢方向对应最小奇异值 $\sigma_n=\sigma_{\min}(B)$，其单步收缩因子为 $r_n \approx 1 - \frac{1}{2\cond(B)^2}$，故收敛步数按条件数平方 $O(\cond(B)^2\log(1/\varepsilon))$ 增长。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch13-6}]
-\textbf{结合“核对外梯度的半径和单位球上的切向更新”程序，把主成分实验初值换成第二坐标向量，再给第一坐标添加微扰。}
-
-精确初值 $(0,1)$ 的切投影为零，迭代停住。
-将 $(0.001,1)$ 归一化后，第一坐标在附近每步约乘 $1+0.15\cdot4=1.6$。
-增加到五十步可见其逼近一，说明对称初值会掩盖不稳定性。
-\end{solution}
+自包含验证程序同时检验高维两点零阶梯度估计的方差与非线性偏差，以及单位圆主成分驻点加微扰逃逸：
 
 \begin{pythoncode}
 import numpy as np
-a = np.array([3.,1.])
-def ascend(e):
-    v = np.array([e,1.])
-    v /= np.linalg.norm(v)
-    for _ in range(50):
-        g = 2*a*v
-        v += .15*(g-v*(v@g))
-        v /= np.linalg.norm(v)
+
+rng = np.random.default_rng(13)
+
+# (a) 32 维两点 Rademacher 零阶估计: 方差与非线性偏差
+d, m_dir, trials = 32, 64, 1000
+z = rng.choice([-1.0, 1.0], size=(trials, m_dir, d))
+a = np.eye(d)[0]
+g_est = (z @ a)[:, :, None] * z  # 线性目标内积梯度估计
+assert np.allclose(g_est[:, :, 0], 1.0)
+assert np.allclose(((g_est - a) ** 2).sum(axis=2), d - 1)
+avg_err = g_est.mean(axis=1) - a
+emp_mse = float(np.mean(np.sum(avg_err ** 2, axis=1)))
+th_mse = (d - 1) / m_dir
+assert abs(emp_mse - th_mse) < 0.03
+print(f"ZO MSE (d={d},m={m_dir}): emp={emp_mse:.4f} "
+      f"theory={th_mse:.4f}")
+
+# 非线性三次函数在原点处的中心差分二次偏差
+for h in (0.1, 0.05):
+    t = z[:, :, 0]
+    q = ((h * t + (h * t) ** 3)
+         - (-h * t + (-h * t) ** 3)) * t / (2.0 * h)
+    bias = float(np.mean(q) - 1.0)
+    assert np.isclose(bias, h * h)
+    print(f"ZO bias h={h:.2f}: emp={bias:.4f} h2={h*h:.4f}")
+
+# (b) 单位圆 St(2,1) 主成分: 零切梯度驻点 (0,1) vs 微扰逃逸
+eig = np.array([3.0, 1.0])
+def riemann_pca(eps, steps=50):
+    v = np.array([eps, 1.0])
+    v = v / np.linalg.norm(v)
+    for _ in range(steps):
+        g = 2.0 * eig * v
+        v = v + 0.15 * (g - v * float(v @ g))
+        v = v / np.linalg.norm(v)
     return v
-assert np.allclose(ascend(0.), [0.,1.])
-assert ascend(.001)[0] > .999
+
+v_stuck = riemann_pca(0.0)
+v_esc = riemann_pca(1e-3)
+assert np.allclose(v_stuck, [0.0, 1.0])
+assert v_esc[0] > 0.999999
+print(f"PCA eps=0: v=({v_stuck[0]:.4f},{v_stuck[1]:.4f}) "
+      f"val={float(eig @ (v_stuck**2)):.4f}")
+print(f"PCA eps=1e-3: v=({v_esc[0]:.4f},{v_esc[1]:.4f}) "
+      f"val={float(eig @ (v_esc**2)):.4f}")
 \end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+ZO MSE (d=32,m=64): emp=0.4791 theory=0.4844
+ZO bias h=0.10: emp=0.0100 h2=0.0100
+ZO bias h=0.05: emp=0.0025 h2=0.0025
+PCA eps=0: v=(0.0000,1.0000) val=1.0000
+PCA eps=1e-3: v=(1.0000,0.0000) val=3.0000
+\end{verbatim}
+实验结果精确印证了两类核心现象：(a) 在 $d=32$ 维两点 Rademacher 零阶估计中，尽管第 $1$ 个坐标逐次无偏精确为 $1$，其余 $31$ 个正交噪声坐标使单次全向量平方误差恒为 $31$；平均 $m=64$ 个独立方向（耗费 $128$ 次查询）后，$1000$ 组重复试验的经验均方误差为 $0.4791$，紧密吻合理论预测 $31/64=0.4844$；而在三次非线性函数 $x_1+x_1^3$ 上，步长 $h$ 从 $0.10$ 减半至 $0.05$ 使中心差分偏差精确按 $h^2$ 从 $0.0100$ 降至 $0.0025$。(b) 在单位圆主成分最大化问题上，极小特征向量 $(0,1)$ 的切投影梯度恒为零，无微扰时黎曼梯度上升彻底停滞于最小 Rayleigh 商 $1.0000$；一旦向主方向施加 $10^{-3}$ 微扰，该驻点作为流形上的严格鞍点在 $50$ 步内迅速被逃离，精确收敛至最大特征向量 $(1.0000,0.0000)$ 与最大 Rayleigh 商 $3.0000$。
+\end{solution}

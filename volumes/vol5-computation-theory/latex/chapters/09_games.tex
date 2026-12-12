@@ -1,207 +1,513 @@
-\chapter{博弈、机制设计与分布式共识}\label{ch:9}
+% ============================================================================
+% 第 9 章：算法博弈论、机制设计与分布式共识导引
+% ============================================================================
+\chapter{算法博弈论、机制设计与分布式共识导引}\label{ch:9}
 
-\begin{intuition}
-两条路中，一条的时耗等于行驶其上的流量，另一条恒需一小时。
-总流量为一时，人人选第一条是均衡，却让总耗时达到一小时。
-引导一半车辆换路可以降低总成本。
+\begin{intuition}[自私个体、激励规则与容错协议的三重博弈]
+传统算法假设所有计算单元听从中央调度，但在互联网路由、在线拍卖与分布式账本中，每个参与者拥有私有目标甚至恶意动机。本章从三个递进层面刻画多主体交互的数学法则：
+\begin{enumerate}
+  \item \textbf{自私均衡与效率损失}：考虑一条时耗等于流量 $x$ 的直路与一条恒耗时 $1$ 的旁路（总需求 $1$）。自私出行者全走直路构成均衡，总耗时为 $1$；而中央调度分流一半可降至 $3/4$。借助拓扑不动点、$(\lambda,\mu)$-平滑性与无悔学习，我们既能证明均衡存在性，也能以简洁代数不等式精确界定“无政府代价”。
+  \item \textbf{逆向博弈（机制设计）}：与其被动分析既有规则下的效率损失，不如主动设计分配与支付规则，使“如实申报私有估值”成为每个参与者的占优策略（DSIC）。VCG 机制通过外部性定价最大化社会福利，Myerson 理论则用虚拟估值给出收益最大化的精确解析解，Gale--Shapley 算法在无货币转移下实现稳定匹配。
+  \item \textbf{恶意节点与异步共识边界}：当部分参与者不仅自私而且任意作恶（拜占庭故障），或网络消息延迟毫无上界（完全异步）时，协作的底线在哪里？FLP 不可能性证明单次崩溃足以阻止异步确定性共识，而拜占庭裂脑论证则精准锁定了容错阈值 $n\ge 3f+1$。
+\end{enumerate}
 \end{intuition}
 
-\section{偏离与均衡}\label{sec:ch9-games}
+% ----------------------------------------------------------------------------
+\section{策略博弈、Nash 均衡、\texorpdfstring{$\cPPAD$}{PPAD} 与平滑性无悔框架}\label{sec:ch9-equilibria}
+% ----------------------------------------------------------------------------
 
-\begin{definition}[偏离与均衡]\label{def:ch9-games}\idxtarget{idx:ch9-games}
-有限博弈中，给定他人策略，任何单方改动都不能提高期望收益，称为 Nash 均衡。
-\idxtarget{idx:ch9-mixed-strategy}混合策略允许独立随机化。
-\idxtarget{idx:ch9-coarse-correlated-equilibrium}若从联合分布抽取行动，参与者在看到建议前改用任一固定行动均不能获利，称为粗相关均衡。
+\begin{definition}[有限策略博弈、Nash 均衡与粗相关均衡]\label{def:ch9-games}\idxtarget{idx:ch9-games}\idxtarget{idx:ch9-nash-equilibrium}\idxtarget{idx:ch9-mixed-strategy}\idxtarget{idx:ch9-coarse-correlated-equilibrium}
+一个有限 $n$ 人\term{策略式博弈}由参与者集 $[n]$、有限纯策略集 $A_1,\dots,A_n$（记 $A=\prod_{i=1}^n A_i$）与收益函数 $u_i:A\to\R$（或代价函数 $c_i:A\to\R_{\ge 0}$）构成。参与者 $i$ 的\term{混合策略}是 $A_i$ 上的概率分布 $x_i\in\Delta(A_i)$，收益按乘积分布线性延拓为 $u_i(x):=\E_{a\sim\prod_j x_j}[u_i(a)]$。
+\begin{enumerate}
+  \item 称乘积分布 $x=(x_1,\dots,x_n)$ 为\term{混合 Nash 均衡}，若对一切 $i\in[n]$ 及偏离行动 $a_i'\in A_i$ 均有 $u_i(x_i,x_{-i})\ge u_i(a_i',x_{-i})$。
+  \item 称联合分布 $\sigma\in\Delta(A)$ 为\term{$\varepsilon$-粗相关均衡}（$\varepsilon$-CCE，$\varepsilon\ge 0$），若对一切 $i\in[n]$ 及固定偏离行动 $a_i'\in A_i$ 均有
+  \[
+    \E_{a\sim\sigma}\bigl[u_i(a)\bigr]
+    \ge \E_{a\sim\sigma}\bigl[u_i(a_i', a_{-i})\bigr] - \varepsilon.
+  \]
+  当 $\varepsilon=0$ 时称为\term{粗相关均衡}（CCE）。所有混合 Nash 均衡皆为 CCE，反之不成立（联合分布可引入相关性）。
+\end{enumerate}
 \end{definition}
 
-\begin{theorem}[学习到均衡]\label{thm:ch9-games}
-第 $i$ 人在 $T$ 轮中的外部遗憾为
-\[
-  R_i=\max_b\sum_t(u_i(b,a_{-i}^t)-u_i(a^t)) .
-\]
+每个有限策略博弈都存在混合 Nash 均衡，其拓扑根基是组合奇偶性原理——Sperner 引理。
 
-\idxtarget{idx:ch9-empirical-joint-distribution}经验联合分布是误差至多 $\max_i\max(0,R_i/T)$ 的粗相关均衡。
+\begin{lemma}[二维 Sperner 引理与 Brouwer 不动点]\label{lem:ch9-sperner}\idxtarget{idx:ch9-sperner-lemma}
+设大三角形 $T=v_1 v_2 v_3$ 被三角剖分为有限个小三角形（任意两小三角形或无交，或共一顶点，或共一整边）。对剖分的全部顶点赋予颜色 $c(v)\in\{1,2,3\}$，满足\term{Sperner 着色条件}：$c(v_j)=j$（$j=1,2,3$），且落在边 $v_j v_k$ 上的顶点仅取色 $j$ 或 $k$。则必存在奇数个（从而至少一个）三顶点异色的\term{全色小三角形}。
+\end{lemma}
+
+\begin{proof}
+对三角剖分的对偶图作奇偶双计数：把每个小三角形视作节点，在大三角形外部添一个虚拟节点 $v_{\mathrm{out}}$；每当两相邻区域共有一条端点着 $\{1,2\}$ 两色的“门边”时，在对应两节点间连一条边。考察每个内部小三角形 $t$ 在该图中的度数 $\deg(t)$：
+\begin{itemize}
+  \item 若 $t$ 是全色三角形（顶点色 $\{1,2,3\}$），它恰有 $1$ 条 $\{1,2\}$-门边，故 $\deg(t)=1$；
+  \item 若 $t$ 顶点色含 $\{1,2\}$ 但不含 $3$（即两顶一色、一顶另一色），它恰有 $2$ 条 $\{1,2\}$-门边，故 $\deg(t)=2$；
+  \item 若 $t$ 顶点色不含 $1$ 或不含 $2$，则 $\deg(t)=0$。
+\end{itemize}
+再考察虚拟外部节点 $v_{\mathrm{out}}$ 的度数，即大三角形边界上的 $\{1,2\}$-门边总数。在边界 $v_1 v_3$ 与 $v_2 v_3$ 上不含 $\{1,2\}$-边；在底边 $v_1 v_2$ 上，顶点序列起于色 $1$、终于色 $2$，每经过一条 $\{1,2\}$-边颜色恰在 $1$ 与 $2$ 间切换一次，因此底边上 $\{1,2\}$-门边数必为奇数，即 $\deg(v_{\mathrm{out}})$ 为奇数。由握手引理，全体节点的度数和为偶数，而奇度节点恰为 $v_{\mathrm{out}}$ 与全部全色小三角形，故全色小三角形的个数必为奇数。
+\end{proof}
+
+对维数 $d$ 归纳即得一般 $d$-维 Sperner 引理；令网格直径趋于 $0$ 并利用紧致性即推出卷二·第~3 章的 Brouwer 不动点定理：紧凸集 $K\subset\R^d$ 到自身的连续映射必有不动点。由此立证 Nash 均衡存在性。
+
+\begin{theorem}[Nash 均衡存在性定理]\label{thm:ch9-nash-exist}
+任意有限 $n$ 人策略博弈至少存在一个混合 Nash 均衡。
 \end{theorem}
 
 \begin{proof}
-令随机时刻在所有轮次等概率抽取。
-固定偏离 $b$ 的期望增益就是相应差额之和除以 $T$。
-对 $b$ 取最大，再对人取最大即得。
-各轮不需要独立，结论也不要求末轮行动收敛。
+令 $K:=\prod_{i=1}^n \Delta(A_i)$，它是有限维欧氏空间中的非空紧凸集。对策略组合 $x\in K$、参与者 $i$ 及纯行动 $a\in A_i$，定义正向偏离增益 $g_{i,a}(x):=\max\bigl(0,\ u_i(a,x_{-i})-u_i(x)\bigr)$，并构造映射 $F:K\to K$ 为
+\[
+  F_i(x)_a := \frac{x_{i,a} + g_{i,a}(x)}{1 + \sum_{b\in A_i} g_{i,b}(x)},
+  \qquad a\in A_i.
+\]
+因 $g_{i,a}$ 关于 $x$ 连续且非负，分母恒 $\ge 1$，故 $F$ 连续且映 $K$ 入 $K$。由 Brouwer 不动点定理，存在 $x^*\in K$ 使 $F(x^*)=x^*$。固定任一参与者 $i$，记 $S_i:=\sum_{b\in A_i} g_{i,b}(x^*)\ge 0$。若 $S_i>0$，则由不动点方程 $x^*_{i,a}(1+S_i)=x^*_{i,a}+g_{i,a}(x^*)$ 得 $x^*_{i,a} S_i = g_{i,a}(x^*)$。于是对一切支撑集内行动 $a$（即 $x^*_{i,a}>0$）均有 $g_{i,a}(x^*)>0$，即 $u_i(a,x^*_{-i})>u_i(x^*)$。将其按分布 $x^*_i$ 加权平均立得 $u_i(x^*)=\sum_a x^*_{i,a} u_i(a,x^*_{-i}) > u_i(x^*)$，矛盾！因此必有 $S_i=0$，即对所有 $i,a$ 均有 $g_{i,a}(x^*)=0$，故 $x^*$ 为混合 Nash 均衡。
 \end{proof}
 
-\section{均衡存在与效率}\label{sec:ch9-games-1}
+\begin{remark}[从 Sperner 奇偶路到复杂度类 $\cPPAD$]\label{rem:ch9-ppad}
+引理~\ref{lem:ch9-sperner} 的证明天然揭示了搜索复杂度类 $\cPPAD$（Polynomial Parity Arguments on Directed graphs）的本质：将每个小三角形的门边赋以定向，形成一个入度、出度皆不超过 $1$ 的指数级隐式有向图，已知一个起点（入度 $0$、出度 $1$），求另一端汇点或源点（\textsc{End-of-the-Line} 问题）。虽然解保证存在，但双人一般和博弈求精确（乃至多项式精度）混合 Nash 均衡已被证明是 $\cPPAD$-完全问题，在标准密码假设下不存在多项式时间算法。
+\end{remark}
 
-在混合策略乘积单纯形上，给每个坐标加上对应纯行动的正收益改进，再逐人归一化。
-映射连续，卷二第 3 章的 Brouwer 定理给不动点。
-若某人的总改进为正，所有正权行动均严格优于平均，矛盾。
-存在性并未给出高效求解，双人一般和博弈求精确均衡是 PPAD 完全问题。
-\idxtarget{idx:ch9-price-of-anarchy}开头路网成本 $x^2+1-x$ 在一半处取 $3/4$，无政府代价为 $4/3$。
+面对求精确 Nash 均衡的计算壁垒，现代算法博弈论转向两条更具操作性的路径：一是通过\term{无政府代价}（Price of Anarchy）评估均衡的全局效率下界，二是通过分布式\term{无悔学习}在线收敛至粗相关均衡。
 
-\section{外部性付费}\label{sec:ch9-games-2}
+\begin{definition}[$(\lambda,\mu)$-平滑博弈与无政府代价]\label{def:ch9-smooth}\idxtarget{idx:ch9-price-of-anarchy}\idxtarget{idx:ch9-smooth-game}
+在代价最小化博弈中，设社会总代价为 $C(s):=\sum_{i=1}^n c_i(s)$，记社会最优策略组合 $s^*\in\arg\min_{s\in A} C(s)$。博弈的\term{无政府代价}（PoA）定义为最坏均衡代价与社会最优代价之比。称该博弈为\term{$(\lambda,\mu)$-平滑的}（其中 $\lambda>0,\ \mu<1$），若对任意策略组合 $s, s'\in A$ 均成立
+\begin{equation}\label{eq:ch9-smooth}
+  \sum_{i=1}^{n} c_i(s'_i, s_{-i}) \le \lambda\,C(s') + \mu\,C(s).
+\end{equation}
+\end{definition}
 
-准线性私人价值下，VCG 在可行结果中最大化报告总值。
-令参与者支付他缺席时其他人的最大报告总值，减去所选结果中其他人的报告值。
-固定他人报告后，自己的效用等于真实个人价值加他人报告总值，减一个与自己报告无关的常数。
-\idxtarget{idx:ch9-weak-dominance}诚实报告遂为弱占优。
+\begin{theorem}[平滑性拓展定理与仿射路由 $4/3$ 界]\label{thm:ch9-poa-smooth}
+\begin{enumerate}
+  \item 若代价最小化博弈是 $(\lambda,\mu)$-平滑的，则对任意 $\varepsilon$-粗相关均衡 $\sigma\in\Delta(A)$ 均有
+  \begin{equation}\label{eq:ch9-smooth-cce}
+    \E_{s\sim\sigma}\bigl[C(s)\bigr]
+    \le \frac{\lambda}{1-\mu}\,C(s^*) + \frac{n\varepsilon}{1-\mu}.
+  \end{equation}
+  特别地，任意纯 Nash 均衡、混合 Nash 均衡乃至精确 CCE 的无政府代价均不超过 $\frac{\lambda}{1-\mu}$。
+  \item 在非原子自私路由网络中，若每条边 $e$ 的延迟函数均为非负仿射函数 $\ell_e(x)=a_e x + b_e$（$a_e,b_e\ge 0$），则任意 Wardrop 均衡流 $x$ 与社会最优流 $y$ 满足 $C(x)\le \frac{4}{3} C(y)$，且该 $4/3$ 上界紧致。
+\end{enumerate}
+\end{theorem}
 
-\section{共识所需的交集}\label{sec:ch9-games-3}
+\begin{proof}
+(1) 在 $\varepsilon$-CCE 定义中令每位参与者 $i$ 考虑固定偏离至社会最优分量 $s^*_i$，对 $i=1,\dots,n$ 求和并代入平滑条件 \eqref{eq:ch9-smooth}（取 $s'=s^*$）：
+\begin{align*}
+  \E_{s\sim\sigma}\bigl[C(s)\bigr]
+  &= \sum_{i=1}^{n} \E_{s\sim\sigma}\bigl[c_i(s)\bigr]
+   \le \sum_{i=1}^{n} \E_{s\sim\sigma}\bigl[c_i(s^*_i, s_{-i})\bigr] + n\varepsilon \\
+  &\le \lambda\,C(s^*) + \mu\,\E_{s\sim\sigma}\bigl[C(s)\bigr] + n\varepsilon.
+\end{align*}
+将 $\mu\,\E[C(s)]$ 移至左侧并除以 $1-\mu>0$，即得 \eqref{eq:ch9-smooth-cce}。
 
-在 $3f+1$ 人中，两个各含 $2f+1$ 人的集合至少共享 $f+1$ 人。
-若至多 $f$ 人任意偏离，且诚实者同轮不会支持冲突值，同轮不能产生冲突证书。
-跨轮还需锁定规则。
-完全异步消息系统中即便只允许一次崩溃，确定性共识也不能保证所有容许执行都终止。
+(2) 在非原子路由中，每个无穷小出行者在 Wardrop 均衡流 $x$ 下均选用最短时耗路径，故冻结各边延迟为 $\ell_e(x_e)$ 时，将流量改为任意可行流 $y$ 不会降低加权总延迟，即变分不等式 $C(x)=\sum_e x_e\ell_e(x_e)\le \sum_e y_e\ell_e(x_e)$。对任意 $u,v\ge 0$，展开 $(v-u/2)^2\ge 0$ 得 $uv\le v^2+\tfrac14 u^2$；两边乘以 $a_e\ge 0$ 并加 $b_e v$（再用 $b_e u\ge 0$）得逐边平滑不等式（对应 $\lambda=1,\ \mu=1/4$）：
+\[
+  y_e\ell_e(x_e)
+  = a_e y_e x_e + b_e y_e
+  \le a_e y_e^2 + b_e y_e + \frac{1}{4}\bigl(a_e x_e^2 + b_e x_e\bigr)
+  = y_e\ell_e(y_e) + \frac{1}{4}\,x_e\ell_e(x_e).
+\]
+对所有边 $e$ 求和即得 $C(x)\le C(y)+\tfrac14 C(x)$，移项立得 $C(x)\le \frac{4}{3}C(y)$。章首两路网络（$\ell_1(x)=x, \ell_2(x)=1$）在均衡 $x=1$（代价 $1$）与最优 $y=1/2$（代价 $3/4$）处精确达到 $4/3$。
+\end{proof}
 
-\section{为什么加一条路反而更慢}\label{sec:ch9-games-4}
+\begin{example}[反例：Braess 悖论——修筑零耗时捷径反而加剧拥堵]\label{ex:ch9-braess}
+设总需求 $1$ 从起点 $s$ 流向终点 $t$，原路网由两条对称路径构成：上路径 $s\to u\to t$（边时耗依次为 $x, 1$）与下路径 $s\to v\to t$（边时耗依次为 $1, x$）。对称性决定唯一均衡为上下各分流 $1/2$，每位出行者耗时 $1/2+1=3/2$。现从 $u$ 向 $v$ 新建一条恒耗时 $0$ 的单向高架桥，新增路径 $s\to u\to v\to t$。此时若有任何正流量留在旧路 $s\to u\to t$ 或 $s\to v\to t$ 上，则两条可变边中至少有一条流量 $<1$，从而走新路耗时严格小于旧路。因此唯一新均衡是全部流量涌入 $s\to u\to v\to t$，每人耗时暴涨至 $1+0+1=2$！新路网中旧的 $3/2$ 方案依然可行，自私均衡却令社会总耗时恰好恶化 $4/3$ 倍。
+\end{example}
 
-从起点经上点和下点分别到终点，四条边时耗依次为 $x,1,1,x$，其中 $x$ 是该边流量。
-单位总需求均分时两条路线耗时均为 $3/2$。
-现在从上点向下点加零耗时单向通道。
-所有流量走新拼出的两条可变边时，耗时二，单人改走旧路仍需二。
-若仍有一部分走上方旧路，则下方可变边流量小于一，上方旧路的使用者可改用新通道严格缩短时间。
-另一条旧路同理。
-因此新网络的均衡耗时升至二，原来的可行方案却依然存在。
+在原子拥塞博弈（例如有限名出行者各自携带单位整数流量选择一条路径，边 $e$ 负载为 $f_e$ 时延迟为 $\ell_e(f_e)$）中，尽管一般策略博弈未必存在纯 Nash 均衡，拥塞结构却拥有精确势函数，自动保证纯策略均衡存在。
 
-\section{虚拟估值与保留价}\label{sec:ch9-games-5}
+\begin{proposition}[Rosenthal 势函数与原子拥塞博弈纯均衡存在性]\label{prop:ch9-rosenthal}
+在有限原子拥塞博弈中，令策略组合 $s=(s_1,\dots,s_n)$ 下资源（边）$e\in E$ 的使用人数为 $f_e(s):=|\{i\in[n] : e\in s_i\}|$。定义\term{Rosenthal 势函数}
+\[
+  \Phi(s) := \sum_{e\in E} \sum_{k=1}^{f_e(s)} \ell_e(k).
+\]
+则对任意参与者 $i$ 将策略单方由 $s_i$ 改为 $s'_i$，势函数的变化精确等于该参与者的个人代价变化：$\Phi(s'_i,s_{-i})-\Phi(s)=c_i(s'_i,s_{-i})-c_i(s)$。因此 $\Phi$ 在有限策略空间 $A$ 上的全局极小点必为纯 Nash 均衡。
+\end{proposition}
 
-一名买家的价值在 $[0,1]$ 均匀，报出固定价格 $p$ 的收入期望为 $p(1-p)$，最大点是一半。
-对一般密度 $f>0$、分布函数 $F$，若分配概率 $x(v)$ 单调且最低类型效用为零，激励相容给支付 $vx(v)-\int_0^v x(t)\,dt$。
-\idxtarget{idx:ch9-virtual-value}按价值积分并交换次序，收入就是虚拟估值 $v-(1-F(v))/f(v)$ 乘分配概率的期望。
-虚拟估值单调时可选择最大且非负者。
-\idxtarget{idx:ch9-reserve-price}均匀例子里虚拟估值 $2v-1$ 正好在最优保留价处变号。
+\begin{proof}
+参与者 $i$ 从 $s_i$ 换为 $s'_i$ 后，仅对 $e\in s'_i\setminus s_i$ 负载由 $f_e(s)$ 增至 $f_e(s)+1$（势函数新增项 $\ell_e(f_e(s)+1)$），仅对 $e\in s_i\setminus s'_i$ 负载由 $f_e(s)$ 减至 $f_e(s)-1$（势函数减少项 $\ell_e(f_e(s))$），其余边负载不变。相减即得
+\[
+  \Phi(s'_i,s_{-i}) - \Phi(s)
+  = \sum_{e\in s'_i\setminus s_i}\ell_e\bigl(f_e(s)+1\bigr)
+  - \sum_{e\in s_i\setminus s'_i}\ell_e\bigl(f_e(s)\bigr)
+  = c_i(s'_i,s_{-i}) - c_i(s).
+\]
+因 $A$ 有限，$\Phi$ 必在某 $s^*$ 处取全局最小值；任何单方偏离都无法降低 $\Phi$，从而无法降低个人代价，$s^*$ 即为纯 Nash 均衡。
+\end{proof}
 
-\section{稳定与终止}\label{sec:ch9-games-6}
+与求解混合 Nash 均衡的 $\cPPAD$ 困难形成鲜明对比，粗相关均衡可以通过简单的分布式在线学习快速逼近。
 
-双边严格偏好、人数相同且名单完整时，让未匹配者向尚未拒绝自己的最佳对象提议。
-接收方仅保留迄今最好的提议，其余拒绝。
-每一对最多提议一次，所以至多 $n^2$ 次后终止。
-若有人更喜欢某个未配对对象，他早已向该对象提议而被拒，该对象最后的伴侣只会更好，故不存在阻塞对。
-这个终止证明用到了每次提议都会被处理。
-同步系统有处理轮次的上界，异步的 FLP 不可能性讨论的却是无法借超时区分延迟和停机的环境。
+\begin{theorem}[乘法权重无悔学习收敛至粗相关均衡]\label{thm:ch9-mwu-cce}\idxtarget{idx:ch9-empirical-joint-distribution}
+在有限代价博弈的 $T$ 轮重复博弈中，设每轮代价归一化至 $[0,1]$。若参与者 $i$（纯策略数 $m_i=|A_i|$）运行\term{乘法权重更新}（MWU）：初置 $w_a^{(1)}=1$，第 $t$ 轮按 $p_{i,a}^{(t)}=w_a^{(t)}/\sum_b w_b^{(t)}$ 选行动，观测各行动损失 $\ell_a^{(t)}=c_i(a,a_{-i}^{(t)})\in[0,1]$ 后按 $w_a^{(t+1)}=w_a^{(t)} e^{-\eta\ell_a^{(t)}}$ 更新（取 $\eta=\sqrt{2\ln m_i/T}$），则：
+\begin{enumerate}
+  \item 参与者 $i$ 的外部遗憾满足
+  \[
+    R_i(T) := \sum_{t=1}^{T}\langle p_i^{(t)},\ell^{(t)}\rangle
+              - \min_{a^*\in A_i}\sum_{t=1}^{T}\ell_{a^*}^{(t)}
+    \le \sqrt{2 T \ln m_i}.
+  \]
+  \item 若全体参与者均运行无悔策略使 $R_i(T)/T\le \varepsilon$，则各轮乘积分布的时间平均——\term{经验联合分布} $\bar{\sigma}:=\frac{1}{T}\sum_{t=1}^T \prod_{i=1}^n p_i^{(t)}$——必为 $\varepsilon$-粗相关均衡。
+\end{enumerate}
+\end{theorem}
 
-\section{构造与检验}\label{sec:ch9-games-check}
+\begin{proof}
+(1) 记势函数 $\Phi_t:=\sum_{a\in A_i} w_a^{(t)}$（$\Phi_1=m_i$）。对任意 $u\ge 0$ 有初等不等式 $e^{-u}\le 1-u+\tfrac12 u^2$（求导易验），且 $\ell_a^{(t)}\in[0,1]\implies (\ell_a^{(t)})^2\le 1$，故结合 $1+z\le e^z$ 得
+\begin{align*}
+  \Phi_{t+1}
+  &= \sum_{a\in A_i} w_a^{(t)} e^{-\eta\ell_a^{(t)}}
+   \le \Phi_t \sum_{a\in A_i} p_{i,a}^{(t)}
+       \Bigl(1 - \eta\ell_a^{(t)} + \frac{\eta^2}{2}\Bigr) \\
+  &= \Phi_t\Bigl(1 - \eta\langle p_i^{(t)},\ell^{(t)}\rangle + \frac{\eta^2}{2}\Bigr)
+   \le \Phi_t \exp\!\Bigl(-\eta\langle p_i^{(t)},\ell^{(t)}\rangle + \frac{\eta^2}{2}\Bigr).
+\end{align*}
+连乘 $t=1,\dots,T$，并与任意固定行动 $a^*\in A_i$ 的末轮权重作下界夹逼：
+\[
+  \exp\!\Bigl(-\eta\sum_{t=1}^T \ell_{a^*}^{(t)}\Bigr)
+  = w_{a^*}^{(T+1)} \le \Phi_{T+1}
+  \le m_i \exp\!\Bigl(-\eta\sum_{t=1}^T\langle p_i^{(t)},\ell^{(t)}\rangle
+      + \frac{\eta^2 T}{2}\Bigr).
+\]
+两边取对数并除以 $\eta>0$，得 $R_i(T)\le \frac{\ln m_i}{\eta} + \frac{\eta T}{2}$。代入 $\eta=\sqrt{2\ln m_i/T}$ 立得 $R_i(T)\le\sqrt{2T\ln m_i}$。
 
+(2) 按经验联合分布 $\bar{\sigma}$ 抽取行动等价于先均匀随机抽一轮次 $t\in\{1,\dots,T\}$ 再按 $\prod_j p_j^{(t)}$ 独立采样。对任意固定偏离 $a'\in A_i$，
+\[
+  \E_{a\sim\bar{\sigma}}\bigl[c_i(a)\bigr]
+  - \E_{a\sim\bar{\sigma}}\bigl[c_i(a',a_{-i})\bigr]
+  = \frac{1}{T}\sum_{t=1}^T \Bigl(\langle p_i^{(t)},\ell^{(t)}\rangle - \ell_{a'}^{(t)}\Bigr)
+  \le \frac{R_i(T)}{T} \le \varepsilon,
+\]
+故 $\bar{\sigma}$ 恰为 $\varepsilon$-CCE（且结合定理~\ref{thm:ch9-poa-smooth}(1)，平滑博弈中无悔动态的时间平均社会代价自动落入最优解的 $\frac{\lambda}{1-\mu}$ 倍之内）。
+\end{proof}
 
-\begin{pitfall}[联合分布]
-两人协调博弈中同色各得一，异色零。
-两种同色结果各占一半是粗相关均衡，边缘相乘却有一半概率失配。
+% ----------------------------------------------------------------------------
+\section{机制设计：DSIC、VCG 机制、Myerson 最优拍卖与稳定匹配}\label{sec:ch9-mechanism}
+% ----------------------------------------------------------------------------
+
+当每位参与者 $i\in[n]$ 持有私有估值函数 $v_i:\Omega\to\R$（$\Omega$ 为可行分配结果集），机制设计者须规定分配规则 $x$ 与支付规则 $p$，将报价向量 $b=(b_1,\dots,b_n)$ 映至结果 $x(b)\in\Omega$ 及各人支付 $p_i(b)\in\R$。在\term{准线性效用}假设下，参与者 $i$ 的净效用为 $u_i(b)=v_i(x(b))-p_i(b)$。称机制 $(x,p)$ 是\term{占优策略激励相容的}（DSIC），若对一切参与者 $i$、真实估值 $v_i$、虚假报价 $b_i$ 及他人任意报价 $b_{-i}$，诚实报价 $b_i=v_i$ 均为\term{弱占优策略}\idxtarget{idx:ch9-weak-dominance}：
+\[
+  v_i\bigl(x(v_i,b_{-i})\bigr) - p_i(v_i,b_{-i})
+  \ge v_i\bigl(x(b_i,b_{-i})\bigr) - p_i(b_i,b_{-i}).
+\]
+
+\begin{theorem}[VCG 机制的激励相容性与个体理性]\label{thm:ch9-vcg}\idxtarget{idx:ch9-vcg-mechanism}
+在一般社会福利最大化问题中，定义\term{Vickrey--Clarke--Groves（VCG）机制}：
+\begin{align*}
+  x^*(b) &\in \arg\max_{\omega\in\Omega} \sum_{j=1}^{n} b_j(\omega), \\
+  p_i(b) &:= \max_{\omega\in\Omega}\sum_{j\neq i} b_j(\omega)
+            - \sum_{j\neq i} b_j\bigl(x^*(b)\bigr).
+\end{align*}
+则 VCG 机制满足：(1) DSIC（诚实报价弱占优）与社会福利最大化；(2) 若所有估值非负，则满足个体理性（诚实参与者净效用非负）与无正转移（$p_i(b)\ge 0$）。
+\end{theorem}
+
+\begin{proof}
+(1) 固定参与者 $i$ 的真实估值 $v_i$ 与他人任意报价 $b_{-i}$。记 $h_i(b_{-i}):=\max_{\omega\in\Omega}\sum_{j\neq i} b_j(\omega)$，它完全独立于 $b_i$。当参与者 $i$ 申报 $b_i$ 使机制选定结果 $\omega=x^*(b_i,b_{-i})$ 时，其净效用为
+\[
+  u_i(b_i,b_{-i})
+  = v_i(\omega) - p_i(b_i,b_{-i})
+  = \Bigl(v_i(\omega) + \sum_{j\neq i} b_j(\omega)\Bigr) - h_i(b_{-i}).
+\]
+上式括号内恰是诚实报价 $b_i=v_i$ 时机制所要最大化的目标函数 $\sum_{j=1}^n b_j(\omega)$！因此申报 $b_i=v_i$ 使 $x^*(v_i,b_{-i})$ 精准最大化 $u_i(\cdot,b_{-i})$，任何虚假报价都不可能提高 $i$ 的效用，故满足 DSIC。全员诚实报价时，$x^*(v)$ 自然最大化真实社会福利。
+
+(2) 对 $p_i(b)$ 的两项由最大值定义立得 $p_i(b)=h_i(b_{-i})-\sum_{j\neq i}b_j(x^*(b))\ge 0$。诚实报价时，记 $\omega_{-i}^*\in\arg\max_{\omega}\sum_{j\neq i} b_j(\omega)$，因估值非负有 $v_i(\omega_{-i}^*)\ge 0$，结合 $x^*(v_i,b_{-i})$ 的最优性得
+\[
+  u_i(v_i,b_{-i})
+  = \Bigl(v_i(x^*) + \sum_{j\neq i} b_j(x^*)\Bigr) - \sum_{j\neq i} b_j(\omega_{-i}^*)
+  \ge v_i(\omega_{-i}^*) \ge 0.
+\]
+（Clarke 枢轴定价 $p_i(b)$ 具有清晰经济学含义：参与者 $i$ 恰好支付其参与给其他所有参与者带来的社会福利外部性损失。）
+\end{proof}
+
+VCG 机制最大化社会总福利，却未必最大化卖方收益（例如仅 $1$ 名买家时 VCG 永远免费送出物品）。在单参数环境中（每人私有估值是标量 $v_i\ge 0$，获得概率/份额为 $x_i(b)\in[0,1]$），Myerson 完整刻画了全体 DSIC 机制与卖方收益最优拍卖。
+
+\begin{theorem}[Myerson 支付引理与虚拟估值最优拍卖定理]\label{thm:ch9-myerson}\idxtarget{idx:ch9-myerson-lemma}\idxtarget{idx:ch9-virtual-value}\idxtarget{idx:ch9-reserve-price}
+在单参数环境中：
+\begin{enumerate}
+  \item \textbf{Myerson 支付引理}：分配规则 $x$ 存在配套支付规则 $p$ 使 $(x,p)$ 成为 DSIC 机制，当且仅当对每位参与者 $i$ 与固定他人报价 $b_{-i}$，函数 $z\mapsto x_i(z,b_{-i})$ 单调不减。在零报价零支付规范 $p_i(0,b_{-i})=0$ 下，支付规则唯一确定为
+  \begin{equation}\label{eq:ch9-myerson-pay}
+    p_i(b_i,b_{-i})
+    = b_i\,x_i(b_i,b_{-i}) - \int_{0}^{b_i} x_i(z,b_{-i})\,\dd z.
+  \end{equation}
+  \item \textbf{虚拟福利等价与最优拍卖}：设各估值 $v_i$ 独立服从 $[0,\bar{v}_i]$ 上具有连续正密度 $f_i$ 与分布函数 $F_i$ 的分布，定义\term{虚拟估值}（virtual valuation）为
+  \[
+    \varphi_i(v) := v - \frac{1 - F_i(v)}{f_i(v)}.
+  \]
+  则任何规范化 DSIC 机制的期望总收益恒等于期望虚拟社会福利：
+  \begin{equation}\label{eq:ch9-virtual-rev}
+    \E_v\!\left[\sum_{i=1}^n p_i(v)\right]
+    = \E_v\!\left[\sum_{i=1}^n \varphi_i(v_i)\,x_i(v)\right].
+  \end{equation}
+  特别地，若分布\term{正则}（$\varphi_i$ 单调不减），则按逐点最大化 $\sum_i \varphi_i(v_i)x_i(v)$ 分配即得收益最优 DSIC 拍卖；当 $n$ 名买家独立同分布且正则时，单物品最优拍卖恰为附加\term{最优保留价} $r^*=\varphi^{-1}(0)$ 的二价密封拍卖。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 固定 $i$ 与 $b_{-i}$，简记 $x(z):=x_i(z,b_{-i})$ 与 $p(z):=p_i(z,b_{-i})$。若 $(x,p)$ 为 DSIC，则对任意 $0\le z<y$，真实估值为 $z$ 不愿虚报 $y$ 且真实估值为 $y$ 不愿虚报 $z$，写出两条激励相容不等式并整理得“支付差夹逼式”：
+\begin{equation}\label{eq:ch9-pay-sandwich}
+  z\bigl(x(y) - x(z)\bigr) \le p(y) - p(z) \le y\bigl(x(y) - x(z)\bigr).
+\end{equation}
+两端比较直接推出 $(y-z)(x(y)-x(z))\ge 0$，即 $x$ 必单调不减。将区间 $[0,b]$ 均匀分割为 $0=t_0<t_1<\dots<t_m=b$，对每段 $[t_{k-1},t_k]$ 应用 \eqref{eq:ch9-pay-sandwich} 并求和：
+\[
+  \sum_{k=1}^m t_{k-1}\bigl(x(t_k)-x(t_{k-1})\bigr)
+  \le p(b) - p(0)
+  \le \sum_{k=1}^m t_k\bigl(x(t_k)-x(t_{k-1})\bigr).
+\]
+当最大步长趋于 $0$ 时，单调有界函数 $x$ 的上下 Riemann--Stieltjes 和收敛至同一极限 $\int_0^b z\,\dd x(z)$，分部积分即得唯一公式 $p(b)=b x(b)-\int_0^b x(z)\,\dd z$（取 $p(0)=0$）。反之，给定任意单调不减的 $x$ 与由 \eqref{eq:ch9-myerson-pay} 定义的 $p$，对真实估值 $v$ 与任意报价 $b$ 有
+\[
+  u(v) - u(b)
+  = (v-b)x(b) + \int_b^v x(z)\,\dd z
+  = \int_b^v \bigl(x(z) - x(b)\bigr)\,\dd z \ge 0,
+\]
+（无论 $v\ge b$ 还是 $v<b$，被积函数与积分方向同号），故 $(x,p)$ 确为 DSIC。
+
+(2) 固定 $v_{-i}$，对 \eqref{eq:ch9-myerson-pay} 关于 $v_i\sim F_i$ 求期望并由 Fubini 定理交换二重积分次序：
+\begin{align*}
+  \E_{v_i}\bigl[p_i(v_i,v_{-i})\bigr]
+  &= \int_0^{\bar{v}_i} v_i x_i(v) f_i(v_i)\,\dd v_i
+   - \int_0^{\bar{v}_i}\!\left(\int_0^{v_i} x_i(z,v_{-i})\,\dd z\right) f_i(v_i)\,\dd v_i \\
+  &= \int_0^{\bar{v}_i} v_i x_i(v) f_i(v_i)\,\dd v_i
+   - \int_0^{\bar{v}_i} x_i(z,v_{-i})\bigl(1-F_i(z)\bigr)\,\dd z \\
+  &= \int_0^{\bar{v}_i} \Bigl(v_i - \frac{1-F_i(v_i)}{f_i(v_i)}\Bigr)
+     x_i(v) f_i(v_i)\,\dd v_i
+   = \E_{v_i}\bigl[\varphi_i(v_i)\,x_i(v)\bigr].
+\end{align*}
+对 $v_{-i}$ 取期望并对 $i=1,\dots,n$ 求和即得 \eqref{eq:ch9-virtual-rev}。在正则条件下，$\varphi_i$ 单调不减保证“将物品分配给虚拟估值最大且非负者”这一分配规则单调不减，从而由 (1) 可由 DSIC 支付实现；特别地，当买家独立同分布时，$\varphi_i=\varphi$ 相同，最大正虚拟估值者恰是报价最高且超过 $r^*=\varphi^{-1}(0)$ 者，支付式 \eqref{eq:ch9-myerson-pay} 给出跳变点 $\max\bigl(r^*,\max_{j\neq i} b_j\bigr)$，正是带保留价 $r^*$ 的二价拍卖。
+\end{proof}
+
+\begin{example}[VCG 组合拍卖外部性定价与 Myerson 保留价收益跃升]\label{ex:ch9-vcg-myerson}
+\begin{enumerate}
+  \item \textbf{双物品 VCG 组合拍卖}：拍卖两件互补物品 $\{A,B\}$。买家 $0$ 仅对套装 $AB$ 估值 $10$（单件估值为 $0$）；买家 $1$ 仅需 $A$（估值 $6$）；买家 $2$ 仅需 $B$（估值 $7$）。社会福利最大化将 $A$ 授买家 $1$、$B$ 授买家 $2$，总福利 $13>10$。按定理~\ref{thm:ch9-vcg} 计算 Clarke 支付：若买家 $1$ 缺席，最大福利由买家 $0$ 独得 $AB$ 达到 $10$，而实际分配中其余人仅得 $7$，故 $p_1=10-7=3$；同理 $p_2=10-6=4$、$p_0=0$。三人支付和为 $7$，买家 $1,2$ 诚实净效用均为 $3\ge 0$。
+  \item \textbf{均匀分布 Myerson 最优保留价}：设 $2$ 名买家对单件物品的估值独立同分布于 $U[0,1]$（$F(v)=v,\ f(v)=1$）。其虚拟估值 $\varphi(v)=2v-1$ 严格递增，零点给出最优保留价 $r^*=1/2$。若不设保留价（二价拍卖），期望收益为 $\E[\min(v_1,v_2)]=\frac{1}{3}\approx 0.3333$。引入保留价 $r^*=1/2$ 后：两估值皆 $<1/2$（概率 $1/4$）流拍；恰一人 $\ge 1/2$（概率 $1/2$）胜者付 $1/2$；二人皆 $\ge 1/2$（概率 $1/4$）胜者付 $\min(v_1,v_2)$（条件期望 $1/2+\frac{1}{3}\cdot\frac{1}{2}=2/3$）。总期望收益为
+  \[
+    \E[\mathrm{Rev}]
+    = \frac{1}{2}\cdot\frac{1}{2} + \frac{1}{4}\cdot\frac{2}{3}
+    = \frac{5}{12} \approx 0.4167,
+  \]
+  仅凭允许 $1/4$ 概率流拍便将卖方收益精确提升 $25\%$。
+\end{enumerate}
+\end{example}
+
+在无货币转移的配对市场（如住院医师匹配、大学录取）中，激励相容与全局均衡的经典典范是稳定匹配。
+
+\begin{theorem}[Gale--Shapley 稳定匹配定理]\label{thm:ch9-gale-shapley}\idxtarget{idx:ch9-stable-matching}
+设两个等大有限集 $M, W$（$|M|=|W|=n$）中每个主体对异性全体具有严格全序偏好。称完美匹配 $\mu$ \term{稳定}，若不存在\term{阻塞对} $(m,w)$ 使 $m$ 较 $\mu(m)$ 更偏好 $w$ 且 $w$ 较 $\mu(w)$ 更偏好 $m$。\term{延迟接受算法}（每轮任取未匹配的 $m\in M$ 向尚未拒绝过他的最优 $w\in W$ 提议，$w$ 仅暂留所有已收提议中最优者并拒绝其余）必在至多 $n^2$ 次提议内终止，输出一个对所有提议方 $M$ 同时最优的稳定完美匹配。
+\end{theorem}
+
+\begin{proof}
+\textbf{终止与完美性}：每个 $m\in M$ 向每个 $w\in W$ 至多提议一次，故至多 $n^2$ 步终止。一旦某 $w\in W$ 收到提议便始终保持暂配状态且伴侣偏好单调递增。若终止时存在未匹配的 $m\in M$，则 $m$ 必已向全部 $n$ 位 $w\in W$ 提议并遭拒，故所有 $n$ 位 $w\in W$ 均已与其余 $n-1$ 位提议者配对，鸽笼原理矛盾！因此输出必为完美匹配。
+
+\textbf{稳定性}：假设存在 $m\in M$ 与 $w\in W$ 满足 $m$ 较 $\mu(m)$ 更偏好 $w$。按提议次序，$m$ 在向 $\mu(m)$ 提议之前必然已向 $w$ 提议且最终被 $w$ 拒绝；这意味着被拒之时 $w$ 已持有比 $m$ 更优的伴侣，而 $w$ 的暂配对象只会越换越好，故最终伴侣 $\mu(w)$ 严格优于 $m$，$(m,w)$ 不是阻塞对。
+
+\textbf{提议方最优性}：称 $w$ 是 $m$ 的\term{有效伴侣}，若存在至少一个稳定匹配将 $(m,w)$ 配对。反设算法中曾有提议者被其有效伴侣拒绝，取\emph{首次}发生此类拒绝的时刻：$w$ 为暂留 $m'$ 而拒绝了其有效伴侣 $m$（即 $w$ 偏好 $m'$ 胜过 $m$）。设 $\mu^*$ 为包含 $(m,w)$ 的某个稳定匹配，记 $w'=\mu^*(m')$。因 $w'$ 是 $m'$ 的有效伴侣且此前尚无任何有效伴侣拒绝发生，故 $m'$ 必未曾被 $w'$ 拒绝，这意味着 $m'$ 先向 $w$ 提议，即 $m'$ 偏好 $w$ 胜过 $w'=\mu^*(m')$。于是 $(m',w)$ 构成 $\mu^*$ 的阻塞对，矛盾！故算法中无人被有效伴侣拒绝，每位 $m\in M$ 均获得其最优有效伴侣（相应地，每位接收方得到最差有效伴侣）。
+\end{proof}
+
+% ----------------------------------------------------------------------------
+\section{分布式共识：FLP 异步不可能性与 BFT \texorpdfstring{$n\ge 3f+1$}{n >= 3f+1} 下界}\label{sec:ch9-consensus}
+% ----------------------------------------------------------------------------
+
+在分布式系统中，节点间不仅缺乏全局时钟，还可能发生停机崩溃甚至拜占庭恶意篡改。
+
+\begin{definition}[二值分布式共识问题]\label{def:ch9-consensus}
+设 $n$ 个进程 $p_1,\dots,p_n$ 各持初始输入 $v_i\in\{0,1\}$，通过点对点消息通信，各自至多执行一次不可撤销的写决定操作 $d_i\in\{0,1\}$。一个\term{共识协议}须同时满足：
+\begin{enumerate}
+  \item \textbf{一致性（Safety）}：任意两个正常进程若作出决定，必决定相同的值；
+  \item \textbf{有效性（Validity）}：若所有正常进程初始输入同为 $v\in\{0,1\}$，则任何决定值必为 $v$；
+  \item \textbf{终止性（Liveness）}：在一切容许执行中，每个正常进程都在有限步内作出决定。
+\end{enumerate}
+\end{definition}
+
+在\term{完全异步模型}下，消息传递延迟有限但无上界（可被调度器任意重排延迟），进程本地执行速度也无界，因此外部无法用超时区分“崩溃”与“慢节点”。这一看似温和的弱异步假设却导致了分布式计算最著名的不可能性定理。
+
+\begin{theorem}[FLP 异步共识不可能性定理]\label{thm:ch9-flp}\idxtarget{idx:ch9-flp-impossibility}
+在完全异步消息传递模型中，不存在任何确定性共识协议，能够在容忍哪怕单个进程随时崩溃（$f=1$）的前提下同时满足一致性、有效性与终止性。
+\end{theorem}
+
+\begin{proof}
+记系统全局\term{配置}（configuration）$C$ 为全部进程内部状态与在途消息池的快照，单步事件 $e=(p,m)$ 表示进程 $p$ 收到消息 $m$（或空消息 $\varnothing$）并按确定性转移函数更新状态与发出有限条新消息。称配置 $C$ 为\term{$v$-单价的}（$v\in\{0,1\}$），若从 $C$ 出发的所有可达决定配置均决定 $v$；称 $C$ 为\term{双价的}（bivalent），若从 $C$ 出发既可达决定 $0$ 的配置、也可达决定 $1$ 的配置。反设存在满足三性质的 $1$-容错确定性协议。
+
+\textbf{第一步：存在双价初始配置}。依次构造初始输入配置 $I_0=(0,\dots,0), I_1=(1,0,\dots,0),\dots,I_n=(1,\dots,1)$，相邻两配置 $I_{k-1}$ 与 $I_k$ 仅在进程 $p_k$ 的输入上不同。由有效性，$I_0$ 为 $0$-单价、$I_n$ 为 $1$-单价。若所有 $I_j$ 皆单价，必存在 $k\in[n]$ 使 $I_{k-1}$ 为 $0$-单价而 $I_k$ 为 $1$-单价。此时令进程 $p_k$ 在时刻 $0$ 即崩溃静默；由 $1$-容错终止性，其余 $n-1$ 个进程从 $I_{k-1}$ 出发存在一段不含 $p_k$ 步骤的有限决定执行 $\tau$，必决定 $0$。因其余进程在 $I_{k-1}$ 与 $I_k$ 中的初始状态完全相同，$\tau$ 亦是 $I_k$ 的合法执行并决定 $0$，与 $I_k$ 为 $1$-单价矛盾！故必存在双价初始配置 $C_0$。
+
+\textbf{第二步：双价保持引理}。断言：对任意双价配置 $C$ 与任意在 $C$ 中可执行的待投递事件 $e=(p,m)$，存在有限事件序列 $\sigma$（不含 $e$）使配置 $e(\sigma(C))$ 仍为双价。
+
+反设不然：记 $\mathcal{S}$ 为从 $C$ 出发不执行 $e$ 可达的全部配置之集，记 $\mathcal{D}:=\{e(S) : S\in\mathcal{S}\}$。假设 $\mathcal{D}$ 中全部配置均为单价。首先，$\mathcal{D}$ 必同时包含 $0$-单价与 $1$-单价配置：因 $C$ 双价，存在执行 $\rho$ 到达某 $0$-单价配置 $E_0$；若 $\rho$ 含事件 $e$，则紧随 $e$ 之后的配置属 $\mathcal{D}$ 且必为 $0$-单价（若它双价或 $1$-单价则矛盾）；若 $\rho$ 不含 $e$，则 $E_0\in\mathcal{S}$ 且 $e(E_0)\in\mathcal{D}$ 为 $0$-单价。同理 $\mathcal{D}$ 含 $1$-单价配置。由 $\mathcal{S}$ 的步进连通性，必存在一步相邻配置 $S_0, S_1\in\mathcal{S}$（$S_1=e'(S_0)$，$e'=(p',m')\neq e$），使得不失一般性 $D_0:=e(S_0)$ 为 $0$-单价而 $D_1:=e(S_1)$ 为 $1$-单价。分两种情形导出矛盾：
+\begin{itemize}
+  \item \textbf{情形一（$p'\neq p$）}：两个不同进程的事件互相独立且可交换，故 $D_1 = e(e'(S_0)) = e'(e(S_0)) = e'(D_0)$。于是 $1$-单价配置 $D_1$ 从 $0$-单价配置 $D_0$ 可达，矛盾！
+  \item \textbf{情形二（$p'=p$）}：令进程 $p$ 在配置 $S_0$ 处崩溃停机。由 $1$-容错终止性，存在一段完全不含进程 $p$ 步骤的有限执行 $\tau$ 从 $S_0$ 到达某个已作出决定 $v\in\{0,1\}$ 的配置 $A=\tau(S_0)$。因为 $\tau$ 与进程 $p$ 的所有事件完全互不干扰而可交换，故 $\tau$ 在 $D_0=e(S_0)$ 与 $D_1=e(e'(S_0))$ 上皆可执行，分别抵达配置 $\tau(D_0)=e(A)$ 与 $\tau(D_1)=e(e'(A))$。前者自 $0$-单价 $D_0$ 可达故决定 $0$，后者自 $1$-单价 $D_1$ 可达故决定 $1$，但二者均延伸自已决定 $v$ 的配置 $A$，迫使 $0=v=1$，矛盾！
+\end{itemize}
+
+\textbf{第三步：构造永不终止的公平执行}。从双价初始配置 $C_0$ 出发，将全部在途消息与进程轮询组织为先进先出队列。每轮取出队首事件 $e$，调用第二步执行有限步 $\sigma$ 后投递 $e$，使新配置仍保持双价。由此构造的无穷执行中零个进程崩溃、每条在途消息都在有限步内送达，是完全合法的公平容许执行，但系统永久停留在双价态，永远无法作出决定，与终止性矛盾。
+\end{proof}
+
+面对 FLP 壁垒，现实分布式协议通过引入随机化（Ben-Or 等概率终止协议）或部分同步假设（存在未知全局稳定时间 GST 后消息有界送达，如 Raft、PBFT 与 HotStuff）绕开不可能性。然而，一旦允许至多 $f$ 个节点呈现任意恶意行为（\term{拜占庭故障}），即便在部分同步模型下仍存在严格的节点数阈值。
+
+\begin{theorem}[拜占庭容错共识的 $n\ge 3f+1$ 下界与法定人数交集]\label{thm:ch9-bft}\idxtarget{idx:ch9-byzantine-fault-tolerance}
+在部分同步（或异步）网络中容忍至多 $f\ge 1$ 个拜占庭故障节点的共识协议：
+\begin{enumerate}
+  \item \textbf{裂脑下界}：当总节点数 $n\le 3f$ 时，不存在任何协议同时满足一致性、有效性与终止性。
+  \item \textbf{法定人数充分条件}：当 $n=3f+1$ 时，取证书法定人数（quorum）大小为 $q=2f+1$，既保证 $f$ 个恶意节点静默时其余 $n-f=2f+1$ 个诚实节点仍能推动活性，又保证任意两个法定人数 $Q_1,Q_2$ 的交集 $|Q_1\cap Q_2|\ge f+1$ 中至少含 $1$ 个诚实节点，从而封堵同轮双花冲突。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 反设存在 $n\le 3f$ 的正确协议。将全体节点划分为三个非空无交子集 $A,B,C$，使 $1\le |A|,|B|,|C|\le f$（对 $n\le 3f$ 恒可行，若 $n<3$ 则 $f\ge 1$ 更显然）。构造三个场景：
+\begin{itemize}
+  \item \textbf{场景 $\mathcal{E}_0$}：$A\cup C$ 诚实且输入全为 $0$，$B$ 全部静默崩溃（$|B|\le f$）。由有效性（或结合 $B$ 初始亦为 $0$ 的不可区分性）与终止性，$A$ 在有限时间内决定 $0$。
+  \item \textbf{场景 $\mathcal{E}_1$}：$B\cup C$ 诚实且输入全为 $1$，$A$ 全部静默崩溃（$|A|\le f$）。对称地，$B$ 在有限时间内决定 $1$。
+  \item \textbf{场景 $\mathcal{E}_{\mathrm{split}}$（裂脑攻击）}：$A$ 诚实输入 $0$，$B$ 诚实输入 $1$，$C$ 为拜占庭恶意集合（$|C|\le f$）。网络延迟 $A$ 与 $B$ 之间的全部消息，同时 $C$ 对 $A$ 完整模拟 $\mathcal{E}_0$ 中的诚实行为，对 $B$ 完整模拟 $\mathcal{E}_1$ 中的诚实行为。在 $A$ 与 $B$ 间的消息抵达之前，$A$ 的本地视图与 $\mathcal{E}_0$ 无法区分，必决定 $0$；$B$ 的本地视图与 $\mathcal{E}_1$ 无法区分，必决定 $1$！两个诚实组作出矛盾决定，破坏一致性。
+\end{itemize}
+
+(2) 当 $n=3f+1$ 且 $q=2f+1$ 时，若至多 $f$ 个节点拒绝响应，剩余诚实节点数至少为 $n-f=2f+1=q$，总能凑齐法定人数。同时，对任意两个大小均为 $2f+1$ 的子集 $Q_1,Q_2\subseteq [n]$，容斥不等式给出
+\[
+  |Q_1\cap Q_2| = |Q_1| + |Q_2| - |Q_1\cup Q_2|
+  \ge 2(2f+1) - (3f+1) = f+1.
+\]
+由于拜占庭节点至多 $f$ 个，交集 $Q_1\cap Q_2$ 中必至少包含 $1$ 个诚实节点；只要诚实节点遵守“同一轮次（视图）绝不对两个冲突提议签名”的局部约束，同轮内绝不可能同时形成两份冲突的 $q$-签名证书（跨轮次一致性则由 PBFT/HotStuff 的锁定时序规则进一步保障）。
+\end{proof}
+
+\begin{example}[四节点容错 $f=1$ 与三节点裂脑的鲜明对比]\label{ex:ch9-bft-4node}
+设 $f=1$（允许 $1$ 个节点任意作恶）。当 $n=3$（节点 $\{A,B,C\}$）时，每个法定人数至多取 $q=2$（否则 $1$ 节点离线即停摆）；若恶意节点 $C$ 同时向 $A$ 签名确认值 $0$、向 $B$ 签名确认值 $1$，并阻断 $A,B$ 间通信，则 $\{A,C\}$ 与 $\{B,C\}$ 各自形成合法 $2$-证书，交集仅含恶意节点 $C$，系统发生不可逆裂脑。一旦扩充至 $n=4$（$3f+1=4$）并取 $q=3$（$2f+1=3$）：任意 $1$ 节点停机时其余 $3$ 个诚实节点仍可出块；任意两个 $3$-证书的交集至少含 $3+3-4=2$ 个节点，其中至少 $1$ 个必为诚实节点，同轮内不可能同时签出两个矛盾证书。
+\end{example}
+
+\begin{pitfall}[均衡概念与分布式安全性的两类经典混淆]
+\begin{enumerate}
+  \item \textbf{将粗相关均衡（CCE）误当作相关均衡或边缘乘积均衡}：CCE 仅要求参与者在\emph{看到随机建议之前}不愿换为固定行动；在习题~\ref{ex:ch9-3} 的剪刀石头布联合分布中，一旦允许看到建议后再按条件改换行动，双方皆可严格获利，同时边缘分布的独立乘积也不再保持相关性收益。
+  \item \textbf{仅凭同轮法定人数交集即误以为解决跨轮 BFT 共识}：定理~\ref{thm:ch9-bft}(2) 的 $|Q_1\cap Q_2|\ge f+1$ 仅保证同一视图内不出现冲突证书；若视图超时切换时未记录“已锁定（locked）高视图证书”，新主节点仍可能推翻上一视图已被部分节点提交的值。
+\end{enumerate}
 \end{pitfall}
 
-\begin{masterbox}[前后联系]
-第 8 章的竞争比与这里的平均遗憾采用不同基准。
-连续动作下的在线更新可对照卷六第 12 章。
+% ----------------------------------------------------------------------------
+\section{算法镜像：Python 机制设计、Braess 路由与无悔博弈实验}\label{sec:ch9-code-mirror}
+% ----------------------------------------------------------------------------
+
+本节用 Python 与 NumPy 在同一自包含脚本中验证本章四大核心定理：（1）含两件物品、三名买家的 VCG 组合拍卖与 Clarke 外部性定价，并穷举虚报检验 DSIC；（2）$2$ 名独立同分布 $U[0,1]$ 买家的 Myerson 最优保留价 $r^*=0.5$ 收益跃升（对比精确解析值 $1/3$ 与 $5/12$）；（3）Braess 路网加边前后的 Wardrop 均衡求解与耗时恶化；（4）非对称 $3\times 3$ 博弈上双方运行 MWU 无悔学习 $T=4000$ 轮后外部遗憾与经验联合分布 CCE 误差实测。
+
+\begin{codemirror}[Python VCG、Myerson 保留价、Braess 路由与 MWU 无悔收敛]
+\begin{pythoncode}
+import numpy as np
+
+# 1. VCG 组合拍卖: 两件物品 A 与 B 的最优分配与定价
+def eval_val(i, got_a, got_b, vals):
+    return vals[i][(got_a, got_b)]
+
+def vcg_solve(vals, skip=None):
+    best_w, best_alloc = -1, None
+    owners = [i for i in range(len(vals)) if i != skip]
+    for oa in owners:
+        for ob in owners:
+            w = sum(eval_val(i, i == oa, i == ob, vals)
+                    for i in owners)
+            if w > best_w:
+                best_w, best_alloc = w, (oa, ob)
+    return best_w, best_alloc
+
+# 买家0 只要套装 AB(10); 买家1 要 A(6); 买家2 要 B(7)
+vals = [
+    {(0, 0): 0, (1, 0): 0, (0, 1): 0, (1, 1): 10},
+    {(0, 0): 0, (1, 0): 6, (0, 1): 0, (1, 1): 6},
+    {(0, 0): 0, (1, 0): 0, (0, 1): 7, (1, 1): 7},
+]
+tot_w, alloc = vcg_solve(vals)
+pays = []
+for i in range(3):
+    w_no_i, _ = vcg_solve(vals, skip=i)
+    others = tot_w - eval_val(
+        i, i == alloc[0], i == alloc[1], vals)
+    pays.append(w_no_i - others)
+# 检验买家 1 任意虚报 A 的估值均无法超越诚实效用 6 - 3 = 3
+u_true = 6 - pays[1]
+for bid in range(13):
+    v2 = [dict(d) for d in vals]
+    v2[1] = {(0, 0): 0, (1, 0): bid, (0, 1): 0, (1, 1): bid}
+    w2, a2 = vcg_solve(v2)
+    w_no1, _ = vcg_solve(v2, skip=1)
+    v1_got = eval_val(1, a2[0] == 1, a2[1] == 1, v2)
+    p1 = w_no1 - (w2 - v1_got)
+    u_bid = (6 if a2[0] == 1 else 0) - p1
+    assert u_bid <= u_true
+print(f"VCG: alloc={alloc} W={tot_w} pays={pays}")
+
+# 2. Myerson 保留价对比: 2 名独立同分布 U(0,1) 买家
+rng = np.random.default_rng(2026)
+v = rng.random((200_000, 2))
+hi = np.max(v, axis=1)
+lo = np.min(v, axis=1)
+revs = {}
+for r in (0.0, 0.3, 0.5, 0.7):
+    pay = np.where(hi >= r, np.maximum(lo, r), 0.0)
+    revs[r] = float(np.mean(pay))
+assert revs[0.5] > revs[0.0] and revs[0.5] > revs[0.7]
+print(f"Myerson r=0.0:{revs[0.0]:.4f} r=0.3:{revs[0.3]:.4f}")
+print(f"Myerson r=0.5:{revs[0.5]:.4f} r=0.7:{revs[0.7]:.4f}")
+
+# 3. Braess 路由均衡: 投影梯度极小化势函数
+def braess_eq(shortcut):
+    # 路径流 f = [上旧路, 下旧路, 捷径], 总和为 1
+    f = np.array([0.5, 0.5, 0.0])
+    for t in range(1, 400):
+        # 各路径延迟: s->u 流量 f0+f2, v->t 流量 f1+f2
+        c = np.array([
+            (f[0] + f[2]) + 1.0,
+            1.0 + (f[1] + f[2]),
+            (f[0] + f[1] + 2 * f[2]) if shortcut else 9.0,
+        ])
+        best = int(np.argmin(c))
+        e = np.zeros(3); e[best] = 1.0
+        f = f + (2.0 / (t + 2.0)) * (e - f)
+    c = np.array([(f[0] + f[2]) + 1.0, 1.0 + (f[1] + f[2]),
+                  (f[0] + f[2]) + (f[1] + f[2])])
+    return float(np.dot(f, c)), f
+
+t_old, _ = braess_eq(False)
+t_new, _ = braess_eq(True)
+assert abs(t_old - 1.5) < 1e-3 and abs(t_new - 2.0) < 1e-3
+print(f"Braess: old={t_old:.4f} new={t_new:.4f} "
+      f"ratio={t_new/t_old:.4f}")
+
+# 4. MWU 无悔学习收敛至粗相关均衡 (非对称双人代价博弈)
+C1 = np.array([[0.2, 0.9, 0.4],
+               [0.8, 0.1, 0.6],
+               [0.3, 0.7, 0.5]])
+C2 = np.array([[0.6, 0.2, 0.8],
+               [0.3, 0.9, 0.1],
+               [0.7, 0.4, 0.5]])
+T = 4000
+eta = np.sqrt(2.0 * np.log(3.0) / T)
+w1, w2 = np.ones(3), np.ones(3)
+joint = np.zeros((3, 3))
+for _ in range(T):
+    p1, p2 = w1 / w1.sum(), w2 / w2.sum()
+    joint += np.outer(p1, p2)
+    l1, l2 = C1 @ p2, C2.T @ p1
+    w1 *= np.exp(-eta * l1)
+    w2 *= np.exp(-eta * l2)
+joint /= T
+reg1 = float(np.sum(joint * C1) - np.min(C1 @ joint.sum(0)))
+reg2 = float(np.sum(joint * C2) - np.min(C2.T @ joint.sum(1)))
+bnd = float(np.sqrt(2.0 * np.log(3.0) / T))
+assert reg1 <= bnd + 1e-9 and reg2 <= bnd + 1e-9
+print(f"MWU T={T}: eps1={reg1:.4f} eps2={reg2:.4f} "
+      f"bnd={bnd:.4f}")
+\end{pythoncode}
+\end{codemirror}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+VCG: alloc=(1, 2) W=13 pays=[0, 3, 4]
+Myerson r=0.0:0.3321 r=0.3:0.3863
+Myerson r=0.5:0.4155 r=0.7:0.3636
+Braess: old=1.5000 new=2.0000 ratio=1.3333
+MWU T=4000: eps1=0.0049 eps2=0.0072 bnd=0.0234
+\end{verbatim}
+四组数值结果与理论预测精确吻合：VCG 将两件物品分给买家 $1,2$（福利 $13$），二人分别支付外部性损失 $3$ 与 $4$（合 $7$），穷举虚报验证零套利空间；在 $20$ 万次独立采样下，二价拍卖加入 Myerson 最优保留价 $r^*=0.5$ 使卖方期望收益从无保留价的 $0.3321$（理论 $1/3\approx 0.3333$）跃升至 $0.4155$（理论 $5/12\approx 0.4167$），显著优于 $r=0.3$（$0.3863$）与 $r=0.7$（$0.3636$）；Braess 路网加入零耗时捷径后，均衡延迟精确从 $1.5000$ 恶化至 $2.0000$（比值 $1.3333=4/3$）；而在非对称双人博弈中，$T=4000$ 轮 MWU 产生的经验联合分布以 $\varepsilon_1=0.0049, \varepsilon_2=0.0072$（远低于理论最坏界 $\sqrt{2\ln 3/T}=0.0234$）收敛为粗相关均衡。
+
+\begin{masterbox}[多维视角与跨卷贯通：从拓扑不动点到优化对偶与容错边界]
+本章将博弈、经济与分布式系统纳入同一套严谨数学工具之中：
+\begin{enumerate}
+  \item \textbf{拓扑与复杂度接口}：Sperner 奇偶性引理连接卷二·第~3 章的 Brouwer 不动点定理与第~11 章的搜索复杂度类 $\cPPAD$，解释了“存在性由奇偶性保证、精确计算却指数困难”的深层分离。
+  \item \textbf{在线学习与近似接口}：MWU 无悔学习是卷六·第~12 章在线凸优化与镜像下降的离散特例；它与 $(\lambda,\mu)$-平滑性的合体，将第~8 章的静态最坏分析升级为分布式自私动态的全局效率保证。
+  \item \textbf{组合与逻辑接口}：Gale--Shapley 稳定匹配与第~7 章二分图匹配、第~8 章拟阵增广共享偏序格结构；而 FLP 异步双价论证与拜占庭裂脑构造，本质上是通过不可区分性（indistinguishability）构造对抗模型，与第~10 章的模型论及第~14 章密码协议不可区分性一脉相承。
+\end{enumerate}
 \end{masterbox}
 
-\begin{codemirror}[在离散网格上核算路网成本]
-\begin{pythoncode}
-from fractions import Fraction as F
-def cost(x):
-    return x*x+1-x
-x = min((F(i,100) for i in range(101)),key=cost)
-assert x == F(1,2)
-assert cost(1)/cost(x) == F(4,3)
-\end{pythoncode}
-\end{codemirror}
-
-
-\section{猜拳时能否听完建议再改主意}\label{sec:ch9-games-case}
-
-两名玩家同时出石头、布或剪刀，分别记为 $0,1,2$。
-胜者得一分，负者失一分，平局不得分。
-中间人从三个有序对 $(0,1),(1,0),(2,2)$ 中等概率抽一个，将第一个数私下告诉甲，第二个数私下告诉乙。
-双方都照做时，甲的得分依次为负一、一、零，乙的得分相反。
-两人各自看到三种建议的频率也完全均匀。
-
-
-若甲在抽签以前就要决定是否放弃建议，改成始终出某个固定动作，乙依旧会等概率出三种手势。
-无论甲选哪个动作，胜负平各占三分之一，期望仍为零。
-乙的情况相同。
-固定的随机混合也只是这三个零的加权平均。
-由此，这个三点联合分布满足双方的全部粗相关均衡约束。
-
-
-若可以先看手中的建议再决定，甲拿到石头就知道乙一定拿到布。
-只把这一种建议改为剪刀，甲在这个事件上的收益便从负一跃至一。
-事件概率为三分之一，所以单这一项改动就使无条件期望增加 $2/3$。
-把这种检验写成公式，令 $p_{ij}$ 为建议对的概率，$u$ 为甲的收益，收到 $i$ 后改出 $a$ 的无条件增益为
-
-\[\sum_j p_{ij}\bigl(u(a,j)-u(i,j)\bigr).\]
-
-相关均衡要求每一项这样的偏离增益都非正。
-这里连最优的完整应对表也能写出。
-甲收到零时改出二，收到一时遵从，收到二时改出零。
-每次都赢，平均增益恰为一。
-由于联合分布交换两人后不变，乙单方面也能做到同样的事。
-判断偏离时固定了对手的行为，不能把两人各自得到的一分相加当作实际总收益。
-
-
-程序把一张应对表编码为长三的元组，逐一计算全部 $3^3$ 张表的收益。
-用三次抽签的得分总和避免分数运算，再把输入换成九种手势对等概率出现的情形。
-两种输入给出的单人频率相同，第二种输入中建议对对手动作没有预测力，所有应对表的期望都退回零。
-若只记录两个玩家各自出了多少次石头、布和剪刀，事后便无法区分这两类行为。
-
-\begin{codemirror}[穷举固定偏离与按建议偏离]
-\begin{pythoncode}
-from itertools import product
-I = range(3)
-samples = [(0,1),(1,0),(2,2)]
-def payoff(x,y):
-    return (0,1,-1)[(x-y)%3]
-def total(rule,pairs):
-    return sum(payoff(rule[i],j)
-               for i,j in pairs)
-for pairs in (samples,[(b,a) for a,b in samples]):
-    assert total((0,1,2),pairs) == 0
-    assert all(total((a,)*3,pairs)==0 for a in I)
-    assert total((2,1,2),pairs) == 2
-    rules = product(I,repeat=3)
-    assert max(total(r,pairs) for r in rules)==3
-    assert total((2,1,0),pairs) == 3
-independent = list(product(I,repeat=2))
-for r in product(I,repeat=3):
-    assert total(r,independent) == 0
-\end{pythoncode}
-\end{codemirror}
-
-\section{从每条边的不等式得到整个路网的效率界}\label{sec:ch9-extension}
-
-若每条路段的时耗都是流量的非负仿射函数，开头两条平行路给出的 $4/3$ 能否被更复杂的路网超过？
-设有若干对起点与终点，每对之间有固定需求，可沿有限条简单路径任意分流。
-每个出行者所占流量可以忽略，他比较路线时视当前时耗为定值。
-边 $e$ 上流量为 $x_e$，时耗为 $\ell_e(x_e)=a_e x_e+b_e$，其中 $a_e,b_e\ge0$。
-总耗时记作
-
-\[C(x)=\sum_e x_e\ell_e(x_e).\]
-
-令 $x$ 为均衡流，即每对起终点之间所有承载正流量的路径都具有该对的最小时耗。
-冻结各边在 $x$ 处的时耗，改用任何满足同样需求的路径分配 $y$，每批车的每单位流量至少要付原先的最小时耗，因此总成本不会降低。
-对各批车求和，再将每条路径的费用按经过的边拆开，就有
-
-\[C(x)\le\sum_e y_e\ell_e(x_e).\]
-
-右侧中每条边的流量与定价取自两套方案。
-要把它们分开，对任意 $u,v\ge0$ 展开 $(v-u/2)^2\ge0$ 得 $uv\le v^2+u^2/4$。
-乘以斜率 $a$ 并在两侧加上 $bv$，便有
-
-\[v\ell(u)\le v\ell(v)+u\ell(u)/4.\]
-
-最后一步还用了 $bu\ge0$。
-取 $u=x_e,v=y_e$ 逐边求和，再把右端的 $C(x)/4$ 移回左端，得到 $3C(x)/4\le C(y)$。
-令 $y$ 为社会最优流，若其成本为正便得到所求比值上界，若成本为零则均衡成本也必须为零。
-
-例如单位需求在三条平行路上分配，时耗分别为 $2u,3u,1$。
-均衡流为 $(1/2,1/3,1/6)$，三路等时，总成本为一。
-若前两路分别走 $s,t$，总成本为 $2s^2+3t^2+1-s-t$。
-配方得最小点 $s=1/4,t=1/6$，两个流量均非负，也满足总需求约束 $s+t\le1$，成本为 $19/24$。
-这次效率比值为 $24/19$，严格小于上界。
-原因可以追到常数边，在均衡中仍有车走它，估计时多加了正的 $bu/4$。
-开头的两路例子里常数边的均衡流量为零，可变边的最优流量恰为均衡流量的一半，两处估计都取等。
-
 \begin{exercises}
-  \item \label{ex:ch9-1}\easy 若只有四人且一人任意偏离，证书需几人？
-  \item \label{ex:ch9-2}\easy 单件物品的 VCG 胜者支付多少？
-  \item \label{ex:ch9-3}\med 证明人人走可变路是开头的唯一均衡流量。
-  \item \label{ex:ch9-4}\med 若遗憾至多 $3\sqrt T$，怎样保证误差不超过 $0.01$？
-  \item \label{ex:ch9-5}\hard 若仅有 $3f$ 人且证书需 $2f$ 人，构造冲突。
-  \item \label{ex:ch9-6}\codeex 结合“在离散网格上核算路网成本”程序，将可变时耗改为流量平方。
+  \item \label{ex:ch9-1}\easy 在两条平行路的非原子路由网络中，设总需求为 $1$，边延迟分别为 $\ell_1(x)=x^p$（$p\ge 1$）与 $\ell_2(x)=1$。求唯一 Wardrop 均衡流 $x$ 与社会最优流 $y$，并给出无政府代价 $\mathrm{PoA}(p)$ 的闭式表达式（检验 $p=1$ 时退化为 $4/3$，以及 $p\to\infty$ 时的渐近阶）。
+  \item \label{ex:ch9-2}\easy 考虑单件物品、$n$ 名买家的 VCG 拍卖，报价按降序排为 $b_1\ge b_2\ge\dots\ge b_n\ge 0$。由定理~\ref{thm:ch9-vcg} 直接计算所有买家的 Clarke 枢轴支付 $p_i(b)$，并验证它与 Vickrey 二价密封拍卖完全一致。
+  \item \label{ex:ch9-3}\med 在双人零和剪刀石头布博弈（策略 $0,1,2$，胜得 $+1$、负得 $-1$、平得 $0$）中，考虑在三个结果 $(0,1),(1,0),(2,2)$ 上各取概率 $1/3$ 的联合分布 $\sigma$。证明 $\sigma$ 是精确粗相关均衡（CCE），但不是相关均衡（即若允许看到建议后再改换行动，存在严格正的条件偏离收益，并求出最大偏离增益）。
+  \item \label{ex:ch9-4}\med 分别对指数分布 $F(v)=1-e^{-\lambda v}$（$v\ge 0,\ \lambda>0$）与 Pareto 分布 $F(v)=1-(1+v)^{-\alpha}$（$v\ge 0,\ \alpha>1$）计算虚拟估值 $\varphi(v)$，验证其正则性，求出 Myerson 最优保留价 $r^*$，并给出单件物品在 $1$ 名买家时的最优期望收益。
+  \item \label{ex:ch9-5}\hard 考虑\term{原子拥塞博弈}：每名参与者 $i\in[n]$ 携带单位整数流量选择一条路径，边 $e$ 承接整数流量 $k$ 时的延迟为仿射函数 $\ell_e(k)=a_e k+b_e$（$a_e,b_e\ge 0$）。先证明对一切非负整数 $x,y\in\Z_{\ge 0}$ 成立不等式 $y(x+1)\le \frac{5}{3} y^2 + \frac{1}{3} x^2$（并指出取等点）；进而证明该博弈为 $(\frac{5}{3},\frac{1}{3})$-平滑的，从而任意粗相关均衡与混合 Nash 均衡的无政府代价均不超过 $5/2$。
+  \item \label{ex:ch9-6}\codeex 编写自包含 Python 程序实现 Gale--Shapley 延迟接受算法（分别以 $M$ 方与 $W$ 方作提议方）。在 $4\times 4$ 偏好表（$M_0:[0,1,2,3], M_1:[1,0,3,2], M_2:[2,3,0,1], M_3:[3,2,1,0]$；$W_0:[1,0,3,2], W_1:[0,1,2,3], W_2:[3,2,1,0], W_3:[2,3,0,1]$）上穷举全部 $4!=24$ 个完美匹配，找出全体稳定匹配，并核验 $M$-提议最优解与 $W$-提议最优解分别对应偏好格的顶元与底元。
 \end{exercises}

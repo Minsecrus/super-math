@@ -7,11 +7,11 @@
 
 ## 阅读与下载
 
-全书 119 章，每章六题，共 714 题。第一次阅读可先看[总前言](./PREFACE.md)中的三点路网例子，再按证明、编程或概率与学习的路线选章。
+全书六卷共 119 章、714 道习题，建议先阅读[总前言](./PREFACE.md)了解六卷架构与阅读路线，再按专题进入对应分卷。
 
-- [含全解的合订本](./超级数学_含习题全解.pdf)适合在同一文件内往返。点击“本章习题”跳到本章全解，再点有链接的题号返回主书。
-- [六卷主书](./超级数学.pdf)和[六卷习题全解](./超级数学_习题全解.pdf)适合分屏对读。下载后请保留文件名并放在同一目录，使用支持跨文件跳转的 PDF 阅读器。
-- 各卷目录、正文和答案也可直接在各分卷的 `markdown/` 目录中阅读。
+- [含全解合订本（超级数学_含习题全解.pdf）](./超级数学_含习题全解.pdf)：适合单文件内往返查阅，点击各章“本章习题”标题可直达对应章节全解，点击解答题号可返回主书原题。
+- [主书合订本（超级数学.pdf）](./超级数学.pdf)与[习题全解合订本（超级数学_习题全解.pdf）](./超级数学_习题全解.pdf)：适合双屏对照阅读；下载后请保留文件名并置于同一目录，使用支持跨文件跳转的 PDF 阅读器即可互相直达。
+- 各卷目录、正文与解答也可直接在各分卷 `markdown/` 目录或在线文档站中浏览。
 
 ## 六卷总览
 
@@ -20,16 +20,16 @@
 | **第一卷** | **《超级范畴论》**<br/>结构、计算与高阶综合 | 五编 18 章 | 全书元语言与结构内核（泛性质、三大支柱、单子/Kan 扩张、CCC/阿贝尔/Topos/幺半/丰富/算畴/纤维化/导出/模型/高阶范畴） | Haskell / TypeScript | [`volumes/vol1-category-theory/`](./volumes/vol1-category-theory/) | **已完成**（82 页 + 108 题全解） |
 | **第二卷** | **《超级分析学》**<br/>正则性、对偶、算子与随机演化 | 六编 21 章 | 完备性/拓扑与非线性分析、测度/GMT 与 $L^p$ 插值、单/多复变与解析数论/现代调和、泛函/Fréchet/谱论/算子代数、ODE 动力系统/Sobolev/线性与非线性 PDE/微局部、概率/Markov-Lévy/鞅论/SDE 滤波控制与粗糙路径 | Python (NumPy / SciPy) | [`volumes/vol2-analysis/`](./volumes/vol2-analysis/) | **已完成**（101 页 + 126 题全解） |
 | **第三卷** | **《超级代数学》**<br/>对称、分类、几何对偶与算术前沿 | 六编 20 章 | 高等/多重线代与 Clifford、有限/自由/几何群论与 $S_n$/模表示、环模/箭图/Stone 对偶与同调、Galois 与实闭域、交换/同调交换代数/数论/仿射与射影概形/平展上同调、李理论/约化代数群/量子群、同伦代数/椭圆曲线/Langlands/Gröbner 与 Lean 4 架构 | Lean 4 (+ SymPy) | [`volumes/vol3-algebra/`](./volumes/vol3-algebra/) | **已完成**（140 页 + 120 题全解） |
-| **第四卷** | **《超级几何学》**<br/>流形、曲率、同伦与规范场 | 五编 20 章 | 光滑流形/外微积分/de Rham、Riemann/极小曲面/Ricci-MCF 流/Lorentz/度量几何 $\mathrm{CD}(K,N)$/现代辛拓扑与 Floer、代数拓扑/谱/有理同伦/低维拓扑与纽结、主丛/Yang–Mills/示性类/Spin-Dirac、Hodge/Morse/Kähler-Calabi–Yau/指标定理与计算几何/DEC/TDA | Python | [`volumes/vol4-geometry/`](./volumes/vol4-geometry/) | **已完成**（110 页 + 120 题全解） |
-| **第五卷** | **《超级计算理论》**<br/>组合、逻辑、复杂度与现代密码 | 六编 20 章 | 生成函数与反演、极值与概率方法、布尔谱、网络流、拟阵、逻辑与可计算性、通信下界、计数与交互证明、量子信息、编码和密码 | Rust / Python（NumPy） | [`volumes/vol5-computation-theory/`](./volumes/vol5-computation-theory/) | **已完成**（49 页 + 120 题全解） |
-| **第六卷** | **《超级计算数学》**<br/>逼近、数值、优化与高维随机 | 五编 20 章 | 浮点与自动微分、矩阵分解与迭代、函数逼近、微分方程离散、积分与不确定性、优化与控制、集中与采样、最优传输、推断与学习 | Python（NumPy / SciPy / JAX） | [`volumes/vol6-computational-math/`](./volumes/vol6-computational-math/) | **已完成**（49 页 + 120 题全解） |
+| **第四卷** | **《超级几何学》**<br/>流形、曲率、同伦与规范场 | 五编 20 章 | 光滑流形/外微积分/de Rham、Riemann/极小曲面/Ricci-MCF 流/Lorentz/度量几何 $\mathrm{CD}(K,N)$/现代辛拓扑与 Floer、代数拓扑/谱/有理同伦/低维拓扑与纽结、主丛/Yang–Mills/示性类/Spin-Dirac、Hodge/Morse/Kähler-Calabi–Yau/指标定理与计算几何/DEC/TDA | Python (NumPy / SciPy) | [`volumes/vol4-geometry/`](./volumes/vol4-geometry/) | **已完成**（110 页 + 120 题全解） |
+| **第五卷** | **《超级计算理论》**<br/>组合、逻辑、复杂度与现代密码 | 六编 20 章 | 生成函数与解析组合、极值/概率/加性组合/布尔函数 Fourier/性质检测/谱图扩图、网络流/拟阵/次模/近似/算法博弈机制设计与分布式共识、一阶逻辑/证明论/SMT/时序逻辑/可计算性、时间空间/描述/电路通信证明/细粒度与 FPT/$\#\mathrm{P}$/$\mathrm{VP}$/IP/PCP/量子信息与纠错、NTT/编码/密码基石与 MPC-ZK/LWE 与 FHE | Rust / Python | [`volumes/vol5-computation-theory/`](./volumes/vol5-computation-theory/) | **已完成**（112 页 + 120 题全解） |
+| **第六卷** | **《超级计算数学》**<br/>逼近、数值、优化与高维随机 | 五编 20 章 | 浮点/AD/LU-QR-SVD 与非线性求根/稀疏 Krylov-区域分解-多重网格-BEM-FMM/RandNLA 与张量、多项式与有理逼近/小波/RKHS/压缩感知、刚性 ODE-DAE-数值 SDE/辛积分/FDM-FVM-FEM-AMR-DG-谱方法/伴随法/高维积分 QMC-MLMC 与 UQ、凸分析-单纯形-SDP-SOS-MILP/一二阶分裂在线/非凸黎曼零阶/最优控制-老虎机-RL、高维集中与 RMT/MCMC-Langevin-VI/Sinkhorn OT 与扩散流匹配/统计推断与信息几何/极小极大下界与深度学习科学 ML 理论 | Python (NumPy / SciPy) | [`volumes/vol6-computational-math/`](./volumes/vol6-computational-math/) | **已完成**（113 页 + 120 题全解） |
 
 ---
 
 ## 全书统筹文档
 
-- **[`PREFACE.md`](./PREFACE.md)**：统领全书的总前言——直白介绍这套书的缘起、六卷分工、体例安排与阅读建议（同步提供精装 LaTeX 排版源 [`shared/latex/preface.tex`](./shared/latex/preface.tex)）。
-- **[`ROADMAP.md`](./ROADMAP.md)**：六卷的编章安排、依赖图与可继续扩展的专题和实验。
+- **[`PREFACE.md`](./PREFACE.md)**：统领全书的总前言——介绍这套书的缘起、六卷分工、编写体例与阅读建议（同步提供精装 LaTeX 排版源 [`shared/latex/preface.tex`](./shared/latex/preface.tex)）。
+- **[`ROADMAP.md`](./ROADMAP.md)**：完备精装版全六卷 119 章完整编/章/节细目、跨卷依赖图（Mermaid）、定制四色教学卡规格与“卷一作核、后五卷调用”的深度完整撰写策略。
 - **[`SOURCES.md`](./SOURCES.md)**：全六卷原典总库（分卷开放获取原典 + 传世出版标杆 + 代码镜像生态）。
 - **[`STYLE_GUIDE.md`](./STYLE_GUIDE.md)**：全六卷统一的 LaTeX 宏体系、5 种镜像语言代码环境、跨卷引用规范、6 项日志质量门禁与 Git 协作约定。
 
@@ -58,8 +58,9 @@ super-math/
 │   └── tools/
 │       ├── build_book.py                  # 整本《超级数学》合订引擎（卷首编译 + 无损链接/书签合订）
 │       ├── audit_series.py                # 校验六卷源文件、题解、索引和 PDF 跳转
-│       ├── computation_md.py              # 卷五、卷六共用的 TeX 转 Markdown 工具
-│       ├── check_examples.py              # 逐段运行卷五、卷六正文与全解中的程序
+│       ├── computation_md.py              # 卷五、卷六共用的 TeX 转 Markdown 引擎
+│       ├── check_chapter.py               # 通用单章独立编译、6 项门禁与正文纯粹性检查器
+│       ├── check_examples.py              # 逐段编译并运行卷五、卷六正文与全解中的程序
 │       ├── check_tex_log.py               # 通用 6 项 XeLaTeX 日志质量门禁
 │       └── fix_tex_issues.py              # 通用 tikzcd/书签/代码注释静态修复器
 └── volumes/
@@ -96,14 +97,14 @@ python -m pip install "pymupdf>=1.26"
 .\build.ps1 -Volume vol1 -SingleColumn
 ```
 
-## 校验交叉引用和计算示例
+## 校验交叉引用与计算示例
 
-修改正文时先编辑各卷 `latex/chapters/` 中的排版源，再运行分卷构建以同步 Markdown。合订后运行下列检查。源码检查验证题号、内部标签、术语锚点和带卷号的章号。PDF 检查再核对页数、书签、习题标题和解答引用目标。示例检查会在本机执行书稿内的程序，只应用于已审阅的代码。
+修改正文时请先编辑各卷 `latex/chapters/` 中的 LaTeX 排版源，再运行对应分卷构建脚本以同步 Markdown；合订完成后可执行以下校验（源码检查核对题号、内部标签、术语锚点与跨卷章号，PDF 检查核对页数、书签、习题标题与解答跳转目标；示例检查会在本机编译并运行书稿代码，仅应用于已审阅源码）：
 
 ```powershell
 python shared/tools/audit_series.py --text-only
 python shared/tools/audit_series.py --combined 超级数学_含习题全解.pdf
-python -m pip install numpy "scipy>=1.15" jax
+python -m pip install numpy "scipy>=1.15"
 python shared/tools/check_examples.py   # 需要 rustc，亦可按 --volume 5 或 6 分卷执行
 ```
 

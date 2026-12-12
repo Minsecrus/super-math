@@ -197,12 +197,49 @@ const KATEX_MACROS: Record<string, string> = {
   '\\prox': '\\operatorname{prox}',
   '\\KL': '\\mathrm{KL}',
   '\\diag': '\\operatorname{diag}',
-  '\\cond': '\\kappa'
+  '\\cond': '\\kappa',
+  // 第五卷《超级计算理论》扩展宏
+  '\\sharpP': '\\#\\mathsf{P}',
+  '\\NC': '\\mathsf{NC}',
+  '\\AC': '\\mathsf{AC}',
+  '\\ETH': '\\mathsf{ETH}',
+  '\\SETH': '\\mathsf{SETH}',
+  '\\FPT': '\\mathsf{FPT}',
+  '\\Inf': '\\operatorname{Inf}',
+  '\\Noise': '\\mathrm{T}',
+  '\\Ent': '\\operatorname{Ent}',
+  '\\ket': '|#1\\rangle',
+  '\\bra': '\\langle#1|',
+  '\\braket': '\\langle#1|#2\\rangle',
+  '\\negl': '\\operatorname{negl}',
+  '\\Adv': '\\operatorname{Adv}',
+  '\\perm': '\\operatorname{perm}',
+  '\\Vol': '\\operatorname{Vol}',
+  // 第六卷《超级计算数学》扩展宏
+  '\\fl': '\\operatorname{fl}',
+  '\\epsm': '\\varepsilon_{\\mathrm{mach}}',
+  '\\Range': '\\operatorname{range}',
+  '\\Null': '\\operatorname{null}',
+  '\\grad': '\\nabla',
+  '\\Hess': '\\nabla^2',
+  '\\epi': '\\operatorname{epi}',
+  '\\ri': '\\operatorname{ri}',
+  '\\subdiff': '\\partial',
+  '\\TV': '\\mathrm{TV}',
+  '\\Wass': 'W',
+  '\\Rad': '\\mathfrak{R}',
+  '\\VC': '\\operatorname{VC}',
+  '\\Regret': '\\operatorname{Regret}',
+  '\\Law': '\\operatorname{Law}'
 }
 
-for (const name of ['P', 'NP', 'PH', 'PSPACE', 'BPP', 'RL', 'IP', 'BQP', 'QMA', 'PPAD']) {
+for (const name of [
+  'P', 'NP', 'coNP', 'PH', 'L', 'NL', 'PSPACE', 'BPP', 'RP', 'ZPP', 'RL',
+  'IP', 'AM', 'MA', 'BQP', 'QMA', 'PPAD', 'VP', 'VNP'
+]) {
   KATEX_MACROS['\\c' + name] = '\\mathsf{' + name + '}'
 }
+KATEX_MACROS['\\cPpoly'] = '\\mathsf{P}/\\mathsf{poly}'
 
 // 静态渲染和站内换页共用同一函数。公式有误时让构建失败，并打印原式。
 export function renderMath(source: string, displayMode: boolean) {

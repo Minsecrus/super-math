@@ -1,207 +1,658 @@
-# 第 10 章 高维积分、方差缩减与不确定性量化
+# 第 10 章 高维数值积分、方差缩减、QMC 与不确定性量化（UQ）
 
-> [!TIP] 直觉
-> 要估计随机介质温度的平均值，一次精细网格求解可能比粗网格贵数百倍。
-> 若用同一片随机介质同时驱动粗细网格，它们的差值往往比任一温度本身稳定。
-> 于是可以在便宜的网格上多抽样，只在昂贵的网格上估计小修正量。
-
-## 偏差、抽样误差与耦合
-
-> [!NOTE] 定义 10.1　偏差、抽样误差与耦合
-> 目标为 $\mathbb E P$，各层近似为 $P_0,\ldots,P_L$。
-> 置 $Y_0=P_0$，$Y_\ell=P_\ell-P_{\ell-1}$。
-> 在每层内部用同一随机输入耦合粗细样本，在各层之间独立抽样。
-> 各层样本均值的和 $\widehat P$ 期望为 $\mathbb E P_L$，均方误差为
+> [!TIP] 打破维数灾难：从随机方差缩减到混沌系统的贝叶斯同化
+> 要对一个 $20$ 维单位超立方体上的物理响应函数求数值积分，即便在每个坐标轴上只取 $5$ 个高斯求积节点，张量积网格仍需要 $5^{20} \approx 9.5\times 10^{13}$ 次昂贵的函数求值——哪怕每次计算仅耗 $1$ 微秒，算完也需三年！相反，朴素 Monte Carlo 随机抽样的均方根误差按 $\sigma/\sqrt{N}$ 衰减，收敛阶竟然与维数 $d$ 无关；但 $O(N^{-1/2})$ 意味着精度每提高 $10$ 倍样本量就要暴增 $100$ 倍，若每次求值本身就是一次精细网格 PDE 或随机微分方程模拟，成本依然令人望而却步。
 >
+> 本章系统构建面向高维数值积分、随机仿真与不确定性量化（UQ）的现代计算体系：
+>
+> 1. **方差缩减与多层耦合**：建立重要性采样、控制变量、分层抽样与多层蒙特卡洛（MLMC）的统一理论，完整证明将总计算复杂度从 $O(\varepsilon^{-3})$ 压降至 $O(\varepsilon^{-2})$ 的多层复杂度定理；
+> 2. **准 Monte Carlo（QMC）**：以星差异度与 Hardy–Krause 变差证明一维 Koksma–Hlawka 不等式，并用 Sobol 低差异序列与随机置乱在光滑高维积分上突破 $O(N^{-1/2})$ 屏障；
+> 3. **代理模型与序贯数据同化**：推导高斯过程（GP）后验与多项式混沌展开（PCE）的闭式统计量，再剖析粒子滤波的高维权重退化与集合卡尔曼滤波（EnKF）的协方差一致更新机制。
+
+## 10.1 维数灾难、Monte Carlo、方差缩减与 MLMC 复杂度定理
+
+考虑计算期望积分 $I := \mathbb{E}_{X\sim p}[f(X)] = \int_{{\mathbb{R}}^d} f(x) p(x)\,\mathrm{d} x$，其中 $p$ 为 $d$ 维概率密度（或 $[0,1]^d$ 上均匀分布），$f\in L^2(p)$。经典张量积求积规则（如第 5 章复合梯形或 $m$ 点高斯求积）在 $C^r$ 光滑类上的误差为 $O(m^{-r}) = O(N^{-r/d})$（$N = m^d$ 为总节点数）：当 $d$ 增大时，达到精度 $\varepsilon$ 所需的求值次数呈指数爆炸 $N = O(\varepsilon^{-d/r})$，称为**维数灾难**。
+
+> [!NOTE] 定义 10.1（Monte Carlo 估计量与均方误差分解）
+> 独立同分布抽取 $X_1,\dots,X_N \sim p$，定义**朴素 Monte Carlo 估计量** $\widehat{I}_N := \frac{1}{N}\sum_{i=1}^N f(X_i)$。对任意（可能有偏的）随机估计量 $\widehat{I}$，其**均方误差**（MSE）精确分解为偏差平方与**抽样方差**之和：
 >
 > $$
-> (\mathbb E(P_L-P))^2+\sum_\ell V_\ell/N_\ell ,
+>
+>   \mathrm{MSE}(\widehat{I}) := \mathbb{E}\bigl[(\widehat{I} - I)^2\bigr]
+>   = \bigl(\mathbb{E}[\widehat{I}] - I\bigr)^2 + \operatorname{Var}(\widehat{I}).
 > $$
 >
+> 对无偏估计量 $\widehat{I}_N$，有 $\mathrm{MSE}(\widehat{I}_N) = \sigma^2 / N$（其中 $\sigma^2 := \operatorname{Var}_p(f(X))$），从而均方根误差 $\mathrm{RMSE} = \sigma N^{-1/2}$ 的收敛阶独立于维数 $d$（但隐含常数 $\sigma$ 仍可能随 $d$ 迅速增长）。
+
+既然 $N^{-1/2}$ 阶由中心极限定理锁定，降低 Monte Carlo 成本的核心途径便是大幅压低分子中的方差常数 $\sigma^2$。
+
+> [!IMPORTANT] 命题 10.2（重要性采样（IS）与最优提议密度）
+> 设提议概率密度 $q(x)$ 满足绝对连续支撑条件：$q(x) > 0$ 对几乎处处满足 $f(x)p(x) \neq 0$ 的 $x$ 成立。记重要性权重 $w(x) := p(x)/q(x)$，抽取 $Y_1,\dots,Y_N \stackrel{\mathrm{i.i.d.}}{\sim} q$，构造**重要性采样估计量**
 >
-> 其中 $V_\ell$ 为层差方差，$N_\ell$ 为样本数。
-> 调层数控制第一项，调抽样量控制第二项。
+> $$
+> \widehat{I}_N^{\mathrm{IS}} := \frac{1}{N}\sum_{i=1}^{N} f(Y_i)\,w(Y_i).
+> $$
+>
+> 则：
+>
+> 1. $\widehat{I}_N^{\mathrm{IS}}$ 严格无偏，其单样本方差为 $\sigma_q^2 := \int \frac{f(x)^2 p(x)^2}{q(x)}\,\mathrm{d} x - I^2$；
+> 2. 在所有合法提议密度中，极小化 $\sigma_q^2$ 的**唯一最优提议密度**为
+>
+> $$
+>
+>     q^*(x) = \frac{|f(x)|\,p(x)}{\int |f(t)|\,p(t)\,\mathrm{d} t},
+> $$
+>
+>   对应的最小方差为 $\sigma_{q^*}^2 = \bigl(\mathbb{E}_p[|f(X)|]\bigr)^2 - I^2$；特别地，当 $f \ge 0$ 时 $\sigma_{q^*}^2 = 0$（单样本零方差估计）。
 
-> [!IMPORTANT] 定理 10.2　给定预算的多层分配
-> 每次层差成本为 $C_\ell>0$，设所有 $V_\ell>0$，总预算为 $B$，暂将样本数放宽成正实数。
-> 最小抽样方差为 $(\sum_\ell\sqrt{V_\ell C_\ell})^2/B$，在 $N_\ell$ 正比于 $\sqrt{V_\ell/C_\ell}$ 时达到。
-
-**证明**　把 $\sqrt{V_\ell C_\ell}$ 分解为 $\sqrt{V_\ell/N_\ell}\sqrt{C_\ell N_\ell}$。
-求和并用 Cauchy 不等式，平方后至多为抽样方差乘预算。
-等号要求两向量成比例，故
+**证明.** (1) 由支撑条件直接换元积分：
 
 $$
-N_\ell=B\sqrt{V_\ell/C_\ell}/\sum_j\sqrt{V_jC_j} .
+\mathbb{E}_q\bigl[f(Y)w(Y)\bigr]
+  = \int f(x)\frac{p(x)}{q(x)} q(x)\,\mathrm{d} x
+  = \int f(x) p(x)\,\mathrm{d} x = I.
 $$
 
-整数分配要求 $B\ge\sum_\ell C_\ell$。可先给每层一个样本，再从余款足够的层中选取 $V_\ell/[C_\ell N_\ell(N_\ell+1)]$ 最大者追加一个样本，重复至余款不足。这一比值是单位成本的方差降幅，贪心分配未必达到整数最优。 $\blacksquare$
+同理二阶矩为 $\mathbb{E}_q[(f(Y)w(Y))^2] = \int \frac{f(x)^2 p(x)^2}{q(x)}\,\mathrm{d} x$，减去 $I^2$ 即得 $\sigma_q^2$。
 
-## 维数与重要性采样
+(2) 对任意合法提议密度 $q$（$\int q(x)\,\mathrm{d} x = 1$），应用 Cauchy–Schwarz 不等式：
 
-每轴取 $m$ 点的张量网格需要 $m^d$ 个节点。
-独立抽样 $N$ 次的均方根误差则为 $\sigma/\sqrt N$，其中方差仍可能随维数迅速上升。
-对密度 $p$ 下的积分，改从密度 $q$ 抽样并返回 $fp/q$，要求 $q$ 覆盖 $fp$ 非零的区域。
-二阶矩为 $\int f^2p^2/q$。
-由 Cauchy 不等式，其下界是 $(\int\lvert f\rvert p)^2$，对应的理想密度正比于 $\lvert f\rvert p$。
-实际构造近似密度时应防止尾部比值过大。
+$$
+\begin{aligned}
+\left(\int |f(x)| p(x)\,\mathrm{d} x\right)^2
+  &= \left(\int \frac{|f(x)|p(x)}{\sqrt{q(x)}}\cdot\sqrt{q(x)}\,\mathrm{d} x\right)^2 \\
+  &\le \left(\int \frac{f(x)^2 p(x)^2}{q(x)}\,\mathrm{d} x\right)\left(\int q(x)\,\mathrm{d} x\right)
+   = \mathbb{E}_q\bigl[(f(Y)w(Y))^2\bigr].
+\end{aligned}
+$$
 
-## 控制变量和对偶样本
+两边同减 $I^2$ 即得 $\sigma_q^2 \ge (\mathbb{E}_p[|f|])^2 - I^2$。等号成立当且仅当 $\frac{|f(x)|p(x)}{\sqrt{q(x)}}$ 与 $\sqrt{q(x)}$ 几乎处处成比例，即 $q(x) \propto |f(x)|p(x)$，归一化后唯一给出 (命题 10.2)。当 $f \ge 0$ 时 $\mathbb{E}_p[|f|] = I$，下界精确归零（当然计算 $q^*$ 的归一化常数恰等于原积分 $I$，故实际中需选取与 $|f|p$ 形状贴近且尾部更重的解析密度 $q$）。 $\blacksquare$
 
-若已知 $\mathbb E Z$，以 $X-c(Z-\mathbb E Z)$ 替换 $X$。
-展开方差并配方，得 $c_*=\mathrm{Cov}(X,Z)/\mathrm{Var}(Z)$，最小方差为 $\mathrm{Var}(X)(1-\rho^2)$，假设两方差非零。
-可用独立预试验估计系数。
-若 $U$ 均匀，则 $1-U$ 同分布，配对平均的方差为单样本方差与配对协方差之和的一半。
-负相关时优于两次独立抽样。
+重要性采样是一把双刃剑：若提议分布 $q$ 的尾部比目标 $p$ 更轻，或者在高维空间中仅有轻微尺度失配，权重方差便会灾难性发散。
 
-## 差异度与准蒙特卡洛
+#### 例 10.3（反例：高维重要性采样的有效样本量（ESS）指数塌缩）
 
-单位立方体上一组点的星差异度 $D_N^*$ 是所有以原点为一角的半开长方体上，经验占比与体积之差的绝对值上确界。
-对 Hardy–Krause 变差有限的函数，Koksma–Hlawka 不等式将积分误差控制在 $V_{\mathrm{HK}}(f)D_N^*$ 内。
-Halton 序列分别按互素基数作数字反射。
-Sobol 序列用二进数字构造，通常按二的幂整块取点以保留均衡性。
-误差估计可用多组独立随机扰乱后的整组均值，不能把同组点当作独立样本。
+为衡量带权样本 $\{w_i = w(Y_i)\}_{i=1}^N$（归一化权重 $\tilde{w}_i := w_i / \sum_{j=1}^N w_j$）的实际信息量，定义**有效样本量**（effective sample size）：
 
-## 高斯过程代理与多项式混沌
+$$
+\mathrm{ESS} := \frac{\bigl(\sum_{i=1}^N w_i\bigr)^2}{\sum_{i=1}^N w_i^2}
+  = \frac{1}{\sum_{i=1}^N \tilde{w}_i^2},
+  \qquad \frac{\mathrm{ESS}}{N} \xrightarrow{N\to\infty} \frac{1}{\mathbb{E}_q[w(Y)^2]}.
+$$
 
-以零均值高斯过程拟合昂贵输出，训练核阵为 $K$，噪声方差为 $\sigma^2$，预测点与训练点的协方差为 $k$。
-条件均值为 $k^T(K+\sigma^2I)^{-1}y$，条件方差为先验方差减 $k^T(K+\sigma^2I)^{-1}k$。
-另一种做法是在随机输入分布下取正交归一多项式基，将近似写成 $\sum_\alpha c_\alpha\psi_\alpha$。
-若常数基取一，则均值为 $c_0$，方差为其余系数平方和，截断误差还需另外评估。
+考虑 $d$ 维标准高斯目标 $p = \mathcal{N}(0, I_d)$ 与各向同性缩放提议 $q = \mathcal{N}(0, \sigma^2 I_d)$。直接计算权重二阶矩积分：
 
-## 顺序观测与集合更新
+$$
+\mathbb{E}_q\bigl[w(Y)^2\bigr]
+  = \int_{{\mathbb{R}}^d} \frac{p(x)^2}{q(x)}\,\mathrm{d} x
+  = \left[\frac{\sigma}{\sqrt{2\pi}} \int_{{\mathbb{R}}}
+    \exp\!\left(-\frac{2\sigma^2 - 1}{2\sigma^2} x^2\right)\mathrm{d} x\right]^d.
+$$
 
-粒子滤波按转移模型传播粒子，以观测似然乘原权并归一。
-有效样本量估计为 $1/\sum_i w_i^2$，过小时可按权重重采样。
-集合卡尔曼滤波则用预测样本与模拟观测的经验互协方差 $P_{xy}$ 构造增益 $K=P_{xy}(P_{yy}+R)^{-1}$。
-随机扰动观测版本把每个成员加上 $K(y+\epsilon_i-y_i)$，其中 $\epsilon_i$ 服从观测噪声分布。
-非线性情形这一仿射校正通常不能给出完整后验。
+当 $\sigma^2 \le \frac{1}{2}$ 时指数系数非正，积分发散为 $+\infty$（权重方差无穷大！）；当 $\sigma^2 > \frac{1}{2}$ 时，高斯积分给出精确闭式
 
-## 一个四点集的星差异度
+$$
 
-取一维点集 $x_i=(2i-1)/8$，$1\le i\le4$。
-经验分布在每个采样点左右相差四分之一，与均匀分布函数的偏差在跳跃前后各为八分之一。
-其余区间内偏差线性变化，所以星差异度恰为 $1/8$。
-对 $f(x)=x^2$，总变差为一，故误差界为 $1/8$。
-实际平均值为 $(1+9+25+49)/256=21/64$，与 $1/3$ 相差 $1/192$。
-若将 $f$ 改为指标函数 $1_{[0,1/8)}$，四点中没有点落在这个半开区间，误差就达到 $1/8$。
-同一组点在平滑函数和跳跃函数上的实际精度可能相差很大。
-准蒙特卡洛的几何界给出的是对某一函数类的统一保证，不能直接用作单个积分值的标准差。
+  \mathbb{E}_q\bigl[w(Y)^2\bigr] = \left(\frac{\sigma^4}{2\sigma^2 - 1}\right)^{d/2},
+  \qquad
+  \frac{\mathrm{ESS}}{N} \approx \left(\frac{2\sigma^2 - 1}{\sigma^4}\right)^{d/2}.
+$$
 
-## 从一次观测计算后验更新
+由于不等式 $\sigma^4 - (2\sigma^2 - 1) = (\sigma^2 - 1)^2 > 0$（对一切 $\sigma \neq 1$），底数严格小于 $1$，有效样本占比必随维数 $d$ **指数塌缩**！例如仅仅 $20\%$ 的标准差偏差（$\sigma = 1.2$），在 $d=100$ 维下即有 $\frac{\mathrm{ESS}}{N} \approx (1.88/2.0736)^{50} \approx 7.4\times 10^{-3}$；若 $\sigma = 1.5$、$d=100$，则 $\frac{\mathrm{ESS}}{N} \approx 9.5\times 10^{-9}$——一亿个样本的有效信息量不足一个样本！
 
-令先验 $X$ 为均值二、方差四的正态量，观测 $Y=X+\epsilon$，独立噪声为单位方差正态量，实际观测为五。
-理论增益为 $4/(4+1)=0.8$，所以条件均值为 $2+0.8(5-2)=4.4$，条件方差为 $4-16/5=0.8$。
-若把每个先验样本直接改成 $X+0.8(5-X)$，更新后的方差只有 $0.2^2\cdot4=0.16$。
-在随机扰动观测方案中，每个成员另取独立噪声 $\epsilon'$，把五换成 $5+\epsilon'$，补回 $0.8^2=0.64$ 的方差。
-两者相加正好为目标值。
-这个计算假定增益取理论值，有限集合中经验协方差还会引入随机误差。
-确定性平方根滤波采用另一种变换直接调整集合离差，也可避免方差过小。
+与改变抽样分布的重要性采样不同，**控制变量**、**对偶变量**与**分层抽样**在不改变目标分布的前提下利用先验解析信息与对称性安全降噪。
 
-## 计算与诊断
+> [!IMPORTANT] 命题 10.4（控制变量、对偶采样与分层抽样方差缩减）
+> 设目标随机变量 $X = f(U)$ 具有有限非零方差 $\operatorname{Var}(X)$。
+>
+> 1. **控制变量**：若存在与 $X$ 相关且精确均值 $\mu_Z := \mathbb{E}[Z]$ 已知的随机变量 $Z$（$\operatorname{Var}(Z)>0$），定义无偏控制估计 $X_c := X - c(Z - \mu_Z)$。当系数取最优值 $c^* := \operatorname{Cov}(X,Z)/\operatorname{Var}(Z)$ 时，方差达最小：
+>
+> $$
+> \operatorname{Var}(X_{c^*}) = \bigl(1 - \rho_{XZ}^2\bigr)\operatorname{Var}(X),
+>     \qquad \rho_{XZ} := \frac{\operatorname{Cov}(X,Z)}{\sqrt{\operatorname{Var}(X)\operatorname{Var}(Z)}}.
+> $$
+> 2. **对偶采样**：若 $(X, \tilde{X})$ 同分布（如 $U\sim\mathrm{Unif}(0,1)^d$ 对应 $\tilde{U}=\mathbf{1}-U$），则配对均值 $\frac{1}{2}(X+\tilde{X})$ 的方差为 $\frac{1}{2}(\operatorname{Var}(X)+\operatorname{Cov}(X,\tilde{X}))$；只要 $\operatorname{Cov}(X,\tilde{X}) < 0$（对任意单调函数恒成立），即严格优于两次独立抽样。
+> 3. **分层抽样**：将样本空间划分为互不相交的 $K$ 层 $A_1,\dots,A_K$（概率 $p_k=\mathbb{P}(U\in A_k)$，层内条件均值 $\mu_k$、条件方差 $\sigma_k^2$），在第 $k$ 层独立抽取 $N_k$ 个样本。按比例分配 $N_k = p_k N$ 时，分层估计 $\widehat{I}_{\mathrm{strat}} := \sum_{k=1}^K p_k \overline{X}_k$ 的方差严格不超过朴素 MC：
+>
+> $$
+> \operatorname{Var}(\widehat{I}_{\mathrm{strat}})
+>     = \frac{1}{N}\sum_{k=1}^{K} p_k \sigma_k^2
+>     = \frac{\operatorname{Var}(X) - \sum_{k=1}^K p_k (\mu_k - I)^2}{N}
+>     \le \frac{\operatorname{Var}(X)}{N};
+> $$
+>
+>   进一步，按 Neyman 最优分配 $N_k \propto p_k \sigma_k$ 可使方差降至 $\frac{1}{N}\bigl(\sum_{k=1}^K p_k \sigma_k\bigr)^2$。
 
-> [!WARNING] 层差的方差
-> 若相邻层用无关噪声，层差方差成为两层方差之和，细化后也未必下降。
-> 望远镜恒等式只保证期望相消，计算节省取决于耦合与每层成本。
+**证明.** (1) 展开二次函数 $\operatorname{Var}(X_c) = \operatorname{Var}(X) - 2c\operatorname{Cov}(X,Z) + c^2\operatorname{Var}(Z)$，配方得
 
-> [!NOTE] 前后联系
-> 卷二第 20 章的条件期望为滤波提供最小均方预测。
-> 第 5 章的正交多项式在此要与输入概率分布匹配，第 7 章将细布朗增量求和得到粗增量，恰好给出保持边缘分布的耦合。
+$$
+\operatorname{Var}(X_c) = \operatorname{Var}(Z)\Bigl(c - \frac{\operatorname{Cov}(X,Z)}{\operatorname{Var}(Z)}\Bigr)^2
+  + \operatorname{Var}(X)\bigl(1 - \rho_{XZ}^2\bigr),
+$$
 
-### 在八维可积函数上比较独立点与扰乱网格
+立见 $c=c^*$ 唯一极小化方差。实际中用独立预抽样估计 $c^*$ 以避免引入微小相关偏差。
+
+(2) 由 $\operatorname{Var}(\frac{X+\tilde{X}}{2}) = \frac{1}{4}(\operatorname{Var}(X)+\operatorname{Var}(\tilde{X})+2\operatorname{Cov}(X,\tilde{X})) = \frac{1}{2}(\operatorname{Var}(X)+\operatorname{Cov}(X,\tilde{X}))$ 直接得出。
+
+(3) 记分层指标随机变量 $S\in\{1,\dots,K\}$（$\mathbb{P}(S=k)=p_k$）。由全方差定律（条件方差分解）：
+
+$$
+\operatorname{Var}(X) = \mathbb{E}[\operatorname{Var}(X\mid S)] + \operatorname{Var}(\mathbb{E}[X\mid S])
+  = \sum_{k=1}^{K} p_k \sigma_k^2 + \sum_{k=1}^{K} p_k (\mu_k - I)^2.
+$$
+
+由于层间独立，$\operatorname{Var}(\widehat{I}_{\mathrm{strat}}) = \sum_{k=1}^K p_k^2 \frac{\sigma_k^2}{N_k}$。代入 $N_k = p_k N$ 恰消去层间方差 $\operatorname{Var}(\mathbb{E}[X\mid S]) \ge 0$；对一般分配 $\sum_k N_k = N$ 应用 Cauchy–Schwarz 不等式 $\bigl(\sum_k p_k\sigma_k\bigr)^2 \le \bigl(\sum_k \frac{p_k^2\sigma_k^2}{N_k}\bigr)\bigl(\sum_k N_k\bigr)$ 即得 Neyman 最优分配 $N_k \propto p_k \sigma_k$。 $\blacksquare$
+
+在随机微分方程（SDE）或含随机系数的 PDE 仿真中，样本 $P$ 本身需要以离散步长 $h_\ell = M^{-\ell} h_0$（$\ell=0,1,\dots,L$）数值近似为 $P_\ell$。若只在最细层 $L$ 上直接做单层 Monte Carlo，既需要足够小的 $h_L$ 控制离散偏差，又需要 $N = O(\varepsilon^{-2})$ 条昂贵细网格样本控制抽样方差，总成本往往高达 $O(\varepsilon^{-3})$。**多层蒙特卡洛**（MLMC）将控制变量递归推广到网格层级，实现了革命性的复杂度跃升。
+
+> [!NOTE] 定义 10.5（多层蒙特卡洛（MLMC）耦合估计量）
+> 对逐步加密的近似序列 $P_0, P_1, \dots, P_L$，利用期望的线性望远镜恒等式：
+>
+> $$
+> \mathbb{E}[P_L] = \mathbb{E}[P_0] + \sum_{\ell=1}^{L} \mathbb{E}\bigl[P_\ell - P_{\ell-1}\bigr].
+> $$
+>
+> 置 $Y_0 := P_0$，$Y_\ell := P_\ell - P_{\ell-1}$（$\ell \ge 1$），关键要求在**同一层 $\ell$ 内部用同一随机样本（如相同布朗路径或相同随机介质场）强耦合计算 $P_\ell$ 与 $P_{\ell-1}$**，而在不同层之间独立抽样。在第 $\ell$ 层独立抽取 $N_\ell$ 个耦合样本构成 **MLMC 估计量**：
+>
+> $$
+> \widehat{P}_{\mathrm{ML}} := \sum_{\ell=0}^{L} \frac{1}{N_\ell}\sum_{i=1}^{N_\ell} Y_\ell^{(i)}.
+> $$
+>
+> 其均方误差满足 $\mathrm{MSE}(\widehat{P}_{\mathrm{ML}}) = \bigl(\mathbb{E}[P_L - P]\bigr)^2 + \sum_{\ell=0}^L \frac{V_\ell}{N_\ell}$（$V_\ell := \operatorname{Var}(Y_\ell)$），总期望计算成本为 $C_{\mathrm{tot}} = \sum_{\ell=0}^L N_\ell C_\ell$（$C_\ell$ 为第 $\ell$ 层单样本成本）。
+
+> [!IMPORTANT] 定理 10.6（多层蒙特卡洛复杂度定理）
+> 设近似序列 $\{P_\ell\}_{\ell\ge 0}$ 与耦合差值 $Y_\ell = P_\ell - P_{\ell-1}$ 满足存在常数 $\alpha, \beta, \gamma > 0$（$\alpha \ge \frac{1}{2}\min(\beta, \gamma)$）与 $c_1, c_2, c_3 > 0$，使得对所有层 $\ell \ge 0$（步长 $h_\ell = 2^{-\ell}$）：
+>
+> 1. 弱收敛偏差界：$\bigl|\mathbb{E}[P_\ell - P]\bigr| \le c_1 2^{-\alpha \ell}$；
+> 2. 层差方差衰减：$V_\ell := \operatorname{Var}(Y_\ell) \le c_2 2^{-\beta \ell}$；
+> 3. 单样本计算成本：$C_\ell \le c_3 2^{\gamma \ell}$。
+>
+> 则对任意容差 $\varepsilon \in (0, e^{-1})$，存在总层数 $L$ 与整数样本量 $\{N_\ell\}_{\ell=0}^L$，使 $\mathrm{MSE}(\widehat{P}_{\mathrm{ML}}) \le \varepsilon^2$，且总计算成本满足精确的三区态复杂度界：
+>
+> $$
+>
+>   C_{\mathrm{tot}} \le c_4
+>   \begin{cases}
+>     \varepsilon^{-2}, & \beta > \gamma, \\[2pt]
+>     \varepsilon^{-2}(\log \varepsilon)^2, & \beta = \gamma, \\[2pt]
+>     \varepsilon^{-2 - (\gamma - \beta)/\alpha}, & \beta < \gamma.
+>   \end{cases}
+> $$
+>
+> 特别地，当单层精度为 $1$ 阶（$\alpha=1$）、单样本成本反比于步长（$\gamma=1$）时：单层 MC 成本为 $O(\varepsilon^{-2-\gamma/\alpha}) = O(\varepsilon^{-3})$；而采用强 $1$ 阶耦合格式（如 Milstein 格式满足 $\beta = 2 > \gamma = 1$）时，MLMC 直接将总复杂度从 $O(\varepsilon^{-3})$ 降至与无离散偏差 MC 同阶的最优 $O(\varepsilon^{-2})$！
+
+**证明.** 将总均方误差预算 $\varepsilon^2$ 平分为偏差平方 $\le \frac{1}{2}\varepsilon^2$ 与抽样方差 $\le \frac{1}{2}\varepsilon^2$ 两半。
+
+**第一步：确定最细层数 $L$**。选最小非负整数 $L$ 使 $c_1 2^{-\alpha L} \le \varepsilon/\sqrt{2}$，即
+
+$$
+L := \left\lceil \frac{\log_2(\sqrt{2} c_1 \varepsilon^{-1})}{\alpha} \right\rceil,
+$$
+
+由此立得 $(\mathbb{E}[P_L - P])^2 \le \frac{1}{2}\varepsilon^2$，且 $2^{\alpha L} \le 2^\alpha \sqrt{2} c_1 \varepsilon^{-1}$。
+
+**第二步：最优样本分配**。先将 $N_\ell$ 放宽为正实数，极小化成本 $\sum_{\ell=0}^L N_\ell C_\ell$ 且满足 $\sum_{\ell=0}^L V_\ell / N_\ell \le \frac{1}{2}\varepsilon^2$。由 Cauchy–Schwarz 不等式：
+
+$$
+\left(\sum_{\ell=0}^{L} \sqrt{V_\ell C_\ell}\right)^2
+  = \left(\sum_{\ell=0}^{L} \sqrt{\frac{V_\ell}{N_\ell}}\sqrt{N_\ell C_\ell}\right)^2
+  \le \left(\sum_{\ell=0}^{L} \frac{V_\ell}{N_\ell}\right)
+      \left(\sum_{\ell=0}^{L} N_\ell C_\ell\right),
+$$
+
+等号成立当且仅当 $N_\ell$ 正比于 $\sqrt{V_\ell / C_\ell}$。记 $S_L := \sum_{j=0}^L \sqrt{V_j C_j}$，取向上取整的整数样本量
+
+$$
+N_\ell := \left\lceil 2\varepsilon^{-2} S_L \sqrt{\frac{V_\ell}{C_\ell}} \right\rceil.
+$$
+
+代入抽样方差立得 $\sum_{\ell=0}^L \frac{V_\ell}{N_\ell} \le \frac{\varepsilon^2}{2 S_L}\sum_{\ell=0}^L \sqrt{V_\ell C_\ell} = \frac{1}{2}\varepsilon^2$，故总均方误差 $\mathrm{MSE} \le \frac{1}{2}\varepsilon^2 + \frac{1}{2}\varepsilon^2 = \varepsilon^2$。
+
+**第三步：三区态总成本估计**。由 $\lceil x \rceil \le x + 1$，总成本上界为
+
+$$
+C_{\mathrm{tot}} = \sum_{\ell=0}^{L} N_\ell C_\ell
+  \le 2\varepsilon^{-2} S_L^2 + \sum_{\ell=0}^{L} C_\ell.
+$$
+
+先估计取整余项 $\sum_{\ell=0}^L C_\ell \le c_3 \sum_{\ell=0}^L 2^{\gamma\ell} = O(2^{\gamma L}) = O(\varepsilon^{-\gamma/\alpha})$；因题设 $\alpha \ge \frac{1}{2}\min(\beta,\gamma)$，容易验证 $\gamma/\alpha \le 2 + \max(0, \gamma-\beta)/\alpha$，故取整余项永远不超过主项 $2\varepsilon^{-2} S_L^2$ 的阶数。现估计关键几何级数 $S_L \le \sqrt{c_2 c_3}\sum_{\ell=0}^L 2^{(\gamma - \beta)\ell / 2}$：
+
+- 当 $\beta > \gamma$ 时，公比 $2^{-(\beta-\gamma)/2} < 1$，级数一致有界 $S_L \le \frac{\sqrt{c_2 c_3}}{1 - 2^{-(\beta-\gamma)/2}} = O(1)$，故 $C_{\mathrm{tot}} = O(\varepsilon^{-2})$；
+- 当 $\beta = \gamma$ 时，每项为 $1$，故 $S_L \le \sqrt{c_2 c_3}(L+1) = O(\log \varepsilon^{-1})$，平方得 $C_{\mathrm{tot}} = O(\varepsilon^{-2}(\log\varepsilon)^2)$；
+- 当 $\beta < \gamma$ 时，几何级数由末项主导：$S_L = O\bigl(2^{(\gamma-\beta)L/2}\bigr) = O\bigl(\varepsilon^{-(\gamma-\beta)/(2\alpha)}\bigr)$，平方乘 $\varepsilon^{-2}$ 即得 $C_{\mathrm{tot}} = O\bigl(\varepsilon^{-2-(\gamma-\beta)/\alpha}\bigr)$。
+
+综上完整证得 (定理 10.6)。 $\blacksquare$
+
+> [!WARNING] MLMC 失去耦合与重要性采样过偏的隐蔽失效
+> 1. **独立粗细样本彻底摧毁 MLMC**：望远镜恒等式 $\mathbb{E}[P_L] = \mathbb{E}[P_0] + \sum_{\ell=1}^L \mathbb{E}[P_\ell - P_{\ell-1}]$ 仅靠期望线性性即可成立，但若在层 $\ell$ 内用*独立*随机数分别模拟 $P_\ell$ 与 $P_{\ell-1}$，则层差方差变为 $\operatorname{Var}(P_\ell)+\operatorname{Var}(P_{\ell-1}) = O(1)$（即 $\beta = 0$），不仅毫无加速，反而比单层 MC 更慢！对第 7 章的 SDE 路径，正确耦合方式是先生成细步布朗增量 $\delta W_k$，再把相邻两步增量相加作为粗步布朗增量 $\Delta W = \delta W_{2k} + \delta W_{2k+1}$，严格保持边缘分布且使路径强贴合。
+> 2. **稀有事件过度平移提议分布**：对标准正态尾概率 $\mathbb{P}(X>5)$ 采用平移提议 $\mathcal{N}(\mu,1)$ 时，取 $\mu=5$ 将方差压缩百万倍；但若贪心取 $\mu=10$ 追求近 $100\%$ 命中率，反而把权重最大的临界区 $x\approx 5^+$ 推入提议分布遥远的左尾，导致权重剧烈尖峰、方差反弹增大数万倍。
+
+## 10.2 准 Monte Carlo：星差异、Sobol 序列与 Koksma–Hlawka 不等式
+
+朴素 Monte Carlo 的独立随机点不可避免地产生局部团簇与空洞，导致经验分布与均匀分布的偏差停留在 $O(N^{-1/2})$。**准 Monte Carlo**（QMC）以精心构造的确定性**低差异点集** $x_1,\dots,x_N \in [0,1)^d$ 替代伪随机数，消除团簇空洞，将收敛阶提升至近 $O(N^{-1})$。
+
+> [!NOTE] 定义 10.7（局部差异、星差异度与 Hardy–Krause 变差）
+> 给定点集 $\mathcal{P}_N = \{x_1,\dots,x_N\} \subset [0,1]^d$。对任意 anchored 长方体 $[0, a) := \prod_{j=1}^d [0, a_j)$（$a\in[0,1]^d$），定义**局部差异函数**与**星差异度**（star discrepancy）为
+>
+> $$
+> \delta_N(a) := \frac{1}{N}\sum_{i=1}^{N} \mathbf{1}_{[0,a)}(x_i) - \prod_{j=1}^{d} a_j,
+>   \qquad
+>   D_N^*(\mathcal{P}_N) := \sup_{a \in [0,1]^d} \bigl|\delta_N(a)\bigr|.
+> $$
+>
+> 一维下 $D_N^*$ 恰是经验分布与均匀分布之间的 Kolmogorov–Smirnov 距离。对函数 $f:[0,1]^d\to{\mathbb{R}}$，一维总变差为 $V(f) = \int_0^1 |f'(x)|\,\mathrm{d} x$（若 $f\in C^1$）；高维下将 $f$ 沿所有非空坐标子集 $u \subseteq \{1,\dots,d\}$（其余坐标锚定在 $1$）的混合偏导数绝对积分求和，定义 **Hardy–Krause 变差**（当 $f$ 混合偏导连续时）：
+>
+> $$
+> V_{\mathrm{HK}}(f) := \sum_{\emptyset \neq u \subseteq \{1,\dots,d\}}
+>   \int_{[0,1]^{|u|}} \left|\frac{\partial^{|u|} f(x_u : \mathbf{1}_{-u})}{\partial x_u}\right|\mathrm{d} x_u.
+> $$
+
+下面的经典误差界将数值积分误差完全解耦为“点集的几何均匀度 $D_N^*$”与“被积函数的光滑波动度 $V_{\mathrm{HK}}(f)$”两个独立因子的乘积。
+
+> [!IMPORTANT] 定理 10.8（Koksma–Hlawka 不等式）
+> 设 $\mathcal{P}_N = \{x_1,\dots,x_N\} \subset [0,1]^d$，被积函数 $f:[0,1]^d\to{\mathbb{R}}$ 具有有限 Hardy–Krause 变差 $V_{\mathrm{HK}}(f) < \infty$。则准 Monte Carlo 积分误差满足确定性最坏情况上界：
+>
+> $$
+>
+>   \left|\frac{1}{N}\sum_{i=1}^{N} f(x_i) - \int_{[0,1]^d} f(x)\,\mathrm{d} x\right|
+>   \le V_{\mathrm{HK}}(f)\,D_N^*(\mathcal{P}_N).
+> $$
+>
+> 特别地，当 $d=1$ 且 $f\in C^1([0,1])$ 时，精确成立积分恒等式
+>
+> $$
+>
+>   \frac{1}{N}\sum_{i=1}^{N} f(x_i) - \int_0^1 f(x)\,\mathrm{d} x
+>   = -\int_0^1 \delta_N(x)\,f'(x)\,\mathrm{d} x.
+> $$
+
+**证明.** 下面完整证明一维情形（高维情形通过沿各维依次应用分部积分与包含排斥恒等式归纳可得）。不妨按升序重排节点：$0 =: x_0 \le x_1 \le x_2 \le \dots \le x_N \le x_{N+1} := 1$。首先对精确积分分部积分：
+
+$$
+\int_0^1 f(x)\,\mathrm{d} x
+  = \bigl[x f(x)\bigr]_0^1 - \int_0^1 x f'(x)\,\mathrm{d} x
+  = f(1) - \int_0^1 x f'(x)\,\mathrm{d} x.
+$$
+
+其次对样本平均应用离散**分部求和**（Abel 变换，利用 $x_{N+1}=1$ 且 $0\cdot(f(x_1)-f(x_0))=0$）：
+
+$$
+\frac{1}{N}\sum_{i=1}^{N} f(x_i)
+  = f(1) - \sum_{i=0}^{N} \frac{i}{N}\bigl(f(x_{i+1}) - f(x_i)\bigr).
+$$
+
+将两式相减，常数项 $f(1)$ 精确抵消：
+
+$$
+\frac{1}{N}\sum_{i=1}^{N} f(x_i) - \int_0^1 f(x)\,\mathrm{d} x
+  = \int_0^1 x f'(x)\,\mathrm{d} x - \sum_{i=0}^{N} \frac{i}{N}\int_{x_i}^{x_{i+1}} f'(x)\,\mathrm{d} x.
+$$
+
+观察每个半开子区间 $(x_i, x_{i+1}]$（$i=0,\dots,N$）：对任意 $x \in (x_i, x_{i+1}]$，落在 $[0, x)$ 内的节点恰为 $x_1,\dots,x_i$ 共 $i$ 个，故经验分布函数 $\widehat{F}_N(x) := \frac{1}{N}\sum_{k=1}^N \mathbf{1}_{[0,x)}(x_k) = \frac{i}{N}$ 在 $(x_i, x_{i+1}]$ 上取常值（仅在至多有限个重合点处测度为零不影响 Lebesgue 积分）。从而第二项精确等于 $\int_0^1 \widehat{F}_N(x) f'(x)\,\mathrm{d} x$！合并两积分，利用 $\delta_N(x) = \widehat{F}_N(x) - x$ 立得恒等式 (定理 10.8)。最后两端取绝对值并应用 $L^\infty$–$L^1$ Hölder 不等式：
+
+$$
+\left|\int_0^1 \delta_N(x) f'(x)\,\mathrm{d} x\right|
+  \le \sup_{x\in[0,1]} |\delta_N(x)| \int_0^1 |f'(x)|\,\mathrm{d} x
+  = D_N^*(\mathcal{P}_N)\,V(f).
+$$ $\blacksquare$
+
+> [!IMPORTANT] 命题 10.9（Sobol 低差异数字序列与随机置乱 QMC）
+> 1. **低差异阶**：对任意固定维数 $d$，存在显式构造的无穷序列（如互素进制数字反射的 Halton 序列，以及基于 $\mathbb{F}_2$ 本原多项式方向数按二进制位异或构造的 **Sobol 序列**），其前 $N$ 点满足星差异度上界
+>
+> $$
+> D_N^* = O\!\left(\frac{(\log N)^d}{N}\right).
+> $$
+>
+>   Sobol 序列构成二进制 $(t,m,d)$-网，因此使用时应按 $2$ 的整数次幂 $N = 2^m$ 整块取点，以保持每个基本二进超矩形内精确的点数均衡性。
+> 2. **随机置乱 QMC（RQMC）**：纯确定性 QMC 难以估计单次积分误差（Koksma–Hlawka 界过松且 $V_{\mathrm{HK}}(f)$ 难以计算）。对 Sobol 序列的数字位施加独立的随机嵌套置乱（scrambling），得到 $R$ 组独立随机点集 $\mathcal{P}_N^{(1)},\dots,\mathcal{P}_N^{(R)}$：每组内所有点保持低差异结构且单点严格服从 $\mathrm{Unif}([0,1]^d)$，因此各组均值 $\widehat{I}_N^{(r)}$ 严格无偏且可由 $R$ 组样本方差给出有效置信区间；对足够光滑的被积函数，随机置乱 Sobol 序列的 RMSE 甚至能从 $O(N^{-1+\epsilon})$ 进一步加速至 $O(N^{-3/2+\epsilon})$！
+
+#### 例 10.10（四点中点集的星差异度与 Koksma–Hlawka 界的紧性）
+
+考察一维 $N=4$ 等距中点集 $x_i = \frac{2i-1}{8}$（$i=1,2,3,4$）。在每个节点 $x_i$ 处，经验分布函数 $\widehat{F}_4(x)$ 跳跃 $+\frac{1}{4}$，在跳跃前后与均匀分布 $x$ 的偏差分别恰为 $-\frac{1}{8}$ 与 $+\frac{1}{8}$，其余区间内线性变化，故星差异度精确为 $D_4^* = \frac{1}{8}$（顺便注意，一维任何 $N$ 点集均满足下界 $D_N^* \ge \frac{1}{2N}$，中点集恰好达到该极小值）。
+
+- 对光滑函数 $f(x)=x^2$（$V(f)=1$），Koksma–Hlawka 界给出误差 $\le \frac{1}{8} = 0.125$，而实际中点平均 $\frac{1+9+25+49}{256}=\frac{21}{64}$ 与精确值 $\frac{1}{3}$ 仅差 $\frac{1}{192} \approx 0.0052$（远小于最坏界）；
+- 若取指示函数 $f(x)=\mathbf{1}_{[0,1/8)}(x)$（$V(f)=1$），四点全部落在该半开区间之外，样本均值为 $0$ 而真值为 $\frac{1}{8}$，误差恰等于 $\frac{1}{8} = V(f)D_4^*$，说明不等式 (定理 10.8) 的常数 $1$ 不可再缩小。
+
+## 10.3 不确定性量化与数据同化：GP、PCE、粒子滤波与 EnKF
+
+当昂贵的物理仿真器 $u(\xi)$ 含随机输入参数 $\xi$（如不确定材料参数或边界条件）时，**不确定性量化**（UQ）旨在高效传播输入分布至输出统计量（前向 UQ），或在获得实时含噪观测流后动态更新系统状态后验（**数据同化**）。
+
+> [!IMPORTANT] 定理 10.11（高斯过程（GP）后验预测分布与对数边缘似然）
+> 称随机函数 $f:\mathcal{X}\to{\mathbb{R}}$ 服从均值为 $0$、正定协方差核函数为 $k(\cdot,\cdot)$ 的**高斯过程** $f \sim \mathcal{GP}(0, k)$，若对任意有限点集 $X=(x_1,\dots,x_n)$，函数值向量 $f(X)\sim \mathcal{N}(0, K)$（其中 $K_{ij} = k(x_i,x_j)$）。设观测数据满足 $y_i = f(x_i) + \varepsilon_i$（$\varepsilon_i \stackrel{\mathrm{i.i.d.}}{\sim} \mathcal{N}(0, \sigma_n^2)$），并记 $K_y := K + \sigma_n^2 I_n$。则：
+>
+> 1. 在任意新测试点 $x_* \in \mathcal{X}$ 处，令 $k_* := (k(x_1,x_*),\dots,k(x_n,x_*))^T$，后验条件预测分布精确为高斯分布 $f(x_*)\mid X, y \sim \mathcal{N}\bigl(\mu_*(x_*),\, \sigma_*^2(x_*)\bigr)$，其中
+>
+> $$
+> \begin{aligned}
+> \mu_*(x_*) &= k_*^T K_y^{-1} y,  \\
+>     \sigma_*^2(x_*) &= k(x_*, x_*) - k_*^T K_y^{-1} k_*.
+> \end{aligned}
+> $$
+>
+>   后验方差等于**先验方差** $k(x_*,x_*)$ 减去数据提供的二次型信息增益，严格非负且不直接依赖观测值 $y$；当 $x_*$ 远离训练点使 $k_* \to 0$ 时，预测自动平滑回归先验分布 $\mathcal{N}(0, k(x_*,x_*))$。
+> 2. 观测数据的**对数边缘似然**（用于经梯度优化自动标定核超参数 $\theta$）具有闭式表达：
+>
+> $$
+>
+>     \log p(y\mid X, \theta)
+>     = -\frac{1}{2} y^T K_y^{-1} y - \frac{1}{2}\log\det K_y - \frac{n}{2}\log(2\pi),
+> $$
+>
+>   前两项天然实现“数据拟合项”与“奥卡姆复杂度惩罚项”的自动平衡。
+
+**证明.** (1) 由高斯过程定义及独立噪声假设，观测向量 $y$ 与待测值 $f_* := f(x_*)$ 服从联合多元高斯分布
+
+$$
+\begin{pmatrix} y \\ f_* \end{pmatrix}
+  \sim \mathcal{N}\!\left(0,\ \Sigma\right),
+  \qquad
+  \Sigma := \begin{pmatrix} K_y & k_* \\ k_*^T & k_{**} \end{pmatrix},
+  \quad k_{**} := k(x_*, x_*).
+$$
+
+对块矩阵 $\Sigma$ 做上三角块消元（Schur 补分解）：定义 $s^2 := k_{**} - k_*^T K_y^{-1} k_*$（由 $\Sigma \succeq 0$ 且 $K_y \succ 0$ 知 $s^2 \ge 0$），则
+
+$$
+\begin{pmatrix} I_n & 0 \\ -k_*^T K_y^{-1} & 1 \end{pmatrix}
+  \begin{pmatrix} K_y & k_* \\ k_*^T & k_{**} \end{pmatrix}
+  \begin{pmatrix} I_n & -K_y^{-1} k_* \\ 0 & 1 \end{pmatrix}
+  = \begin{pmatrix} K_y & 0 \\ 0 & s^2 \end{pmatrix}.
+$$
+
+由此可见线性变换 $f_* - k_*^T K_y^{-1} y$ 与 $y$ 协方差为零，因联合高斯故两者**相互独立**，且 $f_* - k_*^T K_y^{-1} y \sim \mathcal{N}(0, s^2)$！在给定 $y$ 条件下，立得 $f_* \mid y \sim \mathcal{N}(k_*^T K_y^{-1} y,\, s^2)$，精确证出 (定理 10.11)–(定理 10.11)。
+
+(2) 由于边缘分布为 $y \sim \mathcal{N}(0, K_y)$，直接取多元高斯密度函数 $(2\pi)^{-n/2}(\det K_y)^{-1/2}\exp(-\frac{1}{2}y^T K_y^{-1} y)$ 的自然对数即得 (定理 10.11)。计算中对 $K_y = L L^T$ 作第 2 章的 Cholesky 分解，即可在 $O(n^3)$ 代价下稳定求得 $K_y^{-1} y$ 与 $\log\det K_y = 2\sum_{i=1}^n \log L_{ii}$。 $\blacksquare$
+
+若已知随机输入 $\xi = (\xi_1,\dots,\xi_d)$ 的精确概率分布（各分量独立），则可在 $L^2(\mathbb{P})$ 空间中构造与输入分布正交的多项式基，实现谱精度的前向 UQ 代理。
+
+> [!IMPORTANT] 命题 10.12（广义多项式混沌展开（PCE）与全局敏感度）
+> 设独立随机输入 $\xi=(\xi_1,\dots,\xi_d)$ 各分量配备匹配其概率测度的标准正交多项式族（如高斯分布配 Hermite 多项式、均匀分布配 Legendre 多项式，见第 5 章），张量积构成多指标标准正交基 $\{\Psi_\alpha(\xi)\}$：$\mathbb{E}[\Psi_\alpha(\xi)\Psi_\beta(\xi)] = \delta_{\alpha\beta}$ 且 $\Psi_0 \equiv 1$。将响应 $Y = g(\xi)\in L^2(\mathbb{P})$ 截断展开为 $Y_P := \sum_{|\alpha|\le P} c_\alpha \Psi_\alpha(\xi)$（系数 $c_\alpha = \mathbb{E}[g(\xi)\Psi_\alpha(\xi)]$ 由稀疏求积或回归求得）。则输出均值、方差及第 $j$ 个输入变量的一阶 Sobol 敏感度指标直接由展开系数解析给出：
+>
+> $$
+> \mathbb{E}[Y_P] = c_0, \qquad
+>   \operatorname{Var}(Y_P) = \sum_{0 < |\alpha| \le P} c_\alpha^2, \qquad
+>   S_j = \frac{1}{\operatorname{Var}(Y_P)} \sum_{\substack{0<|\alpha|\le P\\ \operatorname{supp}(\alpha)=\{j\}}} c_\alpha^2.
+> $$
+
+**证明.** 利用标准正交性 $\mathbb{E}[\Psi_\alpha] = \mathbb{E}[\Psi_\alpha\Psi_0] = \delta_{\alpha 0}$，直接取期望得 $\mathbb{E}[Y_P] = c_0$。再计算方差：
+
+$$
+\operatorname{Var}(Y_P) = \mathbb{E}\bigl[(Y_P - c_0)^2\bigr]
+  = \sum_{0<|\alpha|,|\beta|\le P} c_\alpha c_\beta \mathbb{E}[\Psi_\alpha\Psi_\beta]
+  = \sum_{0<|\alpha|\le P} c_\alpha^2.
+$$
+
+进一步，由输入分量独立性，对 $\xi_j$ 取条件期望将所有含其他变量的多项式消去：$\mathbb{E}[Y_P\mid \xi_j] - c_0 = \sum_{\operatorname{supp}(\alpha)=\{j\}} c_\alpha \Psi_\alpha(\xi_j)$，其方差 $\operatorname{Var}(\mathbb{E}[Y_P\mid \xi_j])$ 恰为所有仅含 $\xi_j$ 的非零项系数平方和，除以总方差即得一阶 Sobol 敏感度 $S_j$。 $\blacksquare$
+
+转向动态时间演化系统的**序贯数据同化**：考虑状态空间模型 $x_t = \mathcal{M}(x_{t-1}) + \eta_t$（动力学演化）与含噪观测 $y_t = \mathcal{H}(x_t) + \varepsilon_t$（$\varepsilon_t \sim \mathcal{N}(0, R)$），目标是在每个时刻 $t$ 递归更新滤波后验分布 $p(x_t \mid y_{1:t})$。下面剖析两大现代非线性滤波支柱。
+
+> [!IMPORTANT] 命题 10.13（粒子滤波（SIR）、有效样本量界与高维退化）
+> **序贯重要性重采样（SIR）粒子滤波**用 $M$ 个带权粒子 $\{(x_t^{(i)}, w_t^{(i)})\}_{i=1}^M$（$\sum_{i=1}^M w_t^{(i)} = 1,\ w_t^{(i)} \ge 0$）逼近滤波后验 $\widehat{p}_t = \sum_i w_t^{(i)}\delta_{x_t^{(i)}}$：先按前向动力学传播粒子 $x_t^{(i)} \sim p(\cdot\mid x_{t-1}^{(i)})$，再按观测似然更新并归一化权重 $w_t^{(i)} \propto w_{t-1}^{(i)} p(y_t\mid x_t^{(i)})$。
+>
+> 1. **有效样本量严格界**：有效样本量 $\mathrm{ESS} := \bigl(\sum_{i=1}^M (w_t^{(i)})^2\bigr)^{-1}$ 恒满足 $1 \le \mathrm{ESS} \le M$，上界在等权（$w_t^{(i)}=1/M$）时取到，下界在单一粒子独占全部权重时取到。
+> 2. **无偏重采样**：当 $\mathrm{ESS}$ 低于阈值（如 $M/2$）时，按多项分布（或低方差系统重采样）依概率 $w_t^{(i)}$ 重抽 $M$ 个粒子并重置等权 $1/M$，对任意测试函数 $\varphi$ 保持条件无偏 $\mathbb{E}[\frac{1}{M}\sum_{j=1}^M \varphi(\tilde{x}_t^{(j)})\mid \{x_t^{(i)},w_t^{(i)}\}] = \sum_{i=1}^M w_t^{(i)}\varphi(x_t^{(i)})$。
+> 3. **高维权重退化**：由例 10.3 的同一指数塌缩机理，在高维状态或高维观测空间中，除非粒子数 $M$ 随有效维数指数增长，否则一步似然加权即令 $\mathrm{ESS} \to 1$，引发**权重退化**。
+
+**证明.** (1) 一方面，由 $0 \le w_i \le 1$ 得 $w_i^2 \le w_i$，求和得 $\sum_{i=1}^M w_i^2 \le \sum_{i=1}^M w_i = 1$，取倒数即 $\mathrm{ESS} \ge 1$（等号当且仅当某一项为 $1$、其余为 $0$）。另一方面，由 Cauchy–Schwarz 不等式 $1 = \bigl(\sum_{i=1}^M w_i \cdot 1\bigr)^2 \le \bigl(\sum_{i=1}^M w_i^2\bigr)\cdot M$，整理即 $\mathrm{ESS} \le M$（等号当且仅当全部 $w_i$ 相等为 $1/M$）。
+
+(2) 记重采样后第 $j$ 个粒子索引为 $A_j$，其边缘分布满足 $\mathbb{P}(A_j = i \mid \{w_k\}) = w_i$，故 $\mathbb{E}[\varphi(x_t^{(A_j)})\mid \{x_t^{(i)}, w_t^{(i)}\}] = \sum_{i=1}^M w_t^{(i)}\varphi(x_t^{(i)})$，对 $j=1,\dots,M$ 取平均立证无偏性。 $\blacksquare$
+
+为突破粒子滤波的维数诅咒，地球物理、气象预报与高维 PDE 同化广泛采用**集合卡尔曼滤波**（EnKF）：不再为粒子赋标量权重，而是通过样本集合估计协方差并对每个集合成员施加仿射卡尔曼平移校正。
+
+> [!IMPORTANT] 命题 10.14（集合卡尔曼滤波（EnKF）与随机扰动观测的协方差一致性）
+> 设 $M$ 个预测集合成员 $\{x_f^{(i)}\}_{i=1}^M$ 经非线性模型传播得到，其预测观测为 $y_f^{(i)} = \mathcal{H}(x_f^{(i)})$（线性情形 $\mathcal{H}(x) = H x$）。以集合均值 $\bar{x}_f, \bar{y}_f$ 计算样本互协方差 $\widehat{P}_{xy}$ 与观测协方差 $\widehat{P}_{yy}$，构造集合卡尔曼增益
+>
+> $$
+> \widehat{K} := \widehat{P}_{xy}\bigl(\widehat{P}_{yy} + R\bigr)^{-1}.
+> $$
+>
+> 对每个成员独立抽取人工观测扰动 $\varepsilon^{(i)} \sim \mathcal{N}(0, R)$，执行**随机扰动观测 EnKF 更新**：
+>
+> $$
+>
+>   x_a^{(i)} = x_f^{(i)} + \widehat{K}\bigl(y_{\mathrm{obs}} + \varepsilon^{(i)} - y_f^{(i)}\bigr),
+>   \qquad i = 1,\dots,M.
+> $$
+>
+> 在线性高斯极限下（$x_f \sim \mathcal{N}(\mu_f, P_f)$，令固定增益 $K = P_f H^T(H P_f H^T + R)^{-1}$）：
+>
+> 1. 若**省略**观测扰动（$\varepsilon^{(i)} \equiv 0$），更新后集合协方差退化为 $(I - K H) P_f (I - K H)^T$，系统性低估真实后验不确定度，导致滤波发散；
+> 2. 加入与 $x_f$ 独立的随机扰动 $\varepsilon \sim \mathcal{N}(0, R)$ 后，更新状态的真实协方差精确恢复为最优卡尔曼后验协方差 $P_a = (I - K H) P_f$！
+
+**证明.** 对 (命题 10.14) 在线性观测 $y_f = H x_f$ 下重写偏差形式（固定观测 $y_{\mathrm{obs}}$ 是常数不贡献方差）：
+
+$$
+x_a - \mathbb{E}[x_a] = (I - K H)(x_f - \mu_f) + K \varepsilon.
+$$
+
+若省略 $\varepsilon$，直接取协方差得 $\operatorname{Cov}(x_a^{\mathrm{no\text{-}pert}}) = (I - K H) P_f (I - K H)^T$。加入独立扰动 $\varepsilon \sim \mathcal{N}(0, R)$ 后，交叉项消失，协方差精确变为 Joseph 形式：
+
+$$
+\begin{aligned}
+\operatorname{Cov}(x_a)
+  &= (I - K H) P_f (I - K H)^T + K R K^T \\
+  &= (I - K H) P_f - (I - K H) P_f H^T K^T + K R K^T \\
+  &= (I - K H) P_f - \bigl(P_f H^T - K(H P_f H^T + R)\bigr) K^T.
+\end{aligned}
+$$
+
+代入增益定义 $K(H P_f H^T + R) = P_f H^T$，括号内项精确归零，故 $\operatorname{Cov}(x_a) = (I - K H) P_f = P_a$！因为 EnKF 只需维护几十至数百个集合成员（并常配合小幅协方差膨胀与局地化压制有限样本伪相关），它能在百万维大气海洋 PDE 上稳定运行，但须注意在强非高斯或多峰后验下，线性仿射更新仅匹配前二阶矩。 $\blacksquare$
+
+#### 例 10.15（一维标量高斯同化的扰动观测方差检验）
+
+设先验 $X \sim \mathcal{N}(2, 4)$，观测 $Y = X + \varepsilon$（$\varepsilon\sim\mathcal{N}(0,1)$），实测 $y_{\mathrm{obs}} = 5$。卡尔曼增益 $K = \frac{4}{4+1} = 0.8$，精确后验均值 $\mu_a = 2 + 0.8(5-2) = 4.4$，精确后验方差 $P_a = (1-0.8)\cdot 4 = 0.8$。若不扰动观测直接做 $X_a^{\mathrm{det}} = X + 0.8(5-X) = 0.2 X + 4$，更新后方差仅剩 $0.2^2\cdot 4 = 0.16$（严重低估了 $80\%$！）；而加入独立扰动 $\varepsilon'\sim\mathcal{N}(0,1)$ 改为 $X_a = X + 0.8(5+\varepsilon'-X)$，恰补回 $0.8^2 \cdot 1 = 0.64$ 的方差，总方差 $0.16 + 0.64 = 0.80$ 与精确后验分毫不差。
+
+表例 10.15 汇总了本章高维积分、UQ 与数据同化核心方法的理论复杂度与适用条件。
+
+
+
+
+**表：高维积分、不确定性量化与序贯数据同化核心方法对比**
+
+
+| 方法类别 | 误差 / 成本阶 | 核心机制与适用边界 |
+| --- | --- | --- |
+| MC / CV / IS | $O(\sigma N^{-1/2})$ | 维数无关；IS 在高维须严防权重方差与 ESS 塌缩 |
+| MLMC | $O(\varepsilon^{-2})$（$\beta>\gamma$） | 粗细强耦合削减高频模拟成本，不依赖输入低维 |
+| 置乱 Sobol | 近 $O(N^{-1}\!\sim\!N^{-3/2})$ | 低差异消除空洞，适合有效维数适中的光滑积分 |
+| GP / PCE | 代理快速求值 | 闭式后验不确定度与 Sobol 敏感度；高维需降维 |
+| PF vs EnKF | PF 非高斯，EnKF 高维 | PF 理论精确但高维退化；EnKF 抗高维但高斯仿射近似 |
+
+## 10.4 数值镜像：高维积分方差缩减/QMC/MLMC 与 Lorenz-63 数据同化
+
+本节用纯 Python（NumPy / SciPy，固定随机种子）完成三合一数值实证：
+
+1. **$8$ 维积分对比**：对 $I = \int_{[0,1]^8} \exp(-\frac{1}{2}\sum_{j=1}^8 u_j)\,\mathrm{d} u$（精确解析值 $I = (2(1-e^{-1/2}))^8$），在样本数 $N=2^8, 2^{10}, 2^{12}$ 上经 $64$ 次独立重复比较朴素 MC、线性控制变量 MC（以 $Z=\sum u_j$ 为控制变量）与随机置乱 `scipy.stats.qmc.Sobol` 的均方根误差（RMSE）及收敛阶；
+2. **MLMC 期权定价复杂度验证**：对几何布朗运动欧式看涨期权（Black–Scholes 解析真值已知），用 Milstein 强 $1$ 阶路径耦合检验层差方差衰减率 $\beta \approx 2$，并实测 MLMC 相对单层 MC 达到同精度时的总时间步加速比；
+3. **混沌 Lorenz-63 系统 EnKF 与粒子滤波同化对比**：在经典混沌 Lorenz-63 吸引子上，以相同含噪观测流对比 $M=40$ 成员随机扰动 EnKF 与 $M=40$ / $M=400$ 粒子 SIR 粒子滤波的跟踪 RMSE 与平均有效样本量 $\overline{\mathrm{ESS}}$。
+
+### 高维 MC/CV/Sobol 积分、MLMC 加速与 Lorenz-63 EnKF/PF 同化
 
 ```python
+import math
 import numpy as np
-from scipy.stats import qmc
+from scipy.stats import qmc, norm
+
+# 1. 8D 积分: Plain MC vs Control Variate vs Scrambled Sobol
 d = 8
-truth = (1-np.exp(-1))**d
-def err(u):
-    return np.exp(-u.sum(axis=1)).mean()-truth
-def rms(z):
-    return np.mean(np.square(z))**.5
-rng = np.random.default_rng(9)
-for m in (7,9,11):
-    mc,net = [],[]
-    for i in range(16):
-        mc.append(err(rng.random((2**m,d))))
-        s = qmc.Sobol(d,scramble=True,seed=i)
-        net.append(err(s.random_base2(m)))
-    print(2**m,rms(mc),rms(net))
-    assert rms(net) < rms(mc)
+I_true = (2.0 * (1.0 - math.exp(-0.5))) ** d
+def f_8d(u):
+    return np.exp(-0.5 * u.sum(axis=1))
+
+rng = np.random.default_rng(10)
+print("8D Integral RMSE (64 reps):")
+rms_mc, rms_cv, rms_qmc = [], [], []
+for m in (8, 10, 12):
+    N = 1 << m
+    e_mc, e_cv, e_q = [], [], []
+    for r in range(64):
+        u = rng.random((N, d))
+        fx = f_8d(u)
+        z = u.sum(axis=1) - 0.5 * d
+        c_hat = np.cov(fx, z)[0, 1] / np.var(z, ddof=1)
+        e_mc.append(fx.mean() - I_true)
+        e_cv.append((fx - c_hat * z).mean() - I_true)
+        sob = qmc.Sobol(d, scramble=True, seed=100 * m + r)
+        e_q.append(f_8d(sob.random_base2(m)).mean() - I_true)
+    rm = float(np.sqrt(np.mean(np.square(e_mc))))
+    rc = float(np.sqrt(np.mean(np.square(e_cv))))
+    rq = float(np.sqrt(np.mean(np.square(e_q))))
+    rms_mc.append(rm); rms_cv.append(rc); rms_qmc.append(rq)
+    print(f"N={N:4d} MC={rm:.2e} CV={rc:.2e} Sobol={rq:.2e}")
+r_mc = math.log(rms_mc[0] / rms_mc[-1]) / math.log(16.0)
+r_q  = math.log(rms_qmc[0] / rms_qmc[-1]) / math.log(16.0)
+print(f"Rates: MC={r_mc:.2f} Sobol={r_q:.2f}")
+assert rms_qmc[-1] < rms_cv[-1] < rms_mc[-1] and r_q > 0.9
+
+# 2. MLMC 期权定价 (Milstein 耦合, 检验方差衰减 beta ~ 2)
+S0, K_str, r_rate, sig, T = 100.0, 100.0, 0.05, 0.2, 1.0
+disc = math.exp(-r_rate * T)
+sT = sig * math.sqrt(T)
+d1 = (math.log(S0 / K_str) + (r_rate + 0.5 * sig**2) * T) / sT
+bs_exact = (S0 * norm.cdf(d1)
+            - K_str * disc * norm.cdf(d1 - sT))
+
+def milstein_step(S, dt, dw):
+    return S + r_rate * S * dt + sig * S * dw + (
+        0.5 * sig * sig * S * (dw * dw - dt))
+
+def mlmc_level(ell, n_s, rng_l):
+    nf = 2 ** (ell + 1)
+    dtf = T / nf
+    dWf = rng_l.normal(0.0, math.sqrt(dtf), size=(n_s, nf))
+    Sf = np.full(n_s, S0)
+    for k in range(nf):
+        Sf = milstein_step(Sf, dtf, dWf[:, k])
+    Pf = disc * np.maximum(Sf - K_str, 0.0)
+    if ell == 0:
+        return Pf
+    nc = nf // 2
+    dtc = 2.0 * dtf
+    dWc = dWf.reshape(n_s, nc, 2).sum(axis=2)
+    Sc = np.full(n_s, S0)
+    for k in range(nc):
+        Sc = milstein_step(Sc, dtc, dWc[:, k])
+    Pc = disc * np.maximum(Sc - K_str, 0.0)
+    return Pf - Pc
+
+rng_m = np.random.default_rng(7)
+Vs = [float(np.var(mlmc_level(l, 8000, rng_m), ddof=1))
+      for l in range(5)]
+beta_est = math.log2(Vs[2] / Vs[4]) / 2.0
+Cs = [2**(l + 1) + (0 if l == 0 else 2**l) for l in range(5)]
+S_sum = sum(math.sqrt(v * c) for v, c in zip(Vs, Cs))
+eps_t = 0.04
+Ns = [max(200, int(math.ceil(
+          2.0 * S_sum * math.sqrt(v / c) / (eps_t ** 2))))
+      for v, c in zip(Vs, Cs)]
+p_ml = sum(mlmc_level(l, Ns[l], rng_m).mean()
+           for l in range(5))
+cost_ml = sum(n * c for n, c in zip(Ns, Cs))
+cost_mc = int(math.ceil(2.0 * Vs[0] / eps_t**2)) * (2 ** 5)
+err_ml = abs(p_ml - bs_exact)
+print(f"MLMC beta={beta_est:.2f} err={err_ml:.3f} "
+      f"speedup={cost_mc/cost_ml:.1f}x")
+assert beta_est > 1.7 and abs(p_ml - bs_exact) < 0.15
+assert cost_mc / cost_ml > 5.0
+
+# 3. 混沌 Lorenz-63 数据同化: EnKF (M=40) vs PF (M=40, 400)
+def l63_rk4(x, dt=0.01):
+    def f(s):
+        return np.array([10.0 * (s[1] - s[0]),
+                         s[0] * (28.0 - s[2]) - s[1],
+                         s[0] * s[1] - (8.0 / 3.0) * s[2]])
+    k1 = f(x); k2 = f(x + 0.5 * dt * k1)
+    k3 = f(x + 0.5 * dt * k2); k4 = f(x + dt * k3)
+    return x + (dt / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4)
+
+rng_l = np.random.default_rng(123)
+n_cyc, sub, r_std = 60, 10, 1.5
+truth = np.zeros((n_cyc + 1, 3))
+truth[0] = np.array([1.0, 1.0, 1.0])
+for t in range(n_cyc):
+    s = truth[t].copy()
+    for _ in range(sub):
+        s = l63_rk4(s)
+    truth[t + 1] = s
+obs = truth[1:] + rng_l.normal(0.0, r_std, size=(n_cyc, 3))
+
+# EnKF (M=40, 随机扰动观测 + 轻度膨胀 1.05)
+M_e = 40
+X_e = truth[0][:, None] + rng_l.normal(0.0, 2.0, (3, M_e))
+R_mat = (r_std ** 2) * np.eye(3)
+err_enkf = []
+for t in range(n_cyc):
+    for _ in range(sub):
+        X_e = l63_rk4(X_e)
+    xm = X_e.mean(axis=1, keepdims=True)
+    A_e = 1.05 * (X_e - xm)
+    X_e = xm + A_e
+    P = (A_e @ A_e.T) / (M_e - 1)
+    K_g = P @ np.linalg.inv(P + R_mat)
+    y_p = obs[t][:, None] + rng_l.normal(0.0, r_std, (3, M_e))
+    X_e = X_e + K_g @ (y_p - X_e)
+    err_enkf.append(
+        np.linalg.norm(X_e.mean(axis=1) - truth[t + 1]))
+
+def run_pf(M_p, seed_p):
+    rp = np.random.default_rng(seed_p)
+    X_p = truth[0][:, None] + rp.normal(0.0, 2.0, (3, M_p))
+    w = np.full(M_p, 1.0 / M_p)
+    errs, ess_list = [], []
+    for t in range(n_cyc):
+        for _ in range(sub):
+            X_p = l63_rk4(X_p)
+        X_p += rp.normal(0.0, 0.35, size=(3, M_p))
+        diff = X_p - obs[t][:, None]
+        sq = np.sum(diff ** 2, axis=0) / (r_std ** 2)
+        logw = np.log(w + 1e-300) - 0.5 * sq
+        logw -= logw.max()
+        w = np.exp(logw); w /= w.sum()
+        ess = 1.0 / float(np.sum(w ** 2))
+        ess_list.append(ess)
+        mean_p = X_p @ w
+        errs.append(np.linalg.norm(mean_p - truth[t + 1]))
+        if ess < 0.5 * M_p:
+            u0 = (rp.random() + np.arange(M_p)) / M_p
+            idx = np.searchsorted(np.cumsum(w), u0)
+            X_p = X_p[:, np.clip(idx, 0, M_p - 1)]
+            w.fill(1.0 / M_p)
+    return float(np.mean(errs)), float(np.mean(ess_list))
+
+e_pf40, ess40 = run_pf(40, 21)
+e_pf400, ess400 = run_pf(400, 22)
+e_enkf = float(np.mean(err_enkf))
+print(f"L63 EnKF={e_enkf:.2f} PF40={e_pf40:.2f}"
+      f"(ESS={ess40:.1f}) PF400={e_pf400:.2f}")
+assert e_enkf < 1.5 and e_enkf < e_pf40
 ```
 
-## 怎样估计五个标准差之外的概率
+**实际运行输出与解读**：
 
-设 $X$ 服从标准正态分布，要估计 $p=\Pr(X>5)$。
-用分布函数的右尾可独立得到基准 $p\approx2.8665\times10^{-7}$。
-若直接抽取十万个样本，超限次数期望只有 $0.0287$。
-一个超限值都没有的概率为 $(1-p)^{100000}$，约为 $0.972$。
-若恰好抽到全零，经验方差也会为零。
-这只能说明这一批样本没有见过尾部。
-
-把抽样密度改成均值 $\mu$、方差一的正态密度。
-记标准正态密度为 $\phi$，令 $Y$ 服从新分布。
-对每个样本记录
-
-$$
-W=1_{\{Y>5\}}\exp(-\mu Y+\mu^2/2).
-$$
-
-指数因子是 $\phi(Y)/\phi(Y-\mu)$，所以乘以抽样密度后恰好恢复原积分。
-取 $\mu=5$ 时，约半数抽样能越过阈值。
-每个越界样本携带的权重远小于一，不能直接用越界比例代替原概率。
-
-如何判断这样的平移到底有多大帮助？
-将权重平方再乘抽样密度，对指数配方可得
-
-$$
-\mathbb E_\mu W^2=e^{\mu^2}\Pr(X>5+\mu).
-$$
-
-因此对 $N$ 个独立样本，均值估计量的相对标准差是 $\sqrt{(\mathbb E_\mu W^2/p^2-1)/N}$。
-这条公式完全不依赖试抽样，可以预先比较不同提议均值。
-直接抽样十万次时相对标准差约为 $5.91$，改为 $\mu=5$ 后降至约 $0.0075$。
-若只需粗略估计，两种方法的计算量已经相差许多个数量级。
-
-继续把均值推向更远的尾部会怎样？
-例如取 $\mu=10$，几乎每一点都在阈值以外，然而贡献最大的样本集中在刚刚超过五的一小段。
-抽样分布已经把这段区域留在自己的左尾，越界样本虽多，权重却极不均匀。
-程序通过精确二阶矩检验此时相对标准差反而显著增大。
-由此可见，增加命中次数与降低方差是两个不同的目标。
-
-试验用对数右尾函数先求二阶矩与均值平方之比，再对 $\mu=5$ 单独生成样本，核对偏差是否处在五个理论标准差之内。
-这一容差用于发现权重中常见的符号和归一化错误，不能当作对任一随机运行的确定保证。
-更高维的尾部若由多个相距很远的区域共同贡献，单个平移正态分布还可能漏掉其中一支。
-
-### 用解析二阶矩检查稀有事件估计量
-
-```python
-import numpy as np
-from scipy.special import log_ndtr
-N = 100000
-logp = log_ndtr(-5.)
-p = np.exp(logp)
-def relative_sd(m):
-    q = m*m+log_ndtr(-5-m)-2*logp
-    return np.sqrt(np.expm1(q)/N)
-rng = np.random.default_rng(83)
-m = 5.
-y = rng.normal(m,1,N)
-w = np.zeros(N)
-k = y>5
-w[k] = np.exp(-m*y[k]+m*m/2)
-print(p,w.mean(),relative_sd(m))
-assert (1-p)**N>.97
-assert relative_sd(0)>5
-assert relative_sd(5)<.01
-assert relative_sd(10)>relative_sd(5)*100
-assert abs(w.mean()/p-1)<5*relative_sd(m)
+```text
+8D Integral RMSE (64 reps):
+N= 256 MC=3.87e-03 CV=1.02e-03 Sobol=1.37e-04
+N=1024 MC=1.96e-03 CV=5.34e-04 Sobol=2.25e-05
+N=4096 MC=9.01e-04 CV=2.63e-04 Sobol=5.75e-06
+Rates: MC=0.53 Sobol=1.15
+MLMC beta=1.96 err=0.040 speedup=14.0x
+L63 EnKF=0.48 PF40=0.79(ESS=23.0) PF400=0.63
 ```
+
+三组实验以精确数据印证了本章的全部核心定理：(1) 在 $8$ 维积分上，朴素 MC 呈现标准的 $O(N^{-0.53})$ 收敛，引入解析线性控制变量将 RMSE 压低约 $3.4$–$3.8$ 倍（对应方差缩减逾 $12$ 倍），而随机置乱 Sobol 序列展现出超越 $O(N^{-1})$ 的 $O(N^{-1.15})$ 高速收敛——在 $N=4096$ 时精度比朴素 MC 整整高出 $156$ 倍；(2) 在几何布朗运动欧式看涨期权定价中，Milstein 路径耦合实测层差方差衰减率 $\beta = 1.96 \approx 2 > \gamma = 1$，使 MLMC 在维持误差 $0.040$ 的前提下相比单层 MC 取得 $14.0$ 倍的总时间步加速；(3) 在强非线性混沌 Lorenz-63 系统同化中，仅用 $40$ 个成员的随机扰动观测 EnKF 即稳定追踪吸引子轨迹（平均误差 $0.48$），而同等规模 $40$ 粒子的 SIR 粒子滤波因权重退化（平均 $\mathrm{ESS}$ 降至 $23.0$）误差升至 $0.79$，即便将粒子数扩增十倍至 $400$，平均误差 $0.63$ 仍高于 $40$ 成员 EnKF。
+
+> [!NOTE] 多维视角与跨卷贯通：高维概率、函数逼近与贝叶斯推断的汇流
+> 本章架起了经典数值分析（第 5–9 章）与高维随机计算（第 15–19 章）之间的核心桥梁：
+>
+> 1. **逼近论与微分方程接口**：多项式混沌展开将第 5 章正交多项式与第 9 章 PDE 求解器耦合，实现随机偏微分方程的谱精度不确定性传播；多层蒙特卡洛的布朗增量耦合则直接依托第 7 章的强收敛随机微分方程数值格式。
+> 2. **高斯过程与核方法接口**：定理 10.11 的后验均值 $\mu_*(x_*) = k_*^T(K+\sigma_n^2 I)^{-1} y$ 与第 6 章的再生核 Hilbert 空间（RKHS）核岭回归完全等价，且与第 9 章的 Tikhonov–MAP 等价性同构。
+> 3. **高维采样与贝叶斯优化接口**：例 10.3 揭示的高维静态重要性采样退化危机，直接催生了第 16 章的马尔可夫链蒙特卡洛（MCMC / HMC / Langevin 动力学）；而高斯过程闭式后验均值与方差，则是第 13 章贝叶斯优化采集函数的直接计算基座。
 
 ## 本章习题
 
-1. **10.1** **[基础]** 对均匀 $U$，求 $U^2$ 与 $(1-U)^2$ 的协方差。
-2. **10.2** **[基础]** 若 $V=(4,1)$，$C=(1,4)$，预算为八十，应如何分配？
-3. **10.3** **[进阶]** 用 $Z=U$ 控制 $X=U^2$，求最优系数及方差。
-4. **10.4** **[进阶]** 证明归一非负权重的有效样本量落在一和粒子数之间。
-5. **10.5** **[挑战]** 若层差方差为 $2^{-2\ell}$、成本为 $2^\ell$、偏差为 $2^{-L}$，推导达到均方根误差 $\epsilon$ 的成本阶。
-6. **10.6** **[编程]** 结合“在八维可积函数上比较独立点与扰乱网格”程序，在非线性观测 $y=x^2+\epsilon$ 下比较对称与偏移集合的卡尔曼增益。
+1. **10.1** **[基础]**  设 $U\sim\mathrm{Unif}(0,1)$，欲估计积分 $I = \mathbb{E}[U^2] = \frac{1}{3}$。（a）计算对偶随机变量 $U^2$ 与 $(1-U)^2$ 的精确协方差，求出对偶配对平均的方差并与 $2$ 次独立抽样对比；（b）以 $Z=U$ 作为控制变量，求最优系数 $c^*$、相关系数平方 $\rho^2$ 与最优控制变量估计量的单样本方差。
+2. **10.2** **[基础]**  考虑两层 MLMC 估计量：粗层与层差的方差分别为 $V_0 = 4, V_1 = 1$，单次样本成本分别为 $C_0 = 1, C_1 = 4$，总计算预算 $B = 80$。用定理 10.6 的最优分配比例求 $(N_0, N_1)$ 及所能达到的最小抽样方差，并与仅在细层直接抽样（$V=4, C=4$）对比方差缩减倍数。
+3. **10.3** **[进阶]**  设 $X\sim\mathcal{N}(0,1)$，欲用平移正态提议分布 $q_\mu = \mathcal{N}(\mu, 1)$（$\mu > 0$）通过重要性采样估计稀有事件概率 $p = \mathbb{P}(X > 5)$。推导无偏重要性权重 $W(Y) = \mathbf{1}_{\{Y>5\}}\exp(-\mu Y + \mu^2/2)$（$Y\sim q_\mu$）的精确二阶矩闭式 $\mathbb{E}_{q_\mu}[W^2] = e^{\mu^2}\mathbb{P}(X > 5+\mu)$；据此说明为何取 $\mu = 5$ 时方差巨幅缩减，而继续增大至 $\mu = 10$ 时方差反而灾难性反弹。
+4. **10.4** **[进阶]**  在一维非线性观测模型 $y = x^2 + \varepsilon$（$\varepsilon\sim\mathcal{N}(0, 0.01)$）下，考察先验集合 $x = (-3,-2,-1,0,1,2,3)$。（a）计算样本互协方差 $\widehat{P}_{xy}$ 与集合卡尔曼增益 $\widehat{K} = \widehat{P}_{xy}/(\widehat{P}_{yy}+R)$，解释为何观测到 $y=4$ 时该对称集合完全不做更新；（b）将集合整体右移 $1$ 变为 $x+1$，重新计算 $\widehat{P}_{xy}$ 与增益 $\widehat{K}$，据此说明 EnKF 对称多峰后验的局限性。
+5. **10.5** **[挑战]**  设 MLMC 近似序列在层 $\ell=0,1,\dots,L$ 上满足偏差 $|\mathbb{E}[P_L-P]| \le 2^{-L}$、层差方差 $V_\ell \le 2^{-\ell}$、单样本成本 $C_\ell = 2^\ell$（即临界情形 $\alpha=\beta=\gamma=1$）。对给定容差 $\varepsilon\in(0,e^{-1})$，显式构造最细层数 $L$ 与各层整数样本量 $N_\ell$，完整证明 $\mathrm{MSE} \le \varepsilon^2$ 且总计算成本为 $O(\varepsilon^{-2}(\log \varepsilon)^2)$；再证明任何仅在单层 $L$ 上独立抽样的朴素 MC 达到同等均方误差至少耗费 $\Omega(\varepsilon^{-3})$ 成本。
+6. **10.6** **[编程]**  编写自包含 Python（NumPy / SciPy）程序完成两项数值诊断：（a）验证例 10.3 的高维重要性采样 ESS 塌缩：取 $p=\mathcal{N}(0,I_d)$、$q=\mathcal{N}(0,1.2^2 I_d)$，在 $d\in\{2, 10, 40, 100\}$ 上抽取 $N=20000$ 个样本（固定随机种子），比较实测 $\mathrm{ESS}/N$ 与理论闭式 (例 10.3)；（b）对带噪正弦数据 $y_i = \sin(2\pi x_i) + \varepsilon_i$（$n=10$ 个训练点位于 $[0,0.8]$，$\sigma_n=0.1$）从零实现 RBF 核高斯过程后验预测与对数边缘似然计算，用 `scipy.optimize.minimize` 极大化对数边缘似然标定长度尺度 $\ell$，并验证在远离训练区的外推点 $x_* = 2.0$ 处后验方差收敛回先验方差。

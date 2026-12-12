@@ -1,212 +1,605 @@
 # 第 6 章 小波多分辨、再生核与压缩感知
 
-> [!TIP] 直觉
-> 一段信号前半恒为二，后半恒为五。
-> 逐点存储需要知道每个采样值，换到分层平均与差分坐标后，只需记录总平均和一次跳跃。
-> 若预先知道合适的表示基，是否可以在测量时就减少读数？
+> [!TIP] 从局部稀疏表示、核技巧到欠定线性系统的精确恢复
+> 考虑一条在光滑曲线上叠加局部跃变的信号：在时域坐标下几乎处处非零，在全局 Fourier 基下又因跃变引发缓慢的 $O(k^{-1})$ 系数衰减与 Gibbs 振铃。若改用同时具备时域紧支撑与频域局部化的小波多分辨基，光滑段被高阶消失矩一键清零，能量瞬间坍缩到跃变附近的极少数细节系数上。
+>
+> 结构化表示的力量远不止于信号压缩。进入高维函数逼近与统计学习，再生核 Hilbert 空间（RKHS）把无穷维非线性模型精确折叠回样本数 $n$ 维的有限 Gram 矩阵；而允许特征自适应选取的 Barron 空间更以 $O(m^{-1/2})$ 的维数无关逼近率冲破网格维数灾难。更令人惊叹的是，当信号在某正交基下仅具 $s\ll n$ 个非零系数时，压缩感知理论证明无须按 Nyquist 率逐点采样，仅需 $m\asymp s\log(n/s)$ 次不相干线性测量，便可借凸 $\ell_1$ 优化以零误差精确重构原始信号。本章沿着三条线索贯通现代信号与函数表示论：
+>
+> 1. **多分辨小波**：建立多分辨分析（MRA）公理、Haar 与 Daubechies 紧支撑正交小波的消失矩衰减律及 $O(N)$ 快速小波变换；
+> 2. **核空间与 Barron 空间**：完整证明 Moore–Aronszajn 构造定理、RKHS 表示定理以及 Barron 空间 $O(m^{-1/2})$ 无维数灾难逼近界；
+> 3. **快速变换与压缩感知**：阐明 FFT/NUFFT 机理，给出零空间性质（NSP）充要定理与 $\delta_{2s}<\sqrt{2}-1$ 限制等距性质（RIP）保证 $\ell_1$ 基追踪精确恢复的完整证明，并以相干字典反例揭示理论边界。
 
-## 稀疏恢复
+## 6.1 多分辨分析（MRA）、Haar/Daubechies 小波与 FWT
 
-> [!NOTE] 定义 6.1　稀疏恢复
-> 设 $A$ 有 $m$ 行、$n$ 列且 $m<n$。
-> 对于测量 $y=Ax$，基追踪在所有满足 $Az=y$ 的向量中极小化 $\lVert z\rVert_1=\sum_i\lvert z_i\rvert$。
-> 若 $x$ 的非零分量至多 $s$ 个，就称它为 $s$ 稀疏。
-> 记 $h_S$ 为仅保留指标集 $S$ 上分量的向量。
+Fourier 基函数 $e^{i\omega x}$ 在全实轴上等幅振荡，任何局部奇点都会污染全部频域系数。小波分析通过尺度伸缩与整数平移生成同时在时空与频域局部化的正交基，其代数骨架正是多分辨分析。
 
-> [!IMPORTANT] 定理 6.2　零空间判据
-> 基追踪唯一恢复每个 $s$ 稀疏向量，当且仅当对任一非零 $h\in\ker A$ 及任一大小不超过 $s$ 的 $S$，有 $\lVert h_S\rVert_1<\lVert h_{S^c}\rVert_1$。
+> [!NOTE] 定义 6.1（多分辨分析（MRA）与母小波）
+> $L^2({\mathbb{R}})$ 中的一列闭子空间 $\{V_j\}_{j\in{\mathbb{Z}}}$ 称为一个**多分辨分析**（MRA），若满足：
+>
+> 1. **嵌套单调性**：$\cdots \subset V_{-1} \subset V_0 \subset V_1 \subset \cdots$；
+> 2. **稠密与平凡交**：$\overline{\bigcup_{j\in{\mathbb{Z}}} V_j} = L^2({\mathbb{R}})$ 且 $\bigcap_{j\in{\mathbb{Z}}} V_j = \{0\}$；
+> 3. **二进伸缩不变性**：$f(x)\in V_j \iff f(2x)\in V_{j+1}$；
+> 4. **尺度函数正交基**：存在**尺度函数** $\phi\in V_0$，使整平移族 $\{\phi(x-k)\}_{k\in{\mathbb{Z}}}$ 构成 $V_0$ 的标准正交基。
+>
+> 记 $W_j := V_{j+1}\ominus V_j$ 为 $V_j$ 在 $V_{j+1}$ 中的正交补（**细节空间**），于是 $L^2({\mathbb{R}}) = \bigoplus_{j\in{\mathbb{Z}}} W_j$。若函数 $\psi\in W_0$ 的整平移族 $\{\psi(x-k)\}_{k\in{\mathbb{Z}}}$ 构成 $W_0$ 的标准正交基，称 $\psi$ 为**母小波**；相应的二进伸缩平移族 $\psi_{j,k}(x) := 2^{j/2}\psi(2^j x - k)$（$j,k\in{\mathbb{Z}}$）即构成 $L^2({\mathbb{R}})$ 的标准正交小波基。
 
-**证明**　若条件成立，给定支撑在 $S$ 上的 $x$，任一不同的可行向量为 $x+h$。
-由反三角不等式，目标值至少为 $\lVert x\rVert_1-\lVert h_S\rVert_1+\lVert h_{S^c}\rVert_1$，严格大于原值。
-反之若条件失败，取 $x=-h_S$，则 $x+h=h_{S^c}$ 与它产生相同读数且目标值不增，因此不能唯一恢复。 $\blacksquare$
-
-## 多分辨与滤波器
-
-设 $V_j$ 为按宽 $2^{-j}$ 的二进区间分段常值的平方可积函数空间，$V_j\subset V_{j+1}$。
-在每对相邻细区间上，Haar 变换把归一化坐标 $a,b$ 换为 $(a+b)/\sqrt2$ 与 $(a-b)/\sqrt2$，对应粗空间与正交细节空间。
-重复处理平均项，平方和逐层守恒。
-Daubechies 正交小波通过加长有限滤波器获得更多消失矩。
-若前 $r$ 个矩都为零，支撑内次数小于 $r$ 的多项式与该细节向量正交，光滑区只留下 Taylor 余项。
-
-## 从点值到有限维解
-
-在再生核 Hilbert 空间中，点求值连续，故存在 $K_x$ 满足 $f(x)=\langle f,K_x\rangle$。
-把 $f$ 正交分为样本核截面张成空间中的 $g$ 与其正交补中的 $h$。
-所有训练点上 $h$ 都为零，而
+因 $\phi,\psi\in V_1$ 且 $\{\sqrt{2}\,\phi(2x-k)\}_{k\in{\mathbb{Z}}}$ 为 $V_1$ 的标准正交基，尺度函数与母小波必满足**双尺度细化方程**：
 
 $$
-\lVert f\rVert^2=\lVert g\rVert^2+\lVert h\rVert^2 .
+
+  \phi(x) = \sqrt{2}\sum_{k\in{\mathbb{Z}}} h_k\,\phi(2x - k),
+  \qquad
+  \psi(x) = \sqrt{2}\sum_{k\in{\mathbb{Z}}} g_k\,\phi(2x - k),
 $$
 
-故仅依赖训练点取值的损失加严格递增的范数罚项，其极小解必形如 $\sum_i c_iK_{x_i}$。
-平方损失求和加 $\lambda\lVert f\rVert^2$ 时，可取 $(K+\lambda I)c=y$，$K$ 为 Gram 矩阵，$\lambda>0$。
+其中低通滤波器 $h=\{h_k\}$ 与高通滤波器 $g=\{g_k\}$ 具有有限长 $L$（偶整数）时，构成紧支撑正交小波的离散核心。
 
-## 高维积分表示
+> [!IMPORTANT] 命题 6.2（正交镜像滤波器与快速小波变换（FWT））
+> 设有限长实滤波器 $h=(h_0,\dots,h_{L-1})$ 满足偶平移正交条件 $\sum_k h_k h_{k-2m}=\delta_{0m}$ 与归一化 $\sum_k h_k=\sqrt{2}$，并取正交镜像高通滤波器 $g_k := (-1)^k h_{L-1-k}$。记第 $j+1$ 层尺度系数 $a_{j+1,n}:=\langle f, \phi_{j+1,n}\rangle$，则**快速小波变换**（Mallat 金字塔分解与重构）由下式精确给出：
+>
+> $$
+> \begin{aligned}
+>
+>   a_{j,m} &= \sum_{k=0}^{L-1} h_k\,a_{j+1,2m+k},
+>   & d_{j,m} &= \sum_{k=0}^{L-1} g_k\,a_{j+1,2m+k}, \\
+>   a_{j+1,n} &= \sum_{m\in{\mathbb{Z}}} \bigl(h_{n-2m}\,a_{j,m} + g_{n-2m}\,d_{j,m}\bigr). \nonumber
+> \end{aligned}
+> $$
+>
+> 单层分解与重构为正交变换（保持 $\ell_2$ 能量 $\sum_m (a_{j,m}^2+d_{j,m}^2)=\sum_n a_{j+1,n}^2$）；对长度为 $N=2^J$ 的周期离散信号，执行 $J$ 层完整分解的总算术复杂度为 $O(LN)=O(N)$。
 
-若函数有表示 $f(x)=\mathbb E_\omega\phi_\omega(x)$，且特征在输入分布下的平方范数期望不超过 $B^2$，以 $M$ 个独立特征求均值，展开误差平方，交叉项因独立与中心化消失，平均平方误差至多 $B^2/M$。
-这是 Barron 型逼近的一条基本思路。
-维数的影响可能藏在表示所需的 $B$ 中。
-
-## 限制等距如何保证恢复
-
-若对任意 $2s$ 稀疏的 $v$，
-
-$$
-\lvert\lVert Av\rVert^2-\lVert v\rVert^2\rvert\le\delta\lVert v\rVert^2 ,
-$$
-
-称有相应的限制等距界。
-对不交支撑的两个单位 $s$ 稀疏向量作和与差，极化给出像的内积模至多 $\delta$。
-将 $h_{S^c}$ 按模降序每 $s$ 项分成 $S_1,S_2,\ldots$，置 $T=S\cup S_1$。
-由 $Ah=0$，把 $Ah_T$ 与余块的像作内积，再将 $T$ 分两组应用极化界，得
+**证明.** 对双尺度方程 (定义 6.1) 作伸缩平移即得 $\phi_{j,m}(x)=\sum_k h_k \phi_{j+1,2m+k}(x)$ 与 $\psi_{j,m}(x)=\sum_k g_k \phi_{j+1,2m+k}(x)$，与 $f$ 取内积立得分解式 (命题 6.2)。核验高通正交性：对任意 $m\in{\mathbb{Z}}$，令 $r=L-1-k$，因 $L$ 为偶数，$(-1)^k(-1)^{k-2m}=1$，故
 
 $$
-(1-\delta)\lVert h_T\rVert_2\le\sqrt2\delta\sum_{j\ge2}\lVert h_{S_j}\rVert_2 ,
+\sum_k g_k g_{k-2m} = \sum_r h_r h_{r+2m} = \delta_{0m};
 $$
 
-零向量情形直接成立。
-每块最大项不超过上一块平均绝对值，故右端的和至多为 $\lVert h_{S^c}\rVert_1/\sqrt s$。
-再用
+对交叉项，代换 $r=L-1-k+2m$ 得
 
 $$
-\lVert h_S\rVert_1\le\sqrt s\lVert h_T\rVert_2 ,
+\sum_k h_k g_{k-2m}
+  = \sum_k (-1)^{k-2m} h_k h_{L-1-k+2m}
+  = \sum_r (-1)^{L-1-r} h_{L-1-r+2m} h_r.
 $$
 
-当 $\delta<\sqrt2-1$ 时即得严格零空间性质。
+由于 $L-1$ 为奇数，$(-1)^{L-1-r}=-(-1)^r$，该和等于自身的相反数，故恒为零！由此矩阵算子 $U: a_{j+1}\mapsto (a_j,d_j)$ 满足 $U U^T = I$；在有限维周期空间中方阵满足 $U^T U = I$，故伴随算子 $U^T$ 精确给出重构公式并保持 $\ell_2$ 能量。每层输入长度减半，总运算次数不超过 $2L(N + N/2 + N/4 + \cdots) < 4LN = O(N)$。 $\blacksquare$
 
-## 快速变换与测量
+小波之所以能把光滑函数极致压缩，关键在于母小波具备高阶消失矩。
 
-等距采样的 Fourier 和可按偶、奇指标拆成两个半长变换，合并只需线性次旋转与加法。
-长度为二次幂时总复杂度为 $O(n\log n)$。
-非均匀 FFT 常先用局部窗把不规则样本分配到过采样网格，再用 FFT 和频域去窗，截断宽度与过采样率控制误差。
-若实际信号为 $x=\Psi c$，测量算子为 $M$，判据须用于 $A=M\Psi$。
+> [!NOTE] 定义 6.3（消失矩与 Daubechies 紧支撑正交小波）
+> 称母小波 $\psi$ 具有 $p\ge 1$ 阶**消失矩**（vanishing moments），若对所有 $r=0,1,\dots,p-1$ 均满足
+>
+> $$
+> \int_{\mathbb{R}} x^r \psi(x)\,\mathrm{d} x = 0
+>   \quad\Bigl(\text{等价于离散矩条件 } \sum_{k=0}^{L-1} k^r g_k = 0\Bigr).
+> $$
+>
+> 在全部具备 $p$ 阶消失矩的紧支撑正交小波中，**Daubechies 小波**（记作 $\mathrm{D}_{2p}$）达到理论最小滤波器长度 $L=2p$ 与最小支撑长度 $2p-1$：
+>
+> - $p=1$ 即 **Haar 小波**：$h = \bigl(\frac{1}{\sqrt{2}},\frac{1}{\sqrt{2}}\bigr)$，$g = \bigl(\frac{1}{\sqrt{2}},-\frac{1}{\sqrt{2}}\bigr)$，仅消去常值多项式；
+> - $p=2$ 即 **Daubechies-4（D4）小波**：滤波器系数为
+>
+> $$
+>
+>     h = \frac{1}{4\sqrt{2}}\bigl(1+\sqrt{3},\; 3+\sqrt{3},\; 3-\sqrt{3},\; 1-\sqrt{3}\bigr),
+> $$
+>
+>   $g=(h_3,-h_2,h_1,-h_0)$，精确同时满足 $\sum g_k = 0$ 与 $\sum k g_k = 0$。
 
-## 用一个对偶向量核验恢复结果
+> [!IMPORTANT] 命题 6.4（局部光滑函数的细节系数指数衰减律）
+> 设母小波 $\psi$ 支撑于 $[0,S]$ 且具有 $p$ 阶消失矩。若函数 $f$ 在二进支撑区间 $I_{j,k} := [2^{-j}k,\, 2^{-j}(k+S)]$ 上属于 $C^p$，则细节系数满足
+>
+> $$
+>
+>   |d_{j,k}| = |\langle f, \psi_{j,k}\rangle|
+>   \le \frac{S^p\,\|\psi\|_{L^1}}{p!}\,\|f^{(p)}\|_{L^\infty(I_{j,k})}\,2^{-j(p+1/2)}.
+> $$
 
-给定支撑集 $S$，假设 $A_S$ 列满秩。
-若能找到 $w$，使 $A_S^Tw$ 恰为 $x_S$ 的符号向量，而支撑外每个 $\lvert a_j^Tw\rvert<1$，就得到唯一性证书。
-事实上任意可行 $z$ 都有
+**证明.** 在 $x_0 := 2^{-j}k$ 处对 $f$ 作 $p-1$ 阶带 Lagrange 余项的 Taylor 展开：$f(x) = P_{p-1}(x) + R_p(x)$，其中 $P_{p-1}\in\mathcal{P}_{p-1}$，且对一切 $x\in I_{j,k}$ 有 $|R_p(x)|\le \frac{\|f^{(p)}\|_{L^\infty(I_{j,k})}}{p!}|x-x_0|^p \le \frac{\|f^{(p)}\|_{L^\infty(I_{j,k})}}{p!}(S\,2^{-j})^p$。由于 $\psi$ 具有 $p$ 阶消失矩，任意次数不超过 $p-1$ 的多项式经伸缩平移后仍与 $\psi_{j,k}$ 正交，故 $\langle P_{p-1},\psi_{j,k}\rangle = 0$！于是
 
 $$
-\lVert z\rVert_1\ge w^TAz=w^TAx=\lVert x\rVert_1 .
+|d_{j,k}|
+  = \Bigl|\int_{I_{j,k}} R_p(x)\,2^{j/2}\psi(2^j x - k)\,\mathrm{d} x\Bigr|
+  \le \|R_p\|_{L^\infty(I_{j,k})}\,2^{-j/2}\int_0^S |\psi(u)|\,\mathrm{d} u,
 $$
 
-欲取等，$z$ 必须在支撑外全为零，再由列满秩得到 $z=x$。
-例如取三列 $a_1=(1,0)^T,a_2=(0,1)^T,a_3=(1/3,1/3)^T$，要恢复 $(2,-1,0)^T$，只需取 $w=(1,-1)^T$。
-此时支撑外内积为零，下界等于三。
-若测量中有噪声，右端内积不再精确相等，但仍可用 $\lVert w\rVert_2$ 乘残差范数来界定这一步产生的误差。
+其中作代换 $u=2^j x - k$（$\mathrm{d} x = 2^{-j}\mathrm{d} u$）。代入余项上界立得 (命题 6.4)。 $\blacksquare$
 
-## 两个观测点上的核收缩
+#### 例 6.5（Haar 与 D4 在分段线性信号上的稀疏度对比）
 
-考虑两点核矩阵，对角为一，非对角为 $0.9$。
-两条归一化特征向量沿样本和与样本差方向，特征值分别为 $1.9$ 和 $0.1$。
-设平方损失求和，惩罚系数为 $0.1$。
-拟合值为 $K(K+0.1I)^{-1}y$，所以和方向乘 $1.9/2=0.95$，差方向乘 $0.1/0.2=0.5$。
-对观测 $y=(2,0)^T$，拆成 $(1,1)^T+(1,-1)^T$ 后得到预测 $(1.45,0.45)^T$。
-若两点相距很近，小尺度的差异常夹杂观测噪声，收缩这一方向可改善稳定性。
-若真实函数在两点之间恰有跳变，收缩也会引入显著偏差。
-这里采用平方损失之和，若改为平均损失，保持同一拟合结果需要把惩罚系数也除以样本数。
+考察包含常值跃变的四点信号 $x=(2,2,5,5)^T$：经第一层 Haar 分解得平均 $a_1=(2\sqrt{2}, 5\sqrt{2})^T$、细节 $d_1=(0,0)^T$；第二层得总平均 $a_0=7$、细节 $d_0=-3$，能量 $7^2+(-3)^2=58=2^2+2^2+5^2+5^2$ 严格守恒。但若信号为离散线性斜坡 $x_n = n$（$n=0,1,\dots,7$），Haar 细节系数为 $d^{\mathrm{Haar}}_m = \frac{2m-(2m+1)}{\sqrt{2}}=-\frac{1}{\sqrt{2}}\neq 0$，全部细节皆非零；而套用式 (定义 6.3) 的 D4 高通滤波器，在内部点处
 
-## 计算与诊断
+$$
+d^{\mathrm{D4}}_m = \sum_{k=0}^3 g_k (2m+k)
+  = 2m\sum_{k=0}^3 g_k + \sum_{k=0}^3 k g_k = 0 + 0 = 0!
+$$
 
-> [!WARNING] 能量大不等于信息足
-> 只测量前几个标准坐标时，未测坐标的单位向量就落入零空间。
-> 即使非零奇异值全为一，仍无法恢复所有单点脉冲。
-> 含噪测量还应将等式放宽为残差球约束。
+两阶消失矩将线性趋势彻底清零，仅在跨周期边界或真实跃变处留下极少数大系数，这正是小波阈值去噪（Donoho–Johnstone 软阈值）能将高斯白噪声与光滑结构干净分离的根本机制。
 
-> [!NOTE] 前后联系
-> 卷二第 12 章的正交投影与 Riesz 表示给出核方法的有限维化。
-> 卷五第 17 章的数论变换也采用奇偶分解，但在有限域中选择单位根，不涉及实数舍入。
+## 6.2 再生核 Hilbert 空间、表示定理与 Barron 空间
 
-### 把正负分量分开求解基追踪
+当输入空间 $\mathcal{X}$ 维度升高或结构非欧（如图、序列、分布）时，预设规则网格基不再可行。核方法与浅层神经表示开辟了两条极具威力的函数空间路径：前者基于固定正定核的 Hilbert 空间几何，后者基于可变原子的 Banach 变分范数。
+
+> [!NOTE] 定义 6.6（再生核 Hilbert 空间（RKHS）与正定核）
+> 设 $\mathcal{X}$ 为非空集合。
+>
+> 1. 由实值函数构成的 Hilbert 空间 $(\mathcal{H}, \langle\cdot,\cdot\rangle_{\mathcal{H}})$ 称为**再生核 Hilbert 空间**（RKHS），若对每一点 $x\in\mathcal{X}$，点求值泛函 $\operatorname{ev}_x: f\mapsto f(x)$ 均为 $\mathcal{H}$ 上的连续线性泛函。
+> 2. 由 Riesz 表示定理（卷二·第 12 章），对每个 $x\in\mathcal{X}$ 存在唯一元素 $K_x\in\mathcal{H}$ 满足**再生性质** $f(x)=\langle f, K_x\rangle_{\mathcal{H}}$（$\forall f\in\mathcal{H}$）。二元函数 $k(x,y) := K_y(x) = \langle K_y, K_x\rangle_{\mathcal{H}}$ 称为 $\mathcal{H}$ 的**再生核**。
+> 3. 对称函数 $k:\mathcal{X}\times\mathcal{X}\to{\mathbb{R}}$ 称为**正定核**（positive definite / Mercer 核），若对任意有限点集 $x_1,\dots,x_n\in\mathcal{X}$ 对应的 Gram 矩阵 $K = [k(x_i,x_j)]_{i,j=1}^n$ 均对称半正定，即 $\sum_{i,j=1}^n c_i c_j k(x_i,x_j)\ge 0$（$\forall c\in{\mathbb{R}}^n$）。
+
+再生核显然是对称正定核（因为 $\sum_{i,j} c_i c_j k(x_i,x_j) = \|\sum_i c_i K_{x_i}\|_{\mathcal{H}}^2\ge 0$）。反过来，任意对称正定核都唯一对应一个 RKHS。
+
+> [!IMPORTANT] 定理 6.7（Moore–Aronszajn 定理）
+> 对任意对称正定核 $k:\mathcal{X}\times\mathcal{X}\to{\mathbb{R}}$，存在唯一的以 $k$ 为再生核的 RKHS $\mathcal{H}_k$。
+
+**证明.** 对每个 $y\in\mathcal{X}$ 定义截面函数 $K_y(\cdot):=k(\cdot,y)$，令有限线性张成空间为 $\mathcal{H}_0 := \operatorname{span}\{K_y : y\in\mathcal{X}\}$。对 $f=\sum_{i=1}^m a_i K_{x_i}$ 与 $g=\sum_{j=1}^r b_j K_{y_j}$，定义双线性型
+
+$$
+\langle f, g\rangle_{\mathcal{H}_0}
+  := \sum_{i=1}^m \sum_{j=1}^r a_i b_j k(x_i, y_j)
+  = \sum_{i=1}^m a_i g(x_i) = \sum_{j=1}^r b_j f(y_j).
+$$
+
+后两个等式表明 $\langle f,g\rangle_{\mathcal{H}_0}$ 仅依赖函数 $f,g$ 本身而与展开表示无关，故良定义，且满足对称性、双线性、半正定性（由核正定性）及再生性 $\langle f, K_x\rangle_{\mathcal{H}_0} = f(x)$。对半正定内积应用 Cauchy–Schwarz 不等式得
+
+$$
+|f(x)|^2 = |\langle f, K_x\rangle_{\mathcal{H}_0}|^2
+  \le \langle f, f\rangle_{\mathcal{H}_0}\,k(x,x).
+$$
+
+由此若 $\langle f,f\rangle_{\mathcal{H}_0}=0$，则对一切 $x\in\mathcal{X}$ 有 $f(x)=0$，即 $f\equiv 0$，故 $\langle\cdot,\cdot\rangle_{\mathcal{H}_0}$ 严格正定，使 $\mathcal{H}_0$ 成为内积空间。
+
+取 $\mathcal{H}_0$ 的抽象 Hilbert 完备化 $\mathcal{H}_k$。对任意 Cauchy 列 $\{f_n\}\subset\mathcal{H}_0$，上述不等式给出 $|f_n(x)-f_m(x)|\le \sqrt{k(x,x)}\,\|f_n-f_m\|_{\mathcal{H}_0}$，故 $\{f_n(x)\}$ 对每一点 $x$ 均逐点收敛到实值函数 $f(x)$。将完备化元素等同于其逐点极限函数，验证 $\mathcal{H}_0$ 中与 $f\equiv 0$ 对应的极限唯一为零元素（若 $f_n\to 0$ 逐点且在 $\mathcal{H}_0$ 中 Cauchy，则对任意 $g=\sum b_j K_{y_j}\in\mathcal{H}_0$ 有 $\lim_n\langle f_n, g\rangle = \lim_n\sum b_j f_n(y_j)=0$，由稠密性知 $\|f_n\|\to 0$），且再生性质连续延拓至全空间 $\mathcal{H}_k$。唯一性源于：任何以 $k$ 为再生核的 RKHS 必包含 $\mathcal{H}_0$ 作为等距子空间，且 $\mathcal{H}_0^\perp = \{f : f(x)=\langle f,K_x\rangle=0\ \forall x\} = \{0\}$，故 $\mathcal{H}_0$ 必在其中稠密。 $\blacksquare$
+
+即使 $\mathcal{H}_k$ 是无穷维函数空间（例如高斯径向基核 $k(x,y)=\exp(-\|x-y\|_2^2/(2\sigma^2))$），在有限样本上求解正则化经验风险极小化时，最优解永远自动塌缩至由样本核截面张成的有限维子空间。
+
+> [!IMPORTANT] 定理 6.8（RKHS 表示定理与核岭回归）
+> 设 $\mathcal{H}$ 是具有再生核 $k$ 的 RKHS，给定样本 $(x_1,y_1),\dots,(x_n,y_n)\in\mathcal{X}\times{\mathbb{R}}$、任意仅依赖样本点预测值的损失函数 $\mathcal{L}:{\mathbb{R}}^n\to{\mathbb{R}}\cup\{+\infty\}$，以及严格单调递增的正则化惩罚 $\Omega:[0,\infty)\to{\mathbb{R}}$。若泛函
+>
+> $$
+>
+>   \mathcal{J}(f) := \mathcal{L}\bigl(f(x_1),\dots,f(x_n)\bigr) + \Omega(\|f\|_{\mathcal{H}})
+> $$
+>
+> 在 $\mathcal{H}$ 上存在极小值点 $f^*$，则 $f^*$ 必属于有限维子空间 $\mathcal{H}_D := \operatorname{span}\{k(\cdot,x_1),\dots,k(\cdot,x_n)\}$，即存在 $\alpha\in{\mathbb{R}}^n$ 使
+>
+> $$
+> f^*(x) = \sum_{i=1}^n \alpha_i\,k(x, x_i).
+> $$
+>
+> 特别地，对**核岭回归** $\min_{f\in\mathcal{H}}\bigl\{\sum_{i=1}^n(f(x_i)-y_i)^2 + \lambda\|f\|_{\mathcal{H}}^2\bigr\}$（$\lambda>0$），记 Gram 矩阵 $K_{ij}=k(x_i,x_j)$，其唯一最优解的系数向量精确满足线性方程组
+>
+> $$
+>
+>   (K + \lambda I_n)\,\alpha = y.
+> $$
+
+**证明.** 由于 $\mathcal{H}_D$ 是 Hilbert 空间 $\mathcal{H}$ 的有限维（故闭）子空间，任意 $f\in\mathcal{H}$ 均可唯一正交分解为 $f = f_D + f_\perp$，其中 $f_D\in\mathcal{H}_D$、$f_\perp\in\mathcal{H}_D^\perp$。对每个训练样本 $x_i$，由再生性质及 $k(\cdot,x_i)\in\mathcal{H}_D$ 得
+
+$$
+f(x_i) = \langle f_D + f_\perp,\, k(\cdot,x_i)\rangle_{\mathcal{H}}
+  = \langle f_D,\, k(\cdot,x_i)\rangle_{\mathcal{H}} + 0 = f_D(x_i).
+$$
+
+因此经验损失项 $\mathcal{L}(f(x_1),\dots,f(x_n)) = \mathcal{L}(f_D(x_1),\dots,f_D(x_n))$ 完全不受 $f_\perp$ 影响。另一方面，由勾股定理 $\|f\|_{\mathcal{H}}^2 = \|f_D\|_{\mathcal{H}}^2 + \|f_\perp\|_{\mathcal{H}}^2$ 及 $\Omega$ 的严格递增性，
+
+$$
+\mathcal{J}(f)
+  = \mathcal{L}(f_D(x_1),\dots,f_D(x_n)) + \Omega\Bigl(\sqrt{\|f_D\|_{\mathcal{H}}^2+\|f_\perp\|_{\mathcal{H}}^2}\Bigr)
+  \ge \mathcal{J}(f_D),
+$$
+
+且等号当且仅当 $\|f_\perp\|_{\mathcal{H}}=0$（即 $f_\perp = 0$）时成立。故任何全局极小值点 $f^*$ 必满足 $f^*=f_D\in\mathcal{H}_D$。
+
+代入 $f=\sum_{i=1}^n\alpha_i k(\cdot,x_i)$ 至核岭回归目标：样本预测向量为 $K\alpha$，RKHS 范数平方为 $\|f\|_{\mathcal{H}}^2 = \alpha^T K\alpha$，故目标化为二次函数 $\Phi(\alpha) := \|K\alpha - y\|_2^2 + \lambda \alpha^T K\alpha$。对其求梯度并置零得
+
+$$
+\frac{1}{2}\nabla\Phi(\alpha) = K(K\alpha - y + \lambda\alpha) = K\bigl((K+\lambda I_n)\alpha - y\bigr) = 0.
+$$
+
+由于 $K\succeq 0$ 且 $\lambda>0$，$K+\lambda I_n \succ 0$ 必可逆，取 $\alpha = (K+\lambda I_n)^{-1}y$ 即满足一阶最优性条件；又原泛函在 $\mathcal{H}$ 上关于 $f$ 严格凸（$\lambda\|f\|_{\mathcal{H}}^2$ 严格凸），故该 $\alpha$ 给出全空间唯一全局极小解 $f^*$。 $\blacksquare$
+
+#### 例 6.9（两点核岭回归的谱收缩几何）
+
+设两点 Gram 矩阵 $K=\begin{pmatrix}1 & 0.9 \\ 0.9 & 1\end{pmatrix}$、正则参数 $\lambda=0.1$、观测值 $y=(2,0)^T$。对 $K$ 作谱分解，特征向量 $u_1=\frac{1}{\sqrt{2}}(1,1)^T$（和方向）与 $u_2=\frac{1}{\sqrt{2}}(1,-1)^T$（差方向）对应特征值 $\mu_1=1.9$ 与 $\mu_2=0.1$。拟合值 $\widehat{y}=K(K+\lambda I)^{-1}y$ 在特征基上独立执行谱滤子收缩 $\mu_i\mapsto\frac{\mu_i}{\mu_i+\lambda}$：和方向乘以 $\frac{1.9}{2.0}=0.95$，高频差方向乘以 $\frac{0.1}{0.2}=0.5$。将 $y=(1,1)^T+(1,-1)^T$ 代入立得 $\widehat{y}=0.95(1,1)^T+0.5(1,-1)^T=(1.45,0.45)^T$。可见核岭回归通过保留大特征值平滑模态、压制小特征值高频振荡来权衡偏差与方差。
+
+在固定核 RKHS 中，若目标函数光滑度不随维度 $d$ 增长，经典 Sobolev 逼近仍会遭遇 $O(m^{-s/d})$ 的维数灾难。若允许从连续参数族 $\Theta$ 中自适应挑选特征原子（对应两层无限宽神经网络的积分极限），就进入了 **Barron 空间**。
+
+> [!NOTE] 定义 6.10（Barron 空间与变分范数）
+> 设 $\mathcal{X}\subset{\mathbb{R}}^d$ 为输入域，$\mu$ 为 $\mathcal{X}$ 上的概率测度，$\{\phi_\theta:\mathcal{X}\to{\mathbb{R}}\}_{\theta\in\Theta}$ 为满足一致二阶矩界 $R := \sup_{\theta\in\Theta}\|\phi_\theta\|_{L^2(\mu)} < \infty$ 的有界特征原子族（例如单隐层神经单元 $\sigma(w^T x+b)$ 或归一化 Fourier 原子 $\cos(\omega^T x + \varphi)$）。定义 **Barron 空间** $\mathcal{B}$ 为一切可表为有限全变差符号测度积分
+>
+> $$
+> f(x) = \int_\Theta \phi_\theta(x)\,\mathrm{d}\nu(\theta)
+> $$
+>
+> 的函数全体，并赋予**变分范数**（Barron 范数）
+>
+> $$
+> \|f\|_{\mathcal{B}} := \inf\left\{ \int_\Theta |\mathrm{d}\nu(\theta)| : f(x)=\int_\Theta \phi_\theta(x)\,\mathrm{d}\nu(\theta)\right\}.
+> $$
+
+> [!IMPORTANT] 定理 6.11（Barron 空间 $O(m^{-1/2})$ 维数无关逼近定理）
+> 设 $f\in\mathcal{B}$ 满足 $\|f\|_{\mathcal{B}}<\infty$。则对任意正整数 $m\ge 1$，存在 $m$ 个原子参数 $\theta_1,\dots,\theta_m\in\Theta$ 与权重 $c_1,\dots,c_m\in{\mathbb{R}}$（满足 $\sum_{j=1}^m |c_j|\le \|f\|_{\mathcal{B}}$），使得有限宽逼近 $f_m(x):=\sum_{j=1}^m c_j \phi_{\theta_j}(x)$ 达到与环境维度 $d$ 无关的 $L^2(\mu)$ 逼近误差：
+>
+> $$
+>
+>   \|f - f_m\|_{L^2(\mu)} \le \frac{R\,\|f\|_{\mathcal{B}}}{\sqrt{m}}.
+> $$
+
+**证明.** 对任意 $\varepsilon>0$，由下确界定义存在符号测度 $\nu$ 表出 $f$ 且全变差 $B := \int_\Theta |\mathrm{d}\nu(\theta)| \le \|f\|_{\mathcal{B}} + \varepsilon$（若 $B=0$ 则 $f\equiv 0$ 结论平凡）。利用 Jordan–Radon–Nikodym 分解写出 $\mathrm{d}\nu(\theta) = B\,s(\theta)\,\mathrm{d}\pi(\theta)$，其中 $s(\theta)\in\{+1,-1\}$ 为密度符号，而 $\pi := |\nu|/B$ 为 $\Theta$ 上的概率测度。于是 $f$ 可改写为期望形式：
+
+$$
+f(x) = \mathbb{E}_{\theta\sim\pi}\bigl[B\,s(\theta)\,\phi_\theta(x)\bigr].
+$$
+
+独立同分布抽取 $\theta_1,\dots,\theta_m\sim\pi$，构造随机经验均值 $F_m(x) := \frac{1}{m}\sum_{j=1}^m Z_j(x)$，其中 $Z_j(x) := B\,s(\theta_j)\phi_{\theta_j}(x)$ 满足 $\mathbb{E}[Z_j(x)]=f(x)$ 与权重总和 $\sum_{j=1}^m |B s(\theta_j)/m| = B$。利用 Fubini 定理交换空间积分与随机抽样期望，并由 $Z_1,\dots,Z_m$ 的独立同分布性消去全部交叉项：
+
+$$
+\begin{aligned}
+\mathbb{E}\bigl[\|F_m - f\|_{L^2(\mu)}^2\bigr]
+  &= \int_{\mathcal{X}} \mathbb{E}\Bigl[\Bigl(\frac{1}{m}\sum_{j=1}^m\bigl(Z_j(x)-f(x)\bigr)\Bigr)^2\Bigr]\mathrm{d}\mu(x) \\
+  &= \frac{1}{m}\int_{\mathcal{X}} \operatorname{Var}\bigl(Z_1(x)\bigr)\,\mathrm{d}\mu(x)
+   \le \frac{1}{m}\int_{\mathcal{X}} \mathbb{E}\bigl[Z_1(x)^2\bigr]\,\mathrm{d}\mu(x) \\
+  &= \frac{B^2}{m}\,\mathbb{E}_{\theta\sim\pi}\bigl[\|\phi_\theta\|_{L^2(\mu)}^2\bigr]
+   \le \frac{R^2 B^2}{m}.
+\end{aligned}
+$$
+
+既然随机非负量 $\|F_m-f\|_{L^2(\mu)}^2$ 的期望不超过 $\frac{R^2 B^2}{m}$，必存在至少一个确定性样本实现 $(\theta_1,\dots,\theta_m)$ 使 $\|f_m-f\|_{L^2(\mu)} \le \frac{RB}{\sqrt{m}}$。令 $\varepsilon\to 0^+$（或在紧集 $\Theta$ 上取极限）即得 (定理 6.11)。 $\blacksquare$
+
+定理 6.11 精妙地解释了自适应特征选取的优势：速率 $O(m^{-1/2})$ 的指数完全独立于维数 $d$；维数复杂性并未凭空消失，而是被严格封装在常数 $\|f\|_{\mathcal{B}}$ 之中（例如对 Fourier 空间函数，只要一阶频谱矩 $\int_{{\mathbb{R}}^d}\|\omega\|_2|\widehat{f}(\omega)|\,\mathrm{d}\omega < \infty$，Barron 范数即有界）。
+
+## 6.3 FFT、NUFFT 与压缩感知的精确恢复理论
+
+从频域采样到欠定线性逆问题，快速 Fourier 变换提供了计算引擎，而压缩感知则建立了信息论意义下的最优测量与重构准则。
+
+> [!IMPORTANT] 命题 6.12（Cooley–Tukey 快速 Fourier 变换与非均匀 FFT）
+> 设长度 $N=2M$ 为偶数，向量 $x=(x_0,\dots,x_{N-1})^T\in{\mathbb{C}}^N$ 的离散 Fourier 变换（DFT）为 $\widehat{x}_k := \sum_{n=0}^{N-1} x_n \omega_N^{-kn}$（$\omega_N := e^{2\pi i/N}$）。将求和按偶数下标 $n=2r$ 与奇数下标 $n=2r+1$ 拆分，并记偶、奇半长序列的 $M$ 点 DFT 为 $E_k, O_k$，则成立**蝶形恒等式**：
+>
+> $$
+> \widehat{x}_k = E_k + \omega_N^{-k} O_k,
+>   \qquad
+>   \widehat{x}_{k+M} = E_k - \omega_N^{-k} O_k,
+>   \qquad k=0,\dots,M-1.
+> $$
+>
+> 当 $N=2^J$ 时，递归拆分使复杂度递推满足 $T(N)=2T(N/2)+O(N)$，从而总计算量从朴素矩阵乘的 $O(N^2)$ 锐降至 $O(N\log N)$。
+
+**证明.** 利用 $\omega_N^{-2rk} = \omega_M^{-rk}$ 与 $\omega_N^{-M}=-1$ 直接展开：
+
+$$
+\begin{aligned}
+\widehat{x}_k
+  &= \sum_{r=0}^{M-1} x_{2r}\omega_M^{-rk}
+     + \omega_N^{-k}\sum_{r=0}^{M-1} x_{2r+1}\omega_M^{-rk}
+   = E_k + \omega_N^{-k} O_k, \\
+  \widehat{x}_{k+M}
+  &= \sum_{r=0}^{M-1} x_{2r}\omega_M^{-rk}
+     + \omega_N^{-k}\omega_N^{-M}\sum_{r=0}^{M-1} x_{2r+1}\omega_M^{-rk}
+   = E_k - \omega_N^{-k} O_k.
+\end{aligned}
+$$
+
+由主定理（卷五·第 3 章），$T(N)=2T(N/2)+cN$ 给出 $T(N)=O(N\log N)$。 $\blacksquare$
+
+当采样点 $t_j\in[0,1)$ 非均匀分布时，直接计算非均匀 DFT 仍需 $O(NM)$；**非均匀快速 Fourier 变换（NUFFT）**通过三步将其降回 $O(N\log N + M)$：(i) 选取在时频域同时指数衰减的局部核窗 $\psi$（如截断高斯窗或 Kaiser–Bessel 窗），将每个非均匀样本卷积涂抹（spreading）至过采样率为 $\sigma\approx 2$ 的均匀密网格的近邻点上；(ii) 在该过采样均匀网格上执行标准 FFT；(iii) 在频域逐点除以窗函数的精确 Fourier 变换 $\widehat{\psi}_k$（去窗校正）。
+
+接下来进入欠定线性测量问题：若目标信号本身或其正交基变换系数是稀疏的，如何从远少于维数 $n$ 的 $m$ 次线性测量中实现精确重构？
+
+> [!NOTE] 定义 6.13（稀疏恢复、基追踪、NSP 与 RIP）
+> 设欠定**测量算子** $A\in{\mathbb{R}}^{m\times n}$（$m<n$；若物理信号 $u=\Psi x$ 在正交基 $\Psi$ 下稀疏且物理观测为 $y=Mu$，则有效测量算子为 $A=M\Psi$）。记向量 $x\in{\mathbb{R}}^n$ 的**支撑集** $\operatorname{supp}(x):=\{i: x_i\neq 0\}$，非零元个数 $\|x\|_0 := |\operatorname{supp}(x)|$；若 $\|x\|_0 \le s$，称 $x$ 为 **$s$-稀疏向量**，记其集合为 $\Sigma_s$。对任意指标集 $S\subseteq\{1,\dots,n\}$，记 $h_S\in{\mathbb{R}}^n$ 为仅保留 $S$ 上分量、其余置零的截断向量。
+>
+> 1. **基追踪（Basis Pursuit）**：用 $\ell_1$ 范数替代非凸 NP-难的 $\ell_0$ 计数，由测量 $y=Ax$ 求解凸优化问题
+>
+> $$
+>
+>     \min_{z\in{\mathbb{R}}^n} \|z\|_1 \qquad \text{s.t.}\quad Az = y.
+> $$
+> 2. **零空间性质（NSP）**：称 $A$ 满足 $s$ 阶**零空间性质**，若对一切非零 $h\in\ker(A)\setminus\{0\}$ 及任意满足 $|S|\le s$ 的指标集 $S$，均成立
+>
+> $$
+>
+>     \|h_S\|_1 < \|h_{S^c}\|_1.
+> $$
+> 3. **限制等距性质（RIP）**：称 $A$ 满足 $k$ 阶**限制等距性质**且常数为 $\delta_k\in(0,1)$，若对一切 $v\in\Sigma_k$ 均成立
+>
+> $$
+>
+>     (1-\delta_k)\|v\|_2^2 \le \|Av\|_2^2 \le (1+\delta_k)\|v\|_2^2.
+> $$
+
+NSP 是刻画基追踪能否*一致*精确恢复全部 $s$-稀疏信号的精确代数充要条件。
+
+> [!IMPORTANT] 定理 6.14（零空间性质充要定理）
+> 基追踪 (定义 6.13) 对每一个 $s$-稀疏向量 $x\in\Sigma_s$ 均以 $x$ 为唯一全局最优解，当且仅当矩阵 $A$ 满足 $s$ 阶零空间性质 (定义 6.13)。
+
+**证明.** （充分性）设 $A$ 满足 $s$ 阶 NSP。任取 $x\in\Sigma_s$（记 $S:=\operatorname{supp}(x)$，故 $|S|\le s$）及任意与 $x$ 不同的可行解 $z\neq x$（满足 $Az=Ax$）。令 $h := z - x \in \ker(A)\setminus\{0\}$。由于 $x_{S^c}=0$，按支撑集拆分并应用反三角不等式得
+
+$$
+\begin{aligned}
+\|z\|_1 = \|x + h\|_1
+  &= \|x_S + h_S\|_1 + \|h_{S^c}\|_1 \\
+  &\ge \|x_S\|_1 - \|h_S\|_1 + \|h_{S^c}\|_1
+   = \|x\|_1 + \bigl(\|h_{S^c}\|_1 - \|h_S\|_1\bigr) > \|x\|_1,
+\end{aligned}
+$$
+
+其中最后一步严格大于由 NSP (定义 6.13) 给出，故 $x$ 是唯一最优解。
+
+（必要性）设每个 $s$-稀疏向量均被 (定义 6.13) 唯一恢复。任取非零 $h\in\ker(A)\setminus\{0\}$ 及任意 $|S|\le s$。令 $x := h_S\in\Sigma_s$，并取候选向量 $z := -h_{S^c}$。因 $x - z = h_S + h_{S^c} = h\in\ker(A)$，有 $Az = Ax$；又 $h\neq 0$ 迫使 $z\neq x$（若 $z=x$ 则 $h_S=-h_{S^c}$ 在不交支撑上只能全零）。由 $x$ 的唯一最优性必有 $\|h_S\|_1 = \|x\|_1 < \|z\|_1 = \|h_{S^c}\|_1$，即 NSP 成立。 $\blacksquare$
+
+若只需针对某一个给定信号 $x$ 检验最优性，无需验证全局 NSP，只需构造一个**对偶唯一性证书** $w\in{\mathbb{R}}^m$ 满足 $A_S^T w = \operatorname{sgn}(x_S)$ 且 $\|A_{S^c}^T w\|_\infty < 1$（见习题6.4）。然而验证确定性矩阵的 NSP 通常不可行；RIP 提供了可被高维随机矩阵概率验证的强几何充分条件。先证明不交支撑向量在 RIP 算子下保持近似正交。
+
+> [!IMPORTANT] 引理 6.15（RIP 极化近正交引理）
+> 设 $A$ 满足 $s+t$ 阶 RIP 且常数为 $\delta_{s+t}$。对任意支撑不相交的向量 $u\in\Sigma_s$ 与 $v\in\Sigma_t$（$\operatorname{supp}(u)\cap\operatorname{supp}(v)=\emptyset$），必有
+>
+> $$
+> |\langle Au, Av\rangle| \le \delta_{s+t}\,\|u\|_2\|v\|_2.
+> $$
+
+**证明.** 若 $u=0$ 或 $v=0$ 结论显然。否则归一化令 $\tilde{u}:=u/\|u\|_2$、$\tilde{v}:=v/\|v\|_2$。因支撑不相交，$\tilde{u}\pm\tilde{v}\in\Sigma_{s+t}$ 且 $\|\tilde{u}\pm\tilde{v}\|_2^2 = \|\tilde{u}\|_2^2 + \|\tilde{v}\|_2^2 = 2$。应用极化恒等式与式 (定义 6.13) 得
+
+$$
+|\langle A\tilde{u}, A\tilde{v}\rangle|
+  = \frac{1}{4}\bigl|\|A(\tilde{u}+\tilde{v})\|_2^2 - \|A(\tilde{u}-\tilde{v})\|_2^2\bigr|
+  \le \frac{1}{4}\bigl[2(1+\delta_{s+t}) - 2(1-\delta_{s+t})\bigr]
+  = \delta_{s+t},
+$$
+
+两端乘以 $\|u\|_2\|v\|_2$ 即证。 $\blacksquare$
+
+> [!IMPORTANT] 定理 6.16（RIP 保证基追踪精确恢复定理）
+> 若测量矩阵 $A\in{\mathbb{R}}^{m\times n}$ 满足 $2s$ 阶限制等距性质且常数满足
+>
+> $$
+>
+>   \delta_{2s} < \sqrt{2} - 1 \approx 0.4142,
+> $$
+>
+> 则 $A$ 满足 $s$ 阶零空间性质，从而基追踪 (定义 6.13) 对所有 $s$-稀疏向量 $x\in\Sigma_s$ 均实现唯一精确恢复。
+
+**证明.** 任取非零 $h\in\ker(A)\setminus\{0\}$ 及任意满足 $|S|=s$ 的指标集（$|S|<s$ 情形由增大至 $s$ 自动包含）。将补集 $S^c$ 中的指标按 $|h_i|$ 降序排列，依次划分为每块大小为 $s$ 的不交块 $S_1, S_2, \dots$（末块大小不超过 $s$），并记 $T := S\cup S_1$（$|T|\le 2s$）。
+
+**第一步（尾部块 $\ell_2$ 由 $\ell_1$ 控制）**：对每个 $j\ge 1$，因 $S_{j+1}$ 中每一项的绝对值都不超过前一块 $S_j$ 的最小绝对值，故不超过 $S_j$ 的平均绝对值 $\frac{1}{s}\|h_{S_j}\|_1$。于是
+
+$$
+\|h_{S_{j+1}}\|_2
+  \le \sqrt{s}\,\|h_{S_{j+1}}\|_\infty
+  \le \sqrt{s}\cdot\frac{\|h_{S_j}\|_1}{s}
+  = \frac{1}{\sqrt{s}}\|h_{S_j}\|_1.
+$$
+
+对 $j\ge 1$ 求和得核心尾部界：
+
+$$
+
+  \sum_{j\ge 2}\|h_{S_j}\|_2
+  \le \frac{1}{\sqrt{s}}\sum_{j\ge 1}\|h_{S_j}\|_1
+  = \frac{1}{\sqrt{s}}\|h_{S^c}\|_1.
+$$
+
+**第二步（利用 $Ah=0$ 与 RIP 估计 $\|h_T\|_2$）**：因 $h_T\in\Sigma_{2s}$ 且 $Ah_T = -\sum_{j\ge 2}Ah_{S_j}$，由 $2s$ 阶 RIP 下界及 $T=S\cup S_1$（不交）分解并应用引理 6.15（注意 $S$ 与 $S_j$、$S_1$ 与 $S_j$ 均支撑不交且大小和不超过 $2s$）：
+
+$$
+\begin{aligned}
+(1-\delta_{2s})\|h_T\|_2^2
+  &\le \|Ah_T\|_2^2
+   = -\sum_{j\ge 2}\bigl(\langle Ah_S, Ah_{S_j}\rangle + \langle Ah_{S_1}, Ah_{S_j}\rangle\bigr) \\
+  &\le \delta_{2s}\bigl(\|h_S\|_2 + \|h_{S_1}\|_2\bigr)\sum_{j\ge 2}\|h_{S_j}\|_2 \\
+  &\le \sqrt{2}\,\delta_{2s}\,\|h_T\|_2 \sum_{j\ge 2}\|h_{S_j}\|_2,
+\end{aligned}
+$$
+
+其中最后一步用到均值不等式 $\|h_S\|_2+\|h_{S_1}\|_2 \le \sqrt{2}\sqrt{\|h_S\|_2^2+\|h_{S_1}\|_2^2}=\sqrt{2}\,\|h_T\|_2$。若 $\|h_T\|_2=0$ 则 $\|h_S\|_1=0 < \|h_{S^c}\|_1$ 直接成立；否则消去 $\|h_T\|_2>0$ 并代入 (定理 6.16) 得
+
+$$
+\|h_S\|_1
+  \le \sqrt{s}\,\|h_S\|_2
+  \le \sqrt{s}\,\|h_T\|_2
+  \le \frac{\sqrt{2}\,\delta_{2s}}{1 - \delta_{2s}}\,\|h_{S^c}\|_1.
+$$
+
+当 $\delta_{2s} < \sqrt{2}-1$ 时，严格有 $\frac{\sqrt{2}\,\delta_{2s}}{1-\delta_{2s}} < 1$，故 $\|h_S\|_1 < \|h_{S^c}\|_1$。由定理 6.14，基追踪唯一精确恢复所有 $s$-稀疏向量。 $\blacksquare$
+
+由高维概率集中不等式（详见第 15 章），独立同分布次高斯随机矩阵 $A\in{\mathbb{R}}^{m\times n}$（元素方差 $1/m$）只要测量数满足 $m \ge C\,s\log(en/s)$，即以压倒性高概率满足 $\delta_{2s}<\sqrt{2}-1$；而且在 $(m/n,\, s/m)$ 平面上，基追踪成功概率随维数增大呈现出从 $1$ 骤降至 $0$ 的锐利 **Donoho–Tanner 相变**曲线。相反，一旦字典列之间高度相干，RIP 失效且 $\ell_1$ 恢复迅速崩溃。
+
+#### 例 6.17（反例：相干字典上的 $\ell_1$ 基追踪失效）
+
+构造 $3\times 4$ 单位列范数相干字典
+
+$$
+A = \begin{pmatrix}
+    1 & 4/5 & 4/5 & 0 \\
+    0 & 3/5 & -3/5 & 0 \\
+    0 & 0 & 0 & 1
+  \end{pmatrix}.
+$$
+
+四列均为单位向量且任意两列线性无关，但列 $a_1$ 与 $a_2,a_3$ 的互相关性高达 $\mu = \max_{i\neq j}|\langle a_i,a_j\rangle| = 0.8$。考虑 $2$-稀疏信号 $x^*=(0,1,1,0)^T$（$\|x^*\|_1=2$），其测量值为 $y=Ax^*=(1.6,0,0)^T$。然而向量 $z=(1.6,0,0,0)^T$ 满足 $Az=y$，且 $\|z\|_1 = 1.6 < 2 = \|x^*\|_1$！零空间向量 $h = z - x^* = (1.6,-1,-1,0)^T\in\ker(A)$ 在支撑 $S=\{2,3\}$ 上满足 $\|h_S\|_1 = 2 > 1.6 = \|h_{S^c}\|_1$，直接违背 $2$ 阶 NSP，导致基追踪错误输出伪解 $z$ 而彻底丢失真实信号。
+
+> [!WARNING] 采样混叠、噪声放宽与基不匹配陷阱
+> 压缩感知与频谱分析的实际部署常触碰三类隐患：
+>
+> 1. **等距混叠与脆弱扰动**：等距欠采样下频率 $f_1=2$ 与 $f_2=10$（采样率 $8$）对应的列完全重合，无论信号多稀疏都不可分辨；若仅施加极小非均匀抖动 $\delta=10^{-5}$，虽然精确重合消失，但最小奇异值仍小至 $O(\delta)$，微弱观测噪声会被放大上千倍。
+> 2. **含噪测量禁强行套用等式约束**：当观测为 $y=Ax+\eta$（$\|\eta\|_2\le\varepsilon$）时，强行求解精确等式约束 $Az=y$ 会将噪声过拟合为稠密伪支撑；应改解基追踪去噪（BPDN）$\min \|z\|_1 \text{ s.t. } \|Az-y\|_2\le\varepsilon$ 或 LASSO $\min \frac{1}{2}\|Az-y\|_2^2 + \lambda\|z\|_1$。
+> 3. **字典不相干要求**：检验 RIP 的对象是复合算子 $A=M\Psi$ 而非单独的测量矩阵 $M$；若测量基与稀疏基高度相干（例如对时域稀疏脉冲直接做局部时域采样），即便采样能量充足也会把未测坐标整个落入 $\ker(A)$。
+
+## 6.4 数值镜像：Daubechies-4 去噪、核岭回归与 ADMM 相变
+
+本节以纯 NumPy 构建三合一自包含实验（固定随机种子 `42`），逐一实证本章全部三大支柱：
+
+1. **手写 Daubechies-4 正交 FWT 与软阈值去噪**：严格实现式 (命题 6.2)–(定义 6.3) 的 $4$ 层正反变换，检验机器精度完全重构、Parseval 能量守恒，并对含噪分段光滑信号施加通用软阈值去噪；
+2. **核岭回归验证表示定理**：在三次多项式核 $k(x,y)=(1+x^T y)^3$ 上，对照原始 $10$ 维显式特征空间岭回归与对偶 $n\times n$ Gram 矩阵方程 (定理 6.8)，检验预测值精确吻合至机器精度；
+3. **手写 ADMM 求解 $\ell_1$ 基追踪并扫描 Donoho–Tanner 相变**：用预分解 Cholesky 投影与软阈值迭代实现基追踪求解器（算法细节详见第 12 章），在 $n=64$ 的高斯随机矩阵上扫描测量数 $m\in\{16,24,32,44\}$ 与稀疏度 $s\in\{2,6,10,14,18\}$ 的精确恢复概率矩阵。
+
+### 手写 D4 小波去噪、核岭回归表示定理验证与 ADMM 基追踪相变扫描
 
 ```python
 import numpy as np
-from scipy.optimize import linprog
-g = np.random.default_rng(7)
-m,n = 32,64
-A = g.normal(size=(m,n))/np.sqrt(m)
-x = np.zeros(n)
-x[[3,12,49]] = [2.,-1.,.5]
-B = np.hstack([A,-A])
-res = linprog(np.ones(2*n),A_eq=B,b_eq=A@x,
-              bounds=(0,None),method="highs")
-assert res.success
-z = res.x[:n]-res.x[n:]
-assert np.linalg.norm(z-x) < 1e-7
-assert np.isclose(res.fun,3.5)
+
+rng = np.random.default_rng(42)
+
+# 1. 手写 Daubechies-4 正交小波 FWT 与软阈值去噪
+s3 = np.sqrt(3.0)
+h4 = np.array([1 + s3, 3 + s3, 3 - s3, 1 - s3]) / (
+    4.0 * np.sqrt(2.0)
+)
+g4 = np.array([h4[3], -h4[2], h4[1], -h4[0]])
+
+def d4_fwd(a):
+    n = len(a)
+    ap = np.concatenate([a, a[:2]])
+    c = (h4[0] * ap[0:n:2] + h4[1] * ap[1:n + 1:2]
+         + h4[2] * ap[2:n + 2:2] + h4[3] * ap[3:n + 3:2])
+    d = (g4[0] * ap[0:n:2] + g4[1] * ap[1:n + 1:2]
+         + g4[2] * ap[2:n + 2:2] + g4[3] * ap[3:n + 3:2])
+    return c, d
+
+def d4_inv(c, d):
+    cm = np.concatenate([c[-1:], c])
+    dm = np.concatenate([d[-1:], d])
+    out = np.empty(2 * len(c))
+    out[0::2] = (h4[2] * cm[:-1] + g4[2] * dm[:-1]
+                 + h4[0] * cm[1:] + g4[0] * dm[1:])
+    out[1::2] = (h4[3] * cm[:-1] + g4[3] * dm[:-1]
+                 + h4[1] * cm[1:] + g4[1] * dm[1:])
+    return out
+
+def fwt_d4(x, levels=4):
+    a, dets = x.copy(), []
+    for _ in range(levels):
+        a, d = d4_fwd(a)
+        dets.append(d)
+    return a, dets
+
+def ifwt_d4(a, dets):
+    x = a.copy()
+    for d in reversed(dets):
+        x = d4_inv(x, d)
+    return x
+
+N = 512
+t = np.linspace(0.0, 1.0, N, endpoint=False)
+clean = (np.sin(2.0 * np.pi * t)
+         + 1.5 * (t >= 0.4) - 0.8 * (t >= 0.75))
+a0, det0 = fwt_d4(clean, levels=4)
+rec_err = np.max(np.abs(ifwt_d4(a0, det0) - clean))
+e_in = np.sum(clean ** 2)
+e_wt = np.sum(a0 ** 2) + sum(np.sum(d ** 2) for d in det0)
+assert rec_err < 1e-14 and abs(e_in - e_wt) < 1e-11
+
+sig = 0.20
+noisy = clean + rng.normal(0.0, sig, size=N)
+an, detn = fwt_d4(noisy, levels=4)
+tau = sig * np.sqrt(2.0 * np.log(N))
+det_th = [
+    np.sign(d) * np.maximum(np.abs(d) - tau, 0.0)
+    for d in detn
+]
+den = ifwt_d4(an, det_th)
+r_in = np.sqrt(np.mean((noisy - clean) ** 2))
+r_out = np.sqrt(np.mean((den - clean) ** 2))
+print(f"D4 rec={rec_err:.2e} Parseval={abs(e_in - e_wt):.2e}")
+print(f"D4 denoise RMSE: {r_in:.3f} -> {r_out:.3f}")
+assert r_out < 0.6 * r_in
+
+# 2. 核岭回归验证表示定理 (原始特征 vs 对偶 Gram 矩阵)
+X = rng.normal(size=(40, 2))
+Xt = rng.normal(size=(15, 2))
+y = (np.sin(X[:, 0]) + 0.5 * X[:, 1]**2
+     + 0.1 * rng.normal(size=40))
+
+def poly3_feat(Z):
+    x1, x2 = Z[:, 0], Z[:, 1]
+    s3_, s6_ = np.sqrt(3.0), np.sqrt(6.0)
+    return np.column_stack([
+        np.ones(len(Z)), s3_ * x1, s3_ * x2,
+        s3_ * x1**2, s6_ * x1 * x2, s3_ * x2**2,
+        x1**3, s3_ * x1**2 * x2, s3_ * x1 * x2**2, x2**3,
+    ])
+
+lam = 0.5
+Phi, Phit = poly3_feat(X), poly3_feat(Xt)
+w_p = np.linalg.solve(
+    Phi.T @ Phi + lam * np.eye(10), Phi.T @ y
+)
+K = (1.0 + X @ X.T) ** 3
+Kt = (1.0 + Xt @ X.T) ** 3
+alp = np.linalg.solve(K + lam * np.eye(len(X)), y)
+gap = np.max(np.abs(Phit @ w_p - Kt @ alp))
+print(f"KRR primal-vs-dual gap={gap:.2e}")
+assert gap < 1e-13
+
+# 3. ADMM 实现 $\ell_1$ 基追踪并扫描 Donoho-Tanner 相变
+def bp_admm(A, y_obs, rho=2.0, iters=500):
+    L = np.linalg.cholesky(A @ A.T)
+    def solve_aat(rhs):
+        return np.linalg.solve(L.T, np.linalg.solve(L, rhs))
+    x0 = A.T @ solve_aat(y_obs)
+    z = np.zeros(A.shape[1])
+    u = np.zeros_like(z)
+    for _ in range(iters):
+        v = z - u
+        x = v - A.T @ solve_aat(A @ v) + x0
+        w = x + u
+        z = (np.sign(w)
+             * np.maximum(np.abs(w) - 1.0 / rho, 0.0))
+        u = u + x - z
+    return z
+
+n_cs = 64
+print("ADMM BP phase transition (n=64, 15 trials):")
+print("  m\\s   2     6    10    14    18")
+grid = {}
+for m_cs in (16, 24, 32, 44):
+    rates = []
+    for s_cs in (2, 6, 10, 14, 18):
+        ok = 0
+        for _ in range(15):
+            A = rng.normal(size=(m_cs, n_cs)) / np.sqrt(m_cs)
+            xt = np.zeros(n_cs)
+            idx = rng.choice(n_cs, size=s_cs, replace=False)
+            xt[idx] = rng.normal(size=s_cs)
+            xh = bp_admm(A, A @ xt)
+            rel = (np.linalg.norm(xh - xt)
+                   / np.linalg.norm(xt))
+            if rel < 1e-3:
+                ok += 1
+        rates.append(ok / 15.0)
+    grid[m_cs] = rates
+    row = " ".join(f"{r:5.2f}" for r in rates)
+    print(f"  {m_cs:2d}: {row}")
+assert grid[44][0] == 1.0 and grid[16][-1] == 0.0
 ```
 
-## 轻微打乱采样时刻能否分辨两个频率
+**实际运行输出与解读**：
 
-在一秒内测量八次复信号。
-候选频率只有每秒两周与每秒十周，记相应振幅为 $a,b$。
-第 $j$ 次读数的模型是
-
-$$
-y_j=a e^{4\pi i t_j}+b e^{20\pi i t_j}.
-$$
-
-若取 $t_j=j/8$，两列的比值为 $e^{2\pi i j}=1$，所以只能读出两个振幅之和。
-这是混叠的一个精确例子。
-即便已知至多一个频率有非零振幅，也不能决定究竟是哪一个。
-
-尝试交错采样。
-把偶数编号的采样时刻推迟 $\delta$，奇数编号的提前 $\delta$，取 $0<\delta<1/16$ 以保持时间顺序。
-记新的设计阵为 $A$。
-两列的长度仍是 $\sqrt8$，归一化内积则由四个正相角和四个负相角平均而成。
-故
-
-$$
-\rho=\tfrac18\sum_j e^{16\pi i t_j}=\cos(16\pi\delta).
-$$
-
-从二阶 Gram 矩阵立刻得到两个奇异值为 $\sqrt{8(1+\rho)}$ 与 $\sqrt{8(1-\rho)}$。
-当 $\delta=1/32$ 时，两个频率恰好正交。
-将读数分别乘相应列的共轭并取平均，就能取回各自的振幅。
-
-选择很小的正数虽然也能消除精确的列重合，却未必能承受测量误差。
-当 $\delta$ 约为零时，$1-\cos(16\pi\delta)$ 只有二阶大小，因此最小奇异值近似 $32\pi\delta$。
-若在归一化的最弱左奇异向量方向加上长度 $10^{-4}$ 的扰动，最小二乘解的变化恰为扰动长度除以最小奇异值。
-程序选取 $\delta=10^{-5}$ 和 $1/32$ 两组时间，前一组振幅误差接近 $0.1$，后一组只在 $10^{-5}$ 量级。
-
-还有一个容易忽略的边界。
-当 $\delta$ 趋近 $1/16$ 时，相邻的一对时刻即将重合，$\rho$ 趋向负一，原先能分辨的两个方向再次合并。
-可见增大时间扰动并不总能改善条件数。
-设计具体采样表时应先考察最容易混叠的候选频率对，若候选很多，还要检查多列合起来的奇异值。
-
-这里故意取很小的非均匀 Fourier 矩阵，使其可以直接分解。
-对大规模信号，快速非均匀变换能降低矩阵与向量相乘的成本，但不会改变由采样时刻决定的可辨识性。
-即使迭代求解器把拟合残差降为零，也应回头看最小奇异值和噪声尺度。
-
-### 在最弱奇异方向直接施加固定长度的噪声
-
-```python
-import numpy as np
-j = np.arange(8)
-f = np.array([2.,10.])
-x = np.array([2.,-1.])
-def mat(d):
-    t = j/8+(-1.)**j*d
-    return np.exp(2j*np.pi*t[:,None]*f)
-assert np.allclose(mat(0)[:,0],mat(0)[:,1])
-for d in (1e-5,1/32):
-    A = mat(d)
-    U,s,Vh = np.linalg.svd(A,full_matrices=False)
-    y = A@x+1e-4*U[:,-1]
-    z = np.linalg.lstsq(A,y,rcond=None)[0]
-    err = np.linalg.norm(z-x)
-    rho = np.cos(16*np.pi*d)
-    assert np.isclose(s[-1]**2,8*(1-rho))
-    assert np.isclose(err,1e-4/s[-1])
-    print(d,s,err)
+```text
+D4 rec=3.33e-15 Parseval=3.98e-13
+D4 denoise RMSE: 0.194 -> 0.098
+KRR primal-vs-dual gap=5.77e-14
+ADMM BP phase transition (n=64, 15 trials):
+  m\s   2     6    10    14    18
+  16:  1.00  0.20  0.00  0.00  0.00
+  24:  1.00  1.00  0.27  0.00  0.00
+  32:  1.00  1.00  0.93  0.40  0.00
+  44:  1.00  1.00  1.00  1.00  0.93
 ```
+
+三项实验完整兑现了理论预言：(1) 手写 $4$ 层 Daubechies-4 小波变换的重构误差仅为 $3.33\times 10^{-15}$，能量守恒偏差为 $3.98\times 10^{-13}$；仅凭软阈值截断，含噪分段跳变信号的均方根误差即从 $0.194$ 压低近半至 $0.098$；(2) 三次多项式核的原始特征解与对偶 Gram 矩阵解在测试点上的最大偏差为 $5.77\times 10^{-14}$，在双精度下精确验证定理 6.8；(3) ADMM 基追踪扫描出清晰的对角相变边界——例如当测量数仅占维数一半（$m=32, n=64$）时，稀疏度 $s\le 6$ 全部 $100\%$ 精确恢复，$s=10$ 成功率达 $93\%$，而越过 $s=14$ 后急剧跌落至 $40\%$ 并于 $s=18$ 归零，生动再现了 Donoho–Tanner 相变。
+
+> [!NOTE] 多维视角与跨卷贯通：正交分解、Riesz 再生与高维随机几何
+> 本章把谐波分析、泛函学习与稀疏几何焊接成现代数据表示的统一大厦：
+>
+> 1. **分析与代数接口**：多分辨分析是卷二·第 12 章 Hilbert 空间正交直和分解在二进伸缩群作用下的实现；而 Cooley–Tukey FFT 则与卷五·第 17 章有限域上的数论变换（NTT）共享完全相同的奇偶分治蝶形结构。
+> 2. **与第 5 章及第 12 章接口**：第 5 章的自然三次样条本质上是 Sobolev 空间 $H^2$ 这一特定 RKHS 上的最小范数插值；而本节手写的 ADMM 投影-软阈值分裂算法将在第 11–12 章升格为一般非光滑复合凸优化与近端算子理论。
+> 3. **高维概率与深度学习接口**：第 15 章将证明次高斯随机矩阵以高概率满足定理 6.16 的 RIP 条件；而定理 6.11 的 Barron 空间与核方法将在第 19–20 章分别演化为统计学习泛化界与神经网络懒惰核区（NTK）对特征学习区的分水岭。
 
 ## 本章习题
 
-1. **6.1** **[基础]** 对四点信号 $(2,2,5,5)$ 完成两层 Haar 变换。
-2. **6.2** **[基础]** 为何程序拆成正负变量后目标等价？
-3. **6.3** **[进阶]** 证明限制等距常数小于一可保证任意两个不同的 $s$ 稀疏向量读数不同，要求阶数为 $2s$。
-4. **6.4** **[进阶]** 对满秩正定 Gram 矩阵推导核岭回归系数方程。
-5. **6.5** **[挑战]** 若零空间由全一向量张成，求能一致恢复的最大稀疏度。
-6. **6.6** **[编程]** 结合“把正负分量分开求解基追踪”程序，让矩阵第零列与第三列相同，解释程序为何不能再断言唯一恢复。
+1. **6.1** **[基础]**  对四点信号 $x=(2,2,5,5)^T$ 手工执行两层标准正交 Haar 变换，并验证总 $\ell_2$ 能量守恒；再用式 (定义 6.3) 显式检验 Daubechies-4 高通滤波器满足一阶与二阶离散消失矩 $\sum_{k=0}^3 g_k=0$ 及 $\sum_{k=0}^3 k g_k=0$。
+2. **6.2** **[基础]**  证明基追踪问题 (定义 6.13) 等价于标准线性规划 $\min_{u,v\ge 0}\mathbf{1}^T(u+v)$ 满足 $A(u-v)=y$，并证明任意最优解必满足互补条件 $u_i v_i = 0$（$i=1,\dots,n$）。
+3. **6.3** **[进阶]**  证明若 $A\in{\mathbb{R}}^{m\times n}$ 满足 $2s$ 阶 RIP 且 $\delta_{2s}<1$，则任意两个不同的 $s$-稀疏向量必产生不同测量值（即 $\ell_0$ 唯一性）；再以三列矩阵 $a_1=(\frac{1}{5},\frac{1}{5})^T,\ a_2=(\frac{1}{2},0)^T,\ a_3=(0,\frac{1}{2})^T$ 构造反例，证明即便满足 $\delta_2<1$，基追踪仍可能无法恢复 $1$-稀疏向量 $e_1$。
+4. **6.4** **[进阶]**  证明**对偶唯一性证书**判据：设 $x\in{\mathbb{R}}^n$ 的支撑为 $S$ 且子矩阵 $A_S$ 列满秩。若存在对偶向量 $w\in{\mathbb{R}}^m$ 满足 $A_S^T w = \operatorname{sgn}(x_S)$ 且 $\|A_{S^c}^T w\|_\infty < 1$，则 $x$ 是基追踪 (定义 6.13) 的唯一全局最优解；并用该判据直接验证 $A=\begin{pmatrix}1 & 0 & 1/3 \\ 0 & 1 & 1/3\end{pmatrix}$ 下 $x=(2,-1,0)^T$ 的唯一恢复性。
+5. **6.5** **[挑战]**  (1) 设 $A\in{\mathbb{R}}^{m\times n}$ 满足 $\ker(A)=\operatorname{span}\{\mathbf{1}_n\}$，用定理 6.14 求出基追踪能一致精确恢复的最大稀疏度 $s_{\max}$；(2) 设 $A\in{\mathbb{R}}^{m\times n}$ 各列为单位向量且互相关性 $\mu(A):=\max_{i\neq j}|\langle a_i,a_j\rangle|$，利用 Gershgorin 圆盘定理证明 $\delta_k \le (k-1)\mu(A)$，并结合定理 6.16 给出基于互相关性的 $\ell_1$ 精确恢复充分条件。
+6. **6.6** **[编程]**  编写自包含 Python 程序（固定随机种子）：(1) 在 $d=20$ 维空间中，对具有单位 Barron 范数的目标函数 $f(x)=\exp(-\|x\|_2^2/(2d))=\mathbb{E}_{w\sim\mathcal{N}(0,I_d/d)}[\cos(w^T x)]$，用 $m=16,64,256,1024$ 个随机 Fourier 特征构造经验逼近，测量 $L^2$ 均方根误差并拟合对数斜率以验证维数无关的 $O(m^{-1/2})$ 收敛率；(2) 对双频率非均匀采样模型 $y_j = a e^{4\pi i t_j}+b e^{20\pi i t_j}$（$t_j = \frac{j}{8}+(-1)^j\delta,\ j=0,\dots,7$），对比 $\delta=10^{-5}$ 与 $\delta=\frac{1}{32}$ 时的最小奇异值与最坏方向噪声放大误差。

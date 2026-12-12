@@ -1,74 +1,179 @@
-\section*{第 18 章}
+% ============================================================================
+% 第 18 章习题全解
+% ============================================================================
+\section*{第~18 章\texorpdfstring{\quad}{ }现代数理统计推断、高维估计与信息几何}
 
 \begin{solution}[\ref{ex:ch18-1}]
-\textbf{计算一枚 Bernoulli 硬币在概率坐标中的得分。}
-
-对 $X\log p+(1-X)\log(1-p)$ 求导，得 $X/p-(1-X)/(1-p)=(X-p)/(p(1-p))$，这里 $0<p<1$。
+在概率坐标 $p\in(0,1)$ 下，对数似然为 $\ell_p(x)=x\log p + (1-x)\log(1-p)$。求一阶与二阶导数：
+\[
+  s_p(x) = \frac{\partial\ell_p}{\partial p} = \frac{x}{p} - \frac{1-x}{1-p} = \frac{x-p}{p(1-p)},
+  \qquad
+  \frac{\partial^2\ell_p}{\partial p^2} = -\frac{x}{p^2} - \frac{1-x}{(1-p)^2}.
+\]
+由 $\E_p[X]=p$ 与 $\Var_p(X)=p(1-p)$，单样本 Fisher 信息为
+\[
+  I_p(p) = \E_p[s_p(X)^2] = \frac{\Var_p(X)}{p^2(1-p)^2} = \frac{1}{p(1-p)}
+  = -\E_p\!\left[\frac{\partial^2\ell_p}{\partial p^2}\right].
+\]
+在自然坐标 $\theta=\log\frac{p}{1-p}$ 下，$p=\frac{e^\theta}{1+e^\theta}$、$\ell_\theta(x)=\theta x - \log(1+e^\theta)$，故得分函数为 $s_\theta(x)=x - p$，Fisher 信息为 $I_\theta(\theta)=\Var_\theta(X)=p(1-p)$。另一方面，$\frac{\dd p}{\dd\theta}=p(1-p)$，故
+\[
+  \left(\frac{\dd p}{\dd\theta}\right)^2 I_p(p) = p^2(1-p)^2 \cdot \frac{1}{p(1-p)} = p(1-p) = I_\theta(\theta),
+\]
+严格符合二阶协变张量变换律。对 $n$ 个独立同分布样本，样本比例 $\bar{X}_n=\frac{1}{n}\sum_{i=1}^n X_i$ 是 $g(p)=p$（$g'(p)=1$）的无偏估计，其方差 $\Var_p(\bar{X}_n)=\frac{p(1-p)}{n} = \frac{1}{n I_p(p)}$ 精确达到 Cram\'er--Rao 下界（因其偏差 $\bar{X}_n-p = \frac{p(1-p)}{n}S_n(p)$ 恰与总得分成比例）。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch18-2}]
-\textbf{证明样本比例达到无偏估计下界。}
-
-独立性给方差 $p(1-p)/n$。
-单样本信息为 $1/(p(1-p))$，且 $g(p)=p$ 的导数为一，故与下界一致。
+Poisson 分布的概率质量函数为 $p_\lambda(x) = \frac{\lambda^x e^{-\lambda}}{x!} = \frac{1}{x!}\exp(x\log\lambda - \lambda)$（$x\in\N$）。对照 \eqref{eq:ch18-exp-fam}，取基密度 $h(x)=\frac{1}{x!}$、充分统计量 $T(x)=x$、自然参数 $\theta=\log\lambda\in\R$，则对数配分函数为
+\[
+  A(\theta) = e^\theta.
+\]
+求导得均值坐标 $\eta = A'(\theta) = e^\theta = \lambda > 0$ 与方差 $A''(\theta)=e^\theta=\lambda$。计算 Legendre 共轭（对 $\eta>0$）：
+\[
+  A^*(\eta) = \sup_{\theta\in\R} \{\theta\eta - e^\theta\}
+  = \eta\log\eta - \eta
+\]
+（最大值在 $e^\theta=\eta$ 即 $\theta=\log\eta$ 处取得）。计算对应的 Bregman 散度（注意 $(A^*)'(\eta) = \log\eta$）：
+\begin{align*}
+  D_{A^*}(\lambda_1, \lambda_2)
+  &= (\lambda_1\log\lambda_1 - \lambda_1) - (\lambda_2\log\lambda_2 - \lambda_2) - (\log\lambda_2)(\lambda_1 - \lambda_2) \\
+  &= \lambda_1\log\frac{\lambda_1}{\lambda_2} - \lambda_1 + \lambda_2.
+\end{align*}
+另一方面直接由定义计算相对熵：
+\[
+  \KL\bigl(\mathrm{Poisson}(\lambda_1)\|\mathrm{Poisson}(\lambda_2)\bigr)
+  = \E_{\lambda_1}\!\left[X\log\frac{\lambda_1}{\lambda_2} - (\lambda_1-\lambda_2)\right]
+  = \lambda_1\log\frac{\lambda_1}{\lambda_2} - \lambda_1 + \lambda_2,
+\]
+与 $D_{A^*}(\lambda_1,\lambda_2)$ 精确一致（即广义 I-散度）。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch18-3}]
-\textbf{为什么自然梯度方向在光滑可逆重参数化下相容？}
-
-令 $\theta=\theta(u)$，Jacobian 为可逆阵 $J$。
-新梯度为 $J^T\nabla_\theta L$，新信息阵为 $J^TIJ$。
-将新方向左乘 $J$ 即得到原方向。
-有限步更新需另计坐标变换的高阶项。
+一元高斯对数密度为 $\ell(\mu,\sigma;x) = -\frac{1}{2}\log(2\pi) - \log\sigma - \frac{(x-\mu)^2}{2\sigma^2}$。令标准化随机变量 $Z := \frac{X-\mu}{\sigma}\sim\mathcal{N}(0,1)$（满足 $\E[Z]=0,\,\E[Z^2]=1,\,\E[Z^3]=0,\,\E[Z^4]=3,\,\E[Z^6]=15$）。计算两个得分分量：
+\[
+  s_\mu := \partial_\mu\ell = \frac{Z}{\sigma}, \qquad
+  s_\sigma := \partial_\sigma\ell = \frac{Z^2 - 1}{\sigma}.
+\]
+由此直接算得 Fisher 信息矩阵各分量：
+\begin{align*}
+  I_{\mu\mu} &= \E[s_\mu^2] = \frac{\E[Z^2]}{\sigma^2} = \frac{1}{\sigma^2}, \qquad
+  I_{\mu\sigma} = \E[s_\mu s_\sigma] = \frac{\E[Z^3 - Z]}{\sigma^2} = 0, \\
+  I_{\sigma\sigma} &= \E[s_\sigma^2] = \frac{\E[(Z^2-1)^2]}{\sigma^2} = \frac{3 - 2 + 1}{\sigma^2} = \frac{2}{\sigma^2}.
+\end{align*}
+故 $I(\mu,\sigma) = \diag\!\bigl(\frac{1}{\sigma^2},\,\frac{2}{\sigma^2}\bigr)$，线元平方为
+\[
+  \dd s^2 = \frac{\dd\mu^2 + 2\,\dd\sigma^2}{\sigma^2}
+  = 2\cdot\frac{(\dd\mu/\sqrt{2})^2 + \dd\sigma^2}{\sigma^2}.
+\]
+作线性坐标伸缩 $u:=\mu/\sqrt{2},\,v:=\sigma>0$，即得 $\dd s^2 = 2\,\frac{\dd u^2 + \dd v^2}{v^2}$，恰为常负高斯曲率 $K=-\frac{1}{2}$ 的 Poincar\'e 上半平面双曲度规！再计算完全对称三阶 Amari--Chentsov 张量 $T_{ijk}=\E[s_i s_j s_k]$：
+\begin{align*}
+  T_{\mu\mu\mu} &= \frac{\E[Z^3]}{\sigma^3} = 0, \qquad
+  T_{\mu\mu\sigma} = \frac{\E[Z^2(Z^2-1)]}{\sigma^3} = \frac{3-1}{\sigma^3} = \frac{2}{\sigma^3}, \\
+  T_{\mu\sigma\sigma} &= \frac{\E[Z(Z^2-1)^2]}{\sigma^3} = 0, \qquad
+  T_{\sigma\sigma\sigma} = \frac{\E[(Z^2-1)^3]}{\sigma^3} = \frac{15 - 9 + 3 - 1}{\sigma^3} = \frac{8}{\sigma^3}.
+\end{align*}
+其余对称置换分量如 $T_{\mu\sigma\mu}=T_{\sigma\mu\mu}=\frac{2}{\sigma^3}$，其余全为 $0$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch18-4}]
-\textbf{详细推导稀疏回归中的锥条件。}
-
-最优性给平方预测误差除以 $2n$ 至多为噪声内积加 $\lambda(\lVert\beta\rVert_1-\lVert\beta+\Delta\rVert_1)$。
-前一项至多为 $\lambda\lVert\Delta\rVert_1/2$，后者至多为 $\lambda(\lVert\Delta_S\rVert_1-\lVert\Delta_{S^c}\rVert_1)$。
-合并丢掉非负平方项得 $\lVert\Delta_{S^c}\rVert_1\le3\lVert\Delta_S\rVert_1$。
-
-噪声界中的常数怎样影响这个锥？
-设 $\lambda>0$，把条件放宽或收紧为 $\lVert X^T\xi/n\rVert_\infty\le c\lambda$，其中 $0\le c<1$。
-将内积分拆到支撑内外，保留平方预测误差，可把同一推导写成
+由基本最优性不等式 \eqref{eq:ch18-basic-ineq}，利用 $\|\frac{1}{n}X^T\xi\|_\infty\le c\lambda$ 与 $\|\beta^*\|_1 - \|\beta^*+\Delta\|_1 \le \|\Delta_S\|_1 - \|\Delta_{S^c}\|_1$ 得
 \[
-\frac{\lVert X\Delta\rVert^2}{2n}
-+(1-c)\lambda\lVert\Delta_{S^c}\rVert_1
-\le(1+c)\lambda\lVert\Delta_S\rVert_1 .
+  \frac{1}{2n}\|X\Delta\|_2^2
+  \le c\lambda\bigl(\|\Delta_S\|_1 + \|\Delta_{S^c}\|_1\bigr) + \lambda\bigl(\|\Delta_S\|_1 - \|\Delta_{S^c}\|_1\bigr).
 \]
-于是锥的系数为 $(1+c)/(1-c)$，题中的三来自 $c=1/2$。
-例如在无噪声情形可以取 $c=0$，此时支撑外的一范数不超过支撑内的一范数。
-
-若真参数为零，支撑集为空，右端也为零。
-此时两个非负项只能同时为零，因而估计量必为零。
-当 $c$ 增至一时，支撑外项的系数消失，这个不等式单独已无法在具有非平凡零空间的设计上控制支撑外误差。
+移项整理（同乘 $2$）即得修正后的关键不等式：
+\[
+  \frac{1}{n}\|X\Delta\|_2^2 + 2(1-c)\lambda\|\Delta_{S^c}\|_1 \le 2(1+c)\lambda\|\Delta_S\|_1.
+\]
+因 $0\le c < 1$，舍去非负项 $\frac{1}{n}\|X\Delta\|_2^2$ 并两边同除以 $2(1-c)\lambda > 0$，立即得到误差锥条件
+\[
+  \|\Delta_{S^c}\|_1 \le \gamma(c)\|\Delta_S\|_1, \qquad \gamma(c) := \frac{1+c}{1-c}.
+\]
+特殊情形分析如下：
+\begin{itemize}
+  \item \textbf{无噪声极限（$c=0$）}：$\gamma(0)=1$，误差落入最小基追踪锥 $\|\Delta_{S^c}\|_1\le \|\Delta_S\|_1$（零空间性质 NSP 正是精确稀疏恢复的充要条件）；取 $c=1/2$ 即还原正文 $\gamma(1/2)=3$。
+  \item \textbf{零真信号（$\beta^*=0,\,S=\emptyset$）}：右端 $\|\Delta_S\|_1=0$，而左端两项均非负且 $1-c>0$，故迫使 $\|\Delta_{S^c}\|_1=0$，即精确输出 $\widehat\beta=0$（不产生任何假阳性变量）。
+  \item \textbf{临界点（$c\uparrow 1$）}：系数 $1-c\to 0$ 使 $\gamma(c)\to +\infty$，支撑外 $\ell_1$ 惩罚彻底失去对 $\Delta_{S^c}$ 的约束，误差锥扩张为全空间 $\R^d$；在高维 $d>n$ 下 $\ker(X)\neq\{0\}$，限制特征值条件随之崩溃。
+\end{itemize}
 \end{solution}
 
 \begin{solution}[\ref{ex:ch18-5}]
-\textbf{设 $X$ 在 $[0,\theta]$ 上均匀，解释为何不能套用上述信息下界。}
+(i) 对任意固定 $m\in\R^d$，作平移换元 $\widetilde{X} := X - m \sim \mathcal{N}(\theta - m,\ \sigma^2 I_d)$，并记 $\widetilde\theta := \theta - m$。于是 $\widehat\theta_m(X) - \theta = \widehat\theta_{\mathrm{JS}}(\widetilde{X}) - \widetilde\theta$，直接套用定理~\ref{thm:ch18-james-stein} 的 \eqref{eq:ch18-js-risk} 得
+\[
+  \E_\theta\|\widehat\theta_m(X)-\theta\|_2^2
+  = d\sigma^2 - (d-2)^2\sigma^4\,\E_\theta\!\left[\frac{1}{\|X-m\|_2^2}\right]
+  < d\sigma^2,
+\]
+故向任意预设目标中心 $m$ 收缩均严格占优 $X$（且越靠近真值 $\theta$ 收益越大）。
 
-密度支撑随参数移动。
-忽略边界时对数密度导数恒为 $-1/\theta$，其期望非零。
-对积分求导必须补上上限的边界项，证明的第一步已经失效。
+(ii) 当 $\theta=0$ 时，令 $U := \|X\|_2^2/\sigma^2 \sim \chi_d^2$，其密度为 $f_d(u) = \frac{1}{2^{d/2}\Gamma(d/2)}u^{d/2-1}e^{-u/2}$（$u>0$）。当 $d\ge 3$ 时直接积分：
+\[
+  \E[U^{-1}]
+  = \frac{1}{2^{d/2}\Gamma(d/2)} \int_0^\infty u^{(d-2)/2 - 1} e^{-u/2}\,\dd u
+  = \frac{2^{(d-2)/2}\Gamma\bigl(\frac{d-2}{2}\bigr)}{2^{d/2}\Gamma\bigl(\frac{d}{2}\bigr)}
+  = \frac{1}{2\cdot \frac{d-2}{2}}
+  = \frac{1}{d-2}.
+\]
+于是 $\E_0[\|X\|_2^{-2}] = \frac{1}{(d-2)\sigma^2}$，代入 \eqref{eq:ch18-js-risk} 得精确风险 $\E_0\|\widehat\theta_{\mathrm{JS}}\|_2^2 = d\sigma^2 - (d-2)^2\sigma^4\cdot\frac{1}{(d-2)\sigma^2} = 2\sigma^2$。对一般 $\theta\in\R^d$，因函数 $t\mapsto 1/t$ 在 $(0,\infty)$ 上严格凸，由 Jensen 不等式有
+\[
+  \E_\theta\!\left[\frac{1}{\|X\|_2^2}\right]
+  \ge \frac{1}{\E_\theta[\|X\|_2^2]}
+  = \frac{1}{d\sigma^2 + \|\theta\|_2^2}.
+\]
+将其代入 \eqref{eq:ch18-js-risk}（注意负号改变不等号方向），立得对一切 $\theta\in\R^d$ 成立的显式风险上界：
+\[
+  \E_\theta\|\widehat\theta_{\mathrm{JS}}(X)-\theta\|_2^2
+  \le d\sigma^2 - \frac{(d-2)^2\sigma^4}{d\sigma^2 + \|\theta\|_2^2}.
+\]
 \end{solution}
 
 \begin{solution}[\ref{ex:ch18-6}]
-\textbf{结合“高斯均值族的欧氏梯度与自然梯度”程序，将程序推广到非对角协方差 $\Sigma$，核对自然梯度的一步结果。}
-
-取对角元二、非对角元一的二阶矩阵。
-损失为误差向量与 $\Sigma^{-1}$ 的二次型的一半。
-用线性求解得到欧氏梯度，再左乘 $\Sigma$，步长一应恰好到达目标。
-用特征值可知欧氏梯度在大方差方向只走三分之一。
-\end{solution}
+奇异值软阈值算子（SVT）是核范数的邻近算子：对 $Y=U\diag(\sigma)V^T$，定义 $\mathcal{D}_\tau(Y) := U\diag((\sigma-\tau)_+)V^T$。对精确约束程序 $\min_M \|M\|_*$ s.t. $P_\Omega(M)=P_\Omega(M^*)$，引入分裂变量 $Z=M$，ADMM 迭代交替执行奇异值软阈值 $M\leftarrow\mathcal{D}_{1/\rho}(Z-U)$、观测投影 $Z\leftarrow M+U$（并在 $\Omega$ 上重置为观测值 $M^*$）与对偶更新 $U\leftarrow U+M-Z$。自包含验证程序如下：
 
 \begin{pythoncode}
 import numpy as np
-C = np.array([[2.,1.],[1.,2.]])
-target = np.array([3.,-1.])
-x = np.array([.5,1.])
-g = np.linalg.solve(C,x-target)
-assert np.allclose(x-C@g,target)
-v = np.ones(2)
-assert np.allclose(np.linalg.solve(C,v),v/3)
+
+rng = np.random.default_rng(186)
+n, r, p_obs = 40, 2, 0.45
+
+def admm_complete(M_true, mask, steps=300, rho=0.2):
+    M = np.zeros_like(M_true)
+    Z = M_true * mask
+    U = np.zeros_like(M_true)
+    for _ in range(steps):
+        u, s, vt = np.linalg.svd(Z - U, full_matrices=False)
+        M = (u * np.maximum(s - 1.0 / rho, 0.0)) @ vt
+        Z = M + U
+        Z[mask] = M_true[mask]
+        U += M - Z
+    sv = np.linalg.svd(M, compute_uv=False)
+    err = float(np.linalg.norm(M - M_true, "fro") /
+                np.linalg.norm(M_true, "fro"))
+    rk = int(np.sum(sv > 1e-3 * sv[0])) if sv[0] > 0 else 0
+    return err, rk
+
+mask = rng.random((n, n)) < p_obs
+# 1. 非相干秩-2 矩阵 (高斯随机奇异子空间)
+U0 = rng.normal(size=(n, r))
+V0 = rng.normal(size=(n, r))
+M_inc = U0 @ V0.T
+# 2. 极端相干尖峰秩-1 矩阵 (令 (0,0) 恰好未观测)
+M_spk = np.zeros((n, n))
+M_spk[0, 0] = 1.0
+mask_spk = mask.copy()
+mask_spk[0, 0] = False
+
+err_inc, rk_inc = admm_complete(M_inc, mask)
+err_spk, rk_spk = admm_complete(M_spk, mask_spk)
+print(f"Incoherent r=2: rel_err={err_inc:.2e} rank={rk_inc}")
+print(f"Spiky e1e1^T  : rel_err={err_spk:.2e} rank={rk_spk}")
+assert err_inc < 1e-10 and rk_inc == 2
+assert err_spk > 0.99 and rk_spk == 0
 \end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+Incoherent r=2: rel_err=3.80e-13 rank=2
+Spiky e1e1^T  : rel_err=1.00e+00 rank=0
+\end{verbatim}
+实验结果直观验证了命题~\ref{prop:ch18-matrix-comp} 的两大支柱：对于能量均匀分散的 $40\times 40$ 非相干秩-$2$ 矩阵，即便缺失了 $55\%$ 的矩阵元素，核范数 ADMM--SVT 求解器仍在 $300$ 步内以 $3.80\times 10^{-13}$ 的机器精度精确恢复出原矩阵及准确秩 $2$；而对于仅在单个未观测位置 $(0,0)$ 非零的极端相干尖峰矩阵 $e_1 e_1^T$，所有观测条目全为 $0$，核范数最小解只能输出零矩阵（相对误差 $100\%$、秩 $0$），确证非相干条件是低秩补全可辨识性的硬前提。
+\end{solution}

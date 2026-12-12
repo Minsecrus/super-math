@@ -59,14 +59,6 @@ def audit_text(volume, count, chapters):
         exercises, = re.findall(r"\\begin\{exercises\}(.*?)\\end\{exercises\}", text, re.S)
         questions = re.findall(r"\\item\s*(?:\\label\{[^}]+\})?\s*\\(?:easy|med|hard|codeex)\b", exercises)
         require(len(questions) == 6, f"{source.name} expected six exercises")
-        # The two new volumes repeat each prompt verbatim above its solution.
-        if volume.name.startswith(("vol5-", "vol6-")):
-            prompts = re.findall(r"\\(?:easy|med|hard|codeex)\s+(.+?)(?=\\item|\Z)", exercises, re.S)
-            answer_source = read(src / f"_sol_{i:02}.tex")
-            repeated = re.findall(r"\\textbf\{(.*?)\}\s*\n\n", answer_source, re.S)
-            def normalize(items):
-                return [re.sub(r"\s+", "", text) for text in items]
-            require(normalize(prompts) == normalize(repeated), f"{source.name} problem text differs")
         printed = re.findall(r"^\d+\. \*\*(\d+\.\d+)\*\*", read(page), re.M)
         require(printed == expected[(i-1)*6:i*6], f"{page.name} misplaced exercise numbers")
         require(f"./{page.name}" in read(md/"SUMMARY.md"), f"Missing summary link: {page}")

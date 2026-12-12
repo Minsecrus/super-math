@@ -1,57 +1,172 @@
-\section*{第 9 章}
+% ============================================================================
+% 第 9 章习题全解
+% ============================================================================
+\section*{第~9 章\texorpdfstring{\quad}{ }算法博弈、机制设计与共识}
 
 \begin{solution}[\ref{ex:ch9-1}]
-\textbf{若只有四人且一人任意偏离，证书需几人？}
+设第一条边（延迟 $x^p$）上流量为 $x\in[0,1]$，第二条边（恒耗时 $1$）上流量为 $1-x$。若 $x<1$，则第二条边承载正流量且耗时为 $1 > x^p$，出行者改走第一条边可严格降低延迟，故不均衡；当 $x=1$ 时两条边延迟均为 $1$，无单方改进余地，因此 $x=1$ 是唯一 Wardrop 均衡流，社会总成本 $C(1)=1\cdot 1^p + 0 = 1$。
 
-三人。
-两组三人至少共享两人，其中至少一人诚实。
+社会总成本为 $C(y)=y^{p+1} + (1-y)$（$y\in[0,1]$）。求导得 $C'(y)=(p+1)y^p - 1 = 0$，唯一驻点为 $y^*=(p+1)^{-1/p}\in(0,1)$，且 $C''(y)=p(p+1)y^{p-1}>0$ 故为全局最小值。代入计算最优总成本：
+\[
+  C(y^*) = (y^*)^{p+1} + 1 - y^*
+  = 1 - y^*\bigl(1 - (y^*)^p\bigr)
+  = 1 - \frac{p}{(p+1)^{1+1/p}}.
+\]
+因此无政府代价的精确闭式为
+\[
+  \mathrm{PoA}(p)
+  = \frac{1}{1 - p(p+1)^{-(1+1/p)}}.
+\]
+当 $p=1$ 时，$C(y^*)=1-\frac{1}{4}=\frac{3}{4}$，$\mathrm{PoA}(1)=\frac{4}{3}$；当 $p\to\infty$ 时，$(p+1)^{1/p}=e^{\frac{\ln(p+1)}{p}}=1+\frac{\ln p}{p}+O(\frac{\ln^2 p}{p^2})$，从而 $1-p(p+1)^{-1-1/p}=\frac{\ln p + 1 + o(1)}{p}$，故 $\mathrm{PoA}(p)\sim \frac{p}{\ln p}$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch9-2}]
-\textbf{单件物品的 VCG 胜者支付多少？}
+在单件物品拍卖中，可行结果集 $\Omega=\{0,1,\dots,n\}$ 表示物品归属（$0$ 表示流拍）。社会福利最大化分配 $x^*(b)$ 将物品授予报价最高者（不妨设买家 $1$，并约定平局按序号打破），总报告福利为 $b_1$。
 
-去掉胜者后其他人能取得第二高价，实际其他人所得为零，所以付第二高价，假设无保留价。
+对任意未获物品的买家 $i\ge 2$，去掉他后其余买家的最高报价仍为 $b_1$，而当前分配中其余人报告值之和亦为 $b_1$，故 $p_i(b)=b_1 - b_1 = 0$。对胜者买家 $1$，去掉他后其余买家的最大可能福利为 $\max_{j\ge 2} b_j = b_2$（若 $n=1$ 则为 $0$），而当前分配中其余人未获得物品故所得报告值为 $0$，因此
+\[
+  p_1(b) = \max_{j\neq 1} b_j - 0 = b_2.
+\]
+即最高报价者胜出并支付第二高报价，其余人支付 $0$，与 Vickrey 二价密封拍卖完全一致。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch9-3}]
-\textbf{证明人人走可变路是开头的唯一均衡流量。}
+记收益矩阵 $u_1(a,b)\in\{0,+1,-1\}$（按 $(a-b)\bmod 3$ 依次对应 $0,1,2$）。在联合分布 $\sigma=\frac{1}{3}\delta_{(0,1)}+\frac{1}{3}\delta_{(1,0)}+\frac{1}{3}\delta_{(2,2)}$ 下，双方均按建议行动时，甲在三种情形下的收益依次为 $-1,+1,0$，期望收益为 $\E[u_1]=0$；乙对称地亦得 $0$。
 
-若 $x<1$，固定路仍有车且严格慢，会有人改走。
-$x=1$ 时两路等时，没人能降低成本。
+检验 CCE 条件（看建议前改用固定行动 $a'\in\{0,1,2\}$）：注意乙的边缘分布恰为 $(1/3,1/3,1/3)$ 均匀分布！因此无论甲固定改出 $a'=0,1$ 还是 $2$，与均匀随机的乙对弈时胜负平概率皆为 $1/3$，期望收益恒为 $0=\E[u_1]$；对乙完全对称。故 $\sigma$ 是精确的粗相关均衡（$\varepsilon=0$）。
+
+检验相关均衡条件（看到自身建议后再选择替换规则 $r:\{0,1,2\}\to\{0,1,2\}$）：一旦甲收到建议 $0$（石头），条件分布确定乙必出 $1$（布）；甲若改出 $2$（剪刀），该事件上的收益由 $-1$ 跃升至 $+1$，单此一项便使总期望增益提升 $\frac{1}{3}\cdot 2=\frac{2}{3}$。进一步，若甲采用最优条件偏离表 $r(0)=2,\ r(1)=1,\ r(2)=0$，则在三种建议对下分别打出 $(2,1),(1,0),(0,2)$，三战全胜，期望收益升至 $+1$，最大条件偏离增益为 $+1>0$，故 $\sigma$ 不是相关均衡。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch9-4}]
-\textbf{若遗憾至多 $3\sqrt T$，怎样保证误差不超过 $0.01$？}
+(1) \textbf{指数分布} $F(v)=1-e^{-\lambda v}$：密度 $f(v)=\lambda e^{-\lambda v}$，尾概率 $1-F(v)=e^{-\lambda v}$，故虚拟估值为
+\[
+  \varphi(v) = v - \frac{e^{-\lambda v}}{\lambda e^{-\lambda v}} = v - \frac{1}{\lambda}.
+\]
+显然 $\varphi'(v)=1>0$ 严格递增，故分布正则。令 $\varphi(r^*)=0$ 得最优保留价 $r^*=\frac{1}{\lambda}$。单买家时仅当 $v\ge r^*$ 成交并支付 $r^*$，最优期望收益为
+\[
+  \mathrm{Rev}_1 = r^*\bigl(1-F(r^*)\bigr) = \frac{1}{\lambda e}.
+\]
 
-需 $3/\sqrt T\le0.01$，故九万轮足够。
+(2) \textbf{Pareto 分布} $F(v)=1-(1+v)^{-\alpha}$（$\alpha>1$）：密度 $f(v)=\alpha(1+v)^{-\alpha-1}$，尾概率 $1-F(v)=(1+v)^{-\alpha}$，故虚拟估值为
+\[
+  \varphi(v) = v - \frac{(1+v)^{-\alpha}}{\alpha(1+v)^{-\alpha-1}}
+  = v - \frac{1+v}{\alpha}
+  = \frac{(\alpha-1)v - 1}{\alpha}.
+\]
+因 $\alpha>1$，$\varphi'(v)=\frac{\alpha-1}{\alpha}>0$ 严格递增，分布正则。令 $\varphi(r^*)=0$ 得最优保留价 $r^*=\frac{1}{\alpha-1}$。单买家最优期望收益为
+\[
+  \mathrm{Rev}_1
+  = \frac{1}{\alpha-1}\!\left(1+\frac{1}{\alpha-1}\right)^{-\alpha}
+  = \frac{(\alpha-1)^{\alpha-1}}{\alpha^{\alpha}}.
+\]
+（当 $\alpha\to 1^+$ 时期望估值发散而保留价 $r^*\to\infty$，收益趋于 $1$。）
 \end{solution}
 
 \begin{solution}[\ref{ex:ch9-5}]
-\textbf{若仅有 $3f$ 人且证书需 $2f$ 人，构造冲突。}
+先证整数不等式 $5y^2 + x^2 - 3xy - 3y \ge 0$（$\forall x,y\in\Z_{\ge 0}$）：
+\begin{itemize}
+  \item 当 $y=0$ 时，左端 $=x^2\ge 0$（$x=0$ 取等）；
+  \item 当 $y=1$ 时，左端 $=x^2 - 3x + 2 = (x-1)(x-2)$，对一切整数 $x\in\Z$ 均有 $(x-1)(x-2)\ge 0$，且在 $x=1$ 与 $x=2$ 处取等；
+  \item 当 $y\ge 2$ 时，关于 $x$ 配方得
+  \[
+    \Bigl(x - \frac{3}{2}y\Bigr)^2 + \frac{11}{4}y^2 - 3y
+    = \Bigl(x - \frac{3}{2}y\Bigr)^2 + y\Bigl(\frac{11}{4}y - 3\Bigr) > 0,
+  \]
+  因 $y\ge 2\implies \frac{11}{4}y-3\ge \frac{5}{2}>0$。
+\end{itemize}
+故 $y(x+1)\le \frac{5}{3} y^2 + \frac{1}{3} x^2$ 对全部非负整数成立，两边乘以 $3$ 整理即证。
 
-取全部 $f$ 名偏离者为交集，另将 $2f$ 名诚实者平分。
-两边分别只签一个值，交集对两边都签，构成两个冲突证书。
-
-更一般地，设同轮总人数为 $n$，每份证书至少有 $q$ 个不同签名。
-两份证书的交至少为 $2q-n$。
-要强迫交内有一名诚实者，需 $2q>n+f$。
-若还要求全部偏离者都拒绝签名时，诚实者仍有足够人数形成证书，则须 $q\le n-f$。
-两式相容要求 $n>3f$。
-取 $n=3f+1,q=2f+1$ 就处在首次可行的整数点。
-这个推论只讨论同轮签名集合的交与人数，消息能否及时送达、不同轮次怎样保持一致还需要另外的协议和假设。
+现设 $s,s^*$ 为原子拥塞博弈中的任意两个纯策略组合，记边 $e$ 在 $s$ 与 $s^*$ 下的整数负载分别为 $x_e, y_e\in\Z_{\ge 0}$。当参与者 $i$ 单方由 $s_i$ 偏离至 $s_i^*$ 时，其经过的每条边 $e\in s_i^*$ 的负载至多由 $x_e$ 增至 $x_e+1$，故 $c_i(s_i^*, s_{-i})\le \sum_{e\in s_i^*} \ell_e(x_e+1)$。对全部 $i\in[n]$ 求和并利用上述不等式（以及 $b_e y_e\le \frac{5}{3}b_e y_e + \frac{1}{3}b_e x_e$）：
+\begin{align*}
+  \sum_{i=1}^{n} c_i(s_i^*, s_{-i})
+  &\le \sum_{e\in E} y_e\bigl(a_e(x_e+1) + b_e\bigr) \\
+  &\le \sum_{e\in E}\Bigl(\frac{5}{3}(a_e y_e^2 + b_e y_e)
+       + \frac{1}{3}(a_e x_e^2 + b_e x_e)\Bigr)
+   = \frac{5}{3} C(s^*) + \frac{1}{3} C(s).
+\end{align*}
+因此任意仿射原子拥塞博弈均为 $(\frac{5}{3},\frac{1}{3})$-平滑的。直接套用定理~\ref{thm:ch9-poa-smooth}(1)，立得一切纯/混合 Nash 均衡与粗相关均衡的无政府代价均不超过 $\frac{5/3}{1-1/3}=\frac{5}{2}$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch9-6}]
-\textbf{结合“在离散网格上核算路网成本”程序，将可变时耗改为流量平方。}
-
-总成本为 $x^3+1-x$，导数 $3x^2-1$，最小点 $1/\sqrt3$。
-把网格改为千分之一，应得到 $0.577$，均衡仍为一。
-\end{solution}
+用自包含 Python 脚本实现任意方向提议的 Gale--Shapley 算法、稳定性检验（遍历全部 $n^2$ 对检查阻塞对）以及全部 $4!=24$ 个完美匹配的全量枚举，显式验证 $M$-最优匹配与 $W$-最优匹配在全体稳定匹配集合中的极值对偶关系：
 
 \begin{pythoncode}
-from fractions import Fraction as Q
-def cost(x):
-    return x**3+1-x
-r = min((Q(i,1000) for i in range(1001)),key=cost)
-assert r==Q(577,1000)
+from itertools import permutations
+
+M_PREF = [
+    [0, 1, 2, 3], [1, 0, 3, 2],
+    [2, 3, 0, 1], [3, 2, 1, 0],
+]
+W_PREF = [
+    [1, 0, 3, 2], [0, 1, 2, 3],
+    [3, 2, 1, 0], [2, 3, 0, 1],
+]
+
+def gale_shapley(prop_pref, recv_pref):
+    n = len(prop_pref)
+    rank = [{p: r for r, p in enumerate(row)}
+            for row in recv_pref]
+    nxt = [0] * n
+    free = list(range(n))
+    match_r = [None] * n
+    while free:
+        p = free.pop(0)
+        r = prop_pref[p][nxt[p]]
+        nxt[p] += 1
+        cur = match_r[r]
+        if cur is None:
+            match_r[r] = p
+        elif rank[r][p] < rank[r][cur]:
+            match_r[r] = p
+            free.append(cur)
+        else:
+            free.append(p)
+    match_p = [0] * n
+    for r, p in enumerate(match_r):
+        match_p[p] = r
+    return tuple(match_p)
+
+def is_stable(m_to_w):
+    n = len(m_to_w)
+    w_to_m = [0] * n
+    for m, w in enumerate(m_to_w):
+        w_to_m[w] = m
+    for m in range(n):
+        mr = M_PREF[m]
+        for w in range(n):
+            wr = W_PREF[w]
+            if (mr.index(w) < mr.index(m_to_w[m])
+                and wr.index(m) < wr.index(w_to_m[w])):
+                return False
+    return True
+
+m_opt = gale_shapley(M_PREF, W_PREF)
+w_raw = gale_shapley(W_PREF, M_PREF)
+w_opt = tuple(w_raw.index(m) for m in range(4))
+all_st = [p for p in permutations(range(4)) if is_stable(p)]
+assert m_opt in all_st and w_opt in all_st
+# 验证 M-最优解对所有 m 不劣于任何稳定匹配, W-最优解反之
+for s in all_st:
+    for m in range(4):
+        rm = M_PREF[m]
+        assert rm.index(m_opt[m]) <= rm.index(s[m])
+        assert rm.index(s[m]) <= rm.index(w_opt[m])
+print(f"Stable count: {len(all_st)} / 24")
+for idx, s in enumerate(all_st):
+    tag = "M-opt" if s == m_opt else (
+        "W-opt" if s == w_opt else "mid  ")
+    m_rk = [M_PREF[m].index(s[m]) for m in range(4)]
+    print(f"  [{idx}] {tag}: M->W={s} M_rk={m_rk}")
 \end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+Stable count: 4 / 24
+  [0] M-opt: M->W=(0, 1, 2, 3) M_rk=[0, 0, 0, 0]
+  [1] mid  : M->W=(0, 1, 3, 2) M_rk=[0, 0, 1, 1]
+  [2] mid  : M->W=(1, 0, 2, 3) M_rk=[1, 1, 0, 0]
+  [3] W-opt: M->W=(1, 0, 3, 2) M_rk=[1, 1, 1, 1]
+\end{verbatim}
+在全部 $24$ 个完美匹配中共有 $4$ 个稳定匹配（构成 $2\times 2$ 布尔格结构）：$M$ 方提议所得的 $(0,1,2,3)$ 让每位提议者皆取得排名第 $0$ 的首选伴侣（同时让 $W$ 方皆获排名第 $1$ 的次选）；$W$ 方提议所得的 $(1,0,3,2)$ 则恰好倒转，成为 $W$ 方的全员首选与 $M$ 方的稳定底元，其余两个稳定匹配在两个 $2\times 2$ 子块间各取一半。
+\end{solution}

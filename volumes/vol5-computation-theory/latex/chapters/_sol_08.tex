@@ -1,59 +1,194 @@
-\section*{第 8 章}
+% ============================================================================
+% 第 8 章习题全解
+% ============================================================================
+\section*{第~8 章\texorpdfstring{\quad}{ }拟阵、次模优化与在线竞争}
 
 \begin{solution}[\ref{ex:ch8-1}]
-\textbf{证明覆盖函数次模。}
+显然 $f(\emptyset)=|\emptyset|=0$ 且 $S\subseteq T\implies \bigcup_{i\in S} A_i\subseteq \bigcup_{i\in T} A_i\implies f(S)\le f(T)$，故 $f$ 归一化且单调。对任意 $S\subseteq T\subseteq [m]$ 及 $j\notin T$，有
+\[
+  \Delta_j(S) = \Bigl|A_j \setminus \bigcup_{i\in S} A_i\Bigr|
+  \ge \Bigl|A_j \setminus \bigcup_{i\in T} A_i\Bigr|
+  = \Delta_j(T),
+\]
+因为 $A_j\setminus \bigcup_{i\in T} A_i \subseteq A_j\setminus \bigcup_{i\in S} A_i$。由定义~\ref{def:ch8-submodular} 的边际递减性，$f$ 为次模函数。
 
-边际是本站覆盖而已有站点未覆盖的户数。
-已选站点增加只能删去这些户。
+取 $U=\{1,2,3,4,5,6\}$ 及三个集合 $A_1=\{1,2,3,4\}$、$A_2=\{1,2,5\}$、$A_3=\{3,4,6\}$，限选 $k=2$ 个。贪心第 $1$ 步选最大集合 $A_1$（覆 $4$ 户）；第 $2$ 步 $A_2$ 与 $A_3$ 的边际增益均为 $1$，任选其一总覆盖数为 $5$。而最优解取 $\{A_2,A_3\}$，覆满全部 $6$ 户。贪心比值为 $5/6\approx 0.8333$，严格优于定理~\ref{thm:ch8-submodular-greedy} 在 $k=2$ 处的最坏情况保证 $1-(1-1/2)^2=3/4=0.75$（后者在 $A_1=\{1,2\}, A_2=\{1,3\}, A_3=\{2,4\}$ 且适当加权极限中趋紧）。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch8-2}]
-\textbf{写出 $k=2$ 的保证。}
-
-剩余差距至多乘两次二分之一，故保证为 $3/4$。
+按 $(x_1,x_2)\in [0,1]^2$ 的坐标大小划分两个三角形区域，代入式 \eqref{eq:ch8-lovasz-pl}：
+\begin{itemize}
+  \item 当 $x_1\ge x_2$ 时，前缀集为 $\{1\},\{1,2\}$，故 $\hat{f}(x_1,x_2) = (x_1-x_2)a + x_2 c = a x_1 + (c-a)x_2$；
+  \item 当 $x_2\ge x_1$ 时，前缀集为 $\{2\},\{1,2\}$，故 $\hat{f}(x_1,x_2) = (x_2-x_1)b + x_1 c = (c-b)x_1 + b x_2$。
+\end{itemize}
+合并两片区域可写作
+\[
+  \hat{f}(x_1,x_2)
+  = \begin{cases}
+      a x_1 + (c-a)x_2, & x_1\ge x_2,\\
+      (c-b)x_1 + b x_2, & x_1 < x_2.
+    \end{cases}
+\]
+两张线性超平面在公共折线 $x_1=x_2$ 上连续衔接（值同为 $c x_1$）。计算两线性式之差：
+\[
+  \bigl(a x_1 + (c-a)x_2\bigr) - \bigl((c-b)x_1 + b x_2\bigr)
+  = (a+b-c)(x_1 - x_2).
+\]
+因此，当 $a+b\ge c$ 时，在 $x_1\ge x_2$ 上第一式更大、在 $x_1<x_2$ 上第二式更大，即 $\hat{f}(x_1,x_2)=\max\bigl(a x_1+(c-a)x_2,\ (c-b)x_1+b x_2\bigr)$，作为两个线性函数的最大值必凸；反之若 $a+b<c$，取中点 $z=\frac{1}{2}(1,0)+\frac{1}{2}(0,1)=(\frac{1}{2},\frac{1}{2})$，则 $\hat{f}(z)=\frac{c}{2} > \frac{a+b}{2} = \frac{1}{2}\hat{f}(1,0)+\frac{1}{2}\hat{f}(0,1)$，破坏凸性。故 $\hat{f}$ 凸当且仅当 $a+b\ge c$（即 $f$ 次模）。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch8-3}]
-\textbf{证明拟阵所有基等大。}
+首先验证遗传性：$\emptyset$ 显然满足 $|\emptyset\cap D_t|=0\le t$，且若 $I\subseteq J\in\mathcal{I}$，则 $|I\cap D_t|\le |J\cap D_t|\le t$，故 $I\in\mathcal{I}$。
 
-基为极大独立集。
-若有一小一大，增广公理与小者极大矛盾。
+下证增广公理：任取 $I,J\in\mathcal{I}$ 满足 $|I|<|J|$。令 $r$ 为使不等式取紧（即 $|I\cap D_r|=r$）的最大正整数时刻；若对一切 $t\ge 1$ 皆有 $|I\cap D_t|<t$，则约定 $r:=0$ 与 $D_0:=\emptyset$。由于 $J\in\mathcal{I}$，总有 $|J\cap D_r|\le r = |I\cap D_r|$。结合 $|I|<|J|$，在 $D_r$ 之外必有
+\[
+  |J\setminus D_r| = |J| - |J\cap D_r|
+  > |I| - |I\cap D_r| = |I\setminus D_r|.
+\]
+因此存在某个任务 $e\in (J\setminus I)\setminus D_r$（即 $d_e > r$）。考察 $I':=I\cup\{e\}$ 对全部约束 $t\ge 1$ 的满足情况：
+\begin{itemize}
+  \item 对 $1\le t\le r$：因 $d_e > r\ge t$，故 $e\notin D_t$，从而 $|I'\cap D_t|=|I\cap D_t|\le t$；
+  \item 对 $t > r$：由 $r$ 的极大性必有 $|I\cap D_t|\le t-1$，加入单个元素 $e$ 后仍有 $|I'\cap D_t|\le |I\cap D_t|+1\le t$。
+\end{itemize}
+因此 $I\cup\{e\}\in\mathcal{I}$，增广公理得证，$(J,\mathcal{I})$ 确为拟阵。由定理~\ref{thm:ch8-rado-edmonds}（Rado--Edmonds 贪心定理），按收益 $w_j$ 降序逐一试收任务（维护可行性检验）必输出最大总收益的可行子集；进一步，将最终入选任务按截止时刻非降序依次排入第 $1,2,\dots,|S|$ 时段，第 $j$ 个任务的截止时刻 $t$ 必满足 $j\le |S\cap D_t|\le t$，即可显式恢复无超期排程。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch8-4}]
-\textbf{在两维计算非空指示函数的 Lovász 延拓。}
+加权集合覆盖的 LP 松弛与对偶规划分别为
+\begin{align*}
+  \text{(P)}\quad &\min \sum_{j=1}^m w_j x_j \quad\text{s.t.}\quad \sum_{j:\,e\in S_j} x_j \ge 1\ (\forall e\in U),\ x_j\ge 0; \\
+  \text{(D)}\quad &\max \sum_{e\in U} y_e \quad\text{s.t.}\quad \sum_{e\in S_j} y_e \le w_j\ (\forall j\in [m]),\ y_e\ge 0.
+\end{align*}
+\textbf{原始-对偶算法}：初始置 $y\equiv 0$、覆盖指标集 $I\leftarrow\emptyset$。只要存在尚未被 $\bigcup_{j\in I} S_j$ 覆盖的元素 $e\in U$，便同步提高其对偶变量 $y_e$，直至至少一个包含 $e$ 的子集 $S_\ell$ 的对偶约束取紧（$\sum_{e'\in S_\ell} y_{e'}=w_\ell$），将所有新取紧的集合指标加入 $I$。
 
-水平集非空当且仅当阈值不超过较大坐标，积分为 $\max(x_1,x_2)$。
+每步至少覆盖一个新元素且 $y$ 始终对偶可行，故至多 $|U|$ 步终止，输出可行覆盖 $I$。由于每个 $j\in I$ 均满足紧对偶等式 $w_j = \sum_{e\in S_j} y_e$，且每个元素 $e\in U$ 至多属于 $f$ 个子集 $S_j$，交换求和次序并应用 LP 弱对偶得
+\[
+  \sum_{j\in I} w_j
+  = \sum_{j\in I}\sum_{e\in S_j} y_e
+  = \sum_{e\in U} |\{j\in I : e\in S_j\}|\,y_e
+  \le f\sum_{e\in U} y_e
+  \le f\,\mathrm{OPT}_{\mathrm{LP}}
+  \le f\,\mathrm{OPT}.
+\]
+当 $f=2$（每条边恰含 $2$ 个端点）时即退化为定理~\ref{thm:ch8-primal-dual-vc}。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch8-5}]
-\textbf{证明上述租赁策略在确定性的固定购买日策略中最优。}
+(1) 任何确定性在线策略唯一等价于选择一个购买日 $t\in\N_+\cup\{\infty\}$（前 $t-1$ 天租，若持续至第 $t$ 天则买入；$t=\infty$ 表示永不买）。若 $t=\infty$，当实际天数 $T\to\infty$ 时比值 $T/B\to\infty$。对有限 $t\ge 1$，取对手序列 $T=t$，此时算法总费用为 $t-1+B$，离线最优为 $\min(t,B)$，比值为
+\[
+  \rho(t) := \frac{t-1+B}{\min(t,B)}
+  = \begin{cases}
+      1 + \frac{B-1}{t}, & 1\le t\le B, \\
+      1 + \frac{t-1}{B}, & t > B.
+    \end{cases}
+\]
+显然 $\rho(t)$ 在 $t\le B$ 上严格递减、在 $t\ge B$ 上严格递增，故在 $t=B$ 处取得唯一最小值 $2-1/B$。反过来，当 $t=B$ 时检验一切 $T\ge 1$：若 $T<B$，算法仅付租金 $T=\mathrm{OPT}(T)$（比值 $1$）；若 $T\ge B$，算法付 $2B-1$ 而 $\mathrm{OPT}(T)=B$（比值 $2-1/B$）。故 $t=B$ 达到精确最优竞争比 $2-1/B$。
 
-第 $t$ 天买，令使用期恰为 $t$，比值为 $(t-1+B)/\min(t,B)$。
-在 $t\le B$ 上不增，在 $t\ge B$ 上递增。
-永不买则比值无界。
-
-还须核实上述对手选的停止时间确实实现最坏情形。
-记实际使用天数为 $d$。
-若 $d<t$，比值为 $d/\min(d,B)$。
-当 $t\le B$ 时该值为一，当 $t>B$ 时至多为 $(t-1)/B$。
-若 $d\ge t$，分子恒为 $t-1+B$，分母随 $d$ 单调不减，最大值在 $d=t$ 取得。
-合并两段，最坏比值正是先前式子。
-代入 $t=B$ 得 $2-1/B$。
-例如 $B=4$，在第三、第四、第五天买入的最坏比值依次为 $2,7/4,2$。
+(2) 记 $q:=1-\frac{1}{B}$。由归一化条件 $1=\sum_{j=1}^B c\,q^{B-j} = c\,\frac{1-q^B}{1-q} = c\,B(1-q^B)$，得 $c=\frac{1}{B(1-q^B)}$。对任意实际天数 $T\in\{1,\dots,B\}$，算法期望代价为
+\begin{align*}
+  \E\bigl[\mathrm{ALG}(T)\bigr]
+  &= \sum_{j=1}^T (j-1+B)p_j + \sum_{j=T+1}^B T\,p_j.
+\end{align*}
+利用递推 $p_j = q^{-1} p_{j-1}$ 与 $B(1-q)=1$ 验证相邻差分（$1\le T<B$）：
+\begin{align*}
+  \E\bigl[\mathrm{ALG}(T+1)\bigr] - \E\bigl[\mathrm{ALG}(T)\bigr]
+  &= B p_{T+1} + \sum_{j=T+2}^B p_j \\
+  &= c\Bigl(B q^{B-T-1} + \frac{1-q^{B-T-1}}{1-q}\Bigr)
+   = c B = \frac{1}{1-q^B}.
+\end{align*}
+又当 $T=1$ 时，$\E[\mathrm{ALG}(1)] = B p_1 + \sum_{j=2}^B p_j = B p_1 + (1-p_1) = 1 + (B-1)c q^{B-1} = 1 + B c q^B = \frac{1-q^B+q^B}{1-q^B} = \frac{1}{1-q^B}$。由归纳法，对一切 $T\in\{1,\dots,B\}$ 均有 $\E[\mathrm{ALG}(T)] = \frac{T}{1-q^B} = \frac{1}{1-q^B}\mathrm{OPT}(T)$；当 $T>B$ 时，算法至迟在第 $B$ 天购买，期望代价仍等于 $\E[\mathrm{ALG}(B)] = \frac{B}{1-q^B} = \frac{1}{1-q^B}\mathrm{OPT}(T)$。故竞争比恒为 $\bigl(1-(1-1/B)^B\bigr)^{-1}\xrightarrow{B\to\infty}\frac{e}{e-1}$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch8-6}]
-\textbf{结合“寻找贪心覆盖的严格差距”程序，给第三个站点另加两户，重新比较。}
-
-第三站先取五户，第二站余三户，第一站余两户。
-两步覆盖八户，等于全集大小，故达到最优。
-\end{solution}
+随机标记算法（\texttt{Marking}）维护每页的“标记”位：命中时标为已标记；缺页时，若当前缓存全部页均已标记则清空全部标记（标志新阶段开始），再从缓存中全部\emph{未标记}页面里均匀随机淘汰一页，并载入并标记当前请求页。离线最优 \texttt{OPT}（Belady 算法）每次缺页时淘汰下一次出现位置最远的页面。自包含 Python 实测代码如下：
 
 \begin{pythoncode}
-A = [{1,2,3,4},{1,2,5},{3,4,6,7,8}]
-S = set()
-for _ in range(2):
-    S.update(max(A,key=lambda x:len(x-S)))
-assert S==set(range(1,9))
+import random
+from collections import deque
+
+def run_lru(seq, k):
+    cache, faults = [], 0
+    for p in seq:
+        if p in cache:
+            cache.remove(p); cache.append(p)
+        else:
+            faults += 1
+            if len(cache) == k: cache.pop(0)
+            cache.append(p)
+    return faults
+
+def run_fifo(seq, k):
+    q, s, faults = deque(), set(), 0
+    for p in seq:
+        if p not in s:
+            faults += 1
+            if len(q) == k: s.remove(q.popleft())
+            q.append(p); s.add(p)
+    return faults
+
+def run_marking(seq, k, rng):
+    cache, marked, faults = set(), set(), 0
+    for p in seq:
+        if p in cache:
+            marked.add(p)
+        else:
+            faults += 1
+            if len(cache) == k:
+                if len(marked) == k: marked.clear()
+                unm = sorted(cache - marked)
+                cache.remove(rng.choice(unm))
+            cache.add(p); marked.add(p)
+    return faults
+
+def run_opt(seq, k):
+    n = len(seq)
+    nxt, last = [n] * n, {}
+    for i in range(n - 1, -1, -1):
+        if seq[i] in last: nxt[i] = last[seq[i]]
+        last[seq[i]] = i
+    cache, pos, faults = set(), {}, 0
+    for i, p in enumerate(seq):
+        if p in cache:
+            pos[p] = nxt[i]
+        else:
+            faults += 1
+            if len(cache) == k:
+                vic = max(cache, key=lambda x: pos[x])
+                cache.remove(vic); del pos[vic]
+            cache.add(p); pos[p] = nxt[i]
+    return faults
+
+def gen_bursty(k, n, seed):
+    rng = random.Random(seed)
+    seq, univ = [], list(range(2 * k))
+    hot = rng.sample(univ, k)
+    for step in range(n):
+        if step % (2 * k) == 0:
+            cold = [x for x in univ if x not in hot]
+            hot[rng.randrange(k)] = rng.choice(cold)
+        p = rng.choice(hot if rng.random() < 0.85 else univ)
+        seq.append(p)
+    return seq
+
+for k in (4, 8):
+    cyc = [i % (k + 1) for i in range(400)]
+    bst = gen_bursty(k, 800, seed=42 + k)
+    for tag, seq in (("cyc", cyc), ("bst", bst)):
+        opt = run_opt(seq, k)
+        lru, fifo = run_lru(seq, k), run_fifo(seq, k)
+        mrk = sum(run_marking(seq, k, random.Random(100 + t))
+                  for t in range(40)) / 40.0
+        assert lru <= k * opt + k and fifo <= k * opt + k
+        print(f"k={k} {tag}: OPT={opt} LRU={lru/opt:.2f} "
+              f"FIFO={fifo/opt:.2f} MRK={mrk/opt:.2f}")
 \end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+k=4 cyc: OPT=103 LRU=3.88 FIFO=3.88 MRK=2.05
+k=4 bst: OPT=141 LRU=1.82 FIFO=1.84 MRK=1.86
+k=8 cyc: OPT=57 LRU=7.02 FIFO=7.02 MRK=2.47
+k=8 bst: OPT=97 LRU=1.88 FIFO=2.30 MRK=2.09
+\end{verbatim}
+在 $k+1$ 页循环对抗序列上，\texttt{LRU} 与 \texttt{FIFO} 的缺页比分别高达 $3.88$（$k=4$）与 $7.02$（$k=8$，因初载项略低于渐近极限 $4$ 与 $8$），而随机 \texttt{Marking} 凭借阶段内随机淘汰将比值骤降至 $2.05$ 与 $2.47$，印证了 $O(\ln k)$ 对数级改善；在局部突发序列上，三类策略的经验竞争比均位于 $1.82$–$2.30$ 之间，且所有实例均严格满足确定性竞争上界 $\mathrm{ALG}\le k\,\mathrm{OPT}+k$。
+\end{solution}

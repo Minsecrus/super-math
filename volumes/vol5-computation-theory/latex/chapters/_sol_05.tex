@@ -1,58 +1,185 @@
-\section*{第 5 章}
+% ============================================================================
+% 第 5 章习题全解
+% ============================================================================
+\section*{第~5 章\texorpdfstring{\quad}{ }加性组合、布尔谱与性质检测}
 
 \begin{solution}[\ref{ex:ch5-1}]
-\textbf{求常一的谱。}
+对 $f=\mathrm{AND}_n$，注意到 $f(x)=1 - 2\mathbf{1}_{x=(-1,\dots,-1)}$。对任意 $S\subseteq[n]$，在点 $x_0=(-1,\dots,-1)$ 处有 $\chi_S(x_0)=(-1)^{|S|}$。结合 $\E[\chi_S]=\mathbf{1}_{S=\emptyset}$，直接积分得
+\[
+  \widehat{f}(S)
+  = \E\bigl[\chi_S(x)\bigr] - 2\cdot 2^{-n}\chi_S(x_0)
+  = \mathbf{1}_{S=\emptyset} - (-1)^{|S|}2^{-(n-1)},
+\]
+即 $\widehat{f}(\emptyset)=1-2^{-(n-1)}$，且对一切 $S\neq\emptyset$ 有 $\widehat{f}(S)=(-1)^{|S|+1}2^{-(n-1)}$。于是总影响力为
+\[
+  \Inf(\mathrm{AND}_n)
+  = \sum_{S\neq\emptyset} |S|\cdot 4^{-(n-1)}
+  = 4^{-(n-1)}\cdot n\, 2^{n-1}
+  = \frac{n}{2^{n-1}}
+\]
+（亦可直接检验：坐标 $i$ 关键当且仅当其余 $n-1$ 位全为 $-1$，故每坐标影响力皆为 $2^{-(n-1)}$）。噪声稳定性按定义展开并套用二项式定理：
+\begin{align*}
+  \Stab_\rho(\mathrm{AND}_n)
+  &= \bigl(1 - 2^{-(n-1)}\bigr)^2 + 4^{-(n-1)}\sum_{S\neq\emptyset} \rho^{|S|} \\
+  &= 1 - 2^{-(n-2)} + 4^{-(n-1)}(1+\rho)^n.
+\end{align*}
 
-零频为一，非零字符正负各半，故其余为零。
+对 $g=\mathrm{Parity}_n=\chi_{[n]}$，由正交性仅有唯一非零系数 $\widehat{g}([n])=1$，其余全为 $0$。因而 $\Inf_i(g)=1$、$\Inf(g)=n$，且 $\Stab_\rho(g)=\rho^n$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch5-2}]
-\textbf{求单个字符的总影响。}
-
-翻转其支撑内任一位都改变符号，支撑外不变，所以等于支撑大小。
+将 $f(x)=\sum_{S\subseteq[n]}\widehat{f}(S)\chi_S(x)$ 按是否含坐标 $i$ 分组：
+\[
+  f(x) = \sum_{S\not\ni i}\widehat{f}(S)\chi_S(x)
+       + x_i \sum_{S\ni i}\widehat{f}(S)\chi_{S\setminus\{i\}}(x).
+\]
+两组求和均不依赖 $x_i$，故代入 $x_i=1$ 减去 $x_i=-1$ 再除以 $2$，首项消去、次项系数化为 $1$，立得
+\[
+  D_i f(x) = \frac{f(x^{i\mapsto 1})-f(x^{i\mapsto -1})}{2}
+           = \sum_{S\ni i}\widehat{f}(S)\chi_{S\setminus\{i\}}(x).
+\]
+由于集合族 $\{\chi_{S\setminus\{i\}} : S\ni i\}$ 两两正交且为单位向量，应用 Parseval 恒等式（定理~\ref{thm:ch5-parseval-conv}）立得
+\[
+  \Inf_i(f) = \E\bigl[(D_i f)^2\bigr] = \sum_{S\ni i}\widehat{f}(S)^2.
+\]
+对 $i=1,\dots,n$ 求和得 $\Inf(f)=\sum_{S\subseteq[n]}|S|\widehat{f}(S)^2$。对照 $\Var(f)=\sum_{S\neq\emptyset}\widehat{f}(S)^2$，作差得
+\[
+  \Inf(f) - \Var(f) = \sum_{|S|\ge 2} (|S|-1)\widehat{f}(S)^2 \ge 0.
+\]
+等号成立当且仅当对一切 $|S|\ge 2$ 均有 $\widehat{f}(S)=0$，即 $f(x)=a_0+\sum_{i=1}^n a_i x_i$ 为次数不超过 $1$ 的仿射线性函数（若限定 $f$ 取布尔值 $\{-1,1\}$，由定理~\ref{thm:ch5-arrow} 末尾的系数比较立知等号仅在常值函数 $\pm 1$ 及独裁/反独裁函数 $\pm x_k$ 处达到）。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch5-3}]
-\textbf{求独立重复 $r$ 次仍未拒绝的概率。}
-
-各次使用新随机对，概率为 $(1-\delta)^r\le e^{-r\delta}$。
+因为 $f(x),\chi_S(x)\in\{-1,1\}$，两者的乘积恰满足
+\[
+  f(x)\chi_S(x) = 1 - 2\,\mathbf{1}_{f(x)\neq \chi_S(x)}.
+\]
+对均匀随机 $x\in\F_2^n$ 取期望，左端即为 $\widehat{f}(S)$，右端为 $1 - 2\dist(f,\chi_S)$，移项即得
+\[
+  \dist(f,\chi_S) = \frac{1 - \widehat{f}(S)}{2}.
+\]
+若 $\dist(f,\mathcal{L})\ge\varepsilon$，由定理~\ref{thm:ch5-blr}(3) 的可靠性界 $\dist(f,\mathcal{L})\le\delta$，单轮拒绝概率满足 $\delta\ge\varepsilon$，从而单轮接受概率至多 $1-\varepsilon$。由于 $r$ 轮抽样相互独立，全部接受（即漏报）的概率满足
+\[
+  \Prob[\text{连续 }r\text{ 轮均接受}]
+  = (1-\delta)^r \le (1-\varepsilon)^r \le e^{-\varepsilon r},
+\]
+其中末步用到基本不等式 $1-u\le e^{-u}$（$\forall u\in\R$）。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch5-4}]
-\textbf{证明布尔函数与最近字符的距离公式。}
+令 $g:=\Noise_{\sqrt{3}} f$（形式定义为 $\widehat{g}(S):=3^{|S|/2}\widehat{f}(S)$），则 $\Noise_{1/\sqrt{3}} g = f$。对 $g$ 应用定理~\ref{thm:ch5-hypercontractivity} 的 $(2,4)$-超压缩得
+\[
+  \|f\|_4 = \|\Noise_{1/\sqrt{3}} g\|_4 \le \|g\|_2.
+\]
+因为 $f$ 的次数不超过 $k$（$|S|>k$ 时 $\widehat{f}(S)=0$），由 Parseval 恒等式有
+\[
+  \|g\|_2^2 = \sum_{|S|\le k} 3^{|S|}\widehat{f}(S)^2
+  \le 3^k \sum_{|S|\le k}\widehat{f}(S)^2 = 3^k \|f\|_2^2.
+\]
+开方即证得 Bonami 引理 $\|f\|_4\le 3^{k/2}\|f\|_2$。
 
-逐点乘积在相异处为负一，平均即 $1-2d$。
-最小距离对应最大相关，故为 $(1-\max_s\widehat f(s))/2$。
+现设 $f\not\equiv 0$，则 $\|f\|_2>0$。记 $E:=\{x\in\{-1,1\}^n : f(x)\neq 0\}$。因 $f^2 = f^2\mathbf{1}_E$，应用 Cauchy--Schwarz 不等式与 Bonami 引理：
+\[
+  \|f\|_2^2 = \E\bigl[f^2\mathbf{1}_E\bigr]
+  \le \bigl(\E[f^4]\bigr)^{1/2}\bigl(\E[\mathbf{1}_E]\bigr)^{1/2}
+  = \|f\|_4^2\,\Prob(E)^{1/2}
+  \le 3^k \|f\|_2^2\,\Prob(E)^{1/2}.
+\]
+两边消去 $\|f\|_2^2>0$ 并平方，立得 $\Prob_x[f(x)\neq 0]=\Prob(E)\ge 9^{-k}$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch5-5}]
-\textbf{在奇数阶 $N\ge3$ 的循环群中，若密度 $\alpha>0$ 的集合只有平凡三项等差数列，给出非零频最大 Fourier 系数的模的下界。}
-
-平均计数为 $\alpha/N$。
-非零频和绝对值至多 $M\sum|\widehat f(k)|^2=M\alpha$，其中 $M$ 是最大非零频模。
-故 $\alpha>0$ 时 $M\ge\alpha^2-1/N$。
-
-更具体地，令 $f$ 为集合的指示函数，频率归一化用平均。
-展开 $f(x)f(x+d)f(x+2d)$，对 $x,d$ 依次平均，三个频率 $a,b,c$ 必须满足 $a+b+c=0$ 和 $b+2c=0$，即 $(a,b,c)=(c,-2c,c)$。
-零频贡献 $\alpha^3$，其余各项为 $\widehat f(c)^2\widehat f(-2c)$。
-奇数阶保证 $c\ne0$ 时 $-2c\ne0$，于是可在最后一个因子上应用 $M$。
-这也解释了何时下界有信息，只有 $\alpha>N^{-1/2}$ 时所得右端才为正。
+在 $G=\Z/N\Z$ 上取特征标 $\chi_k(x)=e^{2\pi i kx/N}$（$k\in\Z/N\Z$）。将 $\mathbf{1}_A(x)=\sum_k \widehat{\mathbf{1}_A}(k)\chi_k(x)$ 代入 $\Lambda_3(\mathbf{1}_A)$ 并交换求和：
+\begin{align*}
+  \Lambda_3(\mathbf{1}_A)
+  &= \sum_{a,b,c\in\Z/N\Z} \widehat{\mathbf{1}_A}(a)\widehat{\mathbf{1}_A}(b)\widehat{\mathbf{1}_A}(c)\,
+     \E_{x,d}\bigl[\chi_{a+b+c}(x)\chi_{b+2c}(d)\bigr].
+\end{align*}
+内层期望等于 $1$ 当且仅当 $a+b+c\equiv 0$ 且 $b+2c\equiv 0\pmod{N}$，否则为 $0$。从第二式得 $b\equiv -2c$，代入第一式得 $a\equiv c\pmod{N}$。令 $k:=c$，立得
+\[
+  \Lambda_3(\mathbf{1}_A)
+  = \sum_{k=0}^{N-1} \widehat{\mathbf{1}_A}(k)^2\,\widehat{\mathbf{1}_A}(-2k).
+\]
+分离零频项 $\widehat{\mathbf{1}_A}(0)^3=\alpha^3$。因 $A$ 不含非平凡 $3$-AP，仅有 $d=0$ 贡献，故 $\Lambda_3(\mathbf{1}_A)=|A|/N^2=\alpha/N$。另一方面，由于 $N$ 为奇数，$\gcd(2,N)=1$，映射 $k\mapsto -2k\bmod N$ 是非零频率集 $\{1,\dots,N-1\}$ 上的双射。结合 Parseval 恒等式 $\sum_{k=1}^{N-1}|\widehat{\mathbf{1}_A}(k)|^2 = \E[\mathbf{1}_A^2] - \alpha^2 = \alpha(1-\alpha)$，得
+\begin{align*}
+  \alpha^3 - \frac{\alpha}{N}
+  &= -\sum_{k=1}^{N-1} \widehat{\mathbf{1}_A}(k)^2\,\widehat{\mathbf{1}_A}(-2k) \\
+  &\le \max_{1\le k\le N-1} |\widehat{\mathbf{1}_A}(-2k)|\sum_{k=1}^{N-1}|\widehat{\mathbf{1}_A}(k)|^2
+   = \alpha(1-\alpha)\max_{1\le k\le N-1}|\widehat{\mathbf{1}_A}(k)|.
+\end{align*}
+两端同除以 $\alpha(1-\alpha)>0$ 即得 $\max_{1\le k\le N-1}|\widehat{\mathbf{1}_A}(k)|\ge \frac{\alpha^2-1/N}{1-\alpha}$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch5-6}]
-\textbf{结合“对多数函数同时算谱与拒绝概率”程序，核对三位多数函数的最近距离。}
-
-三个一次系数各为 $1/2$，三次为 $-1/2$，其余零。
-输出最大系数和拒绝率，得距离 $1/4$，拒绝率 $3/8$。
-\end{solution}
+利用快速 Walsh--Hadamard 变换精确计算各函数在 $\F_2^6$（共 $64$ 个点）上的全部谱系数、最近线性距离 $\min_S\frac{1-\widehat{f}(S)}{2}$ 与理论 BLR 接受率 $\frac{1}{2}+\frac{1}{2}\sum_S\widehat{f}(S)^3$，并与 $20\,000$ 次固定种子蒙特卡洛抽样对比。自包含 Python 代码如下：
 
 \begin{pythoncode}
-V = range(8)
-def f(x):
-    return 1 if x.bit_count()<2 else -1
-def bad(s):
-    return sum(f(x)!=(-1)**((s&x).bit_count())
-               for x in V)
-D = sum(f(x)*f(y)!=f(x^y) for x in V for y in V)
-assert (min(map(bad,V))/8,D/64)==(.25,.375)
+import numpy as np
+
+def fwht(a):
+    h = np.array(a, dtype=float)
+    step = 1
+    while step < len(h):
+        for i in range(0, len(h), step * 2):
+            u = h[i:i + step].copy()
+            v = h[i + step:i + 2 * step].copy()
+            h[i:i + step] = u + v
+            h[i + step:i + 2 * step] = u - v
+        step *= 2
+    return h / len(h)
+
+n, m = 6, 64
+rng = np.random.default_rng(202505)
+xs = np.arange(m)
+
+# (a) 线性特征标: 位掩码 S = 0b101101
+mask = 0b101101
+f_lin = np.array([1.0 if bin(x & mask).count("1") % 2 == 0
+                  else -1.0 for x in xs])
+
+# (b) 随机翻转 6/64 比例真值项的扰动线性函数
+f_pert = f_lin.copy()
+flip_idx = rng.choice(m, size=6, replace=False)
+f_pert[flip_idx] *= -1.0
+
+# (c) 二次弯曲函数 (Bent): x0*x1 + x2*x3 + x4*x5 (mod 2)
+def bent_val(x):
+    q = (((x >> 0) & 1) & ((x >> 1) & 1)) ^ (
+        ((x >> 2) & 1) & ((x >> 3) & 1)) ^ (
+        ((x >> 4) & 1) & ((x >> 5) & 1))
+    return -1.0 if q else 1.0
+f_bent = np.array([bent_val(int(x)) for x in xs])
+
+# (d) 前 5 位多数函数 Maj5 (嵌入 6 维空间)
+f_maj5 = np.array([-1.0 if bin(int(x) & 31).count("1") >= 3
+                   else 1.0 for x in xs])
+
+trials = 20_000
+rx = rng.integers(0, m, size=trials)
+ry = rng.integers(0, m, size=trials)
+rz = rx ^ ry
+
+print("case    dist_min  exact_acc  mc_acc    delta")
+for name, f in [("Linear ", f_lin), ("Pert10%", f_pert),
+                ("Bent6  ", f_bent), ("Maj5   ", f_maj5)]:
+    spec = fwht(f)
+    dist_min = 0.5 * (1.0 - float(np.max(spec)))
+    exact_acc = 0.5 + 0.5 * float(np.sum(spec ** 3))
+    mc_acc = float(np.mean(f[rx] * f[ry] == f[rz]))
+    delta = 1.0 - exact_acc
+    assert dist_min <= delta + 1e-12
+    assert abs(mc_acc - exact_acc) < 0.015
+    print(f"{name} {dist_min:8.4f}  {exact_acc:9.4f}"
+          f"  {mc_acc:8.4f}  {delta:6.4f}")
 \end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+case    dist_min  exact_acc  mc_acc    delta
+Linear    0.0000     1.0000    1.0000  0.0000
+Pert10%   0.0938     0.7715    0.7714  0.2285
+Bent6     0.4375     0.5078    0.5010  0.4922
+Maj5      0.3125     0.6484    0.6474  0.3516
+\end{verbatim}
+四类函数均满足 BLR 可靠性不等式 $\dist_{\min}\le\delta$ 且蒙特卡洛频率与精确谱值高度吻合：线性特征标拒绝率为 $0$；翻转 $6/64=0.0938$ 比例真值项时，单轮拒绝率升至 $0.2285\approx 3\cdot 0.0938(1-0.0938)^2$（落入小扰动 $3\varepsilon$ 线性区）；$6$ 维 Bent 函数全部 $64$ 个谱系数幅值均为 $1/8$（其中 $36$ 个为 $+1/8$、$28$ 个为 $-1/8$），最近线性距离达极大值 $7/16=0.4375$，且 $\sum_S\widehat{b}(S)^3=(36-28)/512=1/64$，给出精确接受率 $65/128=0.5078$ 与拒绝率 $\delta=63/128=0.4922>\dist_{\min}$；$\mathrm{Maj}_5$ 的最近距离为 $5/16=0.3125\le \delta=45/128=0.3516$。
+\end{solution}

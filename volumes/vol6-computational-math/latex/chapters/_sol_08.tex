@@ -1,77 +1,180 @@
-\section*{第 8 章}
+% ============================================================================
+% 第 8 章习题全解
+% ============================================================================
+\section*{第~8 章\texorpdfstring{\quad}{ }有限差分、有限体积与双曲守恒律}
 
 \begin{solution}[\ref{ex:ch8-1}]
-\textbf{线性迎风格式在 $\nu=1$ 时一步做什么？}
+(a) 在线性迎风格式 $U_j^{n+1}=(1-\nu)U_j^n + \nu U_{j-1}^n$ 中令 $\nu = 1$，得 $U_j^{n+1} = U_{j-1}^n$。这表示每推进时间步 $\Delta t = \Delta x / c$，离散网格值沿特征方向严格向右刚性平移 $1$ 格，与精确解 $u(x_j, t_n+\Delta t) = u(x_j - c\Delta t, t_n) = u(x_{j-1}, t_n)$ 完全重合，毫无相位误差与振幅耗散。从修正方程 \eqref{eq:ch8-upwind-mod} 看，数值黏性系数为 $\kappa_{\mathrm{num}} = \frac{c\Delta x}{2}(1-\nu)$，在 $\nu=1$ 时精确归零（实际上所有高阶截断误差项均含因子 $1-\nu$ 或 $\nu(1-\nu)$，全部同时消失）。
 
-原单元系数为零，左邻系数为一，恰好向右移动一格。
-此时单元平均值与精确平移完全一致。
+(b) 由命题~\ref{prop:ch8-von-neumann}，双曲对流迎风格式的稳定条件为 $c\Delta t/\Delta x \le 1$，故最大允许步长 $\Delta t = O(\Delta x)$；而抛物热方程显式 FTCS 的稳定条件为 $\kappa\Delta t/\Delta x^2 \le \frac{1}{2}$，故 $\Delta t = O(\Delta x^2)$。其物理根源在于传播机制的本质差异：双曲波以有限速度 $c$ 线性传播，经时间 $\Delta t$ 覆盖距离 $c\Delta t$；而扩散过程对应布朗随机游走，在时间 $\Delta t$ 内均方根扩散距离仅为 $\sqrt{2\kappa\Delta t}$，故解析传播尺度要求 $\Delta t \propto \Delta x^2$，显式格式若想捕获网格尺度 $\Delta x$ 上的高频扩散模态而不震荡发散，只能承受平方缩小的步长代价。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch8-2}]
-\textbf{求 $a=2,b=-1$ 的 Burgers 跳速及 Godunov 通量。}
+对无粘 Burgers 方程 $f(u)=u^2/2$，特征速度为 $f'(u)=u$，取凸熵 $\eta(u)=u^2/2$ 与熵通量 $q(u)=u^3/3$。由例~\ref{ex:ch8-burgers-entropy}，跳速与间断熵产生率分别为
+\[
+  s = \frac{u_L + u_R}{2}, \qquad
+  [q] - s[\eta] = \frac{(u_R - u_L)^3}{12}.
+\]
 
-跳速为 $(2-1)/2=1/2$，界面左态决定通量，故为 $2^2/2=2$。
-用两端通量取最大也得二。
+(a) 当 $u_L=2, u_R=-1$ 时：$s = \frac{2+(-1)}{2} = \frac{1}{2}$，且特征速度满足 Lax 熵条件 $f'(u_L)=2 > \frac{1}{2} > -1 = f'(u_R)$；熵产生率为 $\frac{(-1-2)^3}{12} = -\frac{27}{12} = -\frac{9}{4} < 0$，满足熵不等式。故唯一物理熵解为向右移动的激波：
+\[
+  u(x,t) = \begin{cases}
+    2, & x < \frac{1}{2} t, \\
+    -1, & x > \frac{1}{2} t.
+  \end{cases}
+\]
+代入 Godunov 公式 \eqref{eq:ch8-godunov-burgers}（因 $u_L > u_R$ 且 $s>0$，界面 $x=0$ 落在左态区），得
+\[
+  F^{\mathrm{G}}(2,-1) = \frac{1}{2}\max(2^2, (-1)^2) = 2.
+\]
+
+(b) 当 $u_L=-1, u_R=2$ 时：虽然 Rankine--Hugoniot 跳速仍为 $s = \frac{1}{2}$，但熵产生率为 $\frac{(2-(-1))^3}{12} = +\frac{9}{4} > 0$，违反凸熵不等式（特征线从间断两侧散开），故激波不具物理性。唯一熵解是连接 $-1$ 与 $2$ 的跨音速稀疏波：
+\[
+  u(x,t) = \begin{cases}
+    -1, & x \le -t, \\
+    x/t, & -t < x < 2t, \\
+    2, & x \ge 2t.
+  \end{cases}
+\]
+因界面 $x/t = 0$ 落在稀疏扇内部（音速点 $u=0$），由 \eqref{eq:ch8-godunov-burgers} 立得 $F^{\mathrm{G}}(-1, 2) = \frac{1}{2}\max(\max(-1,0)^2, \min(2,0)^2) = 0$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch8-3}]
-\textbf{证明共享界面通量的周期格式保持总质量。}
+在含 $N$ 个单元的周期网格上，指标按模 $N$ 识别（即 $F_{N-1/2}^n = F_{-1/2}^n$）。将守恒格式 $U_j^{n+1} = U_j^n - \frac{\Delta t}{\Delta x}(F_{j+1/2}^n - F_{j-1/2}^n)$ 两端同乘 $\Delta x$ 并对 $j=0,1,\dots,N-1$ 求和：
+\begin{align*}
+  M^{n+1} - M^n
+  &= -\Delta t \sum_{j=0}^{N-1} \bigl(F_{j+1/2}^n - F_{j-1/2}^n\bigr) \\
+  &= -\Delta t \left(\sum_{j=0}^{N-1} F_{j+1/2}^n - \sum_{k=-1}^{N-2} F_{k+1/2}^n\right)
+   = -\Delta t\bigl(F_{N-1/2}^n - F_{-1/2}^n\bigr) = 0.
+\end{align*}
+该伸缩抵消仅依赖相邻单元共享同一界面通量 $F_{j+1/2}^n$，与 $F$ 是否线性或具体函数形式完全无关，故 $M^n \equiv M^0$ 精确守恒。
 
-求和后 $\sum_j(F_{j+1/2}-F_{j-1/2})$ 的第二项指标循环平移即为第一项。
-乘 $\Delta x$ 后总量每步不变，证明与通量是否线性无关。
+对于 Lax--Wendroff 单调性反例，写成 $U_j^{n+1} = \frac{\nu(1+\nu)}{2} U_{j-1}^n + (1-\nu^2) U_j^n - \frac{\nu(1-\nu)}{2} U_{j+1}^n$。取单调非降阶跃初值 $U_j^0 = 0$（$j \le 0$）、$U_j^0 = 1$（$j \ge 1$）。当 $0 < \nu < 1$ 时，计算 $j=0$ 处的一步更新值：
+\[
+  U_0^1 = \frac{\nu(1+\nu)}{2}\cdot 0 + (1-\nu^2)\cdot 0 - \frac{\nu(1-\nu)}{2}\cdot 1
+  = -\frac{\nu(1-\nu)}{2} < 0.
+\]
+由于初值恒落于 $[0,1]$ 且在 $j=-1$ 处仍有 $U_{-1}^1 = 0$，一步推进后 $U_0^1$ 严格为负，既破坏了单调性，又违背了离散极值原理（例如 $\nu=0.5$ 时下冲达 $-0.125$）。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch8-4}]
-\textbf{给出 Lax–Wendroff 在 $0<\nu<1$ 时破坏单调性的一个例子。}
-
-其右邻系数为 $(\nu^2-\nu)/2<0$。
-若当前点及左邻均为零、右邻为一，则一步后当前点为负，超出原有值域。
+在含 $N$ 个单元的周期网格上，将 $U^n$ 按离散 Fourier 基展开为 $\widehat{U}_k^n$（对应波数 $\theta_k = 2\pi k/N \in [-\pi,\pi]$）。由命题~\ref{prop:ch8-von-neumann}(4)，Lax--Wendroff 的放大因子满足 $|G(\theta_k)|^2 = 1 - 4\nu^2(1-\nu^2)\sin^4(\theta_k/2)$。另一方面，二阶中心差分算子 $(D^2 U)_j = U_{j-1}-2U_j+U_{j+1}$ 在 Fourier 空间中对应的乘子为
+\[
+  e^{-\mathrm{i}\theta_k} - 2 + e^{\mathrm{i}\theta_k}
+  = 2(\cos\theta_k - 1) = -4\sin^2(\theta_k/2),
+\]
+故 $|\widehat{D^2 U^n}_k|^2 = 16\sin^4(\theta_k/2)\,|\widehat{U}_k^n|^2$。据此将单频能量变化改写为
+\[
+  |\widehat{U}_k^{n+1}|^2 - |\widehat{U}_k^n|^2
+  = -4\nu^2(1-\nu^2)\sin^4(\theta_k/2)\,|\widehat{U}_k^n|^2
+  = -\frac{\nu^2(1-\nu^2)}{4}\,|\widehat{D^2 U^n}_k|^2.
+\]
+对所有频率 $k$ 求和并应用离散 Parseval 恒等式，立即得到精确能量耗散恒等式
+\[
+  \|U^{n+1}\|_2^2 = \|U^n\|_2^2 - \frac{\nu^2(1-\nu^2)}{4}\,\|D^2 U^n\|_2^2.
+\]
+当 $|\nu|\le 1$ 时，$\nu^2(1-\nu^2)\ge 0$，故 $\|U^{n+1}\|_2 \le \|U^n\|_2$，证明 $\ell^2$ 稳定。反之，取偶数网格 $N$ 上的最高频交替初值 $U_j^0 = (-1)^j$（对应 $\theta = \pi$，即 $\sin(\theta/2)=1$），直接代入格式得 $U_j^1 = (1 - 2\nu^2)U_j^0$，故 $\|U^n\|_2 = |1-2\nu^2|^n \|U^0\|_2$。一旦 $|\nu|>1$，即有 $|1-2\nu^2| = 2\nu^2 - 1 > 1$，能量随步数 $n$ 呈指数发散，从而 $|\nu|\le 1$ 也是 $\ell^2$ 稳定的必要条件。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch8-5}]
-\textbf{验证 Lax–Wendroff 对 $\lvert\nu\rvert\le1$ 的二范数稳定性。}
+对任意两列向量 $U, V$（满足 $U-V\in\ell^1(\Z)$），逐分量定义上确界序列 $W := U \vee V$，即 $W_j := \max(U_j, V_j)$。记正部 $z^+ := \max(z, 0)$，则恒有 $W_j - V_j = (U_j - V_j)^+$ 与 $W_j - U_j = (V_j - U_j)^+$。
 
-将实部写作 $1-2\nu^2\sin^2(\theta/2)$，虚部平方为 $4\nu^2\sin^2(\theta/2)\cos^2(\theta/2)$。
-两者平方和化为 $1-4\nu^2(1-\nu^2)\sin^4(\theta/2)$，由离散 Parseval 恒等式得证。
-
-把频率上的损失写回网格，就能看出哪些形状最受影响。
-设 $D^2U_j=U_{j-1}-2U_j+U_{j+1}$，这里不除以网格宽度的平方。
-它对频率 $\theta$ 的乘子为 $-4\sin^2(\theta/2)$。
-因此用同一种离散二范数，逐频率相加可得精确恒等式
+由于 $U \le W$ 且 $V \le W$（逐分量），利用算子 $H$ 的单调性得 $H_j(U) \le H_j(W)$ 且 $H_j(V) \le H_j(W)$。由此两不等式可推出
 \[
-\lVert U\rVert_2^2-\lVert U^+\rVert_2^2
-=\frac{\nu^2(1-\nu^2)}4\lVert D^2U\rVert_2^2.
+  \bigl(H_j(U) - H_j(V)\bigr)^+
+  = \max\bigl(H_j(U) - H_j(V),\, 0\bigr)
+  \le H_j(W) - H_j(V)
+  \qquad (\forall j\in\Z).
 \]
-当 $0<\lvert\nu\rvert<1$ 时，只有二阶差分处处为零才取等。
-这要求相邻增量恒定，周期性再迫使增量为零。
-若网格数为偶数，取交替信号 $U_j=(-1)^j$，一步之后原信号乘 $1-2\nu^2$。
-当 $\lvert\nu\rvert>1$ 时它立即增长，也就说明了稳定区间的必要性。
-逐点越界仍可能与总平方和下降同时出现。
+对所有 $j\in\Z$ 求和；因为格式为守恒形式且 $W - V \in \ell^1(\Z)$（数值通量 Lipschitz 连续确保通量差求和伸缩归零），满足 $\sum_{j\in\Z} \bigl(H_j(W) - H_j(V)\bigr) = \sum_{j\in\Z} (W_j - V_j)$。于是
+\[
+  \sum_{j\in\Z} \bigl(H_j(U) - H_j(V)\bigr)^+
+  \le \sum_{j\in\Z} \bigl(H_j(W) - H_j(V)\bigr)
+  = \sum_{j\in\Z} (U_j - V_j)^+.
+\]
+互换 $U$ 与 $V$ 的角色，同理得 $\sum_{j\in\Z} \bigl(H_j(V) - H_j(U)\bigr)^+ \le \sum_{j\in\Z} (V_j - U_j)^+$。利用 $|z| = z^+ + (-z)^+$ 将两式相加，立证 Crandall--Tartar $L^1$ 收缩定理：
+\[
+  \|H(U) - H(V)\|_{\ell^1} \le \|U - V\|_{\ell^1}.
+\]
+由此可得两条直接推论：(1) \textbf{TVD 性质}：定义空间右移算子 $(S U)_j := U_{j-1}$；因为常系数网格上的守恒算子 $H$ 满足平移等变性 $H(SU) = S H(U)$，在 $L^1$ 收缩不等式中取 $V = SU$ 即得
+\[
+  \TV(H(U)) = \|H(U) - S H(U)\|_{\ell^1} = \|H(U) - H(SU)\|_{\ell^1}
+  \le \|U - SU\|_{\ell^1} = \TV(U);
+\]
+(2) \textbf{离散极大值原理}：记 $m := \inf_k U_k$、$M := \sup_k U_k$。由相容性知常值序列满足 $H(m\mathbf{1}) = m\mathbf{1}$ 与 $H(M\mathbf{1}) = M\mathbf{1}$，由 $m\mathbf{1} \le U \le M\mathbf{1}$ 及单调性立得 $m \le H_j(U) \le M$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch8-6}]
-\textbf{结合“追踪单位跳跃的激波位置并核算边界收支”程序，周期方波上比较迎风法与 Lax–Wendroff 的耗散、超调与总质量。}
-
-取二百格、$\nu=0.6$，初始中间一半格为一，运行五十步。
-用循环移位实现左右邻居，分别记录最大值、最小值、平方和及总和。
-迎风值域仍在零与一之间，平方和下降。
-Lax–Wendroff 会有正负超调，两者总和均应保持一百。
-\end{solution}
+周期方波线性对流方程 $u_t + u_x = 0$ 在 $[0,1)$ 上演进一个完整周期（$N=240$、$\nu=0.6$、$400$ 步恰达 $T=1.0$）后，精确解与初值 $u_0(x)=\mathbf{1}_{[0.2,0.5]}(x)$ 完全重合，理论总质量为 $0.3$、总变差为 $2.0$。下面编写自包含验证程序，同台检验四类格式的质量守恒、总变差、极值范围与 $L^1$ 误差：
 
 \begin{pythoncode}
 import numpy as np
-u = np.zeros(200)
-u[50:150] = 1.
-v = u.copy()
-c = .6
-for _ in range(50):
-    u = (1-c)*u+c*np.roll(u,1)
-    l,r = np.roll(v,1),np.roll(v,-1)
-    v = v-c*(r-l)/2+c*c*(l-2*v+r)/2
-for w in (u,v):
-    print(w.min(),w.max(),w@w)
-    assert np.isclose(w.sum(),100)
-assert 0 <= u.min() and u.max() <= 1
-assert u@u < v@v < 100
-assert v.min() < 0 and v.max() > 1
+
+N = 240
+dx = 1.0 / N
+nu = 0.6
+steps = 400  # 400 * 0.6 / 240 = 1.0 (exact 1 period)
+x = (np.arange(N) + 0.5) * dx
+u0 = ((x >= 0.2) & (x <= 0.5)).astype(float)
+mass0 = dx * u0.sum()
+
+def phi_mm(r):
+    return np.maximum(0.0, np.minimum(1.0, r))
+
+def phi_sb(r):
+    a = np.minimum(2.0 * r, 1.0)
+    b = np.minimum(r, 2.0)
+    return np.maximum(0.0, np.maximum(a, b))
+
+def step_limiter(u, phi_fn):
+    d_r = np.roll(u, -1) - u
+    d_l = u - np.roll(u, 1)
+    safe = np.where(np.abs(d_r) > 1e-14, d_r, 1.0)
+    r = np.where(np.abs(d_r) > 1e-14, d_l / safe, 0.0)
+    F = u + 0.5 * (1.0 - nu) * phi_fn(r) * d_r
+    return u - nu * (F - np.roll(F, 1))
+
+def solve(mode):
+    u = u0.copy()
+    for _ in range(steps):
+        if mode == "Upwind":
+            u = (1.0 - nu) * u + nu * np.roll(u, 1)
+        elif mode == "Lax-W":
+            ul, ur = np.roll(u, 1), np.roll(u, -1)
+            u = u - 0.5 * nu * (ur - ul) + 0.5 * nu**2 * (
+                ur - 2.0 * u + ul)
+        elif mode == "Minmod":
+            u = step_limiter(u, phi_mm)
+        elif mode == "Superbee":
+            u = step_limiter(u, phi_sb)
+    return u
+
+print("Linear advection square wave (T=1.0, TV0=2.000):")
+res = {}
+for m in ("Upwind", "Lax-W", "Minmod", "Superbee"):
+    u = solve(m)
+    merr = abs(dx * u.sum() - mass0)
+    tv_u = float(np.sum(np.abs(np.roll(u, -1) - u)))
+    l1 = float(dx * np.sum(np.abs(u - u0)))
+    res[m] = (tv_u, l1, float(u.min()), float(u.max()))
+    print(f"{m:8s} L1={l1:.4f} TV={tv_u:.3f} "
+          f"[{u.min():+.3f},{u.max():.3f}]")
+    assert merr < 1e-14
+
+assert res["Lax-W"][0] > 2.4 and res["Lax-W"][2] < -0.05
+assert res["Minmod"][0] <= 2.0 + 1e-12
+assert res["Superbee"][0] <= 2.0 + 1e-12
+assert res["Superbee"][1] < res["Minmod"][1]
+assert res["Minmod"][1] < res["Upwind"][1]
 \end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+Linear advection square wave (T=1.0, TV0=2.000):
+Upwind   L1=0.0651 TV=2.000 [+0.000,1.000]
+Lax-W    L1=0.0423 TV=3.742 [-0.224,1.224]
+Minmod   L1=0.0259 TV=2.000 [+0.000,1.000]
+Superbee L1=0.0074 TV=2.000 [+0.000,1.000]
+\end{verbatim}
+结果显示：(1) 四种守恒格式的质量误差均保持在 $10^{-14}$ 机器精度内；(2) 一阶迎风虽无振荡（$\TV = 2.000$），但强数值黏性严重抹圆了方波边角（$L^1$ 误差达 $0.0651$）；(3) 二阶 Lax--Wendroff 虽将 $L^1$ 误差降至 $0.0423$，却违反 Godunov 障碍产生剧烈色散振荡（总变差暴增至 $3.742$，出现 $-0.224$ 负下冲与 $1.224$ 超调）；(4) 两种 TVD 通量限制器严格锁死 $\TV = 2.000$ 且解值严守 $[0,1]$，其中位于 Sweby 区域下界的 minmod 将 $L^1$ 误差降至 $0.0259$，而贴近上界、具有反耗散压缩效应的 superbee 将方波间断锐化至仅占数个网格，使 $L^1$ 误差进一步大降逾三倍至 $0.0074$。
+\end{solution}

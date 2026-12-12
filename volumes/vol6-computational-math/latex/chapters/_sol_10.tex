@@ -1,76 +1,197 @@
-\section*{第 10 章}
+% ============================================================================
+% 第 10 章习题全解
+% ============================================================================
+\section*{第~10 章\texorpdfstring{\quad}{ }高维数值积分、方差缩减、QMC 与 UQ}
 
 \begin{solution}[\ref{ex:ch10-1}]
-\textbf{对均匀 $U$，求 $U^2$ 与 $(1-U)^2$ 的协方差。}
+先算基础矩：对 $U\sim\mathrm{Unif}(0,1)$，$\E[U^k] = \frac{1}{k+1}$，故 $\E[U^2] = \frac{1}{3}$，$\Var(U^2) = \E[U^4] - (\E[U^2])^2 = \frac{1}{5} - \frac{1}{9} = \frac{4}{45}$。
 
-两者均值均为 $1/3$，乘积的积分为 $1/3-1/2+1/5=1/30$。
-减去均值乘积得 $-7/90$，适合配对。
+(a) 因 $1-U \stackrel{d}{=} U$，有 $\E[(1-U)^2] = \frac{1}{3}$。计算交叉矩：
+\[
+  \E\bigl[U^2(1-U)^2\bigr]
+  = \int_0^1 (u^2 - 2u^3 + u^4)\,\dd u
+  = \frac{1}{3} - \frac{1}{2} + \frac{1}{5} = \frac{1}{30}.
+\]
+于是精确协方差为 $\Cov(U^2, (1-U)^2) = \frac{1}{30} - \frac{1}{9} = -\frac{7}{90} < 0$。由命题~\ref{prop:ch10-cv-strat}(2)，对偶配对平均 $\frac{1}{2}(U^2 + (1-U)^2)$ 的方差为
+\[
+  \Var_{\mathrm{anti}} = \frac{1}{2}\Bigl(\frac{4}{45} - \frac{7}{90}\Bigr) = \frac{1}{180},
+\]
+而两次独立抽样平均的方差为 $\frac{1}{2}\cdot\frac{4}{45} = \frac{2}{45} = \frac{8}{180}$，对偶采样在同等函数求值次数下将方差严格缩减了 $8$ 倍！
+
+(b) 取控制变量 $Z = U$（$\E[Z] = \frac{1}{2}$，$\Var(Z) = \frac{1}{12}$）。计算协方差：
+\[
+  \Cov(U^2, U) = \E[U^3] - \E[U^2]\E[U] = \frac{1}{4} - \frac{1}{3}\cdot\frac{1}{2} = \frac{1}{12}.
+\]
+由命题~\ref{prop:ch10-cv-strat}(1)，最优系数 $c^* = \frac{\Cov(U^2, U)}{\Var(U)} = \frac{1/12}{1/12} = 1$；相关系数平方为 $\rho^2 = \frac{(1/12)^2}{(4/45)(1/12)} = \frac{15}{16} = 0.9375$；单样本最优控制变量估计 $U^2 - (U - \frac{1}{2})$ 的方差骤降至
+\[
+  \Var(X_{c^*}) = (1 - \rho^2)\Var(U^2) = \frac{1}{16}\cdot\frac{4}{45} = \frac{1}{180},
+\]
+单样本即缩减了 $16$ 倍方差。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch10-2}]
-\textbf{若 $V=(4,1)$，$C=(1,4)$，预算为八十，应如何分配？}
-
-比例为 $2:1/2=4:1$，联立 $N_0+4N_1=80$ 得 $N_0=40,N_1=10$。
-方差为 $4/40+1/10=1/5$。
+由定理~\ref{thm:ch10-mlmc-complexity} 证明中的最优分配比例，各层样本量应满足
+\[
+  N_0 : N_1 = \sqrt{\frac{V_0}{C_0}} : \sqrt{\frac{V_1}{C_1}}
+  = \sqrt{\frac{4}{1}} : \sqrt{\frac{1}{4}} = 2 : \frac{1}{2} = 4 : 1.
+\]
+设 $N_0 = 4k,\ N_1 = k$，代入总预算约束 $N_0 C_0 + N_1 C_1 = 4k\cdot 1 + k\cdot 4 = 8k = 80$，立即解得 $k = 10$，故最优整数样本分配为 $N_0 = 40,\ N_1 = 10$。此时最小抽样方差为
+\[
+  \Var(\widehat{P}_{\mathrm{ML}})
+  = \frac{V_0}{N_0} + \frac{V_1}{N_1}
+  = \frac{4}{40} + \frac{1}{10} = \frac{1}{5} = 0.20,
+\]
+也可直接由 Cauchy--Schwarz 极值公式 $\bigl(\sqrt{4\cdot 1}+\sqrt{1\cdot 4}\bigr)^2 / 80 = 16/80 = 0.20$ 交叉核验。若改用相同预算 $B=80$ 仅在细层直接抽样（每样本成本 $C=4$），最多抽取 $N_{\mathrm{MC}} = 80/4 = 20$ 个样本，其方差为 $4/20 = 0.20$（此处两层 $V_0=4, V_1=1$ 恰使 $\sqrt{V_0 C_0}+\sqrt{V_1 C_1} = 4 = \sqrt{V_{\mathrm{fine}} C_{\mathrm{fine}}}$ 处于盈亏平衡点；只要细层耦合更强使 $V_1 < 1$，MLMC 便严格占优）。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch10-3}]
-\textbf{用 $Z=U$ 控制 $X=U^2$，求最优系数及方差。}
-
-协方差为 $1/4-1/6=1/12$，等于 $U$ 的方差，故系数为一。
-原方差 $1/5-1/9=4/45$，减去 $1/12$ 得 $1/180$。
+标准正态密度与平移提议密度分别为 $\phi(y) = (2\pi)^{-1/2}e^{-y^2/2}$ 与 $q_\mu(y) = \phi(y-\mu) = (2\pi)^{-1/2}e^{-(y-\mu)^2/2}$。似然比为 $\frac{\phi(y)}{q_\mu(y)} = \exp(-\mu y + \mu^2/2)$，故 $W(Y) = \mathbf{1}_{\{Y>5\}}\exp(-\mu Y + \mu^2/2)$ 满足 $\E_{q_\mu}[W(Y)] = \Prob(X > 5) = p$。计算二阶矩时将指数严格配方：
+\begin{align*}
+  \E_{q_\mu}[W(Y)^2]
+  &= \int_5^\infty \exp(-2\mu y + \mu^2)\,\frac{1}{\sqrt{2\pi}}
+     \exp\!\left(-\frac{(y-\mu)^2}{2}\right)\dd y \\
+  &= \frac{1}{\sqrt{2\pi}}\int_5^\infty
+     \exp\!\left(-\frac{y^2 + 2\mu y - \mu^2}{2}\right)\dd y \\
+  &= e^{\mu^2} \int_5^\infty \frac{1}{\sqrt{2\pi}}
+     \exp\!\left(-\frac{(y+\mu)^2}{2}\right)\dd y
+   = e^{\mu^2}\,\Prob(X > 5 + \mu).
+\end{align*}
+利用高斯尾部渐近 $\Prob(X > a) \approx \frac{1}{a\sqrt{2\pi}} e^{-a^2/2}$（$a\gg 1$），代入得
+\[
+  \E_{q_\mu}[W^2] \approx \frac{1}{(5+\mu)\sqrt{2\pi}}
+  \exp\!\left(\mu^2 - \frac{(5+\mu)^2}{2}\right)
+  = \frac{1}{(5+\mu)\sqrt{2\pi}}
+  \exp\!\left(\frac{(\mu - 5)^2}{2} - 25\right).
+\]
+指数项 $(\mu - 5)^2 / 2 - 25$ 关于 $\mu$ 在 $\mu = 5$ 处达到全局极小值 $-25$（与 $p^2 \propto e^{-25}$ 同阶，故 $\E_{q_5}[W^2]/p^2 = O(1)$，将相对方差相比朴素 MC 压低了逾 $10^6$ 倍）！而若继续把均值推远至 $\mu = 10$，则 $(\mu-5)^2/2 = +12.5$，二阶矩反而暴增 $e^{12.5} \approx 2.7\times 10^5$ 倍：原因是真实积分质量集中在刚刚越过阈值 $y \in [5, 5.5]$ 的窄带内，而 $q_{10}$ 在该处密度极稀薄，偶发落入该窄带的样本携带天文数字权重 $\exp(-10\cdot 5 + 50) = 1 \gg p$，导致方差反弹爆炸。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch10-4}]
-\textbf{证明归一非负权重的有效样本量落在一和粒子数之间。}
+(a) 给定对称先验集合 $x = (-3,-2,-1,0,1,2,3)$（$M=7$），其样本均值 $\bar{x} = 0$，样本方差 $\widehat{P}_{xx} = \frac{1}{6}\sum_{i=1}^7 x_i^2 = \frac{28}{6} = \frac{14}{3}$。预测观测集合为 $y = x^2 = (9,4,1,0,1,4,9)$，均值为 $\bar{y} = 4$。计算经验互协方差：
+\[
+  \widehat{P}_{xy}
+  = \frac{1}{M-1}\sum_{i=1}^{7} (x_i - 0)(x_i^2 - 4)
+  = \frac{1}{6}\sum_{i=1}^{7} (x_i^3 - 4x_i) = 0,
+\]
+因为 $x_i^3 - 4x_i$ 是关于原点的奇函数，正负成对样本精确抵消！于是集合卡尔曼增益 $\widehat{K} = \frac{\widehat{P}_{xy}}{\widehat{P}_{yy} + R} = 0$，导致无论实测值 $y_{\mathrm{obs}}=4$ 多么精确（即便 $R \to 0$），所有集合成员更新量为零、纹丝不动。
 
-设有 $M$ 个粒子，Cauchy 不等式给 $1=(\sum_i w_i)^2\le M\sum_iw_i^2$。
-又因 $w_i\le1$ 有 $\sum_iw_i^2\le1$。
-取倒数即得。
-等权与单点集中分别取上、下界。
+(b) 将集合整体右移 $1$ 变为 $\tilde{x}_i = x_i + 1$（均值 $\bar{\tilde{x}} = 1$），则 $\tilde{y}_i = (x_i+1)^2 = x_i^2 + 2x_i + 1$，均值 $\bar{\tilde{y}} = 4 + 0 + 1 = 5$。利用中心化偏差 $\tilde{x}_i - 1 = x_i$ 与 $\tilde{y}_i - 5 = (x_i^2 - 4) + 2x_i$：
+\[
+  \widehat{P}_{\tilde{x}\tilde{y}}
+  = \frac{1}{6}\sum_{i=1}^{7} x_i\bigl(x_i^2 - 4 + 2x_i\bigr)
+  = 0 + 2\widehat{P}_{xx} = \frac{28}{3}.
+\]
+又 $\widehat{P}_{\tilde{y}\tilde{y}} = \frac{1}{6}\sum_{i=1}^7 ((x_i^2-4)^2 + 4x_i^2) = \frac{76}{6} + \frac{112}{6} = \frac{94}{3}$，故增益为
+\[
+  \widehat{K} = \frac{28/3}{94/3 + 0.01} = \frac{28}{94.03} \approx 0.2978 > 0.
+\]
+这一鲜明对比揭示了 EnKF 的本质局限：它仅依靠状态与观测间的\emph{线性相关性} $\widehat{P}_{xy}$ 构造仿射更新；对于二次观测 $y=x^2+\varepsilon$ 诱导的对称双峰后验（集中在 $x \approx \pm 2$），EnKF 既无法从对称先验中分裂出双峰，又会因正负分支互协方差抵消而完全丧失校正能力，此时须改用粒子滤波或高斯混合滤波。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch10-5}]
-\textbf{若层差方差为 $2^{-2\ell}$、成本为 $2^\ell$、偏差为 $2^{-L}$，推导达到均方根误差 $\epsilon$ 的成本阶。}
+已知偏差界 $|\E[P_L-P]|\le 2^{-L}$、层差方差 $V_\ell \le 2^{-\ell}$、单样本成本 $C_\ell = 2^\ell$。给定容差 $\varepsilon \in (0, e^{-1})$：
 
-取 $L$ 使 $2^{-L}\le\epsilon/\sqrt2$，则偏差平方占一半预算。
-$\sum_\ell\sqrt{V_\ell C_\ell}=\sum_\ell2^{-\ell/2}$ 一致有界，故抽样方差降至 $\epsilon^2/2$ 只需 $O(\epsilon^{-2})$ 成本。
-向上取整多出的成本 $O(2^L)=O(\epsilon^{-1})$，不改主阶。
-
-具体地，取 $L=\lceil\log_2(\sqrt2/\epsilon)\rceil$，并记 $S_L=\sum_{j=0}^L2^{-j/2}$。
-一个满足误差要求的整数分配是
+\textbf{第一步：构造 $L$ 与 $N_\ell$}。取最细层数 $L := \lceil \log_2(\sqrt{2}/\varepsilon) \rceil$，则 $2^{-L} \le \varepsilon/\sqrt{2}$，故偏差平方 $(\E[P_L-P])^2 \le \frac{1}{2}\varepsilon^2$，且 $2^L < 2\sqrt{2}\,\varepsilon^{-1}$。注意到每层乘积 $\sqrt{V_\ell C_\ell} \le \sqrt{2^{-\ell}\cdot 2^\ell} = 1$，故求和 $S_L := \sum_{\ell=0}^L \sqrt{V_\ell C_\ell} \le L+1$。在每层 $\ell=0,\dots,L$ 取整数样本量
 \[
-N_\ell=\left\lceil2S_L\epsilon^{-2}2^{-3\ell/2}\right\rceil .
+  N_\ell := \left\lceil 2\varepsilon^{-2} (L+1)\,2^{-\ell} \right\rceil.
 \]
-将它代回方差和，每项至多为 $\epsilon^2 2^{-\ell/2}/(2S_L)$，求和恰好得到半份预算的上界。
-取整前总成本为 $2S_L^2\epsilon^{-2}$，取整增加的成本小于 $2^{L+1}$。
-这里选满足偏差条件的最小层数很重要，若任意加大 $L$，单是最细层的一个样本就可能超过预期成本。
 
-反过来，最粗层的方差贡献为 $1/N_0$，各层独立时其余项无法抵消它。
-故 $N_0\ge\epsilon^{-2}$，而最粗层每个样本成本为一。
-所以在题设的独立分层估计中，上述成本阶也给到了下界。
+\textbf{第二步：验证 MSE 与总成本上界}。抽样方差满足
+\[
+  \sum_{\ell=0}^{L} \frac{V_\ell}{N_\ell}
+  \le \sum_{\ell=0}^{L} \frac{2^{-\ell}}{2\varepsilon^{-2}(L+1)2^{-\ell}}
+  = \sum_{\ell=0}^{L} \frac{\varepsilon^2}{2(L+1)} = \frac{1}{2}\varepsilon^2,
+\]
+结合偏差平方界即证 $\mathrm{MSE} \le \frac{1}{2}\varepsilon^2 + \frac{1}{2}\varepsilon^2 = \varepsilon^2$。利用 $\lceil x \rceil < x + 1$ 计算总计算成本：
+\begin{align*}
+  C_{\mathrm{tot}}
+  = \sum_{\ell=0}^{L} N_\ell 2^\ell
+  &< \sum_{\ell=0}^{L} \Bigl(2\varepsilon^{-2}(L+1)2^{-\ell} + 1\Bigr)2^\ell \\
+  &= 2\varepsilon^{-2}(L+1)^2 + (2^{L+1} - 1).
+\end{align*}
+因 $L = \Theta(\log\varepsilon^{-1})$ 且 $2^{L+1} < 4\sqrt{2}\varepsilon^{-1} = o(\varepsilon^{-2})$，上式第一项占主导，精确给出 $C_{\mathrm{tot}} = O\bigl(\varepsilon^{-2}(\log\varepsilon)^2\bigr)$。
+
+\textbf{第三步：单层 MC 的 $\Omega(\varepsilon^{-3})$ 下界}。若仅在单层 $L$ 上用 $N$ 个独立样本估计 $\E[P_L]$（假设离散偏差确阶 $\Theta(2^{-L})$ 且方差 $\Var(P_L) \ge v_0 > 0$）：要使 $\mathrm{MSE} = (\E[P_L-P])^2 + \Var(P_L)/N \le \varepsilon^2$，偏差项迫使 $2^{-L} = O(\varepsilon)$ 即单样本成本 $C_L = 2^L = \Omega(\varepsilon^{-1})$，同时方差项迫使 $v_0/N \le \varepsilon^2$ 即样本数 $N = \Omega(\varepsilon^{-2})$。二者相乘，总成本必不低于 $N C_L = \Omega(\varepsilon^{-3})$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch10-6}]
-\textbf{结合“在八维可积函数上比较独立点与扰乱网格”程序，在非线性观测 $y=x^2+\epsilon$ 下比较对称与偏移集合的卡尔曼增益。}
-
-用成对的正负样本组成先验集合，中心化后样本 $x$ 与 $x^2$ 的互协方差恰好为零，故观测再精确也不会线性校正。
-将集合整体向右移一，互协方差变为原样本方差的两倍，增益立即非零。
-这说明多峰或对称后验不能只依赖线性相关刻画。
-\end{solution}
+对于 (a)，重要性对数权重直接按对数密度差 $\log w(y) = -\frac{1}{2}\sum_{j=1}^d y_j^2 + \frac{1}{2\sigma^2}\sum_{j=1}^d y_j^2 + d\log\sigma$ 并采用第~1 章的平移稳定 Log-Sum-Exp 计算归一化权重，彻底杜绝 $d=100$ 下的浮点下溢。对于 (b)，令 RBF 核 $k(x,x') = \sigma_f^2 \exp\bigl(-\frac{(x-x')^2}{2\ell^2}\bigr)$，利用 Cholesky 分解高效计算定理~\ref{thm:ch10-gp-posterior} 中的对数边缘似然 \eqref{eq:ch10-gp-lml} 与后验方差。自包含验证程序如下：
 
 \begin{pythoncode}
 import numpy as np
-a = np.arange(-3.,4.)
-def gain(x):
-    y = x**2
-    M = np.cov(x,y)
-    return M[0,1]/(M[1,1]+.01)
-assert abs(gain(a)) < 1e-12
-x = a+1
-M = np.cov(x,x**2)
-assert np.isclose(M[0,1],2*M[0,0])
-assert gain(x) > 0
-z = x+gain(x)*(4-x**2)
-assert np.linalg.norm(z-x)>0
+from scipy.linalg import cho_factor, cho_solve
+from scipy.optimize import minimize
+
+# (a) 高维高斯 IS 有效样本量塌缩实测 vs 解析闭式
+rng = np.random.default_rng(106)
+sig, N = 1.2, 20000
+ratio_1d = (2.0 * sig**2 - 1.0) / (sig**4)
+print("High-D IS ESS/N (sig=1.2, N=20000):")
+for d in (2, 10, 40, 100):
+    y = rng.normal(0.0, sig, size=(N, d))
+    r2 = np.sum(y * y, axis=1)
+    logw = -0.5 * (1.0 - 1.0 / sig**2) * r2
+    logw -= logw.max()
+    w = np.exp(logw); w /= w.sum()
+    ess_emp = (1.0 / float(np.sum(w * w))) / N
+    ess_th = ratio_1d ** (0.5 * d)
+    print(f"d={d:3d} emp={ess_emp:.4f} theory={ess_th:.4f}")
+    if d <= 40:
+        assert abs(ess_emp - ess_th) < 0.05
+    else:
+        assert ess_emp < 0.02
+
+# (b) 从零实现 RBF 核高斯过程 + 极大化对数边缘似然
+x_tr = np.linspace(0.0, 0.8, 10)
+sig_n = 0.1
+y_tr = np.sin(2.0 * np.pi * x_tr) + rng.normal(0.0, sig_n, 10)
+
+def rbf(a, b, sf, ell):
+    D2 = (a[:, None] - b[None, :]) ** 2
+    return (sf ** 2) * np.exp(-0.5 * D2 / (ell ** 2))
+
+def neg_lml(log_th):
+    sf, ell = np.exp(log_th)
+    n_tr = len(x_tr)
+    Ky = rbf(x_tr, x_tr, sf, ell) + sig_n**2 * np.eye(n_tr)
+    c, low = cho_factor(Ky)
+    alpha = cho_solve((c, low), y_tr)
+    logdet = 2.0 * np.sum(np.log(np.diag(c)))
+    return float(0.5 * (y_tr @ alpha) + 0.5 * logdet)
+
+res = minimize(neg_lml, np.log([1.0, 0.5]), method="BFGS")
+sf_opt, ell_opt = np.exp(res.x)
+K_tr = rbf(x_tr, x_tr, sf_opt, ell_opt)
+Ky = K_tr + (sig_n ** 2) * np.eye(10)
+c, low = cho_factor(Ky)
+alpha = cho_solve((c, low), y_tr)
+
+x_te = np.array([0.4, 2.0])  # 内插中点 vs 远离训练区外推点
+Ks = rbf(x_tr, x_te, sf_opt, ell_opt)
+mu_te = Ks.T @ alpha
+v = cho_solve((c, low), Ks)
+var_te = (sf_opt ** 2) - np.sum(Ks * v, axis=0)
+print(f"GP opt: sf={sf_opt:.3f} ell={ell_opt:.3f}")
+y_true0 = np.sin(0.8 * np.pi)
+print(f"x=0.4: mu={mu_te[0]:+.3f} (true={y_true0:+.3f}) "
+      f"var={var_te[0]:.4f}")
+print(f"x=2.0: mu={mu_te[1]:+.3f} var={var_te[1]:.4f} "
+      f"(prior={sf_opt**2:.4f})")
+assert abs(mu_te[0] - y_true0) < 0.15
+assert abs(var_te[1] - sf_opt ** 2) < 1e-4
+assert var_te[0] < 0.05
 \end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+High-D IS ESS/N (sig=1.2, N=20000):
+d=  2 emp=0.9067 theory=0.9066
+d= 10 emp=0.6123 theory=0.6126
+d= 40 emp=0.1420 theory=0.1408
+d=100 emp=0.0073 theory=0.0074
+GP opt: sf=0.795 ell=0.240
+x=0.4: mu=+0.650 (true=+0.588) var=0.0042
+x=2.0: mu=-0.000 var=0.6318 (prior=0.6318)
+\end{verbatim}
+两项诊断与理论严丝合缝：(a) 在仅 $20\%$ 标准差偏差下，实测 $\mathrm{ESS}/N$ 从 $d=2$ 的 $90.67\%$ 沿理论指数曲线一路跌落至 $d=100$ 的 $0.73\%$（理论 $0.74\%$），直观警示了高维重要性采样与粒子滤波的退化风险；(b) 通过极大化对数边缘似然自动标定出 $\sigma_f = 0.795,\ \ell = 0.240$，在内插点 $x=0.4$ 处预测均值 $+0.650$ 紧贴含噪真值 $+0.588$ 且后验方差缩窄至 $0.0042$，而在远离观测区的外推点 $x=2.0$ 处后验均值平滑归零、后验方差精确恢复至先验方差 $0.6318$。
+\end{solution}

@@ -1,216 +1,581 @@
-\chapter{通信、电路与细粒度下界}\label{ch:13}
+% ============================================================================
+% 第 13 章：电路、通信、证明复杂度与细粒度/参数化硬度
+% ============================================================================
+\chapter{电路、通信、证明复杂度与细粒度/参数化硬度}\label{ch:13}
 
-\begin{intuition}
-甲乙各有一串比特，目标只需回答是否相同。
-若双方约定严格无错，短短一个输出位未必节省传输。
-关键在于同一段对话历史允许哪些输入同时出现。
+\begin{intuition}[绕开图灵机：从非一致门数、对话位数到细粒度与结构参数]
+面对第~12 章中 Baker--Gill--Solovay 相对化障碍对经典对角化方法的封锁，现代复杂度理论开拓了四条彼此交汇的组合下界战线：
+\begin{enumerate}
+  \item \textbf{非一致电路与证明复杂度}：对每个固定输入长度 $n$ 允许专属布尔电路，将“计算步骤”摊平为静态有向无环图。Shannon 计数立刻证明几乎所有函数需要指数级门数，H\aa{}stad 切换引理攻克了常深度电路类 $\AC^0$，Haken 定理给出了鸽笼原理在归结系统中的指数证明下界——但 Razborov--Rudich 自然证明障碍再次警示，常规大测度组合性质难以直接突破 $\cPpoly$。
+  \item \textbf{双人通信复杂度}：剥离本地计算代价，仅统计甲乙两方交换的比特数。协议树的每片叶子诱导输入矩阵上的单色矩形，愚弄集与矩阵秩立即可给出不可压缩的信息流下界，而公开随机性对等值判定带来从 $n$ 位到 $O(1)$ 位的指数坍缩。
+  \item \textbf{细粒度硬度与参数化算法}：在多项式时间内部，$\ETH/\SETH$ 经正交向量（$\mathrm{OV}$）归约锁定了平方级障碍；而在 $\cNP$-困难问题内部，若以解预算 $k$ 或图树宽 $w$ 为结构参数，核化与优美树分解动态规划可将指数爆炸牢牢隔离在参数函数 $f(k)$ 之内。
+\end{enumerate}
 \end{intuition}
 
-\section{协议树}\label{sec:ch13-lower}
+% ----------------------------------------------------------------------------
+\section{非一致电路、\texorpdfstring{$\AC^0$}{AC0} 切换引理、归结证明下界与自然证明障碍}\label{sec:ch13-circuits-proofs}
+% ----------------------------------------------------------------------------
 
-\begin{definition}[协议树]\label{def:ch13-lower}\idxtarget{idx:ch13-lower}
-确定性协议的内点指定发言者，根据本人输入和先前消息发送一位。
-叶上标有共同输出。
-\idxtarget{idx:ch13-communication-cost}通信代价为最深路径长度。
-函数矩阵 $M_{xy}=f(x,y)$ 的矩形是行集和列集的笛卡尔积。
+图灵机以同一份有限代码处理一切长度的输入（一致计算）；若允许为每个长度 $n$ 独立定制逻辑电路，便进入非一致电路复杂度世界。
+
+\begin{definition}[布尔电路、$\cPpoly$ 与常深度电路类 $\AC^0$]\label{def:ch13-circuits}
+一个 $n$ 输入\term{布尔电路} $C$ 是有向无环图（DAG），源点标为输入变元 $x_1,\dots,x_n$ 或常数 $0,1$，内部节点为取自基 $\{\land,\lor,\neg\}$ 的逻辑门，指定唯一输出门；$C$ 的\term{规模}（size）为门总数，\term{深度}（depth）为从输入到输出的最长有向路径边数。
+\begin{enumerate}
+  \item 语言 $L\subseteq\{0,1\}^*$ 属于\term{多项式规模电路类} $\cPpoly$，若存在多项式 $p(n)$ 及一族扇入至多 $2$ 的布尔电路 $\{C_n\}_{n\ge 1}$，使 $|C_n|\le p(n)$ 且对一切 $x\in\{0,1\}^n$ 有 $C_n(x)=\mathbf{1}_{x\in L}$。（等价地，$\cPpoly$ 是多项式时间图灵机配备仅依赖输入长度 $n$ 的多项式长建议串 $\alpha_n$ 所能判定的语言类。）
+  \item 语言 $L$ 属于常深度电路类 $\AC^0$，若存在常数深度 $d\ge 1$ 与多项式规模电路族 $\{C_n\}$，其中 $\land,\lor$ 门允许\emph{无界扇入}，计算 $L$。
+\end{enumerate}
 \end{definition}
 
-\begin{theorem}[秩下界]\label{thm:ch13-lower}
-若协议最坏传输 $c$ 位，则实矩阵 $\mathrm{rank}(M)\le2^c$。
+虽然非一致电路甚至能判定部分不可判定的一元语言，但简单的计数论证立刻揭示：绝大多数布尔函数都需要指数规模的电路。
+
+\begin{theorem}[Shannon 电路计数下界]\label{thm:ch13-shannon}\idxtarget{idx:ch13-shannon-lower-bound}
+对一切 $n\ge 9$，在全部 $2^{2^n}$ 个 $n$ 元布尔函数 $f:\{0,1\}^n\to\{0,1\}$ 中，至少有 $1 - 2^{-2^n/2}$ 比例的函数需要规模严格大于 $\frac{2^n}{4n}$ 的二元扇入布尔电路。
 \end{theorem}
 
 \begin{proof}
-根处兼容输入为全矩形。
-甲发言只能切行集，乙只能切列集，因此叶也是矩形。
-正确性使每叶单色，将每个叶矩形的指示矩阵乘以该叶的输出值，再对各叶求和，恰得 $M$。
-每个非空矩形指示阵都是两个指示向量的外积，秩为一。
-用秩次可加性及叶数上界即得。
+计算规模恰为 $S$（不妨设 $S\ge n$）的电路至多能表达多少个不同布尔函数。将 $n$ 个输入端与 $S$ 个标号内部门排成序列（约定最后一个门为输出门）。每个内部门有至多 $3$ 种门类型（$\land,\lor,\neg$）以及从全部 $n+S\le 2S$ 个节点中选取至多 $2$ 条入边，故单个门的选择数至多为 $3(2S)^2 = 12 S^2$，全部标号电路数至多 $(12 S^2)^S$。由于任意重排前 $S-1$ 个内部门的编号不改变输出门计算的函数，每类本质不同的电路拓扑至少被重复计入 $(S-1)!$ 次。利用 Stirling 下界 $S! \ge (S/e)^S$，规模恰为 $S$ 的电路至多计算
+\[
+  N(S) \le \frac{(12 S^2)^S}{(S-1)!} = S\cdot\frac{(12 S^2)^S}{S!}
+  \le S\,(12 e S)^S
+\]
+个不同布尔函数。
+
+取阈值 $S_0 := \lfloor 2^n / (4n) \rfloor$。当 $n\ge 9$ 时有 $3e < 8.16 < 9 \le n$，故
+\[
+  12 e S_0 \le \frac{3e}{n}\cdot 2^n < 2^n.
+\]
+于是规模不超过 $S_0$ 的全部电路所能计算的布尔函数总数满足
+\[
+  \sum_{S=1}^{S_0} N(S) \le S_0^2\,(12 e S_0)^{S_0}
+  < S_0^2\,2^{n S_0} \le 2^{2n + 2^n / 4} < 2^{2^n / 2}
+\]
+（因 $n\ge 9$ 时 $2n + 2^n/4 < 2^n/2$）。用 $2^{2^n}$ 去除即知，至多 $2^{-2^n/2}$ 比例的布尔函数可由规模 $\le \frac{2^n}{4n}$ 的电路计算，余下压倒性多数均需 $\Omega(2^n/n)$ 规模。
 \end{proof}
 
-\section{等值与随机指纹}\label{sec:ch13-lower-1}
+尽管随机函数几乎必然极难，显式证明 $\cNP\not\subseteq\cPpoly$ 却是理论计算机科学最深邃的公开难题。然而，若 $\cNP$ 真被小电路捕获，将会引发多项式层级的剧烈坍缩。
 
-等值矩阵为 $2^n$ 阶单位阵，故需至少 $n$ 位。
-共享随机向量 $r$ 时甲发送模二内积，乙比较自己的内积。
-不同输入的差在随机超平面上的概率为一半。
-独立重复 $k$ 次可把误判降到 $2^{-k}$，若双方都需输出再传一位。
+\begin{theorem}[Karp--Lipton 定理]\label{thm:ch13-karp-lipton}\idxtarget{idx:ch13-karp-lipton}
+若 $\cNP\subseteq\cPpoly$，则多项式层级坍缩至第二层：$\cPH = \Sigma_2^{\cP}$。
+\end{theorem}
 
-\section{资源限制如何改变命题}\label{sec:ch13-lower-2}
+\begin{proof}
+由第~12 章的 $\cPH$ 坍缩准则，只需证明 $\Pi_2^{\cP}\subseteq\Sigma_2^{\cP}$，进而只需将 $\Pi_2^{\cP}$-完全语言
+\[
+  \Pi_2\mathrm{SAT} := \bigl\{\forall u\in\{0,1\}^n\,\exists v\in\{0,1\}^n\;\phi(u,v)=1\bigr\}
+\]
+（其中 $\phi$ 为无量词布尔公式）纳入 $\Sigma_2^{\cP}$。
 
-P/poly 允许每个长度独立选择多项式大小电路，未要求统一生成。
-多项式规模、固定深度、无界扇入的与或门配合非门组成的电路类称为 $\mathrm{AC}^0$。
-\idxtarget{idx:ch13-switching-lemma}随机限制和切换引理给出奇偶性对该类的超多项式大小下界。
-\idxtarget{idx:ch13-resolution-proof}归结证明则用 $C\lor x,D\lor\neg x$ 推出 $C\lor D$。
-对空子句所需步数的下界只约束这种证明系统。
+由假设 $\mathrm{SAT}\in\cPpoly$，存在多项式规模判定电路族 $\{C_m\}$ 判定 $\mathrm{SAT}$。利用 $\mathrm{SAT}$ 的\term{搜索-判定自归约}，可由 $\{C_m\}$ 构造规模仍为多项式 $q(m)$ 的\term{见证输出电路族} $\{C'_m\}$：在输入 $(\phi,u)$ 上，按 $j=1,\dots,n$ 依次调用 $C_m$ 询问将变元 $v_j$ 置 $1$（前 $j-1$ 位按已定值代入）后的剩余公式是否可满足；若是则定 $v_j=1$，否则定 $v_j=0$。只要存在满足 $\phi(u,v)=1$ 的 $v$，电路 $C'_m(\phi,u)$ 必输出一个合法满足解 $v$。
 
-\section{参数和指数}\label{sec:ch13-lower-3}
+现用下述 $\Sigma_2^{\cP}$ 谓词等价改写 $\Psi := \forall u\,\exists v\,\phi(u,v)=1$：
+\begin{equation}\label{eq:ch13-kl}
+  \exists\, C'\text{（描述长 }\le p(|\phi|)\text{ 的电路）}\;\forall u\in\{0,1\}^n,\quad
+  \phi\bigl(u, C'(\phi,u)\bigr) = 1.
+\end{equation}
+核查双向等价：若 $\Psi$ 为真，则上述保证存在的见证电路 $C'_{|\phi|}$ 使 \eqref{eq:ch13-kl} 成立；反之，若存在\emph{任意}小电路 $C'$ 使 \eqref{eq:ch13-kl} 成立，则对每个 $u$，值 $v:=C'(\phi,u)$ 直接充当 $\phi(u,v)=1$ 的具体见证，故 $\Psi$ 必真！由于给定电路 $C'$ 与 $u$ 后计算 $\phi(u,C'(\phi,u))$ 仅需确定多项式时间，\eqref{eq:ch13-kl} 严格属于 $\Sigma_2^{\cP}$。
+\end{proof}
 
-顶点覆盖预算为 $k$ 时任选一条边，至少一个端点入解。
-分两支删点并扣预算，树大小 $O(2^k)$，每点多项式工作量，属于 FPT。
-枚举 $n^k$ 个候选仅给 XP 上界。
-ETH 假设三元 SAT 无按变量数次指数时间算法，传递该假设时须检查归约后的参数增长。
+若将电路深度限制为常数（$\AC^0$），我们便能突破一般电路的困境，用\term{随机限制}（random restriction）证明具体的指数规模下界。给定参数 $p\in(0,1)$，一个 $p$-随机限制 $\rho\in\{0,1,*\}^n$ 将每个变元独立地以概率 $p$ 保留自由（$*$），以概率 $\frac{1-p}{2}$ 固定为 $0$，以概率 $\frac{1-p}{2}$ 固定为 $1$；记限制后的函数为 $f|_\rho$，其最小决策树深度记作 $\mathrm{DT}(f|_\rho)$。
 
-\section{核化与树分解}\label{sec:ch13-lower-4}
+\begin{theorem}[H\aa{}stad 切换引理与 $\mathrm{PARITY}\notin\AC^0$]\label{thm:ch13-switching}\idxtarget{idx:ch13-switching-lemma}
+\begin{enumerate}
+  \item \textbf{H\aa{}stad 切换引理}：设 $f:\{0,1\}^n\to\{0,1\}$ 可由宽度不超过 $k$ 的 $k$-DNF（或 $k$-CNF）计算，$\rho$ 为 $p$-随机限制。则对任意整数 $s\ge 1$，
+  \begin{equation}\label{eq:ch13-switching}
+    \Prob_\rho\bigl[\mathrm{DT}(f|_\rho) \ge s\bigr] \le (5 p k)^s.
+  \end{equation}
+  特别地，凡满足 $\mathrm{DT}(f|_\rho)<s$ 的函数，按决策树叶路径展开即可同时写成 $s$-CNF 与 $s$-DNF（实现了底层析取/合取范式的“切换”）。
+  \item \textbf{$\AC^0$ 指数下界}：任何深度为 $d\ge 2$ 计算奇偶函数 $\mathrm{PARITY}_n(x):=x_1\oplus\cdots\oplus x_n$ 的无界扇入电路，其规模必满足 $M = 2^{\Omega(n^{1/(d-1)})}$；特别地，$\mathrm{PARITY}\notin\AC^0$。
+\end{enumerate}
+\end{theorem}
 
-对预算 $k$ 的顶点覆盖，若某点度大于 $k$，不选它就要选入超过预算的邻居，所以必须选它并扣一。
-反复执行后删孤点，若还有超过 $k^2$ 条边，就算每个入选点都覆盖 $k$ 条也不够。
-\idxtarget{idx:ch13-polynomial-kernel}余图至多有 $2k^2$ 个非孤点，这给出多项式核。
-\idxtarget{idx:ch13-tree-decomposition}若给出宽 $w$ 的树分解，可按袋内哪些点入选建至多 $2^{w+1}$ 个状态，在忘记一个点时计入它的代价，同时保证已处理的每条边被覆盖。
-相比之下，按目标团大小参数化的团问题是 W[1] 完全的。
-两种参数的经济性差别很大。
+\begin{proof}
+（引理 (1) 的 Razborov 编码核心思路：对任何使“规范决策树”深度 $\ge s$ 的坏限制 $\rho$，沿规范树走向首个深达 $s$ 的路径，按每条被触及子句中的相对文字索引（至多 $k$ 种）及取值构造几乎单射的压缩编码，将 $\rho$ 映射至仅比 $\rho$ 多固定 $s$ 个变量的更短限制并附带 $O(s\log k)$ 辅助比特，计数比值即得 $(5pk)^s$。）
 
-\section{从强指数假设到内积问题}\label{sec:ch13-lower-5}
+下由 (1) 严格推导 (2)。给定深度 $d$、规模 $M$ 计算 $\mathrm{PARITY}_n$ 的电路。将所有 $\neg$ 门经 De Morgan 律推至输入文字层（规模至多加倍），并令各层 $\lor$ 与 $\land$ 严格交替。不妨设最底层（第 $1$ 层）为 $\lor$ 门——每个第 $1$ 层门视为宽度 $k_1=1$ 的 $1$-DNF。取切换深度参数 $s := \lceil\log_2(4 M d)\rceil$，逐轮施加 $d-1$ 次独立随机限制 $\rho_1,\dots,\rho_{d-1}$：
+\begin{itemize}
+  \item \textbf{第 $1$ 轮}：取 $p_1 := \frac{1}{10}$。对每个第 $1$ 层门 $g$（$1$-DNF），由 \eqref{eq:ch13-switching} 有 $\Prob[\mathrm{DT}(g|_{\rho_1})\ge s]\le (5\cdot\tfrac{1}{10}\cdot 1)^s = 2^{-s} \le \frac{1}{4Md}$。由并界，以至少 $1-\frac{1}{4d}$ 的概率，全部第 $1$ 层门同时切换为 $s$-CNF，其顶层 $\land$ 与第 $2$ 层 $\land$ 门直接合并！电路深度由 $d$ 降至 $d-1$，新底层变为宽度 $\le s$ 的 $s$-CNF 门。
+  \item \textbf{第 $i$ 轮（$2\le i\le d-1$）}：当前底层全部为宽度 $\le s$ 的 $s$-CNF（或 $s$-DNF）门。取 $p_i := \frac{1}{10s}$，再由 \eqref{eq:ch13-switching}，每个底层门失败概率至多 $(5\cdot\frac{1}{10s}\cdot s)^s = 2^{-s}\le \frac{1}{4Md}$。由并界，以至少 $1-\frac{1}{4d}$ 的概率，所有底层门集体切换范式并并入上一层，深度再降 $1$ 而底层宽度仍受控于 $s$。
+\end{itemize}
+复合这 $d-1$ 轮限制得总限制 $\rho=\rho_1\circ\cdots\circ\rho_{d-1}$，它等价于单次参数为 $p_{\mathrm{tot}} := p_1 p_2\cdots p_{d-1} = \frac{1}{10}(10s)^{-(d-2)}$ 的随机限制。由并界，至少以概率 $1 - (d-1)\cdot\frac{1}{4d} > \frac{3}{4}$，限制后电路坍缩为深度 $1$ 的单门（宽度 $\le s$，即决策树深度 $\le s$）。
 
-将有 $n$ 个变量的固定宽度 CNF 的变量平分。
-每个半边赋值编码为一条零一向量，第 $j$ 位为一表示本侧没有让子句 $j$ 成真。
-两个向量正交当且仅当没有共同的未满足子句。
-于是两边各约 $N=2^{n/2}$ 个向量，维数等于子句数。
-若能在 $O(N^{2-\epsilon}\mathrm{poly}(d))$ 时间内统一判定是否存在正交对，就给每个固定宽度一个同样的指数改进，违反 SETH。
-\idxtarget{idx:ch13-sparsification-lemma}若只讨论对数维数，另需稀疏化引理控制子句数。
+另一方面，幸存自由变元数 $N_*$ 服从二项分布 $\mathrm{Bin}(n, p_{\mathrm{tot}})$，均值 $\mu = n p_{\mathrm{tot}}$。只要 $M \le 2^{\frac{1}{30} n^{1/(d-1)}}$（对充分大 $n$），就有 $s \le \frac{1}{25} n^{1/(d-1)}$，从而 $\mu = \frac{n}{10(10s)^{d-2}} > 4s$。由 Chebyshev 不等式，$\Prob[N_* \le s] < \frac{1}{4}$。故必存在某个具体限制 $\rho$ 同时满足：(a) 限制后电路仅依赖至多 $s$ 个变元；(b) 幸存自由变元数 $N_* > s$。但 $\mathrm{PARITY}_n|_\rho$ 仍是全部 $N_*$ 个幸存变元的异或（或其取反），翻转任意一个幸存变元都会反转输出，绝不可能仅由至多 $s < N_*$ 个变元决定！矛盾表明必有 $M = 2^{\Omega(n^{1/(d-1)})}$。
+\end{proof}
 
-\section{电路与证明的不同下界}\label{sec:ch13-lower-6}
+与电路下界相对应，\term{证明复杂度}追问：在固定推理规则下，反驳一个不可满足命题公式（如 $\mathrm{PHP}_n^{n+1}$）的最短证明究竟有多长？由 Cook--Reckhow 框架，$\mathrm{UNSAT}$ 存在多项式规模命题证明系统当且仅当 $\cNP=\ccoNP$。最基础且直接支配 CDCL SAT 求解器性能的系统是\term{归结证明}。
 
-若 NP 包含在 P/poly，Karp–Lipton 定理给出多项式层级向第二层坍缩的后果。
-证明的关键是猜一族解决 SAT 自归约子问题的小电路，并对所有所需输入检查局部一致性。
-\idxtarget{idx:ch13-pigeonhole-principle}与此不同，Haken 的鸽笼原理指数下界直接约束特定证明规则。
-把 $n+1$ 只鸽子放入 $n$ 个洞，给每只至少一洞的析取、每对不能同洞的二元否定子句。
-公式显然矛盾，但用归结推出空子句需要指数规模。
-改用允许直接整数计数的推理系统，逐洞求和便能看见矛盾。
+\begin{definition}[归结证明与鸽笼原理公式 $\mathrm{PHP}_n^{n+1}$]\label{def:ch13-resolution}\idxtarget{idx:ch13-resolution-proof}\idxtarget{idx:ch13-pigeonhole-principle}
+\begin{enumerate}
+  \item \textbf{归结证明}（Resolution）从一组初始子句 $\mathcal{F}$ 出发，反复应用唯一推导规则：由 $C\lor x$ 与 $D\lor\neg x$ 推出归结式 $C\lor D$。若推导序列以空子句 $\square$ 终结，称其为 $\mathcal{F}$ 的一个\term{归结反驳}；序列总子句数称为\term{规模}（size），最大子句文字数称为\term{宽度}（width）。
+  \item \textbf{鸽笼原理公式} $\mathrm{PHP}_n^{n+1}$ 含 $n(n+1)$ 个变元 $p_{i,j}$（$i\in[n+1], j\in[n]$，意为“鸽子 $i$ 入洞 $j$”），由两族子句组成：
+  \[
+    P_i := \bigvee_{j=1}^{n} p_{i,j}\quad (\forall i\in[n+1]),
+    \qquad
+    H_{i,i',j} := (\neg p_{i,j}\lor\neg p_{i',j})\quad (\forall i<i',\ j).
+  \]
+\end{enumerate}
+\end{definition}
 
-\section{构造与检验}\label{sec:ch13-lower-check}
+\begin{theorem}[Haken 鸽笼原理归结下界]\label{thm:ch13-haken}
+对任意 $n\ge 1$，任何针对 $\mathrm{PHP}_n^{n+1}$ 的归结反驳，其规模至少为 $2^{\Omega(n)}$（具体地 $\Omega(2^{n/20})$）。
+\end{theorem}
 
+\begin{proof}
+（Haken 瓶颈计数核心论证）称一个部分赋值为\term{临界赋值}，若它将恰好 $n$ 只鸽子双射放入 $n$ 个洞中，仅留一只无洞可入的孤鸽 $i^*$（共 $(n+1)!$ 个临界赋值）。临界赋值满足除 $P_{i^*}$ 之外的全部初始子句，且在归结反驳中每条推导都保持满足性，故沿反驳逆向从空子句 $\square$ 回溯必经过首条被该临界赋值\emph{证伪}且“复杂度”跨过阈值 $t=\lfloor n/3\rfloor$ 的\term{瓶颈子句}（按子句所涉有效鸽子数度量：空子句涉及 $0$ 只，初始 $P_{i^*}$ 对应孤鸽覆盖，每次归结至多让有效度加倍，故必在 $[t, 2t]$ 区间存在首次跨越的瓶颈子句 $C_\alpha$）。
 
-\begin{pitfall}[秩的域]
-实秩和模二秩可不同。
-例如三阶全一阵减单位阵的行列式为二，模二后降秩。
-下界必须注明数域。
+核心组合界在于：任意单条有效度落在 $[t,2t]$ 的子句 $C$（在合理正单调化约后），它能证伪的临界赋值 $\alpha$ 占比至多为 $2^{-\Omega(n)}$（直观上，为同时证伪子句中涉及的 $t$ 只鸽子对应的所有正文字，这 $t$ 只鸽子在双射 $\alpha$ 中的配对被强制避开特定洞位，概率因子形如 $\prod_{r=0}^{t-1}(1-\frac{t-r}{n-r}) \le e^{-\Omega(n)}$）。既然全部 $(n+1)!$ 个临界赋值都必须被反驳中的某条瓶颈子句覆盖，反驳中至少须包含 $2^{\Omega(n)}$ 条互异的瓶颈子句！
+\end{proof}
+
+这一指数下界完美解释了第~12 章 CDCL 求解器在 $\mathrm{PHP}_n^{n+1}$ 上冲突数呈指数攀升的现象：CDCL 的每次 1-UIP 学习都是在生成归结子句。反之，若改用允许整数线性不等式加法的\term{割平面证明系统}（Cutting Planes），只需把每只鸽子的 $\sum_j p_{i,j}\ge 1$ 求和并与每洞的 $\sum_i p_{i,j}\le 1$ 相减，立刻以 $O(n^3)$ 步推出 $n+1\le n$ 的矛盾！
+
+为何 H\aa{}stad 切换引理能征服 $\AC^0$，却始终无法推进到一般电路类 $\cPpoly$？Razborov 与 Rudich 给出了震动复杂度理论的元障碍定理。
+
+\begin{theorem}[Razborov--Rudich 自然证明障碍]\label{thm:ch13-natural-proofs}\idxtarget{idx:ch13-natural-proofs}
+称 $n$ 元布尔函数族的一组组合性质 $\mathcal{C}=\{\mathcal{C}_n\}$ 是针对电路类 $\Lambda$ 的\term{自然性质}，若满足：
+\begin{enumerate}
+  \item \textbf{可构造性}：给定 $f$ 的真值表（长 $N=2^n$），可在 $\poly(N)$ 时间内判定 $f\in\mathcal{C}_n$；
+  \item \textbf{大测度性}：均匀随机布尔函数 $f$ 满足 $\Prob_f[f\in\mathcal{C}_n] \ge 2^{-O(n)}$；
+  \item \textbf{有用性}：$\Lambda$ 中的任何函数皆不属于 $\mathcal{C}_n$。
+\end{enumerate}
+若 $\cPpoly$ 中存在抗次指数时间攻击的伪随机函数族（PRF），则\emph{不存在}任何针对 $\cPpoly$ 的自然证明！
+\end{theorem}
+
+\begin{proof}
+反设存在针对 $\cPpoly$ 的自然性质 $\mathcal{C}=\{\mathcal{C}_n\}$。将可构造性判定算法视作区分器 $D$：输入某个待测函数 $f:\{0,1\}^n\to\{0,1\}$ 的完整真值表，耗时 $2^{c_1 n}$ 输出 $1$ 当且仅当 $f\in\mathcal{C}_n$。设 $\{f_k\}$ 是安全参数 $\kappa$ 下抗 $2^{\kappa^\varepsilon}$-时间攻击且可由 $\poly(\kappa)$ 规模电路计算的伪随机函数族，取输入长度 $n := \lceil \kappa^{\varepsilon/(2 c_1)}\rceil$。对真随机函数 $R$，大测度性给出 $\Prob[D(R)=1]\ge 2^{-c_2 n}$；对伪随机函数 $f_k\in\cPpoly$，有用性强制 $\Prob[D(f_k)=1]=0$！于是 $D$ 在次指数时间 $2^{c_1 n} \ll 2^{\kappa^\varepsilon}$ 内以显著优势 $\ge 2^{-c_2 n}$ 区分了 $f_k$ 与真随机函数，与伪随机函数族的密码学安全性矛盾！
+\end{proof}
+
+H\aa{}stad 切换引理本质上属于自然证明（随机函数在随机限制下高概率不坍缩为浅决策树，具有大测度与可构造性），它之所以不触发矛盾，恰恰因为 $\AC^0$ 弱到无法计算伪随机函数；而欲证 $\cNP\not\subseteq\cPpoly$，证明技术必须同时绕开相对化障碍与自然证明障碍。
+
+% ----------------------------------------------------------------------------
+\section{双人通信复杂度：单色矩形、愚弄集、秩下界与随机通信}\label{sec:ch13-communication}
+% ----------------------------------------------------------------------------
+
+现在将视角转向分布式信息交换：甲（Alice）与乙（Bob）各持私有输入 $x\in\mathcal{X}$、$y\in\mathcal{Y}$，拥有无限本地算力，目标是以最少的双向通信比特协同算出 $f(x,y)\in\{0,1\}$。
+
+\begin{definition}[确定性通信协议、单色矩形与随机通信]\label{def:ch13-comm}\idxtarget{idx:ch13-communication-cost}\idxtarget{idx:ch13-lower}
+\begin{enumerate}
+  \item 一个计算 $f:\mathcal{X}\times\mathcal{Y}\to\{0,1\}$ 的\term{确定性协议}是一棵有限满二叉树 $T$：每个内节点指定当前发言者（甲或乙）及该发言者仅依赖自身输入的一比特发送函数；每片叶子标有双方共同知晓的输出值 $0$ 或 $1$。协议的\term{通信代价}定义为树深；$f$ 的\term{确定性通信复杂度} $D(f)$ 是正确计算 $f$ 的所有协议中的最小树深。
+  \item 定义函数矩阵 $M_f\in\{0,1\}^{|\mathcal{X}|\times|\mathcal{Y}|}$，其 $(x,y)$ 元为 $f(x,y)$。形如 $A\times B$（$A\subseteq\mathcal{X}, B\subseteq\mathcal{Y}$）的子集称为\term{组合矩形}；若 $f$ 在 $A\times B$ 上取常值，则称为\term{单色矩形}（monochromatic rectangle）。
+  \item 在\term{公开随机币}协议中，双方共享无限长均匀随机串 $r$；允许至多 $\epsilon$ 错误概率的最小最坏通信位数记为 $R_\epsilon^{\mathrm{pub}}(f)$。
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[协议叶的单色矩形剖分引理]\label{lem:ch13-rect}
+若协议树 $T$ 正确计算 $f$ 且含 $L$ 片叶子，则每片叶子 $\ell$ 对应的兼容输入集 $R_\ell:=\{(x,y) : (x,y)\text{ 沿 }T\text{ 抵达 }\ell\}$ 都是单色矩形，且 $\{R_\ell\}$ 构成 $\mathcal{X}\times\mathcal{Y}$ 的一个不交剖分。特别地，将 $M_f$ 剖分为单色矩形所需的最少矩形数 $\chi(f)$ 满足 $D(f)\ge \lceil\log_2 \chi(f)\rceil$。
+\end{lemma}
+
+\begin{proof}
+对节点深度作归纳证明任意节点 $v$ 的兼容输入集 $R_v$ 皆为矩形：根节点对应全集 $\mathcal{X}\times\mathcal{Y}$，显然为矩形。设内节点 $v$ 对应矩形 $A\times B$ 且由甲发言（发送函数 $a:A\to\{0,1\}$），则走左子分支 $0$ 的输入集为 $\{x\in A : a(x)=0\}\times B$，走右子分支 $1$ 的输入集为 $\{x\in A : a(x)=1\}\times B$，二者皆为矩形且互不相交；乙发言时对 $B$ 作对称划分。到达叶子 $\ell$ 时协议输出常数 $b_\ell\in\{0,1\}$，由协议正确性必有 $f(x,y)=b_\ell$ 对所有 $(x,y)\in R_\ell$ 成立，故 $R_\ell$ 为单色矩形。因树深 $d$ 至多有 $2^d$ 片叶子，故 $\chi(f)\le L\le 2^{D(f)}$。
+\end{proof}
+
+由矩形剖分立刻派生出两种最犀利的下界武器：组合视角的\term{愚弄集}与线性代数视角的\term{矩阵秩}。
+
+\begin{theorem}[愚弄集方法与集合不相交下界]\label{thm:ch13-fooling-disj}\idxtarget{idx:ch13-fooling-set}
+设 $S=\{(x_1,y_1),\dots,(x_m,y_m)\}\subseteq\mathcal{X}\times\mathcal{Y}$ 为 $f$ 的一个\term{愚弄集}（fooling set）：存在常值 $b\in\{0,1\}$ 使对一切 $i$ 有 $f(x_i,y_i)=b$，且对任意 $i\neq j$，交叉输入 $(x_i,y_j)$ 与 $(x_j,y_i)$ 中至少有一个的函数值不等于 $b$。则
+\[
+  D(f) \ge \lceil\log_2 m\rceil.
+\]
+特别地，对集合不相交函数 $\mathrm{DISJ}_n(A,B):=\mathbf{1}_{A\cap B=\emptyset}$（$A,B\subseteq[n]$），有 $D(\mathrm{DISJ}_n) \ge n+1$（当 $n\ge 1$ 且双方均需知晓输出）。
+\end{theorem}
+
+\begin{proof}
+任取愚弄集中两个不同点 $(x_i,y_i)$ 与 $(x_j,y_j)$。若二者落入同一单色矩形 $A\times B$，则由笛卡尔积闭包性 $(x_i,y_j)$ 与 $(x_j,y_i)$ 亦必属于 $A\times B$，迫使 $f(x_i,y_j)=f(x_j,y_i)=b$，与愚弄集定义矛盾！故任意 $b$-单色矩形至多包含 $S$ 中的 $1$ 个元素，协议至少需 $m$ 片标 $b$ 的叶子，从而 $D(f)\ge\lceil\log_2 m\rceil$。
+
+对 $\mathrm{DISJ}_n$，构造补集配对族 $S:=\{(A,\overline{A}) : A\subseteq[n]\}$，大小 $m=2^n$，每对均不相交（$b=1$）。对任意 $A\neq B$，必有 $A\setminus B\neq\emptyset$ 或 $B\setminus A\neq\emptyset$，即 $A\cap\overline{B}\neq\emptyset$ 或 $B\cap\overline{A}\neq\emptyset$，故 $(A,\overline{B})$ 与 $(B,\overline{A})$ 至少一者取值为 $0$。于是 $S$ 是大小 $2^n$ 的 $1$-愚弄集，协议至少有 $2^n$ 片 $1$-叶子；又当 $n\ge 1$ 时 $(\{1\},\{1\})$ 取值为 $0$，至少还需 $1$ 片 $0$-叶子，总叶数 $\ge 2^n+1$，故 $D(\mathrm{DISJ}_n)\ge\lceil\log_2(2^n+1)\rceil = n+1$（甲发 $n$ 位指示向量、乙回传 $1$ 位答案恰好达界）。
+\end{proof}
+
+\begin{theorem}[通信矩阵的对数秩下界]\label{thm:ch13-log-rank}\idxtarget{idx:ch13-log-rank}
+对任意数域 $\F$（常见 $\F=\R$ 或 $\F_2$），记函数矩阵 $M_f$ 在域 $\F$ 上的秩为 $\mathrm{rank}_{\F}(M_f)$。则
+\begin{equation}\label{eq:ch13-log-rank}
+  D(f) \ge \log_2 \mathrm{rank}_{\F}(M_f).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+由引理~\ref{lem:ch13-rect}，令 $\mathcal{L}_1$ 为最优确定协议中全部标 $1$ 的叶子集合，则 $\mathcal{L}_1$ 对应的单色矩形 $\{A_\ell\times B_\ell\}_{\ell\in\mathcal{L}_1}$ 互不相交地精确覆盖 $M_f$ 中全部 $1$-位置，于是矩阵分解为
+\[
+  M_f = \sum_{\ell\in\mathcal{L}_1} \mathbf{1}_{A_\ell}\,\mathbf{1}_{B_\ell}^\top.
+\]
+每个外积 $\mathbf{1}_{A_\ell}\mathbf{1}_{B_\ell}^\top$ 的秩恒为 $1$（见卷三·第~1 章），由矩阵秩的次可加性立得 $\mathrm{rank}_{\F}(M_f)\le |\mathcal{L}_1|\le 2^{D(f)}$，取对数即得 \eqref{eq:ch13-log-rank}。（注：将矩阵改为 $\pm 1$ 相位阵 $H_{x,y}=(-1)^{f(x,y)}$ 时，同理有 $\mathrm{rank}_{\F}(H)\le 2^{D(f)}$。）
+\end{proof}
+
+由此瞬间得出：等值函数 $\mathrm{EQ}_n(x,y):=\mathbf{1}_{x=y}$ 的矩阵是 $2^n$ 阶单位阵 $I_{2^n}$，秩为 $2^n$，故 $D(\mathrm{EQ}_n)\ge n$；模 $2$ 内积 $\mathrm{IP}_n(x,y):=\langle x,y\rangle\bmod 2$ 的相位矩阵为 $2^n$ 阶 Hadamard 阵 $H_n$，满足 $H_n H_n^\top = 2^n I_{2^n}$，满秩 $2^n$，故 $D(\mathrm{IP}_n)\ge n$。令人惊异的是，只要允许公开随机性与任意小的错误率，$\mathrm{EQ}_n$ 的通信复杂度瞬间从线性 $n$ 位坍缩至常数！
+
+\begin{proposition}[公开随机指纹与 $\mathrm{EQ}_n$ 的指数分离]\label{prop:ch13-rand-comm}
+对任意错误率 $\epsilon\in(0,1)$ 与任意输入长度 $n\ge 1$，等值问题的公开随机通信复杂度满足
+\[
+  R_\epsilon^{\mathrm{pub}}(\mathrm{EQ}_n) \le \lceil\log_2(1/\epsilon)\rceil,
+\]
+独立于输入长度 $n$！（相比之下，集合不相交即便允许双边随机误差仍需 $R_{1/3}^{\mathrm{pub}}(\mathrm{DISJ}_n)=\Omega(n)$。）
+\end{proposition}
+
+\begin{proof}
+取 $k:=\lceil\log_2(1/\epsilon)\rceil$。甲乙利用公开随机串取出 $k$ 个独立均匀随机向量 $r_1,\dots,r_k\in\F_2^n$。甲计算 $k$ 位指纹 $h(x):=(\langle x,r_1\rangle,\dots,\langle x,r_k\rangle)\bmod 2$ 并发送给乙，乙比对 $h(x)=h(y)$ 否并输出。若 $x=y$ 则必输出 $1$（零误差）。若 $x\neq y$，记非零差向量 $\Delta:=x\oplus y$ 并固定一个使 $\Delta_j=1$ 的坐标 $j$；对任意向量 $r\in\F_2^n$，将其与翻转第 $j$ 位的 $r':=r\oplus e_j$ 配对，由于 $\langle \Delta, r'\rangle = \langle \Delta, r\rangle \oplus 1$，每对中恰有一者使 $\langle \Delta, r\rangle=0$，故单次碰撞概率精确为 $\frac12$。$k$ 次独立重复的误判概率为 $2^{-k}\le\epsilon$。
+\end{proof}
+
+\begin{example}[单向查表的 Hamming 压缩与矩阵秩的数域敏感性]\label{ex:ch13-hamming-rank}
+\begin{enumerate}
+  \item \textbf{单向 $7$ 位查表与容错压缩}：甲持 $x\in\{0,1\}^7$，乙持索引 $i\in[7]$ 欲获 $x_i$，仅允许甲发一条 $m$ 位消息。严格无错时不同输入须映射至不同消息，故 $m\ge 7$。若放宽为“每串至多允许错 $1$ 位”，乙恢复的每条码字可覆盖半径 $1$ 的 Hamming 球（含 $1+7=8$ 个串），故需 $8\cdot 2^m\ge 2^7=128\Rightarrow m\ge 4$。利用 $(7,4)$ Hamming 校验码（第~18 章），全空间恰被 $16$ 个互不相交的 $8$ 元球完美铺满：甲计算 $3$ 位伴随式 $s=\bigoplus_{x_i=1} i$，翻转第 $s$ 位后发送对应 $4$ 位码字编号，恰达下界 $m=4$！
+  \item \textbf{数域敏感性}：设 $3\times 3$ 矩阵 $M=J_3-I_3$（对角为 $0$、非对角为 $1$），其行列式 $\det(M)=2$。在实数域 $\R$ 上 $\mathrm{rank}_\R(M)=3$（给出 $D\ge\lceil\log_2 3\rceil=2$），而在二元域 $\F_2$ 上 $2\equiv 0$ 且三行之和为零，降秩为 $\mathrm{rank}_{\F_2}(M)=2$。因此应用定理~\ref{thm:ch13-log-rank} 时必须明确所选数域。
+\end{enumerate}
+\end{example}
+
+% ----------------------------------------------------------------------------
+\section{细粒度复杂度（\texorpdfstring{$\ETH/\SETH$}{ETH/SETH}）与参数化算法（\texorpdfstring{$\FPT$}{FPT}、核化与树宽 DP）}\label{sec:ch13-fine-fpt}
+% ----------------------------------------------------------------------------
+
+传统的 $\cP\neq\cNP$ 仅区分多项式与超多项式，既无法解释为何诸多 $\cP$ 内问题（如编辑距离、直径计算）数十年卡死在 $O(n^2)$，也无法辨识哪些 $\cNP$-困难问题在结构参数受限时其实高效可解。细粒度复杂度与参数化复杂度正从这两端给出精确标尺。
+
+\begin{definition}[$\ETH/\SETH$、稀疏化引理与正交向量问题 $\mathrm{OV}$]\label{def:ch13-eth-seth}\idxtarget{idx:ch13-sparsification-lemma}\idxtarget{idx:ch13-orthogonal-vectors}
+对每个 $k\ge 3$，记 $s_k := \inf\{\delta > 0 : k\text{-}\mathrm{SAT}\text{ 可在 }O(2^{\delta n})\text{ 时间内判定}\}$。
+\begin{enumerate}
+  \item \textbf{指数时间假设（$\ETH$）}断言 $s_3 > 0$（即 $\mathrm{3SAT}$ 不存在 $2^{o(n)}$ 时间算法）；\textbf{强指数时间假设（$\SETH$）}进一步断言 $\lim_{k\to\infty} s_k = 1$（即对任意 $\delta>0$，总存在充分大 $k$ 使 $k$-$\mathrm{SAT}$ 不能在 $O(2^{(1-\delta)n})$ 时间内求解）。
+  \item \textbf{稀疏化引理}（Sparsification Lemma）：对任意 $k\ge 3$ 与任意 $\varepsilon > 0$，存在常数 $c(k,\varepsilon)$，使得任意 $n$ 变元 $k$-CNF $\varphi$ 均可在 $O(2^{\varepsilon n})$ 时间内等价分解为至多 $2^{\varepsilon n}$ 个 $k$-CNF $\varphi_1,\dots,\varphi_t$ 之析取，其中每个 $\varphi_r$ 至多含 $c(k,\varepsilon)\cdot n$ 条子句。
+  \item \textbf{正交向量问题（$\mathrm{OV}$）}：给定两个各含 $N$ 个 $d$ 维布尔向量的集合 $A,B\subseteq\{0,1\}^d$，判定是否存在 $a\in A, b\in B$ 满足内积 $\sum_{j=1}^d a_j b_j = 0$。
+\end{enumerate}
+\end{definition}
+
+朴素求解 $\mathrm{OV}$ 耗时 $O(N^2 d)$。下面用中间相遇（split-and-list）归约证明：只要能在真正亚二次时间内解决 $\mathrm{OV}$，强指数时间假设 $\SETH$ 便告破产。
+
+\begin{theorem}[$\SETH \implies \mathrm{OV}$ 二次时间下界]\label{thm:ch13-seth-ov}
+若存在常数 $\delta > 0$ 与算法，对维数 $d=\omega(\log N)$ 的 $\mathrm{OV}$ 实例在 $O(N^{2-\delta}\,\poly(d))$ 时间内求解，则 $\SETH$ 不成立。
+\end{theorem}
+
+\begin{proof}
+反设存在以 $O(N^{2-\delta} d^c)$ 时间求解 $\mathrm{OV}$ 的算法 $\mathcal{A}$。任取固定宽度 $k\ge 3$ 与任意 $n$ 变元 $k$-CNF $\varphi$。先令 $\varepsilon := \delta/4$ 应用稀疏化引理，在 $O(2^{\varepsilon n})$ 时间内将 $\varphi$ 化为至多 $2^{\varepsilon n}$ 个 $k$-CNF $\varphi_r$，每个公式的子句数满足 $m\le C(k,\varepsilon) n$。
+
+对单个稀疏公式 $\varphi_r$（子句为 $C_1,\dots,C_m$），将 $n$ 个变元平分为左右两半 $X_1$（$\lfloor n/2\rfloor$ 个）与 $X_2$（$\lceil n/2\rceil$ 个）。
+\begin{itemize}
+  \item 对 $X_1$ 的每组部分赋值 $\alpha\in\{0,1\}^{|X_1|}$，构造 $m$ 维向量 $v(\alpha)\in\{0,1\}^m$：第 $j$ 维置 $0$ 当且仅当 $\alpha$ 已令子句 $C_j$ 为真，否则置 $1$（表示“左侧尚未满足 $C_j$”）。如此构成集合 $A$，大小 $N_1 = 2^{\lfloor n/2\rfloor}$。
+  \item 对称地，由 $X_2$ 的全部部分赋值 $\beta$ 构造向量集 $B=\{w(\beta)\}\subseteq\{0,1\}^m$，大小 $N_2 = 2^{\lceil n/2\rceil}\le 2 N_1$。
+\end{itemize}
+核查等价性：对任意 $(\alpha,\beta)$，
+\begin{align*}
+  \langle v(\alpha), w(\beta)\rangle = 0
+  &\iff \forall j\in[m],\ \bigl(v(\alpha)_j = 0 \lor w(\beta)_j = 0\bigr) \\
+  &\iff \text{每条子句 }C_j\text{ 均被 }\alpha\text{ 或 }\beta\text{ 满足}
+   \iff (\alpha,\beta)\models\varphi_r.
+\end{align*}
+取 $N:=\max(N_1,N_2)\le 2^{n/2+1}$、$d:=m=O(n)$，调用 $\mathcal{A}(A,B)$ 判定 $\varphi_r$ 可满足性耗时 $O(N^{2-\delta} m^c) = O(2^{(1-\delta/2)n} n^c)$。遍历全部至多 $2^{\varepsilon n}$ 个稀疏分支的总时间为
+\[
+  O\bigl(2^{\varepsilon n}\cdot 2^{(1-\delta/2)n} n^c\bigr)
+  = O\bigl(2^{(1-\delta/4)n} n^c\bigr).
+\]
+因 $\delta/4 > 0$ 与 $k$ 无关，对一切 $k\ge 3$ 均有 $s_k\le 1-\delta/4 < 1$，直接推翻 $\SETH$！
+\end{proof}
+
+另一方面，面对 $\cNP$-困难问题，若关注除输入总规模 $n$ 之外的附加\term{结构参数} $k$（如解的大小或图的树宽），许多难题便展现出高效结构。
+
+\begin{definition}[$\FPT$、多项式核与优美树分解]\label{def:ch13-fpt-tw}\idxtarget{idx:ch13-fixed-parameter-tractable}\idxtarget{idx:ch13-polynomial-kernel}\idxtarget{idx:ch13-tree-decomposition}
+\begin{enumerate}
+  \item 参数化问题 $L\subseteq\Sigma^*\times\N$ 称为\term{固定参数可解}（$\FPT$），若存在可计算函数 $f$、常数 $c$ 与算法在 $f(k)\cdot |x|^c$ 时间内判定 $(x,k)\in L$。
+  \item \term{核化}（kernelization）是多项式时间预处理算法，将 $(x,k)$ 映为等价实例 $(x',k')$ 使 $|x'|+k'\le g(k)$；当 $g(k)=\poly(k)$ 时称其为\term{多项式核}。
+  \item 无向图 $G=(V,E)$ 的一个\term{树分解}是二元组 $(T,\{X_t\}_{t\in V(T)})$，其中 $T$ 为树、每个袋 $X_t\subseteq V$，满足：(a) 顶点覆盖 $\bigcup_t X_t = V$；(b) 边覆盖：对每条边 $uv\in E$ 存在 $t$ 使 $\{u,v\}\subseteq X_t$；(c) 连通交集性：对每个 $v\in V$，诱导子图 $T[\{t : v\in X_t\}]$ 连通。分解的\term{宽度}为 $\max_t |X_t|-1$，所有树分解中的最小宽度称为 $G$ 的\term{树宽} $\mathrm{tw}(G)$。
+  \item 任一宽 $w$ 树分解均可在多项式时间内化为\term{优美树分解}（nice tree decomposition）：$T$ 为有根树且每个节点仅属四类之一——\textbf{叶节点}（$X_t=\emptyset$）、\textbf{引入节点}（单子 $c$，$X_t=X_c\cup\{v\}$）、\textbf{遗忘节点}（单子 $c$，$X_t=X_c\setminus\{v\}$）与\textbf{汇合节点}（双子 $c_1,c_2$，$X_t=X_{c_1}=X_{c_2}$），总节点数 $O(w|V|)$。
+\end{enumerate}
+\end{definition}
+
+\begin{example}[$k$-顶点覆盖的 $2^k$ 分支树与 Buss $2k^2$ 多项式核]\label{ex:ch13-vc-kernel}
+给定无向图 $G=(V,E)$ 与预算 $k$，判定是否存在大小 $\le k$ 的顶点覆盖。
+\begin{enumerate}
+  \item \textbf{有界搜索树（$\FPT$）}：任取未覆盖边 $uv\in E$，任何合法顶点覆盖必包含 $u$ 或 $v$，分两支分别删去 $u$ 或 $v$ 并将预算 $k\leftarrow k-1$。递归树深度 $\le k$、叶数 $\le 2^k$，总时间 $O(2^k(n+m))$。
+  \item \textbf{Buss 多项式核}：反复执行两条规约规则：(a) 若某顶点 $v$ 的度 $\deg(v) > k$，则不选 $v$ 就必须选入其全部超过 $k$ 个邻居，故 $v$ 必入选——删去 $v$ 并令 $k\leftarrow k-1$；(b) 删除全部孤立点。规约稳定后若 $k<0$ 直接否决；此时每个剩余顶点度至多为 $k$，故 $k$ 个顶点至多覆盖 $k^2$ 条边。若剩余边数 $|E'| > k^2$ 直接否决；否则所有非孤立点总数 $|V'|\le 2|E'|\le 2k^2$，立得 $O(k^2)$ 多项式核！
+\end{enumerate}
+\end{example}
+
+在有界树宽图上，大量 $\cNP$-困难图问题皆可沿优美树分解自底向上动态规划求解，下面给出最大独立集（$\mathrm{MIS}$）的完整转移与证明。
+
+\begin{theorem}[树宽 $w$ 最大独立集的 $O(2^w w n)$ 动态规划]\label{thm:ch13-tw-dp}
+给定 $n$ 顶点图 $G=(V,E)$ 及其宽度为 $w$ 的优美树分解 $(T,\{X_t\})$，可在 $O(2^w\cdot w\, n)$ 时间内精确求出 $G$ 的最大独立集大小。
+\end{theorem}
+
+\begin{proof}
+对每个树节点 $t\in V(T)$，记 $V_t := \bigcup_{s\text{ 在 }t\text{ 的子树中}} X_s$。对每个子集 $S\subseteq X_t$（每袋至多 $2^{w+1}$ 个状态），定义状态值
+\[
+  \mathrm{dp}[t,S] := \max\bigl\{|I| : I\subseteq V_t\text{ 是 }G[V_t]\text{ 的独立集且 }I\cap X_t = S\bigr\}
+\]
+（若 $S$ 在 $G[X_t]$ 中本身非独立集则置 $-\infty$）。按 $T$ 后序自底向上计算四类节点转移：
+\begin{enumerate}
+  \item \textbf{叶节点}（$X_t=\emptyset$）：$\mathrm{dp}[t,\emptyset] := 0$。
+  \item \textbf{引入节点}（$X_t = X_c\cup\{v\},\ v\notin X_c$）：由连通交集性与边覆盖性，$v$ 在 $V_c\setminus X_c$ 中\emph{绝无邻居}（任何与 $v$ 相邻且已出现在子树 $c$ 中的顶点必与 $v$ 共袋，进而必仍在当前袋 $X_c$ 中）。于是对独立集 $S\subseteq X_t$，
+  \[
+    \mathrm{dp}[t,S] = \begin{cases}
+      \mathrm{dp}[c, S], & v\notin S,\\
+      \mathrm{dp}[c, S\setminus\{v\}] + 1, & v\in S.
+    \end{cases}
+  \]
+  \item \textbf{遗忘节点}（$X_t = X_c\setminus\{v\},\ v\in X_c$）：此时 $V_t=V_c$，合法独立集 $I$ 在遗忘 $v$ 前要么不含 $v$ 要么含 $v$，故
+  \[
+    \mathrm{dp}[t,S] = \max\bigl(\mathrm{dp}[c,S],\ \mathrm{dp}[c, S\cup\{v\}]\bigr).
+  \]
+  \item \textbf{汇合节点}（$X_t = X_{c_1} = X_{c_2}$）：由连通交集性，$V_{c_1}\cap V_{c_2}=X_t$，且 $V_{c_1}\setminus X_t$ 与 $V_{c_2}\setminus X_t$ 之间\emph{无任何跨边}！因此任一满足 $I\cap X_t=S$ 的独立集 $I\subseteq V_t$ 唯一分解为独立集 $I_1=I\cap V_{c_1}$ 与 $I_2=I\cap V_{c_2}$ 之并，且 $|I|=|I_1|+|I_2|-|S|$（$S$ 恰好被两分支各计一次），故
+  \begin{equation}\label{eq:ch13-tw-join}
+    \mathrm{dp}[t,S] = \mathrm{dp}[c_1,S] + \mathrm{dp}[c_2,S] - |S|.
+  \end{equation}
+\end{enumerate}
+对子树高度归纳即证每步精确保持 $\mathrm{dp}[t,S]$ 语义；根节点 $r$（$X_r=\emptyset$）处 $\mathrm{dp}[r,\emptyset]$ 即为 $\alpha(G)$。优美树分解有 $O(wn)$ 个节点，每节点枚举至多 $2^{w+1}$ 个子集（引入节点可用位运算 $O(1)$ 检查独立性），总时间为 $O(2^w\cdot w\,n)$。
+\end{proof}
+
+\begin{pitfall}[参数化归约与下界模型的两类隐蔽误区]
+\begin{enumerate}
+  \item \textbf{把经典 $\cNP$-完全归约误用于参数化问题}：尽管图 $G$ 含大小 $k$ 的独立集当且仅当含大小 $n-k$ 的顶点覆盖，但该归约把参数 $k$ 变为 $n-k$（依赖总顶点数 $n$），完全不能由 $k$-$\mathrm{VC}\in\FPT$ 推出 $k$-$\mathrm{IS}\in\FPT$！事实上按目标大小参数化的 $k$-$\mathrm{IS}$ 与 $k$-$\mathrm{CLIQUE}$ 是 $\mathsf{W}[1]$-完全的（在 $\ETH$ 下不存在 $n^{o(k)}$ 算法）。
+  \item \textbf{混淆通信输出约定与秩下界数域}：如定理~\ref{thm:ch13-fooling-disj} 所示，若双方均需输出，则 $D(\mathrm{DISJ}_n)=n+1$；若仅要求乙输出，则甲发 $n$ 位即止（下界降为 $n$），此时叶子不必对甲输入保持单色。同样，应用对数秩下界前必须确认矩阵秩所在数域（例~\ref{ex:ch13-hamming-rank}(2)）。
+\end{enumerate}
 \end{pitfall}
 
-\begin{masterbox}[前后联系]
-卷三第 1 章的外积在此量化一条完整对话能覆盖的输入。
-第 15 章的公开随机性将允许小概率出错。
-\end{masterbox}
+% ----------------------------------------------------------------------------
+\section{算法镜像：Python 切换引理坍缩、通信矩阵秩与树宽 \texorpdfstring{$\FPT$}{FPT} 动态规划}\label{sec:ch13-code-mirror}
+% ----------------------------------------------------------------------------
 
-\begin{codemirror}[计算内积相位矩阵的秩]
+本节用 Python 与 NumPy（固定随机种子 \texttt{2026}）在同一脚本中完成本章三大下界与算法主题的实证检验：
+\begin{enumerate}
+  \item \textbf{随机限制下 $3$-CNF 决策树坍缩实测}：构造一个 $12$ 变元 $20$ 子句的 $3$-CNF，分别在留存率 $p\in\{0.50, 0.30, 0.15\}$ 下抽样 $300$ 次随机限制，用带记忆化的精确极小决策树深度算法实测 $\Prob[\mathrm{DT}(f|_\rho)\ge 3]$ 与平均深度衰减。
+  \item \textbf{通信矩阵实秩与 $\F_2$-秩核验}：对 $n=4$（$16\times 16$）构造 $\mathrm{EQ}_4$、$\mathrm{DISJ}_4$ 与 Hadamard 内积相位阵 $H_4$，同时核验 $3\times 3$ 矩阵 $J_3-I_3$ 在 $\R$ 与 $\F_2$ 上的秩分裂（$3$ vs $2$）。
+  \item \textbf{优美树分解最大独立集 $\FPT$ 动态规划}：在一张 $10$ 顶点、树宽 $w=2$ 的双分支三角链图上，按含叶/引入/遗忘/汇合四类节点的优美树分解运行定理~\ref{thm:ch13-tw-dp} 的动态规划，并与全量 $2^{10}=1024$ 子集暴力枚举严格核对。
+\end{enumerate}
+
+\begin{codemirror}[Python 切换引理坍缩、通信矩阵秩与树宽最大独立集 DP]
 \begin{pythoncode}
 import numpy as np
-H = np.array([[(-1)**((x&y).bit_count())
-               for x in range(8)] for y in range(8)])
-assert np.array_equal(H@H.T,8*np.eye(8))
+
+
+def simplify_cnf(clauses, assign):
+    out = []
+    for cl in clauses:
+        new_cl = []
+        sat = False
+        for v, sign in cl:
+            if v in assign:
+                if assign[v] == sign:
+                    sat = True
+                    break
+            else:
+                new_cl.append((v, sign))
+        if not sat:
+            if not new_cl:
+                return None  # 产生空子句: 恒假 0
+            out.append(tuple(sorted(new_cl)))
+    return tuple(sorted(set(out)))
+
+
+def exact_dt_depth(clauses, memo):
+    if clauses is None:
+        return (0, 0)
+    if len(clauses) == 0:
+        return (0, 1)
+    if clauses in memo:
+        return memo[clauses]
+    vs = sorted({v for cl in clauses for v, _ in cl})
+    v0 = vs[0]
+    d0, c0 = exact_dt_depth(
+        simplify_cnf(clauses, {v0: 0}), memo
+    )
+    d1, c1 = exact_dt_depth(
+        simplify_cnf(clauses, {v0: 1}), memo
+    )
+    if c0 is not None and c0 == c1:
+        memo[clauses] = (0, c0)
+        return (0, c0)
+    best = 1 + max(d0, d1)
+    for v in vs[1:]:
+        if best == 1:
+            break
+        a, _ = exact_dt_depth(
+            simplify_cnf(clauses, {v: 0}), memo
+        )
+        if 1 + a >= best:
+            continue
+        b, _ = exact_dt_depth(
+            simplify_cnf(clauses, {v: 1}), memo
+        )
+        best = min(best, 1 + max(a, b))
+    memo[clauses] = (best, None)
+    return (best, None)
+
+
+def rank_gf2(mat):
+    a = (mat.copy() % 2).astype(np.int64)
+    rows, cols = a.shape
+    r = 0
+    for c in range(cols):
+        piv = next(
+            (i for i in range(r, rows) if a[i, c]), None
+        )
+        if piv is None:
+            continue
+        a[[r, piv]] = a[[piv, r]]
+        for i in range(rows):
+            if i != r and a[i, c]:
+                a[i] ^= a[r]
+        r += 1
+    return r
+
+
+def nice_tw_mis(nodes, edges):
+    adj = [set() for _ in range(10)]
+    for u, v in edges:
+        adj[u].add(v)
+        adj[v].add(u)
+
+    def indep(sub):
+        for i in range(len(sub)):
+            for j in range(i + 1, len(sub)):
+                if sub[j] in adj[sub[i]]:
+                    return False
+        return True
+
+    def solve(tid):
+        kind, bag, ch = nodes[tid]
+        if kind == "leaf":
+            return {(): 0}
+        if kind == "intro":
+            sub_dp = solve(ch[0])
+            v = (set(bag) - set(nodes[ch[0]][1])).pop()
+            dp = {}
+            for mask in range(1 << len(bag)):
+                s = tuple(bag[i] for i in range(len(bag))
+                          if (mask >> i) & 1)
+                if not indep(s):
+                    continue
+                if v in s:
+                    prev = tuple(x for x in s if x != v)
+                    dp[s] = sub_dp[prev] + 1
+                else:
+                    dp[s] = sub_dp[s]
+            return dp
+        if kind == "forget":
+            sub_dp = solve(ch[0])
+            v = (set(nodes[ch[0]][1]) - set(bag)).pop()
+            dp = {}
+            for s, val in sub_dp.items():
+                proj = tuple(x for x in s if x != v)
+                dp[proj] = max(dp.get(proj, -1), val)
+            return dp
+        dp1, dp2 = solve(ch[0]), solve(ch[1])
+        return {s: dp1[s] + dp2[s] - len(s) for s in dp1}
+
+    return solve(0)[()]
+
+
+def main():
+    rng = np.random.default_rng(2026)
+    # 1. 随机限制下 3-CNF 决策树深度坍缩实测
+    n_var = 12
+    cnf = []
+    for _ in range(20):
+        vs = rng.choice(n_var, size=3, replace=False)
+        signs = rng.integers(0, 2, size=3)
+        cnf.append(tuple(sorted(
+            (int(vs[i]), int(signs[i])) for i in range(3)
+        )))
+    cnf = tuple(sorted(set(cnf)))
+    for p in (0.50, 0.30, 0.15):
+        depths = []
+        for _ in range(300):
+            assign = {}
+            for v in range(n_var):
+                if rng.random() >= p:
+                    assign[v] = int(rng.integers(0, 2))
+            sub = simplify_cnf(cnf, assign)
+            d, _ = exact_dt_depth(sub, {})
+            depths.append(d)
+        arr = np.array(depths)
+        ge3 = float(np.mean(arr >= 3))
+        print(
+            f"p={p:.2f}: meanDT={arr.mean():.2f}, "
+            f"P(>=3)={ge3:.3f}"
+        )
+
+    # 2. 通信矩阵实秩与 F2 秩核验
+    m_eq = np.eye(16, dtype=int)
+    m_disj = np.array([
+        [1 if (x & y) == 0 else 0 for y in range(16)]
+        for x in range(16)
+    ])
+    h4 = np.array([
+        [(-1) ** ((x & y).bit_count()) for y in range(16)]
+        for x in range(16)
+    ])
+    assert np.array_equal(h4 @ h4.T, 16 * m_eq)
+    m_ji = np.ones((3, 3), dtype=int) - np.eye(3, dtype=int)
+    rk_eq = (int(np.linalg.matrix_rank(m_eq)), rank_gf2(m_eq))
+    rk_dj = (
+        int(np.linalg.matrix_rank(m_disj)), rank_gf2(m_disj)
+    )
+    rk_ji = (int(np.linalg.matrix_rank(m_ji)), rank_gf2(m_ji))
+    assert rk_eq == (16, 16) and rk_dj == (16, 16)
+    assert rk_ji == (3, 2)
+    print(f"Rank(R,F2): EQ4={rk_eq}, DISJ4={rk_dj}")
+    print(f"Rank(R,F2): J3-I3={rk_ji}, H4*H4T=16*I")
+
+    # 3. 10 顶点树宽 2 双分支图: 优美树分解 DP vs 暴力枚举
+    edges = [
+        (0,1),(0,2),(1,2),(1,3),(2,3),(2,4),(3,4),(3,5),(4,5),
+        (4,6),(5,6),(5,7),(6,7),(6,8),(7,8),(7,9),(8,9),
+    ]
+    nodes = {
+        0: ("forget", (), [1]), 1: ("forget", (4,), [2]),
+        2: ("join", (4,5), [3, 13]),
+        3: ("forget", (4,5), [4]), 4: ("intro", (3,4,5), [5]),
+        5: ("forget", (3,4), [6]), 6: ("intro", (2,3,4), [7]),
+        7: ("forget", (2,3), [8]), 8: ("intro", (1,2,3), [9]),
+        9: ("forget", (1,2), [10]),
+        10: ("intro", (0,1,2), [11]),
+        11: ("intro", (0,1), [12]), 12: ("intro", (0,), [23]),
+        23: ("leaf", (), []),
+        13: ("forget", (4,5), [14]),
+        14: ("intro", (4,5,6), [15]),
+        15: ("forget", (5,6), [16]),
+        16: ("intro", (5,6,7), [17]),
+        17: ("forget", (6,7), [18]),
+        18: ("intro", (6,7,8), [19]),
+        19: ("forget", (7,8), [20]),
+        20: ("intro", (7,8,9), [21]),
+        21: ("intro", (8,9), [22]), 22: ("intro", (9,), [24]),
+        24: ("leaf", (), []),
+    }
+    dp_ans = nice_tw_mis(nodes, edges)
+    brute = 0
+    for mask in range(1 << 10):
+        if all(not (((mask >> u) & 1) and ((mask >> v) & 1))
+               for u, v in edges):
+            brute = max(brute, mask.bit_count())
+    assert dp_ans == brute
+    print(
+        f"Nice TW-DP MIS (n=10, w=2): "
+        f"dp={dp_ans}, brute={brute}"
+    )
+
+
+if __name__ == "__main__":
+    main()
 \end{pythoncode}
 \end{codemirror}
 
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+p=0.50: meanDT=2.95, P(>=3)=0.520
+p=0.30: meanDT=1.00, P(>=3)=0.207
+p=0.15: meanDT=0.29, P(>=3)=0.057
+Rank(R,F2): EQ4=(16, 16), DISJ4=(16, 16)
+Rank(R,F2): J3-I3=(3, 2), H4*H4T=16*I
+Nice TW-DP MIS (n=10, w=2): dp=4, brute=4
+\end{verbatim}
+随机限制实验清晰展示了切换引理的坍缩效应：当变元留存率 $p$ 从 $0.50$ 降至 $0.30$ 再到 $0.15$，该 $3$-CNF 经限制后的平均最小决策树深度从 $2.95$ 骤降至 $1.00$ 与 $0.29$，深度 $\ge 3$ 的尾部概率从 $0.520$ 急跌至 $0.057$；通信矩阵检验印证 $\mathrm{EQ}_4$ 与 $\mathrm{DISJ}_4$ 在 $\R$ 与 $\F_2$ 上皆满秩 $16$（下界 $4$ 位），而 $J_3-I_3$ 在 $\F_2$ 上降秩至 $2$；优美树分解动态规划精确整合叶、引入、遗忘与汇合四类转移，算得该 $10$ 顶点树宽 $2$ 图的最大独立集为 $4$，与全部 $1024$ 子集暴力核验完全吻合。
 
-\section{只许发一次的查表请求}\label{sec:ch13-lower-case}
-
-甲保存一个七位二进制串 $x$，乙拿到一个位置 $i$，想知道 $x_i$。
-双方可以预先商定规则，不能预先知道对方的输入。
-如果允许乙先说话，只要用三位指明位置，再由甲回答一位，总共四位即可。
-现在限制甲单向发送一条定长消息，乙根据消息自行查表。
-需要发多少位才能保证完全正确？
-
-
-固定一条消息后，让乙分别代入七个可能的位置，将所得七个答案排成一行。
-确定性协议的每条消息只对应一行。
-若甲的两个不同输入发出相同消息，选一个输入有分歧的位置，乙的答案必然对其中一个出错。
-故至少要有 $2^7$ 条消息，原样发送七位正好达到下界。
-从这个角度看，限制消息的方向改变了乙能否先指出所需的信息。
-
-
-把要求放宽。
-对每一个输入串，只要求七个位置里至少六个回答正确，出错的位置可以随输入而变。
-于是乙的每一行可以服务它自身和七个只差一位的输入，最多八个。
-若消息长度为 $m$，必须有
-
-\[8\cdot 2^m\ge128.\]
-
-这给出四位的必要性。
-要使它充分，得排出十六行，让每行覆盖的八个串互不重叠。
-给七个位置分别贴上数字一至七，把它们看作三位二进制向量。
-对一个输入串，把所有为一的位置的标签逐位异或，得到校验值 $s$。
-取校验值为零的串作候选行。
-位置一、二、四的标签恰是三个坐标向量，所以任意填写其他四个位置，都能唯一补齐这三位使校验值为零，恰有十六行。
-
-
-若 $s=0$，甲发送当前行的编号。
-若 $s\ne0$，就把标签为 $s$ 的那一位翻转，新的校验值为 $s$ 与自身的异或，等于零。
-发送修正后的行号即可。
-乙按行号和位置查表，至多错一个位置。
-四位长度达到了计数下界。
-这个构造也给出了第 18 章中半径为一的球恰好铺满整个空间的例子。
-
-
-实验把最右边的比特当作第一位，枚举一百二十八个输入，记录落入各行的次数。
-如果位置均匀随机，任一输入的出错概率都不超过 $1/7$。
-若有人看完输入后专挑被翻转的一位，那个位置的答案就会确定地出错。
-这一保证依赖于怎样量化允许的误差。
-
-\begin{codemirror}[枚举七位查表协议的全部输入]
-\begin{pythoncode}
-def check(x):
-    s = 0
-    for i in range(1,8):
-        if x & (1 << (i-1)):
-            s ^= i
-    return s
-rows = [x for x in range(128) if check(x)==0]
-assert len(rows) == 16
-uses = [0]*16
-for x in range(128):
-    s = check(x)
-    y = x if s==0 else x^(1 << (s-1))
-    msg = rows.index(y)
-    uses[msg] += 1
-    errors = 0
-    for i in range(7):
-        answer = (rows[msg]>>i) & 1
-        errors += answer != ((x>>i)&1)
-    assert errors <= 1
-assert uses == [8]*16
-\end{pythoncode}
-\end{codemirror}
-
-\section{集合不相交为何要区分指数多个输入对}\label{sec:ch13-extension}
-
-甲和乙各持有一个 $\{1,\ldots,n\}$ 的子集 $A,B$，要判断 $A\cap B$ 是否为空。
-两人轮流传位，每一步由当前的公开对话记录决定谁发下一位，发送者只可使用自己的输入和已有记录。
-假设到达叶子时答案已写在叶子上，双方都能读到。
-即使允许任意多轮，某些输入也至少需要传 $n$ 位。
-
-先考察固定的一段对话记录。
-能产生它的所有输入对构成一个矩形 $\mathcal A\times\mathcal B$。
-开始没有记录时，两边都能任取。
-若下一位由甲发送，要求这一位等于记录中的值，只会筛掉部分 $A$，不会对 $B$ 增加限制。
-乙发言时则相反。
-对记录长度归纳即得矩形性质。
-特别地，正确协议中每个叶子对应一个答案恒定的矩形。
-
-现在把每个子集和它的补集配成一对，得到
-
-\[\mathcal F=\{(S,\overline S):S\subseteq\{1,\ldots,n\}\}.\]
-
-这里每一对都应当答是。
-任取其中不同的两对，若它们同在一个叶子里，矩形性质会把 $(S,\overline T)$ 和 $(T,\overline S)$ 也送进这个叶子。
-但 $S\ne T$ 意味着 $S\setminus T$ 与 $T\setminus S$ 至少有一个非空，两个交叉输入中至少有一个应当答否。
-这就发生矛盾。
-具有这种性质的一组输入称为愚弄集。
-
-所以仅答是的叶子就至少有 $2^n$ 个。
-深度 $d$ 的二叉树至多有 $2^d$ 个叶子，得到 $d\ge n$。
-还可再推进一步。
-只要 $n\ge1$，两人同时拿到单元素集 $\{1\}$ 就必须答否，故叶子总数至少为 $2^n+1$，于是 $d\ge n+1$。
-甲直接发送自己的 $n$ 位指示向量，乙再公布一位答案，恰好达到这个界。
-
-取 $n=2$ 验算，四个互补输入都要分开。
-若选 $S=\{1\}$、$T=\{1,2\}$，第一个交叉输入仍不相交，第二个却共享元素二。
-论证只需要其中一个变色。
-最后那一位还提醒我们区分输出约定。
-若只须乙知道结果，他收到向量后可以不再回话，此时同一记录上乙可依本地输入给出不同答案，叶子单色的假设便须重新审视。
+\begin{masterbox}[多维视角与跨卷贯通：从线性代数、信息熵到现代密码与代数下界]
+本章揭示了“下界方法”与“算法构造”的深刻互偶：
+\begin{enumerate}
+  \item \textbf{线性代数与编码论接口}：定理~\ref{thm:ch13-log-rank} 将通信协议的组合剖分译为卷三·第~1 章的秩-$1$ 矩阵分解；例~\ref{ex:ch13-hamming-rank}(1) 的容错单向查表协议直接对接第~18 章的 Hamming 完美球装填纠错码。
+  \item \textbf{布尔谱分析与代数电路接口}：第~5 章的布尔傅里叶分析把 H\aa{}stad 切换引理转化为 $\AC^0$ 函数的低阶谱集中性（LMN 定理）；第~14 章将把本章布尔电路拓展为有限域上的算术电路（$\cVP$ 与 $\cVNP$），直面行列式与积和式的分离。
+  \item \textbf{密码学与随机交互接口}：定理~\ref{thm:ch13-natural-proofs} 说明下界障碍本身竟由第~19、20 章的伪随机函数硬度所铸就；第~15 章的交互证明与局部核查（PCP）则通过公开随机性将不可压缩性转化为可高效检验的证明。
+\end{enumerate}
+\end{masterbox}
 
 \begin{exercises}
-  \item \label{ex:ch13-1}\easy 通信深度三最多有几个叶？
-  \item \label{ex:ch13-2}\easy 给出等值的 $n+1$ 位协议。
-  \item \label{ex:ch13-3}\med 证明随机内积碰撞率。
-  \item \label{ex:ch13-4}\med 为什么归结是可靠的？
-  \item \label{ex:ch13-5}\hard 用单色矩形直接证明等值下界。
-  \item \label{ex:ch13-6}\codeex 结合“计算内积相位矩阵的秩”程序，把实验提升到四位，解释非对角项。
+  \item \label{ex:ch13-1}\easy 显式构造一个属于 $\cPpoly$ 的\emph{不可判定}一元语言，并解释为何 $\cPpoly$ 的非一致性使其与第~11 章的可判定语言类 $\mathsf{R}$ 互不包含。
+  \item \label{ex:ch13-2}\easy 证明归结规则 $\frac{C\lor x,\ D\lor\neg x}{C\lor D}$ 的可靠性（即任意满足两前提的真值赋值必满足结论）；并为 $\mathrm{PHP}_2^3$（$3$ 只鸽子放入 $2$ 个洞，变元 $p_{i,j}$）写出一条不超过 $10$ 步推导的显式归结反驳。
+  \item \label{ex:ch13-3}\med 在不借助矩阵秩的前提下，直接利用引理~\ref{lem:ch13-rect}（单色矩形剖分）证明：当 $n\ge 1$ 且甲乙双方均需知晓输出时，$D(\mathrm{EQ}_n)\ge n+1$，并给出匹配上界的 $(n+1)$ 位协议；再说明若仅要求乙输出，下界为何降为 $n$。
+  \item \label{ex:ch13-4}\med 严格证明例~\ref{ex:ch13-vc-kernel} 中 $k$-顶点覆盖的 Buss 规约构成有效多项式核（至多 $2k^2$ 顶点与 $k^2$ 条边，且保持是非等价）；并说明为何传统归约 $(G,k)\text{-IS}\mapsto (G,n-k)\text{-VC}$ 无法导出 $k$-独立集的 $\FPT$ 算法。
+  \item \label{ex:ch13-5}\hard 证明任何深度为 $2$ 的布尔电路（即任意 DNF 或 CNF）若精确计算 $n$ 元奇偶函数 $\mathrm{PARITY}_n$，则必包含至少 $2^{n-1}$ 个合取项（或析取子句），且每项宽度必恰为 $n$；再结合第~12 章与定理~\ref{thm:ch13-karp-lipton} 探讨：若仅假设 $\mathrm{SAT}$ 存在多项式规模\emph{判定}电路，搜索-判定自归约如何将其升级为见证输出电路？
+  \item \label{ex:ch13-6}\codeex 编写自包含 Python（NumPy）程序完成两项实验：(1) 实现 $k$-顶点覆盖的 Buss 多项式核化与 $O(2^k)$ 有界搜索树，在一张 $12$ 顶点无向图上求最小顶点覆盖并与全量 $2^{12}$ 暴力枚举核验；(2) 实现定理~\ref{thm:ch13-seth-ov} 的 $\mathrm{3SAT}\to\mathrm{OV}$ 中间相遇归约，将一个 $6$ 变元 $3$-CNF 拆为两组各 $N=8$ 个向量，核验正交向量对集合与全部满足真值赋值严格一一对应。
 \end{exercises}

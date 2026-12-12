@@ -1,59 +1,165 @@
+% ============================================================================
+% 第 12 章习题全解
+% ============================================================================
 \section*{第 12 章}
 
 \begin{solution}[\ref{ex:ch12-1}]
-\textbf{为何 P 包含于 NP？}
+设 $L\in\cP$ 由多项式时间确定机 $M$ 判定。取空证书 $y=\varepsilon$ 并令验证器 $V(x,y):=M(x)$，立得 $L\in\cNP$。又因为翻转 $M$ 的输出即得 $\overline{L}$ 的多项式时间判定器，故 $\cP$ 对补封闭：$\overline{L}\in\cP\subseteq\cNP$，从而 $L\in\ccoNP$。于是 $\cP\subseteq\cNP\cap\ccoNP$。
 
-验证器忽略证书并直接运行确定算法。
-空证书已足够。
+再证 $\cNP\subseteq\cPSPACE$（取补及 $\cPSPACE$ 对补封闭同时给出 $\ccoNP\subseteq\cPSPACE$）：设 $L\in\cNP$ 对应多项式时间验证器 $V(x,y)$，证书长 $p(|x|)$ 且运行时间不超过 $q(|x|)$。构造确定机依次按字典序枚举全部 $2^{p(|x|)}$ 个证书 $y\in\{0,1\}^{p(|x|)}$，对每个 $y$ 模拟 $V(x,y)$ 并在每次试验结束后擦除复用工作带。因模拟 $V(x,y)$ 耗时不超过 $q(|x|)$，至多访问 $q(|x|)$ 个带格，故总工作空间为 $O(p(|x|)+q(|x|))=\poly(|x|)$，即 $L\in\cPSPACE$。
+
+若 $\cP=\cNP$，由 $\cP$ 对补封闭立得 $\ccoNP=\mathsf{coP}=\cP=\cNP$；逆否命题即 $\cNP\neq\ccoNP\implies\cP\neq\cNP$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch12-2}]
-\textbf{证明 NP 包含于 PSPACE。}
+设 $\varphi$ 含 $n$ 个变元 $x_1,\dots,x_n$ 与 $m$ 个至多 $3$ 文字的非空子句 $C_1,\dots,C_m$（不含同子句互补文字）。按例~\ref{ex:ch12-subset-sum} 构造的 $2n+2m$ 个整数每个恰有 $n+m$ 位十进制数字，输入总位长为 $O((n+m)^2)$，可在多项式时间内显式生成。
 
-逐个枚举证书，每次只存当前候选和验证器工作带。
-运行多项式时间最多访问多项式个格子。
+因为每个变元列中仅 $v_i, v_i'$ 两位为 $1$（列和至多 $2<10$），每个子句列中至多 $3$ 个文字数与两个松弛数（值 $1,2$）非零（列和至多 $3+1+2=6<10$），故任意子集求和在十进制下逐列独立、绝无进位。由此可得双向等价：
+\begin{itemize}
+  \item 若 $\varphi$ 存在满足赋值 $\alpha$，对每个 $i$ 选 $v_i$（若 $\alpha(x_i)=1$）或 $v_i'$（若 $\alpha(x_i)=0$），前 $n$ 列和均为 $1$；每个子句 $C_j$ 含 $r_j\in\{1,2,3\}$ 个真文字，故第 $n+j$ 列已有和 $r_j$，从松弛数 $\{1,2\}$ 中唯一选出和为 $4-r_j\in\{1,2,3\}$ 的子集即精确达到目标位 $4$。
+  \item 反之，若某子集和等于目标 $t$，由无进位性，前 $n$ 列各位为 $1$ 迫使每对 $\{v_i,v_i'\}$ 恰选其一，唯一定义赋值 $\alpha$；后 $m$ 列中松弛数 $\{1,2\}$ 之和至多为 $3$，要凑出 $4$ 必有至少一个入选文字数在第 $n+j$ 列贡献 $1$，即每个子句 $C_j$ 至少含一个真文字，$\alpha$ 满足 $\varphi$。
+\end{itemize}
+至于 $O(nW)$ 的背包动态规划算法，其复杂度关于数值 $W$ 多项式，但整数 $W$ 的输入位长为 $b=\lceil\log_2(W+1)\rceil$，在归约实例中 $W=t\ge 10^{n+m-1}$ 与输入位长成指数关系（$W=2^{\Theta(\sqrt{|\text{input}|})}$），故 $O(nW)$ 仅是伪多项式时间，并不蕴含 $\cP=\cNP$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch12-3}]
-\textbf{怎样证明新问题 NP 困难？}
+\textbf{$\mathrm{PATH}$ 的 $\cNL$-完全性}：成员性 $\mathrm{PATH}\in\cNL$ 显见——从 $u=s$ 开始维护当前顶点编号与步数计数器（共 $O(\log n)$ 位），每步非确定猜一条出边 $(u,v)$ 更新 $u\leftarrow v$，若在 $n-1$ 步内到达 $t$ 即接受。困难性：任取 $L\in\cNL$ 及 $O(\log n)$ 空间非确定机 $M$。给定输入 $x$（$|x|=n$），构造对数空间归约机输出配置图 $G_{M,x}$ 及起终点 $(c_{\mathrm{start}},c_{\mathrm{acc}})$：由于每个格局仅占 $c\log n$ 位，归约机只需按序枚举全部格局对 $(C,C')$（用两个 $c\log n$ 位计数器），逐对检查 $C\to C'$ 是否为 $M$ 在 $x$ 上的合法单步转移并流式输出邻接表，无需在工作带存整张图！工作空间 $O(\log n)$，且 $x\in L\iff \langle G_{M,x},c_{\mathrm{start}},c_{\mathrm{acc}}\rangle\in\mathrm{PATH}$。
 
-将已知 NP 完全问题如 SAT 多项式归约到新问题，复合任意 NP 语言到 SAT 的归约即可。
+\textbf{Savitch 基例允许 $0$ 步与时间上界}：最短路径长度 $d$ 未必恰好是 $2$ 的幂（例如 $d=3$ 须拆为 $2+1$，而 $1$ 步再拆为 $1+0$）。允许 $k=0$ 时以 $u=v$ 为真（$0$ 步可达），即可用“至多 $2^k$ 步”统一覆盖任意 $\le 2^k$ 的真实路长。设配置图顶点数为 $N\le 2^{c s(n)}$，令 $T(k)$ 为调用 $\mathrm{Reach}(u,v,k)$ 的最坏步数。每层遍历全部 $N$ 个中点 $w$，每个中点最多引发 $2$ 次 $k-1$ 层调用，故 $T(k)\le 2N\,T(k-1) + O(N s(n))$，展开至 $k=\lceil\log_2 N\rceil=O(s(n))$ 得
+\[
+  T(k) \le (2N)^k \cdot O(s(n)) = 2^{O(k\log N)} = 2^{O(s(n)^2)}.
+\]
 \end{solution}
 
 \begin{solution}[\ref{ex:ch12-4}]
-\textbf{为何基例需允许零步？}
+若 $\cNP=\ccoNP$，即 $\Sigma_1^{\cP}=\Pi_1^{\cP}$。对任意 $k\ge 1$ 归纳证明 $\Sigma_k^{\cP}=\Pi_k^{\cP}=\cNP$：$k=1$ 为已知假设。设 $\Sigma_k^{\cP}=\Pi_k^{\cP}=\cNP$，任取 $L\in\Sigma_{k+1}^{\cP}$，存在多项式验证器 $V$ 使 $x\in L\iff \exists y_1\,[\,(x,y_1)\in L'\,]$, 其中 $L'\in\Pi_k^{\cP}$。由归纳假设 $L'\in\cNP$，故存在多项式验证器 $V'$ 使 $(x,y_1)\in L'\iff \exists z\,V'(x,y_1,z)=1$。合并量词得 $x\in L\iff \exists(y_1,z)\,V'(x,y_1,z)=1$，于是 $L\in\cNP$。这说明 $\Sigma_{k+1}^{\cP}\subseteq\cNP$，取补得 $\Pi_{k+1}^{\cP}\subseteq\ccoNP=\cNP$，结合平凡包含 $\cNP\subseteq\Sigma_{k+1}^{\cP},\Pi_{k+1}^{\cP}$ 归纳完成，故 $\cPH=\bigcup_{k\ge 1}\Sigma_k^{\cP}=\cNP$。
 
-路径可能比长度预算短。
-允许空步后每段都可用较宽的预算表示，特别是一条边可拆为一步和零步。
+若进一步假设 $\cP=\cPSPACE$，由包含链 $\cP\subseteq\Sigma_k^{\cP}\subseteq\cPH\subseteq\cPSPACE=\cP$ 以及 $\cP\subseteq\Pi_k^{\cP}\subseteq\cPSPACE=\cP$，夹逼立得对一切 $k\ge 1$ 均有 $\Sigma_k^{\cP}=\Pi_k^{\cP}=\cP$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch12-5}]
-\textbf{推导中点法的粗略时间上界。}
+\textbf{(1) $k$-可着色性在 $\exists\mathrm{SO}$ 中}：在图词表 $\{E\}$ 上引入 $k$ 个一元关系 $C_1,\dots,C_k$ 代表颜色类，写出 $\exists\mathrm{SO}$ 语句
+\[
+  \exists C_1\cdots\exists C_k\;\Bigl[\forall x\Bigl(\bigvee_{i=1}^k C_i(x)\Bigr)
+  \land \forall x\forall y\Bigl(E(x,y)\to \bigwedge_{i=1}^k \neg(C_i(x)\land C_i(y))\Bigr)\Bigr],
+\]
+（允许顶点落入多个 $C_i$ 时任选其一仍保持相邻异色；若需严格划分再加 $\bigwedge_{i<j}\neg(C_i(x)\land C_j(x))$），精确刻画 $k$-可着色性。
 
-设 $N$ 个配置，每层至多 $2N$ 次子调用，深度 $\lceil\log_2 N\rceil$，总时间 $N^{O(\log N)}$ 乘局部检查开销，即 $2^{O(s^2)}$。
+\textbf{(2) 连通性不可由 $\mathrm{FO}$ 定义}：反设存在一阶句 $\varphi_{\mathrm{conn}}$ 在所有（含有限与无限）图中，至少对全部有限图精确刻画连通性；实则稍作加强，若存在 $\varphi_{\mathrm{conn}}$ 对任意图（甚至仅针对有限图）成立当且仅当图连通，考察扩充两个常元 $c,d$ 的一阶理论
+\[
+  \Gamma := \{\varphi_{\mathrm{conn}}\} \cup \{\neg\delta_m(c,d) : m\ge 0\},
+\]
+其中 $\delta_m(c,d)$ 为表达“$c$ 与 $d$ 之间存在长为 $m$ 的路径”的一阶公式（$\delta_0(c,d):= (c=d)$，$\delta_m(c,d):=\exists v_1\cdots\exists v_{m-1}(E(c,v_1)\land\dots\land E(v_{m-1},d))$）。对 $\Gamma$ 的任意有限子集 $\Gamma_0$，设其中出现的最大路径长为 $M$，取长 $M+1$ 的有限连通链图并将 $c,d$ 置为两端点即构成 $\Gamma_0$ 的有限模型！由一阶逻辑紧致性定理（第~10 章），$\Gamma$ 有模型 $\mathcal{M}$；但在 $\mathcal{M}$ 中 $c$ 与 $d$ 无任何有限路径相连故不连通，若仅限于有限图语义，也可直接用长 $2^{q+1}$ 圈 $C_{2^{q+1}}$ 与两个不交长 $2^q$ 圈 $C_{2^q}\sqcup C_{2^q}$ 作 $q$ 轮 Ehrenfeucht--Fra\"iss\'e 博弈：复制者总保持同构半径邻域，证明任何量词秩 $\le q$ 的 $\mathrm{FO}$ 句都无法区分二者，从而有限图连通性不在 $\mathrm{FO}$ 内。
 
-设递归参数 $k$ 表示允许至多 $2^k$ 步，检查所有中点的非递归开销至多为 $Na$，其中 $a$ 包含配置复制和合法性判断。
-则 $T(k)\le2NT(k-1)+Na$。
-展开得 $T(k)\le (2N)^k T(0)+Na\sum_{i<k}(2N)^i$。
-在空间 $s$ 至少为输入长度的对数且机器固定时，$N\le2^{O(s)}$，故 $k=O(s)$。
-两个子调用按次序执行，保存一个中点即可反复利用空间，每层开销 $O(s)$，总空间 $O(s^2)$。
-这解释了巨大时间成本与较小工作空间为何可以并存。
+\textbf{(3) 连通性在无序 $\mathrm{FO}(\mathrm{LFP})$ 中}：定义二元可达关系 $R(x,y) := [\mathrm{lfp}_{R,x,y}\,(x=y \lor E(x,y) \lor \exists z\,(R(x,z)\land E(z,y)))](x,y)$（$R$ 仅正出现），则连通性即 $\forall x\forall y\,R(x,y)$，完全无需内置线序。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch12-6}]
-\textbf{结合“用中点递归判断有向可达性”程序，加入回边后检查反向可达。}
+自包含 Rust 2021 程序实现 Savitch 中点递归统计与 Immerman--Szelepcs\'enyi 归纳计数核验如下：
 
-加入 $(4,1)$ 后从四到三经一、二共三步，所以第二层为真，第一层为假。
-零没有入边，四到零任意层都为假。
+\begin{rustcode}
+use std::collections::VecDeque;
+
+fn savitch_reach(
+    adj: &[Vec<usize>], u: usize, v: usize, k: usize,
+    calls: &mut usize,
+) -> bool {
+    *calls += 1;
+    if k == 0 {
+        return u == v || adj[u].contains(&v);
+    }
+    for w in 0..adj.len() {
+        if savitch_reach(adj, u, w, k - 1, calls)
+            && savitch_reach(adj, w, v, k - 1, calls)
+        {
+            return true;
+        }
+    }
+    false
+}
+
+// 模拟 Immerman-Szelepcsenyi 归纳计数: 逐轮精确算 $c_i$
+fn is_inductive_counts(
+    adj: &[Vec<usize>], s: usize,
+) -> (Vec<usize>, Vec<bool>) {
+    let n = adj.len();
+    let mut reach_i = vec![false; n];
+    reach_i[s] = true;
+    let mut counts = vec![1usize]; // $c_0 = 1$
+    for _step in 1..n {
+        let mut next_r = vec![false; n];
+        let mut c_next = 0usize;
+        for v in 0..n {
+            // 对应子程: 扫遍全部 $c_i$ 个可达点检验 v 是否可达
+            let mut seen = 0usize;
+            let mut hit = false;
+            for u in 0..n {
+                if reach_i[u] {
+                    seen += 1;
+                    if u == v || adj[u].contains(&v) {
+                        hit = true;
+                    }
+                }
+            }
+            assert_eq!(seen, *counts.last().unwrap());
+            if hit {
+                next_r[v] = true;
+                c_next += 1;
+            }
+        }
+        reach_i = next_r;
+        counts.push(c_next);
+    }
+    (counts, reach_i)
+}
+
+fn bfs_reach(adj: &[Vec<usize>], s: usize) -> Vec<bool> {
+    let mut vis = vec![false; adj.len()];
+    let mut q = VecDeque::new();
+    vis[s] = true;
+    q.push_back(s);
+    while let Some(u) = q.pop_front() {
+        for &v in &adj[u] {
+            if !vis[v] { vis[v] = true; q.push_back(v); }
+        }
+    }
+    vis
+}
+
+fn main() {
+    // 1. Savitch 中点法: 5 点有向链加回边 (4,1)
+    let g_loop = vec![
+        vec![1], vec![2], vec![3], vec![4], vec![1],
+    ];
+    let (mut c1, mut c2, mut c3) = (0, 0, 0);
+    let r43_k1 = savitch_reach(&g_loop, 4, 3, 1, &mut c1);
+    let r43_k2 = savitch_reach(&g_loop, 4, 3, 2, &mut c2);
+    let r40_k3 = savitch_reach(&g_loop, 4, 0, 3, &mut c3);
+    assert!(!r43_k1 && r43_k2 && !r40_k3);
+    println!("Savitch 4->3 k=1: {}, calls={}", r43_k1, c1);
+    println!("Savitch 4->3 k=2: {}, calls={}", r43_k2, c2);
+    println!("Savitch 4->0 k=3: {}, calls={}", r40_k3, c3);
+
+    // 2. Immerman-Szelepcsenyi 归纳计数: 双分量图
+    let g_disc = vec![
+        vec![1], vec![2], vec![3], vec![1], vec![5], vec![],
+    ];
+    let (counts, reach) = is_inductive_counts(&g_disc, 0);
+    let bfs = bfs_reach(&g_disc, 0);
+    assert_eq!(reach, bfs);
+    assert!(!reach[5]);
+    println!("IS counts c_0..c_5: {:?}", counts);
+    println!("Certify 0 -/-> 5: unreach={}", !reach[5]);
+}
+\end{rustcode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+Savitch 4->3 k=1: false, calls=8
+Savitch 4->3 k=2: true, calls=19
+Savitch 4->0 k=3: false, calls=374
+IS counts c_0..c_5: [1, 2, 3, 4, 4, 4]
+Certify 0 -/-> 5: unreach=true
+\end{verbatim}
+加入回边 $(4,1)$ 后，路径 $4\to 1\to 2\to 3$ 恰长 $3$ 步，故 $k=1$（至多 $2$ 步）返回假而 $k=2$（至多 $4$ 步）返回真；顶点 $0$ 无入边，在 $k=3$ 时 Savitch 需穷举全部中点组合，调用数飙升至 $374$ 次（印证 $2^{O(s^2)}$ 时间与 $O(s^2)$ 空间的权衡）。在双分量图上，归纳计数精确给出 $[1,2,3,4,4,4]$ 并在核验全部 $c_5=4$ 个可达点后确证 $5$ 不可达，与 BFS 结果完全一致。
 \end{solution}
-
-\begin{pythoncode}
-E = {(0,1),(1,2),(2,3),(3,4),(4,1)}
-def reach(u,v,k):
-    if not k:
-        return u==v or (u,v) in E
-    return any(reach(u,w,k-1) and reach(w,v,k-1)
-               for w in range(5))
-assert reach(4,3,2) and not reach(4,3,1)
-assert not reach(4,0,3)
-\end{pythoncode}

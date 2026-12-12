@@ -1,208 +1,500 @@
-\chapter{熵、信道容量与纠错码}\label{ch:18}
+% ============================================================================
+% 第 18 章：信息论、信源/信道编码与现代纠错码
+% ============================================================================
+\chapter{信息论、信源/信道编码与现代纠错码}\label{ch:18}
 
-\begin{intuition}
-通信时既希望消除多余比特，又希望加进足够的冗余。
-前者利用信源的不均匀性，后者对付信道的不可靠性。
-把消息先压缩再编码，就能分别衡量两种代价。
+\begin{intuition}[冗余的压缩与重构：通信数学的双重极限]
+可靠通信面临一对表面矛盾的工程诉求：信源编码试图挤干消息中多余的统计相关性，把表示长度压至极限；信道编码则主动注入受控的代数或图结构冗余，使接收端能在噪声侵蚀后还原原文。信息论与编码理论在三条互补战线上刻画了这两类极限：
+\begin{enumerate}
+  \item \textbf{随机噪声下的信息论极限（Shannon 范式）}：无记忆信源的不可压缩下界由 Shannon 熵 $H(X)$ 决定，而无记忆信道可靠传输的速率上界由互信息最大值——信道容量 $C=\max I(X;Y)$——精确锁定。高维大数定律（渐近均分性）保证随机典型序列几乎占满全部概率质量。
+  \item \textbf{最坏对抗噪声下的代数几何（Hamming 范式）}：当错误由最坏敌手而非随机噪声注入时，纠错能力受最小距离 $d$ 支配。Reed--Solomon 码借有限域多项式求值达到 Singleton 上界；Berlekamp--Welch 线性化在 $d/2$ 半径内高效唯一译码，而 Guruswami--Sudan 二元重数插值以允许输出有界候选列表为代价，一举突破 $d/2$ 屏障直抵 $1-\sqrt{R}$。
+  \item \textbf{逼近容量的现代图码与极化构造}：LDPC 稀疏奇偶校验码借助 Tanner 图上的局部信念传播逼近 Shannon 极限；Polar 码则利用递归线性变换诱导的鞅极化现象，首次给出可严格证明达容且 $O(N\log N)$ 译码的显式构造；而局部可译码进一步追问“仅读常数个坐标能否恢复单个信息位”。
+\end{enumerate}
+本章贯通信息论与现代代数、图论纠错码，并在 Python (NumPy) 中实现 $\F_{257}$ Reed--Solomon 满载译码与 LDPC 信念传播实验。
 \end{intuition}
 
-\section{码与距离}\label{sec:ch18-coding}
+% ----------------------------------------------------------------------------
+\section{Shannon 熵、无损压缩与信道容量编码定理}\label{sec:ch18-shannon}
+% ----------------------------------------------------------------------------
 
-\begin{definition}[码与距离]\label{def:ch18-coding}\idxtarget{idx:ch18-coding}
-在 $q$ 元字母表的长 $n$ 字中取子集 $C$。
-两字不同位置数称为 Hamming 距离，最小距离 $d$ 在不同码字间取最小。
-\idxtarget{idx:ch18-linear-code}线性码是有限域上的子空间，此时 $d$ 为非零码字的最小重量。
+信息论以概率分布的不确定度为核心不变量。约定本章所有对数 $\log$ 均以 $2$ 为底（单位：比特），且连续延拓 $0\log 0 := 0$。
+
+\begin{definition}[Shannon 熵、相对熵与互信息]\label{def:ch18-entropy}\idxtarget{idx:ch18-shannon-entropy}
+设离散随机变量 $X,Y$ 取值于有限集 $\mathcal{X},\mathcal{Y}$，联合分布为 $p(x,y)$，边缘分布为 $p(x), p(y)$。定义 $X$ 的\term{Shannon 熵}、条件熵、相对熵（Kullback--Leibler 散度）与\term{互信息}分别为
+\begin{align*}
+  H(X) &:= -\sum_{x\in\mathcal{X}} p(x)\log p(x), \\
+  H(X\mid Y) &:= -\sum_{x,y} p(x,y)\log p(x\mid y), \\
+  D_{\mathrm{KL}}(p\|q) &:= \sum_{x\in\mathcal{X}} p(x)\log\frac{p(x)}{q(x)}, \\
+  I(X;Y) &:= H(X) - H(X\mid Y) = D_{\mathrm{KL}}\bigl(p(x,y)\,\|\,p(x)p(y)\bigr).
+\end{align*}
+对 $p\in[0,1]$，记二元熵函数 $h_2(p):=-p\log p-(1-p)\log(1-p)$；对 $q\ge 2$ 元字母表与 $x\in[0,1]$，记 $q$-元熵函数 $H_q(x) := x\log_q(q-1) - x\log_q x - (1-x)\log_q(1-x)$。
 \end{definition}
 
-\begin{theorem}[球界与穿孔界]\label{thm:ch18-coding}
-取 $t=\lfloor(d-1)/2\rfloor$。
-\idxtarget{idx:ch18-unique-decoding}半径 $t$ 的球内可以唯一译码，并有 $|C|\sum_{j=0}^{t}\binom nj(q-1)^j\le q^n$，以及 $|C|\le q^{n-d+1}$。
+由 $\ln u \le u-1$（$u>0$，当且仅当 $u=1$ 取等），立得 Gibbs 不等式 $D_{\mathrm{KL}}(p\|q) = -\frac{1}{\ln 2}\sum_{p(x)>0} p(x)\ln\frac{q(x)}{p(x)} \ge \frac{1}{\ln 2}\sum_{p(x)>0}\bigl(p(x)-q(x)\bigr) \ge 0$，从而 $I(X;Y)\ge 0$ 且 $H(X)\le \log|\mathcal{X}|$。无损定长或变长压缩要求拼接后的比特流可无歧义切分，其中最简明的一类是\term{前缀码}\idxtarget{idx:ch18-prefix-code}（prefix code）：没有任何码字是另一码字的真前缀（等价于将各码字置于完全二叉树的互不为祖先的叶节点上）。
+
+\begin{theorem}[Kraft 不等式与 Shannon 信源编码定理]\label{thm:ch18-kraft-source}\idxtarget{idx:ch18-kraft-inequality}
+设信源符号集 $\mathcal{X}=\{1,\dots,m\}$ 的概率分布为 $p=(p_1,\dots,p_m)$（$p_i>0$）。
+\begin{enumerate}
+  \item \textbf{Kraft 不等式}：存在码长为 $(\ell_1,\dots,\ell_m)\in\N_+^m$ 的二元前缀码，当且仅当
+  \begin{equation}\label{eq:ch18-kraft}
+    \sum_{i=1}^{m} 2^{-\ell_i} \le 1.
+  \end{equation}
+  \item \textbf{无损压缩极限}：任意二元前缀码的平均码长 $L := \sum_{i=1}^m p_i \ell_i$ 满足 $L \ge H(X)$；且存在二元前缀码满足 $H(X) \le L < H(X) + 1$。对 $N$ 个独立同分布符号联合编码，最优平均每符号码长 $L_N/N$ 满足 $H(X)\le L_N/N < H(X)+1/N\to H(X)$。
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
-若一点属于两个球，三角不等式给中心距离至多 $2t<d$，矛盾。
-一个球按改动位置数分层计数，所有球大小之和不超过空间大小。
-再删去任意 $d-1$ 位，不同码字仍不同，故向剩下坐标的投影单射，得到 Singleton 界。
+(1) 设存在二元前缀码，记最大码长 $\ell_{\max}=\max_i \ell_i$。在深度 $\ell_{\max}$ 的完全二叉树（共有 $2^{\ell_{\max}}$ 个底层叶）中，长为 $\ell_i$ 的码字节点恰覆盖 $2^{\ell_{\max}-\ell_i}$ 个底层叶。前缀性质保证各码字覆盖的底层叶两两不相交，故 $\sum_{i=1}^m 2^{\ell_{\max}-\ell_i}\le 2^{\ell_{\max}}$，两端除以 $2^{\ell_{\max}}$ 即得 \eqref{eq:ch18-kraft}。反之，若 \eqref{eq:ch18-kraft} 成立，将码长升序排列 $\ell_1\le\dots\le\ell_m$，令 $c_i := \sum_{j=1}^{i-1} 2^{-\ell_j}\in[0,1)$；因 $2^{\ell_i} c_i$ 为整数，取 $c_i$ 的前 $\ell_i$ 位二进制小数作为第 $i$ 个码字，它们对应 $[0,1)$ 中两两不相交的二进区间 $[c_i, c_i+2^{-\ell_i})$，故构成合法前缀码。
+
+(2) 设 $K := \sum_{i=1}^m 2^{-\ell_i}\le 1$，定义辅助分布 $q_i := 2^{-\ell_i}/K$。则 $\ell_i = -\log q_i - \log K$，于是
+\[
+  L - H(X) = \sum_{i=1}^m p_i \log\frac{p_i}{q_i} - \log K
+  = D_{\mathrm{KL}}(p\|q) + \log\frac{1}{K} \ge 0.
+\]
+对可达性，取 Shannon 码长 $\ell_i := \lceil -\log p_i \rceil$，则 $2^{-\ell_i}\le p_i$，故 $\sum_i 2^{-\ell_i}\le \sum_i p_i = 1$，由 (1) 存在对应前缀码；且 $\ell_i < -\log p_i + 1$ 推出 $L < H(X)+1$。对 $N$ 联符号块 $X^N$，$H(X^N)=N H(X)$，除以 $N$ 即得渐近极限。
 \end{proof}
 
-\section{多项式求值码}\label{sec:ch18-coding-1}
+\begin{proposition}[Huffman 贪心编码的最优性]\label{prop:ch18-huffman}
+设信源概率按降序排列为 $p_1\ge p_2\ge\dots\ge p_m > 0$（$m\ge 2$）。将最轻两符号合并为权 $p_{m-1}+p_m$ 的新符号，递归构造 $m-1$ 元最优前缀码树，再把合并叶分裂为原两符号的一对兄弟叶（码长各增 $1$），所得二元前缀码在所有 $m$ 元前缀码中使平均码长 $\sum_{i=1}^m p_i\ell_i$ 达到全局最小。
+\end{proposition}
 
-取 $1\le k\le n$，选域上 $n$ 个不同点，发送次数小于 $k$ 的多项式在这些点的值。
-不同多项式之差最多有 $k-1$ 个根，故距离至少 $n-k+1$，穿孔界迫使取等。
-\idxtarget{idx:ch18-erasure}已知擦除位置时任意 $k$ 点可插值。
-\idxtarget{idx:ch18-error-locator-polynomial}未知位置时可同时寻找错误定位多项式 $E$ 与 $Q=Ef$，令 $Q(x_i)=E(x_i)y_i$，便把非线性问题改成线性方程。
+\begin{proof}
+对 $m$ 归纳；$m=2$ 时 $\{0,1\}$ 显然最优。设 $m\ge 3$，任取一棵最优前缀码树 $T^*$：
+\begin{enumerate}
+  \item $T^*$ 必无仅含单子的内部节点（否则将该子节点上提一层，所有后代叶深度减 $1$，总平均码长严格下降）。故最深层 $\ell_{\max}$ 至少有一对兄弟叶，设为符号 $u,v$。
+  \item 若 $\{u,v\}\neq\{m-1,m\}$，则有 $p_u\ge p_{m-1}, p_v\ge p_m$（必要时互换 $u,v$）且 $\ell_u=\ell_v=\ell_{\max}\ge \max(\ell_{m-1},\ell_m)$。将 $u$ 与 $m-1$、$v$ 与 $m$ 在树中互换位置，平均码长变化量 $(p_{m-1}-p_u)(\ell_{\max}-\ell_{m-1}) + (p_m-p_v)(\ell_{\max}-\ell_m)\le 0$，故存在一棵最优树 $T^{**}$ 使 $m-1$ 与 $m$ 恰为最深层的兄弟叶。
+  \item 将 $T^{**}$ 中 $m-1$ 与 $m$ 的公共父节点收缩为权 $p_{m-1}+p_m$ 的新叶，得 $m-1$ 元树 $T'$，其平均码长满足 $L(T^{**}) = L(T') + (p_{m-1}+p_m)$。由于常数项 $p_{m-1}+p_m$ 与树形无关，由归纳假设 $T'$ 为 $m-1$ 元最优树即迫使展开后的树全局最优。
+\end{enumerate}
+\end{proof}
 
-\section{前缀码与信源熵}\label{sec:ch18-coding-2}
+\begin{example}[三符号信源的单符号与双符号分块 Huffman 压缩]\label{ex:ch18-huffman}
+设独立同分布信源取值 $\{A,B,C\}$，概率为 $(0.6, 0.3, 0.1)$，信源熵为 $H(X) = -0.6\log 0.6 - 0.3\log 0.3 - 0.1\log 0.1 \approx 1.2955\text{ bit}$。单符号最优 Huffman 码为 $A\mapsto 0, B\mapsto 10, C\mapsto 11$，平均码长 $1.40\text{ bit}$（冗余 $0.1045\text{ bit}$）。若每两个符号合并编码，全部 $9$ 个符号对的百分权重依次为 $(36, 18, 6, 18, 9, 3, 6, 3, 1)$；Huffman 反复合并两最小权，历次产生的内部节点权依次为 $4, 7, 12, 16, 28, 36, 64, 100$，总加权码长为各内部节点权和 $267$（即每对平均 $2.67\text{ bit}$），折合单符号平均码长降至 $1.335\text{ bit}$，单符号冗余已削减逾六成。
+\end{example}
 
-\idxtarget{idx:ch18-prefix-code}二元前缀码的叶子对应不交二进区间，故 $K=\sum 2^{-\ell_i}\le1$。
-用 $q_i=2^{-\ell_i}/K$ 写平均长度为 $H(p)+D(p\|q)-\log_2 K$，其中 $H=-\sum p_i\log_2p_i$，散度非负。
-取长度为 $-\log_2p_i$ 的上整可使平均小于熵加一，零概率项略去。
+转向含噪信道。一个\term{离散无记忆信道}（DMC）由输入字母表 $\mathcal{X}$、输出字母表 $\mathcal{Y}$ 与转移概率矩阵 $W(y\mid x)$ 定义，其 $n$ 次独立使用满足 $W^n(y^n\mid x^n)=\prod_{i=1}^n W(y_i\mid x_i)$。最核心的两类二元信道是：以概率 $p\in[0,1/2)$ 独立翻转每比特的\term{二元对称信道}\idxtarget{idx:ch18-binary-symmetric-channel} $\mathrm{BSC}_p$，以及以概率 $\varepsilon\in[0,1)$ 独立将每比特变为未知符号 $\perp$（\term{擦除}\idxtarget{idx:ch18-erasure}，erasure）的二元擦除信道 $\mathrm{BEC}_\varepsilon$。高维独立随机序列的测度集中由下述引理刻画。
 
-\section{典型错误与最坏错误}\label{sec:ch18-coding-3}
+\begin{lemma}[渐近均分性（AEP）与典型集]\label{lem:ch18-aep}\idxtarget{idx:ch18-aep}
+设 $X_1,\dots,X_n\stackrel{\mathrm{i.i.d.}}{\sim} p$，$H=H(X_1)$。对任意 $\varepsilon>0$，定义 $\varepsilon$-典型集
+\[
+  A_\varepsilon^{(n)} := \Bigl\{x^n\in\mathcal{X}^n : 2^{-n(H+\varepsilon)} \le p(x^n) \le 2^{-n(H-\varepsilon)}\Bigr\}.
+\]
+则当 $n\to\infty$ 时：(1) $\Prob(X^n\in A_\varepsilon^{(n)})\to 1$；(2) $|A_\varepsilon^{(n)}|\le 2^{n(H+\varepsilon)}$；(3) 对充分大的 $n$ 有 $|A_\varepsilon^{(n)}|\ge (1-\varepsilon)2^{n(H-\varepsilon)}$。
+\end{lemma}
 
-\idxtarget{idx:ch18-binary-symmetric-channel}无记忆二元对称信道独立以概率 $p$ 翻转。
-互信息为输出熵减去二元熵 $h_2(p)$，均匀输入使输出熵为一，容量为 $1-h_2(p)$。
-\idxtarget{idx:ch18-channel-coding-theorem}信道编码定理保证低于容量的速率可使平均错误率趋零。
-\idxtarget{idx:ch18-list-decoding}列表译码则允许返回有界多个候选，越过唯一译码半径时仍有意义。
+\begin{proof}
+记 $Z_i := -\log p(X_i)$，则 $Z_1,\dots,Z_n$ 独立同分布且 $\E[Z_i]=H$、$\Var(Z_i)<\infty$。由弱大数定律，$-\frac{1}{n}\log p(X^n) = \frac{1}{n}\sum_{i=1}^n Z_i \xrightarrow{\Prob} H$，等价于 $\Prob\bigl(\bigl|-\frac{1}{n}\log p(X^n)-H\bigr|\le\varepsilon\bigr)\to 1$，即 (1)。对于 (2)，$1 \ge \sum_{x^n\in A_\varepsilon^{(n)}} p(x^n) \ge |A_\varepsilon^{(n)}|\cdot 2^{-n(H+\varepsilon)}$，立得 $|A_\varepsilon^{(n)}|\le 2^{n(H+\varepsilon)}$。对充分大的 $n$ 使 $\Prob(A_\varepsilon^{(n)})\ge 1-\varepsilon$，同理 $1-\varepsilon \le \sum_{x^n\in A_\varepsilon^{(n)}} p(x^n) \le |A_\varepsilon^{(n)}|\cdot 2^{-n(H-\varepsilon)}$，即得 (3)。
+\end{proof}
 
-\section{从共轭零点到代数曲线}\label{sec:ch18-coding-4}
+AEP 揭示出：尽管噪声空间共有 $2^n$ 个二元串，但 $\mathrm{BSC}_p$ 产生的错误向量 $e^n$ 几乎必然落在以发送码字为中心、体积约 $2^{n h_2(p)}$ 的典型球壳内。只要码字总数 $2^{Rn}$ 远小于总空间与噪声球体积之比 $2^{n(1-h_2(p))}$，随机码的噪声球便几乎互不碰撞。
 
-长度 $n$ 与 $q$ 互素时，在扩域中取 $n$ 次本原根 $\alpha$。
-系数在 $\mathbb F_q$ 的多项式若在 $\alpha^j$ 处为零，在 $\alpha^{qj}$ 处也为零。
-反复乘 $q$ 模 $n$ 得到分圆陪集。
-二元长七时指数一带出二、四。
-BCH 码令连续 $\delta-1$ 个幂为零点。
-若非零字重量 $w<\delta$，取前 $w$ 个校验，得到由互异非零定位元组成的 Vandermonde 系统，列再乘非零因子，迫使全部非零系数为零，矛盾。
-更一般地，卷三第 13 章的曲线上取与除子 $G$ 支撑不交的 $n$ 个有理点。
-若 $\deg G<n$，则 $L(G)$ 中非零函数至多在 $\deg G$ 个求值点上消失，故代数几何码的距离至少 $n-\deg G$，维数由 Riemann–Roch 给下界 $\deg G+1-g$。
+\begin{theorem}[Shannon 信道编码定理（$\mathrm{BSC}_p$ 随机编码可达性）]\label{thm:ch18-shannon-coding}\idxtarget{idx:ch18-channel-coding-theorem}
+设 $\mathrm{BSC}_p$ 的翻转概率满足 $0\le p < 1/2$，其信道容量为 $C = 1 - h_2(p)$。
+\begin{enumerate}
+  \item \textbf{可达性}：对任意速率 $R < 1-h_2(p)$，存在 $\gamma>0$ 与块长趋于无穷的编码-译码对 $(E_n:\{0,1\}^{\lfloor Rn\rfloor}\to\{0,1\}^n,\, D_n:\{0,1\}^n\to\{0,1\}^{\lfloor Rn\rfloor})$，使得对\emph{每一个}消息 $m$，最大译码错误率满足 $\Prob_{e\sim\mathrm{BSC}_p}\bigl(D_n(E_n(m)\oplus e)\neq m\bigr)\le 2^{-\gamma n}$。
+  \item \textbf{逆定理}：对任意 DMC，其容量为 $C = \max_{p_X} I(X;Y)$（对 $\mathrm{BSC}_p$ 恰为 $1-h_2(p)$，对 $\mathrm{BEC}_\varepsilon$ 为 $1-\varepsilon$）。若速率 $R > C$，则任意编码方案的平均译码错误率下界有正数常数，不可能随 $n\to\infty$ 趋于 $0$。
+\end{enumerate}
+\end{theorem}
 
-\section{从唯一解到候选列表}\label{sec:ch18-coding-5}
+\begin{proof}
+这里给出 $\mathrm{BSC}_p$ 可达性的完整随机编码与剔除证明。因 $R < 1-h_2(p)$ 且 $h_2$ 在 $[0,1/2]$ 连续严增，可取 $\eta>0$ 使 $p+\eta < 1/2$ 且 $R' := R + \frac{1}{n}$ 满足 $\delta := 1 - h_2(p+\eta) - R > 0$。令 $M := 2^{\lfloor Rn\rfloor}$。
 
-对接收点 $(x_i,y_i)$ 构造非零二元多项式 $Q$，给 $X,Y$ 分别赋权一和 $k-1$。
-若加权次数至多 $D$，代入次数小于 $k$ 的 $f$ 后，单变量次数至多 $D$。
-令 $Q$ 在每个接收点的消失重数至少 $s$，可通过消去局部展开中总次数小于 $s$ 的项施加线性约束。
-若 $f$ 在 $a$ 个位置吻合且 $as>D$，则 $Q(X,f(X))$ 恒为零，故 $Y-f(X)$ 是因子。
-Guruswami–Sudan 方法用未知单项式数大于 $ns(s+1)/2$ 来保证存在非零解，再分解并筛选候选码字。
+\textbf{第一步（随机码本与典型球译码）}：独立均匀地从 $\{0,1\}^n$ 中抽取 $2M$ 个码字构成随机码本 $\mathcal{C}=\{c_1,\dots,c_{2M}\}$。给定接收字 $y\in\{0,1\}^n$，译码器 $D$ 检查半径 $r := \lfloor (p+\eta)n \rfloor$ 的 Hamming 球 $B_2(y, r)$ 内是否恰好落有唯一码字 $c_j$；若是则输出 $j$，否则报错。
 
-\section{稀疏校验、极化与局部读取}\label{sec:ch18-coding-6}
+\textbf{第二步（计算期望平均错误率）}：固定消息 $j$，设发送 $c_j$ 后叠加噪声 $e\sim\mathrm{BSC}_p$ 得 $y=c_j\oplus e$。译码失败仅有两种可能：事件 $F_1 := \{\mathrm{wt}(e) > r\}$（真实码字落出典型球），或事件 $F_2 := \{\exists i\neq j,\ c_i\in B_2(y, r)\}$（另一随机码字撞入该球）。由 Hoeffding 不等式，$\Prob(F_1) \le e^{-2\eta^2 n}$。对于 $F_2$，因 $c_i$（$i\neq j$）与 $y=c_j\oplus e$ 相互独立且均匀分布于 $\{0,1\}^n$，结合标准熵界 $|B_2(y, r)| = \sum_{w=0}^r \binom{n}{w} \le 2^{n h_2(p+\eta)}$（验证：$1 = (q+1-q)^n \ge \sum_{w=0}^r \binom{n}{w} q^w(1-q)^{n-w} \ge q^r(1-q)^{n-r}|B_2(y,r)|$，取 $q=r/n\le p+\eta$ 即得），联合界给出
+\[
+  \Prob(F_2) \le \sum_{i\neq j}\frac{|B_2(y,r)|}{2^n}
+  < 2M \cdot 2^{n(h_2(p+\eta)-1)}
+  \le 2\cdot 2^{-\delta n}.
+\]
+于是随机码本关于均匀消息的平均错误率期望满足
+\[
+  \E_{\mathcal{C}}\!\left[\frac{1}{2M}\sum_{j=1}^{2M} P_{\mathrm{err}}(j;\mathcal{C})\right]
+  \le e^{-2\eta^2 n} + 2\cdot 2^{-\delta n} =: \varepsilon_n.
+\]
 
-在擦除信道上，LDPC 的 Tanner 图把变量连到它参与的奇偶约束。
-只剩一个未知量的校验可以补回该位并通知相邻校验。
-若所有剩余校验至少邻接两个未知位，迭代就停在停止集上。
-对擦除率 $\epsilon$ 的两路独立信道，极化变换发送 $u_1+u_2,u_2$。
-先解第一位需要两路都好，擦除率为 $2\epsilon-\epsilon^2$。
-已知第一位再解第二位，只要一路好即可，擦除率为 $\epsilon^2$。
-平均不变，差异增加。
-局部可译码关心读取一个消息位的查询量，例如在字符码中用随机 $x$ 与 $x+e_i$ 的符号乘积即可还原第 $i$ 位，错误比例为 $\epsilon$ 时失败概率至多 $2\epsilon$。
+\textbf{第三步（存在性与剔除转最坏消息界）}：由概率方法，必存在某个确定性码本 $\mathcal{C}^*$ 使平均错误率 $\frac{1}{2M}\sum_{j=1}^{2M} P_{\mathrm{err}}(j;\mathcal{C}^*)\le \varepsilon_n$。按 $P_{\mathrm{err}}(j;\mathcal{C}^*)$ 从小到大排序并仅保留前半部分共 $M$ 个最佳码字：若其中最大错误率超过 $2\varepsilon_n$，则后半部分全部 $M$ 个码字错误率皆超过 $2\varepsilon_n$，导致总平均大于 $\frac{1}{2}\cdot 2\varepsilon_n=\varepsilon_n$，矛盾！故留下的 $M=2^{\lfloor Rn\rfloor}$ 个码字满足对\emph{每个}消息 $j$ 均有 $P_{\mathrm{err}}(j)\le 2\varepsilon_n \le 2^{-\gamma n}$（取 $\gamma < \min(\delta, 2\eta^2/\ln 2)$ 即可）。一般 DMC 的可达性将 Hamming 球替换为联合典型集，而逆定理通过 Fano 不等式 $H(M\mid Y^n)\le h_2(P_e)+P_e\log|\mathcal{M}|$ 与数据处理不等式 $I(M;Y^n)\le n C$ 立得 $P_e\to 0\implies R\le C$。
+\end{proof}
 
-\section{构造与检验}\label{sec:ch18-coding-check}
+% ----------------------------------------------------------------------------
+\section{线性码、经典界、Reed--Solomon 译码与代数几何码}\label{sec:ch18-linear-rs-ag}
+% ----------------------------------------------------------------------------
 
+Shannon 定理刻画了随机噪声极限，却无法直接防范最坏对抗错误，也不提供高效构造性译码器。代数编码理论以组合距离与有限域结构直面最坏错误模型。
 
-\begin{pitfall}[擦除与错误]
-两字相距三，已知两处擦除仍可区分，但两个未知错误可能将接收字推得更靠近另一中心。
+\begin{definition}[分组码、最小距离与线性码]\label{def:ch18-linear-code}\idxtarget{idx:ch18-coding}\idxtarget{idx:ch18-linear-code}
+设 $\Sigma$ 为 $q$ 元字母表。块长 $n$ 的\term{分组码}是子集 $C\subseteq \Sigma^n$，其\term{码率}为 $R(C):=\frac{\log_q |C|}{n}$。两字 $u,v\in\Sigma^n$ 的\term{Hamming 距离}为不同坐标数 $\Delta(u,v):=|\{i : u_i\neq v_i\}|$；码 $C$ 的\term{最小距离}为 $d(C):=\min_{c\neq c'\in C}\Delta(c,c')$，相对距离为 $\delta(C):=d(C)/n$。当 $\Sigma=\F_q$ 且 $C\le \F_q^n$ 是 $k$ 维线性子空间时，称 $C$ 为 $[n,k,d]_q$ \term{线性码}；若行满秩矩阵 $G\in\F_q^{k\times n}$ 的行空间为 $C$，称 $G$ 为\term{生成矩阵}；若行满秩矩阵 $H\in\F_q^{(n-k)\times n}$ 满足 $C=\Ker(H)$，称 $H$ 为\term{校验矩阵}（且 $GH^\top = 0$）。线性码的最小距离等于非零码字的最小 Hamming 重量 $\mathrm{wt}(c):=\Delta(c,0)$。
+\end{definition}
+
+在最坏错误模型下，码率 $R$ 与相对距离 $\delta$ 的权衡由下述三大经典界框定。
+
+\begin{theorem}[唯一译码半径、Hamming 界、Singleton 界与 GV 存在界]\label{thm:ch18-bounds}\idxtarget{idx:ch18-unique-decoding}\idxtarget{idx:ch18-singleton-gv-bound}
+设 $C\subseteq\Sigma^n$（$|\Sigma|=q$）最小距离为 $d$，记 $q$ 元 Hamming 球体积 $V_q(n,r):=\sum_{j=0}^r \binom{n}{j}(q-1)^j$。
+\begin{enumerate}
+  \item \textbf{唯一译码与 Hamming 界}：令 $t := \lfloor (d-1)/2\rfloor$，则码 $C$ 能唯一纠正任意至多 $t$ 个最坏错误（同时能唯一恢复任意至多 $d-1$ 处已知擦除），且满足球装填界 $|C|\cdot V_q(n,t)\le q^n$（渐近形式 $R \le 1 - H_q(\delta/2)$）。
+  \item \textbf{Singleton 界}：$|C|\le q^{n-d+1}$（对线性码即 $k \le n - d + 1$，渐近形式 $R + \delta \le 1$）。取等的码称为\term{极大距离可分码}（MDS 码）。
+  \item \textbf{Gilbert--Varshamov（GV）界}：对任意 $0\le \delta < 1-1/q$，存在码率满足 $R \ge 1 - H_q(\delta) - o(1)$、相对距离至少为 $\delta$ 的 $q$ 元码（当 $q$ 为素数幂时存在线性码）。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 若某接收字 $y$ 同时落入两不同码字 $c,c'$ 的半径 $t$ 闭球，由三角不等式得 $\Delta(c,c')\le \Delta(c,y)+\Delta(y,c')\le 2t < d$，矛盾！故所有半径 $t$ 球两两不相交，体积之和不超过总空间 $q^n$。类似地，删去任意 $d-1$ 个擦除位后，两不同码字在剩余 $n-d+1$ 位上必有至少一处不同，故可唯一区分。
+
+(2) 将每个码字向其前 $n-d+1$ 个坐标投影 $\pi:\Sigma^n\to\Sigma^{n-d+1}$。因不同码字至少在 $d$ 处相异，删去后 $d-1$ 位后投影仍严格不同，故 $\pi|_C$ 单射，立得 $|C|\le q^{n-d+1}$。
+
+(3) 贪心构造：从 $C=\emptyset$ 出发，只要存在 $v\in\Sigma^n$ 满足对一切 $c\in C$ 皆有 $\Delta(v,c)\ge d$，便将 $v$ 并入 $C$。终止时任意 $v\in\Sigma^n$ 必与某 $c\in C$ 距离至多 $d-1$，即 $\Sigma^n = \bigcup_{c\in C} B_q(c, d-1)$，从而 $|C|\cdot V_q(n, d-1)\ge q^n$。利用 $q$ 元球体积熵上界 $V_q(n, \delta n)\le q^{n H_q(\delta)}$（对 $\delta \le 1-1/q$），立得 $|C|\ge q^{n(1-H_q(\delta))}$，即 $R\ge 1-H_q(\delta)$。对于线性码：均匀随机抽取 $G\in\F_q^{k\times n}$（$k=\lfloor n(1-H_q(\delta)-\varepsilon)\rfloor$），对任一非零消息 $m\in\F_q^k\setminus\{0\}$，码字 $mG$ 在 $\F_q^n$ 中均匀分布，故 $\Prob(\mathrm{wt}(mG) < \delta n) = V_q(n,\delta n-1)/q^n \le q^{-n(1-H_q(\delta))}$；对全部 $q^k-1$ 个非零消息取联合界，失败概率至多 $q^k \cdot q^{-n(1-H_q(\delta))} \le q^{-\varepsilon n} < 1$，故高概率得到满足 GV 界的线性码。
+\end{proof}
+
+有限域多项式求值提供了最著名的一族显式 MDS 码，其代数结构直接衔接第~17 章的求值变换。
+
+\begin{definition}[Reed--Solomon 码]\label{def:ch18-rs}\idxtarget{idx:ch18-reed-solomon}
+设 $q$ 为素数幂，$1\le k\le n\le q$，选定 $\F_q$ 中 $n$ 个互异求值点 $\alpha_1,\dots,\alpha_n$。定义\term{Reed--Solomon 码} $\mathrm{RS}_q[n,k]$ 为次数小于 $k$ 的多项式在这些点上的求值像：
+\[
+  \mathrm{RS}_q[n,k] := \Bigl\{\bigl(f(\alpha_1),\dots,f(\alpha_n)\bigr) : f\in\F_q[X],\ \deg f < k\Bigr\}.
+\]
+因任意非零次数小于 $k$ 的多项式至多有 $k-1$ 个根，故非零码字至少有 $n-(k-1)=n-k+1$ 个非零坐标；结合 Singleton 界，必有 $d = n-k+1$，即 $\mathrm{RS}_q[n,k]$ 精确达到 MDS 界。
+\end{definition}
+
+Reed--Solomon 码在至多 $e = \lfloor (n-k)/2\rfloor$ 个未知错误下的高效唯一译码，由 Berlekamp--Welch 线性化算法优雅完成。
+
+\begin{theorem}[Berlekamp--Welch 唯一译码算法]\label{thm:ch18-bw}
+在 $\mathrm{RS}_q[n,k]$ 上发送码字 $\bigl(f(\alpha_i)\bigr)_{i=1}^n$（$\deg f < k$），收到字 $y=(y_1,\dots,y_n)$ 且错误数 $\Delta(y, f)\le e$，其中 $e < (n-k+1)/2$（等价于 $n \ge k + 2e$）。考虑关于多项式对 $(E, Q)$ 的线性方程组：要求 $E(X)$ 为首一（最高次系数为 $1$）$e$ 次多项式，$\deg Q \le k + e - 1$，且满足
+\begin{equation}\label{eq:ch18-bw-sys}
+  Q(\alpha_i) = y_i E(\alpha_i), \qquad i = 1, 2, \dots, n.
+\end{equation}
+则：(1) 方程组 \eqref{eq:ch18-bw-sys} 必存在非平凡解；(2) 对其\emph{任意}解 $(E, Q)$，必有 $E(X)\mid Q(X)$ 且商多项式恰好满足 $Q(X)/E(X) = f(X)$。整个算法在 $O(n^3)$ 次 $\F_q$ 运算内完成（利用快速算法可进一步降至 $\widetilde{O}(n)$）。
+\end{theorem}
+
+\begin{proof}
+(1) \textbf{真实解的存在性}：设真实错误位置集合为 $S:=\{i : y_i\neq f(\alpha_i)\}$，令 $t := |S|\le e$。构造\term{错误定位多项式}\idxtarget{idx:ch18-error-locator-polynomial}（error locator polynomial）
+\[
+  E^*(X) := X^{e-t}\prod_{i\in S}(X - \alpha_i), \qquad Q^*(X) := f(X)E^*(X).
+\]
+显然 $E^*$ 为首一 $e$ 次多项式且 $\deg Q^* \le (k-1)+e = k+e-1$。对任意 $i\in\{1,\dots,n\}$：若 $i\in S$，则 $E^*(\alpha_i)=0$，故 $Q^*(\alpha_i)=0=y_i E^*(\alpha_i)$；若 $i\notin S$，则 $y_i=f(\alpha_i)$，仍有 $Q^*(\alpha_i)=f(\alpha_i)E^*(\alpha_i)=y_i E^*(\alpha_i)$。故 $(E^*, Q^*)$ 满足 \eqref{eq:ch18-bw-sys}。
+
+(2) \textbf{任意解的比值唯一性}：设 $(E, Q)$ 为 \eqref{eq:ch18-bw-sys} 的任意解，考察多项式 $R(X) := Q(X)E^*(X) - Q^*(X)E(X)$。一方面，其次数上界为
+\[
+  \deg R \le \max(\deg Q + \deg E^*,\, \deg Q^* + \deg E) \le k + 2e - 1.
+\]
+另一方面，对每个 $i=1,\dots,n$，代入 \eqref{eq:ch18-bw-sys} 得
+\[
+  R(\alpha_i) = Q(\alpha_i)E^*(\alpha_i) - Q^*(\alpha_i)E(\alpha_i)
+  = y_i E(\alpha_i)E^*(\alpha_i) - y_i E^*(\alpha_i)E(\alpha_i) = 0.
+\]
+即 $R(X)$ 在 $n$ 个互异点 $\alpha_1,\dots,\alpha_n$ 处全为零。由于条件 $n \ge k + 2e > \deg R$，非零多项式的根数不能超过次数，迫使 $R(X)\equiv 0$！由此 $Q(X)E^*(X) = Q^*(X)E(X) = f(X)E^*(X)E(X)$。因为 $\F_q[X]$ 是整环且 $E^*(X)\neq 0$，两边消去 $E^*(X)$ 立得 $Q(X) = f(X)E(X)$，即 $E(X)\mid Q(X)$ 且 $Q(X)/E(X)=f(X)$。
+\end{proof}
+
+若错误数越过唯一译码半径 $\lfloor (d-1)/2\rfloor$，单个接收字可能同时靠近多个合法码字，唯一译码在信息论意义上已不可能。此时放宽要求，允许译码器输出包含真实消息的小规模候选列表（\term{列表译码}\idxtarget{idx:ch18-list-decoding}，list decoding），便能戏剧性地突破 $d/2 = (1-R)/2$ 极限。
+
+\begin{theorem}[Guruswami--Sudan 列表译码与 $1-\sqrt{R}$ 半径]\label{thm:ch18-gs}
+对码率 $R = k/n$ 的 $\mathrm{RS}_q[n,k]$ 码，给定接收字 $y=(y_1,\dots,y_n)$ 与重数参数 $r\ge 1$，令加权次数界 $D := \bigl\lceil\sqrt{(k-1)nr(r+1)}\bigr\rceil$。执行两步：
+\begin{enumerate}
+  \item \textbf{重数二元插值}：求非零二元多项式 $Q(X,Y)=\sum_{i+(k-1)j\le D} c_{i,j} X^i Y^j\in\F_q[X,Y]$，使其在每个点 $(\alpha_m, y_m)$ 处以至少 $r$ 重消失（即平移展开 $Q(X+\alpha_m, Y+y_m)$ 中所有满足 $u+v < r$ 的单项式 $X^u Y^v$ 系数均为 $0$）。
+  \item \textbf{因式分解筛选}：求 $Q(X,Y)$ 的全部形如 $Y-f(X)$（$\deg f < k$）的因式，输出其中满足 $\Delta(y, f)\le n-t$ 的所有 $f$。
+\end{enumerate}
+只要正确吻合点数 $t > D/r$，该算法必在多项式时间内输出包含全部满足 $\Delta(y,f)\le n-t$ 的码字之列表。当取 $r=1$ 时（Sudan 算法），可纠错误比例达 $1-\sqrt{2R}$（在 $R<1/3$ 时已超越唯一译码界 $(1-R)/2$）；当取 $r = 2(k-1)n$ 时，可纠错误比例达到 Johnson 界 $1 - \sqrt{R}$，对任意 $R\in(0,1)$ 严格优于 $(1-R)/2$。
+\end{theorem}
+
+\begin{proof}
+设 $Q(X,Y)$ 的待定系数总数为 $N := |\{(i,j)\in\N^2 : i+(k-1)j\le D\}|$，令 $L := \lfloor D/(k-1)\rfloor$（$L$ 亦是 $Q$ 关于 $Y$ 的最高次数，从而控制输出列表大小至多 $L$）。直接求和得
+\begin{align*}
+  N &= \sum_{j=0}^{L} \bigl(D - (k-1)j + 1\bigr)
+     = \frac{L+1}{2}\bigl(2D + 2 - (k-1)L\bigr) \\
+    &\ge \frac{L+1}{2}(D + 2) > \frac{D(D+2)}{2(k-1)}.
+\end{align*}
+另一方面，在单个点 $(\alpha_m, y_m)$ 处施加 $r$ 重消失约束，等价于令 $Q(X+\alpha_m, Y+y_m)$ 中总次数 $u+v<r$ 的 $\binom{r+1}{2}=r(r+1)/2$ 个系数全为零，对全部 $n$ 个点共产生 $M = \frac{1}{2}nr(r+1)$ 个齐次线性方程。由 $D \ge \sqrt{(k-1)nr(r+1)}$ 知
+\[
+  N > \frac{D^2}{2(k-1)} \ge \frac{nr(r+1)}{2} = M.
+\]
+未知数个数严格大于线性方程数，故齐次线性系统必存在非零解 $Q(X,Y)$。
+
+下证根因式性质：任取次数小于 $k$ 的多项式 $f(X)$，记 $g(X) := Q(X, f(X))$。因 $Q$ 的每个单项式 $X^i Y^j$ 代入 $Y=f(X)$ 后次数至多 $i + (k-1)j \le D$，故 $\deg g \le D$。若 $f(\alpha_m) = y_m$，则写 $f(X+\alpha_m) = y_m + X h(X)$，代入平移式 $Q(X+\alpha_m, Y+y_m)$：由于其中所有保留单项式 $X^u Y^v$ 均满足 $u+v\ge r$，替换 $Y = X h(X)$ 后每项至少含因子 $X^{u+v}$ 从而被 $X^r$ 整除；换回原变量即 $(X-\alpha_m)^r \mid g(X)$。若 $f$ 在 $t$ 个互异位置与 $y$ 吻合，则 $g(X)$ 计重数至少有 $rt$ 个根。当 $rt > D$ 时，必有 $g(X)\equiv 0$，即在多项式环 $\F_q[X][Y]$ 中 $Y-f(X)$ 必整除 $Q(X,Y)$。取 $r=1$ 时 $D=\lceil\sqrt{2(k-1)n}\rceil$，需 $t > \sqrt{2(k-1)n}$，错误率 $1-t/n \to 1-\sqrt{2R}$；取 $r=2(k-1)n$ 时，$D/r < \sqrt{(k-1)n(1+1/r)}+1/r < \sqrt{kn}$，故 $t\ge\sqrt{kn}$ 即足够，错误率达 $1-\sqrt{R}$。
+\end{proof}
+
+Reed--Solomon 码的短板在于码长受限 $n\le q$（大码长迫使字母表同步膨胀）。为在小字母表 $\F_q$ 上构造长码，两条经典代数推广分别是取扩域连续零点的 BCH 码与将求值域从仿射直线升格为光滑射影曲线的代数几何码。
+
+\begin{proposition}[BCH 设计距离与代数几何码的 Riemann--Roch 参数界]\label{prop:ch18-bch-ag}
+\begin{enumerate}
+  \item \textbf{BCH 设计距离}：设 $\gcd(n,q)=1$，$\alpha$ 为某扩域 $\F_{q^m}$ 中的本原 $n$ 次单位根。定义窄义\term{BCH 码}为所有满足 $c(\alpha^b)=c(\alpha^{b+1})=\dots=c(\alpha^{b+\delta-2})=0$ 的多项式 $c(X)=\sum_{j=0}^{n-1} c_j X^j\in\F_q[X]$ 构成的子空间（其中 $\delta\ge 2$）。则其最小距离满足 $d \ge \delta$。
+  \item \textbf{代数几何（Goppa）码}：设 $\mathcal{X}/\F_q$ 为亏格 $g$ 的光滑射影代数曲线（见卷三·第~13 章），$P_1,\dots,P_n$ 为其上 $n$ 个互异 $\F_q$-有理点，$G$ 为支撑与 $\{P_1,\dots,P_n\}$ 不交且满足 $2g-2 < \deg G < n$ 的除子。定义求值码 $C_{\mathcal{L}}(P_1,\dots,P_n; G) := \bigl\{\bigl(f(P_1),\dots,f(P_n)\bigr) : f\in\mathcal{L}(G)\bigr\}$，则其维数与最小距离满足
+  \[
+    k = \deg G + 1 - g, \qquad d \ge n - \deg G, \qquad R + \delta \ge 1 - \frac{g-1}{n}.
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) 反设存在非零码字 $c$ 其 Hamming 重量 $w := \mathrm{wt}(c) \le \delta-1$，记其非零位置为 $0\le j_1 < \dots < j_w < n$，令 $x_r := \alpha^{j_r}$（因 $\alpha$ 阶为 $n$，各 $x_r$ 非零且两两互异）。取前 $w$ 条校验方程 $c(\alpha^{b+t})=0$（$t=0,\dots,w-1$），写成矩阵形式 $V D v = 0$，其中 $v=(c_{j_1},\dots,c_{j_w})^\top\neq 0$，$D=\mathrm{diag}(x_1^b,\dots,x_w^b)$ 可逆，而 $V=(x_r^t)_{0\le t<w,\, 1\le r\le w}$ 为 Vandermonde 矩阵，$\det V = \prod_{1\le u<r\le w}(x_r-x_u)\neq 0$。故 $VD$ 可逆，迫使 $v=0$，矛盾！从而 $d\ge\delta$。
+
+(2) 考察 $\F_q$-线性求值映射 $\ev:\mathcal{L}(G)\to\F_q^n$。任何非零有理函数 $f\in\mathcal{L}(G)\setminus\{0\}$ 的主除子度数为零，其极点总重数至多 $\deg G$，故零点总重数至多 $\deg G < n$。由此 $\Ker(\ev)=\{0\}$（$\ev$ 单射），且每个非零码字至多在 $\deg G$ 个点为零，立得 $d\ge n-\deg G$。又因 $\deg G > 2g-2$，由 Riemann--Roch 定理直接得 $k=\dim\mathcal{L}(G)=\deg G + 1 - g$，相加即得 $R+\delta \ge 1-(g-1)/n$。对平方素数幂 $q=p^{2m}$，利用 Drinfeld--Vl\u{a}du\c{t} 最优曲线塔使 $g/n\to(\sqrt{q}-1)^{-1}$，当 $q\ge 49$ 时显式超越随机码的 GV 界！
+\end{proof}
+
+\begin{example}[超越 $d/2$ 时唯一译码的必然失效]\label{ex:ch18-unique-fail}
+考察 $\F_5$ 上的 $\mathrm{RS}_5[5,2]$ 码（求值点 $0,1,2,3,4$，最小距离 $d=5-2+1=4$，唯一译码半径 $t=\lfloor(4-1)/2\rfloor=1$）。取两个一次多项式 $f_1(X)=X$ 与 $f_2(X)=2X+1$，其码字分别为 $c_1=(0,1,2,3,4)$ 与 $c_2=(1,3,0,2,4)$，距离恰为 $4$。若信道注入 $2 = d/2$ 个错误得到接收字 $y=(0,1,0,2,4)$，则 $\Delta(y,c_1)=2$（第 $2,3$ 位错）且 $\Delta(y,c_2)=2$（第 $0,1$ 位错）。此时没有任何唯一译码算法能从 $y$ 区分发送的是 $f_1$ 还是 $f_2$；而列表译码算法则能合法地将 $\{f_1, f_2\}$ 一并返回。
+\end{example}
+
+\begin{pitfall}[擦除与错误混淆及最坏/随机模型错位]
+\begin{enumerate}
+  \item \textbf{混淆擦除纠错与未知错误纠错}：最小距离 $d=3$ 的码（如 $[7,4,3]_2$ Hamming 码）能无歧义恢复 $2$ 处已知位置的擦除，却只能纠正 $1$ 个未知位置的翻转错误；一旦出现 $2$ 个未知错误，接收字便越过中垂面落入另一合法码字的半径 $1$ 球内，译码器反而将其“纠正”到错误码字。
+  \item \textbf{把最坏距离界当作随机信道容量}：$\mathrm{BSC}_p$ 的 Shannon 容量为 $1-h_2(p)$，而二元码的 GV 相对距离仅允许约 $\delta/2$（唯一译码）的错误比例，对应速率远低于 $1-h_2(p)$；二者的鸿沟并非编码低效，而是对抗噪声（可专挑两码字中点攻击）与随机独立噪声（高维正交集中）在数学模型上的本质差异。
+\end{enumerate}
 \end{pitfall}
 
-\begin{masterbox}[前后联系]
-第 17 章的求值映射在此留下冗余。
-卷六第 19 章将同一互信息量用于证明数据不足时任何判别方法都可能出错。
+% ----------------------------------------------------------------------------
+\section{LDPC 稀疏图码、Polar 极化码与局部可译码}\label{sec:ch18-ldpc-polar-ldc}
+% ----------------------------------------------------------------------------
+
+为了在二元小字母表下既逼近 Shannon 容量又保持近线性译码复杂度，现代编码理论发展出三条结构路线。
+
+\textbf{LDPC 码与 Tanner 图信念传播}\idxtarget{idx:ch18-ldpc-tanner}：低密度奇偶校验码（Low-Density Parity-Check, LDPC）是以极稀疏二元校验矩阵 $H\in\F_2^{m\times n}$（每行、每列非零元个数为常数 $d_c, d_v$）定义的线性码。将 $H$ 译为二分图——\term{Tanner 图} $G=(V, C, E)$，其中左部 $n$ 个\term{变量节点} $v\in V$ 对应码字比特，右部 $m$ 个\term{校验节点} $c\in C$ 对应奇偶约束，边 $(v,c)\in E \iff H_{c,v}=1$。在对称信道下，记变量 $v$ 的初始对数似然比（LLR）为 $L_v := \ln\frac{\Prob(y_v\mid x_v=0)}{\Prob(y_v\mid x_v=1)}$（对 $\mathrm{BSC}_p$ 即 $L_v = (-1)^{y_v}\ln\frac{1-p}{p}$）。\term{和积信念传播}（Sum-Product Belief Propagation）在边上迭代交换外在信息：
+\begin{equation}\label{eq:ch18-bp}
+\begin{aligned}
+  m_{v\to c}^{(t)} &= L_v + \sum_{c'\in N(v)\setminus\{c\}} m_{c'\to v}^{(t-1)}, \\
+  m_{c\to v}^{(t)} &= 2\operatorname{artanh}\!\left(\prod_{v'\in N(c)\setminus\{v\}} \tanh\!\left(\frac{m_{v'\to c}^{(t)}}{2}\right)\right).
+\end{aligned}
+\end{equation}
+当 Tanner 图无环（为树）时，\eqref{eq:ch18-bp} 精确计算每个比特的后验边缘概率；当随机稀疏图具有较大围长（无短 $4$-圈）时，局部邻域近似为树，每轮迭代仅需 $O(|E|)=O(n)$ 运算，便能在极接近 Shannon 容量的速率下实现极低误码率。类似地，在 $\mathrm{BEC}_\varepsilon$ 上信念传播退化为“剥洋葱”算法：凡仅剩一个未知邻居的校验立即解出该位，直至译码成功或陷入无度-$1$ 校验的\term{停止集}（stopping set）。
+
+\textbf{Polar 极化码与鞅极化定理}\idxtarget{idx:ch18-polar-code}：尽管稀疏图码实测逼近容量，首个在任意二元对称无记忆信道上\emph{严格证明}达到容量且具备显式构造与 $O(N\log N)$ 译码的家族是极化码。对两份独立信道 $W$，施加 $2\times 2$ 核变换 $(u_1,u_2)\mapsto (u_1\oplus u_2, u_2)$ 并通过两路 $W$ 发送得到 $(y_1, y_2)$。按先后顺序译码诱导出两个合成信道：$W^-(y_1,y_2\mid u_1)$（将 $u_2$ 视作噪声先译 $u_1$）与 $W^+(y_1,y_2,u_1\mid u_2)$（利用已知 $u_1$ 再译 $u_2$）。由互信息链式法则，$I(W^-)+I(W^+) = I(u_1,u_2; y_1,y_2) = 2I(W)$，总容量守恒而两条信道一劣一优分化。
+
+\begin{theorem}[$\mathrm{BEC}_\varepsilon$ 上的 Polar 鞅极化定理]\label{thm:ch18-polar}
+设初始信道为 $\mathrm{BEC}_\varepsilon$（$\varepsilon\in(0,1)$）。对递归核变换定义的合成擦除信道，其擦除率按映射 $z\mapsto 2z-z^2$（对应 $W^-$）与 $z\mapsto z^2$（对应 $W^+$）演化。定义随机过程 $\{Z_n\}_{n\ge 0}$：$Z_0=\varepsilon$，且给定 $Z_n$ 后以各 $1/2$ 概率独立转移为
+\[
+  Z_{n+1} =
+  \begin{cases}
+    2 Z_n - Z_n^2 = Z_n + Z_n(1-Z_n), & \text{概率 } 1/2, \\
+    Z_n^2 = Z_n - Z_n(1-Z_n), & \text{概率 } 1/2.
+  \end{cases}
+\]
+则 $\{Z_n\}$ 为 $[0,1]$ 上的有界鞅，且对任意固定阈值 $\delta\in(0,1/2)$，成立极化极限：
+\begin{equation}\label{eq:ch18-polar-limit}
+  \lim_{n\to\infty} \Prob\bigl(Z_n \in [\delta, 1-\delta]\bigr) = 0,
+  \qquad
+  \lim_{n\to\infty} \Prob(Z_n < \delta) = 1-\varepsilon.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+对任意 $n\ge 0$，直接算条件期望得 $\E[Z_{n+1}\mid Z_n] = \tfrac12(2Z_n-Z_n^2) + \tfrac12 Z_n^2 = Z_n$，故 $\{Z_n\}$ 是有界鞅，特别地 $\E[Z_n]=\varepsilon$ 恒成立（对应深度 $n$ 全部 $2^n$ 条合成信道的平均容量恒等于 $1-\varepsilon$）。
+
+令非负随机变量 $V_n := Z_n(1-Z_n)$。将 $Z_{n+1} = Z_n \pm V_n$ 平方并取条件期望，交叉项 $\pm 2 Z_n V_n$ 恰好抵消：
+\[
+  \E[Z_{n+1}^2 \mid Z_n] = Z_n^2 + V_n^2
+  \implies
+  \E[Z_{n+1}^2] - \E[Z_n^2] = \E[V_n^2].
+\]
+对 $n=0,1,\dots,N-1$ 裂项求和得 $\sum_{n=0}^{N-1} \E[V_n^2] = \E[Z_N^2] - \varepsilon^2 \le 1$。因非负级数部分和有界，必有 $\lim_{n\to\infty}\E[V_n^2]=0$。
+
+对任意 $\delta\in(0,1/2)$，若 $Z_n\in[\delta,1-\delta]$，则 $V_n = Z_n(1-Z_n) \ge \delta(1-\delta)$。由 Markov 不等式：
+\[
+  \Prob\bigl(Z_n\in[\delta,1-\delta]\bigr)
+  \le \frac{\E[V_n^2]}{\delta^2(1-\delta)^2} \longrightarrow 0
+  \qquad (n\to\infty).
+\]
+为确定两端质量分配，令示性变量 $B_n := \mathbf{1}_{\{Z_n > 1/2\}}$。逐点检查可知：若 $Z_n\le 1/2$，则 $|Z_n-B_n|=Z_n\le 2Z_n(1-Z_n)=2V_n$；若 $Z_n>1/2$，则 $|Z_n-B_n|=1-Z_n\le 2Z_n(1-Z_n)=2V_n$。结合 Cauchy--Schwarz 不等式得
+\[
+  \bigl|\E[Z_n] - \Prob(Z_n > 1/2)\bigr|
+  \le \E\bigl|Z_n - B_n\bigr|
+  \le 2\E[V_n] \le 2\sqrt{\E[V_n^2]} \longrightarrow 0.
+\]
+因 $\E[Z_n]=\varepsilon$ 且中段 $[\delta,1-\delta]$ 概率趋零，立得 $\Prob(Z_n > 1-\delta)\to\varepsilon$ 及 $\Prob(Z_n < \delta)\to 1-\varepsilon$。
+\end{proof}
+
+由此只需在 $Z_n$ 接近 $0$ 的约 $(1-\varepsilon)2^n$ 个“好”合成信道上传输信息位，将其余“坏”信道冻结为已知值 $0$，并执行 $O(N\log N)$ 逐次抵消（SC）译码，即可在任意接近容量 $1-\varepsilon$ 的速率下使块误码率按 $O(2^{-N^\beta})$（$\beta<1/2$）衰减。
+
+\textbf{局部可译码（LDC）}\idxtarget{idx:ch18-ldc}：前文全部译码器均需读取整个长为 $n$ 的接收字。若只需恢复原始消息的\emph{某单个坐标} $x_i$，能否只查询极少数随机位置？称编码 $E:\Sigma^k\to\Sigma^n$ 为 $(q,\delta,\varepsilon)$-\term{局部可译码}，若存在随机化算法，在任意满足 $\Delta(y, E(x))\le \delta n$ 的受损字 $y$ 上，对每个 $i\in[k]$ 至多查询 $y$ 的 $q$ 个坐标，便以至少 $1-\varepsilon$ 概率输出正确 $x_i$。
+
+\begin{proposition}[Hadamard 码是 $2$-查询局部可译码]\label{prop:ch18-hadamard-ldc}
+二元 Hadamard 码 $E:\F_2^k\to\F_2^{2^k}$ 将 $x\in\F_2^k$ 映为全体线性函数值 $E(x)_u := \langle x, u\rangle\bmod 2$（$u\in\F_2^k$）。它是一个 $(2, \delta, 2\delta)$-局部可译码（对任意 $\delta\in[0,1/2)$）。
+\end{proposition}
+
+\begin{proof}
+欲恢复 $x_i = \langle x, e_i\rangle$（$e_i$ 为第 $i$ 个标准基向量），译码器从 $\F_2^k$ 均匀随机抽取 $u$，仅查询接收字 $y$ 的两个坐标 $y(u)$ 与 $y(u\oplus e_i)$，输出 $y(u)\oplus y(u\oplus e_i)$。因 $u$ 与 $u\oplus e_i$ 各自边际分布皆在 $\F_2^k$ 上严格均匀，而受损位置比例至多 $\delta$，故 $\Prob\bigl(y(u)\neq E(x)_u\bigr)\le\delta$ 且 $\Prob\bigl(y(u\oplus e_i)\neq E(x)_{u\oplus e_i}\bigr)\le\delta$。由联合界，两查询点全未受损的概率至少 $1-2\delta$；此时 $y(u)\oplus y(u\oplus e_i) = \langle x, u\rangle \oplus \langle x, u\oplus e_i\rangle = \langle x, e_i\rangle = x_i$。
+\end{proof}
+
+Hadamard 码虽仅需 $2$ 次查询，但块长 $2^k$ 呈指数爆炸；借助低次多元多项式的 Reed--Muller 码（在随机直线上做单变量插值）可把块长压至多项式级（同时查询数升至多对数或亚多项式级），这正是第~14 章概率可检验证明（PCP）的核心构造构件。
+
+\begin{example}[两级极化分裂与 Hadamard 局部恢复]\label{ex:ch18-polar-ldc-ex}
+对 $\mathrm{BEC}_{1/2}$，一级极化得 $(W^-, W^+) = (3/4, 1/4)$；二级极化得四条合成信道擦除率 $(15/16, 9/16, 7/16, 1/16)$，均值仍精确守恒于 $1/2$，而两端已分别靠近完全擦除与几乎无噪。对 $k=3$ 的 Hadamard 码（块长 $8$），消息 $x=(1,0,1)$ 编码为按字典序索引的 $8$ 比特字 $(0,1,0,1,1,0,1,0)$；即使 $u=(0,1,0)$ 处遭篡改，恢复 $x_1$ 时只要随机 $u$ 避开 $(0,1,0)$ 与 $(1,1,0)$（概率 $6/8=3/4$），$y(u)\oplus y(u\oplus e_1)$ 仍准确输出 $1$。
+\end{example}
+
+% ----------------------------------------------------------------------------
+\section{算法镜像：Python \texorpdfstring{$\F_{257}$}{F257} Reed--Solomon 满载译码与 LDPC 译码}\label{sec:ch18-code-mirror}
+% ----------------------------------------------------------------------------
+
+本节用 Python（标准库与 NumPy，固定随机种子）实现两大现代译码引擎：
+\begin{enumerate}
+  \item 在素域 $\F_{257}$ 上构造 $\mathrm{RS}_{257}[16, 6]$ 码（最小距离 $d=11$，满载纠错半径 $e=5$），完整实现定理~\ref{thm:ch18-bw} 的 Berlekamp--Welch 线性化译码器（有限域高斯消元解 $(E, Q)$ 与多项式长除 $Q/E$），对 $40$ 组随机消息与满载 $5$ 错图样全部实现 $100\%$ 精确复原。
+  \item 构造无 $4$-圈的准循环 $(3,6)$-正则 LDPC 码（校验矩阵 $H\in\F_2^{24\times 48}$，码率 $R=1/2$），用 $\F_2$ 高斯消元导出生成矩阵 $G$，在 $\mathrm{BSC}_p$（$p\in\{0.03, 0.05, 0.07\}$）下对比裸信道误比特率与式 \eqref{eq:ch18-bp} Tanner 图和积信念传播译码后的误比特率与帧成功率。
+\end{enumerate}
+
+\begin{codemirror}[Python $\F_{257}$ Reed--Solomon 满载译码与 LDPC Tanner 图和积实验]
+\begin{pythoncode}
+import numpy as np
+
+P = 257  # prime field GF(257)
+
+def poly_eval(c, x):
+    val = 0
+    for coef in reversed(c):
+        val = (val * x + coef) % P
+    return val
+
+def poly_div(num, den):
+    # Polynomial long division over GF(257)
+    a = list(num)
+    while len(a) > 1 and a[-1] == 0:
+        a.pop()
+    b = list(den)
+    while len(b) > 1 and b[-1] == 0:
+        b.pop()
+    db, inv_lead = len(b) - 1, pow(b[-1], P - 2, P)
+    q = [0] * max(1, len(a) - db)
+    while len(a) - 1 >= db and any(a):
+        shift = len(a) - 1 - db
+        fac = a[-1] * inv_lead % P
+        q[shift] = fac
+        for j, bj in enumerate(b):
+            a[shift + j] = (a[shift + j] - fac * bj) % P
+        while len(a) > 1 and a[-1] == 0:
+            a.pop()
+    return q, a
+
+def solve_mod_p(A, b):
+    n = len(b)
+    M = [row[:] + [bi % P] for row, bi in zip(A, b)]
+    for col in range(n):
+        piv = next(r for r in range(col, n) if M[r][col] != 0)
+        M[col], M[piv] = M[piv], M[col]
+        inv = pow(M[col][col], P - 2, P)
+        M[col] = [x * inv % P for x in M[col]]
+        for r in range(n):
+            if r != col and M[r][col] != 0:
+                f = M[r][col]
+                M[r] = [(x - f * y) % P
+                        for x, y in zip(M[r], M[col])]
+    return [M[i][n] for i in range(n)]
+
+def bw_decode(xs, ys, k, e):
+    # Solve $Q(x_i) - y_i E_{low}(x_i) = y_i x_i^e$
+    n = len(xs)
+    nq = k + e
+    A, rhs = [], []
+    for x, y in zip(xs, ys):
+        row = [pow(x, j, P) for j in range(nq)]
+        row += [(-y * pow(x, j, P)) % P for j in range(e)]
+        A.append(row)
+        rhs.append((y * pow(x, e, P)) % P)
+    sol = solve_mod_p(A[:nq + e], rhs[:nq + e])
+    Q = sol[:nq]
+    E = sol[nq:] + [1]
+    f, rem = poly_div(Q, E)
+    assert all(r == 0 for r in rem)
+    return (f + [0] * k)[:k]
+
+def make_qc_ldpc():
+    # 24x48 (3,6)-regular quasi-cyclic LDPC, 4-cycle free
+    L = 8
+    shifts = [
+        [0, 0, 0, 0, 0, 0],
+        [0, 1, 2, 3, 4, 5],
+        [0, 2, 5, 1, 6, 3],
+    ]
+    H = np.zeros((3 * L, 6 * L), dtype=int)
+    for bi in range(3):
+        for bj in range(6):
+            s = shifts[bi][bj]
+            for r in range(L):
+                H[bi * L + r, bj * L + (r + s) % L] = 1
+    return H
+
+def bp_decode_bsc(H, y, p, iters=20):
+    m, n = H.shape
+    llr0 = np.where(y == 0, np.log((1 - p) / p),
+                    -np.log((1 - p) / p))
+    v_adj = [np.flatnonzero(H[:, v]) for v in range(n)]
+    c_adj = [np.flatnonzero(H[c, :]) for c in range(m)]
+    m_c2v = np.zeros((m, n))
+    m_v2c = np.zeros((m, n))
+    for _ in range(iters):
+        for v in range(n):
+            tot = llr0[v] + m_c2v[v_adj[v], v].sum()
+            for c in v_adj[v]:
+                m_v2c[c, v] = tot - m_c2v[c, v]
+        for c in range(m):
+            nb = c_adj[c]
+            th = np.tanh(np.clip(m_v2c[c, nb] / 2.0, -18, 18))
+            for idx, v in enumerate(nb):
+                prod = np.prod(np.delete(th, idx))
+                prod = np.clip(prod, -1 + 1e-12, 1 - 1e-12)
+                m_c2v[c, v] = 2.0 * np.arctanh(prod)
+        post = llr0 + m_c2v.sum(axis=0)
+        xhat = (post < 0).astype(int)
+        if np.all((H @ xhat) % 2 == 0):
+            return xhat
+    return (llr0 + m_c2v.sum(axis=0) < 0).astype(int)
+
+rng = np.random.default_rng(2026)
+
+# 1. RS[16, 6] over GF(257) full-load (e=5) test
+n_rs, k_rs, e_rs = 16, 6, 5
+xs = list(range(1, n_rs + 1))
+ok_rs = 0
+for _ in range(40):
+    msg = rng.integers(0, P, size=k_rs).tolist()
+    cw = [poly_eval(msg, x) for x in xs]
+    rx = cw[:]
+    for pos in rng.choice(n_rs, size=e_rs, replace=False):
+        rx[pos] = (rx[pos] + int(rng.integers(1, P))) % P
+    rec = bw_decode(xs, rx, k_rs, e_rs)
+    if rec == msg:
+        ok_rs += 1
+assert ok_rs == 40
+print(f"RS_257[16,6] e=5 BW decoded: {ok_rs}/40")
+
+# 2. LDPC (48,24) sum-product BP experiment on BSC
+H = make_qc_ldpc()
+n_ld = H.shape[1]
+trials = 200
+for p in (0.03, 0.05, 0.07):
+    raw_err, bp_err, frame_ok = 0, 0, 0
+    for _ in range(trials):
+        noise = (rng.random(n_ld) < p).astype(int)
+        raw_err += int(noise.sum())
+        xhat = bp_decode_bsc(H, noise, p)
+        e_cnt = int(xhat.sum())
+        bp_err += e_cnt
+        if e_cnt == 0:
+            frame_ok += 1
+    r_ber = raw_err / (trials * n_ld)
+    b_ber = bp_err / (trials * n_ld)
+    print(f"BSC p={p:.2f}: raw={r_ber:.4f} BP={b_ber:.4f} "
+          f"ok={frame_ok}/{trials}")
+\end{pythoncode}
+\end{codemirror}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+RS_257[16,6] e=5 BW decoded: 40/40
+BSC p=0.03: raw=0.0268 BP=0.0035 ok=193/200
+BSC p=0.05: raw=0.0507 BP=0.0177 ok=171/200
+BSC p=0.07: raw=0.0723 BP=0.0409 ok=133/200
+\end{verbatim}
+在 $\F_{257}$ 上，Berlekamp--Welch 算法在满载 $e=5=\lfloor (16-6)/2\rfloor$ 个随机未知错误下实现 $40/40$ 零失误译码；在仅 $48$ 比特短块长的 $(3,6)$-正则 LDPC 码上（依线性与信道对称性，全零码字的错误分布与任意随机码字完全同分布），Tanner 图和积译码在 $p=0.03$ 处将误比特率从 $0.0268$ 降至 $0.0035$（$193/200$ 帧完全无误），在 $p=0.05$ 与 $p=0.07$ 处亦显著压低误码率。
+
+\begin{masterbox}[多维视角与跨卷贯通：从多项式求值到密码、隐私与统计下界]
+本章的信息论不变量与纠错码结构在全书多个核心领域反复涌现：
+\begin{enumerate}
+  \item \textbf{代数与算法接口}：Reed--Solomon 码的编码和伴随式计算直接调用第~17 章的有限域 NTT；BCH 码与代数几何码依托卷三·第~7 章分圆陪集与第~13 章 Riemann--Roch 定理；LDPC 码的扩展图分析与第~3 章谱图论、扩张图紧密耦合。
+  \item \textbf{密码与零知识接口}：第~19 章的 Shamir 门限秘密共享在数学上恰好是 Reed--Solomon 码的擦除恢复（同时借随机高次系数换取信息论完美隐私）；基于 FRI 的透明零知识证明（STARK）则直接依赖 Reed--Solomon 码的列表译码邻近性界 $1-\sqrt{R}$；McEliece 码密码则以一般随机线性码的译码困难性构造后量子加密。
+  \item \textbf{复杂度与统计接口}：Hadamard 与 Reed--Muller 局部可译码是第~14 章 PCP 定理与硬核放大（第~19 章 Goldreich--Levin 定理即 Hadamard 列表译码！）的骨架；而在卷六·第~19 章统计决策论中，完全相同的互信息与 Fano 不等式被用来证明任何学习算法在样本不足时的极小极大估计下界。
+\end{enumerate}
 \end{masterbox}
 
-\begin{codemirror}[枚举五元域上全部一次及常数多项式]
-\begin{pythoncode}
-from itertools import product, combinations
-C = [tuple((a*x+b)%5 for x in range(5))
-     for a,b in product(range(5),repeat=2)]
-def dist(u,v):
-    return sum(x!=y for x,y in zip(u,v))
-assert min(dist(x,y) for x,y in combinations(C,2))==4
-\end{pythoncode}
-\end{codemirror}
-
-
-\section{两个符号合起来编码能省多少}\label{sec:ch18-coding-case}
-
-一台仪器每次报告 $A,B,C$ 三个符号之一，概率依次为 $0.6,0.3,0.1$。
-各次报告相互独立。
-若给每个符号单独分配二进制前缀码，可以把 $A$ 编成 $0$，把 $B,C$ 分别编成 $10,11$。
-平均每次要发 $0.6+2\cdot0.4=1.4$ 位。
-信源熵约为 $1.29546$ 位，差额能否靠两次合报来缩小？
-
-
-两次合报时，按字典序排出九个有序符号对。
-把概率统一乘一百作为整数权，依次是 $36,18,6,18,9,3,6,3,1$。
-画一棵二叉树，让叶子代表符号对，左、右分支各发一位。
-叶子深度就是码长。
-只要叶子互不为祖先，接收者一到叶子便能确定一对符号，随后回到根继续读。
-
-
-采用 Huffman 合并。
-每次取出最轻的两个结点，合成一个权为两者之和的父结点，再放回候选集。
-为什么这样选？
-所有正权叶子的最优树中不会有只有一个孩子的内部结点，删去这样的层会使代价下降。
-最深处总有一对兄弟叶。
-若其中放了较大权，可以同较浅的轻叶交换，较大权缩短的代价至少抵消较小权增长的代价。
-于是可令最轻两叶成为最深兄弟，收缩后只需解规模小一的同类问题。
-
-
-每合并一次，下面所有叶子的码长都增加一，故把历次父结点的权相加，就得到加权总码长。
-本例新权依次为 $4,7,12,16,28,36,64,100$，总计二百六十七。
-平均每对用 $2.67$ 位，每次用 $1.335$ 位。
-相对于逐个发送，平均每一千次报告少发六十五位，代价是先到的符号可能需要等待下一个符号。
-
-
-程序在权相同时优先取较早加入的结点，用叶深重新计算代价，再检查 Kraft 和等于一。
-若继续把 $m$ 个符号合报，给每块概率 $p$ 分配长度 $\lceil-\log_2 p\rceil$，所需 Kraft 和不超过一。
-最优树不会比这个可行方案更差，故平均每符号冗余小于 $1/m$ 位。
-不过候选叶数已达 $3^m$，而且以上节省没有包括传输码表、标明分块规则或处理末尾缺少一个符号的开销。
-
-\begin{codemirror}[用两种方式计算树的平均码长]
-\begin{pythoncode}
-from heapq import heapify, heappop, heappush
-from itertools import product
-from fractions import Fraction
-from math import log2
-w = [6,3,1]
-weights = [a*b for a,b in product(w,repeat=2)]
-q = [(a,i,[i]) for i,a in enumerate(weights)]
-heapify(q)
-length = [0]*9
-added = []
-for i in range(9,17):
-    a,_,x = heappop(q)
-    b,_,y = heappop(q)
-    for j in x+y:
-        length[j] += 1
-    added.append(a+b)
-    heappush(q,(a+b,i,x+y))
-assert added == [4,7,12,16,28,36,64,100]
-total = sum(a*d for a,d in zip(weights,length))
-assert total == sum(added) == 267
-assert sum(Fraction(1,2**d) for d in length)==1
-H = -sum(a/10*log2(a/10) for a in w)
-assert H < total/200 < 1.4
-\end{pythoncode}
-\end{codemirror}
-
-\section{擦除信道的两极为何吸走全部质量}\label{sec:ch18-extension}
-
-对一条擦除概率为 $z$ 的二元擦除信道，取两个独立副本，输入 $u_1+u_2$ 和 $u_2$，加法按模二计算。
-先译 $u_1$ 时两个输出缺一不可，擦除概率为 $2z-z^2$。
-在已知 $u_1$ 的条件下译 $u_2$，两个输出只要有一个可见就够了，擦除概率为 $z^2$。
-二者的平均仍为 $z$。
-一次变换增加了差异，却还不能保证反复变换后中间地带会消失。
-
-从初始擦除率 $Z_0=\epsilon$ 出发，在每一级独立等概率选择两个分支之一。
-深度 $n$ 的每个叶子被选中的概率恰为 $2^{-n}$，所以随机变量 $Z_n$ 的分布就给出了各类合成信道在整棵树中的比例。
-给定当前值 $z$，下一步可以统一写成
-
-\[Z_{n+1}=z\pm z(1-z).\]
-
-条件均值仍是 $z$，故每层的平均擦除率恒为 $\epsilon$。
-把上式平方再取条件均值，交叉项恰好消掉，得到二阶矩的增量。
-记 $V_n=Z_n(1-Z_n)$，则
-
-\[\mathbb E Z_{n+1}^2-\mathbb E Z_n^2=\mathbb E V_n^2.\]
-
-左端逐项相加时只剩首尾两项，并且 $Z_n^2\le1$。
-于是非负级数 $\sum_n\mathbb E V_n^2$ 有限，其通项必趋于零。
-任取 $0<\delta<1/2$，若 $Z_n$ 落在 $[\delta,1-\delta]$，就有 $V_n\ge\delta(1-\delta)$。
-故处于中段的比例至多为 $\mathbb E V_n^2/[\delta(1-\delta)]^2$，趋于零。
-
-还需确定分到两端的比例。
-将 $Z_n$ 换成指示量 $B_n=\mathbf1_{\{Z_n>1/2\}}$，逐点有 $|Z_n-B_n|\le2V_n$。
-由柯西不等式，平均替换误差至多 $2\sqrt{\mathbb E V_n^2}$，也趋于零。
-于是坏端所占比例趋于 $\epsilon$，好端趋于 $1-\epsilon$。
-
-例如初始值为一半，两轮后的四个值是 $1/16,7/16,9/16,15/16$。
-平均依旧是一半，已有两条信道相当接近端点。
-上面的证明适用于固定阈值。
-若希望整块译码失败概率也趋于零，还要控制随块长缩小的阈值和所有信息位的累计错误。
-
 \begin{exercises}
-  \item \label{ex:ch18-1}\easy 三位重复码能纠正几位错误？
-  \item \label{ex:ch18-2}\easy 信源的三个符号概率依次为一半、四分之一、四分之一。求二元前缀码的最短平均码长。
-  \item \label{ex:ch18-3}\med 证明二元长七、距离三的码至多有十六个码字。
-  \item \label{ex:ch18-4}\med 为何线性码只需搜索非零码字？
-  \item \label{ex:ch18-5}\hard 证明当 $n\ge k+2t$ 时错误定位法的任意非零解都恢复原多项式。
-  \item \label{ex:ch18-6}\codeex 结合“枚举五元域上全部一次及常数多项式”程序，删去最后一位后重算距离和码字数。
+  \item \label{ex:ch18-1}\easy 设无记忆信源的四个符号概率依次为 $(1/2, 1/4, 1/8, 1/8)$，求其 Shannon 熵 $H(X)$、最优二元前缀码及 Kraft 和，并说明为何平均码长恰等于 $H(X)$。再说明 $[7,4,3]_2$ 二元码最多可纠正多少个未知错误、最多可恢复多少个已知擦除。
+  \item \label{ex:ch18-2}\easy 设 $C\subseteq\F_q^n$ 为 $[n,k,d]_q$ 线性码，校验矩阵为 $H\in\F_q^{(n-k)\times n}$。证明：(1) $d(C)=\min_{c\in C\setminus\{0\}}\mathrm{wt}(c)$；(2) $d(C)$ 恰好等于 $H$ 中线性相关列向量的最小个数。
+  \item \label{ex:ch18-3}\med 利用定理~\ref{thm:ch18-bounds} 的 Hamming 界证明任意二元、块长 $n=7$、最小距离 $d=3$ 的码（不限线性）至多含 $16$ 个码字；显式写出 $[7,4,3]_2$ Hamming 码的校验矩阵 $H$，并解释如何通过单次伴随式（syndrome）$s=Hy^\top$ 在 $O(n)$ 步内纠正任意 $1$ 位翻转错误。
+  \item \label{ex:ch18-4}\med 对翻转概率 $p\in[0,1/2]$ 的 $\mathrm{BSC}_p$ 与擦除概率 $\varepsilon\in[0,1]$ 的 $\mathrm{BEC}_\varepsilon$，由互信息定义直接证明二者的信道容量分别为 $C(\mathrm{BSC}_p)=1-h_2(p)$ 与 $C(\mathrm{BEC}_\varepsilon)=1-\varepsilon$，并指明达到容量的最优输入分布。
+  \item \label{ex:ch18-5}\hard 证明 Guruswami--Sudan 列表译码（定理~\ref{thm:ch18-gs}）中的重数平移引理：对二元多项式 $Q(X,Y)=\sum_{i,j} c_{i,j} X^i Y^j\in\F_q[X,Y]$，将平移多项式展开为 $Q(X+\alpha, Y+\beta)=\sum_{u,v\ge 0} Q^{(u,v)}(\alpha,\beta) X^u Y^v$，推导 Hasse 偏导系数 $Q^{(u,v)}(\alpha,\beta)=\sum_{i\ge u, j\ge v} \binom{i}{u}\binom{j}{v} c_{i,j}\alpha^{i-u}\beta^{j-v}$；证明若所有 $u+v<r$ 的系数为零且 $f(\alpha)=\beta$，则 $(X-\alpha)^r \mid Q(X, f(X))$，并解释为何令 $r\to\infty$ 能把可纠错误率从 $1-\sqrt{2R}$ 推升至 $1-\sqrt{R}$。
+  \item \label{ex:ch18-6}\codeex 编写自包含 Python（NumPy）程序，在素域 $\F_{17}$ 上对 $\mathrm{RS}_{17}[16, 2]$ 码（最小距离 $d=15$，唯一译码上限 $e_{\mathrm{uniq}}=7$）实现 Sudan 列表译码（重数 $r=1$，加权次数 $D=5$）：构造两条互异一次多项式 $f_1(X)=3X+2$ 与 $f_2(X)=7X+5$，合成一个与 $f_1$ 恰错 $9$ 位（吻合 $7$ 位）、与 $f_2$ 恰错 $8$ 位（吻合 $8$ 位）的接收字 $y$（两者皆越过唯一译码界 $7$！），通过求解 $\F_{17}$ 齐次线性系统找到非零插值多项式 $Q(X,Y)$ 并抽取全部满足 $Q(X,f(X))\equiv 0$ 且吻合数 $\ge 6$ 的候选项，验证列表同时精确还原 $f_1$ 与 $f_2$。
 \end{exercises}

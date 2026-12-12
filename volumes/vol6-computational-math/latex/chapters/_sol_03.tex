@@ -1,106 +1,190 @@
-\section*{第 3 章}
+% ============================================================================
+% 第 3 章习题全解
+% ============================================================================
+\section*{第~3 章\texorpdfstring{\quad}{ }稀疏系统、Krylov 与多重网格}
 
 \begin{solution}[\ref{ex:ch3-1}]
-\textbf{设实对称正定矩阵只有两个不同特征值，说明共轭梯度法在精确算术下为何至多两步求解。}
-
-取 $p(t)=(1-t/\lambda_1)(1-t/\lambda_2)$。
-它在零取一且在整个谱上为零，由谱分解 $p(A)e_0=0$。
-两步最小化不可能产生更大误差。
+由定理~\ref{thm:ch3-cg-recurrence} 与定理~\ref{thm:ch3-cg-chebyshev} 的多项式最优性刻画，CG 第 $k$ 步的能量误差满足
+\[
+  \|e_k\|_A = \min_{p\in\mathcal{P}_k^1} \|p(A) e_0\|_A
+  \le \min_{p\in\mathcal{P}_k^1} \max_{\lambda\in\Lambda(A)} |p(\lambda)|\,\|e_0\|_A.
+\]
+因为 $A$ 对称正定且仅有 $m$ 个互异正特征值 $\mu_1,\dots,\mu_m > 0$，构造次数恰为 $m$ 的特征消零多项式
+\[
+  q_m(t) := \prod_{j=1}^{m} \left(1 - \frac{t}{\mu_j}\right).
+\]
+显然 $q_m(0) = 1$（故 $q_m\in\mathcal{P}_m^1$），且对 $A$ 的每个特征值皆有 $q_m(\mu_j) = 0$。代入上式立得
+\[
+  0 \le \|e_m\|_A \le \max_{1\le j\le m} |q_m(\mu_j)|\,\|e_0\|_A = 0,
+\]
+结合 $A$ 正定性即得 $e_m = 0$，故精确算术下至多 $m$ 步必然终止于精确解 $x_*$。特别地，当 $m=2$ 时，显式消零二次多项式为 $q_2(t) = (1 - t/\mu_1)(1 - t/\mu_2) = 1 - \frac{\mu_1+\mu_2}{\mu_1\mu_2} t + \frac{1}{\mu_1\mu_2} t^2$，至多 $2$ 步即可精确求解。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch3-2}]
-\textbf{一维加权 Jacobi 对 $\theta=\pi$ 和 $\theta=\pi/2$ 的放大因子是多少？}
+将 $\omega = \frac{2}{3}$ 分别代入放大因子 $g_\omega(\theta) = 1 - \omega(1 - \cos\theta)$：
+\begin{align*}
+  g_{2/3}\!\left(\frac{\pi}{2}\right) &= 1 - \frac{2}{3}(1 - 0) = \frac{1}{3}, \\
+  g_{2/3}(\pi) &= 1 - \frac{2}{3}\bigl(1 - (-1)\bigr) = 1 - \frac{4}{3} = -\frac{1}{3}.
+\end{align*}
+可见 $\theta=\pi$ 模态虽然每步交替反号，但振幅严格收缩至原来的 $\frac{1}{3}$，且整个高频段 $[\pi/2,\pi]$ 上最大绝对值被均衡压制在 $\frac{1}{3}$。
 
-取 $\omega=2/3$ 代入，分别为 $-1/3$ 与 $1/3$。
-最高频会交替变号，但振幅收缩。
+反之，若取非阻尼经典 Jacobi 权重 $\omega = 1$，则 $g_1(\theta) = \cos\theta$。对于内点特征频率 $\theta_k = \frac{k\pi}{n+1}$（$k=1,\dots,n$），虽然谱半径 $\rho(S_1) = \cos\bigl(\frac{\pi}{n+1}\bigr) < 1$（方法作为独立求解器最终会极慢收敛），但在最高频 $\theta_n = \frac{n\pi}{n+1} = \pi - \frac{\pi}{n+1}$ 处，
+\[
+  g_1(\theta_n) = \cos\!\left(\pi - \frac{\pi}{n+1}\right) = -\cos\frac{\pi}{n+1} = -1 + O(h^2).
+\]
+最高频锯齿误差每步仅改变正负号、振幅几乎纹丝不动！这说明经典 Jacobi 完全不能充当多重网格的光滑子，必须引入阻尼因子 $\omega\in(0,1)$ 把高频谱推离 $-1$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch3-3}]
-\textbf{证明精确粗格校正算子为投影。}
+由于 $A$ 对称正定且 $P$ 列满秩，对任意非零 $y\in\R^{n_c}$ 有 $Py\neq 0$，从而 $y^T A_c y = (Py)^T A (Py) > 0$，故 $A_c = P^T A P$ 严格对称正定、必然可逆。
 
-令 $B=P^TAP$，$Q=PB^{-1}P^TA$。
-代入可得 $Q^2=Q$，且 $Q^TA=AQ$，所以 $Q$ 为能量正交投影。
-误差算子 $I-Q$ 也是投影，并消掉所有在 $P$ 值域内的误差。
+(a) 直接计算 $\Pi_c^2$：
+\[
+  \Pi_c^2 = (P A_c^{-1} P^T A)(P A_c^{-1} P^T A)
+  = P A_c^{-1} (P^T A P) A_c^{-1} P^T A
+  = P A_c^{-1} A_c A_c^{-1} P^T A = \Pi_c.
+\]
+验证 $A$-自伴性：对任意 $u,v\in\R^n$，利用 $A^T=A$ 与 $A_c^{-T}=A_c^{-1}$，
+\[
+  \langle \Pi_c u, v\rangle_A = u^T A P A_c^{-1} P^T A v = u^T A (P A_c^{-1} P^T A v) = \langle u, \Pi_c v\rangle_A.
+\]
+因此 $\Pi_c$ 是到 $V_c = \Range(P)$ 的 $A$-正交投影（且对所有 $v_c = P y\in V_c$ 有 $\Pi_c P y = P A_c^{-1} A_c y = P y$）。
+
+(b) 对任意 $v_c\in V_c$，写 $e - v_c = (I - \Pi_c)e + (\Pi_c e - v_c)$。因为 $w := \Pi_c e - v_c \in V_c$，由 (a) 可得 $\langle (I-\Pi_c)e, w\rangle_A = \langle e, (I-\Pi_c)w\rangle_A = \langle e, 0\rangle_A = 0$。应用能量勾股定理：
+\[
+  \|e - v_c\|_A^2 = \|(I - \Pi_c)e\|_A^2 + \|\Pi_c e - v_c\|_A^2 \ge \|(I - \Pi_c)e\|_A^2,
+\]
+等号当且仅当 $v_c = \Pi_c e$ 时唯一成立。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch3-4}]
-\textbf{对 $\kappa=100$，由本章上界保证误差降至初始的 $10^{-6}$ 需要几步？}
-
-解 $2(9/11)^k\le10^{-6}$，得 $k\ge\log(2\cdot10^6)/\log(11/9)$，向上取整为七十三。
-特征值成簇时实际可能更快。
+令收缩因子 $q(\cond) := \frac{\sqrt{\cond}-1}{\sqrt{\cond}+1}$。由定理~\ref{thm:ch3-cg-chebyshev}，要保证 $2 q(\cond)^k \le 10^{-6}$，等价于
+\[
+  k \ge \frac{\ln(2\times 10^6)}{\ln\bigl(1/q(\cond)\bigr)} = \frac{14.5086577\dots}{\ln\frac{\sqrt{\cond}+1}{\sqrt{\cond}-1}}.
+\]
+\begin{itemize}
+  \item 当 $\cond = 100$ 时，$\sqrt{\cond}=10$，$1/q = 11/9$，$\ln(11/9) \approx 0.2006707$，故 $k \ge 14.50866 / 0.2006707 \approx 72.30$，向上取整需 $k_{\mathrm{CG}} = 73$ 步。相比之下，最速下降法上界 $\bigl(\frac{99}{101}\bigr)^k \le 10^{-6}$ 要求 $k \ge \frac{\ln(10^6)}{\ln(101/99)} \approx \frac{13.8155}{0.020001} \approx 690.73$，需 $k_{\mathrm{SD}} = 691$ 步（接近 $10$ 倍）。
+  \item 当 $\cond = 10^4$ 时，$\sqrt{\cond}=100$，$1/q = 101/99$，$\ln(101/99) \approx 0.0200013$，故 $k \ge 14.50866 / 0.0200013 \approx 725.38$，需 $k_{\mathrm{CG}} = 726$ 步；而最速下降法要求 $k \ge \frac{\ln(10^6)}{\ln(10001/9999)} \approx 69077.5$，需 $k_{\mathrm{SD}} = 69078$ 步（差距拉大至近 $100$ 倍）。
+\end{itemize}
+可见 $\cond$ 每增大 $100$ 倍，CG 步数仅增大 $10$ 倍（按 $\sqrt{\cond}$ 缩放），而最速下降法按 $\cond$ 线性暴增 $100$ 倍。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch3-5}]
-\textbf{证明一维三对角 Poisson 矩阵条件数随网格宽度按平方倒数增长。}
+(a) 对每个 $\ell\in\{1,\dots,n\}$，令 $\theta_\ell := \ell\pi h = \frac{\ell\pi}{n+1}\in(0,\pi)$，定义向量 $v^{(\ell)}\in\R^n$ 为 $v^{(\ell)}_j := \sin(j\theta_\ell)$（$j=1,\dots,n$），并补零端点 $v^{(\ell)}_0 = \sin 0 = 0$ 与 $v^{(\ell)}_{n+1} = \sin(\ell\pi) = 0$。因补零后 $T_n v^{(\ell)}$ 的全部 $n$ 个分量（含首尾行）统一满足
+\begin{align*}
+  (T_n v^{(\ell)})_j &= 2\sin(j\theta_\ell) - \sin\bigl((j-1)\theta_\ell\bigr) - \sin\bigl((j+1)\theta_\ell\bigr) \\
+  &= (2 - 2\cos\theta_\ell)\sin(j\theta_\ell)
+   = 4\sin^2\!\left(\frac{\ell\pi h}{2}\right) v^{(\ell)}_j.
+\end{align*}
+由于 $v^{(\ell)}_1 = \sin(\ell\pi h) > 0$，各 $v^{(\ell)}$ 均非零；当 $\ell$ 从 $1$ 增至 $n$ 时，$\frac{\ell\pi h}{2}\in(0,\frac{\pi}{2})$ 严格递增，故 $\lambda_\ell = 4\sin^2\bigl(\frac{\ell\pi h}{2}\bigr)$ 两两互异，已囊括 $n$ 阶矩阵 $T_n$ 的全部 $n$ 个特征值。
 
-将 $v_j=\sin(j\ell\pi/(n+1))$ 代入对角二、相邻负一的矩阵，得特征值 $4\sin^2(\ell\pi/(2n+2))$。
-最小值渐近于 $\pi^2/(n+1)^2$，最大值趋于四。
-整体乘网格宽度平方的倒数不改变条件数。
-
-正弦向量的首尾条件也参与了推导。
-补上 $v_0=v_{n+1}=0$，令 $\theta=\ell\pi/(n+1)$。
-加法公式给 $v_{j-1}+v_{j+1}=2\cos\theta\,v_j$，对首行与末行同样成立。
-当 $\ell$ 从一增至 $n$，余弦严格递减，故所得特征值互不相同，已列尽全部谱。
-
-在单位区间令 $h=1/(n+1)$，$t=\pi h/2$。
-两个端点对应的特征值分别为 $4\sin^2t$ 与 $4\cos^2t$，从而 $\kappa_2=\cot^2t$。
-由 $2t/\pi\le\sin t\le t$ 及 $1/2\le\cos^2t\le1$，对每个 $n\ge1$ 都有
+(b) 因 $T_n$ 对称正定，谱条件数为最大与最小特征值之比。记 $t := \frac{\pi h}{2}\in(0,\frac{\pi}{4}]$（当 $n=1$ 时 $t=\frac{\pi}{4}$，两端点相等，以下亦成立），有 $\lambda_{\min} = \lambda_1 = 4\sin^2 t$，且由 $\frac{n\pi h}{2} = \frac{\pi}{2} - t$ 得 $\lambda_{\max} = \lambda_n = 4\sin^2(\frac{\pi}{2}-t) = 4\cos^2 t$。于是精确得
 \[
-2/(\pi^2 h^2)\le\kappa_2\le 1/h^2 .
+  \cond_2(T_n) = \frac{4\cos^2 t}{4\sin^2 t} = \cot^2\!\left(\frac{\pi h}{2}\right).
 \]
-再用 $\sin t/t\to1$，可把增长率细化为 $h^2\kappa_2\to4/\pi^2$。
+
+(c) 对任意 $t\in(0,\frac{\pi}{4}]$，利用基本不等式 $\frac{2}{\pi} t \le \sin t \le t$ 与 $\frac{1}{2} \le \cos^2 t \le 1$，立即得到双边估计：
+\[
+  \frac{2}{\pi^2 h^2}
+  = \frac{1/2}{(\pi h/2)^2}
+  \le \frac{\cos^2 t}{\sin^2 t} = \cond_2(T_n)
+  \le \frac{1}{(2t/\pi)^2} = \frac{1}{h^2}.
+\]
+最后，利用 $\lim_{t\to 0}\frac{\sin t}{t} = 1$ 与 $\lim_{t\to 0}\cos t = 1$，求极限得
+\[
+  \lim_{h\to 0} h^2\cond_2(T_n)
+  = \lim_{h\to 0} h^2\frac{\cos^2(\pi h/2)}{\sin^2(\pi h/2)}
+  = \frac{4}{\pi^2}\lim_{t\to 0}\left(\frac{t}{\sin t}\right)^2\cos^2 t
+  = \frac{4}{\pi^2}.
+\]
 \end{solution}
 
 \begin{solution}[\ref{ex:ch3-6}]
-\textbf{结合“在两种网格上比较共轭梯度与 V 循环次数”程序，把代码增加到 $n=63$，记录两种迭代的步数及其意义。}
-
-在网格列表末加入六十三并保持容差与右端不变。对 $n=15,31,63$，本例共轭梯度法分别用了 $26,55,109$ 步，V 循环均为九步。
-共轭梯度法的步数随加密增多，合理的粗空间能使 V 循环次数增长很慢。
-程序把构造插值和粗矩阵也放在循环里，计时比较时应先分离一次性建层成本，再报告每步耗时。
-\end{solution}
+自包含诊断脚本在变系数二维椭圆方程上比较 CG、Jacobi-PCG 与严格对称正定的对称 Gauss--Seidel（SSOR）预条件 PCG，并在二维非对称对流扩散系统上测试不同重启长度 $m$ 对 $\mathrm{GMRES}(m)$ 收敛性的影响：
 
 \begin{pythoncode}
 import numpy as np
-from scipy.sparse import diags, eye, kron
-from scipy.sparse import csr_matrix
-from scipy.sparse.linalg import cg, spsolve
-def levels(n):
-    T = diags([-1.,2.,-1.],[-1,0,1],(n,n))
-    A = kron(T,eye(n))+kron(eye(n),T)
-    while n > 3:
-        i = np.arange(n)[:,None]
-        j = 2*np.arange(n//2)+1
-        W = np.maximum(1-abs(i-j)/2,0)
-        P = kron(csr_matrix(W),W,format="csr")
-        yield A,P
-        A = (P.T@A@P).tocsr()
-        n //= 2
-    yield A,None
-def step(b,x,k=0):
-    A,P = hierarchy[k]
-    if P is None:
-        return spsolve(A,b)
-    w = (2/3)/A.diagonal()
-    for _ in range(2):
-        x += w*(b-A@x)
-    g = P.T@(b-A@x)
-    x += P@step(g,np.zeros_like(g),k+1)
-    for _ in range(2):
-        x += w*(b-A@x)
-    return x
-for n in (15,31,63):
-    hierarchy = list(levels(n))
-    A = hierarchy[0][0]
-    b = np.ones(n*n)
-    counts = []
-    u,info = cg(A,b,rtol=1e-7,
-        callback=lambda x: counts.append(1))
-    x = np.zeros_like(b)
-    for k in range(1,31):
-        x = step(b,x)
-        if np.linalg.norm(b-A@x) < 1e-7*n:
-            break
-    print(n,len(counts),k)
-    assert info==0 and k<30
-    assert np.allclose(x,u,rtol=1e-5)
+from scipy.sparse import diags, eye, kron, lil_matrix, tril
+from scipy.sparse.linalg import (
+    cg, gmres, spsolve_triangular, LinearOperator
+)
+
+# (a) 2D 变系数椭圆方程 -div(a(x,y) grad u) = 1 (n=31)
+n = 31
+h = 1.0 / (n + 1)
+N = n * n
+A = lil_matrix((N, N))
+a_fn = lambda x: 1.0 + 50.0 * x * x
+for j in range(n):
+    for i in range(n):
+        idx = j * n + i
+        x = (i + 1) * h
+        ae = a_fn(x + 0.5 * h)
+        aw = a_fn(x - 0.5 * h)
+        an = as_ = a_fn(x)
+        A[idx, idx] = ae + aw + an + as_
+        if i + 1 < n:
+            A[idx, idx + 1] = -ae
+        if i > 0:
+            A[idx, idx - 1] = -aw
+        if j + 1 < n:
+            A[idx, idx + n] = -an
+        if j > 0:
+            A[idx, idx - n] = -as_
+A = A.tocsr()
+b = np.ones(N)
+d = A.diagonal()
+L = tril(A, format="csr")
+U = L.T.tocsr()
+
+def ssor_apply(v):
+    y = spsolve_triangular(L, v, lower=True)
+    return spsolve_triangular(U, d * y, lower=False)
+
+def count_cg(M=None):
+    it = [0]
+    cb = lambda _: it.__setitem__(0, it[0] + 1)
+    u, info = cg(A, b, M=M, rtol=1e-8, atol=0.0, callback=cb)
+    res = np.linalg.norm(b - A @ u) / np.linalg.norm(b)
+    return it[0], res, info
+
+M_jac = LinearOperator((N, N), matvec=lambda v: v / d)
+M_ssor = LinearOperator((N, N), matvec=ssor_apply)
+k0, r0, i0 = count_cg(None)
+kj, rj, ij = count_cg(M_jac)
+ks, rs, is_ = count_cg(M_ssor)
+assert i0 == 0 and ij == 0 and is_ == 0 and ks < kj < k0
+print("Var-coeff 2D SPD (n=31, a=1+50x^2):")
+print(f"  CG={k0:3d}  Jacobi={kj:3d}  SSOR-PCG={ks:2d}")
+
+# (b) 2D 非对称对流扩散系统: 重启 GMRES(m) 对比
+m = 16
+pec = 6.0
+Tx = diags([-1.0 - pec, 2.0, -1.0 + pec], [-1, 0, 1], (m, m))
+Ty = diags([-1.0, 2.0, -1.0], [-1, 0, 1], (m, m))
+B = (kron(eye(m), Tx) + kron(Ty, eye(m))).tocsr()
+rhs = np.ones(m * m)
+print("2D Adv-Diff GMRES(m) (budget 120 mv):")
+for rst in (3, 15, 40):
+    cnt = [0]
+    cb = lambda _: cnt.__setitem__(0, cnt[0] + 1)
+    u, info = gmres(
+        B, rhs, restart=rst, maxiter=120 // rst, rtol=1e-8,
+        atol=0.0, callback_type="pr_norm", callback=cb,
+    )
+    rel = np.linalg.norm(rhs - B @ u) / np.linalg.norm(rhs)
+    print(f"  m={rst:2d}: mv={cnt[0]:3d} rel_res={rel:.2e}")
+assert rel < 1e-8
 \end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+Var-coeff 2D SPD (n=31, a=1+50x^2):
+  CG=252  Jacobi= 95  SSOR-PCG=42
+2D Adv-Diff GMRES(m) (budget 120 mv):
+  m= 3: mv=120 rel_res=2.45e-06
+  m=15: mv=120 rel_res=5.64e-07
+  m=40: mv=111 rel_res=7.98e-09
+\end{verbatim}
+（a）在扩散系数跨度达 $51$ 倍的变系数椭圆问题中，无预条件 CG 需 $252$ 步；仅做 $O(N)$ 对角缩放的 Jacobi-PCG 立刻将步数削减至 $95$ 步（加速 $2.65$ 倍）；严格对称正定的对称 Gauss--Seidel 预条件子 $M_{\mathrm{SSOR}} = L D^{-1} L^T$ 进一步捕获相邻耦合，仅用 $42$ 步收敛（较无预条件加速 $6$ 倍）。（b）在强对流占优（网格 P\'eclet 数 $6$）的非对称系统中，$120$ 次矩阵-向量乘预算内，$m=3$ 与 $m=15$ 因频繁清空正交基均未达标（残差停滞在 $2.45\times 10^{-6}$ 与 $5.64\times 10^{-7}$），唯有将重启周期提高至 $m=40$ 才在 $111$ 次乘法内成功降至 $7.98\times 10^{-9}$。
+\end{solution}

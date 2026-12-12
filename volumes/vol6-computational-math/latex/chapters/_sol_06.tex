@@ -1,75 +1,193 @@
-\section*{第 6 章}
+% ============================================================================
+% 第 6 章习题全解
+% ============================================================================
+\section*{第~6 章\texorpdfstring{\quad}{ }小波多分辨、再生核与压缩感知}
 
 \begin{solution}[\ref{ex:ch6-1}]
-\textbf{对四点信号 $(2,2,5,5)$ 完成两层 Haar 变换。}
+对四点信号 $x=(2,2,5,5)^T$，原信号的 $\ell_2$ 能量为
+\[
+  \|x\|_2^2 = 2^2 + 2^2 + 5^2 + 5^2 = 4 + 4 + 25 + 25 = 58.
+\]
+采用正交归一化 Haar 低通滤波器 $h=(\frac{1}{\sqrt{2}},\frac{1}{\sqrt{2}})$ 与高通滤波器 $g=(\frac{1}{\sqrt{2}},-\frac{1}{\sqrt{2}})$ 逐层分解：
+\begin{enumerate}
+  \item \textbf{第一层分解}：将相邻元素两两配对为 $(2,2)$ 与 $(5,5)$，得尺度系数
+  \[
+    a_1 = \Bigl(\frac{2+2}{\sqrt{2}},\, \frac{5+5}{\sqrt{2}}\Bigr)^T
+        = (2\sqrt{2},\, 5\sqrt{2})^T,
+  \]
+  以及高频细节系数
+  \[
+    d_1 = \Bigl(\frac{2-2}{\sqrt{2}},\, \frac{5-5}{\sqrt{2}}\Bigr)^T
+        = (0,\, 0)^T.
+  \]
+  能量检验：$\|a_1\|_2^2 + \|d_1\|_2^2 = 8 + 50 + 0 = 58$。
+  \item \textbf{第二层分解}：对 $a_1$ 重复同一正交变换，得总平均与二层细节
+  \[
+    a_0 = \frac{2\sqrt{2}+5\sqrt{2}}{\sqrt{2}} = 7,
+    \qquad
+    d_0 = \frac{2\sqrt{2}-5\sqrt{2}}{\sqrt{2}} = -3.
+  \]
+  完整小波系数向量 $(a_0, d_0, d_{1,0}, d_{1,1})^T = (7,-3,0,0)^T$，总能量 $7^2 + (-3)^2 + 0 + 0 = 49 + 9 = 58$，Parseval 能量精确守恒，且原信号 $4$ 个非零值被压缩为 $2$ 个非零小波系数。
+\end{enumerate}
 
-第一层平均项为 $2\sqrt2,5\sqrt2$，细节均为零。
-第二层总平均为七，差分为负三。
-平方和 $49+9=58$ 与原信号一致。
+对于式 \eqref{eq:ch6-d4-filter} 的 Daubechies-4 滤波器，由正交镜像关系 $g_k=(-1)^k h_{3-k}$ 写出四个系数：
+\[
+  g_0 = \frac{1-\sqrt{3}}{4\sqrt{2}},\quad
+  g_1 = \frac{\sqrt{3}-3}{4\sqrt{2}},\quad
+  g_2 = \frac{3+\sqrt{3}}{4\sqrt{2}},\quad
+  g_3 = \frac{-1-\sqrt{3}}{4\sqrt{2}}.
+\]
+分别检验零阶与一阶离散消失矩：
+\begin{align*}
+  \sum_{k=0}^3 g_k
+  &= \frac{(1-3+3-1) + (-1+1+1-1)\sqrt{3}}{4\sqrt{2}} = 0, \\
+  \sum_{k=0}^3 k g_k
+  &= \frac{0 + (\sqrt{3}-3) + 2(3+\sqrt{3}) + 3(-1-\sqrt{3})}{4\sqrt{2}} \\
+  &= \frac{(-3+6-3) + (1+2-3)\sqrt{3}}{4\sqrt{2}} = 0.
+\end{align*}
+因此任意常数与一次线性序列与 $g$ 的卷积均恒为零，验证了 $p=2$ 阶消失矩。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch6-2}]
-\textbf{为何程序拆成正负变量后目标等价？}
+记基追踪问题 \eqref{eq:ch6-bp} 的最优值为 $p_{\mathrm{BP}}^*$，标准线性规划
+\[
+  p_{\mathrm{LP}}^* := \min_{u,v\ge 0}\mathbf{1}^T(u+v)
+  \qquad\text{s.t.}\quad A(u-v)=y
+\]
+的最优值为 $p_{\mathrm{LP}}^*$。
 
-写 $z=u-v$ 且 $u,v\ge0$。
-逐项有 $u_i+v_i\ge\lvert z_i\rvert$，取正负部分时等号成立。
-若某最优点两个分量同时为正，可一起减小而保持约束，矛盾。
+一方面，对基追踪任意可行解 $z$（满足 $Az=y$），构造正负分解 $u_i := \max(z_i,0)\ge 0$、$v_i := \max(-z_i,0)\ge 0$。则 $z=u-v$ 满足线性规划约束 $A(u-v)=Az=y$，且逐分量有 $u_i+v_i=|z_i|$，故 $\mathbf{1}^T(u+v)=\|z\|_1$，从而 $p_{\mathrm{LP}}^*\le p_{\mathrm{BP}}^*$。另一方面，对线性规划任意可行解 $(u,v)\ge 0$，令 $z:=u-v$，则 $Az=y$ 满足基追踪约束，且由实数三角不等式得 $|z_i|=|u_i-v_i|\le u_i+v_i$，对 $i$ 求和得 $\|z\|_1 \le \mathbf{1}^T(u+v)$，从而 $p_{\mathrm{BP}}^*\le p_{\mathrm{LP}}^*$。合并两向不等式即得 $p_{\mathrm{BP}}^* = p_{\mathrm{LP}}^*$。
+
+再证互补条件：设 $(u^*,v^*)\ge 0$ 为线性规划的任意最优解，若存在某个坐标 $i$ 同时满足 $u_i^*>0$ 且 $v_i^*>0$，取正数 $\delta := \min(u_i^*, v_i^*) > 0$，仅修改第 $i$ 个分量为 $\tilde{u}_i := u_i^*-\delta\ge 0$ 与 $\tilde{v}_i := v_i^*-\delta\ge 0$（其余分量不变）。此时 $\tilde{u}-\tilde{v} = u^*-v^*$ 保持不变，故 $A(\tilde{u}-\tilde{v})=y$ 依然成立且 $(\tilde{u},\tilde{v})\ge 0$ 可行；但目标函数值变为
+\[
+  \mathbf{1}^T(\tilde{u}+\tilde{v}) = \mathbf{1}^T(u^*+v^*) - 2\delta < \mathbf{1}^T(u^*+v^*),
+\]
+与 $(u^*,v^*)$ 的最优性矛盾！因此每个最优解必满足 $u_i^* v_i^* = 0$（$\forall i=1,\dots,n$），进而 $z^*=u^*-v^*$ 正好是基追踪的最优解。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch6-3}]
-\textbf{证明限制等距常数小于一可保证任意两个不同的 $s$ 稀疏向量读数不同，要求阶数为 $2s$。}
-
-它们的差 $v$ 非零且至多有 $2s$ 个非零坐标。
-故 $\lVert Av\rVert^2\ge(1-\delta)\lVert v\rVert^2>0$。
-这一结论只说明稀疏解唯一，尚未说明基追踪会选它。
-
-可以构造一组读数，使上述唯一性成立而基追踪选错。
-取 $s=1$，令 $A$ 的三列依次为
+设 $A$ 满足 $2s$ 阶 RIP 且 $\delta_{2s}<1$。任取两个不同的 $s$-稀疏向量 $x_1,x_2\in\Sigma_s$，记差向量 $v := x_1 - x_2$。则 $v\neq 0$，且其支撑 $\supp(v)\subseteq \supp(x_1)\cup\supp(x_2)$ 大小不超过 $s+s=2s$，即 $v\in\Sigma_{2s}$。代入 RIP 下界 \eqref{eq:ch6-rip} 得
 \[
-a_1=(1/5,1/5)^T,\quad a_2=(1/2,0)^T,\quad a_3=(0,1/2)^T.
+  \|Ax_1 - Ax_2\|_2^2 = \|Av\|_2^2 \ge (1-\delta_{2s})\|v\|_2^2 > 0,
 \]
-任意两列都线性无关，且每个两列子阵的 Frobenius 范数平方至多为 $1/2$。
-所以相应的 Gram 矩阵最小特征值严格为正，最大特征值至多为 $1/2$。
-在有限个列对上取最小特征值的最小值 $\alpha>0$，二阶限制等距界可取 $\delta=1-\alpha<1$。
+从而 $Ax_1 \neq Ax_2$，即从 $y=Ax$ 原则上可唯一确定 $\ell_0$ 意义下的 $s$-稀疏原像。
 
-现在用 $e_1$ 产生读数。
-因 $a_1=(2/5)a_2+(2/5)a_3$，向量 $(0,2/5,2/5)^T$ 也是可行解，一范数却只有 $4/5$。
-这说明允许候选使用更多坐标后，两个稀疏信号之间的距离保证不足以决定一范数最小者。
+下面验证 $\delta_2<1$ 无法保证基追踪精确恢复。取 $s=1$ 与 $2\times 3$ 矩阵
+\[
+  A = \begin{pmatrix} 1/5 & 1/2 & 0 \\ 1/5 & 0 & 1/2 \end{pmatrix}.
+\]
+考察全部三个 $2\times 2$ 列子阵 $A_{\{1,2\}}, A_{\{1,3\}}, A_{\{2,3\}}$ 对应的 Gram 矩阵 $G_T = A_T^T A_T$：
+\begin{align*}
+  G_{\{2,3\}} &= \begin{pmatrix} 1/4 & 0 \\ 0 & 1/4 \end{pmatrix}, &
+  G_{\{1,2\}} &= G_{\{1,3\}} = \begin{pmatrix} 2/25 & 1/10 \\ 1/10 & 1/4 \end{pmatrix}.
+\end{align*}
+直接计算特征值：$G_{\{2,3\}}$ 的特征值为二重 $\frac{1}{4}$；$G_{\{1,2\}}$ 的迹为 $\frac{33}{100}$、行列式为 $\frac{2}{100}-\frac{1}{100}=\frac{1}{100}>0$，其两特征值 $\lambda_{\min}=\frac{33-\sqrt{689}}{200}\approx 0.0338 > 0$ 与 $\lambda_{\max}=\frac{33+\sqrt{689}}{200}\approx 0.2962 < 1$。因此取 $\delta_2 := 1 - \lambda_{\min}\approx 0.9662 < 1$，对所有 $v\in\Sigma_2$ 均有
+\[
+  (1-\delta_2)\|v\|_2^2 = \lambda_{\min}\|v\|_2^2
+  \le \|Av\|_2^2 \le \lambda_{\max}\|v\|_2^2 < (1+\delta_2)\|v\|_2^2,
+\]
+严格满足 $\delta_2<1$。然而对 $1$-稀疏信号 $x=e_1=(1,0,0)^T$，由于 $a_1 = \frac{2}{5}a_2 + \frac{2}{5}a_3$，候选解 $z=(0,\frac{2}{5},\frac{2}{5})^T$ 满足 $Az=Ax$，但 $\|z\|_1 = \frac{4}{5} < 1 = \|x\|_1$！可见当 $\delta_2\in[\sqrt{2}-1, 1)$ 时，$\ell_0$ 稀疏解虽唯一，凸松弛基追踪却会偏向更低 $\ell_1$ 范数的稠密解。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch6-4}]
-\textbf{对满秩正定 Gram 矩阵推导核岭回归系数方程。}
+任取满足 $Az=Ax$ 的可行解 $z\in\R^n$。利用对偶向量 $w\in\R^m$ 满足 $A_S^T w = \operatorname{sgn}(x_S)$ 及 $\theta := \|A_{S^c}^T w\|_\infty < 1$，结合 Hölder 不等式建立下界链：
+\begin{align*}
+  \|x\|_1
+  &= \langle \operatorname{sgn}(x_S),\, x_S\rangle
+   = \langle A_S^T w,\, x_S\rangle
+   = \langle w,\, A_S x_S\rangle
+   = \langle w,\, Ax\rangle \\
+  &= \langle w,\, Az\rangle
+   = \langle A_S^T w,\, z_S\rangle + \langle A_{S^c}^T w,\, z_{S^c}\rangle \\
+  &\le \|A_S^T w\|_\infty \|z_S\|_1 + \|A_{S^c}^T w\|_\infty \|z_{S^c}\|_1
+   \le \|z_S\|_1 + \theta \|z_{S^c}\|_1 \le \|z\|_1.
+\end{align*}
+由此立知 $x$ 必为基追踪全局最优解。再证唯一性：若某可行解 $z$ 亦达到 $\|z\|_1=\|x\|_1$，则上链最后一步等号迫使 $(1-\theta)\|z_{S^c}\|_1=0$；因 $\theta < 1$，只能有 $z_{S^c}=0$。将 $z_{S^c}=0$ 与 $x_{S^c}=0$ 代入等式约束得 $A_S(z_S - x_S) = A(z-x) = 0$；又假设 $A_S$ 列满秩，故 $z_S = x_S$，从而 $z=x$ 唯一。
 
-代入展开后目标为 $\lVert Kc-y\rVert^2+\lambda c^TKc$。
-令导数为零，得 $K(Kc-y+\lambda c)=0$。
-左乘 $K^{-1}$ 即得，随后由严格凸性知极小点唯一。
+对具体矩阵 $A=\begin{pmatrix}1 & 0 & 1/3 \\ 0 & 1 & 1/3\end{pmatrix}$ 与 $x=(2,-1,0)^T$：支撑集为 $S=\{1,2\}$，$A_S=I_2$ 显然列满秩，符号向量为 $\operatorname{sgn}(x_S)=(1,-1)^T$。直接取对偶向量 $w=(1,-1)^T$，检验：
+\[
+  A_S^T w = I_2\begin{pmatrix}1\\-1\end{pmatrix} = \operatorname{sgn}(x_S),
+  \qquad
+  |a_3^T w| = \Bigl|\frac{1}{3}\cdot 1 + \frac{1}{3}\cdot(-1)\Bigr| = 0 < 1.
+\]
+因此 $w=(1,-1)^T$ 构成严格对偶唯一性证书，无需校验全局 NSP 或 RIP 即可判定 $x=(2,-1,0)^T$ 被基追踪唯一精确恢复。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch6-5}]
-\textbf{若零空间由全一向量张成，求能一致恢复的最大稀疏度。}
+(1) 已知 $\ker(A)=\operatorname{span}\{\mathbf{1}_n\}$，故任意非零零空间向量均可写为 $h = c\,\mathbf{1}_n$（$c\neq 0$）。对任意满足 $|S|=s$ 的指标集 $S\subset\{1,\dots,n\}$，有
+\[
+  \|h_S\|_1 = |c|\,s,
+  \qquad
+  \|h_{S^c}\|_1 = |c|\,(n - s).
+\]
+由定理~\ref{thm:ch6-nsp}，基追踪一致精确恢复全部 $s$-稀疏向量等价于 $s$ 阶 NSP：$|c|s < |c|(n-s)$，即 $2s < n$。因为 $s$ 为整数，最大可恢复稀疏度为 $s_{\max} = \lfloor (n-1)/2\rfloor$（当 $n$ 为偶数时为 $\frac{n}{2}-1$，当 $n$ 为奇数时为 $\frac{n-1}{2}$）。
 
-对任意非零倍数，支撑内外的一范数分别与 $\lvert S\rvert$ 和 $n-\lvert S\rvert$ 成正比。
-严格不等价于 $2s<n$，故最大值为 $\lfloor(n-1)/2\rfloor$。
+(2) 设 $A\in\R^{m\times n}$ 各列满足 $\|a_j\|_2=1$，互相关性为 $\mu := \max_{i\neq j}|\langle a_i,a_j\rangle|$。任取大小 $|T|\le k$ 的子集 $T$，考察对称半正定 Gram 矩阵 $G_T := A_T^T A_T\in\R^{|T|\times |T|}$：其主对角元全为 $(G_T)_{ii} = \|a_i\|_2^2 = 1$，所有非对角元满足 $|(G_T)_{ij}|=|\langle a_i,a_j\rangle|\le\mu$（$i\neq j$）。因此第 $i$ 行的非对角半径之和不超过 $(|T|-1)\mu \le (k-1)\mu$。由 Gershgorin 圆盘定理，$G_T$ 的全部特征值 $\lambda$ 均位于区间 $[1-(k-1)\mu,\, 1+(k-1)\mu]$ 内。由 Rayleigh 商定理，对一切支撑包含于 $T$ 的向量 $v\in\Sigma_k$ 成立
+\[
+  \bigl(1-(k-1)\mu\bigr)\|v\|_2^2
+  \le v_T^T G_T v_T = \|Av\|_2^2
+  \le \bigl(1+(k-1)\mu\bigr)\|v\|_2^2,
+\]
+故 $k$ 阶限制等距常数满足 $\delta_k \le (k-1)\mu$。令 $k=2s$ 并套用定理~\ref{thm:ch6-rip-bp} 的条件 $\delta_{2s} < \sqrt{2}-1$，立得 $(2s-1)\mu < \sqrt{2}-1$，整理为基于互相关性的充分条件：
+\[
+  s < \frac{1}{2}\Bigl(1 + \frac{\sqrt{2}-1}{\mu}\Bigr).
+\]
+（注：直接基于互相关性的经典精细分析还可将该常数略放宽至 $s < \frac{1}{2}(1+\mu^{-1})$，两者均体现 $s = O(\mu^{-1})$ 的平方根瓶颈。）
 \end{solution}
 
 \begin{solution}[\ref{ex:ch6-6}]
-\textbf{结合“把正负分量分开求解基追踪”程序，让矩阵第零列与第三列相同，解释程序为何不能再断言唯一恢复。}
-
-在算右端前赋值 $A[:,0]=A[:,3]$。
-把第三坐标的二移到第零坐标，测量值与一范数均不变。
-即便求解器碰巧输出原向量，$e_0-e_3$ 也已给出零空间性质失败的证据。
-\end{solution}
+当 $w\sim\mathcal{N}(0, \frac{1}{d}I_d)$ 时，高斯特征函数给出精确积分表示 $\E_w[\cos(w^T x)] = \exp(-\|x\|_2^2/(2d))$，故 $f$ 的 Barron 范数不超过 $1$ 且原子振幅界 $R\le 1$。自包含验证程序如下：
 
 \begin{pythoncode}
 import numpy as np
-rng = np.random.default_rng(7)
-A = rng.normal(size=(32,64))/np.sqrt(32)
-A[:,0] = A[:,3]
-x = np.zeros(64)
-x[[3,12,49]] = [2.,-1.,.5]
-z = x.copy()
-z[0],z[3] = x[3],0
-assert not np.array_equal(x,z)
-assert np.allclose(A@x,A@z)
-assert abs(x).sum() == abs(z).sum()
+
+rng = np.random.default_rng(2025)
+
+# 1. d=20 维 Barron 空间 $O(m^{-1/2})$ 逼近率验证
+d = 20
+X_eval = rng.normal(0.0, 1.0, size=(2000, d))
+f_ex = np.exp(-np.sum(X_eval ** 2, axis=1) / (2.0 * d))
+errs = []
+ms = (16, 64, 256, 1024)
+for m in ms:
+    mses = []
+    for _ in range(30):
+        W = rng.normal(0.0, 1.0 / np.sqrt(d), size=(m, d))
+        fh = np.mean(np.cos(X_eval @ W.T), axis=1)
+        mses.append(np.mean((fh - f_ex) ** 2))
+    rmse = float(np.sqrt(np.mean(mses)))
+    errs.append(rmse)
+    print(f"Barron m={m:4d}: rmse={rmse:.4f} "
+          f"bound={m**-0.5:.4f}")
+slope = float(np.polyfit(np.log(ms), np.log(errs), 1)[0])
+print(f"Barron log-log slope={slope:.3f}")
+assert abs(slope + 0.5) < 0.06
+
+# 2. 非均匀双频采样条件数与最坏噪声放大对照
+j = np.arange(8)
+freqs = np.array([2.0, 10.0])
+amp = np.array([2.0, -1.0])
+for delta in (1e-5, 1.0 / 32.0):
+    t = j / 8.0 + ((-1.0) ** j) * delta
+    A = np.exp(2j * np.pi * t[:, None] * freqs)
+    U, s, _ = np.linalg.svd(A, full_matrices=False)
+    y = A @ amp + 1e-4 * U[:, -1]
+    z = np.linalg.lstsq(A, y, rcond=None)[0]
+    err = float(np.linalg.norm(z - amp))
+    print(f"NUFFT d={delta:.5f}: "
+          f"smin={s[-1]:.2e} err={err:.2e}")
+assert err < 1e-4
 \end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+Barron m=  16: rmse=0.1090 bound=0.2500
+Barron m=  64: rmse=0.0552 bound=0.1250
+Barron m= 256: rmse=0.0272 bound=0.0625
+Barron m=1024: rmse=0.0139 bound=0.0312
+Barron log-log slope=-0.497
+NUFFT d=0.00001: smin=1.01e-03 err=9.95e-02
+NUFFT d=0.03125: smin=2.83e+00 err=3.54e-05
+\end{verbatim}
+在 $d=20$ 维空间中，随随机特征数每次放大 $4$ 倍，均方根逼近误差严格减半（$0.1090\to 0.0552\to 0.0272\to 0.0139$），拟合对数斜率 $-0.497$ 精准验证定理~\ref{thm:ch6-barron-rate} 的 $O(m^{-1/2})$ 维数无关率且始终低于理论界 $m^{-1/2}$。在双频非均匀采样中，$\delta=10^{-5}$ 虽消除了精确混叠，但最小奇异值仅 $1.01\times 10^{-3}$，令 $10^{-4}$ 噪声放大近千倍至 $9.95\times 10^{-2}$；而在正交抖动 $\delta=\frac{1}{32}$ 下，最小奇异值提升至 $\sqrt{8}\approx 2.83$，重建误差压回 $3.54\times 10^{-5}$。
+\end{solution}

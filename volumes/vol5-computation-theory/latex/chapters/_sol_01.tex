@@ -1,58 +1,203 @@
+% ============================================================================
+% 第 1 章习题全解
+% ============================================================================
 \section*{第 1 章}
 
 \begin{solution}[\ref{ex:ch1-1}]
-\textbf{求 $[z^5](1-z)^{-3}$。}
+由广义二项式定理 $(1-z)^{-r}=\sum_{n\ge 0}\binom{n+r-1}{r-1}z^n$，取 $r=3$ 得
+\[
+  [z^n](1-z)^{-3} = \binom{n+2}{2} = \frac{(n+2)(n+1)}{2},
+\]
+组合上对应将 $n$ 个无区别球放入 $3$ 个有区别盒子的隔板计数。代入 $n=5$ 得 $[z^5](1-z)^{-3}=\binom{7}{2}=21$。
 
-三个非负整数和为五。
-插入两块隔板，七个位置选二，得 $21$。
+对几何级数 $S(z)=(1-z)^{-1}=\sum_{k\ge 0} z^k$ 连续求两次形式导数：
+\[
+  D S(z) = \sum_{k\ge 1} k z^{k-1} = (1-z)^{-2},
+  \qquad
+  D^2 S(z) = \sum_{k\ge 2} k(k-1) z^{k-2} = 2(1-z)^{-3},
+\]
+故 $\tfrac12 D^2 S(z) = \sum_{n\ge 0} \frac{(n+2)(n+1)}{2} z^n = (1-z)^{-3}$，与卷积幂展开一致。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch1-2}]
-\textbf{三色三珠有几类旋转轨道？}
-
-恒等转动固定 $27$ 个字，另外两个转动各固定三个单色字，平均为 $11$。
+一张简单无向图每个顶点度数均为 $2$，当且仅当其每个连通分量都是顶点数 $m\ge 3$ 的无向简单圈。对固定 $m\ge 3$ 个标号顶点，有向轮换共有 $(m-1)!$ 个，由于无向圈不区分顺逆时针两个方向，不同的标号简单圈个数为 $d_m = \frac{(m-1)!}{2}$（$m\ge 3$），而 $d_1=d_2=0$。因此连通构件的 EGF 为
+\[
+  \widehat{D}(z)
+  = \sum_{m=3}^{\infty} \frac{(m-1)!}{2}\cdot\frac{z^m}{m!}
+  = \frac{1}{2}\sum_{m=3}^{\infty} \frac{z^m}{m}
+  = \frac{1}{2}\log\!\left(\frac{1}{1-z}\right) - \frac{z}{2} - \frac{z^2}{4}.
+\]
+由定理~\ref{thm:ch1-exp-formula}（指数公式），标号 $2$-正则简单图的 EGF 为
+\[
+  \widehat{G}(z) = \exp\!\bigl(\widehat{D}(z)\bigr)
+  = \frac{e^{-z/2 - z^2/4}}{\sqrt{1-z}}.
+\]
+展开至 $z^5$ 项（或直接按圈长分拆统计）：
+\begin{itemize}
+  \item $n=3$：仅有单圈 $C_3$，$g_3 = \frac{2!}{2} = 1$；
+  \item $n=4$：仅有单圈 $C_4$，$g_4 = \frac{3!}{2} = 3$；
+  \item $n=5$：仅有单圈 $C_5$（因 $5$ 不能拆为两个 $\ge 3$ 的整数之和），$g_5 = \frac{4!}{2} = 12$。
+\end{itemize}
+（当 $n=6$ 时首次出现双圈分量 $C_3+C_3$：$g_6 = \frac{5!}{2} + \frac{1}{2}\binom{6}{3}\cdot 1\cdot 1 = 60 + 10 = 70$。）
 \end{solution}
 
 \begin{solution}[\ref{ex:ch1-3}]
-\textbf{从指数生成函数推导错排递推。}
+设 $w=w(P)$，则 $|A_1|=|A_2|=w$。根据定义，$A_1\vee A_2$ 由 $A_1\cup A_2$ 中的极大元组成，显然任意两元素不可比，故 $A_1\vee A_2$ 是反链；同理 $A_1\wedge A_2$ 也是反链。因此 $|A_1\vee A_2|\le w$ 且 $|A_1\wedge A_2|\le w$。
 
-容斥式给 $D(z)=e^{-z}/(1-z)$。
-比较 $(1-z)D(z)$ 的系数得 $D_n=nD_{n-1}+(-1)^n$，初值一。
+另一方面，考察并集 $A_1\cup A_2$ 中的任意元素 $x$：因为 $A_1$ 和 $A_2$ 各自都是反链，任何包含 $x$ 的严格链在 $A_1\cup A_2$ 中至多有 $2$ 个元素（一个来自 $A_1$，一个来自 $A_2$）。由此可得两条包含关系：
+\begin{enumerate}
+  \item $A_1\cup A_2 = (A_1\vee A_2)\cup (A_1\wedge A_2)$：每个 $x\in A_1\cup A_2$ 在 $A_1\cup A_2$ 中要么上方无元素（属于极大元集 $A_1\vee A_2$），要么下方无元素（属于极小元集 $A_1\wedge A_2$），不可能上下同时存在其他元素（否则会形成长为 $3$ 的链，鸽笼原理推出同一反链 $A_1$ 或 $A_2$ 内有可比对，矛盾）。
+  \item $A_1\cap A_2 \subseteq (A_1\vee A_2)\cap (A_1\wedge A_2)$：若 $x\in A_1\cap A_2$，则 $x$ 与 $A_1$ 及 $A_2$ 中所有其他元素都不可比，故在 $A_1\cup A_2$ 中同时是极大元与极小元。
+\end{enumerate}
+结合上述两式作容斥计数：
+\begin{align*}
+  |A_1\vee A_2| + |A_1\wedge A_2|
+  &= |(A_1\vee A_2)\cup (A_1\wedge A_2)| + |(A_1\vee A_2)\cap (A_1\wedge A_2)| \\
+  &\ge |A_1\cup A_2| + |A_1\cap A_2|
+   = |A_1| + |A_2| = 2w.
+\end{align*}
+结合 $|A_1\vee A_2|\le w$ 与 $|A_1\wedge A_2|\le w$，迫使 $|A_1\vee A_2|=|A_1\wedge A_2|=w$，即二者皆为最大反链。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch1-4}]
-\textbf{证明子集格中相邻两层组成的反链大小不超过较大一层。}
+设反链 $\mathcal{F}\subseteq \binom{[n]}{k}\cup\binom{[n]}{k+1}$，记 $f_k=|\mathcal{F}\cap\binom{[n]}{k}|$、$f_{k+1}=|\mathcal{F}\cap\binom{[n]}{k+1}|$，令 $a=\binom{n}{k}, b=\binom{n}{k+1}$。直接应用定理~\ref{thm:ch1-sperner} 的 LYM 不等式 \eqref{eq:ch1-lym} 得
+\[
+  \frac{f_k}{a} + \frac{f_{k+1}}{b} \le 1.
+\]
+两端同乘 $\max(a,b)$，立得
+\[
+  |\mathcal{F}| = f_k + f_{k+1}
+  \le \max(a,b)\!\left(\frac{f_k}{a} + \frac{f_{k+1}}{b}\right)
+  \le \max(a,b).
+\]
 
-设两层容量为 $a,b$，各取 $u,v$ 个。
-随机链论证给 $u/a+v/b\le1$，乘 $\max(a,b)$ 即得。
+下考察整个 $B_n$ 中 $|\mathcal{F}|=\binom{n}{\lfloor n/2\rfloor}$ 的等号成立条件。由 \eqref{eq:ch1-lym} 须满足两重等号：其一，凡 $f_j>0$ 的层必使 $\binom{n}{j}=\binom{n}{\lfloor n/2\rfloor}$；其二，$\sum_j f_j/\binom{n}{j}=1$，即\emph{每一条}极大链 $\mathcal{C}_\pi$ 都必须恰好命中 $\mathcal{F}$ 一次。
+\begin{itemize}
+  \item 当 $n=2m$ 为偶数时，仅有一层 $j=m$ 达到最大二项式系数，故 $\mathcal{F}\subseteq\binom{[n]}{m}$ 且 $|\mathcal{F}|=\binom{n}{m}$，最大反链唯一，必为 $\binom{[n]}{m}$。
+  \item 当 $n=2m+1$ 为奇数时，两层 $j=m$ 与 $j=m+1$ 同达最大值。设 $\mathcal{F}\subseteq\binom{[n]}{m}\cup\binom{[n]}{m+1}$ 且命中每条极大链。记 $\mathcal{A}=\mathcal{F}\cap\binom{[n]}{m}$。对任意 $S\in\mathcal{A}$ 与 $x\notin S$，因为每条极大链都必命中 $\mathcal{F}$ 且反链禁止 $S\subsetneq S\cup\{x\}$ 同时入列，故 $S\cup\{x\}\notin\mathcal{F}$。进而对任意 $y\in S$，包含 $S':=(S\cup\{x\})\setminus\{y\}$ 与 $S\cup\{x\}$ 的极大链不能命中 $S\cup\{x\}$，故必命中 $S'$，从而 $S'\in\mathcal{A}$。因任意两个 $m$-元子集均可通过有限次单元素替换相连，故若 $\mathcal{A}\neq\emptyset$，则必有 $\mathcal{A}=\binom{[n]}{m}$；否则 $\mathcal{F}=\binom{[n]}{m+1}$。因此 $n$ 为奇数时恰好存在上述两个最大反链。
+\end{itemize}
 \end{solution}
 
 \begin{solution}[\ref{ex:ch1-5}]
-\textbf{长为素数 $p$ 的 $q$ 色圆排列中有多少轨道大小恰为 $p$？}
+在循环群 $C_p$（阶为素数 $p$）作用下，由 Lagrange 定理任意元素的稳定子阶只能为 $1$ 或 $p$。对 $q$ 色长 $p$ 的字 $x=(x_0,\dots,x_{p-1})$，若存在非平凡旋转 $k\in\{1,\dots,p-1\}$ 固定 $x$，因 $\gcd(k,p)=1$，该旋转生成整个 $C_p$，迫使 $x_0=x_1=\dots=x_{p-1}$，即 $x$ 为单色字（恰有 $q$ 个）。其余 $q^p-q$ 个非常值字的稳定子均平凡，每条轨道恰含 $p$ 个字，故大小为 $p$ 的轨道数恰为 $\frac{q^p-q}{p}$。既然轨道数为整数，立刻推出 $p\mid (q^p-q)$，即 Fermat 小定理。
 
-非零转动均生成整个循环群，只有 $q$ 个常值字有非平凡稳定子。
-余下每轨道含 $p$ 个字，得 $(q^p-q)/p$，顺便说明整除性。
-
-若允许翻面，还能直接除以二吗？
-取 $p=5,q=2$，有三十个非常值字，旋转给六个大小为五的轨道。
-按黑珠数分类，一颗或四颗各一类，两颗或三颗各两类。
-两颗时只需知道短弧长度是一还是二，反射保持这一距离，所以六类都不会再合并。
-这个例子也能检查推导中群的选择。
-若把素数条件删去，例如长度四的交替字，转两格即固定，它的轨道大小为二，不能按四个一组计数。
+当允许翻转（二面体群 $D_p$，$p$ 为奇素数）时，\textbf{不能直接将非单色轨道数除以 $2$}，因为部分非常值旋转轨道自身具有反射对称性，在翻转下映回自身而非与另一轨道合并。具体而言，$D_p$ 中共有 $p$ 个反射，每个反射的轮换型为 $s_1 s_2^{(p-1)/2}$，共固定 $q^{(p+1)/2}$ 个字，其中 $q$ 个为单色字、$q^{(p+1)/2}-q$ 个为非常值字。在一条长为 $p$ 的自对称旋转轨道中，若字 $x$ 被某条反射轴固定，则其 $p$ 个互异旋转移位恰分别被 $p$ 条不同反射轴各固定 $1$ 次，故每条自对称旋转轨道在全部 $p$ 个反射中共贡献 $p$ 个不动点。由此可知，自对称的非单色旋转轨道数恰为 $\frac{p(q^{(p+1)/2}-q)}{p}=q^{(p+1)/2}-q$ 条；其余非单色旋转轨道则两两配对合并。据此非常值 $D_p$-轨道数为
+\[
+  \frac{1}{2}\!\left(\frac{q^p - q}{p} - \bigl(q^{(p+1)/2}-q\bigr)\right) + \bigl(q^{(p+1)/2}-q\bigr)
+  = \frac{q^p - q}{2p} + \frac{q^{(p+1)/2} - q}{2}.
+\]
+以 $p=5, q=2$ 检验：共有 $(2^5-2)/5 = 6$ 条非单色旋转轨道；而 $q^{(p+1)/2}-q = 2^3-2 = 6$！也就是说全部 $6$ 条非单色 $5$-珠二色颈链均自带反射对称轴（$1$ 黑与 $4$ 黑各 $1$ 条；$2$ 黑按短弧距 $1$ 或 $2$ 分 $2$ 条；$3$ 黑同理 $2$ 条，反射保持短弧距），故翻转下\emph{一条也没有合并}，仍为 $6$ 条非单色轨道（连同 $2$ 条单色共 $8$ 类，与正文程序输出 $C_5=D_5=8$ 严格吻合）。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch1-6}]
-\textbf{结合“枚举每种转动下保持不变的二元字”程序，另用最小旋转代表核对五珠二色计数。}
+记 $F=\exp(B)$（$B(0)=0$），则 $\log F - B = 0$。将 $\Phi(F):=\log F - B$ 对 $F$ 作形式牛顿迭代（导数为 $1/F$）：
+\[
+  F_{k+1} \equiv F_k - \frac{\log F_k - B}{1/F_k}
+  = F_k\bigl(1 - \log F_k + B\bigr) \pmod{z^{2^{k+1}}}, \qquad F_0 = 1.
+\]
+若 $F_k \equiv \exp(B)\pmod{z^m}$，则 $\log F_k - B = E$ 满足 $z^m\mid E$，从而 $F_{k+1} = F_k(1-E) \equiv \exp(B+E)(1-E) = \exp(B)\bigl(1+O(E^2)\bigr) \equiv \exp(B)\pmod{z^{2m}}$，保持二次倍增收敛。自包含 Rust 实现及与 Bell 递推核验代码如下：
 
-将长度改为五，对每个字取所有切分后交换前后段的字典序最小值，放入集合。
-两个字有相同代表当且仅当属于同一轨道。
-集合大小应为 $(32+4\cdot2)/5=8$。
+\begin{rustcode}
+const MOD: u64 = 998_244_353;
+
+fn mod_pow(mut a: u64, mut e: u64) -> u64 {
+    let mut r = 1u64;
+    while e > 0 {
+        if e & 1 == 1 { r = r * a % MOD; }
+        a = a * a % MOD;
+        e >>= 1;
+    }
+    r
+}
+
+fn fps_mul(a: &[u64], b: &[u64], lim: usize) -> Vec<u64> {
+    let mut c = vec![0u64; lim];
+    for i in 0..a.len().min(lim) {
+        for j in 0..b.len().min(lim - i) {
+            c[i + j] = (c[i + j] + a[i] * b[j]) % MOD;
+        }
+    }
+    c
+}
+
+fn fps_inv(a: &[u64], n: usize) -> Vec<u64> {
+    let mut b = vec![mod_pow(a[0], MOD - 2)];
+    let mut m = 1usize;
+    while m < n {
+        m *= 2;
+        let lim = m.min(n);
+        let ab = fps_mul(a, &b, lim);
+        let mut t = vec![0u64; lim];
+        t[0] = (2 + MOD - ab[0]) % MOD;
+        for i in 1..lim { t[i] = (MOD - ab[i]) % MOD; }
+        b = fps_mul(&b, &t, lim);
+    }
+    b
+}
+
+fn fps_log(a: &[u64], n: usize) -> Vec<u64> {
+    let mut d = vec![0u64; n.saturating_sub(1)];
+    for i in 1..a.len().min(n) { d[i - 1] = a[i] * (i as u64) % MOD; }
+    let p = fps_mul(&d, &fps_inv(a, n), n.saturating_sub(1));
+    let mut out = vec![0u64; n];
+    for i in 1..n { out[i] = p[i - 1] * mod_pow(i as u64, MOD - 2) % MOD; }
+    out
+}
+
+fn fps_exp(b: &[u64], n: usize) -> Vec<u64> {
+    assert_eq!(b[0], 0);
+    let mut f = vec![1u64];
+    let mut m = 1usize;
+    while m < n {
+        m *= 2;
+        let lim = m.min(n);
+        let lf = fps_log(&f, lim);
+        let mut diff = vec![0u64; lim];
+        for i in 0..lim {
+            let bi = if i < b.len() { b[i] } else { 0 };
+            diff[i] = (bi + MOD - lf[i]) % MOD;
+        }
+        diff[0] = (diff[0] + 1) % MOD;
+        f = fps_mul(&f, &diff, lim);
+    }
+    f
+}
+
+fn main() {
+    let n = 10usize;
+    let mut fact = vec![1u64; n];
+    let mut ifact = vec![1u64; n];
+    for i in 1..n { fact[i] = fact[i - 1] * (i as u64) % MOD; }
+    ifact[n - 1] = mod_pow(fact[n - 1], MOD - 2);
+    for i in (1..n).rev() { ifact[i - 1] = ifact[i] * (i as u64) % MOD; }
+
+    // D(z) = exp(z) - 1, Bell EGF = exp(D(z))
+    let mut d = ifact.clone();
+    d[0] = 0;
+    let bell_egf = fps_exp(&d, n);
+    let bell_fps: Vec<u64> = (0..n).map(|i| bell_egf[i] * fact[i] % MOD).collect();
+
+    // 独立二项式递推核验 Bell 数递推关系
+    let mut comb = vec![vec![0u64; n]; n];
+    for i in 0..n {
+        comb[i][0] = 1;
+        for j in 1..=i { comb[i][j] = comb[i - 1][j - 1] + comb[i - 1][j]; }
+    }
+    let mut bell_rec = vec![0u64; n];
+    bell_rec[0] = 1;
+    for k in 0..(n - 1) {
+        bell_rec[k + 1] = (0..=k).map(|j| comb[k][j] * bell_rec[j]).sum();
+    }
+    assert_eq!(bell_fps, bell_rec);
+    println!("Bell B_0..B_5: {:?}", &bell_fps[..6]);
+    println!("Bell B_6..B_9: {:?}", &bell_fps[6..]);
+}
+\end{rustcode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+Bell B_0..B_5: [1, 1, 2, 5, 15, 52]
+Bell B_6..B_9: [203, 877, 4140, 21147]
+\end{verbatim}
+牛顿迭代仅需 $\lceil\log_2 10\rceil=4$ 轮倍增便从 $\widehat{D}(z)=e^z-1$ 精确还原了 $B_0,\dots,B_9$，并与二项式递推结果逐项一致。
 \end{solution}
-
-\begin{pythoncode}
-from itertools import product
-def rep(x):
-    return min(x[k:]+x[:k] for k in range(len(x)))
-X = product(range(2),repeat=5)
-assert len({rep(x) for x in X})==8
-\end{pythoncode}

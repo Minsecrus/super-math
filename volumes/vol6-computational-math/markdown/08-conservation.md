@@ -1,206 +1,719 @@
-# 第 8 章 有限差分、有限体积与双曲守恒律
+# 第 8 章 有限差分（FDM）、有限体积（FVM）与双曲守恒律
 
-> [!TIP] 直觉
-> 一股车流越过相邻路段的分界线时，前一路段减少多少辆，后一路段就增加多少辆。
-> 把这件事写成离散代数恒等式，即使车流密度出现跃变，程序仍能保持总车数。
-> 如何在众多守恒算法中选出传播方向正确、又不引入虚假振荡的一种？
+> [!TIP] 从微商离散到跨间断守恒：偏微分方程数值求解的根基
+> 用显式差分求解一维线性对流方程 $u_t + c u_x = 0$（$c>0$）时，若空间导数采用看似最对称、二阶精度的中心差分，无论时间步长 $\Delta t$ 取得多小，微小的浮点舍入扰动都会在几十步内呈指数炸裂。反之，把空间差分顺着波的来向偏置为迎风格式，只要单步推进不超过一个网格宽度，数值解便纹丝不乱；然而一旦进入非线性无粘 Burgers 方程 $u_t + (u^2/2)_x = 0$，平滑初值会在有限时间内陡峭化为不连续的*激波*——此时微分形式失效，若仍用非守恒差分近似 $u u_x$，算出的激波甚至会以完全错误的波速传播。
+>
+> 本章建立偏微分方程有限差分与有限体积离散的核心理论体系：
+>
+> 1. **线性稳定性与收敛框架**：以局部截断误差刻画相容性，借 von Neumann 谱分析量化格式放大因子，并完整证明连接相容性、稳定性与收敛性的 Lax–Richtmyer 等价定理；
+> 2. **守恒律与弱解理论**：从控制体积分平衡出发导出守恒型有限体积格式与 CFL 几何条件，证明 Lax–Wendroff 守恒弱解定理并构造精确的 Godunov 界面通量；
+> 3. **熵选择与高分辨率格式**：以凸熵不等式唯一甄别物理激波与稀疏波，证明线性保单调格式至多一阶的 Godunov 障碍定理，再以 Harten TVD 引理与通量限制器在间断处无振荡地突破一阶瓶颈。
 
-## 控制体与相容性
+## 8.1 有限差分、相容性、von Neumann 稳定性与 Lax–Richtmyer 等价定理
 
-> [!NOTE] 定义 8.1　控制体与相容性
-> 对 $u_t+f(u)_x=0$，记 $U_j^n$ 为第 $j$ 个宽 $\Delta x$ 的单元在 $t_n$ 的平均值。
-> 令 $\mu=\Delta t/\Delta x$，更新式为 $U_j^{n+1}=U_j^n-\mu(F_{j+1/2}-F_{j-1/2})$。
-> 左右单元共享界面通量，故求和后只剩边界。
-> 两点数值通量应满足 $F(a,a)=f(a)$。
-> 有限差分法则通常从网格点值近似导数，再将光滑真解代入，检查单位时间的局部截断误差是否趋于零。
-
-> [!IMPORTANT] 定理 8.2　迎风法的稳定与收缩
-> 对周期线性输运 $f(u)=cu$，$c>0$，取 $F(a,b)=ca$。
-> 在所有周期网格上，更新在离散二范数下不扩张当且仅当 Courant 数 $\nu=c\mu$ 落在 $[0,1]$ 内。
-> 此时任意两组解的一范数距离和每组解的总变差都不增加。
-
-**证明**　更新式为 $(1-\nu)U_j+\nu U_{j-1}$。
-移位算子保持任一离散 $p$ 范数，凸组合由三角不等式收缩。
-同样的算子作用于两解之差及相邻差分，后者的一范数就是总变差。
-反向取偶数网格上的交替向量 $(-1)^j$，一步放大因子 $1-2\nu$。
-若 $\nu$ 在区间外，其模大于一，因此不可能收缩。 $\blacksquare$
-
-## 频率分析与收敛
-
-代入 $e^{ij\theta}$ 得迎风放大因子 $G=1-\nu+\nu e^{-i\theta}$，故
+考虑在 Banach 空间 $X$ 上的线性适定发展初值问题
 
 $$
-\lvert G\rvert^2=1-4\nu(1-\nu)\sin^2(\theta/2) .
+
+  \frac{\mathrm{d} u}{\mathrm{d} t} = \mathcal{L} u \quad (0 < t \le T),
+  \qquad u(0) = u_0 \in D(\mathcal{L}) \subseteq X,
 $$
 
-这给出 von Neumann 检验。
-一般线性格式记一步算子为 $S$，若有限时间内 $\lVert S^j\rVert\le C_T$ 且真解代入后每步缺陷至多 $\Delta t\,\tau$，则逐步展开误差有
+其精确解由强连续解算子族 $E(t): X \to X$ 给出：$u(t) = E(t)u_0$，且满足半群性质 $E(t+s)=E(t)E(s)$ 与有限时间适定界 $\sup_{0\le t\le T}\|E(t)\| \le M_T < \infty$。在步长 $\Delta t > 0$、空间网格间距 $h = \Delta x > 0$（通过固定网格关系 $\Delta t = \varphi(h)$ 同步趋于 $0$）下，离散近似由两层线性差分格式 $U^{n+1} = C_{\Delta t} U^n$ 推进，其中 $U^n \in X_h$ 近似 $u(t_n)$（$t_n = n\Delta t$）。为统一表述，下面先将 $X_h$ 视为嵌入或映射至同一 Banach 空间族（并记网格限制算子为 $R_h: X\to X_h$，为简洁在不会混淆时省去 $R_h$）。
+
+> [!NOTE] 定义 8.1（有限差分格式、局部截断误差与相容性）
+> 设两层线性**有限差分格式**由步进算子 $C_{\Delta t}: X_h \to X_h$ 定义：$U^{n+1} = C_{\Delta t} U^n$（$n=0,1,\dots,N-1$，$N\Delta t \le T$）。
+>
+> 1. 对光滑精确解 $u(t)=E(t)u_0$，格式在时刻 $t_n$ 的**局部截断误差**（local truncation error）定义为单位时间步内的精确解残差：
+>
+> $$
+> \tau^n(\Delta t) := \frac{E(\Delta t)u(t_n) - C_{\Delta t} u(t_n)}{\Delta t}.
+> $$
+> 2. 若对稠密的光滑初值子空间 $\mathcal{D} \subseteq X$ 中的任意解 $u$，均有 $\sup_{0\le t_n \le T} \|\tau^n(\Delta t)\| \to 0$（当 $\Delta t \to 0$），称该格式与初值问题 (第 8.1 节) **相容**（consistent）；若进一步有 $\|\tau^n(\Delta t)\| = O(\Delta t^p + h^q)$，则称格式具有时间 $p$ 阶、空间 $q$ 阶精度。
+
+仅凭局部截断误差趋于零并不能保证全局误差趋于零：每一步引入的微小截断误差或舍入误差会经后续步进算子反复乘积放大。因此必须要求步进算子幂次在有限时间内一致有界。
+
+> [!NOTE] 定义 8.2（Lax–Richtmyer 稳定性与收敛性）
+> 设步长关系 $\Delta t = \varphi(h)$ 已定，且 $T>0$ 为给定终止时刻。
+>
+> 1. 称格式 $U^{n+1}=C_{\Delta t}U^n$ 是 **Lax–Richtmyer 稳定**的，若存在常数 $K_T > 0$ 与 $\Delta t_0 > 0$，使得对一切 $0 < \Delta t \le \Delta t_0$ 及所有满足 $0 \le n\Delta t \le T$ 的非负整数 $n$，均有
+>
+> $$
+>
+>     \|C_{\Delta t}^n\| \le K_T.
+> $$
+> 2. 称格式是**收敛**的，若对任意 $u_0 \in X$ 与任意 $t \in [0,T]$，只要 $n\Delta t \to t$（$\Delta t \to 0$），即有 $\|C_{\Delta t}^n u_0 - E(t) u_0\| \to 0$。
+
+下面的经典定理构成了线性偏微分方程数值分析的基石：对适定线性问题，稳定性不仅是收敛的充分条件，而且是必要条件。
+
+> [!IMPORTANT] 定理 8.3（Lax–Richtmyer 等价定理）
+> 设线性发展问题 (第 8.1 节) 在 Banach 空间 $X$ 上适定，且有限差分格式 $U^{n+1}=C_{\Delta t} U^n$ 与之相容（其中每个 $C_{\Delta t}$ 为有界线性算子）。则在给定步长关系下，格式**收敛当且仅当它稳定**。
+
+**证明.** （$\Leftarrow$：相容且稳定 $\implies$ 收敛）先取稠密子空间 $\mathcal{D}$ 中的光滑初值 $u_0$，记 $u(t_n)=E(t_n)u_0$、全局误差 $e^n := U^n - u(t_n)$（取 $U^0 = u_0$ 故 $e^0 = 0$）。由定义 8.1 得 $u(t_{n+1}) = C_{\Delta t} u(t_n) + \Delta t\,\tau^n(\Delta t)$，与 $U^{n+1} = C_{\Delta t} U^n$ 相减得误差递推
 
 $$
-\lVert e^n\rVert\le C_T(\lVert e^0\rVert+T\tau) .
+e^{n+1} = C_{\Delta t} e^n - \Delta t\,\tau^n(\Delta t).
 $$
 
-对适定线性初值问题，在标准相容性条件下，Lax 等价定理还给出收敛蕴含稳定。
+逐层展开至 $e^0 = 0$，并利用稳定性界 (定义 8.2)：
 
-## 传播锥与数值黏性
+$$
+\begin{aligned}
+\|e^n\|
+  &= \Bigl\|-\Delta t \sum_{k=0}^{n-1} C_{\Delta t}^{n-1-k} \tau^k(\Delta t)\Bigr\| \\
+  &\le \Delta t \sum_{k=0}^{n-1} K_T \|\tau^k(\Delta t)\|
+  \le K_T T \max_{0\le k < n} \|\tau^k(\Delta t)\|.
+\end{aligned}
+$$
 
-连续解在一步中从左方 $c\Delta t$ 取值，迎风格式每步最多跨一格，故 $\nu\le1$ 才可能覆盖真实依赖域。
-将光滑解作 Taylor 展开并用 $u_{tt}=c^2u_{xx}$ 消去时间导数，迎风法修正方程的首个附加项为 $c\Delta x(1-\nu)u_{xx}/2$。
-Lax–Wendroff 用中心一阶差分并保留二阶时间项，放大因子为 $1-i\nu\sin\theta+\nu^2(\cos\theta-1)$。
-它减少低频耗散，但间断附近会出现色散波纹。
+由相容性，当 $\Delta t \to 0$ 且 $n\Delta t \to t \in [0,T]$ 时，上式右端趋于 $0$；又由强连续性 $\|E(n\Delta t)u_0 - E(t)u_0\| \to 0$，故对所有 $u_0\in\mathcal{D}$ 有 $\|C_{\Delta t}^n u_0 - E(t)u_0\|\to 0$。
 
-## 从弱解到熵解
+对任意一般初值 $v \in X$ 及 $\varepsilon > 0$，利用 $\mathcal{D}$ 的稠密性取 $u_0 \in \mathcal{D}$ 使 $\|v - u_0\| < \varepsilon$。由三角不等式与一致有界性得
 
-Burgers 通量 $f(u)=u^2/2$。
-对跳跃左右态 $a,b$，将守恒律在随界面运动的小区域上积分，得到跳速 $s=(f(a)-f(b))/(a-b)=(a+b)/2$。
-当 $a>b$ 时两侧特征向界面汇聚，$a>s>b$。
-当 $a<b$ 时特征散开，需用自相似稀疏波，中间状态为 $x/t$。
-单凭跳速方程判断不出后一种跃变不可取。
+$$
+\begin{aligned}
+\|C_{\Delta t}^n v - E(t)v\|
+  &\le \|C_{\Delta t}^n(v-u_0)\| + \|C_{\Delta t}^n u_0 - E(t)u_0\|
+       + \|E(t)(u_0-v)\| \\
+  &\le (K_T + M_T)\varepsilon + \|C_{\Delta t}^n u_0 - E(t)u_0\|.
+\end{aligned}
+$$
 
-## Godunov 界面问题
+令 $\Delta t \to 0$，上极限不超过 $(K_T+M_T)\varepsilon$；由 $\varepsilon$ 任意性即得收敛。
 
-对凸标量通量，求局部 Riemann 解在界面处的通量。
-若 $a\le b$，取 $[a,b]$ 上的最小通量，若 $a>b$，取 $[b,a]$ 上的最大通量。
-Burgers 情形可统一写成 $F(a,b)=\max(\max(a,0)^2,\min(b,0)^2)/2$。
-例如 $a=-1,b=1$ 时界面值为零，反向跃变则产生静止激波，通量为二分之一。
+（$\Rightarrow$：收敛 $\implies$ 稳定）采用反证法，借助卷二中的 Banach–Steinhaus 一致有界性原理。若格式不稳定，则存在序列 $\Delta t_k \to 0$ 与整数 $n_k \ge 0$ 满足 $0 \le t_k := n_k \Delta t_k \le T$，而算子范数 $\|C_{\Delta t_k}^{n_k}\| \to \infty$。由于闭区间 $[0,T]$ 紧致，抽取子列（仍记为原指标）使 $t_k \to t_* \in [0,T]$。然而由格式收敛性，对*每一个*固定向量 $u_0 \in X$，均有
 
-## 总变差与二阶重构
+$$
+\lim_{k\to\infty} C_{\Delta t_k}^{n_k} u_0 = E(t_*) u_0,
+$$
 
-将单元平均值恢复为线性剖面，可取斜率增量为左右差的 minmod。
-若异号或含零则返回零，否则保留同号的较小绝对值。
-界面左右迹由单元均值加减半个增量得到。
-配合满足相应步长限制的前向 Euler 更新，强稳定保持的时间方法可通过凸组合继承总变差界。
-极值点附近的限幅会降低局部精度。
+从而序列 $\{C_{\Delta t_k}^{n_k} u_0\}_{k\ge 1}$ 在 $X$ 中逐点有界。因 $X$ 为 Banach 空间且每个 $C_{\Delta t_k}^{n_k}$ 均为有界线性算子，Banach–Steinhaus 定理迫使 $\sup_{k\ge 1}\|C_{\Delta t_k}^{n_k}\| < \infty$，与 $\|C_{\Delta t_k}^{n_k}\| \to \infty$ 矛盾！故格式必稳定。 $\blacksquare$
 
-## 热方程为何要把步长再平方缩小
+验证抽象算子范数界 (定义 8.2) 往往困难，但对常系数周期（或全实轴 $\ell^2({\mathbb{Z}})$）线性差分格式，离散 Fourier 变换可将移位卷积算子完全对角化为标量乘法，从而导出可精确计算的 **von Neumann 稳定性分析**。
 
-对 $u_t=\kappa u_{xx}$ 采用前向时间和中心空间差分，置 $r=\kappa\Delta t/\Delta x^2$。
-更新系数依次为 $r,1-2r,r$，放大因子为 $1-4r\sin^2(\theta/2)$，故一维周期网格上要求 $0\le r\le1/2$。
-若 $\kappa=1$ 且 $\Delta x=0.1$，最大允许步长为 $0.005$。
-把空间网格加密一倍，显式步长就必须缩小到 $0.00125$ 或更小。
-对同一频率改用后向 Euler，因子成为 $1/(1+4r\sin^2(\theta/2))$，任意正 $r$ 都稳定，代价是每步解一个稀疏系统。
-若选 Crank–Nicolson，高频因子会在大 $r$ 时接近负一。
-此时二范数没有增长，初值间断附近却可能出现交替振荡。
-第 7 章区分的 A 稳定与 L 稳定在这里有直接的空间表现。
+> [!IMPORTANT] 命题 8.4（von Neumann 谱判据与三大经典格式放大因子）
+> 设常系数两层差分格式 $U_j^{n+1} = \sum_{m=-p}^{q} c_m U_{j+m}^n$ 定义在网格 $\Delta x {\mathbb{Z}}$ 的离散 $\ell^2$ 空间上（$\|U\|_2^2 := \Delta x \sum_{j\in{\mathbb{Z}}} |U_j|^2$）。将单频模式 $e^{\mathrm{i}j\theta}$（$\theta = \xi\Delta x \in [-\pi,\pi]$）代入格式，定义**放大因子**（amplification factor）为
+>
+> $$
+> G(\theta) := \sum_{m=-p}^{q} c_m e^{\mathrm{i}m\theta}.
+> $$
+>
+> 则步进算子的 $\ell^2$ 算子范数精确满足 $\|C_{\Delta t}\|_2 = \sup_{\theta\in[-\pi,\pi]} |G(\theta)|$；特别地，格式在 $\ell^2$ 下不扩张（从而在任意有限时间稳定）当且仅当 $|G(\theta)| \le 1$ 对一切 $\theta\in[-\pi,\pi]$ 成立（一般 Lax–Richtmyer 稳定充要条件为 $|G(\theta)| \le 1 + K\Delta t$）。对下列代表性格式，精确结果如下：
+>
+> 1. **热方程显式 FTCS**（$u_t = \kappa u_{xx}$，令 $r := \kappa\Delta t/\Delta x^2$）：
+>   $U_j^{n+1} = U_j^n + r(U_{j+1}^n - 2U_j^n + U_{j-1}^n)$，其放大因子为 $G(\theta) = 1 - 4r\sin^2(\theta/2)$，稳定当且仅当 $0 \le r \le \frac{1}{2}$。
+> 2. **线性对流显式 FTCS**（$u_t + c u_x = 0$，令 $\nu := c\Delta t/\Delta x$）：
+>   $U_j^{n+1} = U_j^n - \frac{\nu}{2}(U_{j+1}^n - U_{j-1}^n)$，其放大因子满足 $|G(\theta)|^2 = 1 + \nu^2\sin^2\theta$，当 $\nu\neq 0$ 为固定常数时**无条件不稳定**。
+> 3. **线性对流迎风格式**（$c>0$，$\nu = c\Delta t/\Delta x$）：
+>   $U_j^{n+1} = U_j^n - \nu(U_j^n - U_{j-1}^n)$，其放大因子满足
+>
+> $$
+>
+>     |G(\theta)|^2 = 1 - 4\nu(1-\nu)\sin^2(\theta/2),
+> $$
+>
+>   稳定当且仅当 $0 \le \nu \le 1$。
+> 4. **Lax–Wendroff 二阶格式**（$u_t + c u_x = 0$）：
+>   $U_j^{n+1} = U_j^n - \frac{\nu}{2}(U_{j+1}^n - U_{j-1}^n) + \frac{\nu^2}{2}(U_{j+1}^n - 2U_j^n + U_{j-1}^n)$，其放大因子满足
+>
+> $$
+>
+>     |G(\theta)|^2 = 1 - 4\nu^2(1-\nu^2)\sin^4(\theta/2),
+> $$
+>
+>   稳定当且仅当 $|\nu| \le 1$。
 
-## 把熵条件算成一个符号
+**证明.** 对 $U\in\ell^2({\mathbb{Z}})$ 定义半离散 Fourier 变换 $\widehat{U}(\theta) := \frac{1}{\sqrt{2\pi}}\sum_{j\in{\mathbb{Z}}} U_j e^{-\mathrm{i}j\theta}$。由离散 Parseval 恒等式 $\|U\|_2^2 = \Delta x \int_{-\pi}^{\pi} |\widehat{U}(\theta)|^2\,\mathrm{d}\theta$ 与移位性质 $\widehat{U_{\cdot+m}}(\theta) = e^{\mathrm{i}m\theta}\widehat{U}(\theta)$，步进关系化为 $\widehat{U^{n+1}}(\theta) = G(\theta)\widehat{U^n}(\theta)$，进而 $\widehat{U^n}(\theta) = G(\theta)^n \widehat{U^0}(\theta)$。由此立即得到
 
-取 Burgers 方程的凸熵 $\eta(u)=u^2/2$，由 $q'(u)=\eta'(u)f'(u)$ 得熵通量 $q(u)=u^3/3$。
-对跳速 $s$ 的分段常值解，设方括号表示右值减左值，分布 $\eta_t+q_x$ 集中在间断上，其系数为 $[q]-s[\eta]$。
-代入左右态 $a,b$ 和 $s=(a+b)/2$ 后，系数为 $(b-a)^3/12$。
-凸熵不等式要求该量非正，故当左态小于右态时，直接连接两态的跃变违反这一条件。
-以 $a=0,b=1$ 为例，守恒条件单独允许速度 $1/2$ 的跳跃，却产生正的熵增量 $1/12$。
-取稀疏波 $u=x/t$ 填补速度零到一之间的区域，左右两端连续衔接，便避开了这项正的奇异测度。
+$$
+\|C_{\Delta t}^n\|_2 = \sup_{\theta\in[-\pi,\pi]} |G(\theta)|^n
+  = \Bigl(\sup_{\theta\in[-\pi,\pi]} |G(\theta)|\Bigr)^n.
+$$
 
-## 计算与诊断
+当 $C_{\Delta t}$ 仅依赖于无量纲固定常数（如 $\nu$ 或 $r$）而不显含 $\Delta t$ 时，在 $n = T/\Delta t \to \infty$ 下 $\|C_{\Delta t}^n\|_2 \le K_T$ 当且仅当 $\sup_\theta |G(\theta)| \le 1$。逐一计算四类格式的 $G(\theta)$：
 
-> [!WARNING] 稳定判据的适用范围
-> CFL 条件对显式局部格式是必要的传播限制。
-> 用前向时间和中心空间离散输运时，放大因子 $1-i\nu\sin\theta$ 在许多频率上的模超过一，即使 $\nu$ 很小也不能据此宣称稳定。
+(1) 热方程 FTCS：$G(\theta) = 1 + r(e^{\mathrm{i}\theta} - 2 + e^{-\mathrm{i}\theta}) = 1 + 2r(\cos\theta - 1) = 1 - 4r\sin^2(\theta/2)$。它在 $\theta\in[-\pi,\pi]$ 上取值范围为 $[1-4r, 1]$，故 $|G(\theta)|\le 1$ 当且仅当 $1-4r \ge -1$ 即 $0 \le r \le 1/2$。
 
-> [!NOTE] 前后联系
-> 卷二第 17 章的熵解条件决定激波与稀疏波的取舍。
-> 卷五第 6 章的图差分也有同样的守恒结构，每条内部边在两个端点以相反符号出现。
+(2) 对流 FTCS：$G(\theta) = 1 - \frac{\nu}{2}(e^{\mathrm{i}\theta}-e^{-\mathrm{i}\theta}) = 1 - \mathrm{i}\nu\sin\theta$，故 $|G(\theta)|^2 = 1 + \nu^2\sin^2\theta$。在 $\theta=\pi/2$ 处 $|G(\pi/2)| = \sqrt{1+\nu^2} > 1$；随着步数 $n=T/\Delta t$ 增长，$(1+\nu^2)^{n/2} \to \infty$，呈指数发散！
 
-### 追踪单位跳跃的激波位置并核算边界收支
+(3) 迎风格式：$G(\theta) = 1 - \nu + \nu e^{-\mathrm{i}\theta} = \bigl(1 - \nu(1-\cos\theta)\bigr) - \mathrm{i}\nu\sin\theta$。记 $s := \sin(\theta/2)$，利用 $1-\cos\theta = 2s^2$ 与 $\sin^2\theta = 4s^2(1-s^2)$ 展开模方：
+
+$$
+\begin{aligned}
+|G(\theta)|^2
+  &= (1 - 2\nu s^2)^2 + 4\nu^2 s^2(1-s^2) \\
+  &= 1 - 4\nu s^2 + 4\nu^2 s^4 + 4\nu^2 s^2 - 4\nu^2 s^4
+   = 1 - 4\nu(1-\nu)s^2,
+\end{aligned}
+$$
+
+即 (命题 8.4)。在 $\theta=\pi$（$s=1$）处 $|G(\pi)| = |1-2\nu|$，故 $|G(\theta)|\le 1$ 对一切 $\theta$ 成立当且仅当 $\nu(1-\nu)\ge 0$，即 $0\le\nu\le 1$。
+
+(4) Lax–Wendroff 格式：$G(\theta) = 1 - \mathrm{i}\nu\sin\theta + \nu^2(\cos\theta - 1) = (1 - 2\nu^2 s^2) - \mathrm{i}\nu\sin\theta$。计算模方：
+
+$$
+\begin{aligned}
+|G(\theta)|^2
+  &= (1 - 2\nu^2 s^2)^2 + 4\nu^2 s^2(1-s^2) \\
+  &= 1 - 4\nu^2 s^2 + 4\nu^4 s^4 + 4\nu^2 s^2 - 4\nu^2 s^4
+   = 1 - 4\nu^2(1-\nu^2)s^4,
+\end{aligned}
+$$
+
+即 (命题 8.4)。显然 $|G(\theta)|^2 \le 1$ 对一切 $s\in[0,1]$ 成立当且仅当 $\nu^2(1-\nu^2)\ge 0$，即 $|\nu|\le 1$。 $\blacksquare$
+
+热方程的稳定条件 $\Delta t \le \frac{\Delta x^2}{2\kappa}$ 暴露出抛物型显式格式的严苛瓶颈：空间网格加密一倍，时间步长必须缩为原来的 $\frac{1}{4}$。若改用第 7 章的后向 Euler 隐式离散，放大因子化为 $G(\theta) = \bigl(1 + 4r\sin^2(\theta/2)\bigr)^{-1} \in (0,1]$，无条件稳定且高频强衰减；而 Crank–Nicolson 虽也无条件稳定，但其放大因子 $\frac{1-2r\sin^2(\theta/2)}{1+2r\sin^2(\theta/2)}$ 在大 $r$ 下趋于 $-1$，会在初值间断处诱发交替振荡——这正是第 7 章 A 稳定与 L 稳定差异在偏微分方程中的直接映射。
+
+#### 例 8.5（修正方程与数值耗散、色散的精确分解）
+
+为何同样满足稳定性条件的迎风格式会把尖锐波形迅速抹平，而 Lax–Wendroff 却会在阶跃后方拖出振荡波纹？将光滑解 $u(x,t)$ 代入离散格式作 Taylor 展开，再用原方程消去高阶时间导数，即可得到该离散格式以更高阶精度实际逼近的**修正方程**（modified equation）。
+
+对迎风格式 $u(x,t+\Delta t) - u(x,t) + \nu\bigl(u(x,t) - u(x-\Delta x,t)\bigr) = 0$，展开至二阶并除以 $\Delta t$：
+
+$$
+u_t + c u_x + \frac{\Delta t}{2} u_{tt} - \frac{c\Delta x}{2} u_{xx} = O(\Delta x^2).
+$$
+
+对 $u_t + c u_x = O(\Delta x)$ 求偏导得 $u_{tt} = c^2 u_{xx} + O(\Delta x)$，回代即得迎风法的修正方程：
+
+$$
+
+  u_t + c u_x = \frac{c\Delta x}{2}(1-\nu)\,u_{xx} + O(\Delta x^2).
+$$
+
+右端正系数 $\kappa_{\mathrm{num}} := \frac{c\Delta x}{2}(1-\nu) \ge 0$（当 $0\le\nu\le 1$）正是**数值黏性**（人工耗散）：它既是迎风格式稳定的物理机制（当 $\nu>1$ 时变为负扩散，导致热传导逆时炸裂），也是将激波与接触间断抹宽的根源。
+
+相反，对二阶 Lax–Wendroff 格式保留至三阶导数并消去 $u_{ttt}=-c^3 u_{xxx}$，修正方程为
+
+$$
+
+  u_t + c u_x = -\frac{c\Delta x^2}{6}(1-\nu^2)\,u_{xxx} + O(\Delta x^3).
+$$
+
+首项误差是*奇数阶色散项* $u_{xxx}$ 而非耗散项：不同波数 $k$ 的 Fourier 分量相速度偏离 $c$（高频滞后），从而在间断后方分离出一串非物理色散波纹。
+
+> [!WARNING] FTCS 对流格式：满足依赖域却无条件崩溃
+> 许多初学者误以为只要步长满足 Courant 数 $|\nu| = |c|\Delta t/\Delta x \le 1$，显式差分格式就必然稳定。命题 8.4(2) 给出了致命反例：线性对流的 FTCS 格式其数值模板 $[x_{j-1}, x_{j+1}]$ 在 $|\nu|\le 1$ 时确实完整覆盖真实特征依赖点 $x_j - c\Delta t$，但计算其修正方程却得
+>
+> $$
+> u_t + c u_x = -\frac{c^2\Delta t}{2} u_{xx} + O(\Delta x^2),
+> $$
+>
+> 右端恒为**负扩散系数**！相应放大因子满足 $|G(\theta)| = \sqrt{1+\nu^2\sin^2\theta} > 1$。这说明 CFL 条件仅是显式格式稳定的**必要条件**，绝非充分条件。
+
+## 8.2 双曲守恒律 CFL、有限体积守恒形式、Lax–Wendroff 弱解定理与 Godunov 通量
+
+从气体动力学欧拉方程到交通流模型，宏观物理量的演化遵循质量、动量与能量的积分平衡。考虑一维标量**双曲守恒律**（hyperbolic conservation law）：
+
+$$
+
+  \partial_t u + \partial_x f(u) = 0,
+  \qquad u(x,0) = u_0(x),
+$$
+
+其中光滑函数 $f:{\mathbb{R}}\to{\mathbb{R}}$ 为物理通量，特征波速为 $a(u):=f'(u)$。当 $f$ 非线性（如无粘 Burgers 方程 $f(u)=u^2/2$，特征速度 $a(u)=u$）时，沿特征线 $\frac{\mathrm{d} x}{\mathrm{d} t}=f'(u)$ 解保持常值，快波终将追上慢波使特征线交叉，导致经典可微解在有限时间 $t_* = \bigl(\max_x (-f''(u_0)u_0')\bigr)^{-1}$ 内破裂，形成间断。为此必须回到积分平衡框架定义弱解。
+
+> [!NOTE] 定义 8.6（分布弱解与 Rankine–Hugoniot 跳跃条件）
+> 称局部可积函数 $u \in L^\infty({\mathbb{R}}\times[0,\infty))$ 是守恒律 (第 8.2 节) 的**弱解**（weak solution），若对一切紧支光滑测试函数 $\varphi \in C_c^\infty({\mathbb{R}}\times[0,\infty))$，均有
+>
+> $$
+>
+>   \int_0^\infty \int_{-\infty}^{\infty}
+>   \bigl(u\,\varphi_t + f(u)\,\varphi_x\bigr)\,\mathrm{d} x\,\mathrm{d} t
+>   + \int_{-\infty}^{\infty} u_0(x)\,\varphi(x,0)\,\mathrm{d} x = 0.
+> $$
+>
+> 若弱解沿光滑曲线 $x = x_s(t)$ 存在跳跃间断，左右极限分别为 $u_L(t)$ 与 $u_R(t)$，则对支集跨过间断线的 $\varphi$ 分部积分立得 **Rankine–Hugoniot 跳跃条件**：间断传播速度 $s(t) := x_s'(t)$ 必满足
+>
+> $$
+>
+>   s\,(u_R - u_L) = f(u_R) - f(u_L),
+>   \qquad \text{即}\quad
+>   s = \frac{f(u_R) - f(u_L)}{u_R - u_L}.
+> $$
+
+在设计任何显式局部数值格式前，必须遵守双曲波传播速度的因果律限制。
+
+> [!IMPORTANT] 命题 8.7（CFL 几何必要条件）
+> 设一维显式有限差分/有限体积格式在推进单步 $\Delta t$ 时，单元 $j$ 的新值 $U_j^{n+1}$ 仅依赖相邻模板 $\{U_{j-p}^n, \dots, U_{j+q}^n\}$（$p,q\in{\mathbb{N}}$）。若固定网格比 $\mu = \Delta t/\Delta x$ 使格式对所有光滑初值收敛至特征速度为 $a(u)=f'(u)$ 的双曲问题解，则必须满足**数值依赖域包含真实物理依赖域**，即 **CFL 条件**：
+>
+> $$
+> -q \le \frac{a(u)\Delta t}{\Delta x} \le p
+>   \quad\text{（对对称三点模板 $p=q=1$ 即 }\;
+>   \max_u |f'(u)|\,\frac{\Delta t}{\Delta x} \le 1\text{）}.
+> $$
+
+**证明.** 对常速线性对流 $u_t + a u_x = 0$（设 $a>0$），点 $(x_*, T)$ 处的精确解唯一决定于初值点 $x_0 = x_* - aT$。在固定 $\mu = \Delta t/\Delta x$ 下，经过 $n = T/\Delta t$ 步推进，数值解在 $x_*$ 处所依赖的初值支集为区间 $[x_* - p n\Delta x,\ x_* + q n\Delta x] = [x_* - p T/\mu,\ x_* + q T/\mu]$。若 $a\mu > p$，则物理依赖点 $x_0 = x_* - aT$ 严格位于数值依赖区间左端之外！此时在 $x_0$ 的一个极小邻域内修改初值 $u_0$（该邻域与数值依赖区间无交），所有加密网格上的数值解在 $(x_*, T)$ 处纹丝不动，而真实解却改变了任意指定的非零增量，故格式不可能收敛。$a<0$ 时同理得 $-q \le a\mu$。 $\blacksquare$
+
+为了在间断出现后仍严格满足控制体守恒律与 Rankine–Hugoniot 跳速，**有限体积法**（FVM）直接对每个控制体单元 $I_j = [x_{j-1/2}, x_{j+1/2}]$（宽度 $\Delta x$）上的积分守恒方程离散。
+
+> [!NOTE] 定义 8.8（守恒型有限体积格式与相容数值通量）
+> 记单元平均值 $U_j^n \approx \frac{1}{\Delta x}\int_{x_{j-1/2}}^{x_{j+1/2}} u(x,t_n)\,\mathrm{d} x$，令 $\mu := \Delta t/\Delta x$。称显式更新式为**守恒型格式**（conservative scheme），若它可以写成通量差分形式
+>
+> $$
+>
+>   U_j^{n+1} = U_j^n - \mu\bigl(F_{j+1/2}^n - F_{j-1/2}^n\bigr),
+> $$
+>
+> 其中界面**数值通量** $F_{j+1/2}^n := F(U_{j-p+1}^n, \dots, U_{j+q}^n)$（最常见为两点通量 $F(U_j^n, U_{j+1}^n)$）由相邻两单元共享。称数值通量 $F$ 与物理通量 $f$ **相容**（consistent），若对所有常值状态 $u\in{\mathbb{R}}$ 满足 $F(u,\dots,u) = f(u)$ 且 $F$ 在每个变量上局部 Lipschitz 连续。
+
+由于相邻单元 $I_j$ 与 $I_{j+1}$ 严格共享界面通量 $F_{j+1/2}^n$，将 (定义 8.8) 对所有单元求和时，内部通量成对精确抵消，从而天然保持离散总质量守恒。更为深刻的是，只要守恒格式在细化网格时收敛，其极限自动满足弱形式 (定义 8.6) 与正确的激波速度！
+
+> [!IMPORTANT] 定理 8.9（Lax–Wendroff 守恒弱解定理）
+> 设 $U_h(x,t)$ 是由相容、Lipschitz 连续的守恒型格式 (定义 8.8)（固定网比 $\mu = \Delta t/\Delta x$）生成的分段常值近似解序列：在单元矩形 $I_j \times [t_n, t_{n+1})$ 上取常值 $U_j^n$。假设当 $\Delta x \to 0$ 时：
+>
+> 1. 一致有界性：存在常数 $M>0$ 使 $\|U_h\|_{L^\infty} \le M$；
+> 2. 强收敛性：存在函数 $u\in L^\infty({\mathbb{R}}\times[0,\infty))$ 使 $U_h \to u$ 在 $L^1_{\mathrm{loc}}({\mathbb{R}}\times[0,\infty))$ 中强收敛（且在紧集上几乎处处收敛），并且初值离散 $U_h(\cdot,0)\to u_0$ 于 $L^1_{\mathrm{loc}}({\mathbb{R}})$。
+>
+> 则极限函数 $u$ 必为守恒律 (第 8.2 节) 的弱解（满足 (定义 8.6)），因而其所有间断必服从 Rankine–Hugoniot 条件 (定义 8.6)。
+
+**证明.** 任取紧支光滑测试函数 $\varphi \in C_c^\infty({\mathbb{R}}\times[0,\infty))$，记网格采样值 $\varphi_j^n := \varphi(x_j, t_n)$。为清晰起见以两点数值通量 $F_{j+1/2}^n = F(U_j^n, U_{j+1}^n)$ 为例（多点模板完全相同）。将守恒式 (定义 8.8) 两端乘以 $\varphi_j^n \Delta x$，并对所有 $n\ge 0$ 与 $j\in{\mathbb{Z}}$ 求和（因 $\varphi$ 紧支，仅有限项非零）：
+
+$$
+\sum_{n=0}^{\infty}\sum_{j\in{\mathbb{Z}}} \varphi_j^n (U_j^{n+1} - U_j^n)\Delta x
+  + \sum_{n=0}^{\infty}\sum_{j\in{\mathbb{Z}}} \varphi_j^n (F_{j+1/2}^n - F_{j-1/2}^n)\Delta t = 0.
+$$
+
+对第一项关于时间指标 $n$ 作**分部求和**（Abel 变换），对第二项关于空间指标 $j$ 作分部求和（移位指标并利用 $\varphi$ 的紧支性使无穷远处边界项为零）：
+
+$$
+\begin{aligned}
+&\sum_{n=0}^{\infty}\sum_{j\in{\mathbb{Z}}} \varphi_j^n (U_j^{n+1} - U_j^n)\Delta x \\
+  &\quad= -\sum_{j\in{\mathbb{Z}}} \varphi_j^0 U_j^0 \Delta x
+    - \sum_{n=1}^{\infty}\sum_{j\in{\mathbb{Z}}} U_j^n \frac{\varphi_j^n - \varphi_j^{n-1}}{\Delta t}\,\Delta x\Delta t, \\
+  &\sum_{n=0}^{\infty}\sum_{j\in{\mathbb{Z}}} \varphi_j^n (F_{j+1/2}^n - F_{j-1/2}^n)\Delta t \\
+  &\quad= -\sum_{n=0}^{\infty}\sum_{j\in{\mathbb{Z}}} F_{j+1/2}^n \frac{\varphi_{j+1}^n - \varphi_j^n}{\Delta x}\,\Delta x\Delta t.
+\end{aligned}
+$$
+
+整理后等价于
+
+$$
+
+  \sum_{n=1}^{\infty}\sum_{j\in{\mathbb{Z}}} U_j^n \frac{\varphi_j^n - \varphi_j^{n-1}}{\Delta t}\,\Delta x\Delta t
+  + \sum_{n=0}^{\infty}\sum_{j\in{\mathbb{Z}}} F_{j+1/2}^n \frac{\varphi_{j+1}^n - \varphi_j^n}{\Delta x}\,\Delta x\Delta t
+  + \sum_{j\in{\mathbb{Z}}} \varphi_j^0 U_j^0 \Delta x = 0.
+$$
+
+在 $\varphi$ 的紧支集 $K \subset {\mathbb{R}}\times[0,\infty)$ 上，因 $\varphi \in C_c^\infty$，差商一致收敛于偏导数：$\frac{\varphi_j^n-\varphi_j^{n-1}}{\Delta t} = \varphi_t(x,t) + O(\Delta t)$，$\frac{\varphi_{j+1}^n-\varphi_j^n}{\Delta x} = \varphi_x(x,t) + O(\Delta x)$。又由数值通量的相容性与 Lipschitz 连续性（常数记为 $L_F$），在单元矩形上成立
+
+$$
+\bigl|F(U_j^n, U_{j+1}^n) - f(U_j^n)\bigr|
+  = \bigl|F(U_j^n, U_{j+1}^n) - F(U_j^n, U_j^n)\bigr|
+  \le L_F |U_{j+1}^n - U_j^n|.
+$$
+
+因为 $U_h \to u$ 于 $L^1(K)$ 且 $L^1$ 平移算子连续，有
+
+$$
+\iint_K |U_h(x+\Delta x, t) - U_h(x,t)|\,\mathrm{d} x\,\mathrm{d} t \to 0
+  \qquad (\Delta x \to 0).
+$$
+
+结合 $\|U_h\|_{L^\infty}\le M$ 及 $f$ 在 $[-M,M]$ 上连续，控制收敛定理保证 $f(U_h) \to f(u)$ 于 $L^1(K)$，进而分段常值通量 $F_h \to f(u)$ 于 $L^1(K)$。令 $\Delta x, \Delta t \to 0$，式 (定理 8.9) 的三项分别收敛至 (定义 8.6) 的三项积分，故 $u$ 为弱解。 $\blacksquare$
+
+若放弃守恒形式 (定义 8.8) 而直接离散拟线性形式 $u_t + f'(u)u_x = 0$，即使格式对光滑解完全相容且稳定，在激波处也会得出灾难性的伪解。
+
+#### 例 8.10（反例：非守恒迎风格式错算 Burgers 激波速度）
+
+考虑无粘 Burgers 方程 $u_t + (u^2/2)_x = 0$，初值为向右推进的激波 $u_0(x) = 1$（$x<0$）、$u_0(x) = 0$（$x\ge 0$）。由 Rankine–Hugoniot 条件 (定义 8.6)，真实激波速度为 $s = \frac{0 - 1/2}{0 - 1} = \frac{1}{2}$。
+
+现在把方程写成等价的光滑形式 $u_t + u u_x = 0$，并采用看似自然的**非守恒迎风格式**（对 $U_j^n \ge 0$）：
+
+$$
+U_j^{n+1} = U_j^n - \mu\, U_j^n\,(U_j^n - U_{j-1}^n),
+  \qquad 0 < \mu \le 1.
+$$
+
+代入阶跃初值 $U_j^0 = 1$（$j\le 0$）、$U_j^0 = 0$（$j\ge 1$）：
+
+- 对所有 $j\le 0$，$U_j^0 - U_{j-1}^0 = 1 - 1 = 0$，故 $U_j^1 = 1$；
+- 对 $j = 1$，虽然左邻差分 $U_1^0 - U_0^0 = -1$ 非零，但前缀系数 $U_1^0 = 0$ 直接将其乘灭，故 $U_1^1 = 0 - \mu\cdot 0\cdot(-1) = 0$；
+- 对所有 $j\ge 2$，显然 $U_j^1 = 0$。
+
+数学归纳立刻表明：$U_j^n \equiv U_j^0$ 对一切时间步 $n\ge 0$ 恒成立！无论网格怎样加密，非守恒格式都强收敛至一个**完全静止**（速度 $s_{\mathrm{num}}=0 \neq \frac{1}{2}$）的伪激波，彻底违背质量守恒。
+
+在众多守恒数值通量中，最具物理洞察力的构造来自**局部 Riemann 问题**的精确解：将第 $n$ 步的单元平均值视为分段常数初值，在每个单元界面 $x_{j+1/2}$ 处精确求解局部间断分解问题，再将演进 $\Delta t$ 后的精确解重新在各单元上作体积平均。
+
+> [!IMPORTANT] 命题 8.11（Godunov 数值通量与凸标量守恒律闭式解）
+> 当 CFL 条件 $\max_u |f'(u)|\,\Delta t/\Delta x \le \frac{1}{2}$（对仅求通量的非交互界面放宽至 $\le 1$）成立时，由局部 Riemann 问题精确解 $w(x/t; U_L, U_R)$ 导出的 **Godunov 数值通量**为界面自相似状态处的物理通量 $F^{\mathrm{G}}(U_L, U_R) := f\bigl(w(0; U_L, U_R)\bigr)$。对任意光滑标量通量 $f$（特别对凸通量 $f''>0$），它具有统一的极值表达：
+>
+> $$
+>
+>   F^{\mathrm{G}}(u_L, u_R) =
+>   \begin{cases}
+>     \min_{u\in[u_L, u_R]} f(u), & u_L \le u_R, \\[2pt]
+>     \max_{u\in[u_R, u_L]} f(u), & u_L > u_R.
+>   \end{cases}
+> $$
+>
+> 特别地，对无粘 Burgers 方程 $f(u) = u^2/2$，公式 (命题 8.11) 化简为极紧凑的闭式
+>
+> $$
+>
+>   F^{\mathrm{G}}(u_L, u_R)
+>   = \frac{1}{2}\max\!\bigl(\max(u_L, 0)^2,\ \min(u_R, 0)^2\bigr).
+> $$
+
+**证明.** 对严格凸通量 $f''>0$，特征速度 $f'(u)$ 严格递增，局部 Riemann 问题仅有两类物理熵解（下节严格证明）：
+
+- **情形 1（$u_L > u_R$，激波）**：特征线汇聚形成跳速为 $s = \frac{f(u_R)-f(u_L)}{u_R-u_L}$ 的激波。若 $s > 0$，界面 $x/t=0$ 落在激波左侧，故 $w(0)=u_L$，且此时 $f(u_L) - f(u_R) = s(u_L-u_R) > 0$；若 $s < 0$，界面落在激波右侧，故 $w(0)=u_R$ 且 $f(u_R) > f(u_L)$。又因 $f$ 严格凸，闭区间 $[u_R, u_L]$ 上的最大值必在端点取到，故统一有 $f(w(0)) = \max(f(u_L), f(u_R)) = \max_{u\in[u_R, u_L]} f(u)$。
+- **情形 2（$u_L \le u_R$，稀疏波）**：特征扇展开于 $[f'(u_L), f'(u_R)]$。记 $f$ 的唯一极小值点（音速点）为 $u_s$（满足 $f'(u_s)=0$）。若 $f'(u_L)\ge 0$，整片稀疏扇右行，$w(0)=u_L$，且 $f$ 在 $[u_L,u_R]$ 上递增故最小值为 $f(u_L)$；若 $f'(u_R)\le 0$，稀疏扇左行，$w(0)=u_R$，且 $f$ 在 $[u_L,u_R]$ 上递减故最小值为 $f(u_R)$；若 $f'(u_L) < 0 < f'(u_R)$（跨音速稀疏波），界面 $x/t=0$ 恰处于音速点 $w(0)=u_s$，正是 $f$ 在 $[u_L, u_R]$ 上的最小值。
+
+综上即证 (命题 8.11)。对 Burgers 通量 $f(u)=u^2/2$（$u_s=0$）：当 $u_L\le u_R$ 时，若 $0\in[u_L,u_R]$ 则 $\max(u_L,0)=\min(u_R,0)=0$ 恰给最小值 $0$，若 $0\le u_L\le u_R$ 则给出 $u_L^2/2$，若 $u_L\le u_R\le 0$ 则给出 $u_R^2/2$；当 $u_L > u_R$ 时，逐一核对 $u_L,u_R$ 同正、同负、左正右负三种符号组合均恰得 $\max(u_L^2, u_R^2)/2$，从而 (命题 8.11) 处处成立。 $\blacksquare$
+
+## 8.3 熵条件、Godunov 单调性障碍、TVD 与通量限制器
+
+Lax–Wendroff 定理 8.9 保证了守恒格式的极限是弱解，但弱解并不唯一！为了从无穷多弱解中挑选出与黏性极限 $u_t + f(u)_x = \varepsilon u_{xx}$（$\varepsilon\to 0^+$）一致的唯一物理**熵解**，必须引入热力学第二定律的数学对应——凸熵不等式。
+
+> [!NOTE] 定义 8.12（凸熵对、Lax 熵条件与稀疏波）
+> 称光滑函数对 $(\eta, q)$ 为守恒律 (第 8.2 节) 的**凸熵对**（convex entropy pair），若 $\eta''(u) > 0$ 且**熵通量** $q$ 满足相容关系 $q'(u) = \eta'(u) f'(u)$。
+>
+> 1. 弱解 $u$ 称为**熵解**（entropy solution），若对任意凸熵对 $(\eta, q)$ 与任意非负测试函数 $0 \le \varphi \in C_c^\infty({\mathbb{R}}\times(0,\infty))$，在分布意义下成立**熵不等式** $\partial_t \eta(u) + \partial_x q(u) \le 0$，即
+>
+> $$
+>
+>     \int_0^\infty\int_{-\infty}^{\infty}
+>     \bigl(\eta(u)\,\varphi_t + q(u)\,\varphi_x\bigr)\,\mathrm{d} x\,\mathrm{d} t \ge 0.
+> $$
+> 2. 对严格凸通量 $f''>0$，式 (定义 8.12) 在间断处等价于**Lax 特征熵条件**：特征线必须从两侧流入激波而非从激波射出，即
+>
+> $$
+> f'(u_L) > s > f'(u_R).
+> $$
+> 3. 当 $f'(u_L) < f'(u_R)$ 时，连接两态的唯一物理熵解是连续自相似的**稀疏波**（rarefaction wave）：在扇形区 $f'(u_L) \le x/t \le f'(u_R)$ 内满足 $f'(u(x,t)) = x/t$。
+
+#### 例 8.13（Burgers 方程的膨胀激波排斥与跨音速稀疏波）
+
+对无粘 Burgers 方程 $f(u)=u^2/2$，取二次凸熵 $\eta(u)=u^2/2$，由 $q'(u)=u\cdot u=u^2$ 得熵通量 $q(u)=u^3/3$。对任意以跳速 $s=(u_L+u_R)/2$ 运动的间断，熵产生率集中在间断线上，其强度为
+
+$$
+[q] - s[\eta]
+  = \frac{u_R^3 - u_L^3}{3} - \frac{u_L+u_R}{2}\cdot\frac{u_R^2 - u_L^2}{2}
+  = \frac{(u_R - u_L)^3}{12}.
+$$
+
+熵不等式 $\partial_t\eta + \partial_x q \le 0$ 要求 $[q] - s[\eta] \le 0$，即 $(u_R-u_L)^3 \le 0 \iff u_L \ge u_R$！若给定左低右高初值 $u_L=0, u_R=1$，虽然以速度 $s=1/2$ 运动的“膨胀激波”满足弱形式 (定义 8.6)，但它产生正熵率 $+1/12 > 0$，违背热力学不可逆性；唯一物理熵解是连续稀疏波 $u(x,t) = \operatorname{clip}(x/t, 0, 1)$，处处满足光滑守恒律故熵产生为零。
+
+既然低阶迎风/Godunov 格式耗散过大，而二阶 Lax–Wendroff 又会在激波附近激发出剧烈振荡，自然的问题是：是否存在一个*线性*二阶以上精度的格式，同时能保证永不产生新的极值或虚假振荡？下面的里程碑定理给出了彻底否定的回答。
+
+> [!IMPORTANT] 定理 8.14（Godunov 单调性障碍定理）
+> 考虑求解线性对流方程 $u_t + c u_x = 0$（固定非整数 Courant 数 $\nu = c\Delta t/\Delta x \notin {\mathbb{Z}}$）的任意常系数线性两层格式
+>
+> $$
+> U_j^{n+1} = \sum_{k=-p}^{q} c_k U_{j+k}^n.
+> $$
+>
+> 若该格式**保单调性**（monotone / monotonicity-preserving，即单调初值在一步推进后仍单调），则：
+>
+> 1. 所有系数必非负：$c_k \ge 0$（对一切 $k$）；
+> 2. 该格式的空间–时间精度**至多为一阶**！任何二阶及以上精度的线性格式必然破坏单调性，在间断附近产生非物理超调或下冲。
+
+**证明.** (1) 为检验保单调性，取单调递增阶跃初值 $U_j^0 = 0$（$j < m$）、$U_j^0 = 1$（$j \ge m$）。由保单调性要求对任意 $j$ 有 $U_{j+1}^1 - U_j^1 \ge 0$。将格式展开得
+
+$$
+U_{j+1}^1 - U_j^1
+  = \sum_{k=-p}^{q} c_k \bigl(U_{j+1+k}^0 - U_{j+k}^0\bigr)
+  = c_{m - j - 1},
+$$
+
+因差分 $U_{j+1+k}^0 - U_{j+k}^0$ 仅在 $j+1+k=m$ 时为 $1$、其余全为 $0$。令 $j$ 遍历整数，立得对所有 $k$ 必有 $c_k \ge 0$。
+
+(2) 将精确解 $u(x,t) = \phi(x - ct)$ 代入格式作 Taylor 展开：
+
+$$
+\begin{aligned}
+u(x_j, t_n + \Delta t)
+  &= \phi(x_j - \nu\Delta x)
+   = \phi(x_j) - \nu\Delta x\,\phi'(x_j) + \frac{\nu^2\Delta x^2}{2}\,\phi''(x_j) + O(\Delta x^3), \\
+  \sum_{k} c_k u(x_{j+k}, t_n)
+  &= \Bigl(\sum_k c_k\Bigr)\phi(x_j) + \Bigl(\sum_k k c_k\Bigr)\Delta x\,\phi'(x_j)
+   + \Bigl(\sum_k k^2 c_k\Bigr)\frac{\Delta x^2}{2}\,\phi''(x_j) + O(\Delta x^3).
+\end{aligned}
+$$
+
+要使格式达到二阶精度，零阶、一阶、二阶矩系数必须逐项匹配：
+
+$$
+\sum_k c_k = 1, \qquad
+  \sum_k k c_k = -\nu, \qquad
+  \sum_k k^2 c_k = \nu^2.
+$$
+
+因为 $c_k \ge 0$ 且 $\sum_k c_k = 1$，可将 $\{c_k\}$ 视作取值为整数的离散随机变量 $K$ 的概率分布！上三式即 $\mathbb{E}[K]=-\nu$ 且 $\mathbb{E}[K^2]=\nu^2$，从而方差
+
+$$
+\operatorname{Var}(K) = \sum_k c_k (k + \nu)^2 = \mathbb{E}[K^2] - (\mathbb{E}[K])^2 = \nu^2 - \nu^2 = 0.
+$$
+
+由于每项 $c_k(k+\nu)^2 \ge 0$，必有所有非零系数仅能集中在 $k = -\nu$ 处；而 $\nu \notin {\mathbb{Z}}$，对所有整数 $k$ 均有 $(k+\nu)^2 > 0$，矛盾！这证明任何线性保单调格式都必然残存严格正的数值扩散系数 $\frac{1}{2}\operatorname{Var}(K)\Delta x^2/\Delta t > 0$，精度至多为一阶。 $\blacksquare$
+
+#### 例 8.15（反例：Lax–Wendroff 破坏单调性的显式机制）
+
+将二阶 Lax–Wendroff 格式改写为系数形式 $U_j^{n+1} = c_{-1}U_{j-1}^n + c_0 U_j^n + c_1 U_{j+1}^n$，三个系数分别为
+
+$$
+c_{-1} = \frac{\nu(1+\nu)}{2}, \qquad
+  c_0 = 1 - \nu^2, \qquad
+  c_1 = -\frac{\nu(1-\nu)}{2}.
+$$
+
+对任意 $0 < \nu < 1$，右邻系数 $c_1 = -\frac{\nu(1-\nu)}{2} < 0$ 严格为负！若取单调阶跃初值 $U_j^0 = 0$（$j\le 0$）、$U_j^0 = 1$（$j\ge 1$），仅推进 $1$ 步便在 $j=0$ 处产生负下冲 $U_0^1 = c_1 < 0$（如 $\nu=0.5$ 时 $U_0^1 = -0.125$）。随着时间推进，这一越界不断向波后色散扩散，演化为经典 Gibbs 型伪振荡，在气体动力学中甚至会导致非物理负密度或负压强而令程序崩溃。
+
+突破 Godunov 障碍的唯一出路，是放弃“线性”假设——构造**非线性自适应格式**：在解光滑处自动保持二阶精度，而在间断附近非线性切换回单调无振荡行为。度量振荡的黄金标尺是解的离散**总变差**（total variation）：
+
+$$
+\mathrm{TV}(U^n) := \sum_{j\in{\mathbb{Z}}} |U_{j+1}^n - U_j^n|.
+$$
+
+若格式对任意初值满足 $\mathrm{TV}(U^{n+1}) \le \mathrm{TV}(U^n)$，则称其为**总变差不增**（TVD）格式。任何 TVD 格式都严格保单调且不产生新极值，同时配合 Helly 选择定理还能直接提供 Lax–Wendroff 定理 8.9 所需的 $L^1_{\mathrm{loc}}$ 紧致性！
+
+> [!IMPORTANT] 引理 8.16（Harten TVD 增量引理）
+> 设守恒格式可以写成依赖当前解的增量形式
+>
+> $$
+>
+>   U_j^{n+1} = U_j^n - C_{j-1/2}\,\Delta U_{j-1/2}^n + D_{j+1/2}\,\Delta U_{j+1/2}^n,
+> $$
+>
+> 其中 $\Delta U_{j+1/2}^n := U_{j+1}^n - U_j^n$，系数 $C_{j-1/2}, D_{j+1/2}$ 可非线性依赖于 $U^n$。若对一切 $j\in{\mathbb{Z}}$ 满足
+>
+> $$
+>
+>   C_{j+1/2} \ge 0, \qquad
+>   D_{j+1/2} \ge 0, \qquad
+>   C_{j+1/2} + D_{j+1/2} \le 1,
+> $$
+>
+> 则该格式必为 TVD：$\mathrm{TV}(U^{n+1}) \le \mathrm{TV}(U^n)$。
+
+**证明.** 将 (引理 8.16) 分别在 $j+1$ 与 $j$ 处相减，整理各项系数：
+
+$$
+\begin{aligned}
+\Delta U_{j+1/2}^{n+1}
+  &= U_{j+1}^{n+1} - U_j^{n+1} \\
+  &= \bigl(1 - C_{j+1/2} - D_{j+1/2}\bigr)\Delta U_{j+1/2}^n
+     + C_{j-1/2}\Delta U_{j-1/2}^n + D_{j+3/2}\Delta U_{j+3/2}^n.
+\end{aligned}
+$$
+
+条件 (引理 8.16) 保证括号内外的三个系数全部非负。两边取绝对值并应用三角不等式，再对所有 $j\in{\mathbb{Z}}$ 求和并平移指标（令 $j-1\to j$ 与 $j+1\to j$）：
+
+$$
+\begin{aligned}
+\mathrm{TV}(U^{n+1})
+  &\le \sum_{j\in{\mathbb{Z}}} \bigl(1 - C_{j+1/2} - D_{j+1/2}\bigr)|\Delta U_{j+1/2}^n| \\
+  &\quad + \sum_{j\in{\mathbb{Z}}} C_{j-1/2}|\Delta U_{j-1/2}^n|
+         + \sum_{j\in{\mathbb{Z}}} D_{j+3/2}|\Delta U_{j+3/2}^n| \\
+  &= \sum_{j\in{\mathbb{Z}}} \bigl(1 - C_{j+1/2} - D_{j+1/2} + C_{j+1/2} + D_{j+1/2}\bigr)|\Delta U_{j+1/2}^n| \\
+  &= \sum_{j\in{\mathbb{Z}}} |\Delta U_{j+1/2}^n| = \mathrm{TV}(U^n).
+\end{aligned}
+$$ $\blacksquare$
+
+利用 Harten 引理，可通过**通量限制器**（flux limiter）或 **MUSCL 分段线性重构**将低阶单调通量与高阶通量非线性融合。
+
+> [!IMPORTANT] 命题 8.17（通量限制器与 Sweby TVD 区域、MUSCL 重构）
+> 考虑线性对流方程 $u_t + c u_x = 0$（$c>0$，$0 < \nu \le 1$）的高分辨率守恒通量：将迎风通量 $F_L = c U_j$ 与 Lax–Wendroff 通量 $F_H = c U_j + \frac{c(1-\nu)}{2}(U_{j+1}-U_j)$ 以光滑度比值 $r_j := \frac{U_j - U_{j-1}}{U_{j+1} - U_j}$ 驱动的**限制器函数** $\phi(r)$ 融合：
+>
+> $$
+>
+>   F_{j+1/2}^n = c U_j^n + \frac{c(1-\nu)}{2}\,\phi(r_j^n)\,(U_{j+1}^n - U_j^n).
+> $$
+>
+>
+> 1. 若 $\phi(r) = 0$（$r\le 0$）且对所有 $r>0$ 满足 $0 \le \phi(r) \le \min(2r, 2)$（称 **Sweby TVD 区域**），则格式 (命题 8.17) 对一切 $0<\nu\le 1$ 严格 TVD；若进一步在 $r=1$ 处满足 $\phi(1)=1$ 且 Lipschitz 连续，则在光滑非极值区达到二阶精度。
+> 2. 典型 TVD 限制器包括：**minmod** $\phi_{\mathrm{mm}}(r) = \max(0, \min(1, r))$、**superbee** $\phi_{\mathrm{sb}}(r) = \max(0, \min(2r,1), \min(r,2))$ 与 **van Leer** $\phi_{\mathrm{vL}}(r) = \frac{r+|r|}{1+|r|}$。
+> 3. 对一般非线性守恒律，采用 **MUSCL 分段线性重构**：在单元 $I_j$ 内取受限斜率 $\sigma_j = \operatorname{minmod}(\Delta U_{j-1/2}, \Delta U_{j+1/2})$，重构界面左右迹 $U_{j+1/2}^- = U_j + \frac{1}{2}\sigma_j$、$U_{j+1/2}^+ = U_{j+1} - \frac{1}{2}\sigma_{j+1}$ 后代入 Godunov 通量 $F^{\mathrm{G}}(U_{j+1/2}^-, U_{j+1/2}^+)$，再配合二阶强稳定保持 Runge–Kutta（SSP-RK2，即 Heun 法）：
+>
+> $$
+> U^{(1)} = U^n + \Delta t\,\mathcal{F}(U^n), \qquad
+>     U^{n+1} = \frac{1}{2} U^n + \frac{1}{2}\bigl(U^{(1)} + \Delta t\,\mathcal{F}(U^{(1)})\bigr).
+> $$
+>
+>   只要前向 Euler 步在 $\Delta t \le \Delta t_{\mathrm{FE}}$ 下 TVD，SSP-RK2 作为两步 TVD 更新的凸组合必保持 $\mathrm{TV}(U^{n+1}) \le \mathrm{TV}(U^n)$。
+
+**证明.** 将 (命题 8.17) 代入守恒更新 $U_j^{n+1} = U_j^n - \mu(F_{j+1/2}^n - F_{j-1/2}^n)$，利用恒等式 $\Delta U_{j+1/2}^n = \Delta U_{j-1/2}^n / r_j^n$ 改写为 Harten 增量形式 (引理 8.16)（取 $D_{j+1/2} \equiv 0$）：
+
+$$
+C_{j-1/2} = \nu\left[1 + \frac{1-\nu}{2}\left(\frac{\phi(r_j^n)}{r_j^n} - \phi(r_{j-1}^n)\right)\right].
+$$
+
+当 $0 \le \phi(r) \le 2$ 且 $0 \le \phi(r)/r \le 2$（对 $r\le 0$ 约定 $\phi(r)=0$ 及 $\phi(r)/r = 0$）时，括号内差值满足 $-2 \le \frac{\phi(r_j)}{r_j} - \phi(r_{j-1}) \le 2$，于是
+
+$$
+C_{j-1/2} \ge \nu\bigl(1 - (1-\nu)\bigr) = \nu^2 \ge 0, \qquad
+  C_{j-1/2} \le \nu\bigl(1 + (1-\nu)\bigr) = 2\nu - \nu^2 \le 1.
+$$
+
+由引理 8.16 立即得 $\mathrm{TV}(U^{n+1}) \le \mathrm{TV}(U^n)$。当解光滑且一阶导数非零时，$r_j = 1 + O(\Delta x)$，由 $\phi(1)=1$ 与 Lipschitz 连续性知 $\phi(r_j)=1+O(\Delta x)$，故数值通量与 Lax–Wendroff 仅差 $O(\Delta x^2)$，精度恢复二阶（而在极值点 $r_j \le 0$ 处 $\phi(r_j)=0$ 退回一阶迎风以阻止新极值诞生）。
+
+对于 (3) 中的 SSP-RK2，因 $\mathrm{TV}(\cdot)$ 是半范数满足三角不等式与正齐次性，若记前向 Euler 算子 $\mathcal{E}(U):=U+\Delta t\mathcal{F}(U)$ 满足 $\mathrm{TV}(\mathcal{E}(U))\le\mathrm{TV}(U)$，则
+
+$$
+\mathrm{TV}(U^{n+1}) = \mathrm{TV}\!\left(\frac{1}{2}U^n + \frac{1}{2}\mathcal{E}(\mathcal{E}(U^n))\right)
+  \le \frac{1}{2}\mathrm{TV}(U^n) + \frac{1}{2}\mathrm{TV}(\mathcal{E}(\mathcal{E}(U^n))) \le \mathrm{TV}(U^n).
+$$ $\blacksquare$
+
+表命题 8.17 汇总了四类经典双曲格式的核心数学性质，展示精度、耗散、单调性与激波分辨力之间的内在权衡。
+
+
+
+
+**表：四类经典双曲守恒律格式核心特性对比（$\nu = \max|f'(u)|\Delta t/\Delta x$）**
+
+
+| 格式类别 | 光滑精度 | TVD / 熵解 | 激波表现与主要特征 |
+| --- | --- | --- | --- |
+| Lax–Friedrichs | $1$ 阶 | 是（$\nu\le 1$） | 强数值黏性，激波与接触间断严重抹宽 |
+| 迎风 / Godunov | $1$ 阶 | 是（$\nu\le 1$） | 精确解局部 Riemann 问题，无振荡但一阶耗散 |
+| Lax–Wendroff | $2$ 阶 | 否 | 光滑区精确，但激波后方出现 Gibbs 色散振荡 |
+| TVD MUSCL | 光滑 $2$ 阶 | 是（$\nu\le\frac{1}{2}$） | 极值处自适应限幅，兼得锐利激波与无振荡 |
+
+## 8.4 数值镜像：无粘 Burgers 激波、稀疏波与高分辨率格式对比
+
+本节以纯 Python（NumPy）实现一维无粘 Burgers 方程 $u_t + (u^2/2)_x = 0$ 的多格式对比实验（在计算流体力学与气象模拟的工业生产中，高维非结构网格上的同类有限体积与间断 Galerkin 求解常由 `CLAWPACK`、`OpenFOAM` 等框架实现）。在区间 $[0,1]$（$N=200$ 格，$\Delta x=0.005$，$\Delta t = 0.4\Delta x$，演进 $200$ 步至 $T=0.4$）上同台检验两类典型 Riemann 初值：
+
+1. **激波测试**（$u_L=1, u_R=0$，初值间断位于 $x_0=0.25$，理论激波位置 $x_s(0.4)=0.45$、理论质量 $0.45$）：对比守恒 Godunov（迎风）、Lax–Friedrichs、Richtmyer 两步 Lax–Wendroff、minmod MUSCL + SSP-RK2 四种守恒格式以及例 8.10 的非守恒迎风格式，量化质量守恒误差、激波位置误差、总变差 $\mathrm{TV}$ 与极值越界；
+2. **跨音速稀疏波测试**（$u_L=-0.5, u_R=1.0$，初值间断位于 $x_0=0.35$，含音速点 $u=0$）：将上述四种守恒格式与精确熵解 $u_{\mathrm{ex}}(x,T)=\operatorname{clip}((x-0.35)/T, -0.5, 1.0)$ 作对比，量化 $L^1$ 误差与 $\mathrm{TV}$ 单调性。
+
+### 1D 无粘 Burgers 激波与跨音速稀疏波五格式同台对照
 
 ```python
 import numpy as np
-n = 200
-dx = 1/n
-x = (np.arange(n)+.5)*dx
-u = (x<.25).astype(float)
-def flux(a,b):
-    l = np.maximum(a,0)**2
-    r = np.minimum(b,0)**2
-    return np.maximum(l,r)/2
-mu = .8
-for _ in range(100):
-    v = np.r_[1.,u,0.]
-    f = flux(v[:-1],v[1:])
-    u -= mu*np.diff(f)
-t = 100*mu*dx
-pos = dx*np.sum(u>.5)
-assert abs(pos-(.25+t/2)) < 2*dx
-assert abs(dx*u.sum()-(.25+t/2)) < 1e-12
-assert np.all(np.diff(u)<=1e-12)
+
+N = 200
+dx = 1.0 / N
+x = (np.arange(N) + 0.5) * dx
+mu = 0.4
+dt = mu * dx
+steps = 200
+T = steps * dt
+
+def f_burgers(u):
+    return 0.5 * u * u
+
+def godunov_flux(uL, uR):
+    return 0.5 * np.maximum(np.maximum(uL, 0.0) ** 2,
+                            np.minimum(uR, 0.0) ** 2)
+
+def lf_flux(uL, uR):
+    avg = 0.5 * (f_burgers(uL) + f_burgers(uR))
+    return avg - 0.5 * (uR - uL) / mu
+
+def minmod(a, b):
+    s = np.sign(a) * np.minimum(np.abs(a), np.abs(b))
+    return np.where(a * b > 0.0, s, 0.0)
+
+def rhs_godunov(u, bL, bR):
+    v = np.concatenate([[bL], u, [bR]])
+    F = godunov_flux(v[:-1], v[1:])
+    return -(F[1:] - F[:-1]) / dx
+
+def rhs_muscl(u, bL, bR):
+    v = np.concatenate([[bL, bL], u, [bR, bR]])
+    s = minmod(v[1:-1] - v[:-2], v[2:] - v[1:-1])
+    uL = v[1:-2] + 0.5 * s[:-1]
+    uR = v[2:-1] - 0.5 * s[1:]
+    F = godunov_flux(uL, uR)
+    return -(F[1:] - F[:-1]) / dx
+
+def run_scheme(u0, bL, bR, mode):
+    u = u0.copy()
+    for _ in range(steps):
+        if mode == "Godunov":
+            u = u + dt * rhs_godunov(u, bL, bR)
+        elif mode == "Lax-F":
+            v = np.concatenate([[bL], u, [bR]])
+            F = lf_flux(v[:-1], v[1:])
+            u = u - mu * (F[1:] - F[:-1])
+        elif mode == "Lax-W":
+            v = np.concatenate([[bL], u, [bR]])
+            uh = 0.5 * (v[:-1] + v[1:]) - 0.5 * mu * (
+                f_burgers(v[1:]) - f_burgers(v[:-1]))
+            F = f_burgers(uh)
+            u = u - mu * (F[1:] - F[:-1])
+        elif mode == "MUSCL":
+            u1 = u + dt * rhs_muscl(u, bL, bR)
+            u2 = u1 + dt * rhs_muscl(u1, bL, bR)
+            u = 0.5 * (u + u2)
+        elif mode == "NonCons":
+            v = np.concatenate([[bL], u])
+            u = u - mu * np.maximum(u, 0.0) * (u - v[:-1])
+    return u
+
+def tv(u):
+    return float(np.sum(np.abs(np.diff(u))))
+
+# 实验 1: 激波 (uL=1, uR=0, 精确位置 xs=0.45, 质量 M=0.45)
+u0_s = np.where(x < 0.25, 1.0, 0.0)
+xs_ex = 0.25 + 0.5 * T
+print("Shock (xs_ex=0.450, TV0=1.000):")
+for m in ("Godunov", "Lax-F", "Lax-W", "MUSCL", "NonCons"):
+    u = run_scheme(u0_s, 1.0, 0.0, m)
+    xs = float(dx * np.sum(u > 0.5))
+    m_err = abs(float(dx * np.sum(u)) - xs_ex)
+    print(f"{m:7s} xs={xs:.3f} merr={m_err:.1e} "
+          f"TV={tv(u):.3f} max={u.max():.3f}")
+    if m in ("Godunov", "Lax-F", "MUSCL"):
+        assert m_err < 1e-12 and tv(u) <= 1.0 + 1e-12
+    if m == "Lax-W":
+        assert m_err < 1e-12 and tv(u) > 1.05
+        assert u.max() > 1.02
+    if m == "NonCons":
+        assert abs(xs - 0.25) < 1e-12
+
+# 实验 2: 跨音速稀疏波 (uL=-0.5, uR=1.0, 含音速点 u=0)
+u0_r = np.where(x < 0.35, -0.5, 1.0)
+u_ex = np.clip((x - 0.35) / T, -0.5, 1.0)
+print("Transonic rarefaction (TV0=1.500):")
+errs = {}
+for m in ("Godunov", "Lax-F", "Lax-W", "MUSCL"):
+    u = run_scheme(u0_r, -0.5, 1.0, m)
+    l1 = float(dx * np.sum(np.abs(u - u_ex)))
+    errs[m] = l1
+    print(f"{m:7s} L1={l1:.4e} TV={tv(u):.3f}")
+    if m in ("Godunov", "Lax-F", "MUSCL"):
+        assert tv(u) <= 1.5 + 1e-12
+assert errs["MUSCL"] < errs["Godunov"] < errs["Lax-F"]
 ```
 
-## 一维稳态输运怎样避免负浓度
+**实际运行输出与解读**：
 
-在单位长直管中，待测物质以速度 $c=1$ 向右输运，扩散系数 $\kappa=0.01$。
-左端维持单位浓度，右端浓度为零。
-稳态通量 $F=cu-\kappa u'$ 沿管不变。
-精确解在绝大部分区域接近一，只在右端很薄的一层内迅速下降。
-用十个等长单元，能否至少保证每个计算值都落在零和一之间？
-
-记节点间距为 $h$，网格 Péclet 数为 $P=ch/\kappa$。
-在相邻节点之间用平均浓度近似对流项，以差商近似导数。
-得到的中心通量为
-
-$$
-F_{j+1/2}=c\frac{U_j+U_{j+1}}2-\kappa\frac{U_{j+1}-U_j}{h}.
-$$
-
-将相邻两个通量相等的条件展开，可得相邻增量之比为 $(1+P/2)/(1-P/2)$。
-本例 $P=10$，比值为 $-1.5$，意味着每个增量与上一个异号。
-微分方程没有振荡，离散解却会在边界附近来回越过物理上界。
-守恒条件本身不足以排除这种解。
-
-改用左端浓度近似对流项，得到迎风通量。
-相邻增量比为 $1+P$，现在为十一，因而离散解单调。
-代价可从两个通量的差直接看出。
-用左端代替平均值，等价于把扩散系数增加 $ch/2=0.05$。
-实际使用的扩散量变成原来的六倍，边界层被明显抹宽。
-靠近右端的倒数第二个节点，迎风值约为 $10/11$，真实浓度却超过 $0.9999$。
-
-还有一种做法是在每个小区间内直接解常系数一阶方程。
-将方程乘以积分因子 $e^{-cx/\kappa}$ 并用两端浓度消去积分常数，得到
-
-$$
-F_{j+1/2}=c\frac{U_j-e^{-P}U_{j+1}}{1-e^{-P}}.
-$$
-
-相邻增量比变成精确的 $e^P$。
-对常系数无源问题，这个通量在节点上重现解析解。
-计算 $1-e^{-P}$ 时可用专门的指数减一函数，避免 $P$ 很小时的相消。
-
-程序由同一个装配函数接收通量系数 $a,b$，使 $F_{j+1/2}=aU_j-bU_{j+1}$。
-右端值为零，故只有首个内部方程需要补入左边界贡献。
-结果同时检查中心格式的越界、迎风格式的单调性以及指数拟合通量的节点误差。
-若系数随位置剧烈变化，局部常系数求解不再保证节点精确，仍需网格加密验证。
-
-### 以同一线性系统装配三种界面通量
-
-```python
-import numpy as np
-n = 10
-h,k = 1/n,.01
-P = h/k
-def solve(a,b):
-    I = np.eye(n-1)
-    D = np.eye(n-1,k=1)
-    A = (a+b)*I-b*D-a*D.T
-    u = np.linalg.solve(A,a*I[:,0])
-    return np.r_[1.,u,0.]
-central = solve(.5+k/h,k/h-.5)
-up = solve(1+k/h,k/h)
-r = np.exp(-P)
-fitted = solve(1/(1-r),r/(1-r))
-x = np.linspace(0,1,n+1)
-u = np.expm1((x-1)/k)/np.expm1(-1/k)
-print(central.max(),up[-2],fitted[-2])
-assert central.max()>1
-assert np.all(np.diff(up)<=0)
-assert up[-2]<.92 and u[-2]>.9999
-assert np.max(abs(fitted-u))<1e-12
+```text
+Shock (xs_ex=0.450, TV0=1.000):
+Godunov xs=0.450 merr=2.8e-16 TV=1.000 max=1.000
+Lax-F   xs=0.450 merr=5.6e-17 TV=1.000 max=1.000
+Lax-W   xs=0.450 merr=0.0e+00 TV=2.477 max=1.442
+MUSCL   xs=0.450 merr=0.0e+00 TV=1.000 max=1.000
+NonCons xs=0.250 merr=2.0e-01 TV=1.000 max=1.000
+Transonic rarefaction (TV0=1.500):
+Godunov L1=1.3054e-02 TV=1.500
+Lax-F   L1=4.1805e-02 TV=1.497
+Lax-W   L1=3.1209e-03 TV=1.500
+MUSCL   L1=3.2171e-03 TV=1.500
 ```
+
+实验数据精确验证了本章每一条核心定理与反例：(1) 在激波测试中，四种守恒格式的总质量误差全部控制在双精度机器舍入级别（$\le 2.8\times 10^{-16}$），且激波中点精确追踪至 $x_s = 0.450$；唯独非守恒迎风格式将激波完全锁死在初始位置 $0.250$，质量误差高达 $0.20$，直观印证了 Lax–Wendroff 定理 8.9 的不可替代性；(2) 二阶 Lax–Wendroff 虽保持守恒与正确波速，却在激波后方激发出剧烈的非物理振荡（总变差从 $1.000$ 暴增至 $2.477$，极大值超调至 $1.442$），而 Godunov、Lax–Friedrichs 与 TVD MUSCL 均严格维持 $\mathrm{TV} = 1.000$ 与 $\max u = 1.000$；(3) 在跨音速稀疏波测试中，四种守恒格式均正确跨越音速点 $u=0$ 收敛于物理熵解，且 TVD minmod MUSCL 的 $L^1$ 误差（$3.22\times 10^{-3}$）约为一阶 Godunov（$1.31\times 10^{-2}$）的四分之一、强耗散 Lax–Friedrichs（$4.18\times 10^{-2}$）的十三分之一，几乎与二阶 Lax–Wendroff（$3.12\times 10^{-3}$）持平，同时严格保持总变差不增。
+
+> [!NOTE] 多维视角与跨卷贯通：守恒、单调性与物理因果的离散统一
+> 本章揭示的离散守恒律结构与全书各卷脉络深刻共鸣：
+>
+> 1. **分析与泛函接口**：Lax–Richtmyer 等价定理是卷二 Banach–Steinhaus 一致有界性原理在数值偏微分方程中的典范应用；而双曲熵解的唯一性与总变差紧致性直接呼应卷二关于弱解、分布导数与有界变差函数空间的理论。
+> 2. **常微与图论接口**：抛物型隐式格式的 A/L 稳定性与第 7 章刚性常微分方程的绝对稳定域同源；有限体积中“共享界面通量正负抵消”的代数恒等式，与卷五图论中的有向关联矩阵散度结构完全同构。
+> 3. **后续章节接口**：下一章（第 9 章）将转向椭圆与抛物问题的变分弱形式与有限元/间断 Galerkin 离散，其中间断 Galerkin 正是通过在本章的单元界面上引入数值通量，把有限元的高阶局部逼近与有限体积的守恒激波捕捉融为一体。
 
 ## 本章习题
 
-1. **8.1** **[基础]** 线性迎风格式在 $\nu=1$ 时一步做什么？
-2. **8.2** **[基础]** 求 $a=2,b=-1$ 的 Burgers 跳速及 Godunov 通量。
-3. **8.3** **[进阶]** 证明共享界面通量的周期格式保持总质量。
-4. **8.4** **[进阶]** 给出 Lax–Wendroff 在 $0<\nu<1$ 时破坏单调性的一个例子。
-5. **8.5** **[挑战]** 验证 Lax–Wendroff 对 $\lvert\nu\rvert\le1$ 的二范数稳定性。
-6. **8.6** **[编程]** 结合“追踪单位跳跃的激波位置并核算边界收支”程序，周期方波上比较迎风法与 Lax–Wendroff 的耗散、超调与总质量。
+1. **8.1** **[基础]**  考察线性对流迎风格式 $U_j^{n+1}=(1-\nu)U_j^n+\nu U_{j-1}^n$（$c>0$）与热方程显式 FTCS 格式 $U_j^{n+1}=U_j^n + r(U_{j+1}^n - 2U_j^n + U_{j-1}^n)$。（a）说明迎风格式在 $\nu=1$ 时精确完成什么几何操作，并从修正方程 (例 8.5) 解释此时数值黏性为何消失；（b）对比两类方程稳定步长随空间步长 $\Delta x$ 缩小的阶数差异及其物理解释。
+2. **8.2** **[基础]**  对无粘 Burgers 方程 $u_t + (u^2/2)_x = 0$，分别给定两组 Riemann 初值：（a）$u_L=2, u_R=-1$；（b）$u_L=-1, u_R=2$。计算相应的 Rankine–Hugoniot 跳速 $s$ 与凸熵 $\eta(u)=u^2/2$ 的间断熵产生率 $[q]-s[\eta]$，据此写出每组初值的唯一物理熵解，并计算界面 $x=0$ 处的 Godunov 数值通量 $F^{\mathrm{G}}(u_L,u_R)$。
+3. **8.3** **[进阶]**  证明任意周期边界条件下的守恒型有限体积格式 (定义 8.8)（无论数值通量是否线性）精确保持离散总质量 $M^n := \Delta x \sum_{j=0}^{N-1} U_j^n$；再对线性对流方程构造一个显式阶跃初值，具体算出 Lax–Wendroff 格式在 $0<\nu<1$ 时推进 $1$ 步后的非物理负值下冲量。
+4. **8.4** **[进阶]**  对周期网格上的线性对流 Lax–Wendroff 格式，利用离散 Fourier 变换与 Parseval 恒等式证明精确的离散能量耗散关系
+
+$$
+\|U^{n+1}\|_2^2 = \|U^n\|_2^2 - \frac{\nu^2(1-\nu^2)}{4}\,\|D^2 U^n\|_2^2,
+$$
+
+  其中 $(D^2 U)_j := U_{j-1} - 2U_j + U_{j+1}$ 为未除 $\Delta x^2$ 的二阶中心差分算子；再构造偶网格交替向量 $U_j^0=(-1)^j$ 说明 $|\nu|>1$ 时能量必然发散。
+5. **8.5** **[挑战]**  （Crandall–Tartar $L^1$ 收缩定理）设显式守恒格式 $U_j^{n+1} = H_j(U^n) := U_j^n - \mu(F_{j+1/2}^n - F_{j-1/2}^n)$ 是单调的，即若 $U_k \le V_k$ 对一切 $k\in{\mathbb{Z}}$ 成立，则 $H_j(U) \le H_j(V)$ 对一切 $j\in{\mathbb{Z}}$ 成立。证明：对任意满足 $U-V\in\ell^1({\mathbb{Z}})$ 的两列初值，恒有 $L^1$ 收缩不等式 $\|H(U)-H(V)\|_{\ell^1} \le \|U-V\|_{\ell^1}$；并由此直接推出所有单调守恒格式必满足 TVD 性质与离散极大值原理。
+6. **8.6** **[编程]**  编写自包含 Python 程序，在周期区间 $[0,1)$ 上求解线性对流方程 $u_t + u_x = 0$（初值为方波 $u_0(x)=\mathbf{1}_{[0.2,0.5]}(x)$，取 $N=240$ 格、Courant 数 $\nu=0.6$，精确演进 $400$ 步共 $1$ 个完整周期至 $T=1$），同台比较一阶迎风、Lax–Wendroff、minmod 通量限制器与 superbee 通量限制器四种格式的质量守恒误差、总变差 $\mathrm{TV}(U^n)$、极值范围 $[\min U, \max U]$ 与 $L^1$ 误差，验证通量限制器对伪振荡的消除及 superbee 的锐化效应。

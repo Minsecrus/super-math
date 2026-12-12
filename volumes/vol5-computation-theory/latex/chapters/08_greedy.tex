@@ -1,220 +1,649 @@
-\chapter{拟阵、次模优化与在线竞争}\label{ch:8}
+% ============================================================================
+% 第 8 章：拟阵、次模优化、近似算法与在线竞争
+% ============================================================================
+\chapter{拟阵、次模优化、近似算法与在线竞争}\label{ch:8}
 
-\begin{intuition}
-两个候选站点各自覆盖十户，若覆盖完全重合，建完第一个后第二个贡献为零。
-选择站点要反复更新新增覆盖。
-选择森林中最重的边却可一次排序。
-差别来自目标函数和可行集两方面。
+\begin{intuition}[何时局部贪心足够，何时必须松弛与对偶？]
+在组合优化中，贪心策略总是按某种局部收益指标逐步扩充可行解，但它的表现呈现剧烈分化：
+\begin{enumerate}
+  \item \textbf{精确结构（拟阵与拟阵交）}：求无向图的最大权生成森林时，Kruskal 算法只需将边按权降序一次扫描即可得到全局最优解；若叠加颜色互异约束求“彩虹生成树”，单步贪心就会陷入局部死胡同，但借由交换有向图上的最短增广路仍可在多项式时间内求得精确最优解及对偶极小截证书。
+  \item \textbf{边际递减（次模优化）}：选址覆盖问题中，两个站点各自覆盖 $10$ 户，若覆盖高度重合，建完第一站后第二站的边际贡献骤降。这类集合函数不再具备线性可加性，但只要满足边际递减（次模性），一方面其连续化延拓恰为凸函数（从而极小化可多项式求解），另一方面单调极大化的贪心算法能稳定保证至少 $1-1/e$ 倍的最优值。
+  \item \textbf{困难与未知（松弛舍入与在线竞争）}：面对 $\cNP$-难的顶点覆盖与最大割问题，线性规划原始-对偶与半正定规划随机超平面舍入将离散组合目标嵌入连续几何空间，给出可证明的常数近似比；当输入随时间逐项到达且未来未知时，则须以离线最优解为标尺，通过势能法与随机化对抗最坏序列。
+\end{enumerate}
+本章以拟阵、次模函数、松弛舍入与在线竞争四条主线，建立组合优化中精确算法、近似界与竞争比的统一分析框架。
 \end{intuition}
 
-\section{独立性与价值}\label{sec:ch8-greedy}
+% ----------------------------------------------------------------------------
+\section{拟阵公理、Rado--Edmonds 贪心定理与拟阵交极小极大定理}\label{sec:ch8-matroid}
+% ----------------------------------------------------------------------------
 
-\begin{definition}[独立性与价值]\label{def:ch8-greedy}\idxtarget{idx:ch8-greedy}
-\idxtarget{idx:ch8-matroid}\idxtarget{idx:ch8-augmentation-axiom}有限集上的拟阵是含空集、向下封闭的独立集族，并满足增广公理，较小独立集可加入较大独立集中的某个新元素。
-集合函数的边际 $\Delta_e(S)=f(S\cup\{e\})-f(S)$ 若对任意 $S\subseteq T$ 和 $e\notin T$ 满足 $\Delta_e(S)\ge\Delta_e(T)$，则称函数为次模函数。
+图论中的无圈边集（森林）与线性代数中的线性无关向量组共享同一套抽象独立性公理，这一抽象对象称为拟阵。
+
+\begin{definition}[拟阵、秩函数与两类典型实例]\label{def:ch8-matroid}\idxtarget{idx:ch8-matroid}\idxtarget{idx:ch8-augmentation-axiom}\idxtarget{idx:ch8-greedy}
+设 $E$ 为有限基集，$\mathcal{I}\subseteq 2^E$ 为非空子集族。称二元组 $M=(E,\mathcal{I})$ 为\term{拟阵}（matroid），若满足：
+\begin{enumerate}
+  \item \textbf{遗传性（向下封闭）}：若 $J\in\mathcal{I}$ 且 $I\subseteq J$，则 $I\in\mathcal{I}$；
+  \item \textbf{增广公理}：若 $I,J\in\mathcal{I}$ 且 $|I|<|J|$，则存在 $e\in J\setminus I$ 使得 $I\cup\{e\}\in\mathcal{I}$。
+\end{enumerate}
+$\mathcal{I}$ 中的成员称为\term{独立集}，其余子集称为相关集；极大独立集称为\term{基}（basis），极小相关集称为\term{圈}（circuit）。定义 $M$ 的\term{秩函数}\idxtarget{idx:ch8-matroid-rank-function} $r_M:2^E\to\Z_{\ge 0}$ 为
+\[
+  r_M(A) := \max\{\,|I| : I\subseteq A,\ I\in\mathcal{I}\,\},
+  \qquad A\subseteq E,
+\]
+并定义集合 $A$ 的\term{闭包}（张成）为 $\mathrm{cl}_M(A):=\{e\in E : r_M(A\cup\{e\})=r_M(A)\}$。
+三类核心实例依次为：
+\begin{itemize}
+  \item \textbf{线性拟阵}：取域 $\F$ 上向量空间中的有限向量组 $E$，$\mathcal{I}$ 为线性无关子集族；
+  \item \textbf{图拟阵} $M(G)$：取无向图 $G=(V,E)$ 的边集为基集，$\mathcal{I}$ 为不含圈的森林边集，其秩 $r(A)=|V|-c(V,A)$（$c(V,A)$ 为生成子图 $(V,A)$ 的连通分量数）；
+  \item \textbf{划分拟阵}\idxtarget{idx:ch8-partition-matroid}（partition matroid）：将 $E$ 划分为两两不交的块 $E_1\sqcup\dots\sqcup E_q$ 并赋予容量 $k_1,\dots,k_q\in\Z_{\ge 0}$，令 $\mathcal{I}=\{I\subseteq E : |I\cap E_j|\le k_j,\ \forall j\}$，其秩为 $r(A)=\sum_{j=1}^q \min(|A\cap E_j|,k_j)$。
+\end{itemize}
 \end{definition}
 
-\begin{theorem}[覆盖型贪心]\label{thm:ch8-greedy}
-若 $f$ 单调次模且 $f(\varnothing)=0$，每轮选最大边际，选满 $k\ge1$ 个时得值至少为最优值的 $1-(1-1/k)^k$ 倍。
-设地集至少有 $k$ 个元素。
+由增广公理立知，若 $I\in\mathcal{I}$ 且 $e\notin I$ 使 $I\cup\{e\}\notin\mathcal{I}$，则 $I\cup\{e\}$ 必包含唯一的圈 $C_M(I,e)$（称为 $e$ 关于 $I$ 的\term{基本圈}）：若存在两个不同圈 $C_1,C_2\subseteq I\cup\{e\}$，必均有 $e\in C_1\cap C_2$；取 $x\in C_1\setminus C_2$，则 $I\cup\{e\}\setminus\{x\}$ 仍含 $C_2$ 从而相关，而对独立集 $C_1\setminus\{x\}$ 反复增广至 $I$ 的大小会导出矛盾。秩函数更具有关键的次模结构。
+
+\begin{proposition}[拟阵基的等基数性与秩函数次模性]\label{prop:ch8-rank-submodular}
+设 $M=(E,\mathcal{I})$ 为拟阵。则：
+\begin{enumerate}
+  \item 对任意子集 $A\subseteq E$，包含于 $A$ 的所有极大独立集具有相同基数 $r_M(A)$；特别地，$M$ 的所有基等大。
+  \item 秩函数 $r_M$ 满足归一性 $r_M(\emptyset)=0$、单调有界性 $r_M(A)\le r_M(A\cup\{e\})\le r_M(A)+1$，以及次模不等式：对任意 $A,B\subseteq E$，
+  \begin{equation}\label{eq:ch8-rank-submod}
+    r_M(A\cup B) + r_M(A\cap B) \le r_M(A) + r_M(B).
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) 若 $I_1,I_2\subseteq A$ 均为 $A$ 中极大独立集且 $|I_1|<|I_2|$，由增广公理存在 $e\in I_2\setminus I_1\subseteq A$ 使 $I_1\cup\{e\}\in\mathcal{I}$，与 $I_1$ 在 $A$ 中的极大性矛盾。
+
+(2) 归一性与单调性显然；若 $I\subseteq A\cup\{e\}$ 独立，则 $I\setminus\{e\}\subseteq A$ 独立，故 $|I|\le r_M(A)+1$。为证 \eqref{eq:ch8-rank-submod}，先取 $A\cap B$ 的一个极大独立集 $I_0$（故 $|I_0|=r_M(A\cap B)$）。因 $I_0\subseteq A$，将 $I_0$ 反复增广为 $A$ 的极大独立集 $I_A\supseteq I_0$，于是 $|I_A|=r_M(A)$。再将 $I_A$ 反复增广为 $A\cup B$ 的极大独立集 $I_{AB}\supseteq I_A$，于是 $|I_{AB}|=r_M(A\cup B)$。考察 $I_{AB}\cap B$：作为 $I_{AB}$ 的子集它属于 $\mathcal{I}$ 且含于 $B$，故 $|I_{AB}\cap B|\le r_M(B)$。注意到 $I_{AB}\setminus I_A\subseteq (A\cup B)\setminus A = B\setminus A$ 且 $I_0\subseteq I_A\cap B$，两块无交地落入 $I_{AB}\cap B$ 中，因此
+\[
+  r_M(A\cup B) - r_M(A)
+  = |I_{AB}\setminus I_A|
+  \le |(I_{AB}\cap B)\setminus I_0|
+  = |I_{AB}\cap B| - |I_0|
+  \le r_M(B) - r_M(A\cap B).
+\]
+移项即得 \eqref{eq:ch8-rank-submod}。
+\end{proof}
+
+给定含遗传性的非空独立系统 $(E,\mathcal{I})$ 与非负权函数 $w:E\to\R_{\ge 0}$，\term{最大权贪心算法}将 $E$ 按权降序排为 $w(e_1)\ge w(e_2)\ge\dots\ge w(e_m)\ge 0$，置 $I_g\leftarrow\emptyset$，依次对 $j=1,\dots,m$ 检验：若 $I_g\cup\{e_j\}\in\mathcal{I}$ 则置 $I_g\leftarrow I_g\cup\{e_j\}$。下面的经典定理揭示：拟阵恰是使贪心算法对一切非负权函数均精确最优的唯一组合结构。
+
+\begin{theorem}[Rado--Edmonds 贪心定理]\label{thm:ch8-rado-edmonds}\idxtarget{idx:ch8-rado-edmonds-theorem}
+设 $(E,\mathcal{I})$ 为非空遗传集族（即 $\emptyset\in\mathcal{I}$ 且向下封闭）。则对任意权函数 $w:E\to\R_{\ge 0}$，最大权贪心算法均输出最大权独立集，当且仅当 $(E,\mathcal{I})$ 是拟阵。
 \end{theorem}
 
 \begin{proof}
-记最优集为 $O$。
-由单调性把 $O$ 扩至 $O\cup S$，再从 $S$ 逐项加入 $O$ 的元素。
-\idxtarget{idx:ch8-submodularity}次模性将总收益控制在当前最大边际的 $k$ 倍以内。
-所以每一步消掉至少 $1/k$ 的剩余差距。
-迭代并用 $1-u\le e^{-u}$ 即得。
+\textbf{充分性（$\Leftarrow$）}：设 $M=(E,\mathcal{I})$ 为拟阵。记前缀集 $E_j:=\{e_1,\dots,e_j\}$（$1\le j\le m$）并约定 $w(e_{m+1}):=0$。对任意集合 $A\subseteq E$，用 Abel 分部求和改写其总权：
+\[
+  w(A) = \sum_{j=1}^{m} w(e_j)\,\mathbf{1}_{e_j\in A}
+       = \sum_{j=1}^{m} \bigl(w(e_j)-w(e_{j+1})\bigr)\,|A\cap E_j|.
+\]
+考察贪心算法的输出 $I_g$。对每个前缀 $E_j$，算法在第 $1,\dots,j$ 步逐一尝试了 $E_j$ 的全部元素，凡未入选者皆与当时已选子集（含于 $I_g\cap E_j$）构成相关集；故 $I_g\cap E_j$ 是 $E_j$ 中的极大独立集。由命题~\ref{prop:ch8-rank-submodular}(1)，对任意独立集 $A\in\mathcal{I}$ 均有 $|I_g\cap E_j| = r_M(E_j) \ge |A\cap E_j|$。因各差分系数 $w(e_j)-w(e_{j+1})\ge 0$，逐项加权求和立得 $w(I_g)\ge w(A)$。
+
+\textbf{必要性（$\Rightarrow$）}：反设 $(E,\mathcal{I})$ 违背增广公理，即存在 $I,J\in\mathcal{I}$ 满足 $|I|<|J|$，但对一切 $z\in J\setminus I$ 均有 $I\cup\{z\}\notin\mathcal{I}$。记 $k:=|I|\ge 0$，构造非负权函数
+\[
+  w(e) := \begin{cases}
+    k+2, & e\in I, \\
+    k+1, & e\in J\setminus I, \\
+    0,   & e\in E\setminus (I\cup J).
+  \end{cases}
+\]
+由于 $I\in\mathcal{I}$ 且 $I$ 中所有元素权重严格最大，贪心算法的前 $k$ 步必将 $I$ 全部收入。随后扫描 $J\setminus I$ 中每个权为 $k+1$ 的元素 $z$ 时，因 $I\cup\{z\}\notin\mathcal{I}$ 皆被拒绝；余下元素权全为 $0$。因此贪心输出的总权恰为 $w(I)=k(k+2)$。然而 $J\in\mathcal{I}$ 的总权满足
+\[
+  w(J) \ge |J|(k+1) \ge (k+1)^2 = k^2+2k+1 > k(k+2) = w(I),
+\]
+与贪心算法对一切非负权皆最优的假设矛盾。故 $(E,\mathcal{I})$ 必为拟阵。
 \end{proof}
 
-\section{拟阵的精确性}\label{sec:ch8-greedy-1}
+\begin{example}[非拟阵系统的贪心失效与匹配交集]\label{ex:ch8-non-matroid}
+在四点三边路径图 $P_4$（边依次为 $e_1,e_2,e_3$）上，令 $\mathcal{I}$ 为全体匹配（无公共端点的边集）。虽然 $\mathcal{I}$ 满足遗传性，但 $I=\{e_2\}$ 与 $J=\{e_1,e_3\}$ 均属 $\mathcal{I}$ 且 $|I|<|J|$，却无法从 $J\setminus I$ 向 $I$ 增广任何边。按定理~\ref{thm:ch8-rado-edmonds} 必要性构造赋权 $w(e_2)=3$、$w(e_1)=w(e_3)=2$（对应 $k=1$），贪心选出 $\{e_2\}$ 得权 $3$，严格劣于最优匹配 $\{e_1,e_3\}$ 的总权 $4$。值得注意的是，二分图匹配恰好是两个划分拟阵（按左端点与右端点各限度 $\le 1$）的交集 $\mathcal{I}_1\cap\mathcal{I}_2$。一般地，两个拟阵的交集不再是拟阵，却依然拥有优美的极小极大对偶与多项式时间增广路算法。
+\end{example}
 
-按非负权降序逐个尝试加入，任一前缀中已选集极大。
-增广公理使极大集达到该前缀的秩。
-总权等于各相邻权差乘前缀已选数之和，末尾补零，故同时最大化所有前缀就最优。
-相反若增广失败，给小集元素权 $1+\epsilon$，大集其余元素权一，其他为零。
-充分小的正扰动使贪心输给大集。
+为证明拟阵交定理，我们需要一个关于交换二部图唯一完美匹配的关键结构引理。对拟阵 $M=(E,\mathcal{I})$ 与独立集 $I\in\mathcal{I}$，定义\term{交换二部图} $B_M(I)$：左部为 $I$，右部为 $E\setminus I$，连无向边 $(y,x)$ 当且仅当 $(I\setminus\{y\})\cup\{x\}\in\mathcal{I}$（等价地，要么 $I\cup\{x\}\in\mathcal{I}$，要么 $y\in C_M(I,x)$）。
 
-\section{从离散到连续}\label{sec:ch8-greedy-2}
+\begin{lemma}[唯一匹配交换引理]\label{lem:ch8-unique-matching}
+设 $M=(E,\mathcal{I})$ 为拟阵，$I\in\mathcal{I}$，$A\subseteq I$ 且 $B\subseteq E\setminus I$ 满足 $|A|=|B|=t$。若交换二部图 $B_M(I)$ 在 $A\cup B$ 上的导出子图存在\emph{唯一}的完美匹配，则 $(I\setminus A)\cup B\in\mathcal{I}$。
+\end{lemma}
 
-在单位立方体定义 Lovász 延拓 $\int_0^1 f(\{i:x_i\ge t\})\,dt$。
-按坐标排序，它是各前缀值乘相邻坐标差的和。
-次模性使按此顺序的边际向量在任意子集上的和至多为该集函数值，所以延拓是所有排列边际线性式的上确界，因而凸。
-这里取空集值零。
+\begin{proof}
+记该唯一完美匹配为 $N=\{(y_1,x_1),\dots,(y_t,x_t)\}$（$y_j\in A, x_j\in B$；$t=0$ 时平凡）。在顶点集 $\{1,\dots,t\}$ 上构造辅助有向图：对 $i\neq j$，当且仅当 $(y_i,x_j)\in E(B_M(I))$ 时连有向弧 $i\to j$。该图必无有向圈，否则沿有向圈将匹配边替换为对应的非匹配边，立得 $A\cup B$ 上的另一个完美匹配，与唯一性矛盾。于是可对指标作拓扑重排，使一切非匹配边 $(y_i,x_j)$ 均满足 $i<j$；换言之，对一切 $i>j$ 均有 $(y_i,x_j)\notin E(B_M(I))$。
 
-\section{在线租赁}\label{sec:ch8-greedy-3}
+对每个 $j\in\{1,\dots,t-1\}$，因存在 $i>j$ 使 $(y_i,x_j)$ 非边，故必有 $I\cup\{x_j\}\notin\mathcal{I}$（否则 $x_j$ 将与全部 $y\in I$ 连边）。因此基本圈 $C_M(I,x_j)$ 存在，且一方面因 $(y_j,x_j)\in E(B_M(I))$ 而含 $y_j$，另一方面因 $i>j$ 时非边而不含 $y_{j+1},\dots,y_t$。由此得
+\[
+  C_M(I,x_j)\setminus\{y_j\} \subseteq (I\setminus A)\cup\{y_1,\dots,y_{j-1},x_j\},
+\]
+从而 $y_j\in\mathrm{cl}_M\bigl((I\setminus A)\cup\{y_1,\dots,y_{j-1},x_j\}\bigr)$。对 $j=1,\dots,t-1$ 依次归纳，利用闭包的单调性与幂等性得
+\[
+  \{y_1,\dots,y_j\} \subseteq \mathrm{cl}_M\bigl((I\setminus A)\cup\{x_1,\dots,x_j\}\bigr).
+\]
+取 $j=t-1$ 并记 $K:=(I\setminus A)\cup\{x_1,\dots,x_{t-1}\}$（$t=1$ 时 $K=I\setminus\{y_1\}$），则 $I\setminus\{y_t\}\subseteq \mathrm{cl}_M(K)$。因 $|K|=|I|-1=r_M(I\setminus\{y_t\})\le r_M(K)\le |K|$，故 $K\in\mathcal{I}$ 且 $\mathrm{cl}_M(K)=\mathrm{cl}_M(I\setminus\{y_t\})$。最后，由 $(y_t,x_t)\in E(B_M(I))$ 知 $(I\setminus\{y_t\})\cup\{x_t\}\in\mathcal{I}$，即 $x_t\notin\mathrm{cl}_M(I\setminus\{y_t\})=\mathrm{cl}_M(K)$，于是 $(I\setminus A)\cup B = K\cup\{x_t\}\in\mathcal{I}$。
+\end{proof}
 
-每日租金一，购买价为整数 $B$。
-未知天数时，先租 $B-1$ 天，第 $B$ 天购买。
-\idxtarget{idx:ch8-competitive-ratio}短期成本等于离线最优，长期成本为 $2B-1$，竞争比 $2-1/B$。
-这里比较的是最坏到达序列上的成本。
+\begin{theorem}[Edmonds 拟阵交极小极大定理]\label{thm:ch8-matroid-intersection}\idxtarget{idx:ch8-matroid-intersection-theorem}
+设 $M_1=(E,\mathcal{I}_1)$ 与 $M_2=(E,\mathcal{I}_2)$ 是同一有限集 $E$ 上的两个拟阵，秩函数分别为 $r_1,r_2$。则最大公共独立集的基数满足极小极大恒等式
+\begin{equation}\label{eq:ch8-matroid-inter}
+  \max_{I\in\mathcal{I}_1\cap\mathcal{I}_2} |I|
+  = \min_{U\subseteq E} \bigl(r_1(U) + r_2(E\setminus U)\bigr),
+\end{equation}
+且借助独立性神谕可在多项式时间内同时求得最大公共独立集 $I^*$ 与达到等号的对偶截 $U^*$。
+\end{theorem}
 
-\section{拟阵交与交换证书}\label{sec:ch8-greedy-4}
+\begin{proof}
+\textbf{弱对偶（$\le$）}：对任意 $I\in\mathcal{I}_1\cap\mathcal{I}_2$ 与 $U\subseteq E$，因 $I\cap U\in\mathcal{I}_1$ 且 $I\setminus U\in\mathcal{I}_2$，立即有
+\[
+  |I| = |I\cap U| + |I\setminus U| \le r_1(U) + r_2(E\setminus U).
+\]
 
-两个拟阵在同一地集 $E$ 上的公共独立集 $I$，对每个 $U$ 都满足 $|I|\le r_1(U)+r_2(E\setminus U)$。
-\idxtarget{idx:ch8-matroid-intersection-theorem}Edmonds 拟阵交定理断言最小的这个上界可以达到。
-\idxtarget{idx:ch8-partition-matroid}取二部图的边为地集，按左端点与右端点各给一个容量一的分区拟阵。
-第一项数 $U$ 用到的左端点，第二项数剩余边用到的右端点，合起来正是一个点覆盖。
-反过来给定点覆盖，将左侧已覆盖的边都分到 $U$，余边由右侧覆盖，故该极小值就是最小点覆盖数。
-第 7 章因而是拟阵交的具体实例。
+\textbf{强对偶与增广路算法（$\ge$）}：给定当前公共独立集 $I\in\mathcal{I}_1\cap\mathcal{I}_2$，构造有向\term{交换图} $D(I)=(E,A(I))$：
+\begin{itemize}
+  \item 若 $y\in I, x\in E\setminus I$ 且 $(I\setminus\{y\})\cup\{x\}\in\mathcal{I}_1$，连弧 $y\to x$；
+  \item 若 $x\in E\setminus I, y\in I$ 且 $(I\setminus\{y\})\cup\{x\}\in\mathcal{I}_2$，连弧 $x\to y$。
+\end{itemize}
+再定义源集 $X_1:=\{x\in E\setminus I : I\cup\{x\}\in\mathcal{I}_1\}$ 与汇集 $X_2:=\{x\in E\setminus I : I\cup\{x\}\in\mathcal{I}_2\}$。考察 $D(I)$ 中是否存在从 $X_1$ 到 $X_2$ 的有向路径，分两种情形：
 
-\section{半正定舍入的一个积分}\label{sec:ch8-greedy-5}
+\textbf{情形一（存在增广路）}：取 $D(I)$ 中边数最少的 $X_1$--$X_2$ 有向路径
+\[
+  P = (x_0 \to y_1 \to x_1 \to y_2 \to \dots \to y_t \to x_t),
+\]
+其中 $x_0\in X_1$、$x_t\in X_2$、$y_1,\dots,y_t\in I$、$x_0,\dots,x_t\in E\setminus I$（若 $X_1\cap X_2\neq\emptyset$ 则 $t=0$，直接取 $I'=I\cup\{x_0\}$）。一般置 $I':=(I\setminus\{y_1,\dots,y_t\})\cup\{x_0,\dots,x_t\}$，显然 $|I'|=|I|+1$。下证 $I'\in\mathcal{I}_1\cap\mathcal{I}_2$：
+\begin{enumerate}
+  \item 证 $I'\in\mathcal{I}_1$：在 $B_{M_1}(I)$ 中取 $A=\{y_1,\dots,y_t\}$ 与 $B_1=\{x_1,\dots,x_t\}$。因 $P$ 是最短路，对任何 $1\le i<j\le t$ 不存在跨步弧 $y_i\to x_j$，于是 $\{(y_j,x_j)\}_{j=1}^t$ 构成 $B_{M_1}(I)[A\cup B_1]$ 的唯一完美匹配（任何其他匹配都必含某条 $i<j$ 的跨步边，矛盾）。由引理~\ref{lem:ch8-unique-matching} 得 $I_1^*:=(I\setminus A)\cup B_1\in\mathcal{I}_1$。又因最短路保证 $x_1,\dots,x_t\notin X_1$，故 $B_1\subseteq\mathrm{cl}_{M_1}(I)$，从而 $\mathrm{cl}_{M_1}(I_1^*)\subseteq\mathrm{cl}_{M_1}(I)$。而 $x_0\in X_1$ 意味着 $x_0\notin\mathrm{cl}_{M_1}(I)$，因此 $x_0\notin\mathrm{cl}_{M_1}(I_1^*)$，推出 $I'=I_1^*\cup\{x_0\}\in\mathcal{I}_1$。
+  \item 证 $I'\in\mathcal{I}_2$：对称地，在 $B_{M_2}(I)$ 中取 $A=\{y_1,\dots,y_t\}$ 与 $B_2=\{x_0,\dots,x_{t-1}\}$。最短路性质禁止任何满足 $i+1<j$ 的弧 $x_i\to y_j$，故 $\{(y_j,x_{j-1})\}_{j=1}^t$ 为唯一完美匹配，由引理~\ref{lem:ch8-unique-matching} 得 $I_2^*:=(I\setminus A)\cup B_2\in\mathcal{I}_2$。因 $x_0,\dots,x_{t-1}\notin X_2$ 而 $x_t\in X_2$，同理由闭包蕴含 $x_t\notin\mathrm{cl}_{M_2}(I_2^*)$，故 $I'=I_2^*\cup\{x_t\}\in\mathcal{I}_2$。
+\end{enumerate}
 
-\idxtarget{idx:ch8-maximum-cut}最大割给每点一个单位向量，以随机过原点超平面的两侧确定割。
-两向量夹角为 $\theta$ 时，投到它们的平面后法向角均匀，有总长 $2\theta$ 的角度把两者分离，分离概率为 $\theta/\pi$。
-相比松弛贡献 $(1-\cos\theta)/2$，逐边比值下界是 $2\theta/(\pi(1-\cos\theta))$ 在 $(0,\pi]$ 上的最小值，约 $0.87856$。
-按非负边权求和即可得到期望保证。
-唯一博弈猜想下的相应硬度表明，改进这个常数还牵涉判定问题的困难性。
-卷六第 11 章给出三角形上的精确松弛差。
+\textbf{情形二（无增广路）}：令 $R\subseteq E$ 为 $D(I)$ 中从 $X_1$ 出发有向可达的全体顶点集（含 $X_1$），则 $R\cap X_2=\emptyset$，且无有向弧从 $R$ 指向 $U:=E\setminus R$。
+\begin{itemize}
+  \item 对任意 $x\in U\setminus I$，由于 $x\notin R\supseteq X_1$，有 $I\cup\{x\}\notin\mathcal{I}_1$；对其基本圈 $C_{M_1}(I,x)$ 中任一 $y\neq x$，均存在弧 $y\to x$。因 $x\notin R$ 且 $R$ 对出弧封闭，必有 $y\notin R$，即 $y\in U$。故 $C_{M_1}(I,x)\subseteq (I\cap U)\cup\{x\}$，于是 $U\subseteq\mathrm{cl}_{M_1}(I\cap U)$，推出 $r_1(U)=|I\cap U|$。
+  \item 对任意 $x\in R\setminus I$，由于 $x\notin X_2$，有 $I\cup\{x\}\notin\mathcal{I}_2$；对其基本圈 $C_{M_2}(I,x)$ 中任一 $y\neq x$，均存在弧 $x\to y$。因 $x\in R$ 且 $R$ 对出弧封闭，必有 $y\in R$。故 $C_{M_2}(I,x)\subseteq (I\cap R)\cup\{x\}$，推出 $r_2(E\setminus U)=r_2(R)=|I\cap R|$。
+\end{itemize}
+两式相加得 $r_1(U)+r_2(E\setminus U)=|I\cap U|+|I\cap R|=|I|$，达到弱对偶下界。从 $I=\emptyset$ 出发至多增广 $|E|$ 轮，每轮建图与广度优先搜索调用 $O(|E|^2)$ 次独立性神谕，全程多项式时间终止。
+\end{proof}
 
-\section{覆盖、分页与服务器}\label{sec:ch8-greedy-6}
+当 $M_1,M_2$ 分别为二分图左、右端点的划分拟阵时，式 \eqref{eq:ch8-matroid-inter} 立刻退化为第~7 章的 K\"onig 最大匹配—最小点覆盖定理；当 $M_1$ 为图拟阵、$M_2$ 为按边色划分且每色限选 $1$ 条的划分拟阵时，式 \eqref{eq:ch8-matroid-inter} 给出边着色图存在\term{彩虹生成树}的精确充要条件，这正是第~8.4 节 Rust 求解器的理论基石。不过一旦将两个拟阵增至\emph{三个}拟阵之交（例如有向图 Hamilton 路可视作图拟阵、出度划分拟阵与入度划分拟阵之交），判定问题立即跃升为 $\cNP$-完全。
 
-无权点覆盖可以每次选一条未覆盖边并取其两端。
-选出的边两两不交，构成最优代价的下界，故输出至多为两倍最优。
-带权线性松弛中，每条边要求 $x_u+x_v\ge1$，把至少一半的坐标向上取整仍覆盖全部边，逐点成本至多翻倍。
-\idxtarget{idx:ch8-online-paging}在线分页则把每次缺页视为在离散度量上移动一台服务器，空位可补虚拟页。
-将请求分成每段至多 $k$ 个不同页面的极大段，最近最少使用策略每段至多缺页 $k$ 次，前后两段交界处必须面对至少 $k+1$ 个不同页面。
-这种分段比较依赖请求顺序，离线舍入不直接适用。
+% ----------------------------------------------------------------------------
+\section{次模函数、Lov\'asz 延拓与 \texorpdfstring{$(1-1/e)$}{(1-1/e)} 贪心近似}\label{sec:ch8-submodular}
+% ----------------------------------------------------------------------------
 
-\section{构造与检验}\label{sec:ch8-greedy-check}
+命题~\ref{prop:ch8-rank-submodular} 表明拟阵秩函数满足次模不等式。在更广泛的组合优化中，次模函数扮演着“离散凸/凹函数”的双重角色：其最小化对应连续凸优化，其单调最大化则允许简洁的贪心近似。
 
+\begin{definition}[次模函数与边际增益]\label{def:ch8-submodular}\idxtarget{idx:ch8-submodularity}
+设 $E$ 为有限集，集合函数 $f:2^E\to\R$ 在 $S\subseteq E$ 处加入 $e\in E$ 的\term{边际增益}记作 $\Delta_e(S):=f(S\cup\{e\})-f(S)$。称 $f$ 为\term{次模函数}（submodular function），若满足如下等价条件之一：
+\begin{enumerate}
+  \item \textbf{交并次加性}：对一切 $A,B\subseteq E$，$f(A)+f(B)\ge f(A\cup B)+f(A\cap B)$；
+  \item \textbf{边际递减性}：对一切 $S\subseteq T\subseteq E$ 与 $e\in E\setminus T$，$\Delta_e(S)\ge \Delta_e(T)$。
+\end{enumerate}
+若对 $S\subseteq T$ 恒有 $f(S)\le f(T)$，称 $f$ \term{单调}；若 $f(\emptyset)=0$，称 $f$ \term{归一化}。
+\end{definition}
 
-\begin{pitfall}[约束交集]
-三边路径的匹配是两类分区拟阵之交。
-中间一边不能增广为两端两边，单拟阵贪心证明失效。
-拟阵交算法用交换路径恢复增广。
+上述两条件的等价性易验：由 (1) 取 $A=S\cup\{e\}, B=T$ 立得 (2)；反之，对 $A\setminus B=\{e_1,\dots,e_r\}$ 逐项伸缩求和并反复套用 (2) 即得 (1)。拟阵秩函数、最大覆盖函数 $f(S)=\bigl|\bigcup_{i\in S} U_i\bigr|$ 以及无向图割函数 $f(S)=w(\delta(S))$ 都是经典次模函数（前二者单调，割函数非单调但对称）。将归一化集合函数 $f$ 延拓到连续单位超立方体 $[0,1]^E$ 上，便出现离散次模性与连续凸性之间的深刻桥梁。
+
+\begin{definition}[Lov\'asz 延拓与基多面体]\label{def:ch8-lovasz-ext}\idxtarget{idx:ch8-lovasz-extension}
+设 $f:2^E\to\R$ 归一化（$f(\emptyset)=0$），记 $n=|E|$。定义 $f$ 的\term{Lov\'asz 延拓} $\hat{f}:[0,1]^E\to\R$ 为水平集积分（Choquet 积分）：
+\begin{equation}\label{eq:ch8-lovasz-def}
+  \hat{f}(x) := \int_{0}^{1} f\bigl(\{i\in E : x_i \ge t\}\bigr)\,\dd t,
+  \qquad x\in [0,1]^E.
+\end{equation}
+进一步，定义 $f$ 的\term{基多面体}（base polyhedron）为
+\[
+  B(f) := \bigl\{y\in\R^E : y(S)\le f(S)\ \forall S\subseteq E,\text{ 且 } y(E)=f(E)\bigr\},
+\]
+其中 $y(S):=\sum_{i\in S} y_i$。
+\end{definition}
+
+对任意 $x\in [0,1]^E$，选取排列 $\pi$ 使 $1\ge x_{\pi(1)}\ge x_{\pi(2)}\ge\dots\ge x_{\pi(n)}\ge 0$，记前缀集 $S_j^\pi:=\{\pi(1),\dots,\pi(j)\}$（$S_0^\pi=\emptyset$）并约定 $x_{\pi(n+1)}:=0$。将积分区间 $[0,1]$ 按坐标断点切分，立即得到 $\hat{f}(x)$ 的显式分段线性表达式：
+\begin{equation}\label{eq:ch8-lovasz-pl}
+  \hat{f}(x)
+  = \sum_{j=1}^{n} \bigl(x_{\pi(j)} - x_{\pi(j+1)}\bigr) f(S_j^\pi)
+  = \sum_{j=1}^{n} x_{\pi(j)} \bigl(f(S_j^\pi) - f(S_{j-1}^\pi)\bigr).
+\end{equation}
+特别地，对任意子集指示向量 $\mathbf{1}_S\in\{0,1\}^E$ 均有 $\hat{f}(\mathbf{1}_S)=f(S)$，且 $\hat{f}(x)$ 是前缀集函数值 $f(S_j^\pi)$ 的凸组合（加 $1-x_{\pi(1)}$ 份 $f(\emptyset)=0$），故恒有 $\min_{x\in[0,1]^E}\hat{f}(x)=\min_{S\subseteq E} f(S)$。
+
+\begin{theorem}[Lov\'asz 延拓凸性等价定理]\label{thm:ch8-lovasz-convex}
+归一化集合函数 $f:2^E\to\R$ 为次模函数，当且仅当其 Lov\'asz 延拓 $\hat{f}:[0,1]^E\to\R$ 是凸函数。此时对一切 $x\in [0,1]^E$ 成立支撑函数表示
+\begin{equation}\label{eq:ch8-lovasz-support}
+  \hat{f}(x) = \max_{y\in B(f)} \langle y, x\rangle.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\textbf{必要性（$\hat{f}$ 凸 $\Rightarrow$ $f$ 次模）}：任取 $A,B\subseteq E$，注意到恒等式 $\mathbf{1}_A + \mathbf{1}_B = \mathbf{1}_{A\cup B} + \mathbf{1}_{A\cap B}$。考察中点向量 $z:=\tfrac12(\mathbf{1}_A+\mathbf{1}_B)\in[0,1]^E$：其坐标在 $A\cap B$ 上取 $1$，在 $A\triangle B$ 上取 $1/2$，其余取 $0$。代入 \eqref{eq:ch8-lovasz-def} 得
+\[
+  \hat{f}(z) = \int_0^{1/2} f(A\cup B)\,\dd t + \int_{1/2}^{1} f(A\cap B)\,\dd t
+             = \frac{1}{2}\bigl(f(A\cup B) + f(A\cap B)\bigr).
+\]
+由 $\hat{f}$ 的凸性及延拓性 $\hat{f}(\mathbf{1}_S)=f(S)$，有
+\[
+  \frac{1}{2}\bigl(f(A\cup B)+f(A\cap B)\bigr)
+  = \hat{f}\!\left(\frac{\mathbf{1}_A+\mathbf{1}_B}{2}\right)
+  \le \frac{1}{2}\hat{f}(\mathbf{1}_A) + \frac{1}{2}\hat{f}(\mathbf{1}_B)
+  = \frac{1}{2}\bigl(f(A)+f(B)\bigr),
+\]
+两端乘以 $2$ 即证 $f$ 次模。
+
+\textbf{充分性（$f$ 次模 $\Rightarrow$ \eqref{eq:ch8-lovasz-support} 成立，从而 $\hat{f}$ 凸）}：对任意排列 $\pi$，定义边际向量 $y^\pi\in\R^E$ 为 $y^\pi_{\pi(j)} := f(S_j^\pi) - f(S_{j-1}^\pi)$（$1\le j\le n$）。显然 $y^\pi(E)=f(E)-f(\emptyset)=f(E)$。对任意子集 $A\subseteq E$，将 $y^\pi(A)$ 按 $\pi$ 的顺序展开，并因 $A\cap S_{j-1}^\pi\subseteq S_{j-1}^\pi$ 且 $\pi(j)\notin S_{j-1}^\pi$ 逐项应用边际递减性：
+\begin{align*}
+  y^\pi(A)
+  &= \sum_{j:\,\pi(j)\in A} \bigl(f(S_j^\pi) - f(S_{j-1}^\pi)\bigr) \\
+  &\le \sum_{j:\,\pi(j)\in A} \bigl(f(A\cap S_j^\pi) - f(A\cap S_{j-1}^\pi)\bigr)
+   = f(A) - f(\emptyset) = f(A).
+\end{align*}
+故 $y^\pi\in B(f)$。另一方面，任取 $x\in [0,1]^E$ 并按 $x_{\pi(1)}\ge\dots\ge x_{\pi(n)}\ge 0=x_{\pi(n+1)}$ 排序。对任意 $y\in B(f)$ 作 Abel 分部求和：
+\[
+  \langle y, x\rangle
+  = \sum_{j=1}^{n} \bigl(x_{\pi(j)}-x_{\pi(j+1)}\bigr) y(S_j^\pi)
+  \le \sum_{j=1}^{n} \bigl(x_{\pi(j)}-x_{\pi(j+1)}\bigr) f(S_j^\pi)
+  = \hat{f}(x).
+\]
+而由 \eqref{eq:ch8-lovasz-pl} 可知 $y=y^\pi\in B(f)$ 恰使上式取等号！于是 \eqref{eq:ch8-lovasz-support} 成立。作为一族线性函数的逐点最大值，$\hat{f}$ 必为凸函数（且每次排序即以 $O(n\log n)$ 给出 $x$ 处的一个次梯度 $y^\pi\in\partial\hat{f}(x)$）。
+\end{proof}
+
+定理~\ref{thm:ch8-lovasz-convex} 立即揭示了次模优化的“冷热不对称”：极小化任意次模函数等价于极小化凸函数 $\hat{f}$，借助椭球法或次梯度/组合推流法均可在多项式时间内精确求解；相反，极大化次模函数（即使单调非负，如最大 $k$-覆盖）是 $\cNP$-难的，但边际递减性赋予朴素贪心算法精确而紧致的近似保证。
+
+\begin{theorem}[单调次模最大化 $(1-1/e)$ 贪心近似定理]\label{thm:ch8-submodular-greedy}
+设 $f:2^E\to\R_{\ge 0}$ 为归一化单调次模函数，$|E|\ge k\ge 1$。考虑基数约束贪心算法：置 $S_0=\emptyset$，对 $i=0,\dots,k-1$ 选取 $e_{i+1}\in\arg\max_{e\in E\setminus S_i}\Delta_e(S_i)$ 并令 $S_{i+1}=S_i\cup\{e_{i+1}\}$。记 $\mathrm{OPT}:=\max_{|S|\le k} f(S)$，则必有
+\begin{equation}\label{eq:ch8-submod-bound}
+  f(S_k) \ge \left(1 - \left(1 - \frac{1}{k}\right)^k\right)\mathrm{OPT}
+         > \left(1 - \frac{1}{e}\right)\mathrm{OPT}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+任取达到最优值的集合 $O=\{o_1,\dots,o_r\}$（由单调性可补足使 $r=k$）。固定步数 $i\in\{0,\dots,k-1\}$，依次利用单调性、伸缩和、次模边际递减性以及贪心步的极大选取性质：
+\begin{align*}
+  f(O) &\le f(S_i\cup O)
+        = f(S_i) + \sum_{j=1}^{k} \Delta_{o_j}\bigl(S_i\cup\{o_1,\dots,o_{j-1}\}\bigr) \\
+       &\le f(S_i) + \sum_{j=1}^{k} \Delta_{o_j}(S_i)
+        \le f(S_i) + k\,\Delta_{e_{i+1}}(S_i)
+        = f(S_i) + k\bigl(f(S_{i+1}) - f(S_i)\bigr).
+\end{align*}
+记残差 $\delta_i := f(O) - f(S_i)$，上式改写为 $\delta_i - \delta_{i+1} \ge \frac{1}{k}\delta_i$，即 $\delta_{i+1}\le (1-\frac{1}{k})\delta_i$。从 $\delta_0=f(O)-f(\emptyset)=\mathrm{OPT}$ 迭代 $k$ 步得 $\delta_k \le (1-\frac{1}{k})^k \mathrm{OPT}$，结合初等严格不等式 $(1-\frac{1}{k})^k < e^{-1}$ 即得 \eqref{eq:ch8-submod-bound}。
+\end{proof}
+
+这一 $1-1/e\approx 0.6321$ 常数在两种意义下均不可改进：在值神谕模型下，任何达到 $(1-1/e+\varepsilon)$-近似的算法都需要指数次查询；在计算复杂度层面，对最大 $k$-覆盖问题实现 $(1-1/e+\varepsilon)$-近似将导致 $\cP=\cNP$。
+
+\begin{example}[图割函数的 Lov\'asz 延拓与次模总变差]\label{ex:ch8-lovasz-cut}
+设无向图 $G=(V,E)$ 具有非负边权 $w_{uv}\ge 0$，其割函数 $f(S):=\sum_{uv\in E(S,V\setminus S)} w_{uv}$ 满足归一化与次模性。对任意 $x\in[0,1]^V$，记边 $uv$ 在阈值 $t\in[0,1]$ 处被水平集 $S_t=\{i : x_i\ge t\}$ 割开当且仅当 $\min(x_u,x_v)<t\le\max(x_u,x_v)$，其测度恰好为 $|x_u-x_v|$。代入式 \eqref{eq:ch8-lovasz-def} 并交换求和与积分，立得割函数的 Lov\'asz 延拓为带权图总变差（graph total variation）：
+\[
+  \hat{f}(x)
+  = \int_0^1 \sum_{uv\in E} w_{uv}\,\mathbf{1}_{uv\in E(S_t,V\setminus S_t)}\,\dd t
+  = \sum_{uv\in E} w_{uv}\,|x_u - x_v|.
+\]
+该函数显然关于 $x$ 凸且分段线性，印证了定理~\ref{thm:ch8-lovasz-convex}；在最小 $s$--$t$ 割问题中固定 $x_s=1, x_t=0$ 极小化 $\hat{f}(x)$，其最优连续解的任一阈值水平集皆给出精确最小割。类似地，若取 $E=\{1,2,3\}$ 上的单调覆盖函数 $A_1=\{1,2,3,4\}, A_2=\{1,2,5\}, A_3=\{3,4,6\}$（$k=2$），贪心先选 $A_1$ 后只能再增 $1$ 户得 $5$ 户，而最优取 $\{A_2,A_3\}$ 得 $6$ 户，清晰展示了次模边际递减造成的严格近似间隙。
+\end{example}
+
+% ----------------------------------------------------------------------------
+\section{LP/SDP 舍入、原始-对偶法、UGC 与在线竞争分析}\label{sec:ch8-approx-online}
+% ----------------------------------------------------------------------------
+
+当目标问题既无拟阵结构也非单调次模极大化时，现代近似算法的两大支柱是将整数规划松弛为线性规划（LP）或半正定规划（SDP），再借助对偶证书或几何随机舍入恢复可行解。
+
+\subsection*{原始-对偶法与半正定随机超平面舍入}
+
+考虑加权最小顶点覆盖问题：给定无向图 $G=(V,E)$ 与非负顶点权 $w_v\ge 0$，求权和最小的点集 $S\subseteq V$ 覆盖全部边。其 LP 松弛与对偶问题分别为
+\begin{align*}
+  \text{(P)}\quad &\min \sum_{v\in V} w_v x_v \quad\text{s.t.}\quad x_u+x_v\ge 1\ (\forall uv\in E),\ x_v\ge 0; \\
+  \text{(D)}\quad &\max \sum_{e\in E} y_e \quad\text{s.t.}\quad \sum_{e\in\delta(v)} y_e \le w_v\ (\forall v\in V),\ y_e\ge 0.
+\end{align*}
+\term{原始-对偶法}\idxtarget{idx:ch8-primal-dual-method}（primal-dual method）无须求解 LP，而是同步构造整数可行解与对偶可行解，以松弛互补松弛条件直接锚定近似比。
+
+\begin{theorem}[加权顶点覆盖的原始-对偶 $2$-近似定理]\label{thm:ch8-primal-dual-vc}
+执行如下原始-对偶过程：初始置 $y\equiv 0$、$S=\emptyset$；当存在未被 $S$ 覆盖的边 $e=(u,v)\in E$ 时，连续增大 $y_e$ 直至 $u$ 或 $v$ 的对偶约束率先取紧（即 $\sum_{e'\in\delta(z)} y_{e'}=w_z$），将所有新取紧顶点并入 $S$。算法在线性时间内终止，输出顶点覆盖 $S$ 满足 $w(S)\le 2\,\mathrm{OPT}_{\mathrm{LP}}\le 2\,\mathrm{OPT}$。
+\end{theorem}
+
+\begin{proof}
+算法每步至少使一个不在 $S$ 中的顶点取紧并加入 $S$，故至多执行 $|V|$ 步，终止时不存在未覆盖边且 $y$ 保持对偶可行。因为 $S$ 中每个顶点 $v$ 均满足紧对偶等式 $w_v=\sum_{e\in\delta(v)} y_e$，交换求和次序并注意到每条边 $e\in E$ 至多有 $2$ 个端点落入 $S$，立得
+\[
+  w(S) = \sum_{v\in S} w_v
+       = \sum_{v\in S}\sum_{e\in\delta(v)} y_e
+       = \sum_{e\in E} |e\cap S|\,y_e
+       \le 2\sum_{e\in E} y_e
+       \le 2\,\mathrm{OPT}_{\mathrm{LP}}
+       \le 2\,\mathrm{OPT},
+\]
+其中倒数第二个不等式来自 LP 弱对偶。
+\end{proof}
+
+若改用 LP 阈值舍入（取 $S=\{v : x_v^*\ge 1/2\}$），同样给出 $2$-近似，且在完全图 $K_n$（单位权）上 $x_v\equiv 1/2$ 表明该 LP 的整性间隙（integrality gap）为 $2(1-1/n)\to 2$。欲突破线性松弛的几何局限，须升维至半正定规划。
+
+\begin{theorem}[最大割的半正定随机超平面舍入定理]\label{thm:ch8-maxcut-sdp}\idxtarget{idx:ch8-maximum-cut}\idxtarget{idx:ch8-sdp-hyperplane-rounding}
+给定带非负边权 $w_{uv}\ge 0$ 的无向图 $G=(V,E)$，\term{最大割}问题求划分 $(S,V\setminus S)$ 最大化割权 $\sum_{uv\in E(S,V\setminus S)} w_{uv}$。将离散自旋 $z_u\in\{-1,+1\}$ 松弛为单位球面向量 $v_u\in S^{n-1}\subseteq\R^n$（对应半正定 Gram 矩阵 $X_{uv}=\langle v_u,v_v\rangle\succeq 0,\ X_{uu}=1$），求解 SDP
+\[
+  \mathrm{OPT}_{\mathrm{SDP}}
+  := \max_{\|v_u\|_2=1} \sum_{uv\in E} w_{uv}\,\frac{1 - \langle v_u,v_v\rangle}{2}.
+\]
+独立抽取标准高斯随机向量 $g\sim\mathcal{N}(0,I_n)$ 并按超平面两侧取割 $S:=\{u\in V : \langle g,v_u\rangle\ge 0\}$，则所得随机割的期望权重满足
+\begin{equation}\label{eq:ch8-maxcut-alpha}
+\begin{aligned}
+  \E\bigl[w(E(S,V\setminus S))\bigr]
+  &\ge \alpha_{\mathrm{MC}}\,\mathrm{OPT}_{\mathrm{SDP}}
+   \ge \alpha_{\mathrm{MC}}\,\mathrm{OPT}, \\
+  \alpha_{\mathrm{MC}}
+  &:= \min_{\theta\in(0,\pi]} \frac{2\theta}{\pi(1-\cos\theta)}
+   \approx 0.87856.
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+显然任意整数割取 $v_u=(\pm 1,0,\dots,0)$ 皆为 SDP 可行解，故 $\mathrm{OPT}_{\mathrm{SDP}}\ge\mathrm{OPT}$。对固定边 $uv\in E$，记两单位向量夹角 $\theta_{uv}:=\arccos\langle v_u,v_v\rangle\in[0,\pi]$。因标准高斯分布具有正交旋转不变性，将 $g$ 投影至 $\mathrm{span}\{v_u,v_v\}$ 后，其平面方位角在 $[0,2\pi)$ 上均匀分布；超平面法向落在总弧长 $2\theta_{uv}$ 的两个对顶扇区内时恰好将 $v_u$ 与 $v_v$ 分隔于两侧（落于边界概率为 $0$）。于是边 $uv$ 被割的概率为
+\[
+  \Prob\bigl(\mathrm{sgn}\langle g,v_u\rangle \neq \mathrm{sgn}\langle g,v_v\rangle\bigr)
+  = \frac{\theta_{uv}}{\pi}.
+\]
+对 $\theta\in(0,\pi]$ 由 $\alpha_{\mathrm{MC}}$ 定义有 $\frac{\theta}{\pi}\ge \alpha_{\mathrm{MC}}\cdot\frac{1-\cos\theta}{2}$（$\theta=0$ 时两端同为 $0$）。按非负边权线性加总，由期望线性性立得
+\[
+  \E\bigl[w(E(S,V\setminus S))\bigr]
+  = \sum_{uv\in E} w_{uv}\,\frac{\theta_{uv}}{\pi}
+  \ge \alpha_{\mathrm{MC}} \sum_{uv\in E} w_{uv}\,\frac{1-\cos\theta_{uv}}{2}
+  = \alpha_{\mathrm{MC}}\,\mathrm{OPT}_{\mathrm{SDP}}.
+\]
+求导易验最小值在 $\theta^*\approx 2.3311\text{ rad}$（约 $133.56^\circ$）处取得，$\alpha_{\mathrm{MC}}\approx 0.878567$。
+\end{proof}
+
+\begin{example}[五圈 $C_5$ 的精确 SDP 松弛间隙与加权顶点覆盖原始-对偶轨迹]\label{ex:ch8-sdp-pd}
+\begin{enumerate}
+  \item \textbf{五圈 $C_5$ 上的最大割 SDP}：单位权 $5$-圈 $C_5$ 的最大割为 $\mathrm{OPT}=4$。将其 $5$ 个顶点按五角星次序嵌入单位圆周：$v_k=(\cos\frac{4\pi k}{5},\sin\frac{4\pi k}{5})$，每条边相邻向量夹角均为 $\theta=\frac{4\pi}{5}=144^\circ$，内积为 $\cos\frac{4\pi}{5}=-\frac{1+\sqrt{5}}{4}$。一方面该嵌入给出的目标值为 $5\cdot\frac{1-\cos(4\pi/5)}{2}=\frac{25+5\sqrt{5}}{8}\approx 4.5225$；另一方面 $C_5$ 邻接矩阵的最小特征值为 $2\cos\frac{4\pi}{5}$，故对任意半正定矩阵 $X\succeq 0$（对角元为 $1$）均有 $\sum_{uv\in E} X_{uv}=\tfrac12\Tr(AX)\ge 5\cos\frac{4\pi}{5}$，从而 $\mathrm{OPT}_{\mathrm{SDP}}=\frac{25+5\sqrt{5}}{8}$ 精确成立。整性间隙为 $\frac{\mathrm{OPT}}{\mathrm{OPT}_{\mathrm{SDP}}}=\frac{32}{25+5\sqrt{5}}\approx 0.8845$，随机超平面舍入以概率 $\frac{4\pi/5}{\pi}=\frac{4}{5}$ 切开每条边，期望割数恰为 $4$，紧贴 $\alpha_{\mathrm{MC}}\approx 0.8786$。
+  \item \textbf{加权三角形上的原始-对偶过程}：设三角形 $K_3$ 顶点权为 $w_1=2, w_2=3, w_3=4$（显然最优顶点覆盖为 $\{1,2\}$，总权 $5$）。按定理~\ref{thm:ch8-primal-dual-vc} 先增大边 $e_{12}$ 的对偶变量至 $y_{12}=2$，顶点 $1$ 率先取紧并入 $S=\{1\}$；此时仅余未覆盖边 $e_{23}$，增大 $y_{23}$ 至 $1$ 使顶点 $2$ 取紧（$y_{12}+y_{23}=3=w_2$），并入 $S=\{1,2\}$ 并终止。对偶总和 $y_{12}+y_{23}=3$，输出权和 $5\le 2\times 3=6$，精确命中最优解。
+\end{enumerate}
+\end{example}
+
+上述 $2$（顶点覆盖）与 $0.87856$（最大割）两个看似偶然的常数，在现代近似难度理论中却由同一个核心猜想统一锁定为最优阈值。
+
+\begin{definition}[唯一博弈猜想（UGC）]\label{def:ch8-ugc}\idxtarget{idx:ch8-unique-games-conjecture}
+一个\term{唯一博弈}实例由图 $G=(V,E)$、字母表 $[q]$ 及每条边 $e=(u,v)$ 上的双射约束 $\pi_e:[q]\to[q]$ 构成，目标是找赋值 $\ell:V\to[q]$ 最大化满足 $\pi_e(\ell(u))=\ell(v)$ 的边比例。\term{唯一博弈猜想}（Unique Games Conjecture, UGC）断言：对任意 $\varepsilon,\delta>0$，存在字母表大小 $q=q(\varepsilon,\delta)$，使得区分“存在赋值满足至少 $1-\varepsilon$ 比例约束”与“任何赋值至多满足 $\delta$ 比例约束”的承诺问题是 $\cNP$-难的。
+\end{definition}
+
+借助第~12 章的 PCP 与第~18 章的布尔函数噪声稳定性（多数最稳原理），可以证明：若 UGC 成立，则对任意 $\varepsilon>0$，最小顶点覆盖不存在 $(2-\varepsilon)$-近似算法，最大割亦不存在 $(\alpha_{\mathrm{MC}}+\varepsilon)$-近似算法——换言之，简单原始-对偶与随机超平面 SDP 舍入已触及多项式时间可近似性的精确天花板。
+
+\subsection*{在线算法、分页竞争比与随机滑雪租赁}
+
+在许多实时场景中，算法必须在看到完整输入之前作出不可撤销的决策。
+
+\begin{definition}[在线算法与竞争比]\label{def:ch8-competitive}\idxtarget{idx:ch8-competitive-ratio}
+面对依次到达的请求序列 $\sigma=(\sigma_1,\dots,\sigma_N)$，在线算法 $\mathrm{ALG}$ 在第 $t$ 步仅依前缀 $(\sigma_1,\dots,\sigma_t)$ 作出决策并付出代价，离线最优算法 $\mathrm{OPT}$ 则预知完整序列 $\sigma$。称（允许随机化的）$\mathrm{ALG}$ 在\term{盲对手}（oblivious adversary，即序列 $\sigma$ 不依赖算法内部随机比特）下为\term{$c$-竞争的}，若存在与 $\sigma$ 无关的常数 $b$，使得对一切输入序列 $\sigma$ 均有
+\[
+  \E\bigl[\mathrm{ALG}(\sigma)\bigr] \le c\cdot\mathrm{OPT}(\sigma) + b.
+\]
+\end{definition}
+
+\begin{theorem}[在线分页的确定性 $k$-竞争下界与 LRU 上界]\label{thm:ch8-paging}\idxtarget{idx:ch8-online-paging}
+设缓存容量为 $k\ge 1$，每次缺页代价为 $1$，命中代价为 $0$。
+\begin{enumerate}
+  \item 在含 $k+1$ 个页面的页面集上，任何确定性在线分页算法的竞争比至少为 $k$。
+  \item 最近最少使用策略（\texttt{LRU}）与先进先出策略（\texttt{FIFO}）均为 $k$-竞争算法。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 设确定性在线算法 $\mathrm{ALG}$ 初始缓存与 $\mathrm{OPT}$ 相同（装满前 $k$ 页）。在含 $k+1$ 个页面的集合中，每步必恰有 $1$ 个页面不在 $\mathrm{ALG}$ 的缓存中。对手在每一步总是请求这个恰好缺失的页面，迫使 $\mathrm{ALG}$ 在长为 $N$ 的序列上发生 $N$ 次缺页。另一方面，离线最优策略（Belady 最远未来淘汰法）每当缺页时，从当前缓存中淘汰下一次请求时刻最靠后的页面。因为缓存有 $k$ 页而全集仅 $k+1$ 页，被淘汰页面之后至少须经过 $k-1$ 个其他页面才可能再次出现（最坏每 $k$ 步才再出现一次），故 $\mathrm{OPT}$ 至多发生 $\lceil N/k\rceil$ 次缺页。令 $N\to\infty$，对任意加性常数 $b$ 均有 $\mathrm{ALG}(\sigma)/\mathrm{OPT}(\sigma)\ge k - o(1)$。
+
+(2) 以 \texttt{LRU} 为例（\texttt{FIFO} 同理）。从首次缺页起，将请求序列贪心地划分为若干极大连续阶段 $P_1,P_2,\dots,P_m$，使每个阶段 $P_i$ 内至多出现 $k$ 个互异页面（除末段外，每段下一请求 $p_{i+1}$ 均不在 $P_i$ 中）。在任一阶段 $P_i$ 内，同一页面首次被访问进入缓存后，其后至多再出现 $k-1$ 个其他不同页面，因此 \texttt{LRU}（与 \texttt{FIFO}）绝不会在本阶段内将其再次淘汰，故每阶段至多缺页 $k$ 次，总缺页数 $\le km$。对 $\mathrm{OPT}$ 而言，考察每个 $i\in\{1,\dots,m-1\}$：在 $P_i$ 首个请求 $p_i$ 刚被服务完后，$p_i$ 位于 $\mathrm{OPT}$ 的缓存中；随后在 $P_i$ 剩余部分连同 $P_{i+1}$ 首请求 $p_{i+1}$ 之间，共出现 $k$ 个不同于 $p_i$ 的互异页面，而 $\mathrm{OPT}$ 缓存仅有 $k-1$ 个其余槽位，故在此半开区间内 $\mathrm{OPT}$ 至少缺页 $1$ 次！各区间互不相交，从而 $\mathrm{OPT}(\sigma)\ge m-1$，立得 $\mathrm{ALG}(\sigma)\le k\,\mathrm{OPT}(\sigma)+k$。
+\end{proof}
+
+上述确定性下界 $k$ 极为严苛，而随机化在盲对手下能带来指数级改善：对分页问题，随机标记算法（\texttt{Marking}）的竞争比降至 $2H_k=\Theta(\ln k)$（习题~\ref{ex:ch8-6} 将作数值实测）；在最经典的租买权衡模型——\term{滑雪租赁问题}\idxtarget{idx:ch8-ski-rental}中，随机化则将确定性最优竞争比 $2$ 精确压低至 $\frac{e}{e-1}\approx 1.582$。
+
+\begin{theorem}[连续随机滑雪租赁的 $\frac{e}{e-1}$-竞争定理]\label{thm:ch8-ski-rental}
+设滑雪总时长 $T>0$ 未知，单位时间租金为 $1$，一次性购置装备费用为 $B=1$，故离线最优代价为 $\mathrm{OPT}(T)=\min(T,1)$。若在线算法在 $[0,1]$ 上按概率密度
+\[
+  p(x) := \frac{e^x}{e-1}, \qquad x\in [0,1],
+\]
+随机抽取购买时刻 $X$（在时刻 $X$ 之前持续租赁，若 $T\ge X$ 则在时刻 $X$ 购买），则对一切 $T>0$ 均有
+\begin{equation}\label{eq:ch8-ski-bound}
+  \E\bigl[\mathrm{ALG}(T)\bigr] = \frac{e}{e-1}\,\mathrm{OPT}(T) \approx 1.5820\,\mathrm{OPT}(T).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+首先验证归一化：$\int_0^1 p(x)\,\dd x = \frac{e^1 - e^0}{e-1} = 1$。再注意到原函数关系 $\frac{\dd}{\dd x}(x e^x) = (x+1)e^x$。分两种情形计算期望代价：
+\begin{itemize}
+  \item 当 $0<T\le 1$ 时，$\mathrm{OPT}(T)=T$。若 $X\le T$，算法先租时长 $X$ 再以 $1$ 购买，总代价 $X+1$；若 $X>T$，全程租赁，总代价 $T$。于是
+  \begin{align*}
+    \E\bigl[\mathrm{ALG}(T)\bigr]
+    &= \int_0^T (x+1)\frac{e^x}{e-1}\,\dd x + \int_T^1 T\,\frac{e^x}{e-1}\,\dd x \\
+    &= \frac{1}{e-1}\Bigl(\bigl[x e^x\bigr]_0^T + T(e - e^T)\Bigr)
+     = \frac{T e^T + T e - T e^T}{e-1}
+     = \frac{e}{e-1}\,T.
+  \end{align*}
+  \item 当 $T>1$ 时，$\mathrm{OPT}(T)=1$。算法必然在时刻 $X\le 1$ 购买，故
+  \[
+    \E\bigl[\mathrm{ALG}(T)\bigr]
+    = \int_0^1 (x+1)\frac{e^x}{e-1}\,\dd x
+    = \frac{\bigl[x e^x\bigr]_0^1}{e-1}
+    = \frac{e}{e-1}\cdot 1.
+  \]
+\end{itemize}
+两种情形下比值恒精确等于 $\frac{e}{e-1}$，此即 \eqref{eq:ch8-ski-bound}。
+\end{proof}
+
+由 Yao 极小极大原理（对 $T$ 构造对偶分布），可以进一步证明 $\frac{e}{e-1}$ 也是任意随机滑雪租赁算法的精确下界（离散日租版本见习题~\ref{ex:ch8-5}）。
+
+\begin{pitfall}[拟阵交与在线随机化的两类常见误区]
+\begin{enumerate}
+  \item \textbf{误将拟阵交当作拟阵而直接套用贪心}：单个图拟阵或划分拟阵上贪心精确最优，但二者的交集一般丧失增广公理（如例~\ref{ex:ch8-non-matroid} 的三边路径匹配，以及第~8.4 节中顺序贪心卡在 $4$ 条边的彩虹森林）。必须引入交换有向图中的最短增广路才能恢复全局最优性。
+  \item \textbf{混淆盲对手与自适应对手}：定理~\ref{thm:ch8-ski-rental} 的 $\frac{e}{e-1}$ 界以及随机分页的 $O(\ln k)$ 界仅对\emph{盲对手}成立；若对手可实时观察算法的随机淘汰结果再发出下一请求（自适应在线对手），则随机分页无法突破确定性下界 $k$。
+\end{enumerate}
 \end{pitfall}
 
-\begin{masterbox}[前后联系]
-第 7 章的交替改派也要在一个可行解中先删后加。
-卷六第 12 章则把单轮损失与固定比较者的总损失相减，得到遗憾。
+% ----------------------------------------------------------------------------
+\section{算法镜像：Rust 拟阵交彩虹生成树与对偶截检验}\label{sec:ch8-code-mirror}
+% ----------------------------------------------------------------------------
+
+本节用零外部依赖的 Rust 2021 实现定理~\ref{thm:ch8-matroid-intersection} 的 Edmonds 拟阵交算法，求边着色无向图 $G=(V,E)$ 的最大彩虹森林（图拟阵 $M_1$ 与颜色划分拟阵 $M_2$ 之交），并同步输出无增广路时的对偶截 $U=E\setminus R$，逐项核验强对偶恒等式 $|I^*|=r_1(U)+r_2(E\setminus U)$，再以全子集暴力枚举交叉验证。程序同时测试两张 $6$ 顶点图：
+\begin{enumerate}
+  \item \textbf{实例 A（存在彩虹生成树）}：顺序贪心因先选走关键色边而卡在大小 $4$，拟阵交通过交换图增广路找到大小 $5$ 的完整彩虹生成树；
+  \item \textbf{实例 B（不存在彩虹生成树）}：最大彩虹森林仅含 $4$ 条边，算法自动给出阻塞截 $U$（恰为内部三角形 $3$ 条边），满足 $r_1(U)=2$、$r_2(E\setminus U)=2$，给出“不可能存在 $5$-边彩虹生成树”的机器可验证证书。
+\end{enumerate}
+
+\begin{codemirror}[Rust Edmonds 拟阵交求解器：彩虹生成树与对偶截证书]
+\begin{rustcode}
+use std::collections::VecDeque;
+
+#[derive(Clone, Copy)]
+struct Edge { u: usize, v: usize, color: usize }
+
+fn find(p: &mut [usize], mut x: usize) -> usize {
+    while p[x] != x { p[x] = p[p[x]]; x = p[x]; }
+    x
+}
+
+// 图拟阵 $M_1$ 秩函数: 森林最大边数 = 点数 - 连通分量数
+fn rank_graphic(n: usize, edges: &[Edge], mask: &[bool])
+    -> usize
+{
+    let mut p: Vec<usize> = (0..n).collect();
+    let mut r = 0usize;
+    for (i, e) in edges.iter().enumerate() {
+        if mask[i] {
+            let ru = find(&mut p, e.u);
+            let rv = find(&mut p, e.v);
+            if ru != rv { p[ru] = rv; r += 1; }
+        }
+    }
+    r
+}
+
+// 划分拟阵 $M_2$ 秩函数: 选中边集含有的不同颜色数
+fn rank_color(nc: usize, edges: &[Edge], mask: &[bool])
+    -> usize
+{
+    let mut seen = vec![false; nc];
+    for (i, e) in edges.iter().enumerate() {
+        if mask[i] { seen[e.color] = true; }
+    }
+    seen.into_iter().filter(|&b| b).count()
+}
+
+fn in_m1(n: usize, es: &[Edge], sel: &[bool]) -> bool {
+    let cnt = sel.iter().filter(|&&b| b).count();
+    rank_graphic(n, es, sel) == cnt
+}
+
+fn in_m2(nc: usize, es: &[Edge], sel: &[bool]) -> bool {
+    let cnt = sel.iter().filter(|&&b| b).count();
+    rank_color(nc, es, sel) == cnt
+}
+
+// Edmonds 拟阵交: 返回 (最大公共独立集, 对偶截 $U$)
+fn matroid_intersection(n: usize, nc: usize, es: &[Edge])
+    -> (Vec<bool>, Vec<bool>)
+{
+    let m = es.len();
+    let mut cur = vec![false; m];
+    loop {
+        let mut x1 = vec![false; m];
+        let mut x2 = vec![false; m];
+        for i in 0..m {
+            if !cur[i] {
+                cur[i] = true;
+                x1[i] = in_m1(n, es, &cur);
+                x2[i] = in_m2(nc, es, &cur);
+                cur[i] = false;
+            }
+        }
+        let mut adj = vec![Vec::<usize>::new(); m];
+        for y in 0..m {
+            if !cur[y] { continue; }
+            for x in 0..m {
+                if cur[x] { continue; }
+                cur[y] = false;
+                cur[x] = true;
+                if in_m1(n, es, &cur) { adj[y].push(x); }
+                if in_m2(nc, es, &cur) { adj[x].push(y); }
+                cur[x] = false;
+                cur[y] = true;
+            }
+        }
+        // 从 $X_1$ 出发多源 BFS 寻找最短增广路至 $X_2$
+        let mut vis = vec![false; m];
+        let mut prev = vec![None::<usize>; m];
+        let mut q = VecDeque::new();
+        for i in 0..m {
+            if x1[i] { vis[i] = true; q.push_back(i); }
+        }
+        let mut target = None;
+        while let Some(u) = q.pop_front() {
+            if x2[u] { target = Some(u); break; }
+            for &v in &adj[u] {
+                if !vis[v] {
+                    vis[v] = true;
+                    prev[v] = Some(u);
+                    q.push_back(v);
+                }
+            }
+        }
+        if let Some(mut v) = target {
+            loop {
+                cur[v] = !cur[v];
+                match prev[v] {
+                    Some(u) => v = u,
+                    None => break,
+                }
+            }
+        } else {
+            let u = vis.iter().map(|&b| !b).collect();
+            return (cur, u);
+        }
+    }
+}
+
+fn greedy_order(n: usize, nc: usize, es: &[Edge]) -> usize {
+    let mut sel = vec![false; es.len()];
+    for i in 0..es.len() {
+        sel[i] = true;
+        if !(in_m1(n, es, &sel) && in_m2(nc, es, &sel)) {
+            sel[i] = false;
+        }
+    }
+    sel.into_iter().filter(|&b| b).count()
+}
+
+fn brute_max(n: usize, nc: usize, es: &[Edge]) -> usize {
+    let m = es.len();
+    let mut best = 0usize;
+    let mut sel = vec![false; m];
+    for mask in 0..(1usize << m) {
+        let cnt = mask.count_ones() as usize;
+        if cnt <= best { continue; }
+        for i in 0..m { sel[i] = ((mask >> i) & 1) == 1; }
+        if in_m1(n, es, &sel) && in_m2(nc, es, &sel) {
+            best = cnt;
+        }
+    }
+    best
+}
+
+fn run_case(name: &str, n: usize, nc: usize, es: &[Edge]) {
+    let (sol, cut_u) = matroid_intersection(n, nc, es);
+    let cmp: Vec<bool> = cut_u.iter().map(|&b| !b).collect();
+    let sz = sol.iter().filter(|&&b| b).count();
+    let r1 = rank_graphic(n, es, &cut_u);
+    let r2 = rank_color(nc, es, &cmp);
+    let gr = greedy_order(n, nc, es);
+    let bf = brute_max(n, nc, es);
+    assert!(in_m1(n, es, &sol) && in_m2(nc, es, &sol));
+    assert_eq!(sz, r1 + r2);
+    assert_eq!(sz, bf);
+    let ids: Vec<usize> = (0..es.len())
+        .filter(|&i| sol[i]).collect();
+    let u_ids: Vec<usize> = (0..es.len())
+        .filter(|&i| cut_u[i]).collect();
+    println!("{}: |I*|={}, greedy={}, brute={}",
+             name, sz, gr, bf);
+    println!("  I*={:?}", ids);
+    println!("  U={:?}", u_ids);
+    println!("  r1(U)={} + r2(E\\U)={} = {}",
+             r1, r2, r1 + r2);
+}
+
+fn mk(u: usize, v: usize, c: usize) -> Edge {
+    Edge { u, v, color: c }
+}
+
+fn main() {
+    let case_a = [
+        mk(0, 1, 0), mk(1, 2, 1), mk(0, 2, 2),
+        mk(2, 3, 3), mk(3, 4, 0), mk(4, 5, 4),
+        mk(0, 3, 1), mk(1, 4, 3), mk(2, 5, 4),
+    ];
+    let case_b = [
+        mk(0, 1, 0), mk(1, 2, 1), mk(0, 2, 2),
+        mk(2, 3, 3), mk(3, 4, 4), mk(4, 5, 3),
+        mk(1, 3, 4), mk(0, 4, 3), mk(2, 5, 4),
+    ];
+    run_case("CaseA", 6, 5, &case_a);
+    run_case("CaseB", 6, 5, &case_b);
+}
+\end{rustcode}
+\end{codemirror}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+CaseA: |I*|=5, greedy=4, brute=5
+  I*=[1, 2, 3, 4, 5]
+  U=[0, 1, 2, 3, 4, 5, 6, 7, 8]
+  r1(U)=5 + r2(E\U)=0 = 5
+CaseB: |I*|=4, greedy=4, brute=4
+  I*=[0, 1, 3, 4]
+  U=[0, 1, 2]
+  r1(U)=2 + r2(E\U)=2 = 4
+\end{verbatim}
+在实例 A 中，朴素顺序贪心先拿走色 $0$ 的边 $0$ 导致无路可换、仅得 $4$ 条边，而 Edmonds 拟阵交通过增广路换出边 $0$、补入边 $2$ 与边 $4$，精确求得 $5$-边彩虹生成树 $[1,2,3,4,5]$ 并与全量暴力枚举一致。在实例 B 中，算法终止时自动抽出对偶截 $U=\{0,1,2\}$（恰好是前 $3$ 个顶点上的三角形边集）：其图拟阵秩为 $r_1(U)=2$，而补集 $E\setminus U$ 虽然含 $6$ 条边却仅用到颜色 $3,4$ 从而 $r_2(E\setminus U)=2$，因此 $r_1(U)+r_2(E\setminus U)=4=|I^*|$ 严密证明了任何算法都不可能在该图上构造出 $5$-边彩虹生成树。
+
+\begin{masterbox}[多维视角与跨卷贯通：从独立性公理到连续凸化与在线博弈]
+本章的核心思想把离散结构与连续几何紧密编织：
+\begin{enumerate}
+  \item \textbf{代数与图论接口}：拟阵抽离了卷三向量空间线性无关与第~7 章图论无圈性的共同公理骨架；Edmonds 拟阵交定理将第~7 章的 K\"onig 定理与二分图增广路升格为任意两类独立性约束的统一对偶框架。
+  \item \textbf{凸分析与优化接口}：Lov\'asz 延拓把离散次模性精确刻画为连续凸性，使得卷六·第~10 章的凸优化与次梯度工具可直接用于离散组合极小化；而最大割 SDP 松弛与随机超平面舍入则与卷六·第~11 章的半正定规划一脉相承。
+  \item \textbf{难度理论与博弈接口}：UGC 通过第~12 章的 PCP 定理和第~18 章的布尔函数傅里叶分析锁定了顶点覆盖与最大割的精确近似阈值；而在线竞争分析中的最坏序列标尺，将在第~9 章与卷六·第~12 章中进一步演化为面向固定最优专家的“无悔学习”标尺。
+\end{enumerate}
 \end{masterbox}
 
-\begin{codemirror}[寻找贪心覆盖的严格差距]
-\begin{pythoncode}
-from itertools import combinations
-A = [{1,2,3,4},{1,2,5},{3,4,6}]
-s = set()
-for _ in range(2):
-    s |= max(A, key=lambda t:len(t-s))
-opt = max(len(x|y) for x,y in combinations(A,2))
-assert (len(s),opt)==(5,6)
-\end{pythoncode}
-\end{codemirror}
-
-
-\section{截止时刻怎样约束贪心排程}\label{sec:ch8-greedy-case}
-
-一台仪器每天只有四个时段。
-六份样品 $A$ 至 $F$ 都在早晨送到，各占用一个完整时段。
-依字母顺序，最后允许使用的时段为 $1,1,3,2,2,4$，能获得的收益为 $9,8,7,6,5,4$。
-超期样品没有收益，可直接拒收。
-若按收益从高到低接单，该怎样判断一份新样品会不会使排程失效？
-
-
-记 $D_t$ 为所有截止时刻不晚于 $t$ 的样品。
-接收集合 $S$ 可行的充要条件是
-
-\[|S\cap D_t|\le t,\qquad t=1,2,3,4.\]
-
-必要性来自仪器容量。
-反过来，把入选样品按截止时刻非降序排列，连续从第一时段开始处理。
-若第 $j$ 份的截止时刻为 $t$，排在前面的连同它自己共 $j$ 份都属于 $D_t$，于是 $j\le t$。
-这给出了从集合恢复排程的方法，也解释了为什么试收新样品时允许改动已有安排。
-
-
-这族集合的关键在于各个 $D_t$ 依次嵌套。
-可行性向下封闭显然成立。
-要验证交换公理，取两个可行集 $I,J$，其中 $|I|<|J|$。
-令 $r$ 为满足 $|I\cap D_r|=r$ 的最大时刻，若无这样的正时刻就取 $r=0$ 并令 $D_0$ 为空。
-由于 $|J\cap D_r|\le r$，在 $D_r$ 外，$J$ 的元素严格多于 $I$。
-任选其中一个只在 $J$ 中的元素加入 $I$，前 $r$ 条约束不变，余下的每条都至少有一格余量。
-交换得证。
-
-
-现在逐个试收。
-接收 $A$ 后，$B$ 会让第一时段超载。
-再收 $C,D$，截至第二时段的两个位置已满，故拒收 $E$，最后收 $F$。
-按截止时刻排成 $A,D,C,F$，收益二十六。
-对每个收益前缀，贪心已取得其中极大的可行集，由交换公理这也就是最大基数。
-因此将收益写成相邻收益差乘以前缀入选数的和，便能逐项上界所有其他方案的收益。
-
-
-程序还用所有子集核算最佳收益。
-若处理时长可以不同，事情就会改变。
-设三个任务都在第二时段结束时到期，时长分别为二、一、一，收益分别为三、二、二。
-贪心只接第一个，后两个合做却可得四。
-单独的长任务不能从两个短任务中再加入任何一个，交换论证失效的位置恰好可以看见。
-
-\begin{codemirror}[从接单集合还原处理顺序]
-\begin{pythoncode}
-from itertools import combinations
-jobs = 'ABCDEF'
-d = dict(zip(jobs,[1,1,3,2,2,4]))
-w = dict(zip(jobs,[9,8,7,6,5,4]))
-def feasible(S):
-    return all(sum(d[x]<=t for x in S)<=t
-               for t in range(1,5))
-def value(S):
-    return sum(w[x] for x in S)
-S = set()
-for x in sorted(jobs,key=w.get,reverse=True):
-    if feasible(S|{x}):
-        S.add(x)
-order = sorted(S,key=d.get)
-assert ''.join(order) == 'ADCF'
-assert all(j<=d[x] for j,x in enumerate(order,1))
-opt = max(value(T) for k in range(7)
-          for T in combinations(jobs,k)
-          if feasible(T))
-assert value(S) == opt == 26
-\end{pythoncode}
-\end{codemirror}
-
-\section{用缓存次序证明最近最少使用的竞争比}\label{sec:ch8-extension}
-
-缓存能容纳 $k$ 个页面，初始为空。
-每次请求一页，命中不花代价，缺页付一并载入，满时须淘汰一个旧页。
-最近最少使用策略记为 LRU，它总淘汰上次访问最早的页。
-记预知完整序列的最优策略为 OPT。
-我们要在每条请求序列上证明，LRU 的缺页数至多是 OPT 的 $k$ 倍。
-
-给两个缓存都预填相同的 $k$ 张虚拟页，它们永远不会被请求。
-需要空位时可先逐出虚拟页，等价于从空缓存开始。
-在 LRU 表中，把最近用过的页放在首位，依次向后排列，位置 $j$ 的页权为 $k+1-j$。
-记当前两张表的页面集合为 $L,O$，用下式记录两者的差异
-
-\[\Phi=\sum_{p\in L\setminus O}(k+1-j(p)).\]
-
-初值为零，且始终非负。
-每个请求拆成两个动作，先让 OPT 服务，再让 LRU 服务。
-若 OPT 命中，势不变。
-若缺页，它淘汰的旧页至多使求和中新增一项，权不超过 $k$，载入的新页只可能让某一项消失。
-因此第一步的势增加至多为 OPT 本次代价的 $k$ 倍。
-
-此时所求页已经在 $O$ 中。
-若 LRU 命中，将它移至首位不会给求和增加新项，被挤到后面的页面权重只会下降。
-若 LRU 缺页，因两个集合大小相同而所求页在 $O$ 却不在 $L$，必有至少一张页属于 $L\setminus O$。
-其中每张留下的页都后退一位，权减一。
-若末页也在差集中，它被淘汰时正好丢掉权一。
-新页不参加求和，故势至少下降一，足以抵掉本次缺页代价。
-
-将两步合在一起，若本次两种策略的代价分别为 $a,b$，便有 $a+\Delta\Phi\le kb$。
-逐次求和，势的改变量只留下非负的末值，所求竞争界成立。
-
-常数还能否改小？
-循环请求 $1,2,\ldots,k+1$。
-每页再次到来以前已有另外 $k$ 页被访问，LRU 每次都缺页。
-离线策略可以先装满前 $k$ 页，以后每次缺页就淘汰上一次请求的页。
-此时唯一不在缓存的页恰在 $k$ 次请求后才会再来，所以以后每 $k$ 次只缺一次。
-以 $k=2$ 为例，请求 $1,2,3,1,2,3,1,2$ 时，后一策略在第一、二、三、五、七步缺页。
-让循环次数趋于无穷，初次装满的开销可以忽略，两个代价的比值趋于 $k$。
-
 \begin{exercises}
-  \item \label{ex:ch8-1}\easy 证明覆盖函数次模。
-  \item \label{ex:ch8-2}\easy 写出 $k=2$ 的保证。
-  \item \label{ex:ch8-3}\med 证明拟阵所有基等大。
-  \item \label{ex:ch8-4}\med 在两维计算非空指示函数的 Lovász 延拓。
-  \item \label{ex:ch8-5}\hard 证明上述租赁策略在确定性的固定购买日策略中最优。
-  \item \label{ex:ch8-6}\codeex 结合“寻找贪心覆盖的严格差距”程序，给第三个站点另加两户，重新比较。
+  \item \label{ex:ch8-1}\easy 设有限全域 $U$ 上给定子集族 $A_1,\dots,A_m\subseteq U$，定义覆盖函数 $f(S):=\bigl|\bigcup_{i\in S} A_i\bigr|$（$S\subseteq [m]$）。证明 $f$ 是归一化单调次模函数；进而构造一个 $m=3, k=2$ 的具体算例，使基数贪心所得覆盖数为最优值的 $5/6$，并与定理~\ref{thm:ch8-submodular-greedy} 在 $k=2$ 处的保证 $1-(1-1/2)^2=3/4$ 对照。
+  \item \label{ex:ch8-2}\easy 设 $E=\{1,2\}$，归一化集合函数 $f$ 满足 $f(\emptyset)=0,\ f(\{1\})=a,\ f(\{2\})=b,\ f(\{1,2\})=c$。显式写出其 Lov\'asz 延拓 $\hat{f}(x_1,x_2)$ 在 $[0,1]^2$ 上的分段线性表达式，并直接检验：$\hat{f}$ 在 $[0,1]^2$ 上凸当且仅当 $a+b\ge c$。
+  \item \label{ex:ch8-3}\med 考虑单位时长截止期排程问题：有 $n$ 个任务 $J=\{1,\dots,n\}$，每个任务占用 $1$ 个时段，具有截止时刻 $d_j\in\N_+$ 与收益 $w_j\ge 0$。记 $D_t:=\{j\in J : d_j\le t\}$，称任务子集 $S\subseteq J$ 可行当且仅当对一切 $t\ge 1$ 均有 $|S\cap D_t|\le t$。证明全体可行子集族 $\mathcal{I}$ 构成 $J$ 上的拟阵（重点验证增广公理），并说明为何按收益降序贪心必得最大总收益。
+  \item \label{ex:ch8-4}\med 将定理~\ref{thm:ch8-primal-dual-vc} 推广至\term{加权集合覆盖}问题：给定元素集 $U$ 与带非负权 $w_j\ge 0$ 的子集族 $S_1,\dots,S_m\subseteq U$，且每个元素 $e\in U$ 至多属于 $f$ 个子集。写出 LP 松弛与对偶，设计原始-对偶算法，并证明其输出覆盖的总权不超过 $f\cdot\mathrm{OPT}$。
+  \item \label{ex:ch8-5}\hard 考虑离散滑雪租赁问题：每日租金 $1$，购买价格为正整数 $B\ge 2$。（1）证明确定性策略“前 $B-1$ 天租赁，第 $B$ 天购买”的竞争比恰为 $2-1/B$，且任何确定性在线策略的竞争比均不小于 $2-1/B$；（2）设随机策略以概率 $p_j = c\left(1-\frac{1}{B}\right)^{B-j}$（$j=1,\dots,B$）在第 $j$ 天购买，求出归一化常数 $c$ 并证明该随机策略在盲对手下的竞争比恰为 $\bigl(1-(1-1/B)^B\bigr)^{-1}\xrightarrow{B\to\infty}\frac{e}{e-1}$。
+  \item \label{ex:ch8-6}\codeex 编写自包含 Python 程序（固定随机种子），实现缓存容量 $k$ 下的确定性 \texttt{LRU}、\texttt{FIFO}、随机标记算法 \texttt{Marking} 以及离线最优 Belady 策略 \texttt{OPT}。分别在：(a) $k+1$ 页循环对抗序列，(b) 阶段性局部突发随机序列（全域 $2k$ 页）上，对 $k=4$ 与 $k=8$ 实测各算法缺页数与经验竞争比，验证确定性 $k$ 下界与随机标记算法的对数级优势。
 \end{exercises}

@@ -1,199 +1,600 @@
-# 第 12 章 时间、空间与描述复杂度
+# 第 12 章 经典时间空间复杂度与描述复杂度
 
-> [!TIP] 直觉
-> 一个迷宫有指数多个房间，但门牌只需线性位。
-> 为了判断两间房是否连通，记住所有访问过的房间可能付出指数空间。
-> 能否容忍重复走路，以换取少量存储？
+> [!TIP] 时间、空间、量词与逻辑表达的四重刻度
+> 跨越第 11 章的可判定边界之后，真正决定算法能否落地的是计算资源的增长阶。经典复杂度理论围绕四组深刻张力展开：
+>
+> 1. **求解与验证之差（$\mathsf{P}$ 与 $\mathsf{NP}$）**：寻找一张图的 $3$-着色可能需要指数级搜索，而检验一份给定着色却只需线性扫描每条边；Cook–Levin 定理揭示布尔可满足性 $\mathrm{SAT}$ 吸收了全部此类验证问题的最坏难度。
+> 2. **可重用的空间与不可逆的时间**：时间流逝无法回收，工作带格却可以擦除复用。Savitch 定理正是利用空间复用，以中点二分递归将非确定空间模拟压至平方级；Immerman–Szelepcsényi 定理更通过归纳计数证明非确定空间对补运算封闭（$\mathsf{NL}=\mathsf{coNL}$）。
+> 3. **机器无关的逻辑刻画**：Fagin 定理表明，$\mathsf{NP}$ 恰好等于有限结构上存在二阶逻辑 $\exists\mathrm{SO}$ 可定义的性质族——复杂度类竟是纯粹的逻辑表达力层级。
+> 4. **对角化的极限**：时间与空间层级定理能严格拉大同类资源的鸿沟，但 Baker–Gill–Solovay 相对化障碍证明，任何不触及计算局部结构的黑盒对角化论证都无法决断 $\mathsf{P}$ 与 $\mathsf{NP}$。
 
-## 计算资源
+## 12.1 时间与空间层级定理、$\mathsf{P}/\mathsf{NP}$ 与多项式归约
 
-> [!NOTE] 定义 12.1　计算资源
-> 按输入位长计时。
-> P 允许确定多项式时间，NP 允许多项式长度证书及多项式时间验证，PSPACE 只限制多项式工作空间。
-> 配置含状态、头位置和工作带内容。
-> 多项式多对一归约将源实例映到目标实例并保持是非答案。
+按输入位长 $n=|x|$ 计价计算资源。为测度亚线性空间（如 $S(n)=O(\log n)$），约定空间受限图灵机配备一条只读输入带与一条可读写工作带，空间开销仅计工作带上访问过的带格数。函数 $T:{\mathbb{N}}\to{\mathbb{N}}$ 称为**时间可构造的**，若存在图灵机在输入 $1^n$ 上恰以 $O(T(n))$ 时间输出 $T(n)$ 的二进制表示（常见函数 $n\log n, n^c, 2^n$ 均满足）；类似定义**空间可构造的** $S(n)\ge\log n$。
 
-> [!IMPORTANT] 定理 12.2　Savitch 模拟
-> 对空间可构造的 $s(n)\ge\log n$，非确定 $O(s)$ 空间可由确定 $O(s^2)$ 空间模拟。
+> [!NOTE] 定义 12.1（时间与空间复杂度类、格局图与多项式归约）
+> 1. 记 $\mathsf{DTIME}(T(n))$（分别 $\mathsf{NTIME}(T(n))$）为可由确定（分别非确定）多带图灵机在 $O(T(n))$ 步内判定的语言类；$\mathsf{DSPACE}(S(n))$ 与 $\mathsf{NSPACE}(S(n))$ 类似按工作带格数定义。核心时间与空间类定义为
+>
+> $$
+> \mathsf{P} := \bigcup_{c\ge 1}\mathsf{DTIME}(n^c),
+>     \qquad
+>     \mathsf{PSPACE} := \bigcup_{c\ge 1}\mathsf{DSPACE}(n^c),
+> $$
+>
+>   以及 $\mathsf{EXP}:=\bigcup_{c\ge 1}\mathsf{DTIME}(2^{n^c})$。语言 $L\in\mathsf{NP}$，若存在多项式 $p$ 与多项式时间确定验证器 $V$，使对任意 $x\in\{0,1\}^*$，
+>
+> $$
+> x\in L \iff \exists y\in\{0,1\}^{p(|x|)},\quad V(x,y) = 1,
+> $$
+>
+>   其中 $y$ 称为 $x\in L$ 的**证书**（certificate）；等价地，$\mathsf{NP}=\bigcup_{c\ge 1}\mathsf{NTIME}(n^c)$。记 $\mathsf{coNP} := \{L : \overline{L}\in\mathsf{NP}\}$。
+> 2. 固定空间界 $S(n)\ge\log n$ 的机器 $M$ 与输入 $x$（$|x|=n$），将 $M$ 的全部合法格局（含控制态、输入头位置、工作带内容及工作头位置）作为顶点，单步转移作为有向边，所得有向图 $G_{M,x}$ 称为**配置图**（格局图）。其顶点数至多为 $2^{O(S(n))}$。
+> 3. 若存在多项式时间可计算函数 $f:\{0,1\}^*\to\{0,1\}^*$ 使 $x\in A\iff f(x)\in B$，称 $A$**多项式时间多对一归约**至 $B$，记作 $A\le_p B$。若对一切 $A\in\mathcal{C}$ 均有 $A\le_p B$，称 $B$ 为 $\mathcal{C}$-困难的；若同时 $B\in\mathcal{C}$，则称 $B$ 为 $\mathcal{C}$-完全的。
 
-**证明**　配置编码长 $O(s)$，总数至多 $2^{cs}$。
-若能接受，删去重复配置可得不超过此长度的路径。
-定义 $R(u,v,k)$ 判断至多 $2^k$ 步可达。
-零层检查相同或一步。
-递归枚举中点 $w$，要求两半在上一层均成立。
-串行重用空间，每层只留端点、中点和计数，深度 $O(s)$。
-枚举接受配置即可决定。 $\blacksquare$
+给同类计算模型提供严格更多的渐近时间或空间，确实能严格扩大可判定语言族。这由带显式资源时钟的对角化方法确立。
 
-## 归约方向与计算表
+> [!IMPORTANT] 定理 12.2（确定性时间与空间层级定理）
+> 1. **时间层级定理**：若 $g:{\mathbb{N}}\to{\mathbb{N}}$ 时间可构造且 $f(n)\log f(n) = o(g(n))$，则 $\mathsf{DTIME}(f(n)) \subsetneq \mathsf{DTIME}(g(n))$。
+> 2. **空间层级定理**：若 $g:{\mathbb{N}}\to{\mathbb{N}}$ 空间可构造（$g(n)\ge\log n$）且 $f(n) = o(g(n))$，则 $\mathsf{DSPACE}(f(n)) \subsetneq \mathsf{DSPACE}(g(n))$。
 
-验证器在给定输入和待猜证书上运行多项式步。
-把时刻和带格排成矩形，用常数种符号表示带符及携带状态的头。
-每格恰取一种，初行固定输入并留出证书，邻近三格决定次行中央格，末行要求接受且允许接受后停留。
-逐项排除局部非法模式得到多项式大小 CNF。
-合法表与接受计算互推，这给出 Cook–Levin 归约。
+**证明.** (1) 构造确定多带对角化机 $D$：在输入 $x\in\{0,1\}^*$（设 $|x|=n$）上，将 $x$ 解析为 $\langle M\rangle 10^k$（把末尾的 $10^k$ 视作任意长度填充，若格式不合则拒绝）。$D$ 首先在 $O(g(n))$ 时间内算出步数预算 $B := g(n)$，随后用两带通用模拟机（第 11 章）在时钟计数不超过 $B$ 步的前提下模拟 $M(x)$。若 $M(x)$ 在预算内停机并输出 $b\in\{0,1\}$，则 $D$ 翻转输出 $1-b$；若预算耗尽仍未停机，$D$ 直接输出 $0$。由设计显然 $L(D)\in\mathsf{DTIME}(g(n))$。
 
-## 量词交替
+反设 $L(D)\in\mathsf{DTIME}(f(n))$，则存在确定机 $M$ 在不超过 $c_M f(n)$ 步内判定 $L(D)$。模拟 $M(x)$ 的两带通用开销至多为 $c_U c_M f(n)\log f(n)$（其中 $c_U$ 仅依赖 $\langle M\rangle$ 的字母表与状态数）。由于 $f(n)\log f(n)=o(g(n))$，只要填充 $0^k$ 足够长使 $n=|\langle M\rangle 10^k|$ 满足 $c_U c_M f(n)\log f(n) < g(n)$，则 $D$ 在输入 $x^*:=\langle M\rangle 10^k$ 上必在预算内完整模拟 $M(x^*)$ 并翻转其答案，即 $D(x^*)=1-M(x^*)$，与 $L(M)=L(D)$ 矛盾！
 
-全称量词要求两个分支都真，存在量词只需一个。
-深度优先求值保存赋值和回溯位置，故真量化布尔公式在 PSPACE 中。
-固定交替块数、每块猜多项式位且末端多项式可判，给出多项式层级。
-允许多项式层交替得到 PSPACE。
+(2) 空间情形的构造完全平行：机 $D$ 先用 $O(g(n))$ 空间在工作带上标出 $g(n)$ 个格子的界标，再模拟 $M(x)$。与时间模拟不同，工作带每格仅需将 $M$ 的带符用常数位编码，故模拟开销为线性 $c_M f(n)$ 而无对数因子；同时需另设长 $O(g(n))$ 位的步数计数器以防 $M(x)$ 陷入死循环（超过 $2^{c' g(n)}$ 步必已重复格局，直接强停输出 $0$）。取充分长填充使 $c_M f(n) < g(n)$，在 $x^*=\langle M\rangle 10^k$ 上再次推出 $D(x^*)=1-M(x^*)$ 的矛盾。 $\blacksquare$
 
-## 从资源到逻辑
+由此立得 $\mathsf{P}\subsetneq\mathsf{EXP}$ 与 $\mathsf{L}\subsetneq\mathsf{PSPACE}$。既然对角化如此锋利，能否直接用它分离 $\mathsf{P}$ 与 $\mathsf{NP}$？带**神谕机**（oracle TM，可在单步内向固定集合 $O\subseteq\{0,1\}^*$ 询问 $q\in O$ 否）的计算模型给出了否定的方法论判决。
 
-在有限关系结构上，存在二阶量词可猜关系表，再用固定一阶公式核查局部条件。
-这给出 Fagin 对 NP 的刻画。
-带内置线序时，最小不动点逻辑刻画 P。
-层级定理则在可构造且充分分离的同类资源界间用对角化作区分，无法直接分离 P 与 NP。
+> [!IMPORTANT] 定理 12.3（Baker–Gill–Solovay 相对化障碍）
+> 存在两个神谕语言 $A, B\subseteq\{0,1\}^*$，使得
+>
+> $$
+> \mathsf{P}^A = \mathsf{NP}^A \qquad\text{且}\qquad \mathsf{P}^B \neq \mathsf{NP}^B.
+> $$
 
-## 怎样证实不可达
-
-有向图可达性属于 NL，机器只猜下一个顶点，另存对数位步数，至多走 $n-1$ 步。
-反面也有对数空间证书过程。
-记 $c_i$ 为至多 $i$ 步从源可达的顶点个数，从 $c_0=1$ 开始。
-已知 $c_i$ 后，针对候选点 $v$ 按序扫描每个 $u$，猜它是否可达。
-猜是就展示一条长度至多 $i$ 的路，最后要求成功总数恰等于 $c_i$。
-假阳性无法通过，漏报则总数不足，所以通过的分支必枚举出全部可达点。
-扫描时检查 $v$ 是否已在其中或有来自其中的边，从而逐点算出 $c_{i+1}$。
-最后一轮检查目标缺席。
-重算虽多，任何时刻只需常数个顶点与计数器。
-应用到配置图即为 Immerman–Szelepcsényi 补封闭论证。
-
-## 从子句到团
-
-对含 $m$ 个非空子句的三元 CNF，每个文字出现建一点。
-只在不同子句之间连边，且相反文字之间不连。
-若公式可满足，每子句选一个真文字，它们构成 $m$ 团。
-若存在 $m$ 团，每个子句必恰取一点，所选文字互不冲突，可扩充为满足赋值。
-取补图就把团变为独立集，再取顶点补集就把独立集变为顶点覆盖。
-最后一步的参数从 $m$ 变为 $|V|-m$，判断是否保持参数化难度时不能略去。
-
-## 层级的时钟
-
-给所有确定机器编号，在输入的前缀读出编号，模拟该机器并在时限内翻转其答案。
-允许任意长的无关后缀是为了让每台机器都在足够长的输入上接受检验。
-通用模拟有额外开销，因而确定性时间层级定理的常用充分条件是 $f(n)\log f(n)=o(g(n))$，且大时限 $g$ 可构造。
-空间模拟可复用已走过的格子，确定性空间层级在通常的可构造条件下只需严格小阶差距。
-两种对角构造都要显式执行时钟或空间界。
-
-## 构造与检验
-
-> [!WARNING] 伪多项式
-> 按整数值 $W$ 建表花 $O(nW)$，而输入中 $W$ 可能只占 $\lceil\log_2(W+1)\rceil$ 位。
-
-> [!NOTE] 前后联系
-> 第 11 章的通用模拟在这里有明确的资源限额。
-> 第 13 章将计算时间换成通信位数，归约时要重新计价。
-
-### 用中点递归判断有向可达性
-
-```python
-E = {(0,1),(1,2),(2,3),(3,4)}
-def reach(u,v,k):
-    if k == 0:
-        return u == v or (u,v) in E
-    return any(reach(u,w,k-1) and reach(w,v,k-1)
-               for w in range(5))
-assert reach(0,4,2) and not reach(0,4,1)
-```
-
-## 把三个布尔开关装进五个十进制位
-
-考虑三个开关 $x,y,z$。
-第一条要求是 $x\lor y\lor\neg z$，第二条是 $\neg x\lor y\lor z$，两条都须成立。
-我们想把问题交给一个只接受非负整数列表和目标和的程序。
-它能做的选择只有把列表中某一项拿走或留下，每项最多取一次。
-怎样使每个合法的开关设置恰好对应一个解？
-
-用五个十进制位从左到右表示三个变量和两个子句，目标数定为 $11144$。
-前三位的一要求每个变量恰好选择一种真值。
-后两位的四看起来比一个子句所含的三个文字还大，原因是还要留出补数的位置。
-给每个变量写一对整数，先写假，再写真。
-在自己的变量位填一，在该选择使之成立的每个子句位也填一，其余位置填零。
-
-这样 $x$ 的两个数是 $10001,10010$。
-变量 $y$ 在两个子句中都以正文字出现，对应 $01000,01011$。
-变量 $z$ 的两个数为 $00110,00101$。
-前导零只为对齐列。
-再给第一条子句准备两个可选补数十和二十，给第二条准备一和二。
-即使十个数全部选中，每个变量位最多相加到二，每个子句位最多到六，故任何子集求和都不会发生进位。
-
-现在逐列读目标。
-前三位确定一份真值赋值。
-若某个子句有 $r$ 个真文字，仍需在该列补上 $4-r$。
-一和二的子集恰好能以唯一方式表示零到三，所以 $r=1,2,3$ 都能补齐，$r=0$ 则必定失败。
-例如 $x,z$ 真而 $y$ 假时，前三个选择之和为 $11111$，再加全部补数三十三便达到目标。
-反之，若只有 $z$ 真，第一条子句没有真文字，相应位置最多只能补到三。
-
-程序枚举全部 $2^{10}$ 个子集，把达标者投影回三个开关，再与直接求值的八种赋值比较。
-两个子句各排除一种不同赋值，最终恰有六个解。
-推广到更多变量与子句时，每条至多含三个不同变量的子句仍只占一列，构造的整数位数随输入线性增长。
-不过，按目标数大小逐格填表的算法可能要处理指数多个位置，位数和数值在复杂性分析中不可混用。
-
-### 检查子集解与布尔赋值的一一对应
-
-```python
-from itertools import product
-nums = [10001,10010,1000,1011,110,101,
-        10,20,1,2]
-solutions = []
-for b in product((0,1),repeat=len(nums)):
-    total = sum(i*j for i,j in zip(b,nums))
-    if total == 11144:
-        for k in (0,2,4):
-            assert b[k]+b[k+1] == 1
-        solutions.append((b[1],b[3],b[5]))
-good = []
-for x,y,z in product((0,1),repeat=3):
-    if (x or y or not z) and (not x or y or z):
-        good.append((x,y,z))
-assert len(solutions) == 6
-assert sorted(solutions) == good
-```
-
-## 从一次冲突推出可以跳过的搜索层
-
-考虑四个子句。
-前两个是 $\neg p\lor u$ 和 $\neg p\lor v$，第三个是 $\neg u\lor\neg v\lor\neg q$，第四个是 $r\lor s$。
-目标是为变量赋真值，使所有子句同时成立。
-搜索器每作一次主动决定就增加一个决策层。
-若某个尚未满足的子句只剩一个文字未定，它必须取真，这种单位传播不增加决策层，并把迫使它取真的子句记作理由。
-
-先在第一层决定 $q=1$，第三个子句缩成 $\neg u\lor\neg v$。
-第二层取 $r=1$，满足第四个子句。
-第三层决定 $p=1$，于是头两个子句分别迫使 $u=v=1$。
-若先把这两个结论都登记，再检查第三个子句，里面的文字就全部为假。
-冲突出现了，但现在还看不出究竟需要撤销几层。
-
-把冲突子句中的 $\neg v$ 与迫使 $v$ 为真的第二个子句做归结，得到 $\neg u\lor\neg q\lor\neg p$。
-再用第一个子句消去 $\neg u$，重复的文字只保留一份，得到学习子句
+**证明.** **构造神谕 $A$ 使 $\mathsf{P}^A=\mathsf{NP}^A$**：取 $\mathsf{EXP}$-完全语言
 
 $$
-\neg q\lor\neg p.
+A := \bigl\{\langle M,x,1^t\rangle : M\text{ 为确定机且在 }2^t\text{ 步内接受 }x\bigr\}.
 $$
 
-这两步为什么不丢失任何解？
-一般地，若 $A\lor z$ 与 $B\lor\neg z$ 同时为真，而 $A,B$ 同时为假，便要求 $z$ 与 $\neg z$ 同时为真，矛盾。
-所以前两式蕴含 $A\lor B$。
-沿归结链归纳可知，即使以后取消全部决定，学习子句也仍由原问题推出，可以永久加入而不改变解集。
+显然 $\mathsf{P}^A\subseteq\mathsf{NP}^A$。反之，任取 $L\in\mathsf{NP}^A$，设非确定神谕机 $N^A$ 在时间 $n^c$ 内判定 $L$。构造确定机 $D$ 模拟 $N^A(x)$：依次穷举全部至多 $2^{n^c}$ 条非确定计算分支；每当分支向 $A$ 询问长为 $m\le n^c$ 的串 $\langle M',y,1^t\rangle$（故 $t\le n^c$），$D$ 直接在 $2^t\le 2^{n^c}$ 步内算出答案。整个模拟耗时 $2^{O(n^c)}$，故 $L\in\mathsf{EXP}$。既然 $A$ 是 $\mathsf{EXP}$-完全的，只需一次多项式归约再询问 $A$ 即可判定 $L$，因此 $\mathsf{NP}^A\subseteq\mathsf{EXP}\subseteq\mathsf{P}^A$。
 
-学习子句里只有 $p$ 属于当前层，另一个变量 $q$ 在第一层已经决定。
-直接退回第一层，撤销第二、三层的决定及其推论。
-保留的 $q=1$ 立刻让学习子句成为单位子句，迫使 $p=0$。
-第二层关于 $r$ 的决定没有参与冲突，无需先试遍 $r$ 的另一种取值。
-若现在取 $u=v=0$、$r=1$，则无论 $s$ 如何取值都得到了原公式的解。
+**构造神谕 $B$ 使 $\mathsf{P}^B\neq\mathsf{NP}^B$**：对任意集合 $B$，定义一元语言
 
-这里的跳转依赖一个精确条件。
-学到的子句在当前层只有一个文字，其余文字最高所在层就是使它重新成为单位子句的回退层。
-若仍有两个当前层文字，一起撤销后通常还留有两个未知量，传播便不能立即发生。
-冲突驱动子句学习继续消去有理由的文字，目的正是得到这种可以立即传播的子句。
-一次跳转能略过许多无关决定，最坏情况下仍可能学到指数多个不同子句。
+$$
+U_B := \{1^n : \exists x\in\{0,1\}^n,\ x\in B\}.
+$$
+
+显然对任何 $B$ 均有 $U_B\in\mathsf{NP}^B$（非确定猜一个 $x\in\{0,1\}^n$ 并一次查询确认 $x\in B$）。下面按阶段 $i=1,2,\dots$ 逐一枚举全部神谕图灵机 $M_1, M_2, \dots$，确保 $M_i^B$ 不能在 $2^{n/10}$ 步内判定 $U_B$（从而排除所有多项式时间机）：
+
+初始 $B=\emptyset$，维护已定性（确定入 $B$ 或永不入 $B$）的有限串集。在第 $i$ 阶段，选取严格大于所有已定性串长且满足 $2^{n_i/10} < 2^{n_i}$ 的整数 $n_i$，在输入 $1^{n_i}$ 上模拟 $M_i$ 至多 $2^{n_i/10}$ 步：
+
+- 若 $M_i$ 询问已定性串，按既定归属作答；若询问未定性串 $q$，一律答“否”并将 $q$ 永久标记为不在 $B$ 中。
+- 模拟结束后，若 $M_i$ 在步限内*接受* $1^{n_i}$，则将全部长度为 $n_i$ 的串标记为不在 $B$ 中（确保 $1^{n_i}\notin U_B$）；若 $M_i$*拒绝*或超时，注意到 $M_i$ 至多查询了 $2^{n_i/10} < 2^{n_i}$ 个长为 $n_i$ 的串，必存在未被查询过的 $x^*\in\{0,1\}^{n_i}$，将 $x^*$ 放入 $B$（确保 $1^{n_i}\in U_B$）。
+
+如此构造的 $B$ 对每个阶段 $i$ 均破坏 $M_i^B$ 在 $2^{n/10}$ 步内判定 $U_B$ 的可能，故 $U_B\notin\mathsf{P}^B$，即 $\mathsf{P}^B\neq\mathsf{NP}^B$。 $\blacksquare$
+
+定理 12.2 以及后文 Savitch 与 Immerman–Szelepcsényi 定理的证明对任意神谕 $O$ 皆原封不动成立（称为**相对化**技术）；定理 12.3 表明，任何能相对化的证明策略都不可能解决 $\mathsf{P}$ 与 $\mathsf{NP}$ 问题——真正突破必须像 Cook–Levin 定理那样深入剖析计算的局部代数或组合结构。
+
+## 12.2 Cook–Levin 定理、经典归约网络与 Fagin 定理
+
+$\mathrm{SAT}$ 判定给定合取范式（CNF）布尔公式是否存在满足真值赋值；$\mathrm{3SAT}$ 进一步限制每个子句至多含 $3$ 个文字。Cook–Levin 定理的核心洞见是**计算局部性**：图灵机的全局接受计算完全由相邻时刻 $2\times 3$ 窗口内的局部合法性刻画。
+
+> [!IMPORTANT] 定理 12.4（Cook–Levin 定理）
+> $\mathrm{SAT}$ 与 $\mathrm{3SAT}$ 均为 $\mathsf{NP}$-完全语言。
+
+**证明.** 显然 $\mathrm{SAT},\mathrm{3SAT}\in\mathsf{NP}$（以真值赋值为证书，线性时间核验各子句）。下证对任意 $L\in\mathsf{NP}$ 均有 $L\le_p\mathrm{SAT}$。设单带非确定图灵机 $M=(Q,\Sigma,\Gamma,\delta,q_0,q_{\mathrm{acc}},q_{\mathrm{rej}})$ 在至多 $T(n)\le n^k$ 步内判定 $L$（不妨令停机态 $q_{\mathrm{acc}},q_{\mathrm{rej}}$ 原地自环，使任意停机分支均可延展至恰 $T(n)$ 步）。
+
+给定输入 $w=w_1\cdots w_n$，令 $m:=T(n)+3$，将 $M$ 的一次计算铺展为 $m\times m$ 的**格局表**（tableau）：第 $i$ 行（$0\le i\le m-1$）记录第 $i$ 步的完整格局，第 $0$ 列与第 $m-1$ 列固定为边界哨兵 $\#$。表内每格取值于常数大小的扩展符号集 $C := \Gamma \cup (Q\times\Gamma) \cup \{\#\}$，其中 $(q,a)$ 表示读写头当前位于该格、状态为 $q$ 且带符为 $a$。引入 $m^2|C|=O(n^{2k})$ 个布尔变元 $x_{i,j,s}$（$0\le i,j<m,\ s\in C$），意为“格 $(i,j)$ 填入符号 $s$”。构造合取公式 $\Phi_{M,w} := \phi_{\mathrm{cell}}\land\phi_{\mathrm{start}}\land\phi_{\mathrm{acc}}\land\phi_{\mathrm{move}}$：
+
+1. **单值约束 $\phi_{\mathrm{cell}}$**：保证每格恰填一个符号，
+
+$$
+\phi_{\mathrm{cell}} := \bigwedge_{0\le i,j < m}\!\Biggl[\Bigl(\bigvee_{s\in C} x_{i,j,s}\Bigr) \land \bigwedge_{\substack{s,t\in C \\ s\neq t}} (\neg x_{i,j,s}\lor\neg x_{i,j,t})\Biggr].
+$$
+2. **初格局约束 $\phi_{\mathrm{start}}$**：固定第 $0$ 行为 $\#,(q_0,w_1),w_2,\dots,w_n,\sqcup,\dots,\sqcup,\#$，由 $m$ 个单文字子句构成。
+3. **接受约束 $\phi_{\mathrm{acc}}$**：要求末行出现接受态，
+
+$$
+\phi_{\mathrm{acc}} := \bigvee_{j=1}^{m-2}\bigvee_{a\in\Gamma} x_{m-1,j,(q_{\mathrm{acc}},a)}.
+$$
+4. **局部转移约束 $\phi_{\mathrm{move}}$**：考察格局表中每个以 $(i,j)$ 为顶行中心的 $2\times 3$ 窗口
+
+$$
+W_{i,j} = \begin{pmatrix} a_1 & a_2 & a_3 \\ a_4 & a_5 & a_6 \end{pmatrix} \in C^6 \qquad (0\le i\le m-2,\ 1\le j\le m-2).
+$$
+
+  由单带图灵机的局部性，行 $i+1$ 是行 $i$ 按转移关系 $\delta$ 演化一步的合法后继，当且仅当全部 $(m-1)(m-2)$ 个 $2\times 3$ 窗口皆为合法窗口（例如若顶行不含读写头，则底行中央 $a_5=a_2$；若顶行中央为 $(q,b)$ 且 $\delta(q,b)\ni(q',c,\mathrm{R})$，则底行对应变为 $c$ 与 $(q',a_3)$）。记全部非法 $6$-元组集合为 $\mathcal{B}\subseteq C^6$（$|\mathcal{B}|\le |C|^6 = O(1)$），令
+
+$$
+\phi_{\mathrm{move}} := \bigwedge_{i=0}^{m-2}\bigwedge_{j=1}^{m-2}\bigwedge_{(a_1,\dots,a_6)\in\mathcal{B}}
+    \bigl(\neg x_{i,j-1,a_1}\lor\cdots\lor\neg x_{i+1,j+1,a_6}\bigr).
+$$
+
+**正确性与规模**：因 $|C|$ 为与 $n$ 无关的常数，$\Phi_{M,w}$ 的子句总数与总长均为 $O(m^2)=O(n^{2k})$，可在多项式时间内显式输出。若 $M$ 接受 $w$，对应的接受计算格局表按定义满足全部四组子句；反之，若 $\Phi_{M,w}$ 可满足，$\phi_{\mathrm{cell}}$ 唯一决定每格符号，$\phi_{\mathrm{start}}$ 锁定第 $0$ 行，对行号 $i$ 归纳并检查全部 $2\times 3$ 窗口（注意第 $0$ 行仅含一个读写头，每个合法转移步保持读写头唯一性）即得每行均为合法单步后继，$\phi_{\mathrm{acc}}$ 保证末行接受。故 $w\in L\iff\Phi_{M,w}\in\mathrm{SAT}$。
+
+最后由 $\mathrm{SAT}\le_p\mathrm{3SAT}$：对任意长 $r\ge 4$ 的子句 $(\ell_1\lor\ell_2\lor\cdots\lor\ell_r)$，引入 $r-3$ 个全新辅助变元 $y_1,\dots,y_{r-3}$，将其替换为等价可满足的 $r-2$ 个 $3$-子句链
+
+$$
+(\ell_1\lor\ell_2\lor y_1)\land(\neg y_1\lor\ell_3\lor y_2)\land\cdots\land(\neg y_{r-3}\lor\ell_{r-1}\lor\ell_r).
+$$
+
+（若原文字全假则 $y_1,\dots,y_{r-3}$ 被迫依次取真，末子句矛盾；若某 $\ell_t$ 为真，则令 $y_1=\dots=y_{t-2}=1$ 且 $y_{t-1}=\dots=y_{r-3}=0$ 满足全部子句。）多项式规模保持，故 $\mathrm{3SAT}$ 亦 $\mathsf{NP}$-完全。 $\blacksquare$
+
+有了 $\mathrm{3SAT}$ 作为锚点，一张由多项式归约织成的网络便将图论、组合优化与整数算术中的大量核心问题同时锁定为 $\mathsf{NP}$-完全：
+
+```mermaid
+flowchart LR
+    n0_0["SAT"]
+    n0_1["3SAT"]
+    n0_2["CLIQUE"]
+    n0_3["IS"]
+    n0_4["VC"]
+    n1_1["3COL"]
+    n1_2["\mathrmSUBSET-SUM"]
+    n0_0 -->|"≤_p"| n0_1
+    n0_1 -->|"≤_p"| n0_2
+    n0_1 -->|"≤_p"| n1_1
+    n0_1 -->|"≤_p"| n1_2
+    n0_2 -->|"≤_p"| n0_3
+    n0_3 -->|"≤_p"| n0_4
+```
+
+> [!IMPORTANT] 命题 12.5（经典 $\mathsf{NP}$-完全归约网络）
+> 团问题 $\mathrm{CLIQUE}$、独立集 $\mathrm{IS}$、顶点覆盖 $\mathrm{VC}$ 与图 $3$-着色 $\mathrm{3COL}$ 均是 $\mathsf{NP}$-完全语言。
+
+**证明.** 四者均显然在 $\mathsf{NP}$ 中（直接以子集或着色映射为证书）。
+
+1. **$\mathrm{3SAT}\le_p\mathrm{CLIQUE}\le_p\mathrm{IS}\le_p\mathrm{VC}$**：给定含 $m$ 个子句 $C_1,\dots,C_m$ 的 $3$-CNF $\varphi$，为每个子句 $C_r$ 中的每个文字位置 $(r,j)$ 建一个顶点；在不同子句的顶点 $(r,j)$ 与 $(s,k)$（$r\neq s$）之间连边，当且仅当二者对应的文字不互补（非 $x$ 与 $\neg x$）。若 $\varphi$ 可满足，在每子句取一个真文字即得无冲突的 $m$-团；反之任何 $m$-团因同子句无边必每子句恰选一点，且两两不互补，直接扩充为满足赋值。随后，图 $G$ 含 $k$-团当且仅当补图 $\overline{G}$ 含 $k$-独立集；$S\subseteq V$ 是独立集当且仅当 $V\setminus S$ 是大小 $|V|-k$ 的顶点覆盖。
+2. **$\mathrm{3SAT}\le_p\mathrm{3COL}$**：先建三色基准三角形 $\{T,F,B\}$（分别代表真、假、基底色）。对每个变元 $x_i$ 建两个相邻顶点 $x_i,\neg x_i$ 并皆连向 $B$，迫使二者恰取 $T,F$ 之一且互反。对每个 $3$-子句 $(\ell_1\lor\ell_2\lor\ell_3)$，接入一个标准 $5$ 顶点**或门构件**（两级三角形与辅助点串联），其性质为：若三输入端点皆染 $F$，则输出端必被迫染 $F$，而输出端额外连向 $F$ 与 $B$（强制染 $T$），从而产生染色冲突；只要三输入至少有一者染 $T$，内部辅助点总存在合法 $3$-着色使输出端染 $T$。由此 $\varphi$ 可满足当且仅当所构图可 $3$-着色。 $\blacksquare$
+
+#### 例 12.6（$\mathrm{3SAT}\le_p\mathrm{SUBSET\text{-}SUM}$ 的无进位十进制列编码）
+
+给定含 $n$ 个变元 $x_1,\dots,x_n$ 与 $m$ 个子句 $C_1,\dots,C_m$ 的 $3$-CNF $\varphi$，构造 $2n+2m$ 个 $n+m$ 位十进制正整数与目标和 $t$：前 $n$ 列对应各变元（目标位均为 $1$），后 $m$ 列对应各子句（目标位均为 $4$）。对每个变元 $x_i$ 造两数 $v_i, v_i'$：二者第 $i$ 列均填 $1$，$v_i$ 在含正文字 $x_i$ 的子句列填 $1$，$v_i'$ 在含负文字 $\neg x_i$ 的子句列填 $1$；再为每个子句 $C_j$ 增设两个松弛数 $s_j, s_j'$，仅在第 $n+j$ 列分别填 $1$ 与 $2$。由于每列至多叠加 $2$（变元列）或 $3+1+2=6<10$（子句列），*任何子集求和皆不发生十进制进位*！于是前 $n$ 列迫使每对 $\{v_i,v_i'\}$ 恰选其一（给出真值赋值）；对每个子句 $C_j$，若其真文字数为 $r\in\{0,1,2,3\}$，需借松弛数 $\{0,1,2,3\}$ 补齐至 $4$，当且仅当 $r\ge 1$ 可行。例如 $3$ 变元 $2$ 子句公式 $(x\lor y\lor\neg z)\land(\neg x\lor y\lor z)$ 对应十个数 $10001,10010,01000,01011,00110,00101,10,20,1,2$ 与目标 $11144$，恰有 $6$ 个子集和解一一对应 $6$ 组满足赋值。整数位数线性于 $n+m$，但数值 $t\approx 10^{n+m}$ 呈指数级！
+
+如果彻底抛开图灵机、纸带与步数时钟，仅用数理逻辑（第 10 章）的表达力来衡量计算难度，竟会精确重逢经典复杂度类——这便是**描述复杂度**（descriptive complexity）的奠基定理。
+
+> [!NOTE] 定义 12.7（有限关系结构、存在二阶逻辑与最小不动点逻辑）
+> 设 $\tau=(R_1,\dots,R_r)$ 为有限关系词表（如图的邻接关系 $E$）。一个有限 $\tau$-结构 $\mathcal{A}=(A,R_1^{\mathcal{A}},\dots,R_r^{\mathcal{A}})$ 由有限论域 $A=[n]$ 及各关系的真值表给出（自然编码为 $O(n^a)$ 位二进制串）。
+>
+> 1. **存在二阶逻辑**（$\exists\mathrm{SO}$）语句形如 $\exists P_1\cdots\exists P_s\,\psi(P_1,\dots,P_s)$，其中 $P_j$ 为新增有限元关系变元，$\psi$ 为不含二阶量词的一阶逻辑（$\mathrm{FO}$）语句。
+> 2. **最小不动点逻辑** $\mathrm{FO}(\mathrm{LFP})$ 在 $\mathrm{FO}$ 中引入正出现关系算子 $\varphi(R,\vec{x})$ 的最小不动点 $[\mathrm{lfp}_{R,\vec{x}}\,\varphi](\vec{t})$，语义定义为从 $R^{(0)}=\emptyset$ 迭代 $R^{(i+1)}=\{\vec{a} : \mathcal{A}\models\varphi(R^{(i)},\vec{a})\}$ 在至多 $n^k$ 步后达到的稳定关系。
+
+> [!IMPORTANT] 定理 12.8（Fagin 定理）
+> 有限 $\tau$-结构类 $\mathcal{K}$（在同构下封闭）属于 $\mathsf{NP}$，当且仅当存在一条 $\exists\mathrm{SO}$ 语句 $\Phi$ 使得 $\mathcal{K}=\{\mathcal{A} : \mathcal{A}\models\Phi\}$。简记为 $\mathsf{NP} = \exists\mathrm{SO}$。
+
+**证明.** （$\Leftarrow$）设 $\Phi = \exists P_1\cdots\exists P_s\,\psi$，其中 $P_j$ 元数为 $a_j$，$\psi$ 含 $q$ 个一阶量词。给定论域大小为 $n$ 的结构 $\mathcal{A}$，非确定图灵机只需猜出各 $P_j\subseteq A^{a_j}$ 的真值表（总长 $\sum n^{a_j}=\operatorname{poly}(n)$ 比特），随后通过 $q$ 层嵌套枚举检验固定一阶公式 $\psi$ 是否在 $(\mathcal{A},P_1,\dots,P_s)$ 上成立，耗时 $O(n^q)$。故 $\mathcal{K}\in\mathsf{NP}$。
+
+（$\Rightarrow$）设 $\mathcal{K}\in\mathsf{NP}$ 由单带非确定机 $M$ 在时间 $n^k - 1$ 内判定（$n=|A|\ge 2$；$n=1$ 的有限情形单列处理）。利用存在二阶量词，先存在量化一个二元关系 $<$ 并用一阶句 $\psi_{\mathrm{ord}}(<)$ 断言 $<$ 是论域 $A$ 上的严格线性序（反自反、传递、完全）。该线序在 $k$-元组 $A^k$ 上通过字典序诱导出 $[0, n^k-1]$ 的一阶可定义编号（零元 $\vec{0}$、末元 $\vec{m}$ 与后继谓词 $\mathrm{Succ}(\vec{u},\vec{v})$ 均可由固定 $\mathrm{FO}$ 公式写出）。
+
+接着仿照 Cook–Levin 格局表（定理 12.4），对扩展符号集 $C$ 中的每个符号 $s$ 存在量化一个 $2k$-元关系 $T_s(\vec{t},\vec{p})$，解释为“时刻 $\vec{t}\in A^k$、带格 $\vec{p}\in A^k$ 填入符号 $s$”。现在四项格局表合法性条件全部可写为固定 $\mathrm{FO}$ 语句：
+
+- $\forall\vec{t}\,\forall\vec{p}$ 每格恰属唯一一个 $T_s$；
+- $\vec{t}=\vec{0}$ 时初行按线序 $<$ 精确编码输入结构 $\mathcal{A}$ 的关系真值表；
+- 对所有 $\mathrm{Succ}(\vec{t},\vec{t}')$ 及相邻三格 $\mathrm{Succ}(\vec{p}_1,\vec{p}_2)\land\mathrm{Succ}(\vec{p}_2,\vec{p}_3)$，禁止全部非法 $2\times 3$ 窗口；
+- $\exists\vec{p}$ 在末行 $\vec{m}$ 满足某接受符 $T_{(q_{\mathrm{acc}},a)}(\vec{m},\vec{p})$。
+
+将上述二阶存在量词与一阶合取封装即得 $\Phi\in\exists\mathrm{SO}$ 精确刻画 $\mathcal{K}$。 $\blacksquare$
+
+> **注 12.9（Immerman–Vardi 定理与顺序的微妙角色）**：
+Fagin 定理无需输入自带线序（因 $\exists\mathrm{SO}$ 可以自己猜出一个线序）。然而在多项式时间层面，**Immerman–Vardi 定理**表明：在*自带内置线性序*的有限结构上，$\mathsf{P} = \mathrm{FO}(\mathrm{LFP})$；若撤去内置线序，无序 $\mathrm{FO}(\mathrm{LFP})$ 甚至无法表达“集合基数为偶数”这一平凡 $\mathsf{P}$ 性质！这也使逻辑层面重写 $\mathsf{P}\stackrel{?}{=}\mathsf{NP}$ 等价于问有序结构上 $\mathrm{FO}(\mathrm{LFP})\stackrel{?}{=}\exists\mathrm{SO}$。
+
+## 12.3 $\mathsf{L},\mathsf{NL},\mathsf{PSPACE}$、Savitch/Immerman–Szelepcsényi 定理与 $\mathsf{PH}$
+
+将目光转向空间受限计算与量词交替层级，我们首先定义对数空间类与多项式层级。
+
+> [!NOTE] 定义 12.10（对数空间类 $\mathsf{L},\mathsf{NL}$ 与多项式层级 $\mathsf{PH}$）
+> 1. 定义确定与非确定对数空间类 $\mathsf{L}:=\mathsf{DSPACE}(\log n)$、$\mathsf{NL}:=\mathsf{NSPACE}(\log n)$。有向图可达性问题 $\mathrm{PATH}:=\{\langle G,s,t\rangle : G\text{ 存在从 }s\text{ 到 }t\text{ 的有向路径}\}$ 是 $\mathsf{NL}$-完全问题（在对数空间归约下）。
+> 2. 对每个 $k\ge 1$，语言 $L\in\Sigma_k^{\mathsf{P}}$ 当且仅当存在多项式 $p$ 与多项式时间判定器 $V$，使得
+>
+> $$
+> x\in L \iff \exists y_1\,\forall y_2\,\cdots\,Q_k y_k\ V(x,y_1,\dots,y_k)=1
+> $$
+>
+>   （所有 $y_i\in\{0,1\}^{p(|x|)}$，存在量词与**全称量词**交替 $k$ 层）。对偶地，令 $\Pi_k^{\mathsf{P}}:=\{\overline{L} : L\in\Sigma_k^{\mathsf{P}}\}$（以 $\forall y_1$ 起首），特别 $\Sigma_1^{\mathsf{P}}=\mathsf{NP}$、$\Pi_1^{\mathsf{P}}=\mathsf{coNP}$。定义**多项式层级** $\mathsf{PH} := \bigcup_{k\ge 1} \Sigma_k^{\mathsf{P}}$。
+
+时间资源下确定与非确定之差（$\mathsf{P}\stackrel{?}{=}\mathsf{NP}$）迄今悬而未决，而空间资源下二者至多相差平方！其奥秘在于空间可沿递归分支擦除复用。
+
+> [!IMPORTANT] 定理 12.11（Savitch 定理）
+> 对任意空间可构造的函数 $s(n)\ge\log n$，有
+>
+> $$
+> \mathsf{NSPACE}(s(n)) \subseteq \mathsf{DSPACE}\bigl(s(n)^2\bigr).
+> $$
+>
+> 特别地，$\mathsf{NL}\subseteq\mathsf{DSPACE}(\log^2 n)$ 且 $\mathsf{NPSPACE}=\mathsf{PSPACE}$。
+
+**证明.** 设非确定机 $M$ 在 $s(n)$ 空间内判定语言 $L$。对输入 $x$（$|x|=n$），格局编码长度为 $O(s(n))$，故配置图 $G_{M,x}$ 的顶点数 $N\le 2^{c s(n)}$（常数 $c$ 仅依赖 $M$）。不妨在机器停机前清空工作带并移头归零，使 $G_{M,x}$ 存在唯一的**接受配置** $c_{\mathrm{acc}}$（一般情形只需在最外层枚举全部接受配置）。若从初格局 $c_{\mathrm{start}}$ 可达 $c_{\mathrm{acc}}$，消去环路后存在长度不超过 $N-1 < 2^{\lceil c s(n)\rceil}$ 的简单路径。
+
+定义确定性递归过程 $\mathrm{Reach}(u,v,k)$，判定 $G_{M,x}$ 中是否存在从 $u$ 到 $v$ 长度*至多* $2^k$ 步的有向路径：
+
+- **基例 $k=0$**：检查 $u=v$ 或 $(u,v)$ 为 $M$ 的合法单步转移（仅需 $O(s(n))$ 空间）。
+- **中点二分 $k\ge 1$**：顺序枚举 $G_{M,x}$ 中的全部可能格局 $w$（长 $O(s(n))$ 比特），先调用 $\mathrm{Reach}(u,w,k-1)$；待其返回后*回收并复用同一块工作带空间*再调用 $\mathrm{Reach}(w,v,k-1)$。若对某个 $w$ 两半均返回真，则输出真；遍历完所有 $w$ 仍无匹配则输出假。
+
+调用 $\mathrm{Reach}(c_{\mathrm{start}},c_{\mathrm{acc}},\lceil c s(n)\rceil)$ 即可正确判定 $x\in L$。因两半调用串行复用空间，任意时刻递归栈深度至多为 $\lceil c s(n)\rceil+1$，每层仅保留当前 $(u,v,w,k)$ 占 $O(s(n))$ 格，故总空间严格为 $O(s(n)^2)$。 $\blacksquare$
+
+更令人惊叹的是，非确定空间类竟然对补运算完全封闭——只需用对数空间便能为“图中无路可达”提供可验证证书。
+
+> [!IMPORTANT] 定理 12.12（Immerman–Szelepcsényi 定理）
+> 对任意空间可构造的 $s(n)\ge\log n$，有 $\mathsf{NSPACE}(s(n))=\mathsf{coNSPACE}(s(n))$；特别地，$\mathsf{NL}=\mathsf{coNL}$。
+
+**证明.** 因 $\mathrm{PATH}$ 是 $\mathsf{NL}$-完全的（一般 $s(n)$ 情形只需直接作用于顶点数 $N\le 2^{O(s(n))}$ 的配置图 $G_{M,x}$），证 $\overline{\mathrm{PATH}}\in\mathsf{NL}$ 即足。给定 $n$ 顶点有向图 $G=(V,E)$（设 $V=\{1,\dots,n\}$）及起终点 $s,t$，对 $0\le i\le n-1$ 定义距 $s$ 至多 $i$ 步可达的顶点集 $C_i:=\{v\in V : \operatorname{dist}_G(s,v)\le i\}$，并记 $c_i:=|C_i|$。显然 $c_0=1$，且 $t$ 不可达当且仅当 $t\notin C_{n-1}$。我们用**归纳计数**（inductive counting）在对数空间内逐步算出精确值 $c_0,c_1,\dots,c_{n-1}$：
+
+1. **验证 $u\in C_i$ 的非确定子程**：从 $v_0=s$ 开始最多猜 $i$ 步沿边前移，每步只记当前点与步数计数器（$O(\log n)$ 空间），若到达 $u$ 则通过。
+2. **已知精确值 $c_i$，验证 $v\notin C_{i+1}$**：维护计数器 $\mathrm{seen}\leftarrow 0$，按升序确定性遍历每个顶点 $u=1,\dots,n$：非确定猜测 $u\in C_i$ 否；若猜是，则调用子程 1 核验 $u\in C_i$（验证失败则当前分支立即拒绝），令 $\mathrm{seen}\leftarrow\mathrm{seen}+1$，同时检查是否 $u=v$ 或 $(u,v)\in E$（若是则 $v\in C_{i+1}$，立即拒绝）。扫完所有 $u$ 后，检查是否恰有 $\mathrm{seen}=c_i$，否则拒绝。
+
+  *可靠性分析*：因不存在针对 $u\notin C_i$ 的合法路径，任何分支都不可能产生假阳性，故 $\mathrm{seen}\le c_i$；若分支漏掉哪怕一个真正的 $u\in C_i$，则最终 $\mathrm{seen} < c_i$ 被拒绝！因此*凡能通过的分支必然不重不漏地枚举了全部 $C_i$ 顶点*，且确认 $v$ 既不在 $C_i$ 中也无来自 $C_i$ 的入边，严格证实 $v\notin C_{i+1}$。
+3. **由 $c_i$ 计算 $c_{i+1}$**：置 $c_{\mathrm{next}}\leftarrow 0$，确定性遍历 $v=1,\dots,n$：非确定猜测 $v\in C_{i+1}$ 否；若猜是则用子程 1 核验 $v\in C_{i+1}$ 并令 $c_{\mathrm{next}}\leftarrow c_{\mathrm{next}}+1$，若猜否则调用子程 2 核验 $v\notin C_{i+1}$。全部 $v$ 通过后输出 $c_{i+1}=c_{\mathrm{next}}$。
+
+从 $c_0=1$ 出发循环迭代步骤 3 共 $n-1$ 轮求得 $c_{n-1}$，最后再用步骤 2 的无边检查版（给定 $c_{n-1}$ 扫遍全部 $u\in C_{n-1}$ 确认 $u\neq t$）核验 $t\notin C_{n-1}$。全过程任意时刻仅需常数个顶点索引与计数器，总工作空间 $O(\log n)$，且存在接受分支当且仅当 $t$ 不可达。 $\blacksquare$
+
+若将多项式层级 $\mathsf{PH}$ 的常数层交替放宽为多项式层交替，便得到完全刻画 $\mathsf{PSPACE}$ 的经典完全问题。
+
+> [!IMPORTANT] 定理 12.13（$\mathrm{TQBF}$ 的 $\mathsf{PSPACE}$-完全性）
+> 真量化布尔公式语言
+>
+> $$
+> \mathrm{TQBF} := \bigl\{\psi = Q_1 x_1\,Q_2 x_2\cdots Q_n x_n\,\phi(x_1,\dots,x_n) : \psi\text{ 为真}\bigr\}
+> $$
+>
+> （其中 $Q_i\in\{\exists,\forall\}$，$\phi$ 为无量词布尔公式）是 $\mathsf{PSPACE}$-完全的。
+
+**证明.** **成员性 $\mathrm{TQBF}\in\mathsf{PSPACE}$**：设计递归求值器 $\mathrm{Eval}(\psi)$，在全局共享的 $n$ 位部分赋值数组上执行深度优先遍历。对当前最外层变元 $x_i$，依次赋 $x_i=0$ 递归求解（收回空间仅保留 $1$ 位返回值），再赋 $x_i=1$ 递归求解，最后按 $Q_i=\exists$ 取逻辑或、$Q_i=\forall$ 取逻辑与。无量词基例耗时与空间均线性于 $|\phi|$，总空间 $O(n+|\phi|)$。
+
+**困难性 $L\le_p\mathrm{TQBF}$**：设 $L\in\mathsf{DSPACE}(s(n))$ 由确定机 $M$ 判定，$s(n)=\operatorname{poly}(n)$。输入 $x$ 的配置图 $G_{M,x}$ 格局编为 $m=O(s(n))$ 比特串。如 Cook–Levin 局部窗口构造，易得多项式大小无量词公式 $\psi_0(C,C')$ 当且仅当 $C=C'$ 或 $C\to C'$ 为一步合法转移。我们希望递归构造量词公式 $\psi_k(C,C')$ 表示“$C$ 在至多 $2^k$ 步内可达 $C'$”，最终令 $\psi:=\psi_m(C_{\mathrm{start}},C_{\mathrm{acc}})$。
+
+若直接模仿 Savitch 写成 $\exists C''(\psi_{k-1}(C,C'')\land\psi_{k-1}(C'',C'))$，公式规模每层翻倍，导致 $|\psi_m|=\Omega(2^m)$ 指数爆炸！化解之道正是利用全称量词合并两份递归调用：
+
+$$
+
+\begin{aligned}
+  \psi_k(C,C') &:= \exists C''\,\forall D_1\,\forall D_2\,\Bigl[
+    \bigl((D_1=C\land D_2=C'') \\
+    &\quad \lor (D_1=C''\land D_2=C')\bigr) \to \psi_{k-1}(D_1,D_2)\Bigr].
+\end{aligned}
+$$
+
+这里 $D_1=C$ 是 $\bigwedge_{j=1}^m (D_{1,j}\leftrightarrow C_j)$ 的简写。直接检查逻辑等价性：(定理 12.13) 要求对选定的中点 $C''$，不论 $(D_1,D_2)$ 取 $(C,C'')$ 还是 $(C'',C')$，均须满足 $\psi_{k-1}(D_1,D_2)$。由于 $\psi_{k-1}$ 仅出现*一次*，每层仅增加 $O(m)$ 符号，故总规模 $|\psi_m|=O(m^2)=O(s(n)^2)$，多项式时间即可化为前束范式并完成归约。 $\blacksquare$
+
+> [!IMPORTANT] 命题 12.14（$\mathsf{PH}$ 坍缩准则与经典复杂度包含链）
+> 若存在整数 $k\ge 1$ 使 $\Sigma_k^{\mathsf{P}}=\Pi_k^{\mathsf{P}}$（特别地，若 $\mathsf{P}=\mathsf{NP}$ 或 $\mathsf{NP}=\mathsf{coNP}$），则多项式层级坍缩至第 $k$ 层：$\mathsf{PH}=\Sigma_k^{\mathsf{P}}$。此外恒成立总体包含链
+>
+> $$
+> \mathsf{L} \subseteq \mathsf{NL} = \mathsf{coNL} \subseteq \mathsf{P} \subseteq \mathsf{NP} \subseteq \mathsf{PH} \subseteq \mathsf{PSPACE} = \mathsf{NPSPACE} \subseteq \mathsf{EXP}.
+> $$
+
+**证明.** 设 $\Sigma_k^{\mathsf{P}}=\Pi_k^{\mathsf{P}}$。对任意 $L\in\Sigma_{k+1}^{\mathsf{P}}$，存在多项式判定器 $V$ 使 $x\in L\iff \exists y_1\,\forall y_2\cdots Q_{k+1} y_{k+1}\,V(x,y_1,\dots,y_{k+1})=1$。将内层 $k$ 个交替量词视作关于配对 $(x,y_1)$ 的语言 $L'\in\Pi_k^{\mathsf{P}}$；由假设 $L'\in\Sigma_k^{\mathsf{P}}$，故内层可改写为 $\exists z_1\,\forall z_2\cdots Q'_k z_k\,V'(x,y_1,z_1,\dots,z_k)=1$。将相邻两个存在量词 $\exists y_1\,\exists z_1$ 合并为单个多项式长度存在量词 $\exists(y_1,z_1)$，立得 $L\in\Sigma_k^{\mathsf{P}}$。取补即得 $\Pi_{k+1}^{\mathsf{P}}=\Sigma_k^{\mathsf{P}}$，对 $j\ge k$ 归纳立知 $\mathsf{PH}=\Sigma_k^{\mathsf{P}}$。
+
+包含链中，$\mathsf{NL}\subseteq\mathsf{P}$ 来自在 $N=\operatorname{poly}(n)$ 顶点的配置图上作多项式时间 BFS；$\mathsf{PH}\subseteq\mathsf{PSPACE}$ 来自将常数层交替视为 $\mathrm{TQBF}$ 的特例；$\mathsf{PSPACE}\subseteq\mathsf{EXP}$ 来自配置图至多 $2^{\operatorname{poly}(n)}$ 个顶点；其余包含已由定义与定理 12.11、定理 12.12 证毕。 $\blacksquare$
+
+尽管 $\mathrm{SAT}$ 在最坏情形下是 $\mathsf{NP}$-完全的，现代工业级 SAT 求解器却借由**冲突驱动子句学习**（CDCL）在百万变元实例上屡创奇迹。下面通过一个小型手算算例透视其核心引擎 1-UIP 学习与非时序回跳。
+
+#### 例 12.15（CDCL 的 1-UIP 冲突归结与非时序回跳）
+
+考察四个子句：$C_1=(\neg p\lor u)$，$C_2=(\neg p\lor v)$，$C_3=(\neg u\lor\neg v\lor\neg q)$，$C_4=(r\lor s)$。
+
+1. 第 $1$ 决策层决定 $q=1$；第 $2$ 决策层决定 $r=1$（满足 $C_4$）；第 $3$ 决策层决定 $p=1$。
+2. 在第 $3$ 层，单元传播由 $C_1$ 迫使 $u=1$（理由 $C_1$）、由 $C_2$ 迫使 $v=1$（理由 $C_2$），随即 $C_3$ 的三个文字全假，触发冲突。
+3. **1-UIP 冲突归结**：当前第 $3$ 层文字有 $u,v,p$。将冲突子句 $C_3=(\neg u\lor\neg v\lor\neg q)$ 先与 $v$ 的理由 $C_2=(\neg p\lor v)$ 归结消去 $v$，得 $(\neg u\lor\neg q\lor\neg p)$；再与 $u$ 的理由 $C_1=(\neg p\lor u)$ 归结消去 $u$ 并去重，得
+
+$$
+C_{\mathrm{learn}} = (\neg q \lor \neg p).
+$$
+
+  此时 $C_{\mathrm{learn}}$ 中仅剩*唯一*一个当前层（第 $3$ 层）文字 $\neg p$（称 $p$ 为第一唯一蕴含点 1-UIP），其余文字最高所在层为第 $1$ 层（$\neg q$）。
+4. **非时序回跳**：将 $C_{\mathrm{learn}}$ 加入子句库后，直接回跳至第 $1$ 层（彻底跳过无关的第 $2$ 层决策 $r=1$），此时 $q=1$ 立即令 $C_{\mathrm{learn}}$ 成为单元子句并断言 $p=0$，无需穷举 $r$ 的另一分支！
+
+> [!WARNING] 伪多项式陷阱与归约方向混淆
+> 1. **将伪多项式时间误当多项式时间**：对例 12.6 的 $\mathrm{SUBSET\text{-}SUM}$，按目标和 $W$ 建表的动态规划耗时 $O(nW)$。但输入中 $W$ 采用二进制编码，仅占 $b=\lceil\log_2(W+1)\rceil$ 位，故 $O(nW)=O(n\cdot 2^b)$ 相对于输入位长仍是*指数时间*，绝不意味着 $\mathsf{P}=\mathsf{NP}$。
+> 2. **颠倒归约方向或遗漏规模控制**：欲证新问题 $B$ 为 $\mathsf{NP}$-困难，必须构造*已知完全问题 $\le_p B$*（如 $\mathrm{3SAT}\le_p B$），而非反向将 $B$ 归约至 $\mathrm{3SAT}$；此外如定理 12.13 所示，即便逻辑等价，归约输出公式的位长也必须严格受控于输入的多项式。
+
+## 12.4 算法镜像：Rust 迷你 CDCL SAT 求解器与鸽笼原理实证
+
+本节用零外部依赖的 Rust 2021 实现一台完整的迷你 CDCL SAT 求解器，集成三大现代 SAT 核心机制：
+
+1. **两监视文字（2WL）单元传播**：每条长度 $\ge 2$ 的子句仅监视其前两个文字 `cl[0], cl[1]`；仅当被监视文字置假时才扫描该子句尝试迁移监视指针，避免回溯时维护监视链表。
+2. **1-UIP 冲突分析与子句学习**：从冲突子句沿赋值轨迹 `trail` 逆向归结理由子句，直至当前决策层仅剩单个文字（1-UIP 断言文字），将其置于学习子句首位，次高层文字置于次位。
+3. **非时序回跳**：依据次高层文字直接回跳至对应决策层并立即传播断言文字。
+
+随后在两类经典基准上实测：将 Petersen 图与 $K_4$ 归约为 $3$-着色 SAT 实例验证可满足/不可满足性，并对鸽笼原理 $\mathrm{PHP}_n^{n+1}$（$n=3,4,5,6$）作 UNSAT 验证并观测冲突数与学习子句数的急剧增长。
+
+### Rust 迷你 CDCL SAT 求解器（2WL + 1-UIP + 非时序回跳）
+
+```rust
+struct Cdcl {
+    n: usize,
+    clauses: Vec<Vec<usize>>,
+    watches: Vec<Vec<usize>>,
+    val: Vec<i8>,             // -1 未赋, 0 假, 1 真
+    level: Vec<usize>,
+    reason: Vec<Option<usize>>,
+    trail: Vec<usize>,
+    trail_lim: Vec<usize>,
+    qhead: usize,
+    unsat: bool,
+    decisions: usize,
+    conflicts: usize,
+}
+
+impl Cdcl {
+    fn new(n: usize) -> Self {
+        Self {
+            n, clauses: vec![], watches: vec![vec![]; 2 * n],
+            val: vec![-1; n], level: vec![0; n],
+            reason: vec![None; n], trail: vec![],
+            trail_lim: vec![], qhead: 0, unsat: false,
+            decisions: 0, conflicts: 0,
+        }
+    }
+
+    fn lval(&self, lit: usize) -> i8 {
+        let v = self.val[lit >> 1];
+        if v < 0 { -1 } else { v ^ ((lit & 1) as i8) }
+    }
+
+    fn enqueue(&mut self, lit: usize, rsn: Option<usize>) {
+        let v = lit >> 1;
+        self.val[v] = if lit & 1 == 0 { 1 } else { 0 };
+        self.level[v] = self.trail_lim.len();
+        self.reason[v] = rsn;
+        self.trail.push(lit);
+    }
+
+    fn add_clause(&mut self, mut cl: Vec<usize>) {
+        cl.sort_unstable();
+        cl.dedup();
+        for w in cl.windows(2) {
+            if (w[0] ^ 1) == w[1] { return; } // 永真重言式
+        }
+        if cl.is_empty() { self.unsat = true; return; }
+        if cl.len() == 1 {
+            let lv = self.lval(cl[0]);
+            if lv == 0 { self.unsat = true; }
+            else if lv < 0 { self.enqueue(cl[0], None); }
+            return;
+        }
+        let ci = self.clauses.len();
+        self.watches[cl[0]].push(ci);
+        self.watches[cl[1]].push(ci);
+        self.clauses.push(cl);
+    }
+
+    // 两监视文字单元传播, 冲突时返回冲突子句编号
+    fn propagate(&mut self) -> Option<usize> {
+        while self.qhead < self.trail.len() {
+            let flit = self.trail[self.qhead] ^ 1;
+            self.qhead += 1;
+            let wlist =
+                std::mem::take(&mut self.watches[flit]);
+            for i in 0..wlist.len() {
+                let ci = wlist[i];
+                if self.clauses[ci][0] == flit {
+                    self.clauses[ci].swap(0, 1);
+                }
+                let first = self.clauses[ci][0];
+                if self.lval(first) == 1 {
+                    self.watches[flit].push(ci);
+                    continue;
+                }
+                let mut moved = false;
+                for k in 2..self.clauses[ci].len() {
+                    if self.lval(self.clauses[ci][k]) != 0 {
+                        self.clauses[ci].swap(1, k);
+                        let nw = self.clauses[ci][1];
+                        self.watches[nw].push(ci);
+                        moved = true;
+                        break;
+                    }
+                }
+                if moved { continue; }
+                self.watches[flit].push(ci);
+                if self.lval(first) == 0 {
+                    for &rem in &wlist[i + 1..] {
+                        self.watches[flit].push(rem);
+                    }
+                    self.qhead = self.trail.len();
+                    return Some(ci);
+                }
+                self.enqueue(first, Some(ci));
+            }
+        }
+        None
+    }
+
+    // 1-UIP 冲突分析: 返回学习子句与非时序回跳层
+    fn analyze(&self, confl: usize) -> (Vec<usize>, usize) {
+        let dl = self.trail_lim.len();
+        let mut seen = vec![false; self.n];
+        let mut learnt = vec![0usize];
+        let mut cnt = 0usize;
+        let mut idx = self.trail.len();
+        let mut cur = confl;
+        let mut p: usize;
+        loop {
+            for &lit in &self.clauses[cur] {
+                let v = lit >> 1;
+                if !seen[v] && self.level[v] > 0 {
+                    seen[v] = true;
+                    if self.level[v] == dl { cnt += 1; }
+                    else { learnt.push(lit); }
+                }
+            }
+            loop {
+                idx -= 1;
+                p = self.trail[idx];
+                if seen[p >> 1] { break; }
+            }
+            cnt -= 1;
+            if cnt == 0 { break; }
+            cur = self.reason[p >> 1].unwrap();
+        }
+        learnt[0] = p ^ 1;
+        if learnt.len() == 1 { return (learnt, 0); }
+        let mut bi = 1usize;
+        for i in 2..learnt.len() {
+            if self.level[learnt[i] >> 1]
+                > self.level[learnt[bi] >> 1]
+            {
+                bi = i;
+            }
+        }
+        learnt.swap(1, bi);
+        let bt = self.level[learnt[1] >> 1];
+        (learnt, bt)
+    }
+
+    fn backtrack(&mut self, target: usize) {
+        while self.trail_lim.len() > target {
+            let lim = self.trail_lim.pop().unwrap();
+            while self.trail.len() > lim {
+                let v = self.trail.pop().unwrap() >> 1;
+                self.val[v] = -1;
+                self.reason[v] = None;
+            }
+        }
+        self.qhead = self.trail.len();
+    }
+
+    fn solve(&mut self) -> bool {
+        if self.unsat { return false; }
+        loop {
+            if let Some(confl) = self.propagate() {
+                self.conflicts += 1;
+                if self.trail_lim.is_empty() { return false; }
+                let (learnt, bt) = self.analyze(confl);
+                self.backtrack(bt);
+                if learnt.len() == 1 {
+                    self.enqueue(learnt[0], None);
+                } else {
+                    let ci = self.clauses.len();
+                    let assert_lit = learnt[0];
+                    self.watches[learnt[0]].push(ci);
+                    self.watches[learnt[1]].push(ci);
+                    self.clauses.push(learnt);
+                    self.enqueue(assert_lit, Some(ci));
+                }
+            } else {
+                let next_v = (0..self.n)
+                    .find(|&v| self.val[v] < 0);
+                match next_v {
+                    None => return true,
+                    Some(v) => {
+                        self.decisions += 1;
+                        self.trail_lim.push(self.trail.len());
+                        self.enqueue(2 * v, None);
+                    }
+                }
+            }
+        }
+    }
+}
+
+fn build_3col(nv: usize, edges: &[(usize, usize)]) -> Cdcl {
+    let mut s = Cdcl::new(3 * nv);
+    let pos = |v: usize, c: usize| 2 * (3 * v + c);
+    for v in 0..nv {
+        s.add_clause(vec![pos(v, 0), pos(v, 1), pos(v, 2)]);
+        for c1 in 0..3 {
+            for c2 in (c1 + 1)..3 {
+                s.add_clause(
+                    vec![pos(v, c1) ^ 1, pos(v, c2) ^ 1],
+                );
+            }
+        }
+    }
+    for &(u, v) in edges {
+        for c in 0..3 {
+            s.add_clause(vec![pos(u, c) ^ 1, pos(v, c) ^ 1]);
+        }
+    }
+    s
+}
+
+fn build_php(holes: usize) -> Cdcl {
+    let pigs = holes + 1;
+    let mut s = Cdcl::new(pigs * holes);
+    let lit = |i: usize, j: usize| 2 * (i * holes + j);
+    for i in 0..pigs {
+        s.add_clause((0..holes).map(|j| lit(i, j)).collect());
+    }
+    for j in 0..holes {
+        for i1 in 0..pigs {
+            for i2 in (i1 + 1)..pigs {
+                s.add_clause(
+                    vec![lit(i1, j) ^ 1, lit(i2, j) ^ 1],
+                );
+            }
+        }
+    }
+    s
+}
+
+fn main() {
+    // 1. Petersen 图 (10 点 15 边) 3-着色 SAT 验证
+    let pet = [
+        (0,1),(1,2),(2,3),(3,4),(4,0),(0,5),(1,6),(2,7),
+        (3,8),(4,9),(5,7),(7,9),(9,6),(6,8),(8,5),
+    ];
+    let mut sp = build_3col(10, &pet);
+    assert!(sp.solve());
+    for &(u, v) in &pet {
+        let cu = (0..3)
+            .find(|&c| sp.val[3 * u + c] == 1).unwrap();
+        let cv = (0..3)
+            .find(|&c| sp.val[3 * v + c] == 1).unwrap();
+        assert_ne!(cu, cv);
+    }
+    println!(
+        "3COL Petersen: SAT (dec={}, conf={})",
+        sp.decisions, sp.conflicts
+    );
+
+    // 2. K4 (4 点 6 边) 3-着色 UNSAT 验证
+    let k4 = [(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)];
+    let mut sk = build_3col(4, &k4);
+    assert!(!sk.solve());
+    println!(
+        "3COL K4: UNSAT (dec={}, conf={})",
+        sk.decisions, sk.conflicts
+    );
+
+    // 3. 鸽笼原理 PHP(n+1 -> n) UNSAT 验证与冲突增长观测
+    for h in 3..=6 {
+        let mut sh = build_php(h);
+        assert!(!sh.solve());
+        println!(
+            "PHP({}->{}): UNSAT (dec={}, conf={})",
+            h + 1, h, sh.decisions, sh.conflicts
+        );
+    }
+}
+```
+
+**实际运行输出与解读**：
+
+```text
+3COL Petersen: SAT (dec=6, conf=0)
+3COL K4: UNSAT (dec=5, conf=6)
+PHP(4->3): UNSAT (dec=8, conf=9)
+PHP(5->4): UNSAT (dec=36, conf=37)
+PHP(6->5): UNSAT (dec=148, conf=149)
+PHP(7->6): UNSAT (dec=589, conf=590)
+```
+
+CDCL 求解器借两监视文字单元传播仅经 $6$ 次决策、零次冲突便求出 Petersen 图的合法 $3$-着色并经逐边校验无误，经 $6$ 次冲突即证伪 $K_4$ 的 $3$-可着色性。更值得深思的是鸽笼原理 $\mathrm{PHP}_n^{n+1}$ 的冲突曲线：$n=3,4,5,6$ 时冲突数从 $9$ 依次飙升至 $37, 149, 590$——每增一洞几乎精确乘以 $4$ 倍！原因并非求解器实现低效，而是 CDCL 每次冲突学习本质上都在生成一条**归结反驳**；第 13 章的 Haken 定理将严格证明，任何针对 $\mathrm{PHP}_n^{n+1}$ 的归结证明都必然付出指数级步数。
+
+> [!NOTE] 多维视角与跨卷贯通：从逻辑归结、计算局部性到证明复杂度与交互证明
+> 本章的资源复杂度与逻辑刻画为后续计算理论诸章奠定了直接枢纽：
+>
+> 1. **逻辑完备性与 SAT 求解**：第 10 章的命题归结完备性确保任何不可满足 CNF 必存在归结反驳；本章 CDCL 通过 2WL 传播与 1-UIP 冲突学习将静态归结规则工程化为高效搜索，同时第 13 章将从证明复杂度角度标定归结系统的指数极限。
+> 2. **从非一致电路到计数与随机证明**：第 13 章将在本章多项式层级 $\mathsf{PH}$ 基础上证明 Karp–Lipton 定理（若 $\mathsf{NP}\subseteq\mathsf{P}/\mathsf{poly}$ 则 $\mathsf{PH}$ 坍缩至 $\Sigma_2^{\mathsf{P}}$）；第 14 章把 $\mathsf{NP}$ 的“存在解”升格为“统计解的个数” $\sharpP$（Toda 定理给出 $\mathsf{PH}\subseteq\mathsf{P}^{\sharpP}$）；第 15 章则通过算术化打破定理 12.3 的相对化障碍，证明 $\mathsf{IP}=\mathsf{PSPACE}$。
 
 ## 本章习题
 
-1. **12.1** **[基础]** 为何 P 包含于 NP？
-2. **12.2** **[基础]** 证明 NP 包含于 PSPACE。
-3. **12.3** **[进阶]** 怎样证明新问题 NP 困难？
-4. **12.4** **[进阶]** 为何基例需允许零步？
-5. **12.5** **[挑战]** 推导中点法的粗略时间上界。
-6. **12.6** **[编程]** 结合“用中点递归判断有向可达性”程序，加入回边后检查反向可达。
+1. **12.1** **[基础]**  证明包含链 $\mathsf{P}\subseteq\mathsf{NP}\cap\mathsf{coNP}\subseteq\mathsf{PSPACE}$；并证明若 $\mathsf{NP}\neq\mathsf{coNP}$，则必有 $\mathsf{P}\neq\mathsf{NP}$。
+2. **12.2** **[基础]**  严格验证例 12.6 中 $\mathrm{3SAT}\le_p\mathrm{SUBSET\text{-}SUM}$ 的归约正确性与多项式时间开销，并解释为何 $\mathrm{SUBSET\text{-}SUM}$ 存在 $O(nW)$ 时间的动态规划算法并不违背 $\mathsf{P}\neq\mathsf{NP}$ 猜想。
+3. **12.3** **[进阶]**  证明有向图可达性问题 $\mathrm{PATH}$ 在对数空间归约下是 $\mathsf{NL}$-完全的；并解释定理 12.11（Savitch 定理）中 $\mathrm{Reach}(u,v,k)$ 的基例 $k=0$ 为何必须允许 $0$ 步（即 $u=v$），再推导中点二分法的确定性最坏时间上界 $2^{O(s(n)^2)}$。
+4. **12.4** **[进阶]**  独立给出命题 12.14 中“若 $\mathsf{NP}=\mathsf{coNP}$ 则 $\mathsf{PH}=\mathsf{NP}$”的完整证明，并进一步证明：若 $\mathsf{P}=\mathsf{PSPACE}$，则对于一切 $k\ge 1$ 均有 $\Sigma_k^{\mathsf{P}}=\Pi_k^{\mathsf{P}}=\mathsf{P}$。
+5. **12.5** **[挑战]**  证明对任意固定整数 $k\ge 1$，有限无向图的“$k$-可着色性”可由一条 $\exists\mathrm{SO}$ 语句定义；再证明“图连通性”不能由任何纯一阶逻辑（$\mathrm{FO}$）语句定义（提示：利用第 10 章一阶逻辑紧致性定理构造含不可达两点的非标准模型），但可在无需内置线序的最小不动点逻辑 $\mathrm{FO}(\mathrm{LFP})$ 中定义。
+6. **12.6** **[编程]**  编写自包含 Rust 2021 程序实现两项空间算法验证：(1) 实现 Savitch 中点递归 `reach(u,v,k)` 并统计递归调用次数，在 $5$ 顶点有向链加入回边 $(4,1)$ 后检验反向可达性与调用树膨胀；(2) 按定理 12.12 模拟 Immerman–Szelepcsényi 归纳计数，在含两个分量（$0\to 1\to 2\to 3\to 1$ 与 $4\to 5$）的有向图上逐轮算出精确可达点数序列 $c_0,\dots,c_5$，认证 $5$ 不可达并与 BFS 交叉核验。

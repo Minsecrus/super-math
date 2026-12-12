@@ -1,56 +1,169 @@
-\section*{第 18 章}
+% ============================================================================
+% 第 18 章习题全解
+% ============================================================================
+\section*{第~18 章\texorpdfstring{\quad}{ }信息论、信源/信道编码与现代纠错码}
 
 \begin{solution}[\ref{ex:ch18-1}]
-\textbf{三位重复码能纠正几位错误？}
+按定义计算 Shannon 熵：
+\[
+  H(X) = -\frac{1}{2}\log\frac{1}{2} - \frac{1}{4}\log\frac{1}{4} - 2\cdot\frac{1}{8}\log\frac{1}{8}
+  = \frac{1}{2} + \frac{2}{4} + \frac{6}{8} = 1.75\text{ bit}.
+\]
+因为每个符号概率均为 $2$ 的负整数幂（二进分布），取 $\ell_i = -\log p_i$ 得码长 $(1,2,3,3)$，对应前缀码如 $\{0, 10, 110, 111\}$，Kraft 和为 $2^{-1}+2^{-2}+2^{-3}+2^{-3}=1$，平均码长 $L = \tfrac12\cdot 1 + \tfrac14\cdot 2 + \tfrac28\cdot 3 = 1.75 = H(X)$。在定理~\ref{thm:ch18-kraft-source} 证明的恒等式 $L-H(X)=D_{\mathrm{KL}}(p\|q)+\log(1/K)$ 中，此时 $K=1$ 且 $q_i=2^{-\ell_i}=p_i$ 使相对熵为零，故精确取等。
 
-最小距离三，半径一的两个球不交，能纠一位。
+对于 $[7,4,3]_2$ 码（$d=3$），由定理~\ref{thm:ch18-bounds}(1)，最多可唯一纠正 $t=\lfloor(3-1)/2\rfloor=1$ 个未知错误，最多可唯一恢复 $d-1=2$ 个已知位置的擦除。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch18-2}]
-\textbf{信源的三个符号概率依次为一半、四分之一、四分之一。求二元前缀码的最短平均码长。}
+(1) 对任意两个不同码字 $c,c'\in C$，因 $C$ 是 $\F_q^n$ 的线性子空间，差向量 $w := c - c'$ 仍属于 $C\setminus\{0\}$，且 $\Delta(c, c') = \Delta(c-c', 0) = \mathrm{wt}(w)$。反之，对任意 $w\in C\setminus\{0\}$，因 $0\in C$ 有 $\mathrm{wt}(w)=\Delta(w,0)$。两边取最小即得 $d(C)=\min_{w\in C\setminus\{0\}}\mathrm{wt}(w)$。
 
-熵为一点五，选码字零、一零、一一达到该值。
+(2) 记 $H$ 的 $n$ 个列向量为 $h_1,\dots,h_n\in\F_q^{n-k}$。一个非零向量 $w=(w_1,\dots,w_n)\in\F_q^n$ 属于 $C=\Ker(H)$，当且仅当 $\sum_{j=1}^n w_j h_j = 0$，这等价于以 $w$ 的支撑集 $\operatorname{supp}(w):=\{j : w_j\neq 0\}$ 为下标的列向量组 $\{h_j : j\in\operatorname{supp}(w)\}$ 线性相关。因此 $C$ 存在重量为 $r$ 的非零码字当且仅当 $H$ 中存在 $r$ 个线性相关的列，取最小正整数 $r$ 即证 $d(C)$ 等于 $H$ 中线性相关列的最小个数。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch18-3}]
-\textbf{证明二元长七、距离三的码至多有十六个码字。}
-
-半径一球大小八，空间共一百二十八个字，相除得十六。
+由 $n=7, d=3$ 得唯一译码半径 $t=\lfloor(3-1)/2\rfloor=1$。二元半径 $1$ 的 Hamming 球体积为 $V_2(7,1)=\binom{7}{0}+\binom{7}{1}=1+7=8$。由定理~\ref{thm:ch18-bounds}(1) 的 Hamming 球装填界，任意（无论是否线性）码满足
+\[
+  |C|\cdot 8 \le 2^7 = 128 \implies |C| \le 16.
+\]
+构造达到等号的 $[7,4,3]_2$ 完美 Hamming 码：令 $H\in\F_2^{3\times 7}$ 的第 $j$ 列（$j=1,\dots,7$）恰为整数 $j$ 的 $3$ 位二进制列表示（全体 $2^3-1=7$ 个互异非零列）：
+\[
+  H = \begin{pmatrix}
+    0 & 0 & 0 & 1 & 1 & 1 & 1 \\
+    0 & 1 & 1 & 0 & 0 & 1 & 1 \\
+    1 & 0 & 1 & 0 & 1 & 0 & 1
+  \end{pmatrix}.
+\]
+显然 $\operatorname{rank}(H)=3$，故 $k=\dim\Ker(H)=4$、$|C|=2^4=16$。任意 $1$ 列非零、任意 $2$ 列互异故两两之和非零，而前 $3$ 列相加为零，由题~\ref{ex:ch18-2}(2) 得 $d(C)=3$。伴随式译码：若接收字 $y=c\oplus e$ 含至多 $1$ 位错误，计算 $s := Hy^\top = Hc^\top \oplus He^\top = He^\top$。若 $s=0$ 则无错；若第 $j$ 位翻转（$e=e_j$），则 $s$ 恰好等于 $H$ 的第 $j$ 列，将其视作二进制整数即可 $O(n)$ 直接定位并翻转第 $j$ 位恢复 $c$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch18-4}]
-\textbf{为何线性码只需搜索非零码字？}
+\textbf{(1) $\mathrm{BSC}_p$}：写 $Y = X\oplus E$，其中噪声 $E\sim\mathrm{Bern}(p)$ 与输入 $X$ 独立。于是条件熵与输入分布无关：
+\[
+  H(Y\mid X) = \sum_{x\in\{0,1\}} p_X(x) H(x\oplus E\mid X=x) = H(E) = h_2(p).
+\]
+因此 $I(X;Y) = H(Y) - H(Y\mid X) = H(Y) - h_2(p) \le \log 2 - h_2(p) = 1 - h_2(p)$。当输入取均匀分布 $X\sim\mathrm{Bern}(1/2)$ 时，输出 $Y$ 亦服从 $\mathrm{Bern}(1/2)$，从而 $H(Y)=1$ 取等，故 $C(\mathrm{BSC}_p)=1-h_2(p)$。
 
-任意两码字的差仍在码中，其重量正是二者距离。
-反过来任一非零字可与零字配对。
+\textbf{(2) $\mathrm{BEC}_\varepsilon$}：设 $\Prob(X=1)=\pi\in[0,1]$，则输入熵 $H(X)=h_2(\pi)$。观察输出 $Y\in\{0,1,\perp\}$：当 $Y\in\{0,1\}$（总概率 $1-\varepsilon$）时，$X$ 被唯一确定，故 $H(X\mid Y=0)=H(X\mid Y=1)=0$；当 $Y=\perp$（概率 $\varepsilon$）时，擦除事件独立于 $X$，后验分布仍与先验相同，故 $H(X\mid Y=\perp)=H(X)$。从而
+\[
+  I(X;Y) = H(X) - H(X\mid Y) = H(X) - \varepsilon H(X) = (1-\varepsilon)h_2(\pi) \le 1-\varepsilon,
+\]
+当且仅当 $\pi=1/2$（均匀输入）时取等，故 $C(\mathrm{BEC}_\varepsilon)=1-\varepsilon$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch18-5}]
-\textbf{证明当 $n\ge k+2t$ 时错误定位法的任意非零解都恢复原多项式。}
+在任意域 $\F_q$ 上由二项式定理直接展开平移多项式（无需特征零或除法）：
+\begin{align*}
+  Q(X+\alpha, Y+\beta)
+  &= \sum_{i,j} c_{i,j} (X+\alpha)^i (Y+\beta)^j \\
+  &= \sum_{i,j} c_{i,j}\sum_{u=0}^i\sum_{v=0}^j \binom{i}{u}\binom{j}{v}\alpha^{i-u}\beta^{j-v} X^u Y^v \\
+  &= \sum_{u,v\ge 0} \Bigl(\sum_{i\ge u,\, j\ge v} \binom{i}{u}\binom{j}{v} c_{i,j}\alpha^{i-u}\beta^{j-v}\Bigr) X^u Y^v,
+\end{align*}
+括号内恰为 Hasse 偏导系数 $Q^{(u,v)}(\alpha,\beta)$，它是关于待定系数 $\{c_{i,j}\}$ 的齐次线性表达式。要求在 $(\alpha,\beta)$ 处以重数 $r$ 消失即对全部 $u+v<r$ 施加 $Q^{(u,v)}(\alpha,\beta)=0$，共 $1+2+\dots+r = \binom{r+1}{2}$ 个线性方程。
 
-约束 $\deg E\le t,\deg Q<k+t$。
-在至少 $n-t$ 个正确位置 $Q-Ef$ 消失，根数不少于 $k+t$，故恒为零。
-若 $E=0$ 也有 $Q=0$，矛盾，所以可以整除。
+现设 $f(\alpha)=\beta$，则 $f(X+\alpha)-\beta$ 是常数项为零的多项式，可写作 $X h(X)$（$h\in\F_q[X]$）。令 $g(X):=Q(X,f(X))$，考察其平移：
+\[
+  g(X+\alpha) = Q\bigl(X+\alpha,\, \beta + X h(X)\bigr)
+  = \sum_{u+v\ge r} Q^{(u,v)}(\alpha,\beta)\, X^{u+v} h(X)^v.
+\]
+由于和式中每项指数均满足 $u+v\ge r$，故 $X^r \mid g(X+\alpha)$；代回 $X\mapsto X-\alpha$ 即证 $(X-\alpha)^r \mid g(X)$。
 
-存在性还可从实际的错误位置说明。
-设错点集为 $S$，取 $E_0(X)=\prod_{i\in S}(X-x_i)$ 和 $Q_0=E_0 f$。
-在错误点，等式两边都因 $E_0$ 为零而消失，在其余点则由 $y_i=f(x_i)$ 成立。
-若错点数少于上限 $t$，用任意次数不超过 $t-|S|$ 的非零多项式同时乘这两个量仍是解，故线性方程的解无需唯一。
-解码时应检查 $Q$ 除以 $E$ 的余数、商的次数以及重新求值后与收到的字相差的位置数，这样才能在输入超出假设时发现不相容。
+参数收益来源：固定单点重数 $r$ 时，约束总数按 $M = n\frac{r(r+1)}{2}$ 增长，而单点贡献给 $g(X)$ 的根数按 $r$ 线性放大。为使待定系数数 $N > \frac{D^2}{2(k-1)} \ge M$，次数界只需取 $D \approx \sqrt{(k-1)nr(r+1)}$；于是所需吻合点数满足
+\[
+  t > \frac{D}{r} \approx \sqrt{(k-1)n\Bigl(1 + \frac{1}{r}\Bigr)} \approx \sqrt{R\Bigl(1+\frac{1}{r}\Bigr)}\,n.
+\]
+当 $r=1$ 时因子 $1+1/r=2$ 给出 $1-\sqrt{2R}$；随着 $r\to\infty$，边界项 $\frac{r(r+1)}{2}$ 与 $\frac{r^2}{2}$ 之比 $1+1/r\to 1$，因子 $2$ 彻底消去，极限可纠错误比例精确趋近 $1-\sqrt{R}$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch18-6}]
-\textbf{结合“枚举五元域上全部一次及常数多项式”程序，删去最后一位后重算距离和码字数。}
-
-把求值范围缩成四个点。
-任意两个不同一次以下多项式至多在一点相同，可选差有一个根，故最小距离三，仍有二十五个码字。
-\end{solution}
+对 $\mathrm{RS}_{17}[16,2]$（$n=16, k=2$），选 $r=1$、加权次数界 $D=5$。满足 $i+(k-1)j = i+j\le 5$ 的单项式共有 $\binom{7}{2}=21 > 16=n$ 个，故 $16\times 21$ 插值矩阵必有至少 $5$ 维非零零空间。只要候选一次多项式 $f$ 与接收字 $y$ 吻合数 $t > D = 5$（即错误数至多 $10$，严格突破唯一译码半径 $e_{\mathrm{uniq}}=7$），就必满足 $Q(X, f(X))\equiv 0$。自包含 Python 程序如下：
 
 \begin{pythoncode}
-from itertools import combinations
-C = {tuple((a*x+b)%5 for x in range(4))
-     for a in range(5) for b in range(5)}
-d = min(sum(i!=j for i,j in zip(a,b))
-        for a,b in combinations(C,2))
-assert (len(C),d)==(25,3)
+import numpy as np
+
+P = 17
+xs = list(range(1, 17))  # 16 evaluation points in GF(17)
+
+def eval_lin(a, b, x):
+    return (a * x + b) % P
+
+def nullspace_vec_mod_p(A):
+    # Return one nonzero vector v with A v = 0 (mod P)
+    m, n = len(A), len(A[0])
+    M = [[x % P for x in row] for row in A]
+    piv_cols = []
+    r = 0
+    for c in range(n):
+        if r == m:
+            break
+        piv = next((i for i in range(r, m) if M[i][c]), None)
+        if piv is None:
+            continue
+        M[r], M[piv] = M[piv], M[r]
+        inv = pow(M[r][c], P - 2, P)
+        M[r] = [x * inv % P for x in M[r]]
+        for i in range(m):
+            if i != r and M[i][c]:
+                f = M[i][c]
+                M[i] = [(x - f * y) % P
+                        for x, y in zip(M[i], M[r])]
+        piv_cols.append(c)
+        r += 1
+    free = next(c for c in range(n) if c not in piv_cols)
+    v = [0] * n
+    v[free] = 1
+    for row_i, pc in enumerate(piv_cols):
+        v[pc] = (-M[row_i][free]) % P
+    return v
+
+# Construct two codewords f1=3x+2, f2=7x+5 (agree at x=12)
+c1 = [eval_lin(3, 2, x) for x in xs]
+c2 = [eval_lin(7, 5, x) for x in xs]
+# Received word y: 7 matches with f1, 8 with f2
+y = [0] * 16
+for idx in range(6):          # 6 points from f1
+    y[idx] = c1[idx]
+for idx in range(6, 14):      # 8 pts from f2 (incl. 11)
+    y[idx] = c2[idx]
+for idx in range(14, 16):     # 2 corrupted points
+    y[idx] = (c1[idx] + 4) % P
+y[11] = c1[11]                # x=12: c1[11]==c2[11]==4
+
+d1 = sum(a != b for a, b in zip(y, c1))
+d2 = sum(a != b for a, b in zip(y, c2))
+assert (d1, d2) == (9, 8)
+
+# Monomials (i, j) with i + j <= 5 (21 vars > 16 eqs)
+monos = [(i, j) for j in range(6) for i in range(6 - j)]
+A = [[pow(x, i, P) * pow(yi, j, P) % P for i, j in monos]
+     for x, yi in zip(xs, y)]
+q_vec = nullspace_vec_mod_p(A)
+assert any(q_vec)
+
+# Extract all f(x)=a*x+b with Q(x, f(x)) == 0 identically
+found = []
+for a in range(P):
+    for b in range(P):
+        # deg Q(x, a*x+b) <= 5, checking 6 points suffices
+        if all(sum(c * pow(x, i, P) *
+                   pow(eval_lin(a, b, x), j, P)
+                   for c, (i, j) in zip(q_vec, monos))
+               % P == 0 for x in range(6)):
+            cw = [eval_lin(a, b, x) for x in xs]
+            errs = sum(u != v for u, v in zip(y, cw))
+            if errs <= 10:
+                found.append((a, b, errs))
+
+assert (3, 2, 9) in found and (7, 5, 8) in found
+print(f"Unique radius=7, Sudan radius=10")
+print(f"Injected errors: d(y,f1)={d1}, d(y,f2)={d2}")
+print(f"Decoded list (a,b,err): {found}")
 \end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+Unique radius=7, Sudan radius=10
+Injected errors: d(y,f1)=9, d(y,f2)=8
+Decoded list (a,b,err): [(3, 2, 9), (7, 5, 8)]
+\end{verbatim}
+尽管接收字 $y$ 与 $f_1(X)=3X+2$ 相差 $9$ 位、与 $f_2(X)=7X+5$ 相差 $8$ 位，均已越过唯一译码上限 $7$，Sudan 插值算法仍在 $16\times 21$ 线性系统零空间中构造出非零 $Q(X,Y)$ 并一次性将 $\{f_1, f_2\}$ 精确提取出来。
+\end{solution}

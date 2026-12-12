@@ -1,60 +1,177 @@
-\section*{第 7 章}
+% ============================================================================
+% 第 7 章习题全解
+% ============================================================================
+\section*{第~7 章\texorpdfstring{\quad}{ }图论算法、网络流与匹配对偶}
 
 \begin{solution}[\ref{ex:ch7-1}]
-\textbf{单链容量为三、五、二，最大流是多少？}
-
-全链送二，末弧割容量二，上下界相同。
+设 $P=(v_0,v_1,\dots,v_k)$ 为从 $v_0$ 到 $v_k$ 的任意有向步行。对重权 $\widetilde{w}(v_j,v_{j+1})=w(v_j,v_{j+1})+h(v_j)-h(v_{j+1})$ 沿路径累加：
+\begin{align*}
+  \widetilde{w}(P)
+  &= \sum_{j=0}^{k-1}\bigl(w(v_j,v_{j+1}) + h(v_j) - h(v_{j+1})\bigr) \\
+  &= w(P) + \sum_{j=0}^{k-1} h(v_j) - \sum_{j=1}^{k} h(v_j)
+   = w(P) + h(v_0) - h(v_k).
+\end{align*}
+因此重权与原权之差 $h(v_0)-h(v_k)$ 仅取决于起点 $v_0$ 与终点 $v_k$，不改变任意起终点对之间最短路的先后次序。特别地，当 $P=C$ 为有向环时，有 $v_k=v_0$，于是 $h(v_0)-h(v_k)=0$，故 $\widetilde{w}(C)=w(C)$，所有有向环的权值严格不变。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch7-2}]
-\textbf{势重权是否改变环权？}
+考察网络顶点集 $V=\{s,a,b,t\}$ 与全部 $5$ 条弧：$(s,a):3$、$(s,b):4$、$(a,b):5$、$(b,a):4$、$(b,t):2$。直接构造可行流：沿路径 $s\to b\to t$ 送流 $2$，其余弧流为 $0$，得可行流值 $|f|=2$。
 
-每个顶点势一正一负恰相消，环权不变。
+另一方面，取 $s$-$t$ 割 $S=\{s,a,b\}$、$T=\{t\}$。从 $S$ 指向 $T$ 的唯一出割弧为 $(b,t)$，其容量为 $c(S,T)=c(b,t)=2$；且不存在从 $T$ 指向 $S$ 的入割弧。由引理~\ref{lem:ch7-weak-duality}，任意可行流的值均不超过 $c(S,T)=2$，而上述流满足唯一出割弧 $(b,t)$ 饱和（$f(b,t)=2=c(b,t)$）、入割流为 $0$，等号条件精确成立。因此最大流值与最小割容量均为 $2$（新增弧 $(s,b)$ 与 $(b,a)$ 并未拓宽汇点 $t$ 的入度瓶颈）。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch7-3}]
-\textbf{证明任意匹配不大于任意点覆盖。}
+由于每条边恰连接 $L$ 与 $R$ 各一个顶点，按两端分别统计度数和得 $d|L|=|E|=d|R|$；因 $d\ge 1$，故 $|L|=|R|$。
 
-每条匹配边至少选一个覆盖点，匹配边不交，所选点彼此不同。
+任取非空子集 $U\subseteq L$，考察与 $U$ 关联的全部边：一端落在 $U$ 中的边恰有 $d|U|$ 条，且这些边的另一端全部落入邻域 $N(U)\subseteq R$。由于 $N(U)$ 中每个顶点的度数皆为 $d$，与 $N(U)$ 关联的总边数恰为 $d|N(U)|$，其中必包含所有与 $U$ 关联的边，故
+\[
+  d|U| \le d|N(U)| \implies |N(U)| \ge |U|.
+\]
+由定理~\ref{thm:ch7-konig-hall}(2)（Hall 婚配定理），$G$ 必存在覆盖全部左侧顶点（因 $|L|=|R|$ 即覆盖全图）的完美匹配 $M_1$。
+
+对度数 $d\ge 1$ 作归纳：从 $G$ 中删去 $M_1$ 的全部边后，每个顶点的度数恰减 $1$，所得子图 $G-M_1$ 是 $(d-1)$-正则二分图。当 $d=1$ 时 $G=M_1$ 结论已成；当 $d\ge 2$ 时由归纳假设 $G-M_1$ 可分解为 $d-1$ 个两两不相交的完美匹配 $M_2,\dots,M_d$，并入 $M_1$ 即得 $G$ 的 $d$-完美匹配分解。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch7-4}]
-\textbf{给出 Hall 条件失效的最小非平凡例子，要求左点均有邻居。}
+记 $f_0, f_1, \dots$ 为 Edmonds--Karp 每次沿剩余图最短 $s$-$t$ 路增广后的流序列，对应最短弧数距离记作 $\ell_k(v):=\dist_{G_{f_k}}(s,v)$。由引理~\ref{lem:ch7-level-mono}(1)，对任意顶点 $v\in V$，距离序列 $\ell_k(v)$ 关于 $k$ 单调不减。
 
-两左点共享唯一右点。
-单点均可匹配，两点的邻集只有一点，亏缺一。
+固定一条有向弧 $(u,v)$，假设它在第 $k$ 次增广中首次（或某次）成为最短增广路的瓶颈弧。此时 $(u,v)$ 位于分层图 $L_{f_k}$ 中，故
+\[
+  \ell_k(v) = \ell_k(u) + 1.
+\]
+该次增广后 $(u,v)$ 饱和，从剩余网络中消失。若 $(u,v)$ 在之后的某第 $j>k$ 次增广中再次成为瓶颈弧，它必先在某个中间时刻 $i$（$k<i<j$）重新进入剩余网络——而唯一能令 $(u,v)$ 重现的操作，是第 $i$ 次最短增广路使用了其反向弧 $(v,u)$！于是在第 $i$ 轮有 $\ell_i(u)=\ell_i(v)+1$。结合距离单调不减性得
+\[
+  \ell_j(u) \ge \ell_i(u) = \ell_i(v) + 1 \ge \ell_k(v) + 1 = \ell_k(u) + 2.
+\]
+可见 $(u,v)$ 连续两次成为瓶颈之间，$\ell(u)$ 至少严格增大 $2$。由于除源点外任意可达顶点在无环简单路上的距离满足 $0\le \ell(u)\le |V|-2$（且最后一步 $v$ 必满足 $\ell(v)\le |V|-1$），故每条弧成为瓶颈的次数至多为 $\lfloor (|V|-1)/2\rfloor + 1 \le |V|/2$（对全部 $2|E|$ 条正反向潜在弧计数，总瓶颈事件至多 $|V||E|$ 次）。因每次增广至少饱和 $1$ 条瓶颈弧，总增广轮数为 $O(VE)$；每轮 BFS 找最短路耗时 $O(E)$，故总时间复杂度为 $O(VE^2)$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch7-5}]
-\textbf{证明二部图中最大匹配留下的左点数恰等于最大亏缺。}
+设 $G=(V,E)$ 为无桥 $3$-正则简单图。先验 $3|V|=2|E|$ 表明 $|V|$ 必为偶数。欲由定理~\ref{thm:ch7-tutte-berge} 的 Tutte $1$-因子条件证 $G$ 存在完美匹配，只需对任意子集 $U\subseteq V$ 证明 $o(G-U)\le |U|$。
 
-固定割内左集 $U$，割内右集最省选 $N(U)$，容量为 $|L|-|U|+|N(U)|$。
-最小化并从 $|L|$ 减去即得 $\max_U(|U|-|N(U)|)$。
+设 $K$ 是 $G-U$ 的任意一个奇数阶连通分量（$|V(K)|$ 为奇数），记 $m_K:=|\partial_G(V(K))|$ 为连接 $K$ 与 $U$ 的跨割边数。在 $K$ 内部对所有顶点的原图度数求和：
+\[
+  3|V(K)| = \sum_{v\in V(K)} \deg_G(v) = 2|E(K)| + m_K.
+\]
+因为 $3|V(K)|$ 为奇数而 $2|E(K)|$ 为偶数，故 $m_K$ 必为\textbf{奇数}。此外，$m_K\neq 1$（若 $m_K=1$，则该唯一跨割边删去后将使 $K$ 与其余部分断开，它必是 $G$ 的一条桥，与 $G$ 无桥矛盾！）；且若 $U\neq\emptyset$ 且 $G$ 连通，亦有 $m_K\neq 0$（若 $U=\emptyset$，则 $G$ 的每个连通分量也是无桥 $3$-正则图，顶点数均为偶数，故 $o(G)=0\le |\emptyset|$ 直接成立）。从而对每个奇分量 $K$ 均有 $m_K\ge 3$。
 
-例如左侧有 $a,b,c,d$，其中 $a,b,c$ 只能去岗位 $1,2$，而 $d$ 可去 $2,3$。
-选前三人作 $U$ 有亏缺一，故匹配至多三条。
-安排 $a$ 到 $1$、$b$ 到 $2$、$d$ 到 $3$ 就达到界。
-这个构造同时给出了两个独立可查的证书。
-还须说明割的选择为何不遗漏更优方案。
-把所有左点排在汇侧就有容量 $|L|$ 的割，故最小割不会切过容量大于总点数的中间弧。
-一旦选定 $U$，其邻点都必须留在源侧，其余右点留在源侧只会增加费用。
+对 $G-U$ 的全部 $o(G-U)$ 个奇分量求和，这些跨割边全部射入 $U$，而 $U$ 中每个顶点的度数仅为 $3$，故
+\[
+  3\,o(G-U) \le \sum_{K\text{ 奇分量}} m_K \le \sum_{u\in U} \deg_G(u) = 3|U|.
+\]
+两边除以 $3$ 即得 $o(G-U)\le |U|$。由 Tutte--Berge 公式，$G$ 必存在完美匹配。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch7-6}]
-\textbf{结合“对两份工作执行交替改派”程序，加入第三人也只做第一份工作，记录失败原因。}
+构造含负权边但无负环的 $5$-顶点有向图，调用 Bellman--Ford 求势能 $h$ 并验证全部重权边 $\widetilde{w}(u,v)=w(u,v)+h(u)-h(v)\ge 0$；随后用二叉堆（\texttt{BinaryHeap}）跑 $5$ 次 Dijkstra，与 Floyd--Warshall 核对全部 $25$ 对最短距离；最后加入负权回边触发负环报警。自包含 Rust 2021 代码如下：
 
-追加邻表 $[0]$，第三次搜索访问工作零后不能再次访问。
-乙和新人的邻集只有零，亏缺一。
-已得的两个匹配即为最优。
+\begin{rustcode}
+use std::cmp::Reverse;
+use std::collections::BinaryHeap;
+
+const INF: i64 = 1_000_000_000;
+
+fn bellman_ford(n: usize, edges: &[(usize, usize, i64)])
+    -> Option<Vec<i64>>
+{
+    // 等价于从超级源 s0 连零权弧到全部点: 初始势能全为 0
+    let mut h = vec![0i64; n];
+    for step in 0..n {
+        let mut changed = false;
+        for &(u, v, w) in edges {
+            if h[u] + w < h[v] {
+                h[v] = h[u] + w;
+                changed = true;
+            }
+        }
+        if !changed { return Some(h); }
+        if step == n - 1 { return None; } // 第 n 轮仍松弛: 负环
+    }
+    Some(h)
+}
+
+fn dijkstra(adj: &[Vec<(usize, i64)>], src: usize)
+    -> Vec<i64>
+{
+    let mut dist = vec![INF; adj.len()];
+    let mut pq = BinaryHeap::new();
+    dist[src] = 0;
+    pq.push(Reverse((0i64, src)));
+    while let Some(Reverse((d, u))) = pq.pop() {
+        if d > dist[u] { continue; }
+        for &(v, w) in &adj[u] {
+            if d + w < dist[v] {
+                dist[v] = d + w;
+                pq.push(Reverse((d + w, v)));
+            }
+        }
+    }
+    dist
+}
+
+fn johnson(n: usize, edges: &[(usize, usize, i64)])
+    -> Option<(Vec<i64>, Vec<Vec<i64>>)>
+{
+    let h = bellman_ford(n, edges)?;
+    let mut adj = vec![vec![]; n];
+    for &(u, v, w) in edges {
+        let rw = w + h[u] - h[v];
+        assert!(rw >= 0);
+        adj[u].push((v, rw));
+    }
+    let mut apsp = vec![vec![INF; n]; n];
+    for s in 0..n {
+        let ds = dijkstra(&adj, s);
+        for t in 0..n {
+            if ds[t] < INF {
+                apsp[s][t] = ds[t] - h[s] + h[t];
+            }
+        }
+    }
+    Some((h, apsp))
+}
+
+fn main() {
+    let n = 5usize;
+    let edges = vec![
+        (0,1,3), (0,2,8), (0,4,-4), (1,3,1), (1,4,7),
+        (2,1,4), (3,0,2), (3,2,-5), (4,3,6),
+    ];
+    let (h, j_dist) = johnson(n, &edges)
+        .expect("no neg cycle");
+    // Floyd-Warshall 独立核验全源最短距离矩阵
+    let mut fw = vec![vec![INF; n]; n];
+    for i in 0..n { fw[i][i] = 0; }
+    for &(u, v, w) in &edges { fw[u][v] = fw[u][v].min(w); }
+    for k in 0..n {
+        for i in 0..n {
+            for j in 0..n {
+                if fw[i][k] < INF && fw[k][j] < INF {
+                    let cand = fw[i][k] + fw[k][j];
+                    fw[i][j] = fw[i][j].min(cand);
+                }
+            }
+        }
+    }
+    assert_eq!(j_dist, fw);
+    println!("Potentials h = {:?}", h);
+    println!("Row 0 dist   = {:?}", j_dist[0]);
+    println!("Row 3 dist   = {:?}", j_dist[3]);
+
+    // 添入弧 (2,0,-1) 构成负环 0->4->3->2->0 (权 -4+6-5-1 = -4)
+    let mut bad = edges.clone();
+    bad.push((2, 0, -1));
+    assert!(johnson(n, &bad).is_none());
+    println!("Negative cycle detected: true");
+}
+\end{rustcode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+Potentials h = [0, -1, -5, 0, -4]
+Row 0 dist   = [0, 1, -3, 2, -4]
+Row 3 dist   = [2, -1, -5, 0, -2]
+Negative cycle detected: true
+\end{verbatim}
+Bellman--Ford 从零势能出发收敛至可行势 $h=(0,-1,-5,0,-4)$，将全部 $9$ 条含负权边（如 $-4,-5$）平移为非负重权，Dijkstra 所得 $5\times 5$ 全源最短路矩阵与 Floyd--Warshall 逐项相等；添入弧 $(2,0,-1)$ 后形成权为 $-4+6-5-1=-4$ 的负权环 $0\to 4\to 3\to 2\to 0$，第 $5$ 轮松弛立即报警拦截。
 \end{solution}
-
-\begin{pythoncode}
-from itertools import product
-A = [[0,1],[0],[0]]
-m = 0
-for p in product(*[x+[None] for x in A]):
-    chosen = [i for i in p if i is not None]
-    if len(chosen)==len(set(chosen)):
-        m = max(m,len(chosen))
-assert m==2
-\end{pythoncode}

@@ -1,79 +1,173 @@
-\section*{第 20 章}
+% ============================================================================
+% 第 20 章习题全解
+% ============================================================================
+\section*{第~20 章\texorpdfstring{\quad}{ }深度学习与科学机器学习的数学理论}
 
 \begin{solution}[\ref{ex:ch20-1}]
-\textbf{证明切线核总为半正定。}
+对任意向量 $v\in\R^n$，直接代入 $K_\theta = J_\theta J_\theta^T$ 得
+\[
+  v^T K_\theta v = v^T J_\theta J_\theta^T v = \|J_\theta^T v\|_2^2 \ge 0,
+\]
+故 $K_\theta$ 恒对称半正定；进一步，$K_\theta\succ 0$（严格正定）当且仅当 $\ker(J_\theta^T)=\{0\}$，即 Jacobian 矩阵 $J_\theta\in\R^{n\times P}$ 行满秩（各样本梯度线性无关）。
 
-任意向量 $a$ 有 $a^TKa=\lVert J^Ta\rVert^2\ge0$。
-当且仅当 $J$ 行满秩时它正定。
+对固定核线性化梯度流 $\dot{r}=-K_0 r$，将残差沿 $K_0$ 的正交本征基展开 $r(t) = c_1(t) q_1 + c_2(t) q_2$，各分量解耦满足 $\dot{c}_j = -\lambda_j c_j$，解为 $c_j(t) = e^{-\lambda_j t} c_j(0)$。令相对幅值 $e^{-\lambda_j t_j} = 0.01$，解得衰减时间 $t_j = \frac{\log 100}{\lambda_j}$。因此
+\[
+  t_1 = \frac{\log 100}{10} \approx 0.461, \qquad
+  t_2 = \frac{\log 100}{1} \approx 4.605, \qquad
+  \frac{t_2}{t_1} = \frac{\lambda_1}{\lambda_2} = 10.
+\]
+大特征值方向收敛快 $10$ 倍。在 PINN 中，NTK 矩阵的大特征值本征函数对应低频光滑分量，而高频分量对应极小特征值，故梯度下降先迅速学出低频背景却在高频细节上停滞不前，即\term{谱偏置}现象。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch20-2}]
-\textbf{若线性模型的初值非零，梯度下降会保留什么？}
-
-每步增量属于 $X^T$ 的像，故在 $\ker X$ 上的投影不变。
-满足同一步长条件时，极限为最小范数解加初始零空间投影。
+将平移变量 $\delta^{(k)} := w^{(k)} - w^{(0)}$ 代入梯度下降递推式（注意 $Xw^{(k)} - y = X\delta^{(k)} - (y - Xw^{(0)})$）：
+\[
+  \delta^{(k+1)} = \delta^{(k)} - \eta X^T\bigl(X\delta^{(k)} - \tilde{y}\bigr),
+  \qquad \tilde{y} := y - Xw^{(0)}, \quad \delta^{(0)} = 0.
+\]
+因 $y\in\Range(X)$，必有 $\tilde{y}\in\Range(X)$。直接对 $\delta^{(k)}$ 应用定理~\ref{thm:ch20-implicit-bias}(1)，在 $0<\eta<2/\|X\|_2^2$ 时 $\delta^{(k)}$ 收敛至欠定方程 $X\delta = \tilde{y}$ 的唯一最小 $\ell_2$ 范数解 $\delta^\infty = X^\dagger \tilde{y} = X^\dagger(y - Xw^{(0)})$，其中 $X^\dagger = V\Sigma^{-1}U^T$ 为 Moore--Penrose 伪逆。于是
+\[
+  w^\infty = w^{(0)} + \delta^\infty
+  = X^\dagger y + (I_p - X^\dagger X) w^{(0)}.
+\]
+几何上，$P_{\ker X} := I_p - X^\dagger X$ 是向 $\ker(X)$ 的正交投影。因为每步梯度增量始终属于 $\Range(X^T)=\ker(X)^\perp$，梯度下降完整保留了初值在 $\ker(X)$ 中的分量 $P_{\ker X} w^{(0)}$；对任意满足 $Xw=y$ 的解，有 $w - w^\infty \in \ker(X)$ 且 $w^\infty - w^{(0)} = \delta^\infty \in \Range(X^T) \perp (w - w^\infty)$，由勾股定理 $\|w - w^{(0)}\|_2^2 = \|w - w^\infty\|_2^2 + \|w^\infty - w^{(0)}\|_2^2$，故 $w^\infty$ 是唯一距离初值最近的插值解。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch20-3}]
-\textbf{若切线核固定且特征值为一与十，哪个残差方向先衰减？}
+在 $b>0$ 与 $x=2$ 处，$\max(0, 2b) = 2b$，故 $f_{a,b}(2) = 2ab$，其参数梯度为 $\grad_{(a,b)} f_{a,b}(2) = (2b, 2a)^T$，单点 NTK 为 $K = \|\grad f\|_2^2 = 4(a^2+b^2)$。损失 $L(a,b)=\frac{1}{2}(2ab-1)^2$ 的梯度为 $\grad L = (2br, 2ar)^T$（$r=2ab-1$）。一步更新 $a_+=a-2\eta b r,\,b_+=b-2\eta a r$ 在保持 $b_+>0$ 时，展开新输出：
+\begin{align*}
+  f_{a_+,b_+}(2)
+  &= 2 a_+ b_+
+   = 2(a - 2\eta b r)(b - 2\eta a r) \\
+  &= 2ab - 4\eta(a^2 + b^2) r + 8\eta^2 a b r^2
+   = f_{a,b}(2) - \eta K r + 8\eta^2 a b r^2,
+\end{align*}
+即证增量公式（一次项为冻结切线核的线性预测，二次项来自两层权重同步变动）。
 
-沿本征向量的系数分别乘 $e^{-t}$ 和 $e^{-10t}$，后者更快。
-同样初值下达到相同相对误差所需时间为前者的十分之一。
+将 $\eta=0.05$ 代入两组初值（两者初始输出均为 $2$、$r=1$、$ab=1$、初始损失均为 $L_0=0.5$）：
+\begin{itemize}
+  \item 初值 $(1,1)$：$K=8$，$a_+=b_+=0.9>0$，增量 $\Delta f = -0.05\times 8 + 8\times 0.0025 = -0.38$，新输出 $1.62$，步后损失 $L_1 = \frac{1}{2}(0.62)^2 = 0.1922 < 0.5$（单调下降）；
+  \item 初值 $(1/4,4)$：$K=4(\frac{1}{16}+16)=64.25$，$a_+=0.25-0.4=-0.15$、$b_+=4-0.025=3.975>0$，增量 $\Delta f = -0.05\times 64.25 + 0.02 = -3.1925$，新输出跨过目标跌至 $-1.1925$，步后损失暴增至 $L_1 = \frac{1}{2}(-2.1925)^2 \approx 2.4035 \gg 0.5$！因学习率 $\eta=0.05$ 超出了冻结线性稳定极限 $2/K\approx 0.0311$。
+\end{itemize}
 \end{solution}
 
 \begin{solution}[\ref{ex:ch20-4}]
-\textbf{给出配点残差为零而连续残差不为零的例子。}
-
-取 $f=0$，配点 $j/N$，令 $v(x)=\sin(N\pi x)$。
-两端及所有配点处函数和二阶导均为零，但连续残差二范数为 $(N\pi)^2/\sqrt2$，可随网格频率增大。
+在薄奇异值分解 $X=U\Sigma V^T$（$X^\dagger = V\Sigma^{-1}U^T$）下，插值解噪声分量为 $\delta\widehat\theta := X^\dagger\xi = V\Sigma^{-1}U^T\xi$。固定 $X$，其协方差矩阵为
+\[
+  \Cov(\delta\widehat\theta \mid X)
+  = V\Sigma^{-1} U^T (\sigma^2 I_n) U \Sigma^{-1} V^T
+  = \sigma^2 V\Sigma^{-2} V^T
+  = \sigma^2 \sum_{j} \frac{v_j v_j^T}{\sigma_j^2}.
+\]
+对独立零均值新输入 $x_{\mathrm{new}}$（$\E[x_{\mathrm{new}}x_{\mathrm{new}}^T]=C$），利用迹的循环不变性计算条件预测方差：
+\[
+  \E\bigl[(x_{\mathrm{new}}^T \delta\widehat\theta)^2 \mid X\bigr]
+  = \Tr\!\bigl(C\,\Cov(\delta\widehat\theta\mid X)\bigr)
+  = \sigma^2 \sum_{j} \frac{v_j^T C v_j}{\sigma_j^2}.
+\]
+考察 $2\times 2$ 对角设计 $X=\diag(1,\varepsilon)$（$\varepsilon\ll 1$），有 $\sigma_1=1,\sigma_2=\varepsilon$ 与 $v_1=e_1, v_2=e_2$。若新输入各向同性 $C=I_2$，则预测方差为 $\sigma^2(1+\varepsilon^{-2})\to\infty$（小奇异值引发方差爆炸）；若测试分布与训练小奇异方向一致衰减，取 $C=\diag(1,\varepsilon^2)$，则预测方差化为 $\sigma^2(1 + \frac{\varepsilon^2}{\varepsilon^2}) = 2\sigma^2$，完全消除 $\varepsilon^{-2}$ 奇异性——这正是命题~\ref{prop:ch20-benign} 良性过拟合中测试协方差抑制尾空间噪声的微观模型。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch20-5}]
-\textbf{推导各向同性标签噪声引起的预测方差。}
-
-设噪声向量均值零、协方差 $\sigma^2I$。
-参数扰动为 $V\Sigma^{-1}U^T\xi$，协方差 $\sigma^2V\Sigma^{-2}V^T$。
-对独立零均值新输入，若其协方差为 $C$，预测方差取迹得 $\sigma^2\sum_j(v_j^TCv_j)/\sigma_j^2$。
-这说明低方差输入方向可减轻部分小奇异值的影响。
-
-用二维例子可以看清测试分布的作用。
-取设计矩阵 $X=\mathrm{diag}(1,\epsilon)$，其中 $0<\epsilon<1$。
-若新输入的协方差为单位阵，预测方差是 $\sigma^2(1+\epsilon^{-2})$。
-若换成 $C=\mathrm{diag}(1,\epsilon^2)$，预测方差变成 $2\sigma^2$。
-两次拟合使用同一批数据，第二个参数的方差始终为 $\sigma^2/\epsilon^2$，但第二种测试分布很少在该方向上给出大幅输入。
-
-还可把上述平均拆成两步。
-固定新输入 $z$ 时，噪声引起的预测方差为
+对 $G(w) = \log(\frac{1}{n}F(w))$ 直接应用链式法则得 $\grad G(w) = \frac{1}{F(w)}\grad F(w)$，其中标量因子 $F(w) > 0$ 处处严格为正！考虑原生指数损失梯度流 $\frac{\dd w}{\dd t} = -\grad F(w(t))$，引入严格递增的非线性时间重参数化函数
 \[
-\sigma^2\sum_j (v_j^Tz)^2/\sigma_j^2 .
+  \tau(t) := \int_0^t F\bigl(w(s)\bigr)\,\dd s, \qquad \frac{\dd\tau}{\dd t} = F(w(t)) > 0.
 \]
-再对 $z$ 取期望，才得到答案中的加权和。
-若评价对象换成带有独立新噪声的标签，还要加上新噪声自身的方差。
-这项即使已知真实参数也无法由拟合过程消去。
+令 $\tilde{w}(\tau) := w(t(\tau))$，由链式法则立即验证：
+\[
+  \frac{\dd\tilde{w}}{\dd\tau}
+  = \frac{\dd w}{\dd t}\cdot\frac{\dd t}{\dd\tau}
+  = -\grad F(w(t))\cdot\frac{1}{F(w(t))}
+  = -\grad G\bigl(\tilde{w}(\tau)\bigr).
+\]
+可见两条梯度流仅相差正标量时钟速度，在参数空间 $\R^d$ 中严格沿着\emph{同一条几何轨道}演进！进而检查总重参数化时长 $\tau(\infty) = \int_0^\infty F(w(s))\,\dd s$：由定理~\ref{thm:ch20-implicit-bias} 证明中的下界 $\|\grad F(w)\|_2 = F(w)\|\grad G(w)\|_2 \ge \gamma^* F(w)$，反设 $\tau(\infty) < \infty$，则沿轨迹 $\tilde{w}(\tau)$ 停留在有限时刻 $\tau(\infty)$，从而 $F(w(t))\to c > 0$，矛盾于 $\int_0^\infty F(w(s))\,\dd s < \infty$！故 $\tau(t)\to +\infty$（$t\to\infty$），从而原生指数梯度流同样满足 $\frac{w(t)}{\|w(t)\|_2}\to u^*$。
+
+最后估计原生时间 $t$ 下的增长速率：沿 $\dot{w}=-\grad F(w)$ 有 $\frac{\dd}{\dd t}F(w(t)) = -\|\grad F(w(t))\|_2^2 \le -(\gamma^*)^2 F(w(t))^2$，解该微分不等式 $\frac{\dd}{\dd t}(F^{-1}) \ge (\gamma^*)^2$ 得 $F(w(t)) \le \frac{1}{F(w(0))^{-1}+(\gamma^*)^2 t} = O(t^{-1})$；同时取 $M := \max_i\|x_i\|_2$ 有 $\|\grad F(w)\|_2 \le M F(w)$，同理得 $F(w(t)) \ge \frac{1}{F(w(0))^{-1}+M^2 t} = \Omega(t^{-1})$。于是 $G(w(t)) = \log(\frac{1}{n}F(w(t))) = -\log t + O(1)$，结合定理~\ref{thm:ch20-implicit-bias} 中 $\min_i y_i x_i^T w(t) = -G(w(t)) + O(1) = \log t + O(1)$ 与 $\min_i y_i x_i^T w(t) \sim \gamma^*\|w(t)\|_2$，立得 $\|w(t)\|_2 = \Theta(\log t)$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch20-6}]
-\textbf{结合“用两通道谱层学习周期 Burgers 的一步更新”程序，用无信号的高斯线性回归检查双下降曲线，横轴取特征数。}
-
-固定四十个样本，取十、三十六、四十四和一百二十个独立标准正态特征，标签为独立标准正态噪声。
-逐次求最小二乘的最小范数解。
-新输入各向同性，故条件超额风险为参数范数平方。
-多次重复取中位数，检查接近四十的两点高于远端，再与正奇异值倒平方和的变化比较。
-\end{solution}
+(a) 在无信号各向同性高斯模型中，定理~\ref{thm:ch20-double-descent} 预测的精确期望风险在欠参数区为 $\frac{p}{n-p-1}$、过参数区为 $\frac{n}{p-n-1}$。(b) 对线性可分二维数据，精确硬间隔 SVM 归结为凸二次规划 $\min \frac{1}{2}\|w\|_2^2$ s.t. $y_i x_i^T w \ge 1$，可用 \texttt{scipy.optimize.minimize}（SLSQP）求解并与逻辑回归梯度下降方向对比。自包含验证程序如下：
 
 \begin{pythoncode}
 import numpy as np
-rng = np.random.default_rng(31)
+from scipy.optimize import minimize
+from scipy.special import expit
+
+rng = np.random.default_rng(206)
+
+# (a) 无信号标准高斯设计 (n=40): 精确双下降期望公式核对
 n = 40
-curve = []
-for d in (10,36,44,120):
-    trials = []
-    for _ in range(100):
-        X = rng.normal(size=(n,d))
+for p in (10, 30, 36, 44, 60, 120):
+    risks = []
+    for _ in range(250):
+        X = rng.normal(size=(n, p))
         y = rng.normal(size=n)
-        w,_,_,s = np.linalg.lstsq(X,y,rcond=None)
-        trials.append([w@w,(1/s**2).sum()])
-    curve.append(np.median(trials,axis=0))
-a,b,c,d = curve
-assert np.all(np.minimum(b,c)>np.maximum(a,d))
+        w = np.linalg.lstsq(X, y, rcond=None)[0]
+        risks.append(float(w @ w))
+    emp = float(np.mean(risks))
+    thy = p / (n - p - 1.0) if p < n else n / (p - n - 1.0)
+    print(f"p={p:3d}: emp={emp:6.2f} theory={thy:6.2f}")
+    assert abs(emp - thy) / thy < 0.25
+
+# (b) 线性可分逻辑回归与对数指数梯度下降 -> 硬间隔 SVM 方向
+X_c = np.array([
+    [1.0, 0.4], [0.6, 1.0], [2.6, 1.2], [1.4, 2.8],
+    [-1.0, -0.4], [-0.6, -1.0], [-2.4, -0.8], [-1.8, -2.6]
+])
+y_c = np.array([1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, -1.0])
+
+res = minimize(
+    lambda w: 0.5 * float(w @ w),
+    np.array([1.0, 1.0]),
+    constraints={"type": "ineq",
+                 "fun": lambda w: y_c * (X_c @ w) - 1.0},
+    method="SLSQP",
+    options={"ftol": 1e-14}
+)
+assert res.success
+u_svm = res.x / np.linalg.norm(res.x)
+gam_star = float(np.min(y_c * (X_c @ u_svm)))
+
+w = np.zeros(2)
+for k in range(1, 5001):
+    # 原生逻辑损失梯度下降: ||w|| 仅按 O(log k) 缓慢增长
+    z = y_c * (X_c @ w)
+    w += 0.4 * (X_c.T @ (y_c * expit(-z)))
+    if k in (10, 200, 5000):
+        u_gd = w / np.linalg.norm(w)
+        cos_s = float(u_gd @ u_svm)
+        m_gap = gam_star - float(np.min(y_c * (X_c @ u_gd)))
+        nw = np.linalg.norm(w)
+        print(f"LogGD k={k:4d}: ||w||={nw:5.2f} "
+              f"cos={cos_s:.5f} gap={m_gap:.4f}")
+
+# 对数指数损失梯度下降 (时间重参数化加速, 线性增长 ||w||)
+wg = np.zeros(2)
+for k in range(1, 301):
+    z = -y_c * (X_c @ wg)
+    a = np.exp(z - np.max(z))
+    a /= np.sum(a)
+    wg += 0.3 * (X_c.T @ (y_c * a))
+u_ge = wg / np.linalg.norm(wg)
+cos_g = float(u_ge @ u_svm)
+gap_g = gam_star - float(np.min(y_c * (X_c @ u_ge)))
+print(f"LogExp k=300: ||w||={np.linalg.norm(wg):5.2f} "
+      f"cos={cos_g:.6f} gap={gap_g:.5f}")
+assert cos_s > 0.995 and cos_g > 0.9999 and gap_g < 5e-3
 \end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+p= 10: emp=  0.35 theory=  0.34
+p= 30: emp=  3.39 theory=  3.33
+p= 36: emp= 12.44 theory= 12.00
+p= 44: emp= 12.00 theory= 13.33
+p= 60: emp=  2.11 theory=  2.11
+p=120: emp=  0.50 theory=  0.51
+LogGD k=  10: ||w||= 3.52 cos=0.99116 gap=0.0388
+LogGD k= 200: ||w||= 5.61 cos=0.99417 gap=0.0301
+LogGD k=5000: ||w||= 8.60 cos=0.99617 gap=0.0234
+LogExp k=300: ||w||=95.43 cos=0.999931 gap=0.00269
+\end{verbatim}
+实验结果双向印证了定理~\ref{thm:ch20-double-descent}、定理~\ref{thm:ch20-implicit-bias} 与题~\ref{ex:ch20-5}：(1) 在无信号高斯回归（$n=40$）中，最小范数插值经验风险紧贴理论公式（如 $p=10,30,60,120$ 实测 $0.35,3.39,2.11,0.50$ 对理论 $0.34,3.33,2.11,0.51$），在插值阈值两侧 $p=36,44$ 处暴冲至 $12.44$ 与 $12.00$，精确呈现对称双下降峰；(2) 无显式正则的原生逻辑回归梯度下降在 $k=10,200,5000$ 步间权重范数仅按对数缓慢增长（$3.52\to 5.61\to 8.60$），与硬间隔 SVM 方向的余弦相似度单调升至 $0.99617$、间隔误差降至 $0.0234$；而采用题~\ref{ex:ch20-5} 对数指数损失（时间重参数化加速）仅 $300$ 步权重范数即线性推进至 $95.43$，余弦相似度高达 $0.999931$、间隔误差锐降至 $0.00269$。
+\end{solution}

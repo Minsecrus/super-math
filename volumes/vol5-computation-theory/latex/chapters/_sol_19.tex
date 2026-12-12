@@ -1,55 +1,168 @@
-\section*{第 19 章}
+% ============================================================================
+% 第 19 章习题全解
+% ============================================================================
+\section*{第~19 章\texorpdfstring{\quad}{ }现代密码学基石、安全多方计算与零知识证明}
 
 \begin{solution}[\ref{ex:ch19-1}]
-\textbf{阈值二、点一和二的重构权重是什么？}
+对 $T=\{1,2\}$，$x_1=1, x_2=2$，由式 \eqref{eq:ch19-lagrange} 得 Lagrange 重构权重：
+\[
+  \lambda_1 = \frac{-x_2}{x_1 - x_2} = \frac{-2}{1-2} = 2,
+  \qquad
+  \lambda_2 = \frac{-x_1}{x_2 - x_1} = \frac{-1}{2-1} = -1.
+\]
+代入 $f(X)=s+a_1 X$ 验算：$\lambda_1 f(1) + \lambda_2 f(2) = 2(s+a_1) - (s+2a_1) = s$，精确还原秘密。
 
-线性插值到零的权为二和负一，斜率项抵消。
+若禁止最高次系数 $a_{t-1}=0$，完美隐私立即被破坏。以 $t=2$ 为例：若要求 $a_1\neq 0$（即斜率非零），则第 $1$ 方看到份额 $y_1=s+a_1 x_1$ 后，由于 $a_1 x_1\neq 0$，立即得知 $s\neq y_1$！此时秘密为 $s=y_1$ 时观测到 $y_1$ 的概率为 $0$，而秘密为 $s'\neq y_1$ 时观测到 $y_1$ 的概率为 $\frac{1}{q-1}>0$，违背完美隐私定义。因此所有 $t-1$ 个随机系数必须在整个 $\F_q$（含 $0$）上独立均匀抽取。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch19-2}]
-\textbf{为何最高次系数允许取零？}
+当 $K\sim\mathrm{Unif}(\{0,1\})$ 时，条件分布为 $\Prob(C=c\mid M=m) = q_{(c-m)\bmod 3}$。逐格计算联合概率 $P(M=m, C=c)$（统一写为十二分之几）：
+\begin{itemize}
+  \item $M=0$（先验 $6/12$）：$C=0,1,2$ 的联合概率依次为 $3/12, 3/12, 0$；
+  \item $M=1$（先验 $4/12$）：$C=0,1,2$ 的联合概率依次为 $0, 2/12, 2/12$；
+  \item $M=2$（先验 $2/12$）：$C=0,1,2$ 的联合概率依次为 $1/12, 0, 1/12$。
+\end{itemize}
+按列求和得 $C$ 的边缘分布为 $P(C=0)=4/12=1/3$、$P(C=1)=5/12$、$P(C=2)=3/12=1/4$。最佳后验 MAP 猜测在每列取最大联合概率：$\frac{3+3+2}{12} = \frac{2}{3}$，显著高于不观察时的先验最高概率 $\frac{1}{2}$。
 
-若强制非零，阈值二时任一非零点的值必异于秘密，排除一个候选就泄露信息。
+互信息计算：对每个固定 $m$，条件分布 $P(C\mid M=m)$ 只是 $K$ 分布的循环移位，故 $H(C\mid M)=H(K)=1\text{ bit}$。于是
+\[
+  I(M;C) = H(C) - H(K)
+  = -\frac{1}{3}\log\frac{1}{3} - \frac{5}{12}\log\frac{5}{12} - \frac{1}{4}\log\frac{1}{4} - 1
+  \approx 0.5546\text{ bit}.
+\]
+作为对照，当 $K\sim\mathrm{Unif}(\Z_3)$ 时，$C$ 亦均匀于 $\Z_3$，$H(C)=H(K)=\log 3$，互信息 $I(M;C)=0$，最佳猜测率回落到先验值 $1/2$，印证了命题~\ref{prop:ch19-otp}。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch19-3}]
-\textbf{阈值三、域大小十一，两人观测一个指定向量的概率是多少？}
+\textbf{(1) 确定性公钥加密必破 IND-CPA}：在公钥体制中，敌手天然持有公钥 $\mathrm{pk}$ 并可自行运行加密算法 $\mathrm{Enc}_{\mathrm{pk}}(\cdot)$。敌手只需任选两条互异等长明文 $m_0\neq m_1$ 作为挑战提交，收到挑战密文 $c^* = \mathrm{Enc}_{\mathrm{pk}}(m_b)$ 后，自行计算 $c_0 := \mathrm{Enc}_{\mathrm{pk}}(m_0)$；因为加密是确定性的，若 $c^*=c_0$ 则必有 $b=0$，否则 $b=1$。敌手仅耗时一次加密便以概率 $1$ 获胜（优势 $1/2$，非可忽略）。因此一切 IND-CPA 安全公钥加密必须引入新随机性。
 
-固定秘密和两点后唯一确定二次以下多项式。
-随机系数共 $121$ 种，概率 $1/121$。
+\textbf{(2) Schnorr 复用随机数的密钥抽取}：两份合法应答满足群方程 $g^{z_1}=A Y^{c_1}$ 与 $g^{z_2}=A Y^{c_2}$。相除消去 $A$ 得 $g^{z_1-z_2} = Y^{c_1-c_2}$，等价于指数模群阶 $q$ 满足线性同余
+\[
+  (c_1 - c_2)\, x \equiv z_1 - z_2 \pmod q.
+\]
+当 $q$ 为素数（或一般地 $\gcd(c_1-c_2, q)=1$）时，$c_1-c_2$ 存在唯一模 $q$ 乘法逆元，立得唯一解 $x = (z_1-z_2)(c_1-c_2)^{-1}\bmod q$。若 $q$ 为合数且 $d=\gcd(c_1-c_2, q)>1$，则该同余式存在 $d$ 个模 $q$ 候选解，必须额外测试 $g^x=Y$ 或缩小至素数阶子群以保证唯一抽取。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch19-4}]
-\textbf{说明确定性公钥加密为何不能隐藏两条不同候选消息。}
+\textbf{(1) 正确性与次数保持}：记秘密 $x,y,a,b,c$ 对应的共享多项式分别为 $f_x, f_y, f_a, f_b, f_c\in\F_q[X]$，次数均严格小于 $t$，常数项依次为 $x, y, a, b, ab$。公开重构 $d=x-a$ 与 $e=y-b$ 后，各方本地按常数 $d,e$ 构造线性组合多项式
+\[
+  F(X) := f_c(X) + d f_b(X) + e f_a(X) + d e.
+\]
+显然 $\deg F \le \max(\deg f_c, \deg f_b, \deg f_a) < t$，且常数项为
+\[
+  F(0) = ab + (x-a)b + (y-b)a + (x-a)(y-b) = xy.
+\]
+故 $[c]+d[b]+e[a]+de$ 是 $xy$ 的有效 $(t,n)$-门限共享，完全避免了直接相乘导致的次数翻倍。
 
-正确解密迫使两条消息的密文不同。
-公开算法可各自求值，与挑战比较即可区分，优势为二分之一。
+\textbf{(2) 信息论隐私}：设任意联盟 $U$ 满足 $|U|\le t-1$。记联盟在协议前持有的初始份额为 $V_U = (f_x|_U, f_y|_U, f_a|_U, f_b|_U, f_c|_U)$。在线阶段新增公开值为 $(d, e)=(x-a, y-b)$。固定任意输入 $(x,y)$ 与联盟观察到的份额 $(f_a|_U, f_b|_U, f_c|_U)$：由于 $a, b$ 是独立均匀于 $\F_q$ 的一次性随机掩码，在定理~\ref{thm:ch19-shamir} 下，给定任意联盟份额 $f_a|_U$（点数 $|U|\le t-1$），秘密 $a=f_a(0)$ 的条件分布依然严格均匀于 $\F_q$（$b$ 同理，且 $c=ab$ 由 $f_c|_U$ 结合随机系数隐藏了 $ab$）。因此对固定 $(x,y)$，$(d, e)=(x-a, y-b)$ 条件于联盟初始份额仍严格服从 $\F_q^2$ 上的均匀分布，与 $(x, y)$ 完全统计独立，零信息泄露。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch19-5}]
-\textbf{在素数阶群中，由两份首消息相同而挑战不同的有效记录导出知识提取式。}
+假设 PPT 敌手 $\mathcal{A}$ 在收到 SRS $\bigl(g_1, g_1^\tau,\dots,g_1^{\tau^D};\, g_2, g_2^\tau\bigr)$ 后，输出同一承诺 $C\in\mathbb{G}_1$、同一点 $z\in\F_p$ 以及两份值不同（$v\neq v'\in\F_p$）但均通过配对校验 \eqref{eq:ch19-kzg-verify} 的开启证明 $(v,\pi)$ 与 $(v',\pi')$。若 $z=\tau$（表现为 $g_2^\tau = g_2^z$），则已直接求得秘密 $\tau$，任选 $z'\neq\tau$ 即可轻易计算 $g_1^{1/(\tau-z')}$ 攻破 $D$-SDH。
 
-相除得 $g^{z-z'}=Y^{c-c'}$。
-素数阶下非零挑战差可逆，故 $x=(z-z')/(c-c')$ 在指数域内唯一，并满足公开关系。
-
-例如在阶为十一的群中，两次挑战与回答分别是 $(2,1)$ 和 $(5,2)$。
-验证方程相除后指数差满足 $-1=-3x\pmod{11}$，因三的逆元为四，得 $x=4$。
-代回第一份记录，首消息对应的随机量应为 $1-2\cdot4\equiv4$，第二份给 $2-5\cdot4\equiv4$，确实一致。
-提取时只用两个公开挑战和回答之差消掉了相同的首消息。
-单份记录没有这第二个独立关系，与诚实验证者可以模拟单份记录的结论相容。
+下设 $z\neq\tau$。由两份开启均满足 \eqref{eq:ch19-kzg-verify}：
+\[
+  e\bigl(C\cdot g_1^{-v},\, g_2\bigr) = e\bigl(\pi,\, g_2^{\tau-z}\bigr),
+  \qquad
+  e\bigl(C\cdot g_1^{-v'},\, g_2\bigr) = e\bigl(\pi',\, g_2^{\tau-z}\bigr).
+\]
+在目标群 $\mathbb{G}_T$ 中将两式相除并利用双线性性消去 $C$：
+\[
+  e\bigl(g_1^{v'-v},\, g_2\bigr)
+  = e\bigl(\pi\cdot (\pi')^{-1},\, g_2^{\tau-z}\bigr)
+  = e\bigl((\pi\cdot (\pi')^{-1})^{\tau-z},\, g_2\bigr).
+\]
+由于配对非退化且 $\mathbb{G}_1, \mathbb{G}_2, \mathbb{G}_T$ 阶为素数 $p$，固定 $g_2$ 时的映射 $X\mapsto e(X, g_2)$ 是 $\mathbb{G}_1\to\mathbb{G}_T$ 的群同构，故必有群内等式
+\[
+  g_1^{v'-v} = \bigl(\pi\cdot (\pi')^{-1}\bigr)^{\tau-z}.
+\]
+因 $v\neq v'\in\F_p$，$v'-v$ 在 $\F_p^\times$ 中可逆。令归约算法输出
+\[
+  W := \bigl(\pi\cdot (\pi')^{-1}\bigr)^{(v'-v)^{-1}\bmod p} \in \mathbb{G}_1.
+\]
+直接验证得 $W^{\tau-z} = g_1$，即 $W = g_1^{1/(\tau-z)}$，从而 $(z, W)$ 成为 $D$-SDH 问题的精确解。因此在 $D$-SDH 假设下，任何 PPT 敌手攻破 KZG 求值绑定性的概率必可忽略。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch19-6}]
-\textbf{结合“穷举小域检验一份观察的条件分布”程序，改成阈值三，统计单点观测原像数。}
-
-枚举 $a,b$，对 $s+3a+9b$ 模七计数。
-固定 $b$ 后每个结果恰有一个 $a$，故七种结果各出现七次。
-\end{solution}
+自包含 Python 程序如下：在安全素数群（$p=2039, q=1019, g=4$）中实现两轮 DDH-OT，并以 SHA-256 作为对称密钥派生函数实现含点选颜色位（point-and-permute）的单个 Yao 混淆 \texttt{AND} 门，对全部 $4$ 组输入 $(x,y)\in\{0,1\}^2$ 逐一核对：
 
 \begin{pythoncode}
-from collections import Counter
-for s in range(7):
-    h = Counter((s+3*a+9*b)%7
-                for a in range(7) for b in range(7))
-    assert h=={y:7 for y in range(7)}
+import hashlib
+import random
+
+P, Q, G = 2039, 1019, 4
+rng = random.Random(2026)
+
+def kdf_group(elem):
+    return hashlib.sha256(str(elem).encode()).digest()[:16]
+
+def xor_bytes(a, b):
+    return bytes(x ^ y for x, y in zip(a, b))
+
+def ddh_ot(m0, m1, choice_b):
+    # 1-out-of-2 DDH OT in order-q subgroup
+    a = rng.randrange(1, Q)
+    A = pow(G, a, P)
+    k = rng.randrange(1, Q)
+    gk = pow(G, k, P)
+    B = gk if choice_b == 0 else (A * gk) % P
+    K0 = kdf_group(pow(B, a, P))
+    inv_A = pow(A, P - 2, P)
+    K1 = kdf_group(pow((B * inv_A) % P, a, P))
+    c0, c1 = xor_bytes(K0, m0), xor_bytes(K1, m1)
+    Kb = kdf_group(pow(A, k, P))
+    return xor_bytes(c0 if choice_b == 0 else c1, Kb)
+
+def gate_mask(lu, lv, gid):
+    h = hashlib.sha256(lu + lv + gid.to_bytes(4, "big"))
+    return h.digest()[:16]
+
+def rand_label(color):
+    raw = bytearray(rng.randbytes(16))
+    raw[-1] = (raw[-1] & 0xFE) | color
+    return bytes(raw)
+
+def garble_and_gate():
+    # Random color bit per wire for point-and-permute
+    cu, cv = rng.randrange(2), rng.randrange(2)
+    Wu = [rand_label(cu), rand_label(cu ^ 1)]
+    Wv = [rand_label(cv), rand_label(cv ^ 1)]
+    Wz = [rand_label(0), rand_label(1)]
+    table = [None] * 4
+    for a in (0, 1):
+        for b in (0, 1):
+            row = ((Wu[a][-1] & 1) << 1) | (Wv[b][-1] & 1)
+            mask = gate_mask(Wu[a], Wv[b], 1)
+            table[row] = xor_bytes(mask, Wz[a & b])
+    return Wu, Wv, Wz, table
+
+def eval_garbled(lu, lv, table):
+    row = ((lu[-1] & 1) << 1) | (lv[-1] & 1)
+    return row, xor_bytes(gate_mask(lu, lv, 1), table[row])
+
+results = []
+for x in (0, 1):
+    for y in (0, 1):
+        Wu, Wv, Wz, tbl = garble_and_gate()
+        # Garbler sends Wu[x]; evaluator gets Wv[y] via OT
+        lu = Wu[x]
+        lv = ddh_ot(Wv[0], Wv[1], y)
+        assert lv == Wv[y]
+        row, lz = eval_garbled(lu, lv, tbl)
+        out = 0 if lz == Wz[0] else 1
+        assert lz == Wz[x & y] and out == (x & y)
+        results.append((x, y, row, out))
+
+for x, y, row, out in results:
+    print(f"x={x}, y={y} -> row={row}, AND={out}")
 \end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+x=0, y=0 -> row=1, AND=0
+x=0, y=1 -> row=1, AND=0
+x=1, y=0 -> row=3, AND=0
+x=1, y=1 -> row=2, AND=1
+\end{verbatim}
+对全部 $4$ 组输入，接收者借助 DDH-OT 精确取回所选导线标签 $W_v^y$，并仅凭点选颜色位直接定位并解开混淆表中的唯一一行（行号随机置换，未泄露明文真值位置），最终译码结果与明文 $x\wedge y$ 逐一吻合。
+\end{solution}

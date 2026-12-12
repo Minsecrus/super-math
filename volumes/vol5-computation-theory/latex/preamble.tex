@@ -5,24 +5,54 @@
 \input{../../../shared/latex/supermath-core.tex}
 \input{../../../shared/latex/macros-common.tex}
 
-% --- 第五卷专用计算理论与复杂度类宏 ---
+% --- 第五卷专用计算理论、复杂度类、量子信息与密码宏 ---
 \newcommand{\cP}{\mathsf{P}}
 \newcommand{\cNP}{\mathsf{NP}}
+\newcommand{\ccoNP}{\mathsf{coNP}}
 \newcommand{\cPH}{\mathsf{PH}}
+\newcommand{\cL}{\mathsf{L}}
+\newcommand{\cNL}{\mathsf{NL}}
 \newcommand{\cPSPACE}{\mathsf{PSPACE}}
 \newcommand{\cBPP}{\mathsf{BPP}}
+\newcommand{\cRP}{\mathsf{RP}}
+\newcommand{\cZPP}{\mathsf{ZPP}}
 \newcommand{\cRL}{\mathsf{RL}}
 \newcommand{\cIP}{\mathsf{IP}}
+\newcommand{\cAM}{\mathsf{AM}}
+\newcommand{\cMA}{\mathsf{MA}}
 \newcommand{\cBQP}{\mathsf{BQP}}
 \newcommand{\cQMA}{\mathsf{QMA}}
 \newcommand{\cPPAD}{\mathsf{PPAD}}
+\newcommand{\cVP}{\mathsf{VP}}
+\newcommand{\cVNP}{\mathsf{VNP}}
+\newcommand{\cPpoly}{\mathsf{P}/\mathsf{poly}}
+\newcommand{\sharpP}{\#\mathsf{P}}
+\newcommand{\NC}{\mathsf{NC}}
+\newcommand{\AC}{\mathsf{AC}}
+\newcommand{\ETH}{\mathsf{ETH}}
+\newcommand{\SETH}{\mathsf{SETH}}
+\newcommand{\FPT}{\mathsf{FPT}}
+
 \newcommand{\poly}{\operatorname{poly}}
 \newcommand{\polylog}{\operatorname{polylog}}
-
-% 较长的计算实验使用固定字号，避免嵌套环境将代码缩得过小。
-\ifnum\catcompact=1
-  \lstset{basicstyle=\ttfamily\fontsize{7.5pt}{9.2pt}\selectfont}
-\fi
+\newcommand{\Inf}{\operatorname{Inf}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Noise}{\mathrm{T}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\braket}[2]{\langle #1\vert #2\rangle}
+\newcommand{\negl}{\operatorname{negl}}
+\newcommand{\Adv}{\operatorname{Adv}}
+\newcommand{\perm}{\operatorname{perm}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\dd}{\mathrm{d}}
 
 \hypersetup{
   pdftitle={超级计算理论：组合、逻辑、复杂度与现代密码},

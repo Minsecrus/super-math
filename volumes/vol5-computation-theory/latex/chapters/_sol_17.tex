@@ -1,59 +1,194 @@
-\section*{第 17 章}
+% ============================================================================
+% 第 17 章习题全解
+% ============================================================================
+\section*{第~17 章\texorpdfstring{\quad}{ }代数与数论算法引擎}
 
 \begin{solution}[\ref{ex:ch17-1}]
-\textbf{证明四模十七的阶为四。}
+在 $\F_{17}^\times$（阶 $16$）中计算 $2$ 的幂次：$2^1=2, 2^2=4, 2^4=16\equiv -1\pmod{17}$，进而 $2^8\equiv (-1)^2=1\pmod{17}$。因 $8$ 的真因子仅为 $1,2,4$ 且对应幂次皆不为 $1$，故 $\operatorname{ord}_{17}(2)=8$。于是 $\omega=2^2=4$ 满足 $\omega^2=16\equiv -1\neq 1$ 而 $\omega^4=1$，阶恰为 $4$。
 
-平方得十六即负一，四次幂为一，排除一和二。
+对向量 $a=(1,2,0,3)$ 按 $\widehat{a}_k=\sum_{j=0}^3 a_j 4^{jk}\bmod 17$（注意 $4^0=1, 4^1=4, 4^2=16\equiv -1, 4^3=13$）逐项求值：
+\begin{align*}
+  \widehat{a}_0 &= 1+2+0+3 = 6, \\
+  \widehat{a}_1 &= 1+2\cdot 4+3\cdot 13 = 48 \equiv 14 \pmod{17}, \\
+  \widehat{a}_2 &= 1+2(-1)+3(-1) = -4 \equiv 13 \pmod{17}, \\
+  \widehat{a}_3 &= 1+2\cdot 13+3\cdot 4 = 39 \equiv 5 \pmod{17}.
+\end{align*}
+反演取 $\omega^{-1}=13$、$4^{-1}=13\pmod{17}$，计算 $a_j = 13\sum_{k=0}^3 \widehat{a}_k 13^{jk}\bmod 17$：例如 $j=0$ 时 $13(6+14+13+5)=13\cdot 38\equiv 13\cdot 4=52\equiv 1$；$j=1$ 时 $13(6+14\cdot 13-13+5\cdot 4)=13\cdot 195\equiv 13\cdot 8=104\equiv 2$；$j=2$ 时 $13(6-14+13-5)=0$；$j=3$ 时 $13(6+14\cdot 4-13+5\cdot 13)=13\cdot 114\equiv 13\cdot 12=156\equiv 3$，精确还原 $(1,2,0,3)$。
+
+一个 $5$ 次多项式（含 $6$ 个系数）与一个 $6$ 次多项式（含 $7$ 个系数）的普通乘积次数为 $5+6=11$，共有 $12$ 个系数，故无混叠补零长度至少为 $\ge 12$ 的最小 $2$ 的幂，即 $n=16$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch17-2}]
-\textbf{长度五和六的序列要补到哪个最小二次幂？}
+对 $N=1729=7\cdot 13\cdot 19$，三个素因子两两互异，且 $N-1=1728$ 分别满足 $6\mid 1728$（商 $288$）、$12\mid 1728$（商 $144$）、$18\mid 1728$（商 $96$）。任取 $\gcd(a,1729)=1$，由 Fermat 小定理得 $a^6\equiv 1\pmod 7$、$a^{12}\equiv 1\pmod{13}$、$a^{18}\equiv 1\pmod{19}$，从而对三个素因子皆有 $a^{1728}\equiv 1$，由 CRT 知 $a^{1728}\equiv 1\pmod{1729}$，故 $1729$ 为 Carmichael 数。
 
-最高次数为九，至少十点，向上取二次幂为十六。
+执行 Miller--Rabin 检验：写 $1728=2^6\cdot 27$（$h=6, t=27$），取底数 $a=2$。用 CRT 分量快速追踪平方链（模 $7,13,19$）：
+\begin{itemize}
+  \item $x_0 = 2^{27}$：因 $2^3\equiv 1\pmod 7$ 得 $x_0\equiv 1\pmod 7$；因 $2^{12}\equiv 1\pmod{13}$ 得 $x_0\equiv 2^3=8\pmod{13}$；因 $2^{18}\equiv 1\pmod{19}$ 得 $x_0\equiv 2^9=512\equiv -1\pmod{19}$。合并得 $x_0 = 645\not\equiv\pm 1\pmod{1729}$。
+  \item $x_1 = x_0^2 \equiv (1, 64\equiv -1, 1)\pmod{(7,13,19)}$，合并得 $x_1 = 1065\not\equiv\pm 1\pmod{1729}$。
+  \item $x_2 = x_1^2 \equiv (1, 1, 1) \equiv 1\pmod{1729}$。
+\end{itemize}
+平方链在 $x_1=1065\not\equiv\pm 1$ 后直接跳到 $x_2=1$，违反强伪素数条件，故 $a=2$ 立即证伪 $1729$ 的素性。而且 $1065^2\equiv 1^2\pmod{1729}$ 构成非平凡平方同余，直接计算 $\gcd(1065+1,1729)=\gcd(1066,1729)=13$ 与 $\gcd(1065-1,1729)=\gcd(1064,1729)=133=7\cdot 19$，即刻提取非平凡因子。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch17-3}]
-\textbf{计算 $X^3$ 与 $X^2$ 的四点循环卷积。}
+反例构造：取单模数 $M=17$，已知真实带符号系数界 $B=9$（此时 $2B=18 > 17=M$）。因为 $9\equiv -8\pmod{17}$，余数 $u=9$ 无法区分真实值究竟是 $+9$ 还是 $-8$；若强行按居中规则映射到 $(-8.5, 8.5]$，将把真实的 $+9$ 错还原为 $-8$。
 
-乘积 $X^5$ 在 $X^4=1$ 下化为 $X$。
-系数为零、一、零、零。
+Garner 公式验证：设 $u = r_1 + p_1 k$，其中 $k := (r_2 - r_1)p_1^{-1}\bmod p_2 \in \{0,1,\dots,p_2-1\}$（$p_1^{-1}$ 为 $p_1$ 模 $p_2$ 的逆元，因 $\gcd(p_1,p_2)=1$ 而存在），且 $r_1\in\{0,\dots,p_1-1\}$。首先估计范围：
+\[
+  0 \le u = r_1 + p_1 k \le (p_1-1) + p_1(p_2-1) = p_1 p_2 - 1,
+\]
+故 $u$ 自动落在标准区间 $[0, M-1]$ 内，无需对 $M=p_1 p_2$ 取模。其次验证同余：$u \equiv r_1 + 0 = r_1\pmod{p_1}$；模 $p_2$ 时 $u \equiv r_1 + p_1(r_2 - r_1)p_1^{-1} \equiv r_1 + (r_2 - r_1) = r_2\pmod{p_2}$。由 CRT 唯一性，$u$ 必是所求唯一解。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch17-4}]
-\textbf{给出整数恢复失败的例子。}
+考察平方同态 $\sigma:\F_p^\times\to\F_p^\times$，$x\mapsto x^2$。其核为 $\Ker\sigma = \{x\in\F_p^\times : x^2-1=0\} = \{1,-1\}$；因 $p$ 为奇素数，$1\neq -1$，故 $|\Ker\sigma|=2$。由群第一同构定理，像集 $Q := \Img\sigma$（即全体非零二次剩余）是 $\F_p^\times$ 的子群，且 $|Q| = |\F_p^\times|/|\Ker\sigma| = (p-1)/2$，指数为 $2$。
 
-模十七时九与负八相同。
-若只知绝对值不超过九便不能唯一恢复，正好违反 $M>2B$。
+对 Euler 判别准则：若 $a\in Q$，写 $a=x^2$，由 Fermat 小定理得 $a^{(p-1)/2} = x^{p-1} \equiv 1\pmod p$。这表明 $Q$ 中全部 $(p-1)/2$ 个元素均是域上 $(p-1)/2$ 次多项式 $f(X) := X^{(p-1)/2} - 1$ 的根；而域上 $d$ 次非零多项式至多有 $d$ 个根，故 $f(X)$ 恰以 $Q$ 为全部根集。对任意 $a\in\F_p^\times$，因 $(a^{(p-1)/2})^2 = a^{p-1}\equiv 1$，故 $a^{(p-1)/2}\in\{1,-1\}$；当且仅当 $a\notin Q$ 时 $a^{(p-1)/2}\neq 1$，从而必等于 $-1 = \left(\frac{a}{p}\right)$。
+
+当 $p\equiv 3\pmod 4$ 时，$(p+1)/4$ 为整数。若 $a$ 是二次剩余，令 $x := a^{(p+1)/4}$，则 $x^2 = a^{(p+1)/2} = a\cdot a^{(p-1)/2} \equiv a\cdot 1 = a\pmod p$。当 $p\equiv 1\pmod 4$ 时，$(p+1)/4$ 不是整数，无法定义 $a^{(p+1)/4}$；本质上此时 $2$-Sylow 子群阶 $2^s\ge 4$，仅靠单次指数 $(q+1)/2$ 只能消去奇数部 $q$，留下阶整除 $2^{s-1}$ 的 $2$-进残差 $t=a^q$，必须借助 Tonelli--Shanks 迭代逐比特消去。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch17-5}]
-\textbf{证明模素数的非零平方剩余恰有 $(p-1)/2$ 个，假定 $p$ 奇。}
+由 CRT 得群同构 $\theta:\Z_N^\times\iso \prod_{i=1}^r \Z_{p_i}^\times$，每个 $\Z_{p_i}^\times$ 是阶为 $2^{h_i}t_i$ 的循环群。按定义 \eqref{eq:ch17-mr-set}，$L'_N$ 拆为两两不相交的集合之并：
+\[
+  L'_N = S_{\mathrm{id}} \sqcup \bigsqcup_{j=0}^{h-1} S_j,
+\]
+其中 $S_{\mathrm{id}} := \{a\in\Z_N^\times : a^t\equiv 1\}$，$S_j := \{a\in\Z_N^\times : a^{2^j t}\equiv -1\}$。首先由定理~\ref{thm:ch17-miller-rabin} 证明中的断言，若 $j\ge g$，则存在某指标 $i$ 使 $h_i\le j$，于是分量方程 $a_i^{2^j t}=-1$ 要求 $a_i^t$ 的阶为 $2^{j+1}>2^{h_i}$，无解，故对所有 $j\ge g$ 均有 $S_j = \emptyset$。
 
-由 $x^2=y^2$ 得 $(x-y)(x+y)=0$。
-每个非零平方的根恰为一对互为相反数的元素，二者不同，故计数减半。
-
-也可由群结构得到更直接的检验。
-非零域元素构成乘法群，平方映射是群同态，核由 $1,-1$ 构成，故像为指数二的子群。
-若 $a$ 是非零平方，令 $a=x^2$，由 Fermat 小定理有 $a^{(p-1)/2}=1$。
-这个多项式方程至多有 $(p-1)/2$ 个根，前面已经找到这么多个，所以该条件也充分。
-例如 $p=7$ 时平方剩余为 $1,2,4$，它们的立方均为一。
-若改用合数模，零因子可使乘积为零而两个因子都非零，如模八时四个奇数的平方全等于一。
+其次计算 $S_{\mathrm{id}}$ 与每个 $S_j$（$0\le j\le g-1$）的基数。对任意 $j\in\{0,\dots,g-1\}$ 与任意分量 $i\in\{1,\dots,r\}$，考察循环群 $\Z_{p_i}^\times$ 上的同态 $\phi_{i,j}: x\mapsto x^{2^j t}$：
+\begin{itemize}
+  \item 其核的大小为 $|\Ker\phi_{i,j}| = \gcd(2^j t, 2^{h_i}t_i) = 2^j \gcd(t, t_i)$（因 $j < g\le h_i$）。
+  \item 当 $j=0$ 时，对 $S_{\mathrm{id}}$ 而言各分量独立求解 $a_i^t=1$，故 $|S_{\mathrm{id}}| = \prod_{i=1}^r \gcd(t, t_i)$。
+  \item 元素 $-1\in\Z_{p_i}^\times$ 是群中唯一的 $2$ 阶元；在阶为 $2^{h_i}t_i$ 的循环群里，$\Img\phi_{i,j}$ 是阶为 $\frac{2^{h_i}t_i}{2^j\gcd(t,t_i)}$ 的唯一子群。因 $j\le g-1 < h_i$，该子群阶为偶数，必包含唯一 $2$ 阶元 $-1$。由此 $-1\in\Img\phi_{i,j}$，其原像集是一个陪集，大小恰等于 $|\Ker\phi_{i,j}| = 2^j \gcd(t, t_i)$。
+\end{itemize}
+各分量独立相乘得 $|S_j| = \prod_{i=1}^r \bigl(2^j \gcd(t, t_i)\bigr) = 2^{rj}\prod_{i=1}^r \gcd(t, t_i)$。对不交并求和，立即得到 Monier--Rabin 精确公式：
+\[
+  |L'_N| = \Bigl(1 + \sum_{j=0}^{g-1} 2^{rj}\Bigr)\prod_{i=1}^r \gcd(t, t_i)
+  = \left(1 + \frac{2^{rg}-1}{2^r-1}\right)\prod_{i=1}^r \gcd(t, t_i).
+\]
+代入验算：
+\begin{enumerate}
+  \item $N=561=3\cdot 11\cdot 17$：$N-1=2^4\cdot 35$（$t=35$），$p_i-1$ 分别为 $2^1\cdot 1, 2^1\cdot 5, 2^4\cdot 1$，故 $r=3, g=1$，$|L'_{561}|=(1+1)(1\cdot 5\cdot 1)=10$，比例 $10/320 = 1/32$。
+  \item $N=1729=7\cdot 13\cdot 19$：$N-1=2^6\cdot 27$（$t=27$），$p_i-1$ 分别为 $2^1\cdot 3, 2^2\cdot 3, 2^1\cdot 9$，故 $r=3, g=1$，$|L'_{1729}|=(1+1)(3\cdot 3\cdot 9)=162$，在 $\varphi(1729)=1296$ 个单位中比例为 $162/1296 = 1/8$。
+\end{enumerate}
 \end{solution}
 
 \begin{solution}[\ref{ex:ch17-6}]
-\textbf{结合“在十七元域内计算一次无混叠乘法”程序，把正变换根换成负一并检验反演。}
+自包含 Rust 2021 实现如下：针对 $P=998\,244\,353$（$P-1=2^{23}\cdot 7\cdot 17$），先实现 Tonelli--Shanks 求 $a=2$ 的平方根（注意 $P\equiv 1\pmod 8$ 故 $2$ 确为二次剩余），再以 BSGS 为素数阶子程序实现完整 Pohlig--Hellman 算法，在数微秒内恢复 $\log_3(123\,456\,789)$ 并回代验算：
 
-用十六及其逆十六，归一化仍乘十三。
-第零与第二个输出相同，第一与第三个也相同。
-输入 $(1,0,-1,0)$ 的变换全零，不能恢复。
+\begin{rustcode}
+use std::collections::HashMap;
+
+const P: u64 = 998_244_353; // $P - 1 = 2^{23}\cdot 7\cdot 17$
+
+fn mul_m(a: u64, b: u64, m: u64) -> u64 {
+    ((a as u128 * b as u128) % (m as u128)) as u64
+}
+
+fn pow_m(mut a: u64, mut e: u64, m: u64) -> u64 {
+    let mut r = 1u64;
+    a %= m;
+    while e > 0 {
+        if e & 1 == 1 { r = mul_m(r, a, m); }
+        a = mul_m(a, a, m);
+        e >>= 1;
+    }
+    r
+}
+
+fn tonelli_shanks(a: u64, p: u64) -> Option<u64> {
+    if a % p == 0 { return Some(0); }
+    if pow_m(a, (p - 1) / 2, p) != 1 { return None; }
+    let mut q = p - 1;
+    let mut s = 0u32;
+    while q % 2 == 0 { q /= 2; s += 1; }
+    let mut z = 2u64;
+    while pow_m(z, (p - 1) / 2, p) != p - 1 { z += 1; }
+    let mut m = s;
+    let mut c = pow_m(z, q, p);
+    let mut t = pow_m(a, q, p);
+    let mut r = pow_m(a, (q + 1) / 2, p);
+    while t != 1 {
+        let (mut i, mut tmp) = (1u32, mul_m(t, t, p));
+        while tmp != 1 { tmp = mul_m(tmp, tmp, p); i += 1; }
+        let b = pow_m(c, 1u64 << (m - i - 1), p);
+        m = i;
+        c = mul_m(b, b, p);
+        t = mul_m(t, c, p);
+        r = mul_m(r, b, p);
+    }
+    Some(r.min(p - r))
+}
+
+fn bsgs(g: u64, h: u64, order: u64, p: u64) -> u64 {
+    let b = ((order as f64).sqrt().ceil() as u64).max(1);
+    let mut tbl = HashMap::with_capacity(b as usize);
+    let mut cur = 1u64;
+    for j in 0..b {
+        tbl.entry(cur).or_insert(j);
+        cur = mul_m(cur, g, p);
+    }
+    let step = pow_m(pow_m(g, b, p), p - 2, p);
+    let mut w = h;
+    for i in 0..=b {
+        if let Some(&j) = tbl.get(&w) { return i * b + j; }
+        w = mul_m(w, step, p);
+    }
+    unreachable!()
+}
+
+fn ext_gcd(a: i128, b: i128) -> (i128, i128, i128) {
+    if b == 0 { return (a, 1, 0); }
+    let (g, x, y) = ext_gcd(b, a % b);
+    (g, y, x - (a / b) * y)
+}
+
+fn pohlig_hellman(
+    g: u64, h: u64, p: u64, fac: &[(u64, u32)],
+) -> u64 {
+    let ord = p - 1;
+    let (mut rem, mut mod_acc) = (0i128, 1i128);
+    for &(q, e) in fac {
+        let qe = q.pow(e);
+        let gk = pow_m(g, ord / qe, p);
+        let hk = pow_m(h, ord / qe, p);
+        let gbar = pow_m(gk, q.pow(e - 1), p);
+        let (mut xk, mut qpow) = (0u64, 1u64);
+        for t in 0..e {
+            let inv = pow_m(pow_m(gk, xk, p), p - 2, p);
+            let u = mul_m(hk, inv, p);
+            let rhs = pow_m(u, q.pow(e - 1 - t), p);
+            let dt = bsgs(gbar, rhs, q, p);
+            xk += dt * qpow;
+            qpow *= q;
+        }
+        let m2 = qe as i128;
+        let (_, inv, _) = ext_gcd(mod_acc, m2);
+        let k = (((xk as i128 - rem) % m2 + m2) % m2)
+            * ((inv % m2 + m2) % m2) % m2;
+        rem += mod_acc * k;
+        mod_acc *= m2;
+    }
+    rem as u64
+}
+
+fn main() {
+    let r = tonelli_shanks(2, P).unwrap();
+    assert_eq!(mul_m(r, r, P), 2);
+    println!("sqrt(2) mod P = {}", r);
+
+    let fac = [(2u64, 23u32), (7, 1), (17, 1)];
+    let target = 123_456_789u64;
+    let x = pohlig_hellman(3, target, P, &fac);
+    assert_eq!(pow_m(3, x, P), target);
+    println!("log_3(123456789) mod P = {}", x);
+}
+\end{rustcode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+sqrt(2) mod P = 116195171
+log_3(123456789) mod P = 772453214
+\end{verbatim}
+算法在 $P=998\,244\,353$ 上瞬间求得 $116\,195\,171^2 \equiv 2\pmod P$ 与 $3^{772\,453\,214}\equiv 123\,456\,789\pmod P$：尽管群阶接近 $10^9$，因 $P-1=2^{23}\cdot 7\cdot 17$ 高度平滑，Pohlig--Hellman 仅需 $23$ 次二阶子群检验加阶 $7$、$17$ 两次极小 BSGS 便完成了离散对数求解。
 \end{solution}
-
-\begin{pythoncode}
-def ntt(a,w):
-    return [sum(x*pow(w,j*k,17)
-                for j,x in enumerate(a))%17
-            for k in range(4)]
-x = [1,0,16,0]
-assert ntt(x,16)==[0]*4
-assert ntt(x,4)!=[0]*4
-\end{pythoncode}

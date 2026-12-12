@@ -1,56 +1,163 @@
-\section*{第 16 章}
+% ============================================================================
+% 第 16 章习题全解
+% ============================================================================
+\section*{第~16 章\texorpdfstring{\quad}{ }量子计算、量子信息论与量子纠错}
 
 \begin{solution}[\ref{ex:ch16-1}]
-\textbf{验证扩散算子自逆。}
+令 $P:=\ket{s}\bra{s}$。由于 $\ket{s}$ 为单位向量（$\braket{s}{s}=1$），$P$ 满足 $P^\dagger=P$ 与幂等性 $P^2=\ket{s}\braket{s}{s}\bra{s}=P$。由此直接验证 $D=2P-I$ 的 Hermitian 性与自逆酉性：
+\[
+  D^\dagger = 2P^\dagger - I = 2P - I = D,
+\]
+\[
+  D^2 = (2P-I)^2 = 4P^2 - 4P + I = 4P - 4P + I = I,
+\]
+故 $D^\dagger D = D^2 = I$，即 $D$ 是自逆酉算子。
 
-令 $P=ss^*$，因 $P^2=P$，故 $(2P-I)^2=4P^2-4P+I=I$。
+对 $N=4, M=1$，旋转基准角满足 $\sin\theta=\frac{1}{\sqrt{4}}=\frac{1}{2}$，故 $\theta=\frac{\pi}{6}$。由定理~\ref{thm:ch16-grover} 公式 \eqref{eq:ch16-grover}：
+\begin{itemize}
+  \item $k=1$ 时：$(2\cdot 1+1)\theta = 3\cdot\frac{\pi}{6} = \frac{\pi}{2}$，命中概率 $p_1 = \sin^2(\pi/2) = 1$（单次查询即可确定性找出目标！）；
+  \item $k=2$ 时：$(2\cdot 2+1)\theta = 5\cdot\frac{\pi}{6}$，命中概率 $p_2 = \sin^2(5\pi/6) = \frac{1}{4}$。
+\end{itemize}
+这是因为 $k=1$ 时态矢量已经精确转至目标轴 $\ket{w}$，继续执行第二次迭代将再逆时针旋转 $2\theta=\pi/3$，越过目标轴转入第二象限（距目标轴偏离 $\pi/3$），导致概率回落至 $\cos^2(\pi/3)=1/4$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch16-2}]
-\textbf{求二阶最大混态的熵。}
-
-两个本征值均为二分之一，各贡献半比特，共一比特。
+纯态 $\ket{\psi_p}=\sqrt{p}\ket{00}+\sqrt{1-p}\ket{11}$ 的联合密度矩阵为
+\[
+  \rho_{AB}
+  = p\ket{00}\bra{00} + \sqrt{p(1-p)}\bigl(\ket{00}\bra{11}+\ket{11}\bra{00}\bigr)
+    + (1-p)\ket{11}\bra{11}.
+\]
+对子系统 $B$ 取偏迹（在 $\{\ket{0}_B,\ket{1}_B\}$ 上求和 $\sum_{b\in\{0,1\}}(I_A\otimes\bra{b}_B)\rho_{AB}(I_A\otimes\ket{b}_B)$），交叉项因 $\braket{0}{1}=0$ 全部消去，得约化密度矩阵
+\[
+  \rho_A = p\ket{0}\bra{0} + (1-p)\ket{1}\bra{1} = \begin{pmatrix} p & 0 \\ 0 & 1-p \end{pmatrix}.
+\]
+其两个本征值为 $p$ 与 $1-p$，故 von Neumann 熵恰等于二元 Shannon 熵：
+\[
+  S(\rho_A) = h_2(p) := -p\log_2 p - (1-p)\log_2(1-p).
+\]
+当 $p=0$ 或 $p=1$ 时，$\ket{\psi_p}$ 为直积态 $\ket{11}$ 或 $\ket{00}$，$\rho_A$ 为纯态且 $S(\rho_A)=0$；当 $p=\tfrac12$ 时，$\ket{\psi_{1/2}}=\ket{\Phi^+}$ 为最大纠缠 Bell 态，$\rho_A=\tfrac12 I_2$，此时 $S(\rho_A)=-\tfrac12\log_2\tfrac12-\tfrac12\log_2\tfrac12=1$ 比特，达到单量子比特熵的绝对极大值。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch16-3}]
-\textbf{四个候选做两次搜索的成功率是多少？}
+在 Hadamard 基 $\ket{\pm}=\frac{1}{\sqrt{2}}(\ket{0}\pm\ket{1})$ 下，$X\ket{\pm}=\pm\ket{\pm}$ 而 $Z\ket{\pm}=\ket{\mp}$。因此对逻辑态 $\ket{\psi_L}=\alpha\ket{+++}+\beta\ket{---}$，两个生成元 $X_1 X_2$ 与 $X_2 X_3$ 均以本征值 $+1$ 固定 $\ket{\psi_L}$。当第 $j\in\{1,2,3\}$ 位发生单比特相位翻转 $Z_j$ 时，利用 $Z_j X_j = -X_j Z_j$ 读出症状对 $(X_1 X_2, X_2 X_3)$：
+\begin{itemize}
+  \item 无错：$(+1,+1)$；\quad $Z_1$ 错误：$(-1,+1)$；
+  \item $Z_2$ 错误：$(-1,-1)$；\quad $Z_3$ 错误：$(+1,-1)$。
+\end{itemize}
+四种情形症状两两互异且测量过程不区分 $\ket{+++}$ 与 $\ket{---}$，施加对应 $Z_j$ 即无损修复。
 
-$\theta=\pi/6$，两次后角为 $5\pi/6$，成功率退到四分之一。
+将相位翻转码（外码）的每个比特再分别用 $3$ 比特翻转码（内码，$\ket{\pm}\mapsto\frac{1}{\sqrt{2}}(\ket{000}\pm\ket{111})$）编码，即得 Shor $[[9,1,3]]$ 码：
+\[
+  \ket{0_L} = \frac{(\ket{000}+\ket{111})^{\otimes 3}}{2\sqrt{2}},
+  \qquad
+  \ket{1_L} = \frac{(\ket{000}-\ket{111})^{\otimes 3}}{2\sqrt{2}}.
+\]
+其 $r=8$ 个独立稳定子生成元由 $6$ 个块内 $Z$-奇偶校验与 $2$ 个块间 $X$-相位校验组成：
+\begin{align*}
+  g_1 &= Z_1 Z_2,\quad g_2 = Z_2 Z_3,\quad g_3 = Z_4 Z_5,\quad g_4 = Z_5 Z_6, \\
+  g_5 &= Z_7 Z_8,\quad g_6 = Z_8 Z_9,\quad g_7 = X_1 X_2 X_3 X_4 X_5 X_6,\quad g_8 = X_4 X_5 X_6 X_7 X_8 X_9.
+\end{align*}
+验证对易性：同类（全 $Z$ 或全 $X$）显然对易；任意 $g_a$（$1\le a\le 6$）与 $g_7, g_8$ 的重合比特数必为 $0$ 或 $2$（因每块恰含 $3$ 位，块内两位 $Z$ 要么全落入某 $6$-位 $X$ 块内重合 $2$ 次，要么完全不相交），偶数次反对易相抵，故全体 $8$ 个生成元两两对易，码空间维数 $2^{9-8}=2$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch16-4}]
-\textbf{列出三位重复码的翻转症状。}
+令 $\alpha := y/Q$，假设既约分数 $s/r$（$r\ge 1, \gcd(s,r)=1$）满足 $|\alpha - s/r| < \frac{1}{2r^2}$。设 $p_k/q_k$ 是 $\alpha$ 的连分数展开中满足 $q_k \le r < q_{k+1}$ 的渐近分数（若 $\alpha$ 为有限连分数最后一项 $p_m/q_m=\alpha$ 且 $q_m\le r$，只需检验 $s/r=p_m/q_m$）。反设 $s/r \neq p_k/q_k$，则整数 $|s q_k - r p_k| \ge 1$，从而
+\[
+  \frac{1}{r q_k} \le \left|\frac{s}{r} - \frac{p_k}{q_k}\right|.
+\]
+由连分数的基本最佳逼近性质（交替夹逼性），$\alpha$ 位于 $p_k/q_k$ 与 $p_{k+1}/q_{k+1}$ 之间，且对任意分母 $<q_{k+1}$ 的分数均有 $|q_k\alpha - p_k| \le |r\alpha - s|$（因 $r < q_{k+1}$）。于是
+\[
+  \frac{1}{r q_k}
+  \le \left|\frac{s}{r} - \alpha\right| + \left|\alpha - \frac{p_k}{q_k}\right|
+  \le \left|\frac{s}{r} - \alpha\right| + \frac{|r\alpha - s|}{q_k}
+  = \left(\frac{1}{r} + \frac{1}{q_k}\right)|r\alpha - s|.
+\]
+整理得 $|r\alpha - s| \ge \frac{1}{r + q_k} \ge \frac{1}{2r}$（因 $q_k\le r$），即 $|\alpha - s/r| \ge \frac{1}{2r^2}$，与前提 $|\alpha - s/r| < \frac{1}{2r^2}$ 矛盾！故必有 $s/r = p_k/q_k$。
 
-按第一二位、第二三位异或排序，无错为零零，首位错为一零，中位错为一一，末位错为零一。
+当随机抽得 $s=2$ 而真阶 $r=6$ 时，$\gcd(s,r)=2>1$，连分数仅能还原既约分数 $2/6=1/3$，读出的候选分母 $r'=3$ 只是真阶 $6$ 的真因子（验证 $a^3\not\equiv 1\pmod N$ 即可察觉）。独立运行相位估计两次获得既约分母 $r_1=r/\gcd(s_1,r)$ 与 $r_2=r/\gcd(s_2,r)$ 并取最小公倍数 $\mathrm{lcm}(r_1,r_2)$：对任一素数 $p\mid r$，两独立均匀数 $s_1,s_2$ 同被 $p$ 整除的概率至多 $1/p^2$，故 $\gcd(s_1,s_2)=1$ 的概率超过 $\prod_p(1-p^{-2})=6/\pi^2\approx 0.608$，常次重复即可高概率锁定真阶 $r$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch16-5}]
-\textbf{证明两种非正交且不共线的纯态不能由同一酉操作克隆。}
+设 $\mathcal{C}\subseteq(\C^2)^{\otimes n}$ 为非退化 $[[n,k,2t+1]]$ 量子纠错码，其码空间维数为 $\dim\mathcal{C}=2^k$。任取作用在至多 $t$ 个物理量子比特上的非平凡 Pauli 误差算子 $E$（权重 $0\le j\le t$）：
+\begin{itemize}
+  \item 从 $n$ 个量子比特中选出出错的 $j$ 个位置有 $\binom{n}{j}$ 种选法；
+  \item 在每个出错位置上可独立选择 $X, Y, Z$ 三种非单位 Pauli 算子之一，共 $3^j$ 种。
+\end{itemize}
+因此权重不超过 $t$ 的全部独立 Pauli 误差（含恒等算子 $j=0$）总数为 $\sum_{j=0}^t 3^j\binom{n}{j}$。
 
-辅助空白态固定，输入内积模为 $r$。
-复制后的张量积内积模为 $r^2$。
-酉性要求 $r=r^2$，与 $0<r<1$ 矛盾。
+由于该码是非退化纠错码，由定理~\ref{thm:ch16-kl} 的 Knill--Laflamme 条件 \eqref{eq:ch16-kl}（且 $c_{ab}=\delta_{ab}$），任意两个不同误差 $E_a\neq E_b$ 将 $2^k$ 维码空间 $\mathcal{C}$ 等距映为全空间 $(\C^2)^{\otimes n}$ 中两个\emph{两两正交}的 $2^k$ 维子空间 $E_a(\mathcal{C})\perp E_b(\mathcal{C})$。全部正交子空间维数之和不能超过总空间维数 $2^n$：
+\[
+  \Bigl(\sum_{j=0}^{t} 3^j \binom{n}{j}\Bigr)\cdot 2^k \le 2^n,
+\]
+两端同除以 $2^k$ 即得量子 Hamming 界 $\sum_{j=0}^t 3^j\binom{n}{j}\le 2^{n-k}$。
 
-若装置还允许留下依赖于输入的工作寄存器，设两个最终工作态的内积模为 $s$。
-理想复制得到的两个输出寄存器各处于指定纯态，故二者与工作寄存器分离。
-整体内积模变成 $r^2s\le r^2$，仍然无法等于 $r$。
-两端恰好揭示限制所在。
-若 $r=0$，在已知正交基上，可把基向量的标号复制到初始化的寄存器。
-若 $r=1$，两者只差整体相位，本来就是同一物理态。
-对正交基复制标号的酉算子作用在线性叠加上，一般会给出纠缠态。
+代入 $k=1$、$t=1$（纠正任意单比特误差），不等式化为 $1 + 3n \le 2^{n-1}$。逐一检验：
+\begin{itemize}
+  \item $n=4$：$1+3\cdot 4=13 > 8=2^3$，不满足；
+  \item $n=5$：$1+3\cdot 5=16 = 2^4$，恰好取等！
+\end{itemize}
+故至少需要 $n=5$ 个物理量子比特才能编码 $1$ 个容忍任意单比特错误的逻辑量子比特，而 $[[5,1,3]]$ 码精确填满全部 $16$ 个症状子空间，是最小的完美量子纠错码。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch16-6}]
-\textbf{结合“四维实振幅上的一次搜索”程序，将目标改为两个并解释一次迭代。}
-
-同时翻转两个分量后均值为零，扩散只改变整体符号。
-测量总成功率仍为一半，与 $\theta=\pi/4$ 的旋转公式一致。
-\end{solution}
+用 NumPy 穷举全部 $16$ 种经典 CHSH 策略并计算含噪 Werner 态的量子胜率曲线，随后在 $4$ 维空间模拟 $M=2$ 目标的 Grover 迭代，自包含代码如下：
 
 \begin{pythoncode}
-a = [-.5,-.5,.5,.5]
-m = sum(a)/len(a)
-b = [2*m-t for t in a]
-assert b==[-x for x in a]
-assert sum(x*x for x in b[:2])==.5
+from itertools import product
+import math
+import numpy as np
+
+# 1. CHSH 经典最优解 vs 含噪 Werner 态量子胜率
+pairs = list(product((0, 1), repeat=2))
+def cls_win(rule):
+    return sum((rule[x] ^ rule[2 + y]) == (x * y)
+               for x, y in pairs) / 4.0
+
+best_cls = max(cls_win(r) for r in product((0, 1), repeat=4))
+assert best_cls == 0.75
+
+s2 = math.sqrt(2.0)
+X = np.array([[0, 1], [1, 0]], dtype=float)
+Z = np.array([[1, 0], [0, -1]], dtype=float)
+A = [Z, X]
+B = [(Z + X) / s2, (Z - X) / s2]
+phi_p = np.array([1, 0, 0, 1], dtype=float) / s2
+
+def werner_win(v):
+    rho = v * np.outer(phi_p, phi_p) + (1 - v) * np.eye(4) / 4
+    acc = 0.0
+    for x, y in pairs:
+        e_xy = float(np.trace(rho @ np.kron(A[x], B[y])))
+        acc += 0.5 * (1.0 + ((-1) ** (x * y)) * e_xy)
+    return acc / 4.0
+
+print(f"CHSH classical max = {best_cls:.4f}")
+for v in (0.0, 0.7, 1.0 / s2, 0.8, 1.0):
+    w = werner_win(v)
+    assert abs(w - 0.5 * (1.0 + v / s2)) < 1e-12
+    print(f"Werner v={v:.4f} -> win={w:.4f}")
+assert werner_win(0.7) < 0.75 < werner_win(0.8)
+
+# 2. Grover N=4 双目标 M=2 一次迭代几何退化验证
+amp = np.full(4, 0.5)
+amp[:2] *= -1.0  # 翻转目标 0, 1 相位
+amp = 2.0 * np.mean(amp) - amp
+p_hit = float(np.sum(amp[:2] ** 2))
+assert abs(p_hit - 0.5) < 1e-12
+print("Grover M=2 k=1:", np.round(amp, 2).tolist(),
+      f"p={p_hit:.2f}")
 \end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+CHSH classical max = 0.7500
+Werner v=0.0000 -> win=0.5000
+Werner v=0.7000 -> win=0.7475
+Werner v=0.7071 -> win=0.7500
+Werner v=0.8000 -> win=0.7828
+Werner v=1.0000 -> win=0.8536
+Grover M=2 k=1: [0.5, 0.5, -0.5, -0.5] p=0.50
+\end{verbatim}
+实验精确重现了 Werner 态在 $v=1/\sqrt{2}\approx 0.7071$ 处跨越经典 CHSH 胜率上界 $0.7500$ 的临界相变（$v=0.7$ 时为 $0.7475$ 落败，$v=0.8$ 时达 $0.7828$ 胜出，$v=1$ 达到 Tsirelson 界 $0.8536$）。对于 $N=4, M=2$ 的双目标 Grover 搜索，基准角 $\theta=\arcsin\sqrt{2/4}=\pi/4$：首次相位翻转使四个振幅变为 $(-0.5,-0.5,0.5,0.5)$，其均值恰为 $0$，因此扩散反射仅将整体取负为 $(0.5,0.5,-0.5,-0.5)$；几何上初角 $\theta=\pi/4$ 经旋转 $2\theta=\pi/2$ 落至 $3\pi/4$，正弦平方 $\sin^2(3\pi/4)=\frac12$ 保持不变，直接揭示了目标数恰占一半时标准 Grover 迭代的相位不动点现象。
+\end{solution}

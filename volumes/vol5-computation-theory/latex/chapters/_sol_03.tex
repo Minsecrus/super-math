@@ -1,60 +1,185 @@
-\section*{第 3 章}
+% ============================================================================
+% 第 3 章习题全解
+% ============================================================================
+\section*{第~3 章\texorpdfstring{\quad}{ }极值图论、图结构与线性代数/熵方法}
 
 \begin{solution}[\ref{ex:ch3-1}]
-\textbf{七点无三角图有几条边至多？}
+由定理~\ref{thm:ch3-turan}（Tur\'an 定理），禁 $K_4$（即 $r=3$）的唯一极值图为 $T_{11,3}$。将 $11$ 尽可能均分为 $3$ 部，各部大小必为 $4,4,3$，故边数为
+\[
+  \mathrm{ex}(11, K_4) = e(T_{11,3})
+  = \binom{11}{2} - \binom{4}{2} - \binom{4}{2} - \binom{3}{2}
+  = 55 - 6 - 6 - 3 = 40.
+\]
+（直接按跨部乘积计：$4\cdot 4 + 4\cdot 3 + 4\cdot 3 = 40$。）二次上界给出 $\left(1-\frac{1}{3}\right)\frac{11^2}{2} = \frac{121}{3} = 40\tfrac{1}{3}$，余差恰为 $\frac{1}{3}$（因 $11\equiv 2\pmod 3$，两部比平均值多 $1/3$、一部少 $2/3$，平方偏差之和除以 $2$ 恰为 $\frac{1}{2}\bigl(\frac{1}{9}+\frac{1}{9}+\frac{4}{9}\bigr)=\frac{1}{3}$）。
 
-上界取整得十二，三点与四点完全相连达到。
+对 $n=7$ 禁 $K_3$（$r=2$），唯一极值图为平衡完全二部图 $T_{7,2}=K_{3,4}$，边数为 $\mathrm{ex}(7, K_3)=\lfloor 7^2/4\rfloor = 12$；二次上界 $7^2/4=12.25$，余差为 $1/4$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch3-2}]
-\textbf{求五环的色数。}
+\textbf{(1) 二部平面图边数上界}。设 $G$ 为含 $n\ge 3$ 个顶点的连通简单二部平面图（不连通时逐分量证明再叠加，且含树分量时边数更少）。由于 $G$ 无奇圈且为简单图，平面嵌入中每个面的边界长度至少为 $4$。对所有面边界边数求和，每条边至多被两个面计数，故 $2e\ge 4f \Rightarrow f\le e/2$。代入 Euler 公式 $n - e + f = 2$ 得
+\[
+  2 = n - e + f \le n - e + \frac{e}{2} = n - \frac{e}{2}
+  \implies e \le 2n - 4.
+\]
+对完全二部图 $K_{3,3}$，有 $n=6$ 与 $e=9 > 2\cdot 6 - 4 = 8$，故 $K_{3,3}$ 必非平面图。
 
-若只用两色，沿环交替后首尾冲突。
-单独给末点第三色即够。
+\textbf{(2) 色数与边色数}。
+\begin{itemize}
+  \item 对 $5$-圈 $C_5$：最大度 $\Delta=2$，因含奇圈故 $\chi(C_5)>2$，而依次染 $1,2,1,2,3$ 可行，故 $\chi(C_5)=3$；同理任何边着色中每种颜色形成匹配（至多含 $\lfloor 5/2\rfloor=2$ 条边），$2$ 色至多覆盖 $4<5$ 条边，而交替染 $1,2,1,2,3$ 可行，故 $\chi'(C_5)=3$。
+  \item 对 Petersen 图 $P$（$10$ 顶点、$15$ 边、$3$-正则）：因含 $C_5$ 故 $\chi(P)\ge 3$；由 Brooks 定理（非完全图亦非奇圈的连通 $3$-正则图），立得 $\chi(P)\le\Delta=3$，故 $\chi(P)=3$。至于边色数，由 Vizing 定理 $\chi'(P)\in\{3,4\}$。若存在正常 $3$-边着色，则三色各为一个完美匹配，且任意两色并集形成偶数长圈分解（覆盖全部 $10$ 顶点）；但 Petersen 图的任意 $2$-因子分解只能由两个 $5$-圈构成（无法拆分为偶圈），矛盾！故 $\chi'(P)=4$。
+\end{itemize}
 \end{solution}
 
 \begin{solution}[\ref{ex:ch3-3}]
-\textbf{推出 Ramsey 对角上界。}
+固定 $r\ge 1$，对顶点数 $n$ 作归纳。当 $n\le r$ 时，$T_{n,r}=K_n$，结论平凡。现设 $n>r$ 且对一切少于 $n$ 个顶点的 $K_{r+1}$-自由图结论均成立。取 $n$-顶点 $K_{r+1}$-自由图 $G$ 中边数最大者。由于边数极大且 $n>r$，$G$ 必包含一个 $r$-团 $K$（否则可不断补边直至首次出现 $K_r$ 而仍无 $K_{r+1}$）。记 $U:=V(G)\setminus K$（$|U|=n-r$）。
 
-由边界 $R(1,t)=1$ 和 Pascal 递推归纳得 $R(s,t)\le\binom{s+t-2}{s-1}$，取 $s=t$ 即可。
+将 $G$ 的边分为三部分统计：
+\begin{enumerate}
+  \item $K$ 内部边数恰为 $\binom{r}{2}$；
+  \item 任意顶点 $u\in U$ 至多与 $K$ 中 $r-1$ 个顶点相邻（否则 $u$ 连同 $K$ 构成 $K_{r+1}$），故跨边数 $e(K, U)\le (r-1)(n-r)$；
+  \item 诱导子图 $G[U]$ 仍为 $K_{r+1}$-自由，由归纳假设有 $e(G[U])\le e(T_{n-r, r})$。
+\end{enumerate}
+相加得
+\[
+  e(G) = \binom{r}{2} + e(K,U) + e(G[U])
+  \le \binom{r}{2} + (r-1)(n-r) + e(T_{n-r, r}).
+\]
+另一方面，在 Tur\'an 图 $T_{n,r}$ 中从 $r$ 个独立部里各选 $1$ 个顶点构成一个 $r$-团 $K^*$，余下 $n-r$ 个顶点恰好诱导同构于 $T_{n-r, r}$ 的平衡完全 $r$-部图，且每个余下顶点恰与 $K^*$ 中不同部的 $r-1$ 个顶点相连。因此上式右端严格等于 $e(T_{n,r})$！故 $e(G)\le e(T_{n,r})$，归纳完成。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch3-4}]
-\textbf{证明偶数阶 Mantel 等号图唯一到同构。}
+设 $G=(V,E)$ 为 $n$-顶点无三角形图，边数 $m=|E|$（$m=0$ 时平凡）。对任意边 $uv\in E$，由于无三角形，开邻域 $N(u)$ 与 $N(v)$ 必不相交，故 $d(u)+d(v)\le n$。对所有 $m$ 条边求和，注意到每个顶点 $v$ 的度数 $d(v)$ 在左端恰被累加 $d(v)$ 次：
+\[
+  \sum_{v\in V} d(v)^2 = \sum_{uv\in E} \bigl(d(u)+d(v)\bigr) \le m n.
+\]
+另一方面，由握手引理 $\sum_{v\in V} d(v)=2m$ 与 Cauchy--Schwarz 不等式，
+\[
+  4m^2 = \Bigl(\sum_{v\in V} d(v)\Bigr)^2 \le n\sum_{v\in V} d(v)^2 \le m n^2.
+\]
+当 $m>0$ 时两端除以 $4m$ 得 $m\le n^2/4$，因 $m$ 为整数故 $m\le\lfloor n^2/4\rfloor$。
 
-等号迫使度全为 $n/2$。
-任取一点，其邻点独立且各自只能连补集，度数又迫使全部连满。
+现设 $n=2k$ 为偶数且取等 $m=k^2$。上述两处不等式必同时取等：
+\begin{enumerate}
+  \item Cauchy--Schwarz 取等迫使所有顶点度数相等，故对一切 $v\in V$ 有 $d(v)=\frac{2m}{n}=k$。
+  \item 任取一顶点 $u\in V$，记 $A:=N(u)$（$|A|=k$）与 $B:=V\setminus A$（$|B|=k$，含 $u$）。因 $G$ 无三角形，$A$ 中任意两点无边，故 $A$ 是独立集；于是每个 $a\in A$ 的全部 $k$ 个邻点都必须落在 $B$ 中，迫使 $A$ 与 $B$ 之间连满全部 $k^2$ 条边！既然总边数已达 $m=k^2$，故 $B$ 内部也无任何边，即 $G\cong K_{k,k}$ 在同构意义下唯一。
+\end{enumerate}
 \end{solution}
 
 \begin{solution}[\ref{ex:ch3-5}]
-\textbf{集合族的偶交论证能否允许偶数大小？}
+\textbf{(1) 上界 $R(3,3,3)\le 17$}。对 $K_{17}$ 的边任作红、蓝、绿三着色，任取一顶点 $v$，其余 $16$ 条关联边由鸽巢原理至少有 $\lceil 16/3\rceil=6$ 条同色（不妨设红色），记该同色邻点集为 $S$（$|S|\ge 6$）。若 $S$ 内部存在一条红边，则连同 $v$ 形成红三角形；否则 $S$ 内部仅使用蓝、绿两色。由例~\ref{ex:ch3-ramsey-fano}(1) 已知 $R(3,3)=6$，故 $S$ 内部必含蓝三角形或绿三角形。从而 $R(3,3,3)\le 17$。
 
-把六元集分成三对，取任意若干对的并，有八个集合且交均为偶数。
-模二 Gram 矩阵为零，原秩界消失。
+\textbf{(2) 下界 $R(3,3,3)>16$（$\F_{16}$ 陪集着色）}。取 $16$ 元有限域 $\F_{16} \cong \F_2[x]/(x^4+x+1)$，其乘法群 $\F_{16}^\times$ 为 $15$ 阶循环群，记生成元为 $g$（即 $x$ 的剩余类）。令 $H_0 := \langle g^3\rangle = \{1, g^3, g^6, g^9, g^{12}\}$ 为 $\F_{16}^\times$ 的 $5$ 阶立方子群，三个陪集 $H_0, H_1=g H_0, H_2=g^2 H_0$ 构成 $\F_{16}^\times$ 的划分。
 
-这里“偶交”指两个不同成员的交含偶数个元素。
-原论证将成员指示向量排成矩阵 $A$ 的行，异行内积为零，奇数大小使每行自内积为一，于是 $AA^T=I$，推出行数至多为底集大小。
-若要求成员非空，仍可从反例中删去空集，余下七个成员多于六个。
-同样，在 $2m$ 元底集上固定 $m$ 对，两两相交的结果仍是若干整对的并，恰得 $2^m-1$ 个非空成员。
-奇偶条件改变后，最大可能规模已经可以随底集大小指数增长。
+将 $K_{16}$ 的顶点与 $\F_{16}$ 一一对应。因 $\F_{16}$ 特征为 $2$，对任意 $u\neq v$ 有 $u-v = v-u \in\F_{16}^\times$；将无向边 $uv$ 染为颜色 $c\in\{0,1,2\}$ 当且仅当 $u-v\in H_c$。若存在颜色 $c$ 的单色三角形 $(u,v,w)$，记 $a=u-v, b=v-w\in H_c$，则 $a+b = u-w \in H_c$；两边同乘 $a^{-1}\in H_c^{-1}$ 推出 $1 + b a^{-1}\in H_0$（因为 $b a^{-1}\in H_0$ 且 $a^{-1} H_c = H_0$），等价于在 $H_0$ 中存在两元素和为 $1$（即 $x+y=1, x,y\in H_0$）。然而在 $\F_2[x]/(x^4+x+1)$ 中显式列出 $H_0$ 全部 $5$ 个元素：
+\[
+  1,\quad x^3,\quad x^6 = x^3+x^2,\quad x^9 = x^3+x,\quad x^{12} = x^3+x^2+x+1.
+\]
+逐对检查 $1 + H_0 = \{0,\ x^3+1,\ x^3+x^2+1,\ x^3+x+1,\ x^3+x^2+x\}$，与 $H_0$ 完全不相交！故该 $3$-着色不含任何单色三角形，证得 $R(3,3,3)=17$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch3-6}]
-\textbf{结合“穷举五点图的邻接位集”程序，改为统计五点有标号极值图的数目。}
-
-记录所有通过检测且恰有六条边的掩码。
-最大度至少三，度四只能是星，度三时三个邻点独立，余下的一点必须连满这三点。
-因此全为 $K_{2,3}$，有 $\binom52=10$ 个。
-\end{solution}
+利用 $\F_2$ 高斯消元（按位异或行消去）验证 Oddtown 与 Eventown 的矩阵秩对比，并在完全图、Tur\'an 图 $T_{n,3}$ 与固定种子伪随机图上计算精确三角形数与推论~\ref{cor:ch3-shearer-apps} 的 Shearer 上界 $(2m)^{3/2}/6$ 之比。自包含 Python 程序如下：
 
 \begin{pythoncode}
-from itertools import combinations
-E = list(combinations(range(5),2))
-def good(edges):
-    edges = set(edges)
-    for t in combinations(range(5),3):
-        if set(combinations(t,2)) <= edges:
-            return False
-    return True
-assert sum(map(good,combinations(E,6)))==10
+import math
+import numpy as np
+
+
+def gf2_rank(mat):
+    # 在 F2 上高斯消元求矩阵秩
+    a = (mat.copy() % 2).astype(np.uint8)
+    rows, cols = a.shape
+    r = 0
+    for c in range(cols):
+        piv = -1
+        for i in range(r, rows):
+            if a[i, c] == 1:
+                piv = i
+                break
+        if piv < 0:
+            continue
+        if piv != r:
+            a[[r, piv]] = a[[piv, r]]
+        for i in range(rows):
+            if i != r and a[i, c] == 1:
+                a[i] ^= a[r]
+        r += 1
+        if r == rows:
+            break
+    return r
+
+
+def count_triangles(adj):
+    # 邻接矩阵三次方迹 $\Tr(A^3)/6$ 为无序三角形数
+    a = adj.astype(np.int64)
+    return int(np.trace(a @ a @ a)) // 6
+
+
+def main():
+    # 1. Oddtown (n=8) 与 Eventown ($n=8, 2^4=16$) 秩核验
+    n = 8
+    odd_m = np.eye(n, dtype=np.uint8)
+    odd_gram = (odd_m @ odd_m.T) % 2
+    assert np.array_equal(odd_gram, np.eye(n, dtype=np.uint8))
+    assert gf2_rank(odd_m) == n
+
+    pairs = np.zeros((4, n), dtype=np.uint8)
+    for k in range(4):
+        pairs[k, 2 * k] = 1
+        pairs[k, 2 * k + 1] = 1
+    ev_rows = []
+    for mask in range(16):
+        vec = np.zeros(n, dtype=np.uint8)
+        for k in range(4):
+            if (mask >> k) & 1:
+                vec ^= pairs[k]
+        ev_rows.append(vec)
+    ev_m = np.array(ev_rows, dtype=np.uint8)
+    ev_gram = (ev_m @ ev_m.T) % 2
+    assert np.all(ev_gram == 0)
+    ev_rk = gf2_rank(ev_m)
+    assert ev_rk == 4
+    print(f"Oddtown n=8: m=8, rank={gf2_rank(odd_m)}")
+    print(f"Eventown n=8: m=16, rank={ev_rk}, Gram=0")
+
+    # 2. Shearer 三角形上界 $T(G) \le (2m)^{3/2}/6$
+    print("graph     |   m |    T | shearer |  ratio")
+    rng = np.random.default_rng(202503)
+    # 构造 K12, Turan T(12,3), 与 24 点随机稠密图 G(24,0.5)
+    k12 = np.ones((12, 12), dtype=int) - np.eye(12, dtype=int)
+    t12 = np.zeros((12, 12), dtype=int)
+    for u in range(12):
+        for v in range(12):
+            if (u % 3) != (v % 3):
+                t12[u, v] = 1
+    r24 = np.zeros((24, 24), dtype=int)
+    for u in range(24):
+        for v in range(u + 1, 24):
+            if rng.random() < 0.5:
+                r24[u, v] = r24[v, u] = 1
+
+    for name, adj in [("K_12", k12), ("T(12,3)", t12),
+                      ("G(24,.5)", r24)]:
+        m = int(adj.sum()) // 2
+        tri = count_triangles(adj)
+        bnd = ((2.0 * m) ** 1.5) / 6.0
+        assert tri <= bnd + 1e-9
+        print(f"{name:9s} | {m:3d} | {tri:4d} | "
+              f"{bnd:7.1f} | {tri / bnd:6.4f}")
+
+
+if __name__ == "__main__":
+    main()
 \end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+Oddtown n=8: m=8, rank=8
+Eventown n=8: m=16, rank=4, Gram=0
+graph     |   m |    T | shearer |  ratio
+K_12      |  66 |  220 |   252.8 | 0.8704
+T(12,3)   |  48 |   64 |   156.8 | 0.4082
+G(24,.5)  | 154 |  348 |   900.9 | 0.3863
+\end{verbatim}
+实验结果清晰印证两类理论界：在 $n=8$ 上，Eventown 虽装入 $16=2^4$ 个偶交集合，但全部向量落在 $4$ 维自正交子空间（$MM^\top\equiv 0\pmod 2$）内；而在三角形计数中，完全图 $K_{12}$ 的比值已达 $0.8704$（随 $n\to\infty$，对 $K_n$ 有 $T/\bigl((2m)^{3/2}/6\bigr) = \frac{n(n-1)(n-2)}{(n(n-1))^{3/2}}\to 1$，表明 Shearer 上界常系数 $\frac{1}{6}$ 渐近严格不可改进），而三部 Tur\'an 图与随机图则显著低于该极值包络。
+\end{solution}

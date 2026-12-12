@@ -5,20 +5,41 @@
 \input{../../../shared/latex/supermath-core.tex}
 \input{../../../shared/latex/macros-common.tex}
 
-% --- 第六卷专用数值分析、优化与统计学习宏 ---
+% --- 第六卷专用数值分析、优化、高维概率与统计学习宏 ---
+\newcommand{\fl}{\operatorname{fl}}
+\newcommand{\epsm}{\varepsilon_{\mathrm{mach}}}
+\newcommand{\cond}{\kappa}
+\newcommand{\Range}{\operatorname{range}}
+\newcommand{\Null}{\operatorname{null}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\grad}{\nabla}
+\newcommand{\Hess}{\nabla^2}
+\newcommand{\divv}{\operatorname{div}}
+\newcommand{\dd}{\mathrm{d}}
+
 \newcommand{\argmin}{\operatorname*{arg\,min}}
 \newcommand{\argmax}{\operatorname*{arg\,max}}
 \newcommand{\prox}{\operatorname{prox}}
-\newcommand{\KL}{\mathrm{KL}}
-\newcommand{\diag}{\operatorname{diag}}
-\newcommand{\cond}{\kappa}
+\newcommand{\epi}{\operatorname{epi}}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\subdiff}{\partial}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\Regret}{\operatorname{Regret}}
+
 \newcommand{\Prob}{\mathbb{P}}
 \newcommand{\E}{\mathbb{E}}
-
-% 较长的计算实验使用固定字号，避免嵌套环境将代码缩得过小。
-\ifnum\catcompact=1
-  \lstset{basicstyle=\ttfamily\fontsize{7.5pt}{9.2pt}\selectfont}
-\fi
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Wass}{W}
+\newcommand{\Rad}{\mathfrak{R}}
+\newcommand{\VC}{\operatorname{VC}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Law}{\operatorname{Law}}
 
 \hypersetup{
   pdftitle={超级计算数学：逼近、数值、优化与高维随机},

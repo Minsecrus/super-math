@@ -1,57 +1,204 @@
-\section*{第 2 章}
+% ============================================================================
+% 第 2 章习题全解
+% ============================================================================
+\section*{第~2 章\texorpdfstring{\quad}{ }解析组合学：奇点分析与渐近估计}
 
 \begin{solution}[\ref{ex:ch2-1}]
-\textbf{列出前五个 Catalan 数。}
+不含相邻两个 \texttt{1} 的二元字要么为空字，要么可唯一分解为若干个块 \texttt{0} 或 \texttt{10} 拼接后再跟一个可选的末尾 \texttt{1}（亦即 $\mathcal{W} = \mathrm{SEQ}(\mathcal{Z}_0 + \mathcal{Z}_1\times\mathcal{Z}_0)\times(\mathcal{E}+\mathcal{Z}_1)$）。按长度计规模，令 $\mathcal{Z}_0,\mathcal{Z}_1$ 均译为 $z$，由定理~\ref{thm:ch2-symbolic-translation}(1) 立得
+\[
+  W(z) = \frac{1+z}{1 - (z + z^2)} = \frac{1+z}{1 - z - z^2}.
+\]
+（等价地，按末位分情形给出递推 $w_n=w_{n-1}+w_{n-2}$ 及初值 $w_0=1, w_1=2$。）
 
-从一开始，以左右子树规模和为 $n-1$ 作卷积，依次得 $1,1,2,5,14$。
+设黄金比 $\phi=\frac{1+\sqrt{5}}{2}$ 与共轭根 $\psi=\frac{1-\sqrt{5}}{2}$，则 $1-z-z^2=(1-\phi z)(1-\psi z)$，故 $W(z)$ 的两个一阶极点为 $\rho=\phi^{-1}=\frac{\sqrt{5}-1}{2}\approx 0.618$（主奇点）与 $\psi^{-1}=-\phi\approx -1.618$。作部分分式分解：
+\[
+  \frac{1+z}{(1-\phi z)(1-\psi z)}
+  = \frac{A}{1-\phi z} + \frac{B}{1-\psi z}.
+\]
+代入 $z=\phi^{-1}$ 并利用 $\phi-\psi=\sqrt{5}$ 与 $\phi+1=\phi^2$ 得
+\[
+  A = \frac{1+\phi^{-1}}{1-\psi\phi^{-1}} = \frac{\phi+1}{\phi-\psi} = \frac{\phi^2}{\sqrt{5}},
+  \qquad
+  B = \frac{\psi+1}{\psi-\phi} = -\frac{\psi^2}{\sqrt{5}}.
+\]
+由推论~\ref{cor:ch2-meromorphic}（减去两个一阶极点主部后余式恒零），得精确闭式与渐近主项
+\[
+  w_n = \frac{\phi^{n+2} - \psi^{n+2}}{\sqrt{5}} = F_{n+2},
+  \qquad
+  w_n = \frac{\phi^{n+2}}{\sqrt{5}} + O\bigl(|\psi|^{n}\bigr).
+\]
+检验 $n=5$：递推序列为 $w_0=1, w_1=2, w_2=3, w_3=5, w_4=8, w_5=13$；主项给出 $\phi^7/\sqrt{5}\approx 12.9846$，截断误差 $|\psi|^7/\sqrt{5}\approx 0.0154$，四舍五入精确复原 $w_5=13$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch2-2}]
-\textbf{求 $(1-3z)^{-2}$ 的系数。}
+由 $\mathcal{B}=\mathcal{E}+\mathcal{Z}\times\mathcal{B}\times\mathcal{B}$ 译得二次方程 $z C(z)^2 - C(z) + 1 = 0$，两支形式解为
+\[
+  C_{\pm}(z) = \frac{1 \pm \sqrt{1-4z}}{2z}.
+\]
+对正号支，分子 $1+\sqrt{1-4z} = 2 - 2z + O(z^2)$ 在 $z=0$ 处取值为 $2\neq 0$，除以 $2z$ 后产生极点 $z^{-1} - 1 + O(z)$，不属于形式幂级数环 $\Q[[z]]$（亦不满足 $C(0)=1$）。相反，负号支分子 $1-\sqrt{1-4z} = 2z + 2z^2 + O(z^3)$ 恰含因子 $2z$，消去后满足 $C_-(0)=1$，故唯一解为 $C(z)=\frac{1-\sqrt{1-4z}}{2z}$。
 
-几何级数求导后除三，得 $(n+1)3^n$。
+为求二阶渐近展开，写 $C(z) = \frac{1}{2z} - \frac{1}{2z}(1-4z)^{1/2}$，故对 $n\ge 0$ 有
+\[
+  C_n = -\frac{1}{2}[z^{n+1}](1-4z)^{1/2}
+  = -\frac{1}{2}\cdot 4^{n+1}[u^{n+1}](1-u)^{1/2}
+  = -2\cdot 4^n [u^{n+1}](1-u)^{1/2}.
+\]
+在定理~\ref{thm:ch2-standard-scale} 中取 $\alpha=-1/2$ 与指标 $m=n+1$，注意到 $\Gamma(-1/2)=-2\sqrt{\pi}$ 且 $\frac{\alpha(\alpha-1)}{2}=\frac{3}{8}$，得
+\[
+  [u^{n+1}](1-u)^{1/2}
+  = \frac{(n+1)^{-3/2}}{-2\sqrt{\pi}}\!\left(1 + \frac{3}{8(n+1)} + O(n^{-2})\right).
+\]
+再利用 $(n+1)^{-3/2} = n^{-3/2}\bigl(1-\frac{3}{2n}+O(n^{-2})\bigr)$ 与 $\frac{3}{8(n+1)}=\frac{3}{8n}+O(n^{-2})$ 相乘：
+\[
+  C_n = \frac{4^n}{\sqrt{\pi}\,n^{3/2}}\!\left(1 - \frac{3}{2n} + O(n^{-2})\right)\!\left(1 + \frac{3}{8n} + O(n^{-2})\right)
+  = \frac{4^n}{\sqrt{\pi}\,n^{3/2}}\!\left(1 - \frac{9}{8n} + O(n^{-2})\right).
+\]
 \end{solution}
 
 \begin{solution}[\ref{ex:ch2-3}]
-\textbf{求 $1/(1-z^3)$ 的所有主奇点及系数。}
+\textbf{(1) 分析 $F(z)=(1-z^3)^{-1}$}。分母根为三次单位根 $1, \omega, \omega^2$（$\omega=e^{2\pi i/3}$），均位于单位圆 $|z|=1$ 上，故收敛半径 $R=1$，三个点皆为一阶主奇点。因 $\frac{\dd}{\dd z}(1-z^3)\big|_{z=\zeta} = -3\zeta^2 = -3\zeta^{-1}$，在每个 $\zeta\in\{1,\omega,\omega^2\}$ 处的主部为 $\frac{1/3}{1-z/\zeta}$，且三项主部之和恰等于 $F(z)$。由推论~\ref{cor:ch2-meromorphic} 得精确公式
+\[
+  [z^n]F(z) = \frac{1 + \omega^{-n} + \omega^{-2n}}{3}
+  = \begin{cases} 1, & 3\mid n, \\ 0, & 3\nmid n. \end{cases}
+\]
+三处极点同为最高阶（$r_j=1$）且模长相同，贡献量级完全一致；若仅保留 $z=1$ 处主部 $\frac{1/3}{1-z}$，会将所有系数错估为常数 $1/3$，对 $3\mid n$ 相对误差恒为 $2/3$，对 $3\nmid n$ 则为无穷大。
 
-三次单位根均为简单极点。
-三个几何级数 $1/(1-\omega z)$ 取平均，系数在三的倍数处为一，其余为零。
+\textbf{(2) 分析 $G(z)=(1-z)^{-2}(1+z)^{-1}$}。收敛半径 $R=1$，主奇点为 $z=1$（二阶极点）与 $z=-1$（一阶极点）。在 $z=1$ 处令 $u=1-z$，得 $G(z)=u^{-2}(2-u)^{-1} = \frac{1}{2}u^{-2}+\frac{1}{4}u^{-1}+O(1)$；在 $z=-1$ 处令 $v=1+z$，得 $G(z)=(2-v)^{-2}v^{-1} = \frac{1}{4}v^{-1}+O(1)$。三项主部之和恒等于 $G(z)$，故
+\[
+  [z^n]G(z) = \frac{n+1}{2} + \frac{1}{4} + \frac{(-1)^n}{4}.
+\]
+尽管 $z=-1$ 也在收敛圆上，但其极点阶数（$1$ 阶）严格低于 $z=1$ 的极点阶数（$2$ 阶），因此其贡献 $O(1)$ 相对于主项 $\frac{n+1}{2}$ 仅为 $O(n^{-1})$ 相对小量，单取 $z=1$ 主部仍给出正确的一阶渐近 $\frac{n}{2}\bigl(1+O(n^{-1})\bigr)$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch2-4}]
-\textbf{为何树的方程不能取另一个根？}
+令 $g(u):=u e^{-u}$。因 $g(0)=0$ 且 $g'(0)=1\neq 0$，由反函数定理，$g$ 在原点充分小邻域内是双全纯映射，其解析逆函数 $T(z)$ 满足 $T(0)=0$ 且 $T(z)e^{-T(z)}=z$，与 \eqref{eq:ch2-cayley-eq} 唯一形式解重合。
 
-正号分子在零处等于二，除以 $2z$ 后出现负一次项，不属于普通生成函数环。
+对 $n\ge 1$，先用分部积分或直接对 $T'(z)$ 提取 $[z^{n-1}]T'(z) = n[z^n]T(z)$：在围绕原点的充分小正向圆周 $\gamma_z$ 上，将其换元为小圆周 $\gamma_u$ 在 $g$ 下的像（局部单叶性保证缠绕数仍为 $1$），且 $T'(z)\,\dd z = \dd u$，故
+\begin{align*}
+  n[z^n]T(z)
+  &= \frac{1}{2\pi i}\oint_{\gamma_z} \frac{T'(z)}{z^n}\,\dd z
+   = \frac{1}{2\pi i}\oint_{\gamma_u} \frac{\dd u}{(u e^{-u})^n} \\
+  &= \frac{1}{2\pi i}\oint_{\gamma_u} \frac{e^{nu}}{u^n}\,\dd u
+   = [u^{n-1}]e^{nu}
+   = \frac{n^{n-1}}{(n-1)!}.
+\end{align*}
+两端同乘 $(n-1)!$ 即得 $t_n = n![z^n]T(z) = n^{n-1}$。
+
+下作奇点展开：由于 $g'(u)=(1-u)e^{-u}$ 在 $[0,1)$ 严格为正而在 $u=1$ 处首次为零，映射在 $u=1$（对应 $z=g(1)=e^{-1}$）处失去局部可逆性，由 Pringsheim 定理知 $\rho=e^{-1}$ 为主奇点。令 $u=1-v$（$v=1-T(z)$），展开 $1 - e g(1-v)$：
+\begin{align*}
+  1 - e z &= 1 - e(1-v)e^{-(1-v)} = 1 - (1-v)e^v \\
+          &= 1 - (1-v)\!\left(1 + v + \frac{v^2}{2} + \frac{v^3}{6} + \cdots\right)
+           = \frac{v^2}{2} + \frac{v^3}{3} + O(v^4).
+\end{align*}
+反解 $v>0$（沿 $z\to (e^{-1})^-$ 时 $T(z)\to 1^-$，取正平方根支），立得
+\[
+  1 - T(z) = v = \sqrt{2(1-ez)} - \frac{2}{3}(1-ez) + O\!\left((1-ez)^{3/2}\right).
+\]
+因 $T$ 在 $e^{-1}$ 的 $\Delta$-域内解析，对 $T(z) = 1 - \sqrt{2}(1-ez)^{1/2} + O(1-ez)$ 应用定理~\ref{thm:ch2-transfer}(3)（$\rho=e^{-1},\alpha=-1/2,\Gamma(-1/2)=-2\sqrt{\pi}$）：
+\[
+  [z^n]T(z) \sim -\sqrt{2}\,e^n\frac{n^{-3/2}}{-2\sqrt{\pi}} = \frac{e^n}{\sqrt{2\pi}\,n^{3/2}}.
+\]
+另一方面，将命题~\ref{prop:ch2-stirling-saddle} 的 Stirling 公式代入精确结果 $\frac{t_n}{n!}=\frac{n^{n-1}}{n!}$，同样得 $\frac{n^{n-1}}{\sqrt{2\pi n}(n/e)^n}=\frac{e^n}{\sqrt{2\pi}\,n^{3/2}}$，二者逐因子吻合。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch2-5}]
-\textbf{证明 $C_n/4^n$ 的级数和为二。}
+满足 $\pi^2=\id$ 的置换其不相交轮换分解中只允许长度为 $1$（不动点，计 $1$ 种）或长度为 $2$（对换，计 $1$ 种）的轮换。故连通构件 EGF 为 $\widehat{D}(z)=z+\frac{z^2}{2}$，由定理~\ref{thm:ch2-symbolic-translation}(2)（$\mathrm{SET}$ 转译）立得对合置换的 EGF 为
+\[
+  \widehat{I}(z) = \exp\!\left(z + \frac{z^2}{2}\right).
+\]
+验证 $\widehat{I}(z)$ 的 Hayman 可容许性（$R=\infty$）：计算 $a(r)=r+r^2$ 与 $b(r)=r+2r^2$，当 $r\to\infty$ 时二者均趋于 $+\infty$，满足 (H1)。选取 $\theta_0(r):=r^{-5/6}$：
+\begin{itemize}
+  \item \textbf{验证 (H2)}：记 $h(r e^{i\theta}) = r e^{i\theta} + \frac{1}{2}r^2 e^{2i\theta}$。按 $\theta$ 展开至二阶，三次余项阶数为 $O\bigl((r+4r^2)|\theta|^3\bigr)$。在 $|\theta|\le r^{-5/6}$ 上，该余项一致满足 $O(r^2\cdot r^{-5/2}) = O(r^{-1/2})\to 0$，故 $\widehat{I}(r e^{i\theta}) \sim \widehat{I}(r)\exp\bigl(i\theta a(r) - \frac{1}{2}\theta^2 b(r)\bigr)$ 一致成立。
+  \item \textbf{验证 (H3)}：在 $r^{-5/6}\le|\theta|\le\pi$ 上，利用 $1-\cos\theta\ge 0$ 与 $\cos(2\theta)=1-2\sin^2\theta$：
+  \[
+    \operatorname{Re}\bigl(h(r) - h(r e^{i\theta})\bigr)
+    = r(1-\cos\theta) + \frac{r^2}{2}\bigl(1-\cos(2\theta)\bigr)
+    = r(1-\cos\theta) + r^2\sin^2\theta.
+  \]
+  若 $|\theta|\in[r^{-5/6}, \pi/2]$，则 $\sin^2\theta \ge \frac{4}{\pi^2}\theta^2 \ge \frac{4}{\pi^2}r^{-5/3}$，于是 $r^2\sin^2\theta \ge \frac{4}{\pi^2}r^{1/3}$；若 $|\theta|\in[\pi/2, \pi]$，则 $1-\cos\theta \ge 1$，于是 $r(1-\cos\theta)\ge r$。两段均满足 $|\widehat{I}(r e^{i\theta})/\widehat{I}(r)| \le \exp(-c r^{1/3}) = o(b(r)^{-1/2})$，验证 (H3)。
+\end{itemize}
 
-对 $0<r<1/4$ 先用根式计算 $C(r)$。
-令 $r$ 单调趋近边界，非负项允许交换极限与求和，右端趋于二。
-
-可把交换极限的理由拆成两个不等式。
-取任意 $m$，有 $\sum_{n=0}^m C_n r^n\le C(r)$，先令 $r$ 趋于 $1/4$，再令 $m$ 趋于无穷，得边界和至多二。
-反过来，对于所有内点 $r$，边界和逐项控制 $C(r)$，取上确界得其至少为二。
-有限和这一步很重要，直接将 $1/4$ 代入形式级数恒等式还需要证明收敛。
-还可用渐近式查看截断精度，因 $C_n/4^n\sim1/(\sqrt\pi n^{3/2})$，截到第 $m$ 项的尾和约为 $2/\sqrt{\pi m}$。
+由定理~\ref{thm:ch2-hayman-saddle}，鞍点方程 $r_n + r_n^2 = n$ 的正解为
+\[
+  r_n = \frac{\sqrt{4n+1}-1}{2} = \sqrt{n}\!\left(1 - \frac{1}{2\sqrt{n}} + \frac{1}{8n} + O(n^{-2})\right).
+\]
+由此逐项展开指数部分：
+\begin{align*}
+  r_n + \frac{r_n^2}{2} &= \frac{n + r_n}{2} = \frac{n}{2} + \frac{\sqrt{n}}{2} - \frac{1}{4} + O(n^{-1/2}), \\
+  -n\ln r_n &= -\frac{n}{2}\ln n - n\ln\!\left(1 - \frac{1}{2\sqrt{n}} + \frac{1}{8n} + O(n^{-2})\right)
+  = -\frac{n}{2}\ln n + \frac{\sqrt{n}}{2} + O(n^{-1/2}),
+\end{align*}
+（注意二次项 $-\frac{1}{8n} + \frac{1}{2}\bigl(\frac{1}{2\sqrt{n}}\bigr)^2 = 0$ 恰好抵消）。又 $b(r_n)=r_n+2r_n^2 = 2n-r_n \sim 2n$，将 $n! \sim \sqrt{2\pi n}\,n^n e^{-n}$ 代入 $I_n = n![z^n]\widehat{I}(z) \sim n!\frac{\widehat{I}(r_n)}{r_n^n\sqrt{2\pi b(r_n)}}$：
+\[
+  I_n \sim \frac{\sqrt{2\pi n}}{\sqrt{2\pi\cdot 2n}}\,n^{n - n/2}\exp\!\left(-n + \frac{n}{2} + \sqrt{n} - \frac{1}{4}\right)
+  = \frac{1}{\sqrt{2}}\,n^{n/2}\exp\!\left(-\frac{n}{2} + \sqrt{n} - \frac{1}{4}\right).
+\]
 \end{solution}
 
 \begin{solution}[\ref{ex:ch2-6}]
-\textbf{结合“用整数递推检验归一化比值”程序，修改实验估计相对误差首项。}
-
-逐步加倍 $n$ 并输出 $n(r-1)$。
-中心二项式 Stirling 修正为 $1-1/(8n)+O(n^{-2})$，再乘 $n/(n+1)$，预期极限 $-9/8$。
-\end{solution}
+固定点 $n$ 要么自成 $1$-轮换（余下 $n-1$ 个元素有 $I_{n-1}$ 种对合），要么与其余 $n-1$ 个元素之一结成 $2$-轮换（余下 $n-2$ 个元素有 $I_{n-2}$ 种对合），故得精确整数递推 $I_n = I_{n-1} + (n-1)I_{n-2}$（$I_0=I_1=1$）。在鞍点圆周 $r_n=(\sqrt{4n+1}-1)/2$ 上实施 Cauchy 围道梯形求积，并与精确鞍点 Hayman 公式 $I_n^{\mathrm{Hay}}(r_n)$（保留 $r_n$ 精确值，误差阶 $O(n^{-1})$）及闭式渐近 $I_n^{\mathrm{asy}}$（因 $r_n$ 截断引入 $O(n^{-1/2})$ 误差）作对数空间比较（避免大整数阶乘溢出）。自包含实现如下：
 
 \begin{pythoncode}
-from math import comb,pi,sqrt
-def error(n):
-    c = comb(2*n,n)//(n+1)
-    r = c/4**n*n**1.5*sqrt(pi)
-    return n*(r-1)
-for n in (64,128,256,512):
-    print(n,error(n))
-assert abs(error(512)+9/8)<.003
+import math
+import numpy as np
+from scipy.special import gammaln
+
+
+def exact_involutions(max_n):
+    inv = [1, 1]
+    for k in range(2, max_n + 1):
+        inv.append(inv[-1] + (k - 1) * inv[-2])
+    return inv
+
+
+def cauchy_involution(n, num_pts=512):
+    r = 0.5 * (math.sqrt(4.0 * n + 1.0) - 1.0)
+    theta = np.linspace(0.0, 2.0 * np.pi, num_pts,
+                        endpoint=False)
+    z = r * np.exp(1j * theta)
+    # 减去峰值实部 r + r*r/2 防止大 n 指数溢出
+    shift = r + 0.5 * r * r
+    vals = np.exp(z + 0.5 * z * z - shift - 1j * n * theta)
+    mean_re = float(np.real(np.mean(vals)))
+    log_est = (float(gammaln(n + 1)) + shift
+               - n * math.log(r) + math.log(mean_re))
+    return log_est, r
+
+
+def main():
+    inv = exact_involutions(60)
+    print("  n | cauchy_err |   hay_err |   asy_err")
+    prev_hay, prev_asy = 1.0, 1.0
+    for n in (10, 20, 40, 60):
+        log_ex = math.log(inv[n])
+        log_c, r = cauchy_involution(n)
+        b_val = r + 2.0 * r * r
+        log_hay = (float(gammaln(n + 1)) + r + 0.5 * r * r
+                   - n * math.log(r)
+                   - 0.5 * math.log(2.0 * math.pi * b_val))
+        log_asy = (-0.5 * math.log(2.0)
+                   + 0.5 * n * math.log(n)
+                   - 0.5 * n + math.sqrt(n) - 0.25)
+        ec = abs(math.expm1(log_c - log_ex))
+        eh = abs(math.expm1(log_hay - log_ex))
+        ea = abs(math.expm1(log_asy - log_ex))
+        assert ec < 1e-12 and eh < ea
+        assert eh < prev_hay and ea < prev_asy
+        prev_hay, prev_asy = eh, ea
+        print(f"{n:3d} | {ec:10.2e} | {eh:9.2e} | {ea:9.2e}")
+
+
+if __name__ == "__main__":
+    main()
 \end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+  n | cauchy_err |   hay_err |   asy_err
+ 10 |   1.78e-15 |  1.41e-02 |  7.69e-02
+ 20 |   3.55e-15 |  7.85e-03 |  5.67e-02
+ 40 |   1.42e-14 |  4.03e-03 |  4.17e-02
+ 60 |   4.26e-14 |  2.71e-03 |  3.47e-02
+\end{verbatim}
+数据清晰验证了两阶误差机制：其一，扣除峰值指数后沿精确鞍点圆周作 $512$ 点梯形求积，在 $n=60$（$I_{60}\approx 6.96\times 10^{41}$）处仍达到 $4.26\times 10^{-14}$ 精度；其二，保留精确鞍点 $r_n$ 的 Hayman 公式 \texttt{hay\_err} 随 $n$ 翻倍近似减半（$1.41\times 10^{-2}\to 7.85\times 10^{-3}\to 4.03\times 10^{-3}$，严格吻合 $O(n^{-1})$），而闭式展开 \texttt{asy\_err} 因截断 $r_n$ 引入 $O(n^{-1/2})$ 修正，衰减速率明显更慢（$n$ 增至 $4$ 倍时误差仅近似减半：$7.69\times 10^{-2}\to 4.17\times 10^{-2}$）。
+\end{solution}

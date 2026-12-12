@@ -53,7 +53,7 @@
   left=9pt, right=9pt, top=5pt, bottom=5pt,
   before skip=0pt, after skip=8pt
 ]
-  \noindent 本册与《超级计算数学》逐章对应，共 120 题。各题先列题意，随后给出解答。点击题号可回查主书。建议先独立完成推导，再用每章最后一题检查程序在条件改变后的行为。
+  \noindent 本手册为《超级计算数学：逼近、数值、优化与高维随机》（第 1--20 章）的独立配套解答册，收录全书全部 \textbf{120 道分层习题}（每章 6 题，涵盖基础、进阶、挑战与 Python 数值仿真实验）的完整误差推导、收敛率证明与可复现验证代码。文中所有“定义 / 定理 / 命题 / 习题”交叉编号均通过 \texttt{xr-hyper} 与主书精确同步；建议先独立完成误差界分析与数值实验后再对照查阅。
 \end{tcolorbox}
 
 \makeatletter
@@ -90,7 +90,6 @@
 }
 \makeatother
 \pagestyle{fancy}
-\ifnum\catcompact=1\linespread{1.23}\selectfont\fi
 
 \input{chapters/_sol_01}
 \input{chapters/_sol_02}
@@ -112,4 +111,5 @@
 \input{chapters/_sol_18}
 \input{chapters/_sol_19}
 \input{chapters/_sol_20}
+
 \end{document}

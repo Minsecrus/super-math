@@ -1,210 +1,563 @@
-\chapter{有限元、自适应网格、谱方法与伴随优化}\label{ch:9}
+% ============================================================================
+% 第 9 章：有限元（FEM/DG）、自适应网格、谱方法与伴随优化
+% ============================================================================
+\chapter{有限元（FEM/DG）、自适应网格、谱方法与伴随优化}\label{ch:9}
 
-\begin{intuition}
-一块导热板上只有几个温度传感器，却有数千个未知热源系数。
-如果给每个系数都作一次扰动并重新求解，求梯度的代价就与未知数个数成倍增长。
-先弄清有限元方程如何由测试函数产生，再把观测误差作为转置方程的载荷，可以一次得到全部方向的信息。
+\begin{intuition}[从变分投影到亿级参数的 $O(1)$ 伴随梯度]
+一块几何形状复杂的导热芯片上布置了 $10$ 个温度传感器，而我们需要反演表面上 $10^5$ 个空间网格点处的未知热源分布，使模拟温度与实测数据吻合。首先，复杂边界与材料间断使规则差分网格寸步难行，必须借助基于积分弱形式的\emph{有限元方法}在非结构三角网格上建立稳定离散，并通过局部残差自动在热流奇异处加密网格；其次，若用有限差分逐个扰动 $10^5$ 个热源参数来求目标泛函的梯度，每步优化迭代都要求解 $10^5$ 次大型偏微分方程，计算代价令人窒息。
+
+本章将变分偏微分方程离散理论与现代 PDE 约束优化无缝衔接，构筑三大支柱：
+\begin{enumerate}
+  \item \textbf{有限元、自适应网格、DG 与谱方法}：以 Lax--Milgram 与 C\'ea 引理建立先验收敛骨架，用 Aubin--Nitsche 对偶技巧将 $L^2$ 精度提升至 $O(h^2)$，导出可计算的后验残差自适应指示子，并延展至间断 Galerkin 与全局谱方法；
+  \item \textbf{反问题不适定性与正则化}：剖析热方程逆时反演的指数高频放大灾难，揭示 Tikhonov 谱滤波与高斯贝叶斯后验众数（MAP）的内在等价性；
+  \item \textbf{伴随状态法与离散一致性}：以 Lagrange 乘子法导出与参数维数完全无关的 $O(1)$ 伴随梯度引擎，辨明“先离散后伴随”与“先伴随后离散”两条路径的本质分野。
+\end{enumerate}
 \end{intuition}
 
-\section{弱形式与刚度矩阵}\label{sec:ch9-adjoint}
+% ----------------------------------------------------------------------------
+\section{有限元弱形式、先验与后验误差、DG 与谱方法}\label{sec:ch9-fem-amr-dg}
+% ----------------------------------------------------------------------------
 
-\begin{definition}[弱形式与刚度矩阵]\label{def:ch9-adjoint}\idxtarget{idx:ch9-adjoint}
-在有界 Lipschitz 区域内考虑 $-\nabla\cdot(k\nabla u)=f$，边界取零，$k$ 有正下界和有限上界。
-令 $V=H_0^1$，记 $a(u,v)=\int k\nabla u\cdot\nabla v$，$L(v)=\int fv$。
-分部积分后要求对所有 $v\in V$ 有 $a(u,v)=L(v)$。
-取子空间 $V_h$ 的基 $\phi_i$，写 $u_h=\sum_j U_j\phi_j$，便得 $KU=F$，其中 $K_{ij}=a(\phi_j,\phi_i)$，$F_i=L(\phi_i)$。
+考虑有界 Lipschitz 多边形区域 $\Omega \subset \R^d$（$d=1,2,3$）上的二阶椭圆边值问题
+\begin{equation}\label{eq:ch9-elliptic-pde}
+  -\divv(\kappa \grad u) = f \quad \text{于 }\Omega,
+  \qquad u = 0 \quad \text{于 }\partial\Omega,
+\end{equation}
+其中扩散系数满足一致椭圆条件 $0 < \kappa_{\min} \le \kappa(x) \le \kappa_{\max} < \infty$，右端源项 $f\in L^2(\Omega)$。传统强解要求 $u\in C^2(\Omega)$，在拐角奇性或间断系数下往往不存在；将方程乘以光滑测试函数 $v\in C_c^\infty(\Omega)$ 并应用 Green 分部积分公式，即可把二阶导数均摊给试探函数与测试函数，从而将问题自然延拓至卷二建立的 Sobolev 空间 $V := H_0^1(\Omega)$。
+
+\begin{definition}[变分弱形式与 P1 有限元刚度/质量矩阵]\label{def:ch9-weak-fem}\idxtarget{idx:ch9-weak-form}\idxtarget{idx:ch9-barycentric-coordinates}\idxtarget{idx:ch9-essential-boundary-condition}\idxtarget{idx:ch9-mass-matrix}
+定义双线性形式 $a: V\times V \to \R$ 与连续线性泛函 $\ell: V\to\R$ 分别为
+\[
+  a(u, v) := \int_\Omega \kappa \grad u \cdot \grad v\,\dd x,
+  \qquad
+  \ell(v) := \int_\Omega f v\,\dd x.
+\]
+\begin{enumerate}
+  \item 方程 \eqref{eq:ch9-elliptic-pde} 的\term{变分弱形式}（weak form）为：求 $u\in V = H_0^1(\Omega)$ 使对一切 $v\in V$ 成立 $a(u,v) = \ell(v)$。此处 $u|_{\partial\Omega}=0$ 直接写入函数空间 $V$，称为\term{本质边界条件}（essential boundary condition）；而 Neumann 法向通量条件自动出现在分部积分边界项中，称为自然边界条件。
+  \item 将 $\Omega$ 剖分为协调三角形（或区间）网格 $\cat{T}_h$（最大单元直径记为 $h := \max_{K\in\cat{T}_h} h_K$），构造连续分段线性\term{P1 有限元空间}
+  \[
+    V_h := \bigl\{v_h \in C(\overline{\Omega}) : v_h|_K \in \mathbb{P}_1(K)\ (\forall K\in\cat{T}_h),\ v_h|_{\partial\Omega}=0\bigr\} \subset V.
+  \]
+  在每个三角形 $K$ 上，三个局部节点基函数恰是该三角形的\term{重心坐标} $\lambda_1, \lambda_2, \lambda_3$（满足 $\lambda_i(p_j)=\delta_{ij}$ 且 $\sum_{i=1}^3 \lambda_i \equiv 1$），其梯度 $\grad\lambda_i$ 在 $K$ 内为常向量。
+  \item 记 $V_h$ 的全局内部节点基为 $\{\varphi_1,\dots,\varphi_N\}$，写 $u_h = \sum_{j=1}^N U_j \varphi_j$，则 Galerkin 离散 $a(u_h, v_h)=\ell(v_h)$（$\forall v_h\in V_h$）等价于稀疏对称正定线性方程组 $K U = F$，其中
+  \[
+    K_{ij} := a(\varphi_j, \varphi_i), \qquad
+    M_{ij} := \int_\Omega \varphi_j \varphi_i\,\dd x, \qquad
+    F_i := \ell(\varphi_i)
+  \]
+  分别称为全局\term{刚度矩阵}、\term{质量矩阵}（在含时演化与 $L^2$ 投影中扮演核心角色）与载荷向量。
+\end{enumerate}
 \end{definition}
 
-\begin{theorem}[Céa 估计]\label{thm:ch9-adjoint}
-设 $a$ 在实 Hilbert 空间上满足
-\[
-  \lvert a(w,v)\rvert\le M\lVert w\rVert\lVert v\rVert
-\]
- 和 $a(v,v)\ge\alpha\lVert v\rVert^2$，$\alpha>0$。
-若连续问题与相容子空间问题均取同一形式及载荷，则
-\[
-  \lVert u-u_h\rVert\le(M/\alpha)\inf_{v_h\in V_h}\lVert u-v_h\rVert .
-\]
+由于双线性形式 $a$ 在实 Hilbert 空间 $V$ 上满足有界性 $|a(w,v)| \le M\|w\|_V\|v\|_V$ 与强制性 $a(v,v)\ge\alpha\|v\|_V^2$（$\alpha>0$，对 \eqref{eq:ch9-elliptic-pde} 由 Poincaré 不等式直接成立），Lax--Milgram 定理保证连续解 $u\in V$ 与离散解 $u_h\in V_h$ 均存在唯一。有限元误差分析的第一块基石是下面的拟最优逼近引理。
 
+\begin{lemma}[Galerkin 正交性与 C\'ea 引理]\label{lem:ch9-cea}\idxtarget{idx:ch9-adjoint}\idxtarget{idx:ch9-cea-lemma}
+设 $a: V\times V\to\R$ 满足连续性 $|a(w,v)|\le M\|w\|_V\|v\|_V$ 与强制性 $a(v,v)\ge\alpha\|v\|_V^2$（$\alpha>0$），$V_h \subseteq V$ 为任意闭（相容）子空间。记 $u\in V$ 与 $u_h\in V_h$ 分别为连续与离散弱解，则：
+\begin{enumerate}
+  \item \term{Galerkin 正交性}：误差 $e_h := u - u_h$ 满足
+  \begin{equation}\label{eq:ch9-galerkin-orth}
+    a(u - u_h, v_h) = 0, \qquad \forall v_h \in V_h.
+  \end{equation}
+  \item \term{C\'ea 引理}：离散解在 $V$-范数下达到直至常数因子 $M/\alpha$ 的拟最佳逼近：
+  \begin{equation}\label{eq:ch9-cea}
+    \|u - u_h\|_V \le \frac{M}{\alpha}\,\inf_{v_h \in V_h} \|u - v_h\|_V.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) 因为 $V_h \subseteq V$，对任意 $v_h\in V_h$ 同时有 $a(u, v_h)=\ell(v_h)$ 与 $a(u_h, v_h)=\ell(v_h)$，两式相减立得 \eqref{eq:ch9-galerkin-orth}。
+
+(2) 任取 $v_h \in V_h$，则 $u_h - v_h \in V_h$。由强制性、Galerkin 正交性 \eqref{eq:ch9-galerkin-orth} 与连续性依次推得
+\begin{align*}
+  \alpha \|u - u_h\|_V^2
+  &\le a(u - u_h, u - u_h) \\
+  &= a(u - u_h, u - v_h) + a(u - u_h, v_h - u_h) \\
+  &= a(u - u_h, u - v_h)
+   \le M \|u - u_h\|_V \|u - v_h\|_V.
+\end{align*}
+若 $\|u-u_h\|_V = 0$ 则 \eqref{eq:ch9-cea} 平凡成立；否则两边消去 $\|u-u_h\|_V$ 并对一切 $v_h\in V_h$ 取下确界即证。
+\end{proof}
+
+\begin{corollary}[对称情形下的能量最优性与勾股定理]\label{cor:ch9-energy-pythagoras}
+若 $a$ 进一步对称，则能量范数 $\|v\|_a := \sqrt{a(v,v)}$ 构成 $V$ 上等价内积范数。此时 $u_h$ 是 $u$ 在能量内积下到 $V_h$ 的\textbf{精确正交投影}，满足能量勾股公式与常数等于 $1$ 的最佳逼近：
+\[
+  \|u - v_h\|_a^2 = \|u - u_h\|_a^2 + \|u_h - v_h\|_a^2 \quad (\forall v_h\in V_h),
+  \qquad
+  \|u - u_h\|_a = \inf_{v_h\in V_h} \|u - v_h\|_a.
+\]
+\end{corollary}
+
+\begin{proof}
+记 $u - v_h = (u - u_h) + (u_h - v_h)$，展开能量平方 $\|u-v_h\|_a^2 = a(u-u_h,u-u_h) + 2a(u-u_h,u_h-v_h) + a(u_h-v_h,u_h-v_h)$。因为 $u_h - v_h \in V_h$，中间交叉项由 Galerkin 正交性 \eqref{eq:ch9-galerkin-orth} 精确为零，立得勾股公式；舍去非负项 $\|u_h-v_h\|_a^2$ 并取下确界即知 $v_h=u_h$ 唯一极小化能量误差。
+\end{proof}
+
+C\'ea 引理巧妙地把偏微分方程的求解误差转化为了纯函数逼近论中的\emph{插值误差}问题！对 P1 有限元，结合插值估计与对偶论证，即可精确锁定 $H^1$ 与 $L^2$ 两种范数下的最优收敛阶。
+
+\begin{theorem}[P1 有限元 $H^1$ 先验误差与 Aubin--Nitsche 对偶 $L^2$ 估计]\label{thm:ch9-h1-l2-error}\idxtarget{idx:ch9-aubin-nitsche-duality}
+设 $\Omega\subset\R^d$（$d\in\{1,2\}$）为凸多边形区域（或单位区间），网格族 $\{\cat{T}_h\}$ 形状正则（即最小内角一致有正下界），考虑 $-\Delta u = f$（$u|_{\partial\Omega}=0$）且真解 $u\in H^2(\Omega)\cap H_0^1(\Omega)$。则存在仅依赖区域与网格最小角的常数 $C_1, C_2 > 0$，使 P1 有限元解 $u_h\in V_h$ 满足：
+\begin{enumerate}
+  \item \textbf{$H^1$ 能量误差为一阶}：$|u - u_h|_{H^1(\Omega)} \le C_1 h\,|u|_{H^2(\Omega)}$；
+  \item \textbf{$L^2$ 范数误差为二阶}：$\|u - u_h\|_{L^2(\Omega)} \le C_2 h^2\,|u|_{H^2(\Omega)}$。
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
-对任意离散测试函数相减两式，得 $a(u-u_h,w_h)=0$。
-令 $e=u-u_h$，在 $a(e,e)$ 的第二槽中加减任意 $v_h$，利用正交性消掉 $v_h-u_h$。
-于是
+(1) 令 $I_h u \in V_h$ 为 $u$ 的全局节点线性插值（由 $d\le 2$ 下的 Sobolev 嵌入 $H^2(\Omega)\hookrightarrow C(\overline{\Omega})$ 良定）。先考察一维单区间 $K=[a,b]$（宽 $h_K=b-a$）：记 $\zeta := u - I_h u$，因 $\zeta(a)=\zeta(b)=0$，由 Rolle 定理 $\zeta'$ 在 $K$ 内至少有一零点 $c$，且 $\zeta''=u''$。对任意 $x\in K$ 用 Cauchy--Schwarz 得
 \[
-  \alpha\lVert e\rVert^2\le a(e,u-v_h)\le M\lVert e\rVert\lVert u-v_h\rVert .
+  |\zeta'(x)| = \Bigl|\int_c^x u''(t)\,\dd t\Bigr| \le \sqrt{h_K}\,\|u''\|_{L^2(K)},
+\]
+平方积分得 $\|\zeta'\|_{L^2(K)} \le h_K \|u''\|_{L^2(K)}$（展开成正弦级数可得更锐利的 Wirtinger 常数 $h_K/\pi$）。在二维形状正则三角形 $K$ 上，经仿射变换 $x = F_K(\hat{x}) = B_K \hat{x} + b_K$ 映自参考三角形 $\widehat{K}$：由 Bramble--Hilbert 引理，$\|\widehat{\grad}(\hat{u} - \widehat{I}\hat{u})\|_{L^2(\widehat{K})} \le \widehat{C} |\hat{u}|_{H^2(\widehat{K})}$；再利用几何缩放界 $\|B_K\|_2 \le c h_K$、$\|B_K^{-1}\|_2 \le c \rho_K^{-1}$（形状正则保证 $h_K/\rho_K \le \sigma_0$），变元替换得 $|u - I_h u|_{H^1(K)} \le C_1 h_K |u|_{H^2(K)}$。对所有单元平方求和并开方，再代入推论~\ref{cor:ch9-energy-pythagoras}（此处 $\|v\|_a = |v|_{H^1(\Omega)}$）：
+\[
+  |u - u_h|_{H^1(\Omega)} \le |u - I_h u|_{H^1(\Omega)} \le C_1 h\,|u|_{H^2(\Omega)}.
 \]
 
-误差为零时结论显然，否则约去其范数再取下确界。
-若形式还对称，则在能量内积下是正交投影，最佳逼近常数可直接取一。
+(2) \textbf{Aubin--Nitsche 对偶技巧}：直接用 Poincaré 不等式只能从 (1) 得到粗糙的 $O(h)$ 界，为多赢一阶 $h$，以误差 $e_h := u - u_h \in L^2(\Omega)$ 为右端载荷构造辅助\term{对偶椭圆问题}：求 $w \in H_0^1(\Omega)$ 满足
+\[
+  -\Delta w = e_h \quad \text{于 }\Omega, \qquad w = 0 \quad \text{于 }\partial\Omega,
+\]
+其弱形式为 $a(v, w) = (e_h, v)_{L^2(\Omega)}$（$\forall v\in H_0^1(\Omega)$）。因为 $\Omega$ 是凸多边形，椭圆正则性理论保证 $w \in H^2(\Omega)\cap H_0^1(\Omega)$ 且存在仅依赖 $\Omega$ 的常数 $C_{\mathrm{reg}}$ 使
+\begin{equation}\label{eq:ch9-elliptic-reg}
+  |w|_{H^2(\Omega)} \le C_{\mathrm{reg}}\,\|e_h\|_{L^2(\Omega)}
+  \quad\text{（例如在正方形 }(0,1)^2\text{ 上 } C_{\mathrm{reg}} = 1\text{）}.
+\end{equation}
+在对偶弱形式中取 $v = e_h$，再利用 Galerkin 正交性 $a(e_h, I_h w) = 0$ 与 Cauchy--Schwarz 不等式：
+\begin{align*}
+  \|e_h\|_{L^2(\Omega)}^2
+  &= a(e_h, w) = a(e_h, w - I_h w) \\
+  &\le |e_h|_{H^1(\Omega)}\,|w - I_h w|_{H^1(\Omega)} \\
+  &\le \bigl(C_1 h |u|_{H^2(\Omega)}\bigr)\bigl(C_1 h |w|_{H^2(\Omega)}\bigr)
+   \le C_1^2 C_{\mathrm{reg}} h^2 |u|_{H^2(\Omega)}\,\|e_h\|_{L^2(\Omega)}.
+\end{align*}
+两边消去 $\|e_h\|_{L^2(\Omega)}$ 即得 $\|u - u_h\|_{L^2(\Omega)} \le C_2 h^2 |u|_{H^2(\Omega)}$（$C_2 := C_1^2 C_{\mathrm{reg}}$）。
 \end{proof}
 
-\section{从三角形装配到误差指示}\label{sec:ch9-adjoint-1}
+然而当微分算子失去对称性且对流远强于扩散时，C\'ea 引理中的比率 $M/\alpha$ 剧烈膨胀，标准 Galerkin 有限元会彻底失效。
 
-\idxtarget{idx:ch9-barycentric-coordinates}线性三角形上的三个帽函数为重心坐标，梯度常值。
-常数 $k$ 下局部刚度为 $k$ 乘面积再乘梯度 Gram 矩阵。
-\idxtarget{idx:ch9-essential-boundary-condition}装配时按全局顶点编号累加，施加本质边界条件前，每个单元的行和都为零。
-\idxtarget{idx:ch9-flux-jump}对 Poisson 问题，残差型指示量的平方可取单元直径平方乘体残差二范数平方，加各内边长度乘法向通量跳跃二范数平方的一半。
-线性元在单元内的拉普拉斯为零，因而不能只查体残差。
-\idxtarget{idx:ch9-local-refinement}按贡献标记、局部加密并维持网格形状正则性，就形成自适应循环。
+\begin{example}[反例：对流主导无稳定化标准 Galerkin 的 P\'eclet 振荡]\label{ex:ch9-peclet-oscillation}
+考虑一维常系数对流扩散方程 $-\varepsilon u'' + b u' = 0$（$\varepsilon, b > 0$，$x\in(0,1)$），边值 $u(0)=0, u(1)=1$。精确解 $u(x) = \frac{e^{bx/\varepsilon}-1}{e^{b/\varepsilon}-1}$ 严格单调递增，在右端 $x=1$ 附近形成厚度为 $O(\varepsilon/b)$ 的指数边界层。
 
-\section{间断与全局基}\label{sec:ch9-adjoint-2}
+在等距网格 $x_j = jh$（$h=1/N$）上采用标准 P1 Galerkin 有限元，内部节点方程恰好等价于中心差分：
+\[
+  -\frac{\varepsilon}{h^2}(U_{j-1}-2U_j+U_{j+1}) + \frac{b}{2h}(U_{j+1}-U_{j-1}) = 0.
+\]
+定义\term{网格 P\'eclet 数} $\mathrm{Pe}_h := \frac{bh}{2\varepsilon}$。上式改写为相邻增量比值递推
+\[
+  (1 - \mathrm{Pe}_h)(U_{j+1} - U_j) = (1 + \mathrm{Pe}_h)(U_j - U_{j-1})
+  \implies
+  \frac{U_{j+1} - U_j}{U_j - U_{j-1}} = \frac{1 + \mathrm{Pe}_h}{1 - \mathrm{Pe}_h}.
+\]
+一旦粗网格满足 $\mathrm{Pe}_h > 1$（即 $h > 2\varepsilon/b$），公比 $\frac{1+\mathrm{Pe}_h}{1-\mathrm{Pe}_h} < 0$ 严格为负！离散解的相邻增量必然逐点正负交替变号，在整个区域内爆发剧烈的非物理锯齿振荡。从 C\'ea 引理视角看，此时 $M/\alpha = O(b/\varepsilon) \gg 1$，放任离散解大幅偏离最佳逼近。工程上通过引入流线迎风稳定化（SUPG）或添加人工扩散 $\varepsilon_{\mathrm{art}} = O(bh)$ 即可压制振荡。
+\end{example}
 
-间断 Galerkin 允许相邻单元具有不同迹。
-\idxtarget{idx:ch9-normal-derivative}对扩散问题，对称内罚法在体积分之外减去平均法向导数与函数跳跃的两项对偶配对，再加 $\eta/h$ 倍跳跃乘积积分。
-固定次数下，依赖形状正则性的足够大罚参数给出强制性。
-若周期解很光滑，Fourier 谱法将常系数微分变为逐频率乘法。
-有限区间上可用 Chebyshev 基，边界条件通过消元或附加方程施加。
-局部奇性常使全局系数衰减变慢。
+先验误差界依赖未知真解的 $|u|_{H^2(\Omega)}$，当区域存在凹角或源项存在局部奇性时，$u\notin H^2(\Omega)$ 且均匀加密极为浪费。为此需要仅利用已算出的 $u_h$ 评估局部误差，驱动\term{自适应网格加密}（AMR）。
 
-\section{逆热传导与正则化}\label{sec:ch9-adjoint-3}
+\begin{proposition}[残差型后验误差估计子与自适应网格加密]\label{prop:ch9-amr-residual}\idxtarget{idx:ch9-flux-jump}\idxtarget{idx:ch9-local-refinement}\idxtarget{idx:ch9-a-posteriori-error-estimator}
+对 Poisson 问题 $-\Delta u = f$（$u|_{\partial\Omega}=0$）的有限元解 $u_h\in V_h$，记 $\cat{E}_h^{\mathrm{int}}$ 为所有内部边（面）的集合。定义每个单元 $K\in\cat{T}_h$ 上的局部\term{残差型误差指示子} $\eta_K$ 满足
+\begin{equation}\label{eq:ch9-residual-estimator}
+  \eta_K^2 := h_K^2 \|f + \Delta u_h\|_{L^2(K)}^2
+  + \frac{1}{2} \sum_{e \subset \partial K \cap \cat{E}_h^{\mathrm{int}}}
+    h_e \bigl\|[\partial_n u_h]_e\bigr\|_{L^2(e)}^2,
+\end{equation}
+其中 $[\partial_n u_h]_e := \grad u_h|_{K_+}\cdot n_+ + \grad u_h|_{K_-}\cdot n_-$ 为跨过内边 $e$ 的法向\term{通量跳跃}（注意对 P1 单元有 $\Delta u_h|_K \equiv 0$，故法向通量跳跃承载了主要误差信息）。则存在仅依赖网格形状正则性的常数 $C_{\mathrm{rel}} > 0$，满足全局可靠性上界
+\[
+  |u - u_h|_{H^1(\Omega)} \le C_{\mathrm{rel}}\left(\sum_{K\in\cat{T}_h} \eta_K^2\right)^{1/2}.
+\]
+据此按“求解（SOLVE）$\to$ 估计（ESTIMATE）$\to$ D\"orfler 标记（MARK：选出贡献总误差平方至少 $\theta\in(0,1)$ 比例的最小单元子集）$\to$ 局部加密（REFINE）”闭环迭代，即可把自由度集中投放到奇异区域，恢复最优收敛阶。
+\end{proposition}
 
-零边界热方程在 $(0,1)$ 上将初值第 $j$ 个正弦模衰减为 $s_j=\exp(-j^2\pi^2T)$ 倍。
-反向逐项相除会放大高频噪声。
-对目标 $\lVert Sm-d\rVert^2/2+\alpha\lVert m\rVert^2/2$，最优频率系数为 $s_jd_j/(s_j^2+\alpha)$。
-\idxtarget{idx:ch9-posterior-mode}在有限维下，独立各向同性高斯观测噪声与零均值高斯先验给出同一后验众数，$\alpha$ 为噪声方差与先验方差之比。
+\begin{proof}
+令 $e := u - u_h \in H_0^1(\Omega)$，并取 $e$ 在 $V_h$ 上的 Cl\'ement（或 Scott--Zhang）拟插值 $I_h e \in V_h$，它满足局部逼近界 $\|e - I_h e\|_{L^2(K)} \le C_I h_K |e|_{H^1(\omega_K)}$ 与迹估计 $\|e - I_h e\|_{L^2(e)} \le C_I h_e^{1/2} |e|_{H^1(\omega_e)}$（$\omega_K, \omega_e$ 为相邻单元片，重叠度由形状正则性一致有界）。由 Galerkin 正交性与逐单元分部积分：
+\begin{align*}
+  |e|_{H^1(\Omega)}^2
+  &= a(e, e - I_h e)
+   = \int_\Omega f(e - I_h e)\,\dd x - \sum_{K\in\cat{T}_h} \int_K \grad u_h \cdot \grad(e - I_h e)\,\dd x \\
+  &= \sum_{K\in\cat{T}_h} \int_K (f + \Delta u_h)(e - I_h e)\,\dd x
+     - \sum_{e\in\cat{E}_h^{\mathrm{int}}} \int_e [\partial_n u_h]_e (e - I_h e)\,\dd s.
+\end{align*}
+对每一项应用 Cauchy--Schwarz 不等式并代入拟插值界（将每条内边的贡献平分给相邻两个单元），再对所有单元应用离散 Cauchy--Schwarz 并利用片重叠度有界性：
+\[
+  |e|_{H^1(\Omega)}^2
+  \le C_0 \left(\sum_{K\in\cat{T}_h} \eta_K^2\right)^{1/2} |e|_{H^1(\Omega)},
+\]
+两边约去 $|e|_{H^1(\Omega)}$ 即证可靠性上界。
+\end{proof}
 
-\section{离散伴随的推导}\label{sec:ch9-adjoint-4}
+若放宽单元间的连续性要求、允许基函数跨单元界面间断，便得到融合有限体积通量与高阶有限元逼近的\term{间断 Galerkin 方法}（DG）；而若改用全局正交多项式或三角基，则进入高精度\term{谱方法}。
 
-设状态方程为 $R(U,m)=0$，目标为标量 $J(U,m)$，且 $R_U$ 可逆。
-沿参数方向 $v$，状态变化满足 $R_U\dot U=-R_m v$。
-定义伴随 $R_U^T\lambda=\nabla_UJ$，将 $\lambda^TR_U\dot U$ 代入目标全微分，得到梯度 $\nabla_mJ-R_m^T\lambda$。
-每个标量目标只需一次转置求解，写出所有分量及组装乘积的工作量仍受参数数目影响。
+\begin{definition}[对称内罚间断 Galerkin（SIPG）弱形式]\label{def:ch9-sipg}\idxtarget{idx:ch9-normal-derivative}\idxtarget{idx:ch9-discontinuous-galerkin}
+在剖分 $\cat{T}_h$ 上定义完全间断的局部 $p$ 次多项式空间 $V_h^{\mathrm{DG}} := \{v_h \in L^2(\Omega) : v_h|_K \in \mathbb{P}_p(K)\}$。对共享边 $e = \partial K_+\cap\partial K_-$，定义算术均值 $\{w\} := \frac{1}{2}(w_+ + w_-)$ 与法向跳跃 $\llbracket w\rrbracket := w_+ n_+ + w_- n_-$（在边界边上取 $\{w\}=w, \llbracket w\rrbracket=wn$）。求解 $-\Delta u = f$ 的\term{对称内罚 Galerkin（SIPG）}双线性形式为
+\begin{align*}
+  a_h^{\mathrm{DG}}(u_h, v_h)
+  &:= \sum_{K\in\cat{T}_h} \int_K \grad u_h \cdot \grad v_h\,\dd x
+     - \sum_{e\in\cat{E}_h} \int_e \bigl(\{\grad u_h\}\cdot\llbracket v_h\rrbracket + \{\grad v_h\}\cdot\llbracket u_h\rrbracket\bigr)\,\dd s \\
+  &\quad + \sum_{e\in\cat{E}_h} \frac{\sigma_p}{h_e} \int_e \llbracket u_h\rrbracket\cdot\llbracket v_h\rrbracket\,\dd s.
+\end{align*}
+中间两项通过对称配对法向导数均值与函数跳跃保持变分相容性与伴随对称性；末项罚参数 $\sigma_p = O(p^2)$ 充分大时保证离散强制性。DG 天然具备单元局部质量守恒、易于悬挂节点 $hp$-自适应与极高并行度，且在双曲项上可直接嵌入第~8 章的迎风/Godunov 数值通量。
+\end{definition}
 
-\section{连续伴随与离散伴随}\label{sec:ch9-adjoint-5}
+\begin{proposition}[全局谱方法的超代数与指数收敛性]\label{prop:ch9-spectral}\idxtarget{idx:ch9-spectral-method}
+在周期区间 $[0,2\pi)$ 上采用 $N$-项 Fourier 截断投影 $P_N u(x) = \sum_{|k|\le N} \hat{u}_k e^{\mathrm{i}kx}$ 求解光滑常系数微分方程（对非周期有限区间 $[-1,1]$，则采用第~5 章的 Chebyshev 多项式展开并在 Gauss--Lobatto 节点配点，以消除等距 Runge 现象）：
+\begin{enumerate}
+  \item 若 $u \in H^s_{\mathrm{per}}(0,2\pi)$（$s \ge 1$），则截断误差满足\term{谱精度} $\|u - P_N u\|_{L^2} \le N^{-s} \|u^{(s)}\|_{L^2}$，即对 $C^\infty$ 周期函数收敛快于 $N$ 的任意负幂；
+  \item 若 $u$ 可解析延拓至带状区域 $|\operatorname{Im} z| < \rho$ 且在边界一致有界 $|u(z)|\le M$，则误差呈指数衰减：$\|u - P_N u\|_{L^2} = O(e^{-\rho N})$。
+\end{enumerate}
+\end{proposition}
 
-若状态递推为 $U_{j+1}=B_jU_j$，末时刻损失的梯度从后向前乘 $B_j^T$。
-这是所实现离散映射的精确欧氏伴随。
-\idxtarget{idx:ch9-mass-matrix}若离散内积带质量矩阵 $M$，同一空间中的伴随改为 $M^{-1}B_j^TM$。
-先在连续层分部积分再离散时，边界条件、积分近似与时间步必须匹配。
-可用方向差分核对离散梯度，步长减半后去掉线性项的余差在舍入主导前应约缩小四倍。
+\begin{proof}
+(1) 对 $k\neq 0$，反复分部积分 $s$ 次（周期边界项全部抵消）得 $\widehat{u^{(s)}}_k = (\mathrm{i}k)^s \hat{u}_k$。由 Parseval 恒等式：
+\[
+  \|u - P_N u\|_{L^2}^2
+  = 2\pi \sum_{|k|>N} |\hat{u}_k|^2
+  = 2\pi \sum_{|k|>N} |k|^{-2s} |\widehat{u^{(s)}}_k|^2
+  \le N^{-2s} \|u^{(s)}\|_{L^2}^2.
+\]
+(2) 由 Cauchy 积分定理将积分围道平移至 $\operatorname{Im} z = -\operatorname{sgn}(k)(\rho-\delta)$，立得 $|\hat{u}_k| \le M e^{-(\rho-\delta)|k|}$，代入 Parseval 级数求几何级数和即得指数收敛。然而当解含间断或拐角奇性时，全局系数仅按低幂衰减并出现 Gibbs 振荡，此时应回归局部有限元或 DG。
+\end{proof}
 
-\section{单元残差为零时的通量跳跃}\label{sec:ch9-adjoint-6}
+% ----------------------------------------------------------------------------
+\section{PDE 约束优化、反问题不适定性与正则化}\label{sec:ch9-inverse-regularization}
+% ----------------------------------------------------------------------------
 
-在单位区间取零边界值，求 $-u''=1$，用两个等长线性元。
-唯一内部结点的刚度为四，载荷为 $1/2$，所以中点值为 $1/8$。
-精确解 $u=x(1-x)/2$ 也经过该点，然而两段的离散斜率是 $1/4$ 和 $-1/4$，在公共点跳了 $1/2$。
-直接积分得到能量误差平方 $2\int_0^{1/2}(1/4-x)^2\,dx=1/48$。
-\idxtarget{idx:ch9-weak-form}若把载荷换成中点单位集中力，即弱形式右端为 $v(1/2)$，两个开单元上的体残差都为零。
-此时真正要匹配的是界面处的斜率跳跃。
-方程给左斜率减右斜率为一，离散解中点值恰为 $1/4$，分段直线已经精确。
-由此可见，遇到集中源时应把源强也计入跳跃残差，不能把每一处梯度跳跃都判作误差。
+正问题由已知参数（初值、源项、介质系数）$m \in \cat{M}$ 经 PDE 求解算子 $S: \cat{M} \to \cat{U}$ 预测状态 $u = S(m)$；\term{反问题}与 \term{PDE 约束优化}则反向而行——从含噪观测 $d = \cat{O} u + \eta$（$\cat{O}$ 为观测算子）重构未知参数 $m$，或设计控制量 $m$ 使目标泛函 $J(u, m)$ 极小：
+\begin{equation}\label{eq:ch9-pde-opt}
+  \min_{u\in\cat{U},\, m\in\cat{M}} J(u, m)
+  \qquad \text{s.t.}\quad R(u, m) = 0,
+\end{equation}
+其中 $R(u,m)=0$ 为（连续或离散）PDE 状态方程。
 
-\section{一个步长参数的离散梯度}\label{sec:ch9-adjoint-7}
+\begin{definition}[Hadamard 适定性与紧算子反问题的不适定性]\label{def:ch9-illposed-inverse}
+称算子方程 $F m = d$ 是 \term{Hadamard 适定}的，若对任意数据 $d$ 解（i）存在、（ii）唯一，且（iii）连续依赖于数据 $d$。对偏微分方程（尤其是椭圆与抛物型）的前向参数--观测映射 $F = \cat{O} S: H_1 \to H_2$，其往往是无穷维 Hilbert 空间上的\term{紧线性算子}：奇异值序列 $\sigma_1 \ge \sigma_2 \ge \cdots > 0$ 必然趋于 $0$（$\lim_{k\to\infty}\sigma_k = 0$）。此时无正则化逆算子 $F^{-1}$ 无界——数据中任意微小的测量噪声在高频奇异方向上被放大 $\sigma_k^{-1} \to \infty$ 倍，破坏连续依赖性，称问题\term{严重不适定}（ill-posed）。
+\end{definition}
 
-为核对伴随符号，先看 $u_{n+1}=u_n/(1+\tau m)$，初值一，目标 $J=(u_2-d)^2/2$。
-取 $\tau=1/2$，$m=2$，$d=0$，得到 $u_1=1/2$、$u_2=1/4$。
-设 $B=(1+\tau m)^{-1}$，则 $\partial_m B=-\tau B^2=-1/8$。
-终点余切量为 $\lambda_2=1/4$，向前一层回传得到 $\lambda_1=B\lambda_2=1/8$。
-参数出现在两步，故梯度要累加 $\lambda_1(\partial_m B)u_0$ 和 $\lambda_2(\partial_m B)u_1$。
-每项都是 $-1/64$，总和 $-1/32$。
-由闭式 $J=(1+\tau m)^{-4}/2$ 直接求导也得到该值。
-只对最后一次求解求导会漏掉一半，这种错误在各步共享同一系数的反演中尤其隐蔽。
+\begin{example}[反例：热方程逆时反演的高频指数炸裂]\label{ex:ch9-backward-heat}
+考虑区间 $(0,1)$ 上的齐次 Dirichlet 热方程 $u_t = \kappa u_{xx}$（$\kappa>0$），由终态观测 $d(x) \approx u(x, T)$ 反推初始温度分布 $m(x) = u(x, 0)$。在正弦正交基 $\phi_k(x) = \sqrt{2}\sin(k\pi x)$（$k=1,2,\dots$）下，前向演化算子精确对角化：
+\[
+  (F m)(x) = u(x, T) = \sum_{k=1}^{\infty} \sigma_k \langle m, \phi_k\rangle\,\phi_k(x),
+  \qquad
+  \sigma_k := \exp(-\kappa k^2 \pi^2 T).
+\]
+若在终态数据中加入极微弱的高频扰动 $\delta d = \varepsilon \phi_k$，直接反演得到的初值误差为 $\delta m = \varepsilon e^{\kappa k^2 \pi^2 T} \phi_k$。以 $\kappa=1, T=0.05$ 为例：对 $k=10$ 模态，衰减因子 $\sigma_{10} = e^{-5\pi^2} \approx 3.7\times 10^{-22}$——即便观测误差小至双精度机器舍入 $\varepsilon = 10^{-16}$，直接反演也会将其放大 $2.7\times 10^{21}$ 倍至 $2.7\times 10^5$，瞬间摧毁真实初值！由此可见，仅靠加密网格或增加传感器数量无法根治不适定性，必须引入先验正则化。
+\end{example}
 
-\section{计算与诊断}\label{sec:ch9-adjoint-check}
+\begin{theorem}[Tikhonov 正则化的谱滤波与贝叶斯 MAP 等价性]\label{thm:ch9-tikhonov-bayes}\idxtarget{idx:ch9-posterior-mode}\idxtarget{idx:ch9-tikhonov-regularization}
+设线性前向算子 $F: \R^p \to \R^q$ 具有奇异值分解 $F = \sum_{k=1}^r \sigma_k u_k v_k^T$（$\sigma_k > 0$），含噪数据为 $d = F m_{\mathrm{true}} + \eta$。考虑 \term{Tikhonov 正则化}极小化问题（$\alpha > 0$）：
+\begin{equation}\label{eq:ch9-tikhonov}
+  \widehat{m}_\alpha := \argmin_{m\in\R^p}
+  \left\{\frac{1}{2}\|F m - d\|_2^2 + \frac{\alpha}{2}\|m\|_2^2\right\}.
+\end{equation}
+\begin{enumerate}
+  \item \textbf{唯一解与谱滤波公式}：正规方程 $(F^T F + \alpha I)\widehat{m}_\alpha = F^T d$ 对一切 $\alpha>0$ 严格对称正定，唯一解具有闭式谱滤波展开
+  \begin{equation}\label{eq:ch9-spectral-filter}
+    \widehat{m}_\alpha = \sum_{k=1}^{r} \frac{\sigma_k^2}{\sigma_k^2 + \alpha}\,\frac{u_k^T d}{\sigma_k}\,v_k.
+  \end{equation}
+  当 $\sigma_k \gg \sqrt{\alpha}$ 时滤波因子 $\frac{\sigma_k^2}{\sigma_k^2+\alpha} \approx 1$ 忠实保留主信号；当 $\sigma_k \ll \sqrt{\alpha}$ 时滤波因子以 $O(\sigma_k^2/\alpha)$ 强力压制噪声放大。
+  \item \textbf{贝叶斯后验众数等价性}：在贝叶斯统计反演框架下，若先验分布为各向同性高斯 $m \sim \cat{N}(0, \gamma^2 I)$、观测噪声独立满足 $\eta \sim \cat{N}(0, \sigma_\eta^2 I)$，则后验分布 $p(m\mid d)$ 仍为高斯分布，其\term{后验众数}（MAP 估计）精确等于 Tikhonov 解 $\widehat{m}_\alpha$，且正则化参数唯一对应信噪方差比 $\alpha = \sigma_\eta^2 / \gamma^2$；后验协方差矩阵为 $\Sigma_{\mathrm{post}} = (\sigma_\eta^{-2} F^T F + \gamma^{-2} I)^{-1}$。
+\end{enumerate}
+\end{theorem}
 
+\begin{proof}
+(1) 对 \eqref{eq:ch9-tikhonov} 的二次严格凸目标函数求梯度并置零，得 $(F^T F + \alpha I)\widehat{m}_\alpha = F^T d$。代入 SVD $F = U\Sigma V^T$（$F^T F = V\Sigma^2 V^T$，$F^T d = \sum_{k=1}^r \sigma_k (u_k^T d) v_k$），因为 $V$ 列正交，直接求逆 $(F^T F + \alpha I)^{-1} = \sum_{k=1}^r (\sigma_k^2+\alpha)^{-1} v_k v_k^T + \alpha^{-1} P_{\ker F}$，作用在 $F^T d$ 上（与 $\ker F$ 正交）立得 \eqref{eq:ch9-spectral-filter}。
 
-\begin{pitfall}[空间误差和代数误差]
-线性方程组的残差很小，只能说明离散系统解得足够准确。
-粗网格即使精确消元也可能漏掉尖角奇性。
-离散误差、迭代误差与观测噪声应分开估计。
+(2) 由 Bayes 定理，$p(m\mid d) \propto p(d\mid m)p(m)$。取负对数密度（省去与 $m$ 无关的归一化常数）：
+\[
+  -\log p(m\mid d)
+  = \frac{1}{2\sigma_\eta^2}\|F m - d\|_2^2 + \frac{1}{2\gamma^2}\|m\|_2^2 + \text{const}.
+\]
+两边同乘 $\sigma_\eta^2 > 0$，极小化 $-\log p(m\mid d)$（即极大化后验密度 $p(m\mid d)$ 求后验众数）完全等价于极小化 \eqref{eq:ch9-tikhonov} 并取 $\alpha = \sigma_\eta^2/\gamma^2$。进一步对二次型配方即得后验精度矩阵 $\Sigma_{\mathrm{post}}^{-1} = \sigma_\eta^{-2} F^T F + \gamma^{-2} I$。更一般地，若采用平滑先验 $m\sim\cat{N}(0, \gamma^2 C_{\mathrm{pr}})$（如 $C_{\mathrm{pr}}^{-1}$ 对应离散拉普拉斯算子 $K$），则惩罚项自然变为 $H^1$ 能量范数 $\frac{\alpha}{2} m^T K m$。
+\end{proof}
+
+% ----------------------------------------------------------------------------
+\section{伴随状态法与离散/连续伴随路径}\label{sec:ch9-adjoint-method}
+% ----------------------------------------------------------------------------
+
+当未知参数 $m\in\R^p$ 的维数达到数万乃至数百万（如每个有限元网格节点上的空间扩散系数或初始场），且前向 PDE 非线性或含时演化时，显式构造整个灵敏度矩阵 $F = \frac{\dd u}{\dd m}\in\R^{n\times p}$ 需要求解 $p$ 次 PDE，计算与存储均不可行。类似于第~1 章的反向模式自动微分与隐式层求导，\term{伴随状态法}将求整个 $p$ 维梯度压缩为仅仅\textbf{一次}附加的线性伴随方程求解！
+
+\begin{theorem}[稳态 PDE 约束优化的伴随状态法（$O(1)$ 梯度）]\label{thm:ch9-adjoint-steady}\idxtarget{idx:ch9-adjoint-state-method}
+考虑离散（或抽象 Banach 空间）PDE 约束优化 \eqref{eq:ch9-pde-opt}，设状态方程 $R(U, m) = 0$（$U\in\R^n, m\in\R^p$）在解处连续可微且状态 Jacobian $\partial_U R(U,m)\in\R^{n\times n}$ 非奇异。记约化目标函数 $\widehat{J}(m) := J(U(m), m)$。引入\term{伴随变量}（Lagrange 乘子）$\lambda \in \R^n$ 构造 Lagrange 泛函
+\[
+  \cat{L}(U, m, \lambda) := J(U, m) - \lambda^T R(U, m).
+\]
+则计算完整梯度 $\grad \widehat{J}(m) \in \R^p$ 仅需三步（总 PDE 求解次数恒为 $O(1)$，与参数维数 $p$ 无关）：
+\begin{enumerate}
+  \item \textbf{前向状态求解}：解 $R(U, m) = 0$ 得状态 $U = U(m)$；
+  \item \textbf{线性伴随方程求解}：求解关于 $\lambda$ 的转置线性系统（令 $\partial_U \cat{L} = 0$）
+  \begin{equation}\label{eq:ch9-steady-adjoint}
+    \bigl(\partial_U R(U, m)\bigr)^T \lambda = \grad_U J(U, m);
+  \end{equation}
+  \item \textbf{梯度合成}：代入 $\lambda$ 直接计算
+  \begin{equation}\label{eq:ch9-steady-grad}
+    \grad \widehat{J}(m) = \grad_m \cat{L}(U, m, \lambda)
+    = \grad_m J(U, m) - \bigl(\partial_m R(U, m)\bigr)^T \lambda.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+对恒等式 $\widehat{J}(m) = \cat{L}(U(m), m, \lambda)$（由于 $R(U(m),m)\equiv 0$，该式对\emph{任意}向量 $\lambda\in\R^n$ 恒成立！）沿任意参数方向 $v\in\R^p$ 求方向导数，并记切线灵敏度 $\dot{U} := (\partial_m U)v$：
+\begin{align*}
+  \langle \grad \widehat{J}(m), v\rangle
+  &= \langle \grad_U J, \dot{U}\rangle + \langle \grad_m J, v\rangle
+     - \lambda^T \bigl(\partial_U R\,\dot{U} + \partial_m R\,v\bigr) \\
+  &= \bigl\langle \grad_U J - (\partial_U R)^T \lambda,\ \dot{U}\bigr\rangle
+     + \bigl\langle \grad_m J - (\partial_m R)^T \lambda,\ v\bigr\rangle.
+\end{align*}
+选取 $\lambda$ 满足伴随方程 \eqref{eq:ch9-steady-adjoint}，即可彻底消去包含昂贵矩阵 $\partial_m U$ 的第一项，余下第二项对一切 $v\in\R^p$ 成立，故精确给出梯度公式 \eqref{eq:ch9-steady-grad}。无论 $R$ 本身多么高度非线性，伴随方程 \eqref{eq:ch9-steady-adjoint} 始终是关于 $\lambda$ 的\textbf{线性方程}，且对所有 $p$ 个参数分量只需解这一次！
+\end{proof}
+
+将其推广至含时演化的抛物或双曲偏微分方程时，伴随方程自然呈现为\textbf{逆时演化}系统——这正是第~1 章反向模式自动微分在时间步链上的具体化身。
+
+\begin{proposition}[含时 PDE 的离散伴随回扫与质量矩阵内积]\label{prop:ch9-time-adjoint}
+考虑空间半离散（刚度矩阵 $K$、质量矩阵 $M$）经后向 Euler 隐式离散的含时线性 PDE（步长 $\Delta t$，共 $N_t$ 步，记 $A := M + \Delta t K$）：
+\begin{equation}\label{eq:ch9-heat-discrete}
+  U^0 = m, \qquad
+  A U^{k+1} = M U^k \quad (k=0,1,\dots,N_t-1),
+\end{equation}
+优化目标为 $J(m) = \frac{1}{2}(U^{N_t}-d)^T M (U^{N_t}-d) + \frac{\alpha}{2} m^T M m$（以连续 $L^2(\Omega)$ 内积诱导的 $M$-加权范数度量误差）。则：
+\begin{enumerate}
+  \item 在欧氏内积下，引入各步乘子 $\lambda^k$，终端条件为 $A^T \lambda^{N_t} = M(U^{N_t} - d)$，随后逆时回扫（$k = N_t-1, \dots, 1$）求解
+  \begin{equation}\label{eq:ch9-back-sweep}
+    A^T \lambda^k = M^T \lambda^{k+1},
+  \end{equation}
+  最终关于初值 $m$ 的欧氏梯度为 $\grad_m^{\mathrm{Euc}} J = M^T \lambda^1 + \alpha M m$；
+  \item 若在离散有限元函数空间 $V_h$ 的 $L^2(\Omega)$ 内积 $\langle v, w\rangle_M := v^T M w$ 下定义 Riesz 代表梯度 $\grad_m^{L^2} J$（满足 $\langle \grad_m^{L^2} J, \delta m\rangle_M = (\grad_m^{\mathrm{Euc}} J)^T \delta m$），则 $\grad_m^{L^2} J = M^{-1}\grad_m^{\mathrm{Euc}} J = \lambda^1 + \alpha m$（当 $M$ 对称），与连续伴随方程在 $t=0$ 处的取值在网格加密下保持一致尺度。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+构造离散 Lagrange 泛函（将 $U^0=m$ 直接代入第一步 $A U^1 - M m = 0$）：
+\[
+  \cat{L}(U^{1:N_t}, m, \lambda^{1:N_t})
+  := J(U^{N_t}, m) - \sum_{k=0}^{N_t-1} (\lambda^{k+1})^T \bigl(A U^{k+1} - M U^k\bigr).
+\]
+分别令 $\cat{L}$ 关于 $U^{N_t}$ 与各中间状态 $U^k$（$k=1,\dots,N_t-1$）的偏导数为零：
+\begin{align*}
+  \partial_{U^{N_t}} \cat{L} &= M(U^{N_t} - d) - A^T \lambda^{N_t} = 0, \\
+  \partial_{U^k} \cat{L} &= -A^T \lambda^k + M^T \lambda^{k+1} = 0
+  \qquad (k = N_t-1,\dots,1),
+\end{align*}
+即得终端条件与逆时回扫式 \eqref{eq:ch9-back-sweep}。再对 $m = U^0$ 求偏导即得 $\grad_m^{\mathrm{Euc}} J = \partial_m \cat{L} = \alpha M m + M^T \lambda^1$。对 (2)，由 $v^T M \grad_m^{L^2} J = v^T \grad_m^{\mathrm{Euc}} J$ 对任意 $v$ 成立及 $M$ 对称正定，两边左乘 $M^{-1}$ 立证。注意若非对称网格上直接用欧氏梯度做梯度下降，会因单元面积不均导致粗细网格更新步长失衡，使用 $M$-内积梯度（即离散 $L^2$ Riesz 代表）才具备网格无关性。
+\end{proof}
+
+在 PDE 优化实践中，存在两条经典路径：\textbf{先离散后伴随}（Discretize-then-Optimize, DTO）与\textbf{先伴随后离散}（Optimize-then-Discretize, OTD）。
+
+\begin{example}[先离散后伴随（DTO）vs 先伴随后离散（OTD）的本质对比]\label{ex:ch9-dta-vs-otd}
+对热方程初值反演 $\min_m \frac{1}{2}\int_\Omega |u(T)-d|^2\,\dd x + \frac{\alpha}{2}\int_\Omega m^2\,\dd x$（约束 $u_t - \kappa\Delta u = 0$）：
+\begin{itemize}
+  \item \textbf{OTD（先伴随后离散）}：先在连续层对 Lagrange 泛函作时空分部积分，导出连续伴随 PDE（逆时热方程）$-p_t - \kappa\Delta p = 0$（终端 $p(T)=u(T)-d$，边界 $p|_{\partial\Omega}=0$），梯度为 $p(0) + \alpha m$；再分别离散正问题与伴随 PDE。其优势是边界条件与物理意义清晰，且易于对伴随问题独立使用自适应网格；但若离散格式（如高阶非对称迎风或显隐式混合时间步）不与前向离散精确对偶，算出的梯度与离散目标函数 $\widehat{J}_h(m)$ 的精确导数会存在 $O(h^q + \Delta t^r)$ 失配，常令 L-BFGS 线搜索在高精度处报错停滞！
+  \item \textbf{DTO（先离散后伴随）}：先离散状态方程得 \eqref{eq:ch9-heat-discrete}，再按命题~\ref{prop:ch9-time-adjoint} 精确转置离散算子。它保证得到的梯度在机器精度内是离散目标 $\widehat{J}_h(m)$ 的\textbf{精确梯度}，线搜索与二阶拟牛顿法总能顺利收敛；但必须小心处理存储前向轨迹的内存开销（非线性 PDE 的 Jacobian 依赖前向轨迹 $U^k$，大步数时须采用第~1 章的检查点重算技术）。当空间采用相容 Galerkin 有限元且时间采用如后向 Euler 或辛 Runge--Kutta 等对偶相容格式时，DTO 与 OTD 在 $M$-内积下完美交换重合。
+\end{itemize}
+\end{example}
+
+\begin{pitfall}[伴随实现的两大隐蔽陷阱：转置错误与共享参数漏加]
+\begin{enumerate}
+  \item \textbf{对称矩阵掩盖转置漏洞}：纯扩散刚度矩阵 $K$ 对称，若程序误将伴随方程 $A^T\lambda = g$ 写成 $A\lambda = g$，在纯扩散算例上完全看不出异常；一旦加入对流项或非对称边界条件，梯度立即指向错误方向。校验伴随代码的黄金准则是\textbf{点积检验}与\textbf{方向有限差分 Taylor 检验}：沿随机方向 $v$ 令步长 $\epsilon$ 逐次减半，检查一阶余项 $|J(m+\epsilon v) - J(m) - \epsilon \grad J(m)^T v|$ 在舍入主导前严格以 $O(\epsilon^2)$（每减半缩小 $4$ 倍）衰减。
+  \item \textbf{跨时间步共享参数漏加贡献}：若未知参数 $m$（如随时间不变的扩散系数 $\kappa$ 或定常热源）出现在每一个时间步 $k=0,\dots,N_t-1$ 的状态方程中，总梯度必须对\emph{所有时间步}的局部偏导乘以伴随状态求累加 $-\sum_{k=0}^{N_t-1} (\lambda^{k+1})^T (\partial_m R_k)$；若只对最后一步求导，梯度会丢失绝大部分物理灵敏度。
+\end{enumerate}
 \end{pitfall}
 
-\begin{masterbox}[前后联系]
-卷二第 15 章的弱导数与零迹条件允许用分段一次函数逼近弱解。
-卷四第 20 章从离散几何讨论类似的能量离散。
-第 1 章的反向微分在这里具体化为转置方程。
+表~\ref{tab:ch9-methods} 对比了本章讨论的四类核心 PDE 离散与伴随优化工具的适用场景与代数特征。
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{有限元（FEM）、间断 Galerkin（DG）、谱方法与伴随梯度路径核心对比}\label{tab:ch9-methods}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{1.65cm}>{\raggedright\arraybackslash}p{1.55cm}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    方法类别 & 收敛率 / 代价 & 核心优势与主要适用边界 \\
+    \midrule
+    连续 P1 FEM & $H^1:O(h)$，$L^2:O(h^2)$ & 复杂几何、系数间断、AMR 成熟；对流主导须稳定化 \\
+    间断 DG & $O(h^{p+1})$，块稀疏 & 局部守恒、天然耦合双曲通量与 $hp$-自适应；自由度偏多 \\
+    全局谱方法 & 解析解 $O(e^{-\rho N})$ & 光滑简单几何极高精度；遇奇性或间断收敛退化 \\
+    DTO 伴随法 & $O(1)$ PDE 求解 & 离散目标精确梯度，保障拟牛顿收敛；非线性需存轨/检查点 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ----------------------------------------------------------------------------
+\section{数值镜像：2D P1 有限元收敛阶与热方程初值反演伴随法}\label{sec:ch9-code-mirror}
+% ----------------------------------------------------------------------------
+
+本节用纯 Python（NumPy / SciPy，零外部重依赖）构造两项端到端数值验证（在大型工程仿真中，高阶有限元自动代码生成与自动伴随常由 \texttt{FEniCS}、\texttt{Firedrake} 等平台完成）：
+\begin{enumerate}
+  \item \textbf{2D 三角网格自包含 P1 有限元求解器}：在单位正方形 $\Omega=(0,1)^2$ 上求解 $-\Delta u = 2\pi^2\sin(\pi x)\sin(\pi y)$（齐次 Dirichlet 边界，解析解 $u=\sin(\pi x)\sin(\pi y)$），逐单元按重心坐标梯度装配稀疏刚度矩阵并以 $3$-点边中点高斯积分计算载荷与误差，在加密网格 $n=8,16,32,64$ 上实测 $H^1$ 半范数（$O(h)$）与 Aubin--Nitsche $L^2$ 范数（$O(h^2)$）收敛阶；
+  \item \textbf{1D 热方程初值反演离散伴随法与 Tikhonov 正则化}：对后向 Euler 离散热方程（$N=40$ 内部节点、$M=20$ 步、终态加噪 $\sigma=0.01$），实现 $O(1)$ 离散伴随梯度回扫，先做方向中心差分校准与二阶 Taylor 余项检验，再对比无正则化（$\alpha=0$）的高频炸裂与结合伴随梯度和 L-BFGS-B 的 Tikhonov 正则化（$\alpha=10^{-3}$）重构精度。
+\end{enumerate}
+
+\begin{codemirror}[2D P1 有限元 $H^1/L^2$ 收敛阶验证与热方程初值反演伴随法]
+\begin{pythoncode}
+import numpy as np
+from scipy.sparse import lil_matrix
+from scipy.sparse.linalg import spsolve
+from scipy.optimize import minimize
+
+# 1. 2D 单位正方形自包含 P1 有限元求解器 (-Delta u = f)
+def u_ex(x, y):
+    return np.sin(np.pi * x) * np.sin(np.pi * y)
+
+def grad_ex(x, y):
+    gx = np.pi * np.cos(np.pi * x) * np.sin(np.pi * y)
+    gy = np.pi * np.sin(np.pi * x) * np.cos(np.pi * y)
+    return gx, gy
+
+def solve_p1_2d(n):
+    h = 1.0 / n
+    g1 = np.linspace(0.0, 1.0, n + 1)
+    X, Y = np.meshgrid(g1, g1, indexing="ij")
+    pts = np.column_stack([X.ravel(), Y.ravel()])
+    tris = []
+    for i in range(n):
+        for j in range(n):
+            v00 = i * (n + 1) + j
+            v10 = (i + 1) * (n + 1) + j
+            v01 = i * (n + 1) + (j + 1)
+            v11 = (i + 1) * (n + 1) + (j + 1)
+            tris.append((v00, v10, v11))
+            tris.append((v00, v11, v01))
+    tris = np.array(tris, dtype=int)
+    nv = len(pts)
+    K = lil_matrix((nv, nv))
+    F = np.zeros(nv)
+    for tri in tris:
+        P = pts[tri]
+        V = np.column_stack([np.ones(3), P])
+        area = 0.5 * abs(np.linalg.det(V))
+        G = np.linalg.inv(V)[1:, :]  # 重心坐标常梯度 (2x3)
+        Ke = area * (G.T @ G)
+        for a in range(3):
+            for b in range(3):
+                K[tri[a], tri[b]] += Ke[a, b]
+        # 3点边中点高斯求积 (对二次多项式精确)
+        mids = 0.5 * (P + np.roll(P, -1, axis=0))
+        fvals = 2.0 * np.pi**2 * u_ex(mids[:, 0], mids[:, 1])
+        # 各中点重心坐标为两相邻顶点各 0.5
+        for k_e in range(3):
+            a, b = k_e, (k_e + 1) % 3
+            w = (area / 3.0) * fvals[k_e] * 0.5
+            F[tri[a]] += w
+            F[tri[b]] += w
+    bnd = ((pts[:, 0] == 0.0) | (pts[:, 0] == 1.0) |
+           (pts[:, 1] == 0.0) | (pts[:, 1] == 1.0))
+    free = np.where(~bnd)[0]
+    u = np.zeros(nv)
+    u[free] = spsolve(K.tocsc()[free][:, free], F[free])
+    # 逐单元用 3 点边中点积分核算 L2 与 H1 误差
+    l2_sq, h1_sq = 0.0, 0.0
+    for tri in tris:
+        P = pts[tri]
+        V = np.column_stack([np.ones(3), P])
+        area = 0.5 * abs(np.linalg.det(V))
+        G = np.linalg.inv(V)[1:, :]
+        gu = G @ u[tri]
+        mids = 0.5 * (P + np.roll(P, -1, axis=0))
+        uh_m = 0.5 * (u[tri] + np.roll(u[tri], -1))
+        ue_m = u_ex(mids[:, 0], mids[:, 1])
+        l2_sq += (area / 3.0) * np.sum((ue_m - uh_m) ** 2)
+        gx, gy = grad_ex(mids[:, 0], mids[:, 1])
+        h1_sq += (area / 3.0) * np.sum(
+            (gx - gu[0]) ** 2 + (gy - gu[1]) ** 2)
+    return h, np.sqrt(l2_sq), np.sqrt(h1_sq)
+
+print("2D P1 FEM convergence (h, L2, H1):")
+hs, l2s, h1s = [], [], []
+for n in (8, 16, 32, 64):
+    h, e2, e1 = solve_p1_2d(n)
+    hs.append(h); l2s.append(e2); h1s.append(e1)
+    print(f"n={n:2d} h={h:.4f} L2={e2:.3e} H1={e1:.3e}")
+p_l2 = np.log2(l2s[-2] / l2s[-1])
+p_h1 = np.log2(h1s[-2] / h1s[-1])
+print(f"Rates: L2={p_l2:.3f}, H1={p_h1:.3f}")
+assert abs(p_l2 - 2.0) < 0.03 and abs(p_h1 - 1.0) < 0.03
+
+# 2. 1D 热方程初值反演: 离散伴随梯度校准 + Tikhonov 正则化
+rng = np.random.default_rng(42)
+Nx, Nt = 40, 20
+dx = 1.0 / (Nx + 1)
+x = np.linspace(dx, 1.0 - dx, Nx)
+kappa, T_end = 0.05, 0.2
+dt = T_end / Nt
+K1 = (2.0 * np.eye(Nx) - np.eye(Nx, k=1) - np.eye(Nx, k=-1))
+K1 /= dx * dx
+A = np.eye(Nx) + dt * kappa * K1
+
+def forward(m):
+    u = m.copy()
+    for _ in range(Nt):
+        u = np.linalg.solve(A, u)
+    return u
+
+m_true = np.sin(np.pi * x) + 0.5 * np.sin(2.0 * np.pi * x)
+d_obs = forward(m_true) + 0.01 * rng.standard_normal(Nx)
+
+def obj_and_grad(m, alpha):
+    u = forward(m)
+    res = u - d_obs
+    val = 0.5 * dx * (res @ res + alpha * (m @ m))
+    lam = dx * res  # 伴随终端条件
+    for _ in range(Nt):
+        lam = np.linalg.solve(A.T, lam)
+    grad = lam + alpha * dx * m
+    return float(val), grad
+
+# 方向差分校准与二阶 Taylor 余项检验
+m0 = np.zeros(Nx)
+v_dir = rng.standard_normal(Nx)
+j0, g0 = obj_and_grad(m0, 1e-3)
+fd_err = abs((obj_and_grad(m0 + 1e-6 * v_dir, 1e-3)[0] -
+              obj_and_grad(m0 - 1e-6 * v_dir, 1e-3)[0]) / 2e-6
+             - float(g0 @ v_dir))
+assert fd_err < 1e-9
+r1 = abs(obj_and_grad(m0 + 1e-2 * v_dir, 1e-3)[0]
+         - j0 - 1e-2 * float(g0 @ v_dir))
+r2 = abs(obj_and_grad(m0 + 5e-3 * v_dir, 1e-3)[0]
+         - j0 - 5e-3 * float(g0 @ v_dir))
+print(f"Adj FD_err={fd_err:.2e} Taylor_ratio={r1/r2:.3f}")
+assert abs(r1 / r2 - 4.0) < 0.05
+
+# 无正则化直接逆时反演 vs Tikhonov L-BFGS-B 反演
+norm = np.linalg.norm
+F_mat = np.linalg.matrix_power(np.linalg.inv(A), Nt)
+m_unreg = np.linalg.solve(F_mat, d_obs)
+err_unreg = norm(m_unreg - m_true) / norm(m_true)
+opt = minimize(obj_and_grad, np.zeros(Nx), args=(1e-3,),
+               jac=True, method="L-BFGS-B")
+err_tik = norm(opt.x - m_true) / norm(m_true)
+print(f"Inv err: unreg={err_unreg:.2e} Tikh={err_tik:.4f}")
+assert err_unreg > 1e3 and err_tik < 0.12
+\end{pythoncode}
+\end{codemirror}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+2D P1 FEM convergence (h, L2, H1):
+n= 8 h=0.1250 L2=2.256e-02 H1=4.319e-01
+n=16 h=0.0625 L2=5.727e-03 H1=2.175e-01
+n=32 h=0.0312 L2=1.437e-03 H1=1.090e-01
+n=64 h=0.0156 L2=3.597e-04 H1=5.451e-02
+Rates: L2=1.999, H1=0.999
+Adj FD_err=3.03e-12 Taylor_ratio=4.000
+Inv err: unreg=1.97e+10 Tikh=0.0063
+\end{verbatim}
+实验结果高度契合本章的先验分析与伴随优化理论：(1) 在二维单位正方形三角剖分上，随着网格步长 $h$ 逐次减半，P1 有限元的 $H^1$ 半范数误差以严格一阶（实测阶数 $0.999$）衰减，而 $L^2$ 范数误差按 Aubin--Nitsche 定理~\ref{thm:ch9-h1-l2-error} 以精确二阶（实测阶数 $1.999$）衰减，每次加密缩至原来的四分之一；(2) 在一维热方程初值反演中，单次逆时伴随回扫算出的 $40$ 维梯度与中心有限差分误差仅 $3.03\times 10^{-12}$，方向二阶 Taylor 余项在步长减半后精准缩为 $4.000$ 倍；(3) 面对仅 $0.01$ 幅度的终态高斯噪声，无正则化直接逆时反演因高频奇异值指数衰减导致相对重构误差炸裂至 $1.97\times 10^{10}$，而加入 $\alpha=10^{-3}$ 的 Tikhonov 正则化并由伴随梯度驱动 L-BFGS-B 优化后，仅凭含噪终态即把初值相对重构误差压至 $0.63\%$。
+
+\begin{masterbox}[多维视角与跨卷贯通：变分投影、拉格朗日对偶与广义伴随]
+本章以变分原理为枢纽，将偏微分方程计算与全书多卷脉络融为一体：
+\begin{enumerate}
+  \item \textbf{分析与几何接口}：弱形式与 Lax--Milgram/C\'ea 框架扎根于卷二的 Sobolev 空间、Riesz 表示定理与分布导数；重心坐标上的局部刚度装配（著名的余切公式）与卷四离散外微分及黎曼流形上的能量离散一脉相承。
+  \item \textbf{第~1--3 章与第~8 章接口}：有限元装配出的大规模对称正定稀疏系统依赖第~3 章的共轭梯度法与多重网格求解；DG 通过界面数值通量把第~8 章的双曲守恒律与高阶有限元统一；而伴随状态法则是第~1 章反向模式 AD 与隐式层求导在无穷维 PDE 约束上的直接升华。
+  \item \textbf{后续随机与优化接口}：定理~\ref{thm:ch9-tikhonov-bayes} 揭示的 Tikhonov 正则化与高斯后验众数等价性，将在第~10 章的高斯过程代理与数据同化中进一步从点估计推广至完整后验不确定性量化。
+\end{enumerate}
 \end{masterbox}
 
-\begin{codemirror}[四片三角形的局部刚度与中心结点解]
-\begin{pythoncode}
-import numpy as np
-X = np.array([[0.,0.],[1.,0.],[1.,1.],
-              [0.,1.],[.5,.5]])
-K = np.zeros((5,5))
-F = np.zeros(5)
-for i in range(4):
-    ids = [i,i+1 if i < 3 else 0,4]
-    V = np.c_[np.ones(3),X[ids]]
-    area = abs(np.linalg.det(V))/2
-    G = np.linalg.inv(V)[1:,:]
-    K[np.ix_(ids,ids)] += area*(G.T@G)
-    F[ids] += area/3
-assert np.allclose(K.sum(axis=1),0)
-u = np.linalg.solve(K[4:,4:],F[4:])
-assert np.isclose(K[4,4],4)
-assert np.isclose(u[0],1/12)
-\end{pythoncode}
-\end{codemirror}
-
-
-\section{把有限元结点移向导数发散的端点}\label{sec:ch9-adjoint-case}
-
-在单位区间取零边界值，指定精确解 $u(x)=x^{3/4}-x$。
-它的导数在零点附近像 $x^{-1/4}$，平方可积，二阶导数却连绝对可积都不满足。
-若照搬光滑解的二阶导数估计，右端将是无穷大。
-我们比较两套自由度完全相同的网格，判断改变结点位置能否挽回能量范数下的收敛速度。
-
-
-为了准确说明问题，先在弱形式里定义载荷 $L(v)=\int_0^1u'v'\,dx$。
-由 Cauchy 不等式，它是零迹能量空间上的有界泛函。
-对远离零点的光滑测试函数，分部积分可将它写成源项 $3x^{-5/4}/16$ 的积分。
-零附近程序直接使用能量形式，避免把奇异载荷当作可在端点读取的普通函数。
-
-
-在任意网格上令 $I_hu$ 为分段线性插值。
-每个单元上，离散测试函数的导数为常数，而 $u-I_hu$ 在两个端点都等于零。
-因此 $\int(u-I_hu)'v_h'=0$ 在每段都成立。
-由弱解的唯一性，插值恰好就是本例的有限元解。
-这个等式依赖一维、常系数和相容线性元，通常不能推广到任意三角网格。
-
-
-计算能量误差时线性项 $-x$ 被精确再现，只需处理 $w=x^{3/4}$。
-在 $[a,b]$ 上，插值斜率是精确导数的平均值。
-将平方差展开并积分，得到单元误差平方
-\[E_{ab}^2=\tfrac98(\sqrt b-\sqrt a)-\frac{(w(b)-w(a))^2}{b-a}.\]
-首段取 $a=0,b=h$，误差平方正好是 $\sqrt h/8$。
-所以等距网格即使其他单元全都精确，能量误差也不可能比 $n^{-1/4}$ 更快。
-
-
-现在将结点改成 $x_j=(j/n)^6$。
-首段误差平方降为 $1/(8n^3)$。
-对 $j\ge2$，区间宽度至多 $6j^5/n^6$，区间内二阶导数的最大值由左端给出。
-用均值定理，导数与平均斜率之差至多为宽度乘该最大值。
-于是该段误差平方至多为宽度三次方乘二阶导数上界的平方，代入后为 $O(n^{-3})$，其中 $j/(j-1)\le2$。
-合计开方得一阶上界。
-
-
-程序把单元误差逐项求和，在每次网格加倍后估计收敛阶。
-最后两次加密应分别得到约 $0.25$ 与一。
-极端加密也会使刚度矩阵各行尺度相差很大。
-这里核算的是逼近误差，若要实测求解耗时，还应处理线性系统的条件数。
-
-\begin{codemirror}[按单元精确积分比较两种结点分布]
-\begin{pythoncode}
-import numpy as np
-def energy(n,p):
-    x = np.linspace(0,1,n+1)**p
-    h = np.diff(x)
-    a = 9*np.diff(np.sqrt(x))/8
-    b = np.diff(x**.75)**2/h
-    e = a-b
-    assert np.isclose(e[0],np.sqrt(h[0])/8)
-    return np.sqrt(e.sum())
-for p,rate in [(1,.25),(6,1.)]:
-    v = [energy(n,p) for n in (32,64,128,256)]
-    r = np.log2(v[-2]/v[-1])
-    print(p,v,r)
-    assert abs(r-rate)<.03
-\end{pythoncode}
-\end{codemirror}
-
 \begin{exercises}
-  \item \label{ex:ch9-1}\easy 求一维长 $h$ 线性元的局部刚度矩阵，令 $k=1$。
-  \item \label{ex:ch9-2}\easy 为何未施加边界条件的纯扩散矩阵行和为零？
-  \item \label{ex:ch9-3}\med 对称情形下，证明相容有限元解满足能量勾股公式。
-  \item \label{ex:ch9-4}\med 若 $R=KU-Bm$ 且 $J=\lVert CU-d\rVert^2/2$，写出参数梯度。
-  \item \label{ex:ch9-5}\hard 解释为什么病态离散反演在测量增多时仍可能困难。
-  \item \label{ex:ch9-6}\codeex 结合“四片三角形的局部刚度与中心结点解”程序，对隐式 Euler 热扩散的初值反演，用手写伴随与 JAX 核对梯度。
+  \item \label{ex:ch9-1}\easy 计算一维长度 $h$ 线性元（$\kappa=1$）上的 $2\times 2$ 单元刚度矩阵 $K^e$ 与单元质量矩阵 $M^e$；再证明对任意维数与任意三角剖分，未施加本质边界条件前的纯扩散全局刚度矩阵 $K$ 必满足每行元素之和为零，从而 $K$ 奇异。
+  \item \label{ex:ch9-2}\easy 在单位区间 $(0,1)$ 上取两个等长 P1 有限元求解 $-u''=1$（$u(0)=u(1)=0$）。求离散中点解 $u_h(1/2)$、两单元斜率跳跃 $[u_h']_{1/2}$ 与精确能量误差 $\|u'-u_h'\|_{L^2}$；若将载荷换为中点单位集中力 $\ell(v)=v(1/2)$，验证此时有限元解已精确，并说明集中源如何影响后验误差指示子 \eqref{eq:ch9-residual-estimator}。
+  \item \label{ex:ch9-3}\med 对一维对流扩散问题 $-\varepsilon u'' + b u' = f$（$\varepsilon, b > 0$，$u(0)=u(1)=0$），在 $H_0^1(0,1)$ 范数 $|v|_{H^1}=\|v'\|_{L^2}$ 下求双线性形式 $a(u,v) = \int_0^1(\varepsilon u'v' + b u'v)\,\dd x$ 的连续性常数 $M$ 与强制性常数 $\alpha$（利用 Poincaré 常数 $C_P = 1/\pi$），并指出 C\'ea 引理放大因子 $M/\alpha$ 随全局 P\'eclet 数 $b/\varepsilon$ 增长的规律。
+  \item \label{ex:ch9-4}\med 设稳态 PDE 约束优化的状态方程为 $K U = B m$（$K\in\R^{n\times n}$ 非奇异但非对称），目标泛函为 $J(U,m) = \frac{1}{2}\|C U - d\|_2^2 + \frac{\alpha}{2}\|m\|_2^2$。用定理~\ref{thm:ch9-adjoint-steady} 写出精确梯度公式；再取 $K=\begin{pmatrix}2 & 1\\ 0 & 1\end{pmatrix}$、$B=(0,1)^T$、$C=(1,0)$、$d=1$、$\alpha=0$，在 $m=2$ 处分别用直接消元与伴随方程求梯度，并展示若误用 $K$ 而非 $K^T$ 解伴随方程产生的错误结果。
+  \item \label{ex:ch9-5}\hard 考虑一维 Poisson 问题 $-u'' = f$（$u(0)=u(1)=0$）在非均匀网格 $0=x_0<x_1<\dots<x_N=1$（步长 $h_i=x_i-x_{i-1}$）上的 P1 有限元解 $u_h$。利用对偶问题 $-z'' = u - u_h$（$z(0)=z(1)=0$）、Galerkin 正交性与一维插值 Wirtinger 界 $\|z - I_h z\|_{L^2(x_{i-1},x_i)} \le (h_i/\pi)^2 \|z''\|_{L^2(x_{i-1},x_i)}$，严格证明无未知常数的后验 $L^2$ 误差界
+  \[
+    \|u - u_h\|_{L^2(0,1)} \le \frac{1}{\pi^2}\left(\sum_{i=1}^{N} h_i^4 \|f\|_{L^2(x_{i-1},x_i)}^2\right)^{1/2},
+  \]
+  并解释为何该一维常系数界中不含内部节点斜率跳跃，而在二维三角网格上不可省略内边法向通量跳跃。
+  \item \label{ex:ch9-6}\codeex 编写自包含 Python（NumPy / SciPy）程序完成两项数值对比：（a）对一维对流扩散问题 $-\varepsilon u'' + u' = 0$（$u(0)=0, u(1)=1, \varepsilon=0.01$），在等距 P1 网格 $N=10, 40, 100$ 上对比标准 Galerkin 与人工扩散稳定化（$\varepsilon_{\mathrm{eff}}=\varepsilon+h/2$）的网格 P\'eclet 数、极值越界及最大节点误差；（b）对端点导数奇性解 $u(x)=x^{3/4}-x$ 的一维 Poisson 问题，精确计算等距网格 $x_j=j/n$ 与分级自适应网格 $x_j=(j/n)^6$ 在 $n=32,64,128,256$ 下的能量范数误差及收敛阶，验证分级网格将收敛阶从 $0.25$ 恢复至 $1.00$。
 \end{exercises}

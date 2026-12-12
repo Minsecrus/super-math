@@ -1,78 +1,154 @@
-\section*{第 17 章}
+% ============================================================================
+% 第 17 章习题全解
+% ============================================================================
+\section*{第~17 章\texorpdfstring{\quad}{ }计算最优传输、Wasserstein 几何与扩散生成模型}
 
 \begin{solution}[\ref{ex:ch17-1}]
-\textbf{计算零点单位质量与正负一各半分布的 $W_2$。}
+对 $\mu=\delta_0$ 与 $\nu=\frac{1}{2}\delta_{-1}+\frac{1}{2}\delta_1$，因第一边缘集中在单点 $0$，唯一可行耦合为 $\pi = \delta_0\otimes\nu = \frac{1}{2}\delta_{(0,-1)}+\frac{1}{2}\delta_{(0,1)}$。由此立即算得
+\[
+  \Wass_2(\mu,\nu) = \left(\frac{1}{2}|0-(-1)|^2 + \frac{1}{2}|0-1|^2\right)^{1/2} = 1,
+  \qquad
+  \Wass_1(\mu,\nu) = \frac{1}{2}\cdot 1 + \frac{1}{2}\cdot 1 = 1.
+\]
+对任意单值映射 $T:\R\to\R$，推前测度 $T_\#\delta_0 = \delta_{T(0)}$ 仍是单点 Dirac 测度，不可能等于支持在两点的 $\nu$，故 Monge 问题无可行解。
 
-唯一计划从零点各送一半，平均平方成本为一，开方仍为一。
-单值映射把原子送到一个点，无法满足目标边缘。
+对一维高斯分布 $\mu=\mathcal{N}(m_0,\sigma_0^2),\,\nu=\mathcal{N}(m_1,\sigma_1^2)$，记标准正态分布函数为 $\Phi$。它们的分位数函数分别为 $F_\mu^{-1}(u) = m_0 + \sigma_0 \Phi^{-1}(u)$ 与 $F_\nu^{-1}(u) = m_1 + \sigma_1 \Phi^{-1}(u)$。令 $Z := \Phi^{-1}(U)\sim\mathcal{N}(0,1)$（$U\sim\mathrm{Unif}(0,1)$），代入定理~\ref{thm:ch17-1d-ot} 的公式 \eqref{eq:ch17-1d-wp} 得
+\begin{align*}
+  \Wass_2^2(\mu,\nu)
+  &= \int_0^1 \bigl|(m_0-m_1) + (\sigma_0-\sigma_1)\Phi^{-1}(u)\bigr|^2\,\dd u \\
+  &= \E\bigl[\bigl((m_0-m_1)+(\sigma_0-\sigma_1)Z\bigr)^2\bigr]
+   = (m_0 - m_1)^2 + (\sigma_0 - \sigma_1)^2,
+\end{align*}
+此处利用了 $\E[Z]=0$ 与 $\E[Z^2]=1$。开方即得 $\Wass_2(\mu,\nu)=\sqrt{(m_0-m_1)^2+(\sigma_0-\sigma_1)^2}$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch17-2}]
-\textbf{比较 $\delta_0$ 到 $\delta_2$ 的位移中点和线性混合。}
-
-位移中点是 $\delta_1$。
-线性混合在零和二各放一半。
-两者均值同为一，方差分别为零和一。
+由题~\ref{ex:ch17-1}（或定理~\ref{thm:ch17-1d-ot}），从 $\mu_0=\mathcal{N}(-m,\sigma^2)$ 到 $\mu_1=\mathcal{N}(m,\sigma^2)$ 的唯一单调最优映射为平移 $T(x)=x+2m$。因此：
+\begin{enumerate}
+  \item \textbf{McCann 位移插值}：$(1-t)x + t(x+2m) = x + 2mt$，推前分布为单峰高斯分布 $\mu_t = \mathcal{N}\bigl((2t-1)m,\ \sigma^2\bigr)$。其均值为 $(2t-1)m$，方差恒为 $\Var(\mu_t)=\sigma^2$（不随 $t$ 膨胀）。
+  \item \textbf{欧氏线性混合}：$\nu_t = (1-t)\mathcal{N}(-m,\sigma^2) + t\mathcal{N}(m,\sigma^2)$。其均值同样为 $(1-t)(-m)+tm = (2t-1)m$；二阶矩为 $(1-t)(m^2+\sigma^2)+t(m^2+\sigma^2) = m^2+\sigma^2$，故方差为
+  \[
+    \Var(\nu_t) = m^2 + \sigma^2 - (2t-1)^2 m^2 = \sigma^2 + 4t(1-t)m^2.
+  \]
+\end{enumerate}
+在 $t=1/2$ 处，两者均值同为 $0$，但位移中点 $\mu_{1/2}=\mathcal{N}(0,\sigma^2)$ 保持原有紧凑单峰（方差 $\sigma^2$），而线性混合 $\nu_{1/2}$ 呈现两峰分离于 $\pm m$ 的双峰结构，方差暴增至 $\sigma^2+m^2$（当 $m>\sigma$ 时在原点 $0$ 处甚至为局部极小值）。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch17-3}]
-\textbf{求一维两点缩放实验中无正则的最优计划。}
+\textbf{方法（a）对偶法}：设 $v\in\R^d$ 为任意单位向量（$\|v\|_2=1$），令线性函数 $f_v(x):=\langle v, x\rangle$。由 Cauchy--Schwarz 不等式 $|f_v(x)-f_v(y)|=|\langle v,x-y\rangle|\le \|x-y\|_2$，故 $\|f_v\|_{\mathrm{Lip}}\le 1$。应用定理~\ref{thm:ch17-kr-duality} 的 \eqref{eq:ch17-kr} 得
+\[
+  \Wass_1(\mu,\nu)
+  \ge \sup_{\|v\|_2=1} \left(\int \langle v,x\rangle\,\dd\mu - \int \langle v,y\rangle\,\dd\nu\right)
+  = \sup_{\|v\|_2=1} \bigl\langle v,\, \E_\mu[X]-\E_\nu[Y]\bigr\rangle
+  = \|\E_\mu[X] - \E_\nu[Y]\|_2.
+\]
+\textbf{方法（b）Jensen 不等式}：对任一耦合 $(X,Y)\sim\pi\in\Pi(\mu,\nu)$，因范数 $\|\cdot\|_2$ 凸，由 Jensen 不等式有 $\|\E_\mu[X]-\E_\nu[Y]\|_2 = \|\E_\pi[X-Y]\|_2 \le \E_\pi\|X-Y\|_2$；右端关于 $\pi\in\Pi(\mu,\nu)$ 取下确界即得所证不等式。
 
-令 $p=P_{11}$，则其余三元依次为 $0.6-p,0.3-p,0.1+p$，$0\le p\le0.3$。
-总成本 $2.5-2p$ 在 $p=0.3$ 最小，值为 $1.9$。
+当 $d=1$ 时，由分部积分（或 Fubini 定理）知 $\E_\mu[X]-\E_\nu[Y] = \int_{-\infty}^{+\infty}\bigl(F_\nu(x)-F_\mu(x)\bigr)\,\dd x$，而由定理~\ref{thm:ch17-1d-ot} 知 $\Wass_1(\mu,\nu)=\int_{-\infty}^{+\infty}|F_\nu(x)-F_\mu(x)|\,\dd x$。于是等号 $\left|\int(F_\nu-F_\mu)\right| = \int |F_\nu-F_\mu|$ 成立的充要条件为被积函数 $F_\nu-F_\mu$ 几乎处处不变号；结合累积分布函数的右连续性，即等价于对所有 $x\in\R$ 恒有 $F_\mu(x)\le F_\nu(x)$（随机占优）或恒有 $F_\nu(x)\le F_\mu(x)$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch17-4}]
-\textbf{证明任意耦合给出 $W_1$ 的均值差下界。}
+令 $D := X_1 - X_0$。因 $(X_0,X_1)$ 联合高斯且独立，$(D, X_t)$ 也服从零均值二维联合高斯分布，计算其方差与协方差：
+\begin{align*}
+  \Var(X_t) &= (1-t)^2\Var(X_0) + t^2\Var(X_1) = (1-t)^2 + t^2, \\
+  \Cov(D, X_t) &= \Cov\bigl(X_1-X_0,\, (1-t)X_0+t X_1\bigr) = t - (1-t) = 2t - 1.
+\end{align*}
+由联合高斯条件期望公式，边际化速度场为
+\[
+  u_t(x) = \E[D\mid X_t = x] = \frac{\Cov(D,X_t)}{\Var(X_t)}\,x = \frac{2t-1}{(1-t)^2 + t^2}\,x.
+\]
+注意在 $t=1/2$ 时 $u_{1/2}(x)\equiv 0$，尽管每个单条直线轨道的瞬时速度 $X_1-X_0$ 几乎必然非零。
 
-对可积向量，由 Jensen 不等式 $\lVert\mathbb EX-\mathbb EY\rVert\le\mathbb E\lVert X-Y\rVert$。
-左端只依赖边缘，右端取所有耦合的下确界即得。
+记标准差函数 $s(t):=\sqrt{(1-t)^2+t^2}>0$，直接求导得 $s'(t)=\frac{2t-1}{s(t)}$，故 ODE 化为 $\dot{y}_t = \frac{s'(t)}{s(t)}y_t$。由此 $\frac{\dd}{\dd t}\bigl(\frac{y_t}{s(t)}\bigr)=0$，结合 $s(0)=1$ 得精确解析流：
+\[
+  Y_t = s(t)\, Y_0 = \sqrt{(1-t)^2+t^2}\, Y_0.
+\]
+若 $Y_0\sim\mathcal{N}(0,1)$，则在每一时刻 $t\in[0,1]$ 均有 $Y_t\sim\mathcal{N}(0, s(t)^2)$，与 $X_t$ 的边缘分布完全一致（在 $t=1/2$ 时粒子向原点收缩至 $1/\sqrt{2}$ 倍，再原路扩张回原位）。然而因 $s(1)=1$，终端状态满足 $Y_1 = Y_0$，故 $\mathrm{Corr}(Y_0,Y_1)=1$，而原构造中 $(X_0,X_1)$ 独立，相关系数为 $0$。这深刻说明：确定性流匹配通过条件平均消除了交叉粒子轨道，只保留了单时刻边缘演化，其诱发的终端确定性耦合（此处为恒等映射，恰好是 $\mathcal{N}(0,1)$ 到自身的最优传输映射）一般严格不同于原始条件耦合。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch17-5}]
-\textbf{若独立端点都服从一维标准正态，求直线流匹配速度。}
-
-令 $D=X_1-X_0$。
-联合高斯给 $\mathbb E[D\mid X_t=x]=\mathrm{Cov}(D,X_t)x/\mathrm{Var}(X_t)$。
-分子系数为 $2t-1$，分母为 $(1-t)^2+t^2$。
-中点速度处处为零，尽管单个粒子的速度几乎必然非零。
-
-利用算出的条件速度，可以直接解出相应的常微分方程。
-记 $s(t)=\sqrt{(1-t)^2+t^2}$，则 $s'(t)=(2t-1)/s(t)$。
-所以沿速度场运动的粒子 $Y_t$ 满足
+将 $P_{ij}^* = u_i e^{-C_{ij}/\varepsilon} v_j$ 代入四元交叉比，所有正缩放因子 $u_i,u_j,v_k,v_\ell$ 精确约去：
 \[
-Y'_t=\frac{s'(t)}{s(t)}Y_t.
+  \log\frac{P_{ik}^* P_{j\ell}^*}{P_{i\ell}^* P_{jk}^*}
+  = \log\frac{u_i e^{-C_{ik}/\varepsilon} v_k \cdot u_j e^{-C_{j\ell}/\varepsilon} v_\ell}{u_i e^{-C_{i\ell}/\varepsilon} v_\ell \cdot u_j e^{-C_{jk}/\varepsilon} v_k}
+  = -\frac{C_{ik}+C_{j\ell}-C_{i\ell}-C_{jk}}{\varepsilon}.
 \]
-由于 $s$ 始终为正，对 $Y_t/s(t)$ 求导即得零。
-由 $s(0)=1$ 得 $Y_t=s(t)Y_0$，若初态标准正态，各时刻的方差正好是原插值过程的方差。
-在中点，粒子离原点的距离缩为初始的 $1/\sqrt2$，随后沿原路返回。
+反之，若正矩阵 $P\in U(a,b)$ 满足该条件，则矩阵 $G_{ij} := C_{ij} + \varepsilon\log P_{ij}$ 对任意 $i,j,k,\ell$ 满足 $G_{ik}+G_{j\ell}-G_{i\ell}-G_{jk}=0$，固定 $(j,\ell)=(1,1)$ 即得 $G_{ik} = \alpha_i + \beta_k$，从而 $P$ 必具对角缩放形式，由定理~\ref{thm:ch17-sinkhorn-form} 唯一性知 $P=P^*$。
 
-终点关系很能说明条件平均所保留的信息。
-由于 $s(1)=1$，有 $Y_1=Y_0$，首尾协方差为一。
-题设中的两个端点却独立，协方差为零。
-即使每一时刻的边缘密度完全吻合，也不能由此断定两种构造给出相同的首尾耦合。
+(i) 对 $\mu=\frac{1}{2}\delta_0+\frac{1}{2}\delta_1$ 与 $C=\bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$，由对称性设 $P_{11}^*=P_{22}^*=p,\, P_{12}^*=P_{21}^*=q$，满足 $p+q=\frac{1}{2}$。应用交叉比条件 $\log\frac{p^2}{q^2} = -\frac{0+0-1-1}{\varepsilon} = \frac{2}{\varepsilon}$，得 $\frac{q}{p}=e^{-1/\varepsilon}$，解得 $p=\frac{1}{2(1+e^{-1/\varepsilon})},\, q=\frac{e^{-1/\varepsilon}}{2(1+e^{-1/\varepsilon})}$。计算 $\mathrm{OT}_\varepsilon(\mu,\mu)$：
+\begin{align*}
+  \mathrm{OT}_\varepsilon(\mu,\mu)
+  &= 2q + \varepsilon\bigl(2p\log(4p) + 2q\log(4q)\bigr) \\
+  &= 2q + \varepsilon\left[2p\log\frac{2}{1+e^{-1/\varepsilon}} + 2q\left(\log\frac{2}{1+e^{-1/\varepsilon}} - \frac{1}{\varepsilon}\right)\right]
+   = \varepsilon\log\frac{2}{1+e^{-1/\varepsilon}}.
+\end{align*}
+(ii) 令 $g(\varepsilon):=\mathrm{OT}_\varepsilon(\mu,\mu) = \varepsilon\log\frac{2}{1+e^{-1/\varepsilon}}$，记 $t=\frac{1}{\varepsilon}>0$，则 $g(\varepsilon) = \frac{\log(2/(1+e^{-t}))}{t}$。对 $t$ 求导并记 $h(t):=t\log\frac{2}{1+e^{-t}}$ 易验：由于函数 $\varphi(t)=\log\frac{2}{1+e^{-t}}$ 满足 $\varphi(0)=0$ 且 $\varphi''(t) = -\frac{e^{-t}}{(1+e^{-t})^2} < 0$（严格凹），割线斜率 $\frac{\varphi(t)-\varphi(0)}{t-0}$ 关于 $t>0$ 严格递减，从而 $g(\varepsilon)$ 关于 $\varepsilon>0$ 严格递增！又 $\lim_{\varepsilon\to 0^+}g(\varepsilon)=0$ 且 $\lim_{\varepsilon\to\infty}g(\varepsilon)=\varphi'(0)=\frac{1}{2}$。而 $\mathrm{OT}_\varepsilon(\mu,\delta_{1/2}) = \frac{1}{2}\cdot\frac{1}{4}+\frac{1}{2}\cdot\frac{1}{4} = \frac{1}{4} \in (0,\frac{1}{2})$，故由介值定理存在唯一阈值 $\varepsilon_0\approx 0.455$ 使 $\varepsilon>\varepsilon_0$ 时 $\mathrm{OT}_\varepsilon(\mu,\mu) > \mathrm{OT}_\varepsilon(\mu,\delta_{1/2})$。
+
+(iii) 因 $g(\varepsilon)$ 严格递增且上确界为 $\frac{1}{2}$，对一切有限 $\varepsilon>0$ 严格成立 $g(\varepsilon)<\frac{1}{2}$；又 $\mathrm{OT}_\varepsilon(\delta_{1/2},\delta_{1/2})=0$，故 $S_\varepsilon(\mu,\delta_{1/2}) = \frac{1}{4} - \frac{1}{2}g(\varepsilon) > 0$ 恒成立。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch17-6}]
-\textbf{结合“一维两点缩放与位移插值的重心”程序，怎样检查程序确实求得正则计划，而不只是满足边缘？}
-
-对正矩阵检查 $\log(P_{11}P_{22}/(P_{12}P_{21}))$。
-两个缩放向量在比值中相消，余 $-(C_{11}+C_{22}-C_{12}-C_{21})/\epsilon=8$。
-结合边缘条件和唯一性即可验证。
-\end{solution}
+利用对数域稳定 Sinkhorn 迭代，并在收敛后用充分多步迭代的基准解 $u^*$ 测量每步 Hilbert 射影距离 $d_H(u^{(\ell)},u^*) = \max_i\log(u_i^{(\ell)}/u_i^*) - \min_i\log(u_i^{(\ell)}/u_i^*)$，同时计算理论 Birkhoff 收缩因子 $\lambda(K)^2$ 与对数交叉比最大误差。自包含验证程序如下：
 
 \begin{pythoncode}
 import numpy as np
-a,b = np.array([.6,.4]),np.array([.3,.7])
-C = np.array([[1.,4.],[0.,1.]])
-K = np.exp(-C/.25)
-v = np.ones(2)
-for _ in range(200):
-    u = a/(K@v)
-    v = b/(K.T@u)
-P = u[:,None]*K*v
-assert np.allclose(P.sum(1),a)
-assert np.allclose(P.sum(0),b)
-ratio = P[0,0]*P[1,1]/(P[0,1]*P[1,0])
-assert np.isclose(np.log(ratio),8.)
+from scipy.special import logsumexp
+
+rng = np.random.default_rng(176)
+n = 8
+X = rng.uniform(0.0, 1.0, size=(n, 2))
+Y = rng.uniform(0.0, 1.0, size=(n, 2))
+C = np.sum((X[:, None, :] - Y[None, :, :]) ** 2, axis=-1)
+a = rng.uniform(0.5, 1.5, size=n); a /= a.sum()
+b = rng.uniform(0.5, 1.5, size=n); b /= b.sum()
+la, lb = np.log(a), np.log(b)
+
+def hilbert_dist(log_u, log_u_ref):
+    d = log_u - log_u_ref
+    return float(np.max(d) - np.min(d))
+
+def birkhoff_rate2(C_mat, eps):
+    # 计算核矩阵对数交叉比上界与 Birkhoff 收缩因子平方
+    M = C_mat[:, :, None, None] + C_mat[None, None, :, :]
+    M = M - C_mat[:, None, None, :] - C_mat[None, :, :, None]
+    log_eta = float(np.max(M) / eps)
+    lam = float(np.tanh(0.25 * log_eta))
+    return lam * lam
+
+for eps in (0.60, 0.25, 0.10):
+    f, g = np.zeros(n), np.zeros(n)
+    hist = []
+    for _ in range(3000):
+        f = eps * (la - logsumexp((g[None, :] - C) / eps, 1))
+        g = eps * (lb - logsumexp((f[:, None] - C) / eps, 0))
+        hist.append(f / eps)
+    lu_star = hist[-1]
+    lp = (f[:, None] + g[None, :] - C) / eps
+    P = np.exp(lp)
+    m_err = float(np.sum(np.abs(P.sum(1) - a)))
+    # 检验对数交叉比最优性残差
+    cr = (lp[:-1, :-1] + lp[1:, 1:]
+          - lp[:-1, 1:] - lp[1:, :-1])
+    cr_ref = -(C[:-1, :-1] + C[1:, 1:]
+               - C[:-1, 1:] - C[1:, :-1]) / eps
+    cr_err = float(np.max(np.abs(cr - cr_ref)))
+    # 在对数线性衰减段估计经验每步收缩率
+    ds = [hilbert_dist(h, lu_star) for h in hist]
+    ks = [k for k, v in enumerate(ds) if 1e-10 < v < 1e-3]
+    k0, k1 = ks[0], ks[-1]
+    emp_r = (ds[k1] / ds[k0]) ** (1.0 / (k1 - k0))
+    bnd_r = birkhoff_rate2(C, eps)
+    print(f"eps={eps:.2f} emp={emp_r:.4f} bnd={bnd_r:.4f} "
+          f"m={m_err:.1e} cr={cr_err:.1e}")
+    assert emp_r <= bnd_r + 1e-6 and m_err < 1e-12
+    assert cr_err < 1e-11
 \end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+eps=0.60 emp=0.1139 bnd=0.4408 m=2.8e-16 cr=2.2e-15
+eps=0.25 emp=0.3452 bnd=0.9175 m=1.1e-16 cr=2.2e-15
+eps=0.10 emp=0.5969 bnd=0.9997 m=1.7e-16 cr=3.6e-15
+\end{verbatim}
+实验结果清晰印证了命题~\ref{prop:ch17-hilbert} 与题~\ref{ex:ch17-5} 的理论预测：在单位正方形 $[0,1]^2$ 上的随机 $8\times 8$ 二次代价矩阵上，当正则尺度由 $\varepsilon=0.60$ 降至 $0.25$ 再降至 $0.10$ 时，经验 Hilbert 每步收缩率由 $0.1139$ 升至 $0.3452$ 与 $0.5969$，且每档均严格小于理论最坏 Birkhoff 上界 $\lambda(K)^2=\tanh^2(\frac{1}{4}\log\eta(K))$（依次为 $0.4408,\,0.9175,\,0.9997$），印证了小 $\varepsilon$ 下收缩率逼近 $1$ 的退化规律。同时，最终迭代解将边缘 $\ell_1$ 残差控制在 $3\times 10^{-16}$ 以内、对数交叉比最优性残差控制在 $4\times 10^{-15}$ 以内，从必要与充分两侧双重确证了所得矩阵为全局唯一的熵正则最优耦合。
+\end{solution}

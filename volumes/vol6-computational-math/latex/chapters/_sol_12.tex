@@ -1,71 +1,202 @@
-\section*{第 12 章}
+% ============================================================================
+% 第 12 章习题全解
+% ============================================================================
+\section*{第~12 章\texorpdfstring{\quad}{ }现代一阶、二阶、分裂与在线优化引擎}
 
 \begin{solution}[\ref{ex:ch12-1}]
-\textbf{二次镜像函数 $h(x)=\lVert x\rVert^2/2$ 对应何种散度？}
+(1) 当 $h(x)=\frac{1}{2}\|x\|_2^2$ 时，$\grad h(y)=y$，得 $D_h(x,y)=\frac{1}{2}\|x\|_2^2-\frac{1}{2}\|y\|_2^2-\langle y, x-y\rangle=\frac{1}{2}\|x-y\|_2^2$。代入 \eqref{eq:ch12-omd-update} 并配方得 $\eta\langle g_t, x\rangle + \frac{1}{2}\|x-x_t\|_2^2 = \frac{1}{2}\|x-(x_t-\eta g_t)\|_2^2 + \text{常数}$，故极小点为欧氏投影 $x_{t+1} = \Proj_{\mathcal{X}}(x_t - \eta g_t)$。
 
-展开平方后线性项抵消，得到 $\lVert x-y\rVert^2/2$。
-在线更新的目标对 $x$ 配方，即把 $x_t-\eta g_t$ 投影回可行集。
+(2) 当 $\mathcal{X}=\Delta_d$ 且 $h(x)=\sum_{i=1}^d x_i\log x_i$（$0\log 0=0$）时，$\grad h(y)_i = 1+\log y_i$。因 $\sum_i x_i=\sum_i y_i=1$，常数项相消得
+\[
+  D_h(x,y)
+  = \sum_{i=1}^d x_i\log x_i - \sum_{i=1}^d y_i\log y_i - \sum_{i=1}^d (1+\log y_i)(x_i-y_i)
+  = \sum_{i=1}^d x_i\log\frac{x_i}{y_i} = \KL(x\|y).
+\]
+对子问题 $\min_{x\in\Delta_d}\{\eta\langle g_t, x\rangle + \KL(x\|x_t)\}$ 引入单纯形约束乘子 $\nu\in\R$，对 $x_i$ 求偏导置零得 $\eta g_{t,i} + \log(x_i/x_{t,i}) + 1 + \nu = 0$，即 $x_i = x_{t,i}\exp(-\eta g_{t,i}-1-\nu)$。由 $\sum_{j=1}^d x_j=1$ 消去 $e^{-1-\nu}$，立得闭式指数权重更新
+\[
+  x_{t+1,i} = \frac{x_{t,i}\exp(-\eta g_{t,i})}{\sum_{j=1}^d x_{t,j}\exp(-\eta g_{t,j})},
+  \qquad i=1,\dots,d,
+\]
+自动保持 $x_{t+1}\in\operatorname{int}\Delta_d$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch12-2}]
-\textbf{证明负熵散度在单纯形上化为相对熵。}
+记 $H=\diag(1,\cond)$，$z_k=(x_k, y_k)^T$，梯度 $g_k=Hz_k=(x_k, \cond y_k)^T$。沿负梯度直线极小化二次函数 $\varphi(\alpha)=\frac{1}{2}(z_k-\alpha g_k)^T H(z_k-\alpha g_k)$，令 $\varphi'(\alpha) = -g_k^T g_k + \alpha g_k^T H g_k = 0$ 得唯一精确步长 $\alpha_* = \frac{g_k^T g_k}{g_k^T H g_k}$。
 
-将 $h(x)=\sum_i x_i\log x_i$ 的梯度 $1+\log y_i$ 代入。
-由于两向量坐标和均为一，常数项相消，余下 $\sum_i x_i\log(x_i/y_i)$，零坐标按极限取值。
+对初值 $z_0=(1, 1/\cond)^T$，有 $g_0=(1,1)^T$，故
+\[
+  \alpha_* = \frac{1^2 + 1^2}{1\cdot 1^2 + \cond\cdot 1^2} = \frac{2}{\cond + 1}.
+\]
+更新一步得 $x_1 = 1 - \frac{2}{\cond+1} = \frac{\cond-1}{\cond+1}$、$y_1 = \frac{1}{\cond} - \frac{2}{\cond+1}\cdot 1 = -\frac{\cond-1}{\cond+1}\cdot\frac{1}{\cond}$。令 $r := \frac{\cond-1}{\cond+1}$，可见 $z_1 = (r, -r/\cond)^T$ 的梯度为 $g_1 = (r, -r)^T$，其两分量绝对值依然相等，因此每步精确步长恒为 $\alpha_*=\frac{2}{\cond+1}$！数学归纳立得
+\[
+  x_k = r^k,\qquad
+  y_k = \frac{(-r)^k}{\cond},\qquad
+  \frac{f(z_k)}{f(z_0)} = \frac{r^{2k}(1 + 1/\cond)}{1 + 1/\cond} = r^{2k} = \left(\frac{\cond-1}{\cond+1}\right)^{2k}.
+\]
+当 $\cond=100$ 时，$r = 99/101$。要求 $r^{2k}\le 10^{-6}$ 即
+\[
+  k \ge \frac{\ln(10^{-6})}{2\ln(99/101)} = \frac{-13.81551\dots}{-0.0400053\dots} \approx 345.34,
+\]
+故最少需 $k = 346$ 步精确线搜索。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch12-3}]
-\textbf{验证 BFGS 的割线条件。}
+函数 $F(x)=\frac{1}{2}\|Ax-b\|_2^2 + \lambda\|x\|_1$ 为全局凸函数，故 $x^*=0$ 全局最优当且仅当 $0\in\subdiff F(0) = -A^T b + \lambda\subdiff\|0\|_1$。由第~11 章 $\subdiff\|0\|_1 = [-1,1]^d$，该包含关系等价于 $A^T b \in [-\lambda,\lambda]^d$，即 $\lambda \ge \|A^T b\|_\infty$。因此使零解全局最优的最小阈值为 $\lambda_{\max} = \|A^T b\|_\infty$。
 
-由 $s^Ty=1/\rho$ 得 $V^Ty=0$。
-将更新式右乘 $y$，首项消失，次项为 $\rho s(s^Ty)=s$，恰满足条件。
-
-割线条件本身还不足以选定一次更新。
-例如在二维取 $s=(2,0)^T$，$y=(1,0)^T$。
-任意对角元为二和 $c$ 的对角阵都把 $y$ 映到 $s$，即使 $c$ 为负也不例外。
-若原来的逆 Hessian 近似为单位阵，则 $\rho=1/2$，$V$ 的对角元依次为零和一。
-更新的第一项保留第二方向的单位尺度，第二项只给第一方向补上二，故最终选中 $c=1$。
-
-还可以从割线条件反推为什么要检查曲率。
-设候选矩阵 $G$ 正定且 $Gy=s$，其中 $y\ne0$。
-两边左乘 $y^T$ 便知 $s^Ty=y^TGy>0$。
-若 $s^Ty<0$，任何精确满足割线条件的对称矩阵在方向 $y$ 上都已有负曲率。
-若内积恰为零，更新系数也失去定义。
-这两种情况下要维持正定性，可以跳过这对数据或先修正曲率向量。
+当设计矩阵满足列正交条件 $A^T A = I_d$ 时，光滑项的 Lipschitz 常数为 $L = \|A^T A\|_2 = 1$，梯度为 $\grad f(x) = x - A^T b$。展开目标函数并配方得
+\[
+  F(x) = \frac{1}{2}\|x - A^T b\|_2^2 + \lambda\|x\|_1 + \frac{1}{2}\bigl(\|b\|_2^2 - \|A^T b\|_2^2\bigr).
+\]
+于是从任意初值 $x_0$ 出发，取步长 $1/L=1$ 执行一步 ISTA：
+\[
+  x_1 = \mathcal{S}_\lambda\bigl(x_0 - (x_0 - A^T b)\bigr) = \mathcal{S}_\lambda(A^T b)
+  = \argmin_{z\in\R^d}\left\{\frac{1}{2}\|z - A^T b\|_2^2 + \lambda\|z\|_1\right\},
+\]
+恰为原目标的精确唯一全局极小点，单步收敛！
 \end{solution}
 
 \begin{solution}[\ref{ex:ch12-4}]
-\textbf{求使 Lasso 零向量最优的最小非负正则系数。}
+将未知总轮数 $T$ 划分为长度按 $2$ 的幂次增长的连续时段（epoch）$m=0,1,\dots,M-1$，第 $m$ 个时段包含 $T_m = 2^m$ 轮（最后一个时段长度至多 $2^{M-1}$，总轮数满足 $\sum_{m=0}^{M-2}2^m = 2^{M-1}-1 < T \le 2^M - 1$，故 $2^{M-1}\le T$）。在每个时段 $m$ 起始处将迭代点重置为满足 $D_h(u,x_1)\le B$ 的初点 $x_1$，并按该时段预设长度 $T_m$ 设定学习率 $\eta_m = \frac{\sqrt{2B}}{G\sqrt{T_m}}$。
 
-零处平稳条件为 $A^Tb\in\lambda[-1,1]^d$，即 $\lambda\ge\lVert A^Tb\rVert_\infty$。
-凸性保证这也是充分条件。
+对每个时段 $m$ 分别应用定理~\ref{thm:ch12-omd-regret}（即使最后时段提前截断，非负上界 $\frac{B}{\eta_m}+\frac{\eta_m G^2 T_m}{2}$ 对较短步数仍成立），得单段遗憾不超过 $G\sqrt{2B T_m} = G\sqrt{2B}\cdot(\sqrt{2})^m$。对全部 $M$ 个时段求和：
+\[
+  \Regret_T(u)
+  \le G\sqrt{2B}\sum_{m=0}^{M-1}(\sqrt{2})^m
+  = G\sqrt{2B}\cdot\frac{(\sqrt{2})^M - 1}{\sqrt{2} - 1}
+  \le \frac{\sqrt{2}}{\sqrt{2}-1}\,G\sqrt{2B\cdot 2^{M-1}}.
+\]
+代入 $2^{M-1}\le T$ 即得 $\Regret_T(u) \le \frac{\sqrt{2}}{\sqrt{2}-1}\,G\sqrt{2BT} = (2+\sqrt{2})\,G\sqrt{2BT}$。可见倍增技巧在完全不知 $T$ 时仅付出常数因子 $2+\sqrt{2}\approx 3.414$ 的代价即可维持全局最优 $O(\sqrt{T})$ 遗憾。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch12-5}]
-\textbf{不知道总轮数时如何保持平方根遗憾界？}
+(1) 固定 $x\in\R^d$，构造辅助函数 $\phi_x(z) := f(z) - \langle\grad f(x), z\rangle$。由 $f$ 凸且 $L$-光滑，知 $\phi_x$ 亦凸且 $L$-光滑，且在 $z=x$ 处 $\grad\phi_x(x)=0$ 故 $x$ 为 $\phi_x$ 的全局极小点。对 $\phi_x$ 在任意点 $y$ 处沿负梯度走一步 $y^+ = y - \frac{1}{L}\grad\phi_x(y)$ 并应用下降引理 \eqref{eq:ch12-descent-lemma}：
+\[
+  \phi_x(x) \le \phi_x(y^+) \le \phi_x(y) - \frac{1}{2L}\|\grad\phi_x(y)\|_2^2,
+\]
+展开即得 $f(y) - f(x) - \langle\grad f(x), y-x\rangle \ge \frac{1}{2L}\|\grad f(y)-\grad f(x)\|_2^2$。互换 $x$ 与 $y$ 后两式相加，立证余强制性
+\[
+  \langle \grad f(x) - \grad f(y),\, x - y\rangle
+  \ge \frac{1}{L}\|\grad f(x) - \grad f(y)\|_2^2.
+\]
 
-将轮次分成长度一、二、四等依次加倍的区间，每段重置同一初点并按该段计划长度选步长。
-最后一段即使截断，非负的上界仍按计划长度成立。
-各段平方根构成公比 $\sqrt2$ 的几何级数，总和为 $O(\sqrt T)$。
+(2) 若 $f$ 同时 $\mu$-强凸且 $L$-光滑，则函数 $\psi(x) := f(x) - \frac{\mu}{2}\|x\|_2^2$ 是凸且 $(L-\mu)$-光滑的！对 $\psi$ 应用上述余强制性（当 $L=\mu$ 时直接有 $\grad f(x)=L(x-x^*)$ 一步收敛；设 $L>\mu$），代入 $\grad\psi(x)-\grad\psi(x^*) = \grad f(x) - \mu(x-x^*)$：
+\[
+  \langle\grad f(x) - \mu(x-x^*),\, x-x^*\rangle
+  \ge \frac{1}{L-\mu}\|\grad f(x) - \mu(x-x^*)\|_2^2.
+\]
+展开右端平方并整理即得强凸余强制不等式
+\[
+  \langle\grad f(x),\, x-x^*\rangle
+  \ge \frac{\mu L}{L+\mu}\|x-x^*\|_2^2 + \frac{1}{L+\mu}\|\grad f(x)\|_2^2.
+\]
+现取步长 $\eta = \frac{2}{L+\mu}$，展开 $\|x_{k+1}-x^*\|_2^2 = \|x_k-x^*\|_2^2 - 2\eta\langle\grad f(x_k), x_k-x^*\rangle + \eta^2\|\grad f(x_k)\|_2^2$ 并代入上式：系数为 $\eta^2 - \frac{2\eta}{L+\mu} = 0$ 的梯度平方项精确消失！余下
+\[
+  \|x_{k+1}-x^*\|_2^2
+  \le \left(1 - \frac{4\mu L}{(L+\mu)^2}\right)\|x_k-x^*\|_2^2
+  = \left(\frac{L-\mu}{L+\mu}\right)^2\|x_k-x^*\|_2^2
+  = \left(\frac{\cond-1}{\cond+1}\right)^2\|x_k-x^*\|_2^2,
+\]
+开方即证。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch12-6}]
-\textbf{结合“同一稀疏目标的三条误差序列”程序，改动程序，检查弱方向上达到百分之一相对误差的首个 ISTA 步数。}
-
-令循环上限至少为五百，记录第二坐标误差首度不超过 $0.08$ 的步数。
-解 $0.99^k\le0.01$ 得 $k=\lceil\log(0.01)/\log(0.99)\rceil=459$，数组从零起算时下标为 $458$。
-\end{solution}
+自包含验证程序分别测试二维病态二次谷底的发散/动量重启与对角病态 Lasso 的步数对比：
 
 \begin{pythoncode}
 import numpy as np
-a = np.array([1.,.1])
-b = np.array([2.,1.])
-w = np.zeros(2)
-for k in range(1,501):
-    v = w-a*(a*w-b)
-    w = np.sign(v)*np.maximum(abs(v)-.02,0.)
-    if abs(w[1]-8) <= .08:
+
+# (a) 二维二次谷底: 精确线搜索、步长越界与 NAG 非单调/重启
+H = np.diag([1.0, 100.0])
+L, mu = 100.0, 1.0
+z0 = np.array([1.0, 0.01])
+f = lambda v: 0.5 * float(v @ H @ v)
+f0 = f(z0)
+
+# 精确线搜索
+z = z0.copy()
+for k_ls in range(1, 500):
+    g = H @ z
+    a = float(g @ g) / float(g @ H @ g)
+    z = z - a * g
+    if f(z) / f0 <= 1e-6:
         break
-assert k == 459
-assert np.isclose(8-w[1],8*.99**k)
+assert k_ls == 346
+
+# 步长越界 eta = 2.05 / L 指数发散
+z_div = z0.copy()
+for _ in range(120):
+    z_div = z_div - (2.05 / L) * (H @ z_div)
+assert f(z_div) > 100.0 * f0
+
+# 凸 Nesterov 加速 (未知 mu 时非单调振荡) vs 自适应梯度重启
+def run_nag(restart):
+    x, y = z0.copy(), z0.copy()
+    t, prev, up_cnt = 1.0, f0, 0
+    for k in range(1, 400):
+        g = H @ y
+        xn = y - g / L
+        fn = f(xn)
+        if fn > prev:
+            up_cnt += 1
+        if restart and float(g @ (xn - x)) > 0.0:
+            t, y = 1.0, xn.copy()
+        else:
+            tn = 0.5 * (1.0 + np.sqrt(1.0 + 4.0 * t * t))
+            y = xn + ((t - 1.0) / tn) * (xn - x)
+            t = tn
+        x, prev = xn, fn
+        if fn / f0 <= 1e-6:
+            return k, up_cnt
+    return 400, up_cnt
+
+k_nag, up_nag = run_nag(False)
+k_rst, up_rst = run_nag(True)
+assert up_nag > 0 and k_rst < k_nag
+print(f"Quad: LS={k_ls} DivF={f(z_div):.1e}")
+print(f"NAG={k_nag}(up={up_nag}) RstNAG={k_rst}(up={up_rst})")
+
+# (b) 对角病态 Lasso: a=(1, 0.1), b=(2, 1), lam=0.02
+a = np.array([1.0, 0.1])
+b = np.array([2.0, 1.0])
+def soft(v, c):
+    return np.sign(v) * np.maximum(np.abs(v) - c, 0.0)
+opt = soft(a * b, 0.02) / (a * a)  # 精确解 (1.98, 8.0)
+
+w = np.zeros(2)
+for k_is in range(1, 600):
+    w = soft(w - a * (a * w - b), 0.02)
+    if abs(w[1] - opt[1]) / opt[1] <= 0.01:
+        break
+
+x = y = np.zeros(2)
+t = 1.0
+for k_fi in range(1, 600):
+    p = soft(y - a * (a * y - b), 0.02)
+    tn = 0.5 * (1.0 + np.sqrt(1.0 + 4.0 * t * t))
+    y = p + ((t - 1.0) / tn) * (p - x)
+    x, t = p, tn
+    if abs(x[1] - opt[1]) / opt[1] <= 0.01:
+        break
+
+rho = 0.1
+z_a = u_a = np.zeros(2)
+for k_ad in range(1, 600):
+    v = (a * b + rho * (z_a - u_a)) / (a * a + rho)
+    z_a = soft(v + u_a, 0.02 / rho)
+    u_a = u_a + v - z_a
+    if abs(z_a[1] - opt[1]) / opt[1] <= 0.01:
+        break
+
+assert k_is == 459 and k_fi < k_is and k_ad < k_is
+print(f"DiagLasso 1% steps: ISTA={k_is} "
+      f"FISTA={k_fi} ADMM={k_ad}")
 \end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+Quad: LS=346 DivF=6.1e+02
+NAG=100(up=25) RstNAG=64(up=0)
+DiagLasso 1% steps: ISTA=459 FISTA=37 ADMM=49
+\end{verbatim}
+结果全面印证了理论分析与陷阱机制：(a) 在二维病态二次谷底上，精确线搜索恰需 $346$ 步（与习题~\ref{ex:ch12-2} 解析值吻合），步长越界 $\eta=2.05/L$ 经 $120$ 步目标值膨胀至 $6.1\times 10^2$；未知强凸参数 $\mu$ 时采用凸 Nesterov 动量需 $100$ 步并出现 $25$ 次目标值反弹（非单调涟漪），引入自适应梯度重启后彻底消除全部反弹（$0$ 次）并将收敛步数锐减至 $64$ 步。(b) 在对角病态 Lasso 上，第二坐标曲率仅 $0.01$，ISTA 每步误差乘 $0.99$，精确在第 $459$ 步首度降至 $1\%$ 相对误差（与 $\lceil\ln 0.01/\ln 0.99\rceil=459$ 完全一致），而 FISTA（$37$ 步）与 ADMM（$49$ 步）将迭代数压缩了一个数量级。
+\end{solution}

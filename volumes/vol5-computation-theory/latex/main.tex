@@ -30,7 +30,6 @@
 \clearpage
 \makeatletter
 \begin{multicols}{2}[\chapter*{\contentsname}\markboth{\contentsname}{\contentsname}]
-  \ifnum\catcompact=1\linespread{1.035}\fi
   \small
   \@starttoc{toc}
 \end{multicols}
@@ -50,35 +49,60 @@
 \pagenumbering{arabic}
 \makeatother
 \pagestyle{fancy}
-\ifnum\catcompact=1\linespread{1.22}\selectfont\fi
 
-\partpage{计数组合与解析组合学}{同一条递推有两种读法。把生成函数当作形式对象，可以提取精确计数。将它看成复函数，奇点位置和局部形状又决定大规模增长率。}
+% --- 第一编（第 1--2 章） ---
+\partpage{计数组合与解析组合学}{%
+  离散计数的威力在于把组合构造译为形式代数与复分析对象。本编首先在形式幂级数环上建立普通与指数生成函数、指数公式、偏序集关联代数与 M\"obius 反演、Dilworth/Sperner 链反链对偶及群作用 P\'olya 轨道计数；随后令形式变元取复数值，经由组合类符号方法、Pringsheim 主奇点、Flajolet--Odlyzko 奇点迁移定理与 Hayman 鞍点法，直接从生成函数的解析奇性读出组合序列的渐近主项。%
+}
 \input{chapters/01_series}
 \input{chapters/02_asymptotics}
-\partpage{极值、概率、加性组合与谱图论}{从三角形和孤立点开始，依次用度数、随机见证、字符与特征向量研究全局结构。注意区分存在一个好构造与随机抽取几乎必然成功。}
+
+% --- 第二编（第 3--6 章） ---
+\partpage{极值、概率、加性组合与谱图论}{%
+  当离散结构大到无法逐一枚举时，极值界、随机抽样、群特征标与图谱成为透视全局结构的四枚透镜。本编先证明 Ramsey、Tur\'an、Szemer\'edi 正则性引理与三角形移除引理，并引入线性代数奇偶城法与 Shearer 熵计数；再展开概率方法、一/二阶矩阈值、Lov\'asz 局部引理与 Moser--Tardos 算法化重采样，以及 $G(n,p)$ 巨分支相变；继而通过有限阿贝尔群与布尔超立方体 Fourier 分析证明 Roth 3-AP、Cap Set 切片秩、超压缩 KKL、BLR 性质检测与 Arrow 定理；最后以图 Laplacian 谱建立 Cheeger 等周不等式、Expander Mixing、Alon--Boppana 界与 Zig-Zag 显式扩图构造。%
+}
 \input{chapters/03_extremal}
 \input{chapters/04_random}
 \input{chapters/05_fourier}
 \input{chapters/06_spectral}
-\partpage{组合优化、近似算法与博弈}{一组可行选择还需要最优性的证据。割、交换和边际收益分别给出精确解或近似保证。参与者各有目标时，还须考察单方偏离的收益。}
+
+% --- 第三编（第 7--9 章） ---
+\partpage{组合优化、近似算法与算法博弈论}{%
+  寻找离散最优解不仅需要构造算法，更需要可验证的对偶证书、可控的近似比以及多主体激励相容的制度设计。本编先从最短路 Johnson 势能重权出发，完整证明最大流最小割整性对偶、Dinic 分层增广复杂度及一般图 Tutte--Berge 与带花树匹配；再以拟阵公理统一 Rado--Edmonds 贪心与 Edmonds 拟阵交极小极大定理，推导次模函数 $(1-1/e)$ 近似、LP/SDP 舍入原始-对偶法与在线竞争比下界；最后转向策略博弈与分布式系统，串联 Nash 均衡存在性、$(\lambda,\mu)$-平滑性无政府代价、无悔学习收敛至 CCE、VCG 与 Myerson 最优拍卖以及 FLP 异步共识不可能性与 BFT $3f+1$ 下界。%
+}
 \input{chapters/07_flow}
 \input{chapters/08_greedy}
 \input{chapters/09_games}
-\partpage{数理逻辑、证明论与可计算性}{公式、证明、程序都是有限记号串，却可以谈论无限对象。先看紧致性如何借助证明的有限性，再考察通用模拟为何存在不可判定的边界。}
+
+% --- 第四编（第 10--11 章） ---
+\partpage{数理逻辑、证明论与可计算性}{%
+  形式系统以有限符号串刻画无限数学结构，其内部表达力与机械可判定性之间横亘着深刻的逻辑边界。本编先建立一阶逻辑语法语义、Henkin 完备性、紧致性与 L\"owenheim--Skolem 定理，剖析 Gentzen 矢列演算切消、量词消去与 \texttt{DPLL(T)} SMT 架构，进而严格证明对角引理、G\"odel--Rosser 第一/二不完备定理与 Tarski 真理不可定义性；随后沿着自动机与 Chomsky 谱系展开 Myhill--Nerode 最小化、LTL/B\"uchi 模型检验、图灵机通用模拟与 $\lambda$-演算等价性，最终落脚于停机不可判定性、Rice 定理与 Kolmogorov 不可压缩复杂度。%
+}
 \input{chapters/10_logic}
 \input{chapters/11_machines}
-\partpage{计算复杂度与量子信息}{同一个问题可按时间、空间、通信量、随机位和量子查询分别计价。每给出一项界，先问算法能读取什么，允许何种误差。}
+
+% --- 第五编（第 12--16 章） ---
+\partpage{计算复杂度谱系与量子信息}{%
+  计算复杂性理论以时间、空间、电路深度、通信比特、随机性与量子纠缠为尺度，绘制可解与难解问题的精确疆域。本编先证明时间/空间层级定理、Cook--Levin 与 Fagin 描述复杂度、Savitch 与 Immerman--Szelepcs\'enyi 定理及多项式层级；再跨越非一致电路切换引理、通信秩下界、归结证明复杂度与细粒度/参数化硬度；继而对比计数复杂度 $\sharpP$（积和式完全性、Toda 定理、FPRAS 采样等价）与算术电路 $\cVP/\cVNP$（Schwartz--Zippel 引理）；随后揭示随机化、交互证明 $\cIP=\cPSPACE$（Sum-Check）与 PCP 不可近似性的深层联系；最终进入量子态密度矩阵、QFT、Shor、Grover/BBBV 查询下界与稳定子量子纠错码。%
+}
 \input{chapters/12_classes}
 \input{chapters/13_lower}
 \input{chapters/14_counting}
 \input{chapters/15_proofs}
 \input{chapters/16_quantum}
-\partpage{代数算法、编码与现代密码}{从同一个多项式在不同点的取值出发，考察精确卷积、冗余纠错和阈值隐私。最后引入格基和噪声，区分代数正确性与计算困难假设。}
+
+% --- 第六编（第 17--20 章） ---
+\partpage{代数算法、编码理论与现代密码学}{%
+  有限域多项式求值、信道噪声容忍与计算困难假设在现代信息安全基础设施中汇流。本编先构建有限域数论变换（NTT）、负包裹卷积、Miller--Rabin 素性检验、AKS 思路与 Pollard-$\rho$/离散对数算法引擎；继而建立 Shannon 熵与信道容量定理、Reed--Solomon 码 Berlekamp--Welch 唯一译码、Sudan 列表译码与 LDPC/Polar 现代纠错码；随后在单向函数与伪随机函数基石上刻画 IND-CPA 安全、交互零知识、$\Sigma$-协议与 R1CS/QAP 简洁证明系统以及 Shamir 门限共享与 Yao 安全多方计算；最后以欧氏格几何、Minkowski 定理、LLL 格基约简、LWE 归约与 GSW 全同态加密收束全卷。%
+}
 \input{chapters/17_ntt}
 \input{chapters/18_coding}
 \input{chapters/19_privacy}
 \input{chapters/20_lattices}
 
+% ============================================================================
+% 附录与书末可点击索引（附录 A/B 宽表用单栏；习题全解独立成册 solutions.tex）
+% ============================================================================
 \onecolumn
 \appendix
 \ctexset{
@@ -89,6 +113,8 @@
 }
 \input{chapters/app_a_glossary}
 \input{chapters/app_b_reading_guide}
+
 \backmatter
 \input{chapters/app_d_index}
+
 \end{document}

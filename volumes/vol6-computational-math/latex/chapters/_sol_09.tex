@@ -1,84 +1,178 @@
-\section*{第 9 章}
+% ============================================================================
+% 第 9 章习题全解
+% ============================================================================
+\section*{第~9 章\texorpdfstring{\quad}{ }有限元、自适应网格、谱方法与伴随优化}
 
 \begin{solution}[\ref{ex:ch9-1}]
-\textbf{求一维长 $h$ 线性元的局部刚度矩阵，令 $k=1$。}
+在参考映射后的一维单元 $I_e = [0, h]$ 上，两个 P1 节点基函数为 $\phi_1(x) = 1 - \frac{x}{h}$ 与 $\phi_2(x) = \frac{x}{h}$，其常值导数分别为 $\phi_1'(x) = -\frac{1}{h}$、$\phi_2'(x) = \frac{1}{h}$。直接积分即得局部刚度矩阵与局部质量矩阵：
+\begin{align*}
+  K^e &= \int_0^h \begin{pmatrix} \phi_1'^2 & \phi_1'\phi_2' \\ \phi_2'\phi_1' & \phi_2'^2 \end{pmatrix}\dd x
+  = \frac{1}{h}\begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix}, \\
+  M^e &= \int_0^h \begin{pmatrix} \phi_1^2 & \phi_1\phi_2 \\ \phi_2\phi_1 & \phi_2^2 \end{pmatrix}\dd x
+  = \frac{h}{6}\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}.
+\end{align*}
 
-两基函数的导数是 $-1/h,1/h$。
-两两相乘再乘区间长，得到主对角为 $1/h$、非对角为 $-1/h$ 的二阶矩阵。
+对任意维数与三角剖分上的全局纯扩散刚度矩阵 $K_{ij} = \int_\Omega \kappa \grad\varphi_j\cdot\grad\varphi_i\,\dd x$（包含所有边界与内部节点）：由于每个单元上的重心坐标之和恒等于 $1$，全局节点基函数构成单位分解 $\sum_{j=1}^{N_{\mathrm{all}}} \varphi_j(x) \equiv 1$，从而 $\sum_{j=1}^{N_{\mathrm{all}}} \grad\varphi_j(x) \equiv 0$。据此计算第 $i$ 行元素之和：
+\[
+  \sum_{j=1}^{N_{\mathrm{all}}} K_{ij}
+  = \int_\Omega \kappa \Bigl(\sum_{j=1}^{N_{\mathrm{all}}} \grad\varphi_j\Bigr)\cdot\grad\varphi_i\,\dd x
+  = a(1, \varphi_i) = 0.
+\]
+等价地，$K\mathbf{1} = 0$，即常值函数落在 $\ker K$ 中，故未施加本质 Dirichlet 边界条件前 $K$ 必然奇异（对应纯 Neumann 问题解仅在相差常数意义下唯一）。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch9-2}]
-\textbf{为何未施加边界条件的纯扩散矩阵行和为零？}
+在 $(0,1)$ 上取两个长 $h = 1/2$ 的线性元 $[0,1/2]$ 与 $[1/2,1]$，唯一内部节点基函数为帽函数 $\varphi_1(x) = 1 - |2x - 1|$（斜率在左段为 $+2$、右段为 $-2$）。由习题~\ref{ex:ch9-1} 叠加两单元贡献得刚度 $K_{11} = \frac{1}{1/2} + \frac{1}{1/2} = 4$，均匀载荷 $F_1 = \int_0^1 \varphi_1(x)\,\dd x = \frac{1}{2}$，故中点有限元解为 $u_h(1/2) = F_1/K_{11} = \frac{1}{8}$。
 
-标准结点基函数之和恒为一，梯度和为零。
-固定测试函数后将试探函数逐项相加，就得到 $a(1,\phi_i)=0$。
+精确解 $u(x) = \frac{1}{2}x(1-x)$ 满足 $u(1/2) = \frac{1}{8}$，即节点值恰好精确（一维常系数超收敛性质）。但离散解在两段上的斜率为 $+\frac{1}{4}$ 与 $-\frac{1}{4}$，在中点处的斜率跳跃为 $[u_h']_{1/2} = -\frac{1}{4} - \frac{1}{4} = -\frac{1}{2}$。精确能量误差平方由对称性直接积分：
+\[
+  \|u' - u_h'\|_{L^2(0,1)}^2
+  = 2\int_0^{1/2} \Bigl(\frac{1}{2} - x - \frac{1}{4}\Bigr)^2 \dd x
+  = 2\int_0^{1/2} \Bigl(\frac{1}{4} - x\Bigr)^2 \dd x = \frac{1}{48},
+\]
+故 $\|u'-u_h'\|_{L^2} = \frac{1}{4\sqrt{3}}$。
+
+若载荷改为中点单位集中力 $\ell(v) = v(1/2)$，则 $F_1 = \varphi_1(1/2) = 1$，得 $u_h(1/2) = \frac{1}{4}$，两段斜率为 $+\frac{1}{2}$ 与 $-\frac{1}{2}$。这正是 Green 函数 $G(x, 1/2) = \min(x, 1-x)/2$，在两个开区间上满足 $-u''=0$ 且在中点满足跳跃条件 $u'(1/2^-) - u'(1/2^+) = 1$，因此分段线性有限元解已经完全精确（误差为零）！尽管其斜率跳跃为 $-1 \neq 0$，该跳跃恰与集中点源抵消；因此在构造后验残差估计子 \eqref{eq:ch9-residual-estimator} 时，若存在界面集中源或 Dirac 载荷，必须以\emph{扣除集中源后的通量跳跃残差}取代裸通量跳跃，否则会把精确解误判为大误差而触发无休止的局部加密。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch9-3}]
-\textbf{对称情形下，证明相容有限元解满足能量勾股公式。}
-
-把 $u-v_h$ 写成 $u-u_h$ 与 $u_h-v_h$ 之和。
-交叉项由 Galerkin 正交性为零，故能量平方等于两项能量平方之和。
+在 $V = H_0^1(0,1)$ 上赋以半范数 $\|v\|_V := |v|_{H^1} = \|v'\|_{L^2}$。因为一维区间 $(0,1)$ 上齐次 Dirichlet 函数的 Poincaré 不等式最优常数为 $C_P = \frac{1}{\pi}$（即 $\|v\|_{L^2} \le \frac{1}{\pi}\|v'\|_{L^2}$，由正弦级数展开即得）：
+\begin{enumerate}
+  \item \textbf{强制性常数 $\alpha$}：对任意 $v \in H_0^1(0,1)$，因 $v(0)=v(1)=0$，对流项积分精确为零：
+  \[
+    \int_0^1 b v'(x)v(x)\,\dd x
+    = \frac{b}{2}\bigl[v(x)^2\bigr]_0^1 = 0.
+  \]
+  由此立得 $a(v,v) = \varepsilon \|v'\|_{L^2}^2 = \varepsilon \|v\|_V^2$，故最优强制性常数为 $\alpha = \varepsilon$。
+  \item \textbf{连续性常数 $M$}：对任意 $u,v \in V$，应用 Cauchy--Schwarz 与 Poincaré 不等式：
+  \begin{align*}
+    |a(u,v)|
+    &\le \varepsilon \|u'\|_{L^2}\|v'\|_{L^2} + b \|u'\|_{L^2}\|v\|_{L^2} \\
+    &\le \Bigl(\varepsilon + \frac{b}{\pi}\Bigr)\|u\|_V \|v\|_V,
+  \end{align*}
+  故可取 $M = \varepsilon + \frac{b}{\pi}$。
+\end{enumerate}
+代入 C\'ea 引理 \eqref{eq:ch9-cea} 得拟最佳逼近放大因子：
+\[
+  \frac{M}{\alpha} = 1 + \frac{b}{\pi\varepsilon} = 1 + \frac{\mathrm{Pe}}{\pi},
+\]
+其中 $\mathrm{Pe} := b/\varepsilon$ 为全局 P\'eclet 数。当对流主导（$\mathrm{Pe} \gg 1$）时，$M/\alpha$ 随 $\mathrm{Pe}$ 线性发散至极大值（且真实边界层二阶导数 $|u|_{H^2}$ 亦按 $\varepsilon^{-3/2}$ 暴增），解释了例~\ref{ex:ch9-peclet-oscillation} 中粗网格标准 Galerkin 剧烈失稳的理论根源。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch9-4}]
-\textbf{若 $R=KU-Bm$ 且 $J=\lVert CU-d\rVert^2/2$，写出参数梯度。}
-
-先解 $K^T\lambda=C^T(CU-d)$。
-因 $R_m=-B$ 且目标没有显式参数项，所以参数梯度为 $B^T\lambda$。
-
-用一个非对称例子可检查转置是否放对。
-取
+令状态残差 $R(U,m) := K U - B m = 0$，则 $\partial_U R = K$、$\partial_m R = -B$、$\grad_U J = C^T(C U - d)$、$\grad_m J = \alpha m$。代入定理~\ref{thm:ch9-adjoint-steady} 中的 \eqref{eq:ch9-steady-adjoint} 与 \eqref{eq:ch9-steady-grad}：先求解伴随线性系统
 \[
-K=\begin{pmatrix}2&1\\0&1\end{pmatrix},
-\qquad B=(0,1)^T,\qquad C=(1,0),\qquad d=1.
+  K^T \lambda = C^T(C U - d),
 \]
-第二行先给出 $U_2=m$，第一行再给出 $U_1=-m/2$。
-直接消元得到 $J(m)=(-m/2-1)^2/2$，在 $m=2$ 处导数为一。
+再合成精确梯度
+\[
+  \grad \widehat{J}(m) = \alpha m - (-B)^T \lambda = B^T \lambda + \alpha m.
+\]
 
-从伴随路径计算，此时观测残差为负二，转置方程第一行是 $2\lambda_1=-2$，第二行是 $\lambda_1+\lambda_2=0$。
-解为 $(-1,1)^T$，再由 $B^T$ 选取第二坐标，结果吻合。
-若误用 $K$ 解伴随方程，得到的第二坐标为零，等于丢掉了参数经第二个状态传到第一个状态的影响。
-只在对称扩散矩阵上检验代码时，这类错误很容易被掩盖。
+代入具体 $2\times 2$ 非对称算例（$m=2, \alpha=0$）：
+\begin{enumerate}
+  \item \textbf{直接消元校验}：由 $K U = B m$ 即 $2U_1 + U_2 = 0,\ U_2 = m$，解得 $U_2 = m,\ U_1 = -m/2$。目标函数化为 $\widehat{J}(m) = \frac{1}{2}(U_1 - 1)^2 = \frac{1}{2}(-m/2 - 1)^2$，直接求导得 $\widehat{J}'(m) = -\frac{1}{2}(-m/2 - 1) = \frac{m}{4} + \frac{1}{2}$。在 $m=2$ 处精确梯度为 $\widehat{J}'(2) = \mathbf{1}$。
+  \item \textbf{正确伴随计算}：在 $m=2$ 处 $U=(-1,2)^T$，观测残差 $C U - d = -1 - 1 = -2$，故右端项 $C^T(C U - d) = (-2, 0)^T$。求解转置方程 $K^T \lambda = \begin{pmatrix}2 & 0\\ 1 & 1\end{pmatrix}\begin{pmatrix}\lambda_1\\ \lambda_2\end{pmatrix} = \begin{pmatrix}-2\\ 0\end{pmatrix}$，得 $\lambda_1 = -1$、$\lambda_2 = -\lambda_1 = 1$。最终梯度为 $B^T \lambda = \lambda_2 = \mathbf{1}$，与直接消元完全一致。
+  \item \textbf{误用 $K$ 替代 $K^T$ 的后果}：若错解 $K \tilde{\lambda} = (-2,0)^T$，则第二行直接给出 $\tilde{\lambda}_2 = 0$，于是算出错误梯度 $B^T\tilde{\lambda} = \mathbf{0} \neq 1$！其物理含义是：参数 $m$ 通过第二分量 $U_2$ 经上三角耦合项 $K_{12}=1$ 向上传导至观测分量 $U_1$，漏掉转置彻底切断了这一反向信息流。
+\end{enumerate}
 \end{solution}
 
 \begin{solution}[\ref{ex:ch9-5}]
-\textbf{解释为什么病态离散反演在测量增多时仍可能困难。}
+令误差 $e := u - u_h \in H_0^1(0,1)$，构造一维对偶问题 $-z'' = e$（$z(0)=z(1)=0$）。其弱形式为 $(z', v')_{L^2} = (e, v)_{L^2}$（$\forall v\in H_0^1(0,1)$）。取 $v = e$ 并记 $I_h z \in V_h$ 为 $z$ 的分段线性节点插值。由 Galerkin 正交性 $(e', (I_h z)')_{L^2} = 0$（注意一维 Poisson 弱形式对称）：
+\begin{align*}
+  \|e\|_{L^2(0,1)}^2
+  &= (e', z')_{L^2} = (e', z' - (I_h z)')_{L^2} \\
+  &= \int_0^1 f(z - I_h z)\,\dd x - \sum_{i=1}^{N} \int_{x_{i-1}}^{x_i} u_h' (z - I_h z)'\,\dd x.
+\end{align*}
+关键观察在于第二项：在每个单元 $(x_{i-1}, x_i)$ 上，P1 有限元解的导数 $u_h'$ 是\textbf{常数}，而节点插值残差 $z - I_h z$ 在两个端点 $x_{i-1}, x_i$ 处\textbf{精确为零}！因此逐单元积分直接归零：
+\[
+  \int_{x_{i-1}}^{x_i} u_h' (z - I_h z)'\,\dd x
+  = u_h'|_{(x_{i-1}, x_i)}\,\bigl[(z - I_h z)(x_i) - (z - I_h z)(x_{i-1})\bigr] = 0.
+\]
+于是误差严格化为纯单元体残差之和（因 $u_h''=0$，体残差就是 $f$）：
+\[
+  \|e\|_{L^2(0,1)}^2 = \sum_{i=1}^{N} \int_{x_{i-1}}^{x_i} f\,(z - I_h z)\,\dd x.
+\]
+逐单元应用 Cauchy--Schwarz 不等式与已知 Wirtinger 界 $\|z - I_h z\|_{L^2(x_{i-1},x_i)} \le (h_i/\pi)^2 \|z''\|_{L^2(x_{i-1},x_i)}$，再对指标 $i=1,\dots,N$ 使用离散 Cauchy--Schwarz：
+\begin{align*}
+  \|e\|_{L^2(0,1)}^2
+  &\le \frac{1}{\pi^2}\sum_{i=1}^{N} h_i^2 \|f\|_{L^2(x_{i-1},x_i)}\,\|z''\|_{L^2(x_{i-1},x_i)} \\
+  &\le \frac{1}{\pi^2}\left(\sum_{i=1}^{N} h_i^4 \|f\|_{L^2(x_{i-1},x_i)}^2\right)^{1/2} \|z''\|_{L^2(0,1)}.
+\end{align*}
+由于 $-z'' = e$，有 $\|z''\|_{L^2(0,1)} = \|e\|_{L^2(0,1)}$，两边消去 $\|e\|_{L^2(0,1)}$ 即证所求无常数后验界。
 
-对逆热问题，第 $j$ 模态的无正则化逆增益为 $\exp(j^2\pi^2T)$。
-即使观测数足够分辨该频率，固定幅度的噪声经恢复后仍指数增长。
-增加可辨别频率可能反而扩大未正则化解的方差。
+一维常系数界中不含内部节点跳跃，恰是因为边界点集仅为孤立节点，线性插值 $I_h z$ 在所有节点处精确匹配 $z$ 使边界分部积分项恒为零；而在二维三角网格上，单元交界是连续的\emph{一维边段}，节点插值 $I_h z$ 仅在三角形顶点与 $z$ 重合而在边段内部并不相等（$z - I_h z \neq 0$），因此内边上的法向通量跳跃积分 $\int_e [\partial_n u_h]_e (z - I_h z)\,\dd s$ 不会抵消，成为二维 P1 有限元后验误差指示子不可缺少的主项。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch9-6}]
-\textbf{结合“四片三角形的局部刚度与中心结点解”程序，对隐式 Euler 热扩散的初值反演，用手写伴随与 JAX 核对梯度。}
-
-令一步矩阵 $B=(I+\tau K)^{-1}$，末态误差为 $e=B^Nm-d$，二次正则化系数为 $\alpha$。
-手算梯度为 $(B^T)^Ne+\alpha m$。
-逐步记录前向解，反向执行同样次数的转置线性求解，在双精度下与自动微分的各分量比较。
-\end{solution}
+对于 (b) 中的奇性解 $u(x)=x^{3/4}-x$（$u'(x)=\frac{3}{4}x^{-1/4}-1\in L^2(0,1)$，但 $u''\notin L^1(0,1)$），由习题~\ref{ex:ch9-5} 同一机制知一维常系数 P1 有限元解恰为精确节点插值 $u_h = I_h u$。在任一子区间 $[a,b]$（宽 $h=b-a$）上，线性项 $-x$ 被精确再现，只需核算 $w(x)=x^{3/4}$ 的能量误差平方：因插值斜率 $\frac{w(b)-w(a)}{h}$ 恰为 $w'$ 在 $[a,b]$ 上的均值，展开平方差积分得精确闭式
+\[
+  E_{ab}^2 = \int_a^b (w')^2\,\dd x - \frac{(w(b)-w(a))^2}{b-a}
+  = \frac{9}{8}\bigl(\sqrt{b}-\sqrt{a}\bigr) - \frac{(b^{3/4}-a^{3/4})^2}{b-a}.
+\]
+特别地，首段 $[0, h_1]$ 上 $E_{0,h_1}^2 = \frac{1}{8}\sqrt{h_1}$：等距网格 $h_1=1/n$ 时仅首段即导致能量误差下界 $\Omega(n^{-1/4})$；而分级网格 $x_j=(j/n)^6$ 将首段压至 $h_1=n^{-6}$，使各段误差均衡为 $O(n^{-3})$，总能量误差恢复最优 $O(n^{-1})$。自包含验证程序如下：
 
 \begin{pythoncode}
-import jax
-import jax.numpy as j
-jax.config.update("jax_enable_x64",True)
-n = 8
-A = j.eye(n)
-D = j.eye(n,k=1)
-K = (n+1)**2*(2*A-D-D.T)
-H = A+.01*K
-m = j.linspace(0.,1.,n)
-d = j.sin(m)
-def terminal(x):
-    for _ in range(5):
-        x = j.linalg.solve(H,x)
-    return x
-def loss(x):
-    e = terminal(x)-d
-    return (e@e+.1*(x@x))/2
-p = terminal(m)-d
-for _ in range(5):
-    p = j.linalg.solve(H.T,p)
-g = jax.grad(loss)(m)
-assert j.max(abs(g-p-.1*m)) < 1e-12
+import numpy as np
+
+# (a) 1D 对流扩散: 标准 Galerkin vs 人工黏性稳定化 (eps=0.01)
+eps = 0.01
+def solve_ad(N, stab=False):
+    h = 1.0 / N
+    e_eff = eps + (0.5 * h if stab else 0.0)
+    n_int = N - 1
+    a_d = e_eff / h
+    a_c = 0.5
+    A = np.zeros((n_int, n_int))
+    for i in range(n_int):
+        A[i, i] = 2.0 * a_d
+        if i > 0:
+            A[i, i - 1] = -a_d - a_c
+        if i < n_int - 1:
+            A[i, i + 1] = -a_d + a_c
+    rhs = np.zeros(n_int)
+    rhs[-1] = a_d - a_c
+    u_int = np.linalg.solve(A, rhs)
+    u = np.concatenate([[0.0], u_int, [1.0]])
+    x = np.linspace(0.0, 1.0, N + 1)
+    u_true = np.expm1(x / eps) / np.expm1(1.0 / eps)
+    return 0.5 * h / eps, u, np.max(np.abs(u - u_true))
+
+print("Advection-diffusion (eps=0.01):")
+for N in (10, 40, 100):
+    pe, ug, eg = solve_ad(N, stab=False)
+    _,  us, es = solve_ad(N, stab=True)
+    print(f"N={N:3d} Pe={pe:4.2f} Gmin={ug.min():+.2f} "
+          f"eG={eg:.2e} eS={es:.2e}")
+    assert us.min() >= -1e-12 and us.max() <= 1.0 + 1e-12
+    if N == 10:
+        assert ug.min() < -0.1
+
+# (b) 奇性解 $u(x)=x^{3/4}-x$: 等距网格 vs 分级网格能量收敛阶
+def sing_energy_err(n, p):
+    x = np.linspace(0.0, 1.0, n + 1) ** p
+    h = np.diff(x)
+    e_sq = (9.0 / 8.0) * np.diff(np.sqrt(x)) - (
+        np.diff(x ** 0.75) ** 2) / h
+    return float(np.sqrt(np.sum(e_sq)))
+
+print("Singular Poisson u=x^(3/4)-x energy rates:")
+for p, target in ((1, 0.25), (6, 1.0)):
+    errs = [sing_energy_err(n, p) for n in (32, 64, 128, 256)]
+    rate = np.log2(errs[-2] / errs[-1])
+    print(f"p={p} n=256 err={errs[-1]:.4e} rate={rate:.3f}")
+    assert abs(rate - target) < 0.03
 \end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+Advection-diffusion (eps=0.01):
+N= 10 Pe=5.00 Gmin=-0.70 eG=6.96e-01 eS=9.09e-02
+N= 40 Pe=1.25 Gmin=-0.11 eG=1.93e-01 eS=2.04e-01
+N=100 Pe=0.50 Gmin=+0.00 eG=3.45e-02 eS=1.32e-01
+Singular Poisson u=x^(3/4)-x energy rates:
+p=1 n=256 err=8.9031e-02 rate=0.250
+p=6 n=256 err=3.0983e-03 rate=0.996
+\end{verbatim}
+结果清晰呈现了两类核心现象：(a) 当 $N=10$（$\mathrm{Pe}_h=5.00>1$）时，标准 Galerkin 出现剧烈非物理负值下冲（最小值达 $-0.70$，节点最大误差 $0.696$）；当加密至 $N=100$ 使 $\mathrm{Pe}_h=0.50<1$ 后振荡完全消失且二阶收敛优势显现（误差降至 $3.45\times 10^{-2}$）；而人工扩散稳定化在一切网格上严格保极值 $[0,1]$，代价是一阶过度耗散使细网格误差仍为 $O(h)$（$N=100$ 时为 $1.32\times 10^{-1}$）；(b) 面对端点奇性解，等距网格（$p=1$）收敛阶锁定在 $0.250$（$n=256$ 时误差高达 $8.90\times 10^{-2}$），而分级自适应网格（$p=6$）以完全相同的自由度数将收敛阶恢复至最优一阶 $0.996$，误差骤降逾 $28$ 倍至 $3.10\times 10^{-3}$。
+\end{solution}

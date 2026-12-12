@@ -1,72 +1,152 @@
-\section*{第 4 章}
+% ============================================================================
+% 第 4 章习题全解
+% ============================================================================
+\section*{第~4 章\texorpdfstring{\quad}{ }随机数值线代与张量分解}
 
 \begin{solution}[\ref{ex:ch4-1}]
-\textbf{若 $A$ 恰有秩 $k$，高斯试探只取 $k$ 列是否足够？}
+将 $k=8,\ p=5$ 代入定理~\ref{thm:ch4-rsvd-frob} 的期望平方 Frobenius 误差界 \eqref{eq:ch4-rsvd-exp}：
+\[
+  1 + \frac{k}{p - 1} = 1 + \frac{8}{5 - 1} = 3.
+\]
+其精确推导根源在于自由度 $\nu = p + 1 = 6$ 的卡方分布逆矩：对 $X\sim\chi^2_6$，
+\[
+  \E[X^{-1}] = \int_0^\infty x^{-1}\frac{x^2 e^{-x/2}}{2^3 \Gamma(3)}\,\dd x
+  = \frac{\Gamma(2)}{2\Gamma(3)} = \frac{1}{4},
+\]
+将 $k=8$ 个对角逆矩求和即得 $\frac{8}{4}=2$，叠加尾部基准项 $1$ 给出因子 $3$。若改报均方根（RMS）误差 $\bigl(\E\|A - QQ^T A\|_F^2\bigr)^{1/2}$，由 Jensen 不等式 $\E\|A-QQ^T A\|_F \le (\E\|A-QQ^T A\|_F^2)^{1/2}$，对应的放大因子为 $\sqrt{3}\approx 1.732$，实践中切忌将平方误差因子与线性范数因子混用。
 
-足够。
-前 $k$ 行的高斯方阵几乎必然可逆，采样像空间即为真实列空间。
-此时不需要逆矩期望有限，因为尾部为空。
+当矩阵精确满足 $\rank(A) = k$ 时，其尾奇异值矩阵 $\Sigma_2 = 0$，即 $A = U_1 \Sigma_1 V_1^T$。此时仅取 $p=0$（$\Omega\in\R^{n\times k}$ 独立标准高斯）使 $\Omega_1 = V_1^T\Omega \in \R^{k\times k}$ 为标准高斯方阵。因为奇异矩阵集合 $\{\det M = 0\}$ 在 $\R^{k\times k}$ 中为零测度代数超曲面，而高斯分布关于 Lebesgue 测度绝对连续，故 $\Omega_1$ 以概率 $1$ 非奇异！于是 $Y = A\Omega = U_1(\Sigma_1\Omega_1)$ 与 $U_1$ 张成完全相同的 $k$ 维列空间，从而 $Q Q^T A = U_1 U_1^T A = A$ 以概率 $1$ 精确无损恢复（此时无需 $\E\|\Omega_1^{-1}\|_F^2 < \infty$，因为 $\Sigma_2 = 0$ 直接消去了误差项）。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch4-2}]
-\textbf{计算 $k=8,p=5$ 时的平方误差因子。}
-
-代入为 $1+8/4=3$。
-若改报均方根误差，相应因子为 $\sqrt3$，不能混用。
+设 $U\in\R^{m\times r}$ 为 $\Range(A)$ 的任一组标准正交基（$U^T U = I_r$）。
+\begin{enumerate}
+  \item \textbf{基无关性与范围 $[0,1]$}：任意另一组标准正交基必形如 $\widetilde{U} = U Q$（$Q\in O(r)$），于是第 $i$ 行的欧氏范数平方保持不变：$\|\widetilde{U}_{i,:}\|_2^2 = \|U_{i,:} Q\|_2^2 = \|U_{i,:}\|_2^2$。更几何地，记正交投影矩阵 $P := U U^T$（仅依赖于子空间 $\Range(A)$），则
+  \[
+    \ell_i(A) = \|U_{i,:}\|_2^2 = e_i^T U U^T e_i = e_i^T P^2 e_i = \|P e_i\|_2^2.
+  \]
+  因正交投影是收缩算子（$\|P\|_2 \le 1$），立即得 $0 \le \|P e_i\|_2^2 \le \|e_i\|_2^2 = 1$。
+  \item \textbf{总和等于秩}：直接对全部 $m$ 行求和得
+  \[
+    \sum_{i=1}^{m} \ell_i(A) = \sum_{i=1}^{m} (U U^T)_{ii} = \Tr(U U^T) = \Tr(U^T U) = \Tr(I_r) = r.
+  \]
+  \item \textbf{右乘可逆阵不变性}：对任意 $T\in\mathrm{GL}(n,\R)$，矩阵 $AT$ 与 $A$ 具有完全相同的列空间 $\Range(AT) = \Range(A)$，因此正交投影矩阵 $P = U U^T$ 不变，从而每行杠杆分数 $\ell_i(AT) = (P)_{ii} = \ell_i(A)$ 全部保持不变。
+\end{enumerate}
 \end{solution}
 
 \begin{solution}[\ref{ex:ch4-3}]
-\textbf{说明只保持 $A$ 列空间的长度为何不足以处理所有右端。}
-
-取 $A=e_1$，$b=e_2$，$S=(1,M)$。
-它在首轴上精确保长，压缩解却为 $M$。
-原问题最优解为零，残差平方由一增至 $1+M^2$，可任意大。
+取 $m=2,\ n=1$，设列矩阵 $A = e_1 = (1,0)^T$，右端向量 $b = e_2 = (0,1)^T$，参数 $M > 0$ 任意大。构造 $1\times 2$ 草图矩阵 $S := (1, M)$。
+\begin{enumerate}
+  \item 对 $\Range(A) = \operatorname{span}\{e_1\}$ 内任意向量 $v = x e_1$，有 $Sv = x$，故 $\|Sv\|_2 = |x| = \|v\|_2$，$S$ 在 $\Range(A)$ 上甚至是\emph{精确等距}（$\varepsilon = 0$）！
+  \item 原最小二乘问题 $\min_x \|x e_1 - e_2\|_2^2 = \min_x (x^2 + 1)$ 的唯一最优解为 $x^* = 0$，最优残差 $\|Ax^*-b\|_2 = 1$。
+  \item 但在草图空间中，$S(Ax - b) = x - M$，故草图最小二乘解为 $\widehat{x} = M$！将其代回原目标得 $\|A\widehat{x} - b\|_2 = \sqrt{1 + M^2}$，随 $M\to\infty$ 可任意发散！根本原因在于 $S$ 仅保距于 $\Range(A)$，却破坏了 $b$ 与 $\Range(A)$ 之间的正交性（将本应垂直于 $A$ 的残差 $b$ 严重投影到了 $SA$ 方向上）。
+\end{enumerate}
+相反，在命题~\ref{prop:ch4-sketched-ls}(2) 的草图预条件范式中，我们\emph{并不}用 $S$ 压缩右端 $b$，而是仅用 $SA = Q_s R_s$ 构造右预条件子 $R_s^{-1}$，然后在未压缩的原空间中对精确目标 $\min_y \|A R_s^{-1} y - b\|_2$ 执行迭代求解！只要 $S$ 在 $\Range(A)$ 上满足 $\varepsilon$-嵌入，就有
+\[
+  \frac{1}{1+\varepsilon}\|y\|_2^2 \le \|A R_s^{-1} y\|_2^2 \le \frac{1}{1-\varepsilon}\|y\|_2^2,
+  \qquad
+  \cond_2(A R_s^{-1}) \le \sqrt{\frac{1+\varepsilon}{1-\varepsilon}},
+\]
+与右端 $b$ 是否被 $S$ 扭曲完全无关。特别地，在上述反例中 $SA = (1)$、$R_s = (1)$，原空间迭代直接求解 $\min_y\|y e_1 - e_2\|_2$，一步即可精确返回真解 $x^* = 0$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch4-4}]
-\textbf{证明杠杆分数与所选标准正交基无关，且至多为一。}
+\textbf{第一部分（下界）}：设 $\mathcal{X} = \sum_{r=1}^R a_r \otimes b_r \otimes c_r$ 为任一 $R$ 项 CP 分解。对模-$1$ 展开而言，每个纯张量 $a_r\otimes b_r\otimes c_r$ 的模-$1$ 展开恰为列向量 $a_r$ 与 Kronecker 积向量 $(c_r\otimes b_r)$ 的外积 $a_r(c_r\otimes b_r)^T$，其矩阵秩不超过 $1$。由矩阵秩的次可加性，$\rank(X_{(1)}) = \rank\bigl(\sum_{r=1}^R a_r(c_r\otimes b_r)^T\bigr) \le R$。同理对模-$2$、模-$3$ 展开均有 $\rank(X_{(2)})\le R,\ \rank(X_{(3)})\le R$。对所有合法 CP 表示取 $R$ 的最小值即证 $\rank_{\mathrm{CP}}(\mathcal{X}) \ge \max_k \rank(X_{(k)})$。
 
-换基右乘正交阵保持每行二范数。
-也可写 $\ell_i=e_i^TUU^Te_i$，它是单位向量的投影长度平方，必在零与一之间。
+\textbf{第二部分（严格大于的 $2\times 2\times 2$ 反例）}：设张量 $\mathcal{X}\in\R^{2\times 2\times 2}$ 的两张正面切片分别为
+\[
+  A = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix},
+  \qquad
+  B = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}.
+\]
+其仅在三个位置 $(1,2,1),(2,1,1),(1,1,2)$ 取值为 $1$，其余为 $0$，在三个指标置换下完全对称。因此三个模展开矩阵完全同构，具体地
+\[
+  X_{(1)} = X_{(2)} = X_{(3)}
+  = \begin{pmatrix} 0 & 1 & 1 & 0 \\ 1 & 0 & 0 & 0 \end{pmatrix},
+\]
+两行线性无关，故 $\rank X_{(1)} = \rank X_{(2)} = \rank X_{(3)} = 2$。由于全张量仅有 $3$ 个非零元，显然可写成 $3$ 个纯张量之和 $\mathcal{X} = e_1\otimes e_2\otimes e_1 + e_2\otimes e_1\otimes e_1 + e_1\otimes e_1\otimes e_2$，故 $\rank_{\mathrm{CP}}(\mathcal{X}) \le 3$。
+
+反证若 $\rank_{\mathrm{CP}}(\mathcal{X}) = 2$，则存在两个秩一矩阵 $M_1 = u_1 v_1^T$ 与 $M_2 = u_2 v_2^T$，使得切片 $A, B$ 均为 $M_1, M_2$ 的线性组合：$\operatorname{span}\{A, B\} \subseteq \operatorname{span}\{M_1, M_2\}$。因 $A, B$ 线性无关且两子空间皆为 $2$ 维，必有 $\operatorname{span}\{A,B\} = \operatorname{span}\{M_1,M_2\}$，从而 $M_1, M_2$ 必为 $\operatorname{span}\{A,B\}$ 中两个线性无关的秩一矩阵。然而对任意 $(s,t)\in\R^2$，计算行列式得
+\[
+  \det(s A + t B) = \det\begin{pmatrix} t & s \\ s & 0 \end{pmatrix} = -s^2.
+\]
+矩阵 $sA + tB$ 秩为 $1$ 当且仅当 $\det(sA+tB)=0$ 且 $(s,t)\neq(0,0)$，即 $s = 0,\ t\neq 0$！因此 $\operatorname{span}\{A,B\}$ 中一切秩一矩阵皆为 $B$ 的标量倍，不可能存在两个线性无关的秩一矩阵，矛盾！故 $\rank_{\mathrm{CP}}(\mathcal{X}) = 3 > 2$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch4-5}]
-\textbf{给出三阶张量的 CP 秩不小于任一展开矩阵秩的证明。}
-
-每个纯张量在给定展开下成为一列向量与其余两个向量的 Kronecker 积的外积，矩阵秩至多一。
-由秩次可加性，$R$ 项的展开秩至多 $R$。
-对所有表示取最小项数即可。
-
-这个下界可以严格小于真实秩。
-取一个两行两列两层的张量，两张切片分别为
+设 $E = U\Sigma V^T$ 为 SVD，非零奇异值为 $\sigma_1,\dots,\sigma_r$。令 $z := V^T g \in \R^n$；由标准高斯分布的正交不变性，$z_1,\dots,z_n$ 仍独立同分布于 $\mathcal{N}(0,1)$。直接计算
 \[
-A=\begin{pmatrix}0&1\\1&0\end{pmatrix},
-\qquad B=\begin{pmatrix}1&0\\0&0\end{pmatrix}.
+  \|E g\|_2^2 = \|U\Sigma z\|_2^2 = \sum_{i=1}^{r} \sigma_i^2 z_i^2.
 \]
-它在三个指标之间对称，且 $A,B$ 线性无关，故每种展开的矩阵秩都是二。
-三个非零条目各自写成一个纯张量，给出上界三。
+回忆对 $z_i\sim\mathcal{N}(0,1)$，由分部积分 $\E[z_i^4] = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty t^3\cdot t e^{-t^2/2}\,\dd t = 3\,\E[z_i^2] = 3$，从而 $\Var(z_i^2) = \E[z_i^4] - (\E[z_i^2])^2 = 3 - 1 = 2$。于是立即得期望与方差：
+\[
+  \E\|Eg\|_2^2 = \sum_{i=1}^{r} \sigma_i^2\,\E[z_i^2] = \sum_{i=1}^{r} \sigma_i^2 = \|E\|_F^2,
+\]
+以及由各项相互独立性
+\[
+  \Var(\|Eg\|_2^2)
+  = \sum_{i=1}^{r} \sigma_i^4\,\Var(z_i^2)
+  = 2\sum_{i=1}^{r} \sigma_i^4
+  = 2\|E^T E\|_F^2
+  \le 2\left(\sum_{i=1}^{r} \sigma_i^2\right)^2 = 2\|E\|_F^4.
+\]
+注记：若改用 Rademacher 探针 $z\in\{\pm 1\}^n$ 估计矩阵 $M = E^T E$ 的迹，因 $z_i^2 \equiv 1$ 消去了对角项方差，其方差进一步降至 $2\sum_{i\neq j} M_{ij}^2 \le 2\|M\|_F^2$（当 $M$ 为对角阵时甚至零方差精确命中）。取 $s$ 个独立同分布的高斯探针 $g_1,\dots,g_s$，记均值估计量 $\widehat{F}_s := \frac{1}{s}\sum_{j=1}^s \|E g_j\|_2^2$，则 $\E[\widehat{F}_s] = \|E\|_F^2$ 且方差降至 $\Var(\widehat{F}_s) = \frac{2\|E^T E\|_F^2}{s} \le \frac{2}{s}\|E\|_F^4$，相对标准差不超过 $\frac{\sqrt{\Var(\widehat{F}_s)}}{\|E\|_F^2} \le \sqrt{\frac{2}{s}}$，仅需 $s$ 次矩阵-向量乘即可评估误差量级。
 
-若只需两个纯张量，则两张切片都必须是同两个秩一矩阵的线性组合。
-由于切片空间已有二维，那两个矩阵也必须落在其中并且线性无关。
-但是 $\det(sA+tB)=-s^2$，所以这个空间内所有非零秩一矩阵都只能是 $B$ 的倍数。
-矛盾说明该张量的 CP 秩为三。
-展开所记录的列空间维数，无法保证其中有足够多相互独立的秩一方向。
+若误将训练草图 $\Omega$ 的列 $\omega_j$ 当作探针，由于 $Q$ 正是由 $A\Omega$ 的列空间生成，必有 $(I-QQ^T)A\omega_j = 0$，即 $E\omega_j \equiv 0$！此时估计量恒输出 $0$，与真实误差 $\|E\|_F$ 毫无关系。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch4-6}]
-\textbf{结合“在给定谱上比较投影损失与截断损失”程序，检验余弦张量列车对一百个变量仍可计算。}
-
-令角度为从零到一的等距一百点。
-从行向量 $(1,0)$ 出发依次右乘每个二维旋转阵，末端取第一分量，比较 $\cos(50)$。
-只需保留两个分量，双精度误差应远小于 $10^{-12}$。
-\end{solution}
+自包含验证程序分别演示 $100$ 维精确秩 $2$ 余弦张量列车求值，以及 $8$ 节点环形平滑算子的精确穷举与蒙特卡罗 Hutchinson 迹估计：
 
 \begin{pythoncode}
-from math import sin,cos
-a,b = 1.,0.
+from itertools import product
+from math import cos, sin
+import numpy as np
+
+# (a) $d=100$ 维 $\cos(x_1 + \cdots + x_{100})$ 精确秩 2 张量列车
+a, b = 1.0, 0.0
 for j in range(100):
-    x = j/99
-    c,s = cos(x),sin(x)
-    a,b = a*c+b*s,-a*s+b*c
-assert abs(a-cos(50.)) < 1e-12
+    xj = j / 99.0
+    c, s = cos(xj), sin(xj)
+    a, b = a * c - b * s, a * s + b * c
+exact_val = cos(50.0)
+tt_err = abs(a - exact_val)
+assert tt_err < 1e-12
+print(f"100D TT cos(50): val={a:.12f}")
+print(f"  abs_err={tt_err:.2e} (rank=2, 100 steps)")
+
+# (b) 8 节点环形平滑算子 Hutchinson 迹估计穷举 + MC
+def probe_trace(z):
+    left = np.roll(z, 1, axis=-1)
+    right = np.roll(z, -1, axis=-1)
+    y = 0.5 * z + 0.25 * (left + right)
+    return np.sum(z * y, axis=-1)
+
+all_z = np.array(list(product((-1.0, 1.0), repeat=8)))
+q_all = probe_trace(all_z)
+vals = sorted(int(v) for v in set(q_all))
+assert np.isclose(q_all.mean(), 4.0)
+assert np.isclose(q_all.var(), 2.0)
+assert vals == [0, 2, 4, 6, 8]
+v_str = ",".join(str(v) for v in vals)
+print(f"Exact 2^8: mean={q_all.mean():.2f} "
+      f"var={q_all.var():.2f} vals=[{v_str}]")
+
+rng = np.random.default_rng(23)
+u = rng.choice((-1.0, 1.0), size=(4000, 32, 8))
+avg32 = probe_trace(u).mean(axis=1)
+assert abs(avg32.mean() - 4.0) < 0.02
+assert abs(avg32.std() - 0.25) < 0.02
+print(f"MC s=32 (4000 runs): mean={avg32.mean():.4f} "
+      f"std={avg32.std():.4f}")
 \end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+100D TT cos(50): val=0.964966028492
+  abs_err=2.22e-16 (rank=2, 100 steps)
+Exact 2^8: mean=4.00 var=2.00 vals=[0,2,4,6,8]
+MC s=32 (4000 runs): mean=3.9940 std=0.2503
+\end{verbatim}
+（a）对 $100$ 维余弦张量，直接表示需天文数字级别的条目，而基于旋转矩阵连乘的秩 $2$ 张量列车仅需维护 $2$ 个实状态并在 $100$ 步标量乘法内即恢复 $\cos(50) \approx 0.964966028492$，绝对误差仅 $2.22\times 10^{-16}$（双精度机器极限）。（b）环形平滑算子的二次型可化简为 $Q = 4 + \frac{1}{2}\sum_{i=1}^8 z_i z_{i+1} = 8 - D$（$D$ 为相邻符号跳变次数，闭环上必为偶数），穷举全部 $256$ 个符号向量零抽样误差地验证了 $\E[Q]=4.00$、$\Var(Q)=2.00$ 与取值集 $\{0,2,4,6,8\}$；独立平均 $s=32$ 次探针经 $4000$ 次蒙特卡罗重复测得均值 $3.9940$、标准差 $0.2503$，与理论值 $4$ 及 $\sqrt{2/32} = 0.25$ 高度吻合，仅需矩阵-向量乘黑盒即可准确估计有效自由度。
+\end{solution}

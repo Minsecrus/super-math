@@ -1,78 +1,156 @@
-\section*{第 19 章}
+% ============================================================================
+% 第 19 章习题全解
+% ============================================================================
+\section*{第~19 章\texorpdfstring{\quad}{ }信息论极小极大下界与统计学习理论}
 
 \begin{solution}[\ref{ex:ch19-1}]
-\textbf{两个参数有相同观测分布时，两点法给什么结论？}
+当 $P_{\theta_0}=P_{\theta_1}$ 时，总变差 $\TV(P_{\theta_0}, P_{\theta_1}) = 0$。记 $2a := \rho(\theta_0,\theta_1) > 0$，代入定理~\ref{thm:ch19-lecam-fano} 的 Le Cam 两点下界 \eqref{eq:ch19-lecam} 立得
+\[
+  \mathfrak{M}(\Theta,\rho^2) \ge \frac{a^2}{2}(1 - 0) = \frac{\rho(\theta_0,\theta_1)^2}{8} > 0,
+\]
+且该正下界与样本量 $n$ 完全无关——不可辨识模型的两个参数无法通过增加任意多同分布观测来区分，任何检验的两类错误率之和恒为 $1$。
 
-总变差为零，故风险至少 $a^2/2$。
-任何检验的两类错误概率之和均为一，再多同分布的观测也无济于事。
+对一元 Bernoulli 均值估计（$X_1,\dots,X_n\stackrel{\mathrm{i.i.d.}}{\sim}\mathrm{Bernoulli}(p)$，$p\in[0,1]$），选取两个关于 $1/2$ 对称的候选参数 $p_0 := \frac{1}{2} - a$ 与 $p_1 := \frac{1}{2} + a$（$0 < a \le \frac{1}{4}$），则 $|p_1 - p_0| = 2a$。计算单样本 KL 散度：
+\[
+  \KL(P_1 \| P_0)
+  = \left(\frac{1}{2}+a\right)\log\frac{\frac{1}{2}+a}{\frac{1}{2}-a}
+  + \left(\frac{1}{2}-a\right)\log\frac{\frac{1}{2}-a}{\frac{1}{2}+a}
+  = 2a\log\frac{1+2a}{1-2a}.
+\]
+利用初等不等式 $\log\frac{1+u}{1-u} \le \frac{2u}{1-u^2} \le \frac{8}{3}u$（对 $u=2a\in(0,\frac{1}{2}]$ 成立，因 $1-u^2\ge\frac{3}{4}$），得 $\KL(P_1\|P_0) \le \frac{32}{3}a^2$。由 KL 张量化与 Pinsker 不等式 \eqref{eq:ch19-pinsker}：
+\[
+  \TV(P_1^{\otimes n}, P_0^{\otimes n})
+  \le \sqrt{\frac{n}{2}\KL(P_1\|P_0)}
+  \le \sqrt{\frac{16}{3} n a^2}
+  = 4a\sqrt{\frac{n}{3}}.
+\]
+令 $a := \min\bigl\{\frac{1}{4},\, \frac{\sqrt{3}}{8\sqrt{n}}\bigr\}$，使 $\TV\le \frac{1}{2}$。代入 \eqref{eq:ch19-lecam}，当 $n\ge 1$ 时得 $\mathfrak{M}_n \ge \frac{a^2}{2}\cdot\frac{1}{2} = \frac{3}{256 n} = \Omega(1/n)$，与样本比例风险 $\frac{p(1-p)}{n}\le \frac{1}{4n}$ 阶数匹配。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch19-2}]
-\textbf{计算两个等方差一维正态分布的 KL 散度。}
-
-把对数密度相减，归一化常数消失。
-对第一分布求期望，两项共同方差抵消，留下 $(\mu_1-\mu_2)^2/(2\sigma^2)$。
-独立重复 $n$ 次时对数比相加，结果乘 $n$。
+按定义 \eqref{eq:ch19-rad-def} 将 $\mathcal{F}_B$ 代入，并交换内积与求和次序：
+\[
+  \widehat{\Rad}_n(\mathcal{F}_B; X)
+  = \E_\sigma\!\left[\sup_{\|w\|_2\le B} \frac{1}{n}\sum_{i=1}^n \sigma_i \langle w, x_i\rangle\right]
+  = \frac{1}{n}\E_\sigma\!\left[\sup_{\|w\|_2\le B}\Bigl\langle w,\, \sum_{i=1}^n \sigma_i x_i\Bigr\rangle\right].
+\]
+由 Cauchy--Schwarz 不等式，内层上确界在 $w$ 沿 $\sum_{i=1}^n\sigma_i x_i$ 方向取模长 $B$ 时精确达到，即 $\sup_{\|w\|_2\le B}\langle w, \sum_i\sigma_i x_i\rangle = B\bigl\|\sum_{i=1}^n \sigma_i x_i\bigr\|_2$。对凹函数 $t\mapsto\sqrt{t}$ 应用 Jensen 不等式，再利用 $\sigma_1,\dots,\sigma_n$ 相互独立、零均值且 $\sigma_i^2=1$ 消去所有交叉项：
+\begin{align*}
+  \widehat{\Rad}_n(\mathcal{F}_B; X)
+  &= \frac{B}{n}\E_\sigma\!\left[\left\|\sum_{i=1}^n \sigma_i x_i\right\|_2\right]
+   \le \frac{B}{n}\left(\E_\sigma\!\left[\left\|\sum_{i=1}^n \sigma_i x_i\right\|_2^2\right]\right)^{1/2} \\
+  &= \frac{B}{n}\left(\sum_{i=1}^n \|x_i\|_2^2 + \sum_{i\neq j} \E[\sigma_i\sigma_j]\langle x_i,x_j\rangle\right)^{1/2}
+   = \frac{B\|X\|_F}{n}.
+\end{align*}
+若所有样本均落在半径 $R$ 的欧氏球内（$\|x_i\|_2\le R$），则 $\|X\|_F = \sqrt{\sum_{i=1}^n \|x_i\|_2^2} \le R\sqrt{n}$，故 $\widehat{\Rad}_n(\mathcal{F}_B; X) \le \frac{BR}{\sqrt{n}}$。该界完全不显式依赖特征维数 $d$，即使在无穷维再生核 Hilbert 空间（RKHS）中依然成立！
 \end{solution}
 
 \begin{solution}[\ref{ex:ch19-3}]
-\textbf{证明线性单位球函数族的经验符号复杂度至多为 $\lVert X\rVert_F/n$。}
+(i) 对单点集 $\{x_1\}$，取 $t=x_1$ 给标记 $1$，取 $t=x_1+1$ 给标记 $0$，故可打散 $1$ 点，$\VC(\mathcal{H}_{\mathrm{thr}})\ge 1$。对任意两点 $x_1 < x_2$，任何单调非减阈值函数 $h_t(x)=\mathbf{1}\{x\ge t\}$ 必满足 $h_t(x_1)\le h_t(x_2)$，因此无法实现 $(1,0)$ 标记，故不能打散任何 $2$ 点集，即 $\VC(\mathcal{H}_{\mathrm{thr}})=1$。
 
-上确界为 $\lVert X^T\sigma\rVert/n$，沿该向量归一化即可取到。
-用均方根控制均值，再用独立零均值符号消去交叉项，得到该界。
+(ii) 一方面，取标准单纯形的 $d+1$ 个顶点 $x_0=0$ 与 $x_k=e_k$（$k=1,\dots,d$）。对任意二值标签向量 $(y_0,y_1,\dots,y_d)\in\{0,1\}^{d+1}$，令 $b := y_0 - \frac{1}{2}$、$w_k := y_k - y_0$（$k=1,\dots,d$），则 $w^T x_0 + b = y_0 - \frac{1}{2}$ 与 $w^T x_k + b = y_k - \frac{1}{2}$ 的符号恰好逐点实现全部 $2^{d+1}$ 种标记，故 $\VC(\mathcal{H}_{\mathrm{lin}})\ge d+1$。
+
+另一方面，任取 $\R^d$ 中 $d+2$ 个点 $x_1,\dots,x_{d+2}$。考虑齐次线性方程组 $\sum_{j=1}^{d+2}\alpha_j x_j = 0$ 且 $\sum_{j=1}^{d+2}\alpha_j = 0$；该系统有 $d+1$ 个方程与 $d+2$ 个未知数，必存在非零解 $\alpha\neq 0$。将正负系数分为两非空不相交子集 $I_+ := \{j : \alpha_j > 0\}$ 与 $I_- := \{j : \alpha_j < 0\}$，令 $S := \sum_{j\in I_+}\alpha_j = \sum_{j\in I_-}(-\alpha_j) > 0$，则凸组合点 $z := \sum_{j\in I_+}\frac{\alpha_j}{S} x_j = \sum_{j\in I_-}\frac{-\alpha_j}{S} x_j$ 同时属于 $\operatorname{conv}(I_+)$ 与 $\operatorname{conv}(I_-)$（Radon 定理）。反设存在半空间把 $I_+$ 全标为 $1$（即 $w^T x_j + b \ge 0$）而把 $I_-$ 全标为 $0$（即 $w^T x_j + b < 0$），取凸组合立得 $w^T z + b \ge 0$ 且 $w^T z + b < 0$，矛盾！故任何 $d+2$ 点集均不可被打散，从而 $\VC(\mathcal{H}_{\mathrm{lin}})=d+1$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch19-4}]
-\textbf{为何一维实轴上的阈值分类器 VC 维为一？}
-
-右侧输出一的阈值对单点能实现两种标记。
-两个有序点只能产生单调标记，缺少左一右零的情形，故不能打散。
+取 $M=d$ 个 $1$-稀疏候选参数 $\theta_j = r e_j \in \Theta_1$（$j=1,\dots,d$，$r>0$ 待定）。任意不同两者之间的欧氏距离为 $\|\theta_j - \theta_k\|_2 = \sqrt{2}\,r$，对应归约间距 $a = \frac{r}{\sqrt{2}}$（故 $a^2 = \frac{r^2}{2}$）。取零均值高斯乘积分布 $Q = \mathcal{N}(0,\sigma^2 I_d)^{\otimes n}$ 作为辅助参考分布，由例~\ref{ex:ch19-kl-gauss} 的张量化公式算得每个候选模型到 $Q$ 的相对熵均为
+\[
+  \KL\bigl(P_{\theta_j}^{\otimes n} \| Q\bigr)
+  = \frac{n\|\theta_j - 0\|_2^2}{2\sigma^2}
+  = \frac{n r^2}{2\sigma^2}.
+\]
+代入定理~\ref{thm:ch19-lecam-fano} 的互信息上界 \eqref{eq:ch19-mi-upper} 得 $I(J; X^n) \le \frac{n r^2}{2\sigma^2}$。因为 $d\ge 4$，有 $\log 2 \le \frac{1}{2}\log d$；选取半径使 $\frac{n r^2}{2\sigma^2} = \frac{1}{4}\log d$，即 $r^2 := \frac{\sigma^2 \log d}{2n}$。代入 Fano 下界 \eqref{eq:ch19-fano} 得错误率下界与平方风险下界：
+\[
+  p_e \ge 1 - \frac{\frac{1}{4}\log d + \frac{1}{2}\log d}{\log d} = \frac{1}{4},
+  \qquad
+  \mathfrak{M}_n(\Theta_1,\|\cdot\|_2^2) \ge a^2 p_e = \frac{r^2}{2}\cdot\frac{1}{4} = \frac{\sigma^2\log d}{16 n}.
+\]
+对照第~18 章定理~\ref{thm:ch18-lasso-bound} 在 $s=1$（正交设计 $\kappa=1$）时给出的 Lasso 平方误差上界 $O\bigl(\frac{\sigma^2\log d}{n}\bigr)$，可见二者仅差常数因子，从而证明 Lasso 在 $1$-稀疏回归中达到极小极大最优速率（区别于稠密全坐标估计的 $\Theta(\sigma^2 d/n)$）。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch19-5}]
-\textbf{从条件熵证明本章的 Fano 界。}
-
-令错误指示为 $E$，估计为观测的函数。
-链式法则给 $H(J\mid X)\le H(E\mid X)+H(J\mid E,X)$。
-首项至多为 $\log2$。
-正确时指标已知，错误时最多余 $M-1$ 种，故次项至多为 $\Pr(E=1)\log M$。
-再用 $H(J\mid X)=\log M-I(J;X)$ 移项。
-
-若希望判断小规模问题中下界损失了多少，可以暂时保留错误指示的实际熵。
-记错误概率为 $p_e$，二元熵为 $h(t)=-t\log t-(1-t)\log(1-t)$，端点按连续性取值。
-由条件熵不超过无条件熵，且错误时真指标不能等于报告值，得到
+在定理~\ref{thm:ch19-lecam-fano} 的证明中，不要将 $H(E)$ 粗放地放大为 $\log 2$、也不要将 $\log(M-1)$ 放大为 $\log M$，直接保留 $H(E)=h_2(p_e)$ 与 $H(J\mid E=1,\widehat{J})\le \log(M-1)$，即得精细化 Fano 不等式：
 \[
-\log M-I(J;X)\le h(p_e)+p_e\log(M-1).
+  \log M - I(J; X) \le H(J\mid\widehat{J}) \le h_2(p_e) + p_e\log(M-1).
 \]
-这是关于错误率的隐式不等式。
-在 $0<t<1-1/M$ 上，右侧函数的导数为 $\log((1-t)(M-1)/t)>0$，因而可在这段上用二分法反求下界。
+(i) 当 $M=2$ 且 $X$ 与 $J$ 独立时，$I(J;X)=0$ 且 $\log(M-1)=\log 1=0$，上式直接化为 $\log 2 \le h_2(p_e)$。由于二元熵 $h_2(t)$ 在 $[0,1]$ 上严格凹且在 $t=1/2$ 处取唯一最大值 $\log 2$，迫使 $p_e=1/2$（最优策略不会弱于随机猜测，故精确锁定下界 $p_e\ge 1/2$）；而粗界 $1 - \frac{0+\log 2}{\log 2} = 0$ 则完全丢失有效信息。
 
-例如 $M=2$ 且观测与指标独立时，左侧为 $\log2$，右侧简化成 $h(p_e)$。
-二元熵只有在 $p_e=1/2$ 时达到这个值，正好还原随机猜测的错误率。
-若过早将二元熵换成常数并把 $\log(M-1)$ 放大成 $\log M$，此例只能得到零下界。
+(ii) 对 $\varphi(t) := -t\log t - (1-t)\log(1-t) + t\log(M-1)$ 在 $(0,1)$ 上求导：
+\[
+  \varphi'(t) = -\log t + \log(1-t) + \log(M-1) = \log\!\left(\frac{(1-t)(M-1)}{t}\right).
+\]
+当 $0 < t < 1 - \frac{1}{M} = \frac{M-1}{M}$ 时，有 $(1-t)(M-1) > \frac{M-1}{M} > t$（因 $t < \frac{M-1}{M} \iff (1-t)(M-1) > t$），故 $\frac{(1-t)(M-1)}{t} > 1$、$\varphi'(t) > 0$，即 $\varphi$ 在 $[0, 1-\frac{1}{M}]$ 上严格单调递增，值域从 $\varphi(0)=0$ 增至 $\varphi(1-\frac{1}{M})=\log M$。因此对任意 $0\le I(J;X)\le \log M$，方程 $\varphi(t)=\log M - I(J;X)$ 在 $[0,1-\frac{1}{M}]$ 上存在唯一根 $t^*$，且必有 $p_e\ge t^*$，可直接用二分法以机器精度反求紧致下界。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch19-6}]
-\textbf{结合“核对均值风险与线性函数族的符号复杂度”程序，固定 $d$，让样本量从二十逐次加倍至三百二十，估计风险的对数斜率并与下界比较。}
-
-将每组风险取对数，对 $\log n$ 作一次最小二乘拟合。
-样本均值风险 $d/n$ 与立方体下界 $d\Phi(-1)/n$ 的理论斜率同为负一。
-每组独立模拟数千次，检查估计斜率与负一相差小于 $0.05$。
-\end{solution}
+结合精确二项枚举、$12$ 点 Gauss--Legendre 数值求积（对最高 $23$ 次多项式精确，故对 $16$ 次二项风险乘二次先验的 $18$ 次多项式精确无误！）以及题~\ref{ex:ch19-5} 的精细 Fano 方程二分反演，编写自包含验证程序如下：
 
 \begin{pythoncode}
 import numpy as np
-from scipy.special import ndtr
-rng = np.random.default_rng(18)
-n = np.array([20,40,80,160,320])
-risk = []
-d = 12
-for k in n:
-    e = rng.normal(size=(5000,d))/np.sqrt(k)
-    risk.append((e*e).sum(1).mean())
-lower = d*ndtr(-1)/n
-assert np.all(risk > lower)
-for r in (risk,lower):
-    m,b = np.polyfit(np.log(n),np.log(r),1)
-    assert abs(m+1) < .05
+from scipy.stats import binom
+from scipy.special import roots_legendre
+
+# (a) n=16 次抛币的精确极小极大估计与 Beta(2,2) 最不利先验
+s = np.arange(17)
+def risk(p_grid, est):
+    prob = binom.pmf(s[None, :], 16, p_grid[:, None])
+    sq = (est[None, :] - p_grid[:, None]) ** 2
+    return np.sum(prob * sq, axis=1)
+
+p_grid = np.linspace(0.0, 1.0, 401)
+est_mle = s / 16.0
+est_mm = (s + 2.0) / 20.0
+r_mle_max = float(np.max(risk(p_grid, est_mle)))
+r_mm_min = float(np.min(risk(p_grid, est_mm)))
+r_mm_max = float(np.max(risk(p_grid, est_mm)))
+
+t_gl, w_gl = roots_legendre(12)
+z = 0.5 * (t_gl + 1.0)
+# Beta(2,2) 密度 6 z(1-z), 积分区间 [0,1] 雅可比为 1/2
+w_prior = 3.0 * w_gl * z * (1.0 - z)
+b_mm = float(w_prior @ risk(z, est_mm))
+b_shift = float(w_prior @ risk(z, est_mm + 0.03))
+print(f"Coin n=16: MLE_max={r_mle_max:.6f} MM={r_mm_max:.6f}")
+print(f"Bayes risk: MM={b_mm:.6f} shifted={b_shift:.6f}")
+assert abs(r_mle_max - 1.0 / 64.0) < 1e-12
+assert abs(r_mm_min - 0.01) < 1e-14
+assert abs(r_mm_max - 0.01) < 1e-14
+assert abs(b_mm - 0.01) < 1e-14
+assert abs(b_shift - 0.0109) < 1e-14
+
+# (b) 精细 Fano 方程二分反演 vs 粗放 Fano 下界 (取 I = 0.2 log M)
+def phi_fano(t, M):
+    if t <= 0.0:
+        return 0.0
+    h2 = -t * np.log(t) - (1.0 - t) * np.log(1.0 - t)
+    return float(h2 + t * np.log(M - 1))
+
+for M in (2, 8, 32):
+    I_val = 0.2 * np.log(M)
+    rhs = np.log(M) - I_val
+    lo, hi = 0.0, 1.0 - 1.0 / M
+    for _ in range(60):
+        mid = 0.5 * (lo + hi)
+        if phi_fano(mid, M) < rhs:
+            lo = mid
+        else:
+            hi = mid
+    pe_exact = 0.5 * (lo + hi)
+    pe_coarse = max(
+        0.0, 1.0 - (I_val + np.log(2.0)) / np.log(M))
+    print(f"M={M:2d} I=0.2logM: exact={pe_exact:.4f} "
+          f"coarse={pe_coarse:.4f}")
+    assert pe_exact > pe_coarse + 0.01
 \end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+Coin n=16: MLE_max=0.015625 MM=0.010000
+Bayes risk: MM=0.010000 shifted=0.010900
+M= 2 I=0.2logM: exact=0.2430 coarse=0.0000
+M= 8 I=0.2logM: exact=0.4987 coarse=0.4667
+M=32 I=0.2logM: exact=0.6131 coarse=0.6000
+\end{verbatim}
+实验结果精确验证了两个理论结论：(1) 在 $16$ 次抛币问题中，平滑估计 $(S+2)/20$ 在整个区间 $[0,1]$ 上保持恒定风险 $0.010000$（比样本比例的最大风险 $1/64=0.015625$ 降低 $36\%$），且在 $\mathrm{Beta}(2,2)$ 先验下通过 $12$ 点 Gauss--Legendre 积分验证其精确 Bayes 平均风险恰为 $0.010000$，施加 $0.03$ 恒定偏移即令平均风险精确增加 $0.03^2=0.0009$ 至 $0.010900$；(2) 在固定相对互信息 $I=0.2\log M$ 下，对 $M=2,8,32$，精细二分反演给出的错误率下界（$0.2430,\,0.4987,\,0.6131$）始终严格紧于粗放 Fano 下界（$0.0000,\,0.4667,\,0.6000$），尤其在 $M=2$ 时粗界退化为 $0$，而精细反演成功恢复实质性的非零下界 $0.2430$。
+\end{solution}
