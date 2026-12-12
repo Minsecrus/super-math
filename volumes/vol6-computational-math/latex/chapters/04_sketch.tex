@@ -222,7 +222,7 @@
 等号成立当且仅当 $\frac{\ell_i}{p_i}$ 为常数，即 $p_i^* = \ell_i / r$。
 \end{proof}
 
-在核机器、高斯过程（第~18 章）与图谱学习中，面对对称半正定核矩阵 $K\succeq 0$，无需对 $K$ 做两遍扫描，单次采样列或高斯草图即可生成保持半正定性的 Nystr\"om 低秩逼近。
+在核机器、高斯过程（第~10 章，核方法另见第~6 章）与图谱学习中，面对对称半正定核矩阵 $K\succeq 0$，无需对 $K$ 做两遍扫描，单次采样列或高斯草图即可生成保持半正定性的 Nystr\"om 低秩逼近。
 
 \begin{definition}[Nystr\"om 低秩核逼近]\label{def:ch4-nystrom}\idxtarget{idx:ch4-nystrom-approximation}
 设 $K\in\R^{n\times n}$ 对称半正定，$\Omega\in\R^{n\times\ell}$（$\ell\ll n$）为列采样矩阵（按均匀或脊杠杆分数抽取 $\ell$ 列）或随机高斯测试矩阵。构造草图 $C := K\Omega\in\R^{n\times\ell}$ 与核心小块 $W := \Omega^T K\Omega\in\R^{\ell\times\ell}$，定义\term{Nystr\"om 逼近}为
@@ -543,7 +543,7 @@ TT-SVD 5D (6^5=7776): ranks=[5, 5, 5, 5]
 \begin{enumerate}
   \item \textbf{代数与概率接口}：第~4.3 节的张量模态积、CP 与张量列车是卷三·第~1 章多重线性空间与张量积的算法化落地；第~4.1 节的遗忘子空间嵌入与随机草图浓度界，将在第~15 章高维概率中由 Johnson--Lindenstrauss 引理与矩阵 Bernstein 不等式给出严格非渐近尾概率证明。
   \item \textbf{数值线代与快速算子接口}：定理~\ref{thm:ch4-rsvd-frob} 直接以第~2 章 Eckart--Young--Mirsky 定理为基准，并为第~3 章层次低秩矩阵（$\mathcal{H}$-矩阵）的远场非对角块提供无需解析展开的黑盒低秩压缩算法。
-  \item \textbf{统计学习与深度学习接口}：第~4.2 节的 Nystr\"om 逼近与脊杠杆分数采样是第~18 章大规模核回归与高斯过程加速的核心引擎，而低秩投影与张量列车分解广泛用于第~20 章大规模神经网络权重压缩、低秩微调与高维偏微分方程求解。
+  \item \textbf{统计学习与深度学习接口}：第~4.2 节的 Nystr\"om 逼近与脊杠杆分数采样是第~6 章大规模核岭回归与第~10 章高斯过程加速的核心引擎，而低秩投影与张量列车分解广泛用于第~20 章大规模神经网络权重压缩、低秩微调与高维偏微分方程求解。
 \end{enumerate}
 \end{masterbox}
 

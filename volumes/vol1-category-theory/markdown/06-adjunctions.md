@@ -4,9 +4,9 @@
 > Saunders Mac Lane 曾留下一句范畴论界人尽皆知的箴言：**“伴随函子无处不在（Adjoint functors arise everywhere）。”**范畴论界甚至流传着一个经典的玩笑：如果你在酒会上遇到一位数学家，她滔滔不绝地告诉你她研究“李代数”和“结合代数”，有一种办法把结合代数变成李代数，还有另一种办法把李代数变成结合代数——此时即便你完全不知道两者是什么，只要果断和她打赌“这两个过程是一对伴随函子”，你几乎必赢无疑！
 >
 >
-> - 反向函子对 $F : \mathcal{C} \rightleftarrows \mathcal{D} : G$ 之间最苛刻的关系是**严格同构**：$GF = \id_{\mathcal{C}}$ 且 $FG = \id_{\mathcal{D}}$；
-> - 放宽到 2-范畴层面得到**范畴等价**：存在双向自然同构 $\id_{\mathcal{C}} \cong GF$ 与 $FG \cong \id_{\mathcal{D}}$；
-> - 再放宽一步，不再要求往返复合与恒等函子同构，而只要求存在单向的自然变换**单位** $\eta : \id_{\mathcal{C}} \Rightarrow GF$ 与**余单位** $\varepsilon : FG \Rightarrow \id_{\mathcal{D}}$，彼此在“翻译意义下互逆”（满足三角恒等式）——这就是**伴随（adjunction）**！
+> - 反向函子对 $F : \mathcal{C} \rightleftarrows \mathcal{D} : G$ 之间最苛刻的关系是**严格同构**：$GF = \mathrm{id}_{\mathcal{C}}$ 且 $FG = \mathrm{id}_{\mathcal{D}}$；
+> - 放宽到 2-范畴层面得到**范畴等价**：存在双向自然同构 $\mathrm{id}_{\mathcal{C}} \cong GF$ 与 $FG \cong \mathrm{id}_{\mathcal{D}}$；
+> - 再放宽一步，不再要求往返复合与恒等函子同构，而只要求存在单向的自然变换**单位** $\eta : \mathrm{id}_{\mathcal{C}} \Rightarrow GF$ 与**余单位** $\varepsilon : FG \Rightarrow \mathrm{id}_{\mathcal{D}}$，彼此在“翻译意义下互逆”（满足三角恒等式）——这就是**伴随（adjunction）**！
 >
 > 现实数学中，绝大多数有趣的过程都不可逆：把向量空间遗忘成集合会丢掉线性结构，把拓扑空间遗忘成集合会丢掉开集，把实数取整会丢掉小数部分。你无法真正“逆转”遗忘，但你总可以寻找**最自由、最经济、最典范的逼近回退方案**。正是这种“遗忘与自由生成”、“松弛与最优约束”之间随处可见的张力，使伴随成为联结整个数学与计算科学的中枢神经。
 
@@ -30,14 +30,14 @@
 > $$
 >
 >     （等价地，$\mathcal{D}$ 中方框 $k \circ f^\sharp = g^\sharp \circ Fh$ 交换当且仅当 $\mathcal{C}$ 中转置方框 $Gk \circ f^\flat = g^\flat \circ h$ 交换）。
-> 2. **单位与余单位（三角恒等式刻画）**：一对自然变换 $\eta : \id_{\mathcal{C}} \Rightarrow GF$（称为**单位（unit）**）与 $\varepsilon : FG \Rightarrow \id_{\mathcal{D}}$（称为**余单位（counit）**），满足如下两条**三角恒等式（triangle identities）**：
+> 2. **单位与余单位（三角恒等式刻画）**：一对自然变换 $\eta : \mathrm{id}_{\mathcal{C}} \Rightarrow GF$（称为**单位（unit）**）与 $\varepsilon : FG \Rightarrow \mathrm{id}_{\mathcal{D}}$（称为**余单位（counit）**），满足如下两条**三角恒等式（triangle identities）**：
 >
 > $$
-> \varepsilon F \circ F\eta = \id_F, \qquad G\varepsilon \circ \eta G = \id_G.
+> \varepsilon F \circ F\eta = \mathrm{id}_F, \qquad G\varepsilon \circ \eta G = \mathrm{id}_G.
 > $$
 >
 >     即对一切 $c \in \mathcal{C}$ 与 $d \in \mathcal{D}$，下方两个三角形分别在 $\mathcal{D}$ 与 $\mathcal{C}$ 中交换。
-> 3. **泛箭头 / 逗号范畴始对象刻画**：自然变换 $\eta : \id_{\mathcal{C}} \Rightarrow GF$，使得对每个对象 $c \in \mathcal{C}$，二元组 $(Fc, \eta_c : c \to GFc)$ 是逗号范畴 $c \downarrow G$ 中的**始对象**——即对任意 $d \in \mathcal{D}$ 与态射 $f : c \to Gd$，存在**唯一**态射 $f^\sharp : Fc \to d$ 使 $G(f^\sharp) \circ \eta_c = f$（对偶地，等价于给出自然变换 $\varepsilon : FG \Rightarrow \id_{\mathcal{D}}$ 使每个 $(Gd, \varepsilon_d)$ 是 $F \downarrow d$ 的终对象）。
+> 3. **泛箭头 / 逗号范畴始对象刻画**：自然变换 $\eta : \mathrm{id}_{\mathcal{C}} \Rightarrow GF$，使得对每个对象 $c \in \mathcal{C}$，二元组 $(Fc, \eta_c : c \to GFc)$ 是逗号范畴 $c \downarrow G$ 中的**始对象**——即对任意 $d \in \mathcal{D}$ 与态射 $f : c \to Gd$，存在**唯一**态射 $f^\sharp : Fc \to d$ 使 $G(f^\sharp) \circ \eta_c = f$（对偶地，等价于给出自然变换 $\varepsilon : FG \Rightarrow \mathrm{id}_{\mathcal{D}}$ 使每个 $(Gd, \varepsilon_d)$ 是 $F \downarrow d$ 的终对象）。
 
 第 (2) 条中的两条三角恒等式用分量交换图表示如下（上图在 $\mathcal{D}$ 中，下图在 $\mathcal{C}$ 中）：
 
@@ -47,7 +47,7 @@ flowchart LR
     n0_1["FGFc"]
     n1_1["Fc"]
     n0_0 -->|"Fη_c"| n0_1
-    n0_0 -->|"\id_Fc"| n1_1
+    n0_0 -->|"id_Fc"| n1_1
     n0_1 -->|"ε_Fc"| n1_1
 ```
 
@@ -57,32 +57,32 @@ flowchart LR
     n0_1["GFGd"]
     n1_1["Gd"]
     n0_0 -->|"η_Gd"| n0_1
-    n0_0 -->|"\id_Gd"| n1_1
+    n0_0 -->|"id_Gd"| n1_1
     n0_1 -->|"Gε_d"| n1_1
 ```
 
 这两条三角恒等式有一个极佳的直觉解读：$\eta_c : c \to GFc$ 位于 $\mathcal{C}$ 中，而 $\varepsilon_d : FGd \to d$ 位于 $\mathcal{D}$ 中，两者无法直接复合；但经 $F$ 或 $G$“翻译”到同一范畴后，$\varepsilon_{Fc}$ 恰是 $F\eta_c$ 的左逆，$G\varepsilon_d$ 恰是 $\eta_{Gd}$ 的右逆——用弦图语言来说，就是把弯成 S 形的绳子一口气拉直！
 
 **定理 6.1 的完整证明.** **第一步：(1) $\implies$ (2)。**
-给定双边自然双射 $(-)^\flat : \mathcal{D}(Fc, d) \xrightarrow{\sim} \mathcal{C}(c, Gd)$ 及其逆 $(-)^\sharp$。对每个 $c \in \mathcal{C}$ 定义 $\eta_c \coloneqq (\id_{Fc})^\flat : c \to GFc$；对每个 $d \in \mathcal{D}$ 定义 $\varepsilon_d \coloneqq (\id_{Gd})^\sharp : FGd \to d$。
+给定双边自然双射 $(-)^\flat : \mathcal{D}(Fc, d) \xrightarrow{\sim} \mathcal{C}(c, Gd)$ 及其逆 $(-)^\sharp$。对每个 $c \in \mathcal{C}$ 定义 $\eta_c \coloneqq (\mathrm{id}_{Fc})^\flat : c \to GFc$；对每个 $d \in \mathcal{D}$ 定义 $\varepsilon_d \coloneqq (\mathrm{id}_{Gd})^\sharp : FGd \to d$。
 
-首先验证 $\eta : \id_{\mathcal{C}} \Rightarrow GF$ 是自然变换：任取 $h : c \to c'$，考察方程 $GFh \circ \eta_c = \eta_{c'} \circ h$。由双射自然性，两端分别等于 $(Fh \circ \id_{Fc})^\flat$ 与 $(\id_{Fc'} \circ Fh)^\flat$，显然相等！同理 $\varepsilon : FG \Rightarrow \id_{\mathcal{D}}$ 自然。
+首先验证 $\eta : \mathrm{id}_{\mathcal{C}} \Rightarrow GF$ 是自然变换：任取 $h : c \to c'$，考察方程 $GFh \circ \eta_c = \eta_{c'} \circ h$。由双射自然性，两端分别等于 $(Fh \circ \mathrm{id}_{Fc})^\flat$ 与 $(\mathrm{id}_{Fc'} \circ Fh)^\flat$，显然相等！同理 $\varepsilon : FG \Rightarrow \mathrm{id}_{\mathcal{D}}$ 自然。
 
 其次推出转置显式公式：对任意 $g : Fc \to d$，由自然性得
 
 $$
-g^\flat = (g \circ \id_{Fc})^\flat = Gg \circ (\id_{Fc})^\flat = Gg \circ \eta_c.
+g^\flat = (g \circ \mathrm{id}_{Fc})^\flat = Gg \circ (\mathrm{id}_{Fc})^\flat = Gg \circ \eta_c.
 $$
 
 对偶地，对任意 $f : c \to Gd$ 有 $f^\sharp = \varepsilon_d \circ Ff$。
 
-最后检验三角恒等式：在 $f^\sharp = \varepsilon_d \circ Ff$ 中取 $d = Fc$ 与 $f = \eta_c = (\id_{Fc})^\flat$，立得
+最后检验三角恒等式：在 $f^\sharp = \varepsilon_d \circ Ff$ 中取 $d = Fc$ 与 $f = \eta_c = (\mathrm{id}_{Fc})^\flat$，立得
 
 $$
-\varepsilon_{Fc} \circ F\eta_c = (\eta_c)^\sharp = ((\id_{Fc})^\flat)^\sharp = \id_{Fc}.
+\varepsilon_{Fc} \circ F\eta_c = (\eta_c)^\sharp = ((\mathrm{id}_{Fc})^\flat)^\sharp = \mathrm{id}_{Fc}.
 $$
 
-对偶地，在 $g^\flat = Gg \circ \eta_c$ 中取 $c = Gd$ 与 $g = \varepsilon_d = (\id_{Gd})^\sharp$，立得 $G\varepsilon_d \circ \eta_{Gd} = \id_{Gd}$。
+对偶地，在 $g^\flat = Gg \circ \eta_c$ 中取 $c = Gd$ 与 $g = \varepsilon_d = (\mathrm{id}_{Gd})^\sharp$，立得 $G\varepsilon_d \circ \eta_{Gd} = \mathrm{id}_{Gd}$。
 
 **第二步：(2) $\implies$ (1)，且与第一步互逆。**
 给定满足三角恒等式的自然变换 $(\eta, \varepsilon)$，对任意 $g : Fc \to d$ 与 $f : c \to Gd$ 定义
@@ -101,14 +101,14 @@ flowchart LR
     n1_1["Fc"]
     n1_2["d"]
     n0_0 -->|"Fη_c"| n0_1
-    n0_0 -->|"\id_Fc"| n1_1
+    n0_0 -->|"id_Fc"| n1_1
     n0_1 -->|"FGg"| n0_2
     n0_1 -->|"ε_Fc"| n1_1
     n0_2 -->|"ε_d"| n1_2
     n1_1 -->|"g"| n1_2
 ```
 
-外围路径立即给出 $(g^\flat)^\sharp = \varepsilon_d \circ F(Gg \circ \eta_c) = \varepsilon_d \circ FGg \circ F\eta_c = g \circ \id_{Fc} = g$！完全对偶地，由 $\eta$ 的自然性与第二条三角恒等式可得 $(f^\sharp)^\flat = G(\varepsilon_d \circ Ff) \circ \eta_c = f$。至于双边自然性，对 $k : d \to d'$ 与 $h : c' \to c$ 直接由函子性与 $\eta$ 自然性算出：
+外围路径立即给出 $(g^\flat)^\sharp = \varepsilon_d \circ F(Gg \circ \eta_c) = \varepsilon_d \circ FGg \circ F\eta_c = g \circ \mathrm{id}_{Fc} = g$！完全对偶地，由 $\eta$ 的自然性与第二条三角恒等式可得 $(f^\sharp)^\flat = G(\varepsilon_d \circ Ff) \circ \eta_c = f$。至于双边自然性，对 $k : d \to d'$ 与 $h : c' \to c$ 直接由函子性与 $\eta$ 自然性算出：
 
 $$
 \begin{aligned}
@@ -117,10 +117,10 @@ $$
 \end{aligned}
 $$
 
-而且容易核验：$(\id_{Fc})^\flat = G(\id_{Fc})\circ \eta_c = \eta_c$，$(\id_{Gd})^\sharp = \varepsilon_d \circ F(\id_{Gd}) = \varepsilon_d$，这表明 (1) 与 (2) 的转换严格互逆！
+而且容易核验：$(\mathrm{id}_{Fc})^\flat = G(\mathrm{id}_{Fc})\circ \eta_c = \eta_c$，$(\mathrm{id}_{Gd})^\sharp = \varepsilon_d \circ F(\mathrm{id}_{Gd}) = \varepsilon_d$，这表明 (1) 与 (2) 的转换严格互逆！
 
 **第三步：(1) $\iff$ (3)。**
-固定对象 $c \in \mathcal{C}$。在 (1) 中，对 $d$ 自然的同构 $\mathcal{D}(Fc, d) \cong \mathcal{C}(c, Gd)$ 按第 4 章正是协变函子 $\mathcal{C}(c, G-) : \mathcal{D} \to \mathbf{Set}$ 的一个表示，由米田引理（推论 4.13）等价于选定泛元素 $\eta_c = (\id_{Fc})^\flat \in \mathcal{C}(c, GFc)$；再由 命题 4.16，这恰恰等价于 $(Fc, \eta_c)$ 是元素范畴 $\int \mathcal{C}(c, G-) \cong (c \downarrow G)$ 的始对象！反之，若自然变换 $\eta : \id_{\mathcal{C}} \Rightarrow GF$ 满足每个 $(Fc, \eta_c)$ 在 $c \downarrow G$ 中始，则映射 $g \mapsto Gg \circ \eta_c$ 对一切 $c, d$ 皆为双射，且自然性如第二步自动成立（亦可直接将 $\varepsilon_d : FGd \to d$ 定义为 $Gd \downarrow G$ 中从始对象 $\eta_{Gd}$ 到 $\id_{Gd}$ 的唯一态射，进而验证三角恒等式）。证毕。 $\blacksquare$
+固定对象 $c \in \mathcal{C}$。在 (1) 中，对 $d$ 自然的同构 $\mathcal{D}(Fc, d) \cong \mathcal{C}(c, Gd)$ 按第 4 章正是协变函子 $\mathcal{C}(c, G-) : \mathcal{D} \to \mathbf{Set}$ 的一个表示，由米田引理（推论 4.13）等价于选定泛元素 $\eta_c = (\mathrm{id}_{Fc})^\flat \in \mathcal{C}(c, GFc)$；再由 命题 4.16，这恰恰等价于 $(Fc, \eta_c)$ 是元素范畴 $\int \mathcal{C}(c, G-) \cong (c \downarrow G)$ 的始对象！反之，若自然变换 $\eta : \mathrm{id}_{\mathcal{C}} \Rightarrow GF$ 满足每个 $(Fc, \eta_c)$ 在 $c \downarrow G$ 中始，则映射 $g \mapsto Gg \circ \eta_c$ 对一切 $c, d$ 皆为双射，且自然性如第二步自动成立（亦可直接将 $\varepsilon_d : FGd \to d$ 定义为 $Gd \downarrow G$ 中从始对象 $\eta_{Gd}$ 到 $\mathrm{id}_{Gd}$ 的唯一态射，进而验证三角恒等式）。证毕。 $\blacksquare$
 
 由第 (3) 种刻画立即得出一个构造左伴随的黄金准则：**函子 $G : \mathcal{D} \to \mathcal{C}$ 存在左伴随，当且仅当对每个对象 $c \in \mathcal{C}$，逗号范畴 $c \downarrow G$ 都有始对象 $(Fc, \eta_c)$**——一旦逐对象找到始对象，$F$ 在态射上的作用以及 $\eta$ 的自然性都由始对象的唯一性自动送出！
 
@@ -132,21 +132,21 @@ $$
 
 | 伴随关系 $F \dashv G$ | 左伴随 $F$ | 右伴随 $G$ | 单位 $\eta$ 与余单位 $\varepsilon$ 直觉 |
 | --- | --- | --- | --- |
-| $\mathbf{Set} \rightleftarrows \Vect_k$ | 自由向量空间 $F(S)$ | 遗忘函子 $U$ | $\eta_S$: 嵌入基; $\varepsilon_V$: 形式线性组合求值 |
+| $\mathbf{Set} \rightleftarrows \mathbf{Vect}_k$ | 自由向量空间 $F(S)$ | 遗忘函子 $U$ | $\eta_S$: 嵌入基; $\varepsilon_V$: 形式线性组合求值 |
 | $\mathbf{Set} \rightleftarrows \mathbf{Grp}$ | 自由群 $F(S)$ | 遗忘函子 $U$ | $\eta_S$: 单字母词; $\varepsilon_G$: 词在群中相乘 |
 | $\mathbf{Grp} \rightleftarrows \mathbf{Ab}$ | 阿贝尔化 $G/[G,G]$ | 满包含 $i$ | $\eta_G$: 商投影; $\varepsilon_A$: 同构 $A^{\mathrm{ab}} \cong A$ |
 | $\mathbf{MGraph} \rightleftarrows \mathbf{Cat}$ | 自由路径范畴 $P(G)$ | 底层有向图 $U$ | $\eta_G$: 嵌入 1-链; $\varepsilon_{\mathcal{D}}$: 执行箭头复合 |
 | $\mathbf{Set} \rightleftarrows \mathbf{Top}$ | 离散拓扑 $D$ / 遗忘 $U$ | 遗忘 $U$ / 平凡拓扑 $I$ | 伴随三元组 $D \dashv U \dashv I$ |
 | $\mathbf{Mon} \rightleftarrows \mathbf{Grp}$ | 群完备化 $F$ / 包含 $U$ | 包含 $U$ / 可逆元群 $R$ | 伴随三元组 $F \dashv U \dashv R$ |
-| $[\mathcal{J}, \mathcal{C}] \rightleftarrows \mathcal{C}$ | 余极限 $\Colim_{\mathcal{J}}$ / 对角 $\Delta$ | 对角 $\Delta$ / 极限 $\lim_{\mathcal{J}}$ | 伴随三元组 $\Colim_{\mathcal{J}} \dashv \Delta \dashv \lim_{\mathcal{J}}$ |
+| $[\mathcal{J}, \mathcal{C}] \rightleftarrows \mathcal{C}$ | 余极限 $\operatorname{colim}_{\mathcal{J}}$ / 对角 $\Delta$ | 对角 $\Delta$ / 极限 $\lim_{\mathcal{J}}$ | 伴随三元组 $\operatorname{colim}_{\mathcal{J}} \dashv \Delta \dashv \lim_{\mathcal{J}}$ |
 | $\mathbb{R} \rightleftarrows \mathbb{Z}$ | 上取整 $\lceil - \rceil$ / 包含 $i$ | 包含 $i$ / 下取整 $\lfloor - \rfloor$ | Galois 三元组 $\lceil - \rceil \dashv i \dashv \lfloor - \rfloor$ |
 | $\mathcal{P}(A) \rightleftarrows \mathcal{P}(B)$ | 存在像 $\exists_f$ / 拉回 $f^*$ | 拉回 $f^*$ / 全称像 $\forall_f$ | Lawvere 逻辑量词三元组 $\exists_f \dashv f^* \dashv \forall_f$ |
 | $\mathbf{Set} \rightleftarrows \mathbf{Set}$ | 笛卡尔积 $-\times B$ | 函数空间 $(-)^B$ | $\eta_A$: 柯里化嵌入; $\varepsilon_C$: 求值映射 $\operatorname{ev}$ |
-| $\Vect_k \rightleftarrows \Vect_k$ | 张量积 $-\otimes_k V$ | 线性映射空间 $\Hom_k(V, -)$ | 张量–Hom 伴随（双线性化为线性） |
+| $\mathbf{Vect}_k \rightleftarrows \mathbf{Vect}_k$ | 张量积 $-\otimes_k V$ | 线性映射空间 $\operatorname{Hom}_k(V, -)$ | 张量–Hom 伴随（双线性化为线性） |
 
 #### 例 6.2（代数结构藏在余单位里：自由–遗忘与自由路径范畴）
 
-1. **向量空间 $\Vect_k \rightleftarrows \mathbf{Set}$**：对集合 $S$，自由空间 $F(S)$ 由形式线性组合 $\sum_{s\in S} \lambda_s s$ 组成。单位 $\eta_S : S \to UF(S)$ 将每个元素映为单个基向量 $1\cdot s$；余单位 $\varepsilon_V : FU(V) \to V$ 将 $V$ 中向量的*形式*线性组合映至它在 $V$ 中的*实际运算结果*——例如对 $V = \mathbb{R}$，形式表达式“$2\cdot 3 + 2\cdot 1$”与“$8$”在 $FU(\mathbb{R})$ 中是两个完全不同的元素，而 $\varepsilon_{\mathbb{R}}(2\cdot 3 + 2\cdot 1) = 8$ 真正执行了线性运算！可见，余单位 $\varepsilon_V$ 本身正编码着 $V$ 之所以成为向量空间的代数结构（这将在第 7 章升级为“单子代数”理论）。
+1. **向量空间 $\mathbf{Vect}_k \rightleftarrows \mathbf{Set}$**：对集合 $S$，自由空间 $F(S)$ 由形式线性组合 $\sum_{s\in S} \lambda_s s$ 组成。单位 $\eta_S : S \to UF(S)$ 将每个元素映为单个基向量 $1\cdot s$；余单位 $\varepsilon_V : FU(V) \to V$ 将 $V$ 中向量的*形式*线性组合映至它在 $V$ 中的*实际运算结果*——例如对 $V = \mathbb{R}$，形式表达式“$2\cdot 3 + 2\cdot 1$”与“$8$”在 $FU(\mathbb{R})$ 中是两个完全不同的元素，而 $\varepsilon_{\mathbb{R}}(2\cdot 3 + 2\cdot 1) = 8$ 真正执行了线性运算！可见，余单位 $\varepsilon_V$ 本身正编码着 $V$ 之所以成为向量空间的代数结构（这将在第 7 章升级为“单子代数”理论）。
 2. **有向多重图与小范畴 $P \dashv U : \mathbf{MGraph} \rightleftarrows \mathbf{Cat}$**：遗忘函子 $U : \mathbf{Cat} \to \mathbf{MGraph}$ 忘掉恒等态射与复合律，只留下点与边。左伴随 $P(G)$（**自由路径范畴**）以 $G$ 的顶点为对象，以有限首尾相接边链 $(e_1, \dots, e_n)$（含长度为 0 的空链）为态射，以链拼接为复合。单位 $\eta_G : G \to UP(G)$ 把每条原始边 $e$ 嵌入为 1-链 $(e)$；余单位 $\varepsilon_{\mathcal{D}} : PU(\mathcal{D}) \to \mathcal{D}$ 把可复合态射链 $(f_1, \dots, f_n)$ 映为其在 $\mathcal{D}$ 中的真正复合 $f_n \circ \dots \circ f_1$。两条三角恒等式的验证直观得惊人：
     
 - $(\varepsilon_{P(G)} \circ P\eta_G)(e_1, \dots, e_n) = \varepsilon_{P(G)}\bigl(((e_1), \dots, (e_n))\bigr) = (e_1, \dots, e_n)$（把单边链拼回原链！）；
@@ -186,15 +186,15 @@ $$
 
 #### 例 6.4（极限、余极限与笛卡尔闭性皆为伴随）
 
-- 范畴 $\mathcal{C}$ 拥有全体 $\mathcal{J}$-形极限（余极限），当且仅当对角函子 $\Delta : \mathcal{C} \to [\mathcal{J}, \mathcal{C}]$ 有右伴随 $\lim_{\mathcal{J}}$（左伴随 $\Colim_{\mathcal{J}}$）：
+- 范畴 $\mathcal{C}$ 拥有全体 $\mathcal{J}$-形极限（余极限），当且仅当对角函子 $\Delta : \mathcal{C} \to [\mathcal{J}, \mathcal{C}]$ 有右伴随 $\lim_{\mathcal{J}}$（左伴随 $\operatorname{colim}_{\mathcal{J}}$）：
     
 $$
 [\mathcal{J}, \mathcal{C}](\Delta c, D) \cong \mathcal{C}(c, \lim_{\mathcal{J}} D), \qquad
-      \mathcal{C}(\Colim_{\mathcal{J}} D, c) \cong [\mathcal{J}, \mathcal{C}](D, \Delta c).
+      \mathcal{C}(\operatorname{colim}_{\mathcal{J}} D, c) \cong [\mathcal{J}, \mathcal{C}](D, \Delta c).
 $$
 
     特化 $\mathcal{J} = \emptyset$ 得始/终对象 $0 \dashv (! : \mathcal{C} \to \mathbf{1}) \dashv 1$；特化 $\mathcal{J} = \mathbf{2}$ 得余积与积 $(+) \dashv \Delta \dashv (\times)$。
-- 范畴 $\mathcal{C}$ 称为**笛卡尔闭范畴（cartesian closed category, CCC）**，若它有有限积且对每个 $B \in \mathcal{C}$，函子 $-\times B : \mathcal{C} \to \mathcal{C}$ 有右伴随 $(-)^B$，即自然同构 $\mathcal{C}(A \times B, C) \cong \mathcal{C}(A, C^B)$（柯里化！），其余单位正是求值态射 $\ev_{B,C} : C^B \times B \to C$。$\mathbf{Set}$、$\mathbf{Cat}$ 以及任意小范畴的预层范畴 $[\mathcal{A}^{\mathrm{op}}, \mathbf{Set}]$ 都是笛卡尔闭范畴（第 9、11 章的核心主角！）。
+- 范畴 $\mathcal{C}$ 称为**笛卡尔闭范畴（cartesian closed category, CCC）**，若它有有限积且对每个 $B \in \mathcal{C}$，函子 $-\times B : \mathcal{C} \to \mathcal{C}$ 有右伴随 $(-)^B$，即自然同构 $\mathcal{C}(A \times B, C) \cong \mathcal{C}(A, C^B)$（柯里化！），其余单位正是求值态射 $\operatorname{ev}_{B,C} : C^B \times B \to C$。$\mathbf{Set}$、$\mathbf{Cat}$ 以及任意小范畴的预层范畴 $[\mathcal{A}^{\mathrm{op}}, \mathbf{Set}]$ 都是笛卡尔闭范畴（第 9、11 章的核心主角！）。
 
 ## 6.3 伴随演算与反射子范畴
 
@@ -209,16 +209,16 @@ $$
 > $$
 > 3. **与范畴等价的互化**：一方面，任何范畴等价 $(F, G, \eta, \varepsilon)$ 都可通过修改 $\eta$ 或 $\varepsilon$ 中的一个，升级为满足三角恒等式的**伴随等价（adjoint equivalence）**；另一方面，任何伴随 $F \dashv G$ 限制到“单位分量同构的对象满子范畴 $\operatorname{Fix}(GF)$”与“余单位分量同构的对象满子范畴 $\operatorname{Fix}(FG)$”之间时，必诱导出一个范畴等价！
 
-**证明.** (1) 综合米田视角，复合自然同构 $\mathcal{D}(F'c, d) \cong \mathcal{C}(c, Gd) \cong \mathcal{D}(Fc, d)$ 由米田嵌入（推论 4.9）唯一对应自然同构 $\theta_c : Fc \cong F'c$，追踪 $\id_{F'c}$ 经第一步映至 $\eta'_c$ 再经第二步映至 $\varepsilon_{F'c} \circ F\eta'_c$ 即得显式公式。
-(2) 态射集自然同构直接复合即得，追踪 $\id_{F'Fc}$ 与 $\id_{GG'e}$ 即得 $\bar{\eta}, \bar{\varepsilon}$。
-(3) 对后半句，若 $\eta_c$ 同构，因 $\varepsilon_{Fc} \circ F\eta_c = \id_{Fc}$ 且 $F\eta_c$ 同构，故 $\varepsilon_{Fc} = (F\eta_c)^{-1}$ 必同构，从而 $F$ 保持落入 $\operatorname{Fix}(FG)$；对偶地 $G$ 保持落入 $\operatorname{Fix}(GF)$，限制后即为等价（对于前半句，只需令 $\psi = G\varepsilon \circ \eta G$ 并替换 $\varepsilon' = \varepsilon \circ F\psi^{-1}$ 即可消去偏差，使三角恒等式成立）。 $\blacksquare$
+**证明.** (1) 综合米田视角，复合自然同构 $\mathcal{D}(F'c, d) \cong \mathcal{C}(c, Gd) \cong \mathcal{D}(Fc, d)$ 由米田嵌入（推论 4.9）唯一对应自然同构 $\theta_c : Fc \cong F'c$，追踪 $\mathrm{id}_{F'c}$ 经第一步映至 $\eta'_c$ 再经第二步映至 $\varepsilon_{F'c} \circ F\eta'_c$ 即得显式公式。
+(2) 态射集自然同构直接复合即得，追踪 $\mathrm{id}_{F'Fc}$ 与 $\mathrm{id}_{GG'e}$ 即得 $\bar{\eta}, \bar{\varepsilon}$。
+(3) 对后半句，若 $\eta_c$ 同构，因 $\varepsilon_{Fc} \circ F\eta_c = \mathrm{id}_{Fc}$ 且 $F\eta_c$ 同构，故 $\varepsilon_{Fc} = (F\eta_c)^{-1}$ 必同构，从而 $F$ 保持落入 $\operatorname{Fix}(FG)$；对偶地 $G$ 保持落入 $\operatorname{Fix}(GF)$，限制后即为等价（对于前半句，只需令 $\psi = G\varepsilon \circ \eta G$ 并替换 $\varepsilon' = \varepsilon \circ F\psi^{-1}$ 即可消去偏差，使三角恒等式成立）。 $\blacksquare$
 
 > [!IMPORTANT] 命题 6.6（满忠实判别与反射子范畴）
-> 设 $F \dashv G : \mathcal{C} \rightleftarrows \mathcal{D}$ 带余单位 $\varepsilon : FG \Rightarrow \id_{\mathcal{D}}$。则：
+> 设 $F \dashv G : \mathcal{C} \rightleftarrows \mathcal{D}$ 带余单位 $\varepsilon : FG \Rightarrow \mathrm{id}_{\mathcal{D}}$。则：
 >
 > 1. $G$ 忠实 $\iff$ 每个分量 $\varepsilon_d$ 都是满态射；
 > 2. $G$ 满 $\iff$ 每个分量 $\varepsilon_d$ 都是分裂单态射；
-> 3. $G$ 满忠实 $\iff$ 余单位 $\varepsilon : FG \cong \id_{\mathcal{D}}$ 是自然同构。
+> 3. $G$ 满忠实 $\iff$ 余单位 $\varepsilon : FG \cong \mathrm{id}_{\mathcal{D}}$ 是自然同构。
 >
 > 特别地，若满子范畴包含 $i : \mathcal{D} \hookrightarrow \mathcal{C}$ 有左伴随 $L : \mathcal{C} \to \mathcal{D}$（称为**反射子（reflector）**或**局部化**），则称 $\mathcal{D}$ 为 $\mathcal{C}$ 的**反射子范畴（reflective subcategory）**。此时 $\mathcal{D}$ 继承 $\mathcal{C}$ 中全部极限与余极限：包含 $i$ 创造一切极限，且 $\mathcal{D}$ 中图的余极限等于先在 $\mathcal{C}$ 中取余极限再施加反射子 $L$！
 
@@ -257,8 +257,8 @@ $$
 \end{aligned}
 $$
 
-    顺便立刻证明 $\Vect_k$ **不是**笛卡尔闭范畴：因为 $\Vect_k$ 的始对象也是零对象 $0$，但对任意非零空间 $B \neq 0$ 有 $0 \oplus B \cong B \ncong 0$！
-2. **张量积右正合且对直和分配**：由 $(-\otimes_R M) \dashv \Hom_R(M, -)$ 立得张量积保持余极限（从而对任意直和分配且在同调代数中右正合，相应地**右伴随 $\operatorname{Hom}$ 左正合**）。
+    顺便立刻证明 $\mathbf{Vect}_k$ **不是**笛卡尔闭范畴：因为 $\mathbf{Vect}_k$ 的始对象也是零对象 $0$，但对任意非零空间 $B \neq 0$ 有 $0 \oplus B \cong B \ncong 0$！
+2. **张量积右正合且对直和分配**：由 $(-\otimes_R M) \dashv \operatorname{Hom}_R(M, -)$ 立得张量积保持余极限（从而对任意直和分配且在同调代数中右正合，相应地**右伴随 $\operatorname{Hom}$ 左正合**）。
 3. **原像保交又保并**：由 $\exists_f \dashv f^{-1} \dashv \forall_f$ 立知 $f^{-1}$ 既是左伴随又是右伴随，故同时保持任意交与任意并；而直接像 $\exists_f$ 仅是左伴随，只保并不保交！
 4. **极限与极限可交换**：由 $\Delta \dashv \lim_{\mathcal{J}}$ 知 $\lim_{\mathcal{J}}$ 是右伴随，故保一切极限，即 $\lim_{i\in\mathcal{I}}\lim_{j\in\mathcal{J}} D(i,j) \cong \lim_{j\in\mathcal{J}}\lim_{i\in\mathcal{I}} D(i,j)$（Fubini 定理的极限版！）。
 5. **证伪伴随存在的核武器**：域的遗忘函子 $U : \mathbf{Field} \to \mathbf{Set}$ 不存在左伴随，因为若存在左伴随 $F$，则 $F(\emptyset)$ 必须是 $\mathbf{Field}$ 的始对象，但不同特征的域之间不存在域同态，故 $\mathbf{Field}$ 无始对象！同理，$U : \mathbf{Grp} \to \mathbf{Set}$ 不存在右伴随，因为它不保始对象（$U(\{e\}) = 1 \neq \emptyset$）。
@@ -300,10 +300,10 @@ $$
 - *唯一性*：任取平行态射 $u, v : 0 \rightrightarrows x$，作它们的等化子 $e : E \to 0$。因 $\mathcal{S}_c$ 弱始，存在 $s \in \mathcal{S}_c$ 与 $h : s \to E$。考察自态射 $e \circ h \circ p_s : 0 \to 0$：对任意 $s' \in \mathcal{S}_c$，由于 $p_{s'} \circ e \circ h : s \to s'$ 是小满子范畴 $\mathcal{S}_c$ 中的态射，由极限锥条件有
         
 $$
-p_{s'} \circ (e \circ h \circ p_s) = (p_{s'} \circ e \circ h) \circ p_s = p_{s'} = p_{s'} \circ \id_0.
+p_{s'} \circ (e \circ h \circ p_s) = (p_{s'} \circ e \circ h) \circ p_s = p_{s'} = p_{s'} \circ \mathrm{id}_0.
 $$
 
-        由极限锥投影的联合消去律（第 5.1 节）推得 $e \circ h \circ p_s = \id_0$，于是 $u = u \circ e \circ h \circ p_s = v \circ e \circ h \circ p_s = v$！
+        由极限锥投影的联合消去律（第 5.1 节）推得 $e \circ h \circ p_s = \mathrm{id}_0$，于是 $u = u \circ e \circ h \circ p_s = v \circ e \circ h \circ p_s = v$！
 
 由此每个 $c \downarrow G$ 均有始对象，故 $G$ 必有左伴随！ $\blacksquare$
 
@@ -413,7 +413,7 @@ const galoisCeil = (r: number, n: number): boolean =>
     (a) 严格验证 例 6.3 中定义的 $\exists_f$ 与 $\forall_f$ 满足伴随三元组 $\exists_f \dashv f^* \dashv \forall_f$；
     (b) 取 $p : X \times Y \to X$ 为第一投影，把 $\exists_p \dashv p^*$ 与 $p^* \dashv \forall_p$ 的单位和余单位逐条翻译为一阶谓词逻辑中的重言式（例如 $R(x,y) \implies \exists y'\, R(x,y')$ 等）。
 3. **6.3** **[进阶]** （满忠实右伴随的余单位刻画）
-    设 $F \dashv G : \mathcal{C} \rightleftarrows \mathcal{D}$ 为伴随，余单位为 $\varepsilon : FG \Rightarrow \id_{\mathcal{D}}$。利用米田引理与转置公式 $g^\flat = Gg \circ \eta_c$，严格证明：
+    设 $F \dashv G : \mathcal{C} \rightleftarrows \mathcal{D}$ 为伴随，余单位为 $\varepsilon : FG \Rightarrow \mathrm{id}_{\mathcal{D}}$。利用米田引理与转置公式 $g^\flat = Gg \circ \eta_c$，严格证明：
     (a) $G$ 忠实 $\iff$ 对一切 $d \in \mathcal{D}$，$\varepsilon_d$ 是满态射；
     (b) $G$ 满忠实 $\iff$ 余单位 $\varepsilon$ 是自然同构。
 4. **6.4** **[进阶]** （RAPL 定理的实战应用）

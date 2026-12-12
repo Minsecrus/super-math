@@ -10,13 +10,13 @@
 
 ## 7.1 单子的定义、伴随起源与幺半群本质
 
-### 7.4.1 单子的公理与自函子范畴中的幺半群
+### 7.1.1 单子的公理与自函子范畴中的幺半群
 
 > [!NOTE] 定义 7.1（单子）
 > 范畴 $\mathcal{C}$ 上的一个**单子（monad，早期文献亦称 triple）**是一个三元组 $(T, \eta, \mu)$，包含：
 >
 > - 一个自函子 $T \colon \mathcal{C} \to \mathcal{C}$；
-> - 一个称为**单位（unit）**的自然变换 $\eta \colon \id_{\mathcal{C}} \Rightarrow T$；
+> - 一个称为**单位（unit）**的自然变换 $\eta \colon \mathrm{id}_{\mathcal{C}} \Rightarrow T$；
 > - 一个称为**乘法（multiplication）**的自然变换 $\mu \colon T^2 \Rightarrow T$（其中 $T^2 = T \circ T$），
 >
 > 使得在自函子范畴 $\operatorname{End}(\mathcal{C}) = \operatorname{Fun}(\mathcal{C}, \mathcal{C})$ 中，如下**结合律方图**与**左右单位律三角图**交换：
@@ -36,35 +36,35 @@ flowchart LR
     n0_1 -->|"μ"| n1_1
     n1_0 -->|"μ"| n1_1
     n1_1 -->|"η T"| n1_2
-    n1_1 -->|"\id_T"| n2_2
+    n1_1 -->|"id_T"| n2_2
     n1_2 -->|"μ"| n2_2
     n1_3 -->|"Tη"| n1_2
-    n1_3 -->|"\id_T"| n2_2
+    n1_3 -->|"id_T"| n2_2
 ```
 >
-> 展开到 $\mathcal{C}$ 的任意对象 $X$ 上，即要求 $\mu_X \circ T\mu_X = \mu_X \circ \mu_{TX}$ 且 $\mu_X \circ \eta_{TX} = \id_{TX} = \mu_X \circ T\eta_X$。
+> 展开到 $\mathcal{C}$ 的任意对象 $X$ 上，即要求 $\mu_X \circ T\mu_X = \mu_X \circ \mu_{TX}$ 且 $\mu_X \circ \eta_{TX} = \mathrm{id}_{TX} = \mu_X \circ T\eta_X$。
 
 > **注 7.2（拆解名言：“单子不过是自函子范畴中的幺半群”）**：
 观察定义 7.1 中的三个交换图，它们与抽象幺半群的结合律和单位律如出一辙。为了精确表述这一联系，我们需要**幺半范畴（monoidal category）**的概念（详见第 12 章）：一个配备了双函子（张量积）$\otimes \colon \mathcal{V} \times \mathcal{V} \to \mathcal{V}$、单位对象 $I \in \mathcal{V}$ 以及相容的结合子 $\alpha$、左右单位子 $\lambda, \rho$ 的范畴。在幺半范畴 $(\mathcal{V}, \otimes, I)$ 中，一个**幺半群对象（monoid object）**是三元组 $(M, \mu \colon M \otimes M \to M, \eta \colon I \to M)$，满足：
 
 $$
-\mu \circ (\id_M \otimes \mu) \circ \alpha_{M,M,M} = \mu \circ (\mu \otimes \id_M), \qquad
-\mu \circ (\eta \otimes \id_M) = \lambda_M, \qquad
-\mu \circ (\id_M \otimes \eta) = \rho_M.
+\mu \circ (\mathrm{id}_M \otimes \mu) \circ \alpha_{M,M,M} = \mu \circ (\mu \otimes \mathrm{id}_M), \qquad
+\mu \circ (\eta \otimes \mathrm{id}_M) = \lambda_M, \qquad
+\mu \circ (\mathrm{id}_M \otimes \eta) = \rho_M.
 $$
 
-现在取 $\mathcal{V} = \operatorname{End}(\mathcal{C})$ 为 $\mathcal{C}$ 上全体自函子与自然变换构成的范畴。以**函子复合** $\circ$ 作为张量积（其在自然变换上的双函子作用正是第 3 章的**水平复合**），以恒等自函子 $\id_{\mathcal{C}}$ 作为单位对象 $I$。因为函子复合严格满足结合律与单位律，结合子 $\alpha$ 与单位子 $\lambda, \rho$ 皆为恒等自然变换，故 $(\operatorname{End}(\mathcal{C}), \circ, \id_{\mathcal{C}})$ 是一个**严格幺半范畴**。于是，其中任意一个幺半群对象 $(T, \mu \colon T \circ T \Rightarrow T, \eta \colon \id_{\mathcal{C}} \Rightarrow T)$ **不多不少，恰好就是 $\mathcal{C}$ 上的一个单子**！
+现在取 $\mathcal{V} = \operatorname{End}(\mathcal{C})$ 为 $\mathcal{C}$ 上全体自函子与自然变换构成的范畴。以**函子复合** $\circ$ 作为张量积（其在自然变换上的双函子作用正是第 3 章的**水平复合**），以恒等自函子 $\mathrm{id}_{\mathcal{C}}$ 作为单位对象 $I$。因为函子复合严格满足结合律与单位律，结合子 $\alpha$ 与单位子 $\lambda, \rho$ 皆为恒等自然变换，故 $(\operatorname{End}(\mathcal{C}), \circ, \mathrm{id}_{\mathcal{C}})$ 是一个**严格幺半范畴**。于是，其中任意一个幺半群对象 $(T, \mu \colon T \circ T \Rightarrow T, \eta \colon \mathrm{id}_{\mathcal{C}} \Rightarrow T)$ **不多不少，恰好就是 $\mathcal{C}$ 上的一个单子**！
 
 这正是 Saunders Mac Lane 名言 *“All told, a monad in $X$ is just a monoid in the category of endofunctors of $X$, with product $\times$ replaced by composition of endofunctors and unit set by the identity endofunctor”* 的严格含义。James Iry 曾在戏谑编程语言史中调侃 Philip Wadler 用这句话去安抚被单子吓倒的 Haskell 程序员；只有当读者真正理解了“水平复合即张量积、自然变换即态射”后，才会领悟这句名言并非故弄玄虚，而是高度凝练的结构洞察。
 
-### 7.4.2 从伴随构造单子
+### 7.1.2 从伴随构造单子
 
 > [!IMPORTANT] 定理 7.3（伴随诱导单子）
-> 设 $F \colon \mathcal{C} \to \mathcal{D}$ 与 $U \colon \mathcal{D} \to \mathcal{C}$ 构成一对伴随函子 $F \dashv U$，其单位与余单位分别为 $\eta \colon \id_{\mathcal{C}} \Rightarrow UF$ 和 $\varepsilon \colon FU \Rightarrow \id_{\mathcal{D}}$。则三元组
+> 设 $F \colon \mathcal{C} \to \mathcal{D}$ 与 $U \colon \mathcal{D} \to \mathcal{C}$ 构成一对伴随函子 $F \dashv U$，其单位与余单位分别为 $\eta \colon \mathrm{id}_{\mathcal{C}} \Rightarrow UF$ 和 $\varepsilon \colon FU \Rightarrow \mathrm{id}_{\mathcal{D}}$。则三元组
 >
 > $$
 > T \coloneqq UF \colon \mathcal{C} \to \mathcal{C}, \qquad
-> \eta \colon \id_{\mathcal{C}} \Rightarrow UF, \qquad
+> \eta \colon \mathrm{id}_{\mathcal{C}} \Rightarrow UF, \qquad
 > \mu \coloneqq U\varepsilon F \colon UFUF \Rightarrow UF
 > $$
 >
@@ -72,12 +72,12 @@ $$
 
 **证明.** 我们需要验证 $(UF, \eta, U\varepsilon F)$ 满足定义 7.1 的左右单位律和结合律。对任意对象 $X \in \mathcal{C}$：
 
-1. **左单位律** $\mu_X \circ \eta_{TX} = \id_{TX}$：代入定义，左端为 $U\varepsilon_{FX} \circ \eta_{UFX}$。回忆伴随 $F \dashv U$ 的第二条三角恒等式为 $(U\varepsilon) \circ (\eta U) = \id_U$，将其在对象 $FX \in \mathcal{D}$ 处取值即得
+1. **左单位律** $\mu_X \circ \eta_{TX} = \mathrm{id}_{TX}$：代入定义，左端为 $U\varepsilon_{FX} \circ \eta_{UFX}$。回忆伴随 $F \dashv U$ 的第二条三角恒等式为 $(U\varepsilon) \circ (\eta U) = \mathrm{id}_U$，将其在对象 $FX \in \mathcal{D}$ 处取值即得
   
 $$
-(U\varepsilon F)_X \circ (\eta UF)_X = U\varepsilon_{FX} \circ \eta_{U(FX)} = \id_{UFX} = \id_{TX}.
+(U\varepsilon F)_X \circ (\eta UF)_X = U\varepsilon_{FX} \circ \eta_{U(FX)} = \mathrm{id}_{UFX} = \mathrm{id}_{TX}.
 $$
-2. **右单位律** $\mu_X \circ T\eta_X = \id_{TX}$：代入定义，左端为 $U\varepsilon_{FX} \circ UF\eta_X = U(\varepsilon_{FX} \circ F\eta_X)$。由伴随的第一条三角恒等式 $(\varepsilon F) \circ (F\eta) = \id_F$，括号内等于 $\id_{FX}$，再由 $U$ 的函子性得 $U(\id_{FX}) = \id_{UFX} = \id_{TX}$。
+2. **右单位律** $\mu_X \circ T\eta_X = \mathrm{id}_{TX}$：代入定义，左端为 $U\varepsilon_{FX} \circ UF\eta_X = U(\varepsilon_{FX} \circ F\eta_X)$。由伴随的第一条三角恒等式 $(\varepsilon F) \circ (F\eta) = \mathrm{id}_F$，括号内等于 $\mathrm{id}_{FX}$，再由 $U$ 的函子性得 $U(\mathrm{id}_{FX}) = \mathrm{id}_{UFX} = \mathrm{id}_{TX}$。
 3. **结合律** $\mu_X \circ T\mu_X = \mu_X \circ \mu_{TX}$：写出两边在 $X$ 处的分量，我们需要验证下图交换：
   
 ```mermaid
@@ -92,7 +92,7 @@ flowchart LR
     n1_0 -->|"Uε_FX"| n1_1
 ```
 
-  考虑自然变换 $\varepsilon \colon FU \Rightarrow \id_{\mathcal{D}}$ 在态射 $\varepsilon_{FX} \colon FUFX \to FX$ 处的自然性方图：
+  考虑自然变换 $\varepsilon \colon FU \Rightarrow \mathrm{id}_{\mathcal{D}}$ 在态射 $\varepsilon_{FX} \colon FUFX \to FX$ 处的自然性方图：
   
 ```mermaid
 flowchart LR
@@ -108,11 +108,11 @@ flowchart LR
 
   该方图由 $\varepsilon$ 的自然性自动交换（实质上两条路径都等于水平复合 $\varepsilon * \varepsilon$ 在 $FX$ 处的分量）。对整个方图左施加函子 $U$，即得上面欲证的结合律方图！ $\blacksquare$
 
-### 7.4.3 跨领域核心单子实例
+### 7.1.3 跨领域核心单子实例
 
 #### 例 7.4（数学与计算中的经典单子）
 
-1. **Maybe / 自由带基点集单子**：自由–遗忘伴随 $(-)^+ \dashv U \colon \Set_* \to \mathbf{Set}$ 诱导 $\mathbf{Set}$ 上的单子 $T(A) = A^+ \coloneqq A \sqcup \{*\}$。单位 $\eta_A \colon A \hookrightarrow A^+$ 是自然嵌入；乘法 $\mu_A \colon (A^+)^+ \to A^+$ 在 $A$ 上为恒等，并把两个新加的基点都坍缩到 $A^+$ 的唯一基点 $*$。在计算机科学中这就是处理可能失败计算的 `Maybe`（或 `Option`）单子。
+1. **Maybe / 自由带基点集单子**：自由–遗忘伴随 $(-)^+ \dashv U \colon \mathbf{Set}_* \to \mathbf{Set}$ 诱导 $\mathbf{Set}$ 上的单子 $T(A) = A^+ \coloneqq A \sqcup \{*\}$。单位 $\eta_A \colon A \hookrightarrow A^+$ 是自然嵌入；乘法 $\mu_A \colon (A^+)^+ \to A^+$ 在 $A$ 上为恒等，并把两个新加的基点都坍缩到 $A^+$ 的唯一基点 $*$。在计算机科学中这就是处理可能失败计算的 `Maybe`（或 `Option`）单子。
 2. **列表 / 自由幺半群单子**：伴随 $F \dashv U \colon \mathbf{Mon} \to \mathbf{Set}$ 诱导 $T(A) = \coprod_{n \ge 0} A^n$（有限列表或字符字集合）。$\eta_A(a) = [a]$ 生成单元素列表，$\mu_A \colon T^2 A \to TA$ 将“列表的列表”拼接展平（`concat`）。在“形式运算”的视角下，列表 $[x_1,\dots,x_n]$ 就是非交换形式乘积 $x_1\cdots x_n$，$\mu$ 就是“去掉内层括号”。类似地，自由阿贝尔群伴随诱导 $A \mapsto \mathbb{Z}[A]$，自由 $R$-模伴随诱导有限支撑形式 $R$-线性组合单子 $R[-]$。
 3. **协变幂集单子与概率分布 / Giry 单子**：协变幂集函子 $\mathcal{P} \colon \mathbf{Set} \to \mathbf{Set}$（态射上取像集 $f_*$）以单点集 $\eta_A(a) = \{a\}$ 为单位，以并集 $\mu_A(\mathcal{A}) = \bigcup_{S \in \mathcal{A}} S$ 为乘法（去掉一层花括号）。更进一步，**有限支撑概率分布单子** $\mathcal{D} \colon \mathbf{Set} \to \mathbf{Set}$ 将集合 $X$ 映为 $X$ 上有限支撑概率测度的集合：单位 $\delta_X(x) = \delta_x$ 为 Dirac 确定性分布，乘法 $E_X \colon \mathcal{D}^2 X \to \mathcal{D} X$ 由全概率加权平均给出：
   
@@ -122,14 +122,14 @@ $$
 
   想象口袋里有两枚硬币：一枚均匀（正反各 $1/2$），一枚双面为正（正为 $1$，反为 $0$）；先等概率随机抽一枚硬币再抛掷，这就定义了一个“分布上的分布” $\pi \in \mathcal{D}^2\{\text{正},\text{反}\}$，而乘法 $E$ 算出的正是总分布 $(3/4\text{ 正}, 1/4\text{ 反})$！将其推广到可测空间范畴 $\mathbf{Meas}$ 并用积分 $E(\pi)(A) = \int_{\operatorname{Prob}(X)} p(A)\,d\pi(p)$ 替换求和，便得到著名的 **Giry 单子**。
 4. **Writer（日志/作用）单子与 State（状态）单子**：固定一个加法幺半群 $(M, +, 0)$，函子 $T_M(X) = X \times M$ 以 $\eta_X(x) = (x,0)$、$\mu_X(x,m,n) = (x, m+n)$ 构成单子，单子律直接归结于 $M$ 的幺半群律。另一方面，在 $\mathbf{Set}$（或任意笛卡尔闭范畴）中，固定状态对象 $S$，伴随 $S \times - \dashv (-)^S$ 通过定理 7.3 直接生成**状态单子（State monad）** $T(A) = (S \times A)^S$！
-5. **续延单子、双对偶与 Stone–\v{C}ech 超滤子单子**：对任意固定集合 $S$，逆变伴随 $S^{(-)} \dashv S^{(-)} \colon \mathbf{Set}^{\mathrm{op}} \to \mathbf{Set}$ 诱导**续延单子（continuation monad）** $A \mapsto S^{S^A}$；当 $S = \Omega = \{0,1\}$ 时得双幂集单子 $\mathcal{P}^2$，将其限制在超滤子上即得紧 Hausdorff 空间伴随 $\mathbf{Set} \rightleftarrows \mathbf{Top} \rightleftarrows \mathbf{cHaus}$ 诱导的**超滤子单子** $\beta$；在 $\Vect_k$ 中以基域 $k$ 替代 $S$ 得双对偶单子 $(-)^{**}$。
+5. **续延单子、双对偶与 Stone–\v{C}ech 超滤子单子**：对任意固定集合 $S$，逆变伴随 $S^{(-)} \dashv S^{(-)} \colon \mathbf{Set}^{\mathrm{op}} \to \mathbf{Set}$ 诱导**续延单子（continuation monad）** $A \mapsto S^{S^A}$；当 $S = \Omega = \{0,1\}$ 时得双幂集单子 $\mathcal{P}^2$，将其限制在超滤子上即得紧 Hausdorff 空间伴随 $\mathbf{Set} \rightleftarrows \mathbf{Top} \rightleftarrows \mathbf{cHaus}$ 诱导的**超滤子单子** $\beta$；在 $\mathbf{Vect}_k$ 中以基域 $k$ 替代 $S$ 得双对偶单子 $(-)^{**}$。
 6. **偏序集上的单子 = 闭包算子**：在偏序集 $(P, \le)$ 上，单子是一个保序映射 $T \colon P \to P$，满足扩张性 $p \le Tp$ 与 $T^2 p \le Tp$；由保序与反对称性立得幂等性 $T^2 p = Tp$，即**Moore 闭包算子**（如拓扑闭包 $A \mapsto \overline{A}$、欧氏空间凸包、向量空间线性张成）。推而广之，一般范畴中若 $\mu \colon T^2 \Rightarrow T$ 为自然同构，则称 $T$ 为**幂等单子**（如度量空间 Cauchy 完备化、群的阿贝尔化）。
 
 ## 7.2 从单子重构伴随：Kleisli 范畴与 Eilenberg–Moore 范畴
 
 由定理 7.3，每个伴随都投下一个单子。一个自然而深刻的问题随之而来：**反之，任意给定一个单子 $(T, \eta, \mu)$（例如协变幂集单子或 Giry 单子），是否总存在某个伴随诱导它？** 答案不仅是肯定的，而且在所有诱导 $(T,\eta,\mu)$ 的伴随所构成的范畴中，存在一个**最紧凑的始解（Kleisli 伴随）**和一个**最完备的终解（Eilenberg–Moore 伴随）**。
 
-### 7.4.4 Kleisli 范畴：广义映射与效应复合的舞台
+### 7.2.1 Kleisli 范畴：广义映射与效应复合的舞台
 
 > [!NOTE] 定义 7.5（Kleisli 范畴）
 > 设 $(T, \eta, \mu)$ 为范畴 $\mathcal{C}$ 上的单子。其 **Kleisli 范畴** $\mathcal{C}_T$ 定义如下：
@@ -168,8 +168,8 @@ flowchart LR
 
 $$
 \begin{aligned}
-\eta_Y \circ_{\mathrm{kl}} k &= \mu_Y \circ T(\eta_Y) \circ k = \id_{TY} \circ k = k && \text{（右单位律）}, \\
-k \circ_{\mathrm{kl}} \eta_X &= \mu_Y \circ Tk \circ \eta_X = \mu_Y \circ \eta_{TY} \circ k = \id_{TY} \circ k = k && \text{（$\eta$ 的自然性与左单位律）}.
+\eta_Y \circ_{\mathrm{kl}} k &= \mu_Y \circ T(\eta_Y) \circ k = \mathrm{id}_{TY} \circ k = k && \text{（右单位律）}, \\
+k \circ_{\mathrm{kl}} \eta_X &= \mu_Y \circ Tk \circ \eta_X = \mu_Y \circ \eta_{TY} \circ k = \mathrm{id}_{TY} \circ k = k && \text{（$\eta$ 的自然性与左单位律）}.
 \end{aligned}
 $$
 
@@ -199,11 +199,11 @@ $$
 k \circ_{\mathrm{kl}} F_T(g) = \mu_Y \circ Tk \circ \eta_X \circ g = \mu_Y \circ \eta_{TY} \circ k \circ g = k \circ g;
 $$
 
-对 $h \colon Y \to TZ$（视作 $\mathcal{C}_T$ 中 $Y \rightsquigarrow Z$），$h \circ_{\mathrm{kl}} k = \mu_Z \circ Th \circ k = U_T(h) \circ k$。故双射对 $X, Y$ 均自然，确立 $F_T \dashv U_T$。该伴随的单位正是 $\mathrm{id}^{\mathrm{kl}}_X = \eta_X$；其于 $Y \in \mathcal{C}_T$ 处的余单位 $\varepsilon_Y \colon F_T U_T Y = TY \rightsquigarrow Y$ 对应于 $\id_{TY} \in \mathcal{C}(TY, TY)$，从而诱导的单子乘法为 $U_T(\varepsilon_{F_T X}) = U_T(\id_{TX}) = \mu_X \circ T(\id_{TX}) = \mu_X$。 $\blacksquare$
+对 $h \colon Y \to TZ$（视作 $\mathcal{C}_T$ 中 $Y \rightsquigarrow Z$），$h \circ_{\mathrm{kl}} k = \mu_Z \circ Th \circ k = U_T(h) \circ k$。故双射对 $X, Y$ 均自然，确立 $F_T \dashv U_T$。该伴随的单位正是 $\mathrm{id}^{\mathrm{kl}}_X = \eta_X$；其于 $Y \in \mathcal{C}_T$ 处的余单位 $\varepsilon_Y \colon F_T U_T Y = TY \rightsquigarrow Y$ 对应于 $\mathrm{id}_{TY} \in \mathcal{C}(TY, TY)$，从而诱导的单子乘法为 $U_T(\varepsilon_{F_T X}) = U_T(\mathrm{id}_{TX}) = \mu_X \circ T(\mathrm{id}_{TX}) = \mu_X$。 $\blacksquare$
 
 #### 例 7.7（Kleisli 范畴的统一威力）
 
-- Maybe 单子 $(-)^+$ 的 Kleisli 范畴正是**集合与偏函数范畴** $\Set_\partial$；
+- Maybe 单子 $(-)^+$ 的 Kleisli 范畴正是**集合与偏函数范畴** $\mathbf{Set}_\partial$；
 - 协变幂集单子 $\mathcal{P}$ 的 Kleisli 范畴恰好是**集合与二元关系范畴** $\mathbf{Rel}$，其 Kleisli 复合正是标准的关系合成；
 - 概率分布单子 $\mathcal{D}$ 的 Kleisli 态射是随机转移矩阵 $p(y \mid x)$，其 Kleisli 复合给出概率论中大名鼎鼎的 **Chapman–Kolmogorov 方程**：
   
@@ -214,7 +214,7 @@ $$
   相应地，Giry 单子的 Kleisli 范畴就是可测空间与 Markov 核的范畴，其有限自态射即离散时间 Markov 链！
 - 状态单子 $(S \times -)^S$ 的 Kleisli 态射 $A \to (S \times B)^S$ 经由伴随转置等价于 $A \times S \to B \times S$：读入输入与当前状态，返回输出与更新后的状态。
 
-### 7.4.5 Eilenberg–Moore 范畴：单子的代数
+### 7.2.2 Eilenberg–Moore 范畴：单子的代数
 
 如果说 Kleisli 范畴关注“带修饰的广义映射”，那么 Eilenberg–Moore 范畴则回答另一个核心问题：**哪些对象上能够把 $T$ 所构造的形式表达式真正“求值”回来？** **仿射空间（affine space）**提供了一个极佳的几何引例：仿射空间是“忘记了原点的向量空间”，它不具有一般线性组合，但任意满足 $\sum \lambda_i = 1$ 的形式仿射组合 $\sum \lambda_i a_i \in \mathrm{Aff}_k(A)$ 都可以唯一求值回 $A$ 中；求值映射 $\mathrm{ev}_A \colon \mathrm{Aff}_k(A) \to A$ 需满足单点组合 $1 \cdot a$ 求值为 $a$，且“仿射组合的仿射组合”先分配展开再求值与先分别求值再组合结果一致。抽象出来，这就是 $T$-代数的全部内容！
 
@@ -233,7 +233,7 @@ flowchart LR
     n2_1["A"]
     n2_2["·"]
     n0_0 -->|"η_A"| n0_1
-    n0_0 -->|"\id_A"| n1_1
+    n0_0 -->|"id_A"| n1_1
     n0_1 -->|"a"| n1_1
     n1_1 -->|"Ta"| n1_2
     n1_1 -->|"μ_A"| n2_1
@@ -258,7 +258,7 @@ flowchart LR
 
 #### 例 7.9（常见单子的 Eilenberg–Moore 代数）
 
-- **Maybe 单子 $(-)^+$**：结构映射 $a \colon A \sqcup \{*\} \to A$ 在 $A$ 上必须是恒等（单位律），唯一自由度是指定基点 $a(*) \in A$，且结合律自动成立。故 $\mathbf{Set}^{(-)^+} \cong \Set_*$（带基点集范畴）。
+- **Maybe 单子 $(-)^+$**：结构映射 $a \colon A \sqcup \{*\} \to A$ 在 $A$ 上必须是恒等（单位律），唯一自由度是指定基点 $a(*) \in A$，且结合律自动成立。故 $\mathbf{Set}^{(-)^+} \cong \mathbf{Set}_*$（带基点集范畴）。
 - **自由幺半群（列表）单子 $T(A) = \coprod_{n \ge 0} A^n$**：$a \colon \coprod_{n\ge 0} A^n \to A$ 的 $0$-元分量 $a_0 \colon 1 \to A$ 选出单位元，$2$-元分量 $a_2 \colon A^2 \to A$ 给出二元乘法，结合方图迫使 $a_2(a_2(x,y),z) = a_3(x,y,z) = a_2(x,a_2(y,z))$ 并验证单位律。故 $\mathbf{Set}^T \cong \mathbf{Mon}$！类似地，自由阿贝尔群单子的代数范畴同构于 $\mathbf{Ab}$，$\mathbf{Ab}$ 上单子 $R \otimes_{\mathbb{Z}} -$ 的代数范畴同构于左 $R$-模范畴 ${}_R\mathbf{Mod}$。
 - **Writer（作用）单子 $T_M(A) = M \times A$**：结构映射 $e \colon M \times A \to A$ 记作 $(m,a) \mapsto m \cdot a$，两条代数公理正好写成 $1 \cdot a = a$ 与 $(mn) \cdot a = m \cdot (n \cdot a)$，因此 $\mathbf{Set}^{T_M}$ 恰好是**$M$-集合（带幺半群作用的集合）与等变映射的范畴** $\operatorname{Fun}(\mathbf{B}M, \mathbf{Set})$！
 - **概率分布单子 $\mathcal{D}$**：其代数是可以实际计算有限加权平均的**凸空间**（如闭区间 $[0,1]$ 或向量空间中的任意凸子集，自由代数 $\mathcal{D} X$ 则是以 $X$ 为顶点的单纯形）。
@@ -269,17 +269,17 @@ flowchart LR
 
 **证明.** 首先，$F^T(f) = Tf$ 确为代数同态，因为 $\mu$ 的自然性给出 $Tf \circ \mu_X = \mu_Y \circ T^2 f$。显然 $U^T F^T = T$。我们通过单位与余单位直接确立伴随：
 
-- 取伴随单位为单子单位 $\eta \colon \id_{\mathcal{C}} \Rightarrow T = U^T F^T$；
-- 对任意 $T$-代数 $(A, a)$，注意 $F^T U^T(A, a) = (TA, \mu_A)$，定义余单位分量 $\varepsilon_{(A,a)} \coloneqq a \colon (TA, \mu_A) \to (A, a)$。它是一个 $T$-代数同态（正是定义 7.8 中的结合方图 $a \circ \mu_A = a \circ Ta$），且对任意代数同态 $f \colon (A,a) \to (B,b)$，$f \circ a = b \circ Tf$ 正保证了 $\varepsilon \colon F^T U^T \Rightarrow \id_{\mathcal{C}^T}$ 的自然性！
+- 取伴随单位为单子单位 $\eta \colon \mathrm{id}_{\mathcal{C}} \Rightarrow T = U^T F^T$；
+- 对任意 $T$-代数 $(A, a)$，注意 $F^T U^T(A, a) = (TA, \mu_A)$，定义余单位分量 $\varepsilon_{(A,a)} \coloneqq a \colon (TA, \mu_A) \to (A, a)$。它是一个 $T$-代数同态（正是定义 7.8 中的结合方图 $a \circ \mu_A = a \circ Ta$），且对任意代数同态 $f \colon (A,a) \to (B,b)$，$f \circ a = b \circ Tf$ 正保证了 $\varepsilon \colon F^T U^T \Rightarrow \mathrm{id}_{\mathcal{C}^T}$ 的自然性！
 
 验证两条三角恒等式：
 
-1. 对 $X \in \mathcal{C}$，$\varepsilon_{F^T X} \circ F^T \eta_X = \mu_X \circ T\eta_X = \id_{TX} = \id_{F^T X}$（单子右单位律）；
-2. 对 $(A,a) \in \mathcal{C}^T$，$U^T \varepsilon_{(A,a)} \circ \eta_{U^T(A,a)} = a \circ \eta_A = \id_A = \id_{U^T(A,a)}$（$T$-代数的单位律）。
+1. 对 $X \in \mathcal{C}$，$\varepsilon_{F^T X} \circ F^T \eta_X = \mu_X \circ T\eta_X = \mathrm{id}_{TX} = \mathrm{id}_{F^T X}$（单子右单位律）；
+2. 对 $(A,a) \in \mathcal{C}^T$，$U^T \varepsilon_{(A,a)} \circ \eta_{U^T(A,a)} = a \circ \eta_A = \mathrm{id}_A = \mathrm{id}_{U^T(A,a)}$（$T$-代数的单位律）。
 
 最后，诱导单子的乘法在 $X$ 处的分量为 $U^T(\varepsilon_{F^T X}) = U^T(\mu_X) = \mu_X$，故所诱导单子严格等于 $(T, \eta, \mu)$。 $\blacksquare$
 
-### 7.4.6 伴随分解的万有性：Kleisli 始，Eilenberg–Moore 终
+### 7.2.3 伴随分解的万有性：Kleisli 始，Eilenberg–Moore 终
 
 设 $\mathbf{Adj}_T$ 是由所有诱导 $\mathcal{C}$ 上同一单子 $(T, \eta, \mu)$ 的伴随 $F \dashv U \colon \mathcal{D} \to \mathcal{C}$ 组成的范畴，态射是满足 $KF = F'$ 与 $U'K = U$ 的严格伴随比较函子 $K \colon \mathcal{D} \to \mathcal{D}'$。
 
@@ -317,7 +317,7 @@ J(g \circ_{\mathrm{kl}} f) = \varepsilon_{FZ} \circ F(U\varepsilon_{FZ} \circ UF
 = \varepsilon_{FZ} \circ FU\varepsilon_{FZ} \circ FUFg \circ Ff.
 $$
 
-对态射 $\varepsilon_{FZ} \circ Fg \colon FY \to FZ$ 应用 $\varepsilon \colon FU \Rightarrow \id_{\mathcal{D}}$ 的自然性得 $\varepsilon_{FZ} \circ FU(\varepsilon_{FZ} \circ Fg) = (\varepsilon_{FZ} \circ Fg) \circ \varepsilon_{FY}$，代入上式立得 $J(g \circ_{\mathrm{kl}} f) = (\varepsilon_{FZ} \circ Fg) \circ (\varepsilon_{FY} \circ Ff) = Jg \circ Jf$。显然 $J(\eta_X) = \varepsilon_{FX} \circ F\eta_X = \id_{FX}$，且 $UJ(f) = U\varepsilon_{FY} \circ UFf = \mu_Y \circ Tf = U_T(f)$，$JF_T(h) = \varepsilon_{FY} \circ F(\eta_Y \circ h) = Fh$。
+对态射 $\varepsilon_{FZ} \circ Fg \colon FY \to FZ$ 应用 $\varepsilon \colon FU \Rightarrow \mathrm{id}_{\mathcal{D}}$ 的自然性得 $\varepsilon_{FZ} \circ FU(\varepsilon_{FZ} \circ Fg) = (\varepsilon_{FZ} \circ Fg) \circ \varepsilon_{FY}$，代入上式立得 $J(g \circ_{\mathrm{kl}} f) = (\varepsilon_{FZ} \circ Fg) \circ (\varepsilon_{FY} \circ Ff) = Jg \circ Jf$。显然 $J(\eta_X) = \varepsilon_{FX} \circ F\eta_X = \mathrm{id}_{FX}$，且 $UJ(f) = U\varepsilon_{FY} \circ UFf = \mu_Y \circ Tf = U_T(f)$，$JF_T(h) = \varepsilon_{FY} \circ F(\eta_Y \circ h) = Fh$。
 
 （2）**构造与唯一性（Eilenberg–Moore 端）**：条件 $U^T K = U$ 要求对每个 $D \in \mathcal{D}$，$KD = (UD, a_D)$ 须赋予 $UD$ 一个 $T$-代数结构。因 $K$ 保持余单位（即 $K\varepsilon = \varepsilon^T K$），而 $\varepsilon^T_{(UD, a_D)}$ 的底层态射正是 $a_D$，故唯一可能的选择是
 
@@ -325,13 +325,13 @@ $$
 KD \coloneqq (UD, U\varepsilon_D \colon UFUD \to UD), \qquad K(h \colon D \to D') \coloneqq Uh.
 $$
 
-由第二三角恒等式 $U\varepsilon_D \circ \eta_{UD} = \id_{UD}$ 满足代数单位律；对 $\varepsilon_D$ 施加 $\varepsilon$ 的自然性并左乘 $U$ 得 $U\varepsilon_D \circ UFU\varepsilon_D = U\varepsilon_D \circ U\varepsilon_{FUD} = U\varepsilon_D \circ \mu_{UD}$，满足代数结合律。由 $\varepsilon$ 的自然性，$Uh$ 确为代数同态，且 $KF(X) = (UFX, U\varepsilon_{FX}) = (TX, \mu_X) = F^T(X)$。
+由第二三角恒等式 $U\varepsilon_D \circ \eta_{UD} = \mathrm{id}_{UD}$ 满足代数单位律；对 $\varepsilon_D$ 施加 $\varepsilon$ 的自然性并左乘 $U$ 得 $U\varepsilon_D \circ UFU\varepsilon_D = U\varepsilon_D \circ U\varepsilon_{FUD} = U\varepsilon_D \circ \mu_{UD}$，满足代数结合律。由 $\varepsilon$ 的自然性，$Uh$ 确为代数同态，且 $KF(X) = (UFX, U\varepsilon_{FX}) = (TX, \mu_X) = F^T(X)$。
 
 （3）**全忠实性**：特别取 $\mathcal{D} = \mathcal{C}_T$，比较函子 $\Phi \coloneqq K \circ J \colon \mathcal{C}_T \to \mathcal{C}^T$ 将 $X$ 映为自由代数 $(TX, \mu_X)$。对任意 $X, Y \in \mathcal{C}$，映射 $\Phi_{X,Y} \colon \mathcal{C}_T(X, Y) \to \mathcal{C}^T((TX, \mu_X), (TY, \mu_Y))$ 与伴随转置双射 $\mathcal{C}_T(X, Y) \cong \mathcal{C}(X, TY) \cong \mathcal{C}^T(F^T X, (TY, \mu_Y))$ 交换，因此 $\Phi_{X,Y}$ 是双射，即 $\Phi$ 全忠实。 $\blacksquare$
 
-由此立刻可见：Kleisli 范畴与 Eilenberg–Moore 范畴等价，当且仅当所有 $T$-代数都是自由代数——例如域 $k$ 上每个向量空间都有基（都是自由模），于是自由向量空间单子的 Kleisli 范畴与 $\Vect_k$ 等价；又如 Maybe 单子的 Kleisli 范畴 $\Set_\partial$ 与其代数范畴 $\Set_*$ 等价！
+由此立刻可见：Kleisli 范畴与 Eilenberg–Moore 范畴等价，当且仅当所有 $T$-代数都是自由代数——例如域 $k$ 上每个向量空间都有基（都是自由模），于是自由向量空间单子的 Kleisli 范畴与 $\mathbf{Vect}_k$ 等价；又如 Maybe 单子的 Kleisli 范畴 $\mathbf{Set}_\partial$ 与其代数范畴 $\mathbf{Set}_*$ 等价！
 
-### 7.4.7 单子性与 Beck 单子性定理概览
+### 7.2.4 单子性与 Beck 单子性定理概览
 
 若伴随 $F \dashv U \colon \mathcal{D} \to \mathcal{C}$ 的比较函子 $K \colon \mathcal{D} \to \mathcal{C}^T$ 是**范畴等价**（或同构），则称右伴随 $U$ 是**单子性的（monadic）**（或严格单子性的）。这意味着 $\mathcal{D}$ 完全可以视作 $\mathcal{C}$ 上某种广义代数理论的模型范畴！如何不手算整个 $\mathcal{C}^T$ 就直接判别 $U$ 是否单子性？关键在于观察到任意 $T$-代数 $(A, a)$ 都有一个典范的“自由代数商展示”：
 
@@ -345,7 +345,7 @@ flowchart LR
     n0_1 -->|"a"| n0_2
 ```
 
-在底层范畴 $\mathcal{C}$ 中，这个叉图不仅是一个余等化子，而且带有一组截面（$\eta_A \colon A \to TA$ 与 $\eta_{TA} \colon TA \to T^2 A$）构成**分裂余等化子（split coequalizer）**：即形如 $f, g \colon x \rightrightarrows y$ 与 $h \colon y \to z$ 附带截面 $s \colon z \to y$、$t \colon y \to x$ 满足 $hf=hg$、$hs=\id_z$、$gt=\id_y$、$ft=sh$ 的图。分裂余等化子是**绝对余极限**——任何函子都保持它！
+在底层范畴 $\mathcal{C}$ 中，这个叉图不仅是一个余等化子，而且带有一组截面（$\eta_A \colon A \to TA$ 与 $\eta_{TA} \colon TA \to T^2 A$）构成**分裂余等化子（split coequalizer）**：即形如 $f, g \colon x \rightrightarrows y$ 与 $h \colon y \to z$ 附带截面 $s \colon z \to y$、$t \colon y \to x$ 满足 $hf=hg$、$hs=\mathrm{id}_z$、$gt=\mathrm{id}_y$、$ft=sh$ 的图。分裂余等化子是**绝对余极限**——任何函子都保持它！
 
 若 $\mathcal{D}$ 中平行对 $f, g \colon X \rightrightarrows Y$ 在 $U$ 下的像在 $\mathcal{C}$ 中可扩充为分裂余等化子，称 $(f,g)$ 为 **$U$-分裂对**。Jonathan Beck 在其博士论文中证明了单子论的巅峰准则：
 
@@ -354,16 +354,16 @@ flowchart LR
 
 **证明核心思路.** 必要性由 $U^T \colon \mathcal{C}^T \to \mathcal{C}$ 严格创造 $U^T$-分裂对余等化子这一事实经等价 $K$ 传递即得：由于 $T$ 保持 $\mathcal{C}$ 中的分裂余等化子 $A \rightrightarrows B \xrightarrow{h} C$，故 $Th$ 仍是 $Tf, Tg$ 的余等化子，从而由 $h \circ b$ 的万有性唯一诱导出 $C$ 上的代数结构映射 $c \colon TC \to C$。
 
-充分性：假设 $U$ 创造 $U$-分裂对余等化子，欲构造比较函子 $K \colon \mathcal{D} \to \mathcal{C}^T$ 的拟逆 $L \colon \mathcal{C}^T \to \mathcal{D}$。对自由代数必令 $L(TA, \mu_A) \coloneqq FA$；对一般代数 $(A,a)$，因其在 $\mathcal{C}^T$ 中是典范余等化子，我们把平行对 $Fa, \varepsilon_{FA} \colon FUFA \rightrightarrows FA$ 映到 $\mathcal{D}$ 中——容易验证该对经 $U$ 后恰为 $U$-分裂对 $(Ta, \mu_A)$，故按假设它在 $\mathcal{D}$ 中存在余等化子，定义它为 $L(A,a)$！利用 $U^T$ 严格创造分裂余等化子以及 $\mathcal{D}$ 中每个对象 $D$ 的典范 $U$-分裂余等化子 $FUFUD \rightrightarrows FUD \xrightarrow{\varepsilon_D} D$，立得自然同构 $KL \cong \id_{\mathcal{C}^T}$ 与 $LK \cong \id_{\mathcal{D}}$。 $\blacksquare$
+充分性：假设 $U$ 创造 $U$-分裂对余等化子，欲构造比较函子 $K \colon \mathcal{D} \to \mathcal{C}^T$ 的拟逆 $L \colon \mathcal{C}^T \to \mathcal{D}$。对自由代数必令 $L(TA, \mu_A) \coloneqq FA$；对一般代数 $(A,a)$，因其在 $\mathcal{C}^T$ 中是典范余等化子，我们把平行对 $Fa, \varepsilon_{FA} \colon FUFA \rightrightarrows FA$ 映到 $\mathcal{D}$ 中——容易验证该对经 $U$ 后恰为 $U$-分裂对 $(Ta, \mu_A)$，故按假设它在 $\mathcal{D}$ 中存在余等化子，定义它为 $L(A,a)$！利用 $U^T$ 严格创造分裂余等化子以及 $\mathcal{D}$ 中每个对象 $D$ 的典范 $U$-分裂余等化子 $FUFUD \rightrightarrows FUD \xrightarrow{\varepsilon_D} D$，立得自然同构 $KL \cong \mathrm{id}_{\mathcal{C}^T}$ 与 $LK \cong \mathrm{id}_{\mathcal{D}}$。 $\blacksquare$
 
-凭借 Beck 定理，我们可以统一证明 $\mathbf{Mon}, \mathbf{Grp}, \mathbf{Ab}, \mathbf{Ring}, {}_R\mathbf{Mod}, \Vect_k, \Set_*$ 在 $\mathbf{Set}$ 上皆为单子性的；更为惊人的是，利用 Kuratowski 闭包公理与紧 Hausdorff 空间连续映射必为闭映射的性质，Par\'e 证明了遗忘函子 $U \colon \mathbf{cHaus} \to \mathbf{Set}$ 也是单子性的（其单子正是超滤子单子 $\beta$）！这意味着**紧 Hausdorff 拓扑空间竟然是某种无穷元代数结构**！相反，拓扑空间遗忘函子 $\mathbf{Top} \to \mathbf{Set}$ 和域范畴（甚至没有左伴随）都不是单子性的。
+凭借 Beck 定理，我们可以统一证明 $\mathbf{Mon}, \mathbf{Grp}, \mathbf{Ab}, \mathbf{Ring}, {}_R\mathbf{Mod}, \mathbf{Vect}_k, \mathbf{Set}_*$ 在 $\mathbf{Set}$ 上皆为单子性的；更为惊人的是，利用 Kuratowski 闭包公理与紧 Hausdorff 空间连续映射必为闭映射的性质，Par\'e 证明了遗忘函子 $U \colon \mathbf{cHaus} \to \mathbf{Set}$ 也是单子性的（其单子正是超滤子单子 $\beta$）！这意味着**紧 Hausdorff 拓扑空间竟然是某种无穷元代数结构**！相反，拓扑空间遗忘函子 $\mathbf{Top} \to \mathbf{Set}$ 和域范畴（甚至没有左伴随）都不是单子性的。
 
 ## 7.3 余单子与余代数：上下文计算与动力系统
 
 依据范畴对偶原理，将单子的全部箭头反向，便立刻免费获得余单子（comonad）的完整理论。
 
 > [!NOTE] 定义 7.13（余单子、余 Kleisli 态射与余代数）
-> 范畴 $\mathcal{C}$ 上的**余单子（comonad）**是 $\mathcal{C}^{\mathrm{op}}$ 上的单子，即三元组 $(W, \varepsilon, \delta)$，包含自函子 $W \colon \mathcal{C} \to \mathcal{C}$、**余单位（counit / extract）** $\varepsilon \colon W \Rightarrow \id_{\mathcal{C}}$ 与**余乘法（comultiplication / duplicate）** $\delta \colon W \Rightarrow W^2$，满足余结合律与左右余单位律：
+> 范畴 $\mathcal{C}$ 上的**余单子（comonad）**是 $\mathcal{C}^{\mathrm{op}}$ 上的单子，即三元组 $(W, \varepsilon, \delta)$，包含自函子 $W \colon \mathcal{C} \to \mathcal{C}$、**余单位（counit / extract）** $\varepsilon \colon W \Rightarrow \mathrm{id}_{\mathcal{C}}$ 与**余乘法（comultiplication / duplicate）** $\delta \colon W \Rightarrow W^2$，满足余结合律与左右余单位律：
 >
 > ```mermaid
 flowchart LR
@@ -380,9 +380,9 @@ flowchart LR
     n1_0 -->|"δ W"| n1_1
     n1_2 -->|"ε W"| n1_1
     n1_2 -->|"Wε"| n1_3
-    n2_1 -->|"\id_W"| n1_0
+    n2_1 -->|"id_W"| n1_0
     n2_1 -->|"δ"| n1_1
-    n2_1 -->|"\id_W"| n1_2
+    n2_1 -->|"id_W"| n1_2
 ```
 >
 > 换言之，余单子是严格幺半范畴 $\operatorname{End}(\mathcal{C})$ 中的**余幺半群对象**。
@@ -392,7 +392,7 @@ flowchart LR
 > $$
 > h \circ_{\mathrm{ck}} k \coloneqq h \circ Wk \circ \delta_X \colon WX \to Z.
 > $$
-> - **$W$-余代数（$W$-coalgebra）**是二元组 $(A, i \colon A \to WA)$，满足余单位律 $\varepsilon_A \circ i = \id_A$ 与余结合律 $\delta_A \circ i = Wi \circ i$。
+> - **$W$-余代数（$W$-coalgebra）**是二元组 $(A, i \colon A \to WA)$，满足余单位律 $\varepsilon_A \circ i = \mathrm{id}_A$ 与余结合律 $\delta_A \circ i = Wi \circ i$。
 
 如果说单子模型化了“把纯值放入带效应的容器”（可 `return` 放入，却未必能取出），那么余单子则刻画了**上下文计算（contextual computation）**与**带初始焦点的演化过程**：容器永远预先装满数据，你可以用 $\varepsilon$（`extract`）读取当前焦点的值，却不能凭空构造一个容器；余 Kleisli 态射 $WX \to Y$ 读取整个上下文来计算一个新值，而 $\delta$（`duplicate`）把“聚焦于当前位置的上下文”变成“聚焦于所有可能位置的上下文之上下文”。
 
@@ -449,10 +449,10 @@ flowchart LR
     n1_1 -->|"j"| n1_2
 ```
 
-外围大矩形表明 $j \circ m \colon (I, j) \to (I, j)$ 是始代数到自身的同态。由始对象的唯一性，它必等于恒等态射：$j \circ m = \id_I$。再看左方图的交换性，利用 $F$ 保持复合与恒等，立即算出：
+外围大矩形表明 $j \circ m \colon (I, j) \to (I, j)$ 是始代数到自身的同态。由始对象的唯一性，它必等于恒等态射：$j \circ m = \mathrm{id}_I$。再看左方图的交换性，利用 $F$ 保持复合与恒等，立即算出：
 
 $$
-m \circ j = Fj \circ Fm = F(j \circ m) = F(\id_I) = \id_{FI}.
+m \circ j = Fj \circ Fm = F(j \circ m) = F(\mathrm{id}_I) = \mathrm{id}_{FI}.
 $$
 
 因此 $m$ 是 $j$ 的双边逆，$j \colon FI \xrightarrow{\cong} I$ 为同构！对偶情形只需在 $\mathcal{C}^{\mathrm{op}}$ 中应用上述结果。 $\blacksquare$
@@ -568,7 +568,7 @@ const cataRing = <A>(alg: (r: RingF<A>) => A) =>
 ——
 
 > [!WARNING] 单子代数 vs $F$-代数，以及 $\mathbf{Hask}$ 中的不动点幻觉
-> 1. **切勿混淆“单子 $T$-代数”与“自函子 $F$-代数”**：两者都以映射 $FA \to A$ 出现，但 $T$-代数必须服从 $a \circ \eta_A = \id_A$ 与 $a \circ \mu_A = a \circ Ta$，刻画的是带有等式公理（如结合律、交换律）的代数系统；而一般自函子的 $F$-代数不带任何等式约束，刻画的是自由语法树与递归数据结构。前者对应 Eilenberg–Moore 范畴与 Beck 单子性，后者对应始代数、Lambek 引理与 `cata`/`ana`。
+> 1. **切勿混淆“单子 $T$-代数”与“自函子 $F$-代数”**：两者都以映射 $FA \to A$ 出现，但 $T$-代数必须服从 $a \circ \eta_A = \mathrm{id}_A$ 与 $a \circ \mu_A = a \circ Ta$，刻画的是带有等式公理（如结合律、交换律）的代数系统；而一般自函子的 $F$-代数不带任何等式约束，刻画的是自由语法树与递归数据结构。前者对应 Eilenberg–Moore 范畴与 Beck 单子性，后者对应始代数、Lambek 引理与 `cata`/`ana`。
 > 2. **最小不动点 $\mu F$ 与最大不动点 $\nu F$ 的混同**：在集合范畴 $\mathbf{Set}$ 中，$F_E(X) = 1 + E \times X$ 的始代数 $\mu F_E$ 是*有限*列表，而终余代数 $\nu F_E$ 是*有限或无限*列表，两者绝不同构！在惰性求值的 Haskell 中，由于每个类型都包含发散值 $\bot$，最小与最大不动点在同一个 `Fix f` 中重合了。在做严谨语义推理（或使用 Agda/Coq 等全函数依赖类型语言）时，必须严格区分归纳（`data`）与共归纳（`codata`）。
 > 3. **右伴随未必是单子性的**：许多自由–遗忘伴随（如 $\mathbf{Top} \to \mathbf{Set}$，或偏序集遗忘函子 $\mathbf{Pos} \to \mathbf{Set}$）虽然存在左伴随，但并非单子性的——因为单子性函子必然反映同构，而双射连续映射或双射保序映射未必是同构！
 

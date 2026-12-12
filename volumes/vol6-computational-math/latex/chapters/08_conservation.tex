@@ -78,7 +78,7 @@
 \end{align*}
 令 $\Delta t \to 0$，上极限不超过 $(K_T+M_T)\varepsilon$；由 $\varepsilon$ 任意性即得收敛。
 
-（$\Rightarrow$：收敛 $\implies$ 稳定）采用反证法，借助卷二中的 Banach--Steinhaus 一致有界性原理。若格式不稳定，则存在序列 $\Delta t_k \to 0$ 与整数 $n_k \ge 0$ 满足 $0 \le t_k := n_k \Delta t_k \le T$，而算子范数 $\|C_{\Delta t_k}^{n_k}\| \to \infty$。由于闭区间 $[0,T]$ 紧致，抽取子列（仍记为原指标）使 $t_k \to t_* \in [0,T]$。然而由格式收敛性，对\emph{每一个}固定向量 $u_0 \in X$，均有
+（$\Rightarrow$：收敛 $\implies$ 稳定）采用反证法，借助卷二·第~11 章中的 Banach--Steinhaus 一致有界性原理。若格式不稳定，则存在序列 $\Delta t_k \to 0$ 与整数 $n_k \ge 0$ 满足 $0 \le t_k := n_k \Delta t_k \le T$，而算子范数 $\|C_{\Delta t_k}^{n_k}\| \to \infty$。由于闭区间 $[0,T]$ 紧致，抽取子列（仍记为原指标）使 $t_k \to t_* \in [0,T]$。然而由格式收敛性，对\emph{每一个}固定向量 $u_0 \in X$，均有
 \[
   \lim_{k\to\infty} C_{\Delta t_k}^{n_k} u_0 = E(t_*) u_0,
 \]
@@ -323,7 +323,7 @@
 Lax--Wendroff 定理~\ref{thm:ch8-lax-wendroff-weak} 保证了守恒格式的极限是弱解，但弱解并不唯一！为了从无穷多弱解中挑选出与黏性极限 $u_t + f(u)_x = \varepsilon u_{xx}$（$\varepsilon\to 0^+$）一致的唯一物理\term{熵解}，必须引入热力学第二定律的数学对应——凸熵不等式。
 
 \begin{definition}[凸熵对、Lax 熵条件与稀疏波]\label{def:ch8-entropy-rarefaction}\idxtarget{idx:ch8-entropy-flux}\idxtarget{idx:ch8-rarefaction-wave}
-称光滑函数对 $(\eta, q)$ 为守恒律 \eqref{eq:ch8-cons-law} 的\term{凸熵对}（convex entropy pair），若 $\eta''(u) > 0$ 且\term{熵通量} $q$ 满足相容关系 $q'(u) = \eta'(u) f'(u)$。
+称光滑函数对 $(\eta, q)$ 为守恒律 \eqref{eq:ch8-cons-law} 的\term{凸熵对}（convex entropy pair），若 $\eta''(u) > 0$ 且\term{熵通量} $q$ 满足相容关系 $q'(u) = \eta'(u) f'(u)$（本节侧重严格凸光滑熵 $\eta''>0$，与卷二·第~17 章一般凸熵 $\eta''\ge 0$ 及 Kruzhkov 熵族完全衔接）。
 \begin{enumerate}
   \item 弱解 $u$ 称为\term{熵解}（entropy solution），若对任意凸熵对 $(\eta, q)$ 与任意非负测试函数 $0 \le \varphi \in C_c^\infty(\R\times(0,\infty))$，在分布意义下成立\term{熵不等式} $\partial_t \eta(u) + \partial_x q(u) \le 0$，即
   \begin{equation}\label{eq:ch8-entropy-ineq}
@@ -628,8 +628,8 @@ MUSCL   L1=3.2171e-03 TV=1.500
 \begin{masterbox}[多维视角与跨卷贯通：守恒、单调性与物理因果的离散统一]
 本章揭示的离散守恒律结构与全书各卷脉络深刻共鸣：
 \begin{enumerate}
-  \item \textbf{分析与泛函接口}：Lax--Richtmyer 等价定理是卷二 Banach--Steinhaus 一致有界性原理在数值偏微分方程中的典范应用；而双曲熵解的唯一性与总变差紧致性直接呼应卷二关于弱解、分布导数与有界变差函数空间的理论。
-  \item \textbf{常微与图论接口}：抛物型隐式格式的 A/L 稳定性与第~7 章刚性常微分方程的绝对稳定域同源；有限体积中“共享界面通量正负抵消”的代数恒等式，与卷五图论中的有向关联矩阵散度结构完全同构。
+  \item \textbf{分析与泛函接口}：Lax--Richtmyer 等价定理是卷二·第~11 章 Banach--Steinhaus 一致有界性原理在数值偏微分方程中的典范应用；而双曲熵解的唯一性与总变差紧致性直接呼应卷二·第~5、15、17 章关于有界变差函数、分布导数与双曲守恒律弱解的理论。
+  \item \textbf{常微与图论接口}：抛物型隐式格式的 A/L 稳定性与第~7 章刚性常微分方程的绝对稳定域同源；有限体积中“共享界面通量正负抵消”的代数恒等式，与卷五·第~6 章图论中的有向关联矩阵散度结构完全同构。
   \item \textbf{后续章节接口}：下一章（第~9 章）将转向椭圆与抛物问题的变分弱形式与有限元/间断 Galerkin 离散，其中间断 Galerkin 正是通过在本章的单元界面上引入数值通量，把有限元的高阶局部逼近与有限体积的守恒激波捕捉融为一体。
 \end{enumerate}
 \end{masterbox}

@@ -7,7 +7,7 @@
 
 ## 5.1 符号测度、Radon–Nikodym 分解、$\mathrm{BV}$ 与 Lebesgue 微分
 
-### 5.4.1 符号测度、全变差与 Hahn–Jordan 分解
+### 5.1.1 符号测度、全变差与 Hahn–Jordan 分解
 
 > [!NOTE] 定义 5.1（符号测度、正负集与全变差）
 > 设 $(X, \mathcal{F})$ 为可测空间。映射 $\nu : \mathcal{F} \to [-\infty, \infty]$ 称为**符号测度（signed measure）**，若满足：
@@ -41,7 +41,7 @@
 
   **(2) Jordan 分解与全变差**。定义 $\nu^+(E) \coloneqq \nu(E \cap P)$ 与 $\nu^-(E) \coloneqq -\nu(E \cap N)$，显然 $\nu^+, \nu^-$ 为正测度、$\nu^+ \perp \nu^-$、$\nu = \nu^+ - \nu^-$。若另有 $\nu = \lambda_1 - \lambda_2$ 且 $\lambda_1 \perp \lambda_2$（支集分划 $X = A \sqcup B$），则 $A$ 为正集、$B$ 为负集，由 Hahn 分解唯一性得 $\lambda_1 = \nu^+, \lambda_2 = \nu^-$。最后，对 $E$ 的任意分划 $E = \bigsqcup E_j$ 有 $\sum |\nu(E_j)| \le \sum (\nu^+(E_j) + \nu^-(E_j)) = \nu^+(E) + \nu^-(E)$，且在分划 $\{E \cap P,\, E \cap N\}$ 上取等，故 $|\nu| = \nu^+ + \nu^-$。 $\blacksquare$
 
-### 5.4.2 绝对连续性与 Radon–Nikodym–Lebesgue 分解
+### 5.1.2 绝对连续性与 Radon–Nikodym–Lebesgue 分解
 
 > [!NOTE] 定义 5.3（绝对连续与奇异）
 > 设 $\mu$ 为 $(X, \mathcal{F})$ 上的正测度，$\nu$ 为符号（或复）测度。称 $\nu$ 关于 $\mu$ **绝对连续（absolutely continuous）**，记作 $\nu \ll \mu$，若对一切 $E \in \mathcal{F}$ 满足 $\mu(E) = 0 \implies \nu(E) = 0$。当 $\nu$ 为有限符号测度时，$\nu \ll \mu$ 等价于“$\varepsilon$-$\delta$ 刻画”：$\forall \varepsilon > 0,\; \exists \delta > 0$ 使 $\mu(E) < \delta \implies |\nu|(E) < \varepsilon$。称 $\nu \perp \mu$，若 $|\nu| \perp \mu$。
@@ -68,11 +68,10 @@ $$
   故 $L$ 是 $H$ 上的连续线性泛函。由 Hilbert 空间 Riesz 表示定理（见第 12 章；也可直接向闭子空间 $\ker L$ 作正交投影得到，无循环依赖），存在唯一 $h \in L^2(\lambda)$ 使
   
 $$
-
-    \int_X g\,\mathrm{d}\nu = \int_X g h\,\mathrm{d}\lambda = \int_X g h\,\mathrm{d}\mu + \int_X g h\,\mathrm{d}\nu, \qquad \forall g \in L^2(\lambda).
+\int_X g\,\mathrm{d}\nu = \int_X g h\,\mathrm{d}\lambda = \int_X g h\,\mathrm{d}\mu + \int_X g h\,\mathrm{d}\nu, \qquad \forall g \in L^2(\lambda). \tag{5.1}
 $$
 
-  **第二步（截断估计 $0 \le h \le 1$）**。在 (定理 5.4) 中取 $g = \mathbf{1}_E$，得 $0 \le \int_E h\,\mathrm{d}\lambda = \nu(E) \le \lambda(E)$ 对一切 $E \in \mathcal{F}$ 成立。取 $E = \{h < 0\}$ 与 $E = \{h > 1\}$ 立即推出 $\lambda(\{h < 0\}) = \lambda(\{h > 1\}) = 0$。在 $\lambda$-零测集上修正 $h$，不妨设 $0 \le h(x) \le 1$ 处处成立。
+  **第二步（截断估计 $0 \le h \le 1$）**。在 (5.1) 中取 $g = \mathbf{1}_E$，得 $0 \le \int_E h\,\mathrm{d}\lambda = \nu(E) \le \lambda(E)$ 对一切 $E \in \mathcal{F}$ 成立。取 $E = \{h < 0\}$ 与 $E = \{h > 1\}$ 立即推出 $\lambda(\{h < 0\}) = \lambda(\{h > 1\}) = 0$。在 $\lambda$-零测集上修正 $h$，不妨设 $0 \le h(x) \le 1$ 处处成立。
 
   **第三步（分离奇异部与绝对连续部）**。令
   
@@ -80,7 +79,7 @@ $$
 A \coloneqq \{x \in X \mid 0 \le h(x) < 1\}, \qquad B \coloneqq \{x \in X \mid h(x) = 1\}.
 $$
 
-  将 (定理 5.4) 改写为 $\int_X g(1 - h)\,\mathrm{d}\nu = \int_X g h\,\mathrm{d}\mu$（对一切有界可测函数 $g$ 成立）。首先取 $g = \mathbf{1}_B$，左端为 $0$ 而右端为 $\mu(B)$，故 $\mu(B) = 0$。定义 $\nu_s(E) \coloneqq \nu(E \cap B)$ 与 $\nu_a(E) \coloneqq \nu(E \cap A)$，立得 $\nu = \nu_a + \nu_s$ 且 $\nu_s \perp \mu$。
+  将 (5.1) 改写为 $\int_X g(1 - h)\,\mathrm{d}\nu = \int_X g h\,\mathrm{d}\mu$（对一切有界可测函数 $g$ 成立）。首先取 $g = \mathbf{1}_B$，左端为 $0$ 而右端为 $\mu(B)$，故 $\mu(B) = 0$。定义 $\nu_s(E) \coloneqq \nu(E \cap B)$ 与 $\nu_a(E) \coloneqq \nu(E \cap A)$，立得 $\nu = \nu_a + \nu_s$ 且 $\nu_s \perp \mu$。
 
   其次，对任意 $E \in \mathcal{F}$ 与整数 $N \ge 1$，取有界可测函数 $g_N \coloneqq \mathbf{1}_E \sum_{k=0}^{N-1} h^k$ 代入上式，利用裂项 $(1-h)\sum_{k=0}^{N-1} h^k = 1 - h^N$ 得
   
@@ -98,7 +97,7 @@ $$
 
   **第四步（唯一性）**。若另有分解 $\nu = \tilde{\nu}_a + \tilde{\nu}_s$，则 $\nu_a - \tilde{\nu}_a = \tilde{\nu}_s - \nu_s$ 同时绝对连续且奇异于 $\mu$，必恒为零；若 $\int_E f\,\mathrm{d}\mu = \int_E \tilde{f}\,\mathrm{d}\mu$ 对一切 $E$ 成立，取 $E = \{f > \tilde{f}\}$ 与 $\{f < \tilde{f}\}$ 即得 $f = \tilde{f}$ $\mu$-a.e.。 $\blacksquare$
 
-### 5.4.3 一维 $\mathrm{BV}([a, b])$、Lebesgue 微分与奇异连续 Cantor 测度
+### 5.1.3 一维 $\mathrm{BV}([a, b])$、Lebesgue 微分与奇异连续 Cantor 测度
 
 对函数 $F : [a, b] \to \mathbb{R}$，定义其在 $[a, b]$ 上的**全变差**为对一切分划 $a = t_0 < t_1 < \cdots < t_m = b$ 取上确界：
 
@@ -144,7 +143,7 @@ $$
 
 在 $\mathbb{R}^n$ 中，一条光滑曲线、一张二维曲面或一个分形尘埃的 $n$ 维 Lebesgue 测度全都是 $0$。几何测度论（GMT）用**连续参数 $s \ge 0$ 维的 Hausdorff 测度**在不同维数上刻画其几何测度。
 
-### 5.4.4 度量外测度、Hausdorff 测度与分形维数
+### 5.2.1 度量外测度、Hausdorff 测度与分形维数
 
 在度量空间 $(X, d)$ 上，称外测度 $\mu^*$ 为**度量外测度**，若只要 $\operatorname{dist}(A, B) > 0$ 就有 $\mu^*(A \cup B) = \mu^*(A) + \mu^*(B)$。Carathéodory 度量判准指出：**任何度量外测度自动使一切 Borel 集 $\mu^*$-可测**（即 $\mathcal{B}(X) \subseteq \mathcal{M}(\mu^*)$）。
 
@@ -198,7 +197,7 @@ $$
 
     从而 $\mathcal{H}^s(\mathcal{C}) \ge \frac{\omega_s}{4 \cdot 2^s} > 0$。结合上下界，严格证得 $\dim_{\mathcal{H}}(\mathcal{C}) = \frac{\ln 2}{\ln 3} \approx 0.630930$。
 
-### 5.4.5 Rademacher 定理、面积公式与余面积公式
+### 5.2.2 Rademacher 定理、面积公式与余面积公式
 
 微积分换元公式要求映射 $C^1$ 光滑，而几何测度论将适用范围推广至**Lipschitz 映射**（$|f(x) - f(y)| \le L |x - y|$），其奠基石便是 Rademacher 定理。
 
@@ -251,7 +250,7 @@ $$
 
 在余面积公式中取 $f(x) = |x|$（$|\nabla f| = 1$），即可得到 $\mathbb{R}^n$ 的**极坐标积分公式** $\int_{\mathbb{R}^n} g\,\mathrm{d} x = \int_0^\infty (\int_{\partial B_r(0)} g\,\mathrm{d}\mathcal{H}^{n-1})\,\mathrm{d} r$。
 
-### 5.4.6 高维 $\mathrm{BV}(\Omega)$、有限周长集与等周不等式
+### 5.2.3 高维 $\mathrm{BV}(\Omega)$、有限周长集与等周不等式
 
 如何为边界高度锯齿化甚至处处不光滑的区域定义“周长”？Caccioppoli 与 De Giorgi 的方法是**利用分部积分对偶定义分布意义下的全变差**。
 

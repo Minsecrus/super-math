@@ -373,7 +373,7 @@
   \]
   它满足泛性质：若 $A$ 是结合 $k$-代数，线性映射 $f\colon V \to A$ 满足 $f(v)^2 = q(v)\cdot 1$，则 $f$ 唯一延拓为代数同态 $\Cliff(V, q) \to A$。
 \end{definition}
-在 $\Cliff(V, q)$ 中，$uv + vu = q(u+v) - q(u) - q(v) = 2\beta(u, v)$，于是正交向量反交换。$q = 0$ 时 $\Cliff(V, 0) = \bigwedge V$，一般的 $\Cliff(V,q)$ 可看作外代数的形变。定义关系 $v \otimes v - q(v)$ 位于偶次部分，故理想对 $T(V) = T^{\mathrm{even}} \oplus T^{\mathrm{odd}}$ 齐次，得到 $\Z/2$-分次 $\Cliff = \Cliff^0 \oplus \Cliff^1$，$\Cliff^a\Cliff^b \subseteq \Cliff^{a+b}$。
+在 $\Cliff(V, q)$ 中，$uv + vu = q(u+v) - q(u) - q(v) = 2\beta(u, v)$，于是正交向量反交换（在黎曼与旋量几何中，如卷四·第~16 章，常取 $q = -g$ 使 $v \cdot w + w \cdot v = -2g(v, w)$）。$q = 0$ 时 $\Cliff(V, 0) = \bigwedge V$，一般的 $\Cliff(V,q)$ 可看作外代数的形变。定义关系 $v \otimes v - q(v)$ 位于偶次部分，故理想对 $T(V) = T^{\mathrm{even}} \oplus T^{\mathrm{odd}}$ 齐次，得到 $\Z/2$-分次 $\Cliff = \Cliff^0 \oplus \Cliff^1$，$\Cliff^a\Cliff^b \subseteq \Cliff^{a+b}$。
 \begin{theorem}[Clifford 代数的基]\label{thm:ch1-clifford-basis}
   设 $e_1, \dots, e_n$ 是 $(V, q)$ 的正交基（$\Char k \ne 2$ 时由定理~\ref{thm:ch1-orthogonal-basis} 存在），$a_i = q(e_i)$。则 $\{e_I = e_{i_1}\cdots e_{i_j} : i_1 < \dots < i_j\}$（$e_\varnothing = 1$）是 $\Cliff(V, q)$ 的基。特别地 $\dim\Cliff(V, q) = 2^n$，$V \to \Cliff(V,q)$ 单射，$\dim\Cliff^0 = \dim\Cliff^1 = 2^{n-1}$（$n \ge 1$）。
 \end{theorem}

@@ -263,7 +263,7 @@ Chern--Weil 同态落于实系数的 de Rham 上同调 $H^{2\bullet}_{\dR}(M)\co
 \begin{equation}\label{eq:ch16-clifford-rel}
   v\cdot w + w\cdot v = -2g(v,w)\cdot 1, \qquad \forall v,w\in V
 \end{equation}
-约束的泛结合实代数。由泛性质，$v\mapsto -v$ 延拓为对合自同构 $\alpha\colon \Cliff_n\to\Cliff_n$，给出 $\Z/2$-分次 $\Cliff_n = \Cliff_n^0 \oplus \Cliff_n^1$；反序映射 $(u_1\cdots u_k)^\flat := u_k\cdots u_1$ 为反对合自同构；复合得伴随 $x^\dagger := \alpha(x^\flat)$。
+约束的泛结合实代数——即取卷三·第~1 章（定义 1.45）中的二次型 $q=-g$，几何记号 $\Cliff(V,g)$ 对应代数记号 $\Cliff(V,-g)$。由泛性质，$v\mapsto -v$ 延拓为对合自同构 $\alpha\colon \Cliff_n\to\Cliff_n$，给出 $\Z/2$-分次 $\Cliff_n = \Cliff_n^0 \oplus \Cliff_n^1$；反序映射 $(u_1\cdots u_k)^\flat := u_k\cdots u_1$ 为反对合自同构（对应卷三·第~1 章的反自同构 $t$）；复合得伴随 $x^\dagger := \alpha(x^\flat)$。
 
 \begin{definition}[$\Pin(n)$ 群与 $\Spin(n)$ 群]\label{def:ch16-pin-spin}
 \idxtarget{idx:ch16-spin-group}%
@@ -283,13 +283,9 @@ $\Cliff_n$ 中由全体单位向量 $u\in S^{n-1}\subset V$（满足 $u^2 = -1$�
 \end{proposition}
 
 \begin{proof}
-对单位向量 $u\in S^{n-1}$ 有 $\alpha(u) = -u = u^{-1}$，按 \eqref{eq:ch16-clifford-rel} 对任意 $v\in V$ 计算：
-\[
-  \lambda(u)(v) = (-u)v(-u) = uvu = (-vu - 2g(u,v))u = v - 2g(u,v)u = R_u(v),
-\]
-这正是关于超平面 $u^\perp$ 的正交反射 $R_u\in\Orth(n)$！因 $\lambda$ 是群同态，故 $\lambda(u_1\cdots u_k) = R_{u_1}\circ\cdots\circ R_{u_k}\in\Orth(n)$；由 Cartan--Dieudonn\'e 定理（任意正交变换为有限个反射之积），$\lambda\colon\Pin(n)\to\Orth(n)$ 满射。由于 $\det R_u = -1$，偶数个反射恰构成 $\SO(n)$，故 $\lambda(\Spin(n))=\SO(n)$。
+本节采用扭转伴随 $\lambda(a)(v)=\alpha(a)va^{-1}$ 与伴随 $\dagger$（对应卷三·第~1 章的未扭转共轭 $ava^{-1}$ 与反自同构 $t$），以便将卷三·第~1 章（引理 1.48 与定理 1.49）的构造统一延拓至含奇反射的 $\Pin(n)$。对单位向量 $u\in S^{n-1}$，因 $\alpha(u) = -u = u^{-1}$，由卷三·第~1 章（引理 1.48）立得 $\lambda(u)(v) = (-u)v(-u) = -u v u^{-1} = R_u(v)$，正是关于超平面 $u^\perp$ 的正交反射 $R_u\in\Orth(n)$（且对任意 $a=u_1\cdots u_k\in\Pin(n)$ 均有 $a^\dagger a = (-u_k)\cdots(-u_1)u_1\cdots u_k = 1$）。由 Cartan--Dieudonn\'e 定理（任意正交变换为有限个反射之积），$\lambda\colon\Pin(n)\to\Orth(n)$ 满射；又因 $\det R_u = -1$，偶数个反射恰构成 $\SO(n)$，故 $\lambda(\Spin(n)) = \SO(n)$。
 
-最后定 $\ker\lambda$：设 $a = a_0 + a_1\in\ker\lambda$（$a_j\in\Cliff_n^j$），则对一切正交基向量 $e_i$ 有 $(a_0-a_1)e_i = e_i(a_0+a_1)$，等价于 $a_0 e_i = e_i a_0$ 且 $a_1 e_i = -e_i a_1$。将 $a_0$ 写成 $a_0 = b + e_i c$（$b\in\Cliff_n^0,\, c\in\Cliff_n^1$ 皆不含 $e_i$），因 $e_i b = b e_i$ 而 $e_i c = -c e_i$，由 $a_0 e_i = e_i a_0$ 得 $c=0$，遍历所有 $i$ 即知 $a_0 = c_0\cdot 1$（$c_0\in\R$）；同理写 $a_1 = d + e_i f$（$d$ 奇、$f$ 偶皆不含 $e_i$），由 $a_1 e_i = -e_i a_1$ 得 $f=0$，故 $a_1$ 不含任何 $e_i$ 从而 $a_1 = 0$。于是 $a = c_0\cdot 1$。再对 $a = u_1\cdots u_k$ 计算 $a^\dagger a = (-u_k)\cdots(-u_1)u_1\cdots u_k = 1$（因 $(-u_j)u_j = 1$），得 $c_0^2 = 1$，故 $c_0 = \pm 1$，即 $\ker\lambda = \{\pm 1\}\subset\Spin(n)$。
+对于核 $\ker\lambda$：任取 $a = u_1\cdots u_k\in\ker\lambda\subset\Pin(n)$，由 $\det\lambda(a) = (-1)^k = 1$ 迫使 $k$ 为偶数，从而 $a\in\Spin(n)\subset\Cliff_n^0$。在偶部 $\Spin(n)$ 上，$\alpha(a)=a$ 且 $a^\dagger = a^\flat = t(a)$，故 $\lambda|_{\Spin(n)}$ 与卷三·第~1 章（定理 1.49）中的未扭转共轭完全重合，直接得出 $\ker\lambda = \{\pm 1\}\subset\Spin(n)$。
 \end{proof}
 
 \begin{theorem}[$\Spin(n)$ 的连通性、单连通性与低维同构]\label{thm:ch16-spin-simply-connected}
@@ -312,7 +308,7 @@ $\Cliff_n$ 中由全体单位向量 $u\in S^{n-1}\subset V$（满足 $u^2 = -1$�
 \]
 因 $n-1\ge 3$，有 $\pi_2(S^{n-1}) = \pi_1(S^{n-1}) = 0$，由归纳法即得 $\pi_1(\SO(n))\cong\pi_1(\SO(3))\cong\Z/2$。既然 $\Spin(n)$ 是 $\SO(n)$ 的连通二重覆叠，覆盖空间理论推出 $\pi_1(\Spin(n)) = 0$。
 
-对低维同构：$n=2$ 时 $\gamma(t) = \cos t + \sin t\,e_1 e_2\mapsto e^{it}$ 给出 $\Spin(2)\cong\U(1)$（且 $\lambda$ 为 $z\mapsto z^2$）；$n=3$ 时 $\Spin(3)\cong S^3\cong\SU(2)$；$n=4$ 时，体积元 $\omega = e_1 e_2 e_3 e_4$ 满足 $\omega^2 = 1$ 且在 $\Cliff_4^0$ 中中心，从而投影算子 $p_\pm = \frac{1}{2}(1\pm\omega)$ 把 $\Cliff_4^0$ 分裂为 $\Hyp\oplus\Hyp$，进而给出 $\Spin(4)\cong\Sp(1)\times\Sp(1)\cong\SU(2)\times\SU(2)$。
+对低维同构：$n=2$ 与 $n=3$ 时的 $\Spin(2)\cong\U(1)$（$\gamma(t)\mapsto e^{it}$，$\lambda$ 为 $z\mapsto z^2$）及 $\Spin(3)\cong S^3\cong\SU(2)$ 衔接卷三·第~1 章（定理 1.49）的构造；$n=4$ 时，体积元 $\omega = e_1 e_2 e_3 e_4$ 满足 $\omega^2 = 1$ 且在 $\Cliff_4^0$ 中中心，从而投影算子 $p_\pm = \frac{1}{2}(1\pm\omega)$ 把 $\Cliff_4^0$ 分裂为 $\Hyp\oplus\Hyp$，进而给出 $\Spin(4)\cong\Sp(1)\times\Sp(1)\cong\SU(2)\times\SU(2)$。
 \end{proof}
 
 \begin{definition}[$\Spin$ 结构与 $\Spinc$ 结构]\label{def:ch16-spin-spinc}

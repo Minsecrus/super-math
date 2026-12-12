@@ -93,7 +93,7 @@
   = \frac{70}{121}.
 \]
 
-现用策略梯度定理 \eqref{eq:ch14-pg} 逐项验证。记检修为动作 $a_1$、运行至停机为动作 $a_0$，其对数策略导数为 $\partial_\theta \ln\pi_\theta(a_1\mid s_0) = 1-p$ 与 $\partial_\theta \ln\pi_\theta(a_0\mid s_0) = -p$。在 $\theta=0$ 处，两动作的 $q$ 值为 $q^\pi(s_0,a_1) = 1 + 0.9\cdot\frac{40}{11} = \frac{47}{11}$ 与 $q^\pi(s_0,a_0) = 3 = \frac{33}{11}$，故单次访问 $s_0$ 的得分贡献为
+现用定理~\ref{thm:ch14-pg} 的式~\eqref{eq:ch14-pg} 逐项验证。记检修为动作 $a_1$、运行至停机为动作 $a_0$，其对数策略导数为 $\partial_\theta \ln\pi_\theta(a_1\mid s_0) = 1-p$ 与 $\partial_\theta \ln\pi_\theta(a_0\mid s_0) = -p$。在 $\theta=0$ 处，两动作的 $q$ 值为 $q^\pi(s_0,a_1) = 1 + 0.9\cdot\frac{40}{11} = \frac{47}{11}$ 与 $q^\pi(s_0,a_0) = 3 = \frac{33}{11}$，故单次访问 $s_0$ 的得分贡献为
 \[
   p(1-p)\bigl(q^\pi(s_0,a_1) - q^\pi(s_0,a_0)\bigr)
   = \frac{1}{4}\cdot\frac{14}{11} = \frac{7}{22}.

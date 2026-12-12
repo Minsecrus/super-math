@@ -109,8 +109,8 @@ $$
 由命题 9.3 立即得到 $n$ 维环面 $\pi_1(T^n)\cong{\mathbb{Z}}^n$，特别地 $\pi_1(T^2)\cong{\mathbb{Z}}\oplus{\mathbb{Z}}$。定理 9.6 还直接给出三个经典应用：
 
 > [!IMPORTANT] 推论 9.7（代数基本定理、二维 Brouwer 与 Borsuk–Ulam 定理）
-> 1. **代数基本定理**：任意非常数复系数多项式 $P(z)=z^n+a_1 z^{n-1}+\cdots+a_n$（$n\ge 1$）在 ${\mathbb{C}}$ 中必有零点。
-> 2. **二维 Brouwer 不动点定理**：任意连续映射 $h:D^2\to D^2$ 必有不动点（与卷一·第 3 章中不动点直觉呼应）。
+> 1. **代数基本定理**：任意非常数复系数多项式 $P(z)=z^n+a_1 z^{n-1}+\cdots+a_n$（$n\ge 1$）在 ${\mathbb{C}}$ 中必有零点（复分析与代数证法另见卷二·第 7 章与卷三·第 8 章）。
+> 2. **二维 Brouwer 不动点定理**：任意连续映射 $h:D^2\to D^2$ 必有不动点；此处补全卷一·第 3 章（定理 3.3）所依赖的 $\pi_1(S^1)\cong{\mathbb{Z}}$ 闭环（高维与异路证法另见本卷第 1、3、10 章及卷五·第 9 章）。
 > 3. **二维 Borsuk–Ulam 定理**：对任意连续映射 $f:S^2\to{\mathbb{R}}^2$，存在对径点 $x,-x\in S^2$ 使得 $f(x)=f(-x)$。
 
 **证明.** (1) 反设 $P(z)$ 无零点。对每个 $r\ge 0$ 定义 $S^1$ 中基于 $1$ 的回路
@@ -147,8 +147,7 @@ $$
 > 1. **存在性**：若 $Y$ 道路连通且局部道路连通，则存在连续提升 $\tilde f:(Y,y_0)\to(\tilde X,\tilde x_0)$（满足 $p\circ\tilde f=f$）当且仅当
 >
 > $$
->
->     f_*\bigl(\pi_1(Y,y_0)\bigr)\subseteq p_*\bigl(\pi_1(\tilde X,\tilde x_0)\bigr).
+> f_*\bigl(\pi_1(Y,y_0)\bigr)\subseteq p_*\bigl(\pi_1(\tilde X,\tilde x_0)\bigr). \tag{9.1}
 > $$
 > 2. **唯一性**：若 $Y$ 连通，且两个连续提升 $\tilde f_1,\tilde f_2:Y\to\tilde X$ 在至少一点处相等，则 $\tilde f_1=\tilde f_2$ 处处成立。
 
@@ -226,14 +225,14 @@ $$
 > [!NOTE] 拓扑 Galois 对应与域扩张、余单子的跨卷统一
 > 定理 9.11 并非偶然借用“Galois”之名。对比卷三·第 7 章的域扩张 Galois 理论：对有限 Galois 扩张 $L/K$，中间域 $K\subseteq E\subseteq L$ 与 $\mathrm{Gal}(L/K)$ 的子群一一反序对应，正规子群对应正规子扩张；在拓扑端，对半局部单连通空间 $X$，万有覆叠 $\tilde X\to X$ 扮演代数闭包/分裂域角色，中间连通覆叠 $\tilde X\to X_H\to X$ 与 $\pi_1(X,x_0)$ 的子群反序对应，正规子群对应覆叠变换群传递的正规覆叠。
 >
-> 从范畴论视角（卷一·第 7 章单子与余单子理论）看，纤维函子
+> 从范畴论视角（卷一·第 7 章单子与余单子理论）看，记 $G=\pi_1(X,x_0)$，纤维函子
 >
 > $$
-> \operatorname{Fib}_{x_0}:\mathbf{Cov}(X)\xrightarrow{\;\sim\;}\pi_1(X,x_0)\text{-}{\mathbf{Set}},
+> \operatorname{Fib}_{x_0}:\mathbf{Cov}(X)\xrightarrow{\;\sim\;}G\text{-}{\mathbf{Set}},
 >   \qquad (p:\tilde X\to X)\longmapsto p^{-1}(x_0)
 > $$
 >
-> 将（含不连通的）覆叠空间范畴等价地映为 $\pi_1(X,x_0)$ 的右作用集合范畴（路径提升赋予单值化作用 $\tilde x\cdot[g]=\tilde g(1)$）：连通覆叠对应传递 $\pi_1$-集，基点选定给出稳定子群 $H$，商映射 $\tilde X\to \tilde X/H$ 对应轨空间分解。Grothendieck 正是将纤维函子的自同构群抽象为平展基本群，统一了代数数论与代数拓扑。
+> 将（含不连通的）覆叠空间范畴等价地映为 $G$ 的右作用集合范畴（路径提升赋予单值化作用 $\tilde x\cdot[g]=\tilde g(1)$），后者与 ${\mathbf{Set}}$ 上单子 $G\times(-)$ 的 Eilenberg–Moore 代数范畴等价（纤维函子 $\operatorname{Fib}_{x_0}$ 由此具有单子性）：连通覆叠对应传递 $G$-集，基点选定给出稳定子群 $H$，商映射 $\tilde X\to \tilde X/H$ 对应轨空间分解。Grothendieck 正是将纤维函子的自同构群抽象为平展基本群，统一了代数数论与代数拓扑。
 
 ## 9.3 Seifert–van Kampen 定理与曲面基本群计算
 
@@ -281,14 +280,13 @@ $$
 > 2. 任意有限连通图 $\Gamma$（顶点数 $V$、边数 $E$）取极大生成树 $T$ 后，商映射 $\Gamma\to\Gamma/T\cong\bigvee_{E-V+1} S^1$ 为同伦等价，故 $\pi_1(\Gamma)$ 为秩 $E-V+1=1-\chi(\Gamma)$ 的自由群。由此立得**Schreier 指标公式**：若 $H\le F_n$ 是指标为 $d<\infty$ 的子群，则对应的 $d$ 叶连通覆叠图有 $d$ 个顶点与 $dn$ 条边，从而 $H$ 是自由群且
 >
 > $$
->
->     \operatorname{rank}(H)=dn-d+1=1+d(n-1).
+> \operatorname{rank}(H)=dn-d+1=1+d(n-1). \tag{9.2}
 > $$
 > 3. 对一切 $n\ge 2$，$\pi_1(S^n)=0$（高维球面均单连通）。
 
 **证明.** (1) 取每个圆周 $S^1_i$ 及其余圆周在楔点处的小开弧邻域之并作为开集 $A_i$，则 $A_i$ 形变收缩至 $S^1_i$，任意多个 $A_i$ 之交形变收缩至楔点，由定理 9.13 得 $\pi_1(\bigvee_{i=1}^n S^1)\cong *_{i=1}^n\pi_1(S^1_i)\cong F_n$。
 
-(2) 极大生成树 $T$ 含全部 $V$ 个顶点及 $V-1$ 条边且可缩。对每条非树边 $e_\alpha\in E(\Gamma\setminus T)$，取 $T\cup e_\alpha$ 在 $\Gamma$ 中的开邻域 $A_\alpha$ 使之形变收缩至 $T\cup e_\alpha\simeq S^1$，任意多片之交形变收缩至 $T$（单连通），由定理 9.13 得 $\pi_1(\Gamma)$ 为以 $E-(V-1)$ 条非树边为基的自由群。对 $F_n=\pi_1(\bigvee_{i=1}^n S^1)$ 的指标 $d$ 子群 $H$，由定理 9.11 与命题 9.8(2)，其对应覆叠空间是 $d$ 叶连通图，恰有 $d$ 个顶点与 $dn$ 条边，代入得 (推论 9.14)。
+(2) 极大生成树 $T$ 含全部 $V$ 个顶点及 $V-1$ 条边且可缩。对每条非树边 $e_\alpha\in E(\Gamma\setminus T)$，取 $T\cup e_\alpha$ 在 $\Gamma$ 中的开邻域 $A_\alpha$ 使之形变收缩至 $T\cup e_\alpha\simeq S^1$，任意多片之交形变收缩至 $T$（单连通），由定理 9.13 得 $\pi_1(\Gamma)$ 为以 $E-(V-1)$ 条非树边为基的自由群。对 $F_n=\pi_1(\bigvee_{i=1}^n S^1)$ 的指标 $d$ 子群 $H$，由定理 9.11 与命题 9.8(2)，其对应覆叠空间是 $d$ 叶连通图，恰有 $d$ 个顶点与 $dn$ 条边，代入得 (9.2)。
 
 (3) 取 $U=S^n\setminus\{N\}$ 与 $V=S^n\setminus\{S\}$，均同胚于 ${\mathbb{R}}^n$（单连通），且 $U\cap V\cong S^{n-1}\times{\mathbb{R}}$ 在 $n\ge 2$ 时道路连通。由定理 9.13 得 $\pi_1(S^n)=0$。 $\blacksquare$
 
@@ -322,8 +320,7 @@ $$
 3. **$(p,q)$-环面纽结补空间**：设正整数 $p,q$ 互素，环面纽结 $K_{p,q}\subset T^2\subset{\mathbb{R}}^3\subset S^3$ 为嵌入 $z\mapsto(z^p,z^q)$ 的像。在 $S^3={\mathbb{R}}^3\cup\{\infty\}$ 中添加无穷远点开球 $B$（$B\cap({\mathbb{R}}^3\setminus K_{p,q})\cong S^2\times{\mathbb{R}}$ 单连通），故 $\pi_1({\mathbb{R}}^3\setminus K_{p,q})\cong\pi_1(S^3\setminus K_{p,q})$。将 $S^3=\partial(D^2\times D^2)=(S^1\times D^2)\cup(D^2\times S^1)$ 拆为两个实心环面，纽结 $K_{p,q}$ 在两者交界环面 $T^2$ 上沿经纬分别绕 $p,q$ 圈。在第一实心环面中沿每个子午盘径向推离 $K_{p,q}$ 的 $p$ 个交点，使 $(S^1\times D^2)\setminus K_{p,q}$ 形变收缩到映射柱 $X_p$（由 $S^1\times[0,1/2]$ 沿 $(z,0)\sim(e^{2\pi i/p}z,0)$ 商得，形变收缩至中心圆周 $S^1$）；同理第二实心环面补集形变收缩至映射柱 $X_q$，二者交集 $X_p\cap X_q=S^1\times\{1/2\}$ 的生成元分别映至 $\pi_1(X_p)\cong{\mathbb{Z}}$ 的 $p$ 倍与 $\pi_1(X_q)\cong{\mathbb{Z}}$ 的 $q$ 倍。由定理 9.13 得
   
 $$
-
-    \pi_1({\mathbb{R}}^3\setminus K_{p,q})\cong\langle a,b\mid a^p=b^q\rangle.
+\pi_1({\mathbb{R}}^3\setminus K_{p,q})\cong\langle a,b\mid a^p=b^q\rangle. \tag{9.3}
 $$
 
   当 $p,q>1$ 时，中心子群 $C=\langle a^p\rangle$ 对应的商群为 $({\mathbb{Z}}/p)*({\mathbb{Z}}/q)$（非阿贝尔，中心平凡），故 $\pi_1({\mathbb{R}}^3\setminus K_{p,q})\not\cong{\mathbb{Z}}$，从而 $K_{p,q}$ 均非平凡纽结（如 $(2,3)$-三叶结）；且 $({\mathbb{Z}}/p)*({\mathbb{Z}}/q)$ 的阿贝尔化阶数 $pq$ 与最大挠元阶数 $\max(p,q)$ 唯一确定无序对 $\{p,q\}$，说明不同 $(p,q)$ 环面纽结补空间的基本群两两不同构。

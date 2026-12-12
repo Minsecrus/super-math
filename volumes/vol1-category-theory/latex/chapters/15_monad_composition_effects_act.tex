@@ -6,7 +6,7 @@
   \begin{enumerate}[leftmargin=2em]
     \item \textbf{Beck 分配律}：解剖单子复合 $T \circ S$ 的结构障碍，证明分配律、提升至 Eilenberg--Moore 范畴与延拓至 Kleisli 范畴的四重等价，并直击不可行定理；
     \item \textbf{自由单子与代数效应处理器}：用初始代数造出自由单子，以签名余积彻底化解单子变换器的组合困境，并揭示效应处理器即 Eilenberg--Moore 代数；
-    \item \textbf{PROPs、Frobenius 蜘蛛与超图范畴}：将第 12 章的开放网络理论系统公理化，用蜘蛛定理、$\Cospan(\FinSet)$ 与装饰余跨度精确组装无向电路与网络；
+    \item \textbf{PROPs、Frobenius 蜘蛛与超图范畴}：承接第~12 章的对称幺半范畴、弦图演算与 Frobenius 蜘蛛，展开开放网络与超图范畴的严格公理化，并用蜘蛛定理、$\Cospan(\FinSet)$ 与装饰余跨度精确组装无向电路与网络；
     \item \textbf{Tambara 模、Profunctor Optics 与多项式函子 $\Poly$}：借助余端与米田引理大一统 Lens、Prism、Traversal，并借依值透镜与多项式余代数建模交互式动力系统与状态机。
   \end{enumerate}
 \end{intuition}
@@ -111,7 +111,7 @@
 
 \begin{theorem}[自由单子即初始代数与伴随构造]
   \label{thm:ch15-free-monad}
-  \idxtarget{idx:free_monad}设范畴 $\cat{C}$ 具有二元余积，自函子 $F : \cat{C} \to \cat{C}$ 满足：对每个对象 $A \in \cat{C}$，自函子 $X \mapsto A + FX$ 皆有初始代数（例如当 $\cat{C}$ 余完备且 $F$ 保 $\omega$-过滤余极限时，由第 7 章与第 14 章的 Ad\'{a}mek 链 $X_0 = 0,\; X_{n+1} = A + FX_n$ 取余极限 $F^* A = \Colim_n X_n$ 构造）。记
+  \idxtarget{idx:free_monad}设范畴 $\cat{C}$ 具有二元余积，自函子 $F : \cat{C} \to \cat{C}$ 满足：对每个对象 $A \in \cat{C}$，自函子 $X \mapsto A + FX$ 皆有初始代数（例如当 $\cat{C}$ 余完备且 $F$ 保 $\omega$-过滤余极限时，结合第~7 章初始代数与第~14 章过滤余极限，由 Ad\'{a}mek 链 $X_0 = 0,\; X_{n+1} = A + FX_n$ 取余极限 $F^* A = \Colim_n X_n$ 构造）。记
   \[
     F^*(A) \;:=\; \mu X.\, (A + FX),
   \]
@@ -178,7 +178,7 @@
 \section{PROPs、Frobenius 蜘蛛与超图范畴}
 \label{sec:ch15-props-hypergraph}
 
-从软件中的串行计算效应转向工程中的\textbf{空间并行与无向开放网络}，我们把第 12 章对应用范畴论的导览升级为严格公理体系。
+从软件中的串行计算效应转向工程中的\textbf{空间并行与无向开放网络}，我们承接第~12 章的对称幺半范畴与弦图演算，建立面向开放网络与应用范畴论的严格公理体系。
 
 \begin{definition}[PROP 与图形线性代数]
   \label{def:ch15-prop}
@@ -280,7 +280,7 @@
 \section{Tambara 模、Profunctor Optics 与多项式函子 \texorpdfstring{$\Poly$}{Poly}}
 \label{sec:ch15-optics-poly}
 
-最后我们转向\textbf{双向数据流与交互式计算}：既有“前向读取/输出”，又有“反向写回/输入”。最简洁的原型是第 12 章初遇的\textbf{良态透镜}。
+最后我们转向\textbf{双向数据流与交互式计算}：既有“前向读取/输出”，又有“反向写回/输入”。最简洁的原型是第~7 章（第~7.3 节 \texttt{Store} 余单子，亦见第~4 章第~4.5 节）初遇的\textbf{良态透镜}。
 
 \begin{proposition}[良态透镜即 Store 余单子余代数]
   \label{prop:ch15-store-lens}

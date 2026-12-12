@@ -71,8 +71,7 @@ $$
 > 设 $N \in \operatorname{End}_k(V)$ 幂零（$k$ 为任意域）。则存在 $v_1, \dots, v_r \in V$ 与整数 $m_1 \ge \dots \ge m_r \ge 1$，使 $N^{m_i}v_i = 0$ 且 $\{N^j v_i : 1 \le i \le r,\ 0 \le j < m_i\}$ 是 $V$ 的基。分拆 $(m_1, \dots, m_r)$ 由 $N$ 唯一决定：
 >
 > $$
->
->     \#\{i : m_i \ge j\} = \dim \operatorname{ker} N^j - \dim \operatorname{ker} N^{j-1} \quad (j \ge 1).
+> \#\{i : m_i \ge j\} = \dim \operatorname{ker} N^j - \dim \operatorname{ker} N^{j-1} \quad (j \ge 1). \tag{1.1}
 > $$
 
 **证明.** **存在性**：对 $\dim V$ 归纳，$V = 0$ 时平凡。设 $V \ne 0$，$m$ 为使 $N^m = 0$ 的最小正整数，取 $u$ 使 $N^{m-1}u \ne 0$，令 $U = \operatorname{span}(u, Nu, \dots, N^{m-1}u)$。这 $m$ 个向量线性无关：若 $\sum_{j \ge j_0} c_j N^j u = 0$ 且 $c_{j_0} \ne 0$，作用 $N^{m-1-j_0}$ 得 $c_{j_0}N^{m-1}u = 0$，矛盾。取线性函数 $\varphi \in V^*$ 使 $\varphi(N^{m-1}u) \ne 0$，令
@@ -83,7 +82,7 @@ $$
 
   因 $N^m = 0$，$W$ 是 $N$-不变的。若 $0 \ne v = \sum_{j \ge j_0} c_j N^j u \in U$，$c_{j_0} \ne 0$，则 $\varphi(N^{m-1-j_0}v) = c_{j_0}\varphi(N^{m-1}u) \ne 0$，故 $v \notin W$，即 $U \cap W = 0$。$W$ 是线性映射 $V \to k^m$，$v \mapsto (\varphi(N^j v))_j$ 的核，故 $\dim W \ge n - m$。于是 $V = U \oplus W$，且 $\dim W < n$。对 $N|_W$ 用归纳假设，与 $U$ 的基 $u, \dots, N^{m-1}u$ 合并即可。
 
-  **唯一性**：在 $v_i$ 生成的块上，$N^j$ 的核由 $N^{\max(m_i - j, 0)}v_i, \dots, N^{m_i - 1}v_i$ 张成，维数为 $\min(j, m_i)$。故 $\dim \operatorname{ker} N^j = \sum_i \min(j, m_i)$，相邻作差即得 (定理 1.10)。 $\blacksquare$
+  **唯一性**：在 $v_i$ 生成的块上，$N^j$ 的核由 $N^{\max(m_i - j, 0)}v_i, \dots, N^{m_i - 1}v_i$ 张成，维数为 $\min(j, m_i)$。故 $\dim \operatorname{ker} N^j = \sum_i \min(j, m_i)$，相邻作差即得 (1.1)。 $\blacksquare$
 
 在有序基 $N^{m_i-1}v_i, \dots, Nv_i, v_i$ 下，$N$ 在第 $i$ 块上的矩阵是 $J_{m_i}(0)$，其中 **Jordan 块**（Jordan block）为
 
@@ -102,7 +101,7 @@ $$
 >
 >   因此 $\chi$ 分裂的两个矩阵 $A, B \in M_n(k)$ 相似，当且仅当它们的 Jordan 块（计重数、不计次序）相同。
 
-**证明.** 由定理 1.8，$V = \bigoplus_i G(\lambda_i, T)$，每块上 $T = \lambda_i + N_i$，$N_i$ 幂零。对每个 $N_i$ 取定理 1.10 的 Jordan 基并合并，即得存在性。对 $\lambda$ 是特征值的情形，$\operatorname{ker}(T - \lambda)^j \subseteq G(\lambda, T)$，其维数等于 $N_\lambda = (T-\lambda)|_{G(\lambda,T)}$ 的 $\dim\operatorname{ker} N_\lambda^j$；令 $a_j = \dim\operatorname{ker}(T-\lambda)^j - \dim\operatorname{ker}(T-\lambda)^{j-1}$，由 (定理 1.10)，恰为 $j$ 阶块的个数是 $a_j - a_{j+1}$，即所示公式；$\lambda$ 不是特征值时公式给出 $0$。相似变换保持 $\dim\operatorname{ker}(A-\lambda)^j$，故相似矩阵的块相同；反之块相同则二者相似于同一矩阵。 $\blacksquare$
+**证明.** 由定理 1.8，$V = \bigoplus_i G(\lambda_i, T)$，每块上 $T = \lambda_i + N_i$，$N_i$ 幂零。对每个 $N_i$ 取定理 1.10 的 Jordan 基并合并，即得存在性。对 $\lambda$ 是特征值的情形，$\operatorname{ker}(T - \lambda)^j \subseteq G(\lambda, T)$，其维数等于 $N_\lambda = (T-\lambda)|_{G(\lambda,T)}$ 的 $\dim\operatorname{ker} N_\lambda^j$；令 $a_j = \dim\operatorname{ker}(T-\lambda)^j - \dim\operatorname{ker}(T-\lambda)^{j-1}$，由 (1.1)，恰为 $j$ 阶块的个数是 $a_j - a_{j+1}$，即所示公式；$\lambda$ 不是特征值时公式给出 $0$。相似变换保持 $\dim\operatorname{ker}(A-\lambda)^j$，故相似矩阵的块相同；反之块相同则二者相似于同一矩阵。 $\blacksquare$
 
 #### 例 1.12（由核维数读出 Jordan 型）
 
@@ -139,7 +138,7 @@ $$
 **证明.** (1) $xI - A^{\mathsf T} = (xI - A)^{\mathsf T}$ 与 $xI - A$ 的子式相同。(2) $D_j$ 是 $k[x]$ 中多项式的最大公因式，由 Euclid 算法在 $k[x]$ 中算出，扩域后不变。 $\blacksquare$
 
 > **注 1.17（两条证明路线的互证）**：
-  第一，定理 1.13 的初等因子形式蕴含 Jordan 型：若 $\chi_T$ 分裂，初等因子为 $(x - \lambda)^e$，而 $k[x]/((x-\lambda)^e)$ 以 $(x-\lambda)^{e-1}, \dots, (x - \lambda), 1$ 为基时 $x$ 的矩阵正是 $J_e(\lambda)$。第二，第 1.1.2 节的直接论证反过来证明了 PID 结构定理在挠 $k[x]$-模、零化多项式分裂这一情形的全部内容：引理 1.7 是中国剩余定理的模版本，定理 1.10 是 $k[x]/(x^m)$ 上有限生成模的分类，而 (定理 1.10) 中的 $\dim\operatorname{ker} N^j - \dim\operatorname{ker} N^{j-1}$ 对应于第 5.1 节唯一性证明中的不变量 $\dim_\kappa\bigl(p^{j-1}M/p^jM\bigr)$（$p$ 为素元，$\kappa = R/(p)$）：取 $R = k[x]$、$p = x$、$M = V_N$，有 $\dim_k\bigl(N^{j-1}V/N^jV\bigr) = \operatorname{rank} N^{j-1} - \operatorname{rank} N^j = \dim\operatorname{ker} N^j - \dim\operatorname{ker} N^{j-1}$。算术宇宙中，${\mathbb{Z}}/4$ 与 ${\mathbb{Z}}/2 \oplus {\mathbb{Z}}/2$ 的区别和 $k[x]/((x-1)^2)$ 与 $k[x]/(x-1) \oplus k[x]/(x-1)$（即 $J_2(1)$ 与 $I_2$）的区别是同一回事：阶（特征多项式）相同，指数（最小多项式）不同。
+  第一，定理 1.13 的初等因子形式蕴含 Jordan 型：若 $\chi_T$ 分裂，初等因子为 $(x - \lambda)^e$，而 $k[x]/((x-\lambda)^e)$ 以 $(x-\lambda)^{e-1}, \dots, (x - \lambda), 1$ 为基时 $x$ 的矩阵正是 $J_e(\lambda)$。第二，第 1.1.2 节的直接论证反过来证明了 PID 结构定理在挠 $k[x]$-模、零化多项式分裂这一情形的全部内容：引理 1.7 是中国剩余定理的模版本，定理 1.10 是 $k[x]/(x^m)$ 上有限生成模的分类，而 (1.1) 中的 $\dim\operatorname{ker} N^j - \dim\operatorname{ker} N^{j-1}$ 对应于第 5.1 节唯一性证明中的不变量 $\dim_\kappa\bigl(p^{j-1}M/p^jM\bigr)$（$p$ 为素元，$\kappa = R/(p)$）：取 $R = k[x]$、$p = x$、$M = V_N$，有 $\dim_k\bigl(N^{j-1}V/N^jV\bigr) = \operatorname{rank} N^{j-1} - \operatorname{rank} N^j = \dim\operatorname{ker} N^j - \dim\operatorname{ker} N^{j-1}$。算术宇宙中，${\mathbb{Z}}/4$ 与 ${\mathbb{Z}}/2 \oplus {\mathbb{Z}}/2$ 的区别和 $k[x]/((x-1)^2)$ 与 $k[x]/(x-1) \oplus k[x]/(x-1)$（即 $J_2(1)$ 与 $I_2$）的区别是同一回事：阶（特征多项式）相同，指数（最小多项式）不同。
 
 ### 1.1.4 同时对角化、交换算子族与 Jordan–Chevalley 分解
 
@@ -358,7 +357,7 @@ flowchart LR
 >
 >   它满足泛性质：若 $A$ 是结合 $k$-代数，线性映射 $f\colon V \to A$ 满足 $f(v)^2 = q(v)\cdot 1$，则 $f$ 唯一延拓为代数同态 $\operatorname{C\ell}(V, q) \to A$。
 
-在 $\operatorname{C\ell}(V, q)$ 中，$uv + vu = q(u+v) - q(u) - q(v) = 2\beta(u, v)$，于是正交向量反交换。$q = 0$ 时 $\operatorname{C\ell}(V, 0) = \bigwedge V$，一般的 $\operatorname{C\ell}(V,q)$ 可看作外代数的形变。定义关系 $v \otimes v - q(v)$ 位于偶次部分，故理想对 $T(V) = T^{\mathrm{even}} \oplus T^{\mathrm{odd}}$ 齐次，得到 ${\mathbb{Z}}/2$-分次 $\operatorname{C\ell} = \operatorname{C\ell}^0 \oplus \operatorname{C\ell}^1$，$\operatorname{C\ell}^a\operatorname{C\ell}^b \subseteq \operatorname{C\ell}^{a+b}$。
+在 $\operatorname{C\ell}(V, q)$ 中，$uv + vu = q(u+v) - q(u) - q(v) = 2\beta(u, v)$，于是正交向量反交换（在黎曼与旋量几何中，如卷四·第 16 章，常取 $q = -g$ 使 $v \cdot w + w \cdot v = -2g(v, w)$）。$q = 0$ 时 $\operatorname{C\ell}(V, 0) = \bigwedge V$，一般的 $\operatorname{C\ell}(V,q)$ 可看作外代数的形变。定义关系 $v \otimes v - q(v)$ 位于偶次部分，故理想对 $T(V) = T^{\mathrm{even}} \oplus T^{\mathrm{odd}}$ 齐次，得到 ${\mathbb{Z}}/2$-分次 $\operatorname{C\ell} = \operatorname{C\ell}^0 \oplus \operatorname{C\ell}^1$，$\operatorname{C\ell}^a\operatorname{C\ell}^b \subseteq \operatorname{C\ell}^{a+b}$。
 
 > [!IMPORTANT] 定理 1.46（Clifford 代数的基）
 > 设 $e_1, \dots, e_n$ 是 $(V, q)$ 的正交基（$\operatorname{char} k \ne 2$ 时由定理 1.24 存在），$a_i = q(e_i)$。则 $\{e_I = e_{i_1}\cdots e_{i_j} : i_1 < \dots < i_j\}$（$e_\varnothing = 1$）是 $\operatorname{C\ell}(V, q)$ 的基。特别地 $\dim\operatorname{C\ell}(V, q) = 2^n$，$V \to \operatorname{C\ell}(V,q)$ 单射，$\dim\operatorname{C\ell}^0 = \dim\operatorname{C\ell}^1 = 2^{n-1}$（$n \ge 1$）。
@@ -531,7 +530,7 @@ ev = np.linalg.eigvalsh(np.array(B, dtype=float))
 print("inertia:", sig(d), "eigen:", sig(ev))
 ```
 
-  **运行结果**：脚本输出 `det P = 1`，$A$ 即例 1.12 中的矩阵 `[[1, 2, -2, 1], [0, 2, 0, 0], [-1, 1, 1, 1], [-3, 4, -4, 5]]`；Jordan 型为 `[[2, 1, 0, 0], [0, 2, 0, 0], [0, 0, 2, 0], [0, 0, 0, 3]]`，即 $\operatorname{diag}(J_2(2), J_1(2), J_1(3))$；`dim ker N\^{}k: [2, 3, 3]`，与例 1.12 按公式 (定理 1.10) 的推算一致。两种算法给出相同的不变因子 `[1, 1, x - 2, (x - 3)*(x - 2)**2]`：非平凡不变因子为 $d_1 = x - 2$，$d_2 = (x-2)^2(x-3) = m_A$，初等因子 $(x-2)$、$(x-2)^2$、$(x-3)$ 恰对应三个 Jordan 块。对 $B$（对角元全为零，触发“加行列”分支）得到 `E\^{}T B E diagonal: True [2, -1/2, -12]`，对角元的符号给出惯性指数 `(1, 2)`，与 NumPy 求得的特征值符号 `(1, 2)` 相同；对角元乘积 $12 = \det B$，与 $\det E = \pm 1$ 相符。
+  **运行结果**：脚本输出 `det P = 1`，$A$ 即例 1.12 中的矩阵 `[[1, 2, -2, 1], [0, 2, 0, 0], [-1, 1, 1, 1], [-3, 4, -4, 5]]`；Jordan 型为 `[[2, 1, 0, 0], [0, 2, 0, 0], [0, 0, 2, 0], [0, 0, 0, 3]]`，即 $\operatorname{diag}(J_2(2), J_1(2), J_1(3))$；`dim ker N\^{}k: [2, 3, 3]`，与例 1.12 按公式 (1.1) 的推算一致。两种算法给出相同的不变因子 `[1, 1, x - 2, (x - 3)*(x - 2)**2]`：非平凡不变因子为 $d_1 = x - 2$，$d_2 = (x-2)^2(x-3) = m_A$，初等因子 $(x-2)$、$(x-2)^2$、$(x-3)$ 恰对应三个 Jordan 块。对 $B$（对角元全为零，触发“加行列”分支）得到 `E\^{}T B E diagonal: True [2, -1/2, -12]`，对角元的符号给出惯性指数 `(1, 2)`，与 NumPy 求得的特征值符号 `(1, 2)` 相同；对角元乘积 $12 = \det B$，与 $\det E = \pm 1$ 相符。
 
 ——
 

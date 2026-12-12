@@ -5,12 +5,12 @@
 >
 > 1. **Beck 分配律**：解剖单子复合 $T \circ S$ 的结构障碍，证明分配律、提升至 Eilenberg–Moore 范畴与延拓至 Kleisli 范畴的四重等价，并直击不可行定理；
 > 2. **自由单子与代数效应处理器**：用初始代数造出自由单子，以签名余积彻底化解单子变换器的组合困境，并揭示效应处理器即 Eilenberg–Moore 代数；
-> 3. **PROPs、Frobenius 蜘蛛与超图范畴**：将第 12 章的开放网络理论系统公理化，用蜘蛛定理、$\mathbf{Cospan}(\mathbf{FinSet})$ 与装饰余跨度精确组装无向电路与网络；
+> 3. **PROPs、Frobenius 蜘蛛与超图范畴**：承接第 12 章的对称幺半范畴、弦图演算与 Frobenius 蜘蛛，展开开放网络与超图范畴的严格公理化，并用蜘蛛定理、$\mathbf{Cospan}(\mathbf{FinSet})$ 与装饰余跨度精确组装无向电路与网络；
 > 4. **Tambara 模、Profunctor Optics 与多项式函子 $\mathbf{Poly}$**：借助余端与米田引理大一统 Lens、Prism、Traversal，并借依值透镜与多项式余代数建模交互式动力系统与状态机。
 
 ## 15.1 单子复合的障碍与 Beck 分配律
 
-设 $(S, \eta^S, \mu^S)$ 与 $(T, \eta^T, \mu^T)$ 为范畴 $\mathcal{C}$ 上的两个单子。我们自然想问：复合自函子 $TS$ 是否仍是一个单子？单位自然变换信手拈来：$\eta^{TS} := \eta^T S \circ \eta^S = T\eta^S \circ \eta^T : \id_{\mathcal{C}} \Rightarrow TS$。然而一写乘法 $\mu^{TS} : TSTS \Rightarrow TS$，立刻撞上一堵结构高墙——中间的 $ST$ 挡在那里，让 $\mu^T$ 与 $\mu^S$ 无法碰面！跨越这堵墙的钥匙正是 Jon Beck（1969）提出的**分配律**。
+设 $(S, \eta^S, \mu^S)$ 与 $(T, \eta^T, \mu^T)$ 为范畴 $\mathcal{C}$ 上的两个单子。我们自然想问：复合自函子 $TS$ 是否仍是一个单子？单位自然变换信手拈来：$\eta^{TS} := \eta^T S \circ \eta^S = T\eta^S \circ \eta^T : \mathrm{id}_{\mathcal{C}} \Rightarrow TS$。然而一写乘法 $\mu^{TS} : TSTS \Rightarrow TS$，立刻撞上一堵结构高墙——中间的 $ST$ 挡在那里，让 $\mu^T$ 与 $\mu^S$ 无法碰面！跨越这堵墙的钥匙正是 Jon Beck（1969）提出的**分配律**。
 
 > [!NOTE] 定义 15.1（Beck 分配律（Distributive Law））
 > 单子 $(S, \eta^S, \mu^S)$ 在单子 $(T, \eta^T, \mu^T)$ 上的一个**Beck 分配律**是一条自然变换 $\lambda : ST \Rightarrow TS$，满足如下四张相干交换图（两条单位三角形与两条乘法五边形）：
@@ -72,7 +72,7 @@ flowchart LR
 > 对范畴 $\mathcal{C}$ 上的任意两个单子 $(S, \eta^S, \mu^S)$ 与 $(T, \eta^T, \mu^T)$，以下四类结构之间存在典范双射：
 >
 > 1. 一条 Beck 分配律 $\lambda : ST \Rightarrow TS$；
-> 2. $TS$ 上与 $S, T$ **相容的单子结构**（即单位为 $\eta^{TS} = \eta^T \eta^S$，$\eta^T S : S \Rightarrow TS$ 与 $T \eta^S : T \Rightarrow TS$ 为单子态射，且满足中位律 $\mu^{TS} \circ (T \eta^S \eta^T S) = \id_{TS}$）；
+> 2. $TS$ 上与 $S, T$ **相容的单子结构**（即单位为 $\eta^{TS} = \eta^T \eta^S$，$\eta^T S : S \Rightarrow TS$ 与 $T \eta^S : T \Rightarrow TS$ 为单子态射，且满足中位律 $\mu^{TS} \circ (T \eta^S \eta^T S) = \mathrm{id}_{TS}$）；
 > 3. 单子 $T$ 到 Eilenberg–Moore 范畴 $\mathcal{C}^S$ 的**提升（lifting）** $\widetilde{T}$（即满足 $U^S \widetilde{T} = T U^S$、$U^S \widetilde{\eta}^T = \eta^T U^S$、$U^S \widetilde{\mu}^T = \mu^T U^S$ 的单子）；
 > 4. 单子 $S$ 到 Kleisli 范畴 $\mathcal{C}_T$ 的**延拓（extension）** $\widehat{S}$（即满足 $\widehat{S} F_T = F_T S$、$\widehat{\eta}^S F_T = F_T \eta^S$、$\widehat{\mu}^S F_T = F_T \mu^S$ 的单子）。
 >
@@ -86,11 +86,11 @@ $$
 \begin{aligned}
 \mu^{TS} \circ \eta^{TS}_{TS} &= (T\mu^S) \circ (\mu^T_{S^2}) \circ T(\lambda_S \circ \eta^S_{TS}) \circ \eta^T_{TS} \\
       &= (T\mu^S) \circ (\mu^T_{S^2}) \circ (T^2\eta^S_S) \circ \eta^T_{TS} \\
-      &= (T\mu^S) \circ (T\eta^S_S) \circ (\mu^T_S \circ \eta^T_{TS}) = \id_{TS}
+      &= (T\mu^S) \circ (T\eta^S_S) \circ (\mu^T_S \circ \eta^T_{TS}) = \mathrm{id}_{TS}
 \end{aligned}
 $$
 
-    （第二步用单位律 1，第三步用 $\mu^T$ 自然性与 $T$ 左单位律）。对称地，利用 $\eta^{TS} = T\eta^S \circ \eta^T$、$\lambda$ 自然性与单位律 2 立得右单位律 $\mu^{TS} \circ TS\eta^{TS} = \id_{TS}$。对于结合律，将 $\mu^{TS} \circ \mu^{TS}_{TS}$ 与 $\mu^{TS} \circ TS\mu^{TS}$ 展开，反复运用 $\lambda, \mu^T, \mu^S$ 自然性、互换律 $(T^2 S\lambda S) \circ (T\lambda STS) = (T\lambda TS^2) \circ (TST\lambda S)$ 及两条乘法五边形，两者均规约至
+    （第二步用单位律 1，第三步用 $\mu^T$ 自然性与 $T$ 左单位律）。对称地，利用 $\eta^{TS} = T\eta^S \circ \eta^T$、$\lambda$ 自然性与单位律 2 立得右单位律 $\mu^{TS} \circ TS\eta^{TS} = \mathrm{id}_{TS}$。对于结合律，将 $\mu^{TS} \circ \mu^{TS}_{TS}$ 与 $\mu^{TS} \circ TS\mu^{TS}$ 展开，反复运用 $\lambda, \mu^T, \mu^S$ 自然性、互换律 $(T^2 S\lambda S) \circ (T\lambda STS) = (T\lambda TS^2) \circ (TST\lambda S)$ 及两条乘法五边形，两者均规约至
     
 $$
 \begin{aligned}
@@ -102,7 +102,7 @@ $$
 
     故 $TS$ 为相容单子！反之，由相容 $\mu^{TS}$ 可唯一复原 $\lambda := \mu^{TS} \circ (\eta^T S T \eta^S) : ST \Rightarrow TS$，四条公理直接由相容性导出。
 2. **（1）$\iff$（3）**：给定 $\lambda$，对任意 $S$-代数 $(A, a : SA \to A)$ 定义 $\widetilde{T}(A, a) := (TA,\; STA \xrightarrow{\lambda_A} TSA \xrightarrow{Ta} TA)$。$\lambda$ 的单位律 1 与乘法律 1 精确等价于 $(TA, Ta \circ \lambda_A)$ 满足 $S$-代数公理；单位律 2 与乘法律 2 精确等价于 $\eta^T_A : A \to TA$ 与 $\mu^T_A : T^2 A \to TA$ 均为 $S$-代数同态！反之，给定提升 $\widetilde{T}$，将其作用于自由 $S$-代数 $(SA, \mu^S_A)$ 得 $S$-代数结构 $\sigma_A : STSA \to TSA$，令 $\lambda_A := \sigma_A \circ (ST\eta^S_A)$ 即逆向复原 $\lambda$。此时一个 $\widetilde{T}$-代数即三元组 $(A, a : SA \to A, b : TA \to A)$ 满足 $b \circ Ta \circ \lambda_A = a \circ Sb$，令 $c = b \circ Ta : TSA \to A$（逆向取 $a = c \circ \eta^T_{SA},\; b = c \circ T\eta^S_A$）即给出同构 $(\mathcal{C}^S)^{\widetilde{T}} \cong \mathcal{C}^{TS}$。
-3. **（1）$\iff$（4）**：对偶于（3）！给定 $\lambda$，定义 Kleisli 范畴 $\mathcal{C}_T$ 上的自函子 $\widehat{S}$：对象上 $\widehat{S} A = SA$，对 Kleisli 态射 $f : A \to TB$ 令 $\widehat{S}(f) := (SA \xrightarrow{Sf} STB \xrightarrow{\lambda_B} TSB)$。单位律 2 与乘法律 2 恰好保证 $\widehat{S}$ 保恒等与 Kleisli 复合；单位律 1 与乘法律 1 保证 $\widehat{\eta}^S_A = \eta^T_{SA} \circ \eta^S_A$ 与 $\widehat{\mu}^S_A = \eta^T_{SA} \circ \mu^S_A$ 构成 $\mathcal{C}_T$ 上的单子，且 $(\mathcal{C}_T)_{\widehat{S}} \cong \mathcal{C}_{TS}$。反之，给定延拓 $\widehat{S}$，取 $\lambda_A := \widehat{S}(\id_{TA}) : STA \to TSA$（将 $\id_{TA}$ 视作 $\mathcal{C}_T$ 中态射 $TA \to A$）即复原 $\lambda$。\qedhere $\blacksquare$
+3. **（1）$\iff$（4）**：对偶于（3）！给定 $\lambda$，定义 Kleisli 范畴 $\mathcal{C}_T$ 上的自函子 $\widehat{S}$：对象上 $\widehat{S} A = SA$，对 Kleisli 态射 $f : A \to TB$ 令 $\widehat{S}(f) := (SA \xrightarrow{Sf} STB \xrightarrow{\lambda_B} TSB)$。单位律 2 与乘法律 2 恰好保证 $\widehat{S}$ 保恒等与 Kleisli 复合；单位律 1 与乘法律 1 保证 $\widehat{\eta}^S_A = \eta^T_{SA} \circ \eta^S_A$ 与 $\widehat{\mu}^S_A = \eta^T_{SA} \circ \mu^S_A$ 构成 $\mathcal{C}_T$ 上的单子，且 $(\mathcal{C}_T)_{\widehat{S}} \cong \mathcal{C}_{TS}$。反之，给定延拓 $\widehat{S}$，取 $\lambda_A := \widehat{S}(\mathrm{id}_{TA}) : STA \to TSA$（将 $\mathrm{id}_{TA}$ 视作 $\mathcal{C}_T$ 中态射 $TA \to A$）即复原 $\lambda$。\qedhere $\blacksquare$
 
 #### 例 15.3（分配律的正例、不可行定理与 `Traversable`）
 
@@ -120,7 +120,7 @@ $$
 既然任意两个单子未必存在分配律，函数式编程如何模块化地组合多种计算效应？两条主流技术路线依次登场：**单子变换器（monad transformers）**与基于**自由单子**的**代数效应与处理器（algebraic effects and handlers）**。
 
 > [!IMPORTANT] 定理 15.4（自由单子即初始代数与伴随构造）
-> 设范畴 $\mathcal{C}$ 具有二元余积，自函子 $F : \mathcal{C} \to \mathcal{C}$ 满足：对每个对象 $A \in \mathcal{C}$，自函子 $X \mapsto A + FX$ 皆有初始代数（例如当 $\mathcal{C}$ 余完备且 $F$ 保 $\omega$-过滤余极限时，由第 7 章与第 14 章的 Ad\'{a}mek 链 $X_0 = 0,\; X_{n+1} = A + FX_n$ 取余极限 $F^* A = \Colim_n X_n$ 构造）。记
+> 设范畴 $\mathcal{C}$ 具有二元余积，自函子 $F : \mathcal{C} \to \mathcal{C}$ 满足：对每个对象 $A \in \mathcal{C}$，自函子 $X \mapsto A + FX$ 皆有初始代数（例如当 $\mathcal{C}$ 余完备且 $F$ 保 $\omega$-过滤余极限时，结合第 7 章初始代数与第 14 章过滤余极限，由 Ad\'{a}mek 链 $X_0 = 0,\; X_{n+1} = A + FX_n$ 取余极限 $F^* A = \operatorname{colim}_n X_n$ 构造）。记
 >
 > $$
 > F^*(A) \;:=\; \mu X.\, (A + FX),
@@ -138,14 +138,14 @@ $$
     \mathrm{fold}(f, \alpha) \circ \mathrm{roll}_A = \alpha \circ F(\mathrm{fold}(f, \alpha)).
 $$
 
-  由此立得全套单子数据：（a）在态射 $g : A \to B$ 上令 $F^*(g) := \mathrm{fold}(\eta_B \circ g, \mathrm{roll}_B)$；（b）单位即 $\eta_A : A \to F^* A$；（c）乘法定义为 $\mu_A := \mathrm{fold}(\id_{F^* A}, \mathrm{roll}_A) : F^*(F^* A) \to F^* A$。由初始态射唯一性直接验证左单位律 $\mu_A \circ \eta_{F^* A} = \id_{F^* A}$、右单位律 $\mu_A \circ F^*(\eta_A) = \id_{F^* A}$ 与结合律 $\mu_A \circ \mu_{F^* A} = \mu_A \circ F^*(\mu_A)$（只需验证两边在 $\eta$ 与 $\mathrm{roll}$ 上一致！）。
+  由此立得全套单子数据：（a）在态射 $g : A \to B$ 上令 $F^*(g) := \mathrm{fold}(\eta_B \circ g, \mathrm{roll}_B)$；（b）单位即 $\eta_A : A \to F^* A$；（c）乘法定义为 $\mu_A := \mathrm{fold}(\mathrm{id}_{F^* A}, \mathrm{roll}_A) : F^*(F^* A) \to F^* A$。由初始态射唯一性直接验证左单位律 $\mu_A \circ \eta_{F^* A} = \mathrm{id}_{F^* A}$、右单位律 $\mu_A \circ F^*(\eta_A) = \mathrm{id}_{F^* A}$ 与结合律 $\mu_A \circ \mu_{F^* A} = \mu_A \circ F^*(\mu_A)$（只需验证两边在 $\eta$ 与 $\mathrm{roll}$ 上一致！）。
 
-  验证泛性质 $\mathbf{Mnd}(\mathcal{C})(F^*, T) \cong [\mathcal{C}, \mathcal{C}](F, UT)$：对任意单子 $(T, \eta^T, \mu^T)$ 与自然变换 $\theta : F \Rightarrow T$，$(TA, \mu^T_A \circ \theta_{TA})$ 是 $F$-代数，故定义单子态射 $\bar{\theta}_A := \mathrm{fold}(\eta^T_A,\; \mu^T_A \circ \theta_{TA}) : F^* A \to TA$；反之由单子态射 $\psi : F^* \Rightarrow T$ 限制在 $\mathrm{roll} \circ F\eta : F \Rightarrow F^*$ 上即复原 $\theta$。最后，每个 $F$-代数 $(C, \alpha)$ 对应 $F^*$-代数 $\mathrm{fold}(\id_C, \alpha) : F^* C \to C$，反之每个 $F^*$-代数 $h : F^* C \to C$ 对应 $F$-代数 $h \circ \mathrm{roll}_C \circ F\eta_C : FC \to C$，两者互逆，证得 $\mathcal{C}^{F^*} \cong \operatorname{Alg}(F)$！ $\blacksquare$
+  验证泛性质 $\mathbf{Mnd}(\mathcal{C})(F^*, T) \cong [\mathcal{C}, \mathcal{C}](F, UT)$：对任意单子 $(T, \eta^T, \mu^T)$ 与自然变换 $\theta : F \Rightarrow T$，$(TA, \mu^T_A \circ \theta_{TA})$ 是 $F$-代数，故定义单子态射 $\bar{\theta}_A := \mathrm{fold}(\eta^T_A,\; \mu^T_A \circ \theta_{TA}) : F^* A \to TA$；反之由单子态射 $\psi : F^* \Rightarrow T$ 限制在 $\mathrm{roll} \circ F\eta : F \Rightarrow F^*$ 上即复原 $\theta$。最后，每个 $F$-代数 $(C, \alpha)$ 对应 $F^*$-代数 $\mathrm{fold}(\mathrm{id}_C, \alpha) : F^* C \to C$，反之每个 $F^*$-代数 $h : F^* C \to C$ 对应 $F$-代数 $h \circ \mathrm{roll}_C \circ F\eta_C : FC \to C$，两者互逆，证得 $\mathcal{C}^{F^*} \cong \operatorname{Alg}(F)$！ $\blacksquare$
 
 > **注 15.5（对偶构造：余自由余单子）**：
-  将余积换作积、初始代数换作终余代数，即得**余自由余单子（cofree comonad）** $F^\infty(A) := \nu X.\, (A \times FX)$，其余单子余代数范畴同构于 $F$-余代数范畴：$\Coalg_{\mathrm{cmd}}(F^\infty) \cong \operatorname{Coalg}(F)$，在计算中刻画每个节点都带标签的无穷流与无穷共归纳树。
+  将余积换作积、初始代数换作终余代数，即得**余自由余单子（cofree comonad）** $F^\infty(A) := \nu X.\, (A \times FX)$，其余单子余代数范畴同构于 $F$-余代数范畴：$\operatorname{Coalg}_{\mathrm{cmd}}(F^\infty) \cong \operatorname{Coalg}(F)$，在计算中刻画每个节点都带标签的无穷流与无穷共归纳树。
 
-### 15.4.1 单子变换器与顺序敏感性
+### 15.2.1 单子变换器与顺序敏感性
 
 实践中常用的**单子变换器（monad transformers）**为任意基底单子 $m$ 穿上一层新效应，并配备单子态射 $\mathrm{lift} : m \Rightarrow t(m)$：
 
@@ -190,12 +190,12 @@ $$
 
 ## 15.3 PROPs、Frobenius 蜘蛛与超图范畴
 
-从软件中的串行计算效应转向工程中的**空间并行与无向开放网络**，我们把第 12 章对应用范畴论的导览升级为严格公理体系。
+从软件中的串行计算效应转向工程中的**空间并行与无向开放网络**，我们承接第 12 章的对称幺半范畴与弦图演算，建立面向开放网络与应用范畴论的严格公理体系。
 
 > [!NOTE] 定义 15.7（PROP 与图形线性代数）
 > 一个**PROP（Products and Permutations category）**（Mac Lane, 1965）是对象集为自然数 $\operatorname{Ob}(\mathcal{P}) = \mathbb{N}$、对象上张量积为加法 $m + n$（单位对象为 $0$）的严格对称幺半范畴。PROP 态射是对象上恒等的严格对称幺半函子。
 >
->   典型例子是交换半环/环 $R$ 上的矩阵 PROP $\Mat_R$：态射 $n \to m$ 为 $m \times n$ 矩阵，复合为矩阵乘法，张量积 $\oplus$ 为分块对角直和。控制论中的**信号流图（signal flow graphs）**正是由加法、零源、复制、丢弃与标量放大器生成的自由 PROP，其函子语义直达 $\Mat_R$，使线性代数化作纯图形重写！
+>   典型例子是交换半环/环 $R$ 上的矩阵 PROP $\mathbf{Mat}_R$：态射 $n \to m$ 为 $m \times n$ 矩阵，复合为矩阵乘法，张量积 $\oplus$ 为分块对角直和。控制论中的**信号流图（signal flow graphs）**正是由加法、零源、复制、丢弃与标量放大器生成的自由 PROP，其函子语义直达 $\mathbf{Mat}_R$，使线性代数化作纯图形重写！
 
 为刻画无向电路、化学反应网与并发端口等允许导线任意**分叉、合并、生成与终止**的网络拓扑，我们引入特殊交换 Frobenius 结构与超图范畴：
 
@@ -207,9 +207,9 @@ $$
 > 3. **Frobenius 律**：
 >
 > $$
-> (\id_X \otimes \mu) \circ (\delta \otimes \id_X) = \delta \circ \mu = (\mu \otimes \id_X) \circ (\id_X \otimes \delta);
+> (\mathrm{id}_X \otimes \mu) \circ (\delta \otimes \mathrm{id}_X) = \delta \circ \mu = (\mu \otimes \mathrm{id}_X) \circ (\mathrm{id}_X \otimes \delta);
 > $$
-> 4. **特殊律（special law）**：$\mu \circ \delta = \id_X$。
+> 4. **特殊律（special law）**：$\mu \circ \delta = \mathrm{id}_X$。
 >
 >   若 $\mathcal{C}$ 中每个对象皆配备与 $\otimes$ 和 $I$ 相容的 SCFM 结构（即 $X \otimes Y$ 上的 Frobenius 结构由 $X, Y$ 逐分量张量给出），称 $\mathcal{C}$ 为**超图范畴（hypergraph category）**。
 
@@ -226,16 +226,16 @@ flowchart LR
 ```
 
 > [!IMPORTANT] 定理 15.9（蜘蛛定理与 $\mathbf{Cospan}(\mathbf{FinSet})$ 等价定理）
-> 1. **（蜘蛛定理）**在配备 SCFM $(X, \mu, \eta, \delta, \varepsilon)$ 的对称幺半范畴中，记 $s_{m,n} : X^{\otimes m} \to X^{\otimes n}$ 为“先以迭代 $\mu$ 将 $m$ 根输入合并成 1 根，再以迭代 $\delta$ 分叉为 $n$ 根输出”的典范 $(m,n)$-蜘蛛（$m=0$ 用 $\eta$，$n=0$ 用 $\varepsilon$）。则任意仅由 $\mu, \eta, \delta, \varepsilon, \gamma, \id_X$ 拼成的**连通弦图**均等于 $s_{m,n}$；特别地，两只蜘蛛只要通过 $p \ge 1$ 根导线相连，便自动融合为一只大蜘蛛！
+> 1. **（蜘蛛定理）**在配备 SCFM $(X, \mu, \eta, \delta, \varepsilon)$ 的对称幺半范畴中，记 $s_{m,n} : X^{\otimes m} \to X^{\otimes n}$ 为“先以迭代 $\mu$ 将 $m$ 根输入合并成 1 根，再以迭代 $\delta$ 分叉为 $n$ 根输出”的典范 $(m,n)$-蜘蛛（$m=0$ 用 $\eta$，$n=0$ 用 $\varepsilon$）。则任意仅由 $\mu, \eta, \delta, \varepsilon, \gamma, \mathrm{id}_X$ 拼成的**连通弦图**均等于 $s_{m,n}$；特别地，两只蜘蛛只要通过 $p \ge 1$ 根导线相连，便自动融合为一只大蜘蛛！
 > 2. **（Lack, 2004）**由单个 SCFM 生成元自由生成的 PROP 同构于有限集余跨度范畴的骨架 $\mathbf{Cospan}(\mathbf{FinSet})$（态射 $m \to n$ 为余跨度同构类 $\mathbf{m} \to N \leftarrow \mathbf{n}$，复合由**推出**粘合顶点，张量为不交并 $\amalg$）。
 
-**核心证明思路.** 对任意连通弦图，反复应用 Frobenius 律 $(\mathrm{id} \otimes \mu)(\delta \otimes \mathrm{id}) = \delta \circ \mu = (\mu \otimes \mathrm{id})(\mathrm{id} \otimes \delta)$ 与（余）结合/（余）交换律，可将所有乘法节点 $\mu$ 逐步推至左侧、所有余乘法节点 $\delta$ 推至右侧，使每条连通分支化为两只或多只蜘蛛沿若干平行边相连的标准形；若两只蜘蛛间有多于一条连边（$p \ge 2$），则多出的平行环路形如 $\mu \circ \delta$，由**特殊律 $\mu \circ \delta = \id_X$** 逐条消去直至只剩单边，从而彻底塌缩为 $s_{m,n}$。在 $\mathbf{Cospan}(\mathbf{FinSet})$ 中，每条余跨度 $\mathbf{m} \xrightarrow{f} N \xleftarrow{g} \mathbf{n}$ 按顶点 $v \in N$ 恰好分解为不交蜘蛛 $\bigotimes_{v \in N} s_{|f^{-1}(v)|, |g^{-1}(v)|}$，而余跨度的推出复合正是在计算粘合后的连通分支——精确对应蜘蛛融合！ $\blacksquare$
+**核心证明思路.** 对任意连通弦图，反复应用 Frobenius 律 $(\mathrm{id} \otimes \mu)(\delta \otimes \mathrm{id}) = \delta \circ \mu = (\mu \otimes \mathrm{id})(\mathrm{id} \otimes \delta)$ 与（余）结合/（余）交换律，可将所有乘法节点 $\mu$ 逐步推至左侧、所有余乘法节点 $\delta$ 推至右侧，使每条连通分支化为两只或多只蜘蛛沿若干平行边相连的标准形；若两只蜘蛛间有多于一条连边（$p \ge 2$），则多出的平行环路形如 $\mu \circ \delta$，由**特殊律 $\mu \circ \delta = \mathrm{id}_X$** 逐条消去直至只剩单边，从而彻底塌缩为 $s_{m,n}$。在 $\mathbf{Cospan}(\mathbf{FinSet})$ 中，每条余跨度 $\mathbf{m} \xrightarrow{f} N \xleftarrow{g} \mathbf{n}$ 按顶点 $v \in N$ 恰好分解为不交蜘蛛 $\bigotimes_{v \in N} s_{|f^{-1}(v)|, |g^{-1}(v)|}$，而余跨度的推出复合正是在计算粘合后的连通分支——精确对应蜘蛛融合！ $\blacksquare$
 
 若想给抽象导线顶点赋予物理含义（例如在端口间连上电阻、电容或马尔可夫转移率），只需引入 Brendan Fong（2015）的**装饰余跨度（decorated cospans）**：给定一个松对称幺半函子 $F : (\mathbf{FinSet}, +) \to (\mathbf{Set}, \times)$（为每个有限节点集 $N$ 分配其上所有网络结构的集合 $F(N)$），一个**$F$-装饰余跨度**即余跨度 $\mathbf{m} \to N \leftarrow \mathbf{n}$ 附带装饰 $d \in F(N)$；复合时底余跨度取推出 $N_1 +_{\mathbf{k}} N_2$，装饰经 $F(N_1) \times F(N_2) \xrightarrow{\varphi} F(N_1 + N_2) \xrightarrow{F([i_1,i_2])} F(N_1 +_{\mathbf{k}} N_2)$ 合并。由此构成的超图范畴 $F\mathbf{Cospan}$ 让两个开放电路像积木一样沿共享端子拼接，其黑箱电压–电流行为通过超图函子 $F\mathbf{Cospan} \to \mathbf{LinRel}$ 严格保持组合性！
 
 ## 15.4 Tambara 模、Profunctor Optics 与多项式函子 $\mathbf{Poly}$
 
-最后我们转向**双向数据流与交互式计算**：既有“前向读取/输出”，又有“反向写回/输入”。最简洁的原型是第 12 章初遇的**良态透镜**。
+最后我们转向**双向数据流与交互式计算**：既有“前向读取/输出”，又有“反向写回/输入”。最简洁的原型是第 7 章（第 7.3 节 `Store` 余单子，亦见第 4 章第 4.5 节）初遇的**良态透镜**。
 
 > [!IMPORTANT] 命题 15.10（良态透镜即 Store 余单子余代数）
 > 定义状态存储余单子 $\mathrm{Store}_A(S) = (A \to S) \times A$，其余单位 $\varepsilon(g, a) = g(a)$、余乘法 $\delta(g, a) = (\lambda a'.\, (g, a'),\; a)$。则一对映射 $\mathrm{get} : S \to A$ 与 $\mathrm{set} : S \times A \to S$ 满足三条透镜定律（GetPut: $\mathrm{set}(s, \mathrm{get}(s)) = s$；PutGet: $\mathrm{get}(\mathrm{set}(s, a)) = a$；PutPut: $\mathrm{set}(\mathrm{set}(s, a), a') = \mathrm{set}(s, a')$），当且仅当 $\mathrm{coalg}(s) = (\lambda a.\, \mathrm{set}(s, a),\; \mathrm{get}(s))$ 是 $\mathrm{Store}_A$-余代数。
@@ -326,7 +326,7 @@ $$ $\blacksquare$
   
   
   
-**表：同一套 Tambara 引擎下的 Profunctor Optics 大一统**
+**表 15.1：同一套 Tambara 引擎下的 Profunctor Optics 大一统**
 
   
   
@@ -378,7 +378,7 @@ $$
 > [!WARNING] 效应组合与双向结构中的三大误区
 > 1. **误以为单子变换器可以随意交换顺序**：`StateT s (Either e)`（失败回滚）与 `ExceptT e (State s)`（失败保留状态）语义截然不同；更不能假定任意两个单子总能用 Beck 分配律复合（如 $\mathcal{P}\mathcal{P}$ 与 $\mathcal{D}\mathcal{P}_{\mathrm{fin}}$ 均已被证不存在分配律）。
 > 2. **编写破坏法则的“非良态透镜（Unlawful Lenses）”**：例如在 `set` 中顺手清洗字符串空格、或忽略输入值，都会打破命题 15.10 中的 $\mathrm{Store}_A$-余代数定律，导致光学组件在复合与代码重构时出现难以追踪的状态错乱。
-> 3. **混淆特殊 Frobenius（超图范畴）与非特殊 Frobenius 代数（2D TQFT）**：在超图范畴与 $\mathbf{Cospan}(\mathbf{FinSet})$ 中，**特殊律 $\mu \circ \delta = \id_X$** 消灭了一切内部环路，因此连通弦图只取决于输入/输出端口数 $(m, n)$；但在二维拓扑量子场论（2D TQFT，即对称幺半函子 $\mathbf{2Cob} \to \Vect_k$）中**必须去掉特殊律**，因为 $\mu \circ \delta$ 代表一个**亏格为 1 的环柄（环面孔洞）**——非特殊交换 Frobenius 代数分类 2D TQFT，连通配边由端口数 $(m, n)$ 与**亏格 $g$** 共同决定！
+> 3. **混淆特殊 Frobenius（超图范畴）与非特殊 Frobenius 代数（2D TQFT）**：在超图范畴与 $\mathbf{Cospan}(\mathbf{FinSet})$ 中，**特殊律 $\mu \circ \delta = \mathrm{id}_X$** 消灭了一切内部环路，因此连通弦图只取决于输入/输出端口数 $(m, n)$；但在二维拓扑量子场论（2D TQFT，即对称幺半函子 $\mathbf{2Cob} \to \mathbf{Vect}_k$）中**必须去掉特殊律**，因为 $\mu \circ \delta$ 代表一个**亏格为 1 的环柄（环面孔洞）**——非特殊交换 Frobenius 代数分类 2D TQFT，连通配边由端口数 $(m, n)$ 与**亏格 $g$** 共同决定！
 
 > [!NOTE] 大师视界：效应模块化与双向组合性的统一蓝图
 > 回望本章的四大板块，编程语言理论（PL）与应用范畴论（ACT）在深层结构上遥相呼应：
@@ -501,6 +501,6 @@ const pipeline = seriesMoore(accum, alarm);
 1. **15.1** **[基础]**  **环单子的 Beck 分配律验证**：取自由幺半群单子 $S = \mathrm{Free}_{\mathbf{Mon}}$ 与自由阿贝尔群单子 $T = \mathrm{Free}_{\mathbf{Ab}}$，显式写出分配律 $\lambda : ST \Rightarrow TS$ 的公式，并在 $SST(X)$ 中的二项式元素 $((x + y), (u + v))$ 上验证定义 15.1 中的第一条乘法五边形交换。
 2. **15.2** **[基础]**  **单子变换器顺序差异与异常单子分配律**：（1）显式对比 `StateT Int (Either String)` 与 `ExceptT String (State Int)` 在程序“将状态加 1，然后抛出异常 `"err"`”上的不同运行结果；（2）对任意单子 $(M, \eta, \mu)$ 与异常单子 $E(X) = X + 1$，验证自然变换 $\lambda_X : M X + 1 \to M(X + 1)$（将 $\mathrm{inl}(m)$ 映为 $M(\mathrm{inl})(m)$，将 $\mathrm{inr}(*)$ 映为 $\eta(\mathrm{inr}(*))$）满足全部四条 Beck 分配律（从而给出 `ExceptT` 变换器的范畴论本质）。
 3. **15.3** **[进阶]**  **自由单子代数即 $F$-代数与余自由余单子**：（1）补全定理 15.4 中 $\mathcal{C}^{F^*} \cong \operatorname{Alg}(F)$ 的同构细节（包括验证态射间的双射）；（2）对偶构造余自由余单子 $F^\infty(A) = \nu X.\, (A \times FX)$ 的余单位 $\varepsilon_A : F^\infty A \to A$ 与余乘法 $\delta_A : F^\infty A \to F^\infty(F^\infty A)$，并给出其在 Haskell 惰性列表流上的具体实例。
-4. **15.4** **[进阶]**  **Frobenius 蜘蛛融合与 2D TQFT 的亏格柄**：（1）仅利用定义 15.8 中的公理，分步代数证明两只 $(2,2)$-蜘蛛沿两条中间导线复合后等于一只 $(2,2)$-蜘蛛，即 $s_{2,2} \circ s_{2,2} = s_{2,2}$；（2）若去掉特殊律 $\mu \circ \delta = \id_X$，令“亏格柄”态射为 $h := \mu \circ \delta : X \to X$，证明 $h$ 与乘法满足中心性 $h \circ \mu = \mu \circ (h \otimes \id_X) = \mu \circ (\id_X \otimes h)$，并计算 $s_{2,2} \circ s_{2,2}$ 用 $h$ 与 $s_{2,2}$ 的表达式。
+4. **15.4** **[进阶]**  **Frobenius 蜘蛛融合与 2D TQFT 的亏格柄**：（1）仅利用定义 15.8 中的公理，分步代数证明两只 $(2,2)$-蜘蛛沿两条中间导线复合后等于一只 $(2,2)$-蜘蛛，即 $s_{2,2} \circ s_{2,2} = s_{2,2}$；（2）若去掉特殊律 $\mu \circ \delta = \mathrm{id}_X$，令“亏格柄”态射为 $h := \mu \circ \delta : X \to X$，证明 $h$ 与乘法满足中心性 $h \circ \mu = \mu \circ (h \otimes \mathrm{id}_X) = \mu \circ (\mathrm{id}_X \otimes h)$，并计算 $s_{2,2} \circ s_{2,2}$ 用 $h$ 与 $s_{2,2}$ 的表达式。
 5. **15.5** **[挑战]**  **依值透镜与小范畴即 $\mathbf{Poly}$-余幺半群（Ahman–Uustalu 定理）**：（1）利用米田引理完整证明定义 15.13 中的双射 $\mathbf{Poly}(p, q) \cong \prod_{i \in p(1)} \sum_{j \in q(1)} \mathbf{Set}(q[j], p[i])$，并验证依值透镜的复合公式与多项式自然变换的竖直复合完全一致；（2）证明在幺半范畴 $(\mathbf{Poly}, \triangleleft, y)$ 中，一个余幺半群对象 $(c, \varepsilon : c \to y,\; \delta : c \to c \triangleleft c)$ 精确等价于一个小范畴 $\mathcal{C}$（提示：取 $\operatorname{Ob}(\mathcal{C}) = c(1)$，对每个对象 $i \in c(1)$，令 $c[i]$ 为以 $i$ 为定义域的所有态射集合！）。
 6. **15.6** **[编程]**  **代数效应处理器与多项式状态机编程实验**：（1）扩展本章 Haskell 代码，在自由单子签名余积 `StateF s :+: LogF` 中再并入一个异常效应 `AbortF e`，分别编写“异常时回滚状态”与“异常时保留状态与日志”两套处理器并对比测试；（2）用本章 TypeScript 代码的 `DepLens` 与 `Moore` 实现一个三段串联状态机流水线，编写测试验证 `composeDepLens` 满足严格结合律与单位律。

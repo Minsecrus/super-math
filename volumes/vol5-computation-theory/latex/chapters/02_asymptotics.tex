@@ -6,7 +6,7 @@
 \begin{intuition}[从形式符号到复平面地貌：为什么奇点主宰系数增长]
 第~1 章把组合对象装入形式幂级数 $A(z)=\sum_{n\ge 0} a_n z^n$，在不问收敛性的前提下推导精确恒等式与递推。然而在算法分析与大规模组合计数中，人们更关心规模 $n\to\infty$ 时 $a_n$ 的主导增长阶与次阶修正：例如含 $n$ 个内节点的二叉树总数 $C_n$ 随 $n$ 呈怎样的指数与多项式标度？将整数 $n$ 拆分为正整数之和的分拆数 $p(n)$ 为何既非多项式也非纯指数，而是亚指数 $\exp(\Theta(\sqrt{n}))$？
 
-将形式变元 $z$ 升格为复变量 $z\in\C$ 后，生成函数 $A(z)$ 成为复平面上的解析函数，其全局几何地貌直接编码了系数序列 $a_n$ 的渐近规律\idxtarget{idx:ch2-asymptotics}：
+将形式变元 $z$ 升格为复变量 $z\in\C$ 后，生成函数 $A(z)$ 成为复平面上的解析函数，其全局几何地貌直接编码了系数序列 $a_n$ 的渐近规律：
 \begin{enumerate}
   \item \textbf{奇点位置决定指数底数}：若 $A(z)$ 的收敛半径为 $\rho\in(0,\infty)$，则系数必然满足指数标度 $a_n = \rho^{-n}\cdot\theta(n)$，其中 $\theta(n)$ 为亚指数因子。对于非负实系数级数，Pringsheim 定理保证了正实轴上的点 $z=\rho$ 必为奇点，使主奇点定位化归为一维实轴扫描。
   \item \textbf{奇点形态决定多项式因子}：在收敛圆上的主奇点附近，$A(z)$ 的局部奇异展开（极点、代数分支点或对数奇点）可以通过 Hankel 围道变形“逐项迁移”为 $a_n$ 的渐近展开，例如平方根分支 $(1-z/\rho)^{1/2}$ 必然对应 $n^{-3/2}$ 标度。
@@ -111,7 +111,7 @@
 \end{equation}
 \eqref{eq:ch2-cauchy-coeff} 立即将系数的指数增长率绑定在收敛圆 $|z|=R$ 上。
 
-\begin{definition}[奇点与主奇点]\label{def:ch2-dominant-sing}\idxtarget{idx:ch2-dominant-singularity}
+\begin{definition}[奇点与主奇点]\label{def:ch2-dominant-sing}\idxtarget{idx:ch2-dominant-singularity}\idxtarget{idx:ch2-asymptotics}
 设 $f(z)$ 在开盘 $|z|<R$（$0<R<\infty$）内解析。称边界点 $\zeta$（$|\zeta|=R$）为 $f$ 的\term{正则点}，若存在 $\zeta$ 的开邻域 $U$ 及 $U$ 上的解析函数 $g$，使得 $g$ 在 $U\cap\{|z|<R\}$ 上与 $f$ 一致；否则称 $\zeta$ 为 $f$ 在收敛圆周上的\term{奇点}，亦称为\term{主奇点}（dominant singularity）。
 \end{definition}
 
@@ -205,7 +205,7 @@
     = \exp\!\bigl(-(n+1)\ln(1+t/n)\bigr)
     = e^{-t}\!\left(1 + \frac{t^2-2t}{2n} + O\!\left(\frac{|t|^4+1}{n^2}\right)\right).
   \]
-  将近端积分补回全围道 $\mathcal{H}$（误差同为超多项式小量），并调用 Gamma 函数的 Hankel 围道表示（卷二·第~7 章）：对任意 $s\in\C$，
+  将近端积分补回全围道 $\mathcal{H}$（误差同为超多项式小量），并调用 Gamma 函数的 Hankel 围道表示（结合卷二·第~8 章 $\Gamma$ 函数的亚纯延拓，沿负实轴收缩 Hankel 围道并套用 Euler 余元公式 $\Gamma(s)\Gamma(1-s)=\pi/\sin(\pi s)$ 可得）：对任意 $s\in\C$，
   \[
     \frac{1}{2\pi i}\int_{\mathcal{H}} (-t)^{-s} e^{-t}\,\dd t = \frac{1}{\Gamma(s)}.
   \]
@@ -357,7 +357,7 @@ Pringsheim 定理只保证 $z=R$ 是主奇点，绝不保证它是收敛圆上\e
 将 $J_0$ 与 $J_1$ 相加即证 \eqref{eq:ch2-hayman-formula}。
 \end{proof}
 
-作为鞍点法与 Hayman 判据的典范检验，我们直接由 $G(z)=e^z$ 导出 Stirling 阶乘公式，全程无需 Wallis 乘积或 Euler--Maclaurin 求和。
+作为鞍点法与 Hayman 判据的典范检验，我们直接由 $G(z)=e^z$ 导出 Stirling 阶乘公式，全程无需 Wallis 乘积或 Euler--Maclaurin 求和（与卷二·第~8 章定理~8.9 的实轴 Laplace 积分证法互为对照）。
 
 \begin{proposition}[鞍点法推导 Stirling 阶乘渐近]\label{prop:ch2-stirling-saddle}
 函数 $G(z)=e^z$ 为 Hayman 可容许函数，从而 $[z^n]e^z = \frac{1}{n!} \sim \frac{e^n}{n^n\sqrt{2\pi n}}$，等价于 \term{Stirling 公式}
@@ -491,7 +491,7 @@ def cauchy_coeff(func, n, radius, num_pts=1024):
 
 
 def exact_partitions(max_n):
-    # 定理 2.10 约数和递推: n p(n) = sum sigma(k) p(n-k)
+    # 定理 2.15 约数和递推: n p(n) = sum sigma(k) p(n-k)
     sigma = [0] * (max_n + 1)
     for d in range(1, max_n + 1):
         for m in range(d, max_n + 1, d):
@@ -597,7 +597,7 @@ if __name__ == "__main__":
 本章将第~1 章的形式代数与卷二的复分析融为一体，并向全卷后续主题延伸出三条主干接口：
 \begin{enumerate}
   \item \textbf{复分析与微局部接口}：奇点迁移定理把卷二·第~7 章的 Cauchy 留数与围道变形系统化为 $\Delta$-域上的“局部展开 $\to$ 全局系数”线性泛函；Hayman 鞍点定理则是复平面上的最速下降法（鞍点法）在正系数生成函数上的自动判准，避免了手工构造下降路径的繁琐。
-  \item \textbf{概率极限与大偏差接口}：定义~\ref{def:ch2-hayman} 中的 $a(r), b(r)$ 本质上是指数倾斜分布 $X_r$ 的均值与方差（鞍点方程 $a(r_n)=n$ 即矩匹配条件）；这与第~4 章的 Chernoff 上界及随机图生成树计数、以及卷二·第~19 章的局部中心极限定理共享同一套 Saddle-Point / Cram\'er 倾斜机制。
+  \item \textbf{概率极限与大偏差接口}：定义~\ref{def:ch2-hayman} 中的 $a(r), b(r)$ 本质上是指数倾斜分布 $X_r$ 的均值与方差（鞍点方程 $a(r_n)=n$ 即矩匹配条件）；这与第~4 章的 Chernoff 上界及随机图生成树计数、以及卷二·第~19 章的中心极限定理与 Cram\'er 大偏差原理共享同一套 Saddle-Point / Cram\'er 倾斜机制。
   \item \textbf{算法平均复杂度接口}：二叉树高度、随机排列轮换数与哈希碰撞深度的平均情形分析，都可先借符号方法写出二元生成函数 $F(z,u)$，再对参数 $u$ 求导并在主奇点处作奇点迁移，从而一步读出期望与方差的精确渐近常量。
 \end{enumerate}
 \end{masterbox}

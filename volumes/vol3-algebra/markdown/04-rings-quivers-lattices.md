@@ -7,7 +7,7 @@
 
 ## 4.1 理想、因子分解阶梯与 Jacobson 根
 
-本节中环含幺而不必交换；讨论素理想与因子分解时（第第 4.1.2 节 小节）环为交换环，此时左理想、右理想与双边理想一致，简称理想。
+本节中环含幺而不必交换；讨论素理想与因子分解时（第 4.1.2 小节）环为交换环，此时左理想、右理想与双边理想一致，简称理想。
 
 ### 4.1.1 素理想、极大理想与 Zorn 引理
 
@@ -137,7 +137,7 @@ $$
 > [!IMPORTANT] 引理 4.17（Schur 引理）
 > 设 $S, S'$ 为单左 $R$-模。则每个非零同态 $S \to S'$ 都是同构；特别地 $\operatorname{End}_R(S)$ 是除环，且 $S \not\cong S'$ 时 $\operatorname{Hom}_R(S, S') = 0$。若 $R$ 是代数闭域 $k$ 上的代数且 $\dim_k S < \infty$，则 $\operatorname{End}_R(S) = k$。
 
-**证明.** 非零同态的核是 $S$ 的真子模，故为 $0$；像是 $S'$ 的非零子模，故为 $S'$。若 $k$ 代数闭，$\varphi \in \operatorname{End}_R(S)$ 有特征值 $\lambda \in k$，$\varphi - \lambda$ 不是单射，故为 $0$。 $\blacksquare$
+**证明.** 与第 3 章引理 3.5 完全相同的论证（非零同态的核与像均为子模，以及代数闭域上对任意 $\varphi \in \operatorname{End}_R(S)$ 取特征值 $\lambda \in k$ 使 $\varphi - \lambda\,\mathrm{id}_S$ 不可逆）仅依赖模的单性，由 $k[G]$-模原样推广至任意结合环上的单左 $R$-模即得。 $\blacksquare$
 
 环 $R$ 称为**半单环**（semisimple ring），若左正则模 ${}_R R$ 是半单模。此时每个左 $R$-模都是自由模的商，从而半单。
 
@@ -211,10 +211,10 @@ $$
 > $(a, b)_k$ 是 $4$ 维中心单代数，且
 >
 > $$
-> \begin{aligned}
+> \begin{gathered}
 > \operatorname{N}(x) = w^2 - a x_1^2 - b x_2^2 + ab \, x_3^2 \in k, \\
 >     \operatorname{N}(xy) = \operatorname{N}(x)\operatorname{N}(y).
-> \end{aligned}
+> \end{gathered}
 > $$
 >
 >   若二次型 $\operatorname{N}$ 只在 $x = 0$ 处为零，则 $(a, b)_k$ 是除代数；否则 $(a, b)_k \cong M_2(k)$。
@@ -269,10 +269,10 @@ $e_i$ 是两两正交的幂等元，$1 = \sum_i e_i$；$kQ$ 有限维当且仅�
 > 在 ${\mathbb{Z}}^n$ 上定义 **Euler 型**（Euler form）与 **Tits 型**（Tits form）
 >
 > $$
-> \begin{aligned}
+> \begin{gathered}
 > \langle x, y \rangle = \sum_{i \in Q_0} x_i y_i - \sum_{\alpha \in Q_1} x_{s(\alpha)} y_{t(\alpha)}, \\
 >     q_Q(x) = \langle x, x \rangle,
-> \end{aligned}
+> \end{gathered}
 > $$
 >
 >   以及对称化 $(x, y) = \langle x, y \rangle + \langle y, x \rangle$。则对任意有限维表示 $X, Y$，$\operatorname{Ext}^m_{kQ}(X, Y) = 0$（$m \ge 2$），且

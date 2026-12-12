@@ -25,31 +25,18 @@
 一个满秩格到底必然包含多短的非零向量？体积鸽笼原理给出了无条件几何上界。
 
 > [!IMPORTANT] 定理 20.2（Minkowski 凸体定理）
-> 设 $\Lambda\subset{\mathbb{R}}^n$ 为满秩格，$K\subset{\mathbb{R}}^n$ 为关于原点中心对称（$x\in K\implies -x\in K$）的有界凸可测体。若 $\operatorname{Vol}(K) > 2^n \det(\Lambda)$，则 $K$ 中必包含至少一个非零格向量 $v\in\Lambda\setminus\{0\}$。（若 $K$ 紧致，条件可放宽至 $\operatorname{Vol}(K)\ge 2^n\det(\Lambda)$。）
+> 设 $\Lambda\subset{\mathbb{R}}^n$ 为满秩格，$K\subset{\mathbb{R}}^n$ 为关于原点中心对称（$x\in K\implies -x\in K$）的凸可测体。若 $\operatorname{Vol}(K) > 2^n \det(\Lambda)$，则 $K$ 中必包含至少一个非零格向量 $v\in\Lambda\setminus\{0\}$。（若 $K$ 紧致，条件可放宽至 $\operatorname{Vol}(K)\ge 2^n\det(\Lambda)$。）
 
-**证明.** 考虑半尺度凸体 $S := \frac{1}{2} K = \{x/2 : x\in K\}$，其体积为 $\operatorname{Vol}(S) = 2^{-n}\operatorname{Vol}(K) > \det(\Lambda)$。固定 $\Lambda$ 的任一基 $B$，则所有格平移基本平行体 $\{\mathcal{P}(B)+w\}_{w\in\Lambda}$ 构成 ${\mathbb{R}}^n$ 的两两不相交剖分。由此把 $S$ 切分为不相交片块 $S_w := S\cap (\mathcal{P}(B)+w)$，并将每块平移回原点基本域记为 $T_w := S_w - w \subseteq \mathcal{P}(B)$。由体积的平移不变性与可数可加性，
-
-$$
-\sum_{w\in\Lambda} \operatorname{Vol}(T_w) = \sum_{w\in\Lambda} \operatorname{Vol}(S_w) = \operatorname{Vol}(S) > \det(\Lambda) = \operatorname{Vol}(\mathcal{P}(B)).
-$$
-
-如果所有 $T_w$ 在 $\mathcal{P}(B)$ 中两两不相交，其总体积必不超过 $\operatorname{Vol}(\mathcal{P}(B))$，矛盾！因此必存在两个不同格点 $w_1\neq w_2\in\Lambda$ 使 $T_{w_1}\cap T_{w_2}\neq\emptyset$。取公共点 $p\in T_{w_1}\cap T_{w_2}$，则 $x_1 := p+w_1\in S$ 且 $x_2 := p+w_2\in S$，二者满足 $x_1 - x_2 = w_1 - w_2 \in \Lambda\setminus\{0\}$。由 $x_1, x_2\in \frac{1}{2}K$ 知 $2x_1, 2x_2\in K$；由中心对称性 $-2x_2\in K$；最后由凸性，其中点
-
-$$
-v := x_1 - x_2 = \frac{1}{2}(2x_1) + \frac{1}{2}(-2x_2) \in K \cap (\Lambda\setminus\{0\}),
-$$
-
-证毕。 $\blacksquare$
+**证明.** 完整证明（以半尺度集 $\frac{1}{2}K$ 在基本域 $\mathcal{P}(B)$ 中的体积鸽笼原理建立严格不等式情形，再对紧致集取缩放族 $(1+\varepsilon)K$ 并利用格的离散有限性取 $\varepsilon\to 0^+$ 得到紧致等号情形）直接调用卷三·第 11 章（定理 11.22，含无界开/严格与紧致等号两种情形）。在本章后续的格最短向量与逐次极小值估计中，仅需将定理分别特化于中心对称 $\ell_\infty$ 闭超立方体 $[-r,r]^n$（推论 20.3）与 $\ell_2$ 欧氏闭球 $\overline{B}_2(0,R)$（习题 20.2）。 $\blacksquare$
 
 > [!IMPORTANT] 推论 20.3（Minkowski 第一定理）
 > 对任意 $n$ 维满秩格 $\Lambda\subset{\mathbb{R}}^n$，最短非零格向量长度满足
 >
 > $$
->
->   \lambda_1(\Lambda) \le \sqrt{n}\,\det(\Lambda)^{1/n}.
+> \lambda_1(\Lambda) \le \sqrt{n}\,\det(\Lambda)^{1/n}. \tag{20.1}
 > $$
 
-**证明.** 对任意 $\varepsilon>0$，取原点对称闭超立方体 $K_\varepsilon := [-r, r]^n$，其中 $r := \det(\Lambda)^{1/n} + \varepsilon$。显然 $\operatorname{Vol}(K_\varepsilon) = (2r)^n > 2^n\det(\Lambda)$。由定理 20.2，$K_\varepsilon$ 含非零格向量 $v\in\Lambda\setminus\{0\}$，其满足 $\|v\|_\infty \le r$，从而欧氏范数 $\|v\|_2 \le \sqrt{n}\|v\|_\infty \le \sqrt{n}\bigl(\det(\Lambda)^{1/n}+\varepsilon\bigr)$。因格离散且闭球内仅有有限个格点，令 $\varepsilon\to 0^+$ 即得 (推论 20.3)。（若改取欧氏闭球 $B_2(0, R)$，由球体积公式 $\operatorname{Vol}(B_2(0,R))=\frac{\pi^{n/2}}{\Gamma(n/2+1)}R^n$ 还可将常数收紧至 $\sqrt{\frac{2n}{\pi e}}(1+o(1))\det(\Lambda)^{1/n}$。） $\blacksquare$
+**证明.** 对任意 $\varepsilon>0$，取原点对称闭超立方体 $K_\varepsilon := [-r, r]^n$，其中 $r := \det(\Lambda)^{1/n} + \varepsilon$。显然 $\operatorname{Vol}(K_\varepsilon) = (2r)^n > 2^n\det(\Lambda)$。由定理 20.2，$K_\varepsilon$ 含非零格向量 $v\in\Lambda\setminus\{0\}$，其满足 $\|v\|_\infty \le r$，从而欧氏范数 $\|v\|_2 \le \sqrt{n}\|v\|_\infty \le \sqrt{n}\bigl(\det(\Lambda)^{1/n}+\varepsilon\bigr)$。因格离散且闭球内仅有有限个格点，令 $\varepsilon\to 0^+$ 即得 (20.1)。（若改取欧氏闭球 $B_2(0, R)$，由球体积公式 $\operatorname{Vol}(B_2(0,R))=\frac{\pi^{n/2}}{\Gamma(n/2+1)}R^n$ 还可将常数收紧至 $\sqrt{\frac{2n}{\pi e}}(1+o(1))\det(\Lambda)^{1/n}$。） $\blacksquare$
 
 在算法层面，刻画一组基 $B=[b_1,\dots,b_n]$ 的“倾斜程度”与格最短向量下界的核心工具是 Gram–Schmidt 正交化。
 
@@ -67,8 +54,7 @@ $$
 > 则：(1) $\det(\Lambda) = \prod_{i=1}^n \|b_i^*\|_2$；(2) 对任意非零格向量 $v\in\Lambda\setminus\{0\}$，必有
 >
 > $$
->
->   \lambda_1(\Lambda) \ge \min_{1\le i\le n} \|b_i^*\|_2.
+> \lambda_1(\Lambda) \ge \min_{1\le i\le n} \|b_i^*\|_2. \tag{20.2}
 > $$
 
 **证明.** (1) 将定义写作矩阵分解 $B = B^* M^\top$，其中 $B^*=[b_1^*,\dots,b_n^*]$ 各列两两正交，$M$ 为对角线全 $1$ 的下三角矩阵（$\det M = 1$）。于是 $\det(\Lambda)^2 = \det(B^\top B) = \det\bigl((B^*)^\top B^*\bigr) = \prod_{i=1}^n \|b_i^*\|_2^2$。
@@ -81,7 +67,7 @@ $$
   = |z_k|\,\|b_k^*\|_2 \ge \|b_k^*\|_2 \ge \min_{1\le i\le n}\|b_i^*\|_2,
 $$
 
-对所有 $v\in\Lambda\setminus\{0\}$ 取最小即证 (命题 20.4)。 $\blacksquare$
+对所有 $v\in\Lambda\setminus\{0\}$ 取最小即证 (20.2)。 $\blacksquare$
 
 #### 例 20.5（Babai 最近平面法与基顺序的几何敏感性）
 
@@ -98,9 +84,8 @@ $$
 > 2. **Lov\'asz 条件**：对一切 $2\le i\le n$，在 $\operatorname{span}(b_1,\dots,b_{i-2})^\perp$ 中的二维投影满足
 >
 > $$
->
->     \delta \|b_{i-1}^*\|_2^2 \le \|\mu_{i,i-1} b_{i-1}^* + b_i^*\|_2^2
->     = \mu_{i,i-1}^2 \|b_{i-1}^*\|_2^2 + \|b_i^*\|_2^2.
+> \delta \|b_{i-1}^*\|_2^2 \le \|\mu_{i,i-1} b_{i-1}^* + b_i^*\|_2^2
+>     = \mu_{i,i-1}^2 \|b_{i-1}^*\|_2^2 + \|b_i^*\|_2^2. \tag{20.3}
 > $$
 
 > [!IMPORTANT] 定理 20.7（LLL 约简基的 $2^{(n-1)/2}$ 近似界与 Hermite 因子）
@@ -110,7 +95,7 @@ $$
 > 2. 首向量满足 $\mathrm{SVP}$ 近似界 $\|b_1\|_2 \le \alpha^{(n-1)/2}\lambda_1(\Lambda)$（$\delta=3/4$ 时为 $2^{(n-1)/2}\lambda_1(\Lambda)$）；
 > 3. 首向量同时满足 Hermite 体积界 $\|b_1\|_2 \le \alpha^{(n-1)/4}\det(\Lambda)^{1/n}$（$\delta=3/4$ 时为 $2^{(n-1)/4}\det(\Lambda)^{1/n}$）。
 
-**证明.** (1) 结合尺寸约简条件 $|\mu_{i,i-1}|\le 1/2$ 与 Lov\'asz 条件 (定义 20.6)，直接移项得
+**证明.** (1) 结合尺寸约简条件 $|\mu_{i,i-1}|\le 1/2$ 与 Lov\'asz 条件 (20.3)，直接移项得
 
 $$
 \|b_i^*\|_2^2 \ge (\delta - \mu_{i,i-1}^2)\|b_{i-1}^*\|_2^2
@@ -118,7 +103,7 @@ $$
   = \alpha^{-1}\|b_{i-1}^*\|_2^2.
 $$
 
-(2) 反复迭代 (1) 并利用 $b_1^*=b_1$，对每个 $i\in\{1,\dots,n\}$ 均有 $\|b_i^*\|_2 \ge \alpha^{-(i-1)/2}\|b_1\|_2 \ge \alpha^{-(n-1)/2}\|b_1\|_2$。对 $i$ 取最小值并代入命题 20.4 的下界 (命题 20.4)，立即得到
+(2) 反复迭代 (1) 并利用 $b_1^*=b_1$，对每个 $i\in\{1,\dots,n\}$ 均有 $\|b_i^*\|_2 \ge \alpha^{-(i-1)/2}\|b_1\|_2 \ge \alpha^{-(n-1)/2}\|b_1\|_2$。对 $i$ 取最小值并代入命题 20.4 的下界 (20.2)，立即得到
 
 $$
 \|b_1\|_2 \le \alpha^{(n-1)/2}\min_{1\le i\le n}\|b_i^*\|_2 \le \alpha^{(n-1)/2}\lambda_1(\Lambda).
@@ -134,14 +119,13 @@ $$
 
 两边开 $n$ 次方即得 $\|b_1\|_2 \le \alpha^{(n-1)/4}\det(\Lambda)^{1/n}$。（注意 (2) 与 (3) 基准不同：例如对角格 $\mathrm{diag}(1, M)$ 的 $\lambda_1=1$ 恒定，而 $\det^{1/2}=\sqrt{M}$ 可任意大，不能仅凭体积上界替代对 $\lambda_1$ 的控制。） $\blacksquare$
 
-**LLL 算法流程**：输入整基 $B=[b_1,\dots,b_n]\in{\mathbb{Z}}^{n\times n}$，反复执行两步直至停止：(a) **尺寸约简步**：对 $i=2,\dots,n$ 及逆序 $j=i-1,\dots,1$，令 $b_i \gets b_i - \lfloor\mu_{i,j}\rceil b_j$（强制所有 $|\mu_{i,j}|\le 1/2$）；(b) **Lov\'asz 交换步**：若存在下标 $i\in\{2,\dots,n\}$ 违背 (定义 20.6)，即 $\|b_i^* + \mu_{i,i-1} b_{i-1}^*\|_2^2 < \delta\|b_{i-1}^*\|_2^2$，则交换 $b_{i-1}\leftrightarrow b_i$ 并重新更新 Gram–Schmidt 正交化，重复 (a)；否则输出当前基。
+**LLL 算法流程**：输入整基 $B=[b_1,\dots,b_n]\in{\mathbb{Z}}^{n\times n}$，反复执行两步直至停止：(a) **尺寸约简步**：对 $i=2,\dots,n$ 及逆序 $j=i-1,\dots,1$，令 $b_i \gets b_i - \lfloor\mu_{i,j}\rceil b_j$（强制所有 $|\mu_{i,j}|\le 1/2$）；(b) **Lov\'asz 交换步**：若存在下标 $i\in\{2,\dots,n\}$ 违背 (20.3)，即 $\|b_i^* + \mu_{i,i-1} b_{i-1}^*\|_2^2 < \delta\|b_{i-1}^*\|_2^2$，则交换 $b_{i-1}\leftrightarrow b_i$ 并重新更新 Gram–Schmidt 正交化，重复 (a)；否则输出当前基。
 
 > [!IMPORTANT] 定理 20.8（LLL 算法的正确性与势能几何衰减多项式终止性）
 > 设输入为满秩整基 $B^{(0)}=[b_1^{(0)},\dots,b_n^{(0)}]\in{\mathbb{Z}}^{n\times n}$，记 $M := \max_{1\le i\le n}\|b_i^{(0)}\|_2$，固定 $\delta\in(1/4, 1)$。则 LLL 算法必在至多
 >
 > $$
->
->   S \le \frac{n(n+1)}{\log_2(1/\delta)}\log_2 M = O(n^2 \log M)
+> S \le \frac{n(n+1)}{\log_2(1/\delta)}\log_2 M = O(n^2 \log M) \tag{20.4}
 > $$
 >
 > 次交换步内终止，输出 $\mathcal{L}(B^{(0)})$ 的一个 $\delta$-LLL 约简基，总位运算时间关于输入位长呈多项式阶。
@@ -178,7 +162,7 @@ D(B^{(0)}) = \prod_{i=1}^n \|b_i^{(0)*}\|_2^{n-i+1}
   \le M^{n(n+1)/2}.
 $$
 
-设共发生 $S$ 次交换，则 $1 \le D(B^{(S)}) < (\sqrt{\delta})^S D(B^{(0)}) \le \delta^{S/2} M^{n(n+1)/2}$，两边取对数立得 (定理 20.8)。配合整系数 Gram 行列式分数表示（防有理数位长膨胀），每步算术位长亦受输入多项式控制，故 LLL 为严格多项式时间算法。 $\blacksquare$
+设共发生 $S$ 次交换，则 $1 \le D(B^{(S)}) < (\sqrt{\delta})^S D(B^{(0)}) \le \delta^{S/2} M^{n(n+1)/2}$，两边取对数立得 (20.4)。配合整系数 Gram 行列式分数表示（防有理数位长膨胀），每步算术位长亦受输入多项式控制，故 LLL 为严格多项式时间算法。 $\blacksquare$
 
 #### 例 20.9（LLL 击破低密度子集和（背包）密码）
 
@@ -216,10 +200,9 @@ $$
 > 设 $\Lambda\subset{\mathbb{R}}^n$ 为满秩格，$\varepsilon\in(0,1)$，$s\ge \eta_\varepsilon(\Lambda)$。则对任意平移中心 $c\in{\mathbb{R}}^n$，陪集高斯质量 $\rho_s(c+\Lambda):=\sum_{x\in c+\Lambda}\rho_s(x)$ 满足
 >
 > $$
->
->   \frac{s^n}{\det(\Lambda)}(1-\varepsilon)
+> \frac{s^n}{\det(\Lambda)}(1-\varepsilon)
 >   \le \rho_s(c+\Lambda)
->   \le \frac{s^n}{\det(\Lambda)}(1+\varepsilon).
+>   \le \frac{s^n}{\det(\Lambda)}(1+\varepsilon). \tag{20.5}
 > $$
 >
 > 因而从连续高斯 $D_s$ 采样并模 $\Lambda$ 归约到基本域 $\mathcal{P}(B)$ 时，所得分布与 $\mathcal{P}(B)$ 上均匀分布的统计距离至多为 $\varepsilon/2$。
@@ -231,7 +214,7 @@ $$
   = \frac{s^n}{\det(\Lambda)}\Bigl(1 + \sum_{y\in\Lambda^*\setminus\{0\}} e^{2\pi i\langle c, y\rangle}\rho_{1/s}(y)\Bigr).
 $$
 
-由三角不等式与 $s\ge\eta_\varepsilon(\Lambda)$ 的定义，余项绝对值至多为 $\sum_{y\in\Lambda^*\setminus\{0\}}\rho_{1/s}(y)=\rho_{1/s}(\Lambda^*\setminus\{0\})\le \varepsilon$，立得 (命题 20.11)。进一步，模 $\Lambda$ 归约后的概率密度恰为 $p(c)=\rho_s(c+\Lambda)/s^n$，它与均匀密度 $\det(\Lambda)^{-1}$ 的逐点相对偏差不超过 $\varepsilon$，积分即得总变差（统计距离）$\frac12\int_{\mathcal{P}(B)}|p(c)-\det(\Lambda)^{-1}|\,\mathrm{d} c\le \varepsilon/2$。经典几何界同时给出 $\eta_{2^{-n}}(\Lambda)\le \sqrt{n}/\lambda_1(\Lambda^*)$。 $\blacksquare$
+由三角不等式与 $s\ge\eta_\varepsilon(\Lambda)$ 的定义，余项绝对值至多为 $\sum_{y\in\Lambda^*\setminus\{0\}}\rho_{1/s}(y)=\rho_{1/s}(\Lambda^*\setminus\{0\})\le \varepsilon$，立得 (20.5)。进一步，模 $\Lambda$ 归约后的概率密度恰为 $p(c)=\rho_s(c+\Lambda)/s^n$，它与均匀密度 $\det(\Lambda)^{-1}$ 的逐点相对偏差不超过 $\varepsilon$，积分即得总变差（统计距离）$\frac12\int_{\mathcal{P}(B)}|p(c)-\det(\Lambda)^{-1}|\,\mathrm{d} c\le \varepsilon/2$。经典几何界同时给出 $\eta_{2^{-n}}(\Lambda)\le \sqrt{n}/\lambda_1(\Lambda^*)$。 $\blacksquare$
 
 > [!NOTE] 定义 20.12（带误差学习（LWE）与 Ring-LWE 问题）
 > 固定维度 $n$、模数 $q\ge 2$ 及 ${\mathbb{Z}}$ 上的小误差分布 $\chi$（如离散高斯分布 $D_{{\mathbb{Z}},\alpha q}$）。固定秘密 $s\in{\mathbb{Z}}_q^n$，定义 **LWE 分布** $A_{s,\chi}$：均匀随机抽 $a\stackrel{@@DOLLAR@@}{\leftarrow}{\mathbb{Z}}_q^n$，独立抽 $e\leftarrow\chi$，输出样本 $(a,\, b := \langle a, s\rangle + e\bmod q)\in{\mathbb{Z}}_q^n\times{\mathbb{Z}}_q$。
@@ -283,10 +266,9 @@ $$
 > 1. $C_+$ 加密 $\mu_1+\mu_2$，噪声 $e_+ = e_1+e_2$；$C_\times$ 加密 $\mu_1\mu_2$，噪声满足
 >
 > $$
->
->     e_\times^\top = \mu_1 e_2^\top + e_1^\top G^{-1}(C_2),
+> e_\times^\top = \mu_1 e_2^\top + e_1^\top G^{-1}(C_2),
 >     \qquad
->     \|e_\times\|_\infty \le |\mu_1|\,\|e_2\|_\infty + N\,\|e_1\|_\infty.
+>     \|e_\times\|_\infty \le |\mu_1|\,\|e_2\|_\infty + N\,\|e_1\|_\infty. \tag{20.6}
 > $$
 > 2. 沿右结合链 $C^{(d)} := C_{\mathrm{fresh},d}\cdot G^{-1}(C^{(d-1)})$ 连续执行 $d$ 次二元比特乘法，噪声增长仅随深度*线性累加*：$\|e^{(d)}\|_\infty \le (d N + 1) B_{\mathrm{fresh}}$（其中 $B_{\mathrm{fresh}}$ 为新鲜密文噪声上界），彻底摆脱 $B^{2^d}$ 双指数爆炸。
 
@@ -303,9 +285,9 @@ t^\top C_\times
 \end{aligned}
 $$
 
-由于 $G^{-1}(C_2)\in\{0,1\}^{N\times N}$ 每个矩阵元皆为 $0$ 或 $1$，其任意一列与 $e_1^\top$ 的内积绝对值至多 $N\|e_1\|_\infty$。结合三角不等式立得 (定理 20.14)。对于 $\mathrm{NAND}$ 门，$t^\top(G-C_\times) \equiv (1-\mu_1\mu_2)t^\top G - e_\times^\top\pmod q$，噪声范数界与 $C_\times$ 完全相同。解密时仅取 $C$ 中对应 $t^\top G$ 末位为 $2^{\ell-1}\approx q/2$ 的那一列 $c^*$（因 $t_{n+1}=1$，$(t^\top G)_{N} = 2^{\ell-1}$），计算 $t^\top c^*\bmod q \equiv \mu\cdot 2^{\ell-1} + (e_C)_N$，只要 $\|e_C\|_\infty < q/4$ 即精确读出 $\mu$。
+由于 $G^{-1}(C_2)\in\{0,1\}^{N\times N}$ 每个矩阵元皆为 $0$ 或 $1$，其任意一列与 $e_1^\top$ 的内积绝对值至多 $N\|e_1\|_\infty$。结合三角不等式立得 (20.6)。对于 $\mathrm{NAND}$ 门，$t^\top(G-C_\times) \equiv (1-\mu_1\mu_2)t^\top G - e_\times^\top\pmod q$，噪声范数界与 $C_\times$ 完全相同。解密时仅取 $C$ 中对应 $t^\top G$ 末位为 $2^{\ell-1}\approx q/2$ 的那一列 $c^*$（因 $t_{n+1}=1$，$(t^\top G)_{N} = 2^{\ell-1}$），计算 $t^\top c^*\bmod q \equiv \mu\cdot 2^{\ell-1} + (e_C)_N$，只要 $\|e_C\|_\infty < q/4$ 即精确读出 $\mu$。
 
-(2) 在右结合乘法链中，每次放在左操作数位置的均为新鲜密文 $C_{\mathrm{fresh},j}$（$\mu_j\in\{0,1\}$ 且 $\|e_{\mathrm{fresh},j}\|_\infty\le B_{\mathrm{fresh}}$），因此由 (定理 20.14) 得递推
+(2) 在右结合乘法链中，每次放在左操作数位置的均为新鲜密文 $C_{\mathrm{fresh},j}$（$\mu_j\in\{0,1\}$ 且 $\|e_{\mathrm{fresh},j}\|_\infty\le B_{\mathrm{fresh}}$），因此由 (20.6) 得递推
 
 $$
 \|e^{(j)}\|_\infty \le |\mu_j|\,\|e^{(j-1)}\|_\infty + N B_{\mathrm{fresh}}
@@ -318,7 +300,7 @@ $$
 
 
 
-**表：主流格密码与全同态加密范式对照**
+**表 20.1：主流格密码与全同态加密范式对照**
 
 
 
@@ -523,7 +505,7 @@ GSW dec(1^4)=1, NAND(1,1)=0
 > 至此，《超级计算理论》二十章由离散组合、逻辑极限、复杂度层级、量子计算一路抵达代数算法、纠错码、零知识证明与格密码，形成首尾闭环的完整知识网：
 >
 > 1. **卷内四章协同（第 17–20 章）**：第 17 章的有限域负包裹 NTT 为本章 Ring-LWE 与全同态加密提供 $O(n\log n)$ 环乘法引擎；第 18 章的编码距离与有界译码思想在格中化身为最近向量（CVP）与 LWE 译码；第 19 章的 IND-CPA 混合归约与模拟证明框架则直接护航 Regev 与 GSW 的后量子语义安全。
-> 2. **与第三卷、第六卷的跨卷对照**：格的 Gram 矩阵行列式与幺模等价源自卷三·第 1 与第 11 章线性代数和整环模论；Gram–Schmidt 正交化与 QR 分解在卷六·第 2 章中允许任意连续正交变换，而格算法将其严格锁入离散群 $\mathrm{GL}_n({\mathbb{Z}})$，正因“离散整系数约束”，连续空间平凡的正交化骤然升格为计算困难的 SVP/CVP。
+> 2. **与第三卷、第六卷的跨卷对照**：格的 Gram 矩阵行列式与幺模等价源自卷三·第 1 章线性代数与卷三·第 5 章整环模论（并呼应卷三·第 11 章理想格与 Minkowski 界）；Gram–Schmidt 正交化与 QR 分解在卷六·第 2 章中允许任意连续正交变换，而格算法将其严格锁入离散群 $\mathrm{GL}_n({\mathbb{Z}})$，正因“离散整系数约束”，连续空间平凡的正交化骤然升格为计算困难的 SVP/CVP。
 > 3. **前沿延展视野**：把本章 LWE/GSW 与第 19 章零知识证明融合，即催生基于格的后量子零知识证明与不可区分混淆（iO）前沿，连接起现代计算复杂性、代数几何与密码工程的最高峰。
 
 ## 本章习题

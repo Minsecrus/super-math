@@ -204,7 +204,7 @@
   \idxtarget{idx:ergodicity}集合 $A \in \mathcal{B}$ 称为 \textbf{$T$-不变集}，若 $T^{-1}A = A$（全体不变集构成子 $\sigma$-代数 $\mathcal{I} \subseteq \mathcal{B}$）。称保测系统 $(X, \mathcal{B}, \mu, T)$ 是\textbf{遍历的（ergodic）}，若任意不变集 $A \in \mathcal{I}$ 皆满足 $\mu(A) = 0$ 或 $\mu(A) = 1$（等价地，任何 $T$-不变可测函数 $f \circ T = f$ 几乎处处为常数）。
 \end{definition}
 
-遍历性是动力系统的“不可约性”：系统无法拆成两块互不往来的正测度相空间。呼应第~14 章的光滑动力系统，圆周 $\T = \R/\Z$ 上的\textbf{无理旋转} $T_\alpha(x) = (x + \alpha) \bmod 1$（$\alpha \notin \Q$）与二维环面 $\T^2$ 上的双曲 \textbf{Arnold 猫映射} $T(x,y) = (2x+y, x+y) \bmod 1$ 均为经典遍历系统；前者仅遍历而不混合，后者则具备指数级强混合性（见习题~\ref{ch:19}.4 与~\ref{ch:19}.6）。
+遍历性是动力系统的“不可约性”：系统无法拆成两块互不往来的正测度相空间。呼应第~14 章的光滑动力系统，圆周 $\T = \R/\Z$ 上的\textbf{无理旋转} $T_\alpha(x) = (x + \alpha) \bmod 1$（$\alpha \notin \Q$）与二维环面 $\T^2$ 上的双曲 \textbf{Arnold 猫映射} $T(x,y) = (2x+y, x+y) \bmod 1$ 均为经典遍历系统；前者仅遍历而不混合，后者则具备指数级强混合性（见习题~19.4 与~19.6）。
 
 记第 $n$ 阶 Birkhoff 时间平均算子 $A_n f(x) \coloneqq \frac{1}{n}\sum_{k=0}^{n-1} f(T^k x)$。我们先在 Hilbert 空间中用第~12 章的正交分解建立 $L^2$ 均方遍历定理，再借助极大遍历引理证明逐点收敛。
 
@@ -431,7 +431,7 @@ if __name__ == "__main__":
     设标准 Cauchy 随机变量 $X$ 具有密度 $f(x) = \frac{1}{\pi(1 + x^2)}$（$x \in \R$）。利用第~7 章留数定理（或 Fourier 逆转）验证其特征函数为 $\varphi_X(t) = e^{-|t|}$，并由此证明：若 $X_1, \dots, X_n$ 为独立标准 Cauchy 变量，则样本均值 $\bar{X}_n = \frac{1}{n}\sum_{k=1}^n X_k$ 与 $X_1$ 同分布（故弱/强大数定律均失效）。
 
   \item \med
-    显式计算下列两个分布的 Cram\'er 速率函数 $I(a) = \sup_{\theta \in \R}(\theta a - \Lambda(\theta))$：(a) $\mathrm{Exp}(1)$（$a > 0$）；(b) $\mathrm{Bernoulli}(p)$（$p \in (0, 1),\, a \in (0, 1)$），并指出后者恰等于二元相对熵 $D_{\mathrm{KL}}(\mathrm{Ber}(a) \,\|\, \mathrm{Ber}(p))$。最后证明对一般满足 $\Lambda$ 光滑且方差 $\sigma^2 > 0$ 的分布，在均值处必有 $I(\mu) = I'(\mu) = 0$ 与 $I''(\mu) = 1/\sigma^2$（阐释 LDP 速率函数在局部如何退化为 CLT 高斯二次指数）。
+    显式计算下列两个分布的 Cram\'er 速率函数 $I(a) = \sup_{\theta \in \R}(\theta a - \Lambda(\theta))$：(a) $\mathrm{Exp}(1)$（$a > 0$）；(b) $\mathrm{Bernoulli}(p)$（$p \in (0, 1),\, a \in (0, 1)$），并指出后者恰等于二元相对熵 $D_{\mathrm{KL}}(\mathrm{Ber}(a) \,\|\, \mathrm{Ber}(p))$（信息论中的 KL 散度与信息散度不等式分别见卷五·第~18 章与卷六·第~19 章）。最后证明对一般满足 $\Lambda$ 光滑且方差 $\sigma^2 > 0$ 的分布，在均值处必有 $I(\mu) = I'(\mu) = 0$ 与 $I''(\mu) = 1/\sigma^2$（阐释 LDP 速率函数在局部如何退化为 CLT 高斯二次指数）。
 
   \item \med
     设 $\alpha \in \R \setminus \Q$，考察单位圆周 $\T = \R/\Z$ 配 Lebesgue 测度 $\mu$ 上的无理旋转 $T_\alpha(x) = (x + \alpha) \bmod 1$。(a) 利用 $L^2(\T)$ 的 Fourier 展开证明 $T_\alpha$ 遍历；(b) 证明 $T_\alpha$ \textbf{并非强混合}（即存在可测集 $A$ 使 $\mu(A \cap T_\alpha^{-n} A)$ 不收敛于 $\mu(A)^2$，提示：取一列满足 $n_k \alpha \bmod 1 \to 0$ 的子列）。

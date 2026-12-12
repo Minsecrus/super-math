@@ -9,7 +9,7 @@
 
 ## 10.1 覆盖引理、Hardy–Littlewood 极大函数与 Calder\'on–Zygmund 分解
 
-### 10.4.1 Vitali 覆盖引理与 Hardy–Littlewood 极大不等式
+### 10.1.1 Vitali 覆盖引理与 Hardy–Littlewood 极大不等式
 
 对欧氏空间 $\mathbb{R}^n$ 中的开球 $B = B_r(x)$ 与倍率 $c > 0$，记同心放大球 $cB \coloneqq B_{cr}(x)$，并记 $|E|$ 为可测集 $E \subseteq \mathbb{R}^n$ 的 $n$ 维 Lebesgue 测度。
 
@@ -102,7 +102,7 @@ $$
 
   由 $C_c(\mathbb{R}^n)$ 在 $L^1(\mathbb{R}^n)$ 中稠密，令 $\|f-g\|_{L^1} \to 0$ 得 $|\{Tf > \alpha\}| = 0$（$\forall \alpha > 0$），从而 $Tf = 0$ a.e.。 $\blacksquare$
 
-### 10.4.2 Calder\'on–Zygmund 立方体分解定理
+### 10.1.2 Calder\'on–Zygmund 立方体分解定理
 
 当面对带有符号抵消的奇异积分算子时，仅靠极大函数还不够，我们需要一种按尺度进行的函数拆分，将 $L^1$ 函数分解为有界的“好部”与局部零均值的“坏部”：
 
@@ -205,7 +205,7 @@ $$
 
   **第三步：插值与对偶通达 $1 < p < \infty$。**对 $1 < p < 2$，在弱 $(1,1)$ 与强 $(2,2)$ 之间施用第 6 章 Marcinkiewicz 实插值定理即得 $\|Tf\|_{L^p} \le C_{n,p}(A+B)\|f\|_{L^p}$。对 $2 < p < \infty$，考察 $L^2$-伴随算子 $T^*$：其核 $K^*(x) = \overline{K(-x)}$ 满足完全相同的 Hörmander 条件且 $\|T^*\|_{L^2\to L^2} \le A$，故 $T^*$ 在共轭空间 $L^{p'}(\mathbb{R}^n)$（$1 < p' < 2$）上有界；由 $L^p$–$L^{p'}$ 对偶（第 6 章）立即得 $\|T\|_{L^p\to L^p} = \|T^*\|_{L^{p'}\to L^{p'}}$，证毕。 $\blacksquare$
 
-### 10.4.3 两类基本算子：Hilbert 变换与 Riesz 变换
+### 10.2.1 两类基本算子：Hilbert 变换与 Riesz 变换
 
 #### 例 10.7（Hilbert 变换的 $L^p$ 有界性与 Fourier 级数 $L^p$ 收敛）
 
@@ -256,7 +256,7 @@ $$
 
 ## 10.3 Littlewood–Paley 频率分解、$H^1/\mathrm{BMO}$ 对偶与振荡积分稳相法
 
-### 10.4.4 Littlewood–Paley 二进频率分解与平方函数
+### 10.3.1 Littlewood–Paley 二进频率分解与平方函数
 
 选定径向光滑截断函数 $\varphi \in C_c^\infty(\mathbb{R}^n)$，满足 $0 \le \varphi \le 1$、在 $|\xi| \le 1$ 上恒为 $1$ 且 $\operatorname{supp}\varphi \subseteq \{|\xi| \le 2\}$。令 $\psi(\xi) \coloneqq \varphi(\xi) - \varphi(2\xi)$（支集含于二进圆环 $\{\frac{1}{2} \le |\xi| \le 2\}$），作二进伸缩 $\psi_j(\xi) \coloneqq \psi(2^{-j}\xi)$（$j \in \mathbb{Z}$）。伸缩相消给出光滑**二进单位分解**：
 
@@ -301,7 +301,7 @@ $$
 
  频率局域化的核心优势在于**导数等价于尺度乘法**（**Bernstein 不等式**）：因 $\widehat{P_j f}$ 支集在 $|\xi| \asymp 2^j$，Young 卷积不等式给出 $\|\partial^\alpha P_j f\|_{L^q} \lesssim 2^{j(|\alpha| + n(\frac{1}{p}-\frac{1}{q}))}\|P_j f\|_{L^p}$（$1 \le p \le q \le \infty$），这是第 15 章 Sobolev/Besov 嵌入与第 17 章非线性 PDE 频率分析的基本工具。
 
-### 10.4.5 端点空间 $H^1(\mathbb{R}^n)$ 与 $\mathrm{BMO}(\mathbb{R}^n)$ 及其 Fefferman 对偶
+### 10.3.2 端点空间 $H^1(\mathbb{R}^n)$ 与 $\mathrm{BMO}(\mathbb{R}^n)$ 及其 Fefferman 对偶
 
 奇异积分算子在 $p = 1$ 与 $p = \infty$ 端点处均不再强有界，例如 $H(\mathbf{1}_{[0,1]})(x) = \frac{1}{\pi}\ln\left|\frac{x}{x-1}\right|$ 既无界又不可积。为此，现代调和分析引入以下两个端点替代空间：
 
@@ -366,7 +366,7 @@ $$
 | **C–Z 算子映射** | $H^1 \to H^1 \hookrightarrow L^1$；$L^1 \to L^{1,\infty}$ | $L^p \to L^p$（强有界） | $L^\infty \to \mathrm{BMO}$；$\mathrm{BMO} \to \mathrm{BMO}$ |
 | **对偶配对** | $(H^1)^* \cong \mathrm{BMO}$ | $(L^p)^* \cong L^{p'}$ | $(L^1)^* \cong L^\infty$ |
 
-### 10.4.6 振荡积分、van der Corput 引理与稳相渐近法
+### 10.3.3 振荡积分、van der Corput 引理与稳相渐近法
 
 考察含大频率参数 $\lambda > 0$ 的**振荡积分**
 

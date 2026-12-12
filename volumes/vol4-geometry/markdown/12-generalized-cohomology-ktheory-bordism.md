@@ -15,7 +15,7 @@
 > \Theta\longmapsto\Theta(\iota_m)\in H^n(K(G,m);H),
 > $$
 >
-> 其中 $\iota_m\in H^m(K(G,m);G)$ 为第 11.2 节可表性定理中的基本类。
+> 其中 $\iota_m\in H^m(K(G,m);G)$ 为第 11.2 节可表性定理中的基本类（本质即卷一·第 4 章米田引理在同伦范畴中的特化）。
 
 **证明.** 通过 CW 逼近只需在 CW 复形上检验。由可表性，$x\in H^m(X;G)$ 对应唯一同伦类 $\varphi:X\to K(G,m)$ 使 $\varphi^*(\iota_m)=x$。自然性迫使 $\Theta_X(x)=\Theta_X(\varphi^*\iota_m)=\varphi^*\bigl(\Theta_{K(G,m)}(\iota_m)\bigr)$，故 $\Theta\mapsto\Theta(\iota_m)$ 单射。反之，任取 $\alpha\in H^n(K(G,m);H)$，其对应同伦类 $\theta:K(G,m)\to K(H,n)$；令 $\Theta_X([\varphi])=[\theta\circ\varphi]$，映射复合结合律自动保证自然性，且 $\Theta(\iota_m)=\theta^*(\iota_n)=\alpha$，证得满射。 $\blacksquare$
 
@@ -32,13 +32,12 @@
 > 6. **Adem 关系**：对一切整数 $0<a<2b$，有
 >
 > $$
->
->     \operatorname{Sq}^a\operatorname{Sq}^b=\sum_{j=0}^{\lfloor a/2\rfloor}\binom{b-j-1}{a-2j}_{\!2}\operatorname{Sq}^{a+b-j}\operatorname{Sq}^j,
+> \operatorname{Sq}^a\operatorname{Sq}^b=\sum_{j=0}^{\lfloor a/2\rfloor}\binom{b-j-1}{a-2j}_{\!2}\operatorname{Sq}^{a+b-j}\operatorname{Sq}^j, \tag{12.1}
 > $$
 >
 >   其中 $\binom{m}{k}_2\in\mathbb{F}_2$ 为二项式系数模 $2$（约定 $\binom{m}{0}_2=1$；若 $k<0$ 或 $0\le m<k$ 则为 $0$）。
 
-特别地，式 (定理 12.3) 给出几条最常用的低阶恒等式：
+特别地，式 (12.1) 给出几条最常用的低阶恒等式：
 
 $$
 \begin{aligned}
@@ -51,8 +50,7 @@ $$
 > 设 $\alpha\in H^1({\mathbb{RP}}^\infty;{\mathbb{Z}}/2)$ 为生成元（故 $H^*({\mathbb{RP}}^\infty;{\mathbb{Z}}/2)\cong\mathbb{F}_2[\alpha]$）。则对一切 $m\ge 0$ 与 $i\ge 0$，
 >
 > $$
->
->   \operatorname{Sq}^i(\alpha^m)=\binom{m}{i}_{\!2}\alpha^{m+i}.
+> \operatorname{Sq}^i(\alpha^m)=\binom{m}{i}_{\!2}\alpha^{m+i}. \tag{12.2}
 > $$
 
 **证明.** 因 $|\alpha|=1$，公理 (2)–(3) 给出 $\operatorname{Sq}^0(\alpha)=\alpha$、$\operatorname{Sq}^1(\alpha)=\alpha^2$ 且 $\operatorname{Sq}^i(\alpha)=0$（$i\ge 2$），即 $\operatorname{Sq}(\alpha)=\alpha+\alpha^2=\alpha(1+\alpha)$。由 Cartan 公式 (5)，总平方 $\operatorname{Sq}$ 为环同态，故
@@ -61,7 +59,7 @@ $$
 \operatorname{Sq}(\alpha^m)=\operatorname{Sq}(\alpha)^m=\alpha^m(1+\alpha)^m=\sum_{i=0}^m\binom{m}{i}_{\!2}\alpha^{m+i}.
 $$
 
-比较 $m+i$ 次齐次分量立得式 (命题 12.4)。 $\blacksquare$
+比较 $m+i$ 次齐次分量立得式 (12.2)。 $\blacksquare$
 
 由 **Lucas 定理**，将 $m=\sum m_r 2^r,i=\sum i_r 2^r$ 写成二进制，则 $\binom{m}{i}_2=\prod_r\binom{m_r}{i_r}_2$，非零当且仅当 $i$ 的二进制位全包含于 $m$ 中。由此 $\operatorname{Sq}(\alpha^{2^r})=\alpha^{2^r}+\alpha^{2^{r+1}}$，而 $\operatorname{Sq}(\alpha^{2^r-1})=\sum_{j=0}^{2^r-1}\alpha^{2^r-1+j}$。这两族运算把 $\alpha$ 的全体幂次连成一个不可约连通块：即便对 ${\mathbb{RP}}^\infty$ 任意次悬置 $\Sigma^k{\mathbb{RP}}^\infty$（杯积全毁），由于 $\operatorname{Sq}^i$ 与悬置交换，仍立得 $\Sigma^k{\mathbb{RP}}^\infty$ 绝不可非平凡分解为楔和 $X\vee Y$！
 
@@ -75,7 +73,7 @@ $$
 
 **证明.** (1) 注意 $C_{\Sigma^k f}\simeq\Sigma^k C_f$。由公理 (4)，$\operatorname{Sq}^n(\sigma^k x)=\sigma^k(\operatorname{Sq}^n x)=\sigma^k y\ne 0$。若 $\Sigma^k f$ 零伦，则 $\Sigma^k C_f\simeq S^{n+k}\vee S^{2n+k}$ 存在收缩映射 $r:\Sigma^k C_f\to S^{n+k}$ 使 $r^*(\tilde x)=\sigma^k x$；由自然性 $\sigma^k y=\operatorname{Sq}^n(r^*\tilde x)=r^*(\operatorname{Sq}^n\tilde x)=0$（因 $H^{2n+k}(S^{n+k};{\mathbb{Z}}/2)=0$），矛盾！
 
-(2) 反设 $n$ 不是 $2$ 的幂。取严格小于 $n$ 的最大 $2$ 的幂 $b=2^r$，令 $a=n-2^r$，则 $1\le a<2^r<2b$。考察 Adem 关系 (定理 12.3) 中的首项（$j=0$）系数 $\binom{b-1}{a}_2=\binom{2^r-1}{a}_2$：因为 $2^r-1$ 的二进制表示前 $r$ 位全为 $1$，而 $a<2^r$，由 Lucas 定理必有 $\binom{2^r-1}{a}_2=1$！于是式 (定理 12.3) 化为
+(2) 反设 $n$ 不是 $2$ 的幂。取严格小于 $n$ 的最大 $2$ 的幂 $b=2^r$，令 $a=n-2^r$，则 $1\le a<2^r<2b$。考察 Adem 关系 (12.1) 中的首项（$j=0$）系数 $\binom{b-1}{a}_2=\binom{2^r-1}{a}_2$：因为 $2^r-1$ 的二进制表示前 $r$ 位全为 $1$，而 $a<2^r$，由 Lucas 定理必有 $\binom{2^r-1}{a}_2=1$！于是式 (12.1) 化为
 
 $$
 \operatorname{Sq}^a\operatorname{Sq}^{2^r}=\operatorname{Sq}^n+\sum_{j=1}^{\lfloor a/2\rfloor}\binom{2^r-j-1}{a-2j}_{\!2}\operatorname{Sq}^{n-j}\operatorname{Sq}^j.
@@ -84,13 +82,12 @@ $$
 在 $\mathbb{F}_2$ 上移项得
 
 $$
-
-  \operatorname{Sq}^n=\operatorname{Sq}^a\operatorname{Sq}^{2^r}+\sum_{j=1}^{\lfloor a/2\rfloor}\binom{2^r-j-1}{a-2j}_{\!2}\operatorname{Sq}^{n-j}\operatorname{Sq}^j.
+\operatorname{Sq}^n=\operatorname{Sq}^a\operatorname{Sq}^{2^r}+\sum_{j=1}^{\lfloor a/2\rfloor}\binom{2^r-j-1}{a-2j}_{\!2}\operatorname{Sq}^{n-j}\operatorname{Sq}^j. \tag{12.3}
 $$
 
-右端每一项都是形如 $\operatorname{Sq}^p\operatorname{Sq}^q$ 的复合且满足 $0<q<n$。将式 (定理 12.5) 作用在 $x\in H^n(C_f;{\mathbb{Z}}/2)$ 上：由于 $C_f$ 的约化上同调仅在 $n$ 与 $2n$ 维非零，每个中间类 $\operatorname{Sq}^q(x)\in H^{n+q}(C_f;{\mathbb{Z}}/2)$ 因 $n<n+q<2n$ 必为零！从而 $\operatorname{Sq}^n(x)=0$，与 $H_2(f)=1$ 矛盾。特别地，尽管 $\operatorname{Sq}^2\operatorname{Sq}^2=\operatorname{Sq}^3\operatorname{Sq}^1$ 不能把 $\operatorname{Sq}^4$ 分解（因 $\binom{1}{2}_2=0$），但 $n=3,5,6,\dots$ 全部被 Adem 关系直接排除！ $\blacksquare$
+右端每一项都是形如 $\operatorname{Sq}^p\operatorname{Sq}^q$ 的复合且满足 $0<q<n$。将式 (12.3) 作用在 $x\in H^n(C_f;{\mathbb{Z}}/2)$ 上：由于 $C_f$ 的约化上同调仅在 $n$ 与 $2n$ 维非零，每个中间类 $\operatorname{Sq}^q(x)\in H^{n+q}(C_f;{\mathbb{Z}}/2)$ 因 $n<n+q<2n$ 必为零！从而 $\operatorname{Sq}^n(x)=0$，与 $H_2(f)=1$ 矛盾。特别地，尽管 $\operatorname{Sq}^2\operatorname{Sq}^2=\operatorname{Sq}^3\operatorname{Sq}^1$ 不能把 $\operatorname{Sq}^4$ 分解（因 $\binom{1}{2}_2=0$），但 $n=3,5,6,\dots$ 全部被 Adem 关系直接排除！ $\blacksquare$
 
-全体稳定模 $2$ 上同调运算在复合下构成的非交换分次结合 $\mathbb{F}_2$-代数称为**模 $2$ Steenrod 代数** $\mathcal{A}_2$。式 (定理 12.5) 表明 $\mathcal{A}_2$ 由 $\{\operatorname{Sq}^{2^r}\}_{r\ge 0}$ 生成，且所有允许单项式 $\operatorname{Sq}^I=\operatorname{Sq}^{i_1}\cdots\operatorname{Sq}^{i_k}$（满足 $i_m\ge 2i_{m+1}$）构成 $\mathcal{A}_2$ 的线性基。对任意空间 $X$，$H^*(X;{\mathbb{Z}}/2)$ 是 $\mathcal{A}_2$-模。利用 $\mathcal{A}_2$ 上的自由分解可构造**Adams 谱序列**：
+全体稳定模 $2$ 上同调运算在复合下构成的非交换分次结合 $\mathbb{F}_2$-代数称为**模 $2$ Steenrod 代数** $\mathcal{A}_2$。式 (12.3) 表明 $\mathcal{A}_2$ 由 $\{\operatorname{Sq}^{2^r}\}_{r\ge 0}$ 生成，且所有允许单项式 $\operatorname{Sq}^I=\operatorname{Sq}^{i_1}\cdots\operatorname{Sq}^{i_k}$（满足 $i_m\ge 2i_{m+1}$）构成 $\mathcal{A}_2$ 的线性基。对任意空间 $X$，$H^*(X;{\mathbb{Z}}/2)$ 是 $\mathcal{A}_2$-模。利用 $\mathcal{A}_2$ 上的自由分解可构造**Adams 谱序列**：
 
 $$
 E_2^{s,t}=\operatorname{Ext}_{\mathcal{A}_2}^{s,t}({\mathbb{Z}}/2,{\mathbb{Z}}/2)\Longrightarrow {}_2\pi_{t-s}^S,
@@ -153,8 +150,7 @@ $$
 > 1. **基本乘积定理**：对任意紧 Hausdorff 空间 $X$，外积同态
 >
 > $$
->
->     \mu:K(X)\otimes_{\mathbb{Z}}{\mathbb{Z}}[H]/((H-1)^2)\xrightarrow{\;\sim\;} K(X\times S^2)
+> \mu:K(X)\otimes_{\mathbb{Z}}{\mathbb{Z}}[H]/((H-1)^2)\xrightarrow{\;\sim\;} K(X\times S^2) \tag{12.4}
 > $$
 >
 >   是环同构。特别地取 $X=\mathrm{pt}$ 得 $K(S^2)\cong{\mathbb{Z}}[H]/((H-1)^2)$，且 $\widetilde{K}(S^2)\cong{\mathbb{Z}}\cdot(H-1)$。
@@ -188,7 +184,7 @@ $$
 (iii) **谱投影分裂**：对线性粘合函数 $az+b$，因在 $|z|=1$ 上可逆，沿单位圆围道积分定义投影算子 $P=\frac{1}{2\pi i}\oint_{|z|=1}(az+b)^{-1}a\,\mathrm{d} z$，将 $E$ 直和分解为特征值位于单位圆内外的子丛 $E_+\oplus E_-$，且 $[E,az+b]\cong[E_+,z]\oplus[E_-,1]=E_+*H+E_-*1$，证得 $\mu$ 满射；
 (iv) **单射性**：利用分裂与同伦不变性构造左逆同态，证明 $\operatorname{ker}\mu=0$。
 
-对 (2)，由空间对 $(X\times S^2,X\vee S^2)$ 的长正合列分裂 $\widetilde{K}(X\times S^2)\cong\widetilde{K}(X\wedge S^2)\oplus\widetilde{K}(X)\oplus\widetilde{K}(S^2)$，立即从式 (定理 12.9) 读出 $\beta:\widetilde{K}(X)\xrightarrow{\sim}\widetilde{K}(X\wedge S^2)=\widetilde{K}(\Sigma^2 X)$ 为同构。 $\blacksquare$
+对 (2)，由空间对 $(X\times S^2,X\vee S^2)$ 的长正合列分裂 $\widetilde{K}(X\times S^2)\cong\widetilde{K}(X\wedge S^2)\oplus\widetilde{K}(X)\oplus\widetilde{K}(S^2)$，立即从式 (12.4) 读出 $\beta:\widetilde{K}(X)\xrightarrow{\sim}\widetilde{K}(X\wedge S^2)=\widetilde{K}(\Sigma^2 X)$ 为同构。 $\blacksquare$
 
 为最终击破 Hopf 不变量 $1$ 问题与实除法代数分类，需要复 $K$-理论上的环自同态——Adams 运算。
 
@@ -224,11 +220,10 @@ $$
 由 $\psi^k\psi^\ell=\psi^\ell\psi^k$ 比较 $\alpha$ 系数得
 
 $$
-
-  (k^{2n}-k^n)\mu_\ell=(\ell^{2n}-\ell^n)\mu_k.
+(k^{2n}-k^n)\mu_\ell=(\ell^{2n}-\ell^n)\mu_k. \tag{12.5}
 $$
 
-由 (1)(iii)，$\psi^2(\beta)\equiv\beta^2=h\alpha\pmod 2$；结合 $\psi^2(\beta)=2^n\beta+\mu_2\alpha$ 知 $\mu_2\equiv h\pmod 2$，故当 $h$ 为奇数时 $\mu_2$ 必为奇数！在式 (定理 12.10) 中取 $k=2,\ell=3$ 得
+由 (1)(iii)，$\psi^2(\beta)\equiv\beta^2=h\alpha\pmod 2$；结合 $\psi^2(\beta)=2^n\beta+\mu_2\alpha$ 知 $\mu_2\equiv h\pmod 2$，故当 $h$ 为奇数时 $\mu_2$ 必为奇数！在式 (12.5) 中取 $k=2,\ell=3$ 得
 
 $$
 2^n(2^n-1)\mu_3=3^n(3^n-1)\mu_2.
@@ -266,8 +261,7 @@ $$
 > 设 $M$ 为闭光滑 $m$-流形，$q\ge 1$，$n=m-q\ge 0$。则取正则值原像与 Pontryagin–Thom 塌缩给出自然双射：
 >
 > $$
->
->   \varphi:[M,S^q]\xrightarrow{\;\sim\;}\Omega_{n;M}^{\mathrm{fr}}.
+> \varphi:[M,S^q]\xrightarrow{\;\sim\;}\Omega_{n;M}^{\mathrm{fr}}. \tag{12.6}
 > $$
 >
 > 特别地，取 $M=S^{n+q}$ 并令 $q\to\infty$，稳定框架配边群精确同构于球面稳定同伦群：
@@ -445,9 +439,9 @@ w(T RPn)==1 (1..16): [1, 3, 7, 15]
 
 ## 本章习题
 
-1. **12.1** **[基础]**  设 $\alpha\in H^1({\mathbb{RP}}^\infty;{\mathbb{Z}}/2)$ 为生成元。利用式 (命题 12.4) 与 Lucas 定理：(a) 显式计算 $\operatorname{Sq}^k(\alpha^5)$（$0\le k\le 5$）及总平方 $\operatorname{Sq}(\alpha^7)$；(b) 直接在 $\alpha^3$ 与 $\alpha^5$ 上计算并验证 Adem 关系 $\operatorname{Sq}^1\operatorname{Sq}^1=0$ 与 $\operatorname{Sq}^2\operatorname{Sq}^2=\operatorname{Sq}^3\operatorname{Sq}^1$ 两侧完全相等。
+1. **12.1** **[基础]**  设 $\alpha\in H^1({\mathbb{RP}}^\infty;{\mathbb{Z}}/2)$ 为生成元。利用式 (12.2) 与 Lucas 定理：(a) 显式计算 $\operatorname{Sq}^k(\alpha^5)$（$0\le k\le 5$）及总平方 $\operatorname{Sq}(\alpha^7)$；(b) 直接在 $\alpha^3$ 与 $\alpha^5$ 上计算并验证 Adem 关系 $\operatorname{Sq}^1\operatorname{Sq}^1=0$ 与 $\operatorname{Sq}^2\operatorname{Sq}^2=\operatorname{Sq}^3\operatorname{Sq}^1$ 两侧完全相等。
 2. **12.2** **[基础]**  利用复 Bott 周期性定理 12.9，(a) 计算环 $K(S^2\times S^4)$ 与约化环 $\widetilde{K}(S^2\vee S^4)$；(b) 详细证明对一切 $k\ge 1$，偶维球面 $S^{2k}$ 绝非 $H$-空间（不存在带双侧单位元的连续乘法 $\mu:S^{2k}\times S^{2k}\to S^{2k}$）。
 3. **12.3** **[进阶]**  已知 $K({\mathbb{CP}}^n)\cong{\mathbb{Z}}[H]/((H-1)^{n+1})$（$H$ 为典范复线丛），记 $u=H-1$。利用 Adams 运算 $\psi^k$ 的性质证明：(a) 对一切正整数 $k$，$\psi^k(u)=\sum_{j=1}^n\binom{k}{j}u^j$；(b) 对任意连续自映射 $f:{\mathbb{CP}}^2\to{\mathbb{CP}}^2$，若 $f^*(u)=du+cu^2$（$d,c\in{\mathbb{Z}}$），通过比较 $\psi^2(f^*(u))$ 与 $f^*(\psi^2(u))$ 证明必有 $c=\frac{d(d-1)}{2}$；由此说明虽然映射 $u\mapsto u+u^2$ 是 ${\mathbb{Z}}[u]/(u^3)$ 的环自同构，却不能由任何连续自映射 ${\mathbb{CP}}^2\to{\mathbb{CP}}^2$ 诱导！
 4. **12.4** **[进阶]**  利用闭流形双倍与第 10 章 Poincaré 对偶证明：(a) 若闭偶维流形 $M^{2m}$ 在无定向配边群 $\Omega_{2m}^{\mathrm{O}}$ 中为零（即 $M^{2m}=\partial W^{2m+1}$），则 Euler 示性数 $\chi(M^{2m})$ 必为偶数；(b) 由此立即推出对一切 $m\ge 1$，实射影空间 $[{\mathbb{RP}}^{2m}]\ne 0\in\Omega_{2m}^{\mathrm{O}}$。
 5. **12.5** **[挑战]**  设 $f:S^{2n-1}\to S^n$ 的模 $2$ Hopf 不变量非零（即映射锥 $C_f=S^n\cup_f e^{2n}$ 中 $x^2\ne 0\in H^{2n}(C_f;{\mathbb{Z}}/2)$）。(a) 利用 Steenrod 平方公理与映射锥结构，完整写出 $\operatorname{Sq}^n$ 在 $\Sigma^k C_f$ 上非平凡进而 $\Sigma^k f$ 不可零伦的细节证明；(b) 结合二进制展开与 Lucas 定理，显式给出 $n=6$ 与 $n=10$ 时 $\operatorname{Sq}^n$ 通过 Adem 关系分解为低阶平方复合的公式，并据此验证 $H_2(f)=0$。
-6. **12.6** **[编程]**  编写自包含 Python 程序完成两项批量验证：(a) 按一般 Adem 公式 (定理 12.3) 自动枚举 $1\le a<2b\le 12$ 的全部 $36$ 条关系，并在 $\mathbb{F}_2[x,y]$（总次 $\le 10$）上通过 Cartan 公式验证两侧作为算子零误差相等；(b) 对 $n=1,2,\dots,16$ 计算 $2$-进赋值 $v_2(3^n-1)$，验证公式 $v_2(3^n-1)=1$（$n$ 奇）或 $v_2(n)+2$（$n$ 偶），并确认仅 $n\in\{1,2,4\}$ 满足整除条件 $2^n\mid(3^n-1)$。
+6. **12.6** **[编程]**  编写自包含 Python 程序完成两项批量验证：(a) 按一般 Adem 公式 (12.1) 自动枚举 $1\le a<2b\le 12$ 的全部 $36$ 条关系，并在 $\mathbb{F}_2[x,y]$（总次 $\le 10$）上通过 Cartan 公式验证两侧作为算子零误差相等；(b) 对 $n=1,2,\dots,16$ 计算 $2$-进赋值 $v_2(3^n-1)$，验证公式 $v_2(3^n-1)=1$（$n$ 奇）或 $v_2(n)+2$（$n$ 偶），并确认仅 $n\in\{1,2,4\}$ 满足整除条件 $2^n\mid(3^n-1)$。

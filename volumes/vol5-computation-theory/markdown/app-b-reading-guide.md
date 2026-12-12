@@ -56,7 +56,7 @@
 
 
 
-**表：第一、二编（第 1–6 章）原著溯源与跨卷接口矩阵**
+**表 B.1：第一、二编（第 1–6 章）原著溯源与跨卷接口矩阵**
 
 
 | 本卷章节 | 主要数学原著定位 | 代码镜像与反例要点 | 跨卷接口（向上调用 / 向下输出） |
@@ -64,38 +64,38 @@
 | 第 1 章 生成函数、反演与对称计数 | Stanley EC1 Ch. 1–3；Wilf GF Ch. 1–3；FS AC Ch. I–II | Rust：模 $998\,244\,353$ 形式幂级数牛顿求逆/对数与 P\'olya 颈链核验；发散级数 $2^{\binom{n}{2}}$ 不可直接求值 | 调用卷一·第 2 章类型半环、卷三·第 2 章群作用；输出至第 7 章匹配与第 17 章 NTT |
 | 第 2 章 解析组合学：奇点分析与渐近估计 | FS AC Ch. I–II、IV、VI、VIII；Wilf GF Ch. 5 | Python：复圆周 Cauchy 数值积分提取系数对比迁移/鞍点渐近；多主奇点周期振荡 | 调用卷二·第 7 章复分析与留数；输出至卷六·第 15 章渐近与矩法 |
 | 第 3 章 极值图论、图结构与线性代数/熵方法 | Zhao GTAC Ch. 1–2；Spielman SAGT Ch. 3 | Rust/Python：局部搜索构造无 $K_4$/无 $C_4$ 极值图与 $\mathbb{F}_2$ 奇偶城秩检验；正则性引理塔式界 | 调用卷三·第 1 章线性代数与卷六·第 19 章熵不等式 |
-| 第 4 章 概率方法与随机图相变 | Zhao GTAC Ch. 1；AB Complexity 概率附录；Vadhan PR Ch. 2 | Rust：Moser–Tardos $k$-SAT 重采样求解器与 $G(n,c/n)$ 并查集巨分支相变；一阶矩发散但概率趋零 | 调用卷二·第 15 章概率测度；输出至卷六·第 15 章高维集中 |
-| 第 5 章 加性组合、布尔函数 Fourier 分析与性质检测 | O'Donnell ABF Ch. 1–2、7、9；Zhao GTAC Ch. 6–7；Goldreich PT Ch. 2、8 | Rust/Python：原地 FWHT 算多数/部落函数谱能量与影响力、BLR 线性测试；部落函数紧逼 KKL | 调用卷三·第 2 章有限群表示；输出至第 13 章切换引理与第 15 章 PCP |
-| 第 6 章 谱图论与扩图构造 | Spielman SAGT Ch. 2–6、21；HLW Expander §2–5、§9；Vadhan PR Ch. 4 | Python：Paley 图、随机正则图与 Zig-Zag 谱隙对比 Alon–Boppana 界及扫面割；哑铃图慢混合 | 调用卷三·第 1 章谱定理；输出至第 15 章去随机化与卷六·第 16 章 MCMC 混合时间 |
+| 第 4 章 概率方法与随机图相变 | Zhao GTAC Ch. 1；AB Complexity 概率附录；Vadhan PR Ch. 2 | Rust：Moser–Tardos $k$-SAT 重采样求解器与 $G(n,c/n)$ 并查集巨分支相变；一阶矩发散但概率趋零 | 调用卷二·第 4 章测度论与卷二·第 19 章现代概率论；输出至卷六·第 15 章高维集中 |
+| 第 5 章 加性组合、布尔函数 Fourier 分析与性质检测 | O'Donnell ABF Ch. 1–2、7、9；Zhao GTAC Ch. 6–7；Goldreich PT Ch. 2、8 | Rust/Python：原地 FWHT 算多数/部落函数谱能量与影响力、BLR 线性测试；部落函数紧逼 KKL | 调用卷三·第 3 章有限群表示；输出至第 13 章切换引理与第 15 章 PCP |
+| 第 6 章 谱图论与扩图构造 | Spielman SAGT Ch. 2–6、21；HLW Expander §2–5、§9；Vadhan PR Ch. 4 | Python：Paley 图、随机正则图与 Zig-Zag 谱隙对比 Alon–Boppana 界及扫面割；哑铃图慢混合 | 调用卷二·第 12 章自伴算子谱定理；输出至第 15 章去随机化与卷六·第 16 章 MCMC 混合时间 |
 
 
 
 
-**表：第三、四编（第 7–11 章）原著溯源与跨卷接口矩阵**
+**表 B.2：第三、四编（第 7–11 章）原著溯源与跨卷接口矩阵**
 
 
 | 本卷章节 | 主要数学原著定位 | 代码镜像与反例要点 | 跨卷接口（向上调用 / 向下输出） |
 | --- | --- | --- | --- |
 | 第 7 章 图论算法、网络流与匹配对偶 | Erickson Alg Ch. 8–11；Schrijver CO Ch. 1–3 | Rust：Dinic 最大流与最小割证书提取、二分图 König 对偶核验；无理容量 Ford–Fulkerson 不终止 | 呼应第 1 章 Dilworth 定理；输出至卷六·第 11 章 LP 强对偶与全幺模性 |
-| 第 8 章 拟阵、次模优化、近似算法与在线竞争 | Schrijver CO Ch. 5–6；WS Approx Ch. 1–2、6–7、14 | Rust/Python：Edmonds 拟阵交求彩虹生成树与在线分页 LRU/FIFO/Marking 竞争比；非拟阵贪心失效 | 输出至卷六·第 11 章 SDP 舍入与第 12 章在线凸优化遗憾 |
+| 第 8 章 拟阵、次模优化、近似算法与在线竞争 | Schrijver CO Ch. 5–6；WS Approx Ch. 1–2、6–7、14 | Rust/Python：Edmonds 拟阵交求彩虹生成树与在线分页 LRU/FIFO/Marking 竞争比；非拟阵贪心失效 | 输出至卷六·第 11 章 SDP 舍入与卷六·第 12 章在线凸优化遗憾 |
 | 第 9 章 算法博弈论、机制设计与分布式共识导引 | Nisan AGT Ch. 1–4、9、13、17–18；Roughgarden CS364A Lect. 1–17 | Python：VCG 组合拍卖、Myerson 保留价收益、Braess 路由均衡与乘法权重无悔收敛；Braess 悖论 | 调用卷四·第 1 章 Brouwer 不动点；输出至卷六·第 12–14 章在线学习与博弈 |
-| 第 10 章 一阶逻辑、证明论、SMT 与 Gödel 不完备定理 | OLP IC Ch. 1–5；Smith IGT Ch. 12–34 | Python：自包含迷你 `DPLL(T)`（差分逻辑负环 + 同余闭包 EUF）；二阶逻辑失去紧致性 | 调用卷一·第 15 章直觉主义与拓扑斯逻辑；输出至第 11–12 章可计算性与描述复杂度 |
-| 第 11 章 形式语言、时序逻辑、可计算性与 Kolmogorov 复杂度 | Barak TCS Ch. 5–10；OLP IC Ch. 2、6 | Rust：通用单带图灵机（Busy Beaver）与 LTL/Büchi 嵌套 DFS 反例检测；满足泵引理的非正则语言 | 调用卷一·第 5 章闭笛卡尔范畴（$\lambda$-演算）；输出至第 12 章时间空间复杂度 |
+| 第 10 章 一阶逻辑、证明论、SMT 与 Gödel 不完备定理 | OLP IC Ch. 1–5；Smith IGT Ch. 12–34 | Python：自包含迷你 `DPLL(T)`（差分逻辑负环 + 同余闭包 EUF）；二阶逻辑失去紧致性 | 调用卷一·第 11 章直觉主义与拓扑斯逻辑；输出至第 11–12 章可计算性与描述复杂度 |
+| 第 11 章 形式语言、时序逻辑、可计算性与 Kolmogorov 复杂度 | Barak TCS Ch. 5–10；OLP IC Ch. 2、6 | Rust：通用单带图灵机（Busy Beaver）与 LTL/Büchi 嵌套 DFS 反例检测；满足泵引理的非正则语言 | 调用卷一·第 9 章笛卡尔闭范畴（$\lambda$-演算）；输出至第 12 章时间空间复杂度 |
 
 
 
 
-**表：第五、六编（第 12–20 章）原著溯源与跨卷接口矩阵**
+**表 B.3：第五、六编（第 12–20 章）原著溯源与跨卷接口矩阵**
 
 
 | 本卷章节 | 主要数学原著定位 | 代码镜像与反例要点 | 跨卷接口（向上调用 / 向下输出） |
 | --- | --- | --- | --- |
 | 第 12 章 经典时间空间复杂度与描述复杂度 | AB Complexity Ch. 1–5、22；Barak TCS Ch. 13–17 | Rust：迷你 CDCL SAT 求解器实测 3-着色与鸽笼 $\mathrm{PHP}$；Baker–Gill–Solovay 相对化障碍 | 承接第 10–11 章逻辑与图灵机；输出至第 13–15 章下界、计数与交互证明 |
 | 第 13 章 电路、通信、证明复杂度与细粒度/参数化硬度 | AB Complexity Ch. 6、13–14；O'Donnell ABF Ch. 4 | Python：随机限制 $k$-CNF 决策树坍缩、通信矩阵秩与树宽独立集 FPT DP；自然证明障碍 | 调用第 3 章树宽与第 5 章布尔限制；输出至第 14 章算术电路下界 |
-| 第 14 章 计数复杂度与代数复杂度 | AB Complexity Ch. 16–17；SY Arith Ch. 1–4 | Rust/Python：Gray 码 Ryser 积和式、Tutte 矩阵随机匹配检测与 DNF FPRAS；判定易而计数难 | 调用第 1 章容斥与卷三·第 3 章多项式环；呼应卷六·第 16 章 MCMC 采样 |
+| 第 14 章 计数复杂度与代数复杂度 | AB Complexity Ch. 16–17；SY Arith Ch. 1–4 | Rust/Python：Gray 码 Ryser 积和式、Tutte 矩阵随机匹配检测与 DNF FPRAS；判定易而计数难 | 调用第 1 章容斥与卷三·第 4 章多项式环（及卷三·第 19 章计算代数）；呼应卷六·第 16 章 MCMC 采样 |
 | 第 15 章 随机复杂度、交互证明与 PCP 定理 | AB Complexity Ch. 7–8、11、20–21；Thaler PAZK Ch. 3–4；Vadhan PR Ch. 7 | Python：有限域多线性扩张与交互 Sum-Check 协议、扩图游走误差放大；无线性化次数爆炸 | 调用第 5 章 BLR 与第 6 章扩图；输出至第 19 章简洁零知识证明 |
 | 第 16 章 量子计算、量子信息论与量子纠错 | de Wolf QC Ch. 1–7、11、13–14；Watrous TQI Ch. 2、5；Gottesman QEC Ch. 1–3、19 | Python：态矢量与密度矩阵模拟 QFT/Shor 分解 $15$、Grover 与 7-比特 Steane 纠错；经典码不防相位错 | 调用卷二·第 12 章 Hilbert 空间算子与卷三·第 1 章张量积；呼应第 18 章纠错码 |
-| 第 17 章 代数与数论算法引擎 | Shoup NTB Ch. 4、10–11、15、17；Erickson Alg FFT 节 | Rust：迭代位反转 NTT（模 $998\,244\,353$）、确定性 Miller–Rabin 与 Pollard-$\rho$；Carmichael 数 $561$ | 调用卷三·第 7 章有限域与第 10 章数论；加速第 1 章形式幂级数算术 |
+| 第 17 章 代数与数论算法引擎 | Shoup NTB Ch. 4、10–11、15、17；Erickson Alg FFT 节 | Rust：迭代位反转 NTT（模 $998\,244\,353$）、确定性 Miller–Rabin 与 Pollard-$\rho$；Carmichael 数 $561$ | 调用卷三·第 7 章有限域与卷三·第 11 章代数数论；加速第 1 章形式幂级数算术 |
 | 第 18 章 信息论、信源/信道编码与现代纠错码 | GRS Coding Ch. 1–7、11、13、15；Shoup NTB 有限域章 | Python：$\mathbb{F}_{257}$ Reed–Solomon Berlekamp–Welch 译码与 LDPC Tanner 图和积；超 $d/2$ 唯一译码失效 | 调用卷三·第 7 章有限域多项式；输出至第 19 章秘密共享与卷六·第 19 章信息论下界 |
-| 第 19 章 现代密码学基石、安全多方计算与零知识证明 | BS Crypto Ch. 2–5、8、15、19–20、22–23；Thaler PAZK Ch. 10–14；EKR MPC Ch. 2–3 | Rust/Python：Schnorr 零知识认证（含模拟器/抽取器）、Shamir 门限共享与 R1CS/QAP 校验；复用随机数泄私钥 | 调用第 15 章交互证明与第 18 章 RS 插值；输出至第 20 章后量子格密码 |
-| 第 20 章 格几何算法、后量子密码与全同态加密 | Regev Lattices Lect. 1–8；Peikert Lattice §2、§4–6；BS Crypto Ch. 17 | Python：LLL 格基约简（破背包密码）与玩具 LWE/GSW 同态乘法噪声追踪；噪声越过 $q/4$ 雪崩 | 调用卷六·第 2 章 QR 正交分解与第 15 章次高斯浓度 |
+| 第 19 章 现代密码学基石、安全多方计算与零知识证明 | BS Crypto Ch. 2–5、8、15、19–20、22–23；Thaler PAZK Ch. 10–14；EKR MPC Ch. 2–3 | Python：Schnorr 零知识认证（含模拟器/抽取器）、Shamir 门限共享与 R1CS/QAP 校验；复用随机数泄私钥 | 调用第 15 章交互证明与第 18 章 RS 插值；输出至第 20 章后量子格密码 |
+| 第 20 章 格几何算法、后量子密码与全同态加密 | Regev Lattices Lect. 1–8；Peikert Lattice §2、§4–6；BS Crypto Ch. 17 | Python：LLL 格基约简（破背包密码）与玩具 LWE/GSW 同态乘法噪声追踪；噪声越过 $q/4$ 雪崩 | 调用卷六·第 2 章 QR 正交分解与卷六·第 15 章亚高斯集中 |

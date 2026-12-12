@@ -11,15 +11,14 @@
 
 ## 19.1 Shannon 熵、$f$-散度、Pinsker 与数据处理不等式
 
-所有信息论下界的共同逻辑在于：任何基于观测数据的统计推断本质上都是一次数据压缩或信道处理；若两个候选模型诱导的数据分布过于接近，便没有任何估计器能够稳定区分它们。下文统一采用自然对数 $\log$（单位为 nat）。
+所有信息论下界的共同逻辑在于：任何基于观测数据的统计推断本质上都是一次数据压缩或信道处理；若两个候选模型诱导的数据分布过于接近，便没有任何估计器能够稳定区分它们。下文统一采用自然对数 $\log$（单位为奈特 $\mathrm{nat}$，区别于卷五·第 18 章以 $\log_2$ 为底的比特 $\mathrm{bit}$ 约定）。
 
 > [!NOTE] 定义 19.1（Shannon 熵、互信息与 $f$-散度）
 > 1. 对离散随机变量 $X\sim P$，其**Shannon 熵**为 $H(X) := -\sum_x P(x)\log P(x)$；给定另一离散变量 $Y$，条件熵为 $H(X\mid Y) := \mathbb{E}_Y[H(X\mid Y=y)]$，**互信息**定义为 $I(X;Y) := H(X) - H(X\mid Y) = \mathrm{KL}(P_{X,Y}\|P_X\otimes P_Y)$（连续或一般测度下以后者为定义）。
 > 2. 设 $f:(0,\infty)\to{\mathbb{R}}$ 为凸函数且 $f(1)=0$（约定 $f(0):=\lim_{t\downarrow 0}f(t)$ 与 $0\cdot f(0/0):=0$）。对概率测度 $P\ll Q$，记**似然比** $L := \frac{\mathrm{d} P}{\mathrm{d} Q}$，定义 **$f$-散度**为
 >
 > $$
->
->     D_f(P\|Q) := \mathbb{E}_Q\bigl[f(L)\bigr] = \int f\!\left(\frac{\mathrm{d} P}{\mathrm{d} Q}\right)\mathrm{d} Q.
+> D_f(P\|Q) := \mathbb{E}_Q\bigl[f(L)\bigr] = \int f\!\left(\frac{\mathrm{d} P}{\mathrm{d} Q}\right)\mathrm{d} Q. \tag{19.1}
 > $$
 >
 >   常见特例包括：$f(t)=t\log t$ 给出 KL 散度 $\mathrm{KL}(P\|Q)$；$f(t)=\frac{1}{2}|t-1|$ 给出总变差距离 $\mathrm{TV}(P,Q) = \sup_A |P(A)-Q(A)|$；$f(t)=(t-1)^2$ 给出 Pearson $\chi^2$-散度；$f(t)=(\sqrt{t}-1)^2$ 给出平方 Hellinger 距离 $2 H^2(P,Q)$。
@@ -30,17 +29,17 @@
 > 1. **数据处理不等式（DPI）**：设 $K(\cdot\mid x)$ 是从 $\mathcal{X}$ 到 $\mathcal{Y}$ 的**随机通道**（Markov 转移核），将输入分布 $P,Q$ 分别映为输出边缘 $KP, KQ$。对任意定义 19.1 中的凸函数 $f$ 恒有
 >
 > $$
->
->     D_f(KP \| KQ) \le D_f(P \| Q).
+> D_f(KP \| KQ) \le D_f(P \| Q). \tag{19.2}
 > $$
 >
 >   特别地，对任意 Markov 链 $U\to X\to Y$，必有 $I(U;Y)\le I(U;X)$。
-> 2. **Pinsker 不等式**：对任意概率测度 $P,Q$，总变差距离与相对熵满足
+> 2. **Pinsker 不等式**：在自然对数（奈特）约定下，对任意概率测度 $P,Q$，总变差距离与相对熵满足
 >
 > $$
->
->     \mathrm{TV}(P, Q)^2 \le \frac{1}{2}\,\mathrm{KL}(P \| Q).
+> \mathrm{TV}(P, Q)^2 \le \frac{1}{2}\,\mathrm{KL}(P \| Q) \tag{19.3}
 > $$
+>
+>   （与卷五·第 18 章以 $\log_2$ 为底的比特约定 $\mathrm{KL}_2(P\|Q)=\mathrm{KL}(P\|Q)/\ln 2$ 对应，彼处常数为 $\frac{\ln 2}{2}$，即 $\mathrm{TV}(P,Q)^2 \le \frac{\ln 2}{2}\,\mathrm{KL}_2(P\|Q)$）。
 
 **证明.** (1) 不妨设 $P\ll Q$（否则若 $f$ 在无穷处线性增长需取支配测度，此处按绝对连续情形证），记 $L(X):=\frac{\mathrm{d} P}{\mathrm{d} Q}(X)$。设 $(X,Y)$ 在 $Q$-联合分布下满足 $X\sim Q,\, Y\mid X\sim K(\cdot\mid X)$，其 $P$-联合分布仅改变 $X$ 的边缘而共享同一通道 $K$，故联合似然比仍为 $L(X)$。对任意可测输出事件 $B\subseteq\mathcal{Y}$，利用条件期望的拉回性质：
 
@@ -59,7 +58,7 @@ D_f(KP\|KQ) &= \mathbb{E}_Q\Bigl[f\bigl(\mathbb{E}_Q[L(X)\mid Y]\bigr)\Bigr] \\
 \end{aligned}
 $$
 
-对 Markov 链 $U\to X\to Y$，将输入 $(U,X)$ 经通道 $(u,x)\mapsto (u,Y)$ 映射，对 $P=P_{U,X}$ 与 $Q=P_U\otimes P_X$ 应用 $D_{\mathrm{KL}}$ 的 (定理 19.2) 立得 $I(U;Y)\le I(U;X)$。
+对 Markov 链 $U\to X\to Y$，将输入 $(U,X)$ 经通道 $(u,x)\mapsto (u,Y)$ 映射，对 $P=P_{U,X}$ 与 $Q=P_U\otimes P_X$ 应用 $D_{\mathrm{KL}}$ 的 (19.2) 立得 $I(U;Y)\le I(U;X)$。
 
 (2) 先对有限离散支撑概率向量 $p,q\in\Delta_m^+$ 证明 $\mathrm{KL}(p\|q)\ge \frac{1}{2}\|p-q\|_1^2 = 2\mathrm{TV}(p,q)^2$。考虑负熵函数 $h(r):=\sum_{i=1}^m r_i\log r_i$，其梯度 $(\nabla h(r))_i = \log r_i + 1$，Hessian 为对角阵 $\nabla^2 h(r)=\operatorname{diag}(1/r_1,\dots,1/r_m)$。由二阶 Taylor 中值定理，存在 $\tilde{r}=(1-\theta)q+\theta p\in\Delta_m^+$（$\theta\in[0,1]$）使
 
@@ -83,7 +82,7 @@ $$
 |P(A) - Q(A)|^2 = \mathrm{TV}(T_\# P,\, T_\# Q)^2 \le \frac{1}{2}\mathrm{KL}(T_\# P \| T_\# Q) \le \frac{1}{2}\mathrm{KL}(P\|Q),
 $$
 
-对所有可测集 $A$ 取上确界即证 (定理 19.2)。 $\blacksquare$
+对所有可测集 $A$ 取上确界即证 (19.3)。 $\blacksquare$
 
 #### 例 19.3（KL 张量化与等方差高斯闭式散度）
 
@@ -93,7 +92,7 @@ $$
 \mathrm{KL}\bigl(P^{\otimes n} \| Q^{\otimes n}\bigr) = n\,\mathrm{KL}(P\|Q).
 $$
 
-（相反，总变差距离 $\mathrm{TV}$ 对乘积测度并无简洁闭式，因此实践中总是先用 Pinsker 不等式 (定理 19.2) 把 $\mathrm{TV}(P^{\otimes n}, Q^{\otimes n})$ 转化为 $\sqrt{\frac{n}{2}\mathrm{KL}(P\|Q)}$！）特别地，对两个同协方差多元高斯分布 $P_k=\mathcal{N}(\mu_k, \sigma^2 I_d)$（$k=1,2$），直接求期望得
+（相反，总变差距离 $\mathrm{TV}$ 对乘积测度并无简洁闭式，因此实践中总是先用 Pinsker 不等式 (19.3) 把 $\mathrm{TV}(P^{\otimes n}, Q^{\otimes n})$ 转化为 $\sqrt{\frac{n}{2}\mathrm{KL}(P\|Q)}$！）特别地，对两个同协方差多元高斯分布 $P_k=\mathcal{N}(\mu_k, \sigma^2 I_d)$（$k=1,2$），直接求期望得
 
 $$
 \mathrm{KL}(P_1^{\otimes n} \| P_2^{\otimes n})
@@ -135,48 +134,43 @@ $$
 > 以平方距离为损失，定义该统计估计问题的**极小极大风险**为
 >
 > $$
->
->   \mathfrak{M}(\Theta, \rho^2)
->   := \inf_{\widehat\theta}\ \sup_{\theta\in\Theta}\ \mathbb{E}_{P_\theta}\bigl[\rho(\widehat\theta(X), \theta)^2\bigr],
+> \mathfrak{M}(\Theta, \rho^2)
+>   := \inf_{\widehat\theta}\ \sup_{\theta\in\Theta}\ \mathbb{E}_{P_\theta}\bigl[\rho(\widehat\theta(X), \theta)^2\bigr], \tag{19.4}
 > $$
 >
 > 其中外层下确界遍历一切可测估计量 $\widehat\theta$。若从 $\Theta$ 中抽取两两间距至少为 $2a$ 的有限离散假设集 $\{\theta_1,\dots,\theta_M\}$，对任一估计量 $\widehat\theta$ 定义最近邻检验器 $\Psi(X) := \operatorname*{arg\,min}_{j}\rho(\widehat\theta(X),\theta_j)$，则只要检验出错（$\Psi(X)\neq j$），由三角不等式必有 $\rho(\widehat\theta(X),\theta_j)\ge a$，从而由 Markov 不等式立得**估计到检验的归约不等式**：
 >
 > $$
->
->   \mathfrak{M}(\Theta, \rho^2)
->   \ge a^2 \inf_{\Psi}\ \frac{1}{M}\sum_{j=1}^{M} P_{\theta_j}\bigl(\Psi(X)\neq j\bigr),
+> \mathfrak{M}(\Theta, \rho^2)
+>   \ge a^2 \inf_{\Psi}\ \frac{1}{M}\sum_{j=1}^{M} P_{\theta_j}\bigl(\Psi(X)\neq j\bigr), \tag{19.5}
 > $$
 >
 > 其中右端平均值即均匀先验下的最小**识别错误率**。
 
-基于式 (定义 19.5)，按候选假设的几何排布方式（两点、多点包装与符号超立方体），分别诞生了统计信息论的三大下界定理。
+基于式 (19.5)，按候选假设的几何排布方式（两点、多点包装与符号超立方体），分别诞生了统计信息论的三大下界定理。
 
 > [!IMPORTANT] 定理 19.6（Le Cam 两点法与 Fano 多元极小极大下界）
 > 1. **Le Cam 两点法**：若存在 $\theta_0,\theta_1\in\Theta$ 满足 $\rho(\theta_0,\theta_1)\ge 2a$，则
 >
 > $$
->
->     \mathfrak{M}(\Theta, \rho^2) \ge \frac{a^2}{2}\Bigl(1 - \mathrm{TV}(P_{\theta_0}, P_{\theta_1})\Bigr).
+> \mathfrak{M}(\Theta, \rho^2) \ge \frac{a^2}{2}\Bigl(1 - \mathrm{TV}(P_{\theta_0}, P_{\theta_1})\Bigr). \tag{19.6}
 > $$
 > 2. **Fano 不等式与多元下界**：设 $J\sim\mathrm{Unif}\{1,\dots,M\}$（$M\ge 2$），给定 $J=j$ 时观测 $X\sim P_{\theta_j}$，且两两满足 $\rho(\theta_j,\theta_k)\ge 2a$（$j\neq k$）。则任意检验器 $\Psi(X)$ 的错误率 $p_e := \mathbb{P}(\Psi(X)\neq J)$ 满足
 >
 > $$
->
->     p_e \ge 1 - \frac{I(J; X) + \log 2}{\log M},
+> p_e \ge 1 - \frac{I(J; X) + \log 2}{\log M},
 >     \qquad
->     \mathfrak{M}(\Theta, \rho^2) \ge a^2\left(1 - \frac{I(J;X) + \log 2}{\log M}\right).
+>     \mathfrak{M}(\Theta, \rho^2) \ge a^2\left(1 - \frac{I(J;X) + \log 2}{\log M}\right). \tag{19.7}
 > $$
 >
 >   进一步，对任意支配所有 $P_{\theta_j}$ 的参考测度 $Q$，互信息均满足便于计算的上界
 >
 > $$
->
->     I(J; X) \le \frac{1}{M}\sum_{j=1}^{M} \mathrm{KL}(P_{\theta_j} \| Q)
->     \le \max_{j,k}\mathrm{KL}(P_{\theta_j}\|P_{\theta_k}).
+> I(J; X) \le \frac{1}{M}\sum_{j=1}^{M} \mathrm{KL}(P_{\theta_j} \| Q)
+>     \le \max_{j,k}\mathrm{KL}(P_{\theta_j}\|P_{\theta_k}). \tag{19.8}
 > $$
 
-**证明.** (1) 在归约式 (定义 19.5) 中取 $M=2$。对任一二元检验器 $\Psi$，记判为 $1$ 的区域为 $A := \{x : \Psi(x)=1\}$，则两类错误概率之和为
+**证明.** (1) 在归约式 (19.5) 中取 $M=2$。对任一二元检验器 $\Psi$，记判为 $1$ 的区域为 $A := \{x : \Psi(x)=1\}$，则两类错误概率之和为
 
 $$
 P_{\theta_0}(A) + P_{\theta_1}(A^c)
@@ -185,7 +179,7 @@ P_{\theta_0}(A) + P_{\theta_1}(A^c)
   = 1 - \mathrm{TV}(P_{\theta_0}, P_{\theta_1}).
 $$
 
-乘以 $\frac{a^2}{2}$ 即得 (定理 19.6)。
+乘以 $\frac{a^2}{2}$ 即得 (19.6)。
 
 (2) 引入错误指示变量 $E := \mathbf{1}\{\Psi(X)\neq J\}\in\{0,1\}$，则 $\mathbb{P}(E=1)=p_e$。令 $\widehat{J}:=\Psi(X)$，对三元组 $(J,E,\widehat{J})$ 应用条件熵链式法则两次：
 
@@ -199,9 +193,9 @@ $$
 H(J\mid \widehat{J}) \le H(E) + p_e\log(M-1) \le \log 2 + p_e\log M.
 $$
 
-结合 $J\to X\to\widehat{J}$ 的数据处理不等式 $I(J;\widehat{J})\le I(J;X)$（即 $H(J\mid\widehat{J}) = H(J) - I(J;\widehat{J}) \ge \log M - I(J;X)$），整理移项立得 (定理 19.6)。
+结合 $J\to X\to\widehat{J}$ 的数据处理不等式 $I(J;\widehat{J})\le I(J;X)$（即 $H(J\mid\widehat{J}) = H(J) - I(J;\widehat{J}) \ge \log M - I(J;X)$），整理移项立得 (19.7)。
 
-最后证 (定理 19.6)：记混合边缘分布 $\bar{P} := \frac{1}{M}\sum_{j=1}^M P_{\theta_j}$。展开对数似然比 $\log\frac{\mathrm{d} P_{\theta_j}}{\mathrm{d} Q} = \log\frac{\mathrm{d} P_{\theta_j}}{\mathrm{d}\bar{P}} + \log\frac{\mathrm{d}\bar{P}}{\mathrm{d} Q}$ 并对 $j=1,\dots,M$ 求平均：
+最后证 (19.8)：记混合边缘分布 $\bar{P} := \frac{1}{M}\sum_{j=1}^M P_{\theta_j}$。展开对数似然比 $\log\frac{\mathrm{d} P_{\theta_j}}{\mathrm{d} Q} = \log\frac{\mathrm{d} P_{\theta_j}}{\mathrm{d}\bar{P}} + \log\frac{\mathrm{d}\bar{P}}{\mathrm{d} Q}$ 并对 $j=1,\dots,M$ 求平均：
 
 $$
 \frac{1}{M}\sum_{j=1}^M \mathrm{KL}(P_{\theta_j}\|Q)
@@ -217,17 +211,15 @@ $$
 > 1. **Assouad 引理**：设参数子集 $\{\theta_v : v\in\{-1,+1\}^d\}\subseteq\Theta$ 满足按坐标加性分离条件：对一切 $u,v\in\{-1,+1\}^d$ 有 $\rho(\theta_u,\theta_v)^2 \ge 2\tau\sum_{j=1}^d \mathbf{1}\{u_j\neq v_j\}$（$\tau>0$）。记 $u\sim_j v$ 表示 $u,v$ 仅在第 $j$ 个坐标符号相反，则
 >
 > $$
->
->     \mathfrak{M}(\Theta, \rho^2)
->     \ge \frac{d\tau}{4}\,\min_{1\le j\le d}\ \min_{u\sim_j v} \Bigl(1 - \mathrm{TV}(P_{\theta_u}, P_{\theta_v})\Bigr).
+> \mathfrak{M}(\Theta, \rho^2)
+>     \ge \frac{d\tau}{4}\,\min_{1\le j\le d}\ \min_{u\sim_j v} \Bigl(1 - \mathrm{TV}(P_{\theta_u}, P_{\theta_v})\Bigr). \tag{19.9}
 > $$
 > 2. **高维高斯均值极小极大最优率**：设 $X_1,\dots,X_n\stackrel{\mathrm{i.i.d.}}{\sim}\mathcal{N}(\theta, \sigma^2 I_d)$（$\theta\in{\mathbb{R}}^d$），则平方误差极小极大风险满足双边紧界
 >
 > $$
->
->     \frac{\sigma^2 d}{16 n}
+> \frac{\sigma^2 d}{16 n}
 >     \le \inf_{\widehat\theta}\sup_{\theta\in{\mathbb{R}}^d}\mathbb{E}_\theta\|\widehat\theta - \theta\|_2^2
->     \le \frac{\sigma^2 d}{n}.
+>     \le \frac{\sigma^2 d}{n}. \tag{19.10}
 > $$
 
 **证明.** (1) 任取估计量 $\widehat\theta$，定义其投影超立方体顶点 $\widehat{v}(X) := \operatorname*{arg\,min}_{v\in\{-1,+1\}^d}\rho(\widehat\theta(X),\theta_v)$。对任意真顶点 $u$，三角不等式给出 $\rho(\theta_{\widehat{v}},\theta_u) \le \rho(\theta_{\widehat{v}},\widehat\theta) + \rho(\widehat\theta,\theta_u) \le 2\rho(\widehat\theta,\theta_u)$，故 $\rho(\widehat\theta,\theta_u)^2 \ge \frac{1}{4}\rho(\theta_{\widehat{v}},\theta_u)^2 \ge \frac{\tau}{2}\sum_{j=1}^d\mathbf{1}\{\widehat{v}_j(X)\neq u_j\}$。用均匀先验平均控制上确界，并交换关于 $u$ 与坐标 $j$ 的求和次序：
@@ -240,9 +232,9 @@ $$
 \end{aligned}
 $$
 
-其中 $u^{\pm j}$ 为固定其余坐标 $u_{-j}$ 而第 $j$ 位取 $\pm 1$ 的相邻顶点对（$u^{+j}\sim_j u^{-j}$）。对每一对相邻顶点应用 Le Cam 两点检验错误和下界 $1-\mathrm{TV}(P_{\theta_{u^{+j}}},P_{\theta_{u^{-j}}})$，立得 (定理 19.7)。
+其中 $u^{\pm j}$ 为固定其余坐标 $u_{-j}$ 而第 $j$ 位取 $\pm 1$ 的相邻顶点对（$u^{+j}\sim_j u^{-j}$）。对每一对相邻顶点应用 Le Cam 两点检验错误和下界 $1-\mathrm{TV}(P_{\theta_{u^{+j}}},P_{\theta_{u^{-j}}})$，立得 (19.9)。
 
-(2) 上界直接由**样本均值** $\bar{X}_n=\frac{1}{n}\sum_{i=1}^n X_i$ 给出：$\mathbb{E}_\theta\|\bar{X}_n-\theta\|_2^2 = \frac{\sigma^2 d}{n}$。下界令 $\theta_v := \delta v$（$v\in\{-1,+1\}^d$，$\delta>0$ 待定），则 $\|\theta_u-\theta_v\|_2^2 = 4\delta^2\sum_{j=1}^d\mathbf{1}\{u_j\neq v_j\}$，对应 $\tau = 2\delta^2$。对任一对相邻顶点 $u\sim_j v$，结合 Pinsker 不等式 (定理 19.2) 与例 19.3 的张量化公式：
+(2) 上界直接由**样本均值** $\bar{X}_n=\frac{1}{n}\sum_{i=1}^n X_i$ 给出：$\mathbb{E}_\theta\|\bar{X}_n-\theta\|_2^2 = \frac{\sigma^2 d}{n}$。下界令 $\theta_v := \delta v$（$v\in\{-1,+1\}^d$，$\delta>0$ 待定），则 $\|\theta_u-\theta_v\|_2^2 = 4\delta^2\sum_{j=1}^d\mathbf{1}\{u_j\neq v_j\}$，对应 $\tau = 2\delta^2$。对任一对相邻顶点 $u\sim_j v$，结合 Pinsker 不等式 (19.3) 与例 19.3 的张量化公式：
 
 $$
 \mathrm{TV}\bigl(P_{\theta_u}^{\otimes n},\, P_{\theta_v}^{\otimes n}\bigr)
@@ -251,7 +243,7 @@ $$
   = \frac{\delta\sqrt{n}}{\sigma}.
 $$
 
-取 $\delta := \frac{\sigma}{2\sqrt{n}}$ 使 $\mathrm{TV}\le \frac{1}{2}$，代入 (定理 19.7) 即得 $\mathfrak{M}_n \ge \frac{d(2\delta^2)}{4}\bigl(1-\frac{1}{2}\bigr) = \frac{d\delta^2}{4} = \frac{\sigma^2 d}{16 n}$，证得 (定理 19.7)。 $\blacksquare$
+取 $\delta := \frac{\sigma}{2\sqrt{n}}$ 使 $\mathrm{TV}\le \frac{1}{2}$，代入 (19.9) 即得 $\mathfrak{M}_n \ge \frac{d(2\delta^2)}{4}\bigl(1-\frac{1}{2}\bigr) = \frac{d\delta^2}{4} = \frac{\sigma^2 d}{16 n}$，证得 (19.10)。 $\blacksquare$
 
 #### 例 19.8（$16$ 次抛币的精确极小极大估计与最不利先验）
 
@@ -265,11 +257,10 @@ $$
 > 1. 设 $\sigma_1,\dots,\sigma_n$ 为独立均匀取自 $\{-1,+1\}$ 的 Rademacher 随机符号。函数类 $\mathcal{F}$ 在样本 $S=(z_1,\dots,z_n)$ 上的**经验 Rademacher 复杂度**定义为
 >
 > $$
->
->     \widehat{\mathfrak{R}}_n(\mathcal{F}; S)
+> \widehat{\mathfrak{R}}_n(\mathcal{F}; S)
 >     := \mathbb{E}_\sigma\!\left[\sup_{f\in\mathcal{F}} \frac{1}{n}\sum_{i=1}^n \sigma_i f(z_i)\right],
 >     \qquad
->     \mathfrak{R}_n(\mathcal{F}) := \mathbb{E}_S\bigl[\widehat{\mathfrak{R}}_n(\mathcal{F}; S)\bigr].
+>     \mathfrak{R}_n(\mathcal{F}) := \mathbb{E}_S\bigl[\widehat{\mathfrak{R}}_n(\mathcal{F}; S)\bigr]. \tag{19.11}
 > $$
 > 2. 对二值分类假设类 $\mathcal{H}\subseteq\{0,1\}^{\mathcal{X}}$ 与集合 $C=\{x_1,\dots,x_m\}\subseteq\mathcal{X}$，记限制集 $\mathcal{H}_C := \{(h(x_1),\dots,h(x_m)) : h\in\mathcal{H}\}$。若 $|\mathcal{H}_C|=2^m$，称 $\mathcal{H}$ **打散** $C$。定义**增长函数** $\Pi_{\mathcal{H}}(m) := \max_{|C|=m}|\mathcal{H}_C|$，以及**VC 维** $\operatorname{VC}(\mathcal{H}) := \sup\{m\in{\mathbb{N}} : \Pi_{\mathcal{H}}(m)=2^m\}$。
 
@@ -281,8 +272,7 @@ Rademacher 复杂度直观度量函数族拟合纯随机噪声的能力。下面
 > 1. **对称化不等式与高概率泛化界**：期望一致偏差满足 $\mathbb{E}_S[\sup_{f\in\mathcal{F}}(Pf - P_n f)] \le 2\mathfrak{R}_n(\mathcal{F})$；进一步，对任意 $\delta\in(0,1)$，以至少 $1-\delta$ 的概率对*所有* $f\in\mathcal{F}$ 一致成立
 >
 > $$
->
->     P f \le P_n f + 2\,\widehat{\mathfrak{R}}_n(\mathcal{F}; S) + 3\sqrt{\frac{\log(2/\delta)}{2n}}.
+> P f \le P_n f + 2\,\widehat{\mathfrak{R}}_n(\mathcal{F}; S) + 3\sqrt{\frac{\log(2/\delta)}{2n}}. \tag{19.12}
 > $$
 > 2. **Talagrand 收缩引理**：若 $\phi:{\mathbb{R}}\to{\mathbb{R}}$ 为 $L$-Lipschitz 函数（$|\phi(a)-\phi(b)|\le L|a-b|$），则对任意实值函数类 $\mathcal{G}$ 及样本 $S$ 皆有 $\widehat{\mathfrak{R}}_n(\phi\circ\mathcal{G}; S) \le L\,\widehat{\mathfrak{R}}_n(\mathcal{G}; S)$。
 
@@ -305,7 +295,7 @@ $$
 \end{aligned}
 $$
 
-（最后利用了 $-\sigma_i$ 与 $\sigma_i$ 同分布）。最后，注意到改变单个样本 $Z_k$ 时，$\Phi(S):=\sup_f(Pf-P_n f)$ 与 $\widehat{\mathfrak{R}}_n(\mathcal{F};S)$ 的变动幅均不超过 $1/n$（因 $f\in[0,1]$）；分别对两者应用第 15 章的 McDiarmid 有界差分不等式（置信度各取 $1-\delta/2$）合并即得 (定理 19.10)。
+（最后利用了 $-\sigma_i$ 与 $\sigma_i$ 同分布）。最后，注意到改变单个样本 $Z_k$ 时，$\Phi(S):=\sup_f(Pf-P_n f)$ 与 $\widehat{\mathfrak{R}}_n(\mathcal{F};S)$ 的变动幅均不超过 $1/n$（因 $f\in[0,1]$）；分别对两者应用第 15 章的 McDiarmid 有界差分不等式（置信度各取 $1-\delta/2$）合并即得 (19.12)。
 
 (2) 对 $n$ 个坐标逐次消去 $\phi$（只需证对最后一个坐标 $n$ 成立，其余依次递推）。固定 $\sigma_1,\dots,\sigma_{n-1}$ 与任意 $g\in\mathcal{G}$，令 $u(g) := \sum_{i=1}^{n-1}\sigma_i \phi(g(z_i))$。对 $\sigma_n\in\{\pm 1\}$ 展开期望：
 
@@ -348,8 +338,7 @@ $$
 > 设二分类假设类 $\mathcal{H}\subseteq\{0,1\}^{\mathcal{X}}$ 满足 $\operatorname{VC}(\mathcal{H}) \le V < \infty$。则对一切样本量 $m\ge 1$ 皆有
 >
 > $$
->
->   \Pi_{\mathcal{H}}(m) \le \sum_{i=0}^{V} \binom{m}{i},
+> \Pi_{\mathcal{H}}(m) \le \sum_{i=0}^{V} \binom{m}{i}, \tag{19.13}
 > $$
 >
 > 且当 $m\ge V\ge 1$ 时有 $\sum_{i=0}^V\binom{m}{i}\le \bigl(\frac{em}{V}\bigr)^V$。结合 Massart 有限类引理，立得经验 Rademacher 复杂度上界 $\widehat{\mathfrak{R}}_n(\mathcal{H}; S) \le \sqrt{\frac{2 V\log(en/V)}{n}}$（$n\ge V$）。
@@ -357,13 +346,12 @@ $$
 **证明.** 我们用对点数 $m$ 的数学归纳法证明更强的组合命题（Pajor 引理）：对任意有限集 $C=\{x_1,\dots,x_m\}$ 与任意假设类 $\mathcal{H}$，总有
 
 $$
-
-  |\mathcal{H}_C| \le \bigl|\{B\subseteq C : \mathcal{H}\text{ 打散 }B\}\bigr|
+|\mathcal{H}_C| \le \bigl|\{B\subseteq C : \mathcal{H}\text{ 打散 }B\}\bigr| \tag{19.14}
 $$
 
-（约定空集 $\emptyset$ 恒被任意非空 $\mathcal{H}$ 打散）。当 $m=1$ 时：若 $|\mathcal{H}_C|=1$ 则至少打散 $\emptyset$；若 $|\mathcal{H}_C|=2$ 则同时打散 $\emptyset$ 与 $C$，故 (定理 19.12) 成立。
+（约定空集 $\emptyset$ 恒被任意非空 $\mathcal{H}$ 打散）。当 $m=1$ 时：若 $|\mathcal{H}_C|=1$ 则至少打散 $\emptyset$；若 $|\mathcal{H}_C|=2$ 则同时打散 $\emptyset$ 与 $C$，故 (19.14) 成立。
 
-设 (定理 19.12) 对 $m-1$ 点成立，考察 $C=\{x_1,\dots,x_m\}$ 并令 $C':=\{x_2,\dots,x_m\}$。将 $\mathcal{H}_C$ 按在 $x_1$ 上是否同时出现 $0$ 和 $1$ 拆为两个投影集合：
+设 (19.14) 对 $m-1$ 点成立，考察 $C=\{x_1,\dots,x_m\}$ 并令 $C':=\{x_2,\dots,x_m\}$。将 $\mathcal{H}_C$ 按在 $x_1$ 上是否同时出现 $0$ 和 $1$ 拆为两个投影集合：
 
 $$
 \begin{aligned}
@@ -387,7 +375,7 @@ $$
   \le \bigl|\{B\subseteq C : x_1\in B,\ \mathcal{H}\text{ 打散 }B\}\bigr|.
 $$
 
-将两不等式相加即得 $|\mathcal{H}_C| = |Y_0| + |Y_1| \le |\{B\subseteq C : \mathcal{H}\text{ 打散 }B\}|$，归纳完毕！既然 $\operatorname{VC}(\mathcal{H})\le V$，任何被 $\mathcal{H}$ 打散的 $B\subseteq C$ 必满足 $|B|\le V$，故此类子集总数至多为 $\sum_{i=0}^V\binom{m}{i}$，证得 (定理 19.12)。对 $m\ge V$，因 $(\frac{V}{m})^V\sum_{i=0}^V\binom{m}{i} \le \sum_{i=0}^m\binom{m}{i}(\frac{V}{m})^i = (1+\frac{V}{m})^m \le e^V$，即得 $(\frac{em}{V})^V$。最后由引理 19.11，有限集 $A=\mathcal{H}_S\subseteq [0,1]^n$ 满足 $R\le\sqrt{n}$ 与 $|A|\le (\frac{en}{V})^V$，故 $\widehat{\mathfrak{R}}_n(\mathcal{H};S)\le \frac{\sqrt{n}}{n}\sqrt{2 V\log(en/V)} = \sqrt{\frac{2 V\log(en/V)}{n}}$。 $\blacksquare$
+将两不等式相加即得 $|\mathcal{H}_C| = |Y_0| + |Y_1| \le |\{B\subseteq C : \mathcal{H}\text{ 打散 }B\}|$，归纳完毕！既然 $\operatorname{VC}(\mathcal{H})\le V$，任何被 $\mathcal{H}$ 打散的 $B\subseteq C$ 必满足 $|B|\le V$，故此类子集总数至多为 $\sum_{i=0}^V\binom{m}{i}$，证得 (19.13)。对 $m\ge V$，因 $(\frac{V}{m})^V\sum_{i=0}^V\binom{m}{i} \le \sum_{i=0}^m\binom{m}{i}(\frac{V}{m})^i = (1+\frac{V}{m})^m \le e^V$，即得 $(\frac{em}{V})^V$。最后由引理 19.11，有限集 $A=\mathcal{H}_S\subseteq [0,1]^n$ 满足 $R\le\sqrt{n}$ 与 $|A|\le (\frac{en}{V})^V$，故 $\widehat{\mathfrak{R}}_n(\mathcal{H};S)\le \frac{\sqrt{n}}{n}\sqrt{2 V\log(en/V)} = \sqrt{\frac{2 V\log(en/V)}{n}}$。 $\blacksquare$
 
 #### 例 19.13（大间隔线性分类器的维数无关泛化界）
 
@@ -406,20 +394,18 @@ $$
 > 1. **Donsker–Varadhan 变分公式**：设 $\pi$ 为假设空间 $\mathcal{H}$ 上的概率测度，$g:\mathcal{H}\to{\mathbb{R}}$ 可测且 $\mathbb{E}_\pi[e^g]<\infty$。则对一切满足 $Q\ll\pi$ 的概率测度 $Q$ 恒有
 >
 > $$
->
->     \mathbb{E}_Q[g(h)] - \mathrm{KL}(Q\|\pi) \le \log\mathbb{E}_\pi\bigl[e^{g(h)}\bigr],
+> \mathbb{E}_Q[g(h)] - \mathrm{KL}(Q\|\pi) \le \log\mathbb{E}_\pi\bigl[e^{g(h)}\bigr], \tag{19.15}
 > $$
 >
 >   等号在 Gibbs 测度 $\frac{\mathrm{d} Q^*}{\mathrm{d}\pi}(h) = \frac{e^{g(h)}}{\mathbb{E}_\pi[e^g]}$ 处取到。
 > 2. **PAC–Bayes 泛化界**：设损失 $\ell(h,z)\in[0,1]$，固定与样本 $S$ 无关的**先验分布** $\pi\in\mathcal{P}(\mathcal{H})$ 与参数 $\lambda>0$。则对任意 $\delta\in(0,1)$，以至少 $1-\delta$ 的样本概率，对*所有*（可任意依赖样本 $S$ 选取的）**后验分布** $Q\in\mathcal{P}(\mathcal{H})$ 一致成立
 >
 > $$
->
->     \mathbb{E}_{h\sim Q}[L(h)]
->     \le \mathbb{E}_{h\sim Q}[\widehat{L}_n(h)] + \frac{\mathrm{KL}(Q\|\pi) + \log(1/\delta)}{\lambda} + \frac{\lambda}{8n}.
+> \mathbb{E}_{h\sim Q}[L(h)]
+>     \le \mathbb{E}_{h\sim Q}[\widehat{L}_n(h)] + \frac{\mathrm{KL}(Q\|\pi) + \log(1/\delta)}{\lambda} + \frac{\lambda}{8n}. \tag{19.16}
 > $$
 
-**证明.** (1) 若 $\mathrm{KL}(Q\|\pi)=\infty$ 则 (定理 19.14) 平凡成立。设 $\mathrm{KL}(Q\|\pi)<\infty$，记 $q(h):=\frac{\mathrm{d} Q}{\mathrm{d}\pi}(h)$，在集合 $\{q>0\}$ 上对严格凹函数 $\log$ 应用 Jensen 不等式：
+**证明.** (1) 若 $\mathrm{KL}(Q\|\pi)=\infty$ 则 (19.15) 平凡成立。设 $\mathrm{KL}(Q\|\pi)<\infty$，记 $q(h):=\frac{\mathrm{d} Q}{\mathrm{d}\pi}(h)$，在集合 $\{q>0\}$ 上对严格凹函数 $\log$ 应用 Jensen 不等式：
 
 $$
 \begin{aligned}
@@ -447,15 +433,15 @@ $$
 \log\mathbb{E}_{h\sim\pi}\bigl[e^{\lambda G(h,S)}\bigr] \le \log\frac{1}{\delta} + \frac{\lambda^2}{8n}.
 $$
 
-在该高概率事件上，对*任意*后验分布 $Q$（可任意依赖样本 $S$！）将 $g(h)=\lambda G(h,S)$ 代入变分不等式 (定理 19.14) 得 $\lambda\mathbb{E}_Q[G(h,S)] - \mathrm{KL}(Q\|\pi) \le \log(1/\delta) + \frac{\lambda^2}{8n}$；两边同除以 $\lambda>0$ 并移项立得 (定理 19.14)。 $\blacksquare$
+在该高概率事件上，对*任意*后验分布 $Q$（可任意依赖样本 $S$！）将 $g(h)=\lambda G(h,S)$ 代入变分不等式 (19.15) 得 $\lambda\mathbb{E}_Q[G(h,S)] - \mathrm{KL}(Q\|\pi) \le \log(1/\delta) + \frac{\lambda^2}{8n}$；两边同除以 $\lambda>0$ 并移项立得 (19.16)。 $\blacksquare$
 
 > [!WARNING] 反例：一致收敛无法解释过参数化模型的良性过拟合
-> 经典 VC 维与 Rademacher 泛化界 (定理 19.10) 依赖**算法无关的一致收敛**（即要求整个假设族上 $\sup_{f\in\mathcal{F}}|Pf - P_n f|\to 0$），但在现代过参数化机器学习中这一前提会彻底失效！考察带 $15\%$ 标签翻转噪声的二分类问题：假设一个高维过参数化函数族 $\mathcal{F}$ 足够丰富，能够以*零训练误差*精确插值任意随机标记（正如深层神经网络或高维核插值器在随机标签实验中所表现的那样）。一方面，经验风险 $\widehat{L}_n(\widehat{f})=0$ 而任意模型的贝叶斯最优总体风险至少为 $0.15$，甚至插值函数在噪声之外仍可取得接近 $0.15$ 的极佳泛化（良性过拟合）；另一方面，既然 $\mathcal{F}$ 能插值任意 Rademacher 符号 $\sigma\in\{\pm 1\}^n$，其经验 Rademacher 复杂度直接坍缩至平凡上界 $\widehat{\mathfrak{R}}_n(\mathcal{F};S) = \mathbb{E}_\sigma[\sup_f\frac{1}{n}\sum_i\sigma_i f(x_i)] = 1$，使 (定理 19.10) 给出毫无意义的 $>2$ 泛化上界！这一深刻反例迫使理论界跳出一致收敛框架，转向依赖优化轨迹与数据分布的 PAC–Bayes 界及第 20 章的隐式偏置与良性过拟合理论。
+> 经典 VC 维与 Rademacher 泛化界 (19.12) 依赖**算法无关的一致收敛**（即要求整个假设族上 $\sup_{f\in\mathcal{F}}|Pf - P_n f|\to 0$），但在现代过参数化机器学习中这一前提会彻底失效！考察带 $15\%$ 标签翻转噪声的二分类问题：假设一个高维过参数化函数族 $\mathcal{F}$ 足够丰富，能够以*零训练误差*精确插值任意随机标记（正如深层神经网络或高维核插值器在随机标签实验中所表现的那样）。一方面，经验风险 $\widehat{L}_n(\widehat{f})=0$ 而任意模型的贝叶斯最优总体风险至少为 $0.15$，甚至插值函数在噪声之外仍可取得接近 $0.15$ 的极佳泛化（良性过拟合）；另一方面，既然 $\mathcal{F}$ 能插值任意 Rademacher 符号 $\sigma\in\{\pm 1\}^n$，其经验 Rademacher 复杂度直接坍缩至平凡上界 $\widehat{\mathfrak{R}}_n(\mathcal{F};S) = \mathbb{E}_\sigma[\sup_f\frac{1}{n}\sum_i\sigma_i f(x_i)] = 1$，使 (19.12) 给出毫无意义的 $>2$ 泛化上界！这一深刻反例迫使理论界跳出一致收敛框架，转向依赖优化轨迹与数据分布的 PAC–Bayes 界及第 20 章的隐式偏置与良性过拟合理论。
 
 
 
 
-**表：极小极大下界方法与统计学习泛化工具核心特性对比**
+**表 19.1：极小极大下界方法与统计学习泛化工具核心特性对比**
 
 
 | 方法 / 界 | 核心数学工具 | 典型输出量级 | 适用场景与局限 |
@@ -472,7 +458,7 @@ $$
 
 1. **高维均值风险 vs Assouad / Fano 下界对数斜率**：在 $d=16,\sigma=1$ 下扫描 $n\in\{20,40,80,160,320\}$，实测样本均值平方风险并与 Assouad 理论下界（$\frac{\sigma^2 d}{16n}$）及 Fano 正交稀疏包装下界同台比较，最小二乘拟合双对数斜率以验证 $-1.00$ 的极小极大缩放律；
 2. **Rademacher 复杂度上界与插值区失效演示**：对 $\ell_2$ 单位球线性族对比经验 Rademacher 复杂度 $\widehat{\mathfrak{R}}_n$ 与 Frobenius 理论界 $\|X\|_F/n$，并对比欠参数（$d=10\ll n=100$）与过参数化（$d=400\gg n=100$）二分类线性插值器的符号拟合能力；
-3. **PAC–Bayes 泛化界实测**：在合成二维线性可分带噪二分类任务上，取标准高斯先验 $\pi=\mathcal{N}(0,I_d)$ 与数据训练后验 $Q=\mathcal{N}(\widehat w, \tau^2 I_d)$，解析计算 $\mathrm{KL}(Q\|\pi)$ 与式 (定理 19.14) 的最优 $\lambda$ 泛化界，对比经验风险、真实测试风险与 Rademacher 界。
+3. **PAC–Bayes 泛化界实测**：在合成二维线性可分带噪二分类任务上，取标准高斯先验 $\pi=\mathcal{N}(0,I_d)$ 与数据训练后验 $Q=\mathcal{N}(\widehat w, \tau^2 I_d)$，解析计算 $\mathrm{KL}(Q\|\pi)$ 与式 (19.16) 的最优 $\lambda$ 泛化界，对比经验风险、真实测试风险与 Rademacher 界。
 
 ### 高维均值极小极大斜率、Rademacher 复杂度与 PAC–Bayes 泛化界
 
@@ -582,15 +568,15 @@ Bounds   : PB=0.302 (gap=0.098) Rad_gap=0.486
 > [!NOTE] 多维视角与跨卷贯通：信息不可逆性、统计极限与泛化理论的桥梁
 > 本章构成了计算数学中“信息—统计—学习”三角的理论中枢：
 >
-> 1. **信息论与概率接口**：数据处理不等式与 Pinsker 不等式根植于卷二·第 20 章的条件期望与卷五·第 18 章的 Shannon 信息论；第 15 章的 Hoeffding 引理与 McDiarmid 有界差分不等式则是 Rademacher 与 PAC–Bayes 有限样本高概率界的直接基石。
+> 1. **信息论与概率接口**：数据处理不等式与 Pinsker 不等式根植于卷二·第 20 章的条件期望与卷五·第 18 章的 Shannon 信息论（本卷采用自然对数奈特制，故 Pinsker 常数为 $\frac{1}{2}$，对应卷五比特制下的 $\frac{\ln 2}{2}$）；第 15 章的 Hoeffding 引理与 McDiarmid 有界差分不等式则是 Rademacher 与 PAC–Bayes 有限样本高概率界的直接基石。
 > 2. **统计推断接口**：第 18 章给出的样本均值 $O(\sigma^2 d/n)$ 与高维 Lasso $O(\sigma^2 s\log d/n)$ 上界，在本章经由 Assouad 与 Fano 方法被证明在极小极大意义下阶数不可改进；而第 17 章的 $W_1$ 对偶与总变差、KL 散度共同构成了概率分布度量谱系。
 > 3. **深度学习接口**：本章警示盒指出的一致收敛在过参数化插值区的崩塌，正是下一章（第 20 章）转向神经切线核（NTK）、隐式偏置、双下降与良性过拟合分析的直接动因。
 
 ## 本章习题
 
-1. **19.1** **[基础]**  验证若两个不同参数 $\theta_0\neq\theta_1$ 对应完全相同的观测分布（$P_{\theta_0}=P_{\theta_1}$，即模型不可辨识），Le Cam 两点法 (定理 19.6) 给出何种极小极大下界？再利用 Le Cam 两点法与 Pinsker 不等式，证明估算一元 Bernoulli 均值 $p\in[0,1]$ 在平方损失下的极小极大下界为 $\Omega(1/n)$。
+1. **19.1** **[基础]**  验证若两个不同参数 $\theta_0\neq\theta_1$ 对应完全相同的观测分布（$P_{\theta_0}=P_{\theta_1}$，即模型不可辨识），Le Cam 两点法 (19.6) 给出何种极小极大下界？再利用 Le Cam 两点法与 Pinsker 不等式，证明估算一元 Bernoulli 均值 $p\in[0,1]$ 在平方损失下的极小极大下界为 $\Omega(1/n)$。
 2. **19.2** **[基础]**  证明 $\ell_2$ 范数有界线性函数族 $\mathcal{F}_B := \{x\mapsto \langle w, x\rangle : \|w\|_2\le B\}$ 在样本 $X=[x_1,\dots,x_n]^T\in{\mathbb{R}}^{n\times d}$ 上的经验 Rademacher 复杂度满足紧界 $\widehat{\mathfrak{R}}_n(\mathcal{F}_B; X) \le \frac{B\|X\|_F}{n}$；当所有样本满足 $\|x_i\|_2\le R$ 时，指出其对维数 $d$ 的独立性。
 3. **19.3** **[进阶]**  证明：(i) 一维实轴上的单边阈值分类器族 $\mathcal{H}_{\mathrm{thr}} := \{x\mapsto \mathbf{1}\{x\ge t\} : t\in{\mathbb{R}}\}$ 的 VC 维恰为 $1$；(ii) ${\mathbb{R}}^d$ 中的仿射半空间分类器族 $\mathcal{H}_{\mathrm{lin}} := \{x\mapsto \mathbf{1}\{\langle w,x\rangle + b\ge 0\}\}$ 的 VC 维恰为 $d+1$（利用 Radon 定理证明任何 $d+2$ 个点均无法被打散）。
-4. **19.4** **[进阶]**  结合 Fano 不等式 (定理 19.6) 与参考分布互信息上界 (定理 19.6)，考察 $d$ 维 $1$-稀疏高斯均值估计问题 $\Theta_1 := \{\theta\in{\mathbb{R}}^d : \|\theta\|_0\le 1\}$（$X_1,\dots,X_n\stackrel{\mathrm{i.i.d.}}{\sim}\mathcal{N}(\theta,\sigma^2 I_d)$，$d\ge 4$）。取候选集 $\theta_j = r e_j$（$j=1,\dots,d$）与参考分布 $Q=\mathcal{N}(0,\sigma^2 I_d)^{\otimes n}$，选取合适的半径 $r$ 证明极小极大下界 $\mathfrak{M}_n(\Theta_1,\|\cdot\|_2^2) = \Omega\bigl(\frac{\sigma^2 \log d}{n}\bigr)$，并与第 18 章 $s=1$ 时的 Lasso 上界对比。
+4. **19.4** **[进阶]**  结合 Fano 不等式 (19.7) 与参考分布互信息上界 (19.8)，考察 $d$ 维 $1$-稀疏高斯均值估计问题 $\Theta_1 := \{\theta\in{\mathbb{R}}^d : \|\theta\|_0\le 1\}$（$X_1,\dots,X_n\stackrel{\mathrm{i.i.d.}}{\sim}\mathcal{N}(\theta,\sigma^2 I_d)$，$d\ge 4$）。取候选集 $\theta_j = r e_j$（$j=1,\dots,d$）与参考分布 $Q=\mathcal{N}(0,\sigma^2 I_d)^{\otimes n}$，选取合适的半径 $r$ 证明极小极大下界 $\mathfrak{M}_n(\Theta_1,\|\cdot\|_2^2) = \Omega\bigl(\frac{\sigma^2 \log d}{n}\bigr)$，并与第 18 章 $s=1$ 时的 Lasso 上界对比。
 5. **19.5** **[挑战]**  证明精细化 Fano 不等式：对均匀指标 $J\sim\mathrm{Unif}\{1,\dots,M\}$ 与错误率 $p_e=\mathbb{P}(\Psi(X)\neq J)$，严格成立 $\log M - I(J;X) \le h_2(p_e) + p_e\log(M-1)$，其中 $h_2(t):=-t\log t-(1-t)\log(1-t)$ 为二元熵。进一步证明：(i) 对 $M=2$ 且 $X$ 与 $J$ 独立时，该精细界精确还原随机猜测下界 $p_e\ge 1/2$（而放缩为 $\log 2$ 的粗界退化为 $0$）；(ii) 证明函数 $\varphi(t):=h_2(t)+t\log(M-1)$ 在 $(0,1-\frac{1}{M})$ 上严格单调递增，从而可通过反演 $\varphi$ 数值求解紧确错误率下界。
 6. **19.6** **[编程]**  编写自包含 Python 程序，实证例 19.8 中 $n=16$ 次抛币的精确极小极大估计与精细 Fano 下界反演：（a）精确枚举二项分布全部 $17$ 种观测，比较样本比例 $S/16$ 与平滑估计 $(S+2)/20$ 在 $p\in[0,1]$ 上的风险曲线，并用 Gauss–Legendre 积分验证在 $\mathrm{Beta}(2,2)$ 先验下 $(S+2)/20$ 的 Bayes 平均风险精确等于 $0.01$ 且任何偏移均严格增大平均风险；（b）用二分法反演题19.5 的精细 Fano 方程，对比 $M\in\{2,8,32\}$ 下精细界与粗界的紧致度差距。

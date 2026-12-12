@@ -269,7 +269,7 @@ FRI-STARK & 抗碰撞哈希 & 透明 & $O(\log^2 m)$ / $O(\log^2 m)$ \\
 \end{theorem}
 
 \begin{proof}
-(1) \textbf{重构}：任取 $t$ 个不同参与方组成 $T\subseteq [n]$（$|T|=t$）。由有限域 Lagrange 插值公式（卷三·第~7 章），次数小于 $t$ 的多项式 $f$ 由其在 $t$ 个互异点 $\{x_i\}_{i\in T}$ 的取值唯一确定，特别在 $X=0$ 处有
+(1) \textbf{重构}：任取 $t$ 个不同参与方组成 $T\subseteq [n]$（$|T|=t$）。由卷三·第~7 章有限域上的 Lagrange 插值公式，次数小于 $t$ 的多项式 $f$ 由其在 $t$ 个互异点 $\{x_i\}_{i\in T}$ 的取值唯一确定，特别在 $X=0$ 处有
 \begin{equation}\label{eq:ch19-lagrange}
   s = f(0) = \sum_{i\in T} y_i \lambda_i^{(T)},
   \qquad
@@ -498,7 +498,7 @@ QAP forged y=36 rem=[256, 130, 128]
 现代密码学与零知识证明是计算理论各分支的汇聚点：
 \begin{enumerate}
   \item \textbf{与编码及算法引擎的双向耦合}：Goldreich--Levin 证明本质上是 Hadamard 码（第~18 章）的列表译码；Shamir 秘密共享与 Reed--Solomon 擦除译码共享同一有限域插值映射；大规模 QAP 商多项式 $h=(UV-T)/Z_H$ 与 FRI 折叠直接依赖第~17 章的有限域 NTT 在乘法子群上 $O(m\log m)$ 求值。
-  \item \textbf{与复杂度理论的深度对话}：单向函数存在即推出 $\cP\neq\cNP$（反之未知）；$\Sigma$-协议与 SNARK 分别是第~13 章交互式证明 $\cIP$ 与第~14 章概率可检验证明（PCP）的密码学精炼——前者借助随机预言机压缩交互，后者通过多项式承诺替代巨型 PCP 证明串。
+  \item \textbf{与复杂度理论的深度对话}：单向函数存在即推出 $\cP\neq\cNP$（反之未知）；$\Sigma$-协议与 SNARK 分别是第~15 章交互式证明 $\cIP$ 与概率可检验证明（PCP）的密码学精炼——前者借助随机预言机压缩交互，后者通过多项式承诺替代巨型 PCP 证明串。
   \item \textbf{后量子迁移接口}：本章的 Schnorr、DDH-OT 与 KZG 配对全部依托离散对数假设，一旦面临第~16 章的 Shor 量子算法便会瓦解；第~20 章将转向欧氏格与带误差学习（LWE），以几何最短向量困难性重建抗量子加密与全同态计算（甚至无需交互即可直接对密文执行任意电路）。
 \end{enumerate}
 \end{masterbox}

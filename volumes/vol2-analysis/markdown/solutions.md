@@ -1718,7 +1718,7 @@ if __name__ == "__main__":
 
 ## 第 12 章
 
-**12.1.** 若范数 $\|\cdot\|$ 由某个内积诱导，则它必对一切 $x, y$ 满足平行四边形法则 (定义 12.1)：$\|x+y\|^2 + \|x-y\|^2 = 2\|x\|^2 + 2\|y\|^2$。
+**12.1.** 若范数 $\|\cdot\|$ 由某个内积诱导，则它必对一切 $x, y$ 满足平行四边形法则 (12.1)：$\|x+y\|^2 + \|x-y\|^2 = 2\|x\|^2 + 2\|y\|^2$。
   
 1. **空间 $(C([0,1]), \|\cdot\|_\infty)$**：取 $f(t) = t$ 与 $g(t) = 1 - t$，则 $\|f\|_\infty = \|g\|_\infty = 1$，$f + g \equiv 1$ 故 $\|f+g\|_\infty = 1$，而 $f(t) - g(t) = 2t - 1$ 故 $\|f-g\|_\infty = 1$。代入法则得左端 $1^2 + 1^2 = 2 \neq 4 = 2(1^2 + 1^2)$，违背平行四边形法则。
 2. **空间 $\ell^p(\mathbb{N})$（$p \neq 2$）**：取前两个标准基向量 $e_1 = (1, 0, \dots)$ 与 $e_2 = (0, 1, 0, \dots)$，有 $\|e_1\|_p = \|e_2\|_p = 1$ 及 $\|e_1 \pm e_2\|_p = 2^{1/p}$（$p = \infty$ 时为 $1$）。左端为 $2 \cdot 2^{2/p} = 2^{1 + 2/p}$（$p = \infty$ 时为 $2$），右端为 $4 = 2^2$；二者相等当且仅当 $1 + 2/p = 2 \iff p = 2$。故 $p \neq 2$ 时范数绝不由内积诱导。
@@ -2300,7 +2300,7 @@ $$
 
   且泛函 $F(v) = \int_\Omega f v\,\mathrm{d} x$ 满足 $|F(v)| \le \|f\|_{L^2}\|v\|_{H^1}$。由 Lax–Milgram 定理，存在唯一弱解 $u \in H^1(\Omega)$。
 
-**16.2.** 由 d'Alembert 公式 (第 16.2.2 节)，对 $u$ 分别求 $t$ 与 $x$ 偏导得
+**16.2.** 由 d'Alembert 公式 (16.4)，对 $u$ 分别求 $t$ 与 $x$ 偏导得
   
 $$
 \begin{aligned}
@@ -2330,7 +2330,7 @@ $$
 \mathrm{d} S = \sqrt{1 + |\nabla_y y_3|^2}\,\mathrm{d} y = \frac{R}{\sqrt{R^2 - |y - x|^2}}\,\mathrm{d} y.
 $$
 
-  因被积函数 $h(y)$ 对上下半球完全相同，合起来乘以 $2$，代入 Kirchhoff 公式 (第 16.2.2 节) 的第二项：
+  因被积函数 $h(y)$ 对上下半球完全相同，合起来乘以 $2$，代入 Kirchhoff 公式 (16.5) 的第二项：
   
 $$
 t\overline{\int}_{\partial B_{ct}(\tilde{x})} h\,\mathrm{d} S
@@ -2693,7 +2693,7 @@ $$
   于是 $\operatorname{Op}(x_j\xi_j)^* v = D_{x_j}(x_j v) = x_j D_{x_j} v + \frac{1}{2\pi i} v \neq \operatorname{Op}(x_j\xi_j) v$（恰与定理 18.4(1) 的形式伴随符号 $a^* = x_j\xi_j + \partial_{\xi_j} D_{x_j}(x_j\xi_j) = x_j\xi_j + \frac{1}{2\pi i}$ 吻合）。
 
   **(b) Weyl 量子化的对称性。**
-  直接展开定义 (定义 18.3) 中 $a(\frac{x+y}{2}, \xi) = \frac{1}{2}x_j \xi_j + \frac{1}{2}y_j \xi_j$：
+  直接展开定义式 (18.3) 中 $a(\frac{x+y}{2}, \xi) = \frac{1}{2}x_j \xi_j + \frac{1}{2}y_j \xi_j$：
   
 $$
 \begin{aligned}
@@ -2724,7 +2724,7 @@ $$
 
 **18.3.** 记主符号 $a_2(\xi) \coloneqq 4\pi^2|\xi|^2 \in S^2$ 与零阶势项 $a_0(x) \coloneqq V(x) \in S^0$，则 $a(x, \xi) = a_2(\xi) + a_0(x)$。关键观察：$a_2(\xi)$ 与 $x$ 无关，故对一切 $|\alpha| \ge 1$ 均有 $D_x^\alpha a = D_x^\alpha V \in S^0$。
 
-  取光滑截断 $\psi(\xi) \in C^\infty(\mathbb{R}^n)$ 使 $|\xi| \le \frac{1}{2}$ 时 $\psi = 0$、$|\xi| \ge 1$ 时 $\psi = 1$。在高频区 $|\xi| \ge 1$ 上，按 Kohn–Nirenberg 复合展开 (定理 18.4) 逐阶匹配 $(b_0 + b_1 + b_2) \# a \equiv 1 \pmod{S^{-3}}$：
+  取光滑截断 $\psi(\xi) \in C^\infty(\mathbb{R}^n)$ 使 $|\xi| \le \frac{1}{2}$ 时 $\psi = 0$、$|\xi| \ge 1$ 时 $\psi = 1$。在高频区 $|\xi| \ge 1$ 上，按 Kohn–Nirenberg 复合展开 (18.5) 逐阶匹配 $(b_0 + b_1 + b_2) \# a \equiv 1 \pmod{S^{-3}}$：
   
 1. **零阶项（$S^0$）**：$b_0 a_2 = 1$，立得
     

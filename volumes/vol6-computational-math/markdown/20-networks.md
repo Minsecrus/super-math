@@ -17,17 +17,15 @@
 > 记网络输出关于参数的 Jacobian 矩阵为 $J_\theta := \partial_\theta f_\theta(X)\in{\mathbb{R}}^{n\times P}$，残差向量为 $r(t):=f_{\theta(t)}(X)-y$。定义**经验神经切线核**（NTK）及其 Gram 矩阵为
 >
 > $$
->
->   k_\theta(x,x') := \bigl\langle \nabla_\theta f_\theta(x),\, \nabla_\theta f_\theta(x')\bigr\rangle,
+> k_\theta(x,x') := \bigl\langle \nabla_\theta f_\theta(x),\, \nabla_\theta f_\theta(x')\bigr\rangle,
 >   \qquad
->   K_\theta := J_\theta J_\theta^T \in {\mathbb{R}}^{n\times n}.
+>   K_\theta := J_\theta J_\theta^T \in {\mathbb{R}}^{n\times n}. \tag{20.1}
 > $$
 >
 > 沿连续时间**梯度流** $\dot\theta(t) = -\nabla_\theta L(\theta(t)) = -J_{\theta(t)}^T r(t)$，由链式法则立得输出残差的封闭演化方程：
 >
 > $$
->
->   \dot{r}(t) = J_{\theta(t)}\dot\theta(t) = -K_{\theta(t)}\, r(t).
+> \dot{r}(t) = J_{\theta(t)}\dot\theta(t) = -K_{\theta(t)}\, r(t). \tag{20.2}
 > $$
 
 矩阵 $K_\theta = J_\theta J_\theta^T$ 恒为对称半正定。如果 $K_{\theta(t)}$ 在训练过程中几乎不变（被“冻结”在初值 $K_{\theta(0)}$），非线性神经网络的训练就退化为在固定核 $K_{\theta(0)}$ 上的线性核岭/核梯度回归！下面定理严格揭示：在标准 $m^{-1/2}$ 初始化缩放下，只要隐层宽度 $m\to\infty$，核冻结必然发生。
@@ -45,13 +43,12 @@
 > 2. 只要宽度满足 $m > \bigl(\frac{2 n^{3/2} B_1^2 B_2 \|r(0)\|_2}{\lambda_0^2}\bigr)^2$，则对*所有时间* $t\ge 0$ 同时成立：每个神经元位移被压制在微观尺度
 >
 > $$
->
->     \|w_j(t) - w_j(0)\|_2 \le \frac{\sqrt{n}\, B_1 \|r(0)\|_2}{\lambda_0\sqrt{m}} = O(m^{-1/2}),
+> \|w_j(t) - w_j(0)\|_2 \le \frac{\sqrt{n}\, B_1 \|r(0)\|_2}{\lambda_0\sqrt{m}} = O(m^{-1/2}), \tag{20.3}
 > $$
 >
 >   核漂移满足 $\|K_{W(t)} - K_{W(0)}\|_F \le \frac{2 n^{3/2} B_1^2 B_2 \|r(0)\|_2}{\lambda_0\sqrt{m}} = O(m^{-1/2}) < \lambda_0$，从而全局指数收敛 $\|r(t)\|_2 \le e^{-\lambda_0 t}\|r(0)\|_2 \to 0$ 对一切 $t\ge 0$ 无条件成立。
 
-**证明.** (1) 对半范数平方 $\frac{1}{2}\|r(t)\|_2^2$ 求导并代入 (定义 20.1) 与 Rayleigh 商下界：
+**证明.** (1) 对半范数平方 $\frac{1}{2}\|r(t)\|_2^2$ 求导并代入 (20.2) 与 Rayleigh 商下界：
 
 $$
 \frac{\mathrm{d}}{\mathrm{d} t}\left(\frac{1}{2}\|r(t)\|_2^2\right)
@@ -71,7 +68,7 @@ $$
   \le \frac{\sqrt{n}\, B_1}{\sqrt{m}} e^{-\lambda_0 s}\|r(0)\|_2.
 $$
 
-从 $0$ 到 $t$ 积分立得位移界 (定理 20.2)：
+从 $0$ 到 $t$ 积分立得位移界 (20.3)：
 
 $$
 \|w_j(t)-w_j(0)\|_2
@@ -104,9 +101,8 @@ $$
 > 1. **平均场参数化**：将两层网络的输出缩放由 $m^{-1/2}$ 改为经验平均 $1/m$：
 >
 > $$
->
->     f(\rho; x) := \frac{1}{m}\sum_{j=1}^m \Phi(x; \omega_j) = \int \Phi(x; \omega)\,\mathrm{d}\rho(\omega),
->     \qquad \rho = \frac{1}{m}\sum_{j=1}^m \delta_{\omega_j},
+> f(\rho; x) := \frac{1}{m}\sum_{j=1}^m \Phi(x; \omega_j) = \int \Phi(x; \omega)\,\mathrm{d}\rho(\omega),
+>     \qquad \rho = \frac{1}{m}\sum_{j=1}^m \delta_{\omega_j}, \tag{20.4}
 > $$
 >
 >   其中 $\omega_j=(a_j,w_j)\in{\mathbb{R}}^{d+1}$ 为粒子参数，$\Phi(x;\omega)=a\sigma(w^T x)$。对风险泛函 $\mathcal{L}(\rho):=\frac{1}{2}\mathbb{E}_{(X,Y)}[(f(\rho;X)-Y)^2]$，沿按宽度放大 $m$ 倍学习率的梯度流 $\dot\omega_j = -m\nabla_{\omega_j}\mathcal{L}(\rho_t)$ 演化，每个粒子受力为 $-\nabla_\omega \psi(\rho_t;\omega_j)$，其中欧氏第一变分为 $\psi(\rho;\omega) := \frac{\delta\mathcal{L}}{\delta\rho}(\rho)(\omega) = \mathbb{E}[(f(\rho;X)-Y)\Phi(X;\omega)]$。
@@ -116,11 +112,10 @@ $$
 > 在定义 20.3 的平均场标度下，经验参数分布 $\rho_t^{(m)} := \frac{1}{m}\sum_{j=1}^m \delta_{\omega_j(t)}$ 在分布（弱）意义下精确满足风险泛函 $\mathcal{L}(\rho)$ 的第 17 章 Wasserstein 梯度流方程：
 >
 > $$
->
->   \partial_t \rho_t = \operatorname{div}_\omega\!\left(\rho_t\,\nabla_\omega \frac{\delta\mathcal{L}}{\delta\rho}(\rho_t)\right),
+> \partial_t \rho_t = \operatorname{div}_\omega\!\left(\rho_t\,\nabla_\omega \frac{\delta\mathcal{L}}{\delta\rho}(\rho_t)\right), \tag{20.5}
 > $$
 >
-> 且当 $m\to\infty$ 时，若初始粒子独立同分布于 $\rho_0$，则 $\rho_t^{(m)}$ 弱收敛至确定性 PDE (命题 20.4) 的解 $\rho_t$，每个神经元在有限时间内发生 $\Theta(1)$ 宏观位移并沿负泛函梯度方向重塑特征表示。
+> 且当 $m\to\infty$ 时，若初始粒子独立同分布于 $\rho_0$，则 $\rho_t^{(m)}$ 弱收敛至确定性 PDE (20.5) 的解 $\rho_t$，每个神经元在有限时间内发生 $\Theta(1)$ 宏观位移并沿负泛函梯度方向重塑特征表示。
 
 **证明.** 由 $\mathcal{L}(\rho^{(m)}) = \frac{1}{2}\mathbb{E}\bigl[(\frac{1}{m}\sum_{k=1}^m \Phi(X;\omega_k) - Y)^2\bigr]$，直接求偏导得 $\nabla_{\omega_j}\mathcal{L}(\rho^{(m)}) = \frac{1}{m}\mathbb{E}[(f(\rho^{(m)};X)-Y)\nabla_\omega\Phi(X;\omega_j)] = \frac{1}{m}\nabla_\omega\psi(\rho^{(m)};\omega_j)$。乘以时间缩放因子 $m$，粒子常微分方程化为 $\dot\omega_j(t) = -\nabla_\omega\psi(\rho_t^{(m)};\omega_j(t))$。对任意光滑紧支撑检验函数 $\zeta\in C_c^\infty({\mathbb{R}}^{d+1})$，计算配对导数：
 
@@ -132,7 +127,7 @@ $$
 \end{aligned}
 $$
 
-这恰是连续性方程 $\partial_t\rho_t^{(m)} + \operatorname{div}_\omega\bigl(\rho_t^{(m)}(-\nabla_\omega\psi)\bigr) = 0$（即 (命题 20.4)）的弱形式！由于 $v_t(\omega)=-\nabla_\omega\psi(\rho_t;\omega)$ 量级为 $O(1)$（不含 $m^{-1/2}$ 衰减），粒子发生宏观位移并实现非线性特征学习。 $\blacksquare$
+这恰是连续性方程 $\partial_t\rho_t^{(m)} + \operatorname{div}_\omega\bigl(\rho_t^{(m)}(-\nabla_\omega\psi)\bigr) = 0$（即 (20.5)）的弱形式！由于 $v_t(\omega)=-\nabla_\omega\psi(\rho_t;\omega)$ 量级为 $O(1)$（不含 $m^{-1/2}$ 衰减），粒子发生宏观位移并实现非线性特征学习。 $\blacksquare$
 
 从两层推广至深度为 $L$、宽度为 $m$ 的全连接网络 $h^{(\ell+1)} = W^{(\ell+1)}\sigma(h^{(\ell)}) + b^{(\ell+1)}$，能否在初始化避免信号指数衰减或爆炸，同时在训练中兼顾特征学习，完全取决于各层初始化方差与学习率的宽度幂次匹配。
 
@@ -140,13 +135,12 @@ $$
 > 设第 $\ell$ 层权重独立初始化为 $W_{ij}^{(\ell)}\sim\mathcal{N}(0, \sigma_w^2/m)$、偏置 $b_i^{(\ell)}\sim\mathcal{N}(0, \sigma_b^2)$。在无限宽极限 $m\to\infty$ 下，由中心极限定理，各隐层预激活分量渐近独立同分布于 $\mathcal{N}(0, q^{(\ell)})$，其方差满足确定性递推：
 >
 > $$
->
->   q^{(\ell+1)} = \sigma_w^2\,\mathbb{E}_{Z\sim\mathcal{N}(0,1)}\!\left[\sigma\!\left(\sqrt{q^{(\ell)}}\,Z\right)^2\right] + \sigma_b^2.
+> q^{(\ell+1)} = \sigma_w^2\,\mathbb{E}_{Z\sim\mathcal{N}(0,1)}\!\left[\sigma\!\left(\sqrt{q^{(\ell)}}\,Z\right)^2\right] + \sigma_b^2. \tag{20.6}
 > $$
 >
 > 特别地，对 ReLU 激活 $\sigma(z)=\max(0,z)$（$\sigma_b=0$），因 $\mathbb{E}[(Z)_+^2]=\frac{1}{2}$，递推化为 $q^{(\ell+1)} = \frac{\sigma_w^2}{2}q^{(\ell)}$，唯一非退化临界初始化方差为 $\sigma_w^2 = 2$（即 He 初始化）；若再按 $\mu$P 规则将输出层权重方差缩至 $O(m^{-2})$ 并将隐藏层学习率取为 $\Theta(m^{-1})$、输入层学习率取为 $\Theta(1)$，则全部隐层激活变动 $\Delta h^{(\ell)} = \Theta(1)$ 在任意深度与宽度下皆实现稳定特征学习。
 
-**证明.** 条件于第 $\ell$ 层预激活 $h^{(\ell)}\in{\mathbb{R}}^m$，第 $\ell+1$ 层分量 $h_i^{(\ell+1)} = \sum_{j=1}^m W_{ij}^{(\ell+1)}\sigma(h_j^{(\ell)}) + b_i^{(\ell+1)}$ 为条件零均值高斯变量，其条件方差为 $\frac{\sigma_w^2}{m}\sum_{j=1}^m \sigma(h_j^{(\ell)})^2 + \sigma_b^2$。当 $m\to\infty$ 时，由大数定律该经验均值几乎必然收敛至 $\sigma_w^2\mathbb{E}[\sigma(\sqrt{q^{(\ell)}}Z)^2] + \sigma_b^2$，即得 (命题 20.5)。对 ReLU 激活，由标准正态对称性 $\mathbb{E}[\max(0,Z)^2] = \frac{1}{2}\mathbb{E}[Z^2] = \frac{1}{2}$，故 $\sigma_w^2=2$ 为方差既不指数爆炸也不指数消逝的唯一临界点。 $\blacksquare$
+**证明.** 条件于第 $\ell$ 层预激活 $h^{(\ell)}\in{\mathbb{R}}^m$，第 $\ell+1$ 层分量 $h_i^{(\ell+1)} = \sum_{j=1}^m W_{ij}^{(\ell+1)}\sigma(h_j^{(\ell)}) + b_i^{(\ell+1)}$ 为条件零均值高斯变量，其条件方差为 $\frac{\sigma_w^2}{m}\sum_{j=1}^m \sigma(h_j^{(\ell)})^2 + \sigma_b^2$。当 $m\to\infty$ 时，由大数定律该经验均值几乎必然收敛至 $\sigma_w^2\mathbb{E}[\sigma(\sqrt{q^{(\ell)}}Z)^2] + \sigma_b^2$，即得 (20.6)。对 ReLU 激活，由标准正态对称性 $\mathbb{E}[\max(0,Z)^2] = \frac{1}{2}\mathbb{E}[Z^2] = \frac{1}{2}$，故 $\sigma_w^2=2$ 为方差既不指数爆炸也不指数消逝的唯一临界点。 $\blacksquare$
 
 #### 例 20.6（反例：NTK 惰性区的特征学习盲区与正齐次尺度效应）
 
@@ -170,10 +164,9 @@ $$
 >   考虑对数指数损失 $G(w) := \log\bigl(\frac{1}{n}\sum_{i=1}^n e^{-y_i x_i^T w}\bigr)$（大间隔渐近等价于逻辑回归损失）的梯度流 $\dot{w}(t) = -\nabla G(w(t))$。则参数范数发散 $\|w(t)\|_2\to\infty$，且其归一化方向收敛至**最大间隔分类器**：
 >
 > $$
->
->     \lim_{t\to\infty}\min_{1\le i\le n} y_i x_i^T \frac{w(t)}{\|w(t)\|_2} = \gamma^*,
+> \lim_{t\to\infty}\min_{1\le i\le n} y_i x_i^T \frac{w(t)}{\|w(t)\|_2} = \gamma^*,
 >     \qquad
->     \lim_{t\to\infty}\frac{w(t)}{\|w(t)\|_2} = u^*.
+>     \lim_{t\to\infty}\frac{w(t)}{\|w(t)\|_2} = u^*. \tag{20.7}
 > $$
 
 **证明.** (1) 作薄奇异值分解 $X = U\Sigma V^T$（仅保留正奇异值 $\sigma_j>0$）。每步更新增量落入 $\operatorname{range}(X^T)=\operatorname{range}(V)$，由 $w^{(0)}=0$ 归纳知 $w^{(k)}\in\operatorname{range}(V)$ 恒与 $\ker(X)$ 正交。沿第 $j$ 个右奇异向量坐标 $c_j^{(k)}:=v_j^T w^{(k)}$ 满足 $c_j^{(k+1)}=(1-\eta\sigma_j^2)c_j^{(k)}+\eta\sigma_j u_j^T y$。因 $|1-\eta\sigma_j^2|<1$，迭代线性收敛至 $c_j^*=u_j^T y/\sigma_j$，即 $w^\infty = V\Sigma^{-1}U^T y$ 满足 $Xw^\infty=UU^T y=y$。任一其他插值解皆形如 $w^\infty + h$（$h\in\ker X\perp w^\infty$），由勾股定理 $\|w^\infty+h\|_2^2 = \|w^\infty\|_2^2 + \|h\|_2^2$ 即证唯一最小范数性。
@@ -181,14 +174,13 @@ $$
 (2) 计算梯度 $\nabla G(w) = -\sum_{i=1}^n \alpha_i(w) y_i x_i$，其中软最大权重 $\alpha_i(w) := \frac{e^{-y_i x_i^T w}}{\sum_j e^{-y_j x_j^T w}} > 0$ 且 $\sum_{i=1}^n\alpha_i(w)=1$。利用最大间隔单位向量 $u^*$ 与 Cauchy–Schwarz 不等式得梯度范数一致正下界：
 
 $$
-
-  \|\nabla G(w)\|_2
+\|\nabla G(w)\|_2
   \ge \bigl\langle -\nabla G(w),\, u^*\bigr\rangle
   = \sum_{i=1}^n \alpha_i(w)\,(y_i x_i^T u^*)
-  \ge \gamma^* > 0.
+  \ge \gamma^* > 0. \tag{20.8}
 $$
 
-再由 Log-Sum-Exp 夹逼恒等式 $\max_i z_i - \log n \le \log(\frac{1}{n}\sum_i e^{z_i}) \le \max_i z_i$（取 $z_i=-y_i x_i^T w$），有 $-\log n - \min_i y_i x_i^T w \le G(w) \le -\min_i y_i x_i^T w$。沿梯度流 $\frac{\mathrm{d}}{\mathrm{d} t}G(w(t)) = -\|\nabla G(w(t))\|_2^2$，积分并应用 (定理 20.7) 得
+再由 Log-Sum-Exp 夹逼恒等式 $\max_i z_i - \log n \le \log(\frac{1}{n}\sum_i e^{z_i}) \le \max_i z_i$（取 $z_i=-y_i x_i^T w$），有 $-\log n - \min_i y_i x_i^T w \le G(w) \le -\min_i y_i x_i^T w$。沿梯度流 $\frac{\mathrm{d}}{\mathrm{d} t}G(w(t)) = -\|\nabla G(w(t))\|_2^2$，积分并应用 (20.8) 得
 
 $$
 \begin{aligned}
@@ -224,12 +216,11 @@ $$
 > 设设计矩阵 $X\in{\mathbb{R}}^{n\times p}$ 的元素独立同分布于 $\mathcal{N}(0,1)$，观测模型为 $y = X\theta^* + \xi$（噪声 $\xi\sim\mathcal{N}(0,\sigma^2 I_n)$ 独立于 $X$）。记最小 $\ell_2$ 范数插值/最小二乘估计为 $\widehat\theta := X^\dagger y$，其在独立新样本 $x_{\mathrm{new}}\sim\mathcal{N}(0,I_p)$ 上的期望超额预测风险为 $R(\widehat\theta) := \mathbb{E}_{X,\xi}\|\widehat\theta - \theta^*\|_2^2$。则：
 >
 > $$
->
->   R(\widehat\theta) = \begin{cases}
+> R(\widehat\theta) = \begin{cases}
 >     \displaystyle \sigma^2 \frac{p}{n - p - 1}, & p \le n - 2\quad\text{（欠参数区）}, \\[9pt]
 >     \displaystyle +\infty, & |p - n| \le 1\quad\text{（插值发散阈值）}, \\[6pt]
 >     \displaystyle \|\theta^*\|_2^2\!\left(1 - \frac{n}{p}\right) + \sigma^2 \frac{n}{p - n - 1}, & p \ge n + 2\quad\text{（过参数区）}.
->   \end{cases}
+>   \end{cases} \tag{20.9}
 > $$
 >
 > 进一步，若改用岭回归 $\widehat\theta_\lambda = (X^T X + \lambda I_p)^{-1} X^T y$（$\lambda>0$），给定 $X$（正奇异值 $\sigma_j$），方差项由 $\sigma^2\sum_j \sigma_j^{-2}$ 平滑为 $\sigma^2\sum_j \frac{\sigma_j^2}{(\sigma_j^2+\lambda)^2} \le \frac{\sigma^2\min(n,p)}{4\lambda}$，从而彻底消除 $p=n$ 处的奇异尖峰。
@@ -263,7 +254,7 @@ $$
 
 #### 例 20.10（插值阈值处的对称爆峰与双特征谱良性过拟合）
 
-取样本量 $n=40$、噪声 $\sigma=1$、零信号 $\theta^*=0$ 的各向同性高斯回归。代入定理 20.8 精确公式 (定理 20.8)：当特征数 $p$ 依次取 $10,36,44,120$ 时，期望超额风险依次为 $\frac{10}{29}\approx 0.345$、$\frac{36}{3}=12.0$、$\frac{40}{3}\approx 13.33$ 与 $\frac{40}{79}\approx 0.506$——在 $p=40$ 两侧呈对称尖峰并在远端过参数区急剧回落！进一步，若将 $p$ 个特征的协方差设为“$k=1$ 维主方向 $\lambda_1=1$ 加 $p-1$ 维极小各向同性尾 $\lambda_2=\cdots=\lambda_p=\varepsilon$”（取 $\varepsilon = n^{-3/2}$ 与 $p = n^2$），则尾部有效秩 $R_1(\Sigma) = p - 1 \approx n^2 \gg n$，且尾总能量 $(p-1)\varepsilon \approx n^{1/2}$，既能在训练集上零误差吸收全部高斯噪声，又把测试预测方差压至 $O(1/n)\to 0$。
+取样本量 $n=40$、噪声 $\sigma=1$、零信号 $\theta^*=0$ 的各向同性高斯回归。代入定理 20.8 精确公式 (20.9)：当特征数 $p$ 依次取 $10,36,44,120$ 时，期望超额风险依次为 $\frac{10}{29}\approx 0.345$、$\frac{36}{3}=12.0$、$\frac{40}{3}\approx 13.33$ 与 $\frac{40}{79}\approx 0.506$——在 $p=40$ 两侧呈对称尖峰并在远端过参数区急剧回落！进一步，若将 $p$ 个特征的协方差设为“$k=1$ 维主方向 $\lambda_1=1$ 加 $p-1$ 维极小各向同性尾 $\lambda_2=\cdots=\lambda_p=\varepsilon$”（取 $\varepsilon = n^{-3/2}$ 与 $p = n^2$），则尾部有效秩 $R_1(\Sigma) = p - 1 \approx n^2 \gg n$，且尾总能量 $(p-1)\varepsilon \approx n^{1/2}$，既能在训练集上零误差吸收全部高斯噪声，又把测试预测方差压至 $O(1/n)\to 0$。
 
 ## 20.3 科学机器学习：PINN 稳定性误差分解与神经算子
 
@@ -273,10 +264,9 @@ $$
 > 考虑有界区域 $\Omega\subset{\mathbb{R}}^d$ 上的偏微分方程边值问题 $\mathcal{L}[u] = f$（于 $\Omega$ 内）与 $\mathcal{B}[u] = g$（于边界 $\partial\Omega$ 上）。**PINN** 用光滑神经网络 $u_\theta:\overline{\Omega}\to{\mathbb{R}}$ 近似解 $u$，通过第 1 章自动微分精确计算各阶偏导数 $\mathcal{L}[u_\theta]$，并在有限内部**配点** $\{x_j\}_{j=1}^{N_{\mathrm{int}}}\subset\Omega$ 与边界配点 $\{z_k\}_{k=1}^{N_{\mathrm{bd}}}\subset\partial\Omega$ 上最小化物理残差平方和：
 >
 > $$
->
->   \widehat{\mathcal{J}}(\theta)
+> \widehat{\mathcal{J}}(\theta)
 >   := \frac{1}{N_{\mathrm{int}}}\sum_{j=1}^{N_{\mathrm{int}}} \bigl|\mathcal{L}[u_\theta](x_j) - f(x_j)\bigr|^2
->    + \alpha\,\frac{1}{N_{\mathrm{bd}}}\sum_{k=1}^{N_{\mathrm{bd}}} \bigl|\mathcal{B}[u_\theta](z_k) - g(z_k)\bigr|^2.
+>    + \alpha\,\frac{1}{N_{\mathrm{bd}}}\sum_{k=1}^{N_{\mathrm{bd}}} \bigl|\mathcal{B}[u_\theta](z_k) - g(z_k)\bigr|^2. \tag{20.10}
 > $$
 
 在有限配点上把 $\widehat{\mathcal{J}}(\theta)$ 压得很小，能否保证网络 $u_\theta$ 在整个连续区域 $\Omega$ 上逼近真实解 $u$？下面定理用 PDE 稳定性与数值求积理论给出严格答案。
@@ -285,10 +275,9 @@ $$
 > 考察一维齐次 Dirichlet Poisson 问题 $-u''(x)=f(x)$（$x\in(0,1)$，$u(0)=u(1)=0$）。设光滑试探网络 $v\in C^2([0,1])$ 精确满足边界条件 $v(0)=v(1)=0$（例如构造硬边界 $v(x)=x(1-x)N_\theta(x)$），记解误差 $e:=v-u$，连续物理残差 $r := -v'' - f$。将 $[0,1]$ 等分为 $N$ 段（步长 $h=1/N$），取各段中点配点 $x_j = (j-\frac{1}{2})h$（$j=1,\dots,N$）。假设残差一阶导数一致有界 $\sup_{x\in[0,1]}|r'(x)|\le M$。则连续能量误差满足分解界：
 >
 > $$
->
->   \|e'\|_{L^2(0,1)}
+> \|e'\|_{L^2(0,1)}
 >   \le \frac{1}{\pi}\|r\|_{L^2(0,1)}
->   \le \frac{1}{\pi}\left(\sqrt{h\sum_{j=1}^{N} r(x_j)^2} + \frac{M h}{\sqrt{12}}\right),
+>   \le \frac{1}{\pi}\left(\sqrt{h\sum_{j=1}^{N} r(x_j)^2} + \frac{M h}{\sqrt{12}}\right), \tag{20.11}
 > $$
 >
 > 且由 Poincaré 不等式亦有 $\|e\|_{L^2(0,1)} \le \frac{1}{\pi}\|e'\|_{L^2(0,1)}$。
@@ -311,13 +300,13 @@ $$
   = \frac{M^2 h^2}{12}.
 $$
 
-开方得 $\|r - r_h\|_{L^2} \le \frac{M h}{\sqrt{12}}$。最后由三角不等式 $\|r\|_{L^2} \le \|r_h\|_{L^2} + \|r - r_h\|_{L^2}$ 代入第一步即证 (定理 20.12)。 $\blacksquare$
+开方得 $\|r - r_h\|_{L^2} \le \frac{M h}{\sqrt{12}}$。最后由三角不等式 $\|r\|_{L^2} \le \|r_h\|_{L^2} + \|r - r_h\|_{L^2}$ 代入第一步即证 (20.11)。 $\blacksquare$
 
 > [!WARNING] PINN 的高频谱偏置与配点混叠反例
 > 定理 20.12 揭示了 PINN 实践中两个极易致命的陷阱：
 >
-> - **配点零残差但连续解全错（混叠反例）**：取 $f\equiv 0$（真解 $u\equiv 0$）与均匀配点 $x_j=j/N$（$j=0,1,\dots,N$），令 $v(x)=\sin(N\pi x)$。在全部边界点与内部配点上，均有 $v(x_j)=0$ 且 $r(x_j)=-v''(x_j)=(N\pi)^2\sin(j\pi)=0$，配点损失精确为 $0$！然而真实连续残差 $\|r\|_{L^2}=(N\pi)^2/\sqrt{2}\to\infty$——原因在于 $M=\|r'\|_\infty=(N\pi)^3$ 随 $N$ 剧烈增长，彻底摧毁了式 (定理 20.12) 中的求积误差项 $Mh/\sqrt{12}$！
-> - **高频谱偏置**：对于一般光滑激活的宽 MLP，其 NTK 特征值随频率 $k$ 按多项式衰减（$\lambda_k\sim k^{-2s}$）。沿梯度流 (定义 20.1)，各频率残差按 $e^{-\lambda_k t}$ 衰减，故低频分量极快收敛而高频振荡解（如高波数 Helmholtz 或多尺度对流方程）收敛极慢；对二阶强形式残差求导更将条件数平方化，常须结合 Fourier 特征嵌入或第 9 章弱形式变分残差予以缓解。
+> - **配点零残差但连续解全错（混叠反例）**：取 $f\equiv 0$（真解 $u\equiv 0$）与均匀配点 $x_j=j/N$（$j=0,1,\dots,N$），令 $v(x)=\sin(N\pi x)$。在全部边界点与内部配点上，均有 $v(x_j)=0$ 且 $r(x_j)=-v''(x_j)=(N\pi)^2\sin(j\pi)=0$，配点损失精确为 $0$！然而真实连续残差 $\|r\|_{L^2}=(N\pi)^2/\sqrt{2}\to\infty$——原因在于 $M=\|r'\|_\infty=(N\pi)^3$ 随 $N$ 剧烈增长，彻底摧毁了式 (20.11) 中的求积误差项 $Mh/\sqrt{12}$！
+> - **高频谱偏置**：对于一般光滑激活的宽 MLP，其 NTK 特征值随频率 $k$ 按多项式衰减（$\lambda_k\sim k^{-2s}$）。沿梯度流 (20.2)，各频率残差按 $e^{-\lambda_k t}$ 衰减，故低频分量极快收敛而高频振荡解（如高波数 Helmholtz 或多尺度对流方程）收敛极慢；对二阶强形式残差求导更将条件数平方化，常须结合 Fourier 特征嵌入或第 9 章弱形式变分残差予以缓解。
 
 若需对同一族 PDE 反复求解成千上万个不同系数场、源项或初值 $a\in\mathcal{A}$，每换一次输入就重新训练 PINN 代价过高。神经算子直接学习从函数空间 $\mathcal{A}$ 到解空间 $\mathcal{U}$ 的算子映射 $\mathcal{G}:\mathcal{A}\to\mathcal{U}$！
 
@@ -332,13 +321,12 @@ $$
 > 2. **Fourier 神经算子（FNO）**：先将输入逐点升维为特征场 $v_0(x)\in{\mathbb{R}}^{d_v}$，再堆叠 $L$ 层积分核迭代层：
 >
 > $$
->
->     v_{\ell+1}(x) = \sigma\!\left(W_\ell v_\ell(x) + \mathcal{F}^{-1}\bigl(R_\ell \cdot (\mathcal{F} v_\ell)\bigr)(x)\right),
+> v_{\ell+1}(x) = \sigma\!\left(W_\ell v_\ell(x) + \mathcal{F}^{-1}\bigl(R_\ell \cdot (\mathcal{F} v_\ell)\bigr)(x)\right), \tag{20.12}
 > $$
 >
 >   其中 $W_\ell\in{\mathbb{R}}^{d_v\times d_v}$ 为逐点局部线性混合，$\mathcal{F},\mathcal{F}^{-1}$ 为周期域上的 Fourier 变换与逆变换，$R_\ell(k)\in{\mathbb{C}}^{d_v\times d_v}$ 是仅对前 $k_{\max}$ 个低频模态 $|k|\le k_{\max}$ 定义的可学习复矩阵（高频模态直接截断置 $0$）。
 
-由于卷积定理将全局积分核 $(K_\ell v_\ell)(x) = \int_\Omega \kappa_\ell(x-y)v_\ell(y)\,\mathrm{d} y$ 转化为频域逐模态矩阵乘 $R_\ell(k)\widehat{v}_\ell(k)$，式 (定义 20.13) 借助快速 Fourier 变换（FFT，第 6 章）仅需 $O(N\log N)$ 复杂度即可捕获全场非局部依赖（如椭圆方程 Green 函数或周期扩散传播子）。其单层频域–空域并行信息流可概括为如下交换图：
+由于卷积定理将全局积分核 $(K_\ell v_\ell)(x) = \int_\Omega \kappa_\ell(x-y)v_\ell(y)\,\mathrm{d} y$ 转化为频域逐模态矩阵乘 $R_\ell(k)\widehat{v}_\ell(k)$，式 (20.12) 借助快速 Fourier 变换（FFT，第 6 章）仅需 $O(N\log N)$ 复杂度即可捕获全场非局部依赖（如椭圆方程 Green 函数或周期扩散传播子）。其单层频域–空域并行信息流可概括为如下交换图：
 
 ```mermaid
 flowchart LR
@@ -374,7 +362,7 @@ $$
 
 
 
-**表：深度学习与科学机器学习五大理论范式对比**
+**表 20.1：深度学习与科学机器学习五大理论范式对比**
 
 
 | 范式 | 核心数学机理 | 关键尺度 / 理论保证 | 主要局限 |

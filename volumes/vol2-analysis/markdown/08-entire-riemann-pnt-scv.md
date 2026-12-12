@@ -7,7 +7,7 @@
 
 ## 8.1 整函数与亚纯函数的全局构造
 
-### 8.4.1 无穷乘积收敛判准与 Weierstrass 乘积分解
+### 8.1.1 无穷乘积收敛判准与 Weierstrass 乘积分解
 
 > [!NOTE] 定义 8.1（无穷乘积的收敛与绝对收敛）
 > 设 $\{a_n\}_{n=1}^\infty \subset \mathbb{C}$。称无穷乘积 $\prod_{n=1}^\infty (1 + a_n)$**收敛**，若存在下标 $N$ 使得对一切 $n > N$ 有 $1 + a_n \neq 0$，且尾段部分积 $P_M^{(N)} \coloneqq \prod_{n=N+1}^M (1 + a_n)$ 在 $M \to \infty$ 时趋于一个**非零**有限极限 $P^{(N)} \neq 0$；此时定义乘积值为 $\bigl(\prod_{n=1}^N (1+a_n)\bigr) P^{(N)}$。若 $\prod_{n=1}^\infty (1 + |a_n|)$ 收敛，称原乘积**绝对收敛**。
@@ -25,11 +25,11 @@
 > 对每个非负整数 $p \in \mathbb{N}$，定义 $p$ 阶 **Weierstrass 典范因子（elementary factor）**为
 >
 > $$
-> \begin{aligned}
+> \begin{gathered}
 > E_0(z) \coloneqq 1 - z, \\
 >     E_p(z) \coloneqq (1 - z)\exp\!\left(z + \frac{z^2}{2} + \cdots + \frac{z^p}{p}\right)
 >     \quad (p \ge 1).
-> \end{aligned}
+> \end{gathered}
 > $$
 
 > [!IMPORTANT] 引理 8.4（典范因子尾项界）
@@ -78,7 +78,7 @@ $$
 
   比较等式两边 $z^3$ 项系数：$-\frac{\pi^3}{6} = -\pi \sum_{n=1}^\infty \frac{1}{n^2}$，立即得到 $\zeta(2) = \sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6}$。
 
-### 8.4.2 整函数增长阶、Hadamard 分解与 Mittag–Leffler 定理
+### 8.1.2 整函数增长阶、Hadamard 分解与 Mittag–Leffler 定理
 
 Weierstrass 分解中的指数因子 $e^{g(z)}$ 增长速度不受限制。若对整函数在无穷远处的模长施加有限阶指数型增长界，则 $g(z)$ 必退化为有限次多项式。
 
@@ -111,7 +111,7 @@ $$
 
 ## 8.2 $\Gamma$ 函数、Riemann $\zeta$ 函数与素数定理
 
-### 8.4.3 Euler $\Gamma$ 函数、余元公式与 Stirling 渐近
+### 8.2.1 Euler $\Gamma$ 函数、余元公式与 Stirling 渐近
 
 > [!IMPORTANT] 定理 8.9（Euler $\Gamma$ 函数的解析性质）
 > 对 $\operatorname{Re} s > 0$，定义 **Euler $\Gamma$ 函数**为绝对收敛的广义积分
@@ -149,9 +149,9 @@ $$
 
   沿正实轴割缝的钥匙孔围道（内圆绕 $0$，外圆半径 $R\to\infty$）对 $y^{s-1}/(1+y)$ 用留数定理，内部仅有 $y = e^{i\pi}$ 处单极点，得 $(1 - e^{2\pi i s})\int_0^\infty \frac{y^{s-1}}{1+y}\,\mathrm{d} y = 2\pi i\, e^{i\pi(s-1)} = -2\pi i\, e^{i\pi s}$，整理即得 $\frac{\pi}{\sin(\pi s)}$。再由唯一性定理延拓至全平面 $\mathbb{C} \setminus \mathbb{Z}$。由公式右端恒非零即知 $\Gamma(s)$ 处处非零，从而 $1/\Gamma(s)$ 为整函数。
 
-  (3) 实轴 $s = x \to +\infty$ 处令 $t = x + \sqrt{x}\,u$，则 $\Gamma(x+1) = x^{x+1/2} e^{-x} \int_{-\sqrt{x}}^\infty \bigl(1+\frac{u}{\sqrt{x}}\bigr)^x e^{-\sqrt{x}\,u}\,\mathrm{d} u \to x^{x+1/2} e^{-x} \int_{-\infty}^\infty e^{-u^2/2}\,\mathrm{d} u = \sqrt{2\pi}\,x^{x+1/2} e^{-x}$；复扇形域上的渐近由 Hankel 围道与鞍点法（衔卷五·第 2 章解析组合学）导出。 $\blacksquare$
+  (3) 实轴 $s = x \to +\infty$ 处令 $t = x + \sqrt{x}\,u$，则 $\Gamma(x+1) = x^{x+1/2} e^{-x} \int_{-\sqrt{x}}^\infty \bigl(1+\frac{u}{\sqrt{x}}\bigr)^x e^{-\sqrt{x}\,u}\,\mathrm{d} u \to x^{x+1/2} e^{-x} \int_{-\infty}^\infty e^{-u^2/2}\,\mathrm{d} u = \sqrt{2\pi}\,x^{x+1/2} e^{-x}$；一般复扇形域 $|\arg s| \le \pi - \delta$ 上的渐近可由围道变形的鞍点法（或结合 (2) 所得的 Hankel 围道表示 $\frac{1}{\Gamma(s)} = \frac{1}{2\pi i}\int_{\mathcal{H}} (-t)^{-s} e^{-t}\,\mathrm{d} t$）导出，而卷五·第 2 章将应用 $\Gamma$ 函数的这一 Hankel 围道表示开展奇点迁移渐近分析。 $\blacksquare$
 
-### 8.4.4 Riemann $\zeta(s)$：Euler 乘积、解析延拓与函数方程
+### 8.2.2 Riemann $\zeta(s)$：Euler 乘积、解析延拓与函数方程
 
 > [!IMPORTANT] 定理 8.10（Riemann $\zeta(s)$ 的 Euler 乘积、全局延拓与函数方程）
 > 对 $\operatorname{Re} s > 1$，定义 **Riemann $\zeta$ 函数**为绝对局部一致收敛的 Dirichlet 级数 $\zeta(s) \coloneqq \sum_{n=1}^\infty n^{-s}$。则：
@@ -179,10 +179,10 @@ $$
 >     由此 $\zeta(s)$ 亚纯延拓至全平面 $\mathbb{C}$（唯一极点为 $s=1$ 处单极点），并满足对称**函数方程**：
 >
 > $$
-> \begin{aligned}
+> \begin{gathered}
 > \xi(s) = \xi(1 - s) \;\Longleftrightarrow \\
 >       \zeta(s) = 2^s \pi^{s-1} \sin\!\left(\frac{\pi s}{2}\right)\Gamma(1 - s)\zeta(1 - s).
-> \end{aligned}
+> \end{gathered}
 > $$
 >
 >     因此 $\zeta(s)$ 在负偶数 $-2, -4, -6, \dots$ 处有**平凡零点**，其余全部**非平凡零点**皆落入**临界带** $0 \le \operatorname{Re} s \le 1$ 且关于临界线 $\operatorname{Re} s = \frac{1}{2}$ 与实轴双重对称。
@@ -222,11 +222,11 @@ $$
   记 Jacobi $\theta$ 函数 $\theta(t) \coloneqq \sum_{n=-\infty}^\infty e^{-\pi n^2 t} = 1 + 2\psi(t)$（$t > 0$）。由 Gaussian 核的自对偶 Fourier 变换与 Poisson 求和公式（第 9 章严格证明），$\theta(t)$ 满足精确模变换方程
   
 $$
-\begin{aligned}
+\begin{gathered}
 \theta\!\left(\frac{1}{t}\right) = \sqrt{t}\,\theta(t) \\
     \implies\;
     \psi\!\left(\frac{1}{t}\right) = \sqrt{t}\,\psi(t) + \frac{\sqrt{t} - 1}{2}.
-\end{aligned}
+\end{gathered}
 $$
 
   在 $\int_0^1 \psi(t) t^{s/2-1}\,\mathrm{d} t$ 中作反演代换 $t \mapsto 1/t$：
@@ -242,7 +242,7 @@ $$
 
   由于 $\operatorname{Re} s > 1$，后一初等积分直接算出 $\frac{1}{2}\bigl(\frac{2}{s-1} - \frac{2}{s}\bigr) = \frac{1}{s(s-1)}$。合并两段即得 $\xi(s)$ 的全局表示。因 $t \ge 1$ 时 $\psi(t) \le \sum_{n=1}^\infty e^{-\pi n t} = O(e^{-\pi t})$ 呈超指数衰减，积分项对**任意** $s \in \mathbb{C}$ 定义整函数，且在 $s \leftrightarrow 1 - s$ 替换下显式不变，故 $\xi(s) = \xi(1-s)$。最后借 $\Gamma(s/2)$ 的极点与 Legendre 倍元公式即等价改写为 $\zeta(s)$ 的显式函数方程，并读出负偶数平凡零点（抵消 $\Gamma(s/2)$ 之极点）。 $\blacksquare$
 
-### 8.4.5 边界线无零点、Newman 陶伯定理与素数定理（PNT）
+### 8.2.3 边界线无零点、Newman 陶伯定理与素数定理（PNT）
 
 > [!IMPORTANT] 定理 8.11（临界带右边界无零点）
 > 对任意实数 $t \in \mathbb{R}$，均有 $\zeta(1 + it) \neq 0$。
@@ -250,11 +250,11 @@ $$
 **证明.** $t = 0$ 时 $s=1$ 为极点显然非零。先在单连通右半平面 $\operatorname{Re} s > 1$ 取 $\ln\zeta(s)$ 的实分支（$\sigma > 1$ 时取实值）。由 Euler 乘积与 $-\ln(1 - w) = \sum_{k=1}^\infty w^k/k$ 得绝对收敛级数
   
 $$
-\begin{aligned}
+\begin{gathered}
 \ln\zeta(s) = \sum_{p} \sum_{k=1}^{\infty} \frac{1}{k\, p^{ks}}
     = \sum_{n=1}^{\infty} \frac{c_n}{n^s}, \\
     c_n \coloneqq \begin{cases} 1/k, & n = p^k, \\ 0, & \text{其余}. \end{cases}
-\end{aligned}
+\end{gathered}
 $$
 
   取实部得 $\ln|\zeta(\sigma + it)| = \sum_{n=1}^\infty \frac{c_n}{n^\sigma}\cos(t\ln n)$（$\sigma > 1$）。现利用非负三角恒等式
@@ -286,10 +286,10 @@ $$
 **证明.** **(1) Newman 定理的围道证明**：对每个 $T > 0$，定义截断整函数 $g_T(z) \coloneqq \int_0^T f(t) e^{-zt}\,\mathrm{d} t$，目标即证 $\lim_{T\to\infty} g_T(0) = g(0)$。直接积分得两项基本尾估计：
   
 $$
-\begin{aligned}
+\begin{gathered}
 |g(z) - g_T(z)| \le \|f\|_\infty \frac{e^{-T\operatorname{Re} z}}{\operatorname{Re} z}\quad (\operatorname{Re} z > 0), \\
     |g_T(z)| \le \|f\|_\infty \frac{e^{-T\operatorname{Re} z}}{|\operatorname{Re} z|}\quad (\operatorname{Re} z < 0).
-\end{aligned}
+\end{gathered}
 $$
 
   任固定大半径 $R > 0$。因虚轴闭线段 $[-iR, iR] \subset \Omega$ 紧致，存在 $\delta_R \in (0, R)$ 使被直线 $\operatorname{Re} z = -\delta_R$ 截出的“左平切圆盘”围道 $C_R \coloneqq \{|z| = R,\, \operatorname{Re} z \ge -\delta_R\} \cup \{\operatorname{Re} z = -\delta_R,\, |z| \le R\}$ 及其内部全落入 $\Omega$。现在对 $g_T(z) - g(z)$ 在 $C_R$ 上乘以辅助权因子 $e^{zT}(1 + z^2/R^2)$（在原点取值为 $1$），由 Cauchy 积分公式得
@@ -356,7 +356,7 @@ $$
 
 ## 8.3 复环面椭圆函数、黎曼面单值化与多复变初探
 
-### 8.4.6 复环面 $\mathbb{C}/\Lambda$、Weierstrass $\wp$ 函数与黎曼面单值化
+### 8.3.1 复环面 $\mathbb{C}/\Lambda$、Weierstrass $\wp$ 函数与黎曼面单值化
 
 单周期亚纯函数（如 $e^{2\pi i z}$ 与 $\cot(\pi z)$）自然生活在圆柱面 $\mathbb{C}/\mathbb{Z}$ 上；若同时施加两个 $\mathbb{R}$-线性无关的周期，则进入紧复环面 $\mathbb{C}/\Lambda$ 的双周期世界。
 
@@ -428,7 +428,7 @@ $$
 >
 >   从而一切连通黎曼面皆可表示为这三大万有覆叠空间模去离散自由全纯自同构群的商（衔卷四·第 9、13 章万有覆叠与双曲曲面几何）。
 
-### 8.4.7 多复变函数（SCV）初探：Hartogs 现象、伪凸性与 $\bar\partial$-问题
+### 8.3.2 多复变函数（SCV）初探：Hartogs 现象、伪凸性与 $\bar\partial$-问题
 
 当自变量从单复变 $z \in \mathbb{C}$ 迈向高维复欧氏空间 $z = (z_1, \dots, z_n) \in \mathbb{C}^n$（$n \ge 2$），多复变分析呈现出与一维截然不同的刚性与几何特征。
 
@@ -519,10 +519,10 @@ $$
 >   以及 Hermite 二次型——**Levi 形式（Levi form）**：
 >
 > $$
-> \begin{aligned}
+> \begin{gathered}
 > L_p(a) \coloneqq \sum_{k, \ell = 1}^{n} \frac{\partial^2 r}{\partial z_k\,\partial\bar{z}_\ell}(p)\, a_k \bar{a}_\ell, \\
 >     a \in T_p^{(1,0)}(\partial\Omega).
-> \end{aligned}
+> \end{gathered}
 > $$
 >
 >   若对每个 $p \in \partial\Omega$ 与任意非零 $a \in T_p^{(1,0)}(\partial\Omega)$ 皆有 $L_p(a) \ge 0$（resp. $L_p(a) > 0$），称 $\Omega$ 为**（强）Levi 伪凸域**。
@@ -530,13 +530,13 @@ $$
 实凸域必是 Levi 伪凸域，但 Levi 伪凸性是纯双全纯不变量（远弱于欧氏凸性）。多复变理论的核心结果——**Oka–Cartan–Grauert–Hörmander 定理（Levi 问题的解答）**——建立了几何、分析与上同调三者的等价性：
 
 $$
-\begin{aligned}
+\begin{gathered}
 \Omega \text{ 是全纯域}
   \;\Longleftrightarrow\;
   \Omega \text{ 是伪凸域} \\
   \Longleftrightarrow\;
   \forall q \ge 1,\; H^{0,q}_{\bar\partial}(\Omega) = 0
-\end{aligned}
+\end{gathered}
 $$
 
 （即任意 $\bar\partial$-闭 $(0,q)$-形式在 $\Omega$ 上均存在全局解 $\bar\partial u = g$）。上述 $\bar\partial$-复形、Dolbeault 上同调与复流形几何构成了**卷四·第 18 章**（复流形、Kähler 几何与 Calabi–Yau 流形）的直接分析入口。

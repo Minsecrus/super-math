@@ -20,14 +20,13 @@ $$
 
 ## 18.1 符号类、拟微分算子、Weyl 量子化与复合演算
 
-### 18.4.1 Hörmander 符号类 $S^m_{\rho,\delta}$ 与 Borel 渐近求和
+### 18.1.1 Hörmander 符号类 $S^m_{\rho,\delta}$ 与 Borel 渐近求和
 
 > [!NOTE] 定义 18.1（Hörmander 符号类）
 > 设 $m \in \mathbb{R}$，$0 \le \delta \le \rho \le 1$。称光滑函数 $a \in C^\infty(\mathbb{R}^n_x \times \mathbb{R}^n_\xi)$ 属于 **Hörmander 符号类** $S^m_{\rho,\delta}(\mathbb{R}^n \times \mathbb{R}^n)$，若对一切多重指标 $\alpha, \beta \in \mathbb{N}^n$ 均存在常数 $C_{\alpha\beta} > 0$ 使
 >
 > $$
->
->     \bigl|\partial_x^\beta \partial_\xi^\alpha a(x, \xi)\bigr| \le C_{\alpha\beta}\,\langle \xi \rangle^{m - \rho|\alpha| + \delta|\beta|}, \qquad \forall (x, \xi) \in \mathbb{R}^n \times \mathbb{R}^n.
+> \bigl|\partial_x^\beta \partial_\xi^\alpha a(x, \xi)\bigr| \le C_{\alpha\beta}\,\langle \xi \rangle^{m - \rho|\alpha| + \delta|\beta|}, \qquad \forall (x, \xi) \in \mathbb{R}^n \times \mathbb{R}^n. \tag{18.1}
 > $$
 >
 >   最经典的情形 $(\rho, \delta) = (1, 0)$ 称为 **Kohn–Nirenberg 符号类**，简记为 $S^m \coloneqq S^m_{1,0}$；阶数为任意负数的交集 $S^{-\infty} \coloneqq \bigcap_{m\in\mathbb{R}} S^m$ 称为**光滑化（残余）符号类**。配备半范数族 $\|a\|_{m, k} \coloneqq \sup_{|\alpha|+|\beta|\le k}\sup_{x,\xi} \langle\xi\rangle^{-(m-\rho|\alpha|+\delta|\beta|)} |\partial_x^\beta\partial_\xi^\alpha a(x,\xi)|$，$S^m_{\rho,\delta}$ 是 Fréchet 空间（见第 11 章）。
@@ -59,7 +58,7 @@ $$
 
   第一项关于 $\xi$ 紧支，属 $S^{-\infty}$；第二项为有限和，属 $S^{m_N}_{\rho,\delta}$；第三项对所有 $j \ge K+1$ 满足 $|\alpha|+|\beta| \le j$，逐项被 $2^{-j}\langle\xi\rangle^{m_{j-1}-\rho|\alpha|+\delta|\beta|} \le 2^{-j}\langle\xi\rangle^{m_N-\rho|\alpha|+\delta|\beta|}$ 控制，级数绝对一致收敛于 $S^{m_N}_{\rho,\delta}$。若另有 $\tilde{a} \sim \sum a_j$，则 $a - \tilde{a} \in \bigcap_N S^{m_N}_{\rho,\delta} = S^{-\infty}$。 $\blacksquare$
 
-### 18.4.2 标准左量子化、Weyl 对称量子化与半经典缩放
+### 18.1.2 标准左量子化、Weyl 对称量子化与半经典缩放
 
 > [!NOTE] 定义 18.3（拟微分算子、Weyl 量子化与半经典量子化）
 > 设 $a \in S^m_{\rho,\delta}(\mathbb{R}^n \times \mathbb{R}^n)$，对任意速降函数 $u \in \mathcal{S}(\mathbb{R}^n)$ 定义：
@@ -67,32 +66,29 @@ $$
 > 1. **标准（Kohn–Nirenberg）左量子化**：
 >
 > $$
->
->       \operatorname{Op}(a) u(x) \coloneqq \int_{\mathbb{R}^n} e^{2\pi i x\cdot\xi} a(x, \xi)\,\widehat{u}(\xi)\,\mathrm{d}\xi
->       = \iint_{\mathbb{R}^n\times\mathbb{R}^n} e^{2\pi i(x-y)\cdot\xi} a(x, \xi)\,u(y)\,\mathrm{d} y\,\mathrm{d}\xi.
+> \operatorname{Op}(a) u(x) \coloneqq \int_{\mathbb{R}^n} e^{2\pi i x\cdot\xi} a(x, \xi)\,\widehat{u}(\xi)\,\mathrm{d}\xi
+>       = \iint_{\mathbb{R}^n\times\mathbb{R}^n} e^{2\pi i(x-y)\cdot\xi} a(x, \xi)\,u(y)\,\mathrm{d} y\,\mathrm{d}\xi. \tag{18.2}
 > $$
 >
 >     记 $\Psi^m_{\rho,\delta} \coloneqq \{\operatorname{Op}(a) \mid a \in S^m_{\rho,\delta}\}$、$\Psi^m \coloneqq \Psi^m_{1,0}$、$\Psi^{-\infty} \coloneqq \bigcap_m \Psi^m$。
 > 2. **Weyl 对称量子化**（振荡积分意义下）：
 >
 > $$
->
->       \operatorname{Op}^w(a) u(x) \coloneqq \iint_{\mathbb{R}^n\times\mathbb{R}^n} e^{2\pi i(x-y)\cdot\xi} a\!\left(\frac{x+y}{2}, \xi\right) u(y)\,\mathrm{d} y\,\mathrm{d}\xi.
+> \operatorname{Op}^w(a) u(x) \coloneqq \iint_{\mathbb{R}^n\times\mathbb{R}^n} e^{2\pi i(x-y)\cdot\xi} a\!\left(\frac{x+y}{2}, \xi\right) u(y)\,\mathrm{d} y\,\mathrm{d}\xi. \tag{18.3}
 > $$
 > 3. **半经典量子化**（引入小参数 $h \in (0, 1]$，对应约化普朗克常数 $\hbar = h/(2\pi)$）：
 >
 > $$
->
->       \begin{aligned}
+> \begin{aligned}
 >         \operatorname{Op}_h(a) u(x)
 >         &\coloneqq \int_{\mathbb{R}^n} e^{2\pi i x\cdot\xi} a(x, h\xi)\,\widehat{u}(\xi)\,\mathrm{d}\xi \\
 >         &= h^{-n}\iint_{\mathbb{R}^n\times\mathbb{R}^n} e^{\frac{2\pi i}{h}(x-y)\cdot\eta} a(x, \eta)\,u(y)\,\mathrm{d} y\,\mathrm{d}\eta,
->       \end{aligned}
+>       \end{aligned} \tag{18.4}
 > $$
 >
 >     半经典 Weyl 量子化 $\operatorname{Op}_h^w(a)$ 只需将上式 $a(x, \eta)$ 替换为 $a(\frac{x+y}{2}, \eta)$。
 
-对每个 $a \in S^m_{\rho,\delta}$，借分部积分易证 $\operatorname{Op}(a)$ 连续映射 $\mathcal{S}(\mathbb{R}^n) \to \mathcal{S}(\mathbb{R}^n)$；当 $\delta < 1$ 时，还可通过形式伴随连续延拓为 $\mathcal{S}'(\mathbb{R}^n) \to \mathcal{S}'(\mathbb{R}^n)$。**Weyl 量子化的重要性质**在于它对实符号精确保持形式自伴性：在 (定义 18.3) 中直接计算 $L^2$ 内积 $\langle \operatorname{Op}^w(a) u, v \rangle$ 并交换积分变量 $(x, y)$，立得精确恒等式（无低阶误差）
+对每个 $a \in S^m_{\rho,\delta}$，借分部积分易证 $\operatorname{Op}(a)$ 连续映射 $\mathcal{S}(\mathbb{R}^n) \to \mathcal{S}(\mathbb{R}^n)$；当 $\delta < 1$ 时，还可通过形式伴随连续延拓为 $\mathcal{S}'(\mathbb{R}^n) \to \mathcal{S}'(\mathbb{R}^n)$。**Weyl 量子化的重要性质**在于它对实符号精确保持形式自伴性：在 (18.3) 中直接计算 $L^2$ 内积 $\langle \operatorname{Op}^w(a) u, v \rangle$ 并交换积分变量 $(x, y)$，立得精确恒等式（无低阶误差）
 
 $$
 \bigl(\operatorname{Op}^w(a)\bigr)^* = \operatorname{Op}^w(\bar{a}), \qquad
@@ -101,7 +97,7 @@ $$
 
 例如 $a(x, \xi) = x_j \xi_j$ 在左量子化下给出非对称算子 $x_j D_{x_j}$，而在 Weyl 量子化下给出对称化算子 $\frac{1}{2}(x_j D_{x_j} + D_{x_j} x_j)$（见习题 18.1）。
 
-### 18.4.3 Kohn–Nirenberg 复合演算与 Calder\'on–Vaillancourt $L^2$ 有界性
+### 18.1.3 Kohn–Nirenberg 复合演算与 Calder\'on–Vaillancourt $L^2$ 有界性
 
 > [!IMPORTANT] 定理 18.4（Kohn–Nirenberg 复合演算与 Poisson 括号）
 > 设 $a \in S^{m_1}_{\rho,\delta}$、$b \in S^{m_2}_{\rho,\delta}$，其中 $0 \le \delta < \rho \le 1$。则：
@@ -110,18 +106,16 @@ $$
 > 2. **复合公式**：$\operatorname{Op}(a)\operatorname{Op}(b) = \operatorname{Op}(a \# b) \in \Psi^{m_1+m_2}_{\rho,\delta}$，其中符号 $c = a \# b$ 满足渐近展开
 >
 > $$
->
->       (a \# b)(x, \xi) \sim \sum_{\alpha \in \mathbb{N}^n} \frac{1}{\alpha!}\, \bigl(\partial_\xi^\alpha a\bigr)(x, \xi)\,\bigl(D_x^\alpha b\bigr)(x, \xi), \qquad D_x = \frac{1}{2\pi i}\partial_x.
+> (a \# b)(x, \xi) \sim \sum_{\alpha \in \mathbb{N}^n} \frac{1}{\alpha!}\, \bigl(\partial_\xi^\alpha a\bigr)(x, \xi)\,\bigl(D_x^\alpha b\bigr)(x, \xi), \qquad D_x = \frac{1}{2\pi i}\partial_x. \tag{18.5}
 > $$
 >
 >     每项阶数逐级下降 $(\rho - \delta)|\alpha|$。特别地，主符号满足乘法同态，且交换子 $[\operatorname{Op}(a), \operatorname{Op}(b)] \in \Psi^{m_1+m_2-(\rho-\delta)}_{\rho,\delta}$ 的主符号恰为古典 **Poisson 括号**：
 >
 > $$
->
->       \begin{aligned}
+> \begin{aligned}
 >         a \# b - b \# a &= \frac{1}{2\pi i}\{a, b\} \pmod{S^{m_1+m_2-2(\rho-\delta)}_{\rho,\delta}}, \\
 >         \{a, b\} &\coloneqq \sum_{j=1}^n \bigl(\partial_{\xi_j} a\,\partial_{x_j} b - \partial_{x_j} a\,\partial_{\xi_j} b\bigr).
->       \end{aligned}
+>       \end{aligned} \tag{18.6}
 > $$
 > 3. **半经典对应**：对 $a \in S^{m_1},\; b \in S^{m_2}$，复合给出 $(a \#_h b)(x, \eta) \sim \sum_\alpha \frac{h^{|\alpha|}}{\alpha!}(\partial_\eta^\alpha a)(D_x^\alpha b)$，从而
 >
@@ -142,7 +136,7 @@ a(x, \xi + \zeta) = \sum_{|\alpha| < N} \frac{1}{\alpha!}\bigl(\partial_\xi^\alp
 $$
 
   对每一多项式项，利用恒等式 $\zeta^\alpha e^{-2\pi i z\cdot\zeta} = (-D_z)^\alpha e^{-2\pi i z\cdot\zeta}$ 关于 $z$ 分部积分 $|\alpha|$ 次，把 $D_z^\alpha$ 移到 $b(x + z, \xi)$ 上；再由 Fourier 逆转 $\iint e^{-2\pi i z\cdot\zeta} f(z)\,\mathrm{d} z\,\mathrm{d}\zeta = f(0)$，立得精确展开项 $\frac{1}{\alpha!}(\partial_\xi^\alpha a)(x, \xi)(D_x^\alpha b)(x, \xi)$。
-  余项 $r_N(x, \xi) = \iint e^{-2\pi i z\cdot\zeta} R_N(x, \xi, \zeta) b(x+z, \xi)\,\mathrm{d} z\,\mathrm{d}\zeta$ 借助振荡积分截断：在 $|\zeta| \le \frac{1}{2}\langle\xi\rangle$ 区域内 $\langle\xi + \theta\zeta\rangle \asymp \langle\xi\rangle$，以 $(1 + |z|^2)^{-M}(1 - \frac{1}{4\pi^2}\Delta_\zeta)^M$ 与 $(1 + |\zeta|^2)^{-M}(1 - \frac{1}{4\pi^2}\Delta_z)^M$ 分部积分，在 $|\zeta| \ge \frac{1}{2}\langle\xi\rangle$ 区域吸收足够高次 $|\zeta|^{-2M}$ 后证明 $r_N \in S^{m_1 + m_2 - (\rho-\delta)N}_{\rho,\delta}$。保留 $|\alpha| = 0, 1$ 两项相减，对称项 $ab$ 抵消，立即导出 (定理 18.4)。半经典公式仅需以 $a(x, h\xi)$ 代入并提取 $\partial_\xi^\alpha = h^{|\alpha|}\partial_\eta^\alpha$ 即可。 $\blacksquare$
+  余项 $r_N(x, \xi) = \iint e^{-2\pi i z\cdot\zeta} R_N(x, \xi, \zeta) b(x+z, \xi)\,\mathrm{d} z\,\mathrm{d}\zeta$ 借助振荡积分截断：在 $|\zeta| \le \frac{1}{2}\langle\xi\rangle$ 区域内 $\langle\xi + \theta\zeta\rangle \asymp \langle\xi\rangle$，以 $(1 + |z|^2)^{-M}(1 - \frac{1}{4\pi^2}\Delta_\zeta)^M$ 与 $(1 + |\zeta|^2)^{-M}(1 - \frac{1}{4\pi^2}\Delta_z)^M$ 分部积分，在 $|\zeta| \ge \frac{1}{2}\langle\xi\rangle$ 区域吸收足够高次 $|\zeta|^{-2M}$ 后证明 $r_N \in S^{m_1 + m_2 - (\rho-\delta)N}_{\rho,\delta}$。保留 $|\alpha| = 0, 1$ 两项相减，对称项 $ab$ 抵消，立即导出 (18.6)。半经典公式仅需以 $a(x, h\xi)$ 代入并提取 $\partial_\xi^\alpha = h^{|\alpha|}\partial_\eta^\alpha$ 即可。 $\blacksquare$
 
 由此对标准类 $\Psi^m$，主符号映射构成代数短正合列（注意 $S^{m-1}$ 在 $S^m$ 的 Fréchet 拓扑中*不闭*，故商空间仅取纯代数商）：
 
@@ -156,7 +150,7 @@ $$
 > 1. **Calder\'on–Vaillancourt 定理**：若 $a \in S^0_{0,0}(\mathbb{R}^n \times \mathbb{R}^n)$（即一切偏导 $\partial_x^\beta\partial_\xi^\alpha a$ 均有界），则 $\operatorname{Op}(a)$ 唯一延拓为有界算子 $L^2(\mathbb{R}^n) \to L^2(\mathbb{R}^n)$，且存在仅依赖维数 $n$ 的整数 $k(n)$ 与常数 $C_n$ 使 $\|\operatorname{Op}(a)\|_{\mathcal{B}(L^2)} \le C_n \sup_{|\alpha|+|\beta|\le k(n)} \|\partial_x^\beta\partial_\xi^\alpha a\|_\infty$（对半经典算子 $\operatorname{Op}_h(a)$ 亦关于 $h \in (0, 1]$ 一致成立）。
 > 2. **Sobolev 空间映射性**：对任意 $A \in \Psi^m$（$m \in \mathbb{R}$）与一切 $s \in \mathbb{R}$，$A$ 延拓为有界线性算子 $H^s(\mathbb{R}^n) \to H^{s-m}(\mathbb{R}^n)$。
 
-**$\Psi^0$ 情形的 Hörmander 平方根完整证明与推论.** 先证残余算子 $R \in \Psi^{-\infty}$ 在 $L^2$ 上有界：其 Schwartz 核 $K_R(x, y) = \int e^{2\pi i(x-y)\cdot\xi} r(x, \xi)\,\mathrm{d}\xi$ 通过反复对 $\xi$ 分部积分满足 $|K_R(x, y)| \le C_N \langle x - y \rangle^{-N}$；取 $N > n$，核的行、列 $L^1$ 积分一致有界，由第 6 章 Schur 测试即得 $R \in \mathcal{B}(L^2)$。
+**$\Psi^0$ 情形的 Hörmander 平方根完整证明与推论.** 先证残余算子 $R \in \Psi^{-\infty}$ 在 $L^2$ 上有界：其 Schwartz 核 $K_R(x, y) = \int e^{2\pi i(x-y)\cdot\xi} r(x, \xi)\,\mathrm{d}\xi$ 通过反复对 $\xi$ 分部积分满足 $|K_R(x, y)| \le C_N \langle x - y \rangle^{-N}$；取 $N > n$，核的行、列 $L^1$ 积分一致有界，由第 6 章习题 6.3 的 Schur 检验即得 $R \in \mathcal{B}(L^2)$。
 
   现设 $A = \operatorname{Op}(a) \in \Psi^0$，选取常数 $M > 2\sup_{x,\xi} |a(x, \xi)|^2$，则 $M - |a|^2 \ge M/2 > 0$，从而正平方根 $b_0 \coloneqq (M - |a|^2)^{1/2} \in S^0$ 严格有下界。令 $B_0 = \operatorname{Op}(b_0)$，由定理 18.4 得 $M I - A^* A - B_0^* B_0 = R_1 \in \Psi^{-1}$。递归校正：若已造出 $B_0, \dots, B_{k-1}$ 使 $R_k \coloneqq M I - A^* A - (\sum_{j=0}^{k-1} B_j)^*(\sum_{j=0}^{k-1} B_j) \in \Psi^{-k}$，因 $R_k$ 形式自伴，其主符号 $r_k \in S^{-k}$ 为实值，令 $b_k \coloneqq \frac{r_k}{2 b_0} \in S^{-k}$ 与 $B_k = \operatorname{Op}(b_k)$，立得 $R_k - B_k^* B_0 - B_0^* B_k \in \Psi^{-k-1}$。用 Borel 引理 18.2 渐近求和 $B \sim \sum_{j=0}^\infty B_j \in \Psi^0$，便得恒等式
   
@@ -196,7 +190,7 @@ $$
 
   因 $a \in S^m_{\rho,\delta}$ 且 $\rho > 0$，被积函数受控于 $C_N |x - y|^{-N} \langle\xi\rangle^{m - \rho N}$。取 $N$ 充分大至 $m - \rho N < -n - k$，即可在积分号下任意求 $k$ 阶 $(x, y)$ 导数，证得 $K_A \in C^\infty(\{(x, y) \mid x \neq y\})$。
 
-  现任取 $x_0 \notin \operatorname{sing\,supp}(u)$，选取 $\chi, \tilde{\chi} \in C_c^\infty(\mathbb{R}^n)$ 使 $\chi(x_0) \neq 0$、$\tilde{\chi} \equiv 1$ 于 $\operatorname{supp}\chi$ 的某邻域，且 $\tilde{\chi} u \in C_c^\infty(\mathbb{R}^n)$。拆分 $\chi Au = \chi A(\tilde{\chi} u) + \chi A(1 - \tilde{\chi}) u$：第一项因 $\tilde{\chi} u \in \mathcal{S}$ 且 $A : \mathcal{S} \to \mathcal{S}$ 而光滑；第二项在标准类 $A \in \Psi^m$ 下由复合公式 (定理 18.4) 知 $\sigma(\chi A (1-\tilde{\chi})) \sim \sum_\alpha \frac{1}{\alpha!}\chi(\partial_\xi^\alpha a) D_x^\alpha(1 - \tilde{\chi}) \equiv 0$（因 $\operatorname{supp}\chi \cap \operatorname{supp}(1-\tilde{\chi}) = \emptyset$），故 $\chi A(1 - \tilde{\chi}) \in \Psi^{-\infty}$ 将一切缓增分布映为 $C^\infty$ 函数（对一般 $\rho > 0, \delta < 1$ 亦可直接由离对角核光滑且关于 $x - y$ 快降得到）。因此 $Au$ 在 $x_0$ 附近光滑，即 $x_0 \notin \operatorname{sing\,supp}(Au)$。 $\blacksquare$
+  现任取 $x_0 \notin \operatorname{sing\,supp}(u)$，选取 $\chi, \tilde{\chi} \in C_c^\infty(\mathbb{R}^n)$ 使 $\chi(x_0) \neq 0$、$\tilde{\chi} \equiv 1$ 于 $\operatorname{supp}\chi$ 的某邻域，且 $\tilde{\chi} u \in C_c^\infty(\mathbb{R}^n)$。拆分 $\chi Au = \chi A(\tilde{\chi} u) + \chi A(1 - \tilde{\chi}) u$：第一项因 $\tilde{\chi} u \in \mathcal{S}$ 且 $A : \mathcal{S} \to \mathcal{S}$ 而光滑；第二项在标准类 $A \in \Psi^m$ 下由复合公式 (18.5) 知 $\sigma(\chi A (1-\tilde{\chi})) \sim \sum_\alpha \frac{1}{\alpha!}\chi(\partial_\xi^\alpha a) D_x^\alpha(1 - \tilde{\chi}) \equiv 0$（因 $\operatorname{supp}\chi \cap \operatorname{supp}(1-\tilde{\chi}) = \emptyset$），故 $\chi A(1 - \tilde{\chi}) \in \Psi^{-\infty}$ 将一切缓增分布映为 $C^\infty$ 函数（对一般 $\rho > 0, \delta < 1$ 亦可直接由离对角核光滑且关于 $x - y$ 快降得到）。因此 $Au$ 在 $x_0$ 附近光滑，即 $x_0 \notin \operatorname{sing\,supp}(Au)$。 $\blacksquare$
 
 有了复合演算与渐近求和，可将第 9 章常系数基本解与第 16 章椭圆 PDE 正则性推广至任意阶变系数椭圆算子。
 
@@ -338,7 +332,7 @@ $$
 2\operatorname{Im}\langle G Pu,\, G u\rangle_{L^2} = \left\langle \frac{1}{i}\bigl[G^* G,\, P\bigr] u,\, u\right\rangle_{L^2}.
 $$
 
-  套用 Kohn–Nirenberg 交换子公式 (定理 18.4)，算出右侧算子的主符号：
+  套用 Kohn–Nirenberg 交换子公式 (18.6)，算出右侧算子的主符号：
   
 $$
 \sigma_0\!\left(\frac{1}{i}[G^* G, P]\right) = \frac{1}{i}\cdot\frac{1}{2\pi i}\{g^2, p\} = \frac{1}{\pi}\, g\, (H_p g).
@@ -462,7 +456,7 @@ if __name__ == "__main__":
 1. **18.1** **[基础]**
     考察线性符号 $a(x, \xi) = x_j \xi_j$（$1 \le j \le n$，固定指标不求和）。在全卷归一化 $D_{x_j} = \frac{1}{2\pi i}\partial_{x_j}$ 下：
     (a) 计算左量子化 $\operatorname{Op}(a) u = x_j D_{x_j} u$ 的形式 $L^2$ 伴随 $\operatorname{Op}(a)^*$，验证其不等于 $\operatorname{Op}(a)$；
-    (b) 直接依据 (定义 18.3) 算出 Weyl 量子化 $\operatorname{Op}^w(a) u = \frac{1}{2}(x_j D_{x_j} + D_{x_j} x_j) u$，并验证其严格形式自伴。
+    (b) 直接依据 (18.3) 算出 Weyl 量子化 $\operatorname{Op}^w(a) u = \frac{1}{2}(x_j D_{x_j} + D_{x_j} x_j) u$，并验证其严格形式自伴。
 2. **18.2** **[基础]**
     利用例 18.12 与 Hörmander 分布乘法准则（定理 18.13），在 $\mathbb{R}^2$ 中精确计算以下三个分布的波前集：
     (a) $u_1(x_1, x_2) = \delta(x_1)$；

@@ -20,7 +20,7 @@
 
 约定本章讨论的图 $G=(V,E)$ 均为有限简单无向图，记顶点数 $v(G)=|V|$、边数 $e(G)=|E|$，补图为 $\overline{G}$。
 
-\begin{definition}[邻域、子图、独立集与极值数]\label{def:ch3-extremal}\idxtarget{idx:ch3-extremal}
+\begin{definition}[邻域、子图、独立集与极值数]\label{def:ch3-extremal}
 设 $G=(V,E)$ 为简单图。顶点 $v\in V$ 的\term{开邻域}\idxtarget{idx:ch3-open-neighborhood}（open neighborhood）定义为 $N_G(v):=\{u\in V : uv\in E\}$，度为 $d_G(v):=|N_G(v)|$。称 $H=(V',E')$ 为 $G$ 的\term{子图}，若 $V'\subseteq V$ 且 $E'\subseteq E$；若 $E'$ 恰为 $E$ 中两端均落于 $V'$ 的全部边，则称 $H=G[V']$ 为由 $V'$ 张成的\term{诱导子图}\idxtarget{idx:ch3-induced-subgraph}（induced subgraph）。若 $I\subseteq V$ 内部无边，则称 $I$ 为\term{独立集}\idxtarget{idx:ch3-independent-set}（independent set），最大独立集大小记为 $\alpha(G)$；若 $K\subseteq V$ 两两相邻，则称 $K$ 为团，最大团大小记为 $\omega(G)$。
 
 给定禁图 $H$，称不含 $H$ 作为子图的图是 \term{$H$-自由}（$H$-free）的，并定义\term{极值数}（Tur\'an 数）为
@@ -61,7 +61,7 @@
 
 下面转入极值图论的奠基石——Tur\'an 定理。我们用三种截然不同的方法给出完整证明，分别展现结构归纳、局部对称化与随机化测量的威力。
 
-\begin{theorem}[Tur\'an 定理]\label{thm:ch3-turan}\idxtarget{idx:ch3-turan-theorem}
+\begin{theorem}[Tur\'an 定理]\label{thm:ch3-turan}\idxtarget{idx:ch3-turan-theorem}\idxtarget{idx:ch3-extremal}
 对任意整数 $n,r\ge 1$，任意 $n$-顶点 $K_{r+1}$-自由图 $G$ 满足
 \begin{equation}\label{eq:ch3-turan}
   e(G) \le e(T_{n,r}) \le \left(1 - \frac{1}{r}\right)\frac{n^2}{2},
@@ -586,9 +586,9 @@ Fano 7x7 C4-free: 21 edges, maximal=true
 \begin{masterbox}[多维视角与跨卷贯通：极值结构与算法复杂度的双向桥接]
 本章的极值、正则性与代数/熵方法在全书中承上启下：
 \begin{enumerate}
-  \item \textbf{代数与线性空间接口}：奇偶城与 Frankl--Wilson 定理将卷三·第~1 章的有限域矩阵秩与多线性多项式维数转化为锐利的组合上界，同一多项式方法亦将驱动第~17 章的 Schwartz--Zippel 检验与第~18 章的 Reed--Muller 码构造。
+  \item \textbf{代数与线性空间接口}：奇偶城与 Frankl--Wilson 定理将卷三·第~1 章的有限域矩阵秩与多线性多项式维数转化为锐利的组合上界，同一多项式方法亦将驱动第~14 章的 Schwartz--Zippel 检验与第~18 章的 Reed--Muller 码构造。
   \item \textbf{概率与随机图接口}：Tur\'an 定理的随机排列证法（Caro--Wei 型界）预演了第~4 章的概率方法；而 $R(k,k)$ 的指数下界与无短圈高色数图的存在性将在第~4 章通过一阶矩与删除法彻底揭晓。
-  \item \textbf{性质检验与参数化算法接口}：三角形移除引理是第~16 章稠密图性质检验（常数次采样区分无三角形与远离无三角形）的直接理论基石；平面图结构与树宽 $\mathrm{tw}(G)$ 则为第~13 章的动态规划与固定参数可解（$\FPT$）算法提供结构参数。
+  \item \textbf{性质检验与参数化算法接口}：三角形移除引理是第~5 章稠密图性质检验（常数次采样区分无三角形与远离无三角形）的直接理论基石；平面图结构与树宽 $\mathrm{tw}(G)$ 则为第~13 章的动态规划与固定参数可解（$\FPT$）算法提供结构参数。
 \end{enumerate}
 \end{masterbox}
 

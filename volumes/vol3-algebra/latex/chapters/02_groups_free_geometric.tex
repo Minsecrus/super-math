@@ -275,7 +275,7 @@ $F(X)$ 模去全体平方生成的子群后同构于以 $X$ 为基的 $\F_2$-向
   自由群的子群都是自由群。若 $F$ 是秩 $n$ 的自由群，$H \le F$ 且 $[F : H] = i < \infty$，则 $H$ 是秩为 $1 + i(n - 1)$ 的自由群。
 \end{theorem}
 \begin{proof}[证明要点]
-  关键刻画是：群自由当且仅当它能自由且无边反转地作用于一棵树。$F = F(X)$ 关于 $X \sqcup X^{-1}$ 的 Cayley 图（第~\ref{subsec:ch2-cayley} 小节，$X$ 无限时同样定义）是 $2|X|$ 正则树 $T$，$F$ 以左乘自由地作用于 $T$，子群 $H$ 亦然。反方向：若 $H$ 自由作用于树 $T$，用 Zorn 引理取一棵与每个 $H$-轨道恰交于一个顶点的子树 $T_0$，把各平移 $hT_0$ 收缩为点；连接 $T_0$ 与其他平移的边给出 $H$ 的生成元，树中路径的唯一性保证它们之间没有非平凡关系。若 $[F : H] = i$，商图 $H\backslash T$ 有 $i$ 个顶点与 $in$ 条边，$H$ 同构于这个连通有限图的基本群，即秩为 $in - i + 1$ 的自由群。
+  关键刻画是：群自由当且仅当它能自由且无边反转地作用于一棵树。$F = F(X)$ 关于 $X \sqcup X^{-1}$ 的 Cayley 图（第~\ref{subsec:ch2-cayley} 小节，$X$ 无限时同样定义）是 $2|X|$ 正则树 $T$，$F$ 以左乘自由地作用于 $T$，子群 $H$ 亦然。反方向：若 $H$ 自由作用于树 $T$，用 Zorn 引理取一棵与每个 $H$-轨道恰交于一个顶点的子树 $T_0$，把各平移 $hT_0$ 收缩为点；连接 $T_0$ 与其他平移的边给出 $H$ 的生成元，树中路径的唯一性保证它们之间没有非平凡关系。若 $[F : H] = i$，商图 $H\backslash T$ 有 $i$ 个顶点与 $in$ 条边，$H$ 同构于这个连通有限图的基本群，即秩为 $in - i + 1$ 的自由群。借助圆束覆叠空间给出的拓扑证法见卷四·第~9 章（习题~9.5）。
 \end{proof}
 \begin{definition}[群展示]\label{def:ch2-presentation}
   \idxtarget{idx:ch2-group-presentation}设 $S$ 为集合，$R \subseteq F(S)$，$\langle\!\langle R\rangle\!\rangle$ 为 $R$ 在 $F(S)$ 中的正规闭包。称 $\langle S \mid R\rangle = F(S)/\langle\!\langle R\rangle\!\rangle$ 为以 $S$ 为生成元、$R$ 为\textbf{定义关系}（defining relations）的\textbf{群展示}（group presentation）；$S$ 与 $R$ 都有限时称为有限展示。

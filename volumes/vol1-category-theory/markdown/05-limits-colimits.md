@@ -15,7 +15,7 @@
 > 设 $\mathcal{J}$ 为小范畴（称为**索引范畴**或**形状**），$\mathcal{C}$ 为任意范畴。
 >
 > 1. 一个函子 $D : \mathcal{J} \to \mathcal{C}$ 称为 $\mathcal{C}$ 中**形状为 $\mathcal{J}$ 的图（diagram of shape $\mathcal{J}$）**。
-> 2. 对每个对象 $c \in \mathcal{C}$，**常值图（constant diagram）** $\Delta c : \mathcal{J} \to \mathcal{C}$ 将 $\mathcal{J}$ 的每个对象映至 $c$、每个态射映至 $\id_c$。这组成了**对角函子（diagonal functor）** $\Delta : \mathcal{C} \to [\mathcal{J}, \mathcal{C}]$（将态射 $f : c \to c'$ 映至常值自然变换 $\Delta f : \Delta c \Rightarrow \Delta c'$）。
+> 2. 对每个对象 $c \in \mathcal{C}$，**常值图（constant diagram）** $\Delta c : \mathcal{J} \to \mathcal{C}$ 将 $\mathcal{J}$ 的每个对象映至 $c$、每个态射映至 $\mathrm{id}_c$。这组成了**对角函子（diagonal functor）** $\Delta : \mathcal{C} \to [\mathcal{J}, \mathcal{C}]$（将态射 $f : c \to c'$ 映至常值自然变换 $\Delta f : \Delta c \Rightarrow \Delta c'$）。
 > 3. 图 $D$ 上的一个以 $c \in \mathcal{C}$ 为**顶点（vertex/apex）**的**锥（cone over $D$）**，即一个自然变换 $\lambda : \Delta c \Rightarrow D$。展开分量来看，它是一族态射（称为锥的**腿**）$(\lambda_j : c \to D(j))_{j \in \operatorname{Ob}(\mathcal{J})}$，使得对 $\mathcal{J}$ 中任意态射 $u : j \to k$，下方左图交换：
 
 ```mermaid
@@ -63,7 +63,7 @@ flowchart LR
 > $$
 > 3. 若 $\mathcal{C}$ 中任意形状为小范畴 $\mathcal{J}$ 的图都有极限（余极限），称 $\mathcal{C}$ **完备（complete）**（**余完备（cocomplete）**）；若对一切有限范畴 $\mathcal{J}$（仅有有限多态射）均存在，称 $\mathcal{C}$ 具有**有限极限（有限余极限）**。
 
-由 推论 4.9（或终/始对象唯一性），极限与余极限若存在则在**与锥腿相容的唯一同构**意义下唯一。此外还有一个日常证明中高频使用的消去法则：映入极限的两条平行态射 $h, h' : X \rightrightarrows \lim D$ 相等，当且仅当它们与所有极限投影的复合均相等（$p_j \circ h = p_j \circ h',\; \forall j \in \mathcal{J}$）。更进一步，当 $\mathcal{C}$ 拥有全部 $\mathcal{J}$-形极限时，为每个图选取一个极限锥便能诱导出一个**极限函子** $\lim_{\mathcal{J}} : [\mathcal{J}, \mathcal{C}] \to \mathcal{C}$（将图的自然变换 $\alpha : D \Rightarrow D'$ 映至由锥 $\alpha \circ p : \Delta(\lim D) \Rightarrow D'$ 唯一诱导的态射 $\lim \alpha : \lim D \to \lim D'$），并且有伴随关系 $\Colim_{\mathcal{J}} \dashv \Delta \dashv \lim_{\mathcal{J}}$——我们将在第 6 章从伴随理论的高度再次审视这一绝妙结构。
+由 推论 4.9（或终/始对象唯一性），极限与余极限若存在则在**与锥腿相容的唯一同构**意义下唯一。此外还有一个日常证明中高频使用的消去法则：映入极限的两条平行态射 $h, h' : X \rightrightarrows \lim D$ 相等，当且仅当它们与所有极限投影的复合均相等（$p_j \circ h = p_j \circ h',\; \forall j \in \mathcal{J}$）。更进一步，当 $\mathcal{C}$ 拥有全部 $\mathcal{J}$-形极限时，为每个图选取一个极限锥便能诱导出一个**极限函子** $\lim_{\mathcal{J}} : [\mathcal{J}, \mathcal{C}] \to \mathcal{C}$（将图的自然变换 $\alpha : D \Rightarrow D'$ 映至由锥 $\alpha \circ p : \Delta(\lim D) \Rightarrow D'$ 唯一诱导的态射 $\lim \alpha : \lim D \to \lim D'$），并且有伴随关系 $\operatorname{colim}_{\mathcal{J}} \dashv \Delta \dashv \lim_{\mathcal{J}}$——我们将在第 6 章从伴随理论的高度再次审视这一绝妙结构。
 
 ## 5.2 经典形状大观园：积、等化子、拉回与它们的对偶
 
@@ -87,15 +87,15 @@ flowchart LR
 
 1. **空乘积即 $1$，空和即 $0$**：当 $I = \emptyset$ 时，空对象族的锥就是单个顶点 $A$（无投影约束），故空积正是终对象 $1$（算术中空乘积为 $1$ 的范畴根源！），空余积正是始对象 $0$。
 2. **集合 $\mathbf{Set}$ 与拓扑 $\mathbf{Top}$**：在 $\mathbf{Set}$ 中，$\prod_{i\in I} X_i$ 是笛卡尔积，$\coprod_{i\in I} X_i$ 是带标签的不交并。在 $\mathbf{Top}$ 中，任意族拓扑空间的积必须赋予**积拓扑**——即令所有投影 $\pi_k : \prod_i X_i \to X_k$ 连续的最粗拓扑；当 $I$ 无穷时，看似更直观的“箱拓扑（box topology）”会破坏泛性质！余积则赋予不交并拓扑。
-3. **向量空间 $\Vect_k$ 与矩阵乘法**：在 $\Vect_k$（以及 $\mathbf{Ab}$、$R$-$\mathbf{Mod}$）中，有限积与有限余积竟奇迹般地重合为**直和（双积）** $X \oplus Y$（既是积，带有投影 $p_1, p_2$；又是余积，带有嵌入 $i_1, i_2$）。结合两者泛性质，任何从余积到积的态射 $\bigoplus_{i\in I} A_i \to \bigoplus_{j\in J} B_j$ 都唯一对应于一个态射矩阵 $(f_{i,j} : A_i \to B_j)$，且态射复合恰为矩阵乘法！注意对无穷族而言，直积 $\prod_{i\in I} V_i$ 与直和 $\bigoplus_{i\in I} V_i$ 不再相同。
+3. **向量空间 $\mathbf{Vect}_k$ 与矩阵乘法**：在 $\mathbf{Vect}_k$（以及 $\mathbf{Ab}$、$R$-$\mathbf{Mod}$）中，有限积与有限余积竟奇迹般地重合为**直和（双积）** $X \oplus Y$（既是积，带有投影 $p_1, p_2$；又是余积，带有嵌入 $i_1, i_2$）。结合两者泛性质，任何从余积到积的态射 $\bigoplus_{i\in I} A_i \to \bigoplus_{j\in J} B_j$ 都唯一对应于一个态射矩阵 $(f_{i,j} : A_i \to B_j)$，且态射复合恰为矩阵乘法！注意对无穷族而言，直积 $\prod_{i\in I} V_i$ 与直和 $\bigoplus_{i\in I} V_i$ 不再相同。
 4. **偏序集 $\mathbf{Pos}$**：在偏序集 $(P, \le)$ 中，积即下确界（交 $\bigwedge$），余积即上确界（并 $\bigvee$）。具体地：在 $(\mathbb{R}, \le)$ 中是 $\inf / \sup$；在 $(\mathcal{P}(S), \subseteq)$ 中是 $\cap / \cup$（终对象 $S$，始对象 $\emptyset$）；在整除偏序 $(\mathbb{N}, \mid)$ 中，二元积是最大公约数 $\gcd(x, y)$，二元余积是最小公倍数 $\operatorname{lcm}(x, y)$，始对象是 $1$（$1$ 整除一切数），而终对象竟是 $0$（一切数整除 $0$）。
 
 #### 例 5.4（等化子与余等化子：方程解集与商构造）
 
 给定平行对 $s, t : X \rightrightarrows Y$，其上的锥化简为满足 $s \circ f = t \circ f$ 的单条态射 $f : A \to X$（称为**叉（fork）**），等化子 $i : E \to X$ 是泛叉；余等化子 $q : Y \to C$ 是满足 $q \circ s = q \circ t$ 的泛态射。
 
-- **方程与核**：在 $\mathbf{Set}$ 中，$\operatorname{Eq}(s, t) = \{x \in X \mid s(x) = t(x)\}$；在 $\mathbf{Top}$ 中再赋予子空间拓扑，例如取 $s(x,y) = x^2+y^2$ 与常函数 $t \equiv 1 : \mathbb{R}^2 \rightrightarrows \mathbb{R}$，其等化子恰好是单位圆周 $S^1$。在 $\mathbf{Grp}$ 或 $\Vect_k$ 中，同态 $\phi : G \to H$ 与零同态 $0 : G \to H$ 的等化子正是**核** $\operatorname{ker} \phi \hookrightarrow G$；一般平行对 $s, t : V \rightrightarrows W$ 在 $\Vect_k$ 中的等化子是 $\operatorname{ker}(t - s)$，余等化子是商空间 $W / \operatorname{im}(t - s)$（即**余核**）。
-- **等价关系与粘合**：在 $\mathbf{Set}$ 中，平行对 $s, t : X \rightrightarrows Y$ 的余等化子是商集 $Y / \!\sim$，其中 $\sim$ 是由关系 $s(x) \sim t(x)$（$x \in X$）生成的**最小等价关系**（用曲折链 $a \to b \leftarrow c \to \cdots \leftarrow a'$ 补全自反、对称与传递性）。在 $\mathbf{Top}$ 中，由单点到区间的两个端点映射 $0, 1 : * \rightrightarrows [0,1]$ 的余等化子把 $0$ 和 $1$ 粘成一点，得到圆周 $S^1$；而道路两端点求值 $\ev_0, \ev_1 : \operatorname{Path}(X) \rightrightarrows U(X)$ 在 $\mathbf{Set}$ 中的余等化子恰好给出**道路连通分支集** $\pi_0(X)$！
+- **方程与核**：在 $\mathbf{Set}$ 中，$\operatorname{Eq}(s, t) = \{x \in X \mid s(x) = t(x)\}$；在 $\mathbf{Top}$ 中再赋予子空间拓扑，例如取 $s(x,y) = x^2+y^2$ 与常函数 $t \equiv 1 : \mathbb{R}^2 \rightrightarrows \mathbb{R}$，其等化子恰好是单位圆周 $S^1$。在 $\mathbf{Grp}$ 或 $\mathbf{Vect}_k$ 中，同态 $\phi : G \to H$ 与零同态 $0 : G \to H$ 的等化子正是**核** $\operatorname{ker} \phi \hookrightarrow G$；一般平行对 $s, t : V \rightrightarrows W$ 在 $\mathbf{Vect}_k$ 中的等化子是 $\operatorname{ker}(t - s)$，余等化子是商空间 $W / \operatorname{im}(t - s)$（即**余核**）。
+- **等价关系与粘合**：在 $\mathbf{Set}$ 中，平行对 $s, t : X \rightrightarrows Y$ 的余等化子是商集 $Y / \!\sim$，其中 $\sim$ 是由关系 $s(x) \sim t(x)$（$x \in X$）生成的**最小等价关系**（用曲折链 $a \to b \leftarrow c \to \cdots \leftarrow a'$ 补全自反、对称与传递性）。在 $\mathbf{Top}$ 中，由单点到区间的两个端点映射 $0, 1 : * \rightrightarrows [0,1]$ 的余等化子把 $0$ 和 $1$ 粘成一点，得到圆周 $S^1$；而道路两端点求值 $\operatorname{ev}_0, \operatorname{ev}_1 : \operatorname{Path}(X) \rightrightarrows U(X)$ 在 $\mathbf{Set}$ 中的余等化子恰好给出**道路连通分支集** $\pi_0(X)$！
 
 #### 例 5.5（拉回、推出、逆向极限与群作用）
 
@@ -133,7 +133,7 @@ flowchart LR
     n1_1 -.->|"∃! \barg"| n2_2
 ```
 
-- **拉回实例**：在 $\mathbf{Set}$ 中，$X \times_Z Y = \{(x,y) \in X\times Y \mid s(x) = t(y)\}$。当 $Z = 1$ 为终对象时，拉回退化为普通积 $X \times Y$；当 $t : Y' \hookrightarrow Z$ 为子集包含时，拉回正是**原像** $s^{-1}(Y')$（若 $s$ 亦为包含，则拉回是**交集** $X \cap Y'$）。在 $\mathbf{Top}$ 中，将覆盖映射 $\rho : \mathbb{R} \to S^1,\; t \mapsto e^{2\pi i t}$ 沿点 $1 : * \to S^1$ 拉回，即得离散纤维 $\mathbb{Z}$。在 $\mathbf{Ab}$ 中，两个非零数乘同态 $n, m : \mathbb{Z} \to \mathbb{Z}$ 的拉回恰由最小公倍数给出。更深刻的是，态射 $f : X \to Y$ 是单态射当且仅当它与自身的拉回方框（核对）顶角为 $(X, \id_X, \id_X)$（见习题 5.2）。
+- **拉回实例**：在 $\mathbf{Set}$ 中，$X \times_Z Y = \{(x,y) \in X\times Y \mid s(x) = t(y)\}$。当 $Z = 1$ 为终对象时，拉回退化为普通积 $X \times Y$；当 $t : Y' \hookrightarrow Z$ 为子集包含时，拉回正是**原像** $s^{-1}(Y')$（若 $s$ 亦为包含，则拉回是**交集** $X \cap Y'$）。在 $\mathbf{Top}$ 中，将覆盖映射 $\rho : \mathbb{R} \to S^1,\; t \mapsto e^{2\pi i t}$ 沿点 $1 : * \to S^1$ 拉回，即得离散纤维 $\mathbb{Z}$。在 $\mathbf{Ab}$ 中，两个非零数乘同态 $n, m : \mathbb{Z} \to \mathbb{Z}$ 的拉回恰由最小公倍数给出。更深刻的是，态射 $f : X \to Y$ 是单态射当且仅当它与自身的拉回方框（核对）顶角为 $(X, \mathrm{id}_X, \mathrm{id}_X)$（见习题 5.2）。
 - **推出实例**：在 $\mathbf{Set}$ 中，$Y \sqcup_X Z = (Y \sqcup Z)/\!\sim$（其中 $s(x) \sim t(x)$）；特别地，两子集沿交集 $Y \cap Z$ 的推出就是并集 $Y \cup Z$。在 $\mathbf{Top}$ 中，将两个圆周沿基点推出得“8 字形”楔和 $S^1 \vee S^1$，再把圆盘 $D^2$ 沿边界循环 $aba^{-1}b^{-1} : S^1 \to S^1 \vee S^1$ 推出，就粘出了环面 $T^2 \cong S^1 \times S^1$！而著名的 Seifert–van Kampen 定理正是说在适当开覆盖条件下，基本群函子 $\pi_1$ 保持拓扑推出为群的融积（推出）。
 - **无穷链与群作用**：截断多项式环的逆向极限 $\varprojlim k[x]/(x^{n+1})$ 正是形式幂级数环 $k[[x]]$；CW 复形是其 $n$-骨架上升链的序列余极限。最后，对于群 $G$ 作用在集合 $X$ 上（即图 $X : BG \to \mathbf{Set}$），不难直接验证：极限 $\lim X = X^G = \{x \in X \mid \forall g\in G,\; g\cdot x = x\}$ 是全体**$G$-不变元（不动点）**集合（注意区分“不变元集”与“不变子集”：平面绕原点旋转时，圆周是不变子集，唯独原点是不变元！），而余极限 $\operatorname{colim} X = X/G$ 是**$G$-轨道集**（最细的 $G$-不变划分）。
 
@@ -250,7 +250,7 @@ $$
 
 #### 例 5.10（保持、反映、创造与“复杂性函子”的正反实例）
 
-- **代数遗忘函子创造极限，不保余极限**：遗忘函子 $U : \mathbf{Grp} \to \mathbf{Set}$ 严格创造全部小极限（给定两群 $G_1, G_2$，在笛卡尔积 $U(G_1)\times U(G_2)$ 上存在*唯一*群结构使两投影成为群同态，即分量乘法）。同理 $\mathbf{Ab}, \mathbf{Ring}, \Vect_k \to \mathbf{Set}$ 均创造极限，从而这些代数范畴全部完备！但它们绝不保持余极限（例如 $U(\{e\}) = 1 \neq \emptyset$，$U(V\oplus W) \neq U(V)\sqcup U(W)$）。
+- **代数遗忘函子创造极限，不保余极限**：遗忘函子 $U : \mathbf{Grp} \to \mathbf{Set}$ 严格创造全部小极限（给定两群 $G_1, G_2$，在笛卡尔积 $U(G_1)\times U(G_2)$ 上存在*唯一*群结构使两投影成为群同态，即分量乘法）。同理 $\mathbf{Ab}, \mathbf{Ring}, \mathbf{Vect}_k \to \mathbf{Set}$ 均创造极限，从而这些代数范畴全部完备！但它们绝不保持余极限（例如 $U(\{e\}) = 1 \neq \emptyset$，$U(V\oplus W) \neq U(V)\sqcup U(W)$）。
 - **拓扑遗忘函子保一切极限与余极限，却不反映极限**：$U : \mathbf{Top} \to \mathbf{Set}$ 既连续又余连续（第 6 章将看到因为它同时有左、右伴随），但它不反映二元积：在底层积集 $U(X)\times U(Y)$ 上赋予离散拓扑，虽然映到 $\mathbf{Set}$ 中是积锥，在 $\mathbf{Top}$ 中却不是积拓扑。
 - **幂集与概率分布函子——探测系统复杂性的反例**：协变幂集函子 $\mathcal{P} : \mathbf{Set} \to \mathbf{Set}$ 既不保余积也不保积：$\mathcal{P}(X)\sqcup \mathcal{P}(Y) \subsetneq \mathcal{P}(X\sqcup Y)$（漏掉了跨越 $X$ 与 $Y$ 的“混合子集”），且典范映射 $\mathcal{P}(X\times Y) \to \mathcal{P}(X)\times \mathcal{P}(Y)$ 满而不单（不同二维图形可有完全相同的坐标轴投影）。更富哲学意蕴的是概率分布函子 $\mathcal{D} : \mathbf{Set} \to \mathbf{Set}$：$\mathcal{D}(X\times Y)$ 是联合分布集，$\mathcal{D}(X)\times \mathcal{D}(Y)$ 是边缘分布对集，典范映射 $\mathcal{D}(X\times Y) \to \mathcal{D}(X)\times \mathcal{D}(Y)$ 把联合分布映成边缘分布，**遗忘了统计相关性（耦合）**！例如同一对边缘分布 $(p, p)$ 既可来自独立乘积分布 $p\otimes p$，也可来自对角线完全相关分布。从系统科学的角度看，不保持积或余积的函子，恰恰是在捕捉“整体大于部分之和”的涌现复杂性。
 
@@ -265,7 +265,7 @@ $$
 > 2. 对偶地，若 $\operatorname{colim} D$ 存在，则逆变可表函子 $\mathcal{C}(-, R) : \mathcal{C}^{\mathrm{op}} \to \mathbf{Set}$ 将 $\mathcal{C}$ 中的余极限映为 $\mathbf{Set}$ 中的极限：
 >
 > $$
-> \mathcal{C}\bigl(\Colim_{j\in\mathcal{J}} D(j), R\bigr) \;\cong\; \lim_{j\in\mathcal{J}^{\mathrm{op}}} \mathcal{C}(D(j), R).
+> \mathcal{C}\bigl(\operatorname{colim}_{j\in\mathcal{J}} D(j), R\bigr) \;\cong\; \lim_{j\in\mathcal{J}^{\mathrm{op}}} \mathcal{C}(D(j), R).
 > $$
 > 3. **函子范畴的逐点极限**：若 $\mathcal{A}$ 为小范畴，求值函子 $\operatorname{ev} : [\mathcal{A}, \mathcal{C}] \to \mathcal{C}^{\operatorname{Ob}(\mathcal{A})}$ 严格创造一切极限与余极限；特别地，预层范畴 $[\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]$ 完备且余完备，所有极限与余极限均逐点在 $\mathbf{Set}$ 中计算。
 > 4. 由此，米田嵌入 $\mathbf{y} : \mathcal{C} \hookrightarrow [\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]$ **保持并反映** $\mathcal{C}$ 中存在的一切极限（但一般不保持余极限）。
@@ -413,16 +413,16 @@ flowchart LR
 2. **5.2** **[基础]** （单态射与拉回）
     在任意范畴 $\mathcal{C}$ 中证明：
     (a) 任意等化子 $e : E \to A$ 必为单态射；
-    (b) 态射 $f : X \to Y$ 是单态射，当且仅当以 $X$ 为顶角、两条腿均为 $\id_X : X \to X$ 的交换方框是 $f$ 与自身的拉回；
+    (b) 态射 $f : X \to Y$ 是单态射，当且仅当以 $X$ 为顶角、两条腿均为 $\mathrm{id}_X : X \to X$ 的交换方框是 $f$ 与自身的拉回；
     (c) 单态射在拉回下稳定：若方框 $P \to X \xrightarrow{f} Z$ 与 $P \to Y \xrightarrow{g} Z$ 是拉回且 $f$ 为单态射，则 $P \to Y$ 亦为单态射。
 3. **5.3** **[进阶]** （拉回 + 终对象 = 有限极限）
-    证明：若范畴 $\mathcal{C}$ 具有终对象 $1$ 与所有拉回，则 $\mathcal{C}$ 具有全部有限极限。（提示：先将二元积 $A \times B$ 构造成 $A \to 1 \leftarrow B$ 的拉回；再对平行对 $f, g : A \rightrightarrows B$，将等化子构造成 $(f, g) : A \to B \times B$ 沿对角态射 $\Delta_B = (\id_B, \id_B) : B \to B \times B$ 的拉回，最后应用 定理 5.7(2)。）
+    证明：若范畴 $\mathcal{C}$ 具有终对象 $1$ 与所有拉回，则 $\mathcal{C}$ 具有全部有限极限。（提示：先将二元积 $A \times B$ 构造成 $A \to 1 \leftarrow B$ 的拉回；再对平行对 $f, g : A \rightrightarrows B$，将等化子构造成 $(f, g) : A \to B \times B$ 沿对角态射 $\Delta_B = (\mathrm{id}_B, \mathrm{id}_B) : B \to B \times B$ 的拉回，最后应用 定理 5.7(2)。）
 4. **5.4** **[进阶]** （带始对象索引图的极限与满态射的推出刻画）
     (a) 设索引范畴 $\mathcal{J}$ 具有始对象 $0$。证明对任意图 $D : \mathcal{J} \to \mathcal{C}$，极限 $\lim D$ 必然存在且同构于 $D(0)$；并写出余极限的对偶命题（由此立知跨度极限与余跨度余极限皆平凡）。
-    (b) 写出习题 5.2(b) 的对偶结论并证明：态射 $f : X \to Y$ 是满态射，当且仅当以 $Y$ 为底角、两条出腿均为 $\id_Y : Y \to Y$ 的交换方框是 $f$ 与自身的推出。进一步，利用交换环范畴 $\mathbf{CRing}$ 中的推出即张量积 $R \otimes_S T$，通过计算 $\mathbb{Q} \otimes_\mathbb{Z} \mathbb{Q} \cong \mathbb{Q}$ 直接验证 $\mathbb{Z} \hookrightarrow \mathbb{Q}$ 是 $\mathbf{CRing}$ 中的满态射。
+    (b) 写出习题 5.2(b) 的对偶结论并证明：态射 $f : X \to Y$ 是满态射，当且仅当以 $Y$ 为底角、两条出腿均为 $\mathrm{id}_Y : Y \to Y$ 的交换方框是 $f$ 与自身的推出。进一步，利用交换环范畴 $\mathbf{CRing}$ 中的推出即张量积 $R \otimes_S T$，通过计算 $\mathbb{Q} \otimes_\mathbb{Z} \mathbb{Q} \cong \mathbb{Q}$ 直接验证 $\mathbb{Z} \hookrightarrow \mathbb{Q}$ 是 $\mathbf{CRing}$ 中的满态射。
 5. **5.5** **[挑战]** （米田嵌入的极限边界与幂集复杂性）
     (a) 解释为何米田嵌入 $\mathbf{y} : \mathcal{C} \hookrightarrow [\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]$ 虽保持并反映极限，却一般既不**创造**极限、也不**保持**余极限，并分别构造一个显式反例！（提示：取 $\mathcal{C}$ 为缺少某个极限的范畴来反驳创造；取 $\mathcal{C} = \mathbf{Set}$ 中的二元余积 $1 \sqcup 1$ 来反驳保余极限。）
     (b) 证明对任意带二元积的范畴 $\mathcal{C}$ 与任意函子 $F : \mathcal{C} \to \mathcal{C}$，由积泛性质总有典范态射 $F(X\times Y) \to FX \times FY$；显式检验在 $F = \mathcal{P}$（协变幂集函子）时它不是双射，并结合 定理 5.11 说明为何 $\mathcal{P}$ 绝非可表函子。
 6. **5.6** **[编程]** （恒等函子的极限与编程验证）
-    (a) 证明：若恒等函子 $\id_{\mathcal{C}} : \mathcal{C} \to \mathcal{C}$ 存在极限（假设 $\mathcal{C}$ 小），则该极限正是 $\mathcal{C}$ 的始对象！
+    (a) 证明：若恒等函子 $\mathrm{id}_{\mathcal{C}} : \mathcal{C} \to \mathcal{C}$ 存在极限（假设 $\mathcal{C}$ 小），则该极限正是 $\mathcal{C}$ 的始对象！
     (b) 在 Haskell 或 TypeScript 中实现 第 5.5 节 中的有限集 `equalizer`、`pullbackJoin` 以及对偶的 `coequalizer`（基于并查集或等价闭包生成最小等价关系），并编写单元测试验证拉回的泛中介态射唯一性以及 Hom 连续性同构 `splitCoprod . combineCoprod == id`。

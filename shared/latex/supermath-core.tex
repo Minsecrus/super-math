@@ -361,7 +361,6 @@
 \renewcommand{\thecatitem}{\thechapter.\arabic{catitem}}
 
 \newenvironment{definition}[1][]{%
-  \refstepcounter{catitem}%
   \begin{tcolorbox}[
     enhanced, breakable,
     colback=SoftNavyBg, colframe=PrimaryNavy,
@@ -369,6 +368,7 @@
     left=6pt, right=5pt, top=3.5pt, bottom=3.5pt,
     before skip=4pt, after skip=4pt
   ]
+  \noindent\refstepcounter{catitem}%
   \textbf{\color{PrimaryNavy}定义~\thecatitem}%
   \if\relax\detokenize{#1}\relax\else\;\textbf{\color{PrimaryNavy}（#1）}\fi
   \quad\ignorespaces
@@ -377,7 +377,6 @@
 }
 
 \newenvironment{theorem}[1][]{%
-  \refstepcounter{catitem}%
   \begin{tcolorbox}[
     enhanced, breakable,
     colback=SoftNavyBg, colframe=PrimaryNavy!90!black,
@@ -385,6 +384,7 @@
     left=6pt, right=5pt, top=3.5pt, bottom=3.5pt,
     before skip=4pt, after skip=4pt
   ]
+  \noindent\refstepcounter{catitem}%
   \textbf{\color{PrimaryNavy}定理~\thecatitem}%
   \if\relax\detokenize{#1}\relax\else\;\textbf{\color{PrimaryNavy}（#1）}\fi
   \quad\ignorespaces
@@ -393,7 +393,6 @@
 }
 
 \newenvironment{proposition}[1][]{%
-  \refstepcounter{catitem}%
   \begin{tcolorbox}[
     enhanced, breakable,
     colback=SoftNavyBg!70!white, colframe=PrimaryNavy!80,
@@ -401,6 +400,7 @@
     left=6pt, right=5pt, top=3pt, bottom=3pt,
     before skip=4pt, after skip=4pt
   ]
+  \noindent\refstepcounter{catitem}%
   \textbf{\color{PrimaryNavy}命题~\thecatitem}%
   \if\relax\detokenize{#1}\relax\else\;\textbf{\color{PrimaryNavy}（#1）}\fi
   \quad\ignorespaces
@@ -409,7 +409,6 @@
 }
 
 \newenvironment{lemma}[1][]{%
-  \refstepcounter{catitem}%
   \begin{tcolorbox}[
     enhanced, breakable,
     colback=SoftGrayBg, colframe=PrimaryNavy!70,
@@ -417,6 +416,7 @@
     left=6pt, right=5pt, top=3pt, bottom=3pt,
     before skip=4pt, after skip=4pt
   ]
+  \noindent\refstepcounter{catitem}%
   \textbf{\color{PrimaryNavy}引理~\thecatitem}%
   \if\relax\detokenize{#1}\relax\else\;\textbf{\color{PrimaryNavy}（#1）}\fi
   \quad\ignorespaces
@@ -425,7 +425,6 @@
 }
 
 \newenvironment{corollary}[1][]{%
-  \refstepcounter{catitem}%
   \begin{tcolorbox}[
     enhanced, breakable,
     colback=SoftGrayBg, colframe=AccentTeal!85,
@@ -433,6 +432,7 @@
     left=6pt, right=5pt, top=3pt, bottom=3pt,
     before skip=4pt, after skip=4pt
   ]
+  \noindent\refstepcounter{catitem}%
   \textbf{\color{AccentTeal}推论~\thecatitem}%
   \if\relax\detokenize{#1}\relax\else\;\textbf{\color{AccentTeal}（#1）}\fi
   \quad\ignorespaces
@@ -442,9 +442,9 @@
 
 % 例题、注、证明与解答（无框紧致层次）
 \newenvironment{example}[1][]{%
-  \refstepcounter{catitem}%
   \par\needspace{3\baselineskip}\addvspace{5pt}%
-  \noindent\textbf{\color{AccentTeal}例~\thecatitem}%
+  \noindent\refstepcounter{catitem}%
+  \textbf{\color{AccentTeal}例~\thecatitem}%
   \if\relax\detokenize{#1}\relax\else\;\textbf{\color{AccentTeal}（#1）}\fi
   \quad\ignorespaces
 }{%
@@ -452,9 +452,9 @@
 }
 
 \newenvironment{remark}[1][]{%
-  \refstepcounter{catitem}%
   \par\addvspace{3.5pt}%
-  \noindent\textbf{\color{AccentAmber}注~\thecatitem}%
+  \noindent\refstepcounter{catitem}%
+  \textbf{\color{AccentAmber}注~\thecatitem}%
   \if\relax\detokenize{#1}\relax\else\;\textbf{\color{AccentAmber}（#1）}\fi
   \textbf{\color{AccentAmber}：}\ignorespaces
 }{%

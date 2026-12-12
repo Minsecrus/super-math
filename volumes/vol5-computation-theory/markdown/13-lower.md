@@ -64,12 +64,11 @@ $$
 现用下述 $\Sigma_2^{\mathsf{P}}$ 谓词等价改写 $\Psi := \forall u\,\exists v\,\phi(u,v)=1$：
 
 $$
-
-  \exists\, C'\text{（描述长 }\le p(|\phi|)\text{ 的电路）}\;\forall u\in\{0,1\}^n,\quad
-  \phi\bigl(u, C'(\phi,u)\bigr) = 1.
+\exists\, C'\text{（描述长 }\le p(|\phi|)\text{ 的电路）}\;\forall u\in\{0,1\}^n,\quad
+  \phi\bigl(u, C'(\phi,u)\bigr) = 1. \tag{13.1}
 $$
 
-核查双向等价：若 $\Psi$ 为真，则上述保证存在的见证电路 $C'_{|\phi|}$ 使 (定理 13.3) 成立；反之，若存在*任意*小电路 $C'$ 使 (定理 13.3) 成立，则对每个 $u$，值 $v:=C'(\phi,u)$ 直接充当 $\phi(u,v)=1$ 的具体见证，故 $\Psi$ 必真！由于给定电路 $C'$ 与 $u$ 后计算 $\phi(u,C'(\phi,u))$ 仅需确定多项式时间，(定理 13.3) 严格属于 $\Sigma_2^{\mathsf{P}}$。 $\blacksquare$
+核查双向等价：若 $\Psi$ 为真，则上述保证存在的见证电路 $C'_{|\phi|}$ 使 (13.1) 成立；反之，若存在*任意*小电路 $C'$ 使 (13.1) 成立，则对每个 $u$，值 $v:=C'(\phi,u)$ 直接充当 $\phi(u,v)=1$ 的具体见证，故 $\Psi$ 必真！由于给定电路 $C'$ 与 $u$ 后计算 $\phi(u,C'(\phi,u))$ 仅需确定多项式时间，(13.1) 严格属于 $\Sigma_2^{\mathsf{P}}$。 $\blacksquare$
 
 若将电路深度限制为常数（$\mathsf{AC}^0$），我们便能突破一般电路的困境，用**随机限制**（random restriction）证明具体的指数规模下界。给定参数 $p\in(0,1)$，一个 $p$-随机限制 $\rho\in\{0,1,*\}^n$ 将每个变元独立地以概率 $p$ 保留自由（$*$），以概率 $\frac{1-p}{2}$ 固定为 $0$，以概率 $\frac{1-p}{2}$ 固定为 $1$；记限制后的函数为 $f|_\rho$，其最小决策树深度记作 $\mathrm{DT}(f|_\rho)$。
 
@@ -77,8 +76,7 @@ $$
 > 1. **Hå{}stad 切换引理**：设 $f:\{0,1\}^n\to\{0,1\}$ 可由宽度不超过 $k$ 的 $k$-DNF（或 $k$-CNF）计算，$\rho$ 为 $p$-随机限制。则对任意整数 $s\ge 1$，
 >
 > $$
->
->     \mathbb{P}_\rho\bigl[\mathrm{DT}(f|_\rho) \ge s\bigr] \le (5 p k)^s.
+> \mathbb{P}_\rho\bigl[\mathrm{DT}(f|_\rho) \ge s\bigr] \le (5 p k)^s. \tag{13.2}
 > $$
 >
 >   特别地，凡满足 $\mathrm{DT}(f|_\rho)<s$ 的函数，按决策树叶路径展开即可同时写成 $s$-CNF 与 $s$-DNF（实现了底层析取/合取范式的“切换”）。
@@ -88,8 +86,8 @@ $$
 
 下由 (1) 严格推导 (2)。给定深度 $d$、规模 $M$ 计算 $\mathrm{PARITY}_n$ 的电路。将所有 $\neg$ 门经 De Morgan 律推至输入文字层（规模至多加倍），并令各层 $\lor$ 与 $\land$ 严格交替。不妨设最底层（第 $1$ 层）为 $\lor$ 门——每个第 $1$ 层门视为宽度 $k_1=1$ 的 $1$-DNF。取切换深度参数 $s := \lceil\log_2(4 M d)\rceil$，逐轮施加 $d-1$ 次独立随机限制 $\rho_1,\dots,\rho_{d-1}$：
 
-- **第 $1$ 轮**：取 $p_1 := \frac{1}{10}$。对每个第 $1$ 层门 $g$（$1$-DNF），由 (定理 13.4) 有 $\mathbb{P}[\mathrm{DT}(g|_{\rho_1})\ge s]\le (5\cdot\tfrac{1}{10}\cdot 1)^s = 2^{-s} \le \frac{1}{4Md}$。由并界，以至少 $1-\frac{1}{4d}$ 的概率，全部第 $1$ 层门同时切换为 $s$-CNF，其顶层 $\land$ 与第 $2$ 层 $\land$ 门直接合并！电路深度由 $d$ 降至 $d-1$，新底层变为宽度 $\le s$ 的 $s$-CNF 门。
-- **第 $i$ 轮（$2\le i\le d-1$）**：当前底层全部为宽度 $\le s$ 的 $s$-CNF（或 $s$-DNF）门。取 $p_i := \frac{1}{10s}$，再由 (定理 13.4)，每个底层门失败概率至多 $(5\cdot\frac{1}{10s}\cdot s)^s = 2^{-s}\le \frac{1}{4Md}$。由并界，以至少 $1-\frac{1}{4d}$ 的概率，所有底层门集体切换范式并并入上一层，深度再降 $1$ 而底层宽度仍受控于 $s$。
+- **第 $1$ 轮**：取 $p_1 := \frac{1}{10}$。对每个第 $1$ 层门 $g$（$1$-DNF），由 (13.2) 有 $\mathbb{P}[\mathrm{DT}(g|_{\rho_1})\ge s]\le (5\cdot\tfrac{1}{10}\cdot 1)^s = 2^{-s} \le \frac{1}{4Md}$。由并界，以至少 $1-\frac{1}{4d}$ 的概率，全部第 $1$ 层门同时切换为 $s$-CNF，其顶层 $\land$ 与第 $2$ 层 $\land$ 门直接合并！电路深度由 $d$ 降至 $d-1$，新底层变为宽度 $\le s$ 的 $s$-CNF 门。
+- **第 $i$ 轮（$2\le i\le d-1$）**：当前底层全部为宽度 $\le s$ 的 $s$-CNF（或 $s$-DNF）门。取 $p_i := \frac{1}{10s}$，再由 (13.2)，每个底层门失败概率至多 $(5\cdot\frac{1}{10s}\cdot s)^s = 2^{-s}\le \frac{1}{4Md}$。由并界，以至少 $1-\frac{1}{4d}$ 的概率，所有底层门集体切换范式并并入上一层，深度再降 $1$ 而底层宽度仍受控于 $s$。
 
 复合这 $d-1$ 轮限制得总限制 $\rho=\rho_1\circ\cdots\circ\rho_{d-1}$，它等价于单次参数为 $p_{\mathrm{tot}} := p_1 p_2\cdots p_{d-1} = \frac{1}{10}(10s)^{-(d-2)}$ 的随机限制。由并界，至少以概率 $1 - (d-1)\cdot\frac{1}{4d} > \frac{3}{4}$，限制后电路坍缩为深度 $1$ 的单门（宽度 $\le s$，即决策树深度 $\le s$）。
 
@@ -164,8 +162,7 @@ Hå{}stad 切换引理本质上属于自然证明（随机函数在随机限制�
 > 对任意数域 $\mathbb{F}$（常见 $\mathbb{F}={\mathbb{R}}$ 或 $\mathbb{F}_2$），记函数矩阵 $M_f$ 在域 $\mathbb{F}$ 上的秩为 $\mathrm{rank}_{\mathbb{F}}(M_f)$。则
 >
 > $$
->
->   D(f) \ge \log_2 \mathrm{rank}_{\mathbb{F}}(M_f).
+> D(f) \ge \log_2 \mathrm{rank}_{\mathbb{F}}(M_f). \tag{13.3}
 > $$
 
 **证明.** 由引理 13.9，令 $\mathcal{L}_1$ 为最优确定协议中全部标 $1$ 的叶子集合，则 $\mathcal{L}_1$ 对应的单色矩形 $\{A_\ell\times B_\ell\}_{\ell\in\mathcal{L}_1}$ 互不相交地精确覆盖 $M_f$ 中全部 $1$-位置，于是矩阵分解为
@@ -174,7 +171,7 @@ $$
 M_f = \sum_{\ell\in\mathcal{L}_1} \mathbf{1}_{A_\ell}\,\mathbf{1}_{B_\ell}^\top.
 $$
 
-每个外积 $\mathbf{1}_{A_\ell}\mathbf{1}_{B_\ell}^\top$ 的秩恒为 $1$（见卷三·第 1 章），由矩阵秩的次可加性立得 $\mathrm{rank}_{\mathbb{F}}(M_f)\le |\mathcal{L}_1|\le 2^{D(f)}$，取对数即得 (定理 13.11)。（注：将矩阵改为 $\pm 1$ 相位阵 $H_{x,y}=(-1)^{f(x,y)}$ 时，同理有 $\mathrm{rank}_{\mathbb{F}}(H)\le 2^{D(f)}$。） $\blacksquare$
+每个外积 $\mathbf{1}_{A_\ell}\mathbf{1}_{B_\ell}^\top$ 的秩恒为 $1$（见卷三·第 1 章），由矩阵秩的次可加性立得 $\mathrm{rank}_{\mathbb{F}}(M_f)\le |\mathcal{L}_1|\le 2^{D(f)}$，取对数即得 (13.3)。（注：将矩阵改为 $\pm 1$ 相位阵 $H_{x,y}=(-1)^{f(x,y)}$ 时，同理有 $\mathrm{rank}_{\mathbb{F}}(H)\le 2^{D(f)}$。） $\blacksquare$
 
 由此瞬间得出：等值函数 $\mathrm{EQ}_n(x,y):=\mathbf{1}_{x=y}$ 的矩阵是 $2^n$ 阶单位阵 $I_{2^n}$，秩为 $2^n$，故 $D(\mathrm{EQ}_n)\ge n$；模 $2$ 内积 $\mathrm{IP}_n(x,y):=\langle x,y\rangle\bmod 2$ 的相位矩阵为 $2^n$ 阶 Hadamard 阵 $H_n$，满足 $H_n H_n^\top = 2^n I_{2^n}$，满秩 $2^n$，故 $D(\mathrm{IP}_n)\ge n$。令人惊异的是，只要允许公开随机性与任意小的错误率，$\mathrm{EQ}_n$ 的通信复杂度瞬间从线性 $n$ 位坍缩至常数！
 
@@ -282,8 +279,7 @@ $$
 4. **汇合节点**（$X_t = X_{c_1} = X_{c_2}$）：由连通交集性，$V_{c_1}\cap V_{c_2}=X_t$，且 $V_{c_1}\setminus X_t$ 与 $V_{c_2}\setminus X_t$ 之间*无任何跨边*！因此任一满足 $I\cap X_t=S$ 的独立集 $I\subseteq V_t$ 唯一分解为独立集 $I_1=I\cap V_{c_1}$ 与 $I_2=I\cap V_{c_2}$ 之并，且 $|I|=|I_1|+|I_2|-|S|$（$S$ 恰好被两分支各计一次），故
 
 $$
-
-    \mathrm{dp}[t,S] = \mathrm{dp}[c_1,S] + \mathrm{dp}[c_2,S] - |S|.
+\mathrm{dp}[t,S] = \mathrm{dp}[c_1,S] + \mathrm{dp}[c_2,S] - |S|. \tag{13.4}
 $$
 
 对子树高度归纳即证每步精确保持 $\mathrm{dp}[t,S]$ 语义；根节点 $r$（$X_r=\emptyset$）处 $\mathrm{dp}[r,\emptyset]$ 即为 $\alpha(G)$。优美树分解有 $O(wn)$ 个节点，每节点枚举至多 $2^{w+1}$ 个子集（引入节点可用位运算 $O(1)$ 检查独立性），总时间为 $O(2^w\cdot w\,n)$。 $\blacksquare$

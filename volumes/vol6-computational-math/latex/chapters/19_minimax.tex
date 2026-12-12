@@ -18,7 +18,7 @@
 \section{Shannon 熵、\texorpdfstring{$f$}{f}-散度、Pinsker 与数据处理不等式}\label{sec:ch19-info-measures}
 % ----------------------------------------------------------------------------
 
-所有信息论下界的共同逻辑在于：任何基于观测数据的统计推断本质上都是一次数据压缩或信道处理；若两个候选模型诱导的数据分布过于接近，便没有任何估计器能够稳定区分它们。下文统一采用自然对数 $\log$（单位为 nat）。
+所有信息论下界的共同逻辑在于：任何基于观测数据的统计推断本质上都是一次数据压缩或信道处理；若两个候选模型诱导的数据分布过于接近，便没有任何估计器能够稳定区分它们。下文统一采用自然对数 $\log$（单位为奈特 $\mathrm{nat}$，区别于卷五·第~18 章以 $\log_2$ 为底的比特 $\mathrm{bit}$ 约定）。
 
 \begin{definition}[Shannon 熵、互信息与 $f$-散度]\label{def:ch19-f-div}\idxtarget{idx:ch19-f-divergence}\idxtarget{idx:ch19-likelihood-ratio}
 \begin{enumerate}
@@ -40,10 +40,11 @@
     D_f(KP \| KQ) \le D_f(P \| Q).
   \end{equation}
   特别地，对任意 Markov 链 $U\to X\to Y$，必有 $I(U;Y)\le I(U;X)$。
-  \item \textbf{Pinsker 不等式}：对任意概率测度 $P,Q$，总变差距离与相对熵满足
+  \item \textbf{Pinsker 不等式}：在自然对数（奈特）约定下，对任意概率测度 $P,Q$，总变差距离与相对熵满足
   \begin{equation}\label{eq:ch19-pinsker}
-    \TV(P, Q)^2 \le \frac{1}{2}\,\KL(P \| Q).
+    \TV(P, Q)^2 \le \frac{1}{2}\,\KL(P \| Q)
   \end{equation}
+  （与卷五·第~18 章以 $\log_2$ 为底的比特约定 $\KL_2(P\|Q)=\KL(P\|Q)/\ln 2$ 对应，彼处常数为 $\frac{\ln 2}{2}$，即 $\TV(P,Q)^2 \le \frac{\ln 2}{2}\,\KL_2(P\|Q)$）。
 \end{enumerate}
 \end{theorem}
 
@@ -531,7 +532,7 @@ Bounds   : PB=0.302 (gap=0.098) Rad_gap=0.486
 \begin{masterbox}[多维视角与跨卷贯通：信息不可逆性、统计极限与泛化理论的桥梁]
 本章构成了计算数学中“信息—统计—学习”三角的理论中枢：
 \begin{enumerate}
-  \item \textbf{信息论与概率接口}：数据处理不等式与 Pinsker 不等式根植于卷二·第~20 章的条件期望与卷五·第~18 章的 Shannon 信息论；第~15 章的 Hoeffding 引理与 McDiarmid 有界差分不等式则是 Rademacher 与 PAC--Bayes 有限样本高概率界的直接基石。
+  \item \textbf{信息论与概率接口}：数据处理不等式与 Pinsker 不等式根植于卷二·第~20 章的条件期望与卷五·第~18 章的 Shannon 信息论（本卷采用自然对数奈特制，故 Pinsker 常数为 $\frac{1}{2}$，对应卷五比特制下的 $\frac{\ln 2}{2}$）；第~15 章的 Hoeffding 引理与 McDiarmid 有界差分不等式则是 Rademacher 与 PAC--Bayes 有限样本高概率界的直接基石。
   \item \textbf{统计推断接口}：第~18 章给出的样本均值 $O(\sigma^2 d/n)$ 与高维 Lasso $O(\sigma^2 s\log d/n)$ 上界，在本章经由 Assouad 与 Fano 方法被证明在极小极大意义下阶数不可改进；而第~17 章的 $\Wass_1$ 对偶与总变差、KL 散度共同构成了概率分布度量谱系。
   \item \textbf{深度学习接口}：本章警示盒指出的一致收敛在过参数化插值区的崩塌，正是下一章（第~20 章）转向神经切线核（NTK）、隐式偏置、双下降与良性过拟合分析的直接动因。
 \end{enumerate}

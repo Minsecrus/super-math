@@ -30,19 +30,11 @@
 一个满秩格到底必然包含多短的非零向量？体积鸽笼原理给出了无条件几何上界。
 
 \begin{theorem}[Minkowski 凸体定理]\label{thm:ch20-minkowski}\idxtarget{idx:ch20-minkowski-theorem}
-设 $\Lambda\subset\R^n$ 为满秩格，$K\subset\R^n$ 为关于原点中心对称（$x\in K\implies -x\in K$）的有界凸可测体。若 $\Vol(K) > 2^n \det(\Lambda)$，则 $K$ 中必包含至少一个非零格向量 $v\in\Lambda\setminus\{0\}$。（若 $K$ 紧致，条件可放宽至 $\Vol(K)\ge 2^n\det(\Lambda)$。）
+设 $\Lambda\subset\R^n$ 为满秩格，$K\subset\R^n$ 为关于原点中心对称（$x\in K\implies -x\in K$）的凸可测体。若 $\Vol(K) > 2^n \det(\Lambda)$，则 $K$ 中必包含至少一个非零格向量 $v\in\Lambda\setminus\{0\}$。（若 $K$ 紧致，条件可放宽至 $\Vol(K)\ge 2^n\det(\Lambda)$。）
 \end{theorem}
 
 \begin{proof}
-考虑半尺度凸体 $S := \frac{1}{2} K = \{x/2 : x\in K\}$，其体积为 $\Vol(S) = 2^{-n}\Vol(K) > \det(\Lambda)$。固定 $\Lambda$ 的任一基 $B$，则所有格平移基本平行体 $\{\mathcal{P}(B)+w\}_{w\in\Lambda}$ 构成 $\R^n$ 的两两不相交剖分。由此把 $S$ 切分为不相交片块 $S_w := S\cap (\mathcal{P}(B)+w)$，并将每块平移回原点基本域记为 $T_w := S_w - w \subseteq \mathcal{P}(B)$。由体积的平移不变性与可数可加性，
-\[
-  \sum_{w\in\Lambda} \Vol(T_w) = \sum_{w\in\Lambda} \Vol(S_w) = \Vol(S) > \det(\Lambda) = \Vol(\mathcal{P}(B)).
-\]
-如果所有 $T_w$ 在 $\mathcal{P}(B)$ 中两两不相交，其总体积必不超过 $\Vol(\mathcal{P}(B))$，矛盾！因此必存在两个不同格点 $w_1\neq w_2\in\Lambda$ 使 $T_{w_1}\cap T_{w_2}\neq\emptyset$。取公共点 $p\in T_{w_1}\cap T_{w_2}$，则 $x_1 := p+w_1\in S$ 且 $x_2 := p+w_2\in S$，二者满足 $x_1 - x_2 = w_1 - w_2 \in \Lambda\setminus\{0\}$。由 $x_1, x_2\in \frac{1}{2}K$ 知 $2x_1, 2x_2\in K$；由中心对称性 $-2x_2\in K$；最后由凸性，其中点
-\[
-  v := x_1 - x_2 = \frac{1}{2}(2x_1) + \frac{1}{2}(-2x_2) \in K \cap (\Lambda\setminus\{0\}),
-\]
-证毕。
+完整证明（以半尺度集 $\frac{1}{2}K$ 在基本域 $\mathcal{P}(B)$ 中的体积鸽笼原理建立严格不等式情形，再对紧致集取缩放族 $(1+\varepsilon)K$ 并利用格的离散有限性取 $\varepsilon\to 0^+$ 得到紧致等号情形）直接调用卷三·第~11 章（定理~11.22，含无界开/严格与紧致等号两种情形）。在本章后续的格最短向量与逐次极小值估计中，仅需将定理分别特化于中心对称 $\ell_\infty$ 闭超立方体 $[-r,r]^n$（推论~\ref{cor:ch20-minkowski-first}）与 $\ell_2$ 欧氏闭球 $\overline{B}_2(0,R)$（习题~\ref{ex:ch20-2}）。
 \end{proof}
 
 \begin{corollary}[Minkowski 第一定理]\label{cor:ch20-minkowski-first}
@@ -524,7 +516,7 @@ GSW dec(1^4)=1, NAND(1,1)=0
 至此，《超级计算理论》二十章由离散组合、逻辑极限、复杂度层级、量子计算一路抵达代数算法、纠错码、零知识证明与格密码，形成首尾闭环的完整知识网：
 \begin{enumerate}
   \item \textbf{卷内四章协同（第~17--20 章）}：第~17 章的有限域负包裹 NTT 为本章 Ring-LWE 与全同态加密提供 $O(n\log n)$ 环乘法引擎；第~18 章的编码距离与有界译码思想在格中化身为最近向量（CVP）与 LWE 译码；第~19 章的 IND-CPA 混合归约与模拟证明框架则直接护航 Regev 与 GSW 的后量子语义安全。
-  \item \textbf{与第三卷、第六卷的跨卷对照}：格的 Gram 矩阵行列式与幺模等价源自卷三·第~1 与第~11 章线性代数和整环模论；Gram--Schmidt 正交化与 QR 分解在卷六·第~2 章中允许任意连续正交变换，而格算法将其严格锁入离散群 $\mathrm{GL}_n(\Z)$，正因“离散整系数约束”，连续空间平凡的正交化骤然升格为计算困难的 SVP/CVP。
+  \item \textbf{与第三卷、第六卷的跨卷对照}：格的 Gram 矩阵行列式与幺模等价源自卷三·第~1 章线性代数与卷三·第~5 章整环模论（并呼应卷三·第~11 章理想格与 Minkowski 界）；Gram--Schmidt 正交化与 QR 分解在卷六·第~2 章中允许任意连续正交变换，而格算法将其严格锁入离散群 $\mathrm{GL}_n(\Z)$，正因“离散整系数约束”，连续空间平凡的正交化骤然升格为计算困难的 SVP/CVP。
   \item \textbf{前沿延展视野}：把本章 LWE/GSW 与第~19 章零知识证明融合，即催生基于格的后量子零知识证明与不可区分混淆（iO）前沿，连接起现代计算复杂性、代数几何与密码工程的最高峰。
 \end{enumerate}
 \end{masterbox}

@@ -151,7 +151,7 @@ Weierstrass 分解中的指数因子 $e^{g(z)}$ 增长速度不受限制。若�
   \end{align*}
   沿正实轴割缝的钥匙孔围道（内圆绕 $0$，外圆半径 $R\to\infty$）对 $y^{s-1}/(1+y)$ 用留数定理，内部仅有 $y = e^{i\pi}$ 处单极点，得 $(1 - e^{2\pi i s})\int_0^\infty \frac{y^{s-1}}{1+y}\,\dd y = 2\pi i\, e^{i\pi(s-1)} = -2\pi i\, e^{i\pi s}$，整理即得 $\frac{\pi}{\sin(\pi s)}$。再由唯一性定理延拓至全平面 $\C \setminus \Z$。由公式右端恒非零即知 $\Gamma(s)$ 处处非零，从而 $1/\Gamma(s)$ 为整函数。
 
-  (3) 实轴 $s = x \to +\infty$ 处令 $t = x + \sqrt{x}\,u$，则 $\Gamma(x+1) = x^{x+1/2} e^{-x} \int_{-\sqrt{x}}^\infty \bigl(1+\frac{u}{\sqrt{x}}\bigr)^x e^{-\sqrt{x}\,u}\,\dd u \to x^{x+1/2} e^{-x} \int_{-\infty}^\infty e^{-u^2/2}\,\dd u = \sqrt{2\pi}\,x^{x+1/2} e^{-x}$；复扇形域上的渐近由 Hankel 围道与鞍点法（衔卷五·第~2 章解析组合学）导出。
+  (3) 实轴 $s = x \to +\infty$ 处令 $t = x + \sqrt{x}\,u$，则 $\Gamma(x+1) = x^{x+1/2} e^{-x} \int_{-\sqrt{x}}^\infty \bigl(1+\frac{u}{\sqrt{x}}\bigr)^x e^{-\sqrt{x}\,u}\,\dd u \to x^{x+1/2} e^{-x} \int_{-\infty}^\infty e^{-u^2/2}\,\dd u = \sqrt{2\pi}\,x^{x+1/2} e^{-x}$；一般复扇形域 $|\arg s| \le \pi - \delta$ 上的渐近可由围道变形的鞍点法（或结合 (2) 所得的 Hankel 围道表示 $\frac{1}{\Gamma(s)} = \frac{1}{2\pi i}\int_{\mathcal{H}} (-t)^{-s} e^{-t}\,\dd t$）导出，而卷五·第~2 章将应用 $\Gamma$ 函数的这一 Hankel 围道表示开展奇点迁移渐近分析。
 \end{proof}
 
 \subsection{Riemann \texorpdfstring{$\zeta(s)$}{zeta(s)}：Euler 乘积、解析延拓与函数方程}

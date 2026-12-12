@@ -103,7 +103,7 @@ $$
 
 **证明.** (1) ${\mathfrak{m}}(M/N) = M/N$ 且 $M/N$ 有限生成，由定理得 $M/N = 0$。(2) 令 $N = \sum_i Am_i$，“像张成 $M/{\mathfrak{m}} M$”等价于 $M = N + {\mathfrak{m}} M$。极小生成元组的像若线性相关，可去掉其中一个而仍张成 $M/{\mathfrak{m}} M$，由 (1) 仍生成 $M$，与极小性矛盾；故其像是一组基。 $\blacksquare$
 
-有限生成的假设不可省：${\mathbb{Z}}_{(p)}$-模 ${\mathbb{Q}}$ 满足 $p{\mathbb{Q}} = {\mathbb{Q}}$，且 $p{\mathbb{Z}}_{(p)} = \operatorname{Jac}({\mathbb{Z}}_{(p)})$，但 ${\mathbb{Q}} \neq 0$。
+第 4 章定理 4.12 对一般非交换环已用极小生成元法证明了定理 9.8(2) 与推论 9.9（此处 $\operatorname{Jac}(A)$ 即第 4 章记作 $J(A)$ 的 Jacobson 根）；本节的行列式技巧在交换情形额外给出了不要求 $I \subseteq \operatorname{Jac}(A)$ 的结论 (1)。有限生成的假设不可省：${\mathbb{Z}}_{(p)}$-模 ${\mathbb{Q}}$ 满足 $p{\mathbb{Q}} = {\mathbb{Q}}$，且 $p{\mathbb{Z}}_{(p)} = \operatorname{Jac}({\mathbb{Z}}_{(p)})$，但 ${\mathbb{Q}} \neq 0$。
 
 ### 9.1.3 Noether 环与 Hilbert 基定理
 

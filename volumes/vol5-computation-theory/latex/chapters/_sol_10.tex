@@ -1,7 +1,7 @@
 % ============================================================================
 % 第 10 章习题全解
 % ============================================================================
-\section*{第~10 章\texorpdfstring{\quad}{ }一阶逻辑、证明论与不完备定理}
+\section*{第~10 章\texorpdfstring{\quad}{ }一阶逻辑、证明论、SMT 与 G\"odel 不完备定理}
 
 \begin{solution}[\ref{ex:ch10-1}]
 语义蕴含 $\Gamma\models\varphi$ 等价于句子集 $\Gamma\cup\{\neg\varphi\}$ 不存在任何模型（因不存在同时满足 $\Gamma$ 与 $\neg\varphi$ 的结构）。由推论~\ref{cor:ch10-compactness-ls}(1)（紧致性定理）的逆否形式，必存在 $\Gamma\cup\{\neg\varphi\}$ 的某个有限子集不可满足。取该有限子集删去 $\neg\varphi$ 后剩余的部分记为有限集 $\Gamma_0\subseteq\Gamma$，则 $\Gamma_0\cup\{\neg\varphi\}$ 仍不可满足，此即等价于 $\Gamma_0\models\varphi$。

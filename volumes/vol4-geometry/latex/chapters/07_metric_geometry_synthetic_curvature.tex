@@ -185,7 +185,7 @@ d\bigl(H(x,t), H(y,s)\bigr)
 \end{enumerate}
 \end{definition}
 
-定义 \eqref{eq:ch7-dgh-def} 涉及遍历所有外部环境空间 $Z$，难以直接计算。下面借助纯内蕴的\term{对应关系}给出精确等价公式。
+定义式~\eqref{eq:ch7-dgh-def} 涉及遍历所有外部环境空间 $Z$，难以直接计算。下面借助纯内蕴的\term{对应关系}给出精确等价公式。
 
 \begin{definition}[对应关系与失真度]\label{def:ch7-correspondence}
 \idxtarget{idx:ch7-correspondence}%
@@ -326,7 +326,7 @@ W_2(\mu_0, \mu_1)
 其中 $\Pi(\mu_0,\mu_1)$ 为全体边际分别为 $\mu_0, \mu_1$ 的耦合（传输计划）$\pi \in \mathcal{P}(X \times X)$。
 \end{definition}
 
-当 $(X, d)$ 紧时，记 $\mathcal{P}_2(X) := (\mathcal{P}(X), W_2)$，其拓扑恰为弱-$*$ 拓扑，且 $\mathcal{P}_2(X)$ 本身仍是紧测地空间：记 $\Gamma$ 为 $X$ 上全体常速极小测地线 $\gamma\colon [0,1]\to X$ 组成的紧空间，$e_t(\gamma) := \gamma(t)$ 为求值映射。任一 $\mathcal{P}_2(X)$ 中的常速极小测地线 $\{\mu_t\}_{t\in[0,1]}$ 均可表示为\term{位移插值}（displacement interpolation）：存在 $\Gamma$ 上的概率测度 $\Pi$（\term{最优动态传输计划}），使得 $(e_0, e_1)_*\Pi$ 达到 \eqref{eq:ch7-w2-def} 的最小值，且 $\mu_t = (e_t)_*\Pi$。在光滑紧黎曼流形上，若 $\mu_0 \ll \dd\Vol_g$，则由 Brenier--McCann 定理，最优传输由某个 $(d^2/2)$-凹势函数 $\varphi$ 的梯度映射 $F_t(x) = \exp_x(-t\nabla\varphi(x))$ 唯一实现，即 $\mu_t = (F_t)_*\mu_0$。
+当 $(X, d)$ 紧时，记 $\mathcal{P}_2(X) := (\mathcal{P}(X), W_2)$，其拓扑恰为弱-$*$ 拓扑，且 $\mathcal{P}_2(X)$ 本身仍是紧测地空间：记 $\Gamma$ 为 $X$ 上全体常速极小测地线 $\gamma\colon [0,1]\to X$ 组成的紧空间，$e_t(\gamma) := \gamma(t)$ 为求值映射。任一 $\mathcal{P}_2(X)$ 中的常速极小测地线 $\{\mu_t\}_{t\in[0,1]}$ 均可表示为\term{位移插值}（displacement interpolation）：存在 $\Gamma$ 上的概率测度 $\Pi$（\term{最优动态传输计划}），使得 $(e_0, e_1)_*\Pi$ 达到 \eqref{eq:ch7-w2-def} 的最小值，且 $\mu_t = (e_t)_*\Pi$。在光滑紧黎曼流形上，若 $\mu_0 \ll \dd\Vol_g$，则由 Brenier--McCann 定理，最优传输由某个 $(d^2/2)$-凹势函数 $\varphi$ 的梯度映射 $F_t(x) = \exp_x(-t\nabla\varphi(x))$ 唯一实现，即 $\mu_t = (F_t)_*\mu_0$（在欧氏情形下，本节的 $(d^2/2)$-凹势 $\varphi$ 与卷六·第~17 章的凸势 $\phi$ 满足 $\phi(x)=\frac{1}{2}|x|^2-\varphi(x)$）。
 
 \begin{definition}[Boltzmann 熵与 $\CD(K,\infty)$ 条件]\label{def:ch7-cd-inf}
 设 $(X, d, \mathfrak{m})$ 为紧度量测度空间。对 $\mu \in \mathcal{P}_2(X)$ 作 Lebesgue 分解 $\mu = \rho\mathfrak{m} + \mu^s$，定义\term{相对 Boltzmann 熵泛函}

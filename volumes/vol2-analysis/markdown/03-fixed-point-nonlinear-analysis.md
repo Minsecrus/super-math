@@ -8,7 +8,7 @@
 
 ## 3.1 Banach 压缩映射、Picard–Lindelöf 与 Schauder 不动点
 
-### 3.4.1 Banach 压缩映射原理与定量误差界
+### 3.1.1 Banach 压缩映射原理与定量误差界
 
 > [!NOTE] 定义 3.1（压缩映射）
 > 设 $(X, d)$ 为度量空间。映射 $T : X \to X$ 称为**压缩映射（contraction）**，若存在常数 $q \in [0, 1)$ 使得对一切 $x, y \in X$ 均有
@@ -38,7 +38,7 @@ $$
 > [!WARNING] 仅满足 $d(Tx, Ty) < d(x, y)$ 不足以保证不动点存在
 > 压缩常数 $q$ 必须**严格一致地小于 $1$**。考察完备空间 $X = [0, +\infty)$ 上的光滑映射 $T(x) = \sqrt{x^2 + 1}$（或 $\mathbb{R}$ 上的 $T(x) = x + (1+e^x)^{-1}$）：对一切 $x \neq y$，由微分中值定理存在 $\xi$ 使 $|Tx - Ty| = |T'(\xi)|\,|x - y| = \frac{\xi}{\sqrt{\xi^2+1}}|x - y| < |x - y|$，然而 $\sqrt{x^2+1} > x$ 恒成立，**无任何不动点**。原因在于当 $x \to +\infty$ 时局部收缩率 $T'(x) \to 1$，且空间非紧（若 $X$ 紧致，则可由连续函数 $x \mapsto d(x, Tx)$ 取达最小值补救）。
 
-### 3.4.2 Picard–Lindelöf 常微分方程适定性与 Bielecki 加权范数
+### 3.1.2 Picard–Lindelöf 常微分方程适定性与 Bielecki 加权范数
 
 > [!IMPORTANT] 定理 3.3（Picard–Lindelöf 局部存在唯一性定理）
 > 设矩形区域 $R = [t_0 - a, t_0 + a] \times \overline{B}_r(u_0) \subset \mathbb{R} \times \mathbb{R}^d$，$f : R \to \mathbb{R}^d$ 连续，存在常数 $L \ge 0$ 与 $M > 0$ 使 $f$ 关于第二变量满足一致 Lipschitz 条件与有界条件：
@@ -89,7 +89,7 @@ $$
 > **注 3.4（无 Lipschitz 条件时的 Peano 非唯一性反例）**：
   若仅假设 $f$ 连续，Peano 定理（借助第 2 章 Arzelà–Ascoli 或下方 Schauder 定理）仍保证局部解存在，但**唯一性不再成立**。例如 $u' = 2\sqrt{|u|},\; u(0) = 0$ 除平凡解 $u \equiv 0$ 外，对任意滞后时刻 $c \ge 0$ 均有连续可微解 $u_c(t) = (t - c)^2\,\mathbf{1}_{t \ge c}$。
 
-### 3.4.3 Schauder 与 Leray–Schauder 不动点定理
+### 3.1.3 Schauder 与 Leray–Schauder 不动点定理
 
 当算子 $T$ 不再压缩距离，我们转向拓扑与紧致性。卷一·定理 3.3 用基本群 $\pi_1$ 的函子性证明了二维 Brouwer 不动点定理。一般维数下，闭单位球 $D^n$ 的光滑自映射必有不动点（见卷四·习题 1.4(b) 及其解答）。对连续自映射 $T$，取多项式映射 $P_j$ 使 $\|P_j-T\|_\infty\le 1/j$，则 $P_j/(1+1/j)$ 是光滑自映射且一致趋于 $T$。由紧性，各近似映射的不动点有收敛子列，其极限即为 $T$ 的不动点。对任一非空紧凸集，可先取包住它的闭球，再将自映射与到该集的最近点投影复合，便归结到闭球情形。Schauder 用有限维逼近将这一结论推广到 Banach 空间。
 
@@ -118,7 +118,7 @@ $$
 > 1. 集合 $\mathcal{S} \coloneqq \{x \in X \mid \exists \lambda \in [0, 1],\; x = \lambda K(x)\}$ 无界；
 > 2. $K$ 至少存在一个不动点 $x^* = K(x^*)$。
 
- 换言之，只要对 $\mathcal{S}$ 建立一致先验估计 $\|x\| \le M$，即可推出非线性方程 $x = K(x)$ 存在解。我们在第 16–17 章求解拟线性椭圆 PDE 时将频繁使用这一方法。
+ 换言之，只要对 $\mathcal{S}$ 建立一致先验估计 $\|x\| \le M$，即可推出非线性方程 $x = K(x)$ 存在解。这一紧算子一致先验界方法是拟线性椭圆 PDE 与非线性边值问题存在性理论的核心工具；本卷第 15–17 章将进一步从变分法、线性椭圆正则性与非线性色散/守恒律等路径展开 PDE 存在性理论。
 
 ## 3.2 Banach 空间中的 Fréchet 微分与高阶变分
 
@@ -207,7 +207,7 @@ $$
 > 2. $\mathrm{GL}(X, Y)$ 是 $\mathcal{B}(X, Y)$ 中的开集：若 $A \in \mathrm{GL}(X, Y)$ 且 $\|H\| < \|A^{-1}\|^{-1}$，则 $A + H \in \mathrm{GL}(X, Y)$，且求逆映射 $\mathrm{Inv} : A \mapsto A^{-1}$ 在 $\mathrm{GL}(X, Y)$ 上连续（事实上 $C^\infty$，导数为 $D(\mathrm{Inv})(A)[H] = -A^{-1} H A^{-1}$）。
 
 **证明.** (1) 因 $\sum_{k=0}^\infty \|B^k\| \le \sum_{k=0}^\infty \|B\|^k = (1-\|B\|)^{-1} < \infty$，完备空间 $\mathcal{B}(X, X)$ 中绝对收敛级数必收敛于某算子 $S$。直接乘开 $(I - B)\sum_{k=0}^N B^k = I - B^{N+1} \to I$，左右皆同，故 $S = (I - B)^{-1}$。
-  (2) 写 $A + H = A(I + A^{-1}H)$。因 $\|{-A^{-1}H}\| \le \|A^{-1}\|\,\|H\| < 1$，由 (1) 知 $I + A^{-1}H$ 可逆，故 $(A+H)^{-1} = (I + A^{-1}H)^{-1} A^{-1} = A^{-1} - A^{-1} H A^{-1} + O(\|H\|^2)$，同时给出连续性与 Fréchet 导数。 $\blacksquare$
+  (2) 写 $A + H = A(I + A^{-1}H)$。因 $\|{-A^{-1}H}\| \le \|A^{-1}\|\,\|H\| < 1$，由 (1) 知 $I + A^{-1}H$ 可逆，故 $(A+H)^{-1} = (I + A^{-1}H)^{-1} A^{-1} = A^{-1} - A^{-1} H A^{-1} + O(\|H\|^2)$，同时给出连续性与 Fréchet 导数。（本引理的有限维矩阵扰动版本与条件数分析见卷六·第 1–2 章。） $\blacksquare$
 
 > [!IMPORTANT] 定理 3.11（Banach 空间反函数定理）
 > 设 $X, Y$ 为 Banach 空间，$U \subseteq X$ 为开集，$F \in C^1(U, Y)$。若在 $x_0 \in U$ 处导数 $A \coloneqq DF(x_0) \in \mathrm{GL}(X, Y)$，则存在开邻域 $V \ni x_0$（$V \subseteq U$）与开邻域 $W \ni y_0 \coloneqq F(x_0)$，使得 $F|_V : V \to W$ 是 $C^1$ 微分同胚（双射且逆映射 $F^{-1} \in C^1(W, V)$），并满足
@@ -295,7 +295,7 @@ $$
 > (\psi \circ F \circ \varphi^{-1})(u_1, \dots, u_n) = (u_1, \dots, u_r, 0, \dots, 0).
 > $$
 
- **证明要点**：不妨设 $x_0 = 0,\, F(0) = 0$ 且 $DF(0)$ 左上 $r \times r$ 子块可逆。将坐标拆分 $x = (x', x'') \in \mathbb{R}^r \times \mathbb{R}^{n-r}$、$F = (F', F'') \in \mathbb{R}^r \times \mathbb{R}^{m-r}$。先对 $(x', x'') \mapsto (F'(x', x''), x'')$ 应用反函数定理将其拉直为 $\widetilde{F}(u', u'') = (u', h(u', u''))$。由于 $\operatorname{rank} D\widetilde{F} \equiv r$ 而左上块已是 $I_r$，迫使 $\frac{\partial h}{\partial u''} \equiv 0$，即在凸邻域上 $h$ 仅依赖 $u'$。最后令 $\psi(y', y'') = (y', y'' - h(y'))$ 即消去 $h$。此定理是卷四·第 1 章浸入、淹没与正则子流形理论的直接分析地基。
+ **证明要点**：不妨设 $x_0 = 0,\, F(0) = 0$ 且 $DF(0)$ 左上 $r \times r$ 子块可逆。将坐标拆分 $x = (x', x'') \in \mathbb{R}^r \times \mathbb{R}^{n-r}$、$F = (F', F'') \in \mathbb{R}^r \times \mathbb{R}^{m-r}$。先对 $(x', x'') \mapsto (F'(x', x''), x'')$ 应用反函数定理将其拉直为 $\widetilde{F}(u', u'') = (u', h(u', u''))$。由于 $\operatorname{rank} D\widetilde{F} \equiv r$ 而左上块已是 $I_r$，迫使 $\frac{\partial h}{\partial u''} \equiv 0$，即在凸邻域上 $h$ 仅依赖 $u'$。最后令 $\psi(y', y'') = (y', y'' - h(y'))$ 即消去 $h$。此定理的流形光滑版本（浸入、淹没与正则子流形理论）详见卷四·第 1 章。
 
 ## 3.4 数值镜像：不动点收缩率与 Newton–Kantorovich 收敛域
 

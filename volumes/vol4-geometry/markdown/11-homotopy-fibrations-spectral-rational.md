@@ -11,12 +11,11 @@
 > 1. 对带基点空间 $(X,x_0)$ 与 $n\ge 1$，定义第 $n$ **同伦群** $\pi_n(X,x_0)$ 为连续映射对 $f:(I^n,\partial I^n)\to(X,x_0)$ 在保持 $\partial I^n\mapsto x_0$ 的同伦下的等价类集合；等价地，压扁 $\partial I^n$ 得 $\pi_n(X,x_0)=[(S^n,s_0),(X,x_0)]_*$。当 $n=0$ 时，$\pi_0(X,x_0)$ 为道路连通分支的带基点集。群加法定义为沿第一坐标拼接：
 >
 > $$
->
->     (f+g)(s_1,\dots,s_n)=
+> (f+g)(s_1,\dots,s_n)=
 >     \begin{cases}
 >       f(2s_1,s_2,\dots,s_n), & s_1\in[0,\tfrac{1}{2}],\\
 >       g(2s_1-1,s_2,\dots,s_n), & s_1\in[\tfrac{1}{2},1].
->     \end{cases}
+>     \end{cases} \tag{11.1}
 > $$
 >
 >   在球面视角下，$f+g$ 恰为压扁赤道映射 $c:S^n\to S^n\vee S^n$ 与 $f\vee g:S^n\vee S^n\to X$ 的复合。
@@ -30,23 +29,7 @@
 > 1. 任意道路 $\gamma:I\to X$（从 $x_0$ 到 $x_1$）诱导群同构 $\beta_\gamma:\pi_n(X,x_1)\xrightarrow{\sim}\pi_n(X,x_0)$，特别地 $\pi_1(X,x_0)$ 以自同构作用在 $\pi_n(X,x_0)$ 上，使之成为 ${\mathbb{Z}}[\pi_1(X,x_0)]$-模。
 > 2. 覆叠投影 $p:(\tilde X,\tilde x_0)\to(X,x_0)$ 对一切 $n\ge 2$ 诱导群同构 $p_*:\pi_n(\tilde X,\tilde x_0)\xrightarrow{\sim}\pi_n(X,x_0)$。
 
-**证明.** 设 $n\ge 2$。除沿 $s_1$ 拼接的运算 $+_1$（式 (定义 11.1)）外，沿 $s_2$ 拼接定义第二二元运算 $+_2$：
-
-$$
-(f+_2 g)(s_1,s_2,\dots,s_n)=
-  \begin{cases}
-    f(s_1,2s_2,\dots,s_n), & s_2\in[0,\tfrac{1}{2}],\\
-    g(s_1,2s_2-1,\dots,s_n), & s_2\in[\tfrac{1}{2},1].
-  \end{cases}
-$$
-
-常值映射 $e(s)\equiv x_0$ 同为 $+_1$ 与 $+_2$ 的双侧单位元。将正方形 $[0,1]^2$（前两坐标）等分为四个象限，直接核对逐点定义即得交换律（interchange law）：
-
-$$
-(f+_1 g)+_2(h+_1 k)=(f+_2 h)+_1(g+_2 k).
-$$
-
-先令 $g=h=e$ 得 $f+_2 k=(f+_1 e)+_2(e+_1 k)=(f+_2 e)+_1(e+_2 k)=f+_1 k$，故两运算重合（记为 $+$）；再令 $f=k=e$ 得 $g+h=(e+g)+(h+e)=(e+h)+(g+e)=h+g$，故 $\pi_n(X,x_0)$ 阿贝尔。（几何上，这等价于将 $f,g$ 的支撑缩入 $I^n$ 中两个不相交小立方体，借第二坐标绕行互换位置后再扩张。）
+**证明.** 设 $n\ge 2$。除沿 $s_1$ 拼接的运算 $+_1$（式 (11.1)）外，沿 $s_2$ 拼接定义第二二元运算 $+_2$，常值映射 $e(s)\equiv x_0$ 同为两者的双侧单位元。将正方形 $[0,1]^2$（前两坐标）等分为四个象限，直接核对逐点定义即得互换律 $(f+_1 g)+_2(h+_1 k)=(f+_2 h)+_1(g+_2 k)$。由此直接调用卷一·第 18 章（定理 18.2）的 Eckmann–Hilton 论证，立知 $+_1$ 与 $+_2$ 重合并满足交换律，故 $\pi_n(X,x_0)$ 为阿贝尔群。（几何上，这等价于将 $f,g$ 的支撑缩入 $I^n$ 中两个不相交小立方体，借第二坐标绕行互换位置后再扩张。）
 
 (1) 将 $f:(I^n,\partial I^n)\to(X,x_1)$ 缩入同心小立方体，在内外立方体之间的径向壳层填入 $\gamma$，得 $\gamma\cdot f:(I^n,\partial I^n)\to(X,x_0)$。沿 $s_1$ 切除中间对称带易验证 $\gamma\cdot(f+g)\simeq\gamma\cdot f+\gamma\cdot g$，且 $(\gamma\eta)\cdot f\simeq\gamma\cdot(\eta\cdot f)$，$1\cdot f\simeq f$，故 $\beta_\gamma$ 为同构。
 
@@ -58,10 +41,9 @@ $$
 
 $$
 \begin{gathered}
-
-  \cdots\to\pi_n(A,x_0)\xrightarrow{i_*}\pi_n(X,x_0)\xrightarrow{j_*}\pi_n(X,A,x_0)\\
+\cdots\to\pi_n(A,x_0)\xrightarrow{i_*}\pi_n(X,x_0)\xrightarrow{j_*}\pi_n(X,A,x_0)\\
   \xrightarrow{\partial}\pi_{n-1}(A,x_0)\to\cdots\to\pi_0(X,x_0).
-\end{gathered}
+\end{gathered} \tag{11.2}
 $$
 
 其正合性直接由压缩判准验证：$\operatorname{ker} j_*=\operatorname{im} i_*$（在 $(X,A)$ 中零伦等价于相对 $\partial I^n$ 压入 $A$）；$\operatorname{ker}\partial=\operatorname{im} j_*$（$f|_{I^{n-1}}$ 在 $A$ 中零伦时将零伦贴附于 $I^{n-1}$ 侧面即得 $(I^n,\partial I^n)\to(X,x_0)$）；$\operatorname{ker} i_*=\operatorname{im}\partial$（$f:I^{n-1}\to A$ 在 $X$ 中的零伦 $I^{n-1}\times I\to X$ 本身即给出相对元）。
@@ -83,14 +65,13 @@ $$
 > p_*:\pi_n(E,F,x_0)\xrightarrow{\;\sim\;}\pi_n(B,b_0)
 > $$
 >
-> 是双射（$n\ge 2$ 时为群同构）。代入式 (定理 11.2) 得**纤维化同伦长正合列**：
+> 是双射（$n\ge 2$ 时为群同构）。代入式 (11.2) 得**纤维化同伦长正合列**：
 >
 > $$
 > \begin{gathered}
->
->   \cdots\to\pi_n(F,x_0)\xrightarrow{i_*}\pi_n(E,x_0)\xrightarrow{p_*}\pi_n(B,b_0)\\
+> \cdots\to\pi_n(F,x_0)\xrightarrow{i_*}\pi_n(E,x_0)\xrightarrow{p_*}\pi_n(B,b_0)\\
 >   \xrightarrow{\partial}\pi_{n-1}(F,x_0)\to\cdots\to\pi_0(E,x_0)\to\pi_0(B,b_0)
-> \end{gathered}
+> \end{gathered} \tag{11.3}
 > $$
 >
 > （当 $B$ 道路连通时右端 $\pi_0(E)\to\pi_0(B)$ 满射）。
@@ -101,15 +82,14 @@ $$
 
 **单射性**：设 $\tilde f_0,\tilde f_1:(I^n,\partial I^n,J^{n-1})\to(E,F,x_0)$ 满足 $p\circ\tilde f_0\simeq p\circ\tilde f_1$，记同伦为 $H:I^n\times I\to B$（保持 $\partial I^n\times I\mapsto b_0$）。记立方体 $I^n\times I$ 的三面之并 $K=I^n\times\{0,1\}\cup J^{n-1}\times I$，易见 $(I^n\times I,K)\cong(I^n\times I,I^n\times\{0\})$。在 $K$ 上已有相容提升 $\tilde g:K\to E$（在底顶两面取 $\tilde f_0,\tilde f_1$，在 $J^{n-1}\times I$ 上取常值 $x_0$）。应用 HLP 将 $H$ 提升为 $\tilde H:I^n\times I\to E$ 使 $\tilde H|_K=\tilde g$ 且 $p\circ\tilde H=H$。于是对一切 $t\in I$，有 $p(\tilde H(\partial I^n\times\{t\}))=H(\partial I^n\times\{t\})=\{b_0\}$，故 $\tilde H(\partial I^n\times\{t\})\subseteq F$ 且 $\tilde H(J^{n-1}\times\{t\})=x_0$，即 $\tilde H$ 正是 $\tilde f_0$ 到 $\tilde f_1$ 的相对同伦！
 
-将同构 $p_*^{-1}$ 代入空间对 $(E,F,x_0)$ 的长正合列 (定理 11.2)，边界同态 $\partial:\pi_n(B,b_0)\to\pi_{n-1}(F,x_0)$ 恰为限制 $\partial_{\mathrm{pair}}\circ p_*^{-1}$，全列正合性立得。 $\blacksquare$
+将同构 $p_*^{-1}$ 代入空间对 $(E,F,x_0)$ 的长正合列 (11.2)，边界同态 $\partial:\pi_n(B,b_0)\to\pi_{n-1}(F,x_0)$ 恰为限制 $\partial_{\mathrm{pair}}\circ p_*^{-1}$，全列正合性立得。 $\blacksquare$
 
 #### 例 11.5（Hopf 纤维化与 $\pi_3(S^2)\cong{\mathbb{Z}}$）
 
 将单位 $3$-球面写为 $S^3=\{(z_1,z_2)\in{\mathbb{C}}^2:|z_1|^2+|z_2|^2=1\}$。群 $S^1=\{e^{i\theta}\}$ 通过 $(z_1,z_2)\mapsto(e^{i\theta}z_1,e^{i\theta}z_2)$ 自由光滑作用在 $S^3$ 上，商空间为 ${\mathbb{CP}}^1\cong S^2$，投影显式写为**Hopf 映射** $\eta:S^3\to S^2\subset{\mathbb{R}}^3$：
 
 $$
-
-  \eta(z_1,z_2)=\bigl(2\operatorname{Re}(z_1\bar z_2),\; 2\operatorname{Im}(z_1\bar z_2),\; |z_1|^2-|z_2|^2\bigr).
+\eta(z_1,z_2)=\bigl(2\operatorname{Re}(z_1\bar z_2),\; 2\operatorname{Im}(z_1\bar z_2),\; |z_1|^2-|z_2|^2\bigr). \tag{11.4}
 $$
 
 这是主 $S^1$-丛 $S^1\hookrightarrow S^3\xrightarrow{\eta} S^2$。应用定理 11.4 并代入 $\pi_k(S^1)=0$（$k\ge 2$）与 $\pi_1(S^1)\cong{\mathbb{Z}}$：
@@ -128,7 +108,7 @@ $$
 
 **证明.** 核心引理（**压缩引理**）：设 $(K,L)$ 为 CW 对，$(Z,B)$ 为任意空间对（$B\ne\emptyset$），且对 $K\setminus L$ 中出现的每个胞腔维数 $k$ 均有 $\pi_k(Z,B,b)=0$（$\forall b\in B$；$k=0$ 指 $(Z,B)$ 为 $0$-连通）。则任意映射 $g:(K,L)\to(Z,B)$ 相对 $L$ 同伦于映入 $B$ 的映射。其证明沿骨架 $K^k$ 归纳：假设 $g$ 已将 $K^{k-1}\cup L$ 映入 $B$，对每个 $k$-胞腔 $e^k_\alpha\subseteq K\setminus L$，特征映射 $g\circ\Phi_\alpha:(D^k,\partial D^k)\to(Z,B)$ 因 $\pi_k(Z,B)=0$ 可相对 $\partial D^k$ 同伦压入 $B$；拼合全部 $k$-胞腔并由 CW 对的同伦扩张性质（HEP）延拓至全空间 $K$。将第 $k$ 步同伦安排在时间区间 $[1-2^{-k},1-2^{-k-1}]$ 上，因每个有限骨架仅动有限次，按弱拓扑定义出全局同伦 $g_t$ 使 $g_1(K)\subseteq B$。
 
-现证 Whitehead 定理：先用胞腔逼近将 $f:X\to Y$ 同伦变形为胞腔映射，故其映射柱 $M_f=(X\times I\sqcup Y)/(x,1)\sim f(x)$ 构成 CW 复形，包含 $i:X=X\times\{0\}\hookrightarrow M_f$ 为子复形包含，且 $Y$ 是 $M_f$ 的强形变收缩核（故 $f$ 同伦等价当且仅当 $i$ 同伦等价）。因 $f_*=r_*\circ i_*$ 在所有同伦群上同构，$i_*:\pi_n(X)\xrightarrow{\sim}\pi_n(M_f)$ 对一切 $n\ge 0$ 同构。由空间对 $(M_f,X)$ 的同伦长正合列 (定理 11.2)，得 $\pi_n(M_f,X,x)=0$ 对一切 $n\ge 1$ 与 $x\in X$ 成立。对恒等映射 $\mathrm{id}:(M_f,X)\to(M_f,X)$ 应用压缩引理，得相对 $X$ 的同伦 $h_t:M_f\to M_f$ 使 $h_0=\mathrm{id}_{M_f}$ 且 $h_1(M_f)\subseteq X$。故 $X$ 是 $M_f$ 的强形变收缩核，从而 $i$ 及 $f$ 均为同伦等价。 $\blacksquare$
+现证 Whitehead 定理：先用胞腔逼近将 $f:X\to Y$ 同伦变形为胞腔映射，故其映射柱 $M_f=(X\times I\sqcup Y)/(x,1)\sim f(x)$ 构成 CW 复形，包含 $i:X=X\times\{0\}\hookrightarrow M_f$ 为子复形包含，且 $Y$ 是 $M_f$ 的强形变收缩核（故 $f$ 同伦等价当且仅当 $i$ 同伦等价）。因 $f_*=r_*\circ i_*$ 在所有同伦群上同构，$i_*:\pi_n(X)\xrightarrow{\sim}\pi_n(M_f)$ 对一切 $n\ge 0$ 同构。由空间对 $(M_f,X)$ 的同伦长正合列 (11.2)，得 $\pi_n(M_f,X,x)=0$ 对一切 $n\ge 1$ 与 $x\in X$ 成立。对恒等映射 $\mathrm{id}:(M_f,X)\to(M_f,X)$ 应用压缩引理，得相对 $X$ 的同伦 $h_t:M_f\to M_f$ 使 $h_0=\mathrm{id}_{M_f}$ 且 $h_1(M_f)\subseteq X$。故 $X$ 是 $M_f$ 的强形变收缩核，从而 $i$ 及 $f$ 均为同伦等价。 $\blacksquare$
 
 > [!IMPORTANT] 定理 11.7（Hurewicz 定理）
 > 对任意带基点空间 $(X,x_0)$ 与 $n\ge 1$，固定基本类 $\mu_n\in H_n(S^n;{\mathbb{Z}})\cong{\mathbb{Z}}$，定义**Hurewicz 同态** $h:\pi_n(X,x_0)\to H_n(X;{\mathbb{Z}})$ 为 $h([f])=f_*(\mu_n)$。
@@ -206,8 +186,7 @@ $$
 > 对任意 CW 复形 $X$、阿贝尔群 $G$ 与整数 $n\ge 1$，存在自然群同构
 >
 > $$
->
->   T:[X,K(G,n)]_*\xrightarrow{\;\sim\;}\tilde H^n(X;G),\qquad T([f])=f^*(\iota_n),
+> T:[X,K(G,n)]_*\xrightarrow{\;\sim\;}\tilde H^n(X;G),\qquad T([f])=f^*(\iota_n), \tag{11.5}
 > $$
 >
 > 非带基点形式为 $[X,K(G,n)]\xrightarrow{\sim} H^n(X;G)$。其中**基本类** $\iota_n\in H^n(K(G,n);G)$ 是经万有系数定理 $H^n(K(G,n);G)\cong\operatorname{Hom}(H_n(K(G,n);{\mathbb{Z}}),G)$ 对应于 Hurewicz 同构之逆 $h^{-1}:H_n(K(G,n);{\mathbb{Z}})\xrightarrow{\sim} G$ 的唯一类。
@@ -242,7 +221,7 @@ flowchart LR
 (ii) $k'j'(ia)=kja=0$；若 $k'[e]=ke=0$，则 $e=ja$，故 $[e]=j'(ia)\in\operatorname{im} j'$。
 (iii) $i'k'[e]=ike=0$；若 $i'(a')=ia'=0$，则 $a'=ke=k'[e]\in\operatorname{im} k'$。 $\blacksquare$
 
-反复取导出偶便得一列链复形（页）$(E_r,d_r)$ 满足 $E_{r+1}=H(E_r,d_r)$，称为**谱序列**。对 CW 基空间 $B$ 上的 Serre 纤维化 $F\to E\xrightarrow{p} B$，以原像滤过 $E_p=p^{-1}(B^p)$ 的上同调长正合列拼成正合偶，便得 Serre 谱序列。
+反复取导出偶便得一列链复形（页）$(E_r,d_r)$ 满足 $E_{r+1}=H(E_r,d_r)$，称为**谱序列**（一般代数框架与滤过谱序列见卷三·第 6 章）。对 CW 基空间 $B$ 上的 Serre 纤维化 $F\to E\xrightarrow{p} B$，以原像滤过 $E_p=p^{-1}(B^p)$ 的上同调长正合列拼成正合偶，便得 Serre 谱序列。
 
 > [!IMPORTANT] 定理 11.11（上同调 Serre 谱序列及其乘法结构）
 > 设 $F\hookrightarrow E\xrightarrow{p} B$ 是 Serre 纤维化，$B$ 道路连通且 $\pi_1(B)$ 在 $H^*(F;R)$ 上的单值作用平凡（特别地，$B$ 单连通），其中 $R$ 为交换幺环。则存在第一象限上同调谱序列 $\{E_r^{p,q},\mathrm{d}_r\}_{r\ge 2}$，满足：
@@ -251,8 +230,7 @@ flowchart LR
 > 2. $E_2$ 页由底空间与纤维的上同调给出：
 >
 > $$
->
->     E_2^{p,q}\cong H^p\bigl(B;\,H^q(F;R)\bigr).
+> E_2^{p,q}\cong H^p\bigl(B;\,H^q(F;R)\bigr). \tag{11.6}
 > $$
 >
 >   当各 $H^q(F;R)$ 为有限生成自由 $R$-模（例如 $R$ 为域且各 $H^q(F;R)$ 有限维），或 $B$ 的整系数同调在各维均为有限生成自由阿贝尔群（例如 $B=S^n,{\mathbb{CP}}^n$）时，$E_2^{p,q}\cong H^p(B;R)\otimes_R H^q(F;R)$。
@@ -260,8 +238,7 @@ flowchart LR
 > 4. **乘法结构与 Leibniz 律**：每页 $E_r$ 装备结合分次双线性乘积 $E_r^{p,q}\times E_r^{s,t}\to E_r^{p+s,q+t}$，按总次数 $p+q$ 分次交换，在 $E_2$ 页上为 $(-1)^{qs}$ 倍系数杯积，诱导 $E_{r+1}$ 及 $E_\infty$ 乘积（并与 $H^*(E;R)$ 滤过相容），且每个微分 $\mathrm{d}_r$ 满足总次数 **Leibniz 导子律**：
 >
 > $$
->
->     \mathrm{d}_r(xy)=(\mathrm{d}_r x)y+(-1)^{p+q}x(\mathrm{d}_r y),\qquad x\in E_r^{p,q}.
+> \mathrm{d}_r(xy)=(\mathrm{d}_r x)y+(-1)^{p+q}x(\mathrm{d}_r y),\qquad x\in E_r^{p,q}. \tag{11.7}
 > $$
 
 下面用三大经典算例展示定理 11.11 的计算威力。
@@ -273,7 +250,7 @@ flowchart LR
 - 当 $0<q<n-1$ 时，$\mathrm{d}_n$ 出入皆零，故 $H^q(\Omega S^n;{\mathbb{Z}})=0$；
 - 对一切 $q\ge n-1$，$\mathrm{d}_n:E_n^{0,q}\xrightarrow{\sim} E_n^{n,q-n+1}$ 必为同构！
 
-由此归纳立得 $H^q(\Omega S^n;{\mathbb{Z}})\cong{\mathbb{Z}}$ 当且仅当 $(n-1)\mid q$，其余全为零。进一步用 Leibniz 律 (定理 11.11) 定出环结构：记 $u\in E_n^{n,0}=H^n(S^n;{\mathbb{Z}})$ 为生成元，$a\in E_n^{0,n-1}$ 满足 $\mathrm{d}_n(a)=u$。
+由此归纳立得 $H^q(\Omega S^n;{\mathbb{Z}})\cong{\mathbb{Z}}$ 当且仅当 $(n-1)\mid q$，其余全为零。进一步用 Leibniz 律 (11.7) 定出环结构：记 $u\in E_n^{n,0}=H^n(S^n;{\mathbb{Z}})$ 为生成元，$a\in E_n^{0,n-1}$ 满足 $\mathrm{d}_n(a)=u$。
 
 1. **$n=2m+1$ 为奇数**：总次数 $|a|=2m$ 为偶数。设 $a_k\in E_n^{0,2mk}$ 为生成元且 $a_0=1,a_1=a$，按 $\mathrm{d}_n(a_k)=a_{k-1}u$ 归纳确定符号。由 Leibniz 律计算
   
@@ -330,8 +307,7 @@ $$
 > 2. 对非负分次 ${\mathbb{Q}}$-向量空间 $V=\bigoplus_{k\ge 1} V^k$，记 $\Lambda V=\operatorname{Sym}(V^{\mathrm{even}})\otimes_{\mathbb{Q}} \Lambda(V^{\mathrm{odd}})$ 为 $V$ 生成的自由分次交换代数。称 CDGA $(\Lambda V,\mathrm{d})$ 为**Sullivan 代数**，若 $V$ 有良序基 $\{v_\alpha\}_{\alpha\in J}$ 满足 $\mathrm{d} v_\beta\in\Lambda V_{<\beta}$；若进一步满足 $\alpha<\beta\Rightarrow |v_\alpha|\le |v_\beta|$，则称其为**极小 Sullivan 代数**。当 $V^1=0$（单连通情形）时，极小性等价于微分纯落入可分解元：
 >
 > $$
->
->     \mathrm{d}(V)\subseteq\Lambda^{\ge 2} V.
+> \mathrm{d}(V)\subseteq\Lambda^{\ge 2} V. \tag{11.8}
 > $$
 > 3. 空间 $X$ 的**Sullivan 极小模型**是指存在拟同构（在所有上同调上诱导同构的 CDGA 态射）$\varphi:(\Lambda V,\mathrm{d})\xrightarrow{\sim} A_{\mathrm{PL}}(X)$，其中 $(\Lambda V,\mathrm{d})$ 是极小 Sullivan 代数。
 
@@ -343,12 +319,11 @@ $$
 > 3. **有理同伦群读出公式**：对一切 $n\ge 2$，存在自然 ${\mathbb{Q}}$-向量空间同构
 >
 > $$
->
->     V^n\cong\operatorname{Hom}_{\mathbb{Q}}\bigl(\pi_n(X)\otimes_{\mathbb{Z}}{\mathbb{Q}},\,{\mathbb{Q}}\bigr),
->     \quad\text{故}\quad \dim_{\mathbb{Q}}\bigl(\pi_n(X)\otimes_{\mathbb{Z}}{\mathbb{Q}}\bigr)=\dim_{\mathbb{Q}} V^n.
+> V^n\cong\operatorname{Hom}_{\mathbb{Q}}\bigl(\pi_n(X)\otimes_{\mathbb{Z}}{\mathbb{Q}},\,{\mathbb{Q}}\bigr),
+>     \quad\text{故}\quad \dim_{\mathbb{Q}}\bigl(\pi_n(X)\otimes_{\mathbb{Z}}{\mathbb{Q}}\bigr)=\dim_{\mathbb{Q}} V^n. \tag{11.9}
 > $$
 
-存在性与唯一性由卷三·第 17 章的 Sullivan 代数理论给出（单纯集与 CDGA 间以多项式形式 $A^*_\bullet$ 为对偶对象的 Quillen 伴随对则给出 (2) 中有理同伦范畴的等价，模型范畴语言见卷一·第 17 章）：按次数递增构造 $V^k$——在每一步先添入闭元生成元以满射覆盖新的上同调类，再添入微分映至多余乘积闭元的“杀手生成元”使映射在低维成为上同调同构；极小性条件 (定义 11.15) 保证微分无一次项，从而拟同构的极小模型必同构。特别地，微分 $\mathrm{d}$ 的二次部分 $\mathrm{d}_2:V\to\Lambda^2 V$ 对偶地编码了同伦群上的 Whitehead 积！
+代数背景参见卷三·第 17 章，其存在性与唯一性的按次归纳构造要点如下：按次数递增构造 $V^k$——在每一步先添入闭元生成元以满射覆盖新的上同调类，再添入微分映至多余乘积闭元的“杀手生成元”使映射在低维成为上同调同构；极小性条件 (11.8) 保证微分无一次项，从而拟同构的极小模型必同构（单纯集与 CDGA 间以多项式形式 $A^*_\bullet$ 为对偶对象的 Quillen 伴随对则给出 (2) 中有理同伦范畴的等价，模型范畴语言见卷一·第 17 章）。特别地，微分 $\mathrm{d}$ 的二次部分 $\mathrm{d}_2:V\to\Lambda^2 V$ 对偶地编码了同伦群上的 Whitehead 积！
 
 下面直接手算三大核心几何空间的 Sullivan 极小模型，并读出它们的全部有理同伦群。
 
@@ -365,16 +340,15 @@ $$
 > 2. **偶维球面 $S^{2k}$（$k\ge 1$）**：极小模型为 $(\Lambda(x_{2k},y_{4k-1}),\mathrm{d})$，其中 $|x|=2k$、$|y|=4k-1$，$\mathrm{d} x=0$、$\mathrm{d} y=x^2$。于是
 >
 > $$
->
->     \pi_i(S^{2k})\otimes_{\mathbb{Z}}{\mathbb{Q}}\cong
+> \pi_i(S^{2k})\otimes_{\mathbb{Z}}{\mathbb{Q}}\cong
 >     \begin{cases}
 >       {\mathbb{Q}}, & i=2k\;\text{或}\; i=4k-1,\\
 >       0, & \text{其他}.
->     \end{cases}
+>     \end{cases} \tag{11.10}
 > $$
 > 3. **复射影空间 ${\mathbb{CP}}^n$（$n\ge 1$）与 ${\mathbb{CP}}^\infty$**：${\mathbb{CP}}^n$ 的极小模型为 $(\Lambda(u_2,x_{2n+1}),\mathrm{d})$（$\mathrm{d} u=0,\mathrm{d} x=u^{n+1}$），故 $\pi_i({\mathbb{CP}}^n)\otimes{\mathbb{Q}}\cong{\mathbb{Q}}$ 仅在 $i=2,2n+1$ 成立，其余为零；${\mathbb{CP}}^\infty$ 的极小模型为 $(\Lambda(u_2),0)$，仅 $\pi_2({\mathbb{CP}}^\infty)\otimes{\mathbb{Q}}\cong{\mathbb{Q}}$ 非零。
 
-**证明.** (1) 因 $|x|=2k+1$ 为奇数，外代数中 $x^2=0$，故 $\Lambda(x)={\mathbb{Q}}\cdot 1\oplus{\mathbb{Q}}\cdot x$，微分全为零，上同调与 $H^*(S^{2k+1};{\mathbb{Q}})$ 同构。取闭形式 $\omega\in A_{\mathrm{PL}}^{2k+1}(S^{2k+1})$ 代表基本类，令 $\varphi(x)=\omega$ 即得 CDGA 拟同构。因 $\mathrm{d}=0\subseteq\Lambda^{\ge 2}V$，此模型极小，由式 (定理 11.16) 读出有理同伦群。
+**证明.** (1) 因 $|x|=2k+1$ 为奇数，外代数中 $x^2=0$，故 $\Lambda(x)={\mathbb{Q}}\cdot 1\oplus{\mathbb{Q}}\cdot x$，微分全为零，上同调与 $H^*(S^{2k+1};{\mathbb{Q}})$ 同构。取闭形式 $\omega\in A_{\mathrm{PL}}^{2k+1}(S^{2k+1})$ 代表基本类，令 $\varphi(x)=\omega$ 即得 CDGA 拟同构。因 $\mathrm{d}=0\subseteq\Lambda^{\ge 2}V$，此模型极小，由式 (11.9) 读出有理同伦群。
 
 (2) 取闭形式 $\omega\in A_{\mathrm{PL}}^{2k}(S^{2k})$ 代表 $H^{2k}(S^{2k};{\mathbb{Q}})\cong{\mathbb{Q}}$ 的生成元。在偶次对称代数中 $x^2\ne 0$，但 $H^{4k}(S^{2k};{\mathbb{Q}})=0$，故 $\omega^2$ 在 $A_{\mathrm{PL}}(S^{2k})$ 中必为上边缘：存在 $\eta\in A_{\mathrm{PL}}^{4k-1}(S^{2k})$ 使 $\mathrm{d}\eta=\omega^2$。定义 CDGA 态射 $\varphi:\Lambda(x_{2k},y_{4k-1})\to A_{\mathrm{PL}}(S^{2k})$ 为 $\varphi(x)=\omega,\varphi(y)=\eta$，且 $\mathrm{d} x=0,\mathrm{d} y=x^2\in\Lambda^2 V$（满足极小性）。核对 $\Lambda(x,y)$ 的上同调：因 $y^2=0$，全空间基为 $\{x^m,x^m y\}_{m\ge 0}$，微分给出
 
@@ -382,7 +356,7 @@ $$
 \mathrm{d}(x^m)=0,\qquad \mathrm{d}(x^m y)=x^m(\mathrm{d} y)=x^{m+2}\qquad (m\ge 0).
 $$
 
-由此每个 $x^r$（$r\ge 2$）都是上边缘，而任何非零线性组合 $\sum c_m x^m y$ 的微分非零，故 $H^*(\Lambda(x,y),\mathrm{d})={\mathbb{Q}}\cdot 1\oplus{\mathbb{Q}}\cdot[x]$。于是 $\varphi^*$ 在一切维数同构，$\varphi$ 为 Sullivan 极小模型！由式 (定理 11.16) 立刻读出式 (命题 11.17)。
+由此每个 $x^r$（$r\ge 2$）都是上边缘，而任何非零线性组合 $\sum c_m x^m y$ 的微分非零，故 $H^*(\Lambda(x,y),\mathrm{d})={\mathbb{Q}}\cdot 1\oplus{\mathbb{Q}}\cdot[x]$。于是 $\varphi^*$ 在一切维数同构，$\varphi$ 为 Sullivan 极小模型！由式 (11.9) 立刻读出式 (11.10)。
 
 (3) 对 ${\mathbb{CP}}^n$，取 $\omega\in A_{\mathrm{PL}}^2({\mathbb{CP}}^n)$ 代表 $H^2({\mathbb{CP}}^n;{\mathbb{Q}})$ 生成元。因 $H^*({\mathbb{CP}}^n;{\mathbb{Q}})\cong{\mathbb{Q}}[u]/(u^{n+1})$，必有 $[\omega^{n+1}]=0$，故存在 $\xi\in A_{\mathrm{PL}}^{2n+1}({\mathbb{CP}}^n)$ 满足 $\mathrm{d}\xi=\omega^{n+1}$。置 $\varphi(u)=\omega,\varphi(x)=\xi$ 并令 $\mathrm{d} u=0,\mathrm{d} x=u^{n+1}\in\Lambda^{\ge 2}V$。在基 $\{u^m,u^m x\}_{m\ge 0}$ 上 $\mathrm{d}(u^m x)=u^{m+n+1}$，恰将一切 $u^r$（$r\ge n+1$）杀为零且不产生奇维上同调，故 $\varphi$ 为拟同构。对 ${\mathbb{CP}}^\infty$，$H^*({\mathbb{CP}}^\infty;{\mathbb{Q}})={\mathbb{Q}}[u]$ 无截断关系，直接由 $(\Lambda(u_2),0)$ 建模。 $\blacksquare$
 
@@ -415,7 +389,7 @@ $$
   \frac{(\gamma_1(s)-\gamma_2(t))\cdot(\gamma_1'(s)\times\gamma_2'(t))}{\|\gamma_1(s)-\gamma_2(t)\|^3}\,\mathrm{d} s\,\mathrm{d} t
 $$
 
-恰好等于 $\eta$ 的 Hopf 不变量 $\pm 1$。以下纯 NumPy 代码显式实现式 (例 11.5)、求取底点原像并作解析切向量的球极投影，以周期梯形法高精度验证多对 Hopf 纤维的环绕数恒为 $+1$，同时自动比对球面低维同伦群自由秩与 Sullivan 极小模型维数。
+恰好等于 $\eta$ 的 Hopf 不变量 $\pm 1$。以下纯 NumPy 代码显式实现式 (11.4)、求取底点原像并作解析切向量的球极投影，以周期梯形法高精度验证多对 Hopf 纤维的环绕数恒为 $+1$，同时自动比对球面低维同伦群自由秩与 Sullivan 极小模型维数。
 
 ——
 

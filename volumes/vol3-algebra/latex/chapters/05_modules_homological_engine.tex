@@ -295,7 +295,7 @@ $M$ 的\textbf{投射分解}（projective resolution）是正合列 $\cdots \to 
   \[
     \Ext^n_R(M, N) = H^n(\Hom_R(P_\bullet, N)), \qquad \Tor_n^R(M, N) = H_n(P_\bullet \otimes_R N),
   \]
-  后者设 $R$ 交换（一般情形 $M$ 取右模）。由比较定理，不同分解给出的结果之间有典范同构，且两者都是两个变量的函子。
+  后者设 $R$ 交换（一般情形 $M$ 取右模）。由比较定理，不同分解给出的结果之间有典范同构，且两者都是两个变量的函子；它们分别是 $\Hom_R(-, N)$ 的右导出函子与 $-\otimes_R N$ 的左导出函子（一般导出函子构造见卷一·第~10 章）。
 \end{definition}
 \begin{theorem}[$\Ext$ 与 $\Tor$ 的基本性质]\label{thm:ch5-derived-properties}
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
@@ -397,7 +397,7 @@ $M$ 被 $N$ 的\textbf{扩张}（extension）是短正合列 $0 \to N \xrightarr
   记 $Z_n = \Ker d_n$，$B_{n-1} = \Img d_n \subseteq C_{n-1}$。$B_{n-1}$ 是自由模的子模，在 PID 上自由，故 $0 \to Z_n \to C_n \to B_{n-1} \to 0$ 分裂，张量 $G$ 后仍正合。把它看作复形的短正合列（$Z_\bullet$ 与 $B_\bullet$ 的微分为零），长正合列的连接映射由包含 $B_n \otimes G \to Z_n \otimes G$ 诱导。再用自由分解 $0 \to B_n \to Z_n \to H_n(C) \to 0$ 识别其核与余核为 $\Tor_1(H_n(C), G)$ 与 $H_n(C) \otimes G$。上同调的情形用 $\Hom(-, G)$ 同样处理。
 \end{proof}
 
-例如实射影平面的胞腔链复形为 $0 \to \Z \xrightarrow{2} \Z \xrightarrow{0} \Z \to 0$（次数 $2, 1, 0$），$H_1 = \Z/2$，$H_2 = 0$。系数 $\Z/2$ 时 $H_2(C \otimes \Z/2) = \Z/2 \iso \Tor_1^\Z(\Z/2, \Z/2)$；整系数上同调 $H^2 = \Z/2 \iso \Ext^1_\Z(\Z/2, \Z)$。拓扑中的应用见卷四·第~10 章。
+例如实射影平面的胞腔链复形为 $0 \to \Z \xrightarrow{2} \Z \xrightarrow{0} \Z \to 0$（次数 $2, 1, 0$），$H_1 = \Z/2$，$H_2 = 0$。系数 $\Z/2$ 时 $H_2(C \otimes \Z/2) = \Z/2 \iso \Tor_1^\Z(\Z/2, \Z/2)$；整系数上同调 $H^2 = \Z/2 \iso \Ext^1_\Z(\Z/2, \Z)$。其在奇异同调与奇异上同调中的对应版本及拓扑应用见卷四·第~10 章。
 
 % ============================================================================
 \section{形式化与符号镜像}\label{sec:ch5-code}

@@ -76,7 +76,7 @@
   (2) 设 $A = k[x]/(x^2)$，$P$ 是双向无限复形 $\cdots \to A \xrightarrow{x} A \xrightarrow{x} A \to \cdots$。由 $\Ker x = xA = \Img x$，$P$ 零调且各项自由，但 $P \otimes_A k$ 是微分为零的 $\cdots \to k \to k \to \cdots$，处处有同调。$P$ 不是 K-平坦的：否则取 $k$ 的半自由分解 $Q \xrightarrow{\sim} k$，由 $P$ 的 K-平坦性 $P \otimes_A Q \to P \otimes_A k$ 是拟同构，而由 $Q$ 的 K-平坦性（定理~\ref{thm:ch17-semifree}(2)）与 $P$ 零调，$P \otimes_A Q$ 零调，矛盾。它也不是 K-投射的：否则零调 K-投射模的 $\id_P$ 是零调复形 $\Hom_A(P, P)$ 中的循环，从而零伦，张量 $k$ 后仍零伦，矛盾。这一现象只在整体维数无穷的环上出现：若 $\gldim A = d < \infty$，零调的投射项复形中每个循环模 $Z_n$ 都是 $Z_{n-d}$ 的第 $d$ 个合冲，因而投射，复形逐段分裂而可缩。这里 $\Tor^A_n(k, k) = k$ 对一切 $n \ge 0$ 成立，$A$ 的整体维数无穷（第~10.2 节）。另一方面，有界下方（$P_n = 0$，$n \ll 0$）的投射项复形总是 K-投射的，问题只出现在无界方向。
 \end{pitfall}
 
-\subsection{形式性、\texorpdfstring{$A_\infty$}{A-infinity}-代数与 Sullivan 极小模型}\label{sec:ch17-formality}
+\subsection{形式性、\texorpdfstring{$A_\infty$}{A-infinity}-代数与 Sullivan 极小模型}\label{subsec:ch17-formality}
 
 DGA $A$ 称为\textbf{形式的}（formal），若存在一串拟同构 $A \xleftarrow{\sim} A_1 \xrightarrow{\sim} \cdots \xleftarrow{\sim} A_r \xrightarrow{\sim} (H_*A, 0)$，即 $A$ 与它的同调代数（微分为零）在拟同构意义下无法区分。形式性一般不成立；度量其失效的是同调上的高阶运算。
 
@@ -118,7 +118,7 @@ $n = 1$ 时 $m_1^2 = 0$；$n = 2$ 时 $m_1m_2 = m_2(m_1 \otimes \id + \id \otime
   DGA 同态 $f$ 把定义 $\langle a, b, c\rangle$ 的数据映为定义 $\langle fa, fb, fc\rangle$ 的数据，故 $f^*\langle a, b, c\rangle \subseteq \langle f^*a, f^*b, f^*c\rangle$；$f$ 为拟同构时 $f^*$ 是代数同构，把不定性子群映满对应的不定性子群，两个陪集相等。于是“$0 \in \langle a, b, c\rangle$”在拟同构串下不变。在 $(H, 0)$ 中 $ab = 0 = d0$，可取 $s = t = 0$，得 $0 \in \langle a, b, c\rangle$。
 \end{proof}
 
-对单连通空间 $X$，有理上同调由分段多项式微分形式构成的 CDGA $A_{\mathrm{PL}}(X)$ 计算。\textbf{Sullivan 代数}（Sullivan algebra）是自由分次交换代数 $(\Lambda V, d)$，$V = \bigoplus_{n \ge 2}V^n$（单连通情形），称为\textbf{极小}（minimal）的，若 $dV \subseteq \Lambda^{\ge 2}V$。Sullivan 定理断言：若 $X$ 单连通且各 $H^n(X; \Q)$ 有限维，则存在在同构意义下唯一的极小 Sullivan 代数 $(\Lambda V, d) \xrightarrow{\sim} A_{\mathrm{PL}}(X)$，且 $V^n \cong \Hom(\pi_n(X), \Q)$（卷四·第~11 章）。在 Koszul 对偶的语言下（第~\ref{sec:ch17-operads} 小节），它是交换代数一侧的极小模型。
+对单连通空间 $X$，有理上同调由分段多项式微分形式构成的 CDGA $A_{\mathrm{PL}}(X)$ 计算。\textbf{Sullivan 代数}（Sullivan algebra）是自由分次交换代数 $(\Lambda V, d)$，$V = \bigoplus_{n \ge 2}V^n$（单连通情形），称为\textbf{极小}（minimal）的，若 $dV \subseteq \Lambda^{\ge 2}V$。Sullivan 定理断言：若 $X$ 单连通且各 $H^n(X; \Q)$ 有限维，则存在在同构意义下唯一的极小 Sullivan 代数 $(\Lambda V, d) \xrightarrow{\sim} A_{\mathrm{PL}}(X)$，且 $V^n \cong \Hom(\pi_n(X), \Q)$（卷四·第~11 章）。在 Koszul 对偶的语言下（第~\ref{subsec:ch17-operads} 小节），它是交换代数一侧的极小模型。
 
 \begin{example}[$S^2$ 的极小模型是形式的]\label{ex:ch17-sullivan-s2}
   令 $\Lambda(x, y)$，$|x| = 2$，$|y| = 3$，$dy = x^2$。次数 $2k$ 的元素 $x^k$ 是上循环，$k \ge 2$ 时 $x^k = d(x^{k-2}y)$；次数 $2k+3$ 的元素 $x^ky$ 满足 $d(x^ky) = x^{k+2} \ne 0$。故上同调为 $\Q \oplus \Q x$，即 $H^*(S^2; \Q)$。映射 $x \mapsto [x]$、$y \mapsto 0$ 是 CDGA 同态（$dy = x^2 \mapsto [x]^2 = 0$）且是拟同构，所以该模型形式。$V^2 = \Q x$、$V^3 = \Q y$ 分别对应 $\pi_2(S^2) \otimes \Q$ 与 Hopf 映射生成的 $\pi_3(S^2) \otimes \Q$。非形式的例子见习题~17.3：那里由三个一次元生成的 CDGA（Heisenberg 幂零流形的极小模型）具有非零 Massey 积。
@@ -154,7 +154,7 @@ $n = 1$ 时 $m_1^2 = 0$；$n = 2$ 时 $m_1m_2 = m_2(m_1 \otimes \id + \id \otime
   (1) $R$ 由 $v \otimes w - w \otimes v$ 张成，故 $\varphi \in R^\perp$ 当且仅当 $\varphi(v \otimes w) = \varphi(w \otimes v)$，即 $\varphi$ 是对称张量；对偶基下对称张量由 $\xi_i \otimes \xi_i$ 与 $\xi_i \otimes \xi_j + \xi_j \otimes \xi_i$ 张成，它们生成的理想与 $\{\xi \otimes \xi\}$ 生成的理想相同（$(\xi + \eta)^{\otimes 2}$ 展开即见），商为 $\bigwedge(V^*)$。(2) $R = 0$ 时 $R^\perp = V^* \otimes V^*$；$R = kx^{\otimes 2}$ 时 $R^\perp = 0$。(3) 写 $\varphi = a\xi\xi + b\xi\eta + c\eta\xi + e\eta\eta$，则 $\varphi(yx - qxy) = c - qb$，故 $R^\perp$ 由 $\xi\xi$、$\eta\eta$、$\xi\eta + q\eta\xi$ 张成。
 \end{proof}
 
-\subsection{Koszul 复形、Koszul 代数与 Hilbert 级数}\label{sec:ch17-koszul-complex}
+\subsection{Koszul 复形、Koszul 代数与 Hilbert 级数}\label{subsec:ch17-koszul-complex}
 
 对 $c \in A^{\text{!`}(m)} \subseteq A^{\text{!`}(m-1)} \otimes V$ 写 $c = \sum c' \otimes v$。定义 $K_m = A^{\text{!`}(m)} \otimes A$ 与右 $A$-线性映射
 \[
@@ -191,7 +191,7 @@ $d^2(c \otimes a) = \sum c'' \otimes (v'v)a$，其中 $\sum c'' \otimes v' \otim
 \end{proof}
 
 \begin{pitfall}[Koszul 性的数值判据只是必要条件]
-  (1) 取 $A = k\langle x, y\rangle/(x^2, xy + y^2)$。改写规则 $x^2 \to 0$、$xy \to -y^2$ 加上重叠 $x \cdot xy$ 的两种算法给出 $y^3 = 0$，于是 $A$ 的基为 $1, x, y, yx, y^2, y^2x$，$H_A = 1 + 2t + 2t^2 + t^3$。$R^\perp$ 由 $\eta\xi$ 与 $\xi\eta - \eta^2$ 张成，同样的计算给出 $H_{A^!} = 1 + 2t + 2t^2 + t^3 + t^4 + \cdots$。$H_A(t)H_{A^!}(-t)$ 的 $t^4$ 系数是 $1 \ne 0$，故 $A$ 不是 Koszul 代数；权 $4$ 的 Koszul 复形在 $K_2$ 处有一维同调，由 $(xy + y^2) \otimes y^2$ 代表（第~\ref{sec:ch17-sympy} 小节的脚本给出同一结论）。度量失效的是权 $\ne$ 同调次数的 $\Tor^A_*(k, k)$。一个常用的检验是：若 $A$ 是 Koszul 代数，则 $1/H_A(-t) = H_{A^!}(t)$ 的系数都非负，因此 $1/H_A(-t)$ 一旦出现负系数，$A$ 就不是 Koszul 代数。
+  (1) 取 $A = k\langle x, y\rangle/(x^2, xy + y^2)$。改写规则 $x^2 \to 0$、$xy \to -y^2$ 加上重叠 $x \cdot xy$ 的两种算法给出 $y^3 = 0$，于是 $A$ 的基为 $1, x, y, yx, y^2, y^2x$，$H_A = 1 + 2t + 2t^2 + t^3$。$R^\perp$ 由 $\eta\xi$ 与 $\xi\eta - \eta^2$ 张成，同样的计算给出 $H_{A^!} = 1 + 2t + 2t^2 + t^3 + t^4 + \cdots$。$H_A(t)H_{A^!}(-t)$ 的 $t^4$ 系数是 $1 \ne 0$，故 $A$ 不是 Koszul 代数；权 $4$ 的 Koszul 复形在 $K_2$ 处有一维同调，由 $(xy + y^2) \otimes y^2$ 代表（第~\ref{subsec:ch17-sympy} 小节的脚本给出同一结论）。度量失效的是权 $\ne$ 同调次数的 $\Tor^A_*(k, k)$。一个常用的检验是：若 $A$ 是 Koszul 代数，则 $1/H_A(-t) = H_{A^!}(t)$ 的系数都非负，因此 $1/H_A(-t)$ 一旦出现负系数，$A$ 就不是 Koszul 代数。
 
   (2) 反过来，Hilbert 级数关系成立并不蕴含 Koszul 性：存在满足该关系的非 Koszul 二次代数，Euler 示性数为零不等于复形零调。
 
@@ -251,7 +251,7 @@ $d^2(c \otimes a) = \sum c'' \otimes (v'v)a$，其中 $\sum c'' \otimes v' \otim
 
 于是 $\Ext_{\Sym V}(k, k) \cong \bigwedge(V^*)$，$\Ext_{\bigwedge V}(k, k) \cong \Sym(V^*)$：多项式环与外代数的这一对偶是 Bernstein--Gelfand--Gelfand 对应的代数基础。
 
-\subsection{算畴的 Koszul 对偶掠影}\label{sec:ch17-operads}
+\subsection{算畴的 Koszul 对偶掠影}\label{subsec:ch17-operads}
 
 \begin{definition}[二元二次算畴及其对偶]\label{def:ch17-operad-dual}
   \idxtarget{idx:ch17-koszul-dual-operad}（对称）\textbf{算畴}（operad）$\mathcal P$ 由 $S_n$-模 $\mathcal P(n)$（$n$ 元运算）、单位 $\id \in \mathcal P(1)$ 与满足结合、单位、等变公理的复合构成（卷一·第~14 章）。由 $S_2$-模 $E$ 生成的自由算畴 $\mathcal T(E)$ 在元数 $3$ 处是三份 $E \otimes E$，对 $\mu, \nu \in E$ 记 $\mu \circ_{\mathrm I} \nu = \mu(\nu(x,y),z)$、$\mu \circ_{\mathrm{II}} \nu = \mu(\nu(z,x),y)$、$\mu \circ_{\mathrm{III}} \nu = \mu(\nu(y,z),x)$。二元二次算畴是 $\mathcal P(E, R) = \mathcal T(E)/(R)$，$R \subseteq \mathcal T(E)(3)$ 为 $S_3$-子模。其 \textbf{Koszul 对偶算畴}（Koszul dual operad）是 $\mathcal P^! = \mathcal P(E^\vee, R^\perp)$，其中 $E^\vee = E^* \otimes \sgn_2$，$R^\perp$ 是关于配对 $\langle \alpha \circ_u \beta, \mu \circ_v \nu\rangle = \delta_{uv}\,\alpha(\mu)\beta(\nu)$ 的零化子。
@@ -283,7 +283,7 @@ $d^2(c \otimes a) = \sum c'' \otimes (v'v)a$，其中 $\sum c'' \otimes v' \otim
       d_is_j &= s_{j-1}d_i \ (i < j), & d_is_j &= s_jd_{i-1} \ (i > j+1),
     \end{aligned}
   \]
-  以及 $d_js_j = d_{j+1}s_j = \id$。$\CRing$ 中的单纯对象称为\textbf{单纯交换环}（simplicial commutative ring）；单纯 $A$-代数、单纯模类似定义。
+  以及 $d_js_j = d_{j+1}s_j = \id$。$\Set$ 中的单纯对象即单纯集（单纯集与拟范畴详见卷一·第~18 章）；$\CRing$ 中的单纯对象称为\textbf{单纯交换环}（simplicial commutative ring）；单纯 $A$-代数、单纯模类似定义。
 \end{definition}
 
 \begin{theorem}[Dold--Kan 对应]\label{thm:ch17-dold-kan}
@@ -398,10 +398,10 @@ $d^2(c \otimes a) = \sum c'' \otimes (v'v)a$，其中 $\sum c'' \otimes v' \otim
 \section{形式化与符号镜像}\label{sec:ch17-code}
 % ============================================================================
 
-\subsection{SymPy：Hilbert 级数与 Koszul 复形的维数计数}\label{sec:ch17-sympy}
+\subsection{SymPy：Hilbert 级数与 Koszul 复形的维数计数}\label{subsec:ch17-sympy}
 
 \begin{codemirror}[SymPy：二次对偶、Hilbert 级数关系与 Koszul 同调]
-  脚本对给定的二次资料 $(V, R)$ 在张量空间中做精确线性代数：用 $R$ 生成的理想求 $\dim A^{(m)}$；求 $R^\perp$ 并用它求 $A^{\text{!`}(m)} = \bigcap V^{\otimes i}RV^{\otimes j}$（即以 $R^\perp$ 为关系的线性条件的解空间）；检验 $H_A(t)H_{A^!}(-t)$ 的系数；再对每个总权 $N \le 4$ 计算 Koszul 复形 $A^{\text{!`}(m)} \otimes A^{(N-m)}$ 的同调维数。记 $I^{(n)} = \sum_{i+2+j=n}V^{\otimes i}RV^{\otimes j}$，微分 $d\colon K_m \to K_{m-1}$ 的秩在 $V^{\otimes N}$ 模去 $V^{\otimes(m-1)} \otimes I^{(N-m+1)}$ 的商中计算：$A^{\text{!`}(m)} \otimes V^{\otimes(N-m)}$ 在其中的像就是 $d$ 的像。三组资料依次是 $\Q[x,y,z] = \Sym(\Q^3)$、$q = 2$ 的量子平面与第~\ref{sec:ch17-koszul-complex} 小节误区 (1) 中的 $\Q\langle x, y\rangle/(x^2, xy + y^2)$。
+  脚本对给定的二次资料 $(V, R)$ 在张量空间中做精确线性代数：用 $R$ 生成的理想求 $\dim A^{(m)}$；求 $R^\perp$ 并用它求 $A^{\text{!`}(m)} = \bigcap V^{\otimes i}RV^{\otimes j}$（即以 $R^\perp$ 为关系的线性条件的解空间）；检验 $H_A(t)H_{A^!}(-t)$ 的系数；再对每个总权 $N \le 4$ 计算 Koszul 复形 $A^{\text{!`}(m)} \otimes A^{(N-m)}$ 的同调维数。记 $I^{(n)} = \sum_{i+2+j=n}V^{\otimes i}RV^{\otimes j}$，微分 $d\colon K_m \to K_{m-1}$ 的秩在 $V^{\otimes N}$ 模去 $V^{\otimes(m-1)} \otimes I^{(N-m+1)}$ 的商中计算：$A^{\text{!`}(m)} \otimes V^{\otimes(N-m)}$ 在其中的像就是 $d$ 的像。三组资料依次是 $\Q[x,y,z] = \Sym(\Q^3)$、$q = 2$ 的量子平面与第~\ref{subsec:ch17-koszul-complex} 小节误区 (1) 中的 $\Q\langle x, y\rangle/(x^2, xy + y^2)$。
 
 \begin{pythoncode}
 from itertools import product

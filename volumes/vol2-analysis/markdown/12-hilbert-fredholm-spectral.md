@@ -9,14 +9,13 @@
 
 为与量子力学 Dirac 记号及第 13 章算子代数 GNS 构造保持一致，本编及后续章节对复内积 $\langle\cdot, \cdot\rangle : H \times H \to \mathbb{C}$ 一律约定：**第一变元共轭线性，第二变元线性**，即 $\langle \alpha x + y, z\rangle = \bar{\alpha}\langle x, z\rangle + \langle y, z\rangle$、$\langle x, \alpha y + z\rangle = \alpha\langle x, y\rangle + \langle x, z\rangle$，且 $\langle y, x\rangle = \overline{\langle x, y\rangle}$、$\langle x, x\rangle > 0$（$x \neq 0$）。实情形共轭即恒等。
 
-### 12.4.1 平行四边形法则、最佳逼近与 Riesz 表示定理
+### 12.1.1 平行四边形法则、最佳逼近与 Riesz 表示定理
 
 > [!NOTE] 定义 12.1（Hilbert 空间与平行四边形法则）
 > 若复（或实）内积空间 $(H, \langle\cdot,\cdot\rangle)$ 关于诱导范数 $\|x\| \coloneqq \sqrt{\langle x, x\rangle}$ 完备，则称为 **Hilbert 空间**（构成范畴 $\mathbf{Hilb}$）。内积范数恒满足 Cauchy–Schwarz 不等式 $|\langle x, y\rangle| \le \|x\|\,\|y\|$ 与**平行四边形法则**：
 >
 > $$
->
->     \|x + y\|^2 + \|x - y\|^2 = 2\|x\|^2 + 2\|y\|^2 \qquad (\forall x, y \in H),
+> \|x + y\|^2 + \|x - y\|^2 = 2\|x\|^2 + 2\|y\|^2 \qquad (\forall x, y \in H), \tag{12.1}
 > $$
 >
 >   且内积可由范数经**极化恒等式**唯一复原：
@@ -38,7 +37,7 @@
 >
 >     映射 $\varphi \mapsto y_\varphi$ 是 $H^* \xrightarrow{\sim} H$ 的等距共轭线性同构（特别地，一切 Hilbert 空间皆自反）。
 
-**证明.** **(1)** 记 $d \coloneqq \inf_{y\in C}\|x - y\|$，取极小化序列 $(y_n) \subseteq C$ 使 $\|x - y_n\| \to d$。因 $C$ 凸，中点 $\frac{1}{2}(y_n + y_m) \in C$，故 $\|x - \frac{1}{2}(y_n + y_m)\| \ge d$。对向量 $u = x - y_n$ 与 $v = x - y_m$ 套用平行四边形法则 (定义 12.1)：
+**证明.** **(1)** 记 $d \coloneqq \inf_{y\in C}\|x - y\|$，取极小化序列 $(y_n) \subseteq C$ 使 $\|x - y_n\| \to d$。因 $C$ 凸，中点 $\frac{1}{2}(y_n + y_m) \in C$，故 $\|x - \frac{1}{2}(y_n + y_m)\| \ge d$。对向量 $u = x - y_n$ 与 $v = x - y_m$ 套用平行四边形法则 (12.1)：
   
 $$
 \begin{aligned}
@@ -48,7 +47,7 @@ $$
 \end{aligned}
 $$
 
-  故 $(y_n)$ 为 Cauchy 列；由 $H$ 完备且 $C$ 闭，极限 $y^* = \lim y_n \in C$ 满足 $\|x - y^*\| = d$。若另有 $z^* \in C$ 达极小，上式令 $y_n = y^*, y_m = z^*$ 立得 $\|y^* - z^*\|^2 \le 0$，即唯一。
+  故 $(y_n)$ 为 Cauchy 列；由 $H$ 完备且 $C$ 闭，极限 $y^* = \lim y_n \in C$ 满足 $\|x - y^*\| = d$。若另有 $z^* \in C$ 达极小，上式令 $y_n = y^*, y_m = z^*$ 立得 $\|y^* - z^*\|^2 \le 0$，即唯一。（有限维欧氏空间中的闭凸集投影与近端算子应用见卷六·第 11 章。）
 
   **(2)** 令 $y = P_M x \in M$。对任意 $m \in M$ 与 $t \in \mathbb{C}$，函数 $g(t) \coloneqq \|x - y - t m\|^2 = \|x - y\|^2 - 2\operatorname{Re}(t\langle x - y, m\rangle) + |t|^2\|m\|^2$ 在 $t = 0$ 达极小，迫使 $\langle x - y, m\rangle = 0$，即 $x - P_M x \in M^\perp$。唯一性表明 $P_M$ 线性且 $H = M \oplus M^\perp$；对任意 $u, v \in H$，拆解 $u = P_M u + u_\perp,\, v = P_M v + v_\perp$ 立见 $\langle P_M u, v\rangle = \langle P_M u, P_M v\rangle = \langle u, P_M v\rangle$，故 $P_M^* = P_M = P_M^2$。
 
@@ -72,7 +71,7 @@ $$
 
 其中至多可数个系数非零。若 $H$ 无限维可分，则必等距同构于 $\ell^2(\mathbb{N})$。
 
-### 12.4.2 紧算子与 Riesz–Schauder 谱分解定理
+### 12.1.2 紧算子与 Riesz–Schauder 谱分解定理
 
 对有界算子 $T \in \mathcal{B}(H_1, H_2)$，Riesz 表示定理唯一确定其**伴随算子** $T^* \in \mathcal{B}(H_2, H_1)$，满足 $\langle T^* y, x\rangle = \langle y, Tx\rangle$ 且 $\|T^*\| = \|T\|$、$\|T^* T\| = \|T\|^2$。最贴近有限维矩阵的有界算子是**紧算子**：
 
@@ -118,7 +117,7 @@ $$
 
   若 $x \perp \{e_n\}$，上式直接给出 $Kx = 0$，故 $\{e_n\}^\perp = \ker K$。证毕。 $\blacksquare$
 
-### 12.4.3 Fredholm 算子、Fredholm 择一性与解析指标不变性
+### 12.1.3 Fredholm 算子、Fredholm 择一性与解析指标不变性
 
 在微分方程与流形几何中，算子常非紧致也非可逆，却在“有限维误差”内几乎可逆——这正是 **Fredholm 算子**的舞台。
 
@@ -168,7 +167,7 @@ $$
 
 微分算子与乘位置算子几乎统统无界，因此我们必须把**定义域**视为算子本体的不可分割组成部分。
 
-### 12.4.4 稠定算子、闭性与伴随算子
+### 12.2.1 稠定算子、闭性与伴随算子
 
 > [!NOTE] 定义 12.8（稠定无界算子、闭性与伴随算子）
 > 设 $H$ 为 Hilbert 空间。
@@ -212,17 +211,16 @@ $$
 >     边界项为零当且仅当 $\overline{v(1)} e^{i\theta} u(0) = \overline{v(0)} u(0)$ 对一切 $u(0)\in\mathbb{C}$ 成立，即 $v(1) = e^{i\theta} v(0)$。于是 $\mathcal{D}(P_\theta^*) = \mathcal{D}(P_\theta)$，**$P_\theta$ 真正自伴**，其谱为纯离散实谱 $\sigma(P_\theta) = \{2\pi k + \theta \mid k \in \mathbb{Z}\}$，对应标准正交特征基 $e_k(x) = e^{i(2\pi k + \theta)x}$（物理上对应穿过量子圆环的 Aharonov–Bohm 磁通相位 $\theta$）。
 > 4. **半直线上的情形**：若换成 $L^2(0, +\infty)$ 上 $\mathcal{D}(P_0) = \{u \in H^1(0,\infty) \mid u(0) = 0\}$，则 $P_0$ 对称却**不存在任何自伴扩张**（因下方 von Neumann 亏指数 $n_+ = 1 \neq 0 = n_-$）。
 
-### 12.4.5 自伴基本判准与 von Neumann 亏指数理论
+### 12.2.2 自伴基本判准与 von Neumann 亏指数理论
 
 如何不硬算 $\mathcal{D}(T^*)$ 而判定对称算子是否自伴，又如何完全分类其全部自伴扩张？关键在于实对称算子偏移虚数 $\pm i I$ 后的几何毕达哥拉斯等式：对一切 $x \in \mathcal{D}(T)$，
 
 $$
-
 \begin{aligned}
   \|(T \pm i I) x\|^2
   &= \|Tx\|^2 + \|x\|^2 \pm i\bigl(\langle Tx, x\rangle - \langle x, Tx\rangle\bigr) \\
   &= \|Tx\|^2 + \|x\|^2.
-\end{aligned}
+\end{aligned} \tag{12.2}
 $$
 
 由此立见 $T \pm i I$ 必单射，且当 $T$ 为闭对称算子时，值域 $\operatorname{ran}(T \pm i I)$ 必为 $H$ 的**闭子空间**，其正交补恰为 $\operatorname{ran}(T \pm i I)^\perp = \ker(T^* \mp i I)$。
@@ -248,7 +246,7 @@ $$
 >
 >     给出。
 
-**证明.** **(1)** 若 $T = T^*$，则 $\mathcal{K}_\pm = \ker(T \mp iI) = \{0\}$（由式 (第 12.2.2 节)），因 $\operatorname{ran}(T\pm iI)$ 闭故必等于 $H$。反之设 $\operatorname{ran}(T \pm iI) = H$，任取 $y \in \mathcal{D}(T^*)$；因 $\operatorname{ran}(T + iI) = H$，存在 $x \in \mathcal{D}(T)$ 使 $(T + iI)x = (T^* + iI)y$。于是对一切 $u \in \mathcal{D}(T)$ 有
+**证明.** **(1)** 若 $T = T^*$，则 $\mathcal{K}_\pm = \ker(T \mp iI) = \{0\}$（由式 (12.2)），因 $\operatorname{ran}(T\pm iI)$ 闭故必等于 $H$。反之设 $\operatorname{ran}(T \pm iI) = H$，任取 $y \in \mathcal{D}(T^*)$；因 $\operatorname{ran}(T + iI) = H$，存在 $x \in \mathcal{D}(T)$ 使 $(T + iI)x = (T^* + iI)y$。于是对一切 $u \in \mathcal{D}(T)$ 有
   
 $$
 \langle y, (T - iI)u\rangle = \langle (T^* + iI)y, u\rangle = \langle (T + iI)x, u\rangle = \langle x, (T - iI)u\rangle.
@@ -279,7 +277,7 @@ $$
 
 ## 12.3 谱分解、投影值测度与 Stone 酉群定理
 
-### 12.4.6 预解集、谱三分分解与自伴算子实谱
+### 12.3.1 预解集、谱三分分解与自伴算子实谱
 
 > [!NOTE] 定义 12.10（预解集、预解算子与谱的三分分解）
 > 设 $(T, \mathcal{D}(T))$ 为 Hilbert 空间 $H$ 上的闭算子。其**预解集（resolvent set）**定义为
@@ -302,10 +300,10 @@ $$
 > 1. $\sigma(T) \subseteq \mathbb{R}$，且对任意 $\lambda \in \mathbb{C} \setminus \mathbb{R}$ 有预解界 $\|R_\lambda(T)\| \le |\operatorname{Im}\lambda|^{-1}$；
 > 2. 剩余谱恒空：$\sigma_r(T) = \emptyset$。
 
-**证明.** (1) 设 $\lambda = \alpha + i\beta$（$\beta \neq 0$）。对一切 $x \in \mathcal{D}(T)$，类似式 (第 12.2.2 节) 有 $\|(T - \lambda I)x\|^2 = \|(T - \alpha I)x\|^2 + \beta^2\|x\|^2 \ge \beta^2\|x\|^2$，故 $T - \lambda I$ 单射且值域闭；对共轭 $\bar\lambda$ 同理知 $\operatorname{ran}(T - \lambda I)^\perp = \ker(T - \bar\lambda I) = \{0\}$，故满射，从而 $\lambda \in \rho(T)$ 且 $\|R_\lambda(T)\| \le |\beta|^{-1}$。
+**证明.** (1) 设 $\lambda = \alpha + i\beta$（$\beta \neq 0$）。对一切 $x \in \mathcal{D}(T)$，类似式 (12.2) 有 $\|(T - \lambda I)x\|^2 = \|(T - \alpha I)x\|^2 + \beta^2\|x\|^2 \ge \beta^2\|x\|^2$，故 $T - \lambda I$ 单射且值域闭；对共轭 $\bar\lambda$ 同理知 $\operatorname{ran}(T - \lambda I)^\perp = \ker(T - \bar\lambda I) = \{0\}$，故满射，从而 $\lambda \in \rho(T)$ 且 $\|R_\lambda(T)\| \le |\beta|^{-1}$。
   (2) 若 $\lambda \in \mathbb{R}$ 使 $T - \lambda I$ 单射，则 $\operatorname{ran}(T - \lambda I)^\perp = \ker(T^* - \lambda I) = \ker(T - \lambda I) = \{0\}$，故值域必稠密，即 $\lambda \notin \sigma_r(T)$。 $\blacksquare$
 
-### 12.4.7 投影值测度与无界自伴算子谱测度定理
+### 12.3.2 投影值测度与无界自伴算子谱测度定理
 
 当自伴算子存在连续谱（如位置算子 $(Q\psi)(x) = x\psi(x)$ 不存在特征函数）时，有限和 $\sum \lambda_k P_k$ 必须升级为关于**投影值测度**的 Lebesgue 风格积分。
 
@@ -346,7 +344,7 @@ $$
 U \coloneqq (T - iI)(T + iI)^{-1} \in \mathcal{B}(H).
 $$
 
-  由等距关系 (第 12.2.2 节)，对任意 $y = (T + iI)x \in H$ 有 $\|Uy\|^2 = \|(T - iI)x\|^2 = \|Tx\|^2 + \|x\|^2 = \|(T + iI)x\|^2 = \|y\|^2$，且 $U$ 满射到 $\operatorname{ran}(T - iI) = H$，故 $U$ 是**酉算子**（$U^* U = U U^* = I$）。同时 $I - U = 2i(T + iI)^{-1}$ 单射（即 $1 \notin \sigma_p(U)$）且值域为 $\mathcal{D}(T)$，反解立得
+  由等距关系 (12.2)，对任意 $y = (T + iI)x \in H$ 有 $\|Uy\|^2 = \|(T - iI)x\|^2 = \|Tx\|^2 + \|x\|^2 = \|(T + iI)x\|^2 = \|y\|^2$，且 $U$ 满射到 $\operatorname{ran}(T - iI) = H$，故 $U$ 是**酉算子**（$U^* U = U U^* = I$）。同时 $I - U = 2i(T + iI)^{-1}$ 单射（即 $1 \notin \sigma_p(U)$）且值域为 $\mathcal{D}(T)$，反解立得
   
 $$
 T = i(I + U)(I - U)^{-1} \qquad \text{于 } \mathcal{D}(T) = \operatorname{ran}(I - U).
@@ -356,7 +354,7 @@ $$
 
   **第三步（经 Möbius 映射拉回至实轴）**：映射 $\kappa : \mathbb{R} \xrightarrow{\sim} S^1 \setminus \{1\},\; \kappa(\lambda) = \frac{\lambda - i}{\lambda + i}$ 是同胚，逆映射 $\kappa^{-1}(z) = i\frac{1+z}{1-z}$。定义拉回 PVM：$E(\Delta) \coloneqq E_U(\kappa(\Delta))$（$\Delta \in \mathcal{B}(\mathbb{R})$）。检验 $T = i(I + U)(I - U)^{-1} = \int_{S^1\setminus\{1\}} \kappa^{-1}(z)\,\mathrm{d} E_U(z) = \int_\mathbb{R} \lambda\,\mathrm{d} E(\lambda)$ 及其精确定义域（$x \in \operatorname{ran}(I - U) \iff \int |1-z|^{-2}\,\mathrm{d}\|E_U(z)x\|^2 < \infty \iff \int (1 + \lambda^2)\,\mathrm{d}\|E(\lambda)x\|^2 < \infty$），唯一性则由预解式 $R_z(T) = \int_\mathbb{R} (\lambda - z)^{-1}\,\mathrm{d} E(\lambda)$（$z \in \mathbb{C} \setminus \mathbb{R}$）经 Stieltjes 反演唯一决定测度 $\mu_x$ 保证。 $\blacksquare$
 
-### 12.4.8 Stone 单参数强连续酉群定理与量子演化
+### 12.3.3 Stone 单参数强连续酉群定理与量子演化
 
 在量子力学中，孤立系统的态矢量 $\psi(t) \in H$ 随时间的演化必须保持总概率 $\|\psi(t)\|^2 = \|\psi(0)\|^2$ 守恒并满足时间平移不变性——这恰好定义了一个**单参数强连续酉群**。Stone 定理给出了它与自伴哈密顿算子之间的严格一一对应：
 
@@ -485,7 +483,7 @@ if __name__ == "__main__":
 ## 本章习题
 
 1. **12.1** **[基础]**
-    利用平行四边形法则（式 (定义 12.1)）证明：配备一致范数 $\|\cdot\|_\infty$ 的空间 $C([0,1])$ 以及当 $p \neq 2$ 时的序列空间 $\ell^p(\mathbb{N})$，其范数都**不可能**由任何内积诱导出来。
+    利用平行四边形法则（式 (12.1)）证明：配备一致范数 $\|\cdot\|_\infty$ 的空间 $C([0,1])$ 以及当 $p \neq 2$ 时的序列空间 $\ell^p(\mathbb{N})$，其范数都**不可能**由任何内积诱导出来。
 2. **12.2** **[基础]**
     在 $\ell^2(\mathbb{N})$ 上考察右移位算子 $S(x_1, x_2, \dots) = (0, x_1, x_2, \dots)$ 与左移位算子 $S^*(x_1, x_2, \dots) = (x_2, x_3, \dots)$。精确求出 $S$ 与 $S^*$ 各自的点谱 $\sigma_p$、连续谱 $\sigma_c$ 与剩余谱 $\sigma_r$，并验证对一切正整数 $k$ 均有 $\operatorname{ind}(S^k) = -k$。
 3. **12.3** **[进阶]**
@@ -495,7 +493,7 @@ $$
 K x = \sum_n s_n \langle e_n, x\rangle f_n \qquad (\forall x \in H_1)
 $$
 
-    在算子范数意义下收敛（由此立得每个紧算子都是有限秩算子的范数极限）。
+    在算子范数意义下收敛（由此立得每个紧算子都是有限秩算子的范数极限；有限维矩阵 SVD 与最佳低秩逼近 Eckart–Young 定理见卷六·第 2 章）。
 4. **12.4** **[进阶]**
     在 $H = L^2(\mathbb{R})$ 上考察**位置算子** $(Q\psi)(x) = x\psi(x)$，其定义域为 $\mathcal{D}(Q) = \{\psi \in L^2(\mathbb{R}) \mid x\psi \in L^2(\mathbb{R})\}$。
     (a) 证明 $Q$ 是自伴算子，具有纯连续谱 $\sigma(Q) = \sigma_c(Q) = \mathbb{R}$（无特征值），并显式写出其投影值测度 $E(\Delta)$ 与 Stone 酉群 $e^{-itQ}$。

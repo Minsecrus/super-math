@@ -21,11 +21,10 @@
   任一结合 $k$-代数 $A$ 以换位子 $[a,b]=ab-ba$ 成为李代数。取 $A=M_n(k)$ 得 ${\mathfrak{gl}}_n(k)$，矩阵单位满足 $[E_{ij},E_{kl}]=\delta_{jk}E_{il}-\delta_{li}E_{kj}$。因 $\operatorname{tr}(AB)=\operatorname{tr}(BA)$，迹零矩阵构成子代数 ${\mathfrak{sl}}_n(k)$，维数 $n^2-1$。对可逆矩阵 $J$，集合 $\{X\mid X^{\mathsf T}J+JX=0\}$ 恰是满足 $B(Xu,v)+B(u,Xv)=0$ 的无穷小变换之全体，其中 $B(u,v)=u^{\mathsf T}Jv$，它对括号封闭。$J$ 取对称非退化矩阵得**正交李代数**（orthogonal Lie algebra）${\mathfrak{so}}_n$（维数 $n(n-1)/2$）；取 $J=\left(\begin{smallmatrix}0&I_n\\-I_n&0\end{smallmatrix}\right)$ 得**辛李代数**（symplectic Lie algebra）${\mathfrak{sp}}_{2n}$，其元素形如 $\left(\begin{smallmatrix}a&b\\c&-a^{\mathsf T}\end{smallmatrix}\right)$（$b,c$ 对称），维数 $n(2n+1)$。上三角矩阵 ${\mathfrak{b}}_n$ 与严格上三角矩阵 ${\mathfrak{n}}_n$ 也是 ${\mathfrak{gl}}_n$ 的子代数。最基本的非交换例子是 ${\mathfrak{sl}}_2$：基 $e=E_{12},\ h=E_{11}-E_{22},\ f=E_{21}$ 满足
   
 $$
-
-    [h,e]=2e,\qquad [h,f]=-2f,\qquad [e,f]=h .
+[h,e]=2e,\qquad [h,f]=-2f,\qquad [e,f]=h . \tag{14.1}
 $$
 
-  在几何宇宙中，$\operatorname{Der}(k[x_1,\dots,x_n])=\bigoplus_i k[x_1,\dots,x_n]\,\partial_i$ 是无限维李代数；$e\mapsto x\partial_y,\ f\mapsto y\partial_x,\ h\mapsto x\partial_x-y\partial_y$ 满足 (例 14.2)，从而 ${\mathfrak{sl}}_2$ 作用在 $k[x,y]$ 上并保持每个齐次分量。
+  在几何宇宙中，$\operatorname{Der}(k[x_1,\dots,x_n])=\bigoplus_i k[x_1,\dots,x_n]\,\partial_i$ 是无限维李代数；$e\mapsto x\partial_y,\ f\mapsto y\partial_x,\ h\mapsto x\partial_x-y\partial_y$ 满足 (14.1)，从而 ${\mathfrak{sl}}_2$ 作用在 $k[x,y]$ 上并保持每个齐次分量。
 
 ### 14.1.2 导出列、下中心列与 Engel 定理
 
@@ -96,7 +95,7 @@ $$
 > [!IMPORTANT] 命题 14.10（Jordan–Chevalley 分解）
 > 设 $V$ 是有限维复向量空间，$x\in\operatorname{End}(V)$。存在唯一的 $x_s,x_n\in\operatorname{End}(V)$ 使 $x=x_s+x_n$，$x_s$ 可对角化，$x_n$ 幂零，$x_sx_n=x_nx_s$。此外：(1) 存在无常数项的多项式 $p,q\in{\mathbb{C}}[T]$ 使 $x_s=p(x)$，$x_n=q(x)$；(2) 在 ${\mathfrak{gl}}(V)$ 中 $(\operatorname{ad} x)_s=\operatorname{ad} x_s$，$(\operatorname{ad} x)_n=\operatorname{ad} x_n$。
 
-**证明.** 设 $x$ 的特征多项式为 $\prod_i(T-a_i)^{m_i}$（$a_i$ 互异），则 $V=\bigoplus_iV^{a_i}$，$V^{a_i}=\operatorname{ker}(x-a_i)^{m_i}$（第 1.1 节）。由中国剩余定理取 $p$ 使 $p\equiv a_i\pmod{(T-a_i)^{m_i}}$ 对一切 $i$ 成立，且 $p\equiv0\pmod T$（若 $0$ 是某个 $a_i$，此条件已含于前者）。则 $p(x)$ 在 $V^{a_i}$ 上作用为 $a_i$；令 $x_s=p(x)$、$x_n=x-p(x)$，后者在 $V^{a_i}$ 上等于 $x-a_i$，幂零。若 $x=s+n$ 是另一分解，则 $s,n$ 与 $x$ 交换，从而与 $p(x)$ 交换；$x_s-s=n-x_n$ 左边是两个交换的可对角化算子之差，可对角化，右边是两个交换的幂零算子之差，幂零，故为零。(2) 在 $x_s$ 的特征基下 $\operatorname{ad} x_s(E_{ij})=(a_i-a_j)E_{ij}$，故 $\operatorname{ad} x_s$ 可对角化；$\operatorname{ad} x_n$ 幂零（Engel 定理证明的第一段），且 $[\operatorname{ad} x_s,\operatorname{ad} x_n]=\operatorname{ad}[x_s,x_n]=0$，由唯一性得结论。 $\blacksquare$
+**证明.** 复数域上 $x$ 的特征多项式分裂，分解的存在性、唯一性以及 $x_s = p(x)$、$x_n = q(x)$ 为 $x$ 的多项式直接由第 1 章定理 1.20 给出。为使 $p, q$ 无常数项：若 $0$ 是 $x$ 的特征值，则在 $\operatorname{ker} x$ 上 $x_s = 0$ 迫使 $p(0) = 0$；若 $x$ 可逆，由 Cayley–Hamilton 定理（定理 1.5）可将 $\mathrm{id}_V$ 写为 $x$ 的无常数项多项式，从而消去 $p$ 的常数项，并取 $q(T) = T - p(T)$。(2) 记 $x_s$ 的特征值为 $a_i$，在其特征基下 $\operatorname{ad} x_s(E_{ij})=(a_i-a_j)E_{ij}$，故 $\operatorname{ad} x_s$ 可对角化；$\operatorname{ad} x_n$ 幂零（Engel 定理证明的第一段），且 $[\operatorname{ad} x_s,\operatorname{ad} x_n]=\operatorname{ad}[x_s,x_n]=0$，由唯一性得结论。 $\blacksquare$
 
 对完全域上的算子，经 Galois 下降同样有 Jordan–Chevalley 分解；对非完全域可能失败：在 $k={\mathbb{F}}_p(t)$ 上，$Ae_i=e_{i+1}$（$i<p$）、$Ae_p=te_1$ 的特征多项式为 $T^p-t=(T-t^{1/p})^p$，故 $A_s=t^{1/p}I$ 不定义在 $k$ 上。
 
@@ -242,7 +241,7 @@ $$
   非零的 $v_j$ 属于不同特征值，线性无关；取最小的 $n$ 使 $v_{n+1}=0$，则 $0=ev_{n+1}=(\lambda-n)v_n$，故 $\lambda=n$。$\mathrm{span}(v_0,\dots,v_n)$ 稳定，等于 $V$。这给出 (1)(2)；在 ${\mathbb{C}}[x,y]_n$ 中取 $v_j=\binom nj x^{n-j}y^j$ 即为实现。(3) 每个 $V(n)$ 恰在 $n$ 为偶数时贡献 $\dim V_0$ 一维，在 $n$ 为奇数时贡献 $\dim V_1$ 一维。 $\blacksquare$
 
 > [!IMPORTANT] 定理 14.26（根的基本性质）
-> (1) $\Phi$ 张成 ${\mathfrak{h}}^*$，且 $\alpha\in\Phi\Rightarrow-\alpha\in\Phi$；对 $x\in{\mathfrak{g}}_\alpha$、$y\in{\mathfrak{g}}_{-\alpha}$ 有 $[x,y]=K(x,y)t_\alpha$。(2) $(\alpha,\alpha)\neq0$；令 $h_\alpha=2t_\alpha/(\alpha,\alpha)$，对任意 $0\neq e_\alpha\in{\mathfrak{g}}_\alpha$ 存在 $f_\alpha\in{\mathfrak{g}}_{-\alpha}$ 使 $(e_\alpha,h_\alpha,f_\alpha)$ 满足 (例 14.2)，称为 **${\mathfrak{sl}}_2$-三元组**（$\mathfrak{sl}_2$-triple），张成子代数 $\mathfrak{s}_\alpha\cong{\mathfrak{sl}}_2$。(3) $\dim{\mathfrak{g}}_\alpha=1$，且 $c\alpha\in\Phi$（$c\in{\mathbb{C}}$）当且仅当 $c=\pm1$。(4) 对 $\alpha,\beta\in\Phi$，$\beta(h_\alpha)=2(\beta,\alpha)/(\alpha,\alpha)\in{\mathbb{Z}}$，且 $\beta-\beta(h_\alpha)\alpha\in\Phi$。(5) 若 $\beta\neq\pm\alpha$，则 $\{k\in{\mathbb{Z}}\mid\beta+k\alpha\in\Phi\}$ 是区间 $[-r,q]$，$r-q=\beta(h_\alpha)$；若 $\alpha+\beta\in\Phi$，则 $[{\mathfrak{g}}_\alpha,{\mathfrak{g}}_\beta]={\mathfrak{g}}_{\alpha+\beta}$。(6) $(\alpha,\beta)\in{\mathbb{Q}}$；$\Phi$ 的实张成 $E$ 满足 $\dim_{\mathbb{R}} E=\dim_{\mathbb{C}}{\mathfrak{h}}$，且 $(\cdot,\cdot)$ 在 $E$ 上正定。
+> (1) $\Phi$ 张成 ${\mathfrak{h}}^*$，且 $\alpha\in\Phi\Rightarrow-\alpha\in\Phi$；对 $x\in{\mathfrak{g}}_\alpha$、$y\in{\mathfrak{g}}_{-\alpha}$ 有 $[x,y]=K(x,y)t_\alpha$。(2) $(\alpha,\alpha)\neq0$；令 $h_\alpha=2t_\alpha/(\alpha,\alpha)$，对任意 $0\neq e_\alpha\in{\mathfrak{g}}_\alpha$ 存在 $f_\alpha\in{\mathfrak{g}}_{-\alpha}$ 使 $(e_\alpha,h_\alpha,f_\alpha)$ 满足 (14.1)，称为 **${\mathfrak{sl}}_2$-三元组**（$\mathfrak{sl}_2$-triple），张成子代数 $\mathfrak{s}_\alpha\cong{\mathfrak{sl}}_2$。(3) $\dim{\mathfrak{g}}_\alpha=1$，且 $c\alpha\in\Phi$（$c\in{\mathbb{C}}$）当且仅当 $c=\pm1$。(4) 对 $\alpha,\beta\in\Phi$，$\beta(h_\alpha)=2(\beta,\alpha)/(\alpha,\alpha)\in{\mathbb{Z}}$，且 $\beta-\beta(h_\alpha)\alpha\in\Phi$。(5) 若 $\beta\neq\pm\alpha$，则 $\{k\in{\mathbb{Z}}\mid\beta+k\alpha\in\Phi\}$ 是区间 $[-r,q]$，$r-q=\beta(h_\alpha)$；若 $\alpha+\beta\in\Phi$，则 $[{\mathfrak{g}}_\alpha,{\mathfrak{g}}_\beta]={\mathfrak{g}}_{\alpha+\beta}$。(6) $(\alpha,\beta)\in{\mathbb{Q}}$；$\Phi$ 的实张成 $E$ 满足 $\dim_{\mathbb{R}} E=\dim_{\mathbb{C}}{\mathfrak{h}}$，且 $(\cdot,\cdot)$ 在 $E$ 上正定。
 
 **证明.** (1) 若 $t\in{\mathfrak{h}}$ 被一切根零化，则 $\operatorname{ad} t=0$，$t\in\mathfrak{z}({\mathfrak{g}})=0$。若 $-\alpha\notin\Phi$，则 $K({\mathfrak{g}}_\alpha,{\mathfrak{g}})=0$，矛盾。$[x,y]\in{\mathfrak{g}}_0={\mathfrak{h}}$，且对 $t\in{\mathfrak{h}}$，$K(t,[x,y])=K([t,x],y)=\alpha(t)K(x,y)=K(t,K(x,y)t_\alpha)$。
 
@@ -314,10 +313,10 @@ Cartan 矩阵在同时重排行列的意义下与 $\Delta$ 的选取无关（不
 > 设 ${\mathfrak{g}}$ 半单，${\mathfrak{h}},\Delta,A$ 如上，取 $e_i\in{\mathfrak{g}}_{\alpha_i}$、$f_i\in{\mathfrak{g}}_{-\alpha_i}$ 使 $(e_i,h_i,f_i)$ 为 ${\mathfrak{sl}}_2$-三元组，$h_i=h_{\alpha_i}$。则 $e_i,f_i,h_i$ 生成 ${\mathfrak{g}}$，且满足
 >
 > $$
-> \begin{aligned}
+> \begin{gathered}
 > [h_i,h_j]=0,\quad [h_i,e_j]=a_{ji}e_j,\quad [h_i,f_j]=-a_{ji}f_j,\quad [e_i,f_j]=\delta_{ij}h_i,\\
 >     (\operatorname{ad} e_i)^{1-a_{ji}}e_j=0,\qquad (\operatorname{ad} f_i)^{1-a_{ji}}f_j=0\quad(i\neq j).
-> \end{aligned}
+> \end{gathered}
 > $$
 >
 >   反之（Serre 定理），对任一根系的 Cartan 矩阵 $A$，由上述生成元与关系定义的李代数 ${\mathfrak{g}}(A)$ 是有限维半单李代数，以 $\mathrm{span}(h_i)$ 为 Cartan 子代数，根系为 $\Phi$。因此复半单李代数的同构类与根系的同构类、亦即 Dynkin 图一一对应，单李代数对应连通图。
@@ -457,7 +456,7 @@ print("E8 chain", orbit_chain(cartan("E8")))
 
 #### 数值与代码镜像：Lean 4：在核心语言中验证 ${\mathfrak{sl}}_2$ 的结构常数
 
-为不依赖库的具体接口名，下面在 Lean 4 核心语言中自定义 $2\times2$ 整数矩阵、乘法与换位子，并以三条定理陈述 (例 14.2)。各定理的两边都是不含变量的闭项，证明思路是让 `decide` 借助派生的可判定相等性对两边逐分量求值比较。
+为不依赖库的具体接口名，下面在 Lean 4 核心语言中自定义 $2\times2$ 整数矩阵、乘法与换位子，并以三条定理陈述 (14.1)。各定理的两边都是不含变量的闭项，证明思路是让 `decide` 借助派生的可判定相等性对两边逐分量求值比较。
 
 ```lean
 -- 2 x 2 整数矩阵的最小结构
@@ -512,6 +511,6 @@ theorem sl2_ef : br sl2E sl2F = sl2H := by decide
 4. **14.4** **[进阶]**
     在 $S_n=W(A_{n-1})$ 中取 $s_i=(i\ i{+}1)$。(a) 利用定理 14.38(3) 证明 $\ell(w)$ 等于逆序数 $\#\{i<j\mid w(i)>w(j)\}$。(b) 求最长元 $w_0$ 及 $\ell(w_0)$。(c) 证明 $\sum_{w\in S_n}q^{\ell(w)}=\prod_{i=1}^{n}(1+q+\cdots+q^{i-1})$（提示：按 $w^{-1}(n)$ 的位置分解）。(d) 对 $w=s_1s_2s_1\in S_3$ 与 $j=2$ 直接验证交换条件。
 5. **14.5** **[挑战]**
-    （单边图的 ADE 判定）设 $\Gamma$ 是有限连通单图，顶点 $1,\dots,n$，令 $q_\Gamma(x)=\sum_ix_i^2-\sum_{\{i,j\}\text{ 为边}}x_ix_j$。(a) 对 $\tilde A_n$（$n\ge2$，$n+1$ 个顶点的圈）、$\tilde D_4$（四个端点的星形）、$\tilde D_n$（$n\ge5$，$n-3$ 个顶点的链两端各接两个端点）、$\tilde E_6=T_{3,3,3}$、$\tilde E_7=T_{2,4,4}$、$\tilde E_8=T_{2,3,6}$ 各给出正整数向量 $\delta$ 使 $q_\Gamma(\delta)=0$（$T_{p,q,r}$ 表示中心加上长为 $p-1,q-1,r-1$ 的三条臂）。(b) 证明：若 $\Gamma$ 含上述某图作为子图（不要求是诱导子图），则 $q_\Gamma$ 不正定。(c) 由此证明 $q_\Gamma$ 正定的连通单图只能是 $A_n,D_n,E_6,E_7,E_8$，并利用第第 14.3.3 节 小节的根系实现说明它们确实正定。
+    （单边图的 ADE 判定）设 $\Gamma$ 是有限连通单图，顶点 $1,\dots,n$，令 $q_\Gamma(x)=\sum_ix_i^2-\sum_{\{i,j\}\text{ 为边}}x_ix_j$。(a) 对 $\tilde A_n$（$n\ge2$，$n+1$ 个顶点的圈）、$\tilde D_4$（四个端点的星形）、$\tilde D_n$（$n\ge5$，$n-3$ 个顶点的链两端各接两个端点）、$\tilde E_6=T_{3,3,3}$、$\tilde E_7=T_{2,4,4}$、$\tilde E_8=T_{2,3,6}$ 各给出正整数向量 $\delta$ 使 $q_\Gamma(\delta)=0$（$T_{p,q,r}$ 表示中心加上长为 $p-1,q-1,r-1$ 的三条臂）。(b) 证明：若 $\Gamma$ 含上述某图作为子图（不要求是诱导子图），则 $q_\Gamma$ 不正定。(c) 由此证明 $q_\Gamma$ 正定的连通单图只能是 $A_n,D_n,E_6,E_7,E_8$，并利用第 14.3.3 小节的根系实现说明它们确实正定。
 6. **14.6** **[编程]**
-    推广第第 14.4.1 节 小节的脚本：(a) 按本章约定写出 $F_4,E_6,E_7$ 的 Cartan 矩阵，生成正根并验证 $|\Phi^+|=24,36,63$；(b) 求最高根 $\theta$ 与 Coxeter 数 $h=\mathrm{ht}(\theta)+1$，验证 $|\Phi|=rh$；(c) 用轨道递推计算 $|W|$ 并与 $1152$、$51840$、$2903040$ 比对，打印各自的轨道长序列；(d) 由 Cartan 矩阵构造 Coxeter 矩阵 $m_{ij}$，对 $G_2$ 与 $F_4$ 打印之。
+    推广第 14.4.1 小节的脚本：(a) 按本章约定写出 $F_4,E_6,E_7$ 的 Cartan 矩阵，生成正根并验证 $|\Phi^+|=24,36,63$；(b) 求最高根 $\theta$ 与 Coxeter 数 $h=\mathrm{ht}(\theta)+1$，验证 $|\Phi|=rh$；(c) 用轨道递推计算 $|W|$ 并与 $1152$、$51840$、$2903040$ 比对，打印各自的轨道长序列；(d) 由 Cartan 矩阵构造 Coxeter 矩阵 $m_{ij}$，对 $G_2$ 与 $F_4$ 打印之。

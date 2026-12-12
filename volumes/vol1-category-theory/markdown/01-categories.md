@@ -13,13 +13,13 @@
 > 一个**范畴（category）** $\mathcal{C}$ 由以下数据组成：
 >
 > - 一个**对象（objects）**的汇集（collection）$\operatorname{Ob}(\mathcal{C})$，其成员记为 $A, B, C, \dots$（常简写为 $A \in \mathcal{C}$）；
-> - 对任意对象 $A, B \in \operatorname{Ob}(\mathcal{C})$，一个从 $A$ 到 $B$ 的**态射（morphisms）**（亦称**箭头**或**映射**）的汇集 $\mathcal{C}(A, B)$（亦记为 $\Hom_{\mathcal{C}}(A, B)$）。若 $f \in \mathcal{C}(A, B)$，记作 $f : A \to B$ 或 $A \xrightarrow{f} B$，称 $A = \operatorname{dom}(f)$ 为 $f$ 的**定义域（源，domain/source）**，$B = \operatorname{cod}(f)$ 为 $f$ 的**余域（目标，codomain/target）**；
+> - 对任意对象 $A, B \in \operatorname{Ob}(\mathcal{C})$，一个从 $A$ 到 $B$ 的**态射（morphisms）**（亦称**箭头**或**映射**）的汇集 $\mathcal{C}(A, B)$（亦记为 $\operatorname{Hom}_{\mathcal{C}}(A, B)$）。若 $f \in \mathcal{C}(A, B)$，记作 $f : A \to B$ 或 $A \xrightarrow{f} B$，称 $A = \operatorname{dom}(f)$ 为 $f$ 的**定义域（源，domain/source）**，$B = \operatorname{cod}(f)$ 为 $f$ 的**余域（目标，codomain/target）**；
 > - 对任意对象 $A, B, C \in \operatorname{Ob}(\mathcal{C})$，一个称为**复合（composition）**的运算
 >
 > $$
 > \circ : \mathcal{C}(B, C) \times \mathcal{C}(A, B) \longrightarrow \mathcal{C}(A, C), \qquad (g, f) \longmapsto g \circ f \text{（常简记为 } gf\text{）};
 > $$
-> - 对每个对象 $A \in \operatorname{Ob}(\mathcal{C})$，一个指定的**恒等态射（identity morphism）** $\id_A \in \mathcal{C}(A, A)$（亦常记作 $1_A$）。
+> - 对每个对象 $A \in \operatorname{Ob}(\mathcal{C})$，一个指定的**恒等态射（identity morphism）** $\mathrm{id}_A \in \mathcal{C}(A, A)$（亦常记作 $1_A$）。
 >
 >   上述数据必须满足两条公理：
 >
@@ -31,15 +31,15 @@
 > 2. **单位律（Identity / Unitality Laws）**：对任意态射 $f : A \to B$，均有
 >
 > $$
-> f \circ \id_A = f = \id_B \circ f.
+> f \circ \mathrm{id}_A = f = \mathrm{id}_B \circ f.
 > $$
 
 > **注 1.2（记号、零重复合与态射优先性）**：
   
 1. **复合的阅读方向**：$g \circ f$ 表示先施行 $f$、再施行 $g$，可读作“$g$ 在 $f$ 之后（$g$ after $f$）”。这一习惯源于传统数学分析中的 $\sin(\cos(x))$。
-2. **零重复合与省略括号**：由结合律与单位律，对任意 $n \ge 0$ 条首尾相接的态射链 $A_0 \xrightarrow{f_1} A_1 \xrightarrow{f_2} \cdots \xrightarrow{f_n} A_n$，无论如何加括号或插入恒等态射，所得复合都唯一相等，可安全简记为 $f_n f_{n-1}\cdots f_1$。特别地，当 $n=0$ 时，恒等态射 $\id_{A_0}$ 恰可视为**零重复合**，正如数字 $1$ 是零个数的乘积。
+2. **零重复合与省略括号**：由结合律与单位律，对任意 $n \ge 0$ 条首尾相接的态射链 $A_0 \xrightarrow{f_1} A_1 \xrightarrow{f_2} \cdots \xrightarrow{f_n} A_n$，无论如何加括号或插入恒等态射，所得复合都唯一相等，可安全简记为 $f_n f_{n-1}\cdots f_1$。特别地，当 $n=0$ 时，恒等态射 $\mathrm{id}_{A_0}$ 恰可视为**零重复合**，正如数字 $1$ 是零个数的乘积。
 3. **态射优先（Morphisms take primacy）**：从底图看，范畴是一个带有指定自环的*自反箭图（reflexive quiver）*；每个对象与其恒等态射一一对应，而恒等态射可由“作为复合的双边单位”唯一刻画。因此，范畴本质上完全由态射及其部分复合代数决定——尽管习惯上我们常按对象命名范畴，但**态射才是第一公民**。
-4. **定义域与余域的唯一性**：每个态射都有明确指定的定义域与余域，即当 $(A,B) \neq (A',B')$ 时约定 $\mathcal{C}(A,B) \cap \mathcal{C}(A',B') = \emptyset$。正如 Eilenberg 与 Mac Lane 在 1945 年奠基论文中所坚持的：两个仅余域不同的函数（如 $x \mapsto x^2$ 分别视作 $\mathbb{R} \to \mathbb{R}$ 与 $\mathbb{R} \to \R_{\ge 0}$）在范畴论中是*不同*的态射。
+4. **定义域与余域的唯一性**：每个态射都有明确指定的定义域与余域，即当 $(A,B) \neq (A',B')$ 时约定 $\mathcal{C}(A,B) \cap \mathcal{C}(A',B') = \emptyset$。正如 Eilenberg 与 Mac Lane 在 1945 年奠基论文中所坚持的：两个仅余域不同的函数（如 $x \mapsto x^2$ 分别视作 $\mathbb{R} \to \mathbb{R}$ 与 $\mathbb{R} \to \mathbb{R}_{\ge 0}$）在范畴论中是*不同*的态射。
 
 定义 1.1 谨慎地使用“汇集（collection）”而非“集合（set）”，正是因为 Russell 悖论表明不存在“所有集合构成的集合”。
 
@@ -50,7 +50,7 @@
 在严格集合论基础中，通常借助真类（proper classes）或 Grothendieck 宇宙来严谨化“小”与“大”。本书中遇到的大多数常见范畴（如 $\mathbf{Set}, \mathbf{Grp}, \mathbf{Top}$）都不是小范畴，但均为局部小范畴。
 
 > [!NOTE] 大小问题与 Grothendieck 宇宙防线
-> 若允许构造“所有范畴之范畴”并对其自身取函子范畴 $[\mathcal{C}^{\mathrm{op}},\mathbf{Set}]$，将触发 Russell 悖论；同时米田引理与小极限要求 $\mathcal{C}(A,B)$ 是真正集合。标准防线是 **Grothendieck 宇宙公理**：每个集合皆属于某个传递且对配对、幂集及 $\mathcal{U}$-索引并（对任意 $I\in\mathcal{U}$ 与 $\{x_i\}_{i\in I}\subseteq\mathcal{U}$ 有 $\bigcup_{i\in I}x_i\in\mathcal{U}$）封闭的集合 $\mathcal{U}$（在 ZFC 中等价于存在任意大的强不可达基数 $\kappa$，使无限宇宙具层级形态 $\mathcal{U}=V_\kappa$）。称 $\mathcal{U}$ 的元素为 $\mathcal{U}$-小集合，则 $\Set_{\mathcal{U}},\Cat_{\mathcal{U}}$ 只是更高层宇宙 $\mathcal{U}'\ni\mathcal{U}$ 中的小范畴，借层级塔 $\mathcal{U}_0\in\mathcal{U}_1\in\cdots$ 即可安全处理大构造。
+> 若允许构造“所有范畴之范畴”并对其自身取函子范畴 $[\mathcal{C}^{\mathrm{op}},\mathbf{Set}]$，将触发 Russell 悖论；同时米田引理与小极限要求 $\mathcal{C}(A,B)$ 是真正集合。标准防线是 **Grothendieck 宇宙公理**：每个集合皆属于某个传递且对配对、幂集及 $\mathcal{U}$-索引并（对任意 $I\in\mathcal{U}$ 与 $\{x_i\}_{i\in I}\subseteq\mathcal{U}$ 有 $\bigcup_{i\in I}x_i\in\mathcal{U}$）封闭的集合 $\mathcal{U}$（在 ZFC 中等价于存在任意大的强不可达基数 $\kappa$，使无限宇宙具层级形态 $\mathcal{U}=V_\kappa$）。称 $\mathcal{U}$ 的元素为 $\mathcal{U}$-小集合，则 $\mathbf{Set}_{\mathcal{U}},\mathbf{Cat}_{\mathcal{U}}$ 只是更高层宇宙 $\mathcal{U}'\ni\mathcal{U}$ 中的小范畴，借层级塔 $\mathcal{U}_0\in\mathcal{U}_1\in\cdots$ 即可安全处理大构造。
 
 范畴论最强大的推演工具是**交换图（commutative diagrams）**。非正式地说，范畴 $\mathcal{C}$ 中的一个**图（diagram）**是由 $\mathcal{C}$ 的若干对象（作顶点）与态射（作有向边）组成的有向多重图（同一对象或态射可多次出现，且每个顶点的恒等态射及沿路径的复合隐式存在）。
 
@@ -111,34 +111,34 @@ flowchart LR
 >
 >   在 $x = \pm 1$ 处取值为 $0$，在 $x = 0$ 处却取值为 $1$，呈现“双井”形状，显然**不再是凸函数**！因此“$\mathbb{R}$ 与全体凸函数”对复合不封闭，不构成范畴（下半连续函数同理）。
 >
->   此外，同一个数学载体（例如 $\mathbb{R}$ 与 $\mathbb{R}^2$）可以同时栖身于多个范畴之中，因此写态射集时务必明确所处的范畴语境：$\Hom_{\mathbf{Set}}(\mathbb{R}, \mathbb{R}^2)$（全体函数）、$\Hom_{\mathbf{Top}}(\mathbb{R}, \mathbb{R}^2)$（连续函数）与 $\Hom_{\Vect_{\mathbb{R}}}(\mathbb{R}, \mathbb{R}^2)$（线性映射）是截然不同的集合。
+>   此外，同一个数学载体（例如 $\mathbb{R}$ 与 $\mathbb{R}^2$）可以同时栖身于多个范畴之中，因此写态射集时务必明确所处的范畴语境：$\operatorname{Hom}_{\mathbf{Set}}(\mathbb{R}, \mathbb{R}^2)$（全体函数）、$\operatorname{Hom}_{\mathbf{Top}}(\mathbb{R}, \mathbb{R}^2)$（连续函数）与 $\operatorname{Hom}_{\mathbf{Vect}_{\mathbb{R}}}(\mathbb{R}, \mathbb{R}^2)$（线性映射）是截然不同的集合。
 
 ## 1.2 范畴宇宙的三大原型：结构、运算与关系
 
 初学者初识范畴，往往只见“集合 + 额外结构”这一类大型范畴，容易产生错觉。事实上，*范畴的对象完全不必像集合，范畴的态射也完全不必像函数。*
 
-### 1.5.1 原型一：结构与保结构映射（大型具体范畴）
+### 1.2.1 原型一：结构与保结构映射（大型具体范畴）
 
 #### 例 1.5（常见数学结构的范畴）
 
   以下均为局部小范畴（但非小范畴），其对象为带有某种数学结构的集合，态射为保持该结构的函数，复合为普通函数复合：
   
-- $\mathbf{Set}$：对象为集合，态射为函数；$\mathbf{FinSet}$ 为有限集合与函数的范畴；$\Set_*$ 为带基点的集合与保基点函数。
+- $\mathbf{Set}$：对象为集合，态射为函数；$\mathbf{FinSet}$ 为有限集合与函数的范畴；$\mathbf{Set}_*$ 为带基点的集合与保基点函数。
 - $\mathbf{Grp}$（群与群同态）、$\mathbf{Ab}$（阿贝尔群与群同态）、$\mathbf{Mon}$（幺半群与幺半群同态）、$\mathbf{Ring}$（带单位元的结合环与保单位元的环同态）、$\mathbf{CRing}$（交换幺环与环同态）。
-- 对固定的域 $k$，$\Vect_k$ 为 $k$-向量空间与线性映射的范畴，$\FdVect_k$ 为有限维 $k$-向量空间与线性映射的范畴；更一般地，对幺环 $R$，$\Mod_R$ 为左 $R$-模与模同态的范畴（当 $R = \mathbb{Z}$ 时即 $\mathbf{Ab}$）。
-- $\mathbf{Top}$（拓扑空间与连续映射）、$\Top_*$（带基点空间与保基点连续映射）、$\mathbf{Pos}$（偏序集与单调保序映射）、$\mathbf{Grph}$（无向/有向图与保邻接关系的图同态）、$\Ch_R$（$R$-模链复形与链同态）。
+- 对固定的域 $k$，$\mathbf{Vect}_k$ 为 $k$-向量空间与线性映射的范畴，$\mathbf{FdVect}_k$ 为有限维 $k$-向量空间与线性映射的范畴；更一般地，对幺环 $R$，$\mathbf{Mod}_R$ 为左 $R$-模与模同态的范畴（当 $R = \mathbb{Z}$ 时即 $\mathbf{Ab}$）。
+- $\mathbf{Top}$（拓扑空间与连续映射）、$\mathbf{Top}_*$（带基点空间与保基点连续映射）、$\mathbf{Pos}$（偏序集与单调保序映射）、$\mathbf{Grph}$（无向/有向图与保邻接关系的图同态）、$\mathbf{Ch}_R$（$R$-模链复形与链同态）。
 
 #### 例 1.6（非“集合与函数”的抽象范畴）
 
   
-1. **矩阵范畴 $\Mat_R$**：固定幺环 $R$，对象为自然数 $n \in \mathbb{N}$（含 $n=0$），从 $n$ 到 $m$ 的态射是 $R$ 上的 $m \times n$ 矩阵 $A$（当 $m=0$ 或 $n=0$ 时约定恰有唯一的空矩阵 $0_{m,n}$）。态射复合即为矩阵乘法：若 $A : n \to m$（$m \times n$）且 $B : m \to k$（$k \times m$），则 $B \circ A = BA : n \to k$（$k \times n$），单位矩阵 $I_n$ 充当恒等态射。
-2. **同伦范畴 $\mathbf{Htpy}$（亦记 $\Top_h$）**：对象为拓扑空间，但从 $X$ 到 $Y$ 的态射不再是连续映射本身，而是连续映射的**同伦等价类** $[f]$。
+1. **矩阵范畴 $\mathbf{Mat}_R$**：固定幺环 $R$，对象为自然数 $n \in \mathbb{N}$（含 $n=0$），从 $n$ 到 $m$ 的态射是 $R$ 上的 $m \times n$ 矩阵 $A$（当 $m=0$ 或 $n=0$ 时约定恰有唯一的空矩阵 $0_{m,n}$）。态射复合即为矩阵乘法：若 $A : n \to m$（$m \times n$）且 $B : m \to k$（$k \times m$），则 $B \circ A = BA : n \to k$（$k \times n$），单位矩阵 $I_n$ 充当恒等态射。
+2. **同伦范畴 $\mathbf{Htpy}$（亦记 $\mathbf{Top}_h$）**：对象为拓扑空间，但从 $X$ 到 $Y$ 的态射不再是连续映射本身，而是连续映射的**同伦等价类** $[f]$。
 3. **离散范畴与有限序数**：只有恒等态射、对象之间彼此完全孤立的范畴称为**离散范畴（discrete category）**。空范畴 $\mathbf{0}$（或 $\emptyset$）无对象无态射；终端范畴 $\mathbf{1}$ 仅含一个对象与恒等态射；箭头范畴 $\mathbf{2} = (0 \to 1)$ 含两对象及唯一非恒等态射；自然数序数范畴 $\omega$ 由箭图 $0 \to 1 \to 2 \to \cdots$ 自由生成。
 4. **箭图生成的自由范畴**：任给一个有向图 $G$，以 $G$ 的顶点为对象，以顶点间所有有限长度的有向路径为态射（长度为 $0$ 的空路径作恒等态射），路径拼接作复合，即得由 $G$ 生成的**自由范畴（free category）**。
 
-### 1.5.2 原型二：可复合的运算——作为单对象范畴的幺半群与群
+### 1.2.2 原型二：可复合的运算——作为单对象范畴的幺半群与群
 
-在代数学中，一个**幺半群（monoid）** $(M, \cdot, e)$ 是配备结合二元运算 $\cdot : M \times M \to M$ 与双边单位元 $e$ 的集合；若每个元素还有逆元，则构成**群（group）**。群刻画物体的*可逆对称变换*，幺半群则刻画*未必可逆的变换*（如集合 $X$ 上全体自映射 $X \to X$、向量空间 $V$ 上全体线性自同态、或概率论中由马尔可夫核 $k$ 生成的马尔可夫半群 $\{\id_X, k, k^2, \dots\}$）。
+在代数学中，一个**幺半群（monoid）** $(M, \cdot, e)$ 是配备结合二元运算 $\cdot : M \times M \to M$ 与双边单位元 $e$ 的集合；若每个元素还有逆元，则构成**群（group）**。群刻画物体的*可逆对称变换*，幺半群则刻画*未必可逆的变换*（如集合 $X$ 上全体自映射 $X \to X$、向量空间 $V$ 上全体线性自同态、或概率论中由马尔可夫核 $k$ 生成的马尔可夫半群 $\{\mathrm{id}_X, k, k^2, \dots\}$）。
 
 如何把幺半群 $M$ 视为一个范畴？在 $M$ 中任意两个元素皆可相乘，没有任何“源与目标匹配”的限制。要让范畴中任意两条箭头都能无条件复合，唯一办法就是**只设一个对象**！
 
@@ -147,7 +147,7 @@ flowchart LR
 >
 > - 仅有一个形式对象 $\bullet$；
 > - 态射集 $BM(\bullet, \bullet) = M$，即 $M$ 的每个元素 $m$ 都视作一条自环箭头 $m : \bullet \to \bullet$；
-> - 恒等态射 $\id_\bullet = e$，复合由乘法给出：$m_2 \circ m_1 = m_2 \cdot m_1$。
+> - 恒等态射 $\mathrm{id}_\bullet = e$，复合由乘法给出：$m_2 \circ m_1 = m_2 \cdot m_1$。
 >
 >   特别地，当 $G$ 为群时，$BG$ 是一个**单对象且每条态射皆可逆的范畴**。
 
@@ -159,7 +159,7 @@ flowchart LR
   
   
   
-**表：幺半群/群作为集合与作为单对象范畴的对应**
+**表 1.1：幺半群/群作为集合与作为单对象范畴的对应**
 
   
 
@@ -167,13 +167,13 @@ flowchart LR
 | --- | --- | --- |
 | 载体集合 $M$ | 唯一对象 $\bullet$ 的态射集 $BM(\bullet, \bullet)$ | 全体加法器 $\{(+n) \mid n \in \mathbb{N}\}$ |
 | 元素 $m \in M$ | 自环态射 $m : \bullet \to \bullet$ | 平移映射 $(+5)$ |
-| 单位元 $e \in M$ | 恒等态射 $\id_\bullet : \bullet \to \bullet$ | 零加法器 $(+0) = \mathrm{id}$ |
+| 单位元 $e \in M$ | 恒等态射 $\mathrm{id}_\bullet : \bullet \to \bullet$ | 零加法器 $(+0) = \mathrm{id}$ |
 | 二元运算 $m_2 \cdot m_1$ | 态射复合 $m_2 \circ m_1$ | $(+7) \circ (+5) = (+12)$ |
 | 逆元 $g^{-1}$（群情形） | 态射的逆 $g^{-1} : \bullet \to \bullet$ | $(+n)$ 的逆为 $(-n)$（在 $\mathbb{Z}$ 中） |
 
 假设数学教育的顺序倒过来——先学了范畴，再上第一节群论课。当群论教授说“群是一个对象所有可逆对称变换组成的系统”时，你会立刻会心一笑：这不就是“只有一个对象、且所有态射都可逆的特殊范畴”吗？从柯里化视角看，把集合元素 $n \in \mathbb{N}$ 转化为“加法器”函数 $(+n)$，正对应于函数签名 `m -> (m -> m)`；对于非交换的字符串拼接幺半群，选择“右追加器”还是“左前插器”，恰好互为镜像反转（即下文的对偶范畴）！
 
-### 1.5.3 原型三：传递关系——作为“瘦范畴”的预序与偏序
+### 1.2.3 原型三：传递关系——作为“瘦范畴”的预序与偏序
 
 在幺半群 $BM$ 中，对象被压缩到仅剩一个，丰富性全部集中在态射集里；如果走另一个极端——允许有很多对象，却把每对对象间的态射数压缩到**至多一条**，我们会得到什么？
 
@@ -191,7 +191,7 @@ flowchart LR
 2. **偏序（Partial Order / Poset）**：额外要求**反对称性**（$x \le y$ 且 $y \le x \Rightarrow x = y$），在范畴语言中即“同构的对象必相等”（如幂集 $(\mathcal{P}(S), \subseteq)$）。在计算机科学中，偏序支持拓扑排序，而全序才支持快速排序、归并排序等比较排序算法。
 3. **等价关系（Equivalence Relation）**：额外要求**对称性**（$x \sim y \Rightarrow y \sim x$），即每条箭头都可逆的瘦范畴。
 
-### 1.5.4 从旧范畴构造新范畴
+### 1.2.4 从旧范畴构造新范畴
 
 > [!NOTE] 定义 1.9（子范畴、积范畴与切片范畴）
 > 设 $\mathcal{A}, \mathcal{B}, \mathcal{C}$ 为范畴。
@@ -203,7 +203,7 @@ flowchart LR
 > (\mathcal{A} \times \mathcal{B})((A, B), (A', B')) = \mathcal{A}(A, A') \times \mathcal{B}(B, B'),
 > $$
 >
->     逐分量定义复合 $(f', g') \circ (f, g) = (f' \circ f, g' \circ g)$ 与恒等态射 $\id_{(A,B)} = (\id_A, \id_B)$。
+>     逐分量定义复合 $(f', g') \circ (f, g) = (f' \circ f, g' \circ g)$ 与恒等态射 $\mathrm{id}_{(A,B)} = (\mathrm{id}_A, \mathrm{id}_B)$。
 > 3. **切片范畴（Slice Categories）**：固定对象 $c \in \mathcal{C}$。$c$ **之上的切片范畴** $\mathcal{C}/c$ 以余域为 $c$ 的态射 $f : x \to c$ 为对象，从 $f : x \to c$ 到 $g : y \to c$ 的态射是 $\mathcal{C}$ 中满足 $g \circ h = f$ 的态射 $h : x \to y$（即下方交换三角形）。对偶地，$c$ **之下的余切片范畴** $c/\mathcal{C}$ 以定义域为 $c$ 的态射 $f : c \to x$ 为对象。
 
 ```mermaid
@@ -235,7 +235,7 @@ flowchart LR
 >
 > - 对象与 $\mathcal{C}$ 完全相同：$\operatorname{Ob}(\mathcal{C}^{\mathrm{op}}) = \operatorname{Ob}(\mathcal{C})$；
 > - 对任意对象 $X, Y$，$\mathcal{C}^{\mathrm{op}}(Y, X) = \mathcal{C}(X, Y)$，即 $\mathcal{C}$ 中的每条态射 $f : X \to Y$ 对应 $\mathcal{C}^{\mathrm{op}}$ 中一条反向态射 $f^{\mathrm{op}} : Y \to X$；
-> - 恒等态射为 $(\id_X)^{\mathrm{op}}$；
+> - 恒等态射为 $(\mathrm{id}_X)^{\mathrm{op}}$；
 > - 复合顺序反转：对 $\mathcal{C}^{\mathrm{op}}$ 中可复合的 $g^{\mathrm{op}} : Z \to Y$ 与 $f^{\mathrm{op}} : Y \to X$（对应 $\mathcal{C}$ 中 $X \xrightarrow{f} Y \xrightarrow{g} Z$），定义
 >
 > $$
@@ -247,7 +247,7 @@ flowchart LR
   
 1. 对偏序集 $(P, \le)$，其对偶范畴 $(P, \le)^{\mathrm{op}}$ 恰为反序偏序集 $(P, \ge)$；例如 $(\mathbb{R}, \le)^{\mathrm{op}} \cong (\mathbb{R}, \ge)$，而 $\omega^{\mathrm{op}}$ 呈现为无限递降链 $\cdots \to 3 \to 2 \to 1 \to 0$。
 2. 对群 $G$，$(BG)^{\mathrm{op}}$ 是单对象范畴，其乘法反转：$g \cdot^{\mathrm{op}} h = h \cdot g$，即**反群** $G^{\mathrm{op}}$ 的去环化 $B(G^{\mathrm{op}})$（它用于把群的右作用统一为反群的左作用）。
-3. 对矩阵范畴 $\Mat_R$，$\Mat_R^{\mathrm{op}}$ 中从 $m$ 到 $n$ 的态射恰为 $m \times n$ 矩阵；这意味着当初定义 $\Mat_R$ 时究竟采用左乘列向量还是右乘行向量，在范畴意义下仅仅是取对偶之别。
+3. 对矩阵范畴 $\mathbf{Mat}_R$，$\mathbf{Mat}_R^{\mathrm{op}}$ 中从 $m$ 到 $n$ 的态射恰为 $m \times n$ 矩阵；这意味着当初定义 $\mathbf{Mat}_R$ 时究竟采用左乘列向量还是右乘行向量，在范畴意义下仅仅是取对偶之别。
 
 > **注 1.12（对偶原理与适用边界）**：
   由于范畴公理在“反转一切箭头、交换源与目标、反转复合顺序”的操作下完全自对偶，且显然有 $(\mathcal{C}^{\mathrm{op}})^{\mathrm{op}} = \mathcal{C}$，我们得到**对偶原理（Principle of Duality）**：*任何仅从范畴公理推导出、对一切范畴 $\mathcal{C}$ 成立的定理（或定义），将其陈述与证明中的所有箭头与复合方向反转后，得到的对偶命题（或对偶概念）也自动对一切范畴成立。*
@@ -257,13 +257,13 @@ flowchart LR
 
 在范畴论中，既然不窥探对象的内部元素，我们又如何判断两个对象“本质相同”，以及如何抽象集合论中的“单射（子空间）”与“满射（商空间）”？答案是完全通过态射的方程与交换图来刻画。
 
-### 1.5.5 同构、群胚与同构的可表刻画
+### 1.4.1 同构、群胚与同构的可表刻画
 
 > [!NOTE] 定义 1.13（同构与群胚）
 > 1. 范畴 $\mathcal{C}$ 中的态射 $f : X \to Y$ 称为**同构（isomorphism）**，若存在态射 $g : Y \to X$ 使得
 >
 > $$
-> g \circ f = \id_X \qquad \text{且} \qquad f \circ g = \id_Y.
+> g \circ f = \mathrm{id}_X \qquad \text{且} \qquad f \circ g = \mathrm{id}_Y.
 > $$
 >
 >     此时称 $g$ 为 $f$ 的**逆（inverse）**，称 $X$ 与 $Y$ **同构**，记作 $X \cong Y$。定义域与余域相同的态射称为**自同态（endomorphism）**，可逆的自同态称为**自同构（automorphism）**。
@@ -271,15 +271,15 @@ flowchart LR
 > 3. 任意范畴 $\mathcal{C}$ 中保留全部对象、仅保留所有同构态射构成的子范畴，称为 $\mathcal{C}$ 的**核（core）**或**极大子群胚（maximal subgroupoid）**。例如预序集的核恰为其诱导的等价关系，而 $\mathbf{FinSet}$ 的核是有限集与双射构成的群胚。
 
 > [!IMPORTANT] 命题 1.14（逆的唯一性与左右逆重合）
-> 设 $f : X \to Y$ 为范畴 $\mathcal{C}$ 中的态射。若存在 $g, h : Y \to X$ 使得 $g \circ f = \id_X$ 且 $f \circ h = \id_Y$，则 $g = h$，从而 $f$ 是同构。特别地，同构的逆若存在必唯一，记作 $f^{-1}$。
+> 设 $f : X \to Y$ 为范畴 $\mathcal{C}$ 中的态射。若存在 $g, h : Y \to X$ 使得 $g \circ f = \mathrm{id}_X$ 且 $f \circ h = \mathrm{id}_Y$，则 $g = h$，从而 $f$ 是同构。特别地，同构的逆若存在必唯一，记作 $f^{-1}$。
 
 **证明.** 利用单位律与结合律直接计算：
   
 $$
-g = g \circ \id_Y = g \circ (f \circ h) = (g \circ f) \circ h = \id_X \circ h = h.
+g = g \circ \mathrm{id}_Y = g \circ (f \circ h) = (g \circ f) \circ h = \mathrm{id}_X \circ h = h.
 $$
 
-  因此 $g = h$ 同时满足 $g \circ f = \id_X$ 与 $f \circ g = \id_Y$，故 $f$ 是同构。若 $g, g'$ 都是 $f$ 的双边逆，取 $h = g'$ 即得 $g = g'$。 $\blacksquare$
+  因此 $g = h$ 同时满足 $g \circ f = \mathrm{id}_X$ 与 $f \circ g = \mathrm{id}_Y$，故 $f$ 是同构。若 $g, g'$ 都是 $f$ 的双边逆，取 $h = g'$ 即得 $g = g'$。 $\blacksquare$
 
 作为对偶原理的首次应用，任何局部小范畴中的同构都可以完全通过它在 $\mathbf{Set}$ 中诱导的态射集双射来判定（这正是第 4 章米田引理的先声）。
 
@@ -296,20 +296,20 @@ $$
   
 $$
 \begin{aligned}
-(g_* \circ f_*)(h) &= g \circ (f \circ h) = (g \circ f) \circ h = \id_X \circ h = h, \\
-    (f_* \circ g_*)(k) &= f \circ (g \circ k) = (f \circ g) \circ k = \id_Y \circ k = k.
+(g_* \circ f_*)(h) &= g \circ (f \circ h) = (g \circ f) \circ h = \mathrm{id}_X \circ h = h, \\
+    (f_* \circ g_*)(k) &= f \circ (g \circ k) = (f \circ g) \circ k = \mathrm{id}_Y \circ k = k.
 \end{aligned}
 $$
 
   故 $f_*$ 与 $g_*$ 互为逆映射，从而 $f_*$ 是双射。
 
-  (ii) $\Rightarrow$ (i)：取特殊测试对象 $C = Y$。因为 $f_* : \mathcal{C}(Y, X) \to \mathcal{C}(Y, Y)$ 是满射，存在 $g \in \mathcal{C}(Y, X)$ 使得 $f_*(g) = \id_Y$，即 $f \circ g = \id_Y$。再取测试对象 $C = X$，计算 $f_* : \mathcal{C}(X, X) \to \mathcal{C}(X, Y)$ 在 $g \circ f$ 与 $\id_X$ 处的像：
+  (ii) $\Rightarrow$ (i)：取特殊测试对象 $C = Y$。因为 $f_* : \mathcal{C}(Y, X) \to \mathcal{C}(Y, Y)$ 是满射，存在 $g \in \mathcal{C}(Y, X)$ 使得 $f_*(g) = \mathrm{id}_Y$，即 $f \circ g = \mathrm{id}_Y$。再取测试对象 $C = X$，计算 $f_* : \mathcal{C}(X, X) \to \mathcal{C}(X, Y)$ 在 $g \circ f$ 与 $\mathrm{id}_X$ 处的像：
   
 $$
-f_*(g \circ f) = f \circ (g \circ f) = (f \circ g) \circ f = \id_Y \circ f = f = f \circ \id_X = f_*(\id_X).
+f_*(g \circ f) = f \circ (g \circ f) = (f \circ g) \circ f = \mathrm{id}_Y \circ f = f = f \circ \mathrm{id}_X = f_*(\mathrm{id}_X).
 $$
 
-  由于 $f_*$ 是单射，立得 $g \circ f = \id_X$。于是 $f$ 是同构（以 $g$ 为逆）。
+  由于 $f_*$ 是单射，立得 $g \circ f = \mathrm{id}_X$。于是 $f$ 是同构（以 $g$ 为逆）。
 
   (i) $\Leftrightarrow$ (iii)：由于 (i) $\Leftrightarrow$ (ii) 对*任意*局部小范畴成立，将其应用于对偶范畴 $\mathcal{C}^{\mathrm{op}}$。注意到同构定义显然自对偶（$f^{\mathrm{op}} : Y \to X$ 在 $\mathcal{C}^{\mathrm{op}}$ 中是同构 $\iff f : X \to Y$ 在 $\mathcal{C}$ 中是同构），而在 $\mathcal{C}^{\mathrm{op}}$ 中与 $f^{\mathrm{op}}$ 后复合，即
   
@@ -319,7 +319,7 @@ $$
 
   翻译回 $\mathcal{C}$ 中恰好就是前复合映射 $f^* : \mathcal{C}(Y, C) \to \mathcal{C}(X, C)$！因此 $\mathcal{C}^{\mathrm{op}}$ 中的 (i) $\Leftrightarrow$ (ii) 精确等价于 $\mathcal{C}$ 中的 (i) $\Leftrightarrow$ (iii)。 $\blacksquare$
 
-### 1.5.6 单态射、满态射与分裂单满态射
+### 1.4.2 单态射、满态射与分裂单满态射
 
 将引理 1.15 中的“双射”放宽为“单射”，便自然引出单态射与满态射的对偶定义。
 
@@ -328,8 +328,8 @@ $$
 >
 > 1. 称 $f$ 为**单态射（monomorphism / mono）**（常记 $f : X \hookrightarrow Y$ 或 $X \rightarrowtail Y$），若对任意对象 $W$ 及并行态射 $h, k : W \rightrightarrows X$，凡 $f \circ h = f \circ k$ 必蕴含 $h = k$（即 $f$ 可**左消去**，等价于对一切 $W$，后复合 $f_* : \mathcal{C}(W, X) \to \mathcal{C}(W, Y)$ 是单射）。
 > 2. 对偶地，称 $f$ 为**满态射（epimorphism / epi）**（常记 $f : X \twoheadrightarrow Y$），若对任意对象 $Z$ 及并行态射 $h, k : Y \rightrightarrows Z$，凡 $h \circ f = k \circ f$ 必蕴含 $h = k$（即 $f$ 可**右消去**，等价于对一切 $Z$，前复合 $f^* : \mathcal{C}(Y, Z) \to \mathcal{C}(X, Z)$ 是单射）。
-> 3. 若存在**左逆（收缩 / retraction）** $r : Y \to X$ 使得 $r \circ f = \id_X$，称 $f$ 为**分裂单态射（split monomorphism）**（亦称 $r$ 的**截面 / section**），称 $X$ 是 $Y$ 的**收缩核（retract）**。
-> 4. 对偶地，若存在**右逆（截面 / section）** $s : Y \to X$ 使得 $f \circ s = \id_Y$，称 $f$ 为**分裂满态射（split epimorphism）**（此时 $s$ 为分裂单态射，且 $Y$ 是 $X$ 的收缩核）。
+> 3. 若存在**左逆（收缩 / retraction）** $r : Y \to X$ 使得 $r \circ f = \mathrm{id}_X$，称 $f$ 为**分裂单态射（split monomorphism）**（亦称 $r$ 的**截面 / section**），称 $X$ 是 $Y$ 的**收缩核（retract）**。
+> 4. 对偶地，若存在**右逆（截面 / section）** $s : Y \to X$ 使得 $f \circ s = \mathrm{id}_Y$，称 $f$ 为**分裂满态射（split epimorphism）**（此时 $s$ 为分裂单态射，且 $Y$ 是 $X$ 的收缩核）。
 
 单态射（$fh = fk \Rightarrow h = k$）与满态射（$hf = kf \Rightarrow h = k$）的测试图分别如下：
 
@@ -362,15 +362,15 @@ flowchart LR
 
 **证明.** 依据对偶原理，只需证明前半部分，后半部分立即由对偶获得。
   
-1. 若 $f : X \to Y$ 是分裂单态射，取左逆 $r : Y \to X$ 使 $r \circ f = \id_X$。若 $f \circ h = f \circ k$，两端左复合 $r$ 得 $h = \id_X \circ h = (r \circ f) \circ h = r \circ (f \circ h) = r \circ (f \circ k) = (r \circ f) \circ k = k$，故 $f$ 是单态射。
+1. 若 $f : X \to Y$ 是分裂单态射，取左逆 $r : Y \to X$ 使 $r \circ f = \mathrm{id}_X$。若 $f \circ h = f \circ k$，两端左复合 $r$ 得 $h = \mathrm{id}_X \circ h = (r \circ f) \circ h = r \circ (f \circ h) = r \circ (f \circ k) = (r \circ f) \circ k = k$，故 $f$ 是单态射。
 2. 设 $f : X \to Y$ 与 $g : Y \to Z$ 为单态射，若 $(g \circ f) \circ h = (g \circ f) \circ k$，则 $g \circ (f \circ h) = g \circ (f \circ k)$；由 $g$ 单得 $f \circ h = f \circ k$，再由 $f$ 单得 $h = k$。若 $g \circ f$ 是单态射且 $f \circ h = f \circ k$，两端左复合 $g$ 得 $(g \circ f) \circ h = (g \circ f) \circ k$，于是 $h = k$，故 $f$ 是单态射。
-3. 设 $f : X \to Y$ 同时是单态射与分裂满态射，取右逆 $s : Y \to X$ 满足 $f \circ s = \id_Y$。计算得
+3. 设 $f : X \to Y$ 同时是单态射与分裂满态射，取右逆 $s : Y \to X$ 满足 $f \circ s = \mathrm{id}_Y$。计算得
     
 $$
-f \circ (s \circ f) = (f \circ s) \circ f = \id_Y \circ f = f = f \circ \id_X.
+f \circ (s \circ f) = (f \circ s) \circ f = \mathrm{id}_Y \circ f = f = f \circ \mathrm{id}_X.
 $$
 
-    因 $f$ 是单态射，左消去 $f$ 立得 $s \circ f = \id_X$。结合 $f \circ s = \id_Y$，可知 $f$ 是同构！\qedhere $\blacksquare$
+    因 $f$ 是单态射，左消去 $f$ 立得 $s \circ f = \mathrm{id}_X$。结合 $f \circ s = \mathrm{id}_Y$，可知 $f$ 是同构！\qedhere $\blacksquare$
 
 #### 例 1.18（不同数学世界中的同构、单态射与满态射）
 
@@ -395,14 +395,14 @@ $$
   
   
   
-**表：各大核心范畴中“同构、单态射、满态射与分裂性”的对照谱系**
+**表 1.2：各大核心范畴中“同构、单态射、满态射与分裂性”的对照谱系**
 
   
 
 | **范畴** | **同构** | **单态射** | **满态射** | **所有单/满皆分裂？** |
 | --- | --- | --- | --- | --- |
 | $\mathbf{Set}$ | 双射 | 单射 | 满射 | 单（非空源）是；满 $\iff$ 选择公理 |
-| $\FdVect_k$ | 双射线性映射 | 单射线性映射 | 满射线性映射 | 均是（可补子空间/选基） |
+| $\mathbf{FdVect}_k$ | 双射线性映射 | 单射线性映射 | 满射线性映射 | 均是（可补子空间/选基） |
 | $\mathbf{Grp}$ | 群同构 | 单同态 | 满同态 | 否（如 $\mathbb{Z} \hookrightarrow \mathbb{R}$ 非分裂单） |
 | $\mathbf{Ring}$ | 环同构 | 单环同态 | 严格宽于满射 | 否（$\mathbb{Z} \hookrightarrow \mathbb{Q}$ 既单且满但非同构） |
 | $\mathbf{Top}$ | 同胚 | 单连续映射 | 满连续映射 | 否（$S^1 \hookrightarrow D^2$ 非分裂单） |
@@ -410,7 +410,7 @@ $$
 | 单个偏序 $(P,\le)$ | 仅恒等（$x=y$） | 全体态射 | 全体态射 | 仅恒等分裂 |
 
 > [!WARNING] 两大经典思维陷阱
-> 1. **单边逆不自动推出双边逆**：考虑投影 $f : \mathbb{R}^2 \to \mathbb{R},\; (x,y) \mapsto x$ 与嵌入 $g : \mathbb{R} \to \mathbb{R}^2,\; x \mapsto (x,0)$。尽管 $f \circ g = \id_{\mathbb{R}}$，但 $(g \circ f)(x,y) = (x,0) \neq \id_{\mathbb{R}^2}(x,y)$。因此检验同构必须分别验证两个方向。
+> 1. **单边逆不自动推出双边逆**：考虑投影 $f : \mathbb{R}^2 \to \mathbb{R},\; (x,y) \mapsto x$ 与嵌入 $g : \mathbb{R} \to \mathbb{R}^2,\; x \mapsto (x,0)$。尽管 $f \circ g = \mathrm{id}_{\mathbb{R}}$，但 $(g \circ f)(x,y) = (x,0) \neq \mathrm{id}_{\mathbb{R}^2}(x,y)$。因此检验同构必须分别验证两个方向。
 > 2. **“单态射 + 满态射”不蕴含“同构”**：集合论给我们留下了“单射 + 满射 $\Rightarrow$ 双射”的肌肉记忆，那其实是 $\mathbf{Set}$ 中单满态射皆分裂的副产品（命题 1.17(3)）。在 $\mathbf{Top}$（$[0,1) \to S^1$）、$\mathbf{Ring}$（$\mathbb{Z} \hookrightarrow \mathbb{Q}$）与 $\mathbf{Mon}$（$\mathbb{N} \hookrightarrow \mathbb{Z}$，见习题 1.3）中，既单又满却非同构的态射比比皆是！
 
 ## 1.5 代码与类型镜像：Hask、纯函数与幺半群
@@ -483,7 +483,7 @@ export const asEndomorphism =
 
 > [!NOTE] 多维视角贯通：理解“范畴”的四把钥匙
 > - **历史与概念演进视角**：从自然变换倒推出函子、再倒推出范畴的因果链条，揭示了“群即单对象群胚”的本质，并提醒我们对象不必是集合、态射不必是函数。
-> - **现代结构代数视角**：矩阵范畴 $\Mat_R$、同伦范畴 $\mathbf{Htpy}$、切片范畴与极大子群胚展示了抽象范畴的广度，而**引理 1.15** 提前点明了“用态射集表出概念”的米田哲学。
+> - **现代结构代数视角**：矩阵范畴 $\mathbf{Mat}_R$、同伦范畴 $\mathbf{Htpy}$、切片范畴与极大子群胚展示了抽象范畴的广度，而**引理 1.15** 提前点明了“用态射集表出概念”的米田哲学。
 > - **具体原型与直觉视角**：价格预序、凸函数反例、圆盘与圆周收缩、马尔可夫半群等鲜活实例，将范畴提炼为“关系、运算、结构空间”三大原型，并厘清了分裂单满态射与普通单满态射之间的微妙鸿沟。
 > - **计算与类型系统视角**：类型充当可复合性的静态契约，纯函数对应指称语义，点自由（point-free）等式对应态射方程，而全局元素 `() -> a` 则铺平了通往“无元素思维”的第一座桥。
 

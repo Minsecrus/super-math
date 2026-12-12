@@ -293,11 +293,10 @@ $$
 本节设 $K = {\mathbb{Q}}(\alpha)$ 为 $n$ 次数域，$\alpha \in {\mathcal{O}}_K$ 的极小多项式为首一的 $f \in {\mathbb{Z}}[x]$，算法的输入就是 $f$。由第 11.1 节，
 
 $$
-
-  \operatorname{disc}(f) = D(1, \alpha, \dots, \alpha^{n-1}) = [{\mathcal{O}}_K : {\mathbb{Z}}[\alpha]]^2\,d_K.
+\operatorname{disc}(f) = D(1, \alpha, \dots, \alpha^{n-1}) = [{\mathcal{O}}_K : {\mathbb{Z}}[\alpha]]^2\,d_K. \tag{19.1}
 $$
 
-${\mathcal{O}}_K$ 中作为 ${\mathbb{Z}}$-模秩为 $n$ 的子环称为**序**（order），例如 ${\mathbb{Z}}[\alpha]$。称序 ${\mathcal{O}}$ 是 **$p$-极大的**（$p$-maximal），若 $p \nmid [{\mathcal{O}}_K : {\mathcal{O}}]$。由 (第 19.3 节)，只有满足 $p^2 \mid \operatorname{disc}(f)$ 的素数 $p$ 可能整除指数，对其余素数 ${\mathbb{Z}}[\alpha]$ 自动是 $p$-极大的。
+${\mathcal{O}}_K$ 中作为 ${\mathbb{Z}}$-模秩为 $n$ 的子环称为**序**（order），例如 ${\mathbb{Z}}[\alpha]$。称序 ${\mathcal{O}}$ 是 **$p$-极大的**（$p$-maximal），若 $p \nmid [{\mathcal{O}}_K : {\mathcal{O}}]$。由 (19.1)，只有满足 $p^2 \mid \operatorname{disc}(f)$ 的素数 $p$ 可能整除指数，对其余素数 ${\mathbb{Z}}[\alpha]$ 自动是 $p$-极大的。
 
 ### 19.3.1 整基、$p$-极大性与 Dedekind 判据
 
@@ -572,7 +571,7 @@ print(f"r=2, q^d=25: failure rate {fails / N:.4f}, exact {1 / 25**2 + (24 / 25)*
 > - **实半代数集**。适配于 $\mathcal F$ 的柱形代数分解把 ${\mathbb{R}}^n$ 按 $\mathcal F$ 的符号条件分类；Tarski–Seidenberg 定理即量词消去，它支撑第 8.3 节的转移原理与 Hilbert 第 17 问题，二次方程的消去实例见卷五·第 10 章，平方和证书的半定规划方法见卷六·第 11 章。
 > - **数域**。次数与判别式不是数域的完全不变量（例 19.41）。素数 $p$ 的分解型由 ${\mathbb{F}}_p$-代数 ${\mathcal{O}}_K/p{\mathcal{O}}_K$ 决定；$p \nmid [{\mathcal{O}}_K : {\mathbb{Z}}[\alpha]]$ 时由 $f \bmod p$ 读出（第 11.2 节），否则由 Dedekind 判据与 Round 2 先求 $p$-极大序。
 > - **有限域上的多项式**。无平方多项式的不可约因子个数等于 Berlekamp 子代数的维数 $n - \operatorname{rank}(Q - I)$；不同次分解给出因子次数的多重集，它也是 Frobenius 在根集上的轮换型（第 7.3、8.1 节）。
-> - **跨卷接口**。结式与 Bézout 计数见第 12 章；多项式分解见第 19.3 节，有限域变换、求值码与格基约化分别见卷五·第 17、18、20 章；乘法矩阵的数值特征值计算见卷六·第 2 章。
+> - **跨卷接口**。结式与 Bézout 计数见第 12 章；有限域变换、求值码与格基约化分别见卷五·第 17、18、20 章；乘法矩阵的数值特征值计算见卷六·第 2 章。
 
 ## 本章习题
 

@@ -7,7 +7,7 @@
 
 ## 13.1 交换 Banach 代数与 Gelfand–Naimark 对偶
 
-### 13.4.1 Banach 代数、谱半径公式与 Gelfand–Mazur 定理
+### 13.1.1 Banach 代数、谱半径公式与 Gelfand–Mazur 定理
 
 > [!NOTE] 定义 13.1（Banach 代数与 $C^*$-代数）
 > 1. 复 Banach 空间 $A$ 若装备结合乘法且满足次乘性 $\|ab\| \le \|a\|\,\|b\|$（$\forall a, b \in A$），则称为 **Banach 代数**；若含乘法单位元 $1$ 且 $\|1\| = 1$，则称**幺 Banach 代数**。记 $A^\times$ 为 $A$ 的可逆元群；对 $a \in A$，定义其**谱**与**谱半径**为
@@ -21,11 +21,10 @@
 > 2. 装备共轭线性对合 $a \mapsto a^*$（满足 $(ab)^* = b^* a^*$ 与 $(a^*)^* = a$）的 Banach 代数 $A$ 称为 **$C^*$-代数**，若范数与对合满足 **$C^*$-恒等式**：
 >
 > $$
->
->       \|a^* a\| = \|a\|^2 \qquad (\forall a \in A).
+> \|a^* a\| = \|a\|^2 \qquad (\forall a \in A). \tag{13.1}
 > $$
 
-$C^*$-恒等式 (定义 13.1) 对范数施加了极强约束：它不仅推出 $\|a^*\| = \|a\|$，而且表明 $C^*$-代数上的范数由其纯代数结构唯一决定（见习题 13.1）。最基本的范例是紧 Hausdorff 空间上的 $C(K)$（对合取复共轭，交换）以及 Hilbert 空间上的 $\mathcal{B}(\mathcal{H})$ 及其任意范数闭 $*$-子代数（非交换）。
+$C^*$-恒等式 (13.1) 对范数施加了极强约束：它不仅推出 $\|a^*\| = \|a\|$，而且表明 $C^*$-代数上的范数由其纯代数结构唯一决定（见习题 13.1）。最基本的范例是紧 Hausdorff 空间上的 $C(K)$（对合取复共轭，交换）以及 Hilbert 空间上的 $\mathcal{B}(\mathcal{H})$ 及其任意范数闭 $*$-子代数（非交换）。
 
 复分析中的 Liouville 定理、Laurent 展开与第 11 章的一致有界性原理，共同构成 Banach 代数谱理论的三个基本定理：
 
@@ -46,7 +45,7 @@ $C^*$-恒等式 (定义 13.1) 对范数施加了极强约束：它不仅推出 $
 
   **(3)** 一方面，对任意 $\lambda \in \sigma_A(a)$ 与 $n \ge 1$，分解 $\lambda^n 1 - a^n = (\lambda 1 - a)\sum_{k=0}^{n-1} \lambda^{n-1-k} a^k$ 知 $\lambda^n \in \sigma_A(a^n)$，由 (1) 得 $|\lambda|^n \le \|a^n\|$，取上确界即 $r(a) \le \|a^n\|^{1/n}$，从而 $r(a) \le \inf_{n\ge 1}\|a^n\|^{1/n} \le \liminf_{n\to\infty}\|a^n\|^{1/n}$。另一方面，任取 $\varphi \in A^*$，函数 $f_\varphi(\lambda) = \varphi((\lambda 1 - a)^{-1})$ 在环形外域 $|\lambda| > r(a)$ 上全纯，且在 $|\lambda| > \|a\|$ 上等于收敛的 Laurent 级数 $\sum_{n=0}^\infty \lambda^{-(n+1)}\varphi(a^n)$。由第 7 章 Laurent 展开唯一性，该级数必在*整个* $|\lambda| > r(a)$ 上收敛。于是对任意固定的 $|\lambda| > r(a)$，一般项趋零：$\sup_{n\ge 0} |\varphi(\lambda^{-n} a^n)| < \infty$ 对一切 $\varphi \in A^*$ 成立。将一致有界性原理（定理 11.5）施于二次对偶族 $\{J(\lambda^{-n} a^n)\} \subseteq A^{**}$，立即得到常数 $M_\lambda < \infty$ 使 $\|\lambda^{-n} a^n\| \le M_\lambda$（$\forall n$），即 $\|a^n\|^{1/n} \le M_\lambda^{1/n} |\lambda|$。令 $n \to \infty$ 得 $\limsup_{n\to\infty}\|a^n\|^{1/n} \le |\lambda|$；由 $|\lambda| > r(a)$ 任意性即得 $\limsup_{n\to\infty}\|a^n\|^{1/n} \le r(a)$。 $\blacksquare$
 
-### 13.4.2 极大理想空间与交换 Gelfand–Naimark 定理
+### 13.1.2 极大理想空间与交换 Gelfand–Naimark 定理
 
 现在设 $A$ 为**交换**复幺 Banach 代数。定义其**特征标空间（极大理想空间 / Gelfand 谱）**：
 
@@ -75,7 +74,7 @@ $$
 
 **证明.** 分三步检验 $\Gamma$ 保对合、保距且满射：
 
-  **第一步（自伴元谱实与保对合）**：任取自伴元 $a = a^* \in A$ 与特征标 $\chi \in \Delta(A)$，记 $\chi(a) = \alpha + i\beta$（$\alpha, \beta \in \mathbb{R}$）。对任意实数 $t \in \mathbb{R}$，利用 $|\chi(\cdot)| \le \|\cdot\|$ 与 $C^*$-恒等式 (定义 13.1) 估算：
+  **第一步（自伴元谱实与保对合）**：任取自伴元 $a = a^* \in A$ 与特征标 $\chi \in \Delta(A)$，记 $\chi(a) = \alpha + i\beta$（$\alpha, \beta \in \mathbb{R}$）。对任意实数 $t \in \mathbb{R}$，利用 $|\chi(\cdot)| \le \|\cdot\|$ 与 $C^*$-恒等式 (13.1) 估算：
   
 $$
 \begin{aligned}
@@ -87,7 +86,7 @@ $$
 
   消去两边 $t^2$ 得 $2\beta t \le \|a\|^2 - \alpha^2 - \beta^2$ 对一切 $t \in \mathbb{R}$ 成立，迫使 $\beta = 0$，即 $\chi(a) \in \mathbb{R}$。对一般元素 $b \in A$，拆解为自伴实部与虚部 $b = a_1 + i a_2$（$a_1 = \frac{b+b^*}{2},\, a_2 = \frac{b-b^*}{2i}$），立得 $\chi(b^*) = \chi(a_1) - i\chi(a_2) = \overline{\chi(b)}$，故 $\widehat{b^*} = \overline{\widehat{b}}$。
 
-  **第二步（等距性）**：若 $a = a^*$，由 $C^*$-恒等式得 $\|a^2\| = \|a^* a\| = \|a\|^2$，归纳得 $\|a^{2^k}\| = \|a\|^{2^k}$，代入谱半径公式定理 13.2(3) 立得 $r(a) = \lim_{k\to\infty}\|a^{2^k}\|^{2^{-k}} = \|a\|$。于是对任意 $b \in A$，因 $b^* b$ 自伴，
+  **第二步（等距性）**：若 $a = a^*$，由 $C^*$-恒等式得 $\|a^2\| = \|a^* a\| = \|a\|^2$，归纳得 $\|a^{2^k}\| = \|a\|^{2^k}$，代入定理 13.2(3) 的谱半径公式立得 $r(a) = \lim_{k\to\infty}\|a^{2^k}\|^{2^{-k}} = \|a\|$。于是对任意 $b \in A$，因 $b^* b$ 自伴，
   
 $$
 \begin{aligned}
@@ -129,7 +128,7 @@ flowchart LR
 
 一旦放弃交换律，$\Delta(A)$ 甚至可能是空集（例如 $M_n(\mathbb{C})$（$n \ge 2$）不存在非零的到 $\mathbb{C}$ 的代数同态）。取代特征标成为非交换“点”的对象，是**态（states）**与 Hilbert 空间表示。
 
-### 13.4.3 正元、正泛函与态空间
+### 13.2.1 正元、正泛函与态空间
 
 > [!NOTE] 定义 13.5（正元、正泛函与态）
 > 设 $A$ 为幺 $C^*$-代数。
@@ -140,13 +139,12 @@ flowchart LR
 正泛函在幺 $C^*$-代数上具有三条基本性质：(1) **半内积 Cauchy–Schwarz 不等式**：$|\omega(a^* b)|^2 \le \omega(a^* a)\,\omega(b^* b)$ 且 $\omega(a^*) = \overline{\omega(a)}$（由 $\omega((a + t b)^*(a + tb)) \ge 0$ 对任意 $t \in \mathbb{C}$ 成立立得）；(2) **自动有界**：$\|\omega\|_{A^*} = \omega(1)$（证：对任意 $a \in A$，因 $\|a\|^2 1 - a^* a \ge 0$ 有 $\omega(a^* a) \le \|a\|^2 \omega(1)$，结合 $|\omega(a)|^2 = |\omega(1^* a)|^2 \le \omega(1)\,\omega(a^* a) \le \|a\|^2 \omega(1)^2$ 即得）；(3) **关键左乘控制界**：对一切 $a, b \in A$，
 
 $$
-
-  \omega(b^* a^* a b) \le \|a\|^2\,\omega(b^* b)
+\omega(b^* a^* a b) \le \|a\|^2\,\omega(b^* b) \tag{13.2}
 $$
 
 （证：对固定 $b$，泛函 $\tilde\omega(x) \coloneqq \omega(b^* x b)$ 仍为正泛函，故由 (2) 立得 $\tilde\omega(a^* a) \le \|a^* a\|\,\tilde\omega(1) = \|a\|^2\,\omega(b^* b)$）。
 
-### 13.4.4 GNS 构造与非交换 Gelfand–Naimark 定理
+### 13.2.2 GNS 构造与非交换 Gelfand–Naimark 定理
 
 量子力学中一个密度矩阵或期待值泛函 $\omega$，本身就蕴含着重构整个 Hilbert 态空间的全部信息，这就是算子代数中的 **GNS 构造**：
 
@@ -165,7 +163,7 @@ $$
 N_\omega \coloneqq \bigl\{a \in A \;\big|\; \omega(a^* a) = 0\bigr\}.
 $$
 
-  由 Cauchy–Schwarz 不等式 $|\omega(c^* a)|^2 \le \omega(c^* c)\,\omega(a^* a)$ 知 $a \in N_\omega \iff \forall c \in A,\,\omega(c^* a) = 0$，故 $N_\omega$ 为闭线性子空间；再由式 (定义 13.5)，若 $a \in N_\omega$ 且 $b \in A$ 任意，则 $0 \le \omega((ba)^*(ba)) = \omega(a^* b^* b a) \le \|b\|^2\,\omega(a^* a) = 0$，故 $ba \in N_\omega$，即 **$N_\omega$ 是 $A$ 的闭左理想**。
+  由 Cauchy–Schwarz 不等式 $|\omega(c^* a)|^2 \le \omega(c^* c)\,\omega(a^* a)$ 知 $a \in N_\omega \iff \forall c \in A,\,\omega(c^* a) = 0$，故 $N_\omega$ 为闭线性子空间；再由式 (13.2)，若 $a \in N_\omega$ 且 $b \in A$ 任意，则 $0 \le \omega((ba)^*(ba)) = \omega(a^* b^* b a) \le \|b\|^2\,\omega(a^* a) = 0$，故 $ba \in N_\omega$，即 **$N_\omega$ 是 $A$ 的闭左理想**。
 
   在商向量空间 $A / N_\omega$ 上定义半双线性型（第一变元共轭线性、第二变元线性）：
   
@@ -175,7 +173,7 @@ $$
 
   由 $N_\omega$ 的等价刻画立知该内积与代表元选取无关，且 $\langle [a], [a]\rangle = \omega(a^* a) = 0 \iff a \in N_\omega \iff [a] = 0$，故 $A / N_\omega$ 是严格的内积空间。取其完备化即得 Hilbert 空间 $\mathcal{H}_\omega \coloneqq \overline{A / N_\omega}$。
 
-  **第二步（构造左乘表示 $\pi_\omega$ 与循环向量 $\Omega_\omega$）**：对每个 $a \in A$，先在稠密子空间 $A / N_\omega$ 上定义左乘算子 $\pi_\omega(a)[b] \coloneqq [a b]$。因 $N_\omega$ 为左理想，该定义与 $b$ 的代表元无关；且由式 (定义 13.5)：
+  **第二步（构造左乘表示 $\pi_\omega$ 与循环向量 $\Omega_\omega$）**：对每个 $a \in A$，先在稠密子空间 $A / N_\omega$ 上定义左乘算子 $\pi_\omega(a)[b] \coloneqq [a b]$。因 $N_\omega$ 为左理想，该定义与 $b$ 的代表元无关；且由式 (13.2)：
   
 $$
 \begin{aligned}
@@ -220,13 +218,15 @@ $$
 
 $C^*$-代数只要求范数闭，常常缺少足够的投影（例如 $C([0,1])$ 除 $0, 1$ 外没有其他投影），因此无法在其内部执行 Borel 函数演算。转向更粗的算子拓扑，我们便转向 **von Neumann 代数**（又称 $W^*$-代数）。
 
-### 13.4.5 $\mathcal{B}(\mathcal{H})$ 上的算子拓扑谱系
+### 13.3.1 $\mathcal{B}(\mathcal{H})$ 上的算子拓扑谱系
 
 在无穷维 $\mathcal{B}(\mathcal{H})$ 上，除一致算子范数外，最重要还有三种局部凸拓扑：
 
   
   
-  \caption{$\mathcal{B}(\mathcal{H})$ 上四大算子拓扑速览（严格粗细链：$\text{WOT} \subsetneq \text{超弱} \subsetneq \text{范数}$ 且 $\text{WOT} \subsetneq \text{SOT} \subsetneq \text{范数}$）}
+  
+**表 13.1：$\mathcal{B}(\mathcal{H})$ 上四大算子拓扑速览（严格粗细链：$\text{WOT} \subsetneq \text{超弱} \subsetneq \text{范数}$ 且 $\text{WOT} \subsetneq \text{SOT} \subsetneq \text{范数}$）**
+
   
   
 | 拓扑名称 | 生成半范数族 / 收敛判准（$T_\alpha \to T$） | 典型性质与连续性 |
@@ -244,7 +244,7 @@ $C^*$-代数只要求范数闭，常常缺少足够的投影（例如 $C([0,1])$
 > - 对任意 $x = (x_1, x_2, \dots) \in \ell^2(\mathbb{N})$，$\|(S^*)^n x\|^2 = \sum_{k=n+1}^\infty |x_k|^2 \to 0$，故 $(S^*)^n \to 0$ **在 SOT 中成立**（但 $\|(S^*)^n\| = 1$，故不按范数收敛）。
 > - 然而取伴随后得 $S^n$：因 $\|S^n x\| = \|x\|$ 对一切 $n$ 恒成立，**$S^n$ 在 SOT 中不收敛于 $0$**。可见伴随映射 $T \mapsto T^*$ 在 SOT 下**不连续**；与此同时，对任意 $x, y \in \ell^2$ 均有 $|\langle y, S^n x\rangle| = |\langle (S^*)^n y, x\rangle| \to 0$，即 $S^n \to 0$ **在 WOT 中成立**，展现 $\text{WOT} \subsetneq \text{SOT} \subsetneq \text{Norm}$ 的严格分离。
 
-### 13.4.6 von Neumann 双交换子定理与 Kaplansky 稠密性定理
+### 13.3.2 von Neumann 双交换子定理与 Kaplansky 稠密性定理
 
 对任意子集 $\mathcal{M} \subseteq \mathcal{B}(\mathcal{H})$，定义其**交换子（commutant）**为
 
@@ -301,7 +301,7 @@ $$
 > [!IMPORTANT] 定理 13.9（Kaplansky 稠密性定理）
 > 设 $M \subseteq \mathcal{B}(\mathcal{H})$ 为 $*$-子代数，$\overline{M} = \overline{M}^{\mathrm{SOT}}$ 为其强算子闭包。则 $M$ 的闭单位球 $B_M = \{A \in M \mid \|A\| \le 1\}$ 在 $\overline{M}$ 的闭单位球 $B_{\overline{M}}$ 中关于 SOT 稠密；同样，$M$ 中的自伴单位球也在 $\overline{M}$ 的自伴单位球中 SOT 稠密。
 
-### 13.4.7 因子与 Murray–von Neumann 分类掠影
+### 13.3.3 因子与 Murray–von Neumann 分类掠影
 
 任意交换 von Neumann 代数（在可分 Hilbert 空间上）皆同构于某测度空间的 $L^\infty(X, \mu)$（验证了“von Neumann 代数 = 非交换测度论”，参见习题 13.4）；与之相对，中心平凡的 von Neumann 代数称为**因子（factors）**，它们构成一般 von Neumann 代数分解的基本单元。
 
@@ -312,7 +312,9 @@ $$
 
   
   
-  \caption{Murray–von Neumann 因子分类总览（记 $\mathcal{P}(M)$ 为投影格）}
+  
+**表 13.2：Murray–von Neumann 因子分类总览（记 $\mathcal{P}(M)$ 为投影格）**
+
   
   
 | 类型 | 投影与迹的本质特征 | 相对维数像集 | 典范标本与跨卷联系 |
@@ -401,7 +403,7 @@ if __name__ == "__main__":
 ## 本章习题
 
 1. **13.1** **[基础]**
-    设 $A, B$ 为幺 $C^*$-代数。仅从 $C^*$-恒等式 (定义 13.1) 出发证明：
+    设 $A, B$ 为幺 $C^*$-代数。仅从 $C^*$-恒等式 (13.1) 出发证明：
     (a) 对一切 $a \in A$ 有 $\|a^*\| = \|a\|$，且当 $A \neq \{0\}$ 时必有 $\|1\| = 1$；
     (b) 任意保单位 $*$-同态 $\Phi : A \to B$ **自动压缩**：$\|\Phi(a)\|_B \le \|a\|_A$（提示：先对自伴元用谱包含 $\sigma_B(\Phi(x)) \subseteq \sigma_A(x)$ 与谱半径公式 $r(x) = \|x\|$）；进一步若 $\Phi$ 单射则 $\Phi$ 必为**等距**（从而 $C^*$-代数上的范数是纯代数唯一确定的）。
 2. **13.2** **[基础]**

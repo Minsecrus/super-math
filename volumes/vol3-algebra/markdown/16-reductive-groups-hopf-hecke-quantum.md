@@ -24,12 +24,11 @@
 > 设 $A\in{\mathbf{CAlg}}_k$，$m\colon A\otimes A\to A$ 为乘法，$\eta\colon k\to A$ 为单位映射。在函子 $h^A$ 上给出（关于 $R$ 自然的）群结构，等价于给出 $k$-代数同态 $\Delta\colon A\to A\otimes A$、$\varepsilon\colon A\to k$、$S\colon A\to A$，满足
 >
 > $$
->
->     \begin{aligned}
+> \begin{aligned}
 >       (\Delta\otimes\mathrm{id})\Delta&=(\mathrm{id}\otimes\Delta)\Delta,\\
 >       (\varepsilon\otimes\mathrm{id})\Delta&=\mathrm{id}=(\mathrm{id}\otimes\varepsilon)\Delta,\\
 >       m(S\otimes\mathrm{id})\Delta&=\eta\varepsilon=m(\mathrm{id}\otimes S)\Delta .
->     \end{aligned}
+>     \end{aligned} \tag{16.1}
 > $$
 >
 >   对应关系为：$x,y\in h^A(R)$ 的乘积是 $x\cdot y=m_R\circ(x\otimes y)\circ\Delta$，单位元是 $\eta_R\circ\varepsilon$，$x$ 的逆是 $x\circ S$。因此 $G\mapsto{\mathcal{O}}(G)$ 给出仿射群概形范畴与交换 Hopf 代数（第 16.2 节）范畴之间的反等价，其中有限生成的 Hopf 代数对应仿射代数群。
@@ -60,7 +59,7 @@ $$
 
   (1) $\operatorname{Lie}(\mathrm{GL}_n)=M_n(k)={\mathfrak{gl}}_n(k)$。(2) 由 Leibniz 展开，$\det(I+\delta X)$ 中恒等置换的项是 $\prod_i(1+\delta x_{ii})=1+\delta\operatorname{tr} X$，其余置换至少含两个非对角因子，每个都是 $\delta$ 的倍数，乘积为零；故 $\det(I+\delta X)=1+\delta\operatorname{tr} X$，$\operatorname{Lie}(\mathrm{SL}_n)={\mathfrak{sl}}_n(k)$。(3) $(I+\delta X)^{\mathsf T}C(I+\delta X)=C+\delta(X^{\mathsf T}C+CX)$，故例 16.2(5) 中群的李代数是 $\{X\mid X^{\mathsf T}C+CX=0\}$，与第 14.1 节的正交与辛李代数一致。(4) $\operatorname{Lie}({\mathbb{G}_a})=\operatorname{Lie}({\mathbb{G}_m})=k$。(5) $(1+\delta a)^n=1+n\delta a$，故 $\operatorname{Lie}(\mu_n)=\{a\in k\mid na=0\}$：$\operatorname{char} k\nmid n$ 时为零，$\operatorname{char} k=p\mid n$ 时为 $k$。
 
-括号的内在定义不依赖于嵌入：$G(R)$ 在 $\operatorname{Lie}(G)\otimes R\subseteq G(R[\delta])$ 上的共轭作用给出伴随表示 $\operatorname{Ad}\colon G\to\mathrm{GL}_{\operatorname{Lie}(G)}$，其微分 $\operatorname{ad}=\operatorname{Lie}(\operatorname{Ad})$ 定义 $[X,Y]=\operatorname{ad}(X)(Y)$；由于每个仿射代数群都是某个 $\mathrm{GL}_n$ 的闭子群（第第 16.2.3 节 小节），这与命题 16.5(2) 一致。一般地 $\dim\operatorname{Lie}(G)\ge\dim G$，等号成立当且仅当 $G$ 光滑；特征 $0$ 时每个仿射代数群都光滑（Cartier 定理，证明从略）。
+括号的内在定义不依赖于嵌入：$G(R)$ 在 $\operatorname{Lie}(G)\otimes R\subseteq G(R[\delta])$ 上的共轭作用给出伴随表示 $\operatorname{Ad}\colon G\to\mathrm{GL}_{\operatorname{Lie}(G)}$，其微分 $\operatorname{ad}=\operatorname{Lie}(\operatorname{Ad})$ 定义 $[X,Y]=\operatorname{ad}(X)(Y)$；由于每个仿射代数群都是某个 $\mathrm{GL}_n$ 的闭子群（第 16.2.3 小节），这与命题 16.5(2) 一致。一般地 $\dim\operatorname{Lie}(G)\ge\dim G$，等号成立当且仅当 $G$ 光滑；特征 $0$ 时每个仿射代数群都光滑（Cartier 定理，证明从略）。
 
 > [!WARNING] 群概形不由域上的点决定；特征 $p$ 的两个障碍
 > (1) 设 $\operatorname{char} k=p>0$。由于 $T^p-1=(T-1)^p$，对任意域 $K\supseteq k$ 都有 $\mu_p(K)=\{1\}$，但 ${\mathcal{O}}(\mu_p)=k[T]/(T-1)^p\neq k$，且 $\operatorname{Lie}(\mu_p)=k\neq0$。Frobenius 同态 $F\colon{\mathbb{G}_m}\to{\mathbb{G}_m}$，$t\mapsto t^p$，在完全域的点上是双射，却不是同构：它的核是 $\mu_p$，其微分 $(1+\delta a)\mapsto(1+\delta a)^p=1$ 为零。只看域值点会把 $F$ 误认为同构；区分二者的不变量是核的坐标环中的幂零元，等价地是李代数上的微分。(2) 特征 $0$ 时半单李代数的有限维表示完全可约（第 14.2 节），连通约化群亦然；特征 $p$ 时这一点失效。取 $G=\mathrm{SL}_2$ 作用于 $V=\operatorname{Sym}^p(k^2)$（$x,y$ 的 $p$ 次型）。由 $(ax+cy)^p=a^px^p+c^py^p$，$W=\langle x^p,y^p\rangle$ 是子表示。若 $W'$ 是 $G$-稳定补，它在对角环面下是权空间之和；$V$ 的各权空间 $\langle x^iy^{p-i}\rangle$ 是一维且两两不同，故 $W'=\langle x^iy^{p-i}\mid0<i<p\rangle$。但取 $u\in G$ 使 $x\mapsto x$、$y\mapsto x+y$，则 $u(xy^{p-1})=x(x+y)^{p-1}$ 中 $x^p$ 的系数为 $1$，不在 $W'$ 中，矛盾。这个不分裂扩张在 $\operatorname{Ext}^1_G(V/W,W)$ 中给出非零类，度量了完全可约性的失效。
@@ -136,7 +135,7 @@ $$
 ### 16.2.1 余代数、双代数与对极
 
 > [!NOTE] 定义 16.15（余代数、双代数与 Hopf 代数）
-> $k$-**余代数**（coalgebra）是向量空间 $C$ 连同线性映射 $\Delta\colon C\to C\otimes C$（余乘法）与 $\varepsilon\colon C\to k$（余单位），满足 (命题 16.3) 前两行的余结合律与余单位律。采用 Sweedler 记号 $\Delta(c)=\sum c_{(1)}\otimes c_{(2)}$，由余结合律可无歧义地写 $\sum c_{(1)}\otimes c_{(2)}\otimes c_{(3)}$。若 $\tau\Delta=\Delta$，称 $C$ **余交换**（cocommutative）。**双代数**（bialgebra）是同时为结合代数 $(H,m,\eta)$ 与余代数 $(H,\Delta,\varepsilon)$ 的空间，且 $\Delta,\varepsilon$ 是代数同态。对余代数 $C$ 与代数 $A$，$\operatorname{Hom}_k(C,A)$ 在**卷积**（convolution）$f*g=m_A(f\otimes g)\Delta_C$ 下是以 $\eta_A\varepsilon_C$ 为单位的结合代数（结合律来自余结合律，单位律来自余单位律）。双代数 $H$ 称为 **Hopf 代数**（Hopf algebra），若 $\mathrm{id}_H$ 在卷积代数 $\operatorname{End}_k(H)$ 中可逆；其逆 $S$ 称为**对极**（antipode），即
+> $k$-**余代数**（coalgebra）是向量空间 $C$ 连同线性映射 $\Delta\colon C\to C\otimes C$（余乘法）与 $\varepsilon\colon C\to k$（余单位），满足 (16.1) 前两行的余结合律与余单位律。采用 Sweedler 记号 $\Delta(c)=\sum c_{(1)}\otimes c_{(2)}$，由余结合律可无歧义地写 $\sum c_{(1)}\otimes c_{(2)}\otimes c_{(3)}$。若 $\tau\Delta=\Delta$，称 $C$ **余交换**（cocommutative）。**双代数**（bialgebra）是同时为结合代数 $(H,m,\eta)$ 与余代数 $(H,\Delta,\varepsilon)$ 的空间，且 $\Delta,\varepsilon$ 是代数同态。对余代数 $C$ 与代数 $A$，$\operatorname{Hom}_k(C,A)$ 在**卷积**（convolution）$f*g=m_A(f\otimes g)\Delta_C$ 下是以 $\eta_A\varepsilon_C$ 为单位的结合代数（结合律来自余结合律，单位律来自余单位律）。双代数 $H$ 称为 **Hopf 代数**（Hopf algebra），若 $\mathrm{id}_H$ 在卷积代数 $\operatorname{End}_k(H)$ 中可逆；其逆 $S$ 称为**对极**（antipode），即
 >
 > $$
 > \textstyle\sum S(x_{(1)})x_{(2)}=\varepsilon(x)1=\sum x_{(1)}S(x_{(2)}).
@@ -221,7 +220,7 @@ $$
 **证明要点.** (1) 给定自然变换 $\theta\colon F\to F$，令 $a=\theta_A(1)$。对模 $V$ 与 $v\in V$，$f_v\colon A\to V$，$b\mapsto bv$ 是模同态，自然性给出 $\theta_V(v)=\theta_V(f_v(1))=f_v(\theta_A(1))=av$；故 $\theta$ 由 $a$ 决定，$a\mapsto\theta$ 是同构（取 $V=A$、$v=1$ 知其为单射）。(2) 在 $H\otimes H$（以 $\Delta$ 为模结构）中，$a\cdot(1\otimes1)=\sum a_{(1)}\otimes a_{(2)}=\Delta(a)$。(3) 证明从略：对 $R$-点，每个 $g\in G(R)$ 给出这样的族；反之，把族应用于 ${\mathcal{O}}(G)$ 的有限维子余模，张量相容性迫使它在 ${\mathcal{O}}(G)$ 上诱导代数同态 ${\mathcal{O}}(G)\to R$。在特征 $0$ 的代数闭域上，Deligne 进一步给出了内在刻画：满足 $\operatorname{End}(\mathbf1)=k$ 的 $k$-线性刚性对称幺半阿贝尔范畴，若每个对象的维数都是非负整数，则它等价于某个 ${\mathbf{Rep}}(G)$（中性 Tannaka 范畴）；关键困难是在没有给定纤维函子时构造它。 $\blacksquare$
 
 > [!WARNING] 只看表示环不能重构群；$S^2\neq\mathrm{id}$ 的后果
-> (1) 二面体群 $D_8$ 与四元数群 $Q_8$ 都有四个一维表示与一个二维不可约表示 $\rho$，且 $\rho\otimes\rho$ 都分解为四个一维表示之和、$\chi\otimes\rho\cong\rho$：二者的特征标表与 Grothendieck 环同构，但 $D_8\not\cong Q_8$。由定理 16.24(3)，二者的表示范畴连同遗忘函子不可能作为幺半范畴等价。重构所需的数据是整个张量结构（包括结合约束与纤维函子），而不只是张量积的分解规则。(2) 对 $S^2\neq\mathrm{id}$ 的 Hopf 代数，向量空间的典范同构 $V\to V^{**}$ 一般不是模同态：在 $V^{**}$ 上 $x$ 的作用对应 $S^2(x)$ 的作用。对 Sweedler 代数与第第 16.3.3 节 小节的 $U_q({\mathfrak{sl}}_2)$，$S^2$ 分别是 $g$ 与 $K$ 的共轭，用 $v\mapsto gv$ 或 $v\mapsto Kv$ 修正后才得到模同构；在群代数与包络代数中 $S^2=\mathrm{id}$，这一修正不出现。
+> (1) 二面体群 $D_8$ 与四元数群 $Q_8$ 都有四个一维表示与一个二维不可约表示 $\rho$，且 $\rho\otimes\rho$ 都分解为四个一维表示之和、$\chi\otimes\rho\cong\rho$：二者的特征标表与 Grothendieck 环同构，但 $D_8\not\cong Q_8$。由定理 16.24(3)，二者的表示范畴连同遗忘函子不可能作为幺半范畴等价。重构所需的数据是整个张量结构（包括结合约束与纤维函子），而不只是张量积的分解规则。(2) 对 $S^2\neq\mathrm{id}$ 的 Hopf 代数，向量空间的典范同构 $V\to V^{**}$ 一般不是模同态：在 $V^{**}$ 上 $x$ 的作用对应 $S^2(x)$ 的作用。对 Sweedler 代数与第 16.3.3 小节的 $U_q({\mathfrak{sl}}_2)$，$S^2$ 分别是 $g$ 与 $K$ 的共轭，用 $v\mapsto gv$ 或 $v\mapsto Kv$ 修正后才得到模同构；在群代数与包络代数中 $S^2=\mathrm{id}$，这一修正不出现。
 
 ## 16.3 辫群、Hecke 代数与量子群
 

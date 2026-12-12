@@ -267,7 +267,7 @@
 \[
   \Hol_{p_0}(\omega) := \bigl\{g\in G \mid \exists\text{ 闭路 }\gamma\text{ 基于 }x_0,\; \Pi_\gamma(p_0) = p_0\cdot g\bigr\},
 \]
-仅取底流形中可缩闭路所成的正规子群称为\term{受限完整群} $\Hol^0_{p_0}(\omega)$。
+仅取底流形中可缩闭路所成的正规子群称为\term{受限完整群} $\Hol^0_{p_0}(\omega)$（当主丛取为黎曼流形的定向标准正交标架丛时，本定义即退化为第~4 章定义~\ref{def:ch4-holonomy} 的黎曼完整群）。
 \end{definition}
 
 不难验证 $\Hol_{p_0}(\omega)$ 是 $G$ 的子群（由曲线拼接与逆行），且改换基点 $p_0\mapsto p_0\cdot h$ 使完整群共轭为 $h^{-1}\Hol_{p_0}(\omega)h$。对连通底流形 $M$，记 $P(p_0)\subset P$ 为所有能用水平分段光滑曲线与 $p_0$ 相连的点之集合（称为\term{完整约化子丛}）。
@@ -444,7 +444,7 @@
   W_\square(x) = \exp\bigl(a^2 F_{12}(x_c) + O(a^3)\bigr), \quad
   F_{12} = \partial_1 A_2 - \partial_2 A_1 + [A_1, A_2],
 \]
-于是 $\frac{1}{a^2}\log W_\square(x)$ 以 $O(a)$ 阶逼近完整非阿贝尔曲率 $F_{12}(x_c)$（若漏掉交换子 $[A_1,A_2]$ 则产生 $O(1)$ 恒定误差）；而取迹消去基点平移的 $O(a^3)$ 换位项后，规范不变密度 $\frac{1}{a^4}(1 - \frac{1}{2}\Re\tr W_\square)$ 与重标作用量 $\frac{1}{a^2}S_W$ 以精确二阶 $O(a^2)$ 收敛至 $-\frac{1}{4}\int_{T^2}\tr(F_{12}^2)\,\dd x\,\dd y = \frac{1}{2}\mathcal{YM}(A)$（二维时 $|F_A|^2 = -\tr(F_{12}^2)$，故按定义 \eqref{eq:ch15-ym-func} 有 $\mathcal{YM}(A) = -\frac{1}{2}\int_{T^2}\tr(F_{12}^2)\,\dd x\,\dd y$；Wilson 作用量的标准归一化恰差因子 $\frac{1}{2}$）。
+于是 $\frac{1}{a^2}\log W_\square(x)$ 以 $O(a)$ 阶逼近完整非阿贝尔曲率 $F_{12}(x_c)$（若漏掉交换子 $[A_1,A_2]$ 则产生 $O(1)$ 恒定误差）；而取迹消去基点平移的 $O(a^3)$ 换位项后，规范不变密度 $\frac{1}{a^4}(1 - \frac{1}{2}\Re\tr W_\square)$ 与重标作用量 $\frac{1}{a^2}S_W$ 以精确二阶 $O(a^2)$ 收敛至 $-\frac{1}{4}\int_{T^2}\tr(F_{12}^2)\,\dd x\,\dd y = \frac{1}{2}\mathcal{YM}(A)$（二维时 $|F_A|^2 = -\tr(F_{12}^2)$，故按定义式~\eqref{eq:ch15-ym-func} 有 $\mathcal{YM}(A) = -\frac{1}{2}\int_{T^2}\tr(F_{12}^2)\,\dd x\,\dd y$；Wilson 作用量的标准归一化恰差因子 $\frac{1}{2}$）。
 \end{codemirror}
 
 以下纯 \texttt{numpy}/\texttt{scipy} 代码首先在 $8\times 8$ 随机 $\SU(2)$ 格点上验证局域规范变换不变性，随后在非阿贝尔势 $A_1 = -i(0.6\cos y\,\sigma_1 + 0.4\sin x\,\sigma_3)$、$A_2 = -i(0.5\cos x\,\sigma_2 + 0.3\sin y\,\sigma_3)$ 上验证连续曲率极限与二阶作用量收敛（解析精确值 $\frac{1}{2}\mathcal{YM}(A) = -\frac{1}{4}\int_{T^2}\tr(F_{12}^2) = 0.8624\,\pi^2 \approx 8.51154684$，即代码中的 \texttt{ym\_ex}）：

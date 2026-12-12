@@ -44,8 +44,7 @@ $$
 > 设 $G$ 有限，$y_1, \dots, y_r$ 是元素个数大于 $1$ 的共轭类的代表元，则
 >
 > $$
->
->     |G| = |Z(G)| + \sum_{i=1}^{r}\, [G : C_G(y_i)],
+> |G| = |Z(G)| + \sum_{i=1}^{r}\, [G : C_G(y_i)], \tag{2.1}
 > $$
 >
 >   其中每个 $[G : C_G(y_i)]$ 大于 $1$ 且整除 $|G|$。
@@ -221,8 +220,7 @@ $$
   设 $N$ 交换（写作加法）。扩张 $1 \to N \to G \to Q \to 1$ 经共轭诱导 $Q$ 在 $N$ 上的作用 $q \cdot n = \tilde q\, n\, \tilde q^{-1}$，与提升 $\tilde q$ 的选取无关。取满足 $s(1) = 1$ 的集合论截面 $s$，令 $f(x, y) = s(x)s(y)s(xy)^{-1} \in N$。分别把 $s(x)s(y)s(z)$ 写成 $f(x,y)f(xy,z)s(xyz)$ 与 $(x\cdot f(y,z))f(x,yz)s(xyz)$，得到
   
 $$
-
-    x \cdot f(y, z) - f(xy, z) + f(x, yz) - f(x, y) = 0,
+x \cdot f(y, z) - f(xy, z) + f(x, yz) - f(x, y) = 0, \tag{2.2}
 $$
 
   即 $f$ 是 $2$-上循环；把 $s$ 换成 $c(x)s(x)$ 使 $f$ 改变上边缘 $x \cdot c(y) - c(xy) + c(x)$。于是扩张给出良定的类 $[f] \in H^2(Q, N)$，分裂扩张对应 $[f] = 0$；第 6.1 节证明这给出给定作用下扩张等价类与 $H^2(Q, N)$ 之间的双射。例如平凡作用下 $H^2({\mathbb{Z}}/2, {\mathbb{Z}}/2) \cong {\mathbb{Z}}/2$，两个类分别对应 $({\mathbb{Z}}/2)^2$ 与 ${\mathbb{Z}}/4$。
@@ -259,7 +257,7 @@ $F(X)$ 模去全体平方生成的子群后同构于以 $X$ 为基的 ${\mathbb{
 > [!IMPORTANT] 定理 2.31（Nielsen–Schreier）
 > 自由群的子群都是自由群。若 $F$ 是秩 $n$ 的自由群，$H \le F$ 且 $[F : H] = i < \infty$，则 $H$ 是秩为 $1 + i(n - 1)$ 的自由群。
 
-**证明要点.** 关键刻画是：群自由当且仅当它能自由且无边反转地作用于一棵树。$F = F(X)$ 关于 $X \sqcup X^{-1}$ 的 Cayley 图（第第 2.3.3 节 小节，$X$ 无限时同样定义）是 $2|X|$ 正则树 $T$，$F$ 以左乘自由地作用于 $T$，子群 $H$ 亦然。反方向：若 $H$ 自由作用于树 $T$，用 Zorn 引理取一棵与每个 $H$-轨道恰交于一个顶点的子树 $T_0$，把各平移 $hT_0$ 收缩为点；连接 $T_0$ 与其他平移的边给出 $H$ 的生成元，树中路径的唯一性保证它们之间没有非平凡关系。若 $[F : H] = i$，商图 $H\backslash T$ 有 $i$ 个顶点与 $in$ 条边，$H$ 同构于这个连通有限图的基本群，即秩为 $in - i + 1$ 的自由群。 $\blacksquare$
+**证明要点.** 关键刻画是：群自由当且仅当它能自由且无边反转地作用于一棵树。$F = F(X)$ 关于 $X \sqcup X^{-1}$ 的 Cayley 图（第 2.3.3 小节，$X$ 无限时同样定义）是 $2|X|$ 正则树 $T$，$F$ 以左乘自由地作用于 $T$，子群 $H$ 亦然。反方向：若 $H$ 自由作用于树 $T$，用 Zorn 引理取一棵与每个 $H$-轨道恰交于一个顶点的子树 $T_0$，把各平移 $hT_0$ 收缩为点；连接 $T_0$ 与其他平移的边给出 $H$ 的生成元，树中路径的唯一性保证它们之间没有非平凡关系。若 $[F : H] = i$，商图 $H\backslash T$ 有 $i$ 个顶点与 $in$ 条边，$H$ 同构于这个连通有限图的基本群，即秩为 $in - i + 1$ 的自由群。借助圆束覆叠空间给出的拓扑证法见卷四·第 9 章（习题 9.5）。 $\blacksquare$
 
 > [!NOTE] 定义 2.32（群展示）
 > 设 $S$ 为集合，$R \subseteq F(S)$，$\langle\!\langle R\rangle\!\rangle$ 为 $R$ 在 $F(S)$ 中的正规闭包。称 $\langle S \mid R\rangle = F(S)/\langle\!\langle R\rangle\!\rangle$ 为以 $S$ 为生成元、$R$ 为**定义关系**（defining relations）的**群展示**（group presentation）；$S$ 与 $R$ 都有限时称为有限展示。
@@ -270,7 +268,7 @@ $F(X)$ 模去全体平方生成的子群后同构于以 $X$ 为基的 ${\mathbb{
 
   (1) $\langle r, s \mid r^n, s^2, (sr)^2\rangle \cong D_n$：二面体群中的旋转与翻转满足这些关系，由 von Dyck 定理得到到 $D_n$ 的满同态；关系 $sr = r^{-1}s$ 使左边每个元素可写成 $r^i s^j$（$0 \le i < n$，$j \in \{0, 1\}$），故左边的阶至多为 $2n$，满同态是同构。(2) ${\mathbb{Z}}^2 = \langle a, b \mid aba^{-1}b^{-1}\rangle$；亏格 $g$ 闭可定向曲面的基本群为 $\langle a_1, b_1, \dots, a_g, b_g \mid [a_1, b_1]\cdots[a_g, b_g]\rangle$（卷四·第 9 章）。(3) Baumslag–Solitar 群 $\mathrm{BS}(1, 2) = \langle a, t \mid tat^{-1}a^{-2}\rangle \cong {\mathbb{Z}}[\tfrac12] \rtimes {\mathbb{Z}}$，其中 $t$ 以乘 $2$ 作用。(4) Coxeter 群 $\langle s_1, \dots, s_r \mid (s_i s_j)^{m_{ij}}\rangle$（$m_{ii} = 1$），$r = 2$、$m_{12} = n$ 时即 $D_n$，一般理论见第 14.3 节。
 
-用展示给出的群往往难以计算。**字问题**（word problem）问：是否有算法判定一个字在 $\langle S \mid R\rangle$ 中是否等于 $1$。对自由群答案是肯定的（化为既约字即可）；但 Novikov 与 Boone 构造了字问题不可判定的有限展示群，而且群是否平凡、是否有限等性质都没有一般的判定算法。第第 2.3.4 节 小节的双曲群构成字问题可由 Dehn 算法解决的一大类群。
+用展示给出的群往往难以计算。**字问题**（word problem）问：是否有算法判定一个字在 $\langle S \mid R\rangle$ 中是否等于 $1$。对自由群答案是肯定的（化为既约字即可）；但 Novikov 与 Boone 构造了字问题不可判定的有限展示群，而且群是否平凡、是否有限等性质都没有一般的判定算法。第 2.3.4 小节的双曲群构成字问题可由 Dehn 算法解决的一大类群。
 
 ### 2.3.2 自由融积、HNN 扩张与乒乓引理
 

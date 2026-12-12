@@ -85,13 +85,12 @@ $$
   **(3)** 在 $R^r \oplus T'$（$T'$ 为挠模）中，因 $R$ 是整环，挠元恰是自由部分为零的元素，故 $M_{\mathrm{tors}} \cong T'$，$M/M_{\mathrm{tors}} \cong R^r$，由定义 5.1 知 $r$ 唯一。设 $T = M_{\mathrm{tors}} \cong \bigoplus_j R/(p_j^{e_j})$，固定素元 $p$，$\kappa = R/(p)$。对循环模 $C = R/(q^e)$：若 $q$ 与 $p$ 不相伴，则 $p$ 在 $C$ 上可逆，$p^{i-1}C/p^iC = 0$；若 $q \sim p$，则 $p^{i-1}C/p^iC \cong (p^{i-1})/(p^i) \cong \kappa$（$i \le e$），而 $i > e$ 时为 $0$。对直和逐项计算得
   
 $$
-
-    \dim_\kappa \bigl(p^{i-1}T / p^i T\bigr) = \#\{j : p_j \sim p,\ e_j \ge i\}.
+\dim_\kappa \bigl(p^{i-1}T / p^i T\bigr) = \#\{j : p_j \sim p,\ e_j \ge i\}. \tag{5.1}
 $$
 
   左边只依赖于 $T$ 的同构类，故形如 $p^e$ 的初等因子个数 $\dim(p^{e-1}T/p^eT) - \dim(p^eT/p^{e+1}T)$ 由 $T$ 唯一确定。最后，不变因子由初等因子唯一确定：整除链 $a_1 \mid \cdots \mid a_t$ 迫使对每个素元 $p$，指数列 $v_p(a_1) \le \cdots \le v_p(a_t)$ 的非零项恰是 $p$ 的初等因子的指数，于是 $a_t$ 是各素元最高次幂之积，$a_{t-1}$ 是各素元次高次幂之积，依此类推。 $\blacksquare$
 
-式 (定理 5.6) 有一个组合解释：$p$-准素部分的初等因子指数构成一个整数分拆 $\lambda$，而数列 $i \mapsto \dim(p^{i-1}T/p^iT)$ 恰是 $\lambda$ 的共轭分拆 $\lambda'$。不变因子形式把各素元分拆中第 $i$ 大的部分合成同一个 $a_{t-i+1}$，初等因子形式则按素元分别列出，两种形式是同一组数据的两种排列。
+式 (5.1) 有一个组合解释：$p$-准素部分的初等因子指数构成一个整数分拆 $\lambda$，而数列 $i \mapsto \dim(p^{i-1}T/p^iT)$ 恰是 $\lambda$ 的共轭分拆 $\lambda'$。不变因子形式把各素元分拆中第 $i$ 大的部分合成同一个 $a_{t-i+1}$，初等因子形式则按素元分别列出，两种形式是同一组数据的两种排列。
 
 > [!IMPORTANT] 推论 5.7
 > PID 上有限生成无挠模是自由模；有限生成模 $M$ 有分解 $M = M_{\mathrm{tors}} \oplus F$，$F$ 自由，其中 $F$ 不唯一而 $M_{\mathrm{tors}}$ 唯一。有限生成的条件不能去掉：${\mathbb{Q}}$ 是无挠 ${\mathbb{Z}}$-模，但非零自由 ${\mathbb{Z}}$-模 $F$ 满足 $2F \ne F$，而 $2{\mathbb{Q}} = {\mathbb{Q}}$。
@@ -271,7 +270,7 @@ $M$ 的**投射分解**（projective resolution）是正合列 $\cdots \to P_2 \
 > \operatorname{Ext}^n_R(M, N) = H^n(\operatorname{Hom}_R(P_\bullet, N)), \qquad \operatorname{Tor}_n^R(M, N) = H_n(P_\bullet \otimes_R N),
 > $$
 >
->   后者设 $R$ 交换（一般情形 $M$ 取右模）。由比较定理，不同分解给出的结果之间有典范同构，且两者都是两个变量的函子。
+>   后者设 $R$ 交换（一般情形 $M$ 取右模）。由比较定理，不同分解给出的结果之间有典范同构，且两者都是两个变量的函子；它们分别是 $\operatorname{Hom}_R(-, N)$ 的右导出函子与 $-\otimes_R N$ 的左导出函子（一般导出函子构造见卷一·第 10 章）。
 
 > [!IMPORTANT] 定理 5.30（$\operatorname{Ext}$ 与 $\operatorname{Tor}$ 的基本性质）
 > 1. $\operatorname{Ext}^0_R(M, N) = \operatorname{Hom}_R(M, N)$，$\operatorname{Tor}_0^R(M, N) = M \otimes_R N$。
@@ -408,7 +407,7 @@ flowchart LR
 
 **证明要点.** 记 $Z_n = \operatorname{ker} d_n$，$B_{n-1} = \operatorname{im} d_n \subseteq C_{n-1}$。$B_{n-1}$ 是自由模的子模，在 PID 上自由，故 $0 \to Z_n \to C_n \to B_{n-1} \to 0$ 分裂，张量 $G$ 后仍正合。把它看作复形的短正合列（$Z_\bullet$ 与 $B_\bullet$ 的微分为零），长正合列的连接映射由包含 $B_n \otimes G \to Z_n \otimes G$ 诱导。再用自由分解 $0 \to B_n \to Z_n \to H_n(C) \to 0$ 识别其核与余核为 $\operatorname{Tor}_1(H_n(C), G)$ 与 $H_n(C) \otimes G$。上同调的情形用 $\operatorname{Hom}(-, G)$ 同样处理。 $\blacksquare$
 
-例如实射影平面的胞腔链复形为 $0 \to {\mathbb{Z}} \xrightarrow{2} {\mathbb{Z}} \xrightarrow{0} {\mathbb{Z}} \to 0$（次数 $2, 1, 0$），$H_1 = {\mathbb{Z}}/2$，$H_2 = 0$。系数 ${\mathbb{Z}}/2$ 时 $H_2(C \otimes {\mathbb{Z}}/2) = {\mathbb{Z}}/2 \cong \operatorname{Tor}_1^{\mathbb{Z}}({\mathbb{Z}}/2, {\mathbb{Z}}/2)$；整系数上同调 $H^2 = {\mathbb{Z}}/2 \cong \operatorname{Ext}^1_{\mathbb{Z}}({\mathbb{Z}}/2, {\mathbb{Z}})$。拓扑中的应用见卷四·第 10 章。
+例如实射影平面的胞腔链复形为 $0 \to {\mathbb{Z}} \xrightarrow{2} {\mathbb{Z}} \xrightarrow{0} {\mathbb{Z}} \to 0$（次数 $2, 1, 0$），$H_1 = {\mathbb{Z}}/2$，$H_2 = 0$。系数 ${\mathbb{Z}}/2$ 时 $H_2(C \otimes {\mathbb{Z}}/2) = {\mathbb{Z}}/2 \cong \operatorname{Tor}_1^{\mathbb{Z}}({\mathbb{Z}}/2, {\mathbb{Z}}/2)$；整系数上同调 $H^2 = {\mathbb{Z}}/2 \cong \operatorname{Ext}^1_{\mathbb{Z}}({\mathbb{Z}}/2, {\mathbb{Z}})$。其在奇异同调与奇异上同调中的对应版本及拓扑应用见卷四·第 10 章。
 
 ## 5.4 形式化与符号镜像
 

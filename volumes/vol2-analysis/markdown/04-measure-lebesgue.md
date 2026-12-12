@@ -43,7 +43,7 @@
 
 注意上连续性中 $\mu(A_1) < \infty$ 不可或缺：在 $\mathbb{R}$ 上取 $A_n = [n, +\infty)$，则 $\bigcap A_n = \emptyset$（测度 $0$），却恒有 $m(A_n) = +\infty$。
 
-### 4.4.1 Carathéodory 外测度扩张定理
+### 4.1.1 Carathéodory 外测度扩张定理
 
 直接在一整个 $\sigma$-代数上验证可数可加性较为困难；Carathéodory 的构造策略分为两步：先在全体幂集 $\mathcal{P}(X)$ 上定义只要求次可加的**外测度**，再用一条代数切分准则筛出使之严格可加的极大 $\sigma$-代数。
 
@@ -57,11 +57,10 @@
 >   称子集 $E \subseteq X$ 是 **Carathéodory $\mu^*$-可测的**，若它对**任意**测试集 $A \subseteq X$ 满足可加切分条件：
 >
 > $$
->
->     \mu^*(A) = \mu^*(A \cap E) + \mu^*(A \setminus E), \qquad \forall A \subseteq X.
+> \mu^*(A) = \mu^*(A \cap E) + \mu^*(A \setminus E), \qquad \forall A \subseteq X. \tag{4.1}
 > $$
 >
->   记全体 $\mu^*$-可测子集之族为 $\mathcal{M}(\mu^*)$。由于次可加性恒保证 $\mu^*(A) \le \mu^*(A \cap E) + \mu^*(A \setminus E)$，验证 (定义 4.3) 只需对满足 $\mu^*(A) < \infty$ 的测试集检验反向不等式“$\ge$”。
+>   记全体 $\mu^*$-可测子集之族为 $\mathcal{M}(\mu^*)$。由于次可加性恒保证 $\mu^*(A) \le \mu^*(A \cap E) + \mu^*(A \setminus E)$，验证 (4.1) 只需对满足 $\mu^*(A) < \infty$ 的测试集检验反向不等式“$\ge$”。
 
 > [!IMPORTANT] 定理 4.4（Carathéodory 扩张定理）
 > 设 $\mu^*$ 为 $X$ 上的外测度，则：
@@ -71,7 +70,7 @@
 
 **证明.** 分四步严格证明：
 
-  **第一步（空集、零测集与补集封闭）**。因 $\mu^*(\emptyset) = 0$，显然 $\emptyset \in \mathcal{M}(\mu^*)$；若 $\mu^*(N) = 0$，则由单调性 $\mu^*(A \cap N) \le \mu^*(N) = 0$ 且 $\mu^*(A \setminus N) \le \mu^*(A)$，故 $\mu^*(A \cap N) + \mu^*(A \setminus N) \le \mu^*(A)$，从而 $N \in \mathcal{M}(\mu^*)$，这同时蕴含完备性。由 (定义 4.3) 关于 $E$ 与 $E^c$ 的对称性，立即有 $E \in \mathcal{M}(\mu^*) \iff E^c \in \mathcal{M}(\mu^*)$。
+  **第一步（空集、零测集与补集封闭）**。因 $\mu^*(\emptyset) = 0$，显然 $\emptyset \in \mathcal{M}(\mu^*)$；若 $\mu^*(N) = 0$，则由单调性 $\mu^*(A \cap N) \le \mu^*(N) = 0$ 且 $\mu^*(A \setminus N) \le \mu^*(A)$，故 $\mu^*(A \cap N) + \mu^*(A \setminus N) \le \mu^*(A)$，从而 $N \in \mathcal{M}(\mu^*)$，这同时蕴含完备性。由 (4.1) 关于 $E$ 与 $E^c$ 的对称性，立即有 $E \in \mathcal{M}(\mu^*) \iff E^c \in \mathcal{M}(\mu^*)$。
 
   **第二步（有限并封闭与不交有限可加）**。设 $E_1, E_2 \in \mathcal{M}(\mu^*)$，任取 $A \subseteq X$。先用 $E_1$ 切分 $A$，再用 $E_2$ 切分 $A \setminus E_1$：
   
@@ -138,17 +137,16 @@ $$
 
 诱导时，定理 4.4 自动推出 $\mathcal{A}_0 \subseteq \mathcal{M}(\mu^*)$ 且 $\mu^*|_{\mathcal{A}_0} = \mu_0$（即 **Hahn–Kolmogorov 扩张**）；若 $\mu_0$ 是 $\sigma$-有限的，则在 $\sigma(\mathcal{A}_0)$ 上的扩张唯一。
 
-### 4.4.2 Lebesgue 测度与 Vitali 不可测集
+### 4.1.2 Lebesgue 测度与 Vitali 不可测集
 
 在 $\mathbb{R}^d$ 上，对每个开长方体 $Q = \prod_{j=1}^d (a_j, b_j)$ 记体积 $\operatorname{vol}(Q) = \prod_{j=1}^d (b_j - a_j)$，定义 **Lebesgue 外测度**
 
 $$
-
-  \begin{aligned}
+\begin{aligned}
     m^*(A) \coloneqq \inf\Bigl\{\sum_{k=1}^{\infty} \operatorname{vol}(Q_k) \;\Big|\;
     &A \subseteq \bigcup_{k=1}^{\infty} Q_k, \\
     &Q_k \text{ 为开长方体}\Bigr\}.
-  \end{aligned}
+  \end{aligned} \tag{4.2}
 $$
 
 容易验证 $m^*$ 是 $\mathbb{R}^d$ 上的外测度；将定理 4.4 应用于 $m^*$，所得 $\sigma$-代数 $\mathcal{L}(\mathbb{R}^d) \coloneqq \mathcal{M}(m^*)$ 称为 **Lebesgue 可测集族**，其上的完备测度 $m \coloneqq m^*|_{\mathcal{L}(\mathbb{R}^d)}$ 称为 $d$ 维 **Lebesgue 测度**。
@@ -193,7 +191,7 @@ $$
 
 ## 4.2 可测函数、Lebesgue 积分与三大收敛定理
 
-### 4.4.3 可测函数与简单函数逼近
+### 4.2.1 可测函数与简单函数逼近
 
 设 $(X, \mathcal{F})$ 为可测空间。函数 $f : X \to [-\infty, \infty]$ 称为**$\mathcal{F}$-可测函数**，若对一切 $a \in \mathbb{R}$ 均有 $\{x \in X \mid f(x) > a\} \in \mathcal{F}$（等价地，对实值函数，任意 Borel 集原像皆属 $\mathcal{F}$）。可测函数类对逐点上下确界与上下极限封闭，实值可测函数还对四则运算（分母非零）及与 Borel 函数复合封闭——这也是它优于 Riemann 可积函数类的重要原因。
 
@@ -224,7 +222,7 @@ $$
 > $$
 > 3. 对一般实值可测函数 $f$，分解 $f = f^+ - f^-$（$f^\pm = \max(\pm f, 0)$）。若 $\int_X |f|\,\mathrm{d}\mu = \int_X f^+\,\mathrm{d}\mu + \int_X f^-\,\mathrm{d}\mu < \infty$，称 $f$ **Lebesgue 可积**，记作 $f \in L^1(X, \mu)$，并定义 $\int_X f\,\mathrm{d}\mu \coloneqq \int_X f^+\,\mathrm{d}\mu - \int_X f^-\,\mathrm{d}\mu$。复值函数则按实虚部分别定义。
 
-### 4.4.4 三大收敛定理：MCT、Fatou 引理与 DCT
+### 4.2.2 三大收敛定理：MCT、Fatou 引理与 DCT
 
 Lebesgue 积分的核心优势不仅在于扩大了可积函数类，更在于以下三条系统的极限与积分换序定理。
 
@@ -290,7 +288,7 @@ $$
 
   因 $\int_X 2g\,\mathrm{d}\mu < \infty$，两边消去得 $\limsup_{n\to\infty} \int_X |f_n - f|\,\mathrm{d}\mu \le 0$，即 $\int_X |f_n - f|\,\mathrm{d}\mu \to 0$；再由 $|\int f_n - \int f| \le \int |f_n - f|$ 即证极限换序。 $\blacksquare$
 
-### 4.4.5 Littlewood 三原则：Egorov 与 Lusin 定理
+### 4.2.3 Littlewood 三原则：Egorov 与 Lusin 定理
 
 Littlewood 曾精辟总结测度论的几何直觉：在有限测度空间上，*几乎每个可测集近乎有限个区间之并，几乎每个可测函数近乎连续函数，几乎每个逐点收敛序列近乎一致收敛*。后两条分别对应下面的 Egorov 定理与 Lusin 定理。
 

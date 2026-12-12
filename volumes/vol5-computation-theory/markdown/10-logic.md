@@ -205,14 +205,13 @@ $$
 
 欲在仅含加法与乘法的算术语言 $\mathcal{L}_A$ 中编码有限序列 $(a_0,a_1,a_2)=(2,1,3)$，取 $d:=3!=6$，令模数 $m_i:=1+(i+1)d$（$i=0,1,2$），依次得 $m_0=7, m_1=13, m_2=19$。任意 $m_i,m_j$（$i<j$）的公因子必整除 $(j-i)d$，而 $j-i\mid d$ 且 $\gcd(m_i,d)=1$，故 $m_0,m_1,m_2$ 两两互素且均严格大于各 $a_i$。由中国剩余定理，同余方程组 $c\equiv 2\pmod{7}$、$c\equiv 1\pmod{13}$、$c\equiv 3\pmod{19}$ 有最小正整数解 $c=79$（验算：$79=11\times 7+2=6\times 13+1=4\times 19+3$）。于是整条序列被精确压缩为一对自然数 $(79,6)$，解码关系 $\beta(c,d,i)=a$ 只需一阶公式 $\exists q\,(c = q\cdot(1+(i+1)d)+a \land a < 1+(i+1)d)$ 即可定义，完全无需引入指数运算符号。
 
-不完备定理、Tarski 真理不可定义与 Löb 定理共用同一枚万能钥匙——允许算术句子谈论自身编码的对角引理。
+不完备定理、Tarski 真理不可定义与 Löb 定理共用同一枚万能钥匙——允许算术句子谈论自身编码的对角引理（其范畴论统一抽象即卷一·第 9 章的 Lawvere 不动点定理）。
 
 > [!IMPORTANT] 引理 10.15（对角引理（Carnap–Gödel 不动点引理））
 > 设 $T$ 为扩张 Robinson $Q$ 的一阶理论。对任意含单个自由变元的 $\mathcal{L}_A$-公式 $\psi(x)$，存在 $\mathcal{L}_A$-句子 $\theta$ 使得
 >
 > $$
->
->   T \vdash \theta \leftrightarrow \psi\bigl(\overline{\ulcorner\theta\urcorner}\bigr).
+> T \vdash \theta \leftrightarrow \psi\bigl(\overline{\ulcorner\theta\urcorner}\bigr). \tag{10.1}
 > $$
 
 **证明.** 定义一元对角替换函数 $\mathrm{diag}:{\mathbb{N}}\to{\mathbb{N}}$：若 $n$ 恰好是某个单自由变元公式 $\alpha(v)$ 的 Gödel 编码 $\ulcorner\alpha(v)\urcorner$，则令 $\mathrm{diag}(n):=\ulcorner\alpha(\overline{n})\urcorner$（把公式中的自由变元 $v$ 替换为它自己编码的数码 $\overline{n}$ 后所得句子的编码）；否则令 $\mathrm{diag}(n):=0$。该纯语法替换操作显然是原始递归的，从而在 $Q$ 中可由某个公式 $D(x,y)$ 函数式表示：对一切 $n\in{\mathbb{N}}$，
@@ -242,7 +241,7 @@ T \vdash \theta
   \;\leftrightarrow\; \psi\bigl(\overline{\ulcorner\theta\urcorner}\bigr),
 $$
 
-式 (引理 10.15) 证毕。 $\blacksquare$
+式 (10.1) 证毕。 $\blacksquare$
 
 若直接把对角引理用于 $\neg\mathrm{Prov}_T(x)$，便先得到原始形式的 Gödel 句子；观察其对 $\omega$-一致性的依赖，恰好引出 Rosser 改良的深刻动机。
 
@@ -314,7 +313,7 @@ $$
 
 > [!WARNING] 关于完备性与不完备性的两类经典误解
 > 1. **将“一阶逻辑完备性”与“算术理论完备性”混为一谈**：定理 10.2（逻辑完备性）针对的是在*所有*模型中恒真的逻辑有效句；定理 10.17（理论不完备性）指出固定有效公理集 $T\supseteq Q$ 无法判定所有算术句。二者不仅毫无矛盾，反而相辅相成：正因为 $T\not\vdash R$ 且 $T\not\vdash\neg R$，由一阶完备性必存在满足 $T\cup\{R\}$ 与满足 $T\cup\{\neg R\}$ 的不同算术模型（后者必为非标准模型）。
-> 2. **以为任意外延等价的可证性谓词都适用第二不完备定理**：定理 10.18 强烈依赖 $\Box$ 满足内涵可导性条件 (D1)–(D3)。若把 $\Box$ 换作 Rosser 谓词 $\mathrm{Prov}_T^R$，尽管它在标准自然数上与 $\mathrm{Prov}_T$ 外延完全相同，$\mathrm{PA}$ 却能在内部证明 $\neg\mathrm{Prov}_{\mathrm{PA}}^R(\overline{\ulcorner\bot\urcorner})$（见习题10.5）。
+> 2. **以为任意外延等价的可证性谓词都适用第二不完备定理**：定理 10.18 强烈依赖 $\Box$ 满足内涵可导性条件 (D1)–(D3)。若把 $\Box$ 换作 Rosser 谓词 $\mathrm{Prov}_T^R$，尽管它在标准自然数上与 $\mathrm{Prov}_T$ 外延完全相同，$\mathrm{PA}$ 却能在内部证明 $\neg\mathrm{Prov}_{\mathrm{PA}}^R(\overline{\ulcorner\bot\urcorner})$（见习题 10.5）。
 
 ## 10.4 算法镜像：Python 迷你 `DPLL(T)` SMT 求解器
 
@@ -493,7 +492,7 @@ EUF-SAT: lemmas=1 classes=6
 > 本章把数理逻辑的四大核心支柱与全套六卷的知识图谱紧密扣合：
 >
 > 1. **范畴与代数接口**：卷一·第 9 章的 Lawvere 不动点定理用笛卡尔闭范畴中的点满射统一概括了 Cantor 对角论证、引理 10.15 的算术对角引理与停机不可判定性；实闭域量词消去则是卷三·第 19 章半代数几何的逻辑表达。
-> 2. **算法与复杂度接口**：`DPLL(T)` 求解器把第 11 章 $\mathsf{NP}$-完全的布尔 SAT 搜索与第 7 章最短路负环检测、并查集等价类合体，是现代软件验证与形式化定理证明（如卷三所用的证明助手内核）的核心基础设施。
+> 2. **算法与复杂度接口**：`DPLL(T)` 求解器把第 12 章 $\mathsf{NP}$-完全的布尔 SAT 搜索与第 7 章最短路负环检测、并查集等价类合体，是现代软件验证与形式化定理证明（如卷三·第 20 章证明助手内核）的核心基础设施。
 > 3. **可计算性接口**：Robinson $Q$ 中递归函数的可表示性与第 11 章图灵机通用模拟互为双生表述；Gödel–Rosser 不完备定理与第 11 章的停机问题不可判定性共同界定了机械形式推理的绝对边界。
 
 ## 本章习题

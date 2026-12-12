@@ -33,10 +33,9 @@
 > 2. **二阶矩方法（Chebyshev / Paley–Zygmund 界）**：当 $\mu>0$ 且 $\mathbb{E}[X^2]<\infty$ 时，
 >
 > $$
->
->     \mathbb{P}(X=0) \le \frac{\operatorname{Var}(X)}{\mu^2},
+> \mathbb{P}(X=0) \le \frac{\operatorname{Var}(X)}{\mu^2},
 >     \qquad
->     \mathbb{P}(X>0) \ge \frac{\mu^2}{\mathbb{E}[X^2]} = \frac{1}{1 + \operatorname{Var}(X)/\mu^2}.
+>     \mathbb{P}(X>0) \ge \frac{\mu^2}{\mathbb{E}[X^2]} = \frac{1}{1 + \operatorname{Var}(X)/\mu^2}. \tag{4.1}
 > $$
 >
 >   因此若**相对方差** $\frac{\operatorname{Var}(X)}{\mu^2}\to 0$，则 $\mathbb{P}(X>0)\to 1$。对和式 $X=\sum_{i=1}^M \mathbf{1}_{A_i}$，记 $i\sim j$ 表示 $i\neq j$ 且 $A_i,A_j$ 不独立，令 $\Delta:=\sum_{i\sim j}\mathbb{P}(A_i\cap A_j)$，则 $\operatorname{Var}(X)\le \mu + \Delta$，故只需 $\mu\to\infty$ 且 $\Delta = o(\mu^2)$ 即可推出 $\mathbb{P}(X>0)\to 1$。
@@ -49,7 +48,7 @@ $$
 \mu^2 = \bigl(\mathbb{E}[X\mathbf{1}_{X>0}]\bigr)^2 \le \mathbb{E}[X^2]\,\mathbb{E}[\mathbf{1}_{X>0}^2] = \mathbb{E}[X^2]\,\mathbb{P}(X>0),
 $$
 
-代入 $\mathbb{E}[X^2]=\operatorname{Var}(X)+\mu^2$ 即得 (命题 4.2) 右式。对于指示变量之和，展开方差
+代入 $\mathbb{E}[X^2]=\operatorname{Var}(X)+\mu^2$ 即得 (4.1) 右式。对于指示变量之和，展开方差
 
 $$
 \begin{aligned}
@@ -182,27 +181,24 @@ $$
 > 设 $A_1,\dots,A_m$ 为一组事件，依赖图为 $\Gamma$。若存在实数 $x_1,\dots,x_m\in[0,1)$ 使得对所有 $i\in[m]$ 均满足
 >
 > $$
->
->   \mathbb{P}(A_i) \le x_i \prod_{j\in\Gamma(i)} (1 - x_j),
+> \mathbb{P}(A_i) \le x_i \prod_{j\in\Gamma(i)} (1 - x_j), \tag{4.2}
 > $$
 >
 > 则全部坏事件同时避免的概率严格为正，且满足下界
 >
 > $$
->
->   \mathbb{P}\!\Bigl(\bigcap_{i=1}^{m} \overline{A_i}\Bigr) \ge \prod_{i=1}^{m} (1 - x_i) > 0.
+> \mathbb{P}\!\Bigl(\bigcap_{i=1}^{m} \overline{A_i}\Bigr) \ge \prod_{i=1}^{m} (1 - x_i) > 0. \tag{4.3}
 > $$
 
 **证明.** 我们用对集合基数 $|S|$ 的归纳法证明更强的条件概率界：对任意下标子集 $S\subseteq[m]$ 与任意 $i\notin S$，恒有
 
 $$
-
-  \mathbb{P}\!\Bigl(A_i \;\Big|\; \bigcap_{j\in S} \overline{A_j}\Bigr) \le x_i
+\mathbb{P}\!\Bigl(A_i \;\Big|\; \bigcap_{j\in S} \overline{A_j}\Bigr) \le x_i \tag{4.4}
 $$
 
 （同时由归纳保证条件事件 $\bigcap_{j\in S}\overline{A_j}$ 概率严格为正）。
 
-当 $|S|=0$（即 $S=\emptyset$）时，$\mathbb{P}(A_i)\le x_i\prod_{j\in\Gamma(i)}(1-x_j) \le x_i$，显然成立。现设 $|S|\ge 1$ 且 (定理 4.8) 对一切基数严格小于 $|S|$ 的子集成立。将 $S$ 拆为 $S_1 := S\cap\Gamma(i)$（与 $i$ 邻接）与 $S_2 := S\setminus\Gamma(i)$（与 $i$ 非邻接），记 $E_1 := \bigcap_{j\in S_1}\overline{A_j}$、$E_2 := \bigcap_{j\in S_2}\overline{A_j}$。先验证条件事件概率为正：任取 $S=\{j_1,\dots,j_r\}$，按链式展开并调用归纳假设得 $\mathbb{P}\bigl(\bigcap_{j\in S}\overline{A_j}\bigr) = \prod_{t=1}^r \bigl(1-\mathbb{P}(A_{j_t}\mid \bigcap_{u<t}\overline{A_{j_u}})\bigr)\ge \prod_{t=1}^r(1-x_{j_t})>0$。
+当 $|S|=0$（即 $S=\emptyset$）时，$\mathbb{P}(A_i)\le x_i\prod_{j\in\Gamma(i)}(1-x_j) \le x_i$，显然成立。现设 $|S|\ge 1$ 且 (4.4) 对一切基数严格小于 $|S|$ 的子集成立。将 $S$ 拆为 $S_1 := S\cap\Gamma(i)$（与 $i$ 邻接）与 $S_2 := S\setminus\Gamma(i)$（与 $i$ 非邻接），记 $E_1 := \bigcap_{j\in S_1}\overline{A_j}$、$E_2 := \bigcap_{j\in S_2}\overline{A_j}$。先验证条件事件概率为正：任取 $S=\{j_1,\dots,j_r\}$，按链式展开并调用归纳假设得 $\mathbb{P}\bigl(\bigcap_{j\in S}\overline{A_j}\bigr) = \prod_{t=1}^r \bigl(1-\mathbb{P}(A_{j_t}\mid \bigcap_{u<t}\overline{A_{j_u}})\bigr)\ge \prod_{t=1}^r(1-x_{j_t})>0$。
 
 若 $S_1=\emptyset$，因 $A_i$ 与 $E_2$ 独立，直接得 $\mathbb{P}(A_i\mid E_2)=\mathbb{P}(A_i)\le x_i$。若 $S_1\neq\emptyset$，展开条件概率：
 
@@ -212,7 +208,7 @@ $$
   \le \frac{\mathbb{P}(A_i \mid E_2)}{\mathbb{P}(E_1 \mid E_2)}.
 $$
 
-对分子，由依赖图定义知 $A_i$ 与 $E_2$ 独立，故 $\mathbb{P}(A_i\mid E_2)=\mathbb{P}(A_i)\le x_i\prod_{j\in\Gamma(i)}(1-x_j)$。对分母，设 $S_1=\{k_1,\dots,k_r\}$（$r\ge 1$）；因对每个 $t\in[r]$，集合 $S_2\cup\{k_1,\dots,k_{t-1}\}$ 的大小至多为 $|S|-1$，调用归纳假设 (定理 4.8) 得
+对分子，由依赖图定义知 $A_i$ 与 $E_2$ 独立，故 $\mathbb{P}(A_i\mid E_2)=\mathbb{P}(A_i)\le x_i\prod_{j\in\Gamma(i)}(1-x_j)$。对分母，设 $S_1=\{k_1,\dots,k_r\}$（$r\ge 1$）；因对每个 $t\in[r]$，集合 $S_2\cup\{k_1,\dots,k_{t-1}\}$ 的大小至多为 $|S|-1$，调用归纳假设 (4.4) 得
 
 $$
 \mathbb{P}(E_1\mid E_2)
@@ -221,7 +217,7 @@ $$
   \ge \prod_{j\in\Gamma(i)} (1 - x_j).
 $$
 
-分子除以分母后 $\prod_{j\in\Gamma(i)}(1-x_j)$ 恰好消去，得 $\mathbb{P}(A_i\mid E_1\cap E_2)\le x_i$，完成 (定理 4.8) 的归纳。最后对全集 $[m]$ 按链式法则展开 $\mathbb{P}\bigl(\bigcap_{i=1}^m\overline{A_i}\bigr) = \prod_{i=1}^m\bigl(1-\mathbb{P}(A_i\mid\bigcap_{j<i}\overline{A_j})\bigr)\ge \prod_{i=1}^m(1-x_i)$ 即证 (定理 4.8)。 $\blacksquare$
+分子除以分母后 $\prod_{j\in\Gamma(i)}(1-x_j)$ 恰好消去，得 $\mathbb{P}(A_i\mid E_1\cap E_2)\le x_i$，完成 (4.4) 的归纳。最后对全集 $[m]$ 按链式法则展开 $\mathbb{P}\bigl(\bigcap_{i=1}^m\overline{A_i}\bigr) = \prod_{i=1}^m\bigl(1-\mathbb{P}(A_i\mid\bigcap_{j<i}\overline{A_j})\bigr)\ge \prod_{i=1}^m(1-x_i)$ 即证 (4.3)。 $\blacksquare$
 
 > [!IMPORTANT] 推论 4.9（对称 LLL 与有界依赖 $k$-SAT 可满足性）
 > 若每个事件满足 $\mathbb{P}(A_i)\le p$ 且依赖图最大度不超过 $d\ge 1$，当 $e\,p\,(d+1)\le 1$ 时必有 $\mathbb{P}\bigl(\bigcap_{i=1}^m \overline{A_i}\bigr)>0$。特别地，若一个 $k$-CNF 公式的每个子句含 $k$ 个互异变元，且每个子句至多与 $d$ 个其他子句共享变元，只要 $e(d+1)\le 2^k$，该公式必可满足。
@@ -259,13 +255,12 @@ $$
 由此推出：若 $\tau$ 在执行中出现，则每个节点 $v\in V(\tau)$ 在预设的各自互不重叠的独立样本槽位 $\{P^{(k(v,P))}\}_{P\in\mathrm{vbl}(A_v)}$ 上必然同时触发事件 $A_v$。因不同节点读取的槽位两两独立，所有 $A_v$ 在各自槽位上同时发生的概率恰好等于 $\prod_{v\in V(\tau)} \mathbb{P}(A_v)$，证毕。 $\blacksquare$
 
 > [!IMPORTANT] 定理 4.12（Moser–Tardos 期望重采样上界）
-> 在定义 4.10 的变量模型下，若存在 $x_A\in(0,1)$（$A\in\mathcal{A}$）满足 LLL 条件 (定理 4.8)，即 $\mathbb{P}(A)\le x_A\prod_{B\in\Gamma(A)}(1-x_B)$，则 Moser–Tardos 算法以概率 $1$ 停机，且每个坏事件 $A$ 的期望重采样次数 $N_A$ 满足
+> 在定义 4.10 的变量模型下，若存在 $x_A\in(0,1)$（$A\in\mathcal{A}$）满足 LLL 条件 (4.2)，即 $\mathbb{P}(A)\le x_A\prod_{B\in\Gamma(A)}(1-x_B)$，则 Moser–Tardos 算法以概率 $1$ 停机，且每个坏事件 $A$ 的期望重采样次数 $N_A$ 满足
 >
 > $$
->
->   \mathbb{E}[N_A] \le \frac{x_A}{1 - x_A},
+> \mathbb{E}[N_A] \le \frac{x_A}{1 - x_A},
 >   \qquad
->   \mathbb{E}\!\Bigl[\sum_{A\in\mathcal{A}} N_A\Bigr] \le \sum_{A\in\mathcal{A}} \frac{x_A}{1 - x_A}.
+>   \mathbb{E}\!\Bigl[\sum_{A\in\mathcal{A}} N_A\Bigr] \le \sum_{A\in\mathcal{A}} \frac{x_A}{1 - x_A}. \tag{4.5}
 > $$
 
 **证明.** 固定 $A\in\mathcal{A}$。因同一次运行中不同重采样步产生的见证树两两互异，故 $N_A = \sum_{\tau\in\mathcal{T}(A)} \mathbf{1}_{\{\tau\text{ 出现}\}}$，其中 $\mathcal{T}(A)$ 为所有根标号为 $A$ 的合规见证树之集。
@@ -288,7 +283,7 @@ $$
   = \frac{1 - x_A}{x_A} \prod_{v\in V(\tau)} \Bigl(x_{A_v}\prod_{C\in\Gamma(A_v)}(1-x_C)\Bigr).
 $$
 
-结合 LLL 条件 (定理 4.8) 与引理 4.11，对每棵 $\tau\in\mathcal{T}(A)$ 均有
+结合 LLL 条件 (4.2) 与引理 4.11，对每棵 $\tau\in\mathcal{T}(A)$ 均有
 
 $$
 \mathbb{P}(\tau\text{ 在执行中出现})
@@ -304,7 +299,7 @@ $$
   \le \frac{x_A}{1 - x_A}.
 $$
 
-对全体 $A\in\mathcal{A}$ 求和即得 (定理 4.12)；期望总步数有限自动保证算法几乎必然在有限步内停机。 $\blacksquare$
+对全体 $A\in\mathcal{A}$ 求和即得 (4.5)；期望总步数有限自动保证算法几乎必然在有限步内停机。 $\blacksquare$
 
 ## 4.3 Erd\H{o}s–Rényi 随机图 $G(n,p)$ 连通性与巨分支相变
 
@@ -343,8 +338,7 @@ $$ $\blacksquare$
 > 固定实数 $c\in{\mathbb{R}}$，取 $p = \frac{\ln n + c}{n}$。则当 $n\to\infty$ 时，
 >
 > $$
->
->   \lim_{n\to\infty} \mathbb{P}\bigl(G(n,p)\text{ 连通}\bigr) = e^{-e^{-c}}.
+> \lim_{n\to\infty} \mathbb{P}\bigl(G(n,p)\text{ 连通}\bigr) = e^{-e^{-c}}. \tag{4.6}
 > $$
 
 **证明.** 由引理 4.13，以 $1-o(1)$ 的概率 $G(n,p)$ 不含大小在 $[2,\lfloor n/2\rfloor]$ 的连通分量；因而图连通当且仅当孤立点数 $X=0$（差一个 $o(1)$ 事件）。下证 $\mathbb{P}(X=0)\to e^{-\lambda}$，其中 $\lambda:=e^{-c}$。
@@ -377,8 +371,7 @@ $$
 > 设从单个根节点开始，每个节点独立产生服从 $\mathrm{Poisson}(c)$ 分布的子节点数（概率母函数 $g(s)=\sum_{k\ge 0} e^{-c}\frac{c^k}{k!}s^k = e^{c(s-1)}$）。称该分支过程在有限代内终止的概率 $q=q(c)\in(0,1]$ 为**灭绝概率**（extinction probability），它恰好是不动点方程
 >
 > $$
->
->   q = e^{c(q-1)}
+> q = e^{c(q-1)} \tag{4.7}
 > $$
 >
 > 在 $[0,1]$ 上的最小非负根；定义存活概率 $\zeta(c) := 1 - q(c)$。
@@ -403,6 +396,19 @@ $$
 
 **证明.** 采用广度优先（BFS）探索随机游走刻画单个顶点 $v$ 所在连通分量 $C(v)$ 的规模：初始活跃队列 $Q_0=\{v\}$、已探索集 $E_0=\emptyset$。第 $t\ge 1$ 步若 $Q_{t-1}\neq\emptyset$，弹出队首点 $u_t$，将 $u_t$ 在未访问点集 $U_{t-1}:=V\setminus(E_{t-1}\cup Q_{t-1})$ 中的全部新邻点入队，记新增数为 $X_t\sim \mathrm{Bin}(|U_{t-1}|, p)$。队列大小满足递推 $|Q_t| = |Q_{t-1}| + X_t - 1$，而探索恰在首次归零时刻 $T=\inf\{t\ge 1 : |Q_t|=0\}$ 终止，且 $|C(v)| = T$。特别地，$|C(v)|\ge k$ 等价于对所有 $1\le t\le k-1$ 均有 $\sum_{j=1}^t X_j \ge t$（尤须 $S_k := \sum_{j=1}^k X_j \ge k-1$）。
 
+**预备（乘法 Chernoff 界）**。先给出一组供本证明调用的自洽尾界：设 $Y_1,\dots,Y_N\in\{0,1\}$ 相互独立且 $\mathbb{P}(Y_i=1)=p_i$，记 $Z=\sum_{i=1}^N Y_i$ 与 $\mu=\mathbb{E}[Z]=\sum_{i=1}^N p_i>0$。对任意 $t\in{\mathbb{R}}$，由 $1+u\le e^u$ 得 $\mathbb{E}[e^{tY_i}]=1+(e^t-1)p_i\le\exp((e^t-1)p_i)$，独立性给出 $\mathbb{E}[e^{tZ}]\le\exp((e^t-1)\mu)$。对上尾（$\delta>0$），取 $e^t=1+\delta$（$t>0$），由 Markov 不等式及初等界 $(1+\delta)\ln(1+\delta)-\delta\ge \frac{\delta^2}{2+\delta}$（求二阶导易验非负）得
+
+$$
+\begin{aligned}
+\mathbb{P}\bigl(Z\ge (1+\delta)\mu\bigr)
+  &\le \frac{\mathbb{E}[e^{tZ}]}{(1+\delta)^{(1+\delta)\mu}} \\
+  &\le \exp\!\Bigl(-\bigl((1+\delta)\ln(1+\delta)-\delta\bigr)\mu\Bigr) \\
+  &\le \exp\!\left(-\frac{\delta^2}{2+\delta}\mu\right).
+\end{aligned}
+$$
+
+对下尾（$\delta\in(0,1)$），取 $e^t=1-\delta$（$t<0$），同理由 Markov 不等式及 $(1-\delta)\ln(1-\delta)+\delta\ge \frac{\delta^2}{2}$ 得 $\mathbb{P}\bigl(Z\le (1-\delta)\mu\bigr)\le \exp\bigl(-\frac{\delta^2}{2}\mu\bigr)$。
+
 **(1) 亚临界相（$c<1$）**。由于每步 $|U_{t-1}|\le n$，每个 $X_t$ 均被独立的 $\widetilde{X}_t\sim\mathrm{Bin}(n, c/n)$ 随机控制，故 $S_k$ 被 $Z_k\sim\mathrm{Bin}(kn, c/n)$（均值 $\mathbb{E}[Z_k]=ck$）控制。应用乘法 Chernoff 上界（$\mathbb{P}(Z_k\ge (1+\delta)ck)\le \exp(-\frac{\delta^2}{2+\delta}ck)$，令 $(1+\delta)c=1$ 即 $\delta=\frac{1-c}{c}$）：
 
 $$
@@ -422,7 +428,7 @@ $$
 
 #### 例 4.17（连通性临界窗标定与超临界存活概率数值对照）
 
-在定理 4.14 中，当 $c=0$（即恰取 $p=\frac{\ln n}{n}$）时，极限连通概率仅约为 $e^{-1}\approx 0.3679$，远未达到高概率连通；要使极限连通概率恰为 $1/2$，需取 $c = -\ln(\ln 2)\approx 0.3665$，仅比 $c=0$ 高出 $\frac{0.3665}{n}$ 的微小窗口。另一方面，在定理 4.16 中对 (定义 4.15) 作不动点迭代 $q_{t+1}=e^{c(q_t-1)}$：当 $c=1.2$ 时得 $\zeta(1.2)\approx 0.3137$；当 $c=1.5$ 时 $\zeta(1.5)\approx 0.5828$；当 $c=2.0$ 时 $\zeta(2.0)\approx 0.7968$——平均度刚翻倍至 $2$，巨分支便已吞并全图近 $80\%$ 的顶点。
+在定理 4.14 中，当 $c=0$（即恰取 $p=\frac{\ln n}{n}$）时，极限连通概率仅约为 $e^{-1}\approx 0.3679$，远未达到高概率连通；要使极限连通概率恰为 $1/2$，需取 $c = -\ln(\ln 2)\approx 0.3665$，仅比 $c=0$ 高出 $\frac{0.3665}{n}$ 的微小窗口。另一方面，在定理 4.16 中对 (4.7) 作不动点迭代 $q_{t+1}=e^{c(q_t-1)}$：当 $c=1.2$ 时得 $\zeta(1.2)\approx 0.3137$；当 $c=1.5$ 时 $\zeta(1.5)\approx 0.5828$；当 $c=2.0$ 时 $\zeta(2.0)\approx 0.7968$——平均度刚翻倍至 $2$，巨分支便已吞并全图近 $80\%$ 的顶点。
 
 ## 4.4 算法镜像：Rust 实现 Moser–Tardos 求解器与随机图相变扫描
 
@@ -624,8 +630,8 @@ avg_resamp=2.26, max=7, MT_ub=7.50
 > [!NOTE] 多维视角与跨卷贯通：概率方法在图论、算法与伪随机中的辐射
 > 本章的概率引擎与本书其他章节形成紧密的理论回环：
 >
-> 1. **随机化算法与去随机化接口**：例 4.6 的条件期望法展示了将一阶矩存在性转为确定性算法的通用模板，而 Moser–Tardos 算法将非构造的 LLL 直接升格为激光式局部重采样；第 12 章与第 16 章的随机复杂度类 $\mathsf{BPP}/\mathsf{RP}$ 与局部检验将进一步量化随机比特的节省与伪随机替代。
-> 2. **谱图论与扩展图接口**：第 5 章将揭示随机 $d$-正则图以高概率成为近乎最优的谱扩展图，并与这里 $G(n,p)$ 的连通性、割集中现象共享同一套 Chernoff 与并界技术。
+> 1. **随机化算法与去随机化接口**：例 4.6 的条件期望法展示了将一阶矩存在性转为确定性算法的通用模板，而 Moser–Tardos 算法将非构造的 LLL 直接升格为激光式局部重采样；第 5 章性质检测与第 15 章的随机复杂度类 $\mathsf{BPP}/\mathsf{RP}$ 与局部可检验证明（PCP）将进一步量化随机比特的节省与伪随机替代。
+> 2. **谱图论与扩展图接口**：第 6 章将揭示随机 $d$-正则图以高概率成为近乎最优的谱扩展图，并与这里 $G(n,p)$ 的连通性、割集中现象共享同一套 Chernoff 与并界技术。
 > 3. **统计物理与相变接口**：随机图 $G(n,c/n)$ 在 $c=1$ 的巨分支涌现，正是渗流理论与平均场相变的离散原型，而临界窗 $p=\frac{\ln n+c}{n}$ 的双指数极值分布 $e^{-e^{-c}}$（Gumbel 分布）与卷二·第 19 章的大数律及 Poisson 逼近遥相呼应。
 
 ## 本章习题

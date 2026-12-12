@@ -32,7 +32,7 @@
 \end{enumerate}
 \end{definition}
 
-每个满足 $T_\#\mu=\nu$ 的 Monge 映射均诱导出集中在图像上的耦合 $\pi_T := (\id, T)_\#\mu\in\Pi(\mu,\nu)$，故总有 $\mathrm{OT}_c(\mu,\nu) \le \inf_{T_\#\mu=\nu}\int c(x,T(x))\,\dd\mu$。与可能无可行解的 Monge 问题不同，$\Pi(\mu,\nu)$ 至少包含独立乘积测度 $\mu\otimes\nu$，且在 Prokhorov 弱紧性（卷二·第~16 章）下，下半连续非负代价保证最优耦合 $\pi^*$ 必然存在。
+每个满足 $T_\#\mu=\nu$ 的 Monge 映射均诱导出集中在图像上的耦合 $\pi_T := (\id, T)_\#\mu\in\Pi(\mu,\nu)$，故总有 $\mathrm{OT}_c(\mu,\nu) \le \inf_{T_\#\mu=\nu}\int c(x,T(x))\,\dd\mu$。与可能无可行解的 Monge 问题不同，$\Pi(\mu,\nu)$ 至少包含独立乘积测度 $\mu\otimes\nu$，且在 Prokhorov 弱紧性（卷二·第~5 章）下，下半连续非负代价保证最优耦合 $\pi^*$ 必然存在。
 
 为了刻画最优耦合的支撑几何与对偶势函数，我们引入非线性共轭变换与循环单调性。
 
@@ -177,13 +177,13 @@
 \begin{equation}\label{eq:ch17-mccann}
   \mu_t := (e_t)_\#\pi^* \qquad (t\in[0,1])
 \end{equation}
-称为 $\mu_0$ 与 $\mu_1$ 之间的 \term{McCann 位移插值}。当 $\pi^*=(\id,T)_\#\mu_0$ 由 Brenier 映射给出时，简写为 $\mu_t = \bigl((1-t)\id + t T\bigr)_\#\mu_0$。
+称为 $\mu_0$ 与 $\mu_1$ 之间的 \term{McCann 位移插值}。当 $\pi^*=(\id,T)_\#\mu_0$ 由 Brenier 映射给出时，简写为 $\mu_t = \bigl((1-t)\id + t T\bigr)_\#\mu_0$（与卷四·第~7 章黎曼流形上的 Brenier--McCann 位移插值 $F_t(x)=\exp_x(-t\grad\varphi(x))$ 在欧氏空间精确重合：本节定理~\ref{thm:ch17-brenier} 中的凸势 $\phi$ 与卷四的 $(d^2/2)$-凹势 $\varphi$ 满足 $\phi(x)=\frac{1}{2}\|x\|_2^2-\varphi(x)$，从而 $\grad\phi(x)=x-\grad\varphi(x)$ 且 $(1-t)x+t\grad\phi(x)=x-t\grad\varphi(x)$）。
 \end{definition}
 
 \begin{proposition}[$\Wass_p$ 的度量性与位移插值的常速测地线性质]\label{prop:ch17-geodesic}
 \begin{enumerate}
   \item $\Wass_p$ 在 $\mathcal{P}_p(\R^d)$ 上定义了一个完备可分度量，且 $\Wass_p(\mu_k,\mu)\to 0$ 等价于弱收敛 $\mu_k\rightharpoonup\mu$ 加 $p$ 阶矩收敛 $\int\|x\|_2^p\,\dd\mu_k\to\int\|x\|_2^p\,\dd\mu$。
-  \item 对任意 $\mu_0,\mu_1\in\mathcal{P}_2(\R^d)$，McCann 位移插值 \eqref{eq:ch17-mccann} 是 $(\mathcal{P}_2(\R^d),\Wass_2)$ 中的\term{常速极小测地线}：对一切 $0\le s \le t \le 1$，
+  \item 对任意 $\mu_0,\mu_1\in\mathcal{P}_2(\R^d)$，McCann 位移插值 \eqref{eq:ch17-mccann} 是 $(\mathcal{P}_2(\R^d),\Wass_2)$ 中的\term{常速极小测地线}（即卷四·第~7 章度量测度空间上 $\Wass_2$-测地线与 $\mathrm{CD}(K,\infty)$ 位移凸性框架的欧氏原型）：对一切 $0\le s \le t \le 1$，
   \begin{equation}\label{eq:ch17-const-speed}
     \Wass_2(\mu_s, \mu_t) = (t - s)\,\Wass_2(\mu_0, \mu_1).
   \end{equation}
@@ -243,29 +243,24 @@ Benamou--Brenier 公式揭示了一个深刻的形式黎曼几何结构（称为
 \end{definition}
 
 \begin{proposition}[Fokker--Planck 方程与相对熵耗散]\label{prop:ch17-fp-wgf}
-设目标分布 $\pi(x) \propto e^{-V(x)}$（$V\in C^2(\R^d)$），取自由能泛函为相对熵 $\mathcal{F}(\rho) := \KL(\rho\|\pi) = \int \rho(x)\log\frac{\rho(x)}{\pi(x)}\,\dd x$。则：
+设目标分布 $\pi(x) \propto e^{-V(x)}$（$V\in C^2(\R^d)$），取自由能泛函为相对熵 $\mathcal{F}(\rho) := \KL(\rho\|\pi) = \int \rho(x)\ln\frac{\rho(x)}{\pi(x)}\,\dd x$。则：
 \begin{enumerate}
-  \item $\mathcal{F}$ 的 Wasserstein 梯度流 \eqref{eq:ch17-wgf} 恰为过阻尼 Langevin 扩散 $\dd X_t = -\grad V(X_t)\,\dd t + \sqrt{2}\,\dd W_t$ 的 Fokker--Planck 方程 $\partial_t \rho_t = \divv(\rho_t\grad V) + \Delta\rho_t$；
+  \item $\mathcal{F}$ 的 Wasserstein 梯度流 \eqref{eq:ch17-wgf} 恰为过阻尼 Langevin 扩散 $\dd X_t = -\grad V(X_t)\,\dd t + \sqrt{2}\,\dd W_t$ 的 Fokker--Planck 方程 $\partial_t \rho_t = \divv(\rho_t\grad V) + \Delta\rho_t$（参见卷二·第~21 章定理 21.8 的 Kolmogorov 前向方程）；
   \item 沿该梯度流，相对熵的瞬时耗散率精确等于相对 Fisher 信息：
   \begin{equation}\label{eq:ch17-de-bruijn}
     \frac{\dd}{\dd t}\KL(\rho_t\|\pi)
-    = -\int_{\R^d} \left\|\grad\log\frac{\rho_t(x)}{\pi(x)}\right\|_2^2 \rho_t(x)\,\dd x \le 0.
+    = -\int_{\R^d} \left\|\grad\ln\frac{\rho_t(x)}{\pi(x)}\right\|_2^2 \rho_t(x)\,\dd x \le 0.
   \end{equation}
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(1) 计算 $\KL(\rho\|\pi)$ 的第一变分 $\frac{\delta\mathcal{F}}{\delta\rho}(\rho) = \log\frac{\rho}{\pi} + 1 = \log\rho + V + \text{const}$，求空间梯度得 $\grad\frac{\delta\mathcal{F}}{\delta\rho} = \frac{\grad\rho}{\rho} + \grad V$，代入 \eqref{eq:ch17-wgf} 即得 $\partial_t \rho_t = \divv(\rho_t(\frac{\grad\rho_t}{\rho_t} + \grad V)) = \Delta\rho_t + \divv(\rho_t\grad V)$。
-(2) 利用 $\partial_t\rho_t = \divv\bigl(\rho_t\grad\log(\rho_t/\pi)\bigr)$、$\int\partial_t\rho_t\,\dd x=0$ 与分部积分（设无穷远处边界项衰减为 $0$）：
-\begin{align*}
-  \frac{\dd}{\dd t}\KL(\rho_t\|\pi)
-  &= \int \left(\log\frac{\rho_t}{\pi} + 1\right)\partial_t\rho_t\,\dd x \\
-  &= -\int \left\langle\grad\log\frac{\rho_t}{\pi},\, \rho_t\grad\log\frac{\rho_t}{\pi}\right\rangle \dd x
-   = -\int \left\|\grad\log\frac{\rho_t}{\pi}\right\|_2^2 \rho_t\,\dd x. \qedhere
-\end{align*}
+(1) 计算 $\KL(\rho\|\pi)$ 的第一变分 $\frac{\delta\mathcal{F}}{\delta\rho}(\rho) = \ln\frac{\rho}{\pi} + 1 = \ln\rho + V + \text{const}$，求空间梯度得 $\grad\frac{\delta\mathcal{F}}{\delta\rho} = \frac{\grad\rho}{\rho} + \grad V$，代入 \eqref{eq:ch17-wgf} 即得 $\partial_t \rho_t = \divv\bigl(\rho_t(\frac{\grad\rho_t}{\rho_t} + \grad V)\bigr) = \Delta\rho_t + \divv(\rho_t\grad V)$，与卷二·第~21 章（定理 21.8）给出的过阻尼 Langevin 扩散 Fokker--Planck 方程完全一致。
+
+(2) 由 (1) 知 $\partial_t\rho_t = \divv\bigl(\rho_t\grad\ln(\rho_t/\pi)\bigr)$，与第~16 章式~\eqref{eq:ch16-fokker-planck} 一致（仅势函数记号由 $U$ 换为 $V$）。直接调用第~16 章定理~\ref{thm:ch16-lsi-kl} 证明中的 de Bruijn 耗散恒等式即得 \eqref{eq:ch17-de-bruijn}；从 Otto 度规视角看，该式恰表为梯度流能量耗散律 $\frac{\dd}{\dd t}\mathcal{F}(\rho_t) = -g_{\rho_t}\bigl(\grad_{\Wass_2}\mathcal{F}(\rho_t),\,\grad_{\Wass_2}\mathcal{F}(\rho_t)\bigr)$。
 \end{proof}
 
-若进一步假设势函数 $V$ 为 $\alpha$-强凸（$\Hess V\succeq \alpha I$），则 $\KL(\cdot\|\pi)$ 沿 Wasserstein 测地线也是 $\alpha$-位移凸的，结合对数 Sobolev 不等式 $\int\|\grad\log(\rho/\pi)\|_2^2\dd\rho \ge 2\alpha\KL(\rho\|\pi)$ 立得指数收敛 $\KL(\rho_t\|\pi)\le e^{-2\alpha t}\KL(\rho_0\|\pi)$——这正是第~16 章 Langevin 采样几何分析与第~20 章平均场神经网络训练的共同引擎。
+若进一步假设势函数 $V$ 为 $\alpha$-强凸（$\Hess V\succeq \alpha I$），则 $\KL(\cdot\|\pi)$ 沿 Wasserstein 测地线也是 $\alpha$-位移凸的，结合对数 Sobolev 不等式 $\int\|\grad\ln(\rho/\pi)\|_2^2\dd\rho \ge 2\alpha\KL(\rho\|\pi)$ 立得指数收敛 $\KL(\rho_t\|\pi)\le e^{-2\alpha t}\KL(\rho_0\|\pi)$——这正是第~16 章 Langevin 采样几何分析与第~20 章平均场神经网络训练的共同引擎。
 
 \begin{example}[位移插值与线性混合的几何反差]\label{ex:ch17-disp-vs-lin}
 考察 $\R^2$ 上两个各向同性高斯分布 $\mu_0=\mathcal{N}((-2,0)^T, \sigma^2 I_2)$ 与 $\mu_1=\mathcal{N}((2,0)^T, \sigma^2 I_2)$（取 $\sigma=0.3$）。欧氏线性插值 $\nu_t = (1-t)\mu_0 + t\mu_1$ 在中点 $t=1/2$ 处仍是双峰分布，均值为 $0$ 而第一坐标方差高达 $4+\sigma^2=4.09$；相反，由例~\ref{ex:ch17-gaussian-ot} 知最优映射为纯平移 $T(x)=x+(4,0)^T$，故 McCann 位移插值 $\mu_t = \mathcal{N}((4t-2,0)^T,\sigma^2 I_2)$ 在 $t=1/2$ 处保持单峰紧凑结构 $\mathcal{N}(0,\sigma^2 I_2)$，方差恒为 $\sigma^2=0.09$。当 $V\equiv 0$ 时，命题~\ref{prop:ch17-fp-wgf} 中的热方程 $\partial_t\rho_t=\Delta\rho_t$ 则正是负微分熵 $\mathcal{H}(\rho)=\int\rho\log\rho\,\dd x$ 的 Wasserstein 梯度流。
@@ -630,9 +625,9 @@ ODE: E[x^2]=4.09 E[y^2]=0.11 P(x>0)=0.56
 \begin{masterbox}[多维视角与跨卷贯通：从对偶线性规划到几何流形与随机生成]
 本章将几何、分析、优化与随机微分方程编织为一条高度统一的主线：
 \begin{enumerate}
-  \item \textbf{分析与几何接口}：定理~\ref{thm:ch17-kr-duality} 的 Kantorovich 对偶是卷二·第~16 章测度弱紧性与第~11 章 Fenchel--Rockafellar 凸对偶在概率空间上的范例；定理~\ref{thm:ch17-brenier} 与 Otto 演算则直接对接卷四·第~7 章的 Ricci 曲率合成理论（Lott--Sturm--Villani 位移凸性）。
+  \item \textbf{分析与几何接口}：定理~\ref{thm:ch17-kr-duality} 的 Kantorovich 对偶是卷二·第~5 章测度弱紧性与本卷第~11 章 Fenchel--Rockafellar 凸对偶在概率空间上的范例；定理~\ref{thm:ch17-brenier} 与 Otto 演算则直接对接卷四·第~7 章的 Ricci 曲率合成理论（Lott--Sturm--Villani 位移凸性）。
   \item \textbf{数值计算与采样接口}：对数域 Sinkhorn 依赖第~1 章的 Log-Sum-Exp 平移防护规避小 $\varepsilon$ 下溢；命题~\ref{prop:ch17-fp-wgf} 将第~16 章的过阻尼 Langevin 采样重释为相对熵的 Wasserstein 梯度流，其梯度耗散率正是第~18 章的 Fisher 信息。
-  \item \textbf{生成建模接口}：反向扩散 SDE、概率流 ODE 与条件流匹配（CFM）揭示了连续性方程与条件期望正交投影（卷二·第~20 章）的深层耦合，并将直接支撑第~20 章深度生成模型与神经算子的数学分析。
+  \item \textbf{生成建模接口}：反向扩散 SDE、概率流 ODE 与条件流匹配（CFM）揭示了连续性方程与条件期望正交投影（卷二·第~20 章）的深层耦合，并将直接支撑第~20 章平均场神经网络与神经算子的数学分析。
 \end{enumerate}
 \end{masterbox}
 

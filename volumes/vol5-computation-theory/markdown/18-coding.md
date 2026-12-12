@@ -11,7 +11,7 @@
 
 ## 18.1 Shannon 熵、无损压缩与信道容量编码定理
 
-信息论以概率分布的不确定度为核心不变量。约定本章所有对数 $\log$ 均以 $2$ 为底（单位：比特），且连续延拓 $0\log 0 := 0$。
+信息论以概率分布的不确定度为核心不变量。约定本章所有对数 $\log$ 均以 $2$ 为底（单位：比特，与卷六·第 19 章的自然对数 $\ln$／奈特口径相差 $\ln 2$ 倍，故 Pinsker 不等式等常数须相应换算），且连续延拓 $0\log 0 := 0$。
 
 > [!NOTE] 定义 18.1（Shannon 熵、相对熵与互信息）
 > 设离散随机变量 $X,Y$ 取值于有限集 $\mathcal{X},\mathcal{Y}$，联合分布为 $p(x,y)$，边缘分布为 $p(x), p(y)$。定义 $X$ 的**Shannon 熵**、条件熵、相对熵（Kullback–Leibler 散度）与**互信息**分别为
@@ -35,12 +35,11 @@
 > 1. **Kraft 不等式**：存在码长为 $(\ell_1,\dots,\ell_m)\in{\mathbb{N}}_+^m$ 的二元前缀码，当且仅当
 >
 > $$
->
->     \sum_{i=1}^{m} 2^{-\ell_i} \le 1.
+> \sum_{i=1}^{m} 2^{-\ell_i} \le 1. \tag{18.1}
 > $$
 > 2. **无损压缩极限**：任意二元前缀码的平均码长 $L := \sum_{i=1}^m p_i \ell_i$ 满足 $L \ge H(X)$；且存在二元前缀码满足 $H(X) \le L < H(X) + 1$。对 $N$ 个独立同分布符号联合编码，最优平均每符号码长 $L_N/N$ 满足 $H(X)\le L_N/N < H(X)+1/N\to H(X)$。
 
-**证明.** (1) 设存在二元前缀码，记最大码长 $\ell_{\max}=\max_i \ell_i$。在深度 $\ell_{\max}$ 的完全二叉树（共有 $2^{\ell_{\max}}$ 个底层叶）中，长为 $\ell_i$ 的码字节点恰覆盖 $2^{\ell_{\max}-\ell_i}$ 个底层叶。前缀性质保证各码字覆盖的底层叶两两不相交，故 $\sum_{i=1}^m 2^{\ell_{\max}-\ell_i}\le 2^{\ell_{\max}}$，两端除以 $2^{\ell_{\max}}$ 即得 (定理 18.2)。反之，若 (定理 18.2) 成立，将码长升序排列 $\ell_1\le\dots\le\ell_m$，令 $c_i := \sum_{j=1}^{i-1} 2^{-\ell_j}\in[0,1)$；因 $2^{\ell_i} c_i$ 为整数，取 $c_i$ 的前 $\ell_i$ 位二进制小数作为第 $i$ 个码字，它们对应 $[0,1)$ 中两两不相交的二进区间 $[c_i, c_i+2^{-\ell_i})$，故构成合法前缀码。
+**证明.** (1) 设存在二元前缀码，记最大码长 $\ell_{\max}=\max_i \ell_i$。在深度 $\ell_{\max}$ 的完全二叉树（共有 $2^{\ell_{\max}}$ 个底层叶）中，长为 $\ell_i$ 的码字节点恰覆盖 $2^{\ell_{\max}-\ell_i}$ 个底层叶。前缀性质保证各码字覆盖的底层叶两两不相交，故 $\sum_{i=1}^m 2^{\ell_{\max}-\ell_i}\le 2^{\ell_{\max}}$，两端除以 $2^{\ell_{\max}}$ 即得 (18.1)。反之，若 (18.1) 成立，将码长升序排列 $\ell_1\le\dots\le\ell_m$，令 $c_i := \sum_{j=1}^{i-1} 2^{-\ell_j}\in[0,1)$；因 $2^{\ell_i} c_i$ 为整数，取 $c_i$ 的前 $\ell_i$ 位二进制小数作为第 $i$ 个码字，它们对应 $[0,1)$ 中两两不相交的二进区间 $[c_i, c_i+2^{-\ell_i})$，故构成合法前缀码。
 
 (2) 设 $K := \sum_{i=1}^m 2^{-\ell_i}\le 1$，定义辅助分布 $q_i := 2^{-\ell_i}/K$。则 $\ell_i = -\log q_i - \log K$，于是
 
@@ -104,7 +103,7 @@ $$
   \le e^{-2\eta^2 n} + 2\cdot 2^{-\delta n} =: \varepsilon_n.
 $$
 
-**第三步（存在性与剔除转最坏消息界）**：由概率方法，必存在某个确定性码本 $\mathcal{C}^*$ 使平均错误率 $\frac{1}{2M}\sum_{j=1}^{2M} P_{\mathrm{err}}(j;\mathcal{C}^*)\le \varepsilon_n$。按 $P_{\mathrm{err}}(j;\mathcal{C}^*)$ 从小到大排序并仅保留前半部分共 $M$ 个最佳码字：若其中最大错误率超过 $2\varepsilon_n$，则后半部分全部 $M$ 个码字错误率皆超过 $2\varepsilon_n$，导致总平均大于 $\frac{1}{2}\cdot 2\varepsilon_n=\varepsilon_n$，矛盾！故留下的 $M=2^{\lfloor Rn\rfloor}$ 个码字满足对*每个*消息 $j$ 均有 $P_{\mathrm{err}}(j)\le 2\varepsilon_n \le 2^{-\gamma n}$（取 $\gamma < \min(\delta, 2\eta^2/\ln 2)$ 即可）。一般 DMC 的可达性将 Hamming 球替换为联合典型集，而逆定理通过 Fano 不等式 $H(M\mid Y^n)\le h_2(P_e)+P_e\log|\mathcal{M}|$ 与数据处理不等式 $I(M;Y^n)\le n C$ 立得 $P_e\to 0\implies R\le C$。 $\blacksquare$
+**第三步（存在性与剔除转最坏消息界）**：由概率方法，必存在某个确定性码本 $\mathcal{C}^*$ 使平均错误率 $\frac{1}{2M}\sum_{j=1}^{2M} P_{\mathrm{err}}(j;\mathcal{C}^*)\le \varepsilon_n$。按 $P_{\mathrm{err}}(j;\mathcal{C}^*)$ 从小到大排序并仅保留前半部分共 $M$ 个最佳码字：若其中最大错误率超过 $2\varepsilon_n$，则后半部分全部 $M$ 个码字错误率皆超过 $2\varepsilon_n$，导致总平均大于 $\frac{1}{2}\cdot 2\varepsilon_n=\varepsilon_n$，矛盾！故留下的 $M=2^{\lfloor Rn\rfloor}$ 个码字满足对*每个*消息 $j$ 均有 $P_{\mathrm{err}}(j)\le 2\varepsilon_n \le 2^{-\gamma n}$（取 $\gamma < \min(\delta, 2\eta^2/\ln 2)$ 即可）。一般 DMC 的可达性将 Hamming 球替换为联合典型集，而逆定理通过 Fano 不等式 $H(M\mid Y^n)\le h_2(P_e)+P_e\log|\mathcal{M}|$ 与数据处理不等式 $I(M;Y^n)\le n C$（两者的完整证明见卷六·第 19 章，换算至本卷 $\log_2$／比特口径即可）立得 $P_e\to 0\implies R\le C$。 $\blacksquare$
 
 ## 18.2 线性码、经典界、Reed–Solomon 译码与代数几何码
 
@@ -145,11 +144,10 @@ Reed–Solomon 码在至多 $e = \lfloor (n-k)/2\rfloor$ 个未知错误下的�
 > 在 $\mathrm{RS}_q[n,k]$ 上发送码字 $\bigl(f(\alpha_i)\bigr)_{i=1}^n$（$\deg f < k$），收到字 $y=(y_1,\dots,y_n)$ 且错误数 $\Delta(y, f)\le e$，其中 $e < (n-k+1)/2$（等价于 $n \ge k + 2e$）。考虑关于多项式对 $(E, Q)$ 的线性方程组：要求 $E(X)$ 为首一（最高次系数为 $1$）$e$ 次多项式，$\deg Q \le k + e - 1$，且满足
 >
 > $$
->
->   Q(\alpha_i) = y_i E(\alpha_i), \qquad i = 1, 2, \dots, n.
+> Q(\alpha_i) = y_i E(\alpha_i), \qquad i = 1, 2, \dots, n. \tag{18.2}
 > $$
 >
-> 则：(1) 方程组 (定理 18.10) 必存在非平凡解；(2) 对其*任意*解 $(E, Q)$，必有 $E(X)\mid Q(X)$ 且商多项式恰好满足 $Q(X)/E(X) = f(X)$。整个算法在 $O(n^3)$ 次 $\mathbb{F}_q$ 运算内完成（利用快速算法可进一步降至 $\widetilde{O}(n)$）。
+> 则：(1) 方程组 (18.2) 必存在非平凡解；(2) 对其*任意*解 $(E, Q)$，必有 $E(X)\mid Q(X)$ 且商多项式恰好满足 $Q(X)/E(X) = f(X)$。整个算法在 $O(n^3)$ 次 $\mathbb{F}_q$ 运算内完成（利用快速算法可进一步降至 $\widetilde{O}(n)$）。
 
 **证明.** (1) **真实解的存在性**：设真实错误位置集合为 $S:=\{i : y_i\neq f(\alpha_i)\}$，令 $t := |S|\le e$。构造**错误定位多项式**（error locator polynomial）
 
@@ -157,15 +155,15 @@ $$
 E^*(X) := X^{e-t}\prod_{i\in S}(X - \alpha_i), \qquad Q^*(X) := f(X)E^*(X).
 $$
 
-显然 $E^*$ 为首一 $e$ 次多项式且 $\deg Q^* \le (k-1)+e = k+e-1$。对任意 $i\in\{1,\dots,n\}$：若 $i\in S$，则 $E^*(\alpha_i)=0$，故 $Q^*(\alpha_i)=0=y_i E^*(\alpha_i)$；若 $i\notin S$，则 $y_i=f(\alpha_i)$，仍有 $Q^*(\alpha_i)=f(\alpha_i)E^*(\alpha_i)=y_i E^*(\alpha_i)$。故 $(E^*, Q^*)$ 满足 (定理 18.10)。
+显然 $E^*$ 为首一 $e$ 次多项式且 $\deg Q^* \le (k-1)+e = k+e-1$。对任意 $i\in\{1,\dots,n\}$：若 $i\in S$，则 $E^*(\alpha_i)=0$，故 $Q^*(\alpha_i)=0=y_i E^*(\alpha_i)$；若 $i\notin S$，则 $y_i=f(\alpha_i)$，仍有 $Q^*(\alpha_i)=f(\alpha_i)E^*(\alpha_i)=y_i E^*(\alpha_i)$。故 $(E^*, Q^*)$ 满足 (18.2)。
 
-(2) **任意解的比值唯一性**：设 $(E, Q)$ 为 (定理 18.10) 的任意解，考察多项式 $R(X) := Q(X)E^*(X) - Q^*(X)E(X)$。一方面，其次数上界为
+(2) **任意解的比值唯一性**：设 $(E, Q)$ 为 (18.2) 的任意解，考察多项式 $R(X) := Q(X)E^*(X) - Q^*(X)E(X)$。一方面，其次数上界为
 
 $$
 \deg R \le \max(\deg Q + \deg E^*,\, \deg Q^* + \deg E) \le k + 2e - 1.
 $$
 
-另一方面，对每个 $i=1,\dots,n$，代入 (定理 18.10) 得
+另一方面，对每个 $i=1,\dots,n$，代入 (18.2) 得
 
 $$
 R(\alpha_i) = Q(\alpha_i)E^*(\alpha_i) - Q^*(\alpha_i)E(\alpha_i)
@@ -216,7 +214,7 @@ Reed–Solomon 码的短板在于码长受限 $n\le q$（大码长迫使字母�
 
 **证明.** (1) 反设存在非零码字 $c$ 其 Hamming 重量 $w := \mathrm{wt}(c) \le \delta-1$，记其非零位置为 $0\le j_1 < \dots < j_w < n$，令 $x_r := \alpha^{j_r}$（因 $\alpha$ 阶为 $n$，各 $x_r$ 非零且两两互异）。取前 $w$ 条校验方程 $c(\alpha^{b+t})=0$（$t=0,\dots,w-1$），写成矩阵形式 $V D v = 0$，其中 $v=(c_{j_1},\dots,c_{j_w})^\top\neq 0$，$D=\mathrm{diag}(x_1^b,\dots,x_w^b)$ 可逆，而 $V=(x_r^t)_{0\le t<w,\, 1\le r\le w}$ 为 Vandermonde 矩阵，$\det V = \prod_{1\le u<r\le w}(x_r-x_u)\neq 0$。故 $VD$ 可逆，迫使 $v=0$，矛盾！从而 $d\ge\delta$。
 
-(2) 考察 $\mathbb{F}_q$-线性求值映射 $\operatorname{ev}:\mathcal{L}(G)\to\mathbb{F}_q^n$。任何非零有理函数 $f\in\mathcal{L}(G)\setminus\{0\}$ 的主除子度数为零，其极点总重数至多 $\deg G$，故零点总重数至多 $\deg G < n$。由此 $\operatorname{ker}(\operatorname{ev})=\{0\}$（$\operatorname{ev}$ 单射），且每个非零码字至多在 $\deg G$ 个点为零，立得 $d\ge n-\deg G$。又因 $\deg G > 2g-2$，由 Riemann–Roch 定理直接得 $k=\dim\mathcal{L}(G)=\deg G + 1 - g$，相加即得 $R+\delta \ge 1-(g-1)/n$。对平方素数幂 $q=p^{2m}$，利用 Drinfeld–Vl\u{a}du\c{t} 最优曲线塔使 $g/n\to(\sqrt{q}-1)^{-1}$，当 $q\ge 49$ 时显式超越随机码的 GV 界！ $\blacksquare$
+(2) 直接调用卷三·第 13 章（例 13.18 与 Riemann–Roch 定理）：因非零函数 $f\in\mathcal{L}(G)\setminus\{0\}$ 的零点总重数至多为 $\deg G < n$，线性求值映射 $\operatorname{ev}:\mathcal{L}(G)\to\mathbb{F}_q^n$ 单射且最小距离 $d\ge n-\deg G$；又由 $\deg G > 2g-2$ 与 Riemann–Roch 定理立得维数 $k=\dim\mathcal{L}(G)=\deg G + 1 - g$，相加即得 $R+\delta \ge 1-(g-1)/n$。对平方素数幂 $q=p^{2m}$，沿 Drinfeld–Vl\u{a}du\c{t} 最优曲线塔使 $g/n\to(\sqrt{q}-1)^{-1}$，当 $q\ge 49$ 时显式超越随机码的 GV 界！ $\blacksquare$
 
 #### 例 18.13（超越 $d/2$ 时唯一译码的必然失效）
 
@@ -233,14 +231,13 @@ Reed–Solomon 码的短板在于码长受限 $n\le q$（大码长迫使字母�
 **LDPC 码与 Tanner 图信念传播**：低密度奇偶校验码（Low-Density Parity-Check, LDPC）是以极稀疏二元校验矩阵 $H\in\mathbb{F}_2^{m\times n}$（每行、每列非零元个数为常数 $d_c, d_v$）定义的线性码。将 $H$ 译为二分图——**Tanner 图** $G=(V, C, E)$，其中左部 $n$ 个**变量节点** $v\in V$ 对应码字比特，右部 $m$ 个**校验节点** $c\in C$ 对应奇偶约束，边 $(v,c)\in E \iff H_{c,v}=1$。在对称信道下，记变量 $v$ 的初始对数似然比（LLR）为 $L_v := \ln\frac{\mathbb{P}(y_v\mid x_v=0)}{\mathbb{P}(y_v\mid x_v=1)}$（对 $\mathrm{BSC}_p$ 即 $L_v = (-1)^{y_v}\ln\frac{1-p}{p}$）。**和积信念传播**（Sum-Product Belief Propagation）在边上迭代交换外在信息：
 
 $$
-
 \begin{aligned}
   m_{v\to c}^{(t)} &= L_v + \sum_{c'\in N(v)\setminus\{c\}} m_{c'\to v}^{(t-1)}, \\
   m_{c\to v}^{(t)} &= 2\operatorname{artanh}\!\left(\prod_{v'\in N(c)\setminus\{v\}} \tanh\!\left(\frac{m_{v'\to c}^{(t)}}{2}\right)\right).
-\end{aligned}
+\end{aligned} \tag{18.3}
 $$
 
-当 Tanner 图无环（为树）时，(第 18.3 节) 精确计算每个比特的后验边缘概率；当随机稀疏图具有较大围长（无短 $4$-圈）时，局部邻域近似为树，每轮迭代仅需 $O(|E|)=O(n)$ 运算，便能在极接近 Shannon 容量的速率下实现极低误码率。类似地，在 $\mathrm{BEC}_\varepsilon$ 上信念传播退化为“剥洋葱”算法：凡仅剩一个未知邻居的校验立即解出该位，直至译码成功或陷入无度-$1$ 校验的**停止集**（stopping set）。
+当 Tanner 图无环（为树）时，(18.3) 精确计算每个比特的后验边缘概率；当随机稀疏图具有较大围长（无短 $4$-圈）时，局部邻域近似为树，每轮迭代仅需 $O(|E|)=O(n)$ 运算，便能在极接近 Shannon 容量的速率下实现极低误码率。类似地，在 $\mathrm{BEC}_\varepsilon$ 上信念传播退化为“剥洋葱”算法：凡仅剩一个未知邻居的校验立即解出该位，直至译码成功或陷入无度-$1$ 校验的**停止集**（stopping set）。
 
 **Polar 极化码与鞅极化定理**：尽管稀疏图码实测逼近容量，首个在任意二元对称无记忆信道上*严格证明*达到容量且具备显式构造与 $O(N\log N)$ 译码的家族是极化码。对两份独立信道 $W$，施加 $2\times 2$ 核变换 $(u_1,u_2)\mapsto (u_1\oplus u_2, u_2)$ 并通过两路 $W$ 发送得到 $(y_1, y_2)$。按先后顺序译码诱导出两个合成信道：$W^-(y_1,y_2\mid u_1)$（将 $u_2$ 视作噪声先译 $u_1$）与 $W^+(y_1,y_2,u_1\mid u_2)$（利用已知 $u_1$ 再译 $u_2$）。由互信息链式法则，$I(W^-)+I(W^+) = I(u_1,u_2; y_1,y_2) = 2I(W)$，总容量守恒而两条信道一劣一优分化。
 
@@ -258,10 +255,9 @@ $$
 > 则 $\{Z_n\}$ 为 $[0,1]$ 上的有界鞅，且对任意固定阈值 $\delta\in(0,1/2)$，成立极化极限：
 >
 > $$
->
->   \lim_{n\to\infty} \mathbb{P}\bigl(Z_n \in [\delta, 1-\delta]\bigr) = 0,
+> \lim_{n\to\infty} \mathbb{P}\bigl(Z_n \in [\delta, 1-\delta]\bigr) = 0,
 >   \qquad
->   \lim_{n\to\infty} \mathbb{P}(Z_n < \delta) = 1-\varepsilon.
+>   \lim_{n\to\infty} \mathbb{P}(Z_n < \delta) = 1-\varepsilon. \tag{18.4}
 > $$
 
 **证明.** 对任意 $n\ge 0$，直接算条件期望得 $\mathbb{E}[Z_{n+1}\mid Z_n] = \tfrac12(2Z_n-Z_n^2) + \tfrac12 Z_n^2 = Z_n$，故 $\{Z_n\}$ 是有界鞅，特别地 $\mathbb{E}[Z_n]=\varepsilon$ 恒成立（对应深度 $n$ 全部 $2^n$ 条合成信道的平均容量恒等于 $1-\varepsilon$）。
@@ -303,7 +299,7 @@ $$
 
 **证明.** 欲恢复 $x_i = \langle x, e_i\rangle$（$e_i$ 为第 $i$ 个标准基向量），译码器从 $\mathbb{F}_2^k$ 均匀随机抽取 $u$，仅查询接收字 $y$ 的两个坐标 $y(u)$ 与 $y(u\oplus e_i)$，输出 $y(u)\oplus y(u\oplus e_i)$。因 $u$ 与 $u\oplus e_i$ 各自边际分布皆在 $\mathbb{F}_2^k$ 上严格均匀，而受损位置比例至多 $\delta$，故 $\mathbb{P}\bigl(y(u)\neq E(x)_u\bigr)\le\delta$ 且 $\mathbb{P}\bigl(y(u\oplus e_i)\neq E(x)_{u\oplus e_i}\bigr)\le\delta$。由联合界，两查询点全未受损的概率至少 $1-2\delta$；此时 $y(u)\oplus y(u\oplus e_i) = \langle x, u\rangle \oplus \langle x, u\oplus e_i\rangle = \langle x, e_i\rangle = x_i$。 $\blacksquare$
 
-Hadamard 码虽仅需 $2$ 次查询，但块长 $2^k$ 呈指数爆炸；借助低次多元多项式的 Reed–Muller 码（在随机直线上做单变量插值）可把块长压至多项式级（同时查询数升至多对数或亚多项式级），这正是第 14 章概率可检验证明（PCP）的核心构造构件。
+Hadamard 码虽仅需 $2$ 次查询，但块长 $2^k$ 呈指数爆炸；借助低次多元多项式的 Reed–Muller 码（在随机直线上做单变量插值）可把块长压至多项式级（同时查询数升至多对数或亚多项式级），这正是第 15 章概率可检验证明（PCP）的核心构造构件。
 
 #### 例 18.16（两级极化分裂与 Hadamard 局部恢复）
 
@@ -314,7 +310,7 @@ Hadamard 码虽仅需 $2$ 次查询，但块长 $2^k$ 呈指数爆炸；借助�
 本节用 Python（标准库与 NumPy，固定随机种子）实现两大现代译码引擎：
 
 1. 在素域 $\mathbb{F}_{257}$ 上构造 $\mathrm{RS}_{257}[16, 6]$ 码（最小距离 $d=11$，满载纠错半径 $e=5$），完整实现定理 18.10 的 Berlekamp–Welch 线性化译码器（有限域高斯消元解 $(E, Q)$ 与多项式长除 $Q/E$），对 $40$ 组随机消息与满载 $5$ 错图样全部实现 $100\%$ 精确复原。
-2. 构造无 $4$-圈的准循环 $(3,6)$-正则 LDPC 码（校验矩阵 $H\in\mathbb{F}_2^{24\times 48}$，码率 $R=1/2$），用 $\mathbb{F}_2$ 高斯消元导出生成矩阵 $G$，在 $\mathrm{BSC}_p$（$p\in\{0.03, 0.05, 0.07\}$）下对比裸信道误比特率与式 (第 18.3 节) Tanner 图和积信念传播译码后的误比特率与帧成功率。
+2. 构造无 $4$-圈的准循环 $(3,6)$-正则 LDPC 码（校验矩阵 $H\in\mathbb{F}_2^{24\times 48}$，码率 $R=1/2$），用 $\mathbb{F}_2$ 高斯消元导出生成矩阵 $G$，在 $\mathrm{BSC}_p$（$p\in\{0.03, 0.05, 0.07\}$）下对比裸信道误比特率与式 (18.3) Tanner 图和积信念传播译码后的误比特率与帧成功率。
 
 ### Python $\mathbb{F}_{257}$ Reed–Solomon 满载译码与 LDPC Tanner 图和积实验
 
@@ -475,9 +471,9 @@ BSC p=0.07: raw=0.0723 BP=0.0409 ok=133/200
 > [!NOTE] 多维视角与跨卷贯通：从多项式求值到密码、隐私与统计下界
 > 本章的信息论不变量与纠错码结构在全书多个核心领域反复涌现：
 >
-> 1. **代数与算法接口**：Reed–Solomon 码的编码和伴随式计算直接调用第 17 章的有限域 NTT；BCH 码与代数几何码依托卷三·第 7 章分圆陪集与第 13 章 Riemann–Roch 定理；LDPC 码的扩展图分析与第 3 章谱图论、扩张图紧密耦合。
+> 1. **代数与算法接口**：Reed–Solomon 码的编码和伴随式计算直接调用第 17 章的有限域 NTT；BCH 码与代数几何码依托卷三·第 7 章分圆陪集与卷三·第 13 章 Riemann–Roch 定理；LDPC 码的扩展图分析与第 6 章谱图论、扩张图紧密耦合。
 > 2. **密码与零知识接口**：第 19 章的 Shamir 门限秘密共享在数学上恰好是 Reed–Solomon 码的擦除恢复（同时借随机高次系数换取信息论完美隐私）；基于 FRI 的透明零知识证明（STARK）则直接依赖 Reed–Solomon 码的列表译码邻近性界 $1-\sqrt{R}$；McEliece 码密码则以一般随机线性码的译码困难性构造后量子加密。
-> 3. **复杂度与统计接口**：Hadamard 与 Reed–Muller 局部可译码是第 14 章 PCP 定理与硬核放大（第 19 章 Goldreich–Levin 定理即 Hadamard 列表译码！）的骨架；而在卷六·第 19 章统计决策论中，完全相同的互信息与 Fano 不等式被用来证明任何学习算法在样本不足时的极小极大估计下界。
+> 3. **复杂度与统计接口**：Hadamard 与 Reed–Muller 局部可译码是第 15 章 PCP 定理与硬核放大（第 19 章 Goldreich–Levin 定理即 Hadamard 列表译码！）的骨架；而在卷六·第 19 章统计决策论中，完全相同的互信息、数据处理不等式与 Fano 不等式（该卷取自然对数 $\ln$／奈特，与本卷 $\log_2$／比特相差 $\ln 2$ 倍，Pinsker 常数亦相应换算）被用来证明任何学习算法在样本不足时的极小极大估计下界。
 
 ## 本章习题
 

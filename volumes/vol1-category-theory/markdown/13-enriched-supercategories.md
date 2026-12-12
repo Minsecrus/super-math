@@ -3,7 +3,7 @@
 > [!TIP] 从普通态射集到丰富宇宙与超范畴
 > 回头审视第 1 章给出的普通局部小范畴定义：对象间的态射组成集合 $\mathcal{C}(x, y) \in \mathbf{Set}$，而复合 $\mathcal{C}(y, z) \times \mathcal{C}(x, y) \to \mathcal{C}(x, z)$ 与恒等选取 $1 \to \mathcal{C}(x, x)$ 全部发生在对称幺半范畴 $(\mathbf{Set}, \times, 1)$ 之中！借助第 12 章的幺半范畴语言，一个极其自然的飞跃呼之欲出：**何不把基范畴 $\mathbf{Set}$ 替换为任意一个幺半范畴 $(\mathcal{V}, \otimes, I)$？**
 >
->   这一替换瞬间打开了 Max Kelly 奠基的**丰富范畴论（enriched category theory）**：选 $\mathcal{V} = \mathbf{Cost}$ 就得到广义度量空间，选 $\mathcal{V} = \mathbf{Ab}$ 就重获预加性范畴（阿贝尔范畴的基石），选 $\mathcal{V} = \mathbf{Cat}$ 就跨入 2-范畴，普通极限也随之升级为更普适的**加权极限**。而在当代代数与理论物理中，选 $\mathcal{V} = \SVect_k$（超向量空间范畴）则得到严格意义下的**超范畴（supercategory）**：伴随 Koszul 符号律登场，超弦图中的奇方框彼此滑过会产生负号 $(-1)$，紧闭迹自动成为超迹，为费米子物理、李超代数表示论与高阶范畴化奠定代数基础。
+>   这一替换瞬间打开了 Max Kelly 奠基的**丰富范畴论（enriched category theory）**：选 $\mathcal{V} = \mathbf{Cost}$ 就得到广义度量空间，选 $\mathcal{V} = \mathbf{Ab}$ 就重获预加性范畴（阿贝尔范畴的基石），选 $\mathcal{V} = \mathbf{Cat}$ 就跨入 2-范畴，普通极限也随之升级为更普适的**加权极限**。而在当代代数与理论物理中，选 $\mathcal{V} = \mathbf{SVect}_k$（超向量空间范畴）则得到严格意义下的**超范畴（supercategory）**：伴随 Koszul 符号律登场，超弦图中的奇方框彼此滑过会产生负号 $(-1)$，紧闭迹自动成为超迹，为费米子物理、李超代数表示论与高阶范畴化奠定代数基础。
 
 ## 13.1 $\mathcal{V}$-丰富范畴、$\mathcal{V}$-函子与基变换
 
@@ -78,7 +78,7 @@ flowchart LR
   
   
   
-**表：八大丰富基下的丰富范畴大一统**
+**表 13.1：八大丰富基下的丰富范畴大一统**
 
   
 | 丰富基 $(\mathcal{V}, \otimes, I)$ | 态射对象 $\mathcal{C}(x, y)$ | 复合律的本来面目 | 对应数学结构 |
@@ -87,8 +87,8 @@ flowchart LR
 | $(\mathbf{Cost}, +, 0)$（序 $\ge$） | 广义距离 $d(x, y) \in [0,\infty]$ | $d(x, y) + d(y, z) \ge d(x, z)$ | Lawvere 度量空间 |
 | $(\mathbf{Set}, \times, 1)$ | 态射集合 $\operatorname{Hom}(x, y)$ | 结合函数复合 $g \circ f$ | 局部小 1-范畴 |
 | $(\mathbf{Ab}, \otimes_\mathbb{Z}, \mathbb{Z})$ | 阿贝尔群 $\operatorname{Hom}(x, y)$ | 双线性复合 | 预加性范畴（第 10 章） |
-| $(\Vect_k, \otimes_k, k)$ | $k$-向量空间 | $k$-双线性复合 | $k$-线性范畴 |
-| $(\SVect_k, \otimes_k, k)$ | $\mathbb{Z}/2\mathbb{Z}$-分次超空间 | 保奇偶复合（带 Koszul 符号） | **超范畴**（Super\-categories） |
+| $(\mathbf{Vect}_k, \otimes_k, k)$ | $k$-向量空间 | $k$-双线性复合 | $k$-线性范畴 |
+| $(\mathbf{SVect}_k, \otimes_k, k)$ | $\mathbb{Z}/2\mathbb{Z}$-分次超空间 | 保奇偶复合（带 Koszul 符号） | **超范畴**（Super\-categories） |
 | $(\mathbf{Cat}, \times, \mathbf{1})$ | 态射范畴 $\mathcal{C}(x, y)$ | 水平复合函子（含 2-态射） | 严格 2-范畴 |
 | $(\mathbf{sSet}, \times, \Delta[0])$ | 单纯集映射空间 | 单纯复合映射 | 单纯范畴 / $\infty$-范畴模型 |
 
@@ -133,7 +133,7 @@ $$
 1. **基础普通范畴**：可表 Lax 幺半函子 $V = \mathcal{V}(I, -) : \mathcal{V} \to \mathbf{Set}$ 诱导 $V_*(\mathcal{C}) = \mathcal{C}_0$；
 2. **度量到预序**：强幺半函子 $F : \mathbf{Cost} \to \mathbf{Bool}$（$0 \mapsto \mathrm{true},\; r > 0 \mapsto \mathrm{false}$）把 Lawvere 度量空间映至其零距离预序（$x \le y \Leftrightarrow d(x, y) = 0$）；
 3. **单纯范畴到同伦范畴**：连通分支强幺半函子 $\pi_0 : \mathbf{sSet} \to \mathbf{Set}$ 诱导 $(\pi_0)_* : \mathbf{sSet}\text{-}\mathbf{Cat} \to \mathbf{Cat}$，抽出单纯丰富范畴的同伦范畴 $\operatorname{Ho}(\mathcal{C})$；
-4. **超范畴到线性范畴**：取偶部 Lax 幺半函子 $(-)_{\bar{0}} : \SVect_k \to \Vect_k$ 抽出任意超范畴的偶态射线性子范畴。
+4. **超范畴到线性范畴**：取偶部 Lax 幺半函子 $(-)_{\bar{0}} : \mathbf{SVect}_k \to \mathbf{Vect}_k$ 抽出任意超范畴的偶态射线性子范畴。
 
 ## 13.2 丰富预序、Quantale 与 Lawvere 度量空间
 
@@ -174,8 +174,8 @@ Lawvere 更进一步将分析学的**柯西完备性**纯范畴化！对 $\mathc
 
 本节固定域 $k$ 且假定特征 $\mathrm{char}(k) \neq 2$。
 
-> [!NOTE] 定义 13.9（超向量空间范畴 $\SVect_k$ 与 Koszul 符号编织）
-> **超向量空间**是 $\mathbb{Z}/2\mathbb{Z}$-分次 $k$-向量空间 $V = V_{\bar{0}} \oplus V_{\bar{1}}$（偶部 $V_{\bar{0}}$、奇部 $V_{\bar{1}}$）；齐次非零元素 $v \in V_p$ 的**奇偶度**记作 $|v| = p \in \mathbb{Z}/2\mathbb{Z} = \{\bar{0}, \bar{1}\}$。范畴 $\SVect_k$ 以超向量空间为对象、**偶（保奇偶）线性映射** $f : V \to W$（$f(V_p) \subseteq W_p$）为态射，配备：
+> [!NOTE] 定义 13.9（超向量空间范畴 $\mathbf{SVect}_k$ 与 Koszul 符号编织）
+> **超向量空间**是 $\mathbb{Z}/2\mathbb{Z}$-分次 $k$-向量空间 $V = V_{\bar{0}} \oplus V_{\bar{1}}$（偶部 $V_{\bar{0}}$、奇部 $V_{\bar{1}}$）；齐次非零元素 $v \in V_p$ 的**奇偶度**记作 $|v| = p \in \mathbb{Z}/2\mathbb{Z} = \{\bar{0}, \bar{1}\}$。范畴 $\mathbf{SVect}_k$ 以超向量空间为对象、**偶（保奇偶）线性映射** $f : V \to W$（$f(V_p) \subseteq W_p$）为态射，配备：
 >
 > 1. 张量积 $(V \otimes W)_p := \bigoplus_{a+b=p} (V_a \otimes_k W_b)$，单位 $k = k_{\bar{0}} \oplus 0$；
 > 2. 内部态射超空间 $\underline{\operatorname{Hom}}(V, W) = \underline{\operatorname{Hom}}(V, W)_{\bar{0}} \oplus \underline{\operatorname{Hom}}(V, W)_{\bar{1}}$（偶映射保奇偶、奇映射翻转奇偶 $f(V_p) \subseteq W_{p+\bar{1}}$）；
@@ -185,21 +185,21 @@ Lawvere 更进一步将分析学的**柯西完备性**纯范畴化！对 $\mathc
 > \sigma_{V,W}(v \otimes w) := (-1)^{|v||w|} w \otimes v.
 > $$
 
-易验证 $\sigma_{W,V} \circ \sigma_{V,W} = \mathrm{id}$ 且满足六边形公理，故 $(\SVect_k, \otimes_k, k, \sigma)$ 是**对称闭幺半范畴**，且与无符号交换的普通 $\mathbb{Z}/2\mathbb{Z}$-分次向量空间在对称幺半意义下不等价——正是 $(-1)^{|v||w|}$ 刻画了费米子统计、外微分反交换律与超对称！
+易验证 $\sigma_{W,V} \circ \sigma_{V,W} = \mathrm{id}$ 且满足六边形公理，故 $(\mathbf{SVect}_k, \otimes_k, k, \sigma)$ 是**对称闭幺半范畴**，且与无符号交换的普通 $\mathbb{Z}/2\mathbb{Z}$-分次向量空间在对称幺半意义下不等价——正是 $(-1)^{|v||w|}$ 刻画了费米子统计、外微分反交换律与超对称！
 
 > [!NOTE] 定义 13.10（超范畴、超函子与齐次超自然变换）
-> 1. **超范畴（supercategory）**即 $\SVect_k$-丰富范畴 $\mathcal{C}$：每个 $\mathcal{C}(x, y) = \mathcal{C}(x, y)_{\bar{0}} \oplus \mathcal{C}(x, y)_{\bar{1}}$ 为超向量空间，$\id_x$ 为偶态射，复合 $m$ 为偶线性映射（$|g \circ f| = |g| + |f| \pmod 2$）。
-> 2. **超函子** $F : \mathcal{C} \to \mathcal{D}$ 即 $\SVect_k$-函子（保奇偶线性且尊重复合与恒等）。
+> 1. **超范畴（supercategory）**即 $\mathbf{SVect}_k$-丰富范畴 $\mathcal{C}$：每个 $\mathcal{C}(x, y) = \mathcal{C}(x, y)_{\bar{0}} \oplus \mathcal{C}(x, y)_{\bar{1}}$ 为超向量空间，$\mathrm{id}_x$ 为偶态射，复合 $m$ 为偶线性映射（$|g \circ f| = |g| + |f| \pmod 2$）。
+> 2. **超函子** $F : \mathcal{C} \to \mathcal{D}$ 即 $\mathbf{SVect}_k$-函子（保奇偶线性且尊重复合与恒等）。
 > 3. 奇偶度为 $p \in \mathbb{Z}/2\mathbb{Z}$ 的**齐次超自然变换** $\alpha : F \Rightarrow G$ 是分量族 $\alpha_x \in \mathcal{D}(Fx, Gx)_p$，对任意齐次态射 $f \in \mathcal{C}(x, y)$ 满足 Koszul 自然性：
 >
 > $$
 > \alpha_y \circ F(f) = (-1)^{p|f|} G(f) \circ \alpha_x.
 > $$
 >
->     （$p = \bar{0}$ 即标准 $\SVect_k$-自然变换 $k \to [\mathcal{C}, \mathcal{D}](F, G)$；$p = \bar{1}$ 对应 $\SVect_k$ 中的（偶）态射 $k^{\bar{1}} \to [\mathcal{C}, \mathcal{D}](F, G)$，等价于奇线性映射 $k \to [\mathcal{C}, \mathcal{D}](F, G)$。）
+>     （$p = \bar{0}$ 即标准 $\mathbf{SVect}_k$-自然变换 $k \to [\mathcal{C}, \mathcal{D}](F, G)$；$p = \bar{1}$ 对应 $\mathbf{SVect}_k$ 中的（偶）态射 $k^{\bar{1}} \to [\mathcal{C}, \mathcal{D}](F, G)$，等价于奇线性映射 $k \to [\mathcal{C}, \mathcal{D}](F, G)$。）
 
 > [!IMPORTANT] 定理 13.11（超互换律 Super-Interchange Law）
-> 设 $\mathcal{C}, \mathcal{D}$ 为超范畴。其 $\SVect_k$-丰富张量积 $\mathcal{C} \boxtimes \mathcal{D}$ 以 $\operatorname{Ob}(\mathcal{C}) \times \operatorname{Ob}(\mathcal{D})$ 为对象，态射超空间为 $\mathcal{C}(x, x') \otimes_k \mathcal{D}(y, y')$，复合由 Koszul 编织定义为 $m_{\mathcal{C} \boxtimes \mathcal{D}} := (m_{\mathcal{C}} \otimes m_{\mathcal{D}}) \circ (\mathrm{id} \otimes \sigma \otimes \mathrm{id})$。于是在 $\mathcal{C} \boxtimes \mathcal{D}$ 及任意**幺半超范畴**（配备幺半超函子 $\otimes : \mathcal{C} \boxtimes \mathcal{C} \to \mathcal{C}$）中，对任意齐次态射 $f, g, h, \ell$ 均成立**超互换律**：
+> 设 $\mathcal{C}, \mathcal{D}$ 为超范畴。其 $\mathbf{SVect}_k$-丰富张量积 $\mathcal{C} \boxtimes \mathcal{D}$ 以 $\operatorname{Ob}(\mathcal{C}) \times \operatorname{Ob}(\mathcal{D})$ 为对象，态射超空间为 $\mathcal{C}(x, x') \otimes_k \mathcal{D}(y, y')$，复合由 Koszul 编织定义为 $m_{\mathcal{C} \boxtimes \mathcal{D}} := (m_{\mathcal{C}} \otimes m_{\mathcal{D}}) \circ (\mathrm{id} \otimes \sigma \otimes \mathrm{id})$。于是在 $\mathcal{C} \boxtimes \mathcal{D}$ 及任意**幺半超范畴**（配备幺半超函子 $\otimes : \mathcal{C} \boxtimes \mathcal{C} \to \mathcal{C}$）中，对任意齐次态射 $f, g, h, \ell$ 均成立**超互换律**：
 >
 > $$
 > (f \otimes g) \circ (h \otimes \ell) = (-1)^{|g||h|} (f \circ h) \otimes (g \circ \ell).
@@ -230,14 +230,14 @@ flowchart LR
 #### 例 13.12（超代数、奇偶移位函子与紧闭超迹）
 
   
-1. **超代数与 Clifford 代数 $Cl_n$**：$\SVect_k$ 中的幺半群对象即**超代数**，等价于单对象超范畴 $\mathbf{B}A$，如外代数 $\Lambda(V)$ 与由奇生成元 $e_i e_j + e_j e_i = -2\delta_{ij}$ 生成的 Clifford 代数 $Cl_n$。
+1. **超代数与 Clifford 代数 $Cl_n$**：$\mathbf{SVect}_k$ 中的幺半群对象即**超代数**，等价于单对象超范畴 $\mathbf{B}A$，如外代数 $\Lambda(V)$ 与由奇生成元 $e_i e_j + e_j e_i = -2\delta_{ij}$ 生成的 Clifford 代数 $Cl_n$。
 2. **奇偶移位超函子 $\Pi$**：定义 $\Pi V := k^{\bar{1}} \otimes V$（互换偶奇部），由超互换律在齐次态射上自然附带符号 $\Pi(f) = (-1)^{|f|} f$。尽管 $\Pi V$ 与 $V$ 一般无偶同构，但存在典范**奇同构** $\pi_V : V \xrightarrow{\cong} \Pi V$（构成奇超自然变换 $\mathrm{id} \Rightarrow \Pi$）。
 3. **紧闭超迹 $\operatorname{str}$ 与超维数**：在紧闭超范畴 $\mathbf{FdSVect}_k$ 中，把命题 12.13 的范畴迹改用 Koszul 编织 $\sigma_{V, V^*}$ 计算（取齐次基 $\{e_i\}$ 与对偶基 $\{e^i\}$，$|e^i| = |e_i|$），对任意偶自态射 $f = f_{\bar{0}} \oplus f_{\bar{1}}$ 有（对奇自态射自然延拓为 $\operatorname{str}(f) = 0$）：
     
 $$
 \begin{aligned}
-\Tr_{\mathbf{SVect}}(f)
-      &= \varepsilon_V \circ \sigma_{V, V^*} \circ (f \otimes \id_{V^*})\Big(\sum_i e_i \otimes e^i\Big) \\
+\operatorname{Tr}_{\mathbf{SVect}}(f)
+      &= \varepsilon_V \circ \sigma_{V, V^*} \circ (f \otimes \mathrm{id}_{V^*})\Big(\sum_i e_i \otimes e^i\Big) \\
       &= \sum_i (-1)^{|e_i|^2} e^i(f(e_i))
        = \operatorname{Tr}(f_{\bar{0}}) - \operatorname{Tr}(f_{\bar{1}}) =: \operatorname{str}(f)!
 \end{aligned}
@@ -261,7 +261,7 @@ $$
 **证明.** 对任意探测对象 $V \in \operatorname{Ob}(\mathcal{V})$，由端与张量–Hom 伴随，$\mathcal{V}(V, \int_c [\mathcal{C}(a, c), Fc])$ 一一对应于外自然楔族 $\theta_c : V \otimes \mathcal{C}(a, c) \to Fc$。定义双向对应：
   
 - 正向：给定 $v : V \to F(a)$，令 $\Phi(v)_c := \operatorname{ev} \circ \gamma \circ (v \otimes F_{a,c}) : V \otimes \mathcal{C}(a, c) \to F(a) \otimes [F(a), F(c)] \to F(c)$（$F$ 保持复合保证其为楔）；
-- 反向：给定楔 $\theta$，令 $\Psi(\theta) := \theta_a \circ (\id_V \otimes j_a) \circ \rho_V^{-1} : V \to F(a)$。
+- 反向：给定楔 $\theta$，令 $\Psi(\theta) := \theta_a \circ (\mathrm{id}_V \otimes j_a) \circ \rho_V^{-1} : V \to F(a)$。
 
   由 $F_{a,a} \circ j_a = j_{F(a)}$ 立得 $\Psi(\Phi(v)) = v$；反之对楔 $\theta$ 沿复合 $m_{a,a,c}$ 与单位 $j_a$ 使用外自然性立得 $\Phi(\Psi(\theta))_c = \theta_c$。由普通米田引理，两端在 $\mathcal{V}$ 中自然同构。 $\blacksquare$
 
@@ -291,7 +291,7 @@ $$
 >     \operatorname{colim}^W D \;\cong\; \int^{j \in \mathcal{J}} W(j) \odot D(j)
 > $$
 >
->   （在 $\mathcal{C} = \mathcal{V}$ 中即为 $\int_j [W(j), D(j)]$ 与 $\int^j W(j) \otimes D(j)$）。特例囊括：$\mathcal{V} = \mathbf{Set},\; W = \Delta 1$ 恢复第 5 章普通锥形极限；$\mathcal{J} = \mathbf{I},\; W(*) = V$ 给出幂 $X^V$ 与张量 $V \odot X$；$\mathcal{V} = \mathbf{Cat}$ 给出 2-范畴插入子、等化 2-胞与同伦拉回；预层 $F \in [\mathcal{C}^{\mathrm{op}}, \mathcal{V}]$ 对协变米田嵌入 $\yon_{\mathrm{co}} : \mathcal{C} \to [\mathcal{C}^{\mathrm{op}}, \mathcal{V}]$ 的密度公式写为 $F \cong \operatorname{colim}^F \yon_{\mathrm{co}}$（对偶地，对 $F \in [\mathcal{C}, \mathcal{V}]$ 与 $\mathbf{y} : \mathcal{C}^{\mathrm{op}} \to [\mathcal{C}, \mathcal{V}]$ 亦有 $F \cong \operatorname{colim}^F \mathbf{y}$）。
+>   （在 $\mathcal{C} = \mathcal{V}$ 中即为 $\int_j [W(j), D(j)]$ 与 $\int^j W(j) \otimes D(j)$）。特例囊括：$\mathcal{V} = \mathbf{Set},\; W = \Delta 1$ 恢复第 5 章普通锥形极限；$\mathcal{J} = \mathbf{I},\; W(*) = V$ 给出幂 $X^V$ 与张量 $V \odot X$；$\mathcal{V} = \mathbf{Cat}$ 给出 2-范畴插入子、等化 2-胞与同伦拉回；预层 $F \in [\mathcal{C}^{\mathrm{op}}, \mathcal{V}]$ 对协变米田嵌入 $\mathbf{y}_{\mathrm{co}} : \mathcal{C} \to [\mathcal{C}^{\mathrm{op}}, \mathcal{V}]$ 的密度公式写为 $F \cong \operatorname{colim}^F \mathbf{y}_{\mathrm{co}}$（对偶地，对 $F \in [\mathcal{C}, \mathcal{V}]$ 与 $\mathbf{y} : \mathcal{C}^{\mathrm{op}} \to [\mathcal{C}, \mathcal{V}]$ 亦有 $F \cong \operatorname{colim}^F \mathbf{y}$）。
 
 最后，Brian Day 于 1970 年用加权余极限（余端）将第 12 章的 `Applicative` 与本章的丰富米田引理融为一体！
 
@@ -340,17 +340,17 @@ $$
 
 > [!WARNING] 丰富化中的三大暗礁：锥形极限、奇偶符号与特征 2
 > 1. **误将锥形极限当成全部极限**：$\mathcal{V}$-完备性同时需要锥形极限与所有幂 $X^V$（Kelly 完备性定理），否则将遗漏 2-范畴插入子等核心构造。
-> 2. **混淆 $\SVect_k$ 中的偶态射与奇超自然变换**：基础普通范畴 $(\mathcal{C})_0$ 仅留偶态射，丰富态射超空间则含偶、奇两部；奇超自然变换（如 $\pi : \mathrm{id} \Rightarrow \Pi$）的自然性必须附带 Koszul 符号 $(-1)^{|f|}$。
+> 2. **混淆 $\mathbf{SVect}_k$ 中的偶态射与奇超自然变换**：基础普通范畴 $(\mathcal{C})_0$ 仅留偶态射，丰富态射超空间则含偶、奇两部；奇超自然变换（如 $\pi : \mathrm{id} \Rightarrow \Pi$）的自然性必须附带 Koszul 符号 $(-1)^{|f|}$。
 > 3. **忽略 $\mathrm{char}(k) \neq 2$**：特征 $2$ 下 $-1 = +1$，Koszul 符号编织退化，超互换律与超迹的负号随之消失。
 
 > [!NOTE] Kelly 丰富范畴论的统一图景
-> Max Kelly 的丰富范畴论证明：预序、度量、线性代数、同调代数、超代数、2-范畴与同伦论本质上都是同一套米田引理、加权极限与 Day 卷积在不同丰富基 $\mathcal{V}$ 上的投影。特别是选定 $\mathcal{V} = \SVect_k$ 时，对称编织中的 Koszul 符号 $(-1)^{|v||w|}$ 自动推导出超互换律、超弦图错位负号与紧闭超迹，展示了丰富化框架将底层对称结构无损提升至高阶图形演算的强大威力。
+> Max Kelly 的丰富范畴论证明：预序、度量、线性代数、同调代数、超代数、2-范畴与同伦论本质上都是同一套米田引理、加权极限与 Day 卷积在不同丰富基 $\mathcal{V}$ 上的投影。特别是选定 $\mathcal{V} = \mathbf{SVect}_k$ 时，对称编织中的 Koszul 符号 $(-1)^{|v||w|}$ 自动推导出超互换律、超弦图错位负号与紧闭超迹，展示了丰富化框架将底层对称结构无损提升至高阶图形演算的强大威力。
 
 ——
 
-#### 代码与类型镜像：热带最短路、$\SVect_\mathbb{R}$ 超互换律验证与 Haskell `Day` 卷积
+#### 代码与类型镜像：热带最短路、$\mathbf{SVect}_\mathbb{R}$ 超互换律验证与 Haskell `Day` 卷积
 
-**TypeScript 实现**（Lawvere 热带最短路 + $\SVect_\mathbb{R}$ 超张量、超迹与超互换律数值校验）：
+**TypeScript 实现**（Lawvere 热带最短路 + $\mathbf{SVect}_\mathbb{R}$ 超张量、超迹与超互换律数值校验）：
 
 ```typescript
 // 第一部分: Cost-丰富范畴 / 热带矩阵乘法求 Lawvere 距离
@@ -481,9 +481,9 @@ instance DayMonoid Maybe where
 ## 本章习题
 
 1. **13.1** **[基础]**  **加权有向图与 Lawvere 度量空间的非扩张映射**：考虑四顶点 $\{A, B, C, D\}$ 的 $\mathbf{Cost}$-加权有向图 $X$，有向边权为 $A \xrightarrow{3} B$、$B \xrightarrow{2} A$、$B \xrightarrow{5} C$、$C \xrightarrow{3} D$、$D \xrightarrow{3} B$、$A \xrightarrow{4} D$。（1）写出邻接矩阵 $M_X$ 与通过热带矩阵乘法收敛后的距离矩阵 $d_X$；（2）给定映射 $f : \{A, B, C, D\} \to \mathbf{Cost}$ 定义为 $f(A)=0,\; f(B)=2,\; f(C)=5,\; f(D)=4$，检验 $f$ 是否构成 $\mathbf{Cost}$-函子（即对所有顶点对 $u, v$ 满足 $d_X(u, v) \ge \max(f(v) - f(u), 0)$）。
-2. **13.2** **[基础]**  **基变换函子的检验与偶部函子非强性**：设 $(F, \phi, \phi_0) : \mathcal{V} \to \mathcal{W}$ 为 Lax 幺半函子。（1）补全命题 13.3 的细节：验证基变换 $F_*$ 保持 $\mathcal{V}$-函子的复合与恒等，并检验 $(F_*\alpha)_x = F(\alpha_x) \circ \phi_0$ 确满足 $\mathcal{W}$-自然性方块；（2）证明取偶部函子 $(-)_{\bar{0}} : \SVect_k \to \Vect_k$ 是对称 Lax 幺半函子，但构造具体超向量空间 $V, W$ 证明它**不是**强幺半函子（$(V \otimes W)_{\bar{0}} \neq V_{\bar{0}} \otimes W_{\bar{0}}$）。
-3. **13.3** **[进阶]**  **奇偶移位超函子 $\Pi$ 与奇超自然变换**：在 $\SVect_k$（$\mathrm{char}(k) \neq 2$）中定义奇偶移位超函子 $\Pi V := k^{\bar{1}} \otimes V$，在齐次线性映射 $f : V \to W$ 上由超互换律给出 $\Pi(f)(e \otimes v) = (-1)^{|f|} e \otimes f(v)$（$e$ 为 $k^{\bar{1}}$ 的非零基元）。（1）验证 $\Pi$ 是 $\SVect_k$-丰富函子（特别检验复合律 $\Pi(g \circ f) = \Pi(g) \circ \Pi(f)$ 的符号）；（2）构造典范奇同构族 $\pi_V : V \to \Pi V,\; v \mapsto e \otimes v$，验证其满足奇超自然性 $\pi_W \circ f = (-1)^{|f|} \Pi(f) \circ \pi_V$；（3）讨论同构 $\Pi(V \otimes W) \cong (\Pi V) \otimes W \cong V \otimes (\Pi W)$ 中第二个同构所必须附带的 Koszul 符号。
-4. **13.4** **[进阶]**  **超迹的符号循环性与超维数乘法性**：在紧闭超范畴 $\mathbf{FdSVect}_k$ 中，设齐次线性映射 $f : V \to W$ 与 $g : W \to V$ 满足 $|f| + |g| = \bar{0}$（故 $g \circ f$ 与 $f \circ g$ 皆为偶态射）。（1）通过块矩阵展开或直接借助 $\SVect_k$ 的 Koszul 编织 $\sigma$ 证明**超迹的符号循环性**：
+2. **13.2** **[基础]**  **基变换函子的检验与偶部函子非强性**：设 $(F, \phi, \phi_0) : \mathcal{V} \to \mathcal{W}$ 为 Lax 幺半函子。（1）补全命题 13.3 的细节：验证基变换 $F_*$ 保持 $\mathcal{V}$-函子的复合与恒等，并检验 $(F_*\alpha)_x = F(\alpha_x) \circ \phi_0$ 确满足 $\mathcal{W}$-自然性方块；（2）证明取偶部函子 $(-)_{\bar{0}} : \mathbf{SVect}_k \to \mathbf{Vect}_k$ 是对称 Lax 幺半函子，但构造具体超向量空间 $V, W$ 证明它**不是**强幺半函子（$(V \otimes W)_{\bar{0}} \neq V_{\bar{0}} \otimes W_{\bar{0}}$）。
+3. **13.3** **[进阶]**  **奇偶移位超函子 $\Pi$ 与奇超自然变换**：在 $\mathbf{SVect}_k$（$\mathrm{char}(k) \neq 2$）中定义奇偶移位超函子 $\Pi V := k^{\bar{1}} \otimes V$，在齐次线性映射 $f : V \to W$ 上由超互换律给出 $\Pi(f)(e \otimes v) = (-1)^{|f|} e \otimes f(v)$（$e$ 为 $k^{\bar{1}}$ 的非零基元）。（1）验证 $\Pi$ 是 $\mathbf{SVect}_k$-丰富函子（特别检验复合律 $\Pi(g \circ f) = \Pi(g) \circ \Pi(f)$ 的符号）；（2）构造典范奇同构族 $\pi_V : V \to \Pi V,\; v \mapsto e \otimes v$，验证其满足奇超自然性 $\pi_W \circ f = (-1)^{|f|} \Pi(f) \circ \pi_V$；（3）讨论同构 $\Pi(V \otimes W) \cong (\Pi V) \otimes W \cong V \otimes (\Pi W)$ 中第二个同构所必须附带的 Koszul 符号。
+4. **13.4** **[进阶]**  **超迹的符号循环性与超维数乘法性**：在紧闭超范畴 $\mathbf{FdSVect}_k$ 中，设齐次线性映射 $f : V \to W$ 与 $g : W \to V$ 满足 $|f| + |g| = \bar{0}$（故 $g \circ f$ 与 $f \circ g$ 皆为偶态射）。（1）通过块矩阵展开或直接借助 $\mathbf{SVect}_k$ 的 Koszul 编织 $\sigma$ 证明**超迹的符号循环性**：
   
 $$
 \operatorname{str}(g \circ f) = (-1)^{|f||g|} \operatorname{str}(f \circ g),

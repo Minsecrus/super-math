@@ -397,7 +397,7 @@ $$
 >
 >   （微分为带交错符号的局部化映射）满足 $H^i_{\mathfrak{m}}(M) \cong H^i(\check C^\bullet(\mathbf x; M))$。并且 $\check C^\bullet(\mathbf x; M) \cong \varinjlim_t \operatorname{Hom}_A(K_\bullet(x_1^t, \dots, x_n^t), M)$，转移映射由 $K_\bullet(\mathbf x^{t+1}) \to K_\bullet(\mathbf x^t)$，$e_j \mapsto x_j e_j$ 诱导。
 
-**证明要点.** $n = 1$ 时 $\varinjlim(M \xrightarrow{x} M \xrightarrow{x} \cdots) = M_x$，一般情形由张量积分解（命题 10.4(4)）得到第二个同构。$H^0(\check C^\bullet) = \operatorname{ker}(M \to \bigoplus M_{x_i})$ 由被各 $x_i$ 的幂零化的元素组成，因 $\sqrt{(\mathbf x)} = {\mathfrak{m}}$，它等于 $\Gamma_{\mathfrak{m}}(M)$。$\check C^\bullet(\mathbf x; -)$ 是正合函子，关键一步是验证对内射模 $E$，$\check C^\bullet(\mathbf x; E)$ 在正次数正合；于是 $\{H^i(\check C^\bullet(\mathbf x; -))\}$ 是可消去的上同调 $\delta$-函子，与 $R^i\Gamma_{\mathfrak{m}}$ 同构（卷一·第 10 章）。 $\blacksquare$
+**证明要点.** $n = 1$ 时 $\varinjlim(M \xrightarrow{x} M \xrightarrow{x} \cdots) = M_x$，一般情形由张量积分解（命题 10.4(4)）得到第二个同构。$H^0(\check C^\bullet) = \operatorname{ker}(M \to \bigoplus M_{x_i})$ 由被各 $x_i$ 的幂零化的元素组成，因 $\sqrt{(\mathbf x)} = {\mathfrak{m}}$，它等于 $\Gamma_{\mathfrak{m}}(M)$。$\check C^\bullet(\mathbf x; -)$ 是正合函子，关键一步是验证对内射模 $E$，$\check C^\bullet(\mathbf x; E)$ 在正次数正合；于是 $\{H^i(\check C^\bullet(\mathbf x; -))\}$ 是可消去的上同调 $\delta$-函子，与 $R^i\Gamma_{\mathfrak{m}}$ 同构（导出函子的一般框架见卷一·第 10 章）。 $\blacksquare$
 
 > [!IMPORTANT] 定理 10.40（Grothendieck 消失与非消失定理）
 > 设 $(A, {\mathfrak{m}})$ 为 Noether 局部环，$M \ne 0$ 为有限模，$t = \operatorname{depth} M$，$d = \dim M$。
@@ -576,7 +576,7 @@ end KoszulMirror
 > - **深度的等价刻画**：对 Noether 局部环上的有限模 $M$，$\operatorname{depth} M$ 等于 ${\mathfrak{m}}$ 中极大 $M$-正则序列的公共长度，等于 $\min\{i : \operatorname{Ext}^i_A(\kappa, M) \ne 0\}$，等于 $n - \max\{i : H_i(\mathbf x; M) \ne 0\}$（$\mathbf x$ 生成 ${\mathfrak{m}}$），也等于 $\min\{i : H^i_{\mathfrak{m}}(M) \ne 0\}$；而 $\dim M = \max\{i : H^i_{\mathfrak{m}}(M) \ne 0\}$。
 > - **同调维数**：有限模的投射维数由 Betti 数 $\dim_\kappa \operatorname{Tor}_i^A(\kappa, M)$ 决定，Auslander–Buchsbaum 公式 $\operatorname{pd} M + \operatorname{depth} M = \operatorname{depth} A$ 把它与深度联系起来；局部环的整体维数等于 $\operatorname{pd} \kappa$。
 > - **分层**：正则（$\operatorname{gl.dim} A < \infty$，等价地 $\operatorname{pd} \kappa < \infty$）$\Rightarrow$ 完全交 $\Rightarrow$ Gorenstein（$\operatorname{inj.dim} A < \infty$，等价地 Cohen–Macaulay 且型为 $1$）$\Rightarrow$ Cohen–Macaulay（$\operatorname{depth} = \dim$，等价地局部上同调只在一个次数非零）。三大宇宙中的代表：${\mathbb{Z}}_{(p)}$ 与 $k[x_1, \dots, x_n]$ 正则；${\mathbb{Z}}[\sqrt5]_{(2, 1+\sqrt5)}$ 与尖点是完全交而非正则；$k[x,y]/(x,y)^2$ 是 Cohen–Macaulay 而非 Gorenstein；$k[x,y]/(x^2, xy)$ 与两张平面不是 Cohen–Macaulay；半单的 $M_n(k)$ 整体维数为 $0$。
-> - **跨章接口**：$\operatorname{Ext}$、$\operatorname{Tor}$ 与维数移位见第 5 章，Krull 维数、高度定理与参数系见第 9 章；导出函子与 $\delta$-函子的普遍性见卷一·第 10 章。局部对偶与典范模在第 13.1 节化为射影概形上的 Serre 对偶。$\operatorname{Sym}(V)$ 与 $\bigwedge(V^*)$ 的 Koszul 复形及 Hilbert 级数恒等式 $H_{\bigwedge V^*}(-t) H_{\operatorname{Sym} V}(t) = 1$ 是第 17 章 Koszul 对偶的出发点。对上同调集中在偶数次的闭定向流形，例如 $H^*({\mathbb{C}}\mathrm{P}^n; k) = k[h]/(h^{n+1})$，Poincaré 对偶表现为这个 Artin 局部环的基座一维，即 Gorenstein 性（见卷四·第 10 章）。
+> - **跨章接口**：$\operatorname{Ext}$、$\operatorname{Tor}$ 与维数移位见第 5 章，Krull 维数、高度定理与参数系见第 9 章；导出函子的一般框架见卷一·第 10 章。局部对偶与典范模在第 13.1 节化为射影概形上的 Serre 对偶。$\operatorname{Sym}(V)$ 与 $\bigwedge(V^*)$ 的 Koszul 复形及 Hilbert 级数恒等式 $H_{\bigwedge V^*}(-t) H_{\operatorname{Sym} V}(t) = 1$ 是第 17 章 Koszul 对偶的出发点。对上同调集中在偶数次的闭定向流形，例如 $H^*({\mathbb{C}}\mathrm{P}^n; k) = k[h]/(h^{n+1})$，Poincaré 对偶表现为这个 Artin 局部环的基座一维，即 Gorenstein 性（见卷四·第 10 章）。
 
 ## 本章习题
 

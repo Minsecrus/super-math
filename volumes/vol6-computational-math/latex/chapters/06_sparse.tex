@@ -257,7 +257,7 @@ $L^2(\R)$ 中的一列闭子空间 $\{V_j\}_{j\in\Z}$ 称为一个\term{多分�
      + \omega_N^{-k}\omega_N^{-M}\sum_{r=0}^{M-1} x_{2r+1}\omega_M^{-rk}
    = E_k - \omega_N^{-k} O_k.
 \end{align*}
-由主定理（卷五·第~3 章），$T(N)=2T(N/2)+cN$ 给出 $T(N)=O(N\log N)$。
+对 $N=2^J$ 将递推 $T(N)=2T(N/2)+cN$ 展开 $J=\log_2 N$ 层递归树，每层 $2^r$ 个规模为 $N/2^r$ 的子问题合计耗费 $cN$ 次运算，故总代价 $T(N)=N T(1)+cN\log_2 N = O(N\log N)$。上述奇偶分治蝶形结构与卷五·第~17 章有限域上的 Cooley--Tukey 数论变换（NTT）完全同构，仅须留意本节复数 DFT 按分析惯例取负指数 $\omega_N^{-kn}$，与卷五多项式求值 NTT 所取正指数 $\omega^{+jk}$ 互为共轭。
 \end{proof}
 
 当采样点 $t_j\in[0,1)$ 非均匀分布时，直接计算非均匀 DFT 仍需 $O(NM)$；\term{非均匀快速 Fourier 变换（NUFFT）}通过三步将其降回 $O(N\log N + M)$：(i) 选取在时频域同时指数衰减的局部核窗 $\psi$（如截断高斯窗或 Kaiser--Bessel 窗），将每个非均匀样本卷积涂抹（spreading）至过采样率为 $\sigma\approx 2$ 的均匀密网格的近邻点上；(ii) 在该过采样均匀网格上执行标准 FFT；(iii) 在频域逐点除以窗函数的精确 Fourier 变换 $\widehat{\psi}_k$（去窗校正）。
@@ -364,7 +364,7 @@ NSP 是刻画基追踪能否\emph{一致}精确恢复全部 $s$-稀疏信号的�
 当 $\delta_{2s} < \sqrt{2}-1$ 时，严格有 $\frac{\sqrt{2}\,\delta_{2s}}{1-\delta_{2s}} < 1$，故 $\|h_S\|_1 < \|h_{S^c}\|_1$。由定理~\ref{thm:ch6-nsp}，基追踪唯一精确恢复所有 $s$-稀疏向量。
 \end{proof}
 
-由高维概率集中不等式（详见第~15 章），独立同分布次高斯随机矩阵 $A\in\R^{m\times n}$（元素方差 $1/m$）只要测量数满足 $m \ge C\,s\log(en/s)$，即以压倒性高概率满足 $\delta_{2s}<\sqrt{2}-1$；而且在 $(m/n,\, s/m)$ 平面上，基追踪成功概率随维数增大呈现出从 $1$ 骤降至 $0$ 的锐利 \term{Donoho--Tanner 相变}\idxtarget{idx:ch6-donoho-tanner-phase-transition}曲线。相反，一旦字典列之间高度相干，RIP 失效且 $\ell_1$ 恢复迅速崩溃。
+由高维概率集中不等式（详见第~15 章），独立同分布亚高斯随机矩阵 $A\in\R^{m\times n}$（元素方差 $1/m$）只要测量数满足 $m \ge C\,s\log(en/s)$，即以压倒性高概率满足 $\delta_{2s}<\sqrt{2}-1$；而且在 $(m/n,\, s/m)$ 平面上，基追踪成功概率随维数增大呈现出从 $1$ 骤降至 $0$ 的锐利 \term{Donoho--Tanner 相变}\idxtarget{idx:ch6-donoho-tanner-phase-transition}曲线。相反，一旦字典列之间高度相干，RIP 失效且 $\ell_1$ 恢复迅速崩溃。
 
 \begin{example}[反例：相干字典上的 $\ell_1$ 基追踪失效]\label{ex:ch6-coherent-failure}
 构造 $3\times 4$ 单位列范数相干字典
@@ -557,7 +557,7 @@ ADMM BP phase transition (n=64, 15 trials):
 \begin{enumerate}
   \item \textbf{分析与代数接口}：多分辨分析是卷二·第~12 章 Hilbert 空间正交直和分解在二进伸缩群作用下的实现；而 Cooley--Tukey FFT 则与卷五·第~17 章有限域上的数论变换（NTT）共享完全相同的奇偶分治蝶形结构。
   \item \textbf{与第~5 章及第~12 章接口}：第~5 章的自然三次样条本质上是 Sobolev 空间 $H^2$ 这一特定 RKHS 上的最小范数插值；而本节手写的 ADMM 投影-软阈值分裂算法将在第~11--12 章升格为一般非光滑复合凸优化与近端算子理论。
-  \item \textbf{高维概率与深度学习接口}：第~15 章将证明次高斯随机矩阵以高概率满足定理~\ref{thm:ch6-rip-bp} 的 RIP 条件；而定理~\ref{thm:ch6-barron-rate} 的 Barron 空间与核方法将在第~19--20 章分别演化为统计学习泛化界与神经网络懒惰核区（NTK）对特征学习区的分水岭。
+  \item \textbf{高维概率与深度学习接口}：第~15 章将证明亚高斯随机矩阵以高概率满足定理~\ref{thm:ch6-rip-bp} 的 RIP 条件；而定理~\ref{thm:ch6-barron-rate} 的 Barron 空间与核方法将在第~19--20 章分别演化为统计学习泛化界与神经网络懒惰核区（NTK）对特征学习区的分水岭。
 \end{enumerate}
 \end{masterbox}
 

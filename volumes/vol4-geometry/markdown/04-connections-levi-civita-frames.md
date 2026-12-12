@@ -39,8 +39,7 @@
 更一般地，对任意光滑向量丛 $E \to M$，线性联络是满足 $\nabla_X(fs) = X(f)s + f\nabla_X s$ 与 $\nabla_{fX} s = f\nabla_X s$ 的算子 $\nabla : \Gamma(E) \to \Omega^1(M; E)$。仿射联络 $\nabla$ 按 Leibniz 律与缩并相容性唯一延拓到所有 $(r,s)$-张量场：对函数置 $\nabla_X f = X(f)$；对 $1$-形式 $\alpha$ 置 $(\nabla_X \alpha)(Y) = X(\alpha(Y)) - \alpha(\nabla_X Y)$；对 $(0,2)$-张量 $S$ 有
 
 $$
-
-  (\nabla_X S)(Y, Z) = X\bigl(S(Y, Z)\bigr) - S(\nabla_X Y, Z) - S(Y, \nabla_X Z).
+(\nabla_X S)(Y, Z) = X\bigl(S(Y, Z)\bigr) - S(\nabla_X Y, Z) - S(Y, \nabla_X Z). \tag{4.1}
 $$
 
 由公理 (1) 与鼓包函数论证可知，$(\nabla_X Y)_p$ 仅依赖 $X_p$ 的点值与 $Y$ 在 $p$ 任意小邻域内的取值。因此联络在坐标卡中完全由一组系数函数确定。
@@ -55,13 +54,12 @@ $$
 > 对 $X = X^i\partial_i$ 与 $Y = Y^j\partial_j$，有 $(\nabla_X Y)^k = X^i\bigl(\partial_i Y^k + \Gamma^k_{ij} Y^j\bigr)$。在坐标变换 $x \mapsto \tilde x$ 下，Christoffel 符号按如下**非张量**法则变换：
 >
 > $$
->
->   \tilde\Gamma^c_{ab}
+> \tilde\Gamma^c_{ab}
 >   = \frac{\partial \tilde x^c}{\partial x^k}
 >     \frac{\partial x^i}{\partial \tilde x^a}
 >     \frac{\partial x^j}{\partial \tilde x^b}\,\Gamma^k_{ij}
 >   + \frac{\partial \tilde x^c}{\partial x^k}
->     \frac{\partial^2 x^k}{\partial \tilde x^a \partial \tilde x^b}.
+>     \frac{\partial^2 x^k}{\partial \tilde x^a \partial \tilde x^b}. \tag{4.2}
 > $$
 
 **证明.** 记 $\tilde\partial_a := \partial_{\tilde x^a} = \frac{\partial x^i}{\partial \tilde x^a}\partial_i$。利用定义 4.4 的两条公理展开 $\nabla_{\tilde\partial_a}\tilde\partial_b$：
@@ -76,10 +74,10 @@ $$
 \end{aligned}
 $$
 
-再将 $\partial_k = \frac{\partial \tilde x^c}{\partial x^k}\tilde\partial_c$ 代入，比较 $\tilde\partial_c$ 系数即得式 (命题 4.5)。 $\blacksquare$
+再将 $\partial_k = \frac{\partial \tilde x^c}{\partial x^k}\tilde\partial_c$ 代入，比较 $\tilde\partial_c$ 系数即得式 (4.2)。 $\blacksquare$
 
 > [!WARNING] 联络不是张量，但两个联络之差是张量
-> 式 (命题 4.5) 右端多出含二阶偏导数的非齐次项 $\frac{\partial \tilde x^c}{\partial x^k}\frac{\partial^2 x^k}{\partial \tilde x^a\partial \tilde x^b}$，因此 Christoffel 符号本身**不是** $(1,2)$-张量！千万不可仅凭某套坐标中 $\Gamma^k_{ij} \neq 0$ 断定空间弯曲（例如平坦欧氏平面 ${\mathbb{R}}^2$ 的极坐标 $(r,\theta)$ 有 $\Gamma^r_{\theta\theta} = -r \neq 0$），也不可凭一点处 $\Gamma^k_{ij}(p) = 0$ 断定空间平坦（第 4.3 节法坐标将在任意弯曲流形的单点处令全部 $\Gamma^k_{ij}(p) = 0$）。
+> 式 (4.2) 右端多出含二阶偏导数的非齐次项 $\frac{\partial \tilde x^c}{\partial x^k}\frac{\partial^2 x^k}{\partial \tilde x^a\partial \tilde x^b}$，因此 Christoffel 符号本身**不是** $(1,2)$-张量！千万不可仅凭某套坐标中 $\Gamma^k_{ij} \neq 0$ 断定空间弯曲（例如平坦欧氏平面 ${\mathbb{R}}^2$ 的极坐标 $(r,\theta)$ 有 $\Gamma^r_{\theta\theta} = -r \neq 0$），也不可凭一点处 $\Gamma^k_{ij}(p) = 0$ 断定空间平坦（第 4.3 节法坐标将在任意弯曲流形的单点处令全部 $\Gamma^k_{ij}(p) = 0$）。
 >
 > 然而，若 $\nabla^0, \nabla^1$ 为同一流形上的两个仿射联络，它们的差 $A(X,Y) := \nabla^1_X Y - \nabla^0_X Y$ 中非齐次项完全相消，且直接验算得 $A(fX,Y) = fA(X,Y)$ 与 $A(X,fY) = fA(X,Y)$，故 $A \in \Omega^1(M; \operatorname{End}(TM))$ 是合法的 $(1,2)$-张量场。于是全体仿射联络空间 $\mathcal{A}(TM)$ 构成以 $\Omega^1(M; \operatorname{End}(TM))$ 为模型线性空间的**仿射空间**（用单位分解粘合局部平凡联络即证其非空）。
 
@@ -94,11 +92,10 @@ $$
 >
 > 易验 $T(fX, Y) = f(\nabla_X Y) - \bigl(Y(f)X + f\nabla_Y X\bigr) - \bigl(f[X,Y] - Y(f)X\bigr) = fT(X,Y)$，结合反对称性知 $T$ 为 $(1,2)$-张量场，称为**挠率张量**。若 $T \equiv 0$，称 $\nabla$ 为**无挠（对称）联络**，在局部坐标中等价于 $\Gamma^k_{ij} = \Gamma^k_{ji}$。
 >
-> 若 $(M, g)$ 为黎曼流形，称 $\nabla$ 与度规 $g$**相容**，是指 $\nabla g \equiv 0$；由式 (定义 4.4) 等价于对一切 $X, Y, Z \in {\mathfrak{X}}(M)$ 成立
+> 若 $(M, g)$ 为黎曼流形，称 $\nabla$ 与度规 $g$**相容**，是指 $\nabla g \equiv 0$；由式 (4.1) 等价于对一切 $X, Y, Z \in {\mathfrak{X}}(M)$ 成立
 >
 > $$
->
->   X\bigl(g(Y, Z)\bigr) = g(\nabla_X Y, Z) + g(Y, \nabla_X Z).
+> X\bigl(g(Y, Z)\bigr) = g(\nabla_X Y, Z) + g(Y, \nabla_X Z). \tag{4.3}
 > $$
 
 ## 4.2 黎曼几何基本定理与 Cartan 活动标架
@@ -108,22 +105,20 @@ $$
 >
 > $$
 > \begin{gathered}
->
->   2g(\nabla_X Y, Z)
+> 2g(\nabla_X Y, Z)
 >   = X g(Y, Z) + Y g(Z, X) - Z g(X, Y) \\
 >     + g([X, Y], Z) - g([Y, Z], X) + g([Z, X], Y).
-> \end{gathered}
+> \end{gathered} \tag{4.4}
 > $$
 >
 > 在局部坐标卡 $(U; x^1,\dots,x^n)$ 中，其 Christoffel 符号为
 >
 > $$
->
->   \Gamma^k_{ij} = \frac{1}{2} g^{k\ell}
->   \bigl(\partial_i g_{j\ell} + \partial_j g_{i\ell} - \partial_\ell g_{ij}\bigr).
+> \Gamma^k_{ij} = \frac{1}{2} g^{k\ell}
+>   \bigl(\partial_i g_{j\ell} + \partial_j g_{i\ell} - \partial_\ell g_{ij}\bigr). \tag{4.5}
 > $$
 
-**证明.** **唯一性**：设 $\nabla$ 无挠且与 $g$ 相容。将度规相容式 (定义 4.6) 轮换三次，取前两式之和减去第三式：
+**证明.** **唯一性**：设 $\nabla$ 无挠且与 $g$ 相容。将度规相容式 (4.3) 轮换三次，取前两式之和减去第三式：
 
 $$
 \begin{aligned}
@@ -140,9 +135,9 @@ $$
 \text{右端} = 2g(\nabla_X Y, Z) - g([X, Y], Z) + g([X, Z], Y) + g([Y, Z], X).
 $$
 
-移项并利用 $-[X, Z] = [Z, X]$，立得 Koszul 公式 (定理 4.7)。因 $g$ 非退化，式 (定理 4.7) 唯一确定 $\nabla_X Y$。
+移项并利用 $-[X, Z] = [Z, X]$，立得 Koszul 公式 (4.4)。因 $g$ 非退化，式 (4.4) 唯一确定 $\nabla_X Y$。
 
-**存在性**：记式 (定理 4.7) 右端为 $K(X, Y, Z)$。先证对固定 $X, Y$，$Z \mapsto K(X, Y, Z)$ 为 $C^\infty(M)$-线性：将 $Z$ 换为 $h Z$（$h \in C^\infty(M)$），各导数项与 Lie 括号项展开后多出的 $h$ 导数部分为
+**存在性**：记式 (4.4) 右端为 $K(X, Y, Z)$。先证对固定 $X, Y$，$Z \mapsto K(X, Y, Z)$ 为 $C^\infty(M)$-线性：将 $Z$ 换为 $h Z$（$h \in C^\infty(M)$），各导数项与 Lie 括号项展开后多出的 $h$ 导数部分为
 
 $$
 (Xh)g(Y,Z) + (Yh)g(Z,X) - (Yh)g(Z,X) - (Xh)g(Y,Z) = 0,
@@ -155,22 +150,20 @@ $$
 - 无挠性：交换 $X, Y$ 相减，$K(X,Y,Z) - K(Y,X,Z)$ 中度规导数项两两消去，仅余 $2g([X,Y], Z)$，故 $\nabla_X Y - \nabla_Y X = [X, Y]$。
 - 度规相容性：计算 $K(X,Y,Z) + K(X,Z,Y)$，全部 Lie 括号项成对抵消，度规导数项仅余 $2X g(Y,Z)$，故 $X g(Y,Z) = g(\nabla_X Y, Z) + g(Y, \nabla_X Z)$。
 
-最后在坐标卡中取 $X = \partial_i, Y = \partial_j, Z = \partial_\ell$，因坐标基 Lie 括号全为零，式 (定理 4.7) 给出 $2 g_{m\ell}\Gamma^m_{ij} = \partial_i g_{j\ell} + \partial_j g_{i\ell} - \partial_\ell g_{ij}$，左乘 $g^{k\ell}$ 即得式 (定理 4.7)。 $\blacksquare$
+最后在坐标卡中取 $X = \partial_i, Y = \partial_j, Z = \partial_\ell$，因坐标基 Lie 括号全为零，式 (4.4) 给出 $2 g_{m\ell}\Gamma^m_{ij} = \partial_i g_{j\ell} + \partial_j g_{i\ell} - \partial_\ell g_{ij}$，左乘 $g^{k\ell}$ 即得式 (4.5)。 $\blacksquare$
 
 利用局部坐标计算高维流形的 Christoffel 符号和曲率往往极为繁琐。若改用局部标准正交基并将联络写成矩阵值 $1$-形式，便能将第 3 章的外微积分威力全面引入黎曼几何。
 
 设 $\{e_1,\dots,e_n\}$ 是 $(M, g)$ 在开集 $U$ 上的局部**标准正交活动标架**（即 $g(e_i, e_j) = \delta_{ij}$），$\{\theta^1,\dots,\theta^n\} \subset \Omega^1(U)$ 为其对偶**余标架**（即 $\theta^i(e_j) = \delta^i_j$），此时度规在 $U$ 上简洁地写成 $g = \sum_{i=1}^n \theta^i \otimes \theta^i$。定义联络 $1$-形式矩阵 $\omega = (\omega^i{}_j) \in \Omega^1(U; {\mathfrak{gl}}(n,{\mathbb{R}}))$ 为
 
 $$
-
-  \nabla_X e_j = \sum_{i=1}^n \omega^i{}_j(X)\,e_i \qquad (X \in {\mathfrak{X}}(U)).
+\nabla_X e_j = \sum_{i=1}^n \omega^i{}_j(X)\,e_i \qquad (X \in {\mathfrak{X}}(U)). \tag{4.6}
 $$
 
 由此对任意截面 $Y = \sum_j Y^j e_j$，协变导数写作矩阵形式 $\nabla Y = (\mathrm{d} Y^i + \omega^i{}_j Y^j) \otimes e_i$。再回忆仿射联络 $\nabla$ 的**曲率算子**（采用统一正曲率约定）：
 
 $$
-
-  R(X, Y)Z := \nabla_X \nabla_Y Z - \nabla_Y \nabla_X Z - \nabla_{[X, Y]} Z.
+R(X, Y)Z := \nabla_X \nabla_Y Z - \nabla_Y \nabla_X Z - \nabla_{[X, Y]} Z. \tag{4.7}
 $$
 
 > [!IMPORTANT] 定理 4.8（Cartan 活动标架结构方程）
@@ -180,17 +173,15 @@ $$
 > 2. **Cartan 第一结构方程（无挠性）**：
 >
 > $$
->
->     \mathrm{d}\theta^i + \sum_{j=1}^n \omega^i{}_j \wedge \theta^j = 0 \qquad (1 \le i \le n).
+> \mathrm{d}\theta^i + \sum_{j=1}^n \omega^i{}_j \wedge \theta^j = 0 \qquad (1 \le i \le n). \tag{4.8}
 > $$
 >
 >   而且满足 (1) 与 (2) 的 $1$-形式矩阵 $(\omega^i{}_j)$ 唯一存在；
 > 3. **Cartan 第二结构方程（曲率 $2$-形式）**：定义曲率 $2$-形式矩阵 $\Omega = (\Omega^i{}_j) \in \Omega^2(U; {\mathfrak{so}}(n))$ 使得 $R(X, Y)e_j = \sum_{i=1}^n \Omega^i{}_j(X, Y)\,e_i$，则
 >
 > $$
->
->     \Omega^i{}_j = \mathrm{d}\omega^i{}_j + \sum_{k=1}^n \omega^i{}_k \wedge \omega^k{}_j,
->     \quad \text{即 } \Omega = \mathrm{d}\omega + \omega \wedge \omega.
+> \Omega^i{}_j = \mathrm{d}\omega^i{}_j + \sum_{k=1}^n \omega^i{}_k \wedge \omega^k{}_j,
+>     \quad \text{即 } \Omega = \mathrm{d}\omega + \omega \wedge \omega. \tag{4.9}
 > $$
 >
 >   在标架规范变换 $e'_j = \sum_i e_i h^i{}_j$（$h : U \to \mathrm{O}(n)$）下，联络与曲率按 $\tilde\omega = h^{-1}\omega h + h^{-1}\mathrm{d} h$ 与 $\tilde\Omega = h^{-1}\Omega h$ 变换。
@@ -208,7 +199,7 @@ $$
 \end{aligned}
 $$
 
-故无挠条件 $T = 0$ 逐点等价于第一结构方程 (定理 4.8)。唯一性既可由定理 4.7 直接得出，也可代数证明：若两反对称阵 $\omega, \hat\omega$ 均满足 (定理 4.8)，记差 $\eta^i{}_j = \hat\omega^i{}_j - \omega^i{}_j = A^i_{jk}\theta^k$，则 $A^i_{jk} = -A^j_{ik}$（反对称）且 $A^i_{jk} = A^i_{kj}$（因 $\eta^i{}_j \wedge \theta^j = 0$），从而 $A^i_{jk} = A^i_{kj} = -A^k_{ij} = -A^k_{ji} = A^j_{ki} = A^j_{ik} = -A^i_{jk} \implies A^i_{jk} = 0$。
+故无挠条件 $T = 0$ 逐点等价于第一结构方程 (4.8)。唯一性既可由定理 4.7 直接得出，也可代数证明：若两反对称阵 $\omega, \hat\omega$ 均满足 (4.8)，记差 $\eta^i{}_j = \hat\omega^i{}_j - \omega^i{}_j = A^i_{jk}\theta^k$，则 $A^i_{jk} = -A^j_{ik}$（反对称）且 $A^i_{jk} = A^i_{kj}$（因 $\eta^i{}_j \wedge \theta^j = 0$），从而 $A^i_{jk} = A^i_{kj} = -A^k_{ij} = -A^k_{ji} = A^j_{ki} = A^j_{ik} = -A^i_{jk} \implies A^i_{jk} = 0$。
 
 (3) 由定义直接计算 $R(X, Y)e_j$：
 
@@ -225,7 +216,7 @@ $$
 R(X, Y)e_j = \sum_i \Bigl(\mathrm{d}\omega^i{}_j + \sum_k \omega^i{}_k \wedge \omega^k{}_j\Bigr)(X, Y)\,e_i,
 $$
 
-证得 (定理 4.8)。最后对新标架 $e' = e h$，按列矩阵形式 $\nabla(e h) = (\nabla e)h + e\,\mathrm{d} h = e(\omega h + \mathrm{d} h) = e'(h^{-1}\omega h + h^{-1}\mathrm{d} h)$ 得 $\tilde\omega = h^{-1}\omega h + h^{-1}\mathrm{d} h$；再代入第二结构方程并利用 $\mathrm{d}(h^{-1}) = -h^{-1}(\mathrm{d} h)h^{-1}$ 展开即得 $\tilde\Omega = h^{-1}\Omega h$。 $\blacksquare$
+证得 (4.9)。最后对新标架 $e' = e h$，按列矩阵形式 $\nabla(e h) = (\nabla e)h + e\,\mathrm{d} h = e(\omega h + \mathrm{d} h) = e'(h^{-1}\omega h + h^{-1}\mathrm{d} h)$ 得 $\tilde\omega = h^{-1}\omega h + h^{-1}\mathrm{d} h$；再代入第二结构方程并利用 $\mathrm{d}(h^{-1}) = -h^{-1}(\mathrm{d} h)h^{-1}$ 展开即得 $\tilde\Omega = h^{-1}\Omega h$。 $\blacksquare$
 
 对于二维定向曲面（$n=2$），反对称曲率矩阵只有一个独立分量 $\Omega^1{}_2 = K\,\theta^1 \wedge \theta^2$，其中 $K = \Omega^1{}_2(e_1, e_2) = g(R(e_1, e_2)e_2, e_1)$ 正是曲面的**Gauss 曲率**（截面曲率）。
 
@@ -270,8 +261,7 @@ $$
 > Levi-Civita 联络 $\nabla$ 唯一诱导出沿曲线 $\gamma : I \to M$ 的**协变导数算子** $D_t = \nabla_{\dot\gamma(t)}$，在局部坐标中对 $V(t) = V^k(t)\partial_k|_{\gamma(t)}$ 表现为
 >
 > $$
->
->   (D_t V)^k = \frac{\mathrm{d} V^k}{\mathrm{d} t} + \Gamma^k_{ij}(\gamma(t))\,\dot\gamma^i(t)\,V^j(t),
+> (D_t V)^k = \frac{\mathrm{d} V^k}{\mathrm{d} t} + \Gamma^k_{ij}(\gamma(t))\,\dot\gamma^i(t)\,V^j(t), \tag{4.10}
 > $$
 >
 > 且满足度规相容律 $\frac{\mathrm{d}}{\mathrm{d} t} g(V(t), W(t)) = g(D_t V, W) + g(V, D_t W)$。
@@ -292,8 +282,7 @@ $$
 > 光滑曲线 $\gamma : I \to M$ 称为**测地线**，若其切向量场沿自身平行，即 $D_t \dot\gamma = 0$。在局部坐标下等价于二阶非线性 ODE 组：
 >
 > $$
->
->   \ddot\gamma^k + \Gamma^k_{ij}(\gamma)\,\dot\gamma^i\,\dot\gamma^j = 0 \qquad (k = 1,\dots,n).
+> \ddot\gamma^k + \Gamma^k_{ij}(\gamma)\,\dot\gamma^i\,\dot\gamma^j = 0 \qquad (k = 1,\dots,n). \tag{4.11}
 > $$
 
 由 Picard–Lindelöf 定理，对任意 $(p, v) \in TM$ 存在唯一的极大测地线 $\gamma_{p,v}$ 满足 $\gamma_{p,v}(0) = p, \dot\gamma_{p,v}(0) = v$。因 $\frac{\mathrm{d}}{\mathrm{d} t}|\dot\gamma|_g^2 = 2g(D_t\dot\gamma, \dot\gamma) = 0$，测地线自动以**恒定速率**运行。利用齐次伸缩 $\gamma_{p, sv}(t) = \gamma_{p, v}(st)$，可在 $0 \in T_p M$ 的小邻域 $W$ 上定义**指数映射** $\exp_p : W \to M$，$\exp_p(v) := \gamma_{p,v}(1)$。因 $\mathrm{d}(\exp_p)_0 = \mathrm{id}_{T_p M}$，由反函数定理，$\exp_p$ 将小球 $B_\varepsilon(0) \subset T_p M$ 微分同胚地映到 $p$ 的开邻域上。取 $T_p M$ 的标准正交基 $\{e_i\}$，定义**黎曼法坐标** $(x^1,\dots,x^n)$ 为 $q = \exp_p(x^i e_i)$。
@@ -301,7 +290,7 @@ $$
 > [!IMPORTANT] 命题 4.12（法坐标的一阶欧氏接触）
 > 在点 $p \in M$ 的法坐标 $(x^1,\dots,x^n)$ 下，有 $g_{ij}(p) = \delta_{ij}$、$\Gamma^k_{ij}(p) = 0$ 以及 $\partial_\ell g_{ij}(p) = 0$（对一切 $i, j, k, \ell$）。
 
-**证明.** 由 $\mathrm{d}(\exp_p)_0 = \mathrm{id}_{T_p M}$，在 $p$ 点处 $\partial_{x^i}|_p = e_i$ 标准正交，故 $g_{ij}(p) = \delta_{ij}$。对任意常向量 $(v^1,\dots,v^n) \in {\mathbb{R}}^n$，射线 $x^k(t) = t v^k$ 是测地线，代入式 (定义 4.11) 在 $t=0$ 处得 $\Gamma^k_{ij}(p) v^i v^j = 0$。因 $\Gamma^k_{ij}(p)$ 关于 $(i,j)$ 对称，极化即得 $\Gamma^k_{ij}(p) = 0$。最后由度规相容 $\partial_\ell g_{ij} = g(\nabla_{\partial_\ell}\partial_i, \partial_j) + g(\partial_i, \nabla_{\partial_\ell}\partial_j) = g_{mj}\Gamma^m_{\ell i} + g_{im}\Gamma^m_{\ell j}$，在 $p$ 点处立得 $\partial_\ell g_{ij}(p) = 0$。 $\blacksquare$
+**证明.** 由 $\mathrm{d}(\exp_p)_0 = \mathrm{id}_{T_p M}$，在 $p$ 点处 $\partial_{x^i}|_p = e_i$ 标准正交，故 $g_{ij}(p) = \delta_{ij}$。对任意常向量 $(v^1,\dots,v^n) \in {\mathbb{R}}^n$，射线 $x^k(t) = t v^k$ 是测地线，代入式 (4.11) 在 $t=0$ 处得 $\Gamma^k_{ij}(p) v^i v^j = 0$。因 $\Gamma^k_{ij}(p)$ 关于 $(i,j)$ 对称，极化即得 $\Gamma^k_{ij}(p) = 0$。最后由度规相容 $\partial_\ell g_{ij} = g(\nabla_{\partial_\ell}\partial_i, \partial_j) + g(\partial_i, \nabla_{\partial_\ell}\partial_j) = g_{mj}\Gamma^m_{\ell i} + g_{im}\Gamma^m_{\ell j}$，在 $p$ 点处立得 $\partial_\ell g_{ij}(p) = 0$。 $\blacksquare$
 
 注意法坐标虽能将度规一阶导数与全部 Christoffel 符号在单点消去，却无法一般地消去二阶导数——其不可消除的障碍恰是第 5 章将系统研究的黎曼曲率张量。
 
@@ -366,7 +355,7 @@ $$
 
 本节用纯 `numpy`/`scipy`（`solve_ivp`）完成三项黎曼几何核心数值验证（在开源几何计算生态中，诸如 `Geomstats` 等库亦提供了同款指数映射与平行移动接口，这里从第一性原理直接数值积分测地与平行移动 ODE）：
 
-1. **球面 $S^2$ 测地线**：由 $g = \mathrm{d}\varphi^2 + \sin^2\varphi\,\mathrm{d}\psi^2$ 与式 (定理 4.7) 算得仅有两个非零 Christoffel 符号 $\Gamma^\varphi_{\psi\psi} = -\sin\varphi\cos\varphi$ 与 $\Gamma^\psi_{\varphi\psi} = \cot\varphi$。以单位初速积分 $t \in [0, 2\pi]$，检验大圆在 $t = 2\pi$ 闭合及速率守恒 $|\dot\gamma|_g \equiv 1$；
+1. **球面 $S^2$ 测地线**：由 $g = \mathrm{d}\varphi^2 + \sin^2\varphi\,\mathrm{d}\psi^2$ 与式 (4.5) 算得仅有两个非零 Christoffel 符号 $\Gamma^\varphi_{\psi\psi} = -\sin\varphi\cos\varphi$ 与 $\Gamma^\psi_{\varphi\psi} = \cot\varphi$。以单位初速积分 $t \in [0, 2\pi]$，检验大圆在 $t = 2\pi$ 闭合及速率守恒 $|\dot\gamma|_g \equiv 1$；
 2. **嵌入环面 $T^2 \subset {\mathbb{R}}^3$ 测地线**：参数 $(u,v)$（大半径 $R=2$、小半径 $r=1$）的诱导度规为 $g = (R+r\cos v)^2\mathrm{d} u^2 + r^2\mathrm{d} v^2$，非零 Christoffel 符号为 $\Gamma^u_{uv} = -\frac{r\sin v}{R+r\cos v}$ 与 $\Gamma^v_{uu} = \frac{(R+r\cos v)\sin v}{r}$。积分测地线并检验速率守恒与 Clairaut 守恒量 $(R+r\cos v)^2\dot u$；
 3. **球面八分体三角形完整角亏**：选取完全避开球坐标极点奇异性的正交八分体顶点 $P_1 = (\frac{1}{\sqrt{2}}, 0, \frac{1}{\sqrt{2}})$、$P_2 = (\frac{1}{\sqrt{2}}, 0, -\frac{1}{\sqrt{2}})$、$P_3 = (0, 1, 0)$（三边均为长 $\frac{\pi}{2}$ 的大圆弧，三个内角皆为 $\frac{\pi}{2}$，精确面积 $\operatorname{Area}(\triangle) = \frac{\pi}{2}$）。沿三条测地边联立求解测地 ODE 与平行移动方程 $\dot v^k + \Gamma^k_{ij}\dot\gamma^i v^j = 0$，检验回到 $P_1$ 后向量范数保持为 $1$ 且旋转角亏精确等于 $\frac{\pi}{2}$。
 
@@ -463,13 +452,13 @@ print(f'Holonomy: norm={np.hypot(c1,c2):.12f}, '
 
 ## 本章习题
 
-1. **4.1** **[基础]**  对平坦欧氏平面 ${\mathbb{R}}^2$ 的极坐标 $(r, \theta)$（$r > 0$），其度规为 $g = \mathrm{d} r^2 + r^2\mathrm{d}\theta^2$。用式 (定理 4.7) 算出全部 Christoffel 符号 $\Gamma^k_{ij}$，写出对应的测地线方程组，并直接验证任意欧氏直线 $r\cos(\theta - \theta_0) = d$ 在弧长参数化下满足该测地方程组。
+1. **4.1** **[基础]**  对平坦欧氏平面 ${\mathbb{R}}^2$ 的极坐标 $(r, \theta)$（$r > 0$），其度规为 $g = \mathrm{d} r^2 + r^2\mathrm{d}\theta^2$。用式 (4.5) 算出全部 Christoffel 符号 $\Gamma^k_{ij}$，写出对应的测地线方程组，并直接验证任意欧氏直线 $r\cos(\theta - \theta_0) = d$ 在弧长参数化下满足该测地方程组。
 2. **4.2** **[基础]**  考虑嵌入环面 $T^2 \subset {\mathbb{R}}^3$ 的诱导度规 $g = (R + r\cos v)^2\mathrm{d} u^2 + r^2\mathrm{d} v^2$（$R > r > 0$）。
 (a) 计算全部 Levi-Civita Christoffel 符号并写出测地线 ODE；
 (b) 证明所有经线（$u = u_0$）以及外赤道（$v = 0$）、内赤道（$v = \pi$）均为测地线，而其余纬圈 $v = v_0 \notin \{0, \pi\}$ 都不是测地线；
 (c) 证明任意测地线均满足 Clairaut 第一积分 $(R + r\cos v)^2 \dot u = \text{const}$。
 3. **4.3** **[进阶]**  对二维旋转面或扭曲乘积度规 $g = \mathrm{d} r^2 + f(r)^2\mathrm{d}\theta^2$（$f(r) > 0$ 光滑），取标准正交余标架 $\theta^1 = \mathrm{d} r$、$\theta^2 = f(r)\mathrm{d}\theta$，用 Cartan 活动标架结构方程（定理 4.8）完整计算联络 $1$-形式 $\omega^1{}_2$、曲率 $2$-形式 $\Omega^1{}_2$ 及 Gauss 曲率公式 $K = -f''(r)/f(r)$，并分别代入 $f(r) = r, \sin r, \sinh r$ 回收 ${\mathbb{R}}^2, S^2, {\mathbb{H}}^2$ 的常曲率值。
-4. **4.4** **[进阶]**  设连通李群 $G$ 配备双不变黎曼度规 $g$（即左、右平移均为等距；对连通 $G$ 这等价于对任意左不变向量场 $X, Y, Z \in {\mathfrak{g}}$ 有反对称性 $g([X, Y], Z) + g(Y, [X, Z]) = 0$）。利用 Koszul 公式 (定理 4.7) 证明：
+4. **4.4** **[进阶]**  设连通李群 $G$ 配备双不变黎曼度规 $g$（即左、右平移均为等距；对连通 $G$ 这等价于对任意左不变向量场 $X, Y, Z \in {\mathfrak{g}}$ 有反对称性 $g([X, Y], Z) + g(Y, [X, Z]) = 0$）。利用 Koszul 公式 (4.4) 证明：
 (a) 对一切 $X, Y \in {\mathfrak{g}}$，Levi-Civita 联络满足 $\nabla_X Y = \frac{1}{2}[X, Y]$；
 (b) 过单位元 $e \in G$ 的测地线恰好是单参数子群 $\gamma(t) = \exp(tX)$；
 (c) 曲率算子满足 $R(X, Y)Z = -\frac{1}{4}[[X, Y], Z]$，由此推知双不变度规的截面曲率 $g(R(X, Y)Y, X) = \frac{1}{4}|[X, Y]|_g^2 \ge 0$。

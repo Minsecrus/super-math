@@ -9,7 +9,7 @@
 
 ## 19.1 现代概率极限定理与 Cramér 大偏差原理
 
-### 19.4.1 概率空间、独立性、Borel–Cantelli 引理与 Kolmogorov 0–1 律
+### 19.1.1 概率空间、独立性、Borel–Cantelli 引理与 Kolmogorov 0–1 律
 
 设 $(\Omega, \mathcal{F}, \mathbb{P})$ 为**概率空间**（即 $\mathbb{P}(\Omega) = 1$ 的测度空间）。可测函数 $X : (\Omega, \mathcal{F}) \to (\mathbb{R}, \mathcal{B}(\mathbb{R}))$ 称为**随机变量**，其前推测度 $\mu_X(B) \coloneqq \mathbb{P}(X \in B)$ 称为分布，Lebesgue 积分 $\mathbb{E}[X] \coloneqq \int_\Omega X\,\mathrm{d}\mathbb{P}$ 称为期望。一族子 $\sigma$-代数 $\{\mathcal{G}_i\}_{i \in I}$ 称为**相互独立**，若对任意有限个互异指标 $i_1, \dots, i_m \in I$ 与任意事件 $A_k \in \mathcal{G}_{i_k}$，均有
 
@@ -58,7 +58,7 @@ $$
 
   若 $Y$ 为 $\mathcal{T}$-可测实随机变量，则分布函数 $F_Y(c) = \mathbb{P}(Y \le c) \in \{0, 1\}$，令 $c_0 \coloneqq \inf\{c \in \mathbb{R} \mid \mathbb{P}(Y \le c) = 1\}$ 即得 $\mathbb{P}(Y = c_0) = 1$。 $\blacksquare$
 
-### 19.4.2 特征函数、Lévy 连续性、强大数定律与中心极限定理
+### 19.1.2 特征函数、Lévy 连续性、强大数定律与中心极限定理
 
 对实随机变量 $X$（分布为 $\mu$），定义其**特征函数**为
 
@@ -134,7 +134,7 @@ $$
 
   （此处用到了复数极限引理：若 $c_n \to c \in \mathbb{C}$，则 $(1 + c_n/n)^n \to e^c$。）而 $e^{-t^2/2}$ 恰是标准正态 $\mathcal{N}(0, 1)$ 的特征函数且在 $t = 0$ 连续，由 Lévy 连续性定理（定理 19.3）立得 $Z_n \Rightarrow \mathcal{N}(0, 1)$。 $\blacksquare$
 
-### 19.4.3 Cramér 大偏差原理与指数倾移
+### 19.1.3 Cramér 大偏差原理与指数倾移
 
 中心极限定理仅刻画 $S_n - n\mu = O(\sqrt{n})$ 的典型涨落。若询问经验均值 $\bar{X}_n = S_n / n$ 偏离均值 $\mu$ 达 $O(1)$ 常数距离的罕见尾概率 $\mathbb{P}(\bar{X}_n \ge a)$（$a > \mu$），其衰减速度由对数矩母函数
 
@@ -215,7 +215,7 @@ $$
 > [!NOTE] 定义 19.8（不变 $\sigma$-代数与遍历性）
 > 集合 $A \in \mathcal{B}$ 称为 **$T$-不变集**，若 $T^{-1}A = A$（全体不变集构成子 $\sigma$-代数 $\mathcal{I} \subseteq \mathcal{B}$）。称保测系统 $(X, \mathcal{B}, \mu, T)$ 是**遍历的（ergodic）**，若任意不变集 $A \in \mathcal{I}$ 皆满足 $\mu(A) = 0$ 或 $\mu(A) = 1$（等价地，任何 $T$-不变可测函数 $f \circ T = f$ 几乎处处为常数）。
 
-遍历性是动力系统的“不可约性”：系统无法拆成两块互不往来的正测度相空间。呼应第 14 章的光滑动力系统，圆周 $\mathbb{T} = \mathbb{R}/\mathbb{Z}$ 上的**无理旋转** $T_\alpha(x) = (x + \alpha) \bmod 1$（$\alpha \notin \mathbb{Q}$）与二维环面 $\mathbb{T}^2$ 上的双曲 **Arnold 猫映射** $T(x,y) = (2x+y, x+y) \bmod 1$ 均为经典遍历系统；前者仅遍历而不混合，后者则具备指数级强混合性（见习题第 19 章.4 与第 19 章.6）。
+遍历性是动力系统的“不可约性”：系统无法拆成两块互不往来的正测度相空间。呼应第 14 章的光滑动力系统，圆周 $\mathbb{T} = \mathbb{R}/\mathbb{Z}$ 上的**无理旋转** $T_\alpha(x) = (x + \alpha) \bmod 1$（$\alpha \notin \mathbb{Q}$）与二维环面 $\mathbb{T}^2$ 上的双曲 **Arnold 猫映射** $T(x,y) = (2x+y, x+y) \bmod 1$ 均为经典遍历系统；前者仅遍历而不混合，后者则具备指数级强混合性（见习题 19.4 与 19.6）。
 
 记第 $n$ 阶 Birkhoff 时间平均算子 $A_n f(x) \coloneqq \frac{1}{n}\sum_{k=0}^{n-1} f(T^k x)$。我们先在 Hilbert 空间中用第 12 章的正交分解建立 $L^2$ 均方遍历定理，再借助极大遍历引理证明逐点收敛。
 
@@ -291,7 +291,7 @@ $$
 
 ## 19.3 Markov 转移半群、Feller 生成元与 Lévy–Khintchine 分解
 
-### 19.4.4 Markov 过程与 Feller 半群生成元
+### 19.3.1 Markov 过程与 Feller 半群生成元
 
 设 $(E, \mathcal{E})$ 为局部紧可分度量状态空间（如 $\mathbb{R}^d$ 或离散可数集）。称过程 $(X_t)_{t \in I}$ 具有 **Markov 性**，若未来仅依赖当下而与过去路径无关：对一切 $s \le t$ 与有界可测函数 $f$，存在转移核 $P_{s,t}(x, \mathrm{d} y)$ 使 $\mathbb{E}[f(X_t) \mid \sigma(X_u : u \le s)] = \int_E f(y)\,P_{s,t}(X_s, \mathrm{d} y)$。在时间齐次情形，$P_t f(x) \coloneqq \mathbb{E}^x[f(X_t)]$ 定义了一族线性算子 $(P_t)_{t \ge 0}$，满足 **Chapman–Kolmogorov 半群方程**
 
@@ -308,11 +308,11 @@ $$
 >
 >   其对应 Kolmogorov 后向演化方程 $\frac{\mathrm{d}}{\mathrm{d} t} P_t f = \mathcal{L} P_t f = P_t \mathcal{L} f$。
 
-直接调用第 16 章的 **Hille–Yosida 算子半群定理**，我们立得 Feller 生成元的完整刻画（Hille–Yosida–Ray 定理）：稠定线性算子 $(\mathcal{L}, D(\mathcal{L}))$ 生成唯一 Feller 半群，当且仅当它满足**正极大值原理**（若 $f \in D(\mathcal{L})$ 在 $x_0$ 达到非负全局最大值，则 $\mathcal{L} f(x_0) \le 0$——此即 $C_0(E)$ 中的耗散性条件）且对某 $\lambda > 0$ 有值域满射 $\operatorname{im}(\lambda I - \mathcal{L}) = C_0(E)$。表定义 19.12 汇总了贯穿后文的核心 Markov 生成元谱系：
+直接调用第 16 章的 **Hille–Yosida 算子半群定理**，我们立得 Feller 生成元的完整刻画（Hille–Yosida–Ray 定理）：稠定线性算子 $(\mathcal{L}, D(\mathcal{L}))$ 生成唯一 Feller 半群，当且仅当它满足**正极大值原理**（若 $f \in D(\mathcal{L})$ 在 $x_0$ 达到非负全局最大值，则 $\mathcal{L} f(x_0) \le 0$——此即 $C_0(E)$ 中的耗散性条件）且对某 $\lambda > 0$ 有值域满射 $\operatorname{im}(\lambda I - \mathcal{L}) = C_0(E)$。表 19.1 汇总了贯穿后文的核心 Markov 生成元谱系：
 
   
   
-**表：四类典型 Markov 过程与 Feller 无穷小生成元对照**
+**表 19.1：四类典型 Markov 过程与 Feller 无穷小生成元对照**
 
   
   
@@ -325,7 +325,7 @@ $$
 
   
 
-### 19.4.5 Poisson 过程与 Lévy–Khintchine 结构分解
+### 19.3.2 Poisson 过程与 Lévy–Khintchine 结构分解
 
 一类最具空间平移对称性的连续时间 Markov 过程是 **Lévy 过程**：随机过程 $(X_t)_{t \ge 0}$ 满足 $X_0 = 0$、**独立增量**（$X_t - X_s \perp \sigma(X_u : u \le s)$）、**平稳增量**（$X_t - X_s \stackrel{d}{=} X_{t-s}$）以及**随机连续性**（$\forall \varepsilon > 0,\, \lim_{h\to 0}\mathbb{P}(|X_{t+h}-X_t| > \varepsilon) = 0$），取右连左极（càdlàg）修正。最基础的纯跳跃原型是速率为 $\lambda > 0$ 的 **Poisson 过程** $N_t$（增量 $N_t - N_s \sim \mathrm{Pois}(\lambda(t-s))$，跳跃间隔 i.i.d. $\mathrm{Exp}(\lambda)$）与**复合 Poisson 过程** $X_t = \sum_{k=1}^{N_t} Y_k$（跳跃幅度 $Y_k \stackrel{\text{i.i.d.}}{\sim} \mu_Y$ 独立于 $N$）。按条件期望直接算出复合 Poisson 过程的特征函数：
 
@@ -339,8 +339,7 @@ $$
 > 若实值过程 $(X_t)_{t \ge 0}$ 为 Lévy 过程，则其特征函数具有形式 $\mathbb{E}[e^{iu X_t}] = e^{t \psi(u)}$（$t \ge 0,\, u \in \mathbb{R}$），其中**特征指数** $\psi(u)$ 由三元组 $(b, \sigma^2, \nu)$ 唯一确定：
 >
 > $$
->
->     \psi(u) = i b u - \frac{1}{2}\sigma^2 u^2 + \int_{\mathbb{R} \setminus \{0\}} \Bigl(e^{iuy} - 1 - i u y\,\mathbf{1}_{|y| < 1}\Bigr)\,\nu(\mathrm{d} y).
+> \psi(u) = i b u - \frac{1}{2}\sigma^2 u^2 + \int_{\mathbb{R} \setminus \{0\}} \Bigl(e^{iuy} - 1 - i u y\,\mathbf{1}_{|y| < 1}\Bigr)\,\nu(\mathrm{d} y). \tag{19.1}
 > $$
 >
 >   此处 $b \in \mathbb{R}$ 为漂移系数，$\sigma^2 \ge 0$ 为高斯扩散方差，而 **Lévy 跳跃测度** $\nu$ 是 $\mathbb{R} \setminus \{0\}$ 上的 Borel 测度，满足可积性条件
@@ -351,7 +350,7 @@ $$
 >
 >   反之，对任意满足上述条件的三元组 $(b, \sigma^2, \nu)$，存在（依分布）唯一的实值 Lévy 过程，使其特征函数满足 $\mathbb{E}[e^{iu X_t}] = e^{t\psi(u)}$。
 
- **结构解读（Lévy–It\^o 路径分解与拟微分生成元）**：公式 (定理 19.13) 的三项在轨道层面对应四块独立叠加：确定性漂移 $bt$、连续高斯布朗运动 $\sigma B_t$（见第 21 章）、大跳（$|y| \ge 1$，因 $\nu(|y|\ge 1) < \infty$ 构成有限活动复合 Poisson 过程），以及无穷多小跳（$|y| < 1$，需减去漂移补偿项 $iuy\,\mathbf{1}_{|y|<1}$ 借 $e^{iuy}-1-iuy = O(y^2)$ 保证积分收敛为纯跳跃 $L^2$ 鞅）。在 Fourier 侧，该 Lévy 过程的 Feller 生成元在 Schwartz 函数 $f \in \mathcal{S}(\mathbb{R})$ 上恰是第 18 章的常系数拟微分算子
+ **结构解读（Lévy–It\^o 路径分解与拟微分生成元）**：公式 (19.1) 的三项在轨道层面对应四块独立叠加：确定性漂移 $bt$、连续高斯布朗运动 $\sigma B_t$（见第 21 章）、大跳（$|y| \ge 1$，因 $\nu(|y|\ge 1) < \infty$ 构成有限活动复合 Poisson 过程），以及无穷多小跳（$|y| < 1$，需减去漂移补偿项 $iuy\,\mathbf{1}_{|y|<1}$ 借 $e^{iuy}-1-iuy = O(y^2)$ 保证积分收敛为纯跳跃 $L^2$ 鞅）。在 Fourier 侧，该 Lévy 过程的 Feller 生成元在 Schwartz 函数 $f \in \mathcal{S}(\mathbb{R})$ 上恰是第 18 章的常系数拟微分算子
 
 $$
 (\mathcal{L} f)(x) = \int_\mathbb{R} \psi(2\pi\xi)\,\widehat{f}(\xi)\,e^{2\pi i x \xi}\,\mathrm{d}\xi.
@@ -451,7 +450,7 @@ $$
 2. **19.2** **[基础]**
     设标准 Cauchy 随机变量 $X$ 具有密度 $f(x) = \frac{1}{\pi(1 + x^2)}$（$x \in \mathbb{R}$）。利用第 7 章留数定理（或 Fourier 逆转）验证其特征函数为 $\varphi_X(t) = e^{-|t|}$，并由此证明：若 $X_1, \dots, X_n$ 为独立标准 Cauchy 变量，则样本均值 $\bar{X}_n = \frac{1}{n}\sum_{k=1}^n X_k$ 与 $X_1$ 同分布（故弱/强大数定律均失效）。
 3. **19.3** **[进阶]**
-    显式计算下列两个分布的 Cramér 速率函数 $I(a) = \sup_{\theta \in \mathbb{R}}(\theta a - \Lambda(\theta))$：(a) $\mathrm{Exp}(1)$（$a > 0$）；(b) $\mathrm{Bernoulli}(p)$（$p \in (0, 1),\, a \in (0, 1)$），并指出后者恰等于二元相对熵 $D_{\mathrm{KL}}(\mathrm{Ber}(a) \,\|\, \mathrm{Ber}(p))$。最后证明对一般满足 $\Lambda$ 光滑且方差 $\sigma^2 > 0$ 的分布，在均值处必有 $I(\mu) = I'(\mu) = 0$ 与 $I''(\mu) = 1/\sigma^2$（阐释 LDP 速率函数在局部如何退化为 CLT 高斯二次指数）。
+    显式计算下列两个分布的 Cramér 速率函数 $I(a) = \sup_{\theta \in \mathbb{R}}(\theta a - \Lambda(\theta))$：(a) $\mathrm{Exp}(1)$（$a > 0$）；(b) $\mathrm{Bernoulli}(p)$（$p \in (0, 1),\, a \in (0, 1)$），并指出后者恰等于二元相对熵 $D_{\mathrm{KL}}(\mathrm{Ber}(a) \,\|\, \mathrm{Ber}(p))$（信息论中的 KL 散度与信息散度不等式分别见卷五·第 18 章与卷六·第 19 章）。最后证明对一般满足 $\Lambda$ 光滑且方差 $\sigma^2 > 0$ 的分布，在均值处必有 $I(\mu) = I'(\mu) = 0$ 与 $I''(\mu) = 1/\sigma^2$（阐释 LDP 速率函数在局部如何退化为 CLT 高斯二次指数）。
 4. **19.4** **[进阶]**
     设 $\alpha \in \mathbb{R} \setminus \mathbb{Q}$，考察单位圆周 $\mathbb{T} = \mathbb{R}/\mathbb{Z}$ 配 Lebesgue 测度 $\mu$ 上的无理旋转 $T_\alpha(x) = (x + \alpha) \bmod 1$。(a) 利用 $L^2(\mathbb{T})$ 的 Fourier 展开证明 $T_\alpha$ 遍历；(b) 证明 $T_\alpha$ **并非强混合**（即存在可测集 $A$ 使 $\mu(A \cap T_\alpha^{-n} A)$ 不收敛于 $\mu(A)^2$，提示：取一列满足 $n_k \alpha \bmod 1 \to 0$ 的子列）。
 5. **19.5** **[挑战]**

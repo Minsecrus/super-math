@@ -26,8 +26,8 @@
 
 ### 三、记号与交换图约定
 
-- **范畴记号**：一般范畴记为花体 $\mathcal{C}, \mathcal{D}, \mathcal{E}$；常见具体范畴记为粗体，如 $\mathbf{Set}, \mathbf{Pos}, \mathbf{Grp}, \Vect_k, \mathbf{Top}, \mathbf{Hask}$。
-- **态射集**：从对象 $A$ 到 $B$ 的态射集记作 $\mathcal{C}(A, B)$ 或 $\Hom_{\mathcal{C}}(A, B)$，恒等态射记作 $\id_A$。
+- **范畴记号**：一般范畴记为花体 $\mathcal{C}, \mathcal{D}, \mathcal{E}$；常见具体范畴记为粗体，如 $\mathbf{Set}, \mathbf{Pos}, \mathbf{Grp}, \mathbf{Vect}_k, \mathbf{Top}, \mathbf{Hask}$。
+- **态射集**：从对象 $A$ 到 $B$ 的态射集记作 $\mathcal{C}(A, B)$ 或 $\operatorname{Hom}_{\mathcal{C}}(A, B)$，恒等态射记作 $\mathrm{id}_A$。
 - **复合方向**：默认采用与函数一致的**自右向左**复合 $g \circ f : A \to C$（$f : A \to B,\; g : B \to C$）；讨论编程流水线时偶用自左向右记号 $f \mathbin{;} g$ 并明确说明。
 - **交换图**：图中任意起止点间的不同有向路径复合结果完全相等；虚线箭头 $\dashrightarrow$ 惯例表示由泛性质保证存在（通常唯一）的诱导态射。
 
@@ -38,7 +38,7 @@
 | $\mathbf{Set}$ | 集合 | 函数 |
 | $\mathbf{Pos} / \mathbf{Preord}$ | 偏序集 / 预序集（或单个元素） | 保序映射（或偏序关系 $\le$） |
 | $\mathbf{Mon} / \mathbf{Grp}$ | 幺半群 / 群（或单对象 $BM, BG$） | 同态（或群元） |
-| $\Vect_k$ | 域 $k$ 上向量空间 | $k$-线性映射 |
+| $\mathbf{Vect}_k$ | 域 $k$ 上向量空间 | $k$-线性映射 |
 | $\mathbf{Top} / \mathbf{Met}$ | 拓扑空间 / 度量空间 | 连续映射 / 非扩张映射 |
 | $\mathbf{Hask} / \mathbf{Type}$ | 程序数据类型 | 纯函数 / 类型推导项 |
 

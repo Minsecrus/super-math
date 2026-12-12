@@ -83,13 +83,12 @@ $$
 > 设 $R$ 为交换环，$A$ 为环。以下两类资料之间有互逆的一一对应：(i) 像含于 $A$ 的中心的环同态 $\varphi : R \to A$；(ii) 加法群 $A$ 上的 $R$-模结构 $\bullet$，满足对一切 $r \in R$、$a, b \in A$，
 >
 > $$
->
->     (r \bullet a)\,b = r \bullet (ab) = a\,(r \bullet b).
+> (r \bullet a)\,b = r \bullet (ab) = a\,(r \bullet b). \tag{20.1}
 > $$
 >
 >   对应为 $\varphi \mapsto \bigl(r \bullet a = \varphi(r)\,a\bigr)$ 与 $\bullet \mapsto \bigl(\varphi(r) = r \bullet 1\bigr)$。
 
-**证明.** 由 (i) 定义 $r \bullet a = \varphi(r)\,a$：模公理来自 $\varphi$ 保持加法、乘法与幺元以及 $A$ 中的分配律；$(r \bullet a)b = \varphi(r)ab = r \bullet (ab)$，又因 $\varphi(r)$ 居中，$a(r \bullet b) = a\varphi(r)b = \varphi(r)ab$，故 (命题 20.9) 成立。反之，由 (ii) 定义 $\varphi(r) = r \bullet 1$。$\varphi$ 保持加法与幺元由模公理得出；在 (命题 20.9) 的第一个等号中取 $a = 1$，得 $(r \bullet 1)\,b = r \bullet b$，再令 $b = s \bullet 1$，得
+**证明.** 由 (i) 定义 $r \bullet a = \varphi(r)\,a$：模公理来自 $\varphi$ 保持加法、乘法与幺元以及 $A$ 中的分配律；$(r \bullet a)b = \varphi(r)ab = r \bullet (ab)$，又因 $\varphi(r)$ 居中，$a(r \bullet b) = a\varphi(r)b = \varphi(r)ab$，故 (20.1) 成立。反之，由 (ii) 定义 $\varphi(r) = r \bullet 1$。$\varphi$ 保持加法与幺元由模公理得出；在 (20.1) 的第一个等号中取 $a = 1$，得 $(r \bullet 1)\,b = r \bullet b$，再令 $b = s \bullet 1$，得
   
 $$
 \varphi(r)\varphi(s) = (r \bullet 1)(s \bullet 1) = r \bullet (s \bullet 1) = (rs) \bullet 1 = \varphi(rs).
@@ -97,7 +96,7 @@ $$
 
   对任意 $a$，$\varphi(r)a = (r \bullet 1)a = r \bullet a$，而 $a\varphi(r) = a(r \bullet 1) = r \bullet (a \cdot 1) = r \bullet a$，所以 $\varphi(r)$ 居中，且由 $\varphi$ 还原出的模结构正是 $\bullet$。从 $\varphi$ 出发构造的模结构给出 $r \bullet 1 = \varphi(r)$，两个构造互逆。 $\blacksquare$
 
-条件 (命题 20.9) 的两个等号在 Mathlib 中分别记为 `IsScalarTower R A A` 与 `SMulCommClass R A A`（第第 20.2.3 节 小节）。`Algebra` 类同时存储标量乘法与结构映射，而不是由后者定义前者，原因见第第 20.2.2 节 小节。
+条件 (20.1) 的两个等号在 Mathlib 中分别记为 `IsScalarTower R A A` 与 `SMulCommClass R A A`（第 20.2.3 小节）。`Algebra` 类同时存储标量乘法与结构映射，而不是由后者定义前者，原因见第 20.2.2 小节。
 
 ### 20.1.4 打包方式、`extends` 与 Lawvere 代数理论
 
@@ -182,7 +181,7 @@ Mathlib 按此原则作为字段存储的导出数据包括：幺半群的幂 `n
 > [!NOTE] 定义 20.20（标量作用类）
 > `SMul` $M\ \alpha$ 的数据是作用 $M \to \alpha \to \alpha$，记作 $m \bullet a$（即 `HSMul.hSMul m a`）。设 $M$ 作用于 $N$ 与 $\alpha$，$N$ 作用于 $\alpha$。**标量塔**（scalar tower）条件 `IsScalarTower` $M\ N\ \alpha$ 是 $(m \bullet n) \bullet a = m \bullet (n \bullet a)$；**作用交换**（commuting actions）条件 `SMulCommClass` $M\ N\ \alpha$ 是 $m \bullet (n \bullet a) = n \bullet (m \bullet a)$。二者都是命题型混入类。
 
-典型实例：${\mathbb{N}}$ 与 ${\mathbb{Z}}$ 经倍数作用于任何环 $R$，满足 `IsScalarTower` ${\mathbb{N}}\ R\ R$；$R$-代数 $A$ 满足 `IsScalarTower R A A` 与 `SMulCommClass R A A`，即 (命题 20.9)；$(R, S)$-双模 $M$ 满足 `SMulCommClass` $R\ S^{\mathrm{op}}\ M$（右作用写成反环的左作用）。域的塔 $k \subseteq K \subseteq L$ 写作 `[Algebra k K] [Algebra K L] [Algebra k L] [IsScalarTower k K L]`：三个代数结构各由实例搜索找到，混入类只记录它们相容。第 7 章的塔律与 Galois 对应在形式化时正是这样表述的。
+典型实例：${\mathbb{N}}$ 与 ${\mathbb{Z}}$ 经倍数作用于任何环 $R$，满足 `IsScalarTower` ${\mathbb{N}}\ R\ R$；$R$-代数 $A$ 满足 `IsScalarTower R A A` 与 `SMulCommClass R A A`，即 (20.1)；$(R, S)$-双模 $M$ 满足 `SMulCommClass` $R\ S^{\mathrm{op}}\ M$（右作用写成反环的左作用）。域的塔 $k \subseteq K \subseteq L$ 写作 `[Algebra k K] [Algebra K L] [Algebra k L] [IsScalarTower k K L]`：三个代数结构各由实例搜索找到，混入类只记录它们相容。第 7 章的塔律与 Galois 对应在形式化时正是这样表述的。
 
 > [!IMPORTANT] 命题 20.21（标量塔与结构映射的复合）
 > 设 $R, S$ 为交换环，$A$ 为环，$S$ 是 $R$-代数，$A$ 既是 $S$-代数又是 $R$-代数，结构映射分别为 $\varphi_{RS}$、$\varphi_{SA}$、$\varphi_{RA}$。则标量塔条件 $(r \bullet s) \bullet a = r \bullet (s \bullet a)$（对一切 $r, s, a$）成立，当且仅当 $\varphi_{RA} = \varphi_{SA} \circ \varphi_{RS}$。
@@ -238,7 +237,7 @@ $$
 
 由系数与指数的唯一性，稀疏 Horner 形式唯一，因此可以作为范式；求值只需 $m$ 次乘法（另加乘方），加法与乘法可以在这种形式上递归实现。例如 $x^4 + 4x^3 + 6x^2 + 3x + 1 = 1 + x\bigl(3 + x(6 + x(4 + x))\bigr)$。Mathlib 4 的 `ring` 使用类似的稀疏表示：表达式化为单项式之和，每个单项式是数字系数（在半环中为自然数，在环中为整数，在除环中为有理数）与原子之幂的乘积，原子与次数按固定次序排列；指数本身可以含变量，所以 $2 \cdot 2^n = 2^{n+1}$ 这类陈述也在其范围内。它在一切交换半环中工作，在域中把原子的逆当作新的原子。
 
-策略程序本身不在可信核心之内，可信的只是内核对最终证明项的检查。把范式计算变成证明有两种架构。**反射**（reflection）：在逻辑内部定义表达式的归纳类型 $\mathrm{Expr}$、求值函数 $\mathrm{eval}_\rho$ 与规范化函数 $\mathrm{norm}$，并一次性证明可靠性定理 $\mathrm{eval}_\rho(e) = \mathrm{eval}_\rho(\mathrm{norm}(e))$；证明 $\mathrm{eval}_\rho(e_1) = \mathrm{eval}_\rho(e_2)$ 时，元程序只需把目标两侧翻译为 $e_1, e_2$，剩下的“$\mathrm{norm}(e_1)$ 与 $\mathrm{norm}(e_2)$ 相同”由内核计算验证。证明项与表达式同阶，代价转移到内核的归约。**产生证明的规范化**（proof-producing normalization）：元程序在元层面做规范化，同时为每一步合并、排序、展开构造引理实例，拼成完整的证明项；Mathlib 4 的 `ring` 属于此类。两种架构的共同点是计算由不可信的程序完成，正确性只依赖内核检查，这是第第 20.3.3 节 小节“不可信搜索、可信检查”模式的最简单情形。
+策略程序本身不在可信核心之内，可信的只是内核对最终证明项的检查。把范式计算变成证明有两种架构。**反射**（reflection）：在逻辑内部定义表达式的归纳类型 $\mathrm{Expr}$、求值函数 $\mathrm{eval}_\rho$ 与规范化函数 $\mathrm{norm}$，并一次性证明可靠性定理 $\mathrm{eval}_\rho(e) = \mathrm{eval}_\rho(\mathrm{norm}(e))$；证明 $\mathrm{eval}_\rho(e_1) = \mathrm{eval}_\rho(e_2)$ 时，元程序只需把目标两侧翻译为 $e_1, e_2$，剩下的“$\mathrm{norm}(e_1)$ 与 $\mathrm{norm}(e_2)$ 相同”由内核计算验证。证明项与表达式同阶，代价转移到内核的归约。**产生证明的规范化**（proof-producing normalization）：元程序在元层面做规范化，同时为每一步合并、排序、展开构造引理实例，拼成完整的证明项；Mathlib 4 的 `ring` 属于此类。两种架构的共同点是计算由不可信的程序完成，正确性只依赖内核检查，这是第 20.3.3 小节“不可信搜索、可信检查”模式的最简单情形。
 
 ### 20.3.2 `abel`、`noncomm_ring` 与 `group`
 

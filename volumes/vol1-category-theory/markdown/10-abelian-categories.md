@@ -1,7 +1,7 @@
 # 第 10 章 阿贝尔范畴与同调代数导引
 
 > [!TIP] 为什么需要阿贝尔范畴？“构造与检验”的抽象框架
-> 在前九章中，我们建立了一套适用于几乎所有数学宇宙的通用语言——极限、伴随、单子与 Kan 扩张。然而，当你真正走入代数拓扑、代数几何与交换代数的核心腹地时，会反复遭遇一种特殊的线性与“抵消”世界：在阿贝尔群 $\mathbf{Ab}$、环 $R$ 上的左模 $\Mod_R$、向量空间 $\Vect_k$ 以及拓扑空间上的阿贝尔群层 $\Sh_{\mathbf{Ab}}(X)$ 中，态射可以**相加与相减**，并且每一个态射都有精确的**核（kernel）**与**余核（cokernel）**。
+> 在前九章中，我们建立了一套适用于几乎所有数学宇宙的通用语言——极限、伴随、单子与 Kan 扩张。然而，当你真正走入代数拓扑、代数几何与交换代数的核心腹地时，会反复遭遇一种特殊的线性与“抵消”世界：在阿贝尔群 $\mathbf{Ab}$、环 $R$ 上的左模 $\mathbf{Mod}_R$、向量空间 $\mathbf{Vect}_k$ 以及拓扑空间上的阿贝尔群层 $\mathbf{Sh}_{\mathbf{Ab}}(X)$ 中，态射可以**相加与相减**，并且每一个态射都有精确的**核（kernel）**与**余核（cokernel）**。
 >
 >   理解同调代数有一个极为精妙的“构造与检验”心智模型：给定两个代数结构之间的同态 $\varphi : X \to Y$，我们可以从双重角度看待它——其像 $\operatorname{im}(\varphi) \subseteq Y$ 代表“$\varphi$ 能够**构造**出的元素”，而其核 $\operatorname{ker}(\varphi) \subseteq X$ 则代表“能够通过 $\varphi(x)=0$ 这一**检验**的元素”。例如在序列
 >
@@ -19,10 +19,10 @@
 要让态射可以“相减”并谈论“零态射”，第一步是将态射集从普通集合升级为阿贝尔群。用第 13 章将系统介绍的语言来说，这就是在 $(\mathbf{Ab}, \otimes_\mathbb{Z}, \mathbb{Z})$ 上做**丰富化（enrichment）**。
 
 > [!NOTE] 定义 10.1（预加性范畴与加性函子）
-> 称一个局部小范畴 $\mathcal{A}$ 为**预加性范畴（preadditive category，又称 $\mathbf{Ab}$-丰富范畴）**，如果对任意一对对象 $x, y \in \operatorname{Ob}(\mathcal{A})$，态射集 $\Hom_{\mathcal{A}}(x, y)$ 都赋予了一个阿贝尔群结构（加法记为 $+$，单位元记为零态射 $0_{x,y}$），并且态射的复合映射
+> 称一个局部小范畴 $\mathcal{A}$ 为**预加性范畴（preadditive category，又称 $\mathbf{Ab}$-丰富范畴）**，如果对任意一对对象 $x, y \in \operatorname{Ob}(\mathcal{A})$，态射集 $\operatorname{Hom}_{\mathcal{A}}(x, y)$ 都赋予了一个阿贝尔群结构（加法记为 $+$，单位元记为零态射 $0_{x,y}$），并且态射的复合映射
 >
 > $$
-> \circ : \Hom_{\mathcal{A}}(y, z) \times \Hom_{\mathcal{A}}(x, y) \longrightarrow \Hom_{\mathcal{A}}(x, z)
+> \circ : \operatorname{Hom}_{\mathcal{A}}(y, z) \times \operatorname{Hom}_{\mathcal{A}}(x, y) \longrightarrow \operatorname{Hom}_{\mathcal{A}}(x, z)
 > $$
 >
 >   是**双线性（bilinear）**的，即对任意可复合态射均满足左右分配律：
@@ -32,7 +32,7 @@
 >     g \circ (f_1 + f_2) = g \circ f_1 + g \circ f_2.
 > $$
 >
->   设 $\mathcal{A}, \mathcal{B}$ 为预加性范畴。称函子 $F : \mathcal{A} \to \mathcal{B}$ 为**加性函子（additive functor）**，如果对所有对象 $x, y \in \operatorname{Ob}(\mathcal{A})$，诱导映射 $F : \Hom_{\mathcal{A}}(x, y) \to \Hom_{\mathcal{B}}(F(x), F(y))$ 都是阿贝尔群同态，即 $F(f + g) = F(f) + F(g)$。
+>   设 $\mathcal{A}, \mathcal{B}$ 为预加性范畴。称函子 $F : \mathcal{A} \to \mathcal{B}$ 为**加性函子（additive functor）**，如果对所有对象 $x, y \in \operatorname{Ob}(\mathcal{A})$，诱导映射 $F : \operatorname{Hom}_{\mathcal{A}}(x, y) \to \operatorname{Hom}_{\mathcal{B}}(F(x), F(y))$ 都是阿贝尔群同态，即 $F(f + g) = F(f) + F(g)$。
 
 由双线性性立刻推知，零态射在复合下具有吸收律：$0 \circ f = 0$ 且 $g \circ 0 = 0$。更加奇妙的是，在预加性范畴中，始对象与终对象自动合二为一。
 
@@ -41,19 +41,19 @@
 >
 > 1. $x$ 是 $\mathcal{A}$ 的始对象；
 > 2. $x$ 是 $\mathcal{A}$ 的终对象；
-> 3. 在阿贝尔群 $\Hom_{\mathcal{A}}(x, x)$ 中有 $\id_x = 0$。
+> 3. 在阿贝尔群 $\operatorname{Hom}_{\mathcal{A}}(x, x)$ 中有 $\mathrm{id}_x = 0$。
 >
 >   满足上述等价条件的对象称为**零对象（zero object）**，记作 $0$。此时，态射 $\alpha : y \to z$ 等于零态射 $0_{y,z}$，当且仅当 $\alpha$ 通过 $0$ 分解（即 $\alpha = (0 \to z) \circ (y \to 0)$）。
 
-**证明.** 若 (1) 或 (2) 成立，则 $\Hom_{\mathcal{A}}(x, x)$ 是只含唯一元素的平凡阿贝尔群，因此其中的恒等态射 $\id_x$ 必与零元 $0$ 重合，故 (3) 成立。
+**证明.** 若 (1) 或 (2) 成立，则 $\operatorname{Hom}_{\mathcal{A}}(x, x)$ 是只含唯一元素的平凡阿贝尔群，因此其中的恒等态射 $\mathrm{id}_x$ 必与零元 $0$ 重合，故 (3) 成立。
 
-  反之，假设 $\id_x = 0 \in \Hom_{\mathcal{A}}(x, x)$。任取对象 $y \in \operatorname{Ob}(\mathcal{A})$ 及任意态射 $f \in \Hom_{\mathcal{A}}(x, y)$，利用复合的双线性性可得
+  反之，假设 $\mathrm{id}_x = 0 \in \operatorname{Hom}_{\mathcal{A}}(x, x)$。任取对象 $y \in \operatorname{Ob}(\mathcal{A})$ 及任意态射 $f \in \operatorname{Hom}_{\mathcal{A}}(x, y)$，利用复合的双线性性可得
   
 $$
-f = f \circ \id_x = f \circ 0 = 0,
+f = f \circ \mathrm{id}_x = f \circ 0 = 0,
 $$
 
-  这说明 $\Hom_{\mathcal{A}}(x, y) = \{0\}$ 为单点集，故 $x$ 是始对象。同理对任意 $g \in \Hom_{\mathcal{A}}(y, x)$ 有 $g = \id_x \circ g = 0 \circ g = 0$，故 $x$ 也是终对象。最后，若 $\alpha$ 通过 $0$ 分解，则 $\alpha = u \circ v$ 且 $v \in \Hom_{\mathcal{A}}(y, 0) = \{0\}$，故 $\alpha = u \circ 0 = 0$；反之，零态射总等于唯一分解 $y \to 0 \to z$。 $\blacksquare$
+  这说明 $\operatorname{Hom}_{\mathcal{A}}(x, y) = \{0\}$ 为单点集，故 $x$ 是始对象。同理对任意 $g \in \operatorname{Hom}_{\mathcal{A}}(y, x)$ 有 $g = \mathrm{id}_x \circ g = 0 \circ g = 0$，故 $x$ 也是终对象。最后，若 $\alpha$ 通过 $0$ 分解，则 $\alpha = u \circ v$ 且 $v \in \operatorname{Hom}_{\mathcal{A}}(y, 0) = \{0\}$，故 $\alpha = u \circ 0 = 0$；反之，零态射总等于唯一分解 $y \to 0 \to z$。 $\blacksquare$
 
 线性代数告诉我们：有限个向量空间的直积与直和是同构的。在预加性范畴中，这一现象并非偶然，而是双线性加法的必然逻辑推论！
 
@@ -63,10 +63,10 @@ $$
 >   更进一步，对象 $z$ 连同四个态射 $i : x \to z$、$j : y \to z$、$p : z \to x$、$q : z \to y$ 构成 $x \oplus y$，当且仅当满足下列五条**双积等式**：
 >
 > $$
-> p \circ i = \id_x, \quad q \circ j = \id_y, \quad p \circ j = 0, \quad q \circ i = 0, \quad i \circ p + j \circ q = \id_z.
+> p \circ i = \mathrm{id}_x, \quad q \circ j = \mathrm{id}_y, \quad p \circ j = 0, \quad q \circ i = 0, \quad i \circ p + j \circ q = \mathrm{id}_z.
 > $$
 
-**证明.** 假设积 $(z = x \times y, p : z \to x, q : z \to y)$ 存在。利用积的泛性质，分别由态射对 $(\id_x, 0)$ 和 $(0, \id_y)$ 诱导唯一态射 $i : x \to z$ 与 $j : y \to z$，使其满足如下交换关系（对角复合均为零）：
+**证明.** 假设积 $(z = x \times y, p : z \to x, q : z \to y)$ 存在。利用积的泛性质，分别由态射对 $(\mathrm{id}_x, 0)$ 和 $(0, \mathrm{id}_y)$ 诱导唯一态射 $i : x \to z$ 与 $j : y \to z$，使其满足如下交换关系（对角复合均为零）：
   
 ```mermaid
 flowchart LR
@@ -75,26 +75,26 @@ flowchart LR
     n1_1["z"]
     n2_0["y"]
     n2_2["y"]
-    n0_0 -->|"\id_x"| n0_2
+    n0_0 -->|"id_x"| n0_2
     n0_0 -->|"i"| n1_1
     n1_1 -->|"p"| n0_2
     n1_1 -->|"q"| n2_2
-    n2_0 -->|"\id_y"| n2_2
+    n2_0 -->|"id_y"| n2_2
     n2_0 -->|"j"| n1_1
 ```
 
-  即 $p \circ i = \id_x$，$q \circ i = 0$，$p \circ j = 0$，$q \circ j = \id_y$。考察态射 $e = i \circ p + j \circ q : z \to z$，由分配律计算其与投影的复合：
+  即 $p \circ i = \mathrm{id}_x$，$q \circ i = 0$，$p \circ j = 0$，$q \circ j = \mathrm{id}_y$。考察态射 $e = i \circ p + j \circ q : z \to z$，由分配律计算其与投影的复合：
   
 $$
-p \circ (i \circ p + j \circ q) = (p \circ i) \circ p + (p \circ j) \circ q = \id_x \circ p + 0 = p = p \circ \id_z,
+p \circ (i \circ p + j \circ q) = (p \circ i) \circ p + (p \circ j) \circ q = \mathrm{id}_x \circ p + 0 = p = p \circ \mathrm{id}_z,
 $$
 
-  同理 $q \circ (i \circ p + j \circ q) = q = q \circ \id_z$。由积的泛性质中的唯一性立得 $i \circ p + j \circ q = \id_z$。
+  同理 $q \circ (i \circ p + j \circ q) = q = q \circ \mathrm{id}_z$。由积的泛性质中的唯一性立得 $i \circ p + j \circ q = \mathrm{id}_z$。
 
   现在验证 $(z, i, j)$ 满足余积的泛性质：给定任意对象 $w$ 及态射 $a : x \to w$、$b : y \to w$，构造 $h = a \circ p + b \circ q : z \to w$。立刻验证 $h \circ i = a \circ p \circ i + b \circ q \circ i = a$ 及 $h \circ j = b$。反之，若任意 $h' : z \to w$ 满足 $h' \circ i = a$ 与 $h' \circ j = b$，则
   
 $$
-h' = h' \circ \id_z = h' \circ (i \circ p + j \circ q) = (h' \circ i) \circ p + (h' \circ j) \circ q = a \circ p + b \circ q = h,
+h' = h' \circ \mathrm{id}_z = h' \circ (i \circ p + j \circ q) = (h' \circ i) \circ p + (h' \circ j) \circ q = a \circ p + b \circ q = h,
 $$
 
   故存在性、唯一性俱全，$z$ 同时是余积 $x \amalg y$。反之，给定满足五条等式的 $(z, i, j, p, q)$，上述同一计算即证明它既是积又是余积；而由余积出发构造积的证明完全对偶。 $\blacksquare$
@@ -113,9 +113,9 @@ $$
 
 **证明.** $(1) \Rightarrow (2), (3)$：加性函子保持五条双积等式，故将双积映为双积。
 
-  若 $(2)$ 成立，取 $A = B = 0$，由 $F(0) \oplus F(0) \cong F(0 \oplus 0) \cong F(0)$ 及米田引理可知对任意 $C$，对角映射 $\Hom_{\mathcal{B}}(F(0), C) \to \Hom_{\mathcal{B}}(F(0), C)^{\oplus 2}$ 为双射，从而 $\Hom_{\mathcal{B}}(F(0), C) = \{0\}$，即 $F(0) \cong 0$，且 $F$ 将零态射映为零态射。从而 $(2) \Leftrightarrow (3)$。
+  若 $(2)$ 成立，取 $A = B = 0$，由 $F(0) \oplus F(0) \cong F(0 \oplus 0) \cong F(0)$ 及米田引理可知对任意 $C$，对角映射 $\operatorname{Hom}_{\mathcal{B}}(F(0), C) \to \operatorname{Hom}_{\mathcal{B}}(F(0), C)^{\oplus 2}$ 为双射，从而 $\operatorname{Hom}_{\mathcal{B}}(F(0), C) = \{0\}$，即 $F(0) \cong 0$，且 $F$ 将零态射映为零态射。从而 $(2) \Leftrightarrow (3)$。
 
-  当 $(2), (3)$ 成立时，任取 $f, g : A \to B$。注意在任意加性范畴中，和态射 $f + g$ 可以纯由对角态射 $\Delta_A = (\id_A, \id_A)^T : A \to A \oplus A$、余对角态射 $\nabla_B = (\id_B, \id_B) : B \oplus B \to B$ 与分块对角态射 $f \oplus g$ 复合表示：
+  当 $(2), (3)$ 成立时，任取 $f, g : A \to B$。注意在任意加性范畴中，和态射 $f + g$ 可以纯由对角态射 $\Delta_A = (\mathrm{id}_A, \mathrm{id}_A)^T : A \to A \oplus A$、余对角态射 $\nabla_B = (\mathrm{id}_B, \mathrm{id}_B) : B \oplus B \to B$ 与分块对角态射 $f \oplus g$ 复合表示：
   
 $$
 f + g = \nabla_B \circ (f \oplus g) \circ \Delta_A : A \longrightarrow A \oplus A \longrightarrow B \oplus B \longrightarrow B.
@@ -148,7 +148,7 @@ flowchart LR
 #### 例 10.6（加性范畴与非加性范畴的对比）
 
   
-- $\mathbf{Ab}$（阿贝尔群）、$\Mod_R$（环 $R$ 上的左模）、$\Vect_k$（域 $k$ 上的向量空间）与 $\Mat_k$（自然数与 $k$-矩阵范畴）都是加性范畴；任意带单位元环 $R$ 视为单对象预加性范畴（态射集为 $R$，复合为乘法），但一般不具备非平凡直和，故未必是加性范畴。
+- $\mathbf{Ab}$（阿贝尔群）、$\mathbf{Mod}_R$（环 $R$ 上的左模）、$\mathbf{Vect}_k$（域 $k$ 上的向量空间）与 $\mathbf{Mat}_k$（自然数与 $k$-矩阵范畴）都是加性范畴；任意带单位元环 $R$ 视为单对象预加性范畴（态射集为 $R$，复合为乘法），但一般不具备非平凡直和，故未必是加性范畴。
 - $\mathbf{Grp}$（所有群）虽有零对象 $\{e\}$，但二元积 $G \times H$ 与二元余积（自由积 $G * H$）并不同构，且两个群同态之和未必是群同态，因此 $\mathbf{Grp}$ **不是**加性范畴。
 - 有限生成自由 $R$-模范畴 $\mathbf{Free}_R^{\mathrm{fg}}$ 是加性范畴，但当 $R$ 不是域时它一般缺少核或余核（例如在主理想整环 $\mathbb{Z}$ 上，虽有全部核，但映射 $\mathbb{Z} \xrightarrow{\cdot 2} \mathbb{Z}$ 的余核 $\mathbb{Z}/2\mathbb{Z}$ 不是自由模）。
 
@@ -164,7 +164,7 @@ flowchart LR
 > 3. 若核存在，定义 $f$ 的**余像（coimage）**为核态射的余核：$\operatorname{coim}(f) = \operatorname{coker}(\operatorname{ker}(f) \to x)$。
 > 4. 若余核存在，定义 $f$ 的**像（image）**为余核态射的核：$\operatorname{im}(f) = \operatorname{ker}(y \to \operatorname{coker}(f))$。
 
-注意上述定义在 $\Mod_R$ 中与经典代数完全一致：余核是自然投射 $\gamma : y \to y/f(x)$，而 $\gamma$ 的核恰好是子模嵌入 $f(x) \hookrightarrow y$；同时 $\operatorname{coim}(f) = x/\operatorname{ker}(f)$。在任何具备核、余核、像与余像的预加性范畴中，核必为单态射，余核必为满态射，而且由于复合 $\operatorname{ker}(f) \to x \xrightarrow{f} y$ 为零，泛性质诱导出唯一态射 $\operatorname{coim}(f) \to y$；又因 $\operatorname{coim}(f) \to y \to \operatorname{coker}(f)$ 在满态射 $x \to \operatorname{coim}(f)$ 后复合为零，故该态射本身为零，从而唯一分解通过 $\operatorname{im}(f) \to y$。于是我们得到如下**典范分解**：
+注意上述定义在 $\mathbf{Mod}_R$ 中与经典代数完全一致：余核是自然投射 $\gamma : y \to y/f(x)$，而 $\gamma$ 的核恰好是子模嵌入 $f(x) \hookrightarrow y$；同时 $\operatorname{coim}(f) = x/\operatorname{ker}(f)$。在任何具备核、余核、像与余像的预加性范畴中，核必为单态射，余核必为满态射，而且由于复合 $\operatorname{ker}(f) \to x \xrightarrow{f} y$ 为零，泛性质诱导出唯一态射 $\operatorname{coim}(f) \to y$；又因 $\operatorname{coim}(f) \to y \to \operatorname{coker}(f)$ 在满态射 $x \to \operatorname{coim}(f)$ 后复合为零，故该态射本身为零，从而唯一分解通过 $\operatorname{im}(f) \to y$。于是我们得到如下**典范分解**：
 
 ```mermaid
 flowchart LR
@@ -196,7 +196,7 @@ flowchart LR
 > 初学者常误以为“只要一个加性范畴里所有态射都有核和余核，它就是阿贝尔范畴”，忘记了关键公理 (AB3)：$\operatorname{coim}(f) \xrightarrow{\cong} \operatorname{im}(f)$。
 >
 > 1. **滤过向量空间范畴**：设 $k$ 为域，取 $V = W = k$，赋以递降滤过 $F^i V = V\ (i<0),\ 0\ (i\ge 0)$ 及 $F^i W = W\ (i\le 0),\ 0\ (i>0)$。底层为恒等映射的滤过态射 $f : V \to W$ 满足 $\operatorname{ker}(f) = 0$ 且 $\operatorname{coker}(f) = 0$，于是 $\operatorname{coim}(f) = V$、$\operatorname{im}(f) = W$，但 $f$ 的逆不保持滤过，因而 $f$ **不是同构**！
-> 2. **拓扑阿贝尔群范畴 $\mathbf{TopAb}$**：考虑连续双射 $\mathrm{id} : \R_{\mathrm{disc}} \to \R_{\mathrm{std}}$（从离散实数群到通常拓扑实数群）。它的核与余核都是 $0$，既是单态射又是满态射，但不是同胚（同构），故 $\mathbf{TopAb}$ 不是阿贝尔范畴。
+> 2. **拓扑阿贝尔群范畴 $\mathbf{TopAb}$**：考虑连续双射 $\mathrm{id} : \mathbb{R}_{\mathrm{disc}} \to \mathbb{R}_{\mathrm{std}}$（从离散实数群到通常拓扑实数群）。它的核与余核都是 $0$，既是单态射又是满态射，但不是同胚（同构），故 $\mathbf{TopAb}$ 不是阿贝尔范畴。
 > 3. **非凝聚环上的有限表示模**：取域 $K$ 上添加无穷多变元并令 $X_i X_j = 0$ 所得的环 $R$，则在有限表示 $R$-模范畴中，乘 $X_1$ 映射的核不是有限生成的，从而在范畴内根本不存在核，违背 (AB2)。
 
 一旦进入阿贝尔范畴，单态射、满态射、同构以及所有有限极限与余极限都获得了极为干净的代数刻画。
@@ -213,7 +213,7 @@ flowchart LR
 >       x \amalg_y z \cong \operatorname{coker}\bigl((a, -b)^T : y \to x \oplus z\bigr).
 > $$
 
-**证明.** (1) 由核的泛性质，$\operatorname{ker}(f)$ 表出函子 $z \mapsto \operatorname{ker}\bigl(\Hom_{\mathcal{A}}(z, x) \to \Hom_{\mathcal{A}}(z, y)\bigr)$。因此 $\operatorname{ker}(f) = 0$ 当且仅当对一切 $z$，群同态 $f_* : \Hom_{\mathcal{A}}(z, x) \to \Hom_{\mathcal{A}}(z, y)$ 为单射，这正是 $f$ 为单态射的定义。第二句由对偶性即得。
+**证明.** (1) 由核的泛性质，$\operatorname{ker}(f)$ 表出函子 $z \mapsto \operatorname{ker}\bigl(\operatorname{Hom}_{\mathcal{A}}(z, x) \to \operatorname{Hom}_{\mathcal{A}}(z, y)\bigr)$。因此 $\operatorname{ker}(f) = 0$ 当且仅当对一切 $z$，群同态 $f_* : \operatorname{Hom}_{\mathcal{A}}(z, x) \to \operatorname{Hom}_{\mathcal{A}}(z, y)$ 为单射，这正是 $f$ 为单态射的定义。第二句由对偶性即得。
 
   (2) 同构显然既是单态射又是满态射。反之，若 $f$ 同时为单、满态射，则由 (1) 得 $\operatorname{ker}(f) = 0$ 且 $\operatorname{coker}(f) = 0$。于是 $x \to \operatorname{coim}(f) = \operatorname{coker}(0 \to x)$ 是同构，且 $\operatorname{im}(f) = \operatorname{ker}(y \to 0) \to y$ 是同构；再结合公理 (AB3) 即 $\bar{f} : \operatorname{coim}(f) \xrightarrow{\cong} \operatorname{im}(f)$，知复合 $f : x \xrightarrow{\cong} \operatorname{coim}(f) \xrightarrow{\cong} \operatorname{im}(f) \xrightarrow{\cong} y$ 为同构。
 
@@ -234,10 +234,10 @@ flowchart LR
 
 #### 例 10.12（分裂与非分裂短正合列）
 
-  称短正合列 $0 \to A \xrightarrow{i} B \xrightarrow{q} C \to 0$ 是**分裂（split）**的，如果它同构于典范直和短正合列 $0 \to A \to A \oplus C \to C \to 0$。由**分裂引理（Splitting Lemma）**可知，这等价于存在截面 $s : C \to B$ 使 $q \circ s = \id_C$，亦等价于存在收缩 $\pi : B \to A$ 使 $\pi \circ i = \id_A$（利用幂等态射 $s \circ q$ 的核即得唯一配对）。
+  称短正合列 $0 \to A \xrightarrow{i} B \xrightarrow{q} C \to 0$ 是**分裂（split）**的，如果它同构于典范直和短正合列 $0 \to A \to A \oplus C \to C \to 0$。由**分裂引理（Splitting Lemma）**可知，这等价于存在截面 $s : C \to B$ 使 $q \circ s = \mathrm{id}_C$，亦等价于存在收缩 $\pi : B \to A$ 使 $\pi \circ i = \mathrm{id}_A$（利用幂等态射 $s \circ q$ 的核即得唯一配对）。
   
 - 在 $\mathbf{Ab}$ 中，$0 \to \mathbb{Z}/2\mathbb{Z} \xrightarrow{\cdot 3} \mathbb{Z}/6\mathbb{Z} \xrightarrow{\bmod 3} \mathbb{Z}/3\mathbb{Z} \to 0$ 是分裂的（因为 $\mathbb{Z}/6\mathbb{Z} \cong \mathbb{Z}/2\mathbb{Z} \oplus \mathbb{Z}/3\mathbb{Z}$）；
-- 相反，$0 \to \mathbb{Z} \xrightarrow{\cdot 2} \mathbb{Z} \to \mathbb{Z}/2\mathbb{Z} \to 0$ 是**非分裂**的，因为 $\mathbb{Z}$ 中没有 $2$ 阶非零元，不存在满足 $q \circ s = \id_{\mathbb{Z}/2\mathbb{Z}}$ 的同态 $s : \mathbb{Z}/2\mathbb{Z} \to \mathbb{Z}$。同理 $0 \to \mathbb{Z}/2\mathbb{Z} \to \mathbb{Z}/4\mathbb{Z} \to \mathbb{Z}/2\mathbb{Z} \to 0$ 也不分裂。
+- 相反，$0 \to \mathbb{Z} \xrightarrow{\cdot 2} \mathbb{Z} \to \mathbb{Z}/2\mathbb{Z} \to 0$ 是**非分裂**的，因为 $\mathbb{Z}$ 中没有 $2$ 阶非零元，不存在满足 $q \circ s = \mathrm{id}_{\mathbb{Z}/2\mathbb{Z}}$ 的同态 $s : \mathbb{Z}/2\mathbb{Z} \to \mathbb{Z}$。同理 $0 \to \mathbb{Z}/2\mathbb{Z} \to \mathbb{Z}/4\mathbb{Z} \to \mathbb{Z}/2\mathbb{Z} \to 0$ 也不分裂。
 
 在证明阿贝尔范畴最核心的“图追踪（diagram chasing）”定理之前，先记下两枚利器：一是**拉回保持满态射、推出保持单态射**：若交换方框
 
@@ -290,7 +290,7 @@ flowchart LR
 >
 >   是正合列（形如一条由右上蜿蜒至左下的“蛇”）。并且：若 $f$ 为单态射，则 $f'$ 亦为单态射；若 $l$ 为满态射，则 $l'$ 亦为满态射。此外，$\delta$ 关于行正合交换图的态射是自然的。
 
-**证明.** 我们先点明在模范畴 $\Mod_R$ 中的经典元素追踪直觉：取 $c \in \operatorname{ker}(\gamma) \subseteq z$；因 $g$ 满，存在 $y_0 \in y$ 使 $g(y_0) = c$；再落入 $\beta(y_0) \in v$，由于 $l(\beta(y_0)) = \gamma(g(y_0)) = \gamma(c) = 0$，由下排正合存在唯一 $u_0 \in u$ 使 $k(u_0) = \beta(y_0)$；最终将 $u_0$ 投影到余核 $\operatorname{coker}(\alpha) = u/\operatorname{im}(\alpha)$ 中，记 $\delta(c) = [u_0]$。容易验证这与 $y_0$ 的选取无关（差值落在 $\operatorname{ker}(g)=\operatorname{im}(f)$，经 $\beta$ 映入 $k(\operatorname{im}(\alpha))$，在 $\operatorname{coker}(\alpha)$ 中消去），故形象写作 $\delta = \pi'' \circ k^{-1} \circ \beta \circ g^{-1}$。
+**证明.** 我们先点明在模范畴 $\mathbf{Mod}_R$ 中的经典元素追踪直觉：取 $c \in \operatorname{ker}(\gamma) \subseteq z$；因 $g$ 满，存在 $y_0 \in y$ 使 $g(y_0) = c$；再落入 $\beta(y_0) \in v$，由于 $l(\beta(y_0)) = \gamma(g(y_0)) = \gamma(c) = 0$，由下排正合存在唯一 $u_0 \in u$ 使 $k(u_0) = \beta(y_0)$；最终将 $u_0$ 投影到余核 $\operatorname{coker}(\alpha) = u/\operatorname{im}(\alpha)$ 中，记 $\delta(c) = [u_0]$。容易验证这与 $y_0$ 的选取无关（差值落在 $\operatorname{ker}(g)=\operatorname{im}(f)$，经 $\beta$ 映入 $k(\operatorname{im}(\alpha))$，在 $\operatorname{coker}(\alpha)$ 中消去），故形象写作 $\delta = \pi'' \circ k^{-1} \circ \beta \circ g^{-1}$。
 
   下面给出适用于**任意阿贝尔范畴**、不依赖元素的严格范畴证明：
   
@@ -452,10 +452,10 @@ flowchart LR
 > 对任意**小**阿贝尔范畴 $\mathcal{A}$，存在一个带单位元结合环 $R$（未必交换）以及一个**正合、满忠实**的嵌入函子
 >
 > $$
-> E : \mathcal{A} \hookrightarrow \Mod_R,
+> E : \mathcal{A} \hookrightarrow \mathbf{Mod}_R,
 > $$
 >
->   它将 $\mathcal{A}$ 嵌入为左 $R$-模范畴 $\Mod_R$ 的一个满子范畴，且精确保持核、余核与一切正合列。
+>   它将 $\mathcal{A}$ 嵌入为左 $R$-模范畴 $\mathbf{Mod}_R$ 的一个满子范畴，且精确保持核、余核与一切正合列。
 
 > [!NOTE] Freyd–Mitchell 嵌入定理的深层意涵
 > 由于任何有限图追踪只涉及有限个对象与态射，总可将其放入某个小阿贝尔满子范畴中，故 Freyd–Mitchell 定理确实允许我们将蛇引理、五引理等有限图性质直接退化到 $R$-模上用元素追踪证明。然而，Peter Johnstone 曾提出过一句耐人寻味的著名反诘：
@@ -473,10 +473,10 @@ flowchart LR
 > - 若 $F(A) \to F(B) \to F(C) \to 0$ 总正合，称 $F$ 为**右正合（right exact）**的（等价地，$F$ 保持有限余极限）；
 > - 若 $0 \to F(A) \to F(B) \to F(C) \to 0$ 总正合，称 $F$ 为**正合（exact）**的。
 
-立即结合第 6 章的 RAPL 定理（右伴随保持极限，左伴随保持余极限），我们获得一条横扫整个代数学的超级推论：**在阿贝尔范畴间的任意伴随对 $L \dashv R$ 中，左伴随 $L$ 自动右正合，右伴随 $R$ 自动左正合**！例如在交换环 $R$ 上，张量–$\operatorname{Hom}$ 伴随 $(M \otimes_R -) \dashv \Hom_R(M, -)$ 立刻证明：
+立即结合第 6 章的 RAPL 定理（右伴随保持极限，左伴随保持余极限），我们获得一条横扫整个代数学的超级推论：**在阿贝尔范畴间的任意伴随对 $L \dashv R$ 中，左伴随 $L$ 自动右正合，右伴随 $R$ 自动左正合**！例如在交换环 $R$ 上，张量–$\operatorname{Hom}$ 伴随 $(M \otimes_R -) \dashv \operatorname{Hom}_R(M, -)$ 立刻证明：
 
 - 张量函子 $M \otimes_R -$ 是**右正合**的（一般不左正合：用 $\mathbb{Z}/2\mathbb{Z} \otimes_\mathbb{Z} -$ 作用在 $0 \to \mathbb{Z} \xrightarrow{\cdot 2} \mathbb{Z} \to \mathbb{Z}/2\mathbb{Z} \to 0$ 上，首映射变为零映射 $\mathbb{Z}/2\mathbb{Z} \xrightarrow{0} \mathbb{Z}/2\mathbb{Z}$）；
-- 协变 $\operatorname{Hom}$ 函子 $\Hom_R(M, -)$ 与逆变函子 $\Hom_R(-, N) : \Mod_R^{\mathrm{op}} \to \mathbf{Ab}$ 都是**左正合**的（一般不右正合）。
+- 协变 $\operatorname{Hom}$ 函子 $\operatorname{Hom}_R(M, -)$ 与逆变函子 $\operatorname{Hom}_R(-, N) : \mathbf{Mod}_R^{\mathrm{op}} \to \mathbf{Ab}$ 都是**左正合**的（一般不右正合）。
 
 为了系统追踪这类正合性缺口，我们把复形本身组织成新的阿贝尔范畴。
 
@@ -548,15 +548,15 @@ $$
 > [!NOTE] 定义 10.19（投射对象、内射对象与分解）
 > 设 $\mathcal{A}$ 为阿贝尔范畴。
 >
-> - 称对象 $P \in \operatorname{Ob}(\mathcal{A})$ 为**投射对象（projective object）**，如果对任意满态射 $e : M \twoheadrightarrow N$ 与态射 $f : P \to N$，都存在提升 $\tilde{f} : P \to M$ 使 $e \circ \tilde{f} = f$。等价地，$\Hom_{\mathcal{A}}(P, -)$ 是正合函子，或每个形如 $0 \to A \to B \to P \to 0$ 的短正合列都分裂。
-> - 对偶地，称 $I \in \operatorname{Ob}(\mathcal{A})$ 为**内射对象（injective object）**，如果 $\Hom_{\mathcal{A}}(-, I)$ 正合（对任意单态射 $A \hookrightarrow B$，态射 $A \to I$ 总可延拓至 $B \to I$）。
+> - 称对象 $P \in \operatorname{Ob}(\mathcal{A})$ 为**投射对象（projective object）**，如果对任意满态射 $e : M \twoheadrightarrow N$ 与态射 $f : P \to N$，都存在提升 $\tilde{f} : P \to M$ 使 $e \circ \tilde{f} = f$。等价地，$\operatorname{Hom}_{\mathcal{A}}(P, -)$ 是正合函子，或每个形如 $0 \to A \to B \to P \to 0$ 的短正合列都分裂。
+> - 对偶地，称 $I \in \operatorname{Ob}(\mathcal{A})$ 为**内射对象（injective object）**，如果 $\operatorname{Hom}_{\mathcal{A}}(-, I)$ 正合（对任意单态射 $A \hookrightarrow B$，态射 $A \to I$ 总可延拓至 $B \to I$）。
 > - 若对每个对象 $M$ 都存在满态射 $P \twoheadrightarrow M$（其中 $P$ 投射），称 $\mathcal{A}$ **有足够多投射对象**。反复取核并覆盖，便得到 $M$ 的**投射分解（projective resolution）**——正合列 $\cdots \to P_2 \to P_1 \to P_0 \to M \to 0$（对偶地，由足够多内射对象可构造**内射分解** $0 \to M \to I^0 \to I^1 \to \cdots$）。
 
-在 $\Mod_R$ 中，所有自由模都是投射模，而一般投射模恰好是自由模的直和项，例如 $\mathbb{Z}/3\mathbb{Z}$ 是非自由的投射 $\mathbb{Z}/6\mathbb{Z}$-模；而 $\mathbb{Z}/2\mathbb{Z}$ 作为 $\mathbb{Z}$-模拥有有限投射分解 $0 \to \mathbb{Z} \xrightarrow{\cdot 2} \mathbb{Z} \to \mathbb{Z}/2\mathbb{Z} \to 0$，作为 $\mathbb{Z}/4\mathbb{Z}$-模则只有无穷周期投射分解 $\cdots \xrightarrow{\cdot 2} \mathbb{Z}/4\mathbb{Z} \xrightarrow{\cdot 2} \mathbb{Z}/4\mathbb{Z} \to \mathbb{Z}/2\mathbb{Z} \to 0$。
+在 $\mathbf{Mod}_R$ 中，所有自由模都是投射模，而一般投射模恰好是自由模的直和项，例如 $\mathbb{Z}/3\mathbb{Z}$ 是非自由的投射 $\mathbb{Z}/6\mathbb{Z}$-模；而 $\mathbb{Z}/2\mathbb{Z}$ 作为 $\mathbb{Z}$-模拥有有限投射分解 $0 \to \mathbb{Z} \xrightarrow{\cdot 2} \mathbb{Z} \to \mathbb{Z}/2\mathbb{Z} \to 0$，作为 $\mathbb{Z}/4\mathbb{Z}$-模则只有无穷周期投射分解 $\cdots \xrightarrow{\cdot 2} \mathbb{Z}/4\mathbb{Z} \xrightarrow{\cdot 2} \mathbb{Z}/4\mathbb{Z} \to \mathbb{Z}/2\mathbb{Z} \to 0$。
 
 > [!NOTE] 定义 10.20（左导出函子 $\operatorname{Tor}$ 与右导出函子 $\operatorname{Ext}$）
 > 1. 设 $F : \mathcal{A} \to \mathcal{B}$ 是右正合加性函子，且 $\mathcal{A}$ 有足够多投射对象。任取 $M$ 的投射分解 $P_\bullet \to M \to 0$，去掉 $M$ 后作用 $F$ 得链复形 $F(P_\bullet)$，定义 $F$ 的第 $i$ **左导出函子**为 $L_i F(M) = H_i(F(P_\bullet))$（由比较定理，它在链同伦意义下唯一，不依赖 $P_\bullet$ 的选取；且 $L_0 F \cong F$）。取 $F = M \otimes_R -$，即得**挠积函子** $\operatorname{Tor}_i^R(M, N) = L_i(M \otimes_R -)(N)$。
-> 2. 对偶地，对左正合函子 $G : \mathcal{A} \to \mathcal{B}$，取内射分解 $0 \to N \to I^\bullet$，定义第 $i$ **右导出函子** $R^i G(N) = H^i(G(I^\bullet))$。取 $G = \Hom_R(M, -)$（或对第一变元取投射分解后作用 $\Hom_R(-, N)$），即得**扩张函子** $\operatorname{Ext}_R^i(M, N)$。特别地，$\operatorname{Ext}_{\mathcal{A}}^1(B, A)$ 在**Baer 和**下典范同构于 $B$ 被 $A$ 的短正合扩张等价类群。
+> 2. 对偶地，对左正合函子 $G : \mathcal{A} \to \mathcal{B}$，取内射分解 $0 \to N \to I^\bullet$，定义第 $i$ **右导出函子** $R^i G(N) = H^i(G(I^\bullet))$。取 $G = \operatorname{Hom}_R(M, -)$（或对第一变元取投射分解后作用 $\operatorname{Hom}_R(-, N)$），即得**扩张函子** $\operatorname{Ext}_R^i(M, N)$。特别地，$\operatorname{Ext}_{\mathcal{A}}^1(B, A)$ 在**Baer 和**下典范同构于 $B$ 被 $A$ 的短正合扩张等价类群。
 
 由马蹄引理与同调长正合列，任意短正合列 $0 \to A \to B \to C \to 0$ 都会通过右导出函子诱导出经典长正合列
 
@@ -587,7 +587,7 @@ $$
 
 #### 代码与类型镜像：加性结构、线性映射与有限链复形同调的计算实现
 
-尽管编程语言中的通用类型范畴 $\mathbf{Hask}$ 并非加性范畴，但我们完全可以在其中精确建模**有限维向量空间范畴 $\FdVect_\mathbb{Q}$ 及其链复形 $\mathbf{Ch}(\FdVect_\mathbb{Q})$**：对象是维度 $n$，态射是矩阵，直和是块对角矩阵，而同调维数（Betti 数 $b_k = \dim H_k = \dim\operatorname{ker}(d_k) - \dim\operatorname{im}(d_{k+1})$）可通过有理数域上的高斯消元秩公式精确计算，从而真正用程序“数出”几何形状在各维度的空洞个数！
+尽管编程语言中的通用类型范畴 $\mathbf{Hask}$ 并非加性范畴，但我们完全可以在其中精确建模**有限维向量空间范畴 $\mathbf{FdVect}_\mathbb{Q}$ 及其链复形 $\mathbf{Ch}(\mathbf{FdVect}_\mathbb{Q})$**：对象是维度 $n$，态射是矩阵，直和是块对角矩阵，而同调维数（Betti 数 $b_k = \dim H_k = \dim\operatorname{ker}(d_k) - \dim\operatorname{im}(d_{k+1})$）可通过有理数域上的高斯消元秩公式精确计算，从而真正用程序“数出”几何形状在各维度的空洞个数！
 
   **Haskell 实现**（阿贝尔群类型类与链复形公理校验）：
 

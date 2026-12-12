@@ -3,7 +3,7 @@
 ## 第 1 章
 
 **1.1.** **(a) 积范畴的公理验证。**
-按定义 1.9(2)，积范畴 $\mathcal{A} \times \mathcal{B}$ 的对象为有序对 $(A, B) \in \operatorname{Ob}(\mathcal{A}) \times \operatorname{Ob}(\mathcal{B})$，态射为有序对 $(f, g) : (A, B) \to (A', B')$，恒等态射为 $\id_{(A,B)} = (\id_A, \id_B)$，复合逐分量定义为 $(f', g') \circ (f, g) = (f' \circ f,\, g' \circ g)$。显然可复合性由两分量各自的可复合性保证。
+按定义 1.9(2)，积范畴 $\mathcal{A} \times \mathcal{B}$ 的对象为有序对 $(A, B) \in \operatorname{Ob}(\mathcal{A}) \times \operatorname{Ob}(\mathcal{B})$，态射为有序对 $(f, g) : (A, B) \to (A', B')$，恒等态射为 $\mathrm{id}_{(A,B)} = (\mathrm{id}_A, \mathrm{id}_B)$，复合逐分量定义为 $(f', g') \circ (f, g) = (f' \circ f,\, g' \circ g)$。显然可复合性由两分量各自的可复合性保证。
 
 1. **结合律**：任取 $\mathcal{A} \times \mathcal{B}$ 中三条可复合的态射
   
@@ -26,41 +26,41 @@ $$
 2. **单位律**：任取态射 $(f, g) : (A, B) \to (A', B')$，分别应用 $\mathcal{A}$ 与 $\mathcal{B}$ 中的单位律，得
   
 $$
-(f, g) \circ \id_{(A, B)} = (f, g) \circ (\id_A, \id_B) = (f \circ \id_A,\, g \circ \id_B) = (f, g),
+(f, g) \circ \mathrm{id}_{(A, B)} = (f, g) \circ (\mathrm{id}_A, \mathrm{id}_B) = (f \circ \mathrm{id}_A,\, g \circ \mathrm{id}_B) = (f, g),
 $$
 
   
 $$
-\id_{(A', B')} \circ (f, g) = (\id_{A'}, \id_{B'}) \circ (f, g) = (\id_{A'} \circ f,\, \id_{B'} \circ g) = (f, g).
+\mathrm{id}_{(A', B')} \circ (f, g) = (\mathrm{id}_{A'}, \mathrm{id}_{B'}) \circ (f, g) = (\mathrm{id}_{A'} \circ f,\, \mathrm{id}_{B'} \circ g) = (f, g).
 $$
 
 故 $\mathcal{A} \times \mathcal{B}$ 满足范畴的全部公理。
 
 **(b) 预序集中任意图皆交换。**
-将预序集 $(P, \lesssim)$ 视作瘦范畴 $\mathcal{P}$，按定义对任意对象 $a, b \in \operatorname{Ob}(\mathcal{P})$ 均有 $|\mathcal{P}(a, b)| \le 1$。设 $D$ 为 $\mathcal{P}$ 中任意一个图，任取图中两个顶点 $x, y$（对应对象 $a, b \in \operatorname{Ob}(\mathcal{P})$）以及图中从 $x$ 到 $y$ 的任意两条有向路径 $p, q$。沿路径 $p$ 依次复合各边（若为空路径则取恒等态射 $\id_a$）得到某条态射 $f_p \in \mathcal{P}(a, b)$；沿路径 $q$ 复合得到某条态射 $f_q \in \mathcal{P}(a, b)$。由于 $|\mathcal{P}(a, b)| \le 1$，集合 $\mathcal{P}(a, b)$ 至多含有一个元素，因此必然有 $f_p = f_q$。由定义 1.4，图中任意两顶点间所有有向路径的复合全都相等，故 $D$ 必为交换图。
+将预序集 $(P, \lesssim)$ 视作瘦范畴 $\mathcal{P}$，按定义对任意对象 $a, b \in \operatorname{Ob}(\mathcal{P})$ 均有 $|\mathcal{P}(a, b)| \le 1$。设 $D$ 为 $\mathcal{P}$ 中任意一个图，任取图中两个顶点 $x, y$（对应对象 $a, b \in \operatorname{Ob}(\mathcal{P})$）以及图中从 $x$ 到 $y$ 的任意两条有向路径 $p, q$。沿路径 $p$ 依次复合各边（若为空路径则取恒等态射 $\mathrm{id}_a$）得到某条态射 $f_p \in \mathcal{P}(a, b)$；沿路径 $q$ 复合得到某条态射 $f_q \in \mathcal{P}(a, b)$。由于 $|\mathcal{P}(a, b)| \le 1$，集合 $\mathcal{P}(a, b)$ 至多含有一个元素，因此必然有 $f_p = f_q$。由定义 1.4，图中任意两顶点间所有有向路径的复合全都相等，故 $D$ 必为交换图。
 
 **1.2.** **(a) 全体同构构成极大子群胚（核）。**
 设 $\mathcal{C}$ 为任意范畴，记 $\operatorname{Core}(\mathcal{C})$ 为保留 $\mathcal{C}$ 全部对象、仅保留 $\mathcal{C}$ 中全部同构态射的子结构。
 
-- **包含所有恒等态射**：对任意对象 $A \in \operatorname{Ob}(\mathcal{C})$，由单位律有 $\id_A \circ \id_A = \id_A$，故 $\id_A$ 以自身为双边逆，即 $\id_A$ 是同构且 $(\id_A)^{-1} = \id_A$。
+- **包含所有恒等态射**：对任意对象 $A \in \operatorname{Ob}(\mathcal{C})$，由单位律有 $\mathrm{id}_A \circ \mathrm{id}_A = \mathrm{id}_A$，故 $\mathrm{id}_A$ 以自身为双边逆，即 $\mathrm{id}_A$ 是同构且 $(\mathrm{id}_A)^{-1} = \mathrm{id}_A$。
 - **对复合封闭**：设 $f : X \to Y$ 与 $g : Y \to Z$ 均为同构，其双边逆分别为 $f^{-1} : Y \to X$ 与 $g^{-1} : Z \to Y$。考察态射 $f^{-1} \circ g^{-1} : Z \to X$，由结合律与单位律计算：
   
 $$
-(f^{-1} \circ g^{-1}) \circ (g \circ f) = f^{-1} \circ (g^{-1} \circ g) \circ f = f^{-1} \circ \id_Y \circ f = f^{-1} \circ f = \id_X,
+(f^{-1} \circ g^{-1}) \circ (g \circ f) = f^{-1} \circ (g^{-1} \circ g) \circ f = f^{-1} \circ \mathrm{id}_Y \circ f = f^{-1} \circ f = \mathrm{id}_X,
 $$
 
   
 $$
-(g \circ f) \circ (f^{-1} \circ g^{-1}) = g \circ (f \circ f^{-1}) \circ g^{-1} = g \circ \id_Y \circ g^{-1} = g \circ g^{-1} = \id_Z.
+(g \circ f) \circ (f^{-1} \circ g^{-1}) = g \circ (f \circ f^{-1}) \circ g^{-1} = g \circ \mathrm{id}_Y \circ g^{-1} = g \circ g^{-1} = \mathrm{id}_Z.
 $$
 
   因此 $g \circ f$ 亦为同构，且 $(g \circ f)^{-1} = f^{-1} \circ g^{-1}$。
-- **成为极大子群胚**：因 $\operatorname{Core}(\mathcal{C})$ 包含全部对象与恒等态射且对复合封闭，故它是 $\mathcal{C}$ 的子范畴。进一步，若 $f \in \operatorname{Core}(\mathcal{C})$ 是同构，其逆 $f^{-1}$ 满足 $f \circ f^{-1} = \id_Y$ 与 $f^{-1} \circ f = \id_X$，本身也是同构，从而也落在 $\operatorname{Core}(\mathcal{C})$ 中，故 $\operatorname{Core}(\mathcal{C})$ 是子群胚。对 $\mathcal{C}$ 的任意子群胚 $\mathcal{G} \subseteq \mathcal{C}$，$\mathcal{G}$ 中每条态射在 $\mathcal{G}$ 中存在双边逆，从而在 $\mathcal{C}$ 中亦为同构，故必有 $\mathcal{G} \subseteq \operatorname{Core}(\mathcal{C})$。因此 $\operatorname{Core}(\mathcal{C})$ 是 $\mathcal{C}$ 的唯一极大子群胚（核）。
+- **成为极大子群胚**：因 $\operatorname{Core}(\mathcal{C})$ 包含全部对象与恒等态射且对复合封闭，故它是 $\mathcal{C}$ 的子范畴。进一步，若 $f \in \operatorname{Core}(\mathcal{C})$ 是同构，其逆 $f^{-1}$ 满足 $f \circ f^{-1} = \mathrm{id}_Y$ 与 $f^{-1} \circ f = \mathrm{id}_X$，本身也是同构，从而也落在 $\operatorname{Core}(\mathcal{C})$ 中，故 $\operatorname{Core}(\mathcal{C})$ 是子群胚。对 $\mathcal{C}$ 的任意子群胚 $\mathcal{G} \subseteq \mathcal{C}$，$\mathcal{G}$ 中每条态射在 $\mathcal{G}$ 中存在双边逆，从而在 $\mathcal{C}$ 中亦为同构，故必有 $\mathcal{G} \subseteq \operatorname{Core}(\mathcal{C})$。因此 $\operatorname{Core}(\mathcal{C})$ 是 $\mathcal{C}$ 的唯一极大子群胚（核）。
 
 **(b) 使 $\mathbb{R}$ 上凸函数对复合封闭的附加条件。**
 附加条件为**单调不减（non-decreasing）**：考察以 $\mathbb{R}$ 为唯一对象（或以 $\mathbb{R}$ 的全体实区间为对象）、以全体**单调不减的凸函数**为态射的系统。
 
-1. **恒等态射**：$\id_\mathbb{R}(x) = x$ 显然单调不减，且对任意 $x, y \in \mathbb{R}$ 与 $t \in [0, 1]$ 满足 $\id_\mathbb{R}(tx + (1-t)y) = t\id_\mathbb{R}(x) + (1-t)\id_\mathbb{R}(y)$，故是单调不减的凸函数。
+1. **恒等态射**：$\mathrm{id}_\mathbb{R}(x) = x$ 显然单调不减，且对任意 $x, y \in \mathbb{R}$ 与 $t \in [0, 1]$ 满足 $\mathrm{id}_\mathbb{R}(tx + (1-t)y) = t\mathrm{id}_\mathbb{R}(x) + (1-t)\mathrm{id}_\mathbb{R}(y)$，故是单调不减的凸函数。
 2. **复合封闭性**：设 $f, g : \mathbb{R} \to \mathbb{R}$ 均为单调不减的凸函数。首先，若 $x \le y$，由 $g$ 单调不减得 $g(x) \le g(y)$，再由 $f$ 单调不减得 $f(g(x)) \le f(g(y))$，故 $f \circ g$ 单调不减。其次，对任意 $x, y \in \mathbb{R}$ 与 $t \in [0, 1]$，先利用 $g$ 的凸性得到
   
 $$
@@ -81,7 +81,7 @@ $$
 **1.3.** 考虑 $\mathbf{Mon}$ 中的包含同态 $\iota : (\mathbb{N}, +, 0) \hookrightarrow (\mathbb{Z}, +, 0)$，$\iota(n) = n$。
 
 - **证明 $\iota$ 是单态射**：设 $M \in \mathbf{Mon}$，$f, g : M \rightrightarrows \mathbb{N}$ 为幺半群同态且满足 $\iota \circ f = \iota \circ g$。对任意 $m \in M$，有 $f(m) = \iota(f(m)) = \iota(g(m)) = g(m)$，故 $f = g$。因此 $\iota$ 是单态射。
-- **证明 $\iota$ 是满态射**：设 $(M, \cdot, e_M) \in \mathbf{Mon}$，$h, k : (\mathbb{Z}, +, 0) \rightrightarrows (M, \cdot, e_M)$ 为幺半群同态且满足 $h \circ \iota = k \circ \iota$，即对一切非负整数 $n \in \mathbb{N}$ 均有 $h(n) = k(n)$。现任取负整数 $-n$（$n \in \N_{>0}$）。因 $h$ 与 $k$ 保持运算与单位元，有
+- **证明 $\iota$ 是满态射**：设 $(M, \cdot, e_M) \in \mathbf{Mon}$，$h, k : (\mathbb{Z}, +, 0) \rightrightarrows (M, \cdot, e_M)$ 为幺半群同态且满足 $h \circ \iota = k \circ \iota$，即对一切非负整数 $n \in \mathbb{N}$ 均有 $h(n) = k(n)$。现任取负整数 $-n$（$n \in \mathbb{N}_{>0}$）。因 $h$ 与 $k$ 保持运算与单位元，有
   
 $$
 h(-n) \cdot h(n) = h(-n + n) = h(0) = e_M = h(n + (-n)) = h(n) \cdot h(-n),
@@ -102,25 +102,25 @@ h(-n) &= h(-n) \cdot e_M = h(-n) \cdot \bigl(h(n) \cdot k(-n)\bigr) \\
 $$
 
   从而对一切 $z \in \mathbb{Z}$ 均有 $h(z) = k(z)$，即 $h = k$。因此 $\iota$ 是 $\mathbf{Mon}$ 中的满态射。
-- **证明 $\iota$ 不是同构**：反证，若存在幺半群同态 $r : (\mathbb{Z}, +, 0) \to (\mathbb{N}, +, 0)$ 满足 $r \circ \iota = \id_\mathbb{N}$ 且 $\iota \circ r = \id_\mathbb{Z}$，则对 $1, -1 \in \mathbb{Z}$ 有
+- **证明 $\iota$ 不是同构**：反证，若存在幺半群同态 $r : (\mathbb{Z}, +, 0) \to (\mathbb{N}, +, 0)$ 满足 $r \circ \iota = \mathrm{id}_\mathbb{N}$ 且 $\iota \circ r = \mathrm{id}_\mathbb{Z}$，则对 $1, -1 \in \mathbb{Z}$ 有
   
 $$
 r(-1) + r(1) = r(-1 + 1) = r(0) = 0 \quad (\text{在 }\mathbb{N}\text{ 中}).
 $$
 
-  由于非负整数之和为 $0$ 必迫使两加数皆为 $0$，故 $r(1) = 0$。然而 $(r \circ \iota)(1) = r(1) = 0 \neq 1 = \id_\mathbb{N}(1)$，矛盾！（实际上，从 $\mathbb{Z}$ 到 $\mathbb{N}$ 仅存在零同态。）故 $\iota$ 不是 $\mathbf{Mon}$ 中的同构。
+  由于非负整数之和为 $0$ 必迫使两加数皆为 $0$，故 $r(1) = 0$。然而 $(r \circ \iota)(1) = r(1) = 0 \neq 1 = \mathrm{id}_\mathbb{N}(1)$，矛盾！（实际上，从 $\mathbb{Z}$ 到 $\mathbb{N}$ 仅存在零同态。）故 $\iota$ 不是 $\mathbf{Mon}$ 中的同构。
 
 **1.4.** **(a) 分裂满态射的可表刻画。**
 设 $f : X \to Y$ 为局部小范畴 $\mathcal{C}$ 中的态射。
 
-- ($\Rightarrow$) 若 $f$ 是分裂满态射，则存在截面（右逆）$s : Y \to X$ 使 $f \circ s = \id_Y$。任取对象 $C \in \mathcal{C}$ 及态射 $g \in \mathcal{C}(C, Y)$，令 $h \coloneqq s \circ g \in \mathcal{C}(C, X)$。计算得
+- ($\Rightarrow$) 若 $f$ 是分裂满态射，则存在截面（右逆）$s : Y \to X$ 使 $f \circ s = \mathrm{id}_Y$。任取对象 $C \in \mathcal{C}$ 及态射 $g \in \mathcal{C}(C, Y)$，令 $h \coloneqq s \circ g \in \mathcal{C}(C, X)$。计算得
   
 $$
-f_*(h) = f \circ (s \circ g) = (f \circ s) \circ g = \id_Y \circ g = g,
+f_*(h) = f \circ (s \circ g) = (f \circ s) \circ g = \mathrm{id}_Y \circ g = g,
 $$
 
   故 $f_* : \mathcal{C}(C, X) \to \mathcal{C}(C, Y)$ 是满射。
-- ($\Leftarrow$) 若对一切 $C \in \mathcal{C}$，后复合映射 $f_* : \mathcal{C}(C, X) \to \mathcal{C}(C, Y)$ 均为满射，则特别取测试对象 $C = Y$。对恒等态射 $\id_Y \in \mathcal{C}(Y, Y)$，由 $f_*$ 的满射性知存在态射 $s \in \mathcal{C}(Y, X)$ 满足 $f_*(s) = \id_Y$，即 $f \circ s = \id_Y$。按定义 1.16(4)，$f$ 是分裂满态射。
+- ($\Leftarrow$) 若对一切 $C \in \mathcal{C}$，后复合映射 $f_* : \mathcal{C}(C, X) \to \mathcal{C}(C, Y)$ 均为满射，则特别取测试对象 $C = Y$。对恒等态射 $\mathrm{id}_Y \in \mathcal{C}(Y, Y)$，由 $f_*$ 的满射性知存在态射 $s \in \mathcal{C}(Y, X)$ 满足 $f_*(s) = \mathrm{id}_Y$，即 $f \circ s = \mathrm{id}_Y$。按定义 1.16(4)，$f$ 是分裂满态射。
 
 **(b) 分裂单态射的对偶刻画。**
 **陈述**：局部小范畴 $\mathcal{C}$ 中的态射 $f : X \to Y$ 是分裂单态射，当且仅当对一切对象 $C \in \mathcal{C}$，前复合映射
@@ -134,10 +134,10 @@ $$
 **对偶推导**：将 (a) 应用于局部小范畴 $\mathcal{C}^{\mathrm{op}}$ 中的态射 $f^{\mathrm{op}} : Y \to X$。一方面，$f^{\mathrm{op}}$ 在 $\mathcal{C}^{\mathrm{op}}$ 中是分裂满态射，当且仅当存在态射 $r^{\mathrm{op}} : X \to Y$（即 $\mathcal{C}$ 中 $r : Y \to X$）满足
 
 $$
-(\id_X)^{\mathrm{op}} = f^{\mathrm{op}} \circ_{\mathcal{C}^{\mathrm{op}}} r^{\mathrm{op}} = (r \circ_{\mathcal{C}} f)^{\mathrm{op}},
+(\mathrm{id}_X)^{\mathrm{op}} = f^{\mathrm{op}} \circ_{\mathcal{C}^{\mathrm{op}}} r^{\mathrm{op}} = (r \circ_{\mathcal{C}} f)^{\mathrm{op}},
 $$
 
-即 $r \circ_{\mathcal{C}} f = \id_X$，这恰好等价于 $f$ 在 $\mathcal{C}$ 中是分裂单态射。另一方面，对任意 $C \in \mathcal{C}$，$\mathcal{C}^{\mathrm{op}}$ 中的后复合映射
+即 $r \circ_{\mathcal{C}} f = \mathrm{id}_X$，这恰好等价于 $f$ 在 $\mathcal{C}$ 中是分裂单态射。另一方面，对任意 $C \in \mathcal{C}$，$\mathcal{C}^{\mathrm{op}}$ 中的后复合映射
 
 $$
 (f^{\mathrm{op}})_* : \mathcal{C}^{\mathrm{op}}(C, Y) \longrightarrow \mathcal{C}^{\mathrm{op}}(C, X), \qquad k^{\mathrm{op}} \longmapsto f^{\mathrm{op}} \circ_{\mathcal{C}^{\mathrm{op}}} k^{\mathrm{op}} = (k \circ_{\mathcal{C}} f)^{\mathrm{op}}
@@ -150,10 +150,10 @@ $$
 
 - 对象：$\operatorname{Ob}(\mathcal{C}/{\sim}) \coloneqq \operatorname{Ob}(\mathcal{C})$；
 - 态射：对任意 $X, Y \in \operatorname{Ob}(\mathcal{C})$，$(\mathcal{C}/{\sim})(X, Y) \coloneqq \mathcal{C}(X, Y)/{\sim}$，记 $f : X \to Y$ 的等价类为 $[f]$；
-- 恒等态射：对每个 $X \in \operatorname{Ob}(\mathcal{C})$，令 $\mathrm{id}^{\mathcal{C}/{\sim}}_X \coloneqq [\id_X]$；
+- 恒等态射：对每个 $X \in \operatorname{Ob}(\mathcal{C})$，令 $\mathrm{id}^{\mathcal{C}/{\sim}}_X \coloneqq [\mathrm{id}_X]$；
 - 复合：对 $[f] : X \to Y$ 与 $[g] : Y \to Z$，令 $[g] \circ [f] \coloneqq [g \circ f]$。
 
-**复合的良定义性**：设 $[f] = [f']$（即 $f \sim f' : X \to Y$）且 $[g] = [g']$（即 $g \sim g' : Y \to Z$）。由同余关系被后复合保持（取 $k = \id_X,\; h = g$）得 $g \circ f \sim g \circ f'$；再由同余关系被前复合保持（取 $k = f',\; h = \id_Z$）得 $g \circ f' \sim g' \circ f'$。由等价关系的传递性得 $g \circ f \sim g' \circ f'$，即 $[g \circ f] = [g' \circ f']$，故复合不依赖代表元的选取。
+**复合的良定义性**：设 $[f] = [f']$（即 $f \sim f' : X \to Y$）且 $[g] = [g']$（即 $g \sim g' : Y \to Z$）。由同余关系被后复合保持（取 $k = \mathrm{id}_X,\; h = g$）得 $g \circ f \sim g \circ f'$；再由同余关系被前复合保持（取 $k = f',\; h = \mathrm{id}_Z$）得 $g \circ f' \sim g' \circ f'$。由等价关系的传递性得 $g \circ f \sim g' \circ f'$，即 $[g \circ f] = [g' \circ f']$，故复合不依赖代表元的选取。
 
 **结合律与单位律**：对可复合的 $[f] : W \to X$、$[g] : X \to Y$、$[h] : Y \to Z$，直接由 $\mathcal{C}$ 的公理得
 
@@ -167,7 +167,7 @@ $$
 且对任意 $[f] : X \to Y$，
 
 $$
-[f] \circ [\id_X] = [f \circ \id_X] = [f] = [\id_Y \circ f] = [\id_Y] \circ [f].
+[f] \circ [\mathrm{id}_X] = [f \circ \mathrm{id}_X] = [f] = [\mathrm{id}_Y \circ f] = [\mathrm{id}_Y] \circ [f].
 $$
 
 故 $\mathcal{C}/{\sim}$ 确为范畴。
@@ -188,18 +188,18 @@ $$
 2. **同余性**：设 $f \simeq g : X \to Y$ 由同伦 $H : X \times [0,1] \to Y$ 见证，任取连续映射 $k : W \to X$ 与 $h : Y \to Z$。定义映射
   
 $$
-\widetilde{H} \coloneqq h \circ H \circ (k \times \id_{[0,1]}) : W \times [0,1] \longrightarrow Z, \qquad (w, t) \longmapsto h\bigl(H(k(w), t)\bigr).
+\widetilde{H} \coloneqq h \circ H \circ (k \times \mathrm{id}_{[0,1]}) : W \times [0,1] \longrightarrow Z, \qquad (w, t) \longmapsto h\bigl(H(k(w), t)\bigr).
 $$
 
   作为连续映射的积与复合，$\widetilde{H}$ 连续，且满足 $\widetilde{H}(w, 0) = h(H(k(w), 0)) = (hfk)(w)$ 与 $\widetilde{H}(w, 1) = h(H(k(w), 1)) = (hgk)(w)$。故 $hfk \simeq hgk$，同伦关系确为同余，商范畴 $\mathbf{Top}/{\simeq}$ 即为同伦范畴 $\mathbf{Htpy}$。
-3. **$\mathbf{Htpy}$ 中同构的拓扑含义**：态射 $[f] : X \to Y$ 在 $\mathbf{Htpy}$ 中是同构，当且仅当存在连续映射 $g : Y \to X$ 使 $[g] \circ [f] = [\id_X]$ 且 $[f] \circ [g] = [\id_Y]$，亦即 $g \circ f \simeq \id_X$ 且 $f \circ g \simeq \id_Y$。在拓扑学中，这正是**同伦等价（homotopy equivalence）**——两空间在 $\mathbf{Htpy}$ 中同构当且仅当它们具有相同的**同伦型**（如欧氏空间 $\mathbb{R}^n$ 与单点空间 $\{*\}$）。
+3. **$\mathbf{Htpy}$ 中同构的拓扑含义**：态射 $[f] : X \to Y$ 在 $\mathbf{Htpy}$ 中是同构，当且仅当存在连续映射 $g : Y \to X$ 使 $[g] \circ [f] = [\mathrm{id}_X]$ 且 $[f] \circ [g] = [\mathrm{id}_Y]$，亦即 $g \circ f \simeq \mathrm{id}_X$ 且 $f \circ g \simeq \mathrm{id}_Y$。在拓扑学中，这正是**同伦等价（homotopy equivalence）**——两空间在 $\mathbf{Htpy}$ 中同构当且仅当它们具有相同的**同伦型**（如欧氏空间 $\mathbb{R}^n$ 与单点空间 $\{*\}$）。
 
 **(c) 切片范畴的对偶同构 $\mathcal{C}/c \cong (c/\mathcal{C}^{\mathrm{op}})^{\mathrm{op}}$。**
 按定义 1.9(3) 与定义 1.10 逐项对照两范畴：
 
 - **对象**：$\mathcal{C}/c$ 的对象是 $\mathcal{C}$ 中余域为 $c$ 的态射 $f : x \to c$。而在 $\mathcal{C}^{\mathrm{op}}$ 中，定义域为 $c$ 的态射恰好是反向箭头 $f^{\mathrm{op}} : c \to x$，它们构成 $c/\mathcal{C}^{\mathrm{op}}$（从而 $(c/\mathcal{C}^{\mathrm{op}})^{\mathrm{op}}$）的全部对象。由此得对象间双射 $f \mapsto f^{\mathrm{op}}$。
 - **态射**：在 $\mathcal{C}/c$ 中，从 $f : x \to c$ 到 $g : y \to c$ 的态射是 $\mathcal{C}$ 中满足 $g \circ_{\mathcal{C}} h = f$ 的态射 $h : x \to y$。在 $(c/\mathcal{C}^{\mathrm{op}})^{\mathrm{op}}$ 中，从 $f^{\mathrm{op}}$ 到 $g^{\mathrm{op}}$ 的态射定义为 $c/\mathcal{C}^{\mathrm{op}}$ 中从 $g^{\mathrm{op}} : c \to y$ 到 $f^{\mathrm{op}} : c \to x$ 的态射，即 $\mathcal{C}^{\mathrm{op}}$ 中满足 $h^{\mathrm{op}} \circ_{\mathcal{C}^{\mathrm{op}}} g^{\mathrm{op}} = f^{\mathrm{op}}$ 的态射 $h^{\mathrm{op}} : y \to x$。由于 $h^{\mathrm{op}} \circ_{\mathcal{C}^{\mathrm{op}}} g^{\mathrm{op}} = (g \circ_{\mathcal{C}} h)^{\mathrm{op}}$，该条件精确等价于 $g \circ_{\mathcal{C}} h = f$！
-- **恒等与复合**：恒等态射 $\id_x$ 对应 $(\id_x)^{\mathrm{op}}$。对 $\mathcal{C}/c$ 中可复合的态射 $f \xrightarrow{h_1} g \xrightarrow{h_2} k$，在 $(c/\mathcal{C}^{\mathrm{op}})^{\mathrm{op}}$ 中对应复合先后两次反转方向：
+- **恒等与复合**：恒等态射 $\mathrm{id}_x$ 对应 $(\mathrm{id}_x)^{\mathrm{op}}$。对 $\mathcal{C}/c$ 中可复合的态射 $f \xrightarrow{h_1} g \xrightarrow{h_2} k$，在 $(c/\mathcal{C}^{\mathrm{op}})^{\mathrm{op}}$ 中对应复合先后两次反转方向：
   
 $$
 (h_2^{\mathrm{op}})^{\mathrm{op}} \circ_{(c/\mathcal{C}^{\mathrm{op}})^{\mathrm{op}}} (h_1^{\mathrm{op}})^{\mathrm{op}} = (h_1^{\mathrm{op}} \circ_{\mathcal{C}^{\mathrm{op}}} h_2^{\mathrm{op}})^{\mathrm{op}} = \bigl((h_2 \circ_{\mathcal{C}} h_1)^{\mathrm{op}}\bigr)^{\mathrm{op}},
@@ -367,10 +367,10 @@ $$
 设 $(A, a)$ 满足同样泛性质。由 $(\mathbb{Z}[x], x)$ 的泛性质，存在唯一幺环同态 $\iota : \mathbb{Z}[x] \to A$ 使 $\iota(x) = a$；由 $(A, a)$ 的泛性质，存在唯一幺环同态 $\psi : A \to \mathbb{Z}[x]$ 使 $\psi(a) = x$。考察复合幺环同态 $\psi \circ \iota : \mathbb{Z}[x] \to \mathbb{Z}[x]$，它满足
 
 $$
-(\psi \circ \iota)(x) = \psi(a) = x = \id_{\mathbb{Z}[x]}(x).
+(\psi \circ \iota)(x) = \psi(a) = x = \mathrm{id}_{\mathbb{Z}[x]}(x).
 $$
 
-应用 $(\mathbb{Z}[x], x)$ 泛性质的唯一性（取 $R = \mathbb{Z}[x],\; r = x$），立得 $\psi \circ \iota = \id_{\mathbb{Z}[x]}$。对称地，$\iota \circ \psi : A \to A$ 满足 $(\iota \circ \psi)(a) = \iota(x) = a = \id_A(a)$，应用 $(A, a)$ 泛性质的唯一性立得 $\iota \circ \psi = \id_A$。因此 $\iota : \mathbb{Z}[x] \xrightarrow{\sim} A$ 是环同构，且它已是满足 $\iota(x) = a$ 的唯一环同态。
+应用 $(\mathbb{Z}[x], x)$ 泛性质的唯一性（取 $R = \mathbb{Z}[x],\; r = x$），立得 $\psi \circ \iota = \mathrm{id}_{\mathbb{Z}[x]}$。对称地，$\iota \circ \psi : A \to A$ 满足 $(\iota \circ \psi)(a) = \iota(x) = a = \mathrm{id}_A(a)$，应用 $(A, a)$ 泛性质的唯一性立得 $\iota \circ \psi = \mathrm{id}_A$。因此 $\iota : \mathbb{Z}[x] \xrightarrow{\sim} A$ 是环同构，且它已是满足 $\iota(x) = a$ 的唯一环同态。
 
 **2.3.** **泛性质陈述**：在 $\mathbf{Grp}$ 中，二元组 $(\ker(\theta), \iota)$ 满足 $\theta \circ \iota = \varepsilon \circ \iota$，且对任意群 $A \in \mathbf{Grp}$ 与任意群同态 $f : A \to G$，只要满足 $\theta \circ f = \varepsilon \circ f$，就存在**唯一**群同态 $\bar{f} : A \to \ker(\theta)$ 使得 $\iota \circ \bar{f} = f$（即下方左三角形交换）：
 
@@ -412,17 +412,17 @@ $$
 (\phi \circ \psi)(v) = \phi\bigl(b(1, v)\bigr) = \mu(1, v) = 1 \cdot v = v,
 $$
 
-  故 $\phi \circ \psi = \id_V$。另一方面，比较两条线性映射 $\psi \circ \phi$ 与 $\id_{k \otimes_k V}$ 在与 $b$ 复合后的取值：对任意 $(\lambda, v) \in k \times V$，利用 $b$ 的双线性性得
+  故 $\phi \circ \psi = \mathrm{id}_V$。另一方面，比较两条线性映射 $\psi \circ \phi$ 与 $\mathrm{id}_{k \otimes_k V}$ 在与 $b$ 复合后的取值：对任意 $(\lambda, v) \in k \times V$，利用 $b$ 的双线性性得
   
 $$
 \begin{aligned}
 \bigl((\psi \circ \phi) \circ b\bigr)(\lambda, v)
       &= \psi(\lambda v) = b(1, \lambda v) = \lambda\, b(1, v) \\
-      &= b(\lambda \cdot 1, v) = b(\lambda, v) = (\id_{k\otimes_k V} \circ b)(\lambda, v).
+      &= b(\lambda \cdot 1, v) = b(\lambda, v) = (\mathrm{id}_{k\otimes_k V} \circ b)(\lambda, v).
 \end{aligned}
 $$
 
-  由 $(k \otimes_k V, b)$ 泛性质的唯一性，立得 $\psi \circ \phi = \id_{k \otimes_k V}$。因此 $\phi : k \otimes_k V \xrightarrow{\sim} V$ 是典范线性同构。
+  由 $(k \otimes_k V, b)$ 泛性质的唯一性，立得 $\psi \circ \phi = \mathrm{id}_{k \otimes_k V}$。因此 $\phi : k \otimes_k V \xrightarrow{\sim} V$ 是典范线性同构。
 
 **(b) 典范同构 $U \otimes_k (V \otimes_k W) \cong (U \otimes_k V) \otimes_k W$。**
 
@@ -445,7 +445,7 @@ $$
 (\beta \circ \alpha)\bigl(u \otimes (v \otimes w)\bigr) = \beta\bigl((u \otimes v) \otimes w\bigr) = u \otimes (v \otimes w).
 $$
 
-  由 $V \otimes_k W$ 泛性质的唯一性，得对一切 $u \in U$ 与 $t \in V \otimes_k W$ 有 $(\beta \circ \alpha)(u \otimes t) = u \otimes t$。再由 $U \otimes_k (V \otimes_k W)$ 泛性质的唯一性，立得 $\beta \circ \alpha = \id_{U \otimes_k (V \otimes_k W)}$。完全对称地，先固定 $w \in W$ 并对 $U \otimes_k V$ 应用唯一性得 $(\alpha \circ \beta)(s \otimes w) = s \otimes w$，再对 $(U \otimes_k V) \otimes_k W$ 应用唯一性得 $\alpha \circ \beta = \id_{(U \otimes_k V) \otimes_k W}$。
+  由 $V \otimes_k W$ 泛性质的唯一性，得对一切 $u \in U$ 与 $t \in V \otimes_k W$ 有 $(\beta \circ \alpha)(u \otimes t) = u \otimes t$。再由 $U \otimes_k (V \otimes_k W)$ 泛性质的唯一性，立得 $\beta \circ \alpha = \mathrm{id}_{U \otimes_k (V \otimes_k W)}$。完全对称地，先固定 $w \in W$ 并对 $U \otimes_k V$ 应用唯一性得 $(\alpha \circ \beta)(s \otimes w) = s \otimes w$，再对 $(U \otimes_k V) \otimes_k W$ 应用唯一性得 $\alpha \circ \beta = \mathrm{id}_{(U \otimes_k V) \otimes_k W}$。
 
 故 $\alpha$ 与 $\beta$ 互为逆线性同构。
 
@@ -465,13 +465,13 @@ $$
 设 $\mathcal{C}$ 具全部二元积与终对象 $1$。
 
 **第一步：证明 $A \times 1 \cong A$。**
-设 $(A \times 1, p_1 : A \times 1 \to A, p_2 : A \times 1 \to 1)$ 为积，$!^A : A \to 1$ 为到终对象的唯一态射。由积泛性质对 $(\id_A, !^A)$ 唯一诱导态射 $u \coloneqq \langle \id_A, !^A \rangle : A \to A \times 1$，满足 $p_1 \circ u = \id_A$ 与 $p_2 \circ u = !^A$。反过来检验 $u \circ p_1 = \id_{A\times 1}$：
+设 $(A \times 1, p_1 : A \times 1 \to A, p_2 : A \times 1 \to 1)$ 为积，$!^A : A \to 1$ 为到终对象的唯一态射。由积泛性质对 $(\mathrm{id}_A, !^A)$ 唯一诱导态射 $u \coloneqq \langle \mathrm{id}_A, !^A \rangle : A \to A \times 1$，满足 $p_1 \circ u = \mathrm{id}_A$ 与 $p_2 \circ u = !^A$。反过来检验 $u \circ p_1 = \mathrm{id}_{A\times 1}$：
 
 $$
-p_1 \circ (u \circ p_1) = (p_1 \circ u) \circ p_1 = \id_A \circ p_1 = p_1 = p_1 \circ \id_{A\times 1},
+p_1 \circ (u \circ p_1) = (p_1 \circ u) \circ p_1 = \mathrm{id}_A \circ p_1 = p_1 = p_1 \circ \mathrm{id}_{A\times 1},
 $$
 
-而 $p_2 \circ (u \circ p_1)$ 与 $p_2 \circ \id_{A\times 1}$ 都是从 $A \times 1$ 到终对象 $1$ 的态射，由终对象的唯一性立得 $p_2 \circ (u \circ p_1) = p_2 \circ \id_{A\times 1}$。由积 $A \times 1$ 泛性质的唯一性，得 $u \circ p_1 = \id_{A\times 1}$。因此 $p_1 : A \times 1 \xrightarrow{\sim} A$ 为典范同构。
+而 $p_2 \circ (u \circ p_1)$ 与 $p_2 \circ \mathrm{id}_{A\times 1}$ 都是从 $A \times 1$ 到终对象 $1$ 的态射，由终对象的唯一性立得 $p_2 \circ (u \circ p_1) = p_2 \circ \mathrm{id}_{A\times 1}$。由积 $A \times 1$ 泛性质的唯一性，得 $u \circ p_1 = \mathrm{id}_{A\times 1}$。因此 $p_1 : A \times 1 \xrightarrow{\sim} A$ 为典范同构。
 
 **第二步：证明 $(A \times B) \times C \cong A \times (B \times C)$。**
 记两层投影如下：
@@ -496,7 +496,7 @@ $$
 \beta \coloneqq \bigl\langle \langle r_1,\; s_2 \circ r_{23} \rangle,\; s_3 \circ r_{23} \bigr\rangle : A \times (B \times C) \longrightarrow (A \times B) \times C.
 $$
 
-- 验证 $\beta \circ \alpha = \id_{(A\times B)\times C}$：先与 $q_3$ 复合得
+- 验证 $\beta \circ \alpha = \mathrm{id}_{(A\times B)\times C}$：先与 $q_3$ 复合得
   
 $$
 q_3 \circ \beta \circ \alpha = (s_3 \circ r_{23}) \circ \alpha = s_3 \circ \langle p_2 \circ q_{12}, q_3 \rangle = q_3 = q_3 \circ \mathrm{id}.
@@ -513,8 +513,8 @@ $$
 p_2 \circ (q_{12} \circ \beta \circ \alpha) = p_2 \circ \langle r_1, s_2 \circ r_{23} \rangle \circ \alpha = s_2 \circ r_{23} \circ \alpha = s_2 \circ \langle p_2 \circ q_{12}, q_3 \rangle = p_2 \circ q_{12}.
 $$
 
-  由 $A \times B$ 泛性质的唯一性得 $q_{12} \circ \beta \circ \alpha = q_{12} = q_{12} \circ \mathrm{id}$；再由 $(A \times B) \times C$ 泛性质的唯一性，得 $\beta \circ \alpha = \id_{(A\times B)\times C}$。
-- 验证 $\alpha \circ \beta = \id_{A\times (B\times C)}$：先与 $r_1$ 复合得
+  由 $A \times B$ 泛性质的唯一性得 $q_{12} \circ \beta \circ \alpha = q_{12} = q_{12} \circ \mathrm{id}$；再由 $(A \times B) \times C$ 泛性质的唯一性，得 $\beta \circ \alpha = \mathrm{id}_{(A\times B)\times C}$。
+- 验证 $\alpha \circ \beta = \mathrm{id}_{A\times (B\times C)}$：先与 $r_1$ 复合得
   
 $$
 r_1 \circ \alpha \circ \beta = (p_1 \circ q_{12}) \circ \beta = p_1 \circ \langle r_1, s_2 \circ r_{23} \rangle = r_1 = r_1 \circ \mathrm{id}.
@@ -535,7 +535,7 @@ $$
 s_3 \circ (r_{23} \circ \alpha \circ \beta) = s_3 \circ \langle p_2 \circ q_{12}, q_3 \rangle \circ \beta = q_3 \circ \beta = s_3 \circ r_{23}.
 $$
 
-  先后由 $B \times C$ 与 $A \times (B \times C)$ 泛性质的唯一性，得 $r_{23} \circ \alpha \circ \beta = r_{23}$ 及 $\alpha \circ \beta = \id_{A\times(B\times C)}$。
+  先后由 $B \times C$ 与 $A \times (B \times C)$ 泛性质的唯一性，得 $r_{23} \circ \alpha \circ \beta = r_{23}$ 及 $\alpha \circ \beta = \mathrm{id}_{A\times(B\times C)}$。
 
 故 $\alpha$ 与 $\beta$ 互为典范逆同构。
 
@@ -607,15 +607,15 @@ $$
 **3.1.** **(a) 群的中心 $Z$ 无法扩充为函子 $\mathbf{Grp} \to \mathbf{Grp}$。**
 考察二阶循环群 $C_2 = \mathbb{Z}/2\mathbb{Z} = \{0, 1\}$ 与三次对称群 $S_3$。由于 $C_2$ 是阿贝尔群，有 $Z(C_2) = C_2$；而在 $S_3$ 中，任意 $2$-轮换 $(12)$ 与 $(13)$ 不可交换（$(12)(13)=(132)\neq (123)=(13)(12)$），任意 $3$-轮换 $(123)$ 与 $(12)$ 不可交换（$(123)(12)=(13)\neq (23)=(12)(123)$），故 $Z(S_3) = \{e\}$。
 
-构造两条群同态：嵌入 $i : C_2 \hookrightarrow S_3$（令 $i(1) = (12)$）与符号同态 $\operatorname{sgn} : S_3 \twoheadrightarrow C_2$（偶置换映至 $0$，奇置换映至 $1$）。因为 $\operatorname{sgn}(i(1)) = \operatorname{sgn}((12)) = 1$，有 $\operatorname{sgn} \circ i = \id_{C_2}$。
+构造两条群同态：嵌入 $i : C_2 \hookrightarrow S_3$（令 $i(1) = (12)$）与符号同态 $\operatorname{sgn} : S_3 \twoheadrightarrow C_2$（偶置换映至 $0$，奇置换映至 $1$）。因为 $\operatorname{sgn}(i(1)) = \operatorname{sgn}((12)) = 1$，有 $\operatorname{sgn} \circ i = \mathrm{id}_{C_2}$。
 
 反证：假设存在函子 $Z : \mathbf{Grp} \to \mathbf{Grp}$ 在对象上将每个群 $G$ 映至其中心 $Z(G)$（甚至不假定 $Z(\phi)$ 是 $\phi$ 的限制！）。由函子律必有
 
 $$
-Z(\operatorname{sgn}) \circ Z(i) = Z(\operatorname{sgn} \circ i) = Z(\id_{C_2}) = \id_{Z(C_2)} = \id_{C_2}.
+Z(\operatorname{sgn}) \circ Z(i) = Z(\operatorname{sgn} \circ i) = Z(\mathrm{id}_{C_2}) = \mathrm{id}_{Z(C_2)} = \mathrm{id}_{C_2}.
 $$
 
-然而态射 $Z(i) : C_2 \to \{e\}$ 与 $Z(\operatorname{sgn}) : \{e\} \to C_2$ 的复合必经过平凡群 $\{e\}$，故 $Z(\operatorname{sgn}) \circ Z(i)$ 是零同态（将 $1$ 映至 $0$），绝不可能等于恒等同态 $\id_{C_2}$（将 $1$ 映至 $1$）！矛盾。故 $G \mapsto Z(G)$ 无法扩充为函子 $\mathbf{Grp} \to \mathbf{Grp}$。
+然而态射 $Z(i) : C_2 \to \{e\}$ 与 $Z(\operatorname{sgn}) : \{e\} \to C_2$ 的复合必经过平凡群 $\{e\}$，故 $Z(\operatorname{sgn}) \circ Z(i)$ 是零同态（将 $1$ 映至 $0$），绝不可能等于恒等同态 $\mathrm{id}_{C_2}$（将 $1$ 映至 $1$）！矛盾。故 $G \mapsto Z(G)$ 无法扩充为函子 $\mathbf{Grp} \to \mathbf{Grp}$。
 
 **(b) 限制到群胚 $\mathbf{Grp}^{\mathrm{iso}}$ 时 $Z : \mathbf{Grp}^{\mathrm{iso}} \to \mathbf{Grp}$ 是函子。**
 设 $\phi : G \xrightarrow{\sim} H$ 为群同构。先证 $\phi(Z(G)) \subseteq Z(H)$：任取 $z \in Z(G)$ 与 $h \in H$。因为 $\phi$ 是满射，存在 $g \in G$ 使 $\phi(g) = h$。于是
@@ -626,7 +626,7 @@ $$
 
 故 $\phi(z) \in Z(H)$。因此限制映射 $Z(\phi) \coloneqq \phi|_{Z(G)} : Z(G) \to Z(H)$ 良定义且为群同态（甚至也是同构，逆为 $Z(\phi^{-1})$）。
 
-验证函子律：对任意群 $G$，$Z(\id_G) = (\id_G)|_{Z(G)} = \id_{Z(G)}$；对群同构 $\phi : G \xrightarrow{\sim} H$ 与 $\psi : H \xrightarrow{\sim} K$，对一切 $z \in Z(G)$ 有
+验证函子律：对任意群 $G$，$Z(\mathrm{id}_G) = (\mathrm{id}_G)|_{Z(G)} = \mathrm{id}_{Z(G)}$；对群同构 $\phi : G \xrightarrow{\sim} H$ 与 $\psi : H \xrightarrow{\sim} K$，对一切 $z \in Z(G)$ 有
 
 $$
 Z(\psi \circ \phi)(z) = (\psi \circ \phi)(z) = \psi\bigl(\phi(z)\bigr) = \bigl(Z(\psi) \circ Z(\phi)\bigr)(z),
@@ -661,31 +661,31 @@ $$
 **3.3.** **(a) 全忠实函子反映并（在对象层面）创造同构。**
 设 $F : \mathcal{C} \to \mathcal{D}$ 全忠实。
 
-1. **反映同构**：设 $f : X \to Y$ 为 $\mathcal{C}$ 中态射且 $Ff : FX \to FY$ 是 $\mathcal{D}$ 中的同构，记其逆为 $k : FY \to FX$（满足 $k \circ Ff = \id_{FX}$ 与 $Ff \circ k = \id_{FY}$）。由 $F$ 满，存在态射 $g : Y \to X$ 使 $Fg = k$。于是
+1. **反映同构**：设 $f : X \to Y$ 为 $\mathcal{C}$ 中态射且 $Ff : FX \to FY$ 是 $\mathcal{D}$ 中的同构，记其逆为 $k : FY \to FX$（满足 $k \circ Ff = \mathrm{id}_{FX}$ 与 $Ff \circ k = \mathrm{id}_{FY}$）。由 $F$ 满，存在态射 $g : Y \to X$ 使 $Fg = k$。于是
   
 $$
 \begin{aligned}
-F(g \circ f) &= Fg \circ Ff = k \circ Ff = \id_{FX} = F(\id_X), \\
-    F(f \circ g) &= Ff \circ Fg = Ff \circ k = \id_{FY} = F(\id_Y).
+F(g \circ f) &= Fg \circ Ff = k \circ Ff = \mathrm{id}_{FX} = F(\mathrm{id}_X), \\
+    F(f \circ g) &= Ff \circ Fg = Ff \circ k = \mathrm{id}_{FY} = F(\mathrm{id}_Y).
 \end{aligned}
 $$
 
-  由 $F$ 忠实，立得 $g \circ f = \id_X$ 且 $f \circ g = \id_Y$，故 $f$ 是 $\mathcal{C}$ 中的同构。
+  由 $F$ 忠实，立得 $g \circ f = \mathrm{id}_X$ 且 $f \circ g = \mathrm{id}_Y$，故 $f$ 是 $\mathcal{C}$ 中的同构。
 2. **对象层面创造同构**：设 $FX \cong FY$，取同构 $u : FX \xrightarrow{\sim} FY$。由 $F$ 满，存在 $f : X \to Y$ 使 $Ff = u$。既然 $Ff = u$ 是同构，由 (1) 立知 $f : X \xrightarrow{\sim} Y$ 是 $\mathcal{C}$ 中的同构，故 $X \cong Y$（且因 $F$ 忠实，提升 $f$ 唯一）。
 
 **(b) 反例构造。**
 
-- **忠实但不满的函子未必反映同构**：取遗忘函子 $U : \mathbf{Top} \to \mathbf{Set}$。连续映射由其底层函数完全决定，故 $U$ 忠实；但并非所有集合函数都连续，故 $U$ 不满。在二元集 $S = \{0, 1\}$ 上分别赋予离散拓扑（记为 $S_{\mathrm{disc}}$）与平庸拓扑（记为 $S_{\mathrm{indisc}}$），考虑恒等映射 $f : S_{\mathrm{disc}} \to S_{\mathrm{indisc}},\; x \mapsto x$。显然 $f$ 连续，且 $U(f) = \id_S$ 是 $\mathbf{Set}$ 中的双射（同构）；但 $f$ 在 $\mathbf{Top}$ 中不是同胚（逆映射不连续，因开集 $\{0\} \subseteq S_{\mathrm{disc}}$ 在 $S_{\mathrm{indisc}}$ 中非开）。故 $U$ 不反映同构。
-- **满但不忠实的函子未必反映同构**：设 $M = (\{1, 0\}, \cdot, 1)$ 为二元乘法幺半群（$1\cdot x = x\cdot 1 = x,\; 0\cdot 0 = 0$），视作单对象范畴 $BM$；令 $\mathbf{1} = (\bullet)$ 为终范畴，考察唯一函子 $F : BM \to \mathbf{1}$（将唯一对象映至 $\bullet$，将 $0, 1$ 皆映至 $\id_\bullet$）。
+- **忠实但不满的函子未必反映同构**：取遗忘函子 $U : \mathbf{Top} \to \mathbf{Set}$。连续映射由其底层函数完全决定，故 $U$ 忠实；但并非所有集合函数都连续，故 $U$ 不满。在二元集 $S = \{0, 1\}$ 上分别赋予离散拓扑（记为 $S_{\mathrm{disc}}$）与平庸拓扑（记为 $S_{\mathrm{indisc}}$），考虑恒等映射 $f : S_{\mathrm{disc}} \to S_{\mathrm{indisc}},\; x \mapsto x$。显然 $f$ 连续，且 $U(f) = \mathrm{id}_S$ 是 $\mathbf{Set}$ 中的双射（同构）；但 $f$ 在 $\mathbf{Top}$ 中不是同胚（逆映射不连续，因开集 $\{0\} \subseteq S_{\mathrm{disc}}$ 在 $S_{\mathrm{indisc}}$ 中非开）。故 $U$ 不反映同构。
+- **满但不忠实的函子未必反映同构**：设 $M = (\{1, 0\}, \cdot, 1)$ 为二元乘法幺半群（$1\cdot x = x\cdot 1 = x,\; 0\cdot 0 = 0$），视作单对象范畴 $BM$；令 $\mathbf{1} = (\bullet)$ 为终范畴，考察唯一函子 $F : BM \to \mathbf{1}$（将唯一对象映至 $\bullet$，将 $0, 1$ 皆映至 $\mathrm{id}_\bullet$）。
   
-- $F$ 是**满的**：两范畴均只有一个对象，唯一的态射集映射 $F_{\bullet,\bullet} : \{1, 0\} \to \{\id_\bullet\}$ 是满射；
-- $F$ **不忠实**：$F(0) = \id_\bullet = F(1)$ 但 $0 \neq 1$；
-- $F$ **不反映同构**：态射 $0 : \bullet \to \bullet$ 在 $BM$ 中不是同构（无元素 $x \in M$ 使 $0\cdot x = 1$），然而 $F(0) = \id_\bullet$ 在 $\mathbf{1}$ 中却是同构！
+- $F$ 是**满的**：两范畴均只有一个对象，唯一的态射集映射 $F_{\bullet,\bullet} : \{1, 0\} \to \{\mathrm{id}_\bullet\}$ 是满射；
+- $F$ **不忠实**：$F(0) = \mathrm{id}_\bullet = F(1)$ 但 $0 \neq 1$；
+- $F$ **不反映同构**：态射 $0 : \bullet \to \bullet$ 在 $BM$ 中不是同构（无元素 $x \in M$ 使 $0\cdot x = 1$），然而 $F(0) = \mathrm{id}_\bullet$ 在 $\mathbf{1}$ 中却是同构！
 
 **3.4.** **(a) 函子范畴的对偶同构 $[\mathcal{A}^{\mathrm{op}}, \mathcal{B}^{\mathrm{op}}] \cong [\mathcal{A}, \mathcal{B}]^{\mathrm{op}}$。**
 构造函子 $\Phi : [\mathcal{A}, \mathcal{B}]^{\mathrm{op}} \to [\mathcal{A}^{\mathrm{op}}, \mathcal{B}^{\mathrm{op}}]$ 如下：
 
-1. **对象作用**：对每个对象 $F \in [\mathcal{A}, \mathcal{B}]^{\mathrm{op}}$（即函子 $F : \mathcal{A} \to \mathcal{B}$），定义对偶函子 $F^{\mathrm{op}} : \mathcal{A}^{\mathrm{op}} \to \mathcal{B}^{\mathrm{op}}$ 为 $F^{\mathrm{op}}(A) \coloneqq F(A)$ 与 $F^{\mathrm{op}}(f^{\mathrm{op}}) \coloneqq (Ff)^{\mathrm{op}}$（对 $f : A \to A'$）。验证函子律：$F^{\mathrm{op}}((\id_A)^{\mathrm{op}}) = (F\id_A)^{\mathrm{op}} = (\id_{FA})^{\mathrm{op}}$，且对可复合的 $g^{\mathrm{op}} : A'' \to A'$、$f^{\mathrm{op}} : A' \to A$ 有
+1. **对象作用**：对每个对象 $F \in [\mathcal{A}, \mathcal{B}]^{\mathrm{op}}$（即函子 $F : \mathcal{A} \to \mathcal{B}$），定义对偶函子 $F^{\mathrm{op}} : \mathcal{A}^{\mathrm{op}} \to \mathcal{B}^{\mathrm{op}}$ 为 $F^{\mathrm{op}}(A) \coloneqq F(A)$ 与 $F^{\mathrm{op}}(f^{\mathrm{op}}) \coloneqq (Ff)^{\mathrm{op}}$（对 $f : A \to A'$）。验证函子律：$F^{\mathrm{op}}((\mathrm{id}_A)^{\mathrm{op}}) = (F\mathrm{id}_A)^{\mathrm{op}} = (\mathrm{id}_{FA})^{\mathrm{op}}$，且对可复合的 $g^{\mathrm{op}} : A'' \to A'$、$f^{\mathrm{op}} : A' \to A$ 有
   
 $$
 \begin{aligned}
@@ -707,7 +707,7 @@ F^{\mathrm{op}}(f^{\mathrm{op}}) \circ_{\mathcal{B}^{\mathrm{op}}} (\alpha_{A'})
 $$
 
   故 $\Phi(\alpha^{\mathrm{op}})$ 是合法自然变换。
-3. **验证 $\Phi$ 是范畴同构**：显然 $\Phi((\id_F)^{\mathrm{op}}) = \id_{F^{\mathrm{op}}}$。对 $[\mathcal{A}, \mathcal{B}]^{\mathrm{op}}$ 中可复合的 $H \xrightarrow{\beta^{\mathrm{op}}} G \xrightarrow{\alpha^{\mathrm{op}}} F$（对应 $F \xRightarrow{\alpha} G \xRightarrow{\beta} H$），逐分量计算
+3. **验证 $\Phi$ 是范畴同构**：显然 $\Phi((\mathrm{id}_F)^{\mathrm{op}}) = \mathrm{id}_{F^{\mathrm{op}}}$。对 $[\mathcal{A}, \mathcal{B}]^{\mathrm{op}}$ 中可复合的 $H \xrightarrow{\beta^{\mathrm{op}}} G \xrightarrow{\alpha^{\mathrm{op}}} F$（对应 $F \xRightarrow{\alpha} G \xRightarrow{\beta} H$），逐分量计算
   
 $$
 \begin{aligned}
@@ -719,23 +719,23 @@ $$
 
   因此 $\Phi$ 是函子。对称地，由于 $(\mathcal{A}^{\mathrm{op}})^{\mathrm{op}} = \mathcal{A}$ 与 $(\mathcal{B}^{\mathrm{op}})^{\mathrm{op}} = \mathcal{B}$，反向函子 $\Psi : [\mathcal{A}^{\mathrm{op}}, \mathcal{B}^{\mathrm{op}}] \to [\mathcal{A}, \mathcal{B}]^{\mathrm{op}}$（送 $H \mapsto H^{\mathrm{op}}$、$\gamma \mapsto (\gamma^{\mathrm{op}})^{\mathrm{op}}$）逐对象逐态射与 $\Phi$ 严格互逆，即 $\Psi \circ \Phi = \mathrm{id}$ 且 $\Phi \circ \Psi = \mathrm{id}$。故 $[\mathcal{A}^{\mathrm{op}}, \mathcal{B}^{\mathrm{op}}] \cong [\mathcal{A}, \mathcal{B}]^{\mathrm{op}}$。
 
-**(b) $\id_{\mathbf{Set}}$ 与 $(-)_+$ 之间的自然变换。**
+**(b) $\mathrm{id}_{\mathbf{Set}}$ 与 $(-)_+$ 之间的自然变换。**
 回忆 $X_+ = X \sqcup \{*\}$，对函数 $f : X \to Y$ 有 $f_+(x) = f(x)$（$x \in X$）且 $f_+(*) = *$。
 
-- **自然变换 $\alpha : \id_{\mathbf{Set}} \Rightarrow (-)_+$ 恰好有 2 条**：
+- **自然变换 $\alpha : \mathrm{id}_{\mathbf{Set}} \Rightarrow (-)_+$ 恰好有 2 条**：
   
 1. 典范嵌入 $\iota_X : X \to X_+,\; x \mapsto x$；
 2. 常基点变换 $\kappa_X : X \to X_+,\; x \mapsto *$。
 
-  *验证*：易验 $\iota$ 与 $\kappa$ 均满足自然性方块（$f_+(\iota_X(x)) = f(x) = \iota_Y(f(x))$ 且 $f_+(\kappa_X(x)) = * = \kappa_Y(f(x))$）。反过来，设 $\alpha : \id_{\mathbf{Set}} \Rightarrow (-)_+$ 为任意自然变换。考察单点集 $1 = \{\bullet\}$ 处的分量 $\alpha_1 : \{\bullet\} \to \{\bullet, *\}$，其取值 $\alpha_1(\bullet)$ 仅有两类可能：对任意集合 $X$ 与任意元素 $x \in X$，考虑常值映射 $\hat{x} : 1 \to X,\; \bullet \mapsto x$。由 $\alpha$ 关于 $\hat{x}$ 的自然性方块 $\alpha_X \circ \hat{x} = \hat{x}_+ \circ \alpha_1$，在 $\bullet$ 处求值即得
+  *验证*：易验 $\iota$ 与 $\kappa$ 均满足自然性方块（$f_+(\iota_X(x)) = f(x) = \iota_Y(f(x))$ 且 $f_+(\kappa_X(x)) = * = \kappa_Y(f(x))$）。反过来，设 $\alpha : \mathrm{id}_{\mathbf{Set}} \Rightarrow (-)_+$ 为任意自然变换。考察单点集 $1 = \{\bullet\}$ 处的分量 $\alpha_1 : \{\bullet\} \to \{\bullet, *\}$，其取值 $\alpha_1(\bullet)$ 仅有两类可能：对任意集合 $X$ 与任意元素 $x \in X$，考虑常值映射 $\hat{x} : 1 \to X,\; \bullet \mapsto x$。由 $\alpha$ 关于 $\hat{x}$ 的自然性方块 $\alpha_X \circ \hat{x} = \hat{x}_+ \circ \alpha_1$，在 $\bullet$ 处求值即得
   
 $$
 \alpha_X(x) = (\alpha_X \circ \hat{x})(\bullet) = \hat{x}_+\bigl(\alpha_1(\bullet)\bigr).
 $$
 
   若 $\alpha_1(\bullet) = \bullet$，则 $\alpha_X(x) = \hat{x}_+(\bullet) = x = \iota_X(x)$，即 $\alpha = \iota$；若 $\alpha_1(\bullet) = *$，则 $\alpha_X(x) = \hat{x}_+(*) = * = \kappa_X(x)$，即 $\alpha = \kappa$。因此仅有这 2 条自然变换。
-- **反方向 $(-)_+ \Rightarrow \id_{\mathbf{Set}}$ 不存在任何自然变换**：
-  反证，若存在自然变换 $\beta : (-)_+ \Rightarrow \id_{\mathbf{Set}}$，则其在空集 $\emptyset$ 处的分量必须是一个函数
+- **反方向 $(-)_+ \Rightarrow \mathrm{id}_{\mathbf{Set}}$ 不存在任何自然变换**：
+  反证，若存在自然变换 $\beta : (-)_+ \Rightarrow \mathrm{id}_{\mathbf{Set}}$，则其在空集 $\emptyset$ 处的分量必须是一个函数
   
 $$
 \beta_\emptyset : \emptyset_+ = \{*\} \longrightarrow \emptyset.
@@ -746,7 +746,7 @@ $$
 **3.5.** **(a) 双函子与相容单变元函子族的等价性。**
 
 - **（从双函子到两族单变元函子）**设 $F : \mathcal{A} \times \mathcal{B} \to \mathcal{C}$ 为双函子。
-  对每个 $A \in \mathcal{A}$，定义 $F^A : \mathcal{B} \to \mathcal{C}$ 为 $F^A(B) \coloneqq F(A, B)$、$F^A(g) \coloneqq F(\id_A, g)$；因 $F^A(\id_B) = F(\id_A, \id_B) = \id_{F(A,B)}$ 且 $F^A(g' \circ g) = F(\id_A \circ \id_A, g' \circ g) = F(\id_A, g') \circ F(\id_A, g) = F^A(g') \circ F^A(g)$，故 $F^A$ 是函子。对称地，对每个 $B \in \mathcal{B}$ 定义 $F_B(A) \coloneqq F(A, B)$、$F_B(f) \coloneqq F(f, \id_B)$，同理为函子。显然 $F^A(B) = F(A, B) = F_B(A)$；对任意 $f : A \to A'$ 与 $g : B \to B'$，由 $\mathcal{A} \times \mathcal{B}$ 中的恒等式 $(\id_{A'}, g) \circ (f, \id_B) = (f, g) = (f, \id_{B'}) \circ (\id_A, g)$ 施加函子 $F$，立得
+  对每个 $A \in \mathcal{A}$，定义 $F^A : \mathcal{B} \to \mathcal{C}$ 为 $F^A(B) \coloneqq F(A, B)$、$F^A(g) \coloneqq F(\mathrm{id}_A, g)$；因 $F^A(\mathrm{id}_B) = F(\mathrm{id}_A, \mathrm{id}_B) = \mathrm{id}_{F(A,B)}$ 且 $F^A(g' \circ g) = F(\mathrm{id}_A \circ \mathrm{id}_A, g' \circ g) = F(\mathrm{id}_A, g') \circ F(\mathrm{id}_A, g) = F^A(g') \circ F^A(g)$，故 $F^A$ 是函子。对称地，对每个 $B \in \mathcal{B}$ 定义 $F_B(A) \coloneqq F(A, B)$、$F_B(f) \coloneqq F(f, \mathrm{id}_B)$，同理为函子。显然 $F^A(B) = F(A, B) = F_B(A)$；对任意 $f : A \to A'$ 与 $g : B \to B'$，由 $\mathcal{A} \times \mathcal{B}$ 中的恒等式 $(\mathrm{id}_{A'}, g) \circ (f, \mathrm{id}_B) = (f, g) = (f, \mathrm{id}_{B'}) \circ (\mathrm{id}_A, g)$ 施加函子 $F$，立得
   
 $$
 F^{A'}(g) \circ F_B(f) = F(f, g) = F_{B'}(f) \circ F^A(g).
@@ -757,7 +757,7 @@ $$
 F(f, g) \coloneqq F^{A'}(g) \circ F_B(f) = F_{B'}(f) \circ F^A(g).
 $$
 
-  检验函子律：$F(\id_A, \id_B) = F^A(\id_B) \circ F_B(\id_A) = \id_{F^A(B)} \circ \id_{F_B(A)} = \id_{F(A,B)}$；对可复合的 $(f, g) : (A, B) \to (A', B')$ 与 $(f', g') : (A', B') \to (A'', B'')$，利用中间项的交换关系与单变元函子律计算：
+  检验函子律：$F(\mathrm{id}_A, \mathrm{id}_B) = F^A(\mathrm{id}_B) \circ F_B(\mathrm{id}_A) = \mathrm{id}_{F^A(B)} \circ \mathrm{id}_{F_B(A)} = \mathrm{id}_{F(A,B)}$；对可复合的 $(f, g) : (A, B) \to (A', B')$ 与 $(f', g') : (A', B') \to (A'', B'')$，利用中间项的交换关系与单变元函子律计算：
   
 $$
 \begin{aligned}
@@ -770,14 +770,14 @@ F(f', g') \circ F(f, g)
 $$
 
   故 $F : \mathcal{A} \times \mathcal{B} \to \mathcal{C}$ 确为双函子。
-- **（严格互逆）**从双函子 $F$ 提取 $(F^A, F_B)$ 再重建恰得 $F^{A'}(g) \circ F_B(f) = F(f, g)$；从 $(F^A, F_B)$ 构造 $F$ 再提取恰得 $F(\id_A, g) = F^A(g) \circ \mathrm{id} = F^A(g)$ 与 $F(f, \id_B) = \mathrm{id} \circ F_B(f) = F_B(f)$。两者严格一一对应。
+- **（严格互逆）**从双函子 $F$ 提取 $(F^A, F_B)$ 再重建恰得 $F^{A'}(g) \circ F_B(f) = F(f, g)$；从 $(F^A, F_B)$ 构造 $F$ 再提取恰得 $F(\mathrm{id}_A, g) = F^A(g) \circ \mathrm{id} = F^A(g)$ 与 $F(f, \mathrm{id}_B) = \mathrm{id} \circ F_B(f) = F_B(f)$。两者严格一一对应。
 
 **(b) 自然变换即函子 $\mathcal{C} \times \mathbf{2} \to \mathcal{D}$。**
-记箭头范畴 $\mathbf{2} = (0 \xrightarrow{\tau} 1)$（仅含对象 $0, 1$，恒等态射 $\id_0, \id_1$ 与唯一非恒等态射 $\tau : 0 \to 1$）。直接对 $\mathcal{C} \times \mathbf{2}$ 应用 (a)：给出满足 $H(-, 0) = F$ 与 $H(-, 1) = G$ 的双函子 $H : \mathcal{C} \times \mathbf{2} \to \mathcal{D}$，精确等价于给出：
+记箭头范畴 $\mathbf{2} = (0 \xrightarrow{\tau} 1)$（仅含对象 $0, 1$，恒等态射 $\mathrm{id}_0, \mathrm{id}_1$ 与唯一非恒等态射 $\tau : 0 \to 1$）。直接对 $\mathcal{C} \times \mathbf{2}$ 应用 (a)：给出满足 $H(-, 0) = F$ 与 $H(-, 1) = G$ 的双函子 $H : \mathcal{C} \times \mathbf{2} \to \mathcal{D}$，精确等价于给出：
 
 1. 两个固定 $\mathbf{2}$-对象的函子 $H_0 = F$ 与 $H_1 = G$；
 2. 对每个 $c \in \mathcal{C}$，一个函子 $H^c : \mathbf{2} \to \mathcal{D}$ 满足 $H^c(0) = Fc$ 与 $H^c(1) = Gc$。因 $\mathbf{2}$ 仅有唯一非恒等态射 $\tau : 0 \to 1$ 且无非平凡复合关系，给出 $H^c$ 精确等价于指定一条态射 $\alpha_c \coloneqq H^c(\tau) : Fc \to Gc$；
-3. 相容交换关系 $H^{c'}(u) \circ H_i(f) = H_j(f) \circ H^c(u)$（对一切 $f : c \to c'$ 与 $u : i \to j$）。当 $u = \id_0$ 或 $\id_1$ 时该式退化为 $\mathrm{id} \circ Ff = Ff \circ \mathrm{id}$ 与 $\mathrm{id} \circ Gf = Gf \circ \mathrm{id}$（自动成立）；当 $u = \tau : 0 \to 1$ 时该式化为
+3. 相容交换关系 $H^{c'}(u) \circ H_i(f) = H_j(f) \circ H^c(u)$（对一切 $f : c \to c'$ 与 $u : i \to j$）。当 $u = \mathrm{id}_0$ 或 $\mathrm{id}_1$ 时该式退化为 $\mathrm{id} \circ Ff = Ff \circ \mathrm{id}$ 与 $\mathrm{id} \circ Gf = Gf \circ \mathrm{id}$（自动成立）；当 $u = \tau : 0 \to 1$ 时该式化为
   
 $$
 H^{c'}(\tau) \circ H_0(f) = H_1(f) \circ H^c(\tau), \qquad \text{即} \qquad \alpha_{c'} \circ Ff = Gf \circ \alpha_c,
@@ -785,7 +785,7 @@ $$
 
   这恰恰是自然变换 $\alpha : F \Rightarrow G$ 的自然性方块！
 
-因此，$H \mapsto \alpha$（$\alpha_c = H(\id_c, \tau)$）与 $\alpha \mapsto H$（$H(f, \id_0)=Ff,\; H(f, \id_1)=Gf,\; H(f, \tau)=Gf \circ \alpha_c = \alpha_{c'} \circ Ff$）构成严格一一对应。
+因此，$H \mapsto \alpha$（$\alpha_c = H(\mathrm{id}_c, \tau)$）与 $\alpha \mapsto H$（$H(f, \mathrm{id}_0)=Ff,\; H(f, \mathrm{id}_1)=Gf,\; H(f, \tau)=Gf \circ \alpha_c = \alpha_{c'} \circ Ff$）构成严格一一对应。
 
 **3.6.** **(a) 伪造的 `Maybe` 实例违背保恒等律。**
 若定义 `fmap _ _ = Nothing`，则它违背**第一条函子律（保恒等律 `fmap id = id`）**：对任意值 `Just x`，
@@ -900,7 +900,7 @@ for (const sample of [[], [7], [1, 2, 3], [-5, 0, 9]]) {
 **4.1.** **(a) 素数阶元素函子 $U_p \cong \mathbf{Grp}(\mathbb{Z}/p\mathbb{Z}, -)$。**
 因为 $p$ 为素数，群 $G$ 中元素 $g$ 的阶为 $1$ 或 $p$ 当且仅当其阶整除 $p$，即精确等价于 $g^p = e_G$。因此 $U_p(G) = \{g \in G \mid g^p = e_G\}$。
 
-- **在群同态上的定义**：对任意群同态 $\phi : G \to H$ 与 $g \in U_p(G)$，有 $\bigl(\phi(g)\bigr)^p = \phi(g^p) = \phi(e_G) = e_H$，故 $\phi(g) \in U_p(H)$。于是定义 $U_p(\phi) : U_p(G) \to U_p(H),\; g \mapsto \phi(g)$。显然 $U_p(\id_G) = \id_{U_p(G)}$ 且 $U_p(\psi \circ \phi) = U_p(\psi) \circ U_p(\phi)$，故 $U_p : \mathbf{Grp} \to \mathbf{Set}$ 是良定义协变函子。
+- **在群同态上的定义**：对任意群同态 $\phi : G \to H$ 与 $g \in U_p(G)$，有 $\bigl(\phi(g)\bigr)^p = \phi(g^p) = \phi(e_G) = e_H$，故 $\phi(g) \in U_p(H)$。于是定义 $U_p(\phi) : U_p(G) \to U_p(H),\; g \mapsto \phi(g)$。显然 $U_p(\mathrm{id}_G) = \mathrm{id}_{U_p(G)}$ 且 $U_p(\psi \circ \phi) = U_p(\psi) \circ U_p(\phi)$，故 $U_p : \mathbf{Grp} \to \mathbf{Set}$ 是良定义协变函子。
 - **构造自然同构 $\alpha : \mathbf{Grp}(\mathbb{Z}/p\mathbb{Z}, -) \xrightarrow{\sim} U_p$**：记 $\mathbb{Z}/p\mathbb{Z}$ 的标准生成元为 $\bar{1}$。对每个群 $G$，定义
   
 $$
@@ -944,7 +944,7 @@ $$
 
 由此得自然同构 $\mathbf{Top}(-, S) \cong \mathcal{O}$（泛元素为开集 $\{1\} \in \mathcal{O}(S)$）。
 
-**4.2.** 将幺半群 $(M, \cdot, 1)$ 视作单对象范畴 $BM$（唯一对象 $\bullet$，态射集 $BM(\bullet, \bullet) = M$，复合 $m_2 \circ m_1 = m_2 m_1$，恒等态射 $\id_\bullet = 1$）。一个逆变预层 $X : (BM)^{\mathrm{op}} \to \mathbf{Set}$ 确定底层集合 $X \coloneqq X(\bullet)$ 与作用 $x \cdot m \coloneqq X(m)(x)$；逆变函子律 $X(1) = \id_X$ 与 $X(m_2 \circ m_1) = X(m_1) \circ X(m_2)$ 精确翻译为右 $M$-作用公理：
+**4.2.** 将幺半群 $(M, \cdot, 1)$ 视作单对象范畴 $BM$（唯一对象 $\bullet$，态射集 $BM(\bullet, \bullet) = M$，复合 $m_2 \circ m_1 = m_2 m_1$，恒等态射 $\mathrm{id}_\bullet = 1$）。一个逆变预层 $X : (BM)^{\mathrm{op}} \to \mathbf{Set}$ 确定底层集合 $X \coloneqq X(\bullet)$ 与作用 $x \cdot m \coloneqq X(m)(x)$；逆变函子律 $X(1) = \mathrm{id}_X$ 与 $X(m_2 \circ m_1) = X(m_1) \circ X(m_2)$ 精确翻译为右 $M$-作用公理：
 
 $$
 x \cdot 1 = x, \qquad x \cdot (m_2 m_1) = X(m_1)\bigl(X(m_2)(x)\bigr) = (x \cdot m_2) \cdot m_1.
@@ -1007,52 +1007,52 @@ $$
 穷举全部 $4$ 个子集 $T \subseteq \Omega$，即得全部分类：
 
 1. $T = \emptyset$：$\alpha^{\emptyset}_A(S) = \emptyset$（**常空集变换**）；
-2. $T = \{\top\}$：$\alpha^{\{\top\}}_A(S) = \chi_S^{-1}(\{\top\}) = S$（**恒等变换** $\id_{\mathcal{P}}$）；
+2. $T = \{\top\}$：$\alpha^{\{\top\}}_A(S) = \chi_S^{-1}(\{\top\}) = S$（**恒等变换** $\mathrm{id}_{\mathcal{P}}$）；
 3. $T = \{\bot\}$：$\alpha^{\{\bot\}}_A(S) = \chi_S^{-1}(\{\bot\}) = A \setminus S$（**取补集变换**，是唯一的非平凡自然自同构）；
 4. $T = \Omega = \{\top, \bot\}$：$\alpha^{\Omega}_A(S) = \chi_S^{-1}(\Omega) = A$（**常全集变换**）。
 
-**4.4.** 全程仅用张量积可表性 $\Vect_k(V \otimes_k W, U) \cong \operatorname{Bilin}(V, W; U)$ 与米田推论 4.9，不选取任何基。
+**4.4.** 全程仅用张量积可表性 $\mathbf{Vect}_k(V \otimes_k W, U) \cong \operatorname{Bilin}(V, W; U)$ 与米田推论 4.9，不选取任何基。
 
 **(a) 自然同构 $k \otimes_k V \cong V$。**
-对任意向量空间 $U \in \Vect_k$，定义映射
+对任意向量空间 $U \in \mathbf{Vect}_k$，定义映射
 
 $$
-\Theta_U : \operatorname{Bilin}(k, V; U) \longrightarrow \Vect_k(V, U), \qquad f \longmapsto \bigl(v \mapsto f(1, v)\bigr).
+\Theta_U : \operatorname{Bilin}(k, V; U) \longrightarrow \mathbf{Vect}_k(V, U), \qquad f \longmapsto \bigl(v \mapsto f(1, v)\bigr).
 $$
 
-由于 $f$ 对第二变元线性，$v \mapsto f(1, v)$ 确为线性映射。反向定义 $\Xi_U : \Vect_k(V, U) \to \operatorname{Bilin}(k, V; U)$，将线性映射 $g : V \to U$ 映至 $\Xi_U(g)(\lambda, v) \coloneqq \lambda g(v)$（显然双线性）。直接验证互逆：
+由于 $f$ 对第二变元线性，$v \mapsto f(1, v)$ 确为线性映射。反向定义 $\Xi_U : \mathbf{Vect}_k(V, U) \to \operatorname{Bilin}(k, V; U)$，将线性映射 $g : V \to U$ 映至 $\Xi_U(g)(\lambda, v) \coloneqq \lambda g(v)$（显然双线性）。直接验证互逆：
 
 $$
-\begin{aligned}
+\begin{gathered}
 \Theta_U\bigl(\Xi_U(g)\bigr)(v) = 1 \cdot g(v) = g(v), \\
   \Xi_U\bigl(\Theta_U(f)\bigr)(\lambda, v) = \lambda\, f(1, v) = f(\lambda \cdot 1, v) = f(\lambda, v).
-\end{aligned}
+\end{gathered}
 $$
 
-且对任意线性映射 $h : U \to U'$ 有 $\Theta_{U'}(h \circ f)(v) = h(f(1, v)) = (h \circ \Theta_U(f))(v)$，故 $\Theta$ 关于 $U$ 自然（且易见同时关于 $V$ 自然）。由此得关于 $U \in \Vect_k$ 自然的同构链：
+且对任意线性映射 $h : U \to U'$ 有 $\Theta_{U'}(h \circ f)(v) = h(f(1, v)) = (h \circ \Theta_U(f))(v)$，故 $\Theta$ 关于 $U$ 自然（且易见同时关于 $V$ 自然）。由此得关于 $U \in \mathbf{Vect}_k$ 自然的同构链：
 
 $$
-\Vect_k(k \otimes_k V, U) \;\cong\; \operatorname{Bilin}(k, V; U) \;\cong\; \Vect_k(V, U).
+\mathbf{Vect}_k(k \otimes_k V, U) \;\cong\; \operatorname{Bilin}(k, V; U) \;\cong\; \mathbf{Vect}_k(V, U).
 $$
 
-由推论 4.9，立即得出典范线性同构 $k \otimes_k V \cong V$（且因同构链对 $V$ 也自然，由习题 4.5(b) 立知该同构关于 $V$ 自然；追踪 $\id_V$ 恰送 $v \mapsto 1 \otimes v$，其逆送 $\lambda \otimes v \mapsto \lambda v$）。
+由推论 4.9，立即得出典范线性同构 $k \otimes_k V \cong V$（且因同构链对 $V$ 也自然，由习题 4.5(b) 立知该同构关于 $V$ 自然；追踪 $\mathrm{id}_V$ 恰送 $v \mapsto 1 \otimes v$，其逆送 $\lambda \otimes v \mapsto \lambda v$）。
 
 **(b) 自然同构 $U \otimes_k (V \otimes_k W) \cong (U \otimes_k V) \otimes_k W$。**
-记 $\operatorname{Trilin}(U, V, W; Z)$ 为从 $U \times V \times W$ 到 $Z$ 的全体三线性映射构成的集合（关于 $Z \in \Vect_k$ 由后复合成为协变函子）。
+记 $\operatorname{Trilin}(U, V, W; Z)$ 为从 $U \times V \times W$ 到 $Z$ 的全体三线性映射构成的集合（关于 $Z \in \mathbf{Vect}_k$ 由后复合成为协变函子）。
 
-首先注意到以下两个基础自然同构（对一切 $A, B, Z \in \Vect_k$）：
+首先注意到以下两个基础自然同构（对一切 $A, B, Z \in \mathbf{Vect}_k$）：
 
-1. **双线性映射的线性柯里化**：映射 $\operatorname{Bilin}(A, B; Z) \xrightarrow{\sim} \Vect_k\bigl(A,\, \Vect_k(B, Z)\bigr)$，$f \mapsto \bigl(a \mapsto (b \mapsto f(a, b))\bigr)$ 为双射且关于 $Z$ 自然（固定 $a$ 时线性等价于落入 $\Vect_k(B, Z)$，对 $a$ 线性等价于整体映射为线性映射）；
-2. **可表同构的线性性**：张量积泛性质双射 $\Vect_k(V \otimes_k W, Z) \xrightarrow{\sim} \operatorname{Bilin}(V, W; Z)$（即 $L \mapsto L \circ \otimes$）显然保持逐点加法与标量乘法，因此不仅是集合双射，更是**$k$-向量空间的线性同构**（且关于 $Z$ 自然）。
+1. **双线性映射的线性柯里化**：映射 $\operatorname{Bilin}(A, B; Z) \xrightarrow{\sim} \mathbf{Vect}_k\bigl(A,\, \mathbf{Vect}_k(B, Z)\bigr)$，$f \mapsto \bigl(a \mapsto (b \mapsto f(a, b))\bigr)$ 为双射且关于 $Z$ 自然（固定 $a$ 时线性等价于落入 $\mathbf{Vect}_k(B, Z)$，对 $a$ 线性等价于整体映射为线性映射）；
+2. **可表同构的线性性**：张量积泛性质双射 $\mathbf{Vect}_k(V \otimes_k W, Z) \xrightarrow{\sim} \operatorname{Bilin}(V, W; Z)$（即 $L \mapsto L \circ \otimes$）显然保持逐点加法与标量乘法，因此不仅是集合双射，更是**$k$-向量空间的线性同构**（且关于 $Z$ 自然）。
 
-由此对任意 $Z \in \Vect_k$，建立关于 $Z$（及 $U, V, W$）自然的双射链：
+由此对任意 $Z \in \mathbf{Vect}_k$，建立关于 $Z$（及 $U, V, W$）自然的双射链：
 
 $$
 \begin{aligned}
-\Vect_k\bigl(U \otimes_k (V \otimes_k W),\, Z\bigr)
+\mathbf{Vect}_k\bigl(U \otimes_k (V \otimes_k W),\, Z\bigr)
   &\;\cong\; \operatorname{Bilin}\bigl(U, V \otimes_k W;\, Z\bigr) \\
-  &\;\cong\; \Vect_k\bigl(U,\, \Vect_k(V \otimes_k W, Z)\bigr) \\
-  &\;\cong\; \Vect_k\bigl(U,\, \operatorname{Bilin}(V, W; Z)\bigr) \\
+  &\;\cong\; \mathbf{Vect}_k\bigl(U,\, \mathbf{Vect}_k(V \otimes_k W, Z)\bigr) \\
+  &\;\cong\; \mathbf{Vect}_k\bigl(U,\, \operatorname{Bilin}(V, W; Z)\bigr) \\
   &\;\cong\; \operatorname{Trilin}(U, V, W; Z),
 \end{aligned}
 $$
@@ -1063,18 +1063,18 @@ $$
 
 $$
 \begin{aligned}
-\Vect_k\bigl((U \otimes_k V) \otimes_k W,\, Z\bigr)
+\mathbf{Vect}_k\bigl((U \otimes_k V) \otimes_k W,\, Z\bigr)
   &\;\cong\; \operatorname{Bilin}\bigl(U \otimes_k V, W;\, Z\bigr) \\
-  &\;\cong\; \Vect_k\bigl(W,\, \Vect_k(U \otimes_k V, Z)\bigr) \\
-  &\;\cong\; \Vect_k\bigl(W,\, \operatorname{Bilin}(U, V; Z)\bigr) \\
+  &\;\cong\; \mathbf{Vect}_k\bigl(W,\, \mathbf{Vect}_k(U \otimes_k V, Z)\bigr) \\
+  &\;\cong\; \mathbf{Vect}_k\bigl(W,\, \operatorname{Bilin}(U, V; Z)\bigr) \\
   &\;\cong\; \operatorname{Trilin}(U, V, W; Z).
 \end{aligned}
 $$
 
-将两条链首尾相接，得关于 $Z \in \Vect_k$ 自然的同构
+将两条链首尾相接，得关于 $Z \in \mathbf{Vect}_k$ 自然的同构
 
 $$
-\Vect_k\bigl(U \otimes_k (V \otimes_k W),\, Z\bigr) \;\cong\; \Vect_k\bigl((U \otimes_k V) \otimes_k W,\, Z\bigr).
+\mathbf{Vect}_k\bigl(U \otimes_k (V \otimes_k W),\, Z\bigr) \;\cong\; \mathbf{Vect}_k\bigl((U \otimes_k V) \otimes_k W,\, Z\bigr).
 $$
 
 应用推论 4.9（并由关于 $U, V, W$ 的自然性结合习题 4.5(b)），即得自然同构 $U \otimes_k (V \otimes_k W) \cong (U \otimes_k V) \otimes_k W$（追踪恒等映射恰送 $u \otimes (v \otimes w) \mapsto (u \otimes v) \otimes w$）。
@@ -1278,7 +1278,7 @@ $$
 故 $(W, m)$ 是 $s, t$ 的叉。由等化子 $(E, e)$ 的泛性质，存在唯一态射 $\bar{m} : W \to E$ 使 $e \circ \bar{m} = m$。因为 $h$ 与 $k$ 皆满足该方程，迫使 $h = \bar{m} = k$，故 $e$ 是单态射。
 
 **(b) 单态射的自身拉回刻画。**
-考察恒等交换方框（$f \circ \id_X = f \circ \id_X$）：
+考察恒等交换方框（$f \circ \mathrm{id}_X = f \circ \mathrm{id}_X$）：
 
 ```mermaid
 flowchart LR
@@ -1286,14 +1286,14 @@ flowchart LR
     n0_1["X"]
     n1_0["X"]
     n1_1["Y"]
-    n0_0 -->|"\id_X"| n0_1
-    n0_0 -->|"\id_X"| n1_0
+    n0_0 -->|"id_X"| n0_1
+    n0_0 -->|"id_X"| n1_0
     n0_1 -->|"f"| n1_1
     n1_0 -->|"f"| n1_1
 ```
 
-- ($\Rightarrow$) 设 $f : X \to Y$ 是单态射。任取对象 $W$ 及态射 $h, k : W \rightrightarrows X$ 满足 $f \circ h = f \circ k$。因 $f$ 是单态射，立得 $h = k$。于是取 $m \coloneqq h = k : W \to X$，即满足 $\id_X \circ m = h$ 且 $\id_X \circ m = k$；且任何满足 $\id_X \circ m' = h$ 的态射 $m'$ 必有 $m' = h = m$（唯一性）。故该方框是拉回。
-- ($\Leftarrow$) 设上述方框是拉回。任取 $h, k : W \rightrightarrows X$ 满足 $f \circ h = f \circ k$。由拉回泛性质，存在（唯一）态射 $m : W \to X$ 使得 $\id_X \circ m = h$ 且 $\id_X \circ m = k$，从而 $h = m = k$。故 $f$ 是单态射。
+- ($\Rightarrow$) 设 $f : X \to Y$ 是单态射。任取对象 $W$ 及态射 $h, k : W \rightrightarrows X$ 满足 $f \circ h = f \circ k$。因 $f$ 是单态射，立得 $h = k$。于是取 $m \coloneqq h = k : W \to X$，即满足 $\mathrm{id}_X \circ m = h$ 且 $\mathrm{id}_X \circ m = k$；且任何满足 $\mathrm{id}_X \circ m' = h$ 的态射 $m'$ 必有 $m' = h = m$（唯一性）。故该方框是拉回。
+- ($\Leftarrow$) 设上述方框是拉回。任取 $h, k : W \rightrightarrows X$ 满足 $f \circ h = f \circ k$。由拉回泛性质，存在（唯一）态射 $m : W \to X$ 使得 $\mathrm{id}_X \circ m = h$ 且 $\mathrm{id}_X \circ m = k$，从而 $h = m = k$。故 $f$ 是单态射。
 
 **(c) 单态射在拉回下稳定。**
 设 $(P, p_1 : P \to X, p_2 : P \to Y)$ 是余跨度 $X \xrightarrow{f} Z \xleftarrow{g} Y$ 的拉回（满足 $f \circ p_1 = g \circ p_2$），且 $f$ 为单态射。任取并行态射 $h, k : W \rightrightarrows P$ 满足 $p_2 \circ h = p_2 \circ k$。利用拉回交换性计算：
@@ -1310,7 +1310,7 @@ $$
 对任意 $A, B \in \mathcal{C}$，取到终对象的唯一态射 $!^A : A \to 1$ 与 $!^B : B \to 1$，作余跨度 $A \xrightarrow{!^A} 1 \xleftarrow{!^B} B$ 的拉回 $(P, p_1 : P \to A, p_2 : P \to B)$。任取测试对象 $W$ 与任意态射对 $f_1 : W \to A,\; f_2 : W \to B$。因为 $1$ 是终对象，从 $W$ 到 $1$ 仅有唯一一条态射，故方程 $!^A \circ f_1 = !^B \circ f_2$ 自动成立！于是拉回泛性质恰好表明存在唯一态射 $\bar{f} : W \to P$ 使得 $p_1 \circ \bar{f} = f_1$ 且 $p_2 \circ \bar{f} = f_2$，因此 $(P, p_1, p_2)$ 正是二元积 $A \times B$。
 
 **第二步：构造平行对 $f, g : A \rightrightarrows B$ 的等化子。**
-由第一步已有二元积 $(B \times B, \pi_1, \pi_2)$，从而由积泛性质定义态射 $\langle f, g \rangle : A \to B \times B$ 与对角态射 $\Delta_B \coloneqq \langle \id_B, \id_B \rangle : B \to B \times B$。作 $\langle f, g \rangle$ 与 $\Delta_B$ 的拉回方框：
+由第一步已有二元积 $(B \times B, \pi_1, \pi_2)$，从而由积泛性质定义态射 $\langle f, g \rangle : A \to B \times B$ 与对角态射 $\Delta_B \coloneqq \langle \mathrm{id}_B, \mathrm{id}_B \rangle : B \to B \times B$。作 $\langle f, g \rangle$ 与 $\Delta_B$ 的拉回方框：
 
 ```mermaid
 flowchart LR
@@ -1337,12 +1337,12 @@ $$
 因此 $(E, e)$ 是 $f, g$ 的等化子。结合终对象、二元积与等化子的存在性，由定理 5.7(2) 立知 $\mathcal{C}$ 具有全部有限极限。
 
 **5.4.** **(a) 带始对象索引图的极限及其余极限对偶。**
-设小范畴 $\mathcal{J}$ 具有始对象 $0$，对每个 $j \in \operatorname{Ob}(\mathcal{J})$ 记唯一态射为 $!_j : 0 \to j$（特别地 $!_0 = \id_0$）。给定任意图 $D : \mathcal{J} \to \mathcal{C}$，定义一族态射 $p_j \coloneqq D(!_j) : D(0) \to D(j)$。
+设小范畴 $\mathcal{J}$ 具有始对象 $0$，对每个 $j \in \operatorname{Ob}(\mathcal{J})$ 记唯一态射为 $!_j : 0 \to j$（特别地 $!_0 = \mathrm{id}_0$）。给定任意图 $D : \mathcal{J} \to \mathcal{C}$，定义一族态射 $p_j \coloneqq D(!_j) : D(0) \to D(j)$。
 
 - **验证 $(D(0), (p_j))$ 是 $D$ 上的锥**：对 $\mathcal{J}$ 中任意态射 $u : j \to k$，由于从始对象 $0$ 到 $k$ 至多有一条态射，必有 $u \circ !_j = !_k$。施加函子 $D$ 得 $D(u) \circ p_j = D(u \circ !_j) = D(!_k) = p_k$，故为合法锥。
 - **验证极限泛性质**：任取 $D$ 上的锥 $(A, (\lambda_j : A \to D(j))_{j \in \mathcal{J}})$。
   
-1. *唯一性*：若 $h : A \to D(0)$ 满足 $p_j \circ h = \lambda_j$（$\forall j$），取 $j = 0$，因 $p_0 = D(\id_0) = \id_{D(0)}$，立即迫使 $h = p_0 \circ h = \lambda_0$。
+1. *唯一性*：若 $h : A \to D(0)$ 满足 $p_j \circ h = \lambda_j$（$\forall j$），取 $j = 0$，因 $p_0 = D(\mathrm{id}_0) = \mathrm{id}_{D(0)}$，立即迫使 $h = p_0 \circ h = \lambda_0$。
 2. *存在性*：令 $h \coloneqq \lambda_0 : A \to D(0)$。对任意 $j \in \mathcal{J}$，利用 $(A, \lambda)$ 对态射 $!_j : 0 \to j$ 的锥交换性，有 $p_j \circ \lambda_0 = D(!_j) \circ \lambda_0 = \lambda_j$。
 
   故 $(D(0), (p_j))$ 是极限锥，从而 $\lim D \cong D(0)$。
@@ -1352,21 +1352,21 @@ $$
 
 **(b) 满态射的推出刻画与 $\mathbb{Q} \otimes_\mathbb{Z} \mathbb{Q} \cong \mathbb{Q}$ 的应用。**
 
-1. **推出刻画**：交换方框 $(f, f; \id_Y, \id_Y)$（顶角 $X$、两腰 $f : X \to Y$、底角 $Y$ 配余投影 $\id_Y, \id_Y$）是推出，当且仅当对任意对象 $Z$ 与任意态射对 $h, k : Y \rightrightarrows Z$ 满足 $h \circ f = k \circ f$，存在唯一态射 $u : Y \to Z$ 使 $u \circ \id_Y = h$ 且 $u \circ \id_Y = k$。因 $u = h$ 且 $u = k$ 当且仅当 $h = k$（且此时 $u = h$ 自动唯一），该推出泛性质精确等价于“$h \circ f = k \circ f \implies h = k$”，即 $f$ 为满态射！
-2. **用推出证 $\iota : \mathbb{Z} \hookrightarrow \mathbb{Q}$ 是 $\mathbf{CRing}$ 中的满态射**：在 $\mathbf{CRing}$ 中，$S \to R_1$ 与 $S \to R_2$ 的推出是张量积 $R_1 \otimes_S R_2$（配典范映射 $r_1 \mapsto r_1 \otimes 1$ 与 $r_2 \mapsto 1 \otimes r_2$）。对 $\iota : \mathbb{Z} \hookrightarrow \mathbb{Q}$，考虑乘法映射 $m : \mathbb{Q} \otimes_\mathbb{Z} \mathbb{Q} \to \mathbb{Q},\; a \otimes b \mapsto ab$ 及单向嵌入 $j : \mathbb{Q} \to \mathbb{Q} \otimes_\mathbb{Z} \mathbb{Q},\; a \mapsto a \otimes 1$。显然 $m \circ j = \id_\mathbb{Q}$。反之，对任意生成元 $a \otimes \frac{p}{q} \in \mathbb{Q} \otimes_\mathbb{Z} \mathbb{Q}$（$p \in \mathbb{Z},\; q \in \mathbb{Z} \setminus \{0\}$），利用 $\mathbb{Z}$-双线性把整数 $q$ 跨越张量号移至右侧：
+1. **推出刻画**：交换方框 $(f, f; \mathrm{id}_Y, \mathrm{id}_Y)$（顶角 $X$、两腰 $f : X \to Y$、底角 $Y$ 配余投影 $\mathrm{id}_Y, \mathrm{id}_Y$）是推出，当且仅当对任意对象 $Z$ 与任意态射对 $h, k : Y \rightrightarrows Z$ 满足 $h \circ f = k \circ f$，存在唯一态射 $u : Y \to Z$ 使 $u \circ \mathrm{id}_Y = h$ 且 $u \circ \mathrm{id}_Y = k$。因 $u = h$ 且 $u = k$ 当且仅当 $h = k$（且此时 $u = h$ 自动唯一），该推出泛性质精确等价于“$h \circ f = k \circ f \implies h = k$”，即 $f$ 为满态射！
+2. **用推出证 $\iota : \mathbb{Z} \hookrightarrow \mathbb{Q}$ 是 $\mathbf{CRing}$ 中的满态射**：在 $\mathbf{CRing}$ 中，$S \to R_1$ 与 $S \to R_2$ 的推出是张量积 $R_1 \otimes_S R_2$（配典范映射 $r_1 \mapsto r_1 \otimes 1$ 与 $r_2 \mapsto 1 \otimes r_2$）。对 $\iota : \mathbb{Z} \hookrightarrow \mathbb{Q}$，考虑乘法映射 $m : \mathbb{Q} \otimes_\mathbb{Z} \mathbb{Q} \to \mathbb{Q},\; a \otimes b \mapsto ab$ 及单向嵌入 $j : \mathbb{Q} \to \mathbb{Q} \otimes_\mathbb{Z} \mathbb{Q},\; a \mapsto a \otimes 1$。显然 $m \circ j = \mathrm{id}_\mathbb{Q}$。反之，对任意生成元 $a \otimes \frac{p}{q} \in \mathbb{Q} \otimes_\mathbb{Z} \mathbb{Q}$（$p \in \mathbb{Z},\; q \in \mathbb{Z} \setminus \{0\}$），利用 $\mathbb{Z}$-双线性把整数 $q$ 跨越张量号移至右侧：
   
 $$
 a \otimes \frac{p}{q} = \Bigl(\frac{a}{q} \cdot q\Bigr) \otimes \frac{p}{q} = \frac{a}{q} \otimes \Bigl(q \cdot \frac{p}{q}\Bigr) = \frac{a}{q} \otimes p = \frac{ap}{q} \otimes 1 = j\Bigl(m\Bigl(a \otimes \frac{p}{q}\Bigr)\Bigr).
 $$
 
-  故 $j \circ m = \id_{\mathbb{Q} \otimes_\mathbb{Z} \mathbb{Q}}$，即 $m : \mathbb{Q} \otimes_\mathbb{Z} \mathbb{Q} \xrightarrow{\cong} \mathbb{Q}$ 为环同构，且两典范余投影 $a \mapsto a \otimes 1$ 与 $b \mapsto 1 \otimes b$ 经 $m$ 均化为 $\id_\mathbb{Q}$。因此 $(\iota, \iota; \id_\mathbb{Q}, \id_\mathbb{Q})$ 是 $\mathbf{CRing}$ 中的推出方框；由 (1) 立知 $\mathbb{Z} \hookrightarrow \mathbb{Q}$ 是满态射！
+  故 $j \circ m = \mathrm{id}_{\mathbb{Q} \otimes_\mathbb{Z} \mathbb{Q}}$，即 $m : \mathbb{Q} \otimes_\mathbb{Z} \mathbb{Q} \xrightarrow{\cong} \mathbb{Q}$ 为环同构，且两典范余投影 $a \mapsto a \otimes 1$ 与 $b \mapsto 1 \otimes b$ 经 $m$ 均化为 $\mathrm{id}_\mathbb{Q}$。因此 $(\iota, \iota; \mathrm{id}_\mathbb{Q}, \mathrm{id}_\mathbb{Q})$ 是 $\mathbf{CRing}$ 中的推出方框；由 (1) 立知 $\mathbb{Z} \hookrightarrow \mathbb{Q}$ 是满态射！
 
 **5.5.** **(a) 米田嵌入 $\mathbf{y} : \mathcal{C} \hookrightarrow [\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]$ 既不创造极限也不保持余极限。**
 
 - **为何不创造极限及显式反例**：由定理 5.11(3)，预层范畴 $[\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]$ 永远拥有全部小极限；如果 $\mathbf{y}$ 创造极限，那么 $[\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]$ 中每一个由 $\mathbf{y} \circ D$ 产生的极限预层都必须能提升回 $\mathcal{C}$ 成为某个可表预层 $\mathbf{y}(\lim D)$，从而迫使 $\mathcal{C}$ 自身完备——这对一般小范畴显然不成立。
 
-  *显式反例*：取二元离散范畴 $\mathcal{C} = \{a, b\}$（只有对象 $a, b$ 与恒等态射 $\id_a, \id_b$），考察空图 $D : \emptyset \to \mathcal{C}$。在 $[\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]$ 中，空图的极限是终预层 $1$（满足 $1(a) = \{*\},\; 1(b) = \{*\}$），它确实存在；但 $\mathcal{C}$ 没有终对象（因为 $\mathcal{C}(a, b) = \mathcal{C}(b, a) = \emptyset$，所以无论是 $\mathbf{y}(a)$ 还是 $\mathbf{y}(b)$ 都有某点取空集，绝不同构于 $1$）。因此终预层无法提升至 $\mathcal{C}$，$\mathbf{y}$ 不创造极限。
-- **为何不保持余极限及显式反例**：预层范畴中的余极限是逐点计算的，即 $(\Colim_j \mathbf{y}(D(j)))(R) \cong \Colim_j \mathcal{C}(R, D(j))$，而 $\mathbf{y}(\Colim_j D(j))(R) = \mathcal{C}(R, \Colim_j D(j))$；一般协变可表函子 $\mathcal{C}(R, -)$ 不保持余极限（从 $R$ 映入余极限的态射未必能分解通过某一个分支 $D(j)$）。
+  *显式反例*：取二元离散范畴 $\mathcal{C} = \{a, b\}$（只有对象 $a, b$ 与恒等态射 $\mathrm{id}_a, \mathrm{id}_b$），考察空图 $D : \emptyset \to \mathcal{C}$。在 $[\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]$ 中，空图的极限是终预层 $1$（满足 $1(a) = \{*\},\; 1(b) = \{*\}$），它确实存在；但 $\mathcal{C}$ 没有终对象（因为 $\mathcal{C}(a, b) = \mathcal{C}(b, a) = \emptyset$，所以无论是 $\mathbf{y}(a)$ 还是 $\mathbf{y}(b)$ 都有某点取空集，绝不同构于 $1$）。因此终预层无法提升至 $\mathcal{C}$，$\mathbf{y}$ 不创造极限。
+- **为何不保持余极限及显式反例**：预层范畴中的余极限是逐点计算的，即 $(\operatorname{colim}_j \mathbf{y}(D(j)))(R) \cong \operatorname{colim}_j \mathcal{C}(R, D(j))$，而 $\mathbf{y}(\operatorname{colim}_j D(j))(R) = \mathcal{C}(R, \operatorname{colim}_j D(j))$；一般协变可表函子 $\mathcal{C}(R, -)$ 不保持余极限（从 $R$ 映入余极限的态射未必能分解通过某一个分支 $D(j)$）。
 
   *显式反例*：取 $\mathcal{C} = \mathbf{Set}$（或为严格保证小性取 $\mathcal{C} = \mathbf{FinSet}$），考察二元余积 $1 \sqcup 1 \cong 2 = \{0, 1\}$。在对象 $2$ 处比较两个预层的取值：
   
@@ -1398,21 +1398,21 @@ $$
 
 **推论**：由定理 5.11(1)，任何协变可表函子 $\mathcal{C}(R, -) : \mathcal{C} \to \mathbf{Set}$ 必保持所有存在的极限，特别必使二元积比较态射 $\kappa_{X,Y}$ 为双射。因 $\mathcal{P}$ 不保持二元积，由逆否命题立知协变幂集函子 $\mathcal{P} : \mathbf{Set} \to \mathbf{Set}$ 绝不可表！
 
-**5.6.** **(a) 恒等函子 $\id_{\mathcal{C}}$ 的极限即始对象。**
-设小范畴 $\mathcal{C}$ 上的恒等函子 $\id_{\mathcal{C}} : \mathcal{C} \to \mathcal{C}$ 存在极限锥 $(L,\, (p_X : L \to X)_{X \in \operatorname{Ob}(\mathcal{C})})$。
+**5.6.** **(a) 恒等函子 $\mathrm{id}_{\mathcal{C}}$ 的极限即始对象。**
+设小范畴 $\mathcal{C}$ 上的恒等函子 $\mathrm{id}_{\mathcal{C}} : \mathcal{C} \to \mathcal{C}$ 存在极限锥 $(L,\, (p_X : L \to X)_{X \in \operatorname{Ob}(\mathcal{C})})$。
 
 1. **存在性**：对任意对象 $X \in \mathcal{C}$，极限锥的腿 $p_X : L \to X$ 直接给出了一条从 $L$ 到 $X$ 的态射。
-2. **先证 $p_L = \id_L$**：对任意对象 $X \in \mathcal{C}$，将锥条件应用于态射 $p_X : L \to X$（注意到 $\id_{\mathcal{C}}(p_X) = p_X$），得
+2. **先证 $p_L = \mathrm{id}_L$**：对任意对象 $X \in \mathcal{C}$，将锥条件应用于态射 $p_X : L \to X$（注意到 $\mathrm{id}_{\mathcal{C}}(p_X) = p_X$），得
   
 $$
-p_X \circ p_L = \id_{\mathcal{C}}(p_X) \circ p_L = p_X = p_X \circ \id_L.
+p_X \circ p_L = \mathrm{id}_{\mathcal{C}}(p_X) \circ p_L = p_X = p_X \circ \mathrm{id}_L.
 $$
 
-  既然 $p_L$ 与 $\id_L : L \rightrightarrows L$ 与极限锥的全部腿 $p_X$（$\forall X \in \mathcal{C}$）复合均相等，由极限锥泛性质的唯一性（联合消去律）立得 $p_L = \id_L$。
-3. **唯一性**：任取对象 $X \in \mathcal{C}$ 及任意态射 $f : L \to X$。对态射 $f : L \to X$ 应用锥条件，并代入 $p_L = \id_L$，即得
+  既然 $p_L$ 与 $\mathrm{id}_L : L \rightrightarrows L$ 与极限锥的全部腿 $p_X$（$\forall X \in \mathcal{C}$）复合均相等，由极限锥泛性质的唯一性（联合消去律）立得 $p_L = \mathrm{id}_L$。
+3. **唯一性**：任取对象 $X \in \mathcal{C}$ 及任意态射 $f : L \to X$。对态射 $f : L \to X$ 应用锥条件，并代入 $p_L = \mathrm{id}_L$，即得
   
 $$
-f = f \circ \id_L = f \circ p_L = \id_{\mathcal{C}}(f) \circ p_L = p_X!
+f = f \circ \mathrm{id}_L = f \circ p_L = \mathrm{id}_{\mathcal{C}}(f) \circ p_L = p_X!
 $$
 
 故对每个 $X \in \mathcal{C}$，从 $L$ 到 $X$ 存在唯一态射 $p_X$，即 $L$ 是 $\mathcal{C}$ 的始对象！
@@ -1635,15 +1635,15 @@ $$
 \bigl(\forall y' \in Y,\; R(x, y')\bigr) \;\implies\; R(x, y) \qquad (\text{全称量词消去 / 实例化律}).
 $$
 
-**6.3.** 设伴随 $F \dashv G : \mathcal{C} \rightleftarrows \mathcal{D}$ 带单位 $\eta : \id_{\mathcal{C}} \Rightarrow GF$ 与余单位 $\varepsilon : FG \Rightarrow \id_{\mathcal{D}}$。对任意一对对象 $d, d' \in \mathcal{D}$，考察由前复合 $(\varepsilon_d)^* : \mathcal{D}(d, d') \to \mathcal{D}(FGd, d')$（$h \mapsto h \circ \varepsilon_d$）与伴随转置双射 $\Phi_{Gd, d'} : \mathcal{D}(FGd, d') \xrightarrow{\sim} \mathcal{C}(Gd, Gd')$（$g \mapsto Gg \circ \eta_{Gd}$）构成的复合映射。
+**6.3.** 设伴随 $F \dashv G : \mathcal{C} \rightleftarrows \mathcal{D}$ 带单位 $\eta : \mathrm{id}_{\mathcal{C}} \Rightarrow GF$ 与余单位 $\varepsilon : FG \Rightarrow \mathrm{id}_{\mathcal{D}}$。对任意一对对象 $d, d' \in \mathcal{D}$，考察由前复合 $(\varepsilon_d)^* : \mathcal{D}(d, d') \to \mathcal{D}(FGd, d')$（$h \mapsto h \circ \varepsilon_d$）与伴随转置双射 $\Phi_{Gd, d'} : \mathcal{D}(FGd, d') \xrightarrow{\sim} \mathcal{C}(Gd, Gd')$（$g \mapsto Gg \circ \eta_{Gd}$）构成的复合映射。
 
-对任意态射 $h \in \mathcal{D}(d, d')$，利用 $G$ 的函子律与第二条三角恒等式 $G\varepsilon_d \circ \eta_{Gd} = \id_{Gd}$ 计算：
+对任意态射 $h \in \mathcal{D}(d, d')$，利用 $G$ 的函子律与第二条三角恒等式 $G\varepsilon_d \circ \eta_{Gd} = \mathrm{id}_{Gd}$ 计算：
 
 $$
 \begin{aligned}
 \bigl(\Phi_{Gd, d'} \circ (\varepsilon_d)^*\bigr)(h)
   &= \Phi_{Gd, d'}(h \circ \varepsilon_d) = G(h \circ \varepsilon_d) \circ \eta_{Gd} \\
-  &= Gh \circ (G\varepsilon_d \circ \eta_{Gd}) = Gh \circ \id_{Gd} = Gh.
+  &= Gh \circ (G\varepsilon_d \circ \eta_{Gd}) = Gh \circ \mathrm{id}_{Gd} = Gh.
 \end{aligned}
 $$
 
@@ -1682,7 +1682,7 @@ G \text{ 满忠实}
   &\iff \forall d, d' \in \mathcal{D},\; G_{d, d'} : \mathcal{D}(d, d') \to \mathcal{C}(Gd, Gd') \text{ 是双射} \\
   &\iff \forall d, d' \in \mathcal{D},\; (\varepsilon_d)^* : \mathcal{D}(d, d') \to \mathcal{D}(FGd, d') \text{ 是双射} \\
   &\iff \forall d \in \mathcal{D},\; \varepsilon_d : FGd \to d \text{ 是 }\mathcal{D}\text{ 中的同构} \\
-  &\iff \varepsilon : FG \Rightarrow \id_{\mathcal{D}} \text{ 是自然同构}.
+  &\iff \varepsilon : FG \Rightarrow \mathrm{id}_{\mathcal{D}} \text{ 是自然同构}.
 \end{aligned}
 $$
 
@@ -1699,8 +1699,8 @@ $$
 **(b) 右伴随保单态射，左伴随保满态射。**
 设 $F \dashv G : \mathcal{C} \rightleftarrows \mathcal{D}$。
 
-- **右伴随 $G$ 保单态射**：设 $f : X \to Y$ 是 $\mathcal{D}$ 中的单态射。由第 5 章习题 5.2(b)，这等价于方框 $(X, \id_X, \id_X)$ 是 $f$ 与自身的拉回。由 RAPL 定理（定理 6.7），右伴随 $G$ 保持所有拉回且 $G(\id_X) = \id_{GX}$，故像方框 $(GX, \id_{GX}, \id_{GX})$ 仍是 $Gf$ 与自身的拉回；再由习题 5.2(b)，立得 $Gf : GX \to GY$ 是 $\mathcal{C}$ 中的单态射！
-- **左伴随 $F$ 保满态射**：由伴随的对偶性，$F \dashv G$ 给出对偶伴随 $G^{\mathrm{op}} \dashv F^{\mathrm{op}} : \mathcal{D}^{\mathrm{op}} \rightleftarrows \mathcal{C}^{\mathrm{op}}$，其中 $F^{\mathrm{op}}$ 是**右伴随**。对 $\mathcal{C}$ 中任意满态射 $e : A \to B$，$e^{\mathrm{op}}$ 是 $\mathcal{C}^{\mathrm{op}}$ 中的单态射，应用前半结论知 $F^{\mathrm{op}}(e^{\mathrm{op}}) = (Fe)^{\mathrm{op}}$ 是 $\mathcal{D}^{\mathrm{op}}$ 中的单态射，即 $Fe : FA \to FB$ 是 $\mathcal{D}$ 中的满态射！（亦可等价地由“$e$ 满 $\iff (B, \id_B, \id_B)$ 是 $e$ 与自身的推出”结合 LAPC 保推出直接得出。）
+- **右伴随 $G$ 保单态射**：设 $f : X \to Y$ 是 $\mathcal{D}$ 中的单态射。由第 5 章习题 5.2(b)，这等价于方框 $(X, \mathrm{id}_X, \mathrm{id}_X)$ 是 $f$ 与自身的拉回。由 RAPL 定理（定理 6.7），右伴随 $G$ 保持所有拉回且 $G(\mathrm{id}_X) = \mathrm{id}_{GX}$，故像方框 $(GX, \mathrm{id}_{GX}, \mathrm{id}_{GX})$ 仍是 $Gf$ 与自身的拉回；再由习题 5.2(b)，立得 $Gf : GX \to GY$ 是 $\mathcal{C}$ 中的单态射！
+- **左伴随 $F$ 保满态射**：由伴随的对偶性，$F \dashv G$ 给出对偶伴随 $G^{\mathrm{op}} \dashv F^{\mathrm{op}} : \mathcal{D}^{\mathrm{op}} \rightleftarrows \mathcal{C}^{\mathrm{op}}$，其中 $F^{\mathrm{op}}$ 是**右伴随**。对 $\mathcal{C}$ 中任意满态射 $e : A \to B$，$e^{\mathrm{op}}$ 是 $\mathcal{C}^{\mathrm{op}}$ 中的单态射，应用前半结论知 $F^{\mathrm{op}}(e^{\mathrm{op}}) = (Fe)^{\mathrm{op}}$ 是 $\mathcal{D}^{\mathrm{op}}$ 中的单态射，即 $Fe : FA \to FB$ 是 $\mathcal{D}$ 中的满态射！（亦可等价地由“$e$ 满 $\iff (B, \mathrm{id}_B, \mathrm{id}_B)$ 是 $e$ 与自身的推出”结合 LAPC 保推出直接得出。）
 
 **6.5.** **反证法**：假设具有全部小积的小范畴 $\mathcal{A}$ 不是预序。按预序（瘦范畴）定义，这意味着存在两个对象 $A, B \in \operatorname{Ob}(\mathcal{A})$ 以及两条不同的平行态射 $f, g \in \mathcal{A}(A, B)$（$f \neq g$），从而
 
@@ -1757,17 +1757,17 @@ $$
 $$
 
   故 $(+) \dashv \Delta$。
-2. **单位 $\eta : \id_{\mathcal{C}\times\mathcal{C}} \Rightarrow \Delta \circ (+)$**：按定理 6.1 的构造公式 $\eta_{(A,B)} \coloneqq (\id_{A+B})^\flat$，得
+2. **单位 $\eta : \mathrm{id}_{\mathcal{C}\times\mathcal{C}} \Rightarrow \Delta \circ (+)$**：按定理 6.1 的构造公式 $\eta_{(A,B)} \coloneqq (\mathrm{id}_{A+B})^\flat$，得
   
 $$
-\eta_{(A, B)} = (\id_{A+B} \circ \iota_1,\; \id_{A+B} \circ \iota_2) = (\iota_1,\, \iota_2) : (A, B) \longrightarrow (A + B,\, A + B),
+\eta_{(A, B)} = (\mathrm{id}_{A+B} \circ \iota_1,\; \mathrm{id}_{A+B} \circ \iota_2) = (\iota_1,\, \iota_2) : (A, B) \longrightarrow (A + B,\, A + B),
 $$
 
   即一对典范余投影（注入态射）。
-3. **余单位 $\varepsilon : (+) \circ \Delta \Rightarrow \id_{\mathcal{C}}$**：按公式 $\varepsilon_C \coloneqq (\id_{\Delta C})^\sharp = (\id_C, \id_C)^\sharp$，得
+3. **余单位 $\varepsilon : (+) \circ \Delta \Rightarrow \mathrm{id}_{\mathcal{C}}$**：按公式 $\varepsilon_C \coloneqq (\mathrm{id}_{\Delta C})^\sharp = (\mathrm{id}_C, \mathrm{id}_C)^\sharp$，得
   
 $$
-\varepsilon_C = [\id_C,\, \id_C] : C + C \longrightarrow C,
+\varepsilon_C = [\mathrm{id}_C,\, \mathrm{id}_C] : C + C \longrightarrow C,
 $$
 
   即把左右两份 $C$ 折叠回同一份 $C$ 的**余对角 / 折叠态射（codiagonal / fold）** $\nabla_C$。
@@ -1776,11 +1776,11 @@ $$
 $$
 \begin{aligned}
 \varepsilon_{A+B} \circ (\iota_1 + \iota_2)
-      &= [\id_{A+B}, \id_{A+B}] \circ [\iota^{\mathrm{L}} \circ \iota_1,\, \iota^{\mathrm{R}} \circ \iota_2] \\
-      &= [\iota_1, \iota_2] = \id_{A+B}, \\
+      &= [\mathrm{id}_{A+B}, \mathrm{id}_{A+B}] \circ [\iota^{\mathrm{L}} \circ \iota_1,\, \iota^{\mathrm{R}} \circ \iota_2] \\
+      &= [\iota_1, \iota_2] = \mathrm{id}_{A+B}, \\
     \Delta(\varepsilon_C) \circ \eta_{(C,C)}
-      &= \bigl([\id_C,\id_C],\, [\id_C,\id_C]\bigr) \circ (\iota_1, \iota_2) \\
-      &= (\id_C, \id_C) = \id_{\Delta C}.
+      &= \bigl([\mathrm{id}_C,\mathrm{id}_C],\, [\mathrm{id}_C,\mathrm{id}_C]\bigr) \circ (\iota_1, \iota_2) \\
+      &= (\mathrm{id}_C, \mathrm{id}_C) = \mathrm{id}_{\Delta C}.
 \end{aligned}
 $$
 
@@ -1845,28 +1845,28 @@ adjDuplicate = fmap unit                                -- 外层 fmap 属左伴
 **证明单子左右单位律精确来自伴随的两条三角恒等式**：
 记单子自函子 $T \coloneqq G F$（即 `u . f`），其单位为 $\eta : \mathrm{id} \Rightarrow GF$（`adjReturn = unit`），乘法为 $\mu \coloneqq G \varepsilon F : GFGF \Rightarrow GF$（`adjJoin = fmap counit`）。
 
-1. **单子右单位律 $\mu \circ T\eta = \id_T$（对应 `adjJoin . fmap (fmap unit) = id`）**：对任意对象 $a$，利用右伴随 $G$ 的函子律与**第一条三角恒等式** $\varepsilon_{Fa} \circ F\eta_a = \id_{Fa}$ 计算：
+1. **单子右单位律 $\mu \circ T\eta = \mathrm{id}_T$（对应 `adjJoin . fmap (fmap unit) = id`）**：对任意对象 $a$，利用右伴随 $G$ 的函子律与**第一条三角恒等式** $\varepsilon_{Fa} \circ F\eta_a = \mathrm{id}_{Fa}$ 计算：
   
 $$
-\mu_a \circ T(\eta_a) = G(\varepsilon_{Fa}) \circ GF(\eta_a) = G\bigl(\varepsilon_{Fa} \circ F\eta_a\bigr) = G(\id_{Fa}) = \id_{GFa}.
+\mu_a \circ T(\eta_a) = G(\varepsilon_{Fa}) \circ GF(\eta_a) = G\bigl(\varepsilon_{Fa} \circ F\eta_a\bigr) = G(\mathrm{id}_{Fa}) = \mathrm{id}_{GFa}.
 $$
-2. **单子左单位律 $\mu \circ \eta T = \id_T$（对应 `adjJoin . unit = id`）**：对任意对象 $a$，在**第二条三角恒等式** $G\varepsilon_d \circ \eta_{Gd} = \id_{Gd}$ 中取 $d = Fa$，立即得到：
+2. **单子左单位律 $\mu \circ \eta T = \mathrm{id}_T$（对应 `adjJoin . unit = id`）**：对任意对象 $a$，在**第二条三角恒等式** $G\varepsilon_d \circ \eta_{Gd} = \mathrm{id}_{Gd}$ 中取 $d = Fa$，立即得到：
   
 $$
-\mu_a \circ \eta_{Ta} = G(\varepsilon_{Fa}) \circ \eta_{G(Fa)} = (G\varepsilon \circ \eta G)_{Fa} = \id_{GFa}.
+\mu_a \circ \eta_{Ta} = G(\varepsilon_{Fa}) \circ \eta_{G(Fa)} = (G\varepsilon \circ \eta G)_{Fa} = \mathrm{id}_{GFa}.
 $$
 3. **翻译为 `bind (>>=)` 形式的单子单位律**（其中 `m >>= k = adjJoin (fmap (fmap k) m)`）：
   
-- *左单位律 `adjReturn x >>= k = k x`*：先由 $\eta$ 的自然性 $T k \circ \eta_a = \eta_{Tb} \circ k$ 得 `fmap (fmap k) (unit x) = unit (k x)`，再应用上述单子左单位律 $\mu_b \circ \eta_{Tb} = \id_{Tb}$ 即得 `adjJoin (unit (k x)) = k x`；
-- *右单位律 `m >>= adjReturn = m`*：展开即 `adjJoin (fmap (fmap unit) m) = m`，直接就是上述单子右单位律 $\mu_a \circ T(\eta_a) = \id_{Ta}$！
+- *左单位律 `adjReturn x >>= k = k x`*：先由 $\eta$ 的自然性 $T k \circ \eta_a = \eta_{Tb} \circ k$ 得 `fmap (fmap k) (unit x) = unit (k x)`，再应用上述单子左单位律 $\mu_b \circ \eta_{Tb} = \mathrm{id}_{Tb}$ 即得 `adjJoin (unit (k x)) = k x`；
+- *右单位律 `m >>= adjReturn = m`*：展开即 `adjJoin (fmap (fmap unit) m) = m`，直接就是上述单子右单位律 $\mu_a \circ T(\eta_a) = \mathrm{id}_{Ta}$！
 
-（对偶地，`Store` 余单子 $W = FG$ 的两条余单位律 $\varepsilon_{FGa} \circ F(\eta_{Ga}) = \id_{FGa}$ 与 $F(G\varepsilon_a \circ \eta_{Ga}) = \id_{FGa}$ 也精确对应同一对伴随三角恒等式！）
+（对偶地，`Store` 余单子 $W = FG$ 的两条余单位律 $\varepsilon_{FGa} \circ F(\eta_{Ga}) = \mathrm{id}_{FGa}$ 与 $F(G\varepsilon_a \circ \eta_{Ga}) = \mathrm{id}_{FGa}$ 也精确对应同一对伴随三角恒等式！）
 
 ## 第 7 章
 
 **7.1.** **第一部分：验证有限支撑概率分布三元组 $(\mathcal{D}, \delta, E)$ 为 $\mathbf{Set}$ 上的单子。**
 
-回忆对集合 $X$，$\mathcal{D}(X) = \{p \colon X \to [0,1] \mid \operatorname{supp}(p)\text{ 有限},\; \sum_{x \in X} p(x) = 1\}$；对映射 $f \colon X \to Y$，推送映射 $\mathcal{D}f(p)(y) = \sum_{x \in f^{-1}(y)} p(x)$（对有限支撑分布，求和仅涉及有限项，且 $\sum_{y \in Y} \mathcal{D}f(p)(y) = \sum_{x \in X} p(x) = 1$）。易验 $\mathcal{D}(\id_X) = \id_{\mathcal{D}X}$ 且 $\mathcal{D}(g \circ f) = \mathcal{D}g \circ \mathcal{D}f$，故 $\mathcal{D}$ 是自函子。又单位 $\delta_X(x) = \delta_x$ 与乘法 $E_X(\pi)(x) = \sum_{p \in \mathcal{D}X} \pi(p)\,p(x)$ 皆自然（对 $f \colon X \to Y$，有 $\mathcal{D}f(\delta_x) = \delta_{f(x)}$ 及
+回忆对集合 $X$，$\mathcal{D}(X) = \{p \colon X \to [0,1] \mid \operatorname{supp}(p)\text{ 有限},\; \sum_{x \in X} p(x) = 1\}$；对映射 $f \colon X \to Y$，推送映射 $\mathcal{D}f(p)(y) = \sum_{x \in f^{-1}(y)} p(x)$（对有限支撑分布，求和仅涉及有限项，且 $\sum_{y \in Y} \mathcal{D}f(p)(y) = \sum_{x \in X} p(x) = 1$）。易验 $\mathcal{D}(\mathrm{id}_X) = \mathrm{id}_{\mathcal{D}X}$ 且 $\mathcal{D}(g \circ f) = \mathcal{D}g \circ \mathcal{D}f$，故 $\mathcal{D}$ 是自函子。又单位 $\delta_X(x) = \delta_x$ 与乘法 $E_X(\pi)(x) = \sum_{p \in \mathcal{D}X} \pi(p)\,p(x)$ 皆自然（对 $f \colon X \to Y$，有 $\mathcal{D}f(\delta_x) = \delta_{f(x)}$ 及
 
 $$
 \begin{aligned}
@@ -1882,12 +1882,12 @@ $$
 
 下面逐条验证定义 7.1 的三条单子公理。任取集合 $X$、分布 $p \in \mathcal{D}X$、三阶分布 $\Pi \in \mathcal{D}^3 X$ 与点 $x \in X$：
 
-1. **左单位律** $E_X \circ \delta_{\mathcal{D}X} = \id_{\mathcal{D}X}$：因为 $\delta_{\mathcal{D}X}(p) = \delta_p$ 仅在 $q = p$ 处取 $1$，其余皆为 $0$，故
+1. **左单位律** $E_X \circ \delta_{\mathcal{D}X} = \mathrm{id}_{\mathcal{D}X}$：因为 $\delta_{\mathcal{D}X}(p) = \delta_p$ 仅在 $q = p$ 处取 $1$，其余皆为 $0$，故
   
 $$
 \bigl(E_X(\delta_{\mathcal{D}X}(p))\bigr)(x) = E_X(\delta_p)(x) = \sum_{q \in \mathcal{D}X} \delta_p(q)\,q(x) = 1 \cdot p(x) = p(x).
 $$
-2. **右单位律** $E_X \circ \mathcal{D}\delta_X = \id_{\mathcal{D}X}$：由于 $\delta_X \colon X \to \mathcal{D}X$ 是单射，对任意 $q \in \mathcal{D}X$，当 $q = \delta_y$（$y \in X$）时 $(\mathcal{D}\delta_X(p))(\delta_y) = p(y)$，否则为 $0$。因此
+2. **右单位律** $E_X \circ \mathcal{D}\delta_X = \mathrm{id}_{\mathcal{D}X}$：由于 $\delta_X \colon X \to \mathcal{D}X$ 是单射，对任意 $q \in \mathcal{D}X$，当 $q = \delta_y$（$y \in X$）时 $(\mathcal{D}\delta_X(p))(\delta_y) = p(y)$，否则为 $0$。因此
   
 $$
 \bigl(E_X(\mathcal{D}\delta_X(p))\bigr)(x)
@@ -1948,7 +1948,7 @@ $$
 
 **构造 $\Psi$**：给定幺半群 $(M, \cdot, e)$，定义结构映射 $a_M \colon LM \to M$ 为 $a_M([]) = e$ 且对 $n \ge 1$ 令 $a_M([x_1, \dots, x_n]) = x_1 \cdot x_2 \cdots x_n$（由幺半群广义结合律良定义）。显然 $a_M(\eta_M(x)) = a_M([x]) = x$；对任意列表的列表 $[w_1, \dots, w_k] \in L^2 M$，由广义结合律与单位律（空列表贡献单位元 $e$），先各自连乘再连乘的结果与先展平再连乘完全一致，即 $a_M \circ L(a_M) = a_M \circ \mu_M$。对幺半群同态 $f \colon M \to N$，对列表长度 $n$ 归纳立得 $f \circ a_M = a_N \circ Lf$，故 $\Psi(M) \coloneqq (M, a_M)$ 与 $\Psi(f) \coloneqq f$ 构成函子。
 
-**验证互逆**：显然 $\Phi \circ \Psi = \id_{\mathbf{Mon}}$。反之，给定任意 $L$-代数 $(A, a)$，记 $\Phi(A,a) = (A, \cdot, e)$，对列表长度 $n$ 归纳证明 $a([x_1, \dots, x_n]) = a_{\Phi(A,a)}([x_1, \dots, x_n])$：$n = 0, 1, 2$ 由定义与单位律直接成立；对 $n \ge 3$，注意到 $[x_1, \dots, x_n] = \mu_A([[x_1, \dots, x_{n-1}], [x_n]])$，应用结合律与归纳假设得
+**验证互逆**：显然 $\Phi \circ \Psi = \mathrm{id}_{\mathbf{Mon}}$。反之，给定任意 $L$-代数 $(A, a)$，记 $\Phi(A,a) = (A, \cdot, e)$，对列表长度 $n$ 归纳证明 $a([x_1, \dots, x_n]) = a_{\Phi(A,a)}([x_1, \dots, x_n])$：$n = 0, 1, 2$ 由定义与单位律直接成立；对 $n \ge 3$，注意到 $[x_1, \dots, x_n] = \mu_A([[x_1, \dots, x_{n-1}], [x_n]])$，应用结合律与归纳假设得
 
 $$
 \begin{aligned}
@@ -1958,27 +1958,27 @@ a([x_1, \dots, x_n])
 \end{aligned}
 $$
 
-因此 $\Psi \circ \Phi = \id_{\mathbf{Set}^L}$，即 $\mathbf{Set}^L \cong \mathbf{Mon}$。
+因此 $\Psi \circ \Phi = \mathrm{id}_{\mathbf{Set}^L}$，即 $\mathbf{Set}^L \cong \mathbf{Mon}$。
 
 **7.2.** **第一部分：补全命题 7.6 中 $F_T$ 与 $U_T$ 的函子性验证。**
 
 回忆 $F_T(X) = X,\; F_T(f \colon X \to Y) = \eta_Y \circ f$；$U_T(Y) = TY,\; U_T(k \colon X \to TY) = \mu_Y \circ Tk$。
 
 1. **$F_T \colon \mathcal{C} \to \mathcal{C}_T$ 保持恒等与复合**：
-  对任意 $X \in \mathcal{C}$，$F_T(\id_X) = \eta_X \circ \id_X = \eta_X = \mathrm{id}^{\mathrm{kl}}_X$。
-  对任意可复合态射 $f \colon X \to Y$ 与 $g \colon Y \to Z$，依次利用 $T$ 的函子性、单子右单位律 $\mu_Z \circ T\eta_Z = \id_{TZ}$ 以及 $\eta$ 对 $g$ 的自然性 $Tg \circ \eta_Y = \eta_Z \circ g$，计算得
+  对任意 $X \in \mathcal{C}$，$F_T(\mathrm{id}_X) = \eta_X \circ \mathrm{id}_X = \eta_X = \mathrm{id}^{\mathrm{kl}}_X$。
+  对任意可复合态射 $f \colon X \to Y$ 与 $g \colon Y \to Z$，依次利用 $T$ 的函子性、单子右单位律 $\mu_Z \circ T\eta_Z = \mathrm{id}_{TZ}$ 以及 $\eta$ 对 $g$ 的自然性 $Tg \circ \eta_Y = \eta_Z \circ g$，计算得
   
 $$
 \begin{aligned}
 F_T(g) \circ_{\mathrm{kl}} F_T(f)
   &= \mu_Z \circ T(\eta_Z \circ g) \circ (\eta_Y \circ f)
    = (\mu_Z \circ T\eta_Z) \circ (Tg \circ \eta_Y) \circ f \\
-  &= \id_{TZ} \circ (\eta_Z \circ g) \circ f
+  &= \mathrm{id}_{TZ} \circ (\eta_Z \circ g) \circ f
    = \eta_Z \circ (g \circ f) = F_T(g \circ f).
 \end{aligned}
 $$
 2. **$U_T \colon \mathcal{C}_T \to \mathcal{C}$ 保持恒等与复合**：
-  对任意 $X \in \mathcal{C}_T$，由单子右单位律得 $U_T(\mathrm{id}^{\mathrm{kl}}_X) = U_T(\eta_X) = \mu_X \circ T\eta_X = \id_{TX} = \id_{U_T X}$。
+  对任意 $X \in \mathcal{C}_T$，由单子右单位律得 $U_T(\mathrm{id}^{\mathrm{kl}}_X) = U_T(\eta_X) = \mu_X \circ T\eta_X = \mathrm{id}_{TX} = \mathrm{id}_{U_T X}$。
   对任意可复合的 Kleisli 态射 $f \colon X \to TY$ 与 $g \colon Y \to TZ$，依次利用 $T$ 的函子性、单子结合律 $\mu_Z \circ T\mu_Z = \mu_Z \circ \mu_{TZ}$ 以及 $\mu$ 对 $g \colon Y \to TZ$ 的自然性 $\mu_{TZ} \circ T^2 g = Tg \circ \mu_Y$，计算得
   
 $$
@@ -2017,12 +2017,12 @@ $$
 - 对任意 $f \colon X \to A$，由 $\eta$ 自然性与 $(A,a)$ 的单位律得
   
 $$
-\Psi(\Phi(f)) = a \circ Tf \circ \eta_X = a \circ \eta_A \circ f = \id_A \circ f = f.
+\Psi(\Phi(f)) = a \circ Tf \circ \eta_X = a \circ \eta_A \circ f = \mathrm{id}_A \circ f = f.
 $$
 - 对任意 $T$-代数同态 $g \colon (TX, \mu_X) \to (A, a)$，利用同态条件 $a \circ Tg = g \circ \mu_X$ 与单子右单位律得
   
 $$
-\Phi(\Psi(g)) = a \circ T(g \circ \eta_X) = a \circ Tg \circ T\eta_X = g \circ \mu_X \circ T\eta_X = g \circ \id_{TX} = g.
+\Phi(\Psi(g)) = a \circ T(g \circ \eta_X) = a \circ Tg \circ T\eta_X = g \circ \mu_X \circ T\eta_X = g \circ \mathrm{id}_{TX} = g.
 $$
 
 最后检验自然性：对 $h \colon X' \to X$ 与代数同态 $k \colon (A,a) \to (B,b)$，直接计算 $\Psi(k \circ g \circ Th) = k \circ g \circ Th \circ \eta_{X'} = k \circ g \circ \eta_X \circ h = k \circ \Psi(g) \circ h$（用 $\eta$ 自然性），故 $\Psi$ 与 $\Phi$ 均关于 $X$ 与 $(A,a)$ 自然。
@@ -2030,42 +2030,42 @@ $$
 **7.3.** **第一部分：证明三款等价。**
 
 - **(i) $\Rightarrow$ (ii)**：若 $\mu \colon T^2 \Rightarrow T$ 为自然同构，则它既是 $\operatorname{End}(\mathcal{C})$ 中的单态射，其每个分量 $\mu_X$ 亦是 $\mathcal{C}$ 中的单态射。
-- **(ii) $\Rightarrow$ (iii)**：由单子左右单位律，$\mu \circ (\eta T) = \id_T = \mu \circ (T\eta)$。因为 $\mu$ 是单态射（无论在 $\operatorname{End}(\mathcal{C})$ 中还是逐分量地），左消去 $\mu$ 即得 $\eta T = T\eta$。
-- **(iii) $\Rightarrow$ (i)**：假设 $\eta T = T\eta$。我们证明 $\eta T \colon T \Rightarrow T^2$ 是 $\mu$ 的双边逆。由左单位律已有 $\mu \circ (\eta T) = \id_T$。对另一方向，在任意对象 $X \in \mathcal{C}$ 上，对态射 $\mu_X \colon T^2 X \to TX$ 应用自然变换 $\eta \colon \id_{\mathcal{C}} \Rightarrow T$ 的自然性，得 $\eta_{TX} \circ \mu_X = T\mu_X \circ \eta_{T^2 X}$。再将假设 $\eta T = T\eta$ 在对象 $TX$ 处取值，得 $\eta_{T^2 X} = (\eta T)_{TX} = (T\eta)_{TX} = T\eta_{TX}$。代入上式并利用单子左单位律：
+- **(ii) $\Rightarrow$ (iii)**：由单子左右单位律，$\mu \circ (\eta T) = \mathrm{id}_T = \mu \circ (T\eta)$。因为 $\mu$ 是单态射（无论在 $\operatorname{End}(\mathcal{C})$ 中还是逐分量地），左消去 $\mu$ 即得 $\eta T = T\eta$。
+- **(iii) $\Rightarrow$ (i)**：假设 $\eta T = T\eta$。我们证明 $\eta T \colon T \Rightarrow T^2$ 是 $\mu$ 的双边逆。由左单位律已有 $\mu \circ (\eta T) = \mathrm{id}_T$。对另一方向，在任意对象 $X \in \mathcal{C}$ 上，对态射 $\mu_X \colon T^2 X \to TX$ 应用自然变换 $\eta \colon \mathrm{id}_{\mathcal{C}} \Rightarrow T$ 的自然性，得 $\eta_{TX} \circ \mu_X = T\mu_X \circ \eta_{T^2 X}$。再将假设 $\eta T = T\eta$ 在对象 $TX$ 处取值，得 $\eta_{T^2 X} = (\eta T)_{TX} = (T\eta)_{TX} = T\eta_{TX}$。代入上式并利用单子左单位律：
   
 $$
 \begin{aligned}
 (\eta T)_X \circ \mu_X
   &= \eta_{TX} \circ \mu_X = T\mu_X \circ \eta_{T^2 X} = T\mu_X \circ T\eta_{TX} \\
-  &= T(\mu_X \circ \eta_{TX}) = T(\id_{TX}) = \id_{T^2 X}.
+  &= T(\mu_X \circ \eta_{TX}) = T(\mathrm{id}_{TX}) = \mathrm{id}_{T^2 X}.
 \end{aligned}
 $$
 
-  故 $(\eta T) \circ \mu = \id_{T^2}$，从而 $\mu$ 是自然同构，其逆为 $\eta T = T\eta$。
+  故 $(\eta T) \circ \mu = \mathrm{id}_{T^2}$，从而 $\mu$ 是自然同构，其逆为 $\eta T = T\eta$。
 
 **第二部分：幂等单子代数的刻画与等价 $\mathcal{C}^T \simeq \mathcal{C}_T$。**
 
 假设 $T$ 幂等（故上述 (i)–(iii) 皆成立，特别有 $\mu^{-1} = \eta T = T\eta$）。
 
-1. **（$\Rightarrow$）**设 $(C, a \colon TC \to C)$ 为 $T$-代数。单位律已给出 $a \circ \eta_C = \id_C$。对另一复合 $\eta_C \circ a$，依次利用 $\eta$ 对 $a \colon TC \to C$ 的自然性、条件 $\eta_{TC} = T\eta_C$ 以及 $a \circ \eta_C = \id_C$，一步算出：
+1. **（$\Rightarrow$）**设 $(C, a \colon TC \to C)$ 为 $T$-代数。单位律已给出 $a \circ \eta_C = \mathrm{id}_C$。对另一复合 $\eta_C \circ a$，依次利用 $\eta$ 对 $a \colon TC \to C$ 的自然性、条件 $\eta_{TC} = T\eta_C$ 以及 $a \circ \eta_C = \mathrm{id}_C$，一步算出：
   
 $$
-\eta_C \circ a = Ta \circ \eta_{TC} = Ta \circ T\eta_C = T(a \circ \eta_C) = T(\id_C) = \id_{TC}.
+\eta_C \circ a = Ta \circ \eta_{TC} = Ta \circ T\eta_C = T(a \circ \eta_C) = T(\mathrm{id}_C) = \mathrm{id}_{TC}.
 $$
 
   因此 $\eta_C$ 是同构，且代数结构映射必然唯一等于 $a = \eta_C^{-1}$！
-2. **（$\Leftarrow$）**反之，若 $\eta_C \colon C \to TC$ 是同构，令 $a \coloneqq \eta_C^{-1} \colon TC \to C$。显然 $a \circ \eta_C = \id_C$。为验证结合律 $a \circ \mu_C = a \circ Ta$，将两边右乘同构 $\eta_{TC} = T\eta_C$：
+2. **（$\Leftarrow$）**反之，若 $\eta_C \colon C \to TC$ 是同构，令 $a \coloneqq \eta_C^{-1} \colon TC \to C$。显然 $a \circ \eta_C = \mathrm{id}_C$。为验证结合律 $a \circ \mu_C = a \circ Ta$，将两边右乘同构 $\eta_{TC} = T\eta_C$：
   
 $$
-(a \circ \mu_C) \circ \eta_{TC} = a \circ \id_{TC} = a, \qquad
-  (a \circ Ta) \circ T\eta_C = a \circ T(a \circ \eta_C) = a \circ T(\id_C) = a.
+(a \circ \mu_C) \circ \eta_{TC} = a \circ \mathrm{id}_{TC} = a, \qquad
+  (a \circ Ta) \circ T\eta_C = a \circ T(a \circ \eta_C) = a \circ T(\mathrm{id}_C) = a.
 $$
 
   因 $\eta_{TC} = T\eta_C$ 可逆，立得 $a \circ \mu_C = a \circ Ta$，故 $(C, \eta_C^{-1})$ 为 $T$-代数。
 3. **证明 $\mathcal{C}_T \simeq \mathcal{C}^T$**：由定理 7.11，比较函子 $\Phi = K \circ J \colon \mathcal{C}_T \to \mathcal{C}^T$（对象上将 $X$ 映为自由代数 $(TX, \mu_X)$）恒为全忠实函子。现证其本质满：任取 $(C, a) \in \mathcal{C}^T$，由第 1 步知 $\eta_C \colon C \to TC$ 为同构且 $a = \eta_C^{-1}$。检验 $\eta_C$ 是 $(C, a) \to (TC, \mu_C)$ 的 $T$-代数同态：
   
 $$
-\mu_C \circ T\eta_C = \id_{TC} = \eta_C \circ \eta_C^{-1} = \eta_C \circ a.
+\mu_C \circ T\eta_C = \mathrm{id}_{TC} = \eta_C \circ \eta_C^{-1} = \eta_C \circ a.
 $$
 
   因其底层态射 $\eta_C$ 可逆，其逆 $a = \eta_C^{-1}$ 亦满足 $a \circ \mu_C = a \circ Ta$，故 $\eta_C \colon (C, a) \xrightarrow{\cong} (TC, \mu_C) = \Phi(C)$ 是 $\mathcal{C}^T$ 中的同构。因此 $\Phi$ 既全忠实又本质满，构成范畴等价 $\mathcal{C}_T \simeq \mathcal{C}^T$。
@@ -2147,7 +2147,7 @@ $$
 设 $X \underset{g}{\overset{f}{\rightrightarrows}} Y \xrightarrow{h} Z$ 是范畴 $\mathcal{C}$ 中的分裂余等化子，配备截面 $s \colon Z \to Y$ 与 $t \colon Y \to X$，满足四条等式：
 
 $$
-h \circ f = h \circ g, \qquad h \circ s = \id_Z, \qquad g \circ t = \id_Y, \qquad f \circ t = s \circ h.
+h \circ f = h \circ g, \qquad h \circ s = \mathrm{id}_Z, \qquad g \circ t = \mathrm{id}_Y, \qquad f \circ t = s \circ h.
 $$
 
 1. **验证 $h$ 是 $(f, g)$ 的余等化子**：已知 $h \circ f = h \circ g$。任取对象 $W \in \mathcal{C}$ 与态射 $k \colon Y \to W$ 满足 $k \circ f = k \circ g$。
@@ -2155,22 +2155,22 @@ $$
 - *存在性*：定义 $u \coloneqq k \circ s \colon Z \to W$。直接计算：
     
 $$
-u \circ h = k \circ s \circ h = k \circ f \circ t = k \circ g \circ t = k \circ \id_Y = k.
+u \circ h = k \circ s \circ h = k \circ f \circ t = k \circ g \circ t = k \circ \mathrm{id}_Y = k.
 $$
 - *唯一性*：若另有 $u' \colon Z \to W$ 满足 $u' \circ h = k$，右复合 $s$ 立得
     
 $$
-u' = u' \circ \id_Z = u' \circ h \circ s = k \circ s = u.
+u' = u' \circ \mathrm{id}_Z = u' \circ h \circ s = k \circ s = u.
 $$
 
   故 $(Z, h)$ 满足余等化子的泛性质。
 2. **验证绝对性**：设 $F \colon \mathcal{C} \to \mathcal{D}$ 为*任意*函子。因函子保持态射复合与恒等态射，对上述四条纯等式施加 $F$ 得
   
 $$
-\begin{aligned}
-Fh \circ Ff = Fh \circ Fg, \qquad Fh \circ Fs = \id_{FZ}, \\
-  Fg \circ Ft = \id_{FY}, \qquad Ff \circ Ft = Fs \circ Fh.
-\end{aligned}
+\begin{gathered}
+Fh \circ Ff = Fh \circ Fg, \qquad Fh \circ Fs = \mathrm{id}_{FZ}, \\
+  Fg \circ Ft = \mathrm{id}_{FY}, \qquad Ff \circ Ft = Fs \circ Fh.
+\end{gathered}
 $$
 
   这说明 $FX \underset{Fg}{\overset{Ff}{\rightrightarrows}} FY \xrightarrow{Fh} FZ$ 连同 $(Fs, Ft)$ 仍是 $\mathcal{D}$ 中的分裂余等化子；由第 1 步即知 $Fh$ 是 $(Ff, Fg)$ 在 $\mathcal{D}$ 中的余等化子。因此分裂余等化子被一切函子保持（绝对余极限）。
@@ -2181,7 +2181,7 @@ $$
 
 其次，遗忘函子 $U \colon \mathbf{Mon} \to \mathbf{Set}$ 存在左伴随（自由幺半群函子 $F(X) = \coprod_{n \ge 0} X^n$）。按 Beck 单子性定理（定理 7.12），只需证明 $U$ **严格创造所有 $U$-分裂对的余等化子**。
 
-设 $f, g \colon (M, m_M, e_M) \rightrightarrows (N, m_N, e_N)$ 是 $\mathbf{Mon}$ 中的平行对，且底层映射 $f, g \colon M \rightrightarrows N$ 在 $\mathbf{Set}$ 中拥有分裂余等化子 $M \underset{g}{\overset{f}{\rightrightarrows}} N \xrightarrow{h} Q$（带截面 $s \colon Q \to N,\; t \colon N \to M$）。注意因 $h \circ s = \id_Q$，$h$ 是分裂满射，从而 $h \times h$ 与 $h \times h \times h$ 皆为满射。
+设 $f, g \colon (M, m_M, e_M) \rightrightarrows (N, m_N, e_N)$ 是 $\mathbf{Mon}$ 中的平行对，且底层映射 $f, g \colon M \rightrightarrows N$ 在 $\mathbf{Set}$ 中拥有分裂余等化子 $M \underset{g}{\overset{f}{\rightrightarrows}} N \xrightarrow{h} Q$（带截面 $s \colon Q \to N,\; t \colon N \to M$）。注意因 $h \circ s = \mathrm{id}_Q$，$h$ 是分裂满射，从而 $h \times h$ 与 $h \times h \times h$ 皆为满射。
 
 1. **唯一提升幺半群结构到 $Q$**：欲使 $h \colon N \to Q$ 成为幺半群同态，单位元被迫唯一取为 $e_Q \coloneqq h(e_N)$。为构造乘法 $m_Q \colon Q \times Q \to Q$，考察下图：
   
@@ -2222,13 +2222,13 @@ $$
     
 $$
 \begin{aligned}
-&m_Q \circ (m_Q \times \id_Q) \circ (h \times h \times h) \\
-    &\quad= m_Q \circ (h \times h) \circ (m_N \times \id_N) = h \circ m_N \circ (m_N \times \id_N) \\
-    &\quad= h \circ m_N \circ (\id_N \times m_N) = m_Q \circ (\id_Q \times m_Q) \circ (h \times h \times h).
+&m_Q \circ (m_Q \times \mathrm{id}_Q) \circ (h \times h \times h) \\
+    &\quad= m_Q \circ (h \times h) \circ (m_N \times \mathrm{id}_N) = h \circ m_N \circ (m_N \times \mathrm{id}_N) \\
+    &\quad= h \circ m_N \circ (\mathrm{id}_N \times m_N) = m_Q \circ (\mathrm{id}_Q \times m_Q) \circ (h \times h \times h).
 \end{aligned}
 $$
 
-    因 $h \times h \times h$ 是满射，右消去得 $m_Q \circ (m_Q \times \id_Q) = m_Q \circ (\id_Q \times m_Q)$。
+    因 $h \times h \times h$ 是满射，右消去得 $m_Q \circ (m_Q \times \mathrm{id}_Q) = m_Q \circ (\mathrm{id}_Q \times m_Q)$。
 - *单位律*：任取 $q \in Q$，因 $h$ 满存在 $y \in N$ 使 $q = h(y)$，故
     
 $$
@@ -2339,16 +2339,16 @@ takeStream k (Fix (StreamF e rest))
 
 ## 第 8 章
 
-**8.1.** **第一部分：沿恒等函子 $\id_{\mathcal{C}}$ 的左、右 Kan 扩张。**
+**8.1.** **第一部分：沿恒等函子 $\mathrm{id}_{\mathcal{C}}$ 的左、右 Kan 扩张。**
 
-对任意函子 $F \colon \mathcal{C} \to \mathcal{E}$，断言 $\Lan_{\id_{\mathcal{C}}} F = (F, \id_F)$ 且 $\Ran_{\id_{\mathcal{C}}} F = (F, \id_F)$。验证定义 8.1 的泛性质：
+对任意函子 $F \colon \mathcal{C} \to \mathcal{E}$，断言 $\operatorname{Lan}_{\mathrm{id}_{\mathcal{C}}} F = (F, \mathrm{id}_F)$ 且 $\operatorname{Ran}_{\mathrm{id}_{\mathcal{C}}} F = (F, \mathrm{id}_F)$。验证定义 8.1 的泛性质：
 
-- **左 Kan 扩张**：任取函子 $G \colon \mathcal{C} \to \mathcal{E}$ 与自然变换 $\gamma \colon F \Rightarrow G \circ \id_{\mathcal{C}} = G$。条件 $(\alpha\,\id_{\mathcal{C}}) \circ \id_F = \gamma$ 精确化简为 $\alpha = \gamma$，故存在唯一自然变换 $\alpha = \gamma \colon F \Rightarrow G$ 满足分解要求。
-- **右 Kan 扩张**：任取 $G \colon \mathcal{C} \to \mathcal{E}$ 与 $\delta \colon G \circ \id_{\mathcal{C}} \Rightarrow F$。条件 $\id_F \circ (\beta\,\id_{\mathcal{C}}) = \delta$ 精确化简为 $\beta = \delta$，故唯一存在 $\beta = \delta \colon G \Rightarrow F$。
+- **左 Kan 扩张**：任取函子 $G \colon \mathcal{C} \to \mathcal{E}$ 与自然变换 $\gamma \colon F \Rightarrow G \circ \mathrm{id}_{\mathcal{C}} = G$。条件 $(\alpha\,\mathrm{id}_{\mathcal{C}}) \circ \mathrm{id}_F = \gamma$ 精确化简为 $\alpha = \gamma$，故存在唯一自然变换 $\alpha = \gamma \colon F \Rightarrow G$ 满足分解要求。
+- **右 Kan 扩张**：任取 $G \colon \mathcal{C} \to \mathcal{E}$ 与 $\delta \colon G \circ \mathrm{id}_{\mathcal{C}} \Rightarrow F$。条件 $\mathrm{id}_F \circ (\beta\,\mathrm{id}_{\mathcal{C}}) = \delta$ 精确化简为 $\beta = \delta$，故唯一存在 $\beta = \delta \colon G \Rightarrow F$。
 
 **第二部分：左 Kan 扩张的传递性。**
 
-给定 $\mathcal{C} \xrightarrow{J} \mathcal{D} \xrightarrow{K} \mathcal{B}$、$F \colon \mathcal{C} \to \mathcal{E}$，已知 $(G, \zeta \colon F \Rightarrow GJ) = \Lan_J F$。另设 $H \colon \mathcal{B} \to \mathcal{E}$ 与 $\eta \colon G \Rightarrow HK$，记 $\theta \coloneqq (\eta J) \circ \zeta \colon F \Rightarrow HKJ$。
+给定 $\mathcal{C} \xrightarrow{J} \mathcal{D} \xrightarrow{K} \mathcal{B}$、$F \colon \mathcal{C} \to \mathcal{E}$，已知 $(G, \zeta \colon F \Rightarrow GJ) = \operatorname{Lan}_J F$。另设 $H \colon \mathcal{B} \to \mathcal{E}$ 与 $\eta \colon G \Rightarrow HK$，记 $\theta \coloneqq (\eta J) \circ \zeta \colon F \Rightarrow HKJ$。
 
 对任意测试函子 $M \colon \mathcal{B} \to \mathcal{E}$，考察如下映射复合：
 
@@ -2375,10 +2375,10 @@ $$
 
 $$
 \begin{aligned}
-(H, \eta) = \Lan_K G
+(H, \eta) = \operatorname{Lan}_K G
 &\iff \forall M \in \operatorname{Fun}(\mathcal{B}, \mathcal{E}),\;\Phi_M \text{ 是双射} \\
 &\iff \forall M \in \operatorname{Fun}(\mathcal{B}, \mathcal{E}),\;\Psi_M \circ \Phi_M \text{ 是双射} \\
-&\iff \bigl(H, (\eta J) \circ \zeta\bigr) = \Lan_{KJ} F.
+&\iff \bigl(H, (\eta J) \circ \zeta\bigr) = \operatorname{Lan}_{KJ} F.
 \end{aligned}
 $$
 
@@ -2390,8 +2390,8 @@ $$
 由逐点逗号公式（定理 8.4），对每个 $x \in \mathbb{R}$，逗号范畴 $(K \downarrow x)$ 对应集合 $\{q \in \mathbb{Q} \mid q \le x\}$，$(x \downarrow K)$ 对应集合 $\{q \in \mathbb{Q} \mid x \le q\}$，故
 
 $$
-\Lan_K f(x) = \sup\{f(q) \mid q \in \mathbb{Q},\; q \le x\}, \qquad
-\Ran_K f(x) = \inf\{f(q) \mid q \in \mathbb{Q},\; x \le q\}.
+\operatorname{Lan}_K f(x) = \sup\{f(q) \mid q \in \mathbb{Q},\; q \le x\}, \qquad
+\operatorname{Ran}_K f(x) = \inf\{f(q) \mid q \in \mathbb{Q},\; x \le q\}.
 $$
 
 由于 $\mathbb{Q}$ 在 $\mathbb{R}$ 中无界稠密，对每个 $x \in \mathbb{R}$ 均存在有理数 $q_1 < x < q_2$。因为 $f$ 单调递增，集合 $\{f(q) \mid q \le x\}$ 非空且以 $f(q_2)$ 为上界，集合 $\{f(q) \mid x \le q\}$ 非空且以 $f(q_1)$ 为下界。由实数的 Dedekind 完备性，上述上确界与下确界在 $\mathbb{R}$ 中**总同时存在**（无需额外全局有界性假设——单调性已自动保证局部有界性）。
@@ -2401,19 +2401,19 @@ $$
 - 在每个**有理点** $x = q_0 \in \mathbb{Q}$ 处：因为 $K$ 全忠实（推论 8.5），或直接由单调性知 $f(q_0)$ 既是 $\{f(q) \mid q \le q_0\}$ 的最大元也是 $\{f(q) \mid q_0 \le q\}$ 的最小元，故恒有
   
 $$
-\Lan_K f(q_0) = f(q_0) = \Ran_K f(q_0).
+\operatorname{Lan}_K f(q_0) = f(q_0) = \operatorname{Ran}_K f(q_0).
 $$
 - 在每个**无理点** $x \in \mathbb{R} \setminus \mathbb{Q}$ 处：由 $f$ 单调递增，左侧上确界恰为左有理极限，右侧下确界恰为右有理极限，且恒满足
   
 $$
 \begin{aligned}
-\Lan_K f(x)
+\operatorname{Lan}_K f(x)
   &= \sup_{q \in \mathbb{Q},\, q < x} f(q) = \lim_{\substack{q \to x^- \\ q \in \mathbb{Q}}} f(q) \\
-  &\le \lim_{\substack{q \to x^+ \\ q \in \mathbb{Q}}} f(q) = \inf_{q \in \mathbb{Q},\, q > x} f(q) = \Ran_K f(x).
+  &\le \lim_{\substack{q \to x^+ \\ q \in \mathbb{Q}}} f(q) = \inf_{q \in \mathbb{Q},\, q > x} f(q) = \operatorname{Ran}_K f(x).
 \end{aligned}
 $$
 
-因此，$\Lan_K f$ 与 $\Ran_K f$ 彼此相等的**充要条件**是：
+因此，$\operatorname{Lan}_K f$ 与 $\operatorname{Ran}_K f$ 彼此相等的**充要条件**是：
 
 $$
 \forall x \in \mathbb{R} \setminus \mathbb{Q}, \qquad \lim_{\substack{q \to x^- \\ q \in \mathbb{Q}}} f(q) = \lim_{\substack{q \to x^+ \\ q \in \mathbb{Q}}} f(q)
@@ -2421,18 +2421,18 @@ $$
 
 （等价地，对每个无理点 $x$ 与任意 $\varepsilon > 0$，存在有理数 $q_1 < x < q_2$ 使得 $f(q_2) - f(q_1) < \varepsilon$）。
 
-**重要注记**：此充要条件*不要求* $f$ 在有理点处连续！例如 $f(q) = 0\ (q < 0),\; f(q) = 1\ (q \ge 0)$ 在有理点 $0$ 间断，但处处满足 $\Lan_K f = \Ran_K f$；相反，在无理点 $\sqrt{2}$ 处跳跃的函数 $g(q) = 0\ (q < \sqrt{2}),\; g(q) = 1\ (q > \sqrt{2})$ 给出 $\Lan_K g(\sqrt{2}) = 0 < 1 = \Ran_K g(\sqrt{2})$，二者不等。
+**重要注记**：此充要条件*不要求* $f$ 在有理点处连续！例如 $f(q) = 0\ (q < 0),\; f(q) = 1\ (q \ge 0)$ 在有理点 $0$ 间断，但处处满足 $\operatorname{Lan}_K f = \operatorname{Ran}_K f$；相反，在无理点 $\sqrt{2}$ 处跳跃的函数 $g(q) = 0\ (q < \sqrt{2}),\; g(q) = 1\ (q > \sqrt{2})$ 给出 $\operatorname{Lan}_K g(\sqrt{2}) = 0 < 1 = \operatorname{Ran}_K g(\sqrt{2})$，二者不等。
 
 **8.3.** 将态射 $f \colon A \to B$ 视作函子 $F \colon \mathbf{2} \to \mathcal{C}$（$F(0) = A,\; F(2) = B,\; F(0 \to 2) = f$）。任意函子 $G \colon \mathbf{3} \to \mathcal{C}$ 等价于一对可复合态射 $X \xrightarrow{u} Y \xrightarrow{v} Z$，而限制 $G \circ d^1 \colon \mathbf{2} \to \mathcal{C}$ 即复合态射 $v \circ u \colon X \to Z$。
 
-**1. 左 Kan 扩张 $\Lan_{d^1} F$ 的构造与验证：**
-构造函子 $L \coloneqq \Lan_{d^1} F \colon \mathbf{3} \to \mathcal{C}$ 为可复合对
+**1. 左 Kan 扩张 $\operatorname{Lan}_{d^1} F$ 的构造与验证：**
+构造函子 $L \coloneqq \operatorname{Lan}_{d^1} F \colon \mathbf{3} \to \mathcal{C}$ 为可复合对
 
 $$
-A \xrightarrow{\;\id_A\;} A \xrightarrow{\;f\;} B,
+A \xrightarrow{\;\mathrm{id}_A\;} A \xrightarrow{\;f\;} B,
 $$
 
-并取单位 $\eta \coloneqq (\id_A, \id_B) \colon F \xrightarrow{=} L \circ d^1$（因为 $f \circ \id_A = f$）。
+并取单位 $\eta \coloneqq (\mathrm{id}_A, \mathrm{id}_B) \colon F \xrightarrow{=} L \circ d^1$（因为 $f \circ \mathrm{id}_A = f$）。
 
 验证定义 8.1 的泛性质（对任意范畴 $\mathcal{C}$ 均成立，无需余极限存在性）：任取函子 $G = (X \xrightarrow{u} Y \xrightarrow{v} Z)$ 及自然变换 $\gamma = (\gamma_0, \gamma_2) \colon F \Rightarrow G \circ d^1$，其自然性条件为 $v \circ u \circ \gamma_0 = \gamma_2 \circ f$。欲求自然变换 $\alpha = (\alpha_0, \alpha_1, \alpha_2) \colon L \Rightarrow G$ 满足 $(\alpha d^1) \circ \eta = \gamma$，即要求下图两方框交换且 $\alpha_0 = \gamma_0,\; \alpha_2 = \gamma_2$：
 
@@ -2444,7 +2444,7 @@ flowchart LR
     n1_0["X"]
     n1_1["Y"]
     n1_2["Z"]
-    n0_0 -->|"\id_A"| n0_1
+    n0_0 -->|"id_A"| n0_1
     n0_0 -->|"α_0 = γ_0"| n1_0
     n0_1 -->|"f"| n0_2
     n0_1 -.->|"α_1 = u ∘ γ_0"| n1_1
@@ -2453,22 +2453,22 @@ flowchart LR
     n1_1 -->|"v"| n1_2
 ```
 
-- *唯一性*：条件 $(\alpha d^1) \circ \eta = \gamma$ 迫使 $\alpha_0 = \gamma_0,\; \alpha_2 = \gamma_2$；左方框交换迫使 $\alpha_1 = \alpha_1 \circ \id_A = u \circ \alpha_0 = u \circ \gamma_0$。
+- *唯一性*：条件 $(\alpha d^1) \circ \eta = \gamma$ 迫使 $\alpha_0 = \gamma_0,\; \alpha_2 = \gamma_2$；左方框交换迫使 $\alpha_1 = \alpha_1 \circ \mathrm{id}_A = u \circ \alpha_0 = u \circ \gamma_0$。
 - *存在性*：取 $\alpha = (\gamma_0,\; u \circ \gamma_0,\; \gamma_2)$，左方框平凡交换，右方框由 $v \circ \alpha_1 = v \circ u \circ \gamma_0 = \gamma_2 \circ f = \alpha_2 \circ f$ 自动交换！
 
-故 $(L, \eta)$ 确为 $F$ 沿 $d^1$ 的左 Kan 扩张（亦与逗号范畴 $(d^1 \downarrow 0) \cong \mathbf{1},\; (d^1 \downarrow 1) \cong \mathbf{1},\; (d^1 \downarrow 2)$ 含终对象 $\id_2$ 的逐点计算吻合）。
+故 $(L, \eta)$ 确为 $F$ 沿 $d^1$ 的左 Kan 扩张（亦与逗号范畴 $(d^1 \downarrow 0) \cong \mathbf{1},\; (d^1 \downarrow 1) \cong \mathbf{1},\; (d^1 \downarrow 2)$ 含终对象 $\mathrm{id}_2$ 的逐点计算吻合）。
 
-**2. 右 Kan 扩张 $\Ran_{d^1} F$ 的构造与验证：**
-对偶地，构造函子 $R \coloneqq \Ran_{d^1} F \colon \mathbf{3} \to \mathcal{C}$ 为可复合对
+**2. 右 Kan 扩张 $\operatorname{Ran}_{d^1} F$ 的构造与验证：**
+对偶地，构造函子 $R \coloneqq \operatorname{Ran}_{d^1} F \colon \mathbf{3} \to \mathcal{C}$ 为可复合对
 
 $$
-A \xrightarrow{\;f\;} B \xrightarrow{\;\id_B\;} B,
+A \xrightarrow{\;f\;} B \xrightarrow{\;\mathrm{id}_B\;} B,
 $$
 
-取余单位 $\varepsilon \coloneqq (\id_A, \id_B) \colon R \circ d^1 \xrightarrow{=} F$（因 $\id_B \circ f = f$）。任取 $G = (X \xrightarrow{u} Y \xrightarrow{v} Z)$ 及自然变换 $\delta = (\delta_0, \delta_2) \colon G \circ d^1 \Rightarrow F$（满足 $f \circ \delta_0 = \delta_2 \circ v \circ u$）。要使 $\beta = (\beta_0, \beta_1, \beta_2) \colon G \Rightarrow R$ 满足 $\varepsilon \circ (\beta d^1) = \delta$，条件迫使 $\beta_0 = \delta_0,\; \beta_2 = \delta_2$，且右方框迫使 $\beta_1 = \id_B \circ \beta_1 = \beta_2 \circ v = \delta_2 \circ v$；代入左方框得 $\beta_1 \circ u = \delta_2 \circ v \circ u = f \circ \delta_0 = f \circ \beta_0$，自动交换！故 $(R, \varepsilon) = \Ran_{d^1} F$。
+取余单位 $\varepsilon \coloneqq (\mathrm{id}_A, \mathrm{id}_B) \colon R \circ d^1 \xrightarrow{=} F$（因 $\mathrm{id}_B \circ f = f$）。任取 $G = (X \xrightarrow{u} Y \xrightarrow{v} Z)$ 及自然变换 $\delta = (\delta_0, \delta_2) \colon G \circ d^1 \Rightarrow F$（满足 $f \circ \delta_0 = \delta_2 \circ v \circ u$）。要使 $\beta = (\beta_0, \beta_1, \beta_2) \colon G \Rightarrow R$ 满足 $\varepsilon \circ (\beta d^1) = \delta$，条件迫使 $\beta_0 = \delta_0,\; \beta_2 = \delta_2$，且右方框迫使 $\beta_1 = \mathrm{id}_B \circ \beta_1 = \beta_2 \circ v = \delta_2 \circ v$；代入左方框得 $\beta_1 \circ u = \delta_2 \circ v \circ u = f \circ \delta_0 = f \circ \beta_0$，自动交换！故 $(R, \varepsilon) = \operatorname{Ran}_{d^1} F$。
 
 **3. 均为严格扩张但一般不同构的原因：**
-由于 $d^1$ 全忠实且 $L \circ d^1 = F = R \circ d^1$，二者都是严格扩张（与推论 8.5 一致）。但若存在自然同构 $\phi = (\phi_0, \phi_1, \phi_2) \colon L \xrightarrow{\cong} R$，则左方框给出 $\phi_1 = \phi_1 \circ \id_A = f \circ \phi_0$，其中 $\phi_0 \colon A \to A$ 与 $\phi_1 \colon A \to B$ 皆为同构，从而 $f = \phi_1 \circ \phi_0^{-1}$ **必然是同构**！因此，只要 $f \colon A \to B$ 不是同构（例如 $\mathbf{Set}$ 中任意非双射映射），$\Lan_{d^1} F$ 与 $\Ran_{d^1} F$ 便绝不同构。
+由于 $d^1$ 全忠实且 $L \circ d^1 = F = R \circ d^1$，二者都是严格扩张（与推论 8.5 一致）。但若存在自然同构 $\phi = (\phi_0, \phi_1, \phi_2) \colon L \xrightarrow{\cong} R$，则左方框给出 $\phi_1 = \phi_1 \circ \mathrm{id}_A = f \circ \phi_0$，其中 $\phi_0 \colon A \to A$ 与 $\phi_1 \colon A \to B$ 皆为同构，从而 $f = \phi_1 \circ \phi_0^{-1}$ **必然是同构**！因此，只要 $f \colon A \to B$ 不是同构（例如 $\mathbf{Set}$ 中任意非双射映射），$\operatorname{Lan}_{d^1} F$ 与 $\operatorname{Ran}_{d^1} F$ 便绝不同构。
 
 **8.4.** **（a）右 Kan 扩张端公式的完整证明。**
 
@@ -2477,54 +2477,54 @@ $$
 $$
 \begin{aligned}
 &\operatorname{Fun}(\mathcal{D}, \mathcal{E})(G, R) \\
-&\;\cong \int_{d \in \mathcal{D}} \mathcal{E}\!\left(Gd,\; \int_{c \in \mathcal{C}} \bigl[\mathcal{D}(d, Kc),\, Fc\bigr]\right) && \text{（式~(8.7)）} \\
-&\;\cong \int_{d \in \mathcal{D}} \int_{c \in \mathcal{C}} \mathcal{E}\!\left(Gd,\; \bigl[\mathcal{D}(d, Kc),\, Fc\bigr]\right) && \text{（式~(8.6)）} \\
+&\;\cong \int_{d \in \mathcal{D}} \mathcal{E}\!\left(Gd,\; \int_{c \in \mathcal{C}} \bigl[\mathcal{D}(d, Kc),\, Fc\bigr]\right) && \text{（式~(8.6)）} \\
+&\;\cong \int_{d \in \mathcal{D}} \int_{c \in \mathcal{C}} \mathcal{E}\!\left(Gd,\; \bigl[\mathcal{D}(d, Kc),\, Fc\bigr]\right) && \text{（式~(8.5)）} \\
 &\;\cong \int_{d \in \mathcal{D}} \int_{c \in \mathcal{C}} \mathbf{Set}\bigl(\mathcal{D}(d, Kc),\; \mathcal{E}(Gd, Fc)\bigr) && \text{（余张量伴随）} \\
 &\;\cong \int_{c \in \mathcal{C}} \int_{d \in \mathcal{D}} \mathbf{Set}\bigl(\mathcal{D}(d, Kc),\; \mathcal{E}(Gd, Fc)\bigr) && \text{（定理~8.8）} \\
-&\;\cong \int_{c \in \mathcal{C}} \mathcal{E}\bigl(G(Kc),\, Fc\bigr) && \text{（式~(8.9)）} \\
-&\;\cong \operatorname{Fun}(\mathcal{C}, \mathcal{E})(G \circ K,\, F) && \text{（式~(8.7)）},
+&\;\cong \int_{c \in \mathcal{C}} \mathcal{E}\bigl(G(Kc),\, Fc\bigr) && \text{（式~(8.7)）} \\
+&\;\cong \operatorname{Fun}(\mathcal{C}, \mathcal{E})(G \circ K,\, F) && \text{（式~(8.6)）},
 \end{aligned}
 $$
 
-其中倒数第二步将逆变函子 $d \mapsto \mathcal{E}(Gd, Fc)$ 代入式 (定理 8.9)（取 $x = Kc$）。上述每一步均对 $G \in \operatorname{Fun}(\mathcal{D}, \mathcal{E})$ 自然，从而按定义 8.1 与米田引理确立 $R \cong \Ran_K F$（余单位 $\varepsilon_c \colon R(Kc) \to Fc$ 由取 $G = R$ 时追踪 $\id_R$ 得到：先投影至 $[\mathcal{D}(Kc, Kc), Fc]$ 再在 $\id_{Kc}$ 处求值）。
+其中倒数第二步将逆变函子 $d \mapsto \mathcal{E}(Gd, Fc)$ 代入式 (8.7)（取 $x = Kc$）。上述每一步均对 $G \in \operatorname{Fun}(\mathcal{D}, \mathcal{E})$ 自然，从而按定义 8.1 与米田引理确立 $R \cong \operatorname{Ran}_K F$（余单位 $\varepsilon_c \colon R(Kc) \to Fc$ 由取 $G = R$ 时追踪 $\mathrm{id}_R$ 得到：先投影至 $[\mathcal{D}(Kc, Kc), Fc]$ 再在 $\mathrm{id}_{Kc}$ 处求值）。
 
 **（b）双自然变换逐分量复合失败的具体反例。**
 
 取底范畴 $\mathcal{C} = \mathbf{2} = (0 \xrightarrow{f} 1)$（仅有两个对象 $0, 1$ 与一条非恒等态射 $f \colon 0 \to 1$），靶范畴 $\mathcal{D} = \mathbf{Set}$。定义三个双函子 $P, Q, R \colon \mathbf{2}^{\mathrm{op}} \times \mathbf{2} \to \mathbf{Set}$：
 
 - $P \coloneqq \Delta\{*\}$（常值于单点集 $\{*\}$）；
-- $Q \coloneqq \Hom_{\mathbf{2}}(-, -)$，即 $Q(0,0) = \{\id_0\},\; Q(1,1) = \{\id_1\},\; Q(0,1) = \{f\},\; Q(1,0) = \emptyset$；
+- $Q \coloneqq \operatorname{Hom}_{\mathbf{2}}(-, -)$，即 $Q(0,0) = \{\mathrm{id}_0\},\; Q(1,1) = \{\mathrm{id}_1\},\; Q(0,1) = \{f\},\; Q(1,0) = \emptyset$；
 - $R \coloneqq \Delta\{0, 1\}$（常值于二元集 $\{0, 1\}$）。
 
 分别定义两族分量态射 $\alpha \colon P \ddot{\Rightarrow} Q$ 与 $\beta \colon Q \ddot{\Rightarrow} R$：
 
 $$
-\alpha_0(*) = \id_0 \in Q(0,0), \qquad \alpha_1(*) = \id_1 \in Q(1,1);
+\alpha_0(*) = \mathrm{id}_0 \in Q(0,0), \qquad \alpha_1(*) = \mathrm{id}_1 \in Q(1,1);
 $$
 
 $$
-\beta_0(\id_0) = 0 \in \{0,1\}, \qquad \beta_1(\id_1) = 1 \in \{0,1\}.
+\beta_0(\mathrm{id}_0) = 0 \in \{0,1\}, \qquad \beta_1(\mathrm{id}_1) = 1 \in \{0,1\}.
 $$
 
-逐一检验定义 8.6 的双自然六边形（在恒等态射 $\id_0, \id_1$ 处平凡交换，只需检验非恒等态射 $f \colon 0 \to 1$）：
+逐一检验定义 8.6 的双自然六边形（在恒等态射 $\mathrm{id}_0, \mathrm{id}_1$ 处平凡交换，只需检验非恒等态射 $f \colon 0 \to 1$）：
 
 1. **$\alpha$ 是双自然变换**：在 $f \colon 0 \to 1$ 处，对唯一元素 $* \in P(1,0)$：
   
 $$
 \begin{aligned}
-\text{上路：}\;& Q(\id_0, f)\bigl(\alpha_0(P(f, \id_0)(*))\bigr) = f \circ \id_0 = f, \\
-  \text{下路：}\;& Q(f, \id_1)\bigl(\alpha_1(P(\id_1, f)(*))\bigr) = \id_1 \circ f = f,
+\text{上路：}\;& Q(\mathrm{id}_0, f)\bigl(\alpha_0(P(f, \mathrm{id}_0)(*))\bigr) = f \circ \mathrm{id}_0 = f, \\
+  \text{下路：}\;& Q(f, \mathrm{id}_1)\bigl(\alpha_1(P(\mathrm{id}_1, f)(*))\bigr) = \mathrm{id}_1 \circ f = f,
 \end{aligned}
 $$
 
   两路相等，六边形交换！
-2. **$\beta$ 是双自然变换**：在 $f \colon 0 \to 1$ 处，六边形的起点是 $Q(1, 0) = \Hom_{\mathbf{2}}(1, 0) = \emptyset$。从空集出发的任意两条映射必然相等，六边形空真交换！
-3. **逐分量复合 $\gamma \coloneqq \beta \circ \alpha$ 不是双自然变换**：易得 $\gamma_0(*) = \beta_0(\id_0) = 0$ 而 $\gamma_1(*) = \beta_1(\id_1) = 1$。考察在 $f \colon 0 \to 1$ 处六边形对 $* \in P(1, 0)$ 的作用：
+2. **$\beta$ 是双自然变换**：在 $f \colon 0 \to 1$ 处，六边形的起点是 $Q(1, 0) = \operatorname{Hom}_{\mathbf{2}}(1, 0) = \emptyset$。从空集出发的任意两条映射必然相等，六边形空真交换！
+3. **逐分量复合 $\gamma \coloneqq \beta \circ \alpha$ 不是双自然变换**：易得 $\gamma_0(*) = \beta_0(\mathrm{id}_0) = 0$ 而 $\gamma_1(*) = \beta_1(\mathrm{id}_1) = 1$。考察在 $f \colon 0 \to 1$ 处六边形对 $* \in P(1, 0)$ 的作用：
   
 $$
 \begin{aligned}
-\text{上路：}\;& R(\id_0, f)\bigl(\gamma_0(P(f, \id_0)(*))\bigr) = \gamma_0(*) = 0, \\
-  \text{下路：}\;& R(f, \id_1)\bigl(\gamma_1(P(\id_1, f)(*))\bigr) = \gamma_1(*) = 1 \neq 0.
+\text{上路：}\;& R(\mathrm{id}_0, f)\bigl(\gamma_0(P(f, \mathrm{id}_0)(*))\bigr) = \gamma_0(*) = 0, \\
+  \text{下路：}\;& R(f, \mathrm{id}_1)\bigl(\gamma_1(P(\mathrm{id}_1, f)(*))\bigr) = \gamma_1(*) = 1 \neq 0.
 \end{aligned}
 $$
 
@@ -2532,15 +2532,15 @@ $$
 
 **8.5.** **第一部分：验证余稠密单子 $(T^G, \eta, \mu)$ 满足全部单子公理。**
 
-简记 $T \coloneqq T^G = \Ran_G G$，余单位记作 $\varepsilon \colon TG \Rightarrow G$。按定义 8.13，$\eta \colon \id_{\mathcal{C}} \Rightarrow T$ 与 $\mu \colon T^2 \Rightarrow T$ 分别由如下唯一分解方程刻画：
+简记 $T \coloneqq T^G = \operatorname{Ran}_G G$，余单位记作 $\varepsilon \colon TG \Rightarrow G$。按定义 8.13，$\eta \colon \mathrm{id}_{\mathcal{C}} \Rightarrow T$ 与 $\mu \colon T^2 \Rightarrow T$ 分别由如下唯一分解方程刻画：
 
 $$
-\varepsilon \circ (\eta G) = \id_G, \qquad \varepsilon \circ (\mu G) = \varepsilon \circ (T\varepsilon).
+\varepsilon \circ (\eta G) = \mathrm{id}_G, \qquad \varepsilon \circ (\mu G) = \varepsilon \circ (T\varepsilon).
 $$
 
-由右 Kan 扩张 $(T, \varepsilon) = \Ran_G G$ 泛性质的唯一性，要证两个以 $T$ 为余域的自然变换 $\alpha, \beta \colon H \Rightarrow T$ 相等，只需证 $\varepsilon \circ (\alpha G) = \varepsilon \circ (\beta G)$。下面逐条检验定义 7.1 的三条公理：
+由右 Kan 扩张 $(T, \varepsilon) = \operatorname{Ran}_G G$ 泛性质的唯一性，要证两个以 $T$ 为余域的自然变换 $\alpha, \beta \colon H \Rightarrow T$ 相等，只需证 $\varepsilon \circ (\alpha G) = \varepsilon \circ (\beta G)$。下面逐条检验定义 7.1 的三条公理：
 
-1. **左单位律** $\mu \circ (\eta T) = \id_T$：右贴 $G$ 并左复合 $\varepsilon$，依次利用 $\mu$ 的定义、自然变换 $\eta \colon \id_{\mathcal{C}} \Rightarrow T$ 在分量 $\varepsilon_d \colon TGd \to Gd$ 处的自然性 $(T\varepsilon) \circ (\eta TG) = (\eta G) \circ \varepsilon$，以及 $\eta$ 的定义：
+1. **左单位律** $\mu \circ (\eta T) = \mathrm{id}_T$：右贴 $G$ 并左复合 $\varepsilon$，依次利用 $\mu$ 的定义、自然变换 $\eta \colon \mathrm{id}_{\mathcal{C}} \Rightarrow T$ 在分量 $\varepsilon_d \colon TGd \to Gd$ 处的自然性 $(T\varepsilon) \circ (\eta TG) = (\eta G) \circ \varepsilon$，以及 $\eta$ 的定义：
   
 $$
 \begin{aligned}
@@ -2548,12 +2548,12 @@ $$
   &= \varepsilon \circ (\mu G) \circ (\eta TG)
    = \varepsilon \circ (T\varepsilon) \circ (\eta TG) \\
   &= \varepsilon \circ (\eta G) \circ \varepsilon
-   = \id_G \circ \varepsilon = \varepsilon = \varepsilon \circ (\id_T G).
+   = \mathrm{id}_G \circ \varepsilon = \varepsilon = \varepsilon \circ (\mathrm{id}_T G).
 \end{aligned}
 $$
 
-  由唯一性得 $\mu \circ (\eta T) = \id_T$。
-2. **右单位律** $\mu \circ (T\eta) = \id_T$：类似计算，利用 $\mu$ 的定义、$T$ 的函子性与 $\eta$ 的定义：
+  由唯一性得 $\mu \circ (\eta T) = \mathrm{id}_T$。
+2. **右单位律** $\mu \circ (T\eta) = \mathrm{id}_T$：类似计算，利用 $\mu$ 的定义、$T$ 的函子性与 $\eta$ 的定义：
   
 $$
 \begin{aligned}
@@ -2561,11 +2561,11 @@ $$
   &= \varepsilon \circ (\mu G) \circ (T\eta G)
    = \varepsilon \circ (T\varepsilon) \circ (T\eta G) \\
   &= \varepsilon \circ T\bigl(\varepsilon \circ (\eta G)\bigr)
-   = \varepsilon \circ T(\id_G) = \varepsilon = \varepsilon \circ (\id_T G).
+   = \varepsilon \circ T(\mathrm{id}_G) = \varepsilon = \varepsilon \circ (\mathrm{id}_T G).
 \end{aligned}
 $$
 
-  由唯一性得 $\mu \circ (T\eta) = \id_T$。
+  由唯一性得 $\mu \circ (T\eta) = \mathrm{id}_T$。
 3. **结合律** $\mu \circ (\mu T) = \mu \circ (T\mu)$：分别计算两端右贴 $G$ 并左复合 $\varepsilon$。
   对左端，利用 $\mu$ 的定义及自然变换 $\mu \colon T^2 \Rightarrow T$ 在 $\varepsilon_d \colon TGd \to Gd$ 处的自然性 $(T\varepsilon) \circ (\mu TG) = (\mu G) \circ (T^2 \varepsilon)$：
   
@@ -2594,9 +2594,9 @@ $$
 
   两端完全相等，由唯一性得 $\mu \circ (\mu T) = \mu \circ (T\mu)$。
 
-**第二部分：当 $F \dashv G$ 存在时，$T^G = \Ran_G G$ 存在且作为单子同构于伴随单子 $GF$。**
+**第二部分：当 $F \dashv G$ 存在时，$T^G = \operatorname{Ran}_G G$ 存在且作为单子同构于伴随单子 $GF$。**
 
-设 $F \dashv G$（$F \colon \mathcal{C} \to \mathcal{D},\; G \colon \mathcal{D} \to \mathcal{C}$），单位为 $\eta' \colon \id_{\mathcal{C}} \Rightarrow GF$，余单位为 $\varepsilon' \colon FG \Rightarrow \id_{\mathcal{D}}$。我们直接证明二元组 $(GF, G\varepsilon' \colon GFG \Rightarrow G)$ 是 $G$ 沿 $G$ 的右 Kan 扩张（亦直接源自定理 8.12(1) 中绝对右 Kan 扩张 $(F, \varepsilon') = \Ran_G \id_{\mathcal{D}}$ 被函子 $G$ 保持）。
+设 $F \dashv G$（$F \colon \mathcal{C} \to \mathcal{D},\; G \colon \mathcal{D} \to \mathcal{C}$），单位为 $\eta' \colon \mathrm{id}_{\mathcal{C}} \Rightarrow GF$，余单位为 $\varepsilon' \colon FG \Rightarrow \mathrm{id}_{\mathcal{D}}$。我们直接证明二元组 $(GF, G\varepsilon' \colon GFG \Rightarrow G)$ 是 $G$ 沿 $G$ 的右 Kan 扩张（亦直接源自定理 8.12(1) 中绝对右 Kan 扩张 $(F, \varepsilon') = \operatorname{Ran}_G \mathrm{id}_{\mathcal{D}}$ 被函子 $G$ 保持）。
 
 对任意函子 $H \colon \mathcal{C} \to \mathcal{C}$，构造互逆映射：
 
@@ -2612,20 +2612,20 @@ $$
 \Phi(\Psi(\delta))
 &= (G\varepsilon') \circ (\delta FG) \circ (H\eta' G)
  = \delta \circ (HG\varepsilon') \circ (H\eta' G) \\
-&= \delta \circ H\bigl((G\varepsilon') \circ (\eta' G)\bigr) = \delta \circ H(\id_G) = \delta, \\
+&= \delta \circ H\bigl((G\varepsilon') \circ (\eta' G)\bigr) = \delta \circ H(\mathrm{id}_G) = \delta, \\
 \Psi(\Phi(\alpha))
 &= (G\varepsilon' F) \circ (\alpha GF) \circ (H\eta')
  = (G\varepsilon' F) \circ (GF\eta') \circ \alpha \\
-&= G\bigl((\varepsilon' F) \circ (F\eta')\bigr) \circ \alpha = G(\id_F) \circ \alpha = \alpha.
+&= G\bigl((\varepsilon' F) \circ (F\eta')\bigr) \circ \alpha = G(\mathrm{id}_F) \circ \alpha = \alpha.
 \end{aligned}
 $$
 
-故 $(GF, G\varepsilon')$ 满足 $\Ran_G G$ 的泛性质，从而 $T^G$ 存在且 $T^G \cong GF$。
+故 $(GF, G\varepsilon')$ 满足 $\operatorname{Ran}_G G$ 的泛性质，从而 $T^G$ 存在且 $T^G \cong GF$。
 
 最后检验单子单位与乘法精确吻合（令 $T^G = GF$ 与 $\varepsilon = G\varepsilon'$）：
 
-- 由第二三角恒等式，$(G\varepsilon') \circ (\eta' G) = \id_G$，故按唯一性，余稠密单子的单位 $\eta = \eta'$；
-- 对伴随诱导乘法 $\mu' \coloneqq G\varepsilon' F$，由 $\varepsilon' \colon FG \Rightarrow \id_{\mathcal{D}}$ 在 $\varepsilon'_d \colon FGd \to d$ 处的自然性得 $\varepsilon' \circ FG\varepsilon' = \varepsilon' \circ \varepsilon' FG$，左施加函子 $G$ 即得
+- 由第二三角恒等式，$(G\varepsilon') \circ (\eta' G) = \mathrm{id}_G$，故按唯一性，余稠密单子的单位 $\eta = \eta'$；
+- 对伴随诱导乘法 $\mu' \coloneqq G\varepsilon' F$，由 $\varepsilon' \colon FG \Rightarrow \mathrm{id}_{\mathcal{D}}$ 在 $\varepsilon'_d \colon FGd \to d$ 处的自然性得 $\varepsilon' \circ FG\varepsilon' = \varepsilon' \circ \varepsilon' FG$，左施加函子 $G$ 即得
   
 $$
 (G\varepsilon') \circ (\mu' G) = (G\varepsilon') \circ (G\varepsilon' FG) = (G\varepsilon') \circ (GFG\varepsilon') = \varepsilon \circ (T^G \varepsilon),
@@ -2760,41 +2760,41 @@ function runCodensityBench(n = 2000): void {
 **加速背后的范畴原理解释（基于定义 8.13）**：
 
 - 在自由单子 `Free`（以及列表单子）的递归结构中，每次执行 `bindFree(m, f)` 都必须从头遍历 `m` 的所有外层构造子直到叶子 `Pure`。当程序按左结合方式做 $n$ 次嵌套绑定 $(\cdots((m_1 \gg\!= f_1) \gg\!= f_2) \cdots) \gg\!= f_n$ 时，第 $i$ 步会重新遍历前面已构造的长度为 $i-1$ 的链，总代价为 $\sum_{i=1}^n (i-1) = \Theta(n^2)$（在 $n = 2000$ 时，直接左嵌套约需数毫秒至数十毫秒，而 `Codensity` 版本通常不足 $1\,\text{ms}$，差距可达数十倍以上）。
-- 按定义 8.13，余稠密单子 $\mathrm{Codensity}\,M = \Ran_M M$ 由端公式表示为
+- 按定义 8.13，余稠密单子 $\mathrm{Codensity}\,M = \operatorname{Ran}_M M$ 由端公式表示为
   
 $$
-(\Ran_M M)(A) \cong \int_{R} \bigl[\mathcal{C}(A, MR),\, MR\bigr] \;\longleftrightarrow\; \forall r.\; (a \to m\,r) \to m\,r.
+(\operatorname{Ran}_M M)(A) \cong \int_{R} \bigl[\mathcal{C}(A, MR),\, MR\bigr] \;\longleftrightarrow\; \forall r.\; (a \to m\,r) \to m\,r.
 $$
 
   这恰是将普通值 $m\,a$ 经由**续延传递（CPS）**嵌入米田表示中。观察 `bindCF` 的实现：`(m >>= f) k = m (\textbackslash a -> f a k)`。无论外层代码如何按左结合嵌套 `((m1 >>= f1) >>= f2) >>= ...`，展开后传入最终续延 $k = \texttt{Pure}$ 时，求值次序都被自动**右结合化**为 `m1 (\textbackslash a1 -> f1 a1 (\textbackslash a2 -> f2 a2 ...))`！每个 `Emit` 构造子只在最终 `lowerCF` 处被构造恰好一次，彻底消除重复遍历，从而将时间复杂度从 $O(n^2)$ 严格降至 $O(n)$。
 
 ## 第 9 章
 
-**9.1.** 按定义 9.1，对任意态射 $h \colon C \times A \to B$，$\lambda h \colon C \to B^A$ 是满足 $\ev_{A,B} \circ (k \times \id_A) = h$ 的唯一态射 $k \colon C \to B^A$。
+**9.1.** 按定义 9.1，对任意态射 $h \colon C \times A \to B$，$\lambda h \colon C \to B^A$ 是满足 $\operatorname{ev}_{A,B} \circ (k \times \mathrm{id}_A) = h$ 的唯一态射 $k \colon C \to B^A$。
 
-1. **证明 $\lambda(\ev_{A,B}) = \id_{B^A}$**：取 $C = B^A$、$h = \ev_{A,B}$。直接代入 $k = \id_{B^A}$ 得
+1. **证明 $\lambda(\operatorname{ev}_{A,B}) = \mathrm{id}_{B^A}$**：取 $C = B^A$、$h = \operatorname{ev}_{A,B}$。直接代入 $k = \mathrm{id}_{B^A}$ 得
   
 $$
-\ev_{A,B} \circ (\id_{B^A} \times \id_A) = \ev_{A,B} \circ \id_{B^A \times A} = \ev_{A,B}.
+\operatorname{ev}_{A,B} \circ (\mathrm{id}_{B^A} \times \mathrm{id}_A) = \operatorname{ev}_{A,B} \circ \mathrm{id}_{B^A \times A} = \operatorname{ev}_{A,B}.
 $$
 
-  由柯里化泛性质的唯一性，立得 $\lambda(\ev_{A,B}) = \id_{B^A}$。
-2. **证明 $\lambda\bigl(f \circ (g \times \id_A)\bigr) = (\lambda f) \circ g$**：给定 $g \colon C' \to C$ 与 $f \colon C \times A \to B$，利用乘积的双函子性与 $\lambda f$ 的定义方程 $\ev_{A,B} \circ (\lambda f \times \id_A) = f$，计算得
+  由柯里化泛性质的唯一性，立得 $\lambda(\operatorname{ev}_{A,B}) = \mathrm{id}_{B^A}$。
+2. **证明 $\lambda\bigl(f \circ (g \times \mathrm{id}_A)\bigr) = (\lambda f) \circ g$**：给定 $g \colon C' \to C$ 与 $f \colon C \times A \to B$，利用乘积的双函子性与 $\lambda f$ 的定义方程 $\operatorname{ev}_{A,B} \circ (\lambda f \times \mathrm{id}_A) = f$，计算得
   
 $$
-\ev_{A,B} \circ \Bigl(\bigl((\lambda f) \circ g\bigr) \times \id_A\Bigr)
-  = \ev_{A,B} \circ (\lambda f \times \id_A) \circ (g \times \id_A)
-  = f \circ (g \times \id_A).
+\operatorname{ev}_{A,B} \circ \Bigl(\bigl((\lambda f) \circ g\bigr) \times \mathrm{id}_A\Bigr)
+  = \operatorname{ev}_{A,B} \circ (\lambda f \times \mathrm{id}_A) \circ (g \times \mathrm{id}_A)
+  = f \circ (g \times \mathrm{id}_A).
 $$
 
-  由泛唯一性，必有 $\lambda\bigl(f \circ (g \times \id_A)\bigr) = (\lambda f) \circ g$。
-3. **证明 $\mathcal{C}(1, B^A) \cong \mathcal{C}(A, B)$ 且自然**：首先，在终对象 $C = 1$ 处应用指数伴随 $(- \times A) \dashv (-)^A$，得关于 $A, B$ 自然的双射 $\mathcal{C}(1, B^A) \cong \mathcal{C}(1 \times A, B)$。其次，第二投影 $\pi_2 \colon 1 \times A \to A$ 是关于 $A$ 自然的同构（其逆为 $\langle !_A, \id_A \rangle \colon A \to 1 \times A$），故预复合 $\pi_2$ 诱导自然双射 $\mathcal{C}(A, B) \cong \mathcal{C}(1 \times A, B)$。将二者复合即得自然双射
+  由泛唯一性，必有 $\lambda\bigl(f \circ (g \times \mathrm{id}_A)\bigr) = (\lambda f) \circ g$。
+3. **证明 $\mathcal{C}(1, B^A) \cong \mathcal{C}(A, B)$ 且自然**：首先，在终对象 $C = 1$ 处应用指数伴随 $(- \times A) \dashv (-)^A$，得关于 $A, B$ 自然的双射 $\mathcal{C}(1, B^A) \cong \mathcal{C}(1 \times A, B)$。其次，第二投影 $\pi_2 \colon 1 \times A \to A$ 是关于 $A$ 自然的同构（其逆为 $\langle !_A, \mathrm{id}_A \rangle \colon A \to 1 \times A$），故预复合 $\pi_2$ 诱导自然双射 $\mathcal{C}(A, B) \cong \mathcal{C}(1 \times A, B)$。将二者复合即得自然双射
   
 $$
 \mathcal{C}(A, B) \xrightarrow{\;\cong\;} \mathcal{C}(1, B^A), \qquad f \longmapsto \lambda(f \circ \pi_2),
 $$
 
-  其逆映射为 $u \longmapsto \ev_{A,B} \circ (u \times \id_A) \circ \langle !_A, \id_A \rangle = \ev_{A,B} \circ \langle u \circ !_A, \id_A \rangle$。
+  其逆映射为 $u \longmapsto \operatorname{ev}_{A,B} \circ (u \times \mathrm{id}_A) \circ \langle !_A, \mathrm{id}_A \rangle = \operatorname{ev}_{A,B} \circ \langle u \circ !_A, \mathrm{id}_A \rangle$。
 
 **9.2.** 小范畴范畴 $\mathbf{Cat}$ 显然具有终对象 $\mathbf{1}$（单对象单态射范畴）与任意二元积 $\mathcal{B} \times \mathcal{C}$。对任意小范畴 $\mathcal{C}, \mathcal{D} \in \mathbf{Cat}$，取指数对象为函子范畴 $\mathcal{D}^{\mathcal{C}} \coloneqq \operatorname{Fun}(\mathcal{C}, \mathcal{D})$。
 
@@ -2805,7 +2805,7 @@ $$
 \operatorname{ev}(\tau, u) \coloneqq \tau_{C'} \circ H(u) = H'(u) \circ \tau_C \colon H(C) \longrightarrow H'(C')
 $$
 
-（第二个等号即 $\tau$ 的自然性方图）。显然 $\operatorname{ev}(\id_H, \id_C) = \id_{H(C)}$；对可复合态射 $(\tau, u) \colon (H, C) \to (H', C')$ 与 $(\sigma, v) \colon (H', C') \to (H'', C'')$，利用 $\tau$ 在 $v$ 处的自然性 $H'(v) \circ \tau_{C'} = \tau_{C''} \circ H(v)$（或者 $\sigma$ 在 $u$ 处的自然性），算得
+（第二个等号即 $\tau$ 的自然性方图）。显然 $\operatorname{ev}(\mathrm{id}_H, \mathrm{id}_C) = \mathrm{id}_{H(C)}$；对可复合态射 $(\tau, u) \colon (H, C) \to (H', C')$ 与 $(\sigma, v) \colon (H', C') \to (H'', C'')$，利用 $\tau$ 在 $v$ 处的自然性 $H'(v) \circ \tau_{C'} = \tau_{C''} \circ H(v)$（或者 $\sigma$ 在 $u$ 处的自然性），算得
 
 $$
 \begin{aligned}
@@ -2822,65 +2822,65 @@ $$
 **第二步：构造 $\lambda F \colon \mathcal{B} \to \operatorname{Fun}(\mathcal{C}, \mathcal{D})$ 并验证其自然性与函子性。**
 任取双变量函子 $F \colon \mathcal{B} \times \mathcal{C} \to \mathcal{D}$：
 
-- 对每个对象 $B \in \mathcal{B}$，令 $\lambda F(B) \coloneqq F(B, -) \colon \mathcal{C} \to \mathcal{D}$，其在对象上 $C \mapsto F(B, C)$，在态射上 $u \mapsto F(\id_B, u)$。由 $F$ 的函子性，$F(\id_B, \id_C) = \id_{F(B,C)}$ 且 $F(\id_B, v \circ u) = F(\id_B, v) \circ F(\id_B, u)$，故 $\lambda F(B)$ 是函子。
-- 对每个态射 $f \colon B \to B'$，定义分量 $\lambda F(f)_C \coloneqq F(f, \id_C) \colon F(B, C) \to F(B', C)$。验证它构成自然变换 $\lambda F(B) \Rightarrow \lambda F(B')$：对任意 $u \colon C \to C'$，在积范畴 $\mathcal{B} \times \mathcal{C}$ 中有 $(f, \id_{C'}) \circ (\id_B, u) = (f, u) = (\id_{B'}, u) \circ (f, \id_C)$，施加函子 $F$ 立得
+- 对每个对象 $B \in \mathcal{B}$，令 $\lambda F(B) \coloneqq F(B, -) \colon \mathcal{C} \to \mathcal{D}$，其在对象上 $C \mapsto F(B, C)$，在态射上 $u \mapsto F(\mathrm{id}_B, u)$。由 $F$ 的函子性，$F(\mathrm{id}_B, \mathrm{id}_C) = \mathrm{id}_{F(B,C)}$ 且 $F(\mathrm{id}_B, v \circ u) = F(\mathrm{id}_B, v) \circ F(\mathrm{id}_B, u)$，故 $\lambda F(B)$ 是函子。
+- 对每个态射 $f \colon B \to B'$，定义分量 $\lambda F(f)_C \coloneqq F(f, \mathrm{id}_C) \colon F(B, C) \to F(B', C)$。验证它构成自然变换 $\lambda F(B) \Rightarrow \lambda F(B')$：对任意 $u \colon C \to C'$，在积范畴 $\mathcal{B} \times \mathcal{C}$ 中有 $(f, \mathrm{id}_{C'}) \circ (\mathrm{id}_B, u) = (f, u) = (\mathrm{id}_{B'}, u) \circ (f, \mathrm{id}_C)$，施加函子 $F$ 立得
   
 $$
 \begin{aligned}
 \lambda F(f)_{C'} \circ F(B, u)
-  &= F(f, \id_{C'}) \circ F(\id_B, u) = F(f, u) \\
-  &= F(\id_{B'}, u) \circ F(f, \id_C) = F(B', u) \circ \lambda F(f)_C.
+  &= F(f, \mathrm{id}_{C'}) \circ F(\mathrm{id}_B, u) = F(f, u) \\
+  &= F(\mathrm{id}_{B'}, u) \circ F(f, \mathrm{id}_C) = F(B', u) \circ \lambda F(f)_C.
 \end{aligned}
 $$
 
   因此 $\lambda F(f)$ 确为自然变换！
-- 验证 $\lambda F$ 是函子：对任意 $C \in \mathcal{C}$，$\lambda F(\id_B)_C = F(\id_B, \id_C) = \id_{F(B,C)} = (\id_{\lambda F(B)})_C$；对可复合态射 $B \xrightarrow{f} B' \xrightarrow{g} B''$，
+- 验证 $\lambda F$ 是函子：对任意 $C \in \mathcal{C}$，$\lambda F(\mathrm{id}_B)_C = F(\mathrm{id}_B, \mathrm{id}_C) = \mathrm{id}_{F(B,C)} = (\mathrm{id}_{\lambda F(B)})_C$；对可复合态射 $B \xrightarrow{f} B' \xrightarrow{g} B''$，
   
 $$
-\bigl(\lambda F(g) \circ \lambda F(f)\bigr)_C = F(g, \id_C) \circ F(f, \id_C) = F(g \circ f, \id_C) = \lambda F(g \circ f)_C.
+\bigl(\lambda F(g) \circ \lambda F(f)\bigr)_C = F(g, \mathrm{id}_C) \circ F(f, \mathrm{id}_C) = F(g \circ f, \mathrm{id}_C) = \lambda F(g \circ f)_C.
 $$
 
-**第三步：验证交换性 $\operatorname{ev} \circ (\lambda F \times \id_{\mathcal{C}}) = F$ 与唯一性。**
+**第三步：验证交换性 $\operatorname{ev} \circ (\lambda F \times \mathrm{id}_{\mathcal{C}}) = F$ 与唯一性。**
 
 - *交换性*：对对象 $(B, C)$，有 $\operatorname{ev}(\lambda F(B), C) = F(B, C)$；对态射 $(f, u) \colon (B, C) \to (B', C')$，
   
 $$
-\operatorname{ev}\bigl(\lambda F(f), u\bigr) = \lambda F(f)_{C'} \circ \lambda F(B)(u) = F(f, \id_{C'}) \circ F(\id_B, u) = F(f, u).
+\operatorname{ev}\bigl(\lambda F(f), u\bigr) = \lambda F(f)_{C'} \circ \lambda F(B)(u) = F(f, \mathrm{id}_{C'}) \circ F(\mathrm{id}_B, u) = F(f, u).
 $$
-- *唯一性*：设另有函子 $K \colon \mathcal{B} \to \operatorname{Fun}(\mathcal{C}, \mathcal{D})$ 满足 $\operatorname{ev} \circ (K \times \id_{\mathcal{C}}) = F$。则对所有 $B \in \mathcal{B}$、$C \in \mathcal{C}$、$u \colon C \to C'$ 与 $f \colon B \to B'$：
+- *唯一性*：设另有函子 $K \colon \mathcal{B} \to \operatorname{Fun}(\mathcal{C}, \mathcal{D})$ 满足 $\operatorname{ev} \circ (K \times \mathrm{id}_{\mathcal{C}}) = F$。则对所有 $B \in \mathcal{B}$、$C \in \mathcal{C}$、$u \colon C \to C'$ 与 $f \colon B \to B'$：
   
 $$
 \begin{aligned}
 (KB)(C) &= \operatorname{ev}(KB, C) = F(B, C), \\
-  (KB)(u) &= \operatorname{ev}(\id_{KB}, u) = \operatorname{ev}(K(\id_B), u) = F(\id_B, u),
+  (KB)(u) &= \operatorname{ev}(\mathrm{id}_{KB}, u) = \operatorname{ev}(K(\mathrm{id}_B), u) = F(\mathrm{id}_B, u),
 \end{aligned}
 $$
 
   
 $$
-(Kf)_C = (Kf)_C \circ (KB)(\id_C) = \operatorname{ev}(Kf, \id_C) = F(f, \id_C) = \lambda F(f)_C.
+(Kf)_C = (Kf)_C \circ (KB)(\mathrm{id}_C) = \operatorname{ev}(Kf, \mathrm{id}_C) = F(f, \mathrm{id}_C) = \lambda F(f)_C.
 $$
 
   故 $K = \lambda F$ 唯一确定。由此证得 $\mathbf{Cat}$ 是笛卡尔闭范畴。
 
-**9.3.** **（a）验证 $\ev_{A,B} = [(\pi_1 u)\,(\pi_2 u)]$ 是良定义的求值态射。**
+**9.3.** **（a）验证 $\operatorname{ev}_{A,B} = [(\pi_1 u)\,(\pi_2 u)]$ 是良定义的求值态射。**
 
-取变量 $u \colon [A \to B] \times A$。依据定义 9.5(2) 的项形成规则：由投影规则得 $\pi_1 u \colon [A \to B]$ 与 $\pi_2 u \colon A$；再由函数应用规则得项 $(\pi_1 u)\,(\pi_2 u) \colon B$，且其自由变量集仅为 $\{u\}$。故等价类 $\ev_{A,B} \coloneqq [(\pi_1 u)\,(\pi_2 u)]$ 是语法范畴 $\mathcal{C}(\mathcal{L})$ 中从 $[A \to B] \times A$ 到 $B$ 的合法态射。
+取变量 $u \colon [A \to B] \times A$。依据定义 9.5(2) 的项形成规则：由投影规则得 $\pi_1 u \colon [A \to B]$ 与 $\pi_2 u \colon A$；再由函数应用规则得项 $(\pi_1 u)\,(\pi_2 u) \colon B$，且其自由变量集仅为 $\{u\}$。故等价类 $\operatorname{ev}_{A,B} \coloneqq [(\pi_1 u)\,(\pi_2 u)]$ 是语法范畴 $\mathcal{C}(\mathcal{L})$ 中从 $[A \to B] \times A$ 到 $B$ 的合法态射。
 
-下面验证其与反柯里化映射 $\Gamma$ 一致：在 $\mathcal{C}(\mathcal{L})$ 中，对任意态射 $[\psi(z)] \colon C \to [A \to B]$（变量 $z \colon C$）与 $\id_A = [x]$（变量 $x \colon A$），它们的积态射 $[\psi(z)] \times \id_A \colon C \times A \to [A \to B] \times A$（以 $u \colon C \times A$ 为自由变量）由项 $[(\psi(\pi_1 u), \pi_2 u)]$ 表示——事实上由 $(\times\text{-}\beta)$ 易验 $[\pi_1(\psi(\pi_1 u), \pi_2 u)] = [\psi(\pi_1 u)] = [\psi(z)] \circ [\pi_1 u]$ 且 $[\pi_2(\psi(\pi_1 u), \pi_2 u)] = [\pi_2 u] = \id_A \circ [\pi_2 u]$。将其与 $\ev_{A,B} = [(\pi_1 w)\,(\pi_2 w)]$（借 $(\alpha)$-重命名将自由变量写作 $w \colon [A \to B] \times A$）复合，即作替换 $w \mapsto (\psi(\pi_1 u), \pi_2 u)$：
+下面验证其与反柯里化映射 $\Gamma$ 一致：在 $\mathcal{C}(\mathcal{L})$ 中，对任意态射 $[\psi(z)] \colon C \to [A \to B]$（变量 $z \colon C$）与 $\mathrm{id}_A = [x]$（变量 $x \colon A$），它们的积态射 $[\psi(z)] \times \mathrm{id}_A \colon C \times A \to [A \to B] \times A$（以 $u \colon C \times A$ 为自由变量）由项 $[(\psi(\pi_1 u), \pi_2 u)]$ 表示——事实上由 $(\times\text{-}\beta)$ 易验 $[\pi_1(\psi(\pi_1 u), \pi_2 u)] = [\psi(\pi_1 u)] = [\psi(z)] \circ [\pi_1 u]$ 且 $[\pi_2(\psi(\pi_1 u), \pi_2 u)] = [\pi_2 u] = \mathrm{id}_A \circ [\pi_2 u]$。将其与 $\operatorname{ev}_{A,B} = [(\pi_1 w)\,(\pi_2 w)]$（借 $(\alpha)$-重命名将自由变量写作 $w \colon [A \to B] \times A$）复合，即作替换 $w \mapsto (\psi(\pi_1 u), \pi_2 u)$：
 
 $$
 \begin{aligned}
-\ev_{A,B} \circ \bigl([\psi(z)] \times \id_A\bigr)
+\operatorname{ev}_{A,B} \circ \bigl([\psi(z)] \times \mathrm{id}_A\bigr)
 &= \bigl[\bigl(\pi_1(\psi(\pi_1 u), \pi_2 u)\bigr)\,\bigl(\pi_2(\psi(\pi_1 u), \pi_2 u)\bigr)\bigr] \\
 &= \bigl[\psi(\pi_1 u)\,(\pi_2 u)\bigr]
  = \Gamma([\psi(z)]),
 \end{aligned}
 $$
 
-其中第二步使用 $(\times\text{-}\beta)$ 及合同律。因为定理 9.6 已证 $\Gamma$ 与 $\Lambda$ 互逆，$\ev_{A,B}$ 精确满足指数对象的泛性质。
+其中第二步使用 $(\times\text{-}\beta)$ 及合同律。因为定理 9.6 已证 $\Gamma$ 与 $\Lambda$ 互逆，$\operatorname{ev}_{A,B}$ 精确满足指数对象的泛性质。
 
-**（b）严格推导 $\ev_{A,B} \circ \bigl(\Lambda([\varphi(u)]) \times \id_A\bigr) = [\varphi(u)]$。**
+**（b）严格推导 $\operatorname{ev}_{A,B} \circ \bigl(\Lambda([\varphi(u)]) \times \mathrm{id}_A\bigr) = [\varphi(u)]$。**
 
 设 $[\varphi(u)] \colon C \times A \to B$（自由变量 $u \colon C \times A$）。选取与 $u$ 不同的新变量 $z \colon C$ 及不在 $\varphi$ 中自由出现的变量 $x \colon A$（若有冲突则先由 $(\alpha)$ 重命名）。按定义，
 
@@ -2888,18 +2888,18 @@ $$
 \Lambda([\varphi(u)]) = \bigl[\lambda x \in A.\,\varphi((z, x))\bigr] \colon C \longrightarrow [A \to B].
 $$
 
-由此积态射 $\Lambda([\varphi(u)]) \times \id_A \colon C \times A \to [A \to B] \times A$（变量为 $u \colon C \times A$）的代表项为
+由此积态射 $\Lambda([\varphi(u)]) \times \mathrm{id}_A \colon C \times A \to [A \to B] \times A$（变量为 $u \colon C \times A$）的代表项为
 
 $$
 \Bigl(\bigl(\lambda x \in A.\,\varphi((z, x))\bigr)[\pi_1 u / z],\; \pi_2 u\Bigr)
 = \bigl(\lambda x \in A.\,\varphi((\pi_1 u, x)),\; \pi_2 u\bigr)
 $$
 
-（因 $x$ 异于 $u$ 且不为自由变量，替换 $[\pi_1 u / z]$ 不发生变量捕获）。将 $\ev_{A,B} = [(\pi_1 w)\,(\pi_2 w)]$ 与其复合（将 $w$ 替换为上述配对项），逐步化简并标明公理如下：
+（因 $x$ 异于 $u$ 且不为自由变量，替换 $[\pi_1 u / z]$ 不发生变量捕获）。将 $\operatorname{ev}_{A,B} = [(\pi_1 w)\,(\pi_2 w)]$ 与其复合（将 $w$ 替换为上述配对项），逐步化简并标明公理如下：
 
 $$
 \begin{aligned}
-&\ev_{A,B} \circ \bigl(\Lambda([\varphi(u)]) \times \id_A\bigr) \\
+&\operatorname{ev}_{A,B} \circ \bigl(\Lambda([\varphi(u)]) \times \mathrm{id}_A\bigr) \\
 &\;= \Bigl[\pi_1\bigl(\lambda x \in A.\,\varphi((\pi_1 u, x)),\; \pi_2 u\bigr) \\
 &\qquad\quad \pi_2\bigl(\lambda x \in A.\,\varphi((\pi_1 u, x)),\; \pi_2 u\bigr)\Bigr]
 && \text{（复合替换）} \\
@@ -2912,7 +2912,7 @@ $$
 \end{aligned}
 $$
 
-此外，若任意 $[\psi(z)] \colon C \to [A \to B]$ 满足 $\ev_{A,B} \circ ([\psi(z)] \times \id_A) = [\varphi(u)]$（即 $\psi(\pi_1 u)\,(\pi_2 u) =_{\{u\}} \varphi(u)$），代入 $(z, x)$ 并依次用 $(\times\text{-}\beta)$ 与 $(\to\text{-}\eta)$ 即得 $[\lambda x.\,\varphi((z, x))] = [\lambda x.\,\psi(\pi_1(z,x))\,(\pi_2(z,x))] = [\lambda x.\,\psi(z)\,x] = [\psi(z)]$，唯一性同步成立。
+此外，若任意 $[\psi(z)] \colon C \to [A \to B]$ 满足 $\operatorname{ev}_{A,B} \circ ([\psi(z)] \times \mathrm{id}_A) = [\varphi(u)]$（即 $\psi(\pi_1 u)\,(\pi_2 u) =_{\{u\}} \varphi(u)$），代入 $(z, x)$ 并依次用 $(\times\text{-}\beta)$ 与 $(\to\text{-}\eta)$ 即得 $[\lambda x.\,\varphi((z, x))] = [\lambda x.\,\psi(\pi_1(z,x))\,(\pi_2(z,x))] = [\lambda x.\,\psi(z)\,x] = [\psi(z)]$，唯一性同步成立。
 
 **9.4.** 在 Heyting 代数 $(H, \le)$ 中，伴随 $(-\wedge a) \dashv (a \Rightarrow -)$ 即对一切 $x, y, z \in H$ 有
 
@@ -2969,13 +2969,13 @@ $$
 
 用反证法：假设存在对象 $A \in \mathcal{C}$ 与点满射 $g \colon A \to \mathbf{2}^A$（即对每个整体元素 $\ulcorner h \urcorner \colon 1 \to \mathbf{2}^A$，均存在整体元素 $a \colon 1 \to A$ 使 $g \circ a = \ulcorner h \urcorner$）。
 
-令 $\tilde{g} \coloneqq \ev_{A, \mathbf{2}} \circ (g \times \id_A) \colon A \times A \to \mathbf{2}$。任取态射 $h \colon A \to \mathbf{2}$，按习题 9.1(c) 构造其名称 $\ulcorner h \urcorner \coloneqq \lambda(h \circ \pi_2) \colon 1 \to \mathbf{2}^A$，并由 $g$ 的点满射性取点 $a \colon 1 \to A$ 使 $g \circ a = \ulcorner h \urcorner$。则对任意整体元素 $x \colon 1 \to A$，有
+令 $\tilde{g} \coloneqq \operatorname{ev}_{A, \mathbf{2}} \circ (g \times \mathrm{id}_A) \colon A \times A \to \mathbf{2}$。任取态射 $h \colon A \to \mathbf{2}$，按习题 9.1(c) 构造其名称 $\ulcorner h \urcorner \coloneqq \lambda(h \circ \pi_2) \colon 1 \to \mathbf{2}^A$，并由 $g$ 的点满射性取点 $a \colon 1 \to A$ 使 $g \circ a = \ulcorner h \urcorner$。则对任意整体元素 $x \colon 1 \to A$，有
 
 $$
 \tilde{g} \circ \langle a, x \rangle
-= \ev_{A, \mathbf{2}} \circ \langle g \circ a, x \rangle
-= \ev_{A, \mathbf{2}} \circ (\ulcorner h \urcorner \times \id_A) \circ \langle \id_1, x \rangle
-= h \circ \pi_2 \circ \langle \id_1, x \rangle = h \circ x.
+= \operatorname{ev}_{A, \mathbf{2}} \circ \langle g \circ a, x \rangle
+= \operatorname{ev}_{A, \mathbf{2}} \circ (\ulcorner h \urcorner \times \mathrm{id}_A) \circ \langle \mathrm{id}_1, x \rangle
+= h \circ \pi_2 \circ \langle \mathrm{id}_1, x \rangle = h \circ x.
 $$
 
 由此 $\tilde{g} \colon A \times A \to \mathbf{2}$ 满足定理 9.9（Lawvere 不动点定理）的点满射前提。应用定理 9.9，对象 $\mathbf{2}$ 必具有不动点性质：对自态射 $\neg \colon \mathbf{2} \to \mathbf{2}$，存在整体元素 $y \colon 1 \to \mathbf{2}$ 使 $\neg \circ y = y$。这与假设“$\neg \colon \mathbf{2} \to \mathbf{2}$ 无不动点”（其非平凡性亦由 $t \neq f$ 及 $\neg t = f,\; \neg f = t$ 所见证）直接矛盾！故对任意对象 $A \in \mathcal{C}$，不存在点满射 $A \to \mathbf{2}^A$。
@@ -2991,47 +2991,47 @@ $$
 现给定参数对象 $B$、基值态射 $f_0 \colon B \to A$ 与步进态射 $t \colon A \to A$，欲证明存在**唯一**态射 $f \colon B \times N \to A$ 满足两条带参数递归方程：
 
 $$
-\text{(R1)}\; f \circ \langle \id_B,\, 0 \circ !_B \rangle = f_0, \qquad
-\text{(R2)}\; f \circ (\id_B \times s) = t \circ f.
+\text{(R1)}\; f \circ \langle \mathrm{id}_B,\, 0 \circ !_B \rangle = f_0, \qquad
+\text{(R2)}\; f \circ (\mathrm{id}_B \times s) = t \circ f.
 $$
 
 **存在性（柯里化至指数对象 $A^B$）**：记对称交换同构为 $\tau_{B,N} = \langle \pi_2, \pi_1 \rangle \colon B \times N \xrightarrow{\cong} N \times B$（其逆记作 $\tau_{N,B} \colon N \times B \to B \times N$）。在 NNO 泛性质中选取目标对象 $X \coloneqq A^B$，并设定：
 
-- 基值 $x_0 \coloneqq \lambda(f_0 \circ \pi_2) \colon 1 \to A^B$（其中 $\pi_2 \colon 1 \times B \to B$），它满足 $\ev_{B,A} \circ (x_0 \times \id_B) = f_0 \circ \pi_2$；
-- 步进 $k \coloneqq t^B \coloneqq \lambda(t \circ \ev_{B,A}) \colon A^B \to A^B$，它满足 $\ev_{B,A} \circ (t^B \times \id_B) = t \circ \ev_{B,A}$。
+- 基值 $x_0 \coloneqq \lambda(f_0 \circ \pi_2) \colon 1 \to A^B$（其中 $\pi_2 \colon 1 \times B \to B$），它满足 $\operatorname{ev}_{B,A} \circ (x_0 \times \mathrm{id}_B) = f_0 \circ \pi_2$；
+- 步进 $k \coloneqq t^B \coloneqq \lambda(t \circ \operatorname{ev}_{B,A}) \colon A^B \to A^B$，它满足 $\operatorname{ev}_{B,A} \circ (t^B \times \mathrm{id}_B) = t \circ \operatorname{ev}_{B,A}$。
 
 由 NNO 泛性质，存在唯一态射 $u \colon N \to A^B$ 使 $u \circ 0 = x_0$ 且 $u \circ s = t^B \circ u$。令
 
 $$
-f \coloneqq \ev_{B,A} \circ (u \times \id_B) \circ \tau_{B,N} \colon B \times N \longrightarrow A.
+f \coloneqq \operatorname{ev}_{B,A} \circ (u \times \mathrm{id}_B) \circ \tau_{B,N} \colon B \times N \longrightarrow A.
 $$
 
 逐一验证 (R1) 与 (R2)：
 
 $$
 \begin{aligned}
-f \circ \langle \id_B, 0 \circ !_B \rangle
-&= \ev_{B,A} \circ (u \times \id_B) \circ \langle 0 \circ !_B, \id_B \rangle \\
-&= \ev_{B,A} \circ \bigl((u \circ 0) \times \id_B\bigr) \circ \langle !_B, \id_B \rangle \\
-&= \ev_{B,A} \circ (x_0 \times \id_B) \circ \langle !_B, \id_B \rangle \\
-&= f_0 \circ \pi_2 \circ \langle !_B, \id_B \rangle = f_0; \\[4pt]
-f \circ (\id_B \times s)
-&= \ev_{B,A} \circ (u \times \id_B) \circ \tau_{B,N} \circ (\id_B \times s) \\
-&= \ev_{B,A} \circ (u \times \id_B) \circ (s \times \id_B) \circ \tau_{B,N} \\
-&= \ev_{B,A} \circ \bigl((u \circ s) \times \id_B\bigr) \circ \tau_{B,N} \\
-&= \ev_{B,A} \circ \bigl((t^B \circ u) \times \id_B\bigr) \circ \tau_{B,N} \\
-&= \ev_{B,A} \circ (t^B \times \id_B) \circ (u \times \id_B) \circ \tau_{B,N} \\
-&= t \circ \ev_{B,A} \circ (u \times \id_B) \circ \tau_{B,N} = t \circ f.
+f \circ \langle \mathrm{id}_B, 0 \circ !_B \rangle
+&= \operatorname{ev}_{B,A} \circ (u \times \mathrm{id}_B) \circ \langle 0 \circ !_B, \mathrm{id}_B \rangle \\
+&= \operatorname{ev}_{B,A} \circ \bigl((u \circ 0) \times \mathrm{id}_B\bigr) \circ \langle !_B, \mathrm{id}_B \rangle \\
+&= \operatorname{ev}_{B,A} \circ (x_0 \times \mathrm{id}_B) \circ \langle !_B, \mathrm{id}_B \rangle \\
+&= f_0 \circ \pi_2 \circ \langle !_B, \mathrm{id}_B \rangle = f_0; \\[4pt]
+f \circ (\mathrm{id}_B \times s)
+&= \operatorname{ev}_{B,A} \circ (u \times \mathrm{id}_B) \circ \tau_{B,N} \circ (\mathrm{id}_B \times s) \\
+&= \operatorname{ev}_{B,A} \circ (u \times \mathrm{id}_B) \circ (s \times \mathrm{id}_B) \circ \tau_{B,N} \\
+&= \operatorname{ev}_{B,A} \circ \bigl((u \circ s) \times \mathrm{id}_B\bigr) \circ \tau_{B,N} \\
+&= \operatorname{ev}_{B,A} \circ \bigl((t^B \circ u) \times \mathrm{id}_B\bigr) \circ \tau_{B,N} \\
+&= \operatorname{ev}_{B,A} \circ (t^B \times \mathrm{id}_B) \circ (u \times \mathrm{id}_B) \circ \tau_{B,N} \\
+&= t \circ \operatorname{ev}_{B,A} \circ (u \times \mathrm{id}_B) \circ \tau_{B,N} = t \circ f.
 \end{aligned}
 $$
 
-**唯一性**：设另有态射 $f' \colon B \times N \to A$ 亦满足 (R1) 与 (R2)。令其柯里化转置为 $u' \coloneqq \lambda(f' \circ \tau_{N,B}) \colon N \to A^B$（从而 $f' = \ev_{B,A} \circ (u' \times \id_B) \circ \tau_{B,N}$）。反复运用习题 9.1(b) 的自然性公式 $\lambda(h \circ (g \times \id_B)) = (\lambda h) \circ g$：
+**唯一性**：设另有态射 $f' \colon B \times N \to A$ 亦满足 (R1) 与 (R2)。令其柯里化转置为 $u' \coloneqq \lambda(f' \circ \tau_{N,B}) \colon N \to A^B$（从而 $f' = \operatorname{ev}_{B,A} \circ (u' \times \mathrm{id}_B) \circ \tau_{B,N}$）。反复运用习题 9.1(b) 的自然性公式 $\lambda(h \circ (g \times \mathrm{id}_B)) = (\lambda h) \circ g$：
 
-- 在 $1 \times B$ 上由终对象唯一性有 $\pi_1 = !_B \circ \pi_2$，故 $\tau_{N,B} \circ (0 \times \id_B) = \langle \pi_2,\, 0 \circ \pi_1 \rangle = \langle \id_B,\, 0 \circ !_B \rangle \circ \pi_2$，从而
+- 在 $1 \times B$ 上由终对象唯一性有 $\pi_1 = !_B \circ \pi_2$，故 $\tau_{N,B} \circ (0 \times \mathrm{id}_B) = \langle \pi_2,\, 0 \circ \pi_1 \rangle = \langle \mathrm{id}_B,\, 0 \circ !_B \rangle \circ \pi_2$，从而
   
 $$
-u' \circ 0 = \lambda\bigl(f' \circ \tau_{N,B} \circ (0 \times \id_B)\bigr)
-  = \lambda\bigl(f' \circ \langle \id_B, 0 \circ !_B \rangle \circ \pi_2\bigr)
+u' \circ 0 = \lambda\bigl(f' \circ \tau_{N,B} \circ (0 \times \mathrm{id}_B)\bigr)
+  = \lambda\bigl(f' \circ \langle \mathrm{id}_B, 0 \circ !_B \rangle \circ \pi_2\bigr)
   = \lambda(f_0 \circ \pi_2) = x_0;
 $$
 - 由 (R2) 与 $t^B$ 的定义得
@@ -3039,11 +3039,11 @@ $$
 $$
 \begin{aligned}
 u' \circ s
-  &= \lambda\bigl(f' \circ \tau_{N,B} \circ (s \times \id_B)\bigr)
-   = \lambda\bigl(f' \circ (\id_B \times s) \circ \tau_{N,B}\bigr)
+  &= \lambda\bigl(f' \circ \tau_{N,B} \circ (s \times \mathrm{id}_B)\bigr)
+   = \lambda\bigl(f' \circ (\mathrm{id}_B \times s) \circ \tau_{N,B}\bigr)
    = \lambda\bigl(t \circ f' \circ \tau_{N,B}\bigr) \\
-  &= \lambda\bigl(t \circ \ev_{B,A} \circ (u' \times \id_B)\bigr)
-   = \lambda\bigl(\ev_{B,A} \circ (t^B \times \id_B) \circ (u' \times \id_B)\bigr)
+  &= \lambda\bigl(t \circ \operatorname{ev}_{B,A} \circ (u' \times \mathrm{id}_B)\bigr)
+   = \lambda\bigl(\operatorname{ev}_{B,A} \circ (t^B \times \mathrm{id}_B) \circ (u' \times \mathrm{id}_B)\bigr)
    = t^B \circ u'.
 \end{aligned}
 $$
@@ -3121,7 +3121,7 @@ doubleNegLEM refuteLEM =
 1. **单态射的零核刻画**：
   
 - *（$\Rightarrow$）*设 $f$ 为单态射，且 $g \colon Z \to A$ 满足 $f \circ g = 0$。由预加性范畴中零态射的吸收律（定义 10.1），有 $f \circ 0_{Z, A} = 0 = f \circ g$。由单态射的左消去性立得 $g = 0_{Z, A}$。
-- *（$\Leftarrow$）*任取对象 $Z$ 与一对态射 $g_1, g_2 \colon Z \rightrightarrows A$ 满足 $f \circ g_1 = f \circ g_2$。在阿贝尔群 $\Hom_{\mathcal{A}}(Z, B)$ 中相减并利用复合的双线性性，得
+- *（$\Leftarrow$）*任取对象 $Z$ 与一对态射 $g_1, g_2 \colon Z \rightrightarrows A$ 满足 $f \circ g_1 = f \circ g_2$。在阿贝尔群 $\operatorname{Hom}_{\mathcal{A}}(Z, B)$ 中相减并利用复合的双线性性，得
     
 $$
 f \circ (g_1 - g_2) = f \circ g_1 - f \circ g_2 = 0.
@@ -3133,8 +3133,8 @@ $$
 2. **平衡性（单态射 $+$ 满态射 $\implies$ 同构）**：
   设 $f \colon A \to B$ 既是单态射又是满态射。
   
-- 由第 1 步，任何满足 $f \circ g = 0$ 的 $g \colon Z \to A$ 必为 $0$，从而唯一分解通过零态射 $0 \to A$，故 $0 \to A$ 是 $f$ 的核（$\operatorname{ker}(f) \cong 0$）。考察余像 $\operatorname{coim}(f) = \operatorname{coker}(0 \to A)$：任何态射 $p \colon A \to W$ 均自动满足 $p \circ (0 \to A) = 0$，故 $\id_A \colon A \to A$ 满足余核的泛性质，由此典范满态射 $q \colon A \twoheadrightarrow \operatorname{coim}(f)$ 是**同构**。
-- 对偶地，因 $f$ 是满态射，任何满足 $h \circ f = 0$ 的 $h \colon B \to W$ 必满足 $h \circ f = 0 \circ f \implies h = 0$，故 $B \to 0$ 是 $f$ 的余核（$\operatorname{coker}(f) \cong 0$）。于是 $\operatorname{im}(f) = \operatorname{ker}(B \to 0)$ 满足 $\id_B \colon B \to B$ 为核，典范单态射 $j \colon \operatorname{im}(f) \hookrightarrow B$ 是**同构**。
+- 由第 1 步，任何满足 $f \circ g = 0$ 的 $g \colon Z \to A$ 必为 $0$，从而唯一分解通过零态射 $0 \to A$，故 $0 \to A$ 是 $f$ 的核（$\operatorname{ker}(f) \cong 0$）。考察余像 $\operatorname{coim}(f) = \operatorname{coker}(0 \to A)$：任何态射 $p \colon A \to W$ 均自动满足 $p \circ (0 \to A) = 0$，故 $\mathrm{id}_A \colon A \to A$ 满足余核的泛性质，由此典范满态射 $q \colon A \twoheadrightarrow \operatorname{coim}(f)$ 是**同构**。
+- 对偶地，因 $f$ 是满态射，任何满足 $h \circ f = 0$ 的 $h \colon B \to W$ 必满足 $h \circ f = 0 \circ f \implies h = 0$，故 $B \to 0$ 是 $f$ 的余核（$\operatorname{coker}(f) \cong 0$）。于是 $\operatorname{im}(f) = \operatorname{ker}(B \to 0)$ 满足 $\mathrm{id}_B \colon B \to B$ 为核，典范单态射 $j \colon \operatorname{im}(f) \hookrightarrow B$ 是**同构**。
 - 按阿贝尔范畴公理 (AB3)（定义 10.8），典范分解 $f = j \circ \bar{f} \circ q$ 中的诱导态射 $\bar{f} \colon \operatorname{coim}(f) \to \operatorname{im}(f)$ 亦是**同构**。
 
   作为三个同构的复合，$f = j \circ \bar{f} \circ q$ 必为同构。
@@ -3214,14 +3214,14 @@ $$
 $$
 
 **2. 计算 $\operatorname{Ext}_\mathbb{Z}^i(\mathbb{Z}/m\mathbb{Z}, \mathbb{Z}/n\mathbb{Z})$：**
-删去 $\mathbb{Z}/m\mathbb{Z}$ 后施加逆变函子 $\Hom_\mathbb{Z}(-, \mathbb{Z}/n\mathbb{Z})$。利用自然同构 $\Hom_\mathbb{Z}(\mathbb{Z}, \mathbb{Z}/n\mathbb{Z}) \xrightarrow{\cong} \mathbb{Z}/n\mathbb{Z},\; \varphi \mapsto \varphi(1)$，预复合 $(\cdot m)^*$ 满足 $(\varphi \circ (\cdot m))(1) = \varphi(m) = m\,\varphi(1)$，恰好仍对应乘以 $m$，由此得到上链复形
+删去 $\mathbb{Z}/m\mathbb{Z}$ 后施加逆变函子 $\operatorname{Hom}_\mathbb{Z}(-, \mathbb{Z}/n\mathbb{Z})$。利用自然同构 $\operatorname{Hom}_\mathbb{Z}(\mathbb{Z}, \mathbb{Z}/n\mathbb{Z}) \xrightarrow{\cong} \mathbb{Z}/n\mathbb{Z},\; \varphi \mapsto \varphi(1)$，预复合 $(\cdot m)^*$ 满足 $(\varphi \circ (\cdot m))(1) = \varphi(m) = m\,\varphi(1)$，恰好仍对应乘以 $m$，由此得到上链复形
 
 $$
 0 \longrightarrow \underbrace{\mathbb{Z}/n\mathbb{Z}}_{\text{0 阶}} \xrightarrow{\;\cdot m\;} \underbrace{\mathbb{Z}/n\mathbb{Z}}_{\text{1 阶}} \longrightarrow 0 \longrightarrow \cdots
 $$
 
 - 当 $i \ge 2$ 时，复形第 $i$ 阶为 $0$，故 $\operatorname{Ext}_\mathbb{Z}^i(\mathbb{Z}/m\mathbb{Z}, \mathbb{Z}/n\mathbb{Z}) = 0$。
-- 当 $i = 0$ 时，$\operatorname{Ext}_\mathbb{Z}^0(\mathbb{Z}/m\mathbb{Z}, \mathbb{Z}/n\mathbb{Z}) = H^0 = \operatorname{ker}(\mathbb{Z}/n\mathbb{Z} \xrightarrow{\cdot m} \mathbb{Z}/n\mathbb{Z}) \cong \mathbb{Z}/d\mathbb{Z}$（与 $\Hom_\mathbb{Z}(\mathbb{Z}/m\mathbb{Z}, \mathbb{Z}/n\mathbb{Z})$ 吻合）。
+- 当 $i = 0$ 时，$\operatorname{Ext}_\mathbb{Z}^0(\mathbb{Z}/m\mathbb{Z}, \mathbb{Z}/n\mathbb{Z}) = H^0 = \operatorname{ker}(\mathbb{Z}/n\mathbb{Z} \xrightarrow{\cdot m} \mathbb{Z}/n\mathbb{Z}) \cong \mathbb{Z}/d\mathbb{Z}$（与 $\operatorname{Hom}_\mathbb{Z}(\mathbb{Z}/m\mathbb{Z}, \mathbb{Z}/n\mathbb{Z})$ 吻合）。
 - 当 $i = 1$ 时，$\operatorname{Ext}_\mathbb{Z}^1(\mathbb{Z}/m\mathbb{Z}, \mathbb{Z}/n\mathbb{Z}) = H^1 = \operatorname{coker}(\mathbb{Z}/n\mathbb{Z} \xrightarrow{\cdot m} \mathbb{Z}/n\mathbb{Z}) \cong \mathbb{Z}/d\mathbb{Z}$。
 
 综上，
@@ -3266,7 +3266,7 @@ $$
   因 $i_{n-1}^B$ 单故 $f'_{n-1} \circ \tilde{k} = h$（且因 $f'_{n-1}$ 单，$\tilde{k}$ 唯一）。由此证明了 $f'_{n-1} = \operatorname{ker}(g'_{n-1})$，下行精确正合！
 
 **第二步：证明上行 $A_n/\operatorname{im}(d_{n+1}^A) \xrightarrow{\bar{f}_n} B_n/\operatorname{im}(d_{n+1}^B) \xrightarrow{\bar{g}_n} C_n/\operatorname{im}(d_{n+1}^C) \to 0$ 正合。**
-这精确是第一步在**对偶阿贝尔范畴 $\mathcal{A}^{\mathrm{op}}$** 中的镜像！具体地：在 $\mathcal{A}^{\mathrm{op}}$ 中，$0 \to C_k \xrightarrow{g_k^{\mathrm{op}}} B_k \xrightarrow{f_k^{\mathrm{op}}} A_k \to 0$ 是短正合列，而 $\Coker_{\mathcal{A}}(d_{n+1}^A) = \Ker_{\mathcal{A}^{\mathrm{op}}}((d_{n+1}^A)^{\mathrm{op}})$。由第一步立得 $0 \to \operatorname{coker}(d_{n+1}^C) \to \operatorname{coker}(d_{n+1}^B) \to \operatorname{coker}(d_{n+1}^A)$ 在 $\mathcal{A}^{\mathrm{op}}$ 中正合，反转箭头即得 $\mathcal{A}$ 中的右正合列
+这精确是第一步在**对偶阿贝尔范畴 $\mathcal{A}^{\mathrm{op}}$** 中的镜像！具体地：在 $\mathcal{A}^{\mathrm{op}}$ 中，$0 \to C_k \xrightarrow{g_k^{\mathrm{op}}} B_k \xrightarrow{f_k^{\mathrm{op}}} A_k \to 0$ 是短正合列，而 $\operatorname{coker}_{\mathcal{A}}(d_{n+1}^A) = \operatorname{ker}_{\mathcal{A}^{\mathrm{op}}}((d_{n+1}^A)^{\mathrm{op}})$。由第一步立得 $0 \to \operatorname{coker}(d_{n+1}^C) \to \operatorname{coker}(d_{n+1}^B) \to \operatorname{coker}(d_{n+1}^A)$ 在 $\mathcal{A}^{\mathrm{op}}$ 中正合，反转箭头即得 $\mathcal{A}$ 中的右正合列
 
 $$
 \operatorname{coker}(d_{n+1}^A) \xrightarrow{\;\bar{f}_n\;} \operatorname{coker}(d_{n+1}^B) \xrightarrow{\;\bar{g}_n\;} \operatorname{coker}(d_{n+1}^C) \longrightarrow 0.
@@ -3287,10 +3287,10 @@ $$
 取 4 个顶点 $v_0, v_1, v_2, v_3$（$C_0 = \mathbb{Q}^4$）、6 条按顶点编号递增定向的边（$C_1 = \mathbb{Q}^6$）：
 
 $$
-\begin{aligned}
+\begin{gathered}
 e_0 = [v_0, v_1],\quad e_1 = [v_0, v_2],\quad e_2 = [v_0, v_3], \\
 e_3 = [v_1, v_2],\quad e_4 = [v_1, v_3],\quad e_5 = [v_2, v_3],
-\end{aligned}
+\end{gathered}
 $$
 
 以及 4 个按顶点编号递增定向的三角形面（$C_2 = \mathbb{Q}^4$）：
@@ -3486,7 +3486,7 @@ $$
 - $U = \{*\}$ 的任何开覆盖都必须包含 $\{*\}$ 本身，故层条件自动成立；
 - $U = \emptyset$ 的非空覆盖必含 $\emptyset$ 本身（自动成立），唯独空覆盖 $I = \emptyset$ 施加强制约束 $F(\emptyset) \cong 1$。
 
-  因此，预层 $F \colon \mathrm{Open}(\{*\})^{\mathrm{op}} \to \mathbf{Set}$ 是层当且仅当 $F(\emptyset)$ 是单点集（此时限制映射 $F(\{*\}) \to F(\emptyset)$ 唯一存在）。定义全局截面函子 $\Gamma \colon \mathbf{Sh}(\{*\}) \to \mathbf{Set},\; F \mapsto F(\{*\})$ 与反方向函子 $K \colon \mathbf{Set} \to \mathbf{Sh}(\{*\})$：对集合 $A$，令 $(KA)(\{*\}) = A,\; (KA)(\emptyset) = \{()\}$。显然 $\Gamma \circ K = \id_{\mathbf{Set}}$；对任意层 $F \in \mathbf{Sh}(\{*\})$，令 $\eta_F \colon F \Rightarrow K(\Gamma F)$ 在 $\{*\}$ 处为 $\id_{F(\{*\})}$，在 $\emptyset$ 处为单点集间的唯一双射 $F(\emptyset) \xrightarrow{\cong} \{()\}$，自然性自动成立，故 $K \circ \Gamma \cong \id_{\mathbf{Sh}(\{*\})}$，确立等价 $\mathbf{Sh}(\{*\}) \simeq \mathbf{Set}$。
+  因此，预层 $F \colon \mathrm{Open}(\{*\})^{\mathrm{op}} \to \mathbf{Set}$ 是层当且仅当 $F(\emptyset)$ 是单点集（此时限制映射 $F(\{*\}) \to F(\emptyset)$ 唯一存在）。定义全局截面函子 $\Gamma \colon \mathbf{Sh}(\{*\}) \to \mathbf{Set},\; F \mapsto F(\{*\})$ 与反方向函子 $K \colon \mathbf{Set} \to \mathbf{Sh}(\{*\})$：对集合 $A$，令 $(KA)(\{*\}) = A,\; (KA)(\emptyset) = \{()\}$。显然 $\Gamma \circ K = \mathrm{id}_{\mathbf{Set}}$；对任意层 $F \in \mathbf{Sh}(\{*\})$，令 $\eta_F \colon F \Rightarrow K(\Gamma F)$ 在 $\{*\}$ 处为 $\mathrm{id}_{F(\{*\})}$，在 $\emptyset$ 处为单点集间的唯一双射 $F(\emptyset) \xrightarrow{\cong} \{()\}$，自然性自动成立，故 $K \circ \Gamma \cong \mathrm{id}_{\mathbf{Sh}(\{*\})}$，确立等价 $\mathbf{Sh}(\{*\}) \simeq \mathbf{Set}$。
 
   由定理 11.9，子对象分类子 $\Omega \in \mathbf{Sh}(\{*\})$ 在 $\{*\}$ 处的取值为 $\Omega(\{*\}) = \{U' \in \mathrm{Open}(\{*\}) \mid U' \subseteq \{*\}\} = \{\emptyset, \{*\}\} \cong \mathbf{2}$（而在 $\emptyset$ 处 $\Omega(\emptyset) = \{\emptyset\} \cong 1$），对应 $\mathbf{Set}$ 的经典二元布尔真值集。
 2. **证明 $\mathbf{Sh}(S) \simeq \mathbf{Set}^{\to}$（Sierpiński 空间 $S = \{0, 1\}$）**：
@@ -3512,12 +3512,12 @@ $$
 \end{aligned}
 $$
 
-  显然 $\Phi \circ \Psi = \id_{\mathbf{Set}^{\to}}$，且 $\Psi \circ \Phi \cong \id_{\mathbf{Sh}(S)}$（在 $\emptyset$ 处取单点集间的唯一同构），由此证得 $\mathbf{Sh}(S) \simeq \mathbf{Set}^{\to}$。
+  显然 $\Phi \circ \Psi = \mathrm{id}_{\mathbf{Set}^{\to}}$，且 $\Psi \circ \Phi \cong \mathrm{id}_{\mathbf{Sh}(S)}$（在 $\emptyset$ 处取单点集间的唯一同构），由此证得 $\mathbf{Sh}(S) \simeq \mathbf{Set}^{\to}$。
 
-**11.4.** 记唯一对象为 $* \in BM$，则 $\Hom_{BM}(*, *) = \mathbb{N}$，态射复合为自然数加法 $+$，恒等态射为 $0$。一个预层 $X \colon (BM)^{\mathrm{op}} \to \mathbf{Set}$ 对应集合 $X = X(*)$ 连同右作用 $X(1) = \alpha \colon X \to X$（一般态射 $n \in \mathbb{N}$ 作用为迭代 $\alpha^n \colon X \to X$）。
+**11.4.** 记唯一对象为 $* \in BM$，则 $\operatorname{Hom}_{BM}(*, *) = \mathbb{N}$，态射复合为自然数加法 $+$，恒等态射为 $0$。一个预层 $X \colon (BM)^{\mathrm{op}} \to \mathbf{Set}$ 对应集合 $X = X(*)$ 连同右作用 $X(1) = \alpha \colon X \to X$（一般态射 $n \in \mathbb{N}$ 作用为迭代 $\alpha^n \colon X \to X$）。
 
 **1. 用米田公式计算底层集合 $\Omega(*) = \mathrm{Sieve}(*)$：**
-按定理 11.5，$*$ 上的一个筛 $S \subseteq \Hom_{BM}(*, *) = \mathbb{N}$ 是在右复合下封闭的子集，即满足
+按定理 11.5，$*$ 上的一个筛 $S \subseteq \operatorname{Hom}_{BM}(*, *) = \mathbb{N}$ 是在右复合下封闭的子集，即满足
 
 $$
 \forall k \in S,\; \forall m \in \mathbb{N}, \qquad k + m \in S
@@ -3541,7 +3541,7 @@ $$
 是一个双射！
 
 **2. 计算 $\Omega$ 上的演化映射 $\sigma \coloneqq \Omega(1) \colon \Omega(*) \to \Omega(*)$：**
-按定理 11.5，态射 $1 \in \Hom_{BM}(*, *)$ 诱导的限制映射为拉回筛 $1^*(S) = \{u \in \mathbb{N} \mid 1 + u \in S\}$。逐类计算：
+按定理 11.5，态射 $1 \in \operatorname{Hom}_{BM}(*, *)$ 诱导的限制映射为拉回筛 $1^*(S) = \{u \in \mathbb{N} \mid 1 + u \in S\}$。逐类计算：
 
 - $1^*(\emptyset) = \{u \in \mathbb{N} \mid 1 + u \in \emptyset\} = \emptyset$，对应 $\sigma(\infty) = \infty$；
 - $1^*(S_0) = 1^*(\mathbb{N}) = \{u \in \mathbb{N} \mid 1 + u \ge 0\} = \mathbb{N} = S_0$，对应 $\sigma(0) = 0$；
@@ -3564,13 +3564,13 @@ $$
 
 **引理（$\Sigma_B$ 对极限、余极限与单/满态射的创造与反映）**：
 
-1. *有限极限*：$\mathcal{E}/B$ 以 $\id_B \colon B \to B$ 为终对象；两对象 $(X, p), (Y, q)$ 在 $\mathcal{E}/B$ 中的二元积恰好是 $\mathcal{E}$ 中的拉回 $(X \times_B Y \to B)$；对平行对 $f, g \colon (X, p) \rightrightarrows (Y, q)$，$\mathcal{E}$ 中的等化子 $e \colon E \to X$ 赋予 $p \circ e \colon E \to B$ 后恰好构成 $\mathcal{E}/B$ 中的等化子（任何使 $fh = gh$ 的 $h \colon (W, r) \to (X, p)$ 的唯一分解 $\tilde{h} \colon W \to E$ 自动满足 $p \circ e \circ \tilde{h} = p \circ h = r$）。完全类似地，$\Sigma_B$ 精确**创造所有拉回**（$(X, p) \to (Z, s) \leftarrow (Y, q)$ 在 $\mathcal{E}/B$ 中的拉回即底层拉回 $X \times_Z Y$ 配复合到 $B$ 的态射）。
+1. *有限极限*：$\mathcal{E}/B$ 以 $\mathrm{id}_B \colon B \to B$ 为终对象；两对象 $(X, p), (Y, q)$ 在 $\mathcal{E}/B$ 中的二元积恰好是 $\mathcal{E}$ 中的拉回 $(X \times_B Y \to B)$；对平行对 $f, g \colon (X, p) \rightrightarrows (Y, q)$，$\mathcal{E}$ 中的等化子 $e \colon E \to X$ 赋予 $p \circ e \colon E \to B$ 后恰好构成 $\mathcal{E}/B$ 中的等化子（任何使 $fh = gh$ 的 $h \colon (W, r) \to (X, p)$ 的唯一分解 $\tilde{h} \colon W \to E$ 自动满足 $p \circ e \circ \tilde{h} = p \circ h = r$）。完全类似地，$\Sigma_B$ 精确**创造所有拉回**（$(X, p) \to (Z, s) \leftarrow (Y, q)$ 在 $\mathcal{E}/B$ 中的拉回即底层拉回 $X \times_Z Y$ 配复合到 $B$ 的态射）。
 2. *小余极限*：$\Sigma_B$ 精确**创造所有小余极限**。特别地，给定小指标族 $\{(X_i, p_i)\}_{i \in I}$，在 $\mathcal{E}$ 中取余积 $\coprod_{i \in I} X_i$ 并由万有性取唯一结构态射 $\langle p_i \rangle \colon \coprod_i X_i \to B$，直接验得它就是 $\mathcal{E}/B$ 中的余积（特别地始对象为 $0 \to B$）；给定平行对 $f, g \colon (X, p) \rightrightarrows (Y, q)$，因 $q \circ f = p = q \circ g$，底层余等化子 $c \colon Y \to Q$ 唯一诱导出 $\bar{q} \colon Q \to B$ 使 $\bar{q} \circ c = q$，且 $(Q, \bar{q})$ 是 $\mathcal{E}/B$ 中的余等化子；同理 $\Sigma_B$ 创造所有推出。
 3. *单态射与满态射的反映*：态射 $f \colon (X, p) \to (Y, q)$ 在 $\mathcal{E}/B$ 中是单态射 $\iff$ 核对 $(X, p) \times_{(Y, q)} (X, p) \rightrightarrows (X, p)$ 为恒等对 $\iff$ $\Sigma_B(f)$ 在 $\mathcal{E}$ 中为单态射（因 $\Sigma_B$ 创造拉回并显然忠实保守）。对偶地（因 $\Sigma_B$ 创造推出），$f$ 在 $\mathcal{E}/B$ 中是满态射 $\iff$ $\Sigma_B(f)$ 在 $\mathcal{E}$ 中是满态射。
 
 现在逐一验证 $\mathcal{E}/B$ 满足全部 Giraud 公理：
 
-1. **局部小与有限极限**：对任意 $(X, p), (Y, q) \in \mathcal{E}/B$，$\Hom_{\mathcal{E}/B}((X,p),(Y,q)) \subseteq \Hom_{\mathcal{E}}(X,Y)$ 是集合的子集，故 $\mathcal{E}/B$ 局部小。由引理第 1 步，$\mathcal{E}/B$ 具有终对象、二元积与等化子，故具有一切有限极限。
+1. **局部小与有限极限**：对任意 $(X, p), (Y, q) \in \mathcal{E}/B$，$\operatorname{Hom}_{\mathcal{E}/B}((X,p),(Y,q)) \subseteq \operatorname{Hom}_{\mathcal{E}}(X,Y)$ 是集合的子集，故 $\mathcal{E}/B$ 局部小。由引理第 1 步，$\mathcal{E}/B$ 具有终对象、二元积与等化子，故具有一切有限极限。
 2. **小余积存在、不交且泛**：存在性已由引理第 2 步确立。
   
 - *不交性*：需要每个余积嵌入 $\iota_j \colon (X_j, p_j) \to (\coprod_i X_i, \langle p_i \rangle)$ 是单态射，且对 $j \neq k$，拉回 $(X_j, p_j) \times_{(\coprod_i X_i, \langle p_i \rangle)} (X_k, p_k)$ 是始对象 $(0 \to B)$。因 $\Sigma_B$ 创造拉回、余积与始对象并反映单态射，上述条件逐字等价于 $\mathcal{E}$ 中余积 $\coprod_i X_i$ 的不交性，故成立！
@@ -3583,11 +3583,11 @@ $$
   设 $\mathcal{G}$ 是 $\mathcal{E}$ 的一个小分离集。定义 $\mathcal{E}/B$ 中的对象族：
   
 $$
-\mathcal{G}_B \coloneqq \bigl\{\, (G \xrightarrow{u} B) \;\big|\; G \in \mathcal{G},\; u \in \Hom_{\mathcal{E}}(G, B) \,\bigr\}.
+\mathcal{G}_B \coloneqq \bigl\{\, (G \xrightarrow{u} B) \;\big|\; G \in \mathcal{G},\; u \in \operatorname{Hom}_{\mathcal{E}}(G, B) \,\bigr\}.
 $$
 
   
-- *小性*：因 $\mathcal{G}$ 是小集合且 $\mathcal{E}$ 局部小（每个 $\Hom_{\mathcal{E}}(G, B)$ 为集合），故 $\mathcal{G}_B = \coprod_{G \in \mathcal{G}} \Hom_{\mathcal{E}}(G, B)$ 仍是小集合。
+- *小性*：因 $\mathcal{G}$ 是小集合且 $\mathcal{E}$ 局部小（每个 $\operatorname{Hom}_{\mathcal{E}}(G, B)$ 为集合），故 $\mathcal{G}_B = \coprod_{G \in \mathcal{G}} \operatorname{Hom}_{\mathcal{E}}(G, B)$ 仍是小集合。
 - *分离性（与强生成性）*：任取 $\mathcal{E}/B$ 中两条不同态射 $f \neq g \colon (X, p) \rightrightarrows (Y, q)$。因在 $\mathcal{E}$ 中 $f \neq g \colon X \rightrightarrows Y$，由 $\mathcal{G}$ 的分离性存在 $G \in \mathcal{G}$ 与 $x \colon G \to X$ 使 $f \circ x \neq g \circ x$。令 $u \coloneqq p \circ x \colon G \to B$，则 $(G, u) \in \mathcal{G}_B$ 且 $x \colon (G, u) \to (X, p)$ 是 $\mathcal{E}/B$ 中的合法态射，满足 $f \circ x \neq g \circ x$！（若按强生成集要求每个对象被来自 $\mathcal{G}_B$ 的态射联合满射覆盖：在 $\mathcal{E}$ 中取满态射 $\coprod_{G \in \mathcal{G},\, x \colon G \to X} G \twoheadrightarrow X$，给每一支赋以结构态射 $p \circ x \colon G \to B$，由 $\Sigma_B$ 创造余积并反映满态射，立得 $\mathcal{E}/B$ 中满态射 $\coprod_{(G, u) \in \mathcal{G}_B,\, x \colon (G,u) \to (X,p)} (G, u) \twoheadrightarrow (X, p)$。）
 
 综上，$\mathcal{E}/B$ 满足全部 Giraud 公理，故仍为 Grothendieck Topos。
@@ -3709,32 +3709,32 @@ $$
 \end{aligned}
 $$
 
-  由积的泛唯一性得 $\alpha \circ \alpha^{-1} = \id_{A \times (B \times C)}$；完全同理 $\alpha^{-1} \circ \alpha = \id_{(A \times B) \times C}$。对任意态射 $(f, g, h)$，两端 $\alpha_{A',B',C'} \circ ((f \times g) \times h)$ 与 $(f \times (g \times h)) \circ \alpha_{A,B,C}$ 在三个分量上的投影依次为 $f \circ \pi_1 \pi_1,\; g \circ \pi_2 \pi_1,\; h \circ \pi_2$，故 $\alpha$ 自然。
+  由积的泛唯一性得 $\alpha \circ \alpha^{-1} = \mathrm{id}_{A \times (B \times C)}$；完全同理 $\alpha^{-1} \circ \alpha = \mathrm{id}_{(A \times B) \times C}$。对任意态射 $(f, g, h)$，两端 $\alpha_{A',B',C'} \circ ((f \times g) \times h)$ 与 $(f \times (g \times h)) \circ \alpha_{A,B,C}$ 在三个分量上的投影依次为 $f \circ \pi_1 \pi_1,\; g \circ \pi_2 \pi_1,\; h \circ \pi_2$，故 $\alpha$ 自然。
 - **左、右单位子 $\lambda_A \colon 1 \times A \xrightarrow{\cong} A$ 与 $\rho_A \colon A \times 1 \xrightarrow{\cong} A$**：
   
 $$
-\lambda_A \coloneqq \pi_2, \quad \lambda_A^{-1} \coloneqq \langle !_A, \id_A \rangle; \qquad
-  \rho_A \coloneqq \pi_1, \quad \rho_A^{-1} \coloneqq \langle \id_A, !_A \rangle.
+\lambda_A \coloneqq \pi_2, \quad \lambda_A^{-1} \coloneqq \langle !_A, \mathrm{id}_A \rangle; \qquad
+  \rho_A \coloneqq \pi_1, \quad \rho_A^{-1} \coloneqq \langle \mathrm{id}_A, !_A \rangle.
 $$
 
-  验证 $\lambda_A \circ \lambda_A^{-1} = \pi_2 \circ \langle !_A, \id_A \rangle = \id_A$；另一方向，$\pi_2 \circ \lambda_A^{-1} \circ \lambda_A = \pi_2$，且 $\pi_1 \circ \lambda_A^{-1} \circ \lambda_A = !_A \circ \pi_2 = !_{1 \times A} = \pi_1$（终对象唯一性），故 $\lambda_A^{-1} \circ \lambda_A = \id_{1 \times A}$。自然性由 $f \circ \pi_2 = \pi_2 \circ (\id_1 \times f)$ 立得；$\rho_A$ 完全对称。
+  验证 $\lambda_A \circ \lambda_A^{-1} = \pi_2 \circ \langle !_A, \mathrm{id}_A \rangle = \mathrm{id}_A$；另一方向，$\pi_2 \circ \lambda_A^{-1} \circ \lambda_A = \pi_2$，且 $\pi_1 \circ \lambda_A^{-1} \circ \lambda_A = !_A \circ \pi_2 = !_{1 \times A} = \pi_1$（终对象唯一性），故 $\lambda_A^{-1} \circ \lambda_A = \mathrm{id}_{1 \times A}$。自然性由 $f \circ \pi_2 = \pi_2 \circ (\mathrm{id}_1 \times f)$ 立得；$\rho_A$ 完全对称。
 - **对称同构 $\gamma_{A,B} \colon A \times B \xrightarrow{\cong} B \times A$**：
   
 $$
 \gamma_{A,B} \coloneqq \langle \pi_2, \pi_1 \rangle.
 $$
 
-  显然 $\gamma_{B,A} \circ \gamma_{A,B} = \langle \pi_1, \pi_2 \rangle = \id_{A \times B}$，且对 $(f, g)$ 有 $\gamma_{A',B'} \circ (f \times g) = \langle g \circ \pi_2, f \circ \pi_1 \rangle = (g \times f) \circ \gamma_{A,B}$，故自然且对合。
+  显然 $\gamma_{B,A} \circ \gamma_{A,B} = \langle \pi_1, \pi_2 \rangle = \mathrm{id}_{A \times B}$，且对 $(f, g)$ 有 $\gamma_{A',B'} \circ (f \times g) = \langle g \circ \pi_2, f \circ \pi_1 \rangle = (g \times f) \circ \gamma_{A,B}$，故自然且对合。
 
 **2. 验证三角形公理：**
-需证 $(\id_A \times \lambda_B) \circ \alpha_{A,1,B} = \rho_A \times \id_B \colon (A \times 1) \times B \to A \times B$。分别左复合两个投影 $\pi_1, \pi_2$：
+需证 $(\mathrm{id}_A \times \lambda_B) \circ \alpha_{A,1,B} = \rho_A \times \mathrm{id}_B \colon (A \times 1) \times B \to A \times B$。分别左复合两个投影 $\pi_1, \pi_2$：
 
 $$
 \begin{aligned}
-\pi_1 \circ (\id_A \times \lambda_B) \circ \alpha_{A,1,B}
-&= \pi_1 \circ \alpha_{A,1,B} = \pi_1 \circ \pi_1 = \rho_A \circ \pi_1 = \pi_1 \circ (\rho_A \times \id_B), \\
-\pi_2 \circ (\id_A \times \lambda_B) \circ \alpha_{A,1,B}
-&= \lambda_B \circ \pi_2 \circ \alpha_{A,1,B} = \pi_2 \circ \langle \pi_2 \circ \pi_1, \pi_2 \rangle = \pi_2 = \pi_2 \circ (\rho_A \times \id_B).
+\pi_1 \circ (\mathrm{id}_A \times \lambda_B) \circ \alpha_{A,1,B}
+&= \pi_1 \circ \alpha_{A,1,B} = \pi_1 \circ \pi_1 = \rho_A \circ \pi_1 = \pi_1 \circ (\rho_A \times \mathrm{id}_B), \\
+\pi_2 \circ (\mathrm{id}_A \times \lambda_B) \circ \alpha_{A,1,B}
+&= \lambda_B \circ \pi_2 \circ \alpha_{A,1,B} = \pi_2 \circ \langle \pi_2 \circ \pi_1, \pi_2 \rangle = \pi_2 = \pi_2 \circ (\rho_A \times \mathrm{id}_B).
 \end{aligned}
 $$
 
@@ -3763,7 +3763,7 @@ $$
 
 $$
 R \coloneqq \alpha_{A, B, C \times D} \circ \alpha_{A \times B, C, D}, \qquad
-L \coloneqq (\id_A \times \alpha_{B, C, D}) \circ \alpha_{A, B \times C, D} \circ (\alpha_{A, B, C} \times \id_D).
+L \coloneqq (\mathrm{id}_A \times \alpha_{B, C, D}) \circ \alpha_{A, B \times C, D} \circ (\alpha_{A, B, C} \times \mathrm{id}_D).
 $$
 
 逐次展开两路径的配对表达式：
@@ -3772,8 +3772,8 @@ $$
 \begin{aligned}
 R &= \alpha_{A, B, C \times D} \circ \bigl\langle \pi_1 \pi_1,\; \langle p_C, p_D \rangle \bigr\rangle
    = \bigl\langle p_A,\; \langle p_B,\, \langle p_C, p_D \rangle \rangle \bigr\rangle, \\
-L &= (\id_A \times \alpha_{B, C, D}) \circ \alpha_{A, B \times C, D} \circ \bigl\langle \langle p_A, \langle p_B, p_C \rangle \rangle,\; p_D \bigr\rangle \\
-  &= (\id_A \times \alpha_{B, C, D}) \circ \bigl\langle p_A,\; \langle \langle p_B, p_C \rangle, p_D \rangle \bigr\rangle
+L &= (\mathrm{id}_A \times \alpha_{B, C, D}) \circ \alpha_{A, B \times C, D} \circ \bigl\langle \langle p_A, \langle p_B, p_C \rangle \rangle,\; p_D \bigr\rangle \\
+  &= (\mathrm{id}_A \times \alpha_{B, C, D}) \circ \bigl\langle p_A,\; \langle \langle p_B, p_C \rangle, p_D \rangle \bigr\rangle
    = \bigl\langle p_A,\; \langle p_B,\, \langle p_C, p_D \rangle \rangle \bigr\rangle.
 \end{aligned}
 $$
@@ -3787,7 +3787,7 @@ $$
 \mathcal{C}(X \otimes A, B) \;\xrightarrow{\;\operatorname{curry}\;}\; \mathcal{C}\bigl(X, [A, B]\bigr),
 $$
 
-其逆为 $\operatorname{uncurry}(g) = \ev_{A,B} \circ (g \otimes \id_A)$。换言之，对任意 $f : X \otimes A \to B$，$\operatorname{curry}(f) : X \to [A, B]$ 是唯一满足 $\ev_{A,B} \circ (\operatorname{curry}(f) \otimes \id_A) = f$ 的态射。
+其逆为 $\operatorname{uncurry}(g) = \operatorname{ev}_{A,B} \circ (g \otimes \mathrm{id}_A)$。换言之，对任意 $f : X \otimes A \to B$，$\operatorname{curry}(f) : X \to [A, B]$ 是唯一满足 $\operatorname{ev}_{A,B} \circ (\operatorname{curry}(f) \otimes \mathrm{id}_A) = f$ 的态射。
 
 **1. 典范构造内部复合 $\mathrm{comp}_{A,B,C}$ 与内部恒等 $u_A$：**\nopagebreak
 
@@ -3796,12 +3796,12 @@ $$
 ```mermaid
 flowchart LR
     n0_0["([B,C] ⊗ [A,B]) ⊗ A"]
-    n0_1["[B,C] ⊗ ([A,B] ⊗ A) } ⊗ \ev_A,B}']"]
+    n0_1["[B,C] ⊗ ([A,B] ⊗ A) } ⊗ ev_A,B}']"]
     n1_0["C"]
     n1_1["[B,C] ⊗ B"]
     n0_0 -->|"α"| n0_1
     n0_1 --> n1_1
-    n1_1 -->|"\ev_B,C"| n1_0
+    n1_1 -->|"ev_B,C"| n1_0
 ```
 
   对该态射沿伴随 $(- \otimes A) \dashv [A, -]$（取 $X = [B, C] \otimes [A, B]$）取伴随转置，定义
@@ -3809,7 +3809,7 @@ flowchart LR
 $$
 \begin{aligned}
 \mathrm{comp}_{A,B,C}
-    &\coloneqq \operatorname{curry}\Bigl(\ev_{B,C} \circ (\id_{[B,C]} \otimes \ev_{A,B}) \\
+    &\coloneqq \operatorname{curry}\Bigl(\operatorname{ev}_{B,C} \circ (\mathrm{id}_{[B,C]} \otimes \operatorname{ev}_{A,B}) \\
     &\qquad\qquad \circ \alpha_{[B,C],[A,B],A}\Bigr).
 \end{aligned}
 $$
@@ -3817,8 +3817,8 @@ $$
   由伴随刻画，$\mathrm{comp}_{A,B,C}$ 由等式
   
 $$
-\ev_{A,C} \circ (\mathrm{comp}_{A,B,C} \otimes \id_A)
-    = \ev_{B,C} \circ (\id_{[B,C]} \otimes \ev_{A,B}) \circ \alpha
+\operatorname{ev}_{A,C} \circ (\mathrm{comp}_{A,B,C} \otimes \mathrm{id}_A)
+    = \operatorname{ev}_{B,C} \circ (\mathrm{id}_{[B,C]} \otimes \operatorname{ev}_{A,B}) \circ \alpha
 $$
 
   唯一确定。
@@ -3828,9 +3828,9 @@ $$
 u_A \coloneqq \operatorname{curry}(\lambda_A) : I \longrightarrow [A, A],
 $$
 
-  其唯一特征为 $\ev_{A,A} \circ (u_A \otimes \id_A) = \lambda_A$。
+  其唯一特征为 $\operatorname{ev}_{A,A} \circ (u_A \otimes \mathrm{id}_A) = \lambda_A$。
 
-（顺带检验：将 $\mathrm{comp}_{A,A,B} \circ (\id_{[A,B]} \otimes u_A)$ 与 $\rho_{[A,B]}$ 同时做 $\operatorname{uncurry}$，利用三角形公理 $(\id_{[A,B]} \otimes \lambda_A) \circ \alpha_{[A,B],I,A} = \rho_{[A,B]} \otimes \id_A$ 即得右单位律；同理利用五边形公理与左单位相干等式可得内部左单位律与结合律，这正是第 13 章中 $\mathcal{C}$ 自丰富为 $\mathcal{C}$-范畴的数据。）
+（顺带检验：将 $\mathrm{comp}_{A,A,B} \circ (\mathrm{id}_{[A,B]} \otimes u_A)$ 与 $\rho_{[A,B]}$ 同时做 $\operatorname{uncurry}$，利用三角形公理 $(\mathrm{id}_{[A,B]} \otimes \lambda_A) \circ \alpha_{[A,B],I,A} = \rho_{[A,B]} \otimes \mathrm{id}_A$ 即得右单位律；同理利用五边形公理与左单位相干等式可得内部左单位律与结合律，这正是第 13 章中 $\mathcal{C}$ 自丰富为 $\mathcal{C}$-范畴的数据。）
 
 **2. 利用米田引理证明自然同构 $[I, A] \cong A$：**
 任取探测对象 $X \in \operatorname{Ob}(\mathcal{C})$，建立如下关于 $X$ 与 $A$ 均自然的双射链：
@@ -3845,10 +3845,10 @@ $$
 \end{aligned}
 $$
 
-由于 $\rho$ 为自然同构，整条双射链给出可表函子的自然同构 $\mathcal{C}(-, [I, A]) \cong \mathcal{C}(-, A)$（且关于 $A$ 自然）。由米田引理（米田嵌入的全忠实性），必存在关于 $A$ 自然的唯一同构 $[I, A] \xrightarrow{\cong} A$。令 $X = [I, A]$ 代入 $\id_{[I,A]}$ 及令 $X = A$ 代入 $\id_A$，立得显式互逆态射对：
+由于 $\rho$ 为自然同构，整条双射链给出可表函子的自然同构 $\mathcal{C}(-, [I, A]) \cong \mathcal{C}(-, A)$（且关于 $A$ 自然）。由米田引理（米田嵌入的全忠实性），必存在关于 $A$ 自然的唯一同构 $[I, A] \xrightarrow{\cong} A$。令 $X = [I, A]$ 代入 $\mathrm{id}_{[I,A]}$ 及令 $X = A$ 代入 $\mathrm{id}_A$，立得显式互逆态射对：
 
 $$
-\phi_A = \ev_{I,A} \circ \rho_{[I,A]}^{-1} : [I, A] \to A, \qquad
+\phi_A = \operatorname{ev}_{I,A} \circ \rho_{[I,A]}^{-1} : [I, A] \to A, \qquad
   \psi_A = \operatorname{curry}(\rho_A) : A \to [I, A].
 $$
 
@@ -3874,10 +3874,10 @@ $$
 （其显式正向与逆向态射分别为
 
 $$
-\begin{aligned}
-\operatorname{curry}\bigl(\operatorname{curry}(\ev_{A \otimes B, C} \circ \alpha_{[A \otimes B, C], A, B})\bigr), \\
-  \operatorname{curry}\bigl(\ev_{B,C} \circ (\ev_{A, [B,C]} \otimes \id_B) \circ \alpha_{[A,[B,C]], A, B}^{-1}\bigr),
-\end{aligned}
+\begin{gathered}
+\operatorname{curry}\bigl(\operatorname{curry}(\operatorname{ev}_{A \otimes B, C} \circ \alpha_{[A \otimes B, C], A, B})\bigr), \\
+  \operatorname{curry}\bigl(\operatorname{ev}_{B,C} \circ (\operatorname{ev}_{A, [B,C]} \otimes \mathrm{id}_B) \circ \alpha_{[A,[B,C]], A, B}^{-1}\bigr),
+\end{gathered}
 $$
 
 可由米田追踪恒等态射直接读出。）
@@ -3898,13 +3898,13 @@ $$
 
 **（1）验证互换律与复合律：**
 
-先建立一条辅助引理：对任意函数 $g : X \to Y$ 与 $x \in F(X)$，均有 $\mathrm{pure}(g) \circledast x = F(g)(x)$。事实上，由 $\mathrm{mult}$ 自然性与 $\operatorname{ev} \circ (\mathrm{const}_g \times \id_X) = g \circ \lambda_X$（因 $(*, x') \mapsto g(x')$），结合左单位方块得
+先建立一条辅助引理：对任意函数 $g : X \to Y$ 与 $x \in F(X)$，均有 $\mathrm{pure}(g) \circledast x = F(g)(x)$。事实上，由 $\mathrm{mult}$ 自然性与 $\operatorname{ev} \circ (\mathrm{const}_g \times \mathrm{id}_X) = g \circ \lambda_X$（因 $(*, x') \mapsto g(x')$），结合左单位方块得
 
 $$
 \begin{aligned}
 \mathrm{pure}(g) \circledast x
   &= F(\operatorname{ev})\Bigl(\mathrm{mult}\bigl(F(\mathrm{const}_g)(u_0),\, x\bigr)\Bigr) \\
-  &= F\bigl(\operatorname{ev} \circ (\mathrm{const}_g \times \id_X)\bigr)\bigl(\mathrm{mult}(u_0, x)\bigr) \\
+  &= F\bigl(\operatorname{ev} \circ (\mathrm{const}_g \times \mathrm{id}_X)\bigr)\bigl(\mathrm{mult}(u_0, x)\bigr) \\
   &= F(g)\Bigl(F(\lambda_X)\bigl(\mathrm{mult}(u_0, x)\bigr)\Bigr)
    = F(g)(x).
 \end{aligned}
@@ -3917,18 +3917,18 @@ $$
 \begin{aligned}
 u \circledast \mathrm{pure}(a)
     &= F(\operatorname{ev})\Bigl(\mathrm{mult}_{B^A, A}\bigl(u,\, F(\mathrm{const}_a)(u_0)\bigr)\Bigr) \\
-    &= F\bigl(\operatorname{ev} \circ (\id_{B^A} \times \mathrm{const}_a)\bigr)\bigl(\mathrm{mult}_{B^A, 1}(u, u_0)\bigr).
+    &= F\bigl(\operatorname{ev} \circ (\mathrm{id}_{B^A} \times \mathrm{const}_a)\bigr)\bigl(\mathrm{mult}_{B^A, 1}(u, u_0)\bigr).
 \end{aligned}
 $$
 
   核对括号内的函数：对任意 $(f, *) \in B^A \times 1$，
   
 $$
-\bigl(\operatorname{ev} \circ (\id_{B^A} \times \mathrm{const}_a)\bigr)(f, *)
+\bigl(\operatorname{ev} \circ (\mathrm{id}_{B^A} \times \mathrm{const}_a)\bigr)(f, *)
     = f(a) = (\mathrm{app}_a \circ \rho_{B^A})(f, *),
 $$
 
-  故 $\operatorname{ev} \circ (\id_{B^A} \times \mathrm{const}_a) = \mathrm{app}_a \circ \rho_{B^A}$。由 $F$ 的函子性、右单位方块以及上面的辅助引理立得
+  故 $\operatorname{ev} \circ (\mathrm{id}_{B^A} \times \mathrm{const}_a) = \mathrm{app}_a \circ \rho_{B^A}$。由 $F$ 的函子性、右单位方块以及上面的辅助引理立得
   
 $$
 \begin{aligned}
@@ -3945,7 +3945,7 @@ $$
   
 $$
 (\mathrm{pure}(\circ) \circledast u) \circledast v
-    = F\bigl(\ev_1 \circ (\circ \times \id_{B^A})\bigr)\bigl(\mathrm{mult}(u, v)\bigr)
+    = F\bigl(\operatorname{ev}_1 \circ (\circ \times \mathrm{id}_{B^A})\bigr)\bigl(\mathrm{mult}(u, v)\bigr)
     = F(c)\bigl(\mathrm{mult}(u, v)\bigr),
 $$
 
@@ -3954,24 +3954,24 @@ $$
 $$
 \begin{aligned}
 &\;\bigl((\mathrm{pure}(\circ) \circledast u) \circledast v\bigr) \circledast w \\
-    &= F(\ev_2)\Bigl(\mathrm{mult}\bigl(F(c)(\mathrm{mult}(u, v)),\, w\bigr)\Bigr) \\
-    &= F\bigl(\ev_2 \circ (c \times \id_A)\bigr)\Bigl(\mathrm{mult}\bigl(\mathrm{mult}(u, v),\, w\bigr)\Bigr).
+    &= F(\operatorname{ev}_2)\Bigl(\mathrm{mult}\bigl(F(c)(\mathrm{mult}(u, v)),\, w\bigr)\Bigr) \\
+    &= F\bigl(\operatorname{ev}_2 \circ (c \times \mathrm{id}_A)\bigr)\Bigl(\mathrm{mult}\bigl(\mathrm{mult}(u, v),\, w\bigr)\Bigr).
 \end{aligned}
 $$
 
-  记 $L \coloneqq \ev_2 \circ (c \times \id_A) : (C^B \times B^A) \times A \to C$，其作用为 $L((h, g), a) = (h \circ g)(a) = h(g(a))$。
+  记 $L \coloneqq \operatorname{ev}_2 \circ (c \times \mathrm{id}_A) : (C^B \times B^A) \times A \to C$，其作用为 $L((h, g), a) = (h \circ g)(a) = h(g(a))$。
 
-  *展开右端*：因 $v \circledast w = F(\ev_3)(\mathrm{mult}(v, w))$，由 $\mathrm{mult}$ 自然性得
+  *展开右端*：因 $v \circledast w = F(\operatorname{ev}_3)(\mathrm{mult}(v, w))$，由 $\mathrm{mult}$ 自然性得
   
 $$
 \begin{aligned}
 u \circledast (v \circledast w)
-    &= F(\ev_4)\Bigl(\mathrm{mult}\bigl(u,\, F(\ev_3)(\mathrm{mult}(v, w))\bigr)\Bigr) \\
-    &= F\bigl(\ev_4 \circ (\id_{C^B} \times \ev_3)\bigr)\Bigl(\mathrm{mult}\bigl(u,\, \mathrm{mult}(v, w)\bigr)\Bigr).
+    &= F(\operatorname{ev}_4)\Bigl(\mathrm{mult}\bigl(u,\, F(\operatorname{ev}_3)(\mathrm{mult}(v, w))\bigr)\Bigr) \\
+    &= F\bigl(\operatorname{ev}_4 \circ (\mathrm{id}_{C^B} \times \operatorname{ev}_3)\bigr)\Bigl(\mathrm{mult}\bigl(u,\, \mathrm{mult}(v, w)\bigr)\Bigr).
 \end{aligned}
 $$
 
-  记 $R \coloneqq \ev_4 \circ (\id_{C^B} \times \ev_3) : C^B \times (B^A \times A) \to C$，其作用为 $R(h, (g, a)) = h(g(a))$。
+  记 $R \coloneqq \operatorname{ev}_4 \circ (\mathrm{id}_{C^B} \times \operatorname{ev}_3) : C^B \times (B^A \times A) \to C$，其作用为 $R(h, (g, a)) = h(g(a))$。
 
   *对齐两端*：对任意 $((h, g), a)$ 有 $(R \circ \alpha_{C^B, B^A, A})((h, g), a) = h(g(a)) = L((h, g), a)$，故 $L = R \circ \alpha_{C^B, B^A, A}$。最后借助 Lax 幺半函子的结合相干六边形（定义 12.5）：
   
@@ -3985,28 +3985,28 @@ $$
 $$
 
 **（2）证明 $|W| \ge 2$ 时常值函子 $T = \mathrm{Const}_W$ 不可能成为单子：**
-回忆常值函子 $T : \mathbf{Set} \to \mathbf{Set}$ 定义为 $T(A) = W$，且对任意态射 $f : A \to B$ 均有 $T(f) = \id_W : W \to W$。
+回忆常值函子 $T : \mathbf{Set} \to \mathbf{Set}$ 定义为 $T(A) = W$，且对任意态射 $f : A \to B$ 均有 $T(f) = \mathrm{id}_W : W \to W$。
 
-首先考察任意自然变换 $\eta : \id_\mathbf{Set} \Rightarrow T$（特别地，由 $W$ 的单位元 $e$ 诱导的 $\mathrm{pure}_A(a) = e$）。任取集合 $B$ 及 $b \in B$，对常值映射 $\mathrm{const}_b : 1 \to B$（$* \mapsto b$）应用 $\eta$ 的自然性：
+首先考察任意自然变换 $\eta : \mathrm{id}_\mathbf{Set} \Rightarrow T$（特别地，由 $W$ 的单位元 $e$ 诱导的 $\mathrm{pure}_A(a) = e$）。任取集合 $B$ 及 $b \in B$，对常值映射 $\mathrm{const}_b : 1 \to B$（$* \mapsto b$）应用 $\eta$ 的自然性：
 
 $$
 \eta_B(b) = \eta_B\bigl(\mathrm{const}_b(*)\bigr)
   = T(\mathrm{const}_b)\bigl(\eta_1(*)\bigr)
-  = \id_W\bigl(\eta_1(*)\bigr) = w_0,
+  = \mathrm{id}_W\bigl(\eta_1(*)\bigr) = w_0,
 $$
 
 其中 $w_0 \coloneqq \eta_1(*) \in W$ 与 $B, b$ 无关。因此任何合法的单子单位 $\eta_B : B \to W$ 必为常值映射 $b \mapsto w_0$。
 
 现在考察定义 7.1 中的两条单子单位律（此处 $\mu_A = \mathrm{join}_A : T(T(A)) = W \to W = T(A)$）：
 
-1. **单子左单位律 $\mathrm{join}_A \circ \eta_{TA} = \id_{TA}$**（对应 Kleisli 复合的右单位律 $k \circ_{\mathrm{kl}} \eta_X = k$，即 Haskell 中的 `return a >>= f = f a`）：因 $\eta_{TA} = \eta_W : W \to W$ 恒取常值 $w_0$，对任意 $w \in W$ 均有
+1. **单子左单位律 $\mathrm{join}_A \circ \eta_{TA} = \mathrm{id}_{TA}$**（对应 Kleisli 复合的右单位律 $k \circ_{\mathrm{kl}} \eta_X = k$，即 Haskell 中的 `return a >>= f = f a`）：因 $\eta_{TA} = \eta_W : W \to W$ 恒取常值 $w_0$，对任意 $w \in W$ 均有
   
 $$
 (\mathrm{join}_A \circ \eta_W)(w) = \mathrm{join}_A(w_0).
 $$
 
-  由此复合映射 $\mathrm{join}_A \circ \eta_W$ 的像集仅为单元素集合 $\{\mathrm{join}_A(w_0)\}$。但 $|W| \ge 2$，任取两个互异元素 $w_1 \neq w_2 \in W$，不可能同时成立 $\mathrm{join}_A(w_0) = w_1$ 与 $\mathrm{join}_A(w_0) = w_2$，故 $\mathrm{join}_A \circ \eta_W \neq \id_W$，无论怎样定义 $\mathrm{join}_A$ 皆产生矛盾！
-2. **单子右单位律 $\mathrm{join}_A \circ T(\eta_A) = \id_{TA}$**（对应 Kleisli 复合的左单位律 $\eta_Y \circ_{\mathrm{kl}} k = k$，即 Haskell 中的 `m >>= return = m`）：由于 $T(\eta_A) = \id_W$，该式唯一迫使 $\mathrm{join}_A = \id_W$，但代入上式立得 $\id_W \circ \eta_W(w) = w_0 \neq w$（对 $w \neq w_0$），同样矛盾。
+  由此复合映射 $\mathrm{join}_A \circ \eta_W$ 的像集仅为单元素集合 $\{\mathrm{join}_A(w_0)\}$。但 $|W| \ge 2$，任取两个互异元素 $w_1 \neq w_2 \in W$，不可能同时成立 $\mathrm{join}_A(w_0) = w_1$ 与 $\mathrm{join}_A(w_0) = w_2$，故 $\mathrm{join}_A \circ \eta_W \neq \mathrm{id}_W$，无论怎样定义 $\mathrm{join}_A$ 皆产生矛盾！
+2. **单子右单位律 $\mathrm{join}_A \circ T(\eta_A) = \mathrm{id}_{TA}$**（对应 Kleisli 复合的左单位律 $\eta_Y \circ_{\mathrm{kl}} k = k$，即 Haskell 中的 `m >>= return = m`）：由于 $T(\eta_A) = \mathrm{id}_W$，该式唯一迫使 $\mathrm{join}_A = \mathrm{id}_W$，但代入上式立得 $\mathrm{id}_W \circ \eta_W(w) = w_0 \neq w$（对 $w \neq w_0$），同样矛盾。
 
 综上，当 $|W| \ge 2$ 时，虽然 $\mathrm{Const}_W$ 借由 $\mathrm{unit}(*) = e$ 与 $\mathrm{mult}(w_1, w_2) = w_1 w_2$ 构成完全合法的 Lax 幺半 / `Applicative` 函子，却不可能配备满足单子单位律的 $\mathrm{join}$ 成为单子（唯有平凡单元素幺半群 $|W| = 1$ 除外）。
 
@@ -4015,8 +4015,8 @@ $$
 
 $$
 \begin{aligned}
-\text{(H1)}\quad \sigma_{A, B \otimes C} &= (\id_B \otimes \sigma_{A,C}) \circ (\sigma_{A,B} \otimes \id_C), \\
-  \text{(H2)}\quad \sigma_{A \otimes B, C} &= (\sigma_{A,C} \otimes \id_B) \circ (\id_A \otimes \sigma_{B,C}).
+\text{(H1)}\quad \sigma_{A, B \otimes C} &= (\mathrm{id}_B \otimes \sigma_{A,C}) \circ (\sigma_{A,B} \otimes \mathrm{id}_C), \\
+  \text{(H2)}\quad \sigma_{A \otimes B, C} &= (\sigma_{A,C} \otimes \mathrm{id}_B) \circ (\mathrm{id}_A \otimes \sigma_{B,C}).
 \end{aligned}
 $$
 
@@ -4026,16 +4026,16 @@ $$
 (g \otimes f) \circ \sigma_{X,Y} = \sigma_{X',Y'} \circ (f \otimes g).
 $$
 
-现从 Yang–Baxter 方程左端出发，依次应用 (H1)、$\sigma$ 关于 $(\id_A, \sigma_{B,C})$ 的自然性以及再次应用 (H1)（将 $B, C$ 互换）：
+现从 Yang–Baxter 方程左端出发，依次应用 (H1)、$\sigma$ 关于 $(\mathrm{id}_A, \sigma_{B,C})$ 的自然性以及再次应用 (H1)（将 $B, C$ 互换）：
 
 $$
 \begin{aligned}
-&\;(\sigma_{B,C} \otimes \id_A) \circ (\id_B \otimes \sigma_{A,C}) \circ (\sigma_{A,B} \otimes \id_C) \\
-  &= (\sigma_{B,C} \otimes \id_A) \circ \sigma_{A, B \otimes C}
+&\;(\sigma_{B,C} \otimes \mathrm{id}_A) \circ (\mathrm{id}_B \otimes \sigma_{A,C}) \circ (\sigma_{A,B} \otimes \mathrm{id}_C) \\
+  &= (\sigma_{B,C} \otimes \mathrm{id}_A) \circ \sigma_{A, B \otimes C}
     && \text{（由 (H1)）} \\
-  &= \sigma_{A, C \otimes B} \circ (\id_A \otimes \sigma_{B,C})
+  &= \sigma_{A, C \otimes B} \circ (\mathrm{id}_A \otimes \sigma_{B,C})
     && \text{（}\sigma\text{ 自然性）} \\
-  &= (\id_C \otimes \sigma_{A,B}) \circ (\sigma_{A,C} \otimes \id_B) \circ (\id_A \otimes \sigma_{B,C}).
+  &= (\mathrm{id}_C \otimes \sigma_{A,B}) \circ (\sigma_{A,C} \otimes \mathrm{id}_B) \circ (\mathrm{id}_A \otimes \sigma_{B,C}).
 \end{aligned}
 $$
 
@@ -4049,42 +4049,42 @@ flowchart LR
     n2_0["A ⊗ C ⊗ B"]
     n2_2["C ⊗ B ⊗ A"]
     n3_1["C ⊗ A ⊗ B"]
-    n0_1 -->|"\id_B ⊗ σ_A,C"| n1_2
-    n1_0 -->|"σ_A,B ⊗ \id_C"| n0_1
+    n0_1 -->|"id_B ⊗ σ_A,C"| n1_2
+    n1_0 -->|"σ_A,B ⊗ id_C"| n0_1
     n1_0 -->|"σ_A, B⊗ C"| n1_2
-    n1_0 -->|"\id_A ⊗ σ_B,C"| n2_0
-    n1_2 -->|"σ_B,C ⊗ \id_A"| n2_2
+    n1_0 -->|"id_A ⊗ σ_B,C"| n2_0
+    n1_2 -->|"σ_B,C ⊗ id_A"| n2_2
     n2_0 -->|"σ_A, C⊗ B"| n2_2
-    n2_0 -->|"σ_A,C ⊗ \id_B"| n3_1
-    n3_1 -->|"\id_C ⊗ σ_A,B"| n2_2
+    n2_0 -->|"σ_A,C ⊗ id_B"| n3_1
+    n3_1 -->|"id_C ⊗ σ_A,B"| n2_2
 ```
 
-（完全对偶地，也可从右端出发，先后应用 (H2)、$\sigma$ 关于 $(\sigma_{A,B}, \id_C)$ 的自然性与再次应用 (H2) 直接推回左端。）这就证明了 Yang–Baxter 方程。
+（完全对偶地，也可从右端出发，先后应用 (H2)、$\sigma$ 关于 $(\sigma_{A,B}, \mathrm{id}_C)$ 的自然性与再次应用 (H2) 直接推回左端。）这就证明了 Yang–Baxter 方程。
 
-**（2）借助 Fox 定理证明 $(\Vect_k, \otimes_k, k)$ 的非克隆刚性：**
-反证法。假设 $(\Vect_k, \otimes_k, k)$ 中的每个向量空间 $V$ 都配备了满足全部自然性与幺半相容条件的余交换余幺半群结构 $(\Delta_V : V \to V \otimes_k V,\; !_V : V \to k)$。则由 Fox 定理（命题 12.10），必同时得出两项刚性结论：
+**（2）借助 Fox 定理证明 $(\mathbf{Vect}_k, \otimes_k, k)$ 的非克隆刚性：**
+反证法。假设 $(\mathbf{Vect}_k, \otimes_k, k)$ 中的每个向量空间 $V$ 都配备了满足全部自然性与幺半相容条件的余交换余幺半群结构 $(\Delta_V : V \to V \otimes_k V,\; !_V : V \to k)$。则由 Fox 定理（命题 12.10），必同时得出两项刚性结论：
 
-1. 幺半单位对象 $k$ 必须是 $\Vect_k$ 的终对象；
-2. 张量积 $V \otimes_k W$ 必须是 $\Vect_k$ 中的范畴积 $V \times W$。
+1. 幺半单位对象 $k$ 必须是 $\mathbf{Vect}_k$ 的终对象；
+2. 张量积 $V \otimes_k W$ 必须是 $\mathbf{Vect}_k$ 中的范畴积 $V \times W$。
 
 然而这两项结论在任意域 $k$ 上均强烈矛盾：
 
-- **与终对象矛盾**：$\Vect_k$ 中的终对象在同构意义下唯一为零空间 $0$；而一维空间 $k$ 满足 $\Hom_{\Vect_k}(k, k) \cong k$，因为域中 $1 \neq 0$，恒等映射 $\id_k$ 与零映射 $0$ 是两条不同态射，故 $k$ 绝非终对象。（直截了当地，若 $!$ 自然且 $!_k = \id_k$，对零态射 $0 : k \to k$ 用自然性立得 $\id_k = !_k = !_k \circ 0 = 0$，导出 $1 = 0$ 的荒谬结论。）
-- **与范畴积矛盾**：$\Vect_k$ 中的范畴积是直和 $V \oplus W$，满足维数相加 $\dim_k(V \oplus W) = \dim_k V + \dim_k W$，而张量积满足维数相乘 $\dim_k(V \otimes_k W) = (\dim_k V)(\dim_k W)$。取 $V = W = k$，有 $\dim_k(k \otimes_k k) = 1 \neq 2 = \dim_k(k \oplus k)$（或取 $V = k, W = 0$，得 $0 \neq 1$），故 $V \otimes_k W \not\cong V \oplus W$。
+- **与终对象矛盾**：$\mathbf{Vect}_k$ 中的终对象在同构意义下唯一为零空间 $0$；而一维空间 $k$ 满足 $\operatorname{Hom}_{\mathbf{Vect}_k}(k, k) \cong k$，因为域中 $1 \neq 0$，恒等映射 $\mathrm{id}_k$ 与零映射 $0$ 是两条不同态射，故 $k$ 绝非终对象。（直截了当地，若 $!$ 自然且 $!_k = \mathrm{id}_k$，对零态射 $0 : k \to k$ 用自然性立得 $\mathrm{id}_k = !_k = !_k \circ 0 = 0$，导出 $1 = 0$ 的荒谬结论。）
+- **与范畴积矛盾**：$\mathbf{Vect}_k$ 中的范畴积是直和 $V \oplus W$，满足维数相加 $\dim_k(V \oplus W) = \dim_k V + \dim_k W$，而张量积满足维数相乘 $\dim_k(V \otimes_k W) = (\dim_k V)(\dim_k W)$。取 $V = W = k$，有 $\dim_k(k \otimes_k k) = 1 \neq 2 = \dim_k(k \oplus k)$（或取 $V = k, W = 0$，得 $0 \neq 1$），故 $V \otimes_k W \not\cong V \oplus W$。
 
-此外，即便仅要求自然的线性复制 $\Delta_V : V \to V \otimes_k V$，当 $|k| > 2$（如 $k = \mathbb{R}, \mathbb{C}$）时取 $\lambda \in k \setminus \{0, 1\}$ 并对标量乘法 $\lambda\,\id_V$ 使用自然性，将迫使 $\lambda\,\Delta_V(v) = \Delta_V(\lambda v) = (\lambda\,\id_V \otimes \lambda\,\id_V)\Delta_V(v) = \lambda^2 \Delta_V(v)$，推出 $\Delta_V \equiv 0$，无法满足余单位律。综上，$(\Vect_k, \otimes_k, k)$ 上绝不存在满足自然性与幺半相容的余幺半群结构——这正是线性逻辑“无免费复制/丢弃”与量子不可克隆定理的范畴根源。
+此外，即便仅要求自然的线性复制 $\Delta_V : V \to V \otimes_k V$，当 $|k| > 2$（如 $k = \mathbb{R}, \mathbb{C}$）时取 $\lambda \in k \setminus \{0, 1\}$ 并对标量乘法 $\lambda\,\mathrm{id}_V$ 使用自然性，将迫使 $\lambda\,\Delta_V(v) = \Delta_V(\lambda v) = (\lambda\,\mathrm{id}_V \otimes \lambda\,\mathrm{id}_V)\Delta_V(v) = \lambda^2 \Delta_V(v)$，推出 $\Delta_V \equiv 0$，无法满足余单位律。综上，$(\mathbf{Vect}_k, \otimes_k, k)$ 上绝不存在满足自然性与幺半相容的余幺半群结构——这正是线性逻辑“无免费复制/丢弃”与量子不可克隆定理的范畴根源。
 
-**12.5.** 依据 Mac Lane–Kelly 相干定理（定理 12.4），我们可在与 $\mathcal{C}$ 幺半等价的严格对称幺半范畴中计算（省去结合子 $\alpha$ 与单位子 $\lambda, \rho$，并在严格情形下有 $\gamma_{X, I} = \id_X$）。
+**12.5.** 依据 Mac Lane–Kelly 相干定理（定理 12.4），我们可在与 $\mathcal{C}$ 幺半等价的严格对称幺半范畴中计算（省去结合子 $\alpha$ 与单位子 $\lambda, \rho$，并在严格情形下有 $\gamma_{X, I} = \mathrm{id}_X$）。
 
 **预备：对偶的唯一性与迹的良定义性。**
 设 $(X^*, \eta_X, \varepsilon_X)$ 与 $(X^\vee, \eta'_X, \varepsilon'_X)$ 是同一对象 $X$ 的两个对偶。定义
 
 $$
-\varphi \coloneqq (\varepsilon'_X \otimes \id_{X^*}) \circ (\id_{X^\vee} \otimes \eta_X) : X^\vee \to X^*,
+\varphi \coloneqq (\varepsilon'_X \otimes \mathrm{id}_{X^*}) \circ (\mathrm{id}_{X^\vee} \otimes \eta_X) : X^\vee \to X^*,
 $$
 
 $$
-\psi \coloneqq (\varepsilon_X \otimes \id_{X^\vee}) \circ (\id_{X^*} \otimes \eta'_X) : X^* \to X^\vee.
+\psi \coloneqq (\varepsilon_X \otimes \mathrm{id}_{X^\vee}) \circ (\mathrm{id}_{X^*} \otimes \eta'_X) : X^* \to X^\vee.
 $$
 
 利用张量互换律与两个对偶的蛇形等式计算 $\varphi \circ \psi$：
@@ -4092,23 +4092,23 @@ $$
 $$
 \begin{aligned}
 \varphi \circ \psi
-  &= (\varepsilon'_X \otimes \id_{X^*}) \circ (\varepsilon_X \otimes \id_{X^\vee \otimes X \otimes X^*}) \\
-  &\quad \circ (\id_{X^* \otimes X \otimes X^\vee} \otimes \eta_X) \circ (\id_{X^*} \otimes \eta'_X) \\
-  &= (\varepsilon_X \otimes \id_{X^*}) \circ (\id_{X^* \otimes X} \otimes \varepsilon'_X \otimes \id_{X^*}) \\
-  &\quad \circ (\id_{X^*} \otimes \eta'_X \otimes \id_{X \otimes X^*}) \circ (\id_{X^*} \otimes \eta_X) \\
-  &= (\varepsilon_X \otimes \id_{X^*}) \circ (\id_{X^*} \otimes \id_X \otimes \id_{X^*}) \circ (\id_{X^*} \otimes \eta_X) \\
-  &= \id_{X^*},
+  &= (\varepsilon'_X \otimes \mathrm{id}_{X^*}) \circ (\varepsilon_X \otimes \mathrm{id}_{X^\vee \otimes X \otimes X^*}) \\
+  &\quad \circ (\mathrm{id}_{X^* \otimes X \otimes X^\vee} \otimes \eta_X) \circ (\mathrm{id}_{X^*} \otimes \eta'_X) \\
+  &= (\varepsilon_X \otimes \mathrm{id}_{X^*}) \circ (\mathrm{id}_{X^* \otimes X} \otimes \varepsilon'_X \otimes \mathrm{id}_{X^*}) \\
+  &\quad \circ (\mathrm{id}_{X^*} \otimes \eta'_X \otimes \mathrm{id}_{X \otimes X^*}) \circ (\mathrm{id}_{X^*} \otimes \eta_X) \\
+  &= (\varepsilon_X \otimes \mathrm{id}_{X^*}) \circ (\mathrm{id}_{X^*} \otimes \mathrm{id}_X \otimes \mathrm{id}_{X^*}) \circ (\mathrm{id}_{X^*} \otimes \eta_X) \\
+  &= \mathrm{id}_{X^*},
 \end{aligned}
 $$
 
-对称得 $\psi \circ \varphi = \id_{X^\vee}$，故 $X^\vee \xrightarrow[\cong]{\;\varphi\;} X^*$。类似地用蛇形等式立得杯帽相容：$(\id_X \otimes \varphi) \circ \eta'_X = \eta_X$ 与 $\varepsilon_X \circ (\varphi \otimes \id_X) = \varepsilon'_X$。由此对任意 $h : X \to X$：
+对称得 $\psi \circ \varphi = \mathrm{id}_{X^\vee}$，故 $X^\vee \xrightarrow[\cong]{\;\varphi\;} X^*$。类似地用蛇形等式立得杯帽相容：$(\mathrm{id}_X \otimes \varphi) \circ \eta'_X = \eta_X$ 与 $\varepsilon_X \circ (\varphi \otimes \mathrm{id}_X) = \varepsilon'_X$。由此对任意 $h : X \to X$：
 
 $$
 \begin{aligned}
-&\;\varepsilon'_X \circ \gamma_{X, X^\vee} \circ (h \otimes \id_{X^\vee}) \circ \eta'_X \\
-  &= \varepsilon_X \circ (\varphi \otimes \id_X) \circ \gamma_{X, X^\vee} \circ (h \otimes \id_{X^\vee}) \circ \eta'_X \\
-  &= \varepsilon_X \circ \gamma_{X, X^*} \circ (h \otimes \id_{X^*}) \circ (\id_X \otimes \varphi) \circ \eta'_X \\
-  &= \varepsilon_X \circ \gamma_{X, X^*} \circ (h \otimes \id_{X^*}) \circ \eta_X.
+&\;\varepsilon'_X \circ \gamma_{X, X^\vee} \circ (h \otimes \mathrm{id}_{X^\vee}) \circ \eta'_X \\
+  &= \varepsilon_X \circ (\varphi \otimes \mathrm{id}_X) \circ \gamma_{X, X^\vee} \circ (h \otimes \mathrm{id}_{X^\vee}) \circ \eta'_X \\
+  &= \varepsilon_X \circ \gamma_{X, X^*} \circ (h \otimes \mathrm{id}_{X^*}) \circ (\mathrm{id}_X \otimes \varphi) \circ \eta'_X \\
+  &= \varepsilon_X \circ \gamma_{X, X^*} \circ (h \otimes \mathrm{id}_{X^*}) \circ \eta_X.
 \end{aligned}
 $$
 
@@ -4119,8 +4119,8 @@ $$
 
 $$
 \begin{aligned}
-\eta_{A \otimes B} &\coloneqq (\id_A \otimes \eta_B \otimes \id_{A^*}) \circ \eta_A, \\
-  \varepsilon_{A \otimes B} &\coloneqq \varepsilon_B \circ (\id_{B^*} \otimes \varepsilon_A \otimes \id_B).
+\eta_{A \otimes B} &\coloneqq (\mathrm{id}_A \otimes \eta_B \otimes \mathrm{id}_{A^*}) \circ \eta_A, \\
+  \varepsilon_{A \otimes B} &\coloneqq \varepsilon_B \circ (\mathrm{id}_{B^*} \otimes \varepsilon_A \otimes \mathrm{id}_B).
 \end{aligned}
 $$
 
@@ -4130,28 +4130,28 @@ $$
   
 $$
 \begin{aligned}
-&\;(\id_{A \otimes B} \otimes \varepsilon_{A \otimes B}) \circ (\eta_{A \otimes B} \otimes \id_{A \otimes B}) \\
-    &= (\id_A \otimes \id_B \otimes \varepsilon_B)
-       \circ (\id_A \otimes \id_{B \otimes B^*} \otimes \varepsilon_A \otimes \id_B) \\
-    &\quad \circ (\id_A \otimes \eta_B \otimes \id_{A^* \otimes A \otimes B})
-       \circ (\eta_A \otimes \id_A \otimes \id_B) \\
-    &= (\id_A \otimes \id_B \otimes \varepsilon_B) \circ (\id_A \otimes \eta_B \otimes \id_B) \\
-    &\quad \circ (\id_A \otimes \varepsilon_A \otimes \id_B) \circ (\eta_A \otimes \id_A \otimes \id_B) \\
-    &= \bigl(\id_A \otimes \id_B\bigr) \circ \bigl(\id_A \otimes \id_B\bigr) = \id_{A \otimes B}.
+&\;(\mathrm{id}_{A \otimes B} \otimes \varepsilon_{A \otimes B}) \circ (\eta_{A \otimes B} \otimes \mathrm{id}_{A \otimes B}) \\
+    &= (\mathrm{id}_A \otimes \mathrm{id}_B \otimes \varepsilon_B)
+       \circ (\mathrm{id}_A \otimes \mathrm{id}_{B \otimes B^*} \otimes \varepsilon_A \otimes \mathrm{id}_B) \\
+    &\quad \circ (\mathrm{id}_A \otimes \eta_B \otimes \mathrm{id}_{A^* \otimes A \otimes B})
+       \circ (\eta_A \otimes \mathrm{id}_A \otimes \mathrm{id}_B) \\
+    &= (\mathrm{id}_A \otimes \mathrm{id}_B \otimes \varepsilon_B) \circ (\mathrm{id}_A \otimes \eta_B \otimes \mathrm{id}_B) \\
+    &\quad \circ (\mathrm{id}_A \otimes \varepsilon_A \otimes \mathrm{id}_B) \circ (\eta_A \otimes \mathrm{id}_A \otimes \mathrm{id}_B) \\
+    &= \bigl(\mathrm{id}_A \otimes \mathrm{id}_B\bigr) \circ \bigl(\mathrm{id}_A \otimes \mathrm{id}_B\bigr) = \mathrm{id}_{A \otimes B}.
 \end{aligned}
 $$
 2. *关于 $B^* \otimes A^*$ 的蛇形等式*：同理互换不相交的 $\varepsilon_A$ 与 $\eta_B$：
   
 $$
 \begin{aligned}
-&\;(\varepsilon_{A \otimes B} \otimes \id_{B^* \otimes A^*}) \circ (\id_{B^* \otimes A^*} \otimes \eta_{A \otimes B}) \\
-    &= (\varepsilon_B \otimes \id_{B^* \otimes A^*})
-       \circ (\id_{B^*} \otimes \varepsilon_A \otimes \id_{B \otimes B^* \otimes A^*}) \\
-    &\quad \circ (\id_{B^* \otimes A^* \otimes A} \otimes \eta_B \otimes \id_{A^*})
-       \circ (\id_{B^* \otimes A^*} \otimes \eta_A) \\
-    &= (\varepsilon_B \otimes \id_{B^* \otimes A^*}) \circ (\id_{B^*} \otimes \eta_B \otimes \id_{A^*}) \\
-    &\quad \circ (\id_{B^*} \otimes \varepsilon_A \otimes \id_{A^*}) \circ (\id_{B^* \otimes A^*} \otimes \eta_A) \\
-    &= (\id_{B^*} \otimes \id_{A^*}) \circ (\id_{B^*} \otimes \id_{A^*}) = \id_{B^* \otimes A^*}.
+&\;(\varepsilon_{A \otimes B} \otimes \mathrm{id}_{B^* \otimes A^*}) \circ (\mathrm{id}_{B^* \otimes A^*} \otimes \eta_{A \otimes B}) \\
+    &= (\varepsilon_B \otimes \mathrm{id}_{B^* \otimes A^*})
+       \circ (\mathrm{id}_{B^*} \otimes \varepsilon_A \otimes \mathrm{id}_{B \otimes B^* \otimes A^*}) \\
+    &\quad \circ (\mathrm{id}_{B^* \otimes A^* \otimes A} \otimes \eta_B \otimes \mathrm{id}_{A^*})
+       \circ (\mathrm{id}_{B^* \otimes A^*} \otimes \eta_A) \\
+    &= (\varepsilon_B \otimes \mathrm{id}_{B^* \otimes A^*}) \circ (\mathrm{id}_{B^*} \otimes \eta_B \otimes \mathrm{id}_{A^*}) \\
+    &\quad \circ (\mathrm{id}_{B^*} \otimes \varepsilon_A \otimes \mathrm{id}_{A^*}) \circ (\mathrm{id}_{B^* \otimes A^*} \otimes \eta_A) \\
+    &= (\mathrm{id}_{B^*} \otimes \mathrm{id}_{A^*}) \circ (\mathrm{id}_{B^*} \otimes \mathrm{id}_{A^*}) = \mathrm{id}_{B^* \otimes A^*}.
 \end{aligned}
 $$
 
@@ -4163,13 +4163,13 @@ $$
 $$
 \begin{aligned}
 \gamma_{A \otimes B, B^* \otimes A^*}
-  &= (\id_{B^*} \otimes \gamma_{A, A^*} \otimes \id_B)
+  &= (\mathrm{id}_{B^*} \otimes \gamma_{A, A^*} \otimes \mathrm{id}_B)
      \circ (\gamma_{A, B^*} \otimes \gamma_{B, A^*}) \\
-  &\quad \circ (\id_A \otimes \gamma_{B, B^*} \otimes \id_{A^*}) \\
-  &= (\id_{B^*} \otimes \gamma_{A, A^*} \otimes \id_B)
-     \circ (\id_{B^*} \otimes \gamma_{B, A \otimes A^*}) \\
-  &\quad \circ (\gamma_{A, B^* \otimes B} \otimes \id_{A^*})
-     \circ (\id_A \otimes \gamma_{B, B^*} \otimes \id_{A^*}),
+  &\quad \circ (\mathrm{id}_A \otimes \gamma_{B, B^*} \otimes \mathrm{id}_{A^*}) \\
+  &= (\mathrm{id}_{B^*} \otimes \gamma_{A, A^*} \otimes \mathrm{id}_B)
+     \circ (\mathrm{id}_{B^*} \otimes \gamma_{B, A \otimes A^*}) \\
+  &\quad \circ (\gamma_{A, B^* \otimes B} \otimes \mathrm{id}_{A^*})
+     \circ (\mathrm{id}_A \otimes \gamma_{B, B^*} \otimes \mathrm{id}_{A^*}),
 \end{aligned}
 $$
 
@@ -4177,11 +4177,11 @@ $$
 
 $$
 \alpha_A \coloneqq \varepsilon_A \circ \gamma_{A, A^*}, \qquad
-  \beta_A \coloneqq (f \otimes \id_{A^*}) \circ \eta_A,
+  \beta_A \coloneqq (f \otimes \mathrm{id}_{A^*}) \circ \eta_A,
 $$
 
 $$
-\beta_B \coloneqq \gamma_{B, B^*} \circ (g \otimes \id_{B^*}) \circ \eta_B,
+\beta_B \coloneqq \gamma_{B, B^*} \circ (g \otimes \mathrm{id}_{B^*}) \circ \eta_B,
 $$
 
 于是 $\operatorname{Tr}(f) = \alpha_A \circ \beta_A$、$\operatorname{Tr}(g) = \varepsilon_B \circ \beta_B$。由迹与对偶选取无关，使用 $(B^* \otimes A^*, \eta_{A \otimes B}, \varepsilon_{A \otimes B})$ 计算 $\operatorname{Tr}(f \otimes g)$：
@@ -4189,21 +4189,21 @@ $$
 $$
 \begin{aligned}
 \operatorname{Tr}(f \otimes g)
-  &= \varepsilon_B \circ (\id_{B^*} \otimes \alpha_A \otimes \id_B)
-     \circ (\id_{B^*} \otimes \gamma_{B, A \otimes A^*}) \\
-  &\quad \circ (\gamma_{A, B^* \otimes B} \otimes \id_{A^*})
-     \circ (\id_A \otimes \beta_B \otimes \id_{A^*}) \circ \beta_A.
+  &= \varepsilon_B \circ (\mathrm{id}_{B^*} \otimes \alpha_A \otimes \mathrm{id}_B)
+     \circ (\mathrm{id}_{B^*} \otimes \gamma_{B, A \otimes A^*}) \\
+  &\quad \circ (\gamma_{A, B^* \otimes B} \otimes \mathrm{id}_{A^*})
+     \circ (\mathrm{id}_A \otimes \beta_B \otimes \mathrm{id}_{A^*}) \circ \beta_A.
 \end{aligned}
 $$
 
-连续两次利用 $\gamma$ 的自然性（配合 $\gamma_{A, I} = \id_A$ 与 $\gamma_{B, I} = \id_B$）：
+连续两次利用 $\gamma$ 的自然性（配合 $\gamma_{A, I} = \mathrm{id}_A$ 与 $\gamma_{B, I} = \mathrm{id}_B$）：
 
 $$
 \begin{aligned}
-(\gamma_{A, B^* \otimes B} \otimes \id_{A^*}) \circ (\id_A \otimes \beta_B \otimes \id_{A^*})
-  &= \beta_B \otimes \id_{A \otimes A^*}, \\
-  (\id_{B^*} \otimes \alpha_A \otimes \id_B) \circ (\id_{B^*} \otimes \gamma_{B, A \otimes A^*})
-  &= \id_{B^* \otimes B} \otimes \alpha_A.
+(\gamma_{A, B^* \otimes B} \otimes \mathrm{id}_{A^*}) \circ (\mathrm{id}_A \otimes \beta_B \otimes \mathrm{id}_{A^*})
+  &= \beta_B \otimes \mathrm{id}_{A \otimes A^*}, \\
+  (\mathrm{id}_{B^*} \otimes \alpha_A \otimes \mathrm{id}_B) \circ (\mathrm{id}_{B^*} \otimes \gamma_{B, A \otimes A^*})
+  &= \mathrm{id}_{B^* \otimes B} \otimes \alpha_A.
 \end{aligned}
 $$
 
@@ -4212,8 +4212,8 @@ $$
 $$
 \begin{aligned}
 \operatorname{Tr}(f \otimes g)
-  &= \varepsilon_B \circ (\id_{B^* \otimes B} \otimes \alpha_A)
-     \circ (\beta_B \otimes \id_{A \otimes A^*}) \circ \beta_A \\
+  &= \varepsilon_B \circ (\mathrm{id}_{B^* \otimes B} \otimes \alpha_A)
+     \circ (\beta_B \otimes \mathrm{id}_{A \otimes A^*}) \circ \beta_A \\
   &= (\varepsilon_B \circ \beta_B) \otimes (\alpha_A \circ \beta_A)
    = \operatorname{Tr}(g) \otimes \operatorname{Tr}(f).
 \end{aligned}
@@ -4224,15 +4224,15 @@ $$
 $$
 \begin{aligned}
 s \otimes t
-  &= (s \otimes \id_I) \circ (\id_I \otimes t) = s \circ t \\
-  &= (\id_I \otimes t) \circ (s \otimes \id_I) = t \circ s.
+  &= (s \otimes \mathrm{id}_I) \circ (\mathrm{id}_I \otimes t) = s \circ t \\
+  &= (\mathrm{id}_I \otimes t) \circ (s \otimes \mathrm{id}_I) = t \circ s.
 \end{aligned}
 $$
 
-因此 $\operatorname{Tr}(f \otimes g) = \operatorname{Tr}(g) \otimes \operatorname{Tr}(f) = \operatorname{Tr}(f) \circ \operatorname{Tr}(g)$！特别地，令 $f = \id_A,\; g = \id_B$，立得
+因此 $\operatorname{Tr}(f \otimes g) = \operatorname{Tr}(g) \otimes \operatorname{Tr}(f) = \operatorname{Tr}(f) \circ \operatorname{Tr}(g)$！特别地，令 $f = \mathrm{id}_A,\; g = \mathrm{id}_B$，立得
 
 $$
-\dim(A \otimes B) = \operatorname{Tr}(\id_A \otimes \id_B) = \dim(A) \cdot \dim(B).
+\dim(A \otimes B) = \operatorname{Tr}(\mathrm{id}_A \otimes \mathrm{id}_B) = \dim(A) \cdot \dim(B).
 $$
 
 **（2）证明对偶不变性 $\operatorname{Tr}(f^*) = \operatorname{Tr}(f)$ 与共轭不变性 $\operatorname{Tr}(h \circ f \circ h^{-1}) = \operatorname{Tr}(f)$：**
@@ -4249,9 +4249,9 @@ $$
 
 $$
 \begin{aligned}
-(\id_{A^*} \otimes \gamma_{A, A^*}) \circ (\gamma_{A, A^*} \otimes \id_{A^*})
+(\mathrm{id}_{A^*} \otimes \gamma_{A, A^*}) \circ (\gamma_{A, A^*} \otimes \mathrm{id}_{A^*})
   &= \gamma_{A^* \otimes A, A^*} \circ \gamma_{A \otimes A^*, A^*}, \\
-  (\gamma_{A, A^*} \otimes \id_A) \circ (\id_A \otimes \gamma_{A, A^*})
+  (\gamma_{A, A^*} \otimes \mathrm{id}_A) \circ (\mathrm{id}_A \otimes \gamma_{A, A^*})
   &= \gamma_{A, A^* \otimes A} \circ \gamma_{A, A \otimes A^*}.
 \end{aligned}
 $$
@@ -4260,26 +4260,26 @@ $$
 
 $$
 \begin{aligned}
-&\;(\id_{A^*} \otimes \varepsilon_{A^*}) \circ (\eta_{A^*} \otimes \id_{A^*}) \\
-  &= (\id_{A^*} \otimes \varepsilon_A) \circ \gamma_{A^* \otimes A, A^*}
-     \circ \gamma_{A \otimes A^*, A^*} \circ (\eta_A \otimes \id_{A^*}) \\
-  &= (\varepsilon_A \otimes \id_{A^*}) \circ (\id_{A^*} \otimes \eta_A) = \id_{A^*};
+&\;(\mathrm{id}_{A^*} \otimes \varepsilon_{A^*}) \circ (\eta_{A^*} \otimes \mathrm{id}_{A^*}) \\
+  &= (\mathrm{id}_{A^*} \otimes \varepsilon_A) \circ \gamma_{A^* \otimes A, A^*}
+     \circ \gamma_{A \otimes A^*, A^*} \circ (\eta_A \otimes \mathrm{id}_{A^*}) \\
+  &= (\varepsilon_A \otimes \mathrm{id}_{A^*}) \circ (\mathrm{id}_{A^*} \otimes \eta_A) = \mathrm{id}_{A^*};
 \end{aligned}
 $$
 
-同理第二条蛇形等式 $(\varepsilon_{A^*} \otimes \id_A) \circ (\id_A \otimes \eta_{A^*}) = (\id_A \otimes \varepsilon_A) \circ (\eta_A \otimes \id_A) = \id_A$。
+同理第二条蛇形等式 $(\varepsilon_{A^*} \otimes \mathrm{id}_A) \circ (\mathrm{id}_A \otimes \eta_{A^*}) = (\mathrm{id}_A \otimes \varepsilon_A) \circ (\eta_A \otimes \mathrm{id}_A) = \mathrm{id}_A$。
 
-据此（再次用迹与对偶选取无关）计算 $\operatorname{Tr}(f^*)$，并调用命题 12.13 证明中的帽滑动引理 $\varepsilon_A \circ (f^* \otimes \id_A) = \varepsilon_A \circ (\id_{A^*} \otimes f)$：
+据此（再次用迹与对偶选取无关）计算 $\operatorname{Tr}(f^*)$，并调用命题 12.13 证明中的帽滑动引理 $\varepsilon_A \circ (f^* \otimes \mathrm{id}_A) = \varepsilon_A \circ (\mathrm{id}_{A^*} \otimes f)$：
 
 $$
 \begin{aligned}
 \operatorname{Tr}(f^*)
-  &= \varepsilon_{A^*} \circ \gamma_{A^*, A} \circ (f^* \otimes \id_A) \circ \eta_{A^*} \\
+  &= \varepsilon_{A^*} \circ \gamma_{A^*, A} \circ (f^* \otimes \mathrm{id}_A) \circ \eta_{A^*} \\
   &= \varepsilon_A \circ \gamma_{A, A^*} \circ \gamma_{A^*, A}
-     \circ (f^* \otimes \id_A) \circ \gamma_{A, A^*} \circ \eta_A \\
-  &= \varepsilon_A \circ (f^* \otimes \id_A) \circ \gamma_{A, A^*} \circ \eta_A \\
-  &= \varepsilon_A \circ (\id_{A^*} \otimes f) \circ \gamma_{A, A^*} \circ \eta_A \\
-  &= \varepsilon_A \circ \gamma_{A, A^*} \circ (f \otimes \id_{A^*}) \circ \eta_A = \operatorname{Tr}(f).
+     \circ (f^* \otimes \mathrm{id}_A) \circ \gamma_{A, A^*} \circ \eta_A \\
+  &= \varepsilon_A \circ (f^* \otimes \mathrm{id}_A) \circ \gamma_{A, A^*} \circ \eta_A \\
+  &= \varepsilon_A \circ (\mathrm{id}_{A^*} \otimes f) \circ \gamma_{A, A^*} \circ \eta_A \\
+  &= \varepsilon_A \circ \gamma_{A, A^*} \circ (f \otimes \mathrm{id}_{A^*}) \circ \eta_A = \operatorname{Tr}(f).
 \end{aligned}
 $$
 
@@ -4614,7 +4614,7 @@ $$
 
   进而检验 $F_*$ 保持 $\mathcal{V}$-函子的恒等与复合：
   
-- *恒等*：$(F_* \id_{\mathcal{C}})(x) = x$，$(F_* \id_{\mathcal{C}})_{x,y} = F(\id_{C_{xy}}) = \id_{F(C_{xy})} = (\id_{F_* \mathcal{C}})_{x,y}$，故 $F_*(\id_{\mathcal{C}}) = \id_{F_* \mathcal{C}}$。
+- *恒等*：$(F_* \mathrm{id}_{\mathcal{C}})(x) = x$，$(F_* \mathrm{id}_{\mathcal{C}})_{x,y} = F(\mathrm{id}_{C_{xy}}) = \mathrm{id}_{F(C_{xy})} = (\mathrm{id}_{F_* \mathcal{C}})_{x,y}$，故 $F_*(\mathrm{id}_{\mathcal{C}}) = \mathrm{id}_{F_* \mathcal{C}}$。
 - *复合*：对 $H : \mathcal{C} \to \mathcal{D}$ 与 $K : \mathcal{D} \to \mathcal{E}$，对象上 $(F_*(K \circ H))(x) = K(Hx) = (F_* K)((F_* H)(x))$，态射对象上
     
 $$
@@ -4635,12 +4635,12 @@ m^{\mathcal{D}} \circ (\alpha_y \otimes H_{x,y}) \circ \lambda_{C_{xy}}^{-1}
     = m^{\mathcal{D}} \circ (K_{x,y} \otimes \alpha_x) \circ \rho_{C_{xy}}^{-1}.
 $$
 
-  回忆 Lax 幺半函子 $(F, \phi, \phi_0)$ 的左右单位相干方块（定义 12.5）：$F(\lambda_A) \circ \phi_{I, A} \circ (\phi_0 \otimes' \id_{FA}) = \lambda'_{FA}$ 及 $F(\rho_A) \circ \phi_{A, I} \circ (\id_{FA} \otimes' \phi_0) = \rho'_{FA}$。两端分别乘以同构的逆，改写为：
+  回忆 Lax 幺半函子 $(F, \phi, \phi_0)$ 的左右单位相干方块（定义 12.5）：$F(\lambda_A) \circ \phi_{I, A} \circ (\phi_0 \otimes' \mathrm{id}_{FA}) = \lambda'_{FA}$ 及 $F(\rho_A) \circ \phi_{A, I} \circ (\mathrm{id}_{FA} \otimes' \phi_0) = \rho'_{FA}$。两端分别乘以同构的逆，改写为：
   
 $$
 \begin{aligned}
-\phi_{I, A} \circ (\phi_0 \otimes' \id_{FA}) \circ (\lambda'_{FA})^{-1} &= F(\lambda_A^{-1}), \\
-    \phi_{A, I} \circ (\id_{FA} \otimes' \phi_0) \circ (\rho'_{FA})^{-1} &= F(\rho_A^{-1}).
+\phi_{I, A} \circ (\phi_0 \otimes' \mathrm{id}_{FA}) \circ (\lambda'_{FA})^{-1} &= F(\lambda_A^{-1}), \\
+    \phi_{A, I} \circ (\mathrm{id}_{FA} \otimes' \phi_0) \circ (\rho'_{FA})^{-1} &= F(\rho_A^{-1}).
 \end{aligned}
 $$
 
@@ -4650,9 +4650,9 @@ $$
 \begin{aligned}
 &\;(m^{\mathcal{D}})' \circ \bigl((F_*\alpha)_y \otimes' F(H_{x,y})\bigr) \circ (\lambda'_{F(C_{xy})})^{-1} \\
     &= F(m^{\mathcal{D}}) \circ \phi_{D_{Hy,Ky}, D_{Hx,Hy}} \circ \bigl(F(\alpha_y) \otimes' F(H_{x,y})\bigr) \\
-    &\quad \circ (\phi_0 \otimes' \id_{F(C_{xy})}) \circ (\lambda'_{F(C_{xy})})^{-1} \\
+    &\quad \circ (\phi_0 \otimes' \mathrm{id}_{F(C_{xy})}) \circ (\lambda'_{F(C_{xy})})^{-1} \\
     &= F\bigl(m^{\mathcal{D}} \circ (\alpha_y \otimes H_{x,y})\bigr) \circ \phi_{I, C_{xy}}
-       \circ (\phi_0 \otimes' \id_{F(C_{xy})}) \circ (\lambda'_{F(C_{xy})})^{-1} \\
+       \circ (\phi_0 \otimes' \mathrm{id}_{F(C_{xy})}) \circ (\lambda'_{F(C_{xy})})^{-1} \\
     &= F\bigl(m^{\mathcal{D}} \circ (\alpha_y \otimes H_{x,y}) \circ \lambda_{C_{xy}}^{-1}\bigr),
 \end{aligned}
 $$
@@ -4663,20 +4663,20 @@ $$
 \begin{aligned}
 &\;(m^{\mathcal{D}})' \circ \bigl(F(K_{x,y}) \otimes' (F_*\alpha)_x\bigr) \circ (\rho'_{F(C_{xy})})^{-1} \\
     &= F\bigl(m^{\mathcal{D}} \circ (K_{x,y} \otimes \alpha_x)\bigr) \circ \phi_{C_{xy}, I}
-       \circ (\id_{F(C_{xy})} \otimes' \phi_0) \circ (\rho'_{F(C_{xy})})^{-1} \\
+       \circ (\mathrm{id}_{F(C_{xy})} \otimes' \phi_0) \circ (\rho'_{F(C_{xy})})^{-1} \\
     &= F\bigl(m^{\mathcal{D}} \circ (K_{x,y} \otimes \alpha_x) \circ \rho_{C_{xy}}^{-1}\bigr).
 \end{aligned}
 $$
 
   由 $\alpha$ 的 $\mathcal{V}$-自然性，两条路径中 $F$ 作用的态射完全相同，故 $\mathcal{W}$-自然性方块严格交换！
 
-**（2）取偶部函子 $E \coloneqq (-)_{\bar{0}} : \SVect_k \to \Vect_k$ 是对称 Lax 幺半函子但非强幺半函子：**
+**（2）取偶部函子 $E \coloneqq (-)_{\bar{0}} : \mathbf{SVect}_k \to \mathbf{Vect}_k$ 是对称 Lax 幺半函子但非强幺半函子：**
 
-- **函子性与 Lax 幺半结构**：$\SVect_k$ 中的态射皆为偶线性映射 $f : V \to W$（$f(V_{\bar{0}}) \subseteq W_{\bar{0}}$），故 $E(V) = V_{\bar{0}},\; E(f) = f|_{V_{\bar{0}}}$ 良定义且为函子。回忆 $(V \otimes_k W)_{\bar{0}} = (V_{\bar{0}} \otimes_k W_{\bar{0}}) \oplus (V_{\bar{1}} \otimes_k W_{\bar{1}})$，定义单位态射与自然乘法态射：
+- **函子性与 Lax 幺半结构**：$\mathbf{SVect}_k$ 中的态射皆为偶线性映射 $f : V \to W$（$f(V_{\bar{0}}) \subseteq W_{\bar{0}}$），故 $E(V) = V_{\bar{0}},\; E(f) = f|_{V_{\bar{0}}}$ 良定义且为函子。回忆 $(V \otimes_k W)_{\bar{0}} = (V_{\bar{0}} \otimes_k W_{\bar{0}}) \oplus (V_{\bar{1}} \otimes_k W_{\bar{1}})$，定义单位态射与自然乘法态射：
   
 $$
 \begin{aligned}
-\phi_0 &\coloneqq \id_k : k \longrightarrow k_{\bar{0}} = k, \\
+\phi_0 &\coloneqq \mathrm{id}_k : k \longrightarrow k_{\bar{0}} = k, \\
     \phi_{V,W} &: V_{\bar{0}} \otimes_k W_{\bar{0}}
       \hookrightarrow (V_{\bar{0}} \otimes_k W_{\bar{0}}) \oplus (V_{\bar{1}} \otimes_k W_{\bar{1}}) \\
       &\quad = (V \otimes_k W)_{\bar{0}},
@@ -4711,19 +4711,19 @@ $$
 
   因而 $\phi_{k^{\bar{1}}, k^{\bar{1}}} : 0 \to k$ 不是满射（且维数 $0 \neq 1$，根本不存在任何同构）。故 $(-)_{\bar{0}}$ **不是**强幺半函子（一般地，只要 $V_{\bar{1}} \neq 0$ 且 $W_{\bar{1}} \neq 0$，“奇 $\otimes$ 奇 $=$ 偶”就会产生落在 $V_{\bar{0}} \otimes_k W_{\bar{0}}$ 之外的偶张量）。
 
-**13.3.** 设 $e$ 为 $k^{\bar{1}} = 0 \oplus k e$ 的非零奇基元（$|e| = \bar{1}$），则 $\Pi V = k^{\bar{1}} \otimes V$ 的每个齐次元形如 $e \otimes v$，奇偶度为 $|e \otimes v| = \bar{1} + |v| \pmod 2$。按张量映射的超互换规则（定理 13.11），$\Pi(f) = \id_{k^{\bar{1}}} \otimes f$ 在齐次线性映射 $f \in \underline{\operatorname{Hom}}(V, W)$ 上作用为 $\Pi(f)(e \otimes v) = (-1)^{|f||e|}\, e \otimes f(v) = (-1)^{|f|}\, e \otimes f(v)$。
+**13.3.** 设 $e$ 为 $k^{\bar{1}} = 0 \oplus k e$ 的非零奇基元（$|e| = \bar{1}$），则 $\Pi V = k^{\bar{1}} \otimes V$ 的每个齐次元形如 $e \otimes v$，奇偶度为 $|e \otimes v| = \bar{1} + |v| \pmod 2$。按张量映射的超互换规则（定理 13.11），$\Pi(f) = \mathrm{id}_{k^{\bar{1}}} \otimes f$ 在齐次线性映射 $f \in \underline{\operatorname{Hom}}(V, W)$ 上作用为 $\Pi(f)(e \otimes v) = (-1)^{|f||e|}\, e \otimes f(v) = (-1)^{|f|}\, e \otimes f(v)$。
 
-**（1）验证 $\Pi$ 是 $\SVect_k$-丰富函子（超函子）：**
-对任意 $V, W \in \SVect_k$，将上述公式线性扩张为映射 $\Pi_{V,W} : \underline{\operatorname{Hom}}(V, W) \to \underline{\operatorname{Hom}}(\Pi V, \Pi W)$。依定义 13.2(1) 与定义 13.10(2) 逐条检验：
+**（1）验证 $\Pi$ 是 $\mathbf{SVect}_k$-丰富函子（超函子）：**
+对任意 $V, W \in \mathbf{SVect}_k$，将上述公式线性扩张为映射 $\Pi_{V,W} : \underline{\operatorname{Hom}}(V, W) \to \underline{\operatorname{Hom}}(\Pi V, \Pi W)$。依定义 13.2(1) 与定义 13.10(2) 逐条检验：
 
-- **偶线性性（$\Pi_{V,W}$ 为 $\SVect_k$ 中的态射）**：$\Pi_{V,W}$ 显然 $k$-线性。对齐次映射 $f$ 与齐次元 $v \in V$，
+- **偶线性性（$\Pi_{V,W}$ 为 $\mathbf{SVect}_k$ 中的态射）**：$\Pi_{V,W}$ 显然 $k$-线性。对齐次映射 $f$ 与齐次元 $v \in V$，
   
 $$
 |\Pi(f)(e \otimes v)| = |e \otimes f(v)| = \bar{1} + |f| + |v| = |f| + |e \otimes v|,
 $$
 
   故 $|\Pi(f)| = |f| \pmod 2$，即 $\Pi_{V,W}$ 保持奇偶度（把偶映射映为偶映射、奇映射映为奇映射）。
-- **保持恒等**：因 $|\id_V| = \bar{0}$，故 $\Pi(\id_V)(e \otimes v) = (-1)^0\, e \otimes v = \id_{\Pi V}(e \otimes v)$。
+- **保持恒等**：因 $|\mathrm{id}_V| = \bar{0}$，故 $\Pi(\mathrm{id}_V)(e \otimes v) = (-1)^0\, e \otimes v = \mathrm{id}_{\Pi V}(e \otimes v)$。
 - **保持复合**：对任意齐次映射 $f \in \underline{\operatorname{Hom}}(U, V)$ 与 $g \in \underline{\operatorname{Hom}}(V, W)$，有 $|g \circ f| = |g| + |f| \pmod 2$。在任意基元 $e \otimes u \in \Pi U$ 上比对两端：
   
 $$
@@ -4738,7 +4738,7 @@ $$
 \end{aligned}
 $$
 
-  由双线性性，在 $\underline{\operatorname{Hom}}(V, W) \otimes_k \underline{\operatorname{Hom}}(U, V)$ 上恒有 $\Pi(g \circ f) = \Pi(g) \circ \Pi(f)$。故 $\Pi$ 是 $\SVect_k$-丰富函子。
+  由双线性性，在 $\underline{\operatorname{Hom}}(V, W) \otimes_k \underline{\operatorname{Hom}}(U, V)$ 上恒有 $\Pi(g \circ f) = \Pi(g) \circ \Pi(f)$。故 $\Pi$ 是 $\mathbf{SVect}_k$-丰富函子。
 
 **（2）典范奇同构族 $\pi_V$ 与奇超自然性：**
 定义 $k$-线性映射 $\pi_V : V \to \Pi V,\; v \mapsto e \otimes v$。
@@ -4770,7 +4770,7 @@ $$
 2. **第二个同构 $\phi^R_{V,W} : (\Pi V) \otimes W \xrightarrow{\cong} V \otimes (\Pi W)$** 需要把奇因子 $k^{\bar{1}}$ 越过 $V$，因此必须借由 Koszul 编织定义为
   
 $$
-\phi^R_{V,W} \coloneqq \alpha_{V, k^{\bar{1}}, W} \circ (\sigma_{k^{\bar{1}}, V} \otimes \id_W),
+\phi^R_{V,W} \coloneqq \alpha_{V, k^{\bar{1}}, W} \circ (\sigma_{k^{\bar{1}}, V} \otimes \mathrm{id}_W),
 $$
 
   对齐次元 $v \in V,\; w \in W$ 显式给出带 Koszul 符号的偶同构：
@@ -4782,7 +4782,7 @@ $$
     &= (-1)^{|v|}\, v \otimes (e \otimes w).
 \end{aligned}
 $$
-3. **为何符号 $(-1)^{|v|}$ 必不可少？** 检验 $\phi^R$ 对任意齐次映射 $f : V \to V'$ 与 $g : W \to W'$ 的 $\SVect_k$-自然性 $\phi^R_{V',W'} \circ (\Pi(f) \otimes g) = (f \otimes \Pi(g)) \circ \phi^R_{V,W}$：在 $(e \otimes v) \otimes w$ 上（记 $|e \otimes v| = 1 + |v|$，$|f(v)| = |f| + |v|$），
+3. **为何符号 $(-1)^{|v|}$ 必不可少？** 检验 $\phi^R$ 对任意齐次映射 $f : V \to V'$ 与 $g : W \to W'$ 的 $\mathbf{SVect}_k$-自然性 $\phi^R_{V',W'} \circ (\Pi(f) \otimes g) = (f \otimes \Pi(g)) \circ \phi^R_{V,W}$：在 $(e \otimes v) \otimes w$ 上（记 $|e \otimes v| = 1 + |v|$，$|f(v)| = |f| + |v|$），
   
 $$
 \begin{aligned}
@@ -4803,7 +4803,7 @@ $$
 \end{aligned}
 $$
 
-  两端符号精准吻合！反之，若删去 $(-1)^{|v|}$ 而取朴素映射 $\tilde{\phi}((e \otimes v) \otimes w) = v \otimes (e \otimes w)$，取任意非零奇映射 $f : V \to V'$（$|f| = \bar{1}$）与 $g = \id_W$，左端产生 $-f(v) \otimes (e \otimes w)$ 而右端产生 $+f(v) \otimes (e \otimes w)$；在 $\mathrm{char}(k) \neq 2$ 下二者不等，破坏 $\SVect_k$-自然性！（同时，该符号也恰好使 $\phi^R_{V,W} \circ (\pi_V \otimes \id_W) = \id_V \otimes \pi_W$ 成立，因右侧张量 $\id_V \otimes \pi_W$ 在 $v \otimes w$ 上正附带符号 $(-1)^{|\pi_W||v|} = (-1)^{|v|}$。）
+  两端符号精准吻合！反之，若删去 $(-1)^{|v|}$ 而取朴素映射 $\tilde{\phi}((e \otimes v) \otimes w) = v \otimes (e \otimes w)$，取任意非零奇映射 $f : V \to V'$（$|f| = \bar{1}$）与 $g = \mathrm{id}_W$，左端产生 $-f(v) \otimes (e \otimes w)$ 而右端产生 $+f(v) \otimes (e \otimes w)$；在 $\mathrm{char}(k) \neq 2$ 下二者不等，破坏 $\mathbf{SVect}_k$-自然性！（同时，该符号也恰好使 $\phi^R_{V,W} \circ (\pi_V \otimes \mathrm{id}_W) = \mathrm{id}_V \otimes \pi_W$ 成立，因右侧张量 $\mathrm{id}_V \otimes \pi_W$ 在 $v \otimes w$ 上正附带符号 $(-1)^{|\pi_W||v|} = (-1)^{|v|}$。）
 
 **13.4.** **（1）超迹的符号循环性 $\operatorname{str}(g \circ f) = (-1)^{|f||g|} \operatorname{str}(f \circ g)$：**
 
@@ -4862,10 +4862,10 @@ $$
 $$
 \begin{aligned}
 \operatorname{str}(g \circ f)
-  &= \varepsilon_V \circ \sigma_{V, V^*} \circ (g \otimes \id_{V^*}) \circ (f \otimes \id_{V^*}) \circ \eta_V \\
+  &= \varepsilon_V \circ \sigma_{V, V^*} \circ (g \otimes \mathrm{id}_{V^*}) \circ (f \otimes \mathrm{id}_{V^*}) \circ \eta_V \\
   &= \varepsilon_V \circ \sigma_{V, V^*} \circ (g \otimes f^*) \circ \eta_W \\
   &= (-1)^{|f||g|}\, \varepsilon_V \circ (f^* \otimes g) \circ \sigma_{W, W^*} \circ \eta_W \\
-  &= (-1)^{|f||g|}\, \varepsilon_W \circ \bigl(\id_{W^*} \otimes (f \circ g)\bigr) \circ \sigma_{W, W^*} \circ \eta_W \\
+  &= (-1)^{|f||g|}\, \varepsilon_W \circ \bigl(\mathrm{id}_{W^*} \otimes (f \circ g)\bigr) \circ \sigma_{W, W^*} \circ \eta_W \\
   &= (-1)^{|f||g|}\, \operatorname{str}(f \circ g).
 \end{aligned}
 $$
@@ -4896,12 +4896,12 @@ $$
 \end{aligned}
 $$
 
-（从范畴角度看，这亦是习题 12.5(1) 应用于紧闭对称幺半范畴 $\mathbf{FdSVect}_k$ 与例 13.12(3) 的直接特例。）最后令 $f = \id_V,\; g = \id_W$，立得超维数乘法性：
+（从范畴角度看，这亦是习题 12.5(1) 应用于紧闭对称幺半范畴 $\mathbf{FdSVect}_k$ 与例 13.12(3) 的直接特例。）最后令 $f = \mathrm{id}_V,\; g = \mathrm{id}_W$，立得超维数乘法性：
 
 $$
 \operatorname{sdim}(V \otimes W)
-  = \operatorname{str}(\id_V \otimes \id_W)
-  = \operatorname{str}(\id_V)\operatorname{str}(\id_W)
+  = \operatorname{str}(\mathrm{id}_V \otimes \mathrm{id}_W)
+  = \operatorname{str}(\mathrm{id}_V)\operatorname{str}(\mathrm{id}_W)
   = \operatorname{sdim}(V)\operatorname{sdim}(W).
 $$
 
@@ -4968,7 +4968,7 @@ $$
 \begin{aligned}
 \phi_{x,y}
   &= \mu_{x \otimes_{\mathcal{C}} y} \circ \iota_{x, y;\, x \otimes_{\mathcal{C}} y}
-     \circ (j_{x \otimes_{\mathcal{C}} y} \otimes \id_{Fx \otimes Fy}) \circ \lambda_{Fx \otimes Fy}^{-1}, \\
+     \circ (j_{x \otimes_{\mathcal{C}} y} \otimes \mathrm{id}_{Fx \otimes Fy}) \circ \lambda_{Fx \otimes Fy}^{-1}, \\
   \mu_c \circ \iota_{x,y;c}
   &= \operatorname{ev} \circ (F_{x \otimes_{\mathcal{C}} y, c} \otimes \phi_{x,y}).
 \end{aligned}
@@ -5009,29 +5009,29 @@ $$
 下映为同一族态射（末步由同构 $F(\alpha^{\mathcal{C}}_{x,y,z}) : F(A) \xrightarrow{\cong} F(B)$ 后复合诱导，等价于在 $c = B$ 处沿 $\alpha^{\mathcal{C}}_{x,y,z} : I \to \mathcal{C}(A, B)$ 求值）。逐一追踪 Day 幺半群结合律等式
 
 $$
-\mu \circ (\mu \otimes_{\mathrm{Day}} \id_F)
-  = \mu \circ (\id_F \otimes_{\mathrm{Day}} \mu) \circ \alpha^{\mathrm{Day}}_{F, F, F}
+\mu \circ (\mu \otimes_{\mathrm{Day}} \mathrm{id}_F)
+  = \mu \circ (\mathrm{id}_F \otimes_{\mathrm{Day}} \mu) \circ \alpha^{\mathrm{Day}}_{F, F, F}
 $$
 
 两端在上述双射下的像：
 
-1. **左端 $\mu \circ (\mu \otimes_{\mathrm{Day}} \id_F)$**：在 $(x, y, z; c)$ 分量上，内层 $\mu \otimes_{\mathrm{Day}} \id_F$ 将 $(j_{x \otimes_{\mathcal{C}} y}, Fx \otimes Fy)$ 经 $\phi_{x,y}$ 映入 $F(x \otimes_{\mathcal{C}} y)$，外层 $\mu_c$ 再作用 $\operatorname{ev} \circ (F_{A, c} \otimes \phi_{x \otimes_{\mathcal{C}} y, z})$。于是在 $c = B$ 处沿 $\alpha^{\mathcal{C}}_{x,y,z} : I \to \mathcal{C}(A, B)$ 求值，精确得到
+1. **左端 $\mu \circ (\mu \otimes_{\mathrm{Day}} \mathrm{id}_F)$**：在 $(x, y, z; c)$ 分量上，内层 $\mu \otimes_{\mathrm{Day}} \mathrm{id}_F$ 将 $(j_{x \otimes_{\mathcal{C}} y}, Fx \otimes Fy)$ 经 $\phi_{x,y}$ 映入 $F(x \otimes_{\mathcal{C}} y)$，外层 $\mu_c$ 再作用 $\operatorname{ev} \circ (F_{A, c} \otimes \phi_{x \otimes_{\mathcal{C}} y, z})$。于是在 $c = B$ 处沿 $\alpha^{\mathcal{C}}_{x,y,z} : I \to \mathcal{C}(A, B)$ 求值，精确得到
   
 $$
-F(\alpha^{\mathcal{C}}_{x,y,z}) \circ \phi_{x \otimes_{\mathcal{C}} y, z} \circ (\phi_{x, y} \otimes \id_{Fz}).
+F(\alpha^{\mathcal{C}}_{x,y,z}) \circ \phi_{x \otimes_{\mathcal{C}} y, z} \circ (\phi_{x, y} \otimes \mathrm{id}_{Fz}).
 $$
-2. **右端 $\mu \circ (\id_F \otimes_{\mathrm{Day}} \mu) \circ \alpha^{\mathrm{Day}}_{F,F,F}$**：先在 $c = B$ 处对 $\alpha^{\mathcal{C}}_{x,y,z} : I \to \mathcal{C}(A, B)$ 施加 $\mathcal{C}((\alpha^{\mathcal{C}}_{x,y,z})^{-1}, B)$，恰将其化为单位 $j_B = \alpha^{\mathcal{C}}_{x,y,z} \circ (\alpha^{\mathcal{C}}_{x,y,z})^{-1} : I \to \mathcal{C}(B, B)$，同时在 $F$-因子上施加 $\alpha^{\mathcal{V}}_{Fx, Fy, Fz}$；继而 $\id_F \otimes_{\mathrm{Day}} \mu$ 作用 $\id_{Fx} \otimes \phi_{y, z}$；最后外层 $\mu_B$ 在单位 $j_B$ 处作用 $\phi_{x, y \otimes_{\mathcal{C}} z}$。于是右端精确映为
+2. **右端 $\mu \circ (\mathrm{id}_F \otimes_{\mathrm{Day}} \mu) \circ \alpha^{\mathrm{Day}}_{F,F,F}$**：先在 $c = B$ 处对 $\alpha^{\mathcal{C}}_{x,y,z} : I \to \mathcal{C}(A, B)$ 施加 $\mathcal{C}((\alpha^{\mathcal{C}}_{x,y,z})^{-1}, B)$，恰将其化为单位 $j_B = \alpha^{\mathcal{C}}_{x,y,z} \circ (\alpha^{\mathcal{C}}_{x,y,z})^{-1} : I \to \mathcal{C}(B, B)$，同时在 $F$-因子上施加 $\alpha^{\mathcal{V}}_{Fx, Fy, Fz}$；继而 $\mathrm{id}_F \otimes_{\mathrm{Day}} \mu$ 作用 $\mathrm{id}_{Fx} \otimes \phi_{y, z}$；最后外层 $\mu_B$ 在单位 $j_B$ 处作用 $\phi_{x, y \otimes_{\mathcal{C}} z}$。于是右端精确映为
   
 $$
-\phi_{x, y \otimes_{\mathcal{C}} z} \circ (\id_{Fx} \otimes \phi_{y, z}) \circ \alpha^{\mathcal{V}}_{Fx, Fy, Fz}.
+\phi_{x, y \otimes_{\mathcal{C}} z} \circ (\mathrm{id}_{Fx} \otimes \phi_{y, z}) \circ \alpha^{\mathcal{V}}_{Fx, Fy, Fz}.
 $$
 
 因该对应为双射，Day 卷积乘法 $\mu$ 的结合律严格充要等价于：对一切 $x, y, z \in \operatorname{Ob}(\mathcal{C})$，
 
 $$
 \begin{aligned}
-&F(\alpha^{\mathcal{C}}_{x,y,z}) \circ \phi_{x \otimes_{\mathcal{C}} y, z} \circ (\phi_{x, y} \otimes \id_{Fz}) \\
-  &= \phi_{x, y \otimes_{\mathcal{C}} z} \circ (\id_{Fx} \otimes \phi_{y, z}) \circ \alpha^{\mathcal{V}}_{Fx, Fy, Fz},
+&F(\alpha^{\mathcal{C}}_{x,y,z}) \circ \phi_{x \otimes_{\mathcal{C}} y, z} \circ (\phi_{x, y} \otimes \mathrm{id}_{Fz}) \\
+  &= \phi_{x, y \otimes_{\mathcal{C}} z} \circ (\mathrm{id}_{Fx} \otimes \phi_{y, z}) \circ \alpha^{\mathcal{V}}_{Fx, Fy, Fz},
 \end{aligned}
 $$
 
@@ -5214,11 +5214,11 @@ introLeft fa = Day (Identity ()) fa (\_ a -> a)
 
 ## 第 14 章
 
-**14.1.** 设 $R$ 为带乘法单位元 $1_R$ 的环，$\mathcal{T} = \Mat_R$ 的对象为自然数 $n \in \mathbb{N}$，态射 $A \colon n \to m$ 为 $R$ 上 $m \times n$ 矩阵，复合为矩阵乘法 $B \circ A \coloneqq BA$，恒等态射为 $n \times n$ 单位矩阵 $I_n$（当 $n=0$ 或 $m=0$ 时，存在唯一的空矩阵 $0_{m \times n}$）。
+**14.1.** 设 $R$ 为带乘法单位元 $1_R$ 的环，$\mathcal{T} = \mathbf{Mat}_R$ 的对象为自然数 $n \in \mathbb{N}$，态射 $A \colon n \to m$ 为 $R$ 上 $m \times n$ 矩阵，复合为矩阵乘法 $B \circ A \coloneqq BA$，恒等态射为 $n \times n$ 单位矩阵 $I_n$（当 $n=0$ 或 $m=0$ 时，存在唯一的空矩阵 $0_{m \times n}$）。
 
-**第一步：验证 $\Mat_R$ 是 Lawvere 理论（定义 14.1）。**
+**第一步：验证 $\mathbf{Mat}_R$ 是 Lawvere 理论（定义 14.1）。**
 
-构造对象恒等函子 $I \colon \FinSet_{\mathrm{sk}}^{\mathrm{op}} \to \Mat_R$：在对象上令 $I(n) \coloneqq n$；对 $\FinSet_{\mathrm{sk}}$ 中映射 $\alpha \colon \mathbf{m} \to \mathbf{n}$（在 $\FinSet_{\mathrm{sk}}^{\mathrm{op}}$ 中为态射 $\alpha^{\mathrm{op}} \colon n \to m$），定义 $m \times n$ 矩阵 $I(\alpha^{\mathrm{op}})$ 为
+构造对象恒等函子 $I \colon \mathbf{FinSet}_{\mathrm{sk}}^{\mathrm{op}} \to \mathbf{Mat}_R$：在对象上令 $I(n) \coloneqq n$；对 $\mathbf{FinSet}_{\mathrm{sk}}$ 中映射 $\alpha \colon \mathbf{m} \to \mathbf{n}$（在 $\mathbf{FinSet}_{\mathrm{sk}}^{\mathrm{op}}$ 中为态射 $\alpha^{\mathrm{op}} \colon n \to m$），定义 $m \times n$ 矩阵 $I(\alpha^{\mathrm{op}})$ 为
 
 $$
 \bigl(I(\alpha^{\mathrm{op}})\bigr)_{ij} \coloneqq
@@ -5229,7 +5229,7 @@ $$
   \quad (1 \le i \le m,\; 1 \le j \le n).
 $$
 
-易验 $I(\id_{\mathbf{n}}^{\mathrm{op}}) = I_n$；对可复合映射 $\mathbf{k} \xrightarrow{\beta} \mathbf{m} \xrightarrow{\alpha} \mathbf{n}$，在 $\FinSet_{\mathrm{sk}}^{\mathrm{op}}$ 中复合为 $(\alpha \circ \beta)^{\mathrm{op}} = \beta^{\mathrm{op}} \circ_{^{\mathrm{op}}} \alpha^{\mathrm{op}}$，而矩阵乘积逐元满足
+易验 $I(\mathrm{id}_{\mathbf{n}}^{\mathrm{op}}) = I_n$；对可复合映射 $\mathbf{k} \xrightarrow{\beta} \mathbf{m} \xrightarrow{\alpha} \mathbf{n}$，在 $\mathbf{FinSet}_{\mathrm{sk}}^{\mathrm{op}}$ 中复合为 $(\alpha \circ \beta)^{\mathrm{op}} = \beta^{\mathrm{op}} \circ_{^{\mathrm{op}}} \alpha^{\mathrm{op}}$，而矩阵乘积逐元满足
 
 $$
 \begin{aligned}
@@ -5241,16 +5241,16 @@ $$
 
 故 $I$ 为函子。进一步验证 $I$ 严格保持有限积：
 
-- *终对象*：对任意 $k \in \mathbb{N}$，$\Mat_R(k, 0)$ 仅含唯一 $0 \times k$ 空矩阵 $0_{0 \times k}$，故 $0 = I(0)$ 是 $\Mat_R$ 的终对象。
+- *终对象*：对任意 $k \in \mathbb{N}$，$\mathbf{Mat}_R(k, 0)$ 仅含唯一 $0 \times k$ 空矩阵 $0_{0 \times k}$，故 $0 = I(0)$ 是 $\mathbf{Mat}_R$ 的终对象。
 - *$n$ 重积*：记 $\iota_j \colon \mathbf{1} \to \mathbf{n}$ 为 $1 \mapsto j$，则 $\pi_j \coloneqq I(\iota_j^{\mathrm{op}}) = e_j \colon n \to 1$ 是第 $j$ 位为 $1_R$、其余位为 $0_R$ 的 $1 \times n$ 行向量。对任意 $k \in \mathbb{N}$ 与 $n$ 条态射（即 $1 \times k$ 行向量）$v_1, \dots, v_n \colon k \to 1$，矩阵乘法 $e_j A$ 恰取出 $n \times k$ 矩阵 $A$ 的第 $j$ 行；因此满足 $\pi_j \circ A = v_j$（$\forall j = 1, \dots, n$）的态射 $A \colon k \to n$ 存在且唯一，恰是以 $v_1, \dots, v_n$ 为各行叠成的 $n \times k$ 矩阵。
-- *二元积*：在 $\FinSet_{\mathrm{sk}}^{\mathrm{op}}$ 中 $m \times n = m + n$，余积注入的对偶经 $I$ 映为分块矩阵 $P_1 = [I_m \;\; 0_{m \times n}]$ 与 $P_2 = [0_{n \times m} \;\; I_n]$，将 $m \times k$ 与 $n \times k$ 矩阵上下拼接即得唯一诱导的 $(m+n) \times k$ 矩阵。
+- *二元积*：在 $\mathbf{FinSet}_{\mathrm{sk}}^{\mathrm{op}}$ 中 $m \times n = m + n$，余积注入的对偶经 $I$ 映为分块矩阵 $P_1 = [I_m \;\; 0_{m \times n}]$ 与 $P_2 = [0_{n \times m} \;\; I_n]$，将 $m \times k$ 与 $n \times k$ 矩阵上下拼接即得唯一诱导的 $(m+n) \times k$ 矩阵。
 
-因此 $(\Mat_R, I)$ 是 Lawvere 理论。
+因此 $(\mathbf{Mat}_R, I)$ 是 Lawvere 理论。
 
-**第二步：构造互逆等价 $\Phi \colon \mathrm{FP}(\Mat_R, \mathbf{Set}) \rightleftarrows \Mod_R \colon \Psi$。**
+**第二步：构造互逆等价 $\Phi \colon \mathrm{FP}(\mathbf{Mat}_R, \mathbf{Set}) \rightleftarrows \mathbf{Mod}_R \colon \Psi$。**
 
-*1. 构造 $\Phi \colon \mathrm{FP}(\Mat_R, \mathbf{Set}) \to \Mod_R$。*
-给定保有限积函子 $M \colon \Mat_R \to \mathbf{Set}$，取底集合 $X \coloneqq M(1)$。因 $M$ 保有限积，对每个 $n \in \mathbb{N}$ 典范映射
+*1. 构造 $\Phi \colon \mathrm{FP}(\mathbf{Mat}_R, \mathbf{Set}) \to \mathbf{Mod}_R$。*
+给定保有限积函子 $M \colon \mathbf{Mat}_R \to \mathbf{Set}$，取底集合 $X \coloneqq M(1)$。因 $M$ 保有限积，对每个 $n \in \mathbb{N}$ 典范映射
 
 $$
 \theta_n^M \coloneqq \langle M(\pi_1), \dots, M(\pi_n) \rangle \colon M(n) \xrightarrow{\;\cong\;} X^n
@@ -5262,7 +5262,7 @@ $$
 \widetilde{M}(A) \coloneqq \theta_m^M \circ M(A) \circ (\theta_n^M)^{-1} \colon X^n \longrightarrow X^m.
 $$
 
-显然 $\widetilde{M}(BA) = \widetilde{M}(B) \circ \widetilde{M}(A)$、$\widetilde{M}(I_n) = \id_{X^n}$；若 $A$ 的各行为 $v_1, \dots, v_m \colon n \to 1$，由 $\pi_i \circ A = v_i$ 知 $\widetilde{M}(A)$ 的第 $i$ 个分量恰为 $\widetilde{M}(v_i)$，特别是 $\widetilde{M}(\pi_j)(x_1, \dots, x_n) = x_j$。
+显然 $\widetilde{M}(BA) = \widetilde{M}(B) \circ \widetilde{M}(A)$、$\widetilde{M}(I_n) = \mathrm{id}_{X^n}$；若 $A$ 的各行为 $v_1, \dots, v_m \colon n \to 1$，由 $\pi_i \circ A = v_i$ 知 $\widetilde{M}(A)$ 的第 $i$ 个分量恰为 $\widetilde{M}(v_i)$，特别是 $\widetilde{M}(\pi_j)(x_1, \dots, x_n) = x_j$。
 
 据此在 $X$ 上定义左 $R$-模运算：
 
@@ -5329,7 +5329,7 @@ $$
 
 在态射上，对自然变换 $\tau \colon M \Rightarrow N$ 令 $\Phi(\tau) \coloneqq \tau_1 \colon M(1) \to N(1)$。由 $\tau$ 在 $\pi_1, \dots, \pi_n$ 上的自然性得 $\theta_n^N \circ \tau_n = (\tau_1)^n \circ \theta_n^M$；再由 $\tau$ 在 $[1\; 1]$ 与 $[r]$ 上的自然性即得 $\tau_1(x+y) = \tau_1(x)+\tau_1(y)$ 与 $\tau_1(r\cdot x) = r\cdot \tau_1(x)$，故 $\tau_1$ 为左 $R$-模同态。显然 $\Phi$ 保复合与恒等。
 
-*2. 构造 $\Psi \colon \Mod_R \to \mathrm{FP}(\Mat_R, \mathbf{Set})$。*
+*2. 构造 $\Psi \colon \mathbf{Mod}_R \to \mathrm{FP}(\mathbf{Mat}_R, \mathbf{Set})$。*
 给定左 $R$-模 $X$，令 $\Psi(X)(n) \coloneqq X^n$（$X^0 = \{*\}$），对 $m \times n$ 矩阵 $A = (a_{ij})$ 定义
 
 $$
@@ -5349,12 +5349,12 @@ $$
 \end{aligned}
 $$
 
-故 $\Psi(X)(BA) = \Psi(X)(B) \circ \Psi(X)(A)$ 且 $\Psi(X)(I_n) = \id_{X^n}$。又 $\Psi(X)(\pi_j)(x_1, \dots, x_n) = x_j$ 为标准积投影且 $\Psi(X)(0) = \{*\}$，故 $\Psi(X) \in \mathrm{FP}(\Mat_R, \mathbf{Set})$。对左 $R$-模同态 $f \colon X \to Y$，令 $\Psi(f)_n \coloneqq f^n \colon X^n \to Y^n$，因 $f$ 保有限 $R$-线性组合而自然。
+故 $\Psi(X)(BA) = \Psi(X)(B) \circ \Psi(X)(A)$ 且 $\Psi(X)(I_n) = \mathrm{id}_{X^n}$。又 $\Psi(X)(\pi_j)(x_1, \dots, x_n) = x_j$ 为标准积投影且 $\Psi(X)(0) = \{*\}$，故 $\Psi(X) \in \mathrm{FP}(\mathbf{Mat}_R, \mathbf{Set})$。对左 $R$-模同态 $f \colon X \to Y$，令 $\Psi(f)_n \coloneqq f^n \colon X^n \to Y^n$，因 $f$ 保有限 $R$-线性组合而自然。
 
-*3. 验证 $\Phi \circ \Psi \cong \id_{\Mod_R}$ 与 $\Psi \circ \Phi \cong \id_{\mathrm{FP}(\Mat_R, \mathbf{Set})}$。*
+*3. 验证 $\Phi \circ \Psi \cong \mathrm{id}_{\mathbf{Mod}_R}$ 与 $\Psi \circ \Phi \cong \mathrm{id}_{\mathrm{FP}(\mathbf{Mat}_R, \mathbf{Set})}$。*
 
-- 对任意左 $R$-模 $X$，$\Phi(\Psi(X))$ 的底集为 $X^1 = X$，$\theta_n^{\Psi(X)} = \id_{X^n}$，诱导的加法、零元与左数乘与 $X$ 完全一致，且 $\Phi(\Psi(f)) = f$，故 $\Phi \circ \Psi = \id_{\Mod_R}$。
-- 对任意 $M \in \mathrm{FP}(\Mat_R, \mathbf{Set})$，上述矩阵求值公式说明双射族 $\theta_n^M \colon M(n) \xrightarrow{\cong} M(1)^n = (\Psi(\Phi(M)))(n)$ 满足
+- 对任意左 $R$-模 $X$，$\Phi(\Psi(X))$ 的底集为 $X^1 = X$，$\theta_n^{\Psi(X)} = \mathrm{id}_{X^n}$，诱导的加法、零元与左数乘与 $X$ 完全一致，且 $\Phi(\Psi(f)) = f$，故 $\Phi \circ \Psi = \mathrm{id}_{\mathbf{Mod}_R}$。
+- 对任意 $M \in \mathrm{FP}(\mathbf{Mat}_R, \mathbf{Set})$，上述矩阵求值公式说明双射族 $\theta_n^M \colon M(n) \xrightarrow{\cong} M(1)^n = (\Psi(\Phi(M)))(n)$ 满足
   
 $$
 \begin{aligned}
@@ -5364,14 +5364,14 @@ $$
 \end{aligned}
 $$
 
-  故 $\theta^M \colon M \xrightarrow{\cong} \Psi(\Phi(M))$ 为 $\mathrm{FP}(\Mat_R, \mathbf{Set})$ 中的自然同构；且对任意 $\tau \colon M \Rightarrow N$ 有 $\theta_n^N \circ \tau_n = (\tau_1)^n \circ \theta_n^M = \Psi(\Phi(\tau))_n \circ \theta_n^M$，故 $\theta \colon \mathrm{id} \xrightarrow{\cong} \Psi \circ \Phi$ 关于 $M$ 自然。
+  故 $\theta^M \colon M \xrightarrow{\cong} \Psi(\Phi(M))$ 为 $\mathrm{FP}(\mathbf{Mat}_R, \mathbf{Set})$ 中的自然同构；且对任意 $\tau \colon M \Rightarrow N$ 有 $\theta_n^N \circ \tau_n = (\tau_1)^n \circ \theta_n^M = \Psi(\Phi(\tau))_n \circ \theta_n^M$，故 $\theta \colon \mathrm{id} \xrightarrow{\cong} \Psi \circ \Phi$ 关于 $M$ 自然。
 
-综上，$\mathrm{FP}(\Mat_R, \mathbf{Set}) \simeq \Mod_R$。
+综上，$\mathrm{FP}(\mathbf{Mat}_R, \mathbf{Set}) \simeq \mathbf{Mod}_R$。
 
 **14.2.** 设 $(\mathcal{E}, \mathcal{M})$ 为范畴 $\mathcal{C}$ 上的正交分解系统（定义 14.9）。
 
 **（1）证明 $\mathcal{E} \cap \mathcal{M} = \mathrm{Iso}(\mathcal{C})$。**
-由定义 14.9 (1)，$\mathcal{E}$ 与 $\mathcal{M}$ 均包含全体同构，故 $\mathrm{Iso}(\mathcal{C}) \subseteq \mathcal{E} \cap \mathcal{M}$。反之，若 $f \colon A \to B$ 同时属于 $\mathcal{E}$ 与 $\mathcal{M}$，则由公理 (3) 有 $f \perp f$。考察交换方框 $f \circ \id_A = \id_B \circ f$：
+由定义 14.9 (1)，$\mathcal{E}$ 与 $\mathcal{M}$ 均包含全体同构，故 $\mathrm{Iso}(\mathcal{C}) \subseteq \mathcal{E} \cap \mathcal{M}$。反之，若 $f \colon A \to B$ 同时属于 $\mathcal{E}$ 与 $\mathcal{M}$，则由公理 (3) 有 $f \perp f$。考察交换方框 $f \circ \mathrm{id}_A = \mathrm{id}_B \circ f$：
 
 ```mermaid
 flowchart LR
@@ -5379,14 +5379,14 @@ flowchart LR
     n0_1["A"]
     n1_0["B"]
     n1_1["B"]
-    n0_0 -->|"\id_A"| n0_1
+    n0_0 -->|"id_A"| n0_1
     n0_0 -->|"f"| n1_0
     n0_1 -->|"f"| n1_1
-    n1_0 -->|"\id_B"| n1_1
+    n1_0 -->|"id_B"| n1_1
     n1_0 -.->|"∃!  g"| n0_1
 ```
 
-由 $f \perp f$ 存在唯一对角态射 $g \colon B \to A$ 满足 $g \circ f = \id_A$ 且 $f \circ g = \id_B$，故 $f \in \mathrm{Iso}(\mathcal{C})$。
+由 $f \perp f$ 存在唯一对角态射 $g \colon B \to A$ 满足 $g \circ f = \mathrm{id}_A$ 且 $f \circ g = \mathrm{id}_B$，故 $f \in \mathrm{Iso}(\mathcal{C})$。
 
 **（2）证明 $(\mathcal{E}, \mathcal{M})$-分解在唯一同构意义下唯一。**
 设 $f = m_1 \circ e_1 = m_2 \circ e_2 \colon A \to B$，其中 $e_i \colon A \to I_i$ 属于 $\mathcal{E}$，$m_i \colon I_i \to B$ 属于 $\mathcal{M}$（$i = 1, 2$）。
@@ -5410,17 +5410,17 @@ flowchart LR
   
 $$
 \begin{aligned}
-(\psi \circ \varphi) \circ e_1 &= \psi \circ e_2 = e_1 = \id_{I_1} \circ e_1, \\
-    m_1 \circ (\psi \circ \varphi) &= m_2 \circ \varphi = m_1 = m_1 \circ \id_{I_1}.
+(\psi \circ \varphi) \circ e_1 &= \psi \circ e_2 = e_1 = \mathrm{id}_{I_1} \circ e_1, \\
+    m_1 \circ (\psi \circ \varphi) &= m_2 \circ \varphi = m_1 = m_1 \circ \mathrm{id}_{I_1}.
 \end{aligned}
 $$
 
-  故 $\psi \circ \varphi$ 与 $\id_{I_1}$ 皆为该方框的对角提升；由 $e_1 \perp m_1$ 的唯一性得 $\psi \circ \varphi = \id_{I_1}$。完全对称地，由 $e_2 \perp m_2$ 得 $\varphi \circ \psi = \id_{I_2}$。
+  故 $\psi \circ \varphi$ 与 $\mathrm{id}_{I_1}$ 皆为该方框的对角提升；由 $e_1 \perp m_1$ 的唯一性得 $\psi \circ \varphi = \mathrm{id}_{I_1}$。完全对称地，由 $e_2 \perp m_2$ 得 $\varphi \circ \psi = \mathrm{id}_{I_2}$。
 
 因此 $\varphi \colon I_1 \xrightarrow{\cong} I_2$ 是满足条件的唯一同构。
 
 **（3）证明 $\mathcal{M}$ 对拉回封闭。**
-先证引理：$\mathcal{M} = \mathcal{E}^\perp \coloneqq \{g \mid \forall e \in \mathcal{E},\; e \perp g\}$。公理 (3) 给出 $\mathcal{M} \subseteq \mathcal{E}^\perp$。反之，设 $g \colon X \to Y$ 属于 $\mathcal{E}^\perp$，按公理 (2) 分解为 $g = m \circ e$（$e \colon X \to Z$ 属 $\mathcal{E}$，$m \colon Z \to Y$ 属 $\mathcal{M}$）。对交换方框 $g \circ \id_X = m \circ e$，由 $e \perp g$ 得唯一 $d \colon Z \to X$ 使 $d \circ e = \id_X$ 且 $g \circ d = m$。此时在方框 $m \circ e = m \circ e$ 中，$e \circ d$ 与 $\id_Z$ 均满足 $(e \circ d) \circ e = e$ 与 $m \circ (e \circ d) = g \circ d = m$，故由 $e \perp m$ 的唯一性得 $e \circ d = \id_Z$，即 $e \in \mathrm{Iso}(\mathcal{C}) \subseteq \mathcal{M}$。由 $\mathcal{M}$ 对复合封闭得 $g = m \circ e \in \mathcal{M}$，引理证毕。
+先证引理：$\mathcal{M} = \mathcal{E}^\perp \coloneqq \{g \mid \forall e \in \mathcal{E},\; e \perp g\}$。公理 (3) 给出 $\mathcal{M} \subseteq \mathcal{E}^\perp$。反之，设 $g \colon X \to Y$ 属于 $\mathcal{E}^\perp$，按公理 (2) 分解为 $g = m \circ e$（$e \colon X \to Z$ 属 $\mathcal{E}$，$m \colon Z \to Y$ 属 $\mathcal{M}$）。对交换方框 $g \circ \mathrm{id}_X = m \circ e$，由 $e \perp g$ 得唯一 $d \colon Z \to X$ 使 $d \circ e = \mathrm{id}_X$ 且 $g \circ d = m$。此时在方框 $m \circ e = m \circ e$ 中，$e \circ d$ 与 $\mathrm{id}_Z$ 均满足 $(e \circ d) \circ e = e$ 与 $m \circ (e \circ d) = g \circ d = m$，故由 $e \perp m$ 的唯一性得 $e \circ d = \mathrm{id}_Z$，即 $e \in \mathrm{Iso}(\mathcal{C}) \subseteq \mathcal{M}$。由 $\mathcal{M}$ 对复合封闭得 $g = m \circ e \in \mathcal{M}$，引理证毕。
 
 现设下图右侧方框为拉回且 $m \in \mathcal{M}$；对任意 $e \colon A \to B$ 属 $\mathcal{E}$ 与交换方框 $m' \circ u = v \circ e$，拼接得外层交换方框：
 
@@ -5468,11 +5468,11 @@ $$
 $$
 
   在 $\mathcal{L}$ 中指定二元积锥 $(P_2,\; \pi_1, \pi_2)$。
-2. *单射性（核对投影相等）*：态射 $k_1, k_2 \colon K \to R$，满足关系 $k_1 = k_2$（从而自动有 $m \circ k_1 = m \circ k_2$）。在 $\mathcal{L}$ 中指定拉回锥 $(K, k_1, k_2)$ 于余跨度 $R \xrightarrow{m} P_2 \xleftarrow{m} R$ 之上（等价地，可直接指定 $(R, \id_R, \id_R)$ 为 $(m, m)$ 的拉回锥）。
+2. *单射性（核对投影相等）*：态射 $k_1, k_2 \colon K \to R$，满足关系 $k_1 = k_2$（从而自动有 $m \circ k_1 = m \circ k_2$）。在 $\mathcal{L}$ 中指定拉回锥 $(K, k_1, k_2)$ 于余跨度 $R \xrightarrow{m} P_2 \xleftarrow{m} R$ 之上（等价地，可直接指定 $(R, \mathrm{id}_R, \mathrm{id}_R)$ 为 $(m, m)$ 的拉回锥）。
 3. *自反性*：态射 $\rho \colon P \to R$，满足关系
   
 $$
-r_1 \circ \rho = \id_P, \qquad r_2 \circ \rho = \id_P.
+r_1 \circ \rho = \mathrm{id}_P, \qquad r_2 \circ \rho = \mathrm{id}_P.
 $$
 4. *反对称性*：态射 $a_1, a_2 \colon A \to R$，满足关系 $m \circ a_1 = m^{\mathrm{op}} \circ a_2$ 与
   
@@ -5510,7 +5510,7 @@ $$
 
 我们给出两个层面的严格证明（前者完全不依赖遗忘函子的选取，排除了任意抽象等价 $\mathbf{Pos} \simeq \mathbf{Mod}(\mathcal{T}, \mathbf{Set})$ 的可能）：
 
-1. *本质范畴障碍（$\mathbf{Pos}$ 不是正则范畴）*：对任意 Lawvere 理论 $\mathcal{T}$，由定理 14.3，$\mathbf{Mod}(\mathcal{T}, \mathbf{Set}) \simeq \mathbf{Set}^{T_{\mathcal{T}}}$。遗忘函子 $U_{\mathcal{T}}$ 创造所有极限及 $U_{\mathcal{T}}$-分裂余等化子：一方面，在 $\mathbf{Set}$ 中每个满射 $q$ 皆有截面 $s$，从而 $q$ 是其核对的绝对分裂余等化子（取 $t(a) = (a, s(q(a)))$），故底层满射必为正则满态射；反之，若 $q \colon M \to N$ 是 $(u, v)$ 的余等化子，则集合论像 $\operatorname{im}(U_{\mathcal{T}} q) \subseteq U_{\mathcal{T}} N$ 对所有 $\mathcal{T}$-运算封闭，构成子模型分解 $M \xrightarrow{\bar{q}} I \xrightarrow{\iota} N$（$\iota$ 为单态射），由 $\iota \circ \bar{q} \circ u = \iota \circ \bar{q} \circ v$ 得 $\bar{q} \circ u = \bar{q} \circ v$，余等化子泛性质给出 $r \colon N \to I$ 使 $r \circ q = \bar{q}$，从而 $\iota \circ r = \id_N$ 迫使单态射 $\iota$ 为同构，即 $U_{\mathcal{T}} q$ 必为满射。因此 $\mathbf{Mod}(\mathcal{T})$ 中态射为正则满态射当且仅当底层映射为满射。因 $\mathbf{Set}$ 中满射对拉回稳定，故任意 $\mathbf{Mod}(\mathcal{T})$ 必为**正则范畴**（表定义 14.13）。
+1. *本质范畴障碍（$\mathbf{Pos}$ 不是正则范畴）*：对任意 Lawvere 理论 $\mathcal{T}$，由定理 14.3，$\mathbf{Mod}(\mathcal{T}, \mathbf{Set}) \simeq \mathbf{Set}^{T_{\mathcal{T}}}$。遗忘函子 $U_{\mathcal{T}}$ 创造所有极限及 $U_{\mathcal{T}}$-分裂余等化子：一方面，在 $\mathbf{Set}$ 中每个满射 $q$ 皆有截面 $s$，从而 $q$ 是其核对的绝对分裂余等化子（取 $t(a) = (a, s(q(a)))$），故底层满射必为正则满态射；反之，若 $q \colon M \to N$ 是 $(u, v)$ 的余等化子，则集合论像 $\operatorname{im}(U_{\mathcal{T}} q) \subseteq U_{\mathcal{T}} N$ 对所有 $\mathcal{T}$-运算封闭，构成子模型分解 $M \xrightarrow{\bar{q}} I \xrightarrow{\iota} N$（$\iota$ 为单态射），由 $\iota \circ \bar{q} \circ u = \iota \circ \bar{q} \circ v$ 得 $\bar{q} \circ u = \bar{q} \circ v$，余等化子泛性质给出 $r \colon N \to I$ 使 $r \circ q = \bar{q}$，从而 $\iota \circ r = \mathrm{id}_N$ 迫使单态射 $\iota$ 为同构，即 $U_{\mathcal{T}} q$ 必为满射。因此 $\mathbf{Mod}(\mathcal{T})$ 中态射为正则满态射当且仅当底层映射为满射。因 $\mathbf{Set}$ 中满射对拉回稳定，故任意 $\mathbf{Mod}(\mathcal{T})$ 必为**正则范畴**（表 14.1）。
 
   然而 $\mathbf{Pos}$ 中正则满态射**不对拉回稳定**！取四元偏序集
   
@@ -5524,7 +5524,7 @@ $$
 P = Z \times_Y X = \{(0, a_0),\; (2, b_1)\}.
 $$
 
-  因 $X$ 中 $a_0 \not\le b_1$，故 $P$ 上诱导偏序为**离散偏序**，拉回态射 $e' \colon P \to Z$ 是双射（特别地是单态射）却非序同构。在任意范畴中，若态射 $e'$ 既是某对 $(u, v)$ 的余等化子又是单态射，则 $e'u = e'v \implies u = v$，迫使 $e'$ 与 $\id_P$ 同构；故 $e'$ **不是正则满态射**！于是 $\mathbf{Pos}$ 非正则范畴，不可能等价于任何 $\mathbf{Mod}(\mathcal{T}, \mathbf{Set})$。
+  因 $X$ 中 $a_0 \not\le b_1$，故 $P$ 上诱导偏序为**离散偏序**，拉回态射 $e' \colon P \to Z$ 是双射（特别地是单态射）却非序同构。在任意范畴中，若态射 $e'$ 既是某对 $(u, v)$ 的余等化子又是单态射，则 $e'u = e'v \implies u = v$，迫使 $e'$ 与 $\mathrm{id}_P$ 同构；故 $e'$ **不是正则满态射**！于是 $\mathbf{Pos}$ 非正则范畴，不可能等价于任何 $\mathbf{Mod}(\mathcal{T}, \mathbf{Set})$。
 2. *具体遗忘函子与结构障碍*：标准遗忘函子 $U \colon \mathbf{Pos} \to \mathbf{Set}$ 不反射同构（离散二元集 $\{0, 1\} \to \{0 < 1\}$ 底层双射却非序同构），而定理 14.3 证明了任意 Lawvere 模型的遗忘函子 $U_{\mathcal{T}}$ 必反射同构。直觉上，偏序 $\le$ 是**关系**而非全定义代数运算 $P^n \to P$，必须借助拉回表达子对象 $R \hookrightarrow P \times P$，故需升格至 FL-草图。
 
 **14.4.** 设 $\mathcal{C}$ 为正则范畴。由定理 14.12，$(\mathrm{RegEpi}, \mathrm{Mono})$ 是 $\mathcal{C}$ 上的正交分解系统（OFS）。
@@ -5532,13 +5532,13 @@ $$
 **（1）证明 $f \in \mathrm{Iso}(\mathcal{C}) \iff f \in \mathrm{RegEpi} \cap \mathrm{Mono}$。**
 直接将习题 14.2 (1) 应用于 OFS $(\mathrm{RegEpi}, \mathrm{Mono})$ 即得 $\mathrm{RegEpi} \cap \mathrm{Mono} = \mathrm{Iso}(\mathcal{C})$。亦可自包含地显式检验两方向：
 
-- （$\Rightarrow$）若 $f \colon A \to B$ 为同构（逆为 $f^{-1}$），则 $f$ 显然为单态射；又对任意 $h \colon A \to C$，$h \circ f^{-1}$ 是唯一满足 $(h \circ f^{-1}) \circ f = h$ 的态射，故 $f$ 是 $(\id_A, \id_A)$ 的余等化子，即正则满态射。
-- （$\Leftarrow$）若 $f \in \mathrm{RegEpi} \cap \mathrm{Mono}$，由定理 14.12 的正交性有 $f \perp f$，对交换方框 $f \circ \id_A = \id_B \circ f$ 取唯一对角提升 $g \colon B \to A$，即得 $g \circ f = \id_A$ 且 $f \circ g = \id_B$，故 $f$ 为同构。
+- （$\Rightarrow$）若 $f \colon A \to B$ 为同构（逆为 $f^{-1}$），则 $f$ 显然为单态射；又对任意 $h \colon A \to C$，$h \circ f^{-1}$ 是唯一满足 $(h \circ f^{-1}) \circ f = h$ 的态射，故 $f$ 是 $(\mathrm{id}_A, \mathrm{id}_A)$ 的余等化子，即正则满态射。
+- （$\Leftarrow$）若 $f \in \mathrm{RegEpi} \cap \mathrm{Mono}$，由定理 14.12 的正交性有 $f \perp f$，对交换方框 $f \circ \mathrm{id}_A = \mathrm{id}_B \circ f$ 取唯一对角提升 $g \colon B \to A$，即得 $g \circ f = \mathrm{id}_A$ 且 $f \circ g = \mathrm{id}_B$，故 $f$ 为同构。
 
 **（2）证明 $\mathrm{RegEpi} = {}^\perp\mathrm{Mono}$。**
 
 - *包含 $\mathrm{RegEpi} \subseteq {}^\perp\mathrm{Mono}$*：由定理 14.12，$(\mathrm{RegEpi}, \mathrm{Mono})$ 为 OFS，故对一切 $e \in \mathrm{RegEpi}$ 与 $m \in \mathrm{Mono}$ 恒有 $e \perp m$，即 $\mathrm{RegEpi} \subseteq {}^\perp\mathrm{Mono}$。
-- *包含 ${}^\perp\mathrm{Mono} \subseteq \mathrm{RegEpi}$*：任取 $f \colon A \to B$ 满足 $f \in {}^\perp\mathrm{Mono}$。由定理 14.12，作像分解 $f = m \circ e$，其中 $e \colon A \twoheadrightarrow I$ 为正则满态射，$m \colon I \hookrightarrow B$ 为单态射。考察交换方框 $m \circ e = \id_B \circ f$：
+- *包含 ${}^\perp\mathrm{Mono} \subseteq \mathrm{RegEpi}$*：任取 $f \colon A \to B$ 满足 $f \in {}^\perp\mathrm{Mono}$。由定理 14.12，作像分解 $f = m \circ e$，其中 $e \colon A \twoheadrightarrow I$ 为正则满态射，$m \colon I \hookrightarrow B$ 为单态射。考察交换方框 $m \circ e = \mathrm{id}_B \circ f$：
   
 ```mermaid
 flowchart LR
@@ -5549,17 +5549,17 @@ flowchart LR
     n0_0 -->|"e"| n0_1
     n0_0 -->|"f"| n1_0
     n0_1 -->|"m"| n1_1
-    n1_0 -->|"\id_B"| n1_1
+    n1_0 -->|"id_B"| n1_1
     n1_0 -.->|"∃!  d"| n0_1
 ```
 
-  因 $f \in {}^\perp\mathrm{Mono}$ 且 $m \in \mathrm{Mono}$，由 $f \perp m$ 得唯一对角态射 $d \colon B \to I$ 满足 $d \circ f = e$ 与 $m \circ d = \id_B$。此时
+  因 $f \in {}^\perp\mathrm{Mono}$ 且 $m \in \mathrm{Mono}$，由 $f \perp m$ 得唯一对角态射 $d \colon B \to I$ 满足 $d \circ f = e$ 与 $m \circ d = \mathrm{id}_B$。此时
   
 $$
-m \circ (d \circ m) = (m \circ d) \circ m = \id_B \circ m = m \circ \id_I;
+m \circ (d \circ m) = (m \circ d) \circ m = \mathrm{id}_B \circ m = m \circ \mathrm{id}_I;
 $$
 
-  因 $m$ 为单态射，左消去 $m$ 得 $d \circ m = \id_I$（也可由 $m \circ d = \id_B$ 推出 $m$ 为分裂满态射从而正则满，再由（1）直接得 $m$ 为同构）。于是 $m \in \mathrm{Iso}(\mathcal{C})$。若 $e$ 是平行对 $(u, v)$ 的余等化子，则与同构复合得到的 $f = m \circ e$ 同样是 $(u, v)$ 的余等化子，故 $f \in \mathrm{RegEpi}$！
+  因 $m$ 为单态射，左消去 $m$ 得 $d \circ m = \mathrm{id}_I$（也可由 $m \circ d = \mathrm{id}_B$ 推出 $m$ 为分裂满态射从而正则满，再由（1）直接得 $m$ 为同构）。于是 $m \in \mathrm{Iso}(\mathcal{C})$。若 $e$ 是平行对 $(u, v)$ 的余等化子，则与同构复合得到的 $f = m \circ e$ 同样是 $(u, v)$ 的余等化子，故 $f \in \mathrm{RegEpi}$！
 
 （注：这一证明实际上正是任意 OFS 满足 $\mathcal{E} = {}^\perp\mathcal{M}$ 的特例；且可见在正则范畴中，条件 $f \in {}^\perp\mathrm{Mono}$ 已自动蕴含 $f \in \mathrm{RegEpi} \subseteq \mathrm{Epi}$。）
 
@@ -5575,24 +5575,24 @@ D(i, j) \coloneqq
   \end{cases}
 $$
 
-对 $j \le j'$，过渡映射 $D(i, j) \to D(i, j')$ 取唯一映射（$\emptyset \to \emptyset$、$\emptyset \to \{*\}$ 或 $\id_{\{*\}}$），显然满足函子性。分别计算两端：
+对 $j \le j'$，过渡映射 $D(i, j) \to D(i, j')$ 取唯一映射（$\emptyset \to \emptyset$、$\emptyset \to \{*\}$ 或 $\mathrm{id}_{\{*\}}$），显然满足函子性。分别计算两端：
 
 - *先无穷积，后过滤余极限*：对每个固定 $j \in \mathbb{N}$，取 $i = j + 1 > j$ 则有 $D(j+1, j) = \emptyset$，故乘积 $\prod_{i \in \mathbb{N}} D(i, j) = \emptyset$。因此
   
 $$
-\Colim_{j \in \mathbb{N}} \prod_{i \in \mathbb{N}} D(i, j) = \Colim_{j \in \mathbb{N}} \emptyset = \emptyset.
+\operatorname{colim}_{j \in \mathbb{N}} \prod_{i \in \mathbb{N}} D(i, j) = \operatorname{colim}_{j \in \mathbb{N}} \emptyset = \emptyset.
 $$
-- *先过滤余极限，后无穷积*：对每个固定 $i \in \mathbb{N}$，只要 $j \ge i$ 恒有 $D(i, j) = \{*\}$ 且过渡映射为恒等，故 $\Colim_{j \in \mathbb{N}} D(i, j) \cong \{*\}$。因此
+- *先过滤余极限，后无穷积*：对每个固定 $i \in \mathbb{N}$，只要 $j \ge i$ 恒有 $D(i, j) = \{*\}$ 且过渡映射为恒等，故 $\operatorname{colim}_{j \in \mathbb{N}} D(i, j) \cong \{*\}$。因此
   
 $$
-\prod_{i \in \mathbb{N}} \Colim_{j \in \mathbb{N}} D(i, j) \cong \prod_{i \in \mathbb{N}} \{*\} \cong \{*\}.
+\prod_{i \in \mathbb{N}} \operatorname{colim}_{j \in \mathbb{N}} D(i, j) \cong \prod_{i \in \mathbb{N}} \{*\} \cong \{*\}.
 $$
 
-因 $|\emptyset| = 0 \neq 1 = |\{*\}|$，故 $\Colim_{j} \prod_{i} D(i, j) \not\cong \prod_{i} \Colim_{j} D(i, j)$！（若偏好非空集合反例，可取 $D(i, j) = \{0, 1\}$（$i \le j$）与 $\{0\}$（$i > j$），过渡为包含映射；则左端为最终全零的二进制序列集、基数 $\aleph_0$，右端为 $\{0, 1\}^{\mathbb{N}}$、基数 $2^{\aleph_0} > \aleph_0$，亦严格不同构。）
+因 $|\emptyset| = 0 \neq 1 = |\{*\}|$，故 $\operatorname{colim}_{j} \prod_{i} D(i, j) \not\cong \prod_{i} \operatorname{colim}_{j} D(i, j)$！（若偏好非空集合反例，可取 $D(i, j) = \{0, 1\}$（$i \le j$）与 $\{0\}$（$i > j$），过渡为包含映射；则左端为最终全零的二进制序列集、基数 $\aleph_0$，右端为 $\{0, 1\}^{\mathbb{N}}$、基数 $2^{\aleph_0} > \aleph_0$，亦严格不同构。）
 
 **（2）刻画 $\mathbf{Grp}$ 中的有限可表示对象。**
 
-先建立基础引理：**遗忘函子 $U \colon \mathbf{Grp} \to \mathbf{Set}$ 创造并保持一切过滤余极限。**设 $D \colon \mathcal{J} \to \mathbf{Grp}$ 为过滤图表，在 $\mathbf{Set}$ 中取 $C \coloneqq \Colim_{j \in \mathcal{J}} U(D_j)$ 及余极限注入 $\iota_j \colon U(D_j) \to C$。由定理 14.15，有限积与过滤余极限在 $\mathbf{Set}$ 中可交换，故 $C \times C \cong \Colim_j (U(D_j) \times U(D_j))$ 且 $1 \cong \Colim_j 1$。各 $D_j$ 的群乘法、逆元与单位元由此唯一诱导 $C$ 上的群运算，使每条 $\iota_j$ 成为群同态；任意有限个元素的群公理检验可在过滤指标的某个公共对象 $D_k$ 中完成，泛性质亦直接继承自 $\mathbf{Set}$。
+先建立基础引理：**遗忘函子 $U \colon \mathbf{Grp} \to \mathbf{Set}$ 创造并保持一切过滤余极限。**设 $D \colon \mathcal{J} \to \mathbf{Grp}$ 为过滤图表，在 $\mathbf{Set}$ 中取 $C \coloneqq \operatorname{colim}_{j \in \mathcal{J}} U(D_j)$ 及余极限注入 $\iota_j \colon U(D_j) \to C$。由定理 14.15，有限积与过滤余极限在 $\mathbf{Set}$ 中可交换，故 $C \times C \cong \operatorname{colim}_j (U(D_j) \times U(D_j))$ 且 $1 \cong \operatorname{colim}_j 1$。各 $D_j$ 的群乘法、逆元与单位元由此唯一诱导 $C$ 上的群运算，使每条 $\iota_j$ 成为群同态；任意有限个元素的群公理检验可在过滤指标的某个公共对象 $D_k$ 中完成，泛性质亦直接继承自 $\mathbf{Set}$。
 
 现分两方向证明等价性：
 
@@ -5602,25 +5602,25 @@ $$
   
 $$
 \begin{aligned}
-\mathbf{Grp}\bigl(F_n,\; \Colim_j D_j\bigr)
-    &\cong \mathbf{Set}\bigl(\mathbf{n},\; U(\Colim_j D_j)\bigr) \\
-    &\cong \bigl(\Colim_j U(D_j)\bigr)^n
-     \cong \Colim_j \bigl(U(D_j)^n\bigr) \\
-    &\cong \Colim_j \mathbf{Grp}(F_n, D_j).
+\mathbf{Grp}\bigl(F_n,\; \operatorname{colim}_j D_j\bigr)
+    &\cong \mathbf{Set}\bigl(\mathbf{n},\; U(\operatorname{colim}_j D_j)\bigr) \\
+    &\cong \bigl(\operatorname{colim}_j U(D_j)\bigr)^n
+     \cong \operatorname{colim}_j \bigl(U(D_j)^n\bigr) \\
+    &\cong \operatorname{colim}_j \mathbf{Grp}(F_n, D_j).
 \end{aligned}
 $$
 2. *一般有限表示群 $G = \langle x_1, \dots, x_n \mid r_1 = 1, \dots, r_m = 1 \rangle$*：令 $F_m = F(\{y_1, \dots, y_m\})$，定义群同态 $\alpha, \beta \colon F_m \rightrightarrows F_n$ 为 $\alpha(y_k) = r_k$、$\beta(y_k) = 1$。对任意群 $H$，同态 $\varphi \colon F_n \to H$ 满足 $\varphi \circ \alpha = \varphi \circ \beta$ 当且仅当 $\varphi(r_k) = 1_H$（$\forall k$），当且仅当 $\varphi$ 唯一穿过 $q \colon F_n \twoheadrightarrow F_n / \langle\!\langle r_1, \dots, r_m \rangle\!\rangle \cong G$ 分解；故 $G$ 是 $(\alpha, \beta)$ 在 $\mathbf{Grp}$ 中的余等化子。因为 $\mathbf{Grp}(-, H)$ 将余极限变为 $\mathbf{Set}$ 中极限，结合定理 14.15（等化子与过滤余极限交换）得
   
 $$
 \begin{aligned}
-\mathbf{Grp}\bigl(G,\; &\Colim_j D_j\bigr) \\
-    &\cong \mathrm{Eq}\bigl(\mathbf{Grp}(F_n, \Colim_j D_j)
-          \rightrightarrows \mathbf{Grp}(F_m, \Colim_j D_j)\bigr) \\
-    &\cong \mathrm{Eq}\bigl(\Colim_j \mathbf{Grp}(F_n, D_j)
-          \rightrightarrows \Colim_j \mathbf{Grp}(F_m, D_j)\bigr) \\
-    &\cong \Colim_j \mathrm{Eq}\bigl(\mathbf{Grp}(F_n, D_j)
+\mathbf{Grp}\bigl(G,\; &\operatorname{colim}_j D_j\bigr) \\
+    &\cong \mathrm{Eq}\bigl(\mathbf{Grp}(F_n, \operatorname{colim}_j D_j)
+          \rightrightarrows \mathbf{Grp}(F_m, \operatorname{colim}_j D_j)\bigr) \\
+    &\cong \mathrm{Eq}\bigl(\operatorname{colim}_j \mathbf{Grp}(F_n, D_j)
+          \rightrightarrows \operatorname{colim}_j \mathbf{Grp}(F_m, D_j)\bigr) \\
+    &\cong \operatorname{colim}_j \mathrm{Eq}\bigl(\mathbf{Grp}(F_n, D_j)
           \rightrightarrows \mathbf{Grp}(F_m, D_j)\bigr) \\
-    &\cong \Colim_j \mathbf{Grp}(G, D_j).
+    &\cong \operatorname{colim}_j \mathbf{Grp}(G, D_j).
 \end{aligned}
 $$
 
@@ -5628,18 +5628,18 @@ $$
 
 *方向二（$\Rightarrow$）：若 $G$ 是 $\aleph_0$-可表示对象，则 $G$ 有限生成且有限关系。*
 
-1. *$G$ 有限生成*：令 $\mathcal{I}$ 为 $G$ 的全体有限生成子群按包含关系构成的有向偏序集（非空因 $\{1\} \in \mathcal{I}$；对 $H_1, H_2 \in \mathcal{I}$ 有 $\langle H_1 \cup H_2 \rangle \in \mathcal{I}$）。因 $U$ 创造过滤余极限且任意 $g \in G$ 属 $\langle g \rangle \in \mathcal{I}$，故 $G = \Colim_{H \in \mathcal{I}} H$。由 $G$ 的 $\aleph_0$-可表示性，
+1. *$G$ 有限生成*：令 $\mathcal{I}$ 为 $G$ 的全体有限生成子群按包含关系构成的有向偏序集（非空因 $\{1\} \in \mathcal{I}$；对 $H_1, H_2 \in \mathcal{I}$ 有 $\langle H_1 \cup H_2 \rangle \in \mathcal{I}$）。因 $U$ 创造过滤余极限且任意 $g \in G$ 属 $\langle g \rangle \in \mathcal{I}$，故 $G = \operatorname{colim}_{H \in \mathcal{I}} H$。由 $G$ 的 $\aleph_0$-可表示性，
   
 $$
-\mathbf{Grp}(G, G) \cong \Colim_{H \in \mathcal{I}} \mathbf{Grp}(G, H),
+\mathbf{Grp}(G, G) \cong \operatorname{colim}_{H \in \mathcal{I}} \mathbf{Grp}(G, H),
 $$
 
-  于是 $\id_G$ 必穿过某个包含 $\iota_H \colon H \hookrightarrow G$ 分解，即存在 $s \colon G \to H$ 使 $\iota_H \circ s = \id_G$。从而 $\iota_H$ 满射，$G = H$ 有限生成！
+  于是 $\mathrm{id}_G$ 必穿过某个包含 $\iota_H \colon H \hookrightarrow G$ 分解，即存在 $s \colon G \to H$ 使 $\iota_H \circ s = \mathrm{id}_G$。从而 $\iota_H$ 满射，$G = H$ 有限生成！
 2. *$G$ 有限关系*：取有限生成集 $\{g_1, \dots, g_n\}$ 及满同态 $\pi \colon F_n \twoheadrightarrow G$（$x_k \mapsto g_k$），记正规子群 $N \coloneqq \operatorname{ker}(\pi)$，故 $G \cong F_n / N$。令 $\mathcal{K}$ 为 $N$ 的全体**有限子集** $R \subseteq N$ 按包含构成的有向偏序集；对每个 $R \in \mathcal{K}$，记其在 $F_n$ 中的正规闭包为 $N_R \coloneqq \langle\!\langle R \rangle\!\rangle_{F_n}$，商群为 $G_R \coloneqq F_n / N_R$，并配典范满同态 $\pi_R \colon F_n \twoheadrightarrow G_R$、$q_{R, R'} \colon G_R \twoheadrightarrow G_{R'}$（$R \subseteq R'$）及 $q_R \colon G_R \twoheadrightarrow F_n / N \cong G$。
 
-  先验证 $\Colim_{R \in \mathcal{K}} G_R \cong G$：诱导同态 $\psi \colon \Colim_R G_R \to G$ 显然满射；若 $w_1 N_{R_1}$ 与 $w_2 N_{R_2}$ 映为 $G$ 中同元，则 $w_1^{-1} w_2 \in N$，取有限集 $R \coloneqq R_1 \cup R_2 \cup \{w_1^{-1} w_2\} \in \mathcal{K}$ 即有 $w_1 N_R = w_2 N_R$，故二者在过滤余极限中相等，即 $\psi$ 单射，从而 $\psi$ 为群同构。
+  先验证 $\operatorname{colim}_{R \in \mathcal{K}} G_R \cong G$：诱导同态 $\psi \colon \operatorname{colim}_R G_R \to G$ 显然满射；若 $w_1 N_{R_1}$ 与 $w_2 N_{R_2}$ 映为 $G$ 中同元，则 $w_1^{-1} w_2 \in N$，取有限集 $R \coloneqq R_1 \cup R_2 \cup \{w_1^{-1} w_2\} \in \mathcal{K}$ 即有 $w_1 N_R = w_2 N_R$，故二者在过滤余极限中相等，即 $\psi$ 单射，从而 $\psi$ 为群同构。
 
-  再由 $G$ 的 $\aleph_0$-可表示性，$\id_G \in \mathbf{Grp}(G, \Colim_R G_R) \cong \Colim_R \mathbf{Grp}(G, G_R)$ 必穿过某个有限子集 $R_0 \in \mathcal{K}$ 分解：存在同态 $\sigma \colon G \to G_{R_0}$ 满足 $q_{R_0} \circ \sigma = \id_G$。对每个生成元 $x_k$（$1 \le k \le n$），在 $F_n$ 中选取代表字 $w_k$ 使 $\sigma(\pi(x_k)) = \pi_{R_0}(w_k)$；则
+  再由 $G$ 的 $\aleph_0$-可表示性，$\mathrm{id}_G \in \mathbf{Grp}(G, \operatorname{colim}_R G_R) \cong \operatorname{colim}_R \mathbf{Grp}(G, G_R)$ 必穿过某个有限子集 $R_0 \in \mathcal{K}$ 分解：存在同态 $\sigma \colon G \to G_{R_0}$ 满足 $q_{R_0} \circ \sigma = \mathrm{id}_G$。对每个生成元 $x_k$（$1 \le k \le n$），在 $F_n$ 中选取代表字 $w_k$ 使 $\sigma(\pi(x_k)) = \pi_{R_0}(w_k)$；则
   
 $$
 \pi(w_k) = q_{R_0}(\pi_{R_0}(w_k)) = q_{R_0}(\sigma(\pi(x_k))) = \pi(x_k),
@@ -5651,7 +5651,7 @@ $$
 R_1 \coloneqq R_0 \cup \{x_1^{-1} w_1, \dots, x_n^{-1} w_n\} \subseteq N,
 $$
 
-  并令 $\sigma_1 \coloneqq q_{R_0, R_1} \circ \sigma \colon G \to G_{R_1}$。一方面 $q_{R_1} \circ \sigma_1 = q_{R_0} \circ \sigma = \id_G$；另一方面，因 $x_k^{-1} w_k \in N_{R_1}$，对每个生成元 $\pi_{R_1}(x_k)$ 均有
+  并令 $\sigma_1 \coloneqq q_{R_0, R_1} \circ \sigma \colon G \to G_{R_1}$。一方面 $q_{R_1} \circ \sigma_1 = q_{R_0} \circ \sigma = \mathrm{id}_G$；另一方面，因 $x_k^{-1} w_k \in N_{R_1}$，对每个生成元 $\pi_{R_1}(x_k)$ 均有
   
 $$
 \begin{aligned}
@@ -5661,7 +5661,7 @@ $$
 \end{aligned}
 $$
 
-  因 $\{\pi_{R_1}(x_1), \dots, \pi_{R_1}(x_n)\}$ 生成 $G_{R_1}$，故 $\sigma_1 \circ q_{R_1} = \id_{G_{R_1}}$，从而 $q_{R_1} \colon G_{R_1} \xrightarrow{\cong} G$ 为同构！于是 $G \cong F_n / \langle\!\langle R_1 \rangle\!\rangle_{F_n}$ 恰由有限生成元 $\{x_1, \dots, x_n\}$ 与有限关系集 $R_1$ 表示。
+  因 $\{\pi_{R_1}(x_1), \dots, \pi_{R_1}(x_n)\}$ 生成 $G_{R_1}$，故 $\sigma_1 \circ q_{R_1} = \mathrm{id}_{G_{R_1}}$，从而 $q_{R_1} \colon G_{R_1} \xrightarrow{\cong} G$ 为同构！于是 $G \cong F_n / \langle\!\langle R_1 \rangle\!\rangle_{F_n}$ 恰由有限生成元 $\{x_1, \dots, x_n\}$ 与有限关系集 $R_1$ 表示。
 
 **14.6.** **（1）Haskell 算畴对称群作用、等变律与三层嫁接结合律测试：**
 
@@ -5777,7 +5777,7 @@ runTests =
 
 **（2）TypeScript 正则像分解、唯一对角提升与嵌套链过滤余极限实验：**
 
-对有限映射链 $X_n = \{0, \dots, n\}$，过渡尾映射定义为 $t_n(x) = x - 2$（$x \ge 2$）与 $t_n(x) = x$（$x < 2$）。在无穷链 $X_0 \to X_1 \to \cdots$ 中，每个 $x \in X_n$ 经 $\lfloor x/2 \rfloor$ 步必折叠至 $x \bmod 2 \in \{0, 1\}$，故过滤余极限 $\Colim_{n \in \mathbb{N}} X_n \cong \{[0], [1]\} \cong \mathbb{Z}/2\mathbb{Z}$。在有限截断 $n = 0, \dots, N$ 中，于末层 $X_N$ 附加尾折叠映射 $X_N \to X_N$ 以模拟后续无穷链：
+对有限映射链 $X_n = \{0, \dots, n\}$，过渡尾映射定义为 $t_n(x) = x - 2$（$x \ge 2$）与 $t_n(x) = x$（$x < 2$）。在无穷链 $X_0 \to X_1 \to \cdots$ 中，每个 $x \in X_n$ 经 $\lfloor x/2 \rfloor$ 步必折叠至 $x \bmod 2 \in \{0, 1\}$，故过滤余极限 $\operatorname{colim}_{n \in \mathbb{N}} X_n \cong \{[0], [1]\} \cong \mathbb{Z}/2\mathbb{Z}$。在有限截断 $n = 0, \dots, N$ 中，于末层 $X_N$ 附加尾折叠映射 $X_N \to X_N$ 以模拟后续无穷链：
 
 ```typescript
 // 直接复用第 14 章的 FinMap, imageFactorize, diagonalLift
@@ -5837,7 +5837,7 @@ const classes = filteredColimit(sizes, edges);
 // classes.length === 2: 偶数类 (9 元素) 与奇数类 (6 元素)
 ```
 
-**结果分析**：（a）`imageFactorize(f)` 将 $6 \to 5$ 分解为满射 $6 \twoheadrightarrow 3$ 与单射 $3 \hookrightarrow 5$，且 64 选 1 穷举确认 `diagonalLift` 给出的 $[2, 0, 3]$ 为唯一对角填充；（b）`filteredColimit` 将 15 个总元素精确合并为 2 个等价类（偶类 9 元、奇类 6 元），印证 $\Colim_{n} X_n \cong \mathbb{Z}/2\mathbb{Z}$。
+**结果分析**：（a）`imageFactorize(f)` 将 $6 \to 5$ 分解为满射 $6 \twoheadrightarrow 3$ 与单射 $3 \hookrightarrow 5$，且 64 选 1 穷举确认 `diagonalLift` 给出的 $[2, 0, 3]$ 为唯一对角填充；（b）`filteredColimit` 将 15 个总元素精确合并为 2 个等价类（偶类 9 元、奇类 6 元），印证 $\operatorname{colim}_{n} X_n \cong \mathbb{Z}/2\mathbb{Z}$。
 
 ## 第 15 章
 
@@ -5967,7 +5967,7 @@ $$
 
 **（2）验证 $\lambda_X \colon MX + 1 \to M(X + 1)$ 满足全部四条 Beck 分配律：**
 
-设 $(M, \eta^M, \mu^M)$ 为任意具有二元余积与终对象 $1$ 的范畴上的单子，异常单子 $E(X) = X + 1$ 配余积注入 $\mathrm{inl}_X \colon X \to X + 1$、$\mathrm{inr}_X \colon 1 \to X + 1$，态射作用 $E(f) = f + \id_1$，单位 $\eta^E_X = \mathrm{inl}_X$，乘法 $\mu^E_X = [\id_{X+1},\; \mathrm{inr}_X] \colon (X+1)+1 \to X+1$。此处在定义 15.1 中取 $S = E$、$T = M$，自然变换 $\lambda \colon EM \Rightarrow ME$ 由余配对 $\lambda_X \colon MX + 1 \to M(X+1)$ 给出：
+设 $(M, \eta^M, \mu^M)$ 为任意具有二元余积与终对象 $1$ 的范畴上的单子，异常单子 $E(X) = X + 1$ 配余积注入 $\mathrm{inl}_X \colon X \to X + 1$、$\mathrm{inr}_X \colon 1 \to X + 1$，态射作用 $E(f) = f + \mathrm{id}_1$，单位 $\eta^E_X = \mathrm{inl}_X$，乘法 $\mu^E_X = [\mathrm{id}_{X+1},\; \mathrm{inr}_X] \colon (X+1)+1 \to X+1$。此处在定义 15.1 中取 $S = E$、$T = M$，自然变换 $\lambda \colon EM \Rightarrow ME$ 由余配对 $\lambda_X \colon MX + 1 \to M(X+1)$ 给出：
 
 $$
 \lambda_X \coloneqq \bigl[M(\mathrm{inl}_X),\; \eta^M_{X+1} \circ \mathrm{inr}_X\bigr].
@@ -5975,14 +5975,14 @@ $$
 
 （在 $\mathbf{Set}$ 中即 $\lambda_X(\mathrm{inl}(m)) = M(\mathrm{inl})(m)$、$\lambda_X(\mathrm{inr}(*)) = \eta^M(\mathrm{inr}(*))$。）
 
-*自然性*：对任意 $f \colon X \to Y$，分别在 $MX$ 与 $1$ 两分量检验 $M(f + \id_1) \circ \lambda_X = \lambda_Y \circ (Mf + \id_1)$：
+*自然性*：对任意 $f \colon X \to Y$，分别在 $MX$ 与 $1$ 两分量检验 $M(f + \mathrm{id}_1) \circ \lambda_X = \lambda_Y \circ (Mf + \mathrm{id}_1)$：
 
 $$
 \begin{aligned}
-M(f + \id_1) \circ M(\mathrm{inl}_X)
+M(f + \mathrm{id}_1) \circ M(\mathrm{inl}_X)
   &= M(\mathrm{inl}_Y \circ f) = M(\mathrm{inl}_Y) \circ Mf, \\
-  M(f + \id_1) \circ \eta^M_{X+1} \circ \mathrm{inr}_X
-  &= \eta^M_{Y+1} \circ (f + \id_1) \circ \mathrm{inr}_X
+  M(f + \mathrm{id}_1) \circ \eta^M_{X+1} \circ \mathrm{inr}_X
+  &= \eta^M_{Y+1} \circ (f + \mathrm{id}_1) \circ \mathrm{inr}_X
    = \eta^M_{Y+1} \circ \mathrm{inr}_Y
 \end{aligned}
 $$
@@ -5998,9 +5998,9 @@ $$
   
 $$
 \begin{aligned}
-\lambda_X \circ (\eta^M_X + \id_1) \circ \mathrm{inl}_X
+\lambda_X \circ (\eta^M_X + \mathrm{id}_1) \circ \mathrm{inl}_X
     &= M(\mathrm{inl}_X) \circ \eta^M_X = \eta^M_{X+1} \circ \mathrm{inl}_X, \\
-    \lambda_X \circ (\eta^M_X + \id_1) \circ \mathrm{inr}_X
+    \lambda_X \circ (\eta^M_X + \mathrm{id}_1) \circ \mathrm{inr}_X
     &= \lambda_X \circ \mathrm{inr}_{MX} = \eta^M_{X+1} \circ \mathrm{inr}_X.
 \end{aligned}
 $$
@@ -6008,13 +6008,13 @@ $$
   两分量均与 $\eta^M_{X+1} = \eta^M_{EX}$ 一致。
 3. *乘法五边形 1（$M\mu^E_X \circ \lambda_{EX} \circ E\lambda_X = \lambda_X \circ \mu^E_{MX}$）*：在 $(MX + 1) + 1$ 的三个直和项（$\mathrm{inl}\circ\mathrm{inl}$、$\mathrm{inl}\circ\mathrm{inr}$、$\mathrm{inr}$）上逐项对比：
   
-- 在 $MX$ 上：左端为 $M(\mu^E_X) \circ M(\mathrm{inl}_{X+1}) \circ M(\mathrm{inl}_X) = M(\id_{X+1} \circ \mathrm{inl}_X) = M(\mathrm{inl}_X)$；右端为 $\lambda_X \circ \mathrm{inl}_{MX} = M(\mathrm{inl}_X)$。
+- 在 $MX$ 上：左端为 $M(\mu^E_X) \circ M(\mathrm{inl}_{X+1}) \circ M(\mathrm{inl}_X) = M(\mathrm{id}_{X+1} \circ \mathrm{inl}_X) = M(\mathrm{inl}_X)$；右端为 $\lambda_X \circ \mathrm{inl}_{MX} = M(\mathrm{inl}_X)$。
 - 在内层 $1$ 上：左端为
     
 $$
 \begin{aligned}
 M(\mu^E_X) &\circ M(\mathrm{inl}_{X+1}) \circ \eta^M_{X+1} \circ \mathrm{inr}_X \\
-      &= M(\id_{X+1}) \circ \eta^M_{X+1} \circ \mathrm{inr}_X
+      &= M(\mathrm{id}_{X+1}) \circ \eta^M_{X+1} \circ \mathrm{inr}_X
        = \eta^M_{X+1} \circ \mathrm{inr}_X;
 \end{aligned}
 $$
@@ -6050,7 +6050,7 @@ $$
 \begin{aligned}
 \mu^M_{X+1} &\circ M(\lambda_X) \circ \eta^M_{MX+1} \circ \mathrm{inr}_{MX} \\
       &= \mu^M_{X+1} \circ \eta^M_{M(X+1)} \circ \lambda_X \circ \mathrm{inr}_{MX} \\
-      &= \id_{M(X+1)} \circ \eta^M_{X+1} \circ \mathrm{inr}_X
+      &= \mathrm{id}_{M(X+1)} \circ \eta^M_{X+1} \circ \mathrm{inr}_X
        = \eta^M_{X+1} \circ \mathrm{inr}_X;
 \end{aligned}
 $$
@@ -6061,17 +6061,17 @@ $$
 
 **15.3.** **（1）补全同构 $\mathcal{C}^{F^*} \cong \operatorname{Alg}(F)$ 的完整证明：**
 
-回忆定理 15.4：$F^* A = \mu X.\, (A + FX)$ 配初始代数结构 $[\eta_A, \mathrm{roll}_A] \colon A + F(F^* A) \xrightarrow{\cong} F^* A$；对任意 $f \colon A \to C$ 与 $\alpha \colon FC \to C$，$\mathrm{fold}(f, \alpha) \colon F^* A \to C$ 是唯一满足 $\mathrm{fold}(f, \alpha) \circ \eta_A = f$ 与 $\mathrm{fold}(f, \alpha) \circ \mathrm{roll}_A = \alpha \circ F(\mathrm{fold}(f, \alpha))$ 的态射；且 $F^*(g) = \mathrm{fold}(\eta_B \circ g, \mathrm{roll}_B)$，$\mu_A = \mathrm{fold}(\id_{F^* A}, \mathrm{roll}_A)$。
+回忆定理 15.4：$F^* A = \mu X.\, (A + FX)$ 配初始代数结构 $[\eta_A, \mathrm{roll}_A] \colon A + F(F^* A) \xrightarrow{\cong} F^* A$；对任意 $f \colon A \to C$ 与 $\alpha \colon FC \to C$，$\mathrm{fold}(f, \alpha) \colon F^* A \to C$ 是唯一满足 $\mathrm{fold}(f, \alpha) \circ \eta_A = f$ 与 $\mathrm{fold}(f, \alpha) \circ \mathrm{roll}_A = \alpha \circ F(\mathrm{fold}(f, \alpha))$ 的态射；且 $F^*(g) = \mathrm{fold}(\eta_B \circ g, \mathrm{roll}_B)$，$\mu_A = \mathrm{fold}(\mathrm{id}_{F^* A}, \mathrm{roll}_A)$。
 
 *1. 构造函子 $\Phi \colon \operatorname{Alg}(F) \to \mathcal{C}^{F^*}$。*
-对 $F$-代数 $(C, \alpha \colon FC \to C)$，令 $h_\alpha \coloneqq \mathrm{fold}(\id_C, \alpha) \colon F^* C \to C$。验证 $(C, h_\alpha) \in \mathcal{C}^{F^*}$：
+对 $F$-代数 $(C, \alpha \colon FC \to C)$，令 $h_\alpha \coloneqq \mathrm{fold}(\mathrm{id}_C, \alpha) \colon F^* C \to C$。验证 $(C, h_\alpha) \in \mathcal{C}^{F^*}$：
 
-- *单位律*：$h_\alpha \circ \eta_C = \id_C$（$\mathrm{fold}$ 定义直接给出）。
+- *单位律*：$h_\alpha \circ \eta_C = \mathrm{id}_C$（$\mathrm{fold}$ 定义直接给出）。
 - *结合律* $h_\alpha \circ \mu_C = h_\alpha \circ F^*(h_\alpha) \colon F^*(F^* C) \to C$：验证两边皆为从初始 $(F^* C + F(-))$-代数 $F^*(F^* C)$ 到 $(C, [h_\alpha, \alpha])$ 的代数态射。对左端 $L \coloneqq h_\alpha \circ \mu_C$：
   
 $$
 \begin{aligned}
-L \circ \eta_{F^* C} &= h_\alpha \circ \id_{F^* C} = h_\alpha, \\
+L \circ \eta_{F^* C} &= h_\alpha \circ \mathrm{id}_{F^* C} = h_\alpha, \\
     L \circ \mathrm{roll}_{F^* C}
     &= h_\alpha \circ \mathrm{roll}_C \circ F(\mu_C) \\
     &= \alpha \circ F(h_\alpha) \circ F(\mu_C) = \alpha \circ F(L).
@@ -6082,7 +6082,7 @@ $$
   
 $$
 \begin{aligned}
-R \circ \eta_{F^* C} &= h_\alpha \circ \eta_C \circ h_\alpha = \id_C \circ h_\alpha = h_\alpha, \\
+R \circ \eta_{F^* C} &= h_\alpha \circ \eta_C \circ h_\alpha = \mathrm{id}_C \circ h_\alpha = h_\alpha, \\
     R \circ \mathrm{roll}_{F^* C}
     &= h_\alpha \circ \mathrm{roll}_C \circ F(F^*(h_\alpha)) \\
     &= \alpha \circ F(h_\alpha) \circ F(F^*(h_\alpha)) = \alpha \circ F(R).
@@ -6118,7 +6118,7 @@ $$
 
 故 $\Psi(f)$ 为 $F$-代数态射，显然 $\Psi$ 函子。
 
-*3. 验证 $\Psi \circ \Phi = \id_{\operatorname{Alg}(F)}$ 与 $\Phi \circ \Psi = \id_{\mathcal{C}^{F^*}}$。*
+*3. 验证 $\Psi \circ \Phi = \mathrm{id}_{\operatorname{Alg}(F)}$ 与 $\Phi \circ \Psi = \mathrm{id}_{\mathcal{C}^{F^*}}$。*
 
 - 对任意 $(C, \alpha) \in \operatorname{Alg}(F)$：
   
@@ -6127,7 +6127,7 @@ $$
 \alpha_{h_\alpha}
     &= h_\alpha \circ \mathrm{roll}_C \circ F(\eta_C) \\
     &= \alpha \circ F(h_\alpha \circ \eta_C)
-     = \alpha \circ F(\id_C) = \alpha.
+     = \alpha \circ F(\mathrm{id}_C) = \alpha.
 \end{aligned}
 $$
 - 对任意 $(C, h) \in \mathcal{C}^{F^*}$：先注意到
@@ -6152,7 +6152,7 @@ h \circ \mathrm{roll}_C
 \end{aligned}
 $$
 
-  配合 $h \circ \eta_C = \id_C$，由 $F^* C$ 初始性唯一性得 $h = \mathrm{fold}(\id_C, \alpha_h) = h_{\alpha_h}$。
+  配合 $h \circ \eta_C = \mathrm{id}_C$，由 $F^* C$ 初始性唯一性得 $h = \mathrm{fold}(\mathrm{id}_C, \alpha_h) = h_{\alpha_h}$。
 - 在态射上 $\Phi$ 与 $\Psi$ 均保持底层态射 $f \colon C \to D$ 不变，故自动给出态射集间的一一双射，从而 $\mathcal{C}^{F^*} \cong \operatorname{Alg}(F)$ 为严格范畴同构！
 
 **（2）对偶构造余自由余单子 $F^\infty$ 及 Haskell 惰性流实例：**
@@ -6176,9 +6176,9 @@ $$
 
 - 函子作用：对 $g \colon A \to B$，令 $F^\infty(g) \coloneqq \mathrm{unfold}(g \circ \varepsilon_A,\; \mathrm{unroll}_A)$；
 - 余单位：即第一投影 $\varepsilon_A \colon F^\infty A \to A$；
-- 余乘法：$\delta_A \coloneqq \mathrm{unfold}(\id_{F^\infty A},\; \mathrm{unroll}_A) \colon F^\infty A \to F^\infty(F^\infty A)$，唯一刻画为 $\varepsilon_{F^\infty A} \circ \delta_A = \id_{F^\infty A}$ 与 $\mathrm{unroll}_{F^\infty A} \circ \delta_A = F(\delta_A) \circ \mathrm{unroll}_A$。
+- 余乘法：$\delta_A \coloneqq \mathrm{unfold}(\mathrm{id}_{F^\infty A},\; \mathrm{unroll}_A) \colon F^\infty A \to F^\infty(F^\infty A)$，唯一刻画为 $\varepsilon_{F^\infty A} \circ \delta_A = \mathrm{id}_{F^\infty A}$ 与 $\mathrm{unroll}_{F^\infty A} \circ \delta_A = F(\delta_A) \circ \mathrm{unroll}_A$。
 
-由终余代数态射唯一性直接验得三条余单子公理：左余单位律 $\varepsilon_{F^\infty A} \circ \delta_A = \id_{F^\infty A}$ 显然；对右余单位律，$F^\infty(\varepsilon_A) \circ \delta_A$ 与 $\id_{F^\infty A}$ 在 $\varepsilon_A$ 与 $\mathrm{unroll}_A$ 下均给出 $\varepsilon_A$ 与 $F(-)\circ\mathrm{unroll}_A$，故相等；对余结合律，$\delta_{F^\infty A} \circ \delta_A$ 与 $F^\infty(\delta_A) \circ \delta_A$ 皆是从 $(F^\infty A, \langle \delta_A, \mathrm{unroll}_A \rangle)$ 映入终余代数 $F^\infty(F^\infty(F^\infty A))$ 的余代数态射，故严格相等！
+由终余代数态射唯一性直接验得三条余单子公理：左余单位律 $\varepsilon_{F^\infty A} \circ \delta_A = \mathrm{id}_{F^\infty A}$ 显然；对右余单位律，$F^\infty(\varepsilon_A) \circ \delta_A$ 与 $\mathrm{id}_{F^\infty A}$ 在 $\varepsilon_A$ 与 $\mathrm{unroll}_A$ 下均给出 $\varepsilon_A$ 与 $F(-)\circ\mathrm{unroll}_A$，故相等；对余结合律，$\delta_{F^\infty A} \circ \delta_A$ 与 $F^\infty(\delta_A) \circ \delta_A$ 皆是从 $(F^\infty A, \langle \delta_A, \mathrm{unroll}_A \rangle)$ 映入终余代数 $F^\infty(F^\infty(F^\infty A))$ 的余代数态射，故严格相等！
 
 *Haskell 惰性流实例（取 $F = \mathrm{Id}$）：*此时 $F^\infty(A) = \nu X.\, (A \times X)$ 即无穷流 `Stream a`，余单位 `extract` 取流首，余乘法 `duplicate` 产生所有后缀组成的流：
 
@@ -6215,9 +6215,9 @@ pairSum (x :< Id (y :< _)) = x + y
 -- takeS 4 (extend pairSum (natsFrom 1)) == [3, 5, 7, 9]
 ```
 
-**15.4.** 记 $(X, \mu, \eta, \delta, \varepsilon)$ 为对称幺半范畴中的交换 Frobenius 幺半群（定义 15.8），$(2, 2)$-蜘蛛为 $s_{2,2} \coloneqq \delta \circ \mu \colon X \otimes X \to X \otimes X$（由 Frobenius 律亦等于 $(\id_X \otimes \mu) \circ (\delta \otimes \id_X) = (\mu \otimes \id_X) \circ (\id_X \otimes \delta)$）。
+**15.4.** 记 $(X, \mu, \eta, \delta, \varepsilon)$ 为对称幺半范畴中的交换 Frobenius 幺半群（定义 15.8），$(2, 2)$-蜘蛛为 $s_{2,2} \coloneqq \delta \circ \mu \colon X \otimes X \to X \otimes X$（由 Frobenius 律亦等于 $(\mathrm{id}_X \otimes \mu) \circ (\delta \otimes \mathrm{id}_X) = (\mu \otimes \mathrm{id}_X) \circ (\mathrm{id}_X \otimes \delta)$）。
 
-**（1）含特殊律 $\mu \circ \delta = \id_X$ 时证明 $s_{2,2} \circ s_{2,2} = s_{2,2}$：**
+**（1）含特殊律 $\mu \circ \delta = \mathrm{id}_X$ 时证明 $s_{2,2} \circ s_{2,2} = s_{2,2}$：**
 按定义 15.8 与态射复合结合律直接计算：
 
 $$
@@ -6227,14 +6227,14 @@ s_{2,2} \circ s_{2,2}
      && \text{（$s_{2,2}$ 定义）} \\
   &= \delta \circ (\mu \circ \delta) \circ \mu
      && \text{（复合结合律）} \\
-  &= \delta \circ \id_X \circ \mu
-     && \text{（特殊律 $\mu \circ \delta = \id_X$）} \\
+  &= \delta \circ \mathrm{id}_X \circ \mu
+     && \text{（特殊律 $\mu \circ \delta = \mathrm{id}_X$）} \\
   &= \delta \circ \mu = s_{2,2}.
      && \text{（单位态射与定义）}
 \end{aligned}
 $$
 
-若从 Frobenius 等价形式出发（例如 $s_{2,2} = (\id_X \otimes \mu) \circ (\delta \otimes \id_X)$），只需先以 Frobenius 律将其化为 $\delta \circ \mu$ 再应用上式；即使两根中间导线发生对称交叉 $\gamma$，由交换律 $\mu \circ \gamma = \mu$ 同样有
+若从 Frobenius 等价形式出发（例如 $s_{2,2} = (\mathrm{id}_X \otimes \mu) \circ (\delta \otimes \mathrm{id}_X)$），只需先以 Frobenius 律将其化为 $\delta \circ \mu$ 再应用上式；即使两根中间导线发生对称交叉 $\gamma$，由交换律 $\mu \circ \gamma = \mu$ 同样有
 
 $$
 \begin{aligned}
@@ -6244,11 +6244,11 @@ s_{2,2} \circ \gamma \circ s_{2,2}
 \end{aligned}
 $$
 
-（附注：若两只 $s_{2,2}$ 仅沿**单根**导线相连，即 $(\id_X \otimes s_{2,2}) \circ (s_{2,2} \otimes \id_X)$，则无需特殊律，仅靠双函子互换律、Frobenius 律与（余）结合律即可融合成 $s_{3,3} = ((\id_X \otimes \delta) \circ \delta) \circ (\mu \circ (\mu \otimes \id_X))$。）
+（附注：若两只 $s_{2,2}$ 仅沿**单根**导线相连，即 $(\mathrm{id}_X \otimes s_{2,2}) \circ (s_{2,2} \otimes \mathrm{id}_X)$，则无需特殊律，仅靠双函子互换律、Frobenius 律与（余）结合律即可融合成 $s_{3,3} = ((\mathrm{id}_X \otimes \delta) \circ \delta) \circ (\mu \circ (\mu \otimes \mathrm{id}_X))$。）
 
 **（2）去掉特殊律：亏格柄 $h \coloneqq \mu \circ \delta$ 的中心性与 $s_{2,2} \circ s_{2,2}$ 的计算：**
 
-先证中心性 $h \circ \mu = \mu \circ (\id_X \otimes h) = \mu \circ (h \otimes \id_X)$：
+先证中心性 $h \circ \mu = \mu \circ (\mathrm{id}_X \otimes h) = \mu \circ (h \otimes \mathrm{id}_X)$：
 
 - *右腿中心性*：依次使用 Frobenius 律右端、乘法结合律与 $\otimes$ 双函子互换律：
   
@@ -6256,10 +6256,10 @@ $$
 \begin{aligned}
 h \circ \mu
     &= \mu \circ (\delta \circ \mu) \\
-    &= \mu \circ (\mu \otimes \id_X) \circ (\id_X \otimes \delta) \\
-    &= \mu \circ (\id_X \otimes \mu) \circ (\id_X \otimes \delta) \\
-    &= \mu \circ \bigl(\id_X \otimes (\mu \circ \delta)\bigr) \\
-    &= \mu \circ (\id_X \otimes h).
+    &= \mu \circ (\mu \otimes \mathrm{id}_X) \circ (\mathrm{id}_X \otimes \delta) \\
+    &= \mu \circ (\mathrm{id}_X \otimes \mu) \circ (\mathrm{id}_X \otimes \delta) \\
+    &= \mu \circ \bigl(\mathrm{id}_X \otimes (\mu \circ \delta)\bigr) \\
+    &= \mu \circ (\mathrm{id}_X \otimes h).
 \end{aligned}
 $$
 - *左腿中心性*：对称地使用 Frobenius 律左端、乘法结合律与互换律：
@@ -6268,10 +6268,10 @@ $$
 \begin{aligned}
 h \circ \mu
     &= \mu \circ (\delta \circ \mu) \\
-    &= \mu \circ (\id_X \otimes \mu) \circ (\delta \otimes \id_X) \\
-    &= \mu \circ (\mu \otimes \id_X) \circ (\delta \otimes \id_X) \\
-    &= \mu \circ \bigl((\mu \circ \delta) \otimes \id_X\bigr) \\
-    &= \mu \circ (h \otimes \id_X).
+    &= \mu \circ (\mathrm{id}_X \otimes \mu) \circ (\delta \otimes \mathrm{id}_X) \\
+    &= \mu \circ (\mu \otimes \mathrm{id}_X) \circ (\delta \otimes \mathrm{id}_X) \\
+    &= \mu \circ \bigl((\mu \circ \delta) \otimes \mathrm{id}_X\bigr) \\
+    &= \mu \circ (h \otimes \mathrm{id}_X).
 \end{aligned}
 $$
 
@@ -6281,10 +6281,10 @@ $$
 \begin{aligned}
 \delta \circ h
   &= (\delta \circ \mu) \circ \delta
-   = (\id_X \otimes \mu) \circ (\delta \otimes \id_X) \circ \delta \\
-  &= (\id_X \otimes \mu) \circ (\id_X \otimes \delta) \circ \delta
-   = (\id_X \otimes h) \circ \delta \\
-  &= (h \otimes \id_X) \circ \delta.
+   = (\mathrm{id}_X \otimes \mu) \circ (\delta \otimes \mathrm{id}_X) \circ \delta \\
+  &= (\mathrm{id}_X \otimes \mu) \circ (\mathrm{id}_X \otimes \delta) \circ \delta
+   = (\mathrm{id}_X \otimes h) \circ \delta \\
+  &= (h \otimes \mathrm{id}_X) \circ \delta.
 \end{aligned}
 $$
 
@@ -6295,11 +6295,11 @@ $$
 s_{2,2} \circ s_{2,2}
   &= \delta \circ (\mu \circ \delta) \circ \mu
    = \delta \circ h \circ \mu \\
-  &= \delta \circ \mu \circ (h \otimes \id_X)
-   = s_{2,2} \circ (h \otimes \id_X) \\
-  &= s_{2,2} \circ (\id_X \otimes h)
-   = (h \otimes \id_X) \circ s_{2,2} \\
-  &= (\id_X \otimes h) \circ s_{2,2}.
+  &= \delta \circ \mu \circ (h \otimes \mathrm{id}_X)
+   = s_{2,2} \circ (h \otimes \mathrm{id}_X) \\
+  &= s_{2,2} \circ (\mathrm{id}_X \otimes h)
+   = (h \otimes \mathrm{id}_X) \circ s_{2,2} \\
+  &= (\mathrm{id}_X \otimes h) \circ s_{2,2}.
 \end{aligned}
 $$
 
@@ -6320,7 +6320,7 @@ $$
 对每个 $i \in p(1)$ 应用米田引理，自然变换 $\varphi^{(i)} \colon \mathbf{Set}(p[i], -) \Rightarrow q$ 与元素
 
 $$
-\varphi^{(i)}_{p[i]}(\id_{p[i]}) \in q(p[i]) = \sum_{j \in q(1)} \mathbf{Set}(q[j], p[i])
+\varphi^{(i)}_{p[i]}(\mathrm{id}_{p[i]}) \in q(p[i]) = \sum_{j \in q(1)} \mathbf{Set}(q[j], p[i])
 $$
 
 一一对应。记该元素为 $(\varphi_1(i),\; \varphi^\#_i)$（其中 $\varphi_1(i) \in q(1)$，$\varphi^\#_i \colon q[\varphi_1(i)] \to p[i]$），对所有 $i \in p(1)$ 取积即得双射
@@ -6352,7 +6352,7 @@ $$
 \end{aligned}
 $$
 
-取 $X = p[i]$ 与 $\alpha = \id_{p[i]}$ 读出对应的依值透镜：
+取 $X = p[i]$ 与 $\alpha = \mathrm{id}_{p[i]}$ 读出对应的依值透镜：
 
 $$
 \begin{aligned}
@@ -6361,7 +6361,7 @@ $$
 \end{aligned}
 $$
 
-与依值透镜复合公式完全一致（恒等自然变换 $\id_p$ 对应 $(\id_{p(1)},\; \{\id_{p[i]}\})$）。
+与依值透镜复合公式完全一致（恒等自然变换 $\mathrm{id}_p$ 对应 $(\mathrm{id}_{p(1)},\; \{\mathrm{id}_{p[i]}\})$）。
 
 **（2）Ahman–Uustalu 定理：$(\mathbf{Poly}, \triangleleft, y)$ 中余幺半群 $\equiv$ 小范畴。**
 
@@ -6384,25 +6384,25 @@ $$
 2. *余单位 $\varepsilon \colon c \to y$*：位置映射 $\varepsilon_1 \colon c(1) \to \{*\}$ 平凡唯一；反向映射 $\varepsilon^\#_i \colon \{*\} \to c[i]$ 为每个对象 $i \in c(1)$ 指定一条方向（恒等态射）
   
 $$
-\id_i \coloneqq \varepsilon^\#_i(*) \in c[i].
+\mathrm{id}_i \coloneqq \varepsilon^\#_i(*) \in c[i].
 $$
-3. *余乘法 $\delta \colon c \to c \triangleleft c$*：位置映射 $\delta_1(i) = \bigl(\delta^{(0)}(i),\; \cod_i\bigr)$ 给出对象 $\delta^{(0)}(i) \in c(1)$ 及映射 $\cod_i \colon c[\delta^{(0)}(i)] \to c(1)$；反向映射为
+3. *余乘法 $\delta \colon c \to c \triangleleft c$*：位置映射 $\delta_1(i) = \bigl(\delta^{(0)}(i),\; \operatorname{cod}_i\bigr)$ 给出对象 $\delta^{(0)}(i) \in c(1)$ 及映射 $\operatorname{cod}_i \colon c[\delta^{(0)}(i)] \to c(1)$；反向映射为
   
 $$
-\delta^\#_i \colon \sum_{f \in c[\delta^{(0)}(i)]} c[\cod_i(f)] \longrightarrow c[i].
+\delta^\#_i \colon \sum_{f \in c[\delta^{(0)}(i)]} c[\operatorname{cod}_i(f)] \longrightarrow c[i].
 $$
-4. *右余单位律 $(\id_c \triangleleft \varepsilon) \circ \delta = \rho_c^{-1} \colon c \to c \triangleleft y$*（认同 $c \triangleleft y \cong c$ 经 $(i, !_i) \leftrightarrow i$ 与 $(f, *) \leftrightarrow f$）：
+4. *右余单位律 $(\mathrm{id}_c \triangleleft \varepsilon) \circ \delta = \rho_c^{-1} \colon c \to c \triangleleft y$*（认同 $c \triangleleft y \cong c$ 经 $(i, !_i) \leftrightarrow i$ 与 $(f, *) \leftrightarrow f$）：
   
-- *位置分量*：$(\id_c \triangleleft \varepsilon)_1\bigl(\delta^{(0)}(i), \cod_i\bigr) = (\delta^{(0)}(i), !)$ 必须等于 $(i, !)$，故对一切 $i \in c(1)$ 必有
+- *位置分量*：$(\mathrm{id}_c \triangleleft \varepsilon)_1\bigl(\delta^{(0)}(i), \operatorname{cod}_i\bigr) = (\delta^{(0)}(i), !)$ 必须等于 $(i, !)$，故对一切 $i \in c(1)$ 必有
     
 $$
 \delta^{(0)}(i) = i!
 $$
 
-    于是 $\cod_i \colon c[i] \to c(1)$ 为每条 $f \in c[i]$ 赋予**余域** $\operatorname{cod}(f) \coloneqq \cod_i(f)$。据此定义态射集
+    于是 $\operatorname{cod}_i \colon c[i] \to c(1)$ 为每条 $f \in c[i]$ 赋予**余域** $\operatorname{cod}(f) \coloneqq \operatorname{cod}_i(f)$。据此定义态射集
     
 $$
-\mathcal{C}(i, j) \coloneqq \{f \in c[i] \mid \cod_i(f) = j\},
+\mathcal{C}(i, j) \coloneqq \{f \in c[i] \mid \operatorname{cod}_i(f) = j\},
 $$
 
     而 $\delta^\#_i$ 恰在任意可复合对 $(f \in \mathcal{C}(i, j),\; g \in \mathcal{C}(j, k))$ 上定义复合态射 $g \circ f \coloneqq \delta^\#_i(f, g) \in c[i]$！
@@ -6410,44 +6410,44 @@ $$
     
 $$
 \begin{aligned}
-\bigl((\id_c \triangleleft \varepsilon) \circ \delta\bigr)^\#_i(f)
-      &= \delta^\#_i\bigl(f,\; \varepsilon^\#_{\cod_i(f)}(*)\bigr) \\
-      &= \id_{\operatorname{cod}(f)} \circ f,
+\bigl((\mathrm{id}_c \triangleleft \varepsilon) \circ \delta\bigr)^\#_i(f)
+      &= \delta^\#_i\bigl(f,\; \varepsilon^\#_{\operatorname{cod}_i(f)}(*)\bigr) \\
+      &= \mathrm{id}_{\operatorname{cod}(f)} \circ f,
 \end{aligned}
 $$
 
-    与 $\mathrm{id}^\#_i(f) = f$ 相等，恰为**左单位律** $\id_{\operatorname{cod}(f)} \circ f = f$。
-5. *左余单位律 $(\varepsilon \triangleleft \id_c) \circ \delta = \lambda_c^{-1} \colon c \to y \triangleleft c$*（认同 $y \triangleleft c \cong c$ 经 $(*, * \mapsto i) \leftrightarrow i$ 与 $(*, g) \leftrightarrow g$）：
+    与 $\mathrm{id}^\#_i(f) = f$ 相等，恰为**左单位律** $\mathrm{id}_{\operatorname{cod}(f)} \circ f = f$。
+5. *左余单位律 $(\varepsilon \triangleleft \mathrm{id}_c) \circ \delta = \lambda_c^{-1} \colon c \to y \triangleleft c$*（认同 $y \triangleleft c \cong c$ 经 $(*, * \mapsto i) \leftrightarrow i$ 与 $(*, g) \leftrightarrow g$）：
   
-- *位置分量*：$(\varepsilon \triangleleft \id_c)_1(i, \cod_i) = (*,\; * \mapsto \cod_i(\varepsilon^\#_i(*)))$ 等于 $(*,\; * \mapsto i)$，恰给出
+- *位置分量*：$(\varepsilon \triangleleft \mathrm{id}_c)_1(i, \operatorname{cod}_i) = (*,\; * \mapsto \operatorname{cod}_i(\varepsilon^\#_i(*)))$ 等于 $(*,\; * \mapsto i)$，恰给出
     
 $$
-\operatorname{cod}(\id_i) = i, \qquad \text{即 } \id_i \in \mathcal{C}(i, i)!
+\operatorname{cod}(\mathrm{id}_i) = i, \qquad \text{即 } \mathrm{id}_i \in \mathcal{C}(i, i)!
 $$
 - *方向分量*：对 $g \in c[i]$，
     
 $$
 \begin{aligned}
-\bigl((\varepsilon \triangleleft \id_c) \circ \delta\bigr)^\#_i(g)
+\bigl((\varepsilon \triangleleft \mathrm{id}_c) \circ \delta\bigr)^\#_i(g)
       &= \delta^\#_i\bigl(\varepsilon^\#_i(*),\; g\bigr) \\
-      &= g \circ \id_i = g,
+      &= g \circ \mathrm{id}_i = g,
 \end{aligned}
 $$
 
-    恰为**右单位律** $g \circ \id_i = g$。
-6. *余结合律 $(\delta \triangleleft \id_c) \circ \delta = (\id_c \triangleleft \delta) \circ \delta \colon c \to c \triangleleft c \triangleleft c$*（经典范结合子认同 $((c \triangleleft c) \triangleleft c)(1) \cong (c \triangleleft (c \triangleleft c))(1)$，对应柯里化 $\beta(f, g) = \beta_f(g)$ 与 $((f, g), h) \leftrightarrow (f, (g, h))$）：
+    恰为**右单位律** $g \circ \mathrm{id}_i = g$。
+6. *余结合律 $(\delta \triangleleft \mathrm{id}_c) \circ \delta = (\mathrm{id}_c \triangleleft \delta) \circ \delta \colon c \to c \triangleleft c \triangleleft c$*（经典范结合子认同 $((c \triangleleft c) \triangleleft c)(1) \cong (c \triangleleft (c \triangleleft c))(1)$，对应柯里化 $\beta(f, g) = \beta_f(g)$ 与 $((f, g), h) \leftrightarrow (f, (g, h))$）：
   
 - *位置分量*：左端为
     
 $$
 \begin{aligned}
-(\delta \triangleleft \id_c)_1(i, \cod_i)
-      = \bigl(&(i, \cod_i), \\
-        &(f, g) \mapsto \cod_i(\delta^\#_i(f, g))\bigr),
+(\delta \triangleleft \mathrm{id}_c)_1(i, \operatorname{cod}_i)
+      = \bigl(&(i, \operatorname{cod}_i), \\
+        &(f, g) \mapsto \operatorname{cod}_i(\delta^\#_i(f, g))\bigr),
 \end{aligned}
 $$
 
-    右端经结合子对应 $\bigl((i, \cod_i),\; (f, g) \mapsto \cod_{\cod_i(f)}(g)\bigr)$。二者相等恰等价于**复合态射的余域匹配律**：
+    右端经结合子对应 $\bigl((i, \operatorname{cod}_i),\; (f, g) \mapsto \operatorname{cod}_{\operatorname{cod}_i(f)}(g)\bigr)$。二者相等恰等价于**复合态射的余域匹配律**：
     
 $$
 \operatorname{cod}(g \circ f) = \operatorname{cod}(g) \quad (\text{即 } g \circ f \in \mathcal{C}(i, k))!
@@ -6456,7 +6456,7 @@ $$
     
 $$
 \begin{aligned}
-\bigl((\delta \triangleleft \id_c) \circ \delta\bigr)^\#_i\bigl((f, g), h\bigr)
+\bigl((\delta \triangleleft \mathrm{id}_c) \circ \delta\bigr)^\#_i\bigl((f, g), h\bigr)
       &= \delta^\#_i\bigl(\delta^\#_i(f, g),\; h\bigr) \\
       &= h \circ (g \circ f);
 \end{aligned}
@@ -6466,7 +6466,7 @@ $$
     
 $$
 \begin{aligned}
-\bigl((\id_c \triangleleft \delta) \circ \delta\bigr)^\#_i\bigl(f, (g, h)\bigr)
+\bigl((\mathrm{id}_c \triangleleft \delta) \circ \delta\bigr)^\#_i\bigl(f, (g, h)\bigr)
       &= \delta^\#_i\bigl(f,\; \delta^\#_{\operatorname{cod}(f)}(g, h)\bigr) \\
       &= (h \circ g) \circ f.
 \end{aligned}
@@ -6474,7 +6474,7 @@ $$
 
     二者相等恰等价于**复合结合律** $h \circ (g \circ f) = (h \circ g) \circ f$！
 
-反之，给定任意小范畴 $\mathcal{C}$，令 $c_{\mathcal{C}}(y) \coloneqq \sum_{i \in \operatorname{Ob}(\mathcal{C})} y^{\coprod_j \mathcal{C}(i, j)}$、$\varepsilon^\#_i(*) = \id_i$、$\delta_1(i) = (i, \operatorname{cod})$ 与 $\delta^\#_i(f, g) = g \circ f$，将上述所有推导逆向阅读即得 $(\mathbf{Poly}, \triangleleft, y)$ 中的余幺半群。这一对应是严格双射，证毕！（进一步地，$\mathbf{Poly}$ 中的余幺半群同态精确对应小范畴间的**余函子（cofunctors）**。）
+反之，给定任意小范畴 $\mathcal{C}$，令 $c_{\mathcal{C}}(y) \coloneqq \sum_{i \in \operatorname{Ob}(\mathcal{C})} y^{\coprod_j \mathcal{C}(i, j)}$、$\varepsilon^\#_i(*) = \mathrm{id}_i$、$\delta_1(i) = (i, \operatorname{cod})$ 与 $\delta^\#_i(f, g) = g \circ f$，将上述所有推导逆向阅读即得 $(\mathbf{Poly}, \triangleleft, y)$ 中的余幺半群。这一对应是严格双射，证毕！（进一步地，$\mathbf{Poly}$ 中的余幺半群同态精确对应小范畴间的**余函子（cofunctors）**。）
 
 **15.6.** **（1）Haskell 代数效应签名余积 `StateF s :+: LogF :+: AbortF e` 与双处理器实验：**
 
@@ -6633,23 +6633,23 @@ $$
 
 因 $\varphi$ 可逆，该方程在 $\mathcal{F}$ 中存在唯一解 $\theta = \varphi^{-1} \circ \psi : Z \to X$。于是 $(v, \varphi^{-1} \circ \psi)$ 是唯一位于 $v$ 之上且满足复合条件的态射，故 $(u, \varphi)$ 为 $\pi_1$-笛卡尔态射。
 
-*必要性（$\Rightarrow$）*：设 $(u, \varphi) : (I, X) \to (J, Y)$ 是 $\pi_1$-笛卡尔态射。首先取测试态射 $(u, \id_Y) : (I, Y) \to (J, Y)$ 与 $v = \id_I$（满足 $u \circ \id_I = u$），由笛卡尔性存在唯一位于 $\id_I$ 之上的态射 $(\id_I, \theta) : (I, Y) \to (I, X)$ 使 $(u, \varphi) \circ (\id_I, \theta) = (u, \id_Y)$，比较第二分量即得
+*必要性（$\Rightarrow$）*：设 $(u, \varphi) : (I, X) \to (J, Y)$ 是 $\pi_1$-笛卡尔态射。首先取测试态射 $(u, \mathrm{id}_Y) : (I, Y) \to (J, Y)$ 与 $v = \mathrm{id}_I$（满足 $u \circ \mathrm{id}_I = u$），由笛卡尔性存在唯一位于 $\mathrm{id}_I$ 之上的态射 $(\mathrm{id}_I, \theta) : (I, Y) \to (I, X)$ 使 $(u, \varphi) \circ (\mathrm{id}_I, \theta) = (u, \mathrm{id}_Y)$，比较第二分量即得
 
 $$
-\varphi \circ \theta = \id_Y.
+\varphi \circ \theta = \mathrm{id}_Y.
 $$
 
-其次取测试态射 $(u, \varphi) : (I, X) \to (J, Y)$ 与 $v = \id_I$。注意到位于 $\id_I$ 之上的两条态射 $(\id_I, \theta \circ \varphi)$ 与 $(\id_I, \id_X)$ 均满足
+其次取测试态射 $(u, \varphi) : (I, X) \to (J, Y)$ 与 $v = \mathrm{id}_I$。注意到位于 $\mathrm{id}_I$ 之上的两条态射 $(\mathrm{id}_I, \theta \circ \varphi)$ 与 $(\mathrm{id}_I, \mathrm{id}_X)$ 均满足
 
 $$
 \begin{aligned}
-(u, \varphi) \circ (\id_I, \theta \circ \varphi)
+(u, \varphi) \circ (\mathrm{id}_I, \theta \circ \varphi)
   &= (u,\; (\varphi \circ \theta) \circ \varphi) \\
-  &= (u, \varphi) = (u, \varphi) \circ (\id_I, \id_X).
+  &= (u, \varphi) = (u, \varphi) \circ (\mathrm{id}_I, \mathrm{id}_X).
 \end{aligned}
 $$
 
-由笛卡尔提升因子分解的唯一性立得 $\theta \circ \varphi = \id_X$。故 $\varphi$ 在 $\mathcal{F}$ 中同构（也可直接利用命题 16.2(1)，将 $(u, \varphi)$ 与笛卡尔提升 $(u, \id_Y)$ 比较得竖直同构 $(\id_I, \varphi)$）。
+由笛卡尔提升因子分解的唯一性立得 $\theta \circ \varphi = \mathrm{id}_X$。故 $\varphi$ 在 $\mathcal{F}$ 中同构（也可直接利用命题 16.2(1)，将 $(u, \varphi)$ 与笛卡尔提升 $(u, \mathrm{id}_Y)$ 比较得竖直同构 $(\mathrm{id}_I, \varphi)$）。
 
 **2. 余笛卡尔态射的完整刻画。**
 按定义 16.1(4)，$(u, \varphi) : (I, X) \to (J, Y)$ 是 $\pi_1$-余笛卡尔态射，当且仅当 $(u^{\mathrm{op}}, \varphi^{\mathrm{op}})$ 是对偶投影
@@ -6667,13 +6667,13 @@ $$
 - **分裂纤维化**：对每个 $u : I \to J$ 与 $(J, Y) \in \mathcal{B} \times \mathcal{F}$，选定重索引对象 $u^*(J, Y) := (I, Y)$ 与提升
   
 $$
-\tilde{u}_{(J, Y)} := (u, \id_Y) : (I, Y) \to (J, Y).
+\tilde{u}_{(J, Y)} := (u, \mathrm{id}_Y) : (I, Y) \to (J, Y).
 $$
 
-  因 $\id_Y$ 是同构，由第 1 步知 $\tilde{u}_{(J, Y)}$ 为笛卡尔提升。检验定义 16.1(3) 的严格分裂律：
+  因 $\mathrm{id}_Y$ 是同构，由第 1 步知 $\tilde{u}_{(J, Y)}$ 为笛卡尔提升。检验定义 16.1(3) 的严格分裂律：
   
 $$
-\widetilde{\id_J}_{(J, Y)} = (\id_J, \id_Y) = \id_{(J, Y)},
+\widetilde{\mathrm{id}_J}_{(J, Y)} = (\mathrm{id}_J, \mathrm{id}_Y) = \mathrm{id}_{(J, Y)},
 $$
 
   且对任意 $I \xrightarrow{u} J \xrightarrow{v} K$ 与 $(K, Z)$，有 $v^*(K, Z) = (J, Z)$，从而
@@ -6681,25 +6681,25 @@ $$
 $$
 \begin{aligned}
 \tilde{v}_{(K, Z)} \circ \tilde{u}_{v^*(K, Z)}
-    &= (v, \id_Z) \circ (u, \id_Z) \\
-    &= (v \circ u, \id_Z) = \widetilde{v \circ u}_{(K, Z)}.
+    &= (v, \mathrm{id}_Z) \circ (u, \mathrm{id}_Z) \\
+    &= (v \circ u, \mathrm{id}_Z) = \widetilde{v \circ u}_{(K, Z)}.
 \end{aligned}
 $$
 
-  故 $\pi_1$ 是分裂纤维化（对应常值严格索引范畴 $I \mapsto \mathcal{F},\; u^* = \id_{\mathcal{F}}$）。
+  故 $\pi_1$ 是分裂纤维化（对应常值严格索引范畴 $I \mapsto \mathcal{F},\; u^* = \mathrm{id}_{\mathcal{F}}$）。
 - **分裂余纤维化**：对每个 $u : I \to J$ 与 $(I, X)$，选定前推对象 $u_!(I, X) := (J, X)$ 与余笛卡尔提升
   
 $$
-\hat{u}_{(I, X)} := (u, \id_X) : (I, X) \to (J, X).
+\hat{u}_{(I, X)} := (u, \mathrm{id}_X) : (I, X) \to (J, X).
 $$
 
-  由第 2 步知其确为余笛卡尔提升，且严格满足 $\widehat{\id_I}_{(I, X)} = \id_{(I, X)}$ 以及
+  由第 2 步知其确为余笛卡尔提升，且严格满足 $\widehat{\mathrm{id}_I}_{(I, X)} = \mathrm{id}_{(I, X)}$ 以及
   
 $$
 \begin{aligned}
 \hat{v}_{u_!(I, X)} \circ \hat{u}_{(I, X)}
-    &= (v, \id_X) \circ (u, \id_X) \\
-    &= (v \circ u, \id_X) = \widehat{v \circ u}_{(I, X)}.
+    &= (v, \mathrm{id}_X) \circ (u, \mathrm{id}_X) \\
+    &= (v \circ u, \mathrm{id}_X) = \widehat{v \circ u}_{(I, X)}.
 \end{aligned}
 $$
 
@@ -6777,22 +6777,22 @@ $$
 
 **16.3.** 设 $p : \mathcal{E} \to \mathcal{B}$ 是 Grothendieck 纤维化。为每对 $(u : I \to J,\; Y \in \mathcal{E}_J)$ 选定一个笛卡尔提升 $\tilde{u}_Y : u^*(Y) \to Y$，从而得到重索引函子 $u^* : \mathcal{E}_J \to \mathcal{E}_I$（对竖直态射 $k : Y \to Y'$，$u^*(k)$ 由 $\tilde{u}_{Y'} \circ u^*(k) = k \circ \tilde{u}_Y$ 唯一确定）。
 
-先记一个核心辅助事实：对任意底态射 $u : I \to J$、$X \in \mathcal{E}_I$ 与 $Y \in \mathcal{E}_J$，记 $\Hom_u(X, Y) := \{g \in \Hom_{\mathcal{E}}(X, Y) \mid p(g) = u\}$。由 $\tilde{u}_Y$ 的笛卡尔泛性质（取底分解 $u = u \circ \id_I$），后复合 $\tilde{u}_Y$ 诱导双射
+先记一个核心辅助事实：对任意底态射 $u : I \to J$、$X \in \mathcal{E}_I$ 与 $Y \in \mathcal{E}_J$，记 $\operatorname{Hom}_u(X, Y) := \{g \in \operatorname{Hom}_{\mathcal{E}}(X, Y) \mid p(g) = u\}$。由 $\tilde{u}_Y$ 的笛卡尔泛性质（取底分解 $u = u \circ \mathrm{id}_I$），后复合 $\tilde{u}_Y$ 诱导双射
 
 $$
 \begin{aligned}
-\Phi_{X, Y} : \Hom_{\mathcal{E}_I}(X, u^*(Y)) &\xrightarrow{\;\cong\;} \Hom_u(X, Y), \\
+\Phi_{X, Y} : \operatorname{Hom}_{\mathcal{E}_I}(X, u^*(Y)) &\xrightarrow{\;\cong\;} \operatorname{Hom}_u(X, Y), \\
   \alpha &\longmapsto \tilde{u}_Y \circ \alpha.
 \end{aligned}
 $$
 
 对任意竖直态射 $k : Y \to Y'$，由 $k \circ (\tilde{u}_Y \circ \alpha) = \tilde{u}_{Y'} \circ (u^*(k) \circ \alpha)$ 知 $\Phi_{X, Y}$ 关于 $Y \in \mathcal{E}_J$ 自然。
 
-**必要性（$\Rightarrow$）**：设 $p : \mathcal{E} \to \mathcal{B}$ 是双纤维化（即同时为余纤维化）。固定 $u : I \to J$ 与 $X \in \mathcal{E}_I$，取 $u$ 在 $X$ 处的余笛卡尔提升 $c : X \to u_!(X)$（其中 $u_!(X) \in \mathcal{E}_J$，$p(c) = u$）。对任意 $Y \in \mathcal{E}_J$ 与任意 $g \in \Hom_u(X, Y)$，由于 $p(g) = u = \id_J \circ u$，由 $c$ 的余笛卡尔泛性质，存在唯一位于 $\id_J$ 之上的竖直态射 $h \in \Hom_{\mathcal{E}_J}(u_!(X), Y)$ 使 $h \circ c = g$。因此预复合 $c$ 给出关于 $Y \in \mathcal{E}_J$ 自然的双射
+**必要性（$\Rightarrow$）**：设 $p : \mathcal{E} \to \mathcal{B}$ 是双纤维化（即同时为余纤维化）。固定 $u : I \to J$ 与 $X \in \mathcal{E}_I$，取 $u$ 在 $X$ 处的余笛卡尔提升 $c : X \to u_!(X)$（其中 $u_!(X) \in \mathcal{E}_J$，$p(c) = u$）。对任意 $Y \in \mathcal{E}_J$ 与任意 $g \in \operatorname{Hom}_u(X, Y)$，由于 $p(g) = u = \mathrm{id}_J \circ u$，由 $c$ 的余笛卡尔泛性质，存在唯一位于 $\mathrm{id}_J$ 之上的竖直态射 $h \in \operatorname{Hom}_{\mathcal{E}_J}(u_!(X), Y)$ 使 $h \circ c = g$。因此预复合 $c$ 给出关于 $Y \in \mathcal{E}_J$ 自然的双射
 
 $$
 \begin{aligned}
-\Psi_{X, Y} : \Hom_{\mathcal{E}_J}(u_!(X), Y) &\xrightarrow{\;\cong\;} \Hom_u(X, Y), \\
+\Psi_{X, Y} : \operatorname{Hom}_{\mathcal{E}_J}(u_!(X), Y) &\xrightarrow{\;\cong\;} \operatorname{Hom}_u(X, Y), \\
   h &\longmapsto h \circ c.
 \end{aligned}
 $$
@@ -6800,12 +6800,12 @@ $$
 复合 $\Phi_{X, Y}^{-1} \circ \Psi_{X, Y}$ 即得关于 $Y \in \mathcal{E}_J$ 自然的双射
 
 $$
-\Hom_{\mathcal{E}_J}(u_!(X), Y) \;\cong\; \Hom_u(X, Y) \;\cong\; \Hom_{\mathcal{E}_I}(X, u^*(Y)).
+\operatorname{Hom}_{\mathcal{E}_J}(u_!(X), Y) \;\cong\; \operatorname{Hom}_u(X, Y) \;\cong\; \operatorname{Hom}_{\mathcal{E}_I}(X, u^*(Y)).
 $$
 
-即对每个 $X \in \mathcal{E}_I$，函子 $Y \mapsto \Hom_{\mathcal{E}_I}(X, u^*(Y))$ 皆由 $u_!(X) \in \mathcal{E}_J$ 表示（泛元素为 $\eta_X := \Phi_{X, u_!(X)}^{-1}(c) : X \to u^*(u_!(X))$）。由伴随的逐点可表刻画（第 6 章），$X \mapsto u_!(X)$ 唯一延拓为函子 $u_! : \mathcal{E}_I \to \mathcal{E}_J$ 且满足 $u_! \dashv u^*$。
+即对每个 $X \in \mathcal{E}_I$，函子 $Y \mapsto \operatorname{Hom}_{\mathcal{E}_I}(X, u^*(Y))$ 皆由 $u_!(X) \in \mathcal{E}_J$ 表示（泛元素为 $\eta_X := \Phi_{X, u_!(X)}^{-1}(c) : X \to u^*(u_!(X))$）。由伴随的逐点可表刻画（第 6 章），$X \mapsto u_!(X)$ 唯一延拓为函子 $u_! : \mathcal{E}_I \to \mathcal{E}_J$ 且满足 $u_! \dashv u^*$。
 
-**充分性（$\Leftarrow$）**：设对 $\mathcal{B}$ 中每个态射 $u : I \to J$，重索引函子 $u^* : \mathcal{E}_J \to \mathcal{E}_I$ 皆存在左伴随 $u_! : \mathcal{E}_I \to \mathcal{E}_J$，记其单位自然变换为 $\eta^u : \id_{\mathcal{E}_I} \Rightarrow u^* u_!$。
+**充分性（$\Leftarrow$）**：设对 $\mathcal{B}$ 中每个态射 $u : I \to J$，重索引函子 $u^* : \mathcal{E}_J \to \mathcal{E}_I$ 皆存在左伴随 $u_! : \mathcal{E}_I \to \mathcal{E}_J$，记其单位自然变换为 $\eta^u : \mathrm{id}_{\mathcal{E}_I} \Rightarrow u^* u_!$。
 
 固定 $u : I \to J$ 与 $X \in \mathcal{E}_I$，构造位于 $u$ 之上的候选态射
 
@@ -6814,7 +6814,7 @@ c := \tilde{u}_{u_!(X)} \circ \eta^u_X :
   X \xrightarrow{\;\eta^u_X\;} u^*(u_!(X)) \xrightarrow{\;\tilde{u}_{u_!(X)}\;} u_!(X).
 $$
 
-显然 $p(c) = u \circ \id_I = u$。为证 $p$ 是余纤维化，必须严格验证 $c$ 是**强余笛卡尔态射**（不仅对竖直目标，而是对任意底态射 $v : J \to K$ 均满足泛性质！）：
+显然 $p(c) = u \circ \mathrm{id}_I = u$。为证 $p$ 是余纤维化，必须严格验证 $c$ 是**强余笛卡尔态射**（不仅对竖直目标，而是对任意底态射 $v : J \to K$ 均满足泛性质！）：
 
 任取 $Z \in \mathcal{E}_K$、位于 $w = p(g) : I \to K$ 之上的态射 $g : X \to Z$，以及满足 $v \circ u = w$ 的底态射 $v : J \to K$：
 
@@ -6843,7 +6843,7 @@ $$
 \tilde{v}_Z \circ \tilde{u}_{v^*(Z)} : u^*(v^*(Z)) \to Z
 $$
 
-  是位于 $v \circ u = w$ 之上的笛卡尔态射。因 $g : X \to Z$ 位于 $w = w \circ \id_I$ 之上，存在**唯一**竖直态射 $\alpha : X \to u^*(v^*(Z))$ 使
+  是位于 $v \circ u = w$ 之上的笛卡尔态射。因 $g : X \to Z$ 位于 $w = w \circ \mathrm{id}_I$ 之上，存在**唯一**竖直态射 $\alpha : X \to u^*(v^*(Z))$ 使
   
 $$
 g = \tilde{v}_Z \circ \tilde{u}_{v^*(Z)} \circ \alpha.
@@ -6862,22 +6862,22 @@ $$
 $$
 h \circ c = g \;\iff\; u^*(\bar{h}) \circ \eta^u_X = \alpha.
 $$
-5. 由伴随 $u_! \dashv u^*$ 单位 $\eta^u_X$ 的泛性质，对给定的 $\alpha \in \Hom_{\mathcal{E}_I}(X, u^*(v^*(Z)))$，存在**唯一**竖直态射 $\bar{h} \in \Hom_{\mathcal{E}_J}(u_!(X), v^*(Z))$ 使 $u^*(\bar{h}) \circ \eta^u_X = \alpha$。
+5. 由伴随 $u_! \dashv u^*$ 单位 $\eta^u_X$ 的泛性质，对给定的 $\alpha \in \operatorname{Hom}_{\mathcal{E}_I}(X, u^*(v^*(Z)))$，存在**唯一**竖直态射 $\bar{h} \in \operatorname{Hom}_{\mathcal{E}_J}(u_!(X), v^*(Z))$ 使 $u^*(\bar{h}) \circ \eta^u_X = \alpha$。
 
 综合第 1、4、5 步，存在**唯一**位于 $v$ 之上的态射 $h = \tilde{v}_Z \circ \bar{h} : u_!(X) \to Z$ 满足 $h \circ c = g$。故 $c$ 是 $u$ 在 $X$ 处的余笛卡尔提升，从而 $p$ 是余纤维化，即双纤维化。
 
-**16.4.** 按例 16.6(2)，$p : \mathcal{E} \to \mathcal{B}$ 为离散纤维化，是指 $p$ 是 Grothendieck 纤维化且对每个 $I \in \mathcal{B}$，纤维范畴 $\mathcal{E}_I = p^{-1}(I)$ 都是离散范畴（即 $\mathcal{E}$ 中仅有的竖直态射为各对象的恒等态射 $\id_X$）。
+**16.4.** 按例 16.6(2)，$p : \mathcal{E} \to \mathcal{B}$ 为离散纤维化，是指 $p$ 是 Grothendieck 纤维化且对每个 $I \in \mathcal{B}$，纤维范畴 $\mathcal{E}_I = p^{-1}(I)$ 都是离散范畴（即 $\mathcal{E}$ 中仅有的竖直态射为各对象的恒等态射 $\mathrm{id}_X$）。
 
 **（1）证明 $\mathcal{E}$ 中的每个态射都是笛卡尔态射。**
-任取 $\mathcal{E}$ 中态射 $f : X \to Y$，记 $u := p(f) : I \to J$（其中 $I = p(X)$，$J = p(Y)$）。因 $p$ 为纤维化，存在 $u : I \to J$ 在 $Y$ 处的笛卡尔提升 $f' : X' \to Y$（其中 $X' \in \mathcal{E}_I$，$p(f') = u$）。因为 $p(f) = u = u \circ \id_I$，由 $f'$ 的笛卡尔性，存在唯一竖直态射 $h : X \to X'$（$p(h) = \id_I$）使 $f' \circ h = f$。由于纤维 $\mathcal{E}_I$ 是离散范畴，其中唯一的态射是恒等态射，故必有 $X = X'$ 且 $h = \id_X$，从而
+任取 $\mathcal{E}$ 中态射 $f : X \to Y$，记 $u := p(f) : I \to J$（其中 $I = p(X)$，$J = p(Y)$）。因 $p$ 为纤维化，存在 $u : I \to J$ 在 $Y$ 处的笛卡尔提升 $f' : X' \to Y$（其中 $X' \in \mathcal{E}_I$，$p(f') = u$）。因为 $p(f) = u = u \circ \mathrm{id}_I$，由 $f'$ 的笛卡尔性，存在唯一竖直态射 $h : X \to X'$（$p(h) = \mathrm{id}_I$）使 $f' \circ h = f$。由于纤维 $\mathcal{E}_I$ 是离散范畴，其中唯一的态射是恒等态射，故必有 $X = X'$ 且 $h = \mathrm{id}_X$，从而
 
 $$
-f = f' \circ \id_X = f'.
+f = f' \circ \mathrm{id}_X = f'.
 $$
 
 因此 $f$ 本身就是笛卡尔态射！
 
-由此立刻导出离散纤维化的**严格唯一提升性质**：对任意 $Y \in \mathcal{E}$ 与底态射 $u : I \to p(Y)$，不仅存在位于 $u$ 之上、以 $Y$ 为余域的态射 $\tilde{u}_Y : u^*(Y) \to Y$，而且若 $f_1 : X_1 \to Y$ 与 $f_2 : X_2 \to Y$ 皆位于 $u$ 之上，则由上述结论两者皆为笛卡尔提升；按命题 16.2(1) 存在竖直同构 $\theta : X_1 \xrightarrow{\cong} X_2$ 使 $f_2 \circ \theta = f_1$，再由 $\mathcal{E}_I$ 离散必得 $X_1 = X_2$、$\theta = \id_{X_1}$ 与 $f_1 = f_2$。
+由此立刻导出离散纤维化的**严格唯一提升性质**：对任意 $Y \in \mathcal{E}$ 与底态射 $u : I \to p(Y)$，不仅存在位于 $u$ 之上、以 $Y$ 为余域的态射 $\tilde{u}_Y : u^*(Y) \to Y$，而且若 $f_1 : X_1 \to Y$ 与 $f_2 : X_2 \to Y$ 皆位于 $u$ 之上，则由上述结论两者皆为笛卡尔提升；按命题 16.2(1) 存在竖直同构 $\theta : X_1 \xrightarrow{\cong} X_2$ 使 $f_2 \circ \theta = f_1$，再由 $\mathcal{E}_I$ 离散必得 $X_1 = X_2$、$\theta = \mathrm{id}_{X_1}$ 与 $f_1 = f_2$。
 
 **（2）证明 $\mathcal{E}$ 有终对象 $\iff$ 对应预层 $F : \mathcal{B}^{\mathrm{op}} \to \mathbf{Set}$ 可表。**
 在推论 16.11 的等价下，对应预层 $F : \mathcal{B}^{\mathrm{op}} \to \mathbf{Set}$ 定义为：
@@ -6889,45 +6889,45 @@ F(I) &:= \operatorname{Ob}(\mathcal{E}_I), \\
 \end{aligned}
 $$
 
-其中 $u^*(Y)$ 是上述严格唯一提升 $\tilde{u}_Y : u^*(Y) \to Y$ 的定义域。因提升严格唯一，故 $\id_I^*(Y) = Y$ 与 $(v \circ u)^*(Z) = u^*(v^*(Z))$ 严格成立，$F$ 确为逆变函子且 $\mathcal{E} \cong \int_{\mathcal{B}} F$。
+其中 $u^*(Y)$ 是上述严格唯一提升 $\tilde{u}_Y : u^*(Y) \to Y$ 的定义域。因提升严格唯一，故 $\mathrm{id}_I^*(Y) = Y$ 与 $(v \circ u)^*(Z) = u^*(v^*(Z))$ 严格成立，$F$ 确为逆变函子且 $\mathcal{E} \cong \int_{\mathcal{B}} F$。
 
 *必要性（$\Rightarrow$）*：设 $T \in \operatorname{Ob}(\mathcal{E})$ 是 $\mathcal{E}$ 的终对象，记 $C := p(T) \in \operatorname{Ob}(\mathcal{B})$，对每个 $X \in \mathcal{E}$ 记唯一态射为 $!_X : X \to T$。对每个 $I \in \mathcal{B}$，构造一对映射
 
 $$
 \begin{aligned}
-\varphi_I : F(I) &\to \Hom_{\mathcal{B}}(I, C), & X &\mapsto p(!_X), \\
-  \psi_I : \Hom_{\mathcal{B}}(I, C) &\to F(I), & u &\mapsto u^*(T) = F(u)(T).
+\varphi_I : F(I) &\to \operatorname{Hom}_{\mathcal{B}}(I, C), & X &\mapsto p(!_X), \\
+  \psi_I : \operatorname{Hom}_{\mathcal{B}}(I, C) &\to F(I), & u &\mapsto u^*(T) = F(u)(T).
 \end{aligned}
 $$
 
 检验 $\varphi_I$ 与 $\psi_I$ 互逆：
 
 - 对任意 $X \in F(I)$，记 $u = p(!_X) : I \to C$。则 $!_X : X \to T$ 位于 $u$ 之上且余域为 $T$，由严格唯一提升性质必有 $X = u^*(T) = \psi_I(\varphi_I(X))$；
-- 对任意 $u \in \Hom_{\mathcal{B}}(I, C)$，唯一提升 $\tilde{u}_T : u^*(T) \to T$ 是 $\mathcal{E}$ 中射向终对象 $T$ 的态射，故 $\tilde{u}_T = !_{u^*(T)}$，从而 $\varphi_I(\psi_I(u)) = p(!_{u^*(T)}) = p(\tilde{u}_T) = u$。
+- 对任意 $u \in \operatorname{Hom}_{\mathcal{B}}(I, C)$，唯一提升 $\tilde{u}_T : u^*(T) \to T$ 是 $\mathcal{E}$ 中射向终对象 $T$ 的态射，故 $\tilde{u}_T = !_{u^*(T)}$，从而 $\varphi_I(\psi_I(u)) = p(!_{u^*(T)}) = p(\tilde{u}_T) = u$。
 
-检验 $\psi$ 的自然性：对任意 $v : K \to I$ 与 $u \in \Hom_{\mathcal{B}}(I, C)$，有
+检验 $\psi$ 的自然性：对任意 $v : K \to I$ 与 $u \in \operatorname{Hom}_{\mathcal{B}}(I, C)$，有
 
 $$
 \psi_K(u \circ v) = (u \circ v)^*(T) = v^*(u^*(T)) = F(v)(\psi_I(u)).
 $$
 
-于是 $\psi : \Hom_{\mathcal{B}}(-, C) \xrightarrow{\cong} F$ 为自然同构，故 $F$ 是可表预层。
+于是 $\psi : \operatorname{Hom}_{\mathcal{B}}(-, C) \xrightarrow{\cong} F$ 为自然同构，故 $F$ 是可表预层。
 
-*充分性（$\Leftarrow$）*：设 $F$ 可表，即存在 $C \in \operatorname{Ob}(\mathcal{B})$ 与自然同构 $\theta : \Hom_{\mathcal{B}}(-, C) \xrightarrow{\cong} F$。令
+*充分性（$\Leftarrow$）*：设 $F$ 可表，即存在 $C \in \operatorname{Ob}(\mathcal{B})$ 与自然同构 $\theta : \operatorname{Hom}_{\mathcal{B}}(-, C) \xrightarrow{\cong} F$。令
 
 $$
-T := \theta_C(\id_C) \in F(C) = \operatorname{Ob}(\mathcal{E}_C).
+T := \theta_C(\mathrm{id}_C) \in F(C) = \operatorname{Ob}(\mathcal{E}_C).
 $$
 
 由 $\theta$ 的自然性（米田公式），对任意底态射 $u : I \to C$ 均有
 
 $$
-\theta_I(u) = \theta_I(\id_C \circ u) = F(u)(\theta_C(\id_C)) = u^*(T).
+\theta_I(u) = \theta_I(\mathrm{id}_C \circ u) = F(u)(\theta_C(\mathrm{id}_C)) = u^*(T).
 $$
 
 下面验证 $T$ 是 $\mathcal{E}$ 的终对象。任取 $X \in \operatorname{Ob}(\mathcal{E})$，记 $I := p(X)$，则 $X \in F(I)$：
 
-- **存在性**：因 $\theta_I : \Hom_{\mathcal{B}}(I, C) \to F(I)$ 是双射，取 $u := \theta_I^{-1}(X) : I \to C$，则 $u^*(T) = \theta_I(u) = X$，故 $u$ 在 $T$ 处的唯一提升 $\tilde{u}_T : X \to T$ 给出了从 $X$ 到 $T$ 的态射；
+- **存在性**：因 $\theta_I : \operatorname{Hom}_{\mathcal{B}}(I, C) \to F(I)$ 是双射，取 $u := \theta_I^{-1}(X) : I \to C$，则 $u^*(T) = \theta_I(u) = X$，故 $u$ 在 $T$ 处的唯一提升 $\tilde{u}_T : X \to T$ 给出了从 $X$ 到 $T$ 的态射；
 - **唯一性**：若 $g : X \to T$ 是 $\mathcal{E}$ 中任意态射，记 $v := p(g) : I \to C$。由严格唯一提升性质知 $X = v^*(T) = \theta_I(v)$ 且 $g = \tilde{v}_T$。由于 $\theta_I$ 为单射且 $\theta_I(v) = X = \theta_I(u)$，立得 $v = u$，进而 $g = \tilde{v}_T = \tilde{u}_T$。
 
 故 $T$ 是 $\mathcal{E}$ 的终对象，证毕。
@@ -7006,12 +7006,12 @@ $$
 
 $$
 \begin{aligned}
-\Hom_{\mathcal{C}/I}\bigl(p,\; \Pi_{g'}((f')^*(q))\bigr)
-  &\cong \Hom_{\mathcal{C}/I'}\bigl((g')^*(p),\; (f')^*(q)\bigr) \\
-  &\cong \Hom_{\mathcal{C}/J'}\bigl(\Sigma_{f'}((g')^*(p)),\; q\bigr) \\
-  &\cong \Hom_{\mathcal{C}/J'}\bigl(g^*(\Sigma_f(p)),\; q\bigr) \\
-  &\cong \Hom_{\mathcal{C}/J}\bigl(\Sigma_f(p),\; \Pi_g(q)\bigr) \\
-  &\cong \Hom_{\mathcal{C}/I}\bigl(p,\; f^*(\Pi_g(q))\bigr).
+\operatorname{Hom}_{\mathcal{C}/I}\bigl(p,\; \Pi_{g'}((f')^*(q))\bigr)
+  &\cong \operatorname{Hom}_{\mathcal{C}/I'}\bigl((g')^*(p),\; (f')^*(q)\bigr) \\
+  &\cong \operatorname{Hom}_{\mathcal{C}/J'}\bigl(\Sigma_{f'}((g')^*(p)),\; q\bigr) \\
+  &\cong \operatorname{Hom}_{\mathcal{C}/J'}\bigl(g^*(\Sigma_f(p)),\; q\bigr) \\
+  &\cong \operatorname{Hom}_{\mathcal{C}/J}\bigl(\Sigma_f(p),\; \Pi_g(q)\bigr) \\
+  &\cong \operatorname{Hom}_{\mathcal{C}/I}\bigl(p,\; f^*(\Pi_g(q))\bigr).
 \end{aligned}
 $$
 
@@ -7151,12 +7151,12 @@ console.log({
 
 ## 第 17 章
 
-**17.1.** 将（交换或非交换）幺半群 $(M, \cdot, 1)$ 视为单对象范畴 $\mathcal{B}M$：唯一对象记作 $\bullet$，态射集 $\Hom_{\mathcal{B}M}(\bullet, \bullet) = M$，恒等态射 $\id_\bullet = 1$，复合 $g \circ f := g \cdot f$。令待求逆态射类 $W := S \subseteq M$。
+**17.1.** 将（交换或非交换）幺半群 $(M, \cdot, 1)$ 视为单对象范畴 $\mathcal{B}M$：唯一对象记作 $\bullet$，态射集 $\operatorname{Hom}_{\mathcal{B}M}(\bullet, \bullet) = M$，恒等态射 $\mathrm{id}_\bullet = 1$，复合 $g \circ f := g \cdot f$。令待求逆态射类 $W := S \subseteq M$。
 
 **1. 右分式演算公理 (RF1)–(RF3) 的代数翻译。**
 将定义 17.2 逐条代入单对象范畴 $\mathcal{B}M$：
 
-- **(RF1)**：$W$ 含恒等态射 $\id_\bullet$ 且对复合封闭，恰好化为 $1 \in S$ 且对任意 $s_1, s_2 \in S$ 有 $s_1 s_2 \in S$，即 $S$ 是 $M$ 含单位元的子幺半群（乘法闭集），与题设完全吻合。
+- **(RF1)**：$W$ 含恒等态射 $\mathrm{id}_\bullet$ 且对复合封闭，恰好化为 $1 \in S$ 且对任意 $s_1, s_2 \in S$ 有 $s_1 s_2 \in S$，即 $S$ 是 $M$ 含单位元的子幺半群（乘法闭集），与题设完全吻合。
 - **(RF2)（右 Ore 条件）**：任意图 $\bullet \xrightarrow{f} \bullet \xleftarrow{t} \bullet$（$f \in M,\; t \in S$）存在 $s \in S$ 与 $g \in M$ 使 $f \circ s = t \circ g$，恰好化为经典代数学中的**右 Ore 条件**：
   
 $$
@@ -7175,7 +7175,7 @@ $$
   （当 $M$ 交换时取 $s = t$ 自动成立；当 $S$ 由左可消元构成时亦自动成立）。
 
 **2. 屋顶模型精准复现经典分式幺半群 $M[S^{-1}]$。**
-局部化范畴 $\mathcal{B}M[S^{-1}]$ 仍是单对象范畴，其自同态幺半群 $\End_{\mathcal{B}M[S^{-1}]}(\bullet)$ 按定理 17.3 逐项对照如下：
+局部化范畴 $\mathcal{B}M[S^{-1}]$ 仍是单对象范畴，其自同态幺半群 $\operatorname{End}_{\mathcal{B}M[S^{-1}]}(\bullet)$ 按定理 17.3 逐项对照如下：
 
 - **元素（右分式）**：屋顶 $\bullet \xleftarrow{s} \bullet \xrightarrow{f} \bullet$ 即序对 $(s, f) \in S \times M$，对应形式右分式 $f s^{-1}$。
 - **等价关系**：$(s_1, f_1) \sim (s_2, f_2)$ 当且仅当存在 $u_1, u_2 \in M$ 使 $s_1 u_1 = s_2 u_2 \in S$ 且 $f_1 u_1 = f_2 u_2$。在非交换情形下，这正是右乘 $u_1, u_2$ 化为公共右分母 $r = s_1 u_1 = s_2 u_2 \in S$ 后比较分子的经典 Ore 等价定义。
@@ -7249,8 +7249,8 @@ $$
 
 $$
 \begin{aligned}
-\iota^n &= \begin{pmatrix} 0 \\ \id_{Y^n} \end{pmatrix} : Y^n \to X^{n+1} \oplus Y^n, \\
-  \pi^n &= \begin{pmatrix} \id_{X^{n+1}} & 0 \end{pmatrix} : X^{n+1} \oplus Y^n \to X^{n+1}.
+\iota^n &= \begin{pmatrix} 0 \\ \mathrm{id}_{Y^n} \end{pmatrix} : Y^n \to X^{n+1} \oplus Y^n, \\
+  \pi^n &= \begin{pmatrix} \mathrm{id}_{X^{n+1}} & 0 \end{pmatrix} : X^{n+1} \oplus Y^n \to X^{n+1}.
 \end{aligned}
 $$
 
@@ -7260,11 +7260,11 @@ $$
 \begin{aligned}
 d_{\operatorname{Cone}(f)}^n \circ \iota^n
   &= \begin{pmatrix} -d_X^{n+1} & 0 \\ f^{n+1} & d_Y^n \end{pmatrix}
-     \begin{pmatrix} 0 \\ \id_{Y^n} \end{pmatrix}
+     \begin{pmatrix} 0 \\ \mathrm{id}_{Y^n} \end{pmatrix}
   = \begin{pmatrix} 0 \\ d_Y^n \end{pmatrix}
   = \iota^{n+1} \circ d_Y^n, \\
   \pi^{n+1} \circ d_{\operatorname{Cone}(f)}^n
-  &= \begin{pmatrix} \id_{X^{n+2}} & 0 \end{pmatrix}
+  &= \begin{pmatrix} \mathrm{id}_{X^{n+2}} & 0 \end{pmatrix}
      \begin{pmatrix} -d_X^{n+1} & 0 \\ f^{n+1} & d_Y^n \end{pmatrix}
   = \begin{pmatrix} -d_X^{n+1} & 0 \end{pmatrix}
   = d_{X[1]}^n \circ \pi^n.
@@ -7277,7 +7277,7 @@ $$
 0 \longrightarrow Y^n \xrightarrow{\;\iota^n\;} X^{n+1} \oplus Y^n \xrightarrow{\;\pi^n\;} X^{n+1} \longrightarrow 0
 $$
 
-是阿贝尔范畴 $\mathcal{A}$ 中的标准双积直和短正合列，配备分裂截面 $s^n = \binom{\id_{X^{n+1}}}{0}$ 与缩回 $r^n = (0,\; \id_{Y^n})$（满足 $\pi^n s^n = \id_{X^{n+1}}$、$r^n \iota^n = \id_{Y^n}$、$\pi^n \iota^n = 0$ 及 $s^n \pi^n + \iota^n r^n = \id_{\operatorname{Cone}(f)^n}$）。因 $\mathbf{Ch}(\mathcal{A})$ 中的正合性逐阶定义，故 $0 \to Y^\bullet \xrightarrow{\iota} \operatorname{Cone}(f) \xrightarrow{\pi} X^\bullet[1] \to 0$ 是逐次分裂短正合列。（注：截面 $s^n$ 一般**不是**链映射，因 $d_{\operatorname{Cone}(f)}^n s^n - s^{n+1} d_{X[1]}^n = \binom{0}{f^{n+1}}$。）
+是阿贝尔范畴 $\mathcal{A}$ 中的标准双积直和短正合列，配备分裂截面 $s^n = \binom{\mathrm{id}_{X^{n+1}}}{0}$ 与缩回 $r^n = (0,\; \mathrm{id}_{Y^n})$（满足 $\pi^n s^n = \mathrm{id}_{X^{n+1}}$、$r^n \iota^n = \mathrm{id}_{Y^n}$、$\pi^n \iota^n = 0$ 及 $s^n \pi^n + \iota^n r^n = \mathrm{id}_{\operatorname{Cone}(f)^n}$）。因 $\mathbf{Ch}(\mathcal{A})$ 中的正合性逐阶定义，故 $0 \to Y^\bullet \xrightarrow{\iota} \operatorname{Cone}(f) \xrightarrow{\pi} X^\bullet[1] \to 0$ 是逐次分裂短正合列。（注：截面 $s^n$ 一般**不是**链映射，因 $d_{\operatorname{Cone}(f)}^n s^n - s^{n+1} d_{X[1]}^n = \binom{0}{f^{n+1}}$。）
 
 **（3）计算长正合上同调序列中的连接态射。**
 先注意 $H^{n-1}(X^\bullet[1])$ 与 $H^n(X^\bullet)$ 典范等同：因 $d_{X[1]}^k = -d_X^{k+1}$，两者的核与像完全一致，故 $H^{n-1}(X^\bullet[1]) = H^n(X^\bullet)$。
@@ -7305,7 +7305,7 @@ $$
 
 （在 $n$ 阶相应为 $\delta^n : H^{n+1}(X^\bullet) \to H^{n+1}(Y^\bullet)$ 等于 $+H^{n+1}(f)$；若采用另一常见约定 $d_{\operatorname{Cone}(f)}^n = \bigl(\begin{smallmatrix}-d_X^{n+1} & 0 \\ -f^{n+1} & d_Y^n\end{smallmatrix}\bigr)$ 或将 $\pi$ 换为 $-\pi$，则连接态射相应变为 $-H^n(f)$，亦与公理 (TR2) 旋转三角形 $Y \to \operatorname{Cone}(f) \to X[1] \xrightarrow{-f[1]} Y[1]$ 中的负号相互呼应）。
 
-**17.3.** 对任意测试对象 $W \in \mathcal{T}$，记可表上同调函子 $H_W(-) := \Hom_{\mathcal{T}}(W, -) : \mathcal{T} \to \mathbf{Ab}$（定理 17.6(2)）。由定理 17.6(1)，任意特异三角形 $X \xrightarrow{u} Y \xrightarrow{v} Z \xrightarrow{w} X[1]$ 经反复旋转 (TR2) 后被 $H_W$ 映为阿贝尔群中的长正合列：
+**17.3.** 对任意测试对象 $W \in \mathcal{T}$，记可表上同调函子 $H_W(-) := \operatorname{Hom}_{\mathcal{T}}(W, -) : \mathcal{T} \to \mathbf{Ab}$（定理 17.6(2)）。由定理 17.6(1)，任意特异三角形 $X \xrightarrow{u} Y \xrightarrow{v} Z \xrightarrow{w} X[1]$ 经反复旋转 (TR2) 后被 $H_W$ 映为阿贝尔群中的长正合列：
 
 $$
 \begin{aligned}
@@ -7322,7 +7322,7 @@ $$
 - $u_*$ 满 $\implies \operatorname{ker}(v_*) = \operatorname{im}(u_*) = H_W(Y) \implies v_* = 0 \implies \operatorname{ker}(w_*) = \operatorname{im}(v_*) = 0$；
 - $(-u[1])_*$ 单 $\implies \operatorname{im}(w_*) = \operatorname{ker}((-u[1])_*) = 0 \implies w_* = 0$。
 
-  两式合起来得 $H_W(Z) = \operatorname{ker}(w_*) = 0 = H_W(0)$。因自然同构 $\Hom_{\mathcal{T}}(-, Z) \cong \Hom_{\mathcal{T}}(-, 0)$ 对一切 $W \in \mathcal{T}$ 成立，由米田引理立得 $Z \cong 0$（亦可直接取 $W = Z$ 得 $\id_Z = 0$）。
+  两式合起来得 $H_W(Z) = \operatorname{ker}(w_*) = 0 = H_W(0)$。因自然同构 $\operatorname{Hom}_{\mathcal{T}}(-, Z) \cong \operatorname{Hom}_{\mathcal{T}}(-, 0)$ 对一切 $W \in \mathcal{T}$ 成立，由米田引理立得 $Z \cong 0$（亦可直接取 $W = Z$ 得 $\mathrm{id}_Z = 0$）。
 - **充分性（$\Leftarrow$）**：设 $Z \cong 0$。因 $[1]$ 为加性等价，有 $Z[1] \cong 0$。对任意 $W \in \mathcal{T}$，长正合列中相邻四项化为
   
 $$
@@ -7332,7 +7332,7 @@ $$
 \end{aligned}
 $$
 
-  由此立知 $(-u[1])_* : \Hom_{\mathcal{T}}(W, X[1]) \xrightarrow{\cong} \Hom_{\mathcal{T}}(W, Y[1])$ 对所有 $W \in \mathcal{T}$ 皆为自然双射。由米田引理（米田嵌入全忠实并反射同构），$-u[1] : X[1] \to Y[1]$ 是 $\mathcal{T}$ 中的同构，故 $u[1]$ 是同构。再因自等价 $[1] : \mathcal{T} \xrightarrow{\simeq} \mathcal{T}$ 必全忠实从而反射同构，立得 $u : X \to Y$ 是同构！
+  由此立知 $(-u[1])_* : \operatorname{Hom}_{\mathcal{T}}(W, X[1]) \xrightarrow{\cong} \operatorname{Hom}_{\mathcal{T}}(W, Y[1])$ 对所有 $W \in \mathcal{T}$ 皆为自然双射。由米田引理（米田嵌入全忠实并反射同构），$-u[1] : X[1] \to Y[1]$ 是 $\mathcal{T}$ 中的同构，故 $u[1]$ 是同构。再因自等价 $[1] : \mathcal{T} \xrightarrow{\simeq} \mathcal{T}$ 必全忠实从而反射同构，立得 $u : X \to Y$ 是同构！
 
 **（2）三角五引理。**
 给定两特异三角形间的态射 $(f, g, h)$：
@@ -7366,7 +7366,7 @@ flowchart LR
 
 故不失一般性，只需证：$f, g$ 为同构 $\implies$ $h$ 为同构。
 
-**第二步（阿贝尔五引理 + 米田引理）**：设 $f, g$ 为同构，从而 $f[1], g[1]$ 亦为同构。对任意 $W \in \mathcal{T}$ 施加协变上同调函子 $H_W = \Hom_{\mathcal{T}}(W, -) : \mathcal{T} \to \mathbf{Ab}$，得如下五列交换图（上下两行皆为阿贝尔群中的正合列）：
+**第二步（阿贝尔五引理 + 米田引理）**：设 $f, g$ 为同构，从而 $f[1], g[1]$ 亦为同构。对任意 $W \in \mathcal{T}$ 施加协变上同调函子 $H_W = \operatorname{Hom}_{\mathcal{T}}(W, -) : \mathcal{T} \to \mathbf{Ab}$，得如下五列交换图（上下两行皆为阿贝尔群中的正合列）：
 
 ```mermaid
 flowchart LR
@@ -7398,10 +7398,10 @@ flowchart LR
 由第 10 章阿贝尔范畴中的经典**五引理**，因左右四条竖直态射 $f_*, g_*, f[1]_*, g[1]_*$ 皆为同构，中间的群同态
 
 $$
-h_* = \Hom_{\mathcal{T}}(W, h) : \Hom_{\mathcal{T}}(W, Z) \xrightarrow{\;\cong\;} \Hom_{\mathcal{T}}(W, Z')
+h_* = \operatorname{Hom}_{\mathcal{T}}(W, h) : \operatorname{Hom}_{\mathcal{T}}(W, Z) \xrightarrow{\;\cong\;} \operatorname{Hom}_{\mathcal{T}}(W, Z')
 $$
 
-必为同构（双射）。因 $h_*$ 关于 $W \in \mathcal{T}$ 自然，诱导可表函子自然同构 $\Hom_{\mathcal{T}}(-, Z) \xrightarrow{\cong} \Hom_{\mathcal{T}}(-, Z')$，由米田引理立得 $h : Z \to Z'$ 是 $\mathcal{T}$ 中的同构！
+必为同构（双射）。因 $h_*$ 关于 $W \in \mathcal{T}$ 自然，诱导可表函子自然同构 $\operatorname{Hom}_{\mathcal{T}}(-, Z) \xrightarrow{\cong} \operatorname{Hom}_{\mathcal{T}}(-, Z')$，由米田引理立得 $h : Z \to Z'$ 是 $\mathcal{T}$ 中的同构！
 
 **17.4.** 按题意列出两上链复形各阶分量与微分：
 
@@ -7449,9 +7449,9 @@ flowchart LR
 - 对 $P^\bullet$：$n \neq -1, 0$ 时 $H^n(P^\bullet) = 0$；在 $n = -1$ 处因 $\cdot 2 : \mathbb{Z} \to \mathbb{Z}$ 为单射，故 $H^{-1}(P^\bullet) = \operatorname{ker}(d_P^{-1}) = 0$；在 $n = 0$ 处因 $d_P^0 = 0$ 且 $\operatorname{im}(d_P^{-1}) = 2\mathbb{Z}$，故 $H^0(P^\bullet) = \mathbb{Z}/2\mathbb{Z}$。
 - 对 $Q^\bullet$：所有微分为零，故 $H^0(Q^\bullet) = \mathbb{Z}/2\mathbb{Z}$，且对一切 $n \neq 0$ 有 $H^n(Q^\bullet) = 0$。
 
-检查诱导上同调映射 $H^n(\pi) : H^n(P^\bullet) \to H^n(Q^\bullet)$：当 $n \neq 0$ 时为 $0 \to 0$ 的平凡同构；当 $n = 0$ 时，$H^0(\pi) : \mathbb{Z}/2\mathbb{Z} \to \mathbb{Z}/2\mathbb{Z}$ 将陪集 $m + 2\mathbb{Z}$ 映至 $\pi^0(m) = m \bmod 2$，正是恒等同构 $\id_{\mathbb{Z}/2\mathbb{Z}}$。因此 $\pi \in \mathrm{Qis}$ 是拟同构。按定理 17.7，导出范畴 $D(\mathbf{Ab}) = K(\mathbf{Ab})[\mathrm{Qis}^{-1}]$ 形式求逆一切拟同构，故 $\pi$ 在 $D(\mathbf{Ab})$ 中是同构。
+检查诱导上同调映射 $H^n(\pi) : H^n(P^\bullet) \to H^n(Q^\bullet)$：当 $n \neq 0$ 时为 $0 \to 0$ 的平凡同构；当 $n = 0$ 时，$H^0(\pi) : \mathbb{Z}/2\mathbb{Z} \to \mathbb{Z}/2\mathbb{Z}$ 将陪集 $m + 2\mathbb{Z}$ 映至 $\pi^0(m) = m \bmod 2$，正是恒等同构 $\mathrm{id}_{\mathbb{Z}/2\mathbb{Z}}$。因此 $\pi \in \mathrm{Qis}$ 是拟同构。按定理 17.7，导出范畴 $D(\mathbf{Ab}) = K(\mathbf{Ab})[\mathrm{Qis}^{-1}]$ 形式求逆一切拟同构，故 $\pi$ 在 $D(\mathbf{Ab})$ 中是同构。
 
-**（2）$\Hom_{\mathbf{Ch}(\mathbf{Ab})}(Q^\bullet, P^\bullet) = 0$，故 $\pi$ 在 $K(\mathbf{Ab})$ 中不是同构。**
+**（2）$\operatorname{Hom}_{\mathbf{Ch}(\mathbf{Ab})}(Q^\bullet, P^\bullet) = 0$，故 $\pi$ 在 $K(\mathbf{Ab})$ 中不是同构。**
 任取链映射 $\psi : Q^\bullet \to P^\bullet$：
 
 - 对所有 $n \neq 0$，因 $Q^n = 0$，必有 $\psi^n = 0$；
@@ -7463,26 +7463,26 @@ $$
 
   因整数加群 $\mathbb{Z}$ 无挠，必有 $\psi^0(\bar{1}) = 0$，故 $\psi^0 = 0$。
 
-因此 $\psi = 0$，即 $\Hom_{\mathbf{Ch}(\mathbf{Ab})}(Q^\bullet, P^\bullet) = 0$。取链同伦商后仍有
+因此 $\psi = 0$，即 $\operatorname{Hom}_{\mathbf{Ch}(\mathbf{Ab})}(Q^\bullet, P^\bullet) = 0$。取链同伦商后仍有
 
 $$
-\Hom_{K(\mathbf{Ab})}(Q^\bullet, P^\bullet) = \Hom_{\mathbf{Ch}(\mathbf{Ab})}(Q^\bullet, P^\bullet)/\!\sim_{\mathrm{htpy}} = 0.
+\operatorname{Hom}_{K(\mathbf{Ab})}(Q^\bullet, P^\bullet) = \operatorname{Hom}_{\mathbf{Ch}(\mathbf{Ab})}(Q^\bullet, P^\bullet)/\!\sim_{\mathrm{htpy}} = 0.
 $$
 
-反证：若 $[\pi]$ 在 $K(\mathbf{Ab})$ 中存在逆态射 $[\psi] \in \Hom_{K(\mathbf{Ab})}(Q^\bullet, P^\bullet)$，则必有 $[\psi] = [0]$，进而在 $\Hom_{K(\mathbf{Ab})}(Q^\bullet, Q^\bullet)$ 中有
+反证：若 $[\pi]$ 在 $K(\mathbf{Ab})$ 中存在逆态射 $[\psi] \in \operatorname{Hom}_{K(\mathbf{Ab})}(Q^\bullet, P^\bullet)$，则必有 $[\psi] = [0]$，进而在 $\operatorname{Hom}_{K(\mathbf{Ab})}(Q^\bullet, Q^\bullet)$ 中有
 
 $$
-[\id_{Q^\bullet}] = [\pi] \circ [\psi] = [\pi] \circ [0] = [0].
+[\mathrm{id}_{Q^\bullet}] = [\pi] \circ [\psi] = [\pi] \circ [0] = [0].
 $$
 
-对两端取 $0$ 阶上同调函子 $H^0$（链同伦态射诱导相同上同调映射），得 $\id_{\mathbb{Z}/2\mathbb{Z}} = H^0(\id_{Q^\bullet}) = H^0(0) = 0$，即 $\mathbb{Z}/2\mathbb{Z} = 0$，矛盾！（亦可直接验证：$Q^\bullet$ 仅在 $0$ 阶非零，任意链同伦 $h^n : Q^n \to Q^{n-1}$ 必全为零，故 $\id_{Q^\bullet}$ 绝不零同伦。）从而 $\pi$ 在 $K(\mathbf{Ab})$ 中不是同构。
+对两端取 $0$ 阶上同调函子 $H^0$（链同伦态射诱导相同上同调映射），得 $\mathrm{id}_{\mathbb{Z}/2\mathbb{Z}} = H^0(\mathrm{id}_{Q^\bullet}) = H^0(0) = 0$，即 $\mathbb{Z}/2\mathbb{Z} = 0$，矛盾！（亦可直接验证：$Q^\bullet$ 仅在 $0$ 阶非零，任意链同伦 $h^n : Q^n \to Q^{n-1}$ 必全为零，故 $\mathrm{id}_{Q^\bullet}$ 绝不零同伦。）从而 $\pi$ 在 $K(\mathbf{Ab})$ 中不是同构。
 
 **17.5.** **第一部分：严格证明提升对偶性 $L(i) \pitchfork p \iff i \pitchfork R(p)$。**
 设 $i : A \to B$ 为 $\mathcal{M}$ 中态射，$p : X \to Y$ 为 $\mathcal{N}$ 中态射。由伴随 $L \dashv R$，存在关于 $(M, N) \in \mathcal{M} \times \mathcal{N}$ 自然的伴随转置双射
 
 $$
 \begin{aligned}
-\Phi_{M, N} : \Hom_{\mathcal{N}}(L(M), N) &\xrightarrow{\;\cong\;} \Hom_{\mathcal{M}}(M, R(N)), \\
+\Phi_{M, N} : \operatorname{Hom}_{\mathcal{N}}(L(M), N) &\xrightarrow{\;\cong\;} \operatorname{Hom}_{\mathcal{M}}(M, R(N)), \\
   f &\longmapsto \tilde{f}.
 \end{aligned}
 $$
@@ -7609,7 +7609,7 @@ $$
 - $1$ 阶：$\operatorname{ker}(d_P^1) = \operatorname{span}\{\binom{1}{0}\} = \operatorname{im}(d_P^0) \implies H^1(P^\bullet) = 0$；
 - $2$ 阶：$d_P^1$ 满射，$\operatorname{im}(d_P^1) = \mathbb{Q} = \operatorname{ker}(d_P^2) \implies H^2(P^\bullet) = 0$。
 
-因此 $P^\bullet$ 是**无环复形**（Betti 数为 $[0, 0, 0]$；事实上它还具有收缩链同伦 $h^1 = (1, 0),\, h^2 = \binom{0}{1}$ 满足 $h^1 d_P^0 = \id_\mathbb{Q}$、$d_P^0 h^1 + h^2 d_P^1 = I_2$、$d_P^1 h^2 = \id_\mathbb{Q}$）。由此我们构造三组测试映射：
+因此 $P^\bullet$ 是**无环复形**（Betti 数为 $[0, 0, 0]$；事实上它还具有收缩链同伦 $h^1 = (1, 0),\, h^2 = \binom{0}{1}$ 满足 $h^1 d_P^0 = \mathrm{id}_\mathbb{Q}$、$d_P^0 h^1 + h^2 d_P^1 = I_2$、$d_P^1 h^2 = \mathrm{id}_\mathbb{Q}$）。由此我们构造三组测试映射：
 
 1. **典范目标（零复形 $Q_0^\bullet = 0$）**：零映射 $f_0 = 0 : P^\bullet \to Q_0^\bullet$ 为拟同构，$\operatorname{Cone}(f_0) = P^\bullet[1]$ 的 Betti 数全为 $0$；
 2. **非平凡无环目标（$Q_1^\bullet : 0 \to \mathbb{Q} \xrightarrow{\mathrm{id}} \mathbb{Q}$）**：链映射 $f_1^0 = 0,\, f_1^1 = (0, 1),\, f_1^2 = (1)$ 同时激活映射锥中 $-d_P, f_1, d_{Q_1}$ 三块非零子阵，仍为拟同构；
@@ -7773,7 +7773,7 @@ inspect("f2: P -> Q2", Q2, f2);
 ## 第 18 章
 
 **18.1.** **（1）配偶对应保持水平粘贴：**
-设三对内部伴随 $l_i \dashv r_i$（$l_i : a_i \to b_i$，$r_i : b_i \to a_i$）的单位与余单位分别为 $\eta_i : \id_{a_i} \Rightarrow r_i l_i$ 与 $\varepsilon_i : l_i r_i \Rightarrow \id_{b_i}$（$i = 1, 2, 3$），满足三角恒等式 (定义 18.6)。水平粘贴的两个方框及其配偶方框如下所示：
+设三对内部伴随 $l_i \dashv r_i$（$l_i : a_i \to b_i$，$r_i : b_i \to a_i$）的单位与余单位分别为 $\eta_i : \mathrm{id}_{a_i} \Rightarrow r_i l_i$ 与 $\varepsilon_i : l_i r_i \Rightarrow \mathrm{id}_{b_i}$（$i = 1, 2, 3$），满足三角恒等式 (18.2)。水平粘贴的两个方框及其配偶方框如下所示：
 
   
 ```mermaid
@@ -7831,7 +7831,7 @@ $$
 \Phi(\alpha) = (r_2 * \delta) \cdot (\eta_2 * g_1 r_1).
 $$
 
-从等式右端 $(\Phi(\alpha') * f_1) \cdot (g_2 * \Phi(\alpha)) : g_2 g_1 r_1 \Rightarrow r_3 f_2 f_1$ 出发，逐步应用严格 2-范畴的中四互换律 (定义 18.1) 与 $l_2 \dashv r_2$ 的三角恒等式 (定义 18.6)：
+从等式右端 $(\Phi(\alpha') * f_1) \cdot (g_2 * \Phi(\alpha)) : g_2 g_1 r_1 \Rightarrow r_3 f_2 f_1$ 出发，逐步应用严格 2-范畴的中四互换律 (18.1) 与 $l_2 \dashv r_2$ 的三角恒等式 (18.2)：
 
 $$
 \begin{aligned}
@@ -7855,11 +7855,11 @@ $$
 
 各步依据如下：
 
-- 第 (1) 步对 $\eta_3 : \id_{a_3} \Rightarrow r_3 l_3$ 与 $g_2 * \Phi(\alpha) : g_2 g_1 r_1 \Rightarrow g_2 r_2 f_1$ 用互换律；
+- 第 (1) 步对 $\eta_3 : \mathrm{id}_{a_3} \Rightarrow r_3 l_3$ 与 $g_2 * \Phi(\alpha) : g_2 g_1 r_1 \Rightarrow g_2 r_2 f_1$ 用互换律；
 - 第 (2) 步对 $r_3 * \alpha' : r_3 l_3 g_2 \Rightarrow r_3 f_2 l_2$ 与 $\Phi(\alpha) : g_1 r_1 \Rightarrow r_2 f_1$ 用互换律；
 - 第 (3) 步展开 $r_3 f_2 l_2 * \Phi(\alpha) = (r_3 f_2 l_2 r_2 * \delta) \cdot (r_3 f_2 l_2 * \eta_2 * g_1 r_1)$；
-- 第 (4) 步对 $\varepsilon_2 : l_2 r_2 \Rightarrow \id_{b_2}$ 与 $\delta : l_2 g_1 r_1 \Rightarrow f_1$ 用互换律并左须饰 $r_3 f_2$；
-- 第 (5) 步将中间两项合并为 $r_3 f_2 * \bigl((\varepsilon_2 * l_2) \cdot (l_2 * \eta_2)\bigr) * g_1 r_1 = \id_{r_3 f_2 l_2 g_1 r_1}$（$l_2 \dashv r_2$ 的第一三角恒等式）并消去。
+- 第 (4) 步对 $\varepsilon_2 : l_2 r_2 \Rightarrow \mathrm{id}_{b_2}$ 与 $\delta : l_2 g_1 r_1 \Rightarrow f_1$ 用互换律并左须饰 $r_3 f_2$；
+- 第 (5) 步将中间两项合并为 $r_3 f_2 * \bigl((\varepsilon_2 * l_2) \cdot (l_2 * \eta_2)\bigr) * g_1 r_1 = \mathrm{id}_{r_3 f_2 l_2 g_1 r_1}$（$l_2 \dashv r_2$ 的第一三角恒等式）并消去。
 
 最后代回 $\delta = (f_1 * \varepsilon_1) \cdot (\alpha * r_1)$，由须饰对竖直复合的分配律得
 
@@ -7875,15 +7875,15 @@ $$
 \end{aligned}
 $$
 
-（顺带可见，对恒等方框 $\id_l : l * \id_a \Rightarrow \id_b * l$ 有 $\Phi(\id_l) = (r * \varepsilon) \cdot (\eta * r) = \id_r$，故配偶对应是方框水平复合的严格函子。）
+（顺带可见，对恒等方框 $\mathrm{id}_l : l * \mathrm{id}_a \Rightarrow \mathrm{id}_b * l$ 有 $\Phi(\mathrm{id}_l) = (r * \varepsilon) \cdot (\eta * r) = \mathrm{id}_r$，故配偶对应是方框水平复合的严格函子。）
 
 **（2）集合拉回方框的 Beck–Chevalley 2-胞与同构性：**
 在 $\mathbf{Set}$ 中给定拉回方框 $f \circ q = g \circ p$（$p : P \to B,\; q : P \to A,\; f : A \to C,\; g : B \to C$）。对任意函数 $u : X \to Y$，切片范畴间的后复合函子 $\Sigma_u : \mathbf{Set}/X \to \mathbf{Set}/Y$ 将 $(E \xrightarrow{h} X)$ 映至 $(E \xrightarrow{u \circ h} Y)$，拉回（基变换）函子 $u^* : \mathbf{Set}/Y \to \mathbf{Set}/X$ 将 $(D \xrightarrow{m} Y)$ 映至 $(X \times_Y D \xrightarrow{\pi_1} X)$。伴随 $\Sigma_u \dashv u^*$ 的单位与余单位显式为：
 
-- 单位 $\eta^u_h : E \to X \times_Y E$，$e \mapsto (h(e), e)$（由 $h$ 与 $\id_E$ 诱导的拉回中介态射）；
+- 单位 $\eta^u_h : E \to X \times_Y E$，$e \mapsto (h(e), e)$（由 $h$ 与 $\mathrm{id}_E$ 诱导的拉回中介态射）；
 - 余单位 $\varepsilon^u_m : X \times_Y D \to D$，$(x, d) \mapsto d$（第二投影 $\pi_2$，满足 $m \circ \pi_2 = u \circ \pi_1$）。
 
-在 2-范畴 $\mathbf{Cat}$ 中，取定理 18.7 中的两对伴随为 $\Sigma_q \dashv q^*$（$\mathbf{Set}/P \rightleftarrows \mathbf{Set}/A$）与 $\Sigma_g \dashv g^*$（$\mathbf{Set}/B \rightleftarrows \mathbf{Set}/C$），上下水平 1-胞分别取 $\Sigma_p : \mathbf{Set}/P \to \mathbf{Set}/B$ 与 $\Sigma_f : \mathbf{Set}/A \to \mathbf{Set}/C$。因 $g \circ p = f \circ q$，典范自然同构 $\alpha : \Sigma_g \Sigma_p \xRightarrow{\cong} \Sigma_f \Sigma_q$ 对任意 $(k : E \to P) \in \mathbf{Set}/P$ 在底层集合上均为恒等映射 $\alpha_k = \id_E$。其配偶（Beck–Chevalley 2-胞）$\Phi(\alpha) : \Sigma_p q^* \Rightarrow g^* \Sigma_f$ 为
+在 2-范畴 $\mathbf{Cat}$ 中，取定理 18.7 中的两对伴随为 $\Sigma_q \dashv q^*$（$\mathbf{Set}/P \rightleftarrows \mathbf{Set}/A$）与 $\Sigma_g \dashv g^*$（$\mathbf{Set}/B \rightleftarrows \mathbf{Set}/C$），上下水平 1-胞分别取 $\Sigma_p : \mathbf{Set}/P \to \mathbf{Set}/B$ 与 $\Sigma_f : \mathbf{Set}/A \to \mathbf{Set}/C$。因 $g \circ p = f \circ q$，典范自然同构 $\alpha : \Sigma_g \Sigma_p \xRightarrow{\cong} \Sigma_f \Sigma_q$ 对任意 $(k : E \to P) \in \mathbf{Set}/P$ 在底层集合上均为恒等映射 $\alpha_k = \mathrm{id}_E$。其配偶（Beck–Chevalley 2-胞）$\Phi(\alpha) : \Sigma_p q^* \Rightarrow g^* \Sigma_f$ 为
 
 $$
 \begin{aligned}
@@ -7944,7 +7944,7 @@ flowchart LR
 上方框是 $q^*(h)$ 的定义拉回，下方框按题设是已知拉回。由第 5 章的**拉回粘贴引理**，拼接后的外围大矩形亦为余跨度 $B \xrightarrow{g} C \xleftarrow{f \circ h} E$ 的拉回方框！另一方面，$(B \times_C E,\; \pi'_1,\; \pi'_2)$ 正是同一余跨度的拉回；而 $\Phi(\alpha)_h : P \times_A E \to B \times_C E$ 恰好是满足 $\pi'_1 \circ \Phi(\alpha)_h = p \circ \pi_1$ 与 $\pi'_2 \circ \Phi(\alpha)_h = \pi_2$ 的唯一中介态射。由拉回泛性质的唯一性，两个拉回对象之间的唯一中介态射必为 $\mathbf{Set}$ 中的同构（且因 $\pi'_1 \circ \Phi(\alpha)_h = p \circ \pi_1$，它正是切片范畴 $\mathbf{Set}/B$ 中的同构）。因为对所有 $h \in \operatorname{Ob}(\mathbf{Set}/A)$ 均成立，故 Beck–Chevalley 2-胞 $\Phi(\alpha) : \Sigma_p q^* \xRightarrow{\cong} g^* \Sigma_f$ 必为自然同构。（注：此论证仅依赖拉回粘贴引理，对任意具有拉回的范畴 $\mathcal{E}$ 均普遍成立。）
 
 **18.2.** **（1）$\mathbb{S}\mathbf{pan}(\mathbf{Set})$ 中 $f_*$ 与 $f^*$ 的显式构造及绑定方框验证：**
-先明确二重范畴 $\mathbb{S}\mathbf{pan}(\mathbf{Set})$ 的基本数据：对象 $A$ 的水平单位跨度为 $1_A := (A \xleftarrow{\id_A} A \xrightarrow{\id_A} A)$；两跨度 $S = (A \xleftarrow{s_1} S \xrightarrow{s_2} B)$ 与 $T = (B \xleftarrow{t_1} T \xrightarrow{t_2} C)$ 的图序水平复合为拉回跨度
+先明确二重范畴 $\mathbb{S}\mathbf{pan}(\mathbf{Set})$ 的基本数据：对象 $A$ 的水平单位跨度为 $1_A := (A \xleftarrow{\mathrm{id}_A} A \xrightarrow{\mathrm{id}_A} A)$；两跨度 $S = (A \xleftarrow{s_1} S \xrightarrow{s_2} B)$ 与 $T = (B \xleftarrow{t_1} T \xrightarrow{t_2} C)$ 的图序水平复合为拉回跨度
 
 $$
 S \odot T := \bigl(A \xleftarrow{\;s_1 \circ \pi_1\;} S \times_B T \xrightarrow{\;t_2 \circ \pi_2\;} C\bigr),
@@ -7965,8 +7965,8 @@ $$
 
 $$
 \begin{aligned}
-f_* &:= \bigl(A \xleftarrow{\;\id_A\;} A \xrightarrow{\;f\;} B\bigr), \\
-  f^* &:= \bigl(B \xleftarrow{\;f\;} A \xrightarrow{\;\id_A\;} A\bigr).
+f_* &:= \bigl(A \xleftarrow{\;\mathrm{id}_A\;} A \xrightarrow{\;f\;} B\bigr), \\
+  f^* &:= \bigl(B \xleftarrow{\;f\;} A \xrightarrow{\;\mathrm{id}_A\;} A\bigr).
 \end{aligned}
 $$
 
@@ -7980,7 +7980,7 @@ flowchart LR
     n1_0["A"]
     n1_1["B"]
     n0_0 -.->|"1_A"| n0_1
-    n0_0 -->|"\id_A"| n1_0
+    n0_0 -->|"id_A"| n1_0
     n0_1 -->|"f"| n1_1
     n1_0 -.->|"f_*"| n1_1
 ```
@@ -7995,7 +7995,7 @@ flowchart LR
     n1_1["B"]
     n0_0 -.->|"f_*"| n0_1
     n0_0 -->|"f"| n1_0
-    n0_1 -->|"\id_B"| n1_1
+    n0_1 -->|"id_B"| n1_1
     n1_0 -.->|"1_B"| n1_1
 ```
 
@@ -8008,7 +8008,7 @@ flowchart LR
     n1_1["A"]
     n0_0 -.->|"1_A"| n0_1
     n0_0 -->|"f"| n1_0
-    n0_1 -->|"\id_A"| n1_1
+    n0_1 -->|"id_A"| n1_1
     n1_0 -.->|"f^*"| n1_1
 ```
 
@@ -8021,22 +8021,22 @@ flowchart LR
     n1_0["B"]
     n1_1["B"]
     n0_0 -.->|"f^*"| n0_1
-    n0_0 -->|"\id_B"| n1_0
+    n0_0 -->|"id_B"| n1_0
     n0_1 -->|"f"| n1_1
     n1_0 -.->|"1_B"| n1_1
 ```
 
 先核验四张方框均与跨度双腿交换：
 
-- $\eta_f = \id_A : A \to A$：左腿 $\id_A \circ \id_A = \id_A \circ \id_A$，右腿 $f \circ \id_A = f \circ \id_A$；
-- $\varepsilon_f = f : A \to B$：左腿 $\id_B \circ f = f \circ \id_A$，右腿 $\id_B \circ f = \id_B \circ f$；
-- $\tilde{\eta}_f = \id_A : A \to A$：左腿 $f \circ \id_A = f \circ \id_A$，右腿 $\id_A \circ \id_A = \id_A \circ \id_A$；
-- $\tilde{\varepsilon}_f = f : A \to B$：左腿 $\id_B \circ f = \id_B \circ f$，右腿 $\id_B \circ f = f \circ \id_A$。
+- $\eta_f = \mathrm{id}_A : A \to A$：左腿 $\mathrm{id}_A \circ \mathrm{id}_A = \mathrm{id}_A \circ \mathrm{id}_A$，右腿 $f \circ \mathrm{id}_A = f \circ \mathrm{id}_A$；
+- $\varepsilon_f = f : A \to B$：左腿 $\mathrm{id}_B \circ f = f \circ \mathrm{id}_A$，右腿 $\mathrm{id}_B \circ f = \mathrm{id}_B \circ f$；
+- $\tilde{\eta}_f = \mathrm{id}_A : A \to A$：左腿 $f \circ \mathrm{id}_A = f \circ \mathrm{id}_A$，右腿 $\mathrm{id}_A \circ \mathrm{id}_A = \mathrm{id}_A \circ \mathrm{id}_A$；
+- $\tilde{\varepsilon}_f = f : A \to B$：左腿 $\mathrm{id}_B \circ f = \mathrm{id}_B \circ f$，右腿 $\mathrm{id}_B \circ f = f \circ \mathrm{id}_A$。
 
 再验证定义 18.9 的全部粘贴恒等式：
 
 1. **伴侣的竖直与水平粘贴**：
-  竖直复合 $\varepsilon_f \circ \eta_f$ 顶为 $1_A$、底为 $1_B$、左右皆为 $f$，顶点映射为 $f \circ \id_A = f = U_f$。
+  竖直复合 $\varepsilon_f \circ \eta_f$ 顶为 $1_A$、底为 $1_B$、左右皆为 $f$，顶点映射为 $f \circ \mathrm{id}_A = f = U_f$。
   沿公共紧边 $f$ 水平复合 $\eta_f \odot \varepsilon_f$，顶为 $1_A \odot f_* = A \times_A A = \{(a, a) \mid a \in A\}$，底为 $f_* \odot 1_B = A \times_B B = \{(a, f(a)) \mid a \in A\}$，映射为
   
 $$
@@ -8051,13 +8051,13 @@ $$
 $$
 \begin{aligned}
 &\bigl(\rho_{f_*} \circ (\eta_f \odot \varepsilon_f) \circ \lambda_{f_*}^{-1}\bigr)(a) \\
-    &\quad = \rho_{f_*}(a, f(a)) = a = \id_{f_*}(a),
+    &\quad = \rho_{f_*}(a, f(a)) = a = \mathrm{id}_{f_*}(a),
 \end{aligned}
 $$
 
-  即 $\rho_{f_*} \circ (\eta_f \odot \varepsilon_f) \circ \lambda_{f_*}^{-1} = \id_{f_*}$。
+  即 $\rho_{f_*} \circ (\eta_f \odot \varepsilon_f) \circ \lambda_{f_*}^{-1} = \mathrm{id}_{f_*}$。
 2. **共轭的竖直与水平粘贴**：
-  竖直复合 $\tilde{\varepsilon}_f \circ \tilde{\eta}_f$ 顶为 $1_A$、底为 $1_B$、左为 $\id_B \circ f = f$、右为 $f \circ \id_A = f$，顶点映射为 $f \circ \id_A = f = U_f$。
+  竖直复合 $\tilde{\varepsilon}_f \circ \tilde{\eta}_f$ 顶为 $1_A$、底为 $1_B$、左为 $\mathrm{id}_B \circ f = f$、右为 $f \circ \mathrm{id}_A = f$，顶点映射为 $f \circ \mathrm{id}_A = f = U_f$。
   沿公共紧边 $f$ 水平复合 $\tilde{\varepsilon}_f \odot \tilde{\eta}_f$，顶为 $f^* \odot 1_A = A \times_A A = \{(a, a) \mid a \in A\}$，底为 $1_B \odot f^* = B \times_B A = \{(f(a), a) \mid a \in A\}$，映射为
   
 $$
@@ -8073,11 +8073,11 @@ $$
 $$
 \begin{aligned}
 &\bigl(\lambda_{f^*} \circ (\tilde{\varepsilon}_f \odot \tilde{\eta}_f) \circ \rho_{f^*}^{-1}\bigr)(a) \\
-    &\quad = \lambda_{f^*}(f(a), a) = a = \id_{f^*}(a),
+    &\quad = \lambda_{f^*}(f(a), a) = a = \mathrm{id}_{f^*}(a),
 \end{aligned}
 $$
 
-  即 $\lambda_{f^*} \circ (\tilde{\varepsilon}_f \odot \tilde{\eta}_f) \circ \rho_{f^*}^{-1} = \id_{f^*}$。
+  即 $\lambda_{f^*} \circ (\tilde{\varepsilon}_f \odot \tilde{\eta}_f) \circ \rho_{f^*}^{-1} = \mathrm{id}_{f^*}$。
 
 **（2）在水平双范畴 $\mathbf{Span}(\mathbf{Set})$ 中直接验证内部伴随 $f_* \dashv f^*$：**
 在图序复合 $\odot$ 下，计算两个拉回跨度复合：
@@ -8098,7 +8098,7 @@ $$
 \end{aligned}
 $$
 
-二者均为良定义的跨度态射：$\pi_1(\eta(a)) = a = \id_A(a) = \pi_2(\eta(a))$，且 $\id_B(\varepsilon(a, a)) = f(a) = (f \circ \pi_1)(a, a) = (f \circ \pi_2)(a, a)$。
+二者均为良定义的跨度态射：$\pi_1(\eta(a)) = a = \mathrm{id}_A(a) = \pi_2(\eta(a))$，且 $\mathrm{id}_B(\varepsilon(a, a)) = f(a) = (f \circ \pi_1)(a, a) = (f \circ \pi_2)(a, a)$。
 
 下面计入双范畴 $\mathbf{Span}(\mathbf{Set})$ 的结合子 $\alpha((x, y), z) = (x, (y, z))$ 与单位子 $\lambda, \rho$，逐元验证两条双范畴三角恒等式（对应定义 18.6 的图序版本）：
 
@@ -8108,9 +8108,9 @@ $$
 \begin{aligned}
 f_*
     &\xrightarrow{\;\lambda_{f_*}^{-1}\;} 1_A \odot f_*
-     \xrightarrow{\;\eta \odot \id_{f_*}\;} (f_* \odot f^*) \odot f_* \\
+     \xrightarrow{\;\eta \odot \mathrm{id}_{f_*}\;} (f_* \odot f^*) \odot f_* \\
     &\xrightarrow{\;\alpha_{f_*, f^*, f_*}\;} f_* \odot (f^* \odot f_*)
-     \xrightarrow{\;\id_{f_*} \odot \varepsilon\;} f_* \odot 1_B
+     \xrightarrow{\;\mathrm{id}_{f_*} \odot \varepsilon\;} f_* \odot 1_B
      \xrightarrow{\;\rho_{f_*}\;} f_*.
 \end{aligned}
 $$
@@ -8120,23 +8120,23 @@ $$
 $$
 \begin{aligned}
 a &\xrightarrow{\;\lambda_{f_*}^{-1}\;} (a, a)
-       \xrightarrow{\;\eta \odot \id_{f_*}\;} \bigl((a, a), a\bigr) \\
+       \xrightarrow{\;\eta \odot \mathrm{id}_{f_*}\;} \bigl((a, a), a\bigr) \\
       &\xrightarrow{\;\alpha\;} \bigl(a, (a, a)\bigr)
-       \xrightarrow{\;\id_{f_*} \odot \varepsilon\;} \bigl(a, f(a)\bigr)
+       \xrightarrow{\;\mathrm{id}_{f_*} \odot \varepsilon\;} \bigl(a, f(a)\bigr)
        \xrightarrow{\;\rho_{f_*}\;} a,
 \end{aligned}
 $$
 
-  故整条复合严格等于 $\id_{f_*}$。
+  故整条复合严格等于 $\mathrm{id}_{f_*}$。
 - **第二三角恒等式（作用在 $f^*$ 上）**：考察复合 2-胞
   
 $$
 \begin{aligned}
 f^*
     &\xrightarrow{\;\rho_{f^*}^{-1}\;} f^* \odot 1_A
-     \xrightarrow{\;\id_{f^*} \odot \eta\;} f^* \odot (f_* \odot f^*) \\
+     \xrightarrow{\;\mathrm{id}_{f^*} \odot \eta\;} f^* \odot (f_* \odot f^*) \\
     &\xrightarrow{\;\alpha_{f^*, f_*, f^*}^{-1}\;} (f^* \odot f_*) \odot f^*
-     \xrightarrow{\;\varepsilon \odot \id_{f^*}\;} 1_B \odot f^*
+     \xrightarrow{\;\varepsilon \odot \mathrm{id}_{f^*}\;} 1_B \odot f^*
      \xrightarrow{\;\lambda_{f^*}\;} f^*.
 \end{aligned}
 $$
@@ -8146,14 +8146,14 @@ $$
 $$
 \begin{aligned}
 a &\xrightarrow{\;\rho_{f^*}^{-1}\;} (a, a)
-       \xrightarrow{\;\id_{f^*} \odot \eta\;} \bigl(a, (a, a)\bigr) \\
+       \xrightarrow{\;\mathrm{id}_{f^*} \odot \eta\;} \bigl(a, (a, a)\bigr) \\
       &\xrightarrow{\;\alpha^{-1}\;} \bigl((a, a), a\bigr)
-       \xrightarrow{\;\varepsilon \odot \id_{f^*}\;} \bigl(f(a), a\bigr)
+       \xrightarrow{\;\varepsilon \odot \mathrm{id}_{f^*}\;} \bigl(f(a), a\bigr)
        \xrightarrow{\;\lambda_{f^*}\;} a,
 \end{aligned}
 $$
 
-  故整条复合严格等于 $\id_{f^*}$。
+  故整条复合严格等于 $\mathrm{id}_{f^*}$。
 
 因此 $(\eta, \varepsilon)$ 使 $f_* \dashv f^*$ 成为水平双范畴 $\mathbf{Span}(\mathbf{Set})$ 中的内部伴随（也表明 $\mathbb{S}\mathbf{pan}(\mathbf{Set})$ 是标架双范畴／装备）。
 
@@ -8250,7 +8250,7 @@ $$
   即 $F_2(\sigma)$ 见证 $F_1(f) \simeq F_1(g)$，因此 $[F_1(f)] = [F_1(g)]$，映射良定义。对恒等态射，
   
 $$
-(hF)(\id_x) = [F_1(s_0 x)] = [s_0(F_0 x)] = \id_{(hF)(x)}.
+(hF)(\mathrm{id}_x) = [F_1(s_0 x)] = [s_0(F_0 x)] = \mathrm{id}_{(hF)(x)}.
 $$
 
   若 $[g] \circ [f] = [h]$ 由 $\sigma \in \mathcal{C}_2$（$(d_2, d_1, d_0)(\sigma) = (f, h, g)$）见证，则 $(d_2, d_1, d_0)(F_2\sigma) = (F_1 f, F_1 h, F_1 g)$，从而 $F_2(\sigma)$ 是 $(F_1 f, F_1 g)$ 在 $\mathcal{D}$ 中的 $\Lambda^1[2]$-填补，故
@@ -8263,7 +8263,7 @@ $$
 \end{aligned}
 $$
 
-  此外显然 $h(\id_{\mathcal{C}}) = \id_{h\mathcal{C}}$ 且 $h(G \circ F) = hG \circ hF$，故 $h$ 是拟范畴范畴到 $\mathbf{Cat}$ 的函子。
+  此外显然 $h(\mathrm{id}_{\mathcal{C}}) = \mathrm{id}_{h\mathcal{C}}$ 且 $h(G \circ F) = hG \circ hF$，故 $h$ 是拟范畴范畴到 $\mathbf{Cat}$ 的函子。
 2. **单位映射 $\eta_{\mathcal{C}} : \mathcal{C} \to N(h\mathcal{C})$ 的构造**：
   对每个 $n \ge 0$ 与 $0 \le i \le j \le n$，记 $\iota_{ij} : [1] \to [n]$ 为保序映射 $0 \mapsto i,\; 1 \mapsto j$，对 $\sigma \in \mathcal{C}_n$ 简记其棱 $\sigma|_{ij} := \mathcal{C}(\iota_{ij})(\sigma) \in \mathcal{C}_1$（当 $i = j$ 时 $\sigma|_{ii} = s_0(\sigma(i))$）。定义 $(\eta_{\mathcal{C}})_0(x) := x$，并对 $n \ge 1$ 令 $(\eta_{\mathcal{C}})_n(\sigma) \in N(h\mathcal{C})_n = \operatorname{Fun}([n], h\mathcal{C})$ 为脊柱链
   
@@ -8280,16 +8280,16 @@ $$
 $$
 
   恰等于 $(\eta_{\mathcal{C}})_m(\mathcal{C}(\theta)\sigma)$！因此 $\eta_{\mathcal{C}}$ 是单纯映射，且对任意 $F : \mathcal{C} \to \mathcal{D}$ 显然满足自然性 $N(hF) \circ \eta_{\mathcal{C}} = \eta_{\mathcal{D}} \circ F$。
-3. **自然双射 $\operatorname{Fun}(h\mathcal{C}, \mathcal{A}) \cong \Hom_{\mathbf{sSet}}(\mathcal{C}, N(\mathcal{A}))$**：
-  对任意小范畴 $\mathcal{A}$，由命题 18.12 知 $N(\mathcal{A})$ 是拟范畴。若 $\sigma \in N(\mathcal{A})_2$ 见证 $f \simeq g$，则 $(d_2, d_1, d_0)(\sigma) = (f, g, \id_y)$，按神经定义必有 $g = d_1(\sigma) = \id_y \circ f = f$，故同伦类均为单点集；由此得典范范畴同构 $\varepsilon_{\mathcal{A}} : h(N(\mathcal{A})) \xrightarrow{\cong} \mathcal{A}$，$x \mapsto x,\; [f] \mapsto f$。
+3. **自然双射 $\operatorname{Fun}(h\mathcal{C}, \mathcal{A}) \cong \operatorname{Hom}_{\mathbf{sSet}}(\mathcal{C}, N(\mathcal{A}))$**：
+  对任意小范畴 $\mathcal{A}$，由命题 18.12 知 $N(\mathcal{A})$ 是拟范畴。若 $\sigma \in N(\mathcal{A})_2$ 见证 $f \simeq g$，则 $(d_2, d_1, d_0)(\sigma) = (f, g, \mathrm{id}_y)$，按神经定义必有 $g = d_1(\sigma) = \mathrm{id}_y \circ f = f$，故同伦类均为单点集；由此得典范范畴同构 $\varepsilon_{\mathcal{A}} : h(N(\mathcal{A})) \xrightarrow{\cong} \mathcal{A}$，$x \mapsto x,\; [f] \mapsto f$。
 
   定义一对互逆映射：
   
 $$
 \begin{aligned}
-\Phi &: \operatorname{Fun}(h\mathcal{C}, \mathcal{A}) \to \Hom_{\mathbf{sSet}}(\mathcal{C}, N(\mathcal{A})), \\
+\Phi &: \operatorname{Fun}(h\mathcal{C}, \mathcal{A}) \to \operatorname{Hom}_{\mathbf{sSet}}(\mathcal{C}, N(\mathcal{A})), \\
          &\quad \Phi(G) := N(G) \circ \eta_{\mathcal{C}}; \\
-    \Psi &: \Hom_{\mathbf{sSet}}(\mathcal{C}, N(\mathcal{A})) \to \operatorname{Fun}(h\mathcal{C}, \mathcal{A}), \\
+    \Psi &: \operatorname{Hom}_{\mathbf{sSet}}(\mathcal{C}, N(\mathcal{A})) \to \operatorname{Fun}(h\mathcal{C}, \mathcal{A}), \\
          &\quad \Psi(F) := \varepsilon_{\mathcal{A}} \circ hF.
 \end{aligned}
 $$
@@ -8380,15 +8380,15 @@ $$
 **必要性（$\Rightarrow$）：**
 设 $N(\mathcal{C})$ 是 Kan 复形，任取 $\mathcal{C}$ 中态射 $f : x \to y$。
 
-- **用 $\Lambda^0[2]$ 构造左逆**：指定 $d_2$-面为 $f : x \to y$（棱 $0 \to 1$）、$d_1$-面为 $\id_x : x \to x$（棱 $0 \to 2$）。因 $d_1(f) = x = d_1(\id_x)$（公共顶点 $0 = x$），此数据定义外号角 $\Lambda^0[2] \to N(\mathcal{C})$。取填补 $\sigma \in N(\mathcal{C})_2$ 并令 $g := d_0(\sigma) : y \to x$，由神经定义有
+- **用 $\Lambda^0[2]$ 构造左逆**：指定 $d_2$-面为 $f : x \to y$（棱 $0 \to 1$）、$d_1$-面为 $\mathrm{id}_x : x \to x$（棱 $0 \to 2$）。因 $d_1(f) = x = d_1(\mathrm{id}_x)$（公共顶点 $0 = x$），此数据定义外号角 $\Lambda^0[2] \to N(\mathcal{C})$。取填补 $\sigma \in N(\mathcal{C})_2$ 并令 $g := d_0(\sigma) : y \to x$，由神经定义有
   
 $$
-g \circ f = d_0(\sigma) \circ d_2(\sigma) = d_1(\sigma) = \id_x.
+g \circ f = d_0(\sigma) \circ d_2(\sigma) = d_1(\sigma) = \mathrm{id}_x.
 $$
-- **用 $\Lambda^2[2]$ 构造右逆**：对称地指定 $d_0$-面为 $f : x \to y$（棱 $1 \to 2$）、$d_1$-面为 $\id_y : y \to y$（棱 $0 \to 2$）。因 $d_0(f) = y = d_0(\id_y)$（公共顶点 $2 = y$），此数据定义外号角 $\Lambda^2[2] \to N(\mathcal{C})$。取填补 $\tau \in N(\mathcal{C})_2$ 并令 $r := d_2(\tau) : y \to x$，则
+- **用 $\Lambda^2[2]$ 构造右逆**：对称地指定 $d_0$-面为 $f : x \to y$（棱 $1 \to 2$）、$d_1$-面为 $\mathrm{id}_y : y \to y$（棱 $0 \to 2$）。因 $d_0(f) = y = d_0(\mathrm{id}_y)$（公共顶点 $2 = y$），此数据定义外号角 $\Lambda^2[2] \to N(\mathcal{C})$。取填补 $\tau \in N(\mathcal{C})_2$ 并令 $r := d_2(\tau) : y \to x$，则
   
 $$
-f \circ r = d_0(\tau) \circ d_2(\tau) = d_1(\tau) = \id_y.
+f \circ r = d_0(\tau) \circ d_2(\tau) = d_1(\tau) = \mathrm{id}_y.
 $$
 
 由结合律立得 $g = g \circ (f \circ r) = (g \circ f) \circ r = r$，故 $f$ 可逆。因 $f$ 任意，$\mathcal{C}$ 为群胚。

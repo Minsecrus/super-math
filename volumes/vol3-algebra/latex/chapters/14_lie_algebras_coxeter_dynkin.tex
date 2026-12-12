@@ -120,7 +120,7 @@
 \end{proposition}
 
 \begin{proof}
-  设 $x$ 的特征多项式为 $\prod_i(T-a_i)^{m_i}$（$a_i$ 互异），则 $V=\bigoplus_iV^{a_i}$，$V^{a_i}=\Ker(x-a_i)^{m_i}$（第~1.1 节）。由中国剩余定理取 $p$ 使 $p\equiv a_i\pmod{(T-a_i)^{m_i}}$ 对一切 $i$ 成立，且 $p\equiv0\pmod T$（若 $0$ 是某个 $a_i$，此条件已含于前者）。则 $p(x)$ 在 $V^{a_i}$ 上作用为 $a_i$；令 $x_s=p(x)$、$x_n=x-p(x)$，后者在 $V^{a_i}$ 上等于 $x-a_i$，幂零。若 $x=s+n$ 是另一分解，则 $s,n$ 与 $x$ 交换，从而与 $p(x)$ 交换；$x_s-s=n-x_n$ 左边是两个交换的可对角化算子之差，可对角化，右边是两个交换的幂零算子之差，幂零，故为零。(2) 在 $x_s$ 的特征基下 $\ad x_s(E_{ij})=(a_i-a_j)E_{ij}$，故 $\ad x_s$ 可对角化；$\ad x_n$ 幂零（Engel 定理证明的第一段），且 $[\ad x_s,\ad x_n]=\ad[x_s,x_n]=0$，由唯一性得结论。
+  复数域上 $x$ 的特征多项式分裂，分解的存在性、唯一性以及 $x_s = p(x)$、$x_n = q(x)$ 为 $x$ 的多项式直接由第~1 章定理~\ref{thm:ch1-jordan-chevalley} 给出。为使 $p, q$ 无常数项：若 $0$ 是 $x$ 的特征值，则在 $\Ker x$ 上 $x_s = 0$ 迫使 $p(0) = 0$；若 $x$ 可逆，由 Cayley--Hamilton 定理（定理~\ref{thm:ch1-cayley-hamilton}）可将 $\id_V$ 写为 $x$ 的无常数项多项式，从而消去 $p$ 的常数项，并取 $q(T) = T - p(T)$。(2) 记 $x_s$ 的特征值为 $a_i$，在其特征基下 $\ad x_s(E_{ij})=(a_i-a_j)E_{ij}$，故 $\ad x_s$ 可对角化；$\ad x_n$ 幂零（Engel 定理证明的第一段），且 $[\ad x_s,\ad x_n]=\ad[x_s,x_n]=0$，由唯一性得结论。
 \end{proof}
 
 对完全域上的算子，经 Galois 下降同样有 Jordan--Chevalley 分解；对非完全域可能失败：在 $k=\F_p(t)$ 上，$Ae_i=e_{i+1}$（$i<p$）、$Ae_p=te_1$ 的特征多项式为 $T^p-t=(T-t^{1/p})^p$，故 $A_s=t^{1/p}I$ 不定义在 $k$ 上。

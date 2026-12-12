@@ -21,34 +21,32 @@
 局部平凡化 $\varphi_\alpha$ 所诱导的过渡函数族 $\{g_{\alpha\beta}: U_{\alpha\beta} \to G\}$（因 $G$ 作用有效）自动满足三条**1-上循环条件**：
 
 $$
-
-  g_{\alpha\alpha} = e, \qquad g_{\alpha\beta} g_{\beta\alpha} = e, \qquad
-  g_{\alpha\beta} g_{\beta\gamma} = g_{\alpha\gamma} \quad (\text{于 } U_{\alpha\beta\gamma}).
+g_{\alpha\alpha} = e, \qquad g_{\alpha\beta} g_{\beta\alpha} = e, \qquad
+  g_{\alpha\beta} g_{\beta\gamma} = g_{\alpha\gamma} \quad (\text{于 } U_{\alpha\beta\gamma}). \tag{14.1}
 $$
 
 若在同一开覆盖上更换局部平凡化 $\varphi'_\alpha = (x, h_\alpha(x)\cdot -)\circ\varphi_\alpha$（$h_\alpha: U_\alpha \to G$），过渡函数按共轭规则变换为
 
 $$
-
-  g'_{\alpha\beta}(x) = h_\alpha(x)\, g_{\alpha\beta}(x)\, h_\beta(x)^{-1}.
+g'_{\alpha\beta}(x) = h_\alpha(x)\, g_{\alpha\beta}(x)\, h_\beta(x)^{-1}. \tag{14.2}
 $$
 
 > [!IMPORTANT] 定理 14.2（1-上循环重构与 Čech 分类定理）
-> 设 $\mathcal{U} = \{U_\alpha\}_{\alpha\in I}$ 为 $B$ 的开覆盖，$\{g_{\alpha\beta}: U_{\alpha\beta} \to \mathrm{GL}_r(\mathbb{K})\}$ 满足 1-上循环条件 (定义 14.1)。则商空间
+> 设 $\mathcal{U} = \{U_\alpha\}_{\alpha\in I}$ 为 $B$ 的开覆盖，$\{g_{\alpha\beta}: U_{\alpha\beta} \to \mathrm{GL}_r(\mathbb{K})\}$ 满足 1-上循环条件 (14.1)。则商空间
 >
 > $$
 > E = \Bigl(\bigsqcup_{\alpha\in I} U_\alpha \times \mathbb{K}^r\Bigr)\Big/\!\sim, \quad
 >   (x, v)_\beta \sim \bigl(x,\, g_{\alpha\beta}(x) v\bigr)_\alpha \;\; (x\in U_{\alpha\beta})
 > $$
 >
-> 配备投影 $\pi([x,v]_\alpha) = x$ 构成 $B$ 上的秩 $r$ 向量丛，且其过渡函数恰为 $\{g_{\alpha\beta}\}$。此外，两个上循环定义同构向量丛当且仅当在某公共加细开覆盖 $\mathcal{W}$ 上满足上边缘关系 (定义 14.1)，从而诱导自然双射（带基点集合，基点为平凡丛）：
+> 配备投影 $\pi([x,v]_\alpha) = x$ 构成 $B$ 上的秩 $r$ 向量丛，且其过渡函数恰为 $\{g_{\alpha\beta}\}$。此外，两个上循环定义同构向量丛当且仅当在某公共加细开覆盖 $\mathcal{W}$ 上满足上边缘关系 (14.2)，从而诱导自然双射（带基点集合，基点为平凡丛）：
 >
 > $$
 > \operatorname{Vect}^r_{\mathbb{K}}(B) \xrightarrow{\;\sim\;} \check{H}^1\bigl(B;\, \mathrm{GL}_r(\mathbb{K})\bigr)
 >   := \varinjlim_{\mathcal{U}} \check{H}^1\bigl(\mathcal{U};\, \mathrm{GL}_r(\mathbb{K})\bigr).
 > $$
 
-**证明.** 上循环条件 (定义 14.1) 的三条恰好对应关系 $\sim$ 的自反性、对称性与传递性，故 $\sim$ 为等价关系且 $\pi: E \to B$ 良定义。对每个 $\alpha$，自然商映射限制为 $\psi_\alpha: U_\alpha\times\mathbb{K}^r \to \pi^{-1}(U_\alpha)$。由于 $(x,v)_\alpha \sim (x,w)_\alpha \iff w = g_{\alpha\alpha}(x)v = v$，$\psi_\alpha$ 单射；对任意 $y \in \pi^{-1}(U_\alpha)$，若 $y = [x,u]_\beta$ 则 $x \in U_{\alpha\beta}$ 且 $y = [x, g_{\alpha\beta}(x)u]_\alpha$，故 $\psi_\alpha$ 满射。对任意开集 $V \subset U_\alpha \times \mathbb{K}^r$，其饱和原像在 $U_\beta \times \mathbb{K}^r$ 中的交集为 $\{(x,u) \in U_{\alpha\beta}\times\mathbb{K}^r \mid (x, g_{\alpha\beta}(x)u) \in V\}$，由 $g_{\alpha\beta}$ 连续知其开，故 $\psi_\alpha$ 为开映射从而同胚；令 $\varphi_\alpha = \psi_\alpha^{-1}$ 即得局部平凡化，且 $(\varphi_\alpha\circ\varphi_\beta^{-1})(x,u) = (x, g_{\alpha\beta}(x)u)$，在各纤维上线性同构。（若 $B$ 为 Hausdorff 空间，对不同点 $e_1, e_2 \in E$：若 $\pi(e_1)\neq\pi(e_2)$ 用底空间开邻域拉回分离，若同属一纤维 $\pi^{-1}(x)\subset \pi^{-1}(U_\alpha)$ 则由 $U_\alpha\times\mathbb{K}^r$ 的 Hausdorff 性分离。）
+**证明.** 上循环条件 (14.1) 的三条恰好对应关系 $\sim$ 的自反性、对称性与传递性，故 $\sim$ 为等价关系且 $\pi: E \to B$ 良定义。对每个 $\alpha$，自然商映射限制为 $\psi_\alpha: U_\alpha\times\mathbb{K}^r \to \pi^{-1}(U_\alpha)$。由于 $(x,v)_\alpha \sim (x,w)_\alpha \iff w = g_{\alpha\alpha}(x)v = v$，$\psi_\alpha$ 单射；对任意 $y \in \pi^{-1}(U_\alpha)$，若 $y = [x,u]_\beta$ 则 $x \in U_{\alpha\beta}$ 且 $y = [x, g_{\alpha\beta}(x)u]_\alpha$，故 $\psi_\alpha$ 满射。对任意开集 $V \subset U_\alpha \times \mathbb{K}^r$，其饱和原像在 $U_\beta \times \mathbb{K}^r$ 中的交集为 $\{(x,u) \in U_{\alpha\beta}\times\mathbb{K}^r \mid (x, g_{\alpha\beta}(x)u) \in V\}$，由 $g_{\alpha\beta}$ 连续知其开，故 $\psi_\alpha$ 为开映射从而同胚；令 $\varphi_\alpha = \psi_\alpha^{-1}$ 即得局部平凡化，且 $(\varphi_\alpha\circ\varphi_\beta^{-1})(x,u) = (x, g_{\alpha\beta}(x)u)$，在各纤维上线性同构。（若 $B$ 为 Hausdorff 空间，对不同点 $e_1, e_2 \in E$：若 $\pi(e_1)\neq\pi(e_2)$ 用底空间开邻域拉回分离，若同属一纤维 $\pi^{-1}(x)\subset \pi^{-1}(U_\alpha)$ 则由 $U_\alpha\times\mathbb{K}^r$ 的 Hausdorff 性分离。）
 
 最后检验分类双射：任意两个向量丛 $E, E'$ 的平凡化覆盖有公共加细 $\mathcal{W} = \{U_\alpha \cap V_\beta\}$。若 $F: E \xrightarrow{\sim} E'$ 为丛同构，在每片 $W_i \in \mathcal{W}$ 上记 $h_i(x) = (\varphi'_i \circ F \circ \varphi_i^{-1})|_{\{x\}\times\mathbb{K}^r} \in \mathrm{GL}_r(\mathbb{K})$，则在 $W_i \cap W_j$ 上立即有
 
@@ -56,7 +54,7 @@ $$
 g'_{ij} = \varphi'_i \circ (\varphi'_j)^{-1} = (\varphi'_i F \varphi_i^{-1})(\varphi_i \varphi_j^{-1})(\varphi_j F^{-1} (\varphi'_j)^{-1}) = h_i g_{ij} h_j^{-1}.
 $$
 
-反之，若 (定义 14.1) 成立，则局部定义 $F_i(x,v)_i = (x, h_i(x)v)_i$ 满足 $F_i(x, g_{ij}(x)u)_i = (x, h_i g_{ij} u)_i = (x, g'_{ij} h_j u)_i \sim F_j(x, u)_j$，故良好胶合为全局丛同构。 $\blacksquare$
+反之，若 (14.2) 成立，则局部定义 $F_i(x,v)_i = (x, h_i(x)v)_i$ 满足 $F_i(x, g_{ij}(x)u)_i = (x, h_i g_{ij} u)_i = (x, g'_{ij} h_j u)_i \sim F_j(x, u)_j$，故良好胶合为全局丛同构。 $\blacksquare$
 
 ### 14.1.2 函子运算、拉回丛与经典标本
 
@@ -199,9 +197,9 @@ $$
 
 故 $\hat s: U \to Q$ 为 $Q$ 的局部光滑截面，赋予 $Q$ 主 $H$-子丛结构，过渡函数自动落入 $H$。 $\blacksquare$
 
-借助定理 14.9，光滑流形 $M$ 上几乎一切经典几何结构都统一化归为切标架丛 $\mathrm{Fr}(TM)$ 的结构群约化（或覆盖提升），汇总如表定理 14.9。特别地，对正交标架丛 $\mathrm{O}(M) \to M$，正交矩阵行列式 $\det g_{\alpha\beta} \in \{\pm 1\} = {\mathbb{Z}}/2$ 定义了上同调类 $w_1(M) \in \check{H}^1(M;{\mathbb{Z}}/2)$（第一 Stiefel–Whitney 类），其为零当且仅当结构群可约化至 $\mathrm{SO}(n)$（定向）。更进一步，欲沿双重覆盖 $\mathrm{Spin}(n) \to \mathrm{SO}(n)$ 提升 $\mathrm{SO}(n)$-上循环 $\{g_{\alpha\beta}\}$ 至 $\tilde g_{\alpha\beta} \in \mathrm{Spin}(n)$，三重点偏差 $f_{\alpha\beta\gamma} = \tilde g_{\alpha\beta}\tilde g_{\beta\gamma}\tilde g_{\gamma\alpha} \in \ker(\mathrm{Spin}(n)\to\mathrm{SO}(n)) \cong {\mathbb{Z}}/2$ 定义了第二 Stiefel–Whitney 类 $w_2(M) \in \check{H}^2(M;{\mathbb{Z}}/2)$——它恰是第 16 章旋量结构的全部拓扑障碍。
+借助定理 14.9，光滑流形 $M$ 上几乎一切经典几何结构都统一化归为切标架丛 $\mathrm{Fr}(TM)$ 的结构群约化（或覆盖提升），汇总如表 14.1。特别地，对正交标架丛 $\mathrm{O}(M) \to M$，正交矩阵行列式 $\det g_{\alpha\beta} \in \{\pm 1\} = {\mathbb{Z}}/2$ 定义了上同调类 $w_1(M) \in \check{H}^1(M;{\mathbb{Z}}/2)$（第一 Stiefel–Whitney 类），其为零当且仅当结构群可约化至 $\mathrm{SO}(n)$（定向）。更进一步，欲沿双重覆盖 $\mathrm{Spin}(n) \to \mathrm{SO}(n)$ 提升 $\mathrm{SO}(n)$-上循环 $\{g_{\alpha\beta}\}$ 至 $\tilde g_{\alpha\beta} \in \mathrm{Spin}(n)$，三重点偏差 $f_{\alpha\beta\gamma} = \tilde g_{\alpha\beta}\tilde g_{\beta\gamma}\tilde g_{\gamma\alpha} \in \ker(\mathrm{Spin}(n)\to\mathrm{SO}(n)) \cong {\mathbb{Z}}/2$ 定义了第二 Stiefel–Whitney 类 $w_2(M) \in \check{H}^2(M;{\mathbb{Z}}/2)$——它恰是第 16 章旋量结构的全部拓扑障碍。
 
-**表：切标架丛结构群约化与经典几何结构字典**
+**表 14.1：切标架丛结构群约化与经典几何结构字典**
 
 | 结构群约化 $G \rightsquigarrow H$ | 商纤维 $G/H$ | 对应几何结构与存在障碍 |
 | --- | --- | --- |
@@ -252,7 +250,7 @@ $$
 >   E\mathrm{O}(k) := V_k({\mathbb{R}}^\infty) = \varinjlim_N V_k({\mathbb{R}}^N),
 > $$
 >
-> 连同万有主 $\mathrm{O}(k)$-丛 $\pi: E\mathrm{O}(k) \to B\mathrm{O}(k)$ 与万有秩 $k$ 实向量丛 $\gamma^k_{\mathbb{R}} \to B\mathrm{O}(k)$。将 ${\mathbb{R}}$ 换为 ${\mathbb{C}}$ 同样得到 $E\mathrm{U}(k) = V_k({\mathbb{C}}^\infty) \to B\mathrm{U}(k) = \operatorname{Gr}_k({\mathbb{C}}^\infty)$。（等价的解析模型是以可分 Hilbert 空间 $\mathcal{H}$ 上的满秩单射标架空间 $\mathrm{St}_k(\mathcal{H}) \to \operatorname{Gr}_k(\mathcal{H})$ 替代直极限，二者同伦等价。）
+> 连同万有主 $\mathrm{O}(k)$-丛 $\pi: E\mathrm{O}(k) \to B\mathrm{O}(k)$ 与万有秩 $k$ 实向量丛 $\gamma^k_{\mathbb{R}} \to B\mathrm{O}(k)$。将 ${\mathbb{R}}$ 换为 ${\mathbb{C}}$ 同样得到 $E\mathrm{U}(k) = V_k({\mathbb{C}}^\infty) \to B\mathrm{U}(k) = \operatorname{Gr}_k({\mathbb{C}}^\infty)$。（等价的解析模型是以可分 Hilbert 空间 $\mathcal{H}$ 上的满秩单射标架空间 $\mathrm{St}_k(\mathcal{H}) \to \operatorname{Gr}_k(\mathcal{H})$ 替代直极限，二者同伦等价。另参见卷三·第 12 章中 $\operatorname{Gr}(k,N)$ 的射影簇与 Plücker 嵌入构造，以及卷六·第 13 章中的黎曼流形优化——注意卷六以环境维数居前而记作 $\operatorname{Gr}(N,k)$ 与 $\operatorname{St}(N,k)$。）
 
 > [!IMPORTANT] 定理 14.12（无穷 Stiefel 空间的可缩性）
 > 对任意 $k \ge 1$，无穷 Stiefel 空间 $V_k({\mathbb{R}}^\infty)$（以及 $V_k({\mathbb{C}}^\infty)$）可缩。
@@ -305,9 +303,9 @@ $$
 
 注记：对任意紧李群 $G$，由 Peter–Weyl 定理存在忠实表示 $G \hookrightarrow \mathrm{U}(k)$，只需取 $EG = V_k({\mathbb{C}}^\infty)$ 并置 $BG = V_k({\mathbb{C}}^\infty)/G$ 即显式实现万有主 $G$-丛；而对紧基空间上的秩 $k$ 实向量丛，也可直接将定理 14.5(3) 的纤维单射嵌入 $\Phi: E \hookrightarrow M\times{\mathbb{R}}^N$ 改写为具体的高斯分类映射 $f(x) = \Phi(E_x) \in \operatorname{Gr}_k({\mathbb{R}}^N) \subset \operatorname{Gr}_k({\mathbb{R}}^\infty)$。 $\blacksquare$
 
-由同伦长正合列 $\pi_{k}(EG) \to \pi_k(BG) \to \pi_{k-1}(G) \to \pi_{k-1}(EG)$ 及 $\pi_*(EG)=0$ 立得 $\pi_k(BG) \cong \pi_{k-1}(G)$（$k\ge 1$）。特别地，当 $G$ 离散时，$BG$ 是非球面空间 $K(G,1)$；当 $G = \mathrm{U}(1) \simeq S^1$ 时，$B\mathrm{U}(1) = {\mathbb{CP}}^\infty = K({\mathbb{Z}}, 2)$，由此立即得到复线丛的经典分类：$\operatorname{Vect}^1_{\mathbb{C}}(M) \cong [M, K({\mathbb{Z}},2)] \cong H^2(M;{\mathbb{Z}})$（即第一 Chern 类完全分类复线丛！）。常见李群的分类空间汇总如表定理 14.13（表中 ${\mathbb{H}}{\mathbb{P}}^\infty$ 表无穷四元数射影空间）。
+由同伦长正合列 $\pi_{k}(EG) \to \pi_k(BG) \to \pi_{k-1}(G) \to \pi_{k-1}(EG)$ 及 $\pi_*(EG)=0$ 立得 $\pi_k(BG) \cong \pi_{k-1}(G)$（$k\ge 1$）。特别地，当 $G$ 离散时，$BG$ 是非球面空间 $K(G,1)$；当 $G = \mathrm{U}(1) \simeq S^1$ 时，$B\mathrm{U}(1) = {\mathbb{CP}}^\infty = K({\mathbb{Z}}, 2)$，由此立即得到复线丛的经典分类：$\operatorname{Vect}^1_{\mathbb{C}}(M) \cong [M, K({\mathbb{Z}},2)] \cong H^2(M;{\mathbb{Z}})$（即第一 Chern 类完全分类复线丛！）。常见李群的分类空间汇总如表 14.2（表中 ${\mathbb{H}}{\mathbb{P}}^\infty$ 表无穷四元数射影空间）。
 
-**表：经典群的万有主丛 $EG \to BG$ 与同伦分类**
+**表 14.2：经典群的万有主丛 $EG \to BG$ 与同伦分类**
 
 | 结构群 $G$ | 万有全空间 $EG$ | 分类空间 $BG$ | 分类几何对象 |
 | --- | --- | --- | --- |
@@ -326,7 +324,7 @@ $$
 > [!NOTE] 从 Grothendieck 纤维化到规范场与示性类：纤维丛的三大视野
 > 本章的分类定理 $[M, BG] \xrightarrow{\sim} \operatorname{Prin}_G(M)$ 将三个数学分支合为一炉：
 >
-> 1. **范畴视角（卷一·第 16 章）**：逆变函子 $\operatorname{Prin}_G(-): \mathrm{hCW}^{\mathrm{op}} \to {\mathbf{Set}}_*$ 被对象 $BG$ **可表**（Yoneda 引理），万有主丛 $EG \to BG$ 恰是泛元素！
+> 1. **范畴视角（卷一·第 4 章，拉回丛纤维化另见卷一·第 16 章）**：逆变函子 $\operatorname{Prin}_G(-): \mathrm{hCW}^{\mathrm{op}} \to {\mathbf{Set}}_*$ 被对象 $BG$ **可表**（Yoneda 引理），万有主丛 $EG \to BG$ 恰是泛元素！
 > 2. **微分几何视角（第 15 章）**：在主 $G$-丛上引入联络 $1$-形式 $A \in \Omega^1(P;{\mathfrak{g}})$ 与曲率 $F = \mathrm{d} A + \frac{1}{2}[A,A]$，局部规范变换正是上循环共轭 $g'_{\alpha\beta} = h_\alpha g_{\alpha\beta} h_\beta^{-1}$ 的无穷小版本。
 > 3. **代数拓扑视角（第 16 章）**：由于每个主 $G$-丛都由唯一同伦类 $f: M \to BG$ 拉回，万有上同调类 $c \in H^*(BG)$ 的拉回 $f^*(c) \in H^*(M)$ 自动给出自然**示性类**（Stiefel–Whitney 类、Chern 类、Pontryagin 类），并通过 Chern–Weil 同态与曲率多项式精确吻合。
 

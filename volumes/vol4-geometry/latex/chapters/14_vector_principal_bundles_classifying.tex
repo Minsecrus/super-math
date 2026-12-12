@@ -261,7 +261,7 @@ $\SO(n) \leftarrow \Spin(n)$（提升） & $\ker = \Z/2$ & Spin 结构；障碍 
   B\Orth(k) := \Gr_k(\R^\infty) = \varinjlim_N \Gr_k(\R^N), \qquad
   E\Orth(k) := V_k(\R^\infty) = \varinjlim_N V_k(\R^N),
 \]
-连同万有主 $\Orth(k)$-丛 $\pi: E\Orth(k) \to B\Orth(k)$ 与万有秩 $k$ 实向量丛 $\gamma^k_\R \to B\Orth(k)$。将 $\R$ 换为 $\C$ 同样得到 $E\U(k) = V_k(\C^\infty) \to B\U(k) = \Gr_k(\C^\infty)$。（等价的解析模型是以可分 Hilbert 空间 $\mathcal{H}$ 上的满秩单射标架空间 $\mathrm{St}_k(\mathcal{H}) \to \Gr_k(\mathcal{H})$ 替代直极限，二者同伦等价。）
+连同万有主 $\Orth(k)$-丛 $\pi: E\Orth(k) \to B\Orth(k)$ 与万有秩 $k$ 实向量丛 $\gamma^k_\R \to B\Orth(k)$。将 $\R$ 换为 $\C$ 同样得到 $E\U(k) = V_k(\C^\infty) \to B\U(k) = \Gr_k(\C^\infty)$。（等价的解析模型是以可分 Hilbert 空间 $\mathcal{H}$ 上的满秩单射标架空间 $\mathrm{St}_k(\mathcal{H}) \to \Gr_k(\mathcal{H})$ 替代直极限，二者同伦等价。另参见卷三·第~12 章中 $\Gr(k,N)$ 的射影簇与 Pl\"ucker 嵌入构造，以及卷六·第~13 章中的黎曼流形优化——注意卷六以环境维数居前而记作 $\Gr(N,k)$ 与 $\operatorname{St}(N,k)$。）
 \end{definition}
 
 \begin{theorem}[无穷 Stiefel 空间的可缩性]\label{thm:ch14-stiefel-contractible}
@@ -344,7 +344,7 @@ $\U(k)$ & $V_k(\C^\infty)$ & $\Gr_k(\C^\infty)$ & 秩 $k$ 复向量丛 \\
 \begin{masterbox}[从 Grothendieck 纤维化到规范场与示性类：纤维丛的三大视野]
 本章的分类定理 $[M, BG] \xrightarrow{\sim} \Prin_G(M)$ 将三个数学分支合为一炉：
 \begin{enumerate}
-  \item \textbf{范畴视角（卷一·第~16 章）}：逆变函子 $\Prin_G(-): \mathrm{hCW}\op \to \Set_*$ 被对象 $BG$ \textbf{可表}（Yoneda 引理），万有主丛 $EG \to BG$ 恰是泛元素！
+  \item \textbf{范畴视角（卷一·第~4 章，拉回丛纤维化另见卷一·第~16 章）}：逆变函子 $\Prin_G(-): \mathrm{hCW}\op \to \Set_*$ 被对象 $BG$ \textbf{可表}（Yoneda 引理），万有主丛 $EG \to BG$ 恰是泛元素！
   \item \textbf{微分几何视角（第~15 章）}：在主 $G$-丛上引入联络 $1$-形式 $A \in \Omega^1(P;\fg)$ 与曲率 $F = \dd A + \frac{1}{2}[A,A]$，局部规范变换正是上循环共轭 $g'_{\alpha\beta} = h_\alpha g_{\alpha\beta} h_\beta^{-1}$ 的无穷小版本。
   \item \textbf{代数拓扑视角（第~16 章）}：由于每个主 $G$-丛都由唯一同伦类 $f: M \to BG$ 拉回，万有上同调类 $c \in H^*(BG)$ 的拉回 $f^*(c) \in H^*(M)$ 自动给出自然\term{示性类}（Stiefel--Whitney 类、Chern 类、Pontryagin 类），并通过 Chern--Weil 同态与曲率多项式精确吻合。
 \end{enumerate}

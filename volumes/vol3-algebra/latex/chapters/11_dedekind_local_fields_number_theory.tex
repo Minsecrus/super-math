@@ -201,6 +201,8 @@ $\R^n$ 中的\textbf{格}（lattice）指由一组 $\R$-基生成的子群 $\Lam
   故存在 $\lambda \neq \mu$ 使 $(S - \lambda)\cap(S - \mu) \neq \emptyset$，即 $x - \lambda = y - \mu$，$x, y \in S$。于是 $0 \neq \lambda - \mu = x - y = \frac12(2x) + \frac12(-2y) \in X$，因为 $2x, -2y \in X$ 且 $X$ 凸。若 $X$ 紧且只有 $\geq$，对每个 $\varepsilon > 0$，$(1+\varepsilon)X$ 含非零格点；这些格点都落在紧集 $2X$ 中，只有有限个，故某个非零格点属于一切 $(1+\varepsilon)X$，从而属于闭集 $X$。
 \end{proof}
 
+Minkowski 凸体定理给出格中最短非零向量长度的上界，其在格密码中的应用见卷五·第~20 章。
+
 设 $K$ 有 $r$ 个实嵌入 $\sigma_1, \dots, \sigma_r$ 与 $s$ 对共轭复嵌入，每对取一个 $\sigma_{r+1}, \dots, \sigma_{r+s}$，$n = r + 2s$。典范嵌入 $j : K \to \R^r\times\C^s \cong \R^n$ 定义为 $j(\alpha) = (\sigma_1\alpha, \dots, \sigma_{r+s}\alpha)$，其中 $\C$ 经 $(\operatorname{Re}, \operatorname{Im})$ 等同于 $\R^2$。
 
 \begin{lemma}[理想格的协体积]\label{lem:ch11-covolume}
@@ -407,7 +409,7 @@ $\R^n$ 中的\textbf{格}（lattice）指由一组 $\R$-基生成的子群 $\Lam
 \end{example}
 
 \begin{pitfall}[模 $p$ 的根未必能提升；局部可解未必整体可解]
-  $x^3 - 5$ 模 $3$ 有根 $2$，但 $|f(2)|_3 = |3|_3 = \frac13$ 而 $|f'(2)|_3^2 = |12|_3^2 = \frac19$，条件不成立；事实上模 $9$ 的立方只有 $0, \pm 1$，$5$ 不是模 $9$ 的立方，故没有 $3$ 进根。$x^2 - 5$ 模 $4$ 有根 $1$，但 $5 \not\equiv 1 \pmod 8$，故 $5 \notin \Q_2^{\times 2}$。障碍由 $|f'(a)|_p$（与 $f$ 的判别式的 $p$ 进赋值相关）度量：模 $p$ 的单根总能提升，重根需要更高精度的近似。另一类误解是把“在 $\R$ 与一切 $\Q_p$ 中可解”当作整体可解。对整数解这确实不成立：$x^2 + 11y^2 = 3$ 在 $\R$ 与一切 $\Z_p$ 中可解却没有整数解，表示 $3$ 的是与 $x^2 + 11y^2$ 同一亏格的型 $3x^2 + 2xy + 4y^2$，局部数据无法区分同一亏格中的不同类；但它有有理解 $(\frac12, \frac12)$，与 Hasse--Minkowski 定理相符。对有理解，三次方程 $3x^3 + 4y^3 + 5z^3 = 0$ 在 $\R$ 与一切 $\Q_p$ 中有非零解而在 $\Q$ 中没有（第~\ref{sec:ch11-local-global} 小节），其障碍由相应椭圆曲线的 Tate--Shafarevich 群度量（第~18 章）。
+  $x^3 - 5$ 模 $3$ 有根 $2$，但 $|f(2)|_3 = |3|_3 = \frac13$ 而 $|f'(2)|_3^2 = |12|_3^2 = \frac19$，条件不成立；事实上模 $9$ 的立方只有 $0, \pm 1$，$5$ 不是模 $9$ 的立方，故没有 $3$ 进根。$x^2 - 5$ 模 $4$ 有根 $1$，但 $5 \not\equiv 1 \pmod 8$，故 $5 \notin \Q_2^{\times 2}$。障碍由 $|f'(a)|_p$（与 $f$ 的判别式的 $p$ 进赋值相关）度量：模 $p$ 的单根总能提升，重根需要更高精度的近似。另一类误解是把“在 $\R$ 与一切 $\Q_p$ 中可解”当作整体可解。对整数解这确实不成立：$x^2 + 11y^2 = 3$ 在 $\R$ 与一切 $\Z_p$ 中可解却没有整数解，表示 $3$ 的是与 $x^2 + 11y^2$ 同一亏格的型 $3x^2 + 2xy + 4y^2$，局部数据无法区分同一亏格中的不同类；但它有有理解 $(\frac12, \frac12)$，与 Hasse--Minkowski 定理相符。对有理解，三次方程 $3x^3 + 4y^3 + 5z^3 = 0$ 在 $\R$ 与一切 $\Q_p$ 中有非零解而在 $\Q$ 中没有（第~\ref{subsec:ch11-local-global} 小节），其障碍由相应椭圆曲线的 Tate--Shafarevich 群度量（第~18 章）。
 \end{pitfall}
 
 \subsection{局部域与绝对值的延拓}
@@ -428,7 +430,7 @@ $\R^n$ 中的\textbf{格}（lattice）指由一组 $\R$-基生成的子群 $\Lam
 
 对数域 $K$，绝对值的等价类称为\textbf{位}（place）。Ostrowski 定理推广为：$K$ 的位恰为每个非零素理想 $\fp$ 给出的有限位，以及 $r$ 个实位与 $s$ 个复位。完备化 $K_\fp$ 是 $\Q_p$ 的 $e(\fp/p)f(\fp/p)$ 次扩张，且 $K\otimes_\Q\Q_p \cong \prod_{\fp\mid p}K_\fp$，与 $K\otimes_\Q\R \cong \R^r\times\C^s$ 平行，这是 $\sum e_if_i = n$ 的局部解释。取规范化 $|x|_\fp = \Nm(\fp)^{-v_\fp(x)}$、实位 $|\sigma x|$、复位 $|\sigma x|^2$，乘积公式 $\prod_v|x|_v = 1$ 成立：有限位之积是 $\Nm(x\OO_K)^{-1} = |\Nm_{K/\Q}(x)|^{-1}$（命题~\ref{prop:ch11-norm}），无限位之积是 $|\Nm_{K/\Q}(x)|$。
 
-\subsection{\texorpdfstring{局部--整体原理、Dedekind $\zeta$ 函数与类域论}{局部--整体原理、Dedekind zeta 函数与类域论}}\label{sec:ch11-local-global}
+\subsection{\texorpdfstring{局部--整体原理、Dedekind $\zeta$ 函数与类域论}{局部--整体原理、Dedekind zeta 函数与类域论}}\label{subsec:ch11-local-global}
 
 \begin{theorem}[Hasse--Minkowski]\label{thm:ch11-hasse-minkowski}
   \idxtarget{idx:ch11-hasse-minkowski}设 $q$ 是 $\Q$ 上的非退化二次型。$q$ 有非零有理零点当且仅当它在 $\R$ 与每个 $\Q_p$ 上有非零零点。由此，两个非退化有理二次型在 $\Q$ 上等价当且仅当它们在 $\R$ 与每个 $\Q_p$ 上等价。
@@ -569,7 +571,7 @@ example : forall x : Nat, x < 8 -> x % 2 = 1 -> x * x % 8 = 1 := by decide
     \item \textbf{单位}：$\OO_K^\times \cong \mu_K\times\Z^{r+s-1}$，对数嵌入的像 $\ell(\OO_K^\times)$ 是超平面 $H$ 中的格，删去一个坐标后其协体积即调节子 $R_K$；$h_K$、$R_K$、$w_K$、$d_K$ 一同进入解析类数公式。
     \item \textbf{素数的分解}：$p\OO_K$ 的分解型 $(e_i, f_i)$ 满足 $\sum e_if_i = n$；分歧素数恰为 $d_K$ 的素因子；不分歧素数的分解型在二次域中由 Legendre 符号决定，在 $\Q(\zeta_m)$ 中由 $p \bmod m$ 的阶决定，在一般 Abel 扩张中由 Artin 符号决定。
     \item \textbf{局部域与二次型}：$\Q$ 的完备化只有 $\R$ 与诸 $\Q_p$（Ostrowski）；局部域由 $\R$、$\C$、$\Q_p$ 的有限扩张与 $\F_q((t))$ 穷尽；$\Q_p$ 上二次型由维数、判别式与 Hasse 不变量完全分类，$\Q$ 上再加符号差，由 Hasse--Minkowski 定理拼合。
-    \item \textbf{跨章}：整性、Nakayama 引理与维数取自第~9 章，Smith 标准形取自第~5.1 节；$\Cl(\OO_K) = \Pic(\Spec\OO_K)$ 与曲线的除子类群同属第~12.3 节的框架，有限域上曲线的 $\zeta$ 函数（第~13.3 节）是 $\zeta_K$ 的函数域类比；$\Z_p = \varprojlim\Z/p^k$ 与 $\Gal(\bar\F_p/\F_p) \cong \hat\Z$ 见第~8.3 节；Hilbert 符号与四元数代数、Brauer 群的联系见第~4.2 节；$\zeta_K$ 与 $L$ 函数衔接卷二·第~8 章与本卷第~18 章，后者把类域论作为 Langlands 纲领的 $\GL_1$ 情形；类群与单位见第~11.2 节，模 $p$ 的多项式分解见第~19.3 节。有限域上的数论变换与格基约化分别见卷五·第~17、20 章。
+    \item \textbf{跨章}：整性、Nakayama 引理与维数取自第~9 章，Smith 标准形取自第~5.1 节；$\Cl(\OO_K) = \Pic(\Spec\OO_K)$ 与曲线的除子类群同属第~12.3 节的框架，有限域上曲线的 $\zeta$ 函数（第~13.3 节）是 $\zeta_K$ 的函数域类比；$\Z_p = \varprojlim\Z/p^k$ 与 $\Gal(\bar\F_p/\F_p) \cong \hat\Z$ 见第~8.3 节；Hilbert 符号与四元数代数、Brauer 群的联系见第~4.2 节；$\zeta_K$ 与 $L$ 函数衔接卷二·第~8 章与本卷第~18 章，后者把类域论作为 Langlands 纲领的 $\GL_1$ 情形；数域整基、素理想分解与模 $p$ 多项式分解算法见第~19.3 节。有限域上的数论变换与格基约化分别见卷五·第~17、20 章。
   \end{itemize}
 \end{masterbox}
 

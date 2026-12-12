@@ -56,15 +56,15 @@
   
   
   
-**表：第一、二编（第 1–8 章）原著溯源与跨卷接口矩阵**
+**表 B.1：第一、二编（第 1–8 章）原著溯源与跨卷接口矩阵**
 
   
 | 本卷章节 | 主要数学原著定位 | 代码镜像与反例要点 | 跨卷接口（向上调用 / 向下输出） |
 | --- | --- | --- | --- |
-| 第 1 章 光滑流形、切丛与横截性 | Nicolaescu GM Ch. 1–2；Hitchin DM（流形、切向量、映射度、附录 Sard 定理） | Python：$S^2$ 球极投影图卡转移与映射度的双路径计算；带双原点直线、单射浸入而非嵌入 | 调用卷二·第 3 章反函数定理；输出至本卷第 3 章映射度的积分公式与第 16 章 Euler 类 |
+| 第 1 章 光滑流形、切丛与横截性 | Nicolaescu GM Ch. 1–2；Hitchin DM（流形、切向量、映射度、附录 Sard 定理） | Python：$S^2$ 球极投影图卡转移与映射度的双路径计算；带双原点直线、单射浸入而非嵌入 | 调用卷二·第 3 章反函数定理；输出至本卷第 3 章流形积分与 Brouwer 不动点定理、第 16 章 Euler 类 |
 | 第 2 章 向量场流、Lie 导数与 Frobenius 可积性 | Nicolaescu GM §3.1–3.2；Hitchin DM（向量场、单参数群、Lie 括号） | Python：非完整分布的 Lie 括号与 RK4 闭合环路漂移；$\dot x = x^2$ 有限时间爆破 | 调用卷三·第 14 章 Lie 代数；输出至本卷第 8 章接触结构与第 15 章曲率的可积性解释 |
 | 第 3 章 外微分形式、Stokes 定理与 de Rham 上同调 | Hitchin DM（微分形式、积分、Stokes、顶次 de Rham）；Nicolaescu GM §3.4、§7.1；Carroll GR Ch. 1 | Python：穿孔平面绕数积分、${\mathbb{R}}^3$ 中 Stokes 定理数值检验；${\mathbb{R}}^2 \setminus \{0\}$ 上闭而不恰当的形式 | 调用卷一·第 8 章余端与卷三·第 1 章外代数；输出至本卷第 10、17、20 章 |
-| 第 4 章 仿射联络、Levi-Civita 联络与 Cartan 活动标架 | Ziller RG；Nicolaescu GM §3.3、§4.1；Carroll GR Ch. 3；Hitchin DM（度规张量、测地流） | Python：球面与环面测地 ODE、球面八分体三角形的完整角亏；Christoffel 符号非张量 | 调用卷二·第 14 章线性 ODE；输出至卷六·第 13 章 Riemann 流形优化与第 18 章信息几何 |
+| 第 4 章 仿射联络、Levi-Civita 联络与 Cartan 活动标架 | Ziller RG；Nicolaescu GM §3.3、§4.1；Carroll GR Ch. 3；Hitchin DM（度规张量、测地流） | Python：球面与环面测地 ODE、球面八分体三角形的完整角亏；Christoffel 符号非张量 | 调用卷二·第 14 章线性 ODE；输出至卷六·第 13 章 Riemann 流形优化与卷六·第 18 章信息几何 |
 | 第 5 章 曲率张量、变分公式、极小曲面与比较定理 | Ziller RG；Nicolaescu GM §4.2、Ch. 5；Topping RF Ch. 2 | Python：常曲率 Jacobi 场、悬链面曲率、三维测地球体积比；割点与共轭点的区别 | 输出至本卷第 7 章综合曲率与第 19 章正标量曲率障碍 |
 | 第 6 章 几何流与伪 Riemann 时空导引 | Topping RF Ch. 1–2、5–6、8；Carroll GR Ch. 3–4、7 | Python：三角网格离散共形 Ricci 流、Schwarzschild 光线追踪；Lorentz 几何中 Hopf–Rinow 失效 | 对照卷二·第 16 章抛物方程；输出至本卷第 13 章几何化 |
 | 第 7 章 度量几何、Gromov–Hausdorff 收敛与综合曲率 | AKP Part I–II；Lott–Villani §1–5、§7；Topping RF Ch. 7 | Python：扁平环面塌缩、对应关系失真优化、树与圆周的 $\mathrm{CAT}(0)$ 检验；局部 $\mathrm{CAT}(0)$ 而非整体 $\mathrm{CAT}(0)$ | 输出至卷六·第 17 章最优传输与 Wasserstein 几何 |
@@ -73,12 +73,12 @@
   
   
   
-**表：第三编（第 9–13 章）原著溯源与跨卷接口矩阵**
+**表 B.2：第三编（第 9–13 章）原著溯源与跨卷接口矩阵**
 
   
 | 本卷章节 | 主要数学原著定位 | 代码镜像与反例要点 | 跨卷接口（向上调用 / 向下输出） |
 | --- | --- | --- | --- |
-| 第 9 章 基本群、覆叠空间与 Seifert–van Kampen 定理 | Hatcher AT Ch. 0–1；May Concise Ch. 1–4；Nicolaescu GM Ch. 6 | Python：有限覆叠图的 Schreier 自由基、多边形粘合字识别闭曲面；夏威夷耳环无万有覆叠 | 调用卷一·第 3、4、7 章（函子性、可表性、余单子）与卷三·第 2 章自由群、第 7 章 Galois 对应 |
+| 第 9 章 基本群、覆叠空间与 Seifert–van Kampen 定理 | Hatcher AT Ch. 0–1；May Concise Ch. 1–4；Nicolaescu GM Ch. 6 | Python：有限覆叠图的 Schreier 自由基、多边形粘合字识别闭曲面；夏威夷耳环无万有覆叠 | 调用卷一·第 3、4、7 章（函子性、可表性、余单子）与卷三·第 2 章自由群、卷三·第 7 章 Galois 对应 |
 | 第 10 章 同调、上同调环与 Poincaré 对偶 | Hatcher AT Ch. 2–3（§2.C、§3.B）；May Concise Ch. 12–21；Nicolaescu GM §7.2–7.3 | Python：单纯边界矩阵、实系数与模 $2$ Betti 数、环面杯积；万有系数分裂的非自然性 | 调用卷一·第 10 章阿贝尔范畴与卷三·第 5 章 Ext/Tor；输出至本卷第 16–17 章 |
 | 第 11 章 高阶同伦群、纤维化、谱序列与有理同伦论 | Hatcher AT Ch. 4（§4.B、§4.D）；Hatcher SSAT Ch. 1；May Concise Ch. 6–11、22；Hess RHT | Python：Hopf 纤维环绕积分、球面极小模型的自动校验；同调等价而非同伦等价 | 调用卷一·第 17 章模型范畴与卷三·第 17 章 DGA |
 | 第 12 章 广义上同调、Steenrod 运算、$K$-理论与配边理论 | Hatcher AT §4.E–4.F、§4.L；Hatcher SSAT Ch. 2；Hatcher VBKT §2.1–2.3；May Concise Ch. 24–25；Freed Bordism Lect. 1–5、9–10 | Python：Steenrod 平方 Adem 关系检验、$K$-理论 Adams 运算；Milnor 怪球、低维配边障碍 | 调用卷一·第 18 章高阶范畴；输出至本卷第 16、19 章 |
@@ -87,7 +87,7 @@
   
   
   
-**表：第四、五编（第 14–20 章）原著溯源与跨卷接口矩阵**
+**表 B.3：第四、五编（第 14–20 章）原著溯源与跨卷接口矩阵**
 
   
 | 本卷章节 | 主要数学原著定位 | 代码镜像与反例要点 | 跨卷接口（向上调用 / 向下输出） |
@@ -97,5 +97,5 @@
 | 第 16 章 示性类、Spin 旋量丛与 Dirac 算子 | Nicolaescu GM Ch. 8、12；Hatcher VBKT Ch. 3；Freed Bordism Lect. 7–8；Figueroa Spin（Clifford 代数、Pin 与 Spin、Spin 流形） | Python：两带格点模型的 Fukui–Hatsugai–Suzuki 离散 Chern 数；Chern–Weil 看不见挠类与 ${\mathbb{Z}}/2$ 类 | 调用卷三·第 1 章 Clifford 代数；输出至本卷第 19 章 |
 | 第 17 章 Hodge 理论与 Morse 理论 | Nicolaescu Morse Ch. 1–2、4；Nicolaescu GM Ch. 10；Demailly CADG Ch. VI；Moroianu KG Part 3；Crane DDG Ch. 8 | Python：Morse 临界点搜寻、子水平集拓扑变迁、$S^1$ 离散 Hodge 分解；非紧与不可定向时 Hodge 理论失效 | 调用卷二·第 16 章椭圆正则性；输出至本卷第 19–20 章 |
 | 第 18 章 复流形、Kähler 几何与 Calabi–Yau 流形 | Moroianu KG Part 1–6；Demailly CADG Ch. I、V–VII；Cannas LSG Ch. 12–15；Figueroa Spin（平行旋量） | Python：Fubini–Study 势、Kähler 闭性、Ricci 常数与第一 Chern 类数值验证；Hopf 曲面非 Kähler | 调用卷二·第 8 章多复变与卷三·第 14 章 ${\mathfrak{sl}}_2$ 表示 |
-| 第 19 章 Atiyah–Singer 指标定理 | Nicolaescu GM Ch. 9–12；Freed Bordism Lect. 11–12；Moroianu KG Part 5 | Python：连续与离散 Gauss–Bonnet、圆周分次热核超迹；自伴与奇数维情形的零指标 | 调用卷二·第 12 章 Fredholm 理论与第 16 章热核、卷一·第 13 章超范畴、卷三·第 13 章层上同调 |
+| 第 19 章 Atiyah–Singer 指标定理 | Nicolaescu GM Ch. 9–12；Freed Bordism Lect. 11–12；Moroianu KG Part 5 | Python：连续与离散 Gauss–Bonnet、圆周分次热核超迹；自伴与奇数维情形的零指标 | 调用卷二·第 12 章 Fredholm 理论与卷二·第 16 章热核、卷一·第 13 章超范畴、卷三·第 13 章层上同调 |
 | 第 20 章 离散微分几何、计算几何与拓扑数据分析 | Crane DDG Ch. 2、4–6；Dey–Wang CTDA Ch. 1–4 | Python：Delaunay 余切谱与 Bessel 零点对比、自包含 $\mathbb{F}_2$ 持续同调与瓶颈距离；钝角网格的负余切权 | 调用卷三·第 4 章箭图表示（持续模的条形码分解） |

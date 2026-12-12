@@ -24,8 +24,7 @@
 > 特别地，对两个 $1$-形式 $\alpha,\beta \in \Omega^1(M)$，有
 >
 > $$
->
->   (\alpha \wedge \beta)(X, Y) = \alpha(X)\beta(Y) - \alpha(Y)\beta(X).
+> (\alpha \wedge \beta)(X, Y) = \alpha(X)\beta(Y) - \alpha(Y)\beta(X). \tag{3.1}
 > $$
 
 在此约定下，直和 $\Omega^*(M) = \bigoplus_{k=0}^n \Omega^k(M)$ 构成结合且分级交换的 ${\mathbb{R}}$-代数，即对 $\alpha \in \Omega^p(M), \beta \in \Omega^q(M)$ 满足 $\alpha \wedge \beta = (-1)^{pq}\beta \wedge \alpha$。在局部坐标卡 $(U; x^1,\dots,x^n)$ 中，基底 $k$-形式 $\mathrm{d} x^I := \mathrm{d} x^{i_1} \wedge \cdots \wedge \mathrm{d} x^{i_k}$（$I = (i_1 < \cdots < i_k)$）满足 $(\mathrm{d} x^{i_1}\wedge\cdots\wedge\mathrm{d} x^{i_k})(v_1,\dots,v_k) = \det(\mathrm{d} x^{i_a}(v_b))$，任意 $\alpha \in \Omega^k(M)$ 在 $U$ 上可唯一展开为
@@ -70,10 +69,9 @@ $$
 **步骤 2（局部存在性与唯一性）**：在坐标卡 $(U; x^1,\dots,x^n)$ 中，对 $\alpha = \sum_I a_I\,\mathrm{d} x^I$（$I = (i_1 < \cdots < i_k)$）定义
 
 $$
-
-  \mathrm{d}_U \alpha := \sum_I \mathrm{d} a_I \wedge \mathrm{d} x^I
+\mathrm{d}_U \alpha := \sum_I \mathrm{d} a_I \wedge \mathrm{d} x^I
   = \sum_{j=1}^n \sum_I \frac{\partial a_I}{\partial x^j}\,
-    \mathrm{d} x^j \wedge \mathrm{d} x^I.
+    \mathrm{d} x^j \wedge \mathrm{d} x^I. \tag{3.2}
 $$
 
 当 $k=0$ 时显然满足 (1)。再次作用 $\mathrm{d}_U$，得
@@ -117,22 +115,20 @@ $$ $\blacksquare$
 >
 > $$
 > \begin{gathered}
->
->   (\mathrm{d}\alpha)(X_0,\dots,X_k)
+> (\mathrm{d}\alpha)(X_0,\dots,X_k)
 >   = \sum_{i=0}^k (-1)^i X_i\bigl(\alpha(X_0,\dots,\widehat{X_i},\dots,X_k)\bigr) \\
 >   + \sum_{0 \le i < j \le k} (-1)^{i+j}
 >     \alpha\bigl([X_i, X_j], X_0,\dots,\widehat{X_i},\dots,\widehat{X_j},\dots,X_k\bigr).
-> \end{gathered}
+> \end{gathered} \tag{3.3}
 > $$
 >
 > 特别地，对 $1$-形式 $\alpha \in \Omega^1(M)$，
 >
 > $$
->
->   (\mathrm{d}\alpha)(X, Y) = X\bigl(\alpha(Y)\bigr) - Y\bigl(\alpha(X)\bigr) - \alpha([X, Y]).
+> (\mathrm{d}\alpha)(X, Y) = X\bigl(\alpha(Y)\bigr) - Y\bigl(\alpha(X)\bigr) - \alpha([X, Y]). \tag{3.4}
 > $$
 
-**证明.** 记式 (命题 3.4) 右端为 $D\alpha(X_0,\dots,X_k)$。直接检验可知 $D\alpha$ 关于 $(X_0,\dots,X_k)$ 交错且 ${\mathbb{R}}$-多重线性。再验证对 $f \in C^\infty(M)$ 在第 $0$ 个变元处的 $C^\infty(M)$-线性性：将 $X_0$ 换为 $f X_0$，第一和中 $i=0$ 项给出 $f X_0(\alpha(X_1,\dots,X_k))$，而 $i \ge 1$ 项多出 $\sum_{i=1}^k (-1)^i X_i(f)\,\alpha(X_0,\dots,\widehat{X_i},\dots,X_k)$；第二和中利用 $[f X_0, X_j] = f[X_0, X_j] - X_j(f) X_0$，多出
+**证明.** 记式 (3.3) 右端为 $D\alpha(X_0,\dots,X_k)$。直接检验可知 $D\alpha$ 关于 $(X_0,\dots,X_k)$ 交错且 ${\mathbb{R}}$-多重线性。再验证对 $f \in C^\infty(M)$ 在第 $0$ 个变元处的 $C^\infty(M)$-线性性：将 $X_0$ 换为 $f X_0$，第一和中 $i=0$ 项给出 $f X_0(\alpha(X_1,\dots,X_k))$，而 $i \ge 1$ 项多出 $\sum_{i=1}^k (-1)^i X_i(f)\,\alpha(X_0,\dots,\widehat{X_i},\dots,X_k)$；第二和中利用 $[f X_0, X_j] = f[X_0, X_j] - X_j(f) X_0$，多出
 
 $$
 \sum_{j=1}^k (-1)^{0+j}(-X_j(f))\,\alpha(X_0, X_1,\dots,\widehat{X_j},\dots,X_k),
@@ -148,7 +144,7 @@ $$
   (\partial_{x^{s_0}},\dots,\widehat{\partial_{x^{s_i}}},\dots,\partial_{x^{s_k}}).
 $$
 
-按行列式沿第一行展开法则，这恰好等于 $(\mathrm{d} g \wedge \mathrm{d} x^{r_1}\wedge\cdots\wedge\mathrm{d} x^{r_k})(\partial_{x^{s_0}},\dots,\partial_{x^{s_k}}) = (\mathrm{d}\alpha)(\partial_{x^{s_0}},\dots,\partial_{x^{s_k}})$。当 $k=1$ 时即得 (命题 3.4)。 $\blacksquare$
+按行列式沿第一行展开法则，这恰好等于 $(\mathrm{d} g \wedge \mathrm{d} x^{r_1}\wedge\cdots\wedge\mathrm{d} x^{r_k})(\partial_{x^{s_0}},\dots,\partial_{x^{s_k}}) = (\mathrm{d}\alpha)(\partial_{x^{s_0}},\dots,\partial_{x^{s_k}})$。当 $k=1$ 时即得 (3.4)。 $\blacksquare$
 
 为将向量场生成的局部流作用与外微分联系起来，引入缩并（内积）算子。
 
@@ -167,8 +163,7 @@ $$
 > 对任意向量场 $X \in {\mathfrak{X}}(M)$ 与微分形式 $\alpha \in \Omega^k(M)$，恒有
 >
 > $$
->
->   \mathcal{L}_X \alpha = \mathrm{d}(\iota_X \alpha) + \iota_X(\mathrm{d} \alpha).
+> \mathcal{L}_X \alpha = \mathrm{d}(\iota_X \alpha) + \iota_X(\mathrm{d} \alpha). \tag{3.5}
 > $$
 
 **证明.** 记 $R_X := \mathrm{d} \circ \iota_X + \iota_X \circ \mathrm{d} : \Omega^k(M) \to \Omega^k(M)$。先检验 $R_X$ 与 $\mathcal{L}_X$ 同为保持阶数的分级（$0$ 阶）导子且均与 $\mathrm{d}$ 交换：
@@ -211,13 +206,12 @@ $$
 > 称为**左不变 Maurer–Cartan 1-形式**（对矩阵李群 $G \subset \mathrm{GL}(m,{\mathbb{R}})$ 简记为 $\theta = g^{-1}\mathrm{d} g$）。记 ${\mathfrak{g}}$-值 $1$-形式的括号 $[\alpha,\beta](X,Y) := [\alpha(X),\beta(Y)] - [\alpha(Y),\beta(X)]$，则 $\theta$ 满足**Maurer–Cartan 结构方程**
 >
 > $$
->
->   \mathrm{d}\theta + \frac{1}{2}[\theta, \theta] = 0.
+> \mathrm{d}\theta + \frac{1}{2}[\theta, \theta] = 0. \tag{3.6}
 > $$
 >
-> 对矩阵李群，式 (命题 3.7) 亦可写为 $\mathrm{d}\theta + \theta \wedge \theta = 0$。
+> 对矩阵李群，式 (3.6) 亦可写为 $\mathrm{d}\theta + \theta \wedge \theta = 0$。
 
-**证明.** 取 ${\mathfrak{g}}$ 的一组基 $\{E_a\}$，展开 $\theta = \sum_a \theta^a E_a$，则每个 $\theta^a \in \Omega^1(G)$ 是左不变标量 $1$-形式。对任意左不变向量场 $X, Y \in {\mathfrak{X}}(G)$（由 $X_e, Y_e \in {\mathfrak{g}}$ 生成），函数 $\theta(X) \equiv X_e$ 与 $\theta(Y) \equiv Y_e$ 均为 ${\mathfrak{g}}$-值常函数。由式 (命题 3.4) 逐分量计算得
+**证明.** 取 ${\mathfrak{g}}$ 的一组基 $\{E_a\}$，展开 $\theta = \sum_a \theta^a E_a$，则每个 $\theta^a \in \Omega^1(G)$ 是左不变标量 $1$-形式。对任意左不变向量场 $X, Y \in {\mathfrak{X}}(G)$（由 $X_e, Y_e \in {\mathfrak{g}}$ 生成），函数 $\theta(X) \equiv X_e$ 与 $\theta(Y) \equiv Y_e$ 均为 ${\mathfrak{g}}$-值常函数。由式 (3.4) 逐分量计算得
 
 $$
 (\mathrm{d}\theta)(X, Y) = X(\theta(Y)) - Y(\theta(X)) - \theta([X, Y])
@@ -275,9 +269,8 @@ $$
 在 ${\mathbb{R}}^n_+$ 的正定向边界坐标卡 $(U; x^1,\dots,x^n)$ 中，取 $\mu = \mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^n$ 与外法向 $\nu = -\partial_{x^n}$，则直接算得诱导边界定向形式为
 
 $$
-
-  \iota_{-\partial_{x^n}}(\mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^n)\big|_{x^n=0}
-  = (-1)^n\,\mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^{n-1}.
+\iota_{-\partial_{x^n}}(\mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^n)\big|_{x^n=0}
+  = (-1)^n\,\mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^{n-1}. \tag{3.7}
 $$
 
 在两张边界坐标卡交叠处，因 $y^n|_{x^n=0} \equiv 0$ 且 $x^n > 0 \Rightarrow y^n > 0$，必有 $\partial y^n / \partial x^j|_{x^n=0} = 0$（$j < n$）与 $\partial y^n / \partial x^n|_{x^n=0} > 0$，故 Jacobian 分块三角阵给出 $\det(J_M) = \det(J_{\partial M})\cdot (\partial y^n/\partial x^n) > 0 \Rightarrow \det(J_{\partial M}) > 0$，证明了诱导边界定向完全良定义。
@@ -301,8 +294,7 @@ $$
 > 设 $M$ 为定向 $n$ 维带边光滑流形，$\partial M$ 配备诱导边界定向，记包含映射为 $i : \partial M \hookrightarrow M$。则对任意紧支集 $(n-1)$-形式 $\omega \in \Omega^{n-1}_c(M)$，成立
 >
 > $$
->
->   \int_M \mathrm{d}\omega = \int_{\partial M} i^*\omega.
+> \int_M \mathrm{d}\omega = \int_{\partial M} i^*\omega. \tag{3.8}
 > $$
 >
 > 特别地，若 $\partial M = \varnothing$，则 $\int_M \mathrm{d}\omega = 0$。
@@ -339,7 +331,7 @@ $$
 i^*\eta = (-1)^{n-1} a_n(x^1,\dots,x^{n-1},0)\,\mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^{n-1}.
 $$
 
-  对比式 (定义 3.10) 中的诱导边界定向 $(-1)^n \mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^{n-1}$，可见 $i^*\eta = -a_n(x^1,\dots,x^{n-1},0)\,\bigl((-1)^n \mathrm{d} x^1\wedge\cdots\wedge\mathrm{d} x^{n-1}\bigr)$，因此
+  对比式 (3.7) 中的诱导边界定向 $(-1)^n \mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^{n-1}$，可见 $i^*\eta = -a_n(x^1,\dots,x^{n-1},0)\,\bigl((-1)^n \mathrm{d} x^1\wedge\cdots\wedge\mathrm{d} x^{n-1}\bigr)$，因此
   
 $$
 \int_{\partial M} i^*\eta
@@ -347,7 +339,7 @@ $$
     = \int_M \mathrm{d}\eta.
 $$
 
-对所有 $\alpha$ 求和即证得式 (定理 3.12)。 $\blacksquare$
+对所有 $\alpha$ 求和即证得式 (3.8)。 $\blacksquare$
 
 > **注 3.13（经典矢量分析积分定理的统一）**：
 广义 Stokes 定理在不同维度与形式阶数下回收全部经典微积分定理，总结如下：
@@ -417,8 +409,7 @@ $$
 我们证明链同伦恒等式：对任意 $\eta \in \Omega^k(M \times [0,1])$，
 
 $$
-
-  \mathrm{d}_M(K\eta) + K(\mathrm{d}\eta) = i_1^*\eta - i_0^*\eta,
+\mathrm{d}_M(K\eta) + K(\mathrm{d}\eta) = i_1^*\eta - i_0^*\eta, \tag{3.9}
 $$
 
 其中 $\mathrm{d}_M$ 为 $M$ 上的外微分，$\mathrm{d}$ 为 $M \times [0,1]$ 上的外微分。实际上，对局部平移流 $\tau_s(x, t) = (x, t+s)$（由 $\partial_t$ 生成），有 $i_{t+s} = \tau_s \circ i_t$，因此
@@ -446,7 +437,7 @@ i_1^*\eta - i_0^*\eta
   = \mathrm{d}_M(K\eta) + K(\mathrm{d}\eta).
 $$
 
-今任取闭形式 $\alpha \in Z^k_{\mathrm{dR}}(N)$，令 $\eta = F^*\alpha$，则 $\mathrm{d}\eta = F^*(\mathrm{d}\alpha) = 0$。由于 $F \circ i_0 = F_0$ 且 $F \circ i_1 = F_1$，式 (定理 3.16) 立即给出
+今任取闭形式 $\alpha \in Z^k_{\mathrm{dR}}(N)$，令 $\eta = F^*\alpha$，则 $\mathrm{d}\eta = F^*(\mathrm{d}\alpha) = 0$。由于 $F \circ i_0 = F_0$ 且 $F \circ i_1 = F_1$，式 (3.9) 立即给出
 
 $$
 F_1^*\alpha - F_0^*\alpha = i_1^*(F^*\alpha) - i_0^*(F^*\alpha) = \mathrm{d}_M\bigl(K(F^*\alpha)\bigr),
@@ -456,7 +447,7 @@ $$
 
 > [!IMPORTANT] 推论 3.17（Poincaré 引理与偶维球面毛球定理）
 > 1. （**Poincaré 引理**）设 $U \subset {\mathbb{R}}^n$ 为关于 $a \in U$ 星形的开集（即 $\forall x \in U, t \in [0,1]$ 有 $(1-t)a + tx \in U$），则 $H^0_{\mathrm{dR}}(U) \cong {\mathbb{R}}$ 且对所有 $k \ge 1$ 有 $H^k_{\mathrm{dR}}(U) = 0$。更一般地，$H^k_{\mathrm{dR}}(M \times {\mathbb{R}}^m) \cong H^k_{\mathrm{dR}}(M)$。
-> 2. （偶维球面毛球定理）偶维球面 $S^{2m}$ 上不存在处处非零的光滑切向量场。
+> 2. （偶维球面毛球定理）偶维球面 $S^{2m}$ 上不存在处处非零的光滑切向量场（与第 1 章推论 1.18 经由映射度的证明构成独立的外微分形式证法）。
 
 **证明.** (1) 光滑同伦 $F(x, t) = (1-t)a + tx$ 将常值映射 $F_0 \equiv a$ 同伦于 $\mathrm{id}_U = F_1$。对 $k \ge 1$，$F_0^* = 0$ 而 $F_1^* = \mathrm{id}$，由定理 3.16 得 $H^k_{\mathrm{dR}}(U) = 0$。对 $M \times {\mathbb{R}}^m$，形变收缩 $H(p, y, t) = (p, ty)$ 给出同理结论。
 (2) 若 $S^{2m} \subset {\mathbb{R}}^{2m+1}$ 上存在处处非零切向量场，归一化后得光滑映射 $v : S^{2m} \to S^{2m}$ 满足 $x \cdot v(x) = 0$。定义同伦 $F(x, t) = \cos(\pi t)\,x + \sin(\pi t)\,v(x) \in S^{2m}$，连接 $F_0 = \mathrm{id}$ 与对径映射 $F_1 = a$。由例 3.9，标准体积形式满足 $a^*\mu = (-1)^{2m+1}\mu = -\mu$。于是定理 3.16 蕴含 $[\mu] = F_0^*[\mu] = F_1^*[\mu] = -[\mu]$，故 $[\mu] = 0$，与推论 3.14(1) 矛盾。 $\blacksquare$
@@ -476,9 +467,8 @@ $$
 > 设流形 $M = U \cup V$ 为两个开子集之并，记各包含映射为 $i_U : U \hookrightarrow M, i_V : V \hookrightarrow M, j_U : U \cap V \hookrightarrow U, j_V : U \cap V \hookrightarrow V$。则存在自然的长正合序列
 >
 > $$
->
->   \cdots \to H^k_{\mathrm{dR}}(M) \xrightarrow{\;i^*\;} H^k_{\mathrm{dR}}(U) \oplus H^k_{\mathrm{dR}}(V)
->   \xrightarrow{\;j^*\;} H^k_{\mathrm{dR}}(U \cap V) \xrightarrow{\;\delta^*\;} H^{k+1}_{\mathrm{dR}}(M) \to \cdots
+> \cdots \to H^k_{\mathrm{dR}}(M) \xrightarrow{\;i^*\;} H^k_{\mathrm{dR}}(U) \oplus H^k_{\mathrm{dR}}(V)
+>   \xrightarrow{\;j^*\;} H^k_{\mathrm{dR}}(U \cap V) \xrightarrow{\;\delta^*\;} H^{k+1}_{\mathrm{dR}}(M) \to \cdots \tag{3.10}
 > $$
 >
 > 其中 $i^*([\alpha]) = ([i_U^*\alpha], [i_V^*\alpha])$，$j^*([\beta], [\gamma]) = [j_V^*\gamma - j_U^*\beta]$。
@@ -512,7 +502,7 @@ $$
 
 **(1) 圆周与 $n$ 维球面**：对 $S^1 = {\mathbb{R}} / 2\pi{\mathbb{Z}}$，任何 $1$-形式 $\alpha = g(\theta)\,\mathrm{d}\theta$（$g$ 以 $2\pi$ 为周期）均闭；令 $c = \frac{1}{2\pi}\int_0^{2\pi} g(s)\,\mathrm{d} s$ 与 $f(\theta) = \int_0^\theta (g(s) - c)\,\mathrm{d} s$，则 $f$ 以 $2\pi$ 为周期且 $\alpha = c\,\mathrm{d}\theta + \mathrm{d} f$，结合 $\int_{S^1}\mathrm{d}\theta = 2\pi \neq 0$ 得 $H^0_{\mathrm{dR}}(S^1) \cong {\mathbb{R}}, H^1_{\mathrm{dR}}(S^1) \cong {\mathbb{R}}$（由 $[\mathrm{d}\theta]$ 生成）。
 
-对 $n \ge 2$，将 $S^n$ 覆盖为去北极开集 $U = S^n \setminus \{N\} \cong {\mathbb{R}}^n$ 与去南极开集 $V = S^n \setminus \{S\} \cong {\mathbb{R}}^n$，则交集 $U \cap V \cong S^{n-1} \times {\mathbb{R}}$ 同伦等价于 $S^{n-1}$。由 Poincaré 引理，$H^k_{\mathrm{dR}}(U) = H^k_{\mathrm{dR}}(V) = 0$（$k \ge 1$），且 $U, V, U\cap V$ 均连通。代入 Mayer–Vietoris 序列 (定理 3.18)：
+对 $n \ge 2$，将 $S^n$ 覆盖为去北极开集 $U = S^n \setminus \{N\} \cong {\mathbb{R}}^n$ 与去南极开集 $V = S^n \setminus \{S\} \cong {\mathbb{R}}^n$，则交集 $U \cap V \cong S^{n-1} \times {\mathbb{R}}$ 同伦等价于 $S^{n-1}$。由 Poincaré 引理，$H^k_{\mathrm{dR}}(U) = H^k_{\mathrm{dR}}(V) = 0$（$k \ge 1$），且 $U, V, U\cap V$ 均连通。代入 Mayer–Vietoris 序列 (3.10)：
 
 - 在低阶处，$0 \to H^0(S^n) \to {\mathbb{R}} \oplus {\mathbb{R}} \xrightarrow{j^*} {\mathbb{R}} \xrightarrow{\delta^*} H^1(S^n) \to 0$ 中 $j^*(a,b)=b-a$ 满射，故 $H^1_{\mathrm{dR}}(S^n) = 0$；
 - 对 $k \ge 2$，序列缩为 $0 \to H^{k-1}_{\mathrm{dR}}(S^{n-1}) \xrightarrow{\;\delta^*\;} H^k_{\mathrm{dR}}(S^n) \to 0$，即 $\delta^*$ 为同构！
@@ -526,7 +516,7 @@ H^k_{\mathrm{dR}}(S^n) \cong \begin{cases}
   \end{cases}
 $$
 
-**(2) 环面 $T^2 = S^1 \times S^1$**：设 $S^1 = A \cup B$ 为两段开弧覆盖（$A, B \cong {\mathbb{R}}$ 且 $A \cap B$ 为两段不相交开区间），置 $U = S^1 \times A \simeq S^1$、$V = S^1 \times B \simeq S^1$，则 $U \cap V \simeq S^1 \sqcup S^1$。利用已知的 $H^*_{\mathrm{dR}}(S^1)$ 代入序列 (定理 3.18)：
+**(2) 环面 $T^2 = S^1 \times S^1$**：设 $S^1 = A \cup B$ 为两段开弧覆盖（$A, B \cong {\mathbb{R}}$ 且 $A \cap B$ 为两段不相交开区间），置 $U = S^1 \times A \simeq S^1$、$V = S^1 \times B \simeq S^1$，则 $U \cap V \simeq S^1 \sqcup S^1$。利用已知的 $H^*_{\mathrm{dR}}(S^1)$ 代入序列 (3.10)：
 
 - $0 \to H^0(T^2) \to {\mathbb{R}}^2 \xrightarrow{j_0^*} {\mathbb{R}}^2 \xrightarrow{\delta_0^*} H^1(T^2) \to H^1(U)\oplus H^1(V) \xrightarrow{j_1^*} H^1(U\cap V) \xrightarrow{\delta_1^*} H^2(T^2) \to 0$；
 - $j_0^*(a,b) = (b-a, b-a)$ 的秩为 $1$，故 $\operatorname{coker} j_0^* \cong {\mathbb{R}}$；

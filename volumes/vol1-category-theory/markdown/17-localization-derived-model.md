@@ -13,7 +13,7 @@
 > 设 $\mathcal{C}$ 为范畴，$W \subseteq \operatorname{Mor}(\mathcal{C})$ 为一类态射。称范畴 $\mathcal{C}[W^{-1}]$ 连同函子 $\gamma : \mathcal{C} \to \mathcal{C}[W^{-1}]$ 为 $\mathcal{C}$ 关于 $W$ 的**局部化（localization）**，如果：
 >
 > 1. 对每个 $w \in W$，$\gamma(w)$ 是 $\mathcal{C}[W^{-1}]$ 中的同构；
-> 2. **泛性质**：对任意将 $W$ 映成同构的函子 $F : \mathcal{C} \to \mathcal{D}$，存在在唯一自然同构意义下唯一的 $\bar{F} : \mathcal{C}[W^{-1}] \to \mathcal{D}$ 使 $\bar{F} \circ \gamma \cong F$（即 $\gamma^* : \operatorname{Fun}(\mathcal{C}[W^{-1}], \mathcal{D}) \to \Fun_W(\mathcal{C}, \mathcal{D})$ 为范畴等价；在严格 1-范畴局部化模型中取等号 $\bar{F} \circ \gamma = F$ 且 $\bar{F}$ 严格唯一、$\gamma^*$ 为范畴同构）：
+> 2. **泛性质**：对任意将 $W$ 映成同构的函子 $F : \mathcal{C} \to \mathcal{D}$，存在在唯一自然同构意义下唯一的 $\bar{F} : \mathcal{C}[W^{-1}] \to \mathcal{D}$ 使 $\bar{F} \circ \gamma \cong F$（即 $\gamma^* : \operatorname{Fun}(\mathcal{C}[W^{-1}], \mathcal{D}) \to \operatorname{Fun}_W(\mathcal{C}, \mathcal{D})$ 为范畴等价；在严格 1-范畴局部化模型中取等号 $\bar{F} \circ \gamma = F$ 且 $\bar{F}$ 严格唯一、$\gamma^*$ 为范畴同构）：
 >
 > ```mermaid
 flowchart LR
@@ -31,7 +31,7 @@ $$
 X \xrightarrow{f_1} X_1 \xleftarrow{w_1} \cdots \xleftarrow{w_k} X_{2k} \xrightarrow{f_{k+1}} Y \qquad (w_i \in W),
 $$
 
-再商去复合律与 $w \circ w^{-1} \sim \mathrm{id}$、$w^{-1} \circ w \sim \mathrm{id}$。但这一自由构造存在致命**尺寸陷阱**：当 $\mathcal{C}$ 仅为局部小范畴时，中间对象 $X_i$ 可遍历真类，导致 $\Hom_{\mathcal{C}[W^{-1}]}(X, Y)$ 未必是集合！
+再商去复合律与 $w \circ w^{-1} \sim \mathrm{id}$、$w^{-1} \circ w \sim \mathrm{id}$。但这一自由构造存在致命**尺寸陷阱**：当 $\mathcal{C}$ 仅为局部小范畴时，中间对象 $X_i$ 可遍历真类，导致 $\operatorname{Hom}_{\mathcal{C}[W^{-1}]}(X, Y)$ 未必是集合！
 
 何时能将任意长之字形路径化简为单个分式 $f \circ s^{-1}$？答案是 Gabriel–Zisman 分式演算。
 
@@ -71,20 +71,20 @@ $$
 
   因 $t \in W$，由 (RF3) 存在 $c : V' \to V$ 在 $W$ 中使 $f'_1 a c = f'_2 b c$。令 $u_1 = ac, u_2 = bc$，由 (RF1) 有 $(s s'_1) u_1 = (s s'_2) u_2 \in W$ 且 $(g f'_1) u_1 = (g f'_2) u_2$，故两座复合屋顶等价！
 
-  同理，对等价代表元利用 (RF2) 与 (RF3) 拉回至公共支配顶即可验证等价关系传递且与复合相容；单位屋顶为 $(\id_X, \id_X)$，结合律由三层 Ore 棱锥保证。定义 $\gamma(f) := [(\id_X, f)]$，则 $w \in W$ 的逆为 $[(w, \id_X)]$；任何将 $W$ 映成同构的函子 $F$ 唯一分解为 $\bar{F}([(s, f)]) := F(f) \circ F(s)^{-1}$。 $\blacksquare$
+  同理，对等价代表元利用 (RF2) 与 (RF3) 拉回至公共支配顶即可验证等价关系传递且与复合相容；单位屋顶为 $(\mathrm{id}_X, \mathrm{id}_X)$，结合律由三层 Ore 棱锥保证。定义 $\gamma(f) := [(\mathrm{id}_X, f)]$，则 $w \in W$ 的逆为 $[(w, \mathrm{id}_X)]$；任何将 $W$ 映成同构的函子 $F$ 唯一分解为 $\bar{F}([(s, f)]) := F(f) \circ F(s)^{-1}$。 $\blacksquare$
 
 在拓扑斯与分析中，还有一类完全避免尺寸爆炸的典范局部化（连接第 6 章与第 11 章）：
 
 > [!IMPORTANT] 命题 17.4（反射子范畴与反射局部化）
 > 设 $i : \mathcal{D} \hookrightarrow \mathcal{C}$ 为全忠实右伴随，左伴随为 $L \dashv i$。令 $W := \{w \in \operatorname{Mor}(\mathcal{C}) \mid L(w) \text{ 同构}\}$。则 $L : \mathcal{C} \to \mathcal{D}$ 实现局部化等价 $\mathcal{D} \simeq \mathcal{C}[W^{-1}]$，且无任何尺寸问题。
 
-**证明.** 因 $i$ 全忠实，余单位 $\varepsilon : Li \xrightarrow{\cong} \id_{\mathcal{D}}$ 同构；由三角恒等式知 $L(\eta_X)$ 同构，故 $\eta_X \in W$。对任意 $F \in \Fun_W(\mathcal{C}, \mathcal{E})$，令 $\bar{F} := F \circ i$，则 $F(\eta_X) : F(X) \xrightarrow{\cong} (\bar{F} \circ L)(X)$ 给出 $F \cong \bar{F} \circ L$；反之 $G \circ L \cong F$ 右复合 $i$ 即得 $G \cong \bar{F}$。典型实例：第 11 章的**层化函子** $a : \mathbf{Psh}(\mathcal{C}) \to \mathbf{Sh}(\mathcal{C}, J)$ 正是局部同构处的反射局部化。 $\blacksquare$
+**证明.** 因 $i$ 全忠实，余单位 $\varepsilon : Li \xrightarrow{\cong} \mathrm{id}_{\mathcal{D}}$ 同构；由三角恒等式知 $L(\eta_X)$ 同构，故 $\eta_X \in W$。对任意 $F \in \operatorname{Fun}_W(\mathcal{C}, \mathcal{E})$，令 $\bar{F} := F \circ i$，则 $F(\eta_X) : F(X) \xrightarrow{\cong} (\bar{F} \circ L)(X)$ 给出 $F \cong \bar{F} \circ L$；反之 $G \circ L \cong F$ 右复合 $i$ 即得 $G \cong \bar{F}$。典型实例：第 11 章的**层化函子** $a : \mathbf{Psh}(\mathcal{C}) \to \mathbf{Sh}(\mathcal{C}, J)$ 正是局部同构处的反射局部化。 $\blacksquare$
 
 ## 17.2 同伦范畴 $K(\mathcal{A})$、导出范畴 $D(\mathcal{A})$ 与三角范畴
 
 回到第 10 章的阿贝尔范畴 $\mathcal{A}$。采用上链复形记号：$X^\bullet \in \mathbf{Ch}(\mathcal{A})$ 具微分 $d_X^n : X^n \to X^{n+1}$ 满足 $d_X^{n+1} d_X^n = 0$（与链复形仅差反号 $X^n = X_{-n}$）。直接对 $\mathbf{Ch}(\mathcal{A})$ 中的拟同构作局部化并不满足 (RF3)，故需先商去链同伦：
 
-- **链同伦范畴 $K(\mathcal{A})$**：$\Hom_{K(\mathcal{A})}(X, Y) := \Hom_{\mathbf{Ch}(\mathcal{A})}(X, Y)/\!\sim_{\mathrm{htpy}}$（商去零同伦 $f^n = d_Y^{n-1} h^n + h^{n+1} d_X^n$）。
+- **链同伦范畴 $K(\mathcal{A})$**：$\operatorname{Hom}_{K(\mathcal{A})}(X, Y) := \operatorname{Hom}_{\mathbf{Ch}(\mathcal{A})}(X, Y)/\!\sim_{\mathrm{htpy}}$（商去零同伦 $f^n = d_Y^{n-1} h^n + h^{n+1} d_X^n$）。
 - **平移函子 $[1]$**：$X[1]^n := X^{n+1}$，$d_{X[1]}^n := -d_X^{n+1}$。
 - **映射锥 $\operatorname{Cone}(f)$**：对链映射 $f : X^\bullet \to Y^\bullet$，定义 $\operatorname{Cone}(f)^n := X^{n+1} \oplus Y^n$，
   
@@ -108,7 +108,7 @@ $$
 > [!NOTE] 定义 17.5（Verdier 三角范畴）
 > **三角范畴** $(\mathcal{T}, [1], \Delta)$ 是配备加性自等价 $[1] : \mathcal{T} \xrightarrow{\simeq} \mathcal{T}$ 与一族**特异三角形** $\Delta$（形如 $X \xrightarrow{u} Y \xrightarrow{v} Z \xrightarrow{w} X[1]$）的加性范畴，满足 Verdier 公理 **TR1–TR4**：
 >
-> 1. 与特异三角形同构者仍特异；$X \xrightarrow{\id_X} X \to 0 \to X[1] \in \Delta$；任意态射 $u : X \to Y$ 可嵌入某个特异三角形。
+> 1. 与特异三角形同构者仍特异；$X \xrightarrow{\mathrm{id}_X} X \to 0 \to X[1] \in \Delta$；任意态射 $u : X \to Y$ 可嵌入某个特异三角形。
 > 2. **旋转公理**：$X \xrightarrow{u} Y \xrightarrow{v} Z \xrightarrow{w} X[1] \in \Delta$ 当且仅当 $Y \xrightarrow{v} Z \xrightarrow{w} X[1] \xrightarrow{-u[1]} Y[1] \in \Delta$。
 > 3. **态射延拓**：对两特异三角形及满足 $g u = u' f$ 的 $f, g$，**存在**（不必唯一！）$h : Z \to Z'$ 使下图交换：
 >
@@ -146,11 +146,11 @@ flowchart LR
 >       &\xrightarrow{H^n(v)} H^n(Z) \to H^{n+1}(X) \to \cdots
 > \end{aligned}
 > $$
-> 2. 对任意对象 $W \in \mathcal{T}$，可表函子 $\Hom_{\mathcal{T}}(W, -) : \mathcal{T} \to \mathbf{Ab}$ 总是上同调函子。
+> 2. 对任意对象 $W \in \mathcal{T}$，可表函子 $\operatorname{Hom}_{\mathcal{T}}(W, -) : \mathcal{T} \to \mathbf{Ab}$ 总是上同调函子。
 
-**证明.** (1) 对 $X \xrightarrow{\mathrm{id}} X \to 0 \to X[1]$ 与原特异三角形用 (TR3)（取 $f = \id_X, g = u$），得 $h : 0 \to Z$ 使 $v \circ u = h \circ 0 = 0$。对特异三角形反复应用 (TR2) 旋转并取 $H$ 之正合性，立得长正合列。
+**证明.** (1) 对 $X \xrightarrow{\mathrm{id}} X \to 0 \to X[1]$ 与原特异三角形用 (TR3)（取 $f = \mathrm{id}_X, g = u$），得 $h : 0 \to Z$ 使 $v \circ u = h \circ 0 = 0$。对特异三角形反复应用 (TR2) 旋转并取 $H$ 之正合性，立得长正合列。
 
-  (2) 由 $v \circ u = 0$ 知 $\operatorname{im}(u_*) \subseteq \operatorname{ker}(v_*)$。反向任取 $\beta : W \to Y$ 满足 $v \circ \beta = 0$。将平凡三角形 $W \xrightarrow{\id_W} W \to 0 \to W[1]$ 与原特异三角形各用 (TR2) 向左旋转一次，并对 $v \circ \beta = 0 = 0 \circ (W \to 0)$ 应用 (TR3)：
+  (2) 由 $v \circ u = 0$ 知 $\operatorname{im}(u_*) \subseteq \operatorname{ker}(v_*)$。反向任取 $\beta : W \to Y$ 满足 $v \circ \beta = 0$。将平凡三角形 $W \xrightarrow{\mathrm{id}_W} W \to 0 \to W[1]$ 与原特异三角形各用 (TR2) 向左旋转一次，并对 $v \circ \beta = 0 = 0 \circ (W \to 0)$ 应用 (TR3)：
   
 ```mermaid
 flowchart LR
@@ -182,11 +182,11 @@ flowchart LR
 > 在 $K(\mathcal{A})$ 中，$\mathrm{Qis}$ 同时容许左、右分式演算。定义**导出范畴**为 $D(\mathcal{A}) := K(\mathcal{A})[\mathrm{Qis}^{-1}]$（配 $\gamma : K(\mathcal{A}) \to D(\mathcal{A})$），则：
 >
 > 1. $D(\mathcal{A})$ 继承典范三角范畴结构，且 $\mathbf{Ch}(\mathcal{A})$ 中每个短正合列 $0 \to X \to Y \to Z \to 0$ 成为 $D(\mathcal{A})$ 中的特异三角形 $X \to Y \to Z \to X[1]$（因 $\operatorname{Cone}(X \to Y) \xrightarrow{\sim} Z$ 为拟同构）。
-> 2. 对三角函子 $F : K(\mathcal{A}) \to K(\mathcal{B})$，其**全左导出函子** $\mathbf{L}F : D(\mathcal{A}) \to D(\mathcal{B})$ 正是右 Kan 扩张 $\Ran_{\gamma_{\mathcal{A}}}(\gamma_{\mathcal{B}} \circ F)$，**全右导出函子** $\mathbf{R}F$ 正是左 Kan 扩张 $\Lan_{\gamma_{\mathcal{A}}}(\gamma_{\mathcal{B}} \circ F)$（汇通第 8、10 章）。
+> 2. 对三角函子 $F : K(\mathcal{A}) \to K(\mathcal{B})$，其**全左导出函子** $\mathbf{L}F : D(\mathcal{A}) \to D(\mathcal{B})$ 正是右 Kan 扩张 $\operatorname{Ran}_{\gamma_{\mathcal{A}}}(\gamma_{\mathcal{B}} \circ F)$，**全右导出函子** $\mathbf{R}F$ 正是左 Kan 扩张 $\operatorname{Lan}_{\gamma_{\mathcal{A}}}(\gamma_{\mathcal{B}} \circ F)$（汇通第 8、10 章）。
 > 3. 若 $\mathcal{A}$ 具足够多投射或内射对象，则对 $A, B \in \mathcal{A}$ 及一切 $n \ge 0$ 有
 >
 > $$
-> \operatorname{Ext}_{\mathcal{A}}^n(A, B) \;\cong\; \Hom_{D(\mathcal{A})}(A,\, B[n]).
+> \operatorname{Ext}_{\mathcal{A}}^n(A, B) \;\cong\; \operatorname{Hom}_{D(\mathcal{A})}(A,\, B[n]).
 > $$
 
 > **注 17.8（三角范畴的根本缺陷：锥的非函子性与稳定 $\infty$-范畴）**：
@@ -227,8 +227,8 @@ flowchart LR
 
 记始对象 $\emptyset$、终对象 $*$。称 $X$ 为**上纤维对象**（若 $\emptyset \to X \in \mathcal{C}$），称 $Y$ 为**纤维对象**（若 $Y \to * \in \mathcal{F}$）。由 (MC2)，每个 $X$ 皆有**上纤维替换** $QX \xrightarrow{\in\mathcal{F}\cap\mathcal{W}} X$ 与**纤维替换** $X \xrightarrow{\in\mathcal{C}\cap\mathcal{W}} RX$。进一步：
 
-- **柱对象与左同伦**：将折叠映射 $\nabla_X = (\id_X, \id_X) : X \amalg X \to X$ 分解为 $X \amalg X \xrightarrow{\in\mathcal{C}} \mathrm{Cyl}(X) \xrightarrow{\in\mathcal{W}} X$；若 $(f, g) : X \amalg X \to Y$ 通过某柱对象分解，称 $f \sim_\ell g$。
-- **路径对象与右同伦**：将对角映射 $\Delta_Y = \langle \id_Y, \id_Y \rangle : Y \to Y \times Y$ 分解为 $Y \xrightarrow{\in\mathcal{W}} \mathrm{Path}(Y) \xrightarrow{\in\mathcal{F}} Y \times Y$；若 $\langle f, g \rangle : X \to Y \times Y$ 通过某路径对象分解，称 $f \sim_r g$。
+- **柱对象与左同伦**：将折叠映射 $\nabla_X = (\mathrm{id}_X, \mathrm{id}_X) : X \amalg X \to X$ 分解为 $X \amalg X \xrightarrow{\in\mathcal{C}} \mathrm{Cyl}(X) \xrightarrow{\in\mathcal{W}} X$；若 $(f, g) : X \amalg X \to Y$ 通过某柱对象分解，称 $f \sim_\ell g$。
+- **路径对象与右同伦**：将对角映射 $\Delta_Y = \langle \mathrm{id}_Y, \mathrm{id}_Y \rangle : Y \to Y \times Y$ 分解为 $Y \xrightarrow{\in\mathcal{W}} \mathrm{Path}(Y) \xrightarrow{\in\mathcal{F}} Y \times Y$；若 $\langle f, g \rangle : X \to Y \times Y$ 通过某路径对象分解，称 $f \sim_r g$。
 
 抽象 Whitehead 引理指出：对 $X \in \mathcal{M}_c$（上纤维）与 $Y \in \mathcal{M}_f$（纤维），$\sim_\ell$ 与 $\sim_r$ 重合且为相容等价关系；对 $\mathcal{M}_{cf}$（既上纤维又纤维），弱等价恰为同伦等价！
 
@@ -236,10 +236,10 @@ flowchart LR
 > 对任意模型范畴 $\mathcal{M}$，其同伦范畴 $\operatorname{Ho}(\mathcal{M}) := \mathcal{M}[\mathcal{W}^{-1}]$ 是**局部小范畴**，且存在典范等价 $\operatorname{Ho}(\mathcal{M}) \simeq \mathcal{M}_{cf}/\!\sim$；对一切 $X, Y \in \mathcal{M}$ 有自然双射
 >
 > $$
-> \Hom_{\operatorname{Ho}(\mathcal{M})}(X, Y) \;\cong\; \Hom_{\mathcal{M}}(QX, RY)/\!\sim.
+> \operatorname{Hom}_{\operatorname{Ho}(\mathcal{M})}(X, Y) \;\cong\; \operatorname{Hom}_{\mathcal{M}}(QX, RY)/\!\sim.
 > $$
 
-**证明梗概.** 为每个 $X$ 选定双好替换 $X \xleftarrow{\sim} QX \xrightarrow{\sim} RQX \in \mathcal{M}_{cf}$。利用提升性质把每个 $f : X \to Y$ 依次提升为 $\tilde{f} : QX \to QY$ 与 $\bar{f} : RQX \to RQY$，柱对象保证 $\bar{f}$ 在 $\sim$ 下唯一，从而得函子 $\gamma' : \mathcal{M} \to \mathcal{M}_{cf}/\!\sim$。由三取二律与 Whitehead 引理，$\gamma'$ 把 $\mathcal{W}$ 映成同构。反之，任意把 $\mathcal{W}$ 映成同构的函子 $F$ 必把左同伦态射映成相等态射（因 $i_0, i_1$ 与 $s : \mathrm{Cyl}(X) \xrightarrow{\sim} X$ 复合皆为 $\id_X$，故 $F(i_0) = F(s)^{-1} = F(i_1)$），由此唯一分解通过 $\gamma'$。因 $\Hom_{\mathcal{M}}(QX, RY)/\!\sim$ 是真集合的商集，尺寸爆炸彻底化解！ $\blacksquare$
+**证明梗概.** 为每个 $X$ 选定双好替换 $X \xleftarrow{\sim} QX \xrightarrow{\sim} RQX \in \mathcal{M}_{cf}$。利用提升性质把每个 $f : X \to Y$ 依次提升为 $\tilde{f} : QX \to QY$ 与 $\bar{f} : RQX \to RQY$，柱对象保证 $\bar{f}$ 在 $\sim$ 下唯一，从而得函子 $\gamma' : \mathcal{M} \to \mathcal{M}_{cf}/\!\sim$。由三取二律与 Whitehead 引理，$\gamma'$ 把 $\mathcal{W}$ 映成同构。反之，任意把 $\mathcal{W}$ 映成同构的函子 $F$ 必把左同伦态射映成相等态射（因 $i_0, i_1$ 与 $s : \mathrm{Cyl}(X) \xrightarrow{\sim} X$ 复合皆为 $\mathrm{id}_X$，故 $F(i_0) = F(s)^{-1} = F(i_1)$），由此唯一分解通过 $\gamma'$。因 $\operatorname{Hom}_{\mathcal{M}}(QX, RY)/\!\sim$ 是真集合的商集，尺寸爆炸彻底化解！ $\blacksquare$
 
 四大经典模型范畴结构对照如下：
 
@@ -248,7 +248,7 @@ flowchart LR
 | Quillen ($\mathbf{Top}$) | 弱同伦等价（$\pi_n$ 同构） | $\mathcal{C}$：相对胞腔复形缩回；$\mathcal{F}$：Serre 纤维化 | CW-复形缩回 |
 | Kan–Quillen ($\mathbf{sSet}$) | $\|{-}\|$ 为弱同伦等价 | $\mathcal{C}$：单态射；$\mathcal{F}$：Kan 纤维化 | Kan 复形 |
 | Joyal ($\mathbf{sSet}$) | 弱范畴等价 | $\mathcal{C}$：单态射；$\mathcal{F}$：Joyal 纤维化（拟范畴间为同构纤维化） | 拟范畴 |
-| 投射 ($\Ch_{\ge 0}(R)$) | 拟同构（$H_n$ 同构） | $\mathcal{C}$：余核投射分次单；$\mathcal{F}$：$n \ge 1$ 满 | 投射模复形 |
+| 投射 ($\mathbf{Ch}_{\ge 0}(R)$) | 拟同构（$H_n$ 同构） | $\mathcal{C}$：余核投射分次单；$\mathcal{F}$：$n \ge 1$ 满 | 投射模复形 |
 
 > **注 17.12（Quillen 小对象论证（Small Object Argument））**：
   在上纤维生成模型范畴（由小集 $I, J$ 生成，使 $\mathcal{F} = J^{\pitchfork}$、$\mathcal{F} \cap \mathcal{W} = I^{\pitchfork}$）中，对任意态射 $f : A \to B$ 分别对 $I$ 与 $J$ 沿足够大正则基数 $\kappa$ 作**超限推出合成**，逐级同步粘入所有待解提升方块并取余极限；凭借 $I, J$ 中定义域的小性（对应 $\operatorname{Hom}$ 保持 $\kappa$-滤波余极限），自动产出 (MC2) 的两组弱分解 $f = p \circ i$！
@@ -257,7 +257,7 @@ flowchart LR
 
 #### 例 17.13（致命反例：普通推出破坏弱同伦等价）
 
-  在 $\Top_{\mathrm{Quillen}}$ 中比较两张跨度及其间的逐点弱等价（圆盘 $D^n$ 可缩至单点 $*$）：
+  在 $\mathbf{Top}_{\mathrm{Quillen}}$ 中比较两张跨度及其间的逐点弱等价（圆盘 $D^n$ 可缩至单点 $*$）：
   
 ```mermaid
 flowchart LR
@@ -293,7 +293,7 @@ flowchart LR
 
 #### 例 17.15（环路空间 $\Omega X$ 作为同伦拉回）
 
-  考察 $* \xrightarrow{x_0} X \xleftarrow{x_0} *$。普通拉回仅为单点 $*$；将其改为同伦拉回，用路径空间纤维化 $P_{x_0} X = \{\gamma : [0,1] \to X \mid \gamma(0) = x_0\} \xrightarrow{\ev_1} X$ 替换左侧，则拉回恰为**基点环路空间** $\Omega(X, x_0) = \{\gamma \mid \gamma(0) = \gamma(1) = x_0\}$：
+  考察 $* \xrightarrow{x_0} X \xleftarrow{x_0} *$。普通拉回仅为单点 $*$；将其改为同伦拉回，用路径空间纤维化 $P_{x_0} X = \{\gamma : [0,1] \to X \mid \gamma(0) = x_0\} \xrightarrow{\operatorname{ev}_1} X$ 替换左侧，则拉回恰为**基点环路空间** $\Omega(X, x_0) = \{\gamma \mid \gamma(0) = \gamma(1) = x_0\}$：
   
 ```mermaid
 flowchart LR
@@ -303,7 +303,7 @@ flowchart LR
     n1_1["X"]
     n0_0 --> n0_1
     n0_0 --> n1_0
-    n0_1 -->|"\ev_1 ∈ F"| n1_1
+    n0_1 -->|"ev_1 ∈ F"| n1_1
     n1_0 -->|"x_0"| n1_1
 ```
 
@@ -317,25 +317,25 @@ flowchart LR
 
 #### 例 17.17（单纯集与拓扑空间的 Quillen 等价）
 
-  几何实现与奇异单纯复形构成 Quillen 等价 $|{-}| \dashv \mathrm{Sing} : \sSet_{\mathrm{KQ}} \rightleftarrows \Top_{\mathrm{Quillen}}$，从而 $\operatorname{Ho}(\sSet_{\mathrm{KQ}}) \simeq \operatorname{Ho}(\Top_{\mathrm{Quillen}})$：连续空间的全部弱同伦论与组合 Kan 复形完全等价！
+  几何实现与奇异单纯复形构成 Quillen 等价 $|{-}| \dashv \mathrm{Sing} : \mathbf{sSet}_{\mathrm{KQ}} \rightleftarrows \mathbf{Top}_{\mathrm{Quillen}}$，从而 $\operatorname{Ho}(\mathbf{sSet}_{\mathrm{KQ}}) \simeq \operatorname{Ho}(\mathbf{Top}_{\mathrm{Quillen}})$：连续空间的全部弱同伦论与组合 Kan 复形完全等价！
 
 > [!WARNING] 局部化、导出范畴与同伦极限中的三大常见误区
 > 1. **自由局部化失控**：一般 $\mathcal{C}[W^{-1}]$ 可能不再局部小并破坏原有极限；需依赖反射局部化、具小共尾族的分式演算或模型范畴来控制尺寸。
 > 2. **混用普通极限与同伦极限**：忘记将腿替换为上纤维化或纤维化，会把 $S^n$ 与 $\Omega X$ 错算成单点 $*$。
-> 3. **混淆 $K(\mathcal{A})$ 与 $D(\mathcal{A})$**：链同伦等价必为拟同构，但反之不然！在 $\mathbf{Ch}(\mathbf{Ab})$ 中，自由分解 $0 \to \mathbb{Z} \xrightarrow{\cdot 2} \mathbb{Z} \to 0$ 到 $\mathbb{Z}/2\mathbb{Z}[0]$ 是拟同构（在 $D(\mathbf{Ab})$ 中同构），但因 $\Hom_\mathbf{Ab}(\mathbb{Z}/2\mathbb{Z}, \mathbb{Z}) = 0$，绝非链同伦等价（在 $K(\mathbf{Ab})$ 中不同构）。
+> 3. **混淆 $K(\mathcal{A})$ 与 $D(\mathcal{A})$**：链同伦等价必为拟同构，但反之不然！在 $\mathbf{Ch}(\mathbf{Ab})$ 中，自由分解 $0 \to \mathbb{Z} \xrightarrow{\cdot 2} \mathbb{Z} \to 0$ 到 $\mathbb{Z}/2\mathbb{Z}[0]$ 是拟同构（在 $D(\mathbf{Ab})$ 中同构），但因 $\operatorname{Hom}_\mathbf{Ab}(\mathbb{Z}/2\mathbb{Z}, \mathbb{Z}) = 0$，绝非链同伦等价（在 $K(\mathbf{Ab})$ 中不同构）。
 
 > [!NOTE] 同调代数与同伦论的大合流：从投射分解到高阶范畴
 > 第 10 章与本章汇合成一座壮观的统一图景：
 >
-> - **投射分解 $=$ 上纤维替换**：在 $\Ch_{\ge 0}(R)$ 投射模型结构中，给模作投射分解 $P_\bullet \xrightarrow{\sim} M$ 与拓扑中作 CW-逼近同属 $\emptyset \xrightarrow{\in\mathcal{C}} QM \xrightarrow{\in\mathcal{F}\cap\mathcal{W}} M$；
-> - **$\operatorname{Ext}^n(A,B) \cong \Hom_{D(\mathcal{A})}(A, B[n])$**：高阶导出函子化作局部化后的真实态射集；
+> - **投射分解 $=$ 上纤维替换**：在 $\mathbf{Ch}_{\ge 0}(R)$ 投射模型结构中，给模作投射分解 $P_\bullet \xrightarrow{\sim} M$ 与拓扑中作 CW-逼近同属 $\emptyset \xrightarrow{\in\mathcal{C}} QM \xrightarrow{\in\mathcal{F}\cap\mathcal{W}} M$；
+> - **$\operatorname{Ext}^n(A,B) \cong \operatorname{Hom}_{D(\mathcal{A})}(A, B[n])$**：高阶导出函子化作局部化后的真实态射集；
 > - **通往第 18 章**：模型范畴是 $(\infty,1)$-范畴的 1-范畴“坐标卡”（正如 Joyal 结构的纤维对象恰为拟范畴）；下一章将直面原生高阶范畴与同伦类型论！
 
 ——
 
 #### 代码与类型镜像：映射锥、拟同构检测与右分式屋顶演算的实现
 
-下面先用 TypeScript 在 $\mathbf{Ch}(\FdVect_\mathbb{Q})$ 上构造精确移位的**映射锥 $\operatorname{Cone}(f)$**（含 $-1$ 阶项）并凭“映射锥无环 $\iff$ 拟同构”判定拟同构；再用 Haskell 实现基于 Ore 条件的右分式屋顶演算（以整数局部化 $\mathbb{Z}[S^{-1}]$ 为例）。
+下面先用 TypeScript 在 $\mathbf{Ch}(\mathbf{FdVect}_\mathbb{Q})$ 上构造精确移位的**映射锥 $\operatorname{Cone}(f)$**（含 $-1$ 阶项）并凭“映射锥无环 $\iff$ 拟同构”判定拟同构；再用 Haskell 实现基于 Ore 条件的右分式屋顶演算（以整数局部化 $\mathbb{Z}[S^{-1}]$ 为例）。
 
   **TypeScript 实现**（有理上链复形、映射锥分块矩阵与拟同构检测）：
 
@@ -439,7 +439,7 @@ nonZero :: MultSet; nonZero = (/= 0) -- 例: 3/2 与 4/3 复合为 4/2
 
 1. **17.1** **[基础]**  **乘法幺半群的 Ore 局部化**：把交换（或非交换）幺半群 $M$ 视作单对象范畴 $\mathcal{B}M$，设 $S \subseteq M$ 为包含单位元的子幺半群。验证定义 17.2 的右分式演算公理 (RF1)–(RF3) 在 $\mathcal{B}M$ 中恰好化为代数学里的经典右 Ore 条件与右消去律，并说明定理 17.3 的屋顶模型如何精准复现经典分式幺半群 $M[S^{-1}]$。
 2. **17.2** **[基础]**  **映射锥的微分公理与短正合列**：对阿贝尔范畴 $\mathcal{A}$ 中的任意链映射 $f : X^\bullet \to Y^\bullet$，显式验证：（1）$d_{\operatorname{Cone}(f)}^{n+1} \circ d_{\operatorname{Cone}(f)}^n = 0$；（2）自然包含 $\iota^n : Y^n \to X^{n+1} \oplus Y^n$ 与自然投影 $\pi^n : X^{n+1} \oplus Y^n \to X^{n+1}$ 都是链映射，并构成逐次分裂的短正合列 $0 \to Y^\bullet \xrightarrow{\iota} \operatorname{Cone}(f) \xrightarrow{\pi} X^\bullet[1] \to 0$；（3）该短正合列的长正合上同调序列中的连接态射恰好是 $H^n(f)$（差一符号）。
-3. **17.3** **[进阶]**  **三角范畴中的同构判据与三角五引理**：直接从 Verdier 公理 (TR1)–(TR3) 以及定理 17.6(2)（$\Hom_{\mathcal{T}}(W, -)$ 为上同调函子）出发，利用米田引理证明：（1）在特异三角形 $X \xrightarrow{u} Y \xrightarrow{v} Z \xrightarrow{w} X[1]$ 中，$u$ 为同构当且仅当 $Z \cong 0$；（2）给定两特异三角形之间的态射 $(f, g, h)$，若 $f, g, h$ 中任意两个为同构，则第三个必为同构。
-4. **17.4** **[进阶]**  **$K(\mathbf{Ab})$ 与 $D(\mathbf{Ab})$ 的严格区分**：考察自由阿贝尔群复形 $P^\bullet = (0 \to \mathbb{Z} \xrightarrow{\cdot 2} \mathbb{Z} \to 0)$（集中在 $-1$ 与 $0$ 阶）及位于 $0$ 阶的复形 $Q^\bullet = (\mathbb{Z}/2\mathbb{Z})[0]$。显式写出典范链映射 $\pi : P^\bullet \to Q^\bullet$，证明：（1）$\pi$ 是拟同构，从而在 $D(\mathbf{Ab})$ 中是同构；（2）$\Hom_{\mathbf{Ch}(\mathbf{Ab})}(Q^\bullet, P^\bullet) = 0$，因此 $\pi$ 在链同伦范畴 $K(\mathbf{Ab})$ 中**不是**同构。
+3. **17.3** **[进阶]**  **三角范畴中的同构判据与三角五引理**：直接从 Verdier 公理 (TR1)–(TR3) 以及定理 17.6(2)（$\operatorname{Hom}_{\mathcal{T}}(W, -)$ 为上同调函子）出发，利用米田引理证明：（1）在特异三角形 $X \xrightarrow{u} Y \xrightarrow{v} Z \xrightarrow{w} X[1]$ 中，$u$ 为同构当且仅当 $Z \cong 0$；（2）给定两特异三角形之间的态射 $(f, g, h)$，若 $f, g, h$ 中任意两个为同构，则第三个必为同构。
+4. **17.4** **[进阶]**  **$K(\mathbf{Ab})$ 与 $D(\mathbf{Ab})$ 的严格区分**：考察自由阿贝尔群复形 $P^\bullet = (0 \to \mathbb{Z} \xrightarrow{\cdot 2} \mathbb{Z} \to 0)$（集中在 $-1$ 与 $0$ 阶）及位于 $0$ 阶的复形 $Q^\bullet = (\mathbb{Z}/2\mathbb{Z})[0]$。显式写出典范链映射 $\pi : P^\bullet \to Q^\bullet$，证明：（1）$\pi$ 是拟同构，从而在 $D(\mathbf{Ab})$ 中是同构；（2）$\operatorname{Hom}_{\mathbf{Ch}(\mathbf{Ab})}(Q^\bullet, P^\bullet) = 0$，因此 $\pi$ 在链同伦范畴 $K(\mathbf{Ab})$ 中**不是**同构。
 5. **17.5** **[挑战]**  **Quillen 伴随的提升对偶性**：设 $L \dashv R : \mathcal{M} \rightleftarrows \mathcal{N}$ 为模型范畴间的伴随对。严格证明：对任意 $i \in \operatorname{Mor}(\mathcal{M})$ 与 $p \in \operatorname{Mor}(\mathcal{N})$，均有提升等价 $L(i) \pitchfork p \iff i \pitchfork R(p)$；并由此利用模型范畴公理 (MC2) 完整证明定义 17.16 中 (a)、(b)、(c) 三条刻画两两等价。
 6. **17.6** **[编程]**  **编程构造映射锥与拟同构验证**：基于本章 TypeScript 映射锥引擎，构造从 $0, 1, 2$ 阶上链复形 $P^\bullet : \mathbb{Q} \xrightarrow{(1,0)^{\mathsf{T}}} \mathbb{Q}^2 \xrightarrow{(0,1)} \mathbb{Q}$ 到目标复形 $Q^\bullet$ 的合适链映射（先计算 $H^\bullet(P^\bullet)$ 以确定目标复形！），编程生成其映射锥 $\operatorname{Cone}(f)$，验证 $d_{\operatorname{Cone}(f)}^2 = 0$，并通过计算 $\operatorname{Cone}(f)$ 的 Betti 数判定是否为拟同构。

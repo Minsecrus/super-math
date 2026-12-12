@@ -17,8 +17,7 @@
 > 域 $k$ 上的**椭圆曲线**（elliptic curve）是二元组 $(E, O)$，其中 $E$ 是 $k$ 上亏格 $1$ 的光滑射影（几何整）曲线，$O \in E(k)$。由第 13.2 节 Riemann–Roch 定理的推论，$L(3O)$ 的适当的基 $1, x, y$（$x$ 与 $y$ 在 $O$ 处分别恰有二阶与三阶极点）把 $E$ 同构地映为 **Weierstrass 方程**（Weierstrass equation）
 >
 > $$
->
->     y^2 + a_1xy + a_3y = x^3 + a_2x^2 + a_4x + a_6
+> y^2 + a_1xy + a_3y = x^3 + a_2x^2 + a_4x + a_6 \tag{18.1}
 > $$
 >
 >   在 ${\mathbb{P}}^2_k$ 中的射影闭包，$O$ 对应唯一的无穷远点 $(0:1:0)$。令
@@ -32,7 +31,7 @@
 >     \end{aligned}
 > $$
 >
->   方程 (定义 18.1) 定义的射影三次曲线光滑当且仅当**判别式**（discriminant）$\Delta \ne 0$；此时定义 **$j$-不变量**（$j$-invariant）$j(E) = c_4^3/\Delta$。
+>   方程 (18.1) 定义的射影三次曲线光滑当且仅当**判别式**（discriminant）$\Delta \ne 0$；此时定义 **$j$-不变量**（$j$-invariant）$j(E) = c_4^3/\Delta$。
 
 当 $\operatorname{char} k \ne 2$ 时，令 $y' = y + (a_1x + a_3)/2$，方程化为 $y'^2 = x^3 + \frac{b_2}4x^2 + \frac{b_4}2x + \frac{b_6}4$；当 $\operatorname{char} k \ne 2, 3$ 时再令 $x' = x + b_2/12$ 消去 $x^2$ 项，得到短型 $y^2 = x^3 - \frac{c_4}{48}x - \frac{c_6}{864}$，其中 $c_6 = -b_2^3 + 36b_2b_4 - 216b_6$。对 $E_{a,b}\colon y^2 = x^3 + ax + b$，公式给出 $c_4 = -48a$，$\Delta = -16(4a^3 + 27b^2)$。
 
@@ -60,10 +59,10 @@
 
 ### 18.1.2 弦切法群律与 $E(k) \cong \operatorname{Pic}^0(E)$
 
-${\mathbb{P}}^2$ 中的直线与 $E$ 恰交于三个点（计重数）：对直线 $y = \lambda x + \nu$，这是代入 (定义 18.1) 后三次多项式的三个根；无穷远直线 $Z = 0$ 只与 $E$ 交于 $O$，重数为 $3$，即 $O$ 是拐点。
+${\mathbb{P}}^2$ 中的直线与 $E$ 恰交于三个点（计重数）：对直线 $y = \lambda x + \nu$，这是代入 (18.1) 后三次多项式的三个根；无穷远直线 $Z = 0$ 只与 $E$ 交于 $O$，重数为 $3$，即 $O$ 是拐点。
 
 > [!NOTE] 定义 18.4（弦切法）
-> 对 $P, Q \in E(k)$，令 $R$ 为直线 $PQ$（$P = Q$ 时取 $P$ 处切线）与 $E$ 的第三个交点，再令 $P \oplus Q$ 为直线 $RO$ 与 $E$ 的第三个交点。对 (定义 18.1)，过 $R = (x_R, y_R)$ 与 $O$ 的是竖直线 $x = x_R$，故 $P \oplus Q = (x_R, -y_R - a_1x_R - a_3)$。因为 $P$、$Q$ 与直线的系数都在 $k$ 中，$R$ 与 $P \oplus Q$ 也是 $k$-有理点。
+> 对 $P, Q \in E(k)$，令 $R$ 为直线 $PQ$（$P = Q$ 时取 $P$ 处切线）与 $E$ 的第三个交点，再令 $P \oplus Q$ 为直线 $RO$ 与 $E$ 的第三个交点。对 (18.1)，过 $R = (x_R, y_R)$ 与 $O$ 的是竖直线 $x = x_R$，故 $P \oplus Q = (x_R, -y_R - a_1x_R - a_3)$。因为 $P$、$Q$ 与直线的系数都在 $k$ 中，$R$ 与 $P \oplus Q$ 也是 $k$-有理点。
 
 > [!IMPORTANT] 定理 18.5（群律）
 > 映射 $\kappa\colon E(k) \to \operatorname{Pic}^0(E)$，$P \mapsto [P - O]$ 满足 $\kappa(P \oplus Q) = \kappa(P) + \kappa(Q)$。因此 $(E(k), \oplus)$ 是以 $O$ 为零元的 Abel 群，$\kappa$ 是群同构，$P = (x, y)$ 的逆元为 $(x, -y - a_1x - a_3)$。
@@ -79,15 +78,14 @@ $$
 此后把 $\oplus$ 写作 $+$，$nP$ 表示 $P$ 的 $n$ 倍。结合律若从坐标公式直接验证是冗长的计算，这里由除子类群的结合律自动得出。对短型 $y^2 = x^3 + ax + b$，把 $y = \lambda x + \nu$ 代入得 $x^3 - \lambda^2x^2 + \cdots = 0$，三根之和为 $\lambda^2$，于是得到显式公式：若 $x_1 \ne x_2$，令 $\lambda = (y_2 - y_1)/(x_2 - x_1)$；若 $P_1 = P_2$ 且 $y_1 \ne 0$，令 $\lambda = (3x_1^2 + a)/(2y_1)$。则
 
 $$
-
-  x_3 = \lambda^2 - x_1 - x_2, \qquad y_3 = \lambda(x_1 - x_3) - y_1 .
+x_3 = \lambda^2 - x_1 - x_2, \qquad y_3 = \lambda(x_1 - x_3) - y_1 . \tag{18.2}
 $$
 
 $x_1 = x_2$、$y_1 = -y_2$ 时和为 $O$。
 
 #### 例 18.6（一个无限阶点）
 
-  在 $E\colon y^2 = x^3 - 2$ 上取 $P = (3, 5)$。$\lambda = 27/10$，由 (定理 18.5)，$2P = \bigl(\frac{129}{100}, -\frac{383}{1000}\bigr)$；可直接验证 $\bigl(\frac{129}{100}\bigr)^3 - 2 = \bigl(\frac{383}{1000}\bigr)^2$。$2P$ 的坐标不是整数，由下面的 Nagell–Lutz 定理，$2P$ 从而 $P$ 是无限阶点。
+  在 $E\colon y^2 = x^3 - 2$ 上取 $P = (3, 5)$。$\lambda = 27/10$，由 (18.2)，$2P = \bigl(\frac{129}{100}, -\frac{383}{1000}\bigr)$；可直接验证 $\bigl(\frac{129}{100}\bigr)^3 - 2 = \bigl(\frac{383}{1000}\bigr)^2$。$2P$ 的坐标不是整数，由下面的 Nagell–Lutz 定理，$2P$ 从而 $P$ 是无限阶点。
 
 ### 18.1.3 复椭圆曲线、Weierstrass $\wp$ 函数与挠点
 
@@ -116,7 +114,7 @@ $x_1 = x_2$、$y_1 = -y_2$ 时和为 $O$。
 >
 >   特别地，有限阶的 $P \ne O$ 满足 $x, y \in {\mathbb{Z}}$，且 $y = 0$ 或 $y^2 \mid D$。
 
-**证明.** 先证 (2)。若 $2P = O$ 则 $y = 0$。否则 $y \ne 0$，由 (定理 18.5)，$x(2P) = \lambda^2 - 2x$，$\lambda = f'(x)/(2y)$。$x(2P), x \in {\mathbb{Z}}$ 给出 $\lambda^2 \in {\mathbb{Z}}$，而 $\lambda \in {\mathbb{Q}}$，故 $\lambda \in {\mathbb{Z}}$，从而 $y \mid f'(x)$。直接展开可验证恒等式
+**证明.** 先证 (2)。若 $2P = O$ 则 $y = 0$。否则 $y \ne 0$，由 (18.2)，$x(2P) = \lambda^2 - 2x$，$\lambda = f'(x)/(2y)$。$x(2P), x \in {\mathbb{Z}}$ 给出 $\lambda^2 \in {\mathbb{Z}}$，而 $\lambda \in {\mathbb{Q}}$，故 $\lambda \in {\mathbb{Z}}$，从而 $y \mid f'(x)$。直接展开可验证恒等式
   
 $$
 D = -27(x^3 + ax - b)f(x) + (3x^2 + 4a)f'(x)^2 .
@@ -128,7 +126,7 @@ $$
 
 #### 例 18.10（$y^2 = x^3 + 1$ 的挠子群）
 
-  $D = 27$，候选为 $y = 0$ 或 $y^2 \in \{1, 9\}$。$y = 0$ 给出 $(-1, 0)$；$y = \pm 1$ 给出 $(0, \pm 1)$；$y = \pm 3$ 给出 $(2, \pm 3)$。由 (定理 18.5)，$2(2, 3) = (0, 1)$，$2(0, 1) = (0, -1)$，故 $(0, 1)$ 的阶为 $3$，$(2, 3)$ 的阶为 $6$。五个候选点都是挠点，于是 $E({\mathbb{Q}})_{\mathrm{tors}} \cong {\mathbb{Z}}/6$。
+  $D = 27$，候选为 $y = 0$ 或 $y^2 \in \{1, 9\}$。$y = 0$ 给出 $(-1, 0)$；$y = \pm 1$ 给出 $(0, \pm 1)$；$y = \pm 3$ 给出 $(2, \pm 3)$。由 (18.2)，$2(2, 3) = (0, 1)$，$2(0, 1) = (0, -1)$，故 $(0, 1)$ 的阶为 $3$，$(2, 3)$ 的阶为 $6$。五个候选点都是挠点，于是 $E({\mathbb{Q}})_{\mathrm{tors}} \cong {\mathbb{Z}}/6$。
 
 > [!IMPORTANT] 定理 18.11（Mazur）
 > 对 ${\mathbb{Q}}$ 上的椭圆曲线，$E({\mathbb{Q}})_{\mathrm{tors}}$ 同构于以下 $15$ 个群之一：${\mathbb{Z}}/m$（$1 \le m \le 10$ 或 $m = 12$），${\mathbb{Z}}/2 \times {\mathbb{Z}}/2m$（$1 \le m \le 4$）。
@@ -154,7 +152,7 @@ $$
 > [!IMPORTANT] 命题 18.14（朴素高度）
 > 设 $E\colon y^2 = x^3 + ax + b$，$a, b \in {\mathbb{Z}}$。对 $P \in E({\mathbb{Q}}) \setminus \{O\}$，写 $x(P) = u/w$（既约，$w > 0$），令 $H(P) = \max(|u|, w)$，$h(P) = \log H(P)$，$h(O) = 0$。则 $h$ 在 $A = E({\mathbb{Q}})$、$m = 2$ 时满足引理 18.13 的 (i)(ii)(iii)。极限 $\hat h(P) = \lim_{n \to \infty} 4^{-n}h(2^nP)$ 存在，与 $h$ 相差有界量，且是 $E({\mathbb{Q}})$ 上的二次型，称为**典范高度**（canonical height）。
 
-**证明要点.** (i) 高度不超过 $B$ 的有理数 $x$ 只有有限个，每个 $x$ 至多对应两个点。(iii) 由 (定理 18.5)，$x(2P) = F(x)/G(x)$，$F = x^4 - 2ax^2 - 8bx + a^2$，$G = 4(x^3 + ax + b)$。$F$ 与 $G$ 的齐次化无公共根，其结式 $R \ne 0$ 可写成 $UF + VG$ 的形式，从而 $F(u, w)$ 与 $G(u, w)$ 的最大公因子整除 $R$，得 $|h(2P) - 4h(P)| \le c$。(ii) 由加法公式，$x(P + Q)$ 是 $x(P)$、$y(P)$ 的分式，利用 $y^2 = x^3 + ax + b$ 给出的 $|y| \ll H(P)^{3/2}$ 估计分子分母。最后，$|h(2P) - 4h(P)| \le c$ 使 $4^{-n}h(2^nP)$ 为 Cauchy 列。 $\blacksquare$
+**证明要点.** (i) 高度不超过 $B$ 的有理数 $x$ 只有有限个，每个 $x$ 至多对应两个点。(iii) 由 (18.2)，$x(2P) = F(x)/G(x)$，$F = x^4 - 2ax^2 - 8bx + a^2$，$G = 4(x^3 + ax + b)$。$F$ 与 $G$ 的齐次化无公共根，其结式 $R \ne 0$ 可写成 $UF + VG$ 的形式，从而 $F(u, w)$ 与 $G(u, w)$ 的最大公因子整除 $R$，得 $|h(2P) - 4h(P)| \le c$。(ii) 由加法公式，$x(P + Q)$ 是 $x(P)$、$y(P)$ 的分式，利用 $y^2 = x^3 + ax + b$ 给出的 $|y| \ll H(P)^{3/2}$ 估计分子分母。最后，$|h(2P) - 4h(P)| \le c$ 使 $4^{-n}h(2^nP)$ 为 Cauchy 列。 $\blacksquare$
 
 > [!IMPORTANT] 命题 18.15（弱 Mordell–Weil 定理）
 > 对数域 $K$ 上的 $E$ 与 $m \ge 2$，$E(K)/mE(K)$ 有限。
@@ -185,8 +183,7 @@ $$
 记 $\mathfrak{H} = \{z \in {\mathbb{C}} : \operatorname{Im} z > 0\}$，$q = e^{2\pi i z}$。$\gamma = \bigl(\begin{smallmatrix} a & b\\ c & d\end{smallmatrix}\bigr) \in \mathrm{SL}_2({\mathbb{R}})$ 作用为 $\gamma z = (az + b)/(cz + d)$，且
 
 $$
-
-  \operatorname{Im}(\gamma z) = \frac{\operatorname{Im} z}{|cz + d|^2} .
+\operatorname{Im}(\gamma z) = \frac{\operatorname{Im} z}{|cz + d|^2} . \tag{18.3}
 $$
 
 $-I$ 平凡作用。令 $S = \bigl(\begin{smallmatrix} 0 & -1\\ 1 & 0\end{smallmatrix}\bigr)$，$T = \bigl(\begin{smallmatrix} 1 & 1\\ 0 & 1\end{smallmatrix}\bigr)$，即 $Sz = -1/z$，$Tz = z + 1$；$\rho = e^{2\pi i/3}$。
@@ -201,7 +198,7 @@ $-I$ 平凡作用。令 $S = \bigl(\begin{smallmatrix} 0 & -1\\ 1 & 0\end{smallm
 > 3. $\mathcal{D}$ 中点在 $\mathrm{SL}_2({\mathbb{Z}})/\{\pm I\}$ 中的稳定子除以下情形外都平凡：$z = i$（由 $S$ 生成，阶 $2$），$z = \rho$（由 $ST$ 生成，阶 $3$），$z = -\bar\rho$（由 $TS$ 生成，阶 $3$）。
 > 4. $\mathrm{SL}_2({\mathbb{Z}})$ 由 $S$ 与 $T$ 生成。
 
-**证明.** (1) 令 $G'$ 为 $S, T$ 生成的子群。固定 $z$。满足 $|cz + d| \le 1$ 的整数对 $(c, d)$ 只有有限个（$|c|\operatorname{Im} z \le 1$，且对每个 $c$ 只有有限个 $d$），由 (第 18.2 节)，$\{\operatorname{Im}(\gamma z) : \gamma \in G'\}$ 中大于 $\operatorname{Im} z$ 的值只有有限个，故存在 $\gamma \in G'$ 使 $\operatorname{Im}(\gamma z)$ 最大。适当取 $n$ 使 $z' = T^n\gamma z$ 满足 $|\operatorname{Re} z'| \le \frac12$。若 $|z'| < 1$，则 $\operatorname{Im}(Sz') = \operatorname{Im} z'/|z'|^2 > \operatorname{Im} z'$，与最大性矛盾，故 $z' \in \mathcal{D}$。
+**证明.** (1) 令 $G'$ 为 $S, T$ 生成的子群。固定 $z$。满足 $|cz + d| \le 1$ 的整数对 $(c, d)$ 只有有限个（$|c|\operatorname{Im} z \le 1$，且对每个 $c$ 只有有限个 $d$），由 (18.3)，$\{\operatorname{Im}(\gamma z) : \gamma \in G'\}$ 中大于 $\operatorname{Im} z$ 的值只有有限个，故存在 $\gamma \in G'$ 使 $\operatorname{Im}(\gamma z)$ 最大。适当取 $n$ 使 $z' = T^n\gamma z$ 满足 $|\operatorname{Re} z'| \le \frac12$。若 $|z'| < 1$，则 $\operatorname{Im}(Sz') = \operatorname{Im} z'/|z'|^2 > \operatorname{Im} z'$，与最大性矛盾，故 $z' \in \mathcal{D}$。
 
   (2)(3) 设 $z, \gamma z \in \mathcal{D}$，不妨 $\operatorname{Im}(\gamma z) \ge \operatorname{Im} z$，即 $|cz + d| \le 1$。$z \in \mathcal{D}$ 蕴含 $\operatorname{Im} z \ge \sqrt3/2$，故 $|c| \le 2/\sqrt3$，$c \in \{0, \pm1\}$。若 $c = 0$，则 $\gamma = \pm T^b$，$|b| \le 1$，$b \ne 0$ 仅当 $\operatorname{Re} z = \pm\frac12$。若 $c = \pm1$，以 $-\gamma$ 代替可设 $c = 1$，$|z + d| \le 1$ 在 $\mathcal{D}$ 中迫使 $d = 0$，除非 $z = \rho$（$d \in \{0, 1\}$）或 $z = -\bar\rho$（$d \in \{0, -1\}$）。$d = 0$ 时 $|z| \le 1$，故 $|z| = 1$，$\gamma = \bigl(\begin{smallmatrix} a & -1\\ 1 & 0\end{smallmatrix}\bigr)$，$\gamma z = a - 1/z$，它在 $\mathcal{D}$ 中迫使 $a = 0$，除非 $z \in \{\rho, -\bar\rho\}$ 且 $a \in \{0, \pm 1\}$。逐一检查这些有限情形即得 (2) 与 (3)。
 
@@ -304,8 +301,7 @@ $$
 > 若 $f = \sum_{m \ge 0}c(m)q^m \in M_k$，则 $T_nf \in M_k$，且
 >
 > $$
->
->     T_nf = \sum_{m \ge 0}\Bigl(\sum_{d \mid (m, n)} d^{k-1}c\bigl(mn/d^2\bigr)\Bigr)q^m .
+> T_nf = \sum_{m \ge 0}\Bigl(\sum_{d \mid (m, n)} d^{k-1}c\bigl(mn/d^2\bigr)\Bigr)q^m . \tag{18.4}
 > $$
 >
 >   特别地 $T_p$ 把 $c(m)$ 变为 $c(mp) + p^{k-1}c(m/p)$（$p \nmid m$ 时后一项为零），$T_n$ 保持 $S_k$，且 $T_nf$ 的 $q$ 系数为 $c(n)$。
@@ -314,12 +310,12 @@ $$
 
   **第二步（模性）。**对 $\gamma \in \mathrm{SL}_2({\mathbb{Z}})$，$\alpha \mapsto \alpha\gamma$ 是 $M^{(n)}$ 的双射且与左乘交换，故 $\{\alpha\gamma : \alpha \in X_n\}$ 也是代表系：$\alpha\gamma = \gamma_\alpha\alpha'$，$\gamma_\alpha \in \mathrm{SL}_2({\mathbb{Z}})$，$\alpha \mapsto \alpha'$ 是 $X_n$ 的置换。于是 $(T_nf)|_k\gamma = \sum f|_k(\gamma_\alpha\alpha') = \sum (f|_k\gamma_\alpha)|_k\alpha' = \sum f|_k\alpha' = T_nf$。
 
-  **第三步（系数）。**$\sum_{0 \le b < d}e^{2\pi imb/d}$ 在 $d \mid m$ 时为 $d$，否则为 $0$，故 $\sum_b f\bigl(\frac{az + b}d\bigr) = d\sum_{m'}c(dm')q^{am'}$。于是 $T_nf = \sum_{ad = n}a^{k-1}\sum_{m'}c(dm')q^{am'}$。取 $q^m$ 的系数，$a$ 跑遍 $(m, n)$ 的因子，$m' = m/a$，$d = n/a$，即得 (命题 18.26)（把求和变量 $a$ 改记为 $d$）。只出现 $m \ge 0$ 的项，故 $T_nf$ 在 $\infty$ 处全纯；$m = 0$ 时系数为 $\sigma_{k-1}(n)c(0)$，故 $T_n$ 保持 $S_k$；$m = 1$ 时系数为 $c(n)$。 $\blacksquare$
+  **第三步（系数）。**$\sum_{0 \le b < d}e^{2\pi imb/d}$ 在 $d \mid m$ 时为 $d$，否则为 $0$，故 $\sum_b f\bigl(\frac{az + b}d\bigr) = d\sum_{m'}c(dm')q^{am'}$。于是 $T_nf = \sum_{ad = n}a^{k-1}\sum_{m'}c(dm')q^{am'}$。取 $q^m$ 的系数，$a$ 跑遍 $(m, n)$ 的因子，$m' = m/a$，$d = n/a$，即得 (18.4)（把求和变量 $a$ 改记为 $d$）。只出现 $m \ge 0$ 的项，故 $T_nf$ 在 $\infty$ 处全纯；$m = 0$ 时系数为 $\sigma_{k-1}(n)c(0)$，故 $T_n$ 保持 $S_k$；$m = 1$ 时系数为 $c(n)$。 $\blacksquare$
 
 > [!IMPORTANT] 定理 18.27（Hecke 关系）
 > 在 $M_k(\mathrm{SL}_2({\mathbb{Z}}))$ 上，$T_mT_n = T_{mn}$（$\gcd(m, n) = 1$），$T_pT_{p^r} = T_{p^{r+1}} + p^{k-1}T_{p^{r-1}}$（$p$ 素数，$r \ge 1$），且一切 $T_n$ 两两交换。
 
-**证明.** $q$-展开映射是单射，故只需比较 (命题 18.26) 给出的系数。设 $\gcd(m, n) = 1$。$T_mT_nf$ 的第 $l$ 个系数为
+**证明.** $q$-展开映射是单射，故只需比较 (18.4) 给出的系数。设 $\gcd(m, n) = 1$。$T_mT_nf$ 的第 $l$ 个系数为
   
 $$
 \sum_{e \mid (l, m)} e^{k-1}\!\!\sum_{d \mid (lm/e^2, n)}\!\! d^{k-1}c\Bigl(\frac{lmn}{(de)^2}\Bigr).
@@ -341,13 +337,12 @@ $$
 > 设 $0 \ne f \in M_k$，$k > 0$，且 $T_nf = \lambda_nf$ 对一切 $n$ 成立。则 $c(1) \ne 0$；规范化使 $c(1) = 1$ 后，$c(n) = \lambda_n$，从而 $c(mn) = c(m)c(n)$（$\gcd(m, n) = 1$），$c(p^{r+1}) = c(p)c(p^r) - p^{k-1}c(p^{r-1})$，并且在 $\operatorname{Re}s$ 充分大时
 >
 > $$
->
->     L(f, s) := \sum_{n \ge 1}c(n)n^{-s} = \prod_p\bigl(1 - c(p)p^{-s} + p^{k-1-2s}\bigr)^{-1}.
+> L(f, s) := \sum_{n \ge 1}c(n)n^{-s} = \prod_p\bigl(1 - c(p)p^{-s} + p^{k-1-2s}\bigr)^{-1}. \tag{18.5}
 > $$
 >
 >   特别地 $\tau(mn) = \tau(m)\tau(n)$（$\gcd(m, n) = 1$），$\tau(p^{r+1}) = \tau(p)\tau(p^r) - p^{11}\tau(p^{r-1})$。
 
-**证明.** 由命题 18.26，$T_nf$ 的 $q$ 系数 $c(n)$ 等于 $\lambda_nc(1)$。若 $c(1) = 0$，则 $c(n) = 0$（$n \ge 1$），$f$ 为常数，与 $k > 0$ 矛盾。乘法关系由定理 18.27 得到。乘法性给出 $L(f, s) = \prod_p\sum_r c(p^r)p^{-rs}$，递推给出 $(1 - c(p)X + p^{k-1}X^2)\sum_r c(p^r)X^r = 1$，代入 $X = p^{-s}$ 即得 (推论 18.28)。由推论 18.24，$\dim S_{12} = 1$，$T_n$ 保持 $S_{12} = {\mathbb{C}}\Delta$，故 $\Delta$ 是规范化特征形式。 $\blacksquare$
+**证明.** 由命题 18.26，$T_nf$ 的 $q$ 系数 $c(n)$ 等于 $\lambda_nc(1)$。若 $c(1) = 0$，则 $c(n) = 0$（$n \ge 1$），$f$ 为常数，与 $k > 0$ 矛盾。乘法关系由定理 18.27 得到。乘法性给出 $L(f, s) = \prod_p\sum_r c(p^r)p^{-rs}$，递推给出 $(1 - c(p)X + p^{k-1}X^2)\sum_r c(p^r)X^r = 1$，代入 $X = p^{-s}$ 即得 (18.5)。由推论 18.24，$\dim S_{12} = 1$，$T_n$ 保持 $S_{12} = {\mathbb{C}}\Delta$，故 $\Delta$ 是规范化特征形式。 $\blacksquare$
 
 例如 $\tau(2) = -24$，$\tau(3) = 252$，$\tau(6) = -6048 = \tau(2)\tau(3)$，$\tau(4) = \tau(2)^2 - 2^{11} = -1472$。Deligne 由 Weil 猜想（第 13.3 节）证明了 $|\tau(p)| \le 2p^{11/2}$，这是 Ramanujan 的猜想。
 
@@ -399,7 +394,7 @@ $$
 > [!IMPORTANT] 定理 18.33（Hecke）
 > 设 $f = \sum_{n \ge 1}c(n)q^n \in S_k(\mathrm{SL}_2({\mathbb{Z}}))$。则 $|c(n)| \le Cn^{k/2}$；$L(f, s)$ 在 $\operatorname{Re}s > \frac k2 + 1$ 时绝对收敛；$\Lambda(f, s) = (2\pi)^{-s}\Gamma(s)L(f, s)$ 延拓为整函数，且 $\Lambda(f, k - s) = (-1)^{k/2}\Lambda(f, s)$。
 
-**证明.** **系数估计。**$\phi(z) = y^{k/2}|f(z)|$（$y = \operatorname{Im}z$）由 (第 18.2 节) 与 $|f(\gamma z)| = |cz + d|^k|f(z)|$ 知为 $\mathrm{SL}_2({\mathbb{Z}})$-不变的。在 $\mathcal{D}$ 中 $y \to \infty$ 时 $f = O(e^{-2\pi y})$，故 $\phi$ 在 $\mathcal{D}$ 上有界，从而在 $\mathfrak{H}$ 上以某个 $M$ 为界。由 $c(n) = \int_0^1 f(x + iy)e^{-2\pi in(x + iy)}dx$ 得 $|c(n)| \le My^{-k/2}e^{2\pi ny}$，取 $y = 1/n$ 得 $|c(n)| \le Me^{2\pi}n^{k/2}$。由此 $L(f, s)$ 在 $\operatorname{Re}s > \frac k2 + 1$ 时绝对收敛。
+**证明.** **系数估计。**$\phi(z) = y^{k/2}|f(z)|$（$y = \operatorname{Im}z$）由 (18.3) 与 $|f(\gamma z)| = |cz + d|^k|f(z)|$ 知为 $\mathrm{SL}_2({\mathbb{Z}})$-不变的。在 $\mathcal{D}$ 中 $y \to \infty$ 时 $f = O(e^{-2\pi y})$，故 $\phi$ 在 $\mathcal{D}$ 上有界，从而在 $\mathfrak{H}$ 上以某个 $M$ 为界。由 $c(n) = \int_0^1 f(x + iy)e^{-2\pi in(x + iy)}dx$ 得 $|c(n)| \le My^{-k/2}e^{2\pi ny}$，取 $y = 1/n$ 得 $|c(n)| \le Me^{2\pi}n^{k/2}$。由此 $L(f, s)$ 在 $\operatorname{Re}s > \frac k2 + 1$ 时绝对收敛。
 
   **Mellin 变换。**对 $\operatorname{Re}s > \frac k2 + 1$，由 $\int_0^\infty e^{-2\pi ny}y^{s-1}dy = (2\pi n)^{-s}\Gamma(s)$ 与绝对收敛性逐项积分，得 $\Lambda(f, s) = \int_0^\infty f(iy)y^{s-1}dy$。由 $f(-1/z) = z^kf(z)$ 取 $z = iy$ 得 $f(i/y) = (-1)^{k/2}y^kf(iy)$。把积分在 $y = 1$ 处拆开，并在 $\int_0^1$ 中代换 $y \mapsto 1/y$，
   
@@ -427,7 +422,7 @@ $$
 >
 >   特别地 $\operatorname{Tr}\rho_{E,\ell}(\operatorname{Frob}_p) = a_p$ 与 $\ell$ 无关，$L(E, s)$ 在好素数处的 Euler 因子为 $\det(1 - \rho_{E,\ell}(\operatorname{Frob}_p)p^{-s})^{-1}$。
 
-**证明要点.** $p$ 处好约化，且约化映射在阶与 $p$ 互素的挠点上单射（第第 18.1.4 节 小节；同样的论证对 ${\mathbb{Q}}$ 的有限扩张适用），两边点数都是 $\ell^{2n}$，故 $E[\ell^n] \to \tilde E[\ell^n]$ 是双射。约化与 Galois 作用相容，而 $p$ 处的惯性群在剩余域上作用平凡，故它在 $E[\ell^n]$ 上平凡，即非分歧；$\operatorname{Frob}_p$ 的作用对应于 $\tilde E$ 的 Frobenius 自同态 $\varphi$。于是 $\det\rho(\operatorname{Frob}_p) = \det(\varphi \mid T_\ell) = \deg\varphi = p$，$\det(1 - \varphi \mid T_\ell) = \deg(1 - \varphi) = \#\tilde E({\mathbb{F}}_p)$（定理 18.16 的证明）。对 $2 \times 2$ 矩阵，$\det(1 - A) = 1 - \operatorname{Tr} A + \det A$，故 $\operatorname{Tr}\varphi = p + 1 - \#\tilde E({\mathbb{F}}_p) = a_p$。 $\blacksquare$
+**证明要点.** $p$ 处好约化，且约化映射在阶与 $p$ 互素的挠点上单射（第 18.1.4 小节；同样的论证对 ${\mathbb{Q}}$ 的有限扩张适用），两边点数都是 $\ell^{2n}$，故 $E[\ell^n] \to \tilde E[\ell^n]$ 是双射。约化与 Galois 作用相容，而 $p$ 处的惯性群在剩余域上作用平凡，故它在 $E[\ell^n]$ 上平凡，即非分歧；$\operatorname{Frob}_p$ 的作用对应于 $\tilde E$ 的 Frobenius 自同态 $\varphi$。于是 $\det\rho(\operatorname{Frob}_p) = \det(\varphi \mid T_\ell) = \deg\varphi = p$，$\det(1 - \varphi \mid T_\ell) = \deg(1 - \varphi) = \#\tilde E({\mathbb{F}}_p)$（定理 18.16 的证明）。对 $2 \times 2$ 矩阵，$\det(1 - A) = 1 - \operatorname{Tr} A + \det A$，故 $\operatorname{Tr}\varphi = p + 1 - \#\tilde E({\mathbb{F}}_p) = a_p$。 $\blacksquare$
 
 反过来，Néron–Ogg–Shafarevich 判别法断言：$E$ 在 $p$ 处有好约化当且仅当 $\rho_{E,\ell}$（$\ell \ne p$）在 $p$ 处非分歧。在坏素数处，以惯性不变量 $V_\ell(E)^{I_p}$ 代替 $V_\ell(E)$，$\det(1 - \operatorname{Frob}_p\, p^{-s} \mid V_\ell(E)^{I_p})^{-1}$ 恰好给出定义 18.31 中的坏 Euler 因子，所以 $L(E, s)$ 是 Galois 表示 $V_\ell(E)$ 的 $L$-函数。对无复乘的 $E/{\mathbb{Q}}$，Serre 证明了 $\rho_{E,\ell}$ 对几乎所有 $\ell$ 是满射；把 $a_p = 2\sqrt p\cos\theta_p$ 中的角 $\theta_p \in [0, \pi]$ 看作随 $p$ 变化的量，Sato–Tate 定理断言其分布密度为 $\frac2\pi\sin^2\theta$。
 

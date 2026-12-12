@@ -7,7 +7,7 @@
 
 ## 7.1 Cauchy–Riemann 方程、Goursat 引理与 Cauchy 积分公式
 
-### 7.4.1 复可微、Wirtinger 算子与 Cauchy–Riemann 方程
+### 7.1.1 复可微、Wirtinger 算子与 Cauchy–Riemann 方程
 
 > [!NOTE] 定义 7.1（复可微、全纯函数与整函数）
 > 设 $\Omega \subseteq \mathbb{C}$ 为开集，$f : \Omega \to \mathbb{C}$，$z_0 \in \Omega$。若复极限
@@ -24,10 +24,10 @@
 > 对 $\Omega \subseteq \mathbb{C}$ 上实可微复值函数 $f(x+iy) = u(x,y) + i v(x,y)$，定义 **Wirtinger 算子**：
 >
 > $$
-> \begin{aligned}
+> \begin{gathered}
 > \frac{\partial}{\partial z} \coloneqq \frac{1}{2}\!\left(\frac{\partial}{\partial x} - i\frac{\partial}{\partial y}\right), \\
 >     \frac{\partial}{\partial \bar{z}} \coloneqq \frac{1}{2}\!\left(\frac{\partial}{\partial x} + i\frac{\partial}{\partial y}\right).
-> \end{aligned}
+> \end{gathered}
 > $$
 >
 >   直接验证得 $\frac{\partial z}{\partial z} = 1,\; \frac{\partial \bar{z}}{\partial z} = 0,\; \frac{\partial z}{\partial \bar{z}} = 0,\; \frac{\partial \bar{z}}{\partial \bar{z}} = 1$，全微分可拆分为
@@ -90,7 +90,7 @@ $$
 >     极限依赖趋近方向 $\phi$，因此 $f$ 仅在单点 $0$ 复可微，在任何开邻域上皆**不全纯**。
 > 2. **满足 CR 方程却不可微**：令 $f(x+iy) = \sqrt{|xy|}$。沿两坐标轴 $f \equiv 0$，故原点处四个一阶偏导全为零，形式上满足 CR 方程；然而沿对角线 $y = x$，$f(t + it)/(t + it) = |t|/[t(1+i)]$ 在 $t \to 0$ 时极限不存在。要由 CR 方程反推复可微，必须额外保证实可微（例如偏导数在邻域存在且在 $z_0$ 连续）。
 
-### 7.4.2 Goursat 引理、Cauchy 积分定理与 Cauchy 积分公式
+### 7.1.2 Goursat 引理、Cauchy 积分定理与 Cauchy 积分公式
 
 若预先假定 $f' \in C(\Omega)$，由 Green 公式立即得出 $\oint_{\partial D} f\,\mathrm{d} z = 2i\iint_D \frac{\partial f}{\partial\bar{z}}\,\mathrm{d} x\,\mathrm{d} y = 0$。复分析的一个关键事实在于：**不需要预先假设 $f'$ 连续**，仅凭定义 7.1 中的逐点复可微即可推出积分为零，继而导出 $f \in C^\infty$。这由 Goursat 的闭三角形四等分论证给出。
 
@@ -138,10 +138,10 @@ $$
 > 2. **Cauchy 积分公式与解析性**：若闭圆盘 $\overline{D_R(z_0)} \subset \Omega$，则对一切 $z \in D_R(z_0)$ 及任意非负整数 $n \ge 0$，$f$ 在 $D_R(z_0)$ 内无穷次复可微、可展为收敛幂级数 $f(z) = \sum_{n=0}^\infty a_n (z - z_0)^n$，且
 >
 > $$
-> \begin{aligned}
+> \begin{gathered}
 > f^{(n)}(z) = \frac{n!}{2\pi i}\oint_{|\zeta - z_0| = R} \frac{f(\zeta)}{(\zeta - z)^{n+1}}\,\mathrm{d}\zeta, \\
 >       a_n = \frac{f^{(n)}(z_0)}{n!}.
-> \end{aligned}
+> \end{gathered}
 > $$
 
 **证明.** (1) 对充分小的 $h \in \mathbb{C}$，由星形性闭三角形 $\Delta(z_0, z, z+h) \subset \Omega$。由引理 7.4，$F(z+h) - F(z) = \int_{[z, z+h]} f(\zeta)\,\mathrm{d}\zeta$，进而
@@ -198,7 +198,7 @@ $$
 
   (2) 若 $|f(z)| \le M$ 对一切 $z \in \mathbb{C}$ 成立，取 $n=1$ 的 Cauchy 估计得 $|f'(z_0)| \le M/R \xrightarrow{R\to\infty} 0$，故 $f' \equiv 0$，$f$ 为常数。
 
-  (3) 反证：设 $P(z) = c_d z^d + \dots + c_0$（$c_d \neq 0, d \ge 1$）无根，则 $1/P$ 为整函数。因 $|P(z)| \to \infty$（$|z|\to\infty$），存在 $R>0$ 使 $|z|>R$ 时 $|1/P(z)| \le 1$；闭盘 $|z|\le R$ 紧致故 $|1/P|$ 有界。由 Liouville 定理 $1/P$ 为常数，矛盾。
+  (3) 反证：设 $P(z) = c_d z^d + \dots + c_0$（$c_d \neq 0, d \ge 1$）无根，则 $1/P$ 为整函数。因 $|P(z)| \to \infty$（$|z|\to\infty$），存在 $R>0$ 使 $|z|>R$ 时 $|1/P(z)| \le 1$；闭盘 $|z|\le R$ 紧致故 $|1/P|$ 有界。由 Liouville 定理 $1/P$ 为常数，矛盾。（代数基本定理经由 Sylow $2$-群与 Galois 理论的代数证法见卷三·第 8 章，经由映射度与基本群 $\pi_1$ 的拓扑证法见卷四·第 1、9 章。）
 
   (4) 考察 $h = f - g \in \mathcal{O}(\Omega)$，令 $U = \{z \in \Omega \mid \forall n \ge 0,\; h^{(n)}(z) = 0\}$。因 $h^{(n)}$ 皆连续，$U$ 在 $\Omega$ 中相对闭；另一方面，若 $z_0 \in U$，则 $h$ 在以 $z_0$ 为心的开圆盘上的 Taylor 级数系数全零，故该圆盘全落入 $U$，$U$ 又开。现设 $z_* \in \Omega$ 是零点集 $Z(h)$ 的聚点，若存在最小 $m \ge 0$ 使 $h^{(m)}(z_*) \neq 0$，则局部展开 $h(z) = (z - z_*)^m \phi(z)$ 且 $\phi(z_*) \neq 0$，由连续性 $z_*$ 某去心邻域内 $h$ 处处非零，与聚点矛盾。故 $z_* \in U \neq \emptyset$。由 $\Omega$ 连通性得 $U = \Omega$，即 $f \equiv g$。
 
@@ -206,7 +206,7 @@ $$
 
 ## 7.2 孤立奇点、Laurent 展开、留数与 Rouché 定理
 
-### 7.4.3 Laurent 展开与孤立奇点三分法
+### 7.2.1 Laurent 展开与孤立奇点三分法
 
 在圆盘上全纯函数展为非负幂 Taylor 级数；若挖去中心得到圆环，则须同时引入负幂项来刻画内部奇性。
 
@@ -214,10 +214,10 @@ $$
 > 设 $f$ 在圆环 $A(z_0; r, R) = \{z \in \mathbb{C} \mid r < |z - z_0| < R\}$（允许 $r=0$ 或 $R=\infty$）上全纯。则 $f$ 在该圆环内有唯一的双边级数展开（在任意紧子环上绝对一致收敛）：
 >
 > $$
-> \begin{aligned}
+> \begin{gathered}
 > f(z) = \sum_{n=-\infty}^{\infty} c_n (z - z_0)^n, \\
 >     c_n = \frac{1}{2\pi i}\oint_{|\zeta - z_0| = \rho} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\,\mathrm{d}\zeta,
-> \end{aligned}
+> \end{gathered}
 > $$
 >
 >   其中半径 $\rho \in (r, R)$ 任取。负幂和 $\sum_{n=1}^\infty c_{-n}(z-z_0)^{-n}$ 称为 $f$ 在 $z_0$ 处的**主部（principal part）**。
@@ -255,7 +255,7 @@ $$
 
 > **注 7.9（Picard 大定理的进一步强化）**：Casorati–Weierstrass 定理断言本性奇点任意小去心邻域之像**稠密**；更强的 **Picard 大定理**进一步指出，该像集实际上无穷多次取遍复平面 $\mathbb{C}$ 中**至多遗漏一个点**的一切复数值（典型例子：$e^{1/z}$ 在 $z=0$ 任意小去心邻域内无穷多次取遍 $\mathbb{C} \setminus \{0\}$ 中每一值）。
 
-### 7.4.4 留数定理、辐角原理与 Rouché 定理
+### 7.2.2 留数定理、辐角原理与 Rouché 定理
 
 在开集 $\Omega$ 内除孤立极点外处处全纯的函数称为**亚纯函数（meromorphic function）**。Laurent 展开中唯一对闭围道积分做出非零贡献的恰是 $-1$ 次幂系数 $c_{-1}$。
 
@@ -351,7 +351,7 @@ $$
 
 ## 7.3 最大模原理、共形映射与调和位势论
 
-### 7.4.5 最大模原理、Schwarz 引理与 Riemann 映射定理
+### 7.3.1 最大模原理、Schwarz 引理与 Riemann 映射定理
 
 > [!IMPORTANT] 定理 7.14（开映射定理与最大模原理）
 > 设 $\Omega \subseteq \mathbb{C}$ 为连通开集，$f \in \mathcal{O}(\Omega)$ 为非常数全纯函数。
@@ -373,10 +373,10 @@ $$
 > 3. **推论（$\operatorname{Aut}(\mathbb{D})$ 完整刻画）**：$\mathbb{D}$ 的全部双全纯自同构（biholomorphisms）构成三维实群
 >
 > $$
-> \begin{aligned}
+> \begin{gathered}
 > \operatorname{Aut}(\mathbb{D}) = \left\{\, e^{i\theta}\psi_a(z) \;\middle|\; \theta \in \mathbb{R},\; a \in \mathbb{D} \,\right\}, \\
 >       \psi_a(z) \coloneqq \frac{z - a}{1 - \bar{a} z},
-> \end{aligned}
+> \end{gathered}
 > $$
 >
 >     同构于 $\operatorname{PSU}(1,1) \cong \operatorname{PSL}_2(\mathbb{R})$（即卷四·第 13 章 Poincaré 双曲圆盘保定向等距群）。
@@ -425,7 +425,7 @@ $$
 
   其中实轴原像点 $x_1 < \dots < x_m$ 由边长比例的非线性参数方程数值确定。
 
-### 7.4.6 调和函数位势论：Poisson 核、Harnack 不等式与 Perron 方法
+### 7.3.2 调和函数位势论：Poisson 核、Harnack 不等式与 Perron 方法
 
 > [!NOTE] 定义 7.18（调和函数与共轭调和函数）
 > 设 $\Omega \subseteq \mathbb{C}$ 为开集。称 $u \in C^2(\Omega, \mathbb{R})$ 为**调和函数（harmonic function）**，若它满足二维 Laplace 方程 $\Delta u = u_{xx} + u_{yy} = 0$。若存在 $v \in C^2(\Omega, \mathbb{R})$ 使 $f = u + iv \in \mathcal{O}(\Omega)$，称 $v$ 为 $u$ 的**共轭调和函数**。

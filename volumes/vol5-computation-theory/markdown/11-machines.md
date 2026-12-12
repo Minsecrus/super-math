@@ -54,11 +54,11 @@ $$
 
   首先验证 $L_{\mathrm{pump}}$ 满足泵引理（取泵长度 $p=1$）：对任意 $w\in L_{\mathrm{pump}}$ 且 $|w|\ge 1$，令 $x=\varepsilon$、$y$ 为 $w$ 的首字符、$z$ 为其余部分，则 $|xy|=1\le p$ 且 $|y|=1\ge 1$。若 $w=b^j c^k$，则 $y\in\{b,c\}$，对一切 $m\ge 0$ 仍有 $xy^m z\in b^*c^*\subseteq L_{\mathrm{pump}}$；若 $w=a^i b^n c^n$（$i\ge 1$），则 $y=a$，当 $m=0$ 且 $i=1$ 时 $xy^0 z=b^n c^n\in b^*c^*\subseteq L_{\mathrm{pump}}$，当 $m=0,i\ge 2$ 或 $m\ge 1$ 时 $xy^m z=a^{i+m-1}b^n c^n\in L_{\mathrm{pump}}$。然而 $L_{\mathrm{pump}}$ *不是正则语言*：考察无穷前缀族 $\{a b^m\}_{m\ge 1}$；对任意 $m\neq m'$，后缀 $c^m$ 满足 $ab^m c^m\in L_{\mathrm{pump}}$ 而 $ab^{m'} c^m\notin L_{\mathrm{pump}}$，故 $\mathrm{ind}(\sim_{L_{\mathrm{pump}}})=\infty$，由定理 11.2 知 $L_{\mathrm{pump}}$ 非正则。
 
-突破有限记忆后，为自动机配备无限深度的后进先出栈便得到**下推自动机**（PDA），它精确识别由上下文无关文法（CFG，产生式形如 $A\to\alpha$）生成的语言，例如 $L_{\mathrm{eq}}=\{a^n b^n : n\ge 0\}$（文法 $S\to aSb\mid\varepsilon$）。进一步允许在线性输入带界内自由读写，则进入上下文有关语言；彻底放开带长限制，便抵达图灵机可识别语言。这四个嵌套语言类构成**Chomsky 谱系**，总结于表例 11.3（严格包含 $\mathcal{L}_3\subsetneq\mathcal{L}_2\subsetneq\mathcal{L}_1\subsetneq\mathcal{L}_0$）。
+突破有限记忆后，为自动机配备无限深度的后进先出栈便得到**下推自动机**（PDA），它精确识别由上下文无关文法（CFG，产生式形如 $A\to\alpha$）生成的语言，例如 $L_{\mathrm{eq}}=\{a^n b^n : n\ge 0\}$（文法 $S\to aSb\mid\varepsilon$）。进一步允许在线性输入带界内自由读写，则进入上下文有关语言；彻底放开带长限制，便抵达图灵机可识别语言。这四个嵌套语言类构成**Chomsky 谱系**，总结于表 11.1（严格包含 $\mathcal{L}_3\subsetneq\mathcal{L}_2\subsetneq\mathcal{L}_1\subsetneq\mathcal{L}_0$）。
 
 
 
-**表：Chomsky 谱系四类形式语言与等价计算模型**
+**表 11.1：Chomsky 谱系四类形式语言与等价计算模型**
 
 
 
@@ -273,19 +273,18 @@ $$
 设每个指数 $e_i$ 用等宽 $w := \lceil\log_2(\lfloor\log_2 N\rfloor + 1)\rceil \le \log_2\log_2 N + 2$ 位二进制串表示。设计固定解码机 $V$：它读取自界定的 $(k,w)$ 头部（长至多 $2\lceil\log_2 k\rceil + 2\lceil\log_2 w\rceil + 6$ 位），再用埃拉托斯特尼筛法生成前 $k$ 个素数 $p_1,\dots,p_k$，按块每 $w$ 位读出 $e_1,\dots,e_k$ 并乘积还原 $N$。由命题 11.17，对所有 $N\ge 4$ 均有
 
 $$
-
-  C(N) \le k(\log_2\log_2 N + 2) + 2\log_2 k + 2\log_2\log_2\log_2 N + c_0,
+C(N) \le k(\log_2\log_2 N + 2) + 2\log_2 k + 2\log_2\log_2\log_2 N + c_0, \tag{11.1}
 $$
 
 其中 $c_0$ 为与 $N$ 无关的常数。
 
-另一方面，对任意充分大整数 $m$，考察区间 $[2^{m-1}, 2^m)$ 内恰有 $m$ 位二进制串（首比特固定为 $1$，余下 $m-1$ 位任意，共 $2^{m-1}$ 个整数）。由定理 11.18(1) 的计数论证（长度 $< m-1$ 的程序仅 $2^{m-1}-1$ 个），必存在 $N\in [2^{m-1}, 2^m)$ 满足 $C(N) \ge m-1 \ge \log_2 N - 1$。若素数仅有有限个 $k_0$（即 $\pi(N)\le k_0$ 恒成立），则对上述不可压缩整数 $N$ 代入 (定理 11.19) 得
+另一方面，对任意充分大整数 $m$，考察区间 $[2^{m-1}, 2^m)$ 内恰有 $m$ 位二进制串（首比特固定为 $1$，余下 $m-1$ 位任意，共 $2^{m-1}$ 个整数）。由定理 11.18(1) 的计数论证（长度 $< m-1$ 的程序仅 $2^{m-1}-1$ 个），必存在 $N\in [2^{m-1}, 2^m)$ 满足 $C(N) \ge m-1 \ge \log_2 N - 1$。若素数仅有有限个 $k_0$（即 $\pi(N)\le k_0$ 恒成立），则对上述不可压缩整数 $N$ 代入 (11.1) 得
 
 $$
 \log_2 N - 1 \le C(N) \le k_0 \log_2\log_2 N + O(\log\log\log N),
 $$
 
-当 $m\to\infty$（即 $N\to\infty$）时左端线性增长于 $\log_2 N$ 而右端仅对数增长于 $\log_2\log_2 N$，矛盾！这就证明素数必有无穷多个。同时将一般 $k=\pi(N)$ 代回 (定理 11.19)，对任意足够大的不可压缩 $N$ 立得 $\pi(N)\cdot(\log_2\log_2 N + 3) \ge \tfrac12 \log_2 N$，即 $\pi(N)=\Omega(\frac{\log N}{\log\log N})$。 $\blacksquare$
+当 $m\to\infty$（即 $N\to\infty$）时左端线性增长于 $\log_2 N$ 而右端仅对数增长于 $\log_2\log_2 N$，矛盾！这就证明素数必有无穷多个。同时将一般 $k=\pi(N)$ 代回 (11.1)，对任意足够大的不可压缩 $N$ 立得 $\pi(N)\cdot(\log_2\log_2 N + 3) \ge \tfrac12 \log_2 N$，即 $\pi(N)=\Omega(\frac{\log N}{\log\log N})$。 $\blacksquare$
 
 > [!WARNING] 自动机、可计算性与不可压缩性的两类经典误区
 > 1. **误将语法性质套用 Rice 定理，或把有限步仿真当成停机证据**：Rice 定理仅适用于依赖*所识别语言 $L(M)$* 的语义性质；诸如“图灵机状态数 $\le 10$”“在空输入上于 $10^6$ 步内访问某状态”均属于可判定的语法或有界资源性质。反之，若在有限步（如 $10^6$ 步）内未观测到停机，绝不能据此断言图灵机永不停机——即便仅 $5$ 个状态的忙碌海狸也需运行 $47\,176\,870$ 步才停机！

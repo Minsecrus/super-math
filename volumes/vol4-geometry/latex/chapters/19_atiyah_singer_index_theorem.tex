@@ -336,13 +336,7 @@
 \end{corollary}
 
 \begin{proof}
-反设 $M$ 上存在黎曼度规 $g$ 满足 $\Scal_g \ge 0$ 且至少在一点 $x_0\in M$ 有 $\Scal_g(x_0) > 0$。对任意调和旋量 $\psi \in \ker D = \ker D^+ \oplus \ker D^-$，调用第~16.3 节建立的 Lichnerowicz--Weitzenb\"ock 公式 $D^2 = \nabla^*\nabla + \frac{1}{4}\Scal_g$，与 $\psi$ 作 $L^2$ 内积并分部积分得
-\[
-  0 = \|D\psi\|_{L^2}^2
-  = \int_M |\nabla\psi|^2\,\dd\Vol_g
-  + \frac{1}{4}\int_M \Scal_g\,|\psi|^2\,\dd\Vol_g.
-\]
-两项被积函数皆非负，故必有 $\nabla\psi \equiv 0$ 且 $\Scal_g|\psi|^2 \equiv 0$。由 $\Scal_g(x_0)>0$ 得 $\psi(x_0)=0$；再由 $\psi$ 沿任意曲线平行移动不变（$\nabla\psi=0$）且 $M$ 连通，推出 $\psi \equiv 0$。因此 $\ker D^+ = \ker D^- = 0$，从而 $\Ahat(M) = \ind(D^+) = 0$，矛盾！
+反设 $M$ 上存在黎曼度规 $g$ 满足 $\Scal_g \ge 0$ 且不恒为零。直接调用第~16 章的 Lichnerowicz 消失定理（推论~\ref{cor:ch16-lichnerowicz-vanishing}），立得 $\ker D^+ = \ker D^- = 0$。结合指标公式~\eqref{eq:ch19-ahat-index}，推出 $\Ahat(M) = \ind(D^+) = 0$，与假设矛盾！
 
 对 $K3$ 曲面（可实现为 $\CP^3$ 中光滑 4 次超曲面 $X_4$），由伴随公式 $T\CP^3|_{X_4} \iso TX_4 \oplus \OO(4)|_{X_4}$ 得全 Chern 类
 \[
@@ -396,7 +390,7 @@ Spin Dirac 指标 & $D^+:\Gamma(\mathbb{S}^+)\to\Gamma(\mathbb{S}^-)$ & 手征�
   \quad D^- = (D^+)^*,
   \quad D^2 = \begin{pmatrix} D^- D^+ & 0 \\ 0 & D^+ D^- \end{pmatrix}.
 \]
-记 $\Delta^+ := D^- D^+$、$\Delta^- := D^+ D^-$，二者皆为二阶非负自伴椭圆算子。由紧流形上椭圆算子谱定理（参见第~17.1 节与卷二·第~16 章），$L^2(E^\pm)$ 有由光滑特征截面构成的标准正交基，对应离散特征值 $0 \le \lambda_0^\pm \le \lambda_1^\pm \le \cdots \to +\infty$，且满足 Weyl 计数渐近 $N(\Lambda) := \#\{\lambda_j \le \Lambda\} = O(\Lambda^{n/2})$。因此对任意 $t>0$，热半群 $e^{-t D^2}$ 皆为迹类算子（级数 $\sum_j e^{-t\lambda_j}$ 绝对收敛），且具有光滑积分核（热核）$k_t(x,y) \in \Hom(E_y, E_x)$，满足
+记 $\Delta^+ := D^- D^+$、$\Delta^- := D^+ D^-$，二者皆为二阶非负自伴椭圆算子。由紧流形上椭圆算子谱定理（参见第~17.1 节与卷二·第~12、16 章），$L^2(E^\pm)$ 有由光滑特征截面构成的标准正交基，对应离散特征值 $0 \le \lambda_0^\pm \le \lambda_1^\pm \le \cdots \to +\infty$，且满足 Weyl 计数渐近 $N(\Lambda) := \#\{\lambda_j \le \Lambda\} = O(\Lambda^{n/2})$。因此对任意 $t>0$，热半群 $e^{-t D^2}$ 皆为迹类算子（级数 $\sum_j e^{-t\lambda_j}$ 绝对收敛），且具有光滑积分核（热核）$k_t(x,y) \in \Hom(E_y, E_x)$，满足
 \[
   \bigl(e^{-t D^2} u\bigr)(x) = \int_M k_t(x,y)\,u(y)\,\dd\Vol_g(y),
   \quad \str\bigl(e^{-t D^2}\bigr) = \int_M \str\bigl(k_t(x,x)\bigr)\,\dd\Vol_g(x).

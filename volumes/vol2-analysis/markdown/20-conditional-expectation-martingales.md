@@ -345,5 +345,7 @@ $$
 $$
 \mathbb{P}\bigl(|M_n - M_0| \ge t\bigr) \le 2\exp\!\left(-\frac{t^2}{2\sum_{k=1}^n c_k^2}\right).
 $$
+
+      （独立有界随机变量的锐利 Hoeffding 界与有界差分 McDiarmid 不等式见卷六·第 15 章。）
 6. **20.6** **[编程]**
     编写 Python 脚本：(a) 构造 $n = 100$ 步受历史状态符号调制的非独立有界鞅差和（$|D_k| \le 1$），通过 $10^5$ 次模拟验证实证尾概率在 $t = 10, 20, 30$ 处严格满足习题 20.5 的 Azuma–Hoeffding 指数上界；(b) 对简单对称随机游走无界停时 $\tau = \inf\{n \ge 1 \mid S_n = 1\}$ 施加截断上限 $T_{\max} \in \{10^2, 10^3, 10^4\}$，统计命中率、截断均值 $\mathbb{E}[\tau \wedge T_{\max}]$ 的 $\sqrt{T_{\max}}$ 增长趋势以及 $\mathbb{E}[S_{\tau \wedge T_{\max}}] \approx 0$ 的守恒现象。

@@ -32,8 +32,7 @@
 > 对所有整数 $s,t\ge 2$，Ramsey 数 $R(s,t)$ 存在且满足递推不等式
 >
 > $$
->
->   R(s,t) \le R(s-1, t) + R(s, t-1),
+> R(s,t) \le R(s-1, t) + R(s, t-1), \tag{3.1}
 > $$
 >
 > 且当 $R(s-1,t)$ 与 $R(s,t-1)$ 同为偶数时，上界可严格改进 $1$（即 $R(s,t)\le R(s-1,t)+R(s,t-1)-1$）。由此推出闭式上界
@@ -44,7 +43,7 @@
 >   R(k,k) \le \binom{2k-2}{k-1} < 4^{k-1}.
 > $$
 
-**证明.** 对 $s+t$ 作归纳。边界情形 $R(1,t)=R(s,1)=1$ 与 $R(2,t)=t, R(s,2)=s$ 显然成立且满足 $\binom{s+t-2}{s-1}$。设 $s,t\ge 2$ 且 $a:=R(s-1,t), b:=R(s,t-1)$ 均有限。在 $N=a+b$ 顶点的红蓝边着色 $K_N$ 中任取一点 $v$，其余 $N-1=a+b-1$ 条关联边分为红邻域 $N_R(v)$ 与蓝邻域 $N_B(v)$。由鸽巢原理，必有 $|N_R(v)|\ge a$ 或 $|N_B(v)|\ge b$：若 $|N_R(v)|\ge a=R(s-1,t)$，则 $N_R(v)$ 内部或含红 $K_{s-1}$（连同 $v$ 构成红 $K_s$），或含蓝 $K_t$；若 $|N_B(v)|\ge b=R(s,t-1)$，则对称地产生红 $K_s$ 或蓝 $K_t$。此即 (定理 3.3)。
+**证明.** 对 $s+t$ 作归纳。边界情形 $R(1,t)=R(s,1)=1$ 与 $R(2,t)=t, R(s,2)=s$ 显然成立且满足 $\binom{s+t-2}{s-1}$。设 $s,t\ge 2$ 且 $a:=R(s-1,t), b:=R(s,t-1)$ 均有限。在 $N=a+b$ 顶点的红蓝边着色 $K_N$ 中任取一点 $v$，其余 $N-1=a+b-1$ 条关联边分为红邻域 $N_R(v)$ 与蓝邻域 $N_B(v)$。由鸽巢原理，必有 $|N_R(v)|\ge a$ 或 $|N_B(v)|\ge b$：若 $|N_R(v)|\ge a=R(s-1,t)$，则 $N_R(v)$ 内部或含红 $K_{s-1}$（连同 $v$ 构成红 $K_s$），或含蓝 $K_t$；若 $|N_B(v)|\ge b=R(s,t-1)$，则对称地产生红 $K_s$ 或蓝 $K_t$。此即 (3.1)。
 
 进一步，若 $a,b$ 同为偶数，考虑 $N=a+b-1$（奇数）顶点的任意着色。若每个顶点红度均 $\le a-1$ 且蓝度均 $\le b-1$，因总度为 $N-1=(a-1)+(b-1)$，迫使每个顶点的红度恰好等于奇数 $a-1$；然而在奇数个顶点上红度之和 $N(a-1)$ 为奇数，违背握手引理（边数两倍必为偶数），矛盾！故必存在一点满足 $|N_R(v)|\ge a$ 或 $|N_B(v)|\ge b$，从而 $R(s,t)\le a+b-1$。最后由 Pascal 恒等式 $\binom{s+t-3}{s-2}+\binom{s+t-3}{s-1}=\binom{s+t-2}{s-1}$ 归纳即得二项式上界。 $\blacksquare$
 
@@ -56,8 +55,7 @@
 > 对任意整数 $n,r\ge 1$，任意 $n$-顶点 $K_{r+1}$-自由图 $G$ 满足
 >
 > $$
->
->   e(G) \le e(T_{n,r}) \le \left(1 - \frac{1}{r}\right)\frac{n^2}{2},
+> e(G) \le e(T_{n,r}) \le \left(1 - \frac{1}{r}\right)\frac{n^2}{2}, \tag{3.2}
 > $$
 >
 > 且第一处等号成立当且仅当 $G \cong T_{n,r}$（特别地，$r=2$ 即 Mantel 定理：$e(G)\le \lfloor n^2/4\rfloor$）。
@@ -121,8 +119,7 @@ $$
 > 2. **Erd\H{o}s–Stone–Simonovits 定理**：对任意含至少一条边的固定图 $H$，
 >
 > $$
->
->     \mathrm{ex}(n, H) = \left(1 - \frac{1}{\chi(H)-1} + o(1)\right)\frac{n^2}{2}, \qquad n\to\infty.
+> \mathrm{ex}(n, H) = \left(1 - \frac{1}{\chi(H)-1} + o(1)\right)\frac{n^2}{2}, \qquad n\to\infty. \tag{3.3}
 > $$
 
 **证明.** **(1) 双计数证 KST**。设 $G$ 为 $n$-顶点 $K_{s,t}$-自由图，统计形如 $(v, A)$ 的“$s$-爪”个数（其中 $A\subseteq N_G(v)$ 且 $|A|=s$）。按中心顶点 $v$ 求和恰为 $\sum_{v\in V}\binom{d(v)}{s}$；按 $s$-元子集 $A\in\binom{V}{s}$ 求和，每个 $A$ 至多有 $t-1$ 个公共邻点（否则构成 $K_{s,t}$），故
@@ -139,7 +136,7 @@ $$
 
 取 $s$ 次方根即得 $\bar{d} \le (t-1)^{1/s} n^{1-1/s} + s-1$，乘以 $n/2$ 即证。对 $s=t=2$，直接展开 $\sum_v \binom{d(v)}{2} \ge \frac{n}{2}\bar{d}(\bar{d}-1)$ 与上界 $\binom{n}{2}$ 解二次不等式立得 $\mathrm{ex}(n,C_4)\le \frac{n}{4}(1+\sqrt{4n-3})$。
 
-**(2) 由 Erd\H{o}s–Stone 扩张定理推导 ESS**。记 $r:=\chi(H)-1\ge 1$。下界立得：Tur\'an 图 $T_{n,r}$ 色数为 $r<\chi(H)$，不可能包含 $H$ 作为子图，故 $\mathrm{ex}(n,H)\ge e(T_{n,r})=(1-\frac{1}{r}-o(1))\frac{n^2}{2}$。上界调用经典的 Erd\H{o}s–Stone 定理（亦可用第 3.2 节的正则性引理加 Tur\'an 计数直接导出）：对任意固定 $r\ge 1, t\ge 1$ 与 $\varepsilon>0$，当 $n$ 充分大时，任何边数超过 $(1-\frac{1}{r}+\varepsilon)\frac{n^2}{2}$ 的 $n$-顶点图必含完全 $(r+1)$-部扩张图 $K_{r+1}(t)$（每部大小 $t$）。令 $t:=v(H)$，则 $H$ 必是 $K_{\chi(H)}(t)=K_{r+1}(t)$ 的子图，故 $\mathrm{ex}(n,H)\le \mathrm{ex}(n, K_{r+1}(t)) \le (1-\frac{1}{r}+\varepsilon)\frac{n^2}{2}$。结合上下界即证 (定理 3.5)。 $\blacksquare$
+**(2) 由 Erd\H{o}s–Stone 扩张定理推导 ESS**。记 $r:=\chi(H)-1\ge 1$。下界立得：Tur\'an 图 $T_{n,r}$ 色数为 $r<\chi(H)$，不可能包含 $H$ 作为子图，故 $\mathrm{ex}(n,H)\ge e(T_{n,r})=(1-\frac{1}{r}-o(1))\frac{n^2}{2}$。上界调用经典的 Erd\H{o}s–Stone 定理（亦可用第 3.2 节的正则性引理加 Tur\'an 计数直接导出）：对任意固定 $r\ge 1, t\ge 1$ 与 $\varepsilon>0$，当 $n$ 充分大时，任何边数超过 $(1-\frac{1}{r}+\varepsilon)\frac{n^2}{2}$ 的 $n$-顶点图必含完全 $(r+1)$-部扩张图 $K_{r+1}(t)$（每部大小 $t$）。令 $t:=v(H)$，则 $H$ 必是 $K_{\chi(H)}(t)=K_{r+1}(t)$ 的子图，故 $\mathrm{ex}(n,H)\le \mathrm{ex}(n, K_{r+1}(t)) \le (1-\frac{1}{r}+\varepsilon)\frac{n^2}{2}$。结合上下界即证 (3.3)。 $\blacksquare$
 
 #### 例 3.6（精确 Ramsey 值 $R(3,3)=6$、$R(3,4)=9$ 与 Fano 无 $C_4$ 极值构造）
 
@@ -263,8 +260,7 @@ $$
 > 2. **模素数 Frankl–Wilson 定理**：设 $p$ 为素数，$L\subseteq \{0,1,\dots,p-1\}$ 满足 $|L|=s$。若对一切 $A\in\mathcal{F}$ 均有 $|A|\bmod p \notin L$，且对一切互异 $A,B\in\mathcal{F}$ 均有 $|A\cap B|\bmod p\in L$，则
 >
 > $$
->
->     |\mathcal{F}| \le \sum_{i=0}^{s} \binom{n}{i}.
+> |\mathcal{F}| \le \sum_{i=0}^{s} \binom{n}{i}. \tag{3.4}
 > $$
 
 **证明.** **(1)** 对每个 $A_i\in\mathcal{F}$ 赋特征向量 $v_i\in\mathbb{F}_2^n$（第 $k$ 坐标为 $\mathbf{1}_{k\in A_i}$）。按标准模 $2$ 双线性型 $\langle x,y\rangle := \sum_{k=1}^n x_k y_k \in \mathbb{F}_2$，题设等价于 $\langle v_i, v_j\rangle = \delta_{ij}$。若存在标量 $c_1,\dots,c_m\in\mathbb{F}_2$ 使 $\sum_{j=1}^m c_j v_j = 0$，与 $v_i$ 作内积即得 $c_i = \sum_j c_j\langle v_i,v_j\rangle = 0$。故 $v_1,\dots,v_m$ 在 $n$ 维空间 $\mathbb{F}_2^n$ 中线性无关（等价于关联矩阵 $M$ 满足 $M M^\top = I_m \pmod 2$，故 $\operatorname{rank}_{\mathbb{F}_2}(M)=m$），从而 $m\le \dim\mathbb{F}_2^n = n$。
@@ -275,7 +271,7 @@ $$
 f_A(x_1,\dots,x_n) := \prod_{\ell\in L}\Bigl(\sum_{k\in A} x_k - \ell\Bigr).
 $$
 
-在布尔超立方体 $\{0,1\}^n$ 上恒有 $x_k^2 = x_k$。将 $f_A$ 展开并反复以 $x_k$ 替换一切 $x_k^r$（$r\ge 2$），得到唯一的次数 $\le s$ 的**多线性多项式** $\tilde{f}_A(x)$，它在 $\{0,1\}^n$ 上与 $f_A$ 逐点同值。检验估值：对任意 $B\in\mathcal{F}$，$\sum_{k\in A}(v_B)_k = |A\cap B|\bmod p$，故当 $B\neq A$ 时 $|A\cap B|\bmod p\in L$ 迫使 $\tilde{f}_A(v_B)=0$，而当 $B=A$ 时 $|A|\bmod p\notin L$ 保证 $\tilde{f}_A(v_A)\neq 0$。若 $\sum_{A\in\mathcal{F}} c_A \tilde{f}_A = 0$，代入 $x=v_B$ 立得 $c_B\tilde{f}_B(v_B)=0\Rightarrow c_B=0$。因此 $\{\tilde{f}_A\}_{A\in\mathcal{F}}$ 在次数 $\le s$ 的多线性多项式子空间中线性无关；该空间的单项式基为 $\{\prod_{k\in S} x_k : S\subseteq [n], |S|\le s\}$，维数恰为 $\sum_{i=0}^s \binom{n}{i}$，即证 (定理 3.14)。 $\blacksquare$
+在布尔超立方体 $\{0,1\}^n$ 上恒有 $x_k^2 = x_k$。将 $f_A$ 展开并反复以 $x_k$ 替换一切 $x_k^r$（$r\ge 2$），得到唯一的次数 $\le s$ 的**多线性多项式** $\tilde{f}_A(x)$，它在 $\{0,1\}^n$ 上与 $f_A$ 逐点同值。检验估值：对任意 $B\in\mathcal{F}$，$\sum_{k\in A}(v_B)_k = |A\cap B|\bmod p$，故当 $B\neq A$ 时 $|A\cap B|\bmod p\in L$ 迫使 $\tilde{f}_A(v_B)=0$，而当 $B=A$ 时 $|A|\bmod p\notin L$ 保证 $\tilde{f}_A(v_A)\neq 0$。若 $\sum_{A\in\mathcal{F}} c_A \tilde{f}_A = 0$，代入 $x=v_B$ 立得 $c_B\tilde{f}_B(v_B)=0\Rightarrow c_B=0$。因此 $\{\tilde{f}_A\}_{A\in\mathcal{F}}$ 在次数 $\le s$ 的多线性多项式子空间中线性无关；该空间的单项式基为 $\{\prod_{k\in S} x_k : S\subseteq [n], |S|\le s\}$，维数恰为 $\sum_{i=0}^s \binom{n}{i}$，即证 (3.4)。 $\blacksquare$
 
 线性代数之外，另一把极其锋利的组合压缩工具是信息论中的 Shannon 熵。对取值于有限集 $S$ 的随机变量 $X$，定义其（二进）**Shannon 熵**为 $H(X) := -\sum_{s\in S} \mathbb{P}(X=s)\log_2\mathbb{P}(X=s)$（约定 $0\log_2 0 = 0$）。由 Jensen 不等式知 $0\le H(X)\le \log_2|S|$（均匀分布取等），条件熵满足链式法则 $H(X_1,\dots,X_n) = \sum_{i=1}^n H(X_i\mid X_1,\dots,X_{i-1})$，且增加条件永不增熵：$H(X\mid Y,Z)\le H(X\mid Y)$。
 
@@ -283,8 +279,7 @@ $$
 > 设 $X=(X_1,\dots,X_n)$ 为联合离散随机向量，$\mathcal{A}$ 为 $[n]$ 的若干子集组成的多重族，且每个坐标 $i\in[n]$ 至少被 $\mathcal{A}$ 中的 $r$ 个子集覆盖。记 $X_A := (X_i)_{i\in A}$，则
 >
 > $$
->
->   \sum_{A\in\mathcal{A}} H(X_A) \ge r\, H(X).
+> \sum_{A\in\mathcal{A}} H(X_A) \ge r\, H(X). \tag{3.5}
 > $$
 
 **证明.** 对每个 $A=\{i_1 < i_2 < \dots < i_k\}\in\mathcal{A}$，按坐标自然升序展开链式法则，再把条件集 $A\cap[i-1]$ 扩充为全前缀 $[i-1]$（增加条件不增熵）：
@@ -310,8 +305,7 @@ $$ $\blacksquare$
 > 1. **三角形数上界**：任意含 $m$ 条边的简单图 $G$，其无序三角形总数 $T(G)$ 满足
 >
 > $$
->
->     T(G) \le \frac{(2m)^{3/2}}{6}.
+> T(G) \le \frac{(2m)^{3/2}}{6}. \tag{3.6}
 > $$
 > 2. **正则图独立集上界**：任意含 $n$ 个顶点的 $d$-正则图（$d\ge 1$），其独立集总数 $i(G)$ 满足 $i(G)\le 3^{n/2}$。
 
@@ -321,7 +315,7 @@ $$
 2\log_2\bigl(6T(G)\bigr) = 2 H(X,Y,Z) \le H(X,Y) + H(Y,Z) + H(X,Z).
 $$
 
-每个二维边缘 $(X,Y),(Y,Z),(X,Z)$ 都只取值于 $G$ 的全部 $2m$ 条有向边上，故其熵皆 $\le \log_2(2m)$。由此得 $2\log_2(6T(G))\le 3\log_2(2m)$，两端取以 $2$ 为底的指数并开方即证 (推论 3.16)。
+每个二维边缘 $(X,Y),(Y,Z),(X,Z)$ 都只取值于 $G$ 的全部 $2m$ 条有向边上，故其熵皆 $\le \log_2(2m)$。由此得 $2\log_2(6T(G))\le 3\log_2(2m)$，两端取以 $2$ 为底的指数并开方即证 (3.6)。
 
 **(2)** 从 $G$ 的全体独立集中均匀随机抽取一个独立集 $I$，记其指示向量 $X=(X_v)_{v\in V}\in\{0,1\}^n$，则 $H(X)=\log_2 i(G)$。取覆盖族 $\mathcal{A}=E(G)$（每条边视为两元坐标集）：因 $G$ 是 $d$-正则图，每个顶点恰好出现在 $r=d$ 条边中，而总边数为 $nd/2$。对任意边 $e=uv\in E(G)$，$(X_u,X_v)$ 不能同时为 $1$，故至多取 $(0,0),(0,1),(1,0)$ 这 $3$ 个状态，从而 $H(X_u,X_v)\le \log_2 3$。调用定理 3.15 得
 
@@ -573,9 +567,9 @@ Fano 7x7 C4-free: 21 edges, maximal=true
 > [!NOTE] 多维视角与跨卷贯通：极值结构与算法复杂度的双向桥接
 > 本章的极值、正则性与代数/熵方法在全书中承上启下：
 >
-> 1. **代数与线性空间接口**：奇偶城与 Frankl–Wilson 定理将卷三·第 1 章的有限域矩阵秩与多线性多项式维数转化为锐利的组合上界，同一多项式方法亦将驱动第 17 章的 Schwartz–Zippel 检验与第 18 章的 Reed–Muller 码构造。
+> 1. **代数与线性空间接口**：奇偶城与 Frankl–Wilson 定理将卷三·第 1 章的有限域矩阵秩与多线性多项式维数转化为锐利的组合上界，同一多项式方法亦将驱动第 14 章的 Schwartz–Zippel 检验与第 18 章的 Reed–Muller 码构造。
 > 2. **概率与随机图接口**：Tur\'an 定理的随机排列证法（Caro–Wei 型界）预演了第 4 章的概率方法；而 $R(k,k)$ 的指数下界与无短圈高色数图的存在性将在第 4 章通过一阶矩与删除法彻底揭晓。
-> 3. **性质检验与参数化算法接口**：三角形移除引理是第 16 章稠密图性质检验（常数次采样区分无三角形与远离无三角形）的直接理论基石；平面图结构与树宽 $\mathrm{tw}(G)$ 则为第 13 章的动态规划与固定参数可解（$\mathsf{FPT}$）算法提供结构参数。
+> 3. **性质检验与参数化算法接口**：三角形移除引理是第 5 章稠密图性质检验（常数次采样区分无三角形与远离无三角形）的直接理论基石；平面图结构与树宽 $\mathrm{tw}(G)$ 则为第 13 章的动态规划与固定参数可解（$\mathsf{FPT}$）算法提供结构参数。
 
 ## 本章习题
 

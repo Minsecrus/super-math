@@ -37,7 +37,7 @@
 \end{enumerate}
 \end{definition}
 
-对于凸且 $L$-光滑函数，除下降引理 \eqref{eq:ch12-descent-lemma} 外，还可推出更精细的\term{余强制性}（co-coercivity）不等式：$\langle\grad f(x)-\grad f(y), x-y\rangle \ge \frac{1}{L}\|\grad f(x)-\grad f(y)\|_2^2$（令辅助函数 $\phi(z)=f(z)-\langle\grad f(x), z\rangle$ 在 $z=x$ 取极小并应用下降引理即可证）。由此可直接确立梯度下降在光滑凸与强凸两类地貌上的基准速率。
+对于凸且 $L$-光滑函数，除下降引理式~\eqref{eq:ch12-descent-lemma} 外，还可推出更精细的\term{余强制性}（co-coercivity）不等式：$\langle\grad f(x)-\grad f(y), x-y\rangle \ge \frac{1}{L}\|\grad f(x)-\grad f(y)\|_2^2$（令辅助函数 $\phi(z)=f(z)-\langle\grad f(x), z\rangle$ 在 $z=x$ 取极小并应用下降引理即可证）。由此可直接确立梯度下降在光滑凸与强凸两类地貌上的基准速率。
 
 \begin{theorem}[梯度下降的 $O(1/k)$ 与线性收敛率]\label{thm:ch12-gd-rates}
 设 $f:\R^d\to\R$ 凸且 $L$-光滑，存在全局极小点 $x^*$（$f^*:=f(x^*)$）。考虑定步长梯度下降 $x_{k+1} = x_k - \eta\grad f(x_k)$，取 $\eta = 1/L$。则：
@@ -57,7 +57,7 @@
 \end{theorem}
 
 \begin{proof}
-由下降引理 \eqref{eq:ch12-descent-lemma} 代入 $x_{k+1}=x_k-\frac{1}{L}\grad f(x_k)$，单步严格下降
+由下降引理式~\eqref{eq:ch12-descent-lemma} 代入 $x_{k+1}=x_k-\frac{1}{L}\grad f(x_k)$，单步严格下降
 \begin{equation}\label{eq:ch12-gd-step}
   f(x_{k+1}) \le f(x_k) - \frac{1}{2L}\|\grad f(x_k)\|_2^2.
 \end{equation}
@@ -239,7 +239,7 @@ Bregman 散度虽一般不对称也不满足三角不等式，却精确继承了
   = \sum_{t=1}^{T}\bigl(\ell_t(x_t) - \ell_t(u)\bigr)
   \le \frac{B}{\eta} + \frac{\eta G^2 T}{2}.
 \end{equation}
-取最优学习率 $\eta = \frac{\sqrt{2B}}{G\sqrt{T}}$，得次线性遗憾 $\Regret_T(u) \le G\sqrt{2BT}$（平均每轮遗憾 $O(1/\sqrt{T})\to 0$）。
+取最优学习率 $\eta = \frac{\sqrt{2B}}{G\sqrt{T}}$，得次线性遗憾 $\Regret_T(u) \le G\sqrt{2BT}$（平均每轮遗憾 $O(1/\sqrt{T})\to 0$；在概率单纯形上取负熵势函数即化为卷五·第~9 章的乘法权重更新 MWU 策略）。
 \end{theorem}
 
 \begin{proof}

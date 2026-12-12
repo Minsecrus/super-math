@@ -25,8 +25,7 @@ $$
 在 $Q$ 的局部坐标 $(q_1,\dots,q_n)$ 诱导的余切坐标 $(q_1,\dots,q_n,p_1,\dots,p_n)$ 下，$\lambda = \sum_{i=1}^n p_i\,\mathrm{d} q_i$。定义**典范辛形式**
 
 $$
-
-\omega_{\mathrm{can}} := -\mathrm{d}\lambda = \sum_{i=1}^n \mathrm{d} q_i \wedge \mathrm{d} p_i.
+\omega_{\mathrm{can}} := -\mathrm{d}\lambda = \sum_{i=1}^n \mathrm{d} q_i \wedge \mathrm{d} p_i. \tag{8.1}
 $$
 
 它是全体经典力学相空间的原型。对任意微分同胚 $f\colon Q_1 \to Q_2$，其余切提升 $f^\#\colon T^*Q_1 \to T^*Q_2$（由 $f^\#(q,p) = (f(q), ((\mathrm{d} f_q)^*)^{-1}p)$ 给出）满足 $(f^\#)^*\lambda_2 = \lambda_1$，从而自动为辛同胚。对任意 $1$-形式（截面）$\beta\colon Q \to T^*Q$，典范 $1$-形式由泛性质 $\beta^*\lambda = \beta$ 唯一刻画。
@@ -107,8 +106,7 @@ $$
 取 $G = \mathrm{SO}(3)$，等同 ${\mathfrak{so}}(3) \cong {\mathfrak{so}}(3)^* \cong {\mathbb{R}}^3$（李括号为向量叉积）。体坐标系下的自由刚体由负 Lie–Poisson 括号 $\{f, g\}_-(L) = -\langle L, \nabla f \times \nabla g\rangle$ 与动能 Hamilton 量 $H(L) = \frac{1}{2}\langle L, I^{-1}L\rangle$（$I = \operatorname{diag}(I_1,I_2,I_3)$ 为主转动惯量）刻画。由 $\dot f = \{f, H\}_-$ 立得**Euler 刚体方程**
 
 $$
-
-\dot{L} = L \times \bigl(I^{-1} L\bigr).
+\dot{L} = L \times \bigl(I^{-1} L\bigr). \tag{8.2}
 $$
 
 此时 $C(L) = \frac{1}{2}\|L\|^2$ 是 Casimir 函数，余伴随辛叶正是原点与同心角动量球面 $S^2_r = \{\|L\| = r\}$，刚体轨迹必为球面 $S^2_r$ 与能量椭球 $H(L)=E$ 的交线。
@@ -206,9 +204,8 @@ $$
 > 1. 若光滑切超平面场（余维数为 $1$ 的分布）$\xi \subset TM$ 局部可表为 $\xi = \ker\alpha$，且局部定义 $1$-形式 $\alpha$ 满足**极大不可积条件**
 >
 > $$
->
->     \alpha \wedge (\mathrm{d}\alpha)^n \neq 0
->     \qquad (\text{等价于 } \mathrm{d}\alpha|_\xi \text{ 处处非退化}),
+> \alpha \wedge (\mathrm{d}\alpha)^n \neq 0
+>     \qquad (\text{等价于 } \mathrm{d}\alpha|_\xi \text{ 处处非退化}), \tag{8.3}
 > $$
 >
 >   则称 $\xi$ 为**接触结构**（contact structure），$\alpha$ 为**接触形式**，$(M, \xi)$ 为**接触流形**。
@@ -271,27 +268,24 @@ $$
 > 设 $(M, \omega)$ 为辛流形。切丛自同态 $J \in \operatorname{End}(TM)$ 满足 $J^2 = -\mathrm{id}$ 称为殆复结构；若 $g_J(u, v) := \omega(u, Jv)$ 定义了 $M$ 上的黎曼度量（等价于 $\omega(Ju, Jv) = \omega(u, v)$ 且 $\omega(v, Jv) > 0$ 对 $v \neq 0$），称 $J$ 与 $\omega$ **相容**。对带复结构 $j$ 的黎曼面 $(\Sigma, j)$，光滑映射 $u\colon (\Sigma, j) \to (M, J)$ 称为**$J$-全纯曲线**（或**伪全纯曲线**），若它满足非线性 Cauchy–Riemann 方程
 >
 > $$
->
-> \bar{\partial}_J u := \frac{1}{2}\bigl(\mathrm{d} u + J \circ \mathrm{d} u \circ j\bigr) = 0.
+> \bar{\partial}_J u := \frac{1}{2}\bigl(\mathrm{d} u + J \circ \mathrm{d} u \circ j\bigr) = 0. \tag{8.4}
 > $$
 
 对任意辛流形，相容殆复结构空间 $\mathcal{J}(M, \omega)$ 非空且可缩（可通过任意黎曼度量做极分解构造）。$J$-全纯曲线之所以成为分析利器，关键在于其 Dirichlet 能量受纯拓扑量控制：在 $\Sigma$ 的局部共形坐标 $s + it$（$j\partial_s = \partial_t$）中，利用 $|\partial_s u + J\partial_t u|_{g_J}^2 = |\partial_s u|^2 + |\partial_t u|^2 + 2g_J(\partial_s u, J\partial_t u)$ 及 $g_J(\partial_s u, J\partial_t u) = \omega(\partial_s u, J^2\partial_t u) = -\omega(\partial_s u, \partial_t u)$，立得**能量恒等式**：
 
 $$
-
 E(u) := \frac{1}{2}\int_\Sigma \bigl(|\partial_s u|_{g_J}^2 + |\partial_t u|_{g_J}^2\bigr)\,\mathrm{d} s\,\mathrm{d} t
-= \int_\Sigma |\bar{\partial}_J u|_{g_J}^2\,\mathrm{d} s\,\mathrm{d} t + \int_\Sigma u^*\omega.
+= \int_\Sigma |\bar{\partial}_J u|_{g_J}^2\,\mathrm{d} s\,\mathrm{d} t + \int_\Sigma u^*\omega. \tag{8.5}
 $$
 
 因此每条 $J$-全纯曲线都是能量极小者（调和与极小曲面），且其 $g_J$-面积恒等于拓扑辛面积 $\int_\Sigma u^*\omega$！
 
-> **注 8.17（Gromov 非挤压定理的证明骨架）**：设 $\varphi\colon B^{2n}(r) \hookrightarrow B^2(R) \times {\mathbb{R}}^{2n-2}$ 为辛嵌入。任取略大的 $R' > R$，将包含像集的区域紧化到闭辛流形 $W := S^2(R') \times {\mathbb{T}}^{2n-2}$（其中球面因子辛面积为 $\pi (R')^2$）。在 $\varphi(B^{2n}(r))$ 上把 ${\mathbb{R}}^{2n}$ 的标准复结构 $J_0$ 推前为 $\varphi_* J_0$，并利用 $\mathcal{J}$ 的可缩性将其延拓为 $W$ 上的相容殆复结构 $J$。对于同调类 $A = [S^2 \times \{\mathrm{pt}\}] \in H_2(W; {\mathbb{Z}})$，由于 $A$ 是最小正辛面积类（阻止能量冒泡分裂），Gromov 紧致性定理与 Fredholm 指标计算表明：对任意 $J \in \mathcal{J}(W, \omega)$，过点 $p = \varphi(0)$ 的同调类 $A$ 中 $J$-全纯球面 $u\colon {\mathbb{CP}}^1 \to W$ 模空间具有非零度（标准乘积结构下恰有唯一一条直线球面），故至少存在一条过 $\varphi(0)$ 的 $J$-全纯球面 $u$。由 (定义 8.16)，其总面积恰为 $\operatorname{Area}_{g_J}(u) = \int_{{\mathbb{CP}}^1} u^*\omega = \pi (R')^2$。另一方面，拉回曲片 $S := \varphi^{-1}(u({\mathbb{CP}}^1) \cap \varphi(B^{2n}(r)))$ 是标准欧氏球 $B^{2n}(r)$ 中过球心 $0$ 的真 $J_0$-全纯曲面（因而是欧氏极小曲面！）。由极小曲面的经典**单调性公式**，过球心的真极小曲面面积至少等于赤道圆盘面积 $\pi r^2$。于是 $\pi r^2 \le \operatorname{Area}(S) \le \operatorname{Area}_{g_J}(u) = \pi (R')^2$，令 $R' \to R$ 即得 $r \le R$。
+> **注 8.17（Gromov 非挤压定理的证明骨架）**：设 $\varphi\colon B^{2n}(r) \hookrightarrow B^2(R) \times {\mathbb{R}}^{2n-2}$ 为辛嵌入。任取略大的 $R' > R$，将包含像集的区域紧化到闭辛流形 $W := S^2(R') \times {\mathbb{T}}^{2n-2}$（其中球面因子辛面积为 $\pi (R')^2$）。在 $\varphi(B^{2n}(r))$ 上把 ${\mathbb{R}}^{2n}$ 的标准复结构 $J_0$ 推前为 $\varphi_* J_0$，并利用 $\mathcal{J}$ 的可缩性将其延拓为 $W$ 上的相容殆复结构 $J$。对于同调类 $A = [S^2 \times \{\mathrm{pt}\}] \in H_2(W; {\mathbb{Z}})$，由于 $A$ 是最小正辛面积类（阻止能量冒泡分裂），Gromov 紧致性定理与 Fredholm 指标计算表明：对任意 $J \in \mathcal{J}(W, \omega)$，过点 $p = \varphi(0)$ 的同调类 $A$ 中 $J$-全纯球面 $u\colon {\mathbb{CP}}^1 \to W$ 模空间具有非零度（标准乘积结构下恰有唯一一条直线球面），故至少存在一条过 $\varphi(0)$ 的 $J$-全纯球面 $u$。由 (8.5)，其总面积恰为 $\operatorname{Area}_{g_J}(u) = \int_{{\mathbb{CP}}^1} u^*\omega = \pi (R')^2$。另一方面，拉回曲片 $S := \varphi^{-1}(u({\mathbb{CP}}^1) \cap \varphi(B^{2n}(r)))$ 是标准欧氏球 $B^{2n}(r)$ 中过球心 $0$ 的真 $J_0$-全纯曲面（因而是欧氏极小曲面！）。由极小曲面的经典**单调性公式**，过球心的真极小曲面面积至少等于赤道圆盘面积 $\pi r^2$。于是 $\pi r^2 \le \operatorname{Area}(S) \le \operatorname{Area}_{g_J}(u) = \pi (R')^2$，令 $R' \to R$ 即得 $r \le R$。
 
 伪全纯曲线的另一核心应用是解决 Arnold 猜想的**Hamilton Floer 同调**。设 $(M^{2n}, \omega)$ 为闭辛流形，$H_t\colon M \to {\mathbb{R}}$ 为时间 $1$-周期（$H_{t+1} = H_t$）的光滑 Hamilton 函数，记其时间-$1$ 映射为 $\varphi_H^1 \in \operatorname{Ham}(M, \omega)$。$\varphi_H^1$ 的不动点一一对应于 $X_{H_t}$ 的 $1$-周期轨道。如果所有不动点均非退化（即 $\det(\mathrm{d}\varphi_H^1(p) - \mathrm{id}) \neq 0$），**Arnold 猜想**断言：
 
 $$
-
-\#\operatorname{Fix}(\varphi_H^1) \ge \sum_{k=0}^{2n} b_k(M; {\mathbb{R}}),
+\#\operatorname{Fix}(\varphi_H^1) \ge \sum_{k=0}^{2n} b_k(M; {\mathbb{R}}), \tag{8.6}
 $$
 
 这远强于代数拓扑的 Lefschetz 不动点下界 $|\chi(M)| = |\sum (-1)^k b_k|$（例如环面 $T^2$ 的 $\chi(T^2)=0$，而 $\sum b_k = 4$）。
@@ -314,16 +308,15 @@ $$
 > 故临界点集 $\operatorname{Crit}(\mathcal{A}_H)$ 恰为 $X_{H_t}$ 的可缩 $1$-周期轨道！在相容度量 $g_J$ 诱导的 $L^2$ 内积下，负梯度流方程 $\partial_s u = -\nabla \mathcal{A}_H(u)$ 化为带 Hamilton 摄动的椭圆形**Floer 方程**：
 >
 > $$
->
 > \partial_s u + J(u)\bigl(\partial_t u - X_{H_t}(u)\bigr) = 0,
-> \qquad u\colon {\mathbb{R}} \times S^1 \to M.
+> \qquad u\colon {\mathbb{R}} \times S^1 \to M. \tag{8.7}
 > $$
 
-与第 17 章有限维 Morse 理论的本质区别在于：$\mathcal{A}_H$ 的 Hessian 具有无穷多个正特征值与无穷多个负特征值，经典 Morse 指标均为 $\infty$，但任意两个临界轨道 $x, y$ 之间可通过谱流定义有限的**相对 Conley–Zehnder 指标** $\mu_{\mathrm{CZ}}(x) - \mu_{\mathrm{CZ}}(y) \in {\mathbb{Z}}$。以临界点集自由生成链复形 $CF_*(M, H)$，以连接相对指标差为 $1$ 的轨道的有限能量 Floer 柱面 (定义 8.18) 的带符号计数定义边缘算子 $\partial_{\mathrm{Fl}}$（由 Gromov 紧致性与粘合定理保证 $\partial_{\mathrm{Fl}}^2 = 0$）。Floer 证明其同调 $HF_*(M, H)$ 与 $(H_t, J)$ 的选取无关；取 $C^2$-小的定常 Morse 函数 $H$ 时，Floer 柱面退化为普通 Morse 负梯度流线，由此得到典范同构 $HF_*(M, H) \cong H_*(M)$，直接导出 Arnold 猜想下界 (注 8.17)！
+与第 17 章有限维 Morse 理论的本质区别在于：$\mathcal{A}_H$ 的 Hessian 具有无穷多个正特征值与无穷多个负特征值，经典 Morse 指标均为 $\infty$，但任意两个临界轨道 $x, y$ 之间可通过谱流定义有限的**相对 Conley–Zehnder 指标** $\mu_{\mathrm{CZ}}(x) - \mu_{\mathrm{CZ}}(y) \in {\mathbb{Z}}$。以临界点集自由生成链复形 $CF_*(M, H)$，以连接相对指标差为 $1$ 的轨道的有限能量 Floer 柱面 (8.7) 的带符号计数定义边缘算子 $\partial_{\mathrm{Fl}}$（由 Gromov 紧致性与粘合定理保证 $\partial_{\mathrm{Fl}}^2 = 0$）。Floer 证明其同调 $HF_*(M, H)$ 与 $(H_t, J)$ 的选取无关；取 $C^2$-小的定常 Morse 函数 $H$ 时，Floer 柱面退化为普通 Morse 负梯度流线，由此得到典范同构 $HF_*(M, H) \cong H_*(M)$，直接导出 Arnold 猜想下界 (8.6)！
 
 > [!WARNING] 辛几何中两个极易混淆的陷阱
 > 1. **保体积不等于保辛**：在二维曲面上，$\omega$ 本身即面积形式，保体积与保辛重合；但一旦进入 $2n \ge 4$ 维，$\mathrm{Sp}(2n,{\mathbb{R}}) \subsetneq \mathrm{SL}(2n,{\mathbb{R}})$，如 $\operatorname{diag}(0.5, 2, 0.5, 2) \in \mathrm{SL}(4,{\mathbb{R}})$（坐标次序 $(q_1, q_2, p_1, p_2)$）保 $4$ 维体积却将 $(q_1, p_1)$ 平面面积压成原来的 $1/4$，公然违背 Gromov 非挤压定理。
-> 2. **辛同胚不等于 Hamilton 同胚**：当 $H^1_{\mathrm{dR}}(M) \neq 0$ 时，存在非 Hamilton 的辛同痕。例如在环面 $(T^2, \mathrm{d}\theta_1\wedge\mathrm{d}\theta_2)$ 上，平移 $\varphi(\theta_1,\theta_2) = (\theta_1+\alpha, \theta_2)$（$\alpha \notin 2\pi{\mathbb{Z}}$）是与恒同辛同痕的辛同胚，却没有任何不动点！因此 Arnold 猜想 (注 8.17) 中的“Hamilton 微分同胚”条件绝对不可放宽为一般辛同胚。
+> 2. **辛同胚不等于 Hamilton 同胚**：当 $H^1_{\mathrm{dR}}(M) \neq 0$ 时，存在非 Hamilton 的辛同痕。例如在环面 $(T^2, \mathrm{d}\theta_1\wedge\mathrm{d}\theta_2)$ 上，平移 $\varphi(\theta_1,\theta_2) = (\theta_1+\alpha, \theta_2)$（$\alpha \notin 2\pi{\mathbb{Z}}$）是与恒同辛同痕的辛同胚，却没有任何不动点！因此 Arnold 猜想 (8.6) 中的“Hamilton 微分同胚”条件绝对不可放宽为一般辛同胚。
 
 > [!NOTE] 黎曼、辛与接触几何的结构对照
 > 通过本卷第 4–8 章，三大经典几何结构的局部与整体面貌形成清晰互补：
@@ -349,7 +342,7 @@ $$
 
 #### 数值与代码镜像：刚体辛叶守恒、Störmer–Verlet 辛性与非挤压数值检验
 
-本节自包含程序完成三项实证：（1）用保余伴随轨道的 Lie–Poisson Strang 分裂积分器求解 ${\mathfrak{so}}(3)^*$ 上的 Euler 自由刚体方程 (例 8.5)（$I=(1,2,3)$），检验 Casimir 辛叶 $\|L\| = c$ 达机器精度守恒且能量 $H(L)$ 无长期漂移；（2）对耦合二维非线性振子 $H(q,p) = \frac{1}{2}|p|^2 + \frac{1}{2}|q|^2 + \frac{1}{8}|q|^4 + 0.4\,q_1 q_2$ 对比辛 Störmer–Verlet 积分器与显式 Euler 法，用数值 Jacobian 检验保相体积（$\det J = 1$）、保辛性（$\|J^T\Omega J - \Omega\|$）及长时能量误差；（3）对随机生成的 $200$ 个线性辛矩阵 $M \in \mathrm{Sp}(4,{\mathbb{R}})$、保体积非辛挤压矩阵 $D \in \mathrm{SL}(4,{\mathbb{R}})$ 以及非线性 Störmer–Verlet 流作用下的单位辛球 $B^4(1)$，检验向 $(q_1, p_1)$ 平面投影的面积与 Gromov 下界 $\pi$ 的关系。
+本节自包含程序完成三项实证：（1）用保余伴随轨道的 Lie–Poisson Strang 分裂积分器求解 ${\mathfrak{so}}(3)^*$ 上的 Euler 自由刚体方程 (8.2)（$I=(1,2,3)$），检验 Casimir 辛叶 $\|L\| = c$ 达机器精度守恒且能量 $H(L)$ 无长期漂移；（2）对耦合二维非线性振子 $H(q,p) = \frac{1}{2}|p|^2 + \frac{1}{2}|q|^2 + \frac{1}{8}|q|^4 + 0.4\,q_1 q_2$ 对比辛 Störmer–Verlet 积分器与显式 Euler 法，用数值 Jacobian 检验保相体积（$\det J = 1$）、保辛性（$\|J^T\Omega J - \Omega\|$）及长时能量误差；（3）对随机生成的 $200$ 个线性辛矩阵 $M \in \mathrm{Sp}(4,{\mathbb{R}})$、保体积非辛挤压矩阵 $D \in \mathrm{SL}(4,{\mathbb{R}})$ 以及非线性 Störmer–Verlet 流作用下的单位辛球 $B^4(1)$，检验向 $(q_1, p_1)$ 平面投影的面积与 Gromov 下界 $\pi$ 的关系。
 
 ——
 

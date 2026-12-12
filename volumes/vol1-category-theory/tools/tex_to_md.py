@@ -47,75 +47,75 @@ CHAPTER_SPECS = [
     ("app_b_solutions.tex", "solutions.md", None, "配套习题全解（第 1–18 章全 108 题）"),
 ]
 
-# 仅在数学环境内展开的宏（按长度降序，避免前缀误替换）
+# 仅在数学环境内展开的宏（按长度降序，用 (?![A-Za-z]) 避免下划线阻断匹配）
 MATH_MACROS: List[Tuple[str, str]] = [
-    (r"\\Cospan\b", r"\\mathbf{Cospan}"),
-    (r"\\FdVect\b", r"\\mathbf{FdVect}"),
-    (r"\\FinSet\b", r"\\mathbf{FinSet}"),
-    (r"\\Preord\b", r"\\mathbf{Preord}"),
-    (r"\\SVect\b", r"\\mathbf{SVect}"),
-    (r"\\Bimod\b", r"\\mathbf{Bimod}"),
-    (r"\\Coalg\b", r"\\operatorname{Coalg}"),
-    (r"\\CRing\b", r"\\mathbf{CRing}"),
-    (r"\\Coker\b", r"\\operatorname{coker}"),
-    (r"\\Colim\b", r"\\operatorname{colim}"),
-    (r"\\uncurry\b", r"\\operatorname{uncurry}"),
-    (r"\\curry\b", r"\\operatorname{curry}"),
-    (r"\\Coim\b", r"\\operatorname{coim}"),
-    (r"\\Cone\b", r"\\operatorname{Cone}"),
-    (r"\\Grph\b", r"\\mathbf{Grph}"),
-    (r"\\Poly\b", r"\\mathbf{Poly}"),
-    (r"\\Prof\b", r"\\mathbf{Prof}"),
-    (r"\\Span\b", r"\\mathbf{Span}"),
-    (r"\\sSet\b", r"\\mathbf{sSet}"),
-    (r"\\Vect\b", r"\\mathbf{Vect}"),
-    (r"\\Ring\b", r"\\mathbf{Ring}"),
-    (r"\\Hask\b", r"\\mathbf{Hask}"),
-    (r"\\Type\b", r"\\mathbf{Type}"),
-    (r"\\Set\b", r"\\mathbf{Set}"),
-    (r"\\Grp\b", r"\\mathbf{Grp}"),
-    (r"\\Mon\b", r"\\mathbf{Mon}"),
-    (r"\\Mat\b", r"\\mathbf{Mat}"),
-    (r"\\Mod\b", r"\\mathbf{Mod}"),
-    (r"\\Top\b", r"\\mathbf{Top}"),
-    (r"\\Met\b", r"\\mathbf{Met}"),
-    (r"\\Pos\b", r"\\mathbf{Pos}"),
-    (r"\\Cat\b", r"\\mathbf{Cat}"),
-    (r"\\Rel\b", r"\\mathbf{Rel}"),
-    (r"\\Ord\b", r"\\mathbf{Ord}"),
-    (r"\\Fib\b", r"\\mathbf{Fib}"),
-    (r"\\Alg\b", r"\\operatorname{Alg}"),
-    (r"\\Ho\b", r"\\operatorname{Ho}"),
-    (r"\\Tr\b", r"\\operatorname{Tr}"),
-    (r"\\Hom\b", r"\\operatorname{Hom}"),
-    (r"\\Obj\b", r"\\operatorname{Ob}"),
-    (r"\\Mor\b", r"\\operatorname{Mor}"),
-    (r"\\Fun\b", r"\\operatorname{Fun}"),
-    (r"\\Nat\b", r"\\operatorname{Nat}"),
-    (r"\\End\b", r"\\operatorname{End}"),
-    (r"\\Aut\b", r"\\operatorname{Aut}"),
-    (r"\\Ker\b", r"\\operatorname{ker}"),
-    (r"\\Img\b", r"\\operatorname{im}"),
-    (r"\\Lan\b", r"\\operatorname{Lan}"),
-    (r"\\Ran\b", r"\\operatorname{Ran}"),
-    (r"\\Sub\b", r"\\operatorname{Sub}"),
-    (r"\\dom\b", r"\\operatorname{dom}"),
-    (r"\\cod\b", r"\\operatorname{cod}"),
-    (r"\\yon\b", r"\\mathbf{y}"),
-    (r"\\adj\b", r"\\dashv"),
-    (r"\\iso\b", r"\\cong"),
-    (r"\\eqv\b", r"\\simeq"),
-    (r"\\Ab\b", r"\\mathbf{Ab}"),
-    (r"\\Sh\b", r"\\mathbf{Sh}"),
-    (r"\\Ch\b", r"\\mathbf{Ch}"),
-    (r"\\op\b", r"^{\\mathrm{op}}"),
-    (r"\\id\b", r"\\mathrm{id}"),
-    (r"\\ev\b", r"\\operatorname{ev}"),
-    (r"\\N\b", r"\\mathbb{N}"),
-    (r"\\Z\b", r"\\mathbb{Z}"),
-    (r"\\Q\b", r"\\mathbb{Q}"),
-    (r"\\R\b", r"\\mathbb{R}"),
-    (r"\\C\b", r"\\mathbb{C}"),
+    (r"\\Cospan(?![A-Za-z])", r"\\mathbf{Cospan}"),
+    (r"\\FdVect(?![A-Za-z])", r"\\mathbf{FdVect}"),
+    (r"\\FinSet(?![A-Za-z])", r"\\mathbf{FinSet}"),
+    (r"\\Preord(?![A-Za-z])", r"\\mathbf{Preord}"),
+    (r"\\SVect(?![A-Za-z])", r"\\mathbf{SVect}"),
+    (r"\\Bimod(?![A-Za-z])", r"\\mathbf{Bimod}"),
+    (r"\\Coalg(?![A-Za-z])", r"\\operatorname{Coalg}"),
+    (r"\\CRing(?![A-Za-z])", r"\\mathbf{CRing}"),
+    (r"\\Coker(?![A-Za-z])", r"\\operatorname{coker}"),
+    (r"\\Colim(?![A-Za-z])", r"\\operatorname{colim}"),
+    (r"\\uncurry(?![A-Za-z])", r"\\operatorname{uncurry}"),
+    (r"\\curry(?![A-Za-z])", r"\\operatorname{curry}"),
+    (r"\\Coim(?![A-Za-z])", r"\\operatorname{coim}"),
+    (r"\\Cone(?![A-Za-z])", r"\\operatorname{Cone}"),
+    (r"\\Grph(?![A-Za-z])", r"\\mathbf{Grph}"),
+    (r"\\Poly(?![A-Za-z])", r"\\mathbf{Poly}"),
+    (r"\\Prof(?![A-Za-z])", r"\\mathbf{Prof}"),
+    (r"\\Span(?![A-Za-z])", r"\\mathbf{Span}"),
+    (r"\\sSet(?![A-Za-z])", r"\\mathbf{sSet}"),
+    (r"\\Vect(?![A-Za-z])", r"\\mathbf{Vect}"),
+    (r"\\Ring(?![A-Za-z])", r"\\mathbf{Ring}"),
+    (r"\\Hask(?![A-Za-z])", r"\\mathbf{Hask}"),
+    (r"\\Type(?![A-Za-z])", r"\\mathbf{Type}"),
+    (r"\\Set(?![A-Za-z])", r"\\mathbf{Set}"),
+    (r"\\Grp(?![A-Za-z])", r"\\mathbf{Grp}"),
+    (r"\\Mon(?![A-Za-z])", r"\\mathbf{Mon}"),
+    (r"\\Mat(?![A-Za-z])", r"\\mathbf{Mat}"),
+    (r"\\Mod(?![A-Za-z])", r"\\mathbf{Mod}"),
+    (r"\\Top(?![A-Za-z])", r"\\mathbf{Top}"),
+    (r"\\Met(?![A-Za-z])", r"\\mathbf{Met}"),
+    (r"\\Pos(?![A-Za-z])", r"\\mathbf{Pos}"),
+    (r"\\Cat(?![A-Za-z])", r"\\mathbf{Cat}"),
+    (r"\\Rel(?![A-Za-z])", r"\\mathbf{Rel}"),
+    (r"\\Ord(?![A-Za-z])", r"\\mathbf{Ord}"),
+    (r"\\Fib(?![A-Za-z])", r"\\mathbf{Fib}"),
+    (r"\\Alg(?![A-Za-z])", r"\\operatorname{Alg}"),
+    (r"\\Ho(?![A-Za-z])", r"\\operatorname{Ho}"),
+    (r"\\Tr(?![A-Za-z])", r"\\operatorname{Tr}"),
+    (r"\\Hom(?![A-Za-z])", r"\\operatorname{Hom}"),
+    (r"\\Obj(?![A-Za-z])", r"\\operatorname{Ob}"),
+    (r"\\Mor(?![A-Za-z])", r"\\operatorname{Mor}"),
+    (r"\\Fun(?![A-Za-z])", r"\\operatorname{Fun}"),
+    (r"\\Nat(?![A-Za-z])", r"\\operatorname{Nat}"),
+    (r"\\End(?![A-Za-z])", r"\\operatorname{End}"),
+    (r"\\Aut(?![A-Za-z])", r"\\operatorname{Aut}"),
+    (r"\\Ker(?![A-Za-z])", r"\\operatorname{ker}"),
+    (r"\\Img(?![A-Za-z])", r"\\operatorname{im}"),
+    (r"\\Lan(?![A-Za-z])", r"\\operatorname{Lan}"),
+    (r"\\Ran(?![A-Za-z])", r"\\operatorname{Ran}"),
+    (r"\\Sub(?![A-Za-z])", r"\\operatorname{Sub}"),
+    (r"\\dom(?![A-Za-z])", r"\\operatorname{dom}"),
+    (r"\\cod(?![A-Za-z])", r"\\operatorname{cod}"),
+    (r"\\yon(?![A-Za-z])", r"\\mathbf{y}"),
+    (r"\\adj(?![A-Za-z])", r"\\dashv"),
+    (r"\\iso(?![A-Za-z])", r"\\cong"),
+    (r"\\eqv(?![A-Za-z])", r"\\simeq"),
+    (r"\\Ab(?![A-Za-z])", r"\\mathbf{Ab}"),
+    (r"\\Sh(?![A-Za-z])", r"\\mathbf{Sh}"),
+    (r"\\Ch(?![A-Za-z])", r"\\mathbf{Ch}"),
+    (r"\\op(?![A-Za-z])", r"^{\\mathrm{op}}"),
+    (r"\\id(?![A-Za-z])", r"\\mathrm{id}"),
+    (r"\\ev(?![A-Za-z])", r"\\operatorname{ev}"),
+    (r"\\N(?![A-Za-z])", r"\\mathbb{N}"),
+    (r"\\Z(?![A-Za-z])", r"\\mathbb{Z}"),
+    (r"\\Q(?![A-Za-z])", r"\\mathbb{Q}"),
+    (r"\\R(?![A-Za-z])", r"\\mathbb{R}"),
+    (r"\\C(?![A-Za-z])", r"\\mathbb{C}"),
 ]
 
 ENV_CN_NAMES = {
@@ -137,7 +137,7 @@ def expand_math_macros(expr: str, labels: Dict[str, str] | None = None) -> str:
         def repl_math_ref(m: re.Match) -> str:
             key = m.group(1)
             val = labels.get(key, key)
-            return re.sub(r"^(?:定义|定理|命题|引理|推论|例|注)\s*", "", val)
+            return re.sub(r"^(?:定义|定理|命题|引理|推论|例|注|表|图|习题)\s*", "", val)
         expr = re.sub(r"\\[Cc]?ref\{([^{}]+)\}", repl_math_ref, expr)
         expr = re.sub(r"\\eqref\{([^{}]+)\}", lambda m: f"({repl_math_ref(m)})", expr)
     for pat, rep in MATH_MACROS:
@@ -392,31 +392,250 @@ def replace_cmd_1arg(text: str, cmd: str, fn) -> str:
     return "".join(out)
 
 
+LABEL_KEY_ENV_PREFIXES = (
+    ("def:", "定义"),
+    ("thm:", "定理"),
+    ("prop:", "命题"),
+    ("lem:", "引理"),
+    ("cor:", "推论"),
+    ("ex:", "例"),
+    ("rem:", "注"),
+)
+EQ_NUM_RE = re.compile(r"^(?:[A-Za-z]+|\d+)\.\d+$")
+
+
+def _is_eq_num(val: str) -> bool:
+    return bool(EQ_NUM_RE.fullmatch(val.strip()))
+
+
+def _clean_aux_num(raw_num: str) -> str:
+    s = raw_num.strip()
+    while True:
+        prev = s
+        s = re.sub(r"\\(?:textbf|text|mathrm|mathbf)\s*\{([^{}]*)\}", r"\1", s).strip()
+        if s.startswith("{") and s.endswith("}"):
+            inner, end = read_balanced_braces(s, 0)
+            if end == len(s):
+                s = inner.strip()
+        if s == prev:
+            break
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _extract_ref_num(val: str) -> str:
+    m = re.search(r"(?:第\s*|附录\s*)([A-Za-z0-9]+(?:\.[0-9]+)*)\s*小?[章节]?", val)
+    if m:
+        return m.group(1)
+    return re.sub(r"^(?:定义|定理|命题|引理|推论|例|注|表|图|习题)\s*", "", val).strip()
+
+
+def _split_math_rows(body: str) -> List[str]:
+    rows: List[str] = []
+    buf: List[str] = []
+    env_depth = 0
+    i = 0
+    n = len(body)
+    while i < n:
+        if body.startswith(r"\begin{", i):
+            env_depth += 1
+            buf.append(r"\begin{")
+            i += 7
+            continue
+        if body.startswith(r"\end{", i):
+            env_depth = max(0, env_depth - 1)
+            buf.append(r"\end{")
+            i += 5
+            continue
+        if env_depth == 0 and body[i : i + 2] == r"\\":
+            rows.append("".join(buf))
+            buf = []
+            i += 2
+            m_opt = re.match(r"\s*\[[^\]]*\]", body[i:])
+            if m_opt:
+                i += m_opt.end()
+            continue
+        buf.append(body[i])
+        i += 1
+    rows.append("".join(buf))
+    return rows
+
+
+def expand_chapter_inputs(raw: str) -> str:
+    def expand_subinput(m: re.Match) -> str:
+        sub = LATEX_DIR / Path(m.group(1)).name
+        return sub.read_text(encoding="utf-8-sig") if sub.exists() else ""
+
+    raw = re.sub(
+        r"\\IfFileExists\{chapters/([A-Za-z0-9_]+\.tex)\}\{\\input\{chapters/[A-Za-z0-9_]+(?:\.tex)?\}\}\{\}",
+        expand_subinput,
+        raw,
+    )
+    raw = re.sub(
+        r"\\input\{chapters/([A-Za-z0-9_]+)(?:\.tex)?\}",
+        lambda m: (LATEX_DIR / f"{m.group(1)}.tex").read_text(encoding="utf-8-sig")
+        if (LATEX_DIR / f"{m.group(1)}.tex").exists()
+        else "",
+        raw,
+    )
+    return raw
+
+
+def load_aux_labels(latex_dir: Path, base_labels: Dict[str, str]) -> Dict[str, str]:
+    """从 main.aux / solutions.aux 解析 XeLaTeX 真值编号，精准覆盖/补全 pass-1 映射。"""
+    labels = dict(base_labels)
+    seen: set[str] = set()
+    for aux_name in ("main.aux", "solutions.aux"):
+        aux_path = latex_dir / aux_name
+        if not aux_path.exists():
+            continue
+        txt = aux_path.read_text(encoding="utf-8", errors="replace")
+        i = 0
+        needle = r"\newlabel{"
+        while True:
+            idx = txt.find(needle, i)
+            if idx == -1:
+                break
+            key, p1 = read_balanced_braces(txt, idx + len(needle) - 1)
+            grp, p2 = read_balanced_braces(txt, p1)
+            i = p2
+            if not key or key in seen:
+                continue
+            parts: List[str] = []
+            j = 0
+            while j < len(grp) and len(parts) < 5:
+                while j < len(grp) and grp[j].isspace():
+                    j += 1
+                if j < len(grp) and grp[j] == "{":
+                    val, j = read_balanced_braces(grp, j)
+                    parts.append(val)
+                else:
+                    break
+            if len(parts) < 4:
+                continue
+            num = _clean_aux_num(parts[0])
+            anchor = parts[3].strip()
+            if not num or not anchor:
+                continue
+            if anchor.startswith("equation."):
+                labels[key] = num
+                seen.add(key)
+            elif anchor.startswith("table."):
+                labels[key] = f"表 {num}"
+                seen.add(key)
+            elif anchor.startswith("figure."):
+                labels[key] = f"图 {num}"
+                seen.add(key)
+            elif anchor.startswith(("section.", "subsection.", "subsubsection.")):
+                labels[key] = f"第 {num} 节"
+                seen.add(key)
+            elif anchor.startswith("appendix."):
+                labels[key] = f"附录 {num}"
+                seen.add(key)
+            elif anchor.startswith("chapter."):
+                labels[key] = f"附录 {num}" if re.fullmatch(r"[A-Za-z]+", num) else f"第 {num} 章"
+                seen.add(key)
+            elif anchor.startswith("Item.") and re.fullmatch(r"ex:ch\d+-\d+", key):
+                labels[key] = num
+                seen.add(key)
+            elif anchor.startswith("catitem."):
+                prev = labels.get(key, "")
+                pm = re.match(r"^(定义|定理|命题|引理|推论|例|注)\s+", prev)
+                if pm:
+                    labels[key] = f"{pm.group(1)} {num}"
+                else:
+                    cn = next((v for p, v in LABEL_KEY_ENV_PREFIXES if key.startswith(p)), "")
+                    labels[key] = f"{cn} {num}" if cn else num
+                seen.add(key)
+    return labels
+
+
 def extract_labels_pass1() -> Dict[str, str]:
-    """第一遍扫描：建立 label -> 中文引用名 映射。"""
+    """第一遍扫描：建立 label -> 中文引用名 映射，并融合 main.aux / solutions.aux 真值。"""
     labels: Dict[str, str] = {}
+    token_pat = re.compile(
+        r"\\begin\{(equation|multline|align|gather)\}(.*?)\\end\{\1\}|"
+        r"\\begin\{(table|figure)\*?\}(?:\[[^\]]*\])?(.*?)\\end\{\3\*?\}|"
+        r"\\begin\{exercises\}(.*?)\\end\{exercises\}|"
+        r"\\chapter\*?\{|\\section\*?\{|\\subsection\*?\{|"
+        r"\\begin\{(definition|theorem|proposition|lemma|corollary|example|remark)\}|"
+        r"\\label\{([^{}]+)\}",
+        flags=re.S,
+    )
+    code_pat = re.compile(
+        r"\\begin\{(pythoncode|rustcode|haskellcode|tscode|leancode|verbatim)\}(?:\[[^\]]*\])?.*?\\end\{\1\}",
+        flags=re.S,
+    )
     for tex_name, _, ch_num, _ in CHAPTER_SPECS:
         path = LATEX_DIR / tex_name
         if not path.exists():
             continue
-        content = path.read_text(encoding="utf-8")
-        # 去掉注释行
-        lines = [ln for ln in content.splitlines() if not ln.lstrip().startswith("%")]
+        content = expand_chapter_inputs(path.read_text(encoding="utf-8-sig"))
+        content = code_pat.sub("", content)
+        lines = [
+            re.sub(r"(?<!\\)%.*$", "", ln)
+            for ln in content.splitlines()
+            if not ln.lstrip().startswith("%")
+        ]
         clean = "\n".join(lines)
 
         sec_cnt = 0
         sub_cnt = 0
         thm_cnt = 0
-        current_ref = f"第 {ch_num} 章" if isinstance(ch_num, int) else f"附录 {ch_num}"
+        eq_cnt = 0
+        tab_cnt = 0
+        fig_cnt = 0
+        eq_ch = ch_num if ch_num is not None else 0
+        current_ref = f"第 {ch_num} 章" if isinstance(ch_num, int) else (f"附录 {ch_num}" if ch_num else "前言")
 
-        token_pat = re.compile(
-            r"\\chapter\*?\{|\\section\*?\{|\\subsection\*?\{|"
-            r"\\begin\{(definition|theorem|proposition|lemma|corollary|example|remark)\}|"
-            r"\\label\{([^{}]+)\}"
-        )
         for m in token_pat.finditer(clean):
             tok = m.group(0)
-            if tok.startswith(r"\chapter"):
+            if m.group(1):
+                env, body = m.group(1), m.group(2)
+                if env in ("equation", "multline"):
+                    eq_cnt += 1
+                    eq_num = f"{eq_ch}.{eq_cnt}"
+                    for lab in re.findall(r"\\label\{([^{}]+)\}", body):
+                        labels[lab] = eq_num
+                else:
+                    pending: List[str] = []
+                    for row in _split_math_rows(body):
+                        row_labs = re.findall(r"\\label\{([^{}]+)\}", row)
+                        if re.search(r"\\(?:nonumber|notag)\b", row):
+                            pending.extend(row_labs)
+                        else:
+                            eq_cnt += 1
+                            eq_num = f"{eq_ch}.{eq_cnt}"
+                            for lab in pending + row_labs:
+                                labels[lab] = eq_num
+                            pending = []
+                    if pending:
+                        eq_num = f"{eq_ch}.{eq_cnt}" if eq_cnt else f"{eq_ch}.1"
+                        for lab in pending:
+                            labels[lab] = eq_num
+            elif m.group(3):
+                flt, body = m.group(3), m.group(4)
+                if re.search(r"\\caption\{", body):
+                    if flt == "table":
+                        tab_cnt += 1
+                        val = f"表 {ch_num}.{tab_cnt}" if ch_num is not None else f"表 {tab_cnt}"
+                    else:
+                        fig_cnt += 1
+                        val = f"图 {ch_num}.{fig_cnt}" if ch_num is not None else f"图 {fig_cnt}"
+                    for lab in re.findall(r"\\label\{([^{}]+)\}", body):
+                        labels[lab] = val
+            elif m.group(5) is not None:
+                ex_body = m.group(5)
+                items = [it for it in re.split(r"\\item(?:\[[^\]]*\])?", ex_body)[1:]]
+                for idx, it in enumerate(items, 1):
+                    for lab in re.findall(r"\\label\{([^{}]+)\}", it):
+                        ex_m = re.fullmatch(r"ex:ch(\d+)-(\d+)", lab)
+                        if ex_m:
+                            labels[lab] = f"{ex_m.group(1)}.{ex_m.group(2)}"
+                        elif ch_num is not None:
+                            labels[lab] = f"{ch_num}.{idx}"
+                        else:
+                            labels[lab] = str(idx)
+            elif tok.startswith(r"\chapter"):
                 if isinstance(ch_num, int):
                     current_ref = f"第 {ch_num} 章"
                 elif ch_num is not None:
@@ -430,14 +649,14 @@ def extract_labels_pass1() -> Dict[str, str]:
             elif tok.startswith(r"\subsection{"):
                 sub_cnt += 1
                 current_ref = f"第 {ch_num}.{sec_cnt}.{sub_cnt} 节" if ch_num is not None else f"第 {sec_cnt}.{sub_cnt} 节"
-            elif tok.startswith(r"\begin{"):
-                env = m.group(1)
+            elif m.group(6):
+                env = m.group(6)
                 thm_cnt += 1
                 prefix = f"{ch_num}.{thm_cnt}" if ch_num is not None else str(thm_cnt)
                 current_ref = f"{ENV_CN_NAMES[env]} {prefix}"
-            elif m.group(2):
-                labels[m.group(2)] = current_ref
-    return labels
+            elif m.group(7):
+                labels[m.group(7)] = current_ref
+    return load_aux_labels(LATEX_DIR.parent, labels)
 
 
 def convert_tabular_to_md(body: str, labels: Dict[str, str]) -> str:
@@ -522,14 +741,28 @@ def convert_inline_text(text: str, labels: Dict[str, str]) -> str:
     s = s.replace(r"\codeex{}", "**[编程]** ").replace(r"\codeex", "**[编程]** ")
     s = s.replace(r"\LaTeX{}", "LaTeX").replace(r"\LaTeX", "LaTeX")
 
-    # 交叉引用（避免重复前缀如 “定理~定理 4.3” 或 “第~第 4.5 节~节”）
-    def repl_cn_sec_ref(m):
-        key = m.group(1)
-        return labels.get(key, key)
+    # 交叉引用（范围引用优先，避免重复前缀如 “表表 18.1”、“第第 1 章–第 8 章 章”、“第第 2.3.3 节 小节”）
+    def repl_cn_range_ref(m: re.Match) -> str:
+        a = _extract_ref_num(labels.get(m.group(1), m.group(1)))
+        b = _extract_ref_num(labels.get(m.group(2), m.group(2)))
+        return f"第 {a}–{b} {m.group(3)}"
 
-    s = re.sub(r"第[~ ]*\\[Cc]?ref\{([^{}]+)\}[~ ]*[章节]", repl_cn_sec_ref, s)
+    s = re.sub(
+        r"第[~ ]*\\[Cc]?ref\{([^{}]+)\}[~ ]*(?:--+|–|—|-)[~ ]*\\[Cc]?ref\{([^{}]+)\}[~ ]*(小?[章节])",
+        repl_cn_range_ref,
+        s,
+    )
 
-    def repl_ref(m):
+    def repl_cn_sec_ref(m: re.Match) -> str:
+        val = labels.get(m.group(1), m.group(1))
+        unit = m.group(2)
+        if val.startswith("第 "):
+            return f"第 {_extract_ref_num(val)} {unit}"
+        return val
+
+    s = re.sub(r"第[~ ]*\\[Cc]?ref\{([^{}]+)\}[~ ]*(小?[章节])", repl_cn_sec_ref, s)
+
+    def repl_ref(m: re.Match) -> str:
         prefix = m.group(1) or ""
         key = m.group(2)
         val = labels.get(key, key)
@@ -539,8 +772,12 @@ def convert_inline_text(text: str, labels: Dict[str, str]) -> str:
             return f"{prefix} {val}"
         return val
 
-    s = re.sub(r"(定义|定理|命题|引理|推论|例|注)?[~ ]*\\[Cc]?ref\{([^{}]+)\}", repl_ref, s)
-    s = re.sub(r"\\eqref\{([^{}]+)\}", lambda m: f"({labels.get(m.group(1), m.group(1))})", s)
+    s = re.sub(r"(定义|定理|命题|引理|推论|例|注|表|图|习题|附录)?[~ ]*\\[Cc]?ref\{([^{}]+)\}", repl_ref, s)
+    s = re.sub(
+        r"\\eqref\{([^{}]+)\}",
+        lambda m: f"({_extract_ref_num(labels.get(m.group(1), m.group(1)))})",
+        s,
+    )
 
     # 文本样式（递归支持）
     for _ in range(3):
@@ -575,24 +812,7 @@ def convert_inline_text(text: str, labels: Dict[str, str]) -> str:
 
 
 def convert_chapter(tex_path: Path, ch_num, labels: Dict[str, str]) -> str:
-    raw = tex_path.read_text(encoding="utf-8")
-    # 展开 \IfFileExists{chapters/xxx.tex}{\input{chapters/xxx}}{...} 或 \input{chapters/xxx}
-    def expand_subinput(m: re.Match) -> str:
-        sub = LATEX_DIR / Path(m.group(1)).name
-        return sub.read_text(encoding="utf-8") if sub.exists() else ""
-
-    raw = re.sub(
-        r"\\IfFileExists\{chapters/([A-Za-z0-9_]+\.tex)\}\{\\input\{chapters/[A-Za-z0-9_]+(?:\.tex)?\}\}\{\}",
-        expand_subinput,
-        raw,
-    )
-    raw = re.sub(
-        r"\\input\{chapters/([A-Za-z0-9_]+)(?:\.tex)?\}",
-        lambda m: (LATEX_DIR / f"{m.group(1)}.tex").read_text(encoding="utf-8")
-        if (LATEX_DIR / f"{m.group(1)}.tex").exists()
-        else "",
-        raw,
-    )
+    raw = expand_chapter_inputs(tex_path.read_text(encoding="utf-8-sig"))
 
     # 0. 先处理显式 Markdown 图示覆写 % @md-diagram-start ... % @md-diagram-end
     md_diagram_slots: List[str] = []
@@ -705,20 +925,57 @@ def convert_chapter(tex_path: Path, ch_num, labels: Dict[str, str]) -> str:
 
     text = strip_texorpdfstring(text)
 
-    # 3. 转换展示数学：先处理 align/gather/equation，再处理独立的 \[...\]（用 (?<!\\) 防止误匹配 \\[4pt]）
-    def repl_align(m):
-        inner = re.sub(r"\\label\{[^{}]+\}", "", m.group(1).strip())
-        inner = expand_math_macros(inner, labels)
-        return f"\n$$\n\\begin{{aligned}}\n{inner}\n\\end{{aligned}}\n$$\n"
+    # 3. 转换展示数学：先处理 align/gather/multline/equation（自动注入 KaTeX 兼容 \tag{X.Y}），再处理独立的 \[...\]
+    def repl_align(m: re.Match) -> str:
+        env, star, body = m.group(1), m.group(2), m.group(3).strip()
+        eq_labs = [
+            (k, labels[k])
+            for k in re.findall(r"\\label\{([^{}]+)\}", body)
+            if _is_eq_num(labels.get(k, ""))
+        ]
+        inner_env = "aligned" if env == "align" else "gathered"
+        if not star and len(eq_labs) >= 2 and r"\tag" not in body:
+            tagged = re.sub(
+                r"\\label\{([^{}]+)\}",
+                lambda lm: f"\\tag{{{labels[lm.group(1)]}}}" if _is_eq_num(labels.get(lm.group(1), "")) else "",
+                body,
+            )
+            inner = expand_math_macros(tagged, labels)
+            return f"\n$$\n\\begin{{{env}*}}\n{inner}\n\\end{{{env}*}}\n$$\n"
+        tag_suffix = f" \\tag{{{eq_labs[0][1]}}}" if (not star and len(eq_labs) == 1 and r"\tag" not in body) else ""
+        cleaned = re.sub(r"\\label\{[^{}]+\}|\\(?:nonumber|notag)\b", "", body).strip()
+        inner = expand_math_macros(cleaned, labels)
+        return f"\n$$\n\\begin{{{inner_env}}}\n{inner}\n\\end{{{inner_env}}}{tag_suffix}\n$$\n"
 
-    text = re.sub(r"\\begin\{(?:align|gather)\*?\}(.*?)\\end\{(?:align|gather)\*?\}", repl_align, text, flags=re.S)
+    text = re.sub(r"\\begin\{(align|gather)(\*?)\}(.*?)\\end\{\1\2\}", repl_align, text, flags=re.S)
 
-    def repl_eq(m):
-        inner = re.sub(r"\\label\{[^{}]+\}", "", m.group(1).strip())
-        inner = expand_math_macros(inner, labels)
-        return f"\n$$\n{inner}\n$$\n"
+    def repl_multline(m: re.Match) -> str:
+        star, body = m.group(1), m.group(2).strip()
+        eq_labs = [
+            labels[k]
+            for k in re.findall(r"\\label\{([^{}]+)\}", body)
+            if _is_eq_num(labels.get(k, ""))
+        ]
+        tag_suffix = f" \\tag{{{eq_labs[0]}}}" if (not star and eq_labs and r"\tag" not in body) else ""
+        cleaned = re.sub(r"\\label\{[^{}]+\}|\\(?:nonumber|notag)\b", "", body).strip()
+        inner = expand_math_macros(cleaned, labels)
+        return f"\n$$\n\\begin{{gathered}}\n{inner}\n\\end{{gathered}}{tag_suffix}\n$$\n"
 
-    text = re.sub(r"\\begin\{equation\*?\}(.*?)\\end\{equation\*?\}", repl_eq, text, flags=re.S)
+    text = re.sub(r"\\begin\{multline(\*?)\}(.*?)\\end\{multline\1\}", repl_multline, text, flags=re.S)
+
+    def repl_eq(m: re.Match) -> str:
+        star, body = m.group(1), m.group(2).strip()
+        eq_labs = [
+            labels[k]
+            for k in re.findall(r"\\label\{([^{}]+)\}", body)
+            if _is_eq_num(labels.get(k, ""))
+        ]
+        tag_suffix = f" \\tag{{{eq_labs[0]}}}" if (not star and eq_labs and r"\tag" not in body) else ""
+        cleaned = re.sub(r"\\label\{[^{}]+\}|\\(?:nonumber|notag)\b", "", body).strip()
+        inner = expand_math_macros(cleaned, labels)
+        return f"\n$$\n{inner}{tag_suffix}\n$$\n"
+
+    text = re.sub(r"\\begin\{equation(\*?)\}(.*?)\\end\{equation\1\}", repl_eq, text, flags=re.S)
 
     def repl_display_math(m):
         inner = expand_math_macros(m.group(1).strip(), labels)
@@ -726,17 +983,47 @@ def convert_chapter(tex_path: Path, ch_num, labels: Dict[str, str]) -> str:
 
     text = re.sub(r"(?<!\\)\\\[(.*?)(?<!\\)\\\]", repl_display_math, text, flags=re.S)
 
-    # 4. 表格环境
+    # 4. 表格环境（自动按章或 .aux 编号表题，支持嵌套花括号）
     table_slots: List[str] = []
+    tab_cnt = 0
+
+    def replace_caption_balanced(src: str, tbl_prefix: str) -> str:
+        out_c: List[str] = []
+        ci = 0
+        cpat = re.compile(r"\\caption(\*?)\{")
+        while ci < len(src):
+            cm = cpat.search(src, ci)
+            if not cm:
+                out_c.append(src[ci:])
+                break
+            out_c.append(src[ci : cm.start()])
+            arg, end_pos = read_balanced_braces(src, cm.end() - 1)
+            cap_md = convert_inline_text(arg, labels)
+            prefix_use = "表" if cm.group(1) == "*" else tbl_prefix
+            out_c.append(f"\n**{prefix_use}：{cap_md}**\n")
+            ci = end_pos
+        return "".join(out_c)
+
+    def repl_table_block(m: re.Match) -> str:
+        nonlocal tab_cnt
+        body = m.group(1)
+        if re.search(r"\\caption\{", body):
+            tab_cnt += 1
+            aux_tbl = next(
+                (labels[lab] for lab in re.findall(r"\\label\{([^{}]+)\}", body) if labels.get(lab, "").startswith("表 ")),
+                None,
+            )
+            tbl_prefix = aux_tbl or (f"表 {ch_num}.{tab_cnt}" if ch_num is not None else "表")
+            body = replace_caption_balanced(body, tbl_prefix)
+        return re.sub(r"\\label\{[^{}]+\}", "", body)
 
     def stash_table(m):
         md_tbl = convert_tabular_to_md(m.group(1), labels)
         table_slots.append(md_tbl)
         return f"\n@@TBL{len(table_slots)-1}@@\n"
 
-    text = re.sub(r"\\begin\{table\}(?:\[[^\]]*\])?", "", text)
-    text = text.replace(r"\end{table}", "")
-    text = re.sub(r"\\caption\{([^{}]+)\}", lambda m: f"\n**表：{convert_inline_text(m.group(1), labels)}**\n", text)
+    text = re.sub(r"\\begin\{table\*?\}(?:\[[^\]]*\])?(.*?)\\end\{table\*?\}", repl_table_block, text, flags=re.S)
+    text = replace_caption_balanced(text, "表")
     text = re.sub(r"\\begin\{tabularx?\}(.*?)\\end\{tabularx?\}", stash_table, text, flags=re.S)
 
     # 5. 标题转换（支持嵌套花括号）
@@ -788,10 +1075,26 @@ def convert_chapter(tex_path: Path, ch_num, labels: Dict[str, str]) -> str:
         prefix = f"{ch_num}.{sec_cnt}.{sub_cnt} " if ch_num is not None else ""
         return f"\n### {prefix}{title}\n"
 
-    text = replace_heading_cmd(text, "chapter", handle_chapter)
-    text = replace_heading_cmd(text, "section", handle_section)
-    text = replace_heading_cmd(text, "subsection", handle_subsection)
-    text = replace_heading_cmd(text, "subsubsection", lambda _s, t: f"\n#### {convert_inline_text(t, labels)}\n")
+    # 按文档顺序单遍处理各级标题，保证小节编号随所在节递增（如 1.2.1 而非 1.5.1）
+    heading_handlers = {
+        "chapter": handle_chapter,
+        "section": handle_section,
+        "subsection": handle_subsection,
+        "subsubsection": lambda _s, t: f"\n#### {convert_inline_text(t, labels)}\n",
+    }
+    out_parts = []
+    pos = 0
+    head_pat = re.compile(r"\\(chapter|section|subsection|subsubsection)(\*?)\{")
+    while True:
+        m = head_pat.search(text, pos)
+        if not m:
+            out_parts.append(text[pos:])
+            break
+        out_parts.append(text[pos : m.start()])
+        arg, end_pos = read_balanced_braces(text, m.end() - 1)
+        out_parts.append(heading_handlers[m.group(1)](m.group(2) == "*", arg))
+        pos = end_pos
+    text = "".join(out_parts)
 
     # 6. 列表环境（itemize / enumerate / exercises）
     def convert_list(m):

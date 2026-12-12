@@ -247,15 +247,14 @@ Fagin 定理无需输入自带线序（因 $\exists\mathrm{SO}$ 可以自己猜�
 若直接模仿 Savitch 写成 $\exists C''(\psi_{k-1}(C,C'')\land\psi_{k-1}(C'',C'))$，公式规模每层翻倍，导致 $|\psi_m|=\Omega(2^m)$ 指数爆炸！化解之道正是利用全称量词合并两份递归调用：
 
 $$
-
 \begin{aligned}
   \psi_k(C,C') &:= \exists C''\,\forall D_1\,\forall D_2\,\Bigl[
     \bigl((D_1=C\land D_2=C'') \\
     &\quad \lor (D_1=C''\land D_2=C')\bigr) \to \psi_{k-1}(D_1,D_2)\Bigr].
-\end{aligned}
+\end{aligned} \tag{12.1}
 $$
 
-这里 $D_1=C$ 是 $\bigwedge_{j=1}^m (D_{1,j}\leftrightarrow C_j)$ 的简写。直接检查逻辑等价性：(定理 12.13) 要求对选定的中点 $C''$，不论 $(D_1,D_2)$ 取 $(C,C'')$ 还是 $(C'',C')$，均须满足 $\psi_{k-1}(D_1,D_2)$。由于 $\psi_{k-1}$ 仅出现*一次*，每层仅增加 $O(m)$ 符号，故总规模 $|\psi_m|=O(m^2)=O(s(n)^2)$，多项式时间即可化为前束范式并完成归约。 $\blacksquare$
+这里 $D_1=C$ 是 $\bigwedge_{j=1}^m (D_{1,j}\leftrightarrow C_j)$ 的简写。直接检查逻辑等价性：(12.1) 要求对选定的中点 $C''$，不论 $(D_1,D_2)$ 取 $(C,C'')$ 还是 $(C'',C')$，均须满足 $\psi_{k-1}(D_1,D_2)$。由于 $\psi_{k-1}$ 仅出现*一次*，每层仅增加 $O(m)$ 符号，故总规模 $|\psi_m|=O(m^2)=O(s(n)^2)$，多项式时间即可化为前束范式并完成归约。 $\blacksquare$
 
 > [!IMPORTANT] 命题 12.14（$\mathsf{PH}$ 坍缩准则与经典复杂度包含链）
 > 若存在整数 $k\ge 1$ 使 $\Sigma_k^{\mathsf{P}}=\Pi_k^{\mathsf{P}}$（特别地，若 $\mathsf{P}=\mathsf{NP}$ 或 $\mathsf{NP}=\mathsf{coNP}$），则多项式层级坍缩至第 $k$ 层：$\mathsf{PH}=\Sigma_k^{\mathsf{P}}$。此外恒成立总体包含链

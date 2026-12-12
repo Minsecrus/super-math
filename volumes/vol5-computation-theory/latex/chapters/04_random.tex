@@ -20,7 +20,7 @@
 
 设 $(\Omega,\Prob)$ 为有限概率空间。最常用的计数型随机变量是若干坏事件或见证事件的指示函数之和 $X=\sum_{i=1}^M \mathbf{1}_{A_i}$，其期望线性性 $\E[X]=\sum_{i=1}^M \Prob(A_i)$ 不依赖事件之间的任何独立性。
 
-\begin{definition}[Erd\H{o}s--R\'enyi 随机图与阈值函数]\label{def:ch4-gnp-threshold}\idxtarget{idx:ch4-random}\idxtarget{idx:ch4-erdos-renyi-graph}
+\begin{definition}[Erd\H{o}s--R\'enyi 随机图与阈值函数]\label{def:ch4-gnp-threshold}\idxtarget{idx:ch4-erdos-renyi-graph}
 给定顶点集 $[n]$ 与边概率 $p\in[0,1]$，\term{Erd\H{o}s--R\'enyi 随机图} $G(n,p)$ 是将 $\binom{n}{2}$ 对无序顶点各自独立地以概率 $p$ 连边所得的随机图分布。称递增图性质 $\mathcal{Q}$ 以\term{阈值函数}\idxtarget{idx:ch4-threshold-function} $p^*(n)$ 发生相变，若
 \[
   \lim_{n\to\infty} \Prob\bigl(G(n,p)\in\mathcal{Q}\bigr)
@@ -32,7 +32,7 @@
 若对任意固定 $\varepsilon>0$，当 $p\le (1-\varepsilon)p^*$ 时概率趋于 $0$ 且 $p\ge (1+\varepsilon)p^*$ 时概率趋于 $1$，则称 $p^*(n)$ 为\term{锐阈值}（sharp threshold）。
 \end{definition}
 
-\begin{proposition}[一阶矩与二阶矩方法]\label{prop:ch4-moments}\idxtarget{idx:ch4-first-moment}\idxtarget{idx:ch4-second-moment}
+\begin{proposition}[一阶矩与二阶矩方法]\label{prop:ch4-moments}\idxtarget{idx:ch4-first-moment}\idxtarget{idx:ch4-second-moment}\idxtarget{idx:ch4-random}
 设 $X$ 为取非负整数值的随机变量，记 $\mu:=\E[X]$。
 \begin{enumerate}
   \item \textbf{一阶矩方法（Markov 界）}：$\Prob(X\ge 1) \le \E[X]$。特别地，若 $\E[X]<1$，则必有 $\Prob(X=0)>0$；若 $\mu\to 0$，则 $\Prob(X\ge 1)\to 0$。
@@ -381,6 +381,15 @@
 \begin{proof}
 采用广度优先（BFS）探索随机游走刻画单个顶点 $v$ 所在连通分量 $C(v)$ 的规模：初始活跃队列 $Q_0=\{v\}$、已探索集 $E_0=\emptyset$。第 $t\ge 1$ 步若 $Q_{t-1}\neq\emptyset$，弹出队首点 $u_t$，将 $u_t$ 在未访问点集 $U_{t-1}:=V\setminus(E_{t-1}\cup Q_{t-1})$ 中的全部新邻点入队，记新增数为 $X_t\sim \mathrm{Bin}(|U_{t-1}|, p)$。队列大小满足递推 $|Q_t| = |Q_{t-1}| + X_t - 1$，而探索恰在首次归零时刻 $T=\inf\{t\ge 1 : |Q_t|=0\}$ 终止，且 $|C(v)| = T$。特别地，$|C(v)|\ge k$ 等价于对所有 $1\le t\le k-1$ 均有 $\sum_{j=1}^t X_j \ge t$（尤须 $S_k := \sum_{j=1}^k X_j \ge k-1$）。
 
+\textbf{预备（乘法 Chernoff 界）}。先给出一组供本证明调用的自洽尾界：设 $Y_1,\dots,Y_N\in\{0,1\}$ 相互独立且 $\Prob(Y_i=1)=p_i$，记 $Z=\sum_{i=1}^N Y_i$ 与 $\mu=\E[Z]=\sum_{i=1}^N p_i>0$。对任意 $t\in\R$，由 $1+u\le e^u$ 得 $\E[e^{tY_i}]=1+(e^t-1)p_i\le\exp((e^t-1)p_i)$，独立性给出 $\E[e^{tZ}]\le\exp((e^t-1)\mu)$。对上尾（$\delta>0$），取 $e^t=1+\delta$（$t>0$），由 Markov 不等式及初等界 $(1+\delta)\ln(1+\delta)-\delta\ge \frac{\delta^2}{2+\delta}$（求二阶导易验非负）得
+\begin{align*}
+  \Prob\bigl(Z\ge (1+\delta)\mu\bigr)
+  &\le \frac{\E[e^{tZ}]}{(1+\delta)^{(1+\delta)\mu}} \\
+  &\le \exp\!\Bigl(-\bigl((1+\delta)\ln(1+\delta)-\delta\bigr)\mu\Bigr) \\
+  &\le \exp\!\left(-\frac{\delta^2}{2+\delta}\mu\right).
+\end{align*}
+对下尾（$\delta\in(0,1)$），取 $e^t=1-\delta$（$t<0$），同理由 Markov 不等式及 $(1-\delta)\ln(1-\delta)+\delta\ge \frac{\delta^2}{2}$ 得 $\Prob\bigl(Z\le (1-\delta)\mu\bigr)\le \exp\bigl(-\frac{\delta^2}{2}\mu\bigr)$。
+
 \textbf{(1) 亚临界相（$c<1$）}。由于每步 $|U_{t-1}|\le n$，每个 $X_t$ 均被独立的 $\widetilde{X}_t\sim\mathrm{Bin}(n, c/n)$ 随机控制，故 $S_k$ 被 $Z_k\sim\mathrm{Bin}(kn, c/n)$（均值 $\E[Z_k]=ck$）控制。应用乘法 Chernoff 上界（$\Prob(Z_k\ge (1+\delta)ck)\le \exp(-\frac{\delta^2}{2+\delta}ck)$，令 $(1+\delta)c=1$ 即 $\delta=\frac{1-c}{c}$）：
 \[
   \Prob\bigl(|C(v)|\ge k\bigr)
@@ -603,8 +612,8 @@ avg_resamp=2.26, max=7, MT_ub=7.50
 \begin{masterbox}[多维视角与跨卷贯通：概率方法在图论、算法与伪随机中的辐射]
 本章的概率引擎与本书其他章节形成紧密的理论回环：
 \begin{enumerate}
-  \item \textbf{随机化算法与去随机化接口}：例~\ref{ex:ch4-maxcut} 的条件期望法展示了将一阶矩存在性转为确定性算法的通用模板，而 Moser--Tardos 算法将非构造的 LLL 直接升格为激光式局部重采样；第~12 章与第~16 章的随机复杂度类 $\cBPP/\cRP$ 与局部检验将进一步量化随机比特的节省与伪随机替代。
-  \item \textbf{谱图论与扩展图接口}：第~5 章将揭示随机 $d$-正则图以高概率成为近乎最优的谱扩展图，并与这里 $G(n,p)$ 的连通性、割集中现象共享同一套 Chernoff 与并界技术。
+  \item \textbf{随机化算法与去随机化接口}：例~\ref{ex:ch4-maxcut} 的条件期望法展示了将一阶矩存在性转为确定性算法的通用模板，而 Moser--Tardos 算法将非构造的 LLL 直接升格为激光式局部重采样；第~5 章性质检测与第~15 章的随机复杂度类 $\cBPP/\cRP$ 与局部可检验证明（PCP）将进一步量化随机比特的节省与伪随机替代。
+  \item \textbf{谱图论与扩展图接口}：第~6 章将揭示随机 $d$-正则图以高概率成为近乎最优的谱扩展图，并与这里 $G(n,p)$ 的连通性、割集中现象共享同一套 Chernoff 与并界技术。
   \item \textbf{统计物理与相变接口}：随机图 $G(n,c/n)$ 在 $c=1$ 的巨分支涌现，正是渗流理论与平均场相变的离散原型，而临界窗 $p=\frac{\ln n+c}{n}$ 的双指数极值分布 $e^{-e^{-c}}$（Gumbel 分布）与卷二·第~19 章的大数律及 Poisson 逼近遥相呼应。
 \end{enumerate}
 \end{masterbox}

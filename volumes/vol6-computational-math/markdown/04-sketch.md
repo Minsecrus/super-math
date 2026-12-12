@@ -16,8 +16,7 @@
 > 1. **遗忘子空间嵌入（OSE）**：设 $\varepsilon\in(0,1)$。随机矩阵 $S\in{\mathbb{R}}^{s\times m}$（$s\ll m$）称为对 $d$ 维子空间 $\mathcal{V}\subseteq{\mathbb{R}}^m$ 的 **$\varepsilon$-子空间嵌入**，若高概率同时对所有 $v\in\mathcal{V}$ 成立
 >
 > $$
->
->     (1 - \varepsilon)\|v\|_2^2 \le \|S v\|_2^2 \le (1 + \varepsilon)\|v\|_2^2.
+> (1 - \varepsilon)\|v\|_2^2 \le \|S v\|_2^2 \le (1 + \varepsilon)\|v\|_2^2. \tag{4.1}
 > $$
 >
 >   常见构造包括：(a) 独立高斯阵 $S_{ij}\sim\mathcal{N}(0, 1/s)$（$s = O(d/\varepsilon^2)$，乘法代价 $O(mnd)$）；(b) **子采样随机 Hadamard/Fourier 变换（SRHT）** $S = \sqrt{\frac{m}{s}} R H D$（$D$ 为随机 $\pm 1$ 对角阵，$H$ 为正交快速变换，$R$ 为均匀行采样，代价 $O(mn\log s)$）；(c) 稀疏 CountSketch（每列仅 $1$ 个随机 $\pm 1$ 非零元，代价 $O(\operatorname{nnz}(A))$）。
@@ -31,7 +30,7 @@
 > [!IMPORTANT] 命题 4.2（草图最小二乘的两种范式：直接求解与草图预条件）
 > 设 $A\in{\mathbb{R}}^{m\times n}$（$m\gg n$）列满秩，$x^* := \operatorname*{arg\,min}_x\|Ax-b\|_2$。
 >
-> 1. **草图直接求解（Sketch-and-Solve）**：若 $S\in{\mathbb{R}}^{s\times m}$ 对增广子空间 $\mathcal{W} := \operatorname{span}\bigl(\operatorname{range}(A)\cup\{b\}\bigr)$ 满足 $\varepsilon$-子空间嵌入 (定义 4.1)，则草图最优解 $\widehat{x} := \operatorname*{arg\,min}_{x\in{\mathbb{R}}^n}\|S(Ax-b)\|_2$ 满足
+> 1. **草图直接求解（Sketch-and-Solve）**：若 $S\in{\mathbb{R}}^{s\times m}$ 对增广子空间 $\mathcal{W} := \operatorname{span}\bigl(\operatorname{range}(A)\cup\{b\}\bigr)$ 满足 $\varepsilon$-子空间嵌入 (4.1)，则草图最优解 $\widehat{x} := \operatorname*{arg\,min}_{x\in{\mathbb{R}}^n}\|S(Ax-b)\|_2$ 满足
 >
 > $$
 > \|A\widehat{x} - b\|_2 \le \sqrt{\frac{1+\varepsilon}{1-\varepsilon}}\,\|A x^* - b\|_2.
@@ -39,8 +38,7 @@
 > 2. **草图预条件（Sketch-and-Precondition）**：仅需 $S$ 对 $\operatorname{range}(A)$ 满足 $\varepsilon$-子空间嵌入（例如 $\varepsilon = \frac{1}{2}$，$s = O(n)$ 与精度无关）。对小矩阵 $SA\in{\mathbb{R}}^{s\times n}$ 做 QR 分解 $SA = Q_s R_s$，则预条件矩阵 $A R_s^{-1}$ 的条件数一致有界：
 >
 > $$
->
->     \kappa_2(A R_s^{-1}) \le \sqrt{\frac{1 + \varepsilon}{1 - \varepsilon}}.
+> \kappa_2(A R_s^{-1}) \le \sqrt{\frac{1 + \varepsilon}{1 - \varepsilon}}. \tag{4.2}
 > $$
 >
 >   因此对 $\min_y \|A R_s^{-1} y - b\|_2$ 运行第 3 章的 LSQR/PCG 仅需 $O(\log(1/u))$ 步即可达到双精度机器准确度，彻底摆脱 $O(1/\varepsilon^2)$ 采样维数诅咒！
@@ -62,7 +60,7 @@ $$
 \|S v\|_2^2 = \|S A x\|_2^2 = \|Q_s R_s R_s^{-1} y\|_2^2 = \|Q_s y\|_2^2 = \|y\|_2^2.
 $$
 
-结合式 (定义 4.1) 对 $v\in\operatorname{range}(A)$ 的双边估计，立即得到
+结合式 (4.1) 对 $v\in\operatorname{range}(A)$ 的双边估计，立即得到
 
 $$
 \frac{1}{1+\varepsilon}\|y\|_2^2
@@ -70,7 +68,7 @@ $$
   \le \frac{1}{1-\varepsilon}\|y\|_2^2.
 $$
 
-于是 $\sigma_{\max}(A R_s^{-1})\le (1-\varepsilon)^{-1/2}$ 且 $\sigma_{\min}(A R_s^{-1})\ge (1+\varepsilon)^{-1/2}$，相除即证 (命题 4.2)。当 $\varepsilon = \frac{1}{2}$ 时 $\kappa_2(A R_s^{-1})\le \sqrt{3}$，CG 每步收缩因子小于 $\frac{\sqrt{3}-1}{\sqrt{3}+1}\approx 0.27$，不到 $30$ 步即达 $10^{-16}$ 精度。 $\blacksquare$
+于是 $\sigma_{\max}(A R_s^{-1})\le (1-\varepsilon)^{-1/2}$ 且 $\sigma_{\min}(A R_s^{-1})\ge (1+\varepsilon)^{-1/2}$，相除即证 (4.2)。当 $\varepsilon = \frac{1}{2}$ 时 $\kappa_2(A R_s^{-1})\le \sqrt{3}$，CG 每步收缩因子小于 $\frac{\sqrt{3}-1}{\sqrt{3}+1}\approx 0.27$，不到 $30$ 步即达 $10^{-16}$ 精度。 $\blacksquare$
 
 现在我们给出随机化 SVD 理论中最核心的定量定理——高斯草图值域逼近的期望 Frobenius 误差界，并完整补全其从正交投影到卡方逆矩的每一步证明。
 
@@ -80,9 +78,8 @@ $$
 > 1. 值域逼近误差满足精确期望界
 >
 > $$
->
->     \mathbb{E}\|A - Q Q^T A\|_F^2
->     \le \left(1 + \frac{k}{p - 1}\right) \sum_{j > k} \sigma_j^2.
+> \mathbb{E}\|A - Q Q^T A\|_F^2
+>     \le \left(1 + \frac{k}{p - 1}\right) \sum_{j > k} \sigma_j^2. \tag{4.3}
 > $$
 > 2. 记阶段 B 对 $B = Q^T A$ 作秩 $k$ 截断所得最终近似为 $\widehat{A}_k = Q B_k$，则成立严格勾股分解
 >
@@ -112,8 +109,7 @@ $$
 利用 Frobenius 范数的正交不变性，直接对两个非零分块平方求和得确定性结构界：
 
 $$
-
-  \|(I - P_Q)A\|_F^2 \le \|A - W\|_F^2 = \|\Sigma_2\|_F^2 + \|\Sigma_2 \Omega_2 \Omega_1^+\|_F^2.
+\|(I - P_Q)A\|_F^2 \le \|A - W\|_F^2 = \|\Sigma_2\|_F^2 + \|\Sigma_2 \Omega_2 \Omega_1^+\|_F^2. \tag{4.4}
 $$
 
 接着对随机性求期望。先固定 $\Omega_1$ 对独立的标准高斯阵 $\Omega_2$ 取条件期望：对任意确定性矩阵 $C, D$，按分量展开并利用 $\mathbb{E}[(\Omega_2)_{rs}(\Omega_2)_{r's'}] = \delta_{rr'}\delta_{ss'}$ 得 $\mathbb{E}\|C\Omega_2 D\|_F^2 = \|C\|_F^2 \|D\|_F^2$。因此
@@ -133,7 +129,7 @@ $$
   = \frac{1}{\nu - 2} = \frac{1}{p - 1}.
 $$
 
-对 $i=1,\dots,k$ 求和得 $\mathbb{E}\operatorname{Tr}\bigl((\Omega_1\Omega_1^T)^{-1}\bigr) = \frac{k}{p-1}$，代回 (定理 4.3) 即证 (定理 4.3)。
+对 $i=1,\dots,k$ 求和得 $\mathbb{E}\operatorname{Tr}\bigl((\Omega_1\Omega_1^T)^{-1}\bigr) = \frac{k}{p-1}$，代回 (4.4) 即证 (4.3)。
 
 (2) 拆写 $A - Q B_k = (I - QQ^T)A + Q(B - B_k)$。因第一项每列与 $\operatorname{range}(Q)$ 正交、第二项每列落于 $\operatorname{range}(Q)$ 内，Frobenius 勾股定理与 $Q$ 列正交性立得 $\|A - Q B_k\|_F^2 = \|(I-QQ^T)A\|_F^2 + \|B - B_k\|_F^2$。再由 $B = Q^T A$ 满足 $\sigma_j(B)\le \sigma_j(A)$（因 $\|Q^T\|_2=1$），故 $\|B-B_k\|_F^2 = \sum_{j>k}\sigma_j(B)^2 \le \sum_{j>k}\sigma_j(A)^2$，取期望即毕。 $\blacksquare$
 
@@ -143,9 +139,8 @@ $$
 > 对非负整数 $q\ge 0$，令 $M := (A A^T)^q A$，取 $Q$ 为 $Y = M\Omega$ 列空间的标准正交基（数值实现中每次乘 $A$ 或 $A^T$ 后即作 QR 重正交化，以防小奇异值在幂次中下溢于机器精度）。若 $\Omega_1 = V_1^T\Omega$ 行满秩，则
 >
 > $$
->
->   \|(I - Q Q^T) A\|_2
->   \le \bigl(1 + \|\Omega_2 \Omega_1^+\|_2^2\bigr)^{\frac{1}{2(2q+1)}}\,\sigma_{k+1}.
+> \|(I - Q Q^T) A\|_2
+>   \le \bigl(1 + \|\Omega_2 \Omega_1^+\|_2^2\bigr)^{\frac{1}{2(2q+1)}}\,\sigma_{k+1}. \tag{4.5}
 > $$
 
 **证明.** 记正交投影 $P := I - Q Q^T$（$P^2=P=P^T$）与半正定阵 $H := A A^T \succeq 0$。对任意满足 $Px = x$ 的单位向量 $x\in{\mathbb{R}}^m$，按 $H$ 的正交特征基展开 $x = \sum_i c_i u_i$（$\sum_i c_i^2 = 1$）。因函数 $t\mapsto t^{2q+1}$ 在 $[0,\infty)$ 上凸，Jensen 不等式给出
@@ -163,7 +158,7 @@ $$
 \|P A\|_2^{2q+1} \le \|P M\|_2.
 $$
 
-另一方面，$M = U\Sigma^{2q+1}V^T$ 与 $A$ 共享奇异向量，故将定理 4.3 证明中式 (定理 4.3) 的分块恒等式应用于 $M$ 并改取谱范数（分块行矩阵 $[C_1, C_2]$ 满足 $\|[C_1,C_2]\|_2^2 = \|C_1 C_1^T + C_2 C_2^T\|_2 \le \|C_1\|_2^2 + \|C_2\|_2^2$）：
+另一方面，$M = U\Sigma^{2q+1}V^T$ 与 $A$ 共享奇异向量，故将定理 4.3 证明中式 (4.4) 的分块恒等式应用于 $M$ 并改取谱范数（分块行矩阵 $[C_1, C_2]$ 满足 $\|[C_1,C_2]\|_2^2 = \|C_1 C_1^T + C_2 C_2^T\|_2 \le \|C_1\|_2^2 + \|C_2\|_2^2$）：
 
 $$
 \|P M\|_2^2
@@ -171,7 +166,7 @@ $$
   \le \sigma_{k+1}^{2(2q+1)}\bigl(1 + \|\Omega_2\Omega_1^+\|_2^2\bigr).
 $$
 
-联立两式并取 $\frac{1}{2(2q+1)}$ 次幂，即证式 (命题 4.4)。即使原始草图失真因子 $(1+\|\Omega_2\Omega_1^+\|_2^2)^{1/2} = O(\sqrt{n/p})$ 高达 $100$，仅需 $q=2$（$2q+1=5$）便将其压降至 $100^{1/5}\approx 2.5$！ $\blacksquare$
+联立两式并取 $\frac{1}{2(2q+1)}$ 次幂，即证式 (4.5)。即使原始草图失真因子 $(1+\|\Omega_2\Omega_1^+\|_2^2)^{1/2} = O(\sqrt{n/p})$ 高达 $100$，仅需 $q=2$（$2q+1=5$）便将其压降至 $100^{1/5}\approx 2.5$！ $\blacksquare$
 
 两阶段随机化 SVD 的数据流与维数压缩过程可概括为如下交换图：
 
@@ -213,9 +208,8 @@ flowchart LR
 > 3. 在标准化列空间基 $U$ 上，近似正交性均方误差精确等于
 >
 > $$
->
->     \mathbb{E}\|U^T S^T S U - I_r\|_F^2
->     = \frac{1}{s}\left(\sum_{i=1}^{m} \frac{\ell_i^2}{p_i} - r\right),
+> \mathbb{E}\|U^T S^T S U - I_r\|_F^2
+>     = \frac{1}{s}\left(\sum_{i=1}^{m} \frac{\ell_i^2}{p_i} - r\right), \tag{4.6}
 > $$
 >
 >   该方差在且仅在**杠杆分数分布** $p_i^* = \ell_i / r$ 处取得全局极小值 $\frac{r^2 - r}{s}$（彻底消去相干度 $\mu(A)$ 依赖！）。
@@ -232,7 +226,7 @@ $$
   = \frac{1}{s}\Bigl(\mathbb{E}\Bigl\|\frac{1}{p_{i_1}} u_{i_1} u_{i_1}^T\Bigr\|_F^2 - \|I_r\|_F^2\Bigr).
 $$
 
-因 $\|u_i u_i^T\|_F^2 = \|u_i\|_2^4 = \ell_i^2$ 且 $\|I_r\|_F^2 = r$，直接求期望得 $\frac{1}{s}\bigl(\sum_{i=1}^m p_i \frac{\ell_i^2}{p_i^2} - r\bigr) = \frac{1}{s}\bigl(\sum_{i=1}^m \frac{\ell_i^2}{p_i} - r\bigr)$，即 (命题 4.7)。由 Cauchy–Schwarz 不等式，
+因 $\|u_i u_i^T\|_F^2 = \|u_i\|_2^4 = \ell_i^2$ 且 $\|I_r\|_F^2 = r$，直接求期望得 $\frac{1}{s}\bigl(\sum_{i=1}^m p_i \frac{\ell_i^2}{p_i^2} - r\bigr) = \frac{1}{s}\bigl(\sum_{i=1}^m \frac{\ell_i^2}{p_i} - r\bigr)$，即 (4.6)。由 Cauchy–Schwarz 不等式，
 
 $$
 \left(\sum_{i=1}^{m} \frac{\ell_i^2}{p_i}\right)\left(\sum_{i=1}^{m} p_i\right)
@@ -241,14 +235,13 @@ $$
 
 等号成立当且仅当 $\frac{\ell_i}{p_i}$ 为常数，即 $p_i^* = \ell_i / r$。 $\blacksquare$
 
-在核机器、高斯过程（第 18 章）与图谱学习中，面对对称半正定核矩阵 $K\succeq 0$，无需对 $K$ 做两遍扫描，单次采样列或高斯草图即可生成保持半正定性的 Nyström 低秩逼近。
+在核机器、高斯过程（第 10 章，核方法另见第 6 章）与图谱学习中，面对对称半正定核矩阵 $K\succeq 0$，无需对 $K$ 做两遍扫描，单次采样列或高斯草图即可生成保持半正定性的 Nyström 低秩逼近。
 
 > [!NOTE] 定义 4.8（Nyström 低秩核逼近）
 > 设 $K\in{\mathbb{R}}^{n\times n}$ 对称半正定，$\Omega\in{\mathbb{R}}^{n\times\ell}$（$\ell\ll n$）为列采样矩阵（按均匀或脊杠杆分数抽取 $\ell$ 列）或随机高斯测试矩阵。构造草图 $C := K\Omega\in{\mathbb{R}}^{n\times\ell}$ 与核心小块 $W := \Omega^T K\Omega\in{\mathbb{R}}^{\ell\times\ell}$，定义**Nyström 逼近**为
 >
 > $$
->
->   \widehat{K}_{\mathrm{Nys}} := C\, W^+\, C^T = (K\Omega)(\Omega^T K\Omega)^+(K\Omega)^T.
+> \widehat{K}_{\mathrm{Nys}} := C\, W^+\, C^T = (K\Omega)(\Omega^T K\Omega)^+(K\Omega)^T. \tag{4.7}
 > $$
 >
 > 在数值实现中，当 $W$ 接近奇异时须对 $W$ 做特征值截断或施加微小正则移位 $W_\nu = W + \nu I_\ell$（如 $\nu = u\|C\|_2$），先对 $W_\nu = L L^T$ 做 Cholesky 分解再对 $C L^{-T}$ 求 SVD，即可保证全程对称半正定且条件数不平方。
@@ -264,7 +257,7 @@ $$
 > $$
 > 3. 若 $\operatorname{rank}(\Omega^T K \Omega) = \operatorname{rank}(K)$，则 $\widehat{K}_{\mathrm{Nys}} = K$ 精确无损恢复。
 
-**证明.** (1) 令 $Z := X^T\Omega$，则 $C = X Z$ 且 $W = Z^T Z$。对 $Z$ 取精简 SVD $Z = U_z \Sigma_z V_z^T$（$\Sigma_z \succ 0$，列数等于 $\operatorname{rank}(Z)$），则 $W = V_z \Sigma_z^2 V_z^T$，$W^+ = V_z \Sigma_z^{-2} V_z^T$。代入式 (定义 4.8)：
+**证明.** (1) 令 $Z := X^T\Omega$，则 $C = X Z$ 且 $W = Z^T Z$。对 $Z$ 取精简 SVD $Z = U_z \Sigma_z V_z^T$（$\Sigma_z \succ 0$，列数等于 $\operatorname{rank}(Z)$），则 $W = V_z \Sigma_z^2 V_z^T$，$W^+ = V_z \Sigma_z^{-2} V_z^T$。代入式 (4.7)：
 
 $$
 \widehat{K}_{\mathrm{Nys}}
@@ -283,10 +276,10 @@ $$
 构造 $m\times 2$ 数据矩阵 $A$（$m=100$）：前 $99$ 行全为 $(1,0)$，唯独第 $100$ 行为 $(0,1)$。归一化列后，标准正交基 $U$ 的前 $99$ 行为 $(\frac{1}{\sqrt{99}}, 0)$，末行为 $(0,1)$，故杠杆分数分别为 $\ell_1=\cdots=\ell_{99}=\frac{1}{99}$ 与 $\ell_{100} = 1$（相干度 $\mu(A) = \frac{100}{2}\cdot 1 = 50$）。独立有放回抽取 $s = 10$ 行：
 
 - **均匀采样**遗漏唯一携带第二维方向的第 $100$ 行的概率高达 $(1 - \frac{1}{100})^{10} \approx 90.4\%$！超过九成的随机抽样会彻底丢弃第二主轴、导致近似秩坍缩为 $1$；
-- **杠杆分数采样**赋予第 $100$ 行概率 $p_{100} = \frac{\ell_{100}}{2} = \frac{1}{2}$，遗漏该行的概率骤降至 $2^{-10} < 0.1\%$，同时将缩放方差 (命题 4.7) 从均匀采样的 $\frac{1}{s}\bigl(100(1+\frac{1}{99})-2\bigr)\approx \frac{99}{s}$ 压降至最优值 $\frac{2}{s}$！
+- **杠杆分数采样**赋予第 $100$ 行概率 $p_{100} = \frac{\ell_{100}}{2} = \frac{1}{2}$，遗漏该行的概率骤降至 $2^{-10} < 0.1\%$，同时将缩放方差 (4.6) 从均匀采样的 $\frac{1}{s}\bigl(100(1+\frac{1}{99})-2\bigr)\approx \frac{99}{s}$ 压降至最优值 $\frac{2}{s}$！
 
 > [!WARNING] 后验误差诊断陷阱：切忌复用训练草图
-> 定理 4.3 给出的是期望误差界，单次随机运行仍需轻量级的**后验误差验证**。令残差 $E := A - Q Q^T A$，抽取少量与 $\Omega$ *独立*的标准高斯测试向量 $g_1,\dots,g_r\sim\mathcal{N}(0, I_n)$，则 $\frac{1}{r}\sum_{j=1}^r \|E g_j\|_2^2$ 是 $\|E\|_F^2$ 的无偏估计（详见习题4.5），且 $\max_j \|E g_j\|_2$ 可高概率圈定 $\|E\|_2$。绝对不可把原训练草图 $\Omega$ 的列当作误差检验向量——因为按定义 $(I - Q Q^T)A\Omega \equiv 0$，复用训练草图将永远谎报“零误差”！
+> 定理 4.3 给出的是期望误差界，单次随机运行仍需轻量级的**后验误差验证**。令残差 $E := A - Q Q^T A$，抽取少量与 $\Omega$ *独立*的标准高斯测试向量 $g_1,\dots,g_r\sim\mathcal{N}(0, I_n)$，则 $\frac{1}{r}\sum_{j=1}^r \|E g_j\|_2^2$ 是 $\|E\|_F^2$ 的无偏估计（详见习题 4.5），且 $\max_j \|E g_j\|_2$ 可高概率圈定 $\|E\|_2$。绝对不可把原训练草图 $\Omega$ 的列当作误差检验向量——因为按定义 $(I - Q Q^T)A\Omega \equiv 0$，复用训练草图将永远谎报“零误差”！
 
 ## 4.3 高阶张量分解：CP、Tucker/HOSVD 与 TT-SVD
 
@@ -314,9 +307,8 @@ $$
 > 4. **张量列车（Tensor Train，TT）格式**：将每个元素表示为 $d$ 个参数化矩阵的连乘积
 >
 > $$
->
->     \mathcal{X}(i_1, i_2, \dots, i_d)
->     = G_1(i_1)\, G_2(i_2)\cdots G_d(i_d),
+> \mathcal{X}(i_1, i_2, \dots, i_d)
+>     = G_1(i_1)\, G_2(i_2)\cdots G_d(i_d), \tag{4.8}
 > $$
 >
 >   其中每个 $G_k(i_k)\in{\mathbb{R}}^{r_{k-1}\times r_k}$ 是三阶核心张量 $\mathcal{G}_k\in{\mathbb{R}}^{r_{k-1}\times n_k\times r_k}$ 的第 $i_k$ 张切片，边界**内部秩**固定为 $r_0 = r_d = 1$。只要内部 TT-秩 $r_k\le r$，总存储仅为 $\sum_{k=1}^d r_{k-1} n_k r_k = O(d n r^2)$，同时具备线性维数扩展性与基于 SVD 的严格代数稳定性！
@@ -327,10 +319,9 @@ $$
 > 设 $\mathcal{X}\in{\mathbb{R}}^{n_1\times\cdots\times n_d}$，对每个模态 $k=1,\dots,d$ 取模-$k$ 展开 $X_{(k)}$ 的前 $r_k$ 个左奇异向量组成正交因子 $U_k\in{\mathbb{R}}^{n_k\times r_k}$，令正交投影 $P_k := U_k U_k^T$。则截断 HOSVD 逼近 $\widehat{\mathcal{X}}_{\mathrm{HO}} := \mathcal{X}\times_1 P_1 \times_2 \cdots \times_d P_d$ 满足
 >
 > $$
->
->   \|\mathcal{X} - \widehat{\mathcal{X}}_{\mathrm{HO}}\|_F^2
+> \|\mathcal{X} - \widehat{\mathcal{X}}_{\mathrm{HO}}\|_F^2
 >   \le \sum_{k=1}^{d} \sum_{j > r_k} \sigma_j(X_{(k)})^2
->   \le d\,\min_{\operatorname{rank}(B_{(k)})\le r_k}\,\|\mathcal{X} - \mathcal{B}\|_F^2.
+>   \le d\,\min_{\operatorname{rank}(B_{(k)})\le r_k}\,\|\mathcal{X} - \mathcal{B}\|_F^2. \tag{4.9}
 > $$
 
 **证明.** 将残差按模态逐个展开为伸缩和：
@@ -352,21 +343,20 @@ $$
   = \sum_{k=1}^{d} \sum_{j > r_k} \sigma_j(X_{(k)})^2.
 $$
 
-最后，对任意满足多元秩不超过 $(r_1,\dots,r_d)$ 的候选张量 $\mathcal{B}$，其模-$k$ 展开秩不超过 $r_k$，由第 2 章 Eckart–Young–Mirsky 定理有 $\sum_{j>r_k}\sigma_j(X_{(k)})^2 \le \|X_{(k)}-B_{(k)}\|_F^2 = \|\mathcal{X}-\mathcal{B}\|_F^2$，对 $k=1,\dots,d$ 求和即证 (命题 4.12)。 $\blacksquare$
+最后，对任意满足多元秩不超过 $(r_1,\dots,r_d)$ 的候选张量 $\mathcal{B}$，其模-$k$ 展开秩不超过 $r_k$，由第 2 章 Eckart–Young–Mirsky 定理有 $\sum_{j>r_k}\sigma_j(X_{(k)})^2 \le \|X_{(k)}-B_{(k)}\|_F^2 = \|\mathcal{X}-\mathcal{B}\|_F^2$，对 $k=1,\dots,d$ 求和即证 (4.9)。 $\blacksquare$
 
 下面完整证明 TT-SVD 算法的存在性与逐模态截断误差界——它把高阶张量的非凸逼近问题转化为 $d-1$ 次标准矩阵 SVD，且误差按勾股平方精确累加！
 
 > [!IMPORTANT] 定理 4.13（TT-SVD 算法与逐模态截断误差界）
 > 设 $\mathcal{X}\in{\mathbb{R}}^{n_1\times\cdots\times n_d}$。
 >
-> 1. **精确存在性**：存在精确 TT 表示 (定义 4.11)，其内部秩满足 $r_k \le \operatorname{rank}(X^{\langle k\rangle})$（$k=1,\dots,d-1$）。
+> 1. **精确存在性**：存在精确 TT 表示 (4.8)，其内部秩满足 $r_k \le \operatorname{rank}(X^{\langle k\rangle})$（$k=1,\dots,d-1$）。
 > 2. **TT-SVD 逐模态截断误差界**：执行 **TT-SVD 算法**——置 $C_1 := \mathcal{X}, r_0 := 1$；对 $k=1,\dots,d-1$，将剩余张量 $C_k$ 重排为矩阵 $M_k\in{\mathbb{R}}^{(r_{k-1} n_k)\times(n_{k+1}\cdots n_d)}$，对其作截断 SVD 分解 $M_k = U_k \Sigma_k V_k^T + E_k$（保留秩 $r_k$，截断误差 $\|E_k\|_F \le \varepsilon_k$），将 $U_k\in{\mathbb{R}}^{(r_{k-1}n_k)\times r_k}$ 重排为第 $k$ 个核心 $\mathcal{G}_k\in{\mathbb{R}}^{r_{k-1}\times n_k\times r_k}$，并传递 $C_{k+1} := \Sigma_k V_k^T$；最终置 $\mathcal{G}_d := C_d$。则所得 TT 张量 $\widehat{\mathcal{X}}$ 精确满足
 >
 > $$
->
->     \|\mathcal{X} - \widehat{\mathcal{X}}\|_F
+> \|\mathcal{X} - \widehat{\mathcal{X}}\|_F
 >     = \sqrt{\sum_{k=1}^{d-1} \|E_k\|_F^2}
->     \le \sqrt{\sum_{k=1}^{d-1} \varepsilon_k^2}.
+>     \le \sqrt{\sum_{k=1}^{d-1} \varepsilon_k^2}. \tag{4.10}
 > $$
 >
 >   特别地，若为达到总相对精度 $\delta$，在每个切口取截断阈值 $\varepsilon_k = \frac{\delta}{\sqrt{d-1}}\|\mathcal{X}\|_F$，则必有 $\|\mathcal{X} - \widehat{\mathcal{X}}\|_F \le \delta\|\mathcal{X}\|_F$；且在给定 TT-秩 $(r_1,\dots,r_{d-1})$ 下，TT-SVD 相对最优 TT 逼近 $\mathcal{X}_{\mathrm{best}}$ 满足准最优界 $\|\mathcal{X}-\widehat{\mathcal{X}}\|_F \le \sqrt{d-1}\,\|\mathcal{X}-\mathcal{X}_{\mathrm{best}}\|_F$。
@@ -391,7 +381,7 @@ $$
   = \|C_2 - \widehat{C}_2\|_F^2 + \|E_1\|_F^2.
 $$
 
-对 $(d-1)$ 阶张量 $C_2$ 应用归纳假设得 $\|C_2 - \widehat{C}_2\|_F^2 = \sum_{k=2}^{d-1} \|E_k\|_F^2$，代入上式立证精确误差恒等式 (定理 4.13)！
+对 $(d-1)$ 阶张量 $C_2$ 应用归纳假设得 $\|C_2 - \widehat{C}_2\|_F^2 = \sum_{k=2}^{d-1} \|E_k\|_F^2$，代入上式立证精确误差恒等式 (4.10)！
 
 最后证明准最优界。注意到 $M_k$ 由 $X^{\langle k\rangle}$ 左乘若干列正交矩阵（形如 $(I_{n_k}\otimes U_{k-1}^T)\cdots$）得到，而左乘正交投影永不增大矩阵的任意奇异值：$\sigma_j(M_k)\le \sigma_j(X^{\langle k\rangle})$。因此第 $k$ 步保留秩 $r_k$ 的截断尾能量满足
 
@@ -416,12 +406,12 @@ $$
   取首核心 $G_1(i_1) = e_1^T R(x_{i_1})\in{\mathbb{R}}^{1\times 2}$、中间核心 $G_k(i_k) = R(x_{i_k})\in{\mathbb{R}}^{2\times 2}$、末核心 $G_d(i_d) = R(x_{i_d}) e_1\in{\mathbb{R}}^{2\times 1}$，全部内部秩严格等于 $2$，总存储仅 $4(d-2)n + 4n \le 4dn$ 个实数——即便 $d=100$ 也可毫秒级精确计算！
 2. **指标排序决定切口秩**：对 $4$ 阶二元指示张量 $\mathcal{X}_{i,j,k,l} := \delta_{ik}\delta_{jl}$（$i,j,k,l\in\{0,1\}$），按 $(i,j,k,l)$ 排列时中间切口 $X^{\langle 2\rangle}$ 恰为 $4\times 4$ 单位阵 $I_4$，内部秩被迫达到 $4$；若重排指标顺序为 $(i,k,j,l)$，将强相关指标紧邻放置，中间切口退化为向量 $(1,0,0,1)^T$ 与自身的外积，中间内部秩瞬间降至 $1$！这揭示了张量网络排布中“局部化强相关性”的设计准则。
 
-表例 4.14 汇总了三类核心张量分解的存储缩放与数学稳定性。
+表 4.1 汇总了三类核心张量分解的存储缩放与数学稳定性。
 
 
 
 
-**表：三类高阶张量分解（$d$ 阶，各模尺寸 $n$，秩参数 $r$）的结构与稳定性对比**
+**表 4.1：三类高阶张量分解（$d$ 阶，各模尺寸 $n$，秩参数 $r$）的结构与稳定性对比**
 
 
 | 分解格式 | 存储复杂度 | 构造与稳定性 | 维数扩展性与局限 |
@@ -568,7 +558,7 @@ TT-SVD 5D (6^5=7776): ranks=[5, 5, 5, 5]
 >
 > 1. **代数与概率接口**：第 4.3 节的张量模态积、CP 与张量列车是卷三·第 1 章多重线性空间与张量积的算法化落地；第 4.1 节的遗忘子空间嵌入与随机草图浓度界，将在第 15 章高维概率中由 Johnson–Lindenstrauss 引理与矩阵 Bernstein 不等式给出严格非渐近尾概率证明。
 > 2. **数值线代与快速算子接口**：定理 4.3 直接以第 2 章 Eckart–Young–Mirsky 定理为基准，并为第 3 章层次低秩矩阵（$\mathcal{H}$-矩阵）的远场非对角块提供无需解析展开的黑盒低秩压缩算法。
-> 3. **统计学习与深度学习接口**：第 4.2 节的 Nyström 逼近与脊杠杆分数采样是第 18 章大规模核回归与高斯过程加速的核心引擎，而低秩投影与张量列车分解广泛用于第 20 章大规模神经网络权重压缩、低秩微调与高维偏微分方程求解。
+> 3. **统计学习与深度学习接口**：第 4.2 节的 Nyström 逼近与脊杠杆分数采样是第 6 章大规模核岭回归与第 10 章高斯过程加速的核心引擎，而低秩投影与张量列车分解广泛用于第 20 章大规模神经网络权重压缩、低秩微调与高维偏微分方程求解。
 
 ## 本章习题
 

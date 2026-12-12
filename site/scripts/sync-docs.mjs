@@ -334,21 +334,26 @@ function loadCatalog() {
 let crossLinks = 0
 function linkReferences(text) {
   // 调用时公式和代码已经暂存。跳过现有链接，保留引用中的原始章号和标点。
-  return text.replace(/\[[^\]\n]+\]\([^)]+\)|(?:第([一二三四五六])卷|卷([一二三四五六]))[·\t ]*(?:第\s*(\d+(?:[–、—-]\d+)*)\s*章|Ch\.\s*(\d+(?:[–、—-]\d+)*))/g,
-    (label, a, b, chinese, english) => {
-      if (!a && !b) return label
-      const key = 'vol' + ('一二三四五六'.indexOf(a || b) + 1)
-      const nums = chinese || english
-      const attach = (name, n) => {
-        const chapter = chapters.get(`${key}/${n}`)
-        if (!chapter) throw new Error(`未找到跨卷引用 ${label}`)
-        crossLinks++
-        return `[${name}](${chapter.link})`
-      }
-      return /^\d+$/.test(nums)
-        ? attach(label, nums)
-        : label.replace(nums, nums.replace(/\d+/g, (n) => attach(n, n)))
-    })
+  const re = /\[[^\]\n]+\]\([^)]+\)|(?:第([一二三四五六])卷|卷([一二三四五六]))[·\t ]*(?:第\s*(\d+(?:\s*(?:[–、,，/—–-]|[与和及]\s*第)\s*\d+)*)\s*章|第\s*(\d+)\.\d+(?:\.\d+)*\s*小?节|Ch\.\s*(\d+(?:\.\d+)?(?:\s*[–、,，/—–-]\s*\d+(?:\.\d+)?)*)|(?:定理|引理|命题|推论|定义|例|注|习题)\s*(\d+)\.\d+)/g
+  return text.replace(re, (label, a, b, cnCh, cnSec, english, envCh) => {
+    if (!a && !b) return label
+    const key = 'vol' + ('一二三四五六'.indexOf(a || b) + 1)
+    const attach = (name, n) => {
+      const chapter = chapters.get(`${key}/${Number(n)}`)
+      if (!chapter) throw new Error(`未找到跨卷引用 ${label}`)
+      crossLinks++
+      return `[${name}](${chapter.link})`
+    }
+    if (cnSec) return attach(label, cnSec)
+    if (envCh) return attach(label, envCh)
+    const nums = cnCh || english
+    if (/^\d+(?:\.\d+)?$/.test(nums)) {
+      return attach(label, nums.split('.')[0])
+    }
+    const idx = label.indexOf(nums)
+    const linked = nums.replace(/\d+(?:\.\d+)?/g, (tok) => attach(tok, tok.split('.')[0]))
+    return label.slice(0, idx) + linked + label.slice(idx + nums.length)
+  })
 }
 
 function volumeIndex(vol, raw) {

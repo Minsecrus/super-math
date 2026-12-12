@@ -76,9 +76,8 @@ $$
 > 进一步，对 $n\ge 2$ 及每个 $n$-胞腔 $e^n_\alpha$，有**胞腔边缘公式**：
 >
 > $$
->
->   d_n(e^n_\alpha)=\sum_\beta d_{\alpha\beta}\, e^{n-1}_\beta,
->   \qquad d_{\alpha\beta}=\deg\bigl(S^{n-1}_\alpha\xrightarrow{\varphi_\alpha} X^{n-1}\xrightarrow{q_\beta} S^{n-1}_\beta\bigr),
+> d_n(e^n_\alpha)=\sum_\beta d_{\alpha\beta}\, e^{n-1}_\beta,
+>   \qquad d_{\alpha\beta}=\deg\bigl(S^{n-1}_\alpha\xrightarrow{\varphi_\alpha} X^{n-1}\xrightarrow{q_\beta} S^{n-1}_\beta\bigr), \tag{10.1}
 > $$
 >
 > 其中 $q_\beta$ 将 $X^{n-1}\setminus e^{n-1}_\beta$ 压成一点并将 $\overline{e^{n-1}_\beta}/\partial e^{n-1}_\beta$ 视为 $S^{n-1}_\beta$。
@@ -145,9 +144,8 @@ $$
 > 1. **Hopf 迹公式**：设 $(C_*,d)$ 是有限长有限维 ${\mathbb{Q}}$-链复形，$\phi_\#:C_*\to C_*$ 是链映射，则
 >
 > $$
->
->     \sum_{k}(-1)^k \operatorname{tr}\bigl(\phi_\#|_{C_k}\bigr)
->     =\sum_{k}(-1)^k \operatorname{tr}\bigl(\phi_*|_{H_k(C_*)}\bigr).
+> \sum_{k}(-1)^k \operatorname{tr}\bigl(\phi_\#|_{C_k}\bigr)
+>     =\sum_{k}(-1)^k \operatorname{tr}\bigl(\phi_*|_{H_k(C_*)}\bigr). \tag{10.2}
 > $$
 > 2. **Lefschetz 不动点定理**：设 $X$ 是有限单纯复形（或其收缩核），$f:X\to X$ 为连续映射。定义**Lefschetz 数**
 >
@@ -164,7 +162,7 @@ $$
   \operatorname{tr}(\phi_\#|_{Z_k})=\operatorname{tr}(\phi_\#|_{B_k})+\operatorname{tr}(\phi_*|_{H_k}).
 $$
 
-合并后乘以 $(-1)^k$ 并对全部 $k$ 求和，含 $\operatorname{tr}(\phi_\#|_{B_k})$ 的项相邻伸缩完全抵消（有限长），即得 (定理 10.5)。
+合并后乘以 $(-1)^k$ 并对全部 $k$ 求和，含 $\operatorname{tr}(\phi_\#|_{B_k})$ 的项相邻伸缩完全抵消（有限长），即得 (10.2)。
 
 (2) 只需证有限单纯复形 $K$ 的情形（对收缩核 $r:K\to X$，$L(f)=L(i\circ f\circ r)$，若 $i(f(r(x)))=x$ 则 $x\in X$ 且 $f(x)=x$）。反设对一切 $x\in|K|$ 均有 $f(x)\ne x$。因 $|K|$ 紧致，赋予欧氏度量后有 $\varepsilon=\inf_{x\in|K|}d(x,f(x))>0$。对 $K$ 作充分多次重心重分得单纯复形 $K'$，使其网格直径 $\operatorname{mesh}(K')<\varepsilon/3$；由连续映射的单纯逼近定理，存在 $K'$ 的进一步重分 $K''$ 及单纯映射 $g:K''\to K'$ 满足 $g\simeq f$ 且对一切 $x\in|K|$，$g(x)$ 与 $f(x)$ 落在 $K'$ 的同一闭单纯形中，从而 $d(g(x),f(x))<\varepsilon/3$。
 
@@ -174,7 +172,7 @@ $$
 d(y,g(x))\ge d(x,f(x))-d(x,y)-d(f(x),g(x))>\varepsilon-\tfrac{\varepsilon}{3}-\tfrac{\varepsilon}{3}=\tfrac{\varepsilon}{3}>0.
 $$
 
-因而 $\sigma\cap g(\sigma)=\emptyset$！现在考察链复形 $C_*(K'';{\mathbb{Q}})$ 上的复合链映射 $\phi_\#=s_\#\circ g_\#$，其中 $s_\#:C_*(K';{\mathbb{Q}})\to C_*(K'';{\mathbb{Q}})$ 为重分链映射（将 $K'$ 中每个单纯形映为其所含 $K''$-子单纯形的带符号和，在同调上诱导恒同）。对任意基元 $\sigma\in K''$，由于 $g(\sigma)$ 与 $\sigma$ 不相交，$s_\#(g_\#(\sigma))$ 的支撑完全落在 $g(\sigma)$ 内，故其展开式中 $\sigma$ 的系数必为 $0$！于是对每一维 $k$，矩阵 $\phi_\#|_{C_k(K'';{\mathbb{Q}})}$ 的主对角元全为零，即 $\operatorname{tr}(\phi_\#|_{C_k})=0$。由 Hopf 迹公式 (定理 10.5) 得
+因而 $\sigma\cap g(\sigma)=\emptyset$！现在考察链复形 $C_*(K'';{\mathbb{Q}})$ 上的复合链映射 $\phi_\#=s_\#\circ g_\#$，其中 $s_\#:C_*(K';{\mathbb{Q}})\to C_*(K'';{\mathbb{Q}})$ 为重分链映射（将 $K'$ 中每个单纯形映为其所含 $K''$-子单纯形的带符号和，在同调上诱导恒同）。对任意基元 $\sigma\in K''$，由于 $g(\sigma)$ 与 $\sigma$ 不相交，$s_\#(g_\#(\sigma))$ 的支撑完全落在 $g(\sigma)$ 内，故其展开式中 $\sigma$ 的系数必为 $0$！于是对每一维 $k$，矩阵 $\phi_\#|_{C_k(K'';{\mathbb{Q}})}$ 的主对角元全为零，即 $\operatorname{tr}(\phi_\#|_{C_k})=0$。由 Hopf 迹公式 (10.2) 得
 
 $$
 L(f)=L(g)=\sum_k(-1)^k\operatorname{tr}\bigl(\phi_*|_{H_k(K'';{\mathbb{Q}})}\bigr)=\sum_k(-1)^k\operatorname{tr}\bigl(\phi_\#|_{C_k}\bigr)=0,
@@ -188,30 +186,28 @@ $$
 
 对空间 $X$ 与阿贝尔群 $G$，将奇异链复形 $(C_*(X),\partial)$ 施加反变函子 $\operatorname{Hom}_{\mathbb{Z}}(-,G)$，得到**奇异上链复形** $C^n(X;G)=\operatorname{Hom}_{\mathbb{Z}}(C_n(X),G)$，上边缘算子 $\delta^n:C^n(X;G)\to C^{n+1}(X;G)$ 定义为 $(\delta^n\varphi)(\sigma)=\varphi(\partial_{n+1}\sigma)$。显然 $\delta^{n+1}\circ\delta^n=0$，其上同调群记作 $H^n(X;G)=\operatorname{ker}\delta^n/\operatorname{im}\delta^{n-1}$，给出反变函子 $H^n(-;G):{\mathbf{Top}}^{\mathrm{op}}\to{\mathbf{Ab}}$。相对上链 $C^n(X,A;G)$ 定义为在 $C_n(A)$ 上为零的上链，给出 $H^n(X,A;G)$ 与空间对长正合列、切除与 Mayer–Vietoris 性质。
 
-上同调群与同调群之间的精确关系由万有系数定理给出（调用卷三·第 5 章的导出函子 $\operatorname{Ext}^1_{\mathbb{Z}}$ 与 $\operatorname{Tor}_1^{\mathbb{Z}}$）。
+上同调群与同调群之间的精确关系由万有系数定理给出，它是卷三·第 5 章（定理 5.35）中一般主理想整环（PID）上链复形万有系数定理在 $R={\mathbb{Z}}$ 与奇异链复形上的特化（导出函子 $\operatorname{Ext}^1_{\mathbb{Z}}$ 与 $\operatorname{Tor}_1^{\mathbb{Z}}$ 亦见卷三·第 5 章）。
 
 > [!IMPORTANT] 定理 10.6（万有系数定理（UCT））
 > 对任意拓扑空间 $X$（或空间对）与阿贝尔群 $G$，存在自然短正合列
 >
 > $$
->
->   0\longrightarrow \operatorname{Ext}^1_{\mathbb{Z}}\bigl(H_{n-1}(X),G\bigr)
+> 0\longrightarrow \operatorname{Ext}^1_{\mathbb{Z}}\bigl(H_{n-1}(X),G\bigr)
 >   \longrightarrow H^n(X;G)
 >   \xrightarrow{\;h\;} \operatorname{Hom}_{\mathbb{Z}}\bigl(H_n(X),G\bigr)
->   \longrightarrow 0,
+>   \longrightarrow 0, \tag{10.3}
 > $$
 >
 > 其中求值同态 $h([\varphi])([\sigma])=\varphi(\sigma)$。该短正合列分裂（但分裂不自然）。对同调亦有分裂自然短正合列
 >
 > $$
->
->   0\longrightarrow H_n(X)\otimes_{\mathbb{Z}} G
+> 0\longrightarrow H_n(X)\otimes_{\mathbb{Z}} G
 >   \longrightarrow H_n(X;G)
 >   \longrightarrow \operatorname{Tor}_1^{\mathbb{Z}}\bigl(H_{n-1}(X),G\bigr)
->   \longrightarrow 0.
+>   \longrightarrow 0. \tag{10.4}
 > $$
 
-**证明.** 仅证上同调版本 (定理 10.6)（同调版本将 $\operatorname{Hom}_{\mathbb{Z}}(-,G)$ 换为 $-\otimes_{\mathbb{Z}} G$ 即可完全平行证出）。记 $Z_n=\operatorname{ker}\partial_n, B_n=\operatorname{im}\partial_{n+1}\subseteq C_n(X)$。因为 $C_n(X)$ 自由阿贝尔且 ${\mathbb{Z}}$ 为主理想整环，子群 $Z_n$ 与 $B_{n-1}$ 均自由阿贝尔。故短正合列 $0\to Z_n\xrightarrow{i_n} C_n\xrightarrow{\partial_n} B_{n-1}\to 0$ 存在分裂映射 $p_n:C_n\to Z_n$（$p_n\circ i_n=\mathrm{id}_{Z_n}$）。
+**证明.** 仅证上同调版本 (10.3)（同调版本将 $\operatorname{Hom}_{\mathbb{Z}}(-,G)$ 换为 $-\otimes_{\mathbb{Z}} G$ 即可完全平行证出）。记 $Z_n=\operatorname{ker}\partial_n, B_n=\operatorname{im}\partial_{n+1}\subseteq C_n(X)$。因为 $C_n(X)$ 自由阿贝尔且 ${\mathbb{Z}}$ 为主理想整环，子群 $Z_n$ 与 $B_{n-1}$ 均自由阿贝尔。故短正合列 $0\to Z_n\xrightarrow{i_n} C_n\xrightarrow{\partial_n} B_{n-1}\to 0$ 存在分裂映射 $p_n:C_n\to Z_n$（$p_n\circ i_n=\mathrm{id}_{Z_n}$）。
 
 施加 $\operatorname{Hom}_{\mathbb{Z}}(-,G)$ 得分裂短正合链复形列（视 $Z_*,B_{*-1}$ 为零微分的链复形）
 
@@ -231,9 +227,9 @@ $$
 0\to\operatorname{Hom}(H_k(X),G)\to\operatorname{Hom}(Z_k,G)\xrightarrow{j_k^*}\operatorname{Hom}(B_k,G)\to\operatorname{Ext}^1_{\mathbb{Z}}(H_k(X),G)\to 0.
 $$
 
-因此 $\operatorname{ker}(j_n^*)\cong\operatorname{Hom}(H_n(X),G)$ 而 $\operatorname{coker}(j_{n-1}^*)\cong\operatorname{Ext}^1_{\mathbb{Z}}(H_{n-1}(X),G)$，即得 (定理 10.6)。最后，分裂映射 $p_n:C_n\to Z_n$ 将每个 $\psi\in\operatorname{Hom}(H_n(X),G)\subseteq\operatorname{Hom}(Z_n,G)$ 拉回为上循环 $p_n^*\psi\in C^n(X;G)$（因 $p_n\circ\partial_{n+1}=j_n\circ\partial_{n+1}$ 而 $\psi|_{B_n}=0$），给出 $h$ 的右逆，故序列分裂。 $\blacksquare$
+因此 $\operatorname{ker}(j_n^*)\cong\operatorname{Hom}(H_n(X),G)$ 而 $\operatorname{coker}(j_{n-1}^*)\cong\operatorname{Ext}^1_{\mathbb{Z}}(H_{n-1}(X),G)$，即得 (10.3)。最后，分裂映射 $p_n:C_n\to Z_n$ 将每个 $\psi\in\operatorname{Hom}(H_n(X),G)\subseteq\operatorname{Hom}(Z_n,G)$ 拉回为上循环 $p_n^*\psi\in C^n(X;G)$（因 $p_n\circ\partial_{n+1}=j_n\circ\partial_{n+1}$ 而 $\psi|_{B_n}=0$），给出 $h$ 的右逆，故序列分裂。 $\blacksquare$
 
-对于有限生成同调群 $H_k(X)\cong F_k\oplus T_k$（$F_k$ 自由、$T_k$ 有限挠），因 $\operatorname{Ext}^1_{\mathbb{Z}}({\mathbb{Z}},{\mathbb{Z}})=0$ 且 $\operatorname{Ext}^1_{\mathbb{Z}}({\mathbb{Z}}/m,{\mathbb{Z}})\cong{\mathbb{Z}}/m$，当 $G={\mathbb{Z}}$ 时 (定理 10.6) 揭示出一条直观规律：上同调保持自由部分不动，却将同调的挠部分*上移一维*：$H^n(X;{\mathbb{Z}})\cong F_n\oplus T_{n-1}$。例如对 ${\mathbb{RP}}^2$，$H_*({\mathbb{RP}}^2;{\mathbb{Z}})=({\mathbb{Z}},{\mathbb{Z}}/2,0)$，立即给出 $H^*({\mathbb{RP}}^2;{\mathbb{Z}})=({\mathbb{Z}},0,{\mathbb{Z}}/2)$。
+对于有限生成同调群 $H_k(X)\cong F_k\oplus T_k$（$F_k$ 自由、$T_k$ 有限挠），因 $\operatorname{Ext}^1_{\mathbb{Z}}({\mathbb{Z}},{\mathbb{Z}})=0$ 且 $\operatorname{Ext}^1_{\mathbb{Z}}({\mathbb{Z}}/m,{\mathbb{Z}})\cong{\mathbb{Z}}/m$，当 $G={\mathbb{Z}}$ 时 (10.3) 揭示出一条直观规律：上同调保持自由部分不动，却将同调的挠部分*上移一维*：$H^n(X;{\mathbb{Z}})\cong F_n\oplus T_{n-1}$。例如对 ${\mathbb{RP}}^2$，$H_*({\mathbb{RP}}^2;{\mathbb{Z}})=({\mathbb{Z}},{\mathbb{Z}}/2,0)$，立即给出 $H^*({\mathbb{RP}}^2;{\mathbb{Z}})=({\mathbb{Z}},0,{\mathbb{Z}}/2)$。
 
 上同调超越同调的核心新结构是定义在交换幺环 $R$ 系数上的**杯积**（cup product）。
 
@@ -241,8 +237,7 @@ $$
 > 设 $R$ 为交换幺环。对上链 $\varphi\in C^p(X;R)$ 与 $\psi\in C^q(X;R)$，定义 $\varphi\smile\psi\in C^{p+q}(X;R)$ 为
 >
 > $$
->
->   (\varphi\smile\psi)(\sigma)=\varphi\bigl(\sigma\big|_{[v_0,\dots,v_p]}\bigr)\,\psi\bigl(\sigma\big|_{[v_p,\dots,v_{p+q}]}\bigr),
+> (\varphi\smile\psi)(\sigma)=\varphi\bigl(\sigma\big|_{[v_0,\dots,v_p]}\bigr)\,\psi\bigl(\sigma\big|_{[v_p,\dots,v_{p+q}]}\bigr), \tag{10.5}
 > $$
 >
 > 其中 $\sigma:\Delta^{p+q}\to X$ 为任意奇异 $(p+q)$-单纯形。
@@ -299,8 +294,7 @@ $$
 > 设 $R$ 为交换幺环，投影 $p_1:X\times Y\to X, p_2:X\times Y\to Y$ 定义外部叉积 $\times:H^p(X;R)\times H^q(Y;R)\to H^{p+q}(X\times Y;R)$，$a\times b=p_1^*(a)\smile p_2^*(b)$。若 $X,Y$ 为 CW 复形（或一般拓扑空间）且对每个 $k$，$H^k(Y;R)$ 为有限生成自由 $R$-模（特别地 $R$ 为域且各 $H^k(Y;R)$ 有限维），则叉积诱导分次 $R$-代数同构
 >
 > $$
->
->   \times: H^*(X;R)\otimes_R H^*(Y;R)\xrightarrow{\;\sim\;} H^*(X\times Y;R),
+> \times: H^*(X;R)\otimes_R H^*(Y;R)\xrightarrow{\;\sim\;} H^*(X\times Y;R), \tag{10.6}
 > $$
 >
 > 其中张量积代数乘法为 $(a\otimes b)\cdot(c\otimes d)=(-1)^{|b||c|}(a\smile c)\otimes(b\smile d)$。一般地，对主理想整环 $R$ 与有限型空间，存在含 $\bigoplus_{p+q=n+1}\operatorname{Tor}_1^R(H^p(X;R),H^q(Y;R))$ 为商项的 $H^n(X\times Y;R)$ 分裂短正合列。
@@ -320,7 +314,7 @@ $$ $\blacksquare$
 > [!WARNING] UCT 分裂的非自然性与非循环空间的盲区
 > 使用万有系数定理与同调群时须谨防两个常见陷阱：
 >
-> 1. **UCT 短正合列虽分裂，但分裂不自然**：考虑商映射 $q:{\mathbb{RP}}^2\to {\mathbb{RP}}^2/{\mathbb{RP}}^1\cong S^2$。在 $2$ 维整系数上同调上，$H^2(S^2;{\mathbb{Z}})\cong{\mathbb{Z}}$ 而 $H^2({\mathbb{RP}}^2;{\mathbb{Z}})\cong{\mathbb{Z}}/2$。通过胞腔上链可知 $q^*:H^2(S^2;{\mathbb{Z}})\to H^2({\mathbb{RP}}^2;{\mathbb{Z}})$ 是满同态 ${\mathbb{Z}}\twoheadrightarrow{\mathbb{Z}}/2$（非零！）。然而 $H_2({\mathbb{RP}}^2;{\mathbb{Z}})=0$ 且 $H_1(S^2;{\mathbb{Z}})=0$，故在 (定理 10.6) 中，$\operatorname{Hom}(H_2(q),{\mathbb{Z}})=0$ 且 $\operatorname{Ext}^1_{\mathbb{Z}}(H_1(q),{\mathbb{Z}})=0$！若 (定理 10.6) 存在自然分裂，则 $q^*$ 必等于上述两个零映射之直和即为零，矛盾。
+> 1. **UCT 短正合列虽分裂，但分裂不自然**：考虑商映射 $q:{\mathbb{RP}}^2\to {\mathbb{RP}}^2/{\mathbb{RP}}^1\cong S^2$。在 $2$ 维整系数上同调上，$H^2(S^2;{\mathbb{Z}})\cong{\mathbb{Z}}$ 而 $H^2({\mathbb{RP}}^2;{\mathbb{Z}})\cong{\mathbb{Z}}/2$。通过胞腔上链可知 $q^*:H^2(S^2;{\mathbb{Z}})\to H^2({\mathbb{RP}}^2;{\mathbb{Z}})$ 是满同态 ${\mathbb{Z}}\twoheadrightarrow{\mathbb{Z}}/2$（非零！）。然而 $H_2({\mathbb{RP}}^2;{\mathbb{Z}})=0$ 且 $H_1(S^2;{\mathbb{Z}})=0$，故在 (10.3) 中，$\operatorname{Hom}(H_2(q),{\mathbb{Z}})=0$ 且 $\operatorname{Ext}^1_{\mathbb{Z}}(H_1(q),{\mathbb{Z}})=0$！若 (10.3) 存在自然分裂，则 $q^*$ 必等于上述两个零映射之直和即为零，矛盾。
 > 2. **全零约化同调不蕴含可缩**：将两个 $2$-胞腔沿字 $a^5b^{-3}$ 与 $b^3(ab)^{-2}$ 附着到 $S^1\vee S^1$ 所得 $2$-复形 $X$，其胞腔边缘矩阵 $d_2=\bigl(\begin{smallmatrix}5&-2\\-3&1\end{smallmatrix}\bigr)$ 行列式为 $-1$，故对一切 $k$ 均有 $\tilde H_k(X;{\mathbb{Z}})=0$（无圈空间）；但其基本群 $\pi_1(X)=\langle a,b\mid a^5=b^3=(ab)^2\rangle$ 满射到正十二面体旋转群 $A_5$（实为阶 $120$ 的二元二十面体群），故 $X$ 远非可缩。
 
 ## 10.3 定向流形基本类、Poincaré 对偶与向量丛 Thom 同构
@@ -364,8 +358,7 @@ $$
 为表述 Poincaré 对偶，引入联系上同调与同调的**帽积**（cap product）：对 $\varphi\in C^k(X;R)$ 与奇异 $n$-单纯形 $\sigma:\Delta^n\to X$（$k\le n$），定义 $\varphi\frown\sigma\in C_{n-k}(X;R)$ 为
 
 $$
-
-  \varphi\frown\sigma=\varphi\bigl(\sigma\big|_{[v_{n-k},\dots,v_n]}\bigr)\,\sigma\big|_{[v_0,\dots,v_{n-k}]}.
+\varphi\frown\sigma=\varphi\bigl(\sigma\big|_{[v_{n-k},\dots,v_n]}\bigr)\,\sigma\big|_{[v_0,\dots,v_{n-k}]}. \tag{10.7}
 $$
 
 直接展开边缘运算可得
@@ -402,8 +395,7 @@ $$
 > 设 $M$ 是 $R$-定向的 $n$ 维拓扑流形。则对任意开集 $U\subseteq M$ 与一切 $k\in{\mathbb{Z}}$，映射 $D_U:H^k_c(U;R)\to H_{n-k}(U;R)$ 是同构。特别地，若 $M$ 为闭 $R$-定向 $n$-流形，基本类为 $[M]\in H_n(M;R)$，则
 >
 > $$
->
->   D_M:H^k(M;R)\xrightarrow{\;\sim\;} H_{n-k}(M;R),\qquad D_M(\alpha)=\alpha\frown[M]
+> D_M:H^k(M;R)\xrightarrow{\;\sim\;} H_{n-k}(M;R),\qquad D_M(\alpha)=\alpha\frown[M] \tag{10.8}
 > $$
 >
 > 对一切 $k\in{\mathbb{Z}}$ 均为同构。
@@ -646,7 +638,7 @@ RP2: Betti(R)=(1, 0, 0), Betti(F2)=(1, 1, 1)
 <b cup b, [T2]> = 0
 ```
 
-**结果解读**：环面 $T^2$ 无挠且可定向，实数与 $\mathbb{F}_2$ 的 Betti 数均为 $(1,2,1)$（$\chi=0$）；实射影平面 ${\mathbb{RP}}^2$ 在 ${\mathbb{R}}$ 系数下 Betti 数为 $(1,0,0)$（$H_1={\mathbb{Z}}/2$ 被域 ${\mathbb{R}}$ 杀死，$H_2=0$ 因不可定向），切换至 $\mathbb{F}_2$ 后立即浮现 $(1,1,1)$，完美印证万有系数定理 (定理 10.6) 中 $\operatorname{Tor}_1^{\mathbb{Z}}({\mathbb{Z}}/2,{\mathbb{Z}}/2)\cong{\mathbb{Z}}/2$ 与不可定向流形 ${\mathbb{Z}}/2$-基本类的存在性。在单纯 $T^2$ 上，杯积配对满足 $\langle\alpha\smile\beta,[T^2]\rangle=-1=-\langle\beta\smile\alpha,[T^2]\rangle$ 及 $\langle\alpha\smile\alpha,[T^2]\rangle=\langle\beta\smile\beta,[T^2]\rangle=0$，精确数值印证了外代数结构 $H^*(T^2;{\mathbb{Z}})\cong\Lambda_{\mathbb{Z}}[\alpha,\beta]$ 与 Poincaré 对偶的幺模性。
+**结果解读**：环面 $T^2$ 无挠且可定向，实数与 $\mathbb{F}_2$ 的 Betti 数均为 $(1,2,1)$（$\chi=0$）；实射影平面 ${\mathbb{RP}}^2$ 在 ${\mathbb{R}}$ 系数下 Betti 数为 $(1,0,0)$（$H_1={\mathbb{Z}}/2$ 被域 ${\mathbb{R}}$ 杀死，$H_2=0$ 因不可定向），切换至 $\mathbb{F}_2$ 后立即浮现 $(1,1,1)$，完美印证万有系数定理式 (10.4) 中 $\operatorname{Tor}_1^{\mathbb{Z}}({\mathbb{Z}}/2,{\mathbb{Z}}/2)\cong{\mathbb{Z}}/2$ 与不可定向流形 ${\mathbb{Z}}/2$-基本类的存在性。在单纯 $T^2$ 上，杯积配对满足 $\langle\alpha\smile\beta,[T^2]\rangle=-1=-\langle\beta\smile\alpha,[T^2]\rangle$ 及 $\langle\alpha\smile\alpha,[T^2]\rangle=\langle\beta\smile\beta,[T^2]\rangle=0$，精确数值印证了外代数结构 $H^*(T^2;{\mathbb{Z}})\cong\Lambda_{\mathbb{Z}}[\alpha,\beta]$ 与 Poincaré 对偶的幺模性。
 
 ## 本章习题
 

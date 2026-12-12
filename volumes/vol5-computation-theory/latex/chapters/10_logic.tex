@@ -16,7 +16,7 @@
 \section{一阶语法语义、Henkin 完备性、紧致性与 L\"owenheim--Skolem 定理}\label{sec:ch10-fol}
 % ----------------------------------------------------------------------------
 
-\begin{definition}[一阶语言、结构语义与语法可推性]\label{def:ch10-fol}\idxtarget{idx:ch10-logic}\idxtarget{idx:ch10-soundness}\idxtarget{idx:ch10-first-order-completeness}
+\begin{definition}[一阶语言、结构语义与语法可推性]\label{def:ch10-fol}\idxtarget{idx:ch10-soundness}\idxtarget{idx:ch10-first-order-completeness}
 一个\term{一阶语言} $\mathcal{L}$ 由常元符号、函数符号与关系符号（附带元数）组成，逻辑联结词与量词取 $\neg,\land,\exists$ 与等号 $=$（其余联结词与 $\forall$ 作缩写）。由变元、常元与函数符号递归生成\term{项}；由原子公式 $t_1=t_2$ 及 $R(t_1,\dots,t_k)$ 经联结词与量词递归生成\term{公式}；不含自由变元的公式称为\term{句子}。
 
 一个 $\mathcal{L}$-\term{结构} $\mathcal{M}=(M,\cdot^{\mathcal{M}})$ 给出非空论域 $M$ 及各常元、函数与关系符号在 $M$ 上的解释。按 Tarski 递归定义满足关系 $\mathcal{M}\models\varphi[\alpha]$（$\alpha$ 为变元赋值）；对句子集 $\Gamma$ 与句子 $\varphi$：
@@ -59,7 +59,7 @@
 将 $\mathcal{M}$ 遗忘新常元 $C$ 限制回原语言 $\mathcal{L}$，即得满足 $\Gamma$ 的至多可数模型。最后，若 $\Gamma\models\varphi$，则 $\Gamma\cup\{\neg\varphi\}$ 无模型，由模型存在性逆否必不一致，故 $\Gamma\vdash\varphi$。
 \end{proof}
 
-\begin{corollary}[一阶紧致性与 L\"owenheim--Skolem 定理]\label{cor:ch10-compactness-ls}\idxtarget{idx:ch10-compactness-theorem}\idxtarget{idx:ch10-lowenheim-skolem}
+\begin{corollary}[一阶紧致性与 L\"owenheim--Skolem 定理]\label{cor:ch10-compactness-ls}\idxtarget{idx:ch10-compactness-theorem}\idxtarget{idx:ch10-lowenheim-skolem}\idxtarget{idx:ch10-logic}
 设 $\mathcal{L}$ 为可数一阶语言，$\Gamma$ 为 $\mathcal{L}$-句子集。
 \begin{enumerate}
   \item \textbf{紧致性定理}：$\Gamma$ 有模型当且仅当 $\Gamma$ 的每个有限子集均有模型。
@@ -222,7 +222,7 @@ Hilbert 式公理系统虽便于元定理归纳，却极不适于逆向搜索证
 欲在仅含加法与乘法的算术语言 $\mathcal{L}_A$ 中编码有限序列 $(a_0,a_1,a_2)=(2,1,3)$，取 $d:=3!=6$，令模数 $m_i:=1+(i+1)d$（$i=0,1,2$），依次得 $m_0=7, m_1=13, m_2=19$。任意 $m_i,m_j$（$i<j$）的公因子必整除 $(j-i)d$，而 $j-i\mid d$ 且 $\gcd(m_i,d)=1$，故 $m_0,m_1,m_2$ 两两互素且均严格大于各 $a_i$。由中国剩余定理，同余方程组 $c\equiv 2\pmod{7}$、$c\equiv 1\pmod{13}$、$c\equiv 3\pmod{19}$ 有最小正整数解 $c=79$（验算：$79=11\times 7+2=6\times 13+1=4\times 19+3$）。于是整条序列被精确压缩为一对自然数 $(79,6)$，解码关系 $\beta(c,d,i)=a$ 只需一阶公式 $\exists q\,(c = q\cdot(1+(i+1)d)+a \land a < 1+(i+1)d)$ 即可定义，完全无需引入指数运算符号。
 \end{example}
 
-不完备定理、Tarski 真理不可定义与 L\"ob 定理共用同一枚万能钥匙——允许算术句子谈论自身编码的对角引理。
+不完备定理、Tarski 真理不可定义与 L\"ob 定理共用同一枚万能钥匙——允许算术句子谈论自身编码的对角引理（其范畴论统一抽象即卷一·第~9 章的 Lawvere 不动点定理）。
 
 \begin{lemma}[对角引理（Carnap--G\"odel 不动点引理）]\label{lem:ch10-diagonal}\idxtarget{idx:ch10-diagonal-lemma}
 设 $T$ 为扩张 Robinson $Q$ 的一阶理论。对任意含单个自由变元的 $\mathcal{L}_A$-公式 $\psi(x)$，存在 $\mathcal{L}_A$-句子 $\theta$ 使得
@@ -514,7 +514,7 @@ EUF-SAT: lemmas=1 classes=6
 本章把数理逻辑的四大核心支柱与全套六卷的知识图谱紧密扣合：
 \begin{enumerate}
   \item \textbf{范畴与代数接口}：卷一·第~9 章的 Lawvere 不动点定理用笛卡尔闭范畴中的点满射统一概括了 Cantor 对角论证、引理~\ref{lem:ch10-diagonal} 的算术对角引理与停机不可判定性；实闭域量词消去则是卷三·第~19 章半代数几何的逻辑表达。
-  \item \textbf{算法与复杂度接口}：\texttt{DPLL(T)} 求解器把第~11 章 $\cNP$-完全的布尔 SAT 搜索与第~7 章最短路负环检测、并查集等价类合体，是现代软件验证与形式化定理证明（如卷三所用的证明助手内核）的核心基础设施。
+  \item \textbf{算法与复杂度接口}：\texttt{DPLL(T)} 求解器把第~12 章 $\cNP$-完全的布尔 SAT 搜索与第~7 章最短路负环检测、并查集等价类合体，是现代软件验证与形式化定理证明（如卷三·第~20 章证明助手内核）的核心基础设施。
   \item \textbf{可计算性接口}：Robinson $Q$ 中递归函数的可表示性与第~11 章图灵机通用模拟互为双生表述；G\"odel--Rosser 不完备定理与第~11 章的停机问题不可判定性共同界定了机械形式推理的绝对边界。
 \end{enumerate}
 \end{masterbox}

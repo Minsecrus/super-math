@@ -47,15 +47,14 @@ $$
 > 2. 设 $B_0=a_0^{-1}$，按牛顿迭代递推定义多项式序列
 >
 > $$
->
->     B_{k+1}(z) \equiv B_k(z)\bigl(2 - A(z)B_k(z)\bigr) \pmod{z^{2^{k+1}}}, \qquad k\ge 0.
+> B_{k+1}(z) \equiv B_k(z)\bigl(2 - A(z)B_k(z)\bigr) \pmod{z^{2^{k+1}}}, \qquad k\ge 0. \tag{1.1}
 > $$
 >
 >   则对一切 $k\ge 0$ 均有 $A(z)B_k(z)\equiv 1\pmod{z^{2^k}}$，即每步迭代将精确系数长度加倍。
 
 **证明.** (1) 若 $AB=1$，比较常数项得 $a_0 b_0 = 1$，故 $a_0\in R^\times$。反之，若 $a_0\in R^\times$，则 $A = a_0(1 - U)$，其中 $U = 1 - a_0^{-1}A$ 满足 $U(0)=0$。于是 $\{U^k\}_{k\ge 0}$ 局部有限，令 $B = a_0^{-1}\sum_{k\ge 0} U^k\in R[[z]]$，直接展开即得 $AB = (1-U)\sum_{k\ge 0} U^k = 1$。展开 $[z^n](AB)=0$（$n\ge 1$）立得 $b_n$ 的唯一递推式。
 
-(2) 对 $k$ 归纳。当 $k=0$ 时，$AB_0 = a_0 a_0^{-1} + O(z)\equiv 1\pmod{z}$。设 $AB_k \equiv 1\pmod{z^{2^k}}$，记 $E_k := 1 - AB_k$，则 $z^{2^k}\mid E_k$，从而 $z^{2^{k+1}}\mid E_k^2$。由 (命题 1.2) 有
+(2) 对 $k$ 归纳。当 $k=0$ 时，$AB_0 = a_0 a_0^{-1} + O(z)\equiv 1\pmod{z}$。设 $AB_k \equiv 1\pmod{z^{2^k}}$，记 $E_k := 1 - AB_k$，则 $z^{2^k}\mid E_k$，从而 $z^{2^{k+1}}\mid E_k^2$。由 (1.1) 有
 
 $$
 1 - A B_{k+1} \equiv 1 - AB_k(2 - AB_k) = (1 - AB_k)^2 = E_k^2 \equiv 0 \pmod{z^{2^{k+1}}},
@@ -107,9 +106,8 @@ $$
 > 设 $\mathcal{D}$ 为一类非空带标号连通构件，规模为 $m\ge 1$ 的构件数为 $d_m$，其 EGF 为 $\widehat{D}(z)=\sum_{m\ge 1} d_m \frac{z^m}{m!}$。令 $h(n, k)$ 表示将标号集 $[n]=\{1,\dots,n\}$ 划分为 $k$ 个无序非空子集 $S_1,\dots,S_k$，并在每个子集 $S_j$ 上独立赋予一个 $\mathcal{D}$-结构的方案总数（约定 $h(0,0)=1$，$h(n,0)=0$ 对 $n\ge 1$），记 $h_n := \sum_{k\ge 0} h(n,k)$。则在 ${\mathbb{Q}}[u][[z]]$ 中成立双变量恒等式
 >
 > $$
->
->   \sum_{n\ge 0}\sum_{k\ge 0} h(n,k) u^k \frac{z^n}{n!}
->   = \exp\!\bigl(u\,\widehat{D}(z)\bigr),
+> \sum_{n\ge 0}\sum_{k\ge 0} h(n,k) u^k \frac{z^n}{n!}
+>   = \exp\!\bigl(u\,\widehat{D}(z)\bigr), \tag{1.2}
 > $$
 >
 > 特别取 $u=1$ 得 $\widehat{H}(z) = \exp\!\bigl(\widehat{D}(z)\bigr)$ 与 $\widehat{D}(z) = \log \widehat{H}(z)$。
@@ -120,11 +118,11 @@ $$
 h(n, k) = n!\,[z^n]\frac{\widehat{D}(z)^k}{k!}.
 $$
 
-对 $k=0$ 约定 $\widehat{D}(z)^0/0!=1$ 与 $h(0,0)=1$ 吻合。因 $\widehat{D}(0)=0$，级数族 $\{u^k \widehat{D}(z)^k / k!\}_{k\ge 0}$ 在 ${\mathbb{Q}}[u][[z]]$ 中局部有限，对 $k\ge 0$ 求和即得 (定理 1.4)。 $\blacksquare$
+对 $k=0$ 约定 $\widehat{D}(z)^0/0!=1$ 与 $h(0,0)=1$ 吻合。因 $\widehat{D}(0)=0$，级数族 $\{u^k \widehat{D}(z)^k / k!\}_{k\ge 0}$ 在 ${\mathbb{Q}}[u][[z]]$ 中局部有限，对 $k\ge 0$ 求和即得 (1.2)。 $\blacksquare$
 
 #### 例 1.5（指数公式的三重经典威力：轮换、Bell 数与连通标号图）
 
-1. **排列轮换分解与无符号 Stirling 第一类数**：每个置换唯一分解为无序不相交轮换。长 $m\ge 1$ 的轮换有 $d_m=(m-1)!$ 个，故 $\widehat{D}(z)=\sum_{m\ge 1}\frac{z^m}{m}=\log\frac{1}{1-z}$。由 (定理 1.4) 得含 $k$ 个轮换的 $n$-排列数 $c(n,k)$ 满足
+1. **排列轮换分解与无符号 Stirling 第一类数**：每个置换唯一分解为无序不相交轮换。长 $m\ge 1$ 的轮换有 $d_m=(m-1)!$ 个，故 $\widehat{D}(z)=\sum_{m\ge 1}\frac{z^m}{m}=\log\frac{1}{1-z}$。由 (1.2) 得含 $k$ 个轮换的 $n$-排列数 $c(n,k)$ 满足
 
 $$
 \sum_{n,k\ge 0} c(n,k) u^k \frac{z^n}{n!}
@@ -170,9 +168,8 @@ $$
 > 设 $(P,\le)$ 为局部有限偏序集，$f\in I(P,K)$。则 $f$ 在 $I(P,K)$ 中可逆（左逆、右逆等价且唯一）当且仅当对所有 $x\in P$ 均有 $f(x,x)\neq 0$。特别地，**Zeta 函数** $\zeta(x,y)\equiv 1$（$x\le y$）存在唯一双边逆元，称为 $P$ 的**Möbius 函数** $\mu=\mu_P:=\zeta^{-1}$，其等价于递归定义
 >
 > $$
->
->   \mu(x,x)=1, \qquad
->   \mu(x,y) = -\sum_{x\le t < y} \mu(x,t) \quad (x < y).
+> \mu(x,x)=1, \qquad
+>   \mu(x,y) = -\sum_{x\le t < y} \mu(x,t) \quad (x < y). \tag{1.3}
 > $$
 
 **证明.** 若 $fg=\delta$，则对所有 $x\in P$ 有 $1=\delta(x,x)=f(x,x)g(x,x)$，故 $f(x,x)\neq 0$。反之，若对一切 $x$ 均有 $f(x,x)\neq 0$，则对每个闭区间 $[x,y]$ 按其有限基数 $|[x,y]|$ 归纳构造右逆 $g$：$g(x,x)=f(x,x)^{-1}$；当 $x<y$ 时，由 $\sum_{x\le t\le y} f(x,t)g(t,y)=0$ 唯一解出
@@ -181,7 +178,7 @@ $$
 g(x,y) = -f(x,x)^{-1}\sum_{x < t\le y} f(x,t)g(t,y),
 $$
 
-右端仅涉及真子区间 $[t,y]\subsetneq [x,y]$，良定义且满足 $fg=\delta$。同理可按区间基数构造左逆 $h$ 使 $hf=\delta$；结合律推出 $h = h(fg) = (hf)g = g$，故 $g$ 为唯一双边逆元。将 $f=\zeta$ 代入左逆方程 $(\mu\zeta)(x,y)=\delta(x,y)$ 即得 (命题 1.7)。 $\blacksquare$
+右端仅涉及真子区间 $[t,y]\subsetneq [x,y]$，良定义且满足 $fg=\delta$。同理可按区间基数构造左逆 $h$ 使 $hf=\delta$；结合律推出 $h = h(fg) = (hf)g = g$，故 $g$ 为唯一双边逆元。将 $f=\zeta$ 代入左逆方程 $(\mu\zeta)(x,y)=\delta(x,y)$ 即得 (1.3)。 $\blacksquare$
 
 > [!IMPORTANT] 定理 1.8（偏序集 Möbius 反演定理与乘积法则）
 > 1. **Möbius 反演公式**：设局部有限偏序集 $P$ 中每个主序理想 $\{y\in P : y\le x\}$ 均为有限集，$f,g:P\to K$ 为任意函数。则
@@ -192,7 +189,7 @@ $$
 >     f(x) = \sum_{y\le x} g(y)\,\mu(y,x) \quad (\forall x\in P).
 > $$
 >
->   （对偶地，若主序滤子 $\{y\in P : y\ge x\}$ 有限，则 $g(x)=\sum_{y\ge x} f(y) \iff f(x)=\sum_{y\ge x}\mu(x,y)\,g(y)$。）
+>   （对偶地，若主序滤子 $\{y\in P : y\ge x\}$ 有限，则 $g(x)=\sum_{y\ge x} f(y) \iff f(x)=\sum_{y\ge x}\mu(x,y)\,g(y)$；当 $P=({\mathbb{N}}_+,\mid)$ 时即特化为卷三·第 7 章的经典数论 Möbius 反演。）
 > 2. **乘积偏序集的 Möbius 函数**：设 $P, Q$ 为局部有限偏序集，直积 $P\times Q$ 赋逐分量序 $(x,u)\le (y,v)\iff x\le y \text{ 且 } u\le v$。则
 >
 > $$
@@ -233,8 +230,7 @@ $$
 > 设 $\mathcal{F}\subseteq 2^{[n]}$ 是布尔子集格 $B_n$ 中的一个反链（即 $\mathcal{F}$ 中无两集合满足真包含 $A\subsetneq B$）。记 $f_k := |\{A\in\mathcal{F} : |A|=k\}|$。则成立 **LYM（Lubell–Yamamoto–Meshalkin）不等式**
 >
 > $$
->
->   \sum_{k=0}^{n} \frac{f_k}{\binom{n}{k}} \le 1,
+> \sum_{k=0}^{n} \frac{f_k}{\binom{n}{k}} \le 1, \tag{1.4}
 > $$
 >
 > 进而必有 $|\mathcal{F}|\le \binom{n}{\lfloor n/2\rfloor}$，且等号在中层全集 $\binom{[n]}{\lfloor n/2\rfloor}$ 或 $\binom{[n]}{\lceil n/2\rceil}$ 处达到。
@@ -253,7 +249,7 @@ $$
   = \sum_{k=0}^{n} \frac{f_k}{\binom{n}{k}},
 $$
 
-此即 (定理 1.10)。由于二项式系数在 $k=\lfloor n/2\rfloor$ 处取最大值，将 (定理 1.10) 两端乘以 $\binom{n}{\lfloor n/2\rfloor}$ 立即得到 $|\mathcal{F}|=\sum_{k=0}^n f_k \le \binom{n}{\lfloor n/2\rfloor}$。 $\blacksquare$
+此即 (1.4)。由于二项式系数在 $k=\lfloor n/2\rfloor$ 处取最大值，将 (1.4) 两端乘以 $\binom{n}{\lfloor n/2\rfloor}$ 立即得到 $|\mathcal{F}|=\sum_{k=0}^n f_k \le \binom{n}{\lfloor n/2\rfloor}$。 $\blacksquare$
 
 布尔格的最大反链大小恰等于将 $B_n$ 分解为对称链所需的最小链数。对一般有限偏序集，这一极小极大对偶普遍成立。
 
@@ -272,22 +268,20 @@ $$
 
 ## 1.3 群作用、Burnside 引理与 P\'olya 计数定理
 
-当组合构型在某种对称群（如旋转、反射、顶点置换）下被视为等价时，直接计数会因不同构型的对称程度各异而无法简单除以群阶。设有限群 $G$ 作用于有限集 $X$（参见卷三·第 2 章），记点 $x\in X$ 的轨道为 $Gx := \{gx : g\in G\}$，**稳定子**（stabilizer）为 $G_x := \{g\in G : gx=x\}$，群元 $g\in G$ 的不动点集为 $\mathrm{Fix}(g) := \{x\in X : gx=x\}$，全体轨道之集记作 $X/G$。
+当组合构型在某种对称群（如旋转、反射、顶点置换）下被视为等价时，直接计数会因不同构型的对称程度各异而无法简单除以群阶。设有限群 $G$ 左作用于有限集 $X$（参见卷三·第 2 章），记点 $x\in X$ 的轨道为 $Gx := \{gx : g\in G\}$，**稳定子**（stabilizer）为 $G_x := \{g\in G : gx=x\}$，群元 $g\in G$ 的不动点集为 $\mathrm{Fix}(g) := \{x\in X : gx=x\}$，全体左作用轨道之集 $G\backslash X$ 按组合惯例仍记作 $X/G$。
 
 > [!IMPORTANT] 定理 1.13（Cauchy–Frobenius / Burnside 轨道计数引理）
-> 设有限群 $G$ 作用于有限集 $X$，则轨道总数等于各群元不动点数的算术平均：
+> 设有限群 $G$ 左作用于有限集 $X$，则轨道总数等于各群元不动点数的算术平均（无权情形亦见卷三·第 2 章引理 2.3）：
 >
 > $$
->
->   |X/G| = \frac{1}{|G|} \sum_{g\in G} |\mathrm{Fix}(g)|.
+> |X/G| = \frac{1}{|G|} \sum_{g\in G} |\mathrm{Fix}(g)|. \tag{1.5}
 > $$
 >
 > 更一般地，若权函数 $w:X\to R$（取值于含 ${\mathbb{Q}}$ 的交换环 $R$）在每条轨道上取常值（即 $w(gx)=w(x)$），记轨道 $\mathcal{O}\in X/G$ 的公共权为 $w(\mathcal{O})$，则带权轨道和满足
 >
 > $$
->
->   \sum_{\mathcal{O}\in X/G} w(\mathcal{O})
->   = \frac{1}{|G|} \sum_{g\in G} \sum_{x\in\mathrm{Fix}(g)} w(x).
+> \sum_{\mathcal{O}\in X/G} w(\mathcal{O})
+>   = \frac{1}{|G|} \sum_{g\in G} \sum_{x\in\mathrm{Fix}(g)} w(x). \tag{1.6}
 > $$
 
 **证明.** 对集合 $S := \{(g,x)\in G\times X : gx=x\}$ 按权 $w(x)$ 作双计数。先固定 $g\in G$ 求和得 $\sum_{g\in G}\sum_{x\in\mathrm{Fix}(g)} w(x)$。再先固定 $x\in X$ 求和，注意到映射 $g\mapsto gx$ 的每根纤维都是左**陪集**（coset）$g G_x$，由轨道-稳定子定理（卷三·第 2 章）有 $|G_x| = |G|/|Gx|$。于是
@@ -301,7 +295,7 @@ $$
 \end{aligned}
 $$
 
-两端除以 $|G|$ 即得 (定理 1.13)；取 $w\equiv 1$ 即退化为 (定理 1.13)。 $\blacksquare$
+两端除以 $|G|$ 即得 (1.6)；取 $w\equiv 1$ 即退化为 (1.5)。 $\blacksquare$
 
 在实际计数中，有限集 $X$ 往往是某个标号位置集 $D$（$|D|=n$）到颜色集 $C$（$|C|=q$）的全部着色映射集合 $C^D$，而群 $G\le S_D$ 通过置换定义域作用于着色：$(g\cdot f)(d) := f(g^{-1}d)$。此时不动着色易于用置换的轮换结构完全刻画。
 
@@ -317,9 +311,8 @@ $$
 > 设有限群 $G$ 作用于 $n$ 元位置集 $D$，颜色集 $C$ 上赋予形式权 $w:C\to R$（如给第 $i$ 种颜色赋独立变量 $x_i$），定义着色 $f\in C^D$ 的总权为 $W(f):=\prod_{d\in D} w(f(d))$。记 $p_j := \sum_{c\in C} w(c)^j$ 为颜色权的 $j$ 次幂和。则 $G$-等价着色轨道的带权生成函数等于将 $s_j\mapsto p_j$ 代入轮换指标多项式：
 >
 > $$
->
->   \sum_{\mathcal{O}\in C^D / G} W(\mathcal{O})
->   = Z_G\!\left(\sum_{c\in C} w(c),\ \sum_{c\in C} w(c)^2,\ \dots,\ \sum_{c\in C} w(c)^n\right).
+> \sum_{\mathcal{O}\in C^D / G} W(\mathcal{O})
+>   = Z_G\!\left(\sum_{c\in C} w(c),\ \sum_{c\in C} w(c)^2,\ \dots,\ \sum_{c\in C} w(c)^n\right). \tag{1.7}
 > $$
 >
 > 特别取 $w\equiv 1$（所有颜色等权），得 $q$ 色等价着色总数为 $Z_G(q, q, \dots, q)$。
@@ -333,7 +326,7 @@ $$
   = \prod_{j=1}^{n} p_j^{c_j(g)}.
 $$
 
-代入带权 Burnside 公式 (定理 1.13) 即得 (定理 1.15)。 $\blacksquare$
+代入带权 Burnside 公式 (1.6) 即得 (1.7)。 $\blacksquare$
 
 从结构视角看，P\'olya 定理可用下面的交换图概括：先按群元把 $C^D$ 投影至不动点子集再按轮换展开，与先取群作用商集 $C^D/G$ 再对轨道求和完全一致：
 

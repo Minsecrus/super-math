@@ -413,8 +413,7 @@ flowchart LR
 >   因此 $q^n = \sum_{d \mid n} d\,N_q(d)$，且
 >
 > $$
->
->     N_q(n) = \frac1n \sum_{d \mid n} \mu(d)\, q^{n/d}.
+> N_q(n) = \frac1n \sum_{d \mid n} \mu(d)\, q^{n/d}. \tag{7.1}
 > $$
 
 **证明.** $x^{q^n} - x$ 的导数为 $-1$，故它是互异首一不可约多项式之积。只需证明：$f \in \mathcal P_q(d)$ 整除 $x^{q^n} - x$ 当且仅当 $d \mid n$。令 $E = {\mathbb{F}}_q[x]/(f) = {\mathbb{F}}_q(\alpha)$，$\alpha$ 为 $x$ 的像，$|E| = q^d$。若 $d \mid n$，由定理 7.45，$\alpha^{q^d} = \alpha$，反复作用得 $\alpha^{q^n} = \alpha$，于是 $f = m_{\alpha,{\mathbb{F}}_q}$ 整除 $x^{q^n} - x$。反之若 $f \mid x^{q^n} - x$，则 $\alpha^{q^n} = \alpha$，$\operatorname{Frob}_q^n$ 固定 ${\mathbb{F}}_q$ 与 $\alpha$，从而是 $E$ 上的恒等映射；$\operatorname{Frob}_q$ 在 $E$ 上的阶为 $d$，故 $d \mid n$。比较两边次数得 $q^n = \sum_{d \mid n} dN_q(d)$。最后用 Möbius 反演：若 $g(n) = \sum_{d \mid n} h(d)$ 对一切 $n$ 成立，则
@@ -423,7 +422,7 @@ $$
 \textstyle\sum_{d \mid n}\mu(d)\,g(n/d) = \sum_{e \mid n} h(e) \sum_{d \mid n/e}\mu(d) = h(n);
 $$
 
-  取 $h(d) = dN_q(d)$、$g(n) = q^n$ 即得 (定理 7.48)。 $\blacksquare$
+  取 $h(d) = dN_q(d)$、$g(n) = q^n$ 即得 (7.1)（此处经典 Möbius 反演可推广至一般偏序集的关联代数，见卷五·第 1 章）。 $\blacksquare$
 
 > [!IMPORTANT] 推论 7.49
 > 对一切 $n \ge 1$ 有 $N_q(n) \ge 1$，且 $\bigl|N_q(n) - q^n/n\bigr| \le 2q^{n/2}/n$。
@@ -540,7 +539,7 @@ example : (2 : ZMod 7) ^ 3 = 1 := by decide
 
 #### 数值与代码镜像：Python / SymPy：分解 $x^{p^n} - x$ 与 $\Phi_n \bmod p$
 
-脚本在 ${\mathbb{F}}_p$ 上完整分解 $x^{p^n} - x$，按次数统计首一不可约因子，并与公式 (定理 7.48) 对照；再分解若干 $\Phi_n \bmod p$，检验定理 7.55 中的因子次数 $\operatorname{ord}_n(p)$，并对 $2 \le n \le 30$、素数 $p \le 31$（$p \nmid n$）的全部情形批量检验；最后搜索使 $\Phi_8$ 模 $p$ 不可约的奇素数 $p < 200$。
+脚本在 ${\mathbb{F}}_p$ 上完整分解 $x^{p^n} - x$，按次数统计首一不可约因子，并与公式 (7.1) 对照；再分解若干 $\Phi_n \bmod p$，检验定理 7.55 中的因子次数 $\operatorname{ord}_n(p)$，并对 $2 \le n \le 30$、素数 $p \le 31$（$p \nmid n$）的全部情形批量检验；最后搜索使 $\Phi_8$ 模 $p$ 不可约的奇素数 $p < 200$。
 
 ```python
 from sympy import (Poly, symbols, divisors, factorint, cyclotomic_poly,
@@ -587,7 +586,7 @@ bad = [p for p in primerange(3, 200) if len(cyclo_degrees(8, p)) == 1]
 print("odd primes p < 200 with Phi_8 irreducible mod p:", bad)
 ```
 
-  **运行结果**：前三行输出 `p=2: N(n) = [2, 1, 2, 3, 6, 9]`、`p=3: N(n) = [3, 3, 8, 18]`、`p=5: N(n) = [5, 10, 40]`，每行都附 `formula agrees: True`，即由分解直接计数的结果与公式 (定理 7.48) 完全一致；脚本中的断言也确认了 $x^{p^n} - x$ 没有重因子。接下来四行给出 $\Phi_7 \bmod 2$、$\Phi_8 \bmod 3$、$\Phi_{13} \bmod 3$、$\Phi_5 \bmod 11$ 的因子次数 `[3, 3]`、`[2, 2]`、`[3, 3, 3, 3]`、`[1, 1, 1, 1]`，分别等于 `ord = 3, 2, 3, 1`；$\Phi_7$ 在 ${\mathbb{F}}_2$ 上的两个因子打印为 $x^3 + x + 1$ 与 $x^3 + x^2 + 1$，与例 7.57 相同。批量检验输出 `True`；最后一行输出空列表 `[]`：小于 $200$ 的奇素数中没有一个使 $\Phi_8$ 模 $p$ 不可约，与第二个误区盒中由 $({\mathbb{Z}}/8)^\times$ 非循环得出的结论一致。
+  **运行结果**：前三行输出 `p=2: N(n) = [2, 1, 2, 3, 6, 9]`、`p=3: N(n) = [3, 3, 8, 18]`、`p=5: N(n) = [5, 10, 40]`，每行都附 `formula agrees: True`，即由分解直接计数的结果与公式 (7.1) 完全一致；脚本中的断言也确认了 $x^{p^n} - x$ 没有重因子。接下来四行给出 $\Phi_7 \bmod 2$、$\Phi_8 \bmod 3$、$\Phi_{13} \bmod 3$、$\Phi_5 \bmod 11$ 的因子次数 `[3, 3]`、`[2, 2]`、`[3, 3, 3, 3]`、`[1, 1, 1, 1]`，分别等于 `ord = 3, 2, 3, 1`；$\Phi_7$ 在 ${\mathbb{F}}_2$ 上的两个因子打印为 $x^3 + x + 1$ 与 $x^3 + x^2 + 1$，与例 7.57 相同。批量检验输出 `True`；最后一行输出空列表 `[]`：小于 $200$ 的奇素数中没有一个使 $\Phi_8$ 模 $p$ 不可约，与第二个误区盒中由 $({\mathbb{Z}}/8)^\times$ 非循环得出的结论一致。
 
 ——
 
@@ -602,7 +601,7 @@ print("odd primes p < 200 with Phi_8 irreducible mod p:", bad)
 1. **7.1** **[基础]**
     设 $L/K$ 为有限扩张，$G = \operatorname{Aut}(L/K)$，$F = L^G$。利用 Artin 定理证明 $|G| = [L:F]$，从而 $|\operatorname{Aut}(L/K)|$ 整除 $[L:K]$。求 $\operatorname{Aut}({\mathbb{Q}}(\sqrt[4]2)/{\mathbb{Q}})$，并验证它的阶整除 $4$ 但不等于 $4$。
 2. **7.2** **[基础]**
-    考虑 ${\mathbb{F}}_{64} = {\mathbb{F}}_{2^6}$。(a) 列出它的全部子域及包含关系；(b) 求满足 ${\mathbb{F}}_2(\alpha) = {\mathbb{F}}_{64}$ 的元素 $\alpha$ 的个数；(c) 由 (b) 推出 $N_2(6) = 9$，并与公式 (定理 7.48) 对照。
+    考虑 ${\mathbb{F}}_{64} = {\mathbb{F}}_{2^6}$。(a) 列出它的全部子域及包含关系；(b) 求满足 ${\mathbb{F}}_2(\alpha) = {\mathbb{F}}_{64}$ 的元素 $\alpha$ 的个数；(c) 由 (b) 推出 $N_2(6) = 9$，并与公式 (7.1) 对照。
 3. **7.3** **[进阶]**
     设 $E/F$ 是有限 Galois 扩张，$G = \operatorname{Gal}(E/F)$，$H \le G$，$L = E^H$。证明 $\operatorname{Aut}(L/F) \cong N_G(H)/H$，其中 $N_G(H)$ 为 $H$ 在 $G$ 中的正规化子；由此重新得到“$L/F$ 是 Galois 扩张当且仅当 $H \trianglelefteq G$”。对例 7.42 中的 ${\mathbb{Q}}(\sqrt[3]2)$ 与例 7.43 中的 ${\mathbb{Q}}(\sqrt[4]2)$ 分别验证。
 4. **7.4** **[进阶]**
@@ -610,4 +609,4 @@ print("odd primes p < 200 with Phi_8 irreducible mod p:", bad)
 5. **7.5** **[挑战]**
     （Steinitz 定理）(a) 证明有限扩张 $L/K$ 是单扩张当且仅当它只有有限多个中间域。（提示：若 $L = K(\gamma)$，中间域 $M$ 由 $m_{\gamma,M}$ 的系数在 $K$ 上生成，而 $m_{\gamma,M}$ 是 $m_{\gamma,K}$ 在 $L[x]$ 中的首一因子；反之，对无限的 $K$ 考察 $K(\alpha + c\beta)$，$c \in K$。）(b) 设 $K = {\mathbb{F}}_p(s, t)$，$s, t$ 在 ${\mathbb{F}}_p$ 上代数无关，$L = K(s^{1/p}, t^{1/p})$。证明 $[L:K] = p^2$，每个 $\gamma \in L$ 满足 $\gamma^p \in K$，从而 $L/K$ 不是单扩张；并直接验证 $c \in K$ 时 $K(s^{1/p} + c\,t^{1/p})$ 两两不同，构成无穷多个中间域。
 6. **7.6** **[编程]**
-    用 SymPy 编写脚本：(a) 对 $p \in \{2, 3, 5, 7\}$ 与满足 $p^n \le 2500$ 的 $n$ 分解 $x^{p^n} - x$，检验 $\sum_{d\mid n} dN_p(d) = p^n$ 与公式 (定理 7.48)；(b) 对 $2 \le n \le 40$ 与素数 $p \le 50$（$p \nmid n$）检验定理 7.55；(c) 验证 $x^4 - 10x^2 + 1$ 模每个素数 $p < 1000$ 都可约，并用其 Galois 群 ${\mathbb{Z}}/2 \times {\mathbb{Z}}/2$ 解释；(d) 找出全部 $n \le 50$，使存在素数 $p < 1000$ 令 $\Phi_n$ 模 $p$ 不可约，并与“$({\mathbb{Z}}/n)^\times$ 是循环群当且仅当 $n = 1, 2, 4, \ell^k, 2\ell^k$（$\ell$ 为奇素数）”对照。
+    用 SymPy 编写脚本：(a) 对 $p \in \{2, 3, 5, 7\}$ 与满足 $p^n \le 2500$ 的 $n$ 分解 $x^{p^n} - x$，检验 $\sum_{d\mid n} dN_p(d) = p^n$ 与公式 (7.1)；(b) 对 $2 \le n \le 40$ 与素数 $p \le 50$（$p \nmid n$）检验定理 7.55；(c) 验证 $x^4 - 10x^2 + 1$ 模每个素数 $p < 1000$ 都可约，并用其 Galois 群 ${\mathbb{Z}}/2 \times {\mathbb{Z}}/2$ 解释；(d) 找出全部 $n \le 50$，使存在素数 $p < 1000$ 令 $\Phi_n$ 模 $p$ 不可约，并与“$({\mathbb{Z}}/n)^\times$ 是循环群当且仅当 $n = 1, 2, 4, \ell^k, 2\ell^k$（$\ell$ 为奇素数）”对照。

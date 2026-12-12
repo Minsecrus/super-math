@@ -15,24 +15,21 @@
 > $(M, g)$ 的**Riemann 曲率张量**（Riemann curvature tensor）定义为映射 $R : {\mathfrak{X}}(M) \times {\mathfrak{X}}(M) \times {\mathfrak{X}}(M) \to {\mathfrak{X}}(M)$：
 >
 > $$
->
-> R(X, Y)Z := \nabla_X \nabla_Y Z - \nabla_Y \nabla_X Z - \nabla_{[X, Y]} Z.
+> R(X, Y)Z := \nabla_X \nabla_Y Z - \nabla_Y \nabla_X Z - \nabla_{[X, Y]} Z. \tag{5.1}
 > $$
 >
 > 在局部坐标 $(x^1, \dots, x^n)$ 下，定义 $(1,3)$-型分量 $R^\ell{}_{kij}$ 与 $(0,4)$-型分量 $R_{mkij}$ 为
 >
 > $$
->
 > R(\partial_i, \partial_j)\partial_k = R^\ell{}_{kij}\,\partial_\ell, \qquad
-> R_{mkij} := g_{m\ell} R^\ell{}_{kij} = \langle R(\partial_i, \partial_j)\partial_k, \partial_m \rangle.
+> R_{mkij} := g_{m\ell} R^\ell{}_{kij} = \langle R(\partial_i, \partial_j)\partial_k, \partial_m \rangle. \tag{5.2}
 > $$
 
 由 Levi-Civita 联络的 Leibniz 法则直接检验，$R(X, Y)Z$ 对 $X, Y, Z$ 均为 $C^\infty(M)$-多重线性，故 $R$ 是 $(1,3)$-型光滑张量场。在局部坐标下展开 $\nabla_{\partial_i}(\Gamma^m_{jk}\partial_m)$，立得 Christoffel 符号表达式：
 
 $$
-
 R^\ell{}_{kij} = \partial_i \Gamma^\ell_{jk} - \partial_j \Gamma^\ell_{ik}
-+ \Gamma^\ell_{im}\Gamma^m_{jk} - \Gamma^\ell_{jm}\Gamma^m_{ik}.
++ \Gamma^\ell_{im}\Gamma^m_{jk} - \Gamma^\ell_{jm}\Gamma^m_{ik}. \tag{5.3}
 $$
 
 > [!IMPORTANT] 定理 5.2（曲率张量的代数对称性与 Bianchi 恒等式）
@@ -56,7 +53,7 @@ $$
 >
 >   其中 $(\nabla_X R)(Y, Z)W := \nabla_X(R(Y, Z)W) - R(\nabla_X Y, Z)W - R(Y, \nabla_X Z)W - R(Y, Z)\nabla_X W$。
 
-**证明.** (1) 直接由定义 (定义 5.1) 及 $[X, Y] = -[Y, X]$ 得到。
+**证明.** (1) 直接由定义式 (5.1) 及 $[X, Y] = -[Y, X]$ 得到。
 
 (2) 只需证 $\langle R(X, Y)Z, Z \rangle = 0$，再对 $Z + W$ 极化即可。由度量相容性，
 
@@ -128,16 +125,14 @@ $$
 > 1. 对切空间 $T_p M$ 中任意二维子空间 $\pi = \operatorname{span}(X, Y) \in \operatorname{Gr}_2(T_p M)$，定义其**截面曲率**（sectional curvature）为
 >
 > $$
->
->   K_p(\pi) = K(X, Y) := \frac{\langle R(X, Y)Y, X \rangle}{|X|^2 |Y|^2 - \langle X, Y \rangle^2}.
+> K_p(\pi) = K(X, Y) := \frac{\langle R(X, Y)Y, X \rangle}{|X|^2 |Y|^2 - \langle X, Y \rangle^2}. \tag{5.4}
 > $$
 >
 >   由定理 5.2(1)(2)(4) 易验证 $K_p(\pi)$ 与基 $(X, Y)$ 的选取无关，分母即为 $(X, Y)$ 所张平行四边形面积的平方。
 > 2. 定义**Ricci 曲率张量**（Ricci curvature）为线性自同态 $Z \mapsto R(Z, X)Y$ 的迹：
 >
 > $$
->
->   \operatorname{Ric}(X, Y) := \operatorname{tr}\big(Z \mapsto R(Z, X)Y\big) = \sum_{i=1}^n \langle R(e_i, X)Y, e_i \rangle,
+> \operatorname{Ric}(X, Y) := \operatorname{tr}\big(Z \mapsto R(Z, X)Y\big) = \sum_{i=1}^n \langle R(e_i, X)Y, e_i \rangle, \tag{5.5}
 > $$
 >
 >   其中 $\{e_1, \dots, e_n\}$ 为 $T_p M$ 的任意标准正交基。局部坐标下 $R_{ij} := \operatorname{Ric}(\partial_i, \partial_j) = R^\ell{}_{j\ell i} = R^\ell{}_{i\ell j}$。由成对交换对称性，$\operatorname{Ric}$ 是对称 $(0,2)$-张量。对单位向量 $u \in T_p M$，补成标准正交基 $\{u, e_2, \dots, e_n\}$，则
@@ -150,8 +145,7 @@ $$
 > 3. 定义**标量曲率**（scalar curvature）为 $\operatorname{Ric}$ 关于度规的迹：
 >
 > $$
->
->   \operatorname{Scal} := \operatorname{tr}_g(\operatorname{Ric}) = g^{ij} R_{ij} = \sum_{i=1}^n \operatorname{Ric}(e_i, e_i) = \sum_{i \neq j} K(e_i, e_j).
+> \operatorname{Scal} := \operatorname{tr}_g(\operatorname{Ric}) = g^{ij} R_{ij} = \sum_{i=1}^n \operatorname{Ric}(e_i, e_i) = \sum_{i \neq j} K(e_i, e_j). \tag{5.6}
 > $$
 
 当 $n = 2$ 时，每点只有一个切平面，记 $K = K(e_1, e_2)$ 为**Gauss 曲率**，此时 $\operatorname{Ric} = K g$，$\operatorname{Scal} = 2K$。在任意维数 $n \ge 2$ 下，曲率张量具有如下标度律：若将度规放缩为 $g_\lambda = \lambda^2 g$（$\lambda > 0$ 常数），则 Christoffel 符号与 $(1,3)$-型张量 $R$ 均不变，故 $\operatorname{Ric}_{g_\lambda} = \operatorname{Ric}_g$，而
@@ -187,16 +181,14 @@ $$
 设 $(M^m, g) \hookrightarrow (\bar M^{\bar m}, \bar g)$ 为等距浸入，$TM \subset T\bar M|_M$，法丛为 $NM = (TM)^\perp$。对切向量场 $X, Y \in {\mathfrak{X}}(M)$ 及法向量场 $\nu \in \Gamma(NM)$，将外围 Levi-Civita 联络 $\bar\nabla$ 分解为切向与法向分量：
 
 $$
-
 \bar\nabla_X Y = \nabla_X Y + \mathrm{I\!I}(X, Y), \qquad
-\bar\nabla_X \nu = -S_\nu(X) + \nabla^\perp_X \nu.
+\bar\nabla_X \nu = -S_\nu(X) + \nabla^\perp_X \nu. \tag{5.7}
 $$
 
 其中 $\nabla_X Y = (\bar\nabla_X Y)^\top$ 恰好是诱导度规 $g$ 的 Levi-Civita 联络；$\mathrm{I\!I}(X, Y) := (\bar\nabla_X Y)^\perp \in \Gamma(NM)$ 称为**第二基本形式**（second fundamental form），由 $\bar\nabla$ 无挠性知 $\mathrm{I\!I}(X, Y) = \mathrm{I\!I}(Y, X)$ 为对称双线性张量；$S_\nu(X) := -(\bar\nabla_X \nu)^\top$ 称为沿 $\nu$ 方向的**形状算子**（Weingarten 映射）；$\nabla^\perp$ 为法丛联络。对 $\langle Y, \nu \rangle = 0$ 沿 $X$ 求导即得伴随关系
 
 $$
-
-\langle S_\nu(X), Y \rangle = \langle \mathrm{I\!I}(X, Y), \nu \rangle,
+\langle S_\nu(X), Y \rangle = \langle \mathrm{I\!I}(X, Y), \nu \rangle, \tag{5.8}
 $$
 
 故 $S_\nu : T_p M \to T_p M$ 为对称线性算子。当余维数为 $1$（超曲面）且 $\nu$ 为单位法向量场时，$S_\nu$ 的特征值 $\kappa_1, \dots, \kappa_m$ 称为**主曲率**。
@@ -208,22 +200,20 @@ $$
 >
 > $$
 > \begin{aligned}
->
->   \langle \bar R(X, Y)Z, W \rangle
->   &= \langle R(X, Y)Z, W \rangle - \langle \mathrm{I\!I}(Y, Z), \mathrm{I\!I}(X, W) \rangle \nonumber\\
+> \langle \bar R(X, Y)Z, W \rangle
+>   &= \langle R(X, Y)Z, W \rangle - \langle \mathrm{I\!I}(Y, Z), \mathrm{I\!I}(X, W) \rangle \\
 >   &\quad + \langle \mathrm{I\!I}(X, Z), \mathrm{I\!I}(Y, W) \rangle.
-> \end{aligned}
+> \end{aligned} \tag{5.9}
 > $$
 > 2. **Codazzi–Mainardi 方程**：
 >
 > $$
->
->   (\bar R(X, Y)Z)^\perp = (\tilde\nabla_X \mathrm{I\!I})(Y, Z) - (\tilde\nabla_Y \mathrm{I\!I})(X, Z),
+> (\bar R(X, Y)Z)^\perp = (\tilde\nabla_X \mathrm{I\!I})(Y, Z) - (\tilde\nabla_Y \mathrm{I\!I})(X, Z), \tag{5.10}
 > $$
 >
 >   其中 $(\tilde\nabla_X \mathrm{I\!I})(Y, Z) := \nabla^\perp_X(\mathrm{I\!I}(Y, Z)) - \mathrm{I\!I}(\nabla_X Y, Z) - \mathrm{I\!I}(Y, \nabla_X Z)$。
 
-**证明.** 由 (第 5.1.3 节) 计算二阶协变导数：
+**证明.** 由 (5.7) 计算二阶协变导数：
 
 $$
 \begin{aligned}
@@ -243,12 +233,12 @@ $$
 \end{aligned}
 $$
 
-将第一式与 $W$ 作内积并代入 (第 5.1.3 节) 即得 (定理 5.5)；在第二式中代入 $[X, Y] = \nabla_X Y - \nabla_Y X$ 并利用 $\mathrm{I\!I}$ 的对称性重组各项，即得 (定理 5.5)。 $\blacksquare$
+将第一式与 $W$ 作内积并代入 (5.8) 即得 (5.9)；在第二式中代入 $[X, Y] = \nabla_X Y - \nabla_Y X$ 并利用 $\mathrm{I\!I}$ 的对称性重组各项，即得 (5.10)。 $\blacksquare$
 
 > [!IMPORTANT] 推论 5.6（Gauss 绝妙定理（Theorema Egregium））
 > 对欧氏空间 ${\mathbb{R}}^3$ 中的光滑浸入曲面 $M^2 \subset {\mathbb{R}}^3$，其主曲率乘积 $\kappa_1 \kappa_2 = \det S_\nu$ 等于内蕴 Gauss 曲率 $K$，因而在任意局部等距变换下保持不变，不依赖于曲面在 ${\mathbb{R}}^3$ 中的嵌入方式。
 
-**证明.** 外围空间 ${\mathbb{R}}^3$ 平坦（$\bar R = 0$）。在 $p \in M^2$ 取 $S_\nu$ 的标准正交特征基 $\{e_1, e_2\}$，使得 $\mathrm{I\!I}(e_i, e_j) = \kappa_i \delta_{ij}\nu$。在 Gauss 方程 (定理 5.5) 中令 $X = W = e_1$，$Y = Z = e_2$，得
+**证明.** 外围空间 ${\mathbb{R}}^3$ 平坦（$\bar R = 0$）。在 $p \in M^2$ 取 $S_\nu$ 的标准正交特征基 $\{e_1, e_2\}$，使得 $\mathrm{I\!I}(e_i, e_j) = \kappa_i \delta_{ij}\nu$。在 Gauss 方程 (5.9) 中令 $X = W = e_1$，$Y = Z = e_2$，得
 
 $$
 0 = \langle R(e_1, e_2)e_2, e_1 \rangle - \langle \kappa_2\nu, \kappa_1\nu \rangle + 0 = K - \kappa_1\kappa_2,
@@ -271,8 +261,7 @@ $$
 > 1. **第一变分公式**：诱导面积泛函 $\operatorname{Area}(F_s) = \int_M \mathrm{d} V_{g_s}$ 满足
 >
 > $$
->
->   \left.\frac{\mathrm{d}}{\mathrm{d} s}\right|_{s=0} \operatorname{Area}(F_s) = -\int_M \langle V, H \rangle\,\mathrm{d} V_g.
+> \left.\frac{\mathrm{d}}{\mathrm{d} s}\right|_{s=0} \operatorname{Area}(F_s) = -\int_M \langle V, H \rangle\,\mathrm{d} V_g. \tag{5.11}
 > $$
 >
 >   因而 $F$ 为面积泛函的临界点当且仅当 $M$ 是极小子流形（$H \equiv 0$）。
@@ -280,11 +269,10 @@ $$
 >
 > $$
 > \begin{aligned}
->
->   \left.\frac{\mathrm{d}^2}{\mathrm{d} s^2}\right|_{s=0} \operatorname{Area}(F_s)
->   &= \int_M \Big(|\nabla\phi|^2 - \big(|\mathrm{I\!I}|^2 + \overline{\operatorname{Ric}}(\nu, \nu)\big)\phi^2\Big)\,\mathrm{d} V_g \nonumber\\
+> \left.\frac{\mathrm{d}^2}{\mathrm{d} s^2}\right|_{s=0} \operatorname{Area}(F_s)
+>   &= \int_M \Big(|\nabla\phi|^2 - \big(|\mathrm{I\!I}|^2 + \overline{\operatorname{Ric}}(\nu, \nu)\big)\phi^2\Big)\,\mathrm{d} V_g \\
 >   &= -\int_M \phi\, L\phi\,\mathrm{d} V_g,
-> \end{aligned}
+> \end{aligned} \tag{5.12}
 > $$
 >
 >   其中 $L\phi := \Delta_M \phi + \big(|\mathrm{I\!I}|^2 + \overline{\operatorname{Ric}}(\nu, \nu)\big)\phi$（$\Delta_M = \operatorname{div}_M \operatorname{grad}_M$）称为**稳定性算子**（Jacobi 算子）。
@@ -302,7 +290,7 @@ $$
 = \big(\operatorname{div}_M(V^\top) - \langle V^\perp, H \rangle\big)\,\mathrm{d} V_g.
 $$
 
-因 $V$ 在 $M$ 内部紧支，由散度定理 $\int_M \operatorname{div}_M(V^\top)\,\mathrm{d} V_g = 0$，即证 (定理 5.8)。
+因 $V$ 在 $M$ 内部紧支，由散度定理 $\int_M \operatorname{div}_M(V^\top)\,\mathrm{d} V_g = 0$，即证 (5.11)。
 
 (2) 对法向测地变分 $F_s(x) = \exp^{\bar M}_{F(x)}(s\phi(x)\nu(x))$，满足 $\bar\nabla_V V = 0$。记 $g_s$ 的平均曲率标量 $h(s) = \langle H_s, \nu_s \rangle$，由 (1) 知 $\frac{\mathrm{d}}{\mathrm{d} s}\operatorname{Area}(F_s) = -\int_M \langle \partial_s F_s, H_s \rangle\,\mathrm{d} V_{g_s}$，再求导并在 $s=0$ 处利用 $H_0 = 0$ 得
 
@@ -327,7 +315,7 @@ $$
 \left.\partial_s h\right|_0 = \Delta_M \phi + \big(|\mathrm{I\!I}|^2 + \overline{\operatorname{Ric}}(\nu, \nu)\big)\phi = L\phi.
 $$
 
-代入二阶变分公式并分部积分即得 (定理 5.8)。 $\blacksquare$
+代入二阶变分公式并分部积分即得 (5.12)。 $\blacksquare$
 
 #### 例 5.9（悬链面与螺旋面）
 
@@ -355,8 +343,7 @@ $$
 > 设 $v \in \mathcal{E}_p$，$w \in T_v(T_p M) \cong T_p M$。则径向测地线切向量与任意切向量在 $\exp_p$ 下的像保持内积：
 >
 > $$
->
-> \langle (\mathrm{d}\exp_p)_v(v), (\mathrm{d}\exp_p)_v(w) \rangle_{\exp_p(v)} = \langle v, w \rangle_p.
+> \langle (\mathrm{d}\exp_p)_v(v), (\mathrm{d}\exp_p)_v(w) \rangle_{\exp_p(v)} = \langle v, w \rangle_p. \tag{5.13}
 > $$
 
 **证明.** 若 $v = 0$，结论平凡。设 $v \neq 0$，将 $w$ 唯一正交分解为 $w = \lambda v + w_\perp$（$\langle v, w_\perp \rangle_p = 0$）。对径向分量，$(\mathrm{d}\exp_p)_v(v) = \dot\gamma_v(1)$，因测地线恒速，
@@ -374,7 +361,7 @@ $$
 = \frac{1}{2}\frac{\partial}{\partial s}|T|^2 = 0,
 $$
 
-其中用到了无挠性 $D_t S = D_s T$。因此 $\langle T, S \rangle(0, t)$ 与 $t$ 无关。而在 $t = 0$ 处 $\alpha(s, 0) \equiv p$，故 $S(0, 0) = 0$，从而 $\langle T, S \rangle(0, 1) = \langle T, S \rangle(0, 0) = 0$。注意 $T(0, 1) = (\mathrm{d}\exp_p)_v(v)$，$S(0, 1) = (\mathrm{d}\exp_p)_v(w_\perp)$，于是 $\langle (\mathrm{d}\exp_p)_v(v), (\mathrm{d}\exp_p)_v(w_\perp) \rangle = 0 = \langle v, w_\perp \rangle_p$。线性叠加即证 (引理 5.10)。 $\blacksquare$
+其中用到了无挠性 $D_t S = D_s T$。因此 $\langle T, S \rangle(0, t)$ 与 $t$ 无关。而在 $t = 0$ 处 $\alpha(s, 0) \equiv p$，故 $S(0, 0) = 0$，从而 $\langle T, S \rangle(0, 1) = \langle T, S \rangle(0, 0) = 0$。注意 $T(0, 1) = (\mathrm{d}\exp_p)_v(v)$，$S(0, 1) = (\mathrm{d}\exp_p)_v(w_\perp)$，于是 $\langle (\mathrm{d}\exp_p)_v(v), (\mathrm{d}\exp_p)_v(w_\perp) \rangle = 0 = \langle v, w_\perp \rangle_p$。线性叠加即证 (5.13)。 $\blacksquare$
 
 由 Gauss 引理立即可得：在法球 $B_\varepsilon(p) = \exp_p(B_\varepsilon(0))$ 内，径向测地线与所有测地球面 $\exp_p(\partial B_r(0))$ 正交，且径向测地线是连接 $p$ 与球内任意点的唯一最短曲线，距离恰为 $\operatorname{dist}(p, \exp_p(v)) = |v|$。
 
@@ -394,11 +381,10 @@ $$
 > 1. **能量第一变分**：对任意分段光滑变分 $\alpha_s$，有
 >
 > $$
->
->   \left.\frac{\mathrm{d} E(\alpha_s)}{\mathrm{d} s}\right|_{s=0}
+> \left.\frac{\mathrm{d} E(\alpha_s)}{\mathrm{d} s}\right|_{s=0}
 >   = \Big.\langle V, \dot\gamma \rangle\Big|_a^b
 >   - \sum_{i=1}^{k-1} \langle V(t_i), \Delta_{t_i}\dot\gamma \rangle
->   - \int_a^b \langle V, D_t\dot\gamma \rangle\,\mathrm{d} t.
+>   - \int_a^b \langle V, D_t\dot\gamma \rangle\,\mathrm{d} t. \tag{5.14}
 > $$
 >
 >   因此 $\gamma \in \Omega_{p,q}$ 是 $E$ 在所有真变分下的临界点，当且仅当 $\gamma$ 处处光滑且为测地线（$D_t\dot\gamma \equiv 0$）。
@@ -406,19 +392,17 @@ $$
 >
 > $$
 > \begin{aligned}
->
->   I(V, W) &= \int_0^\ell \big(\langle D_t V, D_t W \rangle - \langle R(V, \dot\gamma)\dot\gamma, W \rangle\big)\,\mathrm{d} t \nonumber\\
+> I(V, W) &= \int_0^\ell \big(\langle D_t V, D_t W \rangle - \langle R(V, \dot\gamma)\dot\gamma, W \rangle\big)\,\mathrm{d} t \\
 >   &= -\sum_{i=1}^{k-1} \langle W(t_i), \Delta_{t_i} D_t V \rangle
 >      - \int_0^\ell \langle W, D_t^2 V + R(V, \dot\gamma)\dot\gamma \rangle\,\mathrm{d} t.
-> \end{aligned}
+> \end{aligned} \tag{5.15}
 > $$
 > 3. **弧长第二变分（Synge 公式）**：若 $\gamma : [0, \ell] \to M$ 为单位速测地线（$|\dot\gamma| \equiv 1$），$\alpha_s$ 为一般光滑单参数变分（允许端点移动），记 $V^\perp := V - \langle V, \dot\gamma \rangle\dot\gamma$，则
 >
 > $$
->
->   \left.\frac{\mathrm{d}^2 L(\alpha_s)}{\mathrm{d} s^2}\right|_{s=0}
+> \left.\frac{\mathrm{d}^2 L(\alpha_s)}{\mathrm{d} s^2}\right|_{s=0}
 >   = \Big.\langle D_s \partial_s\alpha, \dot\gamma \rangle\Big|_0^\ell
->   + \int_0^\ell \big(|D_t V^\perp|^2 - \langle R(V^\perp, \dot\gamma)\dot\gamma, V^\perp \rangle\big)\,\mathrm{d} t.
+>   + \int_0^\ell \big(|D_t V^\perp|^2 - \langle R(V^\perp, \dot\gamma)\dot\gamma, V^\perp \rangle\big)\,\mathrm{d} t. \tag{5.16}
 > $$
 
 **证明.** (1) 在每个光滑子区间 $[t_{i-1}, t_i]$ 上，利用无挠性 $D_s \partial_t\alpha = D_t \partial_s\alpha$ 与度量相容性分部积分：
@@ -432,9 +416,9 @@ $$
 \end{aligned}
 $$
 
-对 $i = 1, \dots, k$ 求和即得 (定理 5.11)。若 $\gamma$ 为临界点，先取支集在 $(t_{i-1}, t_i)$ 内的隆起函数乘以 $D_t\dot\gamma$ 得每段上 $D_t\dot\gamma \equiv 0$；再取 $V(t_i) = \Delta_{t_i}\dot\gamma$ 得 $\Delta_{t_i}\dot\gamma = 0$，由测地线 ODE 唯一性即知 $\gamma$ 整体光滑。
+对 $i = 1, \dots, k$ 求和即得 (5.14)。若 $\gamma$ 为临界点，先取支集在 $(t_{i-1}, t_i)$ 内的隆起函数乘以 $D_t\dot\gamma$ 得每段上 $D_t\dot\gamma \equiv 0$；再取 $V(t_i) = \Delta_{t_i}\dot\gamma$ 得 $\Delta_{t_i}\dot\gamma = 0$，由测地线 ODE 唯一性即知 $\gamma$ 整体光滑。
 
-(2) 对 (定理 5.11) 中 $\partial_{s_2} E$ 的形式（端点固定，边界项为零）再关于 $s_1$ 求导，并在 $s_1 = s_2 = 0$ 处代入测地线条件 $D_t\dot\gamma = 0$ 与 $\Delta_{t_i}\dot\gamma = 0$：
+(2) 对 (5.14) 中 $\partial_{s_2} E$ 的形式（端点固定，边界项为零）再关于 $s_1$ 求导，并在 $s_1 = s_2 = 0$ 处代入测地线条件 $D_t\dot\gamma = 0$ 与 $\Delta_{t_i}\dot\gamma = 0$：
 
 $$
 I(V, W) = -\sum_{i=1}^{k-1} \langle W(t_i), D_{s_1}(\Delta_{t_i}\partial_t\alpha)|_0 \rangle
@@ -447,7 +431,7 @@ $$
 D_{s_1} D_t \partial_t\alpha = D_t D_{s_1}\partial_t\alpha + R(\partial_{s_1}\alpha, \partial_t\alpha)\partial_t\alpha = D_t^2 V + R(V, \dot\gamma)\dot\gamma
 $$
 
-（在 $s_1=s_2=0$ 处）。代入即得 (定理 5.11) 第二行；逐段分部积分并合并跳变项即得第一行。
+（在 $s_1=s_2=0$ 处）。代入即得 (5.15) 第二行；逐段分部积分并合并跳变项即得第一行。
 
 (3) 对 $L(\alpha_s) = \int_0^\ell |\partial_t\alpha|\,\mathrm{d} t$ 求二阶导并在 $s=0$ 处使用 $|\dot\gamma| = 1$ 及 $D_t\dot\gamma = 0$：
 
@@ -462,7 +446,7 @@ $$
 \langle D_s D_t V, \dot\gamma \rangle = \langle D_t D_s \partial_s\alpha + R(V, \dot\gamma)V, \dot\gamma \rangle = \frac{\mathrm{d}}{\mathrm{d} t}\langle D_s\partial_s\alpha, \dot\gamma \rangle - \langle R(V^\perp, \dot\gamma)\dot\gamma, V^\perp \rangle
 $$
 
-（注意 $R(\dot\gamma, \dot\gamma) = 0$），在 $[0, \ell]$ 上积分即证 (定理 5.11)。 $\blacksquare$
+（注意 $R(\dot\gamma, \dot\gamma) = 0$），在 $[0, \ell]$ 上积分即证 (5.16)。 $\blacksquare$
 
 ### 5.2.3 Jacobi 场、共轭点与局部极小性的丧失
 
@@ -470,13 +454,12 @@ $$
 > 沿测地线 $\gamma : [0, \ell] \to M$ 的光滑向量场 $J$ 称为**Jacobi 场**（Jacobi field），若它满足二阶线性常微分方程（**Jacobi 方程**）：
 >
 > $$
->
-> D_t^2 J + R(J, \dot\gamma)\dot\gamma = 0.
+> D_t^2 J + R(J, \dot\gamma)\dot\gamma = 0. \tag{5.17}
 > $$
 >
 > 若存在非零 Jacobi 场 $J$ 沿 $\gamma$ 满足 $J(0) = 0$ 且 $J(t_1) = 0$（$t_1 \in (0, \ell]$），称 $q_1 = \gamma(t_1)$ 是 $p = \gamma(0)$ 沿 $\gamma$ 的**共轭点**（conjugate point）。
 
-在沿 $\gamma$ 的平行标准正交标架 $\{E_1, \dots, E_n\}$（$E_n = \dot\gamma$）下，写 $J(t) = \sum_{i=1}^n j_i(t) E_i(t)$，则 (定义 5.12) 化为 $n$ 维二阶线性 ODE 组，故 Jacobi 场空间维数为 $2n$，且由初值 $(J(0), D_t J(0))$ 唯一决定。特别地，切向分量 $j_n(t)$ 满足 $j_n'' = 0$，产生两个平凡解 $\dot\gamma$ 与 $t\dot\gamma$。若 $\alpha_s(t)$ 是测地线变分（每条 $\alpha_s$ 皆为测地线），则对 $D_t\partial_t\alpha \equiv 0$ 求 $D_s$ 导数即知 $J = \partial_s\alpha|_0$ 必满足 Jacobi 方程；反之，任一沿 $\gamma$ 的 Jacobi 场都是某个测地线变分的变分场。进一步，对于径向变分 $\alpha_s(t) = \exp_p(t(v + s w))$，对应的 Jacobi 场 $J(t) = (\mathrm{d}\exp_p)_{tv}(tw)$ 满足 $J(0) = 0$ 与 $D_t J(0) = w$，故得核心判据：$\gamma(t_1) = \exp_p(t_1 v)$ 为 $p$ 沿 $\gamma$ 的共轭点，当且仅当 $t_1 v$ 是 $\exp_p$ 的临界点（即 $(\mathrm{d}\exp_p)_{t_1 v}$ 退化）。
+在沿 $\gamma$ 的平行标准正交标架 $\{E_1, \dots, E_n\}$（$E_n = \dot\gamma$）下，写 $J(t) = \sum_{i=1}^n j_i(t) E_i(t)$，则 (5.17) 化为 $n$ 维二阶线性 ODE 组，故 Jacobi 场空间维数为 $2n$，且由初值 $(J(0), D_t J(0))$ 唯一决定。特别地，切向分量 $j_n(t)$ 满足 $j_n'' = 0$，产生两个平凡解 $\dot\gamma$ 与 $t\dot\gamma$。若 $\alpha_s(t)$ 是测地线变分（每条 $\alpha_s$ 皆为测地线），则对 $D_t\partial_t\alpha \equiv 0$ 求 $D_s$ 导数即知 $J = \partial_s\alpha|_0$ 必满足 Jacobi 方程；反之，任一沿 $\gamma$ 的 Jacobi 场都是某个测地线变分的变分场。进一步，对于径向变分 $\alpha_s(t) = \exp_p(t(v + s w))$，对应的 Jacobi 场 $J(t) = (\mathrm{d}\exp_p)_{tv}(tw)$ 满足 $J(0) = 0$ 与 $D_t J(0) = w$，故得核心判据：$\gamma(t_1) = \exp_p(t_1 v)$ 为 $p$ 沿 $\gamma$ 的共轭点，当且仅当 $t_1 v$ 是 $\exp_p$ 的临界点（即 $(\mathrm{d}\exp_p)_{t_1 v}$ 退化）。
 
 > [!IMPORTANT] 定理 5.13（测地线越过首个共轭点即丧失局部极小性）
 > 设 $\gamma : [0, \ell] \to M$ 是连接 $p = \gamma(0)$ 与 $q = \gamma(\ell)$ 的测地线。若存在 $t_1 \in (0, \ell)$ 使 $\gamma(t_1)$ 与 $p$ 沿 $\gamma$ 共轭，则存在真变分场 $U$ 使 $I(U, U) < 0$；特别地，$\gamma$ 在 $\Omega_{p,q}$ 中不再是局部极小测地线。
@@ -490,7 +473,7 @@ J(t), & t \in [0, t_1], \\
 \end{cases}
 $$
 
-代入指标形式第二式 (定理 5.11)，因 $V$ 在 $(0, t_1)$ 与 $(t_1, \ell)$ 上均满足 Jacobi 方程且 $V(t_1) = 0$，故 $I(V, V) = 0$。现在选取沿 $\gamma$ 的光滑真变分场 $W$（$W(0) = W(\ell) = 0$），满足 $W(t_1) = -v_1$。注意 $\Delta_{t_1} D_t V = 0 - D_t J(t_1^-) = -v_1$，再由 (定理 5.11) 得
+代入指标形式第二式 (5.15)，因 $V$ 在 $(0, t_1)$ 与 $(t_1, \ell)$ 上均满足 Jacobi 方程且 $V(t_1) = 0$，故 $I(V, V) = 0$。现在选取沿 $\gamma$ 的光滑真变分场 $W$（$W(0) = W(\ell) = 0$），满足 $W(t_1) = -v_1$。注意 $\Delta_{t_1} D_t V = 0 - D_t J(t_1^-) = -v_1$，再由 (5.15) 得
 
 $$
 I(V, W) = -\langle W(t_1), \Delta_{t_1} D_t V \rangle - 0 = -\langle -v_1, -v_1 \rangle = -|v_1|^2 < 0.
@@ -566,15 +549,14 @@ $$
 > 则 $M$ 的直径满足
 >
 > $$
->
-> \operatorname{diam}(M) := \sup_{p, q \in M} d_g(p, q) \le \frac{\pi}{\sqrt{k}}.
+> \operatorname{diam}(M) := \sup_{p, q \in M} d_g(p, q) \le \frac{\pi}{\sqrt{k}}. \tag{5.18}
 > $$
 >
 > 特别地，$M$ 紧致，且其基本群 $\pi_1(M)$ 为有限群。
 
 **证明.** 设 $p, q \in M$ 为任意两点，$\ell := d_g(p, q)$。由 Hopf–Rinow 定理 5.14，存在连接 $p$ 与 $q$ 的单位速极小测地线 $\gamma : [0, \ell] \to M$。因 $\gamma$ 极小，对一切分段光滑真变分场 $V$ 均有指标形式 $I(V, V) \ge 0$。
 
-沿 $\gamma$ 选取平行标准正交标架 $\{E_1, \dots, E_{n-1}, \dot\gamma\}$，对每个 $i = 1, \dots, n - 1$ 定义测试变分场 $W_i(t) := \sin\!\big(\frac{\pi t}{\ell}\big) E_i(t)$。显然 $W_i(0) = W_i(\ell) = 0$，且 $D_t^2 W_i = -\frac{\pi^2}{\ell^2} W_i$。代入指标形式 (定理 5.11) 并对 $i = 1, \dots, n - 1$ 求和：
+沿 $\gamma$ 选取平行标准正交标架 $\{E_1, \dots, E_{n-1}, \dot\gamma\}$，对每个 $i = 1, \dots, n - 1$ 定义测试变分场 $W_i(t) := \sin\!\big(\frac{\pi t}{\ell}\big) E_i(t)$。显然 $W_i(0) = W_i(\ell) = 0$，且 $D_t^2 W_i = -\frac{\pi^2}{\ell^2} W_i$。代入指标形式 (5.15) 并对 $i = 1, \dots, n - 1$ 求和：
 
 $$
 \begin{aligned}
@@ -611,8 +593,7 @@ $$
 > 设 $(M^n, g)$ 为完备 Riemann 流形，满足 $\operatorname{Ric} \ge (n - 1)k g$（$k \in {\mathbb{R}}$）。则对任意 $p \in M$，相对体积比函数
 >
 > $$
->
-> r \longmapsto \frac{\operatorname{Vol}(B_p(r))}{\operatorname{Vol}(B_k(r))}
+> r \longmapsto \frac{\operatorname{Vol}(B_p(r))}{\operatorname{Vol}(B_k(r))} \tag{5.19}
 > $$
 >
 > 在 $(0, \infty)$ 上单调不增（若 $k > 0$，区间为 $(0, \pi/\sqrt{k}]$），且当 $r \to 0^+$ 时趋于 $1$。特别地，对一切 $r > 0$ 有绝对比较 $\operatorname{Vol}(B_p(r)) \le \operatorname{Vol}(B_k(r))$。
@@ -636,11 +617,10 @@ $$
 取迹，令 $m(r) := \operatorname{tr} U(r) = \frac{\partial_r \mathcal{A}(r, \theta)}{\mathcal{A}(r, \theta)}$（测地球面的平均曲率）。由 Cauchy–Schwarz 不等式 $\operatorname{tr}(U^2) \ge \frac{1}{n-1}(\operatorname{tr} U)^2$ 及曲率假设 $\operatorname{tr}\mathcal{R} \ge (n-1)k$，得标量 Riccati 微分不等式：
 
 $$
-
-m'(r) + \frac{m(r)^2}{n - 1} + (n - 1)k \le 0.
+m'(r) + \frac{m(r)^2}{n - 1} + (n - 1)k \le 0. \tag{5.20}
 $$
 
-**第二步：面积元比的单调性。**在模型空间 $M_k^n$ 中，对应的测地球面平均曲率 $m_k(r) := (n-1)\frac{\operatorname{sn}_k'(r)}{\operatorname{sn}_k(r)}$ 严格满足等式 $m_k' + \frac{m_k^2}{n-1} + (n-1)k = 0$。令 $f(r) := \mathcal{A}(r, \theta)^{1/(n-1)}$，则 $f'/f = \frac{m}{n-1}$，不等式 (定理 5.16) 化为
+**第二步：面积元比的单调性。**在模型空间 $M_k^n$ 中，对应的测地球面平均曲率 $m_k(r) := (n-1)\frac{\operatorname{sn}_k'(r)}{\operatorname{sn}_k(r)}$ 严格满足等式 $m_k' + \frac{m_k^2}{n-1} + (n-1)k = 0$。令 $f(r) := \mathcal{A}(r, \theta)^{1/(n-1)}$，则 $f'/f = \frac{m}{n-1}$，不等式 (5.20) 化为
 
 $$
 f''(r) + k f(r) \le 0, \qquad f(0) = 0,\quad f'(0) = 1.
@@ -674,7 +654,7 @@ $$
 由法坐标系中 $g_{ij}(x) = \delta_{ij} + O(|x|^2)$ 知 $r \to 0^+$ 时比值趋于 $1$，定理得证。 $\blacksquare$
 
 > [!NOTE] 贯通视角：曲率比较如何为非光滑几何铺路
-> 仔细审视 Bishop–Gromov 定理 5.16 的结论：函数 $r \mapsto \operatorname{Vol}(B_p(r))/\operatorname{Vol}(B_k(r))$ 的单调性只涉及**距离** $d_g$ 与**测度** $\operatorname{Vol}$，完全不显式出现二阶导数或坐标卡！这一惊人观察正是现代综合曲率理论的出发点：在第 7 章中，我们将看到如何用测地三角形比较（Alexandrov $\mathrm{CAT}(k)$ 空间）刻画截面曲率界，以及如何用最优传输 Wasserstein 空间上的熵凸性（Lott–Sturm–Villani $\mathrm{CD}(K, N)$ 条件）在无光滑结构的度量测度空间上重建 Ricci 曲率下界与 Bishop–Gromov 体积比较定理；同时，测地线是路径空间上能量泛函的临界点，指标形式 (定理 5.11) 正是其 Hessian，其负惯性指数等于内部共轭点按重数计数之和（Morse 指标定理）——这是第 17 章有限维 Morse 理论在路径空间上的无穷维原型。
+> 仔细审视 Bishop–Gromov 定理 5.16 的结论：函数 $r \mapsto \operatorname{Vol}(B_p(r))/\operatorname{Vol}(B_k(r))$ 的单调性只涉及**距离** $d_g$ 与**测度** $\operatorname{Vol}$，完全不显式出现二阶导数或坐标卡！这一惊人观察正是现代综合曲率理论的出发点：在第 7 章中，我们将看到如何用测地三角形比较（Alexandrov $\mathrm{CAT}(k)$ 空间）刻画截面曲率界，以及如何用最优传输 Wasserstein 空间上的熵凸性（Lott–Sturm–Villani $\mathrm{CD}(K, N)$ 条件）在无光滑结构的度量测度空间上重建 Ricci 曲率下界与 Bishop–Gromov 体积比较定理；同时，测地线是路径空间上能量泛函的临界点，指标形式 (5.15) 正是其 Hessian，其负惯性指数等于内部共轭点按重数计数之和（Morse 指标定理）——这是第 17 章有限维 Morse 理论在路径空间上的无穷维原型。
 
 ## 5.4 几何镜像：Jacobi 场聚焦、极小曲面与体积比较
 
@@ -797,7 +777,7 @@ $$
 
 并推导法坐标下体积元展开式 $\sqrt{\det g_{ij}(x)} = 1 - \frac{1}{6}R_{ij}(0) x^i x^j + O(|x|^3)$。
 5. **5.5** **[挑战]**  **正 Ricci 曲率空间中极小超曲面的不稳定性。**
-(a) 设 $(\bar M^{m+1}, \bar g)$ 满足 $\overline{\operatorname{Ric}} > 0$，$M^m \subset \bar M^{m+1}$ 是闭的双侧极小超曲面（即存在整体单位法向量场；例如 $M$ 与 $\bar M$ 均可定向时）。利用面积第二变分公式 (定理 5.8) 证明 $M^m$ 必然不稳定（存在 $\phi \in C^\infty(M)$ 使 $-\int_M \phi L\phi\,\mathrm{d} V_g < 0$）。
+(a) 设 $(\bar M^{m+1}, \bar g)$ 满足 $\overline{\operatorname{Ric}} > 0$，$M^m \subset \bar M^{m+1}$ 是闭的双侧极小超曲面（即存在整体单位法向量场；例如 $M$ 与 $\bar M$ 均可定向时）。利用面积第二变分公式 (5.12) 证明 $M^m$ 必然不稳定（存在 $\phi \in C^\infty(M)$ 使 $-\int_M \phi L\phi\,\mathrm{d} V_g < 0$）。
 (b) 对单位球面 $S^3$ 中的全测地赤道 $S^2 \subset S^3$，写出稳定性算子 $L = \Delta_{S^2} + 2$，利用球谐函数特征值 $\lambda_\ell = \ell(\ell+1)$（重数 $2\ell + 1$）确定该极小曲面的 Morse 指标（负特征值个数）与零度（$\operatorname{ker} L$ 维数），并给出零空间的几何解释。
 6. **5.6** **[编程]**  **旋转椭球经线 Jacobi 场与 Sturm–Bonnet–Myers 界验证。**
 考虑旋转椭球 $M_a : x^2 + y^2 + z^2/a^2 = 1$，参数化为 $X(u, v) = (\sin u\cos v, \sin u\sin v, a\cos u)$。沿经线 $v = 0$，其弧长元为 $\mathrm{d} s = \sqrt{\cos^2 u + a^2\sin^2 u}\,\mathrm{d} u$，Gauss 曲率为 $K(u) = \frac{a^2}{(\cos^2 u + a^2\sin^2 u)^2}$。编写自包含 Python 代码：

@@ -52,17 +52,11 @@
 \end{solution}
 
 \begin{solution}[3.4]
-设 $F : B^n \to B^n$ 光滑且对一切 $x \in B^n$ 均有 $F(x) \neq x$。记 $v(x) := x - F(x) \neq 0$，射线方程为 $p(t) = F(x) + t\,v(x)$（$t \ge 1$）。令 $\|p(t)\|^2 = 1$，展开得关于 $t$ 的二次方程
+记 $v(x) := x - F(x) \neq 0$，单位方向向量 $u(x) := v(x)/\|v(x)\|$。自 $F(x)$ 经 $x$ 延伸的射线可写作 $r(x) = x + s(x)\,u(x)$，其中取非负根
 \[
-  \|v\|^2 t^2 + 2\langle F(x), v \rangle t + \bigl(\|F(x)\|^2 - 1\bigr) = 0.
+  s(x) = -\langle x, u(x)\rangle + \sqrt{\langle x, u(x)\rangle^2 + 1 - \|x\|^2}
 \]
-记 $a = \|v\|^2 > 0$，$b = \langle F(x), v \rangle$，$c = \|F(x)\|^2 - 1 \le 0$，判别式为
-\[
-  \Delta(x) := b^2 - ac = \langle F(x), v \rangle^2 + \|v\|^2\bigl(1 - \|F(x)\|^2\bigr).
-\]
-需证对一切 $x \in B^n$ 严格有 $\Delta(x) > 0$。由于 $\|v\|^2 > 0$ 且 $1 - \|F(x)\|^2 \ge 0$，若 $\Delta(x) = 0$，必同时有 $\|F(x)\| = 1$ 与 $\langle F(x), x - F(x) \rangle = 0$；但后式即 $\langle F(x), x \rangle = \|F(x)\|^2 = 1$，由 Cauchy--Schwarz 不等式 $1 = \langle F(x), x \rangle \le \|F(x)\|\|x\| \le 1$，等号成立迫使 $x = F(x)$，与无不动点假设矛盾！故 $\Delta(x) > 0$ 在紧球 $B^n$ 上恒成立。
-
-于是取正根 $t(x) = \frac{-b + \sqrt{\Delta(x)}}{a}$，因 $a > 0$ 且 $\Delta(x) > 0$，$t(x)$ 在 $B^n$ 上光滑，故 $r(x) := F(x) + t(x)(x - F(x)) \in S^{n-1}$ 处处光滑。最后当 $x \in S^{n-1}$ 时，$\|x\| = 1$，直接代入 $t = 1$ 得 $p(1) = x$ 满足 $\|p(1)\|^2 = 1$；又因 $c \le 0$ 表明方程两根之积 $c/a \le 0$，方程至多有一个正根（若 $c = 0$ 则 $\|F(x)\| = 1$ 且 $b = \langle F(x), x \rangle - 1 < 0$，唯一正根为 $-2b/a > 0$，而 $t=1$ 正满足 $a + 2b = \|x\|^2 - \|F(x)\|^2 = 0$），故 $t(x) \equiv 1$，即 $r(x) = x$ 对一切 $x \in S^{n-1}$ 成立。
+（等价地，以 $F(x)$ 为起点写作 $r(x) = F(x) + t(x)\,v(x)$，其中 $t(x) = 1 + s(x)/\|v(x)\|$）。引用第~1 章习题~1.4(b) 解答中的射线收缩光滑性结论：在 $B^n$ 上恒有 $1 - \|x\|^2 \ge 0$，且在边界 $\|x\| = 1$ 处因 $F(x) \in B^n$ 与 $F(x) \neq x$ 必有 $\langle x, u(x)\rangle = \frac{1 - \langle x, F(x)\rangle}{\|x - F(x)\|} > 0$，故根号内判别式在 $B^n$ 上严格为正，从而 $s(x)$ 与 $r : B^n \to S^{n-1}$ 处处光滑；又当 $x \in S^{n-1}$ 时 $1 - \|x\|^2 = 0$ 且 $\langle x, u(x)\rangle > 0$，立即给出 $s(x) = 0$（即 $t(x) = 1$），故 $r|_{S^{n-1}} = \id_{S^{n-1}}$。
 \end{solution}
 
 \begin{solution}[3.5]

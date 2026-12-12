@@ -174,8 +174,7 @@ $$
 > 2. 坐标偏导算子 $\left.\frac{\partial}{\partial x^i}\right|_p(f) := \frac{\partial (f\circ\varphi^{-1})}{\partial x^i}(\varphi(p))$（$i=1,\dots,n$）构成 $T_pM$ 的一组基，从而 $\dim T_pM = n$，且对任意 $v\in T_pM$ 有
 >
 > $$
->
->     v = \sum_{i=1}^n v(x^i)\left.\frac{\partial}{\partial x^i}\right|_p.
+> v = \sum_{i=1}^n v(x^i)\left.\frac{\partial}{\partial x^i}\right|_p. \tag{1.1}
 > $$
 > 3. 映射 $[\gamma]\mapsto \bigl(f\mapsto (f\circ\gamma)'(0)\bigr)$ 给出 $T_p^{\mathrm{geo}}M\xrightarrow{\sim} T_pM$ 的自然双射，且 $v\mapsto (f+\mathfrak{m}_p^2\mapsto v(f))$ 给出 $T_pM\xrightarrow{\sim}(T_p^*M)^*$ 的自然线性同构。
 
@@ -196,7 +195,7 @@ v(f) = \sum_{i=1}^n \bigl(v(x^i)g_i(0) + x^i(p)v(g_i)\bigr)
   = \sum_{i=1}^n v(x^i)\left.\frac{\partial f}{\partial x^i}\right|_p.
 $$
 
-由此可见 $\left.\frac{\partial}{\partial x^1}\right|_p,\dots,\left.\frac{\partial}{\partial x^n}\right|_p$ 张成 $T_pM$。又因 $\left.\frac{\partial}{\partial x^i}\right|_p(x^j)=\delta_i^j$，这 $n$ 个导子线性无关，故构成基且 (命题 1.8) 成立。
+由此可见 $\left.\frac{\partial}{\partial x^1}\right|_p,\dots,\left.\frac{\partial}{\partial x^n}\right|_p$ 张成 $T_pM$。又因 $\left.\frac{\partial}{\partial x^i}\right|_p(x^j)=\delta_i^j$，这 $n$ 个导子线性无关，故构成基且 (1.1) 成立。
 
 (3) 曲线速度算子 $\dot{\gamma}(0)(f)=(f\circ\gamma)'(0)$ 显然是导子，在坐标下为 $\sum_i (x^i\circ\gamma)'(0)\left.\frac{\partial}{\partial x^i}\right|_p$，由此立即看出其仅依赖一阶接触等价类 $[\gamma]$ 且为满单射（对任意 $v=\sum c^i\partial_{x^i}|_p$，取曲线 $\gamma(t)=\varphi^{-1}(tc)$ 即可）。另一方面，由 Leibniz 法则任意 $v\in T_pM$ 在 $\mathfrak{m}_p^2$ 上为零，故诱导出 $\mathfrak{m}_p/\mathfrak{m}_p^2\to{\mathbb{R}}$ 的线性泛函；反过来，任意 $\xi\in(\mathfrak{m}_p/\mathfrak{m}_p^2)^*$ 通过 $v_\xi(f)=\xi(f-f(p)+\mathfrak{m}_p^2)$ 定义导子（验证 $fg - f(p)g(p) - f(p)(g-g(p)) - g(p)(f-f(p))=(f-f(p))(g-g(p))\in\mathfrak{m}_p^2$），二者互逆。 $\blacksquare$
 
@@ -261,17 +260,7 @@ $$
 > T_p S = \ker(\mathrm{d} f_p : T_pM \to T_qN).
 > $$
 
-**证明.** (1) 在初始局部坐标下将 $f$ 视为 ${\mathbb{R}}^m\to{\mathbb{R}}^n$ 且 $f(0)=0$。因 $\operatorname{rank} Df(0)=r$，重排坐标使左上角 $r\times r$ 子块 $\bigl(\frac{\partial f^a}{\partial x^b}(0)\bigr)_{1\le a,b\le r}$ 可逆。构造辅助映射 $\Phi(x^1,\dots,x^m)=(f^1(x),\dots,f^r(x),x^{r+1},\dots,x^m)$，其原点处 Jacobian 为分块下三角可逆矩阵。由卷二·第 3 章的逆函数定理，$\Phi$ 在 $0$ 附近为局部微分同胚，从而给出新坐标 $u=\Phi(x)$。在 $u$-坐标下，$f$ 的前 $r$ 个分量为 $u^1,\dots,u^r$，记后 $n-r$ 个分量为 $h^{r+1}(u),\dots,h^n(u)$。此时 $Df$ 的矩阵形式为
-
-$$
-D(f\circ\Phi^{-1})(u) =
-  \begin{pmatrix}
-    I_r & 0 \\
-    \frac{\partial h}{\partial u'} & \frac{\partial h}{\partial u''}
-  \end{pmatrix},
-$$
-
-其中 $u'=(u^1,\dots,u^r)$，$u''=(u^{r+1},\dots,u^m)$。因局部秩恒为 $r$，必有 $\frac{\partial h}{\partial u''}\equiv 0$，故在充分小凸邻域内 $h$ 仅依赖于 $u'$。再在目标空间作局部微分同胚 $\Psi(y',y'')=(y', y'' - h(y'))$，即得 $(\Psi\circ f\circ\Phi^{-1})(u',u'')=(u',0)$。
+**证明.** (1) 取 $p$ 附近的初始局部图卡 $(U_0,\varphi_0)$（$\varphi_0(p)=0$）与 $f(p)$ 附近的局部图卡 $(V_0,\psi_0)$（$\psi_0(f(p))=0$），满足 $f(U_0)\subseteq V_0$，则局部表示 $\tilde{f}=\psi_0\circ f\circ\varphi_0^{-1}\colon \varphi_0(U_0)\to\psi_0(V_0)$ 是欧氏开集间满足 $\tilde{f}(0)=0$ 且局部常秩为 $r$ 的光滑映射。直接调用卷二·第 3 章（定理 3.13）的常秩定理，存在原点附近的局部微分同胚 $\Phi$ 与 $\Psi$（$\Phi(0)=0,\ \Psi(0)=0$）使得 $(\Psi\circ\tilde{f}\circ\Phi^{-1})(x^1,\dots,x^m)=(x^1,\dots,x^r,0,\dots,0)$。在适当缩小的邻域 $U\subseteq U_0$ 与 $V\subseteq V_0$ 上令 $\varphi=\Phi\circ\varphi_0$、$\psi=\Psi\circ\psi_0$，即得所求图卡。
 
 (2) 设 $p\in S=f^{-1}(q)$。因 $\mathrm{d} f_p$ 满射（秩为 $n$），由矩阵秩的下半连续性，$\mathrm{d} f_x$ 在 $p$ 的某开邻域上恒保持满秩 $n$。应用 (1) 中常秩定理（取 $r=n$），在局部图卡 $(U,\varphi)$ 与 $(V,\psi)$ 下（$\psi(q)=0$），$f$ 化为投影 $(x^1,\dots,x^m)\mapsto (x^1,\dots,x^n)$。于是
 
@@ -456,7 +445,7 @@ $$
 3. **环面 $T^2={\mathbb{R}}^2/(2\pi{\mathbb{Z}})^2$**：常向量场 $\partial_\theta$ 无零点，和为 $0$；对 $V(\theta,\phi)=(\sin\theta,\sin\phi)$，四个零点为 $(0,0),(0,\pi),(\pi,0),(\pi,\pi)$，线性化矩阵 $\operatorname{diag}(\cos\theta,\cos\phi)$ 的行列式符号依次为 $+1,-1,-1,+1$，总和 $1-1-1+1=0=\chi(T^2)$。
 
 > [!NOTE] 无坐标结构与局部计算的辩证统一
-> 本章呈现了现代微分几何的典型范式转换：**定义力求无坐标、计算善用好坐标、结论升格为不变量**。切空间作为导子空间 $T_pM$ 与推前 $\mathrm{d} f_p$ 均无需依赖坐标系，从而自然满足函子性（链式法则）；但在证明常秩定理与横截原像时，巧妙选取切片图卡可瞬间将非线性映射化为线性投影。进一步地，Sard 定理与带边一维流形的拓扑分类架起了从局部微积分通往整体拓扑的桥梁——有限个正则原像点上的局部 Jacobian 符号之和竟在一切光滑形变下纹丝不动。在第 3 章引入外微分形式及其积分后，还可证明 Brouwer 映射度同时拥有纯分析的积分表达 $\int_M f^*\omega=\deg(f)\int_N\omega$（$\omega\in\Omega^n(N)$），第 1.4 节的数值实验即以此为路径 B。
+> 本章呈现了现代微分几何的典型范式转换：**定义力求无坐标、计算善用好坐标、结论升格为不变量**。切空间作为导子空间 $T_pM$ 与推前 $\mathrm{d} f_p$ 均无需依赖坐标系，从而自然满足函子性（链式法则）；但在证明常秩定理与横截原像时，巧妙选取切片图卡可瞬间将非线性映射化为线性投影。进一步地，Sard 定理与带边一维流形的拓扑分类架起了从局部微积分通往整体拓扑的桥梁——有限个正则原像点上的局部 Jacobian 符号之和竟在一切光滑形变下纹丝不动。结合第 3 章的外微分形式与流形积分，Brouwer 映射度亦具有分析的积分表达 $\int_M f^*\omega=\deg(f)\int_N\omega$（$\omega\in\Omega^n(N)$），第 1.4 节的数值实验即以此为路径 B。
 
 ## 1.4 几何镜像：球面图卡转移与 Brouwer 映射度数值计算
 
@@ -557,7 +546,7 @@ for name, fn, rts in cases:
 
 上述代码实际运行结果汇总如下（中心差分步长 $h=10^{-6}$，球面网格 $120\times 240$）：
 
-**表：定向转移行列式与 $S^2$ 映射度双路径实测输出**
+**表 1.1：定向转移行列式与 $S^2$ 映射度双路径实测输出**
 
 | 检验对象 | 几何/映射类型 | 离散计数/解析值 | 数值积分/差分 |
 | --- | --- | --- | --- |

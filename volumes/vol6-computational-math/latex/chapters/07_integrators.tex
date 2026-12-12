@@ -152,7 +152,7 @@ Dahlquist 第二障碍解释了数值计算中的两项关键设计选择：其�
 设光滑\term{哈密顿量} $H:\R^{2d}\to\R$ 依赖于广义坐标 $q\in\R^d$ 与共轭动量 $p\in\R^d$，记 $z=(q^T,p^T)^T$ 与标准辛矩阵 $J := \begin{pmatrix}0 & I_d \\ -I_d & 0\end{pmatrix}$（满足 $J^T=-J=J^{-1}$）。正则\term{哈密顿方程}为
 \begin{equation}\label{eq:ch7-ham-eq}
   q' = \grad_p H(q,p),\qquad p' = -\grad_q H(q,p)
-  \quad\Longleftrightarrow\quad z' = J^{-1}\grad H(z).
+  \quad\Longleftrightarrow\quad z' = J\grad H(z).
 \end{equation}
 称光滑单步离散映射 $\Phi_h: \R^{2d}\to\R^{2d}$ 是一个\term{辛积分器}（symplectic integrator），若其 Jacobian 矩阵 $D\Phi_h(z)$ 处处保持标准辛双线性型：
 \begin{equation}\label{eq:ch7-symplectic-cond}
@@ -176,7 +176,7 @@ Dahlquist 第二障碍解释了数值计算中的两项关键设计选择：其�
   是显式、时间对称（$\Phi_{-h}\circ\Phi_h=\id$）、二阶精度且严格保辛的积分器。
   \item 对任意一般（未必可分离）光滑哈密顿量 $H\in C^2(\R^{2d})$，\term{隐式中点法}
   \[
-    z_{n+1} = z_n + h\,J^{-1}\grad H\Bigl(\frac{z_n + z_{n+1}}{2}\Bigr)
+    z_{n+1} = z_n + h\,J\grad H\Bigl(\frac{z_n + z_{n+1}}{2}\Bigr)
   \]
   在充分小步长下严格保辛且时间对称。
 \end{enumerate}
@@ -201,11 +201,11 @@ Dahlquist 第二障碍解释了数值计算中的两项关键设计选择：其�
 
 (2) 记 $\bar{z}:=\frac{z_n+z_{n+1}}{2}$ 与对称 Hessian 矩阵 $S:=\Hess H(\bar{z})=S^T$。对隐式中点方程两端关于 $z_n$ 求全微分得
 \[
-  D\Phi_h - I = \frac{h}{2} J^{-1} S\,(I + D\Phi_h)
+  D\Phi_h - I = \frac{h}{2} J S\,(I + D\Phi_h)
   \;\Longrightarrow\;
-  \Bigl(I - \frac{h}{2}J^{-1}S\Bigr)D\Phi_h = I + \frac{h}{2}J^{-1}S.
+  \Bigl(I - \frac{h}{2}JS\Bigr)D\Phi_h = I + \frac{h}{2}JS.
 \]
-记 $M := \frac{h}{2}J^{-1}S$，由 $J^T=-J$ 与 $S^T=S$ 易验 $(JM)^T = (\frac{h}{2}S)^T = \frac{h}{2}S = JM$，即 $M^T J = -JM$。于是 $D\Phi_h = (I-M)^{-1}(I+M)$（Cayley 变换）满足
+记 $M := \frac{h}{2}JS$，由 $J^T=-J$、$J^2=-I$ 与 $S^T=S$ 易验 $(JM)^T = (-\frac{h}{2}S)^T = -\frac{h}{2}S = JM$，即 $M^T J = -JM$。于是 $D\Phi_h = (I-M)^{-1}(I+M)$（Cayley 变换）满足
 \begin{align*}
   (D\Phi_h)^T J\, D\Phi_h
   &= (I+M^T)(I-M^T)^{-1} J (I-M)^{-1}(I+M) \\
@@ -552,7 +552,7 @@ Slopes: EMs=0.50 Mils=0.99 EMw=0.92
 \begin{enumerate}
   \item \textbf{微分几何与随机分析接口}：保辛条件 \eqref{eq:ch7-symplectic-cond} 正是卷四·第~8 章辛流形上拉回保 $2$-形式 $\Phi_h^*\omega = \omega$ 的坐标表达；而引理~\ref{lem:ch7-ito-double} 的 It\^o 二重积分直接脱胎于卷二·第~21 章布朗运动二次变差理论。
   \item \textbf{与偏微分方程接口}：第~8 章在将抛物型热扩散或对流扩散 PDE 半离散为高维刚性常微分方程组（线方法）时，A/L-稳定性直接决定隐式时间推进（如 Crank--Nicolson vs BDF/Radau）是否抑制高频空间振荡。
-  \item \textbf{与 MCMC 采样及扩散生成模型接口}：第~16 章的哈密顿蒙特卡洛（HMC）核心引擎正是定理~\ref{thm:ch7-verlet-symplectic} 的蛙跳 Verlet 辛积分器（利用保体积与时间可逆性保证 Metropolis 接受率无 Jacobian 畸变且长期高接受率）；而无调整 Langevin 采样（LMC）与第~20 章得分扩散生成模型，本质上就是对 Langevin/逆时 SDE 执行 Euler--Maruyama 及其高阶指数/预测-校正离散。
+  \item \textbf{与 MCMC 采样及扩散生成模型接口}：第~16 章的哈密顿蒙特卡洛（HMC）核心引擎正是定理~\ref{thm:ch7-verlet-symplectic} 的蛙跳 Verlet 辛积分器（利用保体积与时间可逆性保证 Metropolis 接受率无 Jacobian 畸变且长期高接受率）；而无调整 Langevin 采样（LMC）与第~17 章得分扩散生成模型，本质上就是对 Langevin/逆时 SDE 执行 Euler--Maruyama 及其高阶指数/预测-校正离散。
 \end{enumerate}
 \end{masterbox}
 

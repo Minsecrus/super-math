@@ -17,9 +17,8 @@ $$
 > 在定向 $n$ 维 Riemann 流形 $(M,g)$ 上，**Hodge 星算子**（Hodge star operator）是唯一满足如下恒等式的 $C^\infty(M)$-线性丛同构 $*\colon \Omega^k(M)\to\Omega^{n-k}(M)$：
 >
 > $$
->
->   \alpha\wedge *\beta = \langle \alpha,\beta\rangle\,\mathrm{d}\operatorname{Vol},
->   \qquad \forall\,\alpha,\beta\in\Omega^k(M).
+> \alpha\wedge *\beta = \langle \alpha,\beta\rangle\,\mathrm{d}\operatorname{Vol},
+>   \qquad \forall\,\alpha,\beta\in\Omega^k(M). \tag{17.1}
 > $$
 >
 > 在紧支光滑 $k$-形式空间 $\Omega_c^k(M)$（当 $M$ 闭时即 $\Omega^k(M)$）上，定义全局 **$L^2$ 内积**与范数：
@@ -49,9 +48,8 @@ $$
 > 定义**余微分**（codifferential）$\mathrm{d}^*\colon \Omega^k(M)\to\Omega^{k-1}(M)$ 为（约定 $\mathrm{d}^*|_{\Omega^0}=0$）：
 >
 > $$
->
->   \mathrm{d}^*\beta := (-1)^{n(k+1)+1}*\mathrm{d} *\beta,
->   \qquad \beta\in\Omega^k(M).
+> \mathrm{d}^*\beta := (-1)^{n(k+1)+1}*\mathrm{d} *\beta,
+>   \qquad \beta\in\Omega^k(M). \tag{17.2}
 > $$
 >
 > 则对任意 $\alpha\in\Omega^{k-1}_c(M)$ 与 $\beta\in\Omega^k_c(M)$（当 $M$ 闭时对任意光滑形式），均有形式伴随恒等式
@@ -161,7 +159,7 @@ $$
 \end{aligned}
 $$ $\blacksquare$
 
-要从有限维线性代数的正交直和过渡到无穷维微分形式空间，核心分析引擎是 $\Delta$ 的椭圆性。在任意点 $p\in M$ 的 Riemann 法坐标中，直接展开 $\mathrm{d}\mathrm{d}^*+\mathrm{d}^*\mathrm{d}$ 的二阶主部可得主象征 $\sigma_2(\Delta)(p,\xi) = |\xi|_g^2\,\mathrm{id}_{\Lambda^k T_p^*M}$（当 $\xi\neq 0$ 时为正定数乘），故 $\Delta$ 是二阶自伴椭圆微分算子。调用卷二·第 16 章的椭圆正则性定理与第 15 章的 Sobolev 紧嵌入定理，便得微分几何与全局分析的核心基石：
+要从有限维线性代数的正交直和过渡到无穷维微分形式空间，核心分析引擎是 $\Delta$ 的椭圆性。在任意点 $p\in M$ 的 Riemann 法坐标中，直接展开 $\mathrm{d}\mathrm{d}^*+\mathrm{d}^*\mathrm{d}$ 的二阶主部可得主象征 $\sigma_2(\Delta)(p,\xi) = |\xi|_g^2\,\mathrm{id}_{\Lambda^k T_p^*M}$（当 $\xi\neq 0$ 时为正定数乘），故 $\Delta$ 是二阶自伴椭圆微分算子。调用卷二·第 16 章的椭圆正则性定理与卷二·第 15 章的 Sobolev 紧嵌入定理，便得微分几何与全局分析的核心基石：
 
 > [!IMPORTANT] 定理 17.6（Hodge 分解定理）
 > 设 $(M,g)$ 为闭定向 $n$ 维 Riemann 流形。对每个 $0\le k\le n$：
@@ -170,10 +168,9 @@ $$ $\blacksquare$
 > 2. 光滑 $k$-形式空间具有 $L^2$-正交直和分解
 >
 > $$
->
->     \Omega^k(M)
+> \Omega^k(M)
 >     = \mathcal{H}^k(M) \oplus \mathrm{d}\Omega^{k-1}(M) \oplus \mathrm{d}^*\Omega^{k+1}(M)
->     = \mathcal{H}^k(M) \oplus \Delta\Omega^k(M).
+>     = \mathcal{H}^k(M) \oplus \Delta\Omega^k(M). \tag{17.3}
 > $$
 > 3. 存在唯一连续线性算子（称为 **Green 算子**）$G\colon \Omega^k(M)\to \mathcal{H}^k(M)^\perp\cap\Omega^k(M)$，使对任意 $\alpha\in\Omega^k(M)$ 有
 >
@@ -189,21 +186,19 @@ $$ $\blacksquare$
 *第一步（先验估计与有限维性）。*因 $\Delta$ 是二阶椭圆算子且 $M$ 紧致，由椭圆先验估计存在常数 $C>0$ 使
 
 $$
-
-  \|\alpha\|_{W^{2,2}} \le C\bigl(\|\Delta\alpha\|_{L^2} + \|\alpha\|_{L^2}\bigr),
-  \qquad \forall\,\alpha\in W^{2,2}\Omega^k.
+\|\alpha\|_{W^{2,2}} \le C\bigl(\|\Delta\alpha\|_{L^2} + \|\alpha\|_{L^2}\bigr),
+  \qquad \forall\,\alpha\in W^{2,2}\Omega^k. \tag{17.4}
 $$
 
-此式首先表明 $\Delta\colon W^{2,2}\Omega^k\subset L^2\Omega^k\to L^2\Omega^k$ 是闭稠定自伴算子。设 $(\alpha_m)\subset\ker\Delta$ 在 $L^2$ 中有界，则由 (定理 17.6) 知 $(\alpha_m)$ 在 $W^{2,2}$ 中有界；由 Rellich–Kondrachov 紧嵌入 $W^{2,2}\Omega^k\hookrightarrow L^2\Omega^k$，存在 $L^2$-收敛子列。故闭子空间 $\ker\Delta$ 的单位球紧致，由 Riesz 引理得 $\dim\ker\Delta < \infty$。再由 Weyl 椭圆正则性（$\Delta\alpha=0$ 的弱解必光滑），$\ker\Delta = \mathcal{H}^k(M)\subset\Omega^k(M)$。
+此式首先表明 $\Delta\colon W^{2,2}\Omega^k\subset L^2\Omega^k\to L^2\Omega^k$ 是闭稠定自伴算子。设 $(\alpha_m)\subset\ker\Delta$ 在 $L^2$ 中有界，则由 (17.4) 知 $(\alpha_m)$ 在 $W^{2,2}$ 中有界；由 Rellich–Kondrachov 紧嵌入 $W^{2,2}\Omega^k\hookrightarrow L^2\Omega^k$，存在 $L^2$-收敛子列。故闭子空间 $\ker\Delta$ 的单位球紧致，由 Riesz 引理得 $\dim\ker\Delta < \infty$。再由 Weyl 椭圆正则性（$\Delta\alpha=0$ 的弱解必光滑），$\ker\Delta = \mathcal{H}^k(M)\subset\Omega^k(M)$。
 
 *第二步（Poincaré 不等式与闭值域）。*断言存在 $C_1>0$，对所有 $\alpha\in W^{2,2}\Omega^k\cap \mathcal{H}^k(M)^\perp$ 成立
 
 $$
-
-  \|\alpha\|_{L^2} \le C_1 \|\Delta\alpha\|_{L^2}.
+\|\alpha\|_{L^2} \le C_1 \|\Delta\alpha\|_{L^2}. \tag{17.5}
 $$
 
-反设不然，则存在 $(\alpha_m)\subset W^{2,2}\Omega^k\cap \mathcal{H}^k(M)^\perp$ 满足 $\|\alpha_m\|_{L^2}=1$ 且 $\|\Delta\alpha_m\|_{L^2}\to 0$。由 (定理 17.6) 知 $(\alpha_m)$ 在 $W^{2,2}$ 中有界，按紧嵌入抽子列使其在 $L^2$ 中强收敛于 $\alpha_\infty$，且 $\|\alpha_\infty\|_{L^2}=1$、$\alpha_\infty\in\mathcal{H}^k(M)^\perp$。因 $\Delta$ 为闭算子且 $(\alpha_m,\Delta\alpha_m)\to(\alpha_\infty,0)$，必有 $\alpha_\infty\in\ker\Delta=\mathcal{H}^k(M)$，与 $\alpha_\infty\perp\mathcal{H}^k(M)$ 且 $\|\alpha_\infty\|_{L^2}=1$ 矛盾。由 (定理 17.6) 与 (定理 17.6) 合并得 $\|\alpha\|_{W^{2,2}}\le C'\|\Delta\alpha\|_{L^2}$，立推值域 $\operatorname{im}(\Delta|_{W^{2,2}})$ 在 $L^2\Omega^k$ 中闭。
+反设不然，则存在 $(\alpha_m)\subset W^{2,2}\Omega^k\cap \mathcal{H}^k(M)^\perp$ 满足 $\|\alpha_m\|_{L^2}=1$ 且 $\|\Delta\alpha_m\|_{L^2}\to 0$。由 (17.4) 知 $(\alpha_m)$ 在 $W^{2,2}$ 中有界，按紧嵌入抽子列使其在 $L^2$ 中强收敛于 $\alpha_\infty$，且 $\|\alpha_\infty\|_{L^2}=1$、$\alpha_\infty\in\mathcal{H}^k(M)^\perp$。因 $\Delta$ 为闭算子且 $(\alpha_m,\Delta\alpha_m)\to(\alpha_\infty,0)$，必有 $\alpha_\infty\in\ker\Delta=\mathcal{H}^k(M)$，与 $\alpha_\infty\perp\mathcal{H}^k(M)$ 且 $\|\alpha_\infty\|_{L^2}=1$ 矛盾。由 (17.5) 与 (17.4) 合并得 $\|\alpha\|_{W^{2,2}}\le C'\|\Delta\alpha\|_{L^2}$，立推值域 $\operatorname{im}(\Delta|_{W^{2,2}})$ 在 $L^2\Omega^k$ 中闭。
 
 *第三步（$L^2$ 分解与光滑正则性）。*因 $\Delta$ 自伴且值域闭，泛函分析的闭值域定理给出 $L^2$-正交分解
 
@@ -224,7 +219,7 @@ $$
 \end{aligned}
 $$
 
-即知 $\mathcal{H}^k(M)$、$\mathrm{d}\Omega^{k-1}(M)$、$\mathrm{d}^*\Omega^{k+1}(M)$ 两两 $L^2$-正交且三者之和覆盖 $\Omega^k(M)$，故 (定理 17.6) 成立。
+即知 $\mathcal{H}^k(M)$、$\mathrm{d}\Omega^{k-1}(M)$、$\mathrm{d}^*\Omega^{k+1}(M)$ 两两 $L^2$-正交且三者之和覆盖 $\Omega^k(M)$，故 (17.3) 成立。
 
 *第五步（Green 算子的交换性）。*因 $\mathrm{d}\Delta = \mathrm{d}\mathrm{d}^*\mathrm{d} = \Delta\mathrm{d}$ 且 $\mathrm{d}(\mathcal{H}^k)=0$，对任意 $\alpha\in\Omega^k(M)$ 有 $\mathrm{d}\alpha = \mathrm{d}\Delta G\alpha = \Delta(\mathrm{d} G\alpha)$，又 $\mathrm{d} G\alpha \in \mathrm{d}\Omega^k \perp \mathcal{H}^{k+1}$ 与 $G\mathrm{d}\alpha\perp\mathcal{H}^{k+1}$ 同满足 $\Delta(\cdot)=\mathrm{d}\alpha$，由 $\Delta$ 在 $(\mathcal{H}^{k+1})^\perp$ 上的单射性即得 $\mathrm{d} G = G\mathrm{d}$。同理可证 $G$ 与 $\mathrm{d}^*,\Delta,*$ 均交换。 $\blacksquare$
 
@@ -241,7 +236,7 @@ $$
 >
 >   非退化。
 
-**证明.** (1) 由引理 17.5(1)，每个 $h\in\mathcal{H}^k(M)$ 均闭，故 $\Phi$ 良定义。若 $\Phi(h)=0$，则 $h\in\mathcal{H}^k(M)\cap \mathrm{d}\Omega^{k-1}(M)=\{0\}$（正交直和），故 $\Phi$ 单射。对任意闭形式 $\alpha\in\Omega^k(M)$，按 (定理 17.6) 写 $\alpha = h + \mathrm{d}\mu + \mathrm{d}^*\nu$；因 $\mathrm{d}\alpha=0$ 且 $\mathrm{d} h=\mathrm{d}^2\mu=0$，有 $\mathrm{d}\mathrm{d}^*\nu=0$，从而 $\|\mathrm{d}^*\nu\|_{L^2}^2 = \langle\mathrm{d}\mathrm{d}^*\nu,\nu\rangle_{L^2}=0 \implies \mathrm{d}^*\nu=0$，故 $\alpha = h+\mathrm{d}\mu$ 即 $[\alpha]=[h]=\Phi(h)$，证得 $\Phi$ 满射。
+**证明.** (1) 由引理 17.5(1)，每个 $h\in\mathcal{H}^k(M)$ 均闭，故 $\Phi$ 良定义。若 $\Phi(h)=0$，则 $h\in\mathcal{H}^k(M)\cap \mathrm{d}\Omega^{k-1}(M)=\{0\}$（正交直和），故 $\Phi$ 单射。对任意闭形式 $\alpha\in\Omega^k(M)$，按 (17.3) 写 $\alpha = h + \mathrm{d}\mu + \mathrm{d}^*\nu$；因 $\mathrm{d}\alpha=0$ 且 $\mathrm{d} h=\mathrm{d}^2\mu=0$，有 $\mathrm{d}\mathrm{d}^*\nu=0$，从而 $\|\mathrm{d}^*\nu\|_{L^2}^2 = \langle\mathrm{d}\mathrm{d}^*\nu,\nu\rangle_{L^2}=0 \implies \mathrm{d}^*\nu=0$，故 $\alpha = h+\mathrm{d}\mu$ 即 $[\alpha]=[h]=\Phi(h)$，证得 $\Phi$ 满射。
 
 (2) 由引理 17.5(2)，$*$ 保持调和形式且 $*^2=\pm\mathrm{id}$ 可逆，故 $*\colon \mathcal{H}^k(M)\xrightarrow{\sim}\mathcal{H}^{n-k}(M)$，立得 $b_k(M)=b_{n-k}(M)$。对任意非零类 $[\alpha]\in H^k_{\mathrm{dR}}(M)$，取其唯一调和代表 $h\neq 0$，则 $*h\in\mathcal{H}^{n-k}(M)$ 闭且 $\int_M h\wedge(*h) = \|h\|_{L^2}^2 > 0$，故配对非退化。 $\blacksquare$
 
@@ -304,8 +299,7 @@ $$
 > 设 $p\in M$ 是光滑函数 $f\colon M^n\to{\mathbb{R}}$ 的指标为 $\lambda$ 的非退化临界点。则存在 $p$ 的开邻域 $U$ 及以 $p$ 为原点的局部坐标系 $y=(y^1,\dots,y^n)\colon U\to{\mathbb{R}}^n$（$y(p)=0$），使得在 $U$ 上精确成立标准二次型：
 >
 > $$
->
->   f(y) = f(p) - (y^1)^2 - \cdots - (y^\lambda)^2 + (y^{\lambda+1})^2 + \cdots + (y^n)^2.
+> f(y) = f(p) - (y^1)^2 - \cdots - (y^\lambda)^2 + (y^{\lambda+1})^2 + \cdots + (y^n)^2. \tag{17.6}
 > $$
 
 **证明.** 取 $p$ 附近任意局部坐标系 $x=(x^1,\dots,x^n)$ 使 $x(p)=0$，且不妨设坐标域是凸球 $B_\delta(0)\subset{\mathbb{R}}^n$。不失一般性令 $f(p)=0$。
@@ -330,11 +324,10 @@ $$
 *第二步（光滑变体 Gram–Schmidt 合同对角化）。*对 $r=0,1,\dots,n$ 归纳构造 $0$ 附近的光滑局部坐标系 $u=(u^1,\dots,u^n)$，使
 
 $$
-
-  f(u) = \sum_{a=1}^r \varepsilon_a (u^a)^2 + \sum_{i,j=r+1}^n h_{ij}^{(r)}(u)\,u^i u^j,
+f(u) = \sum_{a=1}^r \varepsilon_a (u^a)^2 + \sum_{i,j=r+1}^n h_{ij}^{(r)}(u)\,u^i u^j, \tag{17.7}
 $$
 
-其中 $\varepsilon_a\in\{+1,-1\}$，且对称矩阵 $\bigl(h_{ij}^{(r)}(0)\bigr)_{i,j>r}$ 非退化。$r=0$ 已由第一步成立。假设 (定理 17.10) 对 $r-1$ 成立（为简洁略去上标 $(r-1)$）。因对称矩阵 $(h_{ij}(0))_{i,j\ge r}$ 非退化，对坐标 $(u^r,\dots,u^n)$ 作一次常系数线性变换即可使 $h_{rr}(0)\neq 0$。取 $\varepsilon_r := \operatorname{sgn}(h_{rr}(0))\in\{\pm 1\}$，在充分小的邻域内 $|h_{rr}(u)|>0$ 光滑。对二次型作配方：
+其中 $\varepsilon_a\in\{+1,-1\}$，且对称矩阵 $\bigl(h_{ij}^{(r)}(0)\bigr)_{i,j>r}$ 非退化。$r=0$ 已由第一步成立。假设 (17.7) 对 $r-1$ 成立（为简洁略去上标 $(r-1)$）。因对称矩阵 $(h_{ij}(0))_{i,j\ge r}$ 非退化，对坐标 $(u^r,\dots,u^n)$ 作一次常系数线性变换即可使 $h_{rr}(0)\neq 0$。取 $\varepsilon_r := \operatorname{sgn}(h_{rr}(0))\in\{\pm 1\}$，在充分小的邻域内 $|h_{rr}(u)|>0$ 光滑。对二次型作配方：
 
 $$
 \begin{aligned}
@@ -353,12 +346,12 @@ $$
 
 在原点 $u=0$ 处，Jacobi 矩阵 $D\Phi(0)$ 是上三角阵，其对角元除第 $r$ 项为 $\sqrt{|h_{rr}(0)|}>0$ 外其余全为 $1$，故 $\det D\Phi(0)=\sqrt{|h_{rr}(0)|}\neq 0$。由反函数定理，$\Phi$ 在 $0$ 的某个开邻域上是光滑微分同胚；令 $h_{ij}^{(r)}(\tilde{u}) := \bigl(h_{ij}-\frac{h_{ri}h_{rj}}{h_{rr}}\bigr)\circ\Phi^{-1}(\tilde{u})$；由 Schur 补公式 $\det\bigl(h_{ij}(0)\bigr)_{i,j\ge r} = h_{rr}(0)\det\bigl(h^{(r)}_{ij}(0)\bigr)_{i,j>r}$ 知后者仍非退化，即完成第 $r$ 步归纳。
 
-当 $r=n$ 时重排坐标使全部 $\varepsilon_a=-1$ 排在前 $\tilde\lambda$ 位，得形如 (定理 17.10) 的表达式。在 $y$-坐标下 $\operatorname{Hess}_p(f) = \mathrm{diag}(-2,\dots,-2,+2,\dots,+2)$，其负特征值个数为 $\tilde\lambda$；由指标的坐标无关性知 $\tilde\lambda=\lambda$。 $\blacksquare$
+当 $r=n$ 时重排坐标使全部 $\varepsilon_a=-1$ 排在前 $\tilde\lambda$ 位，得形如 (17.6) 的表达式。在 $y$-坐标下 $\operatorname{Hess}_p(f) = \mathrm{diag}(-2,\dots,-2,+2,\dots,+2)$，其负特征值个数为 $\tilde\lambda$；由指标的坐标无关性知 $\tilde\lambda=\lambda$。 $\blacksquare$
 
 > [!IMPORTANT] 推论 17.11（临界点孤立性与有限性）
 > 光滑函数的非退化临界点必为孤立临界点。特别地，紧流形上任意 Morse 函数的临界点集 $\operatorname{Crit}(f)$ 必为有限集。
 
-**证明.** 在 Morse 坐标 (定理 17.10) 中，$\mathrm{d} f = 2\bigl(-\sum_{i=1}^\lambda y^i\mathrm{d} y^i + \sum_{j=\lambda+1}^n y^j\mathrm{d} y^j\bigr)$ 仅在 $y=0$ 处为零，故 $p$ 在邻域 $U$ 内无其他临界点。当 $M$ 紧致时，由离散子集的紧致性即知 $\operatorname{Crit}(f)$ 有限。 $\blacksquare$
+**证明.** 在 Morse 坐标 (17.6) 中，$\mathrm{d} f = 2\bigl(-\sum_{i=1}^\lambda y^i\mathrm{d} y^i + \sum_{j=\lambda+1}^n y^j\mathrm{d} y^j\bigr)$ 仅在 $y=0$ 处为零，故 $p$ 在邻域 $U$ 内无其他临界点。当 $M$ 紧致时，由离散子集的紧致性即知 $\operatorname{Crit}(f)$ 有限。 $\blacksquare$
 
 Morse 函数不仅存在，而且在函数空间中几乎无处不在：
 
@@ -497,8 +490,7 @@ $$
 > 设 $f\colon M^n\to{\mathbb{R}}$ 为闭流形上的 Morse 函数，$c_k(f)$ 为指标为 $k$ 的临界点个数，$b_k(M;\mathbb{F})=\dim_{\mathbb{F}} H_k(M;\mathbb{F})$ 为任一系数域 $\mathbb{F}$ 下的 Betti 数。记 Morse 多项式 $P_f(t):=\sum_{k=0}^n c_k(f)t^k$ 与 Poincaré 多项式 $P_M(t):=\sum_{k=0}^n b_k(M;\mathbb{F})t^k$。则存在非负整系数多项式 $Q(t)=\sum_{k=0}^{n-1} q_k t^k$ 满足
 >
 > $$
->
->   P_f(t) - P_M(t) = (1+t)Q(t).
+> P_f(t) - P_M(t) = (1+t)Q(t). \tag{17.8}
 > $$
 >
 > 等价地，对所有 $0\le k\le n$ 成立：
@@ -532,9 +524,9 @@ H_*(M_i,M_{i-1};\mathbb{F})
   \cong \bigoplus_{p\in\operatorname{Crit}_i} H_*(D^{\lambda(p)},\partial D^{\lambda(p)};\mathbb{F}).
 $$
 
-因 $H_k(D^\lambda,\partial D^\lambda;\mathbb{F})$ 仅在 $k=\lambda$ 时为一维 $\mathbb{F}$、其余维数为零，故 $P_{M_i,M_{i-1}}(t) = \sum_{p\in\operatorname{Crit}_i} t^{\lambda(p)}$，求和即得 $\sum_{i=1}^\nu P_{M_i,M_{i-1}}(t) = P_f(t)$，证毕 (定理 17.17)。
+因 $H_k(D^\lambda,\partial D^\lambda;\mathbb{F})$ 仅在 $k=\lambda$ 时为一维 $\mathbb{F}$、其余维数为零，故 $P_{M_i,M_{i-1}}(t) = \sum_{p\in\operatorname{Crit}_i} t^{\lambda(p)}$，求和即得 $\sum_{i=1}^\nu P_{M_i,M_{i-1}}(t) = P_f(t)$，证毕 (17.8)。
 
-将 (定理 17.17) 两边同乘 $(1+t)^{-1} = \sum_{m\ge 0}(-1)^m t^m$，比较 $t^k$ 系数即得 $\sum_{j=0}^k (-1)^{k-j}(c_j-b_j) = q_k \ge 0$，此即强 Morse 不等式 (1)。将 (1) 对 $k$ 与 $k-1$ 相加（或直接对比 $c_k-b_k = q_k+q_{k-1}\ge 0$）得弱不等式 (2)。最后在 (定理 17.17) 中令 $t=-1$，右边归零，立得 (3)。 $\blacksquare$
+将 (17.8) 两边同乘 $(1+t)^{-1} = \sum_{m\ge 0}(-1)^m t^m$，比较 $t^k$ 系数即得 $\sum_{j=0}^k (-1)^{k-j}(c_j-b_j) = q_k \ge 0$，此即强 Morse 不等式 (1)。将 (1) 对 $k$ 与 $k-1$ 相加（或直接对比 $c_k-b_k = q_k+q_{k-1}\ge 0$）得弱不等式 (2)。最后在 (17.8) 中令 $t=-1$，右边归零，立得 (3)。 $\blacksquare$
 
 若某 Morse 函数使所有弱不等式均取等号（即 $P_f(t)=P_M(t)$），则称其为**$\mathbb{F}$-完美 Morse 函数**。
 

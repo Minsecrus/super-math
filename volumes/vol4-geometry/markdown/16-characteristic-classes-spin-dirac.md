@@ -31,18 +31,16 @@ $$
 > 设 $\varphi\in I^k({\mathfrak{g}})$。则对任意 $Y, X_1,\dots,X_k\in{\mathfrak{g}}$，成立
 >
 > $$
->
->   \sum_{j=1}^k \varphi(X_1,\dots,[Y, X_j],\dots,X_k) = 0.
+> \sum_{j=1}^k \varphi(X_1,\dots,[Y, X_j],\dots,X_k) = 0. \tag{16.1}
 > $$
 >
 > 进一步，若 $F_1,\dots,F_{k-1}\in\Omega^{\mathrm{even}}(U;{\mathfrak{g}})$ 为偶次形式，$F_k, A\in\Omega^\bullet(U;{\mathfrak{g}})$ 任意，则
 >
 > $$
->
->   \sum_{j=1}^k \varphi(F_1,\dots,[A\wedge F_j],\dots,F_k) = 0.
+> \sum_{j=1}^k \varphi(F_1,\dots,[A\wedge F_j],\dots,F_k) = 0. \tag{16.2}
 > $$
 
-**证明.** 对恒等式 $\varphi(\operatorname{Ad}_{\exp(tY)}X_1,\dots,\operatorname{Ad}_{\exp(tY)}X_k) = \varphi(X_1,\dots,X_k)$ 关于 $t$ 在 $t=0$ 处求导即得 (引理 16.2)。对 (引理 16.2)，取可分解元 $A = \alpha\otimes Y$、$F_j = \eta_j\otimes X_j$，其中 $\eta_1,\dots,\eta_{k-1}$ 皆为偶次形式，故 $\alpha$ 跨过 $\eta_1,\dots,\eta_{j-1}$ 时不产生符号因子，每一项均提出共同的外积因子 $\alpha\wedge\eta_1\wedge\cdots\wedge\eta_k$，乘以 (引理 16.2) 左端即得零。 $\blacksquare$
+**证明.** 对恒等式 $\varphi(\operatorname{Ad}_{\exp(tY)}X_1,\dots,\operatorname{Ad}_{\exp(tY)}X_k) = \varphi(X_1,\dots,X_k)$ 关于 $t$ 在 $t=0$ 处求导即得 (16.1)。对 (16.2)，取可分解元 $A = \alpha\otimes Y$、$F_j = \eta_j\otimes X_j$，其中 $\eta_1,\dots,\eta_{k-1}$ 皆为偶次形式，故 $\alpha$ 跨过 $\eta_1,\dots,\eta_{j-1}$ 时不产生符号因子，每一项均提出共同的外积因子 $\alpha\wedge\eta_1\wedge\cdots\wedge\eta_k$，乘以 (16.1) 左端即得零。 $\blacksquare$
 
 > [!IMPORTANT] 定理 16.3（Chern–Weil 定理）
 > 设 $P\to M$ 为主 $G$-丛，$A\in\mathcal{A}(P)$ 为其任意联络（曲率 $F_A\in\Omega^2(M;\operatorname{Ad} P)$），$\varphi\in I^k({\mathfrak{g}})$ 对应多项式 $P(X) = \varphi(X,\dots,X)$。则：
@@ -52,15 +50,13 @@ $$
 > 3. 若 $A_0, A_1\in\mathcal{A}(P)$ 为 $P$ 上任意两个联络，令 $C := A_1 - A_0 \in \Omega^1(M;\operatorname{Ad} P)$ 及仿射同伦联络 $A_t := A_0 + tC$（$t\in[0,1]$），曲率为 $F_t := F_{A_t}$，则整体 $(2k-1)$-形式（**Chern–Simons 超越形式**）
 >
 > $$
->
->     T_\varphi(A_1, A_0) := k\int_0^1 \varphi\bigl(C, F_t,\dots,F_t\bigr)\,\mathrm{d} t \in \Omega^{2k-1}(M)
+> T_\varphi(A_1, A_0) := k\int_0^1 \varphi\bigl(C, F_t,\dots,F_t\bigr)\,\mathrm{d} t \in \Omega^{2k-1}(M) \tag{16.3}
 > $$
 >
 >   满足**超越公式**
 >
 > $$
->
->     P(F_{A_1}) - P(F_{A_0}) = \mathrm{d}\, T_\varphi(A_1, A_0).
+> P(F_{A_1}) - P(F_{A_0}) = \mathrm{d}\, T_\varphi(A_1, A_0). \tag{16.4}
 > $$
 >
 >   从而 de Rham 上同调类 $[P(F_A)]\in H^{2k}_{\mathrm{dR}}(M)$ 完全不依赖联络 $A$ 的选取。
@@ -73,7 +69,7 @@ $$
 
 故它们拼成整体形式 $P(F_A)\in\Omega^{2k}(M)$。
 
-（2）在每个 $U_\alpha$ 上，因 $F_\alpha$ 为 2-形式，外微分按 Leibniz 律逐槽作用且不引入负号；代入第二 Bianchi 恒等式 $\mathrm{d} F_\alpha = -[A_\alpha\wedge F_\alpha]$（第 15.2 节），再利用引理 16.2 的 (引理 16.2) 得
+（2）在每个 $U_\alpha$ 上，因 $F_\alpha$ 为 2-形式，外微分按 Leibniz 律逐槽作用且不引入负号；代入第二 Bianchi 恒等式 $\mathrm{d} F_\alpha = -[A_\alpha\wedge F_\alpha]$（第 15.2 节），再利用引理 16.2 的 (16.2) 得
 
 $$
 \begin{aligned}
@@ -110,14 +106,14 @@ $$
 \end{aligned}
 $$
 
-在引理 16.2 的 (引理 16.2) 中取偶次形式 $F_t,\dots,F_t$ 置于前 $k-1$ 槽、1-形式 $C$ 置于第 $k$ 槽，再将各项的变元重排使 $C$ 或 $[A_t\wedge C]$ 位于首槽（1-形式 $C$ 跨过偶次形式不改符号、跨过 3-形式 $[A_t\wedge F_t]$ 产生一个负号；2-形式 $[A_t\wedge C]$ 移至首槽不改符号）：检验可分解元即得
+在引理 16.2 的 (16.2) 中取偶次形式 $F_t,\dots,F_t$ 置于前 $k-1$ 槽、1-形式 $C$ 置于第 $k$ 槽，再将各项的变元重排使 $C$ 或 $[A_t\wedge C]$ 位于首槽（1-形式 $C$ 跨过偶次形式不改符号、跨过 3-形式 $[A_t\wedge F_t]$ 产生一个负号；2-形式 $[A_t\wedge C]$ 移至首槽不改符号）：检验可分解元即得
 
 $$
 \varphi([A_t\wedge C], F_t,\dots,F_t)
   - \sum_{j=2}^k \varphi(C, F_t,\dots,[A_t\wedge F_t],\dots,F_t) = 0.
 $$
 
-将上式代入外微分展开，立得 $\mathrm{d}\varphi(C, F_t,\dots,F_t) = \varphi(\mathrm{d} C + [A_t\wedge C], F_t,\dots,F_t) = \varphi(\dot F_t, F_t,\dots,F_t)$。关于 $t\in[0,1]$ 积分并乘 $k$ 即证 (定理 16.3)。 $\blacksquare$
+将上式代入外微分展开，立得 $\mathrm{d}\varphi(C, F_t,\dots,F_t) = \varphi(\mathrm{d} C + [A_t\wedge C], F_t,\dots,F_t) = \varphi(\dot F_t, F_t,\dots,F_t)$。关于 $t\in[0,1]$ 积分并乘 $k$ 即证 (16.4)。 $\blacksquare$
 
 > [!IMPORTANT] 推论 16.4（Chern–Weil 环同态与自然性）
 > 主 $G$-丛 $P\to M$ 诱导出典范分次代数同态（**Chern–Weil 同态**）
@@ -150,8 +146,7 @@ $$
 > 在实系数上同调 $H^{2\bullet}_{\mathrm{dR}}(M)$ 中，任取 Hermite 联络（曲率 $F\in\Omega^2(M;{\mathfrak{u}}(r))$），Chern–Weil 表示为
 >
 > $$
->
->   c(E) = \left[\det\left(I + \frac{i}{2\pi}F\right)\right] = 1 + \left[\frac{i}{2\pi}\operatorname{tr} F\right] + \cdots.
+> c(E) = \left[\det\left(I + \frac{i}{2\pi}F\right)\right] = 1 + \left[\frac{i}{2\pi}\operatorname{tr} F\right] + \cdots. \tag{16.5}
 > $$
 
 在秩 $r$ 复向量丛上，特别有 $c_1(E) = \frac{i}{2\pi}\operatorname{tr} F$ 与 $c_2(E) = \frac{1}{8\pi^2}\bigl(\operatorname{tr}(F\wedge F) - (\operatorname{tr} F)^2\bigr)$；对于 $\mathrm{SU}(r)$-丛（$\operatorname{tr} F=0$），$c_2(E) = \frac{1}{8\pi^2}\operatorname{tr}(F\wedge F)$，恰与第 15.3 节的拓扑荷 $k = -\int_M c_2(E)\in{\mathbb{Z}}$ 吻合。
@@ -160,8 +155,7 @@ $$
 > 在 $H^\bullet({\mathbb{CP}}^n;{\mathbb{Z}}) \cong {\mathbb{Z}}[h]/(h^{n+1})$ 中，复射影空间切丛的全 Chern 类为
 >
 > $$
->
->   c(T{\mathbb{CP}}^n) = (1 + h)^{n+1}.
+> c(T{\mathbb{CP}}^n) = (1 + h)^{n+1}. \tag{16.6}
 > $$
 >
 > 特别地，$c_1(T{\mathbb{CP}}^1) = 2h$，故 $\int_{{\mathbb{CP}}^1} c_1(T{\mathbb{CP}}^1) = +2 = \chi(S^2)$。
@@ -178,8 +172,7 @@ $$
 > 1. 设 $E\to M$ 为秩 $r$ 实向量丛。定义其第 $k$ **Pontryagin 类**为
 >
 > $$
->
->     p_k(E) := (-1)^k c_{2k}(E\otimes_{{\mathbb{R}}}{\mathbb{C}}) \in H^{4k}(M;{\mathbb{Z}}).
+> p_k(E) := (-1)^k c_{2k}(E\otimes_{{\mathbb{R}}}{\mathbb{C}}) \in H^{4k}(M;{\mathbb{Z}}). \tag{16.7}
 > $$
 >
 >   因复化丛自共轭 $E\otimes{\mathbb{C}} \cong \overline{E\otimes{\mathbb{C}}}$，而 $c_j(\bar F) = (-1)^j c_j(F)$，故奇 Chern 类 $c_{2k+1}(E\otimes{\mathbb{C}})$ 皆为 2-挠元。在 de Rham 上同调中，取欧氏度量联络（曲率 $F\in\Omega^2(M;{\mathfrak{so}}(r))$），由特征值成对 $\pm i\lambda_j$ 即得
@@ -191,8 +184,7 @@ $$
 > 2. 设 $E\to M$ 为定向偶数秩（$r = 2m$）实向量丛。对 ${\mathfrak{so}}(2m)$ 中反对称矩阵 $A=(a_{ij})$，Pfaffian 定义为 $\operatorname{Pf}(A) := \frac{1}{2^m m!}\sum_{\sigma\in S_{2m}}\operatorname{sgn}(\sigma)\,a_{\sigma(1)\sigma(2)}\cdots a_{\sigma(2m-1)\sigma(2m)}$，它是 $\mathrm{SO}(2m)$-不变的 $m$ 次多项式且满足 $\operatorname{Pf}(A)^2 = \det(A)$。定义 $E$ 的**Euler 类**在 $H^{2m}_{\mathrm{dR}}(M)$ 中为
 >
 > $$
->
->     e(E) := \left[\operatorname{Pf}\left(\frac{1}{2\pi}F\right)\right] \in H^{2m}_{\mathrm{dR}}(M).
+> e(E) := \left[\operatorname{Pf}\left(\frac{1}{2\pi}F\right)\right] \in H^{2m}_{\mathrm{dR}}(M). \tag{16.8}
 > $$
 
 在整系数上同调中，$e(E)\in H^{2m}(M;{\mathbb{Z}})$ 与第 10.3 节 Thom 类沿零截面的拉回严格一致，满足 $e(E)^2 = p_m(E)$；若将秩 $m$ 复丛 $E$ 视作定向实 $2m$ 丛 $E_{{\mathbb{R}}}$，则 $e(E_{{\mathbb{R}}}) = c_m(E)$。与 Chern/Pontryagin 类不同，Euler 类是*不稳定*的：若 $E$ 存在处处非零截面（即 $E \cong E'\oplus\underline{{\mathbb{R}}}$），则 $e(E)=0$。在二维定向黎曼曲面 $(M^2,g)$ 上，定向标架下曲率矩阵为 $F = \begin{pmatrix} 0 & K\,\mathrm{d} A \\ -K\,\mathrm{d} A & 0 \end{pmatrix}$，于是
@@ -279,11 +271,10 @@ $$
 调用卷三·第 1 章构造，设 $(V,g)$ 为 $n$ 维实欧氏向量空间。其**Clifford 代数** $\operatorname{C\ell}(V,g)$（简记 $\operatorname{C\ell}_n$）是由 $V$ 生成、受关系
 
 $$
-
-  v\cdot w + w\cdot v = -2g(v,w)\cdot 1, \qquad \forall v,w\in V
+v\cdot w + w\cdot v = -2g(v,w)\cdot 1, \qquad \forall v,w\in V \tag{16.9}
 $$
 
-约束的泛结合实代数。由泛性质，$v\mapsto -v$ 延拓为对合自同构 $\alpha\colon \operatorname{C\ell}_n\to\operatorname{C\ell}_n$，给出 ${\mathbb{Z}}/2$-分次 $\operatorname{C\ell}_n = \operatorname{C\ell}_n^0 \oplus \operatorname{C\ell}_n^1$；反序映射 $(u_1\cdots u_k)^\flat := u_k\cdots u_1$ 为反对合自同构；复合得伴随 $x^\dagger := \alpha(x^\flat)$。
+约束的泛结合实代数——即取卷三·第 1 章（定义 1.45）中的二次型 $q=-g$，几何记号 $\operatorname{C\ell}(V,g)$ 对应代数记号 $\operatorname{C\ell}(V,-g)$。由泛性质，$v\mapsto -v$ 延拓为对合自同构 $\alpha\colon \operatorname{C\ell}_n\to\operatorname{C\ell}_n$，给出 ${\mathbb{Z}}/2$-分次 $\operatorname{C\ell}_n = \operatorname{C\ell}_n^0 \oplus \operatorname{C\ell}_n^1$；反序映射 $(u_1\cdots u_k)^\flat := u_k\cdots u_1$ 为反对合自同构（对应卷三·第 1 章的反自同构 $t$）；复合得伴随 $x^\dagger := \alpha(x^\flat)$。
 
 > [!NOTE] 定义 16.11（$\mathrm{Pin}(n)$ 群与 $\mathrm{Spin}(n)$ 群）
 > $\operatorname{C\ell}_n$ 中由全体单位向量 $u\in S^{n-1}\subset V$（满足 $u^2 = -1$）生成的乘法子群称为 $\mathrm{Pin}(n)$，其偶子群称为**旋量群**：
@@ -303,15 +294,9 @@ $$
 > \end{aligned}
 > $$
 
-**证明.** 对单位向量 $u\in S^{n-1}$ 有 $\alpha(u) = -u = u^{-1}$，按 (第 16.3 节) 对任意 $v\in V$ 计算：
+**证明.** 本节采用扭转伴随 $\lambda(a)(v)=\alpha(a)va^{-1}$ 与伴随 $\dagger$（对应卷三·第 1 章的未扭转共轭 $ava^{-1}$ 与反自同构 $t$），以便将卷三·第 1 章（引理 1.48 与定理 1.49）的构造统一延拓至含奇反射的 $\mathrm{Pin}(n)$。对单位向量 $u\in S^{n-1}$，因 $\alpha(u) = -u = u^{-1}$，由卷三·第 1 章（引理 1.48）立得 $\lambda(u)(v) = (-u)v(-u) = -u v u^{-1} = R_u(v)$，正是关于超平面 $u^\perp$ 的正交反射 $R_u\in\mathrm{O}(n)$（且对任意 $a=u_1\cdots u_k\in\mathrm{Pin}(n)$ 均有 $a^\dagger a = (-u_k)\cdots(-u_1)u_1\cdots u_k = 1$）。由 Cartan–Dieudonné 定理（任意正交变换为有限个反射之积），$\lambda\colon\mathrm{Pin}(n)\to\mathrm{O}(n)$ 满射；又因 $\det R_u = -1$，偶数个反射恰构成 $\mathrm{SO}(n)$，故 $\lambda(\mathrm{Spin}(n)) = \mathrm{SO}(n)$。
 
-$$
-\lambda(u)(v) = (-u)v(-u) = uvu = (-vu - 2g(u,v))u = v - 2g(u,v)u = R_u(v),
-$$
-
-这正是关于超平面 $u^\perp$ 的正交反射 $R_u\in\mathrm{O}(n)$！因 $\lambda$ 是群同态，故 $\lambda(u_1\cdots u_k) = R_{u_1}\circ\cdots\circ R_{u_k}\in\mathrm{O}(n)$；由 Cartan–Dieudonné 定理（任意正交变换为有限个反射之积），$\lambda\colon\mathrm{Pin}(n)\to\mathrm{O}(n)$ 满射。由于 $\det R_u = -1$，偶数个反射恰构成 $\mathrm{SO}(n)$，故 $\lambda(\mathrm{Spin}(n))=\mathrm{SO}(n)$。
-
-最后定 $\ker\lambda$：设 $a = a_0 + a_1\in\ker\lambda$（$a_j\in\operatorname{C\ell}_n^j$），则对一切正交基向量 $e_i$ 有 $(a_0-a_1)e_i = e_i(a_0+a_1)$，等价于 $a_0 e_i = e_i a_0$ 且 $a_1 e_i = -e_i a_1$。将 $a_0$ 写成 $a_0 = b + e_i c$（$b\in\operatorname{C\ell}_n^0,\, c\in\operatorname{C\ell}_n^1$ 皆不含 $e_i$），因 $e_i b = b e_i$ 而 $e_i c = -c e_i$，由 $a_0 e_i = e_i a_0$ 得 $c=0$，遍历所有 $i$ 即知 $a_0 = c_0\cdot 1$（$c_0\in{\mathbb{R}}$）；同理写 $a_1 = d + e_i f$（$d$ 奇、$f$ 偶皆不含 $e_i$），由 $a_1 e_i = -e_i a_1$ 得 $f=0$，故 $a_1$ 不含任何 $e_i$ 从而 $a_1 = 0$。于是 $a = c_0\cdot 1$。再对 $a = u_1\cdots u_k$ 计算 $a^\dagger a = (-u_k)\cdots(-u_1)u_1\cdots u_k = 1$（因 $(-u_j)u_j = 1$），得 $c_0^2 = 1$，故 $c_0 = \pm 1$，即 $\ker\lambda = \{\pm 1\}\subset\mathrm{Spin}(n)$。 $\blacksquare$
+对于核 $\ker\lambda$：任取 $a = u_1\cdots u_k\in\ker\lambda\subset\mathrm{Pin}(n)$，由 $\det\lambda(a) = (-1)^k = 1$ 迫使 $k$ 为偶数，从而 $a\in\mathrm{Spin}(n)\subset\operatorname{C\ell}_n^0$。在偶部 $\mathrm{Spin}(n)$ 上，$\alpha(a)=a$ 且 $a^\dagger = a^\flat = t(a)$，故 $\lambda|_{\mathrm{Spin}(n)}$ 与卷三·第 1 章（定理 1.49）中的未扭转共轭完全重合，直接得出 $\ker\lambda = \{\pm 1\}\subset\mathrm{Spin}(n)$。 $\blacksquare$
 
 > [!IMPORTANT] 定理 16.13（$\mathrm{Spin}(n)$ 的连通性、单连通性与低维同构）
 > 当 $n\ge 2$ 时 $\mathrm{Spin}(n)$ 连通；当 $n\ge 3$ 时 $\mathrm{Spin}(n)$ 单连通，从而 $\lambda\colon\mathrm{Spin}(n)\to\mathrm{SO}(n)$ 是万有覆叠。低维有典范李群同构：
@@ -336,7 +321,7 @@ $$
 
 因 $n-1\ge 3$，有 $\pi_2(S^{n-1}) = \pi_1(S^{n-1}) = 0$，由归纳法即得 $\pi_1(\mathrm{SO}(n))\cong\pi_1(\mathrm{SO}(3))\cong{\mathbb{Z}}/2$。既然 $\mathrm{Spin}(n)$ 是 $\mathrm{SO}(n)$ 的连通二重覆叠，覆盖空间理论推出 $\pi_1(\mathrm{Spin}(n)) = 0$。
 
-对低维同构：$n=2$ 时 $\gamma(t) = \cos t + \sin t\,e_1 e_2\mapsto e^{it}$ 给出 $\mathrm{Spin}(2)\cong\mathrm{U}(1)$（且 $\lambda$ 为 $z\mapsto z^2$）；$n=3$ 时 $\mathrm{Spin}(3)\cong S^3\cong\mathrm{SU}(2)$；$n=4$ 时，体积元 $\omega = e_1 e_2 e_3 e_4$ 满足 $\omega^2 = 1$ 且在 $\operatorname{C\ell}_4^0$ 中中心，从而投影算子 $p_\pm = \frac{1}{2}(1\pm\omega)$ 把 $\operatorname{C\ell}_4^0$ 分裂为 ${\mathbb{H}}\oplus{\mathbb{H}}$，进而给出 $\mathrm{Spin}(4)\cong\mathrm{Sp}(1)\times\mathrm{Sp}(1)\cong\mathrm{SU}(2)\times\mathrm{SU}(2)$。 $\blacksquare$
+对低维同构：$n=2$ 与 $n=3$ 时的 $\mathrm{Spin}(2)\cong\mathrm{U}(1)$（$\gamma(t)\mapsto e^{it}$，$\lambda$ 为 $z\mapsto z^2$）及 $\mathrm{Spin}(3)\cong S^3\cong\mathrm{SU}(2)$ 衔接卷三·第 1 章（定理 1.49）的构造；$n=4$ 时，体积元 $\omega = e_1 e_2 e_3 e_4$ 满足 $\omega^2 = 1$ 且在 $\operatorname{C\ell}_4^0$ 中中心，从而投影算子 $p_\pm = \frac{1}{2}(1\pm\omega)$ 把 $\operatorname{C\ell}_4^0$ 分裂为 ${\mathbb{H}}\oplus{\mathbb{H}}$，进而给出 $\mathrm{Spin}(4)\cong\mathrm{Sp}(1)\times\mathrm{Sp}(1)\cong\mathrm{SU}(2)\times\mathrm{SU}(2)$。 $\blacksquare$
 
 > [!NOTE] 定义 16.14（$\mathrm{Spin}$ 结构与 $\mathrm{Spin}^c$ 结构）
 > 设 $(M,g)$ 为定向 $n$ 维黎曼流形，$F_{\mathrm{SO}}(M)\to M$ 为其定向标准正交标架丛。
@@ -352,15 +337,13 @@ $$
 > 伴随复向量丛 $\mathbb{S} := P_{\mathrm{Spin}}\times_\Delta \Delta_n \to M$ 称为**复旋量丛**（偶维时分裂为 $\mathbb{S} = \mathbb{S}^+\oplus\mathbb{S}^-$）。由第 15.1 节，将 $F_{\mathrm{SO}}(M)$ 上的 Levi-Civita 联络 1-形式 $\omega_{\mathrm{LC}}$ 经二重覆叠拉回至 $P_{\mathrm{Spin}}$ 得主 Spin 联络 $\Lambda^*\omega_{\mathrm{LC}}$，经李代数同构 $\rho\colon{\mathfrak{so}}(n)\xrightarrow{\sim}{\mathfrak{spin}}(n)\subset\operatorname{C\ell}_n^0$（$\rho(A) = \frac{1}{4}\sum_{k,\ell}\langle Ae_k,e_\ell\rangle e_k e_\ell$）在 $\mathbb{S}$ 上诱导出**Spin 联络** $\nabla^{\mathbb{S}}$：在局域正交标架 $\{e_i\}$ 下，
 >
 > $$
->
->   \nabla^{\mathbb{S}}_X \psi = X(\psi) + \frac{1}{4}\sum_{k,\ell=1}^n \langle \nabla^{\mathrm{LC}}_X e_k, e_\ell\rangle\, e_k\cdot e_\ell\cdot\psi.
+> \nabla^{\mathbb{S}}_X \psi = X(\psi) + \frac{1}{4}\sum_{k,\ell=1}^n \langle \nabla^{\mathrm{LC}}_X e_k, e_\ell\rangle\, e_k\cdot e_\ell\cdot\psi. \tag{16.10}
 > $$
 >
 > 定义一阶线性微分算子（**Atiyah–Singer Dirac 算子**）$D\colon \Gamma(M,\mathbb{S})\to\Gamma(M,\mathbb{S})$ 为
 >
 > $$
->
->   D\psi := \sum_{i=1}^n e_i\cdot \nabla^{\mathbb{S}}_{e_i}\psi.
+> D\psi := \sum_{i=1}^n e_i\cdot \nabla^{\mathbb{S}}_{e_i}\psi. \tag{16.11}
 > $$
 
 容易验证 $D$ 的定义与正交标架 $\{e_i\}$ 无关，当 $n$ 偶时 $D$ 互换手征分量（$D^\pm\colon\Gamma(\mathbb{S}^\pm)\to\Gamma(\mathbb{S}^\mp)$），且 $\nabla^{\mathbb{S}}$ 与 Hermite 度量及 Clifford 乘法均相容：$\nabla^{\mathbb{S}}_X(Y\cdot\psi) = (\nabla^{\mathrm{LC}}_X Y)\cdot\psi + Y\cdot\nabla^{\mathbb{S}}_X\psi$。此外，在闭流形 $M$ 上 $D$ 是形式自伴的：固定 $x_0\in M$ 并取在 $x_0$ 处同步的标准正交标架（$(\nabla^{\mathrm{LC}}_{e_i}e_j)(x_0)=0$），定义向量场 $V$ 使 $\langle V, X\rangle = \langle X\cdot\psi,\phi\rangle$，则 $\operatorname{div} V = \langle D\psi,\phi\rangle - \langle\psi,D\phi\rangle$，由散度定理即得 $(D\psi,\phi)_{L^2} = (\psi,D\phi)_{L^2}$。
@@ -369,8 +352,7 @@ $$
 > 在任意 $\mathrm{Spin}$ 黎曼流形 $(M,g)$ 上，Dirac 算子 $D$ 的平方与旋量联络 Laplacian $(\nabla^{\mathbb{S}})^*\nabla^{\mathbb{S}}$ 之差恰好等于标量曲率的四分之一：
 >
 > $$
->
->   D^2 = (\nabla^{\mathbb{S}})^*\nabla^{\mathbb{S}} + \frac{1}{4}\operatorname{Scal}.
+> D^2 = (\nabla^{\mathbb{S}})^*\nabla^{\mathbb{S}} + \frac{1}{4}\operatorname{Scal}. \tag{16.12}
 > $$
 
 **证明.** 固定任意点 $x_0\in M$，取 $x_0$ 邻域内的标准正交标架 $\{e_1,\dots,e_n\}$ 使其在 $x_0$ 同步：$(\nabla^{\mathrm{LC}}_{e_i}e_j)(x_0) = 0$（从而 $[e_i,e_j](x_0)=0$）。下述计算均在 $x_0$ 点进行，记 $\nabla = \nabla^{\mathbb{S}}$。由 Clifford 相容性与 $(\nabla^{\mathrm{LC}}_{e_i}e_j)(x_0)=0$ 得
@@ -450,7 +432,7 @@ $$
 H(\mathbf{k}) = d_1(\mathbf{k})\sigma_1 + d_2(\mathbf{k})\sigma_2 + d_3(\mathbf{k})\sigma_3,
 $$
 
-其中 $\mathbf{d}(k_x,k_y) = (\sin k_x,\, \sin k_y,\, \cos k_x + \cos k_y - m)$（$m\in{\mathbb{R}}$ 为质量参数）。只要 $m\notin\{0,\pm 2\}$，能隙 $2|\mathbf{d}(\mathbf{k})|>0$ 处处打开，占据带（低能级 $E_- = -|\mathbf{d}|$）本征态 $|u_-(\mathbf{k})\rangle$ 构成复线丛 $L_-\to T^2$，赋予 Berry 联络 $A = \langle u_-|\mathrm{d} u_-\rangle \in i\Omega^1(T^2;{\mathbb{R}})$ 与曲率 $F = \mathrm{d} A$。由 Chern–Weil 公式 (定义 16.5)，第一 Chern 数为
+其中 $\mathbf{d}(k_x,k_y) = (\sin k_x,\, \sin k_y,\, \cos k_x + \cos k_y - m)$（$m\in{\mathbb{R}}$ 为质量参数）。只要 $m\notin\{0,\pm 2\}$，能隙 $2|\mathbf{d}(\mathbf{k})|>0$ 处处打开，占据带（低能级 $E_- = -|\mathbf{d}|$）本征态 $|u_-(\mathbf{k})\rangle$ 构成复线丛 $L_-\to T^2$，赋予 Berry 联络 $A = \langle u_-|\mathrm{d} u_-\rangle \in i\Omega^1(T^2;{\mathbb{R}})$ 与曲率 $F = \mathrm{d} A$。由 Chern–Weil 公式 (16.5)，第一 Chern 数为
 
 $$
 C_1 = \frac{i}{2\pi}\int_{T^2} F = \frac{1}{4\pi}\int_{T^2} \hat{\mathbf{d}}\cdot(\partial_{k_x}\hat{\mathbf{d}}\times\partial_{k_y}\hat{\mathbf{d}})\,\mathrm{d} k_x\,\mathrm{d} k_y = \deg(\hat{\mathbf{d}}),
@@ -550,7 +532,7 @@ $$
 \operatorname{ch}(E_1\oplus E_2) = \operatorname{ch}(E_1) + \operatorname{ch}(E_2),\qquad \operatorname{ch}(E_1\otimes E_2) = \operatorname{ch}(E_1)\smile\operatorname{ch}(E_2).
 $$
 2. **16.2** **[基础]**  利用命题 16.6 计算复射影平面 ${\mathbb{CP}}^2$ 的 $c(T{\mathbb{CP}}^2)$、$p_1(T{\mathbb{CP}}^2)$、Hirzebruch 类 $\mathrm{L}(T{\mathbb{CP}}^2)$ 与 Todd 类 $\operatorname{td}(T{\mathbb{CP}}^2)$，并验证 $\langle \mathrm{L}(T{\mathbb{CP}}^2), [{\mathbb{CP}}^2]\rangle = 1$ 及 $\langle \operatorname{td}(T{\mathbb{CP}}^2), [{\mathbb{CP}}^2]\rangle = 1$。
-3. **16.3** **[进阶]**  对平凡化的主 $\mathrm{SU}(n)$-丛，取不变二次多项式 $\varphi(X,Y) = -\frac{1}{8\pi^2}\operatorname{tr}(XY)$、平凡联络 $A_0 = 0$ 与任意联络 $A_1 = A\in\Omega^1(M;{\mathfrak{su}}(n))$。代入 Chern–Weil 超越公式 (定理 16.3) 显式算出**Chern–Simons 3-形式**
+3. **16.3** **[进阶]**  对平凡化的主 $\mathrm{SU}(n)$-丛，取不变二次多项式 $\varphi(X,Y) = -\frac{1}{8\pi^2}\operatorname{tr}(XY)$、平凡联络 $A_0 = 0$ 与任意联络 $A_1 = A\in\Omega^1(M;{\mathfrak{su}}(n))$。代入 Chern–Weil 超越公式 (16.3) 显式算出**Chern–Simons 3-形式**
   
 $$
 \mathrm{CS}(A) = -\frac{1}{8\pi^2}\operatorname{tr}\left(A\wedge\mathrm{d} A + \frac{2}{3}A\wedge A\wedge A\right),

@@ -17,7 +17,7 @@
 \section{Shannon 熵、无损压缩与信道容量编码定理}\label{sec:ch18-shannon}
 % ----------------------------------------------------------------------------
 
-信息论以概率分布的不确定度为核心不变量。约定本章所有对数 $\log$ 均以 $2$ 为底（单位：比特），且连续延拓 $0\log 0 := 0$。
+信息论以概率分布的不确定度为核心不变量。约定本章所有对数 $\log$ 均以 $2$ 为底（单位：比特，与卷六·第~19 章的自然对数 $\ln$／奈特口径相差 $\ln 2$ 倍，故 Pinsker 不等式等常数须相应换算），且连续延拓 $0\log 0 := 0$。
 
 \begin{definition}[Shannon 熵、相对熵与互信息]\label{def:ch18-entropy}\idxtarget{idx:ch18-shannon-entropy}
 设离散随机变量 $X,Y$ 取值于有限集 $\mathcal{X},\mathcal{Y}$，联合分布为 $p(x,y)$，边缘分布为 $p(x), p(y)$。定义 $X$ 的\term{Shannon 熵}、条件熵、相对熵（Kullback--Leibler 散度）与\term{互信息}分别为
@@ -112,7 +112,7 @@ AEP 揭示出：尽管噪声空间共有 $2^n$ 个二元串，但 $\mathrm{BSC}_
   \le e^{-2\eta^2 n} + 2\cdot 2^{-\delta n} =: \varepsilon_n.
 \]
 
-\textbf{第三步（存在性与剔除转最坏消息界）}：由概率方法，必存在某个确定性码本 $\mathcal{C}^*$ 使平均错误率 $\frac{1}{2M}\sum_{j=1}^{2M} P_{\mathrm{err}}(j;\mathcal{C}^*)\le \varepsilon_n$。按 $P_{\mathrm{err}}(j;\mathcal{C}^*)$ 从小到大排序并仅保留前半部分共 $M$ 个最佳码字：若其中最大错误率超过 $2\varepsilon_n$，则后半部分全部 $M$ 个码字错误率皆超过 $2\varepsilon_n$，导致总平均大于 $\frac{1}{2}\cdot 2\varepsilon_n=\varepsilon_n$，矛盾！故留下的 $M=2^{\lfloor Rn\rfloor}$ 个码字满足对\emph{每个}消息 $j$ 均有 $P_{\mathrm{err}}(j)\le 2\varepsilon_n \le 2^{-\gamma n}$（取 $\gamma < \min(\delta, 2\eta^2/\ln 2)$ 即可）。一般 DMC 的可达性将 Hamming 球替换为联合典型集，而逆定理通过 Fano 不等式 $H(M\mid Y^n)\le h_2(P_e)+P_e\log|\mathcal{M}|$ 与数据处理不等式 $I(M;Y^n)\le n C$ 立得 $P_e\to 0\implies R\le C$。
+\textbf{第三步（存在性与剔除转最坏消息界）}：由概率方法，必存在某个确定性码本 $\mathcal{C}^*$ 使平均错误率 $\frac{1}{2M}\sum_{j=1}^{2M} P_{\mathrm{err}}(j;\mathcal{C}^*)\le \varepsilon_n$。按 $P_{\mathrm{err}}(j;\mathcal{C}^*)$ 从小到大排序并仅保留前半部分共 $M$ 个最佳码字：若其中最大错误率超过 $2\varepsilon_n$，则后半部分全部 $M$ 个码字错误率皆超过 $2\varepsilon_n$，导致总平均大于 $\frac{1}{2}\cdot 2\varepsilon_n=\varepsilon_n$，矛盾！故留下的 $M=2^{\lfloor Rn\rfloor}$ 个码字满足对\emph{每个}消息 $j$ 均有 $P_{\mathrm{err}}(j)\le 2\varepsilon_n \le 2^{-\gamma n}$（取 $\gamma < \min(\delta, 2\eta^2/\ln 2)$ 即可）。一般 DMC 的可达性将 Hamming 球替换为联合典型集，而逆定理通过 Fano 不等式 $H(M\mid Y^n)\le h_2(P_e)+P_e\log|\mathcal{M}|$ 与数据处理不等式 $I(M;Y^n)\le n C$（两者的完整证明见卷六·第~19 章，换算至本卷 $\log_2$／比特口径即可）立得 $P_e\to 0\implies R\le C$。
 \end{proof}
 
 % ----------------------------------------------------------------------------
@@ -225,7 +225,7 @@ Reed--Solomon 码的短板在于码长受限 $n\le q$（大码长迫使字母表
 \begin{proof}
 (1) 反设存在非零码字 $c$ 其 Hamming 重量 $w := \mathrm{wt}(c) \le \delta-1$，记其非零位置为 $0\le j_1 < \dots < j_w < n$，令 $x_r := \alpha^{j_r}$（因 $\alpha$ 阶为 $n$，各 $x_r$ 非零且两两互异）。取前 $w$ 条校验方程 $c(\alpha^{b+t})=0$（$t=0,\dots,w-1$），写成矩阵形式 $V D v = 0$，其中 $v=(c_{j_1},\dots,c_{j_w})^\top\neq 0$，$D=\mathrm{diag}(x_1^b,\dots,x_w^b)$ 可逆，而 $V=(x_r^t)_{0\le t<w,\, 1\le r\le w}$ 为 Vandermonde 矩阵，$\det V = \prod_{1\le u<r\le w}(x_r-x_u)\neq 0$。故 $VD$ 可逆，迫使 $v=0$，矛盾！从而 $d\ge\delta$。
 
-(2) 考察 $\F_q$-线性求值映射 $\ev:\mathcal{L}(G)\to\F_q^n$。任何非零有理函数 $f\in\mathcal{L}(G)\setminus\{0\}$ 的主除子度数为零，其极点总重数至多 $\deg G$，故零点总重数至多 $\deg G < n$。由此 $\Ker(\ev)=\{0\}$（$\ev$ 单射），且每个非零码字至多在 $\deg G$ 个点为零，立得 $d\ge n-\deg G$。又因 $\deg G > 2g-2$，由 Riemann--Roch 定理直接得 $k=\dim\mathcal{L}(G)=\deg G + 1 - g$，相加即得 $R+\delta \ge 1-(g-1)/n$。对平方素数幂 $q=p^{2m}$，利用 Drinfeld--Vl\u{a}du\c{t} 最优曲线塔使 $g/n\to(\sqrt{q}-1)^{-1}$，当 $q\ge 49$ 时显式超越随机码的 GV 界！
+(2) 直接调用卷三·第~13 章（例~13.18 与 Riemann--Roch 定理）：因非零函数 $f\in\mathcal{L}(G)\setminus\{0\}$ 的零点总重数至多为 $\deg G < n$，线性求值映射 $\ev:\mathcal{L}(G)\to\F_q^n$ 单射且最小距离 $d\ge n-\deg G$；又由 $\deg G > 2g-2$ 与 Riemann--Roch 定理立得维数 $k=\dim\mathcal{L}(G)=\deg G + 1 - g$，相加即得 $R+\delta \ge 1-(g-1)/n$。对平方素数幂 $q=p^{2m}$，沿 Drinfeld--Vl\u{a}du\c{t} 最优曲线塔使 $g/n\to(\sqrt{q}-1)^{-1}$，当 $q\ge 49$ 时显式超越随机码的 GV 界！
 \end{proof}
 
 \begin{example}[超越 $d/2$ 时唯一译码的必然失效]\label{ex:ch18-unique-fail}
@@ -311,7 +311,7 @@ Reed--Solomon 码的短板在于码长受限 $n\le q$（大码长迫使字母表
 欲恢复 $x_i = \langle x, e_i\rangle$（$e_i$ 为第 $i$ 个标准基向量），译码器从 $\F_2^k$ 均匀随机抽取 $u$，仅查询接收字 $y$ 的两个坐标 $y(u)$ 与 $y(u\oplus e_i)$，输出 $y(u)\oplus y(u\oplus e_i)$。因 $u$ 与 $u\oplus e_i$ 各自边际分布皆在 $\F_2^k$ 上严格均匀，而受损位置比例至多 $\delta$，故 $\Prob\bigl(y(u)\neq E(x)_u\bigr)\le\delta$ 且 $\Prob\bigl(y(u\oplus e_i)\neq E(x)_{u\oplus e_i}\bigr)\le\delta$。由联合界，两查询点全未受损的概率至少 $1-2\delta$；此时 $y(u)\oplus y(u\oplus e_i) = \langle x, u\rangle \oplus \langle x, u\oplus e_i\rangle = \langle x, e_i\rangle = x_i$。
 \end{proof}
 
-Hadamard 码虽仅需 $2$ 次查询，但块长 $2^k$ 呈指数爆炸；借助低次多元多项式的 Reed--Muller 码（在随机直线上做单变量插值）可把块长压至多项式级（同时查询数升至多对数或亚多项式级），这正是第~14 章概率可检验证明（PCP）的核心构造构件。
+Hadamard 码虽仅需 $2$ 次查询，但块长 $2^k$ 呈指数爆炸；借助低次多元多项式的 Reed--Muller 码（在随机直线上做单变量插值）可把块长压至多项式级（同时查询数升至多对数或亚多项式级），这正是第~15 章概率可检验证明（PCP）的核心构造构件。
 
 \begin{example}[两级极化分裂与 Hadamard 局部恢复]\label{ex:ch18-polar-ldc-ex}
 对 $\mathrm{BEC}_{1/2}$，一级极化得 $(W^-, W^+) = (3/4, 1/4)$；二级极化得四条合成信道擦除率 $(15/16, 9/16, 7/16, 1/16)$，均值仍精确守恒于 $1/2$，而两端已分别靠近完全擦除与几乎无噪。对 $k=3$ 的 Hadamard 码（块长 $8$），消息 $x=(1,0,1)$ 编码为按字典序索引的 $8$ 比特字 $(0,1,0,1,1,0,1,0)$；即使 $u=(0,1,0)$ 处遭篡改，恢复 $x_1$ 时只要随机 $u$ 避开 $(0,1,0)$ 与 $(1,1,0)$（概率 $6/8=3/4$），$y(u)\oplus y(u\oplus e_1)$ 仍准确输出 $1$。
@@ -484,9 +484,9 @@ BSC p=0.07: raw=0.0723 BP=0.0409 ok=133/200
 \begin{masterbox}[多维视角与跨卷贯通：从多项式求值到密码、隐私与统计下界]
 本章的信息论不变量与纠错码结构在全书多个核心领域反复涌现：
 \begin{enumerate}
-  \item \textbf{代数与算法接口}：Reed--Solomon 码的编码和伴随式计算直接调用第~17 章的有限域 NTT；BCH 码与代数几何码依托卷三·第~7 章分圆陪集与第~13 章 Riemann--Roch 定理；LDPC 码的扩展图分析与第~3 章谱图论、扩张图紧密耦合。
+  \item \textbf{代数与算法接口}：Reed--Solomon 码的编码和伴随式计算直接调用第~17 章的有限域 NTT；BCH 码与代数几何码依托卷三·第~7 章分圆陪集与卷三·第~13 章 Riemann--Roch 定理；LDPC 码的扩展图分析与第~6 章谱图论、扩张图紧密耦合。
   \item \textbf{密码与零知识接口}：第~19 章的 Shamir 门限秘密共享在数学上恰好是 Reed--Solomon 码的擦除恢复（同时借随机高次系数换取信息论完美隐私）；基于 FRI 的透明零知识证明（STARK）则直接依赖 Reed--Solomon 码的列表译码邻近性界 $1-\sqrt{R}$；McEliece 码密码则以一般随机线性码的译码困难性构造后量子加密。
-  \item \textbf{复杂度与统计接口}：Hadamard 与 Reed--Muller 局部可译码是第~14 章 PCP 定理与硬核放大（第~19 章 Goldreich--Levin 定理即 Hadamard 列表译码！）的骨架；而在卷六·第~19 章统计决策论中，完全相同的互信息与 Fano 不等式被用来证明任何学习算法在样本不足时的极小极大估计下界。
+  \item \textbf{复杂度与统计接口}：Hadamard 与 Reed--Muller 局部可译码是第~15 章 PCP 定理与硬核放大（第~19 章 Goldreich--Levin 定理即 Hadamard 列表译码！）的骨架；而在卷六·第~19 章统计决策论中，完全相同的互信息、数据处理不等式与 Fano 不等式（该卷取自然对数 $\ln$／奈特，与本卷 $\log_2$／比特相差 $\ln 2$ 倍，Pinsker 常数亦相应换算）被用来证明任何学习算法在样本不足时的极小极大估计下界。
 \end{enumerate}
 \end{masterbox}
 

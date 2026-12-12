@@ -37,19 +37,7 @@
 \end{theorem}
 
 \begin{proof}
-设 $n\ge 2$。除沿 $s_1$ 拼接的运算 $+_1$（式~\eqref{eq:ch11-homotopy-sum}）外，沿 $s_2$ 拼接定义第二二元运算 $+_2$：
-\[
-  (f+_2 g)(s_1,s_2,\dots,s_n)=
-  \begin{cases}
-    f(s_1,2s_2,\dots,s_n), & s_2\in[0,\tfrac{1}{2}],\\
-    g(s_1,2s_2-1,\dots,s_n), & s_2\in[\tfrac{1}{2},1].
-  \end{cases}
-\]
-常值映射 $e(s)\equiv x_0$ 同为 $+_1$ 与 $+_2$ 的双侧单位元。将正方形 $[0,1]^2$（前两坐标）等分为四个象限，直接核对逐点定义即得交换律（interchange law）：
-\[
-  (f+_1 g)+_2(h+_1 k)=(f+_2 h)+_1(g+_2 k).
-\]
-先令 $g=h=e$ 得 $f+_2 k=(f+_1 e)+_2(e+_1 k)=(f+_2 e)+_1(e+_2 k)=f+_1 k$，故两运算重合（记为 $+$）；再令 $f=k=e$ 得 $g+h=(e+g)+(h+e)=(e+h)+(g+e)=h+g$，故 $\pi_n(X,x_0)$ 阿贝尔。（几何上，这等价于将 $f,g$ 的支撑缩入 $I^n$ 中两个不相交小立方体，借第二坐标绕行互换位置后再扩张。）
+设 $n\ge 2$。除沿 $s_1$ 拼接的运算 $+_1$（式~\eqref{eq:ch11-homotopy-sum}）外，沿 $s_2$ 拼接定义第二二元运算 $+_2$，常值映射 $e(s)\equiv x_0$ 同为两者的双侧单位元。将正方形 $[0,1]^2$（前两坐标）等分为四个象限，直接核对逐点定义即得互换律 $(f+_1 g)+_2(h+_1 k)=(f+_2 h)+_1(g+_2 k)$。由此直接调用卷一·第~18 章（定理 18.2）的 Eckmann--Hilton 论证，立知 $+_1$ 与 $+_2$ 重合并满足交换律，故 $\pi_n(X,x_0)$ 为阿贝尔群。（几何上，这等价于将 $f,g$ 的支撑缩入 $I^n$ 中两个不相交小立方体，借第二坐标绕行互换位置后再扩张。）
 
 (1) 将 $f:(I^n,\partial I^n)\to(X,x_1)$ 缩入同心小立方体，在内外立方体之间的径向壳层填入 $\gamma$，得 $\gamma\cdot f:(I^n,\partial I^n)\to(X,x_0)$。沿 $s_1$ 切除中间对称带易验证 $\gamma\cdot(f+g)\eqv\gamma\cdot f+\gamma\cdot g$，且 $(\gamma\eta)\cdot f\eqv\gamma\cdot(\eta\cdot f)$，$1\cdot f\eqv f$，故 $\beta_\gamma$ 为同构。
 
@@ -235,7 +223,7 @@
 (iii) $i'k'[e]=ike=0$；若 $i'(a')=ia'=0$，则 $a'=ke=k'[e]\in\Img k'$。
 \end{proof}
 
-反复取导出偶便得一列链复形（页）$(E_r,d_r)$ 满足 $E_{r+1}=H(E_r,d_r)$，称为\term{谱序列}。对 CW 基空间 $B$ 上的 Serre 纤维化 $F\to E\xrightarrow{p} B$，以原像滤过 $E_p=p^{-1}(B^p)$ 的上同调长正合列拼成正合偶，便得 Serre 谱序列。
+反复取导出偶便得一列链复形（页）$(E_r,d_r)$ 满足 $E_{r+1}=H(E_r,d_r)$，称为\term{谱序列}（一般代数框架与滤过谱序列见卷三·第~6 章）。对 CW 基空间 $B$ 上的 Serre 纤维化 $F\to E\xrightarrow{p} B$，以原像滤过 $E_p=p^{-1}(B^p)$ 的上同调长正合列拼成正合偶，便得 Serre 谱序列。
 
 \begin{theorem}[上同调 Serre 谱序列及其乘法结构]\label{thm:ch11-serre-ss}
 \idxtarget{idx:ch11-serre-spectral-sequence}%
@@ -338,7 +326,7 @@
 \end{enumerate}
 \end{theorem}
 
-存在性与唯一性由卷三·第~17 章的 Sullivan 代数理论给出（单纯集与 CDGA 间以多项式形式 $A^*_\bullet$ 为对偶对象的 Quillen 伴随对则给出 (2) 中有理同伦范畴的等价，模型范畴语言见卷一·第~17 章）：按次数递增构造 $V^k$——在每一步先添入闭元生成元以满射覆盖新的上同调类，再添入微分映至多余乘积闭元的“杀手生成元”使映射在低维成为上同调同构；极小性条件~\eqref{eq:ch11-minimality} 保证微分无一次项，从而拟同构的极小模型必同构。特别地，微分 $\dd$ 的二次部分 $\dd_2:V\to\Lambda^2 V$ 对偶地编码了同伦群上的 Whitehead 积！
+代数背景参见卷三·第~17 章，其存在性与唯一性的按次归纳构造要点如下：按次数递增构造 $V^k$——在每一步先添入闭元生成元以满射覆盖新的上同调类，再添入微分映至多余乘积闭元的“杀手生成元”使映射在低维成为上同调同构；极小性条件~\eqref{eq:ch11-minimality} 保证微分无一次项，从而拟同构的极小模型必同构（单纯集与 CDGA 间以多项式形式 $A^*_\bullet$ 为对偶对象的 Quillen 伴随对则给出 (2) 中有理同伦范畴的等价，模型范畴语言见卷一·第~17 章）。特别地，微分 $\dd$ 的二次部分 $\dd_2:V\to\Lambda^2 V$ 对偶地编码了同伦群上的 Whitehead 积！
 
 下面直接手算三大核心几何空间的 Sullivan 极小模型，并读出它们的全部有理同伦群。
 

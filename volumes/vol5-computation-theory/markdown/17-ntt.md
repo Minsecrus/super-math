@@ -17,12 +17,11 @@
 > 设 $R$ 为含幺交换环（本章主要取 ${\mathbb{C}}$ 或素域 $\mathbb{F}_p$），正整数 $n$ 在 $R$ 中可逆（即 $n\cdot 1_R\in R^\times$）。称 $\omega\in R^\times$ 为**本原 $n$ 次单位根**（primitive $n$-th root of unity），若满足 $\omega^n = 1$ 且对任意 $1\le d < n$ 均有 $\omega^d - 1\in R^\times$（在域中这等价于 $\omega$ 的乘法阶恰为 $n$）。对向量 $a=(a_0,a_1,\dots,a_{n-1})\in R^n$（对应多项式 $A(X)=\sum_{j=0}^{n-1} a_j X^j$），定义其**数论变换**（Number Theoretic Transform, NTT；在 ${\mathbb{C}}$ 上即离散 Fourier 变换 DFT）$\widehat{a}=\mathrm{NTT}_{n,\omega}(a)\in R^n$ 为
 >
 > $$
->
->   \widehat{a}_k := A(\omega^k) = \sum_{j=0}^{n-1} a_j \omega^{jk},
->   \qquad k = 0, 1, \dots, n-1.
+> \widehat{a}_k := A(\omega^k) = \sum_{j=0}^{n-1} a_j \omega^{jk},
+>   \qquad k = 0, 1, \dots, n-1. \tag{17.1}
 > $$
 >
-> 进一步，定义 $a,b\in R^n$ 的**循环卷积** $c = a \star_n b\in R^n$ 为商环 $R[X]/(X^n-1)$ 中的乘积系数：
+> （注：本节按多项式求值惯例取正指数 $\omega^{+jk}$，与卷六·第 6 章复数 FFT 的负指数 $\omega_N^{-kn}$ 互为共轭。）进一步，定义 $a,b\in R^n$ 的**循环卷积** $c = a \star_n b\in R^n$ 为商环 $R[X]/(X^n-1)$ 中的乘积系数：
 >
 > $$
 > c_m := \sum_{\substack{0\le i,j<n \\ i+j\equiv m\pmod n}} a_i b_j,
@@ -35,25 +34,23 @@
 > 1. **正交性**：对任意整数 $r$，**等比和**满足
 >
 > $$
->
->     \sum_{k=0}^{n-1} \omega^{rk} =
+> \sum_{k=0}^{n-1} \omega^{rk} =
 >     \begin{cases}
 >       n, & n\mid r, \\
 >       0, & n\nmid r.
->     \end{cases}
+>     \end{cases} \tag{17.2}
 > $$
 > 2. **反演公式**：变换 $\mathrm{NTT}_{n,\omega}$ 为 $R$-模自同构，其逆变换由 $\omega^{-1}$ 与归一化因子 $n^{-1}$ 给出：
 >
 > $$
->
->     a_j = n^{-1}\sum_{k=0}^{n-1} \widehat{a}_k \omega^{-jk},
->     \qquad j = 0, 1, \dots, n-1.
+> a_j = n^{-1}\sum_{k=0}^{n-1} \widehat{a}_k \omega^{-jk},
+>     \qquad j = 0, 1, \dots, n-1. \tag{17.3}
 > $$
 > 3. **循环卷积定理**：若 $c = a\star_n b$，则对所有 $0\le k<n$ 均有 $\widehat{c}_k = \widehat{a}_k \widehat{b}_k$。换言之，$\mathrm{NTT}_{n,\omega}$ 诱导环同构 $R[X]/(X^n-1)\cong R^n$。
 
 **证明.** (1) 若 $n\mid r$，则 $\omega^r = 1$，故求和项全为 $1$，和为 $n$。若 $n\nmid r$，记 $d = r\bmod n\in\{1,\dots,n-1\}$，则 $(\omega^d - 1)\sum_{k=0}^{n-1}\omega^{dk} = \omega^{dn}-1 = (\omega^n)^d - 1 = 0$。由本原根定义，$\omega^d - 1\in R^\times$ 可约去，立得 $\sum_{k=0}^{n-1}\omega^{rk} = 0$。
 
-(2) 将 (定义 17.1) 代入 (定理 17.2) 右端并交换求和次序，应用 (定理 17.2)：
+(2) 将 (17.1) 代入 (17.3) 右端并交换求和次序，应用 (17.2)：
 
 $$
 n^{-1}\sum_{k=0}^{n-1}\Bigl(\sum_{i=0}^{n-1} a_i \omega^{ik}\Bigr)\omega^{-jk}
@@ -69,16 +66,15 @@ $$
 > 设 $n = 2^s$（$s\ge 1$），$\omega\in R^\times$ 是本原 $n$ 次单位根（在域中只需验证 $\omega^{n/2}=-1$）。将多项式 $A(X)$ 按下标奇偶拆分为 $A(X)=A_{\mathrm{e}}(X^2)+X A_{\mathrm{o}}(X^2)$，其中 $A_{\mathrm{e}}, A_{\mathrm{o}}$ 次数小于 $n/2$。则对每个 $0\le k < n/2$，成立**蝶形关系**：
 >
 > $$
->
 > \begin{aligned}
 >   A(\omega^k)       &= A_{\mathrm{e}}(\omega^{2k}) + \omega^k A_{\mathrm{o}}(\omega^{2k}), \\
 >   A(\omega^{k+n/2}) &= A_{\mathrm{e}}(\omega^{2k}) - \omega^k A_{\mathrm{o}}(\omega^{2k}).
-> \end{aligned}
+> \end{aligned} \tag{17.4}
 > $$
 >
-> 进一步，定义 $s$ 位**位反转置换** $\mathrm{rev}_s\!\left(\sum_{t=0}^{s-1} b_t 2^t\right) := \sum_{t=0}^{s-1} b_t 2^{s-1-t}$。先按 $a_j \mapsto a_{\mathrm{rev}_s(j)}$ 重排输入数组，再对步长 $L=2,4,\dots,n$ 自底向上原地执行 (定理 17.3) 的旋转蝶形合并，可在 $O(n\log n)$ 次环运算与 $O(1)$ 额外空间内精确计算 $\mathrm{NTT}_{n,\omega}(a)$。
+> 进一步，定义 $s$ 位**位反转置换** $\mathrm{rev}_s\!\left(\sum_{t=0}^{s-1} b_t 2^t\right) := \sum_{t=0}^{s-1} b_t 2^{s-1-t}$。先按 $a_j \mapsto a_{\mathrm{rev}_s(j)}$ 重排输入数组，再对步长 $L=2,4,\dots,n$ 自底向上原地执行 (17.4) 的旋转蝶形合并，可在 $O(n\log n)$ 次环运算与 $O(1)$ 额外空间内精确计算 $\mathrm{NTT}_{n,\omega}(a)$。
 
-**证明.** 因 $\omega$ 是本原 $n$ 次单位根且 $n$ 为偶数，$(\omega^{n/2}-1)(\omega^{n/2}+1)=\omega^n-1=0$；在域中由 $\omega^{n/2}\neq 1$ 立即推出 $\omega^{n/2}=-1$（在一般交换环中假设 $\omega^{n/2}=-1$ 即可）。于是对 $0\le k < n/2$ 有 $\omega^{k+n/2} = -\omega^k$，从而 $(\omega^{k+n/2})^2 = \omega^{2k}$，代入 $A(X)=A_{\mathrm{e}}(X^2)+X A_{\mathrm{o}}(X^2)$ 立即得到 (定理 17.3)。注意到 $\omega^2$ 是本原 $(n/2)$ 次单位根，两半子问题结构完全相同，故总运算量满足 $T(n)=2T(n/2)+\Theta(n)$，由主定理得 $T(n)=\Theta(n\log n)$。
+**证明.** 因 $\omega$ 是本原 $n$ 次单位根且 $n$ 为偶数，$(\omega^{n/2}-1)(\omega^{n/2}+1)=\omega^n-1=0$；在域中由 $\omega^{n/2}\neq 1$ 立即推出 $\omega^{n/2}=-1$（在一般交换环中假设 $\omega^{n/2}=-1$ 即可）。于是对 $0\le k < n/2$ 有 $\omega^{k+n/2} = -\omega^k$，从而 $(\omega^{k+n/2})^2 = \omega^{2k}$，代入 $A(X)=A_{\mathrm{e}}(X^2)+X A_{\mathrm{o}}(X^2)$ 立即得到 (17.4)。注意到 $\omega^2$ 是本原 $(n/2)$ 次单位根，两半子问题结构完全相同，故总运算量满足 $T(n)=2T(n/2)+\Theta(n)$，由主定理得 $T(n)=\Theta(n\log n)$。
 
 关于迭代位反转的正确性，对层数 $s$ 归纳。在递归顶层，所有偶数下标（二进制最低位 $b_0=0$）进入左半树，所有奇数下标（$b_0=1$）进入右半树；次层再按 $b_1$ 分入左半或右半，依此类推。因此叶节点从左到右排列的原始下标，恰好是把 $(b_{s-1},\dots,b_1,b_0)$ 倒序读作 $(b_0,b_1,\dots,b_{s-1})$ 所对应的位置 $\mathrm{rev}_s(j)$。由于 $\mathrm{rev}_s$ 是对合置换（$\mathrm{rev}_s\circ\mathrm{rev}_s=\mathrm{id}$），预先将下标 $j<\mathrm{rev}_s(j)$ 的元素原地互换，即令长度为 $1$ 的叶块各就各位；随后在第 $r$ 阶段（$L=2^r$）相邻两段长为 $L/2$ 的数组恰好存着对应的偶、奇子变换，用 $L$ 次单位根 $\omega_L = \omega^{n/L}$ 原地覆盖成 $(u+w\cdot v,\, u-w\cdot v)$，至 $L=n$ 即得完整 $\mathrm{NTT}_{n,\omega}(a)$。 $\blacksquare$
 
@@ -156,8 +152,7 @@ $$
 为识破包括 Carmichael 数在内的全部奇合数，Miller–Rabin 检验进一步检查模 $N$ 下 $1$ 的平方根是否仅限于 $\pm 1$。设奇整数 $N>1$，写 $N-1 = 2^h t$（$t$ 奇，$h\ge 1$）。对底数 $a\in{\mathbb{Z}}_N^\times$，定义**强伪素数底数集**（strong liars）为
 
 $$
-
-  L'_N := \bigl\{a\in{\mathbb{Z}}_N^\times : a^t\equiv 1\ \text{或}\ \exists j\in\{0,\dots,h-1\}\text{ 使 } a^{2^j t}\equiv -1 \pmod N\bigr\}.
+L'_N := \bigl\{a\in{\mathbb{Z}}_N^\times : a^t\equiv 1\ \text{或}\ \exists j\in\{0,\dots,h-1\}\text{ 使 } a^{2^j t}\equiv -1 \pmod N\bigr\}. \tag{17.5}
 $$
 
 单轮**Miller–Rabin 素性检验**随机抽取 $a\in\{1,\dots,N-1\}$，若 $\gcd(a,N)>1$ 或 $a\notin L'_N$ 则断定 $N$ 为合数，否则报告“可能素数”。
@@ -166,8 +161,7 @@ $$
 > 设 $N>1$ 为奇数。若 $N$ 为素数，则 $L'_N = {\mathbb{Z}}_N^\times$（零误判）；若 $N$ 为合数，则
 >
 > $$
->
->   |L'_N| \le \frac{N-1}{4}.
+> |L'_N| \le \frac{N-1}{4}. \tag{17.6}
 > $$
 >
 > 因而独立重复 $k$ 轮后，将奇合数误判为素数的概率至多为 $4^{-k}$。
@@ -186,11 +180,10 @@ $$
 
 我们首先断言：对任意 $a\in L'_N$，恒有 $a^{2^g t} \equiv 1\pmod N$。若 $g=h$，由 $L'_N\subseteq L_N$ 平凡成立。若 $g<h$，反设 $a^{2^g t}\not\equiv 1$，取最小 $j\in\{g,\dots,h-1\}$ 使 $a^{2^{j+1}t}\equiv 1$；按 $L'_N$ 定义必有 $a^{2^j t}\equiv -1\pmod N$。选定达到最小值的指标 $i$ 使 $h_i = g \le j$，记 $\theta(a)=(a_1,\dots,a_r)$，则分量满足 $(a_i^t)^{2^j}\equiv -1\pmod{p_i^{e_i}}$，这意味着元素 $a_i^t$ 在 ${\mathbb{Z}}_{p_i^{e_i}}^\times$ 中的乘法阶恰好为 $2^{j+1}$。但 $2^{j+1} > 2^{h_i}$ 不能整除群阶 $2^{h_i}t_i$，矛盾！断言成立。
 
-由上述断言与 (引理 17.9)，每个 $a\in L'_N$ 必满足 $a^{2^{g-1}t}\equiv \pm 1\pmod N$，即 $L'_N \subseteq \rho_{g-1}^{-1}(\{1,-1\})$。因为 $\rho_{g-1}$ 是群同态，陪集至多两支，故
+由上述断言与 (17.5)，每个 $a\in L'_N$ 必满足 $a^{2^{g-1}t}\equiv \pm 1\pmod N$，即 $L'_N \subseteq \rho_{g-1}^{-1}(\{1,-1\})$。因为 $\rho_{g-1}$ 是群同态，陪集至多两支，故
 
 $$
-
-  |L'_N| \le 2\,|\operatorname{ker} \rho_{g-1}|.
+|L'_N| \le 2\,|\operatorname{ker} \rho_{g-1}|. \tag{17.7}
 $$
 
 另一方面，由循环群幂核公式，对每个 $j\in\{0,\dots,h\}$ 均有
@@ -203,11 +196,10 @@ $$
 因 $g\le h_i$ 对一切 $i=1,\dots,r$ 成立，将 $j$ 从 $g-1$ 增至 $g$ 时每个因子恰乘以 $2$，从而
 
 $$
-
-  2^r |\operatorname{ker} \rho_{g-1}| = |\operatorname{ker} \rho_g| \le |\operatorname{ker} \rho_h|.
+2^r |\operatorname{ker} \rho_{g-1}| = |\operatorname{ker} \rho_g| \le |\operatorname{ker} \rho_h|. \tag{17.8}
 $$
 
-联立 (定理 17.10) 与 (定理 17.10) 得 $|L'_N| \le 2^{-(r-1)}|\operatorname{ker} \rho_h|$。若 $r\ge 3$，则 $2^{-(r-1)}\le 1/4$，立得 $|L'_N|\le |{\mathbb{Z}}_N^\times|/4 \le (N-1)/4$。若 $r=2$，由引理 17.9 知 $N$ 不可能是 Carmichael 数，故 $\operatorname{ker}\rho_h$ 是 ${\mathbb{Z}}_N^\times$ 的真子群；由 Lagrange 定理必有 $|\operatorname{ker}\rho_h|\le |{\mathbb{Z}}_N^\times|/2$，再次得到 $|L'_N|\le \tfrac12\cdot \tfrac12 |{\mathbb{Z}}_N^\times| \le (N-1)/4$。 $\blacksquare$
+联立 (17.7) 与 (17.8) 得 $|L'_N| \le 2^{-(r-1)}|\operatorname{ker} \rho_h|$。若 $r\ge 3$，则 $2^{-(r-1)}\le 1/4$，立得 $|L'_N|\le |{\mathbb{Z}}_N^\times|/4 \le (N-1)/4$。若 $r=2$，由引理 17.9 知 $N$ 不可能是 Carmichael 数，故 $\operatorname{ker}\rho_h$ 是 ${\mathbb{Z}}_N^\times$ 的真子群；由 Lagrange 定理必有 $|\operatorname{ker}\rho_h|\le |{\mathbb{Z}}_N^\times|/2$，再次得到 $|L'_N|\le \tfrac12\cdot \tfrac12 |{\mathbb{Z}}_N^\times| \le (N-1)/4$。 $\blacksquare$
 
 #### 例 17.11（最小 Carmichael 数 $561$ 的精确强伪素数计数）
 
@@ -219,13 +211,12 @@ Miller–Rabin 给出了高效的 $\mathsf{coNP}$ 随机化算法（$\mathrm{PRI
 > 设 $N\ge 2$ 且整数 $a$ 满足 $\gcd(a,N)=1$。则在环 ${\mathbb{Z}}_N[X]$ 中成立多项式恒等式
 >
 > $$
->
->   (X + a)^N \equiv X^N + a \pmod N
+> (X + a)^N \equiv X^N + a \pmod N \tag{17.9}
 > $$
 >
 > 当且仅当 $N$ 为素数。
 
-**证明.** 若 $N$ 为素数，对一切 $1\le k \le N-1$，二项系数 $\binom{N}{k}=\frac{N!}{k!(N-k)!}$ 分子含素因子 $N$ 而分母不含，故 $N\mid\binom{N}{k}$；又由 Fermat 小定理 $a^N\equiv a\pmod N$，展开 $(X+a)^N$ 即得 (命题 17.12)。
+**证明.** 若 $N$ 为素数，对一切 $1\le k \le N-1$，二项系数 $\binom{N}{k}=\frac{N!}{k!(N-k)!}$ 分子含素因子 $N$ 而分母不含，故 $N\mid\binom{N}{k}$；又由 Fermat 小定理 $a^N\equiv a\pmod N$，展开 $(X+a)^N$ 即得 (17.9)。
 
 反之，设 $N$ 为合数，取其任一素因子 $\ell < N$，设 $\ell^e \| N$（即 $\ell^e\mid N$ 但 $\ell^{e+1}\nmid N$）。考察 $(X+a)^N$ 中 $X^\ell$ 项的系数 $\binom{N}{\ell} a^{N-\ell}$。注意到
 
@@ -233,9 +224,9 @@ $$
 \binom{N}{\ell} = \frac{N}{\ell}\cdot\frac{(N-1)(N-2)\cdots(N-\ell+1)}{(\ell-1)!}.
 $$
 
-分子后一因子中的 $\ell-1$ 个整数模 $\ell$ 依次同余于 $-1,-2,\dots,-(\ell-1)$，皆不被 $\ell$ 整除，故 $\binom{N}{\ell}$ 的 $\ell$-进赋值恰好为 $e-1$，从而 $\ell^e\nmid \binom{N}{\ell}$。又 $\gcd(a,N)=1$ 保证 $\ell\nmid a^{N-\ell}$，因此 $X^\ell$ 项系数模 $N$ 非零，(命题 17.12) 必不成立。 $\blacksquare$
+分子后一因子中的 $\ell-1$ 个整数模 $\ell$ 依次同余于 $-1,-2,\dots,-(\ell-1)$，皆不被 $\ell$ 整除，故 $\binom{N}{\ell}$ 的 $\ell$-进赋值恰好为 $e-1$，从而 $\ell^e\nmid \binom{N}{\ell}$。又 $\gcd(a,N)=1$ 保证 $\ell\nmid a^{N-\ell}$，因此 $X^\ell$ 项系数模 $N$ 非零，(17.9) 必不成立。 $\blacksquare$
 
-直接检验 (命题 17.12) 需比较 $N+1$ 个系数，对输入位长 $\ell=\lceil\log_2 N\rceil$ 仍是指数时间。AKS 算法通过三步将检验压缩至多项式时间：(1) 先用二分根检验排除完全幂 $N=a^b$（$b\ge 2$）；(2) 顺序寻找最小整数 $r>1$ 使 $N$ 在 ${\mathbb{Z}}_r^\times$ 中的乘法阶 $\operatorname{ord}_r(N) > 4\ell^2$（借助素数乘积的 Chebyshev 下界可证必存在满足 $r=O(\ell^5)$ 的好素数 $r$，若途中发现 $1<\gcd(N,r)<N$ 直接判合数）；(3) 将 (命题 17.12) 压入小商环 ${\mathbb{Z}}_N[X]/(X^r-1)$ 中，对 $a=1,2,\dots,\lfloor 2\sqrt{r}\,\ell\rfloor+1$ 逐一用重复平方核验 $(X+a)^N \equiv X^N + a \pmod{X^r-1, N}$。其深刻之处在于反证合数无法全部通过：若合数 $N$ 通过全部同余检查，则商域 $\mathbb{F}_\ell[X]/(h(X))$（$\ell\mid N$，$h$ 为 $r$-次分圆多项式的不可约因子）中由 $X+a$ 生成的乘法子群 $G$ 既因大量平移积线性独立而拥有指数下界，又因 Frobenius 自同态与 $N$-次幂诱导的有限倍数组合而受到严格上界约束，二者矛盾迫使 $N$ 必为 $\ell$ 的幂，与第一步无完全幂冲突。配合快速多项式乘法，AKS 算法在 $\widetilde{O}(\ell^6)$ 确定性时间内判定任意整数的素性。
+直接检验 (17.9) 需比较 $N+1$ 个系数，对输入位长 $\ell=\lceil\log_2 N\rceil$ 仍是指数时间。AKS 算法通过三步将检验压缩至多项式时间：(1) 先用二分根检验排除完全幂 $N=a^b$（$b\ge 2$）；(2) 顺序寻找最小整数 $r>1$ 使 $N$ 在 ${\mathbb{Z}}_r^\times$ 中的乘法阶 $\operatorname{ord}_r(N) > 4\ell^2$（借助素数乘积的 Chebyshev 下界可证必存在满足 $r=O(\ell^5)$ 的好素数 $r$，若途中发现 $1<\gcd(N,r)<N$ 直接判合数）；(3) 将 (17.9) 压入小商环 ${\mathbb{Z}}_N[X]/(X^r-1)$ 中，对 $a=1,2,\dots,\lfloor 2\sqrt{r}\,\ell\rfloor+1$ 逐一用重复平方核验 $(X+a)^N \equiv X^N + a \pmod{X^r-1, N}$。其深刻之处在于反证合数无法全部通过：若合数 $N$ 通过全部同余检查，则商域 $\mathbb{F}_\ell[X]/(h(X))$（$\ell\mid N$，$h$ 为 $r$-次分圆多项式的不可约因子）中由 $X+a$ 生成的乘法子群 $G$ 既因大量平移积线性独立而拥有指数下界，又因 Frobenius 自同态与 $N$-次幂诱导的有限倍数组合而受到严格上界约束，二者矛盾迫使 $N$ 必为 $\ell$ 的幂，与第一步无完全幂冲突。配合快速多项式乘法，AKS 算法在 $\widetilde{O}(\ell^6)$ 确定性时间内判定任意整数的素性。
 
 > [!WARNING] 根阶退化与 Fermat 伪素数的两类常见失误
 > 1. **NTT 仅检验 $\omega^n=1$ 导致变换塌缩**：若对 $n=2^s$ 误取 $\omega=1$（或任何阶严格整除 $n/2$ 的根，如 $n=4$ 时在 $\mathbb{F}_{17}$ 中取 $\omega=16=-1$），虽然满足 $\omega^n=1$，却违背本原根条件 $\omega^{n/2}=-1$。此时范德蒙矩阵降秩，例如在 $\mathbb{F}_{17}$ 中用 $\omega=-1$ 变换向量 $(1,0,-1,0)$ 得到全零向量 $(0,0,0,0)$，反演彻底失效。此外，在命题 17.4 的负包裹卷积中，若遗漏最终逐项乘以 $\psi^{-j}$ 的逆扭转，常数项看似正确而高次项全部偏移。
@@ -287,8 +278,7 @@ $$
 > 设循环群 $G=\langle g\rangle$ 的阶有素因子分解 $m = \prod_{k=1}^r q_k^{e_k}$。给定 $h=g^x\in G$，则可通过将问题分解至各素数阶子群求解后再用 CRT 合并，在总计
 >
 > $$
->
->   O\!\left(\sum_{k=1}^r e_k\bigl(\log m + \sqrt{q_k}\bigr)\right)
+> O\!\left(\sum_{k=1}^r e_k\bigl(\log m + \sqrt{q_k}\bigr)\right) \tag{17.10}
 > $$
 >
 > 次群运算内精确求出 $x = \log_g h$。
@@ -306,7 +296,7 @@ $$
 u_t^{q^{e-1-t}} = \bigl(g_k^{q^{e-1}}\bigr)^{d_t} = \bar{g}^{d_t}.
 $$
 
-在阶为 $q$ 的子群 $\langle\bar{g}\rangle$ 中调用定理 17.13 的 BSGS 算法，耗时 $O(\sqrt{q})$ 次群乘即唯一确定 $d_t$。每层计算 $u_t^{q^{e-1-t}}$ 需 $O(\log m)$ 次群乘，累计 $e$ 层耗费 $O(e(\log m + \sqrt{q}))$ 次群运算。对全部 $k=1,\dots,r$ 算得同余组 $x\equiv x_k\pmod{q_k^{e_k}}$ 后，由 CRT 唯一合成 $x\bmod m$，即得 (命题 17.14)。 $\blacksquare$
+在阶为 $q$ 的子群 $\langle\bar{g}\rangle$ 中调用定理 17.13 的 BSGS 算法，耗时 $O(\sqrt{q})$ 次群乘即唯一确定 $d_t$。每层计算 $u_t^{q^{e-1-t}}$ 需 $O(\log m)$ 次群乘，累计 $e$ 层耗费 $O(e(\log m + \sqrt{q}))$ 次群运算。对全部 $k=1,\dots,r$ 算得同余组 $x\equiv x_k\pmod{q_k^{e_k}}$ 后，由 CRT 唯一合成 $x\bmod m$，即得 (17.10)。 $\blacksquare$
 
 #### 例 17.15（$\mathbb{F}_{29}^\times$ 上 BSGS 与 Pohlig–Hellman 的对照计算）
 
@@ -544,14 +534,14 @@ Factor 561: [3, 11, 17]
 Factor big: [1000000007, 1000000009]
 ```
 
-迭代位反转 NTT 与 $\psi$-扭转负包裹卷积在模 $998\,244\,353$ 下均与朴素卷积零误差吻合（其中负包裹结果首项 $998\,244\,212\equiv -141\pmod P$ 正是高次折回变号相减的结果）；对 $561$ 的穷举精准复现了例 17.561 的 $320$ 个单位中仅有 $10$ 个强伪素数底数；Pollard-$\rho$ 在毫秒级内完成了 $60$ 位半素数 $1\,000\,000\,007\times 1\,000\,000\,009$ 的完全分解。
+迭代位反转 NTT 与 $\psi$-扭转负包裹卷积在模 $998\,244\,353$ 下均与朴素卷积零误差吻合（其中负包裹结果首项 $998\,244\,212\equiv -141\pmod P$ 正是高次折回变号相减的结果）；对 $561$ 的穷举精准复现了例 17.11 的 $320$ 个单位中仅有 $10$ 个强伪素数底数；Pollard-$\rho$ 在毫秒级内完成了 $60$ 位半素数 $1\,000\,000\,007\times 1\,000\,000\,009$ 的完全分解。
 
 > [!NOTE] 多维视角与跨卷贯通：有限域变换、数论结构与现代密码
 > 本章的代数算法引擎构成后三章乃至全书计算模块的底层加速器与安全标尺：
 >
 > 1. **代数与组合接口**：有限域乘法群的循环性（卷三·第 7 章）与 CRT 环分解是 NTT、Tonelli–Shanks、Miller–Rabin 和 Pohlig–Hellman 的共同根基；将本章的 $O(n\log n)$ NTT 替换第 1 章形式幂级数牛顿求逆中的朴素乘法，即可把多项式求逆、对数与指数全部提速至 $O(n\log n)$。
 > 2. **密码与零知识接口**：第 18 章 Reed–Solomon 码的快速多点求值与插值直接复用 NTT；第 19 章 Schnorr 协议与 KZG 承诺要求离散对数与双线性配对困难（须规避 Pohlig–Hellman 攻击而选用大素数阶群），且 QAP 商多项式除法与 FRI 折叠均以 $2$-幂子群上的 NTT 为核心引擎；第 20 章 Ring-LWE 与全同态加密的环乘法核心正是命题 17.4 的负包裹卷积 ${\mathbb{Z}}_q[X]/(X^n+1)$。
-> 3. **数值计算对照**：卷六·第 6 章中的连续与离散复 Fourier 变换采用同一 Cooley–Tukey 蝶形拓扑，但须处理非均匀采样误差与浮点条件数；有限域 NTT 则以数论同余彻底消除了舍入漂移。
+> 3. **数值计算对照**：卷六·第 6 章中的连续与离散复 Fourier 变换采用同一 Cooley–Tukey 蝶形拓扑（正变换指数分别为本节正号 $\omega^{+jk}$ 与该卷负号 $\omega_N^{-kn}$，互为共轭），但须处理非均匀采样误差与浮点条件数；有限域 NTT 则以数论同余彻底消除了舍入漂移。
 
 ## 本章习题
 

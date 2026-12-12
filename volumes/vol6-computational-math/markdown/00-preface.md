@@ -28,8 +28,8 @@
 
 - **浮点与矩阵**：$\operatorname{fl}(\cdot)$ 表 IEEE 754 双精度舍入，单位舍入误差 $u=\varepsilon_{\mathrm{mach}}/2=2^{-53}$；矩阵条件数 $\kappa(A)=\|A\|\|A^{-1}\|$，核与值域记为 $\operatorname{null}(A), \operatorname{range}(A)$，向量张成写 $\operatorname{span}$。
 - **微分与凸分析**：梯度 $\nabla f$、Hessian $\nabla^2 f$、散度 $\operatorname{div}$、微分 $\mathrm{d}$；凸函数次微分 $\partial f$、Fenchel 共轭 $f^*$、近端算子 $\operatorname{prox}_{\gamma f}$、凸集欧氏投影 $\operatorname{Proj}_C$、在线遗憾 $\operatorname{Regret}_T$。
-- **概率、散度与传输**：$\mathbb{P}, \mathbb{E}, \operatorname{Var}, \operatorname{Cov}$ 表概率与矩，$\operatorname{Law}(X)$ 表分布；$\mathrm{KL}(\mu\|\nu)$、$\mathrm{TV}(\mu,\nu)$、$W_p(\mu,\nu)$ 分别为相对熵、总变差与 $p$-Wasserstein 距离。
-- **学习理论**：Rademacher 复杂度记为 $\mathfrak{R}_n(\mathcal{F})$，VC 维记为 $\operatorname{VC}(\mathcal{H})$；$\|X\|_{\psi_2}, \|X\|_{\psi_1}$ 表亚高斯与次指数 Orlicz 范数。
+- **概率、散度与传输**：$\mathbb{P}, \mathbb{E}, \operatorname{Var}, \operatorname{Cov}$ 表概率与矩，$\operatorname{Law}(X)$ 表分布；$\mathrm{KL}(\mu\|\nu)$、$\mathrm{TV}(\mu,\nu)$、$W_p(\mu,\nu)$ 分别为相对熵、总变差与 $p$-Wasserstein 距离；本卷 $\ln$ 与未标底的 $\log$ 均指自然对数（以区别于卷五中以 $2$ 为底的 $\log$）。
+- **高维概率与学习理论**：Rademacher 复杂度记为 $\mathfrak{R}_n(\mathcal{F})$，VC 维记为 $\operatorname{VC}(\mathcal{H})$；第 15 章以矩母函数 $\mathrm{SG}(\sigma^2)$、$\mathrm{SE}(\nu^2,\alpha)$ 刻画亚高斯与次指数变量（与 Orlicz 范数 $\|X\|_{\psi_2}, \|X\|_{\psi_1}$ 等价）。
 - **跨卷调用**：调用前五卷结论时正文径记“卷二·第 $X$ 章”“卷四·第 $Y$ 章”等，具体接口矩阵见附录 B。
 
 ### 四、贯穿全卷的四大试水标本

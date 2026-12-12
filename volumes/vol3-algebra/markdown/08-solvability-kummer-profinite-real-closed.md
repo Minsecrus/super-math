@@ -241,8 +241,7 @@ $$
 >   是以下两个集合之间互逆的双射：$\bar K$ 中 Galois 群交换且指数整除 $n$ 的有限 Galois 扩张 $L/K$；满足 $K^{\times n} \subseteq B \subseteq K^\times$ 且 $(B : K^{\times n}) < \infty$ 的子群 $B$。并且配对
 >
 > $$
->
->     B_L/K^{\times n} \times \operatorname{Gal}(L/K) \to \mu_n, \qquad \langle a, \sigma\rangle = \sigma(\alpha)/\alpha \quad (\alpha^n = a)
+> B_L/K^{\times n} \times \operatorname{Gal}(L/K) \to \mu_n, \qquad \langle a, \sigma\rangle = \sigma(\alpha)/\alpha \quad (\alpha^n = a) \tag{8.1}
 > $$
 >
 >   是完全配对，故 $B_L/K^{\times n} \cong \operatorname{Hom}(\operatorname{Gal}(L/K), \mu_n)$，$[L : K] = (B_L : K^{\times n})$。
@@ -403,6 +402,8 @@ $$
   (2)$\Rightarrow$(3)：$-1 < 0$ 不是平方。令 $C = R(i)$，$i^2 = -1$。对 $a + bi \in C$，令 $r = \sqrt{a^2 + b^2} \ge |a|$，$c = \sqrt{(r + a)/2}$，$d = \pm\sqrt{(r - a)/2}$，符号取得使 $2cd = b$（因 $(2cd)^2 = r^2 - a^2 = b^2$），则 $(c + di)^2 = a + bi$。故 $C$ 中每个元素有平方根，$C$ 没有二次扩张。有序域特征为 $0$，故 $R$ 的有限扩张可分。设 $E/C$ 有限，$N$ 为 $E$ 在 $R$ 上的 Galois 闭包，$G = \operatorname{Gal}(N/R)$，$S$ 为 Sylow $2$-子群。$N^S$ 在 $R$ 上次数为奇数，由本原元定理 $N^S = R(\theta)$，$\theta$ 的极小多项式不可约且为奇数次，必为一次，故 $G = S$ 是 $2$-群。若 $\operatorname{Gal}(N/C) \ne 1$，它作为 $2$-群有指数 $2$ 的子群，其不动域是 $C$ 的二次扩张，矛盾。故 $N = C$，$C$ 代数闭。
 
   (3)$\Rightarrow$(1)：$\operatorname{char} R \ne 2$（否则 $-1 = 1^2$）。对 $a, b \in R$，取 $z = c + di \in C$ 使 $z^2 = a + bi$；取范数 $\operatorname{N}_{C/R}$ 得 $a^2 + b^2 = (c^2 + d^2)^2$。归纳得 $\Sigma R^2 = R^2$，而 $-1 \notin R^2$，故 $R$ 形式实。$R$ 的代数扩张可 $R$-嵌入代数闭域 $C$ 中，次数 $\le 2$；二次扩张同构于 $C$，含 $\sqrt{-1}$，不是形式实域。故 $R$ 实闭。最后一句由 (2)(3) 得到。 $\blacksquare$
+
+对实数域 ${\mathbb{R}}$，介值定理保证条件 (2) 成立，由此得到代数基本定理（${\mathbb{C}} = {\mathbb{R}}(i)$ 代数闭）的纯代数证法；其复分析与拓扑异路证法分别见卷二·第 7 章与卷四·第 1、9 章。
 
 > [!IMPORTANT] 定理 8.46（实闭包）
 > 每个有序域 $(K, P)$ 有**实闭包**（real closure）：$K$ 的代数扩张 $R$，$R$ 实闭且其唯一的序限制到 $K$ 上为 $P$。实闭包在唯一的 $K$-同构下唯一。

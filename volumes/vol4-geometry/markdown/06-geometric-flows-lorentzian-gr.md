@@ -15,11 +15,10 @@
 > 称光滑单参数 Riemann 度规族 $g(t)$（$t \in [0, T)$）满足**Ricci 流**（Ricci flow）方程，若
 >
 > $$
->
-> \frac{\partial g}{\partial t} = -2\operatorname{Ric}(g).
+> \frac{\partial g}{\partial t} = -2\operatorname{Ric}(g). \tag{6.1}
 > $$
 >
-> 在调和坐标系下可验证 $R_{ij} = -\frac{1}{2}\Delta g_{ij} + \text{低阶项}$，故 (定义 6.1) 直观上可视为度规张量自身的非线性热方程。
+> 在调和坐标系下可验证 $R_{ij} = -\frac{1}{2}\Delta g_{ij} + \text{低阶项}$，故 (6.1) 直观上可视为度规张量自身的非线性热方程。
 
 Ricci 流具有**抛物标度不变性**：若 $g(t)$ 是 $[0, T]$ 上的 Ricci 流，$\lambda > 0$ 为常数，则 $\hat g(x, t) := \lambda g(x, t/\lambda)$ 也是 $[0, \lambda T]$ 上的 Ricci 流，因为 $\operatorname{Ric}(\lambda g) = \operatorname{Ric}(g)$。
 
@@ -31,7 +30,7 @@ $$
 g(t) = (1 - 2\lambda t) g_0
 $$
 
-  是 (定义 6.1) 的显式解。特别地，单位圆球 $(S^n, g_0)$（或 ${\mathbb{RP}}^n$）满足 $\operatorname{Ric}(g_0) = (n - 1)g_0$，故
+  是 (6.1) 的显式解。特别地，单位圆球 $(S^n, g_0)$（或 ${\mathbb{RP}}^n$）满足 $\operatorname{Ric}(g_0) = (n - 1)g_0$，故
   
 $$
 g(t) = \big(1 - 2(n - 1)t\big) g_0
@@ -41,19 +40,17 @@ $$
 2. **梯度 Ricci 孤立子**：一般地，若存在光滑函数 $f : M \to {\mathbb{R}}$ 与常数 $\lambda \in {\mathbb{R}}$ 满足
   
 $$
-
-  \operatorname{Ric}(g_0) + \operatorname{Hess}_{g_0}(f) = \lambda g_0,
+\operatorname{Ric}(g_0) + \operatorname{Hess}_{g_0}(f) = \lambda g_0, \tag{6.2}
 $$
 
   则称 $(M, g_0, f)$ 为**梯度 Ricci 孤立子**（$\lambda > 0, =0, <0$ 分别称收缩、稳态、扩张孤立子）。置 $\sigma(t) = 1 - 2\lambda t$ 并积分时变向量场 $X(t) = \sigma(t)^{-1}\operatorname{grad}_{g_0} f$ 得微分同胚族 $\psi_t$（$\psi_0 = \mathrm{id}$），利用 $\mathcal{L}_{\operatorname{grad} f} g_0 = 2\operatorname{Hess}_{g_0}(f)$ 直接求导可知 $\hat g(t) := \sigma(t)\psi_t^* g_0$ 恰为 Ricci 流。除平坦 ${\mathbb{R}}^n$ 上的高斯孤立子 $f(x) = \frac{\lambda}{2}|x|^2$ 外，二维重要稳态孤立子为**Hamilton 雪茄孤立子**：$({\mathbb{R}}^2, g_0)$ 配 $g_0 = (1 + x^2 + y^2)^{-1}(\mathrm{d} x^2 + \mathrm{d} y^2) = \mathrm{d} s^2 + \tanh^2 s\,\mathrm{d}\theta^2$，其 Gauss 曲率 $K = 2\operatorname{sech}^2 s$，势函数 $f = -2\ln\cosh s$（见习题 6.1）。
 
 ### 6.1.2 微分同胚不变性与 DeTurck 技巧
 
-Ricci 张量在微分同胚群 $\operatorname{Diff}(M)$ 作用下自然等变：$\operatorname{Ric}(\varphi^* g) = \varphi^* \operatorname{Ric}(g)$。这一几何对称性导致方程 (定义 6.1) **并非严格抛物**。记非线性算子 $Q(g) := -2\operatorname{Ric}(g)$，沿变分 $\partial_t g = h \in \Gamma(\operatorname{Sym}^2 T^* M)$，由 Palatini 变分公式 $\delta R_{ij} = \nabla_k(\delta\Gamma^k_{ij}) - \nabla_j(\delta\Gamma^k_{ik})$ 与 $\delta\Gamma^k_{ij} = \frac{1}{2}g^{k\ell}(\nabla_i h_{j\ell} + \nabla_j h_{i\ell} - \nabla_\ell h_{ij})$ 展开并交换协变导数，得线性化算子：
+Ricci 张量在微分同胚群 $\operatorname{Diff}(M)$ 作用下自然等变：$\operatorname{Ric}(\varphi^* g) = \varphi^* \operatorname{Ric}(g)$。这一几何对称性导致方程 (6.1) **并非严格抛物**。记非线性算子 $Q(g) := -2\operatorname{Ric}(g)$，沿变分 $\partial_t g = h \in \Gamma(\operatorname{Sym}^2 T^* M)$，由 Palatini 变分公式 $\delta R_{ij} = \nabla_k(\delta\Gamma^k_{ij}) - \nabla_j(\delta\Gamma^k_{ik})$ 与 $\delta\Gamma^k_{ij} = \frac{1}{2}g^{k\ell}(\nabla_i h_{j\ell} + \nabla_j h_{i\ell} - \nabla_\ell h_{ij})$ 展开并交换协变导数，得线性化算子：
 
 $$
-
-DQ(g)h = \Delta_L h + \mathcal{L}_{(\delta_G h)^\sharp} g,
+DQ(g)h = \Delta_L h + \mathcal{L}_{(\delta_G h)^\sharp} g, \tag{6.3}
 $$
 
 其中 $\Delta_L h = \Delta h + \text{零阶曲率项}$ 为 Lichnerowicz 拉普拉斯算子，而 Bianchi 规范算子定义为
@@ -63,17 +60,16 @@ $$
 = -g^{ij}\nabla_i h_{j\ell} + \frac{1}{2}\nabla_\ell(g^{ij}h_{ij}).
 $$
 
-对任意非零余切向量 $\xi \in T_x^* M$，按主象征定义 $\sigma(L)(x, \xi)h = \lim_{s\to\infty} s^{-2} e^{-s\varphi} L(e^{s\varphi} h)$（$\mathrm{d}\varphi(x) = \xi$）逐项计算 (第 6.1.2 节)，得到
+对任意非零余切向量 $\xi \in T_x^* M$，按主象征定义 $\sigma(L)(x, \xi)h = \lim_{s\to\infty} s^{-2} e^{-s\varphi} L(e^{s\varphi} h)$（$\mathrm{d}\varphi(x) = \xi$）逐项计算 (6.3)，得到
 
 $$
 \begin{aligned}
-
-\sigma(DQ(g))(x, \xi)h &= |\xi|^2 h - \xi \otimes h(\xi^\sharp, \cdot) - h(\xi^\sharp, \cdot) \otimes \xi \nonumber\\
+\sigma(DQ(g))(x, \xi)h &= |\xi|^2 h - \xi \otimes h(\xi^\sharp, \cdot) - h(\xi^\sharp, \cdot) \otimes \xi \\
 &\quad + (\xi \otimes \xi)\operatorname{tr}_g h.
-\end{aligned}
+\end{aligned} \tag{6.4}
 $$
 
-令 $h = \xi \otimes \xi \neq 0$，则 $h(\xi^\sharp, \cdot) = |\xi|^2 \xi$ 且 $\operatorname{tr}_g h = |\xi|^2$，代入 (第 6.1.2 节) 立得
+令 $h = \xi \otimes \xi \neq 0$，则 $h(\xi^\sharp, \cdot) = |\xi|^2 \xi$ 且 $\operatorname{tr}_g h = |\xi|^2$，代入 (6.4) 立得
 
 $$
 \sigma(DQ(g))(x, \xi)(\xi \otimes \xi) = |\xi|^2(1 - 1 - 1 + 1)\,\xi \otimes \xi = 0.
@@ -82,36 +78,34 @@ $$
 更一般地，形如 $\xi \otimes \omega + \omega \otimes \xi$ 的纯规范模式皆落入主象征核中，故标准抛物方程存在性定理无法直接套用。
 
 > [!IMPORTANT] 定理 6.3（Ricci 流短时存在唯一性（DeTurck 技巧））
-> 设 $(M^n, g_0)$ 为闭光滑 Riemann 流形，则存在 $\varepsilon > 0$ 与光滑度规族 $g(t)$（$t \in [0, \varepsilon]$）满足 Ricci 流方程 (定义 6.1) 及初值 $g(0) = g_0$，且在任意给定存在区间上解唯一。
+> 设 $(M^n, g_0)$ 为闭光滑 Riemann 流形，则存在 $\varepsilon > 0$ 与光滑度规族 $g(t)$（$t \in [0, \varepsilon]$）满足 Ricci 流方程 (6.1) 及初值 $g(0) = g_0$，且在任意给定存在区间上解唯一。
 
 **证明.** 固定光滑背景度规 $\bar g$（例如取 $\bar g = g_0$），其 Christoffel 符号记为 $\bar\Gamma^k_{ij}$。因两个联络之差是张量，对任意度规 $\tilde g$ 可定义全局光滑向量场 $W = W(\tilde g) \in {\mathfrak{X}}(M)$：
 
 $$
-
-W^k := \tilde g^{ij}\big(\tilde\Gamma^k_{ij} - \bar\Gamma^k_{ij}\big).
+W^k := \tilde g^{ij}\big(\tilde\Gamma^k_{ij} - \bar\Gamma^k_{ij}\big). \tag{6.5}
 $$
 
 考虑修正后的**Ricci–DeTurck 流**方程：
 
 $$
-
-\frac{\partial\tilde g}{\partial t} = P(\tilde g) := -2\operatorname{Ric}(\tilde g) + \mathcal{L}_{W(\tilde g)} \tilde g, \qquad \tilde g(0) = g_0.
+\frac{\partial\tilde g}{\partial t} = P(\tilde g) := -2\operatorname{Ric}(\tilde g) + \mathcal{L}_{W(\tilde g)} \tilde g, \qquad \tilde g(0) = g_0. \tag{6.6}
 $$
 
-**第一步：严格抛物性与短时存在性。**沿变分 $\partial_t \tilde g = h$ 对 (定理 6.3) 线性化，注意到 $\bar\Gamma$ 固定，含 $h$ 一阶导数的最高阶项恰好来自 $\tilde g^{ij}\delta\tilde\Gamma^k_{ij}$：
+**第一步：严格抛物性与短时存在性。**沿变分 $\partial_t \tilde g = h$ 对 (6.5) 线性化，注意到 $\bar\Gamma$ 固定，含 $h$ 一阶导数的最高阶项恰好来自 $\tilde g^{ij}\delta\tilde\Gamma^k_{ij}$：
 
 $$
 (\delta W)^k = \tilde g^{k\ell}\left(\tilde g^{ij}\tilde\nabla_i h_{j\ell} - \frac{1}{2}\tilde\nabla_\ell(\operatorname{tr}_{\tilde g} h)\right) + \text{零阶项}
 = -(\delta_G h)^{\sharp k} + \text{零阶项}.
 $$
 
-对 $\mathcal{L}_W \tilde g$ 线性化，最高二阶导数项为 $\mathcal{L}_{\delta W}\tilde g = -\mathcal{L}_{(\delta_G h)^\sharp}\tilde g + \text{低阶项}$，恰好与 (第 6.1.2 节) 中的规范项精确抵消！于是
+对 $\mathcal{L}_W \tilde g$ 线性化，最高二阶导数项为 $\mathcal{L}_{\delta W}\tilde g = -\mathcal{L}_{(\delta_G h)^\sharp}\tilde g + \text{低阶项}$，恰好与 (6.3) 中的规范项精确抵消！于是
 
 $$
 DP(\tilde g)h = \Delta h + \text{低阶项}, \qquad \sigma(DP(\tilde g))(x, \xi)h = |\xi|^2 h.
 $$
 
-对一切 $\xi \neq 0$ 与 $h \neq 0$ 有 $\langle \sigma(DP)(x, \xi)h, h \rangle = |\xi|^2 |h|^2 > 0$，故 (定理 6.3) 是严格抛物拟线性系统。由闭流形上严格抛物方程的标准短时存在唯一性定理，存在 $\varepsilon > 0$ 与光滑解 $\tilde g(t)$（$t \in [0, \varepsilon]$）。
+对一切 $\xi \neq 0$ 与 $h \neq 0$ 有 $\langle \sigma(DP)(x, \xi)h, h \rangle = |\xi|^2 |h|^2 > 0$，故 (6.6) 是严格抛物拟线性系统。由闭流形上严格抛物方程的标准短时存在唯一性定理，存在 $\varepsilon > 0$ 与光滑解 $\tilde g(t)$（$t \in [0, \varepsilon]$）。
 
 **第二步：拉回还原 Ricci 流。**在闭流形 $M$ 上求解含时 ODE：
 
@@ -132,7 +126,7 @@ $$
 
 故 $g(t)$ 即所求 Ricci 流。
 
-**唯一性机制。**向量场 $-W(\tilde g)$ 恰为恒等映射 $(M, \tilde g) \to (M, \bar g)$ 的张力场。给定两个初值相同的 Ricci 流 $g_1(t), g_2(t)$，分别求解严格抛物的调和映射热流 $\partial_t \psi_i = \tau_{g_i(t), \bar g}(\psi_i)$（$\psi_i(0) = \mathrm{id}$），则推前度规 $(\psi_i)_* g_i(t)$ 均以 $g_0$ 为初值满足严格抛物方程 (定理 6.3)，由抛物唯一性必重合，进而 $\psi_1 = \psi_2$ 且 $g_1 = g_2$。 $\blacksquare$
+**唯一性机制。**向量场 $-W(\tilde g)$ 恰为恒等映射 $(M, \tilde g) \to (M, \bar g)$ 的张力场。给定两个初值相同的 Ricci 流 $g_1(t), g_2(t)$，分别求解严格抛物的调和映射热流 $\partial_t \psi_i = \tau_{g_i(t), \bar g}(\psi_i)$（$\psi_i(0) = \mathrm{id}$），则推前度规 $(\psi_i)_* g_i(t)$ 均以 $g_0$ 为初值满足严格抛物方程 (6.6)，由抛物唯一性必重合，进而 $\psi_1 = \psi_2$ 且 $g_1 = g_2$。 $\blacksquare$
 
 ### 6.1.3 标量曲率演化、Perelman 熵与平均曲率流
 
@@ -140,8 +134,7 @@ $$
 > 沿闭流形 $M^n$ 上的 Ricci 流 $\partial_t g = -2\operatorname{Ric}$，标量曲率满足反应-扩散方程
 >
 > $$
->
-> \frac{\partial \operatorname{Scal}}{\partial t} = \Delta \operatorname{Scal} + 2|\operatorname{Ric}|^2.
+> \frac{\partial \operatorname{Scal}}{\partial t} = \Delta \operatorname{Scal} + 2|\operatorname{Ric}|^2. \tag{6.7}
 > $$
 >
 > 特别地，若初始度规满足 $\operatorname{Scal}(g_0) \ge c > 0$，则在整个存在区间 $[0, T)$ 内恒有 $\operatorname{Scal}(g(t)) \ge \frac{c}{1 - \frac{2c}{n}t} > 0$，且最大存在时间满足 $T \le \frac{n}{2c}$。
@@ -168,10 +161,10 @@ $$
 > 在闭流形 $M^n$ 上定义 Perelman $\mathcal{F}$-泛函与 $\mathcal{W}$-熵泛函：
 >
 > $$
-> \begin{aligned}
-> \mathcal{F}(g, f) &:= \int_M (\operatorname{Scal} + |\nabla f|^2) e^{-f}\,\mathrm{d} V_g, \\
-> \mathcal{W}(g, f, \tau) &:= \int_M \big[\tau(\operatorname{Scal} + |\nabla f|^2) + f - n\big] u\,\mathrm{d} V_g, 
-> \end{aligned}
+> \begin{align*}
+> \mathcal{F}(g, f) &:= \int_M (\operatorname{Scal} + |\nabla f|^2) e^{-f}\,\mathrm{d} V_g, \tag{6.8}\\
+> \mathcal{W}(g, f, \tau) &:= \int_M \big[\tau(\operatorname{Scal} + |\nabla f|^2) + f - n\big] u\,\mathrm{d} V_g, \tag{6.9}
+> \end{align*}
 > $$
 >
 > 其中 $\tau > 0$ 为尺度参数，$u := (4\pi\tau)^{-n/2} e^{-f}$ 满足概率归一化 $\int_M u\,\mathrm{d} V_g = 1$。
@@ -187,9 +180,8 @@ $$
 >   则归一化 $\int_M u\,\mathrm{d} V_g = 1$ 守恒，且 $\mathcal{W}$-熵单调递增：
 >
 > $$
->
->   \frac{\mathrm{d}}{\mathrm{d} t}\mathcal{W}(g, f, \tau)
->   = 2\tau \int_M \left|\operatorname{Ric} + \operatorname{Hess}(f) - \frac{g}{2\tau}\right|^2 u\,\mathrm{d} V_g \ge 0,
+> \frac{\mathrm{d}}{\mathrm{d} t}\mathcal{W}(g, f, \tau)
+>   = 2\tau \int_M \left|\operatorname{Ric} + \operatorname{Hess}(f) - \frac{g}{2\tau}\right|^2 u\,\mathrm{d} V_g \ge 0, \tag{6.10}
 > $$
 >
 >   等号仅在收缩梯度 Ricci 孤立子上成立。类似地，保持 $\mathrm{d} m = e^{-f}\mathrm{d} V_g$ 不变时 $\frac{\mathrm{d}}{\mathrm{d} t}\mathcal{F} = 2\int_M |\operatorname{Ric} + \operatorname{Hess} f|^2 e^{-f}\,\mathrm{d} V_g \ge 0$。
@@ -267,8 +259,7 @@ $$
 对未来定向类时向量 $u$，记其 Lorentz 模长 $|u|_L := \sqrt{-g(u, u)} > 0$。与欧氏空间相反，Lorentz 几何服从**反向 Cauchy–Schwarz 不等式**（证明见习题 6.2）：对任意两个未来定向类时向量 $u, v \in T_p M$，
 
 $$
-
--g(u, v) \ge |u|_L |v|_L, \qquad |u + v|_L \ge |u|_L + |v|_L,
+-g(u, v) \ge |u|_L |v|_L, \qquad |u + v|_L \ge |u|_L + |v|_L, \tag{6.11}
 $$
 
 等号成立当且仅当 $u, v$ 正比例共线。这一符号翻转带来深刻的变分后果。
@@ -278,7 +269,7 @@ $$
 
 **证明.** 在 $U$ 内取以 $p$ 为中心的法坐标，令径向未来定向类时测地线 $\gamma_0(t) = \exp_p(t v)$（$|v|_L = 1$，$t \in [0, T]$，$\gamma_0(T) = q$）。由 Lorentz 版 Gauss 引理（其证明仅依赖联络的无挠性与度规相容性，与第 5.2 节的 Gauss 引理完全相同），函数 $r(\exp_p(w)) := \sqrt{-g_p(w, w)}$ 在 $I^+(p) \cap U$ 上光滑，且其梯度向量场 $N := -\operatorname{grad} r$ 恰为沿径向测地线的单位未来定向切向量场，满足 $g(N, N) = -1$ 且 $g(\dot c, N) = -\mathrm{d} r(\dot c)$。
 
-任取 $U$ 内从 $p$ 到 $q$ 的分段光滑未来定向类时曲线 $c : [0, 1] \to U$。在每个光滑段上，因 $\dot c$ 与 $N$ 均未来定向类时，应用反向 Cauchy–Schwarz 不等式 (第 6.2.2 节)：
+任取 $U$ 内从 $p$ 到 $q$ 的分段光滑未来定向类时曲线 $c : [0, 1] \to U$。在每个光滑段上，因 $\dot c$ 与 $N$ 均未来定向类时，应用反向 Cauchy–Schwarz 不等式 (6.11)：
 
 $$
 \frac{\mathrm{d}}{\mathrm{d}\lambda} r(c(\lambda)) = -g(\dot c(\lambda), N) \ge |\dot c(\lambda)|_L \cdot |N|_L = |\dot c(\lambda)|_L.
@@ -298,7 +289,7 @@ $$
 \tau(c) = \int_0^T \sqrt{1 - |\dot{\mathbf{x}}(t)|^2}\,\mathrm{d} t < T,
 $$
 
-这正是**双生子佯谬**的严格几何本质：它并非逻辑悖论，而是 Lorentz 反向三角不等式 (第 6.2.2 节) 的直接体现。
+这正是**双生子佯谬**的严格几何本质：它并非逻辑悖论，而是 Lorentz 反向三角不等式 (6.11) 的直接体现。
 
 > [!WARNING] 易错警示：Riemann 几何直觉在 Lorentz 时空中的三处失效
 > 将第 5 章定理盲目套用到 Lorentz 流形极易出错：
@@ -317,15 +308,13 @@ $$
 > 在任意伪 Riemann 流形 $(M^n, g)$ 上，定义对称 $(0,2)$-张量——**Einstein 张量**：
 >
 > $$
->
-> G_{\mu\nu} := R_{\mu\nu} - \frac{1}{2}\operatorname{Scal}\, g_{\mu\nu}.
+> G_{\mu\nu} := R_{\mu\nu} - \frac{1}{2}\operatorname{Scal}\, g_{\mu\nu}. \tag{6.12}
 > $$
 >
 > 则 $G$ 自动满足协变散度为零：
 >
 > $$
->
-> \nabla^\mu G_{\mu\nu} = 0, \qquad \text{等价于 } \nabla^\mu R_{\mu\nu} = \frac{1}{2}\nabla_\nu \operatorname{Scal}.
+> \nabla^\mu G_{\mu\nu} = 0, \qquad \text{等价于 } \nabla^\mu R_{\mu\nu} = \frac{1}{2}\nabla_\nu \operatorname{Scal}. \tag{6.13}
 > $$
 
 **证明.** 将第 5.1 节的第二 Bianchi 恒等式写成坐标分量形式（记 $R(\partial_\rho, \partial_\sigma)\partial_\nu = R^\mu{}_{\nu\rho\sigma}\partial_\mu$，Ricci 分量 $R_{\nu\sigma} = R^\mu{}_{\nu\mu\sigma}$）：
@@ -360,19 +349,17 @@ $$
 由等效原理，弯曲时空中物质能量-动量张量 $T_{\mu\nu}$ 满足局域守恒律 $\nabla^\mu T_{\mu\nu} = 0$。要求几何侧同样是度规及其一二阶导数构成的对称无散 $(0,2)$-张量，结合弱场静极限 $g_{00} \approx -(1 + 2\Phi)$ 与 Newton Poisson 方程 $\nabla^2\Phi = 4\pi G\rho$ 确定耦合系数 $8\pi G$（取 $c = 1$），即得带宇宙学常数 $\Lambda$ 的**Einstein 场方程**：
 
 $$
-
-G_{\mu\nu} + \Lambda g_{\mu\nu} = R_{\mu\nu} - \frac{1}{2}\operatorname{Scal}\, g_{\mu\nu} + \Lambda g_{\mu\nu} = 8\pi G T_{\mu\nu}.
+G_{\mu\nu} + \Lambda g_{\mu\nu} = R_{\mu\nu} - \frac{1}{2}\operatorname{Scal}\, g_{\mu\nu} + \Lambda g_{\mu\nu} = 8\pi G T_{\mu\nu}. \tag{6.14}
 $$
 
 > [!IMPORTANT] 定理 6.11（Einstein–Hilbert 变分原理）
 > 考虑四维时空总作用量 $S[g] := S_{\mathrm{EH}}[g] + S_M[g]$，其中**Einstein–Hilbert 作用量**定义为
 >
 > $$
->
-> S_{\mathrm{EH}}[g] := \frac{1}{16\pi G}\int_M (\operatorname{Scal} - 2\Lambda)\sqrt{-g}\,\mathrm{d}^4 x,
+> S_{\mathrm{EH}}[g] := \frac{1}{16\pi G}\int_M (\operatorname{Scal} - 2\Lambda)\sqrt{-g}\,\mathrm{d}^4 x, \tag{6.15}
 > $$
 >
-> $g := \det(g_{\mu\nu}) < 0$，物质能动张量由 $T_{\mu\nu} := -\frac{2}{\sqrt{-g}}\frac{\delta S_M}{\delta g^{\mu\nu}}$ 定义。则对一切紧支集度规变分 $\delta g^{\mu\nu}$，Euler–Lagrange 方程 $\delta S = 0$ 恰为 Einstein 场方程 (定理 6.10)。
+> $g := \det(g_{\mu\nu}) < 0$，物质能动张量由 $T_{\mu\nu} := -\frac{2}{\sqrt{-g}}\frac{\delta S_M}{\delta g^{\mu\nu}}$ 定义。则对一切紧支集度规变分 $\delta g^{\mu\nu}$，Euler–Lagrange 方程 $\delta S = 0$ 恰为 Einstein 场方程 (6.14)。
 
 **证明.** 对 $S_{\mathrm{EH}}$ 关于逆度规 $g^{\mu\nu}$ 作一阶变分，利用 $\operatorname{Scal} = g^{\mu\nu} R_{\mu\nu}$ 分裂为三项：
 
@@ -404,7 +391,7 @@ $$
 \delta S = \frac{1}{16\pi G}\int_M \Big(R_{\mu\nu} - \frac{1}{2}\operatorname{Scal}\, g_{\mu\nu} + \Lambda g_{\mu\nu} - 8\pi G T_{\mu\nu}\Big)\delta g^{\mu\nu}\sqrt{-g}\,\mathrm{d}^4 x.
 $$
 
-由 $\delta g^{\mu\nu}$ 任意性，临界条件 $\delta S = 0$ 精确等价于 (定理 6.10)。 $\blacksquare$
+由 $\delta g^{\mu\nu}$ 任意性，临界条件 $\delta S = 0$ 精确等价于 (6.14)。 $\blacksquare$
 
 ### 6.3.2 Schwarzschild 真空解、事件视界与光线偏折
 
@@ -414,17 +401,15 @@ $$
 > 四维球对称真空 Einstein 方程 $R_{\mu\nu} = 0$ 的任意解在局部坐标 $(t, r, \theta, \phi)$ 下必自动静态，且化为唯一的**Schwarzschild 度规**：
 >
 > $$
->
 > \mathrm{d} s^2 = -\left(1 - \frac{2M}{r}\right)\mathrm{d} t^2
 > + \left(1 - \frac{2M}{r}\right)^{-1}\mathrm{d} r^2
-> + r^2(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2),
+> + r^2(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2), \tag{6.16}
 > $$
 >
 > 其中常数 $M$ 为渐近 Newton 质量。其 Kretschmann 曲率不变量为
 >
 > $$
->
-> \mathcal{K}(r) := R_{\alpha\beta\gamma\delta} R^{\alpha\beta\gamma\delta} = \frac{48 M^2}{r^6}.
+> \mathcal{K}(r) := R_{\alpha\beta\gamma\delta} R^{\alpha\beta\gamma\delta} = \frac{48 M^2}{r^6}. \tag{6.17}
 > $$
 
 **证明.** 球对称性（$\mathrm{SO}(3)$ 等距作用以二维球面为轨道）允许将度规化为对角标准型
@@ -458,7 +443,7 @@ $$
 1 - e^{2\alpha}(2r\alpha' + 1) = 1 - \frac{\mathrm{d}}{\mathrm{d} r}(r e^{2\alpha}) = 0 \implies e^{2\alpha} = 1 + \frac{\mu}{r}.
 $$
 
-易检验此解自动满足 $R_{tt} = R_{rr} = 0$。令 $r \to \infty$ 对照弱场渐近 $g_{tt} \approx -(1 + 2\Phi) = -(1 - 2M/r)$ 确定常数 $\mu = -2M$，即得 (定理 6.12)。
+易检验此解自动满足 $R_{tt} = R_{rr} = 0$。令 $r \to \infty$ 对照弱场渐近 $g_{tt} \approx -(1 + 2\Phi) = -(1 - 2M/r)$ 确定常数 $\mu = -2M$，即得 (6.16)。
 
 最后，利用正交标架直接计算非零独立曲率分量（记 $f = 1 - 2M/r$；全部指标下置，$R_{\hat a\hat b\hat c\hat d} = \langle R(e_{\hat c}, e_{\hat d})e_{\hat b}, e_{\hat a}\rangle$）：
 
@@ -471,9 +456,9 @@ R_{\hat r\hat\theta\hat r\hat\theta} = R_{\hat r\hat\phi\hat r\hat\phi} = -\frac
 \end{aligned}
 $$
 
-（例如 $R^{\hat r}{}_{\hat t\hat t\hat r} = -R_{\hat t\hat r\hat t\hat r} = 2M/r^3 > 0$ 即径向潮汐拉伸，与下文测地偏离方程 (定理 6.13) 一致。）计入成对指标与前后反对称引起的每组 $4$ 个等值分量，并注意每个非零分量含偶数个 $\hat t$ 指标，故 $R_{\hat a\hat b\hat c\hat d}R^{\hat a\hat b\hat c\hat d}$ 中各项均为正（共 $4 \times \big[(-2)^2 + 2^2 + 1^2 + 1^2 + (-1)^2 + (-1)^2\big] = 4 \times 12 = 48$），立得 $\mathcal{K}(r) = \frac{48 M^2}{r^6}$。 $\blacksquare$
+（例如 $R^{\hat r}{}_{\hat t\hat t\hat r} = -R_{\hat t\hat r\hat t\hat r} = 2M/r^3 > 0$ 即径向潮汐拉伸，与下文测地偏离方程 (6.19) 一致。）计入成对指标与前后反对称引起的每组 $4$ 个等值分量，并注意每个非零分量含偶数个 $\hat t$ 指标，故 $R_{\hat a\hat b\hat c\hat d}R^{\hat a\hat b\hat c\hat d}$ 中各项均为正（共 $4 \times \big[(-2)^2 + 2^2 + 1^2 + 1^2 + (-1)^2 + (-1)^2\big] = 4 \times 12 = 48$），立得 $\mathcal{K}(r) = \frac{48 M^2}{r^6}$。 $\blacksquare$
 
-**视界与真奇点的严格区分。**在 (定理 6.12) 中度规分量于 $r = 2M$ 和 $r = 0$ 均发散，但 Kretschmann 标量 (定理 6.12) 在 $r = 2M$ 处有限光滑（$\mathcal{K}(2M) = \frac{3}{4M^4}$），仅在 $r \to 0$ 时发散至无穷大。由此断定 $r = 0$ 为不可消除的**真曲率奇点**，而 $r = 2M$ 仅为**坐标奇点**。引入乌龟坐标 $r_* := r + 2M\ln\!\left|\frac{r}{2M} - 1\right|$ 与入射**Eddington–Finkelstein 坐标** $v := t + r_*$，度规变为
+**视界与真奇点的严格区分。**在 (6.16) 中度规分量于 $r = 2M$ 和 $r = 0$ 均发散，但 Kretschmann 标量 (6.17) 在 $r = 2M$ 处有限光滑（$\mathcal{K}(2M) = \frac{3}{4M^4}$），仅在 $r \to 0$ 时发散至无穷大。由此断定 $r = 0$ 为不可消除的**真曲率奇点**，而 $r = 2M$ 仅为**坐标奇点**。引入乌龟坐标 $r_* := r + 2M\ln\!\left|\frac{r}{2M} - 1\right|$ 与入射**Eddington–Finkelstein 坐标** $v := t + r_*$，度规变为
 
 $$
 \mathrm{d} s^2 = -\left(1 - \frac{2M}{r}\right)\mathrm{d} v^2 + 2\,\mathrm{d} v\,\mathrm{d} r + r^2\mathrm{d}\Omega^2,
@@ -484,9 +469,8 @@ $$
 **赤道面类光测地线与光线偏折。**利用球对称性限制轨道在赤道面 $\theta = \pi/2$。Killing 向量场 $\partial_t$ 与 $\partial_\phi$ 给出守恒能量 $E = (1 - 2M/r)\dot t$ 与角动量 $L = r^2\dot\phi$。代入类光条件 $\mathrm{d} s^2 = 0$ 并置 $u(\phi) := 1/r(\phi)$、瞄准距 $b := L/E$，得轨道一阶积分与二阶方程：
 
 $$
-
 (u'(\phi))^2 + u^2 - 2M u^3 = \frac{1}{b^2}, \qquad
-u''(\phi) + u = 3M u^2.
+u''(\phi) + u = 3M u^2. \tag{6.18}
 $$
 
 - **弱场光线偏折**（$M/b \ll 1$）：以平直解 $u_0(\phi) = \frac{1}{b}\sin\phi$ 代入右端微扰求解 $u_1'' + u_1 = \frac{3M}{b^2}\sin^2\phi$，得 $u(\phi) \approx \frac{\sin\phi}{b} + \frac{M}{b^2}(1 + \cos^2\phi)$，令 $u \to 0$ 得渐近偏折角 $\Delta\phi \approx \frac{4M}{b}$（二阶修正为 $\frac{4M}{b} + \frac{15\pi}{4}\frac{M^2}{b^2}$），为 Newton 微粒估计的两倍。
@@ -498,8 +482,7 @@ $$
 > 设 $\gamma_s(\tau)$ 为光滑单参数测地线族（$\tau$ 为每条测地线的仿射参数），记切向量场 $T = \partial_\tau\gamma$ 与偏离向量场 $S = \partial_s\gamma$。则邻近测地线间的相对协变加速度满足
 >
 > $$
->
-> D_\tau^2 S^\mu := T^\rho\nabla_\rho(T^\sigma\nabla_\sigma S^\mu) = R^\mu{}_{\nu\rho\sigma} T^\nu T^\rho S^\sigma.
+> D_\tau^2 S^\mu := T^\rho\nabla_\rho(T^\sigma\nabla_\sigma S^\mu) = R^\mu{}_{\nu\rho\sigma} T^\nu T^\rho S^\sigma. \tag{6.19}
 > $$
 
 **证明.** 因 $T, S$ 为二维参数曲面 $(s, \tau)$ 的坐标基向量场，故 $[T, S] = 0$；由无挠性得 $\nabla_T S = \nabla_S T$。利用 $T$ 满足测地线方程 $\nabla_T T = 0$ 及第 5.1 节的曲率定义（即 $R(T, S)T = \nabla_T\nabla_S T - \nabla_S\nabla_T T$），一步即得无坐标形式：
@@ -509,9 +492,9 @@ D_\tau^2 S = \nabla_T(\nabla_T S) = \nabla_T(\nabla_S T)
 = \nabla_S(\nabla_T T) + R(T, S)T = R(T, S)T.
 $$
 
-按分量约定 $R(\partial_\rho, \partial_\sigma)\partial_\nu = R^\mu{}_{\nu\rho\sigma}\partial_\mu$ 展开 $R(T, S)T = T^\rho S^\sigma T^\nu R(\partial_\rho, \partial_\sigma)\partial_\nu$，立得 (定理 6.13)。 $\blacksquare$
+按分量约定 $R(\partial_\rho, \partial_\sigma)\partial_\nu = R^\mu{}_{\nu\rho\sigma}\partial_\mu$ 展开 $R(T, S)T = T^\rho S^\sigma T^\nu R(\partial_\rho, \partial_\sigma)\partial_\nu$，立得 (6.19)。 $\blacksquare$
 
-对比第 5 章的 Jacobi 方程 $D_t^2 J + R(J, \dot\gamma)\dot\gamma = 0$，测地偏离方程 (定理 6.13) 正是它在任意伪 Riemann 流形上的等价坐标写法！在广义相对论中，单颗自由落体粒子在局部惯性系内感受不到引力，但两颗邻近自由落体粒子之间的相对潮汐加速度直接正比于 $R^\mu{}_{\nu\rho\sigma} T^\nu T^\rho S^\sigma$——物理上可测量的**引力潮汐力正是时空 Riemann 曲率张量本身**。
+对比第 5 章的 Jacobi 方程 $D_t^2 J + R(J, \dot\gamma)\dot\gamma = 0$，测地偏离方程 (6.19) 正是它在任意伪 Riemann 流形上的等价坐标写法！在广义相对论中，单颗自由落体粒子在局部惯性系内感受不到引力，但两颗邻近自由落体粒子之间的相对潮汐加速度直接正比于 $R^\mu{}_{\nu\rho\sigma} T^\nu T^\rho S^\sigma$——物理上可测量的**引力潮汐力正是时空 Riemann 曲率张量本身**。
 
 > [!NOTE] 跨章贯通：微分同胚规范对称性的双重面貌
 > 回顾本章两段看似迥异的推导，一个共同结构贯穿始终：**微分同胚不变性**既是分析障碍也是守恒源泉。在 Ricci 流中，它使主象征沿规范方向 $\xi \otimes \omega + \omega \otimes \xi$ 退化，唯有借助 DeTurck 规范固定项 $\mathcal{L}_W g$ 才能恢复严格抛物性；在广义相对论中，同样的微分同胚不变性通过 Noether 第二定理体现为缩并第二 Bianchi 恒等式 $\nabla^\mu G_{\mu\nu} = 0$，它一方面自动保证能动张量守恒，另一方面使 Einstein 方程的 $10$ 个分量中仅有 $6$ 个独立方程，求解初值问题时同样需要施加调和（de Donder）规范固定以化为严格双曲波动方程。这一“规范冗余 $\leftrightarrow$ Bianchi 恒等式 $\leftrightarrow$ 规范固定”的三位一体机制，将在第 15 章主丛与 Yang–Mills 规范场论中以更普遍的 Lie 群形式再度重现。
@@ -642,7 +625,7 @@ for bv in [5.25, 5.20, 5.19]:
 ## 本章习题
 
 1. **6.1** **[基础]**  **Einstein 显式解与 Hamilton 雪茄孤立子。**
-(a) 设 $\operatorname{Ric}(g_0) = \lambda g_0$（$\lambda \in {\mathbb{R}}$）。直接验证 $g(t) = (1 - 2\lambda t)g_0$ 满足 Ricci 流方程 (定义 6.1)，并分别确定 $\lambda > 0$、$\lambda = 0$、$\lambda < 0$ 时的最大存在时间区间。
+(a) 设 $\operatorname{Ric}(g_0) = \lambda g_0$（$\lambda \in {\mathbb{R}}$）。直接验证 $g(t) = (1 - 2\lambda t)g_0$ 满足 Ricci 流方程 (6.1)，并分别确定 $\lambda > 0$、$\lambda = 0$、$\lambda < 0$ 时的最大存在时间区间。
 (b) 在 ${\mathbb{R}}^2$ 上考察共形度规 $g_0 = (1 + x^2 + y^2)^{-1}(\mathrm{d} x^2 + \mathrm{d} y^2)$。利用二维共形 Gauss 曲率公式 $K = -\rho^{-2}\Delta_{\mathrm{Euc}}\ln\rho$（$\rho^2 = (1 + x^2 + y^2)^{-1}$）计算 $K$，并验证向量场 $Y = -2(x\partial_x + y\partial_y)$ 满足 $-2\operatorname{Ric}(g_0) = \mathcal{L}_Y g_0$，即 $g_0$ 为稳态 Ricci 孤立子。
 2. **6.2** **[基础]**  **反向 Cauchy–Schwarz 不等式与双生子佯谬。**
 (a) 在 Minkowski 空间 ${\mathbb{R}}^{1, n-1}$ 中，设 $u, v$ 为任意两个未来定向类时向量。证明反向 Cauchy–Schwarz 不等式 $-g(u, v) \ge |u|_L |v|_L$，并指出等号成立的充要条件。
@@ -661,7 +644,7 @@ $$
 
 由此说明在真空（$T_{\mu\nu} = 0$）但 $\Lambda \neq 0$ 时，任何解必是 Einstein 流形 $\operatorname{Ric} = \Lambda g$（常曲率解分别对应 $\Lambda > 0$ 的 de Sitter 时空与 $\Lambda < 0$ 的反 de Sitter 时空）。
 5. **6.5** **[挑战]**  **欧氏 $\mathcal{W}$-熵非负性与紧致不完备 Lorentz 环面。**
-(a) 已知 ${\mathbb{R}}^n$ 上关于高斯测度 $\mathrm{d}\mu = (2\pi)^{-n/2}e^{-|x|^2/2}\,\mathrm{d} x$ 的 Gross 对数 Sobolev 不等式：对任意满足 $\int_{{\mathbb{R}}^n} v^2\,\mathrm{d}\mu = 1$ 的光滑函数 $v$ 有 $\int_{{\mathbb{R}}^n} v^2\ln|v|\,\mathrm{d}\mu \le \int_{{\mathbb{R}}^n} |\nabla v|^2\,\mathrm{d}\mu$（等号当且仅当 $v = e^{a\cdot x - |a|^2}$，$a \in {\mathbb{R}}^n$）。通过替换 $v = e^{|x|^2/4 - f/2}$ 先证 $\tau = 1/2$ 时的 $\mathcal{W}(g_{\mathrm{Euc}}, f, 1/2) \ge 0$，再利用标度不变性证对一切兼容 $(f, \tau)$ 有 $\mathcal{W}(g_{\mathrm{Euc}}, f, \tau) \ge 0$（等号当且仅当 $f(x) = \frac{|x - x_0|^2}{4\tau}$，$x_0 \in {\mathbb{R}}^n$）。
+(a) 已知 ${\mathbb{R}}^n$ 上关于高斯测度 $\mathrm{d}\mu = (2\pi)^{-n/2}e^{-|x|^2/2}\,\mathrm{d} x$ 的 Gross 对数 Sobolev 不等式：对任意满足 $\int_{{\mathbb{R}}^n} v^2\,\mathrm{d}\mu = 1$ 的光滑函数 $v$ 有 $\int_{{\mathbb{R}}^n} v^2\ln|v|\,\mathrm{d}\mu \le \int_{{\mathbb{R}}^n} |\nabla v|^2\,\mathrm{d}\mu$（等号当且仅当 $v = e^{a\cdot x - |a|^2}$，$a \in {\mathbb{R}}^n$；其在 Langevin 采样指数收敛中的密度形式见卷六·第 16 章）。通过替换 $v = e^{|x|^2/4 - f/2}$ 先证 $\tau = 1/2$ 时的 $\mathcal{W}(g_{\mathrm{Euc}}, f, 1/2) \ge 0$，再利用标度不变性证对一切兼容 $(f, \tau)$ 有 $\mathcal{W}(g_{\mathrm{Euc}}, f, \tau) \ge 0$（等号当且仅当 $f(x) = \frac{|x - x_0|^2}{4\tau}$，$x_0 \in {\mathbb{R}}^n$）。
 (b) 在 Clifton–Pohl 环面 $T^2 = ({\mathbb{R}}^2 \setminus \{0\})/\langle(u, v) \mapsto (2u, 2v)\rangle$ 上赋予 Lorentz 度规 $g = \frac{2\,\mathrm{d} u\,\mathrm{d} v}{u^2 + v^2}$。计算联络分量 $\Gamma^u_{uu}$，求解沿 $v = 0$ 的类光测地线，证明它在有限仿射参数内不可延拓（故紧致 Lorentz 流形未必测地完备）。
 6. **6.6** **[编程]**  **Schwarzschild Kretschmann 标量有限差分验证与径向自由下落。**
 编写自包含 Python 代码（仅用 `numpy` 与 `scipy`）：

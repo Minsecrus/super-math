@@ -10,11 +10,10 @@
 在一般度量空间 $(X, d)$ 中，连续曲线 $\gamma\colon [a,b] \to X$ 的**长度**定义为对所有分划 $a = t_0 < t_1 < \dots < t_m = b$ 取上确界：
 
 $$
-
 \operatorname{Length}(\gamma)
 := \sup_{a=t_0<\dots<t_m=b}
    \sum_{i=1}^m d\bigl(\gamma(t_{i-1}), \gamma(t_i)\bigr)
-   \in [0, +\infty].
+   \in [0, +\infty]. \tag{7.1}
 $$
 
 若 $\operatorname{Length}(\gamma) < \infty$，称 $\gamma$ 可求长。由三角不等式总有 $\operatorname{Length}(\gamma) \ge d(\gamma(a), \gamma(b))$，且长度泛函关于曲线一致收敛具有下半连续性。由此可定义**诱导内蕴度量** $d_L(x,y) := \inf\{\operatorname{Length}(\gamma) : \gamma \text{ 连接 } x \text{ 与 } y\}$。
@@ -59,22 +58,20 @@ $$
 > 1. 称 $D_k$-测地空间 $(X, d)$ 为**$\mathrm{CAT}(k)$ 空间**（曲率有上界 $\le k$），若对任意周长 $< 2D_k$ 的测地三角形 $\triangle(pxy)$ 及其边 $[xy]$ 上任意点 $z$，在比较三角形 $\tilde{\triangle}_k(pxy)$ 的对应边 $[\tilde{x}\tilde{y}]$ 上取 $\tilde{z}$ 使 $|\tilde{x}-\tilde{z}| = d(x,z)$，总满足**细瘦三角形不等式**：
 >
 > $$
->
->     d(p, z) \le |\tilde{p} - \tilde{z}|_{M^2_k}.
+> d(p, z) \le |\tilde{p} - \tilde{z}|_{M^2_k}. \tag{7.2}
 > $$
 >
 >   若每一点均有 $\mathrm{CAT}(k)$ 邻域，称 $(X, d)$ 为**局部 $\mathrm{CAT}(k)$ 空间**。
 > 2. 称完备长度空间 $(X, d)$ 为**曲率有下界 $\ge k$ 的 Alexandrov 空间**（记作 $\mathrm{CBB}(k)$），若当 $k > 0$ 时 $\operatorname{diam}(X) \le D_k$（以排除直线、长度大于 $2D_k$ 的圆周等一维特例，它们的模型角在大三角形上无定义而使比较条件空洞成立），且对任意四点 $p, x_1, x_2, x_3 \in X$，只要三个模型角均有定义，即满足**四点比较不等式**：
 >
 > $$
->
->     \tilde{\measuredangle}_k\bigl(p\,{}^{x_1}_{x_2}\bigr)
+> \tilde{\measuredangle}_k\bigl(p\,{}^{x_1}_{x_2}\bigr)
 >     + \tilde{\measuredangle}_k\bigl(p\,{}^{x_2}_{x_3}\bigr)
 >     + \tilde{\measuredangle}_k\bigl(p\,{}^{x_3}_{x_1}\bigr)
->     \le 2\pi.
+>     \le 2\pi. \tag{7.3}
 > $$
 
-当 $X$ 为测地空间时，由 Alexandrov 引理可知，(定义 7.3) 等价于**胖三角形不等式**：对任意周长 $< 2D_k$ 的测地三角形 $\triangle(pxy)$ 及边上点 $z \in [xy]$，恒有 $d(p, z) \ge |\tilde{p} - \tilde{z}|_{M^2_k}$。进一步，对自同一点 $x$ 出发的两条测地线 $[xp]$ 与 $[xy]$，令 $\bar{p}\in]xp],\,\bar{y}\in]xy]$ 趋于 $x$，模型角 $\tilde{\measuredangle}_k(x\,{}^{\bar{p}}_{\bar{y}})$ 在 $\mathrm{CAT}(k)$ 空间中关于边长单调不减，而在 $\mathrm{CBB}(k)$ 空间中单调不增，因而极限角（**Alexandrov 夹角**）$\measuredangle[x\,{}^p_y]$ 均存在，且分别满足 $\measuredangle[x\,{}^p_y] \le \tilde{\measuredangle}_k(x\,{}^p_y)$（$\mathrm{CAT}(k)$）与 $\measuredangle[x\,{}^p_y] \ge \tilde{\measuredangle}_k(x\,{}^p_y)$（$\mathrm{CBB}(k)$）。在维数 $\ge 2$ 的光滑完备 Riemann 流形上，Rauch 与 Toponogov 比较定理表明：局部 $\mathrm{CAT}(k)$ 等价于 $\operatorname{Sec} \le k$，而 $\mathrm{CBB}(k)$ 等价于 $\operatorname{Sec} \ge k$。当 $k \le 0$ 且流形单连通时，由下述 Cartan–Hadamard 定理，$\operatorname{Sec} \le k$ 还等价于整体 $\mathrm{CAT}(k)$；但 $k > 0$ 时单连通性不足以保证整体 $\mathrm{CAT}(k)$，还须单射半径 $\ge D_k$（例 7.12 的 Berger 球面单连通且 $\operatorname{Sec} \le 4$，但当 $\varepsilon < \frac{1}{2}$ 时其长度 $2\pi\varepsilon < 2D_4 = \pi$ 的闭测地纤维使之不是 $\mathrm{CAT}(4)$）。
+当 $X$ 为测地空间时，由 Alexandrov 引理可知，(7.3) 等价于**胖三角形不等式**：对任意周长 $< 2D_k$ 的测地三角形 $\triangle(pxy)$ 及边上点 $z \in [xy]$，恒有 $d(p, z) \ge |\tilde{p} - \tilde{z}|_{M^2_k}$。进一步，对自同一点 $x$ 出发的两条测地线 $[xp]$ 与 $[xy]$，令 $\bar{p}\in]xp],\,\bar{y}\in]xy]$ 趋于 $x$，模型角 $\tilde{\measuredangle}_k(x\,{}^{\bar{p}}_{\bar{y}})$ 在 $\mathrm{CAT}(k)$ 空间中关于边长单调不减，而在 $\mathrm{CBB}(k)$ 空间中单调不增，因而极限角（**Alexandrov 夹角**）$\measuredangle[x\,{}^p_y]$ 均存在，且分别满足 $\measuredangle[x\,{}^p_y] \le \tilde{\measuredangle}_k(x\,{}^p_y)$（$\mathrm{CAT}(k)$）与 $\measuredangle[x\,{}^p_y] \ge \tilde{\measuredangle}_k(x\,{}^p_y)$（$\mathrm{CBB}(k)$）。在维数 $\ge 2$ 的光滑完备 Riemann 流形上，Rauch 与 Toponogov 比较定理表明：局部 $\mathrm{CAT}(k)$ 等价于 $\operatorname{Sec} \le k$，而 $\mathrm{CBB}(k)$ 等价于 $\operatorname{Sec} \ge k$。当 $k \le 0$ 且流形单连通时，由下述 Cartan–Hadamard 定理，$\operatorname{Sec} \le k$ 还等价于整体 $\mathrm{CAT}(k)$；但 $k > 0$ 时单连通性不足以保证整体 $\mathrm{CAT}(k)$，还须单射半径 $\ge D_k$（例 7.12 的 Berger 球面单连通且 $\operatorname{Sec} \le 4$，但当 $\varepsilon < \frac{1}{2}$ 时其长度 $2\pi\varepsilon < 2D_4 = \pi$ 的闭测地纤维使之不是 $\mathrm{CAT}(4)$）。
 
 非正曲率情形 $\mathrm{CAT}(0)$ 具有极为刚性的全局几何性质。
 
@@ -84,9 +81,8 @@ $$
 > 1. **平方距离的强凸性（Bruhat–Tits 不等式）**：对任意常速测地线 $\gamma\colon [0,1]\to X$（从 $x$ 到 $y$）及任意 $p \in X$，$t \in [0,1]$，有
 >
 > $$
->
->     d\bigl(p, \gamma(t)\bigr)^2
->     \le (1-t)d(p,x)^2 + t\,d(p,y)^2 - t(1-t)d(x,y)^2.
+> d\bigl(p, \gamma(t)\bigr)^2
+>     \le (1-t)d(p,x)^2 + t\,d(p,y)^2 - t(1-t)d(x,y)^2. \tag{7.4}
 > $$
 > 2. **测地线唯一性**：任意两点 $x, y \in X$ 之间存在唯一的极小测地线，且测地线关于端点连续依赖。
 > 3. **距离函数凸性**：对任意两条常速测地线 $\gamma_1, \gamma_2\colon [0,1]\to X$，函数 $t \mapsto d(\gamma_1(t), \gamma_2(t))$ 在 $[0,1]$ 上是凸函数。
@@ -102,9 +98,9 @@ $$
 \end{aligned}
 $$
 
-结合 $\mathrm{CAT}(0)$ 条件 $d(p,\gamma(t)) \le |\tilde{p}-\tilde{z}|$ 即得 (命题 7.4)。
+结合 $\mathrm{CAT}(0)$ 条件 $d(p,\gamma(t)) \le |\tilde{p}-\tilde{z}|$ 即得 (7.4)。
 
-(2) 设 $\gamma_1, \gamma_2\colon [0,1]\to X$ 均为连接 $x, y$ 的常速测地线，记 $L = d(x,y)$。取 $p = \gamma_2(1/2)$ 与 $t = 1/2$ 代入 (命题 7.4)，因 $d(p,x)=d(p,y)=L/2$，得
+(2) 设 $\gamma_1, \gamma_2\colon [0,1]\to X$ 均为连接 $x, y$ 的常速测地线，记 $L = d(x,y)$。取 $p = \gamma_2(1/2)$ 与 $t = 1/2$ 代入 (7.4)，因 $d(p,x)=d(p,y)=L/2$，得
 
 $$
 d\bigl(\gamma_2(1/2), \gamma_1(1/2)\bigr)^2
@@ -145,7 +141,7 @@ $$
 
 步骤 2（局部等距覆叠）：以基点 $x_0$ 出发的全部局部测地线端点构成的空间（按同伦类标号）恰为万有覆叠 $\widetilde{X}$。对 $\widetilde{X}$ 中任意两条局部测地线 $\tilde{\gamma}_1, \tilde{\gamma}_2$，因局部满足 $\mathrm{CAT}(0)$ 距离凸性，函数 $f(t) := d_{\widetilde{X}}(\tilde{\gamma}_1(t), \tilde{\gamma}_2(t))$ 局部凸（在足够小区间上满足中点凸性），从而在 $[0,1]$ 上整体凸。这立刻推出 $\widetilde{X}$ 中任意两点间局部测地线唯一且即为极小测地线。
 
-步骤 3（局部到整体三角形比较）：对 $\widetilde{X}$ 中任意测地三角形 $\triangle(pxy)$，用有限个小测地三角形将其剖分使每个小三角形都落于局部 $\mathrm{CAT}(0)$ 球内（先沿边 $[xy]$ 插入分点，再用局部测地线连向 $p$，递归细分直至每块直径小于局部 $\mathrm{CAT}(0)$ 半径）。对每个小三角形应用局部细瘦不等式，并通过 Alexandrov 拼接引理（若两个欧氏三角形沿公共边粘合后两相邻角之和 $\ge \pi$，拉直折边会增大对边或顶点距）逐层合并，即得大三角形 $\triangle(pxy)$ 满足整体 $\mathrm{CAT}(0)$ 不等式 (定义 7.3)。 $\blacksquare$
+步骤 3（局部到整体三角形比较）：对 $\widetilde{X}$ 中任意测地三角形 $\triangle(pxy)$，用有限个小测地三角形将其剖分使每个小三角形都落于局部 $\mathrm{CAT}(0)$ 球内（先沿边 $[xy]$ 插入分点，再用局部测地线连向 $p$，递归细分直至每块直径小于局部 $\mathrm{CAT}(0)$ 半径）。对每个小三角形应用局部细瘦不等式，并通过 Alexandrov 拼接引理（若两个欧氏三角形沿公共边粘合后两相邻角之和 $\ge \pi$，拉直折边会增大对边或顶点距）逐层合并，即得大三角形 $\triangle(pxy)$ 满足整体 $\mathrm{CAT}(0)$ 不等式 (7.2)。 $\blacksquare$
 
 #### 例 7.6（度量树与欧氏圆锥面）
 
@@ -155,11 +151,11 @@ $$
 2. **欧氏圆锥面 $C_\alpha$**：将扇形以总锥角 $\alpha > 0$ 粘合得到圆锥面 $C_\alpha = [0,\infty)\times ({\mathbb{R}}/\alpha{\mathbb{Z}})/(\{0\}\times\cdot)$，度量由 $d((r_1,\theta_1),(r_2,\theta_2))^2 = r_1^2+r_2^2-2r_1 r_2\cos(\min\{d_\alpha(\theta_1,\theta_2),\pi\})$ 给出，其中 $d_\alpha$ 为周长 $\alpha$ 的圆周弧长。
   
 - 当 $0 < \alpha < 2\pi$ 时，锥顶集中了正奇异曲率 $2\pi-\alpha > 0$，故 $C_\alpha$ 属于 $\mathrm{CBB}(0)$ 而不属于 $\mathrm{CAT}(0)$（两个夹角恰为 $\alpha/2 < \pi$ 的射线之间存在两条等长极小测地线绕过锥顶两侧，违反测地线唯一性）。
-- 当 $\alpha > 2\pi$ 时，锥顶集中了负奇异曲率，故 $C_\alpha$ 属于 $\mathrm{CAT}(0)$ 而不属于 $\mathrm{CBB}(0)$（任取与锥顶等距且两两角距为 $\alpha/3$ 的三点，若 $2\pi < \alpha < 3\pi$，三个欧氏模型角之和为 $\alpha > 2\pi$，违反四点比较 (定义 7.3)）。
+- 当 $\alpha > 2\pi$ 时，锥顶集中了负奇异曲率，故 $C_\alpha$ 属于 $\mathrm{CAT}(0)$ 而不属于 $\mathrm{CBB}(0)$（任取与锥顶等距且两两角距为 $\alpha/3$ 的三点，若 $2\pi < \alpha < 3\pi$，三个欧氏模型角之和为 $\alpha > 2\pi$，违反四点比较 (7.3)）。
 3. **等距商与 ${\mathbb{RP}}^n$**：若紧群 $G$ 等距作用于 $\mathrm{CBB}(k)$ 空间 $L$，则商映射 $L \to L/G$ 为**次等距**（submetry），由四点比较拉回立知 $L/G$ 是局部 $\mathrm{CBB}(k)$ 空间（当 $k\le 0$ 时整体 $\mathrm{CBB}(k)$）。特别地，实射影空间 ${\mathbb{RP}}^n = S^n/\{\pm 1\}$ 具有曲率下界 $\ge 1$。
 
 > [!WARNING] 局部 $\mathrm{CAT}(0)$ 与测地存在性的两个经典边界
-> 1. **局部 $\mathrm{CAT}(0)$ 绝不意味着整体 $\mathrm{CAT}(0)$**：单位圆周 $S^1$ 与平坦环面 $T^2$ 的曲率恒为 $0$，在任意小邻域内皆等距于欧氏空间，因此都是局部 $\mathrm{CAT}(0)$ 空间；然而它们的基群非平凡，既不可缩，其对径点对之间又有两条极小测地线，因此都不是整体 $\mathrm{CAT}(0)$ 空间（第 7.4 节代码将直接观测 $S^1$ 上大三角形对不等式 (命题 7.4) 的大面积违背）。
+> 1. **局部 $\mathrm{CAT}(0)$ 绝不意味着整体 $\mathrm{CAT}(0)$**：单位圆周 $S^1$ 与平坦环面 $T^2$ 的曲率恒为 $0$，在任意小邻域内皆等距于欧氏空间，因此都是局部 $\mathrm{CAT}(0)$ 空间；然而它们的基群非平凡，既不可缩，其对径点对之间又有两条极小测地线，因此都不是整体 $\mathrm{CAT}(0)$ 空间（第 7.4 节代码将直接观测 $S^1$ 上大三角形对不等式 (7.4) 的大面积违背）。
 > 2. **无局部紧性时，完备长度空间未必是测地空间**：取无穷多条长度分别为 $1 + 1/n$（$n=1,2,\dots$）的线段，将其全部起点粘合为 $p$、全部终点粘合为 $q$，赋以图上最短路度量。该空间完备且为长度空间（$d(p,q) = \inf_n(1+1/n)=1$），但任何连接 $p$ 与 $q$ 的曲线长度至少为 $1+1/n > 1$，故 $p,q$ 之间不存在极小测地线。问题症结恰在于点 $p,q$ 处丧失了局部紧性。
 
 ## 7.2 Gromov–Hausdorff 距离、Gromov 预紧性定理与流形塌缩
@@ -175,11 +171,10 @@ $$
 > 2. 对任意两个紧度量空间 $X, Y$，定义**Gromov–Hausdorff 距离**为对所有公共度量空间 $Z$ 及等距嵌入 $\iota_X\colon X \hookrightarrow Z,\,\iota_Y\colon Y \hookrightarrow Z$ 取下确界：
 >
 > $$
->
->     d_{\mathrm{GH}}(X, Y) := \inf_{Z,\, \iota_X,\, \iota_Y} d_H^Z\bigl(\iota_X(X), \iota_Y(Y)\bigr).
+> d_{\mathrm{GH}}(X, Y) := \inf_{Z,\, \iota_X,\, \iota_Y} d_H^Z\bigl(\iota_X(X), \iota_Y(Y)\bigr). \tag{7.5}
 > $$
 
-定义 (定义 7.7) 涉及遍历所有外部环境空间 $Z$，难以直接计算。下面借助纯内蕴的**对应关系**给出精确等价公式。
+定义式 (7.5) 涉及遍历所有外部环境空间 $Z$，难以直接计算。下面借助纯内蕴的**对应关系**给出精确等价公式。
 
 > [!NOTE] 定义 7.8（对应关系与失真度）
 > 设 $(X, d_X)$ 与 $(Y, d_Y)$ 为度量空间。子集 $R \subset X \times Y$ 称为 $X$ 与 $Y$ 之间的**对应关系**（correspondence），若自然投影 $R \to X$ 与 $R \to Y$ 均为满射。定义 $R$ 的**失真度**（distortion）为
@@ -196,8 +191,7 @@ $$
 > 对任意两个紧度量空间 $X, Y$，恒有
 >
 > $$
->
-> d_{\mathrm{GH}}(X, Y) = \frac{1}{2} \inf_{R} \operatorname{dis}(R),
+> d_{\mathrm{GH}}(X, Y) = \frac{1}{2} \inf_{R} \operatorname{dis}(R), \tag{7.6}
 > $$
 >
 > 其中下确界取遍 $X$ 与 $Y$ 之间的全部对应关系 $R$。进而，在紧度量空间等距类集合 $\mathcal{M}_{\mathrm{comp}}$ 上，$d_{\mathrm{GH}}$ 构成一个度量，且 $d_{\mathrm{GH}}(X,Y) \ge \frac{1}{2}|\operatorname{diam}(X)-\operatorname{diam}(Y)|$。
@@ -242,7 +236,7 @@ $$
   取下确界即得 $d_Z(x_1,x_2) \le d_Z(x_1,y) + d_Z(y,x_2)$。
 - $x, x_1 \in X,\, y \in Y$：对任意 $(x',y')\in R$，由 $d_X(x,x') \le d_X(x,x_1) + d_X(x_1,x')$ 立得 $d_Z(x,y) \le d_X(x,x_1) + d_Z(x_1,y)$。
 
-由对称性，其余情形同理，故 $(Z, d_Z)$ 是包含 $X, Y$ 为等距子空间的度量空间。对任意 $x\in X$ 存在 $y\in Y$ 使 $(x,y)\in R$，于是 $d_Z(x,y)\le r$；反之亦然。因此 $d_H^Z(X, Y) \le r = \frac{1}{2}\operatorname{dis}(R)$，这就证明了 (定理 7.9)。
+由对称性，其余情形同理，故 $(Z, d_Z)$ 是包含 $X, Y$ 为等距子空间的度量空间。对任意 $x\in X$ 存在 $y\in Y$ 使 $(x,y)\in R$，于是 $d_Z(x,y)\le r$；反之亦然。因此 $d_H^Z(X, Y) \le r = \frac{1}{2}\operatorname{dis}(R)$，这就证明了 (7.6)。
 
 三角不等式 $d_{\mathrm{GH}}(X,W) \le d_{\mathrm{GH}}(X,Y)+d_{\mathrm{GH}}(Y,W)$ 由对应关系的复合 $R_1 \circ R_2$（满足 $\operatorname{dis}(R_1\circ R_2) \le \operatorname{dis}(R_1)+\operatorname{dis}(R_2)$）立得；若 $d_{\mathrm{GH}}(X,Y)=0$，取 $\varepsilon_n$-等距 $f_n\colon X \to Y$（$\varepsilon_n\to 0$），在 $X$ 的可数稠密子集上对角抽取收敛子列并延拓，即得满等距同构 $X \cong Y$。最后，直径界直接源于 $\operatorname{dis}(R) \ge |\operatorname{diam}(X)-\operatorname{diam}(Y)|$。 $\blacksquare$
 
@@ -321,15 +315,14 @@ Alexandrov 空间 $\mathrm{CBB}(k)$ 刻画了截面曲率下界在 $d_{\mathrm{G
 > 三元组 $(X, d, \mathfrak{m})$ 称为**度量测度空间**（metric measure space），若 $(X, d)$ 为紧测地空间（或完备可分固有测地空间），$\mathfrak{m}$ 为 $X$ 上的 Borel 概率测度（一般情形为局部有限 Radon 测度）。记 $\mathcal{P}(X)$ 为 $X$ 上全体 Borel 概率测度。对 $\mu_0, \mu_1 \in \mathcal{P}(X)$，定义**2-Wasserstein 距离**为
 >
 > $$
->
 > W_2(\mu_0, \mu_1)
 > := \left(\inf_{\pi \in \Pi(\mu_0,\mu_1)}
->    \int_{X \times X} d(x, y)^2\,\mathrm{d}\pi(x, y)\right)^{1/2},
+>    \int_{X \times X} d(x, y)^2\,\mathrm{d}\pi(x, y)\right)^{1/2}, \tag{7.7}
 > $$
 >
 > 其中 $\Pi(\mu_0,\mu_1)$ 为全体边际分别为 $\mu_0, \mu_1$ 的耦合（传输计划）$\pi \in \mathcal{P}(X \times X)$。
 
-当 $(X, d)$ 紧时，记 $\mathcal{P}_2(X) := (\mathcal{P}(X), W_2)$，其拓扑恰为弱-$*$ 拓扑，且 $\mathcal{P}_2(X)$ 本身仍是紧测地空间：记 $\Gamma$ 为 $X$ 上全体常速极小测地线 $\gamma\colon [0,1]\to X$ 组成的紧空间，$e_t(\gamma) := \gamma(t)$ 为求值映射。任一 $\mathcal{P}_2(X)$ 中的常速极小测地线 $\{\mu_t\}_{t\in[0,1]}$ 均可表示为**位移插值**（displacement interpolation）：存在 $\Gamma$ 上的概率测度 $\Pi$（**最优动态传输计划**），使得 $(e_0, e_1)_*\Pi$ 达到 (定义 7.13) 的最小值，且 $\mu_t = (e_t)_*\Pi$。在光滑紧黎曼流形上，若 $\mu_0 \ll \mathrm{d}\operatorname{Vol}_g$，则由 Brenier–McCann 定理，最优传输由某个 $(d^2/2)$-凹势函数 $\varphi$ 的梯度映射 $F_t(x) = \exp_x(-t\nabla\varphi(x))$ 唯一实现，即 $\mu_t = (F_t)_*\mu_0$。
+当 $(X, d)$ 紧时，记 $\mathcal{P}_2(X) := (\mathcal{P}(X), W_2)$，其拓扑恰为弱-$*$ 拓扑，且 $\mathcal{P}_2(X)$ 本身仍是紧测地空间：记 $\Gamma$ 为 $X$ 上全体常速极小测地线 $\gamma\colon [0,1]\to X$ 组成的紧空间，$e_t(\gamma) := \gamma(t)$ 为求值映射。任一 $\mathcal{P}_2(X)$ 中的常速极小测地线 $\{\mu_t\}_{t\in[0,1]}$ 均可表示为**位移插值**（displacement interpolation）：存在 $\Gamma$ 上的概率测度 $\Pi$（**最优动态传输计划**），使得 $(e_0, e_1)_*\Pi$ 达到 (7.7) 的最小值，且 $\mu_t = (e_t)_*\Pi$。在光滑紧黎曼流形上，若 $\mu_0 \ll \mathrm{d}\operatorname{Vol}_g$，则由 Brenier–McCann 定理，最优传输由某个 $(d^2/2)$-凹势函数 $\varphi$ 的梯度映射 $F_t(x) = \exp_x(-t\nabla\varphi(x))$ 唯一实现，即 $\mu_t = (F_t)_*\mu_0$（在欧氏情形下，本节的 $(d^2/2)$-凹势 $\varphi$ 与卷六·第 17 章的凸势 $\phi$ 满足 $\phi(x)=\frac{1}{2}|x|^2-\varphi(x)$）。
 
 > [!NOTE] 定义 7.14（Boltzmann 熵与 $\mathrm{CD}(K,\infty)$ 条件）
 > 设 $(X, d, \mathfrak{m})$ 为紧度量测度空间。对 $\mu \in \mathcal{P}_2(X)$ 作 Lebesgue 分解 $\mu = \rho\mathfrak{m} + \mu^s$，定义**相对 Boltzmann 熵泛函**
@@ -345,11 +338,10 @@ Alexandrov 空间 $\mathrm{CBB}(k)$ 刻画了截面曲率下界在 $d_{\mathrm{G
 > 给定 $K \in {\mathbb{R}}$，称 $(X, d, \mathfrak{m})$ 满足**综合曲率-维数条件 $\mathrm{CD}(K, \infty)$**，若对任意满足 $\operatorname{Ent}_{\mathfrak{m}}(\mu_0), \operatorname{Ent}_{\mathfrak{m}}(\mu_1) < \infty$ 的 $\mu_0, \mu_1 \in \mathcal{P}_2(X)$，均存在连接 $\mu_0, \mu_1$ 的 $W_2$-测地线 $\{\mu_t\}_{t\in[0,1]}$ 满足**$K$-位移凸性**：
 >
 > $$
->
 > \operatorname{Ent}_{\mathfrak{m}}(\mu_t)
 > \le (1-t)\operatorname{Ent}_{\mathfrak{m}}(\mu_0)
 >   + t\operatorname{Ent}_{\mathfrak{m}}(\mu_1)
->   - \frac{K}{2}t(1-t)W_2(\mu_0,\mu_1)^2.
+>   - \frac{K}{2}t(1-t)W_2(\mu_0,\mu_1)^2. \tag{7.8}
 > $$
 
 为了同时编码“维数上界 $\le N$”（从而推导有限维 Bishop–Gromov 与 Bonnet–Myers 定理），需要将 Boltzmann 熵替换为有限维 Rényi 熵泛函，并引入常曲率模型空间的体积变形系数。
@@ -379,16 +371,15 @@ Alexandrov 空间 $\mathrm{CBB}(k)$ 刻画了截面曲率下界在 $d_{\mathrm{G
 >
 > $$
 > \begin{aligned}
->
 > \mathcal{S}_{N'}(\mu_t|\mathfrak{m})
 > \le &-\int_{X\times X} \Bigl[
->    \tau^{(1-t)}_{K,N'}\bigl(d(x_0,x_1)\bigr)\,\rho_0(x_0)^{-1/N'} \nonumber\\
+>    \tau^{(1-t)}_{K,N'}\bigl(d(x_0,x_1)\bigr)\,\rho_0(x_0)^{-1/N'} \\
 >    &\qquad + \tau^{(t)}_{K,N'}\bigl(d(x_0,x_1)\bigr)\,\rho_1(x_1)^{-1/N'}
 >    \Bigr]\mathrm{d}\pi(x_0,x_1).
-> \end{aligned}
+> \end{aligned} \tag{7.9}
 > $$
 
-当 $K = 0$ 时，$\tau^{(t)}_{0,N'}(\theta) \equiv t$，不等式 (定义 7.15) 退化为 Rényi 熵 $\mathcal{S}_{N'}(\mu_t|\mathfrak{m})$（或等价地 $H_{N',\mathfrak{m}}(\mu) := N' + N'\mathcal{S}_{N'}(\mu|\mathfrak{m}) \ge 0$）沿 $W_2$-测地线的普通位移凸性。由对数极限 $\lim_{N'\to\infty} N'(1 - r^{-1/N'}) = \ln r$ 可知，任何 $\mathrm{CD}(K, N)$ 空间必满足 $\mathrm{CD}(K, \infty)$。
+当 $K = 0$ 时，$\tau^{(t)}_{0,N'}(\theta) \equiv t$，不等式 (7.9) 退化为 Rényi 熵 $\mathcal{S}_{N'}(\mu_t|\mathfrak{m})$（或等价地 $H_{N',\mathfrak{m}}(\mu) := N' + N'\mathcal{S}_{N'}(\mu|\mathfrak{m}) \ge 0$）沿 $W_2$-测地线的普通位移凸性。由对数极限 $\lim_{N'\to\infty} N'(1 - r^{-1/N'}) = \ln r$ 可知，任何 $\mathrm{CD}(K, N)$ 空间必满足 $\mathrm{CD}(K, \infty)$。
 
 为何最优传输下的熵凸性恰好捕捉了 Ricci 曲率张量？下面定理及其 Jacobian 凹性推导揭示了这一直接联系。
 
@@ -420,15 +411,14 @@ $$
 
 $$
 \begin{aligned}
-
 \frac{D''(t)}{D(t)}
-&= \frac{1}{n}\operatorname{tr} U'(t) + \frac{1}{n^2}\bigl(\operatorname{tr} U(t)\bigr)^2 \nonumber\\
+&= \frac{1}{n}\operatorname{tr} U'(t) + \frac{1}{n^2}\bigl(\operatorname{tr} U(t)\bigr)^2 \\
 &= -\frac{1}{n}\operatorname{tr} R(t) - \frac{1}{n}\!\left(\operatorname{tr}(U^2) - \frac{1}{n}(\operatorname{tr} U)^2\right)
  \le -\frac{1}{n}\operatorname{Ric}(\dot\gamma, \dot\gamma).
-\end{aligned}
+\end{aligned} \tag{7.10}
 $$
 
-当 $\operatorname{Ric} \ge K g$ 时，(定理 7.16) 给出 $D''(t) + \frac{K}{n}|\dot\gamma|^2 D(t) \le 0$，由 Sturm 比较定理得 $D(t) \ge \sigma^{(1-t)}_{K,n}(|\dot\gamma|)D(0) + \sigma^{(t)}_{K,n}(|\dot\gamma|)D(1)$。要得到精确的系数 $\tau^{(t)}_{K,N}$，还须把 $A(t)$ 按 $\dot\gamma$ 方向与其正交补分解为 $J_t = J^{\parallel}_t J^{\perp}_t$：一维因子 $J^{\parallel}_t$ 关于 $t$ 凹（不受曲率影响），而对 $(n-1)$ 维因子重复上述 Riccati 论证得 $f := (J^{\perp}_t)^{1/(n-1)}$ 满足 $f'' + \frac{K|\dot\gamma|^2}{n-1}f \le 0$；当 $n \le N$ 时 $f^{(n-1)/(N-1)}$ 满足同型不等式（常数换为 $\frac{K|\dot\gamma|^2}{N-1}$），再对 $J_t^{1/N} = (J^{\parallel}_t)^{1/N}\bigl((J^{\perp}_t)^{1/(N-1)}\bigr)^{(N-1)/N}$ 用 Hölder 不等式合并，即得 $J_t(x)^{1/N} \ge \tau^{(1-t)}_{K,N}(|\dot\gamma|)J_0(x)^{1/N} + \tau^{(t)}_{K,N}(|\dot\gamma|)J_1(x)^{1/N}$；再代回 Monge–Ampère 关系 $\rho_t(F_t(x))^{-1/N} = \rho_0(x)^{-1/N} J_t(x)^{1/N}$ 并积分，即得 (定义 7.15)（同理对 $\ln J_t = n\ln D$ 求二阶导得 $(\ln J_t)'' \le -K|\dot\gamma|^2$，积分即得 (定义 7.14)）。反之，将熵凸性应用于支集集中在某点 $p$ 极小邻域内的测试测度，沿任意方向 $v \in T_p M$ 作二阶展开即可逐点反推出 $\operatorname{Ric}(v,v) \ge K|v|^2$ 与 $n \le N$。 $\blacksquare$
+当 $\operatorname{Ric} \ge K g$ 时，(7.10) 给出 $D''(t) + \frac{K}{n}|\dot\gamma|^2 D(t) \le 0$，由 Sturm 比较定理得 $D(t) \ge \sigma^{(1-t)}_{K,n}(|\dot\gamma|)D(0) + \sigma^{(t)}_{K,n}(|\dot\gamma|)D(1)$。要得到精确的系数 $\tau^{(t)}_{K,N}$，还须把 $A(t)$ 按 $\dot\gamma$ 方向与其正交补分解为 $J_t = J^{\parallel}_t J^{\perp}_t$：一维因子 $J^{\parallel}_t$ 关于 $t$ 凹（不受曲率影响），而对 $(n-1)$ 维因子重复上述 Riccati 论证得 $f := (J^{\perp}_t)^{1/(n-1)}$ 满足 $f'' + \frac{K|\dot\gamma|^2}{n-1}f \le 0$；当 $n \le N$ 时 $f^{(n-1)/(N-1)}$ 满足同型不等式（常数换为 $\frac{K|\dot\gamma|^2}{N-1}$），再对 $J_t^{1/N} = (J^{\parallel}_t)^{1/N}\bigl((J^{\perp}_t)^{1/(N-1)}\bigr)^{(N-1)/N}$ 用 Hölder 不等式合并，即得 $J_t(x)^{1/N} \ge \tau^{(1-t)}_{K,N}(|\dot\gamma|)J_0(x)^{1/N} + \tau^{(t)}_{K,N}(|\dot\gamma|)J_1(x)^{1/N}$；再代回 Monge–Ampère 关系 $\rho_t(F_t(x))^{-1/N} = \rho_0(x)^{-1/N} J_t(x)^{1/N}$ 并积分，即得 (7.9)（同理对 $\ln J_t = n\ln D$ 求二阶导得 $(\ln J_t)'' \le -K|\dot\gamma|^2$，积分即得 (7.8)）。反之，将熵凸性应用于支集集中在某点 $p$ 极小邻域内的测试测度，沿任意方向 $v \in T_p M$ 作二阶展开即可逐点反推出 $\operatorname{Ric}(v,v) \ge K|v|^2$ 与 $n \le N$。 $\blacksquare$
 
 这一综合刻画的最大威力在于它在测度 Gromov–Hausdorff 极限下完全稳定，并无需任何光滑性即可推出经典体积与直径比较定理。
 
@@ -437,22 +427,20 @@ $$
 > 2. **非光滑 Bishop–Gromov 体积比较**：若 $(X, d, \mathfrak{m})$ 满足 $\mathrm{CD}(0, N)$（$1 < N < \infty$），则对任意 $x \in \operatorname{supp}(\mathfrak{m})$ 及 $0 < r_1 \le r_2$，有
 >
 > $$
->
->     \mathfrak{m}\bigl(B_{r_2}(x)\bigr)
->     \le \left(\frac{r_2}{r_1}\right)^N \mathfrak{m}\bigl(B_{r_1}(x)\bigr).
+> \mathfrak{m}\bigl(B_{r_2}(x)\bigr)
+>     \le \left(\frac{r_2}{r_1}\right)^N \mathfrak{m}\bigl(B_{r_1}(x)\bigr). \tag{7.11}
 > $$
 >
 >   一般地，在 $\mathrm{CD}(K, N)$ 条件下，比值 $\mathfrak{m}(B_r(x)) / v_{N, K/(N-1)}(r)$ 关于 $r$ 单调不增。
 > 3. **非光滑 Bonnet–Myers 直径界**：若 $(X, d, \mathfrak{m})$ 满足 $\mathrm{CD}(K, N)$ 且 $K > 0,\, 1 < N < \infty$，则
 >
 > $$
->
->     \operatorname{diam}\bigl(\operatorname{supp}(\mathfrak{m})\bigr) \le \pi \sqrt{\frac{N - 1}{K}}.
+> \operatorname{diam}\bigl(\operatorname{supp}(\mathfrak{m})\bigr) \le \pi \sqrt{\frac{N - 1}{K}}. \tag{7.12}
 > $$
 
-**证明.** (1) 证明脉络：对极限空间中的 $\mu_0, \mu_1 \in \mathcal{P}_2(X)$，沿 $\varepsilon_i$-等距的近似逆拉回并适当光滑化，在 $X_i$ 上取出满足 (定义 7.15) 的最优动态传输计划 $\Pi_i$。由于曲线空间上紧致性（广义 Arzelà–Ascoli 引理），$(f_i)_*\Pi_i$ 存在弱-$*$ 收敛子列 $\Pi$ 给出 $X$ 中的 $W_2$-测地线 $\{\mu_t\}$。关键分析事实在于：作为凸函数 $U(r) = r\ln r$ 与 $U(r) = -r^{1-1/N'}$ 生成的泛函，Boltzmann 熵 $\operatorname{Ent}_{\mathfrak{m}}$ 与 Rényi 熵 $\mathcal{S}_{N'}$ 关于 $(\mu, \mathfrak{m})$ 的联合弱-$*$ 收敛均下半连续，因此将 $X_i$ 上的位移凸不等式取下极限即得极限空间上的 $\mathrm{CD}(K, N)$ 不等式。
+**证明.** (1) 证明脉络：对极限空间中的 $\mu_0, \mu_1 \in \mathcal{P}_2(X)$，沿 $\varepsilon_i$-等距的近似逆拉回并适当光滑化，在 $X_i$ 上取出满足 (7.9) 的最优动态传输计划 $\Pi_i$。由于曲线空间上紧致性（广义 Arzelà–Ascoli 引理），$(f_i)_*\Pi_i$ 存在弱-$*$ 收敛子列 $\Pi$ 给出 $X$ 中的 $W_2$-测地线 $\{\mu_t\}$。关键分析事实在于：作为凸函数 $U(r) = r\ln r$ 与 $U(r) = -r^{1-1/N'}$ 生成的泛函，Boltzmann 熵 $\operatorname{Ent}_{\mathfrak{m}}$ 与 Rényi 熵 $\mathcal{S}_{N'}$ 关于 $(\mu, \mathfrak{m})$ 的联合弱-$*$ 收敛均下半连续，因此将 $X_i$ 上的位移凸不等式取下极限即得极限空间上的 $\mathrm{CD}(K, N)$ 不等式。
 
-(2) 完整证明 $\mathrm{CD}(0, N)$ 情形：若 $\mathfrak{m} = \delta_x$ 则 (定理 7.17) 平凡成立；否则由 $\mathrm{CD}(0,N)$ 易知 $\mathfrak{m}$ 无原子（否则向单点与余集作位移插值会导出矛盾）。固定 $x \in \operatorname{supp}(\mathfrak{m})$ 与 $0 < r_1 \le r_2$，取 $\mu_0 = \delta_x$（用半径 $\delta \to 0^+$ 的小球上均匀测度逼近）与 $\mu_1 = \frac{1}{\mathfrak{m}(B_{r_2}(x))}\mathbf{1}_{B_{r_2}(x)}\mathfrak{m}$。易算得 $\mathcal{S}_N(\mu_0|\mathfrak{m}) = 0$（对 $\delta$-逼近极限趋于 $0$），而
+(2) 完整证明 $\mathrm{CD}(0, N)$ 情形：若 $\mathfrak{m} = \delta_x$ 则 (7.11) 平凡成立；否则由 $\mathrm{CD}(0,N)$ 易知 $\mathfrak{m}$ 无原子（否则向单点与余集作位移插值会导出矛盾）。固定 $x \in \operatorname{supp}(\mathfrak{m})$ 与 $0 < r_1 \le r_2$，取 $\mu_0 = \delta_x$（用半径 $\delta \to 0^+$ 的小球上均匀测度逼近）与 $\mu_1 = \frac{1}{\mathfrak{m}(B_{r_2}(x))}\mathbf{1}_{B_{r_2}(x)}\mathfrak{m}$。易算得 $\mathcal{S}_N(\mu_0|\mathfrak{m}) = 0$（对 $\delta$-逼近极限趋于 $0$），而
 
 $$
 \mathcal{S}_N(\mu_1|\mathfrak{m})
@@ -480,9 +468,9 @@ $$
 \end{aligned}
 $$
 
-合并上下界即得 $\frac{r_1}{r_2}\mathfrak{m}(B_{r_2}(x))^{1/N} \le \mathfrak{m}(B_{r_1}(x))^{1/N}$，两边取 $N$ 次幂即证 (定理 7.17)。
+合并上下界即得 $\frac{r_1}{r_2}\mathfrak{m}(B_{r_2}(x))^{1/N} \le \mathfrak{m}(B_{r_1}(x))^{1/N}$，两边取 $N$ 次幂即证 (7.11)。
 
-(3) 反证：若存在 $x_0, x_1 \in \operatorname{supp}(\mathfrak{m})$ 满足 $d(x_0, x_1) > \pi\sqrt{(N-1)/K}$，则存在 $\varepsilon > 0$ 使 $B_\varepsilon(x_0)$ 与 $B_\varepsilon(x_1)$ 之间任意两点距离仍严格大于 $\pi\sqrt{(N-1)/K}$。取 $\mu_0, \mu_1$ 分别为两小球上的归一化参考测度，此时在 $\pi$ 支集上处处有 $\tau^{(1/2)}_{K,N}(d(y_0,y_1)) = +\infty$，于是 (定义 7.15) 右端为 $-\infty$，与有限概率测度满足 $\mathcal{S}_N(\mu_{1/2}|\mathfrak{m}) \ge -1$ 矛盾。 $\blacksquare$
+(3) 反证：若存在 $x_0, x_1 \in \operatorname{supp}(\mathfrak{m})$ 满足 $d(x_0, x_1) > \pi\sqrt{(N-1)/K}$，则存在 $\varepsilon > 0$ 使 $B_\varepsilon(x_0)$ 与 $B_\varepsilon(x_1)$ 之间任意两点距离仍严格大于 $\pi\sqrt{(N-1)/K}$。取 $\mu_0, \mu_1$ 分别为两小球上的归一化参考测度，此时在 $\pi$ 支集上处处有 $\tau^{(1/2)}_{K,N}(d(y_0,y_1)) = +\infty$，于是 (7.9) 右端为 $-\infty$，与有限概率测度满足 $\mathcal{S}_N(\mu_{1/2}|\mathfrak{m}) \ge -1$ 矛盾。 $\blacksquare$
 
 > [!NOTE] 三层曲率观的统一谱系与 $\mathrm{RCD}(K,N)$ 展望
 > 本章完成了“微分曲率 $\to$ 比较曲率 $\to$ 传输曲率”的两次概念跃迁。下表对比三套框架的结构特征：
@@ -620,9 +608,9 @@ $$
 \le d_{\mathrm{GH}}(T_\varepsilon, S^1_1)
 \le \frac{\pi}{2}\varepsilon.
 $$
-3. **7.3** **[进阶]**  设 $(X, d)$ 为完备 $\mathrm{CAT}(0)$ 空间，$C \subset X$ 为非空闭凸子集（即连接 $C$ 中任意两点的唯一测地线全落于 $C$ 内）。利用平方距离强凸不等式 (命题 7.4) 证明：对任意 $p \in X$ 存在唯一的最近点 $\pi_C(p) \in C$ 实现 $\operatorname{dist}(p, C)$，且投影映射 $\pi_C\colon X \to C$ 是 $1$-Lipschitz 映射。
-4. **7.4** **[进阶]**  设 $L$ 是 $\mathrm{CBB}(k)$ 空间，$G$ 是通过等距变换作用于 $L$ 的紧拓扑群。在轨道空间 $L/G$ 上赋以轨道距离 $d(Gx, Gy) := \inf_{g \in G} d_L(x, g\cdot y)$。直接利用四点比较不等式 (定义 7.3) 证明：当 $k \le 0$ 时 $L/G$ 是整体 $\mathrm{CBB}(k)$ 空间；当 $k > 0$ 时 $L/G$ 中任意半径小于 $D_k/4$ 的开球满足 $\mathrm{CBB}(k)$ 比较（从而 ${\mathbb{RP}}^n = S^n/\{\pm 1\}$ 是局部 $\mathrm{CBB}(1)$ 空间）。
-5. **7.5** **[挑战]**  设 $(M^n, g)$ 为完备光滑紧黎曼流形，取参考测度 $\mathfrak{m} = \mathrm{d}\operatorname{Vol}_g$。设 $\mu_t = (F_t)_*\mu_0 = \rho_t\,\mathrm{d}\operatorname{Vol}_g$ 为连接光滑正密度测度 $\mu_0, \mu_1$ 的 Brenier–McCann 位移插值，其中 $F_t(x) = \exp_x(-t\nabla\varphi(x))$ 且 $\mathrm{d} F_t$ 在 $[0,1]$ 上光滑非奇异。结合 Jacobian 凹性不等式 (定理 7.16)，完整证明：若 $\operatorname{Ric}_g \ge K g$，则
+3. **7.3** **[进阶]**  设 $(X, d)$ 为完备 $\mathrm{CAT}(0)$ 空间，$C \subset X$ 为非空闭凸子集（即连接 $C$ 中任意两点的唯一测地线全落于 $C$ 内）。利用平方距离强凸不等式 (7.4) 证明：对任意 $p \in X$ 存在唯一的最近点 $\pi_C(p) \in C$ 实现 $\operatorname{dist}(p, C)$，且投影映射 $\pi_C\colon X \to C$ 是 $1$-Lipschitz 映射。
+4. **7.4** **[进阶]**  设 $L$ 是 $\mathrm{CBB}(k)$ 空间，$G$ 是通过等距变换作用于 $L$ 的紧拓扑群。在轨道空间 $L/G$ 上赋以轨道距离 $d(Gx, Gy) := \inf_{g \in G} d_L(x, g\cdot y)$。直接利用四点比较不等式 (7.3) 证明：当 $k \le 0$ 时 $L/G$ 是整体 $\mathrm{CBB}(k)$ 空间；当 $k > 0$ 时 $L/G$ 中任意半径小于 $D_k/4$ 的开球满足 $\mathrm{CBB}(k)$ 比较（从而 ${\mathbb{RP}}^n = S^n/\{\pm 1\}$ 是局部 $\mathrm{CBB}(1)$ 空间）。
+5. **7.5** **[挑战]**  设 $(M^n, g)$ 为完备光滑紧黎曼流形，取参考测度 $\mathfrak{m} = \mathrm{d}\operatorname{Vol}_g$。设 $\mu_t = (F_t)_*\mu_0 = \rho_t\,\mathrm{d}\operatorname{Vol}_g$ 为连接光滑正密度测度 $\mu_0, \mu_1$ 的 Brenier–McCann 位移插值，其中 $F_t(x) = \exp_x(-t\nabla\varphi(x))$ 且 $\mathrm{d} F_t$ 在 $[0,1]$ 上光滑非奇异。结合 Jacobian 凹性不等式 (7.10)，完整证明：若 $\operatorname{Ric}_g \ge K g$，则
 
 $$
 \frac{\mathrm{d}^2}{\mathrm{d} t^2}\operatorname{Ent}_{\mathfrak{m}}(\mu_t)

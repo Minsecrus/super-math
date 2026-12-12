@@ -86,7 +86,7 @@
 \begin{proof}
   (1) $\fm(M/N) = M/N$ 且 $M/N$ 有限生成，由定理得 $M/N = 0$。(2) 令 $N = \sum_i Am_i$，“像张成 $M/\fm M$”等价于 $M = N + \fm M$。极小生成元组的像若线性相关，可去掉其中一个而仍张成 $M/\fm M$，由 (1) 仍生成 $M$，与极小性矛盾；故其像是一组基。
 \end{proof}
-有限生成的假设不可省：$\Z_{(p)}$-模 $\Q$ 满足 $p\Q = \Q$，且 $p\Z_{(p)} = \operatorname{Jac}(\Z_{(p)})$，但 $\Q \neq 0$。
+第~4 章定理~\ref{thm:ch4-nakayama} 对一般非交换环已用极小生成元法证明了定理~\ref{thm:ch9-nakayama}(2) 与推论~\ref{cor:ch9-nakayama}（此处 $\operatorname{Jac}(A)$ 即第~4 章记作 $J(A)$ 的 Jacobson 根）；本节的行列式技巧在交换情形额外给出了不要求 $I \subseteq \operatorname{Jac}(A)$ 的结论 (1)。有限生成的假设不可省：$\Z_{(p)}$-模 $\Q$ 满足 $p\Q = \Q$，且 $p\Z_{(p)} = \operatorname{Jac}(\Z_{(p)})$，但 $\Q \neq 0$。
 \subsection{Noether 环与 Hilbert 基定理}
 \begin{definition}[Noether 模与 Noether 环]\label{def:ch9-noetherian}
   \idxtarget{idx:ch9-noetherian-ring}对 $A$-模 $M$，下列条件等价：(a) $M$ 的每个子模有限生成；(b) 子模的升链 $N_1 \subseteq N_2 \subseteq \cdots$ 终将稳定；(c) 子模的每个非空集合有极大元。满足这些条件的模称为 \textbf{Noether 模}（Noetherian module）；$A$ 作为自身的模是 Noether 模时称 $A$ 为 \textbf{Noether 环}（Noetherian ring）。

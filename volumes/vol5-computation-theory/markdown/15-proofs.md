@@ -27,8 +27,8 @@
 > 1. **独立多数决**：独立运行 $M$ 共 $k$ 次（消耗 $kr$ 个随机比特）并输出多数结果，则误判概率不超过 $e^{-2k\delta^2}$（当 $\delta=\tfrac16$ 时至多 $e^{-k/18}$）。
 > 2. **扩图随机游走省币放大**：取顶点集 $\{0,1\}^r$ 上可显式构造的常数度 $d$-正则谱扩图 $G$（归一化第二特征值 $\lambda<1$，见第 6 章）。均匀选起点 $v_1\in\{0,1\}^r$ 后在 $G$ 上走 $k-1$ 步随机游走得 $v_1,\dots,v_k$，对 $M(x,v_1),\dots,M(x,v_k)$ 取多数决。若 $\lambda\le \tfrac16$，则总消耗仅 $r+(k-1)\log_2 d = r+O(k)$ 个随机比特，而误判率仍指数衰减为 $2^{-\Omega(k)}$。
 
-**证明.** （1）令示性随机变量 $X_i\in\{0,1\}$ 表示第 $i$ 次独立运行是否答错，则 $\mathbb{E}[X_i]\le \tfrac12-\delta$。多数决出错蕴含 $\frac1k\sum_{i=1}^k X_i \ge \tfrac12 \ge \mathbb{E}[\bar{X}]+\delta$。由卷二中的 Hoeffding 界直接得 $\mathbb{P}[\bar{X}-\mathbb{E}[\bar{X}]\ge \delta]\le e^{-2k\delta^2}$；取 $\delta=\tfrac16$ 即得 $e^{-k/18}$。
-（2）记好/坏顶点集合 $B\subseteq\{0,1\}^r$ 满足 $|B|/2^r\le \tfrac13$。由第 6 章扩图游走命中定理，游走 $k$ 步中落在给定子集 $S\subseteq[k]$（$|S|\ge k/2$）各时刻皆命中 $B$ 的概率至多 $\bigl(\sqrt{|B|/2^r}+\lambda\bigr)^{|S|}$；对全部 $\le 2^k$ 个子集 $S$ 求和即得当 $|B|/2^r$ 与 $\lambda$ 足够小时误判率呈 $2^{-\Omega(k)}$ 衰减，且总随机比特仅从 $kr$ 降为 $r+O(k)$。 $\blacksquare$
+**证明.** （1）令示性随机变量 $X_i\in\{0,1\}$ 表示第 $i$ 次独立运行是否答错，则 $\mathbb{E}[X_i]\le \tfrac12-\delta$。多数决出错蕴含 $\frac1k\sum_{i=1}^k X_i \ge \tfrac12 \ge \mathbb{E}[\bar{X}]+\delta$。由卷六·第 15 章的 Hoeffding 界（另见卷二·第 20 章鞅差版）直接得 $\mathbb{P}[\bar{X}-\mathbb{E}[\bar{X}]\ge \delta]\le e^{-2k\delta^2}$；取 $\delta=\tfrac16$ 即得 $e^{-k/18}$。
+（2）记坏顶点集 $B\subseteq\{0,1\}^r$，令 $\mu:=|B|/2^r$（可先以常数次独立重复压小 $\mu$），设 $P_B$ 为落在 $B$ 上的坐标正交投影。由第 6 章，扩图归一化转移矩阵分解为 $\widehat{A}=\mathbf{1}\mathbf{1}^\top/2^r+E$（$\|E\|_2\le\lambda$），得 $\|P_B\widehat{A}P_B\|_2\le \mu+\lambda$，且由 $\|P_B(\mathbf{1}\mathbf{1}^\top/2^r)\|_2=\sqrt{\mu}$ 得 $\|P_B\widehat{A}\|_2\le \sqrt{\mu}+\lambda$。对给定子集 $S\subseteq[k]$（$|S|\ge k/2$），令 $M_t=P_B$（$t\in S$）或 $I$（$t\notin S$），从均匀分布 $u=2^{-r}\mathbf{1}$ 出发在 $S$ 各步皆命中 $B$ 的概率为 $\mathbf{1}^\top M_k\widehat{A}\cdots\widehat{A}M_1 u$，由 $\|\widehat{A}\|_2=1$、$\|P_B u\|_2=\sqrt{\mu}\cdot 2^{-r/2}$ 与 Cauchy–Schwarz 递推即得上界 $(\sqrt{\mu}+\lambda)^{|S|}$；对全部 $\le 2^k$ 个子集 $S$ 求和，即得当 $\mu$ 与 $\lambda$ 足够小时误判率呈 $2^{-\Omega(k)}$ 衰减，且总随机比特仅从 $kr$ 降为 $r+O(k)$。 $\blacksquare$
 
 利用误差放大将误判率压至输入总数 $2^n$ 的倒数以下，只需概率法的一次并集界便可彻底消除随机性，代价是退化为非一致多项式规模电路。
 
@@ -76,11 +76,10 @@ $$
 下面断言，对所有此类输入 $x\in\{0,1\}^n$，均成立如下 $\Sigma_2^p$ 等价刻画（$\oplus$ 为按位异或）：
 
 $$
-
-  x\in L
+x\in L
   \iff
   \exists u_1,\dots,u_k\in\{0,1\}^m\ \forall r\in\{0,1\}^m,\
-  \bigvee_{i=1}^{k} \bigl(M(x, r\oplus u_i) = 1\bigr).
+  \bigvee_{i=1}^{k} \bigl(M(x, r\oplus u_i) = 1\bigr). \tag{15.1}
 $$
 
 - **可靠性（$x\notin L$）**：此时 $|S_x|\le 2^{m-n}$。任取 $k$ 个平移向量 $u_1,\dots,u_k\in\{0,1\}^m$，每个平移集 $S_x\oplus u_i$ 的基数仍等于 $|S_x|$，故其并集满足
@@ -90,7 +89,7 @@ $$
     \le k|S_x| \le k\cdot 2^{m-n} < 2^n\cdot 2^{m-n} = 2^m.
 $$
 
-  由此总存在至少一个未被覆盖的 $r\in\{0,1\}^m$，使对全部 $i\in[k]$ 均有 $r\oplus u_i\notin S_x$，故 (定理 15.4) 右端为假。
+  由此总存在至少一个未被覆盖的 $r\in\{0,1\}^m$，使对全部 $i\in[k]$ 均有 $r\oplus u_i\notin S_x$，故 (15.1) 右端为假。
 - **完备性（$x\in L$）**：此时 $|S_x|\ge (1-2^{-n})2^m$。独立均匀随机选取 $u_1,\dots,u_k\in\{0,1\}^m$。对任意固定 $r\in\{0,1\}^m$，由于按位异或为群平移，向量 $r\oplus u_1,\dots,r\oplus u_k$ 独立均匀分布于 $\{0,1\}^m$，从而 $r$ 漏网的概率满足
 
 $$
@@ -107,9 +106,9 @@ $$
     \le 2^{-1} < 1.
 $$
 
-  由概率法，必存在一组平移 $u_1,\dots,u_k$ 使 $\bigcup_{i=1}^k(S_x\oplus u_i)=\{0,1\}^m$，即 (定理 15.4) 右端为真。
+  由概率法，必存在一组平移 $u_1,\dots,u_k$ 使 $\bigcup_{i=1}^k(S_x\oplus u_i)=\{0,1\}^m$，即 (15.1) 右端为真。
 
-由于 $k=\operatorname{poly}(n)$ 且 $M$ 运行多项式时间，(定理 15.4) 直接给出 $L\in\Sigma_2^p$。 $\blacksquare$
+由于 $k=\operatorname{poly}(n)$ 且 $M$ 运行多项式时间，(15.1) 直接给出 $L\in\Sigma_2^p$。 $\blacksquare$
 
 若希望彻底实现*确定性*去随机化（即证明 $\mathsf{BPP}=\mathsf{P}$），核心工具是把确定性计算中的**电路下界**转化为**伪随机生成器（PRG）**。
 
@@ -200,8 +199,7 @@ $$
 > 则 $\widetilde{f}$ 存在且唯一，显式表为
 >
 > $$
->
->   \widetilde{f}(x_1,\dots,x_m) = \sum_{w\in\{0,1\}^m} f(w)\,\chi_w(x_1,\dots,x_m).
+> \widetilde{f}(x_1,\dots,x_m) = \sum_{w\in\{0,1\}^m} f(w)\,\chi_w(x_1,\dots,x_m). \tag{15.2}
 > $$
 
 唯一性可由第 14 章习题 14.5（或直接对 $m$ 归纳）立得：若两多线性式在 $\{0,1\}^m$ 上一致，其差的多线性式按 $x_m$ 展开为 $A+Bx_m$，在 $x_m=0,1$ 处皆零迫使 $A\equiv B\equiv 0$。以多线性扩张或低次多元多项式为载体，**和校验协议**将指数项求和的核验压缩至线性轮次。
@@ -210,8 +208,7 @@ $$
 > 设 $\mathbb{F}$ 为有限域，$g\in\mathbb{F}[x_1,\dots,x_m]$ 为每个变元单独次数至多 $d$ 的多项式，验证者具备在任意单点 $r\in\mathbb{F}^m$ 求值 $g(r)$ 的能力。欲核查声称的布尔超立方体总和
 >
 > $$
->
->   H = \sum_{b_1\in\{0,1\}}\sum_{b_2\in\{0,1\}}\cdots\sum_{b_m\in\{0,1\}} g(b_1,b_2,\dots,b_m),
+> H = \sum_{b_1\in\{0,1\}}\sum_{b_2\in\{0,1\}}\cdots\sum_{b_m\in\{0,1\}} g(b_1,b_2,\dots,b_m), \tag{15.3}
 > $$
 >
 > 存在 $m$ 轮公共硬币交互协议：总通信量为 $m(d+1)$ 个域元素，验证者仅调用一次 $g(r_1,\dots,r_m)$ 求值，具有完备性 $1$ 与至多 $md/|\mathbb{F}|$ 的可靠性误差。
@@ -229,7 +226,7 @@ $$
 
 全部 $m$ 轮结束后，验证者在单点 $(r_1,\dots,r_m)$ 独立求值 $g(r_1,\dots,r_m)$，当且仅当 $c_m = g(r_1,\dots,r_m)$ 时接受。
 
-*完备性*：若 (定理 15.11) 成立且证明者诚实发送 $s_j=g_j$，显然每轮 $\deg(g_j)\le d$、$g_1(0)+g_1(1)=H=c_0$、$g_j(0)+g_j(1)=g_{j-1}(r_{j-1})=c_{j-1}$，且末轮 $c_m=g_m(r_m)=g(r_1,\dots,r_m)$，故验证者以概率 $1$ 接受。
+*完备性*：若 (15.3) 成立且证明者诚实发送 $s_j=g_j$，显然每轮 $\deg(g_j)\le d$、$g_1(0)+g_1(1)=H=c_0$、$g_j(0)+g_j(1)=g_{j-1}(r_{j-1})=c_{j-1}$，且末轮 $c_m=g_m(r_m)=g(r_1,\dots,r_m)$，故验证者以概率 $1$ 接受。
 
 *可靠性*：设 $c_0 = H \neq \sum_{b\in\{0,1\}^m} g(b)$，任取作弊证明者 $P^*$。约定 $g_0:= \sum_b g(b)$，记事件 $F_j := \{c_j \neq g_j(r_j)\}$（即第 $j$ 轮结束后声明仍为假；特别地 $F_0$ 恒发生，而 $F_m$ 不发生等价于通过终轮核查）。若 $V$ 最终接受，则从 $F_0$ 为真变到 $F_m$ 为假，必存在首次“由假转真”的轮次 $j\in\{1,\dots,m\}$，即事件 $E_j := F_{j-1}\land\neg F_j$（且 $V$ 在第 $j$ 轮未拒绝）发生。
 
@@ -264,7 +261,7 @@ $$ $\blacksquare$
 
 **证明.** *包含关系 $\mathsf{IP}\subseteq\mathsf{PSPACE}$*：对任意固定语言 $L\in\mathsf{IP}$ 与输入 $x$，给定验证者 $V$ 的交互历史 $\tau$，最优证明者从状态 $\tau$ 出发能达到的最大接受概率满足动态规划递推：轮到证明者发消息时取所有多项式长度消息 $m_j$ 上的 $\max$；轮到验证者掷硬币时取所有多项式长度随机串 $r_j$ 上的算术平均 $\mathbb{E}_{r_j}$；到达终叶时直接运行 $V$ 输出 $0$ 或 $1$。因为总交互轮数为 $\operatorname{poly}(|x|)$，深度优先递归求值此博弈树只需在调用栈上保存当前路径与局部累加器，总工作空间为 $\operatorname{poly}(|x|)$，故判定最大接受概率是否 $\ge\tfrac23$ 属于 $\mathsf{PSPACE}$。
 
-*包含关系 $\mathsf{PSPACE}\subseteq\mathsf{IP}$*：由第 13 章，真量化布尔公式问题 $\mathsf{TQBF}$ 是 $\mathsf{PSPACE}$-完全的。给定含 $m$ 个变量、矩阵 $\varphi(x_1,\dots,x_m)$ 为长 $L$ 无量词布尔公式的前束量化公式
+*包含关系 $\mathsf{PSPACE}\subseteq\mathsf{IP}$*：由第 12 章，真量化布尔公式问题 $\mathsf{TQBF}$ 是 $\mathsf{PSPACE}$-完全的。给定含 $m$ 个变量、矩阵 $\varphi(x_1,\dots,x_m)$ 为长 $L$ 无量词布尔公式的前束量化公式
 
 $$
 \Psi = Q_1 x_1\, Q_2 x_2 \cdots Q_m x_m\, \varphi(x_1,\dots,x_m),
@@ -286,13 +283,12 @@ $$
 为防止每次 $\Pi_{x_i}$ 或 $\amalg_{x_i}$ 使其余变量次数翻倍，在每个量词算子 $O_i\in\{\Pi_{x_i},\amalg_{x_i}\}$ 的左侧（自内向外展开视角下即消除 $x_i$ 之后），对所有外层剩余变量 $x_1,\dots,x_{i-1}$ 依次施加线性化算子 $R_{x_1} R_{x_2}\cdots R_{x_{i-1}}$（并在最内层 $p_\varphi$ 之外先对全部 $m$ 个变量施以 $R_{x_1}\cdots R_{x_m}$）：
 
 $$
-
-  \mathcal{E}(\Psi) := O_1\, R_{x_1} O_2\, R_{x_1} R_{x_2} O_3 \cdots O_m\, R_{x_1}\cdots R_{x_m}\, p_\varphi.
+\mathcal{E}(\Psi) := O_1\, R_{x_1} O_2\, R_{x_1} R_{x_2} O_3 \cdots O_m\, R_{x_1}\cdots R_{x_m}\, p_\varphi. \tag{15.4}
 $$
 
 算子总数为 $T = m + \frac{m(m+1)}{2} = O(m^2)$。由于每次施加 $O_i$ 前，当前多项式在每个自由变元上的单独次数均已被 $R$ 压至至多 $1$，故经乘积运算 $O_i$ 后各变元次数至多变为 $2$，随后立刻再被降回 $1$！只有最内层 $p_\varphi$ 处单变元次数可能高达 $D:=\max(L,2)$。
 
-选取素数 $p > 3 T D$，在有限域 $\mathbb{F}_p$ 上从左至右沿 (定理 15.13) 逐个剥离算子，维护当前自由变量赋值 $(r_1,\dots,r_k)$ 与当前声明值 $c$（初始 $c=1$）：
+选取素数 $p > 3 T D$，在有限域 $\mathbb{F}_p$ 上从左至右沿 (15.4) 逐个剥离算子，维护当前自由变量赋值 $(r_1,\dots,r_k)$ 与当前声明值 $c$（初始 $c=1$）：
 
 - **剥离 $\Pi_{x_i}$ 或 $\amalg_{x_i}$**：证明者发送一元多项式 $s(X_i)$（次数 $\le 2$），验证者核查 $\deg(s)\le 2$ 且 $c=s(0)s(1)$（对 $\Pi_{x_i}$）或 $c=1-(1-s(0))(1-s(1))$（对 $\amalg_{x_i}$），然后抽取均匀 $r_i\in\mathbb{F}_p$，固定 $x_i\leftarrow r_i$ 并更新 $c\leftarrow s(r_i)$。
 - **剥离降次算子 $R_{x_j}$**：证明者发送针对已被固定为 $r_j$ 的变量 $x_j$ 的一元限制多项式 $s(X_j)$（次数 $\le D$），验证者核查 $\deg(s)\le D$ 且 $c=(1-r_j)s(0)+r_j s(1)$，然后抽取*全新的*均匀挑战 $r'_j\in\mathbb{F}_p$ 覆盖旧值 $r_j\leftarrow r'_j$，并更新 $c\leftarrow s(r'_j)$。
@@ -407,7 +403,7 @@ flowchart LR
 
 本节以自包含 Python 程序（固定种子 `2026`）把本章三大核心构造落为可复现实验：
 
-1. 在素域 $\mathbb{F}_{1009}$ 上实现 $m=4$ 变量的多线性扩张求值（式 (定义 15.10)），逐点验证 $\widetilde{f}(b)=f(b)$ 在全部 $16$ 个布尔点上严格一致；
+1. 在素域 $\mathbb{F}_{1009}$ 上实现 $m=4$ 变量的多线性扩张求值（式 (15.2)），逐点验证 $\widetilde{f}(b)=f(b)$ 在全部 $16$ 个布尔点上严格一致；
 2. 对 $m=4$ 变量、单变量次数 $d=2$ 的多项式 $g(x)=\widetilde{f}(x)\cdot(x_1+2x_2+3x_3+4x_4+1)$ 完整跑通交互式和校验协议，对比诚实证明者（$100\%$ 通过）与声称假和 $H+1$ 的恶意证明者（在 $2000$ 次随机挑战中检验其作弊逃脱率是否严守定理 15.11 的理论界 $md/p=8/1009\approx 0.00793$）；
 3. 在 $64$ 顶点的 $8$-正则显式 Margulis–Gabber–Galil 扩图（${\mathbb{Z}}_8\times{\mathbb{Z}}_8$ 上带扭转仿射平移）上，对比独立重复（每次耗 $6$ 比特）与扩图游走放大（首步 $6$ 比特、后续每步仅 $3$ 比特）在坏集密度 $21/64\approx 0.328$ 下的经验误判率与随机比特开销。
 

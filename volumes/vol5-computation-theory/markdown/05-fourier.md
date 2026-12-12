@@ -14,7 +14,7 @@
 离散加性组合以有限阿贝尔群上的调和分析为起点：群的交换性保证全部不可约复表示均为一维特征标（参见卷三·第 3 章），且求和均在有限集上执行，彻底消除了连续分析中的收敛障碍。
 
 > [!NOTE] 定义 5.1（有限阿贝尔群的特征标与 Fourier 变换）
-> 设 $(G,+)$ 为有限阿贝尔群。群同态 $\chi:G\to{\mathbb{C}}^\times$ 称为 $G$ 的一个**特征标**（character），全体特征标在逐点乘法下构成对偶群 $\widehat{G}$。在函数空间 ${\mathbb{C}}^G$ 上赋予归一化内积与 $L^p$ 范数（$1\le p<\infty$）：
+> 设 $(G,+)$ 为有限阿贝尔群。群同态 $\chi:G\to{\mathbb{C}}^\times$ 称为 $G$ 的一个**特征标**（character），全体特征标在逐点乘法下构成对偶群 $\widehat{G}$。在函数空间 ${\mathbb{C}}^G$ 上赋予归一化内积与 $L^p$ 范数（$1\le p<\infty$；注：本章复内积对第一变元线性、对第二变元共轭线性，与第 16 章及卷二·第 12 章的 Dirac 约定互换槽位）：
 >
 > $$
 > \langle f,g\rangle := \mathbb{E}_{x\in G}\bigl[f(x)\overline{g(x)}\bigr]
@@ -38,12 +38,11 @@
 > 2. **Fourier 反演与 Plancherel / Parseval 恒等式**：
 >
 > $$
->
->     f(x) = \sum_{\chi\in\widehat{G}} \widehat{f}(\chi)\chi(x),
+> f(x) = \sum_{\chi\in\widehat{G}} \widehat{f}(\chi)\chi(x),
 >     \qquad
 >     \langle f,g\rangle = \sum_{\chi\in\widehat{G}} \widehat{f}(\chi)\overline{\widehat{g}(\chi)},
 >     \qquad
->     \|f\|_2^2 = \sum_{\chi\in\widehat{G}} |\widehat{f}(\chi)|^2.
+>     \|f\|_2^2 = \sum_{\chi\in\widehat{G}} |\widehat{f}(\chi)|^2. \tag{5.1}
 > $$
 > 3. **卷积定理**：对任意 $\chi\in\widehat{G}$，均有 $\widehat{f*g}(\chi)=\widehat{f}(\chi)\widehat{g}(\chi)$。
 
@@ -77,19 +76,17 @@ $$ $\blacksquare$
 > 2. 记和集 $A+A:=\{a+b:a,b\in A\}$，称 $K:=|A+A|/|A|$ 为 $A$ 的**倍增常数**（doubling constant）。记 $r_{A+A}(s):=|\{(a,b)\in A^2:a+b=s\}|$，定义 $A$ 的**加性能量**（additive energy）为
 >
 > $$
->
->     E(A,A) := \bigl|\{(a_1,a_2,a_3,a_4)\in A^4 : a_1+a_2=a_3+a_4\}\bigr|
->     = \sum_{s\in G} r_{A+A}(s)^2.
+> E(A,A) := \bigl|\{(a_1,a_2,a_3,a_4)\in A^4 : a_1+a_2=a_3+a_4\}\bigr|
+>     = \sum_{s\in G} r_{A+A}(s)^2. \tag{5.2}
 > $$
 
 由于 $(\mathbf{1}_A*\mathbf{1}_A)(s)=r_{A+A}(s)/|G|$，由定理 5.2 立刻得到加性能量的谱表示与和集下界：
 
 $$
-
-  E(A,A) = |G|^3 \sum_{\chi\in\widehat{G}} |\widehat{\mathbf{1}_A}(\chi)|^4,
+E(A,A) = |G|^3 \sum_{\chi\in\widehat{G}} |\widehat{\mathbf{1}_A}(\chi)|^4,
   \qquad
   E(A,A) \ge \frac{\bigl(\sum_{s\in A+A} r_{A+A}(s)\bigr)^2}{|A+A|}
-  = \frac{|A|^4}{|A+A|},
+  = \frac{|A|^4}{|A+A|}, \tag{5.3}
 $$
 
 其中右侧由 Cauchy–Schwarz 不等式给出。可见小倍增常数必蕴含高加性能量，从而存在若干显著的非零 Fourier 系数。不过，功率谱 $|\widehat{\mathbf{1}_A}(\chi)|^2$ 本身并不总是唯一决定集合（即便在平移与反射等价类意义下亦然）。
@@ -111,8 +108,7 @@ $$
 > 设 $A\subseteq \mathbb{F}_3^n$（$n\ge 1$）不含非平凡 $3$-项等差数列，即方程 $x+y+z=0$ 在 $A^3$ 中仅有对角解 $x=y=z$。则
 >
 > $$
->
->   |A| < \frac{7\cdot 3^n}{n}.
+> |A| < \frac{7\cdot 3^n}{n}. \tag{5.4}
 > $$
 
 **证明.** 记 $\alpha:=|A|/3^n$。在 $\mathbb{F}_3^n$ 中 $x+2d=x-d$，故 $(x,x+d,x+2d)$ 为 $3$-AP 当且仅当三者之和为 $0$。将 $\mathbf{1}_A$ 按特征标 $\chi_r(x)=\omega^{r\cdot x}$（$\omega=e^{2\pi i/3}$）展开并代入 $\Lambda_3(\mathbf{1}_A)$：
@@ -183,14 +179,13 @@ $$
 > 1. **Ruzsa 三角不等式**：对阿贝尔群中任意有限非空子集 $A,B,C$，成立
 >
 > $$
->
->     |A|\cdot |B-C| \le |A-B|\cdot |A-C|.
+> |A|\cdot |B-C| \le |A-B|\cdot |A-C|. \tag{5.5}
 > $$
 > 2. **Freiman 逆定理骨架**：称形如 $P = \{a_0 + \sum_{j=1}^d a_j x_j : 0\le x_j < L_j\}$ 的集合为 $d$-维**广义等差数列**（GAP），其体积为 $\prod_{j=1}^d L_j$。若有限集 $A\subseteq{\mathbb{Z}}$ 满足倍增界 $|A+A|\le K|A|$，则存在仅依赖 $K$ 的维数 $d(K)$ 与常数 $C(K)$，使得 $A$ 包含于某个维数至多 $d(K)$、体积至多 $C(K)|A|$ 的 GAP 之中。
 
-**证明.** 证明 (1)：对每个差元 $d\in B-C$，任选并固定一对代表 $(b_d,c_d)\in B\times C$ 使 $b_d-c_d=d$。定义映射 $\Phi:A\times(B-C)\to(A-B)\times(A-C)$ 为 $\Phi(a,d):=(a-b_d,\, a-c_d)$。给定像 $(u,v)=\Phi(a,d)$，可唯一复原 $d=v-u$，进而唯一确定 $b_d$ 以及 $a=u+b_d$。故 $\Phi$ 为单射，比较两端基数立得 (命题 5.6)。
+**证明.** 证明 (1)：对每个差元 $d\in B-C$，任选并固定一对代表 $(b_d,c_d)\in B\times C$ 使 $b_d-c_d=d$。定义映射 $\Phi:A\times(B-C)\to(A-B)\times(A-C)$ 为 $\Phi(a,d):=(a-b_d,\, a-c_d)$。给定像 $(u,v)=\Phi(a,d)$，可唯一复原 $d=v-u$，进而唯一确定 $b_d$ 以及 $a=u+b_d$。故 $\Phi$ 为单射，比较两端基数立得 (5.5)。
 
-至于 (2) 的论证骨架，由 Plünnecke–Ruzsa 不等式（由 (命题 5.6) 与图论归纳建立）先控住高阶和差集 $|2A-2A|\le K^4|A|$；再借 Ruzsa 模型引理将 $A$ 局部同构地嵌入大小 $O_K(|A|)$ 的循环群 ${\mathbb{Z}}/N{\mathbb{Z}}$；继而由 Bogolyubov 引理在 Fourier 空间证明 $2A-2A$ 包含由大频率张成的低维 Bohr 集 $\{x : \|\xi_j x/N\|_{{\mathbb{R}}/{\mathbb{Z}}}\le\delta\}$；最后用 Minkowski 几何数论在 Bohr 集内掏出高密度 GAP，并借 Ruzsa 覆盖引理回推至 $A$。 $\blacksquare$
+至于 (2) 的论证骨架，由 Plünnecke–Ruzsa 不等式（由 (5.5) 与图论归纳建立）先控住高阶和差集 $|2A-2A|\le K^4|A|$；再借 Ruzsa 模型引理将 $A$ 局部同构地嵌入大小 $O_K(|A|)$ 的循环群 ${\mathbb{Z}}/N{\mathbb{Z}}$；继而由 Bogolyubov 引理在 Fourier 空间证明 $2A-2A$ 包含由大频率张成的低维 Bohr 集 $\{x : \|\xi_j x/N\|_{{\mathbb{R}}/{\mathbb{Z}}}\le\delta\}$；最后用 Minkowski 几何数论在 Bohr 集内掏出高密度 GAP，并借 Ruzsa 覆盖引理回推至 $A$。 $\blacksquare$
 
 在 $\mathbb{F}_3^n$ 中，无 $3$-AP 子集又称**帽集**（Cap Set）。定理 5.5 仅给出多对数/多项式级节省 $O(3^n/n)$，而多项式切片秩方法则以惊人的简洁性实现了指数级突破。
 
@@ -229,10 +224,9 @@ $$
 > 设 $A\subseteq\mathbb{F}_3^n$ 不含非平凡 $3$-项等差数列，则
 >
 > $$
->
->   |A| \le 3\cdot c^n,
+> |A| \le 3\cdot c^n,
 >   \qquad
->   c := \min_{t\in(0,1)} \frac{1+t+t^2}{t^{2/3}} \approx 2.7551 < 2.756.
+>   c := \min_{t\in(0,1)} \frac{1+t+t^2}{t^{2/3}} \approx 2.7551 < 2.756. \tag{5.6}
 > $$
 
 **证明.** 在 $\mathbb{F}_3[x_1,\dots,x_n,y_1,\dots,y_n,z_1,\dots,z_n]$ 中构造多项式
@@ -280,11 +274,10 @@ $$
 > 2. 第 $i$ 个坐标的**影响力**（influence）与**总影响力**定义为
 >
 > $$
->
->   \begin{aligned}
+> \begin{aligned}
 >     \operatorname{Inf}_i(f) &:= \mathbb{E}_{x}\bigl[(D_i f(x))^2\bigr] = \sum_{S\ni i} \widehat{f}(S)^2,\\
 >     \operatorname{Inf}(f) &:= \sum_{i=1}^n \operatorname{Inf}_i(f) = \sum_{S\subseteq[n]} |S|\,\widehat{f}(S)^2.
->   \end{aligned}
+>   \end{aligned} \tag{5.7}
 > $$
 >
 >   当 $f:\{-1,1\}^n\to\{-1,1\}$ 取布尔值时，$|D_i f(x)|=\mathbf{1}_{f(x)\neq f(x^{\oplus i})}$（$x^{\oplus i}$ 为翻转第 $i$ 位），故 $\operatorname{Inf}_i(f)=\mathbb{P}_x[f(x)\neq f(x^{\oplus i})]$ 恰为翻转第 $i$ 位改变输出结果的概率。
@@ -292,9 +285,8 @@ $$
 由方差公式 $\operatorname{Var}(f)=\mathbb{E}[f^2]-(\mathbb{E}[f])^2=\sum_{S\neq\emptyset}\widehat{f}(S)^2$ 立即得到离散**Poincaré 不等式**：
 
 $$
-
-  \operatorname{Var}(f) = \sum_{S\neq\emptyset} \widehat{f}(S)^2
-  \le \sum_{S\neq\emptyset} |S|\,\widehat{f}(S)^2 = \operatorname{Inf}(f),
+\operatorname{Var}(f) = \sum_{S\neq\emptyset} \widehat{f}(S)^2
+  \le \sum_{S\neq\emptyset} |S|\,\widehat{f}(S)^2 = \operatorname{Inf}(f), \tag{5.8}
 $$
 
 从而必存在某个坐标使 $\operatorname{Inf}_i(f)\ge \operatorname{Var}(f)/n$。下文将借助噪声算子与超压缩，把这个平凡下界改进一个对数因子 $\ln n$。
@@ -303,13 +295,12 @@ $$
 > 给定相关系数 $\rho\in[-1,1]$ 与 $x\in\{-1,1\}^n$，记 $y\sim N_\rho(x)$ 表示按各坐标独立生成 $y\in\{-1,1\}^n$，使 $\mathbb{P}[y_i=x_i]=\frac{1+\rho}{2}$、$\mathbb{P}[y_i=-x_i]=\frac{1-\rho}{2}$（故 $\mathbb{E}[y_i\mid x]=\rho x_i$）。定义**Bonami–Beckner 噪声算子** $\mathrm{T}_\rho$ 与**噪声稳定性**为
 >
 > $$
->
 > \begin{aligned}
 >   (\mathrm{T}_\rho f)(x) &:= \mathbb{E}_{y\sim N_\rho(x)}[f(y)]
 >     = \sum_{S\subseteq[n]} \rho^{|S|}\widehat{f}(S)\chi_S(x),\\
 >   \operatorname{Stab}_\rho(f) &:= \langle f,\mathrm{T}_\rho f\rangle
 >     = \sum_{S\subseteq[n]} \rho^{|S|}\widehat{f}(S)^2.
-> \end{aligned}
+> \end{aligned} \tag{5.9}
 > $$
 
 噪声算子 $\mathrm{T}_\rho$ 显然在 $L^2(\{-1,1\}^n)$ 上自伴，且满足半群性质 $\mathrm{T}_{\rho_1}\mathrm{T}_{\rho_2}=\mathrm{T}_{\rho_1\rho_2}$；高次频率分量以指数速率 $\rho^{|S|}$ 衰减，因而 $\mathrm{T}_\rho f$ 比 $f$ 更加“平滑”，其高阶 $L^4$ 矩可被原函数的低阶 $L^2$ 矩反过来控制。
@@ -318,10 +309,9 @@ $$
 > 对任意函数 $f:\{-1,1\}^n\to{\mathbb{R}}$ 与满足 $|\rho|\le 1/\sqrt{3}$ 的实数 $\rho$，成立
 >
 > $$
->
->   \|\mathrm{T}_\rho f\|_4 \le \|f\|_2,
+> \|\mathrm{T}_\rho f\|_4 \le \|f\|_2,
 >   \qquad
->   \|\mathrm{T}_\rho f\|_2 \le \|f\|_{4/3}.
+>   \|\mathrm{T}_\rho f\|_2 \le \|f\|_{4/3}. \tag{5.10}
 > $$
 >
 > 特别地，对 $\rho=1/\sqrt{3}$ 有 $\operatorname{Stab}_{1/3}(f) = \|\mathrm{T}_{1/\sqrt{3}} f\|_2^2 \le \|f\|_{4/3}^2$。
@@ -378,14 +368,12 @@ $$
 > 1. **边等周形式**：若 $f$ 非常值，记归一化总影响力 $\widetilde{I}(f):=\operatorname{Inf}(f)/\operatorname{Var}(f)\ge 1$，则
 >
 > $$
->
->     \max_{1\le i\le n} \operatorname{Inf}_i(f) \ge \frac{9}{\widetilde{I}(f)^2}\,9^{-\widetilde{I}(f)}.
+> \max_{1\le i\le n} \operatorname{Inf}_i(f) \ge \frac{9}{\widetilde{I}(f)^2}\,9^{-\widetilde{I}(f)}. \tag{5.11}
 > $$
 > 2. **最大影响力对数下界**：对一切 $n\ge 1$ 与任意布尔函数 $f:\{-1,1\}^n\to\{-1,1\}$，成立
 >
 > $$
->
->     \max_{1\le i\le n} \operatorname{Inf}_i(f) \ge \frac{1}{4}\operatorname{Var}(f)\,\frac{\ln n}{n}.
+> \max_{1\le i\le n} \operatorname{Inf}_i(f) \ge \frac{1}{4}\operatorname{Var}(f)\,\frac{\ln n}{n}. \tag{5.12}
 > $$
 
 **证明.** (1) 对每个 $i\in[n]$，离散导数 $D_i f(x)\in\{-1,0,1\}$ 满足 $|D_i f(x)|^{4/3}=(D_i f(x))^2$，故
@@ -426,12 +414,12 @@ $$
   = M^{1/2}\operatorname{Var}(f)\,\widetilde{I}(f).
 $$
 
-联立两界并消去 $\operatorname{Var}(f)>0$，得 $M^{1/2}\widetilde{I}(f)\ge 3\cdot 3^{-\widetilde{I}(f)}$，平方即得 (定理 5.13)。
+联立两界并消去 $\operatorname{Var}(f)>0$，得 $M^{1/2}\widetilde{I}(f)\ge 3\cdot 3^{-\widetilde{I}(f)}$，平方即得 (5.11)。
 
 (2) 若 $f$ 为常值函数或 $n=1$，右端为 $0$，不等式平凡成立。下设 $n\ge 2$ 且 $f$ 非常值，分两种情形：
 
 - 若 $\widetilde{I}(f)\ge \frac{1}{4}\ln n$，则 $\operatorname{Inf}(f)=\operatorname{Var}(f)\widetilde{I}(f)\ge \frac{1}{4}\operatorname{Var}(f)\ln n$，由平均值原理即有 $M\ge \operatorname{Inf}(f)/n\ge \frac{1}{4}\operatorname{Var}(f)\frac{\ln n}{n}$。
-- 若 $\widetilde{I}(f) < \frac{1}{4}\ln n$（由 $\widetilde{I}(f)\ge 1$ 可见此时必有 $\ln n > 4$），利用 $t\mapsto \frac{9}{t^2}9^{-t}$ 在 $(0,\infty)$ 上严格递减，代入 (定理 5.13) 得
+- 若 $\widetilde{I}(f) < \frac{1}{4}\ln n$（由 $\widetilde{I}(f)\ge 1$ 可见此时必有 $\ln n > 4$），利用 $t\mapsto \frac{9}{t^2}9^{-t}$ 在 $(0,\infty)$ 上严格递减，代入 (5.11) 得
 
 $$
 M \ge \frac{9}{(\frac{1}{4}\ln n)^2}\,9^{-\frac{1}{4}\ln n}
@@ -439,7 +427,7 @@ M \ge \frac{9}{(\frac{1}{4}\ln n)^2}\,9^{-\frac{1}{4}\ln n}
       \qquad \alpha := 1 - \frac{\ln 3}{2}.
 $$
 
-  因 $e^{1.1}>3$ 故 $\alpha > 1 - 0.55 = 0.45$。令 $u:=\alpha\ln n>0$，由 Taylor 展开 $e^u > u^3/6$ 得 $\frac{n^\alpha}{(\ln n)^3}=\frac{\alpha^3 e^u}{u^3}>\frac{(0.45)^3}{6}>0.015$，于是 $144\,n^\alpha/(\ln n)^3 > 2.16 > \frac{1}{4}\ge \frac{1}{4}\operatorname{Var}(f)$，(定理 5.13) 亦成立。 $\blacksquare$
+  因 $e^{1.1}>3$ 故 $\alpha > 1 - 0.55 = 0.45$。令 $u:=\alpha\ln n>0$，由 Taylor 展开 $e^u > u^3/6$ 得 $\frac{n^\alpha}{(\ln n)^3}=\frac{\alpha^3 e^u}{u^3}>\frac{(0.45)^3}{6}>0.015$，于是 $144\,n^\alpha/(\ln n)^3 > 2.16 > \frac{1}{4}\ge \frac{1}{4}\operatorname{Var}(f)$，(5.12) 亦成立。 $\blacksquare$
 
 KKL 定理的下界在阶数上是否还能继续提高？答案是否定的：下面的部落函数在保持近似平衡（$\operatorname{Var}(f)\approx 1$）的同时，将每个坐标的影响力均匀压低到了 $\Theta(\frac{\ln n}{n})$。
 
@@ -460,7 +448,7 @@ $$
   = \frac{\ln n}{n}\bigl(1\pm o(1)\bigr).
 $$
 
-这表明 (定理 5.13) 中的 $\frac{\ln n}{n}$ 因子对平衡布尔函数而言在常数因子内最优！与另外三类基准函数对比尤为鲜明：
+这表明 (5.12) 中的 $\frac{\ln n}{n}$ 因子对平衡布尔函数而言在常数因子内最优！与另外三类基准函数对比尤为鲜明：
 
 - **独裁函数** $\mathrm{Dict}_n(x)=x_1$：$\operatorname{Inf}_1=1$，其余为 $0$，$\operatorname{Inf}=1$，$\operatorname{Stab}_\rho=\rho$；
 - **多数函数** $\mathrm{Maj}_n(x)=\operatorname{sgn}(\sum_{i=1}^n x_i)$（$n$ 奇）：对称且每坐标影响力为 $2^{-(n-1)}\binom{n-1}{(n-1)/2}\sim\sqrt{\frac{2}{\pi n}}$，总影响力 $\Theta(\sqrt{n})$，远大于部落函数的 $\Theta(\ln n)$；
@@ -510,7 +498,7 @@ $$
 
 取达到最大值的 $S^*$。注意到 $f(x)\chi_{S^*}(x)=1-2\cdot\mathbf{1}_{f(x)\neq\chi_{S^*}(x)}$，两边取期望得 $\widehat{f}(S^*)=1-2\operatorname{dist}(f,\chi_{S^*})$。代入上式立得 $1-2\delta\le 1-2\operatorname{dist}(f,\chi_{S^*})$，即 $\operatorname{dist}(f,\chi_{S^*})\le\delta$。若 $\operatorname{dist}(f,\mathcal{L})\ge\varepsilon$，则必有 $\delta\ge\varepsilon$，独立重复 $r$ 轮均误收的概率至多 $(1-\varepsilon)^r\le e^{-\varepsilon r}\le\eta$。 $\blacksquare$
 
-若不仅要检测接近性，还希望在任意指定点 $x$ 处高概率恢复最接近的线性函数值 $\chi_{S^*}(x)$，只需随机抽取 $y\in\mathbb{F}_2^n$ 并输出 $f(y)f(x+y)$：当 $\operatorname{dist}(f,\chi_{S^*})<1/4$ 时，单次自校正误差至多 $2\operatorname{dist}(f,\chi_{S^*})<1/2$，这构成现代概率可检验证明（第 13 章）局部解码的雏形。类似思想推广到稠密图模型后，与第 3 章的正则性理论直接交汇。
+若不仅要检测接近性，还希望在任意指定点 $x$ 处高概率恢复最接近的线性函数值 $\chi_{S^*}(x)$，只需随机抽取 $y\in\mathbb{F}_2^n$ 并输出 $f(y)f(x+y)$：当 $\operatorname{dist}(f,\chi_{S^*})<1/4$ 时，单次自校正误差至多 $2\operatorname{dist}(f,\chi_{S^*})<1/2$，这构成现代概率可检验证明（第 15 章）局部解码的雏形。类似思想推广到稠密图模型后，与第 3 章的正则性理论直接交汇。
 
 > [!IMPORTANT] 命题 5.17（稠密图模型中的无三角形性质检测）
 > 在稠密图邻接矩阵查询模型下，称 $n$ 顶点简单图 $G$ 距“无三角形”性质至少 $\varepsilon$-远，若至少须删去 $\varepsilon\binom{n}{2}$ 条边才能消除全部三角形。结合第 3 章的三角形移除引理（对任意 $\varepsilon>0$，存在仅依赖 $\varepsilon$ 的 $\delta(\varepsilon)>0$，使得任何 $\varepsilon$-远于无三角形的图至少含 $\delta(\varepsilon)\binom{n}{3}$ 个三角形），重复抽取 $r=\lceil\delta(\varepsilon)^{-1}\ln 3\rceil$ 组独立均匀的 $3$-顶点子集并查询其 $3$ 条边，一旦发现三角形即拒绝，便构成查询复杂度 $3r=O(\delta(\varepsilon)^{-1})$（与顶点数 $n$ 无关）的单边误差性质检测器。
@@ -549,11 +537,10 @@ $$
 两端取期望得 $3\operatorname{Stab}_{-1/3}(f)=-1$，即
 
 $$
-
-  \sum_{S\subseteq[n]} \left(-\frac{1}{3}\right)^{|S|}\widehat{f}(S)^2 = -\frac{1}{3}.
+\sum_{S\subseteq[n]} \left(-\frac{1}{3}\right)^{|S|}\widehat{f}(S)^2 = -\frac{1}{3}. \tag{5.13}
 $$
 
-因 $f(-x)=-f(x)$，对所有偶数阶 $S$ 有 $\widehat{f}(S)=\mathbb{E}[f(-x)\chi_S(-x)]=(-1)^{1+|S|}\widehat{f}(S)=-\widehat{f}(S)=0$。对所有奇数 $|S|$，权重 $(-1/3)^{|S|}=-(1/3)^{|S|}$ 在 $|S|=1$ 时等于 $-1/3$，而在 $|S|\ge 3$ 时严格大于 $-1/3$（至少为 $-1/27$）。结合 Parseval 恒等式 $\sum_{|S|\text{ 奇}}\widehat{f}(S)^2=1$，(定理 5.18) 等号成立当且仅当所有 $|S|\ge 3$ 的系数皆为零，即 $f(x)=\sum_{i=1}^n a_i x_i$ 且 $\sum_{i=1}^n a_i^2=1$。最后展开恒等式 $1=f(x)^2=\sum_i a_i^2 + 2\sum_{i<j} a_i a_j x_i x_j$，由特征标线性无关性得 $a_i a_j=0$（$\forall i\neq j$），故仅存唯一非零项 $a_k=\pm 1$；全体一致 $f(1,\dots,1)=1$ 迫使 $a_k=1$，即 $f(x)=x_k$。 $\blacksquare$
+因 $f(-x)=-f(x)$，对所有偶数阶 $S$ 有 $\widehat{f}(S)=\mathbb{E}[f(-x)\chi_S(-x)]=(-1)^{1+|S|}\widehat{f}(S)=-\widehat{f}(S)=0$。对所有奇数 $|S|$，权重 $(-1/3)^{|S|}=-(1/3)^{|S|}$ 在 $|S|=1$ 时等于 $-1/3$，而在 $|S|\ge 3$ 时严格大于 $-1/3$（至少为 $-1/27$）。结合 Parseval 恒等式 $\sum_{|S|\text{ 奇}}\widehat{f}(S)^2=1$，(5.13) 等号成立当且仅当所有 $|S|\ge 3$ 的系数皆为零，即 $f(x)=\sum_{i=1}^n a_i x_i$ 且 $\sum_{i=1}^n a_i^2=1$。最后展开恒等式 $1=f(x)^2=\sum_i a_i^2 + 2\sum_{i<j} a_i a_j x_i x_j$，由特征标线性无关性得 $a_i a_j=0$（$\forall i\neq j$），故仅存唯一非零项 $a_k=\pm 1$；全体一致 $f(1,\dots,1)=1$ 迫使 $a_k=1$，即 $f(x)=x_k$。 $\blacksquare$
 
 #### 例 5.19（定量 Condorcet 悖论与三人多数决循环概率）
 
@@ -680,7 +667,7 @@ Maj3 Stab(-1/3)=-0.259259, P(cycle)=0.055556
 >
 > 1. **分析与代数根基**：定理 5.2 是卷二·第 9 章连续 Fourier 变换与卷积定理的有限离散版本，也是卷三·第 3 章有限群特征标正交关系在阿贝尔群（一维表示）上的具体化；而 Cap Set 的切片秩论证则提示当解析界遇阻时，有限域上的多线性代数能给出更尖锐的指数控制。
 > 2. **图谱与随机性接口**：$\{-1,1\}^n$ 上的噪声算子 $\mathrm{T}_\rho$ 本质上是带噪声超立方体凯莱图的马尔可夫转移算子，第 6 章将把这一特征值视角推广至一般正则图的 Laplacian 谱隙、Cheeger 等周不等式与扩图构造。
-> 3. **复杂度与 PCP 接口**：定理 5.16 的常数查询 BLR 线性测试及局部自校正机制，是第 13 章长码测试（Long Code）与 PCP 定理（$\mathsf{NP}=\mathsf{PCP}(O(\log n),O(1))$）的核心构件；而 KKL 与噪声稳定性方法则构成了唯一博弈猜想（UGC）与最优近似硬度分析的标准工具。
+> 3. **复杂度与 PCP 接口**：定理 5.16 的常数查询 BLR 线性测试及局部自校正机制，是第 15 章长码测试（Long Code）与 PCP 定理（$\mathsf{NP}=\mathsf{PCP}(O(\log n),O(1))$）的核心构件；而 KKL 与噪声稳定性方法则构成了唯一博弈猜想（UGC）与最优近似硬度分析的标准工具。
 
 ## 本章习题
 

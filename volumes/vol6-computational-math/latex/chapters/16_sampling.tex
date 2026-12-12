@@ -84,6 +84,7 @@
   \begin{equation}\label{eq:ch16-cheeger}
     \frac{\Phi_\star^2}{2} \le \gamma \le 2\Phi_\star.
   \end{equation}
+  （注：卷五·第~6 章按升序排列归一化图 Laplacian $\mathcal{L}=I-D^{-1/2}AD^{-1/2}$ 的特征值，与本节降序排列的 $P$ 精确满足 $1-\lambda_2(P)=\lambda_2(\mathcal{L})$，式~\eqref{eq:ch16-cheeger} 即卷五·第~6 章定理 6.9 在一般可逆测度上的推广。）
 \end{enumerate}
 \end{theorem}
 
@@ -111,7 +112,7 @@
 \]
 即证 \eqref{eq:ch16-tv-spectral}。利用 $\lambda_\star = 1 - \gamma_\star \le e^{-\gamma_\star}$ 与 $\sqrt{\pi_{\min}^{-1}-1} \le \pi_{\min}^{-1/2}$，令 $\frac{1}{2}e^{-\gamma_\star t}\pi_{\min}^{-1/2} \le \varepsilon$ 即得混合时间上界。
 
-(2) 仅完整证明几何瓶颈上界 $\gamma \le 2\Phi_\star$（下界 $\Phi_\star^2/2\le\gamma$ 由余面积公式与切比雪夫截断类似卷五·第~6 章图谱 Cheeger 论证给出）。由 Rayleigh 商变分刻画，
+(2) 仅完整证明几何瓶颈上界 $\gamma \le 2\Phi_\star$（下界 $\Phi_\star^2/2\le\gamma$ 由余面积公式与切比雪夫截断类似卷五·第~6 章定理 6.9 的图谱 Cheeger 论证给出）。由 Rayleigh 商变分刻画，
 \[
   \gamma = 1 - \lambda_2
   = \inf_{\substack{f\neq\mathrm{const}}}\frac{\mathcal{E}(f,f)}{\Var_\pi(f)},
@@ -133,6 +134,7 @@
   t_{\mathrm{mix}}^{(P_{\mathrm{lazy}})}(\varepsilon)
   \le \left\lceil \frac{4}{\Phi_\star(P)^2}\ln\!\left(\frac{1}{2\varepsilon\sqrt{\pi_{\min}}}\right)\right\rceil.
 \]
+（懒惰化将谱移入 $[0,1]$ 以消除近周期负特征值振荡的机制与卷五·第~6 章习题 6.5 对应。）
 \end{corollary}
 
 \begin{proof}
@@ -203,6 +205,7 @@
 \begin{equation}\label{eq:ch16-lsi}
   \KL(\rho\Vert\pi) \le \frac{C_{\mathrm{LSI}}}{2}\,I(\rho\Vert\pi).
 \end{equation}
+（作振幅代换 $f:=\sqrt{\rho/\pi}$ 后，\eqref{eq:ch16-lsi} 化为 $\int f^2\ln f^2\,\dd\pi - (\int f^2\,\dd\pi)\ln\int f^2\,\dd\pi \le 2C_{\mathrm{LSI}}\int\|\grad f\|_2^2\,\dd\pi$，与卷四·第~6 章习题 6.5 的高斯对数 Sobolev 振幅形式精确等价。）
 \begin{enumerate}
   \item \textbf{KL 指数收敛}：若 $\pi$ 满足常数为 $C_{\mathrm{LSI}}$ 的 LSI，则过阻尼 Langevin 扩散 \eqref{eq:ch16-overdamped} 的律 $\rho_t$ 对一切 $t\ge 0$ 满足
   \begin{equation}\label{eq:ch16-kl-exp}
@@ -575,9 +578,9 @@ CAVI-1mod: mean_x=+2.000 p_left=0.000
 \begin{masterbox}[多维视角与跨卷贯通：随机动力学、辛几何与最优传输的汇流]
 本章将概率论、微分方程与最优化融于一炉，与全书前后章节紧密衔接：
 \begin{enumerate}
-  \item \textbf{图谱与算法接口}：定理~\ref{thm:ch16-spectral-cheeger} 的可逆链谱隙与 Cheeger 电导界，正是卷五·第~6 章扩展图谱论在一般加权平稳测度上的推广，也是卷五·第~14 章随机近似计数（MCMC 体积与永久式估计）的核心复杂度引擎。
-  \item \textbf{数值微分方程与随机分析接口}：HMC 依赖第~7 章辛蛙跳积分器的保体积性与近能量守恒；过阻尼/欠阻尼 Langevin 方程源自卷二·第~21 章 It\^o SDE 与 Fokker--Planck 偏微分方程，并直接支撑第~20 章得分匹配与扩散生成模型（score-based diffusion）的反向采样动力学。
-  \item \textbf{最优传输与统计推断接口}：定理~\ref{thm:ch16-jko} 的 JKO 近端格式把 MCMC 采样刻画为第~17 章 2-Wasserstein 空间上的 KL 梯度流；而 ELBO 与平均场 CAVI 则直接服务于第~18 章隐变量指数族与贝叶斯滤波推断。
+  \item \textbf{图谱与算法接口}：定理~\ref{thm:ch16-spectral-cheeger} 的可逆链谱隙与 Cheeger 电导界，正是卷五·第~6 章扩展图谱论在一般加权平稳测度上的推广，也是卷五·第~14 章随机近似计数（MCMC 体积与积和式估计）的核心复杂度引擎。
+  \item \textbf{数值微分方程与随机分析接口}：HMC 依赖第~7 章辛蛙跳积分器的保体积性与近能量守恒；过阻尼/欠阻尼 Langevin 方程源自卷二·第~21 章 It\^o SDE 与 Fokker--Planck 偏微分方程，并直接支撑第~17 章得分匹配与扩散生成模型（score-based diffusion）的反向采样动力学。
+  \item \textbf{最优传输与统计推断接口}：定理~\ref{thm:ch16-jko} 的 JKO 近端格式把 MCMC 采样刻画为第~17 章 2-Wasserstein 空间上的 KL 梯度流；而 ELBO 与平均场 CAVI 则直接服务于第~18 章指数族推断并与第~10 章贝叶斯滤波相呼应。
 \end{enumerate}
 \end{masterbox}
 

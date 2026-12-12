@@ -20,7 +20,7 @@
 \subsection{导出函子上同调与 \texorpdfstring{\v{C}ech}{Cech} 上同调}
 
 \begin{definition}[层上同调]\label{def:ch13-sheaf-cohomology}
-  \idxtarget{idx:ch13-sheaf-cohomology}设 $X$ 为拓扑空间，$\Ab(X)$ 为 $X$ 上 Abel 群层的范畴；它是有足够多内射对象的 Abel 范畴，整体截面函子 $\Gamma(X,-)\colon \Ab(X) \to \Ab$ 左正合。层 $F$ 的第 $i$ 个\textbf{层上同调群}（sheaf cohomology group）定义为右导出函子 $H^i(X, F) \coloneqq R^i\Gamma(X, F)$：取内射分解 $0 \to F \to I^0 \to I^1 \to \cdots$，$H^i(X, F)$ 是复形 $\Gamma(X, I^\bullet)$ 的第 $i$ 个上同调。
+  \idxtarget{idx:ch13-sheaf-cohomology}设 $X$ 为拓扑空间，$\Ab(X)$ 为 $X$ 上 Abel 群层的范畴（层与 Topos 的一般理论见卷一·第~11 章）；它是有足够多内射对象的 Abel 范畴，整体截面函子 $\Gamma(X,-)\colon \Ab(X) \to \Ab$ 左正合。层 $F$ 的第 $i$ 个\textbf{层上同调群}（sheaf cohomology group）定义为右导出函子 $H^i(X, F) \coloneqq R^i\Gamma(X, F)$：取内射分解 $0 \to F \to I^0 \to I^1 \to \cdots$，$H^i(X, F)$ 是复形 $\Gamma(X, I^\bullet)$ 的第 $i$ 个上同调。
 \end{definition}
 
 由导出函子的一般性质：$H^0(X, F) = \Gamma(X, F)$；层的短正合列 $0 \to F' \to F \to F'' \to 0$ 函子性地给出长正合列 $\cdots \to H^i(X, F) \to H^i(X, F'') \xrightarrow{\delta} H^{i+1}(X, F') \to \cdots$。若 $(X, \OO_X)$ 为环化空间，用内射 $\OO_X$-模分解计算得到同一组群（内射 $\OO_X$-模是松弛层，而松弛层是 $\Gamma$-零调的），且当 $X$ 为 $k$-概形、$F$ 为 $\OO_X$-模时 $H^i(X, F)$ 自然是 $k$-向量空间，记 $h^i(X, F) = \dim_k H^i(X, F)$。导出函子便于建立理论，计算则依赖 \v{C}ech 复形。

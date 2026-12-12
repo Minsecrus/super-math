@@ -83,6 +83,7 @@
 \begin{definition}[特征标]\label{def:ch3-character}
   \idxtarget{idx:ch3-character}表示 $(V, \rho)$ 的\textbf{特征标}（character）是函数 $\chi_V\colon G \to k$，$\chi_V(g) = \tr \rho(g)$。由 $\tr(AB) = \tr(BA)$，它是\textbf{类函数}（class function），即在每个共轭类上取常值。不可约表示的特征标称为不可约特征标，其全体记为 $\Irr(G) = \{\chi_1, \dots, \chi_r\}$，约定 $\chi_1$ 为平凡特征标。在 $k = \C$ 时，复值类函数全体 $\mathcal{C}(G)$ 带有正定 Hermite 内积
   \[ \langle \varphi, \psi \rangle_G = \frac{1}{|G|}\sum_{g \in G} \varphi(g)\overline{\psi(g)}. \]
+  本卷约定 Hermite 内积对第二变元共轭线性（与卷二·第~12 章对第一变元共轭线性的约定互为共轭）。
 \end{definition}
 
 本小节其余部分取 $k = \C$。由 $\rho(g)^{|G|} = 1$ 及 $x^{|G|} - 1$ 在 $\C$ 上无重根，$\rho(g)$ 可对角化且特征值 $\varepsilon_j$ 都是单位根，于是 $\chi_V(g^{-1}) = \sum_j \varepsilon_j^{-1} = \overline{\chi_V(g)}$。由此得到：$\chi_V(1) = \dim V$，$\chi_{V \oplus W} = \chi_V + \chi_W$，$\chi_{V \otimes W} = \chi_V\chi_W$，$\chi_{V^*} = \overline{\chi_V}$；而 $\Hom_\C(V, W) \cong V^* \otimes W$（$G$ 作用为 $(gf)(v) = g f(g^{-1}v)$）的特征标为 $\overline{\chi_V}\,\chi_W$，其不动向量恰为 $\Hom_G(V, W)$。
@@ -217,7 +218,7 @@
   对余诱导（$G$ 作用为 $(gF)(x) = F(xg)$），另一个张量--$\Hom$ 伴随给出 $\Hom_G(V, \Hom_{k[H]}(k[G], W)) \cong \Hom_H(\Res^G_H V, W)$。定义 $\theta\colon \Ind_H^G W \to \operatorname{CoInd}_H^G W$，$\theta(g \otimes w)(x) = (xg)w$（当 $xg \in H$），否则为 $0$（$x \in G$，再线性延拓）。直接验证 $\theta$ 良定、$H$-线性且 $G$-等变；$\theta$ 把 $s_i \otimes W$ 同构地映到支集在陪集 $Hs_i^{-1}$ 上的函数所成子空间，而 $G = \bigsqcup_i Hs_i^{-1}$，故 $\theta$ 为同构。
 \end{proof}
 \begin{remark}[Kan 扩张的观点]\label{rem:ch3-kan}
-  把 $G$ 视为单对象范畴 $\mathbf{B}G$，则表示就是函子 $\mathbf{B}G \to \Vect_k$，限制是沿包含 $\iota\colon \mathbf{B}H \to \mathbf{B}G$ 的预复合 $\iota^*$。卷一·第~8 章的逐点公式给出左 Kan 扩张在唯一对象处的值为余端 $\int^{\mathbf{B}H} k[\Hom_{\mathbf{B}G}(\iota(-), \ast)] \otimes W(-) = k[G] \otimes_{k[H]} W$，右 Kan 扩张为 $\Hom_{k[H]}(k[G], W)$；Frobenius 互反律正是 $\Lan_\iota \dashv \iota^* \dashv \Ran_\iota$。对有限群，同构 $\theta$ 使左、右 Kan 扩张重合；对无限指数的子群二者一般不同。
+  把 $G$ 视为单对象范畴 $\mathbf{B}G$，则表示就是函子 $\mathbf{B}G \to \Vect_k$，限制是沿包含 $\iota\colon \mathbf{B}H \to \mathbf{B}G$ 的预复合 $\iota^*$。卷一·第~8 章的逐点公式给出左 Kan 扩张在唯一对象处的值为余端 $\int^{\mathbf{B}H} k[\Hom_{\mathbf{B}G}(\iota(-), \ast)] \otimes W(-) = k[G] \otimes_{k[H]} W$，右 Kan 扩张为 $\Hom_{k[H]}(k[G], W)$；Frobenius 互反律正是 $\Lan_\iota \dashv \iota^* \dashv \Ran_\iota$。对有限群，同构 $\theta$ 使左、右 Kan 扩张重合；对无限指数的子群二者一般不同。逻辑超学说中存在量词与拉回函子的同名伴随恒等式见卷一·第~16 章。
 \end{remark}
 \begin{corollary}[特征标形式]\label{cor:ch3-reciprocity-characters}
   设 $k = \C$，$\psi$ 为 $H$ 的特征标，$\chi$ 为 $G$ 的特征标，则 $\langle \Ind_H^G \psi, \chi \rangle_G = \langle \psi, \Res^G_H \chi \rangle_H$。特别地，对不可约的 $V$ 与 $W$，$V$ 在 $\Ind_H^G W$ 中的重数等于 $W$ 在 $\Res^G_H V$ 中的重数。

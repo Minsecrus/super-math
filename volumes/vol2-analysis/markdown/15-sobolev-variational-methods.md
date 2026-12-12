@@ -7,7 +7,7 @@
 
 ## 15.1 弱导数、Sobolev 空间、迹定理与标度临界指数
 
-### 15.4.1 弱导数与 Sobolev 空间的完备性、自反性
+### 15.1.1 弱导数与 Sobolev 空间的完备性、自反性
 
 设 $\Omega \subseteq \mathbb{R}^n$ 为非空开集。对多重指标 $\alpha = (\alpha_1, \dots, \alpha_n) \in \mathbb{N}_0^n$，记 $|\alpha| = \alpha_1 + \cdots + \alpha_n$ 与 $D^\alpha = \partial_{x_1}^{\alpha_1}\cdots\partial_{x_n}^{\alpha_n}$。
 
@@ -60,7 +60,7 @@ $$
 
   **可分性与自反性**：记 $N = \#\{\alpha \in \mathbb{N}_0^n \mid |\alpha| \le k\}$，构造线性等距嵌入 $J : W^{k,p}(\Omega) \to (L^p(\Omega))^N$，$J(u) = (D^\alpha u)_{|\alpha| \le k}$（乘积空间配 $\ell^p$ 范数）。由完备性知 $\operatorname{im}(J)$ 是 $(L^p(\Omega))^N$ 的闭线性子空间。因有限乘积保持第 6、11 章中 $L^p$ 的可分性（$1 \le p < \infty$）与自反性（$1 < p < \infty$），且闭子空间继承这两项性质，命题证毕。 $\blacksquare$
 
-### 15.4.2 Meyers–Serrin 逼近、零边值空间与 Sobolev 迹定理
+### 15.1.2 Meyers–Serrin 逼近、零边值空间与 Sobolev 迹定理
 
 在全空间 $\mathbb{R}^n$ 上，标准磨光卷积 $\eta_\varepsilon * u$ 加截断函数 $\chi(x/R)$ 立证 $C_c^\infty(\mathbb{R}^n)$ 在 $W^{k,p}(\mathbb{R}^n)$（$1 \le p < \infty$）中稠密。而在一般开域 $\Omega$ 上，光滑函数直到内部仍可逼近一切 Sobolev 函数：
 
@@ -107,7 +107,7 @@ $$
 
   故 $u \mapsto u(\cdot, 0)$ 在稠密子空间上有界，唯一连续延拓至 $T : W^{1,p}(\mathbb{R}^n_+) \to L^p(\mathbb{R}^{n-1})$。显然 $W_0^{1,p} \subseteq \ker T$；反之若 $Tu = 0$，将 $u$ 在下半空间零延拓后截断、沿 $+e_n$ 微小平移再磨光，即得 $C_c^\infty(\mathbb{R}^n_+)$ 逼近列，故 $\ker T = W_0^{1,p}$。 $\blacksquare$
 
-### 15.4.3 标度分析与临界指数
+### 15.1.3 标度分析与临界指数
 
 在尝试证明任何全空间嵌入估计 $\|u\|_{L^q(\mathbb{R}^n)} \le C\|\nabla u\|_{L^p(\mathbb{R}^n)}$ 之前，可先作一步**伸缩标度分析**来确定唯一可能的指数。对任意 $\lambda > 0$，定义伸缩函数 $u_\lambda(x) \coloneqq u(\lambda x)$。作变量代换 $y = \lambda x$（$\mathrm{d} y = \lambda^n \mathrm{d} x$，且 $\nabla u_\lambda(x) = \lambda (\nabla u)(\lambda x)$），立刻算得
 
@@ -119,9 +119,8 @@ $$
 若不等式对一切 $\lambda > 0$ 一致成立，两端的 $\lambda$-幂次必须严格相等，否则令 $\lambda \to 0^+$ 或 $\lambda \to +\infty$ 将与常数 $C$ 的存在性矛盾。于是立得
 
 $$
-
-  -\frac{n}{q} = 1 - \frac{n}{p} \iff \frac{1}{q} = \frac{1}{p} - \frac{1}{n}
-  \iff q = p^* \coloneqq \frac{np}{n - p}.
+-\frac{n}{q} = 1 - \frac{n}{p} \iff \frac{1}{q} = \frac{1}{p} - \frac{1}{n}
+  \iff q = p^* \coloneqq \frac{np}{n - p}. \tag{15.1}
 $$
 
 称 $p^*$ 为 $p$ 的 **Sobolev 共轭临界指数**。标度幂次 $1 - \frac{n}{p}$ 的符号将 Sobolev 嵌入划分为三种情形：
@@ -132,7 +131,7 @@ $$
 
 ## 15.2 Sobolev 嵌入、Poincaré 不等式与紧嵌入
 
-### 15.4.4 Gagliardo–Nirenberg–Sobolev 与 Morrey 不等式
+### 15.2.1 Gagliardo–Nirenberg–Sobolev 与 Morrey 不等式
 
 > [!IMPORTANT] 定理 15.6（Gagliardo–Nirenberg–Sobolev 不等式）
 > 设 $n \ge 2$ 且 $1 \le p < n$，$p^* = \frac{np}{n-p}$。则存在仅依赖 $n, p$ 的常数 $C = C(n, p)$，使得对一切 $u \in C_c^1(\mathbb{R}^n)$（从而对一切 $u \in W^{1,p}(\mathbb{R}^n)$）均有
@@ -203,7 +202,7 @@ $$ $\blacksquare$
 
 **核心机制**：对 $u \in C_c^1(\mathbb{R}^n)$ 与球 $B_r(x)$，沿射线 $x + t\omega$（$\omega \in S^{n-1}$）积分并用球坐标化为 Riesz 位势型控制 $\overline{\int}_{B_r(x)} |u(x) - u(y)|\,\mathrm{d} y \le C \int_{B_r(x)} \frac{|\nabla u(y)|}{|x - y|^{n-1}}\,\mathrm{d} y$；再由 Hölder 不等式（因 $(n-1)p' < n \iff p > n$，核 $|x-y|^{-(n-1)}$ 属 $L^{p'}(B_r)$）得 $\overline{\int}_{B_r(x)} |u(x)-u(y)|\,\mathrm{d} y \le C r^{1-n/p}\|\nabla u\|_{L^p}$。对两点 $x, y$ 取 $r = |x-y|$ 与交集球平均作三角不等式即证 $|u(x)-u(y)| \le C |x-y|^{1-n/p}\|\nabla u\|_{L^p}$。特别地，$p = \infty$ 时 $W^{1,\infty}(\mathbb{R}^n)$ 与有界 Lipschitz 函数空间完全等同。
 
-### 15.4.5 Poincaré 不等式与 Rellich–Kondrachov 紧嵌入
+### 15.2.2 Poincaré 不等式与 Rellich–Kondrachov 紧嵌入
 
 在有界域上，零边值或零均值条件排除了非零常函数，从而可用梯度范数控制函数本身：
 
@@ -266,7 +265,7 @@ $$
 
 ## 15.3 现代变分法：直接法、Euler–Lagrange 与山路引理
 
-### 15.4.6 变分直接法与凸积分泛函
+### 15.3.1 变分直接法与凸积分泛函
 
 在无穷维空间中，闭有界集不再强紧，但第 11 章自反 Banach 空间的**弱紧性**提供了变分极小化的基本工具：
 
@@ -315,7 +314,7 @@ $$
 \int_\Omega \nabla u^* \cdot \nabla v\,\mathrm{d} x = \int_\Omega f v\,\mathrm{d} x, \qquad \forall v \in H_0^1(\Omega).
 $$
 
-### 15.4.7 非凸临界点理论：Palais–Smale 条件与山路引理
+### 15.3.2 非凸临界点理论：Palais–Smale 条件与山路引理
 
 许多非线性 PDE（如超线性半线性椭圆方程 $-\Delta u = |u|^{q-2}u$，$2 < q < 2^*$）对应的能量泛函
 

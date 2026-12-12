@@ -169,6 +169,8 @@ $$
 
   故存在 $\lambda \neq \mu$ 使 $(S - \lambda)\cap(S - \mu) \neq \emptyset$，即 $x - \lambda = y - \mu$，$x, y \in S$。于是 $0 \neq \lambda - \mu = x - y = \frac12(2x) + \frac12(-2y) \in X$，因为 $2x, -2y \in X$ 且 $X$ 凸。若 $X$ 紧且只有 $\geq$，对每个 $\varepsilon > 0$，$(1+\varepsilon)X$ 含非零格点；这些格点都落在紧集 $2X$ 中，只有有限个，故某个非零格点属于一切 $(1+\varepsilon)X$，从而属于闭集 $X$。 $\blacksquare$
 
+Minkowski 凸体定理给出格中最短非零向量长度的上界，其在格密码中的应用见卷五·第 20 章。
+
 设 $K$ 有 $r$ 个实嵌入 $\sigma_1, \dots, \sigma_r$ 与 $s$ 对共轭复嵌入，每对取一个 $\sigma_{r+1}, \dots, \sigma_{r+s}$，$n = r + 2s$。典范嵌入 $j : K \to {\mathbb{R}}^r\times{\mathbb{C}}^s \cong {\mathbb{R}}^n$ 定义为 $j(\alpha) = (\sigma_1\alpha, \dots, \sigma_{r+s}\alpha)$，其中 ${\mathbb{C}}$ 经 $(\operatorname{Re}, \operatorname{Im})$ 等同于 ${\mathbb{R}}^2$。
 
 > [!IMPORTANT] 引理 11.23（理想格的协体积）
@@ -351,7 +353,7 @@ $$
   (1) $2^2 \equiv -1 \pmod 5$，故 $\sqrt{-1} \in {\mathbb{Z}}_5$，满足 $\alpha \equiv 2$ 的根展开为 $2 + 1\cdot 5 + 2\cdot 5^2 + 1\cdot 5^3 + 3\cdot 5^4 + \cdots$；同理 $\sqrt2 \in {\mathbb{Z}}_7$ 有根 $3 + 1\cdot 7 + 2\cdot 7^2 + 6\cdot 7^3 + \cdots$（数字由第 11.4 节计算）。(2) $f = x^3 - 10$，$p = 3$：取 $a = 1$ 时 $|f(1)|_3 = |{-9}|_3 = \frac19$，而 $|f'(1)|_3^2 = \frac19$，条件不成立；改取 $a = 4$：$|f(4)|_3 = |54|_3 = \frac1{27} < \frac19 = |48|_3^2$，故 $10$ 在 ${\mathbb{Z}}_3$ 中有立方根 $\alpha$，且 $|\alpha - 4|_3 = |54/48|_3 = \frac19$，即 $\alpha \equiv 4 \pmod 9$ 而 $\alpha \not\equiv 4 \pmod{27}$。由于 $-3$ 的 $3$ 进赋值为奇数，$\sqrt{-3} \notin {\mathbb{Q}}_3$，${\mathbb{Q}}_3$ 不含非平凡三次单位根，所以 $\alpha$ 是 $10$ 在 ${\mathbb{Q}}_3$ 中唯一的立方根。(3) $\sqrt{17} \in {\mathbb{Z}}_2$：取 $a = 1$，$|f(1)|_2 = |{-16}|_2 = \frac1{16} < \frac14$，尽管 $f'(1) = 2$ 不是单位。
 
 > [!WARNING] 模 $p$ 的根未必能提升；局部可解未必整体可解
-> $x^3 - 5$ 模 $3$ 有根 $2$，但 $|f(2)|_3 = |3|_3 = \frac13$ 而 $|f'(2)|_3^2 = |12|_3^2 = \frac19$，条件不成立；事实上模 $9$ 的立方只有 $0, \pm 1$，$5$ 不是模 $9$ 的立方，故没有 $3$ 进根。$x^2 - 5$ 模 $4$ 有根 $1$，但 $5 \not\equiv 1 \pmod 8$，故 $5 \notin {\mathbb{Q}}_2^{\times 2}$。障碍由 $|f'(a)|_p$（与 $f$ 的判别式的 $p$ 进赋值相关）度量：模 $p$ 的单根总能提升，重根需要更高精度的近似。另一类误解是把“在 ${\mathbb{R}}$ 与一切 ${\mathbb{Q}}_p$ 中可解”当作整体可解。对整数解这确实不成立：$x^2 + 11y^2 = 3$ 在 ${\mathbb{R}}$ 与一切 ${\mathbb{Z}}_p$ 中可解却没有整数解，表示 $3$ 的是与 $x^2 + 11y^2$ 同一亏格的型 $3x^2 + 2xy + 4y^2$，局部数据无法区分同一亏格中的不同类；但它有有理解 $(\frac12, \frac12)$，与 Hasse–Minkowski 定理相符。对有理解，三次方程 $3x^3 + 4y^3 + 5z^3 = 0$ 在 ${\mathbb{R}}$ 与一切 ${\mathbb{Q}}_p$ 中有非零解而在 ${\mathbb{Q}}$ 中没有（第第 11.3.4 节 小节），其障碍由相应椭圆曲线的 Tate–Shafarevich 群度量（第 18 章）。
+> $x^3 - 5$ 模 $3$ 有根 $2$，但 $|f(2)|_3 = |3|_3 = \frac13$ 而 $|f'(2)|_3^2 = |12|_3^2 = \frac19$，条件不成立；事实上模 $9$ 的立方只有 $0, \pm 1$，$5$ 不是模 $9$ 的立方，故没有 $3$ 进根。$x^2 - 5$ 模 $4$ 有根 $1$，但 $5 \not\equiv 1 \pmod 8$，故 $5 \notin {\mathbb{Q}}_2^{\times 2}$。障碍由 $|f'(a)|_p$（与 $f$ 的判别式的 $p$ 进赋值相关）度量：模 $p$ 的单根总能提升，重根需要更高精度的近似。另一类误解是把“在 ${\mathbb{R}}$ 与一切 ${\mathbb{Q}}_p$ 中可解”当作整体可解。对整数解这确实不成立：$x^2 + 11y^2 = 3$ 在 ${\mathbb{R}}$ 与一切 ${\mathbb{Z}}_p$ 中可解却没有整数解，表示 $3$ 的是与 $x^2 + 11y^2$ 同一亏格的型 $3x^2 + 2xy + 4y^2$，局部数据无法区分同一亏格中的不同类；但它有有理解 $(\frac12, \frac12)$，与 Hasse–Minkowski 定理相符。对有理解，三次方程 $3x^3 + 4y^3 + 5z^3 = 0$ 在 ${\mathbb{R}}$ 与一切 ${\mathbb{Q}}_p$ 中有非零解而在 ${\mathbb{Q}}$ 中没有（第 11.3.4 小节），其障碍由相应椭圆曲线的 Tate–Shafarevich 群度量（第 18 章）。
 
 ### 11.3.3 局部域与绝对值的延拓
 
@@ -521,7 +523,7 @@ example : forall x : Nat, x < 8 -> x % 2 = 1 -> x * x % 8 = 1 := by decide
 > - **单位**：${\mathcal{O}}_K^\times \cong \mu_K\times{\mathbb{Z}}^{r+s-1}$，对数嵌入的像 $\ell({\mathcal{O}}_K^\times)$ 是超平面 $H$ 中的格，删去一个坐标后其协体积即调节子 $R_K$；$h_K$、$R_K$、$w_K$、$d_K$ 一同进入解析类数公式。
 > - **素数的分解**：$p{\mathcal{O}}_K$ 的分解型 $(e_i, f_i)$ 满足 $\sum e_if_i = n$；分歧素数恰为 $d_K$ 的素因子；不分歧素数的分解型在二次域中由 Legendre 符号决定，在 ${\mathbb{Q}}(\zeta_m)$ 中由 $p \bmod m$ 的阶决定，在一般 Abel 扩张中由 Artin 符号决定。
 > - **局部域与二次型**：${\mathbb{Q}}$ 的完备化只有 ${\mathbb{R}}$ 与诸 ${\mathbb{Q}}_p$（Ostrowski）；局部域由 ${\mathbb{R}}$、${\mathbb{C}}$、${\mathbb{Q}}_p$ 的有限扩张与 ${\mathbb{F}}_q((t))$ 穷尽；${\mathbb{Q}}_p$ 上二次型由维数、判别式与 Hasse 不变量完全分类，${\mathbb{Q}}$ 上再加符号差，由 Hasse–Minkowski 定理拼合。
-> - **跨章**：整性、Nakayama 引理与维数取自第 9 章，Smith 标准形取自第 5.1 节；$\operatorname{Cl}({\mathcal{O}}_K) = \operatorname{Pic}(\operatorname{Spec}{\mathcal{O}}_K)$ 与曲线的除子类群同属第 12.3 节的框架，有限域上曲线的 $\zeta$ 函数（第 13.3 节）是 $\zeta_K$ 的函数域类比；${\mathbb{Z}}_p = \varprojlim{\mathbb{Z}}/p^k$ 与 $\operatorname{Gal}(\bar{\mathbb{F}}_p/{\mathbb{F}}_p) \cong \hat{\mathbb{Z}}$ 见第 8.3 节；Hilbert 符号与四元数代数、Brauer 群的联系见第 4.2 节；$\zeta_K$ 与 $L$ 函数衔接卷二·第 8 章与本卷第 18 章，后者把类域论作为 Langlands 纲领的 $\mathrm{GL}_1$ 情形；类群与单位见第 11.2 节，模 $p$ 的多项式分解见第 19.3 节。有限域上的数论变换与格基约化分别见卷五·第 17、20 章。
+> - **跨章**：整性、Nakayama 引理与维数取自第 9 章，Smith 标准形取自第 5.1 节；$\operatorname{Cl}({\mathcal{O}}_K) = \operatorname{Pic}(\operatorname{Spec}{\mathcal{O}}_K)$ 与曲线的除子类群同属第 12.3 节的框架，有限域上曲线的 $\zeta$ 函数（第 13.3 节）是 $\zeta_K$ 的函数域类比；${\mathbb{Z}}_p = \varprojlim{\mathbb{Z}}/p^k$ 与 $\operatorname{Gal}(\bar{\mathbb{F}}_p/{\mathbb{F}}_p) \cong \hat{\mathbb{Z}}$ 见第 8.3 节；Hilbert 符号与四元数代数、Brauer 群的联系见第 4.2 节；$\zeta_K$ 与 $L$ 函数衔接卷二·第 8 章与本卷第 18 章，后者把类域论作为 Langlands 纲领的 $\mathrm{GL}_1$ 情形；数域整基、素理想分解与模 $p$ 多项式分解算法见第 19.3 节。有限域上的数论变换与格基约化分别见卷五·第 17、20 章。
 
 ## 本章习题
 

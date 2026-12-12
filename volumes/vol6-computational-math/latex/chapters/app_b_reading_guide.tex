@@ -56,7 +56,7 @@
   \item \textbf{[Tropp Matrix]} Joel A. Tropp，\emph{An Introduction to Matrix Concentration Inequalities}（\texttt{arXiv:1501.01571}）——Ch.~1、3、6 矩阵矩母函数、Lieb 凹性与矩阵 Bernstein 不等式（第~15 章）。
   \item \textbf{[Tao RMT]} Terence Tao，\emph{Topics in Random Matrix Theory}（AMS GSM 132 作者草稿）——Ch.~2 Wigner 半圆律、矩法与 Marchenko--Pastur 谱极限（第~15 章）。
   \item \textbf{[LP Mixing]} David A. Levin, Yuval Peres \& Elizabeth L. Wilmer，\emph{Markov Chains and Mixing Times}（2nd ed.，俄勒冈大学主页）——Ch.~1、3--5、12 可逆链、细致平衡、耦合、电导与谱隙混合时间（第~16 章）。
-  \item \textbf{[Chewi Sampling]} Sinho Chewi，\emph{Log-Concave Sampling}（作者 GitHub Pages）——Ch.~1--4 Langevin 离散化、LSI 指数收敛、MALA/HMC 与 Wasserstein 梯度流（第~7、16、20 章）。
+  \item \textbf{[Chewi Sampling]} Sinho Chewi，\emph{Log-Concave Sampling}（作者 GitHub Pages）——Ch.~1--4 Langevin 离散化、LSI 指数收敛、MALA/HMC 与 Wasserstein 梯度流（第~7、16、17、20 章）。
   \item \textbf{[BKM VI]} David M. Blei, Alp Kucukelbir \& Jon D. McAuliffe，\emph{Variational Inference: A Review for Statisticians}（\texttt{arXiv:1601.00670}）——§2--4 ELBO、平均场变分族与坐标上升 CAVI（第~16 章）。
   \item \textbf{[PC CompOT]} Gabriel Peyr\'e \& Marco Cuturi，\emph{Computational Optimal Transport}（\texttt{arXiv:1803.00567}）——Ch.~2--4、7 Kantorovich 对偶、Wasserstein 几何、对数域 Sinkhorn 与重心插值（第~17 章）。
   \item \textbf{[Song ScoreSDE]} Yang Song et al.，\emph{Score-Based Generative Modeling through Stochastic Differential Equations}（\texttt{arXiv:2011.13456}）——§3--4 反向时间 SDE、概率流 ODE 与得分匹配（第~17 章）。
@@ -80,11 +80,11 @@
     本卷章节 & 主要数学原著定位 & 数值镜像与反例要点 & 跨卷接口（向上调用 / 向下输出） \\
     \midrule
     第 1 章 浮点算术、后向稳定性与自动微分 & Blondel--Roulet DP Ch.~1、8--11；Baydin AD §2--4 & Python：手写反向 \texttt{Var}/前向 \texttt{Dual} AD、L\"auchli CGS/MGS/QR 与隐式不动点伴随；早停展开偏差 & 调用卷二·第 3 章隐函数定理与卷四·第 1 章余切拉回；奠基全卷误差与梯度引擎 \\
-    第 2 章 稠密矩阵分解与非线性方程组求解 & MT RandNLA §2；BV CVX App.~C；Saad IMLS Ch.~1 & Python：Householder QR 对比正规方程、带位移 Hessenberg QR 特征值与 LM 非线性最小二乘；Wilkinson 多项式 & 调用卷三·第 1 章矩阵分解与奇异值；输出至第 3--4、11--12 章 \\
-    第 3 章 稀疏系统、Krylov、多重网格与积分方程 & Saad IMLS Ch.~4、6、9--10、13--14；XZ AMG §1--4 & Python：2D Poisson 上 CG、预条件 PCG 与几何 V-Cycle 加密步数对比；非对称系统误用 CG & 调用卷二·第 12 章 Hilbert 空间与第 5 章 Chebyshev 多项式；服务第 9 章 FEM 求解 \\
+    第 2 章 稠密矩阵分解与非线性方程组求解 & MT RandNLA §2；BV CVX App.~C；Saad IMLS Ch.~1 & Python：Householder QR 对比正规方程、带位移 Hessenberg QR 特征值与 LM 非线性最小二乘；Wilkinson 多项式 & 调用卷三·第 1 章标准型分解与欧氏正交群（紧算子奇异值见卷二·第 12 章）；输出至第 3--4、11--12 章 \\
+    第 3 章 稀疏系统、Krylov、多重网格与积分方程 & Saad IMLS Ch.~4、6、9--10、13--14；XZ AMG §1--4 & Python：2D Poisson 上 CG、预条件 PCG 与几何 V-Cycle 加密步数对比；非对称系统误用 CG & 调用卷二·第 12 章 Hilbert 空间与本卷第 5 章 Chebyshev 多项式；服务第 9 章 FEM 求解 \\
     第 4 章 随机数值线性代数与张量分解 & MT RandNLA §8--11、14--15；KB Tensors §1--4 & Python：随机化 SVD（幂迭代 $q=0,1,2$）、杠杆分数 vs 均匀 Nystr\"om 与 TT-SVD；高相干阵均匀采样失真 & 调用第 15 章高维集中与卷三·第 1 章张量积；加速大规模核与学习算法 \\
-    第 5 章 多项式、有理逼近、样条与数值求积 & Trefethen ATAP Ch.~1--6；Saad IMLS 正交多项式 & Python：等距 vs Chebyshev vs AAA 有理逼近对比 Runge 与 $|x|$、Golub--Welsch vs CC 求积 & 调用卷二·第 7 章复分析与第 12 章正交基；输出至第 3 章 CG 界与第 9 章谱方法 \\
-    第 6 章 小波多分辨、再生核与压缩感知 & Bach LTFP Ch.~7--8；BV CVX Ch.~6；Vershynin HDP Ch.~10 & Python：Daubechies-4 小波去噪、核岭回归表示定理与 ADMM $\ell_1$ 稀疏恢复相变；相干字典失效 & 调用卷二·第 10 章 Fourier 与卷五·第 17 章 FFT；输出至第 18 章高维 Lasso \\
+    第 5 章 多项式、有理逼近、样条与数值求积 & Trefethen ATAP Ch.~1--6；Saad IMLS 正交多项式 & Python：等距 vs Chebyshev vs AAA 有理逼近对比 Runge 与 $|x|$、Golub--Welsch vs CC 求积 & 调用卷二·第 7 章复分析与卷二·第 12 章正交基；输出至第 3 章 CG 界与第 9 章谱方法 \\
+    第 6 章 小波多分辨、再生核与压缩感知 & Bach LTFP Ch.~7--8；BV CVX Ch.~6；Vershynin HDP Ch.~10 & Python：Daubechies-4 小波去噪、核岭回归表示定理与 ADMM $\ell_1$ 稀疏恢复相变；相干字典失效 & 调用卷二·第 9--10 章 Fourier 与频率分解及卷五·第 17 章 FFT；输出至第 18 章高维 Lasso \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -98,13 +98,13 @@
     本卷章节 & 主要数学原著定位 & 数值镜像与反例要点 & 跨卷接口（向上调用 / 向下输出） \\
     \midrule
     第 7 章 刚性 ODE、DAE、数值 SDE 与辛几何积分器 & LL FDM Ch.~1；SS Filtering SDE 节；Chewi Sampling 离散化 & Python：刚性显/隐欧拉、开普勒 RK4 vs 辛 Verlet 漂移与 GBM EM/Milstein 收敛斜率 & 调用卷二·第 14 章 ODE 与卷四·第 8 章辛几何；输出至第 16 章 HMC 与第 17 章 SDE 生成 \\
-    第 8 章 有限差分、有限体积与双曲守恒律 & LL FDM Ch.~2--4；S\"uli FEM 守恒律 & Python：1D 无粘 Burgers 激波/稀疏波对比迎风、LF、LW 与 TVD minmod MUSCL；非守恒错激波速 & 调用卷二·第 16 章守恒律弱解；输出至第 9 章 PDE 离散与第 17 章连续性方程 \\
-    第 9 章 有限元、自适应网格、谱方法与伴随优化 & S\"uli FEM Ch.~1--4；FEniCS Book Ch.~1--2；LL FEniCS Ch.~2；Blondel--Roulet DP Ch.~10 & Python：2D P1 三角有限元（验证 $H^1/L^2$ 阶）+ 1D 热方程初值反演离散伴随与 Tikhonov；热逆时炸裂 & 调用卷二·第 16 章 Sobolev 空间与卷四·第 20 章离散外微积分；衔接第 20 章 PINN/FNO \\
-    第 10 章 高维数值积分、方差缩减、QMC 与 UQ & Owen MC Ch.~2、8--10；Owen QMC Ch.~15--16；Giles MLMC §1--3；SS Filtering Ch.~10--11；RW GPML Ch.~2 & Python：MC vs 控制变量 vs Sobol QMC vs MLMC 收敛阶 + Lorenz-63 EnKF 与粒子滤波同化；高维 IS ESS 塌缩 & 调用卷二·第 15 章随机过程；输出至第 16 章 MCMC 与第 13 章贝叶斯优化 \\
+    第 8 章 有限差分、有限体积与双曲守恒律 & LL FDM Ch.~2--4；S\"uli FEM 守恒律 & Python：1D 无粘 Burgers 激波/稀疏波对比迎风、LF、LW 与 TVD minmod MUSCL；非守恒错激波速 & 调用卷二·第 17 章守恒律弱解；输出至第 9 章 PDE 离散与第 17 章连续性方程 \\
+    第 9 章 有限元、自适应网格、谱方法与伴随优化 & S\"uli FEM Ch.~1--4；FEniCS Book Ch.~1--2；LL FEniCS Ch.~2；Blondel--Roulet DP Ch.~10 & Python：2D P1 三角有限元（验证 $H^1/L^2$ 阶）+ 1D 热方程初值反演离散伴随与 Tikhonov；热逆时炸裂 & 调用卷二·第 15--16 章 Sobolev 空间与椭圆弱解及卷四·第 20 章离散外微积分；衔接第 20 章 PINN/FNO \\
+    第 10 章 高维数值积分、方差缩减、QMC 与 UQ & Owen MC Ch.~2、8--10；Owen QMC Ch.~15--16；Giles MLMC §1--3；SS Filtering Ch.~10--11；RW GPML Ch.~2 & Python：MC vs 控制变量 vs Sobol QMC vs MLMC 收敛阶 + Lorenz-63 EnKF 与粒子滤波同化；高维 IS ESS 塌缩 & 调用卷二·第 19--21 章随机过程与滤波；输出至第 16 章 MCMC 与第 13 章贝叶斯优化 \\
     第 11 章 凸分析、Fenchel 对偶、单纯形与锥/整数规划 & BV CVX Ch.~2--5、11；Bubeck Opt Ch.~1、5；Duchi InfoStat App.~B--C & Python：原始-对偶路径跟踪 LP 内点法 + Max-Cut SDP 与 Goemans--Williamson 舍入；Slater 失效间隙 & 调用卷五·第 7--8 章网络流与近似舍入；奠基第 12--13 章优化与第 17 章 OT 对偶 \\
     第 12 章 现代一阶、二阶、分裂与在线优化引擎 & Bubeck Opt Ch.~3--4；Hazan OCO Ch.~2--3、5；Boyd ADMM §2--3；GG SGD §2、9 & Python：病态 Lasso 上 ISTA/FISTA/L-BFGS/ADMM 对比 + 单纯形镜像下降 vs OGD 遗憾；步长超 $2/L$ 发散 & 呼应卷五·第 9 章无悔学习至 CCE；输出至第 13 章非凸与第 18 章高维估计算法 \\
     第 13 章 非凸优化、鞍点博弈、黎曼流形与零阶优化 & GG SGD §2--5；Boumal Manifolds Ch.~3--4、7；Bubeck Opt §4.5、§6.3 & Python：双线性博弈同时 GD vs 外梯度法 + Stiefel 流形黎曼梯度 PCA + 扰动 GD 逃鞍；同时 GD 螺线发散 & 调用卷四·第 4 章 Riemann 几何与测地线；输出至第 18 章信息几何与第 20 章深度学习训练 \\
-    第 14 章 最优控制、多臂老虎机与强化学习数学 & LS Bandits Ch.~7、11、15、36--38；SB RL Ch.~3--4、13；Hazan OCO Ch.~6 & Python：倒立摆 LQR Riccati 闭环 + UCB1/Thompson/EXP3 遗憾 + MDP 与 Baird 死三角发散复现 & 调用卷二·第 3 章压缩映射与第 12 章在线遗憾；贯通控制、博弈与决策 \\
+    第 14 章 最优控制、多臂老虎机与强化学习数学 & LS Bandits Ch.~7、11、15、36--38；SB RL Ch.~3--4、13；Hazan OCO Ch.~6 & Python：倒立摆 LQR Riccati 闭环 + UCB1/Thompson/EXP3 遗憾 + MDP 与 Baird 死三角发散复现 & 调用卷二·第 3 章压缩映射与本卷第 12 章在线遗憾；贯通控制、博弈与决策 \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -117,10 +117,10 @@
     \toprule
     本卷章节 & 主要数学原著定位 & 数值镜像与反例要点 & 跨卷接口（向上调用 / 向下输出） \\
     \midrule
-    第 15 章 集中不等式、高维几何与随机矩阵 & Vershynin HDP Ch.~2--5；Tropp Matrix Ch.~1、3、6；Tao RMT Ch.~2 & Python：Wigner 半圆律与 Marchenko--Pastur 理论密度拟合 + JL 保距与矩阵 Bernstein 尾界；重尾无亚指数尾 & 调用卷五·第 1 章 Catalan 配对与第 4 章概率方法；奠基第 4、6、18--20 章 \\
-    第 16 章 马尔可夫链采样、扩散动力学与变分推断 & LP Mixing Ch.~1、3--5、12；Chewi Sampling Ch.~1--4；BKM VI §2--4 & Python：2D 相关/双峰分布上 MH、ULA、MALA、HMC 与平均场 CAVI 同台对比；ULA 偏差与 VI 低估方差 & 调用卷五·第 6 章谱隙 Cheeger 与第 7 章辛蛙跳；输出至第 17 章 Wasserstein 流 \\
-    第 17 章 计算最优传输、Wasserstein 几何与扩散生成模型 & PC CompOT Ch.~2--4、7；Song ScoreSDE §3--4；Lipman FM §2--4 & Python：对数域 Sinkhorn（核对 \texttt{linprog} 与去偏散度）+ 2D 重心 + CFM 流匹配与反向 OU 采样 & 调用卷四·第 7 章 $\mathrm{CD}(K,N)$ 综合曲率与第 11 章对偶；驱动第 20 章平均场流 \\
-    第 18 章 现代数理统计推断、高维估计与信息几何 & Duchi InfoStat Ch.~3、5；Bach LTFP Ch.~8；Vershynin HDP Ch.~10 & Python：高斯自然梯度 vs 欧氏梯度 + 高维 Lasso $\sqrt{s\log d/n}$ 标度 + $d=10$ James--Stein 风险 & 调用卷四·第 4 章黎曼度规与第 11 章凸共轭；衔接第 19 章极小极大下界 \\
+    第 15 章 集中不等式、高维几何与随机矩阵 & Vershynin HDP Ch.~2--5；Tropp Matrix Ch.~1、3、6；Tao RMT Ch.~2 & Python：Wigner 半圆律与 Marchenko--Pastur 理论密度拟合 + JL 保距与矩阵 Bernstein 尾界；重尾无亚指数尾 & 调用卷五·第 1 章 Catalan 配对与卷五·第 4 章概率方法；奠基第 4、6、18--20 章 \\
+    第 16 章 马尔可夫链采样、扩散动力学与变分推断 & LP Mixing Ch.~1、3--5、12；Chewi Sampling Ch.~1--4；BKM VI §2--4 & Python：2D 相关/双峰分布上 MH、ULA、MALA、HMC 与平均场 CAVI 同台对比；ULA 偏差与 VI 低估方差 & 调用卷五·第 6 章谱隙 Cheeger 与本卷第 7 章辛蛙跳；输出至第 17 章 Wasserstein 流 \\
+    第 17 章 计算最优传输、Wasserstein 几何与扩散生成模型 & PC CompOT Ch.~2--4、7；Song ScoreSDE §3--4；Lipman FM §2--4 & Python：对数域 Sinkhorn（核对 \texttt{linprog} 与去偏散度）+ 2D 重心 + CFM 流匹配与反向 OU 采样 & 调用卷四·第 7 章 $\mathrm{CD}(K,N)$ 综合曲率与本卷第 11 章对偶；驱动第 20 章平均场流 \\
+    第 18 章 现代数理统计推断、高维估计与信息几何 & Duchi InfoStat Ch.~3、5；Bach LTFP Ch.~8；Vershynin HDP Ch.~10 & Python：高斯自然梯度 vs 欧氏梯度 + 高维 Lasso $\sqrt{s\log d/n}$ 标度 + $d=10$ James--Stein 风险 & 调用卷四·第 4 章黎曼度规与本卷第 11 章凸共轭；衔接第 19 章极小极大下界 \\
     第 19 章 信息论极小极大下界与统计学习理论 & Duchi InfoStat Ch.~2、4、9；SSBD UML Ch.~6、26；Bach LTFP Ch.~4、15 & Python：高维均值估计经验风险 vs Fano 下界斜率 + Rademacher 与 PAC--Bayes 界对比；良性过拟合打破一致界 & 调用卷五·第 18 章 Shannon 熵；奠基第 20 章泛化理论反思 \\
     第 20 章 深度学习与科学机器学习的数学理论 & RYH PDLT Ch.~1--4、10；Bach LTFP Ch.~9、12；Chewi Sampling Wasserstein 流 & Python：随机特征 $p/n=1$ 双下降 + 有限宽 MLP NTK 漂移 + 纯 NumPy 1D 谱层迷你 FNO；PINN 高频谱偏置 & 综合全卷第 1 章 AD、第 6 章 RKHS、第 9 章 PDE、第 17 章 Wasserstein 流收官 \\
     \bottomrule

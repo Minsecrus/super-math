@@ -67,7 +67,7 @@ $$
   **第四步**：$\prod_i \operatorname{End}_k(V_i)$ 的中心是 $\prod_i k\cdot\mathrm{id}_{V_i} \cong k^r$，与命题 3.7 比较维数即得 (4)。 $\blacksquare$
 
 > [!WARNING] 代数闭性与特征条件都不能省
-> 定理 3.8 的两条假设各有反例。(a) **域不代数闭**：${\mathbb{R}}[{\mathbb{Z}}/3] \cong {\mathbb{R}}[x]/(x^3 - 1) \cong {\mathbb{R}} \times {\mathbb{C}}$，只有两个不可约实表示（平凡表示与旋转 $120^\circ$ 的二维表示），少于 $3$ 个共轭类；同理 ${\mathbb{Q}}[{\mathbb{Z}}/3] \cong {\mathbb{Q}} \times {\mathbb{Q}}(\sqrt{-3})$，二次域作为一个单分量出现。更深的例子是 ${\mathbb{R}}[Q_8] \cong {\mathbb{R}}^4 \times \mathbb{H}$：$Q_8 \subset \mathbb{H}^\times$ 在四元数代数 $\mathbb{H}$ 上左乘给出四维不可约实表示，其自同态代数由右乘给出，同构于可除代数 $\mathbb{H}$，在 Brauer 群 $\operatorname{Br}({\mathbb{R}}) \cong {\mathbb{Z}}/2$ 中是非平凡类（第 4.2 节）。此时 Schur 引理只给出可除代数 $\operatorname{End}_G(V)$，度量偏差的不变量是这些可除代数的 Brauer 类。(b) **特征整除 $|G|$**：由 Maschke 定理的逆命题，有限维代数 $k[G]$ 的 Jacobson 根 $J$ 非零（第 4.1 节）；$k$ 代数闭时 $k[G]/J \cong \prod_i M_{d_i}(k)$，于是 $\sum_i d_i^2 = |G| - \dim J < |G|$；例如 ${\mathbb{F}}_p[{\mathbb{Z}}/p]$ 只有平凡表示这一个不可约表示（第第 3.3.4 节 小节）。
+> 定理 3.8 的两条假设各有反例。(a) **域不代数闭**：${\mathbb{R}}[{\mathbb{Z}}/3] \cong {\mathbb{R}}[x]/(x^3 - 1) \cong {\mathbb{R}} \times {\mathbb{C}}$，只有两个不可约实表示（平凡表示与旋转 $120^\circ$ 的二维表示），少于 $3$ 个共轭类；同理 ${\mathbb{Q}}[{\mathbb{Z}}/3] \cong {\mathbb{Q}} \times {\mathbb{Q}}(\sqrt{-3})$，二次域作为一个单分量出现。更深的例子是 ${\mathbb{R}}[Q_8] \cong {\mathbb{R}}^4 \times \mathbb{H}$：$Q_8 \subset \mathbb{H}^\times$ 在四元数代数 $\mathbb{H}$ 上左乘给出四维不可约实表示，其自同态代数由右乘给出，同构于可除代数 $\mathbb{H}$，在 Brauer 群 $\operatorname{Br}({\mathbb{R}}) \cong {\mathbb{Z}}/2$ 中是非平凡类（第 4.2 节）。此时 Schur 引理只给出可除代数 $\operatorname{End}_G(V)$，度量偏差的不变量是这些可除代数的 Brauer 类。(b) **特征整除 $|G|$**：由 Maschke 定理的逆命题，有限维代数 $k[G]$ 的 Jacobson 根 $J$ 非零（第 4.1 节）；$k$ 代数闭时 $k[G]/J \cong \prod_i M_{d_i}(k)$，于是 $\sum_i d_i^2 = |G| - \dim J < |G|$；例如 ${\mathbb{F}}_p[{\mathbb{Z}}/p]$ 只有平凡表示这一个不可约表示（第 3.3.4 小节）。
 
 ### 3.1.3 特征标与正交关系
 
@@ -77,6 +77,8 @@ $$
 > $$
 > \langle \varphi, \psi \rangle_G = \frac{1}{|G|}\sum_{g \in G} \varphi(g)\overline{\psi(g)}.
 > $$
+>
+>   本卷约定 Hermite 内积对第二变元共轭线性（与卷二·第 12 章对第一变元共轭线性的约定互为共轭）。
 
 本小节其余部分取 $k = {\mathbb{C}}$。由 $\rho(g)^{|G|} = 1$ 及 $x^{|G|} - 1$ 在 ${\mathbb{C}}$ 上无重根，$\rho(g)$ 可对角化且特征值 $\varepsilon_j$ 都是单位根，于是 $\chi_V(g^{-1}) = \sum_j \varepsilon_j^{-1} = \overline{\chi_V(g)}$。由此得到：$\chi_V(1) = \dim V$，$\chi_{V \oplus W} = \chi_V + \chi_W$，$\chi_{V \otimes W} = \chi_V\chi_W$，$\chi_{V^*} = \overline{\chi_V}$；而 $\operatorname{Hom}_{\mathbb{C}}(V, W) \cong V^* \otimes W$（$G$ 作用为 $(gf)(v) = g f(g^{-1}v)$）的特征标为 $\overline{\chi_V}\,\chi_W$，其不动向量恰为 $\operatorname{Hom}_G(V, W)$。
 
@@ -223,7 +225,7 @@ $$
   对余诱导（$G$ 作用为 $(gF)(x) = F(xg)$），另一个张量–$\operatorname{Hom}$ 伴随给出 $\operatorname{Hom}_G(V, \operatorname{Hom}_{k[H]}(k[G], W)) \cong \operatorname{Hom}_H(\operatorname{Res}^G_H V, W)$。定义 $\theta\colon \operatorname{Ind}_H^G W \to \operatorname{CoInd}_H^G W$，$\theta(g \otimes w)(x) = (xg)w$（当 $xg \in H$），否则为 $0$（$x \in G$，再线性延拓）。直接验证 $\theta$ 良定、$H$-线性且 $G$-等变；$\theta$ 把 $s_i \otimes W$ 同构地映到支集在陪集 $Hs_i^{-1}$ 上的函数所成子空间，而 $G = \bigsqcup_i Hs_i^{-1}$，故 $\theta$ 为同构。 $\blacksquare$
 
 > **注 3.23（Kan 扩张的观点）**：
-  把 $G$ 视为单对象范畴 $\mathbf{B}G$，则表示就是函子 $\mathbf{B}G \to {\mathbf{Vect}}_k$，限制是沿包含 $\iota\colon \mathbf{B}H \to \mathbf{B}G$ 的预复合 $\iota^*$。卷一·第 8 章的逐点公式给出左 Kan 扩张在唯一对象处的值为余端 $\int^{\mathbf{B}H} k[\operatorname{Hom}_{\mathbf{B}G}(\iota(-), \ast)] \otimes W(-) = k[G] \otimes_{k[H]} W$，右 Kan 扩张为 $\operatorname{Hom}_{k[H]}(k[G], W)$；Frobenius 互反律正是 $\operatorname{Lan}_\iota \dashv \iota^* \dashv \operatorname{Ran}_\iota$。对有限群，同构 $\theta$ 使左、右 Kan 扩张重合；对无限指数的子群二者一般不同。
+  把 $G$ 视为单对象范畴 $\mathbf{B}G$，则表示就是函子 $\mathbf{B}G \to {\mathbf{Vect}}_k$，限制是沿包含 $\iota\colon \mathbf{B}H \to \mathbf{B}G$ 的预复合 $\iota^*$。卷一·第 8 章的逐点公式给出左 Kan 扩张在唯一对象处的值为余端 $\int^{\mathbf{B}H} k[\operatorname{Hom}_{\mathbf{B}G}(\iota(-), \ast)] \otimes W(-) = k[G] \otimes_{k[H]} W$，右 Kan 扩张为 $\operatorname{Hom}_{k[H]}(k[G], W)$；Frobenius 互反律正是 $\operatorname{Lan}_\iota \dashv \iota^* \dashv \operatorname{Ran}_\iota$。对有限群，同构 $\theta$ 使左、右 Kan 扩张重合；对无限指数的子群二者一般不同。逻辑超学说中存在量词与拉回函子的同名伴随恒等式见卷一·第 16 章。
 
 > [!IMPORTANT] 推论 3.24（特征标形式）
 > 设 $k = {\mathbb{C}}$，$\psi$ 为 $H$ 的特征标，$\chi$ 为 $G$ 的特征标，则 $\langle \operatorname{Ind}_H^G \psi, \chi \rangle_G = \langle \psi, \operatorname{Res}^G_H \chi \rangle_H$。特别地，对不可约的 $V$ 与 $W$，$V$ 在 $\operatorname{Ind}_H^G W$ 中的重数等于 $W$ 在 $\operatorname{Res}^G_H V$ 中的重数。
@@ -290,7 +292,7 @@ $$
     \end{aligned}
 $$
 
-  维数分别为 $4 = 1 + 3$、$4 = 1 + 3$、$8 = 3 + 2 + 3$。右边的分拆恰是在左边的 Young 图上添加一个方格所得的全部 Young 图，这是第第 3.3.2 节 小节分支律的特例。
+  维数分别为 $4 = 1 + 3$、$4 = 1 + 3$、$8 = 3 + 2 + 3$。右边的分拆恰是在左边的 Young 图上添加一个方格所得的全部 Young 图，这是第 3.3.2 小节分支律的特例。
 
 ## 3.3 对称群表示与模表示导引
 

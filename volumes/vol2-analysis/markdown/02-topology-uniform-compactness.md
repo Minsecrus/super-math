@@ -9,7 +9,7 @@
 
 设 $X$ 为集合，子集族 $\tau \subseteq \mathcal{P}(X)$ 构成 $X$ 上的**拓扑**，若 $\emptyset, X \in \tau$ 且 $\tau$ 对任意并与有限交封闭。开集之补为闭集；点 $x$ 的邻域系 $\mathcal{N}(x)$ 由所有包含含 $x$ 开集的子集构成。任给映射族 $\{f_i : X \to Y_i\}_{i\in I}$，使所有 $f_i$ 连续的最粗拓扑称为**初拓扑**（特别地给出子空间拓扑与乘积拓扑 $\prod_{i\in I} X_i$，其基本开集仅在*有限多个*坐标上真限制于开集）。
 
-### 2.4.1 超越序列：网与滤子收敛
+### 2.1.1 超越序列：网与滤子收敛
 
 > [!NOTE] 定义 2.1（有向集、网与滤子）
 > 1. 非空预序集 $(D, \preceq)$ 称为**有向集（directed set）**，若任意 $\alpha, \beta \in D$ 均有公共上界 $\gamma \in D$（$\alpha, \beta \preceq \gamma$）。映射 $x_\bullet : D \to X$ 称为 $X$ 中的**网（net）**。称网 $(x_\alpha)_{\alpha \in D}$ **收敛**于 $x \in X$（记 $x_\alpha \to x$），若对 $x$ 的任意邻域 $U$，存在 $\alpha_0 \in D$ 使 $\alpha \succeq \alpha_0 \Rightarrow x_\alpha \in U$。
@@ -40,7 +40,7 @@ $$
 
   常函数 $\mathbf{1} \in X$ 属于闭包 $\overline{A}$：事实上，$\mathbf{1}$ 的任意基本邻域仅约束有限点集 $F \subset [0, 1]$ 上的取值，而指示函数 $\mathbf{1}_F \in A$ 恰落入该邻域中（按有限子集包含排序的网 $(\mathbf{1}_F)_{F \subset\subset [0,1]}$ 逐点收敛于 $\mathbf{1}$）。然而**没有任何序列 $(f_n)_{n\ge 1} \subseteq A$ 能逐点收敛于 $\mathbf{1}$**。因为 $S = \bigcup_{n=1}^\infty \{t \mid f_n(t) = 1\}$ 是可数个有限集之并，必为可数集；由于 $[0, 1]$ 不可数，任取 $t_0 \in [0, 1] \setminus S$，即有 $f_n(t_0) = 0 \not\to 1$。
 
-### 2.4.2 一致空间与一致完备性
+### 2.1.2 一致空间与一致完备性
 
 度量空间让我们能说“$x$ 与 $y$ 的距离小于 $\varepsilon$”且这个 $\varepsilon$ 在全空间通用；纯拓扑空间剥离了不同点邻域大小的横向比较。André Weil 的**一致空间**保留了“全空间统一邻近尺度”而无需假定可数度量基。
 
@@ -88,7 +88,7 @@ $$
 
 **证明.** 任取 $X$ 上的超滤子 $\mathcal{U}$。对每个指标 $i \in I$，设 $\pi_i : X \to X_i$ 为坐标投影。由引理 2.5(3)，推出族 $(\pi_i)_*(\mathcal{U})$ 是 $X_i$ 上的超滤子。因为 $X_i$ 紧致，由命题 2.6(iii) 存在极限点 $x_i \in X_i$ 使 $(\pi_i)_*(\mathcal{U}) \to x_i$（对任意 $I$ 同步选取 $x_i$ 用到选择公理）。令 $x = (x_i)_{i\in I} \in X$。对 $x$ 的任意乘积基本开邻域 $W = \bigcap_{k=1}^m \pi_{i_k}^{-1}(U_{i_k})$（其中 $U_{i_k} \in \mathcal{N}(x_{i_k})$），因 $(\pi_{i_k})_*(\mathcal{U}) \to x_{i_k}$ 故 $\pi_{i_k}^{-1}(U_{i_k}) \in \mathcal{U}$；滤子对有限交封闭，立得 $W \in \mathcal{U}$。因此 $\mathcal{U} \to x$。再由命题 2.6(iii) 知 $X$ 紧致。 $\blacksquare$
 
-### 2.4.3 局部紧空间的紧化：从一点紧化到 Stone–Čech 紧化
+### 2.2.1 局部紧空间的紧化：从一点紧化到 Stone–Čech 紧化
 
 > [!NOTE] 定义 2.8（紧化、Alexandroff 一点紧化与 Stone–Čech 紧化）
 > 空间 $X$ 的一个**紧化**是一个紧致 Hausdorff 空间 $Y$ 连同稠密拓扑嵌入 $\iota : X \hookrightarrow Y$。
@@ -112,7 +112,7 @@ flowchart LR
 
 本节建立分析学中的三个核心结构定理，分别刻画完备空间的拓扑稠密性、函数族的相对紧性以及函数代数的逼近完备性。
 
-### 2.4.4 Baire 纲定理与“典型连续函数处处不可微”
+### 2.3.1 Baire 纲定理与“典型连续函数处处不可微”
 
 称拓扑空间 $X$ 中的子集 $E$ 为**无处稠密（nowhere dense）**，若其闭包无内点（$\operatorname{int}(\overline{E}) = \emptyset$）；可数个无处稠密集之并称为**第一纲集（meager / 贫集）**，其补集（必包含可数个稠密开集之交）称为**残差集（residual / 泛型集）**。
 
@@ -131,7 +131,7 @@ $$
 > 1. **间断点集的拓扑限制**：对任意函数 $f : \mathbb{R} \to \mathbb{R}$，其连续点集必为 $G_\delta$ 集（$\bigcap_{m=1}^\infty \{x \mid \operatorname{osc}_f(x) < 1/m\}$）。因 $\mathbb{Q}$ 是可数个单点闭无处稠密集之并（第一纲集），若 $\mathbb{Q}$ 为 $G_\delta$ 集，则 $\mathbb{Q} \cap (\mathbb{R} \setminus \mathbb{Q}) = \emptyset$ 将是两个稠密 $G_\delta$ 集之交，这与 Baire 纲定理矛盾。因此**不存在在 $\mathbb{Q}$ 上连续而在 $\mathbb{R}\setminus\mathbb{Q}$ 上间断的函数**（与第 1 章 Thomae 函数形成对照）。
 > 2. **Banach–Mazurkiewicz 定理**：在配备一致范数 $\|f\|_\infty = \sup_{x\in[0,1]}|f(x)|$ 的完备空间 $C([0,1])$ 中，**处处不可微函数包含一个稠密 $G_\delta$ 子集（因而是残差集）**。证明思路：记 $E_n = \{f \in C([0,1]) \mid \exists x \in [0, 1],\, \forall y \in [0, 1],\, |f(y)-f(x)| \le n|y-x|\}$。利用 $[0,1]$ 的紧致性易验证每个 $E_n$ 是闭集；且对任意 $f \in C([0,1])$ 与 $\varepsilon > 0$，先用分段线性函数 $p$ 在 $\varepsilon/2$ 内逼近 $f$，再叠加振幅不超过 $\varepsilon/2$、各段斜率绝对值严格大于 $n + \|p'\|_\infty$ 的高频锯齿波 $s$，即得 $g = p + s \notin E_n$ 且 $\|g - f\|_\infty < \varepsilon$，故 $E_n$ 无处稠密。由 Baire 纲定理，$\bigcap_{n=1}^\infty (C([0,1]) \setminus E_n)$ 是稠密 $G_\delta$ 集，其中每个函数在 $[0,1]$ 上处处不可微——因而在 Baire 纲意义下，处处不可微函数是连续函数空间的典型情形。
 
-### 2.4.5 Arzelà–Ascoli 紧致性判准
+### 2.3.2 Arzelà–Ascoli 紧致性判准
 
 在有限维 $\mathbb{R}^d$ 中，“闭且有界 $\Leftrightarrow$ 紧致”（Heine–Borel）。但在无穷维空间 $C([0,1])$ 中，单位闭球虽闭且有界却非紧致（例如高频振荡族 $\sin(nx)$ 无收敛子列）。要在函数空间中恢复相对紧性，必须排除高频无限振荡，这正是**等度连续性**的作用。
 
@@ -156,7 +156,7 @@ $$
 
   因 $C(K, \mathbb{R})$ 完备，$(h_k)$ 一致收敛，故 $\mathcal{F}$ 相对紧。 $\blacksquare$
 
-### 2.4.6 Stone–Weierstrass 逼近定理
+### 2.3.3 Stone–Weierstrass 逼近定理
 
 Weierstrass 最初用热核卷积证明了多项式在 $C([a,b])$ 中稠密；Marshall Stone 指出其本质依赖于代数与序结构，从而将其推广到任意紧致 Hausdorff 空间。
 

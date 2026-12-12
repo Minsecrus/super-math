@@ -25,7 +25,7 @@
   \widehat{a}_k := A(\omega^k) = \sum_{j=0}^{n-1} a_j \omega^{jk},
   \qquad k = 0, 1, \dots, n-1.
 \end{equation}
-进一步，定义 $a,b\in R^n$ 的\term{循环卷积} $c = a \star_n b\in R^n$ 为商环 $R[X]/(X^n-1)$ 中的乘积系数：
+（注：本节按多项式求值惯例取正指数 $\omega^{+jk}$，与卷六·第~6 章复数 FFT 的负指数 $\omega_N^{-kn}$ 互为共轭。）进一步，定义 $a,b\in R^n$ 的\term{循环卷积} $c = a \star_n b\in R^n$ 为商环 $R[X]/(X^n-1)$ 中的乘积系数：
 \[
   c_m := \sum_{\substack{0\le i,j<n \\ i+j\equiv m\pmod n}} a_i b_j,
   \qquad m = 0, 1, \dots, n-1.
@@ -549,7 +549,7 @@ Factor big: [1000000007, 1000000009]
 \begin{enumerate}
   \item \textbf{代数与组合接口}：有限域乘法群的循环性（卷三·第~7 章）与 CRT 环分解是 NTT、Tonelli--Shanks、Miller--Rabin 和 Pohlig--Hellman 的共同根基；将本章的 $O(n\log n)$ NTT 替换第~1 章形式幂级数牛顿求逆中的朴素乘法，即可把多项式求逆、对数与指数全部提速至 $O(n\log n)$。
   \item \textbf{密码与零知识接口}：第~18 章 Reed--Solomon 码的快速多点求值与插值直接复用 NTT；第~19 章 Schnorr 协议与 KZG 承诺要求离散对数与双线性配对困难（须规避 Pohlig--Hellman 攻击而选用大素数阶群），且 QAP 商多项式除法与 FRI 折叠均以 $2$-幂子群上的 NTT 为核心引擎；第~20 章 Ring-LWE 与全同态加密的环乘法核心正是命题~\ref{prop:ch17-negacyclic} 的负包裹卷积 $\Z_q[X]/(X^n+1)$。
-  \item \textbf{数值计算对照}：卷六·第~6 章中的连续与离散复 Fourier 变换采用同一 Cooley--Tukey 蝶形拓扑，但须处理非均匀采样误差与浮点条件数；有限域 NTT 则以数论同余彻底消除了舍入漂移。
+  \item \textbf{数值计算对照}：卷六·第~6 章中的连续与离散复 Fourier 变换采用同一 Cooley--Tukey 蝶形拓扑（正变换指数分别为本节正号 $\omega^{+jk}$ 与该卷负号 $\omega_N^{-kn}$，互为共轭），但须处理非均匀采样误差与浮点条件数；有限域 NTT 则以数论同余彻底消除了舍入漂移。
 \end{enumerate}
 \end{masterbox}
 

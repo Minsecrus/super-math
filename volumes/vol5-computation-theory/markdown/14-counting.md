@@ -40,10 +40,9 @@
 > 对任意含幺交换环 $R$ 上的 $n\times n$ 矩阵 $A=(a_{ij})$，成立
 >
 > $$
->
->   \operatorname{perm}(A)
+> \operatorname{perm}(A)
 >   = \sum_{S\subseteq [n]} (-1)^{n-|S|}
->     \prod_{i=1}^{n}\Bigl(\sum_{j\in S} a_{ij}\Bigr).
+>     \prod_{i=1}^{n}\Bigl(\sum_{j\in S} a_{ij}\Bigr). \tag{14.1}
 > $$
 >
 > 按 Gray 码顺序遍历全部非空子集 $S\subseteq [n]$，可用 $O(n 2^n)$ 次环上加乘法精确计算 $\operatorname{perm}(A)$。
@@ -55,7 +54,7 @@ $$
   = \sum_{f:[n]\to S} \prod_{i=1}^{n} a_{i,f(i)}.
 $$
 
-代入 (定理 14.3) 右端并交换求和顺序，对任意函数 $f:[n]\to [n]$ 记其像集为 $T:=\mathrm{im}(f)\subseteq [n]$。则单项式 $\prod_{i=1}^n a_{i,f(i)}$ 的总系数为
+代入 (14.1) 右端并交换求和顺序，对任意函数 $f:[n]\to [n]$ 记其像集为 $T:=\mathrm{im}(f)\subseteq [n]$。则单项式 $\prod_{i=1}^n a_{i,f(i)}$ 的总系数为
 
 $$
 \sum_{T\subseteq S\subseteq [n]} (-1)^{n-|S|}
@@ -81,13 +80,12 @@ $$
 - **异或（XOR）耦合部件**：对子句中每个文字出现，用异或部件将对应变量轨道的外边 $(u,u')$ 与子句部件的外边 $(v,v')$ 耦合。该部件由 $4$ 个内部顶点构成，加权邻接矩阵为
 
 $$
-
-    W = \begin{pmatrix}
+W = \begin{pmatrix}
       0 & 1 & -1 & -1 \\
       1 & -1 & 1 & 1 \\
       0 & 1 & 1 & 2 \\
       0 & 1 & 3 & 0
-    \end{pmatrix},
+    \end{pmatrix}, \tag{14.2}
 $$
 
   其中路径 $u\to 1\rightsquigarrow 4\to u'$ 对应原边 $(u,u')$，路径 $v\to 4\rightsquigarrow 1\to v'$ 对应原边 $(v,v')$。直接核验 $W$ 的 $6$ 个关键子式积和式（记 $W_{-I,-J}$ 为删去行集 $I$ 与列集 $J$ 后的子阵）：
@@ -120,7 +118,7 @@ $$
 1. **二分图完美匹配**：判定是否存在完美匹配可在 $O(|E|\sqrt{|V|})$ 时间内解决（$\in\mathsf{P}$），但由定理 14.4，计算完美匹配数 $\operatorname{perm}(A)$ 是 $\sharpP$-完全的。以去对角全一阵 $A=J_n-I_n$ 为例，其积和式恰为第 1 章中的错排数 $D_n=n!\sum_{k=0}^n(-1)^k/k!$，而其行列式却可闭式写成 $\det(J_n-I_n)=(-1)^{n-1}(n-1)$，增长阶与计算难度天差地别。
 2. **2-可满足性**：判定 2CNF 公式可满足性仅需在蕴涵图中求强连通分量（线性时间，$\in\mathsf{P}$）；但 $\mathsf{\#2SAT}$ 乃至单调 $\mathsf{\#2SAT}$（等价于计算一般无向图的独立集个数）均是 $\sharpP$-完全的。
 
-若仅知 $\sharpP$ 包含 $\mathsf{NP}$，仍不足以判断计数能力与多项式层级 $\mathsf{PH}=\bigcup_{c\ge 1}\Sigma_c^p$（见第 13 章）的强弱关系。Toda 定理表明，计数能力出人意料地覆盖了任意常深度交替量词。证明的核心桥梁是奇偶计数类 $\oplus\mathsf{P}$ 与随机唯一化技术。
+若仅知 $\sharpP$ 包含 $\mathsf{NP}$，仍不足以判断计数能力与多项式层级 $\mathsf{PH}=\bigcup_{c\ge 1}\Sigma_c^p$（见第 12 章）的强弱关系。Toda 定理表明，计数能力出人意料地覆盖了任意常深度交替量词。证明的核心桥梁是奇偶计数类 $\oplus\mathsf{P}$ 与随机唯一化技术。
 
 > [!NOTE] 定义 14.6（奇偶类 $\oplus\mathsf{P}$ 与奇偶量词）
 > 语言 $L$ 属于**$\oplus\mathsf{P}$**（Parity-$\mathsf{P}$），若存在非确定性多项式时间图灵机 $M$，使 $x\in L$ 当且仅当 $M(x)$ 的接受路径数为奇数。对布尔公式 $\phi(x)$（$x\in\{0,1\}^n$），定义**奇偶量词** $\bigoplus_{x}\phi(x)$ 为真当且仅当 $\#\phi$ 为奇数；相应完全问题记为 $\oplus\mathsf{SAT}$。
@@ -147,9 +145,8 @@ $$
 > 设 $\mathcal{H}_{n,k}$ 为从 $\{0,1\}^n$ 到 $\{0,1\}^k$ 的两两独立哈希函数族（例如 $\mathbb{F}_2$ 上仿射映射 $h_{A,b}(x)=Ax+b$，$A\in\mathbb{F}_2^{k\times n}, b\in\mathbb{F}_2^k$）。对任意非空子集 $S\subseteq\{0,1\}^n$，若 $k\in\{2,\dots,n+1\}$ 满足 $2^{k-2}\le |S|\le 2^{k-1}$，则
 >
 > $$
->
->   \mathbb{P}_{h\sim\mathcal{H}_{n,k}}\!\Bigl[\bigl|\{x\in S : h(x)=0^k\}\bigr|=1\Bigr]
->   \ge \frac{3}{16} > \frac{1}{8}.
+> \mathbb{P}_{h\sim\mathcal{H}_{n,k}}\!\Bigl[\bigl|\{x\in S : h(x)=0^k\}\bigr|=1\Bigr]
+>   \ge \frac{3}{16} > \frac{1}{8}. \tag{14.3}
 > $$
 
 **证明.** 记 $p:=2^{-k}$，对每个 $x\in S$ 令示性事件 $E_x:=\{h(x)=0^k\}$，记 $N:=\sum_{x\in S}\mathbf{1}_{E_x}$。由两两独立性，对一切 $x\in S$ 有 $\mathbb{P}(E_x)=p$，对一切 $x\neq x'$ 有 $\mathbb{P}(E_x\cap E_{x'})=p^2$。由 Bonferroni 容斥下界与并集上界，
@@ -206,8 +203,7 @@ $$
 *第二步：Toda 多项式模幂放大与去随机化*。考察整系数正系数多项式
 
 $$
-
-  P(y) := 3y^4 + 4y^3.
+P(y) := 3y^4 + 4y^3. \tag{14.4}
 $$
 
 直接因式分解立得 $P(y)=y^3(3y+4)$ 与
@@ -298,8 +294,7 @@ $$
 *方向二：几乎均匀采样 $\implies$ 近似计数*。给定 FPAUS $\mathcal{S}$ 与目标相对误差 $\varepsilon\in(0,1)$。若 $W(x)=\emptyset$ 则返回 $0$；否则沿自归约树向下构造一条“重分支”链 $x=x^{(0)}, x^{(1)},\dots,x^{(m)}$，使终叶 $|W(x^{(m)})|=1$。记 $p_t := |W(x^{(t+1)})|/|W(x^{(t)})|$，由望远镜恒等式立得
 
 $$
-
-  |W(x)| = \prod_{t=0}^{m-1} \frac{|W(x^{(t)})|}{|W(x^{(t+1)})|} = \prod_{t=0}^{m-1} p_t^{-1}.
+|W(x)| = \prod_{t=0}^{m-1} \frac{|W(x^{(t)})|}{|W(x^{(t+1)})|} = \prod_{t=0}^{m-1} p_t^{-1}. \tag{14.5}
 $$
 
 关键难点在于：若某步选入极小分支（$p_t\ll 1$），用随机采样估计 $p_t$ 的相对方差将爆炸。为此在每层 $t$ 调用精度 $\eta:=\frac{\varepsilon}{16m}$ 的 $\mathcal{S}(x^{(t)}, \eta)$ 独立抽取 $N$ 个样本，统计落入左支 $W(x^{(t)}_0)$ 与右支 $W(x^{(t)}_1)$ 的频率 $\widehat{p}_{t,0}, \widehat{p}_{t,1}$，并*主动选择频率较大者*作为下一节点 $x^{(t+1)}$！既然 $p_{t,0}+p_{t,1}=1$，较大分支的真实比例必有 $p_t \ge \tfrac12 - O(\varepsilon/m) \ge \tfrac13$。取 $N=\lceil 200\,m^2\varepsilon^{-2}\ln(8m)\rceil=\operatorname{poly}(m,1/\varepsilon)$，由 Hoeffding/Chernoff 界，每层经验频率 $\widehat{p}_t$ 以至少 $1-\frac{1}{4m}$ 的概率满足 $|\widehat{p}_t - p_t|\le \frac{\varepsilon}{8m} p_t$（扣除分布偏差 $\eta$ 后仍有 $(1-\frac{\varepsilon}{4m})p_t\le\widehat{p}_t\le (1+\frac{\varepsilon}{4m})p_t$）。由并集界，全部 $m$ 层同时成功的概率 $\ge \frac{3}{4}$，此时
@@ -376,8 +371,7 @@ $$
 > 设 $\mathbb{F}$ 为域，$P\in\mathbb{F}[x_1,\dots,x_n]$ 为总次数至多 $d$ 的非零多项式，$S\subseteq\mathbb{F}$ 为任意有限子集。若 $r_1,\dots,r_n$ 独立均匀地取自 $S$，则
 >
 > $$
->
->   \mathbb{P}\bigl[P(r_1,\dots,r_n)=0\bigr] \le \frac{d}{|S|}.
+> \mathbb{P}\bigl[P(r_1,\dots,r_n)=0\bigr] \le \frac{d}{|S|}. \tag{14.6}
 > $$
 
 **证明.** 对变元个数 $n$ 归纳。当 $n=1$ 时，域上次数 $\le d$ 的非零一元多项式至多有 $d$ 个根，故 $\mathbb{P}[P(r_1)=0]\le d/|S|$。
@@ -450,7 +444,7 @@ $$
 > 3. 当 $\mathrm{char}(\mathbb{F})=2$ 时，$-1=1$ 使符号因子消失，故 $\operatorname{perm}_n=\det_n\in\mathsf{VP}_{\mathbb{F}_2}$。
 
 **证明.** （1）对 $\det\in\mathsf{VP}_{\mathbb{F}}$，尽管经典高斯消元使用除法，但可利用闭步道（clow sequence）动态规划或 Samuelson–Berkowitz 特征多项式展开构造规模 $O(n^4)$ 的无除法算术电路（亦可由 Strassen 消除法定理：对任意总次数 $d$、规模 $s$ 的带除法电路，在非零常数点处作截断至 $d$ 次的牛顿幂级数展开，可将所有除法消去，规模增至 $O(d^2 s)$）。
-（2）为证 $\operatorname{perm}\in\mathsf{VNP}_{\mathbb{F}}$，既可取 $t(n)=n$ 借助 Ryser 公式 (定理 14.3)，记 $w=(w_1,\dots,w_n)\in\{0,1\}^n$ 为列子集 $S$ 的示性向量，直接写出
+（2）为证 $\operatorname{perm}\in\mathsf{VNP}_{\mathbb{F}}$，既可取 $t(n)=n$ 借助 Ryser 公式 (14.1)，记 $w=(w_1,\dots,w_n)\in\{0,1\}^n$ 为列子集 $S$ 的示性向量，直接写出
 
 $$
 \operatorname{perm}_n(X)
@@ -486,7 +480,7 @@ flowchart LR
 本节以零外部依赖的 Rust 2021 实现定理 14.3 的 $O(n 2^n)$ Gray 码 Ryser 积和式引擎，并在同一程序中完成三项交叉核验：
 
 1. 与 $O(n!)$ 全排列展开在 $n\le 7$ 的随机小矩阵上逐项比对，随后快速计算 $n=1,\dots,12$ 阶错排矩阵 $J_n-I_n$ 的积和式 $D_n$；
-2. 精确检验定理 14.4 中 $4\times 4$ 异或部件矩阵 $W$（见 (定理 14.4)）的全部 $6$ 个关键子式积和式，确认非合法配置精确抵消为 $0$ 而单边通过恰好贡献因子 $4$；
+2. 精确检验定理 14.4 中 $4\times 4$ 异或部件矩阵 $W$（见 (14.2)）的全部 $6$ 个关键子式积和式，确认非合法配置精确抵消为 $0$ 而单边通过恰好贡献因子 $4$；
 3. 演示 $n=6$ 阶去对角零一矩阵上 $\operatorname{perm}$ 与 $\det$ 的悬殊数值分叉。
 
 ### Rust Gray 码 Ryser 积和式与 Valiant 异或部件检验
@@ -611,7 +605,7 @@ XOR only_e1=4 only_e2=4
 3-reg 6x6 circulant perm=20
 ```
 
-Gray 码更新使 $n=12$ 阶错排矩阵只需 $2^{12}-1=4095$ 步便精确算出 $D_{12}=176\,214\,841$（而暴力展开需考察 $12!=479\,001\,600$ 个置换）。更重要的是，对矩阵 (定理 14.4) 的 $6$ 组子式检验直观证实了 Valiant 异或部件的抵消魔力：不选边、双选边与两条跨接伪路径的积和式皆精确为 $0$，而仅选单边时恰好给出权重 $4$。至于行权为 $3$ 的 $6\times 6$ 循环零一阵（每行在 $j\equiv i, i+1, i+2\pmod 6$ 处取 $1$），其完美匹配数为 $20$，而容易验证其行列式恰为 $0$（第 $1,4$ 行与第 $2,5$ 行和相等），再次凸显行列式与积和式在零一矩阵上的本质分歧。
+Gray 码更新使 $n=12$ 阶错排矩阵只需 $2^{12}-1=4095$ 步便精确算出 $D_{12}=176\,214\,841$（而暴力展开需考察 $12!=479\,001\,600$ 个置换）。更重要的是，对矩阵 (14.2) 的 $6$ 组子式检验直观证实了 Valiant 异或部件的抵消魔力：不选边、双选边与两条跨接伪路径的积和式皆精确为 $0$，而仅选单边时恰好给出权重 $4$。至于行权为 $3$ 的 $6\times 6$ 循环零一阵（每行在 $j\equiv i, i+1, i+2\pmod 6$ 处取 $1$），其完美匹配数为 $20$，而容易验证其行列式恰为 $0$（第 $1,4$ 行与第 $2,5$ 行和相等），再次凸显行列式与积和式在零一矩阵上的本质分歧。
 
 > [!NOTE] 多维视角与跨卷贯通：容斥、抽样与代数恒等
 > 1. **与组合反演和谱图论的贯通**：Ryser 公式是第 1 章布尔格 Möbius 反演在矩阵上的直接化身；而 $\operatorname{perm}$ 的随机近似计数（非负矩阵积和式的 Jerrum–Sinclair–Vigoda FPRAS）依赖第 6 章的图谱导率与卷六·第 16 章的马尔可夫链快速混合技术，经定理 14.11 将几乎均匀匹配采样转化为多项式近似计数。
@@ -623,5 +617,5 @@ Gray 码更新使 $n=12$ 阶错排矩阵只需 $2^{12}-1=4095$ 步便精确算�
 2. **14.2** **[基础]**  证明分块对角矩阵满足 $\operatorname{perm}(\mathrm{diag}(A,B))=\operatorname{perm}(A)\operatorname{perm}(B)$，且交换两行或两列不改变 $\operatorname{perm}(A)$；给出反例说明“将某行的常数倍加到另一行”会破坏 $\operatorname{perm}(A)$，从而解释为何高斯消元不能用于求积和式。
 3. **14.3** **[进阶]**  详细验证 Toda 多项式 $P(y)=3y^4+4y^3$ 满足模幂平方放大性质；进而构造一个*三次*整系数多项式 $Q(y)$ 使其同样满足 $y\equiv 0\pmod{2^k}\Rightarrow Q(y)\equiv 0\pmod{2^{2k}}$ 与 $y\equiv -1\pmod{2^k}\Rightarrow Q(y)\equiv -1\pmod{2^{2k}}$，并解释在定理 14.8 的布尔公式计数构造中为何选用四次式 $P(y)$ 而非三次式 $Q(y)$。
 4. **14.4** **[进阶]**  证明若自归约问题配备精确计数预言机，则可在期望多项式时间内实现*严格均匀*采样（需明确给出仅用均匀随机比特精确模拟任意有理概率 $a/b$ 的拒绝抽样方案及期望比特数）；结合例 14.13 检验公式 $(x\lor y)\land(\neg x\lor z)\land y$。
-5. **14.5** **[挑战]**  证明 Schwartz–Zippel 上界 (引理 14.15) 是紧的（对任意 $d\le |S|$ 构造非零多项式使等号成立）；并证明若域 $\mathbb{F}_q$ 上多元多项式 $P\in\mathbb{F}_q[x_1,\dots,x_n]$ 在每个变元上的单独次数皆严格小于 $q$ 且在 $\mathbb{F}_q^n$ 上处处取值为 $0$，则 $P$ 必为形式零多项式。
+5. **14.5** **[挑战]**  证明 Schwartz–Zippel 上界 (14.6) 是紧的（对任意 $d\le |S|$ 构造非零多项式使等号成立）；并证明若域 $\mathbb{F}_q$ 上多元多项式 $P\in\mathbb{F}_q[x_1,\dots,x_n]$ 在每个变元上的单独次数皆严格小于 $q$ 且在 $\mathbb{F}_q^n$ 上处处取值为 $0$，则 $P$ 必为形式零多项式。
 6. **14.6** **[编程]**  编写自包含 Python 程序，固定随机种子完成两项实验：（a）在有限域 $\mathbb{F}_p$（$p=1009$）上构造一般无向图的 Tutte 矩阵并经模 $p$ 高斯消元判定完美匹配（验证 Petersen 图存在完美匹配、无完美匹配的星型/二部失衡图 $K_{2,4}$ 行列式恒零），同时在 $\mathbb{F}_5$ 上枚举验证 $K_{2,2}$ 的精确漏检率 $29/125$；（b）实现定理 14.12 的 Karp–Luby–Madras DNF 近似计数算法，在一个 $12$ 变量、$8$ 子句的显式 DNF 公式上与暴力精确计数对比样本量 $N\in\{200,1000,5000\}$ 下的相对误差收敛性。

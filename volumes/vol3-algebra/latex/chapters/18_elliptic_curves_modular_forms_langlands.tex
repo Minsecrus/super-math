@@ -118,7 +118,7 @@ $x_1 = x_2$、$y_1 = -y_2$ 时和为 $O$。
 
 当 $\Char k = p > 0$ 时，$E[p^r]$ 或者为 $0$（\textbf{超奇异}，supersingular），或者同构于 $\Z/p^r$（\textbf{寻常}，ordinary）。两个简单例子：对 $\Char k \ne 2$ 与 $y^2 = (x - e_1)(x - e_2)(x - e_3)$，$E[2] = \{O, (e_1, 0), (e_2, 0), (e_3, 0)\}$，因为 $2P = O$ 当且仅当 $P$ 处切线竖直；$3P = O$ 当且仅当 $P$ 处切线与 $E$ 的第三个交点是 $P$ 本身，即 $P$ 是拐点，故当 $\Char k \ne 3$ 时 $E[3]$ 由 $E$ 的 $9$ 个拐点组成（$\Char k = 3$ 时拐点只有 $1$ 个或 $3$ 个，与上面的 $E[p^r]$ 结构一致）。
 
-\subsection{\texorpdfstring{有理点：Nagell--Lutz、Mordell--Weil 与模 $p$ 约化}{有理点：Nagell--Lutz、Mordell--Weil 与模 p 约化}}\label{sec:ch18-rational-points}
+\subsection{\texorpdfstring{有理点：Nagell--Lutz、Mordell--Weil 与模 $p$ 约化}{有理点：Nagell--Lutz、Mordell--Weil 与模 p 约化}}\label{subsec:ch18-rational-points}
 
 \begin{theorem}[Nagell--Lutz]\label{thm:ch18-nagell-lutz}
   \idxtarget{idx:ch18-nagell-lutz}设 $E\colon y^2 = f(x) = x^3 + ax + b$，$a, b \in \Z$，$D = 4a^3 + 27b^2 \ne 0$，$P = (x, y) \in E(\Q)$。
@@ -462,7 +462,7 @@ $-I$ 平凡作用。令 $S = \bigl(\begin{smallmatrix} 0 & -1\\ 1 & 0\end{smallm
 \end{theorem}
 
 \begin{proof}[证明要点]
-  $p$ 处好约化，且约化映射在阶与 $p$ 互素的挠点上单射（第~\ref{sec:ch18-rational-points} 小节；同样的论证对 $\Q$ 的有限扩张适用），两边点数都是 $\ell^{2n}$，故 $E[\ell^n] \to \tilde E[\ell^n]$ 是双射。约化与 Galois 作用相容，而 $p$ 处的惯性群在剩余域上作用平凡，故它在 $E[\ell^n]$ 上平凡，即非分歧；$\Frob_p$ 的作用对应于 $\tilde E$ 的 Frobenius 自同态 $\varphi$。于是 $\det\rho(\Frob_p) = \det(\varphi \mid T_\ell) = \deg\varphi = p$，$\det(1 - \varphi \mid T_\ell) = \deg(1 - \varphi) = \#\tilde E(\F_p)$（定理~\ref{thm:ch18-hasse} 的证明）。对 $2 \times 2$ 矩阵，$\det(1 - A) = 1 - \Tr A + \det A$，故 $\Tr\varphi = p + 1 - \#\tilde E(\F_p) = a_p$。
+  $p$ 处好约化，且约化映射在阶与 $p$ 互素的挠点上单射（第~\ref{subsec:ch18-rational-points} 小节；同样的论证对 $\Q$ 的有限扩张适用），两边点数都是 $\ell^{2n}$，故 $E[\ell^n] \to \tilde E[\ell^n]$ 是双射。约化与 Galois 作用相容，而 $p$ 处的惯性群在剩余域上作用平凡，故它在 $E[\ell^n]$ 上平凡，即非分歧；$\Frob_p$ 的作用对应于 $\tilde E$ 的 Frobenius 自同态 $\varphi$。于是 $\det\rho(\Frob_p) = \det(\varphi \mid T_\ell) = \deg\varphi = p$，$\det(1 - \varphi \mid T_\ell) = \deg(1 - \varphi) = \#\tilde E(\F_p)$（定理~\ref{thm:ch18-hasse} 的证明）。对 $2 \times 2$ 矩阵，$\det(1 - A) = 1 - \Tr A + \det A$，故 $\Tr\varphi = p + 1 - \#\tilde E(\F_p) = a_p$。
 \end{proof}
 
 反过来，Néron--Ogg--Shafarevich 判别法断言：$E$ 在 $p$ 处有好约化当且仅当 $\rho_{E,\ell}$（$\ell \ne p$）在 $p$ 处非分歧。在坏素数处，以惯性不变量 $V_\ell(E)^{I_p}$ 代替 $V_\ell(E)$，$\det(1 - \Frob_p\, p^{-s} \mid V_\ell(E)^{I_p})^{-1}$ 恰好给出定义~\ref{def:ch18-l-function} 中的坏 Euler 因子，所以 $L(E, s)$ 是 Galois 表示 $V_\ell(E)$ 的 $L$-函数。对无复乘的 $E/\Q$，Serre 证明了 $\rho_{E,\ell}$ 对几乎所有 $\ell$ 是满射；把 $a_p = 2\sqrt p\cos\theta_p$ 中的角 $\theta_p \in [0, \pi]$ 看作随 $p$ 变化的量，Sato--Tate 定理断言其分布密度为 $\frac2\pi\sin^2\theta$。

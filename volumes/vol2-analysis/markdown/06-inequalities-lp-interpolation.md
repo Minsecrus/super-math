@@ -23,7 +23,7 @@ $$
 
 要使 $\|f * g\|_{L^r} \le C \|f\|_{L^p}\|g\|_{L^q}$ 在一切尺度下成立，必须令左右幂次相等：$-d - d/r = -d/p - d/q$，即**唯一确定 Young 卷积临界指数 $\frac{1}{p} + \frac{1}{q} = 1 + \frac{1}{r}$**（同样地，第 15 章也可由 $\|\nabla f_\lambda\|_{L^p} = \lambda^{1 - d/p}\|\nabla f\|_{L^p}$ 直接读出 Sobolev 临界指数 $\frac{1}{p^*} = \frac{1}{p} - \frac{1}{d}$）。
 
-### 6.4.1 Jensen、Young、Hölder 与 Minkowski 积分不等式
+### 6.1.1 Jensen、Young、Hölder 与 Minkowski 积分不等式
 
 > [!IMPORTANT] 定理 6.1（Jensen 不等式与 Young 乘积不等式）
 > 1. **（Jensen 不等式）** 设 $(X, \mathcal{F}, \mu)$ 为概率空间（$\mu(X)=1$），$f \in L^1(\mu)$ 为实值函数，$\Phi : \mathbb{R} \to \mathbb{R}$ 为凸函数。则
@@ -96,7 +96,7 @@ $$
 
   约去 $\|h\|_p^{p-1}$ 即证。 $\blacksquare$
 
-### 6.4.2 Young 卷积不等式：完整三因子 Hölder 证明
+### 6.1.2 Young 卷积不等式：完整三因子 Hölder 证明
 
 与逐点乘积（降低可积指数）恰相反，**卷积具有平滑作用并能提升可积指数**。
 
@@ -166,7 +166,7 @@ $$
   
   
   
-**表：三类典型测度空间上 $L^p$ 空间的包含关系（$1 \le p < q \le \infty$）**
+**表 6.1：三类典型测度空间上 $L^p$ 空间的包含关系（$1 \le p < q \le \infty$）**
 
   
   
@@ -178,7 +178,7 @@ $$
 
   
 
-### 6.4.3 Riesz–Fischer 完备性定理与稠密子空间
+### 6.2.1 Riesz–Fischer 完备性定理与稠密子空间
 
 正是下面这条定理彻底弥补了 Riemann 积分空间不完备的历史缺口。
 
@@ -209,7 +209,7 @@ $$
 > [!IMPORTANT] 命题 6.6（$L^p$ 的稠密子空间与可分性）
 > 对 $1 \le p < \infty$：(1) 有限测度支集上的简单函数在 $L^p(X, \mu)$ 中稠密；(2) 在欧氏空间 $\mathbb{R}^d$ 上，紧支连续函数空间 $C_c(\mathbb{R}^d)$ 与紧支光滑函数空间 $C_c^\infty(\mathbb{R}^d)$（借由标准磨光子 $\eta_\varepsilon * f \to f$）均在 $L^p(\mathbb{R}^d)$ 中稠密，且 $L^p(\mathbb{R}^d)$ 是**可分 Banach 空间**；(3) 反观端点 $L^\infty(\mathbb{R}^d)$ 既不含稠密连续子空间，也**不可分**（见习题 6.4）。
 
-### 6.4.4 对偶空间 $(L^p)^* \cong L^{p'}$ 与非自反性
+### 6.2.2 对偶空间 $(L^p)^* \cong L^{p'}$ 与非自反性
 
 由 Hölder 不等式，每个 $g \in L^{p'}(X, \mu)$ 通过配对 $\Lambda_g(f) \coloneqq \int_X f g\,\mathrm{d}\mu$ 诱导出 $L^p(X, \mu)$ 上范数不超过 $\|g\|_{p'}$ 的有界线性泛函。利用 Radon–Nikodym 定理可以证明：当 $1 \le p < \infty$ 且测度空间 $\sigma$-有限时，这就是全部连续线性泛函。
 
@@ -230,7 +230,7 @@ $$
 
 当 $1 < p < \infty$ 时，$(L^p)^{**} \cong (L^{p'})^* \cong L^p$，即 $L^p$ 是**自反 Banach 空间**；但 $p = 1$ 时上述可数可加性证明在 $L^\infty$ 处断裂（$\|\mathbf{1}_E - S_N\|_\infty = 1 \not\to 0$），事实上 $L^1([0,1]) \subsetneq (L^\infty([0,1]))^*$（见习题 6.4 与第 11 章 Hahn–Banach 延拓），$L^1$ 与 $L^\infty$ 皆**非自反**。
 
-### 6.4.5 层蛋糕公式与弱 $L^{p,\infty}$（Marcinkiewicz）空间几何
+### 6.2.3 层蛋糕公式与弱 $L^{p,\infty}$（Marcinkiewicz）空间几何
 
 调和分析中许多核心算子（如第 10 章的 Hardy–Littlewood 极大函数与 Hilbert 变换）在 $L^1$ 上并无界，但仍映射到更宽的**弱 $L^p$（Marcinkiewicz）空间**。理解它的钥匙是分布函数 $\lambda_f(\alpha) \coloneqq \mu(\{x \in X \mid |f(x)| > \alpha\})$（$\alpha > 0$）。
 
@@ -264,7 +264,7 @@ $$
 
 算子插值理论是现代调和分析与 PDE 估计的核心工具，主要包含两类互补的方法：依赖复分析最大模原理的**复插值（Riesz–Thorin）**与依赖水平集实截断的**实插值（Marcinkiewicz）**。
 
-### 6.4.6 Hadamard 三线引理与 Riesz–Thorin 复插值定理
+### 6.3.1 Hadamard 三线引理与 Riesz–Thorin 复插值定理
 
 > [!IMPORTANT] 引理 6.10（Hadamard 三线引理）
 > 设函数 $F(z)$ 在闭带形域 $S = \{z \in \mathbb{C} \mid 0 \le \operatorname{Re} z \le 1\}$ 上连续且有界，在开带形域 $0 < \operatorname{Re} z < 1$ 上全纯。若在两条边界直线上满足
@@ -356,7 +356,7 @@ $$ $\blacksquare$
 
 Riesz–Thorin 定理的直观几何图像是**算子型图（type diagram）的凸性**：将 $(\frac{1}{p}, \frac{1}{q}) \in [0,1]^2$ 绘在单位正方形中，则 $\ln \|T\|_{L^p \to L^q}$ 是 $(\frac{1}{p}, \frac{1}{q})$ 上的凸函数。其直接应用包括：(1) 第 9 章的 **Hausdorff–Young 不等式** $\|\widehat{f}\|_{p'} \le \|f\|_p$（$1 \le p \le 2$），仅需在 $\|\widehat{f}\|_\infty \le \|f\|_1$ 与 Plancherel 等距 $\|\widehat{f}\|_2 = \|f\|_2$ 之间直接插值；(2) 若算子本身随复参数 $z$ 解析变化，上述证明可推广为 **Stein 解析插值定理**。
 
-### 6.4.7 Marcinkiewicz 实插值定理：由弱型端点升级为强型
+### 6.3.2 Marcinkiewicz 实插值定理：由弱型端点升级为强型
 
 然而在奇异积分与极大函数理论（第 10 章）中，端点往往**不再满足强型界**（例如 Hilbert 变换与 Hardy–Littlewood 极大算子在 $L^1$ 上无界），而仅满足**弱型 $(p, q)$ 界**：$\|Tf\|_{L^{q,\infty}} \le A \|f\|_{L^p}$。此时 Riesz–Thorin 定理不再适用，而 **Marcinkiewicz 实插值定理**不仅只需两端弱型估计，还可放宽至**次线性算子**（$|T(f+g)| \le |Tf| + |Tg|$）。
 
@@ -378,10 +378,10 @@ Riesz–Thorin 定理的直观几何图像是**算子型图（type diagram）的
 **证明.** 不妨设 $A_0, A_1 > 0$（否则易见 $Tf = 0$ a.e.）。证明的核心思想是**随高度 $\alpha$ 动态调节的水平截断拆分**：固定待优化的标度常数 $\gamma > 0$，对每个阈值 $\alpha > 0$ 将 $f \in L^p(X)$ 拆为高部（放进 $L^{p_0}$）与低部（放进 $L^{p_1}$）：
   
 $$
-\begin{aligned}
+\begin{gathered}
 f = f_0^\alpha + f_1^\alpha, \\
     f_0^\alpha \coloneqq f\,\mathbf{1}_{\{|f| > \gamma\alpha\}}, \qquad f_1^\alpha \coloneqq f\,\mathbf{1}_{\{|f| \le \gamma\alpha\}}.
-\end{aligned}
+\end{gathered}
 $$
 
   注意当 $|f| > \gamma\alpha$ 时 $|f|^{p_0} \le (\gamma\alpha)^{p_0 - p}|f|^p$，而 $|f| \le \gamma\alpha$ 时 $|f|^{p_1} \le (\gamma\alpha)^{p_1 - p}|f|^p$，故 $f_0^\alpha \in L^{p_0}(X)$ 且 $f_1^\alpha \in L^{p_1}(X)$。由次线性性 $|Tf| \le |T f_0^\alpha| + |T f_1^\alpha|$，立得分布函数拆分：
@@ -435,7 +435,7 @@ $$
   
   
   
-**表：复插值（Riesz–Thorin）与实插值（Marcinkiewicz）核心特性对照**
+**表 6.2：复插值（Riesz–Thorin）与实插值（Marcinkiewicz）核心特性对照**
 
   
   

@@ -45,13 +45,12 @@
 > 给定严格正目标分布 $\pi(x) = \widetilde{\pi}(x)/Z$ 与任意提议转移矩阵 $Q(x,y)$（要求支集对称：$Q(x,y)>0 \iff Q(y,x)>0$）。**Metropolis–Hastings（MH）算法**在当前状态 $x$ 按 $Q(x,\cdot)$ 抽样候选 $y$，并以接受概率
 >
 > $$
->
->   \alpha(x,y)
+> \alpha(x,y)
 >   := \min\!\left(1,\; \frac{\pi(y)\,Q(y,x)}{\pi(x)\,Q(x,y)}\right)
->    = \min\!\left(1,\; \frac{\widetilde{\pi}(y)\,Q(y,x)}{\widetilde{\pi}(x)\,Q(x,y)}\right)
+>    = \min\!\left(1,\; \frac{\widetilde{\pi}(y)\,Q(y,x)}{\widetilde{\pi}(x)\,Q(x,y)}\right) \tag{16.1}
 > $$
 >
-> 转移至 $y$；若拒绝则停留原处 $x$。由此诱导的转移核 $P$ 严格满足关于 $\pi$ 的细致平衡条件，故 $\pi$ 为其平稳分布，且计算 (命题 16.2) 完全无需知晓归一化常数 $Z$。
+> 转移至 $y$；若拒绝则停留原处 $x$。由此诱导的转移核 $P$ 严格满足关于 $\pi$ 的细致平衡条件，故 $\pi$ 为其平稳分布，且计算 (16.1) 完全无需知晓归一化常数 $Z$。
 
 **证明.** 对任意 $x=y$，细致平衡平凡成立。对任意 $x\neq y$，若 $Q(x,y)=0$ 则 $Q(y,x)=0$，两端皆为零；若 $Q(x,y)>0$，则 $P(x,y) = Q(x,y)\alpha(x,y)$，于是单向平稳流为
 
@@ -63,7 +62,7 @@ $$
 \end{aligned}
 $$
 
-右端关于 $(x,y)$ 完全对称，故精确等于 $\pi(y)\,P(y,x)$。对 $x$ 求和即得 $\pi P = \pi$。当提议对称（$Q(x,y)=Q(y,x)$）时，(命题 16.2) 退化为经典的 Metropolis 接受率 $\min(1,\widetilde{\pi}(y)/\widetilde{\pi}(x))$。 $\blacksquare$
+右端关于 $(x,y)$ 完全对称，故精确等于 $\pi(y)\,P(y,x)$。对 $x$ 求和即得 $\pi P = \pi$。当提议对称（$Q(x,y)=Q(y,x)$）时，(16.1) 退化为经典的 Metropolis 接受率 $\min(1,\widetilde{\pi}(y)/\widetilde{\pi}(x))$。 $\blacksquare$
 
 可逆链的转移算子在加权空间 $L^2(\pi)$（内积 $\langle f,g\rangle_\pi := \sum_x \pi(x) f(x) g(x)$）上自伴，从而可借助谱分解与几何瓶径（电导）精确量化混合速率。
 
@@ -73,9 +72,8 @@ $$
 > 1. **谱隙混合时间上界**：对任意初态 $x\in\mathcal{X}$ 与 $t\ge 0$ 成立
 >
 > $$
->
->     \|P^t(x,\cdot) - \pi\|_{\mathrm{TV}}
->     \le \frac{1}{2}\,\lambda_\star^t \sqrt{\frac{1}{\pi(x)} - 1},
+> \|P^t(x,\cdot) - \pi\|_{\mathrm{TV}}
+>     \le \frac{1}{2}\,\lambda_\star^t \sqrt{\frac{1}{\pi(x)} - 1}, \tag{16.2}
 > $$
 >
 >   从而对任意 $\varepsilon\in(0,1)$ 有 $t_{\mathrm{mix}}(\varepsilon) \le \left\lceil t_{\mathrm{rel}}\ln\!\left(\frac{1}{2\varepsilon\sqrt{\pi_{\min}}}\right)\right\rceil$。
@@ -88,9 +86,10 @@ $$
 >   则第二特征值谱隙 $\gamma := 1 - \lambda_2$ 满足双侧几何界：
 >
 > $$
->
->     \frac{\Phi_\star^2}{2} \le \gamma \le 2\Phi_\star.
+> \frac{\Phi_\star^2}{2} \le \gamma \le 2\Phi_\star. \tag{16.3}
 > $$
+>
+>   （注：卷五·第 6 章按升序排列归一化图 Laplacian $\mathcal{L}=I-D^{-1/2}AD^{-1/2}$ 的特征值，与本节降序排列的 $P$ 精确满足 $1-\lambda_2(P)=\lambda_2(\mathcal{L})$，式 (16.3) 即卷五·第 6 章定理 6.9 在一般可逆测度上的推广。）
 
 **证明.** (1) 由细致平衡，对任意 $f,g\in L^2(\pi)$ 有 $\langle Pf, g\rangle_\pi = \sum_{x,y}\pi(x)P(x,y)f(y)g(x) = \sum_{x,y}\pi(y)P(y,x)f(y)g(x) = \langle f, Pg\rangle_\pi$，故 $P$ 在 $L^2(\pi)$ 上自伴，存在关于 $\langle\cdot,\cdot\rangle_\pi$ 的标准正交特征基 $\{f_1,\dots,f_n\}$，其中 $f_1 \equiv \mathbf{1}$ 对应 $\lambda_1=1$。
 
@@ -119,9 +118,9 @@ $$
   \le \frac{1}{2}\lambda_\star^t\sqrt{\frac{1}{\pi(x)}-1},
 $$
 
-即证 (定理 16.3)。利用 $\lambda_\star = 1 - \gamma_\star \le e^{-\gamma_\star}$ 与 $\sqrt{\pi_{\min}^{-1}-1} \le \pi_{\min}^{-1/2}$，令 $\frac{1}{2}e^{-\gamma_\star t}\pi_{\min}^{-1/2} \le \varepsilon$ 即得混合时间上界。
+即证 (16.2)。利用 $\lambda_\star = 1 - \gamma_\star \le e^{-\gamma_\star}$ 与 $\sqrt{\pi_{\min}^{-1}-1} \le \pi_{\min}^{-1/2}$，令 $\frac{1}{2}e^{-\gamma_\star t}\pi_{\min}^{-1/2} \le \varepsilon$ 即得混合时间上界。
 
-(2) 仅完整证明几何瓶颈上界 $\gamma \le 2\Phi_\star$（下界 $\Phi_\star^2/2\le\gamma$ 由余面积公式与切比雪夫截断类似卷五·第 6 章图谱 Cheeger 论证给出）。由 Rayleigh 商变分刻画，
+(2) 仅完整证明几何瓶颈上界 $\gamma \le 2\Phi_\star$（下界 $\Phi_\star^2/2\le\gamma$ 由余面积公式与切比雪夫截断类似卷五·第 6 章定理 6.9 的图谱 Cheeger 论证给出）。由 Rayleigh 商变分刻画，
 
 $$
 \gamma = 1 - \lambda_2
@@ -147,6 +146,8 @@ $$
 > t_{\mathrm{mix}}^{(P_{\mathrm{lazy}})}(\varepsilon)
 >   \le \left\lceil \frac{4}{\Phi_\star(P)^2}\ln\!\left(\frac{1}{2\varepsilon\sqrt{\pi_{\min}}}\right)\right\rceil.
 > $$
+>
+> （懒惰化将谱移入 $[0,1]$ 以消除近周期负特征值振荡的机制与卷五·第 6 章习题 6.5 对应。）
 
 **证明.** 由 $P$ 为行随机阵知其特征值满足 $\lambda_j(P)\in[-1,1]$，故 $P_{\mathrm{lazy}} = \frac{1}{2}(I+P)$ 的特征值为 $\mu_j = \frac{1+\lambda_j(P)}{2}\in[0,1]$。因此 $\lambda_\star(P_{\mathrm{lazy}}) = \mu_2 = 1 - \frac{1}{2}(1-\lambda_2(P))$，即 $\gamma_\star(P_{\mathrm{lazy}}) = \frac{1}{2}\gamma(P)$。结合定理 16.3 的下界 $\gamma(P)\ge\Phi_\star(P)^2/2$ 与谱隙混合时间界立证。 $\blacksquare$
 
@@ -165,8 +166,7 @@ $$
 > 1. **过阻尼 Langevin 扩散与 ULA/MALA**：连续过程满足 SDE
 >
 > $$
->
->     \mathrm{d} X_t = -\nabla U(X_t)\,\mathrm{d} t + \sqrt{2}\,\mathrm{d} W_t.
+> \mathrm{d} X_t = -\nabla U(X_t)\,\mathrm{d} t + \sqrt{2}\,\mathrm{d} W_t. \tag{16.4}
 > $$
 >
 >   对其作步长 $h>0$ 的 Euler–Maruyama 离散得**未校正 Langevin 算法（ULA）**：$X_{k+1} = X_k - h\nabla U(X_k) + \sqrt{2h}\,\xi_k$（$\xi_k\stackrel{\text{i.i.d.}}{\sim}\mathcal{N}(0,I_d)$）。若将 ULA 一步作为 MH 提议核 $Q_h(x,\cdot)=\mathcal{N}(x-h\nabla U(x), 2h I_d)$ 并附加接受/拒绝检验，即得精确无偏的 **Metropolis 校正 Langevin 算法（MALA）**。
@@ -203,35 +203,33 @@ $$
 
 关于 $(A,B)$ 完全对称，故联合密度 $\bar{\pi}$ 满足细致平衡。又因动量刷新独立抽自 $\mathcal{N}(0,I_d)$ 且保持 $\bar{\pi}$ 不变，两步复合仍以 $\bar{\pi}$ 为平稳分布，对 $p$ 积分即得边际平稳性。 $\blacksquare$
 
-在连续时间下，过阻尼 Langevin 扩散 (定义 16.6) 的边际密度 $\rho_t = \operatorname{Law}(X_t)$ 满足 **Fokker–Planck 方程**
+在连续时间下，过阻尼 Langevin 扩散 (16.4) 的边际密度 $\rho_t = \operatorname{Law}(X_t)$ 满足 **Fokker–Planck 方程**
 
 $$
-
-  \partial_t \rho_t
+\partial_t \rho_t
   = \operatorname{div}(\rho_t \nabla U) + \Delta \rho_t
-  = \operatorname{div}\!\left(\rho_t\,\nabla\ln\frac{\rho_t}{\pi}\right).
+  = \operatorname{div}\!\left(\rho_t\,\nabla\ln\frac{\rho_t}{\pi}\right). \tag{16.5}
 $$
 
-当目标分布满足对数 Sobolev 不等式（特别地，强对数凹目标满足 Bakry–Émery 判据）时，(命题 16.7) 沿**相对熵**（KL 散度）$\mathrm{KL}(\rho\Vert\pi) := \int \rho\ln(\rho/\pi)\,\mathrm{d} x$ 呈严格指数收敛！
+当目标分布满足对数 Sobolev 不等式（特别地，强对数凹目标满足 Bakry–Émery 判据）时，(16.5) 沿**相对熵**（KL 散度）$\mathrm{KL}(\rho\Vert\pi) := \int \rho\ln(\rho/\pi)\,\mathrm{d} x$ 呈严格指数收敛！
 
 > [!IMPORTANT] 定理 16.8（对数 Sobolev 不等式（LSI）与 Langevin 扩散 KL 指数衰减）
 > 定义分布 $\rho$ 相对于 $\pi$ 的**相对 Fisher 信息**为 $I(\rho\Vert\pi) := \int \rho\,\bigl\|\nabla\ln(\rho/\pi)\bigr\|_2^2\,\mathrm{d} x$。称目标测度 $\pi$ 满足常数为 $C_{\mathrm{LSI}}>0$ 的**对数 Sobolev 不等式（LSI）**，若对一切光滑正概率密度 $\rho$ 均有
 >
 > $$
->
->   \mathrm{KL}(\rho\Vert\pi) \le \frac{C_{\mathrm{LSI}}}{2}\,I(\rho\Vert\pi).
+> \mathrm{KL}(\rho\Vert\pi) \le \frac{C_{\mathrm{LSI}}}{2}\,I(\rho\Vert\pi). \tag{16.6}
 > $$
 >
+> （作振幅代换 $f:=\sqrt{\rho/\pi}$ 后，(16.6) 化为 $\int f^2\ln f^2\,\mathrm{d}\pi - (\int f^2\,\mathrm{d}\pi)\ln\int f^2\,\mathrm{d}\pi \le 2C_{\mathrm{LSI}}\int\|\nabla f\|_2^2\,\mathrm{d}\pi$，与卷四·第 6 章习题 6.5 的高斯对数 Sobolev 振幅形式精确等价。）
 >
-> 1. **KL 指数收敛**：若 $\pi$ 满足常数为 $C_{\mathrm{LSI}}$ 的 LSI，则过阻尼 Langevin 扩散 (定义 16.6) 的律 $\rho_t$ 对一切 $t\ge 0$ 满足
+> 1. **KL 指数收敛**：若 $\pi$ 满足常数为 $C_{\mathrm{LSI}}$ 的 LSI，则过阻尼 Langevin 扩散 (16.4) 的律 $\rho_t$ 对一切 $t\ge 0$ 满足
 >
 > $$
->
->     \mathrm{KL}(\rho_t\Vert\pi) \le \exp\!\left(-\frac{2t}{C_{\mathrm{LSI}}}\right)\mathrm{KL}(\rho_0\Vert\pi).
+> \mathrm{KL}(\rho_t\Vert\pi) \le \exp\!\left(-\frac{2t}{C_{\mathrm{LSI}}}\right)\mathrm{KL}(\rho_0\Vert\pi). \tag{16.7}
 > $$
 > 2. **Bakry–Émery 强对数凹判据**：若势能 $U$ 为 $m$-强凸函数（即对一切 $x\in{\mathbb{R}}^d$ 有 $\nabla^2 U(x) \succeq m I_d$，$m>0$），则 $\pi\propto e^{-U}$ 必满足 LSI 且 $C_{\mathrm{LSI}} \le 1/m$，从而 $\mathrm{KL}(\rho_t\Vert\pi)\le e^{-2mt}\mathrm{KL}(\rho_0\Vert\pi)$，且结合 Pinsker 不等式得 $\|\rho_t-\pi\|_{\mathrm{TV}}\le \sqrt{\frac{1}{2}\mathrm{KL}(\rho_0\Vert\pi)}\,e^{-mt}$。
 
-**证明.** 重点完整证明 (1)。假设 $\rho_t$ 光滑且在无穷远足够快衰减使分部积分边界项消失。首先推导 **de Bruijn 耗散恒等式**：对 $\mathrm{KL}(\rho_t\Vert\pi) = \int_{{\mathbb{R}}^d} \rho_t \ln\frac{\rho_t}{\pi}\,\mathrm{d} x$ 关于时间 $t$ 求导，利用 $\int \partial_t\rho_t\,\mathrm{d} x = \frac{\mathrm{d}}{\mathrm{d} t}\int\rho_t\,\mathrm{d} x = 0$，代入 Fokker–Planck 方程 (命题 16.7) 并施行分部积分：
+**证明.** 重点完整证明 (1)。假设 $\rho_t$ 光滑且在无穷远足够快衰减使分部积分边界项消失。首先推导 **de Bruijn 耗散恒等式**：对 $\mathrm{KL}(\rho_t\Vert\pi) = \int_{{\mathbb{R}}^d} \rho_t \ln\frac{\rho_t}{\pi}\,\mathrm{d} x$ 关于时间 $t$ 求导，利用 $\int \partial_t\rho_t\,\mathrm{d} x = \frac{\mathrm{d}}{\mathrm{d} t}\int\rho_t\,\mathrm{d} x = 0$，代入 Fokker–Planck 方程 (16.5) 并施行分部积分：
 
 $$
 \begin{aligned}
@@ -243,17 +241,17 @@ $$
 \end{aligned}
 $$
 
-将 LSI 条件 (定理 16.8)（即 $-I(\rho_t\Vert\pi)\le -\frac{2}{C_{\mathrm{LSI}}}\mathrm{KL}(\rho_t\Vert\pi)$）代入上述等式，得微分不等式
+将 LSI 条件 (16.6)（即 $-I(\rho_t\Vert\pi)\le -\frac{2}{C_{\mathrm{LSI}}}\mathrm{KL}(\rho_t\Vert\pi)$）代入上述等式，得微分不等式
 
 $$
 \frac{\mathrm{d}}{\mathrm{d} t}\mathrm{KL}(\rho_t\Vert\pi)
   \le -\frac{2}{C_{\mathrm{LSI}}}\mathrm{KL}(\rho_t\Vert\pi).
 $$
 
-两边同乘积分因子 $e^{2t/C_{\mathrm{LSI}}}$，得 $\frac{\mathrm{d}}{\mathrm{d} t}\bigl(e^{2t/C_{\mathrm{LSI}}}\mathrm{KL}(\rho_t\Vert\pi)\bigr) \le 0$，从 $0$ 积分至 $t$ 即证 (定理 16.8)。注意该衰减率 $2/C_{\mathrm{LSI}}$ 对任意维数 $d$ 均无显式维数依赖；强对数凹下的 $C_{\mathrm{LSI}}\le 1/m$ 亦可通过对相对 Fisher 信息再次求导（$\frac{\mathrm{d}}{\mathrm{d} t}I(\rho_t\Vert\pi)\le -2m I(\rho_t\Vert\pi)$）并积分至 $t\to\infty$ 直接导出。 $\blacksquare$
+两边同乘积分因子 $e^{2t/C_{\mathrm{LSI}}}$，得 $\frac{\mathrm{d}}{\mathrm{d} t}\bigl(e^{2t/C_{\mathrm{LSI}}}\mathrm{KL}(\rho_t\Vert\pi)\bigr) \le 0$，从 $0$ 积分至 $t$ 即证 (16.7)。注意该衰减率 $2/C_{\mathrm{LSI}}$ 对任意维数 $d$ 均无显式维数依赖；强对数凹下的 $C_{\mathrm{LSI}}\le 1/m$ 亦可通过对相对 Fisher 信息再次求导（$\frac{\mathrm{d}}{\mathrm{d} t}I(\rho_t\Vert\pi)\le -2m I(\rho_t\Vert\pi)$）并积分至 $t\to\infty$ 直接导出。 $\blacksquare$
 
 > [!IMPORTANT] 引理 16.9（LSI 严格蕴含 Poincaré（谱隙）不等式）
-> 若概率测度 $\pi$ 满足常数为 $C_{\mathrm{LSI}}$ 的对数 Sobolev 不等式 (定理 16.8)，则它必满足常数 $C_{\mathrm{PI}} \le C_{\mathrm{LSI}}$ 的 **Poincaré 不等式**：对一切光滑测试函数 $f:{\mathbb{R}}^d\to{\mathbb{R}}$ 有
+> 若概率测度 $\pi$ 满足常数为 $C_{\mathrm{LSI}}$ 的对数 Sobolev 不等式 (16.6)，则它必满足常数 $C_{\mathrm{PI}} \le C_{\mathrm{LSI}}$ 的 **Poincaré 不等式**：对一切光滑测试函数 $f:{\mathbb{R}}^d\to{\mathbb{R}}$ 有
 >
 > $$
 > \operatorname{Var}_\pi(f) \le C_{\mathrm{LSI}}\,\mathbb{E}_\pi\bigl[\|\nabla f\|_2^2\bigr].
@@ -275,7 +273,7 @@ I(\rho_\varepsilon\Vert\pi)
   = \varepsilon^2 \mathbb{E}_\pi\bigl[\|\nabla f\|_2^2\bigr] + O(\varepsilon^3).
 $$
 
-将两式代入 (定理 16.8)，两边同除以 $\varepsilon^2/2$ 并令 $\varepsilon\to 0$，立得 $\operatorname{Var}_\pi(f) = \mathbb{E}_\pi[f^2] \le C_{\mathrm{LSI}}\,\mathbb{E}_\pi[\|\nabla f\|_2^2]$。 $\blacksquare$
+将两式代入 (16.6)，两边同除以 $\varepsilon^2/2$ 并令 $\varepsilon\to 0$，立得 $\operatorname{Var}_\pi(f) = \mathbb{E}_\pi[f^2] \le C_{\mathrm{LSI}}\,\mathbb{E}_\pi[\|\nabla f\|_2^2]$。 $\blacksquare$
 
 连续时间 Langevin 扩散无偏差地以指数速度收敛至 $\pi$，但计算机必须用有限步长 $h>0$ 离散化。下面的精确反例揭示：未加 Metropolis 校正的 ULA 必然引入不可消除的 $O(h)$ 渐近偏差！
 
@@ -296,12 +294,12 @@ $$
 
 **证明.** 因迭代线性且驱动噪声为独立高斯，平稳分布必为零均值高斯 $\mathcal{N}(0, v_h I_d)$。稳定性要求 $|1-h|<1 \iff 0<h<2$。两端取协方差矩阵得 $v_h = (1-h)^2 v_h + 2h$，整理 $(2h - h^2)v_h = 2h$，除以 $h>0$ 立得 $v_h = \frac{1}{1-h/2}$。代入两中心高斯分布的精确 KL 公式 $\mathrm{KL}(\mathcal{N}(0,v_h I_d)\Vert\mathcal{N}(0,I_d)) = \frac{d}{2}(v_h - 1 - \ln v_h)$，将 $v_h = (1-h/2)^{-1}$ 展开 $\frac{1}{1-u} - 1 + \ln(1-u) = (u+u^2+\cdots) - (u+\frac{1}{2}u^2+\cdots) = \frac{u^2}{2}+O(u^3)$（$u=h/2$），即得 $\frac{d h^2}{16} + O(d h^3)$。 $\blacksquare$
 
-这一精确公式决定了非渐近采样复杂度的本质标度：对 $m$-强对数凹、$L$-光滑（$\kappa=L/m$）的一般目标，欲使 $\mathrm{KL}(\pi_h\Vert\pi)\le\varepsilon^2$，ULA 被迫缩小步长至 $h = O(\varepsilon^2/(d\kappa L))$，总梯度评估次数为 $\widetilde{O}(d\kappa^2/\varepsilon^2)$；而 MALA 与 HMC 凭借 Metropolis 接受/拒绝步彻底消除渐近偏差，将精度依赖从多项式 $O(\varepsilon^{-2})$ 锐降至对数阶 $O(\ln(1/\varepsilon))$。表命题 16.10 汇总了本章五类高维采样与变分推断算法的核心权衡。
+这一精确公式决定了非渐近采样复杂度的本质标度：对 $m$-强对数凹、$L$-光滑（$\kappa=L/m$）的一般目标，欲使 $\mathrm{KL}(\pi_h\Vert\pi)\le\varepsilon^2$，ULA 被迫缩小步长至 $h = O(\varepsilon^2/(d\kappa L))$，总梯度评估次数为 $\widetilde{O}(d\kappa^2/\varepsilon^2)$；而 MALA 与 HMC 凭借 Metropolis 接受/拒绝步彻底消除渐近偏差，将精度依赖从多项式 $O(\varepsilon^{-2})$ 锐降至对数阶 $O(\ln(1/\varepsilon))$。表 16.1 汇总了本章五类高维采样与变分推断算法的核心权衡。
 
 
 
 
-**表：五类高维分布采样与变分推断方法的梯度需求、渐近偏差与混合特征对比**
+**表 16.1：五类高维分布采样与变分推断方法的梯度需求、渐近偏差与混合特征对比**
 
 
 | 方法 | 梯度信息 | 渐近偏差 | 高维与多峰特征 |
@@ -330,19 +328,17 @@ $$
 > 1. **ELBO 分解恒等式**：对数边际证据满足精确恒等式
 >
 > $$
->
->     \ln p(x) = \mathrm{ELBO}(q) + \mathrm{KL}\bigl(q(z)\Vert p(z\mid x)\bigr).
+> \ln p(x) = \mathrm{ELBO}(q) + \mathrm{KL}\bigl(q(z)\Vert p(z\mid x)\bigr). \tag{16.8}
 > $$
 >
 >   因为 $\mathrm{KL} \ge 0$，故 $\mathrm{ELBO}(q)\le \ln p(x)$，且最大化 $\mathrm{ELBO}(q)$ 严格等价于极小化 $\mathrm{KL}(q\Vert p(\cdot\mid x))$。
 > 2. **平均场 CAVI 最优坐标更新与单调性**：在平均场乘积族 $q(z) = \prod_{j=1}^m q_j(z_j)$ 中，固定其余因子 $q_{-j} := \prod_{\ell\neq j} q_\ell$，关于 $q_j$ 唯一最大化 $\mathrm{ELBO}(q)$ 的闭式更新为
 >
 > $$
->
->     q_j^*(z_j) \propto \exp\!\Bigl(\mathbb{E}_{q_{-j}}\bigl[\ln p(z_j, z_{-j}, x)\bigr]\Bigr).
+> q_j^*(z_j) \propto \exp\!\Bigl(\mathbb{E}_{q_{-j}}\bigl[\ln p(z_j, z_{-j}, x)\bigr]\Bigr). \tag{16.9}
 > $$
 >
->   逐坐标交替执行 (定理 16.11) 构成的**坐标上升变分推断（CAVI）**保证 $\mathrm{ELBO}(q^{(t)})$ 每步单调不降。
+>   逐坐标交替执行 (16.9) 构成的**坐标上升变分推断（CAVI）**保证 $\mathrm{ELBO}(q^{(t)})$ 每步单调不降。
 > 3. **EM 算法作为交替 ELBO 极大化**：对含参数模型 $p_\theta(x,z)$，记 $\mathcal{F}(q,\theta):=\mathbb{E}_q[\ln p_\theta(x,z)-\ln q(z)]$。E 步令 $q^{(t)} = \operatorname*{arg\,max}_q \mathcal{F}(q,\theta^{(t)}) = p_{\theta^{(t)}}(z\mid x)$ 使下界贴紧 $\ln p_{\theta^{(t)}}(x)$；M 步令 $\theta^{(t+1)} = \operatorname*{arg\,max}_\theta \mathbb{E}_{q^{(t)}}[\ln p_\theta(x,z)]$，从而必满足对数似然单调不降 $\ln p_{\theta^{(t+1)}}(x) \ge \ln p_{\theta^{(t)}}(x)$。
 
 **证明.** (1) 将联合密度写为 $p(x,z) = p(x)p(z\mid x)$ 代入 $\mathrm{ELBO}(q)$ 定义：
@@ -356,7 +352,7 @@ $$
 \end{aligned}
 $$
 
-移项即证 (定理 16.11)。
+移项即证 (16.8)。
 
 (2) 将 $q(z)=q_j(z_j)q_{-j}(z_{-j})$ 代入 $\mathrm{ELBO}(q)$，分离含 $q_j$ 的项（其余项记作与 $q_j$ 无关的常数 $C_{-j}$）：
 
@@ -372,15 +368,15 @@ $$
   = -\mathrm{KL}\bigl(q_j \Vert \widetilde{q}_j\bigr) + \ln Z_j + C_{-j}.
 $$
 
-由 KL 散度非负且仅在 $q_j = \widetilde{q}_j$ 处取零，(定理 16.11) 为唯一全局极大值点，故每次坐标更新使 $\mathrm{ELBO}$ 严格单调不降（增量为 $\mathrm{KL}(q_j^{\mathrm{old}}\Vert q_j^*)\ge 0$）。
+由 KL 散度非负且仅在 $q_j = \widetilde{q}_j$ 处取零，(16.9) 为唯一全局极大值点，故每次坐标更新使 $\mathrm{ELBO}$ 严格单调不降（增量为 $\mathrm{KL}(q_j^{\mathrm{old}}\Vert q_j^*)\ge 0$）。
 
-(3) 由 (定理 16.11) 立得链式不等式 $\ln p_{\theta^{(t+1)}}(x) \ge \mathcal{F}(q^{(t)},\theta^{(t+1)}) \ge \mathcal{F}(q^{(t)},\theta^{(t)}) = \ln p_{\theta^{(t)}}(x)$。 $\blacksquare$
+(3) 由 (16.8) 立得链式不等式 $\ln p_{\theta^{(t+1)}}(x) \ge \mathcal{F}(q^{(t)},\theta^{(t+1)}) \ge \mathcal{F}(q^{(t)},\theta^{(t)}) = \ln p_{\theta^{(t)}}(x)$。 $\blacksquare$
 
 变分推断将采样化为快速优化，但平均场分解与反向 KL 散度天然带有两类结构性系统偏差。
 
 #### 例 16.12（反例：平均场 VI 低估相关方差与遗漏多峰模式）
 
-1. **强相关高斯的方差严重低估**：设二维零均值目标 $p = \mathcal{N}(0,\Sigma)$，边际方差皆为 $1$、相关系数为 $\rho\in(-1,1)$，精度矩阵 $\Lambda = \Sigma^{-1} = \frac{1}{1-\rho^2}\bigl(\begin{smallmatrix} 1 & -\rho \\ -\rho & 1 \end{smallmatrix}\bigr)$。应用 CAVI 公式 (定理 16.11) 对 $q(z_1,z_2)=q_1(z_1)q_2(z_2)$ 求不动点：
+1. **强相关高斯的方差严重低估**：设二维零均值目标 $p = \mathcal{N}(0,\Sigma)$，边际方差皆为 $1$、相关系数为 $\rho\in(-1,1)$，精度矩阵 $\Lambda = \Sigma^{-1} = \frac{1}{1-\rho^2}\bigl(\begin{smallmatrix} 1 & -\rho \\ -\rho & 1 \end{smallmatrix}\bigr)$。应用 CAVI 公式 (16.9) 对 $q(z_1,z_2)=q_1(z_1)q_2(z_2)$ 求不动点：
 
 $$
 \ln q_1^*(z_1)
@@ -396,17 +392,16 @@ $$
 > 设目标密度 $\pi(x) = Z^{-1}e^{-U(x)}$ 满足光滑与增长条件。对初始分布 $\rho_0\in\mathcal{P}_2({\mathbb{R}}^d)$ 与时间步长 $h>0$，定义 **Jordan–Kinderlehrer–Otto（JKO）近端格式**：
 >
 > $$
->
->   \rho_{k+1}^{(h)}
+> \rho_{k+1}^{(h)}
 >   := \operatorname*{arg\,min}_{\rho\in\mathcal{P}_2({\mathbb{R}}^d)}
->      \left\{\mathrm{KL}(\rho\Vert\pi) + \frac{1}{2h}\,W_2^2\bigl(\rho,\, \rho_k^{(h)}\bigr)\right\}.
+>      \left\{\mathrm{KL}(\rho\Vert\pi) + \frac{1}{2h}\,W_2^2\bigl(\rho,\, \rho_k^{(h)}\bigr)\right\}. \tag{16.10}
 > $$
 >
-> 记分段常数插值 $\rho^{(h)}(t) := \rho_{\lfloor t/h\rfloor}^{(h)}$。当 $h\to 0^+$ 时，$\rho^{(h)}(t)$ 弱收敛至 Fokker–Planck 方程 (命题 16.7) $\partial_t\rho = \operatorname{div}(\rho\nabla U) + \Delta\rho$ 的唯一弱解。换言之，过阻尼 Langevin 扩散的分布演化正是相对熵泛函 $\rho\mapsto\mathrm{KL}(\rho\Vert\pi)$ 在 $(\mathcal{P}_2({\mathbb{R}}^d),W_2)$ 几何下的最速下降梯度流。
+> 记分段常数插值 $\rho^{(h)}(t) := \rho_{\lfloor t/h\rfloor}^{(h)}$。当 $h\to 0^+$ 时，$\rho^{(h)}(t)$ 弱收敛至 Fokker–Planck 方程 (16.5) $\partial_t\rho = \operatorname{div}(\rho\nabla U) + \Delta\rho$ 的唯一弱解。换言之，过阻尼 Langevin 扩散的分布演化正是相对熵泛函 $\rho\mapsto\mathrm{KL}(\rho\Vert\pi)$ 在 $(\mathcal{P}_2({\mathbb{R}}^d),W_2)$ 几何下的最速下降梯度流。
 
 #### 例 16.14（高斯族中的精确 JKO 近端步与隐式 Euler 等价性）
 
-取一维标准高斯目标 $\pi=\mathcal{N}(0,1)$ 与中心高斯初态 $\rho_0 = \mathcal{N}(0, s_0^2)$（$s_0>0$），将 (定理 16.13) 限制在中心高斯族 $\rho = \mathcal{N}(0, s^2)$ 上求解。由单调耦合（第 17 章），$W_2^2(\mathcal{N}(0,s^2), \mathcal{N}(0,s_0^2)) = (s - s_0)^2$，且 $\mathrm{KL}(\rho\Vert\pi) = \frac{1}{2}(s^2 - 1 - 2\ln s)$。令目标函数 $J(s) = \frac{1}{2}(s^2 - 1 - 2\ln s) + \frac{1}{2h}(s - s_0)^2$ 对 $s$ 求导为零：
+取一维标准高斯目标 $\pi=\mathcal{N}(0,1)$ 与中心高斯初态 $\rho_0 = \mathcal{N}(0, s_0^2)$（$s_0>0$），将 (16.10) 限制在中心高斯族 $\rho = \mathcal{N}(0, s^2)$ 上求解。由单调耦合（第 17 章），$W_2^2(\mathcal{N}(0,s^2), \mathcal{N}(0,s_0^2)) = (s - s_0)^2$，且 $\mathrm{KL}(\rho\Vert\pi) = \frac{1}{2}(s^2 - 1 - 2\ln s)$。令目标函数 $J(s) = \frac{1}{2}(s^2 - 1 - 2\ln s) + \frac{1}{2h}(s - s_0)^2$ 对 $s$ 求导为零：
 
 $$
 s - \frac{1}{s} + \frac{s - s_0}{h} = 0
@@ -607,9 +602,9 @@ CAVI-1mod: mean_x=+2.000 p_left=0.000
 > [!NOTE] 多维视角与跨卷贯通：随机动力学、辛几何与最优传输的汇流
 > 本章将概率论、微分方程与最优化融于一炉，与全书前后章节紧密衔接：
 >
-> 1. **图谱与算法接口**：定理 16.3 的可逆链谱隙与 Cheeger 电导界，正是卷五·第 6 章扩展图谱论在一般加权平稳测度上的推广，也是卷五·第 14 章随机近似计数（MCMC 体积与永久式估计）的核心复杂度引擎。
-> 2. **数值微分方程与随机分析接口**：HMC 依赖第 7 章辛蛙跳积分器的保体积性与近能量守恒；过阻尼/欠阻尼 Langevin 方程源自卷二·第 21 章 It\^o SDE 与 Fokker–Planck 偏微分方程，并直接支撑第 20 章得分匹配与扩散生成模型（score-based diffusion）的反向采样动力学。
-> 3. **最优传输与统计推断接口**：定理 16.13 的 JKO 近端格式把 MCMC 采样刻画为第 17 章 2-Wasserstein 空间上的 KL 梯度流；而 ELBO 与平均场 CAVI 则直接服务于第 18 章隐变量指数族与贝叶斯滤波推断。
+> 1. **图谱与算法接口**：定理 16.3 的可逆链谱隙与 Cheeger 电导界，正是卷五·第 6 章扩展图谱论在一般加权平稳测度上的推广，也是卷五·第 14 章随机近似计数（MCMC 体积与积和式估计）的核心复杂度引擎。
+> 2. **数值微分方程与随机分析接口**：HMC 依赖第 7 章辛蛙跳积分器的保体积性与近能量守恒；过阻尼/欠阻尼 Langevin 方程源自卷二·第 21 章 It\^o SDE 与 Fokker–Planck 偏微分方程，并直接支撑第 17 章得分匹配与扩散生成模型（score-based diffusion）的反向采样动力学。
+> 3. **最优传输与统计推断接口**：定理 16.13 的 JKO 近端格式把 MCMC 采样刻画为第 17 章 2-Wasserstein 空间上的 KL 梯度流；而 ELBO 与平均场 CAVI 则直接服务于第 18 章指数族推断并与第 10 章贝叶斯滤波相呼应。
 
 ## 本章习题
 

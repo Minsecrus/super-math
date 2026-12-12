@@ -183,11 +183,7 @@
 \end{theorem}
 
 \begin{proof}
-  由齐次生成元可知每个 $M_m$ 有限维。对变量个数 $n + 1$ 归纳，断言 $\deg P_M \le n$（零多项式也允许）。若变量个数为 $0$，则 $M$ 是有限维分次 $k$-空间，$m \gg 0$ 时 $M_m = 0$。一般情形，令 $x = x_n$，$K = \Ker(x : M(-1) \to M)$，$N = M/xM$，则有分次正合列
-  \[
-    0 \to K_m \to M_{m-1} \xrightarrow{\cdot x} M_m \to N_m \to 0 .
-  \]
-  $K$ 与 $N$ 是有限生成分次 $S$-模（$S$ 为 Noether 环）且被 $x$ 零化，因而是 $k[x_0, \dots, x_{n-1}]$ 上的有限生成分次模。由归纳假设，$m \gg 0$ 时 $h_M(m) - h_M(m-1) = h_N(m) - h_K(m)$ 等于一个次数 $\le n - 1$ 的多项式 $Q(m) = \sum_{i \le n-1} c_i \binom{m}{i}$。利用 $\binom{m+1}{i+1} - \binom{m}{i+1} = \binom{m}{i}$，函数 $h_M(m) - \sum_i c_i \binom{m+1}{i+1}$ 在 $m \gg 0$ 时差分为零，故最终为常数。于是 $h_M$ 最终等于次数 $\le n$ 的多项式。唯一性是因为两个多项式在无穷多点处相等即相等。
+  这是第~9 章定理~\ref{thm:ch9-hilbert-polynomial} 取 $S_0 = k$、$r = n + 1$ 个一次生成元 $x_0, \dots, x_n$ 时的特例：域 $k$ 是 Artin 环，长度 $\ell_k(M_m)$ 即维数 $\dim_k M_m$，故存在次数不超过 $(n + 1) - 1 = n$ 的多项式 $P_M \in \Q[t]$ 使 $m \gg 0$ 时 $\dim_k M_m = P_M(m)$。唯一性是因为两个多项式在无穷多点处相等即相等。
 \end{proof}
 
 \begin{theorem}[次数与维数]\label{thm:ch12-hilbert-dim}
@@ -257,7 +253,7 @@
 \subsection{Grassmannian 与 Plücker 嵌入}
 
 \begin{definition}[Grassmannian 与 Plücker 坐标]\label{def:ch12-grassmannian}
-  \idxtarget{idx:ch12-grassmannian}设 $0 < r < n$。$k^n$ 的全体 $r$ 维子空间之集记为 $\Gr(r, n)$（常记作 $\Gr(k, n)$，此处 $k$ 已用于表示域）。对秩为 $r$ 的 $r \times n$ 矩阵 $M$，其行空间 $W$ 的 \textbf{Plücker 坐标}是全部 $r$ 阶子式 $p_J(M)$（$J \subseteq \{1, \dots, n\}$，$|J| = r$），即 $w_1 \wedge \cdots \wedge w_r$ 在 $\bigwedge^r k^n$ 的基 $e_J$ 下的坐标（第~1.3 节），$w_i$ 为 $M$ 的行。换基 $M \mapsto gM$（$g \in \GL_r(k)$）使全部子式乘以 $\det g$，故得良定的 \textbf{Plücker 映射} $\Gr(r, n) \to \PP^N_k$，$N = \binom{n}{r} - 1$。
+  \idxtarget{idx:ch12-grassmannian}设 $0 < r < n$。$k^n$ 的全体 $r$ 维子空间之集记为 $\Gr(r, n)$（常记作 $\Gr(k, n)$，此处 $k$ 已用于表示域）。对秩为 $r$ 的 $r \times n$ 矩阵 $M$，其行空间 $W$ 的 \textbf{Plücker 坐标}是全部 $r$ 阶子式 $p_J(M)$（$J \subseteq \{1, \dots, n\}$，$|J| = r$），即 $w_1 \wedge \cdots \wedge w_r$ 在 $\bigwedge^r k^n$ 的基 $e_J$ 下的坐标（第~1.3 节），$w_i$ 为 $M$ 的行。换基 $M \mapsto gM$（$g \in \GL_r(k)$）使全部子式乘以 $\det g$，故得良定的 \textbf{Plücker 映射} $\Gr(r, n) \to \PP^N_k$，$N = \binom{n}{r} - 1$。其在实域上的光滑流形构造（记作 $\Gr_k(\R^N)$）见卷四·第~14 章，在流形优化中的应用见卷六·第~13 章（后者记作 $\operatorname{Gr}(n, p)$，两个参数次序与本卷相反）。
 \end{definition}
 
 \begin{proposition}\label{prop:ch12-pluecker}

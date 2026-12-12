@@ -7,7 +7,7 @@
   经典牛顿--莱布尼茨微积分建立在光滑曲线之上：一阶增量为 $O(\Delta t)$，二阶增量为 $O(\Delta t^2)$，沿加密分划求和后二阶项趋于零。然而在分子热运动、金融噪声与量子场论的随机模型中，\textbf{布朗运动}的典型涨落服从扩散标度 $\Delta B_t \sim \sqrt{\Delta t}$：其轨道几乎必然连续却处处不可微，全变差无穷而\textbf{二次变差严格等于时间} $[B]_t = t$。这一几何特征深刻改变了微积分的基本法则：
   \begin{itemize}[leftmargin=1.6em]
     \item \textbf{It\^o 随机微积分与 PDE 对偶}：$(\dd B_t)^2 = \dd t$ 导致含二阶导数修正的 \textbf{It\^o 公式}，借 \textbf{Feynman--Kac 公式}与 \textbf{Kolmogorov/Fokker--Planck 方程}将随机微分方程与第~16 章抛物 PDE 紧密联系起来；
-    \item \textbf{随机滤波与最优控制}：借 \textbf{Girsanov 测度变换}建立非线性贝叶斯滤波的 \textbf{Kallianpur--Striebel 公式}与线性高斯的 \textbf{Kalman--Bucy 滤波}，并通过动态规划将随机最优控制化归为第~17 章的二阶非线性 \textbf{HJB 方程}；
+    \item \textbf{随机滤波与最优控制}：借 \textbf{Girsanov 测度变换}建立非线性贝叶斯滤波的 \textbf{Kallianpur--Striebel 公式}与线性高斯的 \textbf{Kalman--Bucy 滤波}，并通过动态规划将随机最优控制化归为基于第~17 章粘性解框架的二阶非线性 \textbf{HJB 方程}；
     \item \textbf{超越半鞅框架}：对不满足半鞅结构的粗糙信号与时空白噪声，\textbf{Lyons 粗糙路径与 Signature} 及 \textbf{Hairer 正则性结构}借迭代面积与重整化反项重建了确定性连续解映射。
   \end{itemize}
 \end{intuition}

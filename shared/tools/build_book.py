@@ -455,34 +455,71 @@ def exercise_heading(page: pymupdf.Page) -> pymupdf.Rect:
 
 
 def link_chapters(doc, volumes, solutions):
-    """Link volume-qualified chapter numbers, plus exercises in the combined edition."""
+    """Link volume-qualified chapter/environment references, plus exercises in the combined edition."""
     targets = {}
+    item_targets = {}
     for bundle, base, source in volumes:
+        vol_cn = bundle.spec.num[1]
         for label, info in source.resolve_names().items():
-            match = re.fullmatch(r"chapter\.(\d+)", label)
-            if not match:
-                continue
             page = info["page"]
-            point = _dest_point_for_mupdf(pymupdf.LINK_NAMED, info.get("to"), source[page].rect.height)
-            targets[bundle.spec.num[1], int(match[1])] = (base + page, point)
+            if match := re.fullmatch(r"chapter\.(\d+)", label):
+                point = _dest_point_for_mupdf(pymupdf.LINK_NAMED, info.get("to"), source[page].rect.height)
+                targets[vol_cn, int(match[1])] = (base + page, point)
+            elif match := re.fullmatch(r"catitem\.(\d+\.\d+)", label):
+                point = _dest_point_for_mupdf(pymupdf.LINK_NAMED, info.get("to"), source[page].rect.height)
+                item_targets[vol_cn, match[1]] = (base + page, point)
 
-    # Extract actual glyph boxes, preserving an index into the whitespace-free line.
-    # Do not combine adjacent columns or infer unqualified chapter numbers.
-    pattern = re.compile(
-        r"卷([一二三四五六])·?(?:第|Ch\.)(\d{1,2}(?:[、,，—–-]\d{1,2})*)(?!\d)"
+    # Extract actual glyph boxes inside each single-column vertical run of a block,
+    # allowing cross-line matches while never merging adjacent columns.
+    ch_pattern = re.compile(
+        r"卷([一二三四五六])·?(?:第|Ch\.)(\d{1,2}(?:(?:[、,，/—–-]|[与和及]第)\d{1,2})*)(?!\d)"
     )
+    env_pattern = re.compile(
+        r"卷([一二三四五六])·?(定理|引理|命题|推论|定义|例|注|习题)(\d{1,2})\.(\d{1,2})(?!\d)"
+    )
+
+    def insert_span_link(page, glyphs, start, stop, dest):
+        by_line: dict[int, pymupdf.Rect] = {}
+        for line_idx, glyph in glyphs[start:stop]:
+            rect = pymupdf.Rect(glyph["bbox"])
+            by_line[line_idx] = rect if line_idx not in by_line else (by_line[line_idx] | rect)
+        for rect in by_line.values():
+            page.insert_link({"kind": pymupdf.LINK_GOTO, "from": rect,
+                              "page": dest[0], "to": dest[1]})
+
     count = 0
     last = solutions[0][1] if solutions else len(doc)
     for page_no in range(1, last):
         page = doc[page_no]
         flags = pymupdf.TEXTFLAGS_RAWDICT & ~pymupdf.TEXT_PRESERVE_IMAGES
         for block in page.get_text("rawdict", flags=flags)["blocks"]:
-            for line in block.get("lines", []):
-                glyphs = [c for s in line["spans"] for c in s["chars"] if not c["c"].isspace()]
-                text = "".join(c["c"] for c in glyphs)
+            lines = block.get("lines", [])
+            if not lines:
+                continue
+            runs: list[list[tuple[int, dict[str, Any]]]] = []
+            cur_run: list[tuple[int, dict[str, Any]]] = []
+            prev_y0: float | None = None
+            prev_y1: float | None = None
+            for line_idx, line in enumerate(lines):
+                line_glyphs = [c for s in line["spans"] for c in s["chars"] if not c["c"].isspace()]
+                if not line_glyphs:
+                    continue
+                ly0 = float(line["bbox"][1])
+                ly1 = float(line["bbox"][3])
+                if cur_run and prev_y0 is not None and prev_y1 is not None:
+                    if ly0 < prev_y0 - 4.0 or (ly0 - prev_y1) > 24.0:
+                        runs.append(cur_run)
+                        cur_run = []
+                cur_run.extend((line_idx, c) for c in line_glyphs)
+                prev_y0, prev_y1 = ly0, ly1
+            if cur_run:
+                runs.append(cur_run)
+
+            for glyphs in runs:
+                text = "".join(c["c"] for _, c in glyphs)
                 if "卷" not in text:
                     continue
-                for m in pattern.finditer(text):
+                for m in ch_pattern.finditer(text):
                     if "第" in m[0] and not text[m.end():].startswith(("章", "节", ".")):
                         continue
                     for number in re.finditer(r"\d+", m[2]):
@@ -493,13 +530,21 @@ def link_chapters(doc, volumes, solutions):
                             continue  # A partial volume build may omit this target.
                         if start == m.start(2):
                             start = m.start()
-                        rect = pymupdf.Rect(glyphs[start]["bbox"])
-                        for c in glyphs[start+1:stop]:
-                            rect |= pymupdf.Rect(c["bbox"])
-                        page.insert_link({"kind": pymupdf.LINK_GOTO, "from": rect,
-                                          "page": dest[0], "to": dest[1]})
+                        insert_span_link(page, glyphs, start, stop, dest)
                         count += 1
-    print(f"[LINK] 跨卷章号跳转 {count} 处")
+                for m in env_pattern.finditer(text):
+                    vol_cn, env_kind, ch_s, sub_s = m[1], m[2], m[3], m[4]
+                    dest = (
+                        item_targets.get((vol_cn, f"{int(ch_s)}.{int(sub_s)}"))
+                        if env_kind != "习题"
+                        else None
+                    )
+                    dest = dest or targets.get((vol_cn, int(ch_s)))
+                    if not dest:
+                        continue
+                    insert_span_link(page, glyphs, m.start(), m.end(), dest)
+                    count += 1
+    print(f"[LINK] 跨卷章号与定理跳转 {count} 处")
 
     # Only embed jumps to answers that actually reside in this very PDF.
     answer_map = {b.spec.key: (base, source) for b, base, source in solutions}

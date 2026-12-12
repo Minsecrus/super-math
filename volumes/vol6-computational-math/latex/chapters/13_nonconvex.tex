@@ -257,7 +257,7 @@ PL 条件无需全局凸性甚至允许存在连续的非孤立极小点流形�
 许多非凸约束问题（如主成分分析、正交字典学习、低秩张量分解）的可行域实为光滑嵌入流形 $\mathcal{M}\subset\R^N$。将其硬塞入欧氏投影或拉格朗日罚函数不仅破坏几何结构，还引入病态条件数；黎曼优化直接把约束流形视作“无约束”内在空间，沿切空间下降并经由回缩平滑返回流形。
 
 \begin{definition}[嵌入黎曼子流形、切空间、黎曼梯度与回缩]\label{def:ch13-riemannian}\idxtarget{idx:ch13-tangent-vector}\idxtarget{idx:ch13-retraction}\idxtarget{idx:ch13-geodesic}
-设 $\mathcal{M}\subset\mathcal{E}$ 为欧氏矩阵空间 $\mathcal{E}$（配 Frobenius 内积 $\langle U,V\rangle = \Tr(U^T V)$）的光滑嵌入子流形（卷四·第~1, 4 章）。
+设 $\mathcal{M}\subset\mathcal{E}$ 为欧氏矩阵空间 $\mathcal{E}$（配 Frobenius 内积 $\langle U,V\rangle = \Tr(U^T V)$）的光滑嵌入子流形（卷四·第~1、4、14 章）。
 \begin{enumerate}
   \item 点 $X\in\mathcal{M}$ 处的\term{切空间} $T_X\mathcal{M}$ 由所有过 $X$ 的流形光滑曲线 $c(t)$（$c(0)=X$）的初速度\term{切向量} $\dot{c}(0)$ 组成；其正交补 $N_X\mathcal{M}:=(T_X\mathcal{M})^\perp$ 称为法空间。
   \item 光滑函数 $f:\mathcal{M}\to\R$（具有环境延拓 $\bar{f}:\mathcal{E}\to\R$）在 $X$ 处的\term{黎曼梯度}定义为欧氏梯度的正交切投影：$\operatorname{grad} f(X) = \Proj_{T_X\mathcal{M}}(\grad\bar{f}(X))$。
@@ -270,7 +270,7 @@ PL 条件无需全局凸性甚至允许存在连续的非孤立极小点流形�
 \end{enumerate}
 \end{definition}
 
-下面对计算数学中最核心的两大矩阵流形——\term{Stiefel 流形}\idxtarget{idx:ch13-stiefel-manifold} $\operatorname{St}(n,p):=\{X\in\R^{n\times p} : X^T X = I_p\}$（正交标架集合，维数 $np-\frac{p(p+1)}{2}$）与\term{Grassmann 流形}\idxtarget{idx:ch13-grassmann-manifold} $\operatorname{Gr}(n,p):=\operatorname{St}(n,p)/O(p)$（$\R^n$ 中全体 $p$ 维线性子空间，维数 $p(n-p)$）——完整推导切投影与两类标准回缩。
+下面对计算数学中最核心的两大矩阵流形——\term{Stiefel 流形}\idxtarget{idx:ch13-stiefel-manifold} $\operatorname{St}(n,p):=\{X\in\R^{n\times p} : X^T X = I_p\}$（正交标架集合，维数 $np-\frac{p(p+1)}{2}$）与\term{Grassmann 流形}\idxtarget{idx:ch13-grassmann-manifold} $\operatorname{Gr}(n,p):=\operatorname{St}(n,p)/O(p)$（此处 $\operatorname{Gr}(n,p)$ 表 $\R^n$ 中全体 $p$ 维线性子空间，维数 $p(n-p)$，与卷四·第~14 章的 $\operatorname{Gr}_p(\R^n)$ 一致，而与卷三·第~12 章的 $\operatorname{Gr}(r,n)$ 参数顺序相反）——完整推导切投影与两类标准回缩。
 
 \begin{theorem}[Stiefel 流形的切空间投影、QR 回缩与极分解回缩]\label{thm:ch13-stiefel}
 设 $X\in\operatorname{St}(n,p)$，记对称化算子 $\operatorname{sym}(M):=\frac{1}{2}(M+M^T)$ 与反对称化算子 $\operatorname{skew}(M):=\frac{1}{2}(M-M^T)$。则：
@@ -528,7 +528,7 @@ Saddle f(T=120): GD=6.89e-25 PGD=-0.250000
 \begin{masterbox}[多维视角与跨卷贯通：微分几何、哈密顿动力学与深度学习地貌]
 本章将优化视野延伸至非凸、博弈与弯曲流形，与全书多卷形成立体交汇：
 \begin{enumerate}
-  \item \textbf{黎曼几何与辛力学接口}：定理~\ref{thm:ch13-stiefel} 的 Stiefel/Grassmann 切投影与回缩直接把卷四·第~1, 4 章的嵌入子流形、联络与测地线理论转化为数值代数可执行算法；第~13.2 节中交替 GDA 陷入极限环的根源，恰与第~7 章辛积分器在哈密顿系统上保面积不耗散的本质完全同一。
+  \item \textbf{黎曼几何与辛力学接口}：定理~\ref{thm:ch13-stiefel} 的 Stiefel/Grassmann 切投影与回缩直接把卷四·第~1、4、14 章的嵌入子流形、联络与测地线理论转化为数值代数可执行算法；第~13.2 节中交替 GDA 陷入极限环的根源，恰与第~7 章辛积分器在哈密顿系统上保面积不耗散的本质完全同一。
   \item \textbf{高维统计、概率与随机控制接口}：高斯过程贝叶斯优化直接承接第~10 章后验不确定度量化，并与第~14 章多臂老虎机探索-利用权衡（UCB）共享同一信息论骨架。
   \item \textbf{深度学习与采样接口}：非凸 PL 条件、SVRG 方差缩减与严格鞍点逃逸为第~20 章过参数化神经网络训练动力学（NTK 与梯度流）提供核心分析工具，而对梯度注入持续高斯噪声（代替单次扰动）将在第~16 章自然演化为探索全局非凸势能的 Langevin 蒙特卡洛采样器。
 \end{enumerate}

@@ -69,7 +69,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch12-5}]
-(1) 固定 $x\in\R^d$，构造辅助函数 $\phi_x(z) := f(z) - \langle\grad f(x), z\rangle$。由 $f$ 凸且 $L$-光滑，知 $\phi_x$ 亦凸且 $L$-光滑，且在 $z=x$ 处 $\grad\phi_x(x)=0$ 故 $x$ 为 $\phi_x$ 的全局极小点。对 $\phi_x$ 在任意点 $y$ 处沿负梯度走一步 $y^+ = y - \frac{1}{L}\grad\phi_x(y)$ 并应用下降引理 \eqref{eq:ch12-descent-lemma}：
+(1) 固定 $x\in\R^d$，构造辅助函数 $\phi_x(z) := f(z) - \langle\grad f(x), z\rangle$。由 $f$ 凸且 $L$-光滑，知 $\phi_x$ 亦凸且 $L$-光滑，且在 $z=x$ 处 $\grad\phi_x(x)=0$ 故 $x$ 为 $\phi_x$ 的全局极小点。对 $\phi_x$ 在任意点 $y$ 处沿负梯度走一步 $y^+ = y - \frac{1}{L}\grad\phi_x(y)$ 并应用下降引理式~\eqref{eq:ch12-descent-lemma}：
 \[
   \phi_x(x) \le \phi_x(y^+) \le \phi_x(y) - \frac{1}{2L}\|\grad\phi_x(y)\|_2^2,
 \]

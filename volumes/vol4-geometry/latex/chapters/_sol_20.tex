@@ -58,13 +58,13 @@
 记内部顶点数、边界顶点数、内部边数、边界边数分别为 $|V_{\mathrm{int}}|,\,|V_\partial|,\,|E_{\mathrm{int}}|,\,|E_\partial|$，则 $|V| = |V_{\mathrm{int}}| + |V_\partial|$，$|E| = |E_{\mathrm{int}}| + |E_\partial|$。
 
 因边界 $\partial K$ 是若干条互不相交的闭多边形环，每条环上顶点数等于边数，故有
-\begin{equation}\label{eq:ch20-sol-bdry}
+\[
   |V_\partial| = |E_\partial|.
-\end{equation}
+\]
 另一方面，对三角形与边做关联双计数：每个三角形有 $3$ 条边，每条内部边恰好邻接 $2$ 个三角形，每条边界边恰好邻接 $1$ 个三角形，因此
-\begin{equation}\label{eq:ch20-sol-double}
+\[
   3|F| = 2|E_{\mathrm{int}}| + |E_\partial| = 2|E| - |E_\partial|.
-\end{equation}
+\]
 现在直接将内部角亏与边界测地曲率相加，并利用所有三角形内角之和等于 $\pi|F|$：
 \begin{align*}
   \sum_{v\in\mathrm{int}(K)} K_v + \sum_{v\in\partial K} k_g(v)
@@ -73,7 +73,7 @@
   &= 2\pi|V_{\mathrm{int}}| + \pi|V_\partial| - \sum_{f\in F}\sum_{v\in f}\theta_{v,f} \\
   &= 2\pi|V| - \pi|V_\partial| - \pi|F|.
 \end{align*}
-将 \eqref{eq:ch20-sol-bdry} 与 \eqref{eq:ch20-sol-double} 中的 $|V_\partial| + |F| = |E_\partial| + |F| = 2|E| - 2|F|$ 代入上式，立得
+联立上述 $|V_\partial|=|E_\partial|$ 与 $3|F|=2|E|-|E_\partial|$，得 $|V_\partial|+|F|=|E_\partial|+|F|=2|E|-2|F|$，代入上式，立得
 \[
   \sum_{v\in\mathrm{int}(K)} K_v + \sum_{v\in\partial K} k_g(v)
   = 2\pi|V| - \pi(2|E| - 2|F|)

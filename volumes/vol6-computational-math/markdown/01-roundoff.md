@@ -25,10 +25,9 @@
 > 采用**向最近值舍入、平局取偶**规则且无上溢或下溢至次正规数时，记 $\operatorname{fl}(\cdot)$ 为浮点求值算子，满足**标准浮点算术模型**：
 >
 > $$
->
->   \operatorname{fl}(x \circ y) = (x \circ y)(1 + \delta),
+> \operatorname{fl}(x \circ y) = (x \circ y)(1 + \delta),
 >   \qquad |\delta| \le u,
->   \qquad \circ \in \{+, -, \times, \div\},
+>   \qquad \circ \in \{+, -, \times, \div\}, \tag{1.1}
 > $$
 >
 > 同理 $\operatorname{fl}(\sqrt{x})=\sqrt{x}(1+\delta)$（$|\delta|\le u$）。若硬件支持**融合乘加**（FMA）指令，则 $\operatorname{fl}(ab+c)=(ab+c)(1+\delta)$ 仅引入一次舍入，避免中间乘积截断。
@@ -56,12 +55,11 @@
 由 $f(x+\Delta x) = f(x) + Df(x)\Delta x + o(\|\Delta x\|)$ 立即可得数值误差分析的黄金准则：若 $\widehat{y}=f(x+\Delta x)$ 且相对扰动 $\eta = \|\Delta x\|/\|x\|$ 充分小，则相对前向误差满足
 
 $$
-
-  \frac{\|\widehat{y}-f(x)\|}{\|f(x)\|}
-  \le \kappa(f,x)\,\eta + o(\eta).
+\frac{\|\widehat{y}-f(x)\|}{\|f(x)\|}
+  \le \kappa(f,x)\,\eta + o(\eta). \tag{1.2}
 $$
 
-公式 (定义 1.2) 划清了责任边界：算法设计师追求将后向误差压至 $O(u)$；若问题本身病态（$\kappa(f,x)\gg 1$），即便最完美的后向稳定算法仍会产生大前向误差。
+公式 (1.2) 划清了责任边界：算法设计师追求将后向误差压至 $O(u)$；若问题本身病态（$\kappa(f,x)\gg 1$），即便最完美的后向稳定算法仍会产生大前向误差。
 
 为在多步浮点运算中简洁追踪乘积形如 $\prod_{j=1}^k(1+\delta_j)^{\pm 1}$ 的累计舍入，引入如下标准工具引理。
 
@@ -104,7 +102,7 @@ $$
 $$ $\blacksquare$
 
 > [!IMPORTANT] 定理 1.4（顺序求和、二叉求和与内积的后向误差）
-> 设 $x_1,\dots,x_n$ 为已精确存储的浮点数，$(n-1)u<1$，每步算术服从模型 (定义 1.1)。
+> 设 $x_1,\dots,x_n$ 为已精确存储的浮点数，$(n-1)u<1$，每步算术服从模型 (1.1)。
 >
 > 1. **顺序左累加** $s_n = (((x_1+x_2)+x_3)+\cdots+x_n)$ 的计算结果 $\widehat{s}_n$ 满足
 >
@@ -117,9 +115,8 @@ $$ $\blacksquare$
 >   从而它是分量级后向稳定的；当精确和 $s_n=\sum_{i=1}^n x_i\neq 0$ 时，相对前向误差界为
 >
 > $$
->
->     \frac{|\widehat{s}_n - s_n|}{|s_n|}
->     \le \gamma_{n-1}\cdot\frac{\sum_{i=1}^n |x_i|}{\bigl|\sum_{i=1}^n x_i\bigr|}.
+> \frac{|\widehat{s}_n - s_n|}{|s_n|}
+>     \le \gamma_{n-1}\cdot\frac{\sum_{i=1}^n |x_i|}{\bigl|\sum_{i=1}^n x_i\bigr|}. \tag{1.3}
 > $$
 > 2. **平衡二叉配对求和**将上述因子 $\gamma_{n-1}$ 锐降至 $\gamma_{\lceil\log_2 n\rceil}$。
 > 3. **向量内积** $\widehat{z} = \operatorname{fl}(x^T y)$（$x,y\in{\mathbb{R}}^n$，$nu<1$）满足 $|\widehat{z}-x^T y|\le \gamma_n |x|^T |y|$。
@@ -132,13 +129,13 @@ $$
   \qquad |\delta_j|\le u.
 $$
 
-对每一项分别应用引理 1.3（$x_1,x_2$ 经历 $n-1$ 次舍入，$x_i$ 经历 $n-i+1$ 次舍入），立得 $|\theta_i|\le \gamma_{n-1}$。绝对误差满足 $|\widehat{s}_n-s_n| = |\sum_i x_i\theta_i|\le \gamma_{n-1}\sum_i |x_i|$，除以 $|s_n|$ 即得 (定理 1.4)。
+对每一项分别应用引理 1.3（$x_1,x_2$ 经历 $n-1$ 次舍入，$x_i$ 经历 $n-i+1$ 次舍入），立得 $|\theta_i|\le \gamma_{n-1}$。绝对误差满足 $|\widehat{s}_n-s_n| = |\sum_i x_i\theta_i|\le \gamma_{n-1}\sum_i |x_i|$，除以 $|s_n|$ 即得 (1.3)。
 
 (2) 将 $n$ 项作为深度至多为 $h=\lceil\log_2 n\rceil$ 的满二叉树叶节点，自底向上逐层两两相加。每个输入元素 $x_i$ 从叶到根仅参与至多 $h$ 次加法，故仅乘以至多 $h$ 个 $(1+\delta)$ 因子，应用引理 1.3 即得 $|\theta_i|\le \gamma_h$。
 
 (3) 每个乘积满足 $\operatorname{fl}(x_i y_i)=x_i y_i(1+\eta_i)$（$|\eta_i|\le u$），随后对 $n$ 个乘积作顺序求和，每个分量 $x_i y_i$ 至多经历 $1+(n-1)=n$ 次舍入，故 $\widehat{z}=\sum_{i=1}^n x_i y_i(1+\tilde\theta_i)$ 且 $|\tilde\theta_i|\le \gamma_n$，取绝对值即证。 $\blacksquare$
 
-式 (定理 1.4) 精确揭示了**灾难性相消**的根源：因子 $\kappa_{\mathrm{sum}}(x) := \frac{\sum |x_i|}{|\sum x_i|}$ 恰是求和问题在 $\ell_\infty$ 相对扰动下的条件数！当正负大数相消使 $|\sum x_i|\ll \sum |x_i|$ 时，即便顺序求和与二叉求和都是后向稳定的，前向相对误差仍会被 $\kappa_{\mathrm{sum}}(x)$ 巨幅放大。
+式 (1.3) 精确揭示了**灾难性相消**的根源：因子 $\kappa_{\mathrm{sum}}(x) := \frac{\sum |x_i|}{|\sum x_i|}$ 恰是求和问题在 $\ell_\infty$ 相对扰动下的条件数！当正负大数相消使 $|\sum x_i|\ll \sum |x_i|$ 时，即便顺序求和与二叉求和都是后向稳定的，前向相对误差仍会被 $\kappa_{\mathrm{sum}}(x)$ 巨幅放大。
 
 #### 例 1.5（对数配分函数（Log-Sum-Exp）的上下溢防护与二阶几何）
 
@@ -186,9 +183,8 @@ $$
 > 2. **伴随量与反向模式（VJP）**：给定输出余向量 $\bar{y}=w\in{\mathbb{R}}^m$，记目标标量 $\psi(x):=w^T f(x)$。在完成前向求值并记录中间值（称为**磁带**，tape）后，初始化输出伴随量 $\bar{v}_{L-m+r}=w_r$（其余节点初始化为 $0$），按*逆拓扑序* $k=L,\dots,1$ 累加伴随量（称为**伴随回扫**）：
 >
 > $$
->
->     \bar{v}_j \;\mathrel{+}=\; \bar{v}_k\,\frac{\partial \varphi_k}{\partial v_j},
->     \qquad \forall j\in\mathrm{Pa}(k),
+> \bar{v}_j \;\mathrel{+}=\; \bar{v}_k\,\frac{\partial \varphi_k}{\partial v_j},
+>     \qquad \forall j\in\mathrm{Pa}(k), \tag{1.4}
 > $$
 >
 >   等价地 $\bar{v}_j = \sum_{k\in\mathrm{Ch}(j)} \bar{v}_k \frac{\partial \varphi_k}{\partial v_j}$。回扫结束时，输入节点的伴随向量 $(\bar{v}_{1-n},\dots,\bar{v}_0)^T$ 恰为**向量雅可比积**（VJP）$J_f(x)^T w$。
@@ -235,7 +231,7 @@ $$
 > [!IMPORTANT] 定理 1.8（廉价梯度原理（Baur–Strassen 定理））
 > 设 $f:{\mathbb{R}}^n\to{\mathbb{R}}$ 可由含 $S$ 个二元算术门（加、减、乘、除）的算术计算图求值。则存在计算值与完整梯度 $(f(x),\nabla f(x))\in{\mathbb{R}}^{n+1}$ 的算术计算图，其总运算次数不超过 $5S$（更一般地，对一般基本原语 DAG，若每类原语的局部偏导求值与乘加开销不超过原语自身的常数倍 $c_0$，则反向模式求 $\nabla f(x)$ 的总时间不超过前向求值的 $(1+c_0)$ 倍，与输入维数 $n$ 无关）。
 
-**证明.** 沿拓扑序 $k=1,\dots,S$ 追踪前向计算图的每个门 $v_k = \varphi_k(v_a, v_b)$（总计 $S$ 次运算）。在反向回扫中，每个节点 $k$ 按 (定义 1.6) 仅须更新其至多两个父节点 $a,b$ 的伴随量：
+**证明.** 沿拓扑序 $k=1,\dots,S$ 追踪前向计算图的每个门 $v_k = \varphi_k(v_a, v_b)$（总计 $S$ 次运算）。在反向回扫中，每个节点 $k$ 按 (1.4) 仅须更新其至多两个父节点 $a,b$ 的伴随量：
 
 - 若 $v_k = v_a \pm v_b$，则局部偏导为 $\pm 1$，更新 $\bar{v}_a \mathrel{+}= \bar{v}_k$、$\bar{v}_b \mathrel{+}= \pm\bar{v}_k$ 共耗 $2$ 次加/减法；
 - 若 $v_k = v_a \cdot v_b$，则更新 $\bar{v}_a \mathrel{+}= \bar{v}_k v_b$、$\bar{v}_b \mathrel{+}= \bar{v}_k v_a$ 共耗 $2$ 次乘法与 $2$ 次加法（共 $4$ 次运算）；
@@ -243,12 +239,12 @@ $$
 
 由此可见，无论哪个门，反向阶段每个前向门最多引入 $4$ 次额外算术运算。连同前向求值本身的 $S$ 次运算，总运算次数严格不超过 $S + 4S = 5S$（且每个输入节点至多被作为父节点累加，无需再额外遍历维数 $n$）。 $\blacksquare$
 
-反向模式的代价并不在时间而在**内存**：计算局部偏导 $\frac{\partial\varphi_k}{\partial v_j}$ 往往需要前向中间值 $v_j$（如乘法 $v_a v_b$），故朴素反向模式需保存长度为 $L$ 的全部前向磁带，空间复杂度为 $O(L)$。当深度 $L$ 极大时，采用**检查点重算**（checkpointing）：仅缓存 $\sqrt{L}$ 个分段检查点，回扫至某段时从该段检查点重新前向演进，即可把内存降至 $O(\sqrt{L})$ 而仅增加一倍前向时间（更优的二项树排布可将内存压至 $O(\log L)$，代价为 $O(L\log L)$）。表定理 1.8 汇总了四类求导范式的量化对比（标量输出 $f:{\mathbb{R}}^n\to{\mathbb{R}}$，单次前向时间 $T$、深度 $L$）。
+反向模式的代价并不在时间而在**内存**：计算局部偏导 $\frac{\partial\varphi_k}{\partial v_j}$ 往往需要前向中间值 $v_j$（如乘法 $v_a v_b$），故朴素反向模式需保存长度为 $L$ 的全部前向磁带，空间复杂度为 $O(L)$。当深度 $L$ 极大时，采用**检查点重算**（checkpointing）：仅缓存 $\sqrt{L}$ 个分段检查点，回扫至某段时从该段检查点重新前向演进，即可把内存降至 $O(\sqrt{L})$ 而仅增加一倍前向时间（更优的二项树排布可将内存压至 $O(\log L)$，代价为 $O(L\log L)$）。表 1.1 汇总了四类求导范式的量化对比（标量输出 $f:{\mathbb{R}}^n\to{\mathbb{R}}$，单次前向时间 $T$、深度 $L$）。
 
 
 
 
-**表：数值差分、符号微分、前向模式与反向模式 AD 的核心指标对比（$f:{\mathbb{R}}^n\to{\mathbb{R}}$）**
+**表 1.1：数值差分、符号微分、前向模式与反向模式 AD 的核心指标对比（$f:{\mathbb{R}}^n\to{\mathbb{R}}$）**
 
 
 | 求导范式 | 梯度时间复杂度 | 额外内存 | 精度与主要局限 |
@@ -273,15 +269,13 @@ $$
 > 2. 总损失关于参数的梯度可由**伴随线性系统**单次求解给出：先解 $d\times d$ 线性方程
 >
 > $$
->
->     A^T \lambda = -\nabla_z L(z^*, \theta),
+> A^T \lambda = -\nabla_z L(z^*, \theta), \tag{1.5}
 > $$
 >
 >   再按单次 VJP 合成最终梯度
 >
 > $$
->
->     \nabla \ell(\theta) = \nabla_\theta L(z^*, \theta) + B^T \lambda.
+> \nabla \ell(\theta) = \nabla_\theta L(z^*, \theta) + B^T \lambda. \tag{1.6}
 > $$
 > 3. 特别地，对不动点层 $z^* = T(z^*,\theta)$（取 $F(z,\theta)=z-T(z,\theta)$），当局部压缩系数 $\|\partial_z T(z^*,\theta)\|\le q < 1$ 时，$I-\partial_z T$ 由 Neumann 级数自动可逆，且伴随方程化为 $(I-\partial_z T)^T \mu = \nabla_z L$，$\nabla\ell(\theta)=\nabla_\theta L + (\partial_\theta T)^T\mu$（此处 $\mu=-\lambda$）。
 
@@ -296,9 +290,9 @@ $$
   = \nabla_\theta L + B^T \lambda,
 $$
 
-其中 $\lambda := -A^{-T}\nabla_z L$ 恰为 (定理 1.9) 的唯一解。注意整个过程仅须知道收敛后的最终解 $z^*$，无需保存求解器的任何中间迭代轨迹，且当 $d$ 很大时，方程 (定理 1.9) 只需用反向 AD 提供矩阵-向量乘 $v\mapsto A^T v$，交由第 3 章的 Krylov 迭代求解器（如 GMRES/CG）即可。
+其中 $\lambda := -A^{-T}\nabla_z L$ 恰为 (1.5) 的唯一解。注意整个过程仅须知道收敛后的最终解 $z^*$，无需保存求解器的任何中间迭代轨迹，且当 $d$ 很大时，方程 (1.5) 只需用反向 AD 提供矩阵-向量乘 $v\mapsto A^T v$，交由第 3 章的 Krylov 迭代求解器（如 GMRES/CG）即可。
 
-(3) 当 $F(z,\theta)=z-T(z,\theta)$ 时，$A = I-\partial_z T$、$B=-\partial_\theta T$。由 $\|\partial_z T\|\le q<1$，Neumann 级数 $\sum_{k=0}^\infty (\partial_z T)^k$ 绝对收敛且为 $A^{-1}$（同时满足 $\|A^{-1}\|\le \frac{1}{1-q}$）。令 $\mu=-\lambda$ 代入 (定理 1.9) 与 (定理 1.9) 即得结论。 $\blacksquare$
+(3) 当 $F(z,\theta)=z-T(z,\theta)$ 时，$A = I-\partial_z T$、$B=-\partial_\theta T$。由 $\|\partial_z T\|\le q<1$，Neumann 级数 $\sum_{k=0}^\infty (\partial_z T)^k$ 绝对收敛且为 $A^{-1}$（同时满足 $\|A^{-1}\|\le \frac{1}{1-q}$）。令 $\mu=-\lambda$ 代入 (1.5) 与 (1.6) 即得结论。 $\blacksquare$
 
 该定理对无约束极小化层 $z^*(\theta)=\operatorname*{arg\,min}_z g(z,\theta)$ 同样直接适用：取 $F(z,\theta)=\nabla_z g(z,\theta)=0$，则 $A=\nabla^2_{zz} g(z^*,\theta)$ 为对称正定 Hessian，伴随系统 $( \nabla^2_{zz} g )\lambda = -\nabla_z L$ 可直接用共轭梯度法高效求解。
 
@@ -327,7 +321,7 @@ $$
 由 Banach 压缩定理（卷二·第 3 章），$\|z_k - z^*\|\le q^k \|z_0 - z^*\|$；结合 $A_k, B_k$ 关于 $z$ 的 Lipschitz 连续性，存在常数 $M_1>0$ 使 $\|(A_k-A_*)J_* + (B_k-B_*)\| \le M_1 q^k$。令 $e_k := \|J_k - J_*\|$，则 $e_{k+1} \le q e_k + M_1 q^k$。两边同除以 $q^{k+1}$ 得 $\frac{e_{k+1}}{q^{k+1}} \le \frac{e_k}{q^k} + \frac{M_1}{q}$，累加 $k$ 步即得 $e_k \le \bigl(e_0 + \frac{M_1}{q} k\bigr)q^k = O(k q^{k-1})$。 $\blacksquare$
 
 > [!WARNING] 按状态残差早停导致的“一步梯度骗局”
-> 自动微分只忠实求取*实际执行代码路径*的导数，而非数学极限的导数。考虑一维收缩映射 $z_{k+1} = 0.99 z_k + \theta$，在 $\theta=0$、初值 $z_0=0$ 处启动带容差停机的迭代求解器：第 $1$ 步后 $z_1=0$，状态残差 $|z_1-z_0|=0$ 立即触发早停！然而对该单步执行路径做反向 AD 返回 $\frac{\mathrm{d} z_1}{\mathrm{d}\theta}=1$，而真实不动点 $z^*(\theta)=\frac{\theta}{1-0.99}=100\theta$ 的导数为 $100$，相对梯度误差高达 $\mathbf{99\%}$！由此可见，隐式层的梯度精度不仅依赖状态残差 $\|z_k-T(z_k,\theta)\|$，还须独立监控伴随方程 (定理 1.9) 的线性残差 $\|A^T\lambda + \nabla_z L\|$。
+> 自动微分只忠实求取*实际执行代码路径*的导数，而非数学极限的导数。考虑一维收缩映射 $z_{k+1} = 0.99 z_k + \theta$，在 $\theta=0$、初值 $z_0=0$ 处启动带容差停机的迭代求解器：第 $1$ 步后 $z_1=0$，状态残差 $|z_1-z_0|=0$ 立即触发早停！然而对该单步执行路径做反向 AD 返回 $\frac{\mathrm{d} z_1}{\mathrm{d}\theta}=1$，而真实不动点 $z^*(\theta)=\frac{\theta}{1-0.99}=100\theta$ 的导数为 $100$，相对梯度误差高达 $\mathbf{99\%}$！由此可见，隐式层的梯度精度不仅依赖状态残差 $\|z_k-T(z_k,\theta)\|$，还须独立监控伴随方程 (1.5) 的线性残差 $\|A^T\lambda + \nabla_z L\|$。
 
 ## 1.4 数值镜像：失正交翻车、自包含反向 AD 引擎与隐式层求导
 
@@ -519,7 +513,7 @@ Unroll K=15: rel_grad_err=3.138e-08
 
 ## 本章习题
 
-1. **1.1** **[基础]**  求开篇函数 $f(x)=\sqrt{1+x}-1$（$x>0$）的精确相对条件数 $\kappa(f,x)$ 与极限 $\lim_{x\to 0^+}\kappa(f,x)$；再对比在标准浮点模型 (定义 1.1) 下直接求值与共轭改写 $x/(\sqrt{1+x}+1)$ 的相对前向误差量级。
+1. **1.1** **[基础]**  求开篇函数 $f(x)=\sqrt{1+x}-1$（$x>0$）的精确相对条件数 $\kappa(f,x)$ 与极限 $\lim_{x\to 0^+}\kappa(f,x)$；再对比在标准浮点模型 (1.1) 下直接求值与共轭改写 $x/(\sqrt{1+x}+1)$ 的相对前向误差量级。
 2. **1.2** **[基础]**  解释为何单步浮点加法本身严格后向稳定（相对后向误差 $\le u$），却仍可能在顺序累加 $2^{53}, 1, -2^{53}$ 时产生 $100\%$ 的相对前向误差，并指出具体触发的舍入规则与条件数。
 3. **1.3** **[进阶]**  设标量函数 $f(x_1,x_2) = x_1 x_2 + \sin(x_1) + \log(x_2)$（$x_2>0$）。写出其拓扑有序的计算图，分别手工执行前向模式（沿 $v=(1,-1)^T$）与反向模式（求 $\nabla f(x)$），并用点积检验核对二者一致。
 4. **1.4** **[进阶]**  考察线性不动点迭代 $z_{k+1}=a z_k + \theta$（$|a|<1$，$z_0=0$）。求展开 $k$ 步的导数 $s_k=\frac{\mathrm{d} z_k}{\mathrm{d}\theta}$ 与精确隐式导数 $s_*$ 的相对误差；当 $a=0.99, \theta=0$ 时，求出使相对梯度误差不超过 $10^{-3}$ 所需的最少迭代步数 $k$，并给出无须预知 $s_*$ 的后验残差停机判据。
@@ -530,5 +524,5 @@ $$
     \le \frac{\kappa(A)\,\|\Delta A\|/\|A\|}{1 - \kappa(A)\,\|\Delta A\|/\|A\|},
 $$
 
-  其中 $\kappa(A)=\|A\|\|A^{-1}\|$ 为矩阵条件数。
+  其中 $\kappa(A)=\|A\|\|A^{-1}\|$ 为矩阵条件数（可逆性与逆矩阵范数界即卷二·第 3 章引理 3.10 的 Neumann 级数扰动引理）。
 6. **1.6** **[编程]**  编写自包含 Python 程序，在双精度下对交错调和级数 $S_N = \sum_{k=1}^{N} \frac{(-1)^{k-1}}{k}$（$N=10^5$）以及病态相消序列 $[10^{16}, 1, 1, \dots, 1, -10^{16}]$（含 $10^5$ 个 $1$）分别比较四种求和方法：（a）顺序累加；（b）平衡二叉求和；（c）Kahan 补偿求和；（d）先排序/高精度真值对照，定量输出各方法的绝对与相对误差并验证 Kahan 补偿对顺序误差的消除效果。

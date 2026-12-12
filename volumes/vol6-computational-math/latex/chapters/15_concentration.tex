@@ -55,7 +55,7 @@
     \Prob(S_n \ge t) \le \exp\!\left(-\frac{t^2 / 2}{v + M t / 3}\right).
   \end{equation}
 \end{enumerate}
-两式对 $-S_n$ 同样成立，从而双侧偏差 $\Prob(|S_n|\ge t)$ 至多为右端两倍。
+两式对 $-S_n$ 同样成立，从而双侧偏差 $\Prob(|S_n|\ge t)$ 至多为右端两倍（其中有界独立和的 Hoeffding 集中界与卷二·第~20 章习题 20.5 直接呼应）。
 \end{theorem}
 
 \begin{proof}
@@ -359,7 +359,7 @@
 \begin{enumerate}
   \item \textbf{孤边消去与顶点上界}：若某条无向边在闭路中仅被遍历 $1$ 次，由上三角元素独立性与零均值，该项期望恒为 $0$。故所有非零贡献的闭路必使每条边至少经过 $2$ 次，从而 $e \le \lfloor p/2\rfloor$。又因为 $G(\mathbf{i})$ 是连通图，必满足 $v \le e + 1 \le \lfloor p/2\rfloor + 1$。
   \item \textbf{奇数阶与退化偶数阶归零}：同构类相同的闭路总数随 $d$ 增长阶恰为 $d(d-1)\cdots(d-v+1) = d^v(1+O(d^{-1}))$，且每项期望一致有界于 $M_p$。当 $p$ 为奇数时，$v \le \frac{p+1}{2} < 1 + \frac{p}{2}$，故每类贡献均为 $O(d^{-1/2})\to 0$。当 $p=2k$ 为偶数时，若 $v\le k$ 则贡献为 $O(d^{-1})\to 0$。
-  \item \textbf{双遍历树与 Catalan 计数}：唯一在 $d\to\infty$ 下存活的主项满足 $v = k+1$ 且 $e = k$。含 $k+1$ 个顶点与 $k$ 条边的连通图必为\term{树}，且长度 $2k$ 的闭路必须恰将树的每条边正反各走一次（恰有 $k$ 次“离开树根的发现步”与 $k$ 次“回溯步”，且任一前缀中发现步不少于回溯步）。这与长度为 $2k$ 的 Dyck 路径（等价于 $2k$ 个点的非交叉配对，卷五·第~2 章）一一对应，总数恰为第 $k$ 个 Catalan 数 $C_k = \frac{1}{k+1}\binom{2k}{k}$。每棵有根平面树对应 $d(d-1)\cdots(d-k)=d^{k+1}(1+o(1))$ 种顶点标号，且每条非对角树边恰出现两次贡献因子 $\E[W_{ab}^2]=1$，故主项极限精确为 $C_k$。
+  \item \textbf{双遍历树与 Catalan 计数}：唯一在 $d\to\infty$ 下存活的主项满足 $v = k+1$ 且 $e = k$。含 $k+1$ 个顶点与 $k$ 条边的连通图必为\term{树}，且长度 $2k$ 的闭路必须恰将树的每条边正反各走一次（恰有 $k$ 次“离开树根的发现步”与 $k$ 次“回溯步”，且任一前缀中发现步不少于回溯步）。这与长度为 $2k$ 的 Dyck 路径（等价于 $2k$ 个点的非交叉配对，卷五·第~1 章）一一对应，总数恰为第 $k$ 个 Catalan 数 $C_k = \frac{1}{k+1}\binom{2k}{k}$。每棵有根平面树对应 $d(d-1)\cdots(d-k)=d^{k+1}(1+o(1))$ 种顶点标号，且每条非对角树边恰出现两次贡献因子 $\E[W_{ab}^2]=1$，故主项极限精确为 $C_k$。
   \item \textbf{半圆密度验证}：令 $x = 2\cos\theta$，直接积分即得半圆律的偶阶矩
   \[
     \frac{1}{2\pi}\int_{-2}^2 x^{2k}\sqrt{4-x^2}\,\dd x
@@ -536,7 +536,7 @@ MatBern t=0.65: emp=0.0000 bd=0.1663 max=0.471
 \begin{masterbox}[多维视角与跨卷贯通：集中现象、组合计数与高维学习理论]
 本章建立的高维概率工具箱连接着全书的组合、线代、优化与统计学习脉络：
 \begin{enumerate}
-  \item \textbf{组合与数值线代接口}：Wigner 半圆律的矩法证明直接调用卷五·第~2 章的 Catalan 非交叉计数；JL 引理与 Count-Sketch 构成本卷第~4 章随机草图最小二乘与低秩逼近（Randomized SVD）的理论核心，而 $\varepsilon$-网将有限点保距无缝提升至整个子空间嵌入。
+  \item \textbf{组合与数值线代接口}：Wigner 半圆律的矩法证明直接调用卷五·第~1 章的 Catalan 非交叉计数；JL 引理与 Count-Sketch 构成本卷第~4 章随机草图最小二乘与低秩逼近（Randomized SVD）的理论核心，而 $\varepsilon$-网将有限点保距无缝提升至整个子空间嵌入。
   \item \textbf{采样与传输接口}：高斯等周不等式与 Talagrand 传输熵不等式（$W_2^2 \le 2\KL$）将在第~16 章的对数 Sobolev 不等式与第~17 章最优传输几何中深化为 Ricci 曲率下界（Bakry--\'Emery 判据）的统一框架。
   \item \textbf{统计学习与深度学习接口}：Hoeffding、Bernstein 与 McDiarmid 不等式是第~18--19 章 Rademacher 复杂度泛化界与极小极大估计下界的基本模块；Marchenko--Pastur 律则直接刻画第~20 章宽神经网络经验神经正切核（NTK）与随机特征回归中的双下降（double descent）奇点 $c=1$。
 \end{enumerate}

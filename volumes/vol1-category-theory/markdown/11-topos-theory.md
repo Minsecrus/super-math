@@ -28,18 +28,18 @@ flowchart LR
     n1_0 -.->|"\chi_m"| n1_1
 ```
 
-注意在任意带终对象 $1$ 的范畴中，任何从 $1$ 出发的态射都是单态射，且单态射沿任意态射的拉回仍是单态射。因此拉回操作 $\chi \mapsto \chi^*(\mathrm{true})$ 给出了态射集 $\Hom_{\mathcal{E}}(X, \Omega)$ 与 $X$ 的子对象集合 $\Sub_{\mathcal{E}}(X)$（即切片范畴 $\mathcal{E}/X$ 中单态射的同构类）之间的自然对应！
+注意在任意带终对象 $1$ 的范畴中，任何从 $1$ 出发的态射都是单态射，且单态射沿任意态射的拉回仍是单态射。因此拉回操作 $\chi \mapsto \chi^*(\mathrm{true})$ 给出了态射集 $\operatorname{Hom}_{\mathcal{E}}(X, \Omega)$ 与 $X$ 的子对象集合 $\operatorname{Sub}_{\mathcal{E}}(X)$（即切片范畴 $\mathcal{E}/X$ 中单态射的同构类）之间的自然对应！
 
 > [!IMPORTANT] 命题 11.2（子对象分类子的米田刻画）
-> 设 $\mathcal{E}$ 具有拉回与终对象 $1$ 且良幂（每个 $\Sub_{\mathcal{E}}(X)$ 为集合）。记拉回诱导的逆变子对象函子为 $\Sub_{\mathcal{E}} : \mathcal{E}^{\mathrm{op}} \to \mathbf{Set}$。则 $\mathcal{E}$ 存在子对象分类子 $(\Omega, \mathrm{true})$，当且仅当函子 $\Sub_{\mathcal{E}}$ 是**可表函子**，即存在自然同构
+> 设 $\mathcal{E}$ 具有拉回与终对象 $1$ 且良幂（每个 $\operatorname{Sub}_{\mathcal{E}}(X)$ 为集合）。记拉回诱导的逆变子对象函子为 $\operatorname{Sub}_{\mathcal{E}} : \mathcal{E}^{\mathrm{op}} \to \mathbf{Set}$。则 $\mathcal{E}$ 存在子对象分类子 $(\Omega, \mathrm{true})$，当且仅当函子 $\operatorname{Sub}_{\mathcal{E}}$ 是**可表函子**，即存在自然同构
 >
 > $$
-> \Sub_{\mathcal{E}}(X) \cong \Hom_{\mathcal{E}}(X, \Omega) \qquad (\text{关于 } X \in \mathcal{E} \text{ 自然}).
+> \operatorname{Sub}_{\mathcal{E}}(X) \cong \operatorname{Hom}_{\mathcal{E}}(X, \Omega) \qquad (\text{关于 } X \in \mathcal{E} \text{ 自然}).
 > $$
 >
->   更进一步，$\mathrm{true} : 1 \hookrightarrow \Omega$ 正是米田引理下对应于 $\id_{\Omega} \in \Hom_{\mathcal{E}}(\Omega, \Omega)$ 的**泛子对象**（也是单态射与拉回方框所成范畴 $\mathrm{Mono}(\mathcal{E})$ 中的终对象）。
+>   更进一步，$\mathrm{true} : 1 \hookrightarrow \Omega$ 正是米田引理下对应于 $\mathrm{id}_{\Omega} \in \operatorname{Hom}_{\mathcal{E}}(\Omega, \Omega)$ 的**泛子对象**（也是单态射与拉回方框所成范畴 $\mathrm{Mono}(\mathcal{E})$ 中的终对象）。
 
-**证明.** 由第 4 章米田引理，自然同构 $\Sub_{\mathcal{E}}(-) \cong \Hom_{\mathcal{E}}(-, \Omega)$ 唯一对应于一个泛元素 $t \in \Sub_{\mathcal{E}}(\Omega)$（代表某个单态射 $t : T \hookrightarrow \Omega$），使得对每个对象 $X$ 与子对象 $m \in \Sub_{\mathcal{E}}(X)$，存在唯一 $\chi : X \to \Omega$ 使 $\chi^*(t) = m$（即构成拉回方框）。只需验证 $T$ 必为终对象 $1$：对任意对象 $X$，恒等态射 $\id_X : X \hookrightarrow X$ 为单态射，故存在拉回图将 $X$ 映到 $T$，表明存在态射 $X \to T$；若另有两个态射 $f, g : X \rightrightarrows T$，则 $t \circ f = \chi_1$ 与 $t \circ g = \chi_2$ 沿 $t$ 的拉回皆为 $\id_X : X \hookrightarrow X$（因 $t$ 是单态射，核对就是对角），由分类唯一性得 $t \circ f = t \circ g$，再由 $t$ 单得 $f = g$。故 $T \cong 1$。 $\blacksquare$
+**证明.** 由第 4 章米田引理，自然同构 $\operatorname{Sub}_{\mathcal{E}}(-) \cong \operatorname{Hom}_{\mathcal{E}}(-, \Omega)$ 唯一对应于一个泛元素 $t \in \operatorname{Sub}_{\mathcal{E}}(\Omega)$（代表某个单态射 $t : T \hookrightarrow \Omega$），使得对每个对象 $X$ 与子对象 $m \in \operatorname{Sub}_{\mathcal{E}}(X)$，存在唯一 $\chi : X \to \Omega$ 使 $\chi^*(t) = m$（即构成拉回方框）。只需验证 $T$ 必为终对象 $1$：对任意对象 $X$，恒等态射 $\mathrm{id}_X : X \hookrightarrow X$ 为单态射，故存在拉回图将 $X$ 映到 $T$，表明存在态射 $X \to T$；若另有两个态射 $f, g : X \rightrightarrows T$，则 $t \circ f = \chi_1$ 与 $t \circ g = \chi_2$ 沿 $t$ 的拉回皆为 $\mathrm{id}_X : X \hookrightarrow X$（因 $t$ 是单态射，核对就是对角），由分类唯一性得 $t \circ f = t \circ g$，再由 $t$ 单得 $f = g$。故 $T \cong 1$。 $\blacksquare$
 
 将第 9 章的笛卡尔闭范畴与有限极限、子对象分类子合璧，即得 Lawvere 与 Tierney 在 1969–1970 年提炼出的初等 Topos 定义。
 
@@ -51,7 +51,7 @@ flowchart LR
 > 3. $\mathcal{E}$ 具有**子对象分类子** $\mathrm{true} : 1 \to \Omega$。
 
 > **注 11.4（幂对象等价定义与 Paré 定理的魔力）**：
-  初等 Topos 还存在一个更为凝练的等价定义：$\mathcal{E}$ 是初等 Topos 当且仅当它具有有限极限，且对每个对象 $A$ 存在**幂对象（power object）** $PA$（表出函子 $\operatorname{Sub}(- \times A) \cong \Hom_{\mathcal{E}}(-, PA)$，直观上就是 $PA = \Omega^A$，特别地 $\Omega = P1$）。
+  初等 Topos 还存在一个更为凝练的等价定义：$\mathcal{E}$ 是初等 Topos 当且仅当它具有有限极限，且对每个对象 $A$ 存在**幂对象（power object）** $PA$（表出函子 $\operatorname{Sub}(- \times A) \cong \operatorname{Hom}_{\mathcal{E}}(-, PA)$，直观上就是 $PA = \Omega^A$，特别地 $\Omega = P1$）。
 
   定义中只字未提余极限，然而 1974 年 Robert Paré 证明了一个惊人定理：逆变幂集函子 $P = \Omega^{(-)} : \mathcal{E}^{\mathrm{op}} \to \mathcal{E}$ 是**单子性的（monadic）**（借助 Beck 单子性定理，第 7 章）！而单子性函子创造所有极限；由于 $\mathcal{E}$ 有有限极限，立得 $\mathcal{E}^{\mathrm{op}}$ 也有有限极限——换言之，**每一个初等 Topos 都自动拥有所有有限余极限**（始对象、余积、推出、余等化子）以及唯一的满–单分解（epi-mono factorization）！
 
@@ -61,7 +61,7 @@ flowchart LR
 > 对任意小范畴 $\mathcal{C}$，其预层范畴 $\widehat{\mathcal{C}} = [\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]$ 是一个初等 Topos（而且完备且余完备）。其子对象分类子 $\Omega : \mathcal{C}^{\mathrm{op}} \to \mathbf{Set}$ 由**筛（sieves）**给出：对任意对象 $c \in \operatorname{Ob}(\mathcal{C})$，
 >
 > $$
-> \Omega(c) = \mathrm{Sieve}(c) = \bigl\{\, S \subseteq \Hom_{\mathcal{C}}(-, c) \;\big|\; S \text{ 是可表预层 } \mathbf{y}(c) = \mathcal{C}(-, c) \text{ 的子函子} \,\bigr\}.
+> \Omega(c) = \mathrm{Sieve}(c) = \bigl\{\, S \subseteq \operatorname{Hom}_{\mathcal{C}}(-, c) \;\big|\; S \text{ 是可表预层 } \mathbf{y}(c) = \mathcal{C}(-, c) \text{ 的子函子} \,\bigr\}.
 > $$
 >
 >   更显式地，$c$ 上的一个**筛** $S$ 是一族以 $c$ 为余域的态射集合，且在右复合下封闭（若 $f : b \to c$ 属于 $S$ 且 $g : a \to b$ 为任意态射，则 $f \circ g \in S$）。沿 $h : d \to c$ 的限制映射是拉回筛：$h^*(S) = \{ u : a \to d \mid h \circ u \in S \}$；而 $\mathrm{true}_c : \{*\} \to \Omega(c)$ 选取包含所有态射的**极大筛** $t_c = \mathcal{C}(-, c)$。
@@ -86,12 +86,12 @@ $$
 (\chi_A)_c(x) = \bigl\{\, f : b \to c \;\big|\; F(f)(x) \in A(b) \,\bigr\} \in \mathrm{Sieve}(c).
 $$
 
-  直观地说，$\chi_A(x)$ 精确记录了“沿着哪些态射 $f$ 限制后，截面 $x$ 会落入子预层 $A$ 中”！显然 $x \in A(c) \iff \id_c \in (\chi_A)_c(x) \iff (\chi_A)_c(x) = t_c = \mathrm{true}_c(*)$，这恰好等价于 $A$ 是 $\mathrm{true} : 1 \to \Omega$ 沿 $\chi_A$ 的拉回；自然性与唯一性均可逐点直接核验（亦可由 $F$ 是可表预层的余极限以及 $\operatorname{Sub}(\operatorname{colim} D) \cong \lim \operatorname{Sub}(D)$ 推出）。 $\blacksquare$
+  直观地说，$\chi_A(x)$ 精确记录了“沿着哪些态射 $f$ 限制后，截面 $x$ 会落入子预层 $A$ 中”！显然 $x \in A(c) \iff \mathrm{id}_c \in (\chi_A)_c(x) \iff (\chi_A)_c(x) = t_c = \mathrm{true}_c(*)$，这恰好等价于 $A$ 是 $\mathrm{true} : 1 \to \Omega$ 沿 $\chi_A$ 的拉回；自然性与唯一性均可逐点直接核验（亦可由 $F$ 是可表预层的余极限以及 $\operatorname{Sub}(\operatorname{colim} D) \cong \lim \operatorname{Sub}(D)$ 推出）。 $\blacksquare$
 
 #### 例 11.6（四大预层 Topos 与有向图分类子 $\Omega_{\mathbf{Grph}}$）
 
   
-- $\mathcal{C} = \mathbf{1}$（单对象平凡范畴）：$\widehat{\mathbf{1}} \cong \mathbf{Set}$，$\Omega(*) = \{\emptyset, \{\id_*\}\} = 2$，回归经典二值集合宇宙；类似地，有限集合范畴 $\mathbf{FinSet}$ 也是初等 Topos（但非完备）。
+- $\mathcal{C} = \mathbf{1}$（单对象平凡范畴）：$\widehat{\mathbf{1}} \cong \mathbf{Set}$，$\Omega(*) = \{\emptyset, \{\mathrm{id}_*\}\} = 2$，回归经典二值集合宇宙；类似地，有限集合范畴 $\mathbf{FinSet}$ 也是初等 Topos（但非完备）。
 - $\mathcal{C} = I$（离散集合）：$\widehat{I} = \mathbf{Set}^I$（$I$-指标集族），$\Omega$ 为常值族 $(2)_{i \in I}$。特别地 $\mathbf{Set}^{\mathbb{N}}$ 可视为随离散时间演化的集合。
 - $\mathcal{C} = BG$（群 $G$ 视为单对象范畴）：$\widehat{BG} \simeq G\text{-}\mathbf{Set}$（$G$-作用集合），因每个态射可逆，筛只有空筛与全筛，$\Omega = 2$（带平凡 $G$-作用）。但若换成非群幺半群 $M$（如时间流逝 $(\mathbb{N}, +, 0)$），筛就对应 $M$ 的右理想，于是真值不再只有两个！
 - **有向图范畴 $\mathbf{Grph} = [\mathbf{ArShp}^{\mathrm{op}}, \mathbf{Set}]$**：底范畴 $\mathbf{ArShp}$ 有两个对象 $V, E$ 与两个平行箭头 $s, t : V \rightrightarrows E$。计算筛立得 $\Omega_{\mathbf{Grph}}(V)$ 有 $2$ 个顶点（真/假：顶点是否在子图 $H$ 内），而 $\Omega_{\mathbf{Grph}}(E)$ 竟有 **$5$ 条边**！因为一条边 $e$ 若在 $H$ 中，其源与靶必在 $H$ 中，记作 $(V, V; A)$；若 $e$ 不在 $H$ 中，仍需区分四种部分成立情形：源在靶在 $(V,V;0)$、仅源在 $(V,0;0)$、仅靶在 $(0,V;0)$、皆不在 $(0,0;0)$。可见在图 Topos 中，真值已分裂为五级！
@@ -124,8 +124,8 @@ flowchart LR
   
 1. **连续函数是层，有界函数不是层**：令 $C(U) = \{\text{连续函数 } U \to \mathbb{R}\}$。因为连续性是纯局部性质，局部相容的连续函数总能唯一粘合为并集上的连续函数，故 $C$ 是层。相反，令 $B(U) = \{\text{有界函数 } U \to \mathbb{R}\}$，在 $\mathbb{R} = \bigcup_{n=1}^{\infty} (-n, n)$ 上，恒等函数 $x \mapsto x$ 在每个 $(-n, n)$ 上均有界且彼此相容，却无法在全直线 $\mathbb{R}$ 上粘合为有界函数，故 $B$ 不是层！
 2. **空覆盖的陷阱**：取 $U = \emptyset$ 与空指标集 $I = \emptyset$，此时空族覆盖 $\emptyset$，空积为终对象 $1$，故任何层必满足 $F(\emptyset) \cong \{()\}$（单点集）！
-3. **局部截面 vs 全局截面——毛球定理**：对球面 $S^2$，切向量场（如地球表面风速场）构成层 $\mathrm{VF} \in \mathbf{Sh}(S^2)$。对任意真开子集 $U \subsetneq S^2$，均存在处处非零的光滑向量场；但由 Poincaré–Hopf 毛球定理，在整个球面 $S^2$ 上不存在处处非零的全局截面！局部可解而全局受阻，恰恰是层上同调（第 10 章）所测量的拓扑障碍。
-4. **层与 étale 丛的等价**：将开集视作空间给出函子 $I : \mathrm{Open}(X) \to \mathbf{Top}/X$，Kan 扩张诱导出伴随 $\mathrm{Psh}(X) \rightleftarrows \mathbf{Top}/X$（右伴随把连续映射 $p : Y \to X$ 映为其连续截面层 $\Gamma(-, Y)$，左伴随用茎（stalk）$\Colim_{x \in U} F(U)$ 粘出 étale 空间 $LF$）。此伴随限制到不动点子范畴上，精确给出经典等价 $\mathbf{Sh}(X) \simeq \mathrm{Et}(X)$。
+3. **局部截面 vs 全局截面——毛球定理**：对球面 $S^2$，切向量场（如地球表面风速场）构成层 $\mathrm{VF} \in \mathbf{Sh}(S^2)$。对任意真开子集 $U \subsetneq S^2$，均存在处处非零的光滑向量场；但由 Poincaré–Hopf 毛球定理，在整个球面 $S^2$ 上不存在处处非零的全局截面！局部可解而全局受阻，恰恰是层上同调（其阿贝尔范畴导出框架见第 10 章，层上同调详论见卷三·第 13 章）所测量的拓扑障碍。
+4. **层与 étale 丛的等价**：将开集视作空间给出函子 $I : \mathrm{Open}(X) \to \mathbf{Top}/X$，Kan 扩张诱导出伴随 $\mathrm{Psh}(X) \rightleftarrows \mathbf{Top}/X$（右伴随把连续映射 $p : Y \to X$ 映为其连续截面层 $\Gamma(-, Y)$，左伴随用茎（stalk）$\operatorname{colim}_{x \in U} F(U)$ 粘出 étale 空间 $LF$）。此伴随限制到不动点子范畴上，精确给出经典等价 $\mathbf{Sh}(X) \simeq \mathrm{Et}(X)$。
 
 > [!IMPORTANT] 定理 11.9（层范畴 $\mathbf{Sh}(X)$ 是 Topos）
 > 对任意拓扑空间 $X$，层范畴 $\mathbf{Sh}(X)$ 是一个初等 Topos（而且完备、余完备）。其子对象分类子 $\Omega \in \mathbf{Sh}(X)$ 精确由**开子集**给出：
@@ -136,7 +136,7 @@ flowchart LR
 >
 >   对 $V \subseteq U$ 的限制映射为交集 $U' \mapsto U' \cap V$，而真值态射 $\mathrm{true} : 1 \to \Omega$ 在每个 $U$ 上将唯一元素 $*$ 映为最大开集 $U \in \Omega(U)$。
 
-**证明.** 首先，由于极限与极限可交换，预层范畴中一族层的极限仍满足层等化子条件，故 $\mathbf{Sh}(X)$ 对一切小极限封闭；幂对象 $(PF)(U) = \Sub_{\mathbf{Sh}(U)}(F|_U)$ 亦为层。
+**证明.** 首先，由于极限与极限可交换，预层范畴中一族层的极限仍满足层等化子条件，故 $\mathbf{Sh}(X)$ 对一切小极限封闭；幂对象 $(PF)(U) = \operatorname{Sub}_{\mathbf{Sh}(U)}(F|_U)$ 亦为层。
 
   下面重点验证 $\Omega$ 满足层条件与分类泛性质。任取开覆盖 $U = \bigcup_{i \in I} U_i$ 及相容开集族 $V_i \in \Omega(U_i)$（即 $V_i \subseteq U_i$ 且 $V_i \cap U_j = V_j \cap U_i$）。令 $V = \bigcup_{i \in I} V_i \in \Omega(U)$，对任意 $j \in I$ 计算限制：
   
@@ -165,8 +165,8 @@ $$
 > **注 11.11（Giraud 定理、无点拓扑（Locale）与分类 Topos）**：
   
 - **Giraud 刻画定理**：局部小范畴 $\mathcal{E}$ 是 Grothendieck Topos，当且仅当它具有有限极限、不交且泛的小余积、有效且泛的等价关系余等化子，以及一个小分离集（generating set）。注意 $\mathbf{FinSet}$ 是初等 Topos，但因缺乏无穷余积而**不是** Grothendieck Topos。
-- **无点拓扑（Locales）**：层定义只用到了开集格 $\mathrm{Open}(X)$（具有任意并与有限交且满足无限分配律的**帧 Frame**），而从未提及“点”！定义 $\mathbf{Loc} = \mathbf{Frame}^{\mathrm{op}}$。对一切清醒空间（包含所有 Hausdorff 空间），开集帧可由 $\mathrm{Open}(X) \cong \Sub_{\mathbf{Sh}(X)}(1)$ 提取，进而由其点空间 $X \cong \mathrm{pt}(\mathrm{Open}(X)) \cong \mathrm{Geom}(\mathbf{Set}, \mathbf{Sh}(X))$ 无损复原，且 $\mathbf{Loc}$ 反射满忠实嵌入 $\mathbf{Topos}$。
-- **分类 Topos（Classifying Toposes）**：正如 Lawvere 理论是有限积范畴中的代数理论，对任意一阶几何理论 $\mathbb{T}$，存在唯一**分类 Topos** $\mathcal{E}[\mathbb{T}]$，使得对任意 Grothendieck Topos $\mathcal{F}$，$\mathcal{F}$ 中的 $\mathbb{T}$-模型自然对应于几何态射 $\mathcal{F} \to \mathcal{E}[\mathbb{T}]$！例如群的分类 Topos 正是 $\mathbf{Set}^{\Grp_{\mathrm{fp}}}$（有限表示群上的协变函子），而“对象理论”的分类 Topos 是 $\mathbf{Set}^{\mathbf{FinSet}}$。
+- **无点拓扑（Locales）**：层定义只用到了开集格 $\mathrm{Open}(X)$（具有任意并与有限交且满足无限分配律的**帧 Frame**），而从未提及“点”！定义 $\mathbf{Loc} = \mathbf{Frame}^{\mathrm{op}}$。对一切清醒空间（包含所有 Hausdorff 空间），开集帧可由 $\mathrm{Open}(X) \cong \operatorname{Sub}_{\mathbf{Sh}(X)}(1)$ 提取，进而由其点空间 $X \cong \mathrm{pt}(\mathrm{Open}(X)) \cong \mathrm{Geom}(\mathbf{Set}, \mathbf{Sh}(X))$ 无损复原，且 $\mathbf{Loc}$ 反射满忠实嵌入 $\mathbf{Topos}$。
+- **分类 Topos（Classifying Toposes）**：正如 Lawvere 理论是有限积范畴中的代数理论，对任意一阶几何理论 $\mathbb{T}$，存在唯一**分类 Topos** $\mathcal{E}[\mathbb{T}]$，使得对任意 Grothendieck Topos $\mathcal{F}$，$\mathcal{F}$ 中的 $\mathbb{T}$-模型自然对应于几何态射 $\mathcal{F} \to \mathcal{E}[\mathbb{T}]$！例如群的分类 Topos 正是 $\mathbf{Set}^{\mathbf{Grp}_{\mathrm{fp}}}$（有限表示群上的协变函子），而“对象理论”的分类 Topos 是 $\mathbf{Set}^{\mathbf{FinSet}}$。
 
 ## 11.3 Topos 内部逻辑：Heyting 代数、直觉主义与 ETCS
 
@@ -186,7 +186,7 @@ $$
 > $$
 
 > [!IMPORTANT] 定理 11.13（子对象格与 $\Omega$ 的 Heyting 代数结构）
-> 在任意初等 Topos $\mathcal{E}$ 中，对每个对象 $A \in \operatorname{Ob}(\mathcal{E})$，子对象偏序集 $\Sub_{\mathcal{E}}(A)$ 自然构成一个 Heyting 代数；相应地，真值对象 $\Omega$ 是一个内部 Heyting 代数，其逻辑联结词由以下特征态射典范定义：
+> 在任意初等 Topos $\mathcal{E}$ 中，对每个对象 $A \in \operatorname{Ob}(\mathcal{E})$，子对象偏序集 $\operatorname{Sub}_{\mathcal{E}}(A)$ 自然构成一个 Heyting 代数；相应地，真值对象 $\Omega$ 是一个内部 Heyting 代数，其逻辑联结词由以下特征态射典范定义：
 >
 > - $\mathrm{false} : 1 \to \Omega$ 分类初始单态射 $0 \hookrightarrow 1$；
 > - $\land : \Omega \times \Omega \to \Omega$ 分类单态射 $\langle \mathrm{true}, \mathrm{true} \rangle : 1 \hookrightarrow \Omega \times \Omega$；
@@ -194,7 +194,7 @@ $$
 > - $\Rightarrow : \Omega \times \Omega \to \Omega$ 分类序关系子对象 $\le \; = \mathrm{eq}(\land, \pi_1) \hookrightarrow \Omega \times \Omega$；
 > - $\neg : \Omega \to \Omega$ 分类单态射 $\mathrm{false} : 1 \hookrightarrow \Omega$（等价于 $- \Rightarrow \mathrm{false}$）。
 
-**证明.** 核心在于证明 $\Sub_{\mathcal{E}}(A)$ 上的蕴含 $B \Rightarrow_A C$ 满足伴随律 $D \le (B \Rightarrow_A C) \iff D \land B \le C$。在 $\Sub_{\mathcal{E}}(A) \cong \Hom_{\mathcal{E}}(A, \Omega)$ 下，两个子对象 $B, C$ 的交 $B \land C$（拉回）与并 $B \lor C$（像推出）在沿任意态射 $f : A' \to A$ 拉回时均被保持（因拉回函子 $f^* : \mathcal{E}/A \to \mathcal{E}/A'$ 同时有左伴随 $\Sigma_f$ 与右伴随 $\Pi_f$）。由等化子定义 $\le \; \hookrightarrow \Omega \times \Omega$，对任意子对象 $B, C, D \subseteq A$，沿 $D \hookrightarrow A$ 拉回保持一切 Heyting/格运算，于是立刻有
+**证明.** 核心在于证明 $\operatorname{Sub}_{\mathcal{E}}(A)$ 上的蕴含 $B \Rightarrow_A C$ 满足伴随律 $D \le (B \Rightarrow_A C) \iff D \land B \le C$。在 $\operatorname{Sub}_{\mathcal{E}}(A) \cong \operatorname{Hom}_{\mathcal{E}}(A, \Omega)$ 下，两个子对象 $B, C$ 的交 $B \land C$（拉回）与并 $B \lor C$（像推出）在沿任意态射 $f : A' \to A$ 拉回时均被保持（因拉回函子 $f^* : \mathcal{E}/A \to \mathcal{E}/A'$ 同时有左伴随 $\Sigma_f$ 与右伴随 $\Pi_f$）。由等化子定义 $\le \; \hookrightarrow \Omega \times \Omega$，对任意子对象 $B, C, D \subseteq A$，沿 $D \hookrightarrow A$ 拉回保持一切 Heyting/格运算，于是立刻有
   
 $$
 \begin{aligned}
@@ -205,7 +205,7 @@ D \le (B \Rightarrow_A C)
 \end{aligned}
 $$
 
-  由此立得 $\Sub_{\mathcal{E}}(A)$ 为 Heyting 代数，再取 $A = \Omega$（结合米田引理）即得 $\Omega$ 上的内部 Heyting 代数结构。 $\blacksquare$
+  由此立得 $\operatorname{Sub}_{\mathcal{E}}(A)$ 为 Heyting 代数，再取 $A = \Omega$（结合米田引理）即得 $\Omega$ 上的内部 Heyting 代数结构。 $\blacksquare$
 
 现在让我们在拓扑层 Topos $\mathbf{Sh}(X)$ 中亲眼目睹直觉主义逻辑的惊人面貌！对全局开集真值 $U, V \in \Omega(X) = \mathrm{Open}(X)$：
 

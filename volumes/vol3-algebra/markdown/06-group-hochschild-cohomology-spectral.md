@@ -3,7 +3,7 @@
 > [!TIP] 粘合的方式与障碍：把分类问题化为上链方程
 > 代数中大量分类问题具有同一形状：已知“核”与“商”，问有多少种方式把它们粘合成整体，以及粘合何时不可能。给定群 $G$ 与 $G$-模 $M$，以 $M$ 为正规子群、商群为 $G$ 的群 $E$ 有多少种？给定代数 $A$，它的乘法能否沿参数 $t$ 形变？本章说明两类问题都归结为某个上链复形的上同调：$H^1$ 记录选择的自由度（补群的共轭类、外导子），$H^2$ 记录粘合方式（群扩张、无穷小形变），$H^3$ 容纳把粘合推进到下一阶的障碍。谱序列则把大对象的上同调拆成小块（正规子群与商群、滤过的各层）逐页计算。
 >
->   在三大试水宇宙中，这些群各有具体面貌。*算术*：设 $L = {\mathbb{Q}}(\sqrt d)$，$G = \operatorname{Gal}(L/{\mathbb{Q}}) = \{1, \tau\}$ 作用于乘法群 $L^\times$。Hilbert 定理 90（第 8.2 节）即 $H^1(G, L^\times) = 0$；由循环群上同调的周期性（命题 6.8），$H^2(G, L^\times) \cong {\mathbb{Q}}^\times/\operatorname{N}_{L/{\mathbb{Q}}}(L^\times)$ 度量哪些有理数是范数。取 $d = -1$，范数 $a^2 + b^2$ 非负，故 $-1$ 不是范数，$H^2 \ne 0$；这一非零类对应 ${\mathbb{Q}}$ 上的 Hamilton 四元数代数，并通向第 11.3 节的 Brauer 群。*几何*：对 $A = k[x_1, \dots, x_n]$，$\mathit{HH}^1(A, A)$ 是向量场之模 $\operatorname{Der}_k(A)$，$\mathit{HH}^2(A, A)$ 是双向量场之模；$k[x, y]$ 上的双向量 $\partial_x \wedge \partial_y$ 把交换乘法形变为满足 $x \star y - y \star x = t$ 的 Weyl 代数。*非交换线性*：矩阵代数 $M_n(k)$ 是可分代数，对一切双模 $M$ 有 $\mathit{HH}^i(M_n(k), M) = 0$（$i \ge 1$），因而 $M_n(k)$ 的导子都是内导子，乘法没有非平凡形变；有限群 $G \subseteq \mathrm{GL}_n(k)$ 在 $\operatorname{char} k$ 不整除 $|G|$ 时满足 $H^i(G, k^n) = 0$（$i \ge 1$），而当 $p$ 为奇素数时，由 $u = \left(\begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix}\right)$ 生成的 ${\mathbb{Z}}/p \subseteq \mathrm{GL}_2({\mathbb{F}}_p)$ 给出 $H^1({\mathbb{Z}}/p, {\mathbb{F}}_p^2) \cong {\mathbb{F}}_p$：模表示携带非零上同调。
+>   在三大试水宇宙中，这些群各有具体面貌。*算术*：设 $L = {\mathbb{Q}}(\sqrt d)$，$G = \operatorname{Gal}(L/{\mathbb{Q}}) = \{1, \tau\}$ 作用于乘法群 $L^\times$。Hilbert 定理 90（第 8.2 节）即 $H^1(G, L^\times) = 0$；由循环群上同调的周期性（命题 6.8），$H^2(G, L^\times) \cong {\mathbb{Q}}^\times/\operatorname{N}_{L/{\mathbb{Q}}}(L^\times)$ 度量哪些有理数是范数。取 $d = -1$，范数 $a^2 + b^2$ 非负，故 $-1$ 不是范数，$H^2 \ne 0$；这一非零类对应 ${\mathbb{Q}}$ 上的 Hamilton 四元数代数，并通向第 4.2 节的 Brauer 群与第 11.3 节的类域论。*几何*：对 $A = k[x_1, \dots, x_n]$，$\mathit{HH}^1(A, A)$ 是向量场之模 $\operatorname{Der}_k(A)$，$\mathit{HH}^2(A, A)$ 是双向量场之模；$k[x, y]$ 上的双向量 $\partial_x \wedge \partial_y$ 把交换乘法形变为满足 $x \star y - y \star x = t$ 的 Weyl 代数。*非交换线性*：矩阵代数 $M_n(k)$ 是可分代数，对一切双模 $M$ 有 $\mathit{HH}^i(M_n(k), M) = 0$（$i \ge 1$），因而 $M_n(k)$ 的导子都是内导子，乘法没有非平凡形变；有限群 $G \subseteq \mathrm{GL}_n(k)$ 在 $\operatorname{char} k$ 不整除 $|G|$ 时满足 $H^i(G, k^n) = 0$（$i \ge 1$），而当 $p$ 为奇素数时，由 $u = \left(\begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix}\right)$ 生成的 ${\mathbb{Z}}/p \subseteq \mathrm{GL}_2({\mathbb{F}}_p)$ 给出 $H^1({\mathbb{Z}}/p, {\mathbb{F}}_p^2) \cong {\mathbb{F}}_p$：模表示携带非零上同调。
 
 ## 6.1 群上同调
 
@@ -41,12 +41,11 @@ $$
 > 令 $C^n(G, M)$ 为一切映射 $G^n \to M$ 构成的交换群（$C^0(G, M) = M$），定义 $d^n\colon C^n(G, M) \to C^{n+1}(G, M)$ 为
 >
 > $$
->
->     \begin{aligned}
+> \begin{aligned}
 >       (d^n f)(g_1, \dots, g_{n+1}) &= g_1 f(g_2, \dots, g_{n+1}) \\
 >       &\quad + \sum_{j=1}^{n} (-1)^j f(g_1, \dots, g_jg_{j+1}, \dots, g_{n+1}) \\
 >       &\quad + (-1)^{n+1} f(g_1, \dots, g_n).
->     \end{aligned}
+>     \end{aligned} \tag{6.1}
 > $$
 >
 >   则 $d^{n+1}d^n = 0$；记 $Z^n(G, M) = \operatorname{ker} d^n$（$n$-**上循环**，cocycle）、$B^n(G, M) = \operatorname{im} d^{n-1}$（$n$-**上边缘**，coboundary），有 $H^n(G, M) \cong Z^n(G, M)/B^n(G, M)$。
@@ -56,11 +55,10 @@ $$
 低次的微分为
 
 $$
-
-  \begin{aligned}
+\begin{aligned}
     (d^0 m)(g) &= gm - m, \qquad (d^1 f)(g, h) = g f(h) - f(gh) + f(g), \\
     (d^2 c)(g, h, l) &= g c(h, l) - c(gh, l) + c(g, hl) - c(g, h).
-  \end{aligned}
+  \end{aligned} \tag{6.2}
 $$
 
 称 2-上链 $c$ **正规化**（normalized），若 $c(1, g) = c(g, 1) = 0$。每个 2-上同调类都有正规化代表：对常值 1-上链 $b_m(g) = m$ 有 $(d^1 b_m)(g, h) = gm$，故 $c' = c - d^1 b_{c(1,1)}$ 满足 $c'(1, 1) = 0$；再把上循环条件用于 $(1, 1, g)$ 与 $(g, 1, 1)$ 得 $c'(1, g) = c'(1, 1) = 0$、$c'(g, 1) = g\,c'(1, 1) = 0$。
@@ -68,7 +66,7 @@ $$
 ### 6.1.2 低次上同调：交叉同态、补群与群扩张
 
 > [!NOTE] 定义 6.4（交叉同态）
-> 映射 $f\colon G \to M$ 称为**交叉同态**（crossed homomorphism，又称导子），若 $f(gh) = f(g) + g f(h)$ 对一切 $g, h \in G$ 成立（取 $g = h = 1$ 得 $f(1) = 0$）；形如 $g \mapsto gm - m$ 的称为**主交叉同态**。由 (命题 6.3)，$Z^1(G, M)$ 恰为交叉同态之群，$B^1(G, M)$ 为主交叉同态之群，于是 $H^1(G, M)$ 是二者之商。若作用平凡，交叉同态即同态，主交叉同态为零，$H^1(G, M) = \operatorname{Hom}(G, M)$。
+> 映射 $f\colon G \to M$ 称为**交叉同态**（crossed homomorphism，又称导子），若 $f(gh) = f(g) + g f(h)$ 对一切 $g, h \in G$ 成立（取 $g = h = 1$ 得 $f(1) = 0$）；形如 $g \mapsto gm - m$ 的称为**主交叉同态**。由 (6.2)，$Z^1(G, M)$ 恰为交叉同态之群，$B^1(G, M)$ 为主交叉同态之群，于是 $H^1(G, M)$ 是二者之商。若作用平凡，交叉同态即同态，主交叉同态为零，$H^1(G, M) = \operatorname{Hom}(G, M)$。
 
 > [!IMPORTANT] 定理 6.5（$H^1$ 与补群的共轭类）
 > 设 $E = M \rtimes G$ 为集合 $M \times G$ 配以乘法 $(m, g)(m', g') = (m + gm', gg')$ 所成的半直积，把 $M$ 等同于 $\{(m, 1)\}$。称子群 $C \le E$ 为 $M$ 的**补群**（complement），若 $C \cap M = 0$ 且 $MC = E$。则：
@@ -179,7 +177,7 @@ $$
 
 ### 6.1.4 限制、膨胀、Shapiro 引理与膨胀–限制正合列
 
-设 $\alpha\colon G' \to G$ 为群同态，$M$ 为 $G$-模，$M'$ 为 $G'$-模，$\beta\colon M \to M'$ 为加法同态。若 $\beta(\alpha(g')m) = g'\beta(m)$，称 $(\alpha, \beta)$ **相容**（compatible）；此时 $f \mapsto \beta \circ f \circ (\alpha \times \cdots \times \alpha)$ 与 (命题 6.3) 交换，诱导 $H^n(G, M) \to H^n(G', M')$。三种基本情形：
+设 $\alpha\colon G' \to G$ 为群同态，$M$ 为 $G$-模，$M'$ 为 $G'$-模，$\beta\colon M \to M'$ 为加法同态。若 $\beta(\alpha(g')m) = g'\beta(m)$，称 $(\alpha, \beta)$ **相容**（compatible）；此时 $f \mapsto \beta \circ f \circ (\alpha \times \cdots \times \alpha)$ 与 (6.1) 交换，诱导 $H^n(G, M) \to H^n(G', M')$。三种基本情形：
 
 1. **限制**（restriction）$\operatorname{Res}\colon H^n(G, M) \to H^n(H, M)$：$H \le G$，$\alpha$ 为包含，$\beta = \mathrm{id}$；
 2. **膨胀**（inflation）$\operatorname{Inf}\colon H^n(G/N, M^N) \to H^n(G, M)$：$N$ 为正规子群，$\alpha\colon G \to G/N$ 为商映射，$\beta\colon M^N \hookrightarrow M$ 为包含；
@@ -246,12 +244,11 @@ $$
 > 令 $C^n(A, M) = \operatorname{Hom}_k(A^{\otimes n}, M)$（$C^0 = M$），
 >
 > $$
->
->     \begin{aligned}
+> \begin{aligned}
 >       (\delta f)(a_1, \dots, a_{n+1}) &= a_1 f(a_2, \dots, a_{n+1}) \\
 >       &\quad + \sum_{i=1}^{n} (-1)^i f(a_1, \dots, a_ia_{i+1}, \dots, a_{n+1}) \\
 >       &\quad + (-1)^{n+1} f(a_1, \dots, a_n)\,a_{n+1};
->     \end{aligned}
+>     \end{aligned} \tag{6.3}
 > $$
 >
 >   令 $C_n(A, M) = M \otimes A^{\otimes n}$，
@@ -266,14 +263,14 @@ $$
 >
 >   则 $\mathit{HH}^n(A, M) = H^n(C^\bullet(A, M), \delta)$，$\mathit{HH}_n(A, M) = H_n(C_\bullet(A, M), b)$。
 
-**证明.** $A^e$-线性映射 $F\colon A \otimes A^{\otimes n} \otimes A \to M$ 由 $f(a_1, \dots, a_n) = F(1 \otimes a_1 \otimes \cdots \otimes a_n \otimes 1)$ 决定，逆为 $F(a_0 \otimes \cdots \otimes a_{n+1}) = a_0 f(a_1, \dots, a_n)a_{n+1}$，故 $\operatorname{Hom}_{A^e}(B_n, M) \cong C^n(A, M)$。把 $b'$ 作用于 $1 \otimes a_1 \otimes \cdots \otimes a_{n+1} \otimes 1$：$i = 0$ 项给出 $a_1 \otimes a_2 \otimes \cdots \otimes 1$，对应 $a_1 f(a_2, \dots)$；$1 \le i \le n$ 项对应 $(-1)^i f(\dots, a_ia_{i+1}, \dots)$；$i = n + 1$ 项给出 $1 \otimes a_1 \otimes \cdots \otimes a_n \otimes a_{n+1}$，对应 $(-1)^{n+1}f(a_1, \dots, a_n)a_{n+1}$。这就是 (命题 6.15)。同调情形同理：把 $B_\bullet$ 视为右 $A^e$-模的分解（$x(a \otimes b) = bxa$），用 $B_n \otimes_{A^e} M \cong M \otimes A^{\otimes n}$，$(a_0 \otimes x \otimes a_{n+1}) \otimes m \mapsto a_{n+1}ma_0 \otimes x$，$b'$ 变为 $b$。 $\blacksquare$
+**证明.** $A^e$-线性映射 $F\colon A \otimes A^{\otimes n} \otimes A \to M$ 由 $f(a_1, \dots, a_n) = F(1 \otimes a_1 \otimes \cdots \otimes a_n \otimes 1)$ 决定，逆为 $F(a_0 \otimes \cdots \otimes a_{n+1}) = a_0 f(a_1, \dots, a_n)a_{n+1}$，故 $\operatorname{Hom}_{A^e}(B_n, M) \cong C^n(A, M)$。把 $b'$ 作用于 $1 \otimes a_1 \otimes \cdots \otimes a_{n+1} \otimes 1$：$i = 0$ 项给出 $a_1 \otimes a_2 \otimes \cdots \otimes 1$，对应 $a_1 f(a_2, \dots)$；$1 \le i \le n$ 项对应 $(-1)^i f(\dots, a_ia_{i+1}, \dots)$；$i = n + 1$ 项给出 $1 \otimes a_1 \otimes \cdots \otimes a_n \otimes a_{n+1}$，对应 $(-1)^{n+1}f(a_1, \dots, a_n)a_{n+1}$。这就是 (6.3)。同调情形同理：把 $B_\bullet$ 视为右 $A^e$-模的分解（$x(a \otimes b) = bxa$），用 $B_n \otimes_{A^e} M \cong M \otimes A^{\otimes n}$，$(a_0 \otimes x \otimes a_{n+1}) \otimes m \mapsto a_{n+1}ma_0 \otimes x$，$b'$ 变为 $b$。 $\blacksquare$
 
 > **注 6.16（群代数）**：
   对群代数 $A = k[G]$，有 $\mathit{HH}^n(k[G], M) \cong H^n(G, M^{\mathrm{ad}})$，其中 $M^{\mathrm{ad}}$ 是 $M$ 配以共轭作用 $g \cdot m = gmg^{-1}$。证明要点：$k[G]^{\mathrm{op}} \cong k[G]$（$g \mapsto g^{-1}$），故 $k[G]^e \cong k[G \times G]$，双模 $M$ 成为 $G \times G$-模 $(g, h)m = gmh^{-1}$；$k[G]$ 作为 $k[G \times G]$-模是对角子群 $\Delta \cong G$ 上平凡模的诱导模 $k[G \times G] \otimes_{k[\Delta]} k$（$G \times G$ 在 $G$ 上传递作用，$1$ 的稳定子群为 $\Delta$），再由 Shapiro 引理的诱导模形式 $\operatorname{Ext}^n_{k[G \times G]}(k[G \times G] \otimes_{k[\Delta]} k, M) \cong \operatorname{Ext}^n_{k[\Delta]}(k, M)$（证明与引理 6.10 相同，用 $\otimes$–$\operatorname{Hom}$ 伴随）即得，$\Delta$ 在 $M$ 上的作用正是共轭。因此 Hochschild 上同调是群上同调在一般结合代数上的推广。
 
 ### 6.2.2 低次 Hochschild 上同调与形变
 
-由 (命题 6.15)，$(\delta m)(a) = am - ma$，$(\delta f)(a, b) = af(b) - f(ab) + f(a)b$，$(\delta\varphi)(a, b, c) = a\varphi(b, c) - \varphi(ab, c) + \varphi(a, bc) - \varphi(a, b)c$。立即得到：
+由 (6.3)，$(\delta m)(a) = am - ma$，$(\delta f)(a, b) = af(b) - f(ab) + f(a)b$，$(\delta\varphi)(a, b, c) = a\varphi(b, c) - \varphi(ab, c) + \varphi(a, bc) - \varphi(a, b)c$。立即得到：
 
 > [!IMPORTANT] 命题 6.17（零次与一次）
 > $\mathit{HH}^0(A, M) = \{m \in M \mid am = ma,\ \forall a\}$，特别地 $\mathit{HH}^0(A) = Z(A)$ 为中心；$\mathit{HH}^1(A, M) = \operatorname{Der}_k(A, M)/\operatorname{InnDer}(A, M)$ 为**外导子**（outer derivation）之群，其中 $\operatorname{InnDer}$ 由内导子 $a \mapsto am - ma$ 组成；$\mathit{HH}_0(A, M) = M/[A, M]$，特别地 $\mathit{HH}_0(A) = A/[A, A]$。若 $A$ 交换，则 $\mathit{HH}^1(A) = \operatorname{Der}_k(A)$。
@@ -300,14 +297,13 @@ $$
 形变可以继续推进。**形式形变**（formal deformation）是 $A[[t]]$ 上的 $k[[t]]$-双线性结合乘法 $\mu_t = \mu + \sum_{i \ge 1} t^i\mu_i$（$\mu_i \in C^2(A, A)$）；两个形式形变的等价按定义 6.18 的方式定义，只是 $\phi = \mathrm{id} + \sum_{i \ge 1} t^i\phi_i$ 为 $k[[t]]$-线性映射（它自动可逆）。对 $f, g \in C^2(A, A)$ 令 $(f \circ g)(a, b, c) = f(g(a, b), c) - f(a, g(b, c))$。比较 $(a \ast b) \ast c - a \ast (b \ast c)$ 的 $t^n$ 系数，并把 $i = 0$ 或 $j = 0$ 的项归并为 $-\delta\mu_n$，得结合性等价于
 
 $$
-
-  \delta\mu_n = \sum_{i + j = n,\ i, j \ge 1} \mu_i \circ \mu_j \qquad (n \ge 1).
+\delta\mu_n = \sum_{i + j = n,\ i, j \ge 1} \mu_i \circ \mu_j \qquad (n \ge 1). \tag{6.4}
 $$
 
 > [!IMPORTANT] 定理 6.20（Gerstenhaber 障碍理论）
-> 设 $\mu_1, \dots, \mu_{n-1}$ 使 (定理 6.19) 对 $1, \dots, n - 1$ 成立（即 $\mu + \sum_{i<n} t^i\mu_i$ 模 $t^n$ 结合）。则 $\mathrm{Ob}_n = \sum_{i+j=n,\, i,j\ge1} \mu_i \circ \mu_j$ 是 Hochschild 3-上循环，且存在 $\mu_n$ 使乘法模 $t^{n+1}$ 结合当且仅当 $[\mathrm{Ob}_n] = 0 \in \mathit{HH}^3(A)$。特别地：若 $\mathit{HH}^3(A) = 0$，每个 2-上循环 $\mu_1$ 都可延拓为形式形变；若 $\mathit{HH}^2(A) = 0$，每个形式形变都等价于平凡形变（称 $A$ **刚性**，rigid）。
+> 设 $\mu_1, \dots, \mu_{n-1}$ 使 (6.4) 对 $1, \dots, n - 1$ 成立（即 $\mu + \sum_{i<n} t^i\mu_i$ 模 $t^n$ 结合）。则 $\mathrm{Ob}_n = \sum_{i+j=n,\, i,j\ge1} \mu_i \circ \mu_j$ 是 Hochschild 3-上循环，且存在 $\mu_n$ 使乘法模 $t^{n+1}$ 结合当且仅当 $[\mathrm{Ob}_n] = 0 \in \mathit{HH}^3(A)$。特别地：若 $\mathit{HH}^3(A) = 0$，每个 2-上循环 $\mu_1$ 都可延拓为形式形变；若 $\mathit{HH}^2(A) = 0$，每个形式形变都等价于平凡形变（称 $A$ **刚性**，rigid）。
 
-**证明要点.** “当且仅当”直接来自 (定理 6.19)。关键是 $\delta\mathrm{Ob}_n = 0$。Gerstenhaber 在 $C^\bullet(A, A)$ 上引入预李积 $f \circ g = \sum_i \pm f(\dots, g(\dots), \dots)$ 与括号 $[f, g] = f \circ g - (-1)^{(p-1)(q-1)}g \circ f$（$f \in C^p$，$g \in C^q$），它使 $C^{\bullet+1}(A, A)$ 成为分次李代数，且 $\delta f = (-1)^{q-1}[\mu, f]$；结合性等价于 $\mu_t \circ \mu_t = 0$（$\operatorname{char} k \ne 2$ 时即 $[\mu_t, \mu_t] = 0$）。于是 $\mathrm{Ob}_n$ 是各 $\mu_i \circ \mu_j$ 之和。Gerstenhaber 给出了用 $f \circ \delta g$、$\delta f \circ g$ 与杯积表示 $\delta(f \circ g)$ 的公式；对 $\mathrm{Ob}_n$ 求和时杯积项成对抵消，再代入低阶方程 $\delta\mu_j = \sum \mu_a \circ \mu_b$，$\delta\mathrm{Ob}_n$ 化为形如 $(\mu_a \circ \mu_b) \circ \mu_c - \mu_a \circ (\mu_b \circ \mu_c)$（$a + b + c = n$）的结合子之和，由预李恒等式（结合子关于后两个变元对称）而相消。刚性的证明是对 $n$ 归纳：若形变的最低非零项为 $\mu_n$，则由 (定理 6.19)，$\mu_n$ 是 2-上循环，$\mathit{HH}^2(A) = 0$ 给出 $\mu_n = \delta\psi$。重复定理 6.19 的计算可知，以 $\phi = \mathrm{id} - t^n\psi$ 作等价所得的形变 $\mu_t'$（即 $\phi(\mu_t'(a, b)) = \mu_t(\phi(a), \phi(b))$）的 $t^n$ 项为 $\mu_n - \delta\psi = 0$，最低非零项的次数升高；这些等价的无穷复合在 $t$-进拓扑下收敛，给出到平凡形变的等价。 $\blacksquare$
+**证明要点.** “当且仅当”直接来自 (6.4)。关键是 $\delta\mathrm{Ob}_n = 0$。Gerstenhaber 在 $C^\bullet(A, A)$ 上引入预李积 $f \circ g = \sum_i \pm f(\dots, g(\dots), \dots)$ 与括号 $[f, g] = f \circ g - (-1)^{(p-1)(q-1)}g \circ f$（$f \in C^p$，$g \in C^q$），它使 $C^{\bullet+1}(A, A)$ 成为分次李代数，且 $\delta f = (-1)^{q-1}[\mu, f]$；结合性等价于 $\mu_t \circ \mu_t = 0$（$\operatorname{char} k \ne 2$ 时即 $[\mu_t, \mu_t] = 0$）。于是 $\mathrm{Ob}_n$ 是各 $\mu_i \circ \mu_j$ 之和。Gerstenhaber 给出了用 $f \circ \delta g$、$\delta f \circ g$ 与杯积表示 $\delta(f \circ g)$ 的公式；对 $\mathrm{Ob}_n$ 求和时杯积项成对抵消，再代入低阶方程 $\delta\mu_j = \sum \mu_a \circ \mu_b$，$\delta\mathrm{Ob}_n$ 化为形如 $(\mu_a \circ \mu_b) \circ \mu_c - \mu_a \circ (\mu_b \circ \mu_c)$（$a + b + c = n$）的结合子之和，由预李恒等式（结合子关于后两个变元对称）而相消。刚性的证明是对 $n$ 归纳：若形变的最低非零项为 $\mu_n$，则由 (6.4)，$\mu_n$ 是 2-上循环，$\mathit{HH}^2(A) = 0$ 给出 $\mu_n = \delta\psi$。重复定理 6.19 的计算可知，以 $\phi = \mathrm{id} - t^n\psi$ 作等价所得的形变 $\mu_t'$（即 $\phi(\mu_t'(a, b)) = \mu_t(\phi(a), \phi(b))$）的 $t^n$ 项为 $\mu_n - \delta\psi = 0$，最低非零项的次数升高；这些等价的无穷复合在 $t$-进拓扑下收敛，给出到平凡形变的等价。 $\blacksquare$
 
 ### 6.2.3 例子：多项式代数、可分代数与 HKR 定理
 
@@ -450,7 +446,7 @@ $$
 
 #### 数值与代码镜像：Python / NumPy：小群的 $H^1, H^2$ 与扩张的逐类识别
 
-命题 6.3 把 $H^n(G, M)$ 化为有限维线性代数：当 $G$ 有限、$M = {\mathbb{F}}_p$ 时，$C^n(G, M) = {\mathbb{F}}_p^{|G|^n}$，$d^n$ 是一个 $|G|^{n+1} \times |G|^n$ 矩阵，$\dim H^n = \dim C^n - \operatorname{rank} d^n - \operatorname{rank} d^{n-1}$。脚本以乘法表表示群（$0$ 号元为单位元），以特征标 $\chi\colon G \to \{\pm 1\}$ 表示一维模 $g \cdot m = \chi(g)m$，按 (命题 6.3) 组装 $d^0, d^1, d^2$，用模 $p$ 的 Gauss 消元求秩；再把 $\operatorname{ker} d^2$ 的向量逐个加入 $\operatorname{im} d^1$ 的张成组，挑出 $H^2$ 的一组上循环代表。对 $G = {\mathbb{Z}}/2 \times {\mathbb{Z}}/2$，脚本取遍 $H^2$ 的 $8$ 个类，用定理 6.7 第三步的乘法造出 $8$ 阶群 $E_c$，按满足 $x^2 = e$ 的元素个数判定其型（$({\mathbb{Z}}/2)^3$、${\mathbb{Z}}/4 \times {\mathbb{Z}}/2$、$D_4$、$Q_8$ 中依次有 $8, 4, 6, 2$ 个）。
+命题 6.3 把 $H^n(G, M)$ 化为有限维线性代数：当 $G$ 有限、$M = {\mathbb{F}}_p$ 时，$C^n(G, M) = {\mathbb{F}}_p^{|G|^n}$，$d^n$ 是一个 $|G|^{n+1} \times |G|^n$ 矩阵，$\dim H^n = \dim C^n - \operatorname{rank} d^n - \operatorname{rank} d^{n-1}$。脚本以乘法表表示群（$0$ 号元为单位元），以特征标 $\chi\colon G \to \{\pm 1\}$ 表示一维模 $g \cdot m = \chi(g)m$，按 (6.1) 组装 $d^0, d^1, d^2$，用模 $p$ 的 Gauss 消元求秩；再把 $\operatorname{ker} d^2$ 的向量逐个加入 $\operatorname{im} d^1$ 的张成组，挑出 $H^2$ 的一组上循环代表。对 $G = {\mathbb{Z}}/2 \times {\mathbb{Z}}/2$，脚本取遍 $H^2$ 的 $8$ 个类，用定理 6.7 第三步的乘法造出 $8$ 阶群 $E_c$，按满足 $x^2 = e$ 的元素个数判定其型（$({\mathbb{Z}}/2)^3$、${\mathbb{Z}}/4 \times {\mathbb{Z}}/2$、$D_4$、$Q_8$ 中依次有 $8, 4, 6, 2$ 个）。
 
 ```python
 import itertools

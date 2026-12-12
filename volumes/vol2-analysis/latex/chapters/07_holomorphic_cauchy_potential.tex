@@ -177,7 +177,7 @@
 
   (2) 若 $|f(z)| \le M$ 对一切 $z \in \C$ 成立，取 $n=1$ 的 Cauchy 估计得 $|f'(z_0)| \le M/R \xrightarrow{R\to\infty} 0$，故 $f' \equiv 0$，$f$ 为常数。
 
-  (3) 反证：设 $P(z) = c_d z^d + \dots + c_0$（$c_d \neq 0, d \ge 1$）无根，则 $1/P$ 为整函数。因 $|P(z)| \to \infty$（$|z|\to\infty$），存在 $R>0$ 使 $|z|>R$ 时 $|1/P(z)| \le 1$；闭盘 $|z|\le R$ 紧致故 $|1/P|$ 有界。由 Liouville 定理 $1/P$ 为常数，矛盾。
+  (3) 反证：设 $P(z) = c_d z^d + \dots + c_0$（$c_d \neq 0, d \ge 1$）无根，则 $1/P$ 为整函数。因 $|P(z)| \to \infty$（$|z|\to\infty$），存在 $R>0$ 使 $|z|>R$ 时 $|1/P(z)| \le 1$；闭盘 $|z|\le R$ 紧致故 $|1/P|$ 有界。由 Liouville 定理 $1/P$ 为常数，矛盾。（代数基本定理经由 Sylow $2$-群与 Galois 理论的代数证法见卷三·第~8 章，经由映射度与基本群 $\pi_1$ 的拓扑证法见卷四·第~1、9 章。）
 
   (4) 考察 $h = f - g \in \mathcal{O}(\Omega)$，令 $U = \{z \in \Omega \mid \forall n \ge 0,\; h^{(n)}(z) = 0\}$。因 $h^{(n)}$ 皆连续，$U$ 在 $\Omega$ 中相对闭；另一方面，若 $z_0 \in U$，则 $h$ 在以 $z_0$ 为心的开圆盘上的 Taylor 级数系数全零，故该圆盘全落入 $U$，$U$ 又开。现设 $z_* \in \Omega$ 是零点集 $Z(h)$ 的聚点，若存在最小 $m \ge 0$ 使 $h^{(m)}(z_*) \neq 0$，则局部展开 $h(z) = (z - z_*)^m \phi(z)$ 且 $\phi(z_*) \neq 0$，由连续性 $z_*$ 某去心邻域内 $h$ 处处非零，与聚点矛盾。故 $z_* \in U \neq \emptyset$。由 $\Omega$ 连通性得 $U = \Omega$，即 $f \equiv g$。
 

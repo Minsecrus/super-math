@@ -31,13 +31,13 @@
 > 设 $A\in{\mathbb{R}}^{n\times n}$ 对称正定，$x_0\in{\mathbb{R}}^n$，$r_0 := b - A x_0 \neq 0$，置 $p_0 := r_0$。定义**共轭梯度迭代**：只要 $r_k \neq 0$，依次计算
 >
 > $$
-> \begin{aligned}
+> \begin{align*}
 > \alpha_k &= \frac{r_k^T r_k}{p_k^T A p_k},
 >   & x_{k+1} &= x_k + \alpha_k p_k,
->   & r_{k+1} &= r_k - \alpha_k A p_k, \\
+>   & r_{k+1} &= r_k - \alpha_k A p_k, \tag{3.1}\\
 >   \beta_k &= \frac{r_{k+1}^T r_{k+1}}{r_k^T r_k},
->   & p_{k+1} &= r_{k+1} + \beta_k p_k.
-> \end{aligned}
+>   & p_{k+1} &= r_{k+1} + \beta_k p_k. \tag{3.2}
+> \end{align*}
 > $$
 >
 > 则在精确算术下，对每个尚未终止的步数 $k\ge 1$，同时成立：
@@ -95,9 +95,8 @@ $$
 > 设 $A\in{\mathbb{R}}^{n\times n}$ 对称正定，特征值全部落于区间 $[\lambda_{\min}, \lambda_{\max}]$（$0 < \lambda_{\min} < \lambda_{\max}$），记条件数 $\kappa := \lambda_{\max}/\lambda_{\min}$。则 CG 第 $k$ 步的误差 $e_k := x_* - x_k$ 满足
 >
 > $$
->
->   \|e_k\|_A
->   \le 2\left(\frac{\sqrt{\kappa} - 1}{\sqrt{\kappa} + 1}\right)^k \|e_0\|_A.
+> \|e_k\|_A
+>   \le 2\left(\frac{\sqrt{\kappa} - 1}{\sqrt{\kappa} + 1}\right)^k \|e_0\|_A. \tag{3.3}
 > $$
 
 **证明.** 任意 $x\in x_0 + \mathcal{K}_k(A,r_0)$ 均形如 $x = x_0 + q_{k-1}(A)r_0$，其中 $\deg q_{k-1}\le k-1$。利用 $r_0 = A e_0$，对应的误差为
@@ -158,8 +157,7 @@ $$ $\blacksquare$
 > 1. **Arnoldi 过程**：在第 $j=1,\dots,k$ 步，将 $w = A v_j$ 对已有标准正交基 $v_1,\dots,v_j$ 作修正 Gram–Schmidt 正交化：$h_{ij} = v_i^T w$，$w \leftarrow w - h_{ij} v_i$（$i=1,\dots,j$），置 $h_{j+1,j} = \|w\|_2$ 及 $v_{j+1} = w / h_{j+1,j}$（若 $h_{j+1,j}=0$ 则称为**幸运中断**，当前子空间已为 $A$-不变子空间且含精确解）。整理得 **Arnoldi 关系**
 >
 > $$
->
->     A V_k = V_{k+1} \overline{H}_k,
+> A V_k = V_{k+1} \overline{H}_k, \tag{3.4}
 > $$
 >
 >   其中 $V_k = [v_1,\dots,v_k]\in{\mathbb{R}}^{n\times k}$ 列标准正交，$\overline{H}_k\in{\mathbb{R}}^{(k+1)\times k}$ 为上 Hessenberg 矩阵。当 $A$ 对称时，$H_k = V_k^T A V_k$ 既对称又上 Hessenberg，故自动退化为三对角阵 $T_k$，此时 Arnoldi 化简为三项递推的 **Lanczos 过程**，$T_k$ 的特征对（Ritz 对）可高效逼近大型稀疏对称矩阵的极端特征值。
@@ -177,8 +175,7 @@ $$ $\blacksquare$
 > 1. **Hessenberg 最小二乘化归**：记 $x = x_0 + V_k y$（$y\in{\mathbb{R}}^k$），则 GMRES 解满足 $x_k = x_0 + V_k y_k$，其中
 >
 > $$
->
->     y_k = \operatorname*{arg\,min}_{y\in{\mathbb{R}}^k} \bigl\|\beta e_1 - \overline{H}_k y\bigr\|_2,
+> y_k = \operatorname*{arg\,min}_{y\in{\mathbb{R}}^k} \bigl\|\beta e_1 - \overline{H}_k y\bigr\|_2, \tag{3.5}
 > $$
 >
 >   且最优残差满足单调不增性 $\|r_k\|_2 = \|\beta e_1 - \overline{H}_k y_k\|_2 \le \|r_{k-1}\|_2$。每次递增 $k\to k+1$ 只需新增一个 Givens 旋转即可将 $\overline{H}_k$ 增量约化为上三角阵并实时读出 $\|r_k\|_2$，无须显式回代 $x_k$。
@@ -189,13 +186,13 @@ $$ $\blacksquare$
 >     \le \kappa_2(W)\,\min_{p\in\mathcal{P}_k^1}\max_{\lambda\in\Lambda(A)} |p(\lambda)|.
 > $$
 
-**证明.** (1) 将 $x = x_0 + V_k y$ 代入残差，结合 $r_0 = \beta V_{k+1} e_1$ 与 Arnoldi 关系 (定义 3.4) 得
+**证明.** (1) 将 $x = x_0 + V_k y$ 代入残差，结合 $r_0 = \beta V_{k+1} e_1$ 与 Arnoldi 关系 (3.4) 得
 
 $$
 b - A x = r_0 - A V_k y = V_{k+1}(\beta e_1 - \overline{H}_k y).
 $$
 
-因 $V_{k+1}$ 列标准正交（$V_{k+1}^T V_{k+1} = I_{k+1}$），左乘 $V_{k+1}$ 严格保持欧氏范数不变，故 $\|b-Ax\|_2 = \|\beta e_1 - \overline{H}_k y\|_2$，即得 (命题 3.5)。由于 $\mathcal{K}_{k-1}\subseteq \mathcal{K}_k$，极小值单调不增。
+因 $V_{k+1}$ 列标准正交（$V_{k+1}^T V_{k+1} = I_{k+1}$），左乘 $V_{k+1}$ 严格保持欧氏范数不变，故 $\|b-Ax\|_2 = \|\beta e_1 - \overline{H}_k y\|_2$，即得 (3.5)。由于 $\mathcal{K}_{k-1}\subseteq \mathcal{K}_k$，极小值单调不增。
 
 (2) 仿照定理 3.3，任意 $x\in x_0 + \mathcal{K}_k$ 的残差形如 $p(A)r_0$（$p\in\mathcal{P}_k^1$），由最小残差性质得
 
@@ -207,7 +204,7 @@ $$ $\blacksquare$
 
 #### 例 3.6（两个典型反例：非对称系统误用 CG 与重启 GMRES(1) 永久停滞）
 
-1. **非对称/不定系统误用 CG**：若对反对称正交矩阵 $J = \begin{pmatrix}0 & -1 \\ 1 & 0\end{pmatrix}$（或对称不定阵 $A=\operatorname{diag}(1,-1)$ 取 $r_0=(1,1)^T$）套用 CG，第一步即出现 $p_0^T A p_0 = 0$，步长 $\alpha_0 = \frac{r_0^T r_0}{p_0^T A p_0}$ 立即除以零崩溃！即使对一般非对称正实阵（如强对流扩散离散矩阵），由于 $A\neq A^T$，式 (定理 3.2)–(定理 3.2) 推导中关键的 $p_j^T A p_k = p_k^T A p_j$ 彻底失效，导致残差正交性丧失、误差剧烈震荡甚至发散，此时必须改用 GMRES 或 BiCGSTAB。
+1. **非对称/不定系统误用 CG**：若对反对称正交矩阵 $J = \begin{pmatrix}0 & -1 \\ 1 & 0\end{pmatrix}$（或对称不定阵 $A=\operatorname{diag}(1,-1)$ 取 $r_0=(1,1)^T$）套用 CG，第一步即出现 $p_0^T A p_0 = 0$，步长 $\alpha_0 = \frac{r_0^T r_0}{p_0^T A p_0}$ 立即除以零崩溃！即使对一般非对称正实阵（如强对流扩散离散矩阵），由于 $A\neq A^T$，式 (3.1)–(3.2) 推导中关键的 $p_j^T A p_k = p_k^T A p_j$ 彻底失效，导致残差正交性丧失、误差剧烈震荡甚至发散，此时必须改用 GMRES 或 BiCGSTAB。
 2. **重启 GMRES(1) 停滞**：在 $Jx = b$（$b=(1,0)^T,\ x_0=0$）上，矩阵条件数完美等于 $\kappa_2(J)=1$，但 $J$ 将任意非零向量旋转 $90^\circ$，故 $r_0^T (J r_0) = 0$。GMRES(1) 仅能搜索 $x_1 = \alpha r_0$，残差平方 $\|r_0 - \alpha J r_0\|_2^2 = (1+\alpha^2)\|r_0\|_2^2$ 唯一极小点为 $\alpha = 0$！重启后初值纹丝不动，GMRES(1) 在精确算术下永久停滞于 $\|r_k\|_2 = 1$；而保留两步的 GMRES(2) 利用 $J^2 = -I$ 构造 $p(t) = 1 + t^2$，在 $2$ 步内精确求得 $x_* = (0,-1)^T$。
 
 > [!WARNING] 残差误判、有限精度失正交与重启周期选择
@@ -256,10 +253,9 @@ $$
 > 设 $A\in{\mathbb{R}}^{n\times n}$ 对称正定，光滑子 $R\in{\mathbb{R}}^{n\times n}$ 满足其对称化算子 $\bar{R} := R + R^T - R^T A R$ 对称正定（等价于 $\|I - R A\|_A < 1$）。记粗空间 $V_c = \operatorname{range}(P)$ 上的 $A$-正交投影算子为 $\Pi_c := P(P^T A P)^{-1} P^T A$。则“先精确粗网校正、后执行一步光滑”的二网格误差传播算子 $E_{\mathrm{TG}} := (I - R A)(I - \Pi_c)$ 的精确能量收缩率为
 >
 > $$
->
->   \|E_{\mathrm{TG}}\|_A^2 = 1 - \frac{1}{K(V_c)},
+> \|E_{\mathrm{TG}}\|_A^2 = 1 - \frac{1}{K(V_c)},
 >   \qquad
->   K(V_c) := \max_{v\in{\mathbb{R}}^n\setminus\{0\}} \min_{v_c\in V_c} \frac{\|v - v_c\|_{\bar{R}^{-1}}^2}{\|v\|_A^2}.
+>   K(V_c) := \max_{v\in{\mathbb{R}}^n\setminus\{0\}} \min_{v_c\in V_c} \frac{\|v - v_c\|_{\bar{R}^{-1}}^2}{\|v\|_A^2}. \tag{3.6}
 > $$
 >
 > 特别地，若粗空间满足与网格宽度 $h$ 无关的逼近性质 $\min_{v_c\in V_c}\|v-v_c\|_{\bar{R}^{-1}}^2 \le c_0\|v\|_A^2$，则 $\|E_{\mathrm{TG}}\|_A \le \sqrt{1 - 1/c_0} < 1$ 一致收缩，收敛步数严格独立于问题规模 $N$。
@@ -305,18 +301,18 @@ $$
   = \max_{v\in V_c^{\perp_A}\setminus\{0\}} \frac{\|(I - Q_c)v\|_{\bar{R}^{-1}}^2}{\|v\|_A^2}.
 $$
 
-最后，因对任意 $w = v + u$（$u=\Pi_c w\in V_c$）皆有 $(I-Q_c)w = (I-Q_c)v$ 且 $\|w\|_A^2 \ge \|v\|_A^2$，上述最大值与在全空间 ${\mathbb{R}}^n\setminus\{0\}$ 上取最大值完全相等，再由 $Q_c$ 的 $\bar{R}^{-1}$-最佳逼近性质 $\|(I-Q_c)w\|_{\bar{R}^{-1}} = \min_{v_c\in V_c}\|w - v_c\|_{\bar{R}^{-1}}$ 即证得 (定理 3.10)。 $\blacksquare$
+最后，因对任意 $w = v + u$（$u=\Pi_c w\in V_c$）皆有 $(I-Q_c)w = (I-Q_c)v$ 且 $\|w\|_A^2 \ge \|v\|_A^2$，上述最大值与在全空间 ${\mathbb{R}}^n\setminus\{0\}$ 上取最大值完全相等，再由 $Q_c$ 的 $\bar{R}^{-1}$-最佳逼近性质 $\|(I-Q_c)w\|_{\bar{R}^{-1}} = \min_{v_c\in V_c}\|w - v_c\|_{\bar{R}^{-1}}$ 即证得 (3.6)。 $\blacksquare$
 
 #### 例 3.11（三点网格上粗网校正与光滑的互补机制）
 
 考虑三点一维 Poisson 矩阵 $A = \begin{pmatrix}2 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 2\end{pmatrix}$、右端 $b=(1,0,1)^T$（精确解 $x_*=(1,1,1)^T$）、初值 $x_0 = 0$。取中点为粗节点，线性延拓矩阵 $P = (\frac{1}{2}, 1, \frac{1}{2})^T$。直接算得 $A P = (0,1,0)^T$、$A_c = P^T A P = 1$、$P^T b = 1$，故粗网校正得 $x_1 = P(1) = (\frac{1}{2}, 1, \frac{1}{2})^T$，误差变为 $e_1 = (\frac{1}{2}, 0, \frac{1}{2})^T$：能量误差平方 $\|e\|_A^2$ 由 $2$ 锐减至 $1$，但欧氏残差 $r_1 = (1,-1,1)^T$ 的范数反而从 $\sqrt{2}$ 增至 $\sqrt{3}$！这是因为粗网投影清除了光滑分量，把剩余误差集中到了高频锯齿模态。紧接着执行一步 $\omega = \frac{2}{3}$ 加权 Jacobi 光滑 $x_2 = x_1 + \frac{1}{3} r_1$，误差立刻降至 $e_2 = (\frac{1}{6}, \frac{1}{3}, \frac{1}{6})^T$，能量平方骤降至 $\|e_2\|_A^2 = \frac{1}{9}$！这清晰展示了粗网校正与光滑子在能量范数下的精妙配合。
 
-表例 3.11 总结了二维 Poisson 方程（$N = n^2$ 个未知量，$\kappa_2(A)=O(N)$）上六大类求解器的渐近复杂度对比。
+表 3.1 总结了二维 Poisson 方程（$N = n^2$ 个未知量，$\kappa_2(A)=O(N)$）上六大类求解器的渐近复杂度对比。
 
 
 
 
-**表：二维 Poisson 方程（$N=n^2$ 未知量，精度 $\varepsilon$）六类求解器复杂度对比**
+**表 3.1：二维 Poisson 方程（$N=n^2$ 未知量，精度 $\varepsilon$）六类求解器复杂度对比**
 
 
 | 求解方法 | 迭代步数 | 总计算量 | 关键特征 |
@@ -356,9 +352,8 @@ $$
 > 在复平面 ${\mathbb{C}}$ 中，设源点 $z_0$ 位于以 $c$ 为圆心、半径为 $r$ 的闭圆盘内（$|z_0 - c| \le r$），目标点 $z$ 位于分离圆外 $|z - c| \ge R > r$，记分离比 $\rho := r/R \in (0,1)$。则对任意截断阶数 $P\ge 1$，有秩 $P+1$ 的可分逼近
 >
 > $$
->
->   \log(z - z_0)
->   = \log(z - c) - \sum_{p=1}^{P} \frac{(z_0 - c)^p}{p\,(z - c)^p} + E_P(z, z_0),
+> \log(z - z_0)
+>   = \log(z - c) - \sum_{p=1}^{P} \frac{(z_0 - c)^p}{p\,(z - c)^p} + E_P(z, z_0), \tag{3.7}
 > $$
 >
 > 其截断误差满足一致指数衰减界
@@ -376,7 +371,7 @@ $$
   = \log(z - c) + \log\!\left(1 - \frac{z_0 - c}{z - c}\right).
 $$
 
-记 $w := \frac{z_0 - c}{z - c}$，由假设 $|w| = \frac{|z_0 - c|}{|z - c|} \le \frac{r}{R} = \rho < 1$。在单位开圆盘内复对数具有绝对收敛幂级数 $\log(1 - w) = -\sum_{p=1}^\infty \frac{w^p}{p}$，由此立得展开式 (命题 3.13)。对余项取绝对值并放缩分母 $p\ge P+1$：
+记 $w := \frac{z_0 - c}{z - c}$，由假设 $|w| = \frac{|z_0 - c|}{|z - c|} \le \frac{r}{R} = \rho < 1$。在单位开圆盘内复对数具有绝对收敛幂级数 $\log(1 - w) = -\sum_{p=1}^\infty \frac{w^p}{p}$，由此立得展开式 (3.7)。对余项取绝对值并放缩分母 $p\ge P+1$：
 
 $$
 |E_P(z, z_0)|
@@ -385,7 +380,7 @@ $$
   = \frac{1}{P+1}\cdot\frac{\rho^{P+1}}{1 - \rho}.
 $$
 
-注意式 (命题 3.13) 的截断主体写成 $\log(z-c) - \sum_{p=1}^P \bigl((z_0-c)^p\bigr)\cdot\bigl(\frac{1}{p(z-c)^p}\bigr)$，关于源点 $z_0$ 与目标点 $z$ 完全变量分离，构成秩不超过 $P+1$ 的外积和，对多源点求和即得系数为多极矩 $M_p := \sum_j q_j (z_j - c)^p$ 的统一远场展开，总误差不超过 $\frac{Q\rho^{P+1}}{(P+1)(1-\rho)}$。 $\blacksquare$
+注意式 (3.7) 的截断主体写成 $\log(z-c) - \sum_{p=1}^P \bigl((z_0-c)^p\bigr)\cdot\bigl(\frac{1}{p(z-c)^p}\bigr)$，关于源点 $z_0$ 与目标点 $z$ 完全变量分离，构成秩不超过 $P+1$ 的外积和，对多源点求和即得系数为多极矩 $M_p := \sum_j q_j (z_j - c)^p$ 的统一远场展开，总误差不超过 $\frac{Q\rho^{P+1}}{(P+1)(1-\rho)}$。 $\blacksquare$
 
 当大规模稀疏或积分方程进一步包含非线性项 $F(x)=0$（如 Navier–Stokes、非线性热辐射或磁流体方程）时，显式构造与存储庞大的 Jacobian 矩阵 $J(x)$ 同样极为昂贵。把第 2 章的非精确 Newton 迭代与本章 Krylov 求解器融合，便诞生了现代多物理场仿真的标准引擎。
 
@@ -580,15 +575,15 @@ Non-sym m=20: CG_40=1.35e+02 GMRES(20)=2.79e-15
 > [!NOTE] 多维视角与跨卷贯通：谱、图论与多尺度分析的交汇
 > 大规模线性算子求解将离散图论、泛函分析与逼近论融为一体，承上启下贯穿全系列：
 >
-> 1. **图论与代数接口**：稀疏消元填充图与嵌套剖分直接呼应卷五·第 6 章的图 Laplacian 谱性质与平面图分隔定理；Krylov 子空间最优性本质上是 $A$ 的谱测度上的最优极小极大逼近问题（第 5 章切比雪夫逼近）。
-> 2. **随机化与 PDE 接口**：第 3.3 节 $\mathcal{H}$-矩阵中良分离远场块的低秩压缩，将在第 4 章借助随机化 SVD 实现黑盒无解析公式的自动压缩；而本章的 PCG 与 V-Cycle 多重网格则是第 7–8 章有限差分与有限元偏微分方程离散的标配线性求解器。
-> 3. **优化与可微编程接口**：第 1 章隐式层伴随微分中的大型伴随线性方程 $A^T\lambda=-\nabla_z L$ 正由本章的 GMRES/CG 无矩阵求解；共轭梯度与预处理思想也将直接延伸至第 13 章的非线性共轭梯度与截断 Newton-CG 大规模无约束优化。
+> 1. **图论与代数接口**：稀疏消元填充图与嵌套剖分直接呼应卷五·第 6 章的图 Laplacian 谱性质与 Cheeger 割界（及卷五·第 3 章的平面图与树宽结构）；Krylov 子空间最优性本质上是 $A$ 的谱测度上的最优极小极大逼近问题（第 5 章切比雪夫逼近）。
+> 2. **随机化与 PDE 接口**：第 3.3 节 $\mathcal{H}$-矩阵中良分离远场块的低秩压缩，将在第 4 章借助随机化 SVD 实现黑盒无解析公式的自动压缩；而本章的 PCG 与 V-Cycle 多重网格则是第 8–9 章有限差分与有限元偏微分方程离散的标配线性求解器。
+> 3. **优化与可微编程接口**：第 1 章隐式层伴随微分中的大型伴随线性方程 $A^T\lambda=-\nabla_z L$ 正由本章的 GMRES/CG 无矩阵求解；共轭梯度与预处理思想也将直接延伸至第 12 章 L-BFGS 拟牛顿与加速一阶大规模无约束优化。
 
 ## 本章习题
 
 1. **3.1** **[基础]**  设对称正定矩阵 $A\in{\mathbb{R}}^{n\times n}$ 恰好只有 $m$ 个互不相同的特征值 $\mu_1,\dots,\mu_m$（例如 $A = I + U V^T$ 为单位阵加低秩扰动）。利用定理 3.2 与多项式极小化刻画，证明精确算术下 CG 至多 $m$ 步即得到精确解；特别地，当 $m=2$ 时写出精确消零多项式。
 2. **3.2** **[基础]**  对一维加权 Jacobi 放大因子 $g_\omega(\theta) = 1 - \omega(1-\cos\theta)$，计算 $\omega=\frac{2}{3}$ 时 $\theta=\frac{\pi}{2}$ 与 $\theta=\pi$ 处的具体取值；再验证为何取 $\omega=1$（经典非阻尼 Jacobi）时虽然光滑子仍满足谱半径 $<1$，却完全丧失对最高频 $\theta=\pi$ 误差的阻尼能力。
 3. **3.3** **[进阶]**  设 $A\in{\mathbb{R}}^{n\times n}$ 对称正定，$P\in{\mathbb{R}}^{n\times n_c}$ 列满秩，记 $A_c := P^T A P$ 与粗网校正算子 $\Pi_c := P A_c^{-1} P^T A$。证明：(a) $\Pi_c^2 = \Pi_c$ 且 $\Pi_c$ 关于能量内积 $\langle\cdot,\cdot\rangle_A$ 自伴；(b) 粗网校正后的剩余误差 $(I-\Pi_c)e$ 是误差 $e$ 到粗空间 $V_c = \operatorname{range}(P)$ 在能量范数下的唯一最佳逼近，即 $\|(I-\Pi_c)e\|_A = \min_{v_c\in V_c}\|e - v_c\|_A$。
-4. **3.4** **[进阶]**  分别对条件数 $\kappa = 100$ 与 $\kappa = 10^4$ 的对称正定系统，依据定理 3.3 的切比雪夫上界 (定理 3.3) 计算使能量误差降至初值 $10^{-6}$ 倍所需的最少保证步数 $k$，并与最速下降法上界 $\bigl(\frac{\kappa-1}{\kappa+1}\bigr)^k \le 10^{-6}$ 的步数定量对比，说明 $\sqrt{\kappa}$ 与 $\kappa$ 的鸿沟。
+4. **3.4** **[进阶]**  分别对条件数 $\kappa = 100$ 与 $\kappa = 10^4$ 的对称正定系统，依据定理 3.3 的切比雪夫上界 (3.3) 计算使能量误差降至初值 $10^{-6}$ 倍所需的最少保证步数 $k$，并与最速下降法上界 $\bigl(\frac{\kappa-1}{\kappa+1}\bigr)^k \le 10^{-6}$ 的步数定量对比，说明 $\sqrt{\kappa}$ 与 $\kappa$ 的鸿沟。
 5. **3.5** **[挑战]**  设一维 $n$ 阶 Dirichlet Poisson 三对角矩阵 $T_n = \mathrm{tridiag}(-1,2,-1)$，步长 $h = \frac{1}{n+1}$。完整证明：(a) $T_n$ 的全部特征值为 $\lambda_\ell = 4\sin^2\bigl(\frac{\ell\pi h}{2}\bigr)$（$\ell=1,\dots,n$）；(b) 谱条件数精确等于 $\kappa_2(T_n) = \cot^2\bigl(\frac{\pi h}{2}\bigr)$；(c) 对一切 $n\ge 1$ 严格成立双边不等式 $\frac{2}{\pi^2 h^2} \le \kappa_2(T_n) \le \frac{1}{h^2}$ 及渐近极限 $\lim_{h\to 0} h^2\kappa_2(T_n) = \frac{4}{\pi^2}$。
 6. **3.6** **[编程]**  编写自包含 Python 程序求解二维变系数椭圆方程 $-\nabla\cdot\bigl(a(x,y)\nabla u\bigr) = 1$（$a(x,y) = 1 + 50 x^2$，$n=31$ 网格）与二维非对称对流扩散方程（$n=16$ 网格），分别比较：（a）变系数 SPD 系统上无预条件 CG、Jacobi-PCG 与对称 Gauss–Seidel（SSOR）预条件 PCG 的收敛步数；（b）非对称系统在 $120$ 次矩阵-向量乘预算内，重启 $\mathrm{GMRES}(m)$ 于 $m=3, 15, 40$ 下的残差衰减与停滞差异，输出逐项定量指标并解释。

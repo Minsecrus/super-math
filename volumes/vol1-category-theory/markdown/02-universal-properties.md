@@ -26,13 +26,13 @@
 - 因为 $I_1$ 是始对象，存在唯一的态射 $f : I_1 \to I_2$；
 - 因为 $I_2$ 是始对象，存在唯一的态射 $g : I_2 \to I_1$。
 
-  考察复合态射 $g \circ f : I_1 \to I_1$。它与恒等态射 $\id_{I_1} : I_1 \to I_1$ 都是从 $I_1$ 到 $I_1$ 的态射；但 $I_1$ 是始对象，从 $I_1$ 到 $I_1$ **至多只有一条态射**，故必有
+  考察复合态射 $g \circ f : I_1 \to I_1$。它与恒等态射 $\mathrm{id}_{I_1} : I_1 \to I_1$ 都是从 $I_1$ 到 $I_1$ 的态射；但 $I_1$ 是始对象，从 $I_1$ 到 $I_1$ **至多只有一条态射**，故必有
   
 $$
-g \circ f = \id_{I_1}.
+g \circ f = \mathrm{id}_{I_1}.
 $$
 
-  同理，考察 $f \circ g : I_2 \to I_2$ 与 $\id_{I_2} : I_2 \to I_2$，因 $I_2$ 是始对象，必有 $f \circ g = \id_{I_2}$。因此 $f$ 与 $g$ 互为逆同构。又因从 $I_1$ 到 $I_2$ 原本就只有唯一一条态射 $f$，所以 $I_1$ 与 $I_2$ 之间的同构不仅存在，而且**唯一**。 $\blacksquare$
+  同理，考察 $f \circ g : I_2 \to I_2$ 与 $\mathrm{id}_{I_2} : I_2 \to I_2$，因 $I_2$ 是始对象，必有 $f \circ g = \mathrm{id}_{I_2}$。因此 $f$ 与 $g$ 互为逆同构。又因从 $I_1$ 到 $I_2$ 原本就只有唯一一条态射 $f$，所以 $I_1$ 与 $I_2$ 之间的同构不仅存在，而且**唯一**。 $\blacksquare$
 
 正因定理 2.2 所确立的“**在唯一同构意义下的唯一性（uniqueness up to unique isomorphism）**”，范畴学家可以放心使用定冠词，称呼“*这个*始对象”或“*这个*终对象”。另一个立竿见影的推论是：**任何以始对象为共同起点、或以终对象为共同终点的两条并行复合路径，必然自动相等！**
 
@@ -46,22 +46,22 @@ $$
   
   
   
-**表：核心范畴中的始对象 $0$、终对象 $1$ 与零对象汇总**
+**表 2.1：核心范畴中的始对象 $0$、终对象 $1$ 与零对象汇总**
 
   
 
 | **范畴** | **始对象 $0$** | **终对象 $1$** | **是否存在零对象？** |
 | --- | --- | --- | --- |
 | $\mathbf{Set}$ / $\mathbf{Top}$ | 空集 $\emptyset$ / 空空间 | 单点集 $\{*\}$ / 单点空间 | 否 |
-| $\Set_*$ / $\Top_*$ | 单点带基点集/空间 | 单点带基点集/空间 | 是 |
-| $\mathbf{Grp}$ / $\mathbf{Ab}$ / $\Vect_k$ | 平凡群 $\{e\}$ / 零空间 $\{0\}$ | 平凡群 $\{e\}$ / 零空间 $\{0\}$ | 是 |
+| $\mathbf{Set}_*$ / $\mathbf{Top}_*$ | 单点带基点集/空间 | 单点带基点集/空间 | 是 |
+| $\mathbf{Grp}$ / $\mathbf{Ab}$ / $\mathbf{Vect}_k$ | 平凡群 $\{e\}$ / 零空间 $\{0\}$ | 平凡群 $\{e\}$ / 零空间 $\{0\}$ | 是 |
 | $\mathbf{Ring}$（幺环） | 整数环 $\mathbb{Z}$ | 零环 $\{0\}$ | 否 |
 | $\mathbf{Field}$ | 不存在 | 不存在 | 否 |
 | 单个偏序集 $(P,\le)$ | 最小元 $\bot$（若存在） | 最大元 $\top$（若存在） | 仅当 $\|P\|=1$ |
 | $\mathbf{Hask}$ / $\mathbf{Type}$ | `Void` / `never` | `()` / `Unit` | 否 |
 
 > [!WARNING] 莫被“始/终”的字面含义误导！
-> - **终对象并非“没有出箭头”**：在 $\mathbf{Set}$ 中，单点集 $1$ 固然只接受来自 $X$ 的唯一入箭头，但它却有极其丰富的出箭头 $1 \to X$——每一个出箭头恰好挑出 $X$ 中的一个元素！同样，**始对象也并非“没有入箭头”**：在 $\Vect_k$ 中，零空间既是始对象又接受来自一切向量空间的零映射。
+> - **终对象并非“没有出箭头”**：在 $\mathbf{Set}$ 中，单点集 $1$ 固然只接受来自 $X$ 的唯一入箭头，但它却有极其丰富的出箭头 $1 \to X$——每一个出箭头恰好挑出 $X$ 中的一个元素！同样，**始对象也并非“没有入箭头”**：在 $\mathbf{Vect}_k$ 中，零空间既是始对象又接受来自一切向量空间的零映射。
 > - **唯一性条件不可或缺**：在 $\mathbf{Set}$ 中，任何非空集合（例如两元集 $\mathrm{Bool} = \{\mathrm{True}, \mathrm{False}\}$）都接受来自每个集合 $A$ 的常值函数（如常 $\mathrm{True}$ 与常 $\mathrm{False}$），但因不唯一，$\mathrm{Bool}$ 不是终对象。
 
 ## 2.2 积与余积：通过泛性质“排名选优”
@@ -119,12 +119,12 @@ flowchart LR
   
 $$
 \begin{aligned}
-p_1 \circ (v \circ u) &= (p_1 \circ v) \circ u = p'_1 \circ u = p_1 = p_1 \circ \id_P, \\
-    p_2 \circ (v \circ u) &= (p_2 \circ v) \circ u = p'_2 \circ u = p_2 = p_2 \circ \id_P.
+p_1 \circ (v \circ u) &= (p_1 \circ v) \circ u = p'_1 \circ u = p_1 = p_1 \circ \mathrm{id}_P, \\
+    p_2 \circ (v \circ u) &= (p_2 \circ v) \circ u = p'_2 \circ u = p_2 = p_2 \circ \mathrm{id}_P.
 \end{aligned}
 $$
 
-  将 $(P, p_1, p_2)$ 自身代入其泛性质的唯一性部分，立得 $v \circ u = \id_P$。完全对称地可得 $u \circ v = \id_{P'}$。故 $u$ 是满足 $p'_i \circ u = p_i$ 的唯一同构。余积情形由对偶原理直接成立。 $\blacksquare$
+  将 $(P, p_1, p_2)$ 自身代入其泛性质的唯一性部分，立得 $v \circ u = \mathrm{id}_P$。完全对称地可得 $u \circ v = \mathrm{id}_{P'}$。故 $u$ 是满足 $p'_i \circ u = p_i$ 的唯一同构。余积情形由对偶原理直接成立。 $\blacksquare$
 
 投影态射 $p_1, p_2$ 是积结构本身不可分割的一部分——如果只说 $P \cong P'$ 而不要求与投影相容，例如当 $X = Y$ 时交换分量 $(x,y) \mapsto (y,x)$ 也是 $X \times X$ 的自同构，从而不再唯一！
 
@@ -133,7 +133,7 @@ $$
   
 1. **在 $\mathbf{Set}$ 中**：积是笛卡尔积 $X \times Y$，$\langle f_1, f_2 \rangle(a) = (f_1(a), f_2(a))$；余积是不交并 $X \sqcup Y = (\{1\}\times X) \cup (\{2\}\times Y)$（即使 $X, Y$ 相交也会贴上来源标签区分），$[g_1, g_2]$ 即按来源分支求值。尽管积与余积互为对偶，但在 $\mathbf{Set}$ 中 $X \times Y$（基数相乘）与 $X \sqcup Y$（基数相加）迥然不同，根源在于函数本身的不对称性（全定义但未必满射，可多对一坍缩但不可一对多分裂）。
 2. **在 $\mathbf{Top}$ 中**：积是赋予**积拓扑**的 $X \times Y$——积拓扑正是使 $p_1, p_2$ 连续的*最粗（最小）拓扑*，专门设计为让任何映射 $t \mapsto (x(t), y(t))$ 连续当且仅当每个分量连续；余积是赋予不交并拓扑的 $X \sqcup Y$。
-3. **在 $\Vect_k$ 与 $\mathbf{Ab}$ 中（积与余积重合）**：对任意有限个向量空间 $X_1, X_2$，其直和 $X_1 \oplus X_2$ 配备投影 $p_1(x_1,x_2)=x_1,\; p_2(x_1,x_2)=x_2$ 是范畴积；配备嵌入 $\iota_1(x_1)=(x_1,0),\; \iota_2(x_2)=(0,x_2)$ 又是范畴余积（线性映射 $[g_1,g_2](x_1,x_2) = g_1(x_1) + g_2(x_2)$ 由加法唯一确定）！这种有限积与有限余积自然重合的现象称为**双积（biproduct）**，将在第 10 章阿贝尔范畴中大放异彩。（注意：无穷族时直积 $\prod X_i$ 与直和 $\bigoplus X_i$ 不再相同！）
+3. **在 $\mathbf{Vect}_k$ 与 $\mathbf{Ab}$ 中（积与余积重合）**：对任意有限个向量空间 $X_1, X_2$，其直和 $X_1 \oplus X_2$ 配备投影 $p_1(x_1,x_2)=x_1,\; p_2(x_1,x_2)=x_2$ 是范畴积；配备嵌入 $\iota_1(x_1)=(x_1,0),\; \iota_2(x_2)=(0,x_2)$ 又是范畴余积（线性映射 $[g_1,g_2](x_1,x_2) = g_1(x_1) + g_2(x_2)$ 由加法唯一确定）！这种有限积与有限余积自然重合的现象称为**双积（biproduct）**，将在第 10 章阿贝尔范畴中大放异彩。（注意：无穷族时直积 $\prod X_i$ 与直和 $\bigoplus X_i$ 不再相同！）
 4. **在 $\mathbf{Grp}$ 中**：积是群的直积 $G \times H$；但群的余积绝不是直积，而是由 $G$ 与 $H$ 的交替简约字构成的**自由积（free product）** $G * H$！
 5. **在偏序集 $(P, \le)$ 中**：因为所有图自动交换，积 $(z \le x,\, z \le y$ 且对一切下界 $a$ 有 $a \le z)$ 恰为**最大下界 / 交（meet）** $x \wedge y$；余积恰为**最小上界 / 并（join）** $x \vee y$！具体到三个熟知偏序：
     
@@ -146,7 +146,7 @@ $$
   
   
   
-**表：不同范畴中的二元积 $X \times Y$ 与二元余积 $X \sqcup Y$**
+**表 2.2：不同范畴中的二元积 $X \times Y$ 与二元余积 $X \sqcup Y$**
 
   
 
@@ -154,7 +154,7 @@ $$
 | --- | --- | --- |
 | $\mathbf{Set}$ | 笛卡尔积 $X \times Y$ | 不交并 $X \sqcup Y$ |
 | $\mathbf{Top}$ | 积拓扑空间 $X \times Y$ | 不交并拓扑空间 $X \sqcup Y$ |
-| $\Vect_k$ / $\mathbf{Ab}$ | 直和 $X \oplus Y$ | 直和 $X \oplus Y$（双积重合！） |
+| $\mathbf{Vect}_k$ / $\mathbf{Ab}$ | 直和 $X \oplus Y$ | 直和 $X \oplus Y$（双积重合！） |
 | $\mathbf{Grp}$ | 群直积 $G \times H$ | 群自由积 $G * H$ |
 | $\mathbf{CRing}$ | 环直积 $R \times S$ | 环张量积 $R \otimes_{\mathbb{Z}} S$ |
 | 偏序集 $(P, \le)$ | 最大下界 $x \wedge y$（$\min / \cap / \gcd$） | 最小上界 $x \vee y$（$\max / \cup / \mathrm{lcm}$） |
@@ -232,22 +232,22 @@ flowchart LR
 > 1. 若 $(T, b)$ 与 $(T', b')$ 均满足 $U, V$ 张量积的泛性质，则存在唯一线性同构 $j : T \xrightarrow{\sim} T'$ 使得 $j \circ b = b'$。
 > 2. 对任意 $k$-向量空间 $U, V$，存在典范线性同构 $\phi : U \otimes_k V \xrightarrow{\sim} V \otimes_k U$ 使得 $\phi(u \otimes v) = v \otimes u$。
 
-**证明.** (1) 在 $(T, b)$ 的泛性质中取 $W = T'$ 与 $f = b'$，得唯一线性映射 $j : T \to T'$ 满足 $j \circ b = b'$；对称地，由 $(T', b')$ 的泛性质得唯一线性映射 $j' : T' \to T$ 满足 $j' \circ b' = b$。于是线性映射 $j' \circ j : T \to T$ 满足 $(j' \circ j) \circ b = j' \circ b' = b = \id_T \circ b$。对 $(T, b)$ 自身应用泛性质的唯一性，即得 $j' \circ j = \id_T$；同理 $j \circ j' = \id_{T'}$，故 $j$ 是唯一同构。
+**证明.** (1) 在 $(T, b)$ 的泛性质中取 $W = T'$ 与 $f = b'$，得唯一线性映射 $j : T \to T'$ 满足 $j \circ b = b'$；对称地，由 $(T', b')$ 的泛性质得唯一线性映射 $j' : T' \to T$ 满足 $j' \circ b' = b$。于是线性映射 $j' \circ j : T \to T$ 满足 $(j' \circ j) \circ b = j' \circ b' = b = \mathrm{id}_T \circ b$。对 $(T, b)$ 自身应用泛性质的唯一性，即得 $j' \circ j = \mathrm{id}_T$；同理 $j \circ j' = \mathrm{id}_{T'}$，故 $j$ 是唯一同构。
 
   (2) 设 $b : U \times V \to U \otimes_k V$ 与 $b' : V \times U \to V \otimes_k U$ 为各自的泛双线性映射，令 $\tau : U \times V \to V \times U,\; (u, v) \mapsto (v, u)$ 为交换映射。易见复合 $b' \circ \tau : U \times V \to V \otimes_k U$ 是双线性的！由 $(U \otimes_k V, b)$ 的泛性质，存在唯一线性映射 $\phi : U \otimes_k V \to V \otimes_k U$ 使得 $\phi \circ b = b' \circ \tau$（即 $\phi(u \otimes v) = v \otimes u$）。对称地，对 $b \circ \tau^{-1}$ 应用 $(V \otimes_k U, b')$ 的泛性质，得唯一线性映射 $\psi : V \otimes_k U \to U \otimes_k V$ 使 $\psi \circ b' = b \circ \tau^{-1}$。计算得
   
 $$
-(\psi \circ \phi) \circ b = \psi \circ b' \circ \tau = b \circ \tau^{-1} \circ \tau = b = \id_{U \otimes_k V} \circ b,
+(\psi \circ \phi) \circ b = \psi \circ b' \circ \tau = b \circ \tau^{-1} \circ \tau = b = \mathrm{id}_{U \otimes_k V} \circ b,
 $$
 
-  由唯一性即得 $\psi \circ \phi = \id_{U \otimes_k V}$；同理 $\phi \circ \psi = \id_{V \otimes_k U}$。故 $\phi$ 是线性同构！ $\blacksquare$
+  由唯一性即得 $\psi \circ \phi = \mathrm{id}_{U \otimes_k V}$；同理 $\phi \circ \psi = \mathrm{id}_{V \otimes_k U}$。故 $\phi$ 是线性同构！ $\blacksquare$
 
 > **注 2.12（所有泛性质的统一归宿）**：
   回看本章全部例子，你会发现一个惊人的共同骨架：积是“锥范畴”中的*终对象*，余积是“余锥范畴”中的*始对象*，张量积是“从 $U \times V$ 出发的双线性映射范畴”中的*始对象*，自然数对象是“离散动力系统范畴”中的*始对象*！在第 4–6 章引入函子、米田引理、极限与伴随之后，所有这些泛性质都将严丝合缝地统一为三大标准形态：**可表函子（米田）、极限/余极限、以及伴随函子**。
 
 ## 2.4 代码与类型镜像：代数数据类型（ADT）与类型半环
 
-在现代函数式编程与类型论中，第第 2.1 节–第 2.2 节 节的四大基础泛构造——始对象、终对象、积、余积——直接孕育了**代数数据类型（Algebraic Data Types, ADT）**。
+在现代函数式编程与类型论中，第 2.1–2.2 节的四大基础泛构造——始对象、终对象、积、余积——直接孕育了**代数数据类型（Algebraic Data Types, ADT）**。
 
 ——
 
@@ -331,7 +331,7 @@ export const sumToProd = <A, B, C>(e: Either<readonly [A, B], readonly [A, C]>):
   
   
   
-**表：三位一体对照：算术半环、代数数据类型与命题逻辑（Curry–Howard 对应）**
+**表 2.3：三位一体对照：算术半环、代数数据类型与命题逻辑（Curry–Howard 对应）**
 
   
 

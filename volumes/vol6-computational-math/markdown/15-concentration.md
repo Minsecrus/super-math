@@ -46,17 +46,15 @@ $$
 > 1. **Hoeffding 不等式**：若 $X_i\in[a_i,b_i]$ 几乎必然成立，则每个 $X_i\in\mathrm{SG}\bigl((b_i-a_i)^2/4\bigr)$，且对任意 $t\ge 0$ 有
 >
 > $$
->
->     \mathbb{P}(S_n \ge t) \le \exp\!\left(-\frac{2t^2}{\sum_{i=1}^n (b_i - a_i)^2}\right).
+> \mathbb{P}(S_n \ge t) \le \exp\!\left(-\frac{2t^2}{\sum_{i=1}^n (b_i - a_i)^2}\right). \tag{15.1}
 > $$
 > 2. **Bernstein 不等式**：若几乎必然满足 $|X_i|\le M$，且总方差 $v := \sum_{i=1}^n \mathbb{E}[X_i^2]$，则对任意 $t\ge 0$ 有
 >
 > $$
->
->     \mathbb{P}(S_n \ge t) \le \exp\!\left(-\frac{t^2 / 2}{v + M t / 3}\right).
+> \mathbb{P}(S_n \ge t) \le \exp\!\left(-\frac{t^2 / 2}{v + M t / 3}\right). \tag{15.2}
 > $$
 >
-> 两式对 $-S_n$ 同样成立，从而双侧偏差 $\mathbb{P}(|S_n|\ge t)$ 至多为右端两倍。
+> 两式对 $-S_n$ 同样成立，从而双侧偏差 $\mathbb{P}(|S_n|\ge t)$ 至多为右端两倍（其中有界独立和的 Hoeffding 集中界与卷二·第 20 章习题 20.5 直接呼应）。
 
 **证明.** (1) 先证 **Hoeffding 引理**：设 $X\in[a,b]$ 且 $\mathbb{E}[X]=0$，定义累积量生成函数 $\psi(\lambda) := \ln \mathbb{E}[e^{\lambda X}]$。显然 $\psi(0)=0$，$\psi'(0)=\mathbb{E}[X]=0$，二阶导数为
 
@@ -73,7 +71,7 @@ $$
 \operatorname{Var}(Y) \le \mathbb{E}[(Y-m)^2] \le \frac{(b-a)^2}{4}.
 $$
 
-因此对一切 $\lambda\in{\mathbb{R}}$ 均有 $\psi''(\lambda)\le \frac{(b-a)^2}{4}$。由 Taylor 展开，存在 $\xi$ 介于 $0$ 与 $\lambda$ 之间使 $\psi(\lambda) = \frac{1}{2}\psi''(\xi)\lambda^2 \le \frac{(b-a)^2}{8}\lambda^2$，即 $X\in\mathrm{SG}\bigl((b-a)^2/4\bigr)$。由独立性得 $\mathbb{E}[e^{\lambda S_n}] \le \exp\!\bigl(\frac{\lambda^2}{8}\sum_{i=1}^n(b_i-a_i)^2\bigr)$，代入 Markov 界并取最优 $\lambda = \frac{4t}{\sum(b_i-a_i)^2}$ 即得 (定理 15.2)。
+因此对一切 $\lambda\in{\mathbb{R}}$ 均有 $\psi''(\lambda)\le \frac{(b-a)^2}{4}$。由 Taylor 展开，存在 $\xi$ 介于 $0$ 与 $\lambda$ 之间使 $\psi(\lambda) = \frac{1}{2}\psi''(\xi)\lambda^2 \le \frac{(b-a)^2}{8}\lambda^2$，即 $X\in\mathrm{SG}\bigl((b-a)^2/4\bigr)$。由独立性得 $\mathbb{E}[e^{\lambda S_n}] \le \exp\!\bigl(\frac{\lambda^2}{8}\sum_{i=1}^n(b_i-a_i)^2\bigr)$，代入 Markov 界并取最优 $\lambda = \frac{4t}{\sum(b_i-a_i)^2}$ 即得 (15.1)。
 
 (2) 对任意 $0 < \lambda < 3/M$，将 $e^{\lambda X_i}$ 幂级数展开并利用 $\mathbb{E}[X_i]=0$、$|X_i|^k \le M^{k-2} X_i^2$（$k\ge 2$）以及初等不等式 $k! \ge 2\cdot 3^{k-2}$（对 $k=2$ 取等，对 $k\ge 3$ 显然成立）：
 
@@ -101,7 +99,7 @@ $$
   = -\frac{t^2 / 2}{v + Mt/3},
 $$
 
-即证 (定理 15.2)。 $\blacksquare$
+即证 (15.2)。 $\blacksquare$
 
 当关注量不再是线性求和、而是独立随机变量的一般非线性函数 $f(X_1,\dots,X_n)$（如经验风险、随机图色数或子模函数）时，Doob 鞅分解将 Hoeffding 引理直接升级为有界差分集中。
 
@@ -194,12 +192,11 @@ $$
 > 对任意固定 $d\times d$ 实对称矩阵 $H$，映射 $A \mapsto \operatorname{Tr}\exp(H + \ln A)$ 在对称正定矩阵锥 $\mathbb{S}_{++}^d$ 上是凹函数。由此，对任意有限个相互独立的 $d\times d$ 随机对称矩阵 $X_1,\dots,X_n$，成立矩阵累积量主界：
 >
 > $$
->
->   \mathbb{E}\operatorname{Tr}\exp\!\left(\sum_{k=1}^n X_k\right)
->   \le \operatorname{Tr}\exp\!\left(\sum_{k=1}^n \ln \mathbb{E}\bigl[e^{X_k}\bigr]\right).
+> \mathbb{E}\operatorname{Tr}\exp\!\left(\sum_{k=1}^n X_k\right)
+>   \le \operatorname{Tr}\exp\!\left(\sum_{k=1}^n \ln \mathbb{E}\bigl[e^{X_k}\bigr]\right). \tag{15.3}
 > $$
 
-**证明.** 承认 Lieb 凹性，对 $n$ 逐次取条件期望与 Jensen 不等式即可推出 (引理 15.7)。令 $H_{n-1} := \sum_{k=1}^{n-1} X_k$，在给定 $(X_1,\dots,X_{n-1})$ 下，因 $X_n$ 独立于 $H_{n-1}$ 且 $A_n := e^{X_n}\succ 0$，应用 Lieb 凹性与 Jensen 不等式得
+**证明.** 承认 Lieb 凹性，对 $n$ 逐次取条件期望与 Jensen 不等式即可推出 (15.3)。令 $H_{n-1} := \sum_{k=1}^{n-1} X_k$，在给定 $(X_1,\dots,X_{n-1})$ 下，因 $X_n$ 独立于 $H_{n-1}$ 且 $A_n := e^{X_n}\succ 0$，应用 Lieb 凹性与 Jensen 不等式得
 
 $$
 \mathbb{E}_{X_n}\!\left[\operatorname{Tr}\exp(H_{n-1} + X_n)\right]
@@ -207,9 +204,9 @@ $$
   \le \operatorname{Tr}\exp\!\left(H_{n-1} + \ln \mathbb{E}[e^{X_n}]\right).
 $$
 
-现令确定性矩阵 $C_n := \ln\mathbb{E}[e^{X_n}]$，将 $H_{n-1}+C_n$ 拆为 $H_{n-2}+C_n + X_{n-1}$ 并对 $X_{n-1}$ 重复上述步骤；自 $k=n$ 逆向归纳至 $k=1$，即得 (引理 15.7)。 $\blacksquare$
+现令确定性矩阵 $C_n := \ln\mathbb{E}[e^{X_n}]$，将 $H_{n-1}+C_n$ 拆为 $H_{n-2}+C_n + X_{n-1}$ 并对 $X_{n-1}$ 重复上述步骤；自 $k=n$ 逆向归纳至 $k=1$，即得 (15.3)。 $\blacksquare$
 
-有了主界 (引理 15.7)，标量 Bernstein 的整套代数论证几乎原封不动地搬迁至矩阵算子范数空间（矩阵对数 $\ln$ 的算子单调性保证 $0\prec A\preceq B \implies \ln A\preceq \ln B$，进而 $\operatorname{Tr}\exp$ 保序）。
+有了主界 (15.3)，标量 Bernstein 的整套代数论证几乎原封不动地搬迁至矩阵算子范数空间（矩阵对数 $\ln$ 的算子单调性保证 $0\prec A\preceq B \implies \ln A\preceq \ln B$，进而 $\operatorname{Tr}\exp$ 保序）。
 
 > [!IMPORTANT] 定理 15.8（矩阵 Bernstein 不等式）
 > 设 $X_1,\dots,X_n\in{\mathbb{R}}^{d\times d}$ 为相互独立的零均值对称随机矩阵，满足一致**算子范数**界 $\|X_k\|_{\mathrm{op}}\le L$，定义矩阵方差统计量
@@ -221,9 +218,8 @@ $$
 > 则对一切 $t\ge 0$ 成立
 >
 > $$
->
->   \mathbb{P}\!\left(\left\|\sum_{k=1}^n X_k\right\|_{\mathrm{op}} \ge t\right)
->   \le 2d\,\exp\!\left(-\frac{t^2 / 2}{v + L t / 3}\right).
+> \mathbb{P}\!\left(\left\|\sum_{k=1}^n X_k\right\|_{\mathrm{op}} \ge t\right)
+>   \le 2d\,\exp\!\left(-\frac{t^2 / 2}{v + L t / 3}\right). \tag{15.4}
 > $$
 >
 > （对 $d_1\times d_2$ 矩形矩阵，经 Hermitian 扩张 $\bigl(\begin{smallmatrix} 0 & X_k \\ X_k^T & 0 \end{smallmatrix}\bigr)$ 可得相同形式，前置因子换为 $d_1+d_2$，方差换为 $\max\bigl(\|\sum\mathbb{E}[X_k X_k^T]\|_{\mathrm{op}},\|\sum\mathbb{E}[X_k^T X_k]\|_{\mathrm{op}}\bigr)$。）
@@ -254,14 +250,14 @@ $$
 \end{aligned}
 $$
 
-选取最优参数 $\theta = \frac{t}{v + Lt/3} \in (0, 3/L)$ 即得 $\mathbb{P}(\lambda_{\max}(Z)\ge t) \le d\exp\!\bigl(-\frac{t^2/2}{v+Lt/3}\bigr)$。对 $-Z$ 重复同法并取并界即证 (定理 15.8)。 $\blacksquare$
+选取最优参数 $\theta = \frac{t}{v + Lt/3} \in (0, 3/L)$ 即得 $\mathbb{P}(\lambda_{\max}(Z)\ge t) \le d\exp\!\bigl(-\frac{t^2/2}{v+Lt/3}\bigr)$。对 $-Z$ 重复同法并取并界即证 (15.4)。 $\blacksquare$
 
-对比定理 15.2 与 (定理 15.8) 可见，从标量到矩阵的全部代价仅浓缩为前置维数因子 $d$（等价于在有效偏差中多出一个 $\sqrt{\ln d}$ 因子）以及将标量方差换为矩阵平方和的算子范数 $v$。表定理 15.8 汇总了本章五类核心集中不等式的适用前提与衰减标度。
-
-
+对比定理 15.2 与 (15.4) 可见，从标量到矩阵的全部代价仅浓缩为前置维数因子 $d$（等价于在有效偏差中多出一个 $\sqrt{\ln d}$ 因子）以及将标量方差换为矩阵平方和的算子范数 $v$。表 15.1 汇总了本章五类核心集中不等式的适用前提与衰减标度。
 
 
-**表：五类核心集中不等式的适用假设、关键参数与尾概率标度对比**
+
+
+**表 15.1：五类核心集中不等式的适用假设、关键参数与尾概率标度对比**
 
 
 | 不等式 | 核心前提 | 上尾界标度（偏差 $t>0$） |
@@ -284,10 +280,9 @@ $$
 > 则以至少 $1-\delta$ 的概率，所有点对 $(x_i,x_j)$ 同时满足双侧保距条件：
 >
 > $$
->
->   (1 - \varepsilon)\|x_i - x_j\|_2^2
+> (1 - \varepsilon)\|x_i - x_j\|_2^2
 >   \le \|G x_i - G x_j\|_2^2
->   \le (1 + \varepsilon)\|x_i - x_j\|_2^2.
+>   \le (1 + \varepsilon)\|x_i - x_j\|_2^2. \tag{15.5}
 > $$
 
 **证明.** 对任意非零向量 $u\in{\mathbb{R}}^d$，记随机变量 $Y := k\frac{\|Gu\|_2^2}{\|u\|_2^2}$。因为 $Gu$ 的第 $r$ 个分量 $\langle g_r, u\rangle$（$g_r\sim\mathcal{N}(0, \frac{1}{k}I_d)$）服从 $\mathcal{N}(0, \|u\|_2^2/k)$ 且各行独立，故 $Y = \sum_{r=1}^k Z_r^2 \sim \chi_k^2$（$Z_r\stackrel{\text{i.i.d.}}{\sim}\mathcal{N}(0,1)$）。对任意 $\lambda < \frac{1}{2}$，直接计算高斯积分得精确矩母函数
@@ -372,12 +367,11 @@ $$
 > 设归一化 Wigner 矩阵 $H_d = W_d/\sqrt{d}$ 的各阶矩一致有界（$\sup_{i,j,d}\mathbb{E}[|W_{ij}|^p]\le M_p<\infty$）。则对任意非负整数 $p$，期望谱矩收敛至 Catalan 序列：
 >
 > $$
->
->   \lim_{d\to\infty}\frac{1}{d}\mathbb{E}\operatorname{Tr}(H_d^p)
+> \lim_{d\to\infty}\frac{1}{d}\mathbb{E}\operatorname{Tr}(H_d^p)
 >   = \begin{cases}
 >       0, & p \text{ 为奇数}, \\[3pt]
 >       C_k := \dfrac{1}{k+1}\dbinom{2k}{k}, & p = 2k \text{ 为偶数}.
->     \end{cases}
+>     \end{cases} \tag{15.6}
 > $$
 >
 > 由此期望经验谱分布 $\mathbb{E}\mu_{H_d}$ 弱收敛至支集在 $[-2,2]$ 上的 **Wigner 半圆律**：
@@ -397,7 +391,7 @@ $$
 
 1. **孤边消去与顶点上界**：若某条无向边在闭路中仅被遍历 $1$ 次，由上三角元素独立性与零均值，该项期望恒为 $0$。故所有非零贡献的闭路必使每条边至少经过 $2$ 次，从而 $e \le \lfloor p/2\rfloor$。又因为 $G(\mathbf{i})$ 是连通图，必满足 $v \le e + 1 \le \lfloor p/2\rfloor + 1$。
 2. **奇数阶与退化偶数阶归零**：同构类相同的闭路总数随 $d$ 增长阶恰为 $d(d-1)\cdots(d-v+1) = d^v(1+O(d^{-1}))$，且每项期望一致有界于 $M_p$。当 $p$ 为奇数时，$v \le \frac{p+1}{2} < 1 + \frac{p}{2}$，故每类贡献均为 $O(d^{-1/2})\to 0$。当 $p=2k$ 为偶数时，若 $v\le k$ 则贡献为 $O(d^{-1})\to 0$。
-3. **双遍历树与 Catalan 计数**：唯一在 $d\to\infty$ 下存活的主项满足 $v = k+1$ 且 $e = k$。含 $k+1$ 个顶点与 $k$ 条边的连通图必为**树**，且长度 $2k$ 的闭路必须恰将树的每条边正反各走一次（恰有 $k$ 次“离开树根的发现步”与 $k$ 次“回溯步”，且任一前缀中发现步不少于回溯步）。这与长度为 $2k$ 的 Dyck 路径（等价于 $2k$ 个点的非交叉配对，卷五·第 2 章）一一对应，总数恰为第 $k$ 个 Catalan 数 $C_k = \frac{1}{k+1}\binom{2k}{k}$。每棵有根平面树对应 $d(d-1)\cdots(d-k)=d^{k+1}(1+o(1))$ 种顶点标号，且每条非对角树边恰出现两次贡献因子 $\mathbb{E}[W_{ab}^2]=1$，故主项极限精确为 $C_k$。
+3. **双遍历树与 Catalan 计数**：唯一在 $d\to\infty$ 下存活的主项满足 $v = k+1$ 且 $e = k$。含 $k+1$ 个顶点与 $k$ 条边的连通图必为**树**，且长度 $2k$ 的闭路必须恰将树的每条边正反各走一次（恰有 $k$ 次“离开树根的发现步”与 $k$ 次“回溯步”，且任一前缀中发现步不少于回溯步）。这与长度为 $2k$ 的 Dyck 路径（等价于 $2k$ 个点的非交叉配对，卷五·第 1 章）一一对应，总数恰为第 $k$ 个 Catalan 数 $C_k = \frac{1}{k+1}\binom{2k}{k}$。每棵有根平面树对应 $d(d-1)\cdots(d-k)=d^{k+1}(1+o(1))$ 种顶点标号，且每条非对角树边恰出现两次贡献因子 $\mathbb{E}[W_{ab}^2]=1$，故主项极限精确为 $C_k$。
 4. **半圆密度验证**：令 $x = 2\cos\theta$，直接积分即得半圆律的偶阶矩
 
 $$
@@ -414,11 +408,10 @@ $$
 > 设 $X\in{\mathbb{R}}^{d\times n}$ 的元素独立同分布、均值 $0$、方差 $1$ 且四阶矩有限。当 $d,n\to\infty$ 且纵横比 $d/n \to c\in(0,\infty)$ 时，样本协方差 $S_n := \frac{1}{n} X X^T$ 的经验谱分布几乎必然弱收敛至 **Marchenko–Pastur 分布**
 >
 > $$
->
->   \mu_{\mathrm{MP},c}(\mathrm{d} x)
+> \mu_{\mathrm{MP},c}(\mathrm{d} x)
 >   = \max\!\left(0,\, 1 - \frac{1}{c}\right)\delta_0(\mathrm{d} x)
 >     + \frac{\sqrt{(\lambda_+ - x)(x - \lambda_-)}}{2\pi c x}\,
->       \mathbf{1}_{[\lambda_-,\lambda_+]}(x)\,\mathrm{d} x,
+>       \mathbf{1}_{[\lambda_-,\lambda_+]}(x)\,\mathrm{d} x, \tag{15.7}
 > $$
 >
 > 其中连续谱支集端点为 $\lambda_\pm := (1 \pm \sqrt{c})^2$。其前两阶矩精确为 $m_1 = 1$ 与 $m_2 = 1 + c$。当 $c>1$（高维小样本 $d>n$）时，矩阵秩至多为 $n$，恰有比例 $1-1/c$ 的特征值堆积在零点。
@@ -435,11 +428,10 @@ $$
 > 2. **非渐近双侧奇异值界**：设 $A\in{\mathbb{R}}^{m\times n}$（$m\ge n$）的各行独立、各向同性（$\mathbb{E}[a_i a_i^T]=I_n$）且一致亚高斯（$\max_i\|a_i\|_{\psi_2}\le K$）。则存在绝对常数 $C>0$，使对任意 $t\ge 0$，以至少 $1 - 2e^{-t^2}$ 的概率同时成立
 >
 > $$
->
->     \sqrt{m} - C K^2(\sqrt{n} + t)
+> \sqrt{m} - C K^2(\sqrt{n} + t)
 >     \le \sigma_{\min}(A)
 >     \le \sigma_{\max}(A)
->     \le \sqrt{m} + C K^2(\sqrt{n} + t).
+>     \le \sqrt{m} + C K^2(\sqrt{n} + t). \tag{15.8}
 > $$
 
 **证明.** 仅完整证明 (1) 并阐明其推导出 (2) 的核心链条。取 $S^{n-1}$ 的极大 $\varepsilon$-分离点集 $\mathcal{N}_\varepsilon$（任意两点距离 $>\varepsilon$），则极大性保证其必为 $\varepsilon$-网。另一方面，以 $\mathcal{N}_\varepsilon$ 各点为心、$\varepsilon/2$ 为半径的开球两两不相交，且全部落入闭球 $B_2^n(1+\varepsilon/2)$ 内。比较 $n$ 维体积立得
@@ -464,14 +456,14 @@ $$
 
 移项即得 $\|M\|_{\mathrm{op}} \le \frac{1}{1-2\varepsilon}\max_{x\in\mathcal{N}_\varepsilon}|\langle Mx,x\rangle|$。
 
-令 $M = \frac{1}{m}A^T A - I_n$ 并取 $\varepsilon = 1/4$（此时 $|\mathcal{N}_{1/4}|\le 9^n$ 且因子 $\frac{1}{1-2\varepsilon}=2$）。对每个固定 $x\in\mathcal{N}_{1/4}$，$\langle Mx,x\rangle = \frac{1}{m}\sum_{i=1}^m (\langle a_i,x\rangle^2 - 1)$ 为独立零均值次指数变量之和，应用次指数 Bernstein 界并对至多 $9^n$ 个网点取并界，即得高概率界 $\|\frac{1}{m}A^T A - I_n\|_{\mathrm{op}} \le \max(\delta,\delta^2)$（$\delta = C K^2(\sqrt{n/m}+t/\sqrt{m})$）；由 $|z-1|\le\max(|z^2-1|, |z^2-1|^{1/2})$（$z\ge 0$）立即化为 (定理 15.14)。 $\blacksquare$
+令 $M = \frac{1}{m}A^T A - I_n$ 并取 $\varepsilon = 1/4$（此时 $|\mathcal{N}_{1/4}|\le 9^n$ 且因子 $\frac{1}{1-2\varepsilon}=2$）。对每个固定 $x\in\mathcal{N}_{1/4}$，$\langle Mx,x\rangle = \frac{1}{m}\sum_{i=1}^m (\langle a_i,x\rangle^2 - 1)$ 为独立零均值次指数变量之和，应用次指数 Bernstein 界并对至多 $9^n$ 个网点取并界，即得高概率界 $\|\frac{1}{m}A^T A - I_n\|_{\mathrm{op}} \le \max(\delta,\delta^2)$（$\delta = C K^2(\sqrt{n/m}+t/\sqrt{m})$）；由 $|z-1|\le\max(|z^2-1|, |z^2-1|^{1/2})$（$z\ge 0$）立即化为 (15.8)。 $\blacksquare$
 
 #### 例 15.15（四步闭路核算半圆律第四矩与 Catalan 数 $C_2=2$）
 
 对归一化 Wigner 阵 $H_d = W_d/\sqrt{d}$，展开 $m_4 = \frac{1}{d^3}\sum_{i,j,k,l}\mathbb{E}[W_{ij}W_{jk}W_{kl}W_{li}]$。孤边必消去，故闭路 $i\to j\to k\to l\to i$ 至多含 $2$ 条不同无向边与 $3$ 个不同顶点。仅访问 $1$ 或 $2$ 个顶点的项总数仅 $O(d^2)$，除以 $d^3$ 后归零；访问 $3$ 个不同顶点时，两条树边各走两趟，唯有两类非交叉回返方式：$i=k$（$i\to j\to i\to l\to i$）或 $j=l$（$i\to j\to k\to j\to i$），每类各有 $d(d-1)(d-2)$ 种标号且每项期望恰为 $1$，故 $m_4 \to 2 = C_2$。
 
 > [!WARNING] 经验谱直方图的盲区：弱收敛无法屏蔽离群特征值
-> 设真实协方差为带秩-$1$ 尖峰的 $\Sigma = I_d + \theta e_1 e_1^T$（$\theta > 0$）。当 $d,n\to\infty$ 且 $d/n\to c$ 时，单个特征值对经验测度 $\mu_{\widehat{\Sigma}_n}$ 仅贡献 $1/d\to 0$ 的质量，因此无论 $\theta$ 多大，直方图主体始终完美贴合 Marchenko–Pastur 密度 (定理 15.13)！然而著名的 Baik–Ben Arous–Péché（BBP）相变表明：一旦信噪比越过临界阈值 $\theta > \sqrt{c}$，最大样本特征值便脱离连续谱边缘 $\lambda_+=(1+\sqrt{c})^2$，跃迁至离群位置 $(1+\theta)(1+c/\theta)$。因此不能仅凭谱直方图吻合推断极值特征值受控，必须辅以矩阵 Bernstein 或 $\varepsilon$-网非渐近极值界。
+> 设真实协方差为带秩-$1$ 尖峰的 $\Sigma = I_d + \theta e_1 e_1^T$（$\theta > 0$）。当 $d,n\to\infty$ 且 $d/n\to c$ 时，单个特征值对经验测度 $\mu_{\widehat{\Sigma}_n}$ 仅贡献 $1/d\to 0$ 的质量，因此无论 $\theta$ 多大，直方图主体始终完美贴合 Marchenko–Pastur 密度 (15.7)！然而著名的 Baik–Ben Arous–Péché（BBP）相变表明：一旦信噪比越过临界阈值 $\theta > \sqrt{c}$，最大样本特征值便脱离连续谱边缘 $\lambda_+=(1+\sqrt{c})^2$，跃迁至离群位置 $(1+\theta)(1+c/\theta)$。因此不能仅凭谱直方图吻合推断极值特征值受控，必须辅以矩阵 Bernstein 或 $\varepsilon$-网非渐近极值界。
 
 ## 15.4 数值镜像：Wigner/MP 谱拟合、JL 保距与矩阵 Bernstein 验证
 
@@ -578,13 +570,13 @@ MatBern t=0.65: emp=0.0000 bd=0.1663 max=0.471
 > [!NOTE] 多维视角与跨卷贯通：集中现象、组合计数与高维学习理论
 > 本章建立的高维概率工具箱连接着全书的组合、线代、优化与统计学习脉络：
 >
-> 1. **组合与数值线代接口**：Wigner 半圆律的矩法证明直接调用卷五·第 2 章的 Catalan 非交叉计数；JL 引理与 Count-Sketch 构成本卷第 4 章随机草图最小二乘与低秩逼近（Randomized SVD）的理论核心，而 $\varepsilon$-网将有限点保距无缝提升至整个子空间嵌入。
+> 1. **组合与数值线代接口**：Wigner 半圆律的矩法证明直接调用卷五·第 1 章的 Catalan 非交叉计数；JL 引理与 Count-Sketch 构成本卷第 4 章随机草图最小二乘与低秩逼近（Randomized SVD）的理论核心，而 $\varepsilon$-网将有限点保距无缝提升至整个子空间嵌入。
 > 2. **采样与传输接口**：高斯等周不等式与 Talagrand 传输熵不等式（$W_2^2 \le 2\mathrm{KL}$）将在第 16 章的对数 Sobolev 不等式与第 17 章最优传输几何中深化为 Ricci 曲率下界（Bakry–Émery 判据）的统一框架。
 > 3. **统计学习与深度学习接口**：Hoeffding、Bernstein 与 McDiarmid 不等式是第 18–19 章 Rademacher 复杂度泛化界与极小极大估计下界的基本模块；Marchenko–Pastur 律则直接刻画第 20 章宽神经网络经验神经正切核（NTK）与随机特征回归中的双下降（double descent）奇点 $c=1$。
 
 ## 本章习题
 
-1. **15.1** **[基础]**  设 $X_1,\dots,X_{1000}$ 独立同分布于 $\mathrm{Bernoulli}(0.01)$，总次数 $S=\sum_{i=1}^{1000} X_i$ 的均值为 $10$、方差为 $9.9$。分别用 Hoeffding 不等式 (定理 15.2) 与 Bernstein 不等式 (定理 15.2) 计算单侧偏差概率 $\mathbb{P}(S - 10 \ge 15)$ 的上界，并定量解释小方差情形下 Bernstein 界为何比 Hoeffding 界锐利数个数量级。
+1. **15.1** **[基础]**  设 $X_1,\dots,X_{1000}$ 独立同分布于 $\mathrm{Bernoulli}(0.01)$，总次数 $S=\sum_{i=1}^{1000} X_i$ 的均值为 $10$、方差为 $9.9$。分别用 Hoeffding 不等式 (15.1) 与 Bernstein 不等式 (15.2) 计算单侧偏差概率 $\mathbb{P}(S - 10 \ge 15)$ 的上界，并定量解释小方差情形下 Bernstein 界为何比 Hoeffding 界锐利数个数量级。
 2. **15.2** **[基础]**  对 $d$ 维立方体 $Q_d=[-1,1]^d$ 与随机向量 $U\sim\mathrm{Unif}(Q_d)$：（a）利用精确体积公式与 Stirling 近似 $\Gamma(k+1)\sim\sqrt{2\pi k}(k/e)^k$ 验证当 $d=2m$ 为偶数时 $\mathrm{Vol}(B_2^d)/\mathrm{Vol}(Q_d) \sim (\pi d)^{-1/2}(\frac{\pi e}{2d})^{d/2}$；（b）证明对任意 $\varepsilon\in(0,1)$，$\mathbb{P}\bigl(\bigl|\frac{1}{d}\|U\|_2^2 - \frac{1}{3}\bigr| \ge \varepsilon\bigr) \le 2 e^{-2 d\varepsilon^2}$ 且 $\mathbb{P}(\max_{1\le i\le d}|U_i| \le 1 - \frac{\ln d}{d}) \le d^{-1}$。
 3. **15.3** **[进阶]**  （a）解释为何任意降维线性映射 $G:{\mathbb{R}}^d\to{\mathbb{R}}^k$（$k<d$）都不可能同时保持 ${\mathbb{R}}^d$ 中*所有*向量的长度；（b）利用定理 15.14 的 $\varepsilon$-网结论与定理 15.9 的单向量保距界，证明对任意固定的 $r$ 维线性子空间 $V\subseteq{\mathbb{R}}^d$，只要高斯投影维数 $k = O\bigl(\varepsilon^{-2}(r + \ln(1/\delta))\bigr)$，便以至少 $1-\delta$ 的概率同时对*所有* $v\in V$ 成立 $(1-\varepsilon)\|v\|_2^2 \le \|Gv\|_2^2 \le (1+\varepsilon)\|v\|_2^2$（子空间嵌入）。
 4. **15.4** **[进阶]**  结合命题 15.10 的单桶 Count-Sketch 碰撞方差 $\operatorname{Var}(\widehat{x}_i)=R^2/b$（记 $R^2 := \sum_{j\neq i} x_j^2$）：（a）用 Chebyshev 不等式证明单张草图表满足 $\mathbb{P}(|\widehat{x}_i - x_i| \ge 2R/\sqrt{b}) \le \frac{1}{4}$；（b）独立构造 $m=5$ 张草图并取中位数 $\widetilde{x}_i = \mathrm{median}(\widehat{x}_i^{(1)},\dots,\widehat{x}_i^{(5)})$，精确计算其失败概率上界 $\frac{53}{512}$；（c）对一般 $m$，用 Chernoff/Hoeffding 界证明取 $m = O(\ln(1/\delta))$ 即可将失败概率压至 $\delta$ 以下。

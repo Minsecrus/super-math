@@ -19,7 +19,7 @@
 
 图论中的无圈边集（森林）与线性代数中的线性无关向量组共享同一套抽象独立性公理，这一抽象对象称为拟阵。
 
-\begin{definition}[拟阵、秩函数与两类典型实例]\label{def:ch8-matroid}\idxtarget{idx:ch8-matroid}\idxtarget{idx:ch8-augmentation-axiom}\idxtarget{idx:ch8-greedy}
+\begin{definition}[拟阵、秩函数与两类典型实例]\label{def:ch8-matroid}\idxtarget{idx:ch8-matroid}\idxtarget{idx:ch8-augmentation-axiom}
 设 $E$ 为有限基集，$\mathcal{I}\subseteq 2^E$ 为非空子集族。称二元组 $M=(E,\mathcal{I})$ 为\term{拟阵}（matroid），若满足：
 \begin{enumerate}
   \item \textbf{遗传性（向下封闭）}：若 $J\in\mathcal{I}$ 且 $I\subseteq J$，则 $I\in\mathcal{I}$；
@@ -167,7 +167,7 @@ $\mathcal{I}$ 中的成员称为\term{独立集}，其余子集称为相关集�
 
 命题~\ref{prop:ch8-rank-submodular} 表明拟阵秩函数满足次模不等式。在更广泛的组合优化中，次模函数扮演着“离散凸/凹函数”的双重角色：其最小化对应连续凸优化，其单调最大化则允许简洁的贪心近似。
 
-\begin{definition}[次模函数与边际增益]\label{def:ch8-submodular}\idxtarget{idx:ch8-submodularity}
+\begin{definition}[次模函数与边际增益]\label{def:ch8-submodular}\idxtarget{idx:ch8-submodularity}\idxtarget{idx:ch8-greedy}
 设 $E$ 为有限集，集合函数 $f:2^E\to\R$ 在 $S\subseteq E$ 处加入 $e\in E$ 的\term{边际增益}记作 $\Delta_e(S):=f(S\cup\{e\})-f(S)$。称 $f$ 为\term{次模函数}（submodular function），若满足如下等价条件之一：
 \begin{enumerate}
   \item \textbf{交并次加性}：对一切 $A,B\subseteq E$，$f(A)+f(B)\ge f(A\cup B)+f(A\cap B)$；
@@ -354,7 +354,7 @@ $\mathcal{I}$ 中的成员称为\term{独立集}，其余子集称为相关集�
 一个\term{唯一博弈}实例由图 $G=(V,E)$、字母表 $[q]$ 及每条边 $e=(u,v)$ 上的双射约束 $\pi_e:[q]\to[q]$ 构成，目标是找赋值 $\ell:V\to[q]$ 最大化满足 $\pi_e(\ell(u))=\ell(v)$ 的边比例。\term{唯一博弈猜想}（Unique Games Conjecture, UGC）断言：对任意 $\varepsilon,\delta>0$，存在字母表大小 $q=q(\varepsilon,\delta)$，使得区分“存在赋值满足至少 $1-\varepsilon$ 比例约束”与“任何赋值至多满足 $\delta$ 比例约束”的承诺问题是 $\cNP$-难的。
 \end{definition}
 
-借助第~12 章的 PCP 与第~18 章的布尔函数噪声稳定性（多数最稳原理），可以证明：若 UGC 成立，则对任意 $\varepsilon>0$，最小顶点覆盖不存在 $(2-\varepsilon)$-近似算法，最大割亦不存在 $(\alpha_{\mathrm{MC}}+\varepsilon)$-近似算法——换言之，简单原始-对偶与随机超平面 SDP 舍入已触及多项式时间可近似性的精确天花板。
+借助第~15 章的 PCP 与第~5 章的布尔函数噪声稳定性（多数最稳原理），可以证明：若 UGC 成立，则对任意 $\varepsilon>0$，最小顶点覆盖不存在 $(2-\varepsilon)$-近似算法，最大割亦不存在 $(\alpha_{\mathrm{MC}}+\varepsilon)$-近似算法——换言之，简单原始-对偶与随机超平面 SDP 舍入已触及多项式时间可近似性的精确天花板。
 
 \subsection*{在线算法、分页竞争比与随机滑雪租赁}
 
@@ -634,8 +634,8 @@ CaseB: |I*|=4, greedy=4, brute=4
 本章的核心思想把离散结构与连续几何紧密编织：
 \begin{enumerate}
   \item \textbf{代数与图论接口}：拟阵抽离了卷三向量空间线性无关与第~7 章图论无圈性的共同公理骨架；Edmonds 拟阵交定理将第~7 章的 K\"onig 定理与二分图增广路升格为任意两类独立性约束的统一对偶框架。
-  \item \textbf{凸分析与优化接口}：Lov\'asz 延拓把离散次模性精确刻画为连续凸性，使得卷六·第~10 章的凸优化与次梯度工具可直接用于离散组合极小化；而最大割 SDP 松弛与随机超平面舍入则与卷六·第~11 章的半正定规划一脉相承。
-  \item \textbf{难度理论与博弈接口}：UGC 通过第~12 章的 PCP 定理和第~18 章的布尔函数傅里叶分析锁定了顶点覆盖与最大割的精确近似阈值；而在线竞争分析中的最坏序列标尺，将在第~9 章与卷六·第~12 章中进一步演化为面向固定最优专家的“无悔学习”标尺。
+  \item \textbf{凸分析与优化接口}：Lov\'asz 延拓把离散次模性精确刻画为连续凸性，使得卷六·第~11--12 章的凸优化与次梯度工具可直接用于离散组合极小化；而最大割 SDP 松弛与随机超平面舍入则与卷六·第~11 章的半正定规划一脉相承。
+  \item \textbf{难度理论与博弈接口}：UGC 通过第~15 章的 PCP 定理和第~5 章的布尔函数傅里叶分析锁定了顶点覆盖与最大割的精确近似阈值；而在线竞争分析中的最坏序列标尺，将在第~9 章与卷六·第~12 章中进一步演化为面向固定最优专家的“无悔学习”标尺。
 \end{enumerate}
 \end{masterbox}
 

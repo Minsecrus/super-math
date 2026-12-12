@@ -12,7 +12,7 @@
 
 ### 第一编 完备性、拓扑与非线性分析地基
 - **第 1 章 集合公理、超限归纳与实数完备性等价环**：1.1 ZFC 公理系统、选择公理、Zorn 引理与超限归纳；1.2 实数完备性的七大等价命题与 Dedekind/Cauchy 构造；1.3 序拓扑、Cantor 集与病态实函数初遇；1.4 数值镜像：浮点实数陷阱与 Cantor 魔鬼函数的递归构造（Python / NumPy）· 本章习题。
-- **第 2 章 点集拓扑、一致空间与紧致性引擎**：2.1 拓扑空间、网与滤子收敛及一致空间（Uniform Spaces）；2.2 紧致性、Tychonoff 定理与局部紧化（调用卷一 Ch.5/7 超滤子视角）；2.3 Baire 纲定理、Arzelà–Ascoli 紧性判准与 Stone–Weierstrass 逼近定理；2.4 数值镜像：等度连续性失效的震荡族与多项式逼近误差可视化（Python）· 本章习题。
+- **第 2 章 点集拓扑、一致空间与紧致性理论**：2.1 拓扑空间、网与滤子收敛及一致空间（Uniform Spaces）；2.2 紧致性、Tychonoff 定理与局部紧化（调用卷一 Ch.5/7 超滤子视角）；2.3 Baire 纲定理、Arzelà–Ascoli 紧性判准与 Stone–Weierstrass 逼近定理；2.4 数值镜像：等度连续性失效的震荡族与多项式逼近误差可视化（Python）· 本章习题。
 - **第 3 章 度量不动点、拓扑度与经典非线性分析**：3.1 Banach 压缩映射原理、Picard–Lindelöf 常微分方程局部适定性与 Schauder/Leray–Schauder 不动点定理；3.2 Banach 空间中的 Fréchet 微分与高阶变分；3.3 隐函数定理、反函数定理与常秩定理的分析版本；3.4 数值镜像：不动点迭代收缩率监测与 Newton–Kantorovich 局部收敛域（Python / SciPy）· 本章习题。
 
 ### 第二编 测度论、几何测度论与 $L^p$ 几何

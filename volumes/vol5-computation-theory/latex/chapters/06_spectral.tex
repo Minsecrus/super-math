@@ -18,7 +18,7 @@
 
 设 $G=(V,E)$ 为含 $n=|V|$ 个顶点的有限无向简单图（允许边带正权，本节默认单位边权且无孤立点）。矩阵与特征值理论将图的邻接关系转化为欧氏空间 $\R^V\cong\R^n$ 上的对称线性算子。
 
-\begin{definition}[邻接矩阵、组合与归一化 Laplacian]\label{def:ch6-laplacian}\idxtarget{idx:ch6-spectral}\idxtarget{idx:ch6-adjacency-matrix}\idxtarget{idx:ch6-graph-laplacian}
+\begin{definition}[邻接矩阵、组合与归一化 Laplacian]\label{def:ch6-laplacian}\idxtarget{idx:ch6-adjacency-matrix}\idxtarget{idx:ch6-graph-laplacian}
 设 $G=(V,E)$ 的顶点度向量为 $d=(d_u)_{u\in V}$（$d_u>0$），度对角阵 $D:=\operatorname{diag}(d_1,\dots,d_n)$。
 \begin{enumerate}
   \item \term{邻接矩阵} $A\in\R^{n\times n}$ 满足 $A_{uv}=\mathbf{1}_{uv\in E}$；若 $G$ 为 $d$-正则图，记其按降序排列的实特征值为 $d=\alpha_1\ge\alpha_2\ge\dots\ge\alpha_n\ge -d$，并定义非平凡谱半径 $\alpha(G):=\max(|\alpha_2|,|\alpha_n|)$ 与归一化扩张参数 $\gamma(G):=\alpha(G)/d$。
@@ -62,7 +62,7 @@
 从而 $\max_{0\neq x\in U}\frac{x^\top Mx}{x^\top x}\ge \theta_k$。两方向合并即得第一等式；将 $M$ 换为 $-M$ 即得对偶的极大极小公式。
 \end{proof}
 
-\begin{proposition}[连通分量数、代数连通度与加边交错性质]\label{prop:ch6-alg-conn}\idxtarget{idx:ch6-connected-component}\idxtarget{idx:ch6-algebraic-connectivity}
+\begin{proposition}[连通分量数、代数连通度与加边交错性质]\label{prop:ch6-alg-conn}\idxtarget{idx:ch6-connected-component}\idxtarget{idx:ch6-algebraic-connectivity}\idxtarget{idx:ch6-spectral}
 设无向图 $G=(V,E)$ 无孤立点。
 \begin{enumerate}
   \item $L$（以及 $\mathcal{L}$）的零特征值重数恰等于 $G$ 的\term{连通分量}个数；特别地，$G$ 连通当且仅当\term{代数连通度}（Fiedler 值）$\mu_2>0$（等价于 $\lambda_2>0$）。此外，$\lambda_n=2$ 当且仅当 $G$ 含有至少一个非平凡二部连通分量。
@@ -538,7 +538,7 @@ TV(t) t=5,15,30,60:
 \begin{enumerate}
   \item \textbf{几何与微分接口}：组合 Laplacian $L=B^\top B$ 是卷四·第~20 章离散外微分的 $0$-形式 Hodge Laplacian $\dd_0^*\dd_0$，Cheeger 不等式 \eqref{eq:ch6-cheeger} 则是黎曼流形上 Cheeger 等周不等式 $\lambda_1(M)\ge h(M)^2/4$ 的离散镜像。
   \item \textbf{Fourier 与近似算法接口}：在 Cayley 图上，邻接算子的特征基即第~5 章有限群特征标；扫面割（定理~\ref{thm:ch6-cheeger}）与第~8 章半定规划（SDP）共同构成图划分近似算法的核心谱松弛方法。
-  \item \textbf{复杂度与去随机化接口}：扩图上长 $t$ 的随机游走仅需 $\log n + O(t)$ 比特随机性却能达到独立采样的 Chernoff 级集中度；而定理~\ref{thm:ch6-zigzag-thm} 的 Zig-Zag 乘积正是证明无向图连通性属于对数空间（$\mathsf{SL}=\cL$，见第~12 章）的决定性组合工具。
+  \item \textbf{复杂度与去随机化接口}：扩图上长 $t$ 的随机游走仅需 $\log n + O(t)$ 比特随机性却能达到独立采样的 Chernoff 级集中度；而定理~\ref{thm:ch6-zigzag-thm} 的 Zig-Zag 乘积正是证明无向图连通性属于对数空间（$\mathsf{SL}=\cL$，其中对数空间类 $\cL$ 见第~12 章）的决定性组合工具。
 \end{enumerate}
 \end{masterbox}
 
@@ -547,6 +547,6 @@ TV(t) t=5,15,30,60:
   \item \label{ex:ch6-2}\easy 求偶圈 $C_{2m}$（$m\ge 2$）的精确电导 $h(C_{2m})$ 与归一化谱隙 $\lambda_2(C_{2m})$，验证当 $m\to\infty$ 时比值 $\lambda_2(C_{2m})/h(C_{2m})^2$ 趋于有限正常数。
   \item \label{ex:ch6-3}\med 设 $G$ 为连通无向简单图（$|V|\ge 2$）。证明 $\lambda_n(\mathcal{L})\le 2$，且 $\lambda_n(\mathcal{L})=2$ 当且仅当 $G$ 为二部图；并写出达到 $\lambda_n=2$ 的精确特征向量。
   \item \label{ex:ch6-4}\med 利用 Expander Mixing Lemma（定理~\ref{thm:ch6-eml}）证明 \term{Hoffman 独立数界}：对任意 $n$ 顶点 $d$-正则图 $G$，其最大独立集大小 $\alpha_{\mathrm{ind}}(G)$ 满足 $\alpha_{\mathrm{ind}}(G)\le \frac{-\alpha_n}{d-\alpha_n}n$（更弱但无需符号区分的形式为 $\alpha_{\mathrm{ind}}(G)\le \frac{\alpha(G)}{d+\alpha(G)}n$）。
-  \item \label{ex:ch6-5}\hard 设 $G$ 为 $n$ 顶点连通 $d$-正则图，给定总变差阈值 $\varepsilon\in(0,1/2)$。证明懒惰随机游走在步数 $t\ge \frac{4}{h(G)^2}\ln\!\left(\frac{\sqrt{n}}{2\varepsilon}\right)$ 后必满足 $\|p_t-\pi\|_{\mathrm{TV}}\le\varepsilon$；并以哑铃图 $D_m$ 为例说明该 $h^{-2}$ 依赖在 $D_m$ 上是否紧致（对比 $D_m$ 的精确混合步数阶与 $h(D_m)^{-2}$）。
+  \item \label{ex:ch6-5}\hard 设 $G$ 为 $n$ 顶点连通 $d$-正则图，给定总变差阈值 $\varepsilon\in(0,1/2)$。证明懒惰随机游走在步数 $t\ge \frac{4}{h(G)^2}\ln\!\left(\frac{\sqrt{n}}{2\varepsilon}\right)$ 后必满足 $\|p_t-\pi\|_{\mathrm{TV}}\le\varepsilon$；并以哑铃图 $D_m$ 为例说明该 $h^{-2}$ 依赖在 $D_m$ 上是否紧致（对比 $D_m$ 的精确混合步数阶与 $h(D_m)^{-2}$；一般可逆 Markov 链的电导与混合时间推广见卷六·第~16 章）。
   \item \label{ex:ch6-6}\codeex 编写自包含 Python（NumPy）程序完成两项验证：（a）在 $8$-圈 $C_8$ 上计算归一化 Laplacian 全谱、枚举全部大小不超过 $4$ 的割并核对扫面割达到精确电导 $h(C_8)=1/4$；（b）在 $3$-维立方体 $Q_3$ 上用接地 Laplacian 矩阵求解顶点 $000$ 到 $111$ 的有效电阻 $R=5/6$，并验证在体对角线添边后生成树数由 $384$ 精确增至 $384(1+R)=704$。
 \end{exercises}

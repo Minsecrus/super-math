@@ -42,7 +42,7 @@
 \end{theorem}
 
 \begin{proof}
-(1) 在局部图卡 $(U,\varphi)$ 下写 $X=\sum_{i=1}^n X^i(x)\frac{\partial}{\partial x^i}$，积分曲线方程即一阶自治常微分方程组 $\dot{x}^i(t)=X^i(x^1(t),\dots,x^n(t))$。由卷二常微分方程解的存在唯一性与对初值的光滑依赖定理，对每点 $p\in M$ 存在预紧开邻域 $V_p\subseteq U$ 与 $\varepsilon_p>0$，使光滑局部流 $\Phi^{(p)}:(-\varepsilon_p,\varepsilon_p)\times V_p\to M$ 存在且唯一。
+(1) 在局部图卡 $(U,\varphi)$ 下写 $X=\sum_{i=1}^n X^i(x)\frac{\partial}{\partial x^i}$，积分曲线方程即一阶自治常微分方程组 $\dot{x}^i(t)=X^i(x^1(t),\dots,x^n(t))$。由卷二·第~3、14 章常微分方程解的存在唯一性与对初值的光滑依赖定理，对每点 $p\in M$ 存在预紧开邻域 $V_p\subseteq U$ 与 $\varepsilon_p>0$，使光滑局部流 $\Phi^{(p)}:(-\varepsilon_p,\varepsilon_p)\times V_p\to M$ 存在且唯一。
 
 对任意固定点 $p$，若两条积分曲线 $\gamma_1,\gamma_2$ 均过 $p$（$\gamma_1(0)=\gamma_2(0)=p$），记它们重合的集合为 $E=\{t\in I_1\cap I_2:\gamma_1(t)=\gamma_2(t)\}$。因 $M$ 为 Hausdorff 空间，$E$ 在 $I_1\cap I_2$ 中闭；而由局部唯一性，$E$ 又开；结合 $0\in E$ 与区间连通性，必有 $E=I_1\cap I_2$。由此可将过 $p$ 的一切积分曲线取并得到唯一极大积分曲线 $\gamma_p:(a(p),b(p))\to M$，并令 $\mathcal{D}=\{(t,p): t\in(a(p),b(p))\}$，$\Phi(t,p)=\gamma_p(t)$。
 
@@ -239,7 +239,7 @@
 \begin{theorem}[流的可交换性判据与同时拉直定理]\label{thm:ch2-commuting-flows}
 \begin{enumerate}
   \item 设 $X,Y\in\XX(M)$ 生成局部流 $\Phi^X,\Phi^Y$。则两流局部可交换（即对任意 $p\in M$ 及充分小的 $s,t$ 均有 $\Phi_t^X\circ\Phi_s^Y(p)=\Phi_s^Y\circ\Phi_t^X(p)$）当且仅当 $[X,Y]=0$。若 $X,Y$ 完备，则等价于全局恒等式 $\Phi_t^X\circ\Phi_s^Y=\Phi_s^Y\circ\Phi_t^X$（$\forall s,t\in\R$）。
-  \item \textbf{流盒与同时拉直引理}\label{prop:ch2-flowbox}：设向量场 $X_1,\dots,X_k\in\XX(M)$ 在点 $p\in M$ 处线性无关，且在 $p$ 的某邻域内两两对易（$[X_a,X_b]=0$，$1\le a,b\le k$）。则存在 $p$ 附近的局部图卡 $(U,(t^1,\dots,t^n))$，使得在 $U$ 上
+  \item \textbf{流盒与同时拉直引理}：设向量场 $X_1,\dots,X_k\in\XX(M)$ 在点 $p\in M$ 处线性无关，且在 $p$ 的某邻域内两两对易（$[X_a,X_b]=0$，$1\le a,b\le k$）。则存在 $p$ 附近的局部图卡 $(U,(t^1,\dots,t^n))$，使得在 $U$ 上
   \[
     X_a = \frac{\partial}{\partial t^a}, \qquad a=1,\dots,k.
   \]

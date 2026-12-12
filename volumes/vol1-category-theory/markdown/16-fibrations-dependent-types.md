@@ -3,7 +3,7 @@
 > [!TIP] 从“参数化结构”到“依赖的几何”
 > 在前十五章里，我们探讨的对象大多栖居在某个固定的范畴之中。但无论是在现代数学还是在计算机科学里，最迷人的结构往往并非孤立存在，而是**随某个底层参数动态变化**的：
 >
-> - **代数**：随着交换环沿环同态 $f : R \to S$ 变化，每个环 $R$ 上都挂着一整个模范畴 $\Mod_R$；既可以把 $S$-模沿 $f$ 限制为 $R$-模，也可以通过张量积 $S \otimes_R -$ 把 $R$-模扩张为 $S$-模。
+> - **代数**：随着交换环沿环同态 $f : R \to S$ 变化，每个环 $R$ 上都挂着一整个模范畴 $\mathbf{Mod}_R$；既可以把 $S$-模沿 $f$ 限制为 $R$-模，也可以通过张量积 $S \otimes_R -$ 把 $R$-模扩张为 $S$-模。
 > - **几何与拓扑**：光滑流形 $M$ 上的向量丛 $E \to M$ 随底点 $x \in M$ 变化纤维向量空间 $E_x$，且光滑映射 $g : N \to M$ 可将丛拉回为 $N$ 上的向量丛 $g^*E$。
 > - **逻辑**：一阶谓词 $\varphi(x)$ 依赖于自由变元的语境 $\Gamma$（如 $x : \mathbb{R} \vdash x^2 > 1$），代换操作把 $\Gamma$ 中的公式拉回到新语境 $\Delta$。
 > - **编程与类型论**：长度索引向量 `Vec n a` 依赖于自然数项 `n : Nat`，类型本身不再与值割裂，而是随着底层的**值**变化。
@@ -13,7 +13,7 @@
 
 ## 16.1 笛卡尔态射与 Grothendieck 纤维化
 
-设 $p : \mathcal{E} \to \mathcal{B}$ 是任意函子，称 $\mathcal{E}$ 为**总范畴**，$\mathcal{B}$ 为**底范畴**。若 $p(X) = I$，称对象 $X \in \operatorname{Ob}(\mathcal{E})$ 位于 $I$ **之上**；若 $p(f) = u : I \to J$，称态射 $f : X \to Y$ 位于 $u$ 之上。当 $p(f) = \id_I$ 时称 $f$ 为**竖直态射（vertical morphism）**；所有位于 $I$ 之上的对象与竖直态射构成 $I$ 处的**纤维范畴（fiber category）**，记作 $\mathcal{E}_I = p^{-1}(I)$。
+设 $p : \mathcal{E} \to \mathcal{B}$ 是任意函子，称 $\mathcal{E}$ 为**总范畴**，$\mathcal{B}$ 为**底范畴**。若 $p(X) = I$，称对象 $X \in \operatorname{Ob}(\mathcal{E})$ 位于 $I$ **之上**；若 $p(f) = u : I \to J$，称态射 $f : X \to Y$ 位于 $u$ 之上。当 $p(f) = \mathrm{id}_I$ 时称 $f$ 为**竖直态射（vertical morphism）**；所有位于 $I$ 之上的对象与竖直态射构成 $I$ 处的**纤维范畴（fiber category）**，记作 $\mathcal{E}_I = p^{-1}(I)$。
 
 在纤维丛直觉中，一般态射同时在底空间与纤维内部移动，而“拉回映射”则是**纯粹沿底态射平移、在纤维方向不掺杂额外信息**的态射——这正是笛卡尔态射的泛性质。
 
@@ -43,7 +43,7 @@ flowchart LR
 > 3. 为每对 $(u : I \to p(Y), Y)$ 选定一个笛卡尔提升 $\tilde{u}_Y : u^*(Y) \to Y$ 称为**劈裂（cleavage）**，配备劈裂的纤维化称为**带劈裂纤维化（cloven fibration）**。若该劈裂严格保持恒等与复合，即
 >
 > $$
-> \widetilde{\id_{p(Y)}}_Y = \id_Y, \qquad
+> \widetilde{\mathrm{id}_{p(Y)}}_Y = \mathrm{id}_Y, \qquad
 >       \widetilde{v \circ u}_Y = \tilde{v}_Y \circ \tilde{u}_{v^*(Y)},
 > $$
 >
@@ -57,7 +57,7 @@ flowchart LR
 > 2. **同构皆笛卡尔**：$\mathcal{E}$ 中的每个同构都是笛卡尔态射。
 > 3. **复合封闭与左消去**：若 $f : X \to Y$ 与 $g : Y \to Z$ 皆为笛卡尔态射，则 $g \circ f$ 也是笛卡尔态射；反之若 $g \circ f$ 与 $g$ 皆为笛卡尔态射，则 $f$ 亦为笛卡尔态射。
 
-**证明.** (1) 因 $p(f) = u = u \circ \id_I$ 且 $f'$ 笛卡尔，存在唯一竖直态射 $\theta : X \to X'$ 使 $f' \circ \theta = f$；对称得唯一竖直 $\theta' : X' \to X$ 使 $f \circ \theta' = f'$。于是 $f \circ (\theta' \circ \theta) = f = f \circ \id_X$，由 $f$ 的唯一性得 $\theta' \circ \theta = \id_X$，同理 $\theta \circ \theta' = \id_{X'}$。
+**证明.** (1) 因 $p(f) = u = u \circ \mathrm{id}_I$ 且 $f'$ 笛卡尔，存在唯一竖直态射 $\theta : X \to X'$ 使 $f' \circ \theta = f$；对称得唯一竖直 $\theta' : X' \to X$ 使 $f \circ \theta' = f'$。于是 $f \circ (\theta' \circ \theta) = f = f \circ \mathrm{id}_X$，由 $f$ 的唯一性得 $\theta' \circ \theta = \mathrm{id}_X$，同理 $\theta \circ \theta' = \mathrm{id}_{X'}$。
 
   (2) 设 $f : X \xrightarrow{\cong} Y$ 位于 $u = p(f)$ 之上。对任意 $g : Z \to Y$ 与满足 $u \circ v = p(g)$ 的 $v$，唯一满足 $f \circ h = g$ 的态射为 $h = f^{-1} \circ g$，且 $p(h) = u^{-1} \circ (u \circ v) = v$，故 $f$ 笛卡尔。
 
@@ -93,7 +93,7 @@ flowchart LR
 
   若该方块是拉回，任给 $\gamma : C \to K$、$(g, w) : \gamma \to \beta$ 与满足 $u \circ v = w$ 的 $v : K \to I$，有 $\beta \circ g = w \circ \gamma = u \circ (v \circ \gamma)$。由拉回泛性质存在唯一 $k : C \to A$ 使 $h \circ k = g$ 且 $\alpha \circ k = v \circ \gamma$，即 $(k, v) : \gamma \to \alpha$ 是唯一位于 $v$ 之上使 $(h, u) \circ (k, v) = (g, w)$ 的态射，故 $(h, u)$ 笛卡尔。
 
-  反之设 $(h, u)$ 笛卡尔。对任意锥 $g : C \to B$、$v : C \to I$ 满足 $\beta \circ g = u \circ v$，将 $C$ 视作 $\mathcal{C}^{\to}$ 中对象 $\id_C : C \to C$，则 $(g, u \circ v) : \id_C \to \beta$ 是 $\mathcal{C}^{\to}$ 中态射。由 $(h, u)$ 的笛卡尔性得唯一 $(k, v) : \id_C \to \alpha$ 使 $(h, u) \circ (k, v) = (g, u \circ v)$，恰即存在唯一 $k : C \to A$ 满足 $\alpha \circ k = v$ 与 $h \circ k = g$，故方块为拉回。(2) 随之即得。 $\blacksquare$
+  反之设 $(h, u)$ 笛卡尔。对任意锥 $g : C \to B$、$v : C \to I$ 满足 $\beta \circ g = u \circ v$，将 $C$ 视作 $\mathcal{C}^{\to}$ 中对象 $\mathrm{id}_C : C \to C$，则 $(g, u \circ v) : \mathrm{id}_C \to \beta$ 是 $\mathcal{C}^{\to}$ 中态射。由 $(h, u)$ 的笛卡尔性得唯一 $(k, v) : \mathrm{id}_C \to \alpha$ 使 $(h, u) \circ (k, v) = (g, u \circ v)$，恰即存在唯一 $k : C \to A$ 满足 $\alpha \circ k = v$ 与 $h \circ k = g$，故方块为拉回。(2) 随之即得。 $\blacksquare$
 
 注意 $\operatorname{cod}$ 在 $I$ 处的纤维正是切片范畴 $\mathcal{C}/I$，且无论 $\mathcal{C}$ 是否有拉回，$\operatorname{cod}$ **总是余纤维化**（前推为后复合 $u_!(\alpha) = u \circ \alpha$）。因此当 $\mathcal{C}$ 有所有拉回时，$\operatorname{cod}$ 为双纤维化且满足 $u_! \dashv u^*$。
 
@@ -103,12 +103,12 @@ flowchart LR
 
 #### 例 16.5（变环上的模范畴：双纤维化与标量变换）
 
-  构造总范畴 $\mathbf{Mod}$：对象为 $(R, M)$（$R \in \mathbf{CRing}$，$M \in \Mod_R$）；态射 $(\varphi, \psi) : (R, M) \to (S, N)$ 由环同态 $\varphi : R \to S$ 与 $R$-线性映射 $\psi : M \to \varphi^*(N)$ 组成（经张量-Hom 伴随一一对应于 $S$-线性映射 $\tilde{\psi} : S \otimes_R M \to N$）。考察投影 $p : \mathbf{Mod} \to \mathbf{CRing}$（纤维为 $\Mod_R$）：
+  构造总范畴 $\mathbf{Mod}$：对象为 $(R, M)$（$R \in \mathbf{CRing}$，$M \in \mathbf{Mod}_R$）；态射 $(\varphi, \psi) : (R, M) \to (S, N)$ 由环同态 $\varphi : R \to S$ 与 $R$-线性映射 $\psi : M \to \varphi^*(N)$ 组成（经张量-Hom 伴随一一对应于 $S$-线性映射 $\tilde{\psi} : S \otimes_R M \to N$）。考察投影 $p : \mathbf{Mod} \to \mathbf{CRing}$（纤维为 $\mathbf{Mod}_R$）：
   
-- **笛卡尔提升（限制标量）**：$(\varphi, \id_{\varphi^*N}) : (R, \varphi^*(N)) \to (S, N)$ 是笛卡尔态射，重索引即 $\varphi^* : \Mod_S \to \Mod_R$；
-- **余笛卡尔提升（标量扩张/基变换）**：$(\varphi, \eta_M) : (R, M) \to (S, S \otimes_R M)$（$\eta_M(m) = 1 \otimes m$）是余笛卡尔态射，前推即 $\varphi_! = S \otimes_R - : \Mod_R \to \Mod_S$。
+- **笛卡尔提升（限制标量）**：$(\varphi, \mathrm{id}_{\varphi^*N}) : (R, \varphi^*(N)) \to (S, N)$ 是笛卡尔态射，重索引即 $\varphi^* : \mathbf{Mod}_S \to \mathbf{Mod}_R$；
+- **余笛卡尔提升（标量扩张/基变换）**：$(\varphi, \eta_M) : (R, M) \to (S, S \otimes_R M)$（$\eta_M(m) = 1 \otimes m$）是余笛卡尔态射，前推即 $\varphi_! = S \otimes_R - : \mathbf{Mod}_R \to \mathbf{Mod}_S$。
 
-  因此 $p : \mathbf{Mod} \to \mathbf{CRing}$ 是**双纤维化**且 $\varphi_! \dashv \varphi^*$。在代数几何中取对偶底范畴 $\mathbf{Aff} = \mathbf{CRing}^{\mathrm{op}}$（将 $\varphi : R \to S$ 视为仿射概形映射 $\operatorname{Spec} S \to \operatorname{Spec} R$），对偶投影 $p^{\mathrm{op}} : \mathbf{Mod}^{\mathrm{op}} \to \mathbf{CRing}^{\mathrm{op}}$ 同样是双纤维化，而基变换 $S \otimes_R -$ 则呈现为几何上的拉回（注意 $p^{\mathrm{op}}$ 在 $\operatorname{Spec} R$ 处的纤维为 $\Mod_R^{\mathrm{op}}$；代数几何中的拟凝聚层纤维化 $\mathbf{QCoh} \to \mathbf{Aff}$ 改取逐纤维对偶 $\Mod_R$，因 $S \otimes_R -$ 具右伴随 $\varphi_*$ 而一般无左伴随，它是纤维化而非双纤维化）。
+  因此 $p : \mathbf{Mod} \to \mathbf{CRing}$ 是**双纤维化**且 $\varphi_! \dashv \varphi^*$。在代数几何中取对偶底范畴 $\mathbf{Aff} = \mathbf{CRing}^{\mathrm{op}}$（将 $\varphi : R \to S$ 视为仿射概形映射 $\operatorname{Spec} S \to \operatorname{Spec} R$），对偶投影 $p^{\mathrm{op}} : \mathbf{Mod}^{\mathrm{op}} \to \mathbf{CRing}^{\mathrm{op}}$ 同样是双纤维化，而基变换 $S \otimes_R -$ 则呈现为几何上的拉回（注意 $p^{\mathrm{op}}$ 在 $\operatorname{Spec} R$ 处的纤维为 $\mathbf{Mod}_R^{\mathrm{op}}$；代数几何中的拟凝聚层纤维化 $\mathbf{QCoh} \to \mathbf{Aff}$ 改取逐纤维对偶 $\mathbf{Mod}_R$，因 $S \otimes_R -$ 具右伴随 $\varphi_*$ 而一般无左伴随，它是纤维化而非双纤维化）。
 
 #### 例 16.6（子对象纤维化与离散纤维化）
 
@@ -122,7 +122,7 @@ flowchart LR
 > 底范畴 $\mathcal{B}$ 上的**索引范畴**是一个**伪函子（pseudofunctor）** $\Phi : \mathcal{B}^{\mathrm{op}} \to \mathbf{Cat}$：对每个 $I \in \mathcal{B}$ 指定范畴 $\Phi(I)$，对每个 $u : I \to J$ 指定函子 $u^* = \Phi(u) : \Phi(J) \to \Phi(I)$，并配备相干自然同构
 >
 > $$
-> \iota_I : \id_{\Phi(I)} \xrightarrow{\;\cong\;} \id_I^*, \qquad
+> \iota_I : \mathrm{id}_{\Phi(I)} \xrightarrow{\;\cong\;} \mathrm{id}_I^*, \qquad
 >     \gamma_{u,v} : u^* \circ v^* \xrightarrow{\;\cong\;} (v \circ u)^*,
 > $$
 >
@@ -130,7 +130,7 @@ flowchart LR
 >
 > $$
 > \begin{aligned}
-> \gamma_{u, \id_J} \circ (u^* \iota_J) &= \id_{u^*} = \gamma_{\id_I, u} \circ (\iota_I u^*), \\
+> \gamma_{u, \mathrm{id}_J} \circ (u^* \iota_J) &= \mathrm{id}_{u^*} = \gamma_{\mathrm{id}_I, u} \circ (\iota_I u^*), \\
 >     \gamma_{u, w \circ v} \circ (u^* \gamma_{v, w}) &= \gamma_{v \circ u, w} \circ (\gamma_{u, v} w^*).
 > \end{aligned}
 > $$
@@ -142,7 +142,7 @@ flowchart LR
 >
 > - **对象**：对偶 $(I, X)$，其中 $I \in \operatorname{Ob}(\mathcal{B})$，$X \in \operatorname{Ob}(\Phi(I))$；
 > - **态射**：$(u, \alpha) : (I, X) \to (J, Y)$，其中 $u : I \to J$，$\alpha : X \to u^*(Y)$ 为 $\Phi(I)$ 中态射；
-> - **恒等与复合**：$\id_{(I, X)} := (\id_I, \iota_{I, X})$；对 $(I, X) \xrightarrow{(u, \alpha)} (J, Y) \xrightarrow{(v, \beta)} (K, Z)$，定义
+> - **恒等与复合**：$\mathrm{id}_{(I, X)} := (\mathrm{id}_I, \iota_{I, X})$；对 $(I, X) \xrightarrow{(u, \alpha)} (J, Y) \xrightarrow{(v, \beta)} (K, Z)$，定义
 >
 > $$
 > (v, \beta) \circ (u, \alpha) := \bigl(v \circ u,\; \gamma_{u,v,Z} \circ u^*(\beta) \circ \alpha\bigr);
@@ -160,11 +160,11 @@ flowchart LR
 >
 >   更具体地，态射 $(u, \alpha) : (I, X) \to (J, Y)$ 是 $\pi_\Phi$-笛卡尔态射，**当且仅当** $\alpha : X \to u^*(Y)$ 是 $\Phi(I)$ 中的同构。
 
-**证明.** **第一步（笛卡尔刻画）**：若 $\alpha : X \xrightarrow{\cong} u^*(Y)$ 同构，任给 $(w, \delta) : (K, Z) \to (J, Y)$ 与满足 $u \circ v = w$ 的 $v : K \to I$，方程 $(u, \alpha) \circ (v, \beta) = (w, \delta)$ 等价于 $\gamma_{v, u, Y} \circ v^*(\alpha) \circ \beta = \delta$。因 $\gamma_{v, u, Y}$ 与 $v^*(\alpha)$ 皆同构，存在唯一解 $\beta = v^*(\alpha)^{-1} \circ \gamma_{v, u, Y}^{-1} \circ \delta$。故 $(u, \alpha)$ 笛卡尔；特别地 $(u, \id_{u^*(Y)})$ 给出笛卡尔提升，$\pi_\Phi$ 是纤维化。
+**证明.** **第一步（笛卡尔刻画）**：若 $\alpha : X \xrightarrow{\cong} u^*(Y)$ 同构，任给 $(w, \delta) : (K, Z) \to (J, Y)$ 与满足 $u \circ v = w$ 的 $v : K \to I$，方程 $(u, \alpha) \circ (v, \beta) = (w, \delta)$ 等价于 $\gamma_{v, u, Y} \circ v^*(\alpha) \circ \beta = \delta$。因 $\gamma_{v, u, Y}$ 与 $v^*(\alpha)$ 皆同构，存在唯一解 $\beta = v^*(\alpha)^{-1} \circ \gamma_{v, u, Y}^{-1} \circ \delta$。故 $(u, \alpha)$ 笛卡尔；特别地 $(u, \mathrm{id}_{u^*(Y)})$ 给出笛卡尔提升，$\pi_\Phi$ 是纤维化。
 
-  反之，若 $(u, \alpha)$ 笛卡尔，因 $(u, \id_{u^*(Y)})$ 亦为 $u$ 在 $Y$ 处的笛卡尔提升，由命题 16.2(1) 得唯一竖直同构 $(\id_I, \theta) : (I, X) \xrightarrow{\cong} (I, u^*(Y))$（其中 $\theta : X \to \id_I^*(u^*(Y))$ 因 $(\id_I, \theta)$ 可逆且 $\iota_I, \gamma_{\id_I,\id_I}$ 皆同构而在 $\Phi(I)$ 中同构）满足 $(u, \id_{u^*(Y)}) \circ (\id_I, \theta) = (u, \alpha)$。按复合公式得 $\alpha = \gamma_{\id_I, u, Y} \circ \theta$，故 $\alpha$ 是 $\Phi(I)$ 中的同构。
+  反之，若 $(u, \alpha)$ 笛卡尔，因 $(u, \mathrm{id}_{u^*(Y)})$ 亦为 $u$ 在 $Y$ 处的笛卡尔提升，由命题 16.2(1) 得唯一竖直同构 $(\mathrm{id}_I, \theta) : (I, X) \xrightarrow{\cong} (I, u^*(Y))$（其中 $\theta : X \to \mathrm{id}_I^*(u^*(Y))$ 因 $(\mathrm{id}_I, \theta)$ 可逆且 $\iota_I, \gamma_{\mathrm{id}_I,\mathrm{id}_I}$ 皆同构而在 $\Phi(I)$ 中同构）满足 $(u, \mathrm{id}_{u^*(Y)}) \circ (\mathrm{id}_I, \theta) = (u, \alpha)$。按复合公式得 $\alpha = \gamma_{\mathrm{id}_I, u, Y} \circ \theta$，故 $\alpha$ 是 $\Phi(I)$ 中的同构。
 
-  **第二步（纤维化转伪函子）**：对纤维化 $p : \mathcal{E} \to \mathcal{B}$ 任取劈裂 $\{\tilde{u}_Y : u^*(Y) \to Y\}$。令 $\Psi_p(I) := \mathcal{E}_I$，由笛卡尔泛性质定义重索引函子 $u^* : \mathcal{E}_J \to \mathcal{E}_I$；利用命题 16.2(1)(3) 比较 $\id_X$ 与 $\widetilde{\id_I}_X$、$\tilde{v}_Z \circ \tilde{u}_{v^*(Z)}$ 与 $\widetilde{v \circ u}_Z$，唯一确定竖直同构 $\iota_I$ 与 $\gamma_{u,v}$，相干律由笛卡尔提升的唯一性自动成立。
+  **第二步（纤维化转伪函子）**：对纤维化 $p : \mathcal{E} \to \mathcal{B}$ 任取劈裂 $\{\tilde{u}_Y : u^*(Y) \to Y\}$。令 $\Psi_p(I) := \mathcal{E}_I$，由笛卡尔泛性质定义重索引函子 $u^* : \mathcal{E}_J \to \mathcal{E}_I$；利用命题 16.2(1)(3) 比较 $\mathrm{id}_X$ 与 $\widetilde{\mathrm{id}_I}_X$、$\tilde{v}_Z \circ \tilde{u}_{v^*(Z)}$ 与 $\widetilde{v \circ u}_Z$，唯一确定竖直同构 $\iota_I$ 与 $\gamma_{u,v}$，相干律由笛卡尔提升的唯一性自动成立。
 
   **第三步（往返等价）**：定义 $E : \int_{\mathcal{B}} \Psi_p \to \mathcal{E}$ 为 $E(I, X) := X$，$E(u, \alpha) := \tilde{u}_Y \circ \alpha$。显然 $p \circ E = \pi_{\Psi_p}$ 且 $E$ 对象双射；对任意位于 $u$ 之上的 $g : X \to Y$，由 $\tilde{u}_Y$ 笛卡尔性存在唯一竖直 $\alpha : X \to u^*(Y)$ 使 $\tilde{u}_Y \circ \alpha = g$，故 $E$ 全忠实且恰保笛卡尔态射。反方向 $\Psi_{\pi_\Phi} \simeq \Phi$ 同理得证。 $\blacksquare$
 
@@ -177,7 +177,7 @@ flowchart LR
 > \mathbf{DFib}(\mathcal{B}) \;\simeq\; [\mathcal{B}^{\mathrm{op}}, \mathbf{Set}].
 > $$
 >
->   在此等价下，可表预层 $\Hom_{\mathcal{B}}(-, I)$ 对应于切片纤维化 $\mathcal{B}/I \to \mathcal{B}$（具终对象 $\id_I$ 的离散纤维化）。
+>   在此等价下，可表预层 $\operatorname{Hom}_{\mathcal{B}}(-, I)$ 对应于切片纤维化 $\mathcal{B}/I \to \mathcal{B}$（具终对象 $\mathrm{id}_I$ 的离散纤维化）。
 
 ## 16.3 超教义、Beck–Chevalley 条件与一阶逻辑
 
@@ -253,15 +253,17 @@ $$
 
   由偏序反对称性（偏序米田引理）立得等式成立。 $\blacksquare$
 
+（注：Frobenius 互反律在有限群诱导表示中的同名伴随对应见卷三·第 3 章。）
+
 更令人拍案叫绝的是，Lawvere 发现连**等词谓词** $x =_X y$ 都无需作为原始公理——它正是对角线 $\Delta_X : X \to X \times X$ 的存在量词！
 
 > [!IMPORTANT] 命题 16.14（Lawvere 等词公式）
-> 在完全超教义中，对任意 $X \in \mathcal{B}$，令 $\Delta_X = \langle \id_X, \id_X \rangle : X \to X \times X$，定义等词谓词 $\mathrm{Eq}_X := \exists_{\Delta_X}(\top_X) \in \mathcal{P}_{X \times X}$。则：
+> 在完全超教义中，对任意 $X \in \mathcal{B}$，令 $\Delta_X = \langle \mathrm{id}_X, \mathrm{id}_X \rangle : X \to X \times X$，定义等词谓词 $\mathrm{Eq}_X := \exists_{\Delta_X}(\top_X) \in \mathcal{P}_{X \times X}$。则：
 >
 > 1. **自反性**：$\top_X \le \Delta_X^*(\mathrm{Eq}_X)$；
 > 2. **Leibniz 消去与代换律**：对任意 $\varphi \in \mathcal{P}_{X \times X}$，若 $\top_X \le \Delta_X^*(\varphi)$ 则 $\mathrm{Eq}_X \le \varphi$；进而对任意 $\psi \in \mathcal{P}_X$ 均有 $\mathrm{Eq}_X \land \pi_1^*(\psi) \le \pi_2^*(\psi)$。
 
-**证明.** 由 $\exists_{\Delta_X} \dashv \Delta_X^*$，$\exists_{\Delta_X}(\top_X) \le \varphi \iff \top_X \le \Delta_X^*(\varphi)$。取 $\varphi = \mathrm{Eq}_X$ 即得自反性 (1)；取 $\varphi = \pi_1^*(\psi) \Rightarrow \pi_2^*(\psi)$，因 $\pi_1 \circ \Delta_X = \id_X = \pi_2 \circ \Delta_X$ 且 $\Delta_X^*$ 为 Heyting 同态，有 $\Delta_X^*(\varphi) = (\psi \Rightarrow \psi) = \top_X$，故 $\mathrm{Eq}_X \le \pi_1^*(\psi) \Rightarrow \pi_2^*(\psi)$，经 Heyting 转置立得 $\mathrm{Eq}_X \land \pi_1^*(\psi) \le \pi_2^*(\psi)$。 $\blacksquare$
+**证明.** 由 $\exists_{\Delta_X} \dashv \Delta_X^*$，$\exists_{\Delta_X}(\top_X) \le \varphi \iff \top_X \le \Delta_X^*(\varphi)$。取 $\varphi = \mathrm{Eq}_X$ 即得自反性 (1)；取 $\varphi = \pi_1^*(\psi) \Rightarrow \pi_2^*(\psi)$，因 $\pi_1 \circ \Delta_X = \mathrm{id}_X = \pi_2 \circ \Delta_X$ 且 $\Delta_X^*$ 为 Heyting 同态，有 $\Delta_X^*(\varphi) = (\psi \Rightarrow \psi) = \top_X$，故 $\mathrm{Eq}_X \le \pi_1^*(\psi) \Rightarrow \pi_2^*(\psi)$，经 Heyting 转置立得 $\mathrm{Eq}_X \land \pi_1^*(\psi) \le \pi_2^*(\psi)$。 $\blacksquare$
 
 #### 例 16.15（子对象超教义）
 
@@ -289,16 +291,16 @@ $$
   
 $$
 \begin{aligned}
-\Hom_{\mathcal{C}/I}(r \times_I p, q)
-    &\cong \Hom_{\mathcal{C}/I}(\Sigma_p(p^*r), q) \\
-    &\cong \Hom_{\mathcal{C}/A}(p^*r, p^*q)
-    \cong \Hom_{\mathcal{C}/I}(r, \Pi_p(p^*q)),
+\operatorname{Hom}_{\mathcal{C}/I}(r \times_I p, q)
+    &\cong \operatorname{Hom}_{\mathcal{C}/I}(\Sigma_p(p^*r), q) \\
+    &\cong \operatorname{Hom}_{\mathcal{C}/A}(p^*r, p^*q)
+    \cong \operatorname{Hom}_{\mathcal{C}/I}(r, \Pi_p(p^*q)),
 \end{aligned}
 $$
 
   故 $q^p := \Pi_p(p^*q)$ 为 $\mathcal{C}/I$ 中指数对象，$\mathcal{C}/I$ 笛卡尔闭。
 
-  **必要性（$\Rightarrow$）**：设每个 $\mathcal{C}/J$ 笛卡尔闭。给定 $f : I \to J$ 与 $g : A \to I$，视 $g : (f \circ g) \to f$ 为 $\mathcal{C}/J$ 中态射。在 $\mathcal{C}/J$ 中取指数函子 $(-)^f$ 得 $g^f : (f \circ g)^f \to f^f$，并把 $\id_f : 1_J \times_J f \to f$ 柯里化为 $\operatorname{curry}(\id_f) : 1_J \to f^f$。在 $\mathcal{C}/J$ 中作如下拉回方块定义 $\Pi_f(g)$：
+  **必要性（$\Rightarrow$）**：设每个 $\mathcal{C}/J$ 笛卡尔闭。给定 $f : I \to J$ 与 $g : A \to I$，视 $g : (f \circ g) \to f$ 为 $\mathcal{C}/J$ 中态射。在 $\mathcal{C}/J$ 中取指数函子 $(-)^f$ 得 $g^f : (f \circ g)^f \to f^f$，并把 $\mathrm{id}_f : 1_J \times_J f \to f$ 柯里化为 $\operatorname{curry}(\mathrm{id}_f) : 1_J \to f^f$。在 $\mathcal{C}/J$ 中作如下拉回方块定义 $\Pi_f(g)$：
   
 ```mermaid
 flowchart LR
@@ -309,10 +311,10 @@ flowchart LR
     n0_0 --> n0_1
     n0_0 --> n1_0
     n0_1 -->|"g^f"| n1_1
-    n1_0 -->|"curry(\id_f)"| n1_1
+    n1_0 -->|"curry(id_f)"| n1_1
 ```
 
-  对任意 $h \in \mathcal{C}/J$，态射 $h \to \Pi_f(g)$ 一一对应于满足 $g^f \circ \tilde{\alpha} = \operatorname{curry}(\id_f) \circ !_h$ 的 $\tilde{\alpha} : h \to (f \circ g)^f$；经反柯里化一一对应于满足 $g \circ \alpha = \pi_2 : h \times_J f \to f$ 的态射 $\alpha : h \times_J f \to (f \circ g)$——恰即 $\mathcal{C}/I$ 中的态射 $f^*(h) \to g$！上述双射自然，故 $f^* \dashv \Pi_f$。 $\blacksquare$
+  对任意 $h \in \mathcal{C}/J$，态射 $h \to \Pi_f(g)$ 一一对应于满足 $g^f \circ \tilde{\alpha} = \operatorname{curry}(\mathrm{id}_f) \circ !_h$ 的 $\tilde{\alpha} : h \to (f \circ g)^f$；经反柯里化一一对应于满足 $g \circ \alpha = \pi_2 : h \times_J f \to f$ 的态射 $\alpha : h \times_J f \to (f \circ g)$——恰即 $\mathcal{C}/I$ 中的态射 $f^*(h) \to g$！上述双射自然，故 $f^* \dashv \Pi_f$。 $\blacksquare$
 
 > **注 16.18（初等 Topos 皆为 LCCC 及集合上的显式公式）**：由 Topos 理论基本定理（参见第 11 章习题 11.5 的 Grothendieck 版本），初等 Topos 的每个切片仍是初等 Topos，故**每个初等 Topos（含 $\mathbf{Set}$ 与一切层 Topos）都是 LCCC**。在 $\mathbf{Set}$ 中，对 $f : I \to J$ 与集合族 $p : A \to I$（$A_i = p^{-1}(i)$），有清晰的纤维公式：
   
@@ -328,7 +330,7 @@ Martin-Löf 依值类型论与 LCCC 的语义对应总览如下：
 | 语境 $\Gamma$ / 空语境 $\Diamond$ | 底对象 $\Gamma \in \mathcal{C}$ / 终对象 $1$ |
 | 代换 $\Delta \vdash \sigma : \Gamma$ | 态射 $\sigma : \Delta \to \Gamma$ |
 | 依值类型 $\Gamma \vdash A\;\mathrm{type}$ | 展示映射 $p_A : \Gamma.A \to \Gamma \in \mathcal{C}/\Gamma$ |
-| 类型项 $\Gamma \vdash t : A$ | 截面 $s_t : \Gamma \to \Gamma.A$（$p_A \circ s_t = \id_\Gamma$） |
+| 类型项 $\Gamma \vdash t : A$ | 截面 $s_t : \Gamma \to \Gamma.A$（$p_A \circ s_t = \mathrm{id}_\Gamma$） |
 | 类型代换 $\Delta \vdash A[\sigma]\;\mathrm{type}$ | 拉回 $\sigma^*(p_A) \in \mathcal{C}/\Delta$ |
 | 依值对 $\Gamma \vdash \Sigma_{x:A}\, B(x)$ | $\Sigma_{p_A}(p_B) = p_A \circ p_B : \Gamma.A.B \to \Gamma$ |
 | 依值函数 $\Gamma \vdash \Pi_{x:A}\, B(x)$ | $\Pi_{p_A}(p_B) \to \Gamma$ |
@@ -348,8 +350,8 @@ Seely（1984）提出 LCCC 语义后，人们很快发现了一个精微的**相
 >
 > $$
 > \begin{aligned}
-> \Hom_{\mathcal{C}}(\Delta, \Gamma.A) \;\xrightarrow{\;\cong\;}\;
->       \bigl\{(\sigma, t) \mid\, &\sigma \in \Hom_{\mathcal{C}}(\Delta, \Gamma),\\
+> \operatorname{Hom}_{\mathcal{C}}(\Delta, \Gamma.A) \;\xrightarrow{\;\cong\;}\;
+>       \bigl\{(\sigma, t) \mid\, &\sigma \in \operatorname{Hom}_{\mathcal{C}}(\Delta, \Gamma),\\
 >       &t \in \mathrm{Tm}(\Delta, A[\sigma])\bigr\}.
 > \end{aligned}
 > $$
@@ -500,7 +502,7 @@ console.log({ leftAdjOk, rightAdjOk, bcOk }); // 全为 true
 
 1. **16.1** **[基础]**  **平凡乘积投影作为分裂双纤维化**：设 $\mathcal{B}, \mathcal{F}$ 为任意两个范畴，证明第一投影函子 $\pi_1 : \mathcal{B} \times \mathcal{F} \to \mathcal{B}$ 是一个分裂双纤维化，并完整刻画 $\mathcal{B} \times \mathcal{F}$ 中的所有笛卡尔态射与余笛卡尔态射。
 2. **16.2** **[基础]**  **集合超教义上的量词显式计算**：设 $I = \{1, 2, 3\}$，$J = \{a, b\}$，映射 $f : I \to J$ 定义为 $f(1) = f(2) = a$，$f(3) = b$。在子对象超教义 $\operatorname{Sub}(\mathbf{Set}) \to \mathbf{Set}$ 中，对子集 $A_1 = \{1\}$ 与 $A_2 = \{1, 2\}$ 分别计算 $\exists_f(A_k)$ 与 $\forall_f(A_k)$；再取 $B = \{a\} \subseteq J$，直接验证 $\exists_f(A_1 \cap f^{-1}(B)) = \exists_f(A_1) \cap B$（Frobenius 互反律）。
-3. **16.3** **[进阶]**  **双纤维化的左伴随刻画**：证明一个 Grothendieck 纤维化 $p : \mathcal{E} \to \mathcal{B}$ 是双纤维化，**当且仅当**对 $\mathcal{B}$ 中每个态射 $u : I \to J$，重索引函子 $u^* : \mathcal{E}_J \to \mathcal{E}_I$ 都存在左伴随 $u_! : \mathcal{E}_I \to \mathcal{E}_J$。（提示：利用余笛卡尔态射的泛性质，证明 $u_!(X)$ 存在等价于函子 $Y \mapsto \Hom_{\mathcal{E}_I}(X, u^*(Y))$ 可表。）
+3. **16.3** **[进阶]**  **双纤维化的左伴随刻画**：证明一个 Grothendieck 纤维化 $p : \mathcal{E} \to \mathcal{B}$ 是双纤维化，**当且仅当**对 $\mathcal{B}$ 中每个态射 $u : I \to J$，重索引函子 $u^* : \mathcal{E}_J \to \mathcal{E}_I$ 都存在左伴随 $u_! : \mathcal{E}_I \to \mathcal{E}_J$。（提示：利用余笛卡尔态射的泛性质，证明 $u_!(X)$ 存在等价于函子 $Y \mapsto \operatorname{Hom}_{\mathcal{E}_I}(X, u^*(Y))$ 可表。）
 4. **16.4** **[进阶]**  **离散纤维化与可表预层**：设 $p : \mathcal{E} \to \mathcal{B}$ 是离散纤维化。直接从定义证明：（1）$\mathcal{E}$ 中的每一个态射都是笛卡尔态射；（2）$\mathcal{E}$ 拥有终对象，当且仅当它通过推论 16.11 对应的预层 $F : \mathcal{B}^{\mathrm{op}} \to \mathbf{Set}$ 是可表预层。
 5. **16.5** **[挑战]**  **LCCC 中的 Beck–Chevalley 同构**：设 $\mathcal{C}$ 为局部笛卡尔闭范畴。证明：（1）对任意 $f : I \to J$，拉回函子 $f^* : \mathcal{C}/J \to \mathcal{C}/I$ 同时保持所有存在的极限与余极限；（2）对 $\mathcal{C}$ 中的任意拉回方块 $g \circ f' = f \circ g'$（如定义 16.12 所示），证明两个高阶 Beck–Chevalley 自然同构均成立：
   

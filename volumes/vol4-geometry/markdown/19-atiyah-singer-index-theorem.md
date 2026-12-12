@@ -65,8 +65,7 @@ $$
 > 3. 若 $Q\in\mathrm{PDO}^{(k)}(E,F)$ 且 $P\in\mathrm{PDO}^{(m)}(F,G)$，则
 >
 > $$
->
->     \sigma_{m+k}(P\circ Q)(x,\xi) = \sigma_m(P)(x,\xi)\circ\sigma_k(Q)(x,\xi).
+> \sigma_{m+k}(P\circ Q)(x,\xi) = \sigma_m(P)(x,\xi)\circ\sigma_k(Q)(x,\xi). \tag{19.1}
 > $$
 
 **证明.** 由 Jacobi 恒等式及函数乘法的交换性 $[f,g]=0$，有
@@ -84,7 +83,7 @@ $$
 
 因为 $[Q,\alpha_r], [Q,\beta_r]\in\mathrm{PDO}^{(0)}$ 为零阶乘法算子而 $\alpha_r(x_0)=\beta_r(x_0)=0$。这就证明了主符号的坐标无关良定性。
 
-对于乘法律 (命题 19.2)，因 $\operatorname{ad}(f)$ 对算子复合满足 Leibniz 法则，展开 $\operatorname{ad}(f)^{m+k}(P\circ Q)$ 得到
+对于乘法律 (19.1)，因 $\operatorname{ad}(f)$ 对算子复合满足 Leibniz 法则，展开 $\operatorname{ad}(f)^{m+k}(P\circ Q)$ 得到
 
 $$
 \operatorname{ad}(f)^{m+k}(P\circ Q)
@@ -179,14 +178,13 @@ $$
 **证明.** （1）由紧流形上的椭圆正则性与 Gå{}rding 先验估计（参见卷二·第 16 章），对任意 $s\in{\mathbb{R}}$ 存在常数 $C_s>0$ 使得
 
 $$
-
-  \|u\|_{H^{s+m}} \le C_s\bigl(\|Du\|_{H^s} + \|u\|_{H^s}\bigr),
-  \quad \forall u\in H^{s+m}(E).
+\|u\|_{H^{s+m}} \le C_s\bigl(\|Du\|_{H^s} + \|u\|_{H^s}\bigr),
+  \quad \forall u\in H^{s+m}(E). \tag{19.2}
 $$
 
 在 $\ker D$ 上有 $\|u\|_{H^{s+m}} \le C_s \|u\|_{H^s}$。由 Rellich–Kondrachov 紧嵌入定理（$M$ 紧致），嵌入 $H^{s+m}(E) \hookrightarrow H^s(E)$ 是紧算子，故 $\ker D$ 中的闭单位球在 $H^{s+m}$ 中紧致，从而 $\dim\ker D < \infty$；递推使用正则性可得 $\ker D \subset \bigcap_s H^s(E) = \Gamma(E)$。因 $\sigma_m(D^*)(\xi) = (-1)^m\sigma_m(D)(\xi)^*$ 对 $\xi\neq 0$ 亦为同构，故 $D^*$ 同样椭圆，$\dim\ker D^* < \infty$ 且 $\ker D^* \subset \Gamma(F)$。
 
-其次证明 $\operatorname{im} D$ 在 $L^2(F)$ 中闭。取正交补 $V = (\ker D)^\perp \subset H^m(E)$，断言存在 $c>0$ 使 $\|u\|_{H^m} \le c\|Du\|_{L^2}$ 对一切 $u\in V$ 成立。如若不然，存在单位列 $\{u_k\}\subset V$（$\|u_k\|_{H^m}=1$）满足 $Du_k \to 0$ 于 $L^2$。由 Rellich 紧性，提取子列使 $u_{k_j}$ 在 $L^2$ 中收敛；再据 (定理 19.5) 知 $\{u_{k_j}\}$ 在 $H^m$ 中 Cauchy 收敛至某 $u\in V$，满足 $\|u\|_{H^m}=1$ 且 $Du=0$，与 $u\in (\ker D)^\perp$ 矛盾。该估计立即推出 $\operatorname{im} D$ 闭，从而 $\operatorname{coker} D \cong (\operatorname{im} D)^\perp = \ker D^*$，故 $D$ 为 Fredholm 算子且 $\operatorname{ind}(D) = \dim\ker D - \dim\ker D^*$。
+其次证明 $\operatorname{im} D$ 在 $L^2(F)$ 中闭。取正交补 $V = (\ker D)^\perp \subset H^m(E)$，断言存在 $c>0$ 使 $\|u\|_{H^m} \le c\|Du\|_{L^2}$ 对一切 $u\in V$ 成立。如若不然，存在单位列 $\{u_k\}\subset V$（$\|u_k\|_{H^m}=1$）满足 $Du_k \to 0$ 于 $L^2$。由 Rellich 紧性，提取子列使 $u_{k_j}$ 在 $L^2$ 中收敛；再据 (19.2) 知 $\{u_{k_j}\}$ 在 $H^m$ 中 Cauchy 收敛至某 $u\in V$，满足 $\|u\|_{H^m}=1$ 且 $Du=0$，与 $u\in (\ker D)^\perp$ 矛盾。该估计立即推出 $\operatorname{im} D$ 闭，从而 $\operatorname{coker} D \cong (\operatorname{im} D)^\perp = \ker D^*$，故 $D$ 为 Fredholm 算子且 $\operatorname{ind}(D) = \dim\ker D - \dim\ker D^*$。
 
 （2）任一 $B\in\mathrm{PDO}^{(m-1)}(E,F)$ 作为映射 $H^m(E)\to H^1(F) \hookrightarrow L^2(F)$ 是有界算子与紧嵌入的复合，因而是紧算子。调用卷二·第 12 章中 Fredholm 指标的紧扰动不变性（与连续扰动局部常值性），立即得出 $\operatorname{ind}(D+B) = \operatorname{ind}(D)$。
 
@@ -210,21 +208,19 @@ $$
 > 1. **一般上同调形式**：对任意椭圆（伪）微分算子 $D: \Gamma(E)\to\Gamma(F)$，其解析指标等于拓扑指标：
 >
 > $$
->
->     \operatorname{ind}(D) = (-1)^n \int_{T^*M} \operatorname{ch}\bigl([\sigma(D)]\bigr)\,\pi^*\operatorname{td}(T_{\mathbb{C}} M),
+> \operatorname{ind}(D) = (-1)^n \int_{T^*M} \operatorname{ch}\bigl([\sigma(D)]\bigr)\,\pi^*\operatorname{td}(T_{\mathbb{C}} M), \tag{19.3}
 > $$
 >
 >   其中 $[\sigma(D)]\in K(T^*M)$ 为主符号决定的紧支 $K$-理论差类，$\operatorname{ch}: K(T^*M)\to H^{\mathrm{even}}_c(T^*M;{\mathbb{Q}})$ 为 Chern 特征，$\operatorname{td}(T_{\mathbb{C}} M)$ 为复化切丛的 Todd 类；$T^*M$ 取如下定向：在局部坐标 $(x^1,\dots,x^n,\xi_1,\dots,\xi_n)$ 下以 $\mathrm{d} x^1\wedge\mathrm{d}\xi_1\wedge\cdots\wedge\mathrm{d} x^n\wedge\mathrm{d}\xi_n$ 为正（即把 $T_{(x,\xi)}(T^*M)\cong T_xM\otimes{\mathbb{C}}$ 中底流形方向视为实部、纤维方向视为虚部所得的殆复定向，它与坐标选取及 $M$ 的定向无关）。符号因子 $(-1)^n$ 依赖于这一定向约定：例如 $n=1$ 时，$S^1$ 上 Toeplitz 算子 $T_{e^{ik\theta}}$ 的符号类满足 $\int_{T^*S^1}\operatorname{ch}([\sigma]) = k$，与 $\operatorname{ind} = -k$ 相符。
 > 2. **扭转 Dirac 算子主公式**：若 $n=2m$ 为偶数，$M$ 为 Spin 流形，$\mathbb{S} = \mathbb{S}^+\oplus\mathbb{S}^-$ 为旋量丛，$E\to M$ 为带联络的复向量丛，则扭转手征 Dirac 算子 $D_E^+: \Gamma(\mathbb{S}^+\otimes E)\to\Gamma(\mathbb{S}^-\otimes E)$ 满足
 >
 > $$
->
->     \operatorname{ind}(D_E^+) = \int_M \widehat{A}(TM)\,\operatorname{ch}(E),
+> \operatorname{ind}(D_E^+) = \int_M \widehat{A}(TM)\,\operatorname{ch}(E), \tag{19.4}
 > $$
 >
 >   其中 $\widehat{A}(TM) \in H^{4\bullet}(M;{\mathbb{Q}})$ 为 Hirzebruch $\widehat{A}$-类（取最高 $2m$ 次分量积分）。
 
-即便 $M$ 不是 Spin 流形，局部地总可以把任一几何 Dirac 丛写成 $\mathbb{S}\otimes E_{\mathrm{loc}}$，而形式上的示性形式 $\widehat{A}(TM)\,\operatorname{ch}(E_{\mathrm{loc}})$ 仍是全局良定的闭微分形式，故公式 (定理 19.6) 经分裂原理可直接统一导出整体微分几何与代数几何中的四大支柱定理。设 $TM\otimes{\mathbb{C}}$ 在分裂原理（参见第 16.2 节）下分解为形式 Chern 根 $\pm x_1, \dots, \pm x_m$（其中 $x_j$ 为 2 次上同调类，Pontrjagin 类由 $\prod_{j=1}^m (1+x_j^2) = 1 + p_1 + p_2 + \cdots$ 确定，Euler 类 $e(TM) = \prod_{j=1}^m x_j$）。回顾 Hirzebruch 乘性特征类的生成幂级数：
+即便 $M$ 不是 Spin 流形，局部地总可以把任一几何 Dirac 丛写成 $\mathbb{S}\otimes E_{\mathrm{loc}}$，而形式上的示性形式 $\widehat{A}(TM)\,\operatorname{ch}(E_{\mathrm{loc}})$ 仍是全局良定的闭微分形式，故公式 (19.4) 经分裂原理可直接统一导出整体微分几何与代数几何中的四大支柱定理。设 $TM\otimes{\mathbb{C}}$ 在分裂原理（参见第 16.2 节）下分解为形式 Chern 根 $\pm x_1, \dots, \pm x_m$（其中 $x_j$ 为 2 次上同调类，Pontrjagin 类由 $\prod_{j=1}^m (1+x_j^2) = 1 + p_1 + p_2 + \cdots$ 确定，Euler 类 $e(TM) = \prod_{j=1}^m x_j$）。回顾 Hirzebruch 乘性特征类的生成幂级数：
 
 $$
 \begin{aligned}
@@ -243,9 +239,8 @@ $$
 > 设 $(M^{2m},g)$ 为紧定向偶数维黎曼流形，$\Omega$ 为 Levi-Civita 联络的曲率 2-形式矩阵。考虑分次 Hodge–de Rham 算子 $D_{\mathrm{dR}}^+ = \mathrm{d}+\mathrm{d}^*: \Omega^{\mathrm{even}}(M) \to \Omega^{\mathrm{odd}}(M)$，则
 >
 > $$
->
->   \chi(M) = \operatorname{ind}(D_{\mathrm{dR}}^+) = \int_M e(TM)
->   = \int_M \operatorname{Pf}\!\left(\frac{1}{2\pi}\Omega\right).
+> \chi(M) = \operatorname{ind}(D_{\mathrm{dR}}^+) = \int_M e(TM)
+>   = \int_M \operatorname{Pf}\!\left(\frac{1}{2\pi}\Omega\right). \tag{19.5}
 > $$
 >
 > 特别地，当 $m=1$（紧定向曲面 $\Sigma_g$）时，还原经典 Gauss–Bonnet 公式 $\frac{1}{2\pi}\int_{\Sigma_g} K\,\mathrm{d} A = 2-2g$。
@@ -264,7 +259,7 @@ $$
   = \prod_{j=1}^m 2\sinh(x_j/2).
 $$
 
-代入扭转 Dirac 指标公式 (定理 19.6)，各项双曲正弦严格约去：
+代入扭转 Dirac 指标公式 (19.4)，各项双曲正弦严格约去：
 
 $$
 \widehat{A}(TM)\,\operatorname{ch}(\mathbb{S}^+ - \mathbb{S}^-)
@@ -272,7 +267,7 @@ $$
   = \prod_{j=1}^m x_j = e(TM).
 $$
 
-结合 Chern–Weil 理论中 Euler 类的 Pfaffian 表示 $e(TM) = [\operatorname{Pf}(\frac{1}{2\pi}\Omega)]$（参见第 16.2 节），即证 (推论 19.7)。当 $m=1$ 时，按第 4.2 节与第 16.2 节的约定 $\Omega^1{}_2 = K\,\mathrm{d} A$，即 $\Omega = \begin{pmatrix}0 & K\,\mathrm{d} A\\ -K\,\mathrm{d} A & 0\end{pmatrix}$，$\operatorname{Pf}(\frac{1}{2\pi}\Omega) = \frac{1}{2\pi}K\,\mathrm{d} A$，而 $\chi(\Sigma_g)=2-2g$，公式精准还原。 $\blacksquare$
+结合 Chern–Weil 理论中 Euler 类的 Pfaffian 表示 $e(TM) = [\operatorname{Pf}(\frac{1}{2\pi}\Omega)]$（参见第 16.2 节），即证 (19.5)。当 $m=1$ 时，按第 4.2 节与第 16.2 节的约定 $\Omega^1{}_2 = K\,\mathrm{d} A$，即 $\Omega = \begin{pmatrix}0 & K\,\mathrm{d} A\\ -K\,\mathrm{d} A & 0\end{pmatrix}$，$\operatorname{Pf}(\frac{1}{2\pi}\Omega) = \frac{1}{2\pi}K\,\mathrm{d} A$，而 $\chi(\Sigma_g)=2-2g$，公式精准还原。 $\blacksquare$
 
 ### 19.2.2 特例二：Hirzebruch 符号差定理
 
@@ -287,8 +282,7 @@ $$
 为用椭圆算子刻画 $\sigma(M)$，在复微分形式丛 $\Omega_{\mathbb{C}}^\bullet(M)$ 上引入线性对合算子 $\tau$: 对 $p$-形式 $\alpha\in\Omega_{\mathbb{C}}^p(M)$ 规定
 
 $$
-
-  \tau(\alpha) := i^{p(p-1)+2k} * \alpha.
+\tau(\alpha) := i^{p(p-1)+2k} * \alpha. \tag{19.6}
 $$
 
 容易直接检验：在 $4k$ 维定向流形上 $*^2 = (-1)^{p(4k-p)} = (-1)^p$，而 $i^{2p(p-1)+4k} = (-1)^{p(p-1)} = 1$ 且 $* \alpha$ 次数为 $4k-p$，核验指数 $(4k-p)(4k-p-1) + p(p-1) + 4k \equiv 2p^2 \equiv 2p \pmod 4$，故 $\tau^2(\alpha) = i^{2p}(-1)^p\alpha = \alpha$。类似地，利用 $\mathrm{d}^* = -*\mathrm{d}*$ 可直接验证 $\tau\mathrm{d} = -\mathrm{d}^*\tau$ 且 $\tau\mathrm{d}^* = -\mathrm{d}\tau$，从而 $\tau$ 与 $D = \mathrm{d}+\mathrm{d}^*$ 严格反交换：$\tau D = -D\tau$。
@@ -299,8 +293,7 @@ $$
 > 对任意 $4k$ 维紧定向黎曼流形 $M$，符号差算子 $D_{\mathrm{sig}}^+$ 的解析指标等于流形符号差 $\sigma(M)$，并满足
 >
 > $$
->
->   \sigma(M) = \operatorname{ind}(D_{\mathrm{sig}}^+) = \int_M \mathrm{L}(TM).
+> \sigma(M) = \operatorname{ind}(D_{\mathrm{sig}}^+) = \int_M \mathrm{L}(TM). \tag{19.7}
 > $$
 >
 > 特别地，在 4 维与 8 维有显式公式：
@@ -326,7 +319,7 @@ $$
   = \prod_{j=1}^{2k} 2\cosh(x_j/2).
 $$
 
-代入 (定理 19.6)，注意到只需取最高 $4k$ 次分量，因 $\frac{x_j/2}{\sinh(x_j/2)}\cdot 2\cosh(x_j/2) = \frac{x_j}{\tanh(x_j/2)} = 2\,\frac{x_j/2}{\tanh(x_j/2)}$，将每个 $x_j$ 的系数作齐次 2 次伸缩后，最高 $2k$ 个因子 $2$ 恰好与 $(x_j/2)^{2k}$ 中的 $2^{-2k}$ 精确相消：
+代入 (19.4)，注意到只需取最高 $4k$ 次分量，因 $\frac{x_j/2}{\sinh(x_j/2)}\cdot 2\cosh(x_j/2) = \frac{x_j}{\tanh(x_j/2)} = 2\,\frac{x_j/2}{\tanh(x_j/2)}$，将每个 $x_j$ 的系数作齐次 2 次伸缩后，最高 $2k$ 个因子 $2$ 恰好与 $(x_j/2)^{2k}$ 中的 $2^{-2k}$ 精确相消：
 
 $$
 \left[\prod_{j=1}^{2k} \frac{x_j}{\tanh(x_j/2)}\right]_{4k}
@@ -352,9 +345,8 @@ $$
 > 设 $M$ 为复 $m$ 维紧复流形，$E\to M$ 为全纯向量丛。考虑扭转 Dolbeault 算子 $D_E^+ = \sqrt{2}(\bar{\partial}_E + \bar{\partial}_E^*): \Omega^{0,\mathrm{even}}(M,E) \to \Omega^{0,\mathrm{odd}}(M,E)$，则全纯 Euler 示性数满足
 >
 > $$
->
->   \chi(M,E) := \sum_{q=0}^m (-1)^q \dim_{\mathbb{C}} H^{0,q}_{\bar{\partial}}(M,E)
->   = \operatorname{ind}(D_E^+) = \int_M \operatorname{ch}(E)\,\operatorname{td}(T^{1,0}M).
+> \chi(M,E) := \sum_{q=0}^m (-1)^q \dim_{\mathbb{C}} H^{0,q}_{\bar{\partial}}(M,E)
+>   = \operatorname{ind}(D_E^+) = \int_M \operatorname{ch}(E)\,\operatorname{td}(T^{1,0}M). \tag{19.8}
 > $$
 >
 > 当 $m=1$（亏格 $g$ 的紧 Riemann 曲面 $C$）且 $L\to C$ 为全纯线丛时，还原经典 Riemann–Roch 公式：
@@ -363,7 +355,7 @@ $$
 > h^0(C,L) - h^1(C,L) = \deg(L) + 1 - g.
 > $$
 
-**证明.** 由复流形上的 Dolbeault–Hodge 定理（参见第 17.1 节与第 18.2 节），$\ker D_E^+ \cong \bigoplus_{q\text{ 偶}} H^{0,q}_{\bar{\partial}}(M,E)$ 且 $\ker D_E^- \cong \bigoplus_{q\text{ 奇}} H^{0,q}_{\bar{\partial}}(M,E)$，故 $\operatorname{ind}(D_E^+) = \chi(M,E)$。在拓扑侧，反全纯外代数丛 $\Lambda^{0,\bullet}T^*M$ 构成一个典范的 $\mathrm{Spin}^c$ 旋量丛：若记 $T^{1,0}M$ 的形式 Chern 根为 $x_1,\dots,x_m$，则 $K_M = \det(T^{*1,0}M)$ 的第一 Chern 类为 $-\sum_j x_j$，局部上有同构 $\Lambda^{0,\bullet}T^*M \cong \mathbb{S}\otimes K_M^{-1/2}$。于是以 $E$ 扭转对应于向 $\mathbb{S}$ 乘上虚拟丛 $K_M^{-1/2}\otimes E$，其 Chern 特征含因子 $\operatorname{ch}(K_M^{-1/2}) = \prod_{j=1}^m e^{x_j/2}$。代入 (定理 19.6) 计算乘积：
+**证明.** 由复流形上的 Dolbeault–Hodge 定理（参见第 17.1 节与第 18.2 节），$\ker D_E^+ \cong \bigoplus_{q\text{ 偶}} H^{0,q}_{\bar{\partial}}(M,E)$ 且 $\ker D_E^- \cong \bigoplus_{q\text{ 奇}} H^{0,q}_{\bar{\partial}}(M,E)$，故 $\operatorname{ind}(D_E^+) = \chi(M,E)$。在拓扑侧，反全纯外代数丛 $\Lambda^{0,\bullet}T^*M$ 构成一个典范的 $\mathrm{Spin}^c$ 旋量丛：若记 $T^{1,0}M$ 的形式 Chern 根为 $x_1,\dots,x_m$，则 $K_M = \det(T^{*1,0}M)$ 的第一 Chern 类为 $-\sum_j x_j$，局部上有同构 $\Lambda^{0,\bullet}T^*M \cong \mathbb{S}\otimes K_M^{-1/2}$。于是以 $E$ 扭转对应于向 $\mathbb{S}$ 乘上虚拟丛 $K_M^{-1/2}\otimes E$，其 Chern 特征含因子 $\operatorname{ch}(K_M^{-1/2}) = \prod_{j=1}^m e^{x_j/2}$。代入 (19.4) 计算乘积：
 
 $$
 \widehat{A}(TM)\,\operatorname{ch}(K_M^{-1/2})
@@ -378,8 +370,7 @@ $$
 对偶数维紧 Spin 流形 $M^{2m}$ 上的非扭转手征 Dirac 算子 $D^+: \Gamma(\mathbb{S}^+)\to\Gamma(\mathbb{S}^-)$，取 $E = \underline{{\mathbb{C}}}$ 立即得到
 
 $$
-
-  \operatorname{ind}(D^+) = \int_M \widehat{A}(TM) =: \widehat{A}(M) \in {\mathbb{Z}}.
+\operatorname{ind}(D^+) = \int_M \widehat{A}(TM) =: \widehat{A}(M) \in {\mathbb{Z}}. \tag{19.9}
 $$
 
 由于 $\widehat{A}(TM)$ 仅含 $4k$ 次 Pontrjagin 多项式，当 $\dim M \equiv 2 \pmod 4$ 时 $\widehat{A}(M) = 0$；当 $\dim M = 4k$ 时，$\widehat{A}(M)$ 是 Spin 流形的整值示性数（且当 $k$ 为奇数如 $4$ 维时，因旋量丛具四元数结构，$\dim_{\mathbb{C}}\ker D^\pm$ 必为偶数，故 $\widehat{A}(M^4) \in 2{\mathbb{Z}}$——这正是 Rokhlin 定理“闭 Spin $4$-流形符号差被 $16$ 整除”的指标论证明：$\sigma = \frac{1}{3}p_1 = -8(-\frac{1}{24}p_1) = -8\widehat{A}(M^4) \in 16{\mathbb{Z}}$！）。
@@ -387,15 +378,7 @@ $$
 > [!IMPORTANT] 推论 19.11（Lichnerowicz 正标量曲率障碍定理）
 > 设 $M^{4k}$ 为紧连通 Spin 流形。若 $\widehat{A}(M) \neq 0$，则 $M$ 上不存在任何标量曲率处处非负且不恒为零（特别地，处处严格为正 $\operatorname{Scal}_g > 0$）的黎曼度规 $g$。特别地，$K3$ 曲面绝不允许正标量曲率度规。
 
-**证明.** 反设 $M$ 上存在黎曼度规 $g$ 满足 $\operatorname{Scal}_g \ge 0$ 且至少在一点 $x_0\in M$ 有 $\operatorname{Scal}_g(x_0) > 0$。对任意调和旋量 $\psi \in \ker D = \ker D^+ \oplus \ker D^-$，调用第 16.3 节建立的 Lichnerowicz–Weitzenböck 公式 $D^2 = \nabla^*\nabla + \frac{1}{4}\operatorname{Scal}_g$，与 $\psi$ 作 $L^2$ 内积并分部积分得
-
-$$
-0 = \|D\psi\|_{L^2}^2
-  = \int_M |\nabla\psi|^2\,\mathrm{d}\operatorname{Vol}_g
-  + \frac{1}{4}\int_M \operatorname{Scal}_g\,|\psi|^2\,\mathrm{d}\operatorname{Vol}_g.
-$$
-
-两项被积函数皆非负，故必有 $\nabla\psi \equiv 0$ 且 $\operatorname{Scal}_g|\psi|^2 \equiv 0$。由 $\operatorname{Scal}_g(x_0)>0$ 得 $\psi(x_0)=0$；再由 $\psi$ 沿任意曲线平行移动不变（$\nabla\psi=0$）且 $M$ 连通，推出 $\psi \equiv 0$。因此 $\ker D^+ = \ker D^- = 0$，从而 $\widehat{A}(M) = \operatorname{ind}(D^+) = 0$，矛盾！
+**证明.** 反设 $M$ 上存在黎曼度规 $g$ 满足 $\operatorname{Scal}_g \ge 0$ 且不恒为零。直接调用第 16 章的 Lichnerowicz 消失定理（推论 16.17），立得 $\ker D^+ = \ker D^- = 0$。结合指标公式 (19.9)，推出 $\widehat{A}(M) = \operatorname{ind}(D^+) = 0$，与假设矛盾！
 
 对 $K3$ 曲面（可实现为 ${\mathbb{CP}}^3$ 中光滑 4 次超曲面 $X_4$），由伴随公式 $T{\mathbb{CP}}^3|_{X_4} \cong TX_4 \oplus {\mathcal{O}}(4)|_{X_4}$ 得全 Chern 类
 
@@ -411,9 +394,9 @@ $$
 
 故 $K3$ 曲面不允许任何正标量曲率度规。 $\blacksquare$
 
-表推论 19.11 系统汇总了上述四大经典几何定理在 Atiyah–Singer 指标框架下的统一对应。
+表 19.1 系统汇总了上述四大经典几何定理在 Atiyah–Singer 指标框架下的统一对应。
 
-**表：四大经典几何定理的 Atiyah–Singer 指标统一对照**
+**表 19.1：四大经典几何定理的 Atiyah–Singer 指标统一对照**
 
 | 经典定理 | 算子 $D^+$ | 解析指标 | 拓扑指标积分 |
 | --- | --- | --- | --- |
@@ -447,7 +430,7 @@ D = \begin{pmatrix} 0 & D^- \\ D^+ & 0 \end{pmatrix},
   \quad D^2 = \begin{pmatrix} D^- D^+ & 0 \\ 0 & D^+ D^- \end{pmatrix}.
 $$
 
-记 $\Delta^+ := D^- D^+$、$\Delta^- := D^+ D^-$，二者皆为二阶非负自伴椭圆算子。由紧流形上椭圆算子谱定理（参见第 17.1 节与卷二·第 16 章），$L^2(E^\pm)$ 有由光滑特征截面构成的标准正交基，对应离散特征值 $0 \le \lambda_0^\pm \le \lambda_1^\pm \le \cdots \to +\infty$，且满足 Weyl 计数渐近 $N(\Lambda) := \#\{\lambda_j \le \Lambda\} = O(\Lambda^{n/2})$。因此对任意 $t>0$，热半群 $e^{-t D^2}$ 皆为迹类算子（级数 $\sum_j e^{-t\lambda_j}$ 绝对收敛），且具有光滑积分核（热核）$k_t(x,y) \in \operatorname{Hom}(E_y, E_x)$，满足
+记 $\Delta^+ := D^- D^+$、$\Delta^- := D^+ D^-$，二者皆为二阶非负自伴椭圆算子。由紧流形上椭圆算子谱定理（参见第 17.1 节与卷二·第 12、16 章），$L^2(E^\pm)$ 有由光滑特征截面构成的标准正交基，对应离散特征值 $0 \le \lambda_0^\pm \le \lambda_1^\pm \le \cdots \to +\infty$，且满足 Weyl 计数渐近 $N(\Lambda) := \#\{\lambda_j \le \Lambda\} = O(\Lambda^{n/2})$。因此对任意 $t>0$，热半群 $e^{-t D^2}$ 皆为迹类算子（级数 $\sum_j e^{-t\lambda_j}$ 绝对收敛），且具有光滑积分核（热核）$k_t(x,y) \in \operatorname{Hom}(E_y, E_x)$，满足
 
 $$
 \bigl(e^{-t D^2} u\bigr)(x) = \int_M k_t(x,y)\,u(y)\,\mathrm{d}\operatorname{Vol}_g(y),
@@ -458,9 +441,8 @@ $$
 > 对任意 $t > 0$，热算子 $e^{-t D^2}$ 的超迹与时间 $t$ 无关，且恒等于 $D^+$ 的解析指标：
 >
 > $$
->
->   \operatorname{ind}(D^+) = \operatorname{str}\bigl(e^{-t D^2}\bigr)
->   = \operatorname{tr}\bigl(e^{-t D^- D^+}\bigr) - \operatorname{tr}\bigl(e^{-t D^+ D^-}\bigr).
+> \operatorname{ind}(D^+) = \operatorname{str}\bigl(e^{-t D^2}\bigr)
+>   = \operatorname{tr}\bigl(e^{-t D^- D^+}\bigr) - \operatorname{tr}\bigl(e^{-t D^+ D^-}\bigr). \tag{19.10}
 > $$
 
 **证明.** 对每个非负实数 $\lambda \ge 0$，记 $E_\lambda^\pm := \ker(\Delta^\pm - \lambda\,\mathrm{id}) \subset \Gamma(E^\pm)$ 为对应的有限维特征空间。首先注意到
@@ -479,8 +461,7 @@ $$
 对任意 $u \in E_\lambda^+$ 有 $(S_\lambda \circ T_\lambda)u = \lambda^{-1} D^- D^+ u = \lambda^{-1}(\lambda u) = u$，对任意 $v\in E_\lambda^-$ 同样有 $(T_\lambda \circ S_\lambda)v = \lambda^{-1} D^+ D^- v = v$。因此 $T_\lambda: E_\lambda^+ \xrightarrow{\sim} E_\lambda^-$ 为线性（实际上是酉）同构，从而对一切 $\lambda > 0$ 严格成立
 
 $$
-
-  \dim E_\lambda^+ = \dim E_\lambda^-.
+\dim E_\lambda^+ = \dim E_\lambda^-. \tag{19.11}
 $$
 
 又由 $\Delta^\pm$ 的特征空间分解及热迹级数的绝对收敛性（由 Weyl 定律 $N(\Lambda) = O(\Lambda^{n/2})$ 保证），对任意 $t > 0$ 可将两项绝对收敛级数按特征值 $\lambda$ 合并：
@@ -495,7 +476,7 @@ $$
 \end{aligned}
 $$
 
-由 (定理 19.13) 知所有 $\lambda > 0$ 项逐项抵消。最后，因 $\langle D^- D^+ u, u\rangle_{L^2} = \|D^+ u\|_{L^2}^2$，故 $E_0^+ = \ker(D^- D^+) = \ker D^+$，同理 $E_0^- = \ker D^-$，遂得
+由 (19.11) 知所有 $\lambda > 0$ 项逐项抵消。最后，因 $\langle D^- D^+ u, u\rangle_{L^2} = \|D^+ u\|_{L^2}^2$，故 $E_0^+ = \ker(D^- D^+) = \ker D^+$，同理 $E_0^- = \ker D^-$，遂得
 
 $$
 \operatorname{str}\bigl(e^{-t D^2}\bigr) = \dim\ker D^+ - \dim\ker D^- = \operatorname{ind}(D^+),
@@ -518,11 +499,10 @@ $$
 由紧流形上二阶广义 Laplacian $D^2$ 的热核渐近理论（Minakshisundaram–Pleijel 参数核展开，其欧氏原型为卷二·第 16.3 节的 Gauss 热核），当 $t\to 0^+$ 时，对角热核 $k_t(x,x)\in\operatorname{End}(E_x)$ 具有一致渐近展开
 
 $$
-
-  k_t(x,x) \sim (4\pi t)^{-n/2} \sum_{j=0}^{\infty} a_j(x)\,t^j,
+k_t(x,x) \sim (4\pi t)^{-n/2} \sum_{j=0}^{\infty} a_j(x)\,t^j, \tag{19.12}
 $$
 
-其中系数 $a_j(x) \in \operatorname{End}(E_x)$ 完全由 $x$ 点处度规、联络与曲率张量的有限阶协变导数通过普适代数多项式决定（例如标量 Laplacian 有 $a_0=1$、$a_1=\frac{1}{6}\operatorname{Scal}$）。对 (第 19.3.2 节) 取超迹并在 $M$ 上积分，结合 McKean–Singer 公式 (定理 19.13) 得到
+其中系数 $a_j(x) \in \operatorname{End}(E_x)$ 完全由 $x$ 点处度规、联络与曲率张量的有限阶协变导数通过普适代数多项式决定（例如标量 Laplacian 有 $a_0=1$、$a_1=\frac{1}{6}\operatorname{Scal}$）。对 (19.12) 取超迹并在 $M$ 上积分，结合 McKean–Singer 公式 (19.10) 得到
 
 $$
 \operatorname{ind}(D^+) \sim (4\pi)^{-n/2} \sum_{j=0}^\infty t^{j - n/2}
@@ -717,7 +697,7 @@ for k in [0, 2]:
 ## 本章习题
 
 1. **19.1** **[基础]**  设 $P\in\mathrm{PDO}^{(m)}(F,G)$、$Q\in\mathrm{PDO}^{(k)}(E,F)$。利用 $\operatorname{ad}(f)(P\circ Q) = (\operatorname{ad}(f)P)\circ Q + P\circ(\operatorname{ad}(f)Q)$ 直接验证局部坐标下 $S^1 = {\mathbb{R}}/2\pi{\mathbb{Z}}$ 上二阶算子 $L = -\partial_\theta^2 + a(\theta)\partial_\theta + b(\theta)$（$a,b\in C^\infty(S^1,{\mathbb{C}})$）的主符号 $\sigma_2(L)(\xi)$ 及其 $L^2$ 形式伴随 $L^*$，并说明为何 $\operatorname{ind}(L)=0$。
-2. **19.2** **[基础]**  在 $4$ 维紧定向黎曼流形 $M^4$ 上直接检验公式 (第 19.2.2 节) 定义的对合 $\tau = i^{p(p-1)+2}*$ 满足 $\tau^2 = \mathrm{id}$ 且 $\tau(\mathrm{d}+\mathrm{d}^*) = -(\mathrm{d}+\mathrm{d}^*)\tau$。进而利用 Hirzebruch 符号差定理求 $\sigma(S^2\times S^2)$、$\sigma(\overline{{\mathbb{CP}}^2})$（定向反转的 ${\mathbb{CP}}^2$）以及连通和 $\sigma({\mathbb{CP}}^2 \# \overline{{\mathbb{CP}}^2})$。
+2. **19.2** **[基础]**  在 $4$ 维紧定向黎曼流形 $M^4$ 上直接检验公式 (19.6) 定义的对合 $\tau = i^{p(p-1)+2}*$ 满足 $\tau^2 = \mathrm{id}$ 且 $\tau(\mathrm{d}+\mathrm{d}^*) = -(\mathrm{d}+\mathrm{d}^*)\tau$。进而利用 Hirzebruch 符号差定理求 $\sigma(S^2\times S^2)$、$\sigma(\overline{{\mathbb{CP}}^2})$（定向反转的 ${\mathbb{CP}}^2$）以及连通和 $\sigma({\mathbb{CP}}^2 \# \overline{{\mathbb{CP}}^2})$。
 3. **19.3** **[进阶]**  由 Euler 短正合列导出 ${\mathbb{CP}}^n$ 的总 Pontrjagin 类 $p(T{\mathbb{CP}}^n) = (1+h^2)^{n+1}$。利用 $L_2 = \frac{1}{45}(7p_2 - p_1^2)$ 显式计算 $\sigma({\mathbb{CP}}^4)$ 与 $\sigma({\mathbb{CP}}^2\times{\mathbb{CP}}^2)$，并验证符号差的乘性 $\sigma({\mathbb{CP}}^2\times{\mathbb{CP}}^2) = \sigma({\mathbb{CP}}^2)^2$。
 4. **19.4** **[进阶]**  在复射影平面 ${\mathbb{CP}}^2$ 上，由 $c(T{\mathbb{CP}}^2)=(1+h)^3$ 计算 Todd 类 $\operatorname{td}(T{\mathbb{CP}}^2)$，再应用 Hirzebruch–Riemann–Roch 定理计算全纯线丛 ${\mathcal{O}}(d)$（$d\in{\mathbb{Z}}$）的全纯 Euler 示性数 $\chi({\mathbb{CP}}^2,{\mathcal{O}}(d))$，并与 $d\ge 0$ 时三元 $d$ 次齐次多项式空间维数以及 $d\le -3$ 时的 Serre 对偶 $H^2({\mathbb{CP}}^2,{\mathcal{O}}(d)) \cong H^0({\mathbb{CP}}^2,{\mathcal{O}}(-3-d))^*$ 进行核对。
 5. **19.5** **[挑战]**  考虑 ${\mathbb{CP}}^3$ 中由齐次 $d$ 次多项式定义的光滑复曲面 $X_d \subset {\mathbb{CP}}^3$（其法丛为 ${\mathcal{O}}(d)|_{X_d}$，且 $\int_{X_d} h^2 = d$）。(a) 求 $X_d$ 的第一、第二 Chern 类 $c_1(TX_d)$、$c_2(TX_d)$ 以及第一 Pontrjagin 数 $\int_{X_d} p_1(TX_d)$；(b) 判定哪些正整数 $d$ 使 $X_d$ 为 Spin 流形，并对这些 $d$ 计算 $\widehat{A}(X_d)$ 与 $\sigma(X_d)$；(c) 利用推论 19.11 证明：对一切偶数 $d \ge 4$，光滑超曲面 $X_d$ 均不允许正标量曲率黎曼度规。

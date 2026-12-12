@@ -18,9 +18,9 @@
 
 量子力学在有限维复 Hilbert 空间上公理化地统一了态演化、复合系统、开放噪声信道与测量统计。
 
-\begin{definition}[量子比特、密度矩阵、约化态与 Kraus 信道]\label{def:ch16-states}\idxtarget{idx:ch16-quantum}\idxtarget{idx:ch16-pure-state}\idxtarget{idx:ch16-mixed-state}\idxtarget{idx:ch16-reduced-state}\idxtarget{idx:ch16-quantum-channel}
+\begin{definition}[量子比特、密度矩阵、约化态与 Kraus 信道]\label{def:ch16-states}\idxtarget{idx:ch16-pure-state}\idxtarget{idx:ch16-mixed-state}\idxtarget{idx:ch16-reduced-state}\idxtarget{idx:ch16-quantum-channel}
 \begin{enumerate}
-  \item \textbf{纯态与量子比特}：单个量子比特的\term{纯态}是 $\C^2$ 中的单位向量 $\ket{\psi}=\alpha\ket{0}+\beta\ket{1}$（$|\alpha|^2+|\beta|^2=1$，相差全局相位 $e^{i\phi}$ 的向量等价）；$n$ 量子比特复合系统由张量积空间 $\mathcal{H}=(\C^2)^{\otimes n}\cong\C^{2^n}$ 承载，封闭演化由酉算子 $U$（$U^\dagger U=I$）给出。
+  \item \textbf{纯态与量子比特}：单个量子比特的\term{纯态}是 $\C^2$ 中的单位向量 $\ket{\psi}=\alpha\ket{0}+\beta\ket{1}$（$|\alpha|^2+|\beta|^2=1$，相差全局相位 $e^{i\phi}$ 的向量等价）；$n$ 量子比特复合系统由张量积空间 $\mathcal{H}=(\C^2)^{\otimes n}\cong\C^{2^n}$ 承载，封闭演化由酉算子 $U$（$U^\dagger U=I$）给出。（注：本章采用物理 Dirac bra-ket 约定，复内积 $\braket{\phi}{\psi}$ 对第一变元共轭线性、对第二变元线性，与卷二·第~12 章 Hilbert 空间约定一致，而与第~5 章第二变元共轭线性约定互换槽位。）
   \item \textbf{密度矩阵与混态}：一般量子态（\term{混态}）由 $\mathcal{H}$ 上半正定、迹为 $1$ 的 Hermitian 算子 $\rho$（$\rho\succeq 0,\ \Tr(\rho)=1$）描述。若系综以概率 $p_k$ 处于纯态 $\ket{\psi_k}$，则 $\rho=\sum_k p_k\ket{\psi_k}\bra{\psi_k}$。$\rho$ 为纯态当且仅当 $\Tr(\rho^2)=1$（等价于 $\mathrm{rank}(\rho)=1$）。
   \item \textbf{测量与偏迹}：广义测量（POVM）由满足 $\sum_k M_k^\dagger M_k=I$ 的算子族 $\{M_k\}$ 定义，结果 $k$ 的概率为 $p_k=\Tr(M_k\rho M_k^\dagger)$（投影测量满足 $P_k^2=P_k=P_k^\dagger$，$p_k=\Tr(\rho P_k)$）。对二分系统 $\mathcal{H}_A\otimes\mathcal{H}_B$ 上的联合态 $\rho_{AB}$，子系统 $A$ 的\term{约化态}定义为\term{偏迹} $\rho_A:=\Tr_B(\rho_{AB})$，其唯一确定一切局域可观测量期望 $\Tr((O_A\otimes I_B)\rho_{AB})=\Tr(O_A\rho_A)$。
   \item \textbf{量子信道（CPTP 映射）}：开放量子系统的物理演化由完全正定保迹映射 $\mathcal{E}$ 描述，等价于存在\term{Kraus 表示}
@@ -183,7 +183,7 @@
 
 不同于 Shor 算法依赖群周期结构，Grover 算法针对完全无结构的布尔搜索实现了普适平方根加速。
 
-\begin{theorem}[Grover 振幅放大旋转定理]\label{thm:ch16-grover}\idxtarget{idx:ch16-grover-search}
+\begin{theorem}[Grover 振幅放大旋转定理]\label{thm:ch16-grover}\idxtarget{idx:ch16-grover-search}\idxtarget{idx:ch16-quantum}
 设 $f:\{0,\dots,N-1\}\to\{0,1\}$ 恰有 $M$ 个标记目标（$1\le M<N$），相位预言机定义为 $O_f\ket{x}:=(-1)^{f(x)}\ket{x}$。令均匀叠加态 $\ket{s}:=\frac{1}{\sqrt{N}}\sum_{x=0}^{N-1}\ket{x}$，\term{扩散算子} $D:=2\ket{s}\bra{s}-I$，记角度 $\theta:=\arcsin\sqrt{M/N}\in(0,\pi/2)$。从 $\ket{s}$ 出发重复施加 $k$ 次 Grover 迭代 $G:=D O_f$ 后，测量命中目标的概率精确为
 \begin{equation}\label{eq:ch16-grover}
   p_k = \sin^2\bigl((2k+1)\theta\bigr).
@@ -375,7 +375,7 @@ $n$ 量子比特\term{Pauli 群} $\mathcal{P}_n$ 由所有形如 $i^c P_1\otimes
     g_1^Z &= Z_1 Z_3 Z_5 Z_7, & g_2^Z &= Z_2 Z_3 Z_6 Z_7, & g_3^Z &= Z_4 Z_5 Z_6 Z_7.
   \end{align*}
   由于 $H$ 满足自正交条件 $HH^\top=0\pmod 2$（同行重合 $4$ 位、异行重合 $2$ 位），任意 $g_a^X$ 与 $g_b^Z$ 均对易，编码 $k=7-6=1$ 个逻辑比特（逻辑算子 $\overline{X}=X^{\otimes 7},\ \overline{Z}=Z^{\otimes 7}$ 亦等价于权 $3$ 算子 $X_1 X_2 X_3, Z_1 Z_2 Z_3$，故码距 $d=3$）。单个比特翻转 $X_j$ 在三项 $Z$-稳定子中读出的症状恰是编号 $j$ 的二进制表示；单个相位翻转 $Z_j$ 在三项 $X$-稳定子中读出 $j$；而 $Y_j=i X_j Z_j$ 在两组症状中同时读出 $j$！全部 $1+21=22$ 种无错与单比特 Pauli 误差症状两两互异，可完美纠正任意单比特错误。
-  \item \textbf{环面码与平面表面码}：在 $L\times L$ 环面方格网的 $2L^2$ 条边上放置物理量子比特，对每个顶点 $v$ 定义星形稳定子 $A_v:=\prod_{e\ni v} X_e$（权 $4$），对每个面 $p$ 定义面片稳定子 $B_p:=\prod_{e\in\partial p} Z_e$（权 $4$）。任意星形与面片共享 $0$ 条或 $2$ 条边，故全体稳定子两两对易且\emph{严格几何局域}。恒等约束 $\prod_v A_v = \prod_p B_p = I$ 使独立生成元数为 $r=2L^2-2$，编码 $k=2$ 个逻辑比特；逻辑算子对应环面两条非平凡同调圈（卷四·第~16 章），最小权即码距 $d=L$，构成参数 $[[2L^2, 2, L]]$ 的拓扑稳定子码（剪开边界即得平面 $[[L^2+(L-1)^2, 1, L]]$ 表面码）。
+  \item \textbf{环面码与平面表面码}：在 $L\times L$ 环面方格网的 $2L^2$ 条边上放置物理量子比特，对每个顶点 $v$ 定义星形稳定子 $A_v:=\prod_{e\ni v} X_e$（权 $4$），对每个面 $p$ 定义面片稳定子 $B_p:=\prod_{e\in\partial p} Z_e$（权 $4$）。任意星形与面片共享 $0$ 条或 $2$ 条边，故全体稳定子两两对易且\emph{严格几何局域}。恒等约束 $\prod_v A_v = \prod_p B_p = I$ 使独立生成元数为 $r=2L^2-2$，编码 $k=2$ 个逻辑比特；逻辑算子对应环面两条非平凡同调圈（卷四·第~10 章），最小权即码距 $d=L$，构成参数 $[[2L^2, 2, L]]$ 的拓扑稳定子码（剪开边界即得平面 $[[L^2+(L-1)^2, 1, L]]$ 表面码）。
 \end{enumerate}
 \end{example}
 
@@ -411,7 +411,7 @@ print(f"Bell entropy: S(AB)={s_ab:.1f} S(A)={s_a:.1f} bit")
 
 # 1. QFT 门分解 + 相位估计分解 N=15 (a=7, 真阶 r=4)
 def apply_inv_qft_on_top(psi, m, w_bits):
-    # 在高 m 比特辅助寄存器上执行逆 QFT 线路(命题 16.6)
+    # 在高 m 比特辅助寄存器上执行逆 QFT 线路(命题 16.7)
     st = psi.reshape([2] * (m + w_bits))
     for i in range(m // 2):
         st = np.swapaxes(st, i, m - 1 - i)
@@ -543,7 +543,7 @@ Steane [[7,1,3]]: 21 Paulis min_fid=1.000000
 
 \begin{masterbox}[多维视角与跨卷贯通：张量积、同调与复杂度版图]
 \begin{enumerate}
-  \item \textbf{与范畴、代数、拓扑的跨卷共鸣}：量子复合系统与偏迹是卷一·第~12 章张量积与对偶的物理化身；QFT 的 $O(m^2)$ 线路分解与第~17 章的经典快速 Fourier 变换（FFT/NTT）同源；Steane 码根植于第~18 章的对偶经典线性编码，而环面码与表面码则把卷四·第~16 章的 $\Z_2$-同调群与非平凡闭圈直接转化为容错量子存储器。
+  \item \textbf{与范畴、代数、拓扑的跨卷共鸣}：量子复合系统与偏迹是卷一·第~12 章张量积与对偶的物理化身；QFT 的 $O(m^2)$ 线路分解与第~17 章的经典快速 Fourier 变换（FFT/NTT）同源；Steane 码根植于第~18 章的对偶经典线性编码，而环面码与表面码则把卷四·第~10 章的 $\Z_2$-同调群与非平凡闭圈直接转化为容错量子存储器。
   \item \textbf{与经典复杂度类的边界关系}：本章确立了 $\cBPP\subseteq\cBQP\subseteq\cP^{\sharpP}\subseteq\cPSPACE$ 的宏观坐标，将第~14 章的积和式计数与第~15 章的概率交互验证纳入同一张计算能力光谱；而 Shor 算法对大整数分解与离散对数的多项式攻破，直接催生了第~20 章的抗量子格密码体系。
 \end{enumerate}
 \end{masterbox}

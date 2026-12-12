@@ -19,19 +19,17 @@
 > 1. **确定性梯度下降（GD）**：取 $x_{t+1}=x_t-\eta\nabla f(x_t)$（$0<\eta\le 1/L$），对一切 $T\ge 1$ 成立
 >
 > $$
->
->     \min_{0\le t<T}\|\nabla f(x_t)\|_2^2
+> \min_{0\le t<T}\|\nabla f(x_t)\|_2^2
 >     \le \frac{1}{T}\sum_{t=0}^{T-1}\|\nabla f(x_t)\|_2^2
->     \le \frac{2\bigl(f(x_0) - f^*\bigr)}{\eta T}.
+>     \le \frac{2\bigl(f(x_0) - f^*\bigr)}{\eta T}. \tag{13.1}
 > $$
 >
 >   取 $\eta=1/L$，达 $\|\nabla f(x)\|_2\le\varepsilon$ 需 $O(L(f(x_0)-f^*)/\varepsilon^2)$ 步。
 > 2. **随机梯度下降（SGD）**：设随机预言机 $g_t$ 满足条件无偏 $\mathbb{E}[g_t\mid\mathcal{F}_t]=\nabla f(x_t)$ 与有界方差 $\mathbb{E}[\|g_t-\nabla f(x_t)\|_2^2\mid\mathcal{F}_t]\le\sigma^2$。取 $x_{t+1}=x_t-\eta g_t$（$0<\eta\le 1/L$）并从 $\{0,\dots,T-1\}$ 均匀抽样指标 $\tau$，则
 >
 > $$
->
->     \mathbb{E}\|\nabla f(x_\tau)\|_2^2
->     \le \frac{2\bigl(f(x_0) - f^*\bigr)}{\eta T} + L\eta\sigma^2.
+> \mathbb{E}\|\nabla f(x_\tau)\|_2^2
+>     \le \frac{2\bigl(f(x_0) - f^*\bigr)}{\eta T} + L\eta\sigma^2. \tag{13.2}
 > $$
 >
 >   取 $\eta = \min\bigl(\frac{1}{L}, \sqrt{\frac{2(f(x_0)-f^*)}{L\sigma^2 T}}\bigr)$，得最优随机驻点率 $\mathbb{E}\|\nabla f(x_\tau)\|_2^2 = O\bigl(\frac{L\Delta_0}{T} + \frac{\sigma\sqrt{L\Delta_0}}{\sqrt{T}}\bigr)$（其中 $\Delta_0:=f(x_0)-f^*$）。
@@ -43,7 +41,7 @@ f(x_{t+1}) \le f(x_t) - \left(\eta - \frac{L\eta^2}{2}\right)\|\nabla f(x_t)\|_2
   \le f(x_t) - \frac{\eta}{2}\|\nabla f(x_t)\|_2^2.
 $$
 
-移项并对 $t=0,\dots,T-1$ 求和，裂项相消得 $\frac{\eta}{2}\sum_{t=0}^{T-1}\|\nabla f(x_t)\|_2^2 \le f(x_0)-f(x_T)\le f(x_0)-f^*$，同除以 $\frac{\eta T}{2}$ 即证 (定理 13.1)。
+移项并对 $t=0,\dots,T-1$ 求和，裂项相消得 $\frac{\eta}{2}\sum_{t=0}^{T-1}\|\nabla f(x_t)\|_2^2 \le f(x_0)-f(x_T)\le f(x_0)-f^*$，同除以 $\frac{\eta T}{2}$ 即证 (13.1)。
 
 (2) 对 $x_{t+1}=x_t-\eta g_t$ 应用下降引理并对 $\mathcal{F}_t$ 取条件期望，利用方差分解 $\mathbb{E}[\|g_t\|_2^2\mid\mathcal{F}_t] = \|\nabla f(x_t)\|_2^2 + \mathbb{E}[\|g_t-\nabla f(x_t)\|_2^2\mid\mathcal{F}_t] \le \|\nabla f(x_t)\|_2^2 + \sigma^2$：
 
@@ -53,7 +51,7 @@ $$
   \le f(x_t) - \frac{\eta}{2}\|\nabla f(x_t)\|_2^2 + \frac{L\eta^2\sigma^2}{2}.
 $$
 
-取全期望、对 $t=0,\dots,T-1$ 累加并除以 $\frac{\eta T}{2}$，即证 (定理 13.1)。 $\blacksquare$
+取全期望、对 $t=0,\dots,T-1$ 累加并除以 $\frac{\eta T}{2}$，即证 (13.2)。 $\blacksquare$
 
 令人惊喜的是，第 12 章中导出线性收敛的关键桥梁并非强凸性本身，而是更弱且允许显著非凸性的梯度支配条件。
 
@@ -61,8 +59,7 @@ $$
 > 设可微函数 $f:{\mathbb{R}}^d\to{\mathbb{R}}$ 下有界（$f^*=\inf f$）。若存在常数 $\mu>0$ 使对一切 $x\in{\mathbb{R}}^d$ 均有
 >
 > $$
->
->   \frac{1}{2}\|\nabla f(x)\|_2^2 \ge \mu\bigl(f(x) - f^*\bigr),
+> \frac{1}{2}\|\nabla f(x)\|_2^2 \ge \mu\bigl(f(x) - f^*\bigr), \tag{13.3}
 > $$
 >
 > 称 $f$ 满足**$\mu$-PL 条件**。显然所有满足 PL 条件的函数中，任何驻点（$\nabla f(x)=0$）必为全局极小点，但极小点集合不必唯一也不必凸（例如一维非凸函数 $f(t)=t^2+3\sin^2 t$，或过参数化非线性最小二乘 $\frac{1}{2}\|\Phi(x)-y\|_2^2$ 当 Jacobian 满足 $\lambda_{\min}(D\Phi(x)D\Phi(x)^T)\ge\mu$ 时均满足 PL 条件）。
@@ -74,13 +71,13 @@ $$
 > f(x_t) - f^* \le \left(1 - \frac{\mu}{L}\right)^t \bigl(f(x_0) - f^*\bigr).
 > $$
 
-**证明.** 将下降引理 $f(x_{t+1}) \le f(x_t) - \frac{1}{2L}\|\nabla f(x_t)\|_2^2$ 与 PL 不等式 (定义 13.2) 直接联立，得 $f(x_{t+1})-f^* \le f(x_t)-f^* - \frac{\mu}{L}(f(x_t)-f^*) = \bigl(1-\frac{\mu}{L}\bigr)(f(x_t)-f^*)$，递推即证。 $\blacksquare$
+**证明.** 将下降引理 $f(x_{t+1}) \le f(x_t) - \frac{1}{2L}\|\nabla f(x_t)\|_2^2$ 与 PL 不等式 (13.3) 直接联立，得 $f(x_{t+1})-f^* \le f(x_t)-f^* - \frac{\mu}{L}(f(x_t)-f^*) = \bigl(1-\frac{\mu}{L}\bigr)(f(x_t)-f^*)$，递推即证。 $\blacksquare$
 
 #### 例 13.4（非凸 PL 函数与过参数化非线性最小二乘）
 
 PL 条件无需全局凸性甚至允许存在连续的非孤立极小点流形：
 
-1. 一维函数 $f(t)=t^2+3\sin^2 t$ 在 $t=\frac{\pi}{2}+k\pi$ 处二阶导数 $f''(t)=2+6\cos(2t)=-4<0$，严格非凸，但对一切 $t\in{\mathbb{R}}$ 均有 $\frac{1}{2}(f'(t))^2\ge\frac{1}{12}f(t)$（习题13.2），梯度下降从任意初值出发均以全局线性速率收敛至 $t^*=0$。
+1. 一维函数 $f(t)=t^2+3\sin^2 t$ 在 $t=\frac{\pi}{2}+k\pi$ 处二阶导数 $f''(t)=2+6\cos(2t)=-4<0$，严格非凸，但对一切 $t\in{\mathbb{R}}$ 均有 $\frac{1}{2}(f'(t))^2\ge\frac{1}{12}f(t)$（习题 13.2），梯度下降从任意初值出发均以全局线性速率收敛至 $t^*=0$。
 2. 在过参数化非线性回归 $f(x)=\frac{1}{2}\|\Phi(x)-y\|_2^2$（参数维数 $d\ge n$，映射 $\Phi:{\mathbb{R}}^d\to{\mathbb{R}}^n$ 可微）中，若 Jacobian 在可行区域一致满行秩且满足 $\lambda_{\min}(D\Phi(x)D\Phi(x)^T)\ge\mu>0$，则直接计算梯度范数得
 
 $$
@@ -98,18 +95,16 @@ $$
 > 设有限和目标 $f(x)=\frac{1}{m}\sum_{i=1}^m f_i(x)$ 中每个分量 $f_i$ 凸且 $L$-光滑，整体 $f$ 为 $\mu$-强凸（条件数 $\kappa=L/\mu$，唯一极小点 $x^*$）。**SVRG 算法**按轮（epoch）$s=0,1,\dots$ 运行：每轮开始计算一次全梯度 $\nabla f(\tilde{x}^{(s)})$，置 $x_0=\tilde{x}^{(s)}$，随后执行 $K$ 步内循环——独立均匀抽取 $i_t\in\{1,\dots,m\}$，构造方差缩减梯度
 >
 > $$
->
->   v_t := \nabla f_{i_t}(x_t) - \nabla f_{i_t}(\tilde{x}^{(s)}) + \nabla f(\tilde{x}^{(s)}),
+> v_t := \nabla f_{i_t}(x_t) - \nabla f_{i_t}(\tilde{x}^{(s)}) + \nabla f(\tilde{x}^{(s)}),
 >   \qquad
->   x_{t+1} = x_t - \eta v_t,
+>   x_{t+1} = x_t - \eta v_t, \tag{13.4}
 > $$
 >
 > 轮末取平均 $\tilde{x}^{(s+1)} := \frac{1}{K}\sum_{t=0}^{K-1} x_t$。取 $\eta = \frac{1}{10L}$ 与 $K = 20\kappa$，则每轮严格几何收缩
 >
 > $$
->
->   \mathbb{E}\bigl[f(\tilde{x}^{(s+1)}) - f^*\bigr]
->   \le \frac{7}{8}\bigl(f(\tilde{x}^{(s)}) - f^*\bigr).
+> \mathbb{E}\bigl[f(\tilde{x}^{(s+1)}) - f^*\bigr]
+>   \le \frac{7}{8}\bigl(f(\tilde{x}^{(s)}) - f^*\bigr). \tag{13.5}
 > $$
 >
 > 总分量梯度求值次数仅为 $O\bigl((m + \kappa)\log(1/\varepsilon)\bigr)$，将样本量 $m$ 与条件数 $\kappa$ 从全梯度下降的乘积 $O(m\kappa\log(1/\varepsilon))$ 解耦为相加！
@@ -159,9 +154,8 @@ $$
 > 设 $f:{\mathbb{R}}^d\to{\mathbb{R}}$ 具有 $L$-Lipschitz 梯度与 $\rho$-Lipschitz Hessian，$x_s$ 为 $\gamma$-严格鞍点（$\nabla f(x_s)=0$，$\lambda_{\min}(\nabla^2 f(x_s))=-\gamma<0$，单位特征向量 $e_1$）。考虑两条从 $x_s$ 邻域出发的梯度下降轨迹 $x_t, x_t'$（步长 $\eta\le 1/L$），初值仅沿负曲率方向相差 $x_0' - x_0 = r_0 e_1$（$r_0>0$）。若两轨迹在 $T$ 步内均留在球 $B(x_s, R)$ 中（其中 $R := \frac{\gamma}{4\rho}$），则其差向量 $w_t := x_t' - x_t$ 满足指数分离下界
 >
 > $$
->
->   \|w_t\|_2 \ge \frac{1}{2}\left(1 + \frac{\eta\gamma}{2}\right)^t r_0,
->   \qquad \forall t\le T.
+> \|w_t\|_2 \ge \frac{1}{2}\left(1 + \frac{\eta\gamma}{2}\right)^t r_0,
+>   \qquad \forall t\le T. \tag{13.6}
 > $$
 >
 > 由此推出至少有一条轨迹必在 $T_s = O\!\left(\frac{1}{\eta\gamma}\log\frac{\gamma}{\rho r_0}\right)$ 步内逃出 $B(x_s, R)$；因而在球 $B(x_s, r)$ 内被困于鞍点附近的“滞留区域”沿 $e_1$ 方向的切片厚度至多为 $O(r_0)$，取 $r_0 = \delta_{\mathrm{fail}}\, r/\sqrt{d}$ 即可保证单次均匀球扰动以至少 $1-\delta_{\mathrm{fail}}$ 的概率在 $\widetilde{O}(1/(\eta\gamma))$ 步内成功逃逸。
@@ -201,9 +195,8 @@ $$
 > 3. **Korpelevich 外梯度法（EG）**：先试探预测一步中点 $w_k$，再用中点处的向量场从原点 $z_k$ 修正更新：
 >
 > $$
->
->     w_k = z_k - \eta F(z_k),\qquad
->     z_{k+1} = z_k - \eta F(w_k).
+> w_k = z_k - \eta F(z_k),\qquad
+>     z_{k+1} = z_k - \eta F(w_k). \tag{13.7}
 > $$
 
 外梯度法本质上是用中点显式二阶 Runge–Kutta 步逼近隐式近端点法（第 7 章），在旋转向量场上精确注入了向心阻尼。
@@ -212,13 +205,12 @@ $$
 > 1. **单位双线性博弈** $f(x,y)=x y$（$F(z)=Jz$，其中 $J=\begin{pmatrix}0 & 1\\ -1 & 0\end{pmatrix}$ 满足 $J^2=-I$）：对任意步长 $\eta>0$，
 >
 > - Sim-GDA 满足 $\|z_{k+1}\|_2^2 = (1 + \eta^2)\|z_k\|_2^2$，对*一切* $\eta>0$ 均呈指数螺线发散；
-> - 外梯度法 (定义 13.9) 满足 $\|z_{k+1}\|_2^2 = (1 - \eta^2 + \eta^4)\|z_k\|_2^2$，恰在 $0<\eta<1$ 时对任意初值严格线性收敛至鞍点 $(0,0)$（在 $\eta=1/\sqrt{2}$ 达到最优单步收缩因子 $3/4$）。
-> 2. **一般 $L$-Lipschitz 单调算子**：设 $F:{\mathbb{R}}^d\to{\mathbb{R}}^d$ 满足单调性 $\langle F(u)-F(v), u-v\rangle \ge 0$（对所有凸-凹博弈自动成立）与 $L$-Lipschitz 连续，且存在解 $F(z^*)=0$。取 $0<\eta<1/L$，外梯度法 (定义 13.9) 对一切 $k\ge 0$ 满足 Fejér 收缩
+> - 外梯度法 (13.7) 满足 $\|z_{k+1}\|_2^2 = (1 - \eta^2 + \eta^4)\|z_k\|_2^2$，恰在 $0<\eta<1$ 时对任意初值严格线性收敛至鞍点 $(0,0)$（在 $\eta=1/\sqrt{2}$ 达到最优单步收缩因子 $3/4$）。
+> 2. **一般 $L$-Lipschitz 单调算子**：设 $F:{\mathbb{R}}^d\to{\mathbb{R}}^d$ 满足单调性 $\langle F(u)-F(v), u-v\rangle \ge 0$（对所有凸-凹博弈自动成立）与 $L$-Lipschitz 连续，且存在解 $F(z^*)=0$。取 $0<\eta<1/L$，外梯度法 (13.7) 对一切 $k\ge 0$ 满足 Fejér 收缩
 >
 > $$
->
->     \|z_{k+1} - z^*\|_2^2
->     \le \|z_k - z^*\|_2^2 - \eta^2\bigl(1 - \eta^2 L^2\bigr)\|F(z_k)\|_2^2,
+> \|z_{k+1} - z^*\|_2^2
+>     \le \|z_k - z^*\|_2^2 - \eta^2\bigl(1 - \eta^2 L^2\bigr)\|F(z_k)\|_2^2, \tag{13.8}
 > $$
 >
 >   由此前 $T$ 步最小算子残差满足 $\min_{0\le k<T}\|F(z_k)\|_2^2 \le \frac{\|z_0-z^*\|_2^2}{T\eta^2(1-\eta^2 L^2)} = O(1/T)$。
@@ -252,7 +244,7 @@ $$
   \le \|z_k - z^*\|_2^2 + \eta^2\bigl(\eta^2 L^2 - 1\bigr)\|F(z_k)\|_2^2,
 $$
 
-即 (定理 13.10)。对 $k=0,\dots,T-1$ 求和并除以 $T\eta^2(1-\eta^2 L^2)$ 即得 $O(1/T)$ 残差速率。 $\blacksquare$
+即 (13.8)。对 $k=0,\dots,T-1$ 求和并除以 $T\eta^2(1-\eta^2 L^2)$ 即得 $O(1/T)$ 残差速率。 $\blacksquare$
 
 > [!WARNING] 双线性博弈的螺线发散与交替 GDA 的极限环陷阱
 > 在零和博弈 $f(x,y)=xy$ 上，连续时间梯度流 $\dot{x}=-y,\ \dot{y}=x$ 是哈密顿系统（守恒量 $H=\frac{1}{2}(x^2+y^2)$），轨迹永不衰减地绕原点作匀速圆周运动。离散化后的两种朴素格式各有致命陷阱：
@@ -268,7 +260,7 @@ $$
 许多非凸约束问题（如主成分分析、正交字典学习、低秩张量分解）的可行域实为光滑嵌入流形 $\mathcal{M}\subset{\mathbb{R}}^N$。将其硬塞入欧氏投影或拉格朗日罚函数不仅破坏几何结构，还引入病态条件数；黎曼优化直接把约束流形视作“无约束”内在空间，沿切空间下降并经由回缩平滑返回流形。
 
 > [!NOTE] 定义 13.12（嵌入黎曼子流形、切空间、黎曼梯度与回缩）
-> 设 $\mathcal{M}\subset\mathcal{E}$ 为欧氏矩阵空间 $\mathcal{E}$（配 Frobenius 内积 $\langle U,V\rangle = \operatorname{Tr}(U^T V)$）的光滑嵌入子流形（卷四·第 1, 4 章）。
+> 设 $\mathcal{M}\subset\mathcal{E}$ 为欧氏矩阵空间 $\mathcal{E}$（配 Frobenius 内积 $\langle U,V\rangle = \operatorname{Tr}(U^T V)$）的光滑嵌入子流形（卷四·第 1、4、14 章）。
 >
 > 1. 点 $X\in\mathcal{M}$ 处的**切空间** $T_X\mathcal{M}$ 由所有过 $X$ 的流形光滑曲线 $c(t)$（$c(0)=X$）的初速度**切向量** $\dot{c}(0)$ 组成；其正交补 $N_X\mathcal{M}:=(T_X\mathcal{M})^\perp$ 称为法空间。
 > 2. 光滑函数 $f:\mathcal{M}\to{\mathbb{R}}$（具有环境延拓 $\bar{f}:\mathcal{E}\to{\mathbb{R}}$）在 $X$ 处的**黎曼梯度**定义为欧氏梯度的正交切投影：$\operatorname{grad} f(X) = \operatorname{Proj}_{T_X\mathcal{M}}(\nabla\bar{f}(X))$。
@@ -281,7 +273,7 @@ $$
 >
 >   由此定义**黎曼梯度下降**：$X_{k+1} = R_{X_k}\bigl(-\eta_k\operatorname{grad} f(X_k)\bigr)$。
 
-下面对计算数学中最核心的两大矩阵流形——**Stiefel 流形** $\operatorname{St}(n,p):=\{X\in{\mathbb{R}}^{n\times p} : X^T X = I_p\}$（正交标架集合，维数 $np-\frac{p(p+1)}{2}$）与**Grassmann 流形** $\operatorname{Gr}(n,p):=\operatorname{St}(n,p)/O(p)$（${\mathbb{R}}^n$ 中全体 $p$ 维线性子空间，维数 $p(n-p)$）——完整推导切投影与两类标准回缩。
+下面对计算数学中最核心的两大矩阵流形——**Stiefel 流形** $\operatorname{St}(n,p):=\{X\in{\mathbb{R}}^{n\times p} : X^T X = I_p\}$（正交标架集合，维数 $np-\frac{p(p+1)}{2}$）与**Grassmann 流形** $\operatorname{Gr}(n,p):=\operatorname{St}(n,p)/O(p)$（此处 $\operatorname{Gr}(n,p)$ 表 ${\mathbb{R}}^n$ 中全体 $p$ 维线性子空间，维数 $p(n-p)$，与卷四·第 14 章的 $\operatorname{Gr}_p({\mathbb{R}}^n)$ 一致，而与卷三·第 12 章的 $\operatorname{Gr}(r,n)$ 参数顺序相反）——完整推导切投影与两类标准回缩。
 
 > [!IMPORTANT] 定理 13.13（Stiefel 流形的切空间投影、QR 回缩与极分解回缩）
 > 设 $X\in\operatorname{St}(n,p)$，记对称化算子 $\operatorname{sym}(M):=\frac{1}{2}(M+M^T)$ 与反对称化算子 $\operatorname{skew}(M):=\frac{1}{2}(M-M^T)$。则：
@@ -290,25 +282,23 @@ $$
 > 2. **正交切投影**：对任意环境矩阵 $U\in{\mathbb{R}}^{n\times p}$，
 >
 > $$
->
->     \operatorname{Proj}_{T_X\operatorname{St}}(U)
+> \operatorname{Proj}_{T_X\operatorname{St}}(U)
 >     = U - X\operatorname{sym}(X^T U)
->     = (I_n - XX^T)U + X\operatorname{skew}(X^T U).
+>     = (I_n - XX^T)U + X\operatorname{skew}(X^T U). \tag{13.9}
 > $$
 > 3. **QR 回缩与极分解回缩**：对任意 $Z\in T_X\operatorname{St}(n,p)$，矩阵 $X+Z$ 恒具满列秩 $p$，且
 >
 > $$
->
->     R_X^{\mathrm{QR}}(Z) := \operatorname{qf}(X + Z),
+> R_X^{\mathrm{QR}}(Z) := \operatorname{qf}(X + Z),
 >     \qquad
->     R_X^{\mathrm{pol}}(Z) := (X + Z)(I_p + Z^T Z)^{-1/2}
+>     R_X^{\mathrm{pol}}(Z) := (X + Z)(I_p + Z^T Z)^{-1/2} \tag{13.10}
 > $$
 >
 >   均为全局良定义的回缩（其中 $\operatorname{qf}(M)$ 表薄 QR 分解 $M=QR$ 中使上三角阵 $R$ 对角元严格为正的唯一正交因子 $Q$）。
 
 **证明.** (1) 定义映射 $h(X)=X^T X - I_p$ 映至对称矩阵空间 $\mathbb{S}^p$。对任意光滑曲线 $c(t)\subset\operatorname{St}(n,p)$（$c(0)=X, \dot{c}(0)=Z$）微分 $c(t)^T c(t)\equiv I_p$，得 $Dh(X)[Z]=X^T Z + Z^T X = 0$。由于对任意对称阵 $S\in\mathbb{S}^p$ 取 $Z=\frac{1}{2}XS$ 即有 $Dh(X)[Z]=S$，$Dh(X)$ 满射，故 $T_X\operatorname{St}(n,p)=\ker Dh(X)$。补全 $X_\perp\in{\mathbb{R}}^{n\times(n-p)}$ 使 $[X, X_\perp]\in O(n)$，任一矩阵写成 $Z=X\Omega+X_\perp B$，$Z\in T_X\operatorname{St}\iff\Omega+\Omega^T=0$（即 $\Omega$ 反对称、$B$ 自由）。因 Frobenius 内积下反对称阵空间的正交补恰为对称阵空间，故 $N_X\operatorname{St}(n,p)=\{XA : A=A^T\}$。
 
-(2) 切投影 $P=\operatorname{Proj}_{T_X\operatorname{St}}(U)$ 须满足 $U-P = XA$（$A=A^T$）且 $X^T P + P^T X = 0$。代入 $P=U-XA$ 得 $X^T(U-XA)+(U-XA)^T X = X^T U + U^T X - 2A = 0$，解得 $A = \operatorname{sym}(X^T U)$，即证 (定理 13.13)。
+(2) 切投影 $P=\operatorname{Proj}_{T_X\operatorname{St}}(U)$ 须满足 $U-P = XA$（$A=A^T$）且 $X^T P + P^T X = 0$。代入 $P=U-XA$ 得 $X^T(U-XA)+(U-XA)^T X = X^T U + U^T X - 2A = 0$，解得 $A = \operatorname{sym}(X^T U)$，即证 (13.9)。
 
 (3) 由 $Z\in T_X\operatorname{St}$ 知 $X^T Z + Z^T X = 0$，展开格拉姆矩阵得
 
@@ -344,7 +334,7 @@ $$
 
 **证明.** (1) 过单位阵的光滑正交曲线 $Q(t)=e^{t\Omega}$（$\Omega^T=-\Omega$）给出轨道切向量 $\left.\frac{\mathrm{d}}{\mathrm{d} t}(X e^{t\Omega})\right|_{t=0} = X\Omega$，故 $\mathcal{V}_X=\{X\Omega:\Omega\in\operatorname{Skew}(p)\}$。对 $Z\in T_X\operatorname{St}(n,p)$（已满足 $X^T Z\in\operatorname{Skew}(p)$），$Z\perp\mathcal{V}_X$ 等价于对一切反对称阵 $\Omega$ 有 $\operatorname{Tr}((X^T Z)^T\Omega)=0$，迫使 $X^T Z=0$，故 $\mathcal{H}_X=\{Z : X^T Z=0\}$。
 
-(2) 对不变恒等式 $\bar{f}(X e^{t\Omega})\equiv \bar{f}(X)$ 在 $t=0$ 求导，得 $\langle\nabla\bar{f}(X), X\Omega\rangle = \langle X^T\nabla\bar{f}(X), \Omega\rangle = 0$ 对一切 $\Omega\in\operatorname{Skew}(p)$ 成立，由此必有 $\operatorname{skew}(X^T\nabla\bar{f}(X))=0$（即 $X^T\nabla\bar{f}(X)$ 对称）。代入定理 13.13 的 Stiefel 切投影公式 (定理 13.13)，反对称项自然消失，余下 $(I_n-XX^T)\nabla\bar{f}(X)\in\mathcal{H}_X$。 $\blacksquare$
+(2) 对不变恒等式 $\bar{f}(X e^{t\Omega})\equiv \bar{f}(X)$ 在 $t=0$ 求导，得 $\langle\nabla\bar{f}(X), X\Omega\rangle = \langle X^T\nabla\bar{f}(X), \Omega\rangle = 0$ 对一切 $\Omega\in\operatorname{Skew}(p)$ 成立，由此必有 $\operatorname{skew}(X^T\nabla\bar{f}(X))=0$（即 $X^T\nabla\bar{f}(X)$ 对称）。代入定理 13.13 的 Stiefel 切投影公式 (13.9)，反对称项自然消失，余下 $(I_n-XX^T)\nabla\bar{f}(X)\in\mathcal{H}_X$。 $\blacksquare$
 
 回缩之所以能够在完全不求测地线的前提下支撑严格的收敛理论，是因为光滑目标沿回缩拉回至切空间后依然满足欧氏形式的二次下降引理。
 
@@ -359,9 +349,8 @@ $$
 > 则定步长黎曼梯度下降 $X_{t+1}=R_{X_t}(-\eta\operatorname{grad} f(X_t))$（$0<\eta\le 1/L_R$）对一切 $T\ge 1$ 满足
 >
 > $$
->
->   \min_{0\le t<T}\|\operatorname{grad} f(X_t)\|_F^2
->   \le \frac{2\bigl(f(X_0) - f^*\bigr)}{\eta T}.
+> \min_{0\le t<T}\|\operatorname{grad} f(X_t)\|_F^2
+>   \le \frac{2\bigl(f(X_0) - f^*\bigr)}{\eta T}. \tag{13.11}
 > $$
 
 **证明.** 由回缩一阶定义 $DR_X(0)=\mathrm{id}$ 与链式法则，拉回函数在零切向量处的梯度精确等于黎曼梯度：$\nabla\hat{f}_X(0)=\operatorname{grad} f(X)$。在拉回光滑上界中取 $V = -\eta\operatorname{grad} f(X_t)$（$0<\eta\le 1/L_R$），立得单步严格下降
@@ -371,11 +360,11 @@ f(X_{t+1}) \le f(X_t) - \left(\eta - \frac{L_R\eta^2}{2}\right)\|\operatorname{g
   \le f(X_t) - \frac{\eta}{2}\|\operatorname{grad} f(X_t)\|_F^2.
 $$
 
-对 $t=0,\dots,T-1$ 累加并利用 $f(X_T)\ge f^*$，裂项相消后同除以 $\frac{\eta T}{2}$ 即证 (命题 13.15)。在 $\operatorname{St}(n,p)$ 等紧流形上，任何 $C^2$ 延拓目标配合光滑 QR 或极分解回缩均自动满足一致拉回光滑常数 $L_R < \infty$。 $\blacksquare$
+对 $t=0,\dots,T-1$ 累加并利用 $f(X_T)\ge f^*$，裂项相消后同除以 $\frac{\eta T}{2}$ 即证 (13.11)。在 $\operatorname{St}(n,p)$ 等紧流形上，任何 $C^2$ 延拓目标配合光滑 QR 或极分解回缩均自动满足一致拉回光滑常数 $L_R < \infty$。 $\blacksquare$
 
 #### 例 13.16（Brockett 成本函数与 Stiefel / Grassmann 上的主成分分析）
 
-设 $A\in\mathbb{S}^n$ 为数据协方差矩阵（特征值 $\lambda_1>\dots>\lambda_p>\lambda_{p+1}\ge\dots\ge\lambda_n$），$N=\operatorname{diag}(\mu_1,\dots,\mu_p)$（$\mu_1>\dots>\mu_p>0$）。在 $\operatorname{St}(n,p)$ 上最大化 **Brockett 目标** $f(X) = \frac{1}{2}\operatorname{Tr}(X^T A X N)$：其欧氏梯度为 $\nabla\bar{f}(X)=AXN$，由 (定理 13.13) 得黎曼梯度 $\operatorname{grad} f(X) = AXN - X\operatorname{sym}(X^T AXN)$。因权重 $\mu_i$ 互异，唯一全局极大点（至多差列符号）恰为 $A$ 的前 $p$ 个主特征向量按序排成的正交阵；而若取 $N=I_p$，目标 $\frac{1}{2}\operatorname{Tr}(X^T AX)$ 在右乘任意 $Q\in O(p)$ 下保持不变，黎曼梯度简化为 $(I_n-XX^T)AX$，优化本质上运行在 Grassmann 流形 $\operatorname{Gr}(n,p)$ 上，寻求前 $p$ 维主特征子空间。
+设 $A\in\mathbb{S}^n$ 为数据协方差矩阵（特征值 $\lambda_1>\dots>\lambda_p>\lambda_{p+1}\ge\dots\ge\lambda_n$），$N=\operatorname{diag}(\mu_1,\dots,\mu_p)$（$\mu_1>\dots>\mu_p>0$）。在 $\operatorname{St}(n,p)$ 上最大化 **Brockett 目标** $f(X) = \frac{1}{2}\operatorname{Tr}(X^T A X N)$：其欧氏梯度为 $\nabla\bar{f}(X)=AXN$，由 (13.9) 得黎曼梯度 $\operatorname{grad} f(X) = AXN - X\operatorname{sym}(X^T AXN)$。因权重 $\mu_i$ 互异，唯一全局极大点（至多差列符号）恰为 $A$ 的前 $p$ 个主特征向量按序排成的正交阵；而若取 $N=I_p$，目标 $\frac{1}{2}\operatorname{Tr}(X^T AX)$ 在右乘任意 $Q\in O(p)$ 下保持不变，黎曼梯度简化为 $(I_n-XX^T)AX$，优化本质上运行在 Grassmann 流形 $\operatorname{Gr}(n,p)$ 上，寻求前 $p$ 维主特征子空间。
 
 #### 例 13.17（单位圆上的回缩与测地线几何对比）
 
@@ -387,9 +376,8 @@ $$
 > 1. **两点高斯平滑梯度估计**：对局部 Lipschitz 连续函数 $f:{\mathbb{R}}^d\to{\mathbb{R}}$ 与平滑半径 $\delta>0$，定义高斯卷积平滑函数 $f_\delta(x) := \mathbb{E}_{u\sim\mathcal{N}(0,I_d)}[f(x+\delta u)]$。则 $f_\delta$ 处处可微，且其精确梯度可由仅需两次函数查询的中心差分无偏估计给出：
 >
 > $$
->
->     \nabla f_\delta(x)
->     = \mathbb{E}_{u\sim\mathcal{N}(0,I_d)}\!\left[\frac{f(x+\delta u) - f(x-\delta u)}{2\delta}\, u\right].
+> \nabla f_\delta(x)
+>     = \mathbb{E}_{u\sim\mathcal{N}(0,I_d)}\!\left[\frac{f(x+\delta u) - f(x-\delta u)}{2\delta}\, u\right]. \tag{13.12}
 > $$
 >
 >   然而该单次估计的二阶矩按维数线性放大：$\mathbb{E}\|\hat{g}\|_2^2 = \Theta(d\|\nabla f(x)\|_2^2)$，使零阶 SGD 相比一阶 SGD 付出额外 $O(d)$ 倍查询因子。
@@ -403,7 +391,7 @@ $$
   = \mathbb{E}_{u\sim\mathcal{N}(0,I_d)}\!\left[\frac{f(x+\delta u)}{\delta}\, u\right].
 $$
 
-利用标准高斯分布的中心对称性 $u\stackrel{d}{=}-u$，同样有 $\nabla f_\delta(x) = \mathbb{E}\bigl[-\frac{f(x-\delta u)}{\delta}u\bigr]$。两式取平均即得方差更小的中心差分形式 (命题 13.18)。对线性模型 $f(x)=a^T x$，估计器化为 $(a^T u)u$，直接由高斯四阶矩算得 $\mathbb{E}\|(a^T u)u - a\|_2^2 = (d+1)\|a\|_2^2$，证实 $O(d)$ 维度方差开销。 $\blacksquare$
+利用标准高斯分布的中心对称性 $u\stackrel{d}{=}-u$，同样有 $\nabla f_\delta(x) = \mathbb{E}\bigl[-\frac{f(x-\delta u)}{\delta}u\bigr]$。两式取平均即得方差更小的中心差分形式 (13.12)。对线性模型 $f(x)=a^T x$，估计器化为 $(a^T u)u$，直接由高斯四阶矩算得 $\mathbb{E}\|(a^T u)u - a\|_2^2 = (d+1)\|a\|_2^2$，证实 $O(d)$ 维度方差开销。 $\blacksquare$
 
 #### 例 13.19（高斯过程后验与期望改进（EI）采集函数的闭式结构）
 
@@ -423,12 +411,12 @@ $$
 
 其中 $\Phi,\phi$ 分别为标准正态分布的累积分布函数与密度函数。首项在后验均值高于 $f_t^+$ 的区域驱动局部*利用*，次项在样本稀疏、后验标准差 $\sigma_t(x)$ 较大的区域驱动全局*探索*，从而以极少黑盒查询逼近非凸全局极大值。
 
-表例 13.19 对比了本章四类超越凸优化范式的核心机理与保证。
+表 13.1 对比了本章四类超越凸优化范式的核心机理与保证。
 
 
 
 
-**表：非凸、博弈、流形与无导数优化的代表方法与核心性质**
+**表 13.1：非凸、博弈、流形与无导数优化的代表方法与核心性质**
 
 
 | 优化范式 | 核心挑战 | 关键算法原语 | 收敛目标与保证 |
@@ -545,15 +533,15 @@ Saddle f(T=120): GD=6.89e-25 PGD=-0.250000
 > [!NOTE] 多维视角与跨卷贯通：微分几何、哈密顿动力学与深度学习地貌
 > 本章将优化视野延伸至非凸、博弈与弯曲流形，与全书多卷形成立体交汇：
 >
-> 1. **黎曼几何与辛力学接口**：定理 13.13 的 Stiefel/Grassmann 切投影与回缩直接把卷四·第 1, 4 章的嵌入子流形、联络与测地线理论转化为数值代数可执行算法；第 13.2 节中交替 GDA 陷入极限环的根源，恰与第 7 章辛积分器在哈密顿系统上保面积不耗散的本质完全同一。
+> 1. **黎曼几何与辛力学接口**：定理 13.13 的 Stiefel/Grassmann 切投影与回缩直接把卷四·第 1、4、14 章的嵌入子流形、联络与测地线理论转化为数值代数可执行算法；第 13.2 节中交替 GDA 陷入极限环的根源，恰与第 7 章辛积分器在哈密顿系统上保面积不耗散的本质完全同一。
 > 2. **高维统计、概率与随机控制接口**：高斯过程贝叶斯优化直接承接第 10 章后验不确定度量化，并与第 14 章多臂老虎机探索-利用权衡（UCB）共享同一信息论骨架。
 > 3. **深度学习与采样接口**：非凸 PL 条件、SVRG 方差缩减与严格鞍点逃逸为第 20 章过参数化神经网络训练动力学（NTK 与梯度流）提供核心分析工具，而对梯度注入持续高斯噪声（代替单次扰动）将在第 16 章自然演化为探索全局非凸势能的 Langevin 蒙特卡洛采样器。
 
 ## 本章习题
 
-1. **13.1** **[基础]**  对双线性博弈 $f(x,y) = a x y$（$a\neq 0$），求外梯度法 (定义 13.9) 的精确稳定步长区间及最优单步收缩常步长 $\eta^*$；若改用交替 GDA，求其保持轨道有界的精确步长区间并写出离散守恒二次型。
-2. **13.2** **[基础]**  设 $f:{\mathbb{R}}^d\to{\mathbb{R}}$ 可微且 $\mu$-强凸。证明 $f$ 必满足 $\mu$-PL 条件 (定义 13.2)；再验证一维非凸函数 $f(t)=t^2 + 3\sin^2 t$ 虽存在无穷多个凹区间（$f''(t)<0$），却全局满足 PL 条件（并求显式下界常数 $\mu>0$）。
-3. **13.3** **[进阶]**  在 SVRG 更新 (定理 13.5) 中，若把快照项与当前项改用两个*独立*抽取的样本 $i_t, j_t$（即 $\tilde{v}_t=\nabla f_{i_t}(x_t)-\nabla f_{j_t}(\tilde{x})+\nabla f(\tilde{x})$），计算 $\tilde{v}_t$ 的期望与在 $x_t=\tilde{x}=x^*$ 处的方差，严格说明为何共享同一样本 $i_t$ 是方差缩减成立的必要前提。
+1. **13.1** **[基础]**  对双线性博弈 $f(x,y) = a x y$（$a\neq 0$），求外梯度法 (13.7) 的精确稳定步长区间及最优单步收缩常步长 $\eta^*$；若改用交替 GDA，求其保持轨道有界的精确步长区间并写出离散守恒二次型。
+2. **13.2** **[基础]**  设 $f:{\mathbb{R}}^d\to{\mathbb{R}}$ 可微且 $\mu$-强凸。证明 $f$ 必满足 $\mu$-PL 条件 (13.3)；再验证一维非凸函数 $f(t)=t^2 + 3\sin^2 t$ 虽存在无穷多个凹区间（$f''(t)<0$），却全局满足 PL 条件（并求显式下界常数 $\mu>0$）。
+3. **13.3** **[进阶]**  在 SVRG 更新 (13.4) 中，若把快照项与当前项改用两个*独立*抽取的样本 $i_t, j_t$（即 $\tilde{v}_t=\nabla f_{i_t}(x_t)-\nabla f_{j_t}(\tilde{x})+\nabla f(\tilde{x})$），计算 $\tilde{v}_t$ 的期望与在 $x_t=\tilde{x}=x^*$ 处的方差，严格说明为何共享同一样本 $i_t$ 是方差缩减成立的必要前提。
 4. **13.4** **[进阶]**  对任意 $X\in\operatorname{St}(n,p)$ 与切向量 $Z\in T_X\operatorname{St}(n,p)$，证明极分解回缩 $R_X^{\mathrm{pol}}(Z)=(X+Z)(I_p+Z^T Z)^{-1/2}$ 严格满足 $R_X^{\mathrm{pol}}(Z)^T R_X^{\mathrm{pol}}(Z)=I_p$；再以单位圆 $\operatorname{St}(2,1)$ 上 $A=\operatorname{diag}(3,1)$、起点 $v=(\frac{3}{5},\frac{4}{5})^T$ 为例，手算一步单位化回缩与同弧长测地线终点的夹角差，验证二者在零点附近相差三阶小量。
 5. **13.5** **[挑战]**  考虑一般矩形矩阵 $B\in{\mathbb{R}}^{m\times n}$（$m>n$ 且列满秩）上的双线性博弈 $f(x,y)=x^T B y$。刻画全部鞍点集合，利用奇异值分解 $B=U\Sigma V^T$ 证明当 $0<\eta<1/\|B\|_2$ 时，外梯度法从任意初值 $(x_0,y_0)$ 均线性收敛至 $(P_{\operatorname{null}(B^T)} x_0,\, 0)$，并给出由最小非零奇异值 $\sigma_{\min}(B)$ 决定的最慢收缩率。
 6. **13.6** **[编程]**  编写自包含 Python 程序实现两项验证：（a）在 $d=32$ 维线性目标 $f(x)=e_1^T x$ 与非线性目标 $g(x)=x_1+x_1^3$ 上验证两点 Rademacher/高斯零阶梯度估计的零偏差与均方误差公式 $\mathbb{E}\|\hat{g}-a\|_2^2 = (d-1)\|a\|_2^2$（随样本数 $m$ 按 $1/m$ 衰减），并测出非线性偏差 $O(h^2)$；（b）在单位圆主成分问题 $A=\operatorname{diag}(3,1)$ 上，从零切梯度驻点 $(0,1)$ 对比无微扰停滞与 $10^{-3}$ 微扰后迅速收敛至全局极大点 $(1,0)$。

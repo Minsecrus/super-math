@@ -171,7 +171,7 @@
 
 对空间 $X$ 与阿贝尔群 $G$，将奇异链复形 $(C_*(X),\partial)$ 施加反变函子 $\Hom_\Z(-,G)$，得到\term{奇异上链复形} $C^n(X;G)=\Hom_\Z(C_n(X),G)$，上边缘算子 $\delta^n:C^n(X;G)\to C^{n+1}(X;G)$ 定义为 $(\delta^n\varphi)(\sigma)=\varphi(\partial_{n+1}\sigma)$。显然 $\delta^{n+1}\circ\delta^n=0$，其上同调群记作 $H^n(X;G)=\Ker\delta^n/\Img\delta^{n-1}$，给出反变函子 $H^n(-;G):\Top\op\to\Ab$。相对上链 $C^n(X,A;G)$ 定义为在 $C_n(A)$ 上为零的上链，给出 $H^n(X,A;G)$ 与空间对长正合列、切除与 Mayer--Vietoris 性质。
 
-上同调群与同调群之间的精确关系由万有系数定理给出（调用卷三·第~5 章的导出函子 $\Ext^1_\Z$ 与 $\Tor_1^\Z$）。
+上同调群与同调群之间的精确关系由万有系数定理给出，它是卷三·第~5 章（定理 5.35）中一般主理想整环（PID）上链复形万有系数定理在 $R=\Z$ 与奇异链复形上的特化（导出函子 $\Ext^1_\Z$ 与 $\Tor_1^\Z$ 亦见卷三·第~5 章）。
 
 \begin{theorem}[万有系数定理（UCT）]\label{thm:ch10-uct}
 \idxtarget{idx:ch10-universal-coefficient}%
@@ -591,7 +591,7 @@ RP2: Betti(R)=(1, 0, 0), Betti(F2)=(1, 1, 1)
 <a cup a, [T2]> = 0
 <b cup b, [T2]> = 0
 \end{verbatim}
-\noindent\textbf{结果解读}：环面 $T^2$ 无挠且可定向，实数与 $\mathbb{F}_2$ 的 Betti 数均为 $(1,2,1)$（$\chi=0$）；实射影平面 $\RP^2$ 在 $\R$ 系数下 Betti 数为 $(1,0,0)$（$H_1=\Z/2$ 被域 $\R$ 杀死，$H_2=0$ 因不可定向），切换至 $\mathbb{F}_2$ 后立即浮现 $(1,1,1)$，完美印证万有系数定理 \eqref{eq:ch10-uct-hom} 中 $\Tor_1^\Z(\Z/2,\Z/2)\iso\Z/2$ 与不可定向流形 $\Z/2$-基本类的存在性。在单纯 $T^2$ 上，杯积配对满足 $\langle\alpha\smile\beta,[T^2]\rangle=-1=-\langle\beta\smile\alpha,[T^2]\rangle$ 及 $\langle\alpha\smile\alpha,[T^2]\rangle=\langle\beta\smile\beta,[T^2]\rangle=0$，精确数值印证了外代数结构 $H^*(T^2;\Z)\iso\Lambda_\Z[\alpha,\beta]$ 与 Poincar\'e 对偶的幺模性。
+\noindent\textbf{结果解读}：环面 $T^2$ 无挠且可定向，实数与 $\mathbb{F}_2$ 的 Betti 数均为 $(1,2,1)$（$\chi=0$）；实射影平面 $\RP^2$ 在 $\R$ 系数下 Betti 数为 $(1,0,0)$（$H_1=\Z/2$ 被域 $\R$ 杀死，$H_2=0$ 因不可定向），切换至 $\mathbb{F}_2$ 后立即浮现 $(1,1,1)$，完美印证万有系数定理式~\eqref{eq:ch10-uct-hom} 中 $\Tor_1^\Z(\Z/2,\Z/2)\iso\Z/2$ 与不可定向流形 $\Z/2$-基本类的存在性。在单纯 $T^2$ 上，杯积配对满足 $\langle\alpha\smile\beta,[T^2]\rangle=-1=-\langle\beta\smile\alpha,[T^2]\rangle$ 及 $\langle\alpha\smile\alpha,[T^2]\rangle=\langle\beta\smile\beta,[T^2]\rangle=0$，精确数值印证了外代数结构 $H^*(T^2;\Z)\iso\Lambda_\Z[\alpha,\beta]$ 与 Poincar\'e 对偶的幺模性。
 
 \begin{exercises}
   \item \easy 用胞腔同调与万有系数定理（定理~\ref{thm:ch10-uct}）计算乘积流形 $S^2\times S^3$ 与闭不可定向曲面 $N_k$（$k\ge 1$）的全部整系数同调群 $H_i(-;\Z)$ 与上同调群 $H^i(-;\Z)$。

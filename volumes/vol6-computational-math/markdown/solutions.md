@@ -15,7 +15,7 @@ $$
 
 当 $x\to 0^+$ 时，$\lim_{x\to 0^+}\kappa(f,x)=\frac{1+1}{2\cdot 1}=1$（注意在 $x=0$ 处 $f(0)=0$，相对输出误差本身无定义）。这说明在 $x\ll 1$ 处问题完全良态。
 
-在直接求值中，第一步计算 $t=\operatorname{fl}(1+x)=(1+x)(1+\delta_1)$ 引入绝对误差 $O(u)$，随后的开方与减 $1$ 令该 $O(u)$ 误差暴露于量级为 $x/2$ 的结果中，导致相对前向误差高达 $O(u/x)$；当 $x\le u$ 时有效数字全部丢失。相反，共轭式 $g(x)=x/(\sqrt{1+x}+1)$ 中唯一加法是对两个同号正数 $\sqrt{1+x}\ge 1$ 与 $1$ 相加，完全无相消，逐次应用模型 (定义 1.1) 与引理 1.3 可得 $\widehat{g}(x) = g(x)(1+\theta)$ 且 $|\theta|\le \gamma_4 = O(u)$，实现无条件前向精确。
+在直接求值中，第一步计算 $t=\operatorname{fl}(1+x)=(1+x)(1+\delta_1)$ 引入绝对误差 $O(u)$，随后的开方与减 $1$ 令该 $O(u)$ 误差暴露于量级为 $x/2$ 的结果中，导致相对前向误差高达 $O(u/x)$；当 $x\le u$ 时有效数字全部丢失。相反，共轭式 $g(x)=x/(\sqrt{1+x}+1)$ 中唯一加法是对两个同号正数 $\sqrt{1+x}\ge 1$ 与 $1$ 相加，完全无相消，逐次应用模型 (1.1) 与引理 1.3 可得 $\widehat{g}(x) = g(x)(1+\theta)$ 且 $|\theta|\le \gamma_4 = O(u)$，实现无条件前向精确。
 
 ### 1.2
 
@@ -27,7 +27,7 @@ $$
 2. 依“向最近值舍入、平局取偶”规则，$2^{53}$ 尾数末位为 $0$（偶），故 $\operatorname{fl}(2^{53}+1) = 2^{53}$；
 3. 第二步再加 $-2^{53}$ 得 $\widehat{s}=0$，相对前向误差 $\frac{|0-1|}{|1|}=100\%$。
 
-从后向误差角度看，该结果仍等价于将第一项 $2^{53}$ 扰动为 $2^{53}-1$（仅 $2^{-53}=u$ 的微小相对扰动），因此算法仍然后向稳定；大前向误差完全来自该求和问题的病态条件数 $\kappa_{\mathrm{sum}}(x)=\frac{2^{53}+1+2^{53}}{1}=2^{54}+1\approx 1.8\times 10^{16}$，与公式 (定义 1.2) 中 $\kappa\cdot u \approx 2$ 完全契合。
+从后向误差角度看，该结果仍等价于将第一项 $2^{53}$ 扰动为 $2^{53}-1$（仅 $2^{-53}=u$ 的微小相对扰动），因此算法仍然后向稳定；大前向误差完全来自该求和问题的病态条件数 $\kappa_{\mathrm{sum}}(x)=\frac{2^{53}+1+2^{53}}{1}=2^{54}+1\approx 1.8\times 10^{16}$，与公式 (1.2) 中 $\kappa\cdot u \approx 2$ 完全契合。
 
 ### 1.3
 
@@ -638,7 +638,7 @@ Var-coeff 2D SPD (n=31, a=1+50x^2):
 
 ### 4.1
 
-将 $k=8,\ p=5$ 代入定理 4.3 的期望平方 Frobenius 误差界 (定理 4.3)：
+将 $k=8,\ p=5$ 代入定理 4.3 的期望平方 Frobenius 误差界 (4.3)：
 
 $$
 1 + \frac{k}{p - 1} = 1 + \frac{8}{5 - 1} = 3.
@@ -832,7 +832,7 @@ $$
 
 在 $[-1,1]$ 上常权 $w(x)\equiv 1$ 时，$\mu_0 = \int_{-1}^1 1\,\mathrm{d} x = 2$，Legendre 三项递推系数为 $\alpha_k=0$、$\beta_k=\frac{k}{\sqrt{4k^2-1}}$（故 $\beta_1=\frac{1}{\sqrt{3}}$、$\beta_2=\frac{2}{\sqrt{15}}$）。
 
-**$2$ 点公式**：$J_2 = \begin{pmatrix} 0 & 1/\sqrt{3} \\ 1/\sqrt{3} & 0 \end{pmatrix}$。特征多项式 $\lambda^2 - \frac{1}{3}=0$ 给出节点 $x_{1,2} = \pm \frac{1}{\sqrt{3}}$。对应归一化特征向量为 $v_{1,2} = \frac{1}{\sqrt{2}}(1,\pm 1)^T$，首分量平方均为 $v_{1,j}^2=\frac{1}{2}$，由式 (定理 5.12) 得权重 $w_1=w_2 = 2\cdot\frac{1}{2} = 1$。
+**$2$ 点公式**：$J_2 = \begin{pmatrix} 0 & 1/\sqrt{3} \\ 1/\sqrt{3} & 0 \end{pmatrix}$。特征多项式 $\lambda^2 - \frac{1}{3}=0$ 给出节点 $x_{1,2} = \pm \frac{1}{\sqrt{3}}$。对应归一化特征向量为 $v_{1,2} = \frac{1}{\sqrt{2}}(1,\pm 1)^T$，首分量平方均为 $v_{1,j}^2=\frac{1}{2}$，由式 (5.10) 得权重 $w_1=w_2 = 2\cdot\frac{1}{2} = 1$。
 
 **$3$ 点公式**：
 
@@ -1057,7 +1057,7 @@ $$
 
   完整小波系数向量 $(a_0, d_0, d_{1,0}, d_{1,1})^T = (7,-3,0,0)^T$，总能量 $7^2 + (-3)^2 + 0 + 0 = 49 + 9 = 58$，Parseval 能量精确守恒，且原信号 $4$ 个非零值被压缩为 $2$ 个非零小波系数。
 
-对于式 (定义 6.3) 的 Daubechies-4 滤波器，由正交镜像关系 $g_k=(-1)^k h_{3-k}$ 写出四个系数：
+对于式 (6.3) 的 Daubechies-4 滤波器，由正交镜像关系 $g_k=(-1)^k h_{3-k}$ 写出四个系数：
 
 $$
 g_0 = \frac{1-\sqrt{3}}{4\sqrt{2}},\quad
@@ -1082,7 +1082,7 @@ $$
 
 ### 6.2
 
-记基追踪问题 (定义 6.13) 的最优值为 $p_{\mathrm{BP}}^*$，标准线性规划
+记基追踪问题 (6.8) 的最优值为 $p_{\mathrm{BP}}^*$，标准线性规划
 
 $$
 p_{\mathrm{LP}}^* := \min_{u,v\ge 0}\mathbf{1}^T(u+v)
@@ -1103,7 +1103,7 @@ $$
 
 ### 6.3
 
-设 $A$ 满足 $2s$ 阶 RIP 且 $\delta_{2s}<1$。任取两个不同的 $s$-稀疏向量 $x_1,x_2\in\Sigma_s$，记差向量 $v := x_1 - x_2$。则 $v\neq 0$，且其支撑 $\operatorname{supp}(v)\subseteq \operatorname{supp}(x_1)\cup\operatorname{supp}(x_2)$ 大小不超过 $s+s=2s$，即 $v\in\Sigma_{2s}$。代入 RIP 下界 (定义 6.13) 得
+设 $A$ 满足 $2s$ 阶 RIP 且 $\delta_{2s}<1$。任取两个不同的 $s$-稀疏向量 $x_1,x_2\in\Sigma_s$，记差向量 $v := x_1 - x_2$。则 $v\neq 0$，且其支撑 $\operatorname{supp}(v)\subseteq \operatorname{supp}(x_1)\cup\operatorname{supp}(x_2)$ 大小不超过 $s+s=2s$，即 $v\in\Sigma_{2s}$。代入 RIP 下界 (6.10) 得
 
 $$
 \|Ax_1 - Ax_2\|_2^2 = \|Av\|_2^2 \ge (1-\delta_{2s})\|v\|_2^2 > 0,
@@ -1329,7 +1329,7 @@ q_n = (-1)^n(q_0 - 2n p_0),
   p_n = (-1)^n p_0.
 $$
 
-可见只要初动量 $p_0\neq 0$，位移振幅 $|q_n|\sim 2|p_0|n$ 随步数线性增长至无穷大，解无界！原因在于 $h=2$ 时修正哈密顿量 (定理 7.10) 中的系数 $b=1-h^2/4$ 退化为零，等能椭圆拉直为两条平行直线，不再紧致。
+可见只要初动量 $p_0\neq 0$，位移振幅 $|q_n|\sim 2|p_0|n$ 随步数线性增长至无穷大，解无界！原因在于 $h=2$ 时修正哈密顿量 (7.6) 中的系数 $b=1-h^2/4$ 退化为零，等能椭圆拉直为两条平行直线，不再紧致。
 
 ### 7.4
 
@@ -1342,7 +1342,7 @@ $$
 G(h) := (1 + \lambda h)^2 + \mu^2 h = (1 - 2h)^2 + h = 1 - 3h + 4h^2.
 $$
 
-  均方渐近稳定要求 $G(h) < 1 \iff h(4h - 3) < 0$，故精确稳定步长区间为 $0 < h < \frac{3}{4} = 0.75$（与公式 (命题 7.15) 中 $\frac{-(-4+1)}{(-2)^2}=\frac{3}{4}$ 一致）。
+  均方渐近稳定要求 $G(h) < 1 \iff h(4h - 3) < 0$，故精确稳定步长区间为 $0 < h < \frac{3}{4} = 0.75$（与公式 (7.12) 中 $\frac{-(-4+1)}{(-2)^2}=\frac{3}{4}$ 一致）。
 
 作为对照，无噪声确定性方程 $y'=-2y$ 的显式欧拉绝对稳定范围为 $|1-2h|<1 \iff 0<h<1$。加入乘性噪声 $\mu=1$ 后，均方稳定上限从 $1$ 收缩至 $0.75$（在区间 $h\in[0.75, 1)$ 内，确定性均值 $\mathbb{E}[\widehat{X}_n]=(1-2h)^n$ 仍衰减至零，但二阶矩 $\mathbb{E}[\widehat{X}_n^2]$ 却以大于 $1$ 的公比指数爆炸）。
 
@@ -1447,7 +1447,7 @@ MS h=0.85: emp=7.705e+00 theory=1.040e+01
 
 ### 8.1
 
-(a) 在线性迎风格式 $U_j^{n+1}=(1-\nu)U_j^n + \nu U_{j-1}^n$ 中令 $\nu = 1$，得 $U_j^{n+1} = U_{j-1}^n$。这表示每推进时间步 $\Delta t = \Delta x / c$，离散网格值沿特征方向严格向右刚性平移 $1$ 格，与精确解 $u(x_j, t_n+\Delta t) = u(x_j - c\Delta t, t_n) = u(x_{j-1}, t_n)$ 完全重合，毫无相位误差与振幅耗散。从修正方程 (例 8.5) 看，数值黏性系数为 $\kappa_{\mathrm{num}} = \frac{c\Delta x}{2}(1-\nu)$，在 $\nu=1$ 时精确归零（实际上所有高阶截断误差项均含因子 $1-\nu$ 或 $\nu(1-\nu)$，全部同时消失）。
+(a) 在线性迎风格式 $U_j^{n+1}=(1-\nu)U_j^n + \nu U_{j-1}^n$ 中令 $\nu = 1$，得 $U_j^{n+1} = U_{j-1}^n$。这表示每推进时间步 $\Delta t = \Delta x / c$，离散网格值沿特征方向严格向右刚性平移 $1$ 格，与精确解 $u(x_j, t_n+\Delta t) = u(x_j - c\Delta t, t_n) = u(x_{j-1}, t_n)$ 完全重合，毫无相位误差与振幅耗散。从修正方程 (8.5) 看，数值黏性系数为 $\kappa_{\mathrm{num}} = \frac{c\Delta x}{2}(1-\nu)$，在 $\nu=1$ 时精确归零（实际上所有高阶截断误差项均含因子 $1-\nu$ 或 $\nu(1-\nu)$，全部同时消失）。
 
 (b) 由命题 8.4，双曲对流迎风格式的稳定条件为 $c\Delta t/\Delta x \le 1$，故最大允许步长 $\Delta t = O(\Delta x)$；而抛物热方程显式 FTCS 的稳定条件为 $\kappa\Delta t/\Delta x^2 \le \frac{1}{2}$，故 $\Delta t = O(\Delta x^2)$。其物理根源在于传播机制的本质差异：双曲波以有限速度 $c$ 线性传播，经时间 $\Delta t$ 覆盖距离 $c\Delta t$；而扩散过程对应布朗随机游走，在时间 $\Delta t$ 内均方根扩散距离仅为 $\sqrt{2\kappa\Delta t}$，故解析传播尺度要求 $\Delta t \propto \Delta x^2$，显式格式若想捕获网格尺度 $\Delta x$ 上的高频扩散模态而不震荡发散，只能承受平方缩小的步长代价。
 
@@ -1469,7 +1469,7 @@ u(x,t) = \begin{cases}
   \end{cases}
 $$
 
-代入 Godunov 公式 (命题 8.11)（因 $u_L > u_R$ 且 $s>0$，界面 $x=0$ 落在左态区），得
+代入 Godunov 公式 (8.13)（因 $u_L > u_R$ 且 $s>0$，界面 $x=0$ 落在左态区），得
 
 $$
 F^{\mathrm{G}}(2,-1) = \frac{1}{2}\max(2^2, (-1)^2) = 2.
@@ -1485,7 +1485,7 @@ u(x,t) = \begin{cases}
   \end{cases}
 $$
 
-因界面 $x/t = 0$ 落在稀疏扇内部（音速点 $u=0$），由 (命题 8.11) 立得 $F^{\mathrm{G}}(-1, 2) = \frac{1}{2}\max(\max(-1,0)^2, \min(2,0)^2) = 0$。
+因界面 $x/t = 0$ 落在稀疏扇内部（音速点 $u=0$），由 (8.13) 立得 $F^{\mathrm{G}}(-1, 2) = \frac{1}{2}\max(\max(-1,0)^2, \min(2,0)^2) = 0$。
 
 ### 8.3
 
@@ -1676,7 +1676,7 @@ $$
 
 ### 9.2
 
-在 $(0,1)$ 上取两个长 $h = 1/2$ 的线性元 $[0,1/2]$ 与 $[1/2,1]$，唯一内部节点基函数为帽函数 $\varphi_1(x) = 1 - |2x - 1|$（斜率在左段为 $+2$、右段为 $-2$）。由习题9.1 叠加两单元贡献得刚度 $K_{11} = \frac{1}{1/2} + \frac{1}{1/2} = 4$，均匀载荷 $F_1 = \int_0^1 \varphi_1(x)\,\mathrm{d} x = \frac{1}{2}$，故中点有限元解为 $u_h(1/2) = F_1/K_{11} = \frac{1}{8}$。
+在 $(0,1)$ 上取两个长 $h = 1/2$ 的线性元 $[0,1/2]$ 与 $[1/2,1]$，唯一内部节点基函数为帽函数 $\varphi_1(x) = 1 - |2x - 1|$（斜率在左段为 $+2$、右段为 $-2$）。由习题 9.1 叠加两单元贡献得刚度 $K_{11} = \frac{1}{1/2} + \frac{1}{1/2} = 4$，均匀载荷 $F_1 = \int_0^1 \varphi_1(x)\,\mathrm{d} x = \frac{1}{2}$，故中点有限元解为 $u_h(1/2) = F_1/K_{11} = \frac{1}{8}$。
 
 精确解 $u(x) = \frac{1}{2}x(1-x)$ 满足 $u(1/2) = \frac{1}{8}$，即节点值恰好精确（一维常系数超收敛性质）。但离散解在两段上的斜率为 $+\frac{1}{4}$ 与 $-\frac{1}{4}$，在中点处的斜率跳跃为 $[u_h']_{1/2} = -\frac{1}{4} - \frac{1}{4} = -\frac{1}{2}$。精确能量误差平方由对称性直接积分：
 
@@ -1688,7 +1688,7 @@ $$
 
 故 $\|u'-u_h'\|_{L^2} = \frac{1}{4\sqrt{3}}$。
 
-若载荷改为中点单位集中力 $\ell(v) = v(1/2)$，则 $F_1 = \varphi_1(1/2) = 1$，得 $u_h(1/2) = \frac{1}{4}$，两段斜率为 $+\frac{1}{2}$ 与 $-\frac{1}{2}$。这正是 Green 函数 $G(x, 1/2) = \min(x, 1-x)/2$，在两个开区间上满足 $-u''=0$ 且在中点满足跳跃条件 $u'(1/2^-) - u'(1/2^+) = 1$，因此分段线性有限元解已经完全精确（误差为零）！尽管其斜率跳跃为 $-1 \neq 0$，该跳跃恰与集中点源抵消；因此在构造后验残差估计子 (命题 9.6) 时，若存在界面集中源或 Dirac 载荷，必须以*扣除集中源后的通量跳跃残差*取代裸通量跳跃，否则会把精确解误判为大误差而触发无休止的局部加密。
+若载荷改为中点单位集中力 $\ell(v) = v(1/2)$，则 $F_1 = \varphi_1(1/2) = 1$，得 $u_h(1/2) = \frac{1}{4}$，两段斜率为 $+\frac{1}{2}$ 与 $-\frac{1}{2}$。这正是 Green 函数 $G(x, 1/2) = \min(x, 1-x)/2$，在两个开区间上满足 $-u''=0$ 且在中点满足跳跃条件 $u'(1/2^-) - u'(1/2^+) = 1$，因此分段线性有限元解已经完全精确（误差为零）！尽管其斜率跳跃为 $-1 \neq 0$，该跳跃恰与集中点源抵消；因此在构造后验残差估计子 (9.5) 时，若存在界面集中源或 Dirac 载荷，必须以*扣除集中源后的通量跳跃残差*取代裸通量跳跃，否则会把精确解误判为大误差而触发无休止的局部加密。
 
 ### 9.3
 
@@ -1714,7 +1714,7 @@ $$
 
   故可取 $M = \varepsilon + \frac{b}{\pi}$。
 
-代入 Céa 引理 (引理 9.2) 得拟最佳逼近放大因子：
+代入 Céa 引理（式 (9.3)）得拟最佳逼近放大因子：
 
 $$
 \frac{M}{\alpha} = 1 + \frac{b}{\pi\varepsilon} = 1 + \frac{\mathrm{Pe}}{\pi},
@@ -1724,7 +1724,7 @@ $$
 
 ### 9.4
 
-令状态残差 $R(U,m) := K U - B m = 0$，则 $\partial_U R = K$、$\partial_m R = -B$、$\nabla_U J = C^T(C U - d)$、$\nabla_m J = \alpha m$。代入定理 9.12 中的 (定理 9.12) 与 (定理 9.12)：先求解伴随线性系统
+令状态残差 $R(U,m) := K U - B m = 0$，则 $\partial_U R = K$、$\partial_m R = -B$、$\nabla_U J = C^T(C U - d)$、$\nabla_m J = \alpha m$。代入定理 9.12 中的 (9.9) 与 (9.10)：先求解伴随线性系统
 
 $$
 K^T \lambda = C^T(C U - d),
@@ -1783,7 +1783,7 @@ $$
 
 ### 9.6
 
-对于 (b) 中的奇性解 $u(x)=x^{3/4}-x$（$u'(x)=\frac{3}{4}x^{-1/4}-1\in L^2(0,1)$，但 $u''\notin L^1(0,1)$），由习题9.5 同一机制知一维常系数 P1 有限元解恰为精确节点插值 $u_h = I_h u$。在任一子区间 $[a,b]$（宽 $h=b-a$）上，线性项 $-x$ 被精确再现，只需核算 $w(x)=x^{3/4}$ 的能量误差平方：因插值斜率 $\frac{w(b)-w(a)}{h}$ 恰为 $w'$ 在 $[a,b]$ 上的均值，展开平方差积分得精确闭式
+对于 (b) 中的奇性解 $u(x)=x^{3/4}-x$（$u'(x)=\frac{3}{4}x^{-1/4}-1\in L^2(0,1)$，但 $u''\notin L^1(0,1)$），由习题 9.5 同一机制知一维常系数 P1 有限元解恰为精确节点插值 $u_h = I_h u$。在任一子区间 $[a,b]$（宽 $h=b-a$）上，线性项 $-x$ 被精确再现，只需核算 $w(x)=x^{3/4}$ 的能量误差平方：因插值斜率 $\frac{w(b)-w(a)}{h}$ 恰为 $w'$ 在 $[a,b]$ 上的均值，展开平方差积分得精确闭式
 
 $$
 E_{ab}^2 = \int_a^b (w')^2\,\mathrm{d} x - \frac{(w(b)-w(a))^2}{b-a}
@@ -2004,7 +2004,7 @@ $$
 
 ### 10.6
 
-对于 (a)，重要性对数权重直接按对数密度差 $\log w(y) = -\frac{1}{2}\sum_{j=1}^d y_j^2 + \frac{1}{2\sigma^2}\sum_{j=1}^d y_j^2 + d\log\sigma$ 并采用第 1 章的平移稳定 Log-Sum-Exp 计算归一化权重，彻底杜绝 $d=100$ 下的浮点下溢。对于 (b)，令 RBF 核 $k(x,x') = \sigma_f^2 \exp\bigl(-\frac{(x-x')^2}{2\ell^2}\bigr)$，利用 Cholesky 分解高效计算定理 10.11 中的对数边缘似然 (定理 10.11) 与后验方差。自包含验证程序如下：
+对于 (a)，重要性对数权重直接按对数密度差 $\log w(y) = -\frac{1}{2}\sum_{j=1}^d y_j^2 + \frac{1}{2\sigma^2}\sum_{j=1}^d y_j^2 + d\log\sigma$ 并采用第 1 章的平移稳定 Log-Sum-Exp 计算归一化权重，彻底杜绝 $d=100$ 下的浮点下溢。对于 (b)，令 RBF 核 $k(x,x') = \sigma_f^2 \exp\bigl(-\frac{(x-x')^2}{2\ell^2}\bigr)$，利用 Cholesky 分解高效计算定理 10.11 中的对数边缘似然 (10.9) 与后验方差。自包含验证程序如下：
 
 ```python
 import numpy as np
@@ -2133,7 +2133,7 @@ $$
   \end{cases}
 $$
 
-精确验证了 Moreau 恒等式 (定理 11.6)。直接对分段式求导亦得
+精确验证了 Moreau 恒等式 (11.4)。直接对分段式求导亦得
 
 $$
 (e_\tau f)'(x) = \begin{cases}
@@ -2283,7 +2283,7 @@ Lasso k=200: P=0.49296 gap=2.22e-16
 
 ### 12.1
 
-(1) 当 $h(x)=\frac{1}{2}\|x\|_2^2$ 时，$\nabla h(y)=y$，得 $D_h(x,y)=\frac{1}{2}\|x\|_2^2-\frac{1}{2}\|y\|_2^2-\langle y, x-y\rangle=\frac{1}{2}\|x-y\|_2^2$。代入 (定义 12.6) 并配方得 $\eta\langle g_t, x\rangle + \frac{1}{2}\|x-x_t\|_2^2 = \frac{1}{2}\|x-(x_t-\eta g_t)\|_2^2 + \text{常数}$，故极小点为欧氏投影 $x_{t+1} = \operatorname{Proj}_{\mathcal{X}}(x_t - \eta g_t)$。
+(1) 当 $h(x)=\frac{1}{2}\|x\|_2^2$ 时，$\nabla h(y)=y$，得 $D_h(x,y)=\frac{1}{2}\|x\|_2^2-\frac{1}{2}\|y\|_2^2-\langle y, x-y\rangle=\frac{1}{2}\|x-y\|_2^2$。代入 (12.9) 并配方得 $\eta\langle g_t, x\rangle + \frac{1}{2}\|x-x_t\|_2^2 = \frac{1}{2}\|x-(x_t-\eta g_t)\|_2^2 + \text{常数}$，故极小点为欧氏投影 $x_{t+1} = \operatorname{Proj}_{\mathcal{X}}(x_t - \eta g_t)$。
 
 (2) 当 $\mathcal{X}=\Delta_d$ 且 $h(x)=\sum_{i=1}^d x_i\log x_i$（$0\log 0=0$）时，$\nabla h(y)_i = 1+\log y_i$。因 $\sum_i x_i=\sum_i y_i=1$，常数项相消得
 
@@ -2364,7 +2364,7 @@ $$
 
 ### 12.5
 
-(1) 固定 $x\in{\mathbb{R}}^d$，构造辅助函数 $\phi_x(z) := f(z) - \langle\nabla f(x), z\rangle$。由 $f$ 凸且 $L$-光滑，知 $\phi_x$ 亦凸且 $L$-光滑，且在 $z=x$ 处 $\nabla\phi_x(x)=0$ 故 $x$ 为 $\phi_x$ 的全局极小点。对 $\phi_x$ 在任意点 $y$ 处沿负梯度走一步 $y^+ = y - \frac{1}{L}\nabla\phi_x(y)$ 并应用下降引理 (定义 12.1)：
+(1) 固定 $x\in{\mathbb{R}}^d$，构造辅助函数 $\phi_x(z) := f(z) - \langle\nabla f(x), z\rangle$。由 $f$ 凸且 $L$-光滑，知 $\phi_x$ 亦凸且 $L$-光滑，且在 $z=x$ 处 $\nabla\phi_x(x)=0$ 故 $x$ 为 $\phi_x$ 的全局极小点。对 $\phi_x$ 在任意点 $y$ 处沿负梯度走一步 $y^+ = y - \frac{1}{L}\nabla\phi_x(y)$ 并应用下降引理式 (12.1)：
 
 $$
 \phi_x(x) \le \phi_x(y^+) \le \phi_x(y) - \frac{1}{2L}\|\nabla\phi_x(y)\|_2^2,
@@ -2504,7 +2504,7 @@ NAG=100(up=25) RstNAG=64(up=0)
 DiagLasso 1% steps: ISTA=459 FISTA=37 ADMM=49
 ```
 
-结果全面印证了理论分析与陷阱机制：(a) 在二维病态二次谷底上，精确线搜索恰需 $346$ 步（与习题12.2 解析值吻合），步长越界 $\eta=2.05/L$ 经 $120$ 步目标值膨胀至 $6.1\times 10^2$；未知强凸参数 $\mu$ 时采用凸 Nesterov 动量需 $100$ 步并出现 $25$ 次目标值反弹（非单调涟漪），引入自适应梯度重启后彻底消除全部反弹（$0$ 次）并将收敛步数锐减至 $64$ 步。(b) 在对角病态 Lasso 上，第二坐标曲率仅 $0.01$，ISTA 每步误差乘 $0.99$，精确在第 $459$ 步首度降至 $1\%$ 相对误差（与 $\lceil\ln 0.01/\ln 0.99\rceil=459$ 完全一致），而 FISTA（$37$ 步）与 ADMM（$49$ 步）将迭代数压缩了一个数量级。
+结果全面印证了理论分析与陷阱机制：(a) 在二维病态二次谷底上，精确线搜索恰需 $346$ 步（与习题 12.2 解析值吻合），步长越界 $\eta=2.05/L$ 经 $120$ 步目标值膨胀至 $6.1\times 10^2$；未知强凸参数 $\mu$ 时采用凸 Nesterov 动量需 $100$ 步并出现 $25$ 次目标值反弹（非单调涟漪），引入自适应梯度重启后彻底消除全部反弹（$0$ 次）并将收敛步数锐减至 $64$ 步。(b) 在对角病态 Lasso 上，第二坐标曲率仅 $0.01$，ISTA 每步误差乘 $0.99$，精确在第 $459$ 步首度降至 $1\%$ 相对误差（与 $\lceil\ln 0.01/\ln 0.99\rceil=459$ 完全一致），而 FISTA（$37$ 步）与 ADMM（$49$ 步）将迭代数压缩了一个数量级。
 
 ## 第 13 章\quad非凸优化、鞍点博弈、黎曼流形与零阶优化
 
@@ -2614,7 +2614,7 @@ $$
 
 作全奇异值分解 $B = U\Sigma V^T$（$U=[U_1, U_2]\in O(m)$，$V\in O(n)$，$\Sigma = \binom{\Sigma_1}{0}$，$\Sigma_1=\operatorname{diag}(\sigma_1,\dots,\sigma_n)$ 且 $\sigma_1\ge\dots\ge\sigma_n>0$，其中 $U_2$ 的列张成 $\operatorname{null}(B^T)$）。作正交变量变换 $\tilde{x}_1 := U_1^T x\in{\mathbb{R}}^n$、$\tilde{x}_2 := U_2^T x\in{\mathbb{R}}^{m-n}$ 与 $\tilde{y} := V^T y\in{\mathbb{R}}^n$。因 $B^T U_2=0$，每步外梯度更新中 $\tilde{x}_2$ 的梯度分量恒为零，故 $\tilde{x}_2^{(k)}\equiv\tilde{x}_2^{(0)}$ 保持不变，即 $P_{\operatorname{null}(B^T)} x_k \equiv P_{\operatorname{null}(B^T)} x_0$！
 
-对其余 $n$ 对耦合标量 $(\tilde{x}_{1,j}, \tilde{y}_j)$（$j=1,\dots,n$），目标彻底解耦为 $n$ 个独立的标量双线性博弈 $\sigma_j \tilde{x}_{1,j}\tilde{y}_j$。由习题13.1，当 $0<\eta<1/\sigma_1 = 1/\|B\|_2$ 时，每对坐标平方和按因子 $r_j := 1 - \eta^2\sigma_j^2 + \eta^4\sigma_j^4 \in (0,1)$ 严格收缩，从而 $(\tilde{x}_1^{(k)}, \tilde{y}^{(k)})\to(0,0)$，原空间迭代点必线性收敛至唯一极限 $(P_{\operatorname{null}(B^T)}x_0,\, 0)$。记 $\rho_{\max} := \max_{1\le j\le n}(1-\eta^2\sigma_j^2+\eta^4\sigma_j^4)$，当 $\sigma_n \ll \sigma_1$ 且取 $\eta\approx \frac{1}{\sqrt{2}\sigma_1}$ 时，最慢方向对应最小奇异值 $\sigma_n=\sigma_{\min}(B)$，其单步收缩因子为 $r_n \approx 1 - \frac{1}{2\kappa(B)^2}$，故收敛步数按条件数平方 $O(\kappa(B)^2\log(1/\varepsilon))$ 增长。
+对其余 $n$ 对耦合标量 $(\tilde{x}_{1,j}, \tilde{y}_j)$（$j=1,\dots,n$），目标彻底解耦为 $n$ 个独立的标量双线性博弈 $\sigma_j \tilde{x}_{1,j}\tilde{y}_j$。由习题 13.1，当 $0<\eta<1/\sigma_1 = 1/\|B\|_2$ 时，每对坐标平方和按因子 $r_j := 1 - \eta^2\sigma_j^2 + \eta^4\sigma_j^4 \in (0,1)$ 严格收缩，从而 $(\tilde{x}_1^{(k)}, \tilde{y}^{(k)})\to(0,0)$，原空间迭代点必线性收敛至唯一极限 $(P_{\operatorname{null}(B^T)}x_0,\, 0)$。记 $\rho_{\max} := \max_{1\le j\le n}(1-\eta^2\sigma_j^2+\eta^4\sigma_j^4)$，当 $\sigma_n \ll \sigma_1$ 且取 $\eta\approx \frac{1}{\sqrt{2}\sigma_1}$ 时，最慢方向对应最小奇异值 $\sigma_n=\sigma_{\min}(B)$，其单步收缩因子为 $r_n \approx 1 - \frac{1}{2\kappa(B)^2}$，故收敛步数按条件数平方 $O(\kappa(B)^2\log(1/\varepsilon))$ 增长。
 
 ### 13.6
 
@@ -2685,7 +2685,7 @@ PCA eps=1e-3: v=(1.0000,0.0000) val=3.0000
 
 ### 14.1
 
-对标量系统 $\dot{x}=ax+bu$ 与代价 $\int_0^\infty (qx^2+ru^2)\,\mathrm{d} t$，将 $A=a, B=b, Q=q, R=r$ 代入连续代数 Riccati 方程 (定理 14.3)，得关于标量 $P$ 的一元二次方程：
+对标量系统 $\dot{x}=ax+bu$ 与代价 $\int_0^\infty (qx^2+ru^2)\,\mathrm{d} t$，将 $A=a, B=b, Q=q, R=r$ 代入连续代数 Riccati 方程 (14.5)，得关于标量 $P$ 的一元二次方程：
 
 $$
 2 a P - \frac{b^2}{r} P^2 + q = 0
@@ -2723,7 +2723,7 @@ $$
 $$
 \|Tv - v\|_\infty \le (1-\gamma)\cdot 0.01 = 0.05 \times 0.01 = 5\times 10^{-4}.
 $$
-2. 将定理 14.12 的两重不等式 (定理 14.12) 联立，可得贪心策略次优性关于残差的直接上界：
+2. 将定理 14.12 的两重不等式 (14.10) 联立，可得贪心策略次优性关于残差的直接上界：
 
 $$
 \|v^{\pi_v} - v^*\|_\infty
@@ -2797,7 +2797,7 @@ $$
   = \frac{70}{121}.
 $$
 
-现用策略梯度定理 (定理 14.13) 逐项验证。记检修为动作 $a_1$、运行至停机为动作 $a_0$，其对数策略导数为 $\partial_\theta \ln\pi_\theta(a_1\mid s_0) = 1-p$ 与 $\partial_\theta \ln\pi_\theta(a_0\mid s_0) = -p$。在 $\theta=0$ 处，两动作的 $q$ 值为 $q^\pi(s_0,a_1) = 1 + 0.9\cdot\frac{40}{11} = \frac{47}{11}$ 与 $q^\pi(s_0,a_0) = 3 = \frac{33}{11}$，故单次访问 $s_0$ 的得分贡献为
+现用定理 14.13 的式 (14.11) 逐项验证。记检修为动作 $a_1$、运行至停机为动作 $a_0$，其对数策略导数为 $\partial_\theta \ln\pi_\theta(a_1\mid s_0) = 1-p$ 与 $\partial_\theta \ln\pi_\theta(a_0\mid s_0) = -p$。在 $\theta=0$ 处，两动作的 $q$ 值为 $q^\pi(s_0,a_1) = 1 + 0.9\cdot\frac{40}{11} = \frac{47}{11}$ 与 $q^\pi(s_0,a_0) = 3 = \frac{33}{11}$，故单次访问 $s_0$ 的得分贡献为
 
 $$
 p(1-p)\bigl(q^\pi(s_0,a_1) - q^\pi(s_0,a_0)\bigr)
@@ -2858,7 +2858,7 @@ $$
 
 ### 14.6
 
-在连续倒立摆 LQR 中将 $R$ 改为 $4$，CARE (定理 14.3) 的 $(1,1)$ 分量方程化为 $2p_{12} - p_{12}^2/4 + 1 = 0$，即 $(p_{12}/4)^2 - 2(p_{12}/4) - \frac{1}{4} = 0$，正根给出角度增益 $K_1 = p_{12}/4 = 1 + \frac{\sqrt{5}}{2}$。在 Baird 反例中，半梯度更新忽略目标项 $\gamma P^\pi\Phi w$ 的参数梯度，而残差梯度法直接沿均方 Bellman 误差 $\frac{1}{2}\|(\Phi - \gamma P^\pi\Phi)w\|_{D_b}^2$ 的负梯度更新，其更新矩阵为对称半负定阵 $-(\Phi-\gamma P^\pi\Phi)^T D_b(\Phi-\gamma P^\pi\Phi)$，必保证稳定收敛。验证程序如下：
+在连续倒立摆 LQR 中将 $R$ 改为 $4$，CARE (14.5) 的 $(1,1)$ 分量方程化为 $2p_{12} - p_{12}^2/4 + 1 = 0$，即 $(p_{12}/4)^2 - 2(p_{12}/4) - \frac{1}{4} = 0$，正根给出角度增益 $K_1 = p_{12}/4 = 1 + \frac{\sqrt{5}}{2}$。在 Baird 反例中，半梯度更新忽略目标项 $\gamma P^\pi\Phi w$ 的参数梯度，而残差梯度法直接沿均方 Bellman 误差 $\frac{1}{2}\|(\Phi - \gamma P^\pi\Phi)w\|_{D_b}^2$ 的负梯度更新，其更新矩阵为对称半负定阵 $-(\Phi-\gamma P^\pi\Phi)^T D_b(\Phi-\gamma P^\pi\Phi)$，必保证稳定收敛。验证程序如下：
 
 ```python
 import numpy as np
@@ -2924,14 +2924,14 @@ k=400: SG |w|=5159.18 RG |w|= 8.76 RG_err=7.375e-03
 
 令中心化变量 $Y_i := X_i - 0.01 \in [-0.01, 0.99]$（区间长度 $b_i - a_i = 1$，一致绝对值上界 $M = 0.99 < 1$），总方差 $v = \sum_{i=1}^{1000}\operatorname{Var}(X_i) = 1000\times 0.01\times 0.99 = 9.9$，目标偏差 $t = 15$。
 
-1. **Hoeffding 不等式** (定理 15.2)：仅利用区间长度 $b_i-a_i=1$，得
+1. **Hoeffding 不等式** (15.1)：仅利用区间长度 $b_i-a_i=1$，得
 
 $$
 \mathbb{P}(S - 10 \ge 15)
     \le \exp\!\left(-\frac{2\times 15^2}{1000 \times 1^2}\right)
     = e^{-0.45} \approx 0.6376.
 $$
-2. **Bernstein 不等式** (定理 15.2)：同时利用小方差 $v=9.9$ 与幅值界 $M=0.99$（或保守取 $M=1$），得
+2. **Bernstein 不等式** (15.2)：同时利用小方差 $v=9.9$ 与幅值界 $M=0.99$（或保守取 $M=1$），得
 
 $$
 \mathbb{P}(S - 10 \ge 15)
@@ -2957,7 +2957,7 @@ $$
 
 当 $d > \frac{\pi e}{2}\approx 4.27$ 后底数严格小于 $1$，该比值随 $d$ 呈超指数衰减至 $0$。
 
-(b) 设 $U=(U_1,\dots,U_d)\sim\mathrm{Unif}([-1,1]^d)$，则各分量平方 $U_i^2 \in [0,1]$ 相互独立，且 $\mathbb{E}[U_i^2] = \frac{1}{2}\int_{-1}^1 u^2\,\mathrm{d} u = \frac{1}{3}$。对 $S_d = \sum_{i=1}^d (U_i^2 - \frac{1}{3})$ 应用双侧 Hoeffding 不等式 (定理 15.2)（每项区间长度 $1$，偏差 $t = d\varepsilon$），立得
+(b) 设 $U=(U_1,\dots,U_d)\sim\mathrm{Unif}([-1,1]^d)$，则各分量平方 $U_i^2 \in [0,1]$ 相互独立，且 $\mathbb{E}[U_i^2] = \frac{1}{2}\int_{-1}^1 u^2\,\mathrm{d} u = \frac{1}{3}$。对 $S_d = \sum_{i=1}^d (U_i^2 - \frac{1}{3})$ 应用双侧 Hoeffding 不等式 (15.1)（每项区间长度 $1$，偏差 $t = d\varepsilon$），立得
 
 $$
 \mathbb{P}\!\left(\left|\frac{1}{d}\|U\|_2^2 - \frac{1}{3}\right| \ge \varepsilon\right)
@@ -3011,7 +3011,7 @@ $$
   = \frac{106}{1024} = \frac{53}{512}.
 $$
 
-(c) 对一般奇数 $m$，中位数失败要求 $Z \ge m/2$。因 $\mathbb{E}[Z] = m p \le m/4$，故 $Z - \mathbb{E}[Z] \ge m/4$。对独立 $[0,1]$ 指示变量应用 Hoeffding 不等式 (定理 15.2)：
+(c) 对一般奇数 $m$，中位数失败要求 $Z \ge m/2$。因 $\mathbb{E}[Z] = m p \le m/4$，故 $Z - \mathbb{E}[Z] \ge m/4$。对独立 $[0,1]$ 指示变量应用 Hoeffding 不等式 (15.1)：
 
 $$
 \mathbb{P}(Z \ge m/2)
@@ -3118,7 +3118,7 @@ th=2.0: lam1=3.295 (th=3.375)
 
 (a) 对恒等转移矩阵 $P=I$，当 $x\neq y$ 时 $\pi(x)P(x,y) = 0 = \pi(y)P(y,x)$，当 $x=y$ 时恒等成立，故对任意正分布 $\pi$ 均满足细致平衡。然而 $P^t = I$，链永远停留在初始状态，永不收敛至 $\pi$。失效的前提是定理 16.3 中的**不可约性**（此时特征值 $\lambda_1=\lambda_2=\cdots=\lambda_n=1$，谱隙 $\gamma_\star = 0$，弛豫时间 $t_{\mathrm{rel}}=\infty$）。
 
-(b) 目标分布 $\pi=(\frac{1}{4},\frac{3}{4})$，提议对称（$Q_{12}=Q_{21}=1$）。按公式 (命题 16.2)：
+(b) 目标分布 $\pi=(\frac{1}{4},\frac{3}{4})$，提议对称（$Q_{12}=Q_{21}=1$）。按公式 (16.1)：
 
 $$
 \alpha_{12} = \min\!\left(1, \frac{3/4}{1/4}\right) = 1,
@@ -3350,7 +3350,7 @@ $$
 
 对任意单值映射 $T:{\mathbb{R}}\to{\mathbb{R}}$，推前测度 $T_\#\delta_0 = \delta_{T(0)}$ 仍是单点 Dirac 测度，不可能等于支持在两点的 $\nu$，故 Monge 问题无可行解。
 
-对一维高斯分布 $\mu=\mathcal{N}(m_0,\sigma_0^2),\,\nu=\mathcal{N}(m_1,\sigma_1^2)$，记标准正态分布函数为 $\Phi$。它们的分位数函数分别为 $F_\mu^{-1}(u) = m_0 + \sigma_0 \Phi^{-1}(u)$ 与 $F_\nu^{-1}(u) = m_1 + \sigma_1 \Phi^{-1}(u)$。令 $Z := \Phi^{-1}(U)\sim\mathcal{N}(0,1)$（$U\sim\mathrm{Unif}(0,1)$），代入定理 17.4 的公式 (定理 17.4) 得
+对一维高斯分布 $\mu=\mathcal{N}(m_0,\sigma_0^2),\,\nu=\mathcal{N}(m_1,\sigma_1^2)$，记标准正态分布函数为 $\Phi$。它们的分位数函数分别为 $F_\mu^{-1}(u) = m_0 + \sigma_0 \Phi^{-1}(u)$ 与 $F_\nu^{-1}(u) = m_1 + \sigma_1 \Phi^{-1}(u)$。令 $Z := \Phi^{-1}(U)\sim\mathcal{N}(0,1)$（$U\sim\mathrm{Unif}(0,1)$），代入定理 17.4 的公式 (17.5) 得
 
 $$
 \begin{aligned}
@@ -3378,7 +3378,7 @@ $$
 
 ### 17.3
 
-**方法（a）对偶法**：设 $v\in{\mathbb{R}}^d$ 为任意单位向量（$\|v\|_2=1$），令线性函数 $f_v(x):=\langle v, x\rangle$。由 Cauchy–Schwarz 不等式 $|f_v(x)-f_v(y)|=|\langle v,x-y\rangle|\le \|x-y\|_2$，故 $\|f_v\|_{\mathrm{Lip}}\le 1$。应用定理 17.3 的 (定理 17.3) 得
+**方法（a）对偶法**：设 $v\in{\mathbb{R}}^d$ 为任意单位向量（$\|v\|_2=1$），令线性函数 $f_v(x):=\langle v, x\rangle$。由 Cauchy–Schwarz 不等式 $|f_v(x)-f_v(y)|=|\langle v,x-y\rangle|\le \|x-y\|_2$，故 $\|f_v\|_{\mathrm{Lip}}\le 1$。应用定理 17.3 的 (17.4) 得
 
 $$
 W_1(\mu,\nu)
@@ -3542,7 +3542,7 @@ $$
 
 ### 18.2
 
-Poisson 分布的概率质量函数为 $p_\lambda(x) = \frac{\lambda^x e^{-\lambda}}{x!} = \frac{1}{x!}\exp(x\log\lambda - \lambda)$（$x\in{\mathbb{N}}$）。对照 (定义 18.1)，取基密度 $h(x)=\frac{1}{x!}$、充分统计量 $T(x)=x$、自然参数 $\theta=\log\lambda\in{\mathbb{R}}$，则对数配分函数为
+Poisson 分布的概率质量函数为 $p_\lambda(x) = \frac{\lambda^x e^{-\lambda}}{x!} = \frac{1}{x!}\exp(x\log\lambda - \lambda)$（$x\in{\mathbb{N}}$）。对照 (18.1)，取基密度 $h(x)=\frac{1}{x!}$、充分统计量 $T(x)=x$、自然参数 $\theta=\log\lambda\in{\mathbb{R}}$，则对数配分函数为
 
 $$
 A(\theta) = e^\theta.
@@ -3616,7 +3616,7 @@ $$
 
 ### 18.4
 
-由基本最优性不等式 (定理 18.11)，利用 $\|\frac{1}{n}X^T\xi\|_\infty\le c\lambda$ 与 $\|\beta^*\|_1 - \|\beta^*+\Delta\|_1 \le \|\Delta_S\|_1 - \|\Delta_{S^c}\|_1$ 得
+由基本最优性不等式 (18.13)，利用 $\|\frac{1}{n}X^T\xi\|_\infty\le c\lambda$ 与 $\|\beta^*\|_1 - \|\beta^*+\Delta\|_1 \le \|\Delta_S\|_1 - \|\Delta_{S^c}\|_1$ 得
 
 $$
 \frac{1}{2n}\|X\Delta\|_2^2
@@ -3643,7 +3643,7 @@ $$
 
 ### 18.5
 
-(i) 对任意固定 $m\in{\mathbb{R}}^d$，作平移换元 $\widetilde{X} := X - m \sim \mathcal{N}(\theta - m,\ \sigma^2 I_d)$，并记 $\widetilde\theta := \theta - m$。于是 $\widehat\theta_m(X) - \theta = \widehat\theta_{\mathrm{JS}}(\widetilde{X}) - \widetilde\theta$，直接套用定理 18.13 的 (定理 18.13) 得
+(i) 对任意固定 $m\in{\mathbb{R}}^d$，作平移换元 $\widetilde{X} := X - m \sim \mathcal{N}(\theta - m,\ \sigma^2 I_d)$，并记 $\widetilde\theta := \theta - m$。于是 $\widehat\theta_m(X) - \theta = \widehat\theta_{\mathrm{JS}}(\widetilde{X}) - \widetilde\theta$，直接套用定理 18.13 的 (18.17) 得
 
 $$
 \mathbb{E}_\theta\|\widehat\theta_m(X)-\theta\|_2^2
@@ -3663,7 +3663,7 @@ $$
   = \frac{1}{d-2}.
 $$
 
-于是 $\mathbb{E}_0[\|X\|_2^{-2}] = \frac{1}{(d-2)\sigma^2}$，代入 (定理 18.13) 得精确风险 $\mathbb{E}_0\|\widehat\theta_{\mathrm{JS}}\|_2^2 = d\sigma^2 - (d-2)^2\sigma^4\cdot\frac{1}{(d-2)\sigma^2} = 2\sigma^2$。对一般 $\theta\in{\mathbb{R}}^d$，因函数 $t\mapsto 1/t$ 在 $(0,\infty)$ 上严格凸，由 Jensen 不等式有
+于是 $\mathbb{E}_0[\|X\|_2^{-2}] = \frac{1}{(d-2)\sigma^2}$，代入 (18.17) 得精确风险 $\mathbb{E}_0\|\widehat\theta_{\mathrm{JS}}\|_2^2 = d\sigma^2 - (d-2)^2\sigma^4\cdot\frac{1}{(d-2)\sigma^2} = 2\sigma^2$。对一般 $\theta\in{\mathbb{R}}^d$，因函数 $t\mapsto 1/t$ 在 $(0,\infty)$ 上严格凸，由 Jensen 不等式有
 
 $$
 \mathbb{E}_\theta\!\left[\frac{1}{\|X\|_2^2}\right]
@@ -3671,7 +3671,7 @@ $$
   = \frac{1}{d\sigma^2 + \|\theta\|_2^2}.
 $$
 
-将其代入 (定理 18.13)（注意负号改变不等号方向），立得对一切 $\theta\in{\mathbb{R}}^d$ 成立的显式风险上界：
+将其代入 (18.17)（注意负号改变不等号方向），立得对一切 $\theta\in{\mathbb{R}}^d$ 成立的显式风险上界：
 
 $$
 \mathbb{E}_\theta\|\widehat\theta_{\mathrm{JS}}(X)-\theta\|_2^2
@@ -3736,7 +3736,7 @@ Spiky e1e1^T  : rel_err=1.00e+00 rank=0
 
 ### 19.1
 
-当 $P_{\theta_0}=P_{\theta_1}$ 时，总变差 $\mathrm{TV}(P_{\theta_0}, P_{\theta_1}) = 0$。记 $2a := \rho(\theta_0,\theta_1) > 0$，代入定理 19.6 的 Le Cam 两点下界 (定理 19.6) 立得
+当 $P_{\theta_0}=P_{\theta_1}$ 时，总变差 $\mathrm{TV}(P_{\theta_0}, P_{\theta_1}) = 0$。记 $2a := \rho(\theta_0,\theta_1) > 0$，代入定理 19.6 的 Le Cam 两点下界 (19.6) 立得
 
 $$
 \mathfrak{M}(\Theta,\rho^2) \ge \frac{a^2}{2}(1 - 0) = \frac{\rho(\theta_0,\theta_1)^2}{8} > 0,
@@ -3753,7 +3753,7 @@ $$
   = 2a\log\frac{1+2a}{1-2a}.
 $$
 
-利用初等不等式 $\log\frac{1+u}{1-u} \le \frac{2u}{1-u^2} \le \frac{8}{3}u$（对 $u=2a\in(0,\frac{1}{2}]$ 成立，因 $1-u^2\ge\frac{3}{4}$），得 $\mathrm{KL}(P_1\|P_0) \le \frac{32}{3}a^2$。由 KL 张量化与 Pinsker 不等式 (定理 19.2)：
+利用初等不等式 $\log\frac{1+u}{1-u} \le \frac{2u}{1-u^2} \le \frac{8}{3}u$（对 $u=2a\in(0,\frac{1}{2}]$ 成立，因 $1-u^2\ge\frac{3}{4}$），得 $\mathrm{KL}(P_1\|P_0) \le \frac{32}{3}a^2$。由 KL 张量化与 Pinsker 不等式 (19.3)：
 
 $$
 \mathrm{TV}(P_1^{\otimes n}, P_0^{\otimes n})
@@ -3762,11 +3762,11 @@ $$
   = 4a\sqrt{\frac{n}{3}}.
 $$
 
-令 $a := \min\bigl\{\frac{1}{4},\, \frac{\sqrt{3}}{8\sqrt{n}}\bigr\}$，使 $\mathrm{TV}\le \frac{1}{2}$。代入 (定理 19.6)，当 $n\ge 1$ 时得 $\mathfrak{M}_n \ge \frac{a^2}{2}\cdot\frac{1}{2} = \frac{3}{256 n} = \Omega(1/n)$，与样本比例风险 $\frac{p(1-p)}{n}\le \frac{1}{4n}$ 阶数匹配。
+令 $a := \min\bigl\{\frac{1}{4},\, \frac{\sqrt{3}}{8\sqrt{n}}\bigr\}$，使 $\mathrm{TV}\le \frac{1}{2}$。代入 (19.6)，当 $n\ge 1$ 时得 $\mathfrak{M}_n \ge \frac{a^2}{2}\cdot\frac{1}{2} = \frac{3}{256 n} = \Omega(1/n)$，与样本比例风险 $\frac{p(1-p)}{n}\le \frac{1}{4n}$ 阶数匹配。
 
 ### 19.2
 
-按定义 (定义 19.9) 将 $\mathcal{F}_B$ 代入，并交换内积与求和次序：
+按定义式 (19.11) 将 $\mathcal{F}_B$ 代入，并交换内积与求和次序：
 
 $$
 \widehat{\mathfrak{R}}_n(\mathcal{F}_B; X)
@@ -3806,7 +3806,7 @@ $$
   = \frac{n r^2}{2\sigma^2}.
 $$
 
-代入定理 19.6 的互信息上界 (定理 19.6) 得 $I(J; X^n) \le \frac{n r^2}{2\sigma^2}$。因为 $d\ge 4$，有 $\log 2 \le \frac{1}{2}\log d$；选取半径使 $\frac{n r^2}{2\sigma^2} = \frac{1}{4}\log d$，即 $r^2 := \frac{\sigma^2 \log d}{2n}$。代入 Fano 下界 (定理 19.6) 得错误率下界与平方风险下界：
+代入定理 19.6 的互信息上界 (19.8) 得 $I(J; X^n) \le \frac{n r^2}{2\sigma^2}$。因为 $d\ge 4$，有 $\log 2 \le \frac{1}{2}\log d$；选取半径使 $\frac{n r^2}{2\sigma^2} = \frac{1}{4}\log d$，即 $r^2 := \frac{\sigma^2 \log d}{2n}$。代入 Fano 下界 (19.7) 得错误率下界与平方风险下界：
 
 $$
 p_e \ge 1 - \frac{\frac{1}{4}\log d + \frac{1}{2}\log d}{\log d} = \frac{1}{4},

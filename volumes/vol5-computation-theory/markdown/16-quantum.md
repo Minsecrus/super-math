@@ -12,7 +12,7 @@
 量子力学在有限维复 Hilbert 空间上公理化地统一了态演化、复合系统、开放噪声信道与测量统计。
 
 > [!NOTE] 定义 16.1（量子比特、密度矩阵、约化态与 Kraus 信道）
-> 1. **纯态与量子比特**：单个量子比特的**纯态**是 ${\mathbb{C}}^2$ 中的单位向量 $\ket{\psi}=\alpha\ket{0}+\beta\ket{1}$（$|\alpha|^2+|\beta|^2=1$，相差全局相位 $e^{i\phi}$ 的向量等价）；$n$ 量子比特复合系统由张量积空间 $\mathcal{H}=({\mathbb{C}}^2)^{\otimes n}\cong{\mathbb{C}}^{2^n}$ 承载，封闭演化由酉算子 $U$（$U^\dagger U=I$）给出。
+> 1. **纯态与量子比特**：单个量子比特的**纯态**是 ${\mathbb{C}}^2$ 中的单位向量 $\ket{\psi}=\alpha\ket{0}+\beta\ket{1}$（$|\alpha|^2+|\beta|^2=1$，相差全局相位 $e^{i\phi}$ 的向量等价）；$n$ 量子比特复合系统由张量积空间 $\mathcal{H}=({\mathbb{C}}^2)^{\otimes n}\cong{\mathbb{C}}^{2^n}$ 承载，封闭演化由酉算子 $U$（$U^\dagger U=I$）给出。（注：本章采用物理 Dirac bra-ket 约定，复内积 $\braket{\phi}{\psi}$ 对第一变元共轭线性、对第二变元线性，与卷二·第 12 章 Hilbert 空间约定一致，而与第 5 章第二变元共轭线性约定互换槽位。）
 > 2. **密度矩阵与混态**：一般量子态（**混态**）由 $\mathcal{H}$ 上半正定、迹为 $1$ 的 Hermitian 算子 $\rho$（$\rho\succeq 0,\ \operatorname{Tr}(\rho)=1$）描述。若系综以概率 $p_k$ 处于纯态 $\ket{\psi_k}$，则 $\rho=\sum_k p_k\ket{\psi_k}\bra{\psi_k}$。$\rho$ 为纯态当且仅当 $\operatorname{Tr}(\rho^2)=1$（等价于 $\mathrm{rank}(\rho)=1$）。
 > 3. **测量与偏迹**：广义测量（POVM）由满足 $\sum_k M_k^\dagger M_k=I$ 的算子族 $\{M_k\}$ 定义，结果 $k$ 的概率为 $p_k=\operatorname{Tr}(M_k\rho M_k^\dagger)$（投影测量满足 $P_k^2=P_k=P_k^\dagger$，$p_k=\operatorname{Tr}(\rho P_k)$）。对二分系统 $\mathcal{H}_A\otimes\mathcal{H}_B$ 上的联合态 $\rho_{AB}$，子系统 $A$ 的**约化态**定义为**偏迹** $\rho_A:=\operatorname{Tr}_B(\rho_{AB})$，其唯一确定一切局域可观测量期望 $\operatorname{Tr}((O_A\otimes I_B)\rho_{AB})=\operatorname{Tr}(O_A\rho_A)$。
 > 4. **量子信道（CPTP 映射）**：开放量子系统的物理演化由完全正定保迹映射 $\mathcal{E}$ 描述，等价于存在**Kraus 表示**
@@ -40,8 +40,7 @@
 > 2. **量子 Tsirelson 界**：任意有限维共享量子态 $\ket{\psi}$ 与局域测量均满足
 >
 > $$
->
->     \bigl|\bra{\psi}\mathcal{B}\ket{\psi}\bigr| \le 2\sqrt{2},
+> \bigl|\bra{\psi}\mathcal{B}\ket{\psi}\bigr| \le 2\sqrt{2}, \tag{16.1}
 > $$
 >
 >   对应最大量子获胜概率 $\frac{1}{2}+\frac{\sqrt{2}}{4}=\cos^2(\pi/8)\approx 0.8536$，且等号在共享 Bell 态 $\ket{\Phi^+}$ 与测量 $A_0=Z, A_1=X, B_0=\frac{Z+X}{\sqrt{2}}, B_1=\frac{Z-X}{\sqrt{2}}$ 处严格达到。
@@ -51,8 +50,7 @@
 （2）直接计算 Hermitian 算子 $\mathcal{B}$ 的平方。利用 $A_x^2=I, B_y^2=I$ 以及局域算子可交换性 $(A_x\otimes I)(I\otimes B_y)=A_x\otimes B_y$，展开 $\mathcal{B}^2$：四项平方之和为 $4I$；同侧交叉项 $(A_0\otimes B_0)(A_0\otimes B_1)$ 与 $-(A_1\otimes B_0)(A_1\otimes B_1)$ 等成对精确抵消；仅余四个异侧交叉项合并为对易子张量积：
 
 $$
-
-  \mathcal{B}^2 = 4I - [A_0, A_1]\otimes [B_0, B_1],
+\mathcal{B}^2 = 4I - [A_0, A_1]\otimes [B_0, B_1], \tag{16.2}
 $$
 
 其中 $[U,V]:=UV-VU$。因 $A_x, B_y$ 谱范数均为 $1$，由三角不等式与次乘性得 $\|[A_0,A_1]\|\le \|A_0 A_1\|+\|A_1 A_0\|\le 2$，同理 $\|[B_0,B_1]\|\le 2$。由此
@@ -61,7 +59,7 @@ $$
 \|\mathcal{B}^2\| \le 4\|I\| + \|[A_0,A_1]\|\cdot\|[B_0,B_1]\| \le 4 + 2\times 2 = 8.
 $$
 
-由于 $\mathcal{B}$ 为 Hermitian 算子，其谱范数满足 $\|\mathcal{B}\|=\sqrt{\|\mathcal{B}^2\|}\le 2\sqrt{2}$，立得 (定理 16.2)。
+由于 $\mathcal{B}$ 为 Hermitian 算子，其谱范数满足 $\|\mathcal{B}\|=\sqrt{\|\mathcal{B}^2\|}\le 2\sqrt{2}$，立得 (16.1)。
 
 最后验证紧性：对 Pauli 矩阵 $Z=\mathrm{diag}(1,-1)$ 与 $X=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$，因 $XZ=-ZX$，知 $B_0,B_1=\frac{Z\pm X}{\sqrt{2}}$ 均满足 $B_y^2=I$。在 $\ket{\Phi^+}$ 上易算 $(Z\otimes Z)\ket{\Phi^+}=\ket{\Phi^+}$、$(X\otimes X)\ket{\Phi^+}=\ket{\Phi^+}$，而 $(Z\otimes X)\ket{\Phi^+}$ 与 $(X\otimes Z)\ket{\Phi^+}$ 均与 $\ket{\Phi^+}$ 正交，于是 $\bra{\Phi^+}A_0\otimes B_0\ket{\Phi^+}=\bra{\Phi^+}A_0\otimes B_1\ket{\Phi^+}=\bra{\Phi^+}A_1\otimes B_0\ket{\Phi^+}=\frac{1}{\sqrt{2}}$，且 $\bra{\Phi^+}A_1\otimes B_1\ket{\Phi^+}=-\frac{1}{\sqrt{2}}$，总和恰为 $4/\sqrt{2}=2\sqrt{2}$。 $\blacksquare$
 
@@ -84,8 +82,7 @@ $$
 > 设发送方按分布 $p_x$ 制备态 $\rho_x$ 传输至接收方，接收方对收到的量子系统施加任意 POVM 测量 $\{M_y\}$ 获得经典输出随机变量 $Y$。则经典互信息 $I(X:Y)$ 必满足
 >
 > $$
->
->   I(X:Y) \le \chi(\{p_x,\rho_x\}) \le \log_2 d,
+> I(X:Y) \le \chi(\{p_x,\rho_x\}) \le \log_2 d, \tag{16.3}
 > $$
 >
 > 其中 $d=\dim\mathcal{H}$ 为载体维度。特别地，$n$ 个量子比特（$d=2^n$）单次传递至多可提取 $n$ 比特经典信息。
@@ -104,7 +101,7 @@ $$
 I(X:Y) = I(X:M)_\sigma \le I(X:QM)_\sigma = I(X:Q)_\rho = \chi(\{p_x,\rho_x\}).
 $$
 
-再由 $S(\rho_x)\ge 0$ 与 $S(\sum_x p_x\rho_x)\le \log_2 d$ 即得 (定理 16.4)。 $\blacksquare$
+再由 $S(\rho_x)\ge 0$ 与 $S(\sum_x p_x\rho_x)\le \log_2 d$ 即得 (16.3)。 $\blacksquare$
 
 #### 例 16.5（Werner 含噪纠缠态的 CHSH 退相干阈值）
 
@@ -128,9 +125,8 @@ $$
 > 将 $x\in\{0,\dots,2^m-1\}$ 写成二进制 $x=\sum_{j=1}^m x_j 2^{m-j}$，并记二进制小数 $0.x_j\cdots x_m := \sum_{k=j}^m x_k 2^{j-k-1}$。则
 >
 > $$
->
->   \mathrm{QFT}_{2^m}\ket{x_1\cdots x_m}
->   = \bigotimes_{\ell=1}^{m} \frac{\ket{0} + e^{2\pi i\, 0.x_{m-\ell+1}\cdots x_m}\ket{1}}{\sqrt{2}}.
+> \mathrm{QFT}_{2^m}\ket{x_1\cdots x_m}
+>   = \bigotimes_{\ell=1}^{m} \frac{\ket{0} + e^{2\pi i\, 0.x_{m-\ell+1}\cdots x_m}\ket{1}}{\sqrt{2}}. \tag{16.4}
 > $$
 >
 > 由此，$\mathrm{QFT}_{2^m}$ 可由 $m$ 个 Hadamard 门、$\binom{m}{2}$ 个受控相移门 $R_k=\mathrm{diag}(1, e^{2\pi i/2^k})$（$2\le k\le m$）及 $\lfloor m/2\rfloor$ 个比特反转交换门（总门数 $O(m^2)$）精确实现。
@@ -150,7 +146,7 @@ $$
     \prod_{\ell=1}^{m} e^{2\pi i\, y_\ell (0.x_{m-\ell+1}\cdots x_m)}\ket{y_\ell},
 $$
 
-交换求和与乘积即得 (命题 16.7)。按线路从第 $1$ 比特依次到第 $m$ 比特执行：对第 $j$ 比特施加 Hadamard 门生成 $\frac{1}{\sqrt{2}}(\ket{0}+e^{2\pi i\,0.x_j}\ket{1})$，再以第 $j+1,\dots,m$ 比特为控制位依次施以 $R_2,\dots,R_{m-j+1}$ 将相位累积为 $0.x_j x_{j+1}\cdots x_m$；全部完成后反转 $m$ 个比特次序即精确得到 (命题 16.7)，总门数为 $\frac{m(m+1)}{2}+\lfloor m/2\rfloor=O(m^2)$。 $\blacksquare$
+交换求和与乘积即得 (16.4)。按线路从第 $1$ 比特依次到第 $m$ 比特执行：对第 $j$ 比特施加 Hadamard 门生成 $\frac{1}{\sqrt{2}}(\ket{0}+e^{2\pi i\,0.x_j}\ket{1})$，再以第 $j+1,\dots,m$ 比特为控制位依次施以 $R_2,\dots,R_{m-j+1}$ 将相位累积为 $0.x_j x_{j+1}\cdots x_m$；全部完成后反转 $m$ 个比特次序即精确得到 (16.4)，总门数为 $\frac{m(m+1)}{2}+\lfloor m/2\rfloor=O(m^2)$。 $\blacksquare$
 
 将 QFT 的逆变换与受控幂运算结合，便得到量子算法的核心子程序——相位估计与 Shor 周期分解。
 
@@ -196,8 +192,7 @@ $$
 > 设 $f:\{0,\dots,N-1\}\to\{0,1\}$ 恰有 $M$ 个标记目标（$1\le M<N$），相位预言机定义为 $O_f\ket{x}:=(-1)^{f(x)}\ket{x}$。令均匀叠加态 $\ket{s}:=\frac{1}{\sqrt{N}}\sum_{x=0}^{N-1}\ket{x}$，**扩散算子** $D:=2\ket{s}\bra{s}-I$，记角度 $\theta:=\arcsin\sqrt{M/N}\in(0,\pi/2)$。从 $\ket{s}$ 出发重复施加 $k$ 次 Grover 迭代 $G:=D O_f$ 后，测量命中目标的概率精确为
 >
 > $$
->
->   p_k = \sin^2\bigl((2k+1)\theta\bigr).
+> p_k = \sin^2\bigl((2k+1)\theta\bigr). \tag{16.5}
 > $$
 >
 > 特别取 $k^*=\bigl\lfloor\frac{\pi}{4\theta}\bigr\rfloor = O(\sqrt{N/M})$，成功概率至少为 $1-M/N$。
@@ -215,7 +210,7 @@ $$
 - $O_f$ 保持 $\ket{w^\perp}$ 不变而翻转 $\ket{w}$ 的符号，故在 $\mathcal{P}$ 上是关于轴 $\ket{w^\perp}$ 的镜面反射；
 - $D=2\ket{s}\bra{s}-I$ 保持 $\ket{s}$ 不变而翻转 $\mathcal{P}$ 中与 $\ket{s}$ 正交的方向，故在 $\mathcal{P}$ 上是关于轴 $\ket{s}$ 的镜面反射。
 
-平面上相继关于夹角为 $\theta$ 的两条直线反射，等价于逆时针旋转 $2\theta$！因此 $G\bigl(\cos\alpha\ket{w^\perp}+\sin\alpha\ket{w}\bigr)=\cos(\alpha+2\theta)\ket{w^\perp}+\sin(\alpha+2\theta)\ket{w}$。由初角 $\alpha_0=\theta$ 归纳即得 $G^k\ket{s}=\cos((2k+1)\theta)\ket{w^\perp}+\sin((2k+1)\theta)\ket{w}$，测量落入 $W$ 的概率即为 (定理 16.10)。令 $(2k+1)\theta$ 最接近 $\pi/2$ 时，相位偏离至多 $\theta$，故 $p_{k^*}\ge \cos^2\theta = 1 - M/N$。 $\blacksquare$
+平面上相继关于夹角为 $\theta$ 的两条直线反射，等价于逆时针旋转 $2\theta$！因此 $G\bigl(\cos\alpha\ket{w^\perp}+\sin\alpha\ket{w}\bigr)=\cos(\alpha+2\theta)\ket{w^\perp}+\sin(\alpha+2\theta)\ket{w}$。由初角 $\alpha_0=\theta$ 归纳即得 $G^k\ket{s}=\cos((2k+1)\theta)\ket{w^\perp}+\sin((2k+1)\theta)\ket{w}$，测量落入 $W$ 的概率即为 (16.5)。令 $(2k+1)\theta$ 最接近 $\pi/2$ 时，相位偏离至多 $\theta$，故 $p_{k^*}\ge \cos^2\theta = 1 - M/N$。 $\blacksquare$
 
 能否把无结构搜索进一步从 $\Theta(\sqrt{N})$ 加速至 $O(\operatorname{polylog} N)$？BBBV 混合论证下界给出了否定的铁证。
 
@@ -302,12 +297,11 @@ $$
 > 设码空间 $\mathcal{C}\subseteq\mathcal{H}$ 的正交投影算子为 $P_{\mathcal{C}}$，噪声信道的 Kraus 误差算子集合为 $\mathcal{E}=\{E_a\}$。则存在 CPTP 修复信道 $\mathcal{R}$ 使对一切支集在 $\mathcal{C}$ 上的态 $\rho$ 均有 $(\mathcal{R}\circ\mathcal{E})(\rho)\propto\rho$，当且仅当存在与逻辑态无关的 Hermitian 矩阵 $(c_{ab})$，满足
 >
 > $$
->
->   P_{\mathcal{C}} E_a^\dagger E_b P_{\mathcal{C}} = c_{ab}\, P_{\mathcal{C}},
->   \qquad \forall a,b.
+> P_{\mathcal{C}} E_a^\dagger E_b P_{\mathcal{C}} = c_{ab}\, P_{\mathcal{C}},
+>   \qquad \forall a,b. \tag{16.6}
 > $$
 
-**证明.** *充分性（$\Leftarrow$）*：对 Hermitian 矩阵 $c=(c_{ab})$ 作谱分解 $u c u^\dagger = \mathrm{diag}(d_k)$（$u$ 为酉阵，$d_k\in{\mathbb{R}}$），定义线性重组误差算子 $F_k := \sum_a u_{ka}^* E_a$。代入 (定理 16.15) 得
+**证明.** *充分性（$\Leftarrow$）*：对 Hermitian 矩阵 $c=(c_{ab})$ 作谱分解 $u c u^\dagger = \mathrm{diag}(d_k)$（$u$ 为酉阵，$d_k\in{\mathbb{R}}$），定义线性重组误差算子 $F_k := \sum_a u_{ka}^* E_a$。代入 (16.6) 得
 
 $$
 P_{\mathcal{C}} F_k^\dagger F_\ell P_{\mathcal{C}}
@@ -356,7 +350,7 @@ $$
 >
 > 则 $\mathcal{C}(\mathcal{S})$ 可精确纠正 $\mathrm{span}(\mathcal{E})$ 中的任意误差信道。特别地，$[[n,k,d]]$ 码可纠正任意权重不超过 $t=\lfloor(d-1)/2\rfloor$ 的量子错误。
 
-**证明.** 任取 $E_a, E_b\in\mathcal{E}$ 并记 $F:=E_a^\dagger E_b\in\mathcal{P}_n$，检验定理 16.15 的条件 (定理 16.15)：
+**证明.** 任取 $E_a, E_b\in\mathcal{E}$ 并记 $F:=E_a^\dagger E_b\in\mathcal{P}_n$，检验定理 16.15 的条件 (16.6)：
 
 - 若 $F\in\mathcal{S}$（允许相差相位 $\pm 1,\pm i$），则在码空间 $\mathcal{C}(\mathcal{S})$ 上 $F$ 恒作用为标量 $c_{ab}I$，故 $P_{\mathcal{C}} F P_{\mathcal{C}} = c_{ab} P_{\mathcal{C}}$；
 - 若存在 $g\in\mathcal{S}$ 与 $F$ 反对易（$Fg=-gF$），利用 $g P_{\mathcal{C}} = P_{\mathcal{C}} g = P_{\mathcal{C}}$ 得
@@ -402,7 +396,7 @@ g_1^X &= X_1 X_3 X_5 X_7, & g_2^X &= X_2 X_3 X_6 X_7, & g_3^X &= X_4 X_5 X_6 X_7
 $$
 
   由于 $H$ 满足自正交条件 $HH^\top=0\pmod 2$（同行重合 $4$ 位、异行重合 $2$ 位），任意 $g_a^X$ 与 $g_b^Z$ 均对易，编码 $k=7-6=1$ 个逻辑比特（逻辑算子 $\overline{X}=X^{\otimes 7},\ \overline{Z}=Z^{\otimes 7}$ 亦等价于权 $3$ 算子 $X_1 X_2 X_3, Z_1 Z_2 Z_3$，故码距 $d=3$）。单个比特翻转 $X_j$ 在三项 $Z$-稳定子中读出的症状恰是编号 $j$ 的二进制表示；单个相位翻转 $Z_j$ 在三项 $X$-稳定子中读出 $j$；而 $Y_j=i X_j Z_j$ 在两组症状中同时读出 $j$！全部 $1+21=22$ 种无错与单比特 Pauli 误差症状两两互异，可完美纠正任意单比特错误。
-2. **环面码与平面表面码**：在 $L\times L$ 环面方格网的 $2L^2$ 条边上放置物理量子比特，对每个顶点 $v$ 定义星形稳定子 $A_v:=\prod_{e\ni v} X_e$（权 $4$），对每个面 $p$ 定义面片稳定子 $B_p:=\prod_{e\in\partial p} Z_e$（权 $4$）。任意星形与面片共享 $0$ 条或 $2$ 条边，故全体稳定子两两对易且*严格几何局域*。恒等约束 $\prod_v A_v = \prod_p B_p = I$ 使独立生成元数为 $r=2L^2-2$，编码 $k=2$ 个逻辑比特；逻辑算子对应环面两条非平凡同调圈（卷四·第 16 章），最小权即码距 $d=L$，构成参数 $[[2L^2, 2, L]]$ 的拓扑稳定子码（剪开边界即得平面 $[[L^2+(L-1)^2, 1, L]]$ 表面码）。
+2. **环面码与平面表面码**：在 $L\times L$ 环面方格网的 $2L^2$ 条边上放置物理量子比特，对每个顶点 $v$ 定义星形稳定子 $A_v:=\prod_{e\ni v} X_e$（权 $4$），对每个面 $p$ 定义面片稳定子 $B_p:=\prod_{e\in\partial p} Z_e$（权 $4$）。任意星形与面片共享 $0$ 条或 $2$ 条边，故全体稳定子两两对易且*严格几何局域*。恒等约束 $\prod_v A_v = \prod_p B_p = I$ 使独立生成元数为 $r=2L^2-2$，编码 $k=2$ 个逻辑比特；逻辑算子对应环面两条非平凡同调圈（卷四·第 10 章），最小权即码距 $d=L$，构成参数 $[[2L^2, 2, L]]$ 的拓扑稳定子码（剪开边界即得平面 $[[L^2+(L-1)^2, 1, L]]$ 表面码）。
 
 ## 16.4 算法镜像：Python 量子模拟器——Shor、Grover 与 Steane 纠错
 
@@ -434,7 +428,7 @@ print(f"Bell entropy: S(AB)={s_ab:.1f} S(A)={s_a:.1f} bit")
 
 # 1. QFT 门分解 + 相位估计分解 N=15 (a=7, 真阶 r=4)
 def apply_inv_qft_on_top(psi, m, w_bits):
-    # 在高 m 比特辅助寄存器上执行逆 QFT 线路(命题 16.6)
+    # 在高 m 比特辅助寄存器上执行逆 QFT 线路(命题 16.7)
     st = psi.reshape([2] * (m + w_bits))
     for i in range(m // 2):
         st = np.swapaxes(st, i, m - 1 - i)
@@ -566,7 +560,7 @@ Steane [[7,1,3]]: 21 Paulis min_fid=1.000000
 四组全态矢量与密度矩阵结果与本章解析定理严丝合缝：（1）Bell 态联合熵精确为 $0$ 而单方约化熵高达 $1$ 比特，量化体现了纯态纠缠与局域混态并存的反直觉现象；（2）对 $N=15, a=7$，逆 $\mathrm{QFT}_{16}^\dagger$ 门线路将全部概率均匀汇聚在周期峰 $y\in\{0,4,8,12\}$（各占精确概率 $0.25$），对 $4/16=1/4$ 取连分数立得真阶 $r=4$ 与因子 $(3,5)$；（3）$N=64$ 的 Grover 旋转在 $k=1,3,6$ 步分别将命中率推升至 $0.1348, 0.5914, 0.9966$，与公式 $\sin^2((2k+1)\arcsin(1/8))$ 吻合至 $10^{-12}$ 量级；（4）在 $128$ 维 Steane $[[7,1,3]]$ 稳定子码空间中，任意复叠加逻辑态遭受全部 $21$ 种单比特 $X/Y/Z$ 错误后，经二进制症状解码修复的保真度均精确回到 $1.000000$，印证了 Knill–Laflamme 正交误差子空间修复机制。
 
 > [!NOTE] 多维视角与跨卷贯通：张量积、同调与复杂度版图
-> 1. **与范畴、代数、拓扑的跨卷共鸣**：量子复合系统与偏迹是卷一·第 12 章张量积与对偶的物理化身；QFT 的 $O(m^2)$ 线路分解与第 17 章的经典快速 Fourier 变换（FFT/NTT）同源；Steane 码根植于第 18 章的对偶经典线性编码，而环面码与表面码则把卷四·第 16 章的 ${\mathbb{Z}}_2$-同调群与非平凡闭圈直接转化为容错量子存储器。
+> 1. **与范畴、代数、拓扑的跨卷共鸣**：量子复合系统与偏迹是卷一·第 12 章张量积与对偶的物理化身；QFT 的 $O(m^2)$ 线路分解与第 17 章的经典快速 Fourier 变换（FFT/NTT）同源；Steane 码根植于第 18 章的对偶经典线性编码，而环面码与表面码则把卷四·第 10 章的 ${\mathbb{Z}}_2$-同调群与非平凡闭圈直接转化为容错量子存储器。
 > 2. **与经典复杂度类的边界关系**：本章确立了 $\mathsf{BPP}\subseteq\mathsf{BQP}\subseteq\mathsf{P}^{\sharpP}\subseteq\mathsf{PSPACE}$ 的宏观坐标，将第 14 章的积和式计数与第 15 章的概率交互验证纳入同一张计算能力光谱；而 Shor 算法对大整数分解与离散对数的多项式攻破，直接催生了第 20 章的抗量子格密码体系。
 
 ## 本章习题

@@ -64,6 +64,8 @@
   由函子律，必有 $\pi_1(r) \circ \pi_1(i) = \pi_1(r \circ i) = \pi_1(\id_{S^1}) = \id_{\pi_1(S^1, x_0)}$。然而由代数拓扑知 $\pi_1(S^1, x_0) \iso \Z$，而可缩圆盘满足 $\pi_1(D^2, x_0) \iso \{0\}$！穿过平凡群 $\{0\}$ 的复合群同态 $\Z \to \{0\} \to \Z$ 必为零同态，绝不可能等于将生成元 $1$ 映至 $1$ 的恒等同态 $\id_\Z$。矛盾！故 $f$ 必有不动点。
 \end{proof}
 
+（注：上述证明所用的 $\pi_1(S^1) \iso \Z$ 将于卷四·第~9 章补全闭环；Brouwer 不动点定理的光滑、同调与组合等异路证法另见卷四·第~1、3、10 章与卷五·第~9 章。）
+
 \begin{example}[横跨数学各分支的核心函子群像]\label{ex:ch3-functors-zoo}
   \begin{enumerate}[leftmargin=1.8em]
     \item \idxtarget{idx:free_functor}\textbf{遗忘函子与自由函子}：遗忘函子 $U : \Grp \to \Set$、$U : \Ring \to \Ab$ 遗忘\emph{结构}，而包含函子 $I : \Ab \hookrightarrow \Grp$ 遗忘\emph{性质}（甚至“遗忘”本身也很强大——证明任何有限域的阶必为素数幂的关键一步，正是“忘掉乘法，仅将其视为素域上的向量空间”！）。与之相对的是自由群函子 $F : \Set \to \Grp$、自由向量空间函子 $F : \Set \to \Vect_k$ 与多项式环函子 $\Z[-] : \Set \to \CRing$。

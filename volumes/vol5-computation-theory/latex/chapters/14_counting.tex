@@ -18,7 +18,7 @@
 
 判定类 $\cNP$ 关注验证者是否接受至少一个见证串，而将“存在量词”改为“对全部见证求和”，便得到计数复杂度类 $\sharpP$。
 
-\begin{definition}[$\sharpP$ 复杂度类、计数预言机与归约]\label{def:ch14-sharp-p}\idxtarget{idx:ch14-counting}\idxtarget{idx:ch14-sharp-p}\idxtarget{idx:ch14-counting-oracle}
+\begin{definition}[$\sharpP$ 复杂度类、计数预言机与归约]\label{def:ch14-sharp-p}\idxtarget{idx:ch14-sharp-p}\idxtarget{idx:ch14-counting-oracle}
 函数 $f:\{0,1\}^*\to\N$ 属于\term{计数类 $\sharpP$}，若存在多项式 $p$ 与确定性多项式时间图灵机（验证者）$V$，使得对任意输入 $x\in\{0,1\}^*$ 均有
 \[
   f(x) = \bigl|\bigl\{y\in\{0,1\}^{p(|x|)} : V(x,y)=1\bigr\}\bigr|.
@@ -32,7 +32,7 @@
 
 由于第~12 章中 Cook--Levin 定理将非确定性图灵机的每条接受计算历史一对一地编码为布尔公式的满足赋值，因此计算布尔公式满足赋值个数的问题 $\mathsf{\#SAT}$ 乃至 $\mathsf{\#3SAT}$ 在保数归约下均是 $\sharpP$-完全的。然而，$\sharpP$-完全性并不要求对应的判定问题本身困难；矩阵的积和式便是最著名的例证。
 
-\begin{definition}[积和式、有向圈覆盖与完美匹配]\label{def:ch14-permanent}\idxtarget{idx:ch14-permanent}\idxtarget{idx:ch14-perfect-matching}
+\begin{definition}[积和式、有向圈覆盖与完美匹配]\label{def:ch14-permanent}\idxtarget{idx:ch14-permanent}\idxtarget{idx:ch14-perfect-matching}\idxtarget{idx:ch14-counting}
 设 $R$ 为含幺交换环，$A=(a_{ij})_{1\le i,j\le n}\in R^{n\times n}$。定义 $A$ 的\term{积和式}（permanent）为
 \[
   \perm(A) := \sum_{\pi\in S_n} \prod_{i=1}^{n} a_{i,\pi(i)}.
@@ -118,7 +118,7 @@
 \end{enumerate}
 \end{example}
 
-若仅知 $\sharpP$ 包含 $\cNP$，仍不足以判断计数能力与多项式层级 $\cPH=\bigcup_{c\ge 1}\Sigma_c^p$（见第~13 章）的强弱关系。Toda 定理表明，计数能力出人意料地覆盖了任意常深度交替量词。证明的核心桥梁是奇偶计数类 $\oplus\cP$ 与随机唯一化技术。
+若仅知 $\sharpP$ 包含 $\cNP$，仍不足以判断计数能力与多项式层级 $\cPH=\bigcup_{c\ge 1}\Sigma_c^p$（见第~12 章）的强弱关系。Toda 定理表明，计数能力出人意料地覆盖了任意常深度交替量词。证明的核心桥梁是奇偶计数类 $\oplus\cP$ 与随机唯一化技术。
 
 \begin{definition}[奇偶类 $\oplus\cP$ 与奇偶量词]\label{def:ch14-parity-p}\idxtarget{idx:ch14-parity-p}
 语言 $L$ 属于\term{$\oplus\cP$}（Parity-$\cP$），若存在非确定性多项式时间图灵机 $M$，使 $x\in L$ 当且仅当 $M(x)$ 的接受路径数为奇数。对布尔公式 $\phi(x)$（$x\in\{0,1\}^n$），定义\term{奇偶量词} $\bigoplus_{x}\phi(x)$ 为真当且仅当 $\#\phi$ 为奇数；相应完全问题记为 $\oplus\mathsf{SAT}$。

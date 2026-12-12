@@ -14,7 +14,7 @@
 ### 13.1.1 导出函子上同调与 Čech 上同调
 
 > [!NOTE] 定义 13.1（层上同调）
-> 设 $X$ 为拓扑空间，${\mathbf{Ab}}(X)$ 为 $X$ 上 Abel 群层的范畴；它是有足够多内射对象的 Abel 范畴，整体截面函子 $\Gamma(X,-)\colon {\mathbf{Ab}}(X) \to {\mathbf{Ab}}$ 左正合。层 $F$ 的第 $i$ 个**层上同调群**（sheaf cohomology group）定义为右导出函子 $H^i(X, F) \coloneqq R^i\Gamma(X, F)$：取内射分解 $0 \to F \to I^0 \to I^1 \to \cdots$，$H^i(X, F)$ 是复形 $\Gamma(X, I^\bullet)$ 的第 $i$ 个上同调。
+> 设 $X$ 为拓扑空间，${\mathbf{Ab}}(X)$ 为 $X$ 上 Abel 群层的范畴（层与 Topos 的一般理论见卷一·第 11 章）；它是有足够多内射对象的 Abel 范畴，整体截面函子 $\Gamma(X,-)\colon {\mathbf{Ab}}(X) \to {\mathbf{Ab}}$ 左正合。层 $F$ 的第 $i$ 个**层上同调群**（sheaf cohomology group）定义为右导出函子 $H^i(X, F) \coloneqq R^i\Gamma(X, F)$：取内射分解 $0 \to F \to I^0 \to I^1 \to \cdots$，$H^i(X, F)$ 是复形 $\Gamma(X, I^\bullet)$ 的第 $i$ 个上同调。
 
 由导出函子的一般性质：$H^0(X, F) = \Gamma(X, F)$；层的短正合列 $0 \to F' \to F \to F'' \to 0$ 函子性地给出长正合列 $\cdots \to H^i(X, F) \to H^i(X, F'') \xrightarrow{\delta} H^{i+1}(X, F') \to \cdots$。若 $(X, {\mathcal{O}}_X)$ 为环化空间，用内射 ${\mathcal{O}}_X$-模分解计算得到同一组群（内射 ${\mathcal{O}}_X$-模是松弛层，而松弛层是 $\Gamma$-零调的），且当 $X$ 为 $k$-概形、$F$ 为 ${\mathcal{O}}_X$-模时 $H^i(X, F)$ 自然是 $k$-向量空间，记 $h^i(X, F) = \dim_k H^i(X, F)$。导出函子便于建立理论，计算则依赖 Čech 复形。
 
@@ -122,8 +122,7 @@ $$
 对 ${\mathbb{P}}^N$ 中次数为 $d_1, \dots, d_c$ 的完全交 $X$，伴随公式给出 $\omega_X \cong {\mathcal{O}}_X(d_1 + \cdots + d_c - N - 1)$；完全交是 Gorenstein 的，与 (4) 相符。对光滑射影几何整曲线 $C$ 与可逆层 $L$，定理 13.9 化为
 
 $$
-
-  H^1(C, L) \cong H^0(C, \omega_C \otimes L^{-1})^\vee, \qquad \omega_C = \Omega_{C/k}.
+H^1(C, L) \cong H^0(C, \omega_C \otimes L^{-1})^\vee, \qquad \omega_C = \Omega_{C/k}. \tag{13.1}
 $$
 
 定义 $C$ 的**亏格**（genus）为 $g = h^1(C, {\mathcal{O}}_C) = h^0(C, \omega_C)$。
@@ -191,7 +190,7 @@ $$
 0 \to {\mathcal{O}}_C(D - P) \to {\mathcal{O}}_C(D) \to {\mathcal{O}}_C(D)|_P \to 0,
 $$
 
-  其中 ${\mathcal{O}}_C(D)|_P$ 是支撑在 $P$ 上、茎为一维 $\kappa(P)$-向量空间的摩天大楼层，$h^0 = \deg P$，$h^1 = 0$。由 $\chi$ 的可加性，$\chi({\mathcal{O}}_C(D)) = \chi({\mathcal{O}}_C(D - P)) + \deg P$。对 $\sum_P |n_P|$ 归纳（向上或向下各用一次此式）即得。再由 Serre 对偶 (定理 13.9)，$h^1({\mathcal{O}}_C(D)) = h^0(\omega_C \otimes {\mathcal{O}}_C(-D)) = \ell(K - D)$。 $\blacksquare$
+  其中 ${\mathcal{O}}_C(D)|_P$ 是支撑在 $P$ 上、茎为一维 $\kappa(P)$-向量空间的摩天大楼层，$h^0 = \deg P$，$h^1 = 0$。由 $\chi$ 的可加性，$\chi({\mathcal{O}}_C(D)) = \chi({\mathcal{O}}_C(D - P)) + \deg P$。对 $\sum_P |n_P|$ 归纳（向上或向下各用一次此式）即得。再由 Serre 对偶 (13.1)，$h^1({\mathcal{O}}_C(D)) = h^0(\omega_C \otimes {\mathcal{O}}_C(-D)) = \ell(K - D)$。 $\blacksquare$
 
 > [!IMPORTANT] 推论 13.17（Riemann–Roch 的推论）
 > 设 $C$ 为亏格 $g$ 的曲线。
@@ -348,8 +347,7 @@ $$
 记 $P(T) = \prod_{i=1}^{2g}(1 - \alpha_iT)$，取对数得
 
 $$
-
-  N_m = q^m + 1 - \sum_{i=1}^{2g} \alpha_i^m .
+N_m = q^m + 1 - \sum_{i=1}^{2g} \alpha_i^m . \tag{13.2}
 $$
 
 Riemann–Roch 还给出函数方程 $P(T) = q^gT^{2g}P(1/(qT))$，即 $\alpha_i \mapsto q/\alpha_i$ 是 $\{\alpha_i\}$ 的置换（习题 13.5）。因此 $P(T) = 1 + a_1T + \cdots + a_{2g}T^{2g}$ 满足 $a_{2g-i} = q^{g-i}a_i$，只有 $a_1, \dots, a_g$ 未知，而它们由 $N_1, \dots, N_g$ 经 Newton 恒等式确定，所以前 $g$ 个点数决定一切 $N_m$。曲线的 Riemann 假设 $|\alpha_i| = \sqrt q$ 由 Weil 于 1948 年证明（证明从略：可用 Jacobi 簇上 Frobenius 与 Rosati 对合的正性，也有 Stepanov–Bombieri 的初等方法），它等价于对一切 $m$ 成立的 **Hasse–Weil 界**（Hasse–Weil bound）$|N_m - q^m - 1| \le 2g\, q^{m/2}$。$g = 1$ 时 $P(T) = 1 - aT + qT^2$，$a = q + 1 - N_1$，Riemann 假设即 Hasse 界 $|a| \le 2\sqrt q$，且 $P(1) = N_1 = \#E({\mathbb{F}}_q)$ 与推论 13.17(4) 一致（第 18 章）。
@@ -361,7 +359,7 @@ Riemann–Roch 还给出函数方程 $P(T) = q^gT^{2g}P(1/(qT))$，即 $\alpha_i
 
 ### 13.4.1 点计数与 $P(T)$ 的预测
 
-实验对象是 ${\mathbb{F}}_5$ 上的椭圆曲线 $E\colon y^2 = x^3 + x + 1$ 与亏格 $2$ 的超椭圆曲线 $C\colon y^2 = x^5 + x^3 + x + 1$。两者右边的多项式在 ${\mathbb{F}}_5$ 上无重根（脚本用 $\gcd(h, h') = 1$ 检验），次数为奇数，故无穷远处恰有一个有理点（例 13.20），亏格由 Riemann–Hurwitz 给出 $g = \lceil d/2 \rceil - 1$。脚本用 SymPy 的有限域多项式运算构造 ${\mathbb{F}}_{5^m}$（$m \le 5$），枚举 $x$ 并以平方集合判断 $h(x)$ 是否为平方，得到 $N_m$；再由 $N_1, \dots, N_g$ 的级数 $\exp(\sum N_mT^m/m)(1-T)(1-qT)$ 读出 $a_1, \dots, a_g$，用函数方程补全 $P(T)$，由 $\log P$ 的展开按式 (定理 13.32) 预测其余 $N_m$，并与穷举结果比较。
+实验对象是 ${\mathbb{F}}_5$ 上的椭圆曲线 $E\colon y^2 = x^3 + x + 1$ 与亏格 $2$ 的超椭圆曲线 $C\colon y^2 = x^5 + x^3 + x + 1$。两者右边的多项式在 ${\mathbb{F}}_5$ 上无重根（脚本用 $\gcd(h, h') = 1$ 检验），次数为奇数，故无穷远处恰有一个有理点（例 13.20），亏格由 Riemann–Hurwitz 给出 $g = \lceil d/2 \rceil - 1$。脚本用 SymPy 的有限域多项式运算构造 ${\mathbb{F}}_{5^m}$（$m \le 5$），枚举 $x$ 并以平方集合判断 $h(x)$ 是否为平方，得到 $N_m$；再由 $N_1, \dots, N_g$ 的级数 $\exp(\sum N_mT^m/m)(1-T)(1-qT)$ 读出 $a_1, \dots, a_g$，用函数方程补全 $P(T)$，由 $\log P$ 的展开按式 (13.2) 预测其余 $N_m$，并与穷举结果比较。
 
 ——
 

@@ -66,7 +66,7 @@ $$
 > [!IMPORTANT] 定理 15.5（Baker–Campbell–Hausdorff）
 > 每个 $H_n$ 都是 Lie 多项式。因此对任意李群 $G$，存在 $0\in{\mathfrak{g}}$ 的邻域 $U$，使 $\xi,\eta\in U$ 时级数 $\sum_nH_n(\xi,\eta)$ 收敛且 $\exp\xi\exp\eta=\exp\bigl(\sum_nH_n(\xi,\eta)\bigr)$；特别地，$1$ 附近的群乘法由 ${\mathfrak{g}}$ 的括号决定。
 
-Lie 多项式性的证明需要 $U({\mathfrak{g}})$ 的余乘法，放在第第 15.2.2 节 小节。收敛性的估计以及从形式幂级数恒等式过渡到一般李群的论证从略：对 $\mathrm{GL}_n$ 的李子群，$\xi,\eta$ 充分小时两边都是绝对收敛的矩阵级数，形式恒等式直接给出矩阵恒等式；一般李群可借助 Ado 定理与李对应（定理 15.7）在单位元附近化归到这一情形。下面说明由 Lie 多项式性可以得到显式的 Dynkin 形式。对 $a_1,\dots,a_n\in\{x,y\}$ 令 $\beta(a_1a_2\cdots a_n)=[a_1,[a_2,\dots,[a_{n-1},a_n]\cdots]]$，线性延拓到正次数部分。
+Lie 多项式性的证明需要 $U({\mathfrak{g}})$ 的余乘法，放在第 15.2.2 小节。收敛性的估计以及从形式幂级数恒等式过渡到一般李群的论证从略：对 $\mathrm{GL}_n$ 的李子群，$\xi,\eta$ 充分小时两边都是绝对收敛的矩阵级数，形式恒等式直接给出矩阵恒等式；一般李群可借助 Ado 定理与李对应（定理 15.7）在单位元附近化归到这一情形。下面说明由 Lie 多项式性可以得到显式的 Dynkin 形式。对 $a_1,\dots,a_n\in\{x,y\}$ 令 $\beta(a_1a_2\cdots a_n)=[a_1,[a_2,\dots,[a_{n-1},a_n]\cdots]]$，线性延拓到正次数部分。
 
 > [!IMPORTANT] 引理 15.6（Dynkin–Specht–Wever）
 > 若 $P\in L(x,y)$ 是 $n$ 次齐次的，则 $\beta(P)=nP$。
@@ -116,7 +116,7 @@ $$
 
 **证明.** $\operatorname{tr}(gXg^{-1}gYg^{-1})=\operatorname{tr}(XY)$，故 $\operatorname{Ad}_g\in\mathrm{O}(3)$；$\mathrm{SU}(2)$ 连通，像落在 $\mathrm{SO}(3)$。$g\in\operatorname{ker}\operatorname{Ad}$ 当且仅当 $g$ 与 $\mathfrak{su}(2)$ 交换，从而与其复张成 ${\mathfrak{sl}}_2({\mathbb{C}})$ 以及 $I$ 交换，即与 $M_2({\mathbb{C}})$ 交换，$g$ 为纯量，$\det g=1$ 给出 $g=\pm I$。$d\operatorname{Ad}=\operatorname{ad}$ 在 $\mathfrak{su}(2)$ 上单射（中心为零），两边都是 $3$ 维，故为同构；由定理 15.4(1)(2)，$\operatorname{Ad}(\exp\xi)=\exp(\operatorname{ad}\xi)$ 取遍 $\mathrm{SO}(3)$ 中 $1$ 的某邻域，于是像是连通群 $\mathrm{SO}(3)$ 的开子群，等于 $\mathrm{SO}(3)$。$(u\cdot\sigma)^2=I$ 给出 $\exp(\theta X_u)$ 的公式。$\operatorname{ad} X_u$ 作用为 $v\mapsto u\times v$，故 $\operatorname{Ad}_{\exp\theta X_u}=e^{\theta\operatorname{ad} X_u}$ 是绕 $u$ 转角 $\theta$ 的旋转。 $\blacksquare$
 
-取 $\theta$ 从 $0$ 到 $2\pi$：$\mathrm{SO}(3)$ 中绕固定轴转一周是闭路径，其提升从 $I$ 走到 $\exp(2\pi X_u)=-I$，不闭合，所以这条闭路径代表 $\pi_1(\mathrm{SO}(3))$ 的非零元，转两周才可收缩。表示论上，${\mathfrak{sl}}_2({\mathbb{C}})$ 的不可约表示 $V(n)$（第第 15.2.3 节 小节）积分为 $\mathrm{SU}(2)$ 的表示（$\mathrm{SU}(2)\subseteq\mathrm{SL}_2({\mathbb{C}})$ 作用于 $n$ 次二元齐次多项式），$-I$ 在其上作用为 $(-1)^n$。所以 $V(n)$ 下降为 $\mathrm{SO}(3)$ 的表示当且仅当 $n$ 为偶数：$\mathrm{SO}(3)$ 的不可约表示维数为 $2l+1$（$l=n/2$），而 $n$ 为奇数的 $V(n)$ 是只属于 $\mathrm{SU}(2)=\mathrm{Spin}(3)$ 的旋量表示。
+取 $\theta$ 从 $0$ 到 $2\pi$：$\mathrm{SO}(3)$ 中绕固定轴转一周是闭路径，其提升从 $I$ 走到 $\exp(2\pi X_u)=-I$，不闭合，所以这条闭路径代表 $\pi_1(\mathrm{SO}(3))$ 的非零元，转两周才可收缩。表示论上，${\mathfrak{sl}}_2({\mathbb{C}})$ 的不可约表示 $V(n)$（第 15.2.3 小节）积分为 $\mathrm{SU}(2)$ 的表示（$\mathrm{SU}(2)\subseteq\mathrm{SL}_2({\mathbb{C}})$ 作用于 $n$ 次二元齐次多项式），$-I$ 在其上作用为 $(-1)^n$。所以 $V(n)$ 下降为 $\mathrm{SO}(3)$ 的表示当且仅当 $n$ 为偶数：$\mathrm{SO}(3)$ 的不可约表示维数为 $2l+1$（$l=n/2$），而 $n$ 为奇数的 $V(n)$ 是只属于 $\mathrm{SU}(2)=\mathrm{Spin}(3)$ 的旋量表示。
 
 > [!WARNING] 同一个李代数，不同的群
 > (1) 李代数同构不蕴含李群同构：${\mathbb{R}}$ 与 $S^1$、$\mathrm{SU}(2)$ 与 $\mathrm{SO}(3)$ 都有同构的李代数。差别是离散中心子群 $\Gamma\cong\pi_1$，表示能否从李代数积分到群，其障碍就是 $\Gamma$ 在表示上的作用：${\mathbb{R}}$ 的表示 $t\mapsto e^{2\pi ict}$ 下降到 $S^1={\mathbb{R}}/{\mathbb{Z}}$ 当且仅当 $c\in{\mathbb{Z}}$；$V(1)$ 不是 $\mathrm{SO}(3)$ 的表示。
@@ -200,9 +200,9 @@ $$
 > 3. 特征标 $\chi_V(q)=\sum_m\dim V_m\,q^m\in{\mathbb{Z}}[q,q^{-1}]$ 决定 $V$，且 $\chi_{V(n)}=q^n+q^{n-2}+\cdots+q^{-n}=[n+1]_q$。
 > 4. （Clebsch–Gordan）$V(m)\otimes V(n)\cong\bigoplus_{i=0}^{\min(m,n)}V(m+n-2i)$。
 
-**证明.** (1) 设 $V$ 不可约。取 $h$ 的特征值 $\lambda$ 使 $\lambda+2$ 不是特征值，取特征向量 $v$，则 $ev=0$。$f$ 降低特征值，在有限维空间上幂零；取最小的 $n$ 使 $f^{n+1}v=0$，引理 15.14 给出 $0=ef^{n+1}v=(n+1)(\lambda-n)f^nv$，故 $\lambda=n$。$v_j=f^jv/j!$ 张成稳定子空间，等于 $V$，公式由引理直接算出；它们决定了 $V$。存在性：在 ${\mathbb{C}}[x,y]_n$ 上，$e=x\partial_y$、$f=y\partial_x$、$h=x\partial_x-y\partial_y$ 给出 ${\mathfrak{sl}}_2$-作用（第 14.1 节），$v_j=\binom nj x^{n-j}y^j$ 满足上述公式。按这些公式作用的 $n+1$ 维模不可约：非零子模是 $h$-稳定的，含某个 $v_j$（诸 $n-2j$ 互异），反复作用 $e$（系数 $n-j+1\neq0$）得 $v_0$，再作用 $f$ 得全部 $v_j$。
+**证明.** (1) 有限维不可约表示的分类、唯一性与基 $v_0,\dots,v_n$ 的作用公式直接调用第 14 章引理 14.25。存在性由 ${\mathbb{C}}[x,y]_n$ 实现：$e=x\partial_y$、$f=y\partial_x$、$h=x\partial_x-y\partial_y$ 给出 ${\mathfrak{sl}}_2$-作用（第 14.1 节），$v_j=\binom nj x^{n-j}y^j$ 满足上述公式。按这些公式作用的 $n+1$ 维模不可约：非零子模是 $h$-稳定的，含某个 $v_j$（诸 $n-2j$ 互异），反复作用 $e$（系数 $n-j+1\neq0$）得 $v_0$，再作用 $f$ 得全部 $v_j$。
 
-  (2) $C=ef+fe+\frac12h^2$ 在 $U({\mathfrak{sl}}_2)$ 中居中心（如 $[e,ef]=eh$、$[e,fe]=he$、$[e,\frac12h^2]=-eh-he$），在 $V(n)$ 上作用为 $\frac12n(n+2)$（在 $v_0$ 上计算），不同的 $n$ 给出不同的值。$V$ 是 $C$ 的广义特征空间之直和，各项为子模；任取其一 $W\neq0$，其合成因子都是 $V(n)$，$n$ 固定。设合成因子个数为 $r$，则 $h$ 在 $W$ 上的广义特征值为 $n,n-2,\dots,-n$，各广义特征空间维数为 $r$，$\dim W=r(n+1)$。令 $U=W^{(n)}$，则 $eU=0$，$f^{n+1}U=0$，引理给出 $h(h-1)\cdots(h-n)$ 在 $U$ 上为零；此多项式无重根，$h|_U$ 可对角化，而唯一的广义特征值是 $n$，故 $h|_U=n$。对 $0\le j\le n$，$e^jf^ju=j!\,n(n-1)\cdots(n-j+1)u$，故 $f^j$ 在 $U$ 上单射。取 $U$ 的基 $u_1,\dots,u_r$，$W_i=\mathrm{span}\{f^ju_i\mid0\le j\le n\}$ 是子模且同构于 $V(n)$；在权 $n-2j$ 处 $f^ju_1,\dots,f^ju_r$ 线性无关，故和 $\sum W_i$ 是直和，维数 $r(n+1)=\dim W$，$W=\bigoplus_iW_i$。$m_n$ 的公式由各 $V(m)$ 的权逐一计数得到。
+  (2) $C=ef+fe+\frac12h^2$ 在 $U({\mathfrak{sl}}_2)$ 中居中心（如 $[e,ef]=eh$、$[e,fe]=he$、$[e,\frac12h^2]=-eh-he$），在 $V(n)$ 上作用为 $\frac12n(n+2)$（在 $v_0$ 上计算），不同的 $n$ 给出不同的值。$V$ 是 $C$ 的广义特征空间之直和，各项为子模；任取其一 $W\neq0$，其合成因子都是 $V(n)$，$n$ 固定。设合成因子个数为 $r$，则 $h$ 在 $W$ 上的广义特征值为 $n,n-2,\dots,-n$，各广义特征空间维数为 $r$，$\dim W=r(n+1)$。令 $U=W^{(n)}$，则 $eU=0$，$f^{n+1}U=0$，引理 15.14 给出 $h(h-1)\cdots(h-n)$ 在 $U$ 上为零；此多项式无重根，$h|_U$ 可对角化，而唯一的广义特征值是 $n$，故 $h|_U=n$。对 $0\le j\le n$，$e^jf^ju=j!\,n(n-1)\cdots(n-j+1)u$，故 $f^j$ 在 $U$ 上单射。取 $U$ 的基 $u_1,\dots,u_r$，$W_i=\mathrm{span}\{f^ju_i\mid0\le j\le n\}$ 是子模且同构于 $V(n)$；在权 $n-2j$ 处 $f^ju_1,\dots,f^ju_r$ 线性无关，故和 $\sum W_i$ 是直和，维数 $r(n+1)=\dim W$，$W=\bigoplus_iW_i$。$m_n$ 的公式由各 $V(m)$ 的权逐一计数得到。
 
   (3) $\chi$ 对直和可加，$\chi_{V(n)}$ 的首项是 $q^n$，它们线性无关。(4) $h$ 在 $v\otimes w$ 上作用为权之和，故 $\chi_{V\otimes W}=\chi_V\chi_W$；设 $m\ge n$，$[m+1]_q(q^n+q^{n-2}+\cdots+q^{-n})$ 按 $(q-q^{-1})^{-1}(q^{a}-q^{-a})$ 逐项展开并重排，即得 $\sum_{i=0}^{n}[m+n-2i+1]_q$。 $\blacksquare$
 

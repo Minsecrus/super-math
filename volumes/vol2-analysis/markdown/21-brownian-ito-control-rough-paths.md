@@ -4,7 +4,7 @@
 > 经典牛顿–莱布尼茨微积分建立在光滑曲线之上：一阶增量为 $O(\Delta t)$，二阶增量为 $O(\Delta t^2)$，沿加密分划求和后二阶项趋于零。然而在分子热运动、金融噪声与量子场论的随机模型中，**布朗运动**的典型涨落服从扩散标度 $\Delta B_t \sim \sqrt{\Delta t}$：其轨道几乎必然连续却处处不可微，全变差无穷而**二次变差严格等于时间** $[B]_t = t$。这一几何特征深刻改变了微积分的基本法则：
 >
 > - **It\^o 随机微积分与 PDE 对偶**：$(\mathrm{d} B_t)^2 = \mathrm{d} t$ 导致含二阶导数修正的 **It\^o 公式**，借 **Feynman–Kac 公式**与 **Kolmogorov/Fokker–Planck 方程**将随机微分方程与第 16 章抛物 PDE 紧密联系起来；
-> - **随机滤波与最优控制**：借 **Girsanov 测度变换**建立非线性贝叶斯滤波的 **Kallianpur–Striebel 公式**与线性高斯的 **Kalman–Bucy 滤波**，并通过动态规划将随机最优控制化归为第 17 章的二阶非线性 **HJB 方程**；
+> - **随机滤波与最优控制**：借 **Girsanov 测度变换**建立非线性贝叶斯滤波的 **Kallianpur–Striebel 公式**与线性高斯的 **Kalman–Bucy 滤波**，并通过动态规划将随机最优控制化归为基于第 17 章粘性解框架的二阶非线性 **HJB 方程**；
 > - **超越半鞅框架**：对不满足半鞅结构的粗糙信号与时空白噪声，**Lyons 粗糙路径与 Signature** 及 **Hairer 正则性结构**借迭代面积与重整化反项重建了确定性连续解映射。
 
 ## 21.1 布朗运动构造、正则性与二次变差
@@ -104,7 +104,7 @@ $$
 
 ## 21.2 It\^o 随机微积分、SDE、Girsanov 与 PDE 对偶
 
-### 21.4.1 It\^o 随机积分、It\^o 等距与 It\^o 公式
+### 21.2.1 It\^o 随机积分、It\^o 等距与 It\^o 公式
 
 因布朗路径全变差无穷，对一般连续被积过程 $H_s$，经典 Riemann–Stieltjes 积分 $\int_0^T H_s\,\mathrm{d} B_s$ 失效——左端点、中点与右端点取样将收敛于不同极限。It\^o 积分坚持**非预见性（左端点取样）**，在布朗滤子 $(\mathcal{F}_t)$ 上将积分构造为保内积的 Hilbert 等距算子：
 
@@ -145,12 +145,11 @@ $$
 > 设 $X_t = X_0 + \int_0^t b_s\,\mathrm{d} s + \int_0^t \sigma_s\,\mathrm{d} B_s$ 为一维 It\^o 过程（$b, \sigma$ 循序可测且 $\int_0^T (|b_s| + \sigma_s^2)\,\mathrm{d} s < \infty$ a.s.），$f \in C^{1,2}([0, T] \times \mathbb{R})$。则几乎必然对一切 $t \in [0, T]$ 成立
 >
 > $$
->
->   \begin{aligned}
+> \begin{aligned}
 >     f(t, X_t) - f(0, X_0)
 >     &= \int_0^t \Bigl(\partial_s f + b_s \partial_x f + \frac{1}{2}\sigma_s^2 \partial_{xx} f\Bigr)(s, X_s)\,\mathrm{d} s \\
 >     &\quad + \int_0^t \sigma_s \partial_x f(s, X_s)\,\mathrm{d} B_s.
->   \end{aligned}
+>   \end{aligned} \tag{21.1}
 > $$
 >
 >   在 $d$ 维情形（$\mathrm{d} X_t = b_t\,\mathrm{d} t + \sigma_t\,\mathrm{d} B_t$，$B_t \in \mathbb{R}^m$），二阶项推广为 $\frac{1}{2}\sum_{i,j=1}^d (\sigma_t \sigma_t^\top)_{ij}\,\partial_{x_i x_j} f(t, X_t)\,\mathrm{d} t$（助记法则：$\mathrm{d} B_t^p\,\mathrm{d} B_t^q = \delta_{pq}\,\mathrm{d} t$，$\mathrm{d} t\,\mathrm{d} B_t = (\mathrm{d} t)^2 = 0$）。
@@ -180,19 +179,18 @@ $$
 $$
 3. 三阶余项受限于 $|I_3| \le \frac{1}{6}\|f'''\|_\infty \bigl(\max_k |\Delta B_k|\bigr)\,Q_\Pi$。因 $\max_k |\Delta B_k| \to 0$ a.s. 且 $Q_\Pi \xrightarrow{L^2} t$，立得 $I_3 \xrightarrow{\mathbb{P}} 0$。
 
-  合并三项并令 $|\Pi| \to 0$ 即证 $f(B_t) - f(B_0) = \int_0^t f'(B_s)\,\mathrm{d} B_s + \frac{1}{2}\int_0^t f''(B_s)\,\mathrm{d} s$。通过光滑磨光逼近 $C^{1,2}$、停时局部化 $\tau_R = \inf\{t \mid |X_t| \ge R\}$ 去除有界性限制，并对简单 It\^o 过程取极限，即推广至一般公式 (定理 21.5)。 $\blacksquare$
+  合并三项并令 $|\Pi| \to 0$ 即证 $f(B_t) - f(B_0) = \int_0^t f'(B_s)\,\mathrm{d} B_s + \frac{1}{2}\int_0^t f''(B_s)\,\mathrm{d} s$。通过光滑磨光逼近 $C^{1,2}$、停时局部化 $\tau_R = \inf\{t \mid |X_t| \ge R\}$ 去除有界性限制，并对简单 It\^o 过程取极限，即推广至一般公式 (21.1)。 $\blacksquare$
 
-### 21.4.2 SDE 适定性、Girsanov 定理与 Feynman–Kac/Fokker–Planck 对偶
+### 21.2.2 SDE 适定性、Girsanov 定理与 Feynman–Kac/Fokker–Planck 对偶
 
 考察 $d$ 维随机微分方程（SDE）
 
 $$
-
-  \mathrm{d} X_t = b(t, X_t)\,\mathrm{d} t + \sigma(t, X_t)\,\mathrm{d} B_t, \qquad X_0 = \xi \in L^2(\mathcal{F}_0).
+\mathrm{d} X_t = b(t, X_t)\,\mathrm{d} t + \sigma(t, X_t)\,\mathrm{d} B_t, \qquad X_0 = \xi \in L^2(\mathcal{F}_0). \tag{21.2}
 $$
 
 > [!IMPORTANT] 定理 21.6（SDE 全局 Lipschitz 适定性）
-> 设系数 $b : [0, T] \times \mathbb{R}^d \to \mathbb{R}^d$ 与 $\sigma : [0, T] \times \mathbb{R}^d \to \mathbb{R}^{d \times m}$ 满足一致全局 Lipschitz 与线性增长条件：$|b(t, x) - b(t, y)| + \|\sigma(t, x) - \sigma(t, y)\|_{\mathrm{F}} \le L|x - y|$，且 $|b(t, x)| + \|\sigma(t, x)\|_{\mathrm{F}} \le L(1 + |x|)$。则 SDE (第 21.2.2 节) 存在路径唯一的连续适应强解，满足 $\mathbb{E}\bigl[\sup_{0 \le t \le T} |X_t|^2\bigr] < \infty$。
+> 设系数 $b : [0, T] \times \mathbb{R}^d \to \mathbb{R}^d$ 与 $\sigma : [0, T] \times \mathbb{R}^d \to \mathbb{R}^{d \times m}$ 满足一致全局 Lipschitz 与线性增长条件：$|b(t, x) - b(t, y)| + \|\sigma(t, x) - \sigma(t, y)\|_{\mathrm{F}} \le L|x - y|$，且 $|b(t, x)| + \|\sigma(t, x)\|_{\mathrm{F}} \le L(1 + |x|)$。则 SDE (21.2) 存在路径唯一的连续适应强解，满足 $\mathbb{E}\bigl[\sup_{0 \le t \le T} |X_t|^2\bigr] < \infty$。
 
  **证明骨架（第 3 章 Banach 不动点 + 第 20 章 Doob 极大不等式）**：在完备空间 $\mathcal{H}_T \coloneqq \{X \text{ 适应连续} \mid \|X\|_{\mathcal{H}_T}^2 \coloneqq \mathbb{E}[\sup_{t\le T}|X_t|^2] < \infty\}$ 上定义 Picard 算子 $(\Phi X)_t \coloneqq \xi + \int_0^t b(s, X_s)\,\mathrm{d} s + \int_0^t \sigma(s, X_s)\,\mathrm{d} B_s$。结合 $(u+v)^2 \le 2u^2 + 2v^2$、Cauchy–Schwarz、Doob $L^2$ 极大不等式（常数 $4$）与 It\^o 等距，得对任意 $t \in [0, T]$，
 
@@ -230,7 +228,7 @@ $$
 
   漂移项 $+Z_t \theta_t\,\mathrm{d} t$ 与二次协变差项 $-Z_t \theta_t\,\mathrm{d} t$ **精确抵消**。故 $Z_t \widetilde{B}_t$ 为 $\mathbb{P}$-局部鞅，证毕。 $\blacksquare$
 
-Girsanov 定理是第 19 章 Cramér 指数倾移在连续时间路径空间上的无穷维推广：通过更换等价测度，可以添加或消除漂移项。将 It\^o 扩散 (第 21.2.2 节) 的无穷小生成元 $\mathcal{L} u \coloneqq b \cdot \nabla u + \frac{1}{2}\operatorname{tr}(\sigma\sigma^\top \nabla^2 u)$ 与第 16 章抛物 PDE 对接，便建立了概率论与偏微分方程之间的核心桥梁：
+Girsanov 定理是第 19 章 Cramér 指数倾移在连续时间路径空间上的无穷维推广：通过更换等价测度，可以添加或消除漂移项。将 It\^o 扩散 (21.2) 的无穷小生成元 $\mathcal{L} u \coloneqq b \cdot \nabla u + \frac{1}{2}\operatorname{tr}(\sigma\sigma^\top \nabla^2 u)$ 与第 16 章抛物 PDE 对接，便建立了概率论与偏微分方程之间的核心桥梁：
 
 > [!IMPORTANT] 定理 21.8（Feynman–Kac 公式与 Kolmogorov/Fokker–Planck 前后向对偶）
 > 1. **Feynman–Kac 表示（Kolmogorov 后向方程）**：设 SDE 系数满足定理 21.6 的条件，$u \in C^{1,2}([0, T] \times \mathbb{R}^d)$ 具有多项式增长，且解终值抛物 PDE（势函数 $V \ge -C$ 连续）：
@@ -267,7 +265,7 @@ $$
 
 ## 21.3 随机滤波与随机最优控制（HJB 方程）
 
-### 21.4.3 Kallianpur–Striebel 公式与 Kalman–Bucy 线性高斯滤波
+### 21.3.1 Kallianpur–Striebel 公式与 Kalman–Bucy 线性高斯滤波
 
 现实系统往往无法直接观测真实状态 $X_t \in \mathbb{R}^d$，只能获取混入白噪声的连续观测流 $Y_t \in \mathbb{R}^p$：
 
@@ -312,7 +310,7 @@ $$ $\blacksquare$
 >
 >   其中 $\mathrm{d} I_t \coloneqq R^{-1/2}(\mathrm{d} Y_t - C\hat{X}_t\,\mathrm{d} t)$ 构成关于观测滤子 $\mathcal{Y}_t$ 的标准布朗运动（称为**创新过程**）。
 
-### 21.4.4 动态规划原理与 HJB 验证定理
+### 21.3.2 动态规划原理与 HJB 验证定理
 
 考虑受控扩散 $\mathrm{d} X_s^u = b(s, X_s^u, u_s)\,\mathrm{d} s + \sigma(s, X_s^u, u_s)\,\mathrm{d} B_s$（$s \in [t, T],\, X_t^u = x$），控制策略 $u_s$ 取值于动作集 $U$。记状态-动作成本与值函数：
 
@@ -324,12 +322,11 @@ $$
 记给定动作 $a \in U$ 时的受控生成元 $\mathcal{L}^a \varphi(t, x) \coloneqq b(t, x, a)\cdot\nabla\varphi + \frac{1}{2}\operatorname{tr}(\sigma\sigma^\top(t, x, a)\nabla^2\varphi)$。由 Bellman 动态规划原理（$V(t, x) = \inf_u \mathbb{E}[\int_t^{t+h} \ell\,\mathrm{d} s + V(t+h, X_{t+h}^u)]$）令 $h \to 0^+$，导出二阶完全非线性 **Hamilton–Jacobi–Bellman（HJB）方程**：
 
 $$
-
-  \partial_t W(t, x) + \inf_{a \in U}\Bigl\{\mathcal{L}^a W(t, x) + \ell(t, x, a)\Bigr\} = 0, \qquad W(T, x) = g(x).
+\partial_t W(t, x) + \inf_{a \in U}\Bigl\{\mathcal{L}^a W(t, x) + \ell(t, x, a)\Bigr\} = 0, \qquad W(T, x) = g(x). \tag{21.3}
 $$
 
 > [!IMPORTANT] 定理 21.11（HJB 光滑验证定理）
-> 设 $W \in C^{1,2}([0, T] \times \mathbb{R}^d)$ 满足 HJB 方程 (第 21.3.2 节)。记 $\mathcal{K}$ 为全体使随机积分 $\int_t^\cdot \nabla W(s, X_s^u)\cdot \sigma(s, X_s^u, u_s)\,\mathrm{d} B_s$ 成为**真鞅**（而不仅是局部鞅）的容许适应控制类。则：
+> 设 $W \in C^{1,2}([0, T] \times \mathbb{R}^d)$ 满足 HJB 方程 (21.3)。记 $\mathcal{K}$ 为全体使随机积分 $\int_t^\cdot \nabla W(s, X_s^u)\cdot \sigma(s, X_s^u, u_s)\,\mathrm{d} B_s$ 成为**真鞅**（而不仅是局部鞅）的容许适应控制类。则：
 >
 > 1. 对一切 $u \in \mathcal{K}$ 均有 $W(t, x) \le J(t, x; u)$（取容许控制类 $\mathcal{U} = \mathcal{K}$ 时即有 $W \le V$）；
 > 2. 若存在反馈映射 $a^*(s, x) \in \arg\min_{a \in U}\{\mathcal{L}^a W(s, x) + \ell(s, x, a)\}$ 使得闭环控制 $u_s^* \coloneqq a^*(s, X_s^{u^*})$ 诱导唯一强解且 $u^* \in \mathcal{K}$，则 $W(t, x) = J(t, x; u^*) = V(t, x)$，且马尔可夫反馈策略 $u^*$ 在**全体适应控制类 $\mathcal{K}$ 中达到全局最优**。
@@ -358,7 +355,7 @@ $$
 
 ## 21.4 超越半鞅：Lyons 粗糙路径、Signature 与奇异 SPDE
 
-### 21.4.5 Lyons 粗糙路径与路径 Signature 代数
+### 21.4.1 Lyons 粗糙路径与路径 Signature 代数
 
 当驱动噪声不再是半鞅——例如长程相关分数布朗运动 $B^H$（Hurst 指数 $H \in (1/3, 1/2)$）——鞅论与 It\^o 等距便不再适用。古典 Young 积分定理指出：对 $X \in C^\alpha,\, Y \in C^\beta$，当 $\alpha + \beta > 1$ 时 Riemann–Stieltjes 积分 $(X, Y) \mapsto \int Y\,\mathrm{d} X$ 可连续定义，但当 $\alpha \le 1/2$（如布朗运动 $C^{1/2-\varepsilon}$）时，朴素路径积分一般不再能作为连续双线性映射延拓。Lyons 粗糙路径理论的核心思想在于：若希望受控微分方程 $\mathrm{d} Y_t = f(Y_t)\,\mathrm{d} X_t$ 的解映射 $X \mapsto Y$ 恢复**确定性连续性**，只需在 Hölder 指数 $\alpha \in (1/3, 1/2]$ 时为路径 $X$ **补充二阶迭代面积**。
 
@@ -384,7 +381,7 @@ $$
 
 其中 $I \mathbin{\sqcup\mkern-3mu\sqcup} J$ 为保持各自内部顺序的全体 $(k, m)$-洗牌交错重排（如 $(1) \mathbin{\sqcup\mkern-3mu\sqcup} (2) = \{(1,2), (2,1)\}$）。因此 Signature 坐标的线性组合自动对乘法封闭，构成含常函数 $1$ 的子代数。需要警惕的是，Signature 存在三大天然核障碍导致不直接分点：(i) 平移不变性 $S(X + c) = S(X)$；(ii) 单调时间重参数化不变性；(iii) 沿原路折返的树状路径 $Y * \overleftarrow{Y}$ 具有平凡 Signature $1$。只需对路径作固定起点的时间增广 $\widehat{X}_t = (t, X_t)$（单调时间分量消除重参数化与折返退化），由第 2 章 **Stone–Weierstrass 定理**即立得 Signature 线性泛函在紧路径集上的**万有逼近性质**——如今已依托 `Diffrax` 与 `iisignature` 广泛应用于时间序列学习与粗糙微分方程求解。
 
-### 21.4.6 奇异 SPDE 与 Hairer 正则性结构掠影
+### 21.4.2 奇异 SPDE 与 Hairer 正则性结构掠影
 
 将粗糙路径的局域模型展开从一维时间推向高维时空，便通向现代分析的重要前沿——**奇异随机偏微分方程（Singular SPDE）**。以一维界面生长的 **KPZ 方程**（$\mathbb{R} \times \mathbb{T}^1$）与三维欧氏量子场随机量子化的 **动态 $\Phi^4_3$ 方程**（$\mathbb{R} \times \mathbb{T}^3$）为例：
 
@@ -405,7 +402,7 @@ $$
 
 关键性质在于后两步在模型拓扑下**完全连续**。全部发散被精准隔离至第一步的概率提升中，借有限维重整化群作用 $M_\varepsilon$ 引入发散反项（在 $\Phi^4_3$ 中形如 $\widetilde{C}_\varepsilon = c_1 \varepsilon^{-1} + \tilde{c}\ln\varepsilon + c_3$）即可抵消全部小尺度奇性，使解依概率收敛于**与磨光核无关的唯一极限**。
 
-### 21.4.7 数值镜像：二次变差、Milstein 阶、Kalman–Bucy 与 2D Signature
+### 21.4.3 数值镜像：二次变差、Milstein 阶、Kalman–Bucy 与 2D Signature
 
 ——
 

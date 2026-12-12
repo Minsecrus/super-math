@@ -31,7 +31,7 @@
 > 1. 存在唯一的极大开集 $\mathcal{D}\subseteq{\mathbb{R}}\times M$（含 $\{0\}\times M$）及唯一的极大局部流 $\Phi:\mathcal{D}\to M$ 以 $X$ 为无穷小生成元，且对每个固定 $t$，映射 $\Phi_t:\mathcal{D}_t\to\mathcal{D}_{-t}$ 为开集间的微分同胚，逆为 $\Phi_{-t}$（其中 $\mathcal{D}_t=\{p\in M: (t,p)\in\mathcal{D}\}$）。
 > 2. 若 $X$ 具有紧致支集（特别地，若 $M$ 为紧致流形），则 $X$ 必为完备向量场。
 
-**证明.** (1) 在局部图卡 $(U,\varphi)$ 下写 $X=\sum_{i=1}^n X^i(x)\frac{\partial}{\partial x^i}$，积分曲线方程即一阶自治常微分方程组 $\dot{x}^i(t)=X^i(x^1(t),\dots,x^n(t))$。由卷二常微分方程解的存在唯一性与对初值的光滑依赖定理，对每点 $p\in M$ 存在预紧开邻域 $V_p\subseteq U$ 与 $\varepsilon_p>0$，使光滑局部流 $\Phi^{(p)}:(-\varepsilon_p,\varepsilon_p)\times V_p\to M$ 存在且唯一。
+**证明.** (1) 在局部图卡 $(U,\varphi)$ 下写 $X=\sum_{i=1}^n X^i(x)\frac{\partial}{\partial x^i}$，积分曲线方程即一阶自治常微分方程组 $\dot{x}^i(t)=X^i(x^1(t),\dots,x^n(t))$。由卷二·第 3、14 章常微分方程解的存在唯一性与对初值的光滑依赖定理，对每点 $p\in M$ 存在预紧开邻域 $V_p\subseteq U$ 与 $\varepsilon_p>0$，使光滑局部流 $\Phi^{(p)}:(-\varepsilon_p,\varepsilon_p)\times V_p\to M$ 存在且唯一。
 
 对任意固定点 $p$，若两条积分曲线 $\gamma_1,\gamma_2$ 均过 $p$（$\gamma_1(0)=\gamma_2(0)=p$），记它们重合的集合为 $E=\{t\in I_1\cap I_2:\gamma_1(t)=\gamma_2(t)\}$。因 $M$ 为 Hausdorff 空间，$E$ 在 $I_1\cap I_2$ 中闭；而由局部唯一性，$E$ 又开；结合 $0\in E$ 与区间连通性，必有 $E=I_1\cap I_2$。由此可将过 $p$ 的一切积分曲线取并得到唯一极大积分曲线 $\gamma_p:(a(p),b(p))\to M$，并令 $\mathcal{D}=\{(t,p): t\in(a(p),b(p))\}$，$\Phi(t,p)=\gamma_p(t)$。
 
@@ -77,10 +77,9 @@ $$
 > 1. $[X,Y]$ 确为光滑向量场；在局部坐标 $(x^1,\dots,x^n)$ 下若 $X=\sum_i X^i\partial_{x^i}$、$Y=\sum_j Y^j\partial_{x^j}$，则
 >
 > $$
->
->     [X,Y] = \sum_{k=1}^n \sum_{i=1}^n
+> [X,Y] = \sum_{k=1}^n \sum_{i=1}^n
 >     \left(X^i\frac{\partial Y^k}{\partial x^i}
->     - Y^i\frac{\partial X^k}{\partial x^i}\right)\frac{\partial}{\partial x^k}.
+>     - Y^i\frac{\partial X^k}{\partial x^i}\right)\frac{\partial}{\partial x^k}. \tag{2.1}
 > $$
 > 2. 括号满足 ${\mathbb{R}}$-双线性、反对称性 $[X,Y]=-[Y,X]$，以及 **Jacobi 恒等式**：
 >
@@ -105,7 +104,7 @@ XY(uv) &= X\bigl(uYv + vYu\bigr) \\
 \end{aligned}
 $$
 
-交换 $X,Y$ 后相减，交叉一阶项 $(Xu)(Yv)+(Xv)(Yu)$ 精确抵消，余下 $[X,Y](uv)=u[X,Y]v + v[X,Y]u$。由第 1 章结论知 $[X,Y]\in{\mathfrak{X}}(M)$。取 $u=x^k$ 即得坐标公式 (命题 2.4)（亦可见二阶偏导因 Schwarz 对称定理相互抵消）。
+交换 $X,Y$ 后相减，交叉一阶项 $(Xu)(Yv)+(Xv)(Yu)$ 精确抵消，余下 $[X,Y](uv)=u[X,Y]v + v[X,Y]u$。由第 1 章结论知 $[X,Y]\in{\mathfrak{X}}(M)$。取 $u=x^k$ 即得坐标公式 (2.1)（亦可见二阶偏导因 Schwarz 对称定理相互抵消）。
 
 (2) 将 $[X,[Y,Z]]$ 展开为结合代数 $\operatorname{End}_{\mathbb{R}}(C^\infty(M))$ 中的算子乘积 $XYZ - XZY - YZX + ZYX$，轮换 $X,Y,Z$ 后 12 项两两正负相消，总和恒为零。
 
@@ -144,7 +143,7 @@ R_1 = y\partial_z - z\partial_y, \quad
   R_3 = x\partial_y - y\partial_x.
 $$
 
-因为每个 $R_k$ 都与球面法向量 $x\partial_x+y\partial_y+z\partial_z$ 正交，故它们与包含映射 $\iota: S^2\hookrightarrow{\mathbb{R}}^3$ 相关，限制为 $S^2$ 上的光滑切向量场。直接套用 (命题 2.4)（或对坐标函数 $x,y,z$ 作用）可得
+因为每个 $R_k$ 都与球面法向量 $x\partial_x+y\partial_y+z\partial_z$ 正交，故它们与包含映射 $\iota: S^2\hookrightarrow{\mathbb{R}}^3$ 相关，限制为 $S^2$ 上的光滑切向量场。直接套用 (2.1)（或对坐标函数 $x,y,z$ 作用）可得
 
 $$
 [R_1,R_2] = -R_3, \qquad
@@ -201,8 +200,7 @@ $$
 > 4. 对 1-形式 $\omega\in\Omega^1(M)$，有
 >
 > $$
->
->     (\mathcal{L}_X\omega)(Y) = X\bigl(\omega(Y)\bigr) - \omega([X,Y]),
+> (\mathcal{L}_X\omega)(Y) = X\bigl(\omega(Y)\bigr) - \omega([X,Y]), \tag{2.2}
 > $$
 >
 >   更一般地，对任意 $(0,s)$-协变张量场 $T$，
@@ -243,9 +241,9 @@ $$
 
 (3) 由拉回保持张量积 $\Phi_t^*(S\otimes T)=(\Phi_t^* S)\otimes(\Phi_t^* T)$，利用双线性乘积的求导法则立得 Leibniz 法则。再由拉回与缩并自然可交换（例如 $(\Phi_t^*\omega)_p((\Phi_t^* Y)_p)=\omega_{\Phi_t(p)}(Y_{\Phi_t(p)})=(\Phi_t^*(\omega(Y)))(p)$），对 $t=0$ 求导并套用乘积法则直接推出 $\mathcal{L}_X$ 与缩并可交换。
 
-(4) 对缩并等式 $\mathcal{L}_X(\omega(Y))=(\mathcal{L}_X\omega)(Y)+\omega(\mathcal{L}_X Y)$ 代入 (1) 与 (2) 即得 (定理 2.8)；一般 $(0,s)$-张量同理由多次缩并归纳即得。
+(4) 对缩并等式 $\mathcal{L}_X(\omega(Y))=(\mathcal{L}_X\omega)(Y)+\omega(\mathcal{L}_X Y)$ 代入 (1) 与 (2) 即得 (2.2)；一般 $(0,s)$-张量同理由多次缩并归纳即得。
 
-(5) 任意张量场在局部可写成函数、向量场与 1-形式张量积的有限和，而 $\mathcal{L}_X$ 在 1-形式上的作用已被 (定理 2.8) 唯一确定，故唯一性成立。最后，$[\mathcal{L}_X,\mathcal{L}_Y]=\mathcal{L}_X\mathcal{L}_Y-\mathcal{L}_Y\mathcal{L}_X$ 仍是与缩并可交换的张量导子，它在函数上与 $\mathcal{L}_{[X,Y]}$ 相等，在向量场上由 Jacobi 恒等式有 $[X,[Y,Z]]-[Y,[X,Z]]=[[X,Y],Z]$ 亦相等，由唯一性即得 $[\mathcal{L}_X,\mathcal{L}_Y]=\mathcal{L}_{[X,Y]}$。 $\blacksquare$
+(5) 任意张量场在局部可写成函数、向量场与 1-形式张量积的有限和，而 $\mathcal{L}_X$ 在 1-形式上的作用已被 (2.2) 唯一确定，故唯一性成立。最后，$[\mathcal{L}_X,\mathcal{L}_Y]=\mathcal{L}_X\mathcal{L}_Y-\mathcal{L}_Y\mathcal{L}_X$ 仍是与缩并可交换的张量导子，它在函数上与 $\mathcal{L}_{[X,Y]}$ 相等，在向量场上由 Jacobi 恒等式有 $[X,[Y,Z]]-[Y,[X,Z]]=[[X,Y],Z]$ 亦相等，由唯一性即得 $[\mathcal{L}_X,\mathcal{L}_Y]=\mathcal{L}_{[X,Y]}$。 $\blacksquare$
 
 有了 $\mathcal{L}_X Y=[X,Y]$，我们立即解决“两股流何时可交换”这一核心几何问题，并得到将对易向量场组同时拉直为坐标轴的强力引理。
 
@@ -260,15 +258,14 @@ $$
 **证明.** 先建立流拉回的导数公式：对固定 $t_0$，由局部群律 $\Phi_{t_0+h}^* = \Phi_{t_0}^*\circ\Phi_h^*$（其中 $\Phi_t=\Phi_t^X$）及线性映射 $\Phi_{t_0}^*$ 的连续性，得
 
 $$
-
-  \left.\frac{\mathrm{d}}{\mathrm{d} t}\right|_{t=t_0} (\Phi_t^* Y)_p
+\left.\frac{\mathrm{d}}{\mathrm{d} t}\right|_{t=t_0} (\Phi_t^* Y)_p
   = \Phi_{t_0}^*\!\left(\left.\frac{\mathrm{d}}{\mathrm{d} h}\right|_{h=0}(\Phi_h^* Y)\right)_p
-  = \bigl(\Phi_{t_0}^*(\mathcal{L}_X Y)\bigr)_p.
+  = \bigl(\Phi_{t_0}^*(\mathcal{L}_X Y)\bigr)_p. \tag{2.3}
 $$
 
 (1) **必要性**：设两流局部可交换。固定充分小 $t$，对等式 $\Phi_{-t}^X\circ\Phi_s^Y\circ\Phi_t^X(p)=\Phi_s^Y(p)$ 关于 $s$ 在 $s=0$ 求导，左端由链式法则给出 $\mathrm{d}\Phi_{-t}^X(Y_{\Phi_t^X(p)})=((\Phi_t^X)^*Y)_p$，右端为 $Y_p$。故 $(\Phi_t^X)^*Y\equiv Y$，再对 $t=0$ 求导得 $[X,Y]=\mathcal{L}_X Y=0$。
 
-**充分性**：若 $[X,Y]=0$，则由 (定理 2.9) 有 $\frac{\mathrm{d}}{\mathrm{d} t}((\Phi_t^X)^*Y)_p=0$，故对区间内所有 $t$ 均有 $(\Phi_t^X)^*Y = (\Phi_0^X)^*Y = Y$，等价于 $(\Phi_t^X)_* Y = Y$。固定 $t$，考察曲线 $\sigma(s)=\Phi_t^X(\Phi_s^Y(p))$：其初值为 $\sigma(0)=\Phi_t^X(p)$，速度为
+**充分性**：若 $[X,Y]=0$，则由 (2.3) 有 $\frac{\mathrm{d}}{\mathrm{d} t}((\Phi_t^X)^*Y)_p=0$，故对区间内所有 $t$ 均有 $(\Phi_t^X)^*Y = (\Phi_0^X)^*Y = Y$，等价于 $(\Phi_t^X)_* Y = Y$。固定 $t$，考察曲线 $\sigma(s)=\Phi_t^X(\Phi_s^Y(p))$：其初值为 $\sigma(0)=\Phi_t^X(p)$，速度为
 
 $$
 \dot{\sigma}(s) = \mathrm{d}\Phi_t^X\bigl(Y_{\Phi_s^Y(p)}\bigr)
@@ -342,15 +339,14 @@ $$
 构造新的光滑局部基向量场 $X_c := \sum_{a=1}^k A_c^a(u) Y_a$（$c=1,\dots,k$）。因 $A(u)P(u)=I_k$，展开即得典范化形式
 
 $$
-
-  X_c = \frac{\partial}{\partial u^c}
+X_c = \frac{\partial}{\partial u^c}
       + \sum_{\alpha=k+1}^n B_c^\alpha(u)\frac{\partial}{\partial u^\alpha},
-  \qquad c=1,\dots,k,
+  \qquad c=1,\dots,k, \tag{2.4}
 $$
 
 其中 $B_c^\alpha=\sum_{a=1}^k A_c^a Q_a^\alpha\in C^\infty(V)$。显然 $X_1,\dots,X_k$ 仍在 $V$ 上张成 $\mathcal{D}$。
 
-现在计算任意一对 $[X_a, X_b]$：由 (定理 2.12)，每个 $X_c$ 的前 $k$ 个坐标分量恒为常数（$\delta_c^1,\dots,\delta_c^k$），故由公式 (命题 2.4)，括号 $[X_a,X_b]$ 的前 $k$ 个分量全为零，即
+现在计算任意一对 $[X_a, X_b]$：由 (2.4)，每个 $X_c$ 的前 $k$ 个坐标分量恒为常数（$\delta_c^1,\dots,\delta_c^k$），故由公式 (2.1)，括号 $[X_a,X_b]$ 的前 $k$ 个分量全为零，即
 
 $$
 [X_a, X_b] = \sum_{\alpha=k+1}^n C_{ab}^\alpha(u)\frac{\partial}{\partial u^\alpha}.
@@ -376,8 +372,7 @@ $$
 在实际几何与偏微分方程中，分布常由若干 1-形式约束方程 $\omega^1=0,\dots,\omega^{n-k}=0$ 隐式给出（称为 **Pfaff 方程组**）。此时 Frobenius 条件拥有极为优雅的对偶微分理想表述。为完整起见，此处沿用全卷统一的外微分公式（第 3 章将系统展开）：对 1-形式 $\omega\in\Omega^1(M)$，其外微分 $\mathrm{d}\omega$ 作为交错双线性型定义为
 
 $$
-
-  (\mathrm{d}\omega)(X,Y) = X\bigl(\omega(Y)\bigr) - Y\bigl(\omega(X)\bigr) - \omega([X,Y]).
+(\mathrm{d}\omega)(X,Y) = X\bigl(\omega(Y)\bigr) - Y\bigl(\omega(X)\bigr) - \omega([X,Y]). \tag{2.5}
 $$
 
 > [!IMPORTANT] 定理 2.13（Frobenius 可积性定理——微分理想版本）
@@ -396,7 +391,7 @@ $$
 
 **证明.** $(2)\Leftrightarrow(3)$：若 $\mathrm{d}\omega^\alpha\in\mathcal{I}(\mathcal{D})$，因 $\mathrm{d}(\eta\wedge\omega^\alpha)=\mathrm{d}\eta\wedge\omega^\alpha+(-1)^{\deg\eta}\eta\wedge\mathrm{d}\omega^\alpha\in\mathcal{I}(\mathcal{D})$，故 $\mathrm{d}\mathcal{I}(\mathcal{D})\subseteq\mathcal{I}(\mathcal{D})$；反之显然，因 $\omega^\alpha\in\mathcal{I}(\mathcal{D})$ 且 2-形式落入 $\mathcal{I}(\mathcal{D})$ 必可表为 $\sum\theta^\alpha_\beta\wedge\omega^\beta$。
 
-$(2)\Rightarrow(1)$：对任意 $X,Y\in\Gamma(U,\mathcal{D})$，有 $\omega^\beta(X)=\omega^\beta(Y)=0$。由外积约定 $(\theta\wedge\omega)(X,Y)=\theta(X)\omega(Y)-\theta(Y)\omega(X)$ 得 $(\theta^\alpha_\beta\wedge\omega^\beta)(X,Y)=0$。代入 (定理 2.12)：
+$(2)\Rightarrow(1)$：对任意 $X,Y\in\Gamma(U,\mathcal{D})$，有 $\omega^\beta(X)=\omega^\beta(Y)=0$。由外积约定 $(\theta\wedge\omega)(X,Y)=\theta(X)\omega(Y)-\theta(Y)\omega(X)$ 得 $(\theta^\alpha_\beta\wedge\omega^\beta)(X,Y)=0$。代入 (2.5)：
 
 $$
 0 = (\mathrm{d}\omega^\alpha)(X,Y) = 0 - 0 - \omega^\alpha([X,Y]),
@@ -413,7 +408,7 @@ $$
   + \sum_{a<b} h^\alpha_{ab}\,\eta^a\wedge\eta^b.
 $$
 
-将两端作用于 $(X_a,X_b)$（$1\le a<b\le k$）：因 $\omega^\beta(X_a)=0$ 且 $\eta^c(X_a)=\delta^c_a$，前两项全为零，第三项恰给出 $h^\alpha_{ab}$。而由 (定理 2.12) 与 $\mathcal{D}$ 对合，有
+将两端作用于 $(X_a,X_b)$（$1\le a<b\le k$）：因 $\omega^\beta(X_a)=0$ 且 $\eta^c(X_a)=\delta^c_a$，前两项全为零，第三项恰给出 $h^\alpha_{ab}$。而由 (2.5) 与 $\mathcal{D}$ 对合，有
 
 $$
 h^\alpha_{ab} = (\mathrm{d}\omega^\alpha)(X_a,X_b) = -\omega^\alpha([X_a,X_b]) = 0!
@@ -537,9 +532,9 @@ for eps in [0.4, 0.2, 0.1, 0.05]:
           f"dy/e2={q[1]/eps**2:+.6f}, err={err:.2e}")
 ```
 
-上述代码实际运行结果（每段 RK4 步数 $200$）整理如表第 2.4 节 所示：
+上述代码实际运行结果（每段 RK4 步数 $200$）整理如表 2.1 所示：
 
-**表：非完整分布的 Lie 括号与闭合环路 RK4 漂移实测数据**
+**表 2.1：非完整分布的 Lie 括号与闭合环路 RK4 漂移实测数据**
 
 | 步长 $\varepsilon$ | 海森堡 $\Delta z/\varepsilon^2$ | 独轮车 $\Delta x$ | 独轮车 $\Delta y/\varepsilon^2$ | 侧移绝对误差 |
 | --- | --- | --- | --- | --- |
@@ -553,7 +548,7 @@ for eps in [0.4, 0.2, 0.1, 0.05]:
 ## 本章习题
 
 1. **2.1** **[基础]**  (a) 求 ${\mathbb{R}}^2$ 上向量场 $X=x\partial_x+2y\partial_y$ 与 $Y=-y\partial_x+x\partial_y$ 的显式全局流 $\Phi_t^X,\Phi_s^Y$，计算 $[X,Y]$ 并直接验证两流是否可交换；(b) 求 ${\mathbb{R}}$ 上光滑向量场 $Z=(1+x^2)\partial_x$ 过初值 $x_0$ 的极大积分曲线及其存在区间，说明 $Z$ 不完备。
-2. **2.2** **[基础]**  设 $X=F\partial_x+G\partial_y+H\partial_z$ 为 ${\mathbb{R}}^3$ 上的光滑向量场，$\mu=\mathrm{d} x\wedge\mathrm{d} y\wedge\mathrm{d} z$ 为标准体积形式。直接利用 Lie 导数对楔积的 Leibniz 法则 $\mathcal{L}_X(\alpha\wedge\beta)=(\mathcal{L}_X\alpha)\wedge\beta+\alpha\wedge(\mathcal{L}_X\beta)$ 及公式 (定理 2.8)，证明
+2. **2.2** **[基础]**  设 $X=F\partial_x+G\partial_y+H\partial_z$ 为 ${\mathbb{R}}^3$ 上的光滑向量场，$\mu=\mathrm{d} x\wedge\mathrm{d} y\wedge\mathrm{d} z$ 为标准体积形式。直接利用 Lie 导数对楔积的 Leibniz 法则 $\mathcal{L}_X(\alpha\wedge\beta)=(\mathcal{L}_X\alpha)\wedge\beta+\alpha\wedge(\mathcal{L}_X\beta)$ 及公式 (2.2)，证明
 
 $$
 \mathcal{L}_X\mu = (\operatorname{div} X)\,\mu

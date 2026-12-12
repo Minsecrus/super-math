@@ -46,8 +46,7 @@ $$
 > 2. $\mathcal{I}^n$ 中过点 $p$ 且初速为单位切向量 $v \in p^\perp$ 的单位速测地线为 $\gamma(t) = \cosh(t)\,p + \sinh(t)\,v$，两点距离满足 $\cosh d_{\mathcal{I}}(p,q) = -\langle p,q\rangle_L$；在 $\mathbb{D}^2$ 中，测地线为与边界 $\partial\mathbb{D}^2$ 正交的圆弧或直径，距离公式为
 >
 > $$
->
->     d_{\mathbb{D}^2}(z_1, z_2) = 2\operatorname{artanh}\!\left|\frac{z_1 - z_2}{1 - \bar z_1 z_2}\right|.
+> d_{\mathbb{D}^2}(z_1, z_2) = 2\operatorname{artanh}\!\left|\frac{z_1 - z_2}{1 - \bar z_1 z_2}\right|. \tag{13.1}
 > $$
 > 3. $\operatorname{Isom}(\mathcal{I}^n) = \mathrm{O}^+(n,1)$（保上叶的 Lorentz 正交群）；特别地，保定向等距群满足
 >
@@ -57,7 +56,7 @@ $$
 
 **证明.** (1) $p$ 的逆映射为 $q(y) = \bigl(\frac{2y}{1-\|y\|^2}, \frac{1+\|y\|^2}{1-\|y\|^2}\bigr)$。绕 $x_{n+1}$ 轴的 $\mathrm{O}(n)$ 旋转同时为 $\mathcal{I}^n$ 与 $\mathbb{D}^n$ 的等距并与 $p$ 交换，故只需在 $y = (r,0,\dots,0)$ 处验算 $\mathrm{d} q_y$：对 $r$ 求导得 $\partial_1 q = \frac{2}{(1-r^2)^2}(1+r^2,0,\dots,0,2r)$，其 Lorentz 范数平方为 $\frac{4}{(1-r^2)^4}((1+r^2)^2 - 4r^2) = \frac{4}{(1-r^2)^2}$；其余各列 $\partial_j q = \frac{2}{1-r^2}e_j$（$j=2,\dots,n$）互正交且范数平方均为 $\frac{4}{(1-r^2)^2}$，故 $q^*g_{\mathcal{I}} = g_{\mathbb{D}}$。对 $n=2$，令 $w = C(z) = i\frac{1+z}{1-z}$，有 $\operatorname{Im} w = \frac{1-|z|^2}{|1-z|^2}$ 且 $|\mathrm{d} w| = \frac{2|\mathrm{d} z|}{|1-z|^2}$，故 $\frac{|\mathrm{d} w|}{\operatorname{Im} w} = \frac{2|\mathrm{d} z|}{1-|z|^2}$，即 $C$ 为等距。
 
-(2) 设 $W = \operatorname{span}\{p,v\} \subset {\mathbb{R}}^{n+1}$。关于 $W$ 的 Lorentz 反射 $r_W$（在 $W$ 上为恒等，在 $W^\perp$ 上为 $-\mathrm{id}$）属于 $\mathrm{O}^+(n,1)$，固定 $p$ 与 $v$，因此固定测地线 $\gamma$，迫使 $\gamma$ 落在 $W \cap \mathcal{I}^n$ 中。直接验算 $\alpha(t) = \cosh(t)p + \sinh(t)v$ 满足 $\langle\alpha,\alpha\rangle_L = -\cosh^2 t + \sinh^2 t = -1$ 与 $\langle\alpha',\alpha'\rangle_L = -\sinh^2 t + \cosh^2 t = 1$，故 $\gamma = \alpha$。设 $\gamma(t)=q$（$t=d(p,q)$），与 $p$ 做 Lorentz 内积即得 $\langle p,q\rangle_L = -\cosh t$。在 $\mathbb{D}^2$ 中，将 $z_1$ 用保圆盘 Möbius 变换 $w(z) = \frac{z-z_1}{1-\bar z_1 z}$ 映至 $0$，则 $z_2$ 映至 $r = \left|\frac{z_1-z_2}{1-\bar z_1 z_2}\right|$，沿实轴积分 $\int_0^r \frac{2\,\mathrm{d} s}{1-s^2} = 2\operatorname{artanh} r$ 即得 (命题 13.3)。
+(2) 设 $W = \operatorname{span}\{p,v\} \subset {\mathbb{R}}^{n+1}$。关于 $W$ 的 Lorentz 反射 $r_W$（在 $W$ 上为恒等，在 $W^\perp$ 上为 $-\mathrm{id}$）属于 $\mathrm{O}^+(n,1)$，固定 $p$ 与 $v$，因此固定测地线 $\gamma$，迫使 $\gamma$ 落在 $W \cap \mathcal{I}^n$ 中。直接验算 $\alpha(t) = \cosh(t)p + \sinh(t)v$ 满足 $\langle\alpha,\alpha\rangle_L = -\cosh^2 t + \sinh^2 t = -1$ 与 $\langle\alpha',\alpha'\rangle_L = -\sinh^2 t + \cosh^2 t = 1$，故 $\gamma = \alpha$。设 $\gamma(t)=q$（$t=d(p,q)$），与 $p$ 做 Lorentz 内积即得 $\langle p,q\rangle_L = -\cosh t$。在 $\mathbb{D}^2$ 中，将 $z_1$ 用保圆盘 Möbius 变换 $w(z) = \frac{z-z_1}{1-\bar z_1 z}$ 映至 $0$，则 $z_2$ 映至 $r = \left|\frac{z_1-z_2}{1-\bar z_1 z_2}\right|$，沿实轴积分 $\int_0^r \frac{2\,\mathrm{d} s}{1-s^2} = 2\operatorname{artanh} r$ 即得 (13.1)。
 
 (3) 显然 $\mathrm{O}^+(n,1) \subseteq \operatorname{Isom}(\mathcal{I}^n)$。反之，任何等距由某点 $x$ 处的值及切空间线性等距唯一决定；由于 $\mathrm{O}^+(n,1)$ 传递作用于 $\mathcal{I}^n$（用双曲旋转将 $x$ 映至 $e_{n+1}$）且 $e_{n+1}$ 的稳定子恰为 $\mathrm{O}(n)\times\{1\}$，故 $\operatorname{Isom}(\mathcal{I}^n) = \mathrm{O}^+(n,1)$。在 $\mathcal{U}^2$ 上，任取 $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathrm{SL}_2({\mathbb{R}})$，分式线性变换 $w \mapsto \frac{aw+b}{cw+d}$ 满足 $\operatorname{Im}\bigl(\frac{aw+b}{cw+d}\bigr) = \frac{\operatorname{Im} w}{|cw+d|^2}$ 与 $|\mathrm{d}(\frac{aw+b}{cw+d})| = \frac{|\mathrm{d} w|}{|cw+d|^2}$，故保 $\frac{|\mathrm{d} w|}{\operatorname{Im} w}$ 与定向，核为 $\{\pm I\}$；由 $\mathrm{PSL}_2({\mathbb{R}})$ 在单位切丛 $T^1\mathcal{U}^2$ 上自由传递作用知其穷尽 $\operatorname{Isom}^+({\mathbb{H}}^2)$。对 ${\mathbb{H}}^3$，把 $\mathcal{U}^3$ 视作四元数子集 $\{z + t\mathbf{j} \mid z\in{\mathbb{C}},\; t>0\}$，$\mathrm{SL}_2({\mathbb{C}})$ 通过 $q \mapsto (aq+b)(cq+d)^{-1}$ 保定向等距作用（在无穷远球面 $\partial{\mathbb{H}}^3 = \widehat{{\mathbb{C}}}$ 上化为标准 Möbius 变换），核亦为 $\{\pm I\}$，从而 $\operatorname{Isom}^+({\mathbb{H}}^3) \cong \mathrm{PSL}_2({\mathbb{C}})$。 $\blacksquare$
 
@@ -145,8 +144,7 @@ $$
 > 若 $D$ 有 $n$ 个交叉，令所有 $2^n$ 种平滑选择 $s \in \{A,B\}^n$ 为**Kauffman 状态**，记 $\alpha(s),\beta(s)$ 为 $s$ 中 $A,B$ 平滑的个数，$|s|$ 为拆解后互不相交闭圈的条数，则递归展开立即化为显式**状态和**：
 >
 > $$
->
->   \langle D \rangle = \sum_{s \in \{A,B\}^n} A^{\alpha(s) - \beta(s)} (-A^2 - A^{-2})^{|s|-1}.
+> \langle D \rangle = \sum_{s \in \{A,B\}^n} A^{\alpha(s) - \beta(s)} (-A^2 - A^{-2})^{|s|-1}. \tag{13.2}
 > $$
 
 > [!IMPORTANT] 定理 13.9（Kauffman 括号的正则同痕不变性与 Jones 多项式）
@@ -164,8 +162,7 @@ $$
 >   则 $V_L(t) \in {\mathbb{Z}}[t^{1/2}, t^{-1/2}]$（对单分支纽结落在 ${\mathbb{Z}}[t,t^{-1}]$）是定向链环的环境同痕不变量，称为 **Jones 多项式**，满足绞纱关系
 >
 > $$
->
->     t^{-1}V_{L_+}(t) - t V_{L_-}(t) = (t^{1/2} - t^{-1/2})V_{L_0}(t), \qquad V_{0_1}(t) = 1.
+> t^{-1}V_{L_+}(t) - t V_{L_-}(t) = (t^{1/2} - t^{-1/2})V_{L_0}(t), \qquad V_{0_1}(t) = 1. \tag{13.3}
 > $$
 
 **证明.** **R-I 变换**：对含一个正扭结环的图 $D_+$（如上股 $\nearrow$ 绕右折回作下股 $\nwarrow$），其 $A$-平滑分离出一个独立小圆圈与原股（$D \sqcup \bigcirc$），其 $B$-平滑直接拉直为原股 $D$。因此
@@ -212,7 +209,7 @@ $$
 A^4 f_{L_+}(A) - A^{-4} f_{L_-}(A) = (A^{-2} - A^2) f_{L_0}(A).
 $$
 
-代入 $t = A^{-4}$（即 $A^4 = t^{-1}$、$A^{-2} = t^{1/2}$）立得 (定理 13.9)。 $\blacksquare$
+代入 $t = A^{-4}$（即 $A^4 = t^{-1}$、$A^{-2} = t^{1/2}$）立得 (13.3)。 $\blacksquare$
 
 #### 例 13.10（右手三叶结的完整手算与手性证明）
 
@@ -270,9 +267,9 @@ $$
 
 ### 13.3.2 Thurston 八大几何与几何化定理
 
-完备单连通齐性三维黎曼流形若容许紧致（或有限体积）商流形，则在极大等距群意义下共有且仅有**Thurston 八大几何**（见表第 13.3.2 节）：三个各向同性的常曲率空间 $S^3, {\mathbb{R}}^3, {\mathbb{H}}^3$，两个乘积空间 $S^2\times{\mathbb{R}}, {\mathbb{H}}^2\times{\mathbb{R}}$，以及三个扭转李群/纤维化几何 $\widetilde{\mathrm{SL}_2({\mathbb{R}})}, \mathrm{Nil}, \mathrm{Sol}$。
+完备单连通齐性三维黎曼流形若容许紧致（或有限体积）商流形，则在极大等距群意义下共有且仅有**Thurston 八大几何**（见表 13.1）：三个各向同性的常曲率空间 $S^3, {\mathbb{R}}^3, {\mathbb{H}}^3$，两个乘积空间 $S^2\times{\mathbb{R}}, {\mathbb{H}}^2\times{\mathbb{R}}$，以及三个扭转李群/纤维化几何 $\widetilde{\mathrm{SL}_2({\mathbb{R}})}, \mathrm{Nil}, \mathrm{Sol}$。
 
-**表：Thurston 八大三维几何与闭流形对应**
+**表 13.1：Thurston 八大三维几何与闭流形对应**
 
 | 几何模型 $X$ | 类型与不变量 | 典型闭商流形示例 |
 | --- | --- | --- |
@@ -338,7 +335,7 @@ $$
 
 #### 数值与代码镜像：PD 编码状态和算法与 $\mathbb{D}^2$ 测地等距验证
 
-本节用纯 `numpy` 与 Python 标准库实现两项核心计算：(1) 采用标准平面图编码（PD code）：每个交叉按从入下股出发的逆时针顺序记录四条关联弧 $(a,b,c,d)$，在此约定下无论交叉正负，$A$-平滑恒配对 $(a,b)$ 与 $(c,d)$，$B$-平滑恒配对 $(a,d)$ 与 $(b,c)$。遍历 $2^n$ 个状态并用图连通分支数计算 $|s|$，精确输出扭环平凡结（检验 R-I 不变性）、右手三叶结 $3_1$、左手三叶结 $\overline{3_1}$ 与 $8$ 字结 $4_1$ 的 Laurent 多项式 $V_L(t)$；(2) 对 $\mathbb{D}^2$ 上任意不共直径两点 $z_1, z_2$，解正交圆方程 $2\operatorname{Re}(\bar c z_j) = |z_j|^2 + 1$ 得唯一测地圆弧的圆心 $c$ 与半径 $R = \sqrt{|c|^2 - 1}$，并通过 Cayley 变换验证 $\mathrm{PSL}_2({\mathbb{R}})$ 元素 $M = \begin{pmatrix}2&1\\1&1\end{pmatrix}$ 严格保持双曲距离 (命题 13.3)。
+本节用纯 `numpy` 与 Python 标准库实现两项核心计算：(1) 采用标准平面图编码（PD code）：每个交叉按从入下股出发的逆时针顺序记录四条关联弧 $(a,b,c,d)$，在此约定下无论交叉正负，$A$-平滑恒配对 $(a,b)$ 与 $(c,d)$，$B$-平滑恒配对 $(a,d)$ 与 $(b,c)$。遍历 $2^n$ 个状态并用图连通分支数计算 $|s|$，精确输出扭环平凡结（检验 R-I 不变性）、右手三叶结 $3_1$、左手三叶结 $\overline{3_1}$ 与 $8$ 字结 $4_1$ 的 Laurent 多项式 $V_L(t)$；(2) 对 $\mathbb{D}^2$ 上任意不共直径两点 $z_1, z_2$，解正交圆方程 $2\operatorname{Re}(\bar c z_j) = |z_j|^2 + 1$ 得唯一测地圆弧的圆心 $c$ 与半径 $R = \sqrt{|c|^2 - 1}$，并通过 Cayley 变换验证 $\mathrm{PSL}_2({\mathbb{R}})$ 元素 $M = \begin{pmatrix}2&1\\1&1\end{pmatrix}$ 严格保持双曲距离 (13.1)。
 
 ——
 

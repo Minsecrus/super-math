@@ -1,6 +1,6 @@
 # 《超级数学》全六卷知识点蓝图与跨卷架构（ROADMAP · 完备精装版）
 
-> **出版体例与撰写原则**：全六卷严格对齐第一卷《超级范畴论》的出版体例——采用 8pt 紧凑双栏瑞士网格排版，每卷均配备“前言（原著蓝本、定制四色卡片、试水模型、阅读路线）+ 编/章/节正文 + 每章 6 道分层习题（配独立《习题全解》）+ 附录 A（中英术语与数学—代码速查词典）+ 附录 B（原典溯源与跨卷调用矩阵）+ 名词索引”。各卷直接调用第一卷的泛性质、伴随、阿贝尔范畴、算畴、纤维化、导出/模型范畴与 $\lambda$-演算内核，不重复铺陈基础推导；以**知识点完整深度与严格证明为第一优先**，不因控页削减要点（完备精装版全六卷共 **119 章**，六卷主书合计 **658 页**，配独立《习题全解》全 714 题）。全书统一采用 **5 种镜像语言**（Haskell / TypeScript / Lean 4 / Rust / Python）。
+> **出版体例与撰写原则**：全六卷严格对齐第一卷《超级范畴论》的出版体例——采用 8pt 紧凑双栏瑞士网格排版，每卷均配备“前言（原著蓝本、定制四色卡片、试水模型、阅读路线）+ 编/章/节正文 + 每章 6 道分层习题（配独立《习题全解》）+ 附录 A（中英术语与数学—代码速查词典）+ 附录 B（原典溯源与跨卷调用矩阵）+ 名词索引”。各卷直接调用第一卷的泛性质、伴随、阿贝尔范畴、算畴、纤维化、导出/模型范畴与 $\lambda$-演算内核，不重复铺陈基础推导；以**知识点完整深度与严格证明为第一优先**，不因控页削减要点（完备精装版全六卷共 **119 章**，六卷主书合计 **657 页**，配独立《习题全解》全 714 题）。全书统一采用 **5 种镜像语言**（Haskell / TypeScript / Lean 4 / Rust / Python）。
 
 ---
 
@@ -8,10 +8,10 @@
 
 | 卷次 | 书名 | 编 / 章规格 | 双栏版篇幅 / 目标 | 配套代码与形式化镜像 |
 | :---: | :--- | :---: | :---: | :--- |
-| **第一卷** | 《超级范畴论：结构、计算与高阶综合》 | 五编 18 章（已完成） | 82 页 | Haskell / TypeScript |
+| **第一卷** | 《超级范畴论：结构、计算与高阶综合》 | 五编 18 章（已完成） | 82 页 + 49 页全解 | Haskell / TypeScript |
 | **第二卷** | 《超级分析学：正则性、对偶、算子与随机演化》 | 六编 21 章（已完成） | 101 页 + 23 页全解 | Python（NumPy / SciPy / JAX / Diffrax / iisignature） |
 | **第三卷** | 《超级代数学：对称、分类、几何对偶与算术前沿》 | 六编 20 章（已完成） | 140 页 + 38 页全解 | Lean 4 (+ Python / SymPy) |
-| **第四卷** | 《超级几何学：流形、曲率、同伦与规范场》 | 五编 20 章（已完成） | 110 页 + 28 页全解 | Python（NumPy / SciPy） |
+| **第四卷** | 《超级几何学：流形、曲率、同伦与规范场》 | 五编 20 章（已完成） | 109 页 + 28 页全解 | Python（NumPy / SciPy） |
 | **第五卷** | 《超级计算理论：组合、逻辑、复杂度与现代密码》 | 六编 20 章（已完成） | 112 页 + 25 页全解 | Rust 2021 / Python（NumPy / SciPy 自包含实现，正文对照 `arkworks-rs` / `Z3`） |
 | **第六卷** | 《超级计算数学：逼近、数值、优化与高维随机》 | 五编 20 章（已完成） | 113 页 + 25 页全解 | Python（NumPy / SciPy 自包含实现，正文对照 `JAX` / `Optax` / `FEniCS` / `CVXPY`） |
 
@@ -65,7 +65,7 @@ flowchart TB
 - **前言**：分析学原著蓝本与结构骨架；定制四色卡片（量纲标度直觉卡 / 软硬分析双轨证明卡 / 病理反例博物馆 / Python 数值仿真镜像）；记号与傅里叶归一化约定；四大试水函数空间（$\mathbb{R}^n$、$\mathbb{T}^n$、$\ell^p$、$C([0,1])$）；三套阅读路线。
 - **第一编 完备性、拓扑与非线性分析地基**
   - **第 1 章 集合公理、超限归纳与实数完备性等价环**：1.1 ZFC 公理系统、选择公理、Zorn 引理与超限归纳；1.2 实数完备性的七大等价命题与 Dedekind/Cauchy 构造；1.3 序拓扑、Cantor 集与病态实函数初遇；1.4 数值镜像：浮点实数陷阱与 Cantor 魔鬼函数的递归构造（Python / NumPy）· 本章习题。
-  - **第 2 章 点集拓扑、一致空间与紧致性引擎**：2.1 拓扑空间、网与滤子收敛及一致空间（Uniform Spaces）；2.2 紧致性、Tychonoff 定理与局部紧化（调用卷一 Ch.5/7 超滤子视角）；2.3 Baire 纲定理、Arzelà–Ascoli 紧性判准与 Stone–Weierstrass 逼近定理；2.4 数值镜像：等度连续性失效的震荡族与多项式逼近误差可视化（Python）· 本章习题。
+  - **第 2 章 点集拓扑、一致空间与紧致性理论**：2.1 拓扑空间、网与滤子收敛及一致空间（Uniform Spaces）；2.2 紧致性、Tychonoff 定理与局部紧化（调用卷一 Ch.5/7 超滤子视角）；2.3 Baire 纲定理、Arzelà–Ascoli 紧性判准与 Stone–Weierstrass 逼近定理；2.4 数值镜像：等度连续性失效的震荡族与多项式逼近误差可视化（Python）· 本章习题。
   - **第 3 章 度量不动点、拓扑度与经典非线性分析**：3.1 Banach 压缩映射原理、Picard–Lindelöf 常微分方程局部适定性与 Schauder/Leray–Schauder 不动点定理；3.2 Banach 空间中的 Fréchet 微分与高阶变分；3.3 隐函数定理、反函数定理与常秩定理的分析版本；3.4 数值镜像：不动点迭代收缩率监测与 Newton–Kantorovich 局部收敛域（Python / SciPy）· 本章习题。
 - **第二编 测度论、几何测度论与 $L^p$ 几何**
   - **第 4 章 测度构造与 Lebesgue 积分引擎**：4.1 $\sigma$-代数、Carathéodory 外测度扩张与 Lebesgue 测度；4.2 可测函数、三大收敛定理（单调收敛、Fatou 引理、控制收敛）与 Egorov/Lusin 定理；4.3 乘积测度、Fubini–Tonelli 换序定理与不可交换反例；4.4 数值镜像：Riemann 不可积与 Lebesgue 可积的采样对照及 Fubini 奇异核检验（Python）· 本章习题。
@@ -129,7 +129,7 @@ flowchart TB
 
 ---
 
-## 第四卷：《超级几何学：流形、曲率、同伦与规范场》（已完成 · 110 页 + 120 题全解 · 五编 20 章）
+## 第四卷：《超级几何学：流形、曲率、同伦与规范场》（已完成 · 109 页 + 120 题全解 · 五编 20 章）
 
 **SUPER GEOMETRY: MANIFOLDS, CURVATURE, HOMOTOPY, AND GAUGE FIELDS**
 
@@ -158,7 +158,7 @@ flowchart TB
   - **第 17 章 Hodge 理论与 Morse 理论**：17.1 Hodge 星算子 $*$、余微分 $d^*$、Hodge–Laplacian $\Delta$ 与紧流形 Hodge 分解定理（调用卷二 Ch.16 椭圆正则性）；17.2 Morse 函数、非退化临界点指标与 Morse 引理；17.3 句柄附着（Handle Attachment）、CW 胞腔重构与 Morse 不等式（呼应 Ch.8 Floer 与 Ch.12 h-配边）；17.4 几何镜像：倾斜环面高度函数的临界点指标追踪与 Betti 数验证（Python）· 本章习题。
   - **第 18 章 复流形、Kähler 几何与 Calabi–Yau 流形**：18.1 复结构、全纯切丛、$\bar{\partial}$ 算子（衔卷二 Ch.8 多复变）与 Dolbeault 上同调 $H^{p,q}_{\bar{\partial}}(M)$；18.2 Hermite 度规、Kähler 条件（$d\omega = 0$）、Kähler 恒等式与紧 Kähler 流形 Hodge 分解、Hodge 菱形及 Lefschetz 硬定理；18.3 Kodaira 消没与射影嵌入定理及 Ricci 平坦 Kähler 度规：Calabi 猜想与 Yau 存在性定理鸟瞰；18.4 几何镜像：$\mathbb{CP}^1$ 上 Fubini–Study 度规与 Kähler 形式数值验证（Python）· 本章习题。
   - **第 19 章 整体几何的终极合流：Atiyah–Singer 指标定理**：19.1 椭圆微分算子的 Fredholm 解析指标 $\mathrm{ind}(D) = \dim\ker D - \dim\mathrm{coker} D$（调用卷二 Ch.12）；19.2 四大经典特例统一：Chern–Gauss–Bonnet、Hirzebruch 符号差、Hirzebruch–Riemann–Roch 与 Dirac 算子 $\hat{A}$-亏格；19.3 热核渐近展开（McKean–Singer 超迹公式，呼应卷一 Ch.13 超范畴与卷二 Ch.16.3 热核）与 Atiyah–Singer 指标定理鸟瞰；19.4 几何镜像：二维曲面 Gauss–Bonnet 积分与离散示性数误差收敛实测（Python）· 本章习题。
-  - **第 20 章 离散微分几何（DEC）、计算几何与拓扑数据分析（TDA）**：20.1 计算几何地基：凸包、Voronoi 图、Delaunay 三角剖分对偶与 Alpha 复形；20.2 单纯网格上的离散外微积分（DEC）：原始/对偶网格、离散外微分、Hodge 星、余切 Laplacian、离散 Gauss 角亏与测地线热方法；20.3 Vietoris–Rips / Alpha 滤过复形、持续同调（Persistent Homology）与条形码/瓶颈距离稳定性定理；20.4 几何拓扑镜像：Delaunay 网格余切 Laplacian 特征模态与点云持续同调求解（Python：`PyDEC` / `Ripser` / `Gudhi`）· 本章习题。
+  - **第 20 章 离散微分几何、计算几何与拓扑数据分析**：20.1 计算几何地基：凸包、Voronoi 图、Delaunay 三角剖分对偶与 Alpha 复形；20.2 单纯网格上的离散外微积分（DEC）：原始/对偶网格、离散外微分、Hodge 星、余切 Laplacian、离散 Gauss 角亏与测地线热方法；20.3 Vietoris–Rips / Alpha 滤过复形、持续同调（Persistent Homology）与条形码/瓶颈距离稳定性定理；20.4 几何拓扑镜像：Delaunay 网格余切 Laplacian 特征模态与点云持续同调求解（Python：`PyDEC` / `Ripser` / `Gudhi`）· 本章习题。
 - **书末附录**：附录 A（几何拓扑核心术语中英对照与“无坐标—坐标—DEC”速查词典）· 附录 B（原著蓝本定位与跨卷接口溯源表）· 名词索引。
 
 ---
@@ -171,7 +171,7 @@ flowchart TB
 - **第一编 计数组合与解析组合学**
   - **第 1 章 生成函数、反演与对称计数**：1.1 形式幂级数环、普通生成函数（OGF）与指数生成函数（EGF）（呼应卷一 Ch.2 类型半环）；1.2 容斥原理、偏序集上的 Möbius 反演与 Dilworth/Sperner 极值定理；1.3 群作用与 Pólya 计数定理（调用卷三 Ch.2 轨道-稳定子）；1.4 算法镜像：Rust 形式幂级数算术与 Pólya 颈链计数生成器 · 本章习题。
   - **第 2 章 解析组合学：奇点分析与渐近估计**：2.1 组合类的符号方法（序列、集合、循环与树）；2.2 调用卷二 Ch.7 复分析：主奇点定位、指数增长阶与亚指数多项式因子；2.3 鞍点法、留数定理与 Catalan 数 / 整数分拆渐近公式推导；2.4 代码镜像：Python 复平面奇点定位与精确计数 vs 解析渐近误差对比 · 本章习题。
-- **第二编 极值图论、加性组合、布尔分析与谱图论**
+- **第二编 极值、概率、加性组合与谱图论**
   - **第 3 章 极值图论、图结构与线性代数/熵方法**：3.1 Ramsey 定理上下界、Turán 极值图定理与 Erdős–Stone 定理；3.2 Szemerédi 正则性引理、三角形移除引理与图结构基石（图着色 Brooks/Vizing、平面图 Kuratowski 与树宽/图子式直觉）；3.3 线性代数方法（多项式法 / 奇偶城问题）与 Shearer 信息熵计数法；3.4 算法镜像：小规模 Ramsey 图局部搜索与多项式法矩阵秩验证（Rust / Python）· 本章习题。
   - **第 4 章 概率方法与随机图相变**：4.1 期望存在性、删除法与一阶/二阶矩方法；4.2 Lovász 局部引理（LLL）与 Moser–Tardos 算法化构造；4.3 Erdős–Rényi 随机图 $G(n,p)$ 的连通性、巨分支与临界相变阈值；4.4 代码镜像：Moser–Tardos 随机 $k$-SAT 重采样与 $G(n,p)$ 巨分支相变仿真（Rust）· 本章习题。
   - **第 5 章 加性组合、布尔函数 Fourier 分析与性质检测**：5.1 加性组合核心：$\mathbb{Z}/N\mathbb{Z}$ 离散 Fourier 分析、Roth 三项等差数列定理、Freiman 结构定理与有限域多项式法（Cap Set）；5.2 布尔超立方体 $\{-1,1\}^n$ 上的 Walsh–Hadamard Fourier 展开、噪声稳定性、Bonami–Beckner 超压缩性与 KKL 影响定理（为 Ch.15 PCP 与不可近似性提供核心引擎）；5.3 亚线性性质检测（Property Testing）：BLR 线性测试、图性质测试（呼应 Ch.3.2 正则性引理）与 Arrow 不可能定理的 Fourier 证法；5.4 代码镜像：Rust/Python 快速 Walsh–Hadamard 变换（FWHT）、布尔变量影响力计算与 BLR 线性测试仿真 · 本章习题。
@@ -186,7 +186,7 @@ flowchart TB
 - **第五编 计算复杂度谱系与量子信息**
   - **第 12 章 经典时间空间复杂度与描述复杂度**：12.1 时间/空间层级定理、$\mathrm{P}$、$\mathrm{NP}$ 与多项式时间归约；12.2 Cook–Levin 定理（$\mathrm{SAT}$ 的 $\mathrm{NP}$-完全性）、经典归约网络与描述复杂度（Fagin 定理 $\mathrm{NP}=\exists\mathrm{SO}$）；12.3 空间复杂度：$\mathrm{L}, \mathrm{NL}, \mathrm{PSPACE}$、Savitch 定理、Immerman–Szelepcsényi 定理与多项式层级 $\mathrm{PH}$；12.4 代码镜像：Rust 精简 DPLL/CDCL SAT 求解器核心循环 · 本章习题。
   - **第 13 章 电路、通信、证明复杂度与细粒度/参数化硬度**：13.1 布尔电路、$\mathrm{P/poly}$、Karp–Lipton、$\mathrm{AC}^0$ 下界（Håstad 切换引理）与命题证明复杂度（归结 Resolution 与 Haken 鸽笼原理下界）；13.2 双人通信复杂度、秩下界与愚弄集方法；13.3 细粒度复杂度（ETH / SETH 与条件二次下界）与参数化复杂度（$\mathrm{FPT}$、$\mathrm{W}$-层级、核化与树宽动态规划）；13.4 代码镜像：随机限制下 CNF 坍缩实验、通信矩阵秩下界与小树宽图独立集 FPT 求解（Python）· 本章习题。
-  - **第 14 章 计数复杂度（$\#\mathrm{P}$）与代数复杂度（$\mathrm{VP}/\mathrm{VNP}$）**：14.1 计数复杂度类 $\#\mathrm{P}$、Valiant 积和式（Permanent）完全性定理与 Toda 定理（$\mathrm{PH}\subseteq\mathrm{P}^{\#\mathrm{P}}$）；14.2 近似计数（FPRAS）、自归约与随机采样等价性（Jerrum–Sinclair，直连卷六 Ch.16 MCMC）；14.3 代数/算术电路复杂度：多项式恒等检验（PIT / Schwartz–Zippel 引理，直供 Ch.15 Sum-Check 与 Ch.19 ZK-SNARK）、行列式 vs 积和式与 Valiant $\mathrm{VP}$ vs $\mathrm{VNP}$ 猜想；14.4 代码镜像：Rust/Python 基于 Schwartz–Zippel 的二分图完美匹配随机检测与 Ryser 积和式计算 · 本章习题。
+  - **第 14 章 计数复杂度与代数复杂度**：14.1 计数复杂度类 $\#\mathrm{P}$、Valiant 积和式（Permanent）完全性定理与 Toda 定理（$\mathrm{PH}\subseteq\mathrm{P}^{\#\mathrm{P}}$）；14.2 近似计数（FPRAS）、自归约与随机采样等价性（Jerrum–Sinclair，直连卷六 Ch.16 MCMC）；14.3 代数/算术电路复杂度：多项式恒等检验（PIT / Schwartz–Zippel 引理，直供 Ch.15 Sum-Check 与 Ch.19 ZK-SNARK）、行列式 vs 积和式与 Valiant $\mathrm{VP}$ vs $\mathrm{VNP}$ 猜想；14.4 代码镜像：Rust/Python 基于 Schwartz–Zippel 的二分图完美匹配随机检测与 Ryser 积和式计算 · 本章习题。
   - **第 15 章 随机复杂度、交互证明与 PCP 定理**：15.1 随机复杂度类 $\mathrm{BPP}, \mathrm{RP}, \mathrm{ZPP}, \mathrm{RL}$ 与困难度—随机性权衡（去随机化 / Nisan–Wigderson 生成器）；15.2 交互式证明系统、和检验协议（Sum-Check，调用 Ch.14 Schwartz–Zippel）与 Shamir 定理 $\mathrm{IP}=\mathrm{PSPACE}$；15.3 PCP 定理陈述、局部可检验证明（调用 Ch.5 布尔 Fourier 与线性测试）与不可近似性硬度；15.4 代码镜像：有限域多项式 Sum-Check 交互验证协议实现（Python）· 本章习题。
   - **第 16 章 量子计算、量子信息论与量子纠错**：16.1 量子信息基础：量子比特、密度矩阵、量子信道（Kraus 表示）、纠缠与 Bell/CHSH 非局域博弈、von Neumann 熵与 Holevo 界（呼应卷一 Ch.12 匕首紧闭范畴与 ZX-演算）；16.2 量子算法与复杂度：QFT、Shor 周期寻找/分解、Grover 搜索、查询下界与 $\mathrm{BQP}/\mathrm{QMA}$ 边界；16.3 量子纠错码：Stabilizer 稳定子形式化、Shor/Steane 码与二维表面码（Surface Code）拓扑直觉；16.4 代码镜像：Python/NumPy 态矢量模拟器跑通 QFT、Grover 与 3/7-量子比特纠错仿真 · 本章习题。
 - **第六编 代数算法、编码理论与现代密码学**
@@ -194,7 +194,7 @@ flowchart TB
   - **第 18 章 信息论、信源/信道编码与现代纠错码**：18.1 Shannon 信源熵压缩与离散无记忆信道编码容量极限；18.2 线性码、Hamming/Singleton 界、Reed–Solomon 代数码（调用卷三有限域）、Guruswami–Sudan 列表译码与代数几何（AG）码（呼应卷三 Ch.13 代数曲线）；18.3 LDPC 稀疏图码（Tanner 图信念传播）、Polar 极化码与局部可译码（LDC）；18.4 代码镜像：有限域 Reed–Solomon 编码与 Berlekamp–Welch 纠错解码（Python / Rust）· 本章习题。
   - **第 19 章 现代密码学基石、安全多方计算与零知识证明**：19.1 密码学原语谱系：单向函数（OWF）、PRG/PRF、Goldreich–Levin 硬核谓词、抗碰撞哈希、语义安全（IND-CPA/CCA）与数字签名/双线性配对；19.2 交互式零知识证明、Fiat–Shamir 变换、算术电路 R1CS/QAP、多项式承诺（KZG）与简洁零知识证明（ZK-SNARK 与基于 FRI 的 STARK 骨架）；19.3 安全多方计算（MPC）：Shamir 门限秘密共享、不经意传输（OT）与 Yao 混淆电路；19.4 代码镜像：Python/Rust 实现 Schnorr 零知识认证、Shamir 秘密共享与迷你 QAP 约束验证 · 本章习题。
   - **第 20 章 格几何算法、后量子密码与全同态加密**：20.1 欧氏格、最短向量问题（SVP）、Minkowski 凸体定理与 Gram–Schmidt 正交化；20.2 LLL（Lenstra–Lenstra–Lovász）格基约简多项式算法与近似因子；20.3 容错学习问题（LWE / Ring-LWE）、Regev 最坏到平均归约与基于 LWE 的全同态加密（FHE：分层同态与自举 Bootstrapping 原理）；20.4 代码镜像：Python/Rust 实现 LLL 格基约简与玩具级 LWE 加法/乘法同态演示 · 本章习题。
-- **书末附录**：附录 A（离散与计算理论术语中英对照与“复杂度类—定理”全景图）· 附录 B（原著蓝本定位与跨卷接口溯源表）· 名词索引。
+- **书末附录**：附录 A（计算理论核心术语中英对照与“定义—复杂度—代码”速查词典）· 附录 B（原著蓝本定位与跨卷接口溯源表）· 名词索引。
 
 ---
 
@@ -228,7 +228,7 @@ flowchart TB
   - **第 18 章 现代数理统计推断、高维估计与信息几何**：18.1 指数族、充分统计量、极大似然（MLE）渐近理论与 M-估计；18.2 Fisher 信息矩阵、Cramér–Rao 信息下界与信息几何（Fisher–Rao 黎曼度规、$\alpha$-联络与自然梯度，呼应卷四 Ch.4 与卷六 Ch.12 镜像下降）；18.3 高维统计估计：Lasso 限制特征值误差界（呼应 Ch.6 RIP）、低秩矩阵补全与 Stein 收缩估计；18.4 数值镜像：自然梯度 vs 欧氏梯度高斯族拟合与高维 Lasso 稀疏恢复相变曲线（Python / JAX）· 本章习题。
   - **第 19 章 信息论极小极大下界与统计学习理论**：19.1 Shannon 熵、KL 散度、$f$-散度与数据处理不等式；19.2 统计估计极小极大下界：Le Cam 两点法、Fano 不等式与 Assouad 引理；19.3 经验过程与统计泛化：VC 维、Rademacher 复杂度与 PAC–Bayes 泛化界；19.4 数值镜像：高维均值估计经验风险与 Fano 下界斜率实测、Rademacher 复杂度蒙特卡洛估算（Python / JAX）· 本章习题。
   - **第 20 章 深度学习与科学机器学习的数学理论**：20.1 神经网络表达与优化动力学：神经切线核（NTK）惰性区 vs 平均场极限（Wasserstein 梯度流特征学习，衔 Ch.16–17）与最大更新参数化（$\mu$P）；20.2 过参数化泛化机制：双下降（Double Descent）与良性过拟合（调用 Ch.15 RMT Marchenko–Pastur）及梯度下降的隐式偏置（最大间隔 / 最小范数）；20.3 科学机器学习：物理信息神经网络（PINN）变分误差分析与神经算子（DeepONet / Fourier 神经算子 FNO，衔 Ch.6 & Ch.9 PDE）；20.4 数值镜像：随机特征回归双下降相变曲线与 1D Burgers 方程迷你 FNO 算子学习实测（Python / JAX）· 本章习题。
-- **书末附录**：附录 A（计算数学核心术语中英对照与“算法—收敛率—稳定性”速查表）· 附录 B（原著蓝本定位与跨卷接口溯源表）· 名词索引。
+- **书末附录**：附录 A（计算数学核心术语中英对照与“定义—误差/收敛—Python”速查词典）· 附录 B（原著蓝本定位与跨卷接口溯源表）· 名词索引。
 
 ---
 

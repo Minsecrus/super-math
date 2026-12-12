@@ -114,7 +114,7 @@ $$
 > [!NOTE] 定义 12.9（点函子）
 > 概形 $X$ 的**点函子**（functor of points）是 $h_X = \operatorname{Hom}_{{\mathbf{Sch}}}(-, X) : {\mathbf{Sch}}^{\mathrm{op}} \to {\mathbf{Set}}$。对环 $R$，记 $X(R) = h_X(\operatorname{Spec} R)$，其元素称为 $X$ 的 **$R$-点**（$R$-valued point）。
 
-由米田引理（卷一·第 4 章），$X \mapsto h_X$ 全忠实。由于任意概形被仿射开集覆盖且态射可粘合，只看 $h_X$ 在仿射概形上的限制，即函子 $R \mapsto X(R)$ 于 ${\mathbf{CRing}}$ 上，已能决定 $X$。由定理 12.8，若 $X = \operatorname{Spec} {\mathbb{Z}}[x_1, \dots, x_n]/(f_1, \dots, f_r)$，则 $X(R)$ 恰为方程组 $f_1 = \cdots = f_r = 0$ 在 $R^n$ 中的解集。例如 ${\mathbb{A}}^n(R) = R^n$，${\mathbb{G}_m}(R) = R^\times$（${\mathbb{G}_m} = \operatorname{Spec} {\mathbb{Z}}[x, x^{-1}]$），$\mu_n(R) = \{r : r^n = 1\}$，$\mathrm{GL}_n(R)$ 是行列式可逆的矩阵之集。射影空间的点函子较微妙：对局部环 $R$，${\mathbb{P}}^n(R)$ 是至少一个分量可逆的 $(r_0, \dots, r_n) \in R^{n+1}$ 模 $R^\times$ 的数乘，对一般环则需要线丛（第第 12.3.2 节 小节）来描述。
+由米田引理（卷一·第 4 章），$X \mapsto h_X$ 全忠实。由于任意概形被仿射开集覆盖且态射可粘合，只看 $h_X$ 在仿射概形上的限制，即函子 $R \mapsto X(R)$ 于 ${\mathbf{CRing}}$ 上，已能决定 $X$。由定理 12.8，若 $X = \operatorname{Spec} {\mathbb{Z}}[x_1, \dots, x_n]/(f_1, \dots, f_r)$，则 $X(R)$ 恰为方程组 $f_1 = \cdots = f_r = 0$ 在 $R^n$ 中的解集。例如 ${\mathbb{A}}^n(R) = R^n$，${\mathbb{G}_m}(R) = R^\times$（${\mathbb{G}_m} = \operatorname{Spec} {\mathbb{Z}}[x, x^{-1}]$），$\mu_n(R) = \{r : r^n = 1\}$，$\mathrm{GL}_n(R)$ 是行列式可逆的矩阵之集。射影空间的点函子较微妙：对局部环 $R$，${\mathbb{P}}^n(R)$ 是至少一个分量可逆的 $(r_0, \dots, r_n) \in R^{n+1}$ 模 $R^\times$ 的数乘，对一般环则需要线丛（第 12.3.2 小节）来描述。
 
 > **注 12.10（层性与下降）**：
   点函子 $F = h_X$ 是 Zariski 层：若 $f_1, \dots, f_n$ 生成 $R$ 的单位理想，则 $F(R) \to \prod_i F(R_{f_i}) \rightrightarrows \prod_{i,j} F(R_{f_if_j})$ 是等化子图。反之，一个函子 $F : {\mathbf{CRing}} \to {\mathbf{Set}}$ 是某个概形的点函子，当且仅当它是 Zariski 层且被可表的开子函子覆盖，这是“沿开覆盖粘合”的函子化表述。进一步，$h_X$ 对忠实平坦的环同态 $R \to R'$ 也满足等化子条件（忠实平坦下降，证明从略）。这种下降条件把卷一·第 11 章的层粘合条件推广到新的覆盖，也是第 13 章平展拓扑的出发点。
@@ -151,18 +151,12 @@ $$
 
 **证明.** 令 $T = S_{x_0 x_1 \cdots x_n} = A[x_0^{\pm 1}, \dots, x_n^{\pm 1}]$，它以 Laurent 单项式 $x^a = x_0^{a_0} \cdots x_n^{a_n}$（$a \in {\mathbb{Z}}^{n+1}$）为 $A$-基。每个 $x_i$ 在 $S$ 中都不是零因子，故 $S(m)_{(x_i)}$ 与 $S(m)_{(x_ix_j)}$ 都嵌入 $T$ 的 $m$ 次部分 $T_m$。整体截面是在 $D_+(x_ix_j)$ 上两两相容的截面族 $(s_i)$，而在 $T_m$ 中相容即相等，故 $\Gamma({\mathbb{P}}^n_A, {\mathcal{O}}(m)) = \bigcap_i (S_{x_i})_m$。$(S_{x_i})_m$ 由满足 $\sum_j a_j = m$ 且 $a_j \ge 0$（$j \ne i$）的 $x^a$ 张成；这些子模都由 $T$ 的基向量张成，交集由公共的基向量张成。因 $n \ge 1$，公共的基向量恰为指数全非负的 $m$ 次单项式，即得 $S_m$；$m < 0$ 时没有这样的单项式。 $\blacksquare$
 
-于是当 $A = k$ 为域时，对 $m \ne 0$ 有 $\dim_k \Gamma({\mathbb{P}}^n_k, {\mathcal{O}}(m)) \ne 1 = \dim_k \Gamma({\mathbb{P}}^n_k, {\mathcal{O}})$（$m > 0$ 时它等于 $\binom{n+m}{n} > 1$，$m < 0$ 时为 $0$），故 ${\mathcal{O}}(m) \not\cong {\mathcal{O}}$。结合 ${\mathcal{O}}(m) \otimes {\mathcal{O}}(m') \cong {\mathcal{O}}(m + m')$，$m \mapsto {\mathcal{O}}(m)$ 是群单同态 ${\mathbb{Z}} \to \operatorname{Pic} {\mathbb{P}}^n_k$（第第 12.3.3 节 小节将证明它是同构）。
+于是当 $A = k$ 为域时，对 $m \ne 0$ 有 $\dim_k \Gamma({\mathbb{P}}^n_k, {\mathcal{O}}(m)) \ne 1 = \dim_k \Gamma({\mathbb{P}}^n_k, {\mathcal{O}})$（$m > 0$ 时它等于 $\binom{n+m}{n} > 1$，$m < 0$ 时为 $0$），故 ${\mathcal{O}}(m) \not\cong {\mathcal{O}}$。结合 ${\mathcal{O}}(m) \otimes {\mathcal{O}}(m') \cong {\mathcal{O}}(m + m')$，$m \mapsto {\mathcal{O}}(m)$ 是群单同态 ${\mathbb{Z}} \to \operatorname{Pic} {\mathbb{P}}^n_k$（第 12.3.3 小节将证明它是同构）。
 
 > [!IMPORTANT] 定理 12.15（Hilbert）
 > 设 $k$ 为域，$S = k[x_0, \dots, x_n]$，$M$ 为有限生成分次 $S$-模。则存在唯一的 $P_M \in {\mathbb{Q}}[t]$，$\deg P_M \le n$，使 $m \gg 0$ 时 $\dim_k M_m = P_M(m)$。$h_M(m) = \dim_k M_m$ 称为 $M$ 的 Hilbert 函数，$P_M$ 称为 **Hilbert 多项式**（Hilbert polynomial）。
 
-**证明.** 由齐次生成元可知每个 $M_m$ 有限维。对变量个数 $n + 1$ 归纳，断言 $\deg P_M \le n$（零多项式也允许）。若变量个数为 $0$，则 $M$ 是有限维分次 $k$-空间，$m \gg 0$ 时 $M_m = 0$。一般情形，令 $x = x_n$，$K = \operatorname{ker}(x : M(-1) \to M)$，$N = M/xM$，则有分次正合列
-  
-$$
-0 \to K_m \to M_{m-1} \xrightarrow{\cdot x} M_m \to N_m \to 0 .
-$$
-
-  $K$ 与 $N$ 是有限生成分次 $S$-模（$S$ 为 Noether 环）且被 $x$ 零化，因而是 $k[x_0, \dots, x_{n-1}]$ 上的有限生成分次模。由归纳假设，$m \gg 0$ 时 $h_M(m) - h_M(m-1) = h_N(m) - h_K(m)$ 等于一个次数 $\le n - 1$ 的多项式 $Q(m) = \sum_{i \le n-1} c_i \binom{m}{i}$。利用 $\binom{m+1}{i+1} - \binom{m}{i+1} = \binom{m}{i}$，函数 $h_M(m) - \sum_i c_i \binom{m+1}{i+1}$ 在 $m \gg 0$ 时差分为零，故最终为常数。于是 $h_M$ 最终等于次数 $\le n$ 的多项式。唯一性是因为两个多项式在无穷多点处相等即相等。 $\blacksquare$
+**证明.** 这是第 9 章定理 9.49 取 $S_0 = k$、$r = n + 1$ 个一次生成元 $x_0, \dots, x_n$ 时的特例：域 $k$ 是 Artin 环，长度 $\ell_k(M_m)$ 即维数 $\dim_k M_m$，故存在次数不超过 $(n + 1) - 1 = n$ 的多项式 $P_M \in {\mathbb{Q}}[t]$ 使 $m \gg 0$ 时 $\dim_k M_m = P_M(m)$。唯一性是因为两个多项式在无穷多点处相等即相等。 $\blacksquare$
 
 > [!IMPORTANT] 定理 12.16（次数与维数）
 > 设 $I \subseteq S$ 为齐次理想，$X = \operatorname{Proj}(S/I) \subseteq {\mathbb{P}}^n_k$ 非空，$r = \dim X$。则 $\deg P_{S/I} = r$，首项为 $\frac{e}{r!} m^r$，其中 $e$ 是正整数，称为 $X$ 的**次数**（degree）$\deg X$。
@@ -236,7 +230,7 @@ $$
 ### 12.2.4 Grassmannian 与 Plücker 嵌入
 
 > [!NOTE] 定义 12.21（Grassmannian 与 Plücker 坐标）
-> 设 $0 < r < n$。$k^n$ 的全体 $r$ 维子空间之集记为 $\operatorname{Gr}(r, n)$（常记作 $\operatorname{Gr}(k, n)$，此处 $k$ 已用于表示域）。对秩为 $r$ 的 $r \times n$ 矩阵 $M$，其行空间 $W$ 的 **Plücker 坐标**是全部 $r$ 阶子式 $p_J(M)$（$J \subseteq \{1, \dots, n\}$，$|J| = r$），即 $w_1 \wedge \cdots \wedge w_r$ 在 $\bigwedge^r k^n$ 的基 $e_J$ 下的坐标（第 1.3 节），$w_i$ 为 $M$ 的行。换基 $M \mapsto gM$（$g \in \mathrm{GL}_r(k)$）使全部子式乘以 $\det g$，故得良定的 **Plücker 映射** $\operatorname{Gr}(r, n) \to {\mathbb{P}}^N_k$，$N = \binom{n}{r} - 1$。
+> 设 $0 < r < n$。$k^n$ 的全体 $r$ 维子空间之集记为 $\operatorname{Gr}(r, n)$（常记作 $\operatorname{Gr}(k, n)$，此处 $k$ 已用于表示域）。对秩为 $r$ 的 $r \times n$ 矩阵 $M$，其行空间 $W$ 的 **Plücker 坐标**是全部 $r$ 阶子式 $p_J(M)$（$J \subseteq \{1, \dots, n\}$，$|J| = r$），即 $w_1 \wedge \cdots \wedge w_r$ 在 $\bigwedge^r k^n$ 的基 $e_J$ 下的坐标（第 1.3 节），$w_i$ 为 $M$ 的行。换基 $M \mapsto gM$（$g \in \mathrm{GL}_r(k)$）使全部子式乘以 $\det g$，故得良定的 **Plücker 映射** $\operatorname{Gr}(r, n) \to {\mathbb{P}}^N_k$，$N = \binom{n}{r} - 1$。其在实域上的光滑流形构造（记作 $\operatorname{Gr}_k({\mathbb{R}}^N)$）见卷四·第 14 章，在流形优化中的应用见卷六·第 13 章（后者记作 $\operatorname{Gr}(n, p)$，两个参数次序与本卷相反）。
 
 > [!IMPORTANT] 命题 12.22
 > (1) 若 $\omega = w_1 \wedge \cdots \wedge w_r \ne 0$，则 $W = \{v \in k^n : v \wedge \omega = 0\}$；因而 Plücker 映射是单射。

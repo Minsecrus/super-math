@@ -180,7 +180,7 @@
     \iff
     f(x) = \sum_{y\le x} g(y)\,\mu(y,x) \quad (\forall x\in P).
   \]
-  （对偶地，若主序滤子 $\{y\in P : y\ge x\}$ 有限，则 $g(x)=\sum_{y\ge x} f(y) \iff f(x)=\sum_{y\ge x}\mu(x,y)\,g(y)$。）
+  （对偶地，若主序滤子 $\{y\in P : y\ge x\}$ 有限，则 $g(x)=\sum_{y\ge x} f(y) \iff f(x)=\sum_{y\ge x}\mu(x,y)\,g(y)$；当 $P=(\N_+,\mid)$ 时即特化为卷三·第~7 章的经典数论 M\"obius 反演。）
   \item \textbf{乘积偏序集的 M\"obius 函数}：设 $P, Q$ 为局部有限偏序集，直积 $P\times Q$ 赋逐分量序 $(x,u)\le (y,v)\iff x\le y \text{ 且 } u\le v$。则
   \[
     \mu_{P\times Q}\bigl((x,u),(y,v)\bigr) = \mu_P(x,y)\,\mu_Q(u,v).
@@ -262,10 +262,10 @@
 \section{群作用、Burnside 引理与 P\'olya 计数定理}\label{sec:ch1-burnside-polya}
 % ----------------------------------------------------------------------------
 
-当组合构型在某种对称群（如旋转、反射、顶点置换）下被视为等价时，直接计数会因不同构型的对称程度各异而无法简单除以群阶。设有限群 $G$ 作用于有限集 $X$（参见卷三·第~2 章），记点 $x\in X$ 的轨道为 $Gx := \{gx : g\in G\}$，\term{稳定子}\idxtarget{idx:ch1-stabilizer}（stabilizer）为 $G_x := \{g\in G : gx=x\}$，群元 $g\in G$ 的不动点集为 $\mathrm{Fix}(g) := \{x\in X : gx=x\}$，全体轨道之集记作 $X/G$。
+当组合构型在某种对称群（如旋转、反射、顶点置换）下被视为等价时，直接计数会因不同构型的对称程度各异而无法简单除以群阶。设有限群 $G$ 左作用于有限集 $X$（参见卷三·第~2 章），记点 $x\in X$ 的轨道为 $Gx := \{gx : g\in G\}$，\term{稳定子}\idxtarget{idx:ch1-stabilizer}（stabilizer）为 $G_x := \{g\in G : gx=x\}$，群元 $g\in G$ 的不动点集为 $\mathrm{Fix}(g) := \{x\in X : gx=x\}$，全体左作用轨道之集 $G\backslash X$ 按组合惯例仍记作 $X/G$。
 
 \begin{theorem}[Cauchy--Frobenius / Burnside 轨道计数引理]\label{thm:ch1-burnside}\idxtarget{idx:ch1-series}
-设有限群 $G$ 作用于有限集 $X$，则轨道总数等于各群元不动点数的算术平均：
+设有限群 $G$ 左作用于有限集 $X$，则轨道总数等于各群元不动点数的算术平均（无权情形亦见卷三·第~2 章引理~2.3）：
 \begin{equation}\label{eq:ch1-burnside}
   |X/G| = \frac{1}{|G|} \sum_{g\in G} |\mathrm{Fix}(g)|.
 \end{equation}

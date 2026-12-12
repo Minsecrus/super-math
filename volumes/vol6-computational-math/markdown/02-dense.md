@@ -39,11 +39,10 @@ $$
 由 $e_1^T A e_1 = \alpha > 0$ 可令 $\ell_{11} = \sqrt{\alpha} > 0$ 与 $w = v/\ell_{11}$。直接分块乘法验证得
 
 $$
-
-  A = \begin{pmatrix} \ell_{11} & 0 \\ w & I_{n-1} \end{pmatrix}
+A = \begin{pmatrix} \ell_{11} & 0 \\ w & I_{n-1} \end{pmatrix}
       \begin{pmatrix} 1 & 0 \\ 0 & S \end{pmatrix}
       \begin{pmatrix} \ell_{11} & w^T \\ 0 & I_{n-1} \end{pmatrix},
-  \qquad S := C - \frac{v v^T}{\alpha}.
+  \qquad S := C - \frac{v v^T}{\alpha}. \tag{2.1}
 $$
 
 下证 Schur 补 $S$ 对称正定。显然 $S^T=S$。对任意非零 $y\in{\mathbb{R}}^{n-1}$，构造 $z := (-v^T y / \alpha,\, y^T)^T \in {\mathbb{R}}^n\setminus\{0\}$，代入二次型得
@@ -55,7 +54,7 @@ y^T S y
   = z^T A z > 0.
 $$
 
-于是 $S$ 为 $n-1$ 阶对称正定矩阵，由归纳假设存在对角元全正的下三角阵 $L_2$ 使 $S = L_2 L_2^T$。代入 (定理 2.2) 并令 $L := \begin{pmatrix} \ell_{11} & 0 \\ w & L_2 \end{pmatrix}$，即得 $A = L L^T$ 且 $L$ 下三角、对角元全正。
+于是 $S$ 为 $n-1$ 阶对称正定矩阵，由归纳假设存在对角元全正的下三角阵 $L_2$ 使 $S = L_2 L_2^T$。代入 (2.1) 并令 $L := \begin{pmatrix} \ell_{11} & 0 \\ w & L_2 \end{pmatrix}$，即得 $A = L L^T$ 且 $L$ 下三角、对角元全正。
 
 再证唯一性。设 $A = L_1 L_1^T = L_2 L_2^T$，其中 $L_1,L_2$ 均下三角且对角元全正，因而均可逆。改写为 $L_1^{-1} L_2 = L_1^T L_2^{-T}$。左端是两个下三角矩阵之积，仍为下三角矩阵；右端是两个上三角矩阵之积，仍为上三角矩阵。故 $D := L_1^{-1} L_2$ 必为对角矩阵，且其对角元 $d_i = (L_2)_{ii}/(L_1)_{ii} > 0$。另一方面 $D^T = (L_1^T L_2^{-T})^T = L_2^{-1} L_1 = D^{-1}$，即 $d_i^2 = 1$。结合 $d_i > 0$ 得 $D = I_n$，从而 $L_1 = L_2$。 $\blacksquare$
 
@@ -65,17 +64,16 @@ $$
 > 1. 给定非零向量 $v\in{\mathbb{R}}^m$，**Householder 反射矩阵**定义为 $H(v) := I_m - \frac{2}{v^T v} v v^T$。欲将非零向量 $x\in{\mathbb{R}}^m$ 反射至首坐标轴 $\pm\|x\|_2 e_1$，选取反射向量
 >
 > $$
->
->     v := x + \operatorname{sign}(x_1)\|x\|_2 e_1,
+> v := x + \operatorname{sign}(x_1)\|x\|_2 e_1,
 >     \qquad
->     \operatorname{sign}(x_1) := \begin{cases} 1, & x_1\ge 0, \\ -1, & x_1<0, \end{cases}
+>     \operatorname{sign}(x_1) := \begin{cases} 1, & x_1\ge 0, \\ -1, & x_1<0, \end{cases} \tag{2.2}
 > $$
 >
 >   以避免首分量计算 $x_1 - \|x\|_2$ 时的灾难性相消。
 > 2. 给定下标 $1\le i<j\le m$ 与满足 $c^2+s^2=1$ 的实数 $(c,s)$，**Givens 旋转矩阵** $G(i,j,c,s)\in{\mathbb{R}}^{m\times m}$ 在 $(i,i),(j,j)$ 位置为 $c$，$(i,j)$ 为 $s$，$(j,i)$ 为 $-s$，其余与 $I_m$ 相同。左乘 $G(i,j,c,s)$ 仅改动第 $i,j$ 两行，取 $r=\sqrt{a^2+b^2},\ c=a/r,\ s=b/r$ 可将二维子向量 $(a,b)^T$ 精准旋转为 $(r,0)^T$，极其适合稀疏、带状或 Hessenberg 矩阵的局部消零与逐行更新。
 
 > [!IMPORTANT] 命题 2.4（Householder 反射正交性与 QR 分解）
-> 设 $v\neq 0$ 为式 (定义 2.3) 定义的 Householder 向量。则：
+> 设 $v\neq 0$ 为式 (2.2) 定义的 Householder 向量。则：
 >
 > 1. $H(v)$ 对称、正交且对合（$H^T = H,\ H^2 = I_m$），行列式 $\det H(v) = -1$，且精确满足 $H(v)x = -\operatorname{sign}(x_1)\|x\|_2 e_1$。
 > 2. 对任意 $A\in{\mathbb{R}}^{m\times n}$（$m\ge n$），依次左乘 $n$ 个作用在递增尾子空间上的 Householder 反射 $H_n\cdots H_1$，可在 $2mn^2 - \frac{2}{3}n^3$ 次浮点运算内得到**完全 QR 分解** $A = QR$ 与**精简 QR 分解** $A = Q_1 R_1$，其中 $Q = H_1\cdots H_n\in{\mathbb{R}}^{m\times m}$ 正交，$Q_1\in{\mathbb{R}}^{m\times n}$ 满足 $Q_1^T Q_1 = I_n$，$R_1\in{\mathbb{R}}^{n\times n}$ 上三角。
@@ -102,12 +100,11 @@ $$
 > 2. 当系数矩阵与右端同时受微小扰动 $(A+\Delta A, b+\Delta b)$ 且相对扰动满足 $\frac{\|\Delta A\|_2}{\|A\|_2}\le\varepsilon$、$\frac{\|\Delta b\|_2}{\|b\|_2}\le\varepsilon$（$\kappa_2(A)\varepsilon \ll 1$）时，扰动解 $\widehat{x}$ 的一阶相对误差界为
 >
 > $$
->
->     \frac{\|\widehat{x} - x^*\|_2}{\|x^*\|_2}
+> \frac{\|\widehat{x} - x^*\|_2}{\|x^*\|_2}
 >     \le \varepsilon\left(
 >       \kappa_2(A)\Bigl(1 + \frac{\|b\|_2}{\|A\|_2\|x^*\|_2}\Bigr)
 >       + \kappa_2(A)^2\,\frac{\|r\|_2}{\|A\|_2\|x^*\|_2}
->     \right) + O(\varepsilon^2).
+>     \right) + O(\varepsilon^2). \tag{2.3}
 > $$
 > 3. 若通过*显式构造*正规方程 $A^T A x = A^T b$ 并用 Cholesky 求解，即使原问题为零残差（$r=0$，问题自身条件数仅为 $\kappa_2(A)$），算子条件数也被人为平方为 $\kappa_2(A^T A) = \kappa_2(A)^2$，相对前向误差恶化为 $O(\kappa_2(A)^2 u)$；而 Householder QR 对零残差或小残差问题严格保持 $O(\kappa_2(A)u)$ 精度。
 
@@ -139,7 +136,7 @@ $$
 \end{aligned}
 $$
 
-两边除以 $\|x^*\|_2$ 即得式 (定理 2.5)。特别地，当 $r=0$（相容系统）时，$\kappa_2(A)^2$ 项完全消失，真实敏感度仅随 $\kappa_2(A)$ 线性增长。
+两边除以 $\|x^*\|_2$ 即得式 (2.3)。特别地，当 $r=0$（相容系统）时，$\kappa_2(A)^2$ 项完全消失，真实敏感度仅随 $\kappa_2(A)$ 线性增长。
 
 (3) 显式计算 Gram 矩阵 $G = \operatorname{fl}(A^T A)$ 引入扰动 $\|\Delta G\|_2 = O(u\|A\|_2^2)$。对扰动正规方程 $(A^T A + \Delta G)\widehat{x} = A^T b$ 应用第 1 章习题 1.5 的线性系统扰动界，误差因子为 $\kappa_2(A^T A)\frac{\|\Delta G\|_2}{\|A^T A\|_2} = O(\kappa_2(A)^2 u)$，与残差 $r$ 是否为零完全无关。 $\blacksquare$
 
@@ -150,12 +147,12 @@ $$
 1. **两点直线斜率的条件数**：在极近自变量 $x_1 = 1,\ x_2 = 1+\varepsilon$（$\varepsilon=10^{-4}$）处观测到 $y_1 = 2,\ y_2 = 2+\varepsilon$，拟合直线 $y = a + bx$，精确截距与斜率均为 $a=1,\ b=1$。若 $y_2$ 仅受 $\eta = 10^{-6}$ 的微小扰动，斜率估计立刻变为 $1 + \eta/\varepsilon = 1.01$（相对误差 $1\%$，放大 $10^4$ 倍）。作变量中心化与归一化 $s = \frac{x - (1+\varepsilon/2)}{\varepsilon/2}\in\{-1,1\}$ 后，设计矩阵两列正交等长，线性系统条件数降为 $1$；但由归一化斜率恢复原斜率仍需除以 $\varepsilon/2$。这表明恰当的坐标变换能消除算法内部的数值放大，却无法凭空创造观测采样本身缺乏的信息。
 2. **Läuchli 矩阵的正规方程退化**：设 $A = \begin{pmatrix} \mathbf{1}_n^T \\ \varepsilon I_n \end{pmatrix}\in{\mathbb{R}}^{(n+1)\times n}$，其中 $\varepsilon = 10^{-8}$。其最大奇异值为 $\sqrt{n+\varepsilon^2}\approx\sqrt{n}$，其余 $n-1$ 个奇异值均为 $\varepsilon$，故 $\kappa_2(A)\approx\sqrt{n}/\varepsilon\sim 10^8$，双精度下 QR 分解仍可保留约 $8$ 位有效数字。但 $A^T A = \mathbf{1}_n\mathbf{1}_n^T + \varepsilon^2 I_n$；在双精度下 $\varepsilon^2 = 10^{-16} < u = 2^{-53}\approx 1.11\times 10^{-16}$，于是 $\operatorname{fl}(1 + \varepsilon^2) = 1$！计算出的 $\operatorname{fl}(A^T A) = \mathbf{1}_n\mathbf{1}_n^T$ 彻底坍缩为秩 $1$ 奇异矩阵，Cholesky 因子分解立即因非正定而中断。
 
-表例 2.6 汇总了稠密矩阵核心分解的计算复杂度、数值稳定性与适用边界。
+表 2.1 汇总了稠密矩阵核心分解的计算复杂度、数值稳定性与适用边界。
 
 
 
 
-**表：五类核心稠密矩阵分解的算术代价、稳定性与适用场景**
+**表 2.1：五类核心稠密矩阵分解的算术代价、稳定性与适用场景**
 
 
 | 分解类型 | 典型代价 | 稳定性特征 | 主要适用场景 |
@@ -168,7 +165,7 @@ $$
 
 ## 2.2 奇异值分解、最佳低秩逼近与特征值伪谱病态性
 
-相比依赖方阵与相似不变性的特征值分解，奇异值分解适用于任意长宽的实或复矩阵，直接刻画矩阵在欧氏几何下的主轴拉伸与低秩结构。
+相比依赖方阵与相似不变性的特征值分解，奇异值分解适用于任意长宽的实或复矩阵，直接刻画矩阵在欧氏几何下的主轴拉伸与低秩结构（有限维矩阵 SVD 亦是卷二·第 12 章习题 12.3 中紧算子奇异值分解的特例）。
 
 > [!NOTE] 定义 2.7（奇异值分解、Moore–Penrose 伪逆与数值秩）
 > 设 $A\in{\mathbb{R}}^{m\times n}$，记 $p:=\min(m,n)$。存在正交矩阵 $U=[u_1,\dots,u_m]\in{\mathbb{R}}^{m\times m}$、$V=[v_1,\dots,v_n]\in{\mathbb{R}}^{n\times n}$ 以及对角矩阵 $\Sigma=\operatorname{diag}(\sigma_1,\dots,\sigma_p)\in{\mathbb{R}}^{m\times n}$（满足 $\sigma_1\ge\sigma_2\ge\cdots\ge\sigma_p\ge 0$），使得
@@ -189,15 +186,15 @@ $$
 > 设 $A = \sum_{i=1}^r \sigma_i u_i v_i^T \in {\mathbb{R}}^{m\times n}$ 为奇异值分解，$0\le k < r$。定义截断秩 $k$ 矩阵 $A_k := \sum_{i=1}^k \sigma_i u_i v_i^T$。则对所有满足 $\operatorname{rank}(B)\le k$ 的矩阵 $B\in{\mathbb{R}}^{m\times n}$，同时成立谱范数与 Frobenius 范数最优性：
 >
 > $$
-> \begin{aligned}
-> \|A - B\|_2 &\ge \|A - A_k\|_2 = \sigma_{k+1}, \\
->   \|A - B\|_F &\ge \|A - A_k\|_F = \left(\sum_{j=k+1}^{r} \sigma_j^2\right)^{1/2}.
-> \end{aligned}
+> \begin{align*}
+> \|A - B\|_2 &\ge \|A - A_k\|_2 = \sigma_{k+1}, \tag{2.4}\\
+>   \|A - B\|_F &\ge \|A - A_k\|_F = \left(\sum_{j=k+1}^{r} \sigma_j^2\right)^{1/2}. \tag{2.5}
+> \end{align*}
 > $$
 
 **证明.** 首先直接由 $A - A_k = \sum_{j=k+1}^r \sigma_j u_j v_j^T$ 得 $\|A - A_k\|_2 = \sigma_{k+1}$ 与 $\|A - A_k\|_F^2 = \sum_{j=k+1}^r \sigma_j^2$。
 
-**谱范数下界 (定理 2.8)**：任取 $\operatorname{rank}(B)\le k$。由秩-零化度定理，$\dim\ker(B) = n - \operatorname{rank}(B) \ge n - k$。记前 $k+1$ 个右奇异向量张成的子空间 $W_{k+1} := \operatorname{span}\{v_1,\dots,v_{k+1}\}$（维数为 $k+1$）。因 $\dim\ker(B) + \dim W_{k+1} \ge (n-k)+(k+1) = n+1 > n$，交空间 $\ker(B)\cap W_{k+1}$ 必含非零向量，取其中单位向量 $x = \sum_{j=1}^{k+1} c_j v_j$（$\sum_{j=1}^{k+1} c_j^2 = 1$）。因为 $Bx = 0$，直接计算得
+**谱范数下界 (2.4)**：任取 $\operatorname{rank}(B)\le k$。由秩-零化度定理，$\dim\ker(B) = n - \operatorname{rank}(B) \ge n - k$。记前 $k+1$ 个右奇异向量张成的子空间 $W_{k+1} := \operatorname{span}\{v_1,\dots,v_{k+1}\}$（维数为 $k+1$）。因 $\dim\ker(B) + \dim W_{k+1} \ge (n-k)+(k+1) = n+1 > n$，交空间 $\ker(B)\cap W_{k+1}$ 必含非零向量，取其中单位向量 $x = \sum_{j=1}^{k+1} c_j v_j$（$\sum_{j=1}^{k+1} c_j^2 = 1$）。因为 $Bx = 0$，直接计算得
 
 $$
 \|A - B\|_2^2 \ge \|(A - B)x\|_2^2 = \|Ax\|_2^2
@@ -205,16 +202,15 @@ $$
   \ge \sigma_{k+1}^2 \sum_{j=1}^{k+1} c_j^2 = \sigma_{k+1}^2,
 $$
 
-开方即得 (定理 2.8)。
+开方即得 (2.4)。
 
-**Frobenius 范数下界 (定理 2.8)**：我们证明更强的逐奇异值控制不等式：对所有 $1\le i\le r-k$，均有
+**Frobenius 范数下界 (2.5)**：我们证明更强的逐奇异值控制不等式：对所有 $1\le i\le r-k$，均有
 
 $$
-
-  \sigma_i(A - B) \ge \sigma_{i+k}(A).
+\sigma_i(A - B) \ge \sigma_{i+k}(A). \tag{2.6}
 $$
 
-回忆 Courant–Fischer 极小极大原理（卷三·第 1 章）：$\sigma_i(M) = \min_{\dim S = n-i+1}\max_{x\in S,\,\|x\|_2=1}\|Mx\|_2$。对 $M = A-B$，任取维数为 $n-i+1$ 的子空间 $S\subseteq{\mathbb{R}}^n$，考虑交子空间 $S_0 := S\cap \ker(B)$，其维数满足 $\dim S_0 \ge (n-i+1) + (n-k) - n = n - (i+k) + 1$。由于对所有 $x\in S_0$ 皆有 $Bx=0$，再由极小极大原理立得
+回忆 Courant–Fischer 极小极大原理（卷五·第 6 章）：$\sigma_i(M) = \min_{\dim S = n-i+1}\max_{x\in S,\,\|x\|_2=1}\|Mx\|_2$。对 $M = A-B$，任取维数为 $n-i+1$ 的子空间 $S\subseteq{\mathbb{R}}^n$，考虑交子空间 $S_0 := S\cap \ker(B)$，其维数满足 $\dim S_0 \ge (n-i+1) + (n-k) - n = n - (i+k) + 1$。由于对所有 $x\in S_0$ 皆有 $Bx=0$，再由极小极大原理立得
 
 $$
 \max_{\substack{x\in S\\ \|x\|_2=1}} \|(A-B)x\|_2
@@ -222,7 +218,7 @@ $$
   \ge \sigma_{i+k}(A).
 $$
 
-对所有 $n-i+1$ 维子空间 $S$ 取下确界即证 (定理 2.8)。最后将 (定理 2.8) 两边平方并对 $i=1,\dots,r-k$ 求和：
+对所有 $n-i+1$ 维子空间 $S$ 取下确界即证 (2.6)。最后将 (2.6) 两边平方并对 $i=1,\dots,r-k$ 求和：
 
 $$
 \|A - B\|_F^2 = \sum_{i=1}^{\min(m,n)} \sigma_i(A-B)^2
@@ -231,9 +227,9 @@ $$
   = \sum_{j=k+1}^{r} \sigma_j(A)^2,
 $$
 
-从而证得 (定理 2.8)。 $\blacksquare$
+从而证得 (2.5)。 $\blacksquare$
 
-转向方阵特征值问题 $Ax=\lambda x$（$A\in{\mathbb{C}}^{n\times n}$）。由 Abel–Ruffini 定理（卷三·第 2 章），$n\ge 5$ 时不存在有限步根式求根算法，因此任意通用特征值求解器本质上必为迭代算法。数值上应避免求特征多项式系数（见下例），而直接通过正交/酉相似变换将矩阵收敛至上三角形态。
+转向方阵特征值问题 $Ax=\lambda x$（$A\in{\mathbb{C}}^{n\times n}$）。由 Abel–Ruffini 定理（卷三·第 8 章），$n\ge 5$ 时不存在有限步根式求根算法，因此任意通用特征值求解器本质上必为迭代算法。数值上应避免求特征多项式系数（见下例），而直接通过正交/酉相似变换将矩阵收敛至上三角形态。
 
 > [!NOTE] 定义 2.9（Schur 分解、Hessenberg 约化与带位移 QR 迭代）
 > 1. 任意方阵 $A\in{\mathbb{C}}^{n\times n}$ 均存在**Schur 分解** $A = Q T Q^*$，其中 $Q$ 酉、$T$ 上三角且主对角元为 $A$ 的全部特征值。若 $A\in{\mathbb{R}}^{n\times n}$，则存在实正交阵 $Q$ 使 $A = Q T Q^T$ 为**实 Schur 形**，其主对角由 $1\times 1$ 块（实特征值）与 $2\times 2$ 块（共轭复特征值对）构成。
@@ -253,8 +249,7 @@ $$
 > 1. **Bauer–Fike 扰动界**：若 $A = V\Lambda V^{-1}$ 可对角化，则对任意扰动 $E\in{\mathbb{C}}^{n\times n}$ 及 $A+E$ 的任意特征值 $\tilde\lambda$，必存在 $\lambda\in\Lambda(A)$ 满足
 >
 > $$
->
->     |\tilde\lambda - \lambda| \le \kappa_2(V)\,\|E\|_2.
+> |\tilde\lambda - \lambda| \le \kappa_2(V)\,\|E\|_2. \tag{2.7}
 > $$
 >
 >   特别地，当 $A$ 为正规矩阵（$A^*A = AA^*$）时可取酉矩阵 $V$，故 $\kappa_2(V)=1$，特征值扰动不超过 $\|E\|_2$。
@@ -266,7 +261,7 @@ $$
 >     = \bigcup_{\|E\|_2 \le \varepsilon} \Lambda(A + E).
 > $$
 
-**证明.** (1) 若 $\tilde\lambda\in\Lambda(A)$，则 (命题 2.10) 左端为 $0$ 平凡成立。若 $\tilde\lambda\notin\Lambda(A)$，则 $\tilde\lambda I - A$ 可逆；因 $\tilde\lambda I - (A+E) = (\tilde\lambda I - A)\bigl(I - (\tilde\lambda I - A)^{-1} E\bigr)$ 奇异，必有矩阵 $I - (\tilde\lambda I - A)^{-1} E$ 奇异，从而
+**证明.** (1) 若 $\tilde\lambda\in\Lambda(A)$，则 (2.7) 左端为 $0$ 平凡成立。若 $\tilde\lambda\notin\Lambda(A)$，则 $\tilde\lambda I - A$ 可逆；因 $\tilde\lambda I - (A+E) = (\tilde\lambda I - A)\bigl(I - (\tilde\lambda I - A)^{-1} E\bigr)$ 奇异，必有矩阵 $I - (\tilde\lambda I - A)^{-1} E$ 奇异，从而
 
 $$
 1 \le \|(\tilde\lambda I - A)^{-1} E\|_2
@@ -274,7 +269,7 @@ $$
   \le \kappa_2(V)\,\|(\tilde\lambda I - \Lambda)^{-1}\|_2 \|E\|_2.
 $$
 
-因对角阵逆的谱范数恰为 $\max_{\lambda\in\Lambda(A)} |\tilde\lambda - \lambda|^{-1} = \bigl(\min_{\lambda\in\Lambda(A)} |\tilde\lambda - \lambda|\bigr)^{-1}$，整理即得 (命题 2.10)。
+因对角阵逆的谱范数恰为 $\max_{\lambda\in\Lambda(A)} |\tilde\lambda - \lambda|^{-1} = \bigl(\min_{\lambda\in\Lambda(A)} |\tilde\lambda - \lambda|\bigr)^{-1}$，整理即得 (2.7)。
 
 (2) 若 $z\in\Lambda(A)$，显然两侧均包含 $z$（取 $E=0$）。设 $z\notin\Lambda(A)$。
 
@@ -320,12 +315,11 @@ $$
 > 1. **局部二次收敛**：设 $x^*\in U$ 为单根，即 $F(x^*)=0$ 且 $J_F(x^*)$ 非奇异，记 $\beta := \|J_F(x^*)^{-1}\|_2$。取半径 $\delta > 0$ 使闭球 $\overline{B}_\delta(x^*)\subseteq U$ 且 $\delta < \frac{1}{2\beta L}$。则对任意初值 $x_0\in \overline{B}_\delta(x^*)$，纯 Newton 序列 $x_{k+1}=x_k - J_F(x_k)^{-1}F(x_k)$ 良定义、始终留在 $\overline{B}_\delta(x^*)$ 内，且满足二次收敛估计
 >
 > $$
->
->     \|x_{k+1} - x^*\|_2 \le \beta L\,\|x_k - x^*\|_2^2, \qquad \forall k\ge 0.
+> \|x_{k+1} - x^*\|_2 \le \beta L\,\|x_k - x^*\|_2^2, \qquad \forall k\ge 0. \tag{2.8}
 > $$
-> 2. **Newton–Kantorovich 半局部定理**：若仅在初值 $x_0$ 处已知 $J_F(x_0)$ 可逆，$\|J_F(x_0)^{-1}\|_2\le\beta_0$，首步步长 $\|J_F(x_0)^{-1}F(x_0)\|_2\le \eta_0$，且无量纲判据 $h_0 := \beta_0 L \eta_0 \le \frac{1}{2}$，记 $r_- := \frac{1-\sqrt{1-2h_0}}{h_0}\eta_0$。只要 $\overline{B}_{r_-}(x_0)\subseteq U$，则无需预先假设根存在，Newton 迭代即保证良定义并收敛至 $\overline{B}_{r_-}(x_0)$ 内的唯一根 $x^*$，且满足先验误差界 $\|x_k - x^*\|_2 \le \frac{(2h_0)^{2^k - 1}}{2^{k-1}}\eta_0$。
+> 2. **Newton–Kantorovich 半局部定理**：若仅在初值 $x_0$ 处已知 $J_F(x_0)$ 可逆，$\|J_F(x_0)^{-1}\|_2\le\beta_0$，首步步长 $\|J_F(x_0)^{-1}F(x_0)\|_2\le \eta_0$，且无量纲判据 $h_0 := \beta_0 L \eta_0 \le \frac{1}{2}$，记 $r_- := \frac{1-\sqrt{1-2h_0}}{h_0}\eta_0$。只要 $\overline{B}_{r_-}(x_0)\subseteq U$，则无需预先假设根存在，Newton 迭代即保证良定义并收敛至 $\overline{B}_{r_-}(x_0)$ 内的唯一根 $x^*$，且满足先验误差界 $\|x_k - x^*\|_2 \le \frac{(2h_0)^{2^k - 1}}{2^{k-1}}\eta_0$（该半局部判据与卷二·第 3 章压缩映射及 Newton 迭代代码镜像相互印证）。
 
-**证明.** 证明 (1)。记误差 $e_k := x_k - x^*$，对 $k$ 归纳证明 $\|e_k\|_2 \le \delta$ 且 (定理 2.13) 成立。初始步 $\|e_0\|_2 \le \delta$ 已知。设第 $k$ 步满足 $\|e_k\|_2\le\delta$。首先由 Lipschitz 条件得
+**证明.** 证明 (1)。记误差 $e_k := x_k - x^*$，对 $k$ 归纳证明 $\|e_k\|_2 \le \delta$ 且 (2.8) 成立。初始步 $\|e_0\|_2 \le \delta$ 已知。设第 $k$ 步满足 $\|e_k\|_2\le\delta$。首先由 Lipschitz 条件得
 
 $$
 \|J_F(x^*)^{-1}\bigl(J_F(x_k) - J_F(x^*)\bigr)\|_2
@@ -335,8 +329,7 @@ $$
 由 Banach 扰动引理（第 1 章习题 1.5），$J_F(x_k) = J_F(x^*)\bigl(I + J_F(x^*)^{-1}(J_F(x_k)-J_F(x^*))\bigr)$ 非奇异，且其逆一致有界：
 
 $$
-
-  \|J_F(x_k)^{-1}\|_2 \le \frac{\beta}{1 - \beta L\|e_k\|_2} < 2\beta.
+\|J_F(x_k)^{-1}\|_2 \le \frac{\beta}{1 - \beta L\|e_k\|_2} < 2\beta. \tag{2.9}
 $$
 
 接着利用 $F(x^*)=0$ 与微积分基本定理写出误差递推式：
@@ -350,7 +343,7 @@ e_{k+1}
 \end{aligned}
 $$
 
-结合 (定理 2.13) 与 $J_F$ 的 $L$-Lipschitz 连续性取范数：
+结合 (2.9) 与 $J_F$ 的 $L$-Lipschitz 连续性取范数：
 
 $$
 \begin{aligned}
@@ -368,10 +361,9 @@ $$
 > 设光滑残差映射 $r:{\mathbb{R}}^n\to{\mathbb{R}}^m$（$m\ge n$），目标是极小化 $\phi(x) := \frac{1}{2}\|r(x)\|_2^2$。记雅可比矩阵 $J(x):=J_r(x)\in{\mathbb{R}}^{m\times n}$，则精确梯度与 Hessian 为
 >
 > $$
->
->   \nabla\phi(x) = J(x)^T r(x),
+> \nabla\phi(x) = J(x)^T r(x),
 >   \qquad
->   \nabla^2\phi(x) = J(x)^T J(x) + \sum_{i=1}^{m} r_i(x)\,\nabla^2 r_i(x).
+>   \nabla^2\phi(x) = J(x)^T J(x) + \sum_{i=1}^{m} r_i(x)\,\nabla^2 r_i(x). \tag{2.10}
 > $$
 >
 >
@@ -379,12 +371,11 @@ $$
 > 2. **Levenberg–Marquardt（LM）方法**：为防止 $J_k$ 病态或步长过大，引入阻尼参数 $\lambda_k > 0$，求解正则化线性最小二乘
 >
 > $$
->
->     p_k^{\mathrm{LM}}
+> p_k^{\mathrm{LM}}
 >     := \operatorname*{arg\,min}_{p\in{\mathbb{R}}^n} \frac{1}{2}\left\|
 >       \begin{pmatrix} J_k \\ \sqrt{\lambda_k}\,I_n \end{pmatrix} p
 >       + \begin{pmatrix} r_k \\ 0 \end{pmatrix}
->     \right\|_2^2,
+>     \right\|_2^2, \tag{2.11}
 > $$
 >
 >   其正规方程为 $(J_k^T J_k + \lambda_k I_n)p = -J_k^T r_k$。实现上直接对 $(m+n)\times n$ 增广矩阵做 Householder QR（或利用 $J_k$ 的 QR 后用 Givens 旋转消去 $\sqrt{\lambda_k}I_n$），彻底规避 $J_k^T J_k$ 的条件数平方。迭代中计算**信赖域增益比**
@@ -413,8 +404,7 @@ $$
 > 2. **奇异谱滤波与增益上界**：设 $J = \sum_{i=1}^n \sigma_i u_i v_i^T$ 为精简 SVD（$\sigma_i\ge 0$）。对任意 $\lambda > 0$，LM 步具有显式展开
 >
 > $$
->
->     p(\lambda) = -\sum_{i=1}^{n} \frac{\sigma_i}{\sigma_i^2 + \lambda}\,(u_i^T r)\,v_i.
+> p(\lambda) = -\sum_{i=1}^{n} \frac{\sigma_i}{\sigma_i^2 + \lambda}\,(u_i^T r)\,v_i. \tag{2.12}
 > $$
 >
 >   每个奇异方向的滤波增益满足一致上界 $\frac{\sigma_i}{\sigma_i^2 + \lambda} \le \frac{1}{2\sqrt{\lambda}}$；当 $\lambda\to 0^+$ 时 $p(\lambda)\to -J^+ r$（最小范数 Gauss–Newton 步），当 $\lambda\to+\infty$ 时 $p(\lambda) = -\frac{1}{\lambda} J^T r + O(\lambda^{-2})$（沿负梯度的小步最速下降）。
@@ -427,17 +417,17 @@ $$
 
 因此 $p$ 在球 $\|v\|_2\le\Delta$ 上全局极小化 $m$。
 
-(2) 将 $J = U\Sigma V^T$（$U^T U = I_n$）代入 $(J^T J + \lambda I_n)p = -J^T r$，得 $V(\Sigma^2 + \lambda I_n)V^T p = -V\Sigma U^T r$。左乘 $V(\Sigma^2+\lambda I_n)^{-1}V^T$ 立得 (命题 2.15)。由初等不等式 $(\sigma_i - \sqrt{\lambda})^2 \ge 0$ 展开即得 $\sigma_i^2 + \lambda \ge 2\sigma_i\sqrt{\lambda}$，故 $\frac{\sigma_i}{\sigma_i^2+\lambda}\le \frac{1}{2\sqrt{\lambda}}$（等号在 $\sigma_i=\sqrt{\lambda}$ 处取得）。极限行为直接由式 (命题 2.15) 令 $\lambda\to 0^+$ 与 $\lambda\to+\infty$ 读出。 $\blacksquare$
+(2) 将 $J = U\Sigma V^T$（$U^T U = I_n$）代入 $(J^T J + \lambda I_n)p = -J^T r$，得 $V(\Sigma^2 + \lambda I_n)V^T p = -V\Sigma U^T r$。左乘 $V(\Sigma^2+\lambda I_n)^{-1}V^T$ 立得 (2.12)。由初等不等式 $(\sigma_i - \sqrt{\lambda})^2 \ge 0$ 展开即得 $\sigma_i^2 + \lambda \ge 2\sigma_i\sqrt{\lambda}$，故 $\frac{\sigma_i}{\sigma_i^2+\lambda}\le \frac{1}{2\sqrt{\lambda}}$（等号在 $\sigma_i=\sqrt{\lambda}$ 处取得）。极限行为直接由式 (2.12) 令 $\lambda\to 0^+$ 与 $\lambda\to+\infty$ 读出。 $\blacksquare$
 
 #### 例 2.16（大残差与近奇异雅可比下 Gauss–Newton 失速与 LM 修复）
 
 考虑两类典型的非线性最小二乘陷阱：
 
 1. **大残差发散**：一维拟合模型 $r_1(x) = x + 1,\ r_2(x) = \gamma x^2 + x - 1$，极小点在 $x^*=0$（此时 $r(0)=(1,-1)^T$ 非零）。计算得 $J(0)^T J(0) = 2$，而二阶残差曲率项 $\sum r_i(0)r_i''(0) = (-1)(2\gamma) = -2\gamma$，精确 Hessian 为 $2(1-\gamma)$（取 $0<\gamma<1$ 使 $x^*=0$ 仍为严格局部极小点）。Gauss–Newton 在 $x^*=0$ 邻域的一阶渐近迭代因子为 $\bigl|(J^T J)^{-1}\sum r_i r_i''\bigr| = \gamma$：当 $\gamma = 0.9$ 时降为极慢线性收敛；若取稍大曲率使 $\gamma>1$ 的鞍点/大残差情形，Gauss–Newton 步甚至直接发散，而 LM 通过阻尼项 $\lambda I$ 与增益比拒绝机制强制保证目标函数单调下降。
-2. **指数衰减参数拟合**：拟合 $y_i \approx \theta_0 e^{-\theta_1 t_i}\cos(\theta_2 t_i + \theta_3)$ 时，远离真值处的雅可比矩阵常高度病态（如 $\theta_0\approx 0$ 处关于 $\theta_1,\theta_2,\theta_3$ 的偏导同时退化）。纯 Gauss–Newton 会沿近零奇异方向产生巨幅越界步，而 LM 的谱滤波器 (命题 2.15) 自动把小奇异方向压回安全步幅，在逼近最优解后将 $\lambda\to 0$ 恢复快速收敛。
+2. **指数衰减参数拟合**：拟合 $y_i \approx \theta_0 e^{-\theta_1 t_i}\cos(\theta_2 t_i + \theta_3)$ 时，远离真值处的雅可比矩阵常高度病态（如 $\theta_0\approx 0$ 处关于 $\theta_1,\theta_2,\theta_3$ 的偏导同时退化）。纯 Gauss–Newton 会沿近零奇异方向产生巨幅越界步，而 LM 的谱滤波器 (2.12) 自动把小奇异方向压回安全步幅，在逼近最优解后将 $\lambda\to 0$ 恢复快速收敛。
 
 > [!WARNING] 重根退化与大残差线性化陷阱
-> 定理 2.13 的二次收敛高度依赖 $J_F(x^*)$ 非奇异。若方程存在重根（如 $f(x)=(x-1)^2=0$），Newton 迭代化为 $x_{k+1}-1 = \frac{1}{2}(x_k-1)$，瞬间退化为因子 $1/2$ 的线性收敛，且在浮点下因根附近函数值平坦，精度极限从 $O(u)$ 恶化至 $O(\sqrt{u})\approx 10^{-8}$！同理，在非线性最小二乘中，仅当残差很小（模型与数据高度吻合）时 Gauss–Newton / LM 才呈现超线性收敛；若观测噪声导致大残差，忽略 $\sum_i r_i \nabla^2 r_i$ 会使收敛退化为线性，此时应改用拟牛顿修正或精确二阶 Hessian 方法（第 13 章）。
+> 定理 2.13 的二次收敛高度依赖 $J_F(x^*)$ 非奇异。若方程存在重根（如 $f(x)=(x-1)^2=0$），Newton 迭代化为 $x_{k+1}-1 = \frac{1}{2}(x_k-1)$，瞬间退化为因子 $1/2$ 的线性收敛，且在浮点下因根附近函数值平坦，精度极限从 $O(u)$ 恶化至 $O(\sqrt{u})\approx 10^{-8}$！同理，在非线性最小二乘中，仅当残差很小（模型与数据高度吻合）时 Gauss–Newton / LM 才呈现超线性收敛；若观测噪声导致大残差，忽略 $\sum_i r_i \nabla^2 r_i$ 会使收敛退化为线性，此时应改用拟牛顿法（第 12 章）或精确二阶 Hessian 方法。
 
 ## 2.4 数值镜像：手写 Householder QR、位移 Hessenberg QR 与 LM 求解器
 
@@ -626,13 +616,13 @@ LM fit: [2.5021, 0.4496, 3.1989, 0.4015]
 >
 > 1. **代数与几何接口**：Householder/Givens 正交群作用对应卷三·第 1 章的欧氏等距群 $O(n)$；定理 2.8 的 SVD 低秩分解则是双边正交坐标下的极值几何刻画。
 > 2. **稀疏与随机化接口**：定义 2.9 的 Hessenberg 约化将在第 3 章通过 Arnoldi/Lanczos 迭代延拓到百万维稀疏矩阵的 Krylov 子空间；Eckart–Young 截断界则是第 4 章随机化 SVD 与张量列车误差评估的精确基准。
-> 3. **优化与可微编程接口**：定理 2.13 的 Newton–Kantorovich 论证是卷二·第 3 章 Banach 压缩定理的二阶深化；式 (定义 2.14) 的 Levenberg–Marquardt 阻尼思想直接演化为第 13 章的信赖域牛顿法、正则化牛顿法以及第 20 章的自然梯度与 Gauss–Newton 神经网络训练。
+> 3. **优化与可微编程接口**：定理 2.13 的 Newton–Kantorovich 论证是卷二·第 3 章 Banach 压缩定理的二阶深化；式 (2.11) 的 Levenberg–Marquardt 阻尼思想直接演化为第 12 章的拟牛顿曲率近似、第 18 章的 Fisher–Rao 自然梯度（KL 信赖域最速下降）以及第 20 章的神经网络梯度流分析。
 
 ## 本章习题
 
 1. **2.1** **[基础]**  求对称三对角矩阵 $A = \begin{pmatrix} 4 & -2 & 0 \\ -2 & 5 & -2 \\ 0 & -2 & 5 \end{pmatrix}$ 的精确 Cholesky 因子 $L$（$A=LL^T$），并验证每一步消元后的 Schur 补均严格对称正定。
 2. **2.2** **[基础]**  对 $3\times 3$ 对角阵 $A=\operatorname{diag}(5,3,1)$，求其最佳秩 $1$ 逼近在谱范数与 Frobenius 范数下的精确误差；证明在 Frobenius 范数下最佳秩 $1$ 逼近唯一，而在谱范数下存在无穷多个最佳秩 $1$ 逼近。
-3. **2.3** **[进阶]**  设非零向量 $x\in{\mathbb{R}}^m$。证明按式 (定义 2.3) 构造的反射向量 $v = x + \operatorname{sign}(x_1)\|x\|_2 e_1$ 满足 $\|v\|_2^2 \ge 2\|x\|_2^2$；相反，若错取符号 $v_- = x - \operatorname{sign}(x_1)\|x\|_2 e_1$，当 $x = (1,\, 10^{-8})^T$ 时说明双精度浮点求值如何产生灾难性相消并破坏 $H(v_-)x$ 的清零精度。
+3. **2.3** **[进阶]**  设非零向量 $x\in{\mathbb{R}}^m$。证明按式 (2.2) 构造的反射向量 $v = x + \operatorname{sign}(x_1)\|x\|_2 e_1$ 满足 $\|v\|_2^2 \ge 2\|x\|_2^2$；相反，若错取符号 $v_- = x - \operatorname{sign}(x_1)\|x\|_2 e_1$，当 $x = (1,\, 10^{-8})^T$ 时说明双精度浮点求值如何产生灾难性相消并破坏 $H(v_-)x$ 的清零精度。
 4. **2.4** **[进阶]**  考察 $2\times 2$ 幂零 Jordan 块 $J = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$。显式计算其预解算子 $(zI-J)^{-1}$ 的谱范数 $\|(zI-J)^{-1}\|_2$（对任意 $z\neq 0$），并据此确定其 $\varepsilon$-伪谱 $\Lambda_\varepsilon(J)$ 的精确几何半径，说明为何其半径按 $\sqrt{\varepsilon}$ 而非 $\varepsilon$ 缩放。
 5. **2.5** **[挑战]**  对标量方程 $f(x) = x^2 - a = 0$（$a>0$），证明任意正初值 $x_0>0$ 均给出全局二次收敛的 Newton 序列，并推导精确误差恒等式 $x_{k+1}-\sqrt{a} = \frac{(x_k-\sqrt{a})^2}{2x_k}$。再考察重根方程 $g(x) = (x-1)^m = 0$（整数 $m\ge 2$），证明标准 Newton 迭代退化为渐近因子 $1-\frac{1}{m}$ 的线性收敛，而修正迭代 $x_{k+1} = x_k - m\frac{g(x_k)}{g'(x_k)}$ 可重新恢复局部二次收敛。
 6. **2.6** **[编程]**  编写自包含 Python 程序完成两项数值诊断：（a）对 $5\times 4$ Läuchli 矩阵按 $\varepsilon\in\{10^{-5}, 10^{-7}, 10^{-8}, 10^{-10}\}$ 扫描，对比正规方程、Householder QR 与 SVD 求解最小二乘的相对误差，精确定位正规方程失效的阈值 $\varepsilon\sim\sqrt{u}$；（b）构造 $20$ 次 Wilkinson 多项式 $w(x)=\prod_{k=1}^{20}(x-k)$ 的伴随矩阵，对 $x^{19}$ 系数施加 $-2^{-23}$ 扰动后计算特征值，输出实部偏移量与最大虚部以印证多项式求根的极端病态性。

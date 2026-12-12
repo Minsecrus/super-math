@@ -1,7 +1,7 @@
 # 第四卷《超级几何学：流形、曲率、同伦与规范场》
 
 > **Super Geometry: Manifolds, Curvature, Homotopy, and Gauge Fields**  
-> 规格：**五编 20 章**（完备精装版 · 主书 110 页 + 独立《习题全解》28 页全 120 题） · 镜像语言：**Python**（`NumPy` / `SciPy` 自包含实现测地线、单纯同调、DEC 与持续同调；可对接 `PyDEC` · `Ripser`/`Gudhi` · `Geomstats`） · 状态：**已完成（双册 6 项门禁全零通过；全部 40 段 Python 代码已实际运行且引用输出与实测一致；全卷经逐章数学审校）**
+> 规格：**五编 20 章**（完备精装版 · 主书 109 页 + 独立《习题全解》28 页全 120 题） · 镜像语言：**Python**（`NumPy` / `SciPy` 自包含实现测地线、单纯同调、DEC 与持续同调；可对接 `PyDEC` · `Ripser`/`Gudhi` · `Geomstats`） · 状态：**已完成（双册 6 项门禁全零通过；全部 40 段 Python 代码已实际运行且引用输出与实测一致；全卷经逐章数学审校）**
 
 ## 前言与定制教学组件
 - 几何学原著蓝本与结构骨架；外微分与曲率符号约定；三套阅读路线。
@@ -38,7 +38,7 @@
 - **第 17 章 Hodge 理论与 Morse 理论**：17.1 Hodge 星算子 $*$、余微分 $d^*$、Hodge–Laplacian $\Delta$ 与紧流形 Hodge 分解定理（调用卷二 Ch.16 椭圆正则性）；17.2 Morse 函数、非退化临界点指标与 Morse 引理；17.3 句柄附着（Handle Attachment）、CW 胞腔重构与 Morse 不等式（呼应 Ch.8 Floer 与 Ch.12 h-配边）；17.4 几何镜像：倾斜环面高度函数的临界点指标追踪与 Betti 数验证（Python）· 本章习题。
 - **第 18 章 复流形、Kähler 几何与 Calabi–Yau 流形**：18.1 复结构、全纯切丛、$\bar{\partial}$ 算子（衔卷二 Ch.8 多复变）与 Dolbeault 上同调 $H^{p,q}_{\bar{\partial}}(M)$；18.2 Hermite 度规、Kähler 条件（$d\omega = 0$）、Kähler 恒等式与紧 Kähler 流形 Hodge 分解、Hodge 菱形及 Lefschetz 硬定理；18.3 Kodaira 消没与射影嵌入定理及 Ricci 平坦 Kähler 度规：Calabi 猜想与 Yau 存在性定理鸟瞰；18.4 几何镜像：$\mathbb{CP}^1$ 上 Fubini–Study 度规与 Kähler 形式数值验证（Python）· 本章习题。
 - **第 19 章 整体几何的终极合流：Atiyah–Singer 指标定理**：19.1 椭圆微分算子的 Fredholm 解析指标 $\mathrm{ind}(D) = \dim\ker D - \dim\mathrm{coker} D$（调用卷二 Ch.12）；19.2 四大经典特例统一：Chern–Gauss–Bonnet、Hirzebruch 符号差、Hirzebruch–Riemann–Roch 与 Dirac 算子 $\hat{A}$-亏格；19.3 热核渐近展开（McKean–Singer 超迹公式，呼应卷一 Ch.13 超范畴与卷二 Ch.16.3 热核）与 Atiyah–Singer 指标定理鸟瞰；19.4 几何镜像：二维曲面 Gauss–Bonnet 积分与离散示性数误差收敛实测（Python）· 本章习题。
-- **第 20 章 离散微分几何（DEC）、计算几何与拓扑数据分析（TDA）**：20.1 计算几何地基：凸包、Voronoi 图、Delaunay 三角剖分对偶与 Alpha 复形；20.2 单纯网格上的离散外微积分（DEC）：原始/对偶网格、离散外微分、Hodge 星、余切 Laplacian、离散 Gauss 角亏与测地线热方法；20.3 Vietoris–Rips / Alpha 滤过复形、持续同调（Persistent Homology）与条形码/瓶颈距离稳定性定理；20.4 几何拓扑镜像：Delaunay 网格余切 Laplacian 特征模态与点云持续同调求解（Python：`PyDEC` / `Ripser` / `Gudhi`）· 本章习题。
+- **第 20 章 离散微分几何、计算几何与拓扑数据分析**：20.1 计算几何地基：凸包、Voronoi 图、Delaunay 三角剖分对偶与 Alpha 复形；20.2 单纯网格上的离散外微积分（DEC）：原始/对偶网格、离散外微分、Hodge 星、余切 Laplacian、离散 Gauss 角亏与测地线热方法；20.3 Vietoris–Rips / Alpha 滤过复形、持续同调（Persistent Homology）与条形码/瓶颈距离稳定性定理；20.4 几何拓扑镜像：Delaunay 网格余切 Laplacian 特征模态与点云持续同调求解（Python：`PyDEC` / `Ripser` / `Gudhi`）· 本章习题。
 
 ### 书末附录
 - **附录 A**：几何拓扑核心术语中英对照与“无坐标—坐标—DEC”速查词典

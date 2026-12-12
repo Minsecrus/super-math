@@ -146,7 +146,7 @@
 \end{theorem}
 
 \begin{proof}[$\Psi^0$ 情形的 H\"ormander 平方根完整证明与推论]
-  先证残余算子 $R \in \Psi^{-\infty}$ 在 $L^2$ 上有界：其 Schwartz 核 $K_R(x, y) = \int e^{2\pi i(x-y)\cdot\xi} r(x, \xi)\,\dd\xi$ 通过反复对 $\xi$ 分部积分满足 $|K_R(x, y)| \le C_N \langle x - y \rangle^{-N}$；取 $N > n$，核的行、列 $L^1$ 积分一致有界，由第~6 章 Schur 测试即得 $R \in \mathcal{B}(L^2)$。
+  先证残余算子 $R \in \Psi^{-\infty}$ 在 $L^2$ 上有界：其 Schwartz 核 $K_R(x, y) = \int e^{2\pi i(x-y)\cdot\xi} r(x, \xi)\,\dd\xi$ 通过反复对 $\xi$ 分部积分满足 $|K_R(x, y)| \le C_N \langle x - y \rangle^{-N}$；取 $N > n$，核的行、列 $L^1$ 积分一致有界，由第~6 章习题~6.3 的 Schur 检验即得 $R \in \mathcal{B}(L^2)$。
 
   现设 $A = \operatorname{Op}(a) \in \Psi^0$，选取常数 $M > 2\sup_{x,\xi} |a(x, \xi)|^2$，则 $M - |a|^2 \ge M/2 > 0$，从而正平方根 $b_0 \coloneqq (M - |a|^2)^{1/2} \in S^0$ 严格有下界。令 $B_0 = \operatorname{Op}(b_0)$，由定理~\ref{thm:ch18-composition} 得 $M I - A^* A - B_0^* B_0 = R_1 \in \Psi^{-1}$。递归校正：若已造出 $B_0, \dots, B_{k-1}$ 使 $R_k \coloneqq M I - A^* A - (\sum_{j=0}^{k-1} B_j)^*(\sum_{j=0}^{k-1} B_j) \in \Psi^{-k}$，因 $R_k$ 形式自伴，其主符号 $r_k \in S^{-k}$ 为实值，令 $b_k \coloneqq \frac{r_k}{2 b_0} \in S^{-k}$ 与 $B_k = \operatorname{Op}(b_k)$，立得 $R_k - B_k^* B_0 - B_0^* B_k \in \Psi^{-k-1}$。用 Borel 引理~\ref{lem:ch18-borel} 渐近求和 $B \sim \sum_{j=0}^\infty B_j \in \Psi^0$，便得恒等式
   \[

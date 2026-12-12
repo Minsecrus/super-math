@@ -100,22 +100,20 @@ $$
 2. **带标号有根树（Cayley 树）**：给 $n$ 个顶点赋予标号 $[n]$ 并指定一个根，去掉根后剩余部分是若干无序带标号有根子树的集合，故规格为 $\mathcal{T} = \mathcal{Z}\star\mathrm{SET}(\mathcal{T})$。由定理 2.2(2)，其 EGF $T(z)=\sum_{n\ge 1} t_n\frac{z^n}{n!}$ 满足隐式超越方程
 
 $$
-
-    T(z) = z e^{T(z)}.
+T(z) = z e^{T(z)}. \tag{2.1}
 $$
 
-  从第 2.2 节的围道留数（习题2.4）可精确推出 $t_n = n^{n-1}$，进而无根标号树数为 $n^{n-2}$；更妙的是，无需先求闭式，仅分析映射 $z=u e^{-u}$ 的临界点 $u=1$ 即可直接读出 $T(z)$ 的主奇点 $\rho=e^{-1}$ 与平方根奇性。
+  从第 2.2 节的围道留数（习题 2.4）可精确推出 $t_n = n^{n-1}$，进而无根标号树数为 $n^{n-2}$；更妙的是，无需先求闭式，仅分析映射 $z=u e^{-u}$ 的临界点 $u=1$ 即可直接读出 $T(z)$ 的主奇点 $\rho=e^{-1}$ 与平方根奇性。
 
 ## 2.2 复平面主奇点、Pringsheim 定理与奇点迁移
 
 现在将变元 $z$ 视为复变量。设 $f(z)=\sum_{n\ge 0} f_n z^n$ 在原点附近解析，其**收敛半径** $R = (\limsup_{n\to\infty}|f_n|^{1/n})^{-1} \in (0,\infty)$。回顾卷二·第 7 章的 Cauchy 积分公式：对任意包围原点且位于解析盘 $|z|<R$ 内的正向简单闭曲线 $\gamma$，第 $n$ 项系数正是 $f(z)/z^{n+1}$ 在原点的**留数**：
 
 $$
-
-  f_n = [z^n]f(z) = \frac{1}{2\pi i}\oint_{\gamma} \frac{f(z)}{z^{n+1}}\,\mathrm{d} z.
+f_n = [z^n]f(z) = \frac{1}{2\pi i}\oint_{\gamma} \frac{f(z)}{z^{n+1}}\,\mathrm{d} z. \tag{2.2}
 $$
 
-(第 2.2 节) 立即将系数的指数增长率绑定在收敛圆 $|z|=R$ 上。
+(2.2) 立即将系数的指数增长率绑定在收敛圆 $|z|=R$ 上。
 
 > [!NOTE] 定义 2.4（奇点与主奇点）
 > 设 $f(z)$ 在开盘 $|z|<R$（$0<R<\infty$）内解析。称边界点 $\zeta$（$|\zeta|=R$）为 $f$ 的**正则点**，若存在 $\zeta$ 的开邻域 $U$ 及 $U$ 上的解析函数 $g$，使得 $g$ 在 $U\cap\{|z|<R\}$ 上与 $f$ 一致；否则称 $\zeta$ 为 $f$ 在收敛圆周上的**奇点**，亦称为**主奇点**（dominant singularity）。
@@ -128,7 +126,7 @@ $$
 > 1. 对任意 $r\in(0,R)$ 与一切 $n\ge 0$，成立 Cauchy 系数上界 $|f_n| \le r^{-n}\max_{|z|=r}|f(z)|$；
 > 2. 系数的指数增长阶严格由 $R^{-1}$ 决定，即对任意 $\varepsilon>0$，存在 $N_\varepsilon$ 使一切 $n\ge N_\varepsilon$ 满足 $|f_n| \le (R^{-1}+\varepsilon)^n$，且有无穷多个 $n$ 满足 $|f_n| \ge (R^{-1}-\varepsilon)^n$。
 
-**证明.** (1) 在 (第 2.2 节) 中取圆周 $\gamma=\{z:|z|=r\}$，利用积分模长不等式得 $|f_n| \le \frac{1}{2\pi}\int_0^{2\pi} \frac{|f(r e^{i\theta})|}{r^{n+1}} r\,\mathrm{d}\theta \le r^{-n}\max_{|z|=r}|f(z)|$。
+**证明.** (1) 在 (2.2) 中取圆周 $\gamma=\{z:|z|=r\}$，利用积分模长不等式得 $|f_n| \le \frac{1}{2\pi}\int_0^{2\pi} \frac{|f(r e^{i\theta})|}{r^{n+1}} r\,\mathrm{d}\theta \le r^{-n}\max_{|z|=r}|f(z)|$。
 (2) 由 Cauchy–Hadamard 公式 $\limsup_{n\to\infty}|f_n|^{1/n} = R^{-1}$ 直接即得。 $\blacksquare$
 
 对于一般复幂级数，主奇点可能藏在收敛圆周的任意辐角上；然而组合生成函数的系数恒为非负实数，这一代数正性赋予了主奇点极强的几何刚性。
@@ -183,16 +181,15 @@ $$
 > 对任意 $\alpha\in{\mathbb{C}}\setminus\{0,-1,-2,\dots\}$，当 $n\to\infty$ 时成立渐近公式
 >
 > $$
->
->   [z^n](1-z)^{-\alpha}
->   = \frac{n^{\alpha-1}}{\Gamma(\alpha)}\!\left(1 + \frac{\alpha(\alpha-1)}{2n} + O\!\left(\frac{1}{n^2}\right)\right).
+> [z^n](1-z)^{-\alpha}
+>   = \frac{n^{\alpha-1}}{\Gamma(\alpha)}\!\left(1 + \frac{\alpha(\alpha-1)}{2n} + O\!\left(\frac{1}{n^2}\right)\right). \tag{2.3}
 > $$
 
 **证明.** 由广义二项式展开，$[z^n](1-z)^{-\alpha} = \binom{n+\alpha-1}{n} = \frac{\Gamma(n+\alpha)}{\Gamma(\alpha)\Gamma(n+1)}$，虽可借 Stirling 公式直接得出，但此处给出可无缝推广至对数因子与非整数幂的 **Hankel 围道**证明。
 
-函数 $(1-z)^{-\alpha}$ 在割裂复平面 ${\mathbb{C}}\setminus[1,\infty)$ 上单值解析。在 Cauchy 系数公式 (第 2.2 节) 中，将原小圆周连续变形为顺着割线 $[1,\infty)$ 绕行点 $z=1$ 的正向 Hankel 围道 $\mathcal{H}_n$：它由绕 $1$ 的半径 $1/n$ 圆弧与距正实轴 $[1,\infty)$ 上下各 $1/n$ 的两条水平射线组成（沿下侧从 $+\infty$ 来、逆时针绕过 $1$、沿上侧回 $+\infty$；当半径趋无穷时大圆弧因 $|z|^{-n-1+\operatorname{Re}\alpha}$ 快速衰减而积分为零）。
+函数 $(1-z)^{-\alpha}$ 在割裂复平面 ${\mathbb{C}}\setminus[1,\infty)$ 上单值解析。在 Cauchy 系数公式 (2.2) 中，将原小圆周连续变形为顺着割线 $[1,\infty)$ 绕行点 $z=1$ 的正向 Hankel 围道 $\mathcal{H}_n$：它由绕 $1$ 的半径 $1/n$ 圆弧与距正实轴 $[1,\infty)$ 上下各 $1/n$ 的两条水平射线组成（沿下侧从 $+\infty$ 来、逆时针绕过 $1$、沿上侧回 $+\infty$；当半径趋无穷时大圆弧因 $|z|^{-n-1+\operatorname{Re}\alpha}$ 快速衰减而积分为零）。
 
-作标度变换 $z = 1 + t/n$（故 $1-z = -t/n$，$\mathrm{d} z = \mathrm{d} t/n$），围道 $\mathcal{H}_n$ 恰好映为与 $n$ 无关的标准 Hankel 围道 $\mathcal{H}$（沿距正实轴 $[0,\infty)$ 上下距离为 $1$ 的射线与单位圆弧正向绕行原点 $t=0$）。代入 (第 2.2 节) 得
+作标度变换 $z = 1 + t/n$（故 $1-z = -t/n$，$\mathrm{d} z = \mathrm{d} t/n$），围道 $\mathcal{H}_n$ 恰好映为与 $n$ 无关的标准 Hankel 围道 $\mathcal{H}$（沿距正实轴 $[0,\infty)$ 上下距离为 $1$ 的射线与单位圆弧正向绕行原点 $t=0$）。代入 (2.2) 得
 
 $$
 [z^n](1-z)^{-\alpha}
@@ -210,7 +207,7 @@ $$
     = e^{-t}\!\left(1 + \frac{t^2-2t}{2n} + O\!\left(\frac{|t|^4+1}{n^2}\right)\right).
 $$
 
-  将近端积分补回全围道 $\mathcal{H}$（误差同为超多项式小量），并调用 Gamma 函数的 Hankel 围道表示（卷二·第 7 章）：对任意 $s\in{\mathbb{C}}$，
+  将近端积分补回全围道 $\mathcal{H}$（误差同为超多项式小量），并调用 Gamma 函数的 Hankel 围道表示（结合卷二·第 8 章 $\Gamma$ 函数的亚纯延拓，沿负实轴收缩 Hankel 围道并套用 Euler 余元公式 $\Gamma(s)\Gamma(1-s)=\pi/\sin(\pi s)$ 可得）：对任意 $s\in{\mathbb{C}}$，
 
 $$
 \frac{1}{2\pi i}\int_{\mathcal{H}} (-t)^{-s} e^{-t}\,\mathrm{d} t = \frac{1}{\Gamma(s)}.
@@ -227,7 +224,7 @@ $$
 \end{aligned}
 $$
 
-汇总近端主项与 $O(n^{-2})$ 误差，即证 (定理 2.9)。 $\blacksquare$
+汇总近端主项与 $O(n^{-2})$ 误差，即证 (2.3)。 $\blacksquare$
 
 > [!IMPORTANT] 定理 2.10（Flajolet–Odlyzko 奇点迁移定理）
 > 设 $\alpha\in{\mathbb{R}}$，函数 $f(z)$ 在 $\Delta$-域 $\Delta(\phi, R)$ 内解析。
@@ -242,7 +239,7 @@ $$
 
 **证明.** 仅证 (1)（(2) 通过在 $|z-1|\le\delta$ 上令常数 $K_\delta\to 0$ 同样即得；(3) 将 $f(\rho u) - c_0 - c_1(1-u)^{-\alpha}$ 代入 (2) 并结合定理 2.9 立即推出）。
 
-因 $f$ 在 $\Delta(\phi,R)$ 解析且当 $z\to 1$ 时 $|f(z)|\le K|1-z|^{-\alpha}$，选定 $R'\in(1,R)$ 与 $\phi'\in(\phi,\pi/2)$，使该估计在闭子域 $\overline{\Delta}(\phi', R')\setminus\{1\}$ 上对某常数 $K>0$ 一致成立。对充分大的 $n$，将 Cauchy 系数积分 (第 2.2 节) 的围道取为四段拼接的正向闭路径 $\gamma = \gamma_1\cup\gamma_2\cup\gamma_3\cup\gamma_4 \subset \Delta(\phi',R')$：
+因 $f$ 在 $\Delta(\phi,R)$ 解析且当 $z\to 1$ 时 $|f(z)|\le K|1-z|^{-\alpha}$，选定 $R'\in(1,R)$ 与 $\phi'\in(\phi,\pi/2)$，使该估计在闭子域 $\overline{\Delta}(\phi', R')\setminus\{1\}$ 上对某常数 $K>0$ 一致成立。对充分大的 $n$，将 Cauchy 系数积分 (2.2) 的围道取为四段拼接的正向闭路径 $\gamma = \gamma_1\cup\gamma_2\cup\gamma_3\cup\gamma_4 \subset \Delta(\phi',R')$：
 
 - $\gamma_1 = \{1 + \frac{1}{n}e^{i\theta} : \theta\in[\phi', 2\pi-\phi']\}$（绕 $1$ 的半径 $1/n$ 内圆弧）；
 - $\gamma_2, \gamma_4$ 为沿射线 $\arg(z-1)=\pm\phi'$ 从半径 $1/n$ 伸展至外圆 $|z|=R'$ 的两条直线段；
@@ -306,11 +303,10 @@ $$
 
 许多核心组合生成函数并不适用于奇点迁移定理：例如指数级数 $e^z$、Bell 数 EGF $\exp(e^z-1)$ 与对合置换 EGF $\exp(z+z^2/2)$ 都是整函数（有限复平面内没有奇点）；而整数分拆 OGF $P(z)=\prod_{j\ge 1}(1-z^j)^{-1}$ 虽有收敛半径 $1$，但在 $z\to 1^-$ 时呈指数爆炸 $\exp\bigl(\frac{\pi^2}{6(1-z)}\bigr)$ 且整个单位圆都是自然边界，完全不存在 $\Delta$-域解析延拓。
 
-面对这类快速增长函数，应当回到 Cauchy 系数积分 (第 2.2 节)，不再将围道推向奇点，而是把圆周半径 $r\in(0,R)$ 精确选在正实轴上的**鞍点**处。设 $G(z)=\sum_{n\ge 0} g_n z^n$ 在 $|z|<R$（$0<R\le\infty$）解析且在正实轴 $(0,R)$ 上为正。记 $h(z):=\ln G(z)$，则沿圆周 $z=r e^{i\theta}$ 有
+面对这类快速增长函数，应当回到 Cauchy 系数积分 (2.2)，不再将围道推向奇点，而是把圆周半径 $r\in(0,R)$ 精确选在正实轴上的**鞍点**处。设 $G(z)=\sum_{n\ge 0} g_n z^n$ 在 $|z|<R$（$0<R\le\infty$）解析且在正实轴 $(0,R)$ 上为正。记 $h(z):=\ln G(z)$，则沿圆周 $z=r e^{i\theta}$ 有
 
 $$
-
-  g_n = [z^n]G(z) = \frac{1}{2\pi r^n}\int_{-\pi}^{\pi} G(r e^{i\theta})\,e^{-in\theta}\,\mathrm{d}\theta.
+g_n = [z^n]G(z) = \frac{1}{2\pi r^n}\int_{-\pi}^{\pi} G(r e^{i\theta})\,e^{-in\theta}\,\mathrm{d}\theta. \tag{2.4}
 $$
 
 在 $\theta=0$ 附近展开对数相位 $\ln G(r e^{i\theta}) - in\theta$：
@@ -323,16 +319,15 @@ $$
 其中一阶与二阶对数矩函数定义为
 
 $$
-
-  a(r) := r\frac{G'(r)}{G(r)} = r h'(r),
+a(r) := r\frac{G'(r)}{G(r)} = r h'(r),
   \qquad
-  b(r) := r a'(r) = r^2 h''(r) + r h'(r).
+  b(r) := r a'(r) = r^2 h''(r) + r h'(r). \tag{2.5}
 $$
 
 当 $g_n\ge 0$ 且不全集中在单次幂上时，随机变量 $X_r$（取 $k$ 的概率为 $g_k r^k / G(r)$）的均值与方差恰为 $\mathbb{E}[X_r]=a(r)$ 与 $\operatorname{Var}(X_r)=b(r)>0$！因此 $a(r)$ 在 $(0,R)$ 上严格递增，选取满足**鞍点方程** $a(r_n)=n$ 的唯一正根 $r_n$，正好同时消去相位中的线性振荡项 $i(a(r)-n)\theta$ 并使上界 $\frac{G(r)}{r^n}$ 达到极小。
 
 > [!NOTE] 定义 2.12（Hayman 可容许函数）
-> 设 $G(z)$ 在 $|z|<R$（$0<R\le\infty$）内解析且对某 $R_0\in[0,R)$ 在 $(R_0,R)$ 上恒正。称 $G$ 为**Hayman 可容许**（H-admissible）函数，若 $a(r), b(r)$ 如 (第 2.3 节) 定义，且存在定义在 $(R_0,R)$ 上的函数 $\theta_0(r)\in(0,\pi)$ 满足以下三条公理：
+> 设 $G(z)$ 在 $|z|<R$（$0<R\le\infty$）内解析且对某 $R_0\in[0,R)$ 在 $(R_0,R)$ 上恒正。称 $G$ 为**Hayman 可容许**（H-admissible）函数，若 $a(r), b(r)$ 如 (2.5) 定义，且存在定义在 $(R_0,R)$ 上的函数 $\theta_0(r)\in(0,\pi)$ 满足以下三条公理：
 >
 > 1. **捕获条件**：$\lim_{r\to R^-} a(r)=+\infty$ 且 $\lim_{r\to R^-} b(r)=+\infty$；
 > 2. **局部高斯条件**：当 $r\to R^-$ 时，在中心弧 $|\theta|\le\theta_0(r)$ 上一致成立
@@ -350,11 +345,10 @@ $$
 > 若 $G(z)=\sum_{n\ge 0} g_n z^n$ 是 Hayman 可容许函数，则对充分大的 $n$，鞍点方程 $a(r_n)=n$ 在 $(R_0,R)$ 内有解 $r_n\to R^-$，且成立统一渐近公式
 >
 > $$
->
->   g_n = [z^n]G(z) \sim \frac{G(r_n)}{r_n^n \sqrt{2\pi b(r_n)}}, \qquad n\to\infty.
+> g_n = [z^n]G(z) \sim \frac{G(r_n)}{r_n^n \sqrt{2\pi b(r_n)}}, \qquad n\to\infty. \tag{2.6}
 > $$
 
-**证明.** 由条件 (H1) 与 $a(r)$ 的连续性，当 $n$ 充分大时存在 $r_n\in(R_0,R)$ 满足 $a(r_n)=n$ 且 $r_n\to R^-$。将 (第 2.3 节) 在半径 $r=r_n$ 处的积分拆为中心弧 $J_0$（$|\theta|\le\theta_0(r_n)$）与远尾 $J_1$（$\theta_0(r_n)\le |\theta|\le\pi$）：
+**证明.** 由条件 (H1) 与 $a(r)$ 的连续性，当 $n$ 充分大时存在 $r_n\in(R_0,R)$ 满足 $a(r_n)=n$ 且 $r_n\to R^-$。将 (2.4) 在半径 $r=r_n$ 处的积分拆为中心弧 $J_0$（$|\theta|\le\theta_0(r_n)$）与远尾 $J_1$（$\theta_0(r_n)\le |\theta|\le\pi$）：
 
 1. **剪除远尾**：由条件 (H3)，在 $\theta_0(r_n)\le|\theta|\le\pi$ 上一致有 $|G(r_n e^{i\theta})| = o\bigl(G(r_n)/\sqrt{b(r_n)}\bigr)$，且积分区间总长不超过 $2\pi$，故
 
@@ -375,9 +369,9 @@ $$
     \sim \sqrt{\frac{2\pi}{b(r_n)}}.
 $$
 
-将 $J_0$ 与 $J_1$ 相加即证 (定理 2.13)。 $\blacksquare$
+将 $J_0$ 与 $J_1$ 相加即证 (2.6)。 $\blacksquare$
 
-作为鞍点法与 Hayman 判据的典范检验，我们直接由 $G(z)=e^z$ 导出 Stirling 阶乘公式，全程无需 Wallis 乘积或 Euler–Maclaurin 求和。
+作为鞍点法与 Hayman 判据的典范检验，我们直接由 $G(z)=e^z$ 导出 Stirling 阶乘公式，全程无需 Wallis 乘积或 Euler–Maclaurin 求和（与卷二·第 8 章定理 8.9 的实轴 Laplace 积分证法互为对照）。
 
 > [!IMPORTANT] 命题 2.14（鞍点法推导 Stirling 阶乘渐近）
 > 函数 $G(z)=e^z$ 为 Hayman 可容许函数，从而 $[z^n]e^z = \frac{1}{n!} \sim \frac{e^n}{n^n\sqrt{2\pi n}}$，等价于 **Stirling 公式**
@@ -405,8 +399,7 @@ $$
 现在转向组合数论中最深刻的鞍点对象——**整数分拆**（integer partition）。记 $p(n)$ 为将正整数 $n$ 写为无序正整数之和的方案数（约定 $p(0)=1$）。每个分拆恰是正整数原子类 $\mathcal{I}=\{1,2,3,\dots\}$（其 OGF 为 $I(z)=\sum_{j\ge 1} z^j$）上的无标号多重集 $\mathcal{P}=\mathrm{MSET}(\mathcal{I})$，故由定理 2.2(1) 得 Euler 乘积生成函数
 
 $$
-
-  P(z) = \sum_{n=0}^{\infty} p(n) z^n = \prod_{j=1}^{\infty} \frac{1}{1 - z^j}, \qquad |z|<1.
+P(z) = \sum_{n=0}^{\infty} p(n) z^n = \prod_{j=1}^{\infty} \frac{1}{1 - z^j}, \qquad |z|<1. \tag{2.7}
 $$
 
 > [!IMPORTANT] 定理 2.15（整数分拆的约数和递推与 Hardy–Ramanujan 渐近）
@@ -415,18 +408,16 @@ $$
 > 1. **精确递推**：对一切 $n\ge 1$ 成立
 >
 > $$
->
->     n\,p(n) = \sum_{k=1}^{n} \sigma(k)\,p(n-k);
+> n\,p(n) = \sum_{k=1}^{n} \sigma(k)\,p(n-k); \tag{2.8}
 > $$
 > 2. **对数鞍点上界**：对一切 $n\ge 1$ 有 $p(n) \le \exp\!\left(\pi\sqrt{\frac{2n}{3}}\right)$；
 > 3. **Hardy–Ramanujan 主项渐近**：当 $n\to\infty$ 时，
 >
 > $$
->
->     p(n) \sim \frac{1}{4n\sqrt{3}}\exp\!\left(\pi\sqrt{\frac{2n}{3}}\right).
+> p(n) \sim \frac{1}{4n\sqrt{3}}\exp\!\left(\pi\sqrt{\frac{2n}{3}}\right). \tag{2.9}
 > $$
 
-**证明.** **(1) 对数导数递推**。对 (命题 2.14) 取形式对数导数并乘以 $z$：
+**证明.** **(1) 对数导数递推**。对 (2.7) 取形式对数导数并乘以 $z$：
 
 $$
 \frac{z P'(z)}{P(z)}
@@ -436,9 +427,9 @@ $$
   = \sum_{k=1}^{\infty} \sigma(k) z^k.
 $$
 
-交叉相乘 $z P'(z) = P(z)\sum_{k\ge 1}\sigma(k)z^k$ 并比较两端 $[z^n]$ 系数即得 (定理 2.15)。
+交叉相乘 $z P'(z) = P(z)\sum_{k\ge 1}\sigma(k)z^k$ 并比较两端 $[z^n]$ 系数即得 (2.8)。
 
-**(2) 实轴鞍点上界**。对任意实参数 $t>0$，令 $z=e^{-t}\in(0,1)$。因 $p(k)\ge 0$，显然 $p(n)e^{-nt} \le P(e^{-t})$，即 $p(n)\le e^{nt} P(e^{-t})$。对 (命题 2.14) 取对数并换序：
+**(2) 实轴鞍点上界**。对任意实参数 $t>0$，令 $z=e^{-t}\in(0,1)$。因 $p(k)\ge 0$，显然 $p(n)e^{-nt} \le P(e^{-t})$，即 $p(n)\le e^{nt} P(e^{-t})$。对 (2.7) 取对数并换序：
 
 $$
 \ln P(e^{-t})
@@ -487,7 +478,7 @@ $$
 \frac{A/n}{2\pi\sqrt{2A}} = \frac{\sqrt{A}}{2\pi\sqrt{2}\,n} = \frac{\pi/\sqrt{6}}{2\pi\sqrt{2}\,n} = \frac{1}{4n\sqrt{3}},
 $$
 
-即证 (定理 2.15)。 $\blacksquare$
+即证 (2.9)。 $\blacksquare$
 
 #### 例 2.16（三类组合标度率的完整对照：代数分支、简单极点与本质奇点）
 
@@ -499,11 +490,11 @@ $$
 C_n = \frac{4^n}{\sqrt{\pi}\,n^{3/2}}\!\left(1 - \frac{9}{8n} + O(n^{-2})\right).
 $$
 2. **错排数（简单极点 $\rho=1$）**：$\widehat{D}_{\mathrm{der}}(z)=\frac{e^{-z}}{1-z}$ 在全平面仅在 $z=1$ 有留数为 $-e^{-1}$ 的一阶极点，由推论 2.7 得 $[z^n]\widehat{D}_{\mathrm{der}}(z) = e^{-1} + O(R_1^{-n})$ 对任意大 $R_1$ 成立（实际上误差为 $\frac{(-1)^{n+1}}{(n+1)!}(1+o(1))$），故 $D_n = \mathrm{round}(n!/e)$。
-3. **整数分拆（自然边界本质奇点 $\rho=1$）**：由 (定理 2.15) 逐项算得 $p(1)=1, p(2)=2, p(3)=3, p(4)=5, p(5)=7, p(10)=42, p(50)=204\,226$；由于 $p(n)$ 的次阶修正源于主弧前因子中的 $e^{-t_n/24}$ 与二阶项，Hardy–Ramanujan 主项 (定理 2.15) 的相对误差以 $O(n^{-1/2})$ 的缓慢速率收敛（在 $n=50$ 处约 $6.5\%$，到 $n=100$ 处降至约 $4.5\%$）。
+3. **整数分拆（自然边界本质奇点 $\rho=1$）**：由 (2.8) 逐项算得 $p(1)=1, p(2)=2, p(3)=3, p(4)=5, p(5)=7, p(10)=42, p(50)=204\,226$；由于 $p(n)$ 的次阶修正源于主弧前因子中的 $e^{-t_n/24}$ 与二阶项，Hardy–Ramanujan 主项 (2.9) 的相对误差以 $O(n^{-1/2})$ 的缓慢速率收敛（在 $n=50$ 处约 $6.5\%$，到 $n=100$ 处降至约 $4.5\%$）。
 
 ## 2.4 数值镜像：复平面 Cauchy 围道积分与渐近核验
 
-本节用 Python（NumPy/SciPy）将复平面 Cauchy 系数公式 (第 2.2 节) 转化为高精度数值提取器：在半径 $r$ 的圆周上对 $2\pi$-周期解析被积函数 $F(r e^{i\theta})e^{-in\theta}$ 实施等距梯形求积（周期解析函数的梯形律具几何阶收敛精度）。程序对三类代表对象——Catalan 数 $C_n$、错排数 $D_n$ 与整数分拆数 $p(n)$——同时计算：
+本节用 Python（NumPy/SciPy）将复平面 Cauchy 系数公式 (2.2) 转化为高精度数值提取器：在半径 $r$ 的圆周上对 $2\pi$-周期解析被积函数 $F(r e^{i\theta})e^{-in\theta}$ 实施等距梯形求积（周期解析函数的梯形律具几何阶收敛精度）。程序对三类代表对象——Catalan 数 $C_n$、错排数 $D_n$ 与整数分拆数 $p(n)$——同时计算：
 
 1. 精确整数值（由闭式或定理 2.15(1) 约数和递推生成）；
 2. 复平面 Cauchy 围道数值提取值（分拆数直接取鞍点半径 $r_n=e^{-\pi/\sqrt{6n}}$）；
@@ -525,7 +516,7 @@ def cauchy_coeff(func, n, radius, num_pts=1024):
     return float(np.real(np.mean(vals)) / (radius ** n))
 
 def exact_partitions(max_n):
-    # 定理 2.10 约数和递推: n p(n) = sum sigma(k) p(n-k)
+    # 定理 2.15 约数和递推: n p(n) = sum sigma(k) p(n-k)
     sigma = [0] * (max_n + 1)
     for d in range(1, max_n + 1):
         for m in range(d, max_n + 1, d):
@@ -630,7 +621,7 @@ if __name__ == "__main__":
 > 本章将第 1 章的形式代数与卷二的复分析融为一体，并向全卷后续主题延伸出三条主干接口：
 >
 > 1. **复分析与微局部接口**：奇点迁移定理把卷二·第 7 章的 Cauchy 留数与围道变形系统化为 $\Delta$-域上的“局部展开 $\to$ 全局系数”线性泛函；Hayman 鞍点定理则是复平面上的最速下降法（鞍点法）在正系数生成函数上的自动判准，避免了手工构造下降路径的繁琐。
-> 2. **概率极限与大偏差接口**：定义 2.12 中的 $a(r), b(r)$ 本质上是指数倾斜分布 $X_r$ 的均值与方差（鞍点方程 $a(r_n)=n$ 即矩匹配条件）；这与第 4 章的 Chernoff 上界及随机图生成树计数、以及卷二·第 19 章的局部中心极限定理共享同一套 Saddle-Point / Cramér 倾斜机制。
+> 2. **概率极限与大偏差接口**：定义 2.12 中的 $a(r), b(r)$ 本质上是指数倾斜分布 $X_r$ 的均值与方差（鞍点方程 $a(r_n)=n$ 即矩匹配条件）；这与第 4 章的 Chernoff 上界及随机图生成树计数、以及卷二·第 19 章的中心极限定理与 Cramér 大偏差原理共享同一套 Saddle-Point / Cramér 倾斜机制。
 > 3. **算法平均复杂度接口**：二叉树高度、随机排列轮换数与哈希碰撞深度的平均情形分析，都可先借符号方法写出二元生成函数 $F(z,u)$，再对参数 $u$ 求导并在主奇点处作奇点迁移，从而一步读出期望与方差的精确渐近常量。
 
 ## 本章习题
@@ -644,4 +635,4 @@ if __name__ == "__main__":
 $$
 I_n \sim \frac{1}{\sqrt{2}}\,n^{n/2}\exp\!\left(-\frac{n}{2} + \sqrt{n} - \frac{1}{4}\right).
 $$
-6. **2.6** **[编程]**  编写自包含 Python（NumPy/SciPy）程序验证习题2.5：对 $n\in\{10,20,40,60\}$，用递推 $I_n=I_{n-1}+(n-1)I_{n-2}$ 计算精确对合数，在鞍点圆周 $r_n=(\sqrt{4n+1}-1)/2$ 上用复平面 Cauchy 围道积分提取 $I_n$，并将两者与精确鞍点 Hayman 公式 $I_n^{\mathrm{Hay}}(r_n)$ 及渐近闭式 $I_n^{\mathrm{asy}}$ 逐项对比，打印相对误差表并用 `assert` 检验两种近似的误差阶差异。
+6. **2.6** **[编程]**  编写自包含 Python（NumPy/SciPy）程序验证习题 2.5：对 $n\in\{10,20,40,60\}$，用递推 $I_n=I_{n-1}+(n-1)I_{n-2}$ 计算精确对合数，在鞍点圆周 $r_n=(\sqrt{4n+1}-1)/2$ 上用复平面 Cauchy 围道积分提取 $I_n$，并将两者与精确鞍点 Hayman 公式 $I_n^{\mathrm{Hay}}(r_n)$ 及渐近闭式 $I_n^{\mathrm{asy}}$ 逐项对比，打印相对误差表并用 `assert` 检验两种近似的误差阶差异。

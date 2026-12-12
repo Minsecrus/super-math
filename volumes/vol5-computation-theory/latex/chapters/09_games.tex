@@ -16,7 +16,7 @@
 \section{策略博弈、Nash 均衡、\texorpdfstring{$\cPPAD$}{PPAD} 与平滑性无悔框架}\label{sec:ch9-equilibria}
 % ----------------------------------------------------------------------------
 
-\begin{definition}[有限策略博弈、Nash 均衡与粗相关均衡]\label{def:ch9-games}\idxtarget{idx:ch9-games}\idxtarget{idx:ch9-nash-equilibrium}\idxtarget{idx:ch9-mixed-strategy}\idxtarget{idx:ch9-coarse-correlated-equilibrium}
+\begin{definition}[有限策略博弈、Nash 均衡与粗相关均衡]\label{def:ch9-games}\idxtarget{idx:ch9-nash-equilibrium}\idxtarget{idx:ch9-mixed-strategy}\idxtarget{idx:ch9-coarse-correlated-equilibrium}
 一个有限 $n$ 人\term{策略式博弈}由参与者集 $[n]$、有限纯策略集 $A_1,\dots,A_n$（记 $A=\prod_{i=1}^n A_i$）与收益函数 $u_i:A\to\R$（或代价函数 $c_i:A\to\R_{\ge 0}$）构成。参与者 $i$ 的\term{混合策略}是 $A_i$ 上的概率分布 $x_i\in\Delta(A_i)$，收益按乘积分布线性延拓为 $u_i(x):=\E_{a\sim\prod_j x_j}[u_i(a)]$。
 \begin{enumerate}
   \item 称乘积分布 $x=(x_1,\dots,x_n)$ 为\term{混合 Nash 均衡}，若对一切 $i\in[n]$ 及偏离行动 $a_i'\in A_i$ 均有 $u_i(x_i,x_{-i})\ge u_i(a_i',x_{-i})$。
@@ -45,7 +45,7 @@
 再考察虚拟外部节点 $v_{\mathrm{out}}$ 的度数，即大三角形边界上的 $\{1,2\}$-门边总数。在边界 $v_1 v_3$ 与 $v_2 v_3$ 上不含 $\{1,2\}$-边；在底边 $v_1 v_2$ 上，顶点序列起于色 $1$、终于色 $2$，每经过一条 $\{1,2\}$-边颜色恰在 $1$ 与 $2$ 间切换一次，因此底边上 $\{1,2\}$-门边数必为奇数，即 $\deg(v_{\mathrm{out}})$ 为奇数。由握手引理，全体节点的度数和为偶数，而奇度节点恰为 $v_{\mathrm{out}}$ 与全部全色小三角形，故全色小三角形的个数必为奇数。
 \end{proof}
 
-对维数 $d$ 归纳即得一般 $d$-维 Sperner 引理；令网格直径趋于 $0$ 并利用紧致性即推出卷二·第~3 章的 Brouwer 不动点定理：紧凸集 $K\subset\R^d$ 到自身的连续映射必有不动点。由此立证 Nash 均衡存在性。
+对维数 $d$ 归纳即得一般 $d$-维 Sperner 引理；令网格直径趋于 $0$ 并利用紧致性即推出卷四·第~1、3、9--10 章（及卷一·第~3 章）的 Brouwer 不动点定理：紧凸集 $K\subset\R^d$ 到自身的连续映射必有不动点。由此立证 Nash 均衡存在性。
 
 \begin{theorem}[Nash 均衡存在性定理]\label{thm:ch9-nash-exist}
 任意有限 $n$ 人策略博弈至少存在一个混合 Nash 均衡。
@@ -130,9 +130,9 @@
 因 $A$ 有限，$\Phi$ 必在某 $s^*$ 处取全局最小值；任何单方偏离都无法降低 $\Phi$，从而无法降低个人代价，$s^*$ 即为纯 Nash 均衡。
 \end{proof}
 
-与求解混合 Nash 均衡的 $\cPPAD$ 困难形成鲜明对比，粗相关均衡可以通过简单的分布式在线学习快速逼近。
+与求解混合 Nash 均衡的 $\cPPAD$ 困难形成鲜明对比，粗相关均衡可以通过简单的分布式在线学习快速逼近（其基于 Bregman 散度的镜像下降异路证法另见卷六·第~12 章）。
 
-\begin{theorem}[乘法权重无悔学习收敛至粗相关均衡]\label{thm:ch9-mwu-cce}\idxtarget{idx:ch9-empirical-joint-distribution}
+\begin{theorem}[乘法权重无悔学习收敛至粗相关均衡]\label{thm:ch9-mwu-cce}\idxtarget{idx:ch9-empirical-joint-distribution}\idxtarget{idx:ch9-games}
 在有限代价博弈的 $T$ 轮重复博弈中，设每轮代价归一化至 $[0,1]$。若参与者 $i$（纯策略数 $m_i=|A_i|$）运行\term{乘法权重更新}（MWU）：初置 $w_a^{(1)}=1$，第 $t$ 轮按 $p_{i,a}^{(t)}=w_a^{(t)}/\sum_b w_b^{(t)}$ 选行动，观测各行动损失 $\ell_a^{(t)}=c_i(a,a_{-i}^{(t)})\in[0,1]$ 后按 $w_a^{(t+1)}=w_a^{(t)} e^{-\eta\ell_a^{(t)}}$ 更新（取 $\eta=\sqrt{2\ln m_i/T}$），则：
 \begin{enumerate}
   \item 参与者 $i$ 的外部遗憾满足
@@ -497,9 +497,9 @@ MWU T=4000: eps1=0.0049 eps2=0.0072 bnd=0.0234
 \begin{masterbox}[多维视角与跨卷贯通：从拓扑不动点到优化对偶与容错边界]
 本章将博弈、经济与分布式系统纳入同一套严谨数学工具之中：
 \begin{enumerate}
-  \item \textbf{拓扑与复杂度接口}：Sperner 奇偶性引理连接卷二·第~3 章的 Brouwer 不动点定理与第~11 章的搜索复杂度类 $\cPPAD$，解释了“存在性由奇偶性保证、精确计算却指数困难”的深层分离。
+  \item \textbf{拓扑与复杂度接口}：Sperner 奇偶性引理连接卷四·第~1、3、9--10 章（及卷一·第~3 章）的 Brouwer 不动点定理与本章（注~\ref{rem:ch9-ppad}）的搜索复杂度类 $\cPPAD$（与第~12 章经典复杂度谱系相呼应），解释了“存在性由奇偶性保证、精确计算却指数困难”的深层分离。
   \item \textbf{在线学习与近似接口}：MWU 无悔学习是卷六·第~12 章在线凸优化与镜像下降的离散特例；它与 $(\lambda,\mu)$-平滑性的合体，将第~8 章的静态最坏分析升级为分布式自私动态的全局效率保证。
-  \item \textbf{组合与逻辑接口}：Gale--Shapley 稳定匹配与第~7 章二分图匹配、第~8 章拟阵增广共享偏序格结构；而 FLP 异步双价论证与拜占庭裂脑构造，本质上是通过不可区分性（indistinguishability）构造对抗模型，与第~10 章的模型论及第~14 章密码协议不可区分性一脉相承。
+  \item \textbf{组合与逻辑接口}：Gale--Shapley 稳定匹配与第~7 章二分图匹配、第~8 章拟阵增广共享偏序格结构；而 FLP 异步双价论证与拜占庭裂脑构造，本质上是通过不可区分性（indistinguishability）构造对抗模型，与第~10 章的模型论及第~19 章密码协议不可区分性一脉相承。
 \end{enumerate}
 \end{masterbox}
 

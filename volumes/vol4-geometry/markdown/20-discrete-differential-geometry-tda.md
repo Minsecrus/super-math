@@ -133,23 +133,21 @@ $$
 > 2. **离散外微分** $\mathrm{d}_k: \Omega^k_d(K) \to \Omega^{k+1}_d(K)$ 定义为边缘算子的转置：$\mathrm{d}_k := \partial_{k+1}^{\mathsf T}$，即对任意 $\hat{\omega}\in\Omega^k_d(K)$ 与 $\sigma\in K_{k+1}$，满足精确的**离散 Stokes 定理**
 >
 > $$
->
->     \langle \mathrm{d}_k\hat{\omega},\, \sigma\rangle
->     := \langle \hat{\omega},\, \partial_{k+1}\sigma\rangle.
+> \langle \mathrm{d}_k\hat{\omega},\, \sigma\rangle
+>     := \langle \hat{\omega},\, \partial_{k+1}\sigma\rangle. \tag{20.1}
 > $$
 >
 >   特别地，由 $\partial_k\partial_{k+1}=0$ 立得精确恒等式 $\mathrm{d}_{k+1}\circ\mathrm{d}_k = 0$。
 > 3. **对角离散 Hodge 星** $*_k: \Omega^k_d(K) \to \Omega^{n-k}_d(K^\star)$ 将原始 $k$-形式映为对偶 $(n-k)$-形式，定义为按对偶与原始胞腔体积比缩放的对角矩阵：
 >
 > $$
->
->     (*_k \hat{\omega})(\sigma^\star) := \frac{|\sigma^\star|}{|\sigma|}\,\hat{\omega}(\sigma),
->     \quad (*_k)_{ii} = \frac{|\sigma_i^\star|}{|\sigma_i|}
+> (*_k \hat{\omega})(\sigma^\star) := \frac{|\sigma^\star|}{|\sigma|}\,\hat{\omega}(\sigma),
+>     \quad (*_k)_{ii} = \frac{|\sigma_i^\star|}{|\sigma_i|} \tag{20.2}
 > $$
 >
 >   （约定 $0$-单纯形体积 $|v|:=1$）。
 
-按 (定义 20.6) 与 (定义 20.6)，在二维定向三角网格（$n=2$）上，$0$-形式的离散余微分可写为 $\delta_1 = *_0^{-1} \mathrm{d}_0^{\mathsf T} *_1$，从而正定离散 Hodge–Laplacian 为
+按 (20.1) 与 (20.2)，在二维定向三角网格（$n=2$）上，$0$-形式的离散余微分可写为 $\delta_1 = *_0^{-1} \mathrm{d}_0^{\mathsf T} *_1$，从而正定离散 Hodge–Laplacian 为
 
 $$
 \Delta_0 = \delta_1 \mathrm{d}_0 = *_0^{-1} \mathrm{d}_0^{\mathsf T} *_1 \mathrm{d}_0 = M^{-1} L,
@@ -165,16 +163,14 @@ $$
 > 1. 在外心对偶网格下，每条对偶边 $e_{ij}^\star$ 垂直平分原始边 $e_{ij}$，且其有向长度比精确等于余切权重：
 >
 > $$
->
->     \frac{|e_{ij}^\star|}{|e_{ij}|}
->     = \frac{1}{2}\bigl(\cot\alpha_{ij} + \cot\beta_{ij}\bigr).
+> \frac{|e_{ij}^\star|}{|e_{ij}|}
+>     = \frac{1}{2}\bigl(\cot\alpha_{ij} + \cot\beta_{ij}\bigr). \tag{20.3}
 > $$
 >
 >   由此，对称化离散 Laplacian $L = \mathrm{d}_0^{\mathsf T} *_1 \mathrm{d}_0$ 作用在顶点函数 $u\in\Omega^0_d(K)$ 上为
 >
 > $$
->
->     (Lu)_i = \frac{1}{2}\sum_{j\sim i}\bigl(\cot\alpha_{ij} + \cot\beta_{ij}\bigr)(u_i - u_j).
+> (Lu)_i = \frac{1}{2}\sum_{j\sim i}\bigl(\cot\alpha_{ij} + \cot\beta_{ij}\bigr)(u_i - u_j). \tag{20.4}
 > $$
 > 2. $L$ 与分段线性有限元（Galerkin FEM）刚度矩阵 $S_{ij} = \int_{|K|}\langle\nabla\varphi_i,\nabla\varphi_j\rangle\,\mathrm{d} A$ 完全相等（其中 $\varphi_i$ 为顶点 $i$ 处的分段线性帽函数）。
 > 3. 若 $K$ 为平面（或内蕴）Delaunay 三角剖分，则对一切内部边 $e_{ij}$ 有 $\cot\alpha_{ij}+\cot\beta_{ij}\ge 0$，从而离散调和函数 $Lu=0$ 严格满足离散极值原理。
@@ -186,7 +182,7 @@ $$
   \implies \frac{|c_1 m|}{|e_{ij}|} = \frac{1}{2}\cot\alpha_{ij}.
 $$
 
-当 $\alpha_{ij} > \frac{\pi}{2}$ 时，外心 $c_1$ 位于边 $e_{ij}$ 外侧，按外心连线定向取负有向距离 $-|c_1 m|$，而 $\angle v_i c_1 m = \pi-\alpha_{ij}$ 给出 $-\frac{|c_1 m|}{|e_{ij}|} = -\frac{1}{2}\cot(\pi-\alpha_{ij}) = \frac{1}{2}\cot\alpha_{ij}$，公式依然严格成立！对邻接的另一三角形 $T_2$（对角 $\beta_{ij}$）同理得 $\frac{|m c_2|}{|e_{ij}|} = \frac{1}{2}\cot\beta_{ij}$。相加即证 (定理 20.7)。将 $(\mathrm{d}_0 u)_{ij} = u_j - u_i$ 代入 $L = \mathrm{d}_0^{\mathsf T} *_1 \mathrm{d}_0$，由于 $(\mathrm{d}_0^{\mathsf T}\eta)_i = \sum_{j\sim i}(-\eta_{ij})$（当边由 $i$ 指向 $j$），立得
+当 $\alpha_{ij} > \frac{\pi}{2}$ 时，外心 $c_1$ 位于边 $e_{ij}$ 外侧，按外心连线定向取负有向距离 $-|c_1 m|$，而 $\angle v_i c_1 m = \pi-\alpha_{ij}$ 给出 $-\frac{|c_1 m|}{|e_{ij}|} = -\frac{1}{2}\cot(\pi-\alpha_{ij}) = \frac{1}{2}\cot\alpha_{ij}$，公式依然严格成立！对邻接的另一三角形 $T_2$（对角 $\beta_{ij}$）同理得 $\frac{|m c_2|}{|e_{ij}|} = \frac{1}{2}\cot\beta_{ij}$。相加即证 (20.3)。将 $(\mathrm{d}_0 u)_{ij} = u_j - u_i$ 代入 $L = \mathrm{d}_0^{\mathsf T} *_1 \mathrm{d}_0$，由于 $(\mathrm{d}_0^{\mathsf T}\eta)_i = \sum_{j\sim i}(-\eta_{ij})$（当边由 $i$ 指向 $j$），立得
 
 $$
 (Lu)_i = -\sum_{j\sim i} \frac{|e_{ij}^\star|}{|e_{ij}|}(u_j - u_i)
@@ -236,8 +232,7 @@ $$
 > 对任意有限闭单纯曲面 $K = (V,E,F)$，全部顶点角亏之和精确等于 $2\pi$ 倍 Euler 示性数：
 >
 > $$
->
->   \sum_{i\in V} K_i = 2\pi\bigl(|V| - |E| + |F|\bigr) = 2\pi\chi(K).
+> \sum_{i\in V} K_i = 2\pi\bigl(|V| - |E| + |F|\bigr) = 2\pi\chi(K). \tag{20.5}
 > $$
 
 **证明.** 将所有顶点角亏求和并交换顶点与三角形的求和次序，利用每个平面三角形内角和为 $\pi$：
@@ -293,8 +288,7 @@ $$
 > 对任意度量空间 $(M,d)$ 中的有限子集 $P$ 及任意 $\varepsilon \ge 0$，均有单纯复形包含关系
 >
 > $$
->
->   \check{C}_\varepsilon(P) \subseteq \operatorname{VR}_{2\varepsilon}(P) \subseteq \check{C}_{2\varepsilon}(P).
+> \check{C}_\varepsilon(P) \subseteq \operatorname{VR}_{2\varepsilon}(P) \subseteq \check{C}_{2\varepsilon}(P). \tag{20.6}
 > $$
 
 **证明.** （左包含）设 $\sigma = \{p_0,\dots,p_k\}\in\check{C}_\varepsilon(P)$，则存在公共点 $x\in\bigcap_{i=0}^k B_\varepsilon(p_i)$。由三角不等式，对任意 $0\le i,j\le k$ 有
@@ -352,9 +346,8 @@ $$
 > 设 $D_1, D_2$ 为两个持续图（均包含无穷重数对角线 $\Delta$）。对任意两点 $p=(b_1,d_1),\, q=(b_2,d_2)$，定义其 $\ell_\infty$ 距离 $\|p-q\|_\infty := \max(|b_1-b_2|, |d_1-d_2|)$（约定 $\infty-\infty=0$）。$D_1$ 与 $D_2$ 之间的**瓶颈距离**（bottleneck distance）定义为所有双射 $\gamma: D_1 \xrightarrow{\sim} D_2$ 上的极小极大匹配代价：
 >
 > $$
->
->   d_{\mathrm{B}}(D_1, D_2) := \inf_{\gamma:\, D_1\xrightarrow{\sim} D_2}
->   \sup_{p\in D_1} \|p - \gamma(p)\|_\infty.
+> d_{\mathrm{B}}(D_1, D_2) := \inf_{\gamma:\, D_1\xrightarrow{\sim} D_2}
+>   \sup_{p\in D_1} \|p - \gamma(p)\|_\infty. \tag{20.7}
 > $$
 
 注意每个有限点 $p=(b,d)$ 到对角线 $\Delta$ 的最近 $\ell_\infty$ 距离恰为其半寿命 $\frac{1}{2}(d-b)$（投影点为 $(\frac{b+d}{2}, \frac{b+d}{2})$）。因此若微扰凭空多生出一条极短的噪声条，双射 $\gamma$ 可将其以极小代价 $\frac{1}{2}(d-b)$ 直接配对到对角线上，而不会破坏全局距离。
@@ -363,8 +356,7 @@ $$
 > 设 $f, g: K \to {\mathbb{R}}$ 是有限单纯复形 $K$ 上的两个单调滤过函数（或可三角化紧空间上的两个驯服函数），记 $\|f-g\|_\infty := \max_{\sigma\in K}|f(\sigma)-g(\sigma)|$。则对一切阶数 $k\ge 0$，恒有
 >
 > $$
->
->   d_{\mathrm{B}}\bigl(\mathrm{Dgm}_k(f),\, \mathrm{Dgm}_k(g)\bigr) \le \|f - g\|_\infty.
+> d_{\mathrm{B}}\bigl(\mathrm{Dgm}_k(f),\, \mathrm{Dgm}_k(g)\bigr) \le \|f - g\|_\infty. \tag{20.8}
 > $$
 >
 > 特别地，对同一指标集上具有不同距离矩阵 $d_X, d_Y$ 的有限度量点云 $X, Y$，其 Vietoris–Rips 持续图满足 $d_{\mathrm{B}}\bigl(\mathrm{Dgm}_k(\operatorname{VR}(X)), \mathrm{Dgm}_k(\operatorname{VR}(Y))\bigr) \le \max_{i,j}|d_X(i,j)-d_Y(i,j)|$。
@@ -565,9 +557,9 @@ print(f'dB0={d_b0:.4f}, dB1={d_b1:.4f} <= d_inf={d_inf:.4f}')
 
 ——
 
-代码实际运行结果如表第 20.4 节 及下述分析所示：
+代码实际运行结果如表 20.1 及下述分析所示：
 
-**表：单位圆盘 Delaunay 网格（$|V|=1027,\,|F|=1944$）余切特征值与 Bessel 零点平方对比**
+**表 20.1：单位圆盘 Delaunay 网格（$|V|=1027,\,|F|=1944$）余切特征值与 Bessel 零点平方对比**
 
 | 模态序号 | Bessel 指标 | 离散特征值 $\lambda_k^{\mathrm{num}}$ | 解析精确值 $j_{m,n}^2$ | 相对误差 | 重数结构 |
 | --- | --- | --- | --- | --- | --- |

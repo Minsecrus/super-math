@@ -19,7 +19,7 @@ $$
 
 当 $Y$ 完备时 $\mathcal{B}(X, Y)$ 必为 Banach 空间；特别地，**拓扑对偶空间** $X^* \coloneqq \mathcal{B}(X, \mathbb{K})$ 对任意赋范空间 $X$ 恒为 Banach 空间（见习题 11.1）。令 $\mathbf{Ban}$ 表示 Banach 空间与有界线性算子（或压缩映射 $\mathbf{Ban}_1$）构成的范畴。
 
-### 11.4.1 Hahn–Banach 分析延拓定理
+### 11.1.1 Hahn–Banach 分析延拓定理
 
 在无穷维空间中，若仅在某子空间 $M \subset X$ 上构造了一个有界线性泛函 $f_0$，能否在不放大其范数的前提下将其延拓至全空间 $X$？回答这一问题需要次线性泛函的凸支配机制与 Zorn 引理（定理 1.4）。
 
@@ -98,7 +98,7 @@ $$
 
   故 $\|f_0\| \le 1$；取 $m_k \in M$ 使 $\|x_0 - m_k\| \to d$ 知 $\|f_0\| = 1$，由 (1) 保范延拓至全空间即得所求 $\varphi$。 $\blacksquare$
 
-### 11.4.2 Hahn–Banach 几何分离定理
+### 11.1.2 Hahn–Banach 几何分离定理
 
 Hahn–Banach 定理的几何形式即凸几何中的**超平面分离定理**。设 $U \subseteq X$ 为包含原点的凸开集（特别地，对任意 $x \in X$ 存在 $\lambda > 0$ 使 $x \in \lambda U$，称为**吸收的**）。定义其 **Minkowski 规范泛函（gauge）**
 
@@ -126,7 +126,7 @@ $$
 
   **(1)** 任选 $a_0 \in A,\, b_0 \in B$，记 $x_0 \coloneqq b_0 - a_0$ 并构造平移差集 $U \coloneqq A - B + x_0 = \{a - b + x_0 \mid a \in A, b \in B\}$。则 $U$ 是包含原点 $0$ 的凸开集；又因 $A \cap B = \emptyset$，故 $x_0 \notin U$，从而其 Minkowski 规范满足 $p_U(x_0) \ge 1$。在一维子空间 $\mathbb{R} x_0$ 上定义 $u_0(t x_0) \coloneqq t$：当 $t \ge 0$ 时 $u_0(tx_0) = t \le t p_U(x_0) = p_U(tx_0)$，当 $t < 0$ 时 $u_0(tx_0) < 0 \le p_U(tx_0)$。由定理 11.2(1) 将 $u_0$ 延拓为实线性泛函 $u : X \to \mathbb{R}$ 使 $u \le p_U$。由于 $U$ 是 $0$ 的邻域且 $u(x) < 1$（$\forall x \in U$）、$u(x) > -1$（$\forall x \in -U$），故 $u$ 在 $U \cap (-U)$ 上有界，从而 $u$ 连续。此外对一切 $a \in A, b \in B$ 有 $a - b + x_0 \in U$，故 $u(a) - u(b) + 1 = u(a - b + x_0) < 1$，即 $u(a) < u(b)$。令 $\gamma \coloneqq \inf_{b\in B} u(b)$；因 $u \neq 0$ 为非平凡线性泛函，它将开集 $A$ 映为 $\mathbb{R}$ 中的开区间，故必有 $u(a) < \gamma \le u(b)$。
 
-  **(2)** 因 $A$ 闭、$B$ 紧且 $A \cap B = \emptyset$，由局部凸性与紧集有限子覆盖存在对称凸开邻域 $V \ni 0$ 使 $(A + V) \cap (B + V) = \emptyset$（在赋范空间中直接取半径 $r = \frac{1}{3}\operatorname{dist}(A, B) > 0$ 的开球 $V = B_r(0)$）。将 (1) 应用于凸开集 $A' = A + V$ 与凸集 $B' = B + V$，得非零 $u \in X^*$ 使 $u(a + v_1) < u(b + v_2)$ 对一切 $a \in A, b \in B, v_1, v_2 \in V$ 成立。因 $u \neq 0$ 且 $V$ 含原点开邻域，记 $\eta \coloneqq \sup_{v\in V} u(v) > 0$，立得 $u(a) + \eta \le u(b) - \eta$，从而取 $\gamma_1 = \sup_{a\in A} u(a) < \inf_{b\in B} u(b) = \gamma_2$ 完成严格分离。 $\blacksquare$
+  **(2)** 因 $A$ 闭、$B$ 紧且 $A \cap B = \emptyset$，由局部凸性与紧集有限子覆盖存在对称凸开邻域 $V \ni 0$ 使 $(A + V) \cap (B + V) = \emptyset$（在赋范空间中直接取半径 $r = \frac{1}{3}\operatorname{dist}(A, B) > 0$ 的开球 $V = B_r(0)$）。将 (1) 应用于凸开集 $A' = A + V$ 与凸集 $B' = B + V$，得非零 $u \in X^*$ 使 $u(a + v_1) < u(b + v_2)$ 对一切 $a \in A, b \in B, v_1, v_2 \in V$ 成立。因 $u \neq 0$ 且 $V$ 含原点开邻域，记 $\eta \coloneqq \sup_{v\in V} u(v) > 0$，立得 $u(a) + \eta \le u(b) - \eta$，从而取 $\gamma_1 = \sup_{a\in A} u(a) < \inf_{b\in B} u(b) = \gamma_2$ 完成严格分离。（有限维空间 $\mathbb{R}^n$ 中免选择公理的闭凸集投影构造证法及其凸对偶应用见卷六·第 11 章。） $\blacksquare$
 
 > [!WARNING] 无穷维陷阱：借助 Hamel 基构造处处不连续的线性泛函
 > 在有限维赋范空间中，线性自动蕴含连续。然而在**任意无穷维赋范空间** $(X, \|\cdot\|)$ 上，总存在**不连续（无界）的线性泛函**。
@@ -145,7 +145,7 @@ $$
 
 Hahn–Banach 仅需线性与范数（不要求完备性）；而接下来的三大定理则全部依赖空间**完备性**，其共同基础是第 2 章的 Baire 纲定理（定理 2.9）。
 
-### 11.4.3 一致有界性原理（Banach–Steinhaus 定理）
+### 11.2.1 一致有界性原理（Banach–Steinhaus 定理）
 
 > [!IMPORTANT] 定理 11.5（一致有界性原理 / Banach–Steinhaus 定理）
 > 设 $X$ 为 **Banach 空间**，$Y$ 为赋范空间，$\{T_\alpha\}_{\alpha \in A} \subseteq \mathcal{B}(X, Y)$ 为一族有界线性算子。若该算子族**逐点有界**，即对每个 $x \in X$ 均有 $\sup_{\alpha \in A} \|T_\alpha x\|_Y < \infty$，则它必**一致有界**：
@@ -189,7 +189,7 @@ $$
     不难证明 $\|\Lambda_N\|_{C(\mathbb{T})^*} = \|D_N\|_{L^1(\mathbb{T})} = \frac{4}{\pi^2}\ln N + O(1) \to \infty$（见习题 11.6 数值验证）。若每个连续周期函数的 Fourier 级数都在 $0$ 点收敛，则 $\{\Lambda_N\}$ 逐点有界，与定理 11.5 矛盾。事实上，令开集 $U_k = \{f \in C(\mathbb{T}) \mid \sup_N |\Lambda_N(f)| > k\}$，上述论证结合 Baire 纲表明 $\bigcap_{k=1}^\infty U_k$ 在 $C(\mathbb{T})$ 中构成稠密 $G_\delta$ 残差集，表明**绝大多数连续函数的 Fourier 级数在原点发散**。
 3. **Runge 等距插值发散**（呼应第 2.4 节）：类似地，等距节点 Lagrange 插值算子 $P_n : C([0,1]) \to C([0,1])$ 的算子范数（Lebesgue 常数）按 $\Lambda_n \sim \frac{2^n}{e\,n\ln n}$ 呈指数增长，故由一致有界性原理必存在连续函数使其等距插值一致发散。
 
-### 11.4.4 开映射定理、有界逆定理与闭图像定理
+### 11.2.2 开映射定理、有界逆定理与闭图像定理
 
 > [!IMPORTANT] 定理 11.7（Banach–Schauder 开映射定理）
 > 设 $X, Y$ 均为 **Banach 空间**，$T \in \mathcal{B}(X, Y)$ 是**满射**。则 $T$ 是**开映射**（将 $X$ 中每个开集映为 $Y$ 中的开集）。等价地，存在常数 $\delta > 0$ 使 $B^Y_\delta(0) \subseteq T\bigl(B^X_1(0)\bigr)$。
@@ -205,11 +205,10 @@ $$
   将 $\delta/2$ 重记为 $\delta > 0$，我们已得到核心先验包含关系：
   
 $$
-
-    B^Y_{r\delta} \subseteq \overline{T(B^X_r)} \qquad (\forall r > 0).
+B^Y_{r\delta} \subseteq \overline{T(B^X_r)} \qquad (\forall r > 0). \tag{11.1}
 $$
 
-  **第二步（借 $X$ 完备性消去闭包）**：任取 $y \in B^Y_{\delta/2}$。在式 (定理 11.7) 中取 $r = 1/2$ 得 $y \in \overline{T(B^X_{1/2})}$，故存在 $x_1 \in B^X_{1/2}$ 满足 $\|y - T x_1\| < \delta/4$。数学归纳地，若已选定 $x_1, \dots, x_k$ 使 $x_j \in B^X_{2^{-j}}$ 且残差 $r_k \coloneqq y - \sum_{j=1}^k T x_j \in B^Y_{\delta 2^{-(k+1)}}$，则在式 (定理 11.7) 中取 $r = 2^{-(k+1)}$ 得 $r_k \in \overline{T(B^X_{2^{-(k+1)}})}$, 从而存在 $x_{k+1} \in B^X_{2^{-(k+1)}}$ 使
+  **第二步（借 $X$ 完备性消去闭包）**：任取 $y \in B^Y_{\delta/2}$。在式 (11.1) 中取 $r = 1/2$ 得 $y \in \overline{T(B^X_{1/2})}$，故存在 $x_1 \in B^X_{1/2}$ 满足 $\|y - T x_1\| < \delta/4$。数学归纳地，若已选定 $x_1, \dots, x_k$ 使 $x_j \in B^X_{2^{-j}}$ 且残差 $r_k \coloneqq y - \sum_{j=1}^k T x_j \in B^Y_{\delta 2^{-(k+1)}}$，则在式 (11.1) 中取 $r = 2^{-(k+1)}$ 得 $r_k \in \overline{T(B^X_{2^{-(k+1)}})}$, 从而存在 $x_{k+1} \in B^X_{2^{-(k+1)}}$ 使
   
 $$
 \Bigl\|y - \sum_{j=1}^{k+1} T x_j\Bigr\| = \|r_k - T x_{k+1}\| < \delta\, 2^{-(k+2)}.
@@ -246,7 +245,7 @@ $$
 
 在无穷维 Banach 空间中，闭单位球 $B_X = \{x \in X \mid \|x\| \le 1\}$ 在范数拓扑下绝不紧致（否则有限 $1/2$-网将迫使 $X$ 有限维）。为了在变分法与 PDE 弱解构造（第 15–16 章）中重新获得紧致性，分析学家放粗拓扑——这就是**弱拓扑**与**弱$^*$ 拓扑**。
 
-### 11.4.5 弱拓扑、弱$^*$ 拓扑与 Banach–Alaoglu 定理
+### 11.3.1 弱拓扑、弱$^*$ 拓扑与 Banach–Alaoglu 定理
 
 > [!NOTE] 定义 11.10（弱拓扑与弱$^*$ 拓扑）
 > 设 $X$ 为赋范空间。
@@ -286,7 +285,7 @@ $$
 
   由于每个坐标投影 $f \mapsto f_z$ 在乘积拓扑下连续，右端是闭集之交，故 $\Phi(B_{X^*})$ 为紧空间 $P$ 的闭子集，从而紧致。经由同胚 $\Phi^{-1}$，$(B_{X^*}, \sigma(X^*, X))$ 紧致。若 $X$ 可分并取稠密子列 $\{x_k\} \subseteq B_X$，度量 $d(\varphi, \psi) = \sum_{k=1}^\infty 2^{-k}|\varphi(x_k) - \psi(x_k)|$ 在紧集 $B_{X^*}$ 上诱导更粗的 Hausdorff 拓扑，故与弱$^*$ 拓扑同胚（见习题 2.1）。 $\blacksquare$
 
-### 11.4.6 自反空间、Goldstine 稠密性与 Kakutani 判准
+### 11.3.2 自反空间、Goldstine 稠密性与 Kakutani 判准
 
 > [!NOTE] 定义 11.12（自反空间）
 > 称 Banach 空间 $X$ 为**自反的（reflexive）**，若推论 11.3(3) 中的典范等距嵌入 $J : X \hookrightarrow X^{**}$ 是**满射**（即 $J(X) = X^{**}$）。
@@ -313,7 +312,7 @@ $$
 
   **(2)** 映射 $J : (X, \sigma(X, X^*)) \to (J(X), \sigma(X^{**}, X^*))$ 由定义即为同胚。若 $X$ 自反，则 $J(B_X) = B_{X^{**}}$，由 Banach–Alaoglu 定理 11.11 知 $B_{X^{**}}$ 弱$^*$ 紧，故 $B_X$ 弱紧。反之若 $B_X$ 弱紧，则 $J(B_X)$ 是 Hausdorff 空间 $(X^{**}, \sigma(X^{**}, X^*))$ 的紧子集从而必为弱$^*$ 闭集；结合 (1) 的 Goldstine 稠密性立得 $J(B_X) = B_{X^{**}}$，按伸缩性即 $J(X) = X^{**}$。 $\blacksquare$
 
-### 11.4.7 局部凸空间、Fréchet 空间、Krein–Milman 与 Schwartz 核定理
+### 11.3.3 局部凸空间、Fréchet 空间、Krein–Milman 与 Schwartz 核定理
 
 对于 $C^\infty(\Omega)$ 或快速下降函数空间 $\mathcal{S}(\mathbb{R}^n)$（第 9 章），我们不再有单一范数，而是有一族半范数刻画各阶导数与权衰减。
 

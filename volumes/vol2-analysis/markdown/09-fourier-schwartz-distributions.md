@@ -8,7 +8,7 @@
 
 ## 9.1 环面上的 Fourier 级数、Dirichlet 核与发散现象
 
-### 9.4.1 Fourier 系数、Dirichlet 核与 Fejér 一致逼近
+### 9.1.1 Fourier 系数、Dirichlet 核与 Fejér 一致逼近
 
 记 $n$ 维环面 $\mathbb{T}^n \coloneqq (\mathbb{R}/\mathbb{Z})^n$，典范等同于配备归一化 Lebesgue 测度（总测度为 $1$）的立方体 $[-\frac{1}{2}, \frac{1}{2}]^n$（对边粘合）。对 $f \in L^1(\mathbb{T}^n)$ 与整数频矢 $k \in \mathbb{Z}^n$，定义第 $k$ 个 **Fourier 系数**为
 
@@ -131,7 +131,7 @@ $$
 >
 >   且方形部分和 $S_N f = \sum_{|k|_\infty \le N} \widehat{f}(k) e_k$ 在 $L^2(\mathbb{T}^n)$ 中强收敛于 $f$。
 
-### 9.4.2 连续函数 Fourier 级数的发散与 $L^1$ 病态
+### 9.1.2 连续函数 Fourier 级数的发散与 $L^1$ 病态
 
 与 Fejér 平均的一致收敛不同，直接截断部分和 $S_N f$ 即便对连续函数也可能发散，其根源在于命题 9.2(1) 中 $\|D_N\|_{L^1(\mathbb{T})} \to \infty$ 的对数增长。
 
@@ -341,7 +341,7 @@ $$
 
 ## 9.3 缓增分布、基本解、Paley–Wiener 与不确定性原理
 
-### 9.4.3 缓增分布 $\mathcal{S}'(\mathbb{R}^n)$、广义导数与分布 Fourier 变换
+### 9.3.1 缓增分布 $\mathcal{S}'(\mathbb{R}^n)$、广义导数与分布 Fourier 变换
 
 记 $\mathcal{D}(\mathbb{R}^n)$ 为赋予紧支一致收敛拓扑的 $C_c^\infty(\mathbb{R}^n)$，其连续对偶 $\mathcal{D}'(\mathbb{R}^n)$ 为一般**分布空间**。为了在其上自然地定义 Fourier 变换，我们把测试空间放宽为 $\mathcal{S}(\mathbb{R}^n)$，从而对偶空间相应收紧为“无穷远处多项式缓增”的分布：
 
@@ -399,7 +399,7 @@ $$
     这一恒等式将在第 10 章直接导出 Hilbert 变换的 $L^2$ 等距性。
 3. **快振荡的指数增长函数仍是缓增分布**：函数 $e^{|x|^2} \in \mathcal{D}'(\mathbb{R}) \setminus \mathcal{S}'(\mathbb{R})$ 因超多项式增长而无法作用于所有测试函数（例如 $\varphi(x) = e^{-x^2/2} \in \mathcal{S}(\mathbb{R})$）；然而 $f(x) = e^x \cos(e^x)$ 尽管逐点呈指数增长，却是有界函数 $g(x) = \sin(e^x) \in L^\infty(\mathbb{R})$ 的导数，因此作为 $g'$ 定义的 $\langle f, \varphi\rangle = -\int_\mathbb{R} \sin(e^x)\varphi'(x)\,\mathrm{d} x$ 属于 $\mathcal{S}'(\mathbb{R})$。弱意义下的振荡抵消可使逐点快速增长的函数仍定义缓增分布。
 
-### 9.4.4 常系数线性 PDE 基本解与 $-\Delta G = \delta$ 的 Green 函数
+### 9.3.2 常系数线性 PDE 基本解与 $-\Delta G = \delta$ 的 Green 函数
 
 对常系数线性微分算子 $P(\partial) = \sum_{|\alpha|\le m} c_\alpha \partial^\alpha$，若分布 $G \in \mathcal{D}'(\mathbb{R}^n)$ 满足
 
@@ -478,7 +478,7 @@ $$
 
  在频率空间中，当 $n \ge 3$ 时 $\frac{1}{4\pi^2|\xi|^2} \in L^1_{\mathrm{loc}}(\mathbb{R}^n) \cap \mathcal{S}'(\mathbb{R}^n)$ 正是 $\widehat{G}(\xi)$；而 $n=2$ 时 $|\xi|^{-2}$ 在原点不可积，需经有限部正则化，这与空间域中对数位势在无穷远处的增长相对应。该基本解既是第 16 章椭圆 PDE 表示公式的基石，也是第 18 章微局部参量构造（Parametrix）的零阶模型。
 
-### 9.4.5 Paley–Wiener 紧支集定理与 Heisenberg 不确定性原理
+### 9.3.3 Paley–Wiener 紧支集定理与 Heisenberg 不确定性原理
 
 > [!IMPORTANT] 定理 9.17（Paley–Wiener–Schwartz 紧支集定理）
 > 设 $R > 0$。整函数 $F : \mathbb{C}^n \to \mathbb{C}$ 是某个支集含于闭球 $\overline{B}_R(0)$ 的光滑函数 $f \in C_c^\infty(\mathbb{R}^n)$ 的 Fourier–Laplace 变换 $F(\zeta) = \int_{\mathbb{R}^n} f(x) e^{-2\pi i x\cdot\zeta}\,\mathrm{d} x$，当且仅当对任意 $N \in \mathbb{N}_0$ 均存在 $C_N > 0$ 使得

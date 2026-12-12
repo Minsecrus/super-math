@@ -48,7 +48,7 @@
     &= 2\|x - y_n\|^2 + 2\|x - y_m\|^2 - 4\Bigl\|x - \frac{y_n + y_m}{2}\Bigr\|^2 \\
     &\le 2\|x - y_n\|^2 + 2\|x - y_m\|^2 - 4 d^2 \xrightarrow{m,n\to\infty} 0.
   \end{align*}
-  故 $(y_n)$ 为 Cauchy 列；由 $H$ 完备且 $C$ 闭，极限 $y^* = \lim y_n \in C$ 满足 $\|x - y^*\| = d$。若另有 $z^* \in C$ 达极小，上式令 $y_n = y^*, y_m = z^*$ 立得 $\|y^* - z^*\|^2 \le 0$，即唯一。
+  故 $(y_n)$ 为 Cauchy 列；由 $H$ 完备且 $C$ 闭，极限 $y^* = \lim y_n \in C$ 满足 $\|x - y^*\| = d$。若另有 $z^* \in C$ 达极小，上式令 $y_n = y^*, y_m = z^*$ 立得 $\|y^* - z^*\|^2 \le 0$，即唯一。（有限维欧氏空间中的闭凸集投影与近端算子应用见卷六·第~11 章。）
 
   \textbf{(2)} 令 $y = P_M x \in M$。对任意 $m \in M$ 与 $t \in \C$，函数 $g(t) \coloneqq \|x - y - t m\|^2 = \|x - y\|^2 - 2\operatorname{Re}(t\langle x - y, m\rangle) + |t|^2\|m\|^2$ 在 $t = 0$ 达极小，迫使 $\langle x - y, m\rangle = 0$，即 $x - P_M x \in M^\perp$。唯一性表明 $P_M$ 线性且 $H = M \oplus M^\perp$；对任意 $u, v \in H$，拆解 $u = P_M u + u_\perp,\, v = P_M v + v_\perp$ 立见 $\langle P_M u, v\rangle = \langle P_M u, P_M v\rangle = \langle u, P_M v\rangle$，故 $P_M^* = P_M = P_M^2$。
 
@@ -461,7 +461,7 @@ if __name__ == "__main__":
     \[
       K x = \sum_n s_n \langle e_n, x\rangle f_n \qquad (\forall x \in H_1)
     \]
-    在算子范数意义下收敛（由此立得每个紧算子都是有限秩算子的范数极限）。
+    在算子范数意义下收敛（由此立得每个紧算子都是有限秩算子的范数极限；有限维矩阵 SVD 与最佳低秩逼近 Eckart--Young 定理见卷六·第~2 章）。
 
   \item \med
     在 $H = L^2(\R)$ 上考察\textbf{位置算子} $(Q\psi)(x) = x\psi(x)$，其定义域为 $\mathcal{D}(Q) = \{\psi \in L^2(\R) \mid x\psi \in L^2(\R)\}$。

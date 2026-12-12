@@ -8,7 +8,7 @@
 >
 > - **探测与投影**：固定范畴 $\mathcal{C}$ 中的一个对象 $S$，协变态射函子 $\mathcal{C}(S,-) : \mathcal{C} \to \mathbf{Set}$ 仿佛把 $S$ 当作一根“探针”去探测任意对象 $X$ 内部有哪些形如 $S$ 的结构；逆变态射函子 $\mathcal{C}(-,S) : \mathcal{C}^{\mathrm{op}} \to \mathbf{Set}$ 则仿佛把 $S$ 当作一块“屏幕”，记录从 $X$ 投射到 $S$ 上的所有观测方式。
 > - **全景航拍**：不同的对象 $A$ 各自以 $H^A = \mathcal{C}(A,-)$ 的视角“观看”整个范畴，如同航拍飞机在不同坐标拍下的局部照片；所有视角拼在一起不仅彼此相容，而且完整决定了原范畴的一切信息。
-> - **单核结晶**：自然变换的约束极强。给定从态射函子 $\mathcal{C}(A,-)$ 到任意集合值函子 $F$ 的自然变换 $\alpha$，一旦你定下单个“晶核”——即恒等态射 $\id_A$ 在 $\alpha_A$ 下的像 $\alpha_A(\id_A) \in F(A)$——自然性便会沿着 $\mathcal{C}$ 中所有箭头向外“结晶蔓延”，唯一地决定 $\alpha$ 在每一个对象、每一个态射上的全部取值。
+> - **单核结晶**：自然变换的约束极强。给定从态射函子 $\mathcal{C}(A,-)$ 到任意集合值函子 $F$ 的自然变换 $\alpha$，一旦你定下单个“晶核”——即恒等态射 $\mathrm{id}_A$ 在 $\alpha_A$ 下的像 $\alpha_A(\mathrm{id}_A) \in F(A)$——自然性便会沿着 $\mathcal{C}$ 中所有箭头向外“结晶蔓延”，唯一地决定 $\alpha$ 在每一个对象、每一个态射上的全部取值。
 
 ## 4.1 可表函子与广义元素
 
@@ -33,7 +33,7 @@
 > $$
 >
 >     预层（逆变集合值函子）$X : \mathcal{C}^{\mathrm{op}} \to \mathbf{Set}$ 称为**可表的**，若存在对象 $A \in \mathcal{C}$ 及自然同构 $\alpha : H_A \cong X$。
-> 3. 两者可统一为**双变态射函子** $\Hom_{\mathcal{C}} : \mathcal{C}^{\mathrm{op}} \times \mathcal{C} \to \mathbf{Set}$，将 $(A, B)$ 映至 $\mathcal{C}(A, B)$，将态射对 $(f : A' \to A,\, g : B \to B')$ 映至前复合兼后复合映射 $p \mapsto g \circ p \circ f$。
+> 3. 两者可统一为**双变态射函子** $\operatorname{Hom}_{\mathcal{C}} : \mathcal{C}^{\mathrm{op}} \times \mathcal{C} \to \mathbf{Set}$，将 $(A, B)$ 映至 $\mathcal{C}(A, B)$，将态射对 $(f : A' \to A,\, g : B \to B')$ 映至前复合兼后复合映射 $p \mapsto g \circ p \circ f$。
 
 只有取值于 $\mathbf{Set}$ 的函子才能谈论“可表性”。直观上，协变可表函子刻画的是对象 $A$ 的**“映出（mapping out）”泛性质**（$A$ 如何看世界，常对应“自由构造”），而逆变可表函子刻画的是对象 $A$ 的**“映入（mapping in）”泛性质**（世界如何看 $A$，常对应“余自由”或“分类”构造）。
 
@@ -52,9 +52,9 @@
   
 | 范畴与函子 | 方差 | 表示对象 $A$ | 直觉与广义元素含义 |
 | --- | --- | --- | --- |
-| $\id_{\mathbf{Set}} : \mathbf{Set} \to \mathbf{Set}$ | 协 | $1 = \{*\}$ | 普通元素即形状为 $1$ 的态射 $1 \to X$ |
+| $\mathrm{id}_{\mathbf{Set}} : \mathbf{Set} \to \mathbf{Set}$ | 协 | $1 = \{*\}$ | 普通元素即形状为 $1$ 的态射 $1 \to X$ |
 | $U : \mathbf{Top} \to \mathbf{Set}$ | 协 | 单点空间 $1$ | 拓扑空间的点 $1 \to X$ |
-| $\operatorname{Loop} : \Top_* \to \mathbf{Set}$ | 协 | 基点圆周 $S^1$ | 基点闭路 $S^1 \to X$（同伦类表出 $\pi_1$） |
+| $\operatorname{Loop} : \mathbf{Top}_* \to \mathbf{Set}$ | 协 | 基点圆周 $S^1$ | 基点闭路 $S^1 \to X$（同伦类表出 $\pi_1$） |
 | $U : \mathbf{Grp} \to \mathbf{Set}$ | 协 | 整数加群 $\mathbb{Z}$ | 群同态 $\mathbb{Z} \to G$ 由 $1$ 的像唯一决定 |
 | $U_p : \mathbf{Grp} \to \mathbf{Set}$ | 协 | $\mathbb{Z}/p\mathbb{Z}$ | 群同态 $\mathbb{Z}/p\mathbb{Z} \to G$ 对应满足 $g^p = e$ 的元素 |
 | $U : \mathbf{CRing} \to \mathbf{Set}$ | 协 | $\mathbb{Z}[x]$ | 环同态 $\mathbb{Z}[x] \to R$ 由不定元 $x$ 的像决定 |
@@ -66,7 +66,7 @@
 | 幂集 $\mathcal{P} : \mathbf{Set}^{\mathrm{op}} \to \mathbf{Set}$ | 逆 | $\Omega = \{\top, \bot\}$ | 子集 $A' \subseteq A$ 对应特征函数 $\chi_{A'}$ |
 | 开/闭集 $\mathcal{O}, \mathcal{C}$ | 逆 | Sierpinski $S$ | 开集与闭集均由连续映射 $X \to S$ 分类 |
 | $\mathbf{Set}(- \times A, B)$ | 逆 | 函数空间 $B^A$ | 柯里化 $\mathbf{Set}(X\times A, B) \cong \mathbf{Set}(X, B^A)$ |
-| 对偶 $U(-)^* : \Vect_k^{\mathrm{op}} \to \mathbf{Set}$ | 逆 | 一维空间 $k$ | 对偶向量即线性泛函 $V \to k$ |
+| 对偶 $U(-)^* : \mathbf{Vect}_k^{\mathrm{op}} \to \mathbf{Set}$ | 逆 | 一维空间 $k$ | 对偶向量即线性泛函 $V \to k$ |
 | $H^n(-; A) : \mathbf{Htpy}_{\mathrm{CW}}^{\mathrm{op}} \to \mathbf{Set}$ | 逆 | $K(A, n)$ | 奇异上同调类对应到 $K(A,n)$ 的同伦类 |
 
 （注$^*$：表第 8 行为 $\mathbf{CRing} \to \mathbf{Set}$；若换作非交换环范畴 $\mathbf{Ring}$，表示对象须改为自由非交换商环 $\mathbb{Z}\langle x,y\rangle/(x^2+y^2-1)$。）
@@ -80,7 +80,7 @@
 > [!IMPORTANT] 命题 4.4（带左伴随的集合值函子皆可表）
 > 设 $\mathcal{A}$ 是局部小范畴，若函子 $G : \mathcal{A} \to \mathbf{Set}$ 存在左伴随 $F : \mathbf{Set} \to \mathcal{A}$，则 $G$ 可表，且由自由对象 $F(1)$ 表示，即 $G \cong H^{F(1)} = \mathcal{A}(F(1), -)$。
 
-**证明.** 对任意 $A \in \mathcal{A}$，结合 $\id_{\mathbf{Set}} \cong \mathbf{Set}(1, -)$ 与伴随关系的自然双射，有关于 $A$ 自然的双射链
+**证明.** 对任意 $A \in \mathcal{A}$，结合 $\mathrm{id}_{\mathbf{Set}} \cong \mathbf{Set}(1, -)$ 与伴随关系的自然双射，有关于 $A$ 自然的双射链
 
 $$
 G(A) \cong \mathbf{Set}(1, G(A)) \cong \mathcal{A}(F(1), A) = H^{F(1)}(A),
@@ -92,8 +92,8 @@ $$
 
 固定局部小范畴 $\mathcal{C}$、对象 $A \in \mathcal{C}$ 以及任意预层 $X \in [\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]$。从可表预层 $H_A = \mathcal{C}(-, A)$ 到 $X$ 究竟有多少个自然变换？换言之，预层范畴中的态射集 $[\mathcal{C}^{\mathrm{op}}, \mathbf{Set}](H_A, X)$ 是什么？为便于直观暖身，先看对偶的**协变情形** $[\mathcal{C}, \mathbf{Set}](H^A, F)$ 下的两个经典特例：
 
-- **序数范畴 $\omega = (0 \to 1 \to 2 \to \cdots)$**：函子 $F : \omega \to \mathbf{Set}$ 是一串集合与映射 $F_0 \xrightarrow{f_0} F_1 \xrightarrow{f_1} \cdots$。可表函子 $\omega(k, -)$ 在 $n < k$ 时取空集 $\emptyset$，在 $n \ge k$ 时取单点集 $\{*\}$。要给出自然变换 $\alpha : \omega(k, -) \Rightarrow F$，对 $n < k$ 只有唯一的空映射；对 $n \ge k$ 每个分量 $\alpha_n$ 只是挑出一个元素 $x_n \in F_n$，而自然性强制要求 $x_{n+1} = f_n(x_n)$。因此一旦任选 $x_k = \alpha_k(\id_k) \in F_k$，后续所有分量即被归纳唯一锁定！
-- **单对象群范畴 $BG$**：设 $G$ 为群，看作只有一个对象 $\bullet$ 的范畴 $BG$。协变函子 $X : BG \to \mathbf{Set}$ 即左 $G$-集合；唯一的可表函子 $BG(\bullet, -)$ 即 $G$ 通过左乘作用在自身上（左正则表示）。自然变换 $\phi : G \Rightarrow X$ 即 $G$-等变映射，满足 $\phi(g \cdot h) = g \cdot \phi(h)$。取 $h = e$（即 $\id_\bullet$），立即强制 $\phi(g) = g \cdot \phi(e)$；反之，任取 $x \in X$ 令 $\phi(g) = g \cdot x$ 必给出合法的 $G$-等变映射。故 $\Hom_{G\text{-}\mathbf{Set}}(G, X) \cong X$。
+- **序数范畴 $\omega = (0 \to 1 \to 2 \to \cdots)$**：函子 $F : \omega \to \mathbf{Set}$ 是一串集合与映射 $F_0 \xrightarrow{f_0} F_1 \xrightarrow{f_1} \cdots$。可表函子 $\omega(k, -)$ 在 $n < k$ 时取空集 $\emptyset$，在 $n \ge k$ 时取单点集 $\{*\}$。要给出自然变换 $\alpha : \omega(k, -) \Rightarrow F$，对 $n < k$ 只有唯一的空映射；对 $n \ge k$ 每个分量 $\alpha_n$ 只是挑出一个元素 $x_n \in F_n$，而自然性强制要求 $x_{n+1} = f_n(x_n)$。因此一旦任选 $x_k = \alpha_k(\mathrm{id}_k) \in F_k$，后续所有分量即被归纳唯一锁定！
+- **单对象群范畴 $BG$**：设 $G$ 为群，看作只有一个对象 $\bullet$ 的范畴 $BG$。协变函子 $X : BG \to \mathbf{Set}$ 即左 $G$-集合；唯一的可表函子 $BG(\bullet, -)$ 即 $G$ 通过左乘作用在自身上（左正则表示）。自然变换 $\phi : G \Rightarrow X$ 即 $G$-等变映射，满足 $\phi(g \cdot h) = g \cdot \phi(h)$。取 $h = e$（即 $\mathrm{id}_\bullet$），立即强制 $\phi(g) = g \cdot \phi(e)$；反之，任取 $x \in X$ 令 $\phi(g) = g \cdot x$ 必给出合法的 $G$-等变映射。故 $\operatorname{Hom}_{G\text{-}\mathbf{Set}}(G, X) \cong X$。
 
 还有一个绝妙的启发式检验可以帮助预判结论：给定输入 $(A, X)$，我们构造了集合 $[\mathcal{C}^{\mathrm{op}}, \mathbf{Set}](H_A, X)$；仅凭这一对输入，最朴素还能构造出什么集合？只有 $X(A)$！更深一层，若米田引理不成立，那么从任意预层 $X$ 出发定义新预层 $X'(A) = [\mathcal{C}^{\mathrm{op}}, \mathbf{Set}](H_A, X)$，我们就可能一路迭代出无穷多个彼此不同的预层 $X, X', X'', \dots$；而米田引理断言这一高塔在第一步就坍缩为 $X' \cong X$。
 
@@ -103,14 +103,14 @@ $$
 > 1. **逆变（预层）形式**：对任意对象 $A \in \mathcal{C}$ 与任意预层 $X : \mathcal{C}^{\mathrm{op}} \to \mathbf{Set}$，存在双射
 >
 > $$
-> \Phi_{A, X} : [\mathcal{C}^{\mathrm{op}}, \mathbf{Set}](H_A, X) \xrightarrow{\;\sim\;} X(A), \qquad \alpha \longmapsto \alpha_A(\id_A),
+> \Phi_{A, X} : [\mathcal{C}^{\mathrm{op}}, \mathbf{Set}](H_A, X) \xrightarrow{\;\sim\;} X(A), \qquad \alpha \longmapsto \alpha_A(\mathrm{id}_A),
 > $$
 >
 >     且该双射对 $A \in \mathcal{C}$ 与 $X \in [\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]$ **双边自然**。
 > 2. **协变形式（对偶）**：对任意对象 $A \in \mathcal{C}$ 与任意协变函子 $F : \mathcal{C} \to \mathbf{Set}$，存在双射
 >
 > $$
-> [\mathcal{C}, \mathbf{Set}](H^A, F) \xrightarrow{\;\sim\;} F(A), \qquad \alpha \longmapsto \alpha_A(\id_A),
+> [\mathcal{C}, \mathbf{Set}](H^A, F) \xrightarrow{\;\sim\;} F(A), \qquad \alpha \longmapsto \alpha_A(\mathrm{id}_A),
 > $$
 >
 >     且对 $A \in \mathcal{C}$ 与 $F \in [\mathcal{C}, \mathbf{Set}]$ 双边自然。
@@ -136,7 +136,7 @@ $$
 - 定义 $\Phi : [\mathcal{C}^{\mathrm{op}}, \mathbf{Set}](H_A, X) \to X(A)$ 为在恒等态射处求值：
     
 $$
-\Phi(\alpha) \coloneqq \alpha_A(\id_A) \in X(A).
+\Phi(\alpha) \coloneqq \alpha_A(\mathrm{id}_A) \in X(A).
 $$
 - 反向定义 $\Psi : X(A) \to [\mathcal{C}^{\mathrm{op}}, \mathbf{Set}](H_A, X)$：给定元素 $x \in X(A)$，我们需要构造自然变换 $\Psi(x) : H_A \Rightarrow X$。对任意对象 $B \in \mathcal{C}$ 及态射 $f \in H_A(B) = \mathcal{C}(B, A)$，由于 $Xf : X(A) \to X(B)$，唯一自然的选择是令
     
@@ -166,12 +166,12 @@ flowchart LR
 - 对任意 $x \in X(A)$，由函子保恒等态射立即得到
     
 $$
-(\Phi \circ \Psi)(x) = \Psi(x)_A(\id_A) = (X\id_A)(x) = \id_{X(A)}(x) = x.
+(\Phi \circ \Psi)(x) = \Psi(x)_A(\mathrm{id}_A) = (X\mathrm{id}_A)(x) = \mathrm{id}_{X(A)}(x) = x.
 $$
-- 对任意自然变换 $\alpha : H_A \Rightarrow X$，欲证 $\Psi(\Phi(\alpha)) = \alpha$，需对一切对象 $B \in \mathcal{C}$ 与一切态射 $f : B \to A$ 证明 $\Psi(\alpha_A(\id_A))_B(f) = \alpha_B(f)$，亦即证明**米田基本恒等式**：
+- 对任意自然变换 $\alpha : H_A \Rightarrow X$，欲证 $\Psi(\Phi(\alpha)) = \alpha$，需对一切对象 $B \in \mathcal{C}$ 与一切态射 $f : B \to A$ 证明 $\Psi(\alpha_A(\mathrm{id}_A))_B(f) = \alpha_B(f)$，亦即证明**米田基本恒等式**：
     
 $$
-(Xf)(\alpha_A(\id_A)) = \alpha_B(f).
+(Xf)(\alpha_A(\mathrm{id}_A)) = \alpha_B(f).
 $$
 
     考察 $\alpha$ 关于态射 $f : B \to A$ 的自然性方框：
@@ -188,7 +188,7 @@ flowchart LR
     n1_0 -->|"Xf"| n1_1
 ```
 
-    将左上角的恒等态射 $\id_A \in \mathcal{C}(A, A)$ 沿两条路径追踪到右下角：上右路径给出 $\alpha_B(\id_A \circ f) = \alpha_B(f)$，左下路径给出 $(Xf)(\alpha_A(\id_A))$。方框交换直接导出上述米田基本恒等式！由此 $\Psi \circ \Phi = \mathrm{id}$，双射性证毕。
+    将左上角的恒等态射 $\mathrm{id}_A \in \mathcal{C}(A, A)$ 沿两条路径追踪到右下角：上右路径给出 $\alpha_B(\mathrm{id}_A \circ f) = \alpha_B(f)$，左下路径给出 $(Xf)(\alpha_A(\mathrm{id}_A))$。方框交换直接导出上述米田基本恒等式！由此 $\Psi \circ \Phi = \mathrm{id}$，双射性证毕。
 
 **第四步：验证双边自然性。**
 利用两个省力引理：第一，要证明一族双射自然，只需证明其中单方向（此处取 $\Phi$）自然，其逆自动自然；第二，双变量变换的自然性等价于分别对每个固定变量自然。
@@ -210,10 +210,10 @@ flowchart LR
     对任意 $\alpha : H_A \Rightarrow X$，沿上右路径计算：
     
 $$
-\Phi_{B,X}(\alpha \circ H_h) = (\alpha \circ H_h)_B(\id_B) = \alpha_B\bigl((H_h)_B(\id_B)\bigr) = \alpha_B(h \circ \id_B) = \alpha_B(h).
+\Phi_{B,X}(\alpha \circ H_h) = (\alpha \circ H_h)_B(\mathrm{id}_B) = \alpha_B\bigl((H_h)_B(\mathrm{id}_B)\bigr) = \alpha_B(h \circ \mathrm{id}_B) = \alpha_B(h).
 $$
 
-    沿左下路径计算得 $(Xh)(\Phi_{A,X}(\alpha)) = (Xh)(\alpha_A(\id_A))$。由前述米田基本恒等式（将 $f$ 取作 $h$），两者相等！
+    沿左下路径计算得 $(Xh)(\Phi_{A,X}(\alpha)) = (Xh)(\alpha_A(\mathrm{id}_A))$。由前述米田基本恒等式（将 $f$ 取作 $h$），两者相等！
 2. **对 $X$ 的自然性**：固定 $A \in \mathcal{C}$，任取预层间自然变换 $\theta : X \Rightarrow X'$，需证下图交换：
     
 ```mermaid
@@ -231,7 +231,7 @@ flowchart LR
     对任意 $\alpha : H_A \Rightarrow X$，由自然变换的竖直复合定义，立即有
     
 $$
-\Phi_{A, X'}(\theta \circ \alpha) = (\theta \circ \alpha)_A(\id_A) = \theta_A\bigl(\alpha_A(\id_A)\bigr) = \theta_A\bigl(\Phi_{A,X}(\alpha)\bigr).
+\Phi_{A, X'}(\theta \circ \alpha) = (\theta \circ \alpha)_A(\mathrm{id}_A) = \theta_A\bigl(\alpha_A(\mathrm{id}_A)\bigr) = \theta_A\bigl(\Phi_{A,X}(\alpha)\bigr).
 $$
 
 两处自然性均已确立，米田引理证毕。 $\blacksquare$
@@ -265,14 +265,14 @@ $$
 **证明.** 在米田引理（定理 4.5）中取 $X = H_{A'}$，得到双射 $\Phi : [\mathcal{C}^{\mathrm{op}}, \mathbf{Set}](H_A, H_{A'}) \xrightarrow{\sim} H_{A'}(A) = \mathcal{C}(A, A')$。对任意 $f \in \mathcal{C}(A, A')$，计算
 
 $$
-\Phi(H_f) = (H_f)_A(\id_A) = f \circ \id_A = f.
+\Phi(H_f) = (H_f)_A(\mathrm{id}_A) = f \circ \mathrm{id}_A = f.
 $$
 
 可见映射 $f \mapsto H_f$ 正是双射 $\Phi$ 的逆映射 $\Psi$，故必为双射！ $\blacksquare$
 
 这一推论意味着：任何局部小范畴 $\mathcal{C}$ 都可以毫无信息损失地嵌入其预层范畴 $[\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]$，等价于由可表预层张成的满子范畴。其战略价值极高——即使 $\mathcal{C}$ 本身缺乏极限、余极限或指数对象，预层范畴 $[\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]$ 却拥有完备、余完备乃至 Topos 的绝佳性质（第 5、11 章）。
 
-先回顾一个简短的通用引理：若 $J : \mathcal{A} \to \mathcal{B}$ 是满忠实函子，则 $f : A \to A'$ 是 $\mathcal{A}$ 中的同构当且仅当 $J(f)$ 是 $\mathcal{B}$ 中的同构，且 $J$ 诱导同构集之间的双射 $\operatorname{Iso}_{\mathcal{A}}(A, A') \cong \operatorname{Iso}_{\mathcal{B}}(J(A), J(A'))$（满性提供候选逆 $h : A' \to A$ 满足 $J(h) = J(f)^{-1}$，忠实性由 $J(h \circ f) = \id_{J(A)} = J(\id_A)$ 推出 $h \circ f = \id_A$，同理 $f \circ h = \id_{A'}$）。由此立即获得著名的**米田视角（Yoneda perspective）**：
+先回顾一个简短的通用引理：若 $J : \mathcal{A} \to \mathcal{B}$ 是满忠实函子，则 $f : A \to A'$ 是 $\mathcal{A}$ 中的同构当且仅当 $J(f)$ 是 $\mathcal{B}$ 中的同构，且 $J$ 诱导同构集之间的双射 $\operatorname{Iso}_{\mathcal{A}}(A, A') \cong \operatorname{Iso}_{\mathcal{B}}(J(A), J(A'))$（满性提供候选逆 $h : A' \to A$ 满足 $J(h) = J(f)^{-1}$，忠实性由 $J(h \circ f) = \mathrm{id}_{J(A)} = J(\mathrm{id}_A)$ 推出 $h \circ f = \mathrm{id}_A$，同理 $f \circ h = \mathrm{id}_{A'}$）。由此立即获得著名的**米田视角（Yoneda perspective）**：
 
 > [!IMPORTANT] 推论 4.9（同构的对象即不可分辨的对象）
 > 设 $\mathcal{C}$ 为局部小范畴，$A, A' \in \operatorname{Ob}(\mathcal{C})$。则下列三条件等价：
@@ -283,19 +283,19 @@ $$
 >
 > 特别地，若 $A$ 与 $A'$ 表示同一个集合值函子 $F$（分别带有表示 $\alpha : H_A \cong F$ 与 $\beta : H_{A'} \cong F$），则存在**唯一**同构 $f : A \cong A'$ 使 $\beta \circ H_f = \alpha$ 交换。
 
-**证明.** 前一半直接由 推论 4.8 与满忠实函子反映同构的性质给出（亦可直接用 $\alpha_A(\id_A) : A \to A'$ 与 $\alpha^{-1}_{A'}(\id_{A'}) : A' \to A$ 显式验证互逆）。对于后一半，自然同构 $\beta^{-1} \circ \alpha : H_A \cong H_{A'}$ 通过满忠实的 $\mathbf{y}$ 唯一对应于同构 $f : A \cong A'$ 使 $H_f = \beta^{-1} \circ \alpha$，即 $\beta \circ H_f = \alpha$。 $\blacksquare$
+**证明.** 前一半直接由 推论 4.8 与满忠实函子反映同构的性质给出（亦可直接用 $\alpha_A(\mathrm{id}_A) : A \to A'$ 与 $\alpha^{-1}_{A'}(\mathrm{id}_{A'}) : A' \to A$ 显式验证互逆）。对于后一半，自然同构 $\beta^{-1} \circ \alpha : H_A \cong H_{A'}$ 通过满忠实的 $\mathbf{y}$ 唯一对应于同构 $f : A \cong A'$ 使 $H_f = \beta^{-1} \circ \alpha$，即 $\beta \circ H_f = \alpha$。 $\blacksquare$
 
 在哲学中，“不可分辨者同一律（identity of indiscernibles）”只能是一条悬而未决的公设；而在范畴论中，它是一条被严格证明的**定理**——一个对象在同构意义下完全由它与范畴中一切对象的交互网络所决定！由此也更能看清集合范畴的特殊性：在一般范畴里你必须收集*所有形状*的广义元素才能认出对象（例如在 $\mathbf{Grp}$ 中，知道 $H_A(1)$ 毫无用处，知道 $H_A(\mathbb{Z})$ 只知群的阶，知道 $H_A(\mathbb{Z}/p\mathbb{Z})$ 只知素数阶元个数）；唯独在 $\mathbf{Set}$ 中，单凭形状 $1$ 的广义元素 $H_A(1) \cong A$ 就足以唯一确定对象，这正是集合论“集合只由其元素决定”的范畴化身。
 
 #### 例 4.10（张量积交换律的纯米田证明）
 
-对任意域 $k$ 上的向量空间 $V, W$，证明 $V \otimes_k W \cong W \otimes_k V$ 无需选取基，也无需展开繁琐商空间定义！只需利用可表性与交换坐标双射 $\hat{f}(w, v) = f(v, w)$，立得关于 $U \in \Vect_k$ 的自然同构链：
+对任意域 $k$ 上的向量空间 $V, W$，证明 $V \otimes_k W \cong W \otimes_k V$ 无需选取基，也无需展开繁琐商空间定义！只需利用可表性与交换坐标双射 $\hat{f}(w, v) = f(v, w)$，立得关于 $U \in \mathbf{Vect}_k$ 的自然同构链：
 
 $$
-\Vect_k(V \otimes_k W, U) \cong \operatorname{Bilin}(V, W; U) \cong \operatorname{Bilin}(W, V; U) \cong \Vect_k(W \otimes_k V, U).
+\mathbf{Vect}_k(V \otimes_k W, U) \cong \operatorname{Bilin}(V, W; U) \cong \operatorname{Bilin}(W, V; U) \cong \mathbf{Vect}_k(W \otimes_k V, U).
 $$
 
-由 推论 4.9，表示对象必同构：$V \otimes_k W \cong W \otimes_k V$。更妙的是，沿着这条同构链追踪 $\id_{V\otimes_k W}$（米田引理的显式公式！）：它先映至泛双线性映射 $\otimes : V\times W \to V\otimes_k W$，再复合换位 $(w,v) \mapsto (v,w)$，最后经 $W\otimes_k V$ 的泛性质唯一诱导线性同构 $\phi : W\otimes_k V \to V\otimes_k W$，使下图交换：
+由 推论 4.9，表示对象必同构：$V \otimes_k W \cong W \otimes_k V$。更妙的是，沿着这条同构链追踪 $\mathrm{id}_{V\otimes_k W}$（米田引理的显式公式！）：它先映至泛双线性映射 $\otimes : V\times W \to V\otimes_k W$，再复合换位 $(w,v) \mapsto (v,w)$，最后经 $W\otimes_k V$ 的泛性质唯一诱导线性同构 $\phi : W\otimes_k V \to V\otimes_k W$，使下图交换：
 
 ```mermaid
 flowchart LR
@@ -316,17 +316,17 @@ flowchart LR
 1. **群论 Cayley 定理**：把群 $G$ 视作单对象范畴 $BG$。逆变可表函子 $H_\bullet : (BG)^{\mathrm{op}} \to \mathbf{Set}$ 即带右乘作用的右 $G$-集合 $G$。由米田嵌入（推论 4.8），有群同构
     
 $$
-G = BG(\bullet, \bullet) \xrightarrow{\;\sim\;} \End_{\text{右}G\text{-}\mathbf{Set}}(G), \qquad g \longmapsto (h \mapsto g \cdot h).
+G = BG(\bullet, \bullet) \xrightarrow{\;\sim\;} \operatorname{End}_{\text{右}G\text{-}\mathbf{Set}}(G), \qquad g \longmapsto (h \mapsto g \cdot h).
 $$
 
     特别地，右 $G$-集合 $G$ 的任何 $G$-等变自映射必由左乘某个 $g \in G$ 给出，从而必为双射（置换）！再经忠实的遗忘函子映入对称群 $\operatorname{Sym}(G)$，即得经典 Cayley 定理：任意群同构于某个置换群的子群。
-2. **线性代数行变换定理**：考虑矩阵范畴 $\Mat_R$（对象为正整数 $n$，态射 $m \to n$ 为 $R$ 上 $n\times m$ 矩阵，复合即矩阵乘法）。可表预层 $\Mat_R(-, n)$ 给出所有 $n$ 行矩阵构成的族。任一初等行变换（例如“把第 2 行的 $2$ 倍加到第 1 行”）与右乘任意矩阵可交换，故构成自然自同态 $\phi : \Mat_R(-, n) \Rightarrow \Mat_R(-, n)$。由米田嵌入，$\phi$ 必然等价于左乘某个 $n\times n$ 矩阵 $E$；且由米田公式，这个矩阵正是 $\phi_n(I_n)$——把该行变换施加于单位矩阵 $I_n$ 所得的初等矩阵！例如对 $2\times 3$ 矩阵：
+2. **线性代数行变换定理**：考虑矩阵范畴 $\mathbf{Mat}_R$（对象为正整数 $n$，态射 $m \to n$ 为 $R$ 上 $n\times m$ 矩阵，复合即矩阵乘法）。可表预层 $\mathbf{Mat}_R(-, n)$ 给出所有 $n$ 行矩阵构成的族。任一初等行变换（例如“把第 2 行的 $2$ 倍加到第 1 行”）与右乘任意矩阵可交换，故构成自然自同态 $\phi : \mathbf{Mat}_R(-, n) \Rightarrow \mathbf{Mat}_R(-, n)$。由米田嵌入，$\phi$ 必然等价于左乘某个 $n\times n$ 矩阵 $E$；且由米田公式，这个矩阵正是 $\phi_n(I_n)$——把该行变换施加于单位矩阵 $I_n$ 所得的初等矩阵！例如对 $2\times 3$ 矩阵：
     
 $$
-\begin{aligned}
+\begin{gathered}
 \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} \longmapsto \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}, \\
       \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix} \begin{pmatrix} a & b & c \\ d & e & f \end{pmatrix} = \begin{pmatrix} a+2d & b+2e & c+2f \\ d & e & f \end{pmatrix}.
-\end{aligned}
+\end{gathered}
 $$
 
 #### 例 4.12（预序与有向多重图中的米田引理）
@@ -364,7 +364,7 @@ $$
 
 #### 例 4.14（经典泛元素一览）
 
-- 遗忘函子 $U : \mathbf{Grp} \to \mathbf{Set}$ 由 $\mathbb{Z}$ 表示，泛元素为生成元 $1 \in \mathbb{Z}$（对任意 $g \in G$ 有唯一群同态 $\phi : \mathbb{Z} \to G$ 使 $\phi(1) = g$）。另一生成元 $-1 \in \mathbb{Z}$ 同样是泛元素，且由 推论 4.8 知 $H^{\mathbb{Z}} \cong U$ 的自然同构恰有 $|\Aut_{\mathbf{Grp}}(\mathbb{Z})| = 2$ 个，即对应 $\pm 1$。
+- 遗忘函子 $U : \mathbf{Grp} \to \mathbf{Set}$ 由 $\mathbb{Z}$ 表示，泛元素为生成元 $1 \in \mathbb{Z}$（对任意 $g \in G$ 有唯一群同态 $\phi : \mathbb{Z} \to G$ 使 $\phi(1) = g$）。另一生成元 $-1 \in \mathbb{Z}$ 同样是泛元素，且由 推论 4.8 知 $H^{\mathbb{Z}} \cong U$ 的自然同构恰有 $|\operatorname{Aut}_{\mathbf{Grp}}(\mathbb{Z})| = 2$ 个，即对应 $\pm 1$。
 - 遗忘函子 $U : \mathbf{Ring} \to \mathbf{Set}$ 的泛元素是不定元 $x \in \mathbb{Z}[x]$；幂集函子 $\mathcal{P} : \mathbf{Set}^{\mathrm{op}} \to \mathbf{Set}$ 的泛元素是子集 $\{\top\} \in \mathcal{P}(\Omega)$（注意不是元素 $\top \in \Omega$，而是子集分类子 $\{\top\} \subseteq \Omega$！）。
 - 双线性函子 $\operatorname{Bilin}(V, W; -)$ 的泛元素正是泛双线性映射 $\otimes : V\times W \to V \otimes_k W$；拓扑积预层 $\mathbf{Top}(-, X) \times \mathbf{Top}(-, Y)$ 的泛元素正是双投影对 $(p_1 : X\times Y \to X,\; p_2 : X\times Y \to Y)$。
 - **$G$-扭子（$G$-torsor）与仿射空间**：左 $G$-集合 $E : BG \to \mathbf{Set}$ 可表当且仅当它是自由且传递的非空 $G$-集合，即“忘记了单位元的群”。例如 $n$ 维实仿射空间 $\mathbb{A}^n$ 是加法群 $\mathbb{R}^n$ 的扭子；任选一个原点 $o \in \mathbb{A}^n$ 作为泛元素，就建立了同构 $\mathbb{R}^n \cong \mathbb{A}^n$（坐标化）。
@@ -517,7 +517,7 @@ const result = lowerYonedaArray(
     (a) 证明：若协变函子 $F : \mathcal{C} \to \mathbf{Set}$ 可表，则 $F$ 保持单态射（将 $\mathcal{C}$ 中任意单态射映为单射）。利用逆否命题，给出一个你熟悉的非可表协变集合值函子（如 $\pi_0 : \mathbf{Top} \to \mathbf{Set}$）并严格证明其不可表。
     (b) 利用米田引理，分类并显式写出逆变幂集函子 $\mathcal{P} : \mathbf{Set}^{\mathrm{op}} \to \mathbf{Set}$ 的全部自然自同态 $\mathcal{P} \Rightarrow \mathcal{P}$。（提示：共有 $|\mathcal{P}(\Omega)| = 4$ 个，其中一个即“取补集”。）
 4. **4.4** **[进阶]**
-    仿照 例 4.10 的纯米田手法（不选取基），仅利用张量积的泛性质 $\Vect_k(V\otimes_k W, U) \cong \operatorname{Bilin}(V, W; U)$ 与 推论 4.9，证明对任意 $k$-向量空间 $U, V, W$ 均有自然同构：
+    仿照 例 4.10 的纯米田手法（不选取基），仅利用张量积的泛性质 $\mathbf{Vect}_k(V\otimes_k W, U) \cong \operatorname{Bilin}(V, W; U)$ 与 推论 4.9，证明对任意 $k$-向量空间 $U, V, W$ 均有自然同构：
     (a) $k \otimes_k V \cong V$； (b) $U \otimes_k (V \otimes_k W) \cong (U \otimes_k V) \otimes_k W$。
 5. **4.5** **[挑战]**
     设 $\mathcal{B}, \mathcal{C}, \mathcal{D}$ 为范畴，$J : \mathcal{C} \to \mathcal{D}$ 为函子，考察后复合函子 $J \circ - : [\mathcal{B}, \mathcal{C}] \to [\mathcal{B}, \mathcal{D}]$。

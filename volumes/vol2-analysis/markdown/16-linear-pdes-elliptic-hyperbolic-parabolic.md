@@ -9,7 +9,7 @@
 
 ## 16.1 二阶椭圆方程：Lax–Milgram、正则性提升与 De Giorgi–Nash–Moser
 
-### 16.4.1 一致椭圆弱形式、Lax–Milgram 与 Fredholm 择一性
+### 16.1.1 一致椭圆弱形式、Lax–Milgram 与 Fredholm 择一性
 
 设 $\Omega \subset \mathbb{R}^n$ 为有界开集，考察散度型二阶线性偏微分算子
 
@@ -27,9 +27,8 @@ $$
 对 $f \in L^2(\Omega)$（或更一般 $f \in H^{-1}(\Omega) = (H_0^1(\Omega))^*$），将 $Lu = f$ 与检验函数 $v \in H_0^1(\Omega)$ 形式分部积分，定义关联双线性型
 
 $$
-
-  B[u, v] \coloneqq \int_\Omega \left(\sum_{i,j=1}^{n} a_{ij}\,\partial_j u\,\partial_i v
-  + \sum_{i=1}^{n} b_i\,(\partial_i u)\,v + c u v\right)\mathrm{d} x.
+B[u, v] \coloneqq \int_\Omega \left(\sum_{i,j=1}^{n} a_{ij}\,\partial_j u\,\partial_i v
+  + \sum_{i=1}^{n} b_i\,(\partial_i u)\,v + c u v\right)\mathrm{d} x. \tag{16.1}
 $$
 
 称 $u \in H_0^1(\Omega)$ 为齐次 Dirichlet 问题 $Lu = f,\; u|_{\partial\Omega} = 0$ 的**弱解**，若对一切 $v \in H_0^1(\Omega)$ 均有 $B[u, v] = \langle f, v \rangle$。因为一阶漂移项 $b \cdot \nabla u$ 破坏了 $B$ 的对称性，第 15 章凸能量极小化与第 12 章对称 Riesz 表示不再直接适用，此时需要借助 **Lax–Milgram 定理**。
@@ -61,7 +60,7 @@ $$
   **第二步：满射性与范数界。** 任取 $v \in (\operatorname{im} A)^\perp$，则 $\alpha\|v\|^2 \le B[v, v] = \langle Av, v \rangle_H = 0$，迫使 $v = 0$。因 $\operatorname{im}(A)$ 闭，正交分解给出 $\operatorname{im}(A) = \bigl((\operatorname{im} A)^\perp\bigr)^\perp = H$。故 $A$ 是双射，唯一解 $u = A^{-1}w$ 满足 $\|u\| \le \alpha^{-1}\|Au\| = \alpha^{-1}\|F\|_{H^*}$。 $\blacksquare$
 
 > [!IMPORTANT] 推论 16.2（一致椭圆弱解存在唯一性与 Fredholm 择一性）
-> 对式 (第 16.1.1 节) 所示一致椭圆双线性型 $B$ 于 $H_0^1(\Omega)$：
+> 对式 (16.1) 所示一致椭圆双线性型 $B$ 于 $H_0^1(\Omega)$：
 >
 > 1. **Gå rding 能量不等式**：取平移常数 $\gamma_0 \coloneqq \frac{1}{2\theta}\|b\|_{L^\infty}^2 + \max\bigl(0, -\inf_\Omega c\bigr)$，则对一切 $u \in H_0^1(\Omega)$ 均有
 >
@@ -81,7 +80,7 @@ $$
 
 移项即得 (1)。顺带一提，当 $L = -\Delta$ 且 $\partial\Omega$ 光滑时，逆算子 $(-\Delta)^{-1}$ 可由第 9 章基本解 $\Phi(x-y)$ 减去调和边界校正项 $\phi^x(y)$ 合成的 **Green 函数** $G(x, y) = \Phi(x - y) - \phi^x(y)$ 显式表示为 $u(x) = \int_\Omega G(x, y)f(y)\,\mathrm{d} y$。
 
-### 16.4.2 内部 $H^2$ 差分商正则性、Schauder 估计与 De Giorgi–Nash–Moser
+### 16.1.2 内部 $H^2$ 差分商正则性、Schauder 估计与 De Giorgi–Nash–Moser
 
 Lax–Milgram 交付的弱解起初仅属 $H^1(\Omega)$——二阶弱导数是否存在尚属未知。若系数与右端光滑，弱解是否自动具有更高的正则性？在全空间上，对 $-\Delta u = f$ 形式分部积分两次立得 $\|D^2 u\|_{L^2}^2 = \|\Delta u\|_{L^2}^2 = \|f\|_{L^2}^2$；对仅具一阶弱导数的弱解，不能直接对 $u$ 求二阶导，而须借助 **Nirenberg 差分商方法**加以推导。
 
@@ -97,8 +96,7 @@ Lax–Milgram 交付的弱解起初仅属 $H^1(\Omega)$——二阶弱导数是�
 **证明.** 先将低阶项移到右端，记 $\tilde{f} \coloneqq f - b\cdot\nabla u - c u \in L^2(\Omega)$，则弱方程化为
   
 $$
-
-    \sum_{i,j=1}^{n} \int_\Omega a_{ij}\,\partial_j u\,\partial_i v\,\mathrm{d} x = \int_\Omega \tilde{f}\,v\,\mathrm{d} x, \qquad \forall v \in H_0^1(\Omega).
+\sum_{i,j=1}^{n} \int_\Omega a_{ij}\,\partial_j u\,\partial_i v\,\mathrm{d} x = \int_\Omega \tilde{f}\,v\,\mathrm{d} x, \qquad \forall v \in H_0^1(\Omega). \tag{16.2}
 $$
 
   取中间开集 $V \subset\subset W_1 \subset\subset W \subset\subset \Omega$ 及光滑截断函数 $\zeta \in C_c^\infty(W_1)$ 满足 $0 \le \zeta \le 1$ 且 $\zeta \equiv 1$ 于 $V$。对充分小 $|h| < \frac{1}{2}\operatorname{dist}(W_1, \partial W)$，构造合法检验函数（注意到差分商保持 $H_0^1$）：
@@ -107,7 +105,7 @@ $$
 v \coloneqq -D_k^{-h}\bigl(\zeta^2 D_k^h u\bigr) \in H_0^1(W) \subset H_0^1(\Omega).
 $$
 
-  将其代入 (定理 16.3)，对左端施以离散分部积分（将 $-D_k^{-h}$ 移至 $a_{ij}\partial_j u$ 上变为 $D_k^h$）并展开离散乘积法则 $D_k^h(a_{ij}\partial_j u) = a_{ij}^h\,\partial_j(D_k^h u) + (D_k^h a_{ij})\,\partial_j u$（其中 $a_{ij}^h(x) \coloneqq a_{ij}(x + h e_k)$）：
+  将其代入 (16.2)，对左端施以离散分部积分（将 $-D_k^{-h}$ 移至 $a_{ij}\partial_j u$ 上变为 $D_k^h$）并展开离散乘积法则 $D_k^h(a_{ij}\partial_j u) = a_{ij}^h\,\partial_j(D_k^h u) + (D_k^h a_{ij})\,\partial_j u$（其中 $a_{ij}^h(x) \coloneqq a_{ij}(x + h e_k)$）：
   
 $$
 \begin{aligned}
@@ -147,7 +145,7 @@ $$
 \frac{\theta}{2} \int_V |\nabla D_k^h u|^2\,\mathrm{d} x \le C\bigl(\|f\|_{L^2(\Omega)}^2 + \|u\|_{H^1(W)}^2\bigr).
 $$
 
-  由差分商的 $H^1$ 刻画，令 $h \to 0$ 立知 $\partial_k(\nabla u) \in L^2(V)$（$\forall k = 1, \dots, n$），即 $u \in H^2(V)$。最后再以一次 Caccioppoli 估计（在 (定理 16.3) 中取 $v = \tilde{\zeta}^2 u$）将右端 $\|u\|_{H^1(W)}$ 进一步压低为 $\|f\|_{L^2(\Omega)} + \|u\|_{L^2(\Omega)}$ 即完证。 $\blacksquare$
+  由差分商的 $H^1$ 刻画，令 $h \to 0$ 立知 $\partial_k(\nabla u) \in L^2(V)$（$\forall k = 1, \dots, n$），即 $u \in H^2(V)$。最后再以一次 Caccioppoli 估计（在 (16.2) 中取 $v = \tilde{\zeta}^2 u$）将右端 $\|u\|_{H^1(W)}$ 进一步压低为 $\|f\|_{L^2(\Omega)} + \|u\|_{L^2(\Omega)}$ 即完证。 $\blacksquare$
 
 反复对微分后的方程迭代定理 16.3（正则性自举，bootstrapping），配以第 15 章 Morrey 嵌入，立得：**若 $a_{ij}, b_i, c, f \in C^\infty(\Omega)$，则一切弱解均属 $C^\infty(\Omega)$。** 若要在古典 $C^k$ 范畴中获精确阶跃，则须进入 Hölder 空间（注意 $f \in C^0$ 并**不能**保证 $-\Delta u = f$ 的解属 $C^2$）：
 
@@ -169,11 +167,10 @@ $$
 考察 $\mathbb{R}^n \times (0, \infty)$ 上波速为 $c > 0$ 的线性波动方程初值问题
 
 $$
-
-  u_{tt} - c^2 \Delta u = f, \qquad u(x, 0) = g(x),\quad u_t(x, 0) = h(x).
+u_{tt} - c^2 \Delta u = f, \qquad u(x, 0) = g(x),\quad u_t(x, 0) = h(x). \tag{16.3}
 $$
 
-### 16.4.3 双曲能量守恒与有限传播速度
+### 16.2.1 双曲能量守恒与有限传播速度
 
 定义时刻 $t$ 的总机械能（动能 $+$ 弹性势能）：
 
@@ -226,37 +223,34 @@ $$
 
 由此立知：紧支初值的扰动在时刻 $t$ 不可能传播到距初始支集超过 $ct$ 的区域外，且解在 $(x_0, t_0)$ 处的值仅取决于球 $B_{ct_0}(x_0)$ 内的初值数据；同时无须无穷远衰减假设即可由线性叠加导出解的唯一性。
 
-### 16.4.4 d'Alembert、Kirchhoff 公式与奇偶维 Huygens 原理
+### 16.2.2 d'Alembert、Kirchhoff 公式与奇偶维 Huygens 原理
 
 在 $n = 1$ 维中，算子直接沿两条特征线 $x \pm ct = \text{const}$ 因子分解为 $(\partial_t - c\partial_x)(\partial_t + c\partial_x)u = 0$，逐次积分立得 **d'Alembert 公式**：
 
 $$
-
-  u(x, t) = \frac{1}{2}\bigl(g(x + ct) + g(x - ct)\bigr) + \frac{1}{2c}\int_{x - ct}^{x + ct} h(y)\,\mathrm{d} y.
+u(x, t) = \frac{1}{2}\bigl(g(x + ct) + g(x - ct)\bigr) + \frac{1}{2c}\int_{x - ct}^{x + ct} h(y)\,\mathrm{d} y. \tag{16.4}
 $$
 
-在 $n = 3$ 维中，对任意固定中心 $x \in \mathbb{R}^3$ 引入球面平均值 $M_u(x, r, t) \coloneqq \overline{\int}_{\partial B_r(x)} u(y, t)\,\mathrm{d} S(y)$。由球坐标径向 Laplacian $\Delta_r = \partial_r^2 + \frac{2}{r}\partial_r$，直接计算得 **Euler–Poisson–Darboux 方程** $\partial_t^2(r M_u) = c^2 \partial_r^2(r M_u)$。把 $r M_u$ 奇延拓至 $r < 0$ 并调用一维 d'Alembert 公式 (第 16.2.2 节)，令 $r \to 0^+$ 立刻导出三维 **Kirchhoff 球面平均公式**：
+在 $n = 3$ 维中，对任意固定中心 $x \in \mathbb{R}^3$ 引入球面平均值 $M_u(x, r, t) \coloneqq \overline{\int}_{\partial B_r(x)} u(y, t)\,\mathrm{d} S(y)$。由球坐标径向 Laplacian $\Delta_r = \partial_r^2 + \frac{2}{r}\partial_r$，直接计算得 **Euler–Poisson–Darboux 方程** $\partial_t^2(r M_u) = c^2 \partial_r^2(r M_u)$。把 $r M_u$ 奇延拓至 $r < 0$ 并调用一维 d'Alembert 公式 (16.4)，令 $r \to 0^+$ 立刻导出三维 **Kirchhoff 球面平均公式**：
 
 $$
-
-  u(x, t) = \partial_t\!\left(t \overline{\int}_{\partial B_{ct}(x)} g(y)\,\mathrm{d} S(y)\right)
-  + t \overline{\int}_{\partial B_{ct}(x)} h(y)\,\mathrm{d} S(y).
+u(x, t) = \partial_t\!\left(t \overline{\int}_{\partial B_{ct}(x)} g(y)\,\mathrm{d} S(y)\right)
+  + t \overline{\int}_{\partial B_{ct}(x)} h(y)\,\mathrm{d} S(y). \tag{16.5}
 $$
 
-对比三维公式 (第 16.2.2 节) 与二维（由三维通过 Hadamard 降维法导出，见习题 16.3），可观察到奇偶维数之间的显著差异——**强 Huygens 原理**：
+对比三维公式 (16.5) 与二维（由三维通过 Hadamard 降维法导出，见习题 16.3），可观察到奇偶维数之间的显著差异——**强 Huygens 原理**：
 
-- **三维（及一切奇数维 $n \ge 3$）**：式 (第 16.2.2 节) 仅在**空心球面** $\partial B_{ct}(x)$ 上积分，因此声波与光脉冲既有清晰的前沿又有清晰的后沿，波前掠过后即恢复静止。
+- **三维（及一切奇数维 $n \ge 3$）**：式 (16.5) 仅在**空心球面** $\partial B_{ct}(x)$ 上积分，因此声波与光脉冲既有清晰的前沿又有清晰的后沿，波前掠过后即恢复静止。
 - **二维（及一切偶数维）**：将 $x_3$ 方向无关的二维初值代入三维球面平均并投影到圆盘，得到在**实心圆盘** $B_{ct}(x)$ 上带奇异权 $(c^2 t^2 - |y - x|^2)^{-1/2}$ 的 Poisson 积分，因此扰动前锋掠过处仍持续存在衰减余波。
 
 ## 16.3 抛物热传导方程、极值原理与 Hille–Yosida 半群
 
-### 16.4.5 Fourier 变换导出热核、瞬时平滑与逆时间病态性
+### 16.3.1 Fourier 变换导出热核、瞬时平滑与逆时间病态性
 
 考察 $\mathbb{R}^n \times (0, \infty)$ 上的热传导方程初值问题
 
 $$
-
-  u_t - \Delta u = 0, \qquad u(x, 0) = g(x).
+u_t - \Delta u = 0, \qquad u(x, 0) = g(x). \tag{16.6}
 $$
 
 按全卷统一的 Fourier 变换约定 $\widehat{f}(\xi) = \int_{\mathbb{R}^n} f(x) e^{-2\pi i x\cdot\xi}\,\mathrm{d} x$（见第 9 章），空间求导化为乘法 $\widehat{\Delta u}(\xi) = -4\pi^2|\xi|^2 \widehat{u}(\xi)$，从而热方程在频率空间蜕变为可逐点求解的常微分方程 $\partial_t\widehat{u}(t, \xi) = -4\pi^2|\xi|^2 \widehat{u}(t, \xi)$：
@@ -268,9 +262,8 @@ $$
 调用高斯函数的精确 Fourier 逆变换 $\int_{\mathbb{R}^n} e^{-\pi a|\xi|^2} e^{2\pi i x\cdot\xi}\,\mathrm{d}\xi = a^{-n/2} e^{-\pi|x|^2/a}$（取 $a = 4\pi t$），卷积定理立即交付热方程基本解——**热核（heat kernel）**：
 
 $$
-
-  u(x, t) = (K_t * g)(x) = \int_{\mathbb{R}^n} K_t(x - y)\,g(y)\,\mathrm{d} y, \qquad
-  K_t(x) \coloneqq \frac{1}{(4\pi t)^{n/2}}\,e^{-\frac{|x|^2}{4t}}.
+u(x, t) = (K_t * g)(x) = \int_{\mathbb{R}^n} K_t(x - y)\,g(y)\,\mathrm{d} y, \qquad
+  K_t(x) \coloneqq \frac{1}{(4\pi t)^{n/2}}\,e^{-\frac{|x|^2}{4t}}. \tag{16.7}
 $$
 
 热核 $K_t$ 同时满足总质量守恒 $\int_{\mathbb{R}^n} K_t(x)\,\mathrm{d} x = 1$、严格正性 $K_t > 0$ 与卷积半群律 $K_s * K_t = K_{s+t}$（对应第 19、21 章独立高斯增量方差可加性），由此直接看出热扩散的两项基本特征：
@@ -287,7 +280,7 @@ $$
 >
 >   即使 $T = 10^{-3}$、$k = 20$，截断误差也会被放大 $e^{1.6\pi^2} \approx 7.2 \times 10^6$ 倍；当 $k \to \infty$ 时连续依赖性完全丧失——这也是逆问题与图像去模糊需要 Tikhonov 正则化（卷六·第 9 章）的根本原因。
 
-### 16.4.6 抛物极值原理
+### 16.3.2 抛物极值原理
 
 设 $\Omega \subset \mathbb{R}^n$ 为有界开集，$T > 0$，记时空柱体 $U_T \coloneqq \Omega \times (0, T]$ 及其**抛物边界**（底面与侧面，不含顶盖）：
 
@@ -317,7 +310,7 @@ $$
 
   无论哪种情形均有 $\partial_t v_\varepsilon(x_0, t_0) - \Delta v_\varepsilon(x_0, t_0) \ge 0$，与先前严格小于 $0$ 矛盾。因此 $\max_{\overline{U}_T} v_\varepsilon = \max_{\Gamma_T} v_\varepsilon \le \max_{\Gamma_T} u$。于是对一切 $(x, t) \in \overline{U}_T$ 有 $u(x, t) \le \max_{\Gamma_T} u + \varepsilon T$，令 $\varepsilon \to 0^+$ 即得证。将结论同时应用于 $w = u_1 - u_2$ 与 $-w$ 立得唯一性与 $L^\infty$ 压缩稳定界。 $\blacksquare$
 
-### 16.4.7 Banach 空间 $C_0$-半群与 Hille–Yosida 生成元定理
+### 16.3.3 Banach 空间 $C_0$-半群与 Hille–Yosida 生成元定理
 
 如何将第 14 章有限维矩阵指数 $e^{tA}$ 统一推广至热方程、波方程乃至随机 Markov 过程等无穷维线性演化方程 $u'(t) = A u(t)$？由于微分算子 $A = \Delta$ 无界，算子指数无法按算子范数级数收敛（$t \mapsto e^{t\Delta}$ 并不*一致连续*），正确框架是**强连续单参数半群**：
 
@@ -508,7 +501,7 @@ $$
 \frac{1}{2}\int_{\mathbb{R}} u_t(x, t)^2\,\mathrm{d} x = \frac{c^2}{2}\int_{\mathbb{R}} u_x(x, t)^2\,\mathrm{d} x = \frac{1}{2}E(0).
 $$
 3. **16.3** **[进阶]**
-    （**Hadamard 降维法导出二维 Poisson 波动公式与余波尾迹**）把二维初值 $g(x_1, x_2), h(x_1, x_2)$ 视作与 $x_3$ 无关的三维函数代入 Kirchhoff 公式 (第 16.2.2 节)，将球面 $\partial B_{ct}(x_1, x_2, 0)$ 上下两半球投影至圆盘 $B_{ct}(x_1, x_2) \subset \mathbb{R}^2$，推导二维波动公式：
+    （**Hadamard 降维法导出二维 Poisson 波动公式与余波尾迹**）把二维初值 $g(x_1, x_2), h(x_1, x_2)$ 视作与 $x_3$ 无关的三维函数代入 Kirchhoff 公式 (16.5)，将球面 $\partial B_{ct}(x_1, x_2, 0)$ 上下两半球投影至圆盘 $B_{ct}(x_1, x_2) \subset \mathbb{R}^2$，推导二维波动公式：
     
 $$
 \begin{aligned}
@@ -519,7 +512,7 @@ $$
 
     并说明为何当 $g \equiv 0$、$h \ge 0$ 紧支非零时，对一切充分大 $t$ 恒有 $u(x, t) > 0$（强 Huygens 原理失效）。
 4. **16.4** **[进阶]**
-    （**热半群的 $L^p$–$L^q$ 扩散衰减与梯度平滑估计**）利用热核显式公式 (第 16.3.1 节) 与第 6 章 Young 卷积不等式，证明对一切 $1 \le p \le q \le \infty$ 与 $t > 0$，均有
+    （**热半群的 $L^p$–$L^q$ 扩散衰减与梯度平滑估计**）利用热核显式公式 (16.7) 与第 6 章 Young 卷积不等式，证明对一切 $1 \le p \le q \le \infty$ 与 $t > 0$，均有
     
 $$
 \begin{aligned}
