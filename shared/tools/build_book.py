@@ -2,7 +2,7 @@
 """build_book.py — 构建整本《超级数学》合订本（主书 + 配套习题全解）引擎。
 
 核心流程：
-  1. 扫描六卷注册表，自动识别已具备 latex/main.tex 的完稿分卷（智能增量检查或强制重编）。
+  1. 扫描六卷注册表，验证选定分卷及其构建入口（智能增量检查或强制重编）。
   2. 编译全书卷首：
      - 主书合订本：总封面（shared/latex/cover.tex）+ 总前言（shared/latex/preface.tex）；
      - 习题全解合订本：配套册总封面（shared/latex/cover_solutions.tex）；
@@ -166,7 +166,7 @@ def build_single_volume(
     soft_gate: bool,
 ) -> None:
     print(f"\n[BUILD] 正在构建分卷：{vol.num}《{vol.name}》({vol.key})")
-    ps_exe = shutil.which("powershell") or shutil.which("pwsh")
+    ps_exe = shutil.which("pwsh") or shutil.which("powershell")
     if os.name == "nt" and ps_exe and vol.build_ps1.exists():
         cmd = [
             ps_exe,
@@ -192,7 +192,7 @@ def build_single_volume(
         if not (vol.latex_dir / tex_file).exists():
             continue
         tex_input = rf"\def\catcompact{{{compact_flag}}}\input{{{tex_file}}}"
-        for _ in range(2):
+        for _ in range(3 if job == "main" else 2):
             run_cmd(
                 [
                     "xelatex",
@@ -399,45 +399,119 @@ def copy_links_with_offset(
                 if "#nameddest=" in file_ref and xr_main_names is not None:
                     dest_name = file_ref.split("#nameddest=", 1)[1]
                     info = xr_main_names.get(dest_name)
-                    if info is not None and 0 <= info.get("page", -1):
-                        mp = int(info["page"])
-                        raw_to = info.get("to")
-                        if xr_external_file is None:
-                            mh = (
-                                xr_main_heights[mp]
-                                if xr_main_heights and mp < len(xr_main_heights)
-                                else 841.89
-                            )
-                            pt = _dest_point_for_mupdf(pymupdf.LINK_NAMED, raw_to, mh)
-                            dst_page.insert_link(
-                                {
-                                    "kind": pymupdf.LINK_GOTO,
-                                    "from": rect,
-                                    "page": xr_main_offset + mp,
-                                    "to": pt,
-                                    "zoom": 0.0,
-                                }
-                            )
-                            internal_cnt += 1
+                    if info is None or info.get("page", -1) < 0:
+                        raise ValueError(f"主书缺少习题引用目标 {dest_name}")
+                    mp = int(info["page"])
+                    raw_to = info.get("to")
+                    if xr_external_file is None:
+                        mh = (
+                            xr_main_heights[mp]
+                            if xr_main_heights and mp < len(xr_main_heights)
+                            else 841.89
+                        )
+                        pt = _dest_point_for_mupdf(pymupdf.LINK_NAMED, raw_to, mh)
+                        dst_page.insert_link(
+                            {
+                                "kind": pymupdf.LINK_GOTO,
+                                "from": rect,
+                                "page": xr_main_offset + mp,
+                                "to": pt,
+                                "zoom": 0.0,
+                            }
+                        )
+                        internal_cnt += 1
+                    else:
+                        if raw_to is not None:
+                            x = float(raw_to[0] if isinstance(raw_to, (tuple, list)) else raw_to.x)
+                            y = float(raw_to[1] if isinstance(raw_to, (tuple, list)) else raw_to.y)
+                            pt = pymupdf.Point(x, y)
                         else:
-                            if raw_to is not None:
-                                x = float(raw_to[0] if isinstance(raw_to, (tuple, list)) else raw_to.x)
-                                y = float(raw_to[1] if isinstance(raw_to, (tuple, list)) else raw_to.y)
-                                pt = pymupdf.Point(x, y)
-                            else:
-                                pt = pymupdf.Point(0.0, 0.0)
-                            dst_page.insert_link(
-                                {
-                                    "kind": pymupdf.LINK_GOTOR,
-                                    "from": rect,
-                                    "file": xr_external_file,
-                                    "page": xr_main_offset + mp,
-                                    "to": pt,
-                                }
-                            )
-                            external_cnt += 1
+                            pt = pymupdf.Point(0.0, 0.0)
+                        dst_page.insert_link(
+                            {
+                                "kind": pymupdf.LINK_GOTOR,
+                                "from": rect,
+                                "file": xr_external_file,
+                                "page": xr_main_offset + mp,
+                                "to": pt,
+                            }
+                        )
+                        external_cnt += 1
 
     return internal_cnt, external_cnt
+
+
+def link_chapters(doc, volumes, solutions):
+    """Link volume-qualified chapter numbers, plus exercises in the combined edition."""
+    targets = {}
+    for bundle, base, source in volumes:
+        for label, info in source.resolve_names().items():
+            match = re.fullmatch(r"chapter\.(\d+)", label)
+            if not match:
+                continue
+            page = info["page"]
+            point = _dest_point_for_mupdf(pymupdf.LINK_NAMED, info.get("to"), source[page].rect.height)
+            targets[bundle.spec.num[1], int(match[1])] = (base + page, point)
+
+    # Extract actual glyph boxes, preserving an index into the whitespace-free line.
+    # Do not combine adjacent columns or infer unqualified chapter numbers.
+    pattern = re.compile(
+        r"卷([一二三四五六])·?(?:第|Ch\.)(\d{1,2}(?:[、,，—–-]\d{1,2})*)(?!\d)"
+    )
+    count = 0
+    last = solutions[0][1] if solutions else len(doc)
+    for page_no in range(1, last):
+        page = doc[page_no]
+        flags = pymupdf.TEXTFLAGS_RAWDICT & ~pymupdf.TEXT_PRESERVE_IMAGES
+        for block in page.get_text("rawdict", flags=flags)["blocks"]:
+            for line in block.get("lines", []):
+                glyphs = [c for s in line["spans"] for c in s["chars"] if not c["c"].isspace()]
+                text = "".join(c["c"] for c in glyphs)
+                if "卷" not in text:
+                    continue
+                for m in pattern.finditer(text):
+                    if "第" in m[0] and not text[m.end():].startswith(("章", "节", ".")):
+                        continue
+                    for number in re.finditer(r"\d+", m[2]):
+                        start = m.start(2) + number.start()
+                        stop = m.start(2) + number.end()
+                        dest = targets.get((m[1], int(number[0])))
+                        if not dest:
+                            continue  # A partial volume build may omit this target.
+                        if start == m.start(2):
+                            start = m.start()
+                        rect = pymupdf.Rect(glyphs[start]["bbox"])
+                        for c in glyphs[start+1:stop]:
+                            rect |= pymupdf.Rect(c["bbox"])
+                        page.insert_link({"kind": pymupdf.LINK_GOTO, "from": rect,
+                                          "page": dest[0], "to": dest[1]})
+                        count += 1
+    print(f"[LINK] 跨卷章号跳转 {count} 处")
+
+    # Only embed jumps to answers that actually reside in this very PDF.
+    answer_map = {b.spec.key: (base, source) for b, base, source in solutions}
+    linked = 0
+    for bundle, base, source in volumes:
+        if bundle.spec.key not in answer_map:
+            continue
+        offset, answer = answer_map[bundle.spec.key]
+        items = [x for x in source.get_toc(False) if x[1].strip() == "本章习题"]
+        keys = [x for x in answer.get_toc(False) if re.search(r"第\s*\d+\s*章", x[1])]
+        if len(items) != len(keys):
+            raise ValueError(f"{bundle.spec.name} 习题与全解书签数量不一致")
+        for chapter, (item, key) in enumerate(zip(items, keys), 1):
+            if int(re.search(r"第\s*(\d+)\s*章", key[1])[1]) != chapter:
+                raise ValueError(f"{bundle.spec.name} 解答目录章号错位")
+            page = doc[base + item[2] - 1]
+            boxes = page.search_for("本章习题")
+            if not boxes:
+                raise ValueError(f"{bundle.spec.name} 第 {chapter} 章找不到习题标题")
+            pt = _dest_point_for_mupdf(key[3]["kind"], key[3]["to"], answer[key[2]-1].rect.height)
+            page.insert_link({"kind": pymupdf.LINK_GOTO, "from": boxes[-1],
+                              "page": offset + key[2] - 1, "to": pt})
+            linked += 1
+    if linked:
+        print(f"[LINK] 习题标题直达各章全解 {linked} 处")
 
 
 def append_shifted_bookmarks(
@@ -655,6 +729,7 @@ def assemble_main_omnibus(
                 )
                 append_shifted_bookmarks(toc_out, sdoc, offset, base_level=2, promote_backmatter=False)
 
+        link_chapters(out_doc, opened_vols, opened_sols)
         out_doc.set_toc(toc_out, collapse=2)
         out_doc.set_metadata(
             {
@@ -827,7 +902,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--include-solutions",
         action="store_true",
-        help="将各卷《习题全解》直接合订进同一本《超级数学.pdf》（支持册内精确跳转）",
+        help="将各卷《习题全解》直接合订进《超级数学_含习题全解.pdf》（支持册内精确跳转）",
     )
     parser.add_argument(
         "--soft-gate",
@@ -879,7 +954,7 @@ def main(argv: list[str] | None = None) -> int:
         if v.main_tex.exists():
             ready_specs.append(v)
         else:
-            print(f"[SKIP] {v.num}《{v.name}》尚处于骨架阶段（缺少 latex/main.tex）")
+            raise FileNotFoundError(f"缺少分卷主稿：{v.main_tex}")
 
     if not ready_specs:
         print("[ERR] 未找到任何可构建的完稿分卷（缺少 latex/main.tex）。", file=sys.stderr)
@@ -905,11 +980,13 @@ def main(argv: list[str] | None = None) -> int:
             )
         sol_pdf = v.sol_pdf(args.single_column) if need_solutions else None
         if sol_pdf is not None and not sol_pdf.exists():
-            sol_pdf = None
+            raise FileNotFoundError(f"缺少配套习题全解：{sol_pdf}")
         bundles.append(VolumeBundle(spec=v, main_pdf=main_pdf, sol_pdf=sol_pdf))
 
     main_pdf_name = "超级数学_单栏精读版.pdf" if args.single_column else "超级数学.pdf"
     sol_pdf_name = "超级数学_习题全解_单栏精读版.pdf" if args.single_column else "超级数学_习题全解.pdf"
+    if args.include_solutions:
+        main_pdf_name = main_pdf_name.replace("超级数学", "超级数学_含习题全解")
     main_out = args.output_dir / main_pdf_name
     sol_out = args.output_dir / sol_pdf_name
 
