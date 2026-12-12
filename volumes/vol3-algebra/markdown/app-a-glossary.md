@@ -23,7 +23,7 @@
 | 轨道–稳定子与 Burnside 引理 | Orbit–Stabilizer / Burnside's Lemma | $\|Gx\| = [G : \operatorname{Stab} x]$；轨道数 $= \frac{1}{\|G\|}\sum_g \|X^g\|$ | `MulAction.orbit`、`MulAction.stabilizer`；项链计数 |
 | Sylow 定理 | Sylow Theorems | Sylow $p$-子群存在且共轭，$n_p \equiv 1 \pmod p$，$n_p \mid m$ | `Sylow p G`；$A_4$ 无 $6$ 阶子群 |
 | 合成列与可解群 | Composition Series / Solvable Group | Jordan–Hölder：合成因子计重数唯一；有限可解群的合成因子均为素数阶循环群 | SymPy `composition_series`；合成因子不决定群 |
-| 自由群与群展示 | Free Group / Presentation | $F(X)$ 是忘却函子的左伴随之值；$\langle S \mid R\rangle = F(S)/\langle\!\langle R\rangle\!\rangle$；自由群的子群自由 | `FreeGroup`、`PresentedGroup`；SymPy `free_group` |
+| 自由群与群展示 | Free Group / Presentation | $F(X)$ 是遗忘函子的左伴随之值；$\langle S \mid R\rangle = F(S)/\langle\!\langle R\rangle\!\rangle$；自由群的子群自由 | `FreeGroup`、`PresentedGroup`；SymPy `free_group` |
 | 拟等距与双曲群 | Quasi-isometry / Hyperbolic Group | Švarc–Milnor 引理；$\delta$-细三角形，Dehn 算法解字问题 | $\mathrm{SL}_2({\mathbb{Z}}) \cong {\mathbb{Z}}/4 *_{{\mathbb{Z}}/2} {\mathbb{Z}}/6$；乒乓引理给出自由子群 |
 | Maschke 定理与 Schur 引理 | Maschke's Theorem / Schur's Lemma | $\operatorname{char} k \nmid \|G\|$ 时完全可约；$k$ 代数闭时 $\operatorname{End}_G(V) = k$ | `Representation`、`MonoidAlgebra`；${\mathbb{F}}_p[{\mathbb{Z}}/p]$ 不可分解而非单 |
 | 特征标正交关系 | Orthogonality Relations | $\langle \chi_V, \chi_W\rangle = \dim\operatorname{Hom}_G(V, W)$；不可约表示个数等于共轭类数，$\sum (\dim V_i)^2 = \|G\|$ | $D_4$ 与 $Q_8$ 的特征标表相同 |
@@ -127,7 +127,7 @@
 | Cartan 矩阵与 Dynkin 图 | Cartan Matrix / Dynkin Diagram | $a_{ij} = \langle\alpha_i, \alpha_j^\vee\rangle$；分类 $A_n, B_n, C_n, D_n, E_{6,7,8}, F_4, G_2$ | $\|W(E_8)\| = 696\,729\,600$ |
 | Coxeter 群 | Coxeter Group | $\langle s_i \mid (s_is_j)^{m_{ij}}\rangle$；交换条件；$S_n$ 中长度即逆序数 | `CoxeterSystem` |
 | 李群、指数映射与 BCH 公式 | Lie Group / Exponential Map / BCH | $\log(e^Xe^Y) = X + Y + \frac12[X,Y] + \frac1{12}([X,[X,Y]] + [Y,[Y,X]]) + \cdots$ | $\mathrm{SU}(2) \to \mathrm{SO}(3)$：同一李代数对应不同的群 |
-| 泛包络代数与 PBW 定理 | Universal Enveloping Algebra / PBW | $U$ 是忘却函子的左伴随；有序单项式构成基，$\operatorname{gr} U({\mathfrak{g}}) \cong \operatorname{Sym}({\mathfrak{g}})$ | `UniversalEnvelopingAlgebra` |
+| 泛包络代数与 PBW 定理 | Universal Enveloping Algebra / PBW | $U$ 是遗忘函子的左伴随；有序单项式构成基，$\operatorname{gr} U({\mathfrak{g}}) \cong \operatorname{Sym}({\mathfrak{g}})$ | `UniversalEnvelopingAlgebra` |
 | Verma 模与最高权定理 | Verma Module / Highest Weight Theorem | $M(\lambda) = U({\mathfrak{g}}) \otimes_{U({\mathfrak{b}})} {\mathbb{C}}_\lambda$；有限维不可约表示 $\leftrightarrow$ 支配整权 | ${\mathfrak{sl}}_2$：$V(n)$ 的权为 $n, n-2, \dots, -n$ |
 | Weyl 特征标公式 | Weyl Character Formula | $\operatorname{ch} L(\lambda) = \sum_w \operatorname{sgn}(w) e^{w(\lambda+\rho)} / \sum_w \operatorname{sgn}(w) e^{w\rho}$；维数公式 | SymPy Freudenthal 递推：${\mathfrak{sl}}_3$ 的 $L(2,1)$ 维数为 $15$ |
 | Peter–Weyl 与 Borel–Weil | Peter–Weyl / Borel–Weil | $L^2(K) \cong \widehat\bigoplus V \otimes V^*$；旗簇上线丛的整体截面实现不可约表示 | $H^0({\mathbb{P}}^1, {\mathcal{O}}(n)) \cong V(n)$ |

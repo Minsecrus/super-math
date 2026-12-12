@@ -48,10 +48,10 @@ Poisson 分布的概率质量函数为 $p_\lambda(x) = \frac{\lambda^x e^{-\lamb
 \end{solution}
 
 \begin{solution}[\ref{ex:ch18-3}]
-一元高斯对数密度为 $\ell(\mu,\sigma;x) = -\frac{1}{2}\log(2\pi) - \log\sigma - \frac{(x-\mu)^2}{2\sigma^2}$。令标准化随机变量 $Z := \frac{X-\mu}{\sigma}\sim\mathcal{N}(0,1)$（满足 $\E[Z]=0,\,\E[Z^2]=1,\,\E[Z^3]=0,\,\E[Z^4]=3,\,\E[Z^6]=15$）。计算两个得分分量：
+一元高斯对数密度为 $\ell(\mu,\sigma;x) = -\frac{1}{2}\log(2\pi) - \log\sigma - \frac{(x-\mu)^2}{2\sigma^2}$。令标准化随机变量 $Z \coloneqq \frac{X-\mu}{\sigma}\sim\mathcal{N}(0,1)$（满足 $\E[Z]=0,\,\E[Z^2]=1,\,\E[Z^3]=0,\,\E[Z^4]=3,\,\E[Z^6]=15$）。计算两个得分分量：
 \[
-  s_\mu := \partial_\mu\ell = \frac{Z}{\sigma}, \qquad
-  s_\sigma := \partial_\sigma\ell = \frac{Z^2 - 1}{\sigma}.
+  s_\mu \coloneqq \partial_\mu\ell = \frac{Z}{\sigma}, \qquad
+  s_\sigma \coloneqq \partial_\sigma\ell = \frac{Z^2 - 1}{\sigma}.
 \]
 由此直接算得 Fisher 信息矩阵各分量：
 \begin{align*}
@@ -64,7 +64,7 @@ Poisson 分布的概率质量函数为 $p_\lambda(x) = \frac{\lambda^x e^{-\lamb
   \dd s^2 = \frac{\dd\mu^2 + 2\,\dd\sigma^2}{\sigma^2}
   = 2\cdot\frac{(\dd\mu/\sqrt{2})^2 + \dd\sigma^2}{\sigma^2}.
 \]
-作线性坐标伸缩 $u:=\mu/\sqrt{2},\,v:=\sigma>0$，即得 $\dd s^2 = 2\,\frac{\dd u^2 + \dd v^2}{v^2}$，恰为常负高斯曲率 $K=-\frac{1}{2}$ 的 Poincar\'e 上半平面双曲度规！再计算完全对称三阶 Amari--Chentsov 张量 $T_{ijk}=\E[s_i s_j s_k]$：
+作线性坐标伸缩 $u\coloneqq\mu/\sqrt{2},\,v\coloneqq\sigma>0$，即得 $\dd s^2 = 2\,\frac{\dd u^2 + \dd v^2}{v^2}$，恰为常负高斯曲率 $K=-\frac{1}{2}$ 的 Poincar\'e 上半平面双曲度规。再计算完全对称三阶 Amari--Chentsov 张量 $T_{ijk}=\E[s_i s_j s_k]$：
 \begin{align*}
   T_{\mu\mu\mu} &= \frac{\E[Z^3]}{\sigma^3} = 0, \qquad
   T_{\mu\mu\sigma} = \frac{\E[Z^2(Z^2-1)]}{\sigma^3} = \frac{3-1}{\sigma^3} = \frac{2}{\sigma^3}, \\
@@ -86,18 +86,18 @@ Poisson 分布的概率质量函数为 $p_\lambda(x) = \frac{\lambda^x e^{-\lamb
 \]
 因 $0\le c < 1$，舍去非负项 $\frac{1}{n}\|X\Delta\|_2^2$ 并两边同除以 $2(1-c)\lambda > 0$，立即得到误差锥条件
 \[
-  \|\Delta_{S^c}\|_1 \le \gamma(c)\|\Delta_S\|_1, \qquad \gamma(c) := \frac{1+c}{1-c}.
+  \|\Delta_{S^c}\|_1 \le \gamma(c)\|\Delta_S\|_1, \qquad \gamma(c) \coloneqq \frac{1+c}{1-c}.
 \]
 特殊情形分析如下：
 \begin{itemize}
   \item \textbf{无噪声极限（$c=0$）}：$\gamma(0)=1$，误差落入最小基追踪锥 $\|\Delta_{S^c}\|_1\le \|\Delta_S\|_1$（零空间性质 NSP 正是精确稀疏恢复的充要条件）；取 $c=1/2$ 即还原正文 $\gamma(1/2)=3$。
   \item \textbf{零真信号（$\beta^*=0,\,S=\emptyset$）}：右端 $\|\Delta_S\|_1=0$，而左端两项均非负且 $1-c>0$，故迫使 $\|\Delta_{S^c}\|_1=0$，即精确输出 $\widehat\beta=0$（不产生任何假阳性变量）。
-  \item \textbf{临界点（$c\uparrow 1$）}：系数 $1-c\to 0$ 使 $\gamma(c)\to +\infty$，支撑外 $\ell_1$ 惩罚彻底失去对 $\Delta_{S^c}$ 的约束，误差锥扩张为全空间 $\R^d$；在高维 $d>n$ 下 $\ker(X)\neq\{0\}$，限制特征值条件随之崩溃。
+  \item \textbf{临界点（$c\uparrow 1$）}：系数 $1-c\to 0$ 使 $\gamma(c)\to +\infty$，支集外 $\ell_1$ 惩罚失去对 $\Delta_{S^c}$ 的约束，误差锥扩张为全空间 $\R^d$；在高维 $d>n$ 下 $\ker(X)\neq\{0\}$，限制特征值条件随之失效。
 \end{itemize}
 \end{solution}
 
 \begin{solution}[\ref{ex:ch18-5}]
-(i) 对任意固定 $m\in\R^d$，作平移换元 $\widetilde{X} := X - m \sim \mathcal{N}(\theta - m,\ \sigma^2 I_d)$，并记 $\widetilde\theta := \theta - m$。于是 $\widehat\theta_m(X) - \theta = \widehat\theta_{\mathrm{JS}}(\widetilde{X}) - \widetilde\theta$，直接套用定理~\ref{thm:ch18-james-stein} 的 \eqref{eq:ch18-js-risk} 得
+(i) 对任意固定 $m\in\R^d$，作平移换元 $\widetilde{X} \coloneqq X - m \sim \mathcal{N}(\theta - m,\ \sigma^2 I_d)$，并记 $\widetilde\theta \coloneqq \theta - m$。于是 $\widehat\theta_m(X) - \theta = \widehat\theta_{\mathrm{JS}}(\widetilde{X}) - \widetilde\theta$，直接套用定理~\ref{thm:ch18-james-stein} 的 \eqref{eq:ch18-js-risk} 得
 \[
   \E_\theta\|\widehat\theta_m(X)-\theta\|_2^2
   = d\sigma^2 - (d-2)^2\sigma^4\,\E_\theta\!\left[\frac{1}{\|X-m\|_2^2}\right]
@@ -105,7 +105,7 @@ Poisson 分布的概率质量函数为 $p_\lambda(x) = \frac{\lambda^x e^{-\lamb
 \]
 故向任意预设目标中心 $m$ 收缩均严格占优 $X$（且越靠近真值 $\theta$ 收益越大）。
 
-(ii) 当 $\theta=0$ 时，令 $U := \|X\|_2^2/\sigma^2 \sim \chi_d^2$，其密度为 $f_d(u) = \frac{1}{2^{d/2}\Gamma(d/2)}u^{d/2-1}e^{-u/2}$（$u>0$）。当 $d\ge 3$ 时直接积分：
+(ii) 当 $\theta=0$ 时，令 $U \coloneqq \|X\|_2^2/\sigma^2 \sim \chi_d^2$，其密度为 $f_d(u) = \frac{1}{2^{d/2}\Gamma(d/2)}u^{d/2-1}e^{-u/2}$（$u>0$）。当 $d\ge 3$ 时直接积分：
 \[
   \E[U^{-1}]
   = \frac{1}{2^{d/2}\Gamma(d/2)} \int_0^\infty u^{(d-2)/2 - 1} e^{-u/2}\,\dd u
@@ -127,7 +127,7 @@ Poisson 分布的概率质量函数为 $p_\lambda(x) = \frac{\lambda^x e^{-\lamb
 \end{solution}
 
 \begin{solution}[\ref{ex:ch18-6}]
-奇异值软阈值算子（SVT）是核范数的邻近算子：对 $Y=U\diag(\sigma)V^T$，定义 $\mathcal{D}_\tau(Y) := U\diag((\sigma-\tau)_+)V^T$。对精确约束程序 $\min_M \|M\|_*$ s.t. $P_\Omega(M)=P_\Omega(M^*)$，引入分裂变量 $Z=M$，ADMM 迭代交替执行奇异值软阈值 $M\leftarrow\mathcal{D}_{1/\rho}(Z-U)$、观测投影 $Z\leftarrow M+U$（并在 $\Omega$ 上重置为观测值 $M^*$）与对偶更新 $U\leftarrow U+M-Z$。自包含验证程序如下：
+奇异值软阈值算子（SVT）是核范数的邻近算子：对 $Y=U\diag(\sigma)V^T$，定义 $\mathcal{D}_\tau(Y) \coloneqq U\diag((\sigma-\tau)_+)V^T$。对精确约束程序 $\min_M \|M\|_*$ s.t. $P_\Omega(M)=P_\Omega(M^*)$，引入分裂变量 $Z=M$，ADMM 迭代交替执行奇异值软阈值 $M\leftarrow\mathcal{D}_{1/\rho}(Z-U)$、观测投影 $Z\leftarrow M+U$（并在 $\Omega$ 上重置为观测值 $M^*$）与对偶更新 $U\leftarrow U+M-Z$。自包含验证程序如下：
 
 \begin{pythoncode}
 import numpy as np

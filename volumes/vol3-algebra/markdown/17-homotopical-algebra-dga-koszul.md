@@ -153,7 +153,7 @@ $$
 > [!IMPORTANT] 命题 17.17（Koszul 代数的例子）
 > $\operatorname{Sym}(V)$、$T(V)$ 与量子平面 $k_q[x, y]$ 都是 Koszul 代数。
 
-**证明.** $\operatorname{Sym}(V)$：取 $V$ 的基 $x_1, \dots, x_n$。对 $J = \{j_1 < \cdots < j_m\}$ 令 $a_J = \sum_{\sigma \in S_m}\operatorname{sgn}(\sigma)\,x_{j_{\sigma(1)}} \otimes \cdots \otimes x_{j_{\sigma(m)}}$。把 $\sigma$ 与 $\sigma \circ (i+1\ i+2)$ 配对可见 $a_J \in V^{\otimes i}RV^{\otimes j}$；不同的 $J$ 支撑不交，故诸 $a_J$ 线性无关。又 $\dim A^{\text{!`}(m)} = \dim\bigwedge^m(V^*) = \binom nm$，所以 $\{a_J\}$ 是 $A^{\text{!`}(m)}$ 的基。按末位拆分 $a_J = \sum_p (-1)^{m-p}a_{J \setminus j_p} \otimes x_{j_p}$，得 $d(a_J \otimes f) = \sum_p (-1)^{m-p}a_{J\setminus j_p} \otimes x_{j_p}f$；把第 $m$ 项乘以 $(-1)^{m(m-1)/2}$ 后，这正是第 10.1 节的 Koszul 复形 $K_\bullet(x_1, \dots, x_n)$。$x_1, \dots, x_n$ 是正则序列，故它是 $k$ 的分解。
+**证明.** $\operatorname{Sym}(V)$：取 $V$ 的基 $x_1, \dots, x_n$。对 $J = \{j_1 < \cdots < j_m\}$ 令 $a_J = \sum_{\sigma \in S_m}\operatorname{sgn}(\sigma)\,x_{j_{\sigma(1)}} \otimes \cdots \otimes x_{j_{\sigma(m)}}$。把 $\sigma$ 与 $\sigma \circ (i+1\ i+2)$ 配对可见 $a_J \in V^{\otimes i}RV^{\otimes j}$；不同的 $J$ 支集不交，故诸 $a_J$ 线性无关。又 $\dim A^{\text{!`}(m)} = \dim\bigwedge^m(V^*) = \binom nm$，所以 $\{a_J\}$ 是 $A^{\text{!`}(m)}$ 的基。按末位拆分 $a_J = \sum_p (-1)^{m-p}a_{J \setminus j_p} \otimes x_{j_p}$，得 $d(a_J \otimes f) = \sum_p (-1)^{m-p}a_{J\setminus j_p} \otimes x_{j_p}f$；把第 $m$ 项乘以 $(-1)^{m(m-1)/2}$ 后，这正是第 10.1 节的 Koszul 复形 $K_\bullet(x_1, \dots, x_n)$。$x_1, \dots, x_n$ 是正则序列，故它是 $k$ 的分解。
 
   $T(V)$：$R = 0$，$A^{\text{!`}} = k \oplus V$，$K$ 为 $0 \to V \otimes T(V) \to T(V) \to k$，$v \otimes a \mapsto va$ 是到 $T(V)^{(\ge 1)}$ 的同构。
 
@@ -209,7 +209,7 @@ $$
 >
 >   此时 $\operatorname{Ext}^*_A(k, k) \cong A^!$，$\Omega(A^{\text{!`}})$ 是 $A$ 的**极小模型**（minimal model）：拟自由，且微分把生成元映入可分解元。并且 $A$ 是 Koszul 代数当且仅当 $A^!$ 是。
 
-**证明要点.** (1)$\Rightarrow$(2)：$K \to k$ 是自由分解，$K \otimes_A k = A^{\text{!`}}$ 的微分为零，故 $\operatorname{Tor}^A_n(k,k) = A^{\text{!`}(n)}$。(1)$\Leftrightarrow$(2)$\Leftrightarrow$(3) 由定理 17.20 用于 $\kappa$。(2)$\Leftrightarrow$(4)：逐权取线性对偶，$\operatorname{Ext}$ 是 $\operatorname{Tor}$ 的对偶，Yoneda 积对偶于余乘法；由 $\operatorname{Ext}^1$ 生成的子代数恰是对角部分 $\bigoplus_n(A^{\text{!`}(n)})^* = A^!$。最后，$A^!$ 的左 Koszul 复形逐权对偶于 $A$ 的右 Koszul 复形，左右 Koszul 性等价。 $\blacksquare$
+**证明要点.** (1) $\Rightarrow$(2)：$K \to k$ 是自由分解，$K \otimes_A k = A^{\text{!`}}$ 的微分为零，故 $\operatorname{Tor}^A_n(k,k) = A^{\text{!`}(n)}$。(1) $\Leftrightarrow$(2)$\Leftrightarrow$(3) 由定理 17.20 用于 $\kappa$。(2) $\Leftrightarrow$(4)：逐权取线性对偶，$\operatorname{Ext}$ 是 $\operatorname{Tor}$ 的对偶，Yoneda 积对偶于余乘法；由 $\operatorname{Ext}^1$ 生成的子代数恰是对角部分 $\bigoplus_n(A^{\text{!`}(n)})^* = A^!$。最后，$A^!$ 的左 Koszul 复形逐权对偶于 $A$ 的右 Koszul 复形，左右 Koszul 性等价。 $\blacksquare$
 
 于是 $\operatorname{Ext}_{\operatorname{Sym} V}(k, k) \cong \bigwedge(V^*)$，$\operatorname{Ext}_{\bigwedge V}(k, k) \cong \operatorname{Sym}(V^*)$：多项式环与外代数的这一对偶是 Bernstein–Gelfand–Gelfand 对应的代数基础。
 
@@ -264,7 +264,7 @@ $$
 > [!IMPORTANT] 命题 17.27（$H_0$ 是 Kähler 微分）
 > $H_0({\mathbb{L}}_{B/A}) \cong \Omega_{B/A}$，$D^0(B/A; M) = \operatorname{Der}_A(B, M)$。
 
-**证明.** $H_0$ 是 $(d_0 - d_1)\colon \Omega_{P_1/A} \otimes B \to \Omega_{P_0/A} \otimes B$ 的余核。对 $B$-模 $M$，$\operatorname{Hom}_B(H_0, M)$ 是满足 $Dd_0 = Dd_1$ 的导子 $D \in \operatorname{Der}_A(P_0, M)$ 之集（第 13.2 节的泛性质）。$B = P_0/I$，$I = (d_0 - d_1)P_1$，而 $D$ 在 $I$ 上为零当且仅当 $Dd_0 = Dd_1$，这又等价于 $D$ 下降为 $B$ 上的导子。故 $\operatorname{Hom}_B(H_0, M) \cong \operatorname{Der}_A(B, M) \cong \operatorname{Hom}_B(\Omega_{B/A}, M)$，由 Yoneda 引理 $H_0 \cong \Omega_{B/A}$。${\mathbb{L}}_{B/A}$ 由自由模构成，$D^0 = \operatorname{Hom}_B(H_0, M)$。 $\blacksquare$
+**证明.** $H_0$ 是 $(d_0 - d_1)\colon \Omega_{P_1/A} \otimes B \to \Omega_{P_0/A} \otimes B$ 的余核。对 $B$-模 $M$，$\operatorname{Hom}_B(H_0, M)$ 是满足 $Dd_0 = Dd_1$ 的导子 $D \in \operatorname{Der}_A(P_0, M)$ 之集（第 13.2 节的泛性质）。$B = P_0/I$，$I = (d_0 - d_1)P_1$，而 $D$ 在 $I$ 上为零当且仅当 $Dd_0 = Dd_1$，这又等价于 $D$ 下降为 $B$ 上的导子。故 $\operatorname{Hom}_B(H_0, M) \cong \operatorname{Der}_A(B, M) \cong \operatorname{Hom}_B(\Omega_{B/A}, M)$，由米田引理 $H_0 \cong \Omega_{B/A}$。${\mathbb{L}}_{B/A}$ 由自由模构成，$D^0 = \operatorname{Hom}_B(H_0, M)$。 $\blacksquare$
 
 > [!IMPORTANT] 定理 17.28（余切复形的基本性质）
 > 1. 若 $B = A[x_s : s \in \Sigma]$ 是多项式代数，则 ${\mathbb{L}}_{B/A} \simeq \Omega_{B/A}[0]$，以 $dx_s$ 为基。
@@ -328,7 +328,7 @@ $$
 
 #### 例 17.34（超曲面的 Tjurina 代数）
 
-  设 $P = k[x_1, \dots, x_n]$，$0 \ne f \in P$，$B = P/(f)$。$I/I^2 = B\bar f$ 自由，$\operatorname{Der}_k(P, B) = B^n$，限制映射为 $(g_j) \mapsto \sum_j g_j\,\partial f/\partial x_j$。由定理 17.32，$T^1(B) \cong k[x_1, \dots, x_n]/(f, \partial_1 f, \dots, \partial_n f)$，类 $[g]$ 对应形变 $k[\varepsilon][x]/(f - \varepsilon g)$（在 $E_\varphi$ 中 $f = \varphi(\bar f) = \varepsilon g$）。尖点 $y^2 = x^3$（$\operatorname{char} k \ne 2, 3$）：$T^1 = k[x,y]/(x^2, y)$，基为 $1, x$，对应 $y^2 = x^3 + \varepsilon(ax + b)$；结点 $xy = 0$：$T^1 = k$，对应 $xy = \varepsilon$；若 $(f, \partial_1f, \dots, \partial_nf) = (1)$（光滑超曲面），则 $T^1 = 0$。
+  设 $P = k[x_1, \dots, x_n]$，$0 \ne f \in P$，$B = P/(f)$。$I/I^2 = B\bar f$ 自由，$\operatorname{Der}_k(P, B) = B^n$，限制映射为 $(g_j) \mapsto \sum_j g_j\,\partial f/\partial x_j$。由定理 17.32，$T^1(B) \cong k[x_1, \dots, x_n]/(f, \partial_1 f, \dots, \partial_n f)$，类 $[g]$ 对应形变 $k[\varepsilon][x]/(f - \varepsilon g)$（在 $E_\varphi$ 中 $f = \varphi(\bar f) = \varepsilon g$）。尖点 $y^2 = x^3$（$\operatorname{char} k \ne 2, 3$）：$T^1 = k[x,y]/(x^2, y)$，基为 $1, x$，对应 $y^2 = x^3 + \varepsilon(ax + b)$；结点 $xy = 0$：$T^1 = k$，对应 $xy = \varepsilon$；若 $(f, \partial_1f, \dots, \partial_nf) = (1) $（光滑超曲面），则 $T^1 = 0$。
 
 > **注 17.35（障碍与 Hochschild 上同调）**：
   一阶以上的提升由 $T^2(B) = D^2(B/k; B)$ 控制：对 Artin 局部 $k$-代数的小扩张 $0 \to J \to \Lambda' \to \Lambda \to 0$（${\mathfrak{m}}_{\Lambda'}J = 0$）与平坦形变 $B_\Lambda$，存在障碍类 $\mathrm{ob} \in T^2(B) \otimes_k J$，它为零当且仅当 $B_\Lambda$ 可提升为 $\Lambda'$ 上的平坦形变，且提升存在时，其同构类构成 $T^1(B) \otimes_k J$ 的主齐性空间（证明从略）。推论 17.29 中完全交 $B$ 的 ${\mathbb{L}}_{B/k}$ 拟同构于两项都是有限自由模的复形 $[N_1 \to N_0]$（一般的局部完全交在局部上如此），由正合三角 $N_0 \to {\mathbb{L}} \to N_1[1]$ 与 $\operatorname{Ext}^2_B(N_0, M) = 0$ 得 $\operatorname{Ext}^2_B({\mathbb{L}}, M)$ 是 $\operatorname{Ext}^1_B(N_1, M) = 0$ 的商，故 $T^2(B) = 0$，形变无障碍。与第 6.2 节比较：$\mathit{HH}^2(B)$ 分类 $B$ 作为结合代数的无穷小形变，其中乘法保持交换的那些由对称 $2$-上循环给出；$\operatorname{char} k = 0$ 时 Hochschild 上同调有 Hodge 分解，第一个分量（Harrison 上同调）满足 $\operatorname{Harr}^{n+1}(B, M) \cong D^n(B/k; M)$。光滑 $B$ 的 $T^1 = 0$ 而 $\mathit{HH}^2(B) \cong \bigwedge^2_B\operatorname{Der}_k(B)$（HKR 定理），所以 $k[x, y]$ 到 Weyl 代数的形变（第 6.2 节）必然是非交换的。

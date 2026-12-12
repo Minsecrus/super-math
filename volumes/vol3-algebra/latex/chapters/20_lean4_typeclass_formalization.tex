@@ -4,9 +4,9 @@
 \chapter{代数结构的形式化工程与 Lean 4 类型类架构}\label{ch:20}
 
 \begin{intuition}[从“设 $R$ 为交换环”到类型检查器]
-  纸面上写“设 $R$ 为交换环”时，读者默认完成了许多工作：$R$ 既指集合也指带运算的结构；关于环的定理立即适用于交换环、域与多项式环；同一个符号 $+$ 在 $\Z$、$k[x]$ 与 $M_n(k)$ 中各有所指；$\Z$ 同时是环、有序环、Euclid 整环与 $\Z$-模，而这些结构彼此相容这一点从不需要说明。证明助手必须把这些默认约定逐一写成可检查的形式。本章讨论三个问题。第一，代数结构如何表示为依赖类型论中的记录，继承关系如何组织，记号与一般定理如何经类型类推断分派到具体实例。第二，当同一结构可以沿不同的继承路径得到时，怎样保证所得结构不仅命题相等，而且定义相等；Mathlib 为此采用遗忘继承、输出参数与命题型混入类等设计。第三，展开、合并同类项、通分、数值计算这类常规推理怎样化为自由代数中的范式计算，计算结果又如何交由内核重新检查。
+  纸面上写“设 $R$ 为交换环”时，读者默认完成了许多工作：$R$ 既指集合也指带运算的结构；关于环的定理立即适用于交换环、域与多项式环；同一个符号 $+$ 在 $\Z$、$k[x]$ 与 $M_n(k)$ 中各有所指；$\Z$ 同时是环、有序环、欧氏整环与 $\Z$-模，而这些结构彼此相容这一点从不需要说明。证明助手必须把这些默认约定逐一写成可检查的形式。本章讨论三个问题。第一，代数结构如何表示为依赖类型论中的记录，继承关系如何组织，记号与一般定理如何经类型类推断分派到具体实例。第二，当同一结构可以沿不同的继承路径得到时，怎样保证所得结构不仅命题相等，而且定义相等；Mathlib 为此采用遗忘继承、输出参数与命题型混入类等设计。第三，展开、合并同类项、通分、数值计算这类常规推理怎样化为自由代数中的范式计算，计算结果又如何交由内核重新检查。
 
-  三个试水宇宙给出这三个问题的典型实例。在算术的 $\Z$ 上，整数环可以经“环是自身上的模”与“阿贝尔群是 $\Z$-模”两条路径成为 $\Z$-模，两种标量乘法在数学上相同，形式化时却必须让它们定义相等，这是第~\ref{sec:ch20-diamonds} 节的出发点；理想格中 $(4) \sqcup (6) = (2)$、$(4) \sqcap (6) = (12)$ 说明子对象运算如何统一记号。在几何的多项式环 $k[x_1, \dots, x_n]$ 中，一切交换环中成立的恒等式恰是 $\Z[x_1, \dots, x_n]$ 中的等式，这是 \texttt{ring} 策略的理论依据；由等式假设推出等式结论则化为理想成员问题，其证书由第~19 章的 Gröbner 基计算给出。在非交换线性的 $M_n(k)$ 上，矩阵类型有环实例与 $k$-代数实例，却没有交换环实例，因此 \texttt{ring} 不适用而 \texttt{noncomm\_ring} 适用；$\GL_n(k)$ 作为矩阵幺半群的单位群，由一个一般实例自动得到群结构。
+  三个试水宇宙给出这三个问题的典型实例。在算术的 $\Z$ 上，整数环可以经“环是自身上的模”与“阿贝尔群是 $\Z$-模”两条路径成为 $\Z$-模，两种标量乘法在数学上相同，形式化时却必须让它们定义相等，这是第~\ref{sec:ch20-diamonds} 节的出发点；理想格中 $(4) \sqcup (6) = (2) $、$(4) \sqcap (6) = (12)$ 说明子对象运算如何统一记号。在几何的多项式环 $k[x_1, \dots, x_n]$ 中，一切交换环中成立的恒等式恰是 $\Z[x_1, \dots, x_n]$ 中的等式，这是 \texttt{ring} 策略的理论依据；由等式假设推出等式结论则化为理想成员问题，其证书由第~19 章的 Gröbner 基计算给出。在非交换线性的 $M_n(k)$ 上，矩阵类型有环实例与 $k$-代数实例，却没有交换环实例，因此 \texttt{ring} 不适用而 \texttt{noncomm\_ring} 适用；$\GL_n(k)$ 作为矩阵幺半群的单位群，由一个一般实例自动得到群结构。
 \end{intuition}
 
 % ============================================================================
@@ -47,7 +47,7 @@ Lean 4 的逻辑基础是带宇宙层级的依赖类型论。基本判断是 $\G
 记号同样经类型类分派。表达式 \texttt{a * b} 是 \texttt{HMul.hMul a b} 的语法，\texttt{HMul}~$\alpha\ \beta\ \gamma$ 是“$\alpha$ 的元素乘 $\beta$ 的元素得到 $\gamma$ 的元素”的类；默认实例 \texttt{instHMul} 由同质乘法类 \texttt{Mul}~$\alpha$ 给出 \texttt{HMul}~$\alpha\ \alpha\ \alpha$。因此，只要在 $\alpha$ 上能推出 \texttt{Mul}~$\alpha$，$*$ 就有意义。一般定理也是如此：对 \texttt{[Semigroup G]} 证明一次的结合律，经实例链适用于 $\Z$、$k[x]$、$M_n(k)$、置换群以及任何新定义的半群。
 
 \begin{example}[三个试水宇宙中的实例链]\label{ex:ch20-instance-chains}
-  (1) 对 $a, b : \Z$，\texttt{a * b} 产生目标 \texttt{HMul}~$\Z\ \Z\ ?\gamma$，经 \texttt{instHMul} 化为 \texttt{Mul}~$\Z$ 并由整数乘法的实例解决；交换律 \texttt{mul\_comm} 所需的交换性实例经交换环实例的父类投影得到。(2) \texttt{Polynomial K} 在 \texttt{[Field K]} 下有交换环实例、\texttt{K}-代数实例与整环实例，并经 Euclid 整环实例得到主理想环实例，这些都由搜索自动给出（第~\ref{sec:ch20-code} 节）。(3) 方阵类型 \texttt{Matrix (Fin n) (Fin n) K} 的环实例要求下标类型有限且等号可判定；对一般的 $n$，对它搜索交换环实例会失败，所以依赖交换性的定理与策略不适用。可逆矩阵群定义为该幺半群的单位群，其群实例来自“幺半群的单位构成群”这一个一般实例，无需为矩阵单独证明。
+  (1) 对 $a, b : \Z$，\texttt{a * b} 产生目标 \texttt{HMul}~$\Z\ \Z\ ?\gamma$，经 \texttt{instHMul} 化为 \texttt{Mul}~$\Z$ 并由整数乘法的实例解决；交换律 \texttt{mul\_comm} 所需的交换性实例经交换环实例的父类投影得到。(2) \texttt{Polynomial K} 在 \texttt{[Field K]} 下有交换环实例、\texttt{K}-代数实例与整环实例，并经欧氏整环实例得到主理想环实例，这些都由搜索自动给出（第~\ref{sec:ch20-code} 节）。(3) 方阵类型 \texttt{Matrix (Fin n) (Fin n) K} 的环实例要求下标类型有限且等号可判定；对一般的 $n$，对它搜索交换环实例会失败，所以依赖交换性的定理与策略不适用。可逆矩阵群定义为该幺半群的单位群，其群实例来自“幺半群的单位构成群”这一个一般实例，无需为矩阵单独证明。
 \end{example}
 
 设计层级时还有一条由搜索机制导出的约束：\texttt{extends} 中出现的每个父类都必须提及类的全部参数。以模为例，若 \texttt{Module R M} 把 \texttt{AddCommGroup M} 作为父类，就会生成实例 \texttt{[Module R M] -> AddCommGroup M}；此后每次搜索 \texttt{AddCommGroup M}，系统都要先为未知的环 $?R$ 求解 \texttt{Module ?R M}，等于枚举实例库中所有的环。Lean 4 在声明这样的父类实例时就会报错，指出无法确定前提的合成顺序。因此模写作 \texttt{[Ring R] [AddCommGroup M] [Module R M]}，加法群结构是参数而不是父类。
@@ -88,7 +88,7 @@ Mathlib 的代数层级是一张有向无圈图。下表列出主干，并作了
   \idxtarget{idx:ch20-mixin}以某个数据类的实例为参数、自身全部字段都是命题的类称为\textbf{命题型混入类}（Prop-valued mixin）。例如在 \texttt{[CommRing R]} 之上，\texttt{IsDomain R} 断言 $R$ 非平凡且乘法可消去，\texttt{IsPrincipalIdealRing R} 断言每个理想是主理想；有序环写作 \texttt{[Ring R] [PartialOrder R] [IsStrictOrderedRing R]}，最后一个类只记录序与运算的相容性。
 \end{definition}
 
-混入类有两个好处。其一，性质可以自由组合，不必为“交换环、整环且主理想环”这样的组合各建一个类。其二，由命题~\ref{prop:ch20-ext}，命题型类的任意两个实例定义相等，混入类本身不会引起第~\ref{sec:ch20-diamonds} 节的问题。需要附加数据的性质不能写成混入类：Euclid 整环需要带余除法函数，所以 \texttt{EuclideanDomain} 是扩展 \texttt{CommRing} 的数据类，再由一个一般实例推出 \texttt{IsPrincipalIdealRing}。
+混入类有两个好处。其一，性质可以自由组合，不必为“交换环、整环且主理想环”这样的组合各建一个类。其二，由命题~\ref{prop:ch20-ext}，命题型类的任意两个实例定义相等，混入类本身不会引起第~\ref{sec:ch20-diamonds} 节的问题。需要附加数据的性质不能写成混入类：欧氏整环需要带余除法函数，所以 \texttt{EuclideanDomain} 是扩展 \texttt{CommRing} 的数据类，再由一个一般实例推出 \texttt{IsPrincipalIdealRing}。
 
 \begin{definition}[模与代数的类]\label{def:ch20-module-algebra}
   设 \texttt{[Semiring R] [AddCommMonoid M]}。\texttt{Module R M} 的数据是标量乘法 $\bullet : R \to M \to M$，命题字段为 $1 \bullet m = m$、$(rs) \bullet m = r \bullet (s \bullet m)$、$r \bullet (m + n) = r \bullet m + r \bullet n$、$r \bullet 0 = 0$、$(r + s) \bullet m = r \bullet m + s \bullet m$、$0 \bullet m = 0$。设 \texttt{[CommSemiring R] [Semiring A]}。\texttt{Algebra R A} 的数据是标量乘法与环同态 $\mathrm{algebraMap} : R \to A$，命题字段为 $\mathrm{algebraMap}(r)\,a = a\,\mathrm{algebraMap}(r)$ 与 $r \bullet a = \mathrm{algebraMap}(r)\,a$。
@@ -181,7 +181,7 @@ Mathlib 的代数层级是一张有向无圈图。下表列出主干，并作了
   \idxtarget{idx:ch20-forgetful-inheritance}\textbf{遗忘继承}（forgetful inheritance）是如下设计原则：从较丰富的结构得到较贫乏的结构时只允许遗忘（取字段的投影），不允许构造新的数据。若较贫乏结构中的某项数据可以由其余数据规范地构造（如由加法得到 $\mathrm{nsmul}$），就把它作为该结构的字段，以规范构造为默认值，并用命题字段刻画它；具体实例可以用定义上更合适的项覆盖默认值，同时证明这些命题字段。
 \end{definition}
 
-Mathlib 按此原则作为字段存储的导出数据包括：幺半群的幂 \texttt{npow}，加法幺半群的倍数 \texttt{nsmul}，加法群的减法与 \texttt{zsmul}，群的除法与 \texttt{zpow}，带幺元的加法幺半群中的自然数嵌入 \texttt{natCast}，环的整数嵌入 \texttt{intCast}，除环的有理数作用 \texttt{qsmul}，以及代数中的标量乘法。分析中的经典例子是度量空间：它把一致结构与拓扑作为字段存储，因而两个度量空间之积上，积度量诱导的拓扑可以被安排为与积拓扑定义相等。对上面两个模菱形，修复办法是：$\N$ 的加法幺半群实例取 $\mathrm{nsmul} := (n, m) \mapsto n * m$，$\Z$ 的加法群实例取 $\mathrm{zsmul} := (n, m) \mapsto n * m$，再证明 $\mathrm{nsmul}$ 的递推式等命题字段。此后两条路径的标量乘法都展开为乘法本身，菱形可交换。第~\ref{sec:ch20-code} 节的代码给出这一模式的最小版本。
+Mathlib 按此原则作为字段存储的导出数据包括：幺半群的幂 \texttt{npow}，加法幺半群的倍数 \texttt{nsmul}，加法群的减法与 \texttt{zsmul}，群的除法与 \texttt{zpow}，带幺元的加法幺半群中的自然数嵌入 \texttt{natCast}，环的整数嵌入 \texttt{intCast}，除环的有理数作用 \texttt{qsmul}，以及代数中的标量乘法。分析中的经典例子是度量空间：它把一致结构与拓扑作为字段存储，因而两个度量空间之积上，积度量诱导的拓扑可以被安排为与积拓扑定义相等。对上面两个模菱形，修复办法是：$\N$ 的加法幺半群实例取 $\mathrm{nsmul} \coloneqq (n, m) \mapsto n * m$，$\Z$ 的加法群实例取 $\mathrm{zsmul} \coloneqq (n, m) \mapsto n * m$，再证明 $\mathrm{nsmul}$ 的递推式等命题字段。此后两条路径的标量乘法都展开为乘法本身，菱形可交换。第~\ref{sec:ch20-code} 节的代码给出这一模式的最小版本。
 
 \begin{proposition}[增加导出运算不改变模型范畴]\label{prop:ch20-derived}
   设 $\mathbb{T}$ 为加法写法的幺半群理论，$\mathbb{T}'$ 由 $\mathbb{T}$ 添加一元运算 $\nu_n$（$n \in \N$）与等式 $\nu_0(x) = 0$、$\nu_{n+1}(x) = \nu_n(x) + x$ 得到。则遗忘函子 $U : \mathrm{Mod}(\mathbb{T}') \to \mathrm{Mod}(\mathbb{T})$ 是范畴同构。
@@ -231,7 +231,7 @@ Mathlib 按此原则作为字段存储的导出数据包括：幺半群的幂 \t
 在此之上，态射的性质写成以 \texttt{FunLike} 实例为参数的命题型类，如 \texttt{MonoidHomClass F M N}；引理 $f(xy) = f(x)f(y)$ 对满足该类的一切 $F$ 证明一次，就同时适用于幺半群同态、环同态、代数同态与乘法同构。由强制转换的单射性，两个同态相等当且仅当它们作为函数相等。子对象类型按包含关系构成完备格：$H \sqcap K$ 的载体是交集，而 $H \sqcup K$ 是由并集生成的子对象，一般不是并集，所以 Mathlib 用格的记号而不用集合的并。
 
 \begin{example}[理想格与子对象记号]\label{ex:ch20-ideal-lattice}
-  在 $\Z$ 中，$(4) \sqcap (6) = (12)$，$(4) \sqcup (6) = (4) + (6) = (2)$，$(4)(6) = (24)$；并集 $4\Z \cup 6\Z$ 不是理想，因为 $4 + 6 = 10$ 不在其中。在 $k[x]$ 中，$(x) \sqcup (x - 1) = (1)$，两个理想互素，$(x) \sqcap (x-1) = (x^2 - x)$，中国剩余定理给出 $k[x]/(x^2 - x) \iso k \times k$。在 $M_n(k)$ 中，类型 \texttt{Ideal R} 定义为 \texttt{Submodule R R}，即左理想：当 $n \ge 2$ 时，第一列为零的矩阵构成一个非零的真左理想，而 $M_n(k)$ 没有非平凡的双边理想，双边理想需要另外的类型。
+  在 $\Z$ 中，$(4) \sqcap (6) = (12)$，$(4) \sqcup (6) = (4) + (6) = (2) $，$(4)(6) = (24)$；并集 $4\Z \cup 6\Z$ 不是理想，因为 $4 + 6 = 10$ 不在其中。在 $k[x]$ 中，$(x) \sqcup (x - 1) = (1) $，两个理想互素，$(x) \sqcap (x-1) = (x^2 - x)$，中国剩余定理给出 $k[x]/(x^2 - x) \iso k \times k$。在 $M_n(k)$ 中，类型 \texttt{Ideal R} 定义为 \texttt{Submodule R R}，即左理想：当 $n \ge 2$ 时，第一列为零的矩阵构成一个非零的真左理想，而 $M_n(k)$ 没有非平凡的双边理想，双边理想需要另外的类型。
 \end{example}
 
 \begin{pitfall}[命题相等不等于可替换；截断运算与默认类型]
@@ -250,7 +250,7 @@ Mathlib 按此原则作为字段存储的导出数据包括：幺半群的幂 \t
   \idxtarget{idx:ch20-free-algebra-decision}对 $\mathcal{V}$ 的语言中的项 $s, t$，以下条件等价：(1) 对一切 $A \in \mathcal{V}$ 与一切 $\rho : X \to A$，$\mathrm{ev}_\rho(s) = \mathrm{ev}_\rho(t)$；(2) $s$ 与 $t$ 在 $F_{\mathcal{V}}(X)$ 中的像相等。特别地，交换环的恒等式即 $\Z[x_1, \dots, x_n]$ 中的等式，交换半环的恒等式即 $\N[x_1, \dots, x_n]$ 中的等式，阿贝尔群的恒等式即 $\Z^{(X)}$ 中的等式，环的恒等式即非交换多项式环 $\Z\langle x_1, \dots, x_n\rangle$ 中的等式，群的恒等式即自由群 $F(X)$ 中的等式。
 \end{theorem}
 \begin{proof}
-  (1)$\Rightarrow$(2)：取 $A = F_{\mathcal{V}}(X)$，$\rho$ 为生成元的嵌入，此时 $\mathrm{ev}_\rho(t)$ 就是 $t$ 的像。(2)$\Rightarrow$(1)：由自由代数的泛性质，任给 $\rho : X \to A$，存在唯一同态 $\bar\rho : F_{\mathcal{V}}(X) \to A$ 延拓 $\rho$；对项的结构归纳得 $\mathrm{ev}_\rho(t) = \bar\rho(\bar t)$，其中 $\bar t$ 为 $t$ 的像，所以像相等蕴含取值相等。各特例只需指出相应的自由对象，例如多项式环的泛性质 $\Hom_{\CRing}(\Z[x_1, \dots, x_n], A) \iso A^n$ 说明 $\Z[x_1, \dots, x_n]$ 是交换环中的自由对象，其余同理。
+  (1) $\Rightarrow$(2)：取 $A = F_{\mathcal{V}}(X)$，$\rho$ 为生成元的嵌入，此时 $\mathrm{ev}_\rho(t)$ 就是 $t$ 的像。(2) $\Rightarrow$(1)：由自由代数的泛性质，任给 $\rho : X \to A$，存在唯一同态 $\bar\rho : F_{\mathcal{V}}(X) \to A$ 延拓 $\rho$；对项的结构归纳得 $\mathrm{ev}_\rho(t) = \bar\rho(\bar t)$，其中 $\bar t$ 为 $t$ 的像，所以像相等蕴含取值相等。各特例只需指出相应的自由对象，例如多项式环的泛性质 $\Hom_{\CRing}(\Z[x_1, \dots, x_n], A) \iso A^n$ 说明 $\Z[x_1, \dots, x_n]$ 是交换环中的自由对象，其余同理。
 \end{proof}
 
 于是判定恒等式归结为在自由代数中计算\textbf{范式}（normal form）：给自由代数的每个元素选定唯一的语法表示，并给出把项化为该表示的算法。多项式的范式是按单项式序排列、合并同类项后的系数表；自由群中是既约字（第~2 章）；$\Z^{(X)}$ 中是按原子排序的整系数线性组合。
@@ -602,7 +602,7 @@ example : Nat.Prime 97 := by norm_num
 example : (3 : ZMod 7) * 5 = 1 := by decide
 \end{leancode}
 
-  \textbf{代码说明}：前四个 \texttt{example} 全由 \texttt{inferInstance} 完成，即由实例搜索构造出所需结构；主理想环实例来自“Euclid 整环是主理想环”的一般实例。$\Q \times \Q$ 有交换环实例而没有域实例，与推论~\ref{cor:ch20-field-not-variety} 一致。两个 \texttt{rfl} 断言自然数与整数上的标量乘法与乘法定义相等：Mathlib 在 $\N$ 与 $\Z$ 的实例中把 \texttt{nsmul}、\texttt{zsmul} 取为乘法，故无论搜索沿哪条路径得到 \texttt{SMul} 实例，结果都展开为乘法。截断减法一例中，$2 - 3$ 先在 $\N$ 中算得 $0$ 再转换为整数。\texttt{ring} 一例是 $(a+b+c)^3$ 的展开恒等式，\texttt{abel} 一例中两侧的范式都是 $2x + y$，\texttt{noncomm\_ring} 一例保留了 $-ab + ba$ 而不合并。三个 \texttt{linear\_combination} 依次对应例~\ref{ex:ch20-groebner-cert} 的证书、例~\ref{ex:ch20-three-fates} 中特征 $2$ 的情形与根式成员：第三例检查 $(y - 1)^2 - \bigl(y(x + y) - xy - (2y - 1)\bigr) = 0$，再用无零因子从 $(y-1)^2 = 0$ 推出 $y = 1$。最后三行分别由有理数算术、素数判定扩展与有限环 $\Z/7$ 中的计算完成。
+  \textbf{代码说明}：前四个 \texttt{example} 全由 \texttt{inferInstance} 完成，即由实例搜索构造出所需结构；主理想环实例来自“欧氏整环是主理想环”的一般实例。$\Q \times \Q$ 有交换环实例而没有域实例，与推论~\ref{cor:ch20-field-not-variety} 一致。两个 \texttt{rfl} 断言自然数与整数上的标量乘法与乘法定义相等：Mathlib 在 $\N$ 与 $\Z$ 的实例中把 \texttt{nsmul}、\texttt{zsmul} 取为乘法，故无论搜索沿哪条路径得到 \texttt{SMul} 实例，结果都展开为乘法。截断减法一例中，$2 - 3$ 先在 $\N$ 中算得 $0$ 再转换为整数。\texttt{ring} 一例是 $(a+b+c)^3$ 的展开恒等式，\texttt{abel} 一例中两侧的范式都是 $2x + y$，\texttt{noncomm\_ring} 一例保留了 $-ab + ba$ 而不合并。三个 \texttt{linear\_combination} 依次对应例~\ref{ex:ch20-groebner-cert} 的证书、例~\ref{ex:ch20-three-fates} 中特征 $2$ 的情形与根式成员：第三例检查 $(y - 1)^2 - \bigl(y(x + y) - xy - (2y - 1)\bigr) = 0$，再用无零因子从 $(y-1)^2 = 0$ 推出 $y = 1$。最后三行分别由有理数算术、素数判定扩展与有限环 $\Z/7$ 中的计算完成。
 \end{codemirror}
 
 \subsection{SymPy：多项式范式与理想成员证书}

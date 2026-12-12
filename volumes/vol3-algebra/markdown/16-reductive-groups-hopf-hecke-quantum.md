@@ -245,9 +245,9 @@ $$
 > [!IMPORTANT] 命题 16.27（辫群与对称群）
 > 设 $n\ge2$。(1) $\sigma_i\mapsto s_i$ 给出满同态 $B_n\to S_n$，且 $S_n\cong B_n/\langle\!\langle\sigma_1^2\rangle\!\rangle$。(2) 所有 $\sigma_i$ 互相共轭，$e(\sigma_i)=1$ 定义同态 $e\colon B_n\to{\mathbb{Z}}$（指数和），且 $B_n^{\mathrm{ab}}\cong{\mathbb{Z}}$。特别地 $\sigma_i$ 的阶无限，$B_n\to S_n$ 不是同构。
 
-**证明.** (2) $\sigma_i\sigma_{i+1}\sigma_i=\sigma_{i+1}\sigma_i\sigma_{i+1}$ 改写为 $(\sigma_i\sigma_{i+1})\sigma_i(\sigma_i\sigma_{i+1})^{-1}=\sigma_{i+1}$，故诸 $\sigma_i$ 共轭，$B_n^{\mathrm{ab}}$ 由 $\sigma_1$ 的像生成。两类关系两边的指数和相同，故 $e$ 良定且 $e(\sigma_1)=1$，$B_n^{\mathrm{ab}}$ 是无限循环群。(1) $S_n$ 的 Coxeter 展示（第 14.3 节）恰是 $B_n$ 的展示添加 $s_i^2=1$；由 (2) 中的共轭性，$\sigma_1^2$ 的正规闭包含所有 $\sigma_i^2$。 $\blacksquare$
+**证明.** (2) $\sigma_i\sigma_{i+1}\sigma_i=\sigma_{i+1}\sigma_i\sigma_{i+1}$ 改写为 $(\sigma_i\sigma_{i+1})\sigma_i(\sigma_i\sigma_{i+1})^{-1}=\sigma_{i+1}$，故诸 $\sigma_i$ 共轭，$B_n^{\mathrm{ab}}$ 由 $\sigma_1$ 的像生成。两类关系两边的指数和相同，故 $e$ 良定义且 $e(\sigma_1)=1$，$B_n^{\mathrm{ab}}$ 是无限循环群。(1) $S_n$ 的 Coxeter 展示（第 14.3 节）恰是 $B_n$ 的展示添加 $s_i^2=1$；由 (2) 中的共轭性，$\sigma_1^2$ 的正规闭包含所有 $\sigma_i^2$。 $\blacksquare$
 
-$B_n$ 是 $A_{n-1}$ 型的 **Artin 群**：对任意 Coxeter 系（第 14.3 节），只保留辫关系、去掉 $s^2=1$ 就得到相应的 Artin 群。Matsumoto 定理（第 14.3 节中由交换条件推出的结论）断言同一元素 $w\in W$ 的任意两个既约表达式可以只用辫关系互相转化，这是下述构造良定的依据。
+$B_n$ 是 $A_{n-1}$ 型的 **Artin 群**：对任意 Coxeter 系（第 14.3 节），只保留辫关系、去掉 $s^2=1$ 就得到相应的 Artin 群。Matsumoto 定理（第 14.3 节中由交换条件推出的结论）断言同一元素 $w\in W$ 的任意两个既约表达式可以只用辫关系互相转化，这是下述构造良定义的依据。
 
 > [!NOTE] 定义 16.28（Iwahori–Hecke 代数）
 > 设 $A$ 为交换环，$q\in A$。**Iwahori–Hecke 代数** $H_q(S_n)$ 是由 $T_1,\dots,T_{n-1}$ 生成的 $A$-代数，定义关系为辫关系 $T_iT_{i+1}T_i=T_{i+1}T_iT_{i+1}$、$T_iT_j=T_jT_i$（$|i-j|\ge2$）与二次关系
@@ -261,7 +261,7 @@ $B_n$ 是 $A_{n-1}$ 型的 **Artin 群**：对任意 Coxeter 系（第 14.3 节�
 $q=1$ 时二次关系变为 $T_i^2=1$，$H_1(S_n)=A[S_n]$。若 $q\in A^\times$，则 $T_i^{-1}=q^{-1}T_i-(1-q^{-1})$，于是 $\sigma_i\mapsto T_i$ 给出 $B_n\to H_q(S_n)^\times$，$H_q(S_n)$ 是 $A[B_n]$ 模去二次关系所得的商。
 
 > [!IMPORTANT] 定理 16.29（标准基）
-> (1) 若 $s_{i_1}\cdots s_{i_r}$ 是 $w\in S_n$ 的既约表达式，则 $T_w:=T_{i_1}\cdots T_{i_r}$ 与表达式的选取无关。(2) 对 $s=s_i$：若 $\ell(sw)>\ell(w)$，则 $T_sT_w=T_{sw}$；若 $\ell(sw)<\ell(w)$，则 $T_sT_w=(q-1)T_w+qT_{sw}$。(3) $\{T_w\}_{w\in S_n}$ 张成 $H_q(S_n)$；事实上它是自由 $A$-基（推论 16.32）。
+> (1) 若 $s_{i_1}\cdots s_{i_r}$ 是 $w\in S_n$ 的既约表达式，则 $T_w\coloneqq T_{i_1}\cdots T_{i_r}$ 与表达式的选取无关。(2) 对 $s=s_i$：若 $\ell(sw)>\ell(w)$，则 $T_sT_w=T_{sw}$；若 $\ell(sw)<\ell(w)$，则 $T_sT_w=(q-1)T_w+qT_{sw}$。(3) $\{T_w\}_{w\in S_n}$ 张成 $H_q(S_n)$；事实上它是自由 $A$-基（推论 16.32）。
 
 **证明.** (1) 由 Matsumoto 定理，两个既约表达式可经辫关系互相转化，而辫关系在诸 $T_i$ 之间成立。(2) 若 $\ell(sw)=\ell(w)+1$，则 $s$ 接上 $w$ 的既约表达式是 $sw$ 的既约表达式，由 (1) 得 $T_sT_w=T_{sw}$。若 $\ell(sw)=\ell(w)-1$，令 $w'=sw$，则 $\ell(sw')=\ell(w')+1$，由前一情形 $T_w=T_sT_{w'}$，于是 $T_sT_w=T_s^2T_{w'}=((q-1)T_s+q)T_{w'}=(q-1)T_w+qT_{sw}$。(3) 由 (2)，$\sum_wA\,T_w$ 对左乘诸 $T_i$ 封闭且含 $T_e=1$，故等于 $H_q(S_n)$。 $\blacksquare$
 

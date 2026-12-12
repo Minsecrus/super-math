@@ -3,7 +3,7 @@
 > [!TIP] 频率视角下的离散结构：从无 3-AP 密度到投票与亚线性检测
 > 给定有限阿贝尔群 $G$ 上的函数或子集指示函数，直接观察其在物理空间中的取值往往难以辨认全局规律；一旦转入群特征标张成的频率空间，三类看似迥异的离散难题便共享同一套谱工具：
 >
-> 1. **加性结构与代数秩的对照**：若子集 $A\subseteq\mathbb{F}_3^n$ 不含非平凡 $3$-项等差数列，其指示函数无法呈伪随机均匀分布，必在某非零频率上积聚大 Fourier 系数，从而沿某个仿射超平面产生密度增量（Roth 定理）；而若改用多项式张量的切片秩，更能将 $O(3^n/n)$ 的解析界一口气推进至指数衰减 $O(2.756^n)$。
+> 1. **加性结构与代数秩的对照**：若子集 $A\subseteq\mathbb{F}_3^n$ 不含非平凡 $3$-项等差数列，其指示函数无法呈伪随机均匀分布，必在某非零频率上积聚大 Fourier 系数，从而沿某个仿射超平面产生密度增量（Roth 定理）；而若改用多项式张量的切片秩，可将 $O(3^n/n)$ 的解析界改进至指数界 $O(2.756^n)$。
 > 2. **布尔函数噪声与坐标影响力**：在超立方体 $\{-1,1\}^n$ 上，Walsh–Hadamard 基将坐标翻转概率译为高次频率加权和。Bonami–Beckner 超压缩表明噪声算子能将低阶矩压缩至高阶矩，进而迫使任意非平凡布尔函数都存在影响力不低于 $\Omega(\operatorname{Var}(f)\frac{\ln n}{n})$ 的关键坐标（KKL 定理）。
 > 3. **常数查询性质检测与社会选择**：仅凭 $3$ 次随机查询验证 $f(x)f(y)=f(x+y)$，即可将整张长 $2^n$ 的真值表与最近线性特征标的距离控制在拒绝率之内（BLR 测试）；同一噪声稳定性公式 $\operatorname{Stab}_{-1/3}(f)$ 还把三选项 Arrow 不可能定理化为一次逐频率比较。
 >
@@ -11,28 +11,28 @@
 
 ## 5.1 有限阿贝尔群 Fourier 分析、Roth 定理、Freiman 骨架与 Cap Set 切片秩
 
-离散加性组合以有限阿贝尔群上的调和分析为起点：群的交换性保证全部不可约复表示均为一维特征标（参见卷三·第 3 章），且求和均在有限集上执行，彻底消除了连续分析中的收敛障碍。
+离散加性组合以有限阿贝尔群上的调和分析为起点：群的交换性保证全部不可约复表示均为一维特征标（参见卷三·第 3 章），且求和均在有限集上执行，消除了连续分析中的收敛性问题。
 
 > [!NOTE] 定义 5.1（有限阿贝尔群的特征标与 Fourier 变换）
 > 设 $(G,+)$ 为有限阿贝尔群。群同态 $\chi:G\to{\mathbb{C}}^\times$ 称为 $G$ 的一个**特征标**（character），全体特征标在逐点乘法下构成对偶群 $\widehat{G}$。在函数空间 ${\mathbb{C}}^G$ 上赋予归一化内积与 $L^p$ 范数（$1\le p<\infty$；注：本章复内积对第一变元线性、对第二变元共轭线性，与第 16 章及卷二·第 12 章的 Dirac 约定互换槽位）：
 >
 > $$
-> \langle f,g\rangle := \mathbb{E}_{x\in G}\bigl[f(x)\overline{g(x)}\bigr]
+> \langle f,g\rangle \coloneqq \mathbb{E}_{x\in G}\bigl[f(x)\overline{g(x)}\bigr]
 >   = \frac{1}{|G|}\sum_{x\in G} f(x)\overline{g(x)},
 >   \qquad
->   \|f\|_p := \bigl(\mathbb{E}_{x\in G}|f(x)|^p\bigr)^{1/p}.
+>   \|f\|_p \coloneqq \bigl(\mathbb{E}_{x\in G}|f(x)|^p\bigr)^{1/p}.
 > $$
 >
 > 对任意 $f\in{\mathbb{C}}^G$，定义其**Fourier 变换** $\widehat{f}:\widehat{G}\to{\mathbb{C}}$ 为
 >
 > $$
-> \widehat{f}(\chi) := \langle f,\chi\rangle = \mathbb{E}_{x\in G}\bigl[f(x)\overline{\chi(x)}\bigr], \qquad \chi\in\widehat{G}.
+> \widehat{f}(\chi) \coloneqq \langle f,\chi\rangle = \mathbb{E}_{x\in G}\bigl[f(x)\overline{\chi(x)}\bigr], \qquad \chi\in\widehat{G}.
 > $$
 >
 > 当 $G={\mathbb{Z}}/N{\mathbb{Z}}$ 时，$\widehat{G}\cong{\mathbb{Z}}/N{\mathbb{Z}}$ 由 $\chi_k(x)=e^{2\pi i kx/N}$ 参数化；当 $G=\mathbb{F}_p^n$（$p$ 为素数）时，$\widehat{G}\cong\mathbb{F}_p^n$ 由 $\chi_r(x)=\omega^{r\cdot x}$（$\omega=e^{2\pi i/p}$）参数化。
 
 > [!IMPORTANT] 定理 5.2（标准正交基、Parseval 恒等式与卷积定理）
-> 设 $G$ 为有限阿贝尔群，$f,g\in{\mathbb{C}}^G$。定义归一化卷积 $(f*g)(x):=\mathbb{E}_{y\in G}[f(y)g(x-y)]$。则：
+> 设 $G$ 为有限阿贝尔群，$f,g\in{\mathbb{C}}^G$。定义归一化卷积 $(f*g)(x)\coloneqq\mathbb{E}_{y\in G}[f(y)g(x-y)]$。则：
 >
 > 1. $\widehat{G}$ 构成 ${\mathbb{C}}^G$ 的**标准正交基**，即 $|\widehat{G}|=|G|$ 且 $\langle\chi,\psi\rangle=\mathbf{1}_{\chi=\psi}$。
 > 2. **Fourier 反演与 Plancherel / Parseval 恒等式**：
@@ -72,11 +72,11 @@ $$ $\blacksquare$
 > [!NOTE] 定义 5.3（$3$-项等差数列、和集倍增常数与加性能量）
 > 设 $G$ 为有限阿贝尔群，$A\subseteq G$ 非空。
 >
-> 1. 形如 $(x, x+d, x+2d)$（$x,d\in G$）的三元组称为**$3$-项等差数列**（3-AP）；若 $d\neq 0$ 则称为非平凡 $3$-AP。对 $f:G\to{\mathbb{C}}$，记 $3$-AP 计数泛函为 $\Lambda_3(f):=\mathbb{E}_{x,d\in G}[f(x)f(x+d)f(x+2d)]$。
-> 2. 记和集 $A+A:=\{a+b:a,b\in A\}$，称 $K:=|A+A|/|A|$ 为 $A$ 的**倍增常数**（doubling constant）。记 $r_{A+A}(s):=|\{(a,b)\in A^2:a+b=s\}|$，定义 $A$ 的**加性能量**（additive energy）为
+> 1. 形如 $(x, x+d, x+2d)$（$x,d\in G$）的三元组称为**$3$-项等差数列**（3-AP）；若 $d\neq 0$ 则称为非平凡 $3$-AP。对 $f:G\to{\mathbb{C}}$，记 $3$-AP 计数泛函为 $\Lambda_3(f)\coloneqq\mathbb{E}_{x,d\in G}[f(x)f(x+d)f(x+2d)]$。
+> 2. 记和集 $A+A\coloneqq\{a+b:a,b\in A\}$，称 $K\coloneqq|A+A|/|A|$ 为 $A$ 的**倍增常数**（doubling constant）。记 $r_{A+A}(s)\coloneqq|\{(a,b)\in A^2:a+b=s\}|$，定义 $A$ 的**加性能量**（additive energy）为
 >
 > $$
-> E(A,A) := \bigl|\{(a_1,a_2,a_3,a_4)\in A^4 : a_1+a_2=a_3+a_4\}\bigr|
+> E(A,A) \coloneqq \bigl|\{(a_1,a_2,a_3,a_4)\in A^4 : a_1+a_2=a_3+a_4\}\bigr|
 >     = \sum_{s\in G} r_{A+A}(s)^2. \tag{5.2}
 > $$
 
@@ -93,7 +93,7 @@ $$
 
 #### 例 5.4（${\mathbb{Z}}/12{\mathbb{Z}}$ 上的等谱异构和弦：相位丢失的反例）
 
-在 $G={\mathbb{Z}}/12{\mathbb{Z}}$（十二平均律音高类群）中取两个 $4$-元子集 $A=\{0,1,4,6\}$ 与 $B=\{0,1,3,7\}$。直接统计有序差值 $r_{S-S}(d)=\sum_{x\in{\mathbb{Z}}/12{\mathbb{Z}}}\mathbf{1}_S(x)\mathbf{1}_S(x+d)$ 可见：两者的 $6$ 条无序弦长按圆周短距计恰好各涵盖 $\{1,2,3,4,5,6\}$ 一次，因此 $r_{A-A}(d)=r_{B-B}(d)$ 对全部 $d\in{\mathbb{Z}}/12{\mathbb{Z}}$ 完全相等（$d=0$ 为 $4$，$d=6$ 为 $2$，其余皆为 $1$），其加性能量皆为 $4^2+2^2+10\cdot 1^2=30$。对 $r_{S-S}$ 取未归一化变换 $F_S(k):=12\widehat{\mathbf{1}_S}(k)$，由卷积定理得功率谱
+在 $G={\mathbb{Z}}/12{\mathbb{Z}}$（十二平均律音高类群）中取两个 $4$-元子集 $A=\{0,1,4,6\}$ 与 $B=\{0,1,3,7\}$。直接统计有序差值 $r_{S-S}(d)=\sum_{x\in{\mathbb{Z}}/12{\mathbb{Z}}}\mathbf{1}_S(x)\mathbf{1}_S(x+d)$ 可见：两者的 $6$ 条无序弦长按圆周短距计恰好各涵盖 $\{1,2,3,4,5,6\}$ 一次，因此 $r_{A-A}(d)=r_{B-B}(d)$ 对全部 $d\in{\mathbb{Z}}/12{\mathbb{Z}}$ 完全相等（$d=0$ 为 $4$，$d=6$ 为 $2$，其余皆为 $1$），其加性能量皆为 $4^2+2^2+10\cdot 1^2=30$。对 $r_{S-S}$ 取未归一化变换 $F_S(k)\coloneqq12\widehat{\mathbf{1}_S}(k)$，由卷积定理得功率谱
 
 $$
 |F_A(k)|^2 = |F_B(k)|^2 = \sum_{d=0}^{11} r_{S-S}(d)\,e^{-2\pi i kd/12}
@@ -102,7 +102,7 @@ $$
 
 满足 Parseval 和 $\sum_{k=0}^{11}|F_S(k)|^2 = 36+12+0 = 48 = 12|S|$。然而沿圆周升序排列的相邻间隙分别为 $(1,2,3,6)$ 与 $(1,2,4,5)$，任何仿射变换 $x\mapsto \pm x+t\pmod{12}$ 仅循环移位或翻转间隙表，故 $A$ 与 $B$ 绝非仿射等价。事实上，三阶关联计数 $|\{x\in S : x+1,x+3\in S\}|$ 在 $A$ 上为 $0$、在 $B$ 上为 $1$，表明三阶谱（bispectrum）才能捕捉二阶功率谱所遗失的相位信息。
 
-现在转向加性组合的奠基性定理：无非平凡 $3$-AP 的子集必然稀疏。在有限域模型 $\mathbb{F}_3^n$ 中，密度增量论证的结构最为澄澈。
+下面转向加性组合的核心结果：不含非平凡 $3$-AP 的子集必然稀疏。在有限域模型 $\mathbb{F}_3^n$ 中，密度增量论证的结构最为清晰。
 
 > [!IMPORTANT] 定理 5.5（有限域模型下的 Roth $3$-AP 定理）
 > 设 $A\subseteq \mathbb{F}_3^n$（$n\ge 1$）不含非平凡 $3$-项等差数列，即方程 $x+y+z=0$ 在 $A^3$ 中仅有对角解 $x=y=z$。则
@@ -111,7 +111,7 @@ $$
 > |A| < \frac{7\cdot 3^n}{n}. \tag{5.4}
 > $$
 
-**证明.** 记 $\alpha:=|A|/3^n$。在 $\mathbb{F}_3^n$ 中 $x+2d=x-d$，故 $(x,x+d,x+2d)$ 为 $3$-AP 当且仅当三者之和为 $0$。将 $\mathbf{1}_A$ 按特征标 $\chi_r(x)=\omega^{r\cdot x}$（$\omega=e^{2\pi i/3}$）展开并代入 $\Lambda_3(\mathbf{1}_A)$：
+**证明.** 记 $\alpha\coloneqq|A|/3^n$。在 $\mathbb{F}_3^n$ 中 $x+2d=x-d$，故 $(x,x+d,x+2d)$ 为 $3$-AP 当且仅当三者之和为 $0$。将 $\mathbf{1}_A$ 按特征标 $\chi_r(x)=\omega^{r\cdot x}$（$\omega=e^{2\pi i/3}$）展开并代入 $\Lambda_3(\mathbf{1}_A)$：
 
 $$
 \begin{aligned}
@@ -139,7 +139,7 @@ $$
 
 只要 $3^n \ge 2\alpha^{-2}$，左端即不小于 $\alpha^3/2$，从而存在 $r\neq 0$ 使 $|\widehat{\mathbf{1}_A}(r)|\ge \alpha^2/2$。
 
-**第二步（超平面密度增量）**：对上述 $r\neq 0$，将 $\mathbb{F}_3^n$ 划分为 $3$ 个平行仿射超平面 $H_j:=\{x\in\mathbb{F}_3^n : r\cdot x = j\}$（$j\in\mathbb{F}_3$），记 $A$ 在 $H_j$ 上的相对密度为 $\alpha_j:=|A\cap H_j|/3^{n-1}$。显然 $\alpha=(\alpha_0+\alpha_1+\alpha_2)/3$，且由 $1+\omega^{-1}+\omega^{-2}=0$ 得
+**第二步（超平面密度增量）**：对上述 $r\neq 0$，将 $\mathbb{F}_3^n$ 划分为 $3$ 个平行仿射超平面 $H_j\coloneqq\{x\in\mathbb{F}_3^n : r\cdot x = j\}$（$j\in\mathbb{F}_3$），记 $A$ 在 $H_j$ 上的相对密度为 $\alpha_j\coloneqq|A\cap H_j|/3^{n-1}$。显然 $\alpha=(\alpha_0+\alpha_1+\alpha_2)/3$，且由 $1+\omega^{-1}+\omega^{-2}=0$ 得
 
 $$
 \widehat{\mathbf{1}_A}(r)
@@ -173,7 +173,7 @@ $$
 
 其中最后一步对一切 $u=1/\alpha_0\ge 1$ 成立（在 $u=1$ 处 $\log_3 2<2$，且函数 $2u-\frac{\ln 2+2\ln u}{\ln 3}$ 的导数 $2-\frac{2}{u\ln 3}>0$）。合并两界得 $n = t + (n-t) < \frac{5}{\alpha_0} + \frac{2}{\alpha_0} = \frac{7}{\alpha_0}$，即 $\alpha_0 < 7/n$。 $\blacksquare$
 
-在整数区间 $[N]$ 中，大非零频率 $\theta\in{\mathbb{R}}/{\mathbb{Z}}$ 无法直接对齐超平面，但可借助 Dirichlet 逼近将特征标 $e^{2\pi i \theta x}$ 近似常值化于长等差子数列上，同样执行密度增量得到经典 Roth 界 $O(N/\log\log N)$。另一条并行的加性组合主线研究逆向结构问题：若 $|A+A|\le K|A|$，集合 $A$ 究竟长什么样？其基石是 Ruzsa 三角不等式与广义等差数列。
+在整数区间 $[N]$ 中，大非零频率 $\theta\in{\mathbb{R}}/{\mathbb{Z}}$ 无法直接对齐超平面，但可借助 Dirichlet 逼近将特征标 $e^{2\pi i \theta x}$ 近似常值化于长等差子数列上，同样执行密度增量得到经典 Roth 界 $O(N/\log\log N)$。另一条并行的加性组合主线研究逆向结构问题：若 $|A+A|\le K|A|$，集合 $A$ 具有何种加性结构？其基础是 Ruzsa 三角不等式与广义等差数列。
 
 > [!IMPORTANT] 命题 5.6（Ruzsa 三角不等式与 Freiman 逆定理骨架）
 > 1. **Ruzsa 三角不等式**：对阿贝尔群中任意有限非空子集 $A,B,C$，成立
@@ -183,11 +183,11 @@ $$
 > $$
 > 2. **Freiman 逆定理骨架**：称形如 $P = \{a_0 + \sum_{j=1}^d a_j x_j : 0\le x_j < L_j\}$ 的集合为 $d$-维**广义等差数列**（GAP），其体积为 $\prod_{j=1}^d L_j$。若有限集 $A\subseteq{\mathbb{Z}}$ 满足倍增界 $|A+A|\le K|A|$，则存在仅依赖 $K$ 的维数 $d(K)$ 与常数 $C(K)$，使得 $A$ 包含于某个维数至多 $d(K)$、体积至多 $C(K)|A|$ 的 GAP 之中。
 
-**证明.** 证明 (1)：对每个差元 $d\in B-C$，任选并固定一对代表 $(b_d,c_d)\in B\times C$ 使 $b_d-c_d=d$。定义映射 $\Phi:A\times(B-C)\to(A-B)\times(A-C)$ 为 $\Phi(a,d):=(a-b_d,\, a-c_d)$。给定像 $(u,v)=\Phi(a,d)$，可唯一复原 $d=v-u$，进而唯一确定 $b_d$ 以及 $a=u+b_d$。故 $\Phi$ 为单射，比较两端基数立得 (5.5)。
+**证明.** 证明 (1)：对每个差元 $d\in B-C$，任选并固定一对代表 $(b_d,c_d)\in B\times C$ 使 $b_d-c_d=d$。定义映射 $\Phi:A\times(B-C)\to(A-B)\times(A-C)$ 为 $\Phi(a,d)\coloneqq(a-b_d,\, a-c_d)$。给定像 $(u,v)=\Phi(a,d)$，可唯一复原 $d=v-u$，进而唯一确定 $b_d$ 以及 $a=u+b_d$。故 $\Phi$ 为单射，比较两端基数立得 (5.5)。
 
-至于 (2) 的论证骨架，由 Plünnecke–Ruzsa 不等式（由 (5.5) 与图论归纳建立）先控住高阶和差集 $|2A-2A|\le K^4|A|$；再借 Ruzsa 模型引理将 $A$ 局部同构地嵌入大小 $O_K(|A|)$ 的循环群 ${\mathbb{Z}}/N{\mathbb{Z}}$；继而由 Bogolyubov 引理在 Fourier 空间证明 $2A-2A$ 包含由大频率张成的低维 Bohr 集 $\{x : \|\xi_j x/N\|_{{\mathbb{R}}/{\mathbb{Z}}}\le\delta\}$；最后用 Minkowski 几何数论在 Bohr 集内掏出高密度 GAP，并借 Ruzsa 覆盖引理回推至 $A$。 $\blacksquare$
+至于 (2) 的论证骨架，由 Plünnecke–Ruzsa 不等式（由 (5.5) 与图论归纳建立）先控住高阶和差集 $|2A-2A|\le K^4|A|$；再借 Ruzsa 模型引理将 $A$ 局部同构地嵌入大小 $O_K(|A|)$ 的循环群 ${\mathbb{Z}}/N{\mathbb{Z}}$；继而由 Bogolyubov 引理在 Fourier 空间证明 $2A-2A$ 包含由大频率张成的低维 Bohr 集 $\{x : \|\xi_j x/N\|_{{\mathbb{R}}/{\mathbb{Z}}}\le\delta\}$；最后用 Minkowski 几何数论在 Bohr 集内构造出高密度 GAP，并借 Ruzsa 覆盖引理回推至 $A$。 $\blacksquare$
 
-在 $\mathbb{F}_3^n$ 中，无 $3$-AP 子集又称**帽集**（Cap Set）。定理 5.5 仅给出多对数/多项式级节省 $O(3^n/n)$，而多项式切片秩方法则以惊人的简洁性实现了指数级突破。
+在 $\mathbb{F}_3^n$ 中，无 $3$-AP 子集又称**帽集**（Cap Set）。定理 5.5 仅给出多对数/多项式级节省 $O(3^n/n)$，而多项式切片秩方法则以简洁的代数论证给出了指数级改进。
 
 > [!NOTE] 定义 5.7（三阶张量的切片秩）
 > 设 $A$ 为有限非空集合，$\mathbb{F}$ 为域。非零三阶张量 $T:A^3\to\mathbb{F}$ 称为**切片秩为 $1$**，若它可以写成以下三种分解之一：$f(x)g(y,z)$、$f(y)g(x,z)$ 或 $f(z)g(x,y)$。一般张量 $T:A^3\to\mathbb{F}$ 的**切片秩**（slice rank）$\mathrm{srank}(T)$ 定义为将 $T$ 表为若干切片秩为 $1$ 的张量之和所需的最少项数（约定零张量切片秩为 $0$）。
@@ -204,10 +204,10 @@ $$
 若 $r_1\ge |A|$ 则 $r_1+r_2+r_3\ge |A|$ 已成立；设 $r_1 < |A|$，考虑正交补子空间
 
 $$
-W := \Bigl\{h\in\mathbb{F}^A : \sum_{x\in A} h(x)f_i(x)=0,\ \forall\, 1\le i\le r_1\Bigr\},
+W \coloneqq \Bigl\{h\in\mathbb{F}^A : \sum_{x\in A} h(x)f_i(x)=0,\ \forall\, 1\le i\le r_1\Bigr\},
 $$
 
-其维数 $d:=\dim W \ge |A|-r_1$。取 $W$ 的一组基排成 $d\times |A|$ 矩阵并化为简化行阶梯形（RREF）：$d$ 个主元列恰构成单位阵 $I_d$，因此将全部 $d$ 个行向量相加所得向量 $h\in W$ 在全部 $d$ 个主元列上均取 $1\neq 0$（对任意域 $\mathbb{F}$ 皆成立，无须大域假设），故支撑大小 $|\mathrm{supp}(h)|\ge d\ge |A|-r_1$。沿第一坐标用 $h$ 收缩张量 $T$，定义 $|A|\times |A|$ 矩阵 $M(y,z):=\sum_{x\in A} h(x)T(x,y,z)$：
+其维数 $d\coloneqq\dim W \ge |A|-r_1$。取 $W$ 的一组基排成 $d\times |A|$ 矩阵并化为简化行阶梯形（RREF）：$d$ 个主元列恰构成单位阵 $I_d$，因此将全部 $d$ 个行向量相加所得向量 $h\in W$ 在全部 $d$ 个主元列上均取 $1\neq 0$（对任意域 $\mathbb{F}$ 皆成立，无须大域假设），故支撑大小 $|\mathrm{supp}(h)|\ge d\ge |A|-r_1$。沿第一坐标用 $h$ 收缩张量 $T$，定义 $|A|\times |A|$ 矩阵 $M(y,z)\coloneqq\sum_{x\in A} h(x)T(x,y,z)$：
 
 - 由 $T$ 为对角张量，$M(y,z)=h(y)\mathbf{1}_{y=z}$ 是对角阵，故 $\operatorname{rank}(M)=|\mathrm{supp}(h)|\ge |A|-r_1$。
 - 另一方面，$h\in W$ 消去了全部 $r_1$ 个第一类切片，留下
@@ -226,18 +226,18 @@ $$
 > $$
 > |A| \le 3\cdot c^n,
 >   \qquad
->   c := \min_{t\in(0,1)} \frac{1+t+t^2}{t^{2/3}} \approx 2.7551 < 2.756. \tag{5.6}
+>   c \coloneqq \min_{t\in(0,1)} \frac{1+t+t^2}{t^{2/3}} \approx 2.7551 < 2.756. \tag{5.6}
 > $$
 
 **证明.** 在 $\mathbb{F}_3[x_1,\dots,x_n,y_1,\dots,y_n,z_1,\dots,z_n]$ 中构造多项式
 
 $$
-P(x,y,z) := \prod_{i=1}^{n}\bigl(1 - (x_i+y_i+z_i)^2\bigr).
+P(x,y,z) \coloneqq \prod_{i=1}^{n}\bigl(1 - (x_i+y_i+z_i)^2\bigr).
 $$
 
 在 $\mathbb{F}_3$ 中非零元平方恒为 $1$，故 $1-(x_i+y_i+z_i)^2=\mathbf{1}_{x_i+y_i+z_i=0}$，从而对一切 $x,y,z\in\mathbb{F}_3^n$ 均有 $P(x,y,z)=\mathbf{1}_{x+y+z=0}$。因 $A$ 不含非平凡 $3$-AP，$P$ 限制在 $A^3$ 上恰为对角张量 $\mathbf{1}_{x=y=z}$。由引理 5.8，$\mathrm{srank}(P|_{A^3})=|A|$。
 
-另一方面，展开 $P(x,y,z)$：第 $i$ 个因子仅含 $x_i,y_i,z_i$ 且总次数至多 $2$，故展开式中每个单项式 $x^\alpha y^\beta z^\gamma$ 均满足 $\alpha,\beta,\gamma\in\{0,1,2\}^n$ 且总次数 $|\alpha|+|\beta|+|\gamma|\le 2n$（记 $|\alpha|:=\sum_{i=1}^n \alpha_i$）。由鸽笼原理，每个单项式中必至少有 $|\alpha|,|\beta|,|\gamma|$ 之一不超过 $\lfloor 2n/3\rfloor$。按首个不超过 $\lfloor 2n/3\rfloor$ 的多重指标将全部单项式归并，可将 $P(x,y,z)$ 写为
+另一方面，展开 $P(x,y,z)$：第 $i$ 个因子仅含 $x_i,y_i,z_i$ 且总次数至多 $2$，故展开式中每个单项式 $x^\alpha y^\beta z^\gamma$ 均满足 $\alpha,\beta,\gamma\in\{0,1,2\}^n$ 且总次数 $|\alpha|+|\beta|+|\gamma|\le 2n$（记 $|\alpha|\coloneqq\sum_{i=1}^n \alpha_i$）。由鸽笼原理，每个单项式中必至少有 $|\alpha|,|\beta|,|\gamma|$ 之一不超过 $\lfloor 2n/3\rfloor$。按首个不超过 $\lfloor 2n/3\rfloor$ 的多重指标将全部单项式归并，可将 $P(x,y,z)$ 写为
 
 $$
 P(x,y,z) = \sum_{|\alpha|\le 2n/3} x^\alpha G_\alpha(y,z)
@@ -245,7 +245,7 @@ P(x,y,z) = \sum_{|\alpha|\le 2n/3} x^\alpha G_\alpha(y,z)
            + \sum_{|\gamma|\le 2n/3} z^\gamma K_\gamma(x,y).
 $$
 
-记 $M_n:=|\{\alpha\in\{0,1,2\}^n : |\alpha|\le 2n/3\}|$，上述展开直接给出 $\mathrm{srank}(P|_{A^3})\le 3M_n$，因而 $|A|\le 3M_n$。对任意参数 $t\in(0,1)$，因 $t^{|\alpha|}\ge t^{2n/3}$ 当 $|\alpha|\le 2n/3$，由多项式展开立得 Chernoff 型界：
+记 $M_n\coloneqq|\{\alpha\in\{0,1,2\}^n : |\alpha|\le 2n/3\}|$，上述展开直接给出 $\mathrm{srank}(P|_{A^3})\le 3M_n$，因而 $|A|\le 3M_n$。对任意参数 $t\in(0,1)$，因 $t^{|\alpha|}\ge t^{2n/3}$ 当 $|\alpha|\le 2n/3$，由多项式展开立得 Chernoff 型界：
 
 $$
 (1+t+t^2)^n = \sum_{\alpha\in\{0,1,2\}^n} t^{|\alpha|}
@@ -261,12 +261,12 @@ $$
 当阿贝尔群特化为 $G=\mathbb{F}_2^n$ 并用乘法编码将定义域写成超立方体 $\{-1,1\}^n$（令 $0\mapsto +1, 1\mapsto -1$）时，特征标化为多线性单项式，离散导数、噪声算子与超压缩在此交汇。
 
 > [!NOTE] 定义 5.10（Walsh–Hadamard 展开、离散导数与坐标影响力）
-> 在均匀概率空间 $\{-1,1\}^n$ 上，对每个子集 $S\subseteq[n]$ 定义**Walsh–Hadamard 特征标** $\chi_S(x):=\prod_{i\in S} x_i$（$\chi_\emptyset\equiv 1$）。任意实函数 $f:\{-1,1\}^n\to{\mathbb{R}}$ 唯一展开为 $f(x)=\sum_{S\subseteq[n]}\widehat{f}(S)\chi_S(x)$，其中 $\widehat{f}(S)=\mathbb{E}_x[f(x)\chi_S(x)]$。记第 $k$ 层谱权重为 $W^k[f]:=\sum_{|S|=k}\widehat{f}(S)^2$。
+> 在均匀概率空间 $\{-1,1\}^n$ 上，对每个子集 $S\subseteq[n]$ 定义**Walsh–Hadamard 特征标** $\chi_S(x)\coloneqq\prod_{i\in S} x_i$（$\chi_\emptyset\equiv 1$）。任意实函数 $f:\{-1,1\}^n\to{\mathbb{R}}$ 唯一展开为 $f(x)=\sum_{S\subseteq[n]}\widehat{f}(S)\chi_S(x)$，其中 $\widehat{f}(S)=\mathbb{E}_x[f(x)\chi_S(x)]$。记第 $k$ 层谱权重为 $W^k[f]\coloneqq\sum_{|S|=k}\widehat{f}(S)^2$。
 >
 > 1. 第 $i$ 个坐标的**离散导数**（discrete derivative）定义为
 >
 > $$
-> D_i f(x) := \frac{f(x^{i\mapsto 1}) - f(x^{i\mapsto -1})}{2}
+> D_i f(x) \coloneqq \frac{f(x^{i\mapsto 1}) - f(x^{i\mapsto -1})}{2}
 >     = \sum_{S\ni i} \widehat{f}(S)\chi_{S\setminus\{i\}}(x),
 > $$
 >
@@ -275,8 +275,8 @@ $$
 >
 > $$
 > \begin{aligned}
->     \operatorname{Inf}_i(f) &:= \mathbb{E}_{x}\bigl[(D_i f(x))^2\bigr] = \sum_{S\ni i} \widehat{f}(S)^2,\\
->     \operatorname{Inf}(f) &:= \sum_{i=1}^n \operatorname{Inf}_i(f) = \sum_{S\subseteq[n]} |S|\,\widehat{f}(S)^2.
+>     \operatorname{Inf}_i(f) &\coloneqq \mathbb{E}_{x}\bigl[(D_i f(x))^2\bigr] = \sum_{S\ni i} \widehat{f}(S)^2,\\
+>     \operatorname{Inf}(f) &\coloneqq \sum_{i=1}^n \operatorname{Inf}_i(f) = \sum_{S\subseteq[n]} |S|\,\widehat{f}(S)^2.
 >   \end{aligned} \tag{5.7}
 > $$
 >
@@ -296,9 +296,9 @@ $$
 >
 > $$
 > \begin{aligned}
->   (\mathrm{T}_\rho f)(x) &:= \mathbb{E}_{y\sim N_\rho(x)}[f(y)]
+>   (\mathrm{T}_\rho f)(x) &\coloneqq \mathbb{E}_{y\sim N_\rho(x)}[f(y)]
 >     = \sum_{S\subseteq[n]} \rho^{|S|}\widehat{f}(S)\chi_S(x),\\
->   \operatorname{Stab}_\rho(f) &:= \langle f,\mathrm{T}_\rho f\rangle
+>   \operatorname{Stab}_\rho(f) &\coloneqq \langle f,\mathrm{T}_\rho f\rangle
 >     = \sum_{S\subseteq[n]} \rho^{|S|}\widehat{f}(S)^2.
 > \end{aligned} \tag{5.9}
 > $$
@@ -360,12 +360,12 @@ $$
 
 两端同除以 $\|\mathrm{T}_\rho f\|_2>0$，即得 $\|\mathrm{T}_\rho f\|_2\le \|f\|_{4/3}$。最后注意到 $\operatorname{Stab}_{1/3}(f)=\langle f,\mathrm{T}_{1/3}f\rangle=\|\mathrm{T}_{1/\sqrt{3}} f\|_2^2$。 $\blacksquare$
 
-将 $(4/3,2)$-超压缩施加于每个坐标的离散导数 $D_i f$（其取值落在 $\{-1,0,1\}$ 中，支撑测度恰为 $\operatorname{Inf}_i(f)$），便以极短篇幅攻克布尔分析的里程碑定理。
+将 $(4/3,2)$-超压缩施加于每个坐标的离散导数 $D_i f$（其取值落在 $\{-1,0,1\}$ 中，支撑测度恰为 $\operatorname{Inf}_i(f)$），即可简短地证明布尔分析的如下核心定理。
 
 > [!IMPORTANT] 定理 5.13（KKL（Kahn–Kalai–Linial）定理）
 > 设 $f:\{-1,1\}^n\to\{-1,1\}$（$n\ge 1$）。
 >
-> 1. **边等周形式**：若 $f$ 非常值，记归一化总影响力 $\widetilde{I}(f):=\operatorname{Inf}(f)/\operatorname{Var}(f)\ge 1$，则
+> 1. **边等周形式**：若 $f$ 非常值，记归一化总影响力 $\widetilde{I}(f)\coloneqq\operatorname{Inf}(f)/\operatorname{Var}(f)\ge 1$，则
 >
 > $$
 > \max_{1\le i\le n} \operatorname{Inf}_i(f) \ge \frac{9}{\widetilde{I}(f)^2}\,9^{-\widetilde{I}(f)}. \tag{5.11}
@@ -398,7 +398,7 @@ $$
   \ge 3\sum_{S\neq\emptyset} 3^{-|S|}\widehat{f}(S)^2.
 $$
 
-因 $f$ 非常值，$\operatorname{Var}(f)=\sum_{S\neq\emptyset}\widehat{f}(S)^2>0$，故 $p_S:=\widehat{f}(S)^2/\operatorname{Var}(f)$ 构成非空子集上的概率分布，其集合大小的期望恰为 $\sum_{S\neq\emptyset}|S|p_S=\operatorname{Inf}(f)/\operatorname{Var}(f)=\widetilde{I}(f)$。对凸函数 $s\mapsto 3^{-s}$ 应用 Jensen 不等式，得
+因 $f$ 非常值，$\operatorname{Var}(f)=\sum_{S\neq\emptyset}\widehat{f}(S)^2>0$，故 $p_S\coloneqq\widehat{f}(S)^2/\operatorname{Var}(f)$ 构成非空子集上的概率分布，其集合大小的期望恰为 $\sum_{S\neq\emptyset}|S|p_S=\operatorname{Inf}(f)/\operatorname{Var}(f)=\widetilde{I}(f)$。对凸函数 $s\mapsto 3^{-s}$ 应用 Jensen 不等式，得
 
 $$
 3\sum_{S\neq\emptyset} 3^{-|S|}\widehat{f}(S)^2
@@ -406,7 +406,7 @@ $$
   \ge 3\operatorname{Var}(f)\cdot 3^{-\widetilde{I}(f)}.
 $$
 
-另一方面，记 $M:=\max_{1\le i\le n}\operatorname{Inf}_i(f)$，显然有
+另一方面，记 $M\coloneqq\max_{1\le i\le n}\operatorname{Inf}_i(f)$，显然有
 
 $$
 \sum_{i=1}^n \operatorname{Inf}_i(f)^{3/2}
@@ -424,14 +424,14 @@ $$
 $$
 M \ge \frac{9}{(\frac{1}{4}\ln n)^2}\,9^{-\frac{1}{4}\ln n}
       = \frac{144\, n^{\alpha}}{(\ln n)^3}\cdot \frac{\ln n}{n},
-      \qquad \alpha := 1 - \frac{\ln 3}{2}.
+      \qquad \alpha \coloneqq 1 - \frac{\ln 3}{2}.
 $$
 
-  因 $e^{1.1}>3$ 故 $\alpha > 1 - 0.55 = 0.45$。令 $u:=\alpha\ln n>0$，由 Taylor 展开 $e^u > u^3/6$ 得 $\frac{n^\alpha}{(\ln n)^3}=\frac{\alpha^3 e^u}{u^3}>\frac{(0.45)^3}{6}>0.015$，于是 $144\,n^\alpha/(\ln n)^3 > 2.16 > \frac{1}{4}\ge \frac{1}{4}\operatorname{Var}(f)$，(5.12) 亦成立。 $\blacksquare$
+  因 $e^{1.1}>3$ 故 $\alpha > 1 - 0.55 = 0.45$。令 $u\coloneqq\alpha\ln n>0$，由 Taylor 展开 $e^u > u^3/6$ 得 $\frac{n^\alpha}{(\ln n)^3}=\frac{\alpha^3 e^u}{u^3}>\frac{(0.45)^3}{6}>0.015$，于是 $144\,n^\alpha/(\ln n)^3 > 2.16 > \frac{1}{4}\ge \frac{1}{4}\operatorname{Var}(f)$，(5.12) 亦成立。 $\blacksquare$
 
 KKL 定理的下界在阶数上是否还能继续提高？答案是否定的：下面的部落函数在保持近似平衡（$\operatorname{Var}(f)\approx 1$）的同时，将每个坐标的影响力均匀压低到了 $\Theta(\frac{\ln n}{n})$。
 
-#### 例 5.14（部落函数（Tribes）紧逼 KKL 界与经典布尔函数对照）
+#### 例 5.14（部落函数（Tribes）达到 KKL 下界阶数与典型布尔函数对照）
 
 将 $n=sw$ 名选民划分为 $s$ 个互不相交、各含 $w$ 人的“部落”，约定 $-1$ 表示赞成（真）、$+1$ 表示反对（假），定义**部落函数** $\mathrm{Tribes}_{w,s}:\{-1,1\}^{sw}\to\{-1,1\}$ 为析取范式：当且仅当至少有一个部落全员投 $-1$ 时输出 $-1$。在均匀随机投票下，单个部落全员投 $-1$ 的概率为 $2^{-w}$，故
 
@@ -448,18 +448,18 @@ $$
   = \frac{\ln n}{n}\bigl(1\pm o(1)\bigr).
 $$
 
-这表明 (5.12) 中的 $\frac{\ln n}{n}$ 因子对平衡布尔函数而言在常数因子内最优！与另外三类基准函数对比尤为鲜明：
+这表明 (5.12) 中的 $\frac{\ln n}{n}$ 因子对平衡布尔函数而言在常数因子内最优。与另外三类基准函数对比如下：
 
 - **独裁函数** $\mathrm{Dict}_n(x)=x_1$：$\operatorname{Inf}_1=1$，其余为 $0$，$\operatorname{Inf}=1$，$\operatorname{Stab}_\rho=\rho$；
 - **多数函数** $\mathrm{Maj}_n(x)=\operatorname{sgn}(\sum_{i=1}^n x_i)$（$n$ 奇）：对称且每坐标影响力为 $2^{-(n-1)}\binom{n-1}{(n-1)/2}\sim\sqrt{\frac{2}{\pi n}}$，总影响力 $\Theta(\sqrt{n})$，远大于部落函数的 $\Theta(\ln n)$；
-- **奇偶函数** $\mathrm{Parity}_n(x)=\prod_{i=1}^n x_i$：每坐标影响力均为 $1$，总影响力达极大值 $n$，但噪声稳定性 $\operatorname{Stab}_\rho=\rho^n$ 随维数指数坍缩。
+- **奇偶函数** $\mathrm{Parity}_n(x)=\prod_{i=1}^n x_i$：每坐标影响力均为 $1$，总影响力达极大值 $n$，但噪声稳定性 $\operatorname{Stab}_\rho=\rho^n$ 随维数呈指数衰减。
 
 ## 5.3 性质检测、BLR 线性测试、图性质测试与 Arrow 不可能定理
 
 在海量输入场景下，通读整张长为 $2^n$ 的真值表或 $n^2$ 阶邻接矩阵代价不可承受。性质检测理论考察：仅用与输入规模无关（仅依赖容差 $\varepsilon$）的随机查询次数，能否高概率区分“满足性质 $\mathcal{P}$”与“远离 $\mathcal{P}$”两类对象？
 
 > [!NOTE] 定义 5.15（归一化距离与性质检测器）
-> 设 $\Omega$ 为有限域上的函数或离散对象空间，$\operatorname{dist}(f,g)\in[0,1]$ 为归一化 Hamming 距离（对布尔函数即 $\mathbb{P}_x[f(x)\neq g(x)]$）。给定性质 $\mathcal{P}\subseteq\Omega$，称 $f\in\Omega$ 距 $\mathcal{P}$ 至少 $\varepsilon$-远（$\varepsilon$-far），若 $\operatorname{dist}(f,\mathcal{P}):=\min_{g\in\mathcal{P}}\operatorname{dist}(f,g)\ge\varepsilon$。称随机查询算法 $\mathcal{T}$ 为 $\mathcal{P}$ 的**$(q,\varepsilon)$-性质检测器**，若 $\mathcal{T}$ 对输入 $f$ 至多作 $q$ 次黑盒查询，并满足：
+> 设 $\Omega$ 为有限域上的函数或离散对象空间，$\operatorname{dist}(f,g)\in[0,1]$ 为归一化 Hamming 距离（对布尔函数即 $\mathbb{P}_x[f(x)\neq g(x)]$）。给定性质 $\mathcal{P}\subseteq\Omega$，称 $f\in\Omega$ 距 $\mathcal{P}$ 至少 $\varepsilon$-远（$\varepsilon$-far），若 $\operatorname{dist}(f,\mathcal{P})\coloneqq\min_{g\in\mathcal{P}}\operatorname{dist}(f,g)\ge\varepsilon$。称随机查询算法 $\mathcal{T}$ 为 $\mathcal{P}$ 的**$(q,\varepsilon)$-性质检测器**，若 $\mathcal{T}$ 对输入 $f$ 至多作 $q$ 次黑盒查询，并满足：
 >
 > 1. **完备性**：若 $f\in\mathcal{P}$，则 $\mathbb{P}[\mathcal{T}^f\text{ 接受}]\ge 2/3$（若恒等于 $1$ 则称单边误差检测器）；
 > 2. **可靠性**：若 $\operatorname{dist}(f,\mathcal{P})\ge\varepsilon$，则 $\mathbb{P}[\mathcal{T}^f\text{ 拒绝}]\ge 2/3$。
@@ -467,7 +467,7 @@ $$
 布尔函数 Fourier 分析最经典的应用，是线性性质（全体群特征标集合 $\mathcal{L}=\{\chi_S : S\subseteq[n]\}$）的 $3$-查询单边检测器。
 
 > [!IMPORTANT] 定理 5.16（BLR（Blum–Luby–Rubinfeld）线性测试）
-> 对黑盒函数 $f:\mathbb{F}_2^n\to\{-1,1\}$，单轮 **BLR 测试**独立均匀抽取 $x,y\in\mathbb{F}_2^n$，查询 $f(x), f(y), f(x+y)$，并在 $f(x)f(y)=f(x+y)$ 时接受、否则拒绝。记单轮拒绝概率为 $\delta:=\mathbb{P}_{x,y}[f(x)f(y)\neq f(x+y)]$。则：
+> 对黑盒函数 $f:\mathbb{F}_2^n\to\{-1,1\}$，单轮 **BLR 测试**独立均匀抽取 $x,y\in\mathbb{F}_2^n$，查询 $f(x), f(y), f(x+y)$，并在 $f(x)f(y)=f(x+y)$ 时接受、否则拒绝。记单轮拒绝概率为 $\delta\coloneqq\mathbb{P}_{x,y}[f(x)f(y)\neq f(x+y)]$。则：
 >
 > 1. **精确谱恒等式**：$1 - 2\delta = \mathbb{E}_{x,y}[f(x)f(y)f(x+y)] = \sum_{S\subseteq[n]} \widehat{f}(S)^3$。
 > 2. **完备性**：若 $f\in\mathcal{L}$，则 $\delta=0$（测试以概率 $1$ 接受）。
@@ -505,19 +505,19 @@ $$
 
 **证明.** 若 $G$ 无三角形，任何抽样都不可能见三角形，故接受概率恒为 $1$。若 $G$ 距无三角形至少 $\varepsilon$-远，由三角形移除引理，单次均匀抽取无序三元组命中三角形的概率至少为 $\delta(\varepsilon)$，因此 $r$ 次独立重复全部落空的概率至多 $(1-\delta(\varepsilon))^r\le e^{-\delta(\varepsilon)r}\le 1/3$，拒绝概率至少 $2/3$。 $\blacksquare$
 
-耐人寻味的是，虽然命题 5.17 的查询次数与 $n$ 无关，它对 $\varepsilon$ 的依赖却与 BLR 的 $O(1/\varepsilon)$ 截然不同：利用整数集中 Behrend 构造的高密度无 $3$-AP 子集（大小 $N\exp(-c\sqrt{\ln N})$）可编码出三部图，使每条边仅属唯一三角形却距无三角形 $\varepsilon$-远，从而迫使任何无三角形检测器的查询复杂度下界超越一切 $\operatorname{poly}(1/\varepsilon)$（达 $\varepsilon^{-\Omega(\log(1/\varepsilon))}$）。这一非多项式障碍与第 5.1 节的 $3$-AP 极值问题遥相呼应。
+值得注意的是，虽然命题 5.17 的查询次数与 $n$ 无关，它对 $\varepsilon$ 的依赖却与 BLR 的 $O(1/\varepsilon)$ 截然不同：利用整数集中 Behrend 构造的高密度无 $3$-AP 子集（大小 $N\exp(-c\sqrt{\ln N})$）可编码出三部图，使每条边仅属唯一三角形却距无三角形 $\varepsilon$-远，从而迫使任何无三角形检测器的查询复杂度下界超越一切 $\operatorname{poly}(1/\varepsilon)$（达 $\varepsilon^{-\Omega(\log(1/\varepsilon))}$）。这一非多项式障碍与第 5.1 节的 $3$-AP 极值问题遥相呼应。
 
-作为本章理论的高潮，我们用第 5.2 节的噪声稳定性公式 $\operatorname{Stab}_{-1/3}(f)$ 完整证明社会选择理论的基石——Arrow 不可能定理。
+作为本章的主要应用之一，我们用第 5.2 节的噪声稳定性公式 $\operatorname{Stab}_{-1/3}(f)$ 完整证明社会选择理论中的 Arrow 不可能定理。
 
 > [!IMPORTANT] 定理 5.18（Arrow 不可能定理（Fourier 证法））
 > 设有 $n$ 名选民与 $3$ 个候选选项 $\{a,b,c\}$。每名选民独立提交 $\{a,b,c\}$ 上的严格全序，社会选择规则将选民偏好组合映为 $\{a,b,c\}$ 上的一个严格全序，并满足：
 >
-> 1. **全体一致（Unanimity）**：若全体选民均排 $u\succ v$，则社会必排 $u\succ v$；
-> 2. **无关选项独立性（IIA）**：社会对任意两项 $u,v$ 的先后次序，仅取决于每位选民对 $u,v$ 的相对排序。
+> 1. **全体一致**（Unanimity）：若全体选民均排 $u\succ v$，则社会必排 $u\succ v$；
+> 2. **无关选项独立性**（IIA）：社会对任意两项 $u,v$ 的先后次序，仅取决于每位选民对 $u,v$ 的相对排序。
 >
 > 则该规则必为**独裁规则**：存在唯一固定选民 $k\in[n]$，使得社会排序恒等于第 $k$ 名选民的个人排序。
 
-**证明.** **第一步（六条两两规则坍缩为同一奇布尔函数）**：由 IIA，对每对有序相异选项 $(u,v)$ 存在布尔函数 $F_{uv}:2^{[n]}\to\{0,1\}$，使社会排 $u\succ v$ 当且仅当 $F_{uv}(S)=1$（$S$ 为排 $u\succ v$ 的选民集合）。任取 $S\subseteq[n]$ 及 $\{a,b,c\}$ 的任意排列 $(u,v,w)$，构造选民配置：$S$ 中选民皆排 $u\succ v\succ w$，$S^c$ 中选民皆排 $v\succ w\succ u$。此时全体选民均排 $v\succ w$，由全体一致社会必排 $v\succ w$；而支持 $u\succ v$ 与支持 $u\succ w$ 的选民集同为 $S$。若 $F_{uv}(S)=1$，则社会排 $u\succ v$ 且 $v\succ w$，传递性迫使社会排 $u\succ w$，故 $F_{uw}(S)=1$。互换 $v,w$ 得反向蕴含，即 $F_{uv}=F_{uw}$。对称地，令 $S$ 排 $w\succ u\succ v$、$S^c$ 排 $v\succ w\succ u$（全体排 $w\succ u$），传递性推出 $F_{uv}=F_{wv}$。由此六条函数两两连通，全部相等：记为同一函数 $F$。用 $x\in\{-1,1\}^n$ 编码偏好（$x_i=+1$ 表示选民 $i$ 排 $u\succ v$），定义 $f:\{-1,1\}^n\to\{-1,1\}$ 使 $f(x)=2F(\{i:x_i=1\})-1$。因社会排序反对称（$v\succ u$ 当且仅当非 $u\succ v$），有 $F_{vu}(S^c)=1-F_{uv}(S)$，结合 $F_{vu}=F_{uv}=F$ 立得 $f(-x)=-f(x)$（$f$ 为奇函数），且全体一致给出 $f(1,\dots,1)=1$。
+**证明.** **第一步（六条两两规则归约为同一奇布尔函数）**：由 IIA，对每对有序相异选项 $(u,v)$ 存在布尔函数 $F_{uv}:2^{[n]}\to\{0,1\}$，使社会排 $u\succ v$ 当且仅当 $F_{uv}(S)=1$（$S$ 为排 $u\succ v$ 的选民集合）。任取 $S\subseteq[n]$ 及 $\{a,b,c\}$ 的任意排列 $(u,v,w)$，构造选民配置：$S$ 中选民皆排 $u\succ v\succ w$，$S^c$ 中选民皆排 $v\succ w\succ u$。此时全体选民均排 $v\succ w$，由全体一致社会必排 $v\succ w$；而支持 $u\succ v$ 与支持 $u\succ w$ 的选民集同为 $S$。若 $F_{uv}(S)=1$，则社会排 $u\succ v$ 且 $v\succ w$，传递性迫使社会排 $u\succ w$，故 $F_{uw}(S)=1$。互换 $v,w$ 得反向蕴含，即 $F_{uv}=F_{uw}$。对称地，令 $S$ 排 $w\succ u\succ v$、$S^c$ 排 $v\succ w\succ u$（全体排 $w\succ u$），传递性推出 $F_{uv}=F_{wv}$。由此六条函数两两连通，全部相等：记为同一函数 $F$。用 $x\in\{-1,1\}^n$ 编码偏好（$x_i=+1$ 表示选民 $i$ 排 $u\succ v$），定义 $f:\{-1,1\}^n\to\{-1,1\}$ 使 $f(x)=2F(\{i:x_i=1\})-1$。因社会排序反对称（$v\succ u$ 当且仅当非 $u\succ v$），有 $F_{vu}(S^c)=1-F_{uv}(S)$，结合 $F_{vu}=F_{uv}=F$ 立得 $f(-x)=-f(x)$（$f$ 为奇函数），且全体一致给出 $f(1,\dots,1)=1$。
 
 **第二步（随机排序与 $\operatorname{Stab}_{-1/3}(f)$ 恒等式）**：令 $n$ 名选民各自独立均匀地从 $6$ 种严格全序中抽取个人排序。记 $(a,b),(b,c),(c,a)$ 的选民偏好向量分别为 $X,Y,Z\in\{-1,1\}^n$。对每个坐标 $i$，三元组 $(X_i,Y_i,Z_i)$ 均匀分布于去掉全同循环 $(1,1,1)$ 与 $(-1,-1,-1)$ 后的 $6$ 个顶点上。直接核对全部 $6$ 种配置可见：$X_i,Y_i,Z_i$ 各自边缘均匀于 $\{-1,1\}$，且 $\mathbb{E}[X_i Y_i]=\frac{2\cdot 1+4\cdot(-1)}{6}=-\frac{1}{3}$。因而对任意 $S,T\subseteq[n]$，坐标独立性给出
 
@@ -544,13 +544,13 @@ $$
 
 #### 例 5.19（定量 Condorcet 悖论与三人多数决循环概率）
 
-将定理 5.18 证明中的三乘积和记作 $R:=f(X)f(Y)+f(Y)f(Z)+f(Z)f(X)$：当输出无环时 $R=-1$，出现 Condorcet 循环（$a\succ b\succ c\succ a$ 或反向）时 $R=3$。于是 $\mathbb{E}[R]=4\mathbb{P}[\text{循环}]-1$，立得定量公式
+将定理 5.18 证明中的三乘积和记作 $R\coloneqq f(X)f(Y)+f(Y)f(Z)+f(Z)f(X)$：当输出无环时 $R=-1$，出现 Condorcet 循环（$a\succ b\succ c\succ a$ 或反向）时 $R=3$。于是 $\mathbb{E}[R]=4\mathbb{P}[\text{循环}]-1$，立得定量公式
 
 $$
 \mathbb{P}[\text{Condorcet 循环}] = \frac{1 + 3\operatorname{Stab}_{-1/3}(f)}{4}.
 $$
 
-对三人多数决 $\mathrm{Maj}_3(x)=\frac{1}{2}(x_1+x_2+x_3-x_1x_2x_3)$，有 $W^1[\mathrm{Maj}_3]=3/4$、$W^3[\mathrm{Maj}_3]=1/4$，从而 $\operatorname{Stab}_{-1/3}(\mathrm{Maj}_3)=\frac{3}{4}(-\frac{1}{3})+\frac{1}{4}(-\frac{1}{27})=-\frac{7}{27}$，代入得 $\mathbb{P}[\text{循环}]=\frac{1-7/9}{4}=\frac{1}{18}$。直接计数 $6^3=216$ 种选民配置：唯有 $(abc,bca,cab)$ 的 $6$ 种排列与 $(acb,cba,bac)$ 的 $6$ 种排列产生循环，恰为 $12/216=1/18$，与谱公式严丝合缝。
+对三人多数决 $\mathrm{Maj}_3(x)=\frac{1}{2}(x_1+x_2+x_3-x_1x_2x_3)$，有 $W^1[\mathrm{Maj}_3]=3/4$、$W^3[\mathrm{Maj}_3]=1/4$，从而 $\operatorname{Stab}_{-1/3}(\mathrm{Maj}_3)=\frac{3}{4}(-\frac{1}{3})+\frac{1}{4}(-\frac{1}{27})=-\frac{7}{27}$，代入得 $\mathbb{P}[\text{循环}]=\frac{1-7/9}{4}=\frac{1}{18}$。直接计数 $6^3=216$ 种选民配置：唯有 $(abc,bca,cab)$ 的 $6$ 种排列与 $(acb,cba,bac)$ 的 $6$ 种排列产生循环，恰为 $12/216=1/18$，与谱公式完全一致。
 
 > [!WARNING] 两类高频结构陷阱：仿射偏移与非平移不变模式
 > 1. **混淆线性特征标与仿射布尔函数**：常值函数 $f\equiv -1$（或负特征标 $-\chi_S$）在 $\mathbb{F}_2$-模 $2$ 意义下是仿射函数，但对任意 $x,y$ 均有 $f(x)f(y)=1\neq -1=f(x+y)$，BLR 线性测试的拒绝概率高达 $\delta=1$，而其所有 $\widehat{f}(S)\le 0$ 恰印证 $1-2\delta=-1=\sum_S \widehat{f}(S)^3$。若欲测试仿射性（允许常数偏置），须改用 $4$-查询测试 $f(x)f(y)f(z)=f(x+y+z)$。
@@ -660,13 +660,13 @@ Parity15 1.0000 1.0000 15.000 0.0451  0.0000  1.0000
 Maj3 Stab(-1/3)=-0.259259, P(cycle)=0.055556
 ```
 
-实测数据全面印证本章定理：在 $n=15$ 维下，$\mathrm{Tribes}_{3,5}$ 保持近乎满方差（$\operatorname{Var}=0.9993$），却将最大影响力压低至 $0.1465=\frac{1}{4}(7/8)^4$（显著低于 $\mathrm{Maj}_{15}$ 的 $\binom{14}{7}/2^{14}=0.2095$），总影响力仅为 $2.198$，紧逼定理 5.13 的 $\Theta(\frac{\ln n}{n})$ 下界（显式常数 $1/4$ 给出 $0.0451$）；而 $\mathrm{Dict}_{15}$ 与 $\mathrm{Parity}_{15}$ 皆为线性特征标，BLR 接受率精确为 $1.0000$，但 $\mathrm{Parity}_{15}$ 的 $\operatorname{Stab}_{1/3}=3^{-15}\approx 7\times 10^{-8}$ 趋近于零。最后一行对 $\mathrm{Maj}_3$ 算得 $\operatorname{Stab}_{-1/3}=-7/27\approx -0.259259$ 与 Condorcet 循环概率 $1/18\approx 0.055556$，与例 5.19 完全一致。
+实测数据全面印证本章定理：在 $n=15$ 维下，$\mathrm{Tribes}_{3,5}$ 保持近乎满方差（$\operatorname{Var}=0.9993$），却将最大影响力压低至 $0.1465=\frac{1}{4}(7/8)^4$（显著低于 $\mathrm{Maj}_{15}$ 的 $\binom{14}{7}/2^{14}=0.2095$），总影响力仅为 $2.198$，达到定理 5.13 的 $\Theta(\frac{\ln n}{n})$ 下界阶数（显式常数 $1/4$ 给出 $0.0451$）；而 $\mathrm{Dict}_{15}$ 与 $\mathrm{Parity}_{15}$ 皆为线性特征标，BLR 接受率精确为 $1.0000$，但 $\mathrm{Parity}_{15}$ 的 $\operatorname{Stab}_{1/3}=3^{-15}\approx 7\times 10^{-8}$ 趋近于零。最后一行对 $\mathrm{Maj}_3$ 算得 $\operatorname{Stab}_{-1/3}=-7/27\approx -0.259259$ 与 Condorcet 循环概率 $1/18\approx 0.055556$，与例 5.19 完全一致。
 
 > [!NOTE] 多维视角与跨卷贯通：从群表示到谱扩张与概率可检验证明
-> 本章的有限阿贝尔 Fourier 引擎在全书六卷中承上启下：
+> 本章的有限阿贝尔群 Fourier 分析方法与全书各卷紧密相连：
 >
-> 1. **分析与代数根基**：定理 5.2 是卷二·第 9 章连续 Fourier 变换与卷积定理的有限离散版本，也是卷三·第 3 章有限群特征标正交关系在阿贝尔群（一维表示）上的具体化；而 Cap Set 的切片秩论证则提示当解析界遇阻时，有限域上的多线性代数能给出更尖锐的指数控制。
-> 2. **图谱与随机性接口**：$\{-1,1\}^n$ 上的噪声算子 $\mathrm{T}_\rho$ 本质上是带噪声超立方体凯莱图的马尔可夫转移算子，第 6 章将把这一特征值视角推广至一般正则图的 Laplacian 谱隙、Cheeger 等周不等式与扩图构造。
+> 1. **分析与代数根基**：定理 5.2 是卷二·第 9 章连续 Fourier 变换与卷积定理的有限离散版本，也是卷三·第 3 章有限群特征标正交关系在阿贝尔群（一维表示）上的具体化；而 Cap Set 的切片秩论证则提示当解析界遇阻时，有限域上的多线性代数能给出更紧致的指数上界。
+> 2. **图谱与随机性接口**：$\{-1,1\}^n$ 上的噪声算子 $\mathrm{T}_\rho$ 本质上是带噪声超立方体 Cayley 图的 Markov 转移算子，第 6 章将把这一特征值视角推广至一般正则图的 Laplacian 谱隙、Cheeger 等周不等式与扩图构造。
 > 3. **复杂度与 PCP 接口**：定理 5.16 的常数查询 BLR 线性测试及局部自校正机制，是第 15 章长码测试（Long Code）与 PCP 定理（$\mathsf{NP}=\mathsf{PCP}(O(\log n),O(1))$）的核心构件；而 KKL 与噪声稳定性方法则构成了唯一博弈猜想（UGC）与最优近似硬度分析的标准工具。
 
 ## 本章习题
@@ -680,4 +680,4 @@ Maj3 Stab(-1/3)=-0.259259, P(cycle)=0.055556
 $$
 \max_{1\le k\le N-1} |\widehat{\mathbf{1}_A}(k)| \ge \frac{\alpha^2 - 1/N}{1-\alpha}.
 $$
-6. **5.6** **[编程]**  编写自包含 Python 程序（固定随机种子），在 $n=6$ 维空间 $\mathbb{F}_2^6$ 上构造四类布尔函数：（a）线性特征标 $\chi_S$；（b）将线性特征标随机翻转 $10\%$ 真值项的扰动函数；（c）二次弯曲函数（Bent 函数）$b(x)=(-1)^{x_0 x_1+x_2 x_3+x_4 x_5}$；（d）前 $5$ 位多数函数 $\mathrm{Maj}_5$。分别计算其精确 Walsh–Hadamard 谱、最近线性距离 $\min_S\operatorname{dist}(f,\chi_S)$、BLR 理论接受率 $\frac{1}{2}+\frac{1}{2}\sum_S\widehat{f}(S)^3$，并与 $M=20\,000$ 次蒙特卡洛 $3$-查询抽样结果逐项核对。
+6. **5.6** **[编程]**  编写自包含 Python 程序（固定随机种子），在 $n=6$ 维空间 $\mathbb{F}_2^6$ 上构造四类布尔函数：(a) 线性特征标 $\chi_S$；(b) 将线性特征标随机翻转 $10\%$ 真值项的扰动函数；(c) 二次弯曲函数（Bent 函数）$b(x)=(-1)^{x_0 x_1+x_2 x_3+x_4 x_5}$；(d) 前 $5$ 位多数函数 $\mathrm{Maj}_5$。分别计算其精确 Walsh–Hadamard 谱、最近线性距离 $\min_S\operatorname{dist}(f,\chi_S)$、BLR 理论接受率 $\frac{1}{2}+\frac{1}{2}\sum_S\widehat{f}(S)^3$，并与 $M=20\,000$ 次蒙特卡洛 $3$-查询抽样结果逐项核对。

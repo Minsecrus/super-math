@@ -4,7 +4,7 @@
 \section*{第~16 章\texorpdfstring{\quad}{ }量子计算、量子信息论与量子纠错}
 
 \begin{solution}[\ref{ex:ch16-1}]
-令 $P:=\ket{s}\bra{s}$。由于 $\ket{s}$ 为单位向量（$\braket{s}{s}=1$），$P$ 满足 $P^\dagger=P$ 与幂等性 $P^2=\ket{s}\braket{s}{s}\bra{s}=P$。由此直接验证 $D=2P-I$ 的 Hermitian 性与自逆酉性：
+令 $P\coloneqq\ket{s}\bra{s}$。由于 $\ket{s}$ 为单位向量（$\braket{s}{s}=1$），$P$ 满足 $P^\dagger=P$ 与幂等性 $P^2=\ket{s}\braket{s}{s}\bra{s}=P$。由此直接验证 $D=2P-I$ 的 Hermitian 性与自逆酉性：
 \[
   D^\dagger = 2P^\dagger - I = 2P - I = D,
 \]
@@ -15,7 +15,7 @@
 
 对 $N=4, M=1$，旋转基准角满足 $\sin\theta=\frac{1}{\sqrt{4}}=\frac{1}{2}$，故 $\theta=\frac{\pi}{6}$。由定理~\ref{thm:ch16-grover} 公式 \eqref{eq:ch16-grover}：
 \begin{itemize}
-  \item $k=1$ 时：$(2\cdot 1+1)\theta = 3\cdot\frac{\pi}{6} = \frac{\pi}{2}$，命中概率 $p_1 = \sin^2(\pi/2) = 1$（单次查询即可确定性找出目标！）；
+  \item $k=1$ 时：$(2\cdot 1+1)\theta = 3\cdot\frac{\pi}{6} = \frac{\pi}{2}$，命中概率 $p_1 = \sin^2(\pi/2) = 1$（单次查询即可确定性找出目标）；
   \item $k=2$ 时：$(2\cdot 2+1)\theta = 5\cdot\frac{\pi}{6}$，命中概率 $p_2 = \sin^2(5\pi/6) = \frac{1}{4}$。
 \end{itemize}
 这是因为 $k=1$ 时态矢量已经精确转至目标轴 $\ket{w}$，继续执行第二次迭代将再逆时针旋转 $2\theta=\pi/3$，越过目标轴转入第二象限（距目标轴偏离 $\pi/3$），导致概率回落至 $\cos^2(\pi/3)=1/4$。
@@ -32,15 +32,15 @@
 \[
   \rho_A = p\ket{0}\bra{0} + (1-p)\ket{1}\bra{1} = \begin{pmatrix} p & 0 \\ 0 & 1-p \end{pmatrix}.
 \]
-其两个本征值为 $p$ 与 $1-p$，故 von Neumann 熵恰等于二元 Shannon 熵：
+其两个特征值为 $p$ 与 $1-p$，故 von Neumann 熵恰等于二元 Shannon 熵：
 \[
-  S(\rho_A) = h_2(p) := -p\log_2 p - (1-p)\log_2(1-p).
+  S(\rho_A) = h_2(p) \coloneqq -p\log_2 p - (1-p)\log_2(1-p).
 \]
 当 $p=0$ 或 $p=1$ 时，$\ket{\psi_p}$ 为直积态 $\ket{11}$ 或 $\ket{00}$，$\rho_A$ 为纯态且 $S(\rho_A)=0$；当 $p=\tfrac12$ 时，$\ket{\psi_{1/2}}=\ket{\Phi^+}$ 为最大纠缠 Bell 态，$\rho_A=\tfrac12 I_2$，此时 $S(\rho_A)=-\tfrac12\log_2\tfrac12-\tfrac12\log_2\tfrac12=1$ 比特，达到单量子比特熵的绝对极大值。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch16-3}]
-在 Hadamard 基 $\ket{\pm}=\frac{1}{\sqrt{2}}(\ket{0}\pm\ket{1})$ 下，$X\ket{\pm}=\pm\ket{\pm}$ 而 $Z\ket{\pm}=\ket{\mp}$。因此对逻辑态 $\ket{\psi_L}=\alpha\ket{+++}+\beta\ket{---}$，两个生成元 $X_1 X_2$ 与 $X_2 X_3$ 均以本征值 $+1$ 固定 $\ket{\psi_L}$。当第 $j\in\{1,2,3\}$ 位发生单比特相位翻转 $Z_j$ 时，利用 $Z_j X_j = -X_j Z_j$ 读出症状对 $(X_1 X_2, X_2 X_3)$：
+在 Hadamard 基 $\ket{\pm}=\frac{1}{\sqrt{2}}(\ket{0}\pm\ket{1})$ 下，$X\ket{\pm}=\pm\ket{\pm}$ 而 $Z\ket{\pm}=\ket{\mp}$。因此对逻辑态 $\ket{\psi_L}=\alpha\ket{+++}+\beta\ket{---}$，两个生成元 $X_1 X_2$ 与 $X_2 X_3$ 均以特征值 $+1$ 固定 $\ket{\psi_L}$。当第 $j\in\{1,2,3\}$ 位发生单比特相位翻转 $Z_j$ 时，利用 $Z_j X_j = -X_j Z_j$ 读出症状对 $(X_1 X_2, X_2 X_3)$：
 \begin{itemize}
   \item 无错：$(+1,+1)$；\quad $Z_1$ 错误：$(-1,+1)$；
   \item $Z_2$ 错误：$(-1,-1)$；\quad $Z_3$ 错误：$(+1,-1)$。
@@ -62,7 +62,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch16-4}]
-令 $\alpha := y/Q$，假设既约分数 $s/r$（$r\ge 1, \gcd(s,r)=1$）满足 $|\alpha - s/r| < \frac{1}{2r^2}$。设 $p_k/q_k$ 是 $\alpha$ 的连分数展开中满足 $q_k \le r < q_{k+1}$ 的渐近分数（若 $\alpha$ 为有限连分数最后一项 $p_m/q_m=\alpha$ 且 $q_m\le r$，只需检验 $s/r=p_m/q_m$）。反设 $s/r \neq p_k/q_k$，则整数 $|s q_k - r p_k| \ge 1$，从而
+令 $\alpha \coloneqq y/Q$，假设既约分数 $s/r$（$r\ge 1, \gcd(s,r)=1$）满足 $|\alpha - s/r| < \frac{1}{2r^2}$。设 $p_k/q_k$ 是 $\alpha$ 的连分数展开中满足 $q_k \le r < q_{k+1}$ 的渐近分数（若 $\alpha$ 为有限连分数最后一项 $p_m/q_m=\alpha$ 且 $q_m\le r$，只需检验 $s/r=p_m/q_m$）。反设 $s/r \neq p_k/q_k$，则整数 $|s q_k - r p_k| \ge 1$，从而
 \[
   \frac{1}{r q_k} \le \left|\frac{s}{r} - \frac{p_k}{q_k}\right|.
 \]
@@ -73,9 +73,9 @@
   \le \left|\frac{s}{r} - \alpha\right| + \frac{|r\alpha - s|}{q_k}
   = \left(\frac{1}{r} + \frac{1}{q_k}\right)|r\alpha - s|.
 \]
-整理得 $|r\alpha - s| \ge \frac{1}{r + q_k} \ge \frac{1}{2r}$（因 $q_k\le r$），即 $|\alpha - s/r| \ge \frac{1}{2r^2}$，与前提 $|\alpha - s/r| < \frac{1}{2r^2}$ 矛盾！故必有 $s/r = p_k/q_k$。
+整理得 $|r\alpha - s| \ge \frac{1}{r + q_k} \ge \frac{1}{2r}$（因 $q_k\le r$），即 $|\alpha - s/r| \ge \frac{1}{2r^2}$，与前提 $|\alpha - s/r| < \frac{1}{2r^2}$ 矛盾。故必有 $s/r = p_k/q_k$。
 
-当随机抽得 $s=2$ 而真阶 $r=6$ 时，$\gcd(s,r)=2>1$，连分数仅能还原既约分数 $2/6=1/3$，读出的候选分母 $r'=3$ 只是真阶 $6$ 的真因子（验证 $a^3\not\equiv 1\pmod N$ 即可察觉）。独立运行相位估计两次获得既约分母 $r_1=r/\gcd(s_1,r)$ 与 $r_2=r/\gcd(s_2,r)$ 并取最小公倍数 $\mathrm{lcm}(r_1,r_2)$：对任一素数 $p\mid r$，两独立均匀数 $s_1,s_2$ 同被 $p$ 整除的概率至多 $1/p^2$，故 $\gcd(s_1,s_2)=1$ 的概率超过 $\prod_p(1-p^{-2})=6/\pi^2\approx 0.608$，常次重复即可高概率锁定真阶 $r$。
+当随机抽得 $s=2$ 而真阶 $r=6$ 时，$\gcd(s,r)=2>1$，连分数仅能还原既约分数 $2/6=1/3$，读出的候选分母 $r'=3$ 只是真阶 $6$ 的真因子（验证 $a^3\not\equiv 1\pmod N$ 即可察觉）。独立运行相位估计两次获得既约分母 $r_1=r/\gcd(s_1,r)$ 与 $r_2=r/\gcd(s_2,r)$ 并取最小公倍数 $\mathrm{lcm}(r_1,r_2)$：对任一素数 $p\mid r$，两独立均匀数 $s_1,s_2$ 同被 $p$ 整除的概率至多 $1/p^2$，故 $\gcd(s_1,s_2)=1$ 的概率超过 $\prod_p(1-p^{-2})=6/\pi^2\approx 0.608$，常数次重复即可高概率确定真阶 $r$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch16-5}]
@@ -95,7 +95,7 @@
 代入 $k=1$、$t=1$（纠正任意单比特误差），不等式化为 $1 + 3n \le 2^{n-1}$。逐一检验：
 \begin{itemize}
   \item $n=4$：$1+3\cdot 4=13 > 8=2^3$，不满足；
-  \item $n=5$：$1+3\cdot 5=16 = 2^4$，恰好取等！
+  \item $n=5$：$1+3\cdot 5=16 = 2^4$，恰好取等。
 \end{itemize}
 故至少需要 $n=5$ 个物理量子比特才能编码 $1$ 个容忍任意单比特错误的逻辑量子比特，而 $[[5,1,3]]$ 码精确填满全部 $16$ 个症状子空间，是最小的完美量子纠错码。
 \end{solution}

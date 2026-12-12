@@ -346,7 +346,7 @@ $$
 记 $\mathcal{D}(\mathbb{R}^n)$ 为赋予紧支一致收敛拓扑的 $C_c^\infty(\mathbb{R}^n)$，其连续对偶 $\mathcal{D}'(\mathbb{R}^n)$ 为一般**分布空间**。为了在其上自然地定义 Fourier 变换，我们把测试空间放宽为 $\mathcal{S}(\mathbb{R}^n)$，从而对偶空间相应收紧为“无穷远处多项式缓增”的分布：
 
 > [!NOTE] 定义 9.14（缓增分布、广义导数与分布 Fourier 变换）
-> 连续线性泛函 $u : \mathcal{S}(\mathbb{R}^n) \to \mathbb{C}$ 称为 **缓增分布（tempered distribution）**，全体记为 $\mathcal{S}'(\mathbb{R}^n)$（记号 $\langle u, \varphi\rangle \coloneqq u(\varphi)$）。连续性等价于：存在 $C > 0$ 与 $N \in \mathbb{N}_0$ 使
+> 连续线性泛函 $u : \mathcal{S}(\mathbb{R}^n) \to \mathbb{C}$ 称为 **缓增分布**（tempered distribution），全体记为 $\mathcal{S}'(\mathbb{R}^n)$（记号 $\langle u, \varphi\rangle \coloneqq u(\varphi)$）。连续性等价于：存在 $C > 0$ 与 $N \in \mathbb{N}_0$ 使
 >
 > $$
 > |\langle u, \varphi\rangle| \le C \sum_{|\alpha|\le N,\; |\beta|\le N} \|\varphi\|_{\alpha,\beta}, \qquad \forall \varphi \in \mathcal{S}(\mathbb{R}^n).
@@ -407,7 +407,7 @@ $$
 P(\partial) G = \delta,
 $$
 
-称 $G$ 为 $P(\partial)$ 的**基本解（fundamental solution / 自由空间 Green 函数）**。于是对任意紧支源项 $f \in C_c^\infty(\mathbb{R}^n)$，卷积 $u \coloneqq G * f$ 满足 $P(\partial) u = (P(\partial)G) * f = \delta * f = f$。Fourier 变换将方程化为代数方程 $P(2\pi i \xi)\widehat{G}(\xi) = 1$；对椭圆算子 $-\Delta$，特征多项式 $4\pi^2|\xi|^2$ 仅在原点为零，我们用 Green 恒等式直接严格导出全维数牛顿/对数位势：
+称 $G$ 为 $P(\partial)$ 的**基本解**（fundamental solution / 自由空间 Green 函数）。于是对任意紧支源项 $f \in C_c^\infty(\mathbb{R}^n)$，卷积 $u \coloneqq G * f$ 满足 $P(\partial) u = (P(\partial)G) * f = \delta * f = f$。Fourier 变换将方程化为代数方程 $P(2\pi i \xi)\widehat{G}(\xi) = 1$；对椭圆算子 $-\Delta$，特征多项式 $4\pi^2|\xi|^2$ 仅在原点为零，我们用 Green 恒等式直接严格导出全维数 Newton 位势与对数位势：
 
 > [!IMPORTANT] 定理 9.16（Laplace 算子 $-\Delta$ 在 $\mathbb{R}^n$ 中的基本解）
 > 记单位球面 $S^{n-1} \subset \mathbb{R}^n$ 的面积为 $\omega_{n-1} = \frac{2\pi^{n/2}}{\Gamma(n/2)}$。定义局部可积缓增分布 $G \in L^1_{\mathrm{loc}}(\mathbb{R}^n) \cap \mathcal{S}'(\mathbb{R}^n)$ 为

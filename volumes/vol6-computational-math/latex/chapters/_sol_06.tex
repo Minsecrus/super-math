@@ -51,22 +51,22 @@
 \begin{solution}[\ref{ex:ch6-2}]
 记基追踪问题 \eqref{eq:ch6-bp} 的最优值为 $p_{\mathrm{BP}}^*$，标准线性规划
 \[
-  p_{\mathrm{LP}}^* := \min_{u,v\ge 0}\mathbf{1}^T(u+v)
+  p_{\mathrm{LP}}^* \coloneqq \min_{u,v\ge 0}\mathbf{1}^T(u+v)
   \qquad\text{s.t.}\quad A(u-v)=y
 \]
 的最优值为 $p_{\mathrm{LP}}^*$。
 
-一方面，对基追踪任意可行解 $z$（满足 $Az=y$），构造正负分解 $u_i := \max(z_i,0)\ge 0$、$v_i := \max(-z_i,0)\ge 0$。则 $z=u-v$ 满足线性规划约束 $A(u-v)=Az=y$，且逐分量有 $u_i+v_i=|z_i|$，故 $\mathbf{1}^T(u+v)=\|z\|_1$，从而 $p_{\mathrm{LP}}^*\le p_{\mathrm{BP}}^*$。另一方面，对线性规划任意可行解 $(u,v)\ge 0$，令 $z:=u-v$，则 $Az=y$ 满足基追踪约束，且由实数三角不等式得 $|z_i|=|u_i-v_i|\le u_i+v_i$，对 $i$ 求和得 $\|z\|_1 \le \mathbf{1}^T(u+v)$，从而 $p_{\mathrm{BP}}^*\le p_{\mathrm{LP}}^*$。合并两向不等式即得 $p_{\mathrm{BP}}^* = p_{\mathrm{LP}}^*$。
+一方面，对基追踪任意可行解 $z$（满足 $Az=y$），构造正负分解 $u_i \coloneqq \max(z_i,0)\ge 0$、$v_i \coloneqq \max(-z_i,0)\ge 0$。则 $z=u-v$ 满足线性规划约束 $A(u-v)=Az=y$，且逐分量有 $u_i+v_i=|z_i|$，故 $\mathbf{1}^T(u+v)=\|z\|_1$，从而 $p_{\mathrm{LP}}^*\le p_{\mathrm{BP}}^*$。另一方面，对线性规划任意可行解 $(u,v)\ge 0$，令 $z\coloneqq u-v$，则 $Az=y$ 满足基追踪约束，且由实数三角不等式得 $|z_i|=|u_i-v_i|\le u_i+v_i$，对 $i$ 求和得 $\|z\|_1 \le \mathbf{1}^T(u+v)$，从而 $p_{\mathrm{BP}}^*\le p_{\mathrm{LP}}^*$。合并两向不等式即得 $p_{\mathrm{BP}}^* = p_{\mathrm{LP}}^*$。
 
-再证互补条件：设 $(u^*,v^*)\ge 0$ 为线性规划的任意最优解，若存在某个坐标 $i$ 同时满足 $u_i^*>0$ 且 $v_i^*>0$，取正数 $\delta := \min(u_i^*, v_i^*) > 0$，仅修改第 $i$ 个分量为 $\tilde{u}_i := u_i^*-\delta\ge 0$ 与 $\tilde{v}_i := v_i^*-\delta\ge 0$（其余分量不变）。此时 $\tilde{u}-\tilde{v} = u^*-v^*$ 保持不变，故 $A(\tilde{u}-\tilde{v})=y$ 依然成立且 $(\tilde{u},\tilde{v})\ge 0$ 可行；但目标函数值变为
+再证互补条件：设 $(u^*,v^*)\ge 0$ 为线性规划的任意最优解，若存在某个坐标 $i$ 同时满足 $u_i^*>0$ 且 $v_i^*>0$，取正数 $\delta \coloneqq \min(u_i^*, v_i^*) > 0$，仅修改第 $i$ 个分量为 $\tilde{u}_i \coloneqq u_i^*-\delta\ge 0$ 与 $\tilde{v}_i \coloneqq v_i^*-\delta\ge 0$（其余分量不变）。此时 $\tilde{u}-\tilde{v} = u^*-v^*$ 保持不变，故 $A(\tilde{u}-\tilde{v})=y$ 依然成立且 $(\tilde{u},\tilde{v})\ge 0$ 可行；但目标函数值变为
 \[
   \mathbf{1}^T(\tilde{u}+\tilde{v}) = \mathbf{1}^T(u^*+v^*) - 2\delta < \mathbf{1}^T(u^*+v^*),
 \]
-与 $(u^*,v^*)$ 的最优性矛盾！因此每个最优解必满足 $u_i^* v_i^* = 0$（$\forall i=1,\dots,n$），进而 $z^*=u^*-v^*$ 正好是基追踪的最优解。
+与 $(u^*,v^*)$ 的最优性矛盾。因此每个最优解必满足 $u_i^* v_i^* = 0$（$\forall i=1,\dots,n$），进而 $z^*=u^*-v^*$ 正好是基追踪的最优解。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch6-3}]
-设 $A$ 满足 $2s$ 阶 RIP 且 $\delta_{2s}<1$。任取两个不同的 $s$-稀疏向量 $x_1,x_2\in\Sigma_s$，记差向量 $v := x_1 - x_2$。则 $v\neq 0$，且其支撑 $\supp(v)\subseteq \supp(x_1)\cup\supp(x_2)$ 大小不超过 $s+s=2s$，即 $v\in\Sigma_{2s}$。代入 RIP 下界 \eqref{eq:ch6-rip} 得
+设 $A$ 满足 $2s$ 阶 RIP 且 $\delta_{2s}<1$。任取两个不同的 $s$-稀疏向量 $x_1,x_2\in\Sigma_s$，记差向量 $v \coloneqq x_1 - x_2$。则 $v\neq 0$，且其支集 $\supp(v)\subseteq \supp(x_1)\cup\supp(x_2)$ 大小不超过 $s+s=2s$，即 $v\in\Sigma_{2s}$。代入 RIP 下界 \eqref{eq:ch6-rip} 得
 \[
   \|Ax_1 - Ax_2\|_2^2 = \|Av\|_2^2 \ge (1-\delta_{2s})\|v\|_2^2 > 0,
 \]
@@ -81,16 +81,16 @@
   G_{\{2,3\}} &= \begin{pmatrix} 1/4 & 0 \\ 0 & 1/4 \end{pmatrix}, &
   G_{\{1,2\}} &= G_{\{1,3\}} = \begin{pmatrix} 2/25 & 1/10 \\ 1/10 & 1/4 \end{pmatrix}.
 \end{align*}
-直接计算特征值：$G_{\{2,3\}}$ 的特征值为二重 $\frac{1}{4}$；$G_{\{1,2\}}$ 的迹为 $\frac{33}{100}$、行列式为 $\frac{2}{100}-\frac{1}{100}=\frac{1}{100}>0$，其两特征值 $\lambda_{\min}=\frac{33-\sqrt{689}}{200}\approx 0.0338 > 0$ 与 $\lambda_{\max}=\frac{33+\sqrt{689}}{200}\approx 0.2962 < 1$。因此取 $\delta_2 := 1 - \lambda_{\min}\approx 0.9662 < 1$，对所有 $v\in\Sigma_2$ 均有
+直接计算特征值：$G_{\{2,3\}}$ 的特征值为二重 $\frac{1}{4}$；$G_{\{1,2\}}$ 的迹为 $\frac{33}{100}$、行列式为 $\frac{2}{100}-\frac{1}{100}=\frac{1}{100}>0$，其两特征值 $\lambda_{\min}=\frac{33-\sqrt{689}}{200}\approx 0.0338 > 0$ 与 $\lambda_{\max}=\frac{33+\sqrt{689}}{200}\approx 0.2962 < 1$。因此取 $\delta_2 \coloneqq 1 - \lambda_{\min}\approx 0.9662 < 1$，对所有 $v\in\Sigma_2$ 均有
 \[
   (1-\delta_2)\|v\|_2^2 = \lambda_{\min}\|v\|_2^2
   \le \|Av\|_2^2 \le \lambda_{\max}\|v\|_2^2 < (1+\delta_2)\|v\|_2^2,
 \]
-严格满足 $\delta_2<1$。然而对 $1$-稀疏信号 $x=e_1=(1,0,0)^T$，由于 $a_1 = \frac{2}{5}a_2 + \frac{2}{5}a_3$，候选解 $z=(0,\frac{2}{5},\frac{2}{5})^T$ 满足 $Az=Ax$，但 $\|z\|_1 = \frac{4}{5} < 1 = \|x\|_1$！可见当 $\delta_2\in[\sqrt{2}-1, 1)$ 时，$\ell_0$ 稀疏解虽唯一，凸松弛基追踪却会偏向更低 $\ell_1$ 范数的稠密解。
+严格满足 $\delta_2<1$。然而对 $1$-稀疏信号 $x=e_1=(1,0,0)^T$，由于 $a_1 = \frac{2}{5}a_2 + \frac{2}{5}a_3$，候选解 $z=(0,\frac{2}{5},\frac{2}{5})^T$ 满足 $Az=Ax$，但 $\|z\|_1 = \frac{4}{5} < 1 = \|x\|_1$。可见当 $\delta_2\in[\sqrt{2}-1, 1)$ 时，$\ell_0$ 稀疏解虽唯一，凸松弛基追踪却会偏向更低 $\ell_1$ 范数的稠密解。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch6-4}]
-任取满足 $Az=Ax$ 的可行解 $z\in\R^n$。利用对偶向量 $w\in\R^m$ 满足 $A_S^T w = \operatorname{sgn}(x_S)$ 及 $\theta := \|A_{S^c}^T w\|_\infty < 1$，结合 Hölder 不等式建立下界链：
+任取满足 $Az=Ax$ 的可行解 $z\in\R^n$。利用对偶向量 $w\in\R^m$ 满足 $A_S^T w = \operatorname{sgn}(x_S)$ 及 $\theta \coloneqq \|A_{S^c}^T w\|_\infty < 1$，结合 Hölder 不等式建立下界链：
 \begin{align*}
   \|x\|_1
   &= \langle \operatorname{sgn}(x_S),\, x_S\rangle
@@ -104,7 +104,7 @@
 \end{align*}
 由此立知 $x$ 必为基追踪全局最优解。再证唯一性：若某可行解 $z$ 亦达到 $\|z\|_1=\|x\|_1$，则上链最后一步等号迫使 $(1-\theta)\|z_{S^c}\|_1=0$；因 $\theta < 1$，只能有 $z_{S^c}=0$。将 $z_{S^c}=0$ 与 $x_{S^c}=0$ 代入等式约束得 $A_S(z_S - x_S) = A(z-x) = 0$；又假设 $A_S$ 列满秩，故 $z_S = x_S$，从而 $z=x$ 唯一。
 
-对具体矩阵 $A=\begin{pmatrix}1 & 0 & 1/3 \\ 0 & 1 & 1/3\end{pmatrix}$ 与 $x=(2,-1,0)^T$：支撑集为 $S=\{1,2\}$，$A_S=I_2$ 显然列满秩，符号向量为 $\operatorname{sgn}(x_S)=(1,-1)^T$。直接取对偶向量 $w=(1,-1)^T$，检验：
+对具体矩阵 $A=\begin{pmatrix}1 & 0 & 1/3 \\ 0 & 1 & 1/3\end{pmatrix}$ 与 $x=(2,-1,0)^T$：支集为 $S=\{1,2\}$，$A_S=I_2$ 显然列满秩，符号向量为 $\operatorname{sgn}(x_S)=(1,-1)^T$。直接取对偶向量 $w=(1,-1)^T$，检验：
 \[
   A_S^T w = I_2\begin{pmatrix}1\\-1\end{pmatrix} = \operatorname{sgn}(x_S),
   \qquad
@@ -122,7 +122,7 @@
 \]
 由定理~\ref{thm:ch6-nsp}，基追踪一致精确恢复全部 $s$-稀疏向量等价于 $s$ 阶 NSP：$|c|s < |c|(n-s)$，即 $2s < n$。因为 $s$ 为整数，最大可恢复稀疏度为 $s_{\max} = \lfloor (n-1)/2\rfloor$（当 $n$ 为偶数时为 $\frac{n}{2}-1$，当 $n$ 为奇数时为 $\frac{n-1}{2}$）。
 
-(2) 设 $A\in\R^{m\times n}$ 各列满足 $\|a_j\|_2=1$，互相关性为 $\mu := \max_{i\neq j}|\langle a_i,a_j\rangle|$。任取大小 $|T|\le k$ 的子集 $T$，考察对称半正定 Gram 矩阵 $G_T := A_T^T A_T\in\R^{|T|\times |T|}$：其主对角元全为 $(G_T)_{ii} = \|a_i\|_2^2 = 1$，所有非对角元满足 $|(G_T)_{ij}|=|\langle a_i,a_j\rangle|\le\mu$（$i\neq j$）。因此第 $i$ 行的非对角半径之和不超过 $(|T|-1)\mu \le (k-1)\mu$。由 Gershgorin 圆盘定理，$G_T$ 的全部特征值 $\lambda$ 均位于区间 $[1-(k-1)\mu,\, 1+(k-1)\mu]$ 内。由 Rayleigh 商定理，对一切支撑包含于 $T$ 的向量 $v\in\Sigma_k$ 成立
+(2) 设 $A\in\R^{m\times n}$ 各列满足 $\|a_j\|_2=1$，互相关性为 $\mu \coloneqq \max_{i\neq j}|\langle a_i,a_j\rangle|$。任取大小 $|T|\le k$ 的子集 $T$，考察对称半正定 Gram 矩阵 $G_T \coloneqq A_T^T A_T\in\R^{|T|\times |T|}$：其主对角元全为 $(G_T)_{ii} = \|a_i\|_2^2 = 1$，所有非对角元满足 $|(G_T)_{ij}|=|\langle a_i,a_j\rangle|\le\mu$（$i\neq j$）。因此第 $i$ 行的非对角半径之和不超过 $(|T|-1)\mu \le (k-1)\mu$。由 Gershgorin 圆盘定理，$G_T$ 的全部特征值 $\lambda$ 均位于区间 $[1-(k-1)\mu,\, 1+(k-1)\mu]$ 内。由 Rayleigh 商定理，对一切支集包含于 $T$ 的向量 $v\in\Sigma_k$ 成立
 \[
   \bigl(1-(k-1)\mu\bigr)\|v\|_2^2
   \le v_T^T G_T v_T = \|Av\|_2^2

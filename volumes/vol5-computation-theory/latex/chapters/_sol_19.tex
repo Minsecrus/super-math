@@ -12,7 +12,7 @@
 \]
 代入 $f(X)=s+a_1 X$ 验算：$\lambda_1 f(1) + \lambda_2 f(2) = 2(s+a_1) - (s+2a_1) = s$，精确还原秘密。
 
-若禁止最高次系数 $a_{t-1}=0$，完美隐私立即被破坏。以 $t=2$ 为例：若要求 $a_1\neq 0$（即斜率非零），则第 $1$ 方看到份额 $y_1=s+a_1 x_1$ 后，由于 $a_1 x_1\neq 0$，立即得知 $s\neq y_1$！此时秘密为 $s=y_1$ 时观测到 $y_1$ 的概率为 $0$，而秘密为 $s'\neq y_1$ 时观测到 $y_1$ 的概率为 $\frac{1}{q-1}>0$，违背完美隐私定义。因此所有 $t-1$ 个随机系数必须在整个 $\F_q$（含 $0$）上独立均匀抽取。
+若禁止最高次系数 $a_{t-1}=0$，完美隐私立即被破坏。以 $t=2$ 为例：若要求 $a_1\neq 0$（即斜率非零），则第 $1$ 方看到份额 $y_1=s+a_1 x_1$ 后，由于 $a_1 x_1\neq 0$，立即得知 $s\neq y_1$。此时秘密为 $s=y_1$ 时观测到 $y_1$ 的概率为 $0$，而秘密为 $s'\neq y_1$ 时观测到 $y_1$ 的概率为 $\frac{1}{q-1}>0$，违背完美隐私定义。因此所有 $t-1$ 个随机系数必须在整个 $\F_q$（含 $0$）上独立均匀抽取。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch19-2}]
@@ -34,7 +34,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch19-3}]
-\textbf{(1) 确定性公钥加密必破 IND-CPA}：在公钥体制中，敌手天然持有公钥 $\mathrm{pk}$ 并可自行运行加密算法 $\mathrm{Enc}_{\mathrm{pk}}(\cdot)$。敌手只需任选两条互异等长明文 $m_0\neq m_1$ 作为挑战提交，收到挑战密文 $c^* = \mathrm{Enc}_{\mathrm{pk}}(m_b)$ 后，自行计算 $c_0 := \mathrm{Enc}_{\mathrm{pk}}(m_0)$；因为加密是确定性的，若 $c^*=c_0$ 则必有 $b=0$，否则 $b=1$。敌手仅耗时一次加密便以概率 $1$ 获胜（优势 $1/2$，非可忽略）。因此一切 IND-CPA 安全公钥加密必须引入新随机性。
+\textbf{(1) 确定性公钥加密不满足 IND-CPA}：在公钥体制中，敌手天然持有公钥 $\mathrm{pk}$ 并可自行运行加密算法 $\mathrm{Enc}_{\mathrm{pk}}(\cdot)$。敌手只需任选两条互异等长明文 $m_0\neq m_1$ 作为挑战提交，收到挑战密文 $c^* = \mathrm{Enc}_{\mathrm{pk}}(m_b)$ 后，自行计算 $c_0 \coloneqq \mathrm{Enc}_{\mathrm{pk}}(m_0)$；因为加密是确定性的，若 $c^*=c_0$ 则必有 $b=0$，否则 $b=1$。敌手仅耗时一次加密便以概率 $1$ 获胜（优势 $1/2$，非可忽略）。因此一切 IND-CPA 安全公钥加密必须引入新随机性。
 
 \textbf{(2) Schnorr 复用随机数的密钥抽取}：两份合法应答满足群方程 $g^{z_1}=A Y^{c_1}$ 与 $g^{z_2}=A Y^{c_2}$。相除消去 $A$ 得 $g^{z_1-z_2} = Y^{c_1-c_2}$，等价于指数模群阶 $q$ 满足线性同余
 \[
@@ -46,7 +46,7 @@
 \begin{solution}[\ref{ex:ch19-4}]
 \textbf{(1) 正确性与次数保持}：记秘密 $x,y,a,b,c$ 对应的共享多项式分别为 $f_x, f_y, f_a, f_b, f_c\in\F_q[X]$，次数均严格小于 $t$，常数项依次为 $x, y, a, b, ab$。公开重构 $d=x-a$ 与 $e=y-b$ 后，各方本地按常数 $d,e$ 构造线性组合多项式
 \[
-  F(X) := f_c(X) + d f_b(X) + e f_a(X) + d e.
+  F(X) \coloneqq f_c(X) + d f_b(X) + e f_a(X) + d e.
 \]
 显然 $\deg F \le \max(\deg f_c, \deg f_b, \deg f_a) < t$，且常数项为
 \[
@@ -58,7 +58,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch19-5}]
-假设 PPT 敌手 $\mathcal{A}$ 在收到 SRS $\bigl(g_1, g_1^\tau,\dots,g_1^{\tau^D};\, g_2, g_2^\tau\bigr)$ 后，输出同一承诺 $C\in\mathbb{G}_1$、同一点 $z\in\F_p$ 以及两份值不同（$v\neq v'\in\F_p$）但均通过配对校验 \eqref{eq:ch19-kzg-verify} 的开启证明 $(v,\pi)$ 与 $(v',\pi')$。若 $z=\tau$（表现为 $g_2^\tau = g_2^z$），则已直接求得秘密 $\tau$，任选 $z'\neq\tau$ 即可轻易计算 $g_1^{1/(\tau-z')}$ 攻破 $D$-SDH。
+假设 PPT 敌手 $\mathcal{A}$ 在收到 SRS $\bigl(g_1, g_1^\tau,\dots,g_1^{\tau^D};\, g_2, g_2^\tau\bigr)$ 后，输出同一承诺 $C\in\mathbb{G}_1$、同一点 $z\in\F_p$ 以及两份值不同（$v\neq v'\in\F_p$）但均通过配对校验 \eqref{eq:ch19-kzg-verify} 的开启证明 $(v,\pi)$ 与 $(v',\pi')$。若 $z=\tau$（表现为 $g_2^\tau = g_2^z$），则已直接求得秘密 $\tau$，任选 $z'\neq\tau$ 即可轻易计算 $g_1^{1/(\tau-z')}$ 求解 $D$-SDH。
 
 下设 $z\neq\tau$。由两份开启均满足 \eqref{eq:ch19-kzg-verify}：
 \[
@@ -78,9 +78,9 @@
 \]
 因 $v\neq v'\in\F_p$，$v'-v$ 在 $\F_p^\times$ 中可逆。令归约算法输出
 \[
-  W := \bigl(\pi\cdot (\pi')^{-1}\bigr)^{(v'-v)^{-1}\bmod p} \in \mathbb{G}_1.
+  W \coloneqq \bigl(\pi\cdot (\pi')^{-1}\bigr)^{(v'-v)^{-1}\bmod p} \in \mathbb{G}_1.
 \]
-直接验证得 $W^{\tau-z} = g_1$，即 $W = g_1^{1/(\tau-z)}$，从而 $(z, W)$ 成为 $D$-SDH 问题的精确解。因此在 $D$-SDH 假设下，任何 PPT 敌手攻破 KZG 求值绑定性的概率必可忽略。
+直接验证得 $W^{\tau-z} = g_1$，即 $W = g_1^{1/(\tau-z)}$，从而 $(z, W)$ 成为 $D$-SDH 问题的精确解。因此在 $D$-SDH 假设下，任何 PPT 敌手破坏 KZG 求值绑定性的概率必可忽略。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch19-6}]

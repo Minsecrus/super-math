@@ -140,9 +140,9 @@ $$ $\blacksquare$
 > 2. 对一切 $i < j$，$S(g_i, g_j)$ 关于 $G$（按某个固定次序）的余式为零；
 > 3. 对一切 $i < j$，$S(g_i, g_j)$ 有**标准表示**（standard representation）$S(g_i, g_j) = \sum_la_lg_l$，其中凡 $a_lg_l \ne 0$ 者都满足 $\operatorname{multideg}(a_lg_l) \le \operatorname{multideg} S(g_i, g_j)$（$S(g_i, g_j) = 0$ 时取全部 $a_l = 0$）。
 
-**证明.** (1)$\Rightarrow$(2)：$S(g_i, g_j) \in I$，用命题 19.14。(2)$\Rightarrow$(3)：由定理 19.4(2)。
+**证明.** (1) $\Rightarrow$(2)：$S(g_i, g_j) \in I$，用命题 19.14。(2) $\Rightarrow$(3)：由定理 19.4(2)。
 
-  (3)$\Rightarrow$(1)：设 $0 \ne f \in I$。在 $f$ 的全部表示 $f = \sum_ih_ig_i$ 中，取使 $\delta = \max\{\operatorname{multideg}(h_ig_i) : h_ig_i \ne 0\}$ 最小的一个（良序性）。于是 $\operatorname{multideg}(f) \le \delta$。设 $\operatorname{multideg}(f) < \delta$。令 $T = \{i : \operatorname{multideg}(h_ig_i) = \delta\}$，$\operatorname{LT}(h_i) = c_ix^{\alpha(i)}$，把 $f$ 写成
+  (3) $\Rightarrow$(1)：设 $0 \ne f \in I$。在 $f$ 的全部表示 $f = \sum_ih_ig_i$ 中，取使 $\delta = \max\{\operatorname{multideg}(h_ig_i) : h_ig_i \ne 0\}$ 最小的一个（良序性）。于是 $\operatorname{multideg}(f) \le \delta$。设 $\operatorname{multideg}(f) < \delta$。令 $T = \{i : \operatorname{multideg}(h_ig_i) = \delta\}$，$\operatorname{LT}(h_i) = c_ix^{\alpha(i)}$，把 $f$ 写成
   
 $$
 \textstyle f = \sum_{i \in T}c_ix^{\alpha(i)}g_i + \sum_{i \in T}\bigl(h_i - \operatorname{LT}(h_i)\bigr)g_i + \sum_{i \notin T}h_ig_i.

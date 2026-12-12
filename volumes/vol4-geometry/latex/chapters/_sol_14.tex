@@ -33,7 +33,7 @@
 \end{enumerate}
 综合三项商结果即得丛同构 $T\RP^n \oplus \underline{\R} \cong (\gamma^1_\R)^{\oplus (n+1)}$。
 
-当 $n=3$ 时，将 $\R^4$ 认同为四元数体 $\Hyp$，对任意 $x \in S^3 \subset \Hyp$，左乘虚单位给出三个处处正交于 $x$ 且互正交的单位切向量场 $v_1(x) = \mathbf{i}x,\; v_2(x) = \mathbf{j}x,\; v_3(x) = \mathbf{k}x$。显然 $v_r(-x) = -v_r(x)$（$r=1,2,3$），因此它们与对径等价 $(x,v)\sim(-x,-v)$ 完全兼容，直接下降为 $T\RP^3$ 的三个处处线性无关的全局切向量场，故 $T\RP^3 \cong \underline{\R}^3$ 平凡！代入上述稳定分解即得 $(\gamma^1_\R)^{\oplus 4} \cong T\RP^3 \oplus \underline{\R} \cong \underline{\R}^4$ 平凡。
+当 $n=3$ 时，将 $\R^4$ 认同为四元数体 $\Hyp$，对任意 $x \in S^3 \subset \Hyp$，左乘虚单位给出三个处处正交于 $x$ 且互正交的单位切向量场 $v_1(x) = \mathbf{i}x,\; v_2(x) = \mathbf{j}x,\; v_3(x) = \mathbf{k}x$。显然 $v_r(-x) = -v_r(x)$（$r=1,2,3$），因此它们与对径等价 $(x,v)\sim(-x,-v)$ 完全兼容，直接下降为 $T\RP^3$ 的三个处处线性无关的全局切向量场，故 $T\RP^3 \cong \underline{\R}^3$ 平凡。代入上述稳定分解即得 $(\gamma^1_\R)^{\oplus 4} \cong T\RP^3 \oplus \underline{\R} \cong \underline{\R}^4$ 平凡。
 \end{solution}
 
 \begin{solution}[14.3]
@@ -45,7 +45,7 @@
 \[
   s(z) = \bigl(z,\, (\C z,\, z)\bigr), \qquad z = (z_0, z_1) \in S^3.
 \]
-由于 $z \in S^3$ 满足 $|z_0|^2 + |z_1|^2 = 1$，故 $z \neq 0$ 且显然 $z \in \C z = f(z)$。因此 $s$ 是连续光滑且处处非零的全局截面！由秩 $1$ 向量丛存在全局无零截面即平凡（$(z, \lambda) \mapsto \lambda s(z)$ 逐纤维同构），得 $f^*\gamma^1_\C \cong \underline{\C}$。
+由于 $z \in S^3$ 满足 $|z_0|^2 + |z_1|^2 = 1$，故 $z \neq 0$ 且显然 $z \in \C z = f(z)$。因此 $s$ 是光滑且处处非零的全局截面。由秩 $1$ 向量丛存在全局无零截面即平凡（$(z, \lambda) \mapsto \lambda s(z)$ 逐纤维同构），得 $f^*\gamma^1_\C \cong \underline{\C}$。
 
 (b) 在 $S^3 \subset \C^2$ 上定义右 $\U(1)$-作用 $z \cdot u = (z_0 u, z_1 u)$（$u \in \U(1)$）。若 $z\cdot u = z$，因 $(z_0,z_1)\neq (0,0)$ 必有 $u = 1$，故作用自由；且两点同轨道当且仅当它们张成同一条复直线，故商空间 $S^3/\U(1) \cong \CP^1 \cong S^2$。在标准仿射开覆盖 $U_0 = \{[z_0:z_1]\mid z_0\neq 0\}$ 与 $U_1 = \{[z_0:z_1]\mid z_1\neq 0\}$ 上，分别构造光滑局部截面
 \[
@@ -54,7 +54,7 @@
 \]
 在交集 $U_0 \cap U_1$（$w' = w^{-1}$）上，$s_1([1:w]) = s_0([1:w]) \cdot \frac{|w|}{w}$，给出过渡函数 $g_{01}(w) = |w|/w \in \U(1)$（沿单位圆 $|w|=1$ 绕数为 $-1$），故 $f: S^3 \to \CP^1$ 确为主 $\U(1)$-丛。若其平凡，则 $S^3 \cong S^2 \times S^1$，与 $\pi_1(S^3) = 0 \neq \Z = \pi_1(S^2 \times S^1)$ 矛盾（等价地，无全局截面 $\sigma: \CP^1 \to S^3$，否则 $f_*\circ\sigma_* = \id_{\pi_2(S^2)}$ 与 $\pi_2(S^3)=0$ 矛盾），故主 $\U(1)$-丛 $S^3 \to \CP^1$ 非平凡。
 
-然而拉回主 $\U(1)$-丛 $f^*S^3 = \{(z, w) \in S^3\times S^3 \mid f(z) = f(w)\} \to S^3$ 具有显式对角全局截面 $\Delta(z) = (z, z)$（显然满足 $\mathrm{pr}_1\circ\Delta = \id_{S^3}$ 且光滑）！由第~14.2 节“主丛平凡当且仅当存在全局截面”的判据，映射 $(z, u) \mapsto (z, z\cdot u)$ 给出主 $\U(1)$-丛同构 $S^3 \times \U(1) \xrightarrow{\sim} f^*S^3$。
+然而拉回主 $\U(1)$-丛 $f^*S^3 = \{(z, w) \in S^3\times S^3 \mid f(z) = f(w)\} \to S^3$ 具有显式对角全局截面 $\Delta(z) = (z, z)$（显然满足 $\mathrm{pr}_1\circ\Delta = \id_{S^3}$ 且光滑）。由第~14.2 节“主丛平凡当且仅当存在全局截面”的判据，映射 $(z, u) \mapsto (z, z\cdot u)$ 给出主 $\U(1)$-丛同构 $S^3 \times \U(1) \xrightarrow{\sim} f^*S^3$。
 \end{solution}
 
 \begin{solution}[14.4]
@@ -62,11 +62,11 @@
 
 若 $\Orth(E)$ 可约化至 $\SO(n)$，则在某加细覆盖上存在 $0$-上链 $h_\alpha: U_\alpha \to \Orth(n)$ 使 $g'_{\alpha\beta} = h_\alpha g_{\alpha\beta} h_\beta^{-1} \in \SO(n)$。两边取行列式得 $1 = (\det h_\alpha) f_{\alpha\beta} (\det h_\beta)^{-1}$，即 $f_{\alpha\beta} = (\det h_\alpha)^{-1}(\det h_\beta)$，故 $\{f_{\alpha\beta}\}$ 为上边缘，在 $\check{H}^1(M;\Z/2)$ 中平凡。
 
-反之，若 $\{f_{\alpha\beta}\}$ 在某加细覆盖上平凡，即存在局部常值函数 $c_\alpha: U_\alpha \to \{\pm 1\}$ 使 $f_{\alpha\beta} = c_\alpha c_\beta^{-1}$。任取固定反射矩阵 $R \in \Orth(n)$（$\det R = -1$），定义 $h_\alpha: U_\alpha \to \Orth(n)$ 在 $c_\alpha = +1$ 处取 $I_n$、在 $c_\alpha = -1$ 处取 $R$，于是 $\det h_\alpha = c_\alpha$。令 $g'_{\alpha\beta} := h_\alpha^{-1} g_{\alpha\beta} h_\beta$，则
+反之，若 $\{f_{\alpha\beta}\}$ 在某加细覆盖上平凡，即存在局部常值函数 $c_\alpha: U_\alpha \to \{\pm 1\}$ 使 $f_{\alpha\beta} = c_\alpha c_\beta^{-1}$。任取固定反射矩阵 $R \in \Orth(n)$（$\det R = -1$），定义 $h_\alpha: U_\alpha \to \Orth(n)$ 在 $c_\alpha = +1$ 处取 $I_n$、在 $c_\alpha = -1$ 处取 $R$，于是 $\det h_\alpha = c_\alpha$。令 $g'_{\alpha\beta} \coloneqq h_\alpha^{-1} g_{\alpha\beta} h_\beta$，则
 \[
   \det g'_{\alpha\beta} = c_\alpha^{-1} f_{\alpha\beta} c_\beta = c_\alpha^{-1}(c_\alpha c_\beta^{-1})c_\beta = +1,
 \]
-即 $g'_{\alpha\beta}$ 全部取值于 $\SO(n)$，实现 $\SO(n)$ 约化！（注：从定理~\ref{thm:ch14-reduction-crit} 视角看，$\Orth(E)\times_{\Orth(n)}(\Orth(n)/\SO(n))$ 恰是以 $f_{\alpha\beta}$ 为过渡函数的定向双覆盖主 $\Z/2$-丛，有全局截面等价于该双覆盖平凡。）
+即 $g'_{\alpha\beta}$ 全部取值于 $\SO(n)$，实现 $\SO(n)$ 约化。（注：从定理~\ref{thm:ch14-reduction-crit} 视角看，$\Orth(E)\times_{\Orth(n)}(\Orth(n)/\SO(n))$ 恰是以 $f_{\alpha\beta}$ 为过渡函数的定向双覆盖主 $\Z/2$-丛，有全局截面等价于该双覆盖平凡。）
 
 (b) 由于离散群 $\Z/2$ 的分类空间为 $B(\Z/2) = \RP^\infty = K(\Z/2, 1)$，由万有分类定理~\ref{thm:ch14-classifying}（及第~9 章覆叠空间分类）可得自然双射
 \[
@@ -90,7 +90,7 @@
   = \begin{pmatrix} 0 & -g \\ I_n & 0 \end{pmatrix} \begin{pmatrix} 0 & I_n \\ -I_n & 0 \end{pmatrix}
   = \begin{pmatrix} g & 0 \\ 0 & I_n \end{pmatrix} = g \oplus I_n,
 \]
-故 $H_1(x) = (f(x)\oplus I_n)(g(x)\oplus I_n) = f(x)g(x) \oplus I_n$，恰为 $E_{fg} \oplus \underline{\C}^n$ 的贴合函数！由 (a) 的双射性立得 $E_f \oplus E_g \cong E_{fg} \oplus \underline{\C}^n$。特别地，在 $\CP^1 \cong S^2$ 上取 $n=1$、$f(z) = g(z) = z$（$\gamma^1_\C$ 的贴合函数），则 $fg(z) = z^2$ 为 $(\gamma^1_\C)^{\otimes 2}$ 的贴合函数，遂得 $\gamma^1_\C \oplus \gamma^1_\C \cong (\gamma^1_\C)^{\otimes 2} \oplus \underline{\C}$。
+故 $H_1(x) = (f(x)\oplus I_n)(g(x)\oplus I_n) = f(x)g(x) \oplus I_n$，恰为 $E_{fg} \oplus \underline{\C}^n$ 的贴合函数。由 (a) 的双射性立得 $E_f \oplus E_g \cong E_{fg} \oplus \underline{\C}^n$。特别地，在 $\CP^1 \cong S^2$ 上取 $n=1$、$f(z) = g(z) = z$（$\gamma^1_\C$ 的贴合函数），则 $fg(z) = z^2$ 为 $(\gamma^1_\C)^{\otimes 2}$ 的贴合函数，遂得 $\gamma^1_\C \oplus \gamma^1_\C \cong (\gamma^1_\C)^{\otimes 2} \oplus \underline{\C}$。
 \end{solution}
 
 \begin{solution}[14.6]

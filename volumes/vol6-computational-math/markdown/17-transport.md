@@ -17,34 +17,34 @@
 > 设 $\mu\in\mathcal{P}(\mathcal{X}),\,\nu\in\mathcal{P}(\mathcal{Y})$。
 >
 > 1. **Monge 问题**：在所有满足推前条件 $T_\#\mu=\nu$（即对一切 Borel 集 $B\subseteq\mathcal{Y}$ 有 $\mu(T^{-1}(B))=\nu(B)$）的 Borel 映射 $T:\mathcal{X}\to\mathcal{Y}$ 中，求**最优传输映射**以极小化 $\inf_{T_\#\mu=\nu}\int_{\mathcal{X}} c(x,T(x))\,\mathrm{d}\mu(x)$。
-> 2. **Kantorovich 松弛**：定义具有给定**边缘分布** $\mu,\nu$ 的**联合分布**（又称**耦合**或**传输计划**）集合 $\Pi(\mu,\nu) := \{\pi\in\mathcal{P}(\mathcal{X}\times\mathcal{Y}) : (\mathrm{pr}_1)_\#\pi = \mu,\ (\mathrm{pr}_2)_\#\pi = \nu\}$。Kantorovich 问题在凸紧集 $\Pi(\mu,\nu)$ 上极小化线性**传输成本**泛函：
+> 2. **Kantorovich 松弛**：定义具有给定**边缘分布** $\mu,\nu$ 的**联合分布**（又称**耦合**或**传输计划**）集合 $\Pi(\mu,\nu) \coloneqq \{\pi\in\mathcal{P}(\mathcal{X}\times\mathcal{Y}) : (\mathrm{pr}_1)_\#\pi = \mu,\ (\mathrm{pr}_2)_\#\pi = \nu\}$。Kantorovich 问题在凸紧集 $\Pi(\mu,\nu)$ 上极小化线性**传输成本**泛函：
 >
 > $$
-> \mathrm{OT}_c(\mu,\nu) := \inf_{\pi\in\Pi(\mu,\nu)} \int_{\mathcal{X}\times\mathcal{Y}} c(x,y)\,\mathrm{d}\pi(x,y), \tag{17.1}
+> \mathrm{OT}_c(\mu,\nu) \coloneqq \inf_{\pi\in\Pi(\mu,\nu)} \int_{\mathcal{X}\times\mathcal{Y}} c(x,y)\,\mathrm{d}\pi(x,y), \tag{17.1}
 > $$
 >
->   达到下确界的 $\pi^*\in\Pi(\mu,\nu)$ 称为**最优耦合**。当 $\mu=\sum_{i=1}^n a_i\delta_{x_i},\,\nu=\sum_{j=1}^m b_j\delta_{y_j}$ 为离散测度时，可行域化为运输多面体 $U(a,b):=\{P\in{\mathbb{R}}_{\ge 0}^{n\times m} : P\mathbf{1}_m = a,\, P^T\mathbf{1}_n = b\}$，目标为线性规划 $\min_{P\in U(a,b)}\langle C, P\rangle$，其中 $C_{ij}=c(x_i,y_j)$。
+>   达到下确界的 $\pi^*\in\Pi(\mu,\nu)$ 称为**最优耦合**。当 $\mu=\sum_{i=1}^n a_i\delta_{x_i},\,\nu=\sum_{j=1}^m b_j\delta_{y_j}$ 为离散测度时，可行域化为运输多面体 $U(a,b)\coloneqq\{P\in{\mathbb{R}}_{\ge 0}^{n\times m} : P\mathbf{1}_m = a,\, P^T\mathbf{1}_n = b\}$，目标为线性规划 $\min_{P\in U(a,b)}\langle C, P\rangle$，其中 $C_{ij}=c(x_i,y_j)$。
 
-每个满足 $T_\#\mu=\nu$ 的 Monge 映射均诱导出集中在图像上的耦合 $\pi_T := (\mathrm{id}, T)_\#\mu\in\Pi(\mu,\nu)$，故总有 $\mathrm{OT}_c(\mu,\nu) \le \inf_{T_\#\mu=\nu}\int c(x,T(x))\,\mathrm{d}\mu$。与可能无可行解的 Monge 问题不同，$\Pi(\mu,\nu)$ 至少包含独立乘积测度 $\mu\otimes\nu$，且在 Prokhorov 弱紧性（卷二·第 5 章）下，下半连续非负代价保证最优耦合 $\pi^*$ 必然存在。
+每个满足 $T_\#\mu=\nu$ 的 Monge 映射均诱导出集中在图像上的耦合 $\pi_T \coloneqq (\mathrm{id}, T)_\#\mu\in\Pi(\mu,\nu)$，故总有 $\mathrm{OT}_c(\mu,\nu) \le \inf_{T_\#\mu=\nu}\int c(x,T(x))\,\mathrm{d}\mu$。与可能无可行解的 Monge 问题不同，$\Pi(\mu,\nu)$ 至少包含独立乘积测度 $\mu\otimes\nu$，且在 Prokhorov 弱紧性（卷二·第 5 章）下，下半连续非负代价保证最优耦合 $\pi^*$ 必然存在。
 
-为了刻画最优耦合的支撑几何与对偶势函数，我们引入非线性共轭变换与循环单调性。
+为了刻画最优耦合的支集几何与对偶势函数，我们引入非线性共轭变换与循环单调性。
 
 > [!NOTE] 定义 17.2（$c$-变换与 $c$-循环单调性）
 > 给定代价函数 $c:\mathcal{X}\times\mathcal{Y}\to{\mathbb{R}}$：
 >
-> 1. 函数 $\varphi:\mathcal{X}\to{\mathbb{R}}\cup\{-\infty\}$ 的**$c$-变换**定义为 $\varphi^c(y) := \inf_{x\in\mathcal{X}} \{c(x,y) - \varphi(x)\}$；若存在 $\psi:\mathcal{Y}\to{\mathbb{R}}\cup\{-\infty\}$ 使 $\varphi = \psi^c$（等价于 $\varphi^{cc}=\varphi$），称 $\varphi$ 为**$c$-凹函数**。
-> 2. 集合 $\Gamma\subseteq\mathcal{X}\times\mathcal{Y}$ 称为**$c$-循环单调**的，若对任意 $m\ge 1$、任意点列 $\{(x_k,y_k)\}_{k=1}^m\subseteq\Gamma$（记 $y_{m+1}:=y_1$），皆满足
+> 1. 函数 $\varphi:\mathcal{X}\to{\mathbb{R}}\cup\{-\infty\}$ 的**$c$-变换**定义为 $\varphi^c(y) \coloneqq \inf_{x\in\mathcal{X}} \{c(x,y) - \varphi(x)\}$；若存在 $\psi:\mathcal{Y}\to{\mathbb{R}}\cup\{-\infty\}$ 使 $\varphi = \psi^c$（等价于 $\varphi^{cc}=\varphi$），称 $\varphi$ 为**$c$-凹函数**。
+> 2. 集合 $\Gamma\subseteq\mathcal{X}\times\mathcal{Y}$ 称为**$c$-循环单调**的，若对任意 $m\ge 1$、任意点列 $\{(x_k,y_k)\}_{k=1}^m\subseteq\Gamma$（记 $y_{m+1}\coloneqq y_1$），皆满足
 >
 > $$
 > \sum_{k=1}^{m} c(x_k, y_k) \le \sum_{k=1}^{m} c(x_k, y_{k+1}). \tag{17.2}
 > $$
 
-直观上，$c$-循环单调性断言：在最优耦合支撑集 $\operatorname{supp}(\pi^*)$ 上任意抽取 $m$ 条传输弧并循环重连终点，总代价绝不会严格降低；否则沿该负权圈微调质量就能构造更优的可行计划。对偶地，线性规划 (17.1) 的 Lagrange 乘子对应源、汇两端的定价势函数 $\varphi,\psi$，当 $c(x,y)=d(x,y)$ 为度量时更坍缩为单一 Lipschitz 势函数。
+直观上，$c$-循环单调性断言：在最优耦合支集 $\operatorname{supp}(\pi^*)$ 上任意抽取 $m$ 条传输弧并循环重连终点，总代价绝不会严格降低；否则沿该负权圈微调质量就能构造更优的可行计划。对偶地，线性规划 (17.1) 的 Lagrange 乘子对应源、汇两端的定价势函数 $\varphi,\psi$，当 $c(x,y)=d(x,y)$ 为度量时则退化为单一 Lipschitz 势函数。
 
 > [!IMPORTANT] 定理 17.3（Kantorovich 对偶与 Kantorovich–Rubinstein $W_1$ 对偶定理）
 > 设 $c:\mathcal{X}\times\mathcal{Y}\to [0,+\infty)$ 连续且满足 $c(x,y)\le a(x)+b(y)$（$a\in L^1(\mu),\,b\in L^1(\nu)$）。
 >
-> 1. **Kantorovich 强对偶**：令容许势对集合为 $\Phi_c := \{(\varphi,\psi)\in L^1(\mu)\times L^1(\nu) : \varphi(x)+\psi(y)\le c(x,y),\ \forall x,y\}$，则
+> 1. **Kantorovich 强对偶**：令容许势对集合为 $\Phi_c \coloneqq \{(\varphi,\psi)\in L^1(\mu)\times L^1(\nu) : \varphi(x)+\psi(y)\le c(x,y),\ \forall x,y\}$，则
 >
 > $$
 > \begin{aligned}
@@ -54,16 +54,16 @@
 >   \end{aligned} \tag{17.3}
 > $$
 >
->   且最优耦合 $\pi^*$ 的支撑 $\operatorname{supp}(\pi^*)$ 必 $c$-循环单调，同时在 $\operatorname{supp}(\pi^*)$ 上几乎处处取等：$\varphi^*(x) + (\varphi^*)^c(y) = c(x,y)$。
+>   且最优耦合 $\pi^*$ 的支集 $\operatorname{supp}(\pi^*)$ 必 $c$-循环单调，同时在 $\operatorname{supp}(\pi^*)$ 上几乎处处取等：$\varphi^*(x) + (\varphi^*)^c(y) = c(x,y)$。
 > 2. **Kantorovich–Rubinstein 定理**：当 $\mathcal{X}=\mathcal{Y}$ 且 $c(x,y)=d(x,y)$ 为底层度量（且 $\mu,\nu$ 具一阶矩）时，
 >
 > $$
 > W_1(\mu,\nu)
->     := \mathrm{OT}_d(\mu,\nu)
+>     \coloneqq \mathrm{OT}_d(\mu,\nu)
 >     = \sup_{\|f\|_{\mathrm{Lip}}\le 1} \left(\int_{\mathcal{X}} f\,\mathrm{d}\mu - \int_{\mathcal{X}} f\,\mathrm{d}\nu\right), \tag{17.4}
 > $$
 >
->   其中 $\|f\|_{\mathrm{Lip}} := \sup_{x\neq y} \frac{|f(x)-f(y)|}{d(x,y)}$。
+>   其中 $\|f\|_{\mathrm{Lip}} \coloneqq \sup_{x\neq y} \frac{|f(x)-f(y)|}{d(x,y)}$。
 
 **证明.** 我们先证弱对偶及 $c$-凹化简，再严格证明 (2) 的核心等式。对任意 $\pi\in\Pi(\mu,\nu)$ 与 $(\varphi,\psi)\in\Phi_c$，将 $\varphi(x)+\psi(y)\le c(x,y)$ 关于 $\pi$ 积分并利用边缘条件得 $\int\varphi\,\mathrm{d}\mu + \int\psi\,\mathrm{d}\nu = \int(\varphi(x)+\psi(y))\,\mathrm{d}\pi \le \int c\,\mathrm{d}\pi$，故对偶上确界不超过 $\mathrm{OT}_c(\mu,\nu)$。进而，对任一容许对 $(\varphi,\psi)$，约束等价于 $\psi(y)\le \inf_x\{c(x,y)-\varphi(x)\} = \varphi^c(y)$；将 $\psi$ 替换为 $\varphi^c$ 只增不减目标值，再将 $\varphi$ 替换为 $\varphi^{cc}\ge \varphi$ 仍保持容许且使目标单调不减，于是只需在 $c$-凹函数 $\varphi$ 上取上确界。强对偶等式可由第 11 章的 Fenchel–Rockafellar 凸对偶定理（在 $C_b(\mathcal{X}\times\mathcal{Y})$ 与其对偶测度空间之间）获得；对达到等式的最优势对 $(\varphi^*,(\varphi^*)^c)$ 与最优耦合 $\pi^*$，非负函数 $c-\varphi^*-(\varphi^*)^c$ 的 $\pi^*$-积分为 $0$，故在 $\operatorname{supp}(\pi^*)$ 上恒为 $0$，从而对任意 $\{(x_k,y_k)\}_{k=1}^m\subseteq\operatorname{supp}(\pi^*)$ 有
 
@@ -87,14 +87,14 @@ $$
 \end{aligned}
 $$
 
-交换 $x,x'$ 即知 $|\varphi(x)-\varphi(x')|\le d(x,x')$，故 $\varphi$ 为 $1$-Lipschitz 函数。进而计算其 $d$-变换：对任意 $y$，取 $x=y$ 得 $\varphi^d(y)\le d(y,y)-\varphi(y)=-\varphi(y)$；又因 $\varphi(x)-\varphi(y)\le d(x,y)$ 对一切 $x$ 成立，有 $d(x,y)-\varphi(x)\ge -\varphi(y)$，取下确界即得 $\varphi^d(y)\ge -\varphi(y)$。于是对一切 $d$-凹函数必恒有 $\varphi^d = -\varphi$！将其代入强对偶式 (17.3)，立刻得到 (17.4)。 $\blacksquare$
+交换 $x,x'$ 即知 $|\varphi(x)-\varphi(x')|\le d(x,x')$，故 $\varphi$ 为 $1$-Lipschitz 函数。进而计算其 $d$-变换：对任意 $y$，取 $x=y$ 得 $\varphi^d(y)\le d(y,y)-\varphi(y)=-\varphi(y)$；又因 $\varphi(x)-\varphi(y)\le d(x,y)$ 对一切 $x$ 成立，有 $d(x,y)-\varphi(x)\ge -\varphi(y)$，取下确界即得 $\varphi^d(y)\ge -\varphi(y)$。于是对一切 $d$-凹函数必恒有 $\varphi^d = -\varphi$。将其代入强对偶式 (17.3)，立刻得到 (17.4)。 $\blacksquare$
 
 当底层空间为一维实轴 ${\mathbb{R}}$ 时，实数的全序结构将 $c$-循环单调性直接转化为非减顺序配对，使任意阶最优传输均具显式闭式解。
 
 > [!IMPORTANT] 定理 17.4（一维单调重排最优性与 $W_p$ 闭式公式）
-> 设 $\mu,\nu\in\mathcal{P}({\mathbb{R}})$，记其累积分布函数为 $F_\mu(x):=\mu((-\infty,x])$、$F_\nu(y):=\nu((-\infty,y])$，左连续广义逆（分位数函数）为 $F_\mu^{-1}(u):=\inf\{x\in{\mathbb{R}} : F_\mu(x)\ge u\}$（$u\in(0,1)$）。设代价函数为 $c(x,y)=h(x-y)$，其中 $h:{\mathbb{R}}\to[0,+\infty)$ 为严格凸偶函数（特别地 $h(z)=|z|^p,\,p>1$）。则：
+> 设 $\mu,\nu\in\mathcal{P}({\mathbb{R}})$，记其累积分布函数为 $F_\mu(x)\coloneqq\mu((-\infty,x])$、$F_\nu(y)\coloneqq\nu((-\infty,y])$，左连续广义逆（分位数函数）为 $F_\mu^{-1}(u)\coloneqq\inf\{x\in{\mathbb{R}} : F_\mu(x)\ge u\}$（$u\in(0,1)$）。设代价函数为 $c(x,y)=h(x-y)$，其中 $h:{\mathbb{R}}\to[0,+\infty)$ 为严格凸偶函数（特别地 $h(z)=|z|^p,\,p>1$）。则：
 >
-> 1. 由均匀随机变量 $U\sim\mathrm{Unif}(0,1)$ 构造的**同单调耦合** $\pi_{\mathrm{mon}} := \bigl(F_\mu^{-1}, F_\nu^{-1}\bigr)_\#\mathrm{Unif}(0,1)$ 是 (17.1) 的最优耦合；
+> 1. 由均匀随机变量 $U\sim\mathrm{Unif}(0,1)$ 构造的**同单调耦合** $\pi_{\mathrm{mon}} \coloneqq \bigl(F_\mu^{-1}, F_\nu^{-1}\bigr)_\#\mathrm{Unif}(0,1)$ 是 (17.1) 的最优耦合；
 > 2. 对一切 $p\ge 1$（具 $p$ 阶矩时），一维 $p$-Wasserstein 距离有闭式表达
 >
 > $$
@@ -103,7 +103,7 @@ $$
 > $$
 >
 >   且当 $p=1$ 时亦等价于 $W_1(\mu,\nu) = \int_{-\infty}^{+\infty} |F_\mu(x)-F_\nu(x)|\,\mathrm{d} x$；
-> 3. 若 $\mu$ 无原子，则 $T(x) := F_\nu^{-1}(F_\mu(x))$ 为几乎处处唯一的非减 Monge 最优映射。
+> 3. 若 $\mu$ 无原子，则 $T(x) \coloneqq F_\nu^{-1}(F_\mu(x))$ 为几乎处处唯一的非减 Monge 最优映射。
 
 **证明.** 先证严格凸函数的次模性（去交叉引理）：设 $x_1<x_2$ 且 $y_1<y_2$，记 $a=x_1-y_2,\,b=x_2-y_1$，及 $a'=x_1-y_1,\,b'=x_2-y_2$。显然 $a < a', b' < b$ 且 $a'+b'=a+b$，故存在 $\theta\in(0,1)$ 使 $a'=(1-\theta)a+\theta b$ 与 $b'=\theta a+(1-\theta)b$。由 $h$ 的严格凸性，
 
@@ -117,10 +117,10 @@ $$
 
 因此任何 $c$-循环单调集 $\Gamma\subseteq{\mathbb{R}}^2$ 均不能包含满足 $x_1<x_2$ 且 $y_1>y_2$ 的严格交叉点对 $(x_1,y_1),(x_2,y_2)$（否则取 $m=2$ 即违背 (17.2)）。
 
-设 $\pi^*\in\Pi(\mu,\nu)$ 为最优耦合，故其支撑 $\Gamma=\operatorname{supp}(\pi^*)$ 单调无交叉。对任意 $(x,y)\in{\mathbb{R}}^2$，考虑两区域 $A_1:=(-\infty,x]\times(y,+\infty)$ 与 $A_2:=(x,+\infty)\times(-\infty,y]$。若 $\Gamma$ 同时与 $A_1,A_2$ 相交，则可分别取点 $(x_1,y_1)\in\Gamma\cap A_1$ 与 $(x_2,y_2)\in\Gamma\cap A_2$，满足 $x_1\le x < x_2$ 与 $y_1 > y \ge y_2$，与无交叉性矛盾！故 $\pi^*(A_1)=0$ 或 $\pi^*(A_2)=0$。而由边缘条件 $\pi^*((-\infty,x]\times(-\infty,y]) = F_\mu(x)-\pi^*(A_1) = F_\nu(y)-\pi^*(A_2)$，两式中至少一个减项为 $0$ 且 $\pi^*(A_1),\pi^*(A_2)\ge 0$，故必精确成立 Fréchet–Hoeffding 上界 $F_{\pi^*}(x,y) = \min\{F_\mu(x),\, F_\nu(y)\}$。
-另一方面，对同单调耦合 $\pi_{\mathrm{mon}}$，由广义逆性质 $F_\mu^{-1}(u)\le x \iff u\le F_\mu(x)$，直接算得 $\mathbb{P}(F_\mu^{-1}(U)\le x,\ F_\nu^{-1}(U)\le y) = \mathbb{P}(U\le \min\{F_\mu(x),F_\nu(y)\}) = \min\{F_\mu(x),F_\nu(y)\}$。二维联合分布函数唯一确定 Borel 测度，故 $\pi^* = \pi_{\mathrm{mon}}$！这就证明了 (1) 与 $p>1$ 时的 (17.5)。令 $p\downarrow 1$ 由控制收敛定理即得 $p=1$ 情形，且由 Fubini 定理把两条单调曲线 $y=F_\mu(x)$ 与 $y=F_\nu(x)$ 所围面积沿横纵两方向积分即得 $\int_0^1|F_\mu^{-1}(u)-F_\nu^{-1}(u)|\,\mathrm{d} u = \int_{\mathbb{R}}|F_\mu(x)-F_\nu(x)|\,\mathrm{d} x$。当 $\mu$ 无原子时，$F_\mu(X)\sim\mathrm{Unif}(0,1)$，于是 $(X, F_\nu^{-1}(F_\mu(X)))$ 的分布恰为 $\pi_{\mathrm{mon}}$，即得 (3)。 $\blacksquare$
+设 $\pi^*\in\Pi(\mu,\nu)$ 为最优耦合，故其支集 $\Gamma=\operatorname{supp}(\pi^*)$ 单调无交叉。对任意 $(x,y)\in{\mathbb{R}}^2$，考虑两区域 $A_1\coloneqq(-\infty,x]\times(y,+\infty)$ 与 $A_2\coloneqq(x,+\infty)\times(-\infty,y]$。若 $\Gamma$ 同时与 $A_1,A_2$ 相交，则可分别取点 $(x_1,y_1)\in\Gamma\cap A_1$ 与 $(x_2,y_2)\in\Gamma\cap A_2$，满足 $x_1\le x < x_2$ 与 $y_1 > y \ge y_2$，与无交叉性矛盾。故 $\pi^*(A_1)=0$ 或 $\pi^*(A_2)=0$。而由边缘条件 $\pi^*((-\infty,x]\times(-\infty,y]) = F_\mu(x)-\pi^*(A_1) = F_\nu(y)-\pi^*(A_2)$，两式中至少一个减项为 $0$ 且 $\pi^*(A_1),\pi^*(A_2)\ge 0$，故必精确成立 Fréchet–Hoeffding 上界 $F_{\pi^*}(x,y) = \min\{F_\mu(x),\, F_\nu(y)\}$。
+另一方面，对同单调耦合 $\pi_{\mathrm{mon}}$，由广义逆性质 $F_\mu^{-1}(u)\le x \iff u\le F_\mu(x)$，直接算得 $\mathbb{P}(F_\mu^{-1}(U)\le x,\ F_\nu^{-1}(U)\le y) = \mathbb{P}(U\le \min\{F_\mu(x),F_\nu(y)\}) = \min\{F_\mu(x),F_\nu(y)\}$。二维联合分布函数唯一确定 Borel 测度，故 $\pi^* = \pi_{\mathrm{mon}}$。这就证明了 (1) 与 $p>1$ 时的 (17.5)。令 $p\downarrow 1$ 由控制收敛定理即得 $p=1$ 情形，且由 Fubini 定理把两条单调曲线 $y=F_\mu(x)$ 与 $y=F_\nu(x)$ 所围面积沿横纵两方向积分即得 $\int_0^1|F_\mu^{-1}(u)-F_\nu^{-1}(u)|\,\mathrm{d} u = \int_{\mathbb{R}}|F_\mu(x)-F_\nu(x)|\,\mathrm{d} x$。当 $\mu$ 无原子时，$F_\mu(X)\sim\mathrm{Unif}(0,1)$，于是 $(X, F_\nu^{-1}(F_\mu(X)))$ 的分布恰为 $\pi_{\mathrm{mon}}$，即得 (3)。 $\blacksquare$
 
-一维中“非减函数”恰是凸函数的导数。推广至高维欧氏空间 ${\mathbb{R}}^d$，Brenier 定理指出：只要源测度对 Lebesgue 测度绝对连续，二次成本下的最优耦合就自动坍缩为一个几乎处处唯一的 Monge 映射，而且它恰是某个凸函数的梯度。
+一维中“非减函数”恰是凸函数的导数。推广至高维欧氏空间 ${\mathbb{R}}^d$，Brenier 定理指出：只要源测度对 Lebesgue 测度绝对连续，二次成本下的最优耦合即退化为一个几乎处处唯一的 Monge 映射，而且它恰是某个凸函数的梯度。
 
 > [!IMPORTANT] 定理 17.5（Brenier 定理）
 > 设 $\mu,\nu\in\mathcal{P}_2({\mathbb{R}}^d)$（即 $\int \|x\|_2^2\,\mathrm{d}\mu < \infty,\,\int \|y\|_2^2\,\mathrm{d}\nu < \infty$），取二次代价 $c(x,y)=\frac{1}{2}\|x-y\|_2^2$。若 $\mu$ 对 $d$ 维 Lebesgue 测度绝对连续，则：
@@ -129,7 +129,7 @@ $$
 > 2. 存在下半连续真凸函数 $\phi:{\mathbb{R}}^d\to{\mathbb{R}}\cup\{+\infty\}$ 使 $T = \nabla\phi$（$\mu$-a.e.），且反之若某凸函数 $\phi$ 满足 $(\nabla\phi)_\#\mu=\nu$，则 $\nabla\phi$ 必为唯一最优传输映射；
 > 3. 若 $\nu$ 亦绝对连续，则反向最优映射恰为 Legendre 共轭函数 $\phi^*$ 的梯度，即 $T^{-1} = \nabla\phi^*$（$\nu$-a.e.）。
 
-**证明.** 展开 $\frac{1}{2}\|x-y\|_2^2 = \frac{1}{2}\|x\|_2^2 + \frac{1}{2}\|y\|_2^2 - \langle x,y\rangle$。前两项积分仅依赖边缘测度，故极小化 $\int \frac{1}{2}\|x-y\|_2^2\,\mathrm{d}\pi$ 等价于极大化 $\int \langle x,y\rangle\,\mathrm{d}\pi$。对 Kantorovich 对偶势对 $(\varphi,\psi)$ 作换元 $\phi(x):=\frac{1}{2}\|x\|_2^2-\varphi(x)$ 与 $\tilde\psi(y):=\frac{1}{2}\|y\|_2^2-\psi(y)$，容许条件 $\varphi(x)+\psi(y)\le \frac{1}{2}\|x-y\|_2^2$ 恰好化为 Fenchel–Young 不等式 $\phi(x) + \tilde\psi(y) \ge \langle x, y\rangle$（$\forall x,y\in{\mathbb{R}}^d$）。于是取 $c$-凹化对应 Legendre 共轭 $\tilde\psi = \phi^*$（其中 $\phi^*(y):=\sup_x\{\langle x,y\rangle - \phi(x)\}$ 为下半连续凸函数），而 $\phi = \phi^{**}$ 为闭真凸函数！由定理 17.3 的互补松弛，对任意最优耦合 $\pi^*$ 及 $\pi^*$-a.e. $(x,y)\in\operatorname{supp}(\pi^*)$ 必有 $\phi(x) + \phi^*(y) = \langle x, y\rangle \iff y \in \partial\phi(x)$。
+**证明.** 展开 $\frac{1}{2}\|x-y\|_2^2 = \frac{1}{2}\|x\|_2^2 + \frac{1}{2}\|y\|_2^2 - \langle x,y\rangle$。前两项积分仅依赖边缘测度，故极小化 $\int \frac{1}{2}\|x-y\|_2^2\,\mathrm{d}\pi$ 等价于极大化 $\int \langle x,y\rangle\,\mathrm{d}\pi$。对 Kantorovich 对偶势对 $(\varphi,\psi)$ 作换元 $\phi(x)\coloneqq\frac{1}{2}\|x\|_2^2-\varphi(x)$ 与 $\tilde\psi(y)\coloneqq\frac{1}{2}\|y\|_2^2-\psi(y)$，容许条件 $\varphi(x)+\psi(y)\le \frac{1}{2}\|x-y\|_2^2$ 恰好化为 Fenchel–Young 不等式 $\phi(x) + \tilde\psi(y) \ge \langle x, y\rangle$（$\forall x,y\in{\mathbb{R}}^d$）。于是取 $c$-凹化对应 Legendre 共轭 $\tilde\psi = \phi^*$（其中 $\phi^*(y)\coloneqq\sup_x\{\langle x,y\rangle - \phi(x)\}$ 为下半连续凸函数），而 $\phi = \phi^{**}$ 为闭真凸函数。由定理 17.3 的互补松弛，对任意最优耦合 $\pi^*$ 及 $\pi^*$-a.e. $(x,y)\in\operatorname{supp}(\pi^*)$ 必有 $\phi(x) + \phi^*(y) = \langle x, y\rangle \iff y \in \partial\phi(x)$。
 由 Rademacher 定理，凸函数 $\phi$ 在其有效域内几乎处处（关于 Lebesgue 测度）可微，即次微分 $\partial\phi(x)=\{\nabla\phi(x)\}$ 为单点集。因为 $\mu$ 关于 Lebesgue 测度绝对连续，$\mu$ 赋予不可微点集零测度，故对 $\pi^*$-a.e. $(x,y)$ 恒有 $y=\nabla\phi(x)$。这表明任何最优耦合必满足 $\pi^*=(\mathrm{id},\nabla\phi)_\#\mu$，同时证明了最优映射的存在性与唯一性（若有两个最优耦合 $\pi_1,\pi_2$，则其凸组合 $\frac{1}{2}(\pi_1+\pi_2)$ 亦最优从而仍集中在单值图像上，迫使 $\pi_1=\pi_2$）。
 
 反之，若 $\phi$ 为凸函数且 $(\nabla\phi)_\#\mu=\nu$，则对任意耦合 $\pi\in\Pi(\mu,\nu)$，利用 Fenchel–Young 不等式积分得
@@ -150,10 +150,10 @@ $$
 设 $\mu=\mathcal{N}(m_0,\Sigma_0)$ 与 $\nu=\mathcal{N}(m_1,\Sigma_1)$ 为 ${\mathbb{R}}^d$ 上非退化高斯分布（$\Sigma_0,\Sigma_1\succ 0$）。定义对称正定矩阵
 
 $$
-A := \Sigma_0^{-1/2}\bigl(\Sigma_0^{1/2}\Sigma_1\Sigma_0^{1/2}\bigr)^{1/2}\Sigma_0^{-1/2} \succ 0,
+A \coloneqq \Sigma_0^{-1/2}\bigl(\Sigma_0^{1/2}\Sigma_1\Sigma_0^{1/2}\bigr)^{1/2}\Sigma_0^{-1/2} \succ 0,
 $$
 
-并构造仿射映射 $T(x) := m_1 + A(x-m_0)$。一方面，$T(x) = \nabla\bigl(\frac{1}{2}(x-m_0)^T A(x-m_0) + m_1^T x\bigr)$ 是严格凸二次函数的梯度；另一方面，直接验证推前协方差：
+并构造仿射映射 $T(x) \coloneqq m_1 + A(x-m_0)$。一方面，$T(x) = \nabla\bigl(\frac{1}{2}(x-m_0)^T A(x-m_0) + m_1^T x\bigr)$ 是严格凸二次函数的梯度；另一方面，直接验证推前协方差：
 
 $$
 A\Sigma_0 A
@@ -161,7 +161,7 @@ A\Sigma_0 A
   = \Sigma_1,
 $$
 
-故 $T_\#\mu = \nu$。由定理 17.5(2) 的充分性立知 $T$ 为唯一最优传输映射！计算 $\mathbb{E}_{X\sim\mu}\|X-T(X)\|_2^2$ 得著名的 **Bures–Wasserstein 闭式距离**：
+故 $T_\#\mu = \nu$。由定理 17.5(2) 的充分性立知 $T$ 为唯一最优传输映射。计算 $\mathbb{E}_{X\sim\mu}\|X-T(X)\|_2^2$ 得著名的 **Bures–Wasserstein 闭式距离**：
 
 $$
 W_2^2(\mu,\nu)
@@ -172,19 +172,19 @@ $$
 
 ## 17.2 Wasserstein 几何、位移插值与 Otto 演算
 
-当把底层几何度量 $d$ 提升到概率测度空间时，最优传输赋予 $\mathcal{P}_p({\mathbb{R}}^d)$ 一个极为丰富的度量与形式黎曼流形结构。
+当把底层几何度量 $d$ 提升到概率测度空间时，最优传输赋予 $\mathcal{P}_p({\mathbb{R}}^d)$ 自然的度量与形式黎曼流形结构。
 
 > [!NOTE] 定义 17.7（Wasserstein 度量空间与 McCann 位移插值）
-> 对 $p\in[1,\infty)$，定义具有有限 $p$ 阶矩的概率测度空间 $\mathcal{P}_p({\mathbb{R}}^d):=\{\mu\in\mathcal{P}({\mathbb{R}}^d) : \int \|x\|_2^p\,\mathrm{d}\mu(x) < \infty\}$，其上的 **$p$-Wasserstein 距离**定义为
+> 对 $p\in[1,\infty)$，定义具有有限 $p$ 阶矩的概率测度空间 $\mathcal{P}_p({\mathbb{R}}^d)\coloneqq\{\mu\in\mathcal{P}({\mathbb{R}}^d) : \int \|x\|_2^p\,\mathrm{d}\mu(x) < \infty\}$，其上的 **$p$-Wasserstein 距离**定义为
 >
 > $$
-> W_p(\mu,\nu) := \left(\inf_{\pi\in\Pi(\mu,\nu)} \int_{{\mathbb{R}}^d\times{\mathbb{R}}^d} \|x-y\|_2^p\,\mathrm{d}\pi(x,y)\right)^{1/p}.
+> W_p(\mu,\nu) \coloneqq \left(\inf_{\pi\in\Pi(\mu,\nu)} \int_{{\mathbb{R}}^d\times{\mathbb{R}}^d} \|x-y\|_2^p\,\mathrm{d}\pi(x,y)\right)^{1/p}.
 > $$
 >
-> 对 $\mu_0,\mu_1\in\mathcal{P}_2({\mathbb{R}}^d)$ 及最优耦合 $\pi^*\in\Pi(\mu_0,\mu_1)$，定义投影映射 $e_t(x,y):=(1-t)x + ty$（$t\in[0,1]$），则曲线
+> 对 $\mu_0,\mu_1\in\mathcal{P}_2({\mathbb{R}}^d)$ 及最优耦合 $\pi^*\in\Pi(\mu_0,\mu_1)$，定义投影映射 $e_t(x,y)\coloneqq(1-t)x + ty$（$t\in[0,1]$），则曲线
 >
 > $$
-> \mu_t := (e_t)_\#\pi^* \qquad (t\in[0,1]) \tag{17.7}
+> \mu_t \coloneqq (e_t)_\#\pi^* \qquad (t\in[0,1]) \tag{17.7}
 > $$
 >
 > 称为 $\mu_0$ 与 $\mu_1$ 之间的 **McCann 位移插值**。当 $\pi^*=(\mathrm{id},T)_\#\mu_0$ 由 Brenier 映射给出时，简写为 $\mu_t = \bigl((1-t)\mathrm{id} + t T\bigr)_\#\mu_0$（与卷四·第 7 章黎曼流形上的 Brenier–McCann 位移插值 $F_t(x)=\exp_x(-t\nabla\varphi(x))$ 在欧氏空间精确重合：本节定理 17.5 中的凸势 $\phi$ 与卷四的 $(d^2/2)$-凹势 $\varphi$ 满足 $\phi(x)=\frac{1}{2}\|x\|_2^2-\varphi(x)$，从而 $\nabla\phi(x)=x-\nabla\varphi(x)$ 且 $(1-t)x+t\nabla\phi(x)=x-t\nabla\varphi(x)$）。
@@ -208,7 +208,7 @@ W_p(\mu_1,\mu_3)
 \end{aligned}
 $$
 
-(2) 令 $(X_0,X_1)\sim\pi^*$ 为 $\mu_0,\mu_1$ 的最优耦合，定义 $X_t := (1-t)X_0 + t X_1$，则 $\operatorname{Law}(X_t)=\mu_t$。对任意 $0\le s\le t\le 1$，随机对 $(X_s,X_t)$ 给出 $\Pi(\mu_s,\mu_t)$ 的可行耦合，故 $W_2(\mu_s,\mu_t) \le (\mathbb{E}\|X_t-X_s\|_2^2)^{1/2} = (t-s)(\mathbb{E}\|X_1-X_0\|_2^2)^{1/2} = (t-s)W_2(\mu_0,\mu_1)$。反之，若对某对 $0\le s\le t\le 1$ 严格小于成立，则应用三角不等式得
+(2) 令 $(X_0,X_1)\sim\pi^*$ 为 $\mu_0,\mu_1$ 的最优耦合，定义 $X_t \coloneqq (1-t)X_0 + t X_1$，则 $\operatorname{Law}(X_t)=\mu_t$。对任意 $0\le s\le t\le 1$，随机对 $(X_s,X_t)$ 给出 $\Pi(\mu_s,\mu_t)$ 的可行耦合，故 $W_2(\mu_s,\mu_t) \le (\mathbb{E}\|X_t-X_s\|_2^2)^{1/2} = (t-s)(\mathbb{E}\|X_1-X_0\|_2^2)^{1/2} = (t-s)W_2(\mu_0,\mu_1)$。反之，若对某对 $0\le s\le t\le 1$ 严格小于成立，则应用三角不等式得
 
 $$
 \begin{aligned}
@@ -219,7 +219,7 @@ W_2(\mu_0,\mu_1)
 \end{aligned}
 $$
 
-产生矛盾！故 (17.8) 处处取等。 $\blacksquare$
+产生矛盾。故 (17.8) 处处取等。 $\blacksquare$
 
 在流体力学视角下，把概率密度 $\rho_t$ 视作随速度场 $v_t(x)$ 漂移的流体质量分布，质量守恒恰好由**连续性方程**刻画。下面的 Benamou–Brenier 定理把静态的 Kantorovich 距离与流体总动能的极小化严格等同起来。
 
@@ -232,7 +232,7 @@ $$
 >     \int_0^1\!\int_{{\mathbb{R}}^d} \|v_t(x)\|_2^2\,\mathrm{d}\rho_t(x)\,\mathrm{d} t, \tag{17.9}
 > $$
 >
-> 其中连续性方程在弱（分布）意义下理解，即对一切光滑紧支撑检验函数 $\zeta\in C_c^\infty({\mathbb{R}}^d)$ 有 $\frac{\mathrm{d}}{\mathrm{d} t}\int\zeta\,\mathrm{d}\rho_t = \int \langle\nabla\zeta, v_t\rangle\,\mathrm{d}\rho_t$。进一步，引入动量变量 $m_t := \rho_t v_t$，则约束变为线性方程 $\partial_t\rho_t + \operatorname{div} m_t = 0$，目标函数 $\int_0^1\int \frac{\|m_t\|_2^2}{\rho_t}\,\mathrm{d} x\,\mathrm{d} t$ 关于 $(\rho_t,m_t)$ 联合凸。
+> 其中连续性方程在弱（分布）意义下理解，即对一切光滑紧支检验函数 $\zeta\in C_c^\infty({\mathbb{R}}^d)$ 有 $\frac{\mathrm{d}}{\mathrm{d} t}\int\zeta\,\mathrm{d}\rho_t = \int \langle\nabla\zeta, v_t\rangle\,\mathrm{d}\rho_t$。进一步，引入动量变量 $m_t \coloneqq \rho_t v_t$，则约束变为线性方程 $\partial_t\rho_t + \operatorname{div} m_t = 0$，目标函数 $\int_0^1\int \frac{\|m_t\|_2^2}{\rho_t}\,\mathrm{d} x\,\mathrm{d} t$ 关于 $(\rho_t,m_t)$ 联合凸。
 
 **证明.** 我们分两步证明核心下界与上界取等（在光滑速度场与 $\mu_0$ 绝对连续的情形）。
 
@@ -244,19 +244,19 @@ W_2^2(\mu_0,\mu_1)
   \le \int_0^1 \int_{{\mathbb{R}}^d} \|v_t(y)\|_2^2\,\mathrm{d}\rho_t(y)\,\mathrm{d} t.
 $$
 
-**第二步（沿位移插值取等）**：设 $T=\nabla\phi$ 为定理 17.5 给出的 Brenier 映射。令直线流映射 $T_t(x):=(1-t)x + t T(x)$（因 $\phi$ 凸，$T_t$ 是严格凸函数 $\frac{1-t}{2}\|x\|_2^2 + t\phi(x)$ 的梯度，对 $t\in(0,1)$ 几乎处处单射），令 $\rho_t := (T_t)_\#\mu_0$ 为 McCann 位移插值，并在 $y=T_t(x)$ 处定义欧拉速度场 $v_t(y) := T(x) - x = T(T_t^{-1}(y)) - T_t^{-1}(y)$。每个粒子匀速沿直线运动 $\frac{\mathrm{d}}{\mathrm{d} t}T_t(x) = v_t(T_t(x))$，满足弱连续性方程，且作用量精确等于 $\int_0^1\int \|v_t(y)\|_2^2\,\mathrm{d}\rho_t(y)\,\mathrm{d} t = \int \|T(x)-x\|_2^2\,\mathrm{d}\mu_0(x) = W_2^2(\mu_0,\mu_1)$。最后，透视函数 $(\rho,m)\mapsto \frac{\|m\|_2^2}{\rho} = \sup_{a+\frac{1}{4}\|b\|_2^2\le 0}(a\rho + \langle b,m\rangle)$（$\rho>0$）是一族仿射函数的逐点上确界，故关于 $(\rho,m)$ 联合凸。 $\blacksquare$
+**第二步（沿位移插值取等）**：设 $T=\nabla\phi$ 为定理 17.5 给出的 Brenier 映射。令直线流映射 $T_t(x)\coloneqq(1-t)x + t T(x)$（因 $\phi$ 凸，$T_t$ 是严格凸函数 $\frac{1-t}{2}\|x\|_2^2 + t\phi(x)$ 的梯度，对 $t\in(0,1)$ 几乎处处单射），令 $\rho_t \coloneqq (T_t)_\#\mu_0$ 为 McCann 位移插值，并在 $y=T_t(x)$ 处定义 Euler 速度场 $v_t(y) \coloneqq T(x) - x = T(T_t^{-1}(y)) - T_t^{-1}(y)$。每个粒子匀速沿直线运动 $\frac{\mathrm{d}}{\mathrm{d} t}T_t(x) = v_t(T_t(x))$，满足弱连续性方程，且作用量精确等于 $\int_0^1\int \|v_t(y)\|_2^2\,\mathrm{d}\rho_t(y)\,\mathrm{d} t = \int \|T(x)-x\|_2^2\,\mathrm{d}\mu_0(x) = W_2^2(\mu_0,\mu_1)$。最后，透视函数 $(\rho,m)\mapsto \frac{\|m\|_2^2}{\rho} = \sup_{a+\frac{1}{4}\|b\|_2^2\le 0}(a\rho + \langle b,m\rangle)$（$\rho>0$）是一族仿射函数的逐点上确界，故关于 $(\rho,m)$ 联合凸。 $\blacksquare$
 
-Benamou–Brenier 公式揭示了一个深刻的形式黎曼几何结构（称为**Otto 演算**）：在密度流形 $\mathcal{P}_2({\mathbb{R}}^d)$ 的一点 $\rho$ 处，任一无穷小密度变分 $\dot\rho$（满足 $\int\dot\rho=0$）都对应椭圆方程 $\dot\rho = -\operatorname{div}(\rho\nabla\psi)$ 唯一确定的梯度速度场 $\nabla\psi$（因任何无散速度场 $w$ 满足 $\operatorname{div}(\rho w)=0$ 都不改变 $\dot\rho$ 却徒增动能 $\int\|\nabla\psi+w\|_2^2\mathrm{d}\rho$）。从而切空间自然等同于梯度场闭包，内积即动能双线性型！
+Benamou–Brenier 公式揭示了一个深刻的形式黎曼几何结构（称为**Otto 演算**）：在密度流形 $\mathcal{P}_2({\mathbb{R}}^d)$ 的一点 $\rho$ 处，任一无穷小密度变分 $\dot\rho$（满足 $\int\dot\rho=0$）都对应椭圆方程 $\dot\rho = -\operatorname{div}(\rho\nabla\psi)$ 唯一确定的梯度速度场 $\nabla\psi$（因任何无散速度场 $w$ 满足 $\operatorname{div}(\rho w)=0$ 都不改变 $\dot\rho$ 却徒增动能 $\int\|\nabla\psi+w\|_2^2\mathrm{d}\rho$）。从而切空间自然等同于梯度场闭包，内积即动能双线性型。
 
 > [!NOTE] 定义 17.10（Otto 黎曼度规与 Wasserstein 梯度流）
-> 在光滑正密度子流形 $\mathcal{P}_2^\infty({\mathbb{R}}^d)$ 的每一点 $\rho$ 处，对两个切向量 $\dot\rho_k = -\operatorname{div}(\rho\nabla\psi_k)$（$k=1,2$），定义 **Otto 黎曼度规** $g_\rho(\dot\rho_1, \dot\rho_2) := \int_{{\mathbb{R}}^d} \langle\nabla\psi_1(x), \nabla\psi_2(x)\rangle\,\rho(x)\,\mathrm{d} x$。给定光滑能量泛函 $\mathcal{F}:\mathcal{P}_2^\infty({\mathbb{R}}^d)\to{\mathbb{R}}$，记其欧氏第一变分为 $\frac{\delta\mathcal{F}}{\delta\rho}$。由分部积分 $\int \frac{\delta\mathcal{F}}{\delta\rho}\dot\rho\,\mathrm{d} x = -\int \frac{\delta\mathcal{F}}{\delta\rho}\operatorname{div}(\rho\nabla\psi)\,\mathrm{d} x = \int \langle\nabla\frac{\delta\mathcal{F}}{\delta\rho}, \nabla\psi\rangle\rho\,\mathrm{d} x$，故 $\mathcal{F}$ 的 **Wasserstein 梯度**为 $\nabla_{W_2}\mathcal{F}(\rho) = -\operatorname{div}\bigl(\rho\nabla\frac{\delta\mathcal{F}}{\delta\rho}\bigr)$，其**Wasserstein 梯度流**方程为
+> 在光滑正密度子流形 $\mathcal{P}_2^\infty({\mathbb{R}}^d)$ 的每一点 $\rho$ 处，对两个切向量 $\dot\rho_k = -\operatorname{div}(\rho\nabla\psi_k)$（$k=1,2$），定义 **Otto 黎曼度规** $g_\rho(\dot\rho_1, \dot\rho_2) \coloneqq \int_{{\mathbb{R}}^d} \langle\nabla\psi_1(x), \nabla\psi_2(x)\rangle\,\rho(x)\,\mathrm{d} x$。给定光滑能量泛函 $\mathcal{F}:\mathcal{P}_2^\infty({\mathbb{R}}^d)\to{\mathbb{R}}$，记其欧氏第一变分为 $\frac{\delta\mathcal{F}}{\delta\rho}$。由分部积分 $\int \frac{\delta\mathcal{F}}{\delta\rho}\dot\rho\,\mathrm{d} x = -\int \frac{\delta\mathcal{F}}{\delta\rho}\operatorname{div}(\rho\nabla\psi)\,\mathrm{d} x = \int \langle\nabla\frac{\delta\mathcal{F}}{\delta\rho}, \nabla\psi\rangle\rho\,\mathrm{d} x$，故 $\mathcal{F}$ 的 **Wasserstein 梯度**为 $\nabla_{W_2}\mathcal{F}(\rho) = -\operatorname{div}\bigl(\rho\nabla\frac{\delta\mathcal{F}}{\delta\rho}\bigr)$，其**Wasserstein 梯度流**方程为
 >
 > $$
 > \partial_t \rho_t = -\nabla_{W_2}\mathcal{F}(\rho_t) = \operatorname{div}\left(\rho_t\nabla\frac{\delta\mathcal{F}}{\delta\rho}(\rho_t)\right). \tag{17.10}
 > $$
 
 > [!IMPORTANT] 命题 17.11（Fokker–Planck 方程与相对熵耗散）
-> 设目标分布 $\pi(x) \propto e^{-V(x)}$（$V\in C^2({\mathbb{R}}^d)$），取自由能泛函为相对熵 $\mathcal{F}(\rho) := \mathrm{KL}(\rho\|\pi) = \int \rho(x)\ln\frac{\rho(x)}{\pi(x)}\,\mathrm{d} x$。则：
+> 设目标分布 $\pi(x) \propto e^{-V(x)}$（$V\in C^2({\mathbb{R}}^d)$），取自由能泛函为相对熵 $\mathcal{F}(\rho) \coloneqq \mathrm{KL}(\rho\|\pi) = \int \rho(x)\ln\frac{\rho(x)}{\pi(x)}\,\mathrm{d} x$。则：
 >
 > 1. $\mathcal{F}$ 的 Wasserstein 梯度流 (17.10) 恰为过阻尼 Langevin 扩散 $\mathrm{d} X_t = -\nabla V(X_t)\,\mathrm{d} t + \sqrt{2}\,\mathrm{d} W_t$ 的 Fokker–Planck 方程 $\partial_t \rho_t = \operatorname{div}(\rho_t\nabla V) + \Delta\rho_t$（参见卷二·第 21 章定理 21.8 的 Kolmogorov 前向方程）；
 > 2. 沿该梯度流，相对熵的瞬时耗散率精确等于相对 Fisher 信息：
@@ -278,41 +278,41 @@ Benamou–Brenier 公式揭示了一个深刻的形式黎曼几何结构（称�
 
 ## 17.3 熵正则传输、Sinkhorn 缩放与生成动力学
 
-经典离散线性规划 (17.1) 在支持规模为 $n$ 时时间复杂度高达 $O(n^3\log n)$，且目标对输入分布不可微。引入熵正则项不仅将复杂度降至 $O(n^2)$ 并带来光滑可微性，还与路径空间上的随机扩散桥建立了惊人对应。
+经典离散线性规划 (17.1) 在支持规模为 $n$ 时时间复杂度高达 $O(n^3\log n)$，且目标对输入分布不可微。引入熵正则项不仅将复杂度降至 $O(n^2)$ 并带来光滑可微性，还与路径空间上的随机扩散桥存在直接对应。
 
 > [!NOTE] 定义 17.13（熵正则最优传输与去偏 Sinkhorn 散度）
 > 设有限离散边缘 $a\in\Delta_n^+$、$b\in\Delta_m^+$（逐项严格为正且和为 $1$），代价矩阵 $C\in{\mathbb{R}}^{n\times m}$，正则强度 $\varepsilon>0$。定义**熵正则最优传输代价**为
 >
 > $$
 > \mathrm{OT}_\varepsilon(a,b)
->   := \min_{P\in U(a,b)} \left\{\langle C, P\rangle + \varepsilon\,\mathrm{KL}(P \| a\otimes b)\right\}, \tag{17.12}
+>   \coloneqq \min_{P\in U(a,b)} \left\{\langle C, P\rangle + \varepsilon\,\mathrm{KL}(P \| a\otimes b)\right\}, \tag{17.12}
 > $$
 >
 > 其中 $\mathrm{KL}(P\|a\otimes b) = \sum_{i,j} P_{ij}\log\frac{P_{ij}}{a_i b_j}$（等价于极小化 $\langle C, P\rangle + \varepsilon\sum_{i,j} P_{ij}(\log P_{ij}-1)$，两者仅相差仅依赖于边缘的常数）。当 $C$ 对称时，定义**去偏 Sinkhorn 散度**为
 >
 > $$
-> S_\varepsilon(a,b) := \mathrm{OT}_\varepsilon(a,b) - \frac{1}{2}\mathrm{OT}_\varepsilon(a,a) - \frac{1}{2}\mathrm{OT}_\varepsilon(b,b). \tag{17.13}
+> S_\varepsilon(a,b) \coloneqq \mathrm{OT}_\varepsilon(a,b) - \frac{1}{2}\mathrm{OT}_\varepsilon(a,a) - \frac{1}{2}\mathrm{OT}_\varepsilon(b,b). \tag{17.13}
 > $$
 
 > [!IMPORTANT] 定理 17.14（熵正则最优计划的唯一对角缩放形式）
-> 在定义 17.13 设定下，记 Gibbs 核矩阵 $K_{ij} := \exp(-C_{ij}/\varepsilon) > 0$。则问题 (17.12) 存在唯一最优解 $P^*\in U(a,b)$，且存在在正标量变换 $(u,v)\mapsto (cu, v/c)$ 意义下唯一的一对正缩放向量 $u\in{\mathbb{R}}_{>0}^n,\, v\in{\mathbb{R}}_{>0}^m$，使
+> 在定义 17.13 设定下，记 Gibbs 核矩阵 $K_{ij} \coloneqq \exp(-C_{ij}/\varepsilon) > 0$。则问题 (17.12) 存在唯一最优解 $P^*\in U(a,b)$，且存在在正标量变换 $(u,v)\mapsto (cu, v/c)$ 意义下唯一的一对正缩放向量 $u\in{\mathbb{R}}_{>0}^n,\, v\in{\mathbb{R}}_{>0}^m$，使
 >
 > $$
 > P^* = \operatorname{diag}(u)\, K\, \operatorname{diag}(v), \qquad\text{即}\quad P_{ij}^* = u_i K_{ij} v_j. \tag{17.14}
 > $$
 
-**证明.** 可行运输多面体 $U(a,b)$ 非空（含 $ab^T$）且紧致。在 $0\log 0:=0$ 约定下，函数 $p\mapsto p\log p$ 在 $[0,1]$ 上连续且严格凸，故目标函数在紧凸集 $U(a,b)$ 上存在唯一极小点 $P^*$。
+**证明.** 可行运输多面体 $U(a,b)$ 非空（含 $ab^T$）且紧致。在 $0\log 0\coloneqq0$ 约定下，函数 $p\mapsto p\log p$ 在 $[0,1]$ 上连续且严格凸，故目标函数在紧凸集 $U(a,b)$ 上存在唯一极小点 $P^*$。
 
-先证 $P^*$ 逐项严格为正：反设存在 $(i_0,j_0)$ 使 $P_{i_0 j_0}^*=0$。考虑可行线段 $P(t) := (1-t)P^* + t\, ab^T \in U(a,b)$（$t\in(0,1)$）。因为 $a_i b_j > 0$ 对一切 $(i,j)$ 成立，当 $t\downarrow 0$ 时，记 $Z:=\{(i,j): P_{ij}^*=0\}$（非空），有
+先证 $P^*$ 逐项严格为正：反设存在 $(i_0,j_0)$ 使 $P_{i_0 j_0}^*=0$。考虑可行线段 $P(t) \coloneqq (1-t)P^* + t\, ab^T \in U(a,b)$（$t\in(0,1)$）。因为 $a_i b_j > 0$ 对一切 $(i,j)$ 成立，当 $t\downarrow 0$ 时，记 $Z\coloneqq\{(i,j): P_{ij}^*=0\}$（非空），有
 
 $$
 \frac{\mathrm{d}}{\mathrm{d} t}\Bigl[\langle C, P(t)\rangle + \varepsilon\sum_{i,j} P_{ij}(t)\log P_{ij}(t)\Bigr]
   = \varepsilon\sum_{(i,j)\in Z} a_i b_j \log(t a_i b_j) + O(1) \xrightarrow{t\downarrow 0} -\infty,
 $$
 
-故充分小的 $t>0$ 会使目标严格下降，与 $P^*$ 最优矛盾！因此 $P_{ij}^* > 0$ 处处成立。
+故充分小的 $t>0$ 会使目标严格下降，与 $P^*$ 最优矛盾。因此 $P_{ij}^* > 0$ 处处成立。
 
-既然 $P^*$ 位于非负象限内部，一阶最优性条件要求目标梯度 $G := C + \varepsilon(\log P^* - \log(ab^T) + \mathbf{1}_{n\times m})$ 与可行子空间 $\mathcal{T} := \{H\in{\mathbb{R}}^{n\times m} : H\mathbf{1}_m = 0,\, H^T\mathbf{1}_n = 0\}$ 正交。任取两行 $i,i'$ 与两列 $j,j'$，构造仅在四个交叉位置取值的扰动矩阵 $H := E_{ij} - E_{ij'} - E_{i'j} + E_{i'j'} \in \mathcal{T}$。由 $\langle G, H\rangle = 0$ 得 $G_{ij} - G_{ij'} - G_{i'j} + G_{i'j'} = 0$。固定 $i'=1, j'=1$，即知 $G_{ij} = \alpha_i + \beta_j$（其中 $\alpha_i := G_{i1},\, \beta_j := G_{1j}-G_{11}$）。代回 $G$ 的定义解出 $\log P_{ij}^* = \log a_i + \log b_j - 1 + (\alpha_i+\beta_j)/\varepsilon - C_{ij}/\varepsilon$，取指数即得 $P_{ij}^* = u_i K_{ij} v_j$，其中 $u_i,v_j>0$。若另有正向量 $(\tilde u,\tilde v)$ 满足 $\tilde u_i K_{ij}\tilde v_j = u_i K_{ij} v_j$，则 $\frac{\tilde u_i}{u_i} = \frac{v_j}{\tilde v_j}$ 对一切 $i,j$ 恒为同一正常数 $c$，即 $\tilde u = cu,\,\tilde v = v/c$。 $\blacksquare$
+既然 $P^*$ 位于非负象限内部，一阶最优性条件要求目标梯度 $G \coloneqq C + \varepsilon(\log P^* - \log(ab^T) + \mathbf{1}_{n\times m})$ 与可行子空间 $\mathcal{T} \coloneqq \{H\in{\mathbb{R}}^{n\times m} : H\mathbf{1}_m = 0,\, H^T\mathbf{1}_n = 0\}$ 正交。任取两行 $i,i'$ 与两列 $j,j'$，构造仅在四个交叉位置取值的扰动矩阵 $H \coloneqq E_{ij} - E_{ij'} - E_{i'j} + E_{i'j'} \in \mathcal{T}$。由 $\langle G, H\rangle = 0$ 得 $G_{ij} - G_{ij'} - G_{i'j} + G_{i'j'} = 0$。固定 $i'=1, j'=1$，即知 $G_{ij} = \alpha_i + \beta_j$（其中 $\alpha_i \coloneqq G_{i1},\, \beta_j \coloneqq G_{1j}-G_{11}$）。代回 $G$ 的定义解出 $\log P_{ij}^* = \log a_i + \log b_j - 1 + (\alpha_i+\beta_j)/\varepsilon - C_{ij}/\varepsilon$，取指数即得 $P_{ij}^* = u_i K_{ij} v_j$，其中 $u_i,v_j>0$。若另有正向量 $(\tilde u,\tilde v)$ 满足 $\tilde u_i K_{ij}\tilde v_j = u_i K_{ij} v_j$，则 $\frac{\tilde u_i}{u_i} = \frac{v_j}{\tilde v_j}$ 对一切 $i,j$ 恒为同一正常数 $c$，即 $\tilde u = cu,\,\tilde v = v/c$。 $\blacksquare$
 
 依据式 (17.14)，边缘约束 $P\mathbf{1}_m=a$ 与 $P^T\mathbf{1}_n=b$ 化为交替不动点迭代（**Sinkhorn 迭代**）：
 
@@ -321,7 +321,7 @@ u^{(\ell+1)} = \frac{a}{K v^{(\ell)}}, \qquad
   v^{(\ell+1)} = \frac{b}{K^T u^{(\ell+1)}} \tag{17.15}
 $$
 
-（除法按分量进行）。当 $\varepsilon$ 很小时，直接构造 $K_{ij}=e^{-C_{ij}/\varepsilon}$ 极易触发第 1 章所述的浮点下溢；为此令对偶势 $f:=\varepsilon\log u,\, g:=\varepsilon\log v$，改在**对数域**执行平稳 Log-Sum-Exp 更新：
+（除法按分量进行）。当 $\varepsilon$ 很小时，直接构造 $K_{ij}=e^{-C_{ij}/\varepsilon}$ 极易触发第 1 章所述的浮点下溢；为此令对偶势 $f\coloneqq\varepsilon\log u,\, g\coloneqq\varepsilon\log v$，改在**对数域**执行平稳 Log-Sum-Exp 更新：
 
 $$
 \begin{aligned}
@@ -330,13 +330,13 @@ f_i &\leftarrow \varepsilon\log a_i - \varepsilon\log\sum_{j=1}^m \exp\!\left(\f
 \end{aligned}
 $$
 
-Sinkhorn 迭代为何对任意正核 $K$ 都全局几何收敛？答案藏在正锥射线上的 Hilbert 射影度量中。
+Sinkhorn 迭代对任意正核 $K$ 均全局几何收敛，其原因可借助正锥射线上的 Hilbert 射影度量加以刻画。
 
 > [!IMPORTANT] 命题 17.15（Hilbert 射影度量与 Sinkhorn 全局线性收敛）
 > 在正象限 ${\mathbb{R}}_{>0}^n$ 上定义 **Hilbert 射影度量**
 >
 > $$
-> d_H(u, u') := \log\left(\max_{i,j}\frac{u_i u'_j}{u_j u'_i}\right)
+> d_H(u, u') \coloneqq \log\left(\max_{i,j}\frac{u_i u'_j}{u_j u'_i}\right)
 >   = \max_i \log\frac{u_i}{u'_i} - \min_i \log\frac{u_i}{u'_i},
 > $$
 >
@@ -344,10 +344,10 @@ Sinkhorn 迭代为何对任意正核 $K$ 都全局几何收敛？答案藏在正
 >
 > $$
 > d_H(K v, K v') \le \lambda(K)\, d_H(v, v'), \qquad
->   \lambda(K) := \frac{\sqrt{\eta(K)}-1}{\sqrt{\eta(K)}+1} < 1, \tag{17.16}
+>   \lambda(K) \coloneqq \frac{\sqrt{\eta(K)}-1}{\sqrt{\eta(K)}+1} < 1, \tag{17.16}
 > $$
 >
-> 其中 $\eta(K) := \max_{i,j,k,\ell}\frac{K_{ik} K_{j\ell}}{K_{jk} K_{i\ell}} \in [1,\infty)$。由此，Sinkhorn 迭代 (17.15) 以收缩率 $\lambda(K)^2$ 全局线性收敛：
+> 其中 $\eta(K) \coloneqq \max_{i,j,k,\ell}\frac{K_{ik} K_{j\ell}}{K_{jk} K_{i\ell}} \in [1,\infty)$。由此，Sinkhorn 迭代 (17.15) 以收缩率 $\lambda(K)^2$ 全局线性收敛：
 >
 > $$
 > d_H(u^{(\ell)}, u^*) \le \lambda(K)^{2\ell} d_H(u^{(0)}, u^*), \qquad
@@ -357,16 +357,16 @@ Sinkhorn 迭代为何对任意正核 $K$ 都全局几何收敛？答案藏在正
 **证明.** 由于不动点 $(u^*,v^*)$ 满足 $u^* = a/(Kv^*)$ 与 $v^* = b/(K^T u^*)$，利用 $d_H$ 的逐项缩放不变性与取倒数不变性，并结合 (17.16) 及 $\eta(K^T)=\eta(K)$，一步迭代即给出 $d_H(u^{(\ell+1)}, u^*) = d_H(K v^{(\ell)}, K v^*) \le \lambda(K)d_H(v^{(\ell)}, v^*)$，同理 $d_H(v^{(\ell)}, v^*) = d_H(K^T u^{(\ell)}, K^T u^*) \le \lambda(K)d_H(u^{(\ell)}, u^*)$。联立递推 $\ell$ 次立得 $d_H(u^{(\ell)}, u^*) \le \lambda(K)^{2\ell} d_H(u^{(0)}, u^*)$ 与 $v^{(\ell)}$ 的同阶界。注意当 $\varepsilon\to 0^+$ 时，$\eta(K) = \exp\bigl(\frac{1}{\varepsilon}\max(C_{jk}+C_{i\ell}-C_{ik}-C_{j\ell})\bigr)$ 指数增长，导致 $1-\lambda(K)\approx 2/\sqrt{\eta(K)}$ 急剧变小，这精确解释了过小正则强度下 Sinkhorn 收敛变慢的内在机理。 $\blacksquare$
 
 > [!WARNING] 熵正则偏差反例：$\mathrm{OT}_\varepsilon(\mu,\mu) > 0$ 与方差坍缩
-> 不可将 $\mathrm{OT}_\varepsilon(\mu,\nu)$ 直接当作真正的距离使用！考察两点均匀分布 $\mu=\frac{1}{2}\delta_0 + \frac{1}{2}\delta_1$ 与二次代价 $c(x,y)=(x-y)^2$（故 $C=\bigl(\begin{smallmatrix}0 & 1 \\ 1 & 0\end{smallmatrix}\bigr)$）。对自传输 $\mathrm{OT}_\varepsilon(\mu,\mu)$，由对称性及定理 17.14 知 $P_{11}^*=P_{22}^*=p$、$P_{12}^*=P_{21}^*=q$，满足 $p+q=\frac{1}{2}$ 且 $\frac{q}{p}=e^{-1/\varepsilon}$，解得 $q=\frac{1}{2(1+e^{1/\varepsilon})} > 0$。代入 (17.12) 化简得精确解析式：
+> 不可将 $\mathrm{OT}_\varepsilon(\mu,\nu)$ 直接当作度量使用。考察两点均匀分布 $\mu=\frac{1}{2}\delta_0 + \frac{1}{2}\delta_1$ 与二次代价 $c(x,y)=(x-y)^2$（故 $C=\bigl(\begin{smallmatrix}0 & 1 \\ 1 & 0\end{smallmatrix}\bigr)$）。对自传输 $\mathrm{OT}_\varepsilon(\mu,\mu)$，由对称性及定理 17.14 知 $P_{11}^*=P_{22}^*=p$、$P_{12}^*=P_{21}^*=q$，满足 $p+q=\frac{1}{2}$ 且 $\frac{q}{p}=e^{-1/\varepsilon}$，解得 $q=\frac{1}{2(1+e^{1/\varepsilon})} > 0$。代入 (17.12) 化简得精确解析式：
 >
 > $$
 > \langle C, P_\varepsilon^*\rangle = \frac{1}{1+e^{1/\varepsilon}} > 0, \qquad
 >   \mathrm{OT}_\varepsilon(\mu,\mu) = \varepsilon\log\frac{2}{1+e^{-1/\varepsilon}} > 0.
 > $$
 >
-> 更糟的是，若取集中于中点的 Dirac 分布 $\nu=\delta_{1/2}$，则唯一耦合为 $\mu\otimes\delta_{1/2}$，相对熵为 $0$，而平均二次代价为 $\frac{1}{4}$，故 $\mathrm{OT}_\varepsilon(\mu,\delta_{1/2}) \equiv \frac{1}{4}$。当取 $\varepsilon=1$ 时，$\mathrm{OT}_1(\mu,\mu) = \log\frac{2}{1+e^{-1}} \approx 0.380 > 0.25 = \mathrm{OT}_1(\mu,\delta_{1/2})$！这意味着以 $\nu\mapsto \mathrm{OT}_\varepsilon(\mu,\nu)$ 为损失做生成训练，最优解并不是 $\nu=\mu$，而是向均值坍缩的低方差分布！采用去偏 Sinkhorn 散度 (17.13) 则彻底修复该缺陷：显然 $S_\varepsilon(\mu,\mu)=0$，而对任意 $\varepsilon>0$，由 $2\cosh(\frac{1}{2\varepsilon})>2$ 恒有 $\mathrm{OT}_\varepsilon(\mu,\mu) < \frac{1}{2}$，故 $S_\varepsilon(\mu,\delta_{1/2}) = \frac{1}{4} - \frac{1}{2}\mathrm{OT}_\varepsilon(\mu,\mu) > 0$。
+> 进一步，若取集中于中点的 Dirac 分布 $\nu=\delta_{1/2}$，则唯一耦合为 $\mu\otimes\delta_{1/2}$，相对熵为 $0$，而平均二次代价为 $\frac{1}{4}$，故 $\mathrm{OT}_\varepsilon(\mu,\delta_{1/2}) \equiv \frac{1}{4}$。当取 $\varepsilon=1$ 时，$\mathrm{OT}_1(\mu,\mu) = \log\frac{2}{1+e^{-1}} \approx 0.380 > 0.25 = \mathrm{OT}_1(\mu,\delta_{1/2})$。这意味着以 $\nu\mapsto \mathrm{OT}_\varepsilon(\mu,\nu)$ 为损失做生成训练，最优解并不是 $\nu=\mu$，而是向均值坍缩的低方差分布。采用去偏 Sinkhorn 散度 (17.13) 可消除该偏差：显然 $S_\varepsilon(\mu,\mu)=0$，而对任意 $\varepsilon>0$，由 $2\cosh(\frac{1}{2\varepsilon})>2$ 恒有 $\mathrm{OT}_\varepsilon(\mu,\mu) < \frac{1}{2}$，故 $S_\varepsilon(\mu,\delta_{1/2}) = \frac{1}{4} - \frac{1}{2}\mathrm{OT}_\varepsilon(\mu,\mu) > 0$。
 
-现在我们将目光转向连续时间生成动力学：给定复杂数据分布 $p_0$ 与简单先验 $p_T$（如标准高斯），如何在不显式求解高维最优耦合的情况下，通过学习向量场或得分函数将先验样本输运回数据分布？扩散模型与流匹配给出了两条殊途同归的微分方程路径。
+现在我们将目光转向连续时间生成动力学：给定复杂数据分布 $p_0$ 与简单先验 $p_T$（如标准高斯），如何在不显式求解高维最优耦合的情况下，通过学习向量场或得分函数将先验样本输运回数据分布？扩散模型与流匹配给出了两条相互等价的微分方程路径。
 
 > [!IMPORTANT] 定理 17.16（扩散过程的时间反演 SDE 与概率流 ODE）
 > 设正向 It\^o 随机微分方程在 $t\in[0,T]$ 上定义为
@@ -385,7 +385,7 @@ Sinkhorn 迭代为何对任意正核 $K$ 都全局几何收敛？答案藏在正
 > 2. **确定性概率流 ODE**：
 >
 > $$
-> \frac{\mathrm{d} x}{\mathrm{d} t} = \tilde{f}(x,t) := f(x,t) - \frac{1}{2} g(t)^2 \nabla_x \log p_t(x). \tag{17.19}
+> \frac{\mathrm{d} x}{\mathrm{d} t} = \tilde{f}(x,t) \coloneqq f(x,t) - \frac{1}{2} g(t)^2 \nabla_x \log p_t(x). \tag{17.19}
 > $$
 
 **证明.** 正向 SDE (17.17) 的边缘密度 $p_t(x)$ 满足 Fokker–Planck（Kolmogorov 前向）方程：
@@ -402,9 +402,9 @@ $$
   = -\operatorname{div}(\tilde{f}\, p_t).
 $$
 
-这正是概率流 ODE (17.19) 的质量守恒连续性方程！因此以 $p_T$ 为终值反向求解 ODE (17.19) 必精确保持边缘密度族 $\{p_t\}_{t\in[0,T]}$，从而证得 (2)。
+这正是概率流 ODE (17.19) 的质量守恒连续性方程。因此以 $p_T$ 为终值反向求解 ODE (17.19) 必精确保持边缘密度族 $\{p_t\}_{t\in[0,T]}$，从而证得 (2)。
 
-对 (1)，引入正向递增的倒计时时钟 $s := T - t \in [0,T]$，令 $\tilde{p}_s(x) := p_{T-s}(x)$。在时钟 $s$ 下，正向 SDE
+对 (1)，引入正向递增的倒计时时钟 $s \coloneqq T - t \in [0,T]$，令 $\tilde{p}_s(x) \coloneqq p_{T-s}(x)$。在时钟 $s$ 下，正向 SDE
 
 $$
 \mathrm{d} Y_s = \bigl[-f(Y_s, T-s) + g(T-s)^2 \nabla\log \tilde{p}_s(Y_s)\bigr]\mathrm{d} s + g(T-s)\,\mathrm{d} \widetilde{W}_s
@@ -434,19 +434,19 @@ $$
 
 可见 $\tilde{p}_s = p_{T-s}$ 精确满足反向 SDE 的 Fokker–Planck 方程与相同初值 $\tilde{p}_0 = p_T$，由抛物型方程解的唯一性知 $\operatorname{Law}(Y_s) = p_{T-s}$，即证 (1)。 $\blacksquare$
 
-若不经由扩散加噪，而是直接构造连接任意源分布 $p_0$ 与目标分布 $p_1$ 的确定性常微分方程 $\dot{x}=u_t(x)$，直接最小化流匹配损失 $\mathcal{L}_{\mathrm{FM}}(\theta) := \mathbb{E}_{t\sim\mathrm{Unif}[0,1],\, X_t\sim p_t}\|u_\theta(X_t,t) - u_t(X_t)\|_2^2$ 面临致命障碍：真实边缘速度 $u_t(x)$ 本身未知！条件流匹配（CFM）以惊人的简洁性绕过了这一障碍。
+若不经由扩散加噪，而是直接构造连接任意源分布 $p_0$ 与目标分布 $p_1$ 的确定性常微分方程 $\dot{x}=u_t(x)$，直接最小化流匹配损失 $\mathcal{L}_{\mathrm{FM}}(\theta) \coloneqq \mathbb{E}_{t\sim\mathrm{Unif}[0,1],\, X_t\sim p_t}\|u_\theta(X_t,t) - u_t(X_t)\|_2^2$ 面临直接困难：真实边缘速度 $u_t(x)$ 本身未知。条件流匹配（CFM）通过条件化分解直接回避了这一困难。
 
 > [!IMPORTANT] 定理 17.17（条件流匹配（CFM）边际化与梯度等价定理）
-> 设隐变量 $Z\sim q(z)$（例如 $Z=(X_0,X_1)\sim \pi\in\Pi(p_0,p_1)$），对每个 $z$ 给定已知的条件概率路径 $p_t(x\mid z)$ 及生成它的条件速度场 $u_t(x\mid z)$，满足条件连续性方程 $\partial_t p_t(x\mid z) + \operatorname{div}\bigl(p_t(x\mid z) u_t(x\mid z)\bigr)=0$。定义边缘概率路径 $p_t(x) := \int p_t(x\mid z)\,q(z)\,\mathrm{d} z$，并在 $p_t(x)>0$ 处定义**边际化速度场**
+> 设隐变量 $Z\sim q(z)$（例如 $Z=(X_0,X_1)\sim \pi\in\Pi(p_0,p_1)$），对每个 $z$ 给定已知的条件概率路径 $p_t(x\mid z)$ 及生成它的条件速度场 $u_t(x\mid z)$，满足条件连续性方程 $\partial_t p_t(x\mid z) + \operatorname{div}\bigl(p_t(x\mid z) u_t(x\mid z)\bigr)=0$。定义边缘概率路径 $p_t(x) \coloneqq \int p_t(x\mid z)\,q(z)\,\mathrm{d} z$，并在 $p_t(x)>0$ 处定义**边际化速度场**
 >
 > $$
-> u_t(x) := \int u_t(x\mid z)\,\frac{p_t(x\mid z)q(z)}{p_t(x)}\,\mathrm{d} z = \mathbb{E}\bigl[u_t(X_t\mid Z)\mid X_t = x\bigr]. \tag{17.21}
+> u_t(x) \coloneqq \int u_t(x\mid z)\,\frac{p_t(x\mid z)q(z)}{p_t(x)}\,\mathrm{d} z = \mathbb{E}\bigl[u_t(X_t\mid Z)\mid X_t = x\bigr]. \tag{17.21}
 > $$
 >
 > 在允许积分与微分交换的正则条件下：
 >
 > 1. $u_t$ 生成边缘路径 $p_t$，即满足连续性方程 $\partial_t p_t + \operatorname{div}(p_t u_t) = 0$；
-> 2. 定义可计算的**条件流匹配损失** $\mathcal{L}_{\mathrm{CFM}}(\theta) := \mathbb{E}_{t, Z\sim q, X_t\sim p_t(\cdot\mid Z)}\bigl\|u_\theta(X_t, t) - u_t(X_t\mid Z)\bigr\|_2^2$，则其关于参数 $\theta$ 的梯度与不可计算的流匹配损失精确相等：
+> 2. 定义可计算的**条件流匹配损失** $\mathcal{L}_{\mathrm{CFM}}(\theta) \coloneqq \mathbb{E}_{t, Z\sim q, X_t\sim p_t(\cdot\mid Z)}\bigl\|u_\theta(X_t, t) - u_t(X_t\mid Z)\bigr\|_2^2$，则其关于参数 $\theta$ 的梯度与不可计算的流匹配损失精确相等：
 >
 > $$
 > \nabla_\theta \mathcal{L}_{\mathrm{CFM}}(\theta) = \nabla_\theta \mathcal{L}_{\mathrm{FM}}(\theta), \tag{17.22}
@@ -466,9 +466,9 @@ $$
 \end{aligned}
 $$
 
-对最后交叉项应用全期望公式先关于 $Z\mid X_t$ 取条件期望：因前一项仅依赖 $X_t$ 而 $\mathbb{E}[u_t(X_t) - u_t(X_t\mid Z)\mid X_t] = 0$，交叉项恒为 $0$！而第二项是与 $\theta$ 无关的常数 $C_0$，于是恒有 $\mathcal{L}_{\mathrm{CFM}}(\theta) = \mathcal{L}_{\mathrm{FM}}(\theta) + C_0$。两端关于 $\theta$ 求梯度立得 (17.22)，且两损失具有完全相同的全局极小值点 $u_\theta = u_t$。 $\blacksquare$
+对最后交叉项应用全期望公式先关于 $Z\mid X_t$ 取条件期望：因前一项仅依赖 $X_t$ 而 $\mathbb{E}[u_t(X_t) - u_t(X_t\mid Z)\mid X_t] = 0$，交叉项恒为 $0$。而第二项是与 $\theta$ 无关的常数 $C_0$，于是恒有 $\mathcal{L}_{\mathrm{CFM}}(\theta) = \mathcal{L}_{\mathrm{FM}}(\theta) + C_0$。两端关于 $\theta$ 求梯度立得 (17.22)，且两损失具有完全相同的全局极小值点 $u_\theta = u_t$。 $\blacksquare$
 
-特别地，若取 $Z=(X_0,X_1)\sim \mu_0\otimes\mu_1$ 并选直线条件路径 $X_t=(1-t)X_0+tX_1$，则条件速度恒为 $u_t(X_t\mid X_0,X_1)=X_1-X_0$，无需任何高斯近似即可直接训练连续神经流。此外，若在路径空间 $\mathcal{P}(C([0,1],{\mathbb{R}}^d))$ 中固定端点边缘 $\operatorname{Law}(X_0)=\mu_0,\,\operatorname{Law}(X_1)=\mu_1$，极小化相对参考布朗运动 $\mathbb{W}_\varepsilon$（扩散系数 $\sqrt{\varepsilon}$）的路径相对熵 $\min_{\mathbb{Q}_0=\mu_0,\mathbb{Q}_1=\mu_1}\mathrm{KL}(\mathbb{Q}\|\mathbb{W}_\varepsilon)$，便得到著名的**Schrödinger 桥**问题。由路径测度分解 $\mathrm{KL}(\mathbb{Q}\|\mathbb{W}_\varepsilon)=\mathrm{KL}(\mathbb{Q}_{0,1}\|\mathbb{W}_{\varepsilon;0,1}) + \mathbb{E}_{\mathbb{Q}_{0,1}}[\mathrm{KL}(\mathbb{Q}_{\cdot|0,1}\|\mathbb{W}_{\varepsilon;\cdot|0,1})]$ 可知：在固定首尾耦合下最优桥必取参考布朗桥，而首尾耦合本身恰求解二次代价的静态熵正则最优传输 (17.12)！当 $\varepsilon\to 0^+$ 时，Schrödinger 桥退化为 Benamou–Brenier 确定性位移测地线，从而将静态熵正则 OT、动态流体力学与随机扩散生成统一于同一屋檐下。
+特别地，若取 $Z=(X_0,X_1)\sim \mu_0\otimes\mu_1$ 并选直线条件路径 $X_t=(1-t)X_0+tX_1$，则条件速度恒为 $u_t(X_t\mid X_0,X_1)=X_1-X_0$，无需任何高斯近似即可直接训练连续神经流。此外，若在路径空间 $\mathcal{P}(C([0,1],{\mathbb{R}}^d))$ 中固定端点边缘 $\operatorname{Law}(X_0)=\mu_0,\,\operatorname{Law}(X_1)=\mu_1$，极小化相对参考布朗运动 $\mathbb{W}_\varepsilon$（扩散系数 $\sqrt{\varepsilon}$）的路径相对熵 $\min_{\mathbb{Q}_0=\mu_0,\mathbb{Q}_1=\mu_1}\mathrm{KL}(\mathbb{Q}\|\mathbb{W}_\varepsilon)$，便得到著名的**Schrödinger 桥**问题。由路径测度分解 $\mathrm{KL}(\mathbb{Q}\|\mathbb{W}_\varepsilon)=\mathrm{KL}(\mathbb{Q}_{0,1}\|\mathbb{W}_{\varepsilon;0,1}) + \mathbb{E}_{\mathbb{Q}_{0,1}}[\mathrm{KL}(\mathbb{Q}_{\cdot|0,1}\|\mathbb{W}_{\varepsilon;\cdot|0,1})]$ 可知：在固定首尾耦合下最优桥必取参考布朗桥，而首尾耦合本身恰求解二次代价的静态熵正则最优传输 (17.12)。当 $\varepsilon\to 0^+$ 时，Schrödinger 桥退化为 Benamou–Brenier 确定性位移测地线，从而将静态熵正则 OT、动态流体力学与随机扩散生成纳入同一理论框架。
 
 #### 例 17.18（平稳 Ornstein–Uhlenbeck 过程的时间反演检验）
 
@@ -493,11 +493,11 @@ $$
 
 ## 17.4 数值镜像：对数域 Sinkhorn、Wasserstein 重心与生成采样
 
-本节用纯 Python（NumPy 与 SciPy，固定随机种子）构建三组端到端数值镜像实验，全面验证本章核心定理与反例：
+本节用纯 Python（NumPy 与 SciPy，固定随机种子）构建三组端到端数值镜像实验，验证本章核心定理与反例：
 
 1. **对数域稳定 Sinkhorn、LP 核对与去偏反例**：在离散传输问题上验证对数域 Sinkhorn 随 $\varepsilon\downarrow 0$ 收敛至 `scipy.optimize.linprog` 精确解，并实测验证 $\mu=\frac{1}{2}\delta_0+\frac{1}{2}\delta_1$ 在 $\varepsilon=1$ 时的自传输正偏差 $\mathrm{OT}_1(\mu,\mu) > \mathrm{OT}_1(\mu,\delta_{1/2})$ 及去偏 Sinkhorn 散度 $S_1$ 的精确修复；
 2. **2D 离散云的 Wasserstein 重心插值**：对两组分离的二维点云求最优耦合，沿 McCann 位移插值 $(1-t)x_i + t y_j$ 计算 $t=0.5$ 重心，定量对比位移插值与欧氏线性混合的横向方差；
-3. **2D 混合高斯的条件流匹配（CFM）与反向 OU 扩散采样**：分别用纯 NumPy 训练两层神经速度场（CFM）与闭式得分驱动的反向 OU SDE / 概率流 ODE，从标准高斯先验生成双峰二维混合目标分布并校验样本一二阶矩。
+3. **2D 混合高斯的条件流匹配与反向 OU 扩散采样**：分别用纯 NumPy 训练两层神经速度场（CFM）与闭式得分驱动的反向 OU SDE / 概率流 ODE，从标准高斯先验生成双峰二维混合目标分布并校验样本一二阶矩。
 
 ### 对数域 Sinkhorn、2D 位移重心、CFM 与反向 OU 扩散采样
 
@@ -652,10 +652,10 @@ SDE: E[x^2]=4.05 E[y^2]=0.12 P(x>0)=0.49
 ODE: E[x^2]=4.09 E[y^2]=0.11 P(x>0)=0.56
 ```
 
-实验输出全方位印证了本章理论：(1) 在离散传输上，对数域稳定 Sinkhorn 保持 $10^{-16}$ 量级边缘精度，且随正则参数从 $0.20$ 降至 $0.01$，原始传输成本由 $0.11869$ 单调收敛至线性规划精确解 $0.06850$；在两点均匀分布自传输反例中，$\varepsilon=1$ 时 $\mathrm{OT}_1(\mu,\mu)=0.3799 > \mathrm{OT}_1(\mu,\delta_{1/2})=0.2500$（与警示盒精确公式 $\log\frac{2}{1+e^{-1}}\approx 0.3799$ 完全一致），而去偏 Sinkhorn 散度精确恢复 $S_1(\mu,\mu)=0$ 且 $S_1(\mu,\delta_{1/2})=0.0601>0$。(2) 在二维点云插值中，中点 $t=0.5$ 的 Wasserstein 重心横向方差仅 $0.0774$，远低于欧氏线性混合的双峰方差 $4.5541$。(3) 在二维混合高斯生成任务中，CFM（$\mathbb{E}[x^2]=4.20,\,\mathbb{E}[y^2]=0.09$）、反向 OU SDE（$4.05,\,0.12$）与概率流 ODE（$4.09,\,0.11$）均准确还原了理论二阶矩（$4.09,\,0.09$）与两峰对称质量（约 $0.50$）。
+实验输出从三方面验证了本章理论：(1) 在离散传输上，对数域稳定 Sinkhorn 保持 $10^{-16}$ 量级边缘精度，且随正则参数从 $0.20$ 降至 $0.01$，原始传输成本由 $0.11869$ 单调收敛至线性规划精确解 $0.06850$；在两点均匀分布自传输反例中，$\varepsilon=1$ 时 $\mathrm{OT}_1(\mu,\mu)=0.3799 > \mathrm{OT}_1(\mu,\delta_{1/2})=0.2500$（与警示盒精确公式 $\log\frac{2}{1+e^{-1}}\approx 0.3799$ 完全一致），而去偏 Sinkhorn 散度精确恢复 $S_1(\mu,\mu)=0$ 且 $S_1(\mu,\delta_{1/2})=0.0601>0$。(2) 在二维点云插值中，中点 $t=0.5$ 的 Wasserstein 重心横向方差仅 $0.0774$，远低于欧氏线性混合的双峰方差 $4.5541$。(3) 在二维混合高斯生成任务中，CFM（$\mathbb{E}[x^2]=4.20,\,\mathbb{E}[y^2]=0.09$）、反向 OU SDE（$4.05,\,0.12$）与概率流 ODE（$4.09,\,0.11$）均准确还原了理论二阶矩（$4.09,\,0.09$）与两峰对称质量（约 $0.50$）。
 
 > [!NOTE] 多维视角与跨卷贯通：从对偶线性规划到几何流形与随机生成
-> 本章将几何、分析、优化与随机微分方程编织为一条高度统一的主线：
+> 本章将几何、分析、优化与随机微分方程结合在一起：
 >
 > 1. **分析与几何接口**：定理 17.3 的 Kantorovich 对偶是卷二·第 5 章测度弱紧性与本卷第 11 章 Fenchel–Rockafellar 凸对偶在概率空间上的范例；定理 17.5 与 Otto 演算则直接对接卷四·第 7 章的 Ricci 曲率合成理论（Lott–Sturm–Villani 位移凸性）。
 > 2. **数值计算与采样接口**：对数域 Sinkhorn 依赖第 1 章的 Log-Sum-Exp 平移防护规避小 $\varepsilon$ 下溢；命题 17.11 将第 16 章的过阻尼 Langevin 采样重释为相对熵的 Wasserstein 梯度流，其梯度耗散率正是第 18 章的 Fisher 信息。

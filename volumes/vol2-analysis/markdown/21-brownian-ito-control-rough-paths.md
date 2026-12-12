@@ -10,7 +10,7 @@
 ## 21.1 布朗运动构造、正则性与二次变差
 
 > [!NOTE] 定义 21.1（标准布朗运动 / Wiener 过程）
-> 概率空间 $(\Omega, \mathcal{F}, \mathbb{P})$ 上的实值随机过程 $(B_t)_{t \ge 0}$ 称为**标准一维布朗运动（Wiener 过程）**，若满足：
+> 概率空间 $(\Omega, \mathcal{F}, \mathbb{P})$ 上的实值随机过程 $(B_t)_{t \ge 0}$ 称为**标准一维布朗运动**（Wiener 过程），若满足：
 >
 > 1. $B_0 = 0$ a.s.；
 > 2. **独立平稳高斯增量**：对任意 $0 \le s < t$，$B_t - B_s$ 独立于 $\sigma(B_u : 0 \le u \le s)$ 且服从正态分布 $\mathcal{N}(0, t - s)$；
@@ -77,7 +77,7 @@ $$
 > 设 $(B_t)_{t \ge 0}$ 为标准一维布朗运动。
 >
 > 1. **Hölder 边界**：对任意 $\alpha \in (0, 1/2)$，轨道几乎必然局部 $\alpha$-Hölder 连续；但对任何 $\alpha \ge 1/2$，轨道几乎必然在任意非退化区间上都不满足 $\alpha$-Hölder 连续（且对 $\alpha > 1/2$ 几乎必然处处不满足局部 $\alpha$-Hölder 连续）。
-> 2. **处处不可微性（Paley–Wiener–Zygmund 定理）**：几乎必然不存在任何 $t \in [0, \infty)$ 使 $B_\cdot$ 在 $t$ 处有限可微。
+> 2. **处处不可微性**（Paley–Wiener–Zygmund 定理）：几乎必然不存在任何 $t \in [0, \infty)$ 使 $B_\cdot$ 在 $t$ 处有限可微。
 > 3. **非零二次变差 $[B]_t = t$ 与无穷全变差**：对固定 $t > 0$ 及 $[0, t]$ 上任意分划 $\Pi = \{0 = t_0 < t_1 < \dots < t_m = t\}$，记网格直径 $|\Pi| \coloneqq \max_k (t_{k+1} - t_k)$ 与二次变差和 $Q_\Pi \coloneqq \sum_{k=0}^{m-1} (B_{t_{k+1}} - B_{t_k})^2$。则当 $|\Pi| \to 0$ 时，
 >
 > $$
@@ -139,7 +139,7 @@ $$
   抽取快速子列使右端 $\le 2^{-n}$，由 Borel–Cantelli 立得在 $[0, T]$ 上几乎必然一致收敛于连续鞅 $M_t$。最后通过停时局部化（$\tau_R = \inf\{t \mid \int_0^t H_s^2\,\mathrm{d} s \ge R\}$）可将积分延拓至一切满足 $\int_0^T H_s^2\,\mathrm{d} s < \infty$ a.s. 的过程，得到局部鞅。 $\blacksquare$
 
 > [!WARNING] It\^o 积分 vs Stratonovich 积分：鞅性与坐标不变性的抉择
-> 比较布朗自积分 $\int_0^T B_s\,\mathrm{d} B_s$ 的两种离散化：左端点 It\^o 和满足代数恒等式 $\sum B_{t_k}\Delta B_k = \frac{1}{2}B_T^2 - \frac{1}{2}\sum(\Delta B_k)^2 \xrightarrow{L^2} \frac{1}{2}(B_T^2 - T)$，是零均值鞅；而中点 **Stratonovich 积分** $\sum \frac{B_{t_k}+B_{t_{k+1}}}{2}\Delta B_k = \frac{1}{2}B_T^2 \eqqcolon \int_0^T B_s \circ \mathrm{d} B_s$ 严格保留经典牛顿链式法则（从而在光滑流形坐标变换下保持不变，直连卷四微分几何与 Wong–Zakai 光滑噪声逼近极限），却**丧失了鞅性**（期望为 $\frac{1}{2}T \neq 0$）。一般地，对半鞅 $H$ 有换算律 $\int_0^t H_s \circ \mathrm{d} B_s = \int_0^t H_s\,\mathrm{d} B_s + \frac{1}{2}\langle H, B\rangle_t$。
+> 比较布朗自积分 $\int_0^T B_s\,\mathrm{d} B_s$ 的两种离散化：左端点 It\^o 和满足代数恒等式 $\sum B_{t_k}\Delta B_k = \frac{1}{2}B_T^2 - \frac{1}{2}\sum(\Delta B_k)^2 \xrightarrow{L^2} \frac{1}{2}(B_T^2 - T)$，是零均值鞅；而中点 **Stratonovich 积分** $\sum \frac{B_{t_k}+B_{t_{k+1}}}{2}\Delta B_k = \frac{1}{2}B_T^2 \eqqcolon \int_0^T B_s \circ \mathrm{d} B_s$ 严格保留经典 Newton 链式法则（从而在光滑流形坐标变换下保持不变，直连卷四微分几何与 Wong–Zakai 光滑噪声逼近极限），却**丧失了鞅性**（期望为 $\frac{1}{2}T \neq 0$）。一般地，对半鞅 $H$ 有换算律 $\int_0^t H_s \circ \mathrm{d} B_s = \int_0^t H_s\,\mathrm{d} B_s + \frac{1}{2}\langle H, B\rangle_t$。
 
 > [!IMPORTANT] 定理 21.5（It\^o 公式）
 > 设 $X_t = X_0 + \int_0^t b_s\,\mathrm{d} s + \int_0^t \sigma_s\,\mathrm{d} B_s$ 为一维 It\^o 过程（$b, \sigma$ 循序可测且 $\int_0^T (|b_s| + \sigma_s^2)\,\mathrm{d} s < \infty$ a.s.），$f \in C^{1,2}([0, T] \times \mathbb{R})$。则几乎必然对一切 $t \in [0, T]$ 成立
@@ -168,7 +168,7 @@ $$
   其中 $\theta_k$ 介于 $B_{t_k}$ 与 $B_{t_{k+1}}$ 之间。因 $f', f'', f'''$ 一致有界且连续：
   
 1. 由 It\^o 等距与控制收敛，$\mathbb{E}\bigl[\bigl(I_1 - \int_0^t f'(B_s)\,\mathrm{d} B_s\bigr)^2\bigr] = \mathbb{E}\bigl[\sum_k \int_{t_k}^{t_{k+1}} (f'(B_{t_k}) - f'(B_s))^2\,\mathrm{d} s\bigr] \to 0$，故 $I_1 \xrightarrow{L^2} \int_0^t f'(B_s)\,\mathrm{d} B_s$。
-2. 将 $I_2$ 拆成黎曼和 $\frac{1}{2}\sum_k f''(B_{t_k})\Delta t_k \to \frac{1}{2}\int_0^t f''(B_s)\,\mathrm{d} s$（逐点连续函数积分）与零均值差项 $D_\Pi \coloneqq \frac{1}{2}\sum_k f''(B_{t_k})((\Delta B_k)^2 - \Delta t_k)$。利用条件期望易见 $D_\Pi$ 各项两两正交，故
+2. 将 $I_2$ 拆成 Riemann 和 $\frac{1}{2}\sum_k f''(B_{t_k})\Delta t_k \to \frac{1}{2}\int_0^t f''(B_s)\,\mathrm{d} s$（逐点连续函数积分）与零均值差项 $D_\Pi \coloneqq \frac{1}{2}\sum_k f''(B_{t_k})((\Delta B_k)^2 - \Delta t_k)$。利用条件期望易见 $D_\Pi$ 各项两两正交，故
     
 $$
 \begin{aligned}
@@ -231,7 +231,7 @@ $$
 Girsanov 定理是第 19 章 Cramér 指数倾移在连续时间路径空间上的无穷维推广：通过更换等价测度，可以添加或消除漂移项。将 It\^o 扩散 (21.2) 的无穷小生成元 $\mathcal{L} u \coloneqq b \cdot \nabla u + \frac{1}{2}\operatorname{tr}(\sigma\sigma^\top \nabla^2 u)$ 与第 16 章抛物 PDE 对接，便建立了概率论与偏微分方程之间的核心桥梁：
 
 > [!IMPORTANT] 定理 21.8（Feynman–Kac 公式与 Kolmogorov/Fokker–Planck 前后向对偶）
-> 1. **Feynman–Kac 表示（Kolmogorov 后向方程）**：设 SDE 系数满足定理 21.6 的条件，$u \in C^{1,2}([0, T] \times \mathbb{R}^d)$ 具有多项式增长，且解终值抛物 PDE（势函数 $V \ge -C$ 连续）：
+> 1. **Feynman–Kac 表示**（Kolmogorov 后向方程）：设 SDE 系数满足定理 21.6 的条件，$u \in C^{1,2}([0, T] \times \mathbb{R}^d)$ 具有多项式增长，且解终值抛物 PDE（势函数 $V \ge -C$ 连续）：
 >
 > $$
 > \partial_t u + \mathcal{L} u - V u = 0 \;\text{于 } [0, T) \times \mathbb{R}^d, \qquad u(T, x) = g(x).
@@ -242,7 +242,7 @@ Girsanov 定理是第 19 章 Cramér 指数倾移在连续时间路径空间上�
 > $$
 > u(t, x) = \mathbb{E}^{t,x}\!\left[g(X_T)\exp\!\left(-\int_t^T V(X_r)\,\mathrm{d} r\right)\right].
 > $$
-> 2. **Fokker–Planck 方程（Kolmogorov 前向方程）**：若 $X_t$ 的概率密度 $p(t, x)$ 光滑衰减，则 $p$ 满足生成元形式伴随 $\mathcal{L}^*$ 驱动的前向守恒 PDE：
+> 2. **Fokker–Planck 方程**（Kolmogorov 前向方程）：若 $X_t$ 的概率密度 $p(t, x)$ 光滑衰减，则 $p$ 满足生成元形式伴随 $\mathcal{L}^*$ 驱动的前向守恒 PDE：
 >
 > $$
 > \begin{aligned}
@@ -296,7 +296,7 @@ $$
 \end{aligned}
 $$ $\blacksquare$
 
-由于在参考测度 $\mathbb{Q}$ 下 $X$ 与 $Y$ 独立，对未归一化滤波测度 $\rho_t(f)$ 应用 It\^o 公式立刻得到优美的**线性 Zakai 方程** $\mathrm{d}\rho_t(f) = \rho_t(\mathcal{L} f)\,\mathrm{d} t + \rho_t(h^\top f)\,\mathrm{d} Y_t$（归一化即得非线性 Kushner–Stratonovich 方程）。在线性高斯情形，Zakai 密度方程保持精确的高斯封闭解，从而缩约成有限维闭式滤波：
+由于在参考测度 $\mathbb{Q}$ 下 $X$ 与 $Y$ 独立，对未归一化滤波测度 $\rho_t(f)$ 应用 It\^o 公式立刻得到**线性 Zakai 方程** $\mathrm{d}\rho_t(f) = \rho_t(\mathcal{L} f)\,\mathrm{d} t + \rho_t(h^\top f)\,\mathrm{d} Y_t$（归一化即得非线性 Kushner–Stratonovich 方程）。在线性高斯情形，Zakai 密度方程保持精确的高斯封闭解，从而缩约成有限维闭式滤波：
 
 > [!IMPORTANT] 定理 21.10（Kalman–Bucy 线性高斯滤波方程）
 > 考察线性高斯系统 $\mathrm{d} X_t = A X_t\,\mathrm{d} t + G\,\mathrm{d} W_t$（$X_0 \sim \mathcal{N}(m_0, P_0)$ 且与 $W, V$ 独立）与线性观测 $\mathrm{d} Y_t = C X_t\,\mathrm{d} t + R^{1/2}\,\mathrm{d} V_t$（$R \succ 0$）。则条件分布 $\mathbb{P}(X_t \in \cdot \mid \mathcal{Y}_t)$ 恒为高斯分布 $\mathcal{N}(\hat{X}_t, P_t)$，其中最优滤波均值 $\hat{X}_t = \mathbb{E}[X_t \mid \mathcal{Y}_t]$（$\hat{X}_0 = m_0$）与确定性误差协方差矩阵 $P_t = \mathbb{E}[(X_t - \hat{X}_t)(X_t - \hat{X}_t)^\top]$ 满足耦合 SDE 与矩阵 **Riccati 微分方程**：
@@ -329,7 +329,7 @@ $$
 > 设 $W \in C^{1,2}([0, T] \times \mathbb{R}^d)$ 满足 HJB 方程 (21.3)。记 $\mathcal{K}$ 为全体使随机积分 $\int_t^\cdot \nabla W(s, X_s^u)\cdot \sigma(s, X_s^u, u_s)\,\mathrm{d} B_s$ 成为**真鞅**（而不仅是局部鞅）的容许适应控制类。则：
 >
 > 1. 对一切 $u \in \mathcal{K}$ 均有 $W(t, x) \le J(t, x; u)$（取容许控制类 $\mathcal{U} = \mathcal{K}$ 时即有 $W \le V$）；
-> 2. 若存在反馈映射 $a^*(s, x) \in \arg\min_{a \in U}\{\mathcal{L}^a W(s, x) + \ell(s, x, a)\}$ 使得闭环控制 $u_s^* \coloneqq a^*(s, X_s^{u^*})$ 诱导唯一强解且 $u^* \in \mathcal{K}$，则 $W(t, x) = J(t, x; u^*) = V(t, x)$，且马尔可夫反馈策略 $u^*$ 在**全体适应控制类 $\mathcal{K}$ 中达到全局最优**。
+> 2. 若存在反馈映射 $a^*(s, x) \in \arg\min_{a \in U}\{\mathcal{L}^a W(s, x) + \ell(s, x, a)\}$ 使得闭环控制 $u_s^* \coloneqq a^*(s, X_s^{u^*})$ 诱导唯一强解且 $u^* \in \mathcal{K}$，则 $W(t, x) = J(t, x; u^*) = V(t, x)$，且 Markov 反馈策略 $u^*$ 在**全体适应控制类 $\mathcal{K}$ 中达到全局最优**。
 
 **证明.** 任取 $u \in \mathcal{K}$。将 It\^o 公式（定理 21.5）应用于 $W(s, X_s^u)$ 于 $[t, T]$ 上并取期望，利用真鞅条件使随机积分期望严格归零：
   
@@ -371,9 +371,9 @@ $$
 > S(X)^{i_1, \dots, i_k}_{a,b} \coloneqq \int_{a < u_1 < \dots < u_k < b} \mathrm{d} X^{i_1}_{u_1} \cdots \mathrm{d} X^{i_k}_{u_k}.
 > $$
 
-在增强路径 $\mathbf{X} = (X, \mathbb{X})$ 上，对满足局域模型展开 $Y_t = Y_s + Y'_s X_{s,t} + O(|t-s|^{2\alpha})$ 的**受控粗糙路径** $(Y, Y')$，补偿黎曼和 $\sum (Y_{t_k} X_{t_k, t_{k+1}} + Y'_{t_k} \mathbb{X}_{t_k, t_{k+1}})$ 的相邻误差降至 $O(|t_{k+1}-t_k|^{3\alpha})$（因 $3\alpha > 1$ 而收敛），这正是 **Lyons 万有极限定理**的核心机制：It\^o 积分与 Stratonovich 积分的分野，在粗糙路径视角下不过是对同一条布朗轨道选取了两种相差 $\frac{1}{2}(t-s)I_d$ 的二阶提升 $\mathbb{B}^{\mathrm{Strat}}_{s,t} = \mathbb{B}^{\mathrm{It\hat{o}}}_{s,t} + \frac{1}{2}(t-s)I_d$（二者反对称 **Lévy 有向面积**完全相同）。
+在增强路径 $\mathbf{X} = (X, \mathbb{X})$ 上，对满足局域模型展开 $Y_t = Y_s + Y'_s X_{s,t} + O(|t-s|^{2\alpha})$ 的**受控粗糙路径** $(Y, Y')$，补偿 Riemann 和 $\sum (Y_{t_k} X_{t_k, t_{k+1}} + Y'_{t_k} \mathbb{X}_{t_k, t_{k+1}})$ 的相邻误差降至 $O(|t_{k+1}-t_k|^{3\alpha})$（因 $3\alpha > 1$ 而收敛），这正是 **Lyons 万有极限定理**的核心机制：It\^o 积分与 Stratonovich 积分的分野，在粗糙路径视角下不过是对同一条布朗轨道选取了两种相差 $\frac{1}{2}(t-s)I_d$ 的二阶提升 $\mathbb{B}^{\mathrm{Strat}}_{s,t} = \mathbb{B}^{\mathrm{It\hat{o}}}_{s,t} + \frac{1}{2}(t-s)I_d$（二者反对称 **Lévy 有向面积**完全相同）。
 
-对于几何路径的 Signature，不仅满足张量乘法形式的 Chen 恒等式 $S(X)_{a,c} = S(X)_{a,b} \otimes S(X)_{b,c}$，还满足如下**洗牌积恒等式（Shuffle Product）**：对任意两个词 $I = (i_1,\dots,i_k)$ 与 $J = (j_1,\dots,j_m)$，
+对于几何路径的 Signature，不仅满足张量乘法形式的 Chen 恒等式 $S(X)_{a,c} = S(X)_{a,b} \otimes S(X)_{b,c}$，还满足如下**洗牌积恒等式**（Shuffle Product）：对任意两个词 $I = (i_1,\dots,i_k)$ 与 $J = (j_1,\dots,j_m)$，
 
 $$
 S(X)^I_{a,b}\, S(X)^J_{a,b} = \sum_{K \in I \mathbin{\sqcup\mkern-3mu\sqcup} J} S(X)^K_{a,b},
@@ -383,7 +383,7 @@ $$
 
 ### 21.4.2 奇异 SPDE 与 Hairer 正则性结构掠影
 
-将粗糙路径的局域模型展开从一维时间推向高维时空，便通向现代分析的重要前沿——**奇异随机偏微分方程（Singular SPDE）**。以一维界面生长的 **KPZ 方程**（$\mathbb{R} \times \mathbb{T}^1$）与三维欧氏量子场随机量子化的 **动态 $\Phi^4_3$ 方程**（$\mathbb{R} \times \mathbb{T}^3$）为例：
+将粗糙路径的局域模型展开从一维时间推向高维时空，便通向现代分析的重要前沿——**奇异随机偏微分方程**（Singular SPDE）。以一维界面生长的 **KPZ 方程**（$\mathbb{R} \times \mathbb{T}^1$）与三维欧氏量子场随机量子化的 **动态 $\Phi^4_3$ 方程**（$\mathbb{R} \times \mathbb{T}^3$）为例：
 
 $$
 \begin{aligned}
@@ -394,7 +394,7 @@ $$
 
 其中 $\xi_\varepsilon = \delta_\varepsilon * \xi$ 为时空白噪声 $\xi$ 的抛物磨光（时间按 $\varepsilon^2$、空间按 $\varepsilon$ 标度，故三维空间加时间具有**有效抛物维数 $5$**）。在此标度下，$\xi \in C^{-\frac{5}{2}-}$；即使对线性热方程 $(\partial_t - \Delta)\Psi = \xi$，Schauder 估计提升 $2$ 阶正则性后仍仅得分布解 $\Psi \in C^{-\frac{1}{2}-}$。根据分布乘法障碍定理（$C^{-\alpha} \times C^\beta \to \mathcal{S}'$ 连续存在当且仅当 $\beta - \alpha > 0$），$(\partial_x h)^2$ 与 $\Phi^3$ 均属于病态的负正则分布乘积，直接令 $\varepsilon \to 0$ 必然发散。
 
-Martin Hairer 创立的**正则性结构（Regularity Structures）**用三元组 $\mathcal{T} = (A, T, G)$ 推广了局域 Taylor 展开：不再仅用光滑多项式 $X^k$ 展开奇异解，而是以负齐次噪声符号 $\Xi$ 与热核卷积树生成分次模型空间 $T = \bigoplus_{\alpha \in A} T_\alpha$，配备结构群 $G$（满足基点重展开下三角律 $\Gamma\tau - \tau \in \bigoplus_{\beta < \alpha} T_\beta$）与具体**模型** $(\Pi, \Gamma)$（满足 $\Pi_x \Gamma_{xy} = \Pi_y$ 与局域缩放界 $|(\Pi_x \tau)(\phi_x^\lambda)| \lesssim \lambda^\alpha$）。在模型化分布空间 $\mathcal{D}^\gamma$ 上，核心的**重构定理（Reconstruction Theorem）**（当 $\gamma > 0$ 时）构造了唯一连续线性算子 $\mathcal{R} : \mathcal{D}^\gamma \to \mathcal{S}'(\mathbb{R}^d)$ 满足 $|(\mathcal{R}f - \Pi_x f(x))(\phi_x^\lambda)| \lesssim \lambda^\gamma$，从而把原奇异方程的解映射分解为
+Martin Hairer 创立的**正则性结构**（Regularity Structures）用三元组 $\mathcal{T} = (A, T, G)$ 推广了局域 Taylor 展开：不再仅用光滑多项式 $X^k$ 展开奇异解，而是以负齐次噪声符号 $\Xi$ 与热核卷积树生成分次模型空间 $T = \bigoplus_{\alpha \in A} T_\alpha$，配备结构群 $G$（满足基点重展开下三角律 $\Gamma\tau - \tau \in \bigoplus_{\beta < \alpha} T_\beta$）与具体**模型** $(\Pi, \Gamma)$（满足 $\Pi_x \Gamma_{xy} = \Pi_y$ 与局域缩放界 $|(\Pi_x \tau)(\phi_x^\lambda)| \lesssim \lambda^\alpha$）。在模型化分布空间 $\mathcal{D}^\gamma$ 上，核心的**重构定理**（Reconstruction Theorem）（当 $\gamma > 0$ 时）构造了唯一连续线性算子 $\mathcal{R} : \mathcal{D}^\gamma \to \mathcal{S}'(\mathbb{R}^d)$ 满足 $|(\mathcal{R}f - \Pi_x f(x))(\phi_x^\lambda)| \lesssim \lambda^\gamma$，从而把原奇异方程的解映射分解为
 
 $$
 (\Phi_0, \xi_\varepsilon) \;\longmapsto\; (\Phi_0, M_\varepsilon \iota\xi_\varepsilon) \;\longmapsto\; \Phi_\varepsilon \in \mathcal{D}^\gamma \;\longmapsto\; \mathcal{R}\Phi_\varepsilon.

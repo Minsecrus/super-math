@@ -6,11 +6,11 @@
 \begin{intuition}[从递推到代数不变量：组合计数的三条主线]
 计数问题表面上只需数清有限集合的基数，但直接穷举很快会遭遇指数爆炸与重复计数两类障碍。解决这两类障碍的核心思路，是将组合构造译为代数结构中的运算，使结构规律自动承担簿记工作：
 \begin{enumerate}
-  \item \textbf{形式幂级数（拆解与拼接）}：把一族按规模分级的组合对象装入级数 $A(z)=\sum_{n\ge 0} a_n z^n$，不相交并对应加法，有序配对对应卷积乘法，标号分量的无序装配对应形式指数 $\exp$。由此，复杂的递推关系坍缩为代数或微分方程。
+  \item \textbf{形式幂级数（拆解与拼接）}：把一族按规模分级的组合对象装入级数 $A(z)=\sum_{n\ge 0} a_n z^n$，不相交并对应加法，有序配对对应卷积乘法，标号分量的无序装配对应形式指数 $\exp$。由此，复杂的递推关系转化为代数或微分方程。
   \item \textbf{关联代数与反演（精确消去约束）}：当合法对象难以直接枚举，而“至少违背某子集约束”的对象容易计数时，将条件按偏序排列并放入关联代数，通过上三角可逆矩阵的逆元——M\"obius 函数——把容斥、数论反演与偏序链分解纳入同一框架。
   \item \textbf{群作用商计数（对称等价消重）}：将 $4$ 颗黑白珠串成环并允许旋转，全部 $2^4=16$ 个二元字并非等权代表：全黑字在全部 $4$ 次旋转下保持不变，黑白相间字在 $2$ 次旋转下不变，其余字仅在恒等旋转下不变。要让每条等价轨道恰计一次，必须按群元的固定点数加权平均。
 \end{enumerate}
-本章以这三条主线展开，在无须讨论级数解析收敛的前提下建立严谨的代数计数引擎；第~2 章将把形式变元 $z$ 升格为复变量，从奇点位置读出渐近增长阶。
+本章以这三条主线展开，在无须讨论级数解析收敛的前提下建立严格的代数计数框架；第~2 章将把形式变元 $z$ 视为复变量，从奇点位置读出渐近增长阶。
 \end{intuition}
 
 % ----------------------------------------------------------------------------
@@ -20,32 +20,32 @@
 在组合学中，无穷级数首先是一个代数对象，其系数序列的乘法与复合仅依赖有限次环运算，无须任何拓扑极限或收敛半径假设。
 
 \begin{definition}[形式幂级数环与局部有限性]\label{def:ch1-fps}\idxtarget{idx:ch1-formal-power-series-ring}
-设 $R$ 为含幺交换环（本章主要取 $R=\Z, \Q$ 或有限域 $\F_p$）。$R$ 上的\term{形式幂级数环} $R[[z]]$ 由全部无穷系数序列 $(a_0, a_1, a_2, \dots)$（$a_n\in R$）构成，形式写作 $A(z)=\sum_{n\ge 0} a_n z^n$，记 $[z^n]A(z):=a_n$。环上的加法与\term{Cauchy 卷积乘法}定义为
+设 $R$ 为含幺交换环（本章主要取 $R=\Z, \Q$ 或有限域 $\F_p$）。$R$ 上的\term{形式幂级数环} $R[[z]]$ 由全部无穷系数序列 $(a_0, a_1, a_2, \dots)$（$a_n\in R$）构成，形式写作 $A(z)=\sum_{n\ge 0} a_n z^n$，记 $[z^n]A(z)\coloneqq a_n$。环上的加法与\term{Cauchy 卷积乘法}定义为
 \[
   [z^n](A+B) = a_n + b_n,
   \qquad
   [z^n](AB) = \sum_{k=0}^{n} a_k b_{n-k}.
 \]
-对非零级数 $A\in R[[z]]$，定义其\term{阶}（order）为 $\mathrm{ord}(A):=\min\{n\ge 0 : a_n\neq 0\}$，约定 $\mathrm{ord}(0)=+\infty$。称一族级数 $\{A_k(z)\}_{k\ge 0}$ \term{局部有限}（locally finite），若对每个 $n\ge 0$，仅有有限个指标 $k$ 满足 $[z^n]A_k\neq 0$；此时无限和 $\sum_{k\ge 0} A_k(z)$ 在 $R[[z]]$ 中良定义，其 $z^n$ 系数为对应有限和。
+对非零级数 $A\in R[[z]]$，定义其\term{阶}（order）为 $\mathrm{ord}(A)\coloneqq\min\{n\ge 0 : a_n\neq 0\}$，约定 $\mathrm{ord}(0)=+\infty$。称一族级数 $\{A_k(z)\}_{k\ge 0}$ \term{局部有限}（locally finite），若对每个 $n\ge 0$，仅有有限个指标 $k$ 满足 $[z^n]A_k\neq 0$；此时无限和 $\sum_{k\ge 0} A_k(z)$ 在 $R[[z]]$ 中良定义，其 $z^n$ 系数为对应有限和。
 \end{definition}
 
 局部有限性是形式级数运算的唯一准入门槛。特别地，若 $B(0)=0$（即 $\mathrm{ord}(B)\ge 1$），则对任意 $k>n$ 均有 $[z^n]B(z)^k = 0$，于是对任意 $A(z)=\sum_{k\ge 0} a_k z^k\in R[[z]]$，\term{形式复合}
 \[
-  (A\circ B)(z) := \sum_{k=0}^{\infty} a_k B(z)^k
+  (A\circ B)(z) \coloneqq \sum_{k=0}^{\infty} a_k B(z)^k
 \]
-严格良定义，且仅需 $B$ 的前 $n$ 项即可确定 $[z^n](A\circ B)$。形式导数 $D\!\left(\sum_{n\ge 0} a_n z^n\right):=\sum_{n\ge 1} n a_n z^{n-1}$ 满足线性性、Leibniz 乘积法则与链式法则 $D(A\circ B)=(DA\circ B)\cdot DB$（可通过逐项比较有限多项式截断系数直接验证）。当 $\Q\subseteq R$ 且 $B(0)=0$ 时，形式指数与对数定义为
+严格良定义，且仅需 $B$ 的前 $n$ 项即可确定 $[z^n](A\circ B)$。形式导数 $D\!\left(\sum_{n\ge 0} a_n z^n\right)\coloneqq\sum_{n\ge 1} n a_n z^{n-1}$ 满足线性性、Leibniz 乘积法则与链式法则 $D(A\circ B)=(DA\circ B)\cdot DB$（可通过逐项比较有限多项式截断系数直接验证）。当 $\Q\subseteq R$ 且 $B(0)=0$ 时，形式指数与对数定义为
 \[
-  \exp(B) := \sum_{k=0}^{\infty}\frac{B^k}{k!},
+  \exp(B) \coloneqq \sum_{k=0}^{\infty}\frac{B^k}{k!},
   \qquad
-  \log(1+B) := \sum_{k=1}^{\infty}\frac{(-1)^{k-1}B^k}{k},
+  \log(1+B) \coloneqq \sum_{k=1}^{\infty}\frac{(-1)^{k-1}B^k}{k},
 \]
 它们互为复合逆且满足 $\exp(B_1+B_2)=\exp(B_1)\exp(B_2)$ 与 $D\log(1+B) = \frac{DB}{1+B}$。
 
-\begin{proposition}[形式幂级数可逆性与牛顿倍增求逆]\label{prop:ch1-fps-inv}
+\begin{proposition}[形式幂级数可逆性与 Newton 倍增求逆]\label{prop:ch1-fps-inv}
 设 $A(z)=\sum_{n\ge 0} a_n z^n\in R[[z]]$。
 \begin{enumerate}
   \item $A$ 在 $R[[z]]$ 中存在乘法逆元当且仅当常数项 $a_0\in R^\times$；此时逆元 $B=A^{-1}$ 唯一，其系数由 $b_0=a_0^{-1}$ 与递推 $b_n = -a_0^{-1}\sum_{k=1}^{n} a_k b_{n-k}$（$n\ge 1$）唯一确定。
-  \item 设 $B_0=a_0^{-1}$，按牛顿迭代递推定义多项式序列
+  \item 设 $B_0=a_0^{-1}$，按 Newton 迭代递推定义多项式序列
   \begin{equation}\label{eq:ch1-newton-inv}
     B_{k+1}(z) \equiv B_k(z)\bigl(2 - A(z)B_k(z)\bigr) \pmod{z^{2^{k+1}}}, \qquad k\ge 0.
   \end{equation}
@@ -56,7 +56,7 @@
 \begin{proof}
 (1) 若 $AB=1$，比较常数项得 $a_0 b_0 = 1$，故 $a_0\in R^\times$。反之，若 $a_0\in R^\times$，则 $A = a_0(1 - U)$，其中 $U = 1 - a_0^{-1}A$ 满足 $U(0)=0$。于是 $\{U^k\}_{k\ge 0}$ 局部有限，令 $B = a_0^{-1}\sum_{k\ge 0} U^k\in R[[z]]$，直接展开即得 $AB = (1-U)\sum_{k\ge 0} U^k = 1$。展开 $[z^n](AB)=0$（$n\ge 1$）立得 $b_n$ 的唯一递推式。
 
-(2) 对 $k$ 归纳。当 $k=0$ 时，$AB_0 = a_0 a_0^{-1} + O(z)\equiv 1\pmod{z}$。设 $AB_k \equiv 1\pmod{z^{2^k}}$，记 $E_k := 1 - AB_k$，则 $z^{2^k}\mid E_k$，从而 $z^{2^{k+1}}\mid E_k^2$。由 \eqref{eq:ch1-newton-inv} 有
+(2) 对 $k$ 归纳。当 $k=0$ 时，$AB_0 = a_0 a_0^{-1} + O(z)\equiv 1\pmod{z}$。设 $AB_k \equiv 1\pmod{z^{2^k}}$，记 $E_k \coloneqq 1 - AB_k$，则 $z^{2^k}\mid E_k$，从而 $z^{2^{k+1}}\mid E_k^2$。由 \eqref{eq:ch1-newton-inv} 有
 \[
   1 - A B_{k+1} \equiv 1 - AB_k(2 - AB_k) = (1 - AB_k)^2 = E_k^2 \equiv 0 \pmod{z^{2^{k+1}}},
 \]
@@ -74,7 +74,7 @@
 \[
   C(z) = \frac{1 - \sqrt{1 - 4z}}{2z},
 \]
-其中 $(1-4z)^{1/2} := \sum_{k\ge 0} \binom{1/2}{k}(-4z)^k$。注意到对 $k\ge 1$ 有
+其中 $(1-4z)^{1/2} \coloneqq \sum_{k\ge 0} \binom{1/2}{k}(-4z)^k$。注意到对 $k\ge 1$ 有
 \[
   \binom{1/2}{k}(-4)^k
   = \frac{\tfrac12(-\tfrac12)\cdots(\tfrac12-k+1)}{k!}(-4)^k
@@ -91,10 +91,10 @@
 \[
   \frac{c_n}{n!} = \sum_{k=0}^{n} \frac{a_k}{k!}\cdot\frac{b_{n-k}}{(n-k)!}.
 \]
-由此定义带标号类 $\mathcal{A}$ 的\term{指数生成函数}\idxtarget{idx:ch1-exponential-generating-function}（EGF）为 $\widehat{A}(z) := \sum_{n\ge 0} a_n \frac{z^n}{n!}$，标号乘积（relabelled product）精确对应 EGF 的乘法 $\widehat{A}(z)\widehat{B}(z)$。进一步，若整体带标号对象由若干互不相交的“连通分量”无序组装而成，便得到计数组合中最有力的工具之一。
+由此定义带标号类 $\mathcal{A}$ 的\term{指数生成函数}\idxtarget{idx:ch1-exponential-generating-function}（EGF）为 $\widehat{A}(z) \coloneqq \sum_{n\ge 0} a_n \frac{z^n}{n!}$，标号乘积（relabelled product）精确对应 EGF 的乘法 $\widehat{A}(z)\widehat{B}(z)$。进一步，若整体带标号对象由若干互不相交的“连通分量”无序组装而成，便得到计数组合中最有力的工具之一。
 
 \begin{theorem}[指数公式（Exponential Formula）]\label{thm:ch1-exp-formula}\idxtarget{idx:ch1-exponential-formula}
-设 $\mathcal{D}$ 为一类非空带标号连通构件，规模为 $m\ge 1$ 的构件数为 $d_m$，其 EGF 为 $\widehat{D}(z)=\sum_{m\ge 1} d_m \frac{z^m}{m!}$。令 $h(n, k)$ 表示将标号集 $[n]=\{1,\dots,n\}$ 划分为 $k$ 个无序非空子集 $S_1,\dots,S_k$，并在每个子集 $S_j$ 上独立赋予一个 $\mathcal{D}$-结构的方案总数（约定 $h(0,0)=1$，$h(n,0)=0$ 对 $n\ge 1$），记 $h_n := \sum_{k\ge 0} h(n,k)$。则在 $\Q[u][[z]]$ 中成立双变量恒等式
+设 $\mathcal{D}$ 为一类非空带标号连通构件，规模为 $m\ge 1$ 的构件数为 $d_m$，其 EGF 为 $\widehat{D}(z)=\sum_{m\ge 1} d_m \frac{z^m}{m!}$。令 $h(n, k)$ 表示将标号集 $[n]=\{1,\dots,n\}$ 划分为 $k$ 个无序非空子集 $S_1,\dots,S_k$，并在每个子集 $S_j$ 上独立赋予一个 $\mathcal{D}$-结构的方案总数（约定 $h(0,0)=1$，$h(n,0)=0$ 对 $n\ge 1$），记 $h_n \coloneqq \sum_{k\ge 0} h(n,k)$。则在 $\Q[u][[z]]$ 中成立双变量恒等式
 \begin{equation}\label{eq:ch1-exp-formula}
   \sum_{n\ge 0}\sum_{k\ge 0} h(n,k) u^k \frac{z^n}{n!}
   = \exp\!\bigl(u\,\widehat{D}(z)\bigr),
@@ -110,7 +110,7 @@
 对 $k=0$ 约定 $\widehat{D}(z)^0/0!=1$ 与 $h(0,0)=1$ 吻合。因 $\widehat{D}(0)=0$，级数族 $\{u^k \widehat{D}(z)^k / k!\}_{k\ge 0}$ 在 $\Q[u][[z]]$ 中局部有限，对 $k\ge 0$ 求和即得 \eqref{eq:ch1-exp-formula}。
 \end{proof}
 
-\begin{example}[指数公式的三重经典威力：轮换、Bell 数与连通标号图]\label{ex:ch1-exp-apps}
+\begin{example}[指数公式的三个典型应用：轮换、Bell 数与连通标号图]\label{ex:ch1-exp-apps}
 \begin{enumerate}
   \item \textbf{排列轮换分解与无符号 Stirling 第一类数}：每个置换唯一分解为无序不相交轮换。长 $m\ge 1$ 的轮换有 $d_m=(m-1)!$ 个，故 $\widehat{D}(z)=\sum_{m\ge 1}\frac{z^m}{m}=\log\frac{1}{1-z}$。由 \eqref{eq:ch1-exp-formula} 得含 $k$ 个轮换的 $n$-排列数 $c(n,k)$ 满足
   \[
@@ -148,16 +148,16 @@
 从普通集合上的容斥原理到数论中的 M\"obius 反演，其共同代数根源是局部有限偏序集上的关联代数。
 
 \begin{definition}[局部有限偏序集与关联代数]\label{def:ch1-incidence-algebra}\idxtarget{idx:ch1-incidence-algebra}
-设 $(P,\le)$ 为偏序集。若对任意 $x\le y$，闭区间 $[x,y]:=\{t\in P : x\le t\le y\}$ 均为有限集，则称 $P$ 为\term{局部有限偏序集}，记全部非空闭区间之集为 $\mathrm{Int}(P)$。固定域 $K$，定义 $P$ 上的\term{关联代数}（incidence algebra）$I(P,K)$ 为全体函数 $f:\mathrm{Int}(P)\to K$（简记 $f(x,y):=f([x,y])$）组成的 $K$-向量空间，配备\term{卷积乘法}
+设 $(P,\le)$ 为偏序集。若对任意 $x\le y$，闭区间 $[x,y]\coloneqq\{t\in P : x\le t\le y\}$ 均为有限集，则称 $P$ 为\term{局部有限偏序集}，记全部非空闭区间之集为 $\mathrm{Int}(P)$。固定域 $K$，定义 $P$ 上的\term{关联代数}（incidence algebra）$I(P,K)$ 为全体函数 $f:\mathrm{Int}(P)\to K$（简记 $f(x,y)\coloneqq f([x,y])$）组成的 $K$-向量空间，配备\term{卷积乘法}
 \[
-  (fg)(x,y) := \sum_{x\le t\le y} f(x,t)\,g(t,y), \qquad x\le y.
+  (fg)(x,y) \coloneqq \sum_{x\le t\le y} f(x,t)\,g(t,y), \qquad x\le y.
 \]
 \end{definition}
 
-局部有限性保证上述求和为有限和，直接验证可知卷积满足结合律，且 Kronecker 单位函数 $\delta(x,y):=\mathbf{1}_{x=y}$ 为双边单位元。当 $P$ 有限时，任取 $P$ 的一个线性扩张 $p_1,\dots,p_m$（即 $p_i < p_j \Rightarrow i < j$），则映射 $f\mapsto (f(p_i,p_j))_{1\le i,j\le m}$（对 $p_i\not\le p_j$ 置 $0$）给出 $I(P,K)$ 到 $m\times m$ 上三角矩阵子代数的同构。由此可一眼看出可逆性判准。
+局部有限性保证上述求和为有限和，直接验证可知卷积满足结合律，且 Kronecker 单位函数 $\delta(x,y)\coloneqq\mathbf{1}_{x=y}$ 为双边单位元。当 $P$ 有限时，任取 $P$ 的一个线性扩张 $p_1,\dots,p_m$（即 $p_i < p_j \Rightarrow i < j$），则映射 $f\mapsto (f(p_i,p_j))_{1\le i,j\le m}$（对 $p_i\not\le p_j$ 置 $0$）给出 $I(P,K)$ 到 $m\times m$ 上三角矩阵子代数的同构。由此可直接得出可逆性判准。
 
 \begin{proposition}[关联代数的可逆元与 M\"obius 函数]\label{prop:ch1-mobius-def}\idxtarget{idx:ch1-mobius-function}
-设 $(P,\le)$ 为局部有限偏序集，$f\in I(P,K)$。则 $f$ 在 $I(P,K)$ 中可逆（左逆、右逆等价且唯一）当且仅当对所有 $x\in P$ 均有 $f(x,x)\neq 0$。特别地，\term{Zeta 函数} $\zeta(x,y)\equiv 1$（$x\le y$）存在唯一双边逆元，称为 $P$ 的\term{M\"obius 函数} $\mu=\mu_P:=\zeta^{-1}$，其等价于递归定义
+设 $(P,\le)$ 为局部有限偏序集，$f\in I(P,K)$。则 $f$ 在 $I(P,K)$ 中可逆（左逆、右逆等价且唯一）当且仅当对所有 $x\in P$ 均有 $f(x,x)\neq 0$。特别地，\term{Zeta 函数} $\zeta(x,y)\equiv 1$（$x\le y$）存在唯一双边逆元，称为 $P$ 的\term{M\"obius 函数} $\mu=\mu_P\coloneqq\zeta^{-1}$，其等价于递归定义
 \begin{equation}\label{eq:ch1-mobius-rec}
   \mu(x,x)=1, \qquad
   \mu(x,y) = -\sum_{x\le t < y} \mu(x,t) \quad (x < y).
@@ -189,9 +189,9 @@
 \end{theorem}
 
 \begin{proof}
-(1) 将函数 $f:P\to K$ 视作行向量，关联代数元 $h\in I(P,K)$ 通过 $(fh)(x):=\sum_{y\le x} f(y)h(y,x)$ 从右侧线性作用于该空间（主序理想有限保证和有限），直接验证满足右模结合律 $(f h_1)h_2 = f(h_1 h_2)$ 与 $f\delta = f$。于是 $g = f\zeta \iff g\mu = (f\zeta)\mu = f(\zeta\mu) = f$。对偶情形由左作用 $(hf)(x):=\sum_{y\ge x} h(x,y)f(y)$ 即得。
+(1) 将函数 $f:P\to K$ 视作行向量，关联代数元 $h\in I(P,K)$ 通过 $(fh)(x)\coloneqq\sum_{y\le x} f(y)h(y,x)$ 从右侧线性作用于该空间（主序理想有限保证和有限），直接验证满足右模结合律 $(f h_1)h_2 = f(h_1 h_2)$ 与 $f\delta = f$。于是 $g = f\zeta \iff g\mu = (f\zeta)\mu = f(\zeta\mu) = f$。对偶情形由左作用 $(hf)(x)\coloneqq\sum_{y\ge x} h(x,y)f(y)$ 即得。
 
-(2) 令 $m\bigl((x,u),(y,v)\bigr):=\mu_P(x,y)\mu_Q(u,v)\in I(P\times Q,K)$。直接计算它与 $\zeta_{P\times Q}$ 的卷积：
+(2) 令 $m\bigl((x,u),(y,v)\bigr)\coloneqq\mu_P(x,y)\mu_Q(u,v)\in I(P\times Q,K)$。直接计算它与 $\zeta_{P\times Q}$ 的卷积：
 \begin{align*}
   (m\,\zeta_{P\times Q})\bigl((x,u),(y,v)\bigr)
   &= \sum_{x\le s\le y}\sum_{u\le t\le v} \mu_P(x,s)\mu_Q(u,t) \\
@@ -201,7 +201,7 @@
 由逆元唯一性，必有 $\mu_{P\times Q} = m$。
 \end{proof}
 
-乘积法则瞬间给出离散数学中最重要的三个 M\"obius 函数：
+乘积法则可直接导出离散数学中最常用的三个 M\"obius 函数：
 \begin{example}[布尔格容斥、车多项式禁位与经典数论 M\"obius 反演]\label{ex:ch1-mobius-three}
 \begin{enumerate}
   \item \textbf{布尔子集格 $B_n$ 与容斥原理}：$B_n \cong C_2^n$ 为 $n$ 份两元链 $C_2=\{0<1\}$ 的直积。在 $C_2$ 上显然 $\mu(0,0)=\mu(1,1)=1$、$\mu(0,1)=-1$。由乘积法则，对任意 $S\subseteq T\subseteq [n]$ 有 $\mu_{B_n}(S,T) = (-1)^{|T\setminus S|}$。对有限集 $U$ 及性质族 $A_1,\dots,A_n\subseteq U$，令 $f(S)$ 表示\emph{恰好}满足 $S$ 中性质的对象数，$g(S)=\sum_{T\supseteq S} f(T) = \bigl|\bigcap_{i\in S} A_i\bigr|$ 表示\emph{至少}满足 $S$ 中性质的对象数。由对偶反演公式即得\term{容斥原理}：
@@ -217,7 +217,7 @@
 在偏序集理论中，另一类核心极值问题关心链（全序子集）与\term{反链}\idxtarget{idx:ch1-antichain}（antichain，任意两元素不可比的子集）之间的对偶界限。
 
 \begin{theorem}[LYM 不等式与 Sperner 定理]\label{thm:ch1-sperner}\idxtarget{idx:ch1-sperner-theorem}
-设 $\mathcal{F}\subseteq 2^{[n]}$ 是布尔子集格 $B_n$ 中的一个反链（即 $\mathcal{F}$ 中无两集合满足真包含 $A\subsetneq B$）。记 $f_k := |\{A\in\mathcal{F} : |A|=k\}|$。则成立 \term{LYM（Lubell--Yamamoto--Meshalkin）不等式}
+设 $\mathcal{F}\subseteq 2^{[n]}$ 是布尔子集格 $B_n$ 中的一个反链（即 $\mathcal{F}$ 中无两集合满足真包含 $A\subsetneq B$）。记 $f_k \coloneqq |\{A\in\mathcal{F} : |A|=k\}|$。则成立 \term{LYM（Lubell--Yamamoto--Meshalkin）不等式}
 \begin{equation}\label{eq:ch1-lym}
   \sum_{k=0}^{n} \frac{f_k}{\binom{n}{k}} \le 1,
 \end{equation}
@@ -227,9 +227,9 @@
 \begin{proof}
 在对称群 $S_n$ 上均匀随机选取一个排列 $\pi=(\pi_1,\dots,\pi_n)$，由此生成一条极大链
 \[
-  \mathcal{C}_\pi := \bigl\{\emptyset,\ \{\pi_1\},\ \{\pi_1,\pi_2\},\ \dots,\ \{\pi_1,\dots,\pi_n\}\bigr\}.
+  \mathcal{C}_\pi \coloneqq \bigl\{\emptyset,\ \{\pi_1\},\ \{\pi_1,\pi_2\},\ \dots,\ \{\pi_1,\dots,\pi_n\}\bigr\}.
 \]
-对任意固定集合 $A\subseteq [n]$（设 $|A|=k$），事件 $E_A := \{A\in\mathcal{C}_\pi\}$ 发生当且仅当 $A$ 的 $k$ 个元素恰占排列的前 $k$ 位，共有 $k!(n-k)!$ 个排列，故 $\Prob(E_A)=\frac{k!(n-k)!}{n!}=\binom{n}{k}^{-1}$。由于 $\mathcal{F}$ 是反链，任意极大链 $\mathcal{C}_\pi$ 至多包含 $\mathcal{F}$ 中的一个集合，即事件族 $\{E_A\}_{A\in\mathcal{F}}$ 两两互斥。由概率有限可加性得
+对任意固定集合 $A\subseteq [n]$（设 $|A|=k$），事件 $E_A \coloneqq \{A\in\mathcal{C}_\pi\}$ 发生当且仅当 $A$ 的 $k$ 个元素恰占排列的前 $k$ 位，共有 $k!(n-k)!$ 个排列，故 $\Prob(E_A)=\frac{k!(n-k)!}{n!}=\binom{n}{k}^{-1}$。由于 $\mathcal{F}$ 是反链，任意极大链 $\mathcal{C}_\pi$ 至多包含 $\mathcal{F}$ 中的一个集合，即事件族 $\{E_A\}_{A\in\mathcal{F}}$ 两两互斥。由概率有限可加性得
 \[
   1 \ge \Prob\!\Bigl(\bigsqcup_{A\in\mathcal{F}} E_A\Bigr)
   = \sum_{A\in\mathcal{F}} \Prob(E_A)
@@ -249,7 +249,7 @@
 
 设 $|P|\ge 1$ 且 $w=w(P)$。考虑 $P$ 中所有大小为 $w$ 的最大反链，分两种情形讨论：
 \begin{itemize}
-  \item \textbf{情形一（存在“中间”最大反链）}：存在大小为 $w$ 的反链 $A\subseteq P$，既不全由 $P$ 的极大元构成，也不全由 $P$ 的极小元构成。定义上集 $U(A):=\{x\in P : \exists a\in A,\ a\le x\}$ 与下集 $L(A):=\{x\in P : \exists a\in A,\ x\le a\}$。因 $A$ 是最大反链，$P$ 中每个元素必与 $A$ 中至少一个元素可比，故 $P=U(A)\cup L(A)$ 且 $U(A)\cap L(A)=A$。因为 $A$ 既不含全部极小元之外无下方元素、也不含全部极大元之外无上方元素（即存在 $x\in P\setminus A$ 在 $A$ 之上与 $y\in P\setminus A$ 在 $A$ 之下），故 $U(A)$ 与 $L(A)$ 均为 $P$ 的真子集且宽度皆为 $w$。由归纳假设，$U(A)$ 与 $L(A)$ 各自可划分为 $w$ 条不相交链；由于 $A$ 恰为 $U(A)$ 的极小元集与 $L(A)$ 的极大元集，每个 $a\in A$ 恰是 $U(A)$ 中某条链的起点与 $L(A)$ 中某条链的终点。在每个 $a\in A$ 处将这两条链首尾粘接，即得 $P$ 的 $w$ 条不相交链覆盖。
+  \item \textbf{情形一（存在“中间”最大反链）}：存在大小为 $w$ 的反链 $A\subseteq P$，既不全由 $P$ 的极大元构成，也不全由 $P$ 的极小元构成。定义上集 $U(A)\coloneqq\{x\in P : \exists a\in A,\ a\le x\}$ 与下集 $L(A)\coloneqq\{x\in P : \exists a\in A,\ x\le a\}$。因 $A$ 是最大反链，$P$ 中每个元素必与 $A$ 中至少一个元素可比，故 $P=U(A)\cup L(A)$ 且 $U(A)\cap L(A)=A$。因为 $A$ 既不含全部极小元之外无下方元素、也不含全部极大元之外无上方元素（即存在 $x\in P\setminus A$ 在 $A$ 之上与 $y\in P\setminus A$ 在 $A$ 之下），故 $U(A)$ 与 $L(A)$ 均为 $P$ 的真子集且宽度皆为 $w$。由归纳假设，$U(A)$ 与 $L(A)$ 各自可划分为 $w$ 条不相交链；由于 $A$ 恰为 $U(A)$ 的极小元集与 $L(A)$ 的极大元集，每个 $a\in A$ 恰是 $U(A)$ 中某条链的起点与 $L(A)$ 中某条链的终点。在每个 $a\in A$ 处将这两条链首尾粘接，即得 $P$ 的 $w$ 条不相交链覆盖。
   \item \textbf{情形二（所有最大反链皆位于顶层或底层）}：若 $P$ 中所有大小为 $w$ 的反链都完全由极大元构成或完全由极小元构成，任取一个极小元 $b$ 并向上延伸至某个极大元 $a\ge b$，构成链 $C_0=\{b,a\}$（若 $a=b$ 则为单点链 $\{a\}$）。此时 $P\setminus C_0$ 中不存在任何大小为 $w$ 的反链：因为任意大小为 $w$ 的反链若全由 $P$ 的极大元构成，则必包含 $a$（否则添入 $a$ 可得大小为 $w+1$ 的反链，矛盾）；若全由 $P$ 的极小元构成，则必包含 $b$。因此 $w(P\setminus C_0)\le w-1$。由归纳假设将 $P\setminus C_0$ 覆盖为至多 $w-1$ 条链，再并入 $C_0$ 即得 $P$ 的 $w$-链覆盖。
 \end{itemize}
 \end{proof}
@@ -262,7 +262,7 @@
 \section{群作用、Burnside 引理与 P\'olya 计数定理}\label{sec:ch1-burnside-polya}
 % ----------------------------------------------------------------------------
 
-当组合构型在某种对称群（如旋转、反射、顶点置换）下被视为等价时，直接计数会因不同构型的对称程度各异而无法简单除以群阶。设有限群 $G$ 左作用于有限集 $X$（参见卷三·第~2 章），记点 $x\in X$ 的轨道为 $Gx := \{gx : g\in G\}$，\term{稳定子}\idxtarget{idx:ch1-stabilizer}（stabilizer）为 $G_x := \{g\in G : gx=x\}$，群元 $g\in G$ 的不动点集为 $\mathrm{Fix}(g) := \{x\in X : gx=x\}$，全体左作用轨道之集 $G\backslash X$ 按组合惯例仍记作 $X/G$。
+当组合构型在某种对称群（如旋转、反射、顶点置换）下被视为等价时，直接计数会因不同构型的对称程度各异而无法简单除以群阶。设有限群 $G$ 左作用于有限集 $X$（参见卷三·第~2 章），记点 $x\in X$ 的轨道为 $Gx \coloneqq \{gx : g\in G\}$，\term{稳定子}\idxtarget{idx:ch1-stabilizer}（stabilizer）为 $G_x \coloneqq \{g\in G : gx=x\}$，群元 $g\in G$ 的不动点集为 $\mathrm{Fix}(g) \coloneqq \{x\in X : gx=x\}$，全体左作用轨道之集 $G\backslash X$ 按组合惯例仍记作 $X/G$。
 
 \begin{theorem}[Cauchy--Frobenius / Burnside 轨道计数引理]\label{thm:ch1-burnside}\idxtarget{idx:ch1-series}
 设有限群 $G$ 左作用于有限集 $X$，则轨道总数等于各群元不动点数的算术平均（无权情形亦见卷三·第~2 章引理~2.3）：
@@ -277,7 +277,7 @@
 \end{theorem}
 
 \begin{proof}
-对集合 $S := \{(g,x)\in G\times X : gx=x\}$ 按权 $w(x)$ 作双计数。先固定 $g\in G$ 求和得 $\sum_{g\in G}\sum_{x\in\mathrm{Fix}(g)} w(x)$。再先固定 $x\in X$ 求和，注意到映射 $g\mapsto gx$ 的每根纤维都是左\term{陪集}\idxtarget{idx:ch1-coset}（coset）$g G_x$，由轨道-稳定子定理（卷三·第~2 章）有 $|G_x| = |G|/|Gx|$。于是
+对集合 $S \coloneqq \{(g,x)\in G\times X : gx=x\}$ 按权 $w(x)$ 作双计数。先固定 $g\in G$ 求和得 $\sum_{g\in G}\sum_{x\in\mathrm{Fix}(g)} w(x)$。再先固定 $x\in X$ 求和，注意到映射 $g\mapsto gx$ 的每根纤维都是左\term{陪集}\idxtarget{idx:ch1-coset}（coset）$g G_x$，由轨道-稳定子定理（卷三·第~2 章）有 $|G_x| = |G|/|Gx|$。于是
 \begin{align*}
   \sum_{g\in G}\sum_{x\in\mathrm{Fix}(g)} w(x)
   &= \sum_{x\in X} |G_x|\, w(x)
@@ -287,18 +287,18 @@
 两端除以 $|G|$ 即得 \eqref{eq:ch1-weighted-burnside}；取 $w\equiv 1$ 即退化为 \eqref{eq:ch1-burnside}。
 \end{proof}
 
-在实际计数中，有限集 $X$ 往往是某个标号位置集 $D$（$|D|=n$）到颜色集 $C$（$|C|=q$）的全部着色映射集合 $C^D$，而群 $G\le S_D$ 通过置换定义域作用于着色：$(g\cdot f)(d) := f(g^{-1}d)$。此时不动着色易于用置换的轮换结构完全刻画。
+在实际计数中，有限集 $X$ 往往是某个标号位置集 $D$（$|D|=n$）到颜色集 $C$（$|C|=q$）的全部着色映射集合 $C^D$，而群 $G\le S_D$ 通过置换定义域作用于着色：$(g\cdot f)(d) \coloneqq f(g^{-1}d)$。此时不动着色易于用置换的轮换结构完全刻画。
 
 \begin{definition}[轮换指标多项式]\label{def:ch1-cycle-index}\idxtarget{idx:ch1-cycle-index}
 设有限群 $G$ 作用于 $n$ 元集 $D$。对每个 $g\in G$，将其诱导的 $D$ 上置换分解为不相交轮换，记长为 $j$ 的轮换个数为 $c_j(g)$（满足 $\sum_{j=1}^n j\,c_j(g)=n$）。定义 $G$ 在 $D$ 上的\term{轮换指标多项式}（cycle index polynomial）为 $\Q[s_1,\dots,s_n]$ 中的多项式
 \[
   Z_G(s_1, s_2, \dots, s_n)
-  := \frac{1}{|G|} \sum_{g\in G} \prod_{j=1}^{n} s_j^{c_j(g)}.
+  \coloneqq \frac{1}{|G|} \sum_{g\in G} \prod_{j=1}^{n} s_j^{c_j(g)}.
 \]
 \end{definition}
 
 \begin{theorem}[P\'olya 计数定理]\label{thm:ch1-polya}
-设有限群 $G$ 作用于 $n$ 元位置集 $D$，颜色集 $C$ 上赋予形式权 $w:C\to R$（如给第 $i$ 种颜色赋独立变量 $x_i$），定义着色 $f\in C^D$ 的总权为 $W(f):=\prod_{d\in D} w(f(d))$。记 $p_j := \sum_{c\in C} w(c)^j$ 为颜色权的 $j$ 次幂和。则 $G$-等价着色轨道的带权生成函数等于将 $s_j\mapsto p_j$ 代入轮换指标多项式：
+设有限群 $G$ 作用于 $n$ 元位置集 $D$，颜色集 $C$ 上赋予形式权 $w:C\to R$（如给第 $i$ 种颜色赋独立变量 $x_i$），定义着色 $f\in C^D$ 的总权为 $W(f)\coloneqq\prod_{d\in D} w(f(d))$。记 $p_j \coloneqq \sum_{c\in C} w(c)^j$ 为颜色权的 $j$ 次幂和。则 $G$-等价着色轨道的带权生成函数等于将 $s_j\mapsto p_j$ 代入轮换指标多项式：
 \begin{equation}\label{eq:ch1-polya}
   \sum_{\mathcal{O}\in C^D / G} W(\mathcal{O})
   = Z_G\!\left(\sum_{c\in C} w(c),\ \sum_{c\in C} w(c)^2,\ \dots,\ \sum_{c\in C} w(c)^n\right).
@@ -349,16 +349,16 @@
 \end{example}
 
 % ----------------------------------------------------------------------------
-\section{算法镜像：Rust 形式幂级数牛顿求逆与 P\'olya 颈链计数}\label{sec:ch1-code-mirror}
+\section{算法镜像：Rust 形式幂级数 Newton 求逆与 P\'olya 颈链计数}\label{sec:ch1-code-mirror}
 % ----------------------------------------------------------------------------
 
-本节用零外部依赖的 Rust 2021 实现本章两大计算引擎并在同一程序中完成双向核验：
+本节用零外部依赖的 Rust 2021 实现本章两类核心算法并在同一程序中完成双向核验：
 \begin{enumerate}
-  \item 在模素数 $P=998\,244\,353$ 的形式幂级数环 $\F_P[[z]]$ 上实现朴素乘法、命题~\ref{prop:ch1-fps-inv} 的牛顿倍增求逆 \texttt{fps\_inv} 以及基于 $\log A = \int (A'/A)\,\dd z$ 的形式对数 \texttt{fps\_log}，并分别验证 Catalan 数、错排数、Bell 数与标号连通图数 $c_1,\dots,c_7$（后者同时与例~\ref{ex:ch1-exp-apps}(3) 的整数递推核对）。
+  \item 在模素数 $P=998\,244\,353$ 的形式幂级数环 $\F_P[[z]]$ 上实现朴素乘法、命题~\ref{prop:ch1-fps-inv} 的 Newton 倍增求逆 \texttt{fps\_inv} 以及基于 $\log A = \int (A'/A)\,\dd z$ 的形式对数 \texttt{fps\_log}，并分别验证 Catalan 数、错排数、Bell 数与标号连通图数 $c_1,\dots,c_7$（后者同时与例~\ref{ex:ch1-exp-apps}(3) 的整数递推核对）。
   \item 用精确 \texttt{u128} 算术实现循环群 $C_n$、二面体群 $D_n$ 与正方体旋转群的 P\'olya 轮换指标公式，并与全量暴力规范形（最小旋转 / 最小旋转翻转代表）枚举作逐项交叉检验。
 \end{enumerate}
 
-\begin{codemirror}[Rust 形式幂级数牛顿求逆、对数连通图与 P\'olya 对称计数]
+\begin{codemirror}[Rust 形式幂级数 Newton 求逆、对数连通图与 P\'olya 对称计数]
 \begin{rustcode}
 const MOD: u64 = 998_244_353;
 
@@ -382,7 +382,7 @@ fn fps_mul(a: &[u64], b: &[u64], lim: usize) -> Vec<u64> {
     c
 }
 
-// 命题 1.2 牛顿倍增求逆: B <- B * (2 - A * B) mod (z 的 m 次幂)
+// 命题 1.2 Newton 倍增求逆: B <- B * (2 - A * B) mod (z 的 m 次幂)
 fn fps_inv(a: &[u64], n: usize) -> Vec<u64> {
     assert!(a[0] != 0);
     let mut b = vec![mod_pow(a[0], MOD - 2)];
@@ -519,13 +519,13 @@ n=6, q=2: C_n=14, D_n=13
 n=6, q=3: C_n=130, D_n=92
 Cube face colorings: q=2 -> 10, q=3 -> 57
 \end{verbatim}
-在模 $998\,244\,353$ 下，尽管 $\widehat{A}(z)$ 作为复级数处处发散，牛顿倍增求逆与形式对数仍无误差地恢复了标号连通图数 $c_7=1\,866\,256$；第~17 章将把这里的 $O(n^2)$ 朴素乘法 \texttt{fps\_mul} 替换为基于原根 $g=3$ 的 $O(n\log n)$ 数论变换（NTT），使牛顿倍增在万阶规模下同样毫秒级收敛。同时，P\'olya 公式在 $n=6, q=2$ 与 $q=3$ 处精确捕捉到翻转合流（$14\to 13$ 与 $130\to 92$），且结果与全量规范形枚举逐项吻合。
+在模 $998\,244\,353$ 下，尽管 $\widehat{A}(z)$ 作为复级数处处发散，Newton 倍增求逆与形式对数仍无误差地恢复了标号连通图数 $c_7=1\,866\,256$；第~17 章将把这里的 $O(n^2)$ 朴素乘法 \texttt{fps\_mul} 替换为基于原根 $g=3$ 的 $O(n\log n)$ 数论变换（NTT），使 Newton 倍增在万阶规模下同样高效收敛。同时，P\'olya 公式在 $n=6, q=2$ 与 $q=3$ 处精确捕捉到翻转合流（$14\to 13$ 与 $130\to 92$），且结果与全量规范形枚举逐项吻合。
 
 \begin{masterbox}[多维视角与跨卷贯通：从类型半环到对称商与解析奇点]
-本章的三条计数支柱与前后各卷构成严密接口：
+本章的三条计数主线与前后各卷形成清晰接口：
 \begin{enumerate}
-  \item \textbf{范畴论与代数接口}：无标号 OGF 的加、乘与序列对应卷一·第~2 章中有限集上的余积、积与自由幺半群（列表代数数据类型）；关联代数 $I(P,K)$ 本质上是局部有限范畴（偏序集视作薄范畴）上的卷积代数；Burnside 与 P\'olya 定理则将卷三·第~2 章的群作用商从“基数估计”升格为“带权生成函数”。
-  \item \textbf{优化与算法接口}：Dilworth 定理与第~7 章的二分图最大匹配—最小点覆盖（K\"onig 定理）互为等价表述；命题~\ref{prop:ch1-fps-inv} 的牛顿倍增求逆与第~17 章的 NTT 乘法合体，构成现代计算机代数多项式算术的核心引擎。
+  \item \textbf{范畴论与代数接口}：无标号 OGF 的加、乘与序列对应卷一·第~2 章中有限集上的余积、积与自由幺半群（列表代数数据类型）；关联代数 $I(P,K)$ 本质上是局部有限范畴（偏序集视作瘦范畴）上的卷积代数；Burnside 与 P\'olya 定理则将卷三·第~2 章的群作用商从“基数计算”推广为“带权生成函数”。
+  \item \textbf{优化与算法接口}：Dilworth 定理与第~7 章的二分图最大匹配—最小点覆盖（K\"onig 定理）互为等价表述；命题~\ref{prop:ch1-fps-inv} 的 Newton 倍增求逆与第~17 章的 NTT 乘法相结合，构成现代计算机代数多项式算术的核心方法。
   \item \textbf{分析与渐近接口}：当 $a_n$ 的闭式不易获得时，第~2 章将令形式变元 $z\in\C$，借助卷二·第~7 章的复分析主奇点与鞍点法，直接从 $A(z)$ 的解析奇性读出 $a_n$ 的渐近主项。
 \end{enumerate}
 \end{masterbox}
@@ -536,5 +536,5 @@ Cube face colorings: q=2 -> 10, q=3 -> 57
   \item \label{ex:ch1-3}\med 设 $P$ 为有限偏序集。证明：若 $A_1, A_2$ 均是 $P$ 的最大反链，定义 $A_1\vee A_2$ 为 $A_1\cup A_2$ 中的极大元集，$A_1\wedge A_2$ 为 $A_1\cup A_2$ 中的极小元集，则 $A_1\vee A_2$ 与 $A_1\wedge A_2$ 均为最大反链（即最大反链族构成分配格）。
   \item \label{ex:ch1-4}\med 证明在布尔子集格 $B_n$ 中，由任意两个相邻层 $\binom{[n]}{k}$ 与 $\binom{[n]}{k+1}$ 构成的诱导子偏序集内，任意反链的基数均不超过 $\max\!\left(\binom{n}{k},\binom{n}{k+1}\right)$；并由此构造 $B_n$ 中大小恰为 $\binom{n}{\lfloor n/2\rfloor}$ 的最大反链唯一性判准（区分 $n$ 奇偶）。
   \item \label{ex:ch1-5}\hard 设 $p$ 为素数，$q\ge 1$ 为颜色数。利用循环群 $C_p$ 作用于 $q$ 色 $p$-元字，计算轨道大小恰为 $p$ 的颈链个数并顺带给出 Fermat 小定理的组合证明；进而判断：当允许翻转（改用二面体群 $D_p$）且 $p$ 为奇素数时，这 $(q^p-q)/p$ 条非单色颈链是否会在翻转下两两合并为一半？对 $p=5, q=2$ 给出精确分类验证。
-  \item \label{ex:ch1-6}\codeex 扩展本章 Rust 程序：利用 \texttt{fps\_inv} 结合形式积分实现 $\exp(B)$ 的牛顿迭代（满足 $F' = B' F$ 与 $F_{k+1}\equiv F_k(1 - \log F_k + B)\pmod{z^{2^{k+1}}}$），在模 $998\,244\,353$ 下从 $\widehat{D}(z)=e^z-1$ 恢复 Bell 数 $B_0,\dots,B_9$，并与递推 $B_{n+1}=\sum_{k=0}^n\binom{n}{k}B_k$ 交叉核验。
+  \item \label{ex:ch1-6}\codeex 扩展本章 Rust 程序：利用 \texttt{fps\_inv} 结合形式积分实现 $\exp(B)$ 的 Newton 迭代（满足 $F' = B' F$ 与 $F_{k+1}\equiv F_k(1 - \log F_k + B)\pmod{z^{2^{k+1}}}$），在模 $998\,244\,353$ 下从 $\widehat{D}(z)=e^z-1$ 恢复 Bell 数 $B_0,\dots,B_9$，并与递推 $B_{n+1}=\sum_{k=0}^n\binom{n}{k}B_k$ 交叉核验。
 \end{exercises}

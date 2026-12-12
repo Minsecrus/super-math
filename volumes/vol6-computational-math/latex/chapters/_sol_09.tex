@@ -32,11 +32,11 @@
 \]
 故 $\|u'-u_h'\|_{L^2} = \frac{1}{4\sqrt{3}}$。
 
-若载荷改为中点单位集中力 $\ell(v) = v(1/2)$，则 $F_1 = \varphi_1(1/2) = 1$，得 $u_h(1/2) = \frac{1}{4}$，两段斜率为 $+\frac{1}{2}$ 与 $-\frac{1}{2}$。这正是 Green 函数 $G(x, 1/2) = \min(x, 1-x)/2$，在两个开区间上满足 $-u''=0$ 且在中点满足跳跃条件 $u'(1/2^-) - u'(1/2^+) = 1$，因此分段线性有限元解已经完全精确（误差为零）！尽管其斜率跳跃为 $-1 \neq 0$，该跳跃恰与集中点源抵消；因此在构造后验残差估计子 \eqref{eq:ch9-residual-estimator} 时，若存在界面集中源或 Dirac 载荷，必须以\emph{扣除集中源后的通量跳跃残差}取代裸通量跳跃，否则会把精确解误判为大误差而触发无休止的局部加密。
+若载荷改为中点单位集中力 $\ell(v) = v(1/2)$，则 $F_1 = \varphi_1(1/2) = 1$，得 $u_h(1/2) = \frac{1}{4}$，两段斜率为 $+\frac{1}{2}$ 与 $-\frac{1}{2}$。这正是 Green 函数 $G(x, 1/2) = \min(x, 1-x)/2$，在两个开区间上满足 $-u''=0$ 且在中点满足跳跃条件 $u'(1/2^-) - u'(1/2^+) = 1$，因此分段线性有限元解已经完全精确（误差为零）。尽管其斜率跳跃为 $-1 \neq 0$，该跳跃恰与集中点源抵消；因此在构造后验残差估计子 \eqref{eq:ch9-residual-estimator} 时，若存在界面集中源或 Dirac 载荷，必须以\emph{扣除集中源后的通量跳跃残差}取代裸通量跳跃，否则会把精确解误判为大误差而触发无休止的局部加密。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch9-3}]
-在 $V = H_0^1(0,1)$ 上赋以半范数 $\|v\|_V := |v|_{H^1} = \|v'\|_{L^2}$。因为一维区间 $(0,1)$ 上齐次 Dirichlet 函数的 Poincaré 不等式最优常数为 $C_P = \frac{1}{\pi}$（即 $\|v\|_{L^2} \le \frac{1}{\pi}\|v'\|_{L^2}$，由正弦级数展开即得）：
+在 $V = H_0^1(0,1)$ 上赋以半范数 $\|v\|_V \coloneqq |v|_{H^1} = \|v'\|_{L^2}$。因为一维区间 $(0,1)$ 上齐次 Dirichlet 函数的 Poincaré 不等式最优常数为 $C_P = \frac{1}{\pi}$（即 $\|v\|_{L^2} \le \frac{1}{\pi}\|v'\|_{L^2}$，由正弦级数展开即得）：
 \begin{enumerate}
   \item \textbf{强制性常数 $\alpha$}：对任意 $v \in H_0^1(0,1)$，因 $v(0)=v(1)=0$，对流项积分精确为零：
   \[
@@ -56,11 +56,11 @@
 \[
   \frac{M}{\alpha} = 1 + \frac{b}{\pi\varepsilon} = 1 + \frac{\mathrm{Pe}}{\pi},
 \]
-其中 $\mathrm{Pe} := b/\varepsilon$ 为全局 P\'eclet 数。当对流主导（$\mathrm{Pe} \gg 1$）时，$M/\alpha$ 随 $\mathrm{Pe}$ 线性发散至极大值（且真实边界层二阶导数 $|u|_{H^2}$ 亦按 $\varepsilon^{-3/2}$ 暴增），解释了例~\ref{ex:ch9-peclet-oscillation} 中粗网格标准 Galerkin 剧烈失稳的理论根源。
+其中 $\mathrm{Pe} \coloneqq b/\varepsilon$ 为全局 P\'eclet 数。当对流主导（$\mathrm{Pe} \gg 1$）时，$M/\alpha$ 随 $\mathrm{Pe}$ 线性发散至极大值（且真实边界层二阶导数 $|u|_{H^2}$ 亦按 $\varepsilon^{-3/2}$ 增长），解释了例~\ref{ex:ch9-peclet-oscillation} 中粗网格标准 Galerkin 剧烈失稳的理论根源。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch9-4}]
-令状态残差 $R(U,m) := K U - B m = 0$，则 $\partial_U R = K$、$\partial_m R = -B$、$\grad_U J = C^T(C U - d)$、$\grad_m J = \alpha m$。代入定理~\ref{thm:ch9-adjoint-steady} 中的 \eqref{eq:ch9-steady-adjoint} 与 \eqref{eq:ch9-steady-grad}：先求解伴随线性系统
+令状态残差 $R(U,m) \coloneqq K U - B m = 0$，则 $\partial_U R = K$、$\partial_m R = -B$、$\grad_U J = C^T(C U - d)$、$\grad_m J = \alpha m$。代入定理~\ref{thm:ch9-adjoint-steady} 中的 \eqref{eq:ch9-steady-adjoint} 与 \eqref{eq:ch9-steady-grad}：先求解伴随线性系统
 \[
   K^T \lambda = C^T(C U - d),
 \]
@@ -73,18 +73,18 @@
 \begin{enumerate}
   \item \textbf{直接消元校验}：由 $K U = B m$ 即 $2U_1 + U_2 = 0,\ U_2 = m$，解得 $U_2 = m,\ U_1 = -m/2$。目标函数化为 $\widehat{J}(m) = \frac{1}{2}(U_1 - 1)^2 = \frac{1}{2}(-m/2 - 1)^2$，直接求导得 $\widehat{J}'(m) = -\frac{1}{2}(-m/2 - 1) = \frac{m}{4} + \frac{1}{2}$。在 $m=2$ 处精确梯度为 $\widehat{J}'(2) = \mathbf{1}$。
   \item \textbf{正确伴随计算}：在 $m=2$ 处 $U=(-1,2)^T$，观测残差 $C U - d = -1 - 1 = -2$，故右端项 $C^T(C U - d) = (-2, 0)^T$。求解转置方程 $K^T \lambda = \begin{pmatrix}2 & 0\\ 1 & 1\end{pmatrix}\begin{pmatrix}\lambda_1\\ \lambda_2\end{pmatrix} = \begin{pmatrix}-2\\ 0\end{pmatrix}$，得 $\lambda_1 = -1$、$\lambda_2 = -\lambda_1 = 1$。最终梯度为 $B^T \lambda = \lambda_2 = \mathbf{1}$，与直接消元完全一致。
-  \item \textbf{误用 $K$ 替代 $K^T$ 的后果}：若错解 $K \tilde{\lambda} = (-2,0)^T$，则第二行直接给出 $\tilde{\lambda}_2 = 0$，于是算出错误梯度 $B^T\tilde{\lambda} = \mathbf{0} \neq 1$！其物理含义是：参数 $m$ 通过第二分量 $U_2$ 经上三角耦合项 $K_{12}=1$ 向上传导至观测分量 $U_1$，漏掉转置彻底切断了这一反向信息流。
+  \item \textbf{误用 $K$ 替代 $K^T$ 的后果}：若错解 $K \tilde{\lambda} = (-2,0)^T$，则第二行直接给出 $\tilde{\lambda}_2 = 0$，于是算出错误梯度 $B^T\tilde{\lambda} = \mathbf{0} \neq 1$。其物理含义是：参数 $m$ 通过第二分量 $U_2$ 经上三角耦合项 $K_{12}=1$ 向上传导至观测分量 $U_1$，漏掉转置切断了这一反向信息流。
 \end{enumerate}
 \end{solution}
 
 \begin{solution}[\ref{ex:ch9-5}]
-令误差 $e := u - u_h \in H_0^1(0,1)$，构造一维对偶问题 $-z'' = e$（$z(0)=z(1)=0$）。其弱形式为 $(z', v')_{L^2} = (e, v)_{L^2}$（$\forall v\in H_0^1(0,1)$）。取 $v = e$ 并记 $I_h z \in V_h$ 为 $z$ 的分段线性节点插值。由 Galerkin 正交性 $(e', (I_h z)')_{L^2} = 0$（注意一维 Poisson 弱形式对称）：
+令误差 $e \coloneqq u - u_h \in H_0^1(0,1)$，构造一维对偶问题 $-z'' = e$（$z(0)=z(1)=0$）。其弱形式为 $(z', v')_{L^2} = (e, v)_{L^2}$（$\forall v\in H_0^1(0,1)$）。取 $v = e$ 并记 $I_h z \in V_h$ 为 $z$ 的分段线性节点插值。由 Galerkin 正交性 $(e', (I_h z)')_{L^2} = 0$（注意一维 Poisson 弱形式对称）：
 \begin{align*}
   \|e\|_{L^2(0,1)}^2
   &= (e', z')_{L^2} = (e', z' - (I_h z)')_{L^2} \\
   &= \int_0^1 f(z - I_h z)\,\dd x - \sum_{i=1}^{N} \int_{x_{i-1}}^{x_i} u_h' (z - I_h z)'\,\dd x.
 \end{align*}
-关键观察在于第二项：在每个单元 $(x_{i-1}, x_i)$ 上，P1 有限元解的导数 $u_h'$ 是\textbf{常数}，而节点插值残差 $z - I_h z$ 在两个端点 $x_{i-1}, x_i$ 处\textbf{精确为零}！因此逐单元积分直接归零：
+关键观察在于第二项：在每个单元 $(x_{i-1}, x_i)$ 上，P1 有限元解的导数 $u_h'$ 是\textbf{常数}，而节点插值残差 $z - I_h z$ 在两个端点 $x_{i-1}, x_i$ 处\textbf{精确为零}。因此逐单元积分直接归零：
 \[
   \int_{x_{i-1}}^{x_i} u_h' (z - I_h z)'\,\dd x
   = u_h'|_{(x_{i-1}, x_i)}\,\bigl[(z - I_h z)(x_i) - (z - I_h z)(x_{i-1})\bigr] = 0.
@@ -174,5 +174,5 @@ Singular Poisson u=x^(3/4)-x energy rates:
 p=1 n=256 err=8.9031e-02 rate=0.250
 p=6 n=256 err=3.0983e-03 rate=0.996
 \end{verbatim}
-结果清晰呈现了两类核心现象：(a) 当 $N=10$（$\mathrm{Pe}_h=5.00>1$）时，标准 Galerkin 出现剧烈非物理负值下冲（最小值达 $-0.70$，节点最大误差 $0.696$）；当加密至 $N=100$ 使 $\mathrm{Pe}_h=0.50<1$ 后振荡完全消失且二阶收敛优势显现（误差降至 $3.45\times 10^{-2}$）；而人工扩散稳定化在一切网格上严格保极值 $[0,1]$，代价是一阶过度耗散使细网格误差仍为 $O(h)$（$N=100$ 时为 $1.32\times 10^{-1}$）；(b) 面对端点奇性解，等距网格（$p=1$）收敛阶锁定在 $0.250$（$n=256$ 时误差高达 $8.90\times 10^{-2}$），而分级自适应网格（$p=6$）以完全相同的自由度数将收敛阶恢复至最优一阶 $0.996$，误差骤降逾 $28$ 倍至 $3.10\times 10^{-3}$。
+结果清晰呈现了两类核心现象：(a) 当 $N=10$（$\mathrm{Pe}_h=5.00>1$）时，标准 Galerkin 出现剧烈非物理负值下冲（最小值达 $-0.70$，节点最大误差 $0.696$）；当加密至 $N=100$ 使 $\mathrm{Pe}_h=0.50<1$ 后振荡完全消失且二阶收敛优势显现（误差降至 $3.45\times 10^{-2}$）；而人工扩散稳定化在一切网格上严格保极值 $[0,1]$，代价是一阶过度耗散使细网格误差仍为 $O(h)$（$N=100$ 时为 $1.32\times 10^{-1}$）；(b) 面对端点奇性解，等距网格（$p=1$）收敛阶受限于 $0.250$（$n=256$ 时误差高达 $8.90\times 10^{-2}$），而分级自适应网格（$p=6$）以完全相同的自由度数将收敛阶恢复至最优一阶 $0.996$，误差降低逾 $28$ 倍至 $3.10\times 10^{-3}$。
 \end{solution}

@@ -1,6 +1,6 @@
 # 附录 A 范畴论核心术语中英对照与“数学–代码”速查词典
 
-本附录按全书五编结构整理了范畴论最核心的术语与记号，并一一给出其在函数式编程（Haskell / TypeScript / Rust / Lean）与类型论中的精确镜像，便于你在阅读文献、推导交换图或设计软件抽象时随时查阅。
+本附录按全书五编结构整理了范畴论最核心的术语与记号，并一一给出其在函数式编程（Haskell / TypeScript / Rust / Lean）与类型论中的精确镜像，便于读者在阅读文献、推导交换图或设计软件抽象时随时查阅。
 
 ## A.1 第一编：范畴基础、泛性质与函子
 
@@ -14,7 +14,7 @@
 | --- | --- | --- | --- |
 | 范畴 | Category | 对象类 $\operatorname{Ob}(\mathcal{C})$、态射集 $\mathcal{C}(A,B)$、结合复合 $\circ$ 与恒等 $\mathrm{id}_A$ | 类型与纯函数系统（如 $\mathbf{Hask}$、$\mathbf{Type}$）；接口与组合子 |
 | 态射 / 箭头 | Morphism / Arrow | $f : A \to B$，仅通过复合关系刻画，无需假定为集合映射 | 纯函数 f :: a -> b 或 (x: A) => B |
-| 同构 | Isomorphism | 存在双侧逆 $g : B \to A$ 使 $g \circ f = \mathrm{id}_A, f \circ g = \mathrm{id}_B$ | 无损双向编解码器（如 (a,b) 与 (b,a) 互转） |
+| 同构 | Isomorphism | 存在双边逆 $g : B \to A$ 使 $g \circ f = \mathrm{id}_A, f \circ g = \mathrm{id}_B$ | 无损双向编解码器（如 (a,b) 与 (b,a) 互转） |
 | 单态射 / 满态射 | Monomorphism / Epimorphism | 左可消（$fg = fh \Rightarrow g = h$）与右可消（$gf = hf \Rightarrow g = h$） | 单射/子类型嵌入与满射/商映射的纯箭头推广 |
 | 反范畴与对偶 | Opposite Category and Duality | $\mathcal{C}^{\mathrm{op}}$ 反转所有态射方向；一切命题与证明皆有对偶版本 | 逆变位置（函数输入参数）与协变位置（返回值）的互换 |
 | 始对象 / 终对象 | Initial / Terminal Object | $0$ 到任意对象有唯一态射；任意对象到 $1$ 有唯一态射 | 空类型 Void / never（absurd）与单元类型 () / void |
@@ -38,7 +38,7 @@
 | 中文术语 | English Term | 数学记号与定义核心 | 编程 / 类型论镜像 |
 | --- | --- | --- | --- |
 | 可表函子 | Representable Functor | 自然同构于 $\mathcal{C}(A, -)$ 或 $\mathcal{C}(-, A)$ 的集合值函子 | 可索引/可查表容器 Representable（tabulate / index） |
-| 米田嵌入 | Yoneda Embedding | $\mathbf{y} : \mathcal{C} \hookrightarrow [\mathcal{C}^{\mathrm{op}}, \mathbf{Set}],\; A \mapsto \mathcal{C}(-, A)$，满忠实 | 将具体对象嵌入其“一切外部观测视角”的连续延拓 |
+| 米田嵌入 | Yoneda Embedding | $\mathbf{y} : \mathcal{C} \hookrightarrow [\mathcal{C}^{\mathrm{op}}, \mathbf{Set}],\; A \mapsto \mathcal{C}(-, A)$，全忠实 | 将具体对象嵌入其“一切外部观测视角”的连续延拓 |
 | 米田引理 | Yoneda Lemma | $\operatorname{Nat}(\mathcal{C}(A,-), F) \cong FA$，双向自然同构 | CPS 变换 (forall b. (a -> b) -> f b) 与 f a 同构；融合优化 |
 | 预层 | Presheaf | 逆变函子 $P : \mathcal{C}^{\mathrm{op}} \to \mathbf{Set}$ | 按模式 $\mathcal{C}$ 组织的关系数据库实例或随上下文变化的数据 |
 | 锥 / 余锥 | Cone / Cocone | 从顶点到图 $D : \mathcal{J} \to \mathcal{C}$ 的自然变换 $\Delta X \Rightarrow D$（及对偶） | 一致投影族（聚合读取）与一致注入族（多分支汇聚） |
@@ -119,8 +119,8 @@
 | 过滤余极限与局部可表示 | Filtered Colimit and LPA Category | $\mathbf{Set}$ 中过滤余极限与有限极限交换；小致密可表示生成元集 | 无限数据的有限逼近与伴随函子存在性的现代判据 |
 | Beck 分配律 | Beck Distributive Law | $\lambda : ST \Rightarrow TS$ 使复合 $TS$ 成单子（提升至 $\mathcal{C}^S$） | 单子安全复合准则与 `Traversable` 可遍历容器本质 |
 | 自由单子与代数效应 | Free Monad and Algebraic Effects | $F^*(A)=\mu X.(A+FX)$；效应处理器即 Eilenberg–Moore 代数 | 模块化可组合副作用解释器（Koka / OCaml 5 / Haskell） |
-| 超图范畴与 Frobenius 蜘蛛 | Hypergraph Category and Frobenius | 特殊交换 Frobenius 幺半群；其单对象自由 PROP 等价于 $\mathbf{Cospan}(\mathbf{FinSet})$ | 开放电路/信号流图/并发网络的乐高式无向拼接 |
-| Tambara 模与光学组件 | Tambara Module and Profunctor Optics | $\int^M \mathcal{C}(S,M\bullet A)\times\mathcal{D}(M\bullet B,T) \cong \forall P\in\mathbf{Tamb}.\,P(A,B)\to P(S,T)$ | 无缝可复合的 `Lens` / `Prism` / `Traversal` 统一框架 |
+| 超图范畴与 Frobenius 蜘蛛 | Hypergraph Category and Frobenius | 特殊交换 Frobenius 幺半群；其单对象自由 PROP 等价于 $\mathbf{Cospan}(\mathbf{FinSet})$ | 开放电路/信号流图/并发网络的模块化无向拼接 |
+| Tambara 模与光学组件 | Tambara Module and Profunctor Optics | $\int^M \mathcal{C}(S,M\bullet A)\times\mathcal{D}(M\bullet B,T) \cong \forall P\in\mathbf{Tamb}.\,P(A,B)\to P(S,T)$ | 可复合的 `Lens` / `Prism` / `Traversal` 统一框架 |
 | 多项式函子 $\mathbf{Poly}$ | Polynomial Functor | $p(y)=\sum_{i\in p(1)} y^{p[i]}$；态射即依值透镜，余幺半群即小范畴 | 依值状态机（Moore/Mealy）、容器与动态接口协议 |
 | Grothendieck 纤维化与构造 | Grothendieck Fibration and Construction | 笛卡尔提升；2-等价 $\mathbf{Fib}(\mathcal{B}) \simeq \mathbf{PsFun}(\mathcal{B}^{\mathrm{op}},\mathbf{Cat})$ | 索引类型族、GADT 与随上下文变化的结构语义 |
 | 超教义与 Beck–Chevalley | Hyperdoctrine and Beck–Chevalley | 纤维化 Heyting 伴随 $\exists_f \dashv f^* \dashv \forall_f$ 与拉回换序 | 一阶谓词逻辑量词语义与 Lawvere 等词 $\exists_\Delta(\top)$ |
@@ -129,6 +129,6 @@
 | 导出范畴与三角范畴 | Derived and Triangulated Category | $D(\mathcal{A})=K(\mathcal{A})[\mathrm{Qis}^{-1}]$；映射锥与特异三角形 | 导出函子即 Kan 扩张；长正合列的统一载体 |
 | 模型范畴与同伦极限 | Model Category and Homotopy Limit | 两套互锁弱分解系统；$\operatorname{Ho}(\mathcal{M})\simeq \mathcal{M}_{cf}/\!\sim$ | 经（余）纤维替换保持弱等价不变的同伦拉回/推出 |
 | 2-范畴与双范畴 | 2-Category and Bicategory | $\mathbf{Cat}$-丰富（中四互换律、配偶演算）与弱 2-范畴 | 形式范畴论与等价不变性（避开“恶”性质） |
-| 二重范畴与虚拟装备 | Double Category and Virtual Equipment | 紧（竖直）与松（水平）双方向态射及伴侣/共轭 2-方框 | $\mathbb{S}\mathbf{pan}$/$\mathbb{C}\mathbf{ospan}$/$\mathbb{P}\mathbf{rof}$/$\mathbb{R}\mathbf{ing}$ 与高阶形式范畴论家园 |
-| 拟范畴与稳定 $\infty$-范畴 | Quasi-Category and Stable $\infty$-Category | 内号角 $\Lambda^k[n]\to A$ 可填补；拉回=推出修复映射锥函子性 | 模型无关 $\infty$-宇宙与现代同伦代数的最高综合 |
-| 同伦类型论与单价公理 | HoTT and Univalence Axiom | 类型即 $\infty$-群胚，路径归纳 $J$，$(A \simeq B) \simeq (A = B)$ | 等价结构自动等同的新一代构造性数学基础 |
+| 二重范畴与虚拟装备 | Double Category and Virtual Equipment | 紧（竖直）与松（水平）双方向态射及伴侣/共轭 2-方框 | $\mathbb{S}\mathbf{pan}$/$\mathbb{C}\mathbf{ospan}$/$\mathbb{P}\mathbf{rof}$/$\mathbb{R}\mathbf{ing}$ 与高阶形式范畴论的统一框架 |
+| 拟范畴与稳定 $\infty$-范畴 | Quasi-Category and Stable $\infty$-Category | 内号角 $\Lambda^k[n]\to A$ 可填补；拉回=推出修复映射锥函子性 | 模型无关 $\infty$-宇宙与现代同伦代数的统一框架 |
+| 同伦类型论与单价公理 | HoTT and Univalence Axiom | 类型即 $\infty$-群胚，路径归纳 $J$，$(A \simeq B) \simeq (A = B)$ | 等价结构自动等同的构造性数学基础 |

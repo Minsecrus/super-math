@@ -1,7 +1,7 @@
 # 第 2 章 稠密矩阵分解与非线性方程组求解
 
 > [!TIP] 从三角消元到正交投影，再到非线性的局部线性化
-> 将两条近乎共线的观测列放入设计矩阵 $A\in{\mathbb{R}}^{m\times n}$，若直接构造正规方程 $A^T A x = A^T b$，矩阵条件数会从 $\kappa_2(A)$ 骤然平方为 $\kappa_2(A)^2$：双精度下只要 $\kappa_2(A)\gtrsim 10^8$，较弱方向在计算 $A^T A$ 的瞬间便被舍入噪声彻底淹没。相反，采用正交变换（Householder 反射、Givens 旋转或 SVD）直接作用于 $A$ 本身，既保持欧氏长度与内积不变，又避免对条件数平方。
+> 将两条近乎共线的观测列放入设计矩阵 $A\in{\mathbb{R}}^{m\times n}$，若直接构造正规方程 $A^T A x = A^T b$，矩阵条件数会从 $\kappa_2(A)$ 骤然平方为 $\kappa_2(A)^2$：双精度下只要 $\kappa_2(A)\gtrsim 10^8$，较弱方向在构造 $A^T A$ 时即会被舍入噪声淹没。相反，采用正交变换（Householder 反射、Givens 旋转或 SVD）直接作用于 $A$ 本身，既保持欧氏长度与内积不变，又避免对条件数平方。
 >
 > 矩阵分解的本质是把一般线性算子化归为三角阵、对角阵或拟上三角阵，而现代非线性求解器则是把非线性映射 $F(x)=0$ 或残差向量 $r(x)$ 在每一步局部线性化，交由稠密矩阵分解器求解核心子问题。本章按三条主线展开：
 >
@@ -17,10 +17,10 @@
 > 设 $A\in{\mathbb{R}}^{n\times n}$ 非奇异。高斯消元第 $k$ 步（$k=1,\dots,n-1$）在当前列未消元子列 $a^{(k)}_{k:n,k}$ 中选取绝对值最大的元素作为主元，通过行交换将其置入 $(k,k)$ 位置，此策略称为**部分选主元**（partial pivoting）。随后以**消元乘子**
 >
 > $$
-> \ell_{ik} := \frac{a^{(k)}_{ik}}{a^{(k)}_{kk}}, \qquad i = k+1,\dots,n,
+> \ell_{ik} \coloneqq \frac{a^{(k)}_{ik}}{a^{(k)}_{kk}}, \qquad i = k+1,\dots,n,
 > $$
 >
-> 消去第 $k$ 列主元以下分量，自动保证 $|\ell_{ik}|\le 1$。经 $n-1$ 步后得到分解 $P A = L U$，其中 $P$ 为置换矩阵，$L$ 为单位下三角矩阵（$|L_{ij}|\le 1$），$U$ 为上三角矩阵。定义**元素增长因子** $\rho_n := \frac{\max_{i,j,k}|a^{(k)}_{ij}|}{\max_{i,j}|A_{ij}|}$。
+> 消去第 $k$ 列主元以下分量，自动保证 $|\ell_{ik}|\le 1$。经 $n-1$ 步后得到分解 $P A = L U$，其中 $P$ 为置换矩阵，$L$ 为单位下三角矩阵（$|L_{ij}|\le 1$），$U$ 为上三角矩阵。定义**元素增长因子** $\rho_n \coloneqq \frac{\max_{i,j,k}|a^{(k)}_{ij}|}{\max_{i,j}|A_{ij}|}$。
 
 部分选主元 LU 分解的算术代价约为 $\frac{2}{3}n^3$ 次浮点运算，回代仅需 $2n^2$ 次，因此面对 $m$ 个不同右端项时只需一次分解即可摊销成本。按第 1 章的 $\gamma_k$ 误差框架，计算因子满足 $\widehat{L}\widehat{U} = PA + \Delta A$ 且 $\|\Delta A\|_\infty \le O(n^2 \rho_n u)\|A\|_\infty$。尽管极端构造矩阵可使 $\rho_n = 2^{n-1}$，但在实际问题中部分选主元几乎总维持 $\rho_n = O(n^{1/2})$，使 LU 兼具速度与事实上的后向稳定性。
 
@@ -42,10 +42,10 @@ $$
 A = \begin{pmatrix} \ell_{11} & 0 \\ w & I_{n-1} \end{pmatrix}
       \begin{pmatrix} 1 & 0 \\ 0 & S \end{pmatrix}
       \begin{pmatrix} \ell_{11} & w^T \\ 0 & I_{n-1} \end{pmatrix},
-  \qquad S := C - \frac{v v^T}{\alpha}. \tag{2.1}
+  \qquad S \coloneqq C - \frac{v v^T}{\alpha}. \tag{2.1}
 $$
 
-下证 Schur 补 $S$ 对称正定。显然 $S^T=S$。对任意非零 $y\in{\mathbb{R}}^{n-1}$，构造 $z := (-v^T y / \alpha,\, y^T)^T \in {\mathbb{R}}^n\setminus\{0\}$，代入二次型得
+下证 Schur 补 $S$ 对称正定。显然 $S^T=S$。对任意非零 $y\in{\mathbb{R}}^{n-1}$，构造 $z \coloneqq (-v^T y / \alpha,\, y^T)^T \in {\mathbb{R}}^n\setminus\{0\}$，代入二次型得
 
 $$
 y^T S y
@@ -54,23 +54,23 @@ y^T S y
   = z^T A z > 0.
 $$
 
-于是 $S$ 为 $n-1$ 阶对称正定矩阵，由归纳假设存在对角元全正的下三角阵 $L_2$ 使 $S = L_2 L_2^T$。代入 (2.1) 并令 $L := \begin{pmatrix} \ell_{11} & 0 \\ w & L_2 \end{pmatrix}$，即得 $A = L L^T$ 且 $L$ 下三角、对角元全正。
+于是 $S$ 为 $n-1$ 阶对称正定矩阵，由归纳假设存在对角元全正的下三角阵 $L_2$ 使 $S = L_2 L_2^T$。代入 (2.1) 并令 $L \coloneqq \begin{pmatrix} \ell_{11} & 0 \\ w & L_2 \end{pmatrix}$，即得 $A = L L^T$ 且 $L$ 下三角、对角元全正。
 
-再证唯一性。设 $A = L_1 L_1^T = L_2 L_2^T$，其中 $L_1,L_2$ 均下三角且对角元全正，因而均可逆。改写为 $L_1^{-1} L_2 = L_1^T L_2^{-T}$。左端是两个下三角矩阵之积，仍为下三角矩阵；右端是两个上三角矩阵之积，仍为上三角矩阵。故 $D := L_1^{-1} L_2$ 必为对角矩阵，且其对角元 $d_i = (L_2)_{ii}/(L_1)_{ii} > 0$。另一方面 $D^T = (L_1^T L_2^{-T})^T = L_2^{-1} L_1 = D^{-1}$，即 $d_i^2 = 1$。结合 $d_i > 0$ 得 $D = I_n$，从而 $L_1 = L_2$。 $\blacksquare$
+再证唯一性。设 $A = L_1 L_1^T = L_2 L_2^T$，其中 $L_1,L_2$ 均下三角且对角元全正，因而均可逆。改写为 $L_1^{-1} L_2 = L_1^T L_2^{-T}$。左端是两个下三角矩阵之积，仍为下三角矩阵；右端是两个上三角矩阵之积，仍为上三角矩阵。故 $D \coloneqq L_1^{-1} L_2$ 必为对角矩阵，且其对角元 $d_i = (L_2)_{ii}/(L_1)_{ii} > 0$。另一方面 $D^T = (L_1^T L_2^{-T})^T = L_2^{-1} L_1 = D^{-1}$，即 $d_i^2 = 1$。结合 $d_i > 0$ 得 $D = I_n$，从而 $L_1 = L_2$。 $\blacksquare$
 
 对于超定线性最小二乘问题 $\min_{x\in{\mathbb{R}}^n}\|Ax-b\|_2$（$A\in{\mathbb{R}}^{m\times n},\ m\ge n$）及特征值约化，核心数值积木是两类初等正交变换。
 
 > [!NOTE] 定义 2.3（Householder 反射与 Givens 旋转）
-> 1. 给定非零向量 $v\in{\mathbb{R}}^m$，**Householder 反射矩阵**定义为 $H(v) := I_m - \frac{2}{v^T v} v v^T$。欲将非零向量 $x\in{\mathbb{R}}^m$ 反射至首坐标轴 $\pm\|x\|_2 e_1$，选取反射向量
+> 1. 给定非零向量 $v\in{\mathbb{R}}^m$，**Householder 反射矩阵**定义为 $H(v) \coloneqq I_m - \frac{2}{v^T v} v v^T$。欲将非零向量 $x\in{\mathbb{R}}^m$ 反射至首坐标轴 $\pm\|x\|_2 e_1$，选取反射向量
 >
 > $$
-> v := x + \operatorname{sign}(x_1)\|x\|_2 e_1,
+> v \coloneqq x + \operatorname{sign}(x_1)\|x\|_2 e_1,
 >     \qquad
->     \operatorname{sign}(x_1) := \begin{cases} 1, & x_1\ge 0, \\ -1, & x_1<0, \end{cases} \tag{2.2}
+>     \operatorname{sign}(x_1) \coloneqq \begin{cases} 1, & x_1\ge 0, \\ -1, & x_1<0, \end{cases} \tag{2.2}
 > $$
 >
 >   以避免首分量计算 $x_1 - \|x\|_2$ 时的灾难性相消。
-> 2. 给定下标 $1\le i<j\le m$ 与满足 $c^2+s^2=1$ 的实数 $(c,s)$，**Givens 旋转矩阵** $G(i,j,c,s)\in{\mathbb{R}}^{m\times m}$ 在 $(i,i),(j,j)$ 位置为 $c$，$(i,j)$ 为 $s$，$(j,i)$ 为 $-s$，其余与 $I_m$ 相同。左乘 $G(i,j,c,s)$ 仅改动第 $i,j$ 两行，取 $r=\sqrt{a^2+b^2},\ c=a/r,\ s=b/r$ 可将二维子向量 $(a,b)^T$ 精准旋转为 $(r,0)^T$，极其适合稀疏、带状或 Hessenberg 矩阵的局部消零与逐行更新。
+> 2. 给定下标 $1\le i<j\le m$ 与满足 $c^2+s^2=1$ 的实数 $(c,s)$，**Givens 旋转矩阵** $G(i,j,c,s)\in{\mathbb{R}}^{m\times m}$ 在 $(i,i),(j,j)$ 位置为 $c$，$(i,j)$ 为 $s$，$(j,i)$ 为 $-s$，其余与 $I_m$ 相同。左乘 $G(i,j,c,s)$ 仅改动第 $i,j$ 两行，取 $r=\sqrt{a^2+b^2},\ c=a/r,\ s=b/r$ 可将二维子向量 $(a,b)^T$ 旋转为 $(r,0)^T$，适合稀疏、带状或 Hessenberg 矩阵的局部消零与逐行更新。
 
 > [!IMPORTANT] 命题 2.4（Householder 反射正交性与 QR 分解）
 > 设 $v\neq 0$ 为式 (2.2) 定义的 Householder 向量。则：
@@ -79,7 +79,7 @@ $$
 > 2. 对任意 $A\in{\mathbb{R}}^{m\times n}$（$m\ge n$），依次左乘 $n$ 个作用在递增尾子空间上的 Householder 反射 $H_n\cdots H_1$，可在 $2mn^2 - \frac{2}{3}n^3$ 次浮点运算内得到**完全 QR 分解** $A = QR$ 与**精简 QR 分解** $A = Q_1 R_1$，其中 $Q = H_1\cdots H_n\in{\mathbb{R}}^{m\times m}$ 正交，$Q_1\in{\mathbb{R}}^{m\times n}$ 满足 $Q_1^T Q_1 = I_n$，$R_1\in{\mathbb{R}}^{n\times n}$ 上三角。
 > 3. 与第 1 章陷阱中的 Gram–Schmidt 不同，Householder QR 在浮点下无条件保持机器精度正交性 $\|\widehat{Q}^T\widehat{Q}-I\|_2 = O(mn u)$，且严格后向稳定。
 
-**证明.** (1) 令 $P := \frac{vv^T}{v^T v}$，易见 $P^T=P$ 且 $P^2 = P$。故 $H^T = I-2P^T = H$，且 $H^T H = H^2 = (I-2P)^2 = I - 4P + 4P^2 = I$。由于 $Hv = -v$ 且对所有 $u\perp v$ 有 $Hu = u$，特征值为一个 $-1$ 与 $m-1$ 个 $1$，从而 $\det H = -1$。记 $\alpha := -\operatorname{sign}(x_1)\|x\|_2$，则 $v = x - \alpha e_1$，计算内积得
+**证明.** (1) 令 $P \coloneqq \frac{vv^T}{v^T v}$，易见 $P^T=P$ 且 $P^2 = P$。故 $H^T = I-2P^T = H$，且 $H^T H = H^2 = (I-2P)^2 = I - 4P + 4P^2 = I$。由于 $Hv = -v$ 且对所有 $u\perp v$ 有 $Hu = u$，特征值为一个 $-1$ 与 $m-1$ 个 $1$，从而 $\det H = -1$。记 $\alpha \coloneqq -\operatorname{sign}(x_1)\|x\|_2$，则 $v = x - \alpha e_1$，计算内积得
 
 $$
 v^T v = \|x\|_2^2 - 2\alpha x_1 + \alpha^2 = 2\alpha^2 - 2\alpha x_1 = 2(\|x\|_2^2 - \alpha x_1) = 2 v^T x.
@@ -91,10 +91,10 @@ $$
 
 (3) 单步反射 $\operatorname{fl}(H_k B)$ 的正交性仅取决于局部向量归一化与一次秩一更新，与矩阵整体条件数 $\kappa_2(A)$ 无关；多个近似正交矩阵乘积的误差线性累加为 $O(mn u)$，不发生 Gram–Schmidt 的失正交放大。 $\blacksquare$
 
-有了 Householder QR，我们可以严格比较正交投影法与正规方程在最小二乘问题中的精度天壤之别。
+有了 Householder QR，我们可以严格比较正交投影法与正规方程在最小二乘问题中的精度差异。
 
 > [!IMPORTANT] 定理 2.5（最小二乘解的 QR 求解、一阶灵敏度与正规方程 $\kappa_2(A)^2$ 退化）
-> 设 $A\in{\mathbb{R}}^{m\times n}$（$m\ge n$）列满秩，$b\in{\mathbb{R}}^m$。记最优解 $x^* = \operatorname*{arg\,min}_x\|Ax-b\|_2$，最优残差 $r := b - Ax^*$，残差角 $\theta\in[0,\pi/2)$ 满足 $\cos\theta = \frac{\|Ax^*\|_2}{\|b\|_2}$（$b\neq 0$）。则：
+> 设 $A\in{\mathbb{R}}^{m\times n}$（$m\ge n$）列满秩，$b\in{\mathbb{R}}^m$。记最优解 $x^* = \operatorname*{arg\,min}_x\|Ax-b\|_2$，最优残差 $r \coloneqq b - Ax^*$，残差角 $\theta\in[0,\pi/2)$ 满足 $\cos\theta = \frac{\|Ax^*\|_2}{\|b\|_2}$（$b\neq 0$）。则：
 >
 > 1. $x^*$ 唯一满足正规方程 $A^T A x^* = A^T b$；若 $A = Q\begin{pmatrix}R_1\\ 0\end{pmatrix}$ 为完全 QR 分解，令 $Q^T b = \begin{pmatrix}c_1\\ c_2\end{pmatrix}$（$c_1\in{\mathbb{R}}^n$），则 $x^*$ 等价于求解上三角系统 $R_1 x^* = c_1$，且最小残差范数为 $\|r\|_2 = \|c_2\|_2$。
 > 2. 当系数矩阵与右端同时受微小扰动 $(A+\Delta A, b+\Delta b)$ 且相对扰动满足 $\frac{\|\Delta A\|_2}{\|A\|_2}\le\varepsilon$、$\frac{\|\Delta b\|_2}{\|b\|_2}\le\varepsilon$（$\kappa_2(A)\varepsilon \ll 1$）时，扰动解 $\widehat{x}$ 的一阶相对误差界为
@@ -116,7 +116,7 @@ $$
 
 由于 $A$ 列满秩蕴含 $R_1$ 可逆，极小值唯一在 $R_1 x^* = c_1$ 处取得，此时 $\|r\|_2 = \|c_2\|_2$。
 
-(2) 记 $\Delta x := \widehat{x} - x^*$。扰动解满足正规方程 $(A+\Delta A)^T\bigl(b+\Delta b - (A+\Delta A)(x^*+\Delta x)\bigr) = 0$。展开并利用 $A^T r = 0$，忽略 $O(\varepsilon^2)$ 高阶小项得 $A^T A\,\Delta x = A^T(\Delta b - \Delta A\,x^*) + (\Delta A)^T r + O(\varepsilon^2)$。左乘 $(A^T A)^{-1}$ 并记伪逆 $A^+ := (A^T A)^{-1} A^T$，注意到 $\|A^+\|_2 = \sigma_n(A)^{-1}$ 且 $\|(A^T A)^{-1}\|_2 = \sigma_n(A)^{-2}$，故
+(2) 记 $\Delta x \coloneqq \widehat{x} - x^*$。扰动解满足正规方程 $(A+\Delta A)^T\bigl(b+\Delta b - (A+\Delta A)(x^*+\Delta x)\bigr) = 0$。展开并利用 $A^T r = 0$，忽略 $O(\varepsilon^2)$ 高阶小项得 $A^T A\,\Delta x = A^T(\Delta b - \Delta A\,x^*) + (\Delta A)^T r + O(\varepsilon^2)$。左乘 $(A^T A)^{-1}$ 并记伪逆 $A^+ \coloneqq (A^T A)^{-1} A^T$，注意到 $\|A^+\|_2 = \sigma_n(A)^{-1}$ 且 $\|(A^T A)^{-1}\|_2 = \sigma_n(A)^{-2}$，故
 
 $$
 \Delta x = A^+(\Delta b - \Delta A\,x^*) + (A^T A)^{-1}(\Delta A)^T r + O(\varepsilon^2).
@@ -140,12 +140,12 @@ $$
 
 (3) 显式计算 Gram 矩阵 $G = \operatorname{fl}(A^T A)$ 引入扰动 $\|\Delta G\|_2 = O(u\|A\|_2^2)$。对扰动正规方程 $(A^T A + \Delta G)\widehat{x} = A^T b$ 应用第 1 章习题 1.5 的线性系统扰动界，误差因子为 $\kappa_2(A^T A)\frac{\|\Delta G\|_2}{\|A^T A\|_2} = O(\kappa_2(A)^2 u)$，与残差 $r$ 是否为零完全无关。 $\blacksquare$
 
-#### 例 2.6（直线拟合斜率灵敏度与 Läuchli 矩阵的正规方程崩溃）
+#### 例 2.6（直线拟合斜率灵敏度与 Läuchli 矩阵的正规方程退化）
 
 考虑两个刻画尺度退化的基准实例：
 
 1. **两点直线斜率的条件数**：在极近自变量 $x_1 = 1,\ x_2 = 1+\varepsilon$（$\varepsilon=10^{-4}$）处观测到 $y_1 = 2,\ y_2 = 2+\varepsilon$，拟合直线 $y = a + bx$，精确截距与斜率均为 $a=1,\ b=1$。若 $y_2$ 仅受 $\eta = 10^{-6}$ 的微小扰动，斜率估计立刻变为 $1 + \eta/\varepsilon = 1.01$（相对误差 $1\%$，放大 $10^4$ 倍）。作变量中心化与归一化 $s = \frac{x - (1+\varepsilon/2)}{\varepsilon/2}\in\{-1,1\}$ 后，设计矩阵两列正交等长，线性系统条件数降为 $1$；但由归一化斜率恢复原斜率仍需除以 $\varepsilon/2$。这表明恰当的坐标变换能消除算法内部的数值放大，却无法凭空创造观测采样本身缺乏的信息。
-2. **Läuchli 矩阵的正规方程退化**：设 $A = \begin{pmatrix} \mathbf{1}_n^T \\ \varepsilon I_n \end{pmatrix}\in{\mathbb{R}}^{(n+1)\times n}$，其中 $\varepsilon = 10^{-8}$。其最大奇异值为 $\sqrt{n+\varepsilon^2}\approx\sqrt{n}$，其余 $n-1$ 个奇异值均为 $\varepsilon$，故 $\kappa_2(A)\approx\sqrt{n}/\varepsilon\sim 10^8$，双精度下 QR 分解仍可保留约 $8$ 位有效数字。但 $A^T A = \mathbf{1}_n\mathbf{1}_n^T + \varepsilon^2 I_n$；在双精度下 $\varepsilon^2 = 10^{-16} < u = 2^{-53}\approx 1.11\times 10^{-16}$，于是 $\operatorname{fl}(1 + \varepsilon^2) = 1$！计算出的 $\operatorname{fl}(A^T A) = \mathbf{1}_n\mathbf{1}_n^T$ 彻底坍缩为秩 $1$ 奇异矩阵，Cholesky 因子分解立即因非正定而中断。
+2. **Läuchli 矩阵的正规方程退化**：设 $A = \begin{pmatrix} \mathbf{1}_n^T \\ \varepsilon I_n \end{pmatrix}\in{\mathbb{R}}^{(n+1)\times n}$，其中 $\varepsilon = 10^{-8}$。其最大奇异值为 $\sqrt{n+\varepsilon^2}\approx\sqrt{n}$，其余 $n-1$ 个奇异值均为 $\varepsilon$，故 $\kappa_2(A)\approx\sqrt{n}/\varepsilon\sim 10^8$，双精度下 QR 分解仍可保留约 $8$ 位有效数字。但 $A^T A = \mathbf{1}_n\mathbf{1}_n^T + \varepsilon^2 I_n$；在双精度下 $\varepsilon^2 = 10^{-16} < u = 2^{-53}\approx 1.11\times 10^{-16}$，于是 $\operatorname{fl}(1 + \varepsilon^2) = 1$。计算出的 $\operatorname{fl}(A^T A) = \mathbf{1}_n\mathbf{1}_n^T$ 退化为秩 $1$ 奇异矩阵，Cholesky 因子分解因非正定而中断。
 
 表 2.1 汇总了稠密矩阵核心分解的计算复杂度、数值稳定性与适用边界。
 
@@ -168,7 +168,7 @@ $$
 相比依赖方阵与相似不变性的特征值分解，奇异值分解适用于任意长宽的实或复矩阵，直接刻画矩阵在欧氏几何下的主轴拉伸与低秩结构（有限维矩阵 SVD 亦是卷二·第 12 章习题 12.3 中紧算子奇异值分解的特例）。
 
 > [!NOTE] 定义 2.7（奇异值分解、Moore–Penrose 伪逆与数值秩）
-> 设 $A\in{\mathbb{R}}^{m\times n}$，记 $p:=\min(m,n)$。存在正交矩阵 $U=[u_1,\dots,u_m]\in{\mathbb{R}}^{m\times m}$、$V=[v_1,\dots,v_n]\in{\mathbb{R}}^{n\times n}$ 以及对角矩阵 $\Sigma=\operatorname{diag}(\sigma_1,\dots,\sigma_p)\in{\mathbb{R}}^{m\times n}$（满足 $\sigma_1\ge\sigma_2\ge\cdots\ge\sigma_p\ge 0$），使得
+> 设 $A\in{\mathbb{R}}^{m\times n}$，记 $p\coloneqq\min(m,n)$。存在正交矩阵 $U=[u_1,\dots,u_m]\in{\mathbb{R}}^{m\times m}$、$V=[v_1,\dots,v_n]\in{\mathbb{R}}^{n\times n}$ 以及对角矩阵 $\Sigma=\operatorname{diag}(\sigma_1,\dots,\sigma_p)\in{\mathbb{R}}^{m\times n}$（满足 $\sigma_1\ge\sigma_2\ge\cdots\ge\sigma_p\ge 0$），使得
 >
 > $$
 > A = U \Sigma V^T = \sum_{i=1}^{r} \sigma_i u_i v_i^T,
@@ -177,13 +177,13 @@ $$
 > 其中 $r = \operatorname{rank}(A)$ 为正奇异值个数，$\sigma_i$ 称为**奇异值**，$u_i,v_i$ 分别称为左、右奇异向量。由此可得：
 >
 > 1. **范数与条件数**：$\|A\|_2 = \sigma_1$，$\|A\|_F = \bigl(\sum_{i=1}^r \sigma_i^2\bigr)^{1/2}$；列满秩时 $\kappa_2(A) = \sigma_1/\sigma_n$。
-> 2. **Moore–Penrose 伪逆**：$A^+ := \sum_{i=1}^r \sigma_i^{-1} v_i u_i^T$，对任意 $b\in{\mathbb{R}}^m$ 给出最小范数最小二乘解 $x^+ = A^+ b$。
-> 3. **数值 $\tau$-秩**：给定容差 $\tau>0$，定义 $\operatorname{rank}_\tau(A) := \#\{i : \sigma_i > \tau\} = \min\{\operatorname{rank}(B) : \|A-B\|_2 \le \tau\}$。
+> 2. **Moore–Penrose 伪逆**：$A^+ \coloneqq \sum_{i=1}^r \sigma_i^{-1} v_i u_i^T$，对任意 $b\in{\mathbb{R}}^m$ 给出最小范数最小二乘解 $x^+ = A^+ b$。
+> 3. **数值 $\tau$-秩**：给定容差 $\tau>0$，定义 $\operatorname{rank}_\tau(A) \coloneqq \#\{i : \sigma_i > \tau\} = \min\{\operatorname{rank}(B) : \|A-B\|_2 \le \tau\}$。
 
-奇异值截断之所以统治数据压缩、降维与第 4 章的随机数值线性代数，归功于下面的双范数最优性定理。
+奇异值截断广泛应用于数据压缩、降维与第 4 章的随机数值线性代数，其理论基础是下面的双范数最优性定理。
 
 > [!IMPORTANT] 定理 2.8（Eckart–Young–Mirsky 最佳低秩逼近定理）
-> 设 $A = \sum_{i=1}^r \sigma_i u_i v_i^T \in {\mathbb{R}}^{m\times n}$ 为奇异值分解，$0\le k < r$。定义截断秩 $k$ 矩阵 $A_k := \sum_{i=1}^k \sigma_i u_i v_i^T$。则对所有满足 $\operatorname{rank}(B)\le k$ 的矩阵 $B\in{\mathbb{R}}^{m\times n}$，同时成立谱范数与 Frobenius 范数最优性：
+> 设 $A = \sum_{i=1}^r \sigma_i u_i v_i^T \in {\mathbb{R}}^{m\times n}$ 为奇异值分解，$0\le k < r$。定义截断秩 $k$ 矩阵 $A_k \coloneqq \sum_{i=1}^k \sigma_i u_i v_i^T$。则对所有满足 $\operatorname{rank}(B)\le k$ 的矩阵 $B\in{\mathbb{R}}^{m\times n}$，同时成立谱范数与 Frobenius 范数最优性：
 >
 > $$
 > \begin{align*}
@@ -194,7 +194,7 @@ $$
 
 **证明.** 首先直接由 $A - A_k = \sum_{j=k+1}^r \sigma_j u_j v_j^T$ 得 $\|A - A_k\|_2 = \sigma_{k+1}$ 与 $\|A - A_k\|_F^2 = \sum_{j=k+1}^r \sigma_j^2$。
 
-**谱范数下界 (2.4)**：任取 $\operatorname{rank}(B)\le k$。由秩-零化度定理，$\dim\ker(B) = n - \operatorname{rank}(B) \ge n - k$。记前 $k+1$ 个右奇异向量张成的子空间 $W_{k+1} := \operatorname{span}\{v_1,\dots,v_{k+1}\}$（维数为 $k+1$）。因 $\dim\ker(B) + \dim W_{k+1} \ge (n-k)+(k+1) = n+1 > n$，交空间 $\ker(B)\cap W_{k+1}$ 必含非零向量，取其中单位向量 $x = \sum_{j=1}^{k+1} c_j v_j$（$\sum_{j=1}^{k+1} c_j^2 = 1$）。因为 $Bx = 0$，直接计算得
+**谱范数下界 (2.4)**：任取 $\operatorname{rank}(B)\le k$。由秩-零化度定理，$\dim\ker(B) = n - \operatorname{rank}(B) \ge n - k$。记前 $k+1$ 个右奇异向量张成的子空间 $W_{k+1} \coloneqq \operatorname{span}\{v_1,\dots,v_{k+1}\}$（维数为 $k+1$）。因 $\dim\ker(B) + \dim W_{k+1} \ge (n-k)+(k+1) = n+1 > n$，交空间 $\ker(B)\cap W_{k+1}$ 必含非零向量，取其中单位向量 $x = \sum_{j=1}^{k+1} c_j v_j$（$\sum_{j=1}^{k+1} c_j^2 = 1$）。因为 $Bx = 0$，直接计算得
 
 $$
 \|A - B\|_2^2 \ge \|(A - B)x\|_2^2 = \|Ax\|_2^2
@@ -210,7 +210,7 @@ $$
 \sigma_i(A - B) \ge \sigma_{i+k}(A). \tag{2.6}
 $$
 
-回忆 Courant–Fischer 极小极大原理（卷五·第 6 章）：$\sigma_i(M) = \min_{\dim S = n-i+1}\max_{x\in S,\,\|x\|_2=1}\|Mx\|_2$。对 $M = A-B$，任取维数为 $n-i+1$ 的子空间 $S\subseteq{\mathbb{R}}^n$，考虑交子空间 $S_0 := S\cap \ker(B)$，其维数满足 $\dim S_0 \ge (n-i+1) + (n-k) - n = n - (i+k) + 1$。由于对所有 $x\in S_0$ 皆有 $Bx=0$，再由极小极大原理立得
+回忆 Courant–Fischer 极小极大原理（卷五·第 6 章）：$\sigma_i(M) = \min_{\dim S = n-i+1}\max_{x\in S,\,\|x\|_2=1}\|Mx\|_2$。对 $M = A-B$，任取维数为 $n-i+1$ 的子空间 $S\subseteq{\mathbb{R}}^n$，考虑交子空间 $S_0 \coloneqq S\cap \ker(B)$，其维数满足 $\dim S_0 \ge (n-i+1) + (n-k) - n = n - (i+k) + 1$。由于对所有 $x\in S_0$ 皆有 $Bx=0$，再由极小极大原理立得
 
 $$
 \max_{\substack{x\in S\\ \|x\|_2=1}} \|(A-B)x\|_2
@@ -244,7 +244,7 @@ $$
 特征值算法的后向稳定性能保证算得的特征值是微扰矩阵 $A+E$（$\|E\|_2 = O(u\|A\|_2)$）的精确特征值，但这是否意味着特征值本身准确？下面的定理与伪谱概念给出了本质回答。
 
 > [!IMPORTANT] 命题 2.10（Bauer–Fike 定理与 $\varepsilon$-伪谱等价刻画）
-> 设 $A\in{\mathbb{C}}^{n\times n}$，记其谱为 $\Lambda(A)$，预解算子为 $R(z) := (zI-A)^{-1}$（约定 $z\in\Lambda(A)$ 时 $\|R(z)\|_2 = +\infty$）。
+> 设 $A\in{\mathbb{C}}^{n\times n}$，记其谱为 $\Lambda(A)$，预解算子为 $R(z) \coloneqq (zI-A)^{-1}$（约定 $z\in\Lambda(A)$ 时 $\|R(z)\|_2 = +\infty$）。
 >
 > 1. **Bauer–Fike 扰动界**：若 $A = V\Lambda V^{-1}$ 可对角化，则对任意扰动 $E\in{\mathbb{C}}^{n\times n}$ 及 $A+E$ 的任意特征值 $\tilde\lambda$，必存在 $\lambda\in\Lambda(A)$ 满足
 >
@@ -257,7 +257,7 @@ $$
 >
 > $$
 > \Lambda_\varepsilon(A)
->     := \bigl\{z\in{\mathbb{C}} : \|(zI - A)^{-1}\|_2 \ge \varepsilon^{-1}\bigr\}
+>     \coloneqq \bigl\{z\in{\mathbb{C}} : \|(zI - A)^{-1}\|_2 \ge \varepsilon^{-1}\bigr\}
 >     = \bigcup_{\|E\|_2 \le \varepsilon} \Lambda(A + E).
 > $$
 
@@ -275,7 +275,7 @@ $$
 
 $(\supseteq)$ 设存在 $\|E\|_2\le \varepsilon$ 使 $z\in\Lambda(A+E)$，则存在单位向量 $v$ 满足 $(zI-A)v = Ev$。于是 $v = (zI-A)^{-1}Ev$，取范数得 $1 = \|v\|_2 \le \|(zI-A)^{-1}\|_2 \|E\|_2 \le \|(zI-A)^{-1}\|_2 \varepsilon$，即 $\|(zI-A)^{-1}\|_2 \ge \varepsilon^{-1}$。
 
-$(\subseteq)$ 设 $\|(zI-A)^{-1}\|_2 \ge \varepsilon^{-1}$，等价于最小奇异值 $\sigma_{\min}(zI-A) \le \varepsilon$。取 $zI-A$ 对应 $\sigma_{\min}$ 的单位左、右奇异向量 $u,v$，满足 $(zI-A)v = \sigma_{\min} u$。构造秩一扰动矩阵 $E := \sigma_{\min} u v^*$，则 $\|E\|_2 = \sigma_{\min} \le \varepsilon$，且
+$(\subseteq)$ 设 $\|(zI-A)^{-1}\|_2 \ge \varepsilon^{-1}$，等价于最小奇异值 $\sigma_{\min}(zI-A) \le \varepsilon$。取 $zI-A$ 对应 $\sigma_{\min}$ 的单位左、右奇异向量 $u,v$，满足 $(zI-A)v = \sigma_{\min} u$。构造秩一扰动矩阵 $E \coloneqq \sigma_{\min} u v^*$，则 $\|E\|_2 = \sigma_{\min} \le \varepsilon$，且
 
 $$
 (A + E)v = Av + \sigma_{\min} u (v^* v) = Av + (zI - A)v = z v.
@@ -283,43 +283,43 @@ $$
 
 因 $v\neq 0$，故 $z\in\Lambda(A+E)$，命题证毕。 $\blacksquare$
 
-#### 例 2.11（两个经典病态反例：Wilkinson 多项式与非正规 Jordan 块伪谱炸裂）
+#### 例 2.11（两个经典病态反例：Wilkinson 多项式与非正规 Jordan 块伪谱敏感性）
 
-1. **Wilkinson 多项式的根病态性**：定义 $20$ 次多项式 $w(x) := \prod_{k=1}^{20}(x-k) = x^{20} - 210 x^{19} + \cdots + 20!$，其全部 $20$ 个根良分离地分布于 $1,2,\dots,20$。若仅将 $x^{19}$ 的系数 $-210$ 施加相对量级约 $10^{-9}$ 的极微扰动 $\delta a_{19} = -2^{-23}\approx -1.19\times 10^{-7}$，由隐函数微分可知单根 $r_j=j$ 的一阶移动为
+1. **Wilkinson 多项式的根病态性**：定义 $20$ 次多项式 $w(x) \coloneqq \prod_{k=1}^{20}(x-k) = x^{20} - 210 x^{19} + \cdots + 20!$，其全部 $20$ 个根良分离地分布于 $1,2,\dots,20$。若仅将 $x^{19}$ 的系数 $-210$ 施加相对量级约 $10^{-9}$ 的微扰 $\delta a_{19} = -2^{-23}\approx -1.19\times 10^{-7}$，由隐函数微分可知单根 $r_j=j$ 的一阶移动为
 
 $$
 \Delta r_j \approx -\frac{j^{19}\,\delta a_{19}}{w'(j)} = -\frac{j^{19}\,\delta a_{19}}{(j-1)!\,(20-j)!\,(-1)^{20-j}}.
 $$
 
-  对 $j=15$，灵敏度因子 $\frac{15^{19}}{14!\,5!}\approx 2.1\times 10^9$！结果不仅 $r_{15}$ 发生剧烈漂移，高阶非线性更使 $r_{10},\dots,r_{19}$ 成对撞裂为五对复共轭根（虚部高达 $\pm 2.8\mathrm{i}$）。这彻底宣判了“先求特征多项式再求根”的死刑。
-2. **非正规 Jordan 块的伪谱炸裂**：考虑 $n\times n$ 幂零上移 Jordan 块 $J_n$（第一超对角线全为 $1$，其余全为 $0$），其唯一特征值为 $\lambda=0$（重数 $n$）。在左下角 $(n,1)$ 处加入微小扰动 $\varepsilon > 0$（矩阵 $E = \varepsilon e_n e_1^T,\ \|E\|_2 = \varepsilon$），特征多项式立即变为 $\det(zI - (J_n+E)) = z^n - \varepsilon = 0$，全部特征值瞬间炸裂到半径为 $\varepsilon^{1/n}$ 的圆周上！取 $n=16,\ \varepsilon = 10^{-16}$（双精度机器舍入级别），特征值误差高达 $(10^{-16})^{1/16} = \mathbf{0.1}$——舍入误差被放大了整整 $15$ 个数量级！其伪谱 $\Lambda_\varepsilon(J_n)$ 包含几乎整个单位圆盘。
+  对 $j=15$，灵敏度因子 $\frac{15^{19}}{14!\,5!}\approx 2.1\times 10^9$。结果不仅 $r_{15}$ 发生显著漂移，高阶非线性效应还使 $r_{10},\dots,r_{19}$ 分裂为五对复共轭根（虚部达 $\pm 2.8\mathrm{i}$）。这表明在数值计算中应避免“先求特征多项式再求根”的途径。
+2. **非正规 Jordan 块的伪谱敏感性**：考虑 $n\times n$ 幂零上移 Jordan 块 $J_n$（第一超对角线全为 $1$，其余全为 $0$），其唯一特征值为 $\lambda=0$（重数 $n$）。在左下角 $(n,1)$ 处加入微小扰动 $\varepsilon > 0$（矩阵 $E = \varepsilon e_n e_1^T,\ \|E\|_2 = \varepsilon$），特征多项式变为 $\det(zI - (J_n+E)) = z^n - \varepsilon = 0$，全部特征值均移至半径为 $\varepsilon^{1/n}$ 的圆周上。取 $n=16,\ \varepsilon = 10^{-16}$（双精度机器舍入级别），特征值误差达 $(10^{-16})^{1/16} = \mathbf{0.1}$，舍入误差被放大了 $15$ 个数量级。其伪谱 $\Lambda_\varepsilon(J_n)$ 包含几乎整个单位圆盘。
 
 > [!WARNING] 非正规矩阵与特征值后向误差的错觉
 > 对正规矩阵（如实对称阵），微小特征残差 $\|Ax-\lambda x\|_2 \le \delta\|x\|_2$ 立即蕴含存在真特征值满足 $|\lambda-\lambda_*|\le\delta$。但对高度非正规矩阵（如对流占优离散算子、伴随矩阵或 Jordan 块），即便某算法把特征方程残差压至 $10^{-15}$，算得的特征值仍可能完全失真，因为 $\Lambda_{10^{-15}}(A)$ 在复平面上可以覆盖极广的区域。此类问题的诊断标准绝非单一谱 $\Lambda(A)$，而应借助正交不变的 Schur 分解与 $\varepsilon$-伪谱等高线共同刻画。
 
 ## 2.3 非线性方程组、同伦延拓与非线性最小二乘
 
-当方程化为非线性映射 $F:{\mathbb{R}}^n\to{\mathbb{R}}^n$ 的求根问题 $F(x)=0$，或超定残差 $r:{\mathbb{R}}^n\to{\mathbb{R}}^m$（$m\ge n$）的最小二乘拟合 $\min_x \frac{1}{2}\|r(x)\|_2^2$ 时，稠密矩阵分解转化为每步局部线性化模型的核心引擎。
+当方程化为非线性映射 $F:{\mathbb{R}}^n\to{\mathbb{R}}^n$ 的求根问题 $F(x)=0$，或超定残差 $r:{\mathbb{R}}^n\to{\mathbb{R}}^m$（$m\ge n$）的最小二乘拟合 $\min_x \frac{1}{2}\|r(x)\|_2^2$ 时，稠密矩阵分解构成每步局部线性化模型的核心求解步骤。
 
 > [!NOTE] 定义 2.12（Newton 线性化、全局阻尼与同伦延拓）
-> 设 $F:{\mathbb{R}}^n\to{\mathbb{R}}^n$ 连续可微，雅可比矩阵为 $J_F(x)\in{\mathbb{R}}^{n\times n}$。
+> 设 $F:{\mathbb{R}}^n\to{\mathbb{R}}^n$ 连续可微，Jacobian 矩阵为 $J_F(x)\in{\mathbb{R}}^{n\times n}$。
 >
-> 1. **Newton 迭代**：在当前点 $x_k$ 作一阶 Taylor 线性化 $F(x_k)+J_F(x_k)p = 0$，通过选主元 LU（或 QR）解线性方程 $J_F(x_k)p_k = -F(x_k)$，并更新 $x_{k+1} = x_k + \alpha_k p_k$。纯 Newton 取 $\alpha_k=1$；为实现全局收敛，引入评价函数 $\phi(x) := \frac{1}{2}\|F(x)\|_2^2$，由于 $\nabla\phi(x_k)^T p_k = (J_F(x_k)^T F(x_k))^T(-J_F(x_k)^{-1}F(x_k)) = -\|F(x_k)\|_2^2 < 0$，Newton 方向恒为 $\phi$ 的严格下降方向，可通过 Armijo 回溯线搜索选取步长 $\alpha_k\in(0,1]$。
-> 2. **同伦延拓（homotopy continuation）**：当强非线性使局部线性化无合适初值时，构造易解辅助映射 $G(x)=0$（初解 $x(0)$ 已知）与单参数同伦 $H(x, t) := t F(x) + (1-t) G(x) = 0$（$t\in[0,1]$）。沿正则解曲线 $(x(s), t(s))$ 微分得 Davidenko 微分方程 $H_x \dot{x} + H_t \dot{t} = 0$。采用**预测-校正**框架：切向预测一步后以 Newton 法拉回流形 $H=0$；若在折点（turning point）处 $H_x$ 奇异，则引入弧长约束 $\|\dot{x}\|_2^2 + \dot{t}^2 = 1$ 的伪弧长延拓，使增广雅可比 $\begin{pmatrix}H_x & H_t \\ \dot{x}^T & \dot{t}\end{pmatrix}$ 保持满秩平滑越过折点。
+> 1. **Newton 迭代**：在当前点 $x_k$ 作一阶 Taylor 线性化 $F(x_k)+J_F(x_k)p = 0$，通过选主元 LU（或 QR）解线性方程 $J_F(x_k)p_k = -F(x_k)$，并更新 $x_{k+1} = x_k + \alpha_k p_k$。纯 Newton 取 $\alpha_k=1$；为实现全局收敛，引入评价函数 $\phi(x) \coloneqq \frac{1}{2}\|F(x)\|_2^2$，由于 $\nabla\phi(x_k)^T p_k = (J_F(x_k)^T F(x_k))^T(-J_F(x_k)^{-1}F(x_k)) = -\|F(x_k)\|_2^2 < 0$，Newton 方向恒为 $\phi$ 的严格下降方向，可通过 Armijo 回溯线搜索选取步长 $\alpha_k\in(0,1]$。
+> 2. **同伦延拓**（homotopy continuation）：当强非线性使局部线性化无合适初值时，构造易解辅助映射 $G(x)=0$（初解 $x(0)$ 已知）与单参数同伦 $H(x, t) \coloneqq t F(x) + (1-t) G(x) = 0$（$t\in[0,1]$）。沿正则解曲线 $(x(s), t(s))$ 微分得 Davidenko 微分方程 $H_x \dot{x} + H_t \dot{t} = 0$。采用**预测-校正**框架：切向预测一步后以 Newton 法拉回流形 $H=0$；若在折点（turning point）处 $H_x$ 奇异，则引入弧长约束 $\|\dot{x}\|_2^2 + \dot{t}^2 = 1$ 的伪弧长延拓，使增广 Jacobian $\begin{pmatrix}H_x & H_t \\ \dot{x}^T & \dot{t}\end{pmatrix}$ 保持满秩平滑越过折点。
 
 下面的定理一方面给出 Newton 法在单根邻域的严格二次收敛证明，另一方面陈述无须预知根存在性的半局部 Newton–Kantorovich 判据。
 
 > [!IMPORTANT] 定理 2.13（Newton 法的局部二次收敛与 Newton–Kantorovich 定理）
 > 设 $F:U\subseteq{\mathbb{R}}^n\to{\mathbb{R}}^n$ 在开集 $U$ 上连续可微，且 $J_F$ 满足 $L$-Lipschitz 连续：$\|J_F(x)-J_F(y)\|_2 \le L\|x-y\|_2$（$\forall x,y\in U$）。
 >
-> 1. **局部二次收敛**：设 $x^*\in U$ 为单根，即 $F(x^*)=0$ 且 $J_F(x^*)$ 非奇异，记 $\beta := \|J_F(x^*)^{-1}\|_2$。取半径 $\delta > 0$ 使闭球 $\overline{B}_\delta(x^*)\subseteq U$ 且 $\delta < \frac{1}{2\beta L}$。则对任意初值 $x_0\in \overline{B}_\delta(x^*)$，纯 Newton 序列 $x_{k+1}=x_k - J_F(x_k)^{-1}F(x_k)$ 良定义、始终留在 $\overline{B}_\delta(x^*)$ 内，且满足二次收敛估计
+> 1. **局部二次收敛**：设 $x^*\in U$ 为单根，即 $F(x^*)=0$ 且 $J_F(x^*)$ 非奇异，记 $\beta \coloneqq \|J_F(x^*)^{-1}\|_2$。取半径 $\delta > 0$ 使闭球 $\overline{B}_\delta(x^*)\subseteq U$ 且 $\delta < \frac{1}{2\beta L}$。则对任意初值 $x_0\in \overline{B}_\delta(x^*)$，纯 Newton 序列 $x_{k+1}=x_k - J_F(x_k)^{-1}F(x_k)$ 良定义、始终留在 $\overline{B}_\delta(x^*)$ 内，且满足二次收敛估计
 >
 > $$
 > \|x_{k+1} - x^*\|_2 \le \beta L\,\|x_k - x^*\|_2^2, \qquad \forall k\ge 0. \tag{2.8}
 > $$
-> 2. **Newton–Kantorovich 半局部定理**：若仅在初值 $x_0$ 处已知 $J_F(x_0)$ 可逆，$\|J_F(x_0)^{-1}\|_2\le\beta_0$，首步步长 $\|J_F(x_0)^{-1}F(x_0)\|_2\le \eta_0$，且无量纲判据 $h_0 := \beta_0 L \eta_0 \le \frac{1}{2}$，记 $r_- := \frac{1-\sqrt{1-2h_0}}{h_0}\eta_0$。只要 $\overline{B}_{r_-}(x_0)\subseteq U$，则无需预先假设根存在，Newton 迭代即保证良定义并收敛至 $\overline{B}_{r_-}(x_0)$ 内的唯一根 $x^*$，且满足先验误差界 $\|x_k - x^*\|_2 \le \frac{(2h_0)^{2^k - 1}}{2^{k-1}}\eta_0$（该半局部判据与卷二·第 3 章压缩映射及 Newton 迭代代码镜像相互印证）。
+> 2. **Newton–Kantorovich 半局部定理**：若仅在初值 $x_0$ 处已知 $J_F(x_0)$ 可逆，$\|J_F(x_0)^{-1}\|_2\le\beta_0$，首步步长 $\|J_F(x_0)^{-1}F(x_0)\|_2\le \eta_0$，且无量纲判据 $h_0 \coloneqq \beta_0 L \eta_0 \le \frac{1}{2}$，记 $r_- \coloneqq \frac{1-\sqrt{1-2h_0}}{h_0}\eta_0$。只要 $\overline{B}_{r_-}(x_0)\subseteq U$，则无需预先假设根存在，Newton 迭代即保证良定义并收敛至 $\overline{B}_{r_-}(x_0)$ 内的唯一根 $x^*$，且满足先验误差界 $\|x_k - x^*\|_2 \le \frac{(2h_0)^{2^k - 1}}{2^{k-1}}\eta_0$（该半局部判据与卷二·第 3 章压缩映射及 Newton 迭代代码镜像相互印证）。
 
-**证明.** 证明 (1)。记误差 $e_k := x_k - x^*$，对 $k$ 归纳证明 $\|e_k\|_2 \le \delta$ 且 (2.8) 成立。初始步 $\|e_0\|_2 \le \delta$ 已知。设第 $k$ 步满足 $\|e_k\|_2\le\delta$。首先由 Lipschitz 条件得
+**证明.** 证明 (1)。记误差 $e_k \coloneqq x_k - x^*$，对 $k$ 归纳证明 $\|e_k\|_2 \le \delta$ 且 (2.8) 成立。初始步 $\|e_0\|_2 \le \delta$ 已知。设第 $k$ 步满足 $\|e_k\|_2\le\delta$。首先由 Lipschitz 条件得
 
 $$
 \|J_F(x^*)^{-1}\bigl(J_F(x_k) - J_F(x^*)\bigr)\|_2
@@ -353,12 +353,12 @@ $$
 \end{aligned}
 $$
 
-最后由 $\beta L \delta < \frac{1}{2}$ 立得 $\|e_{k+1}\|_2 \le (\beta L\delta)\|e_k\|_2 < \frac{1}{2}\|e_k\|_2 < \delta$，归纳完成且 $x_k\to x^*$ 二次收敛（有效数字每步翻倍）。对于 (2)，通过标量优函数 $q(t) := \frac{1}{2}L t^2 - \frac{1}{\beta_0}t + \frac{\eta_0}{\beta_0}$ 构造单调递增标量序列 $t_{k+1} = t_k - q(t_k)/q'(t_k)$ 控制 $\|x_{k+1}-x_k\|_2 \le t_{k+1}-t_k$，因 $h_0\le\frac{1}{2}$ 保证 $q$ 有实根 $r_-$，故 $\{x_k\}$ 为 Cauchy 列并收敛至根 $x^*$。 $\blacksquare$
+最后由 $\beta L \delta < \frac{1}{2}$ 立得 $\|e_{k+1}\|_2 \le (\beta L\delta)\|e_k\|_2 < \frac{1}{2}\|e_k\|_2 < \delta$，归纳完成且 $x_k\to x^*$ 二次收敛（有效数字每步翻倍）。对于 (2)，通过标量优函数 $q(t) \coloneqq \frac{1}{2}L t^2 - \frac{1}{\beta_0}t + \frac{\eta_0}{\beta_0}$ 构造单调递增标量序列 $t_{k+1} = t_k - q(t_k)/q'(t_k)$ 控制 $\|x_{k+1}-x_k\|_2 \le t_{k+1}-t_k$，因 $h_0\le\frac{1}{2}$ 保证 $q$ 有实根 $r_-$，故 $\{x_k\}$ 为 Cauchy 列并收敛至根 $x^*$。 $\blacksquare$
 
 当观测数 $m$ 大于参数维数 $n$ 时，通常不存在精确零点，需转向非线性最小二乘拟合。
 
 > [!NOTE] 定义 2.14（Gauss–Newton 法与 Levenberg–Marquardt 方法）
-> 设光滑残差映射 $r:{\mathbb{R}}^n\to{\mathbb{R}}^m$（$m\ge n$），目标是极小化 $\phi(x) := \frac{1}{2}\|r(x)\|_2^2$。记雅可比矩阵 $J(x):=J_r(x)\in{\mathbb{R}}^{m\times n}$，则精确梯度与 Hessian 为
+> 设光滑残差映射 $r:{\mathbb{R}}^n\to{\mathbb{R}}^m$（$m\ge n$），目标是极小化 $\phi(x) \coloneqq \frac{1}{2}\|r(x)\|_2^2$。记 Jacobian 矩阵 $J(x)\coloneqq J_r(x)\in{\mathbb{R}}^{m\times n}$，则精确梯度与 Hessian 为
 >
 > $$
 > \nabla\phi(x) = J(x)^T r(x),
@@ -367,22 +367,22 @@ $$
 > $$
 >
 >
-> 1. **Gauss–Newton 法**：忽略含二阶导数的残差项 $\sum_i r_i \nabla^2 r_i$，以线性化最小二乘子问题 $p_k^{\mathrm{GN}} := \operatorname*{arg\,min}_{p\in{\mathbb{R}}^n} \frac{1}{2}\|r(x_k) + J(x_k) p\|_2^2$ 生成更新步（等价于解 $(J_k^T J_k)p = -J_k^T r_k$，数值上用 QR 求解）。在小残差（$\|r(x^*)\|_2\approx 0$）且 $J(x^*)$ 列满秩时接近二次收敛。
-> 2. **Levenberg–Marquardt（LM）方法**：为防止 $J_k$ 病态或步长过大，引入阻尼参数 $\lambda_k > 0$，求解正则化线性最小二乘
+> 1. **Gauss–Newton 法**：忽略含二阶导数的残差项 $\sum_i r_i \nabla^2 r_i$，以线性化最小二乘子问题 $p_k^{\mathrm{GN}} \coloneqq \operatorname*{arg\,min}_{p\in{\mathbb{R}}^n} \frac{1}{2}\|r(x_k) + J(x_k) p\|_2^2$ 生成更新步（等价于解 $(J_k^T J_k)p = -J_k^T r_k$，数值上用 QR 求解）。在小残差（$\|r(x^*)\|_2\approx 0$）且 $J(x^*)$ 列满秩时接近二次收敛。
+> 2. **Levenberg–Marquardt 方法**（LM）：为防止 $J_k$ 病态或步长过大，引入阻尼参数 $\lambda_k > 0$，求解正则化线性最小二乘
 >
 > $$
 > p_k^{\mathrm{LM}}
->     := \operatorname*{arg\,min}_{p\in{\mathbb{R}}^n} \frac{1}{2}\left\|
+>     \coloneqq \operatorname*{arg\,min}_{p\in{\mathbb{R}}^n} \frac{1}{2}\left\|
 >       \begin{pmatrix} J_k \\ \sqrt{\lambda_k}\,I_n \end{pmatrix} p
 >       + \begin{pmatrix} r_k \\ 0 \end{pmatrix}
 >     \right\|_2^2, \tag{2.11}
 > $$
 >
->   其正规方程为 $(J_k^T J_k + \lambda_k I_n)p = -J_k^T r_k$。实现上直接对 $(m+n)\times n$ 增广矩阵做 Householder QR（或利用 $J_k$ 的 QR 后用 Givens 旋转消去 $\sqrt{\lambda_k}I_n$），彻底规避 $J_k^T J_k$ 的条件数平方。迭代中计算**信赖域增益比**
+>   其正规方程为 $(J_k^T J_k + \lambda_k I_n)p = -J_k^T r_k$。实现上直接对 $(m+n)\times n$ 增广矩阵做 Householder QR（或利用 $J_k$ 的 QR 后用 Givens 旋转消去 $\sqrt{\lambda_k}I_n$），避免 $J_k^T J_k$ 的条件数平方。迭代中计算**信赖域增益比**
 >
 > $$
-> \rho_k := \frac{\phi(x_k) - \phi(x_k + p_k)}{m_k(0) - m_k(p_k)},
->     \qquad m_k(p) := \frac{1}{2}\|r_k + J_k p\|_2^2.
+> \rho_k \coloneqq \frac{\phi(x_k) - \phi(x_k + p_k)}{m_k(0) - m_k(p_k)},
+>     \qquad m_k(p) \coloneqq \frac{1}{2}\|r_k + J_k p\|_2^2.
 > $$
 >
 >   若 $\rho_k > 0$ 则接受步长，且当 $\rho_k$ 接近 $1$ 时减小 $\lambda_k$ 以加速进入 Gauss–Newton 区；否则拒绝步长并增大 $\lambda_k$ 收缩步幅。
@@ -390,7 +390,7 @@ $$
 下面的命题揭示了 Levenberg–Marquardt 阻尼参数的双重几何与谱意义：它既是球面信赖域约束的精确 Lagrange 乘子，又是对病态奇异方向实施的 Tikhonov 谱滤波。
 
 > [!IMPORTANT] 命题 2.15（Levenberg–Marquardt 的信赖域最优性与谱滤波机制）
-> 固定当前点处的 $r\in{\mathbb{R}}^m$ 与 $J\in{\mathbb{R}}^{m\times n}$，记局部模型 $m(p) := \frac{1}{2}\|r + Jp\|_2^2$。
+> 固定当前点处的 $r\in{\mathbb{R}}^m$ 与 $J\in{\mathbb{R}}^{m\times n}$，记局部模型 $m(p) \coloneqq \frac{1}{2}\|r + Jp\|_2^2$。
 >
 > 1. **信赖域全局最优性**：若存在 $\lambda\ge 0$ 与向量 $p\in{\mathbb{R}}^n$ 满足
 >
@@ -409,7 +409,7 @@ $$
 >
 >   每个奇异方向的滤波增益满足一致上界 $\frac{\sigma_i}{\sigma_i^2 + \lambda} \le \frac{1}{2\sqrt{\lambda}}$；当 $\lambda\to 0^+$ 时 $p(\lambda)\to -J^+ r$（最小范数 Gauss–Newton 步），当 $\lambda\to+\infty$ 时 $p(\lambda) = -\frac{1}{\lambda} J^T r + O(\lambda^{-2})$（沿负梯度的小步最速下降）。
 
-**证明.** (1) 构造加罚二次函数 $\widetilde{m}(v) := m(v) + \frac{\lambda}{2}\|v\|_2^2$。因 $J^T J + \lambda I_n$ 半正定，$\widetilde{m}$ 全局凸，其梯度为 $\nabla\widetilde{m}(v) = (J^T J + \lambda I_n)v + J^T r$。由假设 $\nabla\widetilde{m}(p) = 0$，故 $p$ 是 $\widetilde{m}$ 的全局极小点，即对任意满足 $\|v\|_2\le\Delta$ 的 $v$ 有 $\widetilde{m}(v)\ge\widetilde{m}(p)$。移项并利用互补松弛条件 $\lambda(\|p\|_2-\Delta)=0$（若 $\lambda>0$ 则 $\|p\|_2=\Delta\ge\|v\|_2$）：
+**证明.** (1) 构造加罚二次函数 $\widetilde{m}(v) \coloneqq m(v) + \frac{\lambda}{2}\|v\|_2^2$。因 $J^T J + \lambda I_n$ 半正定，$\widetilde{m}$ 全局凸，其梯度为 $\nabla\widetilde{m}(v) = (J^T J + \lambda I_n)v + J^T r$。由假设 $\nabla\widetilde{m}(p) = 0$，故 $p$ 是 $\widetilde{m}$ 的全局极小点，即对任意满足 $\|v\|_2\le\Delta$ 的 $v$ 有 $\widetilde{m}(v)\ge\widetilde{m}(p)$。移项并利用互补松弛条件 $\lambda(\|p\|_2-\Delta)=0$（若 $\lambda>0$ 则 $\|p\|_2=\Delta\ge\|v\|_2$）：
 
 $$
 m(v) - m(p) \ge \frac{\lambda}{2}\bigl(\|p\|_2^2 - \|v\|_2^2\bigr) \ge 0.
@@ -419,22 +419,22 @@ $$
 
 (2) 将 $J = U\Sigma V^T$（$U^T U = I_n$）代入 $(J^T J + \lambda I_n)p = -J^T r$，得 $V(\Sigma^2 + \lambda I_n)V^T p = -V\Sigma U^T r$。左乘 $V(\Sigma^2+\lambda I_n)^{-1}V^T$ 立得 (2.12)。由初等不等式 $(\sigma_i - \sqrt{\lambda})^2 \ge 0$ 展开即得 $\sigma_i^2 + \lambda \ge 2\sigma_i\sqrt{\lambda}$，故 $\frac{\sigma_i}{\sigma_i^2+\lambda}\le \frac{1}{2\sqrt{\lambda}}$（等号在 $\sigma_i=\sqrt{\lambda}$ 处取得）。极限行为直接由式 (2.12) 令 $\lambda\to 0^+$ 与 $\lambda\to+\infty$ 读出。 $\blacksquare$
 
-#### 例 2.16（大残差与近奇异雅可比下 Gauss–Newton 失速与 LM 修复）
+#### 例 2.16（大残差与近奇异 Jacobian 下 Gauss–Newton 失速与 LM 修复）
 
 考虑两类典型的非线性最小二乘陷阱：
 
 1. **大残差发散**：一维拟合模型 $r_1(x) = x + 1,\ r_2(x) = \gamma x^2 + x - 1$，极小点在 $x^*=0$（此时 $r(0)=(1,-1)^T$ 非零）。计算得 $J(0)^T J(0) = 2$，而二阶残差曲率项 $\sum r_i(0)r_i''(0) = (-1)(2\gamma) = -2\gamma$，精确 Hessian 为 $2(1-\gamma)$（取 $0<\gamma<1$ 使 $x^*=0$ 仍为严格局部极小点）。Gauss–Newton 在 $x^*=0$ 邻域的一阶渐近迭代因子为 $\bigl|(J^T J)^{-1}\sum r_i r_i''\bigr| = \gamma$：当 $\gamma = 0.9$ 时降为极慢线性收敛；若取稍大曲率使 $\gamma>1$ 的鞍点/大残差情形，Gauss–Newton 步甚至直接发散，而 LM 通过阻尼项 $\lambda I$ 与增益比拒绝机制强制保证目标函数单调下降。
-2. **指数衰减参数拟合**：拟合 $y_i \approx \theta_0 e^{-\theta_1 t_i}\cos(\theta_2 t_i + \theta_3)$ 时，远离真值处的雅可比矩阵常高度病态（如 $\theta_0\approx 0$ 处关于 $\theta_1,\theta_2,\theta_3$ 的偏导同时退化）。纯 Gauss–Newton 会沿近零奇异方向产生巨幅越界步，而 LM 的谱滤波器 (2.12) 自动把小奇异方向压回安全步幅，在逼近最优解后将 $\lambda\to 0$ 恢复快速收敛。
+2. **指数衰减参数拟合**：拟合 $y_i \approx \theta_0 e^{-\theta_1 t_i}\cos(\theta_2 t_i + \theta_3)$ 时，远离真值处的 Jacobian 矩阵常高度病态（如 $\theta_0\approx 0$ 处关于 $\theta_1,\theta_2,\theta_3$ 的偏导同时退化）。纯 Gauss–Newton 会沿近零奇异方向产生过大越界步，而 LM 的谱滤波器 (2.12) 自动把小奇异方向压回安全步幅，在逼近最优解后将 $\lambda\to 0$ 恢复快速收敛。
 
 > [!WARNING] 重根退化与大残差线性化陷阱
-> 定理 2.13 的二次收敛高度依赖 $J_F(x^*)$ 非奇异。若方程存在重根（如 $f(x)=(x-1)^2=0$），Newton 迭代化为 $x_{k+1}-1 = \frac{1}{2}(x_k-1)$，瞬间退化为因子 $1/2$ 的线性收敛，且在浮点下因根附近函数值平坦，精度极限从 $O(u)$ 恶化至 $O(\sqrt{u})\approx 10^{-8}$！同理，在非线性最小二乘中，仅当残差很小（模型与数据高度吻合）时 Gauss–Newton / LM 才呈现超线性收敛；若观测噪声导致大残差，忽略 $\sum_i r_i \nabla^2 r_i$ 会使收敛退化为线性，此时应改用拟牛顿法（第 12 章）或精确二阶 Hessian 方法。
+> 定理 2.13 的二次收敛高度依赖 $J_F(x^*)$ 非奇异。若方程存在重根（如 $f(x)=(x-1)^2=0$），Newton 迭代化为 $x_{k+1}-1 = \frac{1}{2}(x_k-1)$，退化为因子 $1/2$ 的线性收敛，且在浮点下因根附近函数值平坦，精度极限从 $O(u)$ 恶化至 $O(\sqrt{u})\approx 10^{-8}$。同理，在非线性最小二乘中，仅当残差很小（模型与数据高度吻合）时 Gauss–Newton / LM 才呈现超线性收敛；若观测噪声导致大残差，忽略 $\sum_i r_i \nabla^2 r_i$ 会使收敛退化为线性，此时应改用拟 Newton 法（第 12 章）或精确二阶 Hessian 方法。
 
 ## 2.4 数值镜像：手写 Householder QR、位移 Hessenberg QR 与 LM 求解器
 
 本节用纯 Python（NumPy / SciPy）构建三合一数值实验，逐项验证本章的核心分解与算法机制（工业生产中稠密分解由 `LAPACK` 分块 BLAS-3 内核执行，非线性最小二乘由 `scipy.optimize.least_squares` 封装）：
 
 1. 从零实现 Householder QR 求解器，在 $\varepsilon=10^{-7}, 10^{-8}, 10^{-10}$ 的 Läuchli 病态矩阵上对比正规方程与 Householder QR 的相对解误差及正交性 $\|Q^TQ-I\|_\infty$；
-2. 从零实现上 Hessenberg 正交约化与 Wilkinson 位移 QR 特征值迭代，验证对 $6\times 6$ 实对称阵的精确特征值恢复，并量化 $12\times 12$ 非正规 Jordan 块在 $10^{-12}$ 扰动下的伪谱炸裂；
+2. 从零实现上 Hessenberg 正交约化与 Wilkinson 位移 QR 特征值迭代，验证对 $6\times 6$ 实对称阵的精确特征值恢复，并量化 $12\times 12$ 非正规 Jordan 块在 $10^{-12}$ 扰动下的伪谱敏感性；
 3. 从零实现基于增广 QR 的 Levenberg–Marquardt 求解器，拟合含噪阻尼余弦模型 $\theta_0 e^{-\theta_1 t}\cos(\theta_2 t+\theta_3)$，核验一阶最优性 $\|J^Tr\|_\infty$ 并与 SciPy 结果交叉校验。
 
 ### 手写 Householder QR、位移 Hessenberg QR 与增广 QR 版 LM 求解器
@@ -609,14 +609,14 @@ LM it=12 |J^Tr|=3.75e-13 diff_sp=3.38e-15
 LM fit: [2.5021, 0.4496, 3.1989, 0.4015]
 ```
 
-实验结果精确呈现了本章的三个核心结论：(1) 在 Läuchli 病态矩阵上，当 $\varepsilon=10^{-7}$ 时正规方程相对误差已恶化至 $5.66\times 10^{-3}$，至 $\varepsilon=10^{-8}$ 与 $10^{-10}$ 时 $\operatorname{fl}(A^TA)$ 退化为奇异矩阵导致 Cholesky 直接崩溃，而手写 Householder QR 在三种情形下均维持 $3.3\times 10^{-16}\sim 4.4\times 10^{-16}$ 级正交性并保持 $2.16\times 10^{-16}$ 级求解精度；(2) 手写 Hessenberg 约化配 Wilkinson 位移 QR 迭代以 $5.33\times 10^{-15}$ 误差恢复 $6\times 6$ 对称阵的全部特征值，而 $12\times 12$ 非正规 Jordan 块仅在 $(12,1)$ 处受 $10^{-12}$ 扰动便产生半径为 $0.1000$ 的特征值炸裂；(3) 增广 QR 版 LM 求解器从偏离真值较远的初值仅用 $12$ 步即稳健收敛，一阶最优性 $\|J^Tr\|_\infty = 3.75\times 10^{-13}$，与 `scipy.optimize.least_squares` 的差仅为 $3.38\times 10^{-15}$。
+实验结果验证了本章的三个核心结论：(1) 在 Läuchli 病态矩阵上，当 $\varepsilon=10^{-7}$ 时正规方程相对误差已恶化至 $5.66\times 10^{-3}$，至 $\varepsilon=10^{-8}$ 与 $10^{-10}$ 时 $\operatorname{fl}(A^TA)$ 退化为奇异矩阵导致 Cholesky 分解中断，而手写 Householder QR 在三种情形下均维持 $3.3\times 10^{-16}\sim 4.4\times 10^{-16}$ 级正交性并保持 $2.16\times 10^{-16}$ 级求解精度；(2) 手写 Hessenberg 约化配 Wilkinson 位移 QR 迭代以 $5.33\times 10^{-15}$ 误差恢复 $6\times 6$ 对称阵的全部特征值，而 $12\times 12$ 非正规 Jordan 块仅在 $(12,1)$ 处受 $10^{-12}$ 扰动便产生半径为 $0.1000$ 的特征值偏移；(3) 增广 QR 版 LM 求解器从偏离真值较远的初值仅用 $12$ 步即稳健收敛，一阶最优性 $\|J^Tr\|_\infty = 3.75\times 10^{-13}$，与 `scipy.optimize.least_squares` 的差仅为 $3.38\times 10^{-15}$。
 
 > [!NOTE] 多维视角与跨卷贯通：正交不变量、局部线性化与高维延拓
-> 稠密矩阵分解与非线性求解构成整个第六卷的“核反应堆”，向前承接代数与分析，向后驱动稀疏、随机与优化：
+> 稠密矩阵分解与非线性求解是第六卷的核心计算基础，向前承接代数与分析，向后支撑稀疏、随机与优化算法：
 >
 > 1. **代数与几何接口**：Householder/Givens 正交群作用对应卷三·第 1 章的欧氏等距群 $O(n)$；定理 2.8 的 SVD 低秩分解则是双边正交坐标下的极值几何刻画。
 > 2. **稀疏与随机化接口**：定义 2.9 的 Hessenberg 约化将在第 3 章通过 Arnoldi/Lanczos 迭代延拓到百万维稀疏矩阵的 Krylov 子空间；Eckart–Young 截断界则是第 4 章随机化 SVD 与张量列车误差评估的精确基准。
-> 3. **优化与可微编程接口**：定理 2.13 的 Newton–Kantorovich 论证是卷二·第 3 章 Banach 压缩定理的二阶深化；式 (2.11) 的 Levenberg–Marquardt 阻尼思想直接演化为第 12 章的拟牛顿曲率近似、第 18 章的 Fisher–Rao 自然梯度（KL 信赖域最速下降）以及第 20 章的神经网络梯度流分析。
+> 3. **优化与可微编程接口**：定理 2.13 的 Newton–Kantorovich 论证是卷二·第 3 章 Banach 压缩定理的二阶深化；式 (2.11) 的 Levenberg–Marquardt 阻尼思想直接演化为第 12 章的拟 Newton 曲率近似、第 18 章的 Fisher–Rao 自然梯度（KL 信赖域最速下降）以及第 20 章的神经网络梯度流分析。
 
 ## 本章习题
 

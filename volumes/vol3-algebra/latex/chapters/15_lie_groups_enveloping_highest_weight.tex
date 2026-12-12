@@ -158,7 +158,7 @@ Lie 多项式性的证明需要 $U(\fg)$ 的余乘法，放在第~\ref{subsec:ch
 \[
   \Hom_{\Alg}(U(\fg),A)\xrightarrow{\ \sim\ }\Hom_{\mathrm{Lie}}(\fg,A_{\mathrm{Lie}}),\qquad\varphi\mapsto\varphi\circ\iota,
 \]
-即 $U$ 是忘却函子 $A\mapsto A_{\mathrm{Lie}}$ 的左伴随（卷一·第~6 章）。取 $A=\End(V)$ 知：$\fg$ 的表示与 $U(\fg)$-模是同一回事，二者的范畴同构。$\fg$ 以 $\ad_x(u)=xu-ux$ 作用于 $U(\fg)$，由于 $U(\fg)$ 由 $\fg$ 生成，中心 $Z(U(\fg))$ 等于不变量 $U(\fg)^{\fg}$。对半单 $\fg$，取 $\fg$ 的基 $\{x_i\}$ 与其关于 Killing 型的对偶基 $\{y_i\}$，第~14.2 节 Casimir 算子交换性的计算逐字适用于 $U(\fg)$，故 $\Omega=\sum_ix_iy_i\in Z(U(\fg))$，称为 \textbf{Casimir 元}（Casimir element）。用迹型代替 Killing 型，$\fsl_2$ 的相应元素为 $C=ef+fe+\frac12h^2$。
+即 $U$ 是遗忘函子 $A\mapsto A_{\mathrm{Lie}}$ 的左伴随（卷一·第~6 章）。取 $A=\End(V)$ 知：$\fg$ 的表示与 $U(\fg)$-模是同一回事，二者的范畴同构。$\fg$ 以 $\ad_x(u)=xu-ux$ 作用于 $U(\fg)$，由于 $U(\fg)$ 由 $\fg$ 生成，中心 $Z(U(\fg))$ 等于不变量 $U(\fg)^{\fg}$。对半单 $\fg$，取 $\fg$ 的基 $\{x_i\}$ 与其关于 Killing 型的对偶基 $\{y_i\}$，第~14.2 节 Casimir 算子交换性的计算逐字适用于 $U(\fg)$，故 $\Omega=\sum_ix_iy_i\in Z(U(\fg))$，称为 \textbf{Casimir 元}（Casimir element）。用迹型代替 Killing 型，$\fsl_2$ 的相应元素为 $C=ef+fe+\frac12h^2$。
 
 令 $U_n$ 为 $\bigoplus_{i\le n}\fg^{\otimes i}$ 的像，得到滤过 $U_0\subseteq U_1\subseteq\cdots$，$U_mU_n\subseteq U_{m+n}$。由 $xy-yx=[x,y]\in U_1$ 知 $[U_m,U_n]\subseteq U_{m+n-1}$，所以 $\gr U(\fg)=\bigoplus_nU_n/U_{n-1}$ 交换，且由 $\fg$ 的像生成，得到满的分次代数同态 $\Sym(\fg)\to\gr U(\fg)$。
 
@@ -426,7 +426,7 @@ $K=S^1$ 时 $\widehat K=\{z\mapsto z^n\}$，定理就是 Fourier 级数的完备
 \end{theorem}
 
 \begin{proof}
-  计算 $\Omega$ 在 $V_\mu$（$V=L(\lambda)$）上的迹。左边为 $(\lambda,\lambda+2\rho)m(\mu)$，$\sum_jx_j^2$ 贡献 $(\mu,\mu)m(\mu)$。固定 $\alpha>0$，$e=e_\alpha$、$h=2t_\alpha/(\alpha,\alpha)$、$f=\frac2{(\alpha,\alpha)}f_\alpha$ 构成 $\fsl_2$-三元组，$N=\bigoplus_kV_{\mu+k\alpha}$ 是有限维模。断言 $\tr(e_\alpha f_\alpha|_{V_\mu})=\sum_{k\ge0}(\mu+k\alpha,\alpha)m(\mu+k\alpha)$。把 $N$ 分解为不可约成分 $Y\cong V(n)$。若 $Y_\mu\neq0$，它由 $v_j$ 张成，$n-2j=\langle\mu,\alpha^\vee\rangle=:c$，于是 $e_\alpha f_\alpha v_j=\frac{(\alpha,\alpha)}2(j+1)(n-j)v_j$，而 $Y$ 中位于 $\mu$ 及其上方的权贡献 $\frac{(\alpha,\alpha)}2\sum_{k=0}^j(c+2k)=\frac{(\alpha,\alpha)}2(j+1)(n-j)$，二者相等。若 $Y_\mu=0$ 而 $Y$ 有权 $\mu+k\alpha$（$k\ge1$），则 $Y$ 的全部权都在 $\mu$ 上方，其 $h$-特征值关于 $0$ 对称，贡献之和为零。对 $Y$ 求和即得断言。由 $\tr(f_\alpha e_\alpha|_{V_\mu})=\tr(e_\alpha f_\alpha|_{V_{\mu+\alpha}})$，
+  计算 $\Omega$ 在 $V_\mu$（$V=L(\lambda)$）上的迹。左边为 $(\lambda,\lambda+2\rho)m(\mu)$，$\sum_jx_j^2$ 贡献 $(\mu,\mu)m(\mu)$。固定 $\alpha>0$，$e=e_\alpha$、$h=2t_\alpha/(\alpha,\alpha)$、$f=\frac2{(\alpha,\alpha)}f_\alpha$ 构成 $\fsl_2$-三元组，$N=\bigoplus_kV_{\mu+k\alpha}$ 是有限维模。断言 $\tr(e_\alpha f_\alpha|_{V_\mu})=\sum_{k\ge0}(\mu+k\alpha,\alpha)m(\mu+k\alpha)$。把 $N$ 分解为不可约成分 $Y\cong V(n)$。若 $Y_\mu\neq0$，它由 $v_j$ 张成，$n-2j=\langle\mu,\alpha^\vee\rangle\eqqcolon c$，于是 $e_\alpha f_\alpha v_j=\frac{(\alpha,\alpha)}2(j+1)(n-j)v_j$，而 $Y$ 中位于 $\mu$ 及其上方的权贡献 $\frac{(\alpha,\alpha)}2\sum_{k=0}^j(c+2k)=\frac{(\alpha,\alpha)}2(j+1)(n-j)$，二者相等。若 $Y_\mu=0$ 而 $Y$ 有权 $\mu+k\alpha$（$k\ge1$），则 $Y$ 的全部权都在 $\mu$ 上方，其 $h$-特征值关于 $0$ 对称，贡献之和为零。对 $Y$ 求和即得断言。由 $\tr(f_\alpha e_\alpha|_{V_\mu})=\tr(e_\alpha f_\alpha|_{V_{\mu+\alpha}})$，
   \[
     \tr\bigl((e_\alpha f_\alpha+f_\alpha e_\alpha)|_{V_\mu}\bigr)=(\mu,\alpha)m(\mu)+2\sum_{k\ge1}(\mu+k\alpha,\alpha)m(\mu+k\alpha).
   \]
@@ -564,7 +564,7 @@ end Sl2Verma
     \item \textbf{李群的完全不变量}：单连通李群 $\leftrightarrow$ 有限维李代数（范畴等价）；以 $\fg$ 为李代数的连通李群 $\leftrightarrow$ 单连通群 $\tilde G$ 的离散中心子群 $\Gamma\cong\pi_1$。复半单情形 $Z(\tilde G)$ 与 $P/Q$ 对偶（$\SL_{n+1}$ 的中心为 $\mu_{n+1}$，$[P:Q]=n+1$），$L(\lambda)$ 下降到 $\tilde G/\Gamma$ 当且仅当 $\Gamma$ 在其上平凡。
     \item \textbf{表示的完全不变量}：复半单 $\fg$ 的有限维不可约表示 $\leftrightarrow$ 支配整权 $P^+$；一般有限维表示由重数函数 $P^+\to\Z_{\ge0}$ 或特征标 $\operatorname{ch}V\in\Z[P]^W$ 完全决定，特征标由 Weyl 公式、Kostant 公式或 Freudenthal 递推计算。$\fsl_2$ 的表示由 $\chi_V(q)$ 决定，等价于 $e$ 的 Jordan 型。紧连通李群 $K$ 的不可约表示 $\leftrightarrow$ $X^*(T)$ 中的支配权，$L^2(K)$ 按 $\widehat K$ 分解。
     \item \textbf{障碍}：群表示积分的障碍是 $\Gamma$ 的作用（$\SO(3)$ 上只有偶数最高权）；无限维完全可约性的失效由 $M(n)\supset M(-n-2)$ 的非分裂扩张体现；特征 $p$ 中 $x^p$ 是本原元，BCH 公式的分母 $1/n$ 无法使用。
-    \item \textbf{跨章接口}：根系、Weyl 群与 Cartan 矩阵来自第~14 章；$U(\fg)$ 是余交换 Hopf 代数的基本例子，其 $q$-形变 $U_q(\fsl_2)$ 的 $n+1$ 维不可约表示把定理~\ref{thm:ch15-sl2}(1) 中的整数系数换成量子数，$K$ 在其上的迹 $q^n+q^{n-2}+\cdots+q^{-n}=[n+1]_q$ 正是 $\chi_{V(n)}(q)$（第~16.2--16.3 节），Borel 子群与 Bruhat 分解见第~16.1 节；$\fgl_N$ 的最高权与 Schur--Weyl 对偶中的分拆相对应，Weyl 特征标公式对 $\fsl_N$ 化为 Schur 多项式的双交错式（第~3.3 节，习题~15.5）；$\PP^1$ 的上同调计算见第~13.1 节。$U\dashv$ 忘却与诱导 $\dashv$ 限制见卷一·第~6 章；Peter--Weyl 定理依赖紧自伴算子的谱定理（卷二·第~12 章），$S^1$ 情形即 Fourier 级数（卷二·第~9 章）；紧李群作为主丛的结构群与规范群、$\Spin(3)=\SU(2)$ 与旋量出现在卷四·第~14--16 章。
+    \item \textbf{跨章接口}：根系、Weyl 群与 Cartan 矩阵来自第~14 章；$U(\fg)$ 是余交换 Hopf 代数的基本例子，其 $q$-形变 $U_q(\fsl_2)$ 的 $n+1$ 维不可约表示把定理~\ref{thm:ch15-sl2}(1) 中的整数系数换成量子数，$K$ 在其上的迹 $q^n+q^{n-2}+\cdots+q^{-n}=[n+1]_q$ 正是 $\chi_{V(n)}(q)$（第~16.2--16.3 节），Borel 子群与 Bruhat 分解见第~16.1 节；$\fgl_N$ 的最高权与 Schur--Weyl 对偶中的分拆相对应，Weyl 特征标公式对 $\fsl_N$ 化为 Schur 多项式的双交错式（第~3.3 节，习题~15.5）；$\PP^1$ 的上同调计算见第~13.1 节。$U\dashv$ 遗忘与诱导 $\dashv$ 限制见卷一·第~6 章；Peter--Weyl 定理依赖紧自伴算子的谱定理（卷二·第~12 章），$S^1$ 情形即 Fourier 级数（卷二·第~9 章）；紧李群作为主丛的结构群与规范群、$\Spin(3)=\SU(2)$ 与旋量出现在卷四·第~14--16 章。
   \end{itemize}
 \end{masterbox}
 

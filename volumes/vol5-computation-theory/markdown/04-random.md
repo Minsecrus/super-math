@@ -1,13 +1,13 @@
 # 第 4 章 概率方法与随机图相变
 
 > [!TIP] 用随机性证明必然存在：从非构造下界到算法化相变
-> 如何证明一定存在不含单色 $k$-团的红蓝完全图着色，或同时具有任意大围长与任意大色数的有限图？直接显式构造往往极其困难，甚至至今缺乏匹配的确定性代数方案。概率方法提供了一条反直觉却极为锋利的捷径：在全体候选对象上赋予适当的概率测度，若“好对象”出现的概率严格大于零，则好对象必然存在！
+> 如何证明一定存在不含单色 $k$-团的红蓝完全图着色，或同时具有任意大围长与任意大色数的有限图？直接显式构造往往极其困难，甚至至今缺乏匹配的确定性代数方案。概率方法提供了一条非构造性的有效途径：在全体候选对象上赋予适当的概率测度，若满足性质的对象出现的概率严格大于零，则这样的对象必然存在。
 >
 > 本章沿三条逐级深化的主线展开概率组合与随机图理论：
 >
 > 1. **一阶矩、删除法与二阶矩**：当坏结构期望数小于 $1$ 时，一阶矩立刻证明存在性；即便坏结构期望较大，只要低于对象规模，删除法也能剔除全部瑕疵；而当需证明某结构“以高概率出现”时，必须借二阶矩控制相对方差。
 > 2. **局部依赖与算法化重采样**：当数以百万计的坏事件各自概率微小、整体并界却大于 $1$ 时，只要坏事件之间仅具稀疏局部依赖，Lov\'asz 局部引理便保证全部避开的概率仍为正；Moser–Tardos 重采样算法更借见证树分析将这一存在性转化为多项式期望时间内的构造算法。
-> 3. **随机图的急剧相变**：在 Erd\H{o}s–Rényi 随机图 $G(n,p)$ 中，随着平均度 $c=np$ 穿过临界点 $1$，最大连通分量从 $O(\ln n)$ 骤然跃升为占据正比例顶点的唯一巨分支；而当 $p$ 穿过 $\frac{\ln n}{n}$ 时，最后一批孤立点消失并同步触发整图连通。
+> 3. **随机图的急剧相变**：在 Erd\H{o}s–Rényi 随机图 $G(n,p)$ 中，随着平均度 $c=np$ 穿过临界点 $1$，最大连通分量从 $O(\ln n)$ 跃变为占据正比例顶点的唯一巨分支；而当 $p$ 穿过 $\frac{\ln n}{n}$ 时，最后一批孤立点消失并同步触发整图连通。
 
 ## 4.1 期望存在性、删除法与一阶/二阶矩方法
 
@@ -27,10 +27,10 @@
 > 若对任意固定 $\varepsilon>0$，当 $p\le (1-\varepsilon)p^*$ 时概率趋于 $0$ 且 $p\ge (1+\varepsilon)p^*$ 时概率趋于 $1$，则称 $p^*(n)$ 为**锐阈值**（sharp threshold）。
 
 > [!IMPORTANT] 命题 4.2（一阶矩与二阶矩方法）
-> 设 $X$ 为取非负整数值的随机变量，记 $\mu:=\mathbb{E}[X]$。
+> 设 $X$ 为取非负整数值的随机变量，记 $\mu\coloneqq\mathbb{E}[X]$。
 >
-> 1. **一阶矩方法（Markov 界）**：$\mathbb{P}(X\ge 1) \le \mathbb{E}[X]$。特别地，若 $\mathbb{E}[X]<1$，则必有 $\mathbb{P}(X=0)>0$；若 $\mu\to 0$，则 $\mathbb{P}(X\ge 1)\to 0$。
-> 2. **二阶矩方法（Chebyshev / Paley–Zygmund 界）**：当 $\mu>0$ 且 $\mathbb{E}[X^2]<\infty$ 时，
+> 1. **一阶矩方法**（Markov 界）：$\mathbb{P}(X\ge 1) \le \mathbb{E}[X]$。特别地，若 $\mathbb{E}[X]<1$，则必有 $\mathbb{P}(X=0)>0$；若 $\mu\to 0$，则 $\mathbb{P}(X\ge 1)\to 0$。
+> 2. **二阶矩方法**（Chebyshev / Paley–Zygmund 界）：当 $\mu>0$ 且 $\mathbb{E}[X^2]<\infty$ 时，
 >
 > $$
 > \mathbb{P}(X=0) \le \frac{\operatorname{Var}(X)}{\mu^2},
@@ -38,7 +38,7 @@
 >     \mathbb{P}(X>0) \ge \frac{\mu^2}{\mathbb{E}[X^2]} = \frac{1}{1 + \operatorname{Var}(X)/\mu^2}. \tag{4.1}
 > $$
 >
->   因此若**相对方差** $\frac{\operatorname{Var}(X)}{\mu^2}\to 0$，则 $\mathbb{P}(X>0)\to 1$。对和式 $X=\sum_{i=1}^M \mathbf{1}_{A_i}$，记 $i\sim j$ 表示 $i\neq j$ 且 $A_i,A_j$ 不独立，令 $\Delta:=\sum_{i\sim j}\mathbb{P}(A_i\cap A_j)$，则 $\operatorname{Var}(X)\le \mu + \Delta$，故只需 $\mu\to\infty$ 且 $\Delta = o(\mu^2)$ 即可推出 $\mathbb{P}(X>0)\to 1$。
+>   因此若**相对方差** $\frac{\operatorname{Var}(X)}{\mu^2}\to 0$，则 $\mathbb{P}(X>0)\to 1$。对和式 $X=\sum_{i=1}^M \mathbf{1}_{A_i}$，记 $i\sim j$ 表示 $i\neq j$ 且 $A_i,A_j$ 不独立，令 $\Delta\coloneqq\sum_{i\sim j}\mathbb{P}(A_i\cap A_j)$，则 $\operatorname{Var}(X)\le \mu + \Delta$，故只需 $\mu\to\infty$ 且 $\Delta = o(\mu^2)$ 即可推出 $\mathbb{P}(X>0)\to 1$。
 
 **证明.** (1) 因 $X$ 取非负整数值，恒有 $\mathbf{1}_{X\ge 1} \le X$，取期望立得 $\mathbb{P}(X\ge 1)\le\mathbb{E}[X]$。
 
@@ -60,7 +60,7 @@ $$
 
 因为相互独立对满足 $\mathbb{P}(A_i\cap A_j)-\mathbb{P}(A_i)\mathbb{P}(A_j)=0$。除以 $\mu^2$ 得 $\operatorname{Var}(X)/\mu^2 \le \frac{1}{\mu} + \frac{\Delta}{\mu^2}\to 0$。 $\blacksquare$
 
-作为一阶矩方法最著名的处女作，我们补全第 3 章留下的对角 Ramsey 数指数下界。
+作为一阶矩方法的经典应用，我们补全第 3 章留下的对角 Ramsey 数指数下界。
 
 > [!IMPORTANT] 定理 4.3（Erd\H{o}s 的 Ramsey 数指数下界）
 > 对一切整数 $k\ge 3$，对角 Ramsey 数满足 $R(k,k) > \lfloor 2^{k/2}\rfloor$；更精确地，当 $k\to\infty$ 时有 $R(k,k)\ge \bigl(\frac{1}{e\sqrt{2}}-o(1)\bigr) k\,2^{k/2}$。
@@ -75,12 +75,12 @@ $$
 
 取 $n=\lfloor 2^{k/2}\rfloor$，括号内 $\le 1$；当 $k=3$ 时 $\frac{2^{5/2}}{6}=\frac{4\sqrt{2}}{6}<1$，且对 $k\ge 3$ 因子 $\frac{2^{1+k/2}}{k!}$ 随 $k$ 严格递减，故恒有 $\mathbb{E}[X]<1$。由命题 4.2(1)，$\mathbb{P}(X=0)>0$，即存在不含单色 $K_k$ 的 $K_n$ 二着色，从而 $R(k,k) > \lfloor 2^{k/2}\rfloor$。若代入第 2 章 Stirling 公式 $k!\sim \sqrt{2\pi k}(k/e)^k$，同样由 $\mathbb{E}[X]<1$ 解出渐近下界 $n\sim \frac{k}{e\sqrt{2}}2^{k/2}$。 $\blacksquare$
 
-许多情形下，初始随机对象的坏事件期望大于 $1$，无法直接令 $\mathbb{E}[X]<1$。此时只需先放宽容忍少量瑕疵，再通过确定性的“局部修剪”把瑕疵全部清除——这便是**删除法**（alteration / deletion method）。下面的经典定理彻底粉碎了“色数大必然源于局部有三角形或大团”的直觉。
+许多情形下，初始随机对象的坏事件期望大于 $1$，无法直接令 $\mathbb{E}[X]<1$。此时只需先放宽容忍少量瑕疵，再通过确定性的“局部修剪”把瑕疵全部清除——这便是**删除法**（alteration / deletion method）。下面的经典定理否定了“色数大必然源于局部含三角形或大团”的直觉。
 
 > [!IMPORTANT] 定理 4.4（高围长高色数图的存在性）
 > 对任意给定的整数 $g\ge 3$ 与 $k\ge 3$，都存在有限简单图 $H$，其围长（最短圈长度）严格大于 $g$，且色数严格大于 $k$。
 
-**证明.** 固定常数 $\theta\in(0, 1/g)$，考察随机图 $G\sim G(n,p)$，其中边概率取为 $p:=n^{\theta-1}$（当 $n$ 充分大时 $p\in(0,1)$）。同时控制两类坏事件：
+**证明.** 固定常数 $\theta\in(0, 1/g)$，考察随机图 $G\sim G(n,p)$，其中边概率取为 $p\coloneqq n^{\theta-1}$（当 $n$ 充分大时 $p\in(0,1)$）。同时控制两类坏事件：
 
 1. **短圈总数不多于 $n/2$**：记 $X$ 为 $G$ 中长度 $\ell\in\{3,4,\dots,g\}$ 的简单圈总数。长度为 $\ell$ 的无向简单圈在 $[n]$ 中共有 $\frac{(n)_\ell}{2\ell} < n^\ell$ 个可能位置，每个出现概率为 $p^\ell$，故
 
@@ -89,7 +89,7 @@ $$
 $$
 
   由于 $g\theta < 1$，当 $n$ 充分大时 $\mathbb{E}[X] = o(n)$，由 Markov 不等式得 $\mathbb{P}(X \ge n/2) \le \frac{2\mathbb{E}[X]}{n} < \frac{1}{2}$。
-2. **最大独立集足够小**：令 $s := \bigl\lceil \frac{3}{p}\ln n\bigr\rceil = \bigl\lceil 3 n^{1-\theta}\ln n\bigr\rceil$。对任意 $s$-元顶点子集，其内部全无边的概率为 $(1-p)^{\binom{s}{2}}\le e^{-p s(s-1)/2}$，故由并界与 $\binom{n}{s}\le n^s$ 得
+2. **最大独立集足够小**：令 $s \coloneqq \bigl\lceil \frac{3}{p}\ln n\bigr\rceil = \bigl\lceil 3 n^{1-\theta}\ln n\bigr\rceil$。对任意 $s$-元顶点子集，其内部全无边的概率为 $(1-p)^{\binom{s}{2}}\le e^{-p s(s-1)/2}$，故由并界与 $\binom{n}{s}\le n^s$ 得
 
 $$
 \mathbb{P}\bigl(\alpha(G)\ge s\bigr)
@@ -99,7 +99,7 @@ $$
 
   因 $p(s-1)/2 \ge \frac{3}{2}\ln n - \frac{p}{2} > \frac{5}{4}\ln n$（对充分大 $n$），括号内 $\le n^{-1/4}\to 0$，故对充分大 $n$ 有 $\mathbb{P}(\alpha(G)\ge s) < \frac{1}{2}$。
 
-由两事件的并界，$\mathbb{P}\bigl(X<n/2\text{ 且 }\alpha(G)<s\bigr) > 1 - \frac{1}{2} - \frac{1}{2} = 0$，故必存在一张 $n$-顶点确定图 $G$ 同时满足 $X < n/2$ 与 $\alpha(G) < s$。现在实施删除操作：从 $G$ 的每一个长度 $\le g$ 的短圈中任意删去 $1$ 个顶点，得到诱导子图 $H$。由于删去顶点数至多 $X < n/2$，故 $v(H) > n/2$；所有短圈已被彻底摧毁，故 $H$ 的围长 $>g$；而删点不会增大最大独立集，故 $\alpha(H)\le \alpha(G) < s$。由于任一正常着色中每个颜色类都是独立集，色数必满足
+由两事件的并界，$\mathbb{P}\bigl(X<n/2\text{ 且 }\alpha(G)<s\bigr) > 1 - \frac{1}{2} - \frac{1}{2} = 0$，故必存在一张 $n$-顶点确定图 $G$ 同时满足 $X < n/2$ 与 $\alpha(G) < s$。现在实施删除操作：从 $G$ 的每一个长度 $\le g$ 的短圈中任意删去 $1$ 个顶点，得到诱导子图 $H$。由于删去顶点数至多 $X < n/2$，故 $v(H) > n/2$；所有短圈已被消除，故 $H$ 的围长 $>g$；而删点不会增大最大独立集，故 $\alpha(H)\le \alpha(G) < s$。由于任一正常着色中每个颜色类都是独立集，色数必满足
 
 $$
 \chi(H) \ge \frac{v(H)}{\alpha(H)}
@@ -126,7 +126,7 @@ $$
 
 又 $\mu\to\infty$，由命题 4.2(2) 立得 $\mathbb{P}(X_3>0)\to 1$。
 
-**(2)** 记 $q:=1-p$。每个顶点孤立的概率为 $q^{n-1}$，因 $np^2 = O\bigl(\frac{\ln^2 n}{n}\bigr)\to 0$ 且 $\ln(1-p) = -p + O(p^2)$，故期望孤立点数满足
+**(2)** 记 $q\coloneqq1-p$。每个顶点孤立的概率为 $q^{n-1}$，因 $np^2 = O\bigl(\frac{\ln^2 n}{n}\bigr)\to 0$ 且 $\ln(1-p) = -p + O(p^2)$，故期望孤立点数满足
 
 $$
 \mu = n(1-p)^{n-1}
@@ -134,7 +134,7 @@ $$
   = e^{-c_n}\bigl(1 + o(1)\bigr).
 $$
 
-当 $c_n\to+\infty$ 时 $\mu\to 0$，一阶矩立得 $\mathbb{P}(X>0)\to 0$。当 $c_n\to-\infty$ 时 $\mu\to+\infty$；对任意两互异顶点 $u,v$，二者同时孤立需缺少 $2(n-2)+1 = 2n-3$ 条边（边 $uv$ 只计一次！），故 $\mathbb{P}(A_u\cap A_v) = q^{2n-3} = \frac{1}{q}\mathbb{P}(A_u)\mathbb{P}(A_v)$。直接计算相对方差：
+当 $c_n\to+\infty$ 时 $\mu\to 0$，一阶矩立得 $\mathbb{P}(X>0)\to 0$。当 $c_n\to-\infty$ 时 $\mu\to+\infty$；对任意两互异顶点 $u,v$，二者同时孤立需缺少 $2(n-2)+1 = 2n-3$ 条边（边 $uv$ 只计一次），故 $\mathbb{P}(A_u\cap A_v) = q^{2n-3} = \frac{1}{q}\mathbb{P}(A_u)\mathbb{P}(A_v)$。直接计算相对方差：
 
 $$
 \begin{aligned}
@@ -149,9 +149,9 @@ $$
 由命题 4.2(2) 即得 $\mathbb{P}(X>0)\to 1$。 $\blacksquare$
 
 > [!WARNING] 反例：一阶矩趋于无穷但几乎必然不存在
-> 绝对不能由 $\mathbb{E}[X]\to+\infty$ 贸然推断 $\mathbb{P}(X>0)\to 1$！下列两个反例从“全局强相关”与“局部高密核瓶颈”两面揭示一阶矩的根本局限：
+> 不能由 $\mathbb{E}[X]\to+\infty$ 直接推断 $\mathbb{P}(X>0)\to 1$。下列两个反例从“全局强相关”与“局部高密核瓶颈”两面揭示一阶矩的根本局限：
 >
-> 1. **随机图不平衡子图反例（$\mathbb{E}[X]\to\infty$ 而 $\mathbb{P}(X>0)\to 0$）**：设 $H$ 为一个 $4$-团 $K_4$ 外加一条悬挂边构成的 $5$-顶点 $7$-边图。在 $G(n,p)$ 中取 $p := n^{-7/10}$，记 $X_H$ 为 $G$ 中 $H$ 的副本数。直接计算期望：
+> 1. **随机图不平衡子图反例（$\mathbb{E}[X]\to\infty$ 而 $\mathbb{P}(X>0)\to 0$）**：设 $H$ 为一个 $4$-团 $K_4$ 外加一条悬挂边构成的 $5$-顶点 $7$-边图。在 $G(n,p)$ 中取 $p \coloneqq n^{-7/10}$，记 $X_H$ 为 $G$ 中 $H$ 的副本数。直接计算期望：
 >
 > $$
 > \mathbb{E}[X_H] = \Theta(n^5 p^7) = \Theta(n^{5 - 49/10}) = \Theta(n^{1/10}) \to +\infty.
@@ -160,22 +160,22 @@ $$
 >   然而任何 $H$ 的副本必先包含其稠密核 $K_4$，而 $K_4$ 的期望数却满足
 >
 > $$
-> \mathbb{P}(X_H > 0) \le \mathbb{P}(G\text{ 含 }K_4) \le \mathbb{E}[X_{K_4}] = \binom{n}{4}p^6 = O(n^{4 - 42/10}) = O(n^{-1/5}) \to 0!
+> \mathbb{P}(X_H > 0) \le \mathbb{P}(G\text{ 含 }K_4) \le \mathbb{E}[X_{K_4}] = \binom{n}{4}p^6 = O(n^{4 - 42/10}) = O(n^{-1/5}) \to 0.
 > $$
 >
->   原因是：在罕见的出现 $K_4$ 的事件上（概率仅 $O(n^{-1/5})$），一旦出现一个 $K_4$，它立刻能挂出 $\Theta(np)=\Theta(n^{3/10})$ 条悬挂边，把条件均值猛拉至 $\Theta(n^{3/10})$，从而使总均值发散而实际几乎必然不存在！
-> 2. **相对方差非零反例**：若投掷一枚公平硬币 $B\in\{0,1\}$，令 $X:=n B$，则 $\mathbb{E}[X]=n/2\to\infty$，但相对方差 $\operatorname{Var}(X)/\mu^2 \equiv 1$ 不趋于零，恒有 $\mathbb{P}(X>0)=1/2$。
+>   原因是：在罕见的出现 $K_4$ 的事件上（概率仅 $O(n^{-1/5})$），一旦出现一个 $K_4$，它就能挂出 $\Theta(np)=\Theta(n^{3/10})$ 条悬挂边，把条件均值提高至 $\Theta(n^{3/10})$，从而使总均值发散而该子图实际几乎必然不存在。
+> 2. **相对方差非零反例**：若投掷一枚公平硬币 $B\in\{0,1\}$，令 $X\coloneqq n B$，则 $\mathbb{E}[X]=n/2\to\infty$，但相对方差 $\operatorname{Var}(X)/\mu^2 \equiv 1$ 不趋于零，恒有 $\mathbb{P}(X>0)=1/2$。
 
 #### 例 4.6（条件期望法去随机化：最大割 $\ge \tfrac{1}{2}|E|$ 的确定性构造）
 
-给定任意无自环带非负边权图 $G=(V,E,w)$，将每个顶点独立等概率地分入 $0$ 号或 $1$ 号侧。每条边 $e=uv$ 被割断的概率为 $1/2$，故随机割权期望 $\mathbb{E}[W]=\frac{1}{2}\sum_{e\in E} w(e)$，由此存在割权 $\ge \frac{1}{2}\sum w(e)$ 的划分。把这一存在性直接转化为确定性线性时间算法：按编号 $v_1,\dots,v_n$ 依次固定顶点所属侧，在已定前缀 $s=(x_1,\dots,x_{k-1})$ 下，条件期望 $F(s):=\mathbb{E}[W\mid s]$ 等于已跨侧边权和加上至少一端未定边权和的一半。因 $F(s)=\frac{1}{2}\bigl(F(s0)+F(s1)\bigr)$，每步只需比较 $v_k$ 连向已定 $0$-侧与 $1$-侧的边权和，选放入较轻一侧，就能保证 $F(x_1,\dots,x_n)\ge \dots \ge F(\emptyset) = \frac{1}{2}\sum w(e)$。
+给定任意无自环带非负边权图 $G=(V,E,w)$，将每个顶点独立等概率地分入 $0$ 号或 $1$ 号侧。每条边 $e=uv$ 被割断的概率为 $1/2$，故随机割权期望 $\mathbb{E}[W]=\frac{1}{2}\sum_{e\in E} w(e)$，由此存在割权 $\ge \frac{1}{2}\sum w(e)$ 的划分。把这一存在性直接转化为确定性线性时间算法：按编号 $v_1,\dots,v_n$ 依次固定顶点所属侧，在已定前缀 $s=(x_1,\dots,x_{k-1})$ 下，条件期望 $F(s)\coloneqq\mathbb{E}[W\mid s]$ 等于已跨侧边权和加上至少一端未定边权和的一半。因 $F(s)=\frac{1}{2}\bigl(F(s0)+F(s1)\bigr)$，每步只需比较 $v_k$ 连向已定 $0$-侧与 $1$-侧的边权和，选放入较轻一侧，就能保证 $F(x_1,\dots,x_n)\ge \dots \ge F(\emptyset) = \frac{1}{2}\sum w(e)$。
 
 ## 4.2 Lov\'asz 局部引理与 Moser–Tardos 算法化构造
 
 当存在 $m$ 个坏事件 $A_1,\dots,A_m$，即便每个 $\mathbb{P}(A_i)$ 极小，只要 $m$ 极大以致 $\sum_{i=1}^m \mathbb{P}(A_i) \gg 1$，一阶矩并界就会失效。如果这些坏事件之间完全相互独立，则 $\mathbb{P}\bigl(\bigcap_{i=1}^m \overline{A_i}\bigr)=\prod_{i=1}^m(1-\mathbb{P}(A_i))>0$。Lov\'asz 局部引理表明：只需每个坏事件与“绝大多数”其他坏事件相互独立，全避开概率依然严格为正。
 
 > [!NOTE] 定义 4.7（依赖图）
-> 设 $A_1,\dots,A_m$ 为概率空间中的一组事件。称无向图 $\Gamma=([m], E_\Gamma)$ 为这组事件的**依赖图**（dependency graph），若对每个 $i\in[m]$，事件 $A_i$ 与事件族 $\{A_j : j\notin \Gamma(i)\cup\{i\}\}$ 相互独立（即 $A_i$ 独立于所有非邻接事件生成的 $\sigma$-代数），其中 $\Gamma(i):=\{j\in[m] : ij\in E_\Gamma\}$ 为 $i$ 在依赖图中的开邻域，并记闭邻域 $\Gamma^+(i):=\Gamma(i)\cup\{i\}$。
+> 设 $A_1,\dots,A_m$ 为概率空间中的一组事件。称无向图 $\Gamma=([m], E_\Gamma)$ 为这组事件的**依赖图**（dependency graph），若对每个 $i\in[m]$，事件 $A_i$ 与事件族 $\{A_j : j\notin \Gamma(i)\cup\{i\}\}$ 相互独立（即 $A_i$ 独立于所有非邻接事件生成的 $\sigma$-代数），其中 $\Gamma(i)\coloneqq\{j\in[m] : ij\in E_\Gamma\}$ 为 $i$ 在依赖图中的开邻域，并记闭邻域 $\Gamma^+(i)\coloneqq\Gamma(i)\cup\{i\}$。
 
 > [!IMPORTANT] 定理 4.8（非对称 Lov\'asz 局部引理（LLL））
 > 设 $A_1,\dots,A_m$ 为一组事件，依赖图为 $\Gamma$。若存在实数 $x_1,\dots,x_m\in[0,1)$ 使得对所有 $i\in[m]$ 均满足
@@ -198,7 +198,7 @@ $$
 
 （同时由归纳保证条件事件 $\bigcap_{j\in S}\overline{A_j}$ 概率严格为正）。
 
-当 $|S|=0$（即 $S=\emptyset$）时，$\mathbb{P}(A_i)\le x_i\prod_{j\in\Gamma(i)}(1-x_j) \le x_i$，显然成立。现设 $|S|\ge 1$ 且 (4.4) 对一切基数严格小于 $|S|$ 的子集成立。将 $S$ 拆为 $S_1 := S\cap\Gamma(i)$（与 $i$ 邻接）与 $S_2 := S\setminus\Gamma(i)$（与 $i$ 非邻接），记 $E_1 := \bigcap_{j\in S_1}\overline{A_j}$、$E_2 := \bigcap_{j\in S_2}\overline{A_j}$。先验证条件事件概率为正：任取 $S=\{j_1,\dots,j_r\}$，按链式展开并调用归纳假设得 $\mathbb{P}\bigl(\bigcap_{j\in S}\overline{A_j}\bigr) = \prod_{t=1}^r \bigl(1-\mathbb{P}(A_{j_t}\mid \bigcap_{u<t}\overline{A_{j_u}})\bigr)\ge \prod_{t=1}^r(1-x_{j_t})>0$。
+当 $|S|=0$（即 $S=\emptyset$）时，$\mathbb{P}(A_i)\le x_i\prod_{j\in\Gamma(i)}(1-x_j) \le x_i$，显然成立。现设 $|S|\ge 1$ 且 (4.4) 对一切基数严格小于 $|S|$ 的子集成立。将 $S$ 拆为 $S_1 \coloneqq S\cap\Gamma(i)$（与 $i$ 邻接）与 $S_2 \coloneqq S\setminus\Gamma(i)$（与 $i$ 非邻接），记 $E_1 \coloneqq \bigcap_{j\in S_1}\overline{A_j}$、$E_2 \coloneqq \bigcap_{j\in S_2}\overline{A_j}$。先验证条件事件概率为正：任取 $S=\{j_1,\dots,j_r\}$，按链式展开并调用归纳假设得 $\mathbb{P}\bigl(\bigcap_{j\in S}\overline{A_j}\bigr) = \prod_{t=1}^r \bigl(1-\mathbb{P}(A_{j_t}\mid \bigcap_{u<t}\overline{A_{j_u}})\bigr)\ge \prod_{t=1}^r(1-x_{j_t})>0$。
 
 若 $S_1=\emptyset$，因 $A_i$ 与 $E_2$ 独立，直接得 $\mathbb{P}(A_i\mid E_2)=\mathbb{P}(A_i)\le x_i$。若 $S_1\neq\emptyset$，展开条件概率：
 
@@ -222,7 +222,7 @@ $$
 > [!IMPORTANT] 推论 4.9（对称 LLL 与有界依赖 $k$-SAT 可满足性）
 > 若每个事件满足 $\mathbb{P}(A_i)\le p$ 且依赖图最大度不超过 $d\ge 1$，当 $e\,p\,(d+1)\le 1$ 时必有 $\mathbb{P}\bigl(\bigcap_{i=1}^m \overline{A_i}\bigr)>0$。特别地，若一个 $k$-CNF 公式的每个子句含 $k$ 个互异变元，且每个子句至多与 $d$ 个其他子句共享变元，只要 $e(d+1)\le 2^k$，该公式必可满足。
 
-**证明.** 取统一参数 $x_i := \frac{1}{d+1}\in(0,1)$。利用熟知不等式 $(1-\frac{1}{d+1})^d = (1+\frac{1}{d})^{-d} > e^{-1}$，得
+**证明.** 取统一参数 $x_i \coloneqq \frac{1}{d+1}\in(0,1)$。利用熟知不等式 $(1-\frac{1}{d+1})^d = (1+\frac{1}{d})^{-d} > e^{-1}$，得
 
 $$
 x_i \prod_{j\in\Gamma(i)}(1-x_j) \ge \frac{1}{d+1}\left(1-\frac{1}{d+1}\right)^d > \frac{1}{e(d+1)} \ge p \ge \mathbb{P}(A_i),
@@ -230,16 +230,16 @@ $$
 
 代入定理 4.8 即证。对 $k$-CNF，均匀随机赋值使每条子句为假的概率恰为 $p=2^{-k}$，共享变元的子句间连边即构成合法依赖图。 $\blacksquare$
 
-经典 LLL 的下界 $\prod_{i=1}^m(1-x_i)$ 虽严格为正，却随 $m$ 指数衰减，因此简单重随机采样需要指数时间才能撞中解。在变量模型下，Moser–Tardos 提出的极简局部重采样算法彻底打破了这一壁垒。
+经典 LLL 的下界 $\prod_{i=1}^m(1-x_i)$ 虽严格为正，却随 $m$ 指数衰减，因此简单重随机采样需要指数时间才能撞中解。在变量模型下，Moser–Tardos 提出的局部重采样算法克服了这一障碍。
 
 > [!NOTE] 定义 4.10（变量模型下的 Moser–Tardos 重采样算法与见证树）
-> 设 $\mathcal{P}=\{P_1,\dots,P_n\}$ 为一族相互独立的离散随机变量，坏事件族 $\mathcal{A}=\{A_1,\dots,A_m\}$ 中每个事件 $A$ 仅由其依赖变量子集 $\mathrm{vbl}(A)\subseteq\mathcal{P}$ 决定。定义依赖邻域 $\Gamma(A):=\{B\in\mathcal{A}\setminus\{A\} : \mathrm{vbl}(A)\cap\mathrm{vbl}(B)\neq\emptyset\}$ 与 $\Gamma^+(A):=\Gamma(A)\cup\{A\}$。
+> 设 $\mathcal{P}=\{P_1,\dots,P_n\}$ 为一族相互独立的离散随机变量，坏事件族 $\mathcal{A}=\{A_1,\dots,A_m\}$ 中每个事件 $A$ 仅由其依赖变量子集 $\mathrm{vbl}(A)\subseteq\mathcal{P}$ 决定。定义依赖邻域 $\Gamma(A)\coloneqq\{B\in\mathcal{A}\setminus\{A\} : \mathrm{vbl}(A)\cap\mathrm{vbl}(B)\neq\emptyset\}$ 与 $\Gamma^+(A)\coloneqq\Gamma(A)\cup\{A\}$。
 >
 > **Moser–Tardos 重采样算法**：先独立采样 $\mathcal{P}$ 的全部变量；只要当前赋值下仍有坏事件发生，按任意固定或随机规则选出一个已发生的坏事件 $A$，仅将 $\mathrm{vbl}(A)$ 内的变量独立重新采样，重复直至无任何坏事件发生并输出当前赋值。
 >
 > 记算法运行过程中依次被重采样的事件日志为序列 $C=(C_1, C_2, \dots)$。对日志中第 $t$ 步（设 $C_t=A$），如下构造对应的有根标号树——**见证树** $\tau_C(t)$：先建根节点标为 $C_t$；然后按时间倒序 $s=t-1, t-2, \dots, 1$ 依次考察 $C_s$，若当前树中存在节点 $v$ 满足 $\mathrm{vbl}(C_s)\cap\mathrm{vbl}(A_v)\neq\emptyset$（即 $C_s\in\Gamma^+(A_v)$），则选出深度最大的此类节点 $v$（同深度任按固定编号打破平局），在 $v$ 下新增子节点标为 $C_s$；否则跳过 $C_s$。称一棵有根标号树 $\tau$ 为**合规见证树**，若任意父节点 $u$ 的各子节点标号互不相同且皆属于 $\Gamma^+(A_u)$。
 
-注意见证树构造的两条决定性组合性质：(i) 同一深度的任意两个节点所对应的事件标号必不共享变量（否则后插入者本应挂在更深一层），因此对任意合规见证树，父节点的子节点标号必然两两互异；(ii) 对同一事件 $A$ 的不同重采样步 $t_1 < t_2$，在构造 $\tau_C(t_2)$ 扫描至 $s=t_1$ 时，$A$ 与已有标号 $A$ 必然相交，故 $\tau_C(t_2)$ 中标号为 $A$ 的节点数严格大于 $\tau_C(t_1)$，从而同一执行日志中不会出现两棵完全相同的见证树！
+注意见证树构造的两条决定性组合性质：(i) 同一深度的任意两个节点所对应的事件标号必不共享变量（否则后插入者本应挂在更深一层），因此对任意合规见证树，父节点的子节点标号必然两两互异；(ii) 对同一事件 $A$ 的不同重采样步 $t_1 < t_2$，在构造 $\tau_C(t_2)$ 扫描至 $s=t_1$ 时，$A$ 与已有标号 $A$ 必然相交，故 $\tau_C(t_2)$ 中标号为 $A$ 的节点数严格大于 $\tau_C(t_1)$，从而同一执行日志中不会出现两棵完全相同的见证树。
 
 > [!IMPORTANT] 引理 4.11（见证树出现概率的随机表耦合界）
 > 对任意固定合规见证树 $\tau$，称“$\tau$ 在执行中出现”，若存在某步 $t$ 使 $\tau_C(t)=\tau$。则
@@ -250,7 +250,7 @@ $$
 
 **证明.** 采用预先采样耦合模型：在算法启动前，为每个随机变量 $P\in\mathcal{P}$ 预先独立生成一张无穷样本序列 $P^{(0)}, P^{(1)}, P^{(2)}, \dots$，初始赋值读入第 $0$ 项，每当某变量被重采样时按顺序读取下一项。显然该随机表实现与在线重采样同分布。
 
-固定一棵合规见证树 $\tau$。按节点深度从大到小（同层按节点顺序，即反推时间顺序）遍历 $\tau$ 的所有节点 $v\in V(\tau)$，检查事件 $A_v$ 在其对应变量“各自当前最新表槽”上是否成立（称为 $\tau$-校验）：每检查一个节点 $v$，对每个 $P\in\mathrm{vbl}(A_v)$ 读入 $P$ 尚未被更深节点消耗的下一个槽位；因同深度节点两两不共享变量，每个节点 $v$ 在树中的严格后代与更深层节点决定了它消耗的是哪一个确定槽号 $k(v,P)$！关键在于：若存在步数 $t$ 使 $\tau_C(t)=\tau$，则在真实的执行日志 $C$ 中，对 $\tau$ 的每个节点 $v$ 及其每个变量 $P\in\mathrm{vbl}(A_v)$，日志中在 $v$ 之前触发过含 $P$ 的重采样事件，*恰好就是* $\tau$ 中比 $v$ 更深且依赖 $P$ 的那些节点（若存在未纳入 $\tau$ 的更早含 $P$ 事件，倒序扫描时它必因与 $v$ 共享 $P$ 而被挂入 $\tau$ 中比 $v$ 更深处，矛盾！）。
+固定一棵合规见证树 $\tau$。按节点深度从大到小（同层按节点顺序，即反推时间顺序）遍历 $\tau$ 的所有节点 $v\in V(\tau)$，检查事件 $A_v$ 在其对应变量“各自当前最新表槽”上是否成立（称为 $\tau$-校验）：每检查一个节点 $v$，对每个 $P\in\mathrm{vbl}(A_v)$ 读入 $P$ 尚未被更深节点消耗的下一个槽位；因同深度节点两两不共享变量，每个节点 $v$ 在树中的严格后代与更深层节点决定了它消耗的是哪一个确定槽号 $k(v,P)$。关键在于：若存在步数 $t$ 使 $\tau_C(t)=\tau$，则在真实的执行日志 $C$ 中，对 $\tau$ 的每个节点 $v$ 及其每个变量 $P\in\mathrm{vbl}(A_v)$，日志中在 $v$ 之前触发过含 $P$ 的重采样事件，*恰好就是* $\tau$ 中比 $v$ 更深且依赖 $P$ 的那些节点（若存在未纳入 $\tau$ 的更早含 $P$ 事件，倒序扫描时它必因与 $v$ 共享 $P$ 而被挂入 $\tau$ 中比 $v$ 更深处，矛盾）。
 
 由此推出：若 $\tau$ 在执行中出现，则每个节点 $v\in V(\tau)$ 在预设的各自互不重叠的独立样本槽位 $\{P^{(k(v,P))}\}_{P\in\mathrm{vbl}(A_v)}$ 上必然同时触发事件 $A_v$。因不同节点读取的槽位两两独立，所有 $A_v$ 在各自槽位上同时发生的概率恰好等于 $\prod_{v\in V(\tau)} \mathbb{P}(A_v)$，证毕。 $\blacksquare$
 
@@ -303,7 +303,7 @@ $$
 
 ## 4.3 Erd\H{o}s–Rényi 随机图 $G(n,p)$ 连通性与巨分支相变
 
-现在将概率工具聚焦于 $G(n,p)$ 的两个全局拓扑相变：连通性阈值 $p=\frac{\ln n}{n}$ 与巨分支涌现阈值 $p=\frac{1}{n}$。命题 4.5(2) 已锁定孤立点消失于 $\frac{\ln n}{n}$，要将其升格为整图连通的精确极限定理，必须排除大小介于 $2$ 与 $\lfloor n/2\rfloor$ 之间的中等连通分量。
+现在将概率工具聚焦于 $G(n,p)$ 的两个全局拓扑相变：连通性阈值 $p=\frac{\ln n}{n}$ 与巨分支涌现阈值 $p=\frac{1}{n}$。命题 4.5(2) 已确定孤立点消失于 $\frac{\ln n}{n}$，要将其推进为整图连通的精确极限定理，必须排除大小介于 $2$ 与 $\lfloor n/2\rfloor$ 之间的中等连通分量。
 
 > [!IMPORTANT] 引理 4.13（中等连通分量的生成树与割排除界）
 > 设 $p = \frac{\ln n + c}{n}$（其中 $c\in{\mathbb{R}}$ 为任意固定常数或满足 $c=c_n=o(\ln n)$ 且 $c_n\ge -\frac{1}{5}\ln n$）。则 $G(n,p)$ 中存在顶点数 $k\in[2, \lfloor n/2\rfloor]$ 的连通分量的概率趋于 $0$。
@@ -317,7 +317,7 @@ $$
 
 分两段估计（因假设 $c_n\ge -\frac{1}{5}\ln n$，对充分大 $n$ 有 $np\ge \frac{4}{5}\ln n$）：
 
-1. **小分量 $2\le k\le n/4$**：此时 $n-k\ge \frac{3}{4}n$，代入得 $p_k \le p^{-1} (e n p\, e^{-3np/4})^k$。令 $b := e n p\, e^{-3np/4} \le e\ln n\cdot n^{-3/5} = o(n^{-1/2})$，于是
+1. **小分量 $2\le k\le n/4$**：此时 $n-k\ge \frac{3}{4}n$，代入得 $p_k \le p^{-1} (e n p\, e^{-3np/4})^k$。令 $b \coloneqq e n p\, e^{-3np/4} \le e\ln n\cdot n^{-3/5} = o(n^{-1/2})$，于是
 
 $$
 \sum_{2\le k\le n/4} p_k
@@ -341,7 +341,7 @@ $$ $\blacksquare$
 > \lim_{n\to\infty} \mathbb{P}\bigl(G(n,p)\text{ 连通}\bigr) = e^{-e^{-c}}. \tag{4.6}
 > $$
 
-**证明.** 由引理 4.13，以 $1-o(1)$ 的概率 $G(n,p)$ 不含大小在 $[2,\lfloor n/2\rfloor]$ 的连通分量；因而图连通当且仅当孤立点数 $X=0$（差一个 $o(1)$ 事件）。下证 $\mathbb{P}(X=0)\to e^{-\lambda}$，其中 $\lambda:=e^{-c}$。
+**证明.** 由引理 4.13，以 $1-o(1)$ 的概率 $G(n,p)$ 不含大小在 $[2,\lfloor n/2\rfloor]$ 的连通分量；因而图连通当且仅当孤立点数 $X=0$（差一个 $o(1)$ 事件）。下证 $\mathbb{P}(X=0)\to e^{-\lambda}$，其中 $\lambda\coloneqq e^{-c}$。
 
 固定任意正整数 $r$，计算 $X$ 的 $r$ 阶组合矩 $\mathbb{E}\bigl[\binom{X}{r}\bigr]$：任选 $r$ 个顶点同时孤立需缺去 $r(n-r)+\binom{r}{2} = rn - \frac{r(r+1)}{2}$ 条边，故
 
@@ -365,7 +365,7 @@ $$
 
 先固定 $s$ 令 $n\to\infty$，两侧分别收敛至 $e^{-\lambda}$ 的 $2s+1$ 阶与 $2s$ 阶 Taylor 部分和；再令 $s\to\infty$，夹逼立得 $\lim_{n\to\infty}\mathbb{P}(X=0) = e^{-\lambda} = e^{-e^{-c}}$。 $\blacksquare$
 
-比连通性阈值 $\frac{\ln n}{n}$ 稀疏一个对数因子的尺度是稀疏随机图 $G(n, c/n)$（平均度常数 $c>0$）。在这一尺度下，尽管仍有 $\approx e^{-c}n$ 个孤立点（图远未连通），但在 $c=1$ 处却发生着统计物理式的二阶相变：全图最大的连通分量大小 $L_1(G)$ 从 $O(\ln n)$ 突变至 $\Theta(n)$。揭示这一相变的钥匙是 Galton–Watson 分支过程。
+比连通性阈值 $\frac{\ln n}{n}$ 稀疏一个对数因子的尺度是稀疏随机图 $G(n, c/n)$（平均度常数 $c>0$）。在这一尺度下，尽管仍有 $\approx e^{-c}n$ 个孤立点（图远未连通），但在 $c=1$ 处却发生着统计物理式的二阶相变：全图最大的连通分量大小 $L_1(G)$ 从 $O(\ln n)$ 突变至 $\Theta(n)$。刻画这一相变的核心工具是 Galton–Watson 分支过程。
 
 > [!NOTE] 定义 4.15（Poisson($c$) 分支过程与灭绝概率）
 > 设从单个根节点开始，每个节点独立产生服从 $\mathrm{Poisson}(c)$ 分布的子节点数（概率母函数 $g(s)=\sum_{k\ge 0} e^{-c}\frac{c^k}{k!}s^k = e^{c(s-1)}$）。称该分支过程在有限代内终止的概率 $q=q(c)\in(0,1]$ 为**灭绝概率**（extinction probability），它恰好是不动点方程
@@ -374,9 +374,9 @@ $$
 > q = e^{c(q-1)} \tag{4.7}
 > $$
 >
-> 在 $[0,1]$ 上的最小非负根；定义存活概率 $\zeta(c) := 1 - q(c)$。
+> 在 $[0,1]$ 上的最小非负根；定义存活概率 $\zeta(c) \coloneqq 1 - q(c)$。
 
-检查凸函数 $\phi(s):=e^{c(s-1)}-s$：$\phi(0)=e^{-c}>0$，$\phi(1)=0$，$\phi'(1)=c-1$。当 $c\le 1$ 时 $\phi(s)$ 在 $[0,1)$ 严格为正，唯一根为 $q=1$（必然灭绝，$\zeta(c)=0$）；当 $c>1$ 时 $\phi'(1)>0$，在 $(0,1)$ 内存在唯一灭绝根 $q(c)<1$，从而 $\zeta(c)>0$。
+检查凸函数 $\phi(s)\coloneqq e^{c(s-1)}-s$：$\phi(0)=e^{-c}>0$，$\phi(1)=0$，$\phi'(1)=c-1$。当 $c\le 1$ 时 $\phi(s)$ 在 $[0,1)$ 严格为正，唯一根为 $q=1$（必然灭绝，$\zeta(c)=0$）；当 $c>1$ 时 $\phi'(1)>0$，在 $(0,1)$ 内存在唯一灭绝根 $q(c)<1$，从而 $\zeta(c)>0$。
 
 > [!IMPORTANT] 定理 4.16（Erd\H{o}s–Rényi 巨分支相变定理）
 > 设 $c>0$ 为固定常数，记 $L_1(G)\ge L_2(G)$ 分别为 $G(n, c/n)$ 中最大与第二大连通分量的顶点数。以概率 $1-o(1)$（即渐近几乎必然）成立：
@@ -394,7 +394,7 @@ $$
 >
 > （在临界窗口 $c=1$ 处，$L_1(G)=\Theta_p(n^{2/3})$。）
 
-**证明.** 采用广度优先（BFS）探索随机游走刻画单个顶点 $v$ 所在连通分量 $C(v)$ 的规模：初始活跃队列 $Q_0=\{v\}$、已探索集 $E_0=\emptyset$。第 $t\ge 1$ 步若 $Q_{t-1}\neq\emptyset$，弹出队首点 $u_t$，将 $u_t$ 在未访问点集 $U_{t-1}:=V\setminus(E_{t-1}\cup Q_{t-1})$ 中的全部新邻点入队，记新增数为 $X_t\sim \mathrm{Bin}(|U_{t-1}|, p)$。队列大小满足递推 $|Q_t| = |Q_{t-1}| + X_t - 1$，而探索恰在首次归零时刻 $T=\inf\{t\ge 1 : |Q_t|=0\}$ 终止，且 $|C(v)| = T$。特别地，$|C(v)|\ge k$ 等价于对所有 $1\le t\le k-1$ 均有 $\sum_{j=1}^t X_j \ge t$（尤须 $S_k := \sum_{j=1}^k X_j \ge k-1$）。
+**证明.** 采用广度优先（BFS）探索随机游走刻画单个顶点 $v$ 所在连通分量 $C(v)$ 的规模：初始活跃队列 $Q_0=\{v\}$、已探索集 $E_0=\emptyset$。第 $t\ge 1$ 步若 $Q_{t-1}\neq\emptyset$，弹出队首点 $u_t$，将 $u_t$ 在未访问点集 $U_{t-1}\coloneqq V\setminus(E_{t-1}\cup Q_{t-1})$ 中的全部新邻点入队，记新增数为 $X_t\sim \mathrm{Bin}(|U_{t-1}|, p)$。队列大小满足递推 $|Q_t| = |Q_{t-1}| + X_t - 1$，而探索恰在首次归零时刻 $T=\inf\{t\ge 1 : |Q_t|=0\}$ 终止，且 $|C(v)| = T$。特别地，$|C(v)|\ge k$ 等价于对所有 $1\le t\le k-1$ 均有 $\sum_{j=1}^t X_j \ge t$（尤须 $S_k \coloneqq \sum_{j=1}^k X_j \ge k-1$）。
 
 **预备（乘法 Chernoff 界）**。先给出一组供本证明调用的自洽尾界：设 $Y_1,\dots,Y_N\in\{0,1\}$ 相互独立且 $\mathbb{P}(Y_i=1)=p_i$，记 $Z=\sum_{i=1}^N Y_i$ 与 $\mu=\mathbb{E}[Z]=\sum_{i=1}^N p_i>0$。对任意 $t\in{\mathbb{R}}$，由 $1+u\le e^u$ 得 $\mathbb{E}[e^{tY_i}]=1+(e^t-1)p_i\le\exp((e^t-1)p_i)$，独立性给出 $\mathbb{E}[e^{tZ}]\le\exp((e^t-1)\mu)$。对上尾（$\delta>0$），取 $e^t=1+\delta$（$t>0$），由 Markov 不等式及初等界 $(1+\delta)\ln(1+\delta)-\delta\ge \frac{\delta^2}{2+\delta}$（求二阶导易验非负）得
 
@@ -418,17 +418,17 @@ $$
   = \exp\bigl(-\eta(c) k + O(1)\bigr),
 $$
 
-其中 $\eta(c):=\frac{(1-c)^2}{1+c}>0$。取 $k := \lceil \frac{2}{\eta(c)}\ln n\rceil$，对全部 $n$ 个顶点作并界得 $\mathbb{P}(L_1(G)\ge k) \le n\cdot O(n^{-2}) = O(n^{-1})\to 0$。
+其中 $\eta(c)\coloneqq\frac{(1-c)^2}{1+c}>0$。取 $k \coloneqq \lceil \frac{2}{\eta(c)}\ln n\rceil$，对全部 $n$ 个顶点作并界得 $\mathbb{P}(L_1(G)\ge k) \le n\cdot O(n^{-2}) = O(n^{-1})\to 0$。
 
-**(2) 超临界相（$c>1$）的耦合与巨分支唯一性**。记 $k_- := \lceil B\ln n\rceil$（$B$ 充分大）与 $k_+ := \lceil n^{2/3}\rceil$，分三步建立相变骨架：
+**(2) 超临界相（$c>1$）的耦合与巨分支唯一性**。记 $k_- \coloneqq \lceil B\ln n\rceil$（$B$ 充分大）与 $k_+ \coloneqq \lceil n^{2/3}\rceil$，分三步建立相变骨架：
 
-- **第一步（排除中间规模分量）**：对任一顶点 $v$，在探索前 $k$ 步内（$k_-\le k\le k_+$），若队列尚未停止且 $|C(v)|\le k_+$，则未访问点数始终满足 $|U_{t-1}| \ge n - k_+ = n(1-o(1))$。故每步 $X_t$ 随机控制一个独立 $\mathrm{Bin}(n-k_+, c/n)$（均值 $c':=c(1-n^{-1/3}) > 1$）。若 $|C(v)|=k\in[k_-, k_+]$，则必有 $S_k = k-1 < c' k$。由下尾 Chernoff 界，$\mathbb{P}(S_k < k)\le \exp(-\frac{(c'-1)^2}{2c'}k)$；取 $B$ 充分大便使 $n\sum_{k=k_-}^{k_+}\mathbb{P}(|C(v)|=k) = o(1)$。因此以 $1-o(1)$ 概率，全图*没有任何*规模落于 $[k_-, k_+]$ 的分量！
-- **第二步（“洒边”保证大分量唯一）**：将 $G(n,p)$ 视为 $G_1\cup G_2$，其中 $G_1\sim G(n,p_1)$ 取 $p_1 = \frac{c-\varepsilon_n}{n}$（$\varepsilon_n=n^{-1/4}$），再独立洒入极稀疏边集 $G_2\sim G(n,p_2)$（$p_2\approx \frac{\varepsilon_n}{n}$）使 $1-(1-p_1)(1-p_2)=p$。由第一步，$G_1$ 的大分量均至少含 $k_+=n^{2/3}$ 个顶点（至多 $n^{1/3}$ 个大分量）。任意两个不相交大分量在 $G_2$ 中完全无边相连的概率至多为 $(1-p_2)^{k_+^2} \le \exp\bigl(-n^{-5/4}\cdot n^{4/3}\bigr) = \exp(-n^{1/12})$。对至多 $\binom{n^{1/3}}{2}$ 对大分量作并界，以 $1-o(1)$ 概率所有大分量被 $G_2$ 合并为唯一巨分支，余下分量全不超过 $k_-=O(\ln n)$！
+- **第一步（排除中间规模分量）**：对任一顶点 $v$，在探索前 $k$ 步内（$k_-\le k\le k_+$），若队列尚未停止且 $|C(v)|\le k_+$，则未访问点数始终满足 $|U_{t-1}| \ge n - k_+ = n(1-o(1))$。故每步 $X_t$ 随机控制一个独立 $\mathrm{Bin}(n-k_+, c/n)$（均值 $c'\coloneqq c(1-n^{-1/3}) > 1$）。若 $|C(v)|=k\in[k_-, k_+]$，则必有 $S_k = k-1 < c' k$。由下尾 Chernoff 界，$\mathbb{P}(S_k < k)\le \exp(-\frac{(c'-1)^2}{2c'}k)$；取 $B$ 充分大便使 $n\sum_{k=k_-}^{k_+}\mathbb{P}(|C(v)|=k) = o(1)$。因此以 $1-o(1)$ 概率，全图*没有任何*规模落于 $[k_-, k_+]$ 的分量。
+- **第二步（“洒边”保证大分量唯一）**：将 $G(n,p)$ 视为 $G_1\cup G_2$，其中 $G_1\sim G(n,p_1)$ 取 $p_1 = \frac{c-\varepsilon_n}{n}$（$\varepsilon_n=n^{-1/4}$），再独立洒入极稀疏边集 $G_2\sim G(n,p_2)$（$p_2\approx \frac{\varepsilon_n}{n}$）使 $1-(1-p_1)(1-p_2)=p$。由第一步，$G_1$ 的大分量均至少含 $k_+=n^{2/3}$ 个顶点（至多 $n^{1/3}$ 个大分量）。任意两个不相交大分量在 $G_2$ 中完全无边相连的概率至多为 $(1-p_2)^{k_+^2} \le \exp\bigl(-n^{-5/4}\cdot n^{4/3}\bigr) = \exp(-n^{1/12})$。对至多 $\binom{n^{1/3}}{2}$ 对大分量作并界，以 $1-o(1)$ 概率所有大分量被 $G_2$ 合并为唯一巨分支，余下分量全不超过 $k_-=O(\ln n)$。
 - **第三步（锁定巨分支比例 $\zeta(c)$）**：记 $W$ 为属于小分量（$|C(v)|\le k_-$）的顶点数，则 $L_1(G)=n-W$。在步数 $\le k_-=O(\ln n)$ 内，每步二项分布 $\mathrm{Bin}(n-O(\ln n), c/n)$ 与 $\mathrm{Poisson}(c)$ 的总变差距离为 $O(\frac{\ln n}{n})$，步内总耦合误差 $O(\frac{\ln^2 n}{n})\to 0$，从而每个顶点属于小分量的概率 $\mathbb{P}(|C(v)|\le k_-)\to q(c)$，即 $\mathbb{E}[W] = (q(c)+o(1))n$。再对两不同顶点 $u,v$ 的探索过程依次运行：先探索 $C(u)$（至多占 $k_-$ 点），再在余下 $n-k_-$ 点中探索 $C(v)$，两事件近乎独立，得 $\mathbb{E}[W^2] = \bigl(q(c)^2 + o(1)\bigr)n^2$，即 $\operatorname{Var}(W)=o(n^2)$。由 Chebyshev 不等式即证 $W=(q(c)+o_p(1))n$，进而 $L_1(G) = \bigl(1-q(c)+o_p(1)\bigr)n = \bigl(\zeta(c)+o_p(1)\bigr)n$。 $\blacksquare$
 
 #### 例 4.17（连通性临界窗标定与超临界存活概率数值对照）
 
-在定理 4.14 中，当 $c=0$（即恰取 $p=\frac{\ln n}{n}$）时，极限连通概率仅约为 $e^{-1}\approx 0.3679$，远未达到高概率连通；要使极限连通概率恰为 $1/2$，需取 $c = -\ln(\ln 2)\approx 0.3665$，仅比 $c=0$ 高出 $\frac{0.3665}{n}$ 的微小窗口。另一方面，在定理 4.16 中对 (4.7) 作不动点迭代 $q_{t+1}=e^{c(q_t-1)}$：当 $c=1.2$ 时得 $\zeta(1.2)\approx 0.3137$；当 $c=1.5$ 时 $\zeta(1.5)\approx 0.5828$；当 $c=2.0$ 时 $\zeta(2.0)\approx 0.7968$——平均度刚翻倍至 $2$，巨分支便已吞并全图近 $80\%$ 的顶点。
+在定理 4.14 中，当 $c=0$（即恰取 $p=\frac{\ln n}{n}$）时，极限连通概率仅约为 $e^{-1}\approx 0.3679$，远未达到高概率连通；要使极限连通概率恰为 $1/2$，需取 $c = -\ln(\ln 2)\approx 0.3665$，仅比 $c=0$ 高出 $\frac{0.3665}{n}$ 的微小窗口。另一方面，在定理 4.16 中对 (4.7) 作不动点迭代 $q_{t+1}=e^{c(q_t-1)}$：当 $c=1.2$ 时得 $\zeta(1.2)\approx 0.3137$；当 $c=1.5$ 时 $\zeta(1.5)\approx 0.5828$；当 $c=2.0$ 时 $\zeta(2.0)\approx 0.7968$——平均度刚翻倍至 $2$，巨分支便已包含全图近 $80\%$ 的顶点。
 
 ## 4.4 算法镜像：Rust 实现 Moser–Tardos 求解器与随机图相变扫描
 
@@ -628,9 +628,9 @@ avg_resamp=2.26, max=7, MT_ub=7.50
 实测结果与理论断言高度贴合：在 Moser–Tardos $5$-SAT 实验中，$200$ 次独立运行 $100\%$ 迅速收敛至满足赋值，实测平均重采样次数仅 $2.26$ 次（最大 $7$ 次），严格低于定理 4.12 的理论期望上界 $7.50$；在 $n=4000$ 的随机图相变扫描中，$c=0.5, 0.8$ 时最大分量占比微乎其微，$c=1.0$ 处出现临界涨落（且第二大分量 $L_2$ 同步达峰 $87.6$），而跨过 $c=1$ 后 $L_1/n$ 精确贴合分支存活曲线 $\zeta(c)$（$c=1.5, 2.0, 3.0$ 误差均低于 $10^{-2}$），同时 $L_2$ 迅速回落至 $O(\ln n)$，直观见证了巨分支的唯一性。
 
 > [!NOTE] 多维视角与跨卷贯通：概率方法在图论、算法与伪随机中的辐射
-> 本章的概率引擎与本书其他章节形成紧密的理论回环：
+> 本章的概率方法与本书其他章节存在紧密联系：
 >
-> 1. **随机化算法与去随机化接口**：例 4.6 的条件期望法展示了将一阶矩存在性转为确定性算法的通用模板，而 Moser–Tardos 算法将非构造的 LLL 直接升格为激光式局部重采样；第 5 章性质检测与第 15 章的随机复杂度类 $\mathsf{BPP}/\mathsf{RP}$ 与局部可检验证明（PCP）将进一步量化随机比特的节省与伪随机替代。
+> 1. **随机化算法与去随机化接口**：例 4.6 的条件期望法展示了将一阶矩存在性转为确定性算法的通用模板，而 Moser–Tardos 算法将非构造性的 LLL 转化为局部重采样算法；第 5 章性质检测与第 15 章的随机复杂度类 $\mathsf{BPP}/\mathsf{RP}$ 与局部可检验证明（PCP）将进一步量化随机比特的节省与伪随机替代。
 > 2. **谱图论与扩展图接口**：第 6 章将揭示随机 $d$-正则图以高概率成为近乎最优的谱扩展图，并与这里 $G(n,p)$ 的连通性、割集中现象共享同一套 Chernoff 与并界技术。
 > 3. **统计物理与相变接口**：随机图 $G(n,c/n)$ 在 $c=1$ 的巨分支涌现，正是渗流理论与平均场相变的离散原型，而临界窗 $p=\frac{\ln n+c}{n}$ 的双指数极值分布 $e^{-e^{-c}}$（Gumbel 分布）与卷二·第 19 章的大数律及 Poisson 逼近遥相呼应。
 

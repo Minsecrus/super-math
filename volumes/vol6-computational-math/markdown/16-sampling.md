@@ -1,9 +1,9 @@
-# 第 16 章 马尔可夫链采样、扩散动力学与变分推断
+# 第 16 章 Markov 链采样、扩散动力学与变分推断
 
 > [!TIP] 高维后验推断的两大陷阱：模式困锁与渐近偏差
-> 考虑从相距甚远的双峰高维后验分布 $\pi(x) \propto e^{-U(x)}$ 中计算期望 $\mathbb{E}_\pi[f(X)]$，其中归一化常数 $Z = \int e^{-U(x)}\,\mathrm{d} x$ 不可解析求值。若直接用局部随机游走采样，马尔可夫链可能在一侧高密度峰内平稳游走数万步却从未跨越低密度谷地，所有诊断指标看似收敛，实则仅估计了局部条件均值；反之，若为了加速混合而采用大步长离散化 Langevin 动力学，样本彼此几乎独立、有效样本量极高，但链的极限平稳分布却系统性偏离真实目标 $\pi$。
+> 考虑从相距甚远的双峰高维后验分布 $\pi(x) \propto e^{-U(x)}$ 中计算期望 $\mathbb{E}_\pi[f(X)]$，其中归一化常数 $Z = \int e^{-U(x)}\,\mathrm{d} x$ 不可解析求值。若直接用局部随机游走采样，Markov 链可能在一侧高密度峰内平稳游走数万步却从未跨越低密度谷地，所有诊断指标看似收敛，实则仅估计了局部条件均值；反之，若为了加速混合而采用大步长离散化 Langevin 动力学，样本彼此几乎独立、有效样本量极高，但链的极限平稳分布却系统性偏离真实目标 $\pi$。
 >
-> 面对高维复杂概率分布的近似推断，现代计算数学发展出“马尔可夫链采样”与“变分优化”两条互补路径，并在 Wasserstein 测度几何中实现了深刻统一。本章沿着三条主线展开：
+> 面对高维复杂概率分布的近似推断，现代计算数学发展出“Markov 链采样”与“变分优化”两条互补路径，并在 Wasserstein 测度几何中实现了统一。本章沿着三条主线展开：
 >
 > 1. **离散 MCMC 与谱混合理论**：证明 Metropolis–Hastings 的细致平衡与归一化常数消去机制，建立谱隙对总变差混合时间的定量控制，以及电导（Cheeger 常数）刻画跨峰瓶颈的几何界；
 > 2. **连续扩散动力学与辛采样**：推导过阻尼/欠阻尼 Langevin 方程（ULA/MALA）与保体积 HMC，用对数 Sobolev 不等式（LSI）完整证明强对数凹目标下 KL 散度的指数衰减，并剖析 ULA 步长偏差反例；
@@ -11,7 +11,7 @@
 
 ## 16.1 MCMC 细致平衡、Metropolis–Hastings 与谱隙混合时间
 
-马尔可夫链蒙特卡洛（MCMC）的核心思想是构造以目标分布 $\pi$ 为唯一平稳分布的遍历马尔可夫链，使时间平均依大数定律收敛至空间期望。
+Markov 链蒙特卡洛（MCMC）的核心思想是构造以目标分布 $\pi$ 为唯一平稳分布的遍历 Markov 链，使时间平均依大数定律收敛至空间期望。
 
 > [!NOTE] 定义 16.1（转移核、细致平衡与总变差混合时间）
 > 设有限状态空间 $\mathcal{X}$ 上的**转移矩阵** $P = (P(x,y))_{x,y\in\mathcal{X}}$ 为行随机矩阵，$\pi$ 为 $\mathcal{X}$ 上处处严格正的概率分布。
@@ -28,7 +28,7 @@
 >
 > $$
 > \|\mu - \nu\|_{\mathrm{TV}}
->     := \sup_{A\subseteq\mathcal{X}}|\mu(A)-\nu(A)|
+>     \coloneqq \sup_{A\subseteq\mathcal{X}}|\mu(A)-\nu(A)|
 >     = \frac{1}{2}\sum_{x\in\mathcal{X}}|\mu(x)-\nu(x)|.
 > $$
 >
@@ -36,17 +36,17 @@
 >
 > $$
 > t_{\mathrm{mix}}(\varepsilon)
->     := \min\Bigl\{t\ge 0 : \max_{x\in\mathcal{X}}\|P^t(x,\cdot)-\pi\|_{\mathrm{TV}} \le \varepsilon\Bigr\}.
+>     \coloneqq \min\Bigl\{t\ge 0 : \max_{x\in\mathcal{X}}\|P^t(x,\cdot)-\pi\|_{\mathrm{TV}} \le \varepsilon\Bigr\}.
 > $$
 
-在贝叶斯统计与统计物理中，目标分布往往只知未归一化权重 $\widetilde{\pi}(x) = Z\pi(x)$，直接计算配分函数 $Z=\sum_x\widetilde{\pi}(x)$ 在高维是指数级困难的。Metropolis–Hastings 算法通过构造对称平稳流，彻底消除了对 $Z$ 的依赖。
+在贝叶斯统计与统计物理中，目标分布往往只知未归一化权重 $\widetilde{\pi}(x) = Z\pi(x)$，直接计算配分函数 $Z=\sum_x\widetilde{\pi}(x)$ 在高维是指数级困难的。Metropolis–Hastings 算法通过构造对称平稳流，消去了对 $Z$ 的依赖。
 
 > [!IMPORTANT] 命题 16.2（Metropolis–Hastings 算法的细致平衡性）
 > 给定严格正目标分布 $\pi(x) = \widetilde{\pi}(x)/Z$ 与任意提议转移矩阵 $Q(x,y)$（要求支集对称：$Q(x,y)>0 \iff Q(y,x)>0$）。**Metropolis–Hastings（MH）算法**在当前状态 $x$ 按 $Q(x,\cdot)$ 抽样候选 $y$，并以接受概率
 >
 > $$
 > \alpha(x,y)
->   := \min\!\left(1,\; \frac{\pi(y)\,Q(y,x)}{\pi(x)\,Q(x,y)}\right)
+>   \coloneqq \min\!\left(1,\; \frac{\pi(y)\,Q(y,x)}{\pi(x)\,Q(x,y)}\right)
 >    = \min\!\left(1,\; \frac{\widetilde{\pi}(y)\,Q(y,x)}{\widetilde{\pi}(x)\,Q(x,y)}\right) \tag{16.1}
 > $$
 >
@@ -64,10 +64,10 @@ $$
 
 右端关于 $(x,y)$ 完全对称，故精确等于 $\pi(y)\,P(y,x)$。对 $x$ 求和即得 $\pi P = \pi$。当提议对称（$Q(x,y)=Q(y,x)$）时，(16.1) 退化为经典的 Metropolis 接受率 $\min(1,\widetilde{\pi}(y)/\widetilde{\pi}(x))$。 $\blacksquare$
 
-可逆链的转移算子在加权空间 $L^2(\pi)$（内积 $\langle f,g\rangle_\pi := \sum_x \pi(x) f(x) g(x)$）上自伴，从而可借助谱分解与几何瓶径（电导）精确量化混合速率。
+可逆链的转移算子在加权空间 $L^2(\pi)$（内积 $\langle f,g\rangle_\pi \coloneqq \sum_x \pi(x) f(x) g(x)$）上自伴，从而可借助谱分解与几何瓶径（电导）精确量化混合速率。
 
 > [!IMPORTANT] 定理 16.3（谱隙控制总变差混合时间与 Cheeger 电导界）
-> 设有限不可约非周期链 $P$ 关于 $\pi$ 可逆，其特征值全为实数并排为 $1 = \lambda_1 > \lambda_2 \ge \cdots \ge \lambda_n > -1$。令绝对谱半径 $\lambda_\star := \max(\lambda_2, |\lambda_n|) < 1$，绝对**谱隙** $\gamma_\star := 1 - \lambda_\star$，弛豫时间 $t_{\mathrm{rel}} := 1/\gamma_\star$，最小平稳质量 $\pi_{\min} := \min_x \pi(x)$。
+> 设有限不可约非周期链 $P$ 关于 $\pi$ 可逆，其特征值全为实数并排为 $1 = \lambda_1 > \lambda_2 \ge \cdots \ge \lambda_n > -1$。令绝对谱半径 $\lambda_\star \coloneqq \max(\lambda_2, |\lambda_n|) < 1$，绝对**谱隙** $\gamma_\star \coloneqq 1 - \lambda_\star$，弛豫时间 $t_{\mathrm{rel}} \coloneqq 1/\gamma_\star$，最小平稳质量 $\pi_{\min} \coloneqq \min_x \pi(x)$。
 >
 > 1. **谱隙混合时间上界**：对任意初态 $x\in\mathcal{X}$ 与 $t\ge 0$ 成立
 >
@@ -77,13 +77,13 @@ $$
 > $$
 >
 >   从而对任意 $\varepsilon\in(0,1)$ 有 $t_{\mathrm{mix}}(\varepsilon) \le \left\lceil t_{\mathrm{rel}}\ln\!\left(\frac{1}{2\varepsilon\sqrt{\pi_{\min}}}\right)\right\rceil$。
-> 2. **Cheeger 电导不等式**：定义集合 $S\subset\mathcal{X}$ 的边界流 $Q(S,S^c) := \sum_{x\in S, y\in S^c}\pi(x)P(x,y)$，链的**电导**（瓶颈比）为
+> 2. **Cheeger 电导不等式**：定义集合 $S\subset\mathcal{X}$ 的边界流 $Q(S,S^c) \coloneqq \sum_{x\in S, y\in S^c}\pi(x)P(x,y)$，链的**电导**（瓶颈比）为
 >
 > $$
-> \Phi_\star := \min_{0 < \pi(S)\le 1/2} \frac{Q(S, S^c)}{\pi(S)}.
+> \Phi_\star \coloneqq \min_{0 < \pi(S)\le 1/2} \frac{Q(S, S^c)}{\pi(S)}.
 > $$
 >
->   则第二特征值谱隙 $\gamma := 1 - \lambda_2$ 满足双侧几何界：
+>   则第二特征值谱隙 $\gamma \coloneqq 1 - \lambda_2$ 满足双侧几何界：
 >
 > $$
 > \frac{\Phi_\star^2}{2} \le \gamma \le 2\Phi_\star. \tag{16.3}
@@ -93,7 +93,7 @@ $$
 
 **证明.** (1) 由细致平衡，对任意 $f,g\in L^2(\pi)$ 有 $\langle Pf, g\rangle_\pi = \sum_{x,y}\pi(x)P(x,y)f(y)g(x) = \sum_{x,y}\pi(y)P(y,x)f(y)g(x) = \langle f, Pg\rangle_\pi$，故 $P$ 在 $L^2(\pi)$ 上自伴，存在关于 $\langle\cdot,\cdot\rangle_\pi$ 的标准正交特征基 $\{f_1,\dots,f_n\}$，其中 $f_1 \equiv \mathbf{1}$ 对应 $\lambda_1=1$。
 
-固定初态 $x$，定义第 $t$ 步相对密度偏差 $h_t(y) := \frac{P^t(x,y)}{\pi(y)} - 1$。验证一步递推：由可逆性 $\pi(y)P(y,z)=\pi(z)P(z,y)$，
+固定初态 $x$，定义第 $t$ 步相对密度偏差 $h_t(y) \coloneqq \frac{P^t(x,y)}{\pi(y)} - 1$。验证一步递推：由可逆性 $\pi(y)P(y,z)=\pi(z)P(z,y)$，
 
 $$
 (P h_t)(y) = \sum_z P(y,z)\frac{P^t(x,z)}{\pi(z)} - 1
@@ -126,7 +126,7 @@ $$
 \gamma = 1 - \lambda_2
   = \inf_{\substack{f\neq\mathrm{const}}}\frac{\mathcal{E}(f,f)}{\operatorname{Var}_\pi(f)},
   \qquad
-  \mathcal{E}(f,f) := \frac{1}{2}\sum_{x,y}\pi(x)P(x,y)\bigl(f(x)-f(y)\bigr)^2.
+  \mathcal{E}(f,f) \coloneqq \frac{1}{2}\sum_{x,y}\pi(x)P(x,y)\bigl(f(x)-f(y)\bigr)^2.
 $$
 
 对任意满足 $0<\pi(S)\le\frac{1}{2}$ 的子集 $S$，取测试函数 $f = \mathbf{1}_S$，则 $\operatorname{Var}_\pi(\mathbf{1}_S) = \pi(S)(1-\pi(S))$，而 Dirichlet 型 $\mathcal{E}(\mathbf{1}_S,\mathbf{1}_S) = \frac{1}{2}\bigl(Q(S,S^c)+Q(S^c,S)\bigr) = Q(S,S^c)$。代入并利用 $1-\pi(S)\ge\frac{1}{2}$：
@@ -137,10 +137,10 @@ $$
 
 对所有满足 $\pi(S)\le\frac{1}{2}$ 的集合 $S$ 取下确界即证 $\gamma \le 2\Phi_\star$。 $\blacksquare$
 
-上界 $\gamma \le 2\Phi_\star$ 精准解释了开篇的双峰困锁：若两个模态之间被指数级低密度谷地隔开，使跨峰流 $Q(S,S^c)\sim e^{-\Delta U}$，则电导 $\Phi_\star$ 指数小，谱隙 $\gamma$ 必指数趋零，混合时间随之指数爆炸。为防止负特征值 $\lambda_n\approx -1$（近周期振荡）拖慢收敛，实用中常构造**懒惰链**。
+上界 $\gamma \le 2\Phi_\star$ 定量解释了开篇的双峰困锁：若两个模态之间被指数级低密度谷地隔开，使跨峰流 $Q(S,S^c)\sim e^{-\Delta U}$，则电导 $\Phi_\star$ 指数小，谱隙 $\gamma$ 必指数趋零，混合时间随之呈指数增长。为防止负特征值 $\lambda_n\approx -1$（近周期振荡）拖慢收敛，实用中常构造**懒惰链**。
 
-> [!IMPORTANT] 推论 16.4（懒惰马尔可夫链的谱非负性与电导混合时间界）
-> 对任意关于 $\pi$ 可逆的转移矩阵 $P$，定义其**懒惰化链** $P_{\mathrm{lazy}} := \frac{1}{2}(I + P)$（每步以概率 $\frac{1}{2}$ 留在原地）。则 $P_{\mathrm{lazy}}$ 关于 $\pi$ 可逆、所有特征值非负（落于 $[0,1]$），从而绝对谱隙恒等于第二特征值谱隙 $\gamma_\star(P_{\mathrm{lazy}}) = \frac{1}{2}\gamma(P) \ge \frac{1}{4}\Phi_\star(P)^2$，且混合时间满足
+> [!IMPORTANT] 推论 16.4（懒惰 Markov 链的谱非负性与电导混合时间界）
+> 对任意关于 $\pi$ 可逆的转移矩阵 $P$，定义其**懒惰化链** $P_{\mathrm{lazy}} \coloneqq \frac{1}{2}(I + P)$（每步以概率 $\frac{1}{2}$ 留在原地）。则 $P_{\mathrm{lazy}}$ 关于 $\pi$ 可逆、所有特征值非负（落于 $[0,1]$），从而绝对谱隙恒等于第二特征值谱隙 $\gamma_\star(P_{\mathrm{lazy}}) = \frac{1}{2}\gamma(P) \ge \frac{1}{4}\Phi_\star(P)^2$，且混合时间满足
 >
 > $$
 > t_{\mathrm{mix}}^{(P_{\mathrm{lazy}})}(\varepsilon)
@@ -153,8 +153,8 @@ $$
 
 #### 例 16.5（不对称提议失衡与双态链有效样本量（ESS））
 
-1. **遗漏 Hastings 修正项的稳态偏倚**：三态直线图 $1\text{---}2\text{---}3$ 上目标分布为 $\pi=(0.2, 0.3, 0.5)$，提议 $Q$ 在当前态的邻居中均匀选点（$Q_{12}=Q_{32}=1$，$Q_{21}=Q_{23}=0.5$）。若错误地沿用对称 Metropolis 接受率 $\min(1,\pi_j/\pi_i)$ 而遗漏 $Q_{ji}/Q_{ij}$，则转移率变为 $P_{ij} = \frac{1}{d_i}\min(1,\pi_j/\pi_i)$，令 $d_i\pi_i$ 取代 $\pi_i$ 成为细致平衡权重，真实平稳分布畸变为正比于 $(1\times 2,\, 2\times 3,\, 1\times 5)=(2,6,5)$（中态概率由 $0.3$ 膨胀至 $6/13\approx 0.4615$）！补回比率 $Q_{ji}/Q_{ij}$ 后即严格恢复 $\pi$。
-2. **混合时间与有效样本量（ESS）**：对处于平稳态的标量观测量 $f(X_t)$，记滞后 $k$ 自相关为 $\rho_k$，长链均值 $\bar{f}_N = \frac{1}{N}\sum_{t=1}^N f(X_t)$ 的渐近方差为 $\frac{\operatorname{Var}_\pi(f)}{N}\tau_{\mathrm{int}}$，其中积分自相关时间 $\tau_{\mathrm{int}} := 1 + 2\sum_{k=1}^\infty \rho_k$，**有效样本量**定义为 $\mathrm{ESS} := N/\tau_{\mathrm{int}}$。若两峰压缩为二态链，转移率 $P_{LR}=0.01, P_{RL}=0.03$，则 $\pi=(3/4,1/4)$、$\lambda_2=0.96$，自相关 $\rho_k=0.96^k$，故 $\tau_{\mathrm{int}} = \frac{1+0.96}{1-0.96}=49$——每 $49$ 步抽样仅等价于 $1$ 个独立样本。
+1. **遗漏 Hastings 修正项的稳态偏倚**：三态直线图 $1\text{---}2\text{---}3$ 上目标分布为 $\pi=(0.2, 0.3, 0.5)$，提议 $Q$ 在当前态的邻居中均匀选点（$Q_{12}=Q_{32}=1$，$Q_{21}=Q_{23}=0.5$）。若错误地沿用对称 Metropolis 接受率 $\min(1,\pi_j/\pi_i)$ 而遗漏 $Q_{ji}/Q_{ij}$，则转移率变为 $P_{ij} = \frac{1}{d_i}\min(1,\pi_j/\pi_i)$，令 $d_i\pi_i$ 取代 $\pi_i$ 成为细致平衡权重，真实平稳分布畸变为正比于 $(1\times 2,\, 2\times 3,\, 1\times 5)=(2,6,5)$（中态概率由 $0.3$ 膨胀至 $6/13\approx 0.4615$）；补回比率 $Q_{ji}/Q_{ij}$ 后即严格恢复 $\pi$。
+2. **混合时间与有效样本量**（ESS）：对处于平稳态的标量观测量 $f(X_t)$，记滞后 $k$ 自相关为 $\rho_k$，长链均值 $\bar{f}_N = \frac{1}{N}\sum_{t=1}^N f(X_t)$ 的渐近方差为 $\frac{\operatorname{Var}_\pi(f)}{N}\tau_{\mathrm{int}}$，其中积分自相关时间 $\tau_{\mathrm{int}} \coloneqq 1 + 2\sum_{k=1}^\infty \rho_k$，**有效样本量**定义为 $\mathrm{ESS} \coloneqq N/\tau_{\mathrm{int}}$。若两峰压缩为二态链，转移率 $P_{LR}=0.01, P_{RL}=0.03$，则 $\pi=(3/4,1/4)$、$\lambda_2=0.96$，自相关 $\rho_k=0.96^k$，故 $\tau_{\mathrm{int}} = \frac{1+0.96}{1-0.96}=49$——每 $49$ 步抽样仅等价于 $1$ 个独立样本。
 
 ## 16.2 Langevin 动力学、HMC 与强对数凹采样界（LSI）
 
@@ -179,7 +179,7 @@ $$
 > $$
 >
 >   其相空间平稳密度为联合测度 $\bar{\pi}(x,v) \propto \exp\!\bigl(-U(x)-\frac{1}{2}\|v\|_2^2\bigr)$。
-> 3. **Hamilton 蒙特卡洛（HMC）**：在扩展相空间定义总能量 $H(x,p) := U(x) + \frac{1}{2}\|p\|_2^2$。每步刷新独立动量 $p\sim\mathcal{N}(0,I_d)$，用 $L$ 步步长为 $\varepsilon$ 的辛**蛙跳积分**（第 7 章）：
+> 3. **Hamilton 蒙特卡洛**（HMC）：在扩展相空间定义总能量 $H(x,p) \coloneqq U(x) + \frac{1}{2}\|p\|_2^2$。每步刷新独立动量 $p\sim\mathcal{N}(0,I_d)$，用 $L$ 步步长为 $\varepsilon$ 的辛**蛙跳积分**（第 7 章）：
 >
 > $$
 > p \gets p - \tfrac{\varepsilon}{2}\nabla U(x),\quad
@@ -190,7 +190,7 @@ $$
 >   到达 $(x',p')$ 后翻转动量 $(x',-p')$ 以满足时间可逆性。因蛙跳映射严格保相空间体积（Jacobian 行列式恒为 $1$），MH 接受率简化为 $\min\!\bigl(1, \exp(H(x,p)-H(x',p'))\bigr)$。
 
 > [!IMPORTANT] 命题 16.7（HMC 蛙跳提议的体积保持与联合平稳性）
-> 记单步蛙跳映射为 $\Phi_\varepsilon:{\mathbb{R}}^{2d}\to{\mathbb{R}}^{2d}$，动量翻转为 $R(x,p):=(x,-p)$，复合映射 $\Psi := R\circ\Phi_\varepsilon^L$。则 $\Psi$ 为保体积对合映射（$\Psi\circ\Psi=\mathrm{id}$ 且 $|\det D\Psi|\equiv 1$），从而带接受率 $\alpha\bigl((x,p),\Psi(x,p)\bigr) = \min\bigl(1, e^{H(x,p)-H(\Psi(x,p))}\bigr)$ 的 HMC 转移步严格保持联合密度 $\bar{\pi}(x,p)\propto e^{-H(x,p)}$ 及边际目标 $\pi(x)$ 不变。
+> 记单步蛙跳映射为 $\Phi_\varepsilon:{\mathbb{R}}^{2d}\to{\mathbb{R}}^{2d}$，动量翻转为 $R(x,p)\coloneqq(x,-p)$，复合映射 $\Psi \coloneqq R\circ\Phi_\varepsilon^L$。则 $\Psi$ 为保体积对合映射（$\Psi\circ\Psi=\mathrm{id}$ 且 $|\det D\Psi|\equiv 1$），从而带接受率 $\alpha\bigl((x,p),\Psi(x,p)\bigr) = \min\bigl(1, e^{H(x,p)-H(\Psi(x,p))}\bigr)$ 的 HMC 转移步严格保持联合密度 $\bar{\pi}(x,p)\propto e^{-H(x,p)}$ 及边际目标 $\pi(x)$ 不变。
 
 **证明.** 单步蛙跳可分解为三个剪切映射的复合：$(x,p)\mapsto (x, p-\frac{\varepsilon}{2}\nabla U(x))$、$(x,p)\mapsto (x+\varepsilon p, p)$ 与 $(x,p)\mapsto (x, p-\frac{\varepsilon}{2}\nabla U(x))$。每个剪切的 Jacobian 均为单位三角矩阵，行列式恒为 $1$；动量翻转 $R$ 满足 $|\det DR|=1$，故由链式法则 $|\det D\Psi|\equiv 1$（相空间体积保持）。由蛙跳对称性直接验证 $R\circ\Phi_\varepsilon\circ R = \Phi_\varepsilon^{-1}$，递推 $L$ 次得 $R\circ\Phi_\varepsilon^L\circ R = \Phi_\varepsilon^{-L}$，即 $\Psi^2 = R\circ\Phi_\varepsilon^L\circ R\circ\Phi_\varepsilon^L = \mathrm{id}$。对任意相空间区域 $A,B$，因 $\Psi$ 对合且保体积、$H(x,-p)=H(x,p)$，变量替换 $z'=\Psi(z)$ 给出
 
@@ -211,16 +211,16 @@ $$
   = \operatorname{div}\!\left(\rho_t\,\nabla\ln\frac{\rho_t}{\pi}\right). \tag{16.5}
 $$
 
-当目标分布满足对数 Sobolev 不等式（特别地，强对数凹目标满足 Bakry–Émery 判据）时，(16.5) 沿**相对熵**（KL 散度）$\mathrm{KL}(\rho\Vert\pi) := \int \rho\ln(\rho/\pi)\,\mathrm{d} x$ 呈严格指数收敛！
+当目标分布满足对数 Sobolev 不等式（特别地，强对数凹目标满足 Bakry–Émery 判据）时，(16.5) 沿**相对熵**（KL 散度）$\mathrm{KL}(\rho\Vert\pi) \coloneqq \int \rho\ln(\rho/\pi)\,\mathrm{d} x$ 呈严格指数收敛。
 
 > [!IMPORTANT] 定理 16.8（对数 Sobolev 不等式（LSI）与 Langevin 扩散 KL 指数衰减）
-> 定义分布 $\rho$ 相对于 $\pi$ 的**相对 Fisher 信息**为 $I(\rho\Vert\pi) := \int \rho\,\bigl\|\nabla\ln(\rho/\pi)\bigr\|_2^2\,\mathrm{d} x$。称目标测度 $\pi$ 满足常数为 $C_{\mathrm{LSI}}>0$ 的**对数 Sobolev 不等式（LSI）**，若对一切光滑正概率密度 $\rho$ 均有
+> 定义分布 $\rho$ 相对于 $\pi$ 的**相对 Fisher 信息**为 $I(\rho\Vert\pi) \coloneqq \int \rho\,\bigl\|\nabla\ln(\rho/\pi)\bigr\|_2^2\,\mathrm{d} x$。称目标测度 $\pi$ 满足常数为 $C_{\mathrm{LSI}}>0$ 的**对数 Sobolev 不等式（LSI）**，若对一切光滑正概率密度 $\rho$ 均有
 >
 > $$
 > \mathrm{KL}(\rho\Vert\pi) \le \frac{C_{\mathrm{LSI}}}{2}\,I(\rho\Vert\pi). \tag{16.6}
 > $$
 >
-> （作振幅代换 $f:=\sqrt{\rho/\pi}$ 后，(16.6) 化为 $\int f^2\ln f^2\,\mathrm{d}\pi - (\int f^2\,\mathrm{d}\pi)\ln\int f^2\,\mathrm{d}\pi \le 2C_{\mathrm{LSI}}\int\|\nabla f\|_2^2\,\mathrm{d}\pi$，与卷四·第 6 章习题 6.5 的高斯对数 Sobolev 振幅形式精确等价。）
+> （作振幅代换 $f\coloneqq\sqrt{\rho/\pi}$ 后，(16.6) 化为 $\int f^2\ln f^2\,\mathrm{d}\pi - (\int f^2\,\mathrm{d}\pi)\ln\int f^2\,\mathrm{d}\pi \le 2C_{\mathrm{LSI}}\int\|\nabla f\|_2^2\,\mathrm{d}\pi$，与卷四·第 6 章习题 6.5 的高斯对数 Sobolev 振幅形式精确等价。）
 >
 > 1. **KL 指数收敛**：若 $\pi$ 满足常数为 $C_{\mathrm{LSI}}$ 的 LSI，则过阻尼 Langevin 扩散 (16.4) 的律 $\rho_t$ 对一切 $t\ge 0$ 满足
 >
@@ -257,7 +257,7 @@ $$
 > \operatorname{Var}_\pi(f) \le C_{\mathrm{LSI}}\,\mathbb{E}_\pi\bigl[\|\nabla f\|_2^2\bigr].
 > $$
 
-**证明.** 不妨设 $f$ 光滑有界且 $\mathbb{E}_\pi[f]=0$。对充分小的 $|\varepsilon|$，取光滑正概率密度 $\rho_\varepsilon := (1 + \varepsilon f)\pi$（满足 $\int\rho_\varepsilon\,\mathrm{d} x = 1$）。按 $\varepsilon\to 0$ 作二阶 Taylor 展开：由 $(1+u)\ln(1+u) = u + \frac{1}{2}u^2 + O(u^3)$ 与 $\mathbb{E}_\pi[f]=0$ 得
+**证明.** 不妨设 $f$ 光滑有界且 $\mathbb{E}_\pi[f]=0$。对充分小的 $|\varepsilon|$，取光滑正概率密度 $\rho_\varepsilon \coloneqq (1 + \varepsilon f)\pi$（满足 $\int\rho_\varepsilon\,\mathrm{d} x = 1$）。按 $\varepsilon\to 0$ 作二阶 Taylor 展开：由 $(1+u)\ln(1+u) = u + \frac{1}{2}u^2 + O(u^3)$ 与 $\mathbb{E}_\pi[f]=0$ 得
 
 $$
 \mathrm{KL}(\rho_\varepsilon\Vert\pi)
@@ -275,7 +275,7 @@ $$
 
 将两式代入 (16.6)，两边同除以 $\varepsilon^2/2$ 并令 $\varepsilon\to 0$，立得 $\operatorname{Var}_\pi(f) = \mathbb{E}_\pi[f^2] \le C_{\mathrm{LSI}}\,\mathbb{E}_\pi[\|\nabla f\|_2^2]$。 $\blacksquare$
 
-连续时间 Langevin 扩散无偏差地以指数速度收敛至 $\pi$，但计算机必须用有限步长 $h>0$ 离散化。下面的精确反例揭示：未加 Metropolis 校正的 ULA 必然引入不可消除的 $O(h)$ 渐近偏差！
+连续时间 Langevin 扩散无偏差地以指数速度收敛至 $\pi$，但计算机必须用有限步长 $h>0$ 离散化。下面的精确反例揭示：未加 Metropolis 校正的 ULA 必然引入不可消除的 $O(h)$ 渐近偏差。
 
 > [!IMPORTANT] 命题 16.10（反例：高斯目标上 ULA 的精确平稳分布与步长渐近偏差）
 > 对 $d$ 维标准高斯目标 $\pi = \mathcal{N}(0,I_d)$（$U(x)=\frac{1}{2}\|x\|_2^2$），步长 $h>0$ 的 ULA 递推为 $X_{k+1} = (1-h)X_k + \sqrt{2h}\,\xi_k$（$\xi_k\sim\mathcal{N}(0,I_d)$）。
@@ -294,7 +294,7 @@ $$
 
 **证明.** 因迭代线性且驱动噪声为独立高斯，平稳分布必为零均值高斯 $\mathcal{N}(0, v_h I_d)$。稳定性要求 $|1-h|<1 \iff 0<h<2$。两端取协方差矩阵得 $v_h = (1-h)^2 v_h + 2h$，整理 $(2h - h^2)v_h = 2h$，除以 $h>0$ 立得 $v_h = \frac{1}{1-h/2}$。代入两中心高斯分布的精确 KL 公式 $\mathrm{KL}(\mathcal{N}(0,v_h I_d)\Vert\mathcal{N}(0,I_d)) = \frac{d}{2}(v_h - 1 - \ln v_h)$，将 $v_h = (1-h/2)^{-1}$ 展开 $\frac{1}{1-u} - 1 + \ln(1-u) = (u+u^2+\cdots) - (u+\frac{1}{2}u^2+\cdots) = \frac{u^2}{2}+O(u^3)$（$u=h/2$），即得 $\frac{d h^2}{16} + O(d h^3)$。 $\blacksquare$
 
-这一精确公式决定了非渐近采样复杂度的本质标度：对 $m$-强对数凹、$L$-光滑（$\kappa=L/m$）的一般目标，欲使 $\mathrm{KL}(\pi_h\Vert\pi)\le\varepsilon^2$，ULA 被迫缩小步长至 $h = O(\varepsilon^2/(d\kappa L))$，总梯度评估次数为 $\widetilde{O}(d\kappa^2/\varepsilon^2)$；而 MALA 与 HMC 凭借 Metropolis 接受/拒绝步彻底消除渐近偏差，将精度依赖从多项式 $O(\varepsilon^{-2})$ 锐降至对数阶 $O(\ln(1/\varepsilon))$。表 16.1 汇总了本章五类高维采样与变分推断算法的核心权衡。
+这一精确公式决定了非渐近采样复杂度的本质标度：对 $m$-强对数凹、$L$-光滑（$\kappa=L/m$）的一般目标，欲使 $\mathrm{KL}(\pi_h\Vert\pi)\le\varepsilon^2$，ULA 被迫缩小步长至 $h = O(\varepsilon^2/(d\kappa L))$，总梯度评估次数为 $\widetilde{O}(d\kappa^2/\varepsilon^2)$；而 MALA 与 HMC 凭借 Metropolis 接受/拒绝步消除了渐近偏差，将精度依赖从多项式 $O(\varepsilon^{-2})$ 降至对数阶 $O(\ln(1/\varepsilon))$。表 16.1 汇总了本章五类高维采样与变分推断算法的核心权衡。
 
 
 
@@ -308,10 +308,10 @@ $$
 | ULA | 需 $\nabla U$ | $O(h\sqrt{d})$ | 无拒绝步，高 ESS 易掩盖偏差 |
 | MALA | 需 $\nabla U$ | 无偏 | 步长 $O(d^{-1/6})$，精度对数阶 |
 | HMC | 需 $\nabla U$ | 无偏 | 辛动量长步探索，擅长强相关 |
-| 平均场 CAVI | 闭式/期望 | 有结构偏差 | 极速优化，低估方差且漏多峰 |
+| 平均场 CAVI | 闭式/期望 | 有结构偏差 | 快速优化，低估方差且漏多峰 |
 
 > [!WARNING] 高有效样本量掩盖 ULA 渐近偏差的诊断幻觉
-> 在命题 16.10 的一维标准高斯模型中，若取大步长 $h=1$，ULA 退化为 $X_{k+1} = \sqrt{2}\,\xi_k$：样本彼此完全独立（$\rho_k=0$，$\mathrm{ESS}=N$），轨迹图与自相关诊断呈现“完美混合”假象！然而其真实平稳方差却是 $v_1 = 2$，方差相对偏差高达 $100\%$。在评估采样器品质时，必须同时报告混合相关性（ESS）与稳态偏差（或启用 MALA/HMC 校正）。
+> 在命题 16.10 的一维标准高斯模型中，若取大步长 $h=1$，ULA 退化为 $X_{k+1} = \sqrt{2}\,\xi_k$：样本彼此完全独立（$\rho_k=0$，$\mathrm{ESS}=N$），轨迹图与自相关诊断呈现混合良好的假象。然而其真实平稳方差却是 $v_1 = 2$，方差相对偏差高达 $100\%$。在评估采样器品质时，必须同时报告混合相关性（ESS）与稳态偏差（或启用 MALA/HMC 校正）。
 
 ## 16.3 变分推断（ELBO、CAVI、EM）与 JKO 梯度流
 
@@ -321,7 +321,7 @@ $$
 > 设联合概率密度为 $p(x,z) = p(x)\,p(z\mid x)$，变分密度 $q(z)$ 关于后验 $p(z\mid x)$ 绝对连续。定义**证据下界（ELBO）**为
 >
 > $$
-> \mathrm{ELBO}(q) := \mathbb{E}_{z\sim q}\!\left[\ln p(x,z) - \ln q(z)\right].
+> \mathrm{ELBO}(q) \coloneqq \mathbb{E}_{z\sim q}\!\left[\ln p(x,z) - \ln q(z)\right].
 > $$
 >
 >
@@ -332,14 +332,14 @@ $$
 > $$
 >
 >   因为 $\mathrm{KL} \ge 0$，故 $\mathrm{ELBO}(q)\le \ln p(x)$，且最大化 $\mathrm{ELBO}(q)$ 严格等价于极小化 $\mathrm{KL}(q\Vert p(\cdot\mid x))$。
-> 2. **平均场 CAVI 最优坐标更新与单调性**：在平均场乘积族 $q(z) = \prod_{j=1}^m q_j(z_j)$ 中，固定其余因子 $q_{-j} := \prod_{\ell\neq j} q_\ell$，关于 $q_j$ 唯一最大化 $\mathrm{ELBO}(q)$ 的闭式更新为
+> 2. **平均场 CAVI 最优坐标更新与单调性**：在平均场乘积族 $q(z) = \prod_{j=1}^m q_j(z_j)$ 中，固定其余因子 $q_{-j} \coloneqq \prod_{\ell\neq j} q_\ell$，关于 $q_j$ 唯一最大化 $\mathrm{ELBO}(q)$ 的闭式更新为
 >
 > $$
 > q_j^*(z_j) \propto \exp\!\Bigl(\mathbb{E}_{q_{-j}}\bigl[\ln p(z_j, z_{-j}, x)\bigr]\Bigr). \tag{16.9}
 > $$
 >
 >   逐坐标交替执行 (16.9) 构成的**坐标上升变分推断（CAVI）**保证 $\mathrm{ELBO}(q^{(t)})$ 每步单调不降。
-> 3. **EM 算法作为交替 ELBO 极大化**：对含参数模型 $p_\theta(x,z)$，记 $\mathcal{F}(q,\theta):=\mathbb{E}_q[\ln p_\theta(x,z)-\ln q(z)]$。E 步令 $q^{(t)} = \operatorname*{arg\,max}_q \mathcal{F}(q,\theta^{(t)}) = p_{\theta^{(t)}}(z\mid x)$ 使下界贴紧 $\ln p_{\theta^{(t)}}(x)$；M 步令 $\theta^{(t+1)} = \operatorname*{arg\,max}_\theta \mathbb{E}_{q^{(t)}}[\ln p_\theta(x,z)]$，从而必满足对数似然单调不降 $\ln p_{\theta^{(t+1)}}(x) \ge \ln p_{\theta^{(t)}}(x)$。
+> 3. **EM 算法作为交替 ELBO 极大化**：对含参数模型 $p_\theta(x,z)$，记 $\mathcal{F}(q,\theta)\coloneqq\mathbb{E}_q[\ln p_\theta(x,z)-\ln q(z)]$。E 步令 $q^{(t)} = \operatorname*{arg\,max}_q \mathcal{F}(q,\theta^{(t)}) = p_{\theta^{(t)}}(z\mid x)$ 使下界贴紧 $\ln p_{\theta^{(t)}}(x)$；M 步令 $\theta^{(t+1)} = \operatorname*{arg\,max}_\theta \mathbb{E}_{q^{(t)}}[\ln p_\theta(x,z)]$，从而必满足对数似然单调不降 $\ln p_{\theta^{(t+1)}}(x) \ge \ln p_{\theta^{(t)}}(x)$。
 
 **证明.** (1) 将联合密度写为 $p(x,z) = p(x)p(z\mid x)$ 代入 $\mathrm{ELBO}(q)$ 定义：
 
@@ -361,7 +361,7 @@ $$
   = \int q_j(z_j)\left(\mathbb{E}_{q_{-j}}[\ln p(z_j,z_{-j},x)] - \ln q_j(z_j)\right)\mathrm{d} z_j + C_{-j}.
 $$
 
-定义归一化概率密度 $\widetilde{q}_j(z_j) := Z_j^{-1}\exp\bigl(\mathbb{E}_{q_{-j}}[\ln p(z_j,z_{-j},x)]\bigr)$，则上式精确化简为
+定义归一化概率密度 $\widetilde{q}_j(z_j) \coloneqq Z_j^{-1}\exp\bigl(\mathbb{E}_{q_{-j}}[\ln p(z_j,z_{-j},x)]\bigr)$，则上式精确化简为
 
 $$
 \mathrm{ELBO}(q)
@@ -383,21 +383,21 @@ $$
     = -\frac{1}{2(1-\rho^2)}\bigl(z_1^2 - 2\rho z_1 \mathbb{E}_{q_2}[z_2]\bigr) + \mathrm{const},
 $$
 
-  故 $q_1^*$ 为高斯分布，精确方差为 $\sigma_1^2 = \Lambda_{11}^{-1} = 1 - \rho^2$（对称地 $\sigma_2^2 = 1-\rho^2$，均值不动点 $\mu_1=\mu_2=0$）。当 $\rho=0.9$ 时，真实边际方差为 $1$，而平均场最优解的方差仅为 $1-0.81 = \mathbf{0.19}$，低估不确定性高达 $81\%$！
-2. **双峰目标的寻峰坍缩（mode-seeking）**：设 $p = \frac{1}{2}\mathcal{N}(-\mu, \sigma^2 I) + \frac{1}{2}\mathcal{N}(+\mu, \sigma^2 I)$（$\|\mu\|_2\gg\sigma$）。在反向 KL $\int q\ln(q/p)$ 中，若单峰高斯 $q$ 横跨两峰，则在中央谷地 $p\approx 0$ 处 $q/p$ 极大导致惩罚爆炸；故优化迫使 $q$ 紧紧缩入单个峰内，彻底丢失另一半后验质量。
+  故 $q_1^*$ 为高斯分布，精确方差为 $\sigma_1^2 = \Lambda_{11}^{-1} = 1 - \rho^2$（对称地 $\sigma_2^2 = 1-\rho^2$，均值不动点 $\mu_1=\mu_2=0$）。当 $\rho=0.9$ 时，真实边际方差为 $1$，而平均场最优解的方差仅为 $1-0.81 = \mathbf{0.19}$，低估不确定性达 $81\%$。
+2. **双峰目标的寻峰退化**（mode-seeking）：设 $p = \frac{1}{2}\mathcal{N}(-\mu, \sigma^2 I) + \frac{1}{2}\mathcal{N}(+\mu, \sigma^2 I)$（$\|\mu\|_2\gg\sigma$）。在反向 KL $\int q\ln(q/p)$ 中，若单峰高斯 $q$ 横跨两峰，则在中央谷地 $p\approx 0$ 处 $q/p$ 极大导致惩罚急剧增大；故优化迫使 $q$ 集中于单个峰内，忽略了另一半后验质量。
 
-如果取消平均场限制，直接在全体有限二阶矩概率测度空间 $\mathcal{P}_2({\mathbb{R}}^d)$ 上以 2-Wasserstein 距离 $W_2$（第 17 章）为度量极小化 $\mathrm{KL}(\cdot\Vert\pi)$，变分优化与 Langevin 采样竟奇迹般地合二为一！
+如果取消平均场限制，直接在全体有限二阶矩概率测度空间 $\mathcal{P}_2({\mathbb{R}}^d)$ 上以 2-Wasserstein 距离 $W_2$（第 17 章）为度量极小化 $\mathrm{KL}(\cdot\Vert\pi)$，变分优化与 Langevin 采样在几何上实现了统一。
 
 > [!IMPORTANT] 定理 16.13（采样即优化：JKO 格式与 Wasserstein 空间 KL 梯度流）
 > 设目标密度 $\pi(x) = Z^{-1}e^{-U(x)}$ 满足光滑与增长条件。对初始分布 $\rho_0\in\mathcal{P}_2({\mathbb{R}}^d)$ 与时间步长 $h>0$，定义 **Jordan–Kinderlehrer–Otto（JKO）近端格式**：
 >
 > $$
 > \rho_{k+1}^{(h)}
->   := \operatorname*{arg\,min}_{\rho\in\mathcal{P}_2({\mathbb{R}}^d)}
+>   \coloneqq \operatorname*{arg\,min}_{\rho\in\mathcal{P}_2({\mathbb{R}}^d)}
 >      \left\{\mathrm{KL}(\rho\Vert\pi) + \frac{1}{2h}\,W_2^2\bigl(\rho,\, \rho_k^{(h)}\bigr)\right\}. \tag{16.10}
 > $$
 >
-> 记分段常数插值 $\rho^{(h)}(t) := \rho_{\lfloor t/h\rfloor}^{(h)}$。当 $h\to 0^+$ 时，$\rho^{(h)}(t)$ 弱收敛至 Fokker–Planck 方程 (16.5) $\partial_t\rho = \operatorname{div}(\rho\nabla U) + \Delta\rho$ 的唯一弱解。换言之，过阻尼 Langevin 扩散的分布演化正是相对熵泛函 $\rho\mapsto\mathrm{KL}(\rho\Vert\pi)$ 在 $(\mathcal{P}_2({\mathbb{R}}^d),W_2)$ 几何下的最速下降梯度流。
+> 记分段常数插值 $\rho^{(h)}(t) \coloneqq \rho_{\lfloor t/h\rfloor}^{(h)}$。当 $h\to 0^+$ 时，$\rho^{(h)}(t)$ 弱收敛至 Fokker–Planck 方程 (16.5) $\partial_t\rho = \operatorname{div}(\rho\nabla U) + \Delta\rho$ 的唯一弱解。换言之，过阻尼 Langevin 扩散的分布演化正是相对熵泛函 $\rho\mapsto\mathrm{KL}(\rho\Vert\pi)$ 在 $(\mathcal{P}_2({\mathbb{R}}^d),W_2)$ 几何下的最速下降梯度流。
 
 #### 例 16.14（高斯族中的精确 JKO 近端步与隐式 Euler 等价性）
 
@@ -408,14 +408,14 @@ s - \frac{1}{s} + \frac{s - s_0}{h} = 0
   \iff \frac{s - s_0}{h} = \frac{1}{s} - s.
 $$
 
-注意连续 Fokker–Planck 方程的方差满足 $\dot{v} = 2 - 2v$，换作标准差 $s=\sqrt{v}$ 恰为 $\dot{s} = \frac{1}{s} - s$！故高斯 JKO 近端步精确等价于该常微分方程的隐式 Euler 步，正根为 $s = \frac{s_0 + \sqrt{s_0^2 + 4h(1+h)}}{2(1+h)}$（如 $s_0=2, h=1$ 时得 $s = \frac{1+\sqrt{3}}{2}\approx 1.366$，对比连续解 $\sqrt{1+3e^{-2}}\approx 1.186$）。
+注意连续 Fokker–Planck 方程的方差满足 $\dot{v} = 2 - 2v$，换作标准差 $s=\sqrt{v}$ 恰为 $\dot{s} = \frac{1}{s} - s$。故高斯 JKO 近端步精确等价于该常微分方程的隐式 Euler 步，正根为 $s = \frac{s_0 + \sqrt{s_0^2 + 4h(1+h)}}{2(1+h)}$（如 $s_0=2, h=1$ 时得 $s = \frac{1+\sqrt{3}}{2}\approx 1.366$，对比连续解 $\sqrt{1+3e^{-2}}\approx 1.186$）。
 
 ## 16.4 数值镜像：2D 相关/双峰分布上五类推断方法同台对比
 
 本节以纯 Python（NumPy，固定随机种子）在两个经典二维基准分布上同台量化评测五类核心算法：
 
 1. **二维强相关高斯（$\rho=0.9$，均值 $0$，边际方差 $1$）**：同台对比随机游走 MH、ULA（$h=0.12$）、MALA（$h=0.12$）、HMC（$\varepsilon=0.16, L=8$）与平均场 CAVI（精确迭代解），统计均值误差 $\|\widehat{\mu}\|_2$、协方差 Frobenius 误差 $\|\widehat{\Sigma}-\Sigma\|_F$、接受率与估计有效样本量（ESS）；
-2. **二维对称双峰高斯混合（峰心 $(\pm 2.0, 0)$，$\sigma=0.8$，等权重 $0.5/0.5$）**：对比窄步长 MH（困锁于单峰）、HMC（轻松跨越能量谷地）与平均场 CAVI（坍缩至单一模态），直观检验左峰停留比例与均值误差。
+2. **二维对称双峰高斯混合（峰心 $(\pm 2.0, 0)$，$\sigma=0.8$，等权重 $0.5/0.5$）**：对比窄步长 MH（困锁于单峰）、HMC（能够跨越能量谷地）与平均场 CAVI（集中于单一模态），直观检验左峰停留比例与均值误差。
 
 ### 2D 相关高斯与双峰混合分布上 MH、ULA、MALA、HMC 与 CAVI 对比
 
@@ -597,10 +597,10 @@ HMC      : mean_x=+0.260 p_left=0.430
 CAVI-1mod: mean_x=+2.000 p_left=0.000
 ```
 
-实验结果鲜明揭示了五类方法在强相关性与多峰性下的本质分野：（1）在 $\rho=0.9$ 的强相关高斯上，HMC 借助辛动量沿狭长等高线长步滑行，以 $0.98$ 接受率取得 $1365$ 的最高有效样本量（超过 MH 的 $12$ 倍），均值误差低至 $0.017$、协方差误差仅 $0.060$；MALA（接受率 $0.73$，协方差误差 $0.110$）经 MH 校正消除了同步长 ULA（协方差误差 $0.159$）的渐近偏差；而平均场 CAVI 边际方差被压扁至 $0.19$ 且丢失全部非对角相关性，协方差误差高达 $1.712$；（2）在 $(\pm 2.0, 0)$ 对称双峰混合分布上，单峰平均场 CAVI 完全坍缩于右峰（均值 $+2.000$，左峰概率 $0.000$），窄步长 MH 跨峰缓慢（左峰占比仅 $0.241$，均值偏置 $+1.160$），而 HMC 频繁越过势垒将左峰占比恢复至 $0.430$、均值拉回 $+0.260$。
+实验结果量化展示了五类方法在强相关性与多峰性下的差异：(1) 在 $\rho=0.9$ 的强相关高斯上，HMC 借助辛动量沿狭长等高线长步滑行，以 $0.98$ 接受率取得 $1365$ 的最高有效样本量（超过 MH 的 $12$ 倍），均值误差低至 $0.017$、协方差误差仅 $0.060$；MALA（接受率 $0.73$，协方差误差 $0.110$）经 MH 校正消除了同步长 ULA（协方差误差 $0.159$）的渐近偏差；而平均场 CAVI 边际方差低估至 $0.19$ 且丢失全部非对角相关性，协方差误差达 $1.712$；(2) 在 $(\pm 2.0, 0)$ 对称双峰混合分布上，单峰平均场 CAVI 完全集中于右峰（均值 $+2.000$，左峰概率 $0.000$），窄步长 MH 跨峰缓慢（左峰占比仅 $0.241$，均值偏置 $+1.160$），而 HMC 频繁越过势垒将左峰占比恢复至 $0.430$、均值拉回 $+0.260$。
 
 > [!NOTE] 多维视角与跨卷贯通：随机动力学、辛几何与最优传输的汇流
-> 本章将概率论、微分方程与最优化融于一炉，与全书前后章节紧密衔接：
+> 本章综合运用了概率论、微分方程与最优化方法，与全书前后章节紧密衔接：
 >
 > 1. **图谱与算法接口**：定理 16.3 的可逆链谱隙与 Cheeger 电导界，正是卷五·第 6 章扩展图谱论在一般加权平稳测度上的推广，也是卷五·第 14 章随机近似计数（MCMC 体积与积和式估计）的核心复杂度引擎。
 > 2. **数值微分方程与随机分析接口**：HMC 依赖第 7 章辛蛙跳积分器的保体积性与近能量守恒；过阻尼/欠阻尼 Langevin 方程源自卷二·第 21 章 It\^o SDE 与 Fokker–Planck 偏微分方程，并直接支撑第 17 章得分匹配与扩散生成模型（score-based diffusion）的反向采样动力学。
@@ -610,7 +610,7 @@ CAVI-1mod: mean_x=+2.000 p_left=0.000
 
 1. **16.1** **[基础]**  （a）说明为何恒等转移矩阵 $P=I$ 对任意严格正分布 $\pi$ 都满足细致平衡，却无法保证分布收敛至 $\pi$，并指出定理 16.3 中哪项前提失效；（b）对二态空间目标分布 $\pi=(\frac{1}{4},\frac{3}{4})$ 与确定性切换提议 $Q = \bigl(\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\bigr)$，计算 MH 接受概率、完整转移矩阵 $P$、第二特征值 $\lambda_2$ 与双向平稳流。
 2. **16.2** **[基础]**  考虑例 16.5 的二态亚稳链 $P = \bigl(\begin{smallmatrix} 0.99 & 0.01 \\ 0.03 & 0.97 \end{smallmatrix}\bigr)$。（a）由细致平衡求出平稳分布 $\pi$ 与精确的 $t$ 步分布递推式；（b）若从右态（状态 $2$）出发，求出使总变差距离 $\|P^t(2,\cdot)-\pi\|_{\mathrm{TV}}\le 0.05$ 所需的精确最小步数 $t$；（c）计算平稳态下左态指示函数的积分自相关时间 $\tau_{\mathrm{int}}$，并说明为何烧入期 $t_{\mathrm{mix}}$ 与方差放大因子 $\tau_{\mathrm{int}}$ 虽均由 $1/(1-\lambda_2)$ 主导但含义不可互换。
-3. **16.3** **[进阶]**  考察一维标准高斯目标 $\pi=\mathcal{N}(0,1)$ 上步长 $h\in(0,2)$ 的 ULA 链 $X_{k+1}=(1-h)X_k+\sqrt{2h}\,\xi_k$。（a）推导其平稳滞后 $k$ 自相关函数 $\rho_k = (1-h)^k$ 与积分自相关时间 $\tau_{\mathrm{int}} = \frac{2-h}{h}$；（b）当取大步长 $h=1.5$ 时，求平稳方差 $v_h$ 与 $\tau_{\mathrm{int}}$，解释为何有效样本量 $\mathrm{ESS} = 3N$ 竟大于实际步数 $N$（反相关超效率），却依然是一个极差的采样器。
+3. **16.3** **[进阶]**  考察一维标准高斯目标 $\pi=\mathcal{N}(0,1)$ 上步长 $h\in(0,2)$ 的 ULA 链 $X_{k+1}=(1-h)X_k+\sqrt{2h}\,\xi_k$。（a）推导其平稳滞后 $k$ 自相关函数 $\rho_k = (1-h)^k$ 与积分自相关时间 $\tau_{\mathrm{int}} = \frac{2-h}{h}$；（b）当取大步长 $h=1.5$ 时，求平稳方差 $v_h$ 与 $\tau_{\mathrm{int}}$，解释为何有效样本量 $\mathrm{ESS} = 3N$ 大于实际步数 $N$（反相关超效率），但其平稳分布仍严重偏离目标分布。
 4. **16.4** **[进阶]**  设二维零均值目标分布 $p=\mathcal{N}(0,\Sigma)$ 的边际方差均为 $1$、相关系数为 $\rho = 0.8$，考虑独立高斯平均场族 $q(z_1,z_2) = \mathcal{N}(0,v_1)\otimes\mathcal{N}(0,v_2)$。（a）显式写出反向 KL 散度 $\mathrm{KL}(q\Vert p)$ 关于 $(v_1,v_2)$ 的表达式，求唯一极小点 $v_1^*=v_2^*=1-\rho^2=0.36$；（b）将方向对调，证明前向 KL 满足分解 $\mathrm{KL}(p\Vert q_1 q_2) = \mathrm{KL}(p\Vert p_1 p_2) + \sum_{i=1}^2 \mathrm{KL}(p_i\Vert q_i)$，从而极小化 $\mathrm{KL}(p\Vert q)$ 给出真实边际方差 $v_1^*=v_2^*=1$。
 5. **16.5** **[挑战]**  设势能 $U\in C^2({\mathbb{R}}^d)$ 为 $m$-强凸函数（$\nabla^2 U(x)\succeq m I_d$，$m>0$）。令两条过阻尼 Langevin 扩散轨线 $(X_t, Y_t)$ 分别从任意初分布 $(\rho_0, \nu_0)$ 的最优 $W_2$-耦合出发，并*共享同一布朗运动* $W_t$（同步耦合）：$\mathrm{d} X_t = -\nabla U(X_t)\,\mathrm{d} t + \sqrt{2}\,\mathrm{d} W_t$，$\mathrm{d} Y_t = -\nabla U(Y_t)\,\mathrm{d} t + \sqrt{2}\,\mathrm{d} W_t$。证明几乎必然成立 $\frac{\mathrm{d}}{\mathrm{d} t}\|X_t - Y_t\|_2^2 \le -2m\|X_t - Y_t\|_2^2$，进而导出 2-Wasserstein 距离的指数收缩界
 

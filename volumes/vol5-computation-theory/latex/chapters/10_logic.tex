@@ -4,11 +4,11 @@
 \chapter{一阶逻辑、证明论、SMT 与 G\"odel 不完备定理}\label{ch:10}
 
 \begin{intuition}[形式推演、语义模型与自指极限的三重边界]
-数理逻辑将“数学证明”本身变成了数学研究的对象，从而在语法（有限符号推导）与语义（抽象模型真值）之间架起精密桥梁，并最终丈量出形式系统的内在极限：
+数理逻辑将“数学证明”本身变成了数学研究的对象，从而在语法（有限符号推导）与语义（抽象模型真值）之间建立精确对应，并刻画形式系统的内在局限：
 \begin{enumerate}
   \item \textbf{完备性与紧致性（逻辑的广度）}：若一张无限图的任意有限子图都可 $3$-着色，能否把这些局部涂法拼成整张图的 $3$-着色？随意拼接难免冲突，关键在于像 Henkin 构造那样逐步扩展并始终保留“一致可延拓性”。一阶逻辑的完备性定理将语义蕴含精确等价于有限形式证明，顺势推出紧致性与非标准模型的存在。
   \item \textbf{切消、量词消去与自动求解（证明的算法化）}：Gentzen 的矢列演算切消定理消除了推导中的“外援引理”，赋予纯逻辑子公式性质；对 Presburger 算术与实闭域，量词消去给出完全判定算法；而现代 \texttt{DPLL(T)} 框架把布尔 SAT 搜索与差分逻辑、同余闭包等专门理论求解器耦合，使大规模约束自动化验证成为现实。
-  \item \textbf{算术编码与不完备性（公理化的天花板）}：一旦理论足够强以表达自然数的加法与乘法（哪怕弱至 Robinson $Q$），符号串与有限证明便可编为自然数；对角引理由此催生“断言自身不可证”的句子，迫使任何一致、有效公理化的算术理论既不完备，也无法在内部证明自身一致性。
+  \item \textbf{算术编码与不完备性（公理化的局限）}：一旦理论足够强以表达自然数的加法与乘法（哪怕弱至 Robinson $Q$），符号串与有限证明便可编为自然数；对角引理由此催生“断言自身不可证”的句子，迫使任何一致、有效公理化的算术理论既不完备，也无法在内部证明自身一致性。
 \end{enumerate}
 \end{intuition}
 
@@ -36,18 +36,18 @@
 \begin{proof}
 \textbf{可靠性（$\Leftarrow$）}：对有限推导长度归纳，所有逻辑与等号公理在任意结构中恒真，分离规则与全称概括保持真值，故有模型必无矛盾推导。
 
-\textbf{完备性（$\Rightarrow$，Henkin 模型存在性）}：设 $\Gamma$ 一致。向 $\mathcal{L}$ 添入可数无穷个全新常元符号 $C=\{c_0,c_1,c_2,\dots\}$，构成扩张语言 $\mathcal{L}':=\mathcal{L}\cup C$。因 $\mathcal{L}'$ 仍可数，将全体至多含一个自由变元 $x$ 的 $\mathcal{L}'$-公式排成序列 $\{\varphi_k(x)\}_{k\ge 0}$。按递归定义句子集链 $\Gamma_0\subseteq\Gamma_1\subseteq\cdots$：置 $\Gamma_0:=\Gamma$；给定 $\Gamma_k$，选取尚未在 $\Gamma_k$ 与 $\varphi_k$ 中出现过的首个新常元 $c_{n_k}\in C$，令
+\textbf{完备性（$\Rightarrow$，Henkin 模型存在性）}：设 $\Gamma$ 一致。向 $\mathcal{L}$ 添入可数无穷个全新常元符号 $C=\{c_0,c_1,c_2,\dots\}$，构成扩张语言 $\mathcal{L}'\coloneqq\mathcal{L}\cup C$。因 $\mathcal{L}'$ 仍可数，将全体至多含一个自由变元 $x$ 的 $\mathcal{L}'$-公式排成序列 $\{\varphi_k(x)\}_{k\ge 0}$。按递归定义句子集链 $\Gamma_0\subseteq\Gamma_1\subseteq\cdots$：置 $\Gamma_0\coloneqq\Gamma$；给定 $\Gamma_k$，选取尚未在 $\Gamma_k$ 与 $\varphi_k$ 中出现过的首个新常元 $c_{n_k}\in C$，令
 \[
-  \Gamma_{k+1} := \Gamma_k \cup \bigl\{\exists x\,\varphi_k(x)\to\varphi_k(c_{n_k})\bigr\}.
+  \Gamma_{k+1} \coloneqq \Gamma_k \cup \bigl\{\exists x\,\varphi_k(x)\to\varphi_k(c_{n_k})\bigr\}.
 \]
-验证每步保持一致性：若 $\Gamma_{k+1}\vdash\bot$，则由演绎定理与经典命题逻辑，$\Gamma_k\vdash\exists x\,\varphi_k(x)$ 且 $\Gamma_k\vdash\neg\varphi_k(c_{n_k})$。因 $c_{n_k}$ 是未在 $\Gamma_k$ 与 $\varphi_k$ 中出现的新常元，将证明中的 $c_{n_k}$ 替换为新自由变元并用全称概括，即得 $\Gamma_k\vdash\forall x\,\neg\varphi_k(x)$，即 $\Gamma_k\vdash\neg\exists x\,\varphi_k(x)$，与 $\Gamma_k$ 一致矛盾！令 $\Gamma_\omega:=\bigcup_{k\ge 0}\Gamma_k$。由于任意形式证明仅使用有限条前提，必落入某个 $\Gamma_k$ 内，故 $\Gamma_\omega$ 一致且具备\term{见证性质}（每个 $\exists x\,\varphi(x)$ 皆有对应常元见证公理）。
+验证每步保持一致性：若 $\Gamma_{k+1}\vdash\bot$，则由演绎定理与经典命题逻辑，$\Gamma_k\vdash\exists x\,\varphi_k(x)$ 且 $\Gamma_k\vdash\neg\varphi_k(c_{n_k})$。因 $c_{n_k}$ 是未在 $\Gamma_k$ 与 $\varphi_k$ 中出现的新常元，将证明中的 $c_{n_k}$ 替换为新自由变元并用全称概括，即得 $\Gamma_k\vdash\forall x\,\neg\varphi_k(x)$，即 $\Gamma_k\vdash\neg\exists x\,\varphi_k(x)$，与 $\Gamma_k$ 一致矛盾。令 $\Gamma_\omega\coloneqq\bigcup_{k\ge 0}\Gamma_k$。由于任意形式证明仅使用有限条前提，必落入某个 $\Gamma_k$ 内，故 $\Gamma_\omega$ 一致且具备\term{见证性质}（每个 $\exists x\,\varphi(x)$ 皆有对应常元见证公理）。
 
-接着作 \textbf{Lindenbaum 极大一致扩张}：将全部 $\mathcal{L}'$-句子排为 $\{\psi_m\}_{m\ge 0}$，置 $\Delta_0:=\Gamma_\omega$；若 $\Delta_m\cup\{\psi_m\}$ 一致则置 $\Delta_{m+1}:=\Delta_m\cup\{\psi_m\}$，否则置 $\Delta_{m+1}:=\Delta_m\cup\{\neg\psi_m\}$（二者必至少其一一致，否则由反证法 $\Delta_m\vdash\bot$）。令 $\Gamma^*:=\bigcup_{m\ge 0}\Delta_m$，则 $\Gamma^*$ 极大一致：对每个 $\mathcal{L}'$-句子 $\psi$，恰有 $\psi\in\Gamma^*$ 或 $\neg\psi\in\Gamma^*$ 其一成立，且对语法推演封闭（$\Gamma^*\vdash\psi\implies\psi\in\Gamma^*$）。
+接着作 \textbf{Lindenbaum 极大一致扩张}：将全部 $\mathcal{L}'$-句子排为 $\{\psi_m\}_{m\ge 0}$，置 $\Delta_0\coloneqq\Gamma_\omega$；若 $\Delta_m\cup\{\psi_m\}$ 一致则置 $\Delta_{m+1}\coloneqq\Delta_m\cup\{\psi_m\}$，否则置 $\Delta_{m+1}\coloneqq\Delta_m\cup\{\neg\psi_m\}$（二者必至少其一一致，否则由反证法 $\Delta_m\vdash\bot$）。令 $\Gamma^*\coloneqq\bigcup_{m\ge 0}\Delta_m$，则 $\Gamma^*$ 极大一致：对每个 $\mathcal{L}'$-句子 $\psi$，恰有 $\psi\in\Gamma^*$ 或 $\neg\psi\in\Gamma^*$ 其一成立，且对语法推演封闭（$\Gamma^*\vdash\psi\implies\psi\in\Gamma^*$）。
 
-最后构造\term{商项模型} $\mathcal{M}$：记 $T$ 为全体闭 $\mathcal{L}'$-项（不含自由变元）之集，显然 $T$ 可数非空。在 $T$ 上定义关系 $t_1\sim t_2 \iff (t_1=t_2)\in\Gamma^*$。由等号的自反、对称、传递公理，$\sim$ 是等价关系。取论域为商集 $M:=T/\!\sim$（至多可数），并定义解释：
+最后构造\term{商项模型} $\mathcal{M}$：记 $T$ 为全体闭 $\mathcal{L}'$-项（不含自由变元）之集，显然 $T$ 可数非空。在 $T$ 上定义关系 $t_1\sim t_2 \iff (t_1=t_2)\in\Gamma^*$。由等号的自反、对称、传递公理，$\sim$ 是等价关系。取论域为商集 $M\coloneqq T/\!\sim$（至多可数），并定义解释：
 \begin{align*}
-  c^{\mathcal{M}} &:=[c], \qquad
-  f^{\mathcal{M}}([t_1],\dots,[t_k]) := [f(t_1,\dots,t_k)], \\
+  c^{\mathcal{M}} &\coloneqq[c], \qquad
+  f^{\mathcal{M}}([t_1],\dots,[t_k]) \coloneqq [f(t_1,\dots,t_k)], \\
   R^{\mathcal{M}}([t_1],\dots,[t_k]) &\iff R(t_1,\dots,t_k)\in\Gamma^*.
 \end{align*}
 等号替换公理确保上述定义不依赖代表元选取。对 $\mathcal{L}'$-句子 $\psi$ 的结构复杂度归纳证明\term{真值引理}：$\mathcal{M}\models\psi\iff \psi\in\Gamma^*$。
@@ -70,13 +70,13 @@
 \begin{proof}
 (1) 若 $\Gamma$ 无模型，由定理~\ref{thm:ch10-completeness} 有 $\Gamma\vdash\bot$。因形式证明仅使用有限条前提，存在有限子集 $\Gamma_0\subseteq\Gamma$ 使 $\Gamma_0\vdash\bot$；由可靠性，$\Gamma_0$ 无模型。逆向显然。
 
-(2) 设 $\Gamma$ 有无限模型，则 $\Gamma$ 一致且不含有限大小上界句，加入新句族 $\{\exists x_1\dots\exists x_n\bigwedge_{i<j} x_i\neq x_j : n\ge 2\}$ 仍有限可满足，由定理~\ref{thm:ch10-completeness} 即得可数无限模型（向下部分）。对任意不可数基数 $\kappa$，向语言添入 $\kappa$ 个新常元 $\{d_\alpha : \alpha<\kappa\}$ 及公理集 $\Sigma:=\Gamma\cup\{d_\alpha\neq d_\beta : \alpha<\beta<\kappa\}$；任意有限子集仅涉及有限个 $d_\alpha$，可在原无限模型中赋予互异元素而满足，由（一般语言的）紧致性得基数 $\ge\kappa$ 的模型，再在带 $\kappa$ 个常元的语言中作 Henkin 项模型即可把基数精确控制在 $\kappa$。
+(2) 设 $\Gamma$ 有无限模型，则 $\Gamma$ 一致且不含有限大小上界句，加入新句族 $\{\exists x_1\dots\exists x_n\bigwedge_{i<j} x_i\neq x_j : n\ge 2\}$ 仍有限可满足，由定理~\ref{thm:ch10-completeness} 即得可数无限模型（向下部分）。对任意不可数基数 $\kappa$，向语言添入 $\kappa$ 个新常元 $\{d_\alpha : \alpha<\kappa\}$ 及公理集 $\Sigma\coloneqq\Gamma\cup\{d_\alpha\neq d_\beta : \alpha<\beta<\kappa\}$；任意有限子集仅涉及有限个 $d_\alpha$，可在原无限模型中赋予互异元素而满足，由（一般语言的）紧致性得基数 $\ge\kappa$ 的模型，再在带 $\kappa$ 个常元的语言中作 Henkin 项模型即可把基数精确控制在 $\kappa$。
 \end{proof}
 
-\begin{example}[紧致性的两类经典威力与二阶逻辑的反例]\label{ex:ch10-compactness-apps}
+\begin{example}[紧致性的两个典型应用与二阶逻辑的反例]\label{ex:ch10-compactness-apps}
 \begin{enumerate}
   \item \textbf{De Bruijn--Erd\H{o}s 无限图着色定理}：设无向图 $G=(V,E)$ 的每个有限导出子图均可 $k$-着色。为每点 $v\in V$ 与每色 $j\in[k]$ 引入命题变元（零元谓词）$P_{v,j}$，写入句子集 $\Gamma$：每点至少一色 $\bigvee_{j=1}^k P_{v,j}$，至多一色 $\neg(P_{v,j}\land P_{v,\ell})$（$j\neq\ell$），每条边 $uv\in E$ 两端异色 $\neg(P_{u,j}\land P_{v,j})$。任意有限子集 $\Gamma_0\subseteq\Gamma$ 仅涉及有限顶点集 $V_0$，由 $G[V_0]$ 的 $k$-着色即得模型。由紧致性，$\Gamma$ 有全局模型，直接读出整张无限图 $G$ 的 $k$-着色。
-  \item \textbf{非标准算术模型与二阶逻辑紧致性失效}：设 $\mathrm{Th}(\N)$ 为标准自然数结构 $(\N,0,S,+,\cdot,<)$ 上全体真一阶句子之集。引入新常元 $c$ 并令 $\Gamma:=\mathrm{Th}(\N)\cup\{c>\overline{n} : n\in\N\}$。任意有限子集 $\Gamma_0$ 仅含有限个不等式 $c>\overline{n_1},\dots,c>\overline{n_r}$，在 $\N$ 中将 $c$ 解释为 $1+\max n_j$ 即可满足。由紧致性，$\Gamma$ 存在模型 $\mathcal{M}$：它与 $\N$ 满足完全相同的一阶句子，却包含大于一切标准数码 $\overline{n}$ 的“非标准无穷大元”$c^{\mathcal{M}}$！相反，在\emph{二阶逻辑}中允许对任意子集量化，二阶归纳公理在同构意义下唯一刻画 $\N$，故上述 $\Gamma$ 在二阶逻辑中虽有限可满足却无模型——这构成二阶逻辑丧失紧致性与完备性的经典反例。
+  \item \textbf{非标准算术模型与二阶逻辑紧致性失效}：设 $\mathrm{Th}(\N)$ 为标准自然数结构 $(\N,0,S,+,\cdot,<)$ 上全体真一阶句子之集。引入新常元 $c$ 并令 $\Gamma\coloneqq\mathrm{Th}(\N)\cup\{c>\overline{n} : n\in\N\}$。任意有限子集 $\Gamma_0$ 仅含有限个不等式 $c>\overline{n_1},\dots,c>\overline{n_r}$，在 $\N$ 中将 $c$ 解释为 $1+\max n_j$ 即可满足。由紧致性，$\Gamma$ 存在模型 $\mathcal{M}$：它与 $\N$ 满足完全相同的一阶句子，却包含大于一切标准数码 $\overline{n}$ 的“非标准无穷大元”$c^{\mathcal{M}}$。相反，在\emph{二阶逻辑}中允许对任意子集量化，二阶归纳公理在同构意义下唯一刻画 $\N$，故上述 $\Gamma$ 在二阶逻辑中虽有限可满足却无模型——这构成二阶逻辑丧失紧致性与完备性的经典反例。
 \end{enumerate}
 \end{example}
 
@@ -123,7 +123,7 @@ Hilbert 式公理系统虽便于元定理归纳，却极不适于逆向搜索证
 对无切 $\mathbf{LK}$ 推导作结构归纳，还能直接证明 \term{Craig 插值定理}：若 $\models A\to B$，则必存在仅使用 $A$ 与 $B$ 公共非逻辑符号的公式 $I$（插值公式），使 $\models A\to I$ 且 $\models I\to B$。在现代软件模型检验与 SMT 求解中，理论冲突证明的 Craig 插值被广泛用于自动合成循环不变量与抽象精化谓词。
 \end{remark}
 
-上述语法与语义引擎之间的对应关系可概括为如下交换图：
+上述语法与语义性质之间的对应关系可概括为如下交换图：
 \[
 \begin{tikzcd}[column sep=2.2em, row sep=1.8em]
   \Gamma\models\varphi \arrow[r, "\text{Henkin 完备性}", Leftrightarrow] \arrow[d, "\text{紧致性}"'] & \Gamma\vdash_{\mathbf{LK}}\varphi \arrow[d, "\text{Gentzen 切消}"] \\
@@ -154,10 +154,10 @@ Hilbert 式公理系统虽便于元定理归纳，却极不适于逆向搜索证
 \[
   \bigl(a\neq 0 \land b^2 - 4ac \ge 0\bigr) \;\lor\; \bigl(a=0 \land (b\neq 0 \lor c=0)\bigr),
 \]
-使二次方程实根存在性彻底归约为参数 $(a,b,c)$ 上的多项式符号检验。
+使二次方程实根存在性归约为参数 $(a,b,c)$ 上的多项式符号检验。
 \end{example}
 
-实际程序验证与硬件形式化检查面对的无量词公式往往包含成千上万个布尔分支与算术/等式原子约束，这催生了现代\term{可满足性模理论}（Satisfiability Modulo Theories, SMT）的核心引擎。
+实际程序验证与硬件形式化检查面对的无量词公式往往包含成千上万个布尔分支与算术/等式原子约束，这推动了现代\term{可满足性模理论}（Satisfiability Modulo Theories, SMT）求解架构的发展。
 
 \begin{definition}[\texttt{DPLL(T)} 架构、差分逻辑与同余闭包]\label{def:ch10-dpllt}\idxtarget{idx:ch10-dpll-t}\idxtarget{idx:ch10-congruence-closure}
 在惰性 \texttt{DPLL(T)} 框架中，布尔 SAT 核心（DPLL/CDCL）将背景理论 $T$ 的每个原子公式 $A_i$ 抽象为命题变元 $p_i$ 并维护合取范式（CNF）子句库；每当布尔搜索形成部分或完整赋值 $\alpha$，理论求解器 $T$ 检验对应文字合取 $\bigwedge_{\alpha(p_i)=1} A_i \land \bigwedge_{\alpha(p_j)=0} \neg A_j$ 的理论可满足性：
@@ -182,9 +182,9 @@ Hilbert 式公理系统虽便于元定理归纳，却极不适于逆向搜索证
 \end{proposition}
 
 \begin{proof}
-(1) 若存在负环 $v_0\xrightarrow{w_1} v_1\to\dots\xrightarrow{w_r} v_0$（$\sum w_j<0$），将对应不等式 $v_j-v_{j-1}\le w_j$ 沿环相加得 $0\le\sum w_j<0$，故无解。反之若 $G_C$ 无负环，引入超级源点 $s_0$ 向每点连 $0$-权弧，由第~7 章最短路理论，各点最短路距离 $d(v)\in\Z$ 良定义且对每条弧 $y_k\xrightarrow{c_k} x_k$ 满足三角不等式 $d(x_k)\le d(y_k)+c_k$，即 $x_k:=d(x_k)$ 给出精确整数模型。
+(1) 若存在负环 $v_0\xrightarrow{w_1} v_1\to\dots\xrightarrow{w_r} v_0$（$\sum w_j<0$），将对应不等式 $v_j-v_{j-1}\le w_j$ 沿环相加得 $0\le\sum w_j<0$，故无解。反之若 $G_C$ 无负环，引入超级源点 $s_0$ 向每点连 $0$-权弧，由第~7 章最短路理论，各点最短路距离 $d(v)\in\Z$ 良定义且对每条弧 $y_k\xrightarrow{c_k} x_k$ 满足三角不等式 $d(x_k)\le d(y_k)+c_k$，即 $x_k\coloneqq d(x_k)$ 给出精确整数模型。
 
-(2) 必要性由等号公理与函数良定义性立即成立。充分性仿照定理~\ref{thm:ch10-completeness} 构造有限商模型 $\mathcal{M}$：取论域 $M:=T/\!\sim$，对常元令 $a^{\mathcal{M}}:=[a]$；对 $k$-元函数符号 $f$，若存在子项 $f(t_1,\dots,t_k)\in T$ 使 $([t_1],\dots,[t_k])=(u_1,\dots,u_k)$，令 $f^{\mathcal{M}}(u_1,\dots,u_k):=[f(t_1,\dots,t_k)]$，其余元组任取固定等价类。同余闭包条件恰保证 $f^{\mathcal{M}}$ 不依赖代表元选取而良定义；对项深度归纳得 $t^{\mathcal{M}}=[t]$（$\forall t\in T$），于是 $\mathcal{M}$ 满足全部 $E^+$ 且由假设满足全部 $E^-$。
+(2) 必要性由等号公理与函数良定义性立即成立。充分性仿照定理~\ref{thm:ch10-completeness} 构造有限商模型 $\mathcal{M}$：取论域 $M\coloneqq T/\!\sim$，对常元令 $a^{\mathcal{M}}\coloneqq[a]$；对 $k$-元函数符号 $f$，若存在子项 $f(t_1,\dots,t_k)\in T$ 使 $([t_1],\dots,[t_k])=(u_1,\dots,u_k)$，令 $f^{\mathcal{M}}(u_1,\dots,u_k)\coloneqq[f(t_1,\dots,t_k)]$，其余元组任取固定等价类。同余闭包条件恰保证 $f^{\mathcal{M}}$ 不依赖代表元选取而良定义；对项深度归纳得 $t^{\mathcal{M}}=[t]$（$\forall t\in T$），于是 $\mathcal{M}$ 满足全部 $E^+$ 且由假设满足全部 $E^-$。
 \end{proof}
 
 \begin{example}[差分负环冲突学习与同余闭包两轮归并]\label{ex:ch10-smt-walkthrough}
@@ -198,10 +198,10 @@ Hilbert 式公理系统虽便于元定理归纳，却极不适于逆向搜索证
 \section{Robinson \texorpdfstring{$Q$}{Q}、G\"odel 编码、对角引理与不完备定理}\label{sec:ch10-incompleteness}
 % ----------------------------------------------------------------------------
 
-与 Presburger 算术（仅有加法）的可判定性形成戏剧性反差，一旦自然数算术同时具备加法与乘法，任何有效公理化且一致的形式系统都将不可避免地遭遇不完备性与自证一致性壁垒。
+与 Presburger 算术（仅有加法）的可判定性形成鲜明对比，一旦自然数算术同时具备加法与乘法，任何有效公理化且一致的形式系统都将不可避免地遭遇不完备性与自证一致性壁垒。
 
 \begin{definition}[Robinson $Q$、Peano 算术与可证性谓词]\label{def:ch10-q-pa}\idxtarget{idx:ch10-provability-predicate}
-在一阶算术语言 $\mathcal{L}_A=\{0,S,+,\cdot,<\}$ 中，对每个自然数 $n\in\N$ 定义其\term{数码}（numeral）$\overline{n}:=S^n(0)$。\term{Robinson 算术} $Q$ 是仅由 $7$ 条有限非逻辑公理构成的极弱算术理论：
+在一阶算术语言 $\mathcal{L}_A=\{0,S,+,\cdot,<\}$ 中，对每个自然数 $n\in\N$ 定义其\term{数码}（numeral）$\overline{n}\coloneqq S^n(0)$。\term{Robinson 算术} $Q$ 是仅由 $7$ 条有限非逻辑公理构成的极弱算术理论：
 \begin{align*}
   &\text{(Q1)}\ S(x)=S(y)\to x=y, && \text{(Q2)}\ S(x)\neq 0, \\
   &\text{(Q3)}\ x\neq 0\to \exists y\,(x=S(y)), && \text{(Q4)}\ x+0=x, \\
@@ -210,19 +210,19 @@ Hilbert 式公理系统虽便于元定理归纳，却极不适于逆向搜索证
 \end{align*}
 并定义序 $x\le y\leftrightarrow \exists z\,(x+z=y)$；在 $Q$ 上添加对全部 $\mathcal{L}_A$-公式成立的一阶归纳模式 $\bigl(\varphi(0)\land\forall x\,(\varphi(x)\to\varphi(S(x)))\bigr)\to\forall x\,\varphi(x)$，即得\term{Peano 算术} $\mathrm{PA}$。
 
-通过素数幂或配对编码，可将 $\mathcal{L}_A$ 中的每个符号、项、公式 $\varphi$ 与有限证明序列 $\pi$ 有效映射为唯一自然数（\term{G\"odel 编码}），记作 $\ulcorner\varphi\urcorner\in\N$。借助仅用加乘即可定义的 G\"odel $\beta$-函数 $\beta(c,d,i):=\mathrm{rem}\bigl(c,\,1+(i+1)d\bigr)$ 及中国剩余定理，任意有限自然数序列 $(a_0,\dots,a_k)$ 均可由一对自然数 $(c,d)$ 精确编码（使 $\beta(c,d,i)=a_i$），从而所有可计算函数与递归关系均在 $Q$ 中\term{可表示}：对 $k$-元可计算函数 $f$ 存在公式 $F(\vec{x},y)$ 使对一切 $\vec{n}\in\N^k$ 有 $Q\vdash \forall y\,(F(\overline{\vec{n}},y)\leftrightarrow y=\overline{f(\vec{n})})$。特别地，对任意有效公理化理论 $T\supseteq Q$，二元原始递归关系“$y$ 是公式 $x$ 在 $T$ 中某个形式证明的编码”在 $Q$ 中可由公式 $\mathrm{Prf}_T(y,x)$ 表示；由此定义 $T$ 的\term{可证性谓词}
+通过素数幂或配对编码，可将 $\mathcal{L}_A$ 中的每个符号、项、公式 $\varphi$ 与有限证明序列 $\pi$ 有效映射为唯一自然数（\term{G\"odel 编码}），记作 $\ulcorner\varphi\urcorner\in\N$。借助仅用加乘即可定义的 G\"odel $\beta$-函数 $\beta(c,d,i)\coloneqq\mathrm{rem}\bigl(c,\,1+(i+1)d\bigr)$ 及中国剩余定理，任意有限自然数序列 $(a_0,\dots,a_k)$ 均可由一对自然数 $(c,d)$ 精确编码（使 $\beta(c,d,i)=a_i$），从而所有可计算函数与递归关系均在 $Q$ 中\term{可表示}：对 $k$-元可计算函数 $f$ 存在公式 $F(\vec{x},y)$ 使对一切 $\vec{n}\in\N^k$ 有 $Q\vdash \forall y\,(F(\overline{\vec{n}},y)\leftrightarrow y=\overline{f(\vec{n})})$。特别地，对任意有效公理化理论 $T\supseteq Q$，二元原始递归关系“$y$ 是公式 $x$ 在 $T$ 中某个形式证明的编码”在 $Q$ 中可由公式 $\mathrm{Prf}_T(y,x)$ 表示；由此定义 $T$ 的\term{可证性谓词}
 \[
-  \mathrm{Prov}_T(x) := \exists y\,\mathrm{Prf}_T(y,x),
+  \mathrm{Prov}_T(x) \coloneqq \exists y\,\mathrm{Prf}_T(y,x),
   \qquad
-  \Box\varphi := \mathrm{Prov}_T\bigl(\overline{\ulcorner\varphi\urcorner}\bigr).
+  \Box\varphi \coloneqq \mathrm{Prov}_T\bigl(\overline{\ulcorner\varphi\urcorner}\bigr).
 \]
 \end{definition}
 
 \begin{example}[G\"odel $\beta$-函数用两枚自然数编码任意有限序列]\label{ex:ch10-beta-coding}
-欲在仅含加法与乘法的算术语言 $\mathcal{L}_A$ 中编码有限序列 $(a_0,a_1,a_2)=(2,1,3)$，取 $d:=3!=6$，令模数 $m_i:=1+(i+1)d$（$i=0,1,2$），依次得 $m_0=7, m_1=13, m_2=19$。任意 $m_i,m_j$（$i<j$）的公因子必整除 $(j-i)d$，而 $j-i\mid d$ 且 $\gcd(m_i,d)=1$，故 $m_0,m_1,m_2$ 两两互素且均严格大于各 $a_i$。由中国剩余定理，同余方程组 $c\equiv 2\pmod{7}$、$c\equiv 1\pmod{13}$、$c\equiv 3\pmod{19}$ 有最小正整数解 $c=79$（验算：$79=11\times 7+2=6\times 13+1=4\times 19+3$）。于是整条序列被精确压缩为一对自然数 $(79,6)$，解码关系 $\beta(c,d,i)=a$ 只需一阶公式 $\exists q\,(c = q\cdot(1+(i+1)d)+a \land a < 1+(i+1)d)$ 即可定义，完全无需引入指数运算符号。
+欲在仅含加法与乘法的算术语言 $\mathcal{L}_A$ 中编码有限序列 $(a_0,a_1,a_2)=(2,1,3)$，取 $d\coloneqq3!=6$，令模数 $m_i\coloneqq1+(i+1)d$（$i=0,1,2$），依次得 $m_0=7, m_1=13, m_2=19$。任意 $m_i,m_j$（$i<j$）的公因子必整除 $(j-i)d$，而 $j-i\mid d$ 且 $\gcd(m_i,d)=1$，故 $m_0,m_1,m_2$ 两两互素且均严格大于各 $a_i$。由中国剩余定理，同余方程组 $c\equiv 2\pmod{7}$、$c\equiv 1\pmod{13}$、$c\equiv 3\pmod{19}$ 有最小正整数解 $c=79$（验算：$79=11\times 7+2=6\times 13+1=4\times 19+3$）。于是整条序列被精确压缩为一对自然数 $(79,6)$，解码关系 $\beta(c,d,i)=a$ 只需一阶公式 $\exists q\,(c = q\cdot(1+(i+1)d)+a \land a < 1+(i+1)d)$ 即可定义，完全无需引入指数运算符号。
 \end{example}
 
-不完备定理、Tarski 真理不可定义与 L\"ob 定理共用同一枚万能钥匙——允许算术句子谈论自身编码的对角引理（其范畴论统一抽象即卷一·第~9 章的 Lawvere 不动点定理）。
+不完备定理、Tarski 真理不可定义与 L\"ob 定理共同依赖于允许算术句子表达自身编码的对角引理（其范畴论统一抽象即卷一·第~9 章的 Lawvere 不动点定理）。
 
 \begin{lemma}[对角引理（Carnap--G\"odel 不动点引理）]\label{lem:ch10-diagonal}\idxtarget{idx:ch10-diagonal-lemma}
 设 $T$ 为扩张 Robinson $Q$ 的一阶理论。对任意含单个自由变元的 $\mathcal{L}_A$-公式 $\psi(x)$，存在 $\mathcal{L}_A$-句子 $\theta$ 使得
@@ -232,15 +232,15 @@ Hilbert 式公理系统虽便于元定理归纳，却极不适于逆向搜索证
 \end{lemma}
 
 \begin{proof}
-定义一元对角替换函数 $\mathrm{diag}:\N\to\N$：若 $n$ 恰好是某个单自由变元公式 $\alpha(v)$ 的 G\"odel 编码 $\ulcorner\alpha(v)\urcorner$，则令 $\mathrm{diag}(n):=\ulcorner\alpha(\overline{n})\urcorner$（把公式中的自由变元 $v$ 替换为它自己编码的数码 $\overline{n}$ 后所得句子的编码）；否则令 $\mathrm{diag}(n):=0$。该纯语法替换操作显然是原始递归的，从而在 $Q$ 中可由某个公式 $D(x,y)$ 函数式表示：对一切 $n\in\N$，
+定义一元对角替换函数 $\mathrm{diag}:\N\to\N$：若 $n$ 恰好是某个单自由变元公式 $\alpha(v)$ 的 G\"odel 编码 $\ulcorner\alpha(v)\urcorner$，则令 $\mathrm{diag}(n)\coloneqq\ulcorner\alpha(\overline{n})\urcorner$（把公式中的自由变元 $v$ 替换为它自己编码的数码 $\overline{n}$ 后所得句子的编码）；否则令 $\mathrm{diag}(n)\coloneqq0$。该纯语法替换操作显然是原始递归的，从而在 $Q$ 中可由某个公式 $D(x,y)$ 函数式表示：对一切 $n\in\N$，
 \[
   Q \vdash \forall y\,\Bigl(D(\overline{n}, y) \leftrightarrow y = \overline{\mathrm{diag}(n)}\Bigr).
 \]
 现给定 $\psi(x)$，构造含单自由变元 $x$ 的辅助公式
 \[
-  \delta(x) := \exists y\,\bigl(D(x,y) \land \psi(y)\bigr).
+  \delta(x) \coloneqq \exists y\,\bigl(D(x,y) \land \psi(y)\bigr).
 \]
-记 $m := \ulcorner\delta(x)\urcorner\in\N$，并定义目标句子为 $\theta := \delta(\overline{m})$。按 $\mathrm{diag}$ 的定义立即读出关键自指等式：
+记 $m \coloneqq \ulcorner\delta(x)\urcorner\in\N$，并定义目标句子为 $\theta \coloneqq \delta(\overline{m})$。按 $\mathrm{diag}$ 的定义立即读出关键自指等式：
 \[
   \mathrm{diag}(m) = \ulcorner\delta(\overline{m})\urcorner = \ulcorner\theta\urcorner.
 \]
@@ -267,39 +267,39 @@ Hilbert 式公理系统虽便于元定理归纳，却极不适于逆向搜索证
 \begin{proof}
 (1) 若 $T\vdash G$，取其证明编码 $p\in\N$，由 $\mathrm{Prf}_T$ 的表示性得 $Q\vdash\mathrm{Prf}_T(\overline{p},\overline{\ulcorner G\urcorner})$，存在引入即得 $T\vdash\Box G$。结合对角等价式推出 $T\vdash\neg G$，与 $T$ 一致性矛盾。
 
-(2) 设 $T$ $\omega$-一致（因而一致）。由 (1) 知 $T\not\vdash G$，故对每个自然数 $n\in\N$，$n$ 均非 $G$ 的证明编码，从而 $Q\vdash\neg\mathrm{Prf}_T(\overline{n},\overline{\ulcorner G\urcorner})$。反设 $T\vdash\neg G$，则由对角等价式得 $T\vdash\Box G$，即 $T\vdash\exists y\,\mathrm{Prf}_T(y,\overline{\ulcorner G\urcorner})$，与 $\omega$-一致性直接矛盾！
+(2) 设 $T$ $\omega$-一致（因而一致）。由 (1) 知 $T\not\vdash G$，故对每个自然数 $n\in\N$，$n$ 均非 $G$ 的证明编码，从而 $Q\vdash\neg\mathrm{Prf}_T(\overline{n},\overline{\ulcorner G\urcorner})$。反设 $T\vdash\neg G$，则由对角等价式得 $T\vdash\Box G$，即 $T\vdash\exists y\,\mathrm{Prf}_T(y,\overline{\ulcorner G\urcorner})$，与 $\omega$-一致性直接矛盾。
 \end{proof}
 
-事实上，$\omega$-一致性假设不能在命题~\ref{prop:ch10-godel-omega}(2) 中省去：由第二不完备定理，理论 $T':=\mathrm{PA}\cup\{\neg\mathrm{Con}_{\mathrm{PA}}\}$ 是一致的，却在内部证明 $\exists y\,\mathrm{Prf}_{\mathrm{PA}}(y,\overline{\ulcorner\bot\urcorner})$（以及 $\neg G$），是典型的一致但 $\omega$-不一致理论。借助 Rosser 对可证性谓词的精巧改良，仅靠最弱的纯语法一致性即可同时封堵独立句及其否定的可证性。
+事实上，$\omega$-一致性假设不能在命题~\ref{prop:ch10-godel-omega}(2) 中省去：由第二不完备定理，理论 $T'\coloneqq\mathrm{PA}\cup\{\neg\mathrm{Con}_{\mathrm{PA}}\}$ 是一致的，却在内部证明 $\exists y\,\mathrm{Prf}_{\mathrm{PA}}(y,\overline{\ulcorner\bot\urcorner})$（以及 $\neg G$），是典型的一致但 $\omega$-不一致理论。借助 Rosser 对可证性谓词的改进，仅靠最弱的纯语法一致性即可同时封堵独立句及其否定的可证性。
 
 \begin{theorem}[G\"odel--Rosser 第一不完备定理]\label{thm:ch10-first-incomp}\idxtarget{idx:ch10-godel-rosser-theorem}
 设 $T$ 为任意一致、有效公理化且扩张 Robinson $Q$ 的一阶理论。则 $T$ 必不完备：存在 $\mathcal{L}_A$-句子 $R$，使得 $T\not\vdash R$ 且 $T\not\vdash\neg R$。特别地，$T$ 与一切包含 $Q$ 的一致算术理论均不可判定。
 \end{theorem}
 
 \begin{proof}
-记原始递归否定编码函数 $\mathrm{neg}(\ulcorner\varphi\urcorner):=\ulcorner\neg\varphi\urcorner$（并在公式内由其在 $Q$ 中的表示简记），定义\term{Rosser 可证性谓词}
+记原始递归否定编码函数 $\mathrm{neg}(\ulcorner\varphi\urcorner)\coloneqq\ulcorner\neg\varphi\urcorner$（并在公式内由其在 $Q$ 中的表示简记），定义\term{Rosser 可证性谓词}
 \[
   \mathrm{Prov}_T^R(x)
-  := \exists y\,\Bigl(\mathrm{Prf}_T(y,x)\land
+  \coloneqq \exists y\,\Bigl(\mathrm{Prf}_T(y,x)\land
      \forall z\le y\,\neg\mathrm{Prf}_T\bigl(z,\mathrm{neg}(x)\bigr)\Bigr),
 \]
 意即“存在 $x$ 的 $T$-证明 $y$，且不存在编号 $\le y$ 的 $\neg x$ 之证明”。对 $\neg\mathrm{Prov}_T^R(x)$ 应用引理~\ref{lem:ch10-diagonal}，获得\term{Rosser 句子} $R$ 满足 $T\vdash R\leftrightarrow \neg\mathrm{Prov}_T^R(\overline{\ulcorner R\urcorner})$。
 
-\textbf{第一步：证 $T\not\vdash R$}。反设 $T\vdash R$，取 $R$ 的一个形式证明编码 $p\in\N$。由 $\mathrm{Prf}_T$ 的表示性有 $Q\vdash\mathrm{Prf}_T(\overline{p},\overline{\ulcorner R\urcorner})$。因 $T$ 一致，故 $T\not\vdash\neg R$，从而对每个 $k\in\{0,1,\dots,p\}$，$k$ 均不是 $\neg R$ 的证明编码，于是 $Q\vdash\neg\mathrm{Prf}_T(\overline{k},\overline{\ulcorner\neg R\urcorner})$。利用 $Q$ 中有界序的有限穷举定理 $Q\vdash z\le\overline{p}\leftrightarrow \bigvee_{k=0}^p z=\overline{k}$，合取立得 $Q\vdash\forall z\le\overline{p}\,\neg\mathrm{Prf}_T(z,\overline{\ulcorner\neg R\urcorner})$。取 $y=\overline{p}$ 作存在引入，推出 $T\vdash\mathrm{Prov}_T^R(\overline{\ulcorner R\urcorner})$，结合对角等价式得 $T\vdash\neg R$，与 $T$ 一致性矛盾！
+\textbf{第一步：证 $T\not\vdash R$}。反设 $T\vdash R$，取 $R$ 的一个形式证明编码 $p\in\N$。由 $\mathrm{Prf}_T$ 的表示性有 $Q\vdash\mathrm{Prf}_T(\overline{p},\overline{\ulcorner R\urcorner})$。因 $T$ 一致，故 $T\not\vdash\neg R$，从而对每个 $k\in\{0,1,\dots,p\}$，$k$ 均不是 $\neg R$ 的证明编码，于是 $Q\vdash\neg\mathrm{Prf}_T(\overline{k},\overline{\ulcorner\neg R\urcorner})$。利用 $Q$ 中有界序的有限穷举定理 $Q\vdash z\le\overline{p}\leftrightarrow \bigvee_{k=0}^p z=\overline{k}$，合取立得 $Q\vdash\forall z\le\overline{p}\,\neg\mathrm{Prf}_T(z,\overline{\ulcorner\neg R\urcorner})$。取 $y=\overline{p}$ 作存在引入，推出 $T\vdash\mathrm{Prov}_T^R(\overline{\ulcorner R\urcorner})$，结合对角等价式得 $T\vdash\neg R$，与 $T$ 一致性矛盾。
 
-\textbf{第二步：证 $T\not\vdash\neg R$}。反设 $T\vdash\neg R$，取 $\neg R$ 的一个形式证明编码 $q\in\N$，故 $Q\vdash\mathrm{Prf}_T(\overline{q},\overline{\ulcorner\neg R\urcorner})$。因 $T$ 一致，$T\not\vdash R$，故对每个 $k<q$ 皆有 $Q\vdash\neg\mathrm{Prf}_T(\overline{k},\overline{\ulcorner R\urcorner})$，合并得 $Q\vdash\forall y<\overline{q}\,\neg\mathrm{Prf}_T(y,\overline{\ulcorner R\urcorner})$。在 $Q$ 中对任意 $y$ 使用三分序定理 $Q\vdash y<\overline{q}\lor \overline{q}\le y$：若 $y<\overline{q}$ 则 $\neg\mathrm{Prf}_T(y,\overline{\ulcorner R\urcorner})$；若 $\overline{q}\le y$ 则 $z=\overline{q}$ 见证 $\exists z\le y\,\mathrm{Prf}_T(z,\overline{\ulcorner\neg R\urcorner})$。两种情形均否定 $\mathrm{Prov}_T^R(\overline{\ulcorner R\urcorner})$ 中的存在矩阵，故 $T\vdash\neg\mathrm{Prov}_T^R(\overline{\ulcorner R\urcorner})$。由对角等价式立即推出 $T\vdash R$，再与 $T$ 一致性矛盾！
+\textbf{第二步：证 $T\not\vdash\neg R$}。反设 $T\vdash\neg R$，取 $\neg R$ 的一个形式证明编码 $q\in\N$，故 $Q\vdash\mathrm{Prf}_T(\overline{q},\overline{\ulcorner\neg R\urcorner})$。因 $T$ 一致，$T\not\vdash R$，故对每个 $k<q$ 皆有 $Q\vdash\neg\mathrm{Prf}_T(\overline{k},\overline{\ulcorner R\urcorner})$，合并得 $Q\vdash\forall y<\overline{q}\,\neg\mathrm{Prf}_T(y,\overline{\ulcorner R\urcorner})$。在 $Q$ 中对任意 $y$ 使用三分序定理 $Q\vdash y<\overline{q}\lor \overline{q}\le y$：若 $y<\overline{q}$ 则 $\neg\mathrm{Prf}_T(y,\overline{\ulcorner R\urcorner})$；若 $\overline{q}\le y$ 则 $z=\overline{q}$ 见证 $\exists z\le y\,\mathrm{Prf}_T(z,\overline{\ulcorner\neg R\urcorner})$。两种情形均否定 $\mathrm{Prov}_T^R(\overline{\ulcorner R\urcorner})$ 中的存在矩阵，故 $T\vdash\neg\mathrm{Prov}_T^R(\overline{\ulcorner R\urcorner})$。由对角等价式立即推出 $T\vdash R$，再与 $T$ 一致性矛盾。
 \end{proof}
 
-若将第一不完备定理的元数学论证本身在足够强（含 $\mathrm{PA}$）的理论内部形式化，便得到更震撼的第二不完备定理及其优雅推广——L\"ob 定理。
+若将第一不完备定理的元数学论证本身在足够强（含 $\mathrm{PA}$）的理论内部形式化，便得到第二不完备定理及其一般化形式——L\"ob 定理。
 
 \begin{theorem}[Hilbert--Bernays--L\"ob 条件、L\"ob 定理与第二不完备定理]\label{thm:ch10-second-lob}\idxtarget{idx:ch10-lob-theorem}
-设 $T$ 是一致、有效公理化且扩张 $\mathrm{PA}$ 的一阶理论，其典范可证性谓词 $\Box\varphi:=\mathrm{Prov}_T(\overline{\ulcorner\varphi\urcorner})$ 满足三条 \term{Hilbert--Bernays--L\"ob 可导性条件}：
+设 $T$ 是一致、有效公理化且扩张 $\mathrm{PA}$ 的一阶理论，其典范可证性谓词 $\Box\varphi\coloneqq\mathrm{Prov}_T(\overline{\ulcorner\varphi\urcorner})$ 满足三条 \term{Hilbert--Bernays--L\"ob 可导性条件}：
 \begin{itemize}
   \item \textbf{(D1)} 若 $T\vdash\varphi$，则 $T\vdash\Box\varphi$；
   \item \textbf{(D2)} $T\vdash\Box(\varphi\to\psi)\to(\Box\varphi\to\Box\psi)$；
   \item \textbf{(D3)} $T\vdash\Box\varphi\to\Box\Box\varphi$。
 \end{itemize}
-记 $T$ 的一致性句子为 $\mathrm{Con}_T:=\neg\Box\bot$（其中 $\bot$ 取 $0=S(0)$）。则：
+记 $T$ 的一致性句子为 $\mathrm{Con}_T\coloneqq\neg\Box\bot$（其中 $\bot$ 取 $0=S(0)$）。则：
 \begin{enumerate}
   \item \textbf{L\"ob 定理}：对任意句子 $\varphi$，若 $T\vdash\Box\varphi\to\varphi$，则必有 $T\vdash\varphi$；
   \item \textbf{G\"odel 第二不完备定理}：$T\not\vdash\mathrm{Con}_T$，即一致的 $T$ 不能证明表达自身一致性的句子 $\mathrm{Con}_T$。
@@ -315,12 +315,12 @@ Hilbert 式公理系统虽便于元定理归纳，却极不适于逆向搜索证
   T &\vdash \Box L \to (\Box\Box L \to \Box\varphi) && \text{（再对后件用 (D2)）} \\
   T &\vdash \Box L \to \Box\varphi. && \text{（结合 (D3) }\Box L\to\Box\Box L\text{）}
 \end{align*}
-将末行与前提 $T\vdash\Box\varphi\to\varphi$ 串联得 $T\vdash\Box L\to\varphi$。结合对角等价反向 $(\Box L\to\varphi)\to L$，立得 $T\vdash L$！再施以 (D1) 得 $T\vdash\Box L$，最后对 $\Box L\to\varphi$ 用分离规则即证 $T\vdash\varphi$。
+将末行与前提 $T\vdash\Box\varphi\to\varphi$ 串联得 $T\vdash\Box L\to\varphi$。结合对角等价反向 $(\Box L\to\varphi)\to L$，立得 $T\vdash L$。再施以 (D1) 得 $T\vdash\Box L$，最后对 $\Box L\to\varphi$ 用分离规则即证 $T\vdash\varphi$。
 
-(2) 在 L\"ob 定理中取 $\varphi:=\bot$：因 $\mathrm{Con}_T=\neg\Box\bot$ 与 $\Box\bot\to\bot$ 在经典逻辑下等价，若 $T\vdash\mathrm{Con}_T$，则由 (1) 立得 $T\vdash\bot$，与 $T$ 一致性矛盾！
+(2) 在 L\"ob 定理中取 $\varphi\coloneqq\bot$：因 $\mathrm{Con}_T=\neg\Box\bot$ 与 $\Box\bot\to\bot$ 在经典逻辑下等价，若 $T\vdash\mathrm{Con}_T$，则由 (1) 立得 $T\vdash\bot$，与 $T$ 一致性矛盾。
 \end{proof}
 
-作为对角引理的最后一块拼图，算术语言不仅无法完备公理化自身定理，甚至无法在标准模型 $\N$ 中用任何一阶公式\emph{定义}自身的“真句子集合”。
+作为对角引理的另一项重要推论，算术语言不仅无法完备公理化自身定理，甚至无法在标准模型 $\N$ 中用任何一阶公式\emph{定义}自身的“真句子集合”。
 
 \begin{theorem}[Tarski 真理不可定义定理]\label{thm:ch10-tarski}\idxtarget{idx:ch10-tarski-undefinability}
 不存在任何单自由变元 $\mathcal{L}_A$-公式 $\mathrm{Tr}(x)$，使得对一切 $\mathcal{L}_A$-句子 $\varphi$ 均有 $\N\models\varphi \leftrightarrow \mathrm{Tr}(\overline{\ulcorner\varphi\urcorner})$。
@@ -341,7 +341,7 @@ Hilbert 式公理系统虽便于元定理归纳，却极不适于逆向搜索证
 \section{算法镜像：Python 迷你 \texorpdfstring{\texttt{DPLL(T)}}{DPLL(T)} SMT 求解器}\label{sec:ch10-code-mirror}
 % ----------------------------------------------------------------------------
 
-本节用纯 Python 标准库编写一个自包含的迷你 \texttt{DPLL(T)} SMT 求解器，完整实现：（1）带单位传播与动态理论冲突学习的通用 \texttt{dpll\_t} 布尔核心；（2）基于 Bellman--Ford 负环回溯的整数差分逻辑（\texttt{QF\_IDL}）理论求解器；（3）基于迭代签名表不动点合并的未解释函数同余闭包（\texttt{EUF}）理论求解器。程序在四组代表性算例上运行，实测理论冲突引理学习与模型/不可满足判定。
+本节用纯 Python 标准库编写一个自包含的迷你 \texttt{DPLL(T)} SMT 求解器，完整实现：(1) 带单位传播与动态理论冲突学习的通用 \texttt{dpll\_t} 布尔核心；(2) 基于 Bellman--Ford 负环回溯的整数差分逻辑（\texttt{QF\_IDL}）理论求解器；(3) 基于迭代签名表不动点合并的未解释函数同余闭包（\texttt{EUF}）理论求解器。程序在四组代表性算例上运行，实测理论冲突引理学习与模型/不可满足判定。
 
 \begin{codemirror}[Python 纯标准库迷你 DPLL(T) SMT 求解器（IDL 负环 + EUF 同余闭包）]
 \begin{pythoncode}
@@ -511,19 +511,19 @@ EUF-SAT: lemmas=1 classes=6
 在 \texttt{IDL-SAT} 中，布尔核心首先尝试分支 $p_1=\top$（$x-y\le -2$），Bellman--Ford 立即在 $x\to z\to y\to x$ 上检测到总权 $-1$ 的负环并注入 $1$ 条冲突子句 $\neg p_1\lor\neg p_3\lor\neg p_4$，迫使求解器回溯至 $p_1=\bot, p_2=\top$ 并输出满足全部差分约束的整数模型 $(x,y,z)=(0,0,0)$；\texttt{IDL-UNSAT} 则通过学习 $2$ 条负环引理证伪全部布尔分支。在 \texttt{EUF} 算例中，同余闭包先合并 $f(a)\sim f(b)\sim c$，第二轮进而合并 $g(f(a),a)\sim g(c,b)$，与 $\neg p_3$ 冲突而仅学 $1$ 条引理即判定 \texttt{EUF-UNSAT}；放宽为析取 $(a=b)\lor(a=d)$ 后，求解器学习 $1$ 条同余冲突引理并自动切换至 $a=d$ 分支，构造出含 $6$ 个等价类的有限商集模型。
 
 \begin{masterbox}[多维视角与跨卷贯通：从语义模型到自动推理与计算极限]
-本章把数理逻辑的四大核心支柱与全套六卷的知识图谱紧密扣合：
+本章将数理逻辑的核心内容与全书各卷联系如下：
 \begin{enumerate}
   \item \textbf{范畴与代数接口}：卷一·第~9 章的 Lawvere 不动点定理用笛卡尔闭范畴中的点满射统一概括了 Cantor 对角论证、引理~\ref{lem:ch10-diagonal} 的算术对角引理与停机不可判定性；实闭域量词消去则是卷三·第~19 章半代数几何的逻辑表达。
-  \item \textbf{算法与复杂度接口}：\texttt{DPLL(T)} 求解器把第~12 章 $\cNP$-完全的布尔 SAT 搜索与第~7 章最短路负环检测、并查集等价类合体，是现代软件验证与形式化定理证明（如卷三·第~20 章证明助手内核）的核心基础设施。
-  \item \textbf{可计算性接口}：Robinson $Q$ 中递归函数的可表示性与第~11 章图灵机通用模拟互为双生表述；G\"odel--Rosser 不完备定理与第~11 章的停机问题不可判定性共同界定了机械形式推理的绝对边界。
+  \item \textbf{算法与复杂度接口}：\texttt{DPLL(T)} 求解器把第~12 章 $\cNP$-完全的布尔 SAT 搜索与第~7 章最短路负环检测及并查集等价类相结合，是现代软件验证与形式化定理证明（如卷三·第~20 章证明助手内核）的核心基础设施。
+  \item \textbf{可计算性接口}：Robinson $Q$ 中递归函数的可表示性与第~11 章图灵机通用模拟互为等价表述；G\"odel--Rosser 不完备定理与第~11 章的停机问题不可判定性共同界定了机械形式推理的绝对边界。
 \end{enumerate}
 \end{masterbox}
 
 \begin{exercises}
   \item \label{ex:ch10-1}\easy 设 $\Gamma$ 为一阶句子集，$\varphi$ 为一阶句子。直接利用一阶紧致性定理证明：若 $\Gamma\models\varphi$，则必存在有限子集 $\Gamma_0\subseteq\Gamma$ 使得 $\Gamma_0\models\varphi$。
-  \item \label{ex:ch10-2}\easy 利用紧致性定理证明：（1）不存在任何一阶句子集 $\Sigma$ 使其全部模型恰好构成所有有限结构之类；（2）在图论语言 $\mathcal{L}=\{E\}$ 中，不存在一阶句子集恰好刻画全部连通无向图。
-  \item \label{ex:ch10-3}\med （1）在带整除谓词 $2\mid t$ 的 Presburger 算术语言 $(\Z,0,1,+,<,2\mid\cdot)$ 中，对公式 $\exists x\,(2x+y\ge 3 \land x\le z)$ 作显式量词消去；（2）在实闭域 $(\R,0,1,+,\cdot,<)$ 中，对公式 $\exists x\,(x^2+bx+c=0 \land x>0)$ 作显式量词消去，写出仅含 $b,c$ 的无量词等价公式。
+  \item \label{ex:ch10-2}\easy 利用紧致性定理证明：(1) 不存在任何一阶句子集 $\Sigma$ 使其全部模型恰好构成所有有限结构之类；(2) 在图论语言 $\mathcal{L}=\{E\}$ 中，不存在一阶句子集恰好刻画全部连通无向图。
+  \item \label{ex:ch10-3}\med (1) 在带整除谓词 $2\mid t$ 的 Presburger 算术语言 $(\Z,0,1,+,<,2\mid\cdot)$ 中，对公式 $\exists x\,(2x+y\ge 3 \land x\le z)$ 作显式量词消去；(2) 在实闭域 $(\R,0,1,+,\cdot,<)$ 中，对公式 $\exists x\,(x^2+bx+c=0 \land x>0)$ 作显式量词消去，写出仅含 $b,c$ 的无量词等价公式。
   \item \label{ex:ch10-4}\med 不借助一阶逻辑完备性与紧致性，改用 K\"onig 无穷树引理（任意每个节点度数有限的无穷有根树必含一条无穷路径），直接证明可数无穷图上的 De Bruijn--Erd\H{o}s 定理：若可数图 $G=(V,E)$ 的每个有限导出子图均可 $k$-着色，则 $G$ 本身可 $k$-着色。
-  \item \label{ex:ch10-5}\hard 设 $T\supseteq\mathrm{PA}$ 一致且有效公理化。（1）利用 L\"ob 定理证明：满足 $T\vdash H\leftrightarrow\Box H$ 的 Henkin 句子 $H$ 在 $T$ 中\emph{可证}（$T\vdash H$）；（2）对定理~\ref{thm:ch10-first-incomp} 中的 Rosser 可证性谓词 $\mathrm{Prov}_T^R$，证明反而有 $T\vdash\neg\mathrm{Prov}_T^R(\overline{\ulcorner\bot\urcorner})$，并说明这与第二不完备定理并不矛盾（指出三条 Hilbert--Bernays--L\"ob 条件中至少哪条对 $\mathrm{Prov}_T^R$ 失效）。
+  \item \label{ex:ch10-5}\hard 设 $T\supseteq\mathrm{PA}$ 一致且有效公理化。(1) 利用 L\"ob 定理证明：满足 $T\vdash H\leftrightarrow\Box H$ 的 Henkin 句子 $H$ 在 $T$ 中\emph{可证}（$T\vdash H$）；(2) 对定理~\ref{thm:ch10-first-incomp} 中的 Rosser 可证性谓词 $\mathrm{Prov}_T^R$，证明反而有 $T\vdash\neg\mathrm{Prov}_T^R(\overline{\ulcorner\bot\urcorner})$，并说明这与第二不完备定理并不矛盾（指出三条 Hilbert--Bernays--L\"ob 条件中至少哪条对 $\mathrm{Prov}_T^R$ 失效）。
   \item \label{ex:ch10-6}\codeex 扩展本节纯标准库 Python \texttt{DPLL(T)} 求解器，求解如下 $4$-任务单机非抢占调度问题：任务 $0,1,2,3$ 耗时分别为 $d=(2,3,2,2)$，开始时刻 $t_i\ge 0$ 须满足优先约束 $t_0+2\le t_1$、$t_0+2\le t_2$ 与两两不重叠析取约束 $(t_i-t_j\le -d_i)\lor(t_j-t_i\le -d_j)$，同时全部任务在截止期 $M$ 内完工（$t_i+d_i\le M$）。引入零点基准变量 $t_{\mathrm{ref}}$ 将全部约束编码为 \texttt{QF\_IDL}，实测验证 $M=8$ 不可满足而 $M=9$ 可满足（输出具体合法排程与学习到的负环引理数）。
 \end{exercises}

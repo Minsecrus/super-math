@@ -50,7 +50,7 @@ L = d\bigl(\gamma(0), \gamma(1)\bigr)
 \end{solution}
 
 \begin{solution}[7.3]
-记 $r := \dist(p, C) = \inf_{x \in C} d(p, x)$。取极小化点列 $\{x_n\} \subset C$ 使 $d(p, x_n) \to r$。对任意 $n, m$，因 $C$ 凸，连接 $x_n, x_m$ 的测地线中点 $m_{nm} \in C$，故 $d(p, m_{nm}) \ge r$。将 $t = 1/2$ 代入 $\CAT(0)$ 不等式 \eqref{eq:ch7-cat0-cn} 得
+记 $r \coloneqq \dist(p, C) = \inf_{x \in C} d(p, x)$。取极小化点列 $\{x_n\} \subset C$ 使 $d(p, x_n) \to r$。对任意 $n, m$，因 $C$ 凸，连接 $x_n, x_m$ 的测地线中点 $m_{nm} \in C$，故 $d(p, m_{nm}) \ge r$。将 $t = 1/2$ 代入 $\CAT(0)$ 不等式 \eqref{eq:ch7-cat0-cn} 得
 \[
 r^2 \le d(p, m_{nm})^2
 \le \frac{1}{2}d(p, x_n)^2 + \frac{1}{2}d(p, x_m)^2 - \frac{1}{4}d(x_n, x_m)^2,
@@ -61,16 +61,16 @@ d(x_n, x_m)^2
 \le 2d(p, x_n)^2 + 2d(p, x_m)^2 - 4r^2 \to 0
 \qquad (n,m\to\infty).
 \]
-故 $\{x_n\}$ 为 Cauchy 列。由 $X$ 完备且 $C$ 闭，其极限 $\bar{x} \in C$ 满足 $d(p,\bar{x}) = r$。若另有一点 $\bar{x}' \in C$ 亦实现 $r$，同式给出 $d(\bar{x}, \bar{x}')^2 \le 2r^2 + 2r^2 - 4r^2 = 0$，故最近点 $\pi_C(p) := \bar{x}$ 唯一。
+故 $\{x_n\}$ 为 Cauchy 列。由 $X$ 完备且 $C$ 闭，其极限 $\bar{x} \in C$ 满足 $d(p,\bar{x}) = r$。若另有一点 $\bar{x}' \in C$ 亦实现 $r$，同式给出 $d(\bar{x}, \bar{x}')^2 \le 2r^2 + 2r^2 - 4r^2 = 0$，故最近点 $\pi_C(p) \coloneqq \bar{x}$ 唯一。
 
 下证 $\pi_C$ 为 $1$-Lipschitz 映射。设 $p, q \in X$，简记 $\bar{p} = \pi_C(p),\,\bar{q} = \pi_C(q)$；若 $\bar{p} = \bar{q}$ 则结论平凡，以下设 $\bar{p} \neq \bar{q}$。由最近点性质，对测地线 $[\bar{p}\bar{q}] \subset C$ 上任一点 $z = \gamma(t)$（$t \in (0,1]$）均有 $d(p, z) \ge d(p, \bar{p})$。于是 \eqref{eq:ch7-cat0-cn} 给出
 \[
 0 \le d(p, z)^2 - d(p, \bar{p})^2
 \le t\bigl(d(p,\bar{q})^2 - d(p,\bar{p})^2 - (1-t)d(\bar{p},\bar{q})^2\bigr).
 \]
-除以 $t > 0$ 并令 $t \to 0^+$，得 $d(p, \bar{q})^2 \ge d(p,\bar{p})^2 + d(\bar{p},\bar{q})^2$，故欧氏比较角 $\alpha := \tilde{\measuredangle}_0(\bar{p}\,{}^p_{\bar{q}}) \ge \frac{\pi}{2}$；对任意 $z \in ]\bar{p}\bar{q}]$ 与 $p' \in ]\bar{p}p]$ 重复此论证（注意 $\pi_C(p') = \bar{p}$：若有 $c \in C$ 使 $d(p', c) < d(p', \bar{p})$，则 $d(p, c) \le d(p, p') + d(p', c) < d(p, \bar{p})$，矛盾），得 $\tilde{\measuredangle}_0(\bar{p}\,{}^{p'}_{z}) \ge \frac{\pi}{2}$；令 $p', z \to \bar{p}$，即得 Alexandrov 夹角 $\measuredangle[\bar{p}\,{}^p_{\bar{q}}] \ge \frac{\pi}{2}$。同理 $\measuredangle[\bar{q}\,{}^q_{\bar{p}}] \ge \frac{\pi}{2}$。
+除以 $t > 0$ 并令 $t \to 0^+$，得 $d(p, \bar{q})^2 \ge d(p,\bar{p})^2 + d(\bar{p},\bar{q})^2$，故欧氏比较角 $\alpha \coloneqq \tilde{\measuredangle}_0(\bar{p}\,{}^p_{\bar{q}}) \ge \frac{\pi}{2}$；对任意 $z \in ]\bar{p}\bar{q}]$ 与 $p' \in ]\bar{p}p]$ 重复此论证（注意 $\pi_C(p') = \bar{p}$：若有 $c \in C$ 使 $d(p', c) < d(p', \bar{p})$，则 $d(p, c) \le d(p, p') + d(p', c) < d(p, \bar{p})$，矛盾），得 $\tilde{\measuredangle}_0(\bar{p}\,{}^{p'}_{z}) \ge \frac{\pi}{2}$；令 $p', z \to \bar{p}$，即得 Alexandrov 夹角 $\measuredangle[\bar{p}\,{}^p_{\bar{q}}] \ge \frac{\pi}{2}$。同理 $\measuredangle[\bar{q}\,{}^q_{\bar{p}}] \ge \frac{\pi}{2}$。
 
-记 $\theta_1 := \tilde{\measuredangle}_0(\bar{q}\,{}^{\bar{p}}_p)$ 与 $\theta_2 := \tilde{\measuredangle}_0(\bar{q}\,{}^p_q)$。由 $\CAT(0)$ 夹角比较及夹角三角不等式，
+记 $\theta_1 \coloneqq \tilde{\measuredangle}_0(\bar{q}\,{}^{\bar{p}}_p)$ 与 $\theta_2 \coloneqq \tilde{\measuredangle}_0(\bar{q}\,{}^p_q)$。由 $\CAT(0)$ 夹角比较及夹角三角不等式，
 \[
 \theta_1 + \theta_2
 \ge \measuredangle[\bar{q}\,{}^{\bar{p}}_p] + \measuredangle[\bar{q}\,{}^p_q]

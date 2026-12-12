@@ -36,7 +36,7 @@
 \[
   \dd(\det)_U(UX) = \left.\frac{\dd}{\dd t}\right|_{t=0}\det(U)\det(I+tX) = \tr(X).
 \]
-对任意纯虚数 $i\theta\in T_1 S^1 = i\R$，取对角反 Hermite 矩阵 $X=\frac{i\theta}{n}I\in\fu(n)$，即得 $\dd(\det)_U(UX)=i\theta$，满射！再由定理~\ref{thm:ch1-regular-value}，$\SU(n)$ 是 $\U(n)$（从而也是 $M_n(\C)$）的嵌入子流形，实维数为 $n^2-1$，且
+对任意纯虚数 $i\theta\in T_1 S^1 = i\R$，取对角反 Hermite 矩阵 $X=\frac{i\theta}{n}I\in\fu(n)$，即得 $\dd(\det)_U(UX)=i\theta$，故满射。再由定理~\ref{thm:ch1-regular-value}，$\SU(n)$ 是 $\U(n)$（从而也是 $M_n(\C)$）的嵌入子流形，实维数为 $n^2-1$，且
 \[
   T_I\SU(n) = T_I\U(n)\cap\ker\dd(\det)_I = \{X\in M_n(\C): X^*+X=0,\ \tr X=0\} = \fsu(n).
 \]
@@ -57,9 +57,9 @@
 
 对 $\RP^n = S^n/\{I, A\}$：若 $\RP^n$ 可定向，拉回定向至覆盖空间 $S^n$（习题 1.1 已证 $\pi$ 为局部微分同胚），由于 $\pi\circ A=\pi$，该定向必为 $A$ 所保持，从而 $\deg(A)=+1$，强制 $n$ 为奇数。反之，若 $n$ 为奇数，$A$ 保 $S^n$ 的标准定向，于是 $S^n$ 上任意定向图册经 $\pi$ 局部推前至 $\RP^n$ 时，重叠处转移映射只差恒等或 $A$，Jacobian 行列式恒正，故 $\RP^n$ 可定向。
 
-(b) 反证法：假设存在光滑收缩 $r:D^n\to S^{n-1}$ 使 $r|_{S^{n-1}}=\id_{S^{n-1}}$。将 $D^n$ 视为带边紧致定向流形（$\partial D^n=S^{n-1}$），由 Sard 定理在 $S^{n-1}$ 中选取 $r$ 的正则值 $q$（$q$ 也是 $\id_{S^{n-1}}$ 的正则值）。于是 $W=r^{-1}(q)$ 是紧致带边 1 维流形，其边界 $\partial W = W\cap S^{n-1} = \{q\}$ 仅含\textbf{一个点}！但紧致带边 1 维流形的连通分支只能是无边界圆周或有两个端点的闭区间，边界点总数必为偶数，矛盾！
+(b) 反证法：假设存在光滑收缩 $r:D^n\to S^{n-1}$ 使 $r|_{S^{n-1}}=\id_{S^{n-1}}$。将 $D^n$ 视为带边紧致定向流形（$\partial D^n=S^{n-1}$），由 Sard 定理在 $S^{n-1}$ 中选取 $r$ 的正则值 $q$（$q$ 也是 $\id_{S^{n-1}}$ 的正则值）。于是 $W=r^{-1}(q)$ 是紧致带边 1 维流形，其边界 $\partial W = W\cap S^{n-1} = \{q\}$ 仅含\textbf{一个点}。但紧致带边 1 维流形的连通分支只能是无边界圆周或有两个端点的闭区间，边界点总数必为偶数，矛盾。
 
-若光滑映射 $f:D^n\to D^n$ 无不动点，则对每点 $x\in D^n$ 有 $f(x)\neq x$。从 $x$ 沿远离 $f(x)$ 的方向 $u(x)=(x-f(x))/\|x-f(x)\|$ 作射线，交球面 $S^{n-1}$ 于唯一一点 $r(x)=x+t(x)u(x)$。取非负根 $t(x)=-\langle x,u\rangle+\sqrt{\langle x,u\rangle^2+1-\|x\|^2}$。由于 $\|x\|\le 1$ 且在 $\|x\|=1$ 处因 $f(x)\in D^n$ 必有 $\langle x, x-f(x)\rangle = 1-\langle x,f(x)\rangle>0$，根号内恒严格为正！故 $r:D^n\to S^{n-1}$ 光滑且 $r|_{S^{n-1}}=\id_{S^{n-1}}$，与无收缩定理矛盾。因此 $f$ 必有不动点。
+若光滑映射 $f:D^n\to D^n$ 无不动点，则对每点 $x\in D^n$ 有 $f(x)\neq x$。从 $x$ 沿远离 $f(x)$ 的方向 $u(x)=(x-f(x))/\|x-f(x)\|$ 作射线，交球面 $S^{n-1}$ 于唯一一点 $r(x)=x+t(x)u(x)$。取非负根 $t(x)=-\langle x,u\rangle+\sqrt{\langle x,u\rangle^2+1-\|x\|^2}$。由于 $\|x\|\le 1$ 且在 $\|x\|=1$ 处因 $f(x)\in D^n$ 必有 $\langle x, x-f(x)\rangle = 1-\langle x,f(x)\rangle>0$，根号内恒严格为正。故 $r:D^n\to S^{n-1}$ 光滑且 $r|_{S^{n-1}}=\id_{S^{n-1}}$，与无收缩定理矛盾。因此 $f$ 必有不动点。
 \end{solution}
 
 \begin{solution}[1.5]
@@ -70,7 +70,7 @@
 \]
 在 $w=0$ 附近分母非零，故 $g(w)$ 在 $w=0$ 处解析（从而光滑）且 $g(0)=0$，这证明 $\tilde{p}$ 在 $\infty$ 处光滑。
 
-为求 $\deg(\tilde{p})$，考虑多项式族 $p_t(z)=z^d + t(a_{d-1}z^{d-1}+\cdots+a_0)$（$t\in[0,1]$）。在 $w=1/z$ 坐标下，$g_t(w)=w^d/(1+t\sum_{k=0}^{d-1}a_k w^{d-k})$ 的分母当 $|w|$ 充分小时对所有 $t\in[0,1]$ 一致非零，故 $H(t,z)=\widetilde{p_t}(z)$ 构成 $[0,1]\times S^2\to S^2$ 的光滑同伦，将 $\tilde{p}$ 同伦于 $q(z)=z^d$。取正则值 $w_0=1\in\C\subset S^2$，方程 $z^d=1$ 恰有 $d$ 个互异根 $z_k=e^{2\pi i k/d}$。由于复全纯函数 $q(z)$ 在每根处的实 Jacobian 行列式等于 $|q'(z_k)|^2 = d^2 > 0$（皆保定向！），由定理~\ref{thm:ch1-brouwer-degree} 得
+为求 $\deg(\tilde{p})$，考虑多项式族 $p_t(z)=z^d + t(a_{d-1}z^{d-1}+\cdots+a_0)$（$t\in[0,1]$）。在 $w=1/z$ 坐标下，$g_t(w)=w^d/(1+t\sum_{k=0}^{d-1}a_k w^{d-k})$ 的分母当 $|w|$ 充分小时对所有 $t\in[0,1]$ 一致非零，故 $H(t,z)=\widetilde{p_t}(z)$ 构成 $[0,1]\times S^2\to S^2$ 的光滑同伦，将 $\tilde{p}$ 同伦于 $q(z)=z^d$。取正则值 $w_0=1\in\C\subset S^2$，方程 $z^d=1$ 恰有 $d$ 个互异根 $z_k=e^{2\pi i k/d}$。由于复全纯函数 $q(z)$ 在每根处的实 Jacobian 行列式等于 $|q'(z_k)|^2 = d^2 > 0$（皆保定向），由定理~\ref{thm:ch1-brouwer-degree} 得
 \[
   \deg(\tilde{p}) = \deg(q) = \sum_{k=0}^{d-1} (+1) = d.
 \]

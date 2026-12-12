@@ -10,15 +10,15 @@
 \begin{solution}[\ref{ex:ch10-2}]
 (1) 反设存在一阶句子集 $\Sigma$ 使其模型恰好为全体有限结构。对每个整数 $n\ge 2$，构造“论域至少含 $n$ 个元素”的一阶句子
 \[
-  \lambda_n := \exists x_1\cdots\exists x_n \bigwedge_{1\le i<j\le n} (x_i\neq x_j).
+  \lambda_n \coloneqq \exists x_1\cdots\exists x_n \bigwedge_{1\le i<j\le n} (x_i\neq x_j).
 \]
-考虑句子集 $\Gamma:=\Sigma\cup\{\lambda_n : n\ge 2\}$。对 $\Gamma$ 的任意有限子集 $\Gamma_0$，设其中出现的 $\lambda_n$ 最大下标为 $N$，则任意大小 $\ge N$ 的有限结构既满足 $\Sigma$ 又满足全部 $\lambda_n\in\Gamma_0$。由紧致性定理，$\Gamma$ 存在模型 $\mathcal{M}$；但 $\mathcal{M}$ 满足所有 $\lambda_n$ 从而论域必无限，与 $\mathcal{M}\models\Sigma$ 推出 $\mathcal{M}$ 有限矛盾！
+考虑句子集 $\Gamma\coloneqq\Sigma\cup\{\lambda_n : n\ge 2\}$。对 $\Gamma$ 的任意有限子集 $\Gamma_0$，设其中出现的 $\lambda_n$ 最大下标为 $N$，则任意大小 $\ge N$ 的有限结构既满足 $\Sigma$ 又满足全部 $\lambda_n\in\Gamma_0$。由紧致性定理，$\Gamma$ 存在模型 $\mathcal{M}$；但 $\mathcal{M}$ 满足所有 $\lambda_n$ 从而论域必无限，与 $\mathcal{M}\models\Sigma$ 推出 $\mathcal{M}$ 有限矛盾。
 
 (2) 在图论语言 $\mathcal{L}=\{E\}$ 中，反设句子集 $\Sigma$ 恰好刻画全体连通无向图。添加两个新常元 $a,b$，对每个 $n\ge 1$ 写出断言“$a$ 与 $b$ 间不存在长恰为 $n$ 的路径”的一阶句子
 \[
-  \delta_n := \neg\exists v_1\cdots\exists v_{n-1}\bigl(E(a,v_1)\land E(v_1,v_2)\land\cdots\land E(v_{n-1},b)\bigr),
+  \delta_n \coloneqq \neg\exists v_1\cdots\exists v_{n-1}\bigl(E(a,v_1)\land E(v_1,v_2)\land\cdots\land E(v_{n-1},b)\bigr),
 \]
-（$\delta_0$ 取 $a\neq b$，$\delta_1$ 取 $\neg E(a,b)$）。令 $\Gamma:=\Sigma\cup\{\delta_n : n\ge 0\}$。任意有限子集 $\Gamma_0$ 仅含至多到 $N$ 的 $\delta_n$，在长为 $N+1$ 的有限路径图（它是连通图故满足 $\Sigma$）中将 $a,b$ 解释为两端点即可满足 $\Gamma_0$。由紧致性，$\Gamma$ 存在模型 $G$；在 $G$ 中 $a^G$ 与 $b^G$ 间无任何有限长路径，故 $G$ 不连通，与 $G\models\Sigma$ 矛盾！
+（$\delta_0$ 取 $a\neq b$，$\delta_1$ 取 $\neg E(a,b)$）。令 $\Gamma\coloneqq\Sigma\cup\{\delta_n : n\ge 0\}$。任意有限子集 $\Gamma_0$ 仅含至多到 $N$ 的 $\delta_n$，在长为 $N+1$ 的有限路径图（它是连通图故满足 $\Sigma$）中将 $a,b$ 解释为两端点即可满足 $\Gamma_0$。由紧致性，$\Gamma$ 存在模型 $G$；在 $G$ 中 $a^G$ 与 $b^G$ 间无任何有限长路径，故 $G$ 不连通，与 $G\models\Sigma$ 矛盾。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch10-3}]
@@ -34,7 +34,7 @@
   \bigl((2\mid y)\land 4-y\le 2z\bigr).
 \]
 
-(2) 在实闭域中，$x^2+bx+c=0$ 存在实根当且仅当判别式 $\Delta:=b^2-4c\ge 0$，两实根为 $r_1\le r_2$，满足韦达关系 $r_1+r_2=-b$ 与 $r_1 r_2=c$。至少有一个正根等价于最大根 $r_2=\frac{-b+\sqrt{\Delta}}{2}>0$，即 $\sqrt{\Delta}>b$：
+(2) 在实闭域中，$x^2+bx+c=0$ 存在实根当且仅当判别式 $\Delta\coloneqq b^2-4c\ge 0$，两实根为 $r_1\le r_2$，满足韦达关系 $r_1+r_2=-b$ 与 $r_1 r_2=c$。至少有一个正根等价于最大根 $r_2=\frac{-b+\sqrt{\Delta}}{2}>0$，即 $\sqrt{\Delta}>b$：
 \begin{itemize}
   \item 当 $b<0$ 时，$\sqrt{\Delta}\ge 0 > b$ 自动成立，故只需 $\Delta\ge 0$；
   \item 当 $b\ge 0$ 时，$\sqrt{\Delta}>b \iff \Delta > b^2 \iff b^2-4c > b^2 \iff c < 0$（此时自动有 $\Delta = b^2-4c > 0$）。
@@ -46,17 +46,17 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch10-4}]
-将可数顶点集排为序列 $V=\{v_1,v_2,v_3,\dots\}$，记前缀导出子图 $G_m:=G[\{v_1,\dots,v_m\}]$（$m\ge 0$，约定 $G_0$ 为空图）。构造一棵有根着色树 $\mathcal{T}$：第 $m$ 层节点全体为 $G_m$ 的所有合法 $k$-着色映射 $c:\{v_1,\dots,v_m\}\to[k]$（第 $0$ 层仅有唯一根节点——空映射 $\varnothing$）；若 $m\ge 1$，将第 $m$ 层着色 $c$ 的父节点定义为其在前缀 $\{v_1,\dots,v_{m-1}\}$ 上的限制 $c|_{\{v_1,\dots,v_{m-1}\}}$（显为 $G_{m-1}$ 的合法着色）。
+将可数顶点集排为序列 $V=\{v_1,v_2,v_3,\dots\}$，记前缀导出子图 $G_m\coloneqq G[\{v_1,\dots,v_m\}]$（$m\ge 0$，约定 $G_0$ 为空图）。构造一棵有根着色树 $\mathcal{T}$：第 $m$ 层节点全体为 $G_m$ 的所有合法 $k$-着色映射 $c:\{v_1,\dots,v_m\}\to[k]$（第 $0$ 层仅有唯一根节点——空映射 $\varnothing$）；若 $m\ge 1$，将第 $m$ 层着色 $c$ 的父节点定义为其在前缀 $\{v_1,\dots,v_{m-1}\}$ 上的限制 $c|_{\{v_1,\dots,v_{m-1}\}}$（显为 $G_{m-1}$ 的合法着色）。
 
-验证 K\"onig 无穷树引理的两条前提：（a）树 $\mathcal{T}$ 含无穷多节点，因假设每个有限子图 $G_m$ 都至少有 $1$ 个合法 $k$-着色，故每一层 $m\ge 0$ 皆非空；（b）树 $\mathcal{T}$ 有限分支，因每个第 $m$ 层节点扩展至 $v_{m+1}$ 时至多有 $k$ 种颜色可选，从而至多有 $k$ 个孩子。由 K\"onig 引理（从根节点出发递归选取具有无穷多后代的孩子：若某节点有无穷多后代而有限个孩子全只有有限后代，则总后代数有限，矛盾），$\mathcal{T}$ 必含一条无穷路径 $\varnothing = c_0 \subset c_1 \subset c_2 \subset \cdots$。
+验证 K\"onig 无穷树引理的两条前提：(a) 树 $\mathcal{T}$ 含无穷多节点，因假设每个有限子图 $G_m$ 都至少有 $1$ 个合法 $k$-着色，故每一层 $m\ge 0$ 皆非空；(b) 树 $\mathcal{T}$ 有限分支，因每个第 $m$ 层节点扩展至 $v_{m+1}$ 时至多有 $k$ 种颜色可选，从而至多有 $k$ 个孩子。由 K\"onig 引理（从根节点出发递归选取具有无穷多后代的孩子：若某节点有无穷多后代而有限个孩子全只有有限后代，则总后代数有限，矛盾），$\mathcal{T}$ 必含一条无穷路径 $\varnothing = c_0 \subset c_1 \subset c_2 \subset \cdots$。
 
-令 $c^* := \bigcup_{m\ge 0} c_m : V\to[k]$。由于相邻着色互为扩张，$c^*$ 是良定义的全局着色；对任意边 $v_i v_j\in E$，取 $m=\max(i,j)$，则 $c^*(v_i)=c_m(v_i)\neq c_m(v_j)=c^*(v_j)$，故 $c^*$ 确为 $G$ 的合法 $k$-着色。
+令 $c^* \coloneqq \bigcup_{m\ge 0} c_m : V\to[k]$。由于相邻着色互为扩张，$c^*$ 是良定义的全局着色；对任意边 $v_i v_j\in E$，取 $m=\max(i,j)$，则 $c^*(v_i)=c_m(v_i)\neq c_m(v_j)=c^*(v_j)$，故 $c^*$ 确为 $G$ 的合法 $k$-着色。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch10-5}]
-(1) 设 $T\vdash H\leftrightarrow\Box H$，特别地其反向蕴含为 $T\vdash\Box H\to H$。直接对句子 $\varphi:=H$ 调用定理~\ref{thm:ch10-second-lob}(1)（L\"ob 定理），立即推出 $T\vdash H$！（可见与不可证的 G\"odel 句 $G\leftrightarrow\neg\Box G$ 截然相反，“断言自身可证”的 Henkin 句恰是可证定理。）
+(1) 设 $T\vdash H\leftrightarrow\Box H$，特别地其反向蕴含为 $T\vdash\Box H\to H$。直接对句子 $\varphi\coloneqq H$ 调用定理~\ref{thm:ch10-second-lob}(1)（L\"ob 定理），立即推出 $T\vdash H$。（可见与不可证的 G\"odel 句 $G\leftrightarrow\neg\Box G$ 相反，“断言自身可证”的 Henkin 句恰是可证定理。）
 
-(2) 考察 $\bot$ 的否定 $\neg\bot$（即 $0\neq S(0)$，恰为 Robinson $Q$ 的公理之一），它是 $T$ 的定理！取 $\neg\bot$ 的一个固定 $T$-证明编码 $q_0\in\N$，则由 $\mathrm{Prf}_T$ 的表示性有 $T\vdash \mathrm{Prf}_T(\overline{q_0},\overline{\ulcorner\neg\bot\urcorner})$。又因 $T$ 一致，对每个有限自然数 $k<q_0$，$k$ 都不是 $\bot$ 的证明编码，故 $T\vdash\neg\mathrm{Prf}_T(\overline{k},\overline{\ulcorner\bot\urcorner})$，合并得 $T\vdash\forall y<\overline{q_0}\,\neg\mathrm{Prf}_T(y,\overline{\ulcorner\bot\urcorner})$。正如定理~\ref{thm:ch10-first-incomp} 第二步那样，对任意 $y$ 分 $y<\overline{q_0}$ 与 $\overline{q_0}\le y$ 两种情形：前者否决 $\mathrm{Prf}_T(y,\overline{\ulcorner\bot\urcorner})$，后者由 $z=\overline{q_0}\le y$ 否决 $\forall z\le y\,\neg\mathrm{Prf}_T(z,\overline{\ulcorner\neg\bot\urcorner})$。因此
+(2) 考察 $\bot$ 的否定 $\neg\bot$（即 $0\neq S(0)$，恰为 Robinson $Q$ 的公理之一），它是 $T$ 的定理。取 $\neg\bot$ 的一个固定 $T$-证明编码 $q_0\in\N$，则由 $\mathrm{Prf}_T$ 的表示性有 $T\vdash \mathrm{Prf}_T(\overline{q_0},\overline{\ulcorner\neg\bot\urcorner})$。又因 $T$ 一致，对每个有限自然数 $k<q_0$，$k$ 都不是 $\bot$ 的证明编码，故 $T\vdash\neg\mathrm{Prf}_T(\overline{k},\overline{\ulcorner\bot\urcorner})$，合并得 $T\vdash\forall y<\overline{q_0}\,\neg\mathrm{Prf}_T(y,\overline{\ulcorner\bot\urcorner})$。正如定理~\ref{thm:ch10-first-incomp} 第二步那样，对任意 $y$ 分 $y<\overline{q_0}$ 与 $\overline{q_0}\le y$ 两种情形：前者否决 $\mathrm{Prf}_T(y,\overline{\ulcorner\bot\urcorner})$，后者由 $z=\overline{q_0}\le y$ 否决 $\forall z\le y\,\neg\mathrm{Prf}_T(z,\overline{\ulcorner\neg\bot\urcorner})$。因此
 \[
   T \vdash \neg\exists y\,\Bigl(\mathrm{Prf}_T(y,\overline{\ulcorner\bot\urcorner})
   \land \forall z\le y\,\neg\mathrm{Prf}_T(z,\overline{\ulcorner\neg\bot\urcorner})\Bigr),
@@ -179,5 +179,5 @@ print(f"M=9: SAT starts={s9} (lemmas={l9})")
 M=8: UNSAT (lemmas=13)
 M=9: SAT starts=[0, 2, 5, 7] (lemmas=6)
 \end{verbatim}
-当截止期 $M=8$ 小于总耗时 $9$ 时，\texttt{DPLL(T)} 经 $13$ 条负环冲突引理学习自动剪枝全部排列分支，严格判定不可满足；放宽至 $M=9$ 后，求解器学习 $6$ 条负环引理即锁定无隙紧凑调度 $t=(0,2,5,7)$（占用区间依次为 $[0,2),[2,5),[5,7),[7,9)$），与全部优先约束、边界与单机互斥断言逐一吻合。
+当截止期 $M=8$ 小于总耗时 $9$ 时，\texttt{DPLL(T)} 经 $13$ 条负环冲突引理学习自动剪枝全部排列分支，严格判定不可满足；放宽至 $M=9$ 后，求解器学习 $6$ 条负环引理即求得无空闲调度 $t=(0,2,5,7)$（占用区间依次为 $[0,2),[2,5),[5,7),[7,9)$），与全部优先约束、边界与单机互斥断言逐一吻合。
 \end{solution}

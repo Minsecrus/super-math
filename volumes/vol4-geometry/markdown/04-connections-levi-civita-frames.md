@@ -3,30 +3,30 @@
 > [!TIP] 弯曲空间中如何求导与平移向量
 > 在欧氏空间 ${\mathbb{R}}^n$ 或平坦圆周 $S^1$、平坦环面 $T^2 = {\mathbb{R}}^2/{\mathbb{Z}}^2$ 上，不同点处的切空间可自然等同，因而可直接对向量场取方向导数，并用二阶方程 $\ddot\gamma = 0$ 定义“直线”。但在一般光滑流形——例如三维空间中的单位球面 $S^2$——上，不同点 $p, q \in S^2$ 处的切平面 $T_p S^2$ 与 $T_q S^2$ 属于不同的线性子空间，没有天然的认同方式，因此仅靠光滑结构无法对向量场作逐点协变求导，必须额外赋予一个**仿射联络** $\nabla$。
 >
-> 一旦流形配备了**黎曼度规** $g$（如 $S^2$ 的诱导圆度规、由对径覆盖传给实射影空间 ${\mathbb{RP}}^n$ 的标准度规，或嵌入环面 $T^2 \subset {\mathbb{R}}^3$ 的诱导度规），情况便出现惊人刚性：存在唯一一个无挠且与度规相容的仿射联络，即 **Levi-Civita 联络**。借助它，既可沿曲线作保内积的平行移动并定义测地线，又可通过 Cartan 活动标架将联络与曲率压缩为矩阵值微分形式。更进一步，将切向量沿球面测地三角形平行移动一周后，向量旋转的角度恰好等于三角形面积——曲率正是绕闭环平行移动（完整群）的无穷小偏移。
+> 一旦流形配备了**黎曼度规** $g$（如 $S^2$ 的诱导圆度规、由对径覆盖传给实射影空间 ${\mathbb{RP}}^n$ 的标准度规，或嵌入环面 $T^2 \subset {\mathbb{R}}^3$ 的诱导度规），结构即呈现出显著刚性：存在唯一一个无挠且与度规相容的仿射联络，即 **Levi-Civita 联络**。借助它，既可沿曲线作保内积的平行移动并定义测地线，又可通过 Cartan 活动标架将联络与曲率压缩为矩阵值微分形式。更进一步，将切向量沿球面测地三角形平行移动一周后，向量旋转的角度恰好等于三角形面积——曲率正是绕闭环平行移动（完整群）的无穷小偏移。
 
 ## 4.1 黎曼度规、仿射联络、协变导数与挠率张量
 
 > [!NOTE] 定义 4.1（黎曼度规与等距）
 > $n$ 维光滑流形 $M$ 上的**黎曼度规**是一个光滑、对称且逐点正定的 $(0,2)$ 型张量场 $g \in \Gamma(\operatorname{Sym}^2 T^*M)$，即对每一点 $p \in M$，双线性型 $g_p : T_p M \times T_p M \to {\mathbb{R}}$ 是内积。二元组 $(M, g)$ 称为**黎曼流形**。
 >
-> 在局部坐标 $(U; x^1,\dots,x^n)$ 下记 $g_{ij} := g(\partial_{x^i}, \partial_{x^j})$，则 $g = g_{ij}\,\mathrm{d} x^i \otimes \mathrm{d} x^j$（常简写为 $g_{ij}\,\mathrm{d} x^i \mathrm{d} x^j$），对称矩阵 $(g_{ij})$ 处处正定，其逆矩阵记为 $(g^{ij})$。切向量长度记为 $|v|_g := g_p(v,v)^{1/2}$，分段光滑曲线 $\gamma : [a,b] \to M$ 的弧长为 $\operatorname{Length}(\gamma) := \int_a^b |\dot\gamma(t)|_g\,\mathrm{d} t$。若微分同胚 $\varphi : (M_1, g_1) \to (M_2, g_2)$ 满足 $\varphi^* g_2 = g_1$，称 $\varphi$ 为**等距同构**。
+> 在局部坐标 $(U; x^1,\dots,x^n)$ 下记 $g_{ij} \coloneqq g(\partial_{x^i}, \partial_{x^j})$，则 $g = g_{ij}\,\mathrm{d} x^i \otimes \mathrm{d} x^j$（常简写为 $g_{ij}\,\mathrm{d} x^i \mathrm{d} x^j$），对称矩阵 $(g_{ij})$ 处处正定，其逆矩阵记为 $(g^{ij})$。切向量长度记为 $|v|_g \coloneqq g_p(v,v)^{1/2}$，分段光滑曲线 $\gamma : [a,b] \to M$ 的弧长为 $\operatorname{Length}(\gamma) \coloneqq \int_a^b |\dot\gamma(t)|_g\,\mathrm{d} t$。若微分同胚 $\varphi : (M_1, g_1) \to (M_2, g_2)$ 满足 $\varphi^* g_2 = g_1$，称 $\varphi$ 为**等距同构**。
 
-光滑子流形 $S \subset (M, g)$ 自动通过包含映射 $i : S \hookrightarrow M$ 继承**诱导度规** $g_S := i^* g$（例如圆球面 $S^n \subset {\mathbb{R}}^{n+1}$ 与嵌入环面 $T^2 \subset {\mathbb{R}}^3$）。更一般地，任何光滑流形均允许黎曼度规。
+光滑子流形 $S \subset (M, g)$ 自动通过包含映射 $i : S \hookrightarrow M$ 继承**诱导度规** $g_S \coloneqq i^* g$（例如圆球面 $S^n \subset {\mathbb{R}}^{n+1}$ 与嵌入环面 $T^2 \subset {\mathbb{R}}^3$）。更一般地，任何光滑流形均允许黎曼度规。
 
 > [!IMPORTANT] 命题 4.2（黎曼度规的普遍存在性）
 > 任意光滑流形 $M$ 上全体黎曼度规构成对称 $(0,2)$ 张量空间中的一个非空凸锥；特别地，$M$ 必存在黎曼度规。
 
-**证明.** 取坐标卡覆盖 $\{(U_\alpha, \varphi_\alpha)\}$ 及从属于它的光滑单位分解 $\{\rho_\alpha\}$。在每张图卡 $U_\alpha$ 上用坐标 $x_\alpha = (x_\alpha^1,\dots,x_\alpha^n)$ 定义局部欧氏度规 $g_\alpha := \sum_{i=1}^n \mathrm{d} x_\alpha^i \otimes \mathrm{d} x_\alpha^i$，再作全局拼合 $g := \sum_\alpha \rho_\alpha g_\alpha$。由于和式局部有限，$g$ 光滑对称；对任意 $p \in M$ 与非零 $v \in T_p M$，存在 $\alpha$ 使 $\rho_\alpha(p) > 0$ 且其余 $\rho_\beta(p) \ge 0$，故 $g_p(v,v) = \sum_\beta \rho_\beta(p) g_{\beta,p}(v,v) > 0$。正线性组合保持对称正定性，故全体度规组成凸锥。 $\blacksquare$
+**证明.** 取图卡覆盖 $\{(U_\alpha, \varphi_\alpha)\}$ 及从属于它的光滑单位分解 $\{\rho_\alpha\}$。在每张图卡 $U_\alpha$ 上用坐标 $x_\alpha = (x_\alpha^1,\dots,x_\alpha^n)$ 定义局部欧氏度规 $g_\alpha \coloneqq \sum_{i=1}^n \mathrm{d} x_\alpha^i \otimes \mathrm{d} x_\alpha^i$，再作全局拼合 $g \coloneqq \sum_\alpha \rho_\alpha g_\alpha$。由于和式局部有限，$g$ 光滑对称；对任意 $p \in M$ 与非零 $v \in T_p M$，存在 $\alpha$ 使 $\rho_\alpha(p) > 0$ 且其余 $\rho_\beta(p) \ge 0$，故 $g_p(v,v) = \sum_\beta \rho_\beta(p) g_{\beta,p}(v,v) > 0$。正线性组合保持对称正定性，故全体度规组成凸锥。 $\blacksquare$
 
 > [!NOTE] 定义 4.3（音乐同构与梯度）
-> 黎曼度规 $g$ 诱导互逆的向量丛同构——**降指标（flat）** $\flat : TM \xrightarrow{\sim} T^*M$ 与**升指标（sharp）** $\sharp : T^*M \xrightarrow{\sim} TM$：
+> 黎曼度规 $g$ 诱导互逆的向量丛同构——**降指标**（flat）$\flat : TM \xrightarrow{\sim} T^*M$ 与**升指标**（sharp）$\sharp : T^*M \xrightarrow{\sim} TM$：
 >
 > $$
-> X^\flat(Y) := g(X, Y), \qquad g(\alpha^\sharp, Y) := \alpha(Y).
+> X^\flat(Y) \coloneqq g(X, Y), \qquad g(\alpha^\sharp, Y) \coloneqq \alpha(Y).
 > $$
 >
-> 局部坐标下，$(X^\flat)_i = g_{ij} X^j$，$(\alpha^\sharp)^i = g^{ij}\alpha_j$。光滑函数 $f \in C^\infty(M)$ 的**梯度向量场**定义为 $\operatorname{grad} f := (\mathrm{d} f)^\sharp$，即 $g(\operatorname{grad} f, Y) = Y(f)$。
+> 局部坐标下，$(X^\flat)_i = g_{ij} X^j$，$(\alpha^\sharp)^i = g^{ij}\alpha_j$。光滑函数 $f \in C^\infty(M)$ 的**梯度向量场**定义为 $\operatorname{grad} f \coloneqq (\mathrm{d} f)^\sharp$，即 $g(\operatorname{grad} f, Y) = Y(f)$。
 
 为在任意光滑流形上对切向量场作方向微分，引入如下公理化结构。
 
@@ -42,10 +42,10 @@ $$
 (\nabla_X S)(Y, Z) = X\bigl(S(Y, Z)\bigr) - S(\nabla_X Y, Z) - S(Y, \nabla_X Z). \tag{4.1}
 $$
 
-由公理 (1) 与鼓包函数论证可知，$(\nabla_X Y)_p$ 仅依赖 $X_p$ 的点值与 $Y$ 在 $p$ 任意小邻域内的取值。因此联络在坐标卡中完全由一组系数函数确定。
+由公理 (1) 与鼓包函数论证可知，$(\nabla_X Y)_p$ 仅依赖 $X_p$ 的点值与 $Y$ 在 $p$ 任意小邻域内的取值。因此联络在图卡中完全由一组系数函数确定。
 
 > [!IMPORTANT] 命题 4.5（Christoffel 符号与非张量变换律）
-> 在局部坐标卡 $(U; x^1,\dots,x^n)$ 中，记 $\partial_i := \partial_{x^i}$，定义**Christoffel 符号** $\Gamma^k_{ij} \in C^\infty(U)$ 为
+> 在局部图卡 $(U; x^1,\dots,x^n)$ 中，记 $\partial_i \coloneqq \partial_{x^i}$，定义**Christoffel 符号** $\Gamma^k_{ij} \in C^\infty(U)$ 为
 >
 > $$
 > \nabla_{\partial_i} \partial_j = \Gamma^k_{ij}\,\partial_k \quad (\text{采用 Einstein 求和约定}).
@@ -62,7 +62,7 @@ $$
 >     \frac{\partial^2 x^k}{\partial \tilde x^a \partial \tilde x^b}. \tag{4.2}
 > $$
 
-**证明.** 记 $\tilde\partial_a := \partial_{\tilde x^a} = \frac{\partial x^i}{\partial \tilde x^a}\partial_i$。利用定义 4.4 的两条公理展开 $\nabla_{\tilde\partial_a}\tilde\partial_b$：
+**证明.** 记 $\tilde\partial_a \coloneqq \partial_{\tilde x^a} = \frac{\partial x^i}{\partial \tilde x^a}\partial_i$。利用定义 4.4 的两条公理展开 $\nabla_{\tilde\partial_a}\tilde\partial_b$：
 
 $$
 \begin{aligned}
@@ -77,9 +77,9 @@ $$
 再将 $\partial_k = \frac{\partial \tilde x^c}{\partial x^k}\tilde\partial_c$ 代入，比较 $\tilde\partial_c$ 系数即得式 (4.2)。 $\blacksquare$
 
 > [!WARNING] 联络不是张量，但两个联络之差是张量
-> 式 (4.2) 右端多出含二阶偏导数的非齐次项 $\frac{\partial \tilde x^c}{\partial x^k}\frac{\partial^2 x^k}{\partial \tilde x^a\partial \tilde x^b}$，因此 Christoffel 符号本身**不是** $(1,2)$-张量！千万不可仅凭某套坐标中 $\Gamma^k_{ij} \neq 0$ 断定空间弯曲（例如平坦欧氏平面 ${\mathbb{R}}^2$ 的极坐标 $(r,\theta)$ 有 $\Gamma^r_{\theta\theta} = -r \neq 0$），也不可凭一点处 $\Gamma^k_{ij}(p) = 0$ 断定空间平坦（第 4.3 节法坐标将在任意弯曲流形的单点处令全部 $\Gamma^k_{ij}(p) = 0$）。
+> 式 (4.2) 右端多出含二阶偏导数的非齐次项 $\frac{\partial \tilde x^c}{\partial x^k}\frac{\partial^2 x^k}{\partial \tilde x^a\partial \tilde x^b}$，因此 Christoffel 符号本身**不是** $(1,2)$-张量。不可仅凭某套坐标中 $\Gamma^k_{ij} \neq 0$ 断定空间弯曲（例如平坦欧氏平面 ${\mathbb{R}}^2$ 的极坐标 $(r,\theta)$ 有 $\Gamma^r_{\theta\theta} = -r \neq 0$），也不可凭一点处 $\Gamma^k_{ij}(p) = 0$ 断定空间平坦（第 4.3 节法坐标将在任意弯曲流形的单点处令全部 $\Gamma^k_{ij}(p) = 0$）。
 >
-> 然而，若 $\nabla^0, \nabla^1$ 为同一流形上的两个仿射联络，它们的差 $A(X,Y) := \nabla^1_X Y - \nabla^0_X Y$ 中非齐次项完全相消，且直接验算得 $A(fX,Y) = fA(X,Y)$ 与 $A(X,fY) = fA(X,Y)$，故 $A \in \Omega^1(M; \operatorname{End}(TM))$ 是合法的 $(1,2)$-张量场。于是全体仿射联络空间 $\mathcal{A}(TM)$ 构成以 $\Omega^1(M; \operatorname{End}(TM))$ 为模型线性空间的**仿射空间**（用单位分解粘合局部平凡联络即证其非空）。
+> 然而，若 $\nabla^0, \nabla^1$ 为同一流形上的两个仿射联络，它们的差 $A(X,Y) \coloneqq \nabla^1_X Y - \nabla^0_X Y$ 中非齐次项完全相消，且直接验算得 $A(fX,Y) = fA(X,Y)$ 与 $A(X,fY) = fA(X,Y)$，故 $A \in \Omega^1(M; \operatorname{End}(TM))$ 是合法的 $(1,2)$-张量场。于是全体仿射联络空间 $\mathcal{A}(TM)$ 构成以 $\Omega^1(M; \operatorname{End}(TM))$ 为模型线性空间的**仿射空间**（用单位分解粘合局部平凡联络即证其非空）。
 
 在全部仿射联络中，由两个天然几何条件可唯一筛选出黎曼流形的典范联络。
 
@@ -87,7 +87,7 @@ $$
 > 仿射联络 $\nabla$ 的**挠率**定义为映射 $T : {\mathfrak{X}}(M) \times {\mathfrak{X}}(M) \to {\mathfrak{X}}(M)$，
 >
 > $$
-> T(X, Y) := \nabla_X Y - \nabla_Y X - [X, Y].
+> T(X, Y) \coloneqq \nabla_X Y - \nabla_Y X - [X, Y].
 > $$
 >
 > 易验 $T(fX, Y) = f(\nabla_X Y) - \bigl(Y(f)X + f\nabla_Y X\bigr) - \bigl(f[X,Y] - Y(f)X\bigr) = fT(X,Y)$，结合反对称性知 $T$ 为 $(1,2)$-张量场，称为**挠率张量**。若 $T \equiv 0$，称 $\nabla$ 为**无挠（对称）联络**，在局部坐标中等价于 $\Gamma^k_{ij} = \Gamma^k_{ji}$。
@@ -111,7 +111,7 @@ $$
 > \end{gathered} \tag{4.4}
 > $$
 >
-> 在局部坐标卡 $(U; x^1,\dots,x^n)$ 中，其 Christoffel 符号为
+> 在局部图卡 $(U; x^1,\dots,x^n)$ 中，其 Christoffel 符号为
 >
 > $$
 > \Gamma^k_{ij} = \frac{1}{2} g^{k\ell}
@@ -150,9 +150,9 @@ $$
 - 无挠性：交换 $X, Y$ 相减，$K(X,Y,Z) - K(Y,X,Z)$ 中度规导数项两两消去，仅余 $2g([X,Y], Z)$，故 $\nabla_X Y - \nabla_Y X = [X, Y]$。
 - 度规相容性：计算 $K(X,Y,Z) + K(X,Z,Y)$，全部 Lie 括号项成对抵消，度规导数项仅余 $2X g(Y,Z)$，故 $X g(Y,Z) = g(\nabla_X Y, Z) + g(Y, \nabla_X Z)$。
 
-最后在坐标卡中取 $X = \partial_i, Y = \partial_j, Z = \partial_\ell$，因坐标基 Lie 括号全为零，式 (4.4) 给出 $2 g_{m\ell}\Gamma^m_{ij} = \partial_i g_{j\ell} + \partial_j g_{i\ell} - \partial_\ell g_{ij}$，左乘 $g^{k\ell}$ 即得式 (4.5)。 $\blacksquare$
+最后在图卡中取 $X = \partial_i, Y = \partial_j, Z = \partial_\ell$，因坐标基 Lie 括号全为零，式 (4.4) 给出 $2 g_{m\ell}\Gamma^m_{ij} = \partial_i g_{j\ell} + \partial_j g_{i\ell} - \partial_\ell g_{ij}$，左乘 $g^{k\ell}$ 即得式 (4.5)。 $\blacksquare$
 
-利用局部坐标计算高维流形的 Christoffel 符号和曲率往往极为繁琐。若改用局部标准正交基并将联络写成矩阵值 $1$-形式，便能将第 3 章的外微积分威力全面引入黎曼几何。
+利用局部坐标计算高维流形的 Christoffel 符号和曲率往往较为繁琐。若改用局部标准正交基并将联络写成矩阵值 $1$-形式，即可将第 3 章的外微积分方法引入黎曼几何。
 
 设 $\{e_1,\dots,e_n\}$ 是 $(M, g)$ 在开集 $U$ 上的局部**标准正交活动标架**（即 $g(e_i, e_j) = \delta_{ij}$），$\{\theta^1,\dots,\theta^n\} \subset \Omega^1(U)$ 为其对偶**余标架**（即 $\theta^i(e_j) = \delta^i_j$），此时度规在 $U$ 上简洁地写成 $g = \sum_{i=1}^n \theta^i \otimes \theta^i$。定义联络 $1$-形式矩阵 $\omega = (\omega^i{}_j) \in \Omega^1(U; {\mathfrak{gl}}(n,{\mathbb{R}}))$ 为
 
@@ -163,7 +163,7 @@ $$
 由此对任意截面 $Y = \sum_j Y^j e_j$，协变导数写作矩阵形式 $\nabla Y = (\mathrm{d} Y^i + \omega^i{}_j Y^j) \otimes e_i$。再回忆仿射联络 $\nabla$ 的**曲率算子**（采用统一正曲率约定）：
 
 $$
-R(X, Y)Z := \nabla_X \nabla_Y Z - \nabla_Y \nabla_X Z - \nabla_{[X, Y]} Z. \tag{4.7}
+R(X, Y)Z \coloneqq \nabla_X \nabla_Y Z - \nabla_Y \nabla_X Z - \nabla_{[X, Y]} Z. \tag{4.7}
 $$
 
 > [!IMPORTANT] 定理 4.8（Cartan 活动标架结构方程）
@@ -251,7 +251,7 @@ $$
 立得 ${\mathbb{H}}^2$ 具有常 Gauss 曲率 $K \equiv -1$。
 
 > [!NOTE] 联络的三重视角：Christoffel、Koszul 与规范场前奏
-> 同一几何对象 Levi-Civita 联络在本节呈现三重互补面貌：(1) **局部坐标层**用 $\Gamma^k_{ij}$ 显式编码二阶测地 ODE，便于数值积分；(2) **无坐标公理层**用 Koszul 公式脱离任何坐标与标架选择，使全局证明简洁透明；(3) **活动标架层**将联络写成 ${\mathfrak{so}}(n)$-值 $1$-形式 $\omega$，将曲率写成 $\Omega = \mathrm{d}\omega + \omega\wedge\omega$（即 $\mathrm{d}\omega + \frac{1}{2}[\omega,\omega]$），并揭示其非齐次规范变换律 $\tilde\omega = h^{-1}\omega h + h^{-1}\mathrm{d} h$ 与曲率的齐次共变变换律 $\tilde\Omega = h^{-1}\Omega h$。这正是第 15 章主丛 Ehresmann 联络与 Yang–Mills 场强 $F = \mathrm{d} A + \frac{1}{2}[A,A]$ 的黎曼原型。
+> 同一几何对象 Levi-Civita 联络在本节呈现三重互补面貌：(1) **局部坐标层**用 $\Gamma^k_{ij}$ 显式编码二阶测地 ODE，便于数值积分；(2) **无坐标公理层**用 Koszul 公式脱离任何坐标与标架选择，使全局证明简洁透明；(3) **活动标架层**将联络写成 ${\mathfrak{so}}(n)$-值 $1$-形式 $\omega$，将曲率写成 $\Omega = \mathrm{d}\omega + \omega\wedge\omega$（即 $\mathrm{d}\omega + \frac{1}{2}[\omega,\omega]$），并揭示其非齐次规范变换律 $\tilde\omega = h^{-1}\omega h + h^{-1}\mathrm{d} h$ 与曲率的齐次协变变换律 $\tilde\Omega = h^{-1}\Omega h$。这正是第 15 章主丛 Ehresmann 联络与 Yang–Mills 场强 $F = \mathrm{d} A + \frac{1}{2}[A,A]$ 的黎曼原型。
 
 ## 4.3 测地线方程、沿曲线平行移动与完整群
 
@@ -274,7 +274,7 @@ $$
 >
 > 称为沿 $\gamma$ 的**平行移动**，它是线性等距同构。
 
-**证明.** 将紧区间 $[a, b]$ 细分为有限段 $[t_m, t_{m+1}]$ 使每段 $\gamma([t_m, t_{m+1}])$ 落入单张坐标卡。在每段上，方程 $D_t V = 0$ 等价于线性齐次一阶常微分方程组 $\dot V^k + \Gamma^k_{ij}(\gamma(t))\dot\gamma^i(t) V^j = 0$。由线性 ODE 理论（卷二·第 14 章），解在整段 $[t_m, t_{m+1}]$ 上唯一存在且线性依赖于初值，逐段衔接即得 $[a, b]$ 上全局唯一的平行场 $V$。最后对任意两平行场 $V, W$，有 $\frac{\mathrm{d}}{\mathrm{d} t}g(V,W) = g(D_t V, W) + g(V, D_t W) = 0$，故 $g(P_\gamma v_0, P_\gamma w_0) = g(v_0, w_0)$，即 $P_\gamma$ 为线性等距同构。 $\blacksquare$
+**证明.** 将紧区间 $[a, b]$ 细分为有限段 $[t_m, t_{m+1}]$ 使每段 $\gamma([t_m, t_{m+1}])$ 落入单张图卡。在每段上，方程 $D_t V = 0$ 等价于线性齐次一阶常微分方程组 $\dot V^k + \Gamma^k_{ij}(\gamma(t))\dot\gamma^i(t) V^j = 0$。由线性 ODE 理论（卷二·第 14 章），解在整段 $[t_m, t_{m+1}]$ 上唯一存在且线性依赖于初值，逐段衔接即得 $[a, b]$ 上全局唯一的平行场 $V$。最后对任意两平行场 $V, W$，有 $\frac{\mathrm{d}}{\mathrm{d} t}g(V,W) = g(D_t V, W) + g(V, D_t W) = 0$，故 $g(P_\gamma v_0, P_\gamma w_0) = g(v_0, w_0)$，即 $P_\gamma$ 为线性等距同构。 $\blacksquare$
 
 反之，协变导数亦可由平行移动作为无穷小极限恢复：对任意沿 $\gamma$ 的向量场 $V$，有 $(D_t V)(t_0) = \lim_{h \to 0}\frac{1}{h}\bigl(P_{\gamma|_{[t_0, t_0+h]}}^{-1}V(t_0+h) - V(t_0)\bigr)$。对分段光滑曲线，依次复合各光滑段的平行移动即得其平行移动。
 
@@ -285,7 +285,7 @@ $$
 > \ddot\gamma^k + \Gamma^k_{ij}(\gamma)\,\dot\gamma^i\,\dot\gamma^j = 0 \qquad (k = 1,\dots,n). \tag{4.11}
 > $$
 
-由 Picard–Lindelöf 定理，对任意 $(p, v) \in TM$ 存在唯一的极大测地线 $\gamma_{p,v}$ 满足 $\gamma_{p,v}(0) = p, \dot\gamma_{p,v}(0) = v$。因 $\frac{\mathrm{d}}{\mathrm{d} t}|\dot\gamma|_g^2 = 2g(D_t\dot\gamma, \dot\gamma) = 0$，测地线自动以**恒定速率**运行。利用齐次伸缩 $\gamma_{p, sv}(t) = \gamma_{p, v}(st)$，可在 $0 \in T_p M$ 的小邻域 $W$ 上定义**指数映射** $\exp_p : W \to M$，$\exp_p(v) := \gamma_{p,v}(1)$。因 $\mathrm{d}(\exp_p)_0 = \mathrm{id}_{T_p M}$，由反函数定理，$\exp_p$ 将小球 $B_\varepsilon(0) \subset T_p M$ 微分同胚地映到 $p$ 的开邻域上。取 $T_p M$ 的标准正交基 $\{e_i\}$，定义**黎曼法坐标** $(x^1,\dots,x^n)$ 为 $q = \exp_p(x^i e_i)$。
+由 Picard–Lindelöf 定理，对任意 $(p, v) \in TM$ 存在唯一的极大测地线 $\gamma_{p,v}$ 满足 $\gamma_{p,v}(0) = p, \dot\gamma_{p,v}(0) = v$。因 $\frac{\mathrm{d}}{\mathrm{d} t}|\dot\gamma|_g^2 = 2g(D_t\dot\gamma, \dot\gamma) = 0$，测地线自动以**恒定速率**运行。利用齐次伸缩 $\gamma_{p, sv}(t) = \gamma_{p, v}(st)$，可在 $0 \in T_p M$ 的小邻域 $W$ 上定义**指数映射** $\exp_p : W \to M$，$\exp_p(v) \coloneqq \gamma_{p,v}(1)$。因 $\mathrm{d}(\exp_p)_0 = \mathrm{id}_{T_p M}$，由反函数定理，$\exp_p$ 将小球 $B_\varepsilon(0) \subset T_p M$ 微分同胚地映到 $p$ 的开邻域上。取 $T_p M$ 的标准正交基 $\{e_i\}$，定义**黎曼法坐标** $(x^1,\dots,x^n)$ 为 $q = \exp_p(x^i e_i)$。
 
 > [!IMPORTANT] 命题 4.12（法坐标的一阶欧氏接触）
 > 在点 $p \in M$ 的法坐标 $(x^1,\dots,x^n)$ 下，有 $g_{ij}(p) = \delta_{ij}$、$\Gamma^k_{ij}(p) = 0$ 以及 $\partial_\ell g_{ij}(p) = 0$（对一切 $i, j, k, \ell$）。
@@ -300,7 +300,7 @@ $$
 > 设 $(M, g)$ 为连通黎曼流形，$p \in M$。定义在点 $p$ 处的**完整群**（holonomy group）为所有以 $p$ 为基点的分段光滑闭环 $\gamma : [0,1] \to M$（$\gamma(0) = \gamma(1) = p$）诱导的平行移动之集合：
 >
 > $$
-> \operatorname{Hol}_p(M, g) := \{P_\gamma \in \mathrm{O}(T_p M) : \gamma \text{ 为基点在 } p \text{ 的分段光滑闭环}\}.
+> \operatorname{Hol}_p(M, g) \coloneqq \{P_\gamma \in \mathrm{O}(T_p M) : \gamma \text{ 为基点在 } p \text{ 的分段光滑闭环}\}.
 > $$
 >
 > 仅限零伦闭环（可在 $M$ 中连续缩为常值点 $p$）所得子群记为 $\operatorname{Hol}^0_p(M, g)$，称为**受限完整群**。
@@ -316,7 +316,7 @@ $$
 **证明.** (1) 闭环拼接 $\gamma_2 * \gamma_1$ 对应复合 $P_{\gamma_2} \circ P_{\gamma_1}$，逆行闭环 $\gamma^{-1}(t) = \gamma(1-t)$ 对应 $P_\gamma^{-1}$，故 $\operatorname{Hol}_p$ 成群；对零伦闭环 $\gamma$，沿同伦缩点族 $\gamma_s$ 的平行移动 $P_{\gamma_s} \in \mathrm{O}(T_p M)$ 连续连接 $P_\gamma$ 与 $\mathrm{id}$，故 $\det P_\gamma = +1$ 且 $\operatorname{Hol}^0_p \subset \mathrm{SO}(T_p M)$；又任意闭环 $\beta$ 与零伦闭环 $\gamma$ 的共轭 $\beta * \gamma * \beta^{-1}$ 仍零伦，故 $\operatorname{Hol}^0_p \trianglelefteq \operatorname{Hol}_p$。
 (2) 若 $\gamma'$ 为 $q$ 处闭环，则 $\delta^{-1} * \gamma' * \delta$ 为 $p$ 处闭环，且 $P_{\delta^{-1}*\gamma'*\delta} = P_\delta^{-1} \circ P_{\gamma'} \circ P_\delta$。
 (3) 若 $\gamma_1 \simeq \gamma_2$（保基点同伦），则 $\gamma_2^{-1} * \gamma_1$ 零伦，故 $P_{\gamma_2}^{-1} P_{\gamma_1} \in \operatorname{Hol}^0_p$，映至同一陪集，显然满同态。
-(4) 若 $\nabla S = 0$，则 $S$ 沿一切曲线平行，从而 $S_p$ 为 $\operatorname{Hol}_p$-不变；反之给定 $\operatorname{Hol}_p$-不变张量 $S_p$，对任一点 $q$ 沿路径 $\delta$ 定义 $S_q := P_\delta(S_p)$，由不变性它与路径选取无关且满足 $\nabla S = 0$。 $\blacksquare$
+(4) 若 $\nabla S = 0$，则 $S$ 沿一切曲线平行，从而 $S_p$ 为 $\operatorname{Hol}_p$-不变；反之给定 $\operatorname{Hol}_p$-不变张量 $S_p$，对任一点 $q$ 沿路径 $\delta$ 定义 $S_q \coloneqq P_\delta(S_p)$，由不变性它与路径选取无关且满足 $\nabla S = 0$。 $\blacksquare$
 
 #### 例 4.15（单位球面 $S^2$ 上的平行移动与球面三角形角亏）
 
@@ -336,7 +336,7 @@ $$
 \alpha(2\pi) - \alpha(0) = -2\pi\cos\varphi_0 \equiv 2\pi(1 - \cos\varphi_0) \pmod{2\pi}.
 $$
 
-注意到 $2\pi(1 - \cos\varphi_0) = \int_0^{2\pi}\int_0^{\varphi_0} \sin\varphi\,\mathrm{d}\varphi\,\mathrm{d}\psi$ 恰好是该纬圈所围北极球冠的面积！当 $\varphi_0 = \pi/2$（赤道，一条测地线）时，旋转角为 $2\pi \equiv 0$；随着 $\varphi_0 \in (0, \pi)$ 变化，旋转角遍及 $[0, 2\pi)$，故 $\operatorname{Hol}_p(S^2) = \operatorname{Hol}^0_p(S^2) = \mathrm{SO}(2)$。
+注意到 $2\pi(1 - \cos\varphi_0) = \int_0^{2\pi}\int_0^{\varphi_0} \sin\varphi\,\mathrm{d}\varphi\,\mathrm{d}\psi$ 恰好是该纬圈所围北极球冠的面积。当 $\varphi_0 = \pi/2$（赤道，一条测地线）时，旋转角为 $2\pi \equiv 0$；随着 $\varphi_0 \in (0, \pi)$ 变化，旋转角遍及 $[0, 2\pi)$，故 $\operatorname{Hol}_p(S^2) = \operatorname{Hol}^0_p(S^2) = \mathrm{SO}(2)$。
 
 **(2) 球面测地三角形角亏**：设 $\triangle \subset S^2$ 是由三条大圆弧（测地线）围成的球面三角形，内角为 $\alpha_1, \alpha_2, \alpha_3$（外转角为 $\pi - \alpha_i$）。将切向量 $V$ 沿 $\partial\triangle$ 逆时针平行移动一周：在每条测地边上，切向量 $\dot\gamma$ 自身平行且平行移动保内积，故 $V$ 与 $\dot\gamma$ 的夹角在边上保持恒定；而在每个顶点处，切方向逆时针偏转了外角 $\pi - \alpha_i$，因而 $V$ 相对于新切方向顺时针落后的累计转角在回到起点后表现为 $V$ 相对自身初态**逆时针净旋转**
 
@@ -345,7 +345,7 @@ $$
   = (\alpha_1 + \alpha_2 + \alpha_3) - \pi = \operatorname{Area}(\triangle).
 $$
 
-（最后等号即 Girard 球面面积公式，也是局部 Gauss–Bonnet 公式 $\Delta\theta = \iint_{\triangle} K\,\mathrm{d} A$ 的特例！）若将闭环缩为由两正交切向量 $X, Y$ 张成的边长为 $\varepsilon$ 的无穷小平行四边形，其面积为 $\varepsilon^2$，旋转角偏移为 $\varepsilon^2 K + O(\varepsilon^3)$，一般地 $P_{\partial\square_{\varepsilon}} = I - \varepsilon^2 R(X, Y) + O(\varepsilon^3)$——这从几何上阐明了**曲率正是无穷小完整**。对比之下，平坦环面 $T^2$ 完整群平凡 $\operatorname{Hol}_p(T^2) = \{I\}$，而不可定向流形 ${\mathbb{RP}}^2$（配备球面诱导圆度规）绕非零伦闭环翻转定向，故 $\operatorname{Hol}^0_p({\mathbb{RP}}^2) = \mathrm{SO}(2)$ 而 $\operatorname{Hol}_p({\mathbb{RP}}^2) = \mathrm{O}(2)$。
+（最后等号即 Girard 球面面积公式，也是局部 Gauss–Bonnet 公式 $\Delta\theta = \iint_{\triangle} K\,\mathrm{d} A$ 的特例。）若将闭环缩为由两正交切向量 $X, Y$ 张成的边长为 $\varepsilon$ 的无穷小平行四边形，其面积为 $\varepsilon^2$，旋转角偏移为 $\varepsilon^2 K + O(\varepsilon^3)$，一般地 $P_{\partial\square_{\varepsilon}} = I - \varepsilon^2 R(X, Y) + O(\varepsilon^3)$——这从几何上阐明了**曲率正是无穷小完整**。对比之下，平坦环面 $T^2$ 完整群平凡 $\operatorname{Hol}_p(T^2) = \{I\}$，而不可定向流形 ${\mathbb{RP}}^2$（配备球面诱导圆度规）绕非零伦闭环翻转定向，故 $\operatorname{Hol}^0_p({\mathbb{RP}}^2) = \mathrm{SO}(2)$ 而 $\operatorname{Hol}_p({\mathbb{RP}}^2) = \mathrm{O}(2)$。
 
 ## 4.4 几何镜像：球面与环面测地线 ODE 及球面三角形完整角亏验证
 
@@ -469,7 +469,7 @@ $$
 \tilde\nabla_X Y = \nabla_X Y + X(u)\,Y + Y(u)\,X - g(X, Y)\,\operatorname{grad}_g u;
 $$
 
-(b) 当 $\dim M = 2$ 时，取正交余标架 $\tilde\theta^i = e^u\theta^i$（$i=1,2$），利用 Cartan 结构方程推出共形 Gauss 曲率公式 $\tilde K = e^{-2u}\bigl(K - \operatorname{div}_g(\operatorname{grad}_g u)\bigr)$（以非负 Hodge–Laplacian $\Delta_g u := -\operatorname{div}_g(\operatorname{grad}_g u)$ 记之，即 $\tilde K = e^{-2u}(K + \Delta_g u)$）。
+(b) 当 $\dim M = 2$ 时，取正交余标架 $\tilde\theta^i = e^u\theta^i$（$i=1,2$），利用 Cartan 结构方程推出共形 Gauss 曲率公式 $\tilde K = e^{-2u}\bigl(K - \operatorname{div}_g(\operatorname{grad}_g u)\bigr)$（以非负 Hodge–Laplacian $\Delta_g u \coloneqq -\operatorname{div}_g(\operatorname{grad}_g u)$ 记之，即 $\tilde K = e^{-2u}(K + \Delta_g u)$）。
 6. **4.6** **[编程]**  编写自包含 `numpy`/`scipy`（`solve_ivp`）程序完成两项数值实验：
 (a) 对单位球面 $S^2$ 的四条纬圈 $\varphi_0 \in \{\frac{\pi}{6}, \frac{\pi}{4}, \frac{\pi}{3}, \frac{\pi}{2}\}$ 直接数值积分平行移动 ODE $\dot v^k + \Gamma^k_{ij}\dot\gamma^i v^j = 0$（$t \in [0, 2\pi]$），验证旋转角亏 $\Delta\theta(\varphi_0)$ 精确等于球冠面积 $2\pi(1 - \cos\varphi_0)$；
 (b) 推导并数值求解双曲上半平面 ${\mathbb{H}}^2$（$g = (\mathrm{d} x^2 + \mathrm{d} y^2)/y^2$）的测地线 ODE，取初值 $(x, y, \dot x, \dot y)|_{t=0} = (0, 1, 0.6, 0.8)$，验证数值轨道精确落在以 $(\frac{4}{3}, 0)$ 为圆心、半径 $\frac{5}{3}$ 且正交于 $x$ 轴的半圆上，且双曲速率 $|\dot\gamma|_g$ 守恒。

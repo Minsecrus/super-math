@@ -35,7 +35,7 @@
   \[
     \beta(S, S') = \sum_{i,j} s_{ij}s'_{ij}, \qquad \beta(K, K') = -\sum_{i,j} k_{ij}k'_{ij}.
   \]
-  在 $\mathcal{S}$ 中取基 $E_{ii}$（$1 \le i \le n$）与 $(E_{ij} + E_{ji})/\sqrt2$（$i < j$），在 $\mathcal{K}$ 中取基 $(E_{ij} - E_{ji})/\sqrt2$（$i < j$）。同一子空间中不同基元素的支撑不相交，每个基元素的元素平方和为 $1$，因此在合并的基下 $\beta$ 的 Gram 矩阵为 $\operatorname{diag}(I_{n(n+1)/2}, -I_{n(n-1)/2})$。其行列式非零，$\beta$ 非退化；由定理~\ref{thm:ch1-sylvester}，惯性指数为 $\bigl(\tfrac{n(n+1)}2, \tfrac{n(n-1)}2\bigr)$。例如 $n = 2$ 时 $\tr(A^2) = a_{11}^2 + a_{22}^2 + \tfrac12(a_{12} + a_{21})^2 - \tfrac12(a_{12} - a_{21})^2$，惯性指数为 $(3, 1)$。
+  在 $\mathcal{S}$ 中取基 $E_{ii}$（$1 \le i \le n$）与 $(E_{ij} + E_{ji})/\sqrt2$（$i < j$），在 $\mathcal{K}$ 中取基 $(E_{ij} - E_{ji})/\sqrt2$（$i < j$）。同一子空间中不同基元素的支集不相交，每个基元素的元素平方和为 $1$，因此在合并的基下 $\beta$ 的 Gram 矩阵为 $\operatorname{diag}(I_{n(n+1)/2}, -I_{n(n-1)/2})$。其行列式非零，$\beta$ 非退化；由定理~\ref{thm:ch1-sylvester}，惯性指数为 $\bigl(\tfrac{n(n+1)}2, \tfrac{n(n-1)}2\bigr)$。例如 $n = 2$ 时 $\tr(A^2) = a_{11}^2 + a_{22}^2 + \tfrac12(a_{12} + a_{21})^2 - \tfrac12(a_{12} - a_{21})^2$，惯性指数为 $(3, 1)$。
 
   \textbf{(b)} 对 $\alpha = u + v\sqrt d$（$u, v \in \Q$）有 $\Tr_{K/\Q}(\alpha) = 2u$。于是 $\Tr(1) = 2$，$\Tr(\sqrt d) = 0$，$\Tr(\sqrt d \cdot \sqrt d) = \Tr(d) = 2d$，迹型在基 $1, \sqrt d$ 下的 Gram 矩阵为 $\operatorname{diag}(2, 2d)$，即迹型 $\cong \langle 2, 2d\rangle$。$d \ne 0$ 故非退化，判别式 $4d \equiv d \pmod{\Q^{\times 2}}$。扩张到 $\R$ 后 $\langle 2, 2d\rangle \cong \langle 1, \sgn d\rangle$：$d > 0$ 时惯性指数为 $(2, 0)$，$d < 0$ 时为 $(1, 1)$。
 
@@ -97,7 +97,7 @@
 \begin{solution}[1.5]
   \textbf{(a)} 若 $AB = BA$，归纳得 $A^jB = BA^j$，从而 $f(A)B = Bf(A)$ 对一切 $f \in k[x]$ 成立，即 $B(f \cdot v) = f \cdot Bv$，$B$ 是 $V_A$ 的 $k[x]$-模自同态；反之 $k[x]$-线性映射与 $x$ 的作用即 $A$ 交换（定义~\ref{def:ch1-invariant}）。故 $\mathcal{C}(A) = \End_{k[x]}(V_A)$ 作为 $\End_k(V)$ 的子代数相等。
 
-  设 $a, b \in k[x]$ 非零。$\varphi \mapsto \varphi(\bar 1)$ 把 $\Hom_{k[x]}(k[x]/(a), M)$ 同构地映到 $\{u \in M : au = 0\}$：$\varphi$ 由 $\varphi(\bar 1)$ 决定，而 $\bar h \mapsto hu$ 良定当且仅当 $au = 0$。取 $M = k[x]/(b)$，令 $g = \gcd(a, b)$，$a = ga'$，$b = gb'$，$\gcd(a', b') = 1$。对 $u \in k[x]$，
+  设 $a, b \in k[x]$ 非零。$\varphi \mapsto \varphi(\bar 1)$ 把 $\Hom_{k[x]}(k[x]/(a), M)$ 同构地映到 $\{u \in M : au = 0\}$：$\varphi$ 由 $\varphi(\bar 1)$ 决定，而 $\bar h \mapsto hu$ 良定义当且仅当 $au = 0$。取 $M = k[x]/(b)$，令 $g = \gcd(a, b)$，$a = ga'$，$b = gb'$，$\gcd(a', b') = 1$。对 $u \in k[x]$，
   \[
     b \mid au \iff b' \mid a'u \iff b' \mid u,
   \]

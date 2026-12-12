@@ -39,7 +39,7 @@
 - **Bernstein's inequality** — Bernstein 不等式
 - **Best low-rank approximation** — 最优低秩逼近
 - **Best uniform approximation** — 最佳一致逼近
-- **BFGS quasi-Newton method** — BFGS 与 L-BFGS 拟牛顿法
+- **BFGS quasi-Newton method** — BFGS 与 L-BFGS 拟 Newton 法
 - **Boundary element method** — 边界元
 - **Bregman divergence** — Bregman 散度
 - **Bregman duality** — Bregman 对偶
@@ -166,12 +166,12 @@
 
 ## J
 
-- **Jacobian-free Newton–Krylov method (JFNK)** — 无雅可比 Newton–Krylov 方法
+- **Jacobian-free Newton–Krylov method (JFNK)** — 无 Jacobian Newton–Krylov 方法
 - **James–Stein estimator** — James–Stein 估计量
 - **JKO scheme** — JKO 格式
 - **Johnson–Lindenstrauss lemma** — Johnson–Lindenstrauss 引理
 - **Joint distribution** — 联合分布
-- **JVP and VJP** — 雅可比向量积与向量雅可比积
+- **JVP and VJP** — Jacobian 向量积与向量 Jacobian 积
 
 ## K
 
@@ -349,7 +349,7 @@
 - **Sub-Gaussian tail bound** — 亚高斯尾界
 - **Subgradient** — 次梯度
 - **Sufficient statistic** — 充分统计量
-- **Support set** — 支撑集
+- **Support set** — 支集
 - **Symplectic integrator** — 辛积分器
 
 ## T

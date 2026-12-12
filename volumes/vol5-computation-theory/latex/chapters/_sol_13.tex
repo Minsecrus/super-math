@@ -6,15 +6,15 @@
 \begin{solution}[\ref{ex:ch13-1}]
 利用第~11 章的不可判定停机语言 $\mathrm{HALT}_{\mathrm{TM}}$，将全体图灵机-输入对 $\langle M,w\rangle$ 按标准二进制无前导零解释与正整数 $n\in\N_+$ 一一对应，定义一元语言
 \[
-  U_{\mathrm{HALT}} := \bigl\{1^n : n\text{ 对应的 }\langle M,w\rangle\in\mathrm{HALT}_{\mathrm{TM}}\bigr\}.
+  U_{\mathrm{HALT}} \coloneqq \bigl\{1^n : n\text{ 对应的 }\langle M,w\rangle\in\mathrm{HALT}_{\mathrm{TM}}\bigr\}.
 \]
 因为映射 $\langle M,w\rangle\mapsto 1^n$ 可计算（反之亦然），若 $U_{\mathrm{HALT}}$ 可判定则 $\mathrm{HALT}_{\mathrm{TM}}$ 可判定，故 $U_{\mathrm{HALT}}\notin\mathsf{R}$。
 
-然而 $U_{\mathrm{HALT}}\in\cPpoly$！事实上\emph{任何}一元语言 $U\subseteq\{1\}^*$ 都属于 $\cPpoly$：对每个输入长度 $n\ge 1$，若 $1^n\in U$，则令电路 $C_n$ 为常值逻辑与门 $x_1\land x_2\land\cdots\land x_n$（仅在全 $1$ 串上输出 $1$，规模 $n-1$）；若 $1^n\notin U$，则令 $C_n$ 为恒输出 $0$ 的单门电路（规模 $1$）。因为非一致电路定义只要求每个长度 $n$ \emph{存在}小电路 $C_n$，不要求存在统一算法由 $n$ 生成 $C_n$，于是电路族本身充当了无穷多不可计算建议位。反之，由时间层级定理存在可判定却需超多项式电路（甚至结合 Shannon 计数在对角化中于 $\mathsf{EXPSPACE}$ 构造显式高复杂度可判定语言）的语言，故 $\mathsf{R}$ 与 $\cPpoly$ 互不包含。
+然而 $U_{\mathrm{HALT}}\in\cPpoly$。事实上\emph{任何}一元语言 $U\subseteq\{1\}^*$ 都属于 $\cPpoly$：对每个输入长度 $n\ge 1$，若 $1^n\in U$，则令电路 $C_n$ 为常值逻辑与门 $x_1\land x_2\land\cdots\land x_n$（仅在全 $1$ 串上输出 $1$，规模 $n-1$）；若 $1^n\notin U$，则令 $C_n$ 为恒输出 $0$ 的单门电路（规模 $1$）。因为非一致电路定义只要求每个长度 $n$ \emph{存在}小电路 $C_n$，不要求存在统一算法由 $n$ 生成 $C_n$，于是电路族本身充当了无穷多不可计算建议位。反之，由时间层级定理存在可判定却需超多项式电路（甚至结合 Shannon 计数在对角化中于 $\mathsf{EXPSPACE}$ 构造显式高复杂度可判定语言）的语言，故 $\mathsf{R}$ 与 $\cPpoly$ 互不包含。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch13-2}]
-\textbf{归结可靠性}：设真值赋值 $\alpha$ 同时满足 $C\lor x$ 与 $D\lor\neg x$。反设 $\alpha$ 证伪 $C\lor D$，则 $\alpha(C)=0$ 且 $\alpha(D)=0$。于是为满足 $C\lor x$ 必有 $\alpha(x)=1$，为满足 $D\lor\neg x$ 必有 $\alpha(\neg x)=1$（即 $\alpha(x)=0$），矛盾！故 $\alpha$ 必满足 $C\lor D$。
+\textbf{归结可靠性}：设真值赋值 $\alpha$ 同时满足 $C\lor x$ 与 $D\lor\neg x$。反设 $\alpha$ 证伪 $C\lor D$，则 $\alpha(C)=0$ 且 $\alpha(D)=0$。于是为满足 $C\lor x$ 必有 $\alpha(x)=1$，为满足 $D\lor\neg x$ 必有 $\alpha(\neg x)=1$（即 $\alpha(x)=0$），矛盾。故 $\alpha$ 必满足 $C\lor D$。
 
 \textbf{$\mathrm{PHP}_2^3$ 的 $10$ 步对称归结反驳}：初始子句包括三只鸽子的存在子句 $P_i=(p_{i,1}\lor p_{i,2})$（$i=1,2,3$）与两洞的互斥子句 $H_{i,j,k}=(\neg p_{i,k}\lor\neg p_{j,k})$（$1\le i<j\le 3,\ k\in\{1,2\}$）。对称消去两洞即在 $10$ 步内导出空子句 $\square$：
 \begin{enumerate}
@@ -28,19 +28,19 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch13-3}]
-考察对角集合 $D:=\{(x,x) : x\in\{0,1\}^n\}$（共 $2^n$ 对，均满足 $\mathrm{EQ}_n(x,x)=1$）。由引理~\ref{lem:ch13-rect}，最优协议的每片 $1$-叶子对应单色矩形 $A_\ell\times B_\ell$。若某片 $1$-叶子同时包含两条不同的对角输入 $(x,x)$ 与 $(x',x')$（$x\neq x'$），则矩形闭包性迫使 $(x,x')\in A_\ell\times B_\ell$，于是协议对 $(x,x')$ 也输出 $1$，与 $\mathrm{EQ}_n(x,x')=0$ 矛盾！因此每片 $1$-叶子至多覆盖 $D$ 中的 $1$ 个元素，协议至少有 $2^n$ 片 $1$-叶子。当 $n\ge 1$ 时存在不等输入对 $(0^n, 10^{n-1})$，故至少还须有 $1$ 片 $0$-叶子。总叶数 $L\ge 2^n+1$，于是树深 $D(\mathrm{EQ}_n)\ge\lceil\log_2(2^n+1)\rceil = n+1$。
+考察对角集合 $D\coloneqq\{(x,x) : x\in\{0,1\}^n\}$（共 $2^n$ 对，均满足 $\mathrm{EQ}_n(x,x)=1$）。由引理~\ref{lem:ch13-rect}，最优协议的每片 $1$-叶子对应单色矩形 $A_\ell\times B_\ell$。若某片 $1$-叶子同时包含两条不同的对角输入 $(x,x)$ 与 $(x',x')$（$x\neq x'$），则矩形闭包性迫使 $(x,x')\in A_\ell\times B_\ell$，于是协议对 $(x,x')$ 也输出 $1$，与 $\mathrm{EQ}_n(x,x')=0$ 矛盾。因此每片 $1$-叶子至多覆盖 $D$ 中的 $1$ 个元素，协议至少有 $2^n$ 片 $1$-叶子。当 $n\ge 1$ 时存在不等输入对 $(0^n, 10^{n-1})$，故至少还须有 $1$ 片 $0$-叶子。总叶数 $L\ge 2^n+1$，于是树深 $D(\mathrm{EQ}_n)\ge\lceil\log_2(2^n+1)\rceil = n+1$。
 
 匹配上界的 $(n+1)$ 位协议：甲直接发送全部 $n$ 位输入 $x$，乙比较 $x=y$ 后回传 $1$ 位答案，双方共同获知输出。若放宽为仅需乙输出，乙收到 $x$ 后无需回传，总通信降至 $n$ 位；此时同一片叶子（对话历史 $x$）上乙可根据本地输入 $y$ 输出不同答案，不再要求叶子单色，故额外的 $0$-叶子计数不再适用。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch13-4}]
-\textbf{Buss 核正确性与规模}：设 $S$ 为图 $G$ 大小不超过 $k$ 的任意顶点覆盖。若 $\deg(v)>k$ 且 $v\notin S$，则为覆盖与 $v$ 关联的全部 $\deg(v)$ 条边，$S$ 必须包含 $v$ 的全部邻居，推出 $|S|\ge\deg(v)\ge k+1$，矛盾！故 $v\in S$，删去 $v$ 及关联边并将预算减 $1$ 严格保持解存在性；孤立点不关联任何边，删去同样等价。每轮删点至少减 $1$ 顶点，总预处理时间 $O(n+m)$ 多项式。规约终止时若 $k\ge 0$ 且所有剩余点度 $\le k$，任意大小 $\le k$ 的覆盖至多覆盖 $k\cdot k=k^2$ 条边，故 $|E'|>k^2$ 必无解；若 $|E'|\le k^2$，由于无孤立点，每条边贡献至多 $2$ 个端点，必有 $|V'|\le 2|E'|\le 2k^2$，构成严格多项式核。
+\textbf{Buss 核正确性与规模}：设 $S$ 为图 $G$ 大小不超过 $k$ 的任意顶点覆盖。若 $\deg(v)>k$ 且 $v\notin S$，则为覆盖与 $v$ 关联的全部 $\deg(v)$ 条边，$S$ 必须包含 $v$ 的全部邻居，推出 $|S|\ge\deg(v)\ge k+1$，矛盾。故 $v\in S$，删去 $v$ 及关联边并将预算减 $1$ 严格保持解存在性；孤立点不关联任何边，删去同样等价。每轮删点至少减 $1$ 顶点，总预处理时间 $O(n+m)$ 多项式。规约终止时若 $k\ge 0$ 且所有剩余点度 $\le k$，任意大小 $\le k$ 的覆盖至多覆盖 $k\cdot k=k^2$ 条边，故 $|E'|>k^2$ 必无解；若 $|E'|\le k^2$，由于无孤立点，每条边贡献至多 $2$ 个端点，必有 $|V'|\le 2|E'|\le 2k^2$，构成严格多项式核。
 
-\textbf{补集归约破坏 $\FPT$}：在归约 $(G,k)\text{-IS}\mapsto (G,n-k)\text{-VC}$ 中，新参数 $k':=n-k$ 随总顶点数 $n$ 线性增长。代入 $k'$-$\mathrm{VC}$ 的 $O(2^{k'}n)$ 算法得到的时间为 $O(2^{n-k}n)$，对固定 $k$ 仍是关于 $n$ 的指数时间，而非 $f(k)\cdot n^c$。参数化归约要求新参数满足 $k'\le g(k)$（仅依赖原参数 $k$ 而与 $n$ 无关）。
+\textbf{补集归约破坏 $\FPT$}：在归约 $(G,k)\text{-IS}\mapsto (G,n-k)\text{-VC}$ 中，新参数 $k'\coloneqq n-k$ 随总顶点数 $n$ 线性增长。代入 $k'$-$\mathrm{VC}$ 的 $O(2^{k'}n)$ 算法得到的时间为 $O(2^{n-k}n)$，对固定 $k$ 仍是关于 $n$ 的指数时间，而非 $f(k)\cdot n^c$。参数化归约要求新参数满足 $k'\le g(k)$（仅依赖原参数 $k$ 而与 $n$ 无关）。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch13-5}]
-\textbf{深度 $2$ 计算 $\mathrm{PARITY}_n$ 的精确下界}：先设 $D = T_1\lor T_2\lor\cdots\lor T_m$ 是计算 $\mathrm{PARITY}_n$ 的 DNF，每个项 $T_j$ 是若干文字的合取。若某项 $T_j$ 宽度严格小于 $n$，则至少缺失某个变元 $x_i$；任取满足 $T_j$ 的赋值 $a$，将 $a$ 的第 $i$ 位翻转得 $a'$，则 $a'$ 仍满足 $T_j$ 从而 $D(a)=D(a')=1$，但 $\mathrm{PARITY}_n(a)\neq\mathrm{PARITY}_n(a')$，矛盾！故每项 $T_j$ 必须包含全部 $n$ 个变元（宽度恰为 $n$），因此每项至多仅被唯一的真值赋值满足。由于 $\mathrm{PARITY}_n^{-1}(1)$ 恰有 $2^{n-1}$ 个输入，DNF 至少需 $2^{n-1}$ 个项。对 CNF，考察 $\neg\mathrm{PARITY}_n$ 经 De Morgan 律化为计算奇偶取反的 DNF，同理每子句宽 $n$ 且至少需 $2^{n-1}$ 个子句。
+\textbf{深度 $2$ 计算 $\mathrm{PARITY}_n$ 的精确下界}：先设 $D = T_1\lor T_2\lor\cdots\lor T_m$ 是计算 $\mathrm{PARITY}_n$ 的 DNF，每个项 $T_j$ 是若干文字的合取。若某项 $T_j$ 宽度严格小于 $n$，则至少缺失某个变元 $x_i$；任取满足 $T_j$ 的赋值 $a$，将 $a$ 的第 $i$ 位翻转得 $a'$，则 $a'$ 仍满足 $T_j$ 从而 $D(a)=D(a')=1$，但 $\mathrm{PARITY}_n(a)\neq\mathrm{PARITY}_n(a')$，矛盾。故每项 $T_j$ 必须包含全部 $n$ 个变元（宽度恰为 $n$），因此每项至多仅被唯一的真值赋值满足。由于 $\mathrm{PARITY}_n^{-1}(1)$ 恰有 $2^{n-1}$ 个输入，DNF 至少需 $2^{n-1}$ 个项。对 CNF，考察 $\neg\mathrm{PARITY}_n$ 经 De Morgan 律化为计算奇偶取反的 DNF，同理每子句宽 $n$ 且至少需 $2^{n-1}$ 个子句。
 
 \textbf{从判定电路到见证电路的自归约构造}：设 $C_m$ 为判定长度至多 $m$ 的 $\mathrm{SAT}$ 实例的布尔电路（规模 $p(m)$）。对含 $n$ 个待定变元 $v_1,\dots,v_n$ 的公式 $\phi(u,v)$，串联 $n$ 级电路块：第 $j$ 级接收前缀 $(v_1,\dots,v_{j-1})$，将当前已定比特与 $v_j=1$ 硬连线代入公式 $\phi(u,\cdot)$（用常数大小的布尔门替换固定文字），送入电路 $C_m$ 输出一位比特，直接作为 $v_j$ 的取值并传入后续各级。总电路规模为 $n\cdot(p(m)+O(|\phi|))=\poly(|\phi|)$；按 $j=1,\dots,n$ 归纳可知，只要 $\exists v\,\phi(u,v)=1$，每一步所选的 $v_j$ 均保持剩余子公式可满足，最终输出合法见证 $v$。
 \end{solution}
@@ -171,5 +171,5 @@ VC opt (n=12): fpt=7, brute=7
 Buss k=5: forced=[0], kerV=11
 3SAT->OV (N=8, d=6): ov=25, sat=25
 \end{verbatim}
-在 $12$ 顶点图上，Buss 核化在 $k=5$ 时立刻锁定高次点 $0$（度 $6>5$）强制入解并缩减预算，而有界搜索树求出精确最小顶点覆盖大小 $7$，与全量 $2^{12}=4096$ 暴力核验完全一致；在 $6$ 变元 $3$-CNF 的中间相遇归约中，左右两半生成的 $8\times 6$ 布尔矩阵 $A,B$ 满足 $A B^\top$ 中零元素个数与全部满足赋值总数同为 $25$，直观印证定理~\ref{thm:ch13-seth-ov} 的等价性。
+在 $12$ 顶点图上，Buss 核化在 $k=5$ 时立即识别高次点 $0$（度 $6>5$）强制入解并缩减预算，而有界搜索树求出精确最小顶点覆盖大小 $7$，与全量 $2^{12}=4096$ 暴力核验完全一致；在 $6$ 变元 $3$-CNF 的中间相遇归约中，左右两半生成的 $8\times 6$ 布尔矩阵 $A,B$ 满足 $A B^\top$ 中零元素个数与全部满足赋值总数同为 $25$，直观印证定理~\ref{thm:ch13-seth-ov} 的等价性。
 \end{solution}

@@ -112,7 +112,7 @@
 ## G
 
 - **gauge group** — 规范变换群
-- **gauge potential** — 局域规范势
+- **gauge potential** — 局部规范势
 - **Gauss–Codazzi equations** — Gauss–Codazzi 方程
 - **geodesic** — 测地线
 - **geodesic deviation equation** — 测地偏离方程

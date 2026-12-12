@@ -4,13 +4,13 @@
 \section*{第~19 章\texorpdfstring{\quad}{ }信息论极小极大下界与统计学习理论}
 
 \begin{solution}[\ref{ex:ch19-1}]
-当 $P_{\theta_0}=P_{\theta_1}$ 时，总变差 $\TV(P_{\theta_0}, P_{\theta_1}) = 0$。记 $2a := \rho(\theta_0,\theta_1) > 0$，代入定理~\ref{thm:ch19-lecam-fano} 的 Le Cam 两点下界 \eqref{eq:ch19-lecam} 立得
+当 $P_{\theta_0}=P_{\theta_1}$ 时，总变差 $\TV(P_{\theta_0}, P_{\theta_1}) = 0$。记 $2a \coloneqq \rho(\theta_0,\theta_1) > 0$，代入定理~\ref{thm:ch19-lecam-fano} 的 Le Cam 两点下界 \eqref{eq:ch19-lecam} 立得
 \[
   \mathfrak{M}(\Theta,\rho^2) \ge \frac{a^2}{2}(1 - 0) = \frac{\rho(\theta_0,\theta_1)^2}{8} > 0,
 \]
 且该正下界与样本量 $n$ 完全无关——不可辨识模型的两个参数无法通过增加任意多同分布观测来区分，任何检验的两类错误率之和恒为 $1$。
 
-对一元 Bernoulli 均值估计（$X_1,\dots,X_n\stackrel{\mathrm{i.i.d.}}{\sim}\mathrm{Bernoulli}(p)$，$p\in[0,1]$），选取两个关于 $1/2$ 对称的候选参数 $p_0 := \frac{1}{2} - a$ 与 $p_1 := \frac{1}{2} + a$（$0 < a \le \frac{1}{4}$），则 $|p_1 - p_0| = 2a$。计算单样本 KL 散度：
+对一元 Bernoulli 均值估计（$X_1,\dots,X_n\stackrel{\mathrm{i.i.d.}}{\sim}\mathrm{Bernoulli}(p)$，$p\in[0,1]$），选取两个关于 $1/2$ 对称的候选参数 $p_0 \coloneqq \frac{1}{2} - a$ 与 $p_1 \coloneqq \frac{1}{2} + a$（$0 < a \le \frac{1}{4}$），则 $|p_1 - p_0| = 2a$。计算单样本 KL 散度：
 \[
   \KL(P_1 \| P_0)
   = \left(\frac{1}{2}+a\right)\log\frac{\frac{1}{2}+a}{\frac{1}{2}-a}
@@ -24,7 +24,7 @@
   \le \sqrt{\frac{16}{3} n a^2}
   = 4a\sqrt{\frac{n}{3}}.
 \]
-令 $a := \min\bigl\{\frac{1}{4},\, \frac{\sqrt{3}}{8\sqrt{n}}\bigr\}$，使 $\TV\le \frac{1}{2}$。代入 \eqref{eq:ch19-lecam}，当 $n\ge 1$ 时得 $\mathfrak{M}_n \ge \frac{a^2}{2}\cdot\frac{1}{2} = \frac{3}{256 n} = \Omega(1/n)$，与样本比例风险 $\frac{p(1-p)}{n}\le \frac{1}{4n}$ 阶数匹配。
+令 $a \coloneqq \min\bigl\{\frac{1}{4},\, \frac{\sqrt{3}}{8\sqrt{n}}\bigr\}$，使 $\TV\le \frac{1}{2}$。代入 \eqref{eq:ch19-lecam}，当 $n\ge 1$ 时得 $\mathfrak{M}_n \ge \frac{a^2}{2}\cdot\frac{1}{2} = \frac{3}{256 n} = \Omega(1/n)$，与样本比例风险 $\frac{p(1-p)}{n}\le \frac{1}{4n}$ 阶数匹配。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch19-2}]
@@ -42,15 +42,15 @@
   &= \frac{B}{n}\left(\sum_{i=1}^n \|x_i\|_2^2 + \sum_{i\neq j} \E[\sigma_i\sigma_j]\langle x_i,x_j\rangle\right)^{1/2}
    = \frac{B\|X\|_F}{n}.
 \end{align*}
-若所有样本均落在半径 $R$ 的欧氏球内（$\|x_i\|_2\le R$），则 $\|X\|_F = \sqrt{\sum_{i=1}^n \|x_i\|_2^2} \le R\sqrt{n}$，故 $\widehat{\Rad}_n(\mathcal{F}_B; X) \le \frac{BR}{\sqrt{n}}$。该界完全不显式依赖特征维数 $d$，即使在无穷维再生核 Hilbert 空间（RKHS）中依然成立！
+若所有样本均落在半径 $R$ 的欧氏球内（$\|x_i\|_2\le R$），则 $\|X\|_F = \sqrt{\sum_{i=1}^n \|x_i\|_2^2} \le R\sqrt{n}$，故 $\widehat{\Rad}_n(\mathcal{F}_B; X) \le \frac{BR}{\sqrt{n}}$。该界完全不显式依赖特征维数 $d$，即使在无穷维再生核 Hilbert 空间（RKHS）中依然成立。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch19-3}]
 (i) 对单点集 $\{x_1\}$，取 $t=x_1$ 给标记 $1$，取 $t=x_1+1$ 给标记 $0$，故可打散 $1$ 点，$\VC(\mathcal{H}_{\mathrm{thr}})\ge 1$。对任意两点 $x_1 < x_2$，任何单调非减阈值函数 $h_t(x)=\mathbf{1}\{x\ge t\}$ 必满足 $h_t(x_1)\le h_t(x_2)$，因此无法实现 $(1,0)$ 标记，故不能打散任何 $2$ 点集，即 $\VC(\mathcal{H}_{\mathrm{thr}})=1$。
 
-(ii) 一方面，取标准单纯形的 $d+1$ 个顶点 $x_0=0$ 与 $x_k=e_k$（$k=1,\dots,d$）。对任意二值标签向量 $(y_0,y_1,\dots,y_d)\in\{0,1\}^{d+1}$，令 $b := y_0 - \frac{1}{2}$、$w_k := y_k - y_0$（$k=1,\dots,d$），则 $w^T x_0 + b = y_0 - \frac{1}{2}$ 与 $w^T x_k + b = y_k - \frac{1}{2}$ 的符号恰好逐点实现全部 $2^{d+1}$ 种标记，故 $\VC(\mathcal{H}_{\mathrm{lin}})\ge d+1$。
+(ii) 一方面，取标准单纯形的 $d+1$ 个顶点 $x_0=0$ 与 $x_k=e_k$（$k=1,\dots,d$）。对任意二值标签向量 $(y_0,y_1,\dots,y_d)\in\{0,1\}^{d+1}$，令 $b \coloneqq y_0 - \frac{1}{2}$、$w_k \coloneqq y_k - y_0$（$k=1,\dots,d$），则 $w^T x_0 + b = y_0 - \frac{1}{2}$ 与 $w^T x_k + b = y_k - \frac{1}{2}$ 的符号恰好逐点实现全部 $2^{d+1}$ 种标记，故 $\VC(\mathcal{H}_{\mathrm{lin}})\ge d+1$。
 
-另一方面，任取 $\R^d$ 中 $d+2$ 个点 $x_1,\dots,x_{d+2}$。考虑齐次线性方程组 $\sum_{j=1}^{d+2}\alpha_j x_j = 0$ 且 $\sum_{j=1}^{d+2}\alpha_j = 0$；该系统有 $d+1$ 个方程与 $d+2$ 个未知数，必存在非零解 $\alpha\neq 0$。将正负系数分为两非空不相交子集 $I_+ := \{j : \alpha_j > 0\}$ 与 $I_- := \{j : \alpha_j < 0\}$，令 $S := \sum_{j\in I_+}\alpha_j = \sum_{j\in I_-}(-\alpha_j) > 0$，则凸组合点 $z := \sum_{j\in I_+}\frac{\alpha_j}{S} x_j = \sum_{j\in I_-}\frac{-\alpha_j}{S} x_j$ 同时属于 $\operatorname{conv}(I_+)$ 与 $\operatorname{conv}(I_-)$（Radon 定理）。反设存在半空间把 $I_+$ 全标为 $1$（即 $w^T x_j + b \ge 0$）而把 $I_-$ 全标为 $0$（即 $w^T x_j + b < 0$），取凸组合立得 $w^T z + b \ge 0$ 且 $w^T z + b < 0$，矛盾！故任何 $d+2$ 点集均不可被打散，从而 $\VC(\mathcal{H}_{\mathrm{lin}})=d+1$。
+另一方面，任取 $\R^d$ 中 $d+2$ 个点 $x_1,\dots,x_{d+2}$。考虑齐次线性方程组 $\sum_{j=1}^{d+2}\alpha_j x_j = 0$ 且 $\sum_{j=1}^{d+2}\alpha_j = 0$；该系统有 $d+1$ 个方程与 $d+2$ 个未知数，必存在非零解 $\alpha\neq 0$。将正负系数分为两非空不相交子集 $I_+ \coloneqq \{j : \alpha_j > 0\}$ 与 $I_- \coloneqq \{j : \alpha_j < 0\}$，令 $S \coloneqq \sum_{j\in I_+}\alpha_j = \sum_{j\in I_-}(-\alpha_j) > 0$，则凸组合点 $z \coloneqq \sum_{j\in I_+}\frac{\alpha_j}{S} x_j = \sum_{j\in I_-}\frac{-\alpha_j}{S} x_j$ 同时属于 $\operatorname{conv}(I_+)$ 与 $\operatorname{conv}(I_-)$（Radon 定理）。反设存在半空间把 $I_+$ 全标为 $1$（即 $w^T x_j + b \ge 0$）而把 $I_-$ 全标为 $0$（即 $w^T x_j + b < 0$），取凸组合立得 $w^T z + b \ge 0$ 且 $w^T z + b < 0$，矛盾。故任何 $d+2$ 点集均不可被打散，从而 $\VC(\mathcal{H}_{\mathrm{lin}})=d+1$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch19-4}]
@@ -60,7 +60,7 @@
   = \frac{n\|\theta_j - 0\|_2^2}{2\sigma^2}
   = \frac{n r^2}{2\sigma^2}.
 \]
-代入定理~\ref{thm:ch19-lecam-fano} 的互信息上界 \eqref{eq:ch19-mi-upper} 得 $I(J; X^n) \le \frac{n r^2}{2\sigma^2}$。因为 $d\ge 4$，有 $\log 2 \le \frac{1}{2}\log d$；选取半径使 $\frac{n r^2}{2\sigma^2} = \frac{1}{4}\log d$，即 $r^2 := \frac{\sigma^2 \log d}{2n}$。代入 Fano 下界 \eqref{eq:ch19-fano} 得错误率下界与平方风险下界：
+代入定理~\ref{thm:ch19-lecam-fano} 的互信息上界 \eqref{eq:ch19-mi-upper} 得 $I(J; X^n) \le \frac{n r^2}{2\sigma^2}$。因为 $d\ge 4$，有 $\log 2 \le \frac{1}{2}\log d$；选取半径使 $\frac{n r^2}{2\sigma^2} = \frac{1}{4}\log d$，即 $r^2 \coloneqq \frac{\sigma^2 \log d}{2n}$。代入 Fano 下界 \eqref{eq:ch19-fano} 得错误率下界与平方风险下界：
 \[
   p_e \ge 1 - \frac{\frac{1}{4}\log d + \frac{1}{2}\log d}{\log d} = \frac{1}{4},
   \qquad
@@ -74,9 +74,9 @@
 \[
   \log M - I(J; X) \le H(J\mid\widehat{J}) \le h_2(p_e) + p_e\log(M-1).
 \]
-(i) 当 $M=2$ 且 $X$ 与 $J$ 独立时，$I(J;X)=0$ 且 $\log(M-1)=\log 1=0$，上式直接化为 $\log 2 \le h_2(p_e)$。由于二元熵 $h_2(t)$ 在 $[0,1]$ 上严格凹且在 $t=1/2$ 处取唯一最大值 $\log 2$，迫使 $p_e=1/2$（最优策略不会弱于随机猜测，故精确锁定下界 $p_e\ge 1/2$）；而粗界 $1 - \frac{0+\log 2}{\log 2} = 0$ 则完全丢失有效信息。
+(i) 当 $M=2$ 且 $X$ 与 $J$ 独立时，$I(J;X)=0$ 且 $\log(M-1)=\log 1=0$，上式直接化为 $\log 2 \le h_2(p_e)$。由于二元熵 $h_2(t)$ 在 $[0,1]$ 上严格凹且在 $t=1/2$ 处取唯一最大值 $\log 2$，迫使 $p_e=1/2$（最优策略不会弱于随机猜测，故确定下界 $p_e\ge 1/2$）；而粗界 $1 - \frac{0+\log 2}{\log 2} = 0$ 则完全丢失有效信息。
 
-(ii) 对 $\varphi(t) := -t\log t - (1-t)\log(1-t) + t\log(M-1)$ 在 $(0,1)$ 上求导：
+(ii) 对 $\varphi(t) \coloneqq -t\log t - (1-t)\log(1-t) + t\log(M-1)$ 在 $(0,1)$ 上求导：
 \[
   \varphi'(t) = -\log t + \log(1-t) + \log(M-1) = \log\!\left(\frac{(1-t)(M-1)}{t}\right).
 \]
@@ -84,7 +84,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch19-6}]
-结合精确二项枚举、$12$ 点 Gauss--Legendre 数值求积（对最高 $23$ 次多项式精确，故对 $16$ 次二项风险乘二次先验的 $18$ 次多项式精确无误！）以及题~\ref{ex:ch19-5} 的精细 Fano 方程二分反演，编写自包含验证程序如下：
+结合精确二项枚举、$12$ 点 Gauss--Legendre 数值求积（对最高 $23$ 次多项式精确，故对 $16$ 次二项风险乘二次先验的 $18$ 次多项式精确无误）以及题~\ref{ex:ch19-5} 的精细 Fano 方程二分反演，编写自包含验证程序如下：
 
 \begin{pythoncode}
 import numpy as np

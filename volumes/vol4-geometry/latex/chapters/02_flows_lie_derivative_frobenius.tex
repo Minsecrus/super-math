@@ -22,7 +22,7 @@
 \begin{enumerate}
   \item 光滑曲线 $\gamma: I\to M$（$I\subseteq\R$ 为开区间）称为 $X$ 的\term{积分曲线}（integral curve），若对所有 $t\in I$，
   \[
-    \dot{\gamma}(t) := \dd\gamma_t\!\left(\left.\frac{\dd}{\dd s}\right|_{s=t}\right) = X_{\gamma(t)}.
+    \dot{\gamma}(t) \coloneqq \dd\gamma_t\!\left(\left.\frac{\dd}{\dd s}\right|_{s=t}\right) = X_{\gamma(t)}.
   \]
   \item 设 $\mathcal{D}\subseteq\R\times M$ 为包含 $\{0\}\times M$ 的开集，且对每点 $p\in M$，切片 $I_p=\{t\in\R: (t,p)\in\mathcal{D}\}$ 均为含 $0$ 的开区间。光滑映射 $\Phi:\mathcal{D}\to M$（记 $\Phi_t(p)=\Phi(t,p)$）称为 $X$ 生成的\term{局部流}（local flow），若对每点 $p\in M$：
   \begin{itemize}
@@ -50,7 +50,7 @@
 
 (2) 设 $\supp X = K$ 紧致（当 $M$ 紧时 $K=M$）。在 $M\setminus K$ 上 $X\equiv 0$，积分曲线恒定，全局存在。对每点 $p\in K$，存在开邻域 $U_p$ 与 $\varepsilon_p>0$ 使 $(-\varepsilon_p,\varepsilon_p)\times U_p\subseteq\mathcal{D}$。由 $K$ 的紧致性取有限子覆盖 $U_{p_1},\dots,U_{p_r}$，令 $\varepsilon=\min(\varepsilon_{p_1},\dots,\varepsilon_{p_r})>0$。于是 $(-\varepsilon,\varepsilon)\times M\subseteq\mathcal{D}$。
 
-对任意 $t\in\R$，取正整数 $N$ 使 $|t|/N<\varepsilon$，定义 $\widetilde{\Phi}_t := (\Phi_{t/N})^N : M\to M$。容易验证当 $|s|/N, |t|/N, |s+t|/N<\varepsilon$ 时，由局部群律 $\Phi_{t/N}\circ\Phi_{s/N}=\Phi_{(t+s)/N}=\Phi_{s/N}\circ\Phi_{t/N}$，两映射可交换，故
+对任意 $t\in\R$，取正整数 $N$ 使 $|t|/N<\varepsilon$，定义 $\widetilde{\Phi}_t \coloneqq (\Phi_{t/N})^N : M\to M$。容易验证当 $|s|/N, |t|/N, |s+t|/N<\varepsilon$ 时，由局部群律 $\Phi_{t/N}\circ\Phi_{s/N}=\Phi_{(t+s)/N}=\Phi_{s/N}\circ\Phi_{t/N}$，两映射可交换，故
 \[
   \widetilde{\Phi}_t\circ\widetilde{\Phi}_s
   = (\Phi_{t/N})^N(\Phi_{s/N})^N
@@ -76,7 +76,7 @@
 \begin{definition}[Lie 括号]\label{def:ch2-lie-bracket}\idxtarget{idx:ch2-lie-bracket}
 对任意 $X,Y\in\XX(M)$，定义它们的 \term{Lie 括号} $[X,Y]\in\XX(M)$ 为作用于光滑函数的交换子：
 \[
-  [X,Y](f) := X\bigl(Y(f)\bigr) - Y\bigl(X(f)\bigr),
+  [X,Y](f) \coloneqq X\bigl(Y(f)\bigr) - Y\bigl(X(f)\bigr),
   \qquad \forall f\in C^\infty(M).
 \]
 \end{definition}
@@ -177,13 +177,13 @@
 \begin{definition}[Lie 导数]\label{def:ch2-lie-derivative}\idxtarget{idx:ch2-lie-derivative}
 设 $X\in\XX(M)$ 生成局部流 $\Phi_t$，$T\in\mathcal{T}^r_s(M)$ 为光滑张量场。定义 $T$ 沿 $X$ 的 \term{Lie 导数} $\LieL_X T\in\mathcal{T}^r_s(M)$ 为
 \[
-  (\LieL_X T)_p := \left.\frac{\dd}{\dd t}\right|_{t=0} (\Phi_t^* T)_p
+  (\LieL_X T)_p \coloneqq \left.\frac{\dd}{\dd t}\right|_{t=0} (\Phi_t^* T)_p
   = \lim_{t\to 0}\frac{(\Phi_t^* T)_p - T_p}{t},
   \qquad \forall p\in M.
 \]
 \end{definition}
 
-下面定理揭示 Lie 导数如何把几何的“流拉回求导”与代数的“Lie 括号及张量导子”完美统一。
+下面定理表明 Lie 导数将几何的“流拉回求导”与代数的“Lie 括号及张量导子”统一起来。
 
 \begin{theorem}[{Lie 导数的基本恒等式与 $\LieL_X Y={[X,Y]}$}]\label{thm:ch2-lie-derivative-props}
 设 $X,Y\in\XX(M)$，$f\in C^\infty(M)$，$\omega\in\Omega^1(M)$，$S,T$ 为任意光滑张量场。则：
@@ -213,7 +213,7 @@
   \bigl((\Phi_t^* Y)_p\bigr)(f)
   = Y_{\Phi_t(p)}(f\circ\Phi_{-t}).
 \]
-引入二元光滑函数 $F(s,t) := Y_{\Phi_s(p)}(f\circ\Phi_{-t})$（在 $(0,0)$ 的小邻域光滑），则上式恰为 $F(t,t)$。由二元链式法则：
+引入二元光滑函数 $F(s,t) \coloneqq Y_{\Phi_s(p)}(f\circ\Phi_{-t})$（在 $(0,0)$ 的小邻域光滑），则上式恰为 $F(t,t)$。由二元链式法则：
 \[
   (\LieL_X Y)_p(f) = \left.\frac{\dd}{\dd t}\right|_{t=0} F(t,t)
   = \frac{\partial F}{\partial s}(0,0) + \frac{\partial F}{\partial t}(0,0).
@@ -234,7 +234,7 @@
 (5) 任意张量场在局部可写成函数、向量场与 1-形式张量积的有限和，而 $\LieL_X$ 在 1-形式上的作用已被 \eqref{eq:ch2-lie-1form} 唯一确定，故唯一性成立。最后，$[\LieL_X,\LieL_Y]=\LieL_X\LieL_Y-\LieL_Y\LieL_X$ 仍是与缩并可交换的张量导子，它在函数上与 $\LieL_{[X,Y]}$ 相等，在向量场上由 Jacobi 恒等式有 $[X,[Y,Z]]-[Y,[X,Z]]=[[X,Y],Z]$ 亦相等，由唯一性即得 $[\LieL_X,\LieL_Y]=\LieL_{[X,Y]}$。
 \end{proof}
 
-有了 $\LieL_X Y=[X,Y]$，我们立即解决“两股流何时可交换”这一核心几何问题，并得到将对易向量场组同时拉直为坐标轴的强力引理。
+有了 $\LieL_X Y=[X,Y]$，我们立即解决“两股流何时可交换”这一核心几何问题，并得到将对易向量场组同时拉直为坐标轴的引理。
 
 \begin{theorem}[流的可交换性判据与同时拉直定理]\label{thm:ch2-commuting-flows}
 \begin{enumerate}
@@ -261,20 +261,20 @@
   \dot{\sigma}(s) = \dd\Phi_t^X\bigl(Y_{\Phi_s^Y(p)}\bigr)
   = \bigl((\Phi_t^X)_* Y\bigr)_{\sigma(s)} = Y_{\sigma(s)}.
 \]
-因此 $\sigma(s)$ 是 $Y$ 过 $\Phi_t^X(p)$ 的积分曲线！由积分曲线唯一性，$\Phi_t^X(\Phi_s^Y(p))=\Phi_s^Y(\Phi_t^X(p))$。完备情形只需把任意 $s,t$ 拆分为有限个充分小步长反复应用局部可交换性。
+因此 $\sigma(s)$ 是 $Y$ 过 $\Phi_t^X(p)$ 的积分曲线。由积分曲线唯一性，$\Phi_t^X(\Phi_s^Y(p))=\Phi_s^Y(\Phi_t^X(p))$。完备情形只需把任意 $s,t$ 拆分为有限个充分小步长反复应用局部可交换性。
 
 (2) 在 $p$ 处取初始图卡 $(W, (u^1,\dots,u^n))$ 使 $u(p)=0$，经线性变换坐标后不妨设 $X_a(p)=\partial_{u^a}|_p$（$a=1,\dots,k$）。在原点附近的小开集 $V\subseteq\R^n$ 上定义光滑映射
 \[
   \Psi(t^1,\dots,t^k, y^{k+1},\dots,y^n)
-  := \Phi_{t^1}^{X_1}\circ\cdots\circ\Phi_{t^k}^{X_k}(0,\dots,0,y^{k+1},\dots,y^n).
+  \coloneqq \Phi_{t^1}^{X_1}\circ\cdots\circ\Phi_{t^k}^{X_k}(0,\dots,0,y^{k+1},\dots,y^n).
 \]
-在原点处直接求偏导：$\dd\Psi_0(\partial_{t^a})=X_a(p)=\partial_{u^a}|_p$（$1\le a\le k$），$\dd\Psi_0(\partial_{y^\alpha})=\partial_{u^\alpha}|_p$（$k+1\le\alpha\le n$），故 $\dd\Psi_0$ 为单位阵（可逆）。由逆函数定理，$\Psi$ 在更小开邻域上是微分同胚，其逆给出新图卡 $(t^1,\dots,t^k,y^{k+1},\dots,y^n)$。最关键的一步：因 $[X_a,X_b]=0$，由 (1) 各流两两可交换！对任意 $a\in\{1,\dots,k\}$，可将 $\Phi_{t^a}^{X_a}$ 移至复合最外层：
+在原点处直接求偏导：$\dd\Psi_0(\partial_{t^a})=X_a(p)=\partial_{u^a}|_p$（$1\le a\le k$），$\dd\Psi_0(\partial_{y^\alpha})=\partial_{u^\alpha}|_p$（$k+1\le\alpha\le n$），故 $\dd\Psi_0$ 为单位阵（可逆）。由逆函数定理，$\Psi$ 在更小开邻域上是微分同胚，其逆给出新图卡 $(t^1,\dots,t^k,y^{k+1},\dots,y^n)$。最关键的一步：因 $[X_a,X_b]=0$，由 (1) 各流两两可交换。对任意 $a\in\{1,\dots,k\}$，可将 $\Phi_{t^a}^{X_a}$ 移至复合最外层：
 \[
   \Psi(t,y) = \Phi_{t^a}^{X_a}\!\left(
     \Phi_{t^1}^{X_1}\circ\cdots\circ\widehat{\Phi_{t^a}^{X_a}}\circ\cdots
     \circ\Phi_{t^k}^{X_k}(0,y)\right),
 \]
-对 $t^a$ 求偏导即得 $\dd\Psi(\partial_{t^a}) = X_a\circ\Psi$，即在新坐标下 $X_a = \partial_{t^a}$ 处处成立！
+对 $t^a$ 求偏导即得 $\dd\Psi(\partial_{t^a}) = X_a\circ\Psi$，即在新坐标下 $X_a = \partial_{t^a}$ 处处成立。
 \end{proof}
 
 自然地，若我们不仅给定单个或一组向量场，而是在流形每点只指定一个 $k$ 维容许速度子空间，便引出分布的概念。
@@ -290,7 +290,7 @@
 \end{enumerate}
 \end{definition}
 
-由命题~\ref{prop:ch2-lie-bracket} 中的修正律 $[fX,gY]=fg[X,Y]+f(Xg)Y-g(Yf)X$ 易见：检验分布 $\mathcal{D}$ 对合只需在局部标架 $\{X_1,\dots,X_k\}$ 上验证 $[X_a,X_b]\in\Gamma(U,\mathcal{D})$（$1\le a<b\le k$）即可！特别地，任何 1 维光滑分布自动对合（因 $[X,X]=0$），它总能局部积分为积分曲线族（即定理~\ref{thm:ch2-commuting-flows} 中 $k=1$ 的流盒定理）。但当 $k\ge 2$ 时，对合性成为真正的非线性障碍。
+由命题~\ref{prop:ch2-lie-bracket} 中的修正律 $[fX,gY]=fg[X,Y]+f(Xg)Y-g(Yf)X$ 易见：检验分布 $\mathcal{D}$ 对合只需在局部标架 $\{X_1,\dots,X_k\}$ 上验证 $[X_a,X_b]\in\Gamma(U,\mathcal{D})$（$1\le a<b\le k$）即可。特别地，任何 1 维光滑分布自动对合（因 $[X,X]=0$），它总能局部积分为积分曲线族（即定理~\ref{thm:ch2-commuting-flows} 中 $k=1$ 的流盒定理）。但当 $k\ge 2$ 时，对合性成为真正的非线性障碍。
 
 % ----------------------------------------------------------------------------
 \section{Frobenius 可积性定理与非完整约束}\label{sec:ch2-frobenius}
@@ -325,7 +325,7 @@
 \]
 因 $Y_1(p),\dots,Y_k(p)$ 线性无关，系数矩阵在 $p$ 处秩为 $k$；适当重排坐标索引后可设 $k\times k$ 方阵 $P(p)=(P_a^b(p))_{1\le a,b\le k}$ 可逆。由连续性，在更小开邻域 $V\ni p$ 上 $P(u)$ 处处可逆，记其光滑逆矩阵为 $A(u)=P(u)^{-1}=(A_c^a(u))$。
 
-构造新的光滑局部基向量场 $X_c := \sum_{a=1}^k A_c^a(u) Y_a$（$c=1,\dots,k$）。因 $A(u)P(u)=I_k$，展开即得典范化形式
+构造新的光滑局部基向量场 $X_c \coloneqq \sum_{a=1}^k A_c^a(u) Y_a$（$c=1,\dots,k$）。因 $A(u)P(u)=I_k$，展开即得典范化形式
 \begin{equation}\label{eq:ch2-frob-basis}
   X_c = \frac{\partial}{\partial u^c}
       + \sum_{\alpha=k+1}^n B_c^\alpha(u)\frac{\partial}{\partial u^\alpha},
@@ -346,12 +346,12 @@
 \]
 比较等式两端 $\partial_{u^1},\dots,\partial_{u^k}$ 的系数，立得 $\lambda_{ab}^c\equiv 0$（$\forall c=1,\dots,k$），从而
 \[
-  [X_a, X_b] \equiv 0, \qquad \forall\, 1\le a,b\le k!
+  [X_a, X_b] \equiv 0, \qquad \forall\, 1\le a,b\le k.
 \]
 最后直接调用定理~\ref{thm:ch2-commuting-flows}(2)（同时拉直引理）：在 $p$ 附近存在图卡 $(U,(t^1,\dots,t^n))$ 使 $X_a=\partial_{t^a}$（$a=1,\dots,k$），因而 $\mathcal{D}|_U=\mathrm{span}\{\partial_{t^1},\dots,\partial_{t^k}\}$。这证明 $\mathcal{D}$ 完全可积。
 \end{proof}
 
-在实际几何与偏微分方程中，分布常由若干 1-形式约束方程 $\omega^1=0,\dots,\omega^{n-k}=0$ 隐式给出（称为 \term{Pfaff 方程组}）。此时 Frobenius 条件拥有极为优雅的对偶微分理想表述。为完整起见，此处沿用全卷统一的外微分公式（第~3 章将系统展开）：对 1-形式 $\omega\in\Omega^1(M)$，其外微分 $\dd\omega$ 作为交错双线性型定义为
+在实际几何与偏微分方程中，分布常由若干 1-形式约束方程 $\omega^1=0,\dots,\omega^{n-k}=0$ 隐式给出（称为 \term{Pfaff 方程组}）。此时 Frobenius 条件具有简洁的对偶微分理想表述。为完整起见，此处沿用全卷统一的外微分公式（第~3 章将系统展开）：对 1-形式 $\omega\in\Omega^1(M)$，其外微分 $\dd\omega$ 作为交错双线性型定义为
 \begin{equation}\label{eq:ch2-d-1form}
   (\dd\omega)(X,Y) = X\bigl(\omega(Y)\bigr) - Y\bigl(\omega(X)\bigr) - \omega([X,Y]).
 \end{equation}
@@ -388,12 +388,12 @@ $(1)\Rightarrow(2)$：缩小开集 $U$，将 $\omega^1,\dots,\omega^{n-k}$ 补�
 \]
 将两端作用于 $(X_a,X_b)$（$1\le a<b\le k$）：因 $\omega^\beta(X_a)=0$ 且 $\eta^c(X_a)=\delta^c_a$，前两项全为零，第三项恰给出 $h^\alpha_{ab}$。而由 \eqref{eq:ch2-d-1form} 与 $\mathcal{D}$ 对合，有
 \[
-  h^\alpha_{ab} = (\dd\omega^\alpha)(X_a,X_b) = -\omega^\alpha([X_a,X_b]) = 0!
+  h^\alpha_{ab} = (\dd\omega^\alpha)(X_a,X_b) = -\omega^\alpha([X_a,X_b]) = 0.
 \]
 故第三项消失，剩余两项均可提出右因子 $\omega^\beta$，即 $\dd\omega^\alpha=\sum_\beta\theta^\alpha_\beta\wedge\omega^\beta$。余维数 $1$ 情形见习题 2.3。
 \end{proof}
 
-当 Frobenius 条件彻底失效时，分布呈现出完全不同的几何风貌——非完整几何与接触几何。
+当 Frobenius 条件失效时，分布呈现出不同的几何结构——非完整几何与接触几何。
 
 \begin{example}[接触分布、海森堡群与非完整运动]\label{ex:ch2-contact-heisenberg}\idxtarget{idx:ch2-contact-distribution}
 在 $\R^3$（坐标 $(x,y,z)$）上考虑 1-形式 $\alpha = \dd z - x\,\dd y$（与之等价地亦可取 $\dd z - y\,\dd x$）。二维平面分布 $\mathcal{D}=\ker\alpha$ 处处由光滑基
@@ -414,7 +414,7 @@ $(1)\Rightarrow(2)$：缩小开集 $U$，将 $\omega^1,\dots,\omega^{n-k}$ 补�
   \]
   处处非零，称为\term{标准接触分布}（contact distribution）。
 \end{enumerate}
-由定理~\ref{thm:ch2-frobenius-vf} 与~\ref{thm:ch2-frobenius-ideal}，$\mathcal{D}$ 在 $\R^3$ 上不存在任何哪怕极小的二维积分子流形！有趣的是，若在 $\R^3$ 上赋予三维\term{海森堡群}（Heisenberg group）乘法 $(x_1,y_1,z_1)\cdot(x_2,y_2,z_2)=(x_1+x_2, y_1+y_2, z_1+z_2+x_1 y_2)$，则 $X,Y$ 及 $[X,Y]=\partial_z$ 恰为左不变向量场。即便质点只能沿容许平面 $\mathcal{D}$ 移动，绕一个边长 $\varepsilon$ 的闭合方形控制循环 $\Phi_Y^{-\varepsilon}\circ\Phi_X^{-\varepsilon}\circ\Phi_Y^{\varepsilon}\circ\Phi_X^{\varepsilon}(0)$ 后，$(x,y)$ 回到原点，却在“禁行方向” $z$ 上产生精确净位移 $\Delta z = \varepsilon^2$！这正是汽车平行泊车等非完整系统能够横向移位的微分几何奥秘。
+由定理~\ref{thm:ch2-frobenius-vf} 与~\ref{thm:ch2-frobenius-ideal}，$\mathcal{D}$ 在 $\R^3$ 上不存在任何局部二维积分子流形。进一步地，若在 $\R^3$ 上赋予三维\term{海森堡群}（Heisenberg group）乘法 $(x_1,y_1,z_1)\cdot(x_2,y_2,z_2)=(x_1+x_2, y_1+y_2, z_1+z_2+x_1 y_2)$，则 $X,Y$ 及 $[X,Y]=\partial_z$ 恰为左不变向量场。即便质点只能沿容许平面 $\mathcal{D}$ 移动，绕一个边长 $\varepsilon$ 的闭合方形控制循环 $\Phi_Y^{-\varepsilon}\circ\Phi_X^{-\varepsilon}\circ\Phi_Y^{\varepsilon}\circ\Phi_X^{\varepsilon}(0)$ 后，$(x,y)$ 回到原点，却在“禁行方向” $z$ 上产生精确净位移 $\Delta z = \varepsilon^2$。这正是汽车平行泊车等非完整系统能够横向移位的微分几何机制。
 \end{example}
 
 \begin{masterbox}[微分几何中的可积性门槛：对合、曲率与规范场]
@@ -422,7 +422,7 @@ Frobenius 定理是微分几何中遇到的第一个“局部可积性障碍”�
 \begin{itemize}
   \item \textbf{本章（流形与分布）}：两股流不对易 $\iff [X,Y]\neq 0$；闭合回路产生 $O(\varepsilon^2)$ 阶漂移 $\varepsilon^2[X,Y]$；若漂移逸出分布 $\mathcal{D}$，便阻碍局部积分子流形（叶状坐标）的存在。
   \item \textbf{第~4 章（黎曼几何）}：协变导数沿不同坐标方向不对易产生黎曼曲率张量 $R(X,Y)=\nabla_X\nabla_Y-\nabla_Y\nabla_X-\nabla_{[X,Y]}$，它是度量能否局部等距拉平为欧氏度量的精确障碍。
-  \item \textbf{第~15 章（主丛与规范理论）}：主丛上的联络 $A$ 恰是指定一族 $G$-等变水平分布 $\mathcal{H}\subset TP$；该水平分布违背 Frobenius 对合条件的障碍量，正是杨--米尔斯规范场强（曲率 2-形式）$F_A=\dd A+\tfrac12[A\wedge A]$！
+  \item \textbf{第~15 章（主丛与规范理论）}：主丛上的联络 $A$ 恰是指定一族 $G$-等变水平分布 $\mathcal{H}\subset TP$；该水平分布违背 Frobenius 对合条件的障碍量，正是 Yang--Mills 规范场强（曲率 2-形式）$F_A=\dd A+\tfrac12[A\wedge A]$。
 \end{itemize}
 可见，从平行泊车的侧移到电磁与规范场的曲率，背后共享着同一套数学机制：无穷小环路上的交换子。
 \end{masterbox}
@@ -439,7 +439,7 @@ Frobenius 定理是微分几何中遇到的第一个“局部可积性障碍”�
 检验终点漂移是否精确满足 Baker--Campbell--Hausdorff 二阶展开 $c(\varepsilon)=p+\varepsilon^2[X,Y]_p + O(\varepsilon^3)$（见习题 2.5）。
 
 \begin{codemirror}[非完整分布的 Lie 括号计算与闭合控制环路 RK4 积分]
-对独轮车系统，解析计算可得 $[X_1,X_2]=\sin\theta\,\partial_x-\cos\theta\,\partial_y$，在初始姿态 $\theta=0$ 处恰为 $-\partial_y$（纯侧移方向！）。理论精确解给出四段控制后终点为 $(\varepsilon(1-\cos\varepsilon), -\varepsilon\sin\varepsilon, 0)$，从而 $\Delta y/\varepsilon^2 = -\sin\varepsilon/\varepsilon \to -1$。下方代码同时校验海森堡群与独轮车模型的数值括号与 RK4 漂移精度。
+对独轮车系统，解析计算可得 $[X_1,X_2]=\sin\theta\,\partial_x-\cos\theta\,\partial_y$，在初始姿态 $\theta=0$ 处恰为 $-\partial_y$（纯侧移方向）。理论精确解给出四段控制后终点为 $(\varepsilon(1-\cos\varepsilon), -\varepsilon\sin\varepsilon, 0)$，从而 $\Delta y/\varepsilon^2 = -\sin\varepsilon/\varepsilon \to -1$。下方代码同时校验海森堡群与独轮车模型的数值括号与 RK4 漂移精度。
 \end{codemirror}
 
 \begin{pythoncode}
@@ -518,7 +518,7 @@ $0.05$ & $1.00000000$ & $+0.000062$ & $-0.999583$ & $1.30\times 10^{-18}$ \\
 \end{tabularx}
 \end{table}
 
-\textbf{结果解读}：数值 Lie 括号在原点精准输出海森堡方向 $(0,0,1)$ 与独轮车侧移方向 $(0,-1,0)$。在海森堡分布中，高阶括号 $[X,[X,Y]]=[Y,[X,Y]]=0$，故 $\Delta z/\varepsilon^2\equiv 1$ 精确至机器精度（$\Delta x,\Delta y\sim 10^{-17}$）；在独轮车系统中，当步长减半时 $\Delta x=\varepsilon(1-\cos\varepsilon)\approx\tfrac12\varepsilon^3$ 按立方律衰减（每次缩为约 $1/8$），而纯侧移比值 $\Delta y/\varepsilon^2=-\sin\varepsilon/\varepsilon$ 以 $O(\varepsilon^2)$ 收敛至 $-1$，与 $[X_1,X_2]_0=-\partial_y$ 丝毫不差。
+\textbf{结果解读}：数值 Lie 括号在原点精准输出海森堡方向 $(0,0,1)$ 与独轮车侧移方向 $(0,-1,0)$。在海森堡分布中，高阶括号 $[X,[X,Y]]=[Y,[X,Y]]=0$，故 $\Delta z/\varepsilon^2\equiv 1$ 精确至机器精度（$\Delta x,\Delta y\sim 10^{-17}$）；在独轮车系统中，当步长减半时 $\Delta x=\varepsilon(1-\cos\varepsilon)\approx\tfrac12\varepsilon^3$ 按立方律衰减（每次缩为约 $1/8$），而纯侧移比值 $\Delta y/\varepsilon^2=-\sin\varepsilon/\varepsilon$ 以 $O(\varepsilon^2)$ 收敛至 $-1$，与 $[X_1,X_2]_0=-\partial_y$ 完全吻合。
 
 % ----------------------------------------------------------------------------
 \begin{exercises}

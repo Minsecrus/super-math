@@ -1,7 +1,7 @@
 # 第 6 章 经典不等式引擎、$L^p$ 空间与算子插值
 
 > [!TIP] 分析估计的两条基本思想：标度分析与算子插值
-> 翻开调和分析或偏微分方程专著，最常见的基础工具往往是各类积分不等式——Hölder、Minkowski、Young 卷积、Sobolev 嵌入与 Strichartz 估计。初学者常误以为这些指数条件 $\frac{1}{p}+\frac{1}{q}=1$、$\frac{1}{p}+\frac{1}{q}=1+\frac{1}{r}$ 是偶然拼凑出的公式。事实上，它们大多由**标度对称性（scaling symmetry）**唯一决定。
+> 翻开调和分析或偏微分方程专著，最常见的基础工具往往是各类积分不等式——Hölder、Minkowski、Young 卷积、Sobolev 嵌入与 Strichartz 估计。初学者常误以为这些指数条件 $\frac{1}{p}+\frac{1}{q}=1$、$\frac{1}{p}+\frac{1}{q}=1+\frac{1}{r}$ 是偶然拼凑出的公式。事实上，它们大多由**标度对称性**（scaling symmetry）唯一决定。
 >
 >   把空间作伸缩 $x \mapsto \lambda x$、把函数振幅作数乘 $f \mapsto c f$：任何与尺度 $\lambda$ 无关的全局不等式，其左右两端的伸缩幂次必须精确抵消，从而像物理学的量纲分析一样**唯一确定临界指数**。而在指数确定之后，如何避免对所有中间指标 $p$ 逐一证明？答案便是**算子插值**：只要在两个端点（如 $L^1$ 与 $L^\infty$，或弱 $L^1$ 与 $L^2$）建立算子估计，Riesz–Thorin 复插值与 Marcinkiewicz 实插值便能自动推得中间全部 $L^p$ 指标上的有界性。
 
@@ -183,7 +183,7 @@ $$
 正是下面这条定理彻底弥补了 Riemann 积分空间不完备的历史缺口。
 
 > [!IMPORTANT] 定理 6.5（Riesz–Fischer 完备性定理）
-> 对任意测度空间 $(X, \mathcal{F}, \mu)$ 与任意 $1 \le p \le \infty$，$L^p(X, \mu)$ 是**完备赋范空间（Banach 空间）**。而且若 $f_n \to f$ 于 $L^p$ 中收敛，必存在子列 $f_{n_k} \to f$ $\mu$-a.e.。
+> 对任意测度空间 $(X, \mathcal{F}, \mu)$ 与任意 $1 \le p \le \infty$，$L^p(X, \mu)$ 是**完备赋范空间**（Banach 空间）。而且若 $f_n \to f$ 于 $L^p$ 中收敛，必存在子列 $f_{n_k} \to f$ $\mu$-a.e.。
 
 **证明.** **情形一：$1 \le p < \infty$**。设 $\{f_n\}$ 为 $L^p(\mu)$ 中的 Cauchy 序列。逐项抽取递增下标 $n_1 < n_2 < \cdots$ 使
   
@@ -262,7 +262,7 @@ $$
 
 ## 6.3 算子插值引擎：Riesz–Thorin 复插值与 Marcinkiewicz 实插值
 
-算子插值理论是现代调和分析与 PDE 估计的核心工具，主要包含两类互补的方法：依赖复分析最大模原理的**复插值（Riesz–Thorin）**与依赖水平集实截断的**实插值（Marcinkiewicz）**。
+算子插值理论是现代调和分析与 PDE 估计的核心工具，主要包含两类互补的方法：依赖复分析最大模原理的**复插值**（Riesz–Thorin）与依赖水平集实截断的**实插值**（Marcinkiewicz）。
 
 ### 6.3.1 Hadamard 三线引理与 Riesz–Thorin 复插值定理
 
@@ -354,7 +354,7 @@ $$
 \Bigl|\int_Y (Tf)\,g\,\mathrm{d}\nu\Bigr| = |F(\theta)| \le M_0^{1-\theta} M_1^\theta. \qedhere
 $$ $\blacksquare$
 
-Riesz–Thorin 定理的直观几何图像是**算子型图（type diagram）的凸性**：将 $(\frac{1}{p}, \frac{1}{q}) \in [0,1]^2$ 绘在单位正方形中，则 $\ln \|T\|_{L^p \to L^q}$ 是 $(\frac{1}{p}, \frac{1}{q})$ 上的凸函数。其直接应用包括：(1) 第 9 章的 **Hausdorff–Young 不等式** $\|\widehat{f}\|_{p'} \le \|f\|_p$（$1 \le p \le 2$），仅需在 $\|\widehat{f}\|_\infty \le \|f\|_1$ 与 Plancherel 等距 $\|\widehat{f}\|_2 = \|f\|_2$ 之间直接插值；(2) 若算子本身随复参数 $z$ 解析变化，上述证明可推广为 **Stein 解析插值定理**。
+Riesz–Thorin 定理的直观几何图像是**算子型图**（type diagram）的凸性：将 $(\frac{1}{p}, \frac{1}{q}) \in [0,1]^2$ 绘在单位正方形中，则 $\ln \|T\|_{L^p \to L^q}$ 是 $(\frac{1}{p}, \frac{1}{q})$ 上的凸函数。其直接应用包括：(1) 第 9 章的 **Hausdorff–Young 不等式** $\|\widehat{f}\|_{p'} \le \|f\|_p$（$1 \le p \le 2$），仅需在 $\|\widehat{f}\|_\infty \le \|f\|_1$ 与 Plancherel 等距 $\|\widehat{f}\|_2 = \|f\|_2$ 之间直接插值；(2) 若算子本身随复参数 $z$ 解析变化，上述证明可推广为 **Stein 解析插值定理**。
 
 ### 6.3.2 Marcinkiewicz 实插值定理：由弱型端点升级为强型
 

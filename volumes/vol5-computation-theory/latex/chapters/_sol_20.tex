@@ -6,7 +6,7 @@
 \begin{solution}[\ref{ex:ch20-1}]
 注意到 $B' = B U$，其中 $U = \begin{pmatrix}1 & 3\\ 0 & 1\end{pmatrix}\in\mathrm{GL}_2(\Z)$ 满足 $\det U = 1$（整矩阵且逆矩阵 $U^{-1}=\begin{pmatrix}1 & -3\\ 0 & 1\end{pmatrix}$ 亦为整矩阵）。故 $B'\Z^2 = B U\Z^2 = B\Z^2$，二者生成同一格 $\Lambda = 2\Z\times 3\Z$。其基本体积为 $\det(\Lambda) = |\det B| = 6$。对任意非零格点 $(2m, 3n)\neq (0,0)$：若 $m\neq 0$ 则长度至少 $2$；若 $m=0$ 则 $n\neq 0$，长度至少 $3$。向量 $(2,0)$ 达到 $2$，故 $\lambda_1(\Lambda)=2$。
 
-一般满秩整格 $\Lambda\subseteq\Z^n$ 最短非零向量的存在性：因 $\Lambda$ 满秩非平凡，任取一个非零格向量 $w\in\Lambda\setminus\{0\}$，记 $R := \|w\|_2 > 0$。考察闭球 $\overline{B}_2(0, R)$ 与 $\Lambda\setminus\{0\}$ 之交集 $F := (\Lambda\setminus\{0\})\cap \overline{B}_2(0, R)$。由于 $w\in F$，$F$ 非空；又 $\Lambda\subseteq\Z^n$ 且 $\overline{B}_2(0, R)\subseteq [-R, R]^n$ 中每维至多含 $2\lfloor R\rfloor+1$ 个整数，故 $F$ 必为有限非空集合（对一般实格 $\mathcal{L}(B)$，因 $B^{-1}$ 连续，闭球在 $B^{-1}$ 下的像有界，同样仅含有限个整系数向量）。有限非空实数集 $\{\|v\|_2 : v\in F\}$ 必然达到最小值，故最短非零格向量一定存在。
+一般满秩整格 $\Lambda\subseteq\Z^n$ 最短非零向量的存在性：因 $\Lambda$ 满秩非平凡，任取一个非零格向量 $w\in\Lambda\setminus\{0\}$，记 $R \coloneqq \|w\|_2 > 0$。考察闭球 $\overline{B}_2(0, R)$ 与 $\Lambda\setminus\{0\}$ 之交集 $F \coloneqq (\Lambda\setminus\{0\})\cap \overline{B}_2(0, R)$。由于 $w\in F$，$F$ 非空；又 $\Lambda\subseteq\Z^n$ 且 $\overline{B}_2(0, R)\subseteq [-R, R]^n$ 中每维至多含 $2\lfloor R\rfloor+1$ 个整数，故 $F$ 必为有限非空集合（对一般实格 $\mathcal{L}(B)$，因 $B^{-1}$ 连续，闭球在 $B^{-1}$ 下的像有界，同样仅含有限个整系数向量）。有限非空实数集 $\{\|v\|_2 : v\in F\}$ 必然达到最小值，故最短非零格向量一定存在。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch20-2}]
@@ -46,7 +46,7 @@
 \]
 且在整数格 $\Lambda=\Lambda^*=\Z^n$ 上 $\lambda_1=\lambda_n=1$ 精确取等。
 
-反例：取二维对角格 $\Lambda_M := \mathrm{diag}(M, M^{-1})\Z^2$（$M>1$），则其对偶格为 $\Lambda_M^* = \mathrm{diag}(M^{-1}, M)\Z^2$。二者最短非零向量分别为 $(0, M^{-1})$ 与 $(M^{-1}, 0)$（恰好正交，内积为零！），从而 $\lambda_1(\Lambda_M)\cdot\lambda_1(\Lambda_M^*) = M^{-2}\to 0$（$M\to\infty$）。这说明乘积中必须出现 $\lambda_n(\Lambda^*)$ 才能保证存在与最短向量非正交的对偶向量。
+反例：取二维对角格 $\Lambda_M \coloneqq \mathrm{diag}(M, M^{-1})\Z^2$（$M>1$），则其对偶格为 $\Lambda_M^* = \mathrm{diag}(M^{-1}, M)\Z^2$。二者最短非零向量分别为 $(0, M^{-1})$ 与 $(M^{-1}, 0)$（恰好正交，内积为零），从而 $\lambda_1(\Lambda_M)\cdot\lambda_1(\Lambda_M^*) = M^{-2}\to 0$（$M\to\infty$）。这说明乘积中必须出现 $\lambda_n(\Lambda^*)$ 才能保证存在与最短向量非正交的对偶向量。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch20-5}]
@@ -69,7 +69,7 @@
   = 2^{n(n-1)/4}\det(\Lambda).
 \]
 
-\textbf{(3)} 固定 $1\le j\le n$，取 $j$ 个线性无关的格向量 $v_1,\dots,v_j\in\Lambda$ 满足 $\max_{1\le r\le j}\|v_r\|_2 = \lambda_j(\Lambda)$。将每个 $v_r$ 写作基的整线性组合，记其最大非零系数下标为 $k_r\in\{1,\dots,n\}$。因 $v_1,\dots,v_j$ 线性无关，它们不可能全部落在维数小于 $j$ 的子空间 $\operatorname{span}(b_1,\dots,b_{j-1})$ 中，故必存在某个 $r_0$ 使 $k := k_{r_0}\ge j$。由命题~\ref{prop:ch20-gs}(2) 的正交投影论证，$\|v_{r_0}\|_2 \ge \|b_k^*\|_2$。联立 (1) 与 $k\ge j$ 时的衰减关系 $\|b_j^*\|_2^2 \le 2^{k-j}\|b_k^*\|_2^2$：
+\textbf{(3)} 固定 $1\le j\le n$，取 $j$ 个线性无关的格向量 $v_1,\dots,v_j\in\Lambda$ 满足 $\max_{1\le r\le j}\|v_r\|_2 = \lambda_j(\Lambda)$。将每个 $v_r$ 写作基的整线性组合，记其最大非零系数下标为 $k_r\in\{1,\dots,n\}$。因 $v_1,\dots,v_j$ 线性无关，它们不可能全部落在维数小于 $j$ 的子空间 $\operatorname{span}(b_1,\dots,b_{j-1})$ 中，故必存在某个 $r_0$ 使 $k \coloneqq k_{r_0}\ge j$。由命题~\ref{prop:ch20-gs}(2) 的正交投影论证，$\|v_{r_0}\|_2 \ge \|b_k^*\|_2$。联立 (1) 与 $k\ge j$ 时的衰减关系 $\|b_j^*\|_2^2 \le 2^{k-j}\|b_k^*\|_2^2$：
 \[
   \|b_j\|_2^2 \le 2^{j-1}\|b_j^*\|_2^2
   \le 2^{j-1}\cdot 2^{k-j}\|b_k^*\|_2^2
@@ -163,5 +163,5 @@ Raw basis norms: [304.5, 30.1, 3.0]
 LLL basis norms: [3.0, 3.0, 3.0]
 Babai recovery: raw=4/100, LLL=100/100
 \end{verbatim}
-原始下三角倾斜基首列范数高达 $304.5$，迫使后两阶 Gram--Schmidt 正交残量剧烈萎缩，令 Babai 逐步舍入区域严重扁平化、精确恢复率跌至仅 $4/100$；经 LLL 约简后基向量全部回归正交短基（范数 $[3.0, 3.0, 3.0]$），对落在 $[-0.8, 0.8]^3\subset (-1.5, 1.5)^3$ 内的全部 $100$ 组随机扰动实现 $100/100$ 完美复原。
+原始下三角倾斜基首列范数达 $304.5$，使后两阶 Gram--Schmidt 正交残量大幅缩小，导致 Babai 逐步舍入区域高度扁平、精确恢复率仅为 $4/100$；经 LLL 约简后基向量变为正交短基（范数 $[3.0, 3.0, 3.0]$），对落在 $[-0.8, 0.8]^3\subset (-1.5, 1.5)^3$ 内的全部 $100$ 组随机扰动均实现 $100/100$ 精确复原。
 \end{solution}

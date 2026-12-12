@@ -74,7 +74,7 @@
 下考察整个 $B_n$ 中 $|\mathcal{F}|=\binom{n}{\lfloor n/2\rfloor}$ 的等号成立条件。由 \eqref{eq:ch1-lym} 须满足两重等号：其一，凡 $f_j>0$ 的层必使 $\binom{n}{j}=\binom{n}{\lfloor n/2\rfloor}$；其二，$\sum_j f_j/\binom{n}{j}=1$，即\emph{每一条}极大链 $\mathcal{C}_\pi$ 都必须恰好命中 $\mathcal{F}$ 一次。
 \begin{itemize}
   \item 当 $n=2m$ 为偶数时，仅有一层 $j=m$ 达到最大二项式系数，故 $\mathcal{F}\subseteq\binom{[n]}{m}$ 且 $|\mathcal{F}|=\binom{n}{m}$，最大反链唯一，必为 $\binom{[n]}{m}$。
-  \item 当 $n=2m+1$ 为奇数时，两层 $j=m$ 与 $j=m+1$ 同达最大值。设 $\mathcal{F}\subseteq\binom{[n]}{m}\cup\binom{[n]}{m+1}$ 且命中每条极大链。记 $\mathcal{A}=\mathcal{F}\cap\binom{[n]}{m}$。对任意 $S\in\mathcal{A}$ 与 $x\notin S$，因为每条极大链都必命中 $\mathcal{F}$ 且反链禁止 $S\subsetneq S\cup\{x\}$ 同时入列，故 $S\cup\{x\}\notin\mathcal{F}$。进而对任意 $y\in S$，包含 $S':=(S\cup\{x\})\setminus\{y\}$ 与 $S\cup\{x\}$ 的极大链不能命中 $S\cup\{x\}$，故必命中 $S'$，从而 $S'\in\mathcal{A}$。因任意两个 $m$-元子集均可通过有限次单元素替换相连，故若 $\mathcal{A}\neq\emptyset$，则必有 $\mathcal{A}=\binom{[n]}{m}$；否则 $\mathcal{F}=\binom{[n]}{m+1}$。因此 $n$ 为奇数时恰好存在上述两个最大反链。
+  \item 当 $n=2m+1$ 为奇数时，两层 $j=m$ 与 $j=m+1$ 同达最大值。设 $\mathcal{F}\subseteq\binom{[n]}{m}\cup\binom{[n]}{m+1}$ 且命中每条极大链。记 $\mathcal{A}=\mathcal{F}\cap\binom{[n]}{m}$。对任意 $S\in\mathcal{A}$ 与 $x\notin S$，因为每条极大链都必命中 $\mathcal{F}$ 且反链禁止 $S\subsetneq S\cup\{x\}$ 同时入列，故 $S\cup\{x\}\notin\mathcal{F}$。进而对任意 $y\in S$，包含 $S'\coloneqq(S\cup\{x\})\setminus\{y\}$ 与 $S\cup\{x\}$ 的极大链不能命中 $S\cup\{x\}$，故必命中 $S'$，从而 $S'\in\mathcal{A}$。因任意两个 $m$-元子集均可通过有限次单元素替换相连，故若 $\mathcal{A}\neq\emptyset$，则必有 $\mathcal{A}=\binom{[n]}{m}$；否则 $\mathcal{F}=\binom{[n]}{m+1}$。因此 $n$ 为奇数时恰好存在上述两个最大反链。
 \end{itemize}
 \end{solution}
 
@@ -86,11 +86,11 @@
   \frac{1}{2}\!\left(\frac{q^p - q}{p} - \bigl(q^{(p+1)/2}-q\bigr)\right) + \bigl(q^{(p+1)/2}-q\bigr)
   = \frac{q^p - q}{2p} + \frac{q^{(p+1)/2} - q}{2}.
 \]
-以 $p=5, q=2$ 检验：共有 $(2^5-2)/5 = 6$ 条非单色旋转轨道；而 $q^{(p+1)/2}-q = 2^3-2 = 6$！也就是说全部 $6$ 条非单色 $5$-珠二色颈链均自带反射对称轴（$1$ 黑与 $4$ 黑各 $1$ 条；$2$ 黑按短弧距 $1$ 或 $2$ 分 $2$ 条；$3$ 黑同理 $2$ 条，反射保持短弧距），故翻转下\emph{一条也没有合并}，仍为 $6$ 条非单色轨道（连同 $2$ 条单色共 $8$ 类，与正文程序输出 $C_5=D_5=8$ 严格吻合）。
+以 $p=5, q=2$ 检验：共有 $(2^5-2)/5 = 6$ 条非单色旋转轨道；而 $q^{(p+1)/2}-q = 2^3-2 = 6$。也就是说全部 $6$ 条非单色 $5$-珠二色颈链均自带反射对称轴（$1$ 黑与 $4$ 黑各 $1$ 条；$2$ 黑按短弧距 $1$ 或 $2$ 分 $2$ 条；$3$ 黑同理 $2$ 条，反射保持短弧距），故翻转下\emph{一条也没有合并}，仍为 $6$ 条非单色轨道（连同 $2$ 条单色共 $8$ 类，与正文程序输出 $C_5=D_5=8$ 严格吻合）。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch1-6}]
-记 $F=\exp(B)$（$B(0)=0$），则 $\log F - B = 0$。将 $\Phi(F):=\log F - B$ 对 $F$ 作形式牛顿迭代（导数为 $1/F$）：
+记 $F=\exp(B)$（$B(0)=0$），则 $\log F - B = 0$。将 $\Phi(F)\coloneqq\log F - B$ 对 $F$ 作形式 Newton 迭代（导数为 $1/F$）：
 \[
   F_{k+1} \equiv F_k - \frac{\log F_k - B}{1/F_k}
   = F_k\bigl(1 - \log F_k + B\bigr) \pmod{z^{2^{k+1}}}, \qquad F_0 = 1.
@@ -199,5 +199,5 @@ fn main() {
 Bell B_0..B_5: [1, 1, 2, 5, 15, 52]
 Bell B_6..B_9: [203, 877, 4140, 21147]
 \end{verbatim}
-牛顿迭代仅需 $\lceil\log_2 10\rceil=4$ 轮倍增便从 $\widehat{D}(z)=e^z-1$ 精确还原了 $B_0,\dots,B_9$，并与二项式递推结果逐项一致。
+Newton 迭代仅需 $\lceil\log_2 10\rceil=4$ 轮倍增便从 $\widehat{D}(z)=e^z-1$ 精确还原了 $B_0,\dots,B_9$，并与二项式递推结果逐项一致。
 \end{solution}

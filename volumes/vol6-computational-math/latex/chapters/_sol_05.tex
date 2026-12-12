@@ -42,7 +42,7 @@
 \begin{solution}[\ref{ex:ch5-3}]
 设 $H_{2n-1}\in\cat{P}_{2n-1}$ 为 $f$ 在高斯节点 $x_1,\dots,x_n$ 处的唯一 Hermite 插值多项式，满足 $H_{2n-1}(x_j)=f(x_j)$ 与 $H'_{2n-1}(x_j)=f'(x_j)$（$j=1,\dots,n$）。先证 Hermite 余项公式：固定 $x\in[a,b]\setminus\{x_1,\dots,x_n\}$，构造辅助函数
 \[
-  g(t) := f(t) - H_{2n-1}(t) - c\,\bigl[\widetilde{p}_n(t)\bigr]^2,
+  g(t) \coloneqq f(t) - H_{2n-1}(t) - c\,\bigl[\widetilde{p}_n(t)\bigr]^2,
 \]
 选常数 $c = \frac{f(x)-H_{2n-1}(x)}{[\widetilde{p}_n(x)]^2}$ 使 $g(x)=0$。则 $g$ 在 $[a,b]$ 上共有 $n$ 个二重零点 $x_1,\dots,x_n$ 与 $1$ 个单零点 $x$，按重数计至少 $2n+1$ 个零点。连续应用 Rolle 定理 $2n$ 次（每求导一次至少保留重数减一的原有零点加区间内部新零点），存在 $\xi_x\in(a,b)$ 使 $g^{(2n)}(\xi_x)=0$。因 $\widetilde{p}_n$ 首一，$([\widetilde{p}_n]^2)^{(2n)} \equiv (2n)!$，故 $c = \frac{f^{(2n)}(\xi_x)}{(2n)!}$，从而对一切 $x\in[a,b]$ 成立
 \[

@@ -61,14 +61,14 @@
 \end{solution}
 
 \begin{solution}[17.4]
-记全部临界点的指标集合为 $\Lambda := \{\lambda(p)\mid p\in\Crit(f)\}\subset\Z$。空隙条件等价于：若 $k\in\Lambda$，则 $k-1\notin\Lambda$ 且 $k+1\notin\Lambda$。按定理~\ref{thm:ch17-morse-ineq} 证明中的记号，取分离临界值的过滤 $\emptyset=M_0\subset M_1\subset\cdots\subset M_\nu=M$。因 $H_k(M_i,M_{i-1};\mathbb{F}) \cong \bigoplus_{p\in\Crit_i} H_k(D^{\lambda(p)},\partial D^{\lambda(p)};\mathbb{F})$，故每当 $k\notin\Lambda$ 时必有 $H_k(M_i,M_{i-1};\mathbb{F})=0$。
+记全部临界点的指标集合为 $\Lambda \coloneqq \{\lambda(p)\mid p\in\Crit(f)\}\subset\Z$。空隙条件等价于：若 $k\in\Lambda$，则 $k-1\notin\Lambda$ 且 $k+1\notin\Lambda$。按定理~\ref{thm:ch17-morse-ineq} 证明中的记号，取分离临界值的过滤 $\emptyset=M_0\subset M_1\subset\cdots\subset M_\nu=M$。因 $H_k(M_i,M_{i-1};\mathbb{F}) \cong \bigoplus_{p\in\Crit_i} H_k(D^{\lambda(p)},\partial D^{\lambda(p)};\mathbb{F})$，故每当 $k\notin\Lambda$ 时必有 $H_k(M_i,M_{i-1};\mathbb{F})=0$。
 
 对 $i=0,1,\dots,\nu$ 归纳证明两条命题：
 \begin{enumerate}[label=(\alph*)]
   \item $(A_i)$：对所有 $k\notin\Lambda$，有 $H_k(M_i;\mathbb{F})=0$；
   \item $(B_i)$：对所有 $k\ge 0$，连接同态 $\partial\colon H_k(M_i,M_{i-1};\mathbb{F})\to H_{k-1}(M_{i-1};\mathbb{F})$ 为零映射（$i\ge 1$）。
 \end{enumerate}
-当 $i=0$ 时 $M_0=\emptyset$，$(A_0)$ 平凡成立。设 $i\ge 1$ 且 $(A_{i-1})$ 成立。先证 $(B_i)$：若 $k\notin\Lambda$，则定义域 $H_k(M_i,M_{i-1};\mathbb{F})=0$，故 $\partial=0$；若 $k\in\Lambda$，由空隙条件知 $k-1\notin\Lambda$，再由归纳假设 $(A_{i-1})$ 知值域 $H_{k-1}(M_{i-1};\mathbb{F})=0$，故 $\partial$ 仍为零！这就证明了 $(B_i)$。
+当 $i=0$ 时 $M_0=\emptyset$，$(A_0)$ 平凡成立。设 $i\ge 1$ 且 $(A_{i-1})$ 成立。先证 $(B_i)$：若 $k\notin\Lambda$，则定义域 $H_k(M_i,M_{i-1};\mathbb{F})=0$，故 $\partial=0$；若 $k\in\Lambda$，由空隙条件知 $k-1\notin\Lambda$，再由归纳假设 $(A_{i-1})$ 知值域 $H_{k-1}(M_{i-1};\mathbb{F})=0$，故 $\partial$ 仍为零。这就证明了 $(B_i)$。
 
 既然所有连接同态均为零，偶 $(M_i,M_{i-1})$ 的长正合列断裂为短正合列：
 \[
@@ -94,7 +94,7 @@
   \frac{\partial f}{\partial u_m}
   = \frac{2u_m\bigl(\lambda_m - f(u)\bigr)}{1+\sum_{j\neq k} u_j^2}.
 \]
-故临界点条件为对所有 $m\neq k$ 有 $u_m=0$ 或 $\lambda_m=f(u)$。若存在两个不同指标 $m_1\neq m_2$ 使 $u_{m_1},u_{m_2}\neq 0$，则得 $\lambda_{m_1}=f(u)=\lambda_{m_2}$，与 $\lambda_j$ 互异矛盾；若恰有一个 $u_m\neq 0$，则 $f(u)=\frac{\lambda_k+\lambda_m u_m^2}{1+u_m^2}$ 严格介于 $\lambda_k$ 与 $\lambda_m$ 之间，不可能等于 $\lambda_m$，仍矛盾！因此 $f$ 在 $U_k$ 中仅有唯一临界点 $p_k$（对应 $u=0$，即第 $k$ 个标准基向量张成的直线 $[e_k]$）。
+故临界点条件为对所有 $m\neq k$ 有 $u_m=0$ 或 $\lambda_m=f(u)$。若存在两个不同指标 $m_1\neq m_2$ 使 $u_{m_1},u_{m_2}\neq 0$，则得 $\lambda_{m_1}=f(u)=\lambda_{m_2}$，与 $\lambda_j$ 互异矛盾；若恰有一个 $u_m\neq 0$，则 $f(u)=\frac{\lambda_k+\lambda_m u_m^2}{1+u_m^2}$ 严格介于 $\lambda_k$ 与 $\lambda_m$ 之间，不可能等于 $\lambda_m$，仍矛盾。因此 $f$ 在 $U_k$ 中仅有唯一临界点 $p_k$（对应 $u=0$，即第 $k$ 个标准基向量张成的直线 $[e_k]$）。
 
 在 $p_k$ 附近作 Taylor 展开：
 \[

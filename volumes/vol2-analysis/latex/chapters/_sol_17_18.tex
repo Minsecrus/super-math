@@ -293,7 +293,7 @@ if __name__ == "__main__":
     \[
       \int_\R W_u(x, \xi)\,\dd\xi = \int_\R e^{2\pi i \cdot 0 \cdot \xi} (\mathcal{F}_v F)(x, \xi)\,\dd\xi = F(x, 0) = |u(x)|^2.
     \]
-    \item 固定 $\xi$，对 $x$ 积分并作保面积线性换元 $r = x + \frac{v}{2},\; s = x - \frac{v}{2}$（$v = r - s$，雅可比行列式 $|\det\frac{\partial(x,v)}{\partial(r,s)}| = 1$）：
+    \item 固定 $\xi$，对 $x$ 积分并作保面积线性换元 $r = x + \frac{v}{2},\; s = x - \frac{v}{2}$（$v = r - s$，Jacobian 行列式 $|\det\frac{\partial(x,v)}{\partial(r,s)}| = 1$）：
     \begin{align*}
       \int_\R W_u(x, \xi)\,\dd x
       &= \iint_{\R^2} e^{-2\pi i(r - s)\xi} u(r)\overline{u(s)}\,\dd r\,\dd s \\

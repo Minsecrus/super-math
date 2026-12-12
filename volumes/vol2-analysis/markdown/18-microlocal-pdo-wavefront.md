@@ -3,7 +3,7 @@
 > [!TIP] 相空间视角：位置局部化与频率方向的联合分析
 > 第 9 章的 Fourier 变换给出了光滑性与频域衰减的对应关系：函数光滑等价于其频谱在无穷远处快速衰减；但 Fourier 变换是*全局*积分，无法区分空间中不同位置的奇性。反之，光滑截断后的奇异支集 $\operatorname{sing\,supp}(u)$ 虽能定位奇点发生的*位置* $x_0$，却丢弃了奇点沿哪个*频率方向* $\xi_0$ 振荡的几何信息——例如两条相交激波在交点处具有相同奇异支集，却各自沿不同法方向传播。
 >
->   **微局部分析（Microlocal Analysis）**的核心思想是将分析对象提升至余切丛**相空间** $T^*\mathbb{R}^n = \mathbb{R}^n_x \times \mathbb{R}^n_\xi$：
+>   **微局部分析**（Microlocal Analysis）的核心思想是将分析对象提升至余切丛**相空间** $T^*\mathbb{R}^n = \mathbb{R}^n_x \times \mathbb{R}^n_\xi$：
 >
 > - **算子代数层面**：常系数微分算子的逆（如 $(1 - \Delta)^{-1}$）不再是微分算子，而是频率乘子 $(1 + 4\pi^2|\xi|^2)^{-1}$。将乘子推广为同时依赖位置与动量的符号 $a(x, \xi)$，便构造出闭合的**拟微分算子代数 $\Psi^m$**：复合主符号为符号乘积，交换子主符号对应古典力学的 **Poisson 括号**，而椭圆算子均可递归求得近似逆（**参量 Parametrix**）。
 > - **奇性几何层面**：用方向锥中的局部 Fourier 快降定义**波前集 $\operatorname{WF}(u) \subset T^*\mathbb{R}^n \setminus 0$**，它给出了分布乘积存在的充分条件，并通过 **Hörmander 奇性传播定理**刻画了线性 PDE 解的奇性沿主符号哈密顿流（**双特征线**）的传播规律。
@@ -195,14 +195,14 @@ $$
 有了复合演算与渐近求和，可将第 9 章常系数基本解与第 16 章椭圆 PDE 正则性推广至任意阶变系数椭圆算子。
 
 > [!NOTE] 定义 18.7（一致椭圆符号）
-> 称 $a \in S^m$（以及 $A = \operatorname{Op}(a) \in \Psi^m$）为 $m$ 阶**一致椭圆（uniformly elliptic）**的，若存在常数 $c > 0$ 与 $R > 0$ 使得
+> 称 $a \in S^m$（以及 $A = \operatorname{Op}(a) \in \Psi^m$）为 $m$ 阶**一致椭圆**（uniformly elliptic）的，若存在常数 $c > 0$ 与 $R > 0$ 使得
 >
 > $$
 > \bigl|a(x, \xi)\bigr| \ge c\,\langle \xi \rangle^m, \qquad \forall x \in \mathbb{R}^n,\; |\xi| \ge R.
 > $$
 
 > [!IMPORTANT] 定理 18.8（椭圆参量构造（Parametrix））
-> 设 $A = \operatorname{Op}(a) \in \Psi^m$ 是一致椭圆拟微分算子。则存在算子 $B \in \Psi^{-m}$（在模去 $\Psi^{-\infty}$ 下唯一），称为 $A$ 的**参量（parametrix）**，使得
+> 设 $A = \operatorname{Op}(a) \in \Psi^m$ 是一致椭圆拟微分算子。则存在算子 $B \in \Psi^{-m}$（在模去 $\Psi^{-\infty}$ 下唯一），称为 $A$ 的**参量**（parametrix），使得
 >
 > $$
 > B A = I + R_L, \qquad A B = I + R_R, \qquad R_L, R_R \in \Psi^{-\infty}.
@@ -287,7 +287,7 @@ $$
 $$
 
     凡偏离法向 $\xi' = 0$ 的任意锥中，$\mathcal{F}_{x'}(\varphi(0,\cdot))(\xi')$ 快速衰减；而沿法向 $(\xi_1, 0)$ 仅以 $|\xi_1|^{-1}$ 慢降。故 $\operatorname{WF}(H(x_1)) = \{(0, x'; \xi_1, 0) \mid x' \in \mathbb{R}^{n-1},\; \xi_1 \neq 0\}$。
-4. **光滑超曲面测度 $\delta_\Sigma$**：将超曲面 $\Sigma \subset \mathbb{R}^n$ 局部拉直为 $\{x_1 = 0\}$，由 $\delta(x_1) = \partial_{x_1} H(x_1)$ 及坐标变换的余切拉回不变性，波前集恰为超曲面的非零**余法丛（conormal bundle）**：
+4. **光滑超曲面测度 $\delta_\Sigma$**：将超曲面 $\Sigma \subset \mathbb{R}^n$ 局部拉直为 $\{x_1 = 0\}$，由 $\delta(x_1) = \partial_{x_1} H(x_1)$ 及坐标变换的余切拉回不变性，波前集恰为超曲面的非零**余法丛**（conormal bundle）：
     
 $$
 \operatorname{WF}(\delta_\Sigma) = N^*\Sigma \setminus 0 \coloneqq \bigl\{(x, \xi) \in T^*\mathbb{R}^n \setminus 0 \;\big|\; x \in \Sigma,\; \xi \perp T_x \Sigma\bigr\}.
@@ -316,15 +316,15 @@ $$
 H_{p_m} \coloneqq \sum_{j=1}^n \left(\frac{\partial p_m}{\partial \xi_j}\frac{\partial}{\partial x_j} - \frac{\partial p_m}{\partial x_j}\frac{\partial}{\partial \xi_j}\right).
 $$
 
-其积分曲线 $\gamma(s) = (x(s), \xi(s))$ 满足哈密顿正则方程 $\dot{x} = \nabla_\xi p_m(x, \xi),\; \dot{\xi} = -\nabla_x p_m(x, \xi)$；因 $\frac{\mathrm{d}}{\mathrm{d} s} p_m(\gamma(s)) = \{p_m, p_m\} = 0$，落于特征集 $\operatorname{Char}(P) = \{p_m = 0\}$ 内的积分曲线称为**零双特征线（null bicharacteristics）**。
+其积分曲线 $\gamma(s) = (x(s), \xi(s))$ 满足哈密顿正则方程 $\dot{x} = \nabla_\xi p_m(x, \xi),\; \dot{\xi} = -\nabla_x p_m(x, \xi)$；因 $\frac{\mathrm{d}}{\mathrm{d} s} p_m(\gamma(s)) = \{p_m, p_m\} = 0$，落于特征集 $\operatorname{Char}(P) = \{p_m = 0\}$ 内的积分曲线称为**零双特征线**（null bicharacteristics）。
 
 > [!IMPORTANT] 定理 18.14（Hörmander 奇性沿双特征线传播定理）
-> 设 $P \in \Psi^m$ 为**实主型（real principal type）**算子，即其主符号 $p_m(x, \xi)$ 关于 $\xi$ 齐次 $m$ 次、取实值且在特征集 $\operatorname{Char}(P) = \{p_m = 0\}$ 上满足 $\nabla_\xi p_m \neq 0$。若分布 $u \in \mathcal{S}'(\mathbb{R}^n)$（当 $P$ 为恰当支拟微分算子或微分算子时，可取任意 $u \in \mathcal{D}'(\mathbb{R}^n)$），则：
+> 设 $P \in \Psi^m$ 为**实主型**（real principal type）算子，即其主符号 $p_m(x, \xi)$ 关于 $\xi$ 齐次 $m$ 次、取实值且在特征集 $\operatorname{Char}(P) = \{p_m = 0\}$ 上满足 $\nabla_\xi p_m \neq 0$。若分布 $u \in \mathcal{S}'(\mathbb{R}^n)$（当 $P$ 为恰当支拟微分算子或微分算子时，可取任意 $u \in \mathcal{D}'(\mathbb{R}^n)$），则：
 >
 > 1. $\operatorname{WF}(u) \setminus \operatorname{WF}(Pu) \subseteq \operatorname{Char}(P)$；
 > 2. $\operatorname{WF}(u) \setminus \operatorname{WF}(Pu)$ 在哈密顿向量场 $H_{p_m}$ 的双特征流下**保持不变**：若某条零双特征线片断 $\gamma([0, T])$ 与 $\operatorname{WF}(Pu)$ 不交，则只要 $\gamma(0) \in \operatorname{WF}(u)$，整条曲线 $\gamma([0, T])$ 必全落入 $\operatorname{WF}(u)$（反之亦然，只要一点光滑则整条双特征线皆光滑）。
 
-**正交换子逃逸函数证明骨架.** 先借椭圆权重 $\langle D \rangle^{1-m}$ 把阶数约化至 $m = 1$ 且不妨设 $P = P^* \in \Psi^1$（主符号 $p \in S^1$ 实值）。第 (1) 条即命题 18.11(2)。为证第 (2) 条，设在双特征线起点 $\rho_0 = \gamma(0)$ 处 $u$ 微局部落于 $H^s$（受微局部椭圆算子 $B \in \Psi^0$ 控制），且整段 $\gamma([0, T])$ 远离 $\operatorname{WF}(Pu)$。沿流管构造非负光滑**逃逸函数（escape function）** $g \in S^0$（$g \ge 0$）满足：在终点 $\rho_1 = \gamma(T)$ 附近 $g > 0$，且在 $\operatorname{Ell}(B)$ 外部沿哈密顿流严格递减：$H_p g \le -\beta g$（$\beta > 0$ 充分大）。
+**正交换子逃逸函数证明骨架.** 先借椭圆权重 $\langle D \rangle^{1-m}$ 把阶数约化至 $m = 1$ 且不妨设 $P = P^* \in \Psi^1$（主符号 $p \in S^1$ 实值）。第 (1) 条即命题 18.11(2)。为证第 (2) 条，设在双特征线起点 $\rho_0 = \gamma(0)$ 处 $u$ 微局部落于 $H^s$（受微局部椭圆算子 $B \in \Psi^0$ 控制），且整段 $\gamma([0, T])$ 远离 $\operatorname{WF}(Pu)$。沿流管构造非负光滑**逃逸函数**（escape function） $g \in S^0$（$g \ge 0$）满足：在终点 $\rho_1 = \gamma(T)$ 附近 $g > 0$，且在 $\operatorname{Ell}(B)$ 外部沿哈密顿流严格递减：$H_p g \le -\beta g$（$\beta > 0$ 充分大）。
 
   取 $G = \operatorname{Op}(g) \in \Psi^0$。利用 $P^* = P$ 写出**正交换子能量恒等式**：
   
@@ -448,8 +448,8 @@ if __name__ == "__main__":
 
 > [!NOTE] 多维视角贯通：微局部分析连接调和分析、量子力学与整体几何
 > - **泛函与 PDE 统一（第 9–16 章合流）**：拟微分算子将第 9 章常系数 Fourier 乘子、第 10 章 Calder\'on–Zygmund 奇异积分与第 16 章变系数椭圆正则性统一在同一框架内——参量构造可直接推出高阶椭圆正则性。
-> - **量子–经典对应（第 12 章与卷四 Ch. 8 辛几何）**：Weyl 量子化把 $T^*\mathbb{R}^n$ 上的经典可观测量映射为自伴算子，交换子主符号 $\frac{h}{2\pi i}\{a, b\}$ 表明 Poisson 几何是量子算子代数的 $O(h)$ 一阶近似，而 Hörmander 奇性传播定理正是几何光学与量子半经典对应（Egorov 定理）的严格分析表述。
-> - **迈向指标定理（卷四 Ch. 19）**：在紧流形上，椭圆拟微分算子的参量误差属于 $\Psi^{-\infty}$（从而为紧算子），直接证明任意椭圆算子皆为 Fredholm 算子，为 Atiyah–Singer 指标定理提供了核心分析工具。
+> - **量子–经典对应（第 12 章与卷四·第 8 章辛几何）**：Weyl 量子化把 $T^*\mathbb{R}^n$ 上的经典可观测量映射为自伴算子，交换子主符号 $\frac{h}{2\pi i}\{a, b\}$ 表明 Poisson 几何是量子算子代数的 $O(h)$ 一阶近似，而 Hörmander 奇性传播定理正是几何光学与量子半经典对应（Egorov 定理）的严格分析表述。
+> - **迈向指标定理（卷四·第 19 章）**：在紧流形上，椭圆拟微分算子的参量误差属于 $\Psi^{-\infty}$（从而为紧算子），直接证明任意椭圆算子皆为 Fredholm 算子，为 Atiyah–Singer 指标定理提供了核心分析工具。
 
 ## 本章习题
 

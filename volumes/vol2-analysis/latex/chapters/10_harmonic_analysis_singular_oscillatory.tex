@@ -75,7 +75,7 @@
 \end{proof}
 
 \begin{pitfall}[$M$ 在 $L^1(\R^n)$ 上无界]
-  若 $f \in L^1(\R^n)$ 非几乎处处为零，则当 $|x|$ 充分大时，取半径 $r = 2|x|$ 的球涵盖固定紧支撑质量，立得 $Mf(x) \ge c_f |x|^{-n}$（习题~10.1）。由于 $|x|^{-n}$ 在无穷远处不可积，\textbf{没有任何非零 $L^1$ 函数的极大函数属于 $L^1(\R^n)$}。因此弱 $(1,1)$ 估计已是 $p = 1$ 处的最佳可能结果。
+  若 $f \in L^1(\R^n)$ 非几乎处处为零，则当 $|x|$ 充分大时，取半径 $r = 2|x|$ 的球涵盖固定紧支质量，立得 $Mf(x) \ge c_f |x|^{-n}$（习题~10.1）。由于 $|x|^{-n}$ 在无穷远处不可积，\textbf{没有任何非零 $L^1$ 函数的极大函数属于 $L^1(\R^n)$}。因此弱 $(1,1)$ 估计已是 $p = 1$ 处的最佳可能结果。
 \end{pitfall}
 
 借弱 $(1,1)$ 估计与稠密光滑逼近的“振荡泛函法”，可直接导出第~5 章的 \textbf{Lebesgue 微分定理}：
@@ -413,7 +413,7 @@
   \end{align*}
 \end{theorem}
 
-\noindent \textbf{推导骨架}：先用单位分解将 $a$ 拆成 $x_0$ 的小邻域部分与外部部分（后者由命题~\ref{prop:ch10-nonstationary} 呈 $O(\lambda^{-N})$ 衰减）。在 $x_0$ 附近借 Morse 引理作局部光滑变量替换将相位拉直为标准二次型 $\phi(y) = \phi(x_0) + \frac{1}{2}\sum_{j=1}^n \mu_j y_j^2$（$\mu_j$ 为 $H$ 的特征值，雅可比在 $0$ 处为 $1$）。利用一维 Fresnel 高斯积分的 Fourier 变换（$\varepsilon \to 0^+$ 正则化）：
+\noindent \textbf{推导骨架}：先用单位分解将 $a$ 拆成 $x_0$ 的小邻域部分与外部部分（后者由命题~\ref{prop:ch10-nonstationary} 呈 $O(\lambda^{-N})$ 衰减）。在 $x_0$ 附近借 Morse 引理作局部光滑变量替换将相位拉直为标准二次型 $\phi(y) = \phi(x_0) + \frac{1}{2}\sum_{j=1}^n \mu_j y_j^2$（$\mu_j$ 为 $H$ 的特征值，Jacobian 在 $0$ 处为 $1$）。利用一维 Fresnel 高斯积分的 Fourier 变换（$\varepsilon \to 0^+$ 正则化）：
 \begin{align*}
   \int_\R e^{i\frac{\lambda\mu}{2} y^2} b(y)\,\dd y
   &= \sqrt{\frac{2\pi}{\lambda|\mu|}}\,e^{i\frac{\pi}{4}\operatorname{sgn}(\mu)} \\

@@ -11,12 +11,12 @@
 
 $$
 \operatorname{Length}(\gamma)
-:= \sup_{a=t_0<\dots<t_m=b}
+\coloneqq \sup_{a=t_0<\dots<t_m=b}
    \sum_{i=1}^m d\bigl(\gamma(t_{i-1}), \gamma(t_i)\bigr)
    \in [0, +\infty]. \tag{7.1}
 $$
 
-若 $\operatorname{Length}(\gamma) < \infty$，称 $\gamma$ 可求长。由三角不等式总有 $\operatorname{Length}(\gamma) \ge d(\gamma(a), \gamma(b))$，且长度泛函关于曲线一致收敛具有下半连续性。由此可定义**诱导内蕴度量** $d_L(x,y) := \inf\{\operatorname{Length}(\gamma) : \gamma \text{ 连接 } x \text{ 与 } y\}$。
+若 $\operatorname{Length}(\gamma) < \infty$，称 $\gamma$ 可求长。由三角不等式总有 $\operatorname{Length}(\gamma) \ge d(\gamma(a), \gamma(b))$，且长度泛函关于曲线一致收敛具有下半连续性。由此可定义**诱导内蕴度量** $d_L(x,y) \coloneqq \inf\{\operatorname{Length}(\gamma) : \gamma \text{ 连接 } x \text{ 与 } y\}$。
 
 > [!NOTE] 定义 7.1（长度空间与测地空间）
 > 设 $(X, d)$ 为度量空间。
@@ -35,16 +35,16 @@ $$
 >
 > 而且当上述任一条件满足时，$(X, d)$ 是测地空间。
 
-**证明.** $(2) \Rightarrow (1)$ 显然：任何 Cauchy 列必有界，故落入某个紧闭球内，从而含收敛子列并整体收敛。
+**证明.** $(2) \Rightarrow (1) $ 显然：任何 Cauchy 列必有界，故落入某个紧闭球内，从而含收敛子列并整体收敛。
 
-$(1) \Rightarrow (2)$：固定 $p \in X$，考察集合 $I := \{r > 0 : \bar{B}(p, r) \text{ 紧}\}$。由局部紧性知 $I$ 非空；若 $r_0 := \sup I < \infty$，先证 $\bar{B}(p, r_0)$ 紧。任取 $r_n \uparrow r_0$ 与点列 $\{x_k\} \subset \bar{B}(p, r_0)$。对任意 $\varepsilon > 0$，由于 $(X, d)$ 是长度空间，可将 $p$ 与 $x_k$ 由长度 $< r_0 + \varepsilon/3$ 的曲线相连并在曲线上取点 $y_k \in \bar{B}(p, r_0 - \varepsilon/3)$ 使 $d(x_k, y_k) < 2\varepsilon/3$。因 $\bar{B}(p, r_0 - \varepsilon/3)$ 紧，它可被有限个半径 $\varepsilon/3$ 的球覆盖，从而 $\bar{B}(p, r_0)$ 可被有限个半径 $\varepsilon$ 的球覆盖。故 $\bar{B}(p, r_0)$ 完全有界且闭，由完备性即知 $\bar{B}(p, r_0)$ 紧。再由局部紧性，紧集 $\bar{B}(p, r_0)$ 可被有限个紧邻域覆盖，从而存在 $\delta > 0$ 使 $\bar{B}(p, r_0 + \delta)$ 紧，与 $r_0 = \sup I$ 矛盾。因此 $r_0 = \infty$，所有闭球皆紧。
+$(1) \Rightarrow (2) $：固定 $p \in X$，考察集合 $I \coloneqq \{r > 0 : \bar{B}(p, r) \text{ 紧}\}$。由局部紧性知 $I$ 非空；若 $r_0 \coloneqq \sup I < \infty$，先证 $\bar{B}(p, r_0)$ 紧。任取 $r_n \uparrow r_0$ 与点列 $\{x_k\} \subset \bar{B}(p, r_0)$。对任意 $\varepsilon > 0$，由于 $(X, d)$ 是长度空间，可将 $p$ 与 $x_k$ 由长度 $< r_0 + \varepsilon/3$ 的曲线相连并在曲线上取点 $y_k \in \bar{B}(p, r_0 - \varepsilon/3)$ 使 $d(x_k, y_k) < 2\varepsilon/3$。因 $\bar{B}(p, r_0 - \varepsilon/3)$ 紧，它可被有限个半径 $\varepsilon/3$ 的球覆盖，从而 $\bar{B}(p, r_0)$ 可被有限个半径 $\varepsilon$ 的球覆盖。故 $\bar{B}(p, r_0)$ 完全有界且闭，由完备性即知 $\bar{B}(p, r_0)$ 紧。再由局部紧性，紧集 $\bar{B}(p, r_0)$ 可被有限个紧邻域覆盖，从而存在 $\delta > 0$ 使 $\bar{B}(p, r_0 + \delta)$ 紧，与 $r_0 = \sup I$ 矛盾。因此 $r_0 = \infty$，所有闭球皆紧。
 
 最后证固有长度空间必为测地空间：对任意 $x, y \in X$，取连接 $x, y$ 的常速曲线列 $\gamma_n\colon [0,1] \to X$ 使 $\operatorname{Length}(\gamma_n) \to d(x,y)$。这些曲线全体落于紧闭球 $\bar{B}(x, d(x,y)+1)$ 且具有一致 Lipschitz 常数，由 Arzelà–Ascoli 定理存在一致收敛子列 $\gamma_{n_k} \to \gamma$。由长度的下半连续性，$\operatorname{Length}(\gamma) \le \liminf \operatorname{Length}(\gamma_{n_k}) = d(x,y)$，故 $\gamma$ 为极小测地线。 $\blacksquare$
 
 为在无微分结构时度量“曲率”，引入二维常曲率 $k \in {\mathbb{R}}$ 的单连通完备模型曲面 $M^2_k$：当 $k = 0$ 时为欧氏平面 ${\mathbb{R}}^2$；当 $k > 0$ 时为半径 $1/\sqrt{k}$ 的球面；当 $k < 0$ 时为曲率 $k$ 的双曲平面。记 $M^2_k$ 的直径为
 
 $$
-D_k := \begin{cases}
+D_k \coloneqq \begin{cases}
   \pi / \sqrt{k}, & k > 0, \\
   +\infty, & k \le 0.
 \end{cases}
@@ -73,12 +73,12 @@ $$
 
 当 $X$ 为测地空间时，由 Alexandrov 引理可知，(7.3) 等价于**胖三角形不等式**：对任意周长 $< 2D_k$ 的测地三角形 $\triangle(pxy)$ 及边上点 $z \in [xy]$，恒有 $d(p, z) \ge |\tilde{p} - \tilde{z}|_{M^2_k}$。进一步，对自同一点 $x$ 出发的两条测地线 $[xp]$ 与 $[xy]$，令 $\bar{p}\in]xp],\,\bar{y}\in]xy]$ 趋于 $x$，模型角 $\tilde{\measuredangle}_k(x\,{}^{\bar{p}}_{\bar{y}})$ 在 $\mathrm{CAT}(k)$ 空间中关于边长单调不减，而在 $\mathrm{CBB}(k)$ 空间中单调不增，因而极限角（**Alexandrov 夹角**）$\measuredangle[x\,{}^p_y]$ 均存在，且分别满足 $\measuredangle[x\,{}^p_y] \le \tilde{\measuredangle}_k(x\,{}^p_y)$（$\mathrm{CAT}(k)$）与 $\measuredangle[x\,{}^p_y] \ge \tilde{\measuredangle}_k(x\,{}^p_y)$（$\mathrm{CBB}(k)$）。在维数 $\ge 2$ 的光滑完备 Riemann 流形上，Rauch 与 Toponogov 比较定理表明：局部 $\mathrm{CAT}(k)$ 等价于 $\operatorname{Sec} \le k$，而 $\mathrm{CBB}(k)$ 等价于 $\operatorname{Sec} \ge k$。当 $k \le 0$ 且流形单连通时，由下述 Cartan–Hadamard 定理，$\operatorname{Sec} \le k$ 还等价于整体 $\mathrm{CAT}(k)$；但 $k > 0$ 时单连通性不足以保证整体 $\mathrm{CAT}(k)$，还须单射半径 $\ge D_k$（例 7.12 的 Berger 球面单连通且 $\operatorname{Sec} \le 4$，但当 $\varepsilon < \frac{1}{2}$ 时其长度 $2\pi\varepsilon < 2D_4 = \pi$ 的闭测地纤维使之不是 $\mathrm{CAT}(4)$）。
 
-非正曲率情形 $\mathrm{CAT}(0)$ 具有极为刚性的全局几何性质。
+非正曲率情形 $\mathrm{CAT}(0)$ 具有显著的全局几何刚性。
 
 > [!IMPORTANT] 命题 7.4（$\mathrm{CAT}(0)$ 空间的凸性、测地线唯一性与可缩性）
 > 设 $(X, d)$ 为 $\mathrm{CAT}(0)$ 空间，则下列结论成立：
 >
-> 1. **平方距离的强凸性（Bruhat–Tits 不等式）**：对任意常速测地线 $\gamma\colon [0,1]\to X$（从 $x$ 到 $y$）及任意 $p \in X$，$t \in [0,1]$，有
+> 1. **平方距离的强凸性**（Bruhat–Tits 不等式）：对任意常速测地线 $\gamma\colon [0,1]\to X$（从 $x$ 到 $y$）及任意 $p \in X$，$t \in [0,1]$，有
 >
 > $$
 > d\bigl(p, \gamma(t)\bigr)^2
@@ -121,7 +121,7 @@ $$
 
 由于中点凸的连续函数必为凸函数，(3) 得证。特别地，若 $\gamma_1(0)=\gamma_2(0)=x_0$，则 $d(\gamma_1(t),\gamma_2(t)) \le t\,d(\gamma_1(1),\gamma_2(1))$。
 
-(4) 任取基点 $x_0 \in X$，定义映射 $H\colon X \times [0,1] \to X$，令 $H(x, t) := \gamma_{x_0, x}(t)$ 为唯一常速测地线 $[x_0 x]$ 在时刻 $t$ 的点。由 (3) 立得
+(4) 任取基点 $x_0 \in X$，定义映射 $H\colon X \times [0,1] \to X$，令 $H(x, t) \coloneqq \gamma_{x_0, x}(t)$ 为唯一常速测地线 $[x_0 x]$ 在时刻 $t$ 的点。由 (3) 立得
 
 $$
 d\bigl(H(x,t), H(y,s)\bigr)
@@ -139,7 +139,7 @@ $$
 
 步骤 1（局部测地线与 Birkhoff 缩短）：利用局部 $\mathrm{CAT}(0)$ 性，在每点小凸球内两点由唯一测地线相连且中点映射连续。给定任意定端点同伦类中的分段测地曲线，可交替在偶数段与奇数段中点之间重连唯一局部测地线（Birkhoff 曲线缩短过程）。由完备性与局部距离凸性，缩短列一致收敛到该同伦类中的唯一局部测地线。
 
-步骤 2（局部等距覆叠）：以基点 $x_0$ 出发的全部局部测地线端点构成的空间（按同伦类标号）恰为万有覆叠 $\widetilde{X}$。对 $\widetilde{X}$ 中任意两条局部测地线 $\tilde{\gamma}_1, \tilde{\gamma}_2$，因局部满足 $\mathrm{CAT}(0)$ 距离凸性，函数 $f(t) := d_{\widetilde{X}}(\tilde{\gamma}_1(t), \tilde{\gamma}_2(t))$ 局部凸（在足够小区间上满足中点凸性），从而在 $[0,1]$ 上整体凸。这立刻推出 $\widetilde{X}$ 中任意两点间局部测地线唯一且即为极小测地线。
+步骤 2（局部等距覆叠）：以基点 $x_0$ 出发的全部局部测地线端点构成的空间（按同伦类标号）恰为万有覆叠 $\widetilde{X}$。对 $\widetilde{X}$ 中任意两条局部测地线 $\tilde{\gamma}_1, \tilde{\gamma}_2$，因局部满足 $\mathrm{CAT}(0)$ 距离凸性，函数 $f(t) \coloneqq d_{\widetilde{X}}(\tilde{\gamma}_1(t), \tilde{\gamma}_2(t))$ 局部凸（在足够小区间上满足中点凸性），从而在 $[0,1]$ 上整体凸。这立刻推出 $\widetilde{X}$ 中任意两点间局部测地线唯一且即为极小测地线。
 
 步骤 3（局部到整体三角形比较）：对 $\widetilde{X}$ 中任意测地三角形 $\triangle(pxy)$，用有限个小测地三角形将其剖分使每个小三角形都落于局部 $\mathrm{CAT}(0)$ 球内（先沿边 $[xy]$ 插入分点，再用局部测地线连向 $p$，递归细分直至每块直径小于局部 $\mathrm{CAT}(0)$ 半径）。对每个小三角形应用局部细瘦不等式，并通过 Alexandrov 拼接引理（若两个欧氏三角形沿公共边粘合后两相邻角之和 $\ge \pi$，拉直折边会增大对边或顶点距）逐层合并，即得大三角形 $\triangle(pxy)$ 满足整体 $\mathrm{CAT}(0)$ 不等式 (7.2)。 $\blacksquare$
 
@@ -155,7 +155,7 @@ $$
 3. **等距商与 ${\mathbb{RP}}^n$**：若紧群 $G$ 等距作用于 $\mathrm{CBB}(k)$ 空间 $L$，则商映射 $L \to L/G$ 为**次等距**（submetry），由四点比较拉回立知 $L/G$ 是局部 $\mathrm{CBB}(k)$ 空间（当 $k\le 0$ 时整体 $\mathrm{CBB}(k)$）。特别地，实射影空间 ${\mathbb{RP}}^n = S^n/\{\pm 1\}$ 具有曲率下界 $\ge 1$。
 
 > [!WARNING] 局部 $\mathrm{CAT}(0)$ 与测地存在性的两个经典边界
-> 1. **局部 $\mathrm{CAT}(0)$ 绝不意味着整体 $\mathrm{CAT}(0)$**：单位圆周 $S^1$ 与平坦环面 $T^2$ 的曲率恒为 $0$，在任意小邻域内皆等距于欧氏空间，因此都是局部 $\mathrm{CAT}(0)$ 空间；然而它们的基群非平凡，既不可缩，其对径点对之间又有两条极小测地线，因此都不是整体 $\mathrm{CAT}(0)$ 空间（第 7.4 节代码将直接观测 $S^1$ 上大三角形对不等式 (7.4) 的大面积违背）。
+> 1. **局部 $\mathrm{CAT}(0)$ 不蕴含整体 $\mathrm{CAT}(0)$**：单位圆周 $S^1$ 与平坦环面 $T^2$ 的曲率恒为 $0$，在任意小邻域内皆等距于欧氏空间，因此都是局部 $\mathrm{CAT}(0)$ 空间；然而它们的基群非平凡，既不可缩，其对径点对之间又有两条极小测地线，因此都不是整体 $\mathrm{CAT}(0)$ 空间（第 7.4 节代码将直接观测 $S^1$ 上大三角形对不等式 (7.4) 的大面积违背）。
 > 2. **无局部紧性时，完备长度空间未必是测地空间**：取无穷多条长度分别为 $1 + 1/n$（$n=1,2,\dots$）的线段，将其全部起点粘合为 $p$、全部终点粘合为 $q$，赋以图上最短路度量。该空间完备且为长度空间（$d(p,q) = \inf_n(1+1/n)=1$），但任何连接 $p$ 与 $q$ 的曲线长度至少为 $1+1/n > 1$，故 $p,q$ 之间不存在极小测地线。问题症结恰在于点 $p,q$ 处丧失了局部紧性。
 
 ## 7.2 Gromov–Hausdorff 距离、Gromov 预紧性定理与流形塌缩
@@ -163,15 +163,15 @@ $$
 要讨论一列黎曼流形或度量空间如何“收敛”到一个可能维数更低、甚至非流形的极限空间，必须先把所有紧度量空间的等距类本身建成一个度量空间。
 
 > [!NOTE] 定义 7.7（Hausdorff 距离与 Gromov–Hausdorff 距离）
-> 1. 设 $A, B$ 为度量空间 $(Z, d_Z)$ 的非空闭子集。记 $U_\varepsilon(A) := \{z \in Z : \operatorname{dist}(z, A) < \varepsilon\}$ 为 $A$ 的 $\varepsilon$-邻域，定义**Hausdorff 距离**为
+> 1. 设 $A, B$ 为度量空间 $(Z, d_Z)$ 的非空闭子集。记 $U_\varepsilon(A) \coloneqq \{z \in Z : \operatorname{dist}(z, A) < \varepsilon\}$ 为 $A$ 的 $\varepsilon$-邻域，定义**Hausdorff 距离**为
 >
 > $$
-> d_H^Z(A, B) := \inf\bigl\{\varepsilon > 0 : A \subset U_\varepsilon(B) \text{ 且 } B \subset U_\varepsilon(A)\bigr\}.
+> d_H^Z(A, B) \coloneqq \inf\bigl\{\varepsilon > 0 : A \subset U_\varepsilon(B) \text{ 且 } B \subset U_\varepsilon(A)\bigr\}.
 > $$
 > 2. 对任意两个紧度量空间 $X, Y$，定义**Gromov–Hausdorff 距离**为对所有公共度量空间 $Z$ 及等距嵌入 $\iota_X\colon X \hookrightarrow Z,\,\iota_Y\colon Y \hookrightarrow Z$ 取下确界：
 >
 > $$
-> d_{\mathrm{GH}}(X, Y) := \inf_{Z,\, \iota_X,\, \iota_Y} d_H^Z\bigl(\iota_X(X), \iota_Y(Y)\bigr). \tag{7.5}
+> d_{\mathrm{GH}}(X, Y) \coloneqq \inf_{Z,\, \iota_X,\, \iota_Y} d_H^Z\bigl(\iota_X(X), \iota_Y(Y)\bigr). \tag{7.5}
 > $$
 
 定义式 (7.5) 涉及遍历所有外部环境空间 $Z$，难以直接计算。下面借助纯内蕴的**对应关系**给出精确等价公式。
@@ -181,7 +181,7 @@ $$
 >
 > $$
 > \operatorname{dis}(R)
-> := \sup_{(x,y),\,(x',y') \in R}
+> \coloneqq \sup_{(x,y),\,(x',y') \in R}
 >    \bigl|d_X(x, x') - d_Y(y, y')\bigr|.
 > $$
 >
@@ -199,7 +199,7 @@ $$
 **证明.** **第一步（$\frac{1}{2}\inf_R \operatorname{dis}(R) \le d_{\mathrm{GH}}(X,Y)$）**：设 $X, Y$ 已等距嵌入公共空间 $(Z, d_Z)$ 且 $d_H^Z(X, Y) < r$。定义
 
 $$
-R := \bigl\{(x, y) \in X \times Y : d_Z(x, y) < r\bigr\}.
+R \coloneqq \bigl\{(x, y) \in X \times Y : d_Z(x, y) < r\bigr\}.
 $$
 
 由 $X \subset U_r(Y)$ 与 $Y \subset U_r(X)$ 知 $R$ 在两个因子上的投影均满，故 $R$ 是对应关系。对任意 $(x,y),(x',y')\in R$，由 $Z$ 中三角不等式得
@@ -212,11 +212,11 @@ $$
 
 于是 $\operatorname{dis}(R) \le 2r$。令 $r \to d_{\mathrm{GH}}(X,Y)$ 即得 $\frac{1}{2}\inf_R\operatorname{dis}(R) \le d_{\mathrm{GH}}(X,Y)$。
 
-**第二步（$d_{\mathrm{GH}}(X,Y) \le \frac{1}{2}\inf_R \operatorname{dis}(R)$）**：任取对应关系 $R$，记 $2r := \operatorname{dis}(R)$。若 $r=0$，则 $R$ 对每个 $x\in X$ 唯一对应一个 $y\in Y$（否则 $d_Y(y,y')=d_X(x,x)=0$），给出等距同构，显然 $d_{\mathrm{GH}}(X,Y)=0$。现设 $r > 0$，在不交并 $Z := X \sqcup Y$ 上延拓 $d_X, d_Y$ 并定义跨空间距离
+**第二步（$d_{\mathrm{GH}}(X,Y) \le \frac{1}{2}\inf_R \operatorname{dis}(R)$）**：任取对应关系 $R$，记 $2r \coloneqq \operatorname{dis}(R)$。若 $r=0$，则 $R$ 对每个 $x\in X$ 唯一对应一个 $y\in Y$（否则 $d_Y(y,y')=d_X(x,x)=0$），给出等距同构，显然 $d_{\mathrm{GH}}(X,Y)=0$。现设 $r > 0$，在不交并 $Z \coloneqq X \sqcup Y$ 上延拓 $d_X, d_Y$ 并定义跨空间距离
 
 $$
 d_Z(x, y) = d_Z(y, x)
-:= \inf_{(x',y') \in R} \bigl(d_X(x, x') + r + d_Y(y', y)\bigr).
+\coloneqq \inf_{(x',y') \in R} \bigl(d_X(x, x') + r + d_Y(y', y)\bigr).
 $$
 
 显然 $d_Z$ 对称且严格正（$d_Z(x,y) \ge r > 0$）。核验三角不等式有两种非平凡情形：
@@ -248,22 +248,22 @@ $$
 > 1. **一致直径界**：存在 $D < \infty$ 使一切 $X \in \mathcal{F}$ 满足 $\operatorname{diam}(X) \le D$；
 > 2. **一致覆盖数界**：对任意 $\varepsilon > 0$ 存在正整数 $N(\varepsilon)$，使每个 $X \in \mathcal{F}$ 均存在点数不超过 $N(\varepsilon)$ 的 $\varepsilon$-网。
 
-**证明.** **必要性**：设 $\mathcal{F}$ 相对紧，则对任意 $\varepsilon > 0$，存在有限个紧度量空间 $Y_1, \dots, Y_m$ 使每个 $X \in \mathcal{F}$ 与某个 $Y_j$ 满足 $d_{\mathrm{GH}}(X, Y_j) < \varepsilon/4$。由定理 7.9，先有 $\operatorname{diam}(X) \le \max_j \operatorname{diam}(Y_j) + \varepsilon/2$，得一致直径界。其次，每个紧空间 $Y_j$ 有有限 $(\varepsilon/4)$-网 $S_j$，记 $N(\varepsilon) := \max_j |S_j|$。对给定 $X \in \mathcal{F}$，取 $\operatorname{dis}(R) < \varepsilon/2$ 的对应关系 $R \subset X \times Y_j$，对每个 $y \in S_j$ 任选一个 $x_y \in X$ 使 $(x_y, y) \in R$。对任意 $x \in X$，取 $(x, y') \in R$ 与 $y \in S_j$ 使 $d_{Y_j}(y', y) < \varepsilon/4$，则 $d_X(x, x_y) \le d_{Y_j}(y', y) + \operatorname{dis}(R) < 3\varepsilon/4 < \varepsilon$，故 $\{x_y : y \in S_j\}$ 为 $X$ 中点数 $\le N(\varepsilon)$ 的 $\varepsilon$-网。
+**证明.** **必要性**：设 $\mathcal{F}$ 相对紧，则对任意 $\varepsilon > 0$，存在有限个紧度量空间 $Y_1, \dots, Y_m$ 使每个 $X \in \mathcal{F}$ 与某个 $Y_j$ 满足 $d_{\mathrm{GH}}(X, Y_j) < \varepsilon/4$。由定理 7.9，先有 $\operatorname{diam}(X) \le \max_j \operatorname{diam}(Y_j) + \varepsilon/2$，得一致直径界。其次，每个紧空间 $Y_j$ 有有限 $(\varepsilon/4)$-网 $S_j$，记 $N(\varepsilon) \coloneqq \max_j |S_j|$。对给定 $X \in \mathcal{F}$，取 $\operatorname{dis}(R) < \varepsilon/2$ 的对应关系 $R \subset X \times Y_j$，对每个 $y \in S_j$ 任选一个 $x_y \in X$ 使 $(x_y, y) \in R$。对任意 $x \in X$，取 $(x, y') \in R$ 与 $y \in S_j$ 使 $d_{Y_j}(y', y) < \varepsilon/4$，则 $d_X(x, x_y) \le d_{Y_j}(y', y) + \operatorname{dis}(R) < 3\varepsilon/4 < \varepsilon$，故 $\{x_y : y \in S_j\}$ 为 $X$ 中点数 $\le N(\varepsilon)$ 的 $\varepsilon$-网。
 
 **充分性**：设 $\{X_n\}_{n=1}^\infty \subset \mathcal{F}$ 满足一致完全有界条件。对每个 $k \ge 1$，在每个 $X_n$ 中取一个点数恰为 $N(1/k)$（不足则重复补足）的 $(1/k)$-网；依次拼接这些有限网，便在每个 $X_n$ 中得到可数点列 $\{z_{i,n}\}_{i=1}^\infty$ 及严格递增整数列 $M_1 < M_2 < \dots$，使得 $\{z_{1,n}, \dots, z_{M_k,n}\}$ 为 $X_n$ 的 $(1/k)$-网。
 
 因为所有距离 $d_{X_n}(z_{i,n}, z_{j,n}) \in [0, D]$ 一致有界，由 Cantor 对角线法可抽取子列（仍记为 $X_n$），使得对一切 $i, j \ge 1$ 极限
 
 $$
-d_\infty(i, j) := \lim_{n\to\infty} d_{X_n}(z_{i,n}, z_{j,n})
+d_\infty(i, j) \coloneqq \lim_{n\to\infty} d_{X_n}(z_{i,n}, z_{j,n})
 $$
 
-均存在。显然 $d_\infty$ 是 ${\mathbb{N}}$ 上的伪度量；商去零距离等价关系并取完备化，得到完备度量空间 $(X_\infty, d_\infty)$ 及典范像点 $w_i \in X_\infty$。对任意 $k \ge 1$ 与 $w_j$，因 $\{z_{1,n},\dots,z_{M_k,n}\}$ 是 $X_n$ 的 $(1/k)$-网，存在 $i \le M_k$ 使无穷多个 $n$ 满足 $d_{X_n}(z_{j,n}, z_{i,n}) \le 1/k$，取极限得 $d_\infty(w_j, w_i) \le 1/k$。由稠密性，$\{w_1,\dots,w_{M_k}\}$ 是 $X_\infty$ 的 $(1/k)$-网。故 $X_\infty$ 既完备又完全有界，从而是紧度量空间！
+均存在。显然 $d_\infty$ 是 ${\mathbb{N}}$ 上的伪度量；商去零距离等价关系并取完备化，得到完备度量空间 $(X_\infty, d_\infty)$ 及典范像点 $w_i \in X_\infty$。对任意 $k \ge 1$ 与 $w_j$，因 $\{z_{1,n},\dots,z_{M_k,n}\}$ 是 $X_n$ 的 $(1/k)$-网，存在 $i \le M_k$ 使无穷多个 $n$ 满足 $d_{X_n}(z_{j,n}, z_{i,n}) \le 1/k$，取极限得 $d_\infty(w_j, w_i) \le 1/k$。由稠密性，$\{w_1,\dots,w_{M_k}\}$ 是 $X_\infty$ 的 $(1/k)$-网。故 $X_\infty$ 既完备又完全有界，从而是紧度量空间。
 
 最后验证 $d_{\mathrm{GH}}(X_n, X_\infty) \to 0$。任给 $\varepsilon > 0$，选 $k > 3/\varepsilon$。由于有限对指标 $(i,j) \in \{1,\dots,M_k\}^2$ 只有有限个，存在 $n_0$ 使一切 $n \ge n_0$ 与 $i, j \le M_k$ 均满足 $|d_{X_n}(z_{i,n}, z_{j,n}) - d_\infty(w_i, w_j)| < 1/k$。构造对应关系
 
 $$
-R_n := \bigl\{(x, w) \in X_n \times X_\infty :
+R_n \coloneqq \bigl\{(x, w) \in X_n \times X_\infty :
   \exists\, i \le M_k,\; d_{X_n}(x, z_{i,n}) \le \tfrac{1}{k},\;
   d_\infty(w, w_i) \le \tfrac{1}{k}\bigr\}.
 $$
@@ -298,14 +298,14 @@ $$
   \ge m \cdot \frac{v_{n,K}(\varepsilon/2)}{v_{n,K}(D)},
 $$
 
-从而 $m \le v_{n,K}(D)/v_{n,K}(\varepsilon/2) =: N(\varepsilon)$，该上界仅依赖 $(n, K, D, \varepsilon)$ 而与 $M$ 无关。由定理 7.10 即得相对紧性。 $\blacksquare$
+从而 $m \le v_{n,K}(D)/v_{n,K}(\varepsilon/2) \eqqcolon N(\varepsilon)$，该上界仅依赖 $(n, K, D, \varepsilon)$ 而与 $M$ 无关。由定理 7.10 即得相对紧性。 $\blacksquare$
 
 #### 例 7.12（流形塌缩：维数跃降与 Berger 球面）
 
 推论 7.11 保证存在收敛子列，但极限空间不必是同维光滑流形，甚至可能发生**塌缩**（collapsing，体积趋于 $0$ 且维数下降）：
 
 1. **平坦环面塌缩**：考虑乘积流形 $T_\varepsilon = S^1_1 \times S^1_\varepsilon$（两圆周半径分别为 $1$ 与 $\varepsilon$），截面曲率恒为 $0$。令 $R_\pi = \{((u,v), u) : u \in S^1_1,\, v \in S^1_\varepsilon\}$ 为自然投影诱导的对应关系，其失真度为 $\sup |\sqrt{d_1^2+d_\varepsilon^2} - d_1| = \pi\varepsilon$，故由定理 7.9 有 $d_{\mathrm{GH}}(T_\varepsilon, S^1_1) \le \frac{\pi}{2}\varepsilon \to 0$。二维流形在曲率有界下塌缩为一维圆周 $S^1_1$。
-2. **Berger 球面塌缩**：在单位三维球面 $S^3 \subset {\mathbb{C}}^2$ 上沿 Hopf 纤维化 $S^1 \hookrightarrow S^3 \to S^2(\frac{1}{2})$ 将度量分解为 $g_1 = g_{\mathrm{vert}} + g_{\mathrm{horiz}}$，构造单参数**Berger 度量** $g_\varepsilon := \varepsilon^2 g_{\mathrm{vert}} + g_{\mathrm{horiz}}$（$\varepsilon \in (0, 1]$）。由 O'Neill 曲率公式可算得，含垂直方向的平面截面曲率为 $\varepsilon^2$，水平平面的截面曲率为 $4 - 3\varepsilon^2$，故截面曲率一致有界于 $[0, 4]$！然而当 $\varepsilon \to 0^+$ 时，纤维长度 $2\pi\varepsilon \to 0$，$(S^3, g_\varepsilon) \xrightarrow{d_{\mathrm{GH}}} S^2(\frac{1}{2})$（半径 $\frac{1}{2}$、常曲率 $4$ 的二维球面），三维球面在有界截面曲率下塌缩为二维球面。
+2. **Berger 球面塌缩**：在单位三维球面 $S^3 \subset {\mathbb{C}}^2$ 上沿 Hopf 纤维化 $S^1 \hookrightarrow S^3 \to S^2(\frac{1}{2})$ 将度量分解为 $g_1 = g_{\mathrm{vert}} + g_{\mathrm{horiz}}$，构造单参数**Berger 度量** $g_\varepsilon \coloneqq \varepsilon^2 g_{\mathrm{vert}} + g_{\mathrm{horiz}}$（$\varepsilon \in (0, 1]$）。由 O'Neill 曲率公式可算得，含垂直方向的平面截面曲率为 $\varepsilon^2$，水平平面的截面曲率为 $4 - 3\varepsilon^2$，故截面曲率一致有界于 $[0, 4]$。然而当 $\varepsilon \to 0^+$ 时，纤维长度 $2\pi\varepsilon \to 0$，$(S^3, g_\varepsilon) \xrightarrow{d_{\mathrm{GH}}} S^2(\frac{1}{2})$（半径 $\frac{1}{2}$、常曲率 $4$ 的二维球面），三维球面在有界截面曲率下塌缩为二维球面。
 
 ## 7.3 Lott–Sturm–Villani 综合 Ricci 曲率界 $\mathrm{CD}(K,N)$
 
@@ -316,20 +316,20 @@ Alexandrov 空间 $\mathrm{CBB}(k)$ 刻画了截面曲率下界在 $d_{\mathrm{G
 >
 > $$
 > W_2(\mu_0, \mu_1)
-> := \left(\inf_{\pi \in \Pi(\mu_0,\mu_1)}
+> \coloneqq \left(\inf_{\pi \in \Pi(\mu_0,\mu_1)}
 >    \int_{X \times X} d(x, y)^2\,\mathrm{d}\pi(x, y)\right)^{1/2}, \tag{7.7}
 > $$
 >
 > 其中 $\Pi(\mu_0,\mu_1)$ 为全体边际分别为 $\mu_0, \mu_1$ 的耦合（传输计划）$\pi \in \mathcal{P}(X \times X)$。
 
-当 $(X, d)$ 紧时，记 $\mathcal{P}_2(X) := (\mathcal{P}(X), W_2)$，其拓扑恰为弱-$*$ 拓扑，且 $\mathcal{P}_2(X)$ 本身仍是紧测地空间：记 $\Gamma$ 为 $X$ 上全体常速极小测地线 $\gamma\colon [0,1]\to X$ 组成的紧空间，$e_t(\gamma) := \gamma(t)$ 为求值映射。任一 $\mathcal{P}_2(X)$ 中的常速极小测地线 $\{\mu_t\}_{t\in[0,1]}$ 均可表示为**位移插值**（displacement interpolation）：存在 $\Gamma$ 上的概率测度 $\Pi$（**最优动态传输计划**），使得 $(e_0, e_1)_*\Pi$ 达到 (7.7) 的最小值，且 $\mu_t = (e_t)_*\Pi$。在光滑紧黎曼流形上，若 $\mu_0 \ll \mathrm{d}\operatorname{Vol}_g$，则由 Brenier–McCann 定理，最优传输由某个 $(d^2/2)$-凹势函数 $\varphi$ 的梯度映射 $F_t(x) = \exp_x(-t\nabla\varphi(x))$ 唯一实现，即 $\mu_t = (F_t)_*\mu_0$（在欧氏情形下，本节的 $(d^2/2)$-凹势 $\varphi$ 与卷六·第 17 章的凸势 $\phi$ 满足 $\phi(x)=\frac{1}{2}|x|^2-\varphi(x)$）。
+当 $(X, d)$ 紧时，记 $\mathcal{P}_2(X) \coloneqq (\mathcal{P}(X), W_2)$，其拓扑恰为弱-$*$ 拓扑，且 $\mathcal{P}_2(X)$ 本身仍是紧测地空间：记 $\Gamma$ 为 $X$ 上全体常速极小测地线 $\gamma\colon [0,1]\to X$ 组成的紧空间，$e_t(\gamma) \coloneqq \gamma(t)$ 为求值映射。任一 $\mathcal{P}_2(X)$ 中的常速极小测地线 $\{\mu_t\}_{t\in[0,1]}$ 均可表示为**位移插值**（displacement interpolation）：存在 $\Gamma$ 上的概率测度 $\Pi$（**最优动态传输计划**），使得 $(e_0, e_1)_*\Pi$ 达到 (7.7) 的最小值，且 $\mu_t = (e_t)_*\Pi$。在光滑紧黎曼流形上，若 $\mu_0 \ll \mathrm{d}\operatorname{Vol}_g$，则由 Brenier–McCann 定理，最优传输由某个 $(d^2/2)$-凹势函数 $\varphi$ 的梯度映射 $F_t(x) = \exp_x(-t\nabla\varphi(x))$ 唯一实现，即 $\mu_t = (F_t)_*\mu_0$（在欧氏情形下，本节的 $(d^2/2)$-凹势 $\varphi$ 与卷六·第 17 章的凸势 $\phi$ 满足 $\phi(x)=\frac{1}{2}|x|^2-\varphi(x)$）。
 
 > [!NOTE] 定义 7.14（Boltzmann 熵与 $\mathrm{CD}(K,\infty)$ 条件）
 > 设 $(X, d, \mathfrak{m})$ 为紧度量测度空间。对 $\mu \in \mathcal{P}_2(X)$ 作 Lebesgue 分解 $\mu = \rho\mathfrak{m} + \mu^s$，定义**相对 Boltzmann 熵泛函**
 >
 > $$
 > \operatorname{Ent}_{\mathfrak{m}}(\mu)
-> := \begin{cases}
+> \coloneqq \begin{cases}
 >   \displaystyle\int_X \rho\ln\rho\,\mathrm{d}\mathfrak{m}, & \mu = \rho\mathfrak{m} \ll \mathfrak{m}, \\[6pt]
 >   +\infty, & \mu^s \neq 0.
 > \end{cases}
@@ -350,7 +350,7 @@ Alexandrov 空间 $\mathrm{CBB}(k)$ 刻画了截面曲率下界在 $d_{\mathrm{G
 > 设 $K \in {\mathbb{R}}$，$N \in (1, \infty)$。对 $\theta \ge 0$ 与 $t \in [0, 1]$，定义**正弦变形系数**
 >
 > $$
-> \sigma^{(t)}_{K,N}(\theta) :=
+> \sigma^{(t)}_{K,N}(\theta) \coloneqq
 > \begin{cases}
 >   \dfrac{\sin\bigl(t\theta\sqrt{K/N}\bigr)}{\sin\bigl(\theta\sqrt{K/N}\bigr)},
 >     & K > 0,\; 0 < \theta < \pi\sqrt{N/K}, \\[8pt]
@@ -360,14 +360,14 @@ Alexandrov 空间 $\mathrm{CBB}(k)$ 刻画了截面曲率下界在 $d_{\mathrm{G
 > \end{cases}
 > $$
 >
-> （当 $K>0$ 且 $\theta \ge \pi\sqrt{N/K}$ 时令 $\sigma^{(t)}_{K,N}(\theta) := +\infty$），并定义**曲率-维数变形系数**
+> （当 $K>0$ 且 $\theta \ge \pi\sqrt{N/K}$ 时令 $\sigma^{(t)}_{K,N}(\theta) \coloneqq +\infty$），并定义**曲率-维数变形系数**
 >
 > $$
 > \tau^{(t)}_{K,N}(\theta)
-> := t^{1/N}\bigl(\sigma^{(t)}_{K,N-1}(\theta)\bigr)^{1-1/N}.
+> \coloneqq t^{1/N}\bigl(\sigma^{(t)}_{K,N-1}(\theta)\bigr)^{1-1/N}.
 > $$
 >
-> 对每个 $N' \ge N$，定义**Rényi 熵泛函** $\mathcal{S}_{N'}(\mu|\mathfrak{m}) := -\int_X \rho^{1-1/N'}\,\mathrm{d}\mathfrak{m}$（其中 $\mu = \rho\mathfrak{m} + \mu^s$）。称 $(X, d, \mathfrak{m})$ 满足**$\mathrm{CD}(K, N)$ 条件**，若对任意绝对连续测度 $\mu_0 = \rho_0\mathfrak{m},\, \mu_1 = \rho_1\mathfrak{m} \in \mathcal{P}_2(X)$，存在最优动态传输计划 $\Pi$（令 $\pi = (e_0,e_1)_*\Pi,\,\mu_t = (e_t)_*\Pi$），使得对一切 $N' \ge N$ 与 $t \in [0,1]$ 成立：
+> 对每个 $N' \ge N$，定义**Rényi 熵泛函** $\mathcal{S}_{N'}(\mu|\mathfrak{m}) \coloneqq -\int_X \rho^{1-1/N'}\,\mathrm{d}\mathfrak{m}$（其中 $\mu = \rho\mathfrak{m} + \mu^s$）。称 $(X, d, \mathfrak{m})$ 满足**$\mathrm{CD}(K, N)$ 条件**，若对任意绝对连续测度 $\mu_0 = \rho_0\mathfrak{m},\, \mu_1 = \rho_1\mathfrak{m} \in \mathcal{P}_2(X)$，存在最优动态传输计划 $\Pi$（令 $\pi = (e_0,e_1)_*\Pi,\,\mu_t = (e_t)_*\Pi$），使得对一切 $N' \ge N$ 与 $t \in [0,1]$ 成立：
 >
 > $$
 > \begin{aligned}
@@ -379,12 +379,12 @@ Alexandrov 空间 $\mathrm{CBB}(k)$ 刻画了截面曲率下界在 $d_{\mathrm{G
 > \end{aligned} \tag{7.9}
 > $$
 
-当 $K = 0$ 时，$\tau^{(t)}_{0,N'}(\theta) \equiv t$，不等式 (7.9) 退化为 Rényi 熵 $\mathcal{S}_{N'}(\mu_t|\mathfrak{m})$（或等价地 $H_{N',\mathfrak{m}}(\mu) := N' + N'\mathcal{S}_{N'}(\mu|\mathfrak{m}) \ge 0$）沿 $W_2$-测地线的普通位移凸性。由对数极限 $\lim_{N'\to\infty} N'(1 - r^{-1/N'}) = \ln r$ 可知，任何 $\mathrm{CD}(K, N)$ 空间必满足 $\mathrm{CD}(K, \infty)$。
+当 $K = 0$ 时，$\tau^{(t)}_{0,N'}(\theta) \equiv t$，不等式 (7.9) 退化为 Rényi 熵 $\mathcal{S}_{N'}(\mu_t|\mathfrak{m})$（或等价地 $H_{N',\mathfrak{m}}(\mu) \coloneqq N' + N'\mathcal{S}_{N'}(\mu|\mathfrak{m}) \ge 0$）沿 $W_2$-测地线的普通位移凸性。由对数极限 $\lim_{N'\to\infty} N'(1 - r^{-1/N'}) = \ln r$ 可知，任何 $\mathrm{CD}(K, N)$ 空间必满足 $\mathrm{CD}(K, \infty)$。
 
 为何最优传输下的熵凸性恰好捕捉了 Ricci 曲率张量？下面定理及其 Jacobian 凹性推导揭示了这一直接联系。
 
 > [!IMPORTANT] 定理 7.16（光滑流形上 $\mathrm{CD}(K, N)$ 的等价刻画）
-> 设 $(M^n, g)$ 为完备光滑黎曼流形，$\mathfrak{m} = e^{-\Psi}\mathrm{d}\operatorname{Vol}_g$（$\Psi \in C^\infty(M)$）。定义 $N$-Bakry–Émery Ricci 张量：当 $N = \infty$ 时 $\operatorname{Ric}_\infty := \operatorname{Ric} + \operatorname{Hess}\Psi$；当 $n < N < \infty$ 时 $\operatorname{Ric}_N := \operatorname{Ric} + \operatorname{Hess}\Psi - \frac{1}{N-n}\mathrm{d}\Psi \otimes \mathrm{d}\Psi$；当 $N = n$ 时要求 $\Psi$ 为常值且 $\operatorname{Ric}_n := \operatorname{Ric}$。则
+> 设 $(M^n, g)$ 为完备光滑黎曼流形，$\mathfrak{m} = e^{-\Psi}\mathrm{d}\operatorname{Vol}_g$（$\Psi \in C^\infty(M)$）。定义 $N$-Bakry–Émery Ricci 张量：当 $N = \infty$ 时 $\operatorname{Ric}_\infty \coloneqq \operatorname{Ric} + \operatorname{Hess}\Psi$；当 $n < N < \infty$ 时 $\operatorname{Ric}_N \coloneqq \operatorname{Ric} + \operatorname{Hess}\Psi - \frac{1}{N-n}\mathrm{d}\Psi \otimes \mathrm{d}\Psi$；当 $N = n$ 时要求 $\Psi$ 为常值且 $\operatorname{Ric}_n \coloneqq \operatorname{Ric}$。则
 >
 > $$
 > (M, d_g, \mathfrak{m}) \text{ 满足 } \mathrm{CD}(K, N)
@@ -398,16 +398,16 @@ Alexandrov 空间 $\mathrm{CBB}(k)$ 刻画了截面曲率下界在 $d_{\mathrm{G
 
 $$
 \rho_t\bigl(F_t(x)\bigr)\,J_t(x) = \rho_0(x),
-\qquad J_t(x) := \det\bigl(\mathrm{d} F_t(x)\bigr) > 0.
+\qquad J_t(x) \coloneqq \det\bigl(\mathrm{d} F_t(x)\bigr) > 0.
 $$
 
-沿测地线 $\gamma(t) = F_t(x)$ 选取平行正交标架，将变分 Jacobi 场矩阵记为 $A(t) = \mathrm{d} F_t(x)$，它满足矩阵 Jacobi 方程 $A''(t) + R(t)A(t) = 0$，其中 $R_{ij}(t) = \langle \operatorname{Riem}(e_i, \dot\gamma)\dot\gamma, e_j\rangle$（按本卷曲率约定，Jacobi 方程为 $J'' + \operatorname{Riem}(J, \dot\gamma)\dot\gamma = 0$），故 $\operatorname{tr} R(t) = \operatorname{Ric}(\dot\gamma, \dot\gamma)$。令对数导数矩阵 $U(t) := A'(t)A(t)^{-1}$。因为 $F_t$ 为梯度型映射，$U(t)$ 是对称矩阵且满足矩阵 Riccati 方程：
+沿测地线 $\gamma(t) = F_t(x)$ 选取平行正交标架，将变分 Jacobi 场矩阵记为 $A(t) = \mathrm{d} F_t(x)$，它满足矩阵 Jacobi 方程 $A''(t) + R(t)A(t) = 0$，其中 $R_{ij}(t) = \langle \operatorname{Riem}(e_i, \dot\gamma)\dot\gamma, e_j\rangle$（按本卷曲率约定，Jacobi 方程为 $J'' + \operatorname{Riem}(J, \dot\gamma)\dot\gamma = 0$），故 $\operatorname{tr} R(t) = \operatorname{Ric}(\dot\gamma, \dot\gamma)$。令对数导数矩阵 $U(t) \coloneqq A'(t)A(t)^{-1}$。因为 $F_t$ 为梯度型映射，$U(t)$ 是对称矩阵且满足矩阵 Riccati 方程：
 
 $$
 U'(t) + U(t)^2 + R(t) = 0.
 $$
 
-引入体积元的 $n$ 次方根 $D(t) := J_t(x)^{1/n} = (\det A(t))^{1/n}$。由 Jacobi 行列式求导公式 $(\ln J_t)' = \operatorname{tr} U$ 得 $D'/D = \frac{1}{n}\operatorname{tr} U$，再次求导并应用对称矩阵的 Cauchy–Schwarz 不等式 $\operatorname{tr}(U^2) \ge \frac{1}{n}(\operatorname{tr} U)^2$，立即推出**Jacobian 凹性微分不等式**：
+引入体积元的 $n$ 次方根 $D(t) \coloneqq J_t(x)^{1/n} = (\det A(t))^{1/n}$。由 Jacobi 行列式求导公式 $(\ln J_t)' = \operatorname{tr} U$ 得 $D'/D = \frac{1}{n}\operatorname{tr} U$，再次求导并应用对称矩阵的 Cauchy–Schwarz 不等式 $\operatorname{tr}(U^2) \ge \frac{1}{n}(\operatorname{tr} U)^2$，立即推出**Jacobian 凹性微分不等式**：
 
 $$
 \begin{aligned}
@@ -418,9 +418,9 @@ $$
 \end{aligned} \tag{7.10}
 $$
 
-当 $\operatorname{Ric} \ge K g$ 时，(7.10) 给出 $D''(t) + \frac{K}{n}|\dot\gamma|^2 D(t) \le 0$，由 Sturm 比较定理得 $D(t) \ge \sigma^{(1-t)}_{K,n}(|\dot\gamma|)D(0) + \sigma^{(t)}_{K,n}(|\dot\gamma|)D(1)$。要得到精确的系数 $\tau^{(t)}_{K,N}$，还须把 $A(t)$ 按 $\dot\gamma$ 方向与其正交补分解为 $J_t = J^{\parallel}_t J^{\perp}_t$：一维因子 $J^{\parallel}_t$ 关于 $t$ 凹（不受曲率影响），而对 $(n-1)$ 维因子重复上述 Riccati 论证得 $f := (J^{\perp}_t)^{1/(n-1)}$ 满足 $f'' + \frac{K|\dot\gamma|^2}{n-1}f \le 0$；当 $n \le N$ 时 $f^{(n-1)/(N-1)}$ 满足同型不等式（常数换为 $\frac{K|\dot\gamma|^2}{N-1}$），再对 $J_t^{1/N} = (J^{\parallel}_t)^{1/N}\bigl((J^{\perp}_t)^{1/(N-1)}\bigr)^{(N-1)/N}$ 用 Hölder 不等式合并，即得 $J_t(x)^{1/N} \ge \tau^{(1-t)}_{K,N}(|\dot\gamma|)J_0(x)^{1/N} + \tau^{(t)}_{K,N}(|\dot\gamma|)J_1(x)^{1/N}$；再代回 Monge–Ampère 关系 $\rho_t(F_t(x))^{-1/N} = \rho_0(x)^{-1/N} J_t(x)^{1/N}$ 并积分，即得 (7.9)（同理对 $\ln J_t = n\ln D$ 求二阶导得 $(\ln J_t)'' \le -K|\dot\gamma|^2$，积分即得 (7.8)）。反之，将熵凸性应用于支集集中在某点 $p$ 极小邻域内的测试测度，沿任意方向 $v \in T_p M$ 作二阶展开即可逐点反推出 $\operatorname{Ric}(v,v) \ge K|v|^2$ 与 $n \le N$。 $\blacksquare$
+当 $\operatorname{Ric} \ge K g$ 时，(7.10) 给出 $D''(t) + \frac{K}{n}|\dot\gamma|^2 D(t) \le 0$，由 Sturm 比较定理得 $D(t) \ge \sigma^{(1-t)}_{K,n}(|\dot\gamma|)D(0) + \sigma^{(t)}_{K,n}(|\dot\gamma|)D(1)$。要得到精确的系数 $\tau^{(t)}_{K,N}$，还须把 $A(t)$ 按 $\dot\gamma$ 方向与其正交补分解为 $J_t = J^{\parallel}_t J^{\perp}_t$：一维因子 $J^{\parallel}_t$ 关于 $t$ 凹（不受曲率影响），而对 $(n-1)$ 维因子重复上述 Riccati 论证得 $f \coloneqq (J^{\perp}_t)^{1/(n-1)}$ 满足 $f'' + \frac{K|\dot\gamma|^2}{n-1}f \le 0$；当 $n \le N$ 时 $f^{(n-1)/(N-1)}$ 满足同型不等式（常数换为 $\frac{K|\dot\gamma|^2}{N-1}$），再对 $J_t^{1/N} = (J^{\parallel}_t)^{1/N}\bigl((J^{\perp}_t)^{1/(N-1)}\bigr)^{(N-1)/N}$ 用 Hölder 不等式合并，即得 $J_t(x)^{1/N} \ge \tau^{(1-t)}_{K,N}(|\dot\gamma|)J_0(x)^{1/N} + \tau^{(t)}_{K,N}(|\dot\gamma|)J_1(x)^{1/N}$；再代回 Monge–Ampère 关系 $\rho_t(F_t(x))^{-1/N} = \rho_0(x)^{-1/N} J_t(x)^{1/N}$ 并积分，即得 (7.9)（同理对 $\ln J_t = n\ln D$ 求二阶导得 $(\ln J_t)'' \le -K|\dot\gamma|^2$，积分即得 (7.8)）。反之，将熵凸性应用于支集集中在某点 $p$ 极小邻域内的测试测度，沿任意方向 $v \in T_p M$ 作二阶展开即可逐点反推出 $\operatorname{Ric}(v,v) \ge K|v|^2$ 与 $n \le N$。 $\blacksquare$
 
-这一综合刻画的最大威力在于它在测度 Gromov–Hausdorff 极限下完全稳定，并无需任何光滑性即可推出经典体积与直径比较定理。
+这一综合刻画的核心优势在于它在测度 Gromov–Hausdorff 极限下保持稳定，并无需任何光滑性即可推出经典体积与直径比较定理。
 
 > [!IMPORTANT] 定理 7.17（测度 GH 稳定性与非光滑比较定理）
 > 1. **稳定性**：设紧度量测度空间列 $(X_i, d_i, \mathfrak{m}_i)$ 在测度 Gromov–Hausdorff 意义下收敛至 $(X, d, \mathfrak{m})$（即存在 $\varepsilon_i$-等距 $f_i\colon X_i \to X$，$\varepsilon_i \to 0$，使 $(f_i)_*\mathfrak{m}_i \rightharpoonup \mathfrak{m}$ 弱-$*$ 收敛）。若每个 $(X_i, d_i, \mathfrak{m}_i)$ 均满足 $\mathrm{CD}(K, N)$（或 $\mathrm{CD}(K, \infty)$），则极限空间 $(X, d, \mathfrak{m})$ 亦满足 $\mathrm{CD}(K, N)$（或 $\mathrm{CD}(K, \infty)$）。
@@ -487,7 +487,7 @@ $$
 > }
 >
 >
-> 需要警惕的是，单纯的 $\mathrm{CD}(K,N)$ 允许**非黎曼的 Finsler 空间**：例如赋以 $\ell_\infty$ 范数的欧氏空间 $({\mathbb{R}}^n, \|\cdot\|_\infty, \mathcal{L}^n)$ 满足 $\mathrm{CD}(0, n)$（因为平行平移仍是最优传输且体积元为常数），但其度量并不由内积诱导，Cheeger 能量并非二次型。为在非光滑世界精确分离出“无穷小希尔伯特型”的广义黎曼空间，现代理论在 $\mathrm{CD}(K,N)$ 上追加**无穷小希尔伯特条件**（即 Sobolev 空间 $W^{1,2}(X,d,\mathfrak{m})$ 是希尔伯特空间），从而定义**$\mathrm{RCD}(K,N)$ 空间**；在此框架下，Cheeger–Gromoll 分裂定理与光滑 Ricci 极限空间的结构理论得以完整重建。
+> 需要警惕的是，单纯的 $\mathrm{CD}(K,N)$ 允许**非黎曼的 Finsler 空间**：例如赋以 $\ell_\infty$ 范数的欧氏空间 $({\mathbb{R}}^n, \|\cdot\|_\infty, \mathcal{L}^n)$ 满足 $\mathrm{CD}(0, n)$（因为平行平移仍是最优传输且体积元为常数），但其度量并不由内积诱导，Cheeger 能量并非二次型。为在非光滑世界精确分离出“无穷小 Hilbert 型”的广义黎曼空间，现代理论在 $\mathrm{CD}(K,N)$ 上追加**无穷小 Hilbert 条件**（即 Sobolev 空间 $W^{1,2}(X,d,\mathfrak{m})$ 是 Hilbert 空间），从而定义**$\mathrm{RCD}(K,N)$ 空间**；在此框架下，Cheeger–Gromoll 分裂定理与光滑 Ricci 极限空间的结构理论得以完整重建。
 
 ## 7.4 几何镜像：Gromov–Hausdorff 塌缩与 $\mathrm{CAT}(0)$ 比较检验
 
@@ -495,7 +495,7 @@ $$
 
 #### 数值与代码镜像：扁平环面塌缩、对应优化与树/圆周曲率检验
 
-本节用自包含的 `numpy`/`scipy` 程序数值验证本章两大核心定理：（1）构造离散平坦环面网格 $S^1_1 \times S^1_\varepsilon$ 与圆周 $S^1_1$ 的内蕴距离矩阵，随 $\varepsilon \to 0$ 对比直径下界 $\frac{1}{2}|\operatorname{diam}(X)-\operatorname{diam}(Y)|$ 与投影对应关系给出的上界 $\frac{1}{2}\operatorname{dis}(R_\pi) = \frac{\pi}{2}\varepsilon$，并在 $8\times 4$ 环面上用贪心对齐加坐标下降直接优化对应关系失真度；（2）在 12 顶点加权树图的最短路度量与 36 点单位圆周 $S^1$ 上随机抽样三元组 $(p, x, y)$ 及测地线段内点 $z \in ]xy[$，计算 $\mathrm{CAT}(0)$ 平方距离缺陷 $\Delta := d(p,z)^2 - [(1-t)d(p,x)^2 + t\,d(p,y)^2 - t(1-t)d(x,y)^2]$，直观验证树满足 $\Delta \le 0$ 而 $S^1$ 违背整体 $\mathrm{CAT}(0)$。
+本节用自包含的 `numpy`/`scipy` 程序数值验证本章两大核心定理：(1) 构造离散平坦环面网格 $S^1_1 \times S^1_\varepsilon$ 与圆周 $S^1_1$ 的内蕴距离矩阵，随 $\varepsilon \to 0$ 对比直径下界 $\frac{1}{2}|\operatorname{diam}(X)-\operatorname{diam}(Y)|$ 与投影对应关系给出的上界 $\frac{1}{2}\operatorname{dis}(R_\pi) = \frac{\pi}{2}\varepsilon$，并在 $8\times 4$ 环面上用贪心对齐加坐标下降直接优化对应关系失真度；(2) 在 12 顶点加权树图的最短路度量与 36 点单位圆周 $S^1$ 上随机抽样三元组 $(p, x, y)$ 及测地线段内点 $z \in ]xy[$，计算 $\mathrm{CAT}(0)$ 平方距离缺陷 $\Delta \coloneqq d(p,z)^2 - [(1-t)d(p,x)^2 + t\,d(p,y)^2 - t(1-t)d(x,y)^2]$，直观验证树满足 $\Delta \le 0$ 而 $S^1$ 违背整体 $\mathrm{CAT}(0)$。
 
 ——
 
@@ -596,7 +596,7 @@ Tree: n=1812 viol=0 min=-20.7529 max=1.07e-14
 S1:   n=6648 viol=2254 min=-3.55e-15 max=9.7478
 ```
 
-结果清晰印证了理论断言：（1）随着细半径 $\varepsilon$ 从 $0.50$ 降至 $0.01$，环面塌缩的投影上界精确服从 $\frac{\pi}{2}\varepsilon$（$0.78540 \to 0.01571$），直径下界服从 $\frac{\pi}{2}(\sqrt{1+\varepsilon^2}-1)$ 阶的 $O(\varepsilon^2)$ 衰减；在不提供投影先验的盲搜优化中，贪心对齐与坐标下降自动找回了精确最优值 $0.15708 = \frac{\pi}{2}\times 0.10$。（2）在加权树图的 1812 次细瘦三角形检验中违背次数严格为 $0$（最大缺陷为浮点舍入 $1.07\times 10^{-14}$，最小达 $-20.7529$，反映三叉星的强烈负曲率细瘦效应）；相反，单位圆周 $S^1$ 在 6648 次检验中出现 2254 次违背，最大正缺陷达 $+9.7478 \approx \pi^2$（对应近对径测地弧与对侧顶点），直观刻画了“局部平坦却因非单连通而丧失整体 $\mathrm{CAT}(0)$ 性”的拓扑障碍。
+结果清晰印证了理论断言：(1) 随着细半径 $\varepsilon$ 从 $0.50$ 降至 $0.01$，环面塌缩的投影上界精确服从 $\frac{\pi}{2}\varepsilon$（$0.78540 \to 0.01571$），直径下界服从 $\frac{\pi}{2}(\sqrt{1+\varepsilon^2}-1)$ 阶的 $O(\varepsilon^2)$ 衰减；在不提供投影先验的盲搜优化中，贪心对齐与坐标下降自动找回了精确最优值 $0.15708 = \frac{\pi}{2}\times 0.10$。(2) 在加权树图的 1812 次细瘦三角形检验中违背次数严格为 $0$（最大缺陷为浮点舍入 $1.07\times 10^{-14}$，最小达 $-20.7529$，反映三叉星的强烈负曲率细瘦效应）；相反，单位圆周 $S^1$ 在 6648 次检验中出现 2254 次违背，最大正缺陷达 $+9.7478 \approx \pi^2$（对应近对径测地弧与对侧顶点），直观刻画了“局部平坦却因非单连通而丧失整体 $\mathrm{CAT}(0)$ 性”的拓扑障碍。
 
 ## 本章习题
 
@@ -609,7 +609,7 @@ $$
 \le \frac{\pi}{2}\varepsilon.
 $$
 3. **7.3** **[进阶]**  设 $(X, d)$ 为完备 $\mathrm{CAT}(0)$ 空间，$C \subset X$ 为非空闭凸子集（即连接 $C$ 中任意两点的唯一测地线全落于 $C$ 内）。利用平方距离强凸不等式 (7.4) 证明：对任意 $p \in X$ 存在唯一的最近点 $\pi_C(p) \in C$ 实现 $\operatorname{dist}(p, C)$，且投影映射 $\pi_C\colon X \to C$ 是 $1$-Lipschitz 映射。
-4. **7.4** **[进阶]**  设 $L$ 是 $\mathrm{CBB}(k)$ 空间，$G$ 是通过等距变换作用于 $L$ 的紧拓扑群。在轨道空间 $L/G$ 上赋以轨道距离 $d(Gx, Gy) := \inf_{g \in G} d_L(x, g\cdot y)$。直接利用四点比较不等式 (7.3) 证明：当 $k \le 0$ 时 $L/G$ 是整体 $\mathrm{CBB}(k)$ 空间；当 $k > 0$ 时 $L/G$ 中任意半径小于 $D_k/4$ 的开球满足 $\mathrm{CBB}(k)$ 比较（从而 ${\mathbb{RP}}^n = S^n/\{\pm 1\}$ 是局部 $\mathrm{CBB}(1)$ 空间）。
+4. **7.4** **[进阶]**  设 $L$ 是 $\mathrm{CBB}(k)$ 空间，$G$ 是通过等距变换作用于 $L$ 的紧拓扑群。在轨道空间 $L/G$ 上赋以轨道距离 $d(Gx, Gy) \coloneqq \inf_{g \in G} d_L(x, g\cdot y)$。直接利用四点比较不等式 (7.3) 证明：当 $k \le 0$ 时 $L/G$ 是整体 $\mathrm{CBB}(k)$ 空间；当 $k > 0$ 时 $L/G$ 中任意半径小于 $D_k/4$ 的开球满足 $\mathrm{CBB}(k)$ 比较（从而 ${\mathbb{RP}}^n = S^n/\{\pm 1\}$ 是局部 $\mathrm{CBB}(1)$ 空间）。
 5. **7.5** **[挑战]**  设 $(M^n, g)$ 为完备光滑紧黎曼流形，取参考测度 $\mathfrak{m} = \mathrm{d}\operatorname{Vol}_g$。设 $\mu_t = (F_t)_*\mu_0 = \rho_t\,\mathrm{d}\operatorname{Vol}_g$ 为连接光滑正密度测度 $\mu_0, \mu_1$ 的 Brenier–McCann 位移插值，其中 $F_t(x) = \exp_x(-t\nabla\varphi(x))$ 且 $\mathrm{d} F_t$ 在 $[0,1]$ 上光滑非奇异。结合 Jacobian 凹性不等式 (7.10)，完整证明：若 $\operatorname{Ric}_g \ge K g$，则
 
 $$

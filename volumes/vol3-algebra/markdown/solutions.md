@@ -30,7 +30,7 @@ $$
 \beta(S, S') = \sum_{i,j} s_{ij}s'_{ij}, \qquad \beta(K, K') = -\sum_{i,j} k_{ij}k'_{ij}.
 $$
 
-  在 $\mathcal{S}$ 中取基 $E_{ii}$（$1 \le i \le n$）与 $(E_{ij} + E_{ji})/\sqrt2$（$i < j$），在 $\mathcal{K}$ 中取基 $(E_{ij} - E_{ji})/\sqrt2$（$i < j$）。同一子空间中不同基元素的支撑不相交，每个基元素的元素平方和为 $1$，因此在合并的基下 $\beta$ 的 Gram 矩阵为 $\operatorname{diag}(I_{n(n+1)/2}, -I_{n(n-1)/2})$。其行列式非零，$\beta$ 非退化；由定理 1.25，惯性指数为 $\bigl(\tfrac{n(n+1)}2, \tfrac{n(n-1)}2\bigr)$。例如 $n = 2$ 时 $\operatorname{tr}(A^2) = a_{11}^2 + a_{22}^2 + \tfrac12(a_{12} + a_{21})^2 - \tfrac12(a_{12} - a_{21})^2$，惯性指数为 $(3, 1)$。
+  在 $\mathcal{S}$ 中取基 $E_{ii}$（$1 \le i \le n$）与 $(E_{ij} + E_{ji})/\sqrt2$（$i < j$），在 $\mathcal{K}$ 中取基 $(E_{ij} - E_{ji})/\sqrt2$（$i < j$）。同一子空间中不同基元素的支集不相交，每个基元素的元素平方和为 $1$，因此在合并的基下 $\beta$ 的 Gram 矩阵为 $\operatorname{diag}(I_{n(n+1)/2}, -I_{n(n-1)/2})$。其行列式非零，$\beta$ 非退化；由定理 1.25，惯性指数为 $\bigl(\tfrac{n(n+1)}2, \tfrac{n(n-1)}2\bigr)$。例如 $n = 2$ 时 $\operatorname{tr}(A^2) = a_{11}^2 + a_{22}^2 + \tfrac12(a_{12} + a_{21})^2 - \tfrac12(a_{12} - a_{21})^2$，惯性指数为 $(3, 1)$。
 
   **(b)** 对 $\alpha = u + v\sqrt d$（$u, v \in {\mathbb{Q}}$）有 $\operatorname{Tr}_{K/{\mathbb{Q}}}(\alpha) = 2u$。于是 $\operatorname{Tr}(1) = 2$，$\operatorname{Tr}(\sqrt d) = 0$，$\operatorname{Tr}(\sqrt d \cdot \sqrt d) = \operatorname{Tr}(d) = 2d$，迹型在基 $1, \sqrt d$ 下的 Gram 矩阵为 $\operatorname{diag}(2, 2d)$，即迹型 $\cong \langle 2, 2d\rangle$。$d \ne 0$ 故非退化，判别式 $4d \equiv d \pmod{{\mathbb{Q}}^{\times 2}}$。扩张到 ${\mathbb{R}}$ 后 $\langle 2, 2d\rangle \cong \langle 1, \operatorname{sgn} d\rangle$：$d > 0$ 时惯性指数为 $(2, 0)$，$d < 0$ 时为 $(1, 1)$。
 
@@ -96,7 +96,7 @@ $$
 
 **1.5.** **(a)** 若 $AB = BA$，归纳得 $A^jB = BA^j$，从而 $f(A)B = Bf(A)$ 对一切 $f \in k[x]$ 成立，即 $B(f \cdot v) = f \cdot Bv$，$B$ 是 $V_A$ 的 $k[x]$-模自同态；反之 $k[x]$-线性映射与 $x$ 的作用即 $A$ 交换（定义 1.1）。故 $\mathcal{C}(A) = \operatorname{End}_{k[x]}(V_A)$ 作为 $\operatorname{End}_k(V)$ 的子代数相等。
 
-  设 $a, b \in k[x]$ 非零。$\varphi \mapsto \varphi(\bar 1)$ 把 $\operatorname{Hom}_{k[x]}(k[x]/(a), M)$ 同构地映到 $\{u \in M : au = 0\}$：$\varphi$ 由 $\varphi(\bar 1)$ 决定，而 $\bar h \mapsto hu$ 良定当且仅当 $au = 0$。取 $M = k[x]/(b)$，令 $g = \gcd(a, b)$，$a = ga'$，$b = gb'$，$\gcd(a', b') = 1$。对 $u \in k[x]$，
+  设 $a, b \in k[x]$ 非零。$\varphi \mapsto \varphi(\bar 1)$ 把 $\operatorname{Hom}_{k[x]}(k[x]/(a), M)$ 同构地映到 $\{u \in M : au = 0\}$：$\varphi$ 由 $\varphi(\bar 1)$ 决定，而 $\bar h \mapsto hu$ 良定义当且仅当 $au = 0$。取 $M = k[x]/(b)$，令 $g = \gcd(a, b)$，$a = ga'$，$b = gb'$，$\gcd(a', b') = 1$。对 $u \in k[x]$，
   
 $$
 b \mid au \iff b' \mid a'u \iff b' \mid u,
@@ -252,7 +252,7 @@ $$
 
   二者不同构：${\mathbb{Z}}/45$ 含 $45$ 阶元，而 ${\mathbb{Z}}/3 \times {\mathbb{Z}}/15$ 的每个元素 $x$ 满足 $15x = 0$。两个群的阶都是 $45$，所以两种情形都确实出现。
 
-**2.3.** 取一个双射 $G \cong \{1, \dots, 2m\}$ 把 $\operatorname{Sym}(G)$ 等同于 $S_{2m}$。换一个双射相当于用 $S_{2m}$ 中某个元素共轭，而 $\operatorname{sgn}$ 是到交换群的同态，在共轭下不变，所以 $\operatorname{Sym}(G)$ 上的 $\operatorname{sgn}$ 良定。
+**2.3.** 取一个双射 $G \cong \{1, \dots, 2m\}$ 把 $\operatorname{Sym}(G)$ 等同于 $S_{2m}$。换一个双射相当于用 $S_{2m}$ 中某个元素共轭，而 $\operatorname{sgn}$ 是到交换群的同态，在共轭下不变，所以 $\operatorname{Sym}(G)$ 上的 $\operatorname{sgn}$ 良定义。
 
   **(a)** 因 $2 \mid 2m$，由定理 2.8 存在 $2$ 阶元 $t$。$\lambda(t)$ 是 $g \mapsto tg$。由 $t \ne 1$ 得 $tg \ne g$，所以 $\lambda(t)$ 没有不动点；又 $\lambda(t)^2 = \lambda(t^2) = \mathrm{id}$。因此 $\langle\lambda(t)\rangle$ 的每个轨道恰为两元集 $\{g, tg\}$（即右陪集 $\langle t\rangle g$），这些轨道划分 $G$，共有 $2m/2 = m$ 个，$\lambda(t)$ 在每个轨道上交换两个元素。于是 $\lambda(t)$ 是 $m$ 个不交对换 $(g\ \, tg)$ 之积，$\operatorname{sgn}\lambda(t) = (-1)^m = -1$，因为 $m$ 为奇数。
 
@@ -590,7 +590,7 @@ print("Sym2 =", sym2, dec(sym2))
 print("Alt2 =", alt2, dec(alt2))
 ```
 
-  **运行结果。** (a) 列按轮换型依次为 $(1^5), (2,1^3), (2^2,1), (3,1^2), (3,2), (4,1), (5)$，中心化子阶为 $[120, 12, 8, 6, 6, 4, 5]$；程序打印的七行特征标如下表，`rows orthonormal` 与 `columns orthogonal` 均为 `True`，各步 `assert` 通过，`FS indicators of S5` 为 $[1, 1, 1, 1, 1, 1, 1]$。
+  **运行结果。** (a) 列按轮换型依次为 $(1^5), (2,1^3), (2^2,1), (3,1^2), (3,2), (4,1), (5) $，中心化子阶为 $[120, 12, 8, 6, 6, 4, 5]$；程序打印的七行特征标如下表，`rows orthonormal` 与 `columns orthogonal` 均为 `True`，各步 `assert` 通过，`FS indicators of S5` 为 $[1, 1, 1, 1, 1, 1, 1]$。
   
 |  | $1^5$ | $21^3$ | $2^21$ | $31^2$ | $32$ | $41$ | $5$ |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -632,13 +632,13 @@ $$
 
   特别地 $1 \notin {\mathfrak{p}}$，${\mathfrak{p}} \ne R$。若 ${\mathfrak{p}} = (\delta)$，则 $\delta \mid 2$ 且 $\delta \mid 1 + \omega$，故 $\operatorname{N}(\delta)$ 整除 $\gcd(4, 6) = 2$。$\operatorname{N}(\delta) = 2$ 不可能；$\operatorname{N}(\delta) = 1$ 则 $\delta = \pm 1$，${\mathfrak{p}} = R$，也矛盾。故 ${\mathfrak{p}}$ 不是主理想。
 
-  ${\mathfrak{p}}^2$ 由 $4$、$2(1 + \omega) = 2 + 2\omega$ 与 $(1 + \omega)^2 = -4 + 2\omega$ 生成。三者都是 $2$ 的倍数，故 ${\mathfrak{p}}^2 \subseteq (2)$；又
+  ${\mathfrak{p}}^2$ 由 $4$、$2(1 + \omega) = 2 + 2\omega$ 与 $(1 + \omega)^2 = -4 + 2\omega$ 生成。三者都是 $2$ 的倍数，故 ${\mathfrak{p}}^2 \subseteq (2) $；又
   
 $$
 2 = (2 + 2\omega) - (-4 + 2\omega) - 4 \in {\mathfrak{p}}^2,
 $$
 
-  故 ${\mathfrak{p}}^2 = (2)$。于是 ${\mathfrak{p}}$ 不是主理想而 ${\mathfrak{p}}^2$ 是，${\mathfrak{p}}$ 的类在理想类群中的阶为 $2$（第 11 章）。
+  故 ${\mathfrak{p}}^2 = (2) $。于是 ${\mathfrak{p}}$ 不是主理想而 ${\mathfrak{p}}^2$ 是，${\mathfrak{p}}$ 的类在理想类群中的阶为 $2$（第 11 章）。
 
 **4.2.** 布尔环 $B$ 交换且 $2x = 0$（见定义 4.52 后的说明），并且由 $x^2 = x$ 归纳得 $x^n = x$ 对一切 $n \ge 1$ 成立。
 
@@ -837,7 +837,7 @@ $$
 
   **(b)** 由中国剩余定理，${\mathbb{Z}}/6 \oplus {\mathbb{Z}}/12 \cong {\mathbb{Z}}/2 \oplus {\mathbb{Z}}/3 \oplus {\mathbb{Z}}/4 \oplus {\mathbb{Z}}/3$，初等因子为 $2, 4, 3, 3$；而 ${\mathbb{Z}}/2 \oplus {\mathbb{Z}}/36 \cong {\mathbb{Z}}/2 \oplus {\mathbb{Z}}/4 \oplus {\mathbb{Z}}/9$，初等因子为 $2, 4, 9$。由定理 5.6(3)，二者不同构。记所论群为 $G$，具体的区分不变量是式 (5.1) 中 $p = 3$、$i = 1$ 的一项：$G/3G$ 在前者为 $({\mathbb{Z}}/3)^2$，在后者为 ${\mathbb{Z}}/3$。
 
-  **(c)** 以关系为列，关系矩阵为 $A = \left(\begin{smallmatrix} 4 & 6 \\ 6 & 4 \end{smallmatrix}\right)$，群为 $G = {\mathbb{Z}}^2/A{\mathbb{Z}}^2$。元素的最大公因数为 $2$，故 $\Delta_1 = (2)$；$\det A = 16 - 36 = -20$，故 $\Delta_2 = (20)$。由定理 5.4，不变因子为 $d_1 = 2$、$d_2 = 20/2 = 10$，于是由定理 5.6 的证明
+  **(c)** 以关系为列，关系矩阵为 $A = \left(\begin{smallmatrix} 4 & 6 \\ 6 & 4 \end{smallmatrix}\right)$，群为 $G = {\mathbb{Z}}^2/A{\mathbb{Z}}^2$。元素的最大公因数为 $2$，故 $\Delta_1 = (2) $；$\det A = 16 - 36 = -20$，故 $\Delta_2 = (20)$。由定理 5.4，不变因子为 $d_1 = 2$、$d_2 = 20/2 = 10$，于是由定理 5.6 的证明
   
 $$
 G \cong {\mathbb{Z}}/2 \oplus {\mathbb{Z}}/10 \cong {\mathbb{Z}}/2 \oplus {\mathbb{Z}}/2 \oplus {\mathbb{Z}}/5,
@@ -879,7 +879,7 @@ $$
 xI - A = \begin{pmatrix} x & 0 & 1 \\ -1 & x & 3 \\ 0 & -1 & x + 3 \end{pmatrix}.
 $$
 
-  它有元素 $-1$，故 $\Delta_1 = (1)$；第 $2, 3$ 行与第 $1, 2$ 列的二阶子式为 $\det\left(\begin{smallmatrix} -1 & x \\ 0 & -1 \end{smallmatrix}\right) = 1$，故 $\Delta_2 = (1)$；按第一行展开，
+  它有元素 $-1$，故 $\Delta_1 = (1) $；第 $2, 3$ 行与第 $1, 2$ 列的二阶子式为 $\det\left(\begin{smallmatrix} -1 & x \\ 0 & -1 \end{smallmatrix}\right) = 1$，故 $\Delta_2 = (1) $；按第一行展开，
   
 $$
 \det(xI - A) = x\bigl(x(x+3) + 3\bigr) + 1 = (x+1)^3.
@@ -1101,7 +1101,7 @@ $$
 
   即 $Z^n = B^n$，$H^n(G, M) = 0$。
 
-  **(b)** 令 $G = E/M$，$\pi\colon E \to G$ 为商映射。$M$ 作为 $G$-模时运算写成加法，在 $E$ 中计算时仍写成乘法（对 $m, m' \in M$，$E$ 中的乘积 $mm'$ 即 $m + m'$）。对 $e \in E$、$m \in M$ 令 $\pi(e)m = eme^{-1}$。它是良定的：若 $\pi(e') = \pi(e)$，则 $e' = em_0$，$m_0 \in M$，由 $M$ 交换得 $e'me'^{-1} = em_0mm_0^{-1}e^{-1} = eme^{-1}$。于是 $M$ 成为 $G$-模，$1 \to M \to E \to G \to 1$ 是定义 6.6 意义下的扩张（相容条件按构造成立）。$|G| = [E : M]$ 与 $|M|$ 互素，由 (a)，$H^1(G, M) = H^2(G, M) = 0$。
+  **(b)** 令 $G = E/M$，$\pi\colon E \to G$ 为商映射。$M$ 作为 $G$-模时运算写成加法，在 $E$ 中计算时仍写成乘法（对 $m, m' \in M$，$E$ 中的乘积 $mm'$ 即 $m + m'$）。对 $e \in E$、$m \in M$ 令 $\pi(e)m = eme^{-1}$。它是良定义的：若 $\pi(e') = \pi(e)$，则 $e' = em_0$，$m_0 \in M$，由 $M$ 交换得 $e'me'^{-1} = em_0mm_0^{-1}e^{-1} = eme^{-1}$。于是 $M$ 成为 $G$-模，$1 \to M \to E \to G \to 1$ 是定义 6.6 意义下的扩张（相容条件按构造成立）。$|G| = [E : M]$ 与 $|M|$ 互素，由 (a)，$H^1(G, M) = H^2(G, M) = 0$。
 
   *存在性*。由定理 6.7，扩张类落在 $H^2(G, M) = 0$ 中，故扩张可裂：存在群同态 $\varsigma\colon G \to E$ 使 $\pi\varsigma = \mathrm{id}$。令 $C = \varsigma(G)$。$\pi|_C$ 单而 $M = \operatorname{ker}\pi$，故 $C \cap M = 1$；对 $e \in E$，$e = \bigl(e\,\varsigma(\pi(e))^{-1}\bigr)\varsigma(\pi(e))$，第一个因子属于 $\operatorname{ker}\pi = M$，故 $MC = E$。$C$ 是补群。
 
@@ -1313,7 +1313,7 @@ $$
 
 **7.5.** **(a) 单扩张 $\Rightarrow$ 中间域有限。**设 $L = K(\gamma)$，$f = m_{\gamma,K}$，$M$ 为中间域，$g = m_{\gamma,M}$。$f \in M[x]$ 以 $\gamma$ 为根，由命题 7.4(1)，$g$ 在 $M[x]$ 中整除 $f$，从而 $g$ 是 $f$ 在 $L[x]$ 中的首一因子。令 $M_0 \subseteq M$ 为 $g$ 的系数在 $K$ 上生成的域。$g \in M_0[x]$ 在 $M$ 上不可约，故在 $M_0$ 上也不可约（$M_0[x]$ 中的分解也是 $M[x]$ 中的分解），又首一且以 $\gamma$ 为根，所以 $g = m_{\gamma,M_0}$。由 $L = M_0(\gamma) = M(\gamma)$ 与命题 7.4(1)，$[L:M_0] = \deg g = [L:M]$，再由塔定律 $[M:M_0] = 1$，即 $M = M_0$。因此 $M \mapsto m_{\gamma,M}$ 是从中间域集合到“$f$ 在 $L[x]$ 中的首一因子”集合的单射。$L[x]$ 是唯一分解整环，写 $f = \prod_i \pi_i^{e_i}$（$\pi_i$ 首一不可约），首一因子只有 $\prod_i \pi_i^{k_i}$（$0 \le k_i \le e_i$）有限个，故中间域有限。
 
-  **(a) 中间域有限 $\Rightarrow$ 单扩张。**若 $K$ 有限，则 $L$ 有限，$L^\times$ 循环（命题 7.44），其生成元 $w$ 满足 $L = K(w)$。设 $K$ 无限。先证：对任意 $\alpha, \beta \in L$，存在 $\gamma$ 使 $K(\alpha, \beta) = K(\gamma)$。映射 $c \mapsto K(\alpha + c\beta)$ 把无限集 $K$ 映到有限的中间域集合，故有 $c \ne c'$ 使 $K(\alpha + c\beta) = K(\alpha + c'\beta) =: M$。于是
+  **(a) 中间域有限 $\Rightarrow$ 单扩张。**若 $K$ 有限，则 $L$ 有限，$L^\times$ 循环（命题 7.44），其生成元 $w$ 满足 $L = K(w)$。设 $K$ 无限。先证：对任意 $\alpha, \beta \in L$，存在 $\gamma$ 使 $K(\alpha, \beta) = K(\gamma)$。映射 $c \mapsto K(\alpha + c\beta)$ 把无限集 $K$ 映到有限的中间域集合，故有 $c \ne c'$ 使 $K(\alpha + c\beta) = K(\alpha + c'\beta) \eqqcolon M$。于是
   
 $$
 \beta = \frac{(\alpha + c\beta) - (\alpha + c'\beta)}{c - c'} \in M, \qquad \alpha = (\alpha + c\beta) - c\beta \in M,
@@ -1531,7 +1531,7 @@ $$
 
   **(c)** 由例 8.40 的分圆特征标与 (a)(b)，$G = \operatorname{Gal}({\mathbb{Q}}(\zeta_{p^\infty})/{\mathbb{Q}}) \cong \Delta \times \Gamma$（拓扑群同构），$\Delta \cong {\mathbb{Z}}/(p-1)$，$\Gamma \cong {\mathbb{Z}}_p$；以下用加法记号。$G$ 交换，每个闭子群都正规。由定理 8.38(3)，满足“$M/{\mathbb{Q}}$ 是 $p^k$ 次循环扩张”的子域 $M$ 与满足 $G/H \cong {\mathbb{Z}}/p^k$ 的开子群 $H$ 一一对应。
 
-  *唯一性。*设 $H$ 是子群，$q : G \to G/H \cong {\mathbb{Z}}/p^k$。$q(\Delta)$ 的阶同时整除 $p - 1$ 与 $p^k$，故 $\Delta \subseteq H$，从而 $H = \Delta \times H'$，$H' = H \cap \Gamma$（对 $(\delta, \gamma) \in H$ 有 $(0, \gamma) = (\delta, \gamma) - (\delta, 0) \in H$）。$q|_\Gamma$ 满，故 $\Gamma/H' \cong {\mathbb{Z}}/p^k$，于是 $p^k\Gamma \subseteq H'$。由习题 8.4 解答中的准备，$\Gamma/p^k\Gamma \cong {\mathbb{Z}}_p/p^k{\mathbb{Z}}_p \cong {\mathbb{Z}}/p^k$，指数相同迫使 $H' = p^k\Gamma$，即 $H = H_k := \Delta \times p^k\Gamma$。*存在性。*$\Delta$ 有限离散，$p^k{\mathbb{Z}}_p = \operatorname{ker}({\mathbb{Z}}_p \to {\mathbb{Z}}/p^k)$ 开，故 $H_k \supseteq \{0\} \times p^k\Gamma$ 是开子群，且 $G/H_k \cong \Gamma/p^k\Gamma \cong {\mathbb{Z}}/p^k$。所以 ${\mathbb{Q}}_k = {\mathbb{Q}}(\zeta_{p^\infty})^{H_k}$ 是唯一的 $p^k$ 次循环子扩张。（$H_k$ 含 $\operatorname{Gal}({\mathbb{Q}}(\zeta_{p^\infty})/{\mathbb{Q}}(\zeta_{p^{k+1}}))$，它对应 $\operatorname{ker}({\mathbb{Z}}_p^\times \to ({\mathbb{Z}}/p^{k+1})^\times) = e(p^k{\mathbb{Z}}_p)$，故 ${\mathbb{Q}}_k \subseteq {\mathbb{Q}}(\zeta_{p^{k+1}})$。）
+  *唯一性。*设 $H$ 是子群，$q : G \to G/H \cong {\mathbb{Z}}/p^k$。$q(\Delta)$ 的阶同时整除 $p - 1$ 与 $p^k$，故 $\Delta \subseteq H$，从而 $H = \Delta \times H'$，$H' = H \cap \Gamma$（对 $(\delta, \gamma) \in H$ 有 $(0, \gamma) = (\delta, \gamma) - (\delta, 0) \in H$）。$q|_\Gamma$ 满，故 $\Gamma/H' \cong {\mathbb{Z}}/p^k$，于是 $p^k\Gamma \subseteq H'$。由习题 8.4 解答中的准备，$\Gamma/p^k\Gamma \cong {\mathbb{Z}}_p/p^k{\mathbb{Z}}_p \cong {\mathbb{Z}}/p^k$，指数相同迫使 $H' = p^k\Gamma$，即 $H = H_k \coloneqq \Delta \times p^k\Gamma$。*存在性。*$\Delta$ 有限离散，$p^k{\mathbb{Z}}_p = \operatorname{ker}({\mathbb{Z}}_p \to {\mathbb{Z}}/p^k)$ 开，故 $H_k \supseteq \{0\} \times p^k\Gamma$ 是开子群，且 $G/H_k \cong \Gamma/p^k\Gamma \cong {\mathbb{Z}}/p^k$。所以 ${\mathbb{Q}}_k = {\mathbb{Q}}(\zeta_{p^\infty})^{H_k}$ 是唯一的 $p^k$ 次循环子扩张。（$H_k$ 含 $\operatorname{Gal}({\mathbb{Q}}(\zeta_{p^\infty})/{\mathbb{Q}}(\zeta_{p^{k+1}}))$，它对应 $\operatorname{ker}({\mathbb{Z}}_p^\times \to ({\mathbb{Z}}/p^{k+1})^\times) = e(p^k{\mathbb{Z}}_p)$，故 ${\mathbb{Q}}_k \subseteq {\mathbb{Q}}(\zeta_{p^{k+1}})$。）
 
   *并。*$H_{k+1} \subseteq H_k$，故 ${\mathbb{Q}}_k \subseteq {\mathbb{Q}}_{k+1}$，${\mathbb{Q}}_\infty = \bigcup_k {\mathbb{Q}}_k$ 是域。$\sigma$ 固定 ${\mathbb{Q}}_\infty$ 当且仅当它固定每个 ${\mathbb{Q}}_k$，故 $\operatorname{Gal}({\mathbb{Q}}(\zeta_{p^\infty})/{\mathbb{Q}}_\infty) = \bigcap_k H_k = \Delta \times \bigcap_k p^k\Gamma = \Delta$，因为 $\bigcap_k p^k{\mathbb{Z}}_p = 0$（其元素的每个分量都为零）。由定理 8.38(1)，${\mathbb{Q}}_\infty = {\mathbb{Q}}(\zeta_{p^\infty})^\Delta$；$\Delta$ 闭且正规，由该定理 (3)，$\operatorname{Gal}({\mathbb{Q}}_\infty/{\mathbb{Q}}) \cong G/\Delta \cong \Gamma \cong {\mathbb{Z}}_p$。
 
@@ -1631,7 +1631,7 @@ $$
 
   对称地 $A_{{\mathfrak{m}}_2} \cong k$。两个局部化都是域，但 $(1, 0)(0, 1) = 0$，$A$ 不是整环。几何上 $\operatorname{Spec} A$ 是两个点的不交并，每一点处的局部环都是域；与 (b) 对照，约化性是局部性质，整环性不是。
 
-**9.2.** **(a)** $y^2 - x^3$ 关于 $y$ 首一，对 $y$ 作带余除法，每个 $F \in k[x,y]$ 可写成 $F = (y^2 - x^3)Q + p(x) + yq(x)$。若 $p(x) + yq(x) \in (y^2 - x^3)$，由于 $y^2 - x^3$ 的非零倍式关于 $y$ 的次数至少为 $2$，必有 $p = q = 0$。所以 $A$ 的元素可唯一地写成 $p(\bar x) + \bar y\,q(\bar x)$。$k$-代数同态 $x \mapsto t^2$、$y \mapsto t^3$ 把 $y^2 - x^3$ 映为 $0$，诱导 $\bar\phi \colon A \to k[t]$，其像是由 $t^2, t^3$ 生成的子代数 $k[t^2, t^3]$。又 $\bar\phi(p(\bar x) + \bar y\,q(\bar x)) = p(t^2) + t^3q(t^2)$，前一项只含 $t$ 的偶次幂，后一项只含奇次幂，它为零当且仅当 $p = q = 0$，故 $\bar\phi$ 是单射。于是 $A \cong B := k[t^2, t^3]$；由于 $t^{2a}$ 与 $t^{2a+3}$（$a \ge 0$）恰好取遍 $t^j$（$j \ne 1$），
+**9.2.** **(a)** $y^2 - x^3$ 关于 $y$ 首一，对 $y$ 作带余除法，每个 $F \in k[x,y]$ 可写成 $F = (y^2 - x^3)Q + p(x) + yq(x)$。若 $p(x) + yq(x) \in (y^2 - x^3)$，由于 $y^2 - x^3$ 的非零倍式关于 $y$ 的次数至少为 $2$，必有 $p = q = 0$。所以 $A$ 的元素可唯一地写成 $p(\bar x) + \bar y\,q(\bar x)$。$k$-代数同态 $x \mapsto t^2$、$y \mapsto t^3$ 把 $y^2 - x^3$ 映为 $0$，诱导 $\bar\phi \colon A \to k[t]$，其像是由 $t^2, t^3$ 生成的子代数 $k[t^2, t^3]$。又 $\bar\phi(p(\bar x) + \bar y\,q(\bar x)) = p(t^2) + t^3q(t^2)$，前一项只含 $t$ 的偶次幂，后一项只含奇次幂，它为零当且仅当 $p = q = 0$，故 $\bar\phi$ 是单射。于是 $A \cong B \coloneqq k[t^2, t^3]$；由于 $t^{2a}$ 与 $t^{2a+3}$（$a \ge 0$）恰好取遍 $t^j$（$j \ne 1$），
   
 $$
 B = k \oplus \bigoplus\nolimits_{j \ge 2} k\,t^j.
@@ -1842,7 +1842,7 @@ $$
 
   **(a)** 记 $\bar A = A/xA$，$\bar M = M/xM$。对 $\varphi \in \operatorname{Hom}_A(N, M)$ 有 $x\varphi(n) = \varphi(xn) = 0$，$x$ 是 $M$ 上的非零因子，故 $\varphi = 0$，$\operatorname{Hom}_A(N, M) = 0$。这对一切 $\bar A$-模 $N$ 成立。
 
-  在 $\bar A$-模范畴上令 $T^i(N) = \operatorname{Ext}^{i+1}_A(N, M)$，$U^i(N) = \operatorname{Ext}^i_{\bar A}(N, \bar M)$。$\bar A$-模的短正合列 $0 \to N' \to N \to N'' \to 0$ 也是 $A$-模的短正合列，$\operatorname{Ext}^\bullet_A(-, M)$ 的长正合列中 $\operatorname{Hom}$ 项全为零，于是得到 $0 \to T^0(N'') \to T^0(N) \to T^0(N') \to T^1(N'') \to \cdots$，即 $T^\bullet$ 与 $U^\bullet$ 都是反变上同调 $\delta$-函子。
+  在 $\bar A$-模范畴上令 $T^i(N) = \operatorname{Ext}^{i+1}_A(N, M)$，$U^i(N) = \operatorname{Ext}^i_{\bar A}(N, \bar M)$。$\bar A$-模的短正合列 $0 \to N' \to N \to N'' \to 0$ 也是 $A$-模的短正合列，$\operatorname{Ext}^\bullet_A(-, M)$ 的长正合列中 $\operatorname{Hom}$ 项全为零，于是得到 $0 \to T^0(N'') \to T^0(N) \to T^0(N') \to T^1(N'') \to \cdots$，即 $T^\bullet$ 与 $U^\bullet$ 都是逆变上同调 $\delta$-函子。
 
   **第一步：$T^0 \cong U^0$。**对 $0 \to M \xrightarrow{x} M \to \bar M \to 0$ 用 $\operatorname{Hom}_A(N, -)$，得正合列
   
@@ -2435,7 +2435,7 @@ $$
 
   两者都等于 $|d_K|$，即 $\#\Omega_{{\mathcal{O}}/{\mathbb{Z}}} = |d_K|$。
 
-**13.4.** 记 $G = \operatorname{Gal}(k^s/k)$。由定理 13.25(2) 与定理 13.26，$(\operatorname{Spec} k)_{\text{ét}}$ 上的 Abel 群层即离散 $G$-模，平展上同调即 Galois 上同调；${\mathbb{G}_m}$ 对应 $(k^s)^\times$，$\mu_n$ 对应 $\mu_n(k^s)$。
+**13.4.** 记 $G = \operatorname{Gal}(k^s/k)$。由定理 13.25(2) 与定理 13.26，$(\operatorname{Spec} k)_{\text{ét}}$ 上的阿贝尔群层即离散 $G$-模，平展上同调即 Galois 上同调；${\mathbb{G}_m}$ 对应 $(k^s)^\times$，$\mu_n$ 对应 $\mu_n(k^s)$。
 
   **(a)** 因 $n \in k^\times$，由命题 13.24，Kummer 列在 $(\operatorname{Spec} k)_{\text{ét}}$ 上正合，对应 $G$-模正合列 $1 \to \mu_n(k^s) \to (k^s)^\times \xrightarrow{n} (k^s)^\times \to 1$（对 $a \in (k^s)^\times$，$T^n - a$ 与其导数 $nT^{n-1}$ 无公共根，可分，根在 $k^s$ 中）。由 $H^0(k, {\mathbb{G}_m}) = ((k^s)^\times)^G = k^\times$，长正合列的前段为
   
@@ -3267,7 +3267,7 @@ $$
 
   $G$ 在直线集上可迁：非零向量 $v$ 可扩充为基，以之为列的矩阵把 $\langle e_1\rangle$ 送到 $\langle v\rangle$。同理平面的一组基可扩充为 ${\mathbb{F}}_q^3$ 的基，$G$ 在平面集上可迁。由轨道–稳定子定理，直线集 $\cong G/P_2$、平面集 $\cong G/P_1$，${\mathbb{F}}_q^3$ 中直线与平面各有 $q^2+q+1$ 个。直线个数也可直接数：$q^3-1$ 个非零向量，每条直线含 $q-1$ 个。
 
-  **(c)** 因 $B\subseteq P_i$，$\pi_i\colon G/B\to G/P_i$，$gB\mapsto gP_i$ 良定且满射，纤维 $\pi_i^{-1}(gP_i)=gP_i/B$ 经左乘 $g^{-1}$ 与 $P_i/B$ 一一对应。取左上角 $2\times2$ 块给出满同态 $P_1\to\mathrm{GL}_2({\mathbb{F}}_q)$，其核（$A=I$ 的矩阵）含于 $B$，$B$ 的像是上三角群 $B_2$，故 $P_1/B\cong\mathrm{GL}_2({\mathbb{F}}_q)/B_2\cong{\mathbb{P}}^1({\mathbb{F}}_q)$（例 16.13）；$P_2$ 用右下角块同理。几何上，$G/B$ 是旗 $L\subset W$ 之集，$\pi_1$ 记住 $W$，纤维是 $W$ 中的直线；$\pi_2$ 记住 $L$，纤维是含 $L$ 的平面，即 ${\mathbb{F}}_q^3/L$ 中的直线。两种方式都得到
+  **(c)** 因 $B\subseteq P_i$，$\pi_i\colon G/B\to G/P_i$，$gB\mapsto gP_i$ 良定义且满射，纤维 $\pi_i^{-1}(gP_i)=gP_i/B$ 经左乘 $g^{-1}$ 与 $P_i/B$ 一一对应。取左上角 $2\times2$ 块给出满同态 $P_1\to\mathrm{GL}_2({\mathbb{F}}_q)$，其核（$A=I$ 的矩阵）含于 $B$，$B$ 的像是上三角群 $B_2$，故 $P_1/B\cong\mathrm{GL}_2({\mathbb{F}}_q)/B_2\cong{\mathbb{P}}^1({\mathbb{F}}_q)$（例 16.13）；$P_2$ 用右下角块同理。几何上，$G/B$ 是旗 $L\subset W$ 之集，$\pi_1$ 记住 $W$，纤维是 $W$ 中的直线；$\pi_2$ 记住 $L$，纤维是含 $L$ 的平面，即 ${\mathbb{F}}_q^3/L$ 中的直线。两种方式都得到
   
 $$
 |G/B|=(q^2+q+1)(q+1)=1+2q+2q^2+q^3 .
@@ -3367,7 +3367,7 @@ $$
 w=v_+v_--q^{-1}v_-v_+ .
 $$
 
-  令 $u_1=Fu_0=q^{-1}v_+v_-+v_-v_+$，$u_2=v_-v_-$。由上表，$Fu_1=(q+q^{-1})u_2=[2]u_2$，$Fu_2=0$，$Eu_1=(q+q^{-1})u_0=[2]u_0$，$Eu_2=u_1$，$Ku_j=q^{2-2j}u_j$；与 $V_2$ 的公式（$Fv_0=v_1$，$Fv_1=[2]v_2$，$Ev_1=[2]v_0$，$Ev_2=v_1$）逐项一致，故 $v_j\mapsto u_j$ 是模同构 $V_2\cong U:=\langle u_0,u_1,u_2\rangle$。又 $Ew=0$，$Kw=w$，$Fw=v_-v_--q^{-1}\cdot q\,v_-v_-=0$，故 $kw\cong V_0$。在权 $1$ 空间中 $u_1,w$ 的坐标行列式为 $-q^{-2}-1=-q^{-2}(q^2+1)\neq0$（$q^4\neq1$），所以 $V_1\otimes V_1=U\oplus kw\cong V_2\oplus V_0$。这一分解也是 $C$ 的特征空间分解：$C$ 在 $U$ 上为 $c_2$，在 $kw$ 上为 $c_0$，二者由 (b) 不同。
+  令 $u_1=Fu_0=q^{-1}v_+v_-+v_-v_+$，$u_2=v_-v_-$。由上表，$Fu_1=(q+q^{-1})u_2=[2]u_2$，$Fu_2=0$，$Eu_1=(q+q^{-1})u_0=[2]u_0$，$Eu_2=u_1$，$Ku_j=q^{2-2j}u_j$；与 $V_2$ 的公式（$Fv_0=v_1$，$Fv_1=[2]v_2$，$Ev_1=[2]v_0$，$Ev_2=v_1$）逐项一致，故 $v_j\mapsto u_j$ 是模同构 $V_2\cong U\coloneqq\langle u_0,u_1,u_2\rangle$。又 $Ew=0$，$Kw=w$，$Fw=v_-v_--q^{-1}\cdot q\,v_-v_-=0$，故 $kw\cong V_0$。在权 $1$ 空间中 $u_1,w$ 的坐标行列式为 $-q^{-2}-1=-q^{-2}(q^2+1)\neq0$（$q^4\neq1$），所以 $V_1\otimes V_1=U\oplus kw\cong V_2\oplus V_0$。这一分解也是 $C$ 的特征空间分解：$C$ 在 $U$ 上为 $c_2$，在 $kw$ 上为 $c_0$，二者由 (b) 不同。
 
   最后，由 $\check R_0$ 的矩阵，$\check R_0(v_+v_-)=v_-v_+$，$\check R_0(v_-v_+)=v_+v_-+(q-q^{-1})v_-v_+$，$\check R_0(v_\pm v_\pm)=q\,v_\pm v_\pm$。于是 $\check R_0u_0=qu_0$，$\check R_0u_2=qu_2$，
   
@@ -3585,7 +3585,7 @@ $$
 
   与第 17.1 节误区 (2) 中的双向无限复形 $P'$（$P'_n = e_nA$，$n \in {\mathbb{Z}}$，$de_n = e_{n-1}x$）比较：二者逐项相同，微分都是左乘 $x$，区别在于 $P$ 下有界。$P'_{<0} = \bigoplus_{n < 0}e_nA$ 是子复形，$P'/P'_{<0} = P$（商中 $de_0 = e_{-1}x$ 变为零）；由 $P'$ 零调与长正合列，$H_0(P) \cong H_{-1}(P'_{<0}) = ke_{-1}x$，$P$ 的唯一同调来自截断。$P'$ 不是半自由的：它的循环为 $Z = \bigoplus_ne_nxA$，满足 $Zx = 0$。若 $P'$ 有定义 17.4 中的滤过，则 $F_0 \cong V_0 \otimes A$ 的微分为零，$F_0 \subseteq Z$；但 $v \ne 0$ 时 $(v \otimes 1)x \ne 0$，故 $F_0 = 0$。归纳地，若 $F_{i-1} = 0$，则 $F_i \cong V_i \otimes A$ 同理为零，于是 $P' = \bigcup_iF_i = 0$，矛盾。$P$ 的滤过从底部的循环 $e_0$ 开始逐层添加生成元，$P'$ 没有底部；因此 $P$ 是 K-平坦的（定理 17.5(2)）并计算 $\operatorname{Tor}$，而零调的 $P'$ 与 $k$ 张量后处处有同调。
 
-**17.5.** 记 $q\colon P \to B$ 为商映射，$\delta\colon I/I^2 \to \Omega_{P/A} \otimes_P B$，$\bar f \mapsto df \otimes 1$（$f, g \in I$ 时 $d(fg) = f\,dg + g\,df$ 在 $\Omega_{P/A} \otimes_P B$ 中为零，故 $\delta$ 良定，且 $B$-线性）。对 $B$-模 $M$，$\operatorname{Hom}_B(\Omega_{P/A} \otimes_P B, M) = \operatorname{Der}_A(P, M)$，其中与 $\delta$ 复合为零的恰是在 $I$ 上为零的导子，即经 $q$ 下降为 $B$ 上导子的那些（与命题 17.27 的证明相同）。由 Yoneda 引理，
+**17.5.** 记 $q\colon P \to B$ 为商映射，$\delta\colon I/I^2 \to \Omega_{P/A} \otimes_P B$，$\bar f \mapsto df \otimes 1$（$f, g \in I$ 时 $d(fg) = f\,dg + g\,df$ 在 $\Omega_{P/A} \otimes_P B$ 中为零，故 $\delta$ 良定义，且 $B$-线性）。对 $B$-模 $M$，$\operatorname{Hom}_B(\Omega_{P/A} \otimes_P B, M) = \operatorname{Der}_A(P, M)$，其中与 $\delta$ 复合为零的恰是在 $I$ 上为零的导子，即经 $q$ 下降为 $B$ 上导子的那些（与命题 17.27 的证明相同）。由米田引理，
   
 $$
 I/I^2 \xrightarrow{\ \delta\ } \Omega_{P/A} \otimes_P B \to \Omega_{B/A} \to 0
@@ -3914,7 +3914,7 @@ $$
 
   两个余式 $x + y + 1$ 与 $2x + 1$ 不同（特征为 $2$ 时后者是 $1$，仍不同）。两种情形中各 $a_if_i$ 的多重次数都不超过 $\operatorname{multideg}(f) = (2, 1)$。
 
-  **(b)** $\operatorname{lcm}(xy, y^2) = xy^2$，$S(f_1, f_2) = yf_1 - xf_2 = x - y$。它的单项式 $x$、$y$ 都不被 $xy$、$y^2$ 整除，故关于 $(f_1, f_2)$ 的余式就是 $x - y \ne 0$，由定理 19.18 的 (1)$\Rightarrow$(2)，$\{f_1, f_2\}$ 不是 Gröbner 基。（也可直接看出：$x - y \in I$，而 $\operatorname{LT}(x - y) = x$ 不被 $xy$、$y^2$ 整除。）
+  **(b)** $\operatorname{lcm}(xy, y^2) = xy^2$，$S(f_1, f_2) = yf_1 - xf_2 = x - y$。它的单项式 $x$、$y$ 都不被 $xy$、$y^2$ 整除，故关于 $(f_1, f_2)$ 的余式就是 $x - y \ne 0$，由定理 19.18 的 (1) $\Rightarrow$(2)，$\{f_1, f_2\}$ 不是 Gröbner 基。（也可直接看出：$x - y \in I$，而 $\operatorname{LT}(x - y) = x$ 不被 $xy$、$y^2$ 整除。）
 
   按定理 19.20 加入 $f_3 = x - y$。新的对为
   
@@ -4038,7 +4038,7 @@ $$
 
   设 $f', g'$ 都非零，$\gamma = \operatorname{multideg}(f')$，$\delta = \operatorname{multideg}(g')$。若 $\gamma + \beta = \delta + \alpha$，则对每个 $\alpha_i > 0$ 的 $i$ 有 $\beta_i = 0$，从而 $\gamma_i = \delta_i + \alpha_i \ge \alpha_i$，即 $x^\alpha \mid x^\gamma$；由推论 19.10，$\gamma \ge \alpha$，与 $f'$ 的单项式都小于 $\operatorname{LM}(f)$ 矛盾。所以 $\operatorname{multideg}(f'g) = \gamma + \beta$ 与 $\operatorname{multideg}(g'f) = \delta + \alpha$ 不同，由定义 19.2，$\operatorname{multideg} S(f, g)$ 等于二者中的较大者，两项的多重次数都不超过它。若 $g' = 0$，则 $S(f, g) = f'g$ 只有一项；$f' = 0$ 时类似；$f' = g' = 0$ 时 $S(f, g) = 0$。各种情形下 $S(f, g) = f'\cdot g + (-g')\cdot f$ 都是关于 $\{f, g\}$ 的标准表示，从而关于任何含 $f, g$ 的有限集也是标准表示。
 
-  **(b)** 以 $f_i/\operatorname{LC}(f_i)$ 代替 $f_i$ 不改变理想与首单项式，可设 $\operatorname{LC}(f_i) = 1$。$i \ne j$ 时 $x_i^{d_i}$ 与 $x_j^{d_j}$ 互素，由 (a)，每个 $S(f_i, f_j)$ 都有标准表示，由定理 19.18 的 (3)$\Rightarrow$(1)，$\{f_1, \dots, f_n\}$ 是 $I$ 的 Gröbner 基。于是 $(\operatorname{LT}(I)) = (x_1^{d_1}, \dots, x_n^{d_n})$，由引理 19.7(1)，标准单项式恰为 $x^\alpha$（$0 \le \alpha_i < d_i$），共 $d_1\cdots d_n$ 个。由推论 19.15，$\dim_kS/I = d_1\cdots d_n$。
+  **(b)** 以 $f_i/\operatorname{LC}(f_i)$ 代替 $f_i$ 不改变理想与首单项式，可设 $\operatorname{LC}(f_i) = 1$。$i \ne j$ 时 $x_i^{d_i}$ 与 $x_j^{d_j}$ 互素，由 (a)，每个 $S(f_i, f_j)$ 都有标准表示，由定理 19.18 的 (3) $\Rightarrow$(1)，$\{f_1, \dots, f_n\}$ 是 $I$ 的 Gröbner 基。于是 $(\operatorname{LT}(I)) = (x_1^{d_1}, \dots, x_n^{d_n})$，由引理 19.7(1)，标准单项式恰为 $x^\alpha$（$0 \le \alpha_i < d_i$），共 $d_1\cdots d_n$ 个。由推论 19.15，$\dim_kS/I = d_1\cdots d_n$。
 
   **(c)** 记 $D = d_1\cdots d_n$。设 $p_1, \dots, p_N \in V(I)$ 互异。$g \in I$ 时 $g(p_j) = 0$，故 $\operatorname{ev}_{p_j} : S/I \to k$，$[g] \mapsto g(p_j)$ 是定义良好的线性泛函。对 $i \ne j$ 取坐标 $l$ 使 $p_{i,l} \ne p_{j,l}$，令
   

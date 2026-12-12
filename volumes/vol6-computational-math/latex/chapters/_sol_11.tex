@@ -9,7 +9,7 @@
   \item 若 $\|s\|_q \le 1$，则对一切 $x\in\R^n$ 均有 $\langle s, x\rangle - \|x\|_p \le (\|s\|_q - 1)\|x\|_p \le 0$，且在 $x=0$ 处精确达到 $0$，故上确界为 $f^*(s)=0$。
   \item 若 $\|s\|_q > 1$，取达到 H\"older 等号的单位向量 $u\in\R^n$（当 $1<p<\infty$ 时令 $u_i = \operatorname{sign}(s_i)|s_i|^{q-1}/\|s\|_q^{q/p}$；当 $p=1$ 时取 $|s_k|=\|s\|_\infty$ 处的单位坐标向量 $\operatorname{sign}(s_k)e_k$；当 $p=\infty$ 时取 $u_i=\operatorname{sign}(s_i)$），满足 $\|u\|_p=1$ 且 $\langle s, u\rangle=\|s\|_q$。沿射线 $x=tu$（$t>0$）代入得 $\langle s, tu\rangle - \|tu\|_p = t(\|s\|_q - 1)\to +\infty$（$t\to+\infty$），故 $f^*(s)=+\infty$。
 \end{itemize}
-综上，范数的共轭恰为对偶单位球 $B_q := \{s\in\R^n : \|s\|_q\le 1\}$ 的示性函数 $f^*(s) = \iota_{B_q}(s)$。进而由次微分定义，$s\in\subdiff f(0)$ 当且仅当对一切 $z\in\R^n$ 满足 $\|z\|_p\ge \langle s, z\rangle$，等价于 $\sup_{\|z\|_p\le 1}\langle s,z\rangle = \|s\|_q \le 1$，故 $\subdiff f(0) = B_q$。
+综上，范数的共轭恰为对偶单位球 $B_q \coloneqq \{s\in\R^n : \|s\|_q\le 1\}$ 的示性函数 $f^*(s) = \iota_{B_q}(s)$。进而由次微分定义，$s\in\subdiff f(0)$ 当且仅当对一切 $z\in\R^n$ 满足 $\|z\|_p\ge \langle s, z\rangle$，等价于 $\sup_{\|z\|_p\le 1}\langle s,z\rangle = \|s\|_q \le 1$，故 $\subdiff f(0) = B_q$。
 
 对于 $h(x)=\frac{1}{2}\|x\|_2^2$，通过完全平方配方得
 \[
@@ -72,7 +72,7 @@
 \begin{solution}[\ref{ex:ch11-4}]
 令整数部分与小数部分分解为 $a_j = \lfloor a_j\rfloor + \{a_j\}$、$b = \lfloor b\rfloor + \{b\}$，其中 $\{a_j\}\in[0,1)$ 且 $\{b\}\in(0,1)$（因 $b\notin\Z$）。将原等式改写为
 \[
-  \underbrace{x_B + \sum_{j\in N}\lfloor a_j\rfloor x_j - \lfloor b\rfloor}_{=: K}
+  \underbrace{x_B + \sum_{j\in N}\lfloor a_j\rfloor x_j - \lfloor b\rfloor}_{\eqqcolon K}
   = \{b\} - \sum_{j\in N}\{a_j\} x_j.
 \]
 对任意可行整数解 $x\in\Z^n_+$，左端 $K$ 必为整数；右端由 $\{a_j\}\ge 0, x_j\ge 0$ 知满足 $\{b\} - \sum_{j\in N}\{a_j\} x_j \le \{b\} < 1$。严格小于 $1$ 的整数至多为 $0$，故 $K\le 0$，移项即得有效不等式 $\sum_{j\in N}\{a_j\} x_j \ge \{b\}$。而在当前松弛基本可行解处，全部非基变量 $x_j=0$（$j\in N$），代回左端得 $0 < \{b\}$，故该分数顶点被严格切掉。
@@ -101,7 +101,7 @@
   \]
   在 $x_\lambda = -\frac{1}{2\lambda}$ 处取得唯一最小值 $g(\lambda) = -\frac{1}{4\lambda}$。
 \end{itemize}
-因此对偶最优值为 $d^* = \sup_{\lambda>0}\bigl(-\frac{1}{4\lambda}\bigr) = 0 = p^*$，强对偶（零对偶间隙）依然成立！然而对任意有限 $\lambda\ge 0$ 皆严格有 $g(\lambda) < 0$，对偶上确界仅在 $\lambda\to+\infty$ 时渐近逼近而无法在有限乘子处达到；从 KKT 视角看，Lagrange 函数在 $x^*=0$ 处的梯度为 $\partial_x L(0,\lambda) = 1 + 2\lambda\cdot 0 = 1 \neq 0$，故不存在任何有限 KKT 乘子。注意极小化序列 $(x_k, \lambda_k)=(-\frac{1}{2k}, k)$ 之所以能把对偶下界推近 $0$，全靠乘积 $2\lambda_k x_k = -1$ 抵消了目标梯度 $1$；一旦把 $x_k$ 取极限为 $0$ 再代入有限 $\lambda$，该抵消即告消失。
+因此对偶最优值为 $d^* = \sup_{\lambda>0}\bigl(-\frac{1}{4\lambda}\bigr) = 0 = p^*$，强对偶（零对偶间隙）依然成立。然而对任意有限 $\lambda\ge 0$ 皆严格有 $g(\lambda) < 0$，对偶上确界仅在 $\lambda\to+\infty$ 时渐近逼近而无法在有限乘子处达到；从 KKT 视角看，Lagrange 函数在 $x^*=0$ 处的梯度为 $\partial_x L(0,\lambda) = 1 + 2\lambda\cdot 0 = 1 \neq 0$，故不存在任何有限 KKT 乘子。注意极小化序列 $(x_k, \lambda_k)=(-\frac{1}{2k}, k)$ 之所以能把对偶下界推近 $0$，全靠乘积 $2\lambda_k x_k = -1$ 抵消了目标梯度 $1$；一旦把 $x_k$ 取极限为 $0$ 再代入有限 $\lambda$，该抵消即告消失。
 
 对比正文中 $\min e^{-x}$ s.t. $x^2/y\le 0$（$y>0$）的反例：二者均属 Slater 条件失效的凸规划，但后者在 $x\to+\infty, y\to+\infty$ 逃逸方向上产生严格对偶间隙 $p^*=1>0=d^*$；本例则进一步揭示，强对偶 $p^*=d^*$ 与“对偶最优乘子可达（KKT 必要性成立）”在无约束规范时是两个独立层次的性质。
 \end{solution}

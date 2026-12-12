@@ -29,13 +29,13 @@
 >
 >   其中 $\widehat{g_i}$ 表示删去该项。则 $\cdots \to P_1 \to P_0 \xrightarrow{\varepsilon} {\mathbb{Z}} \to 0$ 是 ${\mathbb{Z}}$ 的自由 ${\mathbb{Z}}[G]$-分解，称为**标准分解**（standard resolution）；$P_n$ 有 ${\mathbb{Z}}[G]$-基 $[g_1 | \cdots | g_n] \coloneqq (1, g_1, g_1g_2, \dots, g_1g_2\cdots g_n)$，$g_i \in G$。
 
-**证明.** 对角作用在 $G^{n+1}$ 上是自由的，且每个轨道恰含一个首项为 $1$ 的元组 $(1, h_1, \dots, h_n)$；令 $g_i = h_{i-1}^{-1}h_i$（$h_0 = 1$）即写成 $[g_1|\cdots|g_n]$，故 $P_n$ 是以这些元素为基的自由 ${\mathbb{Z}}[G]$-模。$d_{n-1}d_n = 0$ 的验证与单纯链复形相同：删去第 $i < j$ 两项的结果在两种删除顺序下符号相反。为证正合，定义 ${\mathbb{Z}}$-线性映射 $h_n\colon P_n \to P_{n+1}$，$h_n(g_0, \dots, g_n) = (1, g_0, \dots, g_n)$，以及 $h_{-1}\colon {\mathbb{Z}} \to P_0$，$1 \mapsto (1)$。直接计算
+**证明.** 对角作用在 $G^{n+1}$ 上是自由的，且每个轨道恰含一个首项为 $1$ 的元组 $(1, h_1, \dots, h_n)$；令 $g_i = h_{i-1}^{-1}h_i$（$h_0 = 1$）即写成 $[g_1|\cdots|g_n]$，故 $P_n$ 是以这些元素为基的自由 ${\mathbb{Z}}[G]$-模。$d_{n-1}d_n = 0$ 的验证与单纯链复形相同：删去第 $i < j$ 两项的结果在两种删除顺序下符号相反。为证正合，定义 ${\mathbb{Z}}$-线性映射 $h_n\colon P_n \to P_{n+1}$，$h_n(g_0, \dots, g_n) = (1, g_0, \dots, g_n)$，以及 $h_{-1}\colon {\mathbb{Z}} \to P_0$，$1 \mapsto (1) $。直接计算
   
 $$
 d_{n+1}h_n(g_0, \dots, g_n) = (g_0, \dots, g_n) - \sum_{i=0}^{n} (-1)^{i} (1, g_0, \dots, \widehat{g_i}, \dots, g_n),
 $$
 
-  右端的和恰为 $h_{n-1}d_n(g_0, \dots, g_n)$（$n = 0$ 时为 $h_{-1}\varepsilon(g_0) = (1)$）。于是 $dh + hd = \mathrm{id}$：增广复形作为交换群的复形是可缩的，特别地正合。 $\blacksquare$
+  右端的和恰为 $h_{n-1}d_n(g_0, \dots, g_n)$（$n = 0$ 时为 $h_{-1}\varepsilon(g_0) = (1) $）。于是 $dh + hd = \mathrm{id}$：增广复形作为交换群的复形是可缩的，特别地正合。 $\blacksquare$
 
 > [!IMPORTANT] 命题 6.3（非齐次上链）
 > 令 $C^n(G, M)$ 为一切映射 $G^n \to M$ 构成的交换群（$C^0(G, M) = M$），定义 $d^n\colon C^n(G, M) \to C^{n+1}(G, M)$ 为
@@ -132,7 +132,7 @@ $$
 s'(g)s'(h) = \iota\bigl(b(g) + gb(h) + c(g, h) - b(gh)\bigr)\,s'(gh),
 $$
 
-  故 $c' = c + d^1 b$，类不变。若 $\varphi\colon E \to E'$ 是等价，则 $\varphi s$ 是 $E'$ 的截面且给出同一个 $c$。于是得到良定的映射 $\Phi\colon \mathcal{E}(G, M) \to H^2(G, M)$。
+  故 $c' = c + d^1 b$，类不变。若 $\varphi\colon E \to E'$ 是等价，则 $\varphi s$ 是 $E'$ 的截面且给出同一个 $c$。于是得到良定义的映射 $\Phi\colon \mathcal{E}(G, M) \to H^2(G, M)$。
 
   **第三步（由上循环造扩张）**。设 $c$ 为正规化 2-上循环，在 $E_c = M \times G$ 上定义 $(m, g)(m', h) = (m + gm' + c(g, h), gh)$。三元乘积的两种结合方式在第一分量上分别为 $m + gm' + ghm'' + c(g, h) + c(gh, l)$ 与 $m + gm' + ghm'' + gc(h, l) + c(g, hl)$，由 $d^2 c = 0$ 相等。$(0, 1)$ 是单位元；把上循环条件用于 $(g, g^{-1}, g)$ 得 $g\,c(g^{-1}, g) = c(g, g^{-1})$，由此 $(-g^{-1}m - c(g^{-1}, g), g^{-1})$ 是 $(m, g)$ 的双边逆元。令 $\iota(m) = (m, 1)$、$\pi(m, g) = g$，则 $(0, g)(m, 1)(0, g)^{-1} = (gm, 1)$，故 $E_c$ 是扩张；截面 $s(g) = (0, g)$ 满足 $s(g)s(h) = (c(g, h), gh) = \iota(c(g, h))s(gh)$，即 $\Phi(E_c) = [c]$。
 

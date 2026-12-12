@@ -11,7 +11,7 @@
 \]
 因为 $A$ 对称正定且仅有 $m$ 个互异正特征值 $\mu_1,\dots,\mu_m > 0$，构造次数恰为 $m$ 的特征消零多项式
 \[
-  q_m(t) := \prod_{j=1}^{m} \left(1 - \frac{t}{\mu_j}\right).
+  q_m(t) \coloneqq \prod_{j=1}^{m} \left(1 - \frac{t}{\mu_j}\right).
 \]
 显然 $q_m(0) = 1$（故 $q_m\in\mathcal{P}_m^1$），且对 $A$ 的每个特征值皆有 $q_m(\mu_j) = 0$。代入上式立得
 \[
@@ -32,7 +32,7 @@
 \[
   g_1(\theta_n) = \cos\!\left(\pi - \frac{\pi}{n+1}\right) = -\cos\frac{\pi}{n+1} = -1 + O(h^2).
 \]
-最高频锯齿误差每步仅改变正负号、振幅几乎纹丝不动！这说明经典 Jacobi 完全不能充当多重网格的光滑子，必须引入阻尼因子 $\omega\in(0,1)$ 把高频谱推离 $-1$。
+最高频锯齿误差每步仅改变正负号、振幅几乎不衰减。这说明经典 Jacobi 完全不能充当多重网格的光滑子，必须引入阻尼因子 $\omega\in(0,1)$ 把高频谱推离 $-1$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch3-3}]
@@ -50,7 +50,7 @@
 \]
 因此 $\Pi_c$ 是到 $V_c = \Range(P)$ 的 $A$-正交投影（且对所有 $v_c = P y\in V_c$ 有 $\Pi_c P y = P A_c^{-1} A_c y = P y$）。
 
-(b) 对任意 $v_c\in V_c$，写 $e - v_c = (I - \Pi_c)e + (\Pi_c e - v_c)$。因为 $w := \Pi_c e - v_c \in V_c$，由 (a) 可得 $\langle (I-\Pi_c)e, w\rangle_A = \langle e, (I-\Pi_c)w\rangle_A = \langle e, 0\rangle_A = 0$。应用能量勾股定理：
+(b) 对任意 $v_c\in V_c$，写 $e - v_c = (I - \Pi_c)e + (\Pi_c e - v_c)$。因为 $w \coloneqq \Pi_c e - v_c \in V_c$，由 (a) 可得 $\langle (I-\Pi_c)e, w\rangle_A = \langle e, (I-\Pi_c)w\rangle_A = \langle e, 0\rangle_A = 0$。应用能量勾股定理：
 \[
   \|e - v_c\|_A^2 = \|(I - \Pi_c)e\|_A^2 + \|\Pi_c e - v_c\|_A^2 \ge \|(I - \Pi_c)e\|_A^2,
 \]
@@ -58,7 +58,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch3-4}]
-令收缩因子 $q(\cond) := \frac{\sqrt{\cond}-1}{\sqrt{\cond}+1}$。由定理~\ref{thm:ch3-cg-chebyshev}，要保证 $2 q(\cond)^k \le 10^{-6}$，等价于
+令收缩因子 $q(\cond) \coloneqq \frac{\sqrt{\cond}-1}{\sqrt{\cond}+1}$。由定理~\ref{thm:ch3-cg-chebyshev}，要保证 $2 q(\cond)^k \le 10^{-6}$，等价于
 \[
   k \ge \frac{\ln(2\times 10^6)}{\ln\bigl(1/q(\cond)\bigr)} = \frac{14.5086577\dots}{\ln\frac{\sqrt{\cond}+1}{\sqrt{\cond}-1}}.
 \]
@@ -66,11 +66,11 @@
   \item 当 $\cond = 100$ 时，$\sqrt{\cond}=10$，$1/q = 11/9$，$\ln(11/9) \approx 0.2006707$，故 $k \ge 14.50866 / 0.2006707 \approx 72.30$，向上取整需 $k_{\mathrm{CG}} = 73$ 步。相比之下，最速下降法上界 $\bigl(\frac{99}{101}\bigr)^k \le 10^{-6}$ 要求 $k \ge \frac{\ln(10^6)}{\ln(101/99)} \approx \frac{13.8155}{0.020001} \approx 690.73$，需 $k_{\mathrm{SD}} = 691$ 步（接近 $10$ 倍）。
   \item 当 $\cond = 10^4$ 时，$\sqrt{\cond}=100$，$1/q = 101/99$，$\ln(101/99) \approx 0.0200013$，故 $k \ge 14.50866 / 0.0200013 \approx 725.38$，需 $k_{\mathrm{CG}} = 726$ 步；而最速下降法要求 $k \ge \frac{\ln(10^6)}{\ln(10001/9999)} \approx 69077.5$，需 $k_{\mathrm{SD}} = 69078$ 步（差距拉大至近 $100$ 倍）。
 \end{itemize}
-可见 $\cond$ 每增大 $100$ 倍，CG 步数仅增大 $10$ 倍（按 $\sqrt{\cond}$ 缩放），而最速下降法按 $\cond$ 线性暴增 $100$ 倍。
+可见 $\cond$ 每增大 $100$ 倍，CG 步数仅增大 $10$ 倍（按 $\sqrt{\cond}$ 缩放），而最速下降法按 $\cond$ 线性增长 $100$ 倍。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch3-5}]
-(a) 对每个 $\ell\in\{1,\dots,n\}$，令 $\theta_\ell := \ell\pi h = \frac{\ell\pi}{n+1}\in(0,\pi)$，定义向量 $v^{(\ell)}\in\R^n$ 为 $v^{(\ell)}_j := \sin(j\theta_\ell)$（$j=1,\dots,n$），并补零端点 $v^{(\ell)}_0 = \sin 0 = 0$ 与 $v^{(\ell)}_{n+1} = \sin(\ell\pi) = 0$。因补零后 $T_n v^{(\ell)}$ 的全部 $n$ 个分量（含首尾行）统一满足
+(a) 对每个 $\ell\in\{1,\dots,n\}$，令 $\theta_\ell \coloneqq \ell\pi h = \frac{\ell\pi}{n+1}\in(0,\pi)$，定义向量 $v^{(\ell)}\in\R^n$ 为 $v^{(\ell)}_j \coloneqq \sin(j\theta_\ell)$（$j=1,\dots,n$），并补零端点 $v^{(\ell)}_0 = \sin 0 = 0$ 与 $v^{(\ell)}_{n+1} = \sin(\ell\pi) = 0$。因补零后 $T_n v^{(\ell)}$ 的全部 $n$ 个分量（含首尾行）统一满足
 \begin{align*}
   (T_n v^{(\ell)})_j &= 2\sin(j\theta_\ell) - \sin\bigl((j-1)\theta_\ell\bigr) - \sin\bigl((j+1)\theta_\ell\bigr) \\
   &= (2 - 2\cos\theta_\ell)\sin(j\theta_\ell)
@@ -78,7 +78,7 @@
 \end{align*}
 由于 $v^{(\ell)}_1 = \sin(\ell\pi h) > 0$，各 $v^{(\ell)}$ 均非零；当 $\ell$ 从 $1$ 增至 $n$ 时，$\frac{\ell\pi h}{2}\in(0,\frac{\pi}{2})$ 严格递增，故 $\lambda_\ell = 4\sin^2\bigl(\frac{\ell\pi h}{2}\bigr)$ 两两互异，已囊括 $n$ 阶矩阵 $T_n$ 的全部 $n$ 个特征值。
 
-(b) 因 $T_n$ 对称正定，谱条件数为最大与最小特征值之比。记 $t := \frac{\pi h}{2}\in(0,\frac{\pi}{4}]$（当 $n=1$ 时 $t=\frac{\pi}{4}$，两端点相等，以下亦成立），有 $\lambda_{\min} = \lambda_1 = 4\sin^2 t$，且由 $\frac{n\pi h}{2} = \frac{\pi}{2} - t$ 得 $\lambda_{\max} = \lambda_n = 4\sin^2(\frac{\pi}{2}-t) = 4\cos^2 t$。于是精确得
+(b) 因 $T_n$ 对称正定，谱条件数为最大与最小特征值之比。记 $t \coloneqq \frac{\pi h}{2}\in(0,\frac{\pi}{4}]$（当 $n=1$ 时 $t=\frac{\pi}{4}$，两端点相等，以下亦成立），有 $\lambda_{\min} = \lambda_1 = 4\sin^2 t$，且由 $\frac{n\pi h}{2} = \frac{\pi}{2} - t$ 得 $\lambda_{\max} = \lambda_n = 4\sin^2(\frac{\pi}{2}-t) = 4\cos^2 t$。于是精确得
 \[
   \cond_2(T_n) = \frac{4\cos^2 t}{4\sin^2 t} = \cot^2\!\left(\frac{\pi h}{2}\right).
 \]

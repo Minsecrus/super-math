@@ -6,7 +6,7 @@
 \chapter{低维拓扑：双曲几何、纽结不变量与三/四维流形}\label{ch:13}
 
 \begin{intuition}[低维世界的刚性跃迁与奇异分裂]
-二维、三维与四维流形呈现出截然不同的拓扑图景。拿本卷的四件基本试水标本做切片即可窥见端倪：在二维，$S^2$（$\chi=2$）、$T^2$（$\chi=0$）与 $\RP^2$（$\chi=1$）展示了拓扑完全由可定向性与欧拉示性数锁定，且曲率符号随之三分，而高亏格曲面 $\Sigma_g$（$g\ge 2$）的双曲度量却拥有 $6g-6$ 维的连续形变空间。升至三维，把 $S^1$ 嵌入 $S^3$ 便生出无穷多非等价的纽结，而 $S^3$、$S^1\times S^2$ 与 $\RP^3 = L(2,1)$ 都可写成两个实心环面的黏合；更惊人的是，三维闭双曲流形不再容许连续度量形变（Mostow 刚性），几何与拓扑合二为一。踏入四维，单连通闭流形 $S^2\times S^2$ 与 $\CP^2$ 的拓扑类型由二次交截形式控制，但光滑结构与拓扑结构彻底分道扬镳：规范场瞬子排除了 $E_8$ 格的光滑化，甚至在看似平凡的 $\R^4$ 上催生出不可数个互不微分同胚的怪异光滑结构。
+二维、三维与四维流形呈现出截然不同的拓扑结构。通过本卷的四件基本试水标本即可观察这一分化：在二维，$S^2$（$\chi=2$）、$T^2$（$\chi=0$）与 $\RP^2$（$\chi=1$）的拓扑完全由可定向性与 Euler 示性数决定，且曲率符号随之三分，而高亏格曲面 $\Sigma_g$（$g\ge 2$）的双曲度量具有 $6g-6$ 维的连续形变空间。升至三维，将 $S^1$ 嵌入 $S^3$ 产生无穷多非等价纽结，而 $S^3$、$S^1\times S^2$ 与 $\RP^3 = L(2,1)$ 均可表示为两个实心环面的粘合；与二维相反，三维闭双曲流形不容许连续度量形变（Mostow 刚性），其双曲几何由拓扑唯一决定。进入四维，单连通闭流形 $S^2\times S^2$ 与 $\CP^2$ 的拓扑类型由二次交截形式决定，但光滑结构与拓扑结构显著分化：规范场瞬子排除了 $E_8$ 格的光滑化，且在 $\R^4$ 上存在不可数个互不微分同胚的怪异光滑结构。
 \end{intuition}
 
 % ============================================================================
@@ -15,7 +15,7 @@
 
 \subsection{闭曲面的拓扑分类与几何三分}
 
-记 $\Sigma_g = \#^g T^2$ 为 $g$ 个环面的连通和（约定 $\Sigma_0 = S^2$），称为亏格 $g$ 闭可定向曲面；记 $N_k = \#^k \RP^2$（$k \ge 1$）为 $k$ 个实射影平面的连通和，称为非定向亏格 $k$ 闭不可定向曲面。由于连通和挖去两个开圆盘再沿 $S^1$ 黏合，有 $\chi(S \# S') = \chi(S) + \chi(S') - 2$，归纳得
+记 $\Sigma_g = \#^g T^2$ 为 $g$ 个环面的连通和（约定 $\Sigma_0 = S^2$），称为亏格 $g$ 闭可定向曲面；记 $N_k = \#^k \RP^2$（$k \ge 1$）为 $k$ 个实射影平面的连通和，称为非定向亏格 $k$ 闭不可定向曲面。由于连通和挖去两个开圆盘再沿 $S^1$ 粘合，有 $\chi(S \# S') = \chi(S) + \chi(S') - 2$，归纳得
 \[
   \chi(\Sigma_g) = 2 - 2g, \qquad \chi(N_k) = 2 - k.
 \]
@@ -23,13 +23,13 @@
 
 \begin{theorem}[闭曲面分类定理]\label{thm:ch13-surface-class}
 \idxtarget{idx:ch13-surface-classification}
-任意连通闭光滑曲面 $S$ 在微分同胚意义下由其可定向性与欧拉示性数 $\chi(S)$ 唯一确定：若 $S$ 可定向，则 $S \cong \Sigma_g$（$g = 1 - \chi(S)/2 \ge 0$）；若 $S$ 不可定向，则 $S \cong N_k$（$k = 2 - \chi(S) \ge 1$）。
+任意连通闭光滑曲面 $S$ 在微分同胚意义下由其可定向性与 Euler 示性数 $\chi(S)$ 唯一确定：若 $S$ 可定向，则 $S \cong \Sigma_g$（$g = 1 - \chi(S)/2 \ge 0$）；若 $S$ 不可定向，则 $S \cong N_k$（$k = 2 - \chi(S) \ge 1$）。
 \end{theorem}
 
 \begin{proof}
 我们给出可定向情形的柄分解归纳证明（不可定向情形同理，仅多出带半扭的 $1$-柄并利用 $T^2\#\RP^2\cong N_3$ 化简）。闭连通曲面 $S$ 存在 Morse 函数，经抵消多余临界点后可得恰含 $1$ 个 $0$-柄、$k$ 个 $1$-柄与 $1$ 个 $2$-柄的柄分解，故 $\chi(S) = 2 - k$。对 $k$ 归纳证明 $k = 2g$ 为偶数且 $S \cong \Sigma_g$。
 
-当 $k=0$ 时，$S$ 由两个闭圆盘 $D^2$ 沿 $S^1$ 经反定向微分同胚黏合而成。由于任意两个同向 $S^1$ 自微分同胚同痕（提升到 $\R$ 后做线性凸组合 $(1-t)\tilde f_0 + t\tilde f_1$ 仍严格单调且周期兼容），所有反定向黏合映射彼此同痕，故黏合结果微分同胚于 $S^2 = \Sigma_0$。
+当 $k=0$ 时，$S$ 由两个闭圆盘 $D^2$ 沿 $S^1$ 经反定向微分同胚粘合而成。由于任意两个同向 $S^1$ 自微分同胚同痕（提升到 $\R$ 后做线性凸组合 $(1-t)\tilde f_0 + t\tilde f_1$ 仍严格单调且周期兼容），所有反定向粘合映射彼此同痕，故粘合结果微分同胚于 $S^2 = \Sigma_0$。
 
 设 $k > 0$。将 $0$-柄（圆盘 $D^2$）与 $k$ 个 $1$-柄（矩形带）拼成紧曲面 $S' \subset S$。因 $S$ 可定向，所有 $1$-柄均无半扭（否则含 M\"obius 带）；因余下仅贴一个 $2$-柄，边界 $\partial S'$ 必连通。若某个 $1$-柄的脚端将 $\partial D^2$ 分成两段且无其他 $1$-柄跨越这两段，则 $\partial S'$ 至少有两个分支，矛盾。因此必存在一对互相套连的 $1$-柄。经柄滑动（把其余 $1$-柄的脚沿这两柄滑过，不改变 $S$ 的微分同胚型）可设其余 $1$-柄的脚全部落在 $\partial D^2$ 上避开这对柄四个脚的一段弧内；于是这对柄与 $0$-柄构成的带边子曲面 $S'' \subset S'$ 恰有一个边界圈 $\partial S''$（沿边界绕行依次经过两柄四端形成单圈），且其余 $1$-柄都贴在 $\partial S''$ 之外。在 $S$ 中沿 $\partial S''$ 切开并用两个圆盘封口，即实现连通和的逆操作 $S \cong S_1 \# S_2$：其中 $S_1$ 为 $S''$ 补圆盘所得，恰好是 $1$ 个 $0$-柄、$2$ 个套连 $1$-柄与 $1$ 个 $2$-柄拼成的环面 $T^2$；而 $S_2$ 恰含 $1$ 个 $0$-柄、$k-2$ 个 $1$-柄与 $1$ 个 $2$-柄。由归纳假设 $S_2 \cong \Sigma_{g-1}$，从而 $S \cong T^2 \# \Sigma_{g-1} = \Sigma_g$。
 \end{proof}
@@ -96,7 +96,7 @@ $\PSL_2(\R)$ 的离散子群 $\Gamma$ 称为\term{Fuchsian 群}。若 $\Gamma$ �
 对 $T^2$ 固定 $\pi_1(T^2)$ 的正定向基 $(m,l)$。任意平坦环面在相似变换下可唯一写成 $\C/(\Z\cdot 1 + \Z\cdot\tau)$（$\tau \in \mathcal{U}^2$），将 $(m,l)$ 映至 $(1,\tau)$。因此 $\mathcal{T}(T^2) \cong \mathcal{U}^2 \cong \Hyp^2$。映射类群 $\mathrm{MCG}(T^2) \cong \SL_2(\Z)$ 由经圈与纬圈的 Dehn 扭转 $T_m = \begin{pmatrix}1&-1\\0&1\end{pmatrix}$ 与 $T_l = \begin{pmatrix}1&0\\1&1\end{pmatrix}$ 生成，通过 M\"obius 变换作用在 $\mathcal{U}^2$ 上，故模空间为双曲轨形 $\mathcal{M}(T^2) \cong \Hyp^2/\PSL_2(\Z)$（含 $2$ 阶方格环面与 $3$ 阶正六角环面两个锥点）。
 \end{example}
 
-对高亏格闭曲面 $\Sigma_g$（$g\ge 2$），可沿 $3g-3$ 条互不相交、非平行且本质的简单闭曲线 $\gamma_1,\dots,\gamma_{3g-3}$ 剪开，将其分解为 $2g-2$ 条\term{裤子}（三洞球面 $\Sigma_{0,3}$，欧拉示性数 $\chi(\Sigma_{0,3})=-1$，故 $2g-2 = -\chi(\Sigma_g)$）。任给三条正长度 $(a,b,c) \in \R_{>0}^3$，存在等距意义下唯一的紧双曲直角六边形使三条交替边长分别为 $a/2, b/2, c/2$；将两份全等直角六边形沿另三条边粘贴，便得到边界测地线长为 $(a,b,c)$ 的唯一双曲裤子。将 $2g-2$ 条双曲裤子沿对应的 $3g-3$ 条测地边界圈重新黏合时，每条缝合圈 $\gamma_i$ 除自由选取周长 $\ell_i \in \R_{>0}$ 外，还可沿该圈施加任意实数的左旋扭转（地震变换）$\tau_i \in \R$（其中 $\tau_i \mapsto \tau_i + \ell_i$ 对应沿 $\gamma_i$ 施作一次 Dehn 扭转）。这一构造给出了\term{Fenchel--Nielsen 坐标}：
+对高亏格闭曲面 $\Sigma_g$（$g\ge 2$），可沿 $3g-3$ 条互不相交、非平行且本质的简单闭曲线 $\gamma_1,\dots,\gamma_{3g-3}$ 剪开，将其分解为 $2g-2$ 条\term{裤子}（三洞球面 $\Sigma_{0,3}$，Euler 示性数 $\chi(\Sigma_{0,3})=-1$，故 $2g-2 = -\chi(\Sigma_g)$）。任给三条正长度 $(a,b,c) \in \R_{>0}^3$，存在等距意义下唯一的紧双曲直角六边形使三条交替边长分别为 $a/2, b/2, c/2$；将两份全等直角六边形沿另三条边粘贴，便得到边界测地线长为 $(a,b,c)$ 的唯一双曲裤子。将 $2g-2$ 条双曲裤子沿对应的 $3g-3$ 条测地边界圈重新粘合时，每条缝合圈 $\gamma_i$ 除自由选取周长 $\ell_i \in \R_{>0}$ 外，还可沿该圈施加任意实数的左旋扭转（地震变换）$\tau_i \in \R$（其中 $\tau_i \mapsto \tau_i + \ell_i$ 对应沿 $\gamma_i$ 施作一次 Dehn 扭转）。这一构造给出了\term{Fenchel--Nielsen 坐标}：
 \[
   \mathcal{T}(\Sigma_g) \xrightarrow{\;\sim\;} (\R_{>0})^{3g-3} \times \R^{3g-3} \cong \R^{6g-6}.
 \]
@@ -196,7 +196,7 @@ $\PSL_2(\R)$ 的离散子群 $\Gamma$ 称为\term{Fuchsian 群}。若 $\Gamma$ �
 \[
   \langle D_{\mathrm{II}} \rangle = (A^2 + A^{-2} + d)\langle D_\asymp \rangle + \langle D_\parallel \rangle.
 \]
-恰好由 $d = -A^2 - A^{-2}$ 使第一项系数精确归零，故 $\langle D_{\mathrm{II}} \rangle = \langle D_\parallel \rangle$！这也解释了常数 $d$ 为何唯一锁定为 $-A^2 - A^{-2}$。
+恰好由 $d = -A^2 - A^{-2}$ 使第一项系数精确归零，故 $\langle D_{\mathrm{II}} \rangle = \langle D_\parallel \rangle$。这也解释了常数 $d$ 为何唯一锁定为 $-A^2 - A^{-2}$。
 
 \textbf{R-III 不变性}：设 $D_{\mathrm{III}}$ 与 $D'_{\mathrm{III}}$ 为第三类移动两侧的局部图（顶股横跨下方两股之交叉）。对下方两股的交叉点应用展开公理：
 \[
@@ -242,7 +242,7 @@ $\PSL_2(\R)$ 的离散子群 $\Gamma$ 称为\term{Fuchsian 群}。若 $\Gamma$ �
 \end{example}
 
 % ============================================================================
-\section{三维流形拓扑与四维流形奇异世界}\label{sec:ch13-3d-4d-manifolds}
+\section{三维流形拓扑与四维流形光滑结构}\label{sec:ch13-3d-4d-manifolds}
 % ============================================================================
 
 \subsection{Heegaard 分裂、Dehn 手术与 JSJ 分解}
@@ -260,7 +260,7 @@ $\PSL_2(\R)$ 的离散子群 $\Gamma$ 称为\term{Fuchsian 群}。若 $\Gamma$ �
 当 $g=1$ 时 $\Sigma = T^2$，设 $\mu, \lambda$ 为 $H_1$ 的经圈与纬圈（$\mu\cdot\lambda = +1$），$\alpha = \mu$。若 $\beta = \lambda$（$M=(1)$），得 $S^3$；若 $\beta = \mu$（$M=(0)$），得 $S^1\times S^2$；若 $\beta = p\lambda + q\mu$（$\gcd(p,q)=1, p\ge 1$），得\term{透镜空间} $L(p,q)$，其 $H_1(L(p,q);\Z) \cong \Z/p\Z$（特别地 $\RP^3 = L(2,1)$）。
 \end{example}
 
-构造三维流形的另一普适工具是\term{Dehn 手术}：对 $S^3$ 中纽结 $K$，挖去开管状邻域 $N(K)\cong S^1\times \operatorname{int}(D^2)$，再按有理斜率 $p/q \in \Q\cup\{\infty\}$ 将实心环面 $D^2\times S^1$ 的经圈 $\partial D^2\times\{\pt\}$ 黏贴到边界环面 $\partial N(K)$ 上的曲线 $p\mu + q\lambda$（其中 $\mu$ 为经圈，$\lambda$ 为规范 Seifert 零标架纬圈）。当 $q=1$ 时称为整手术。Lickorish--Wallace 定理断言：\emph{每一个闭连通定向三维流形均可通过对 $S^3$ 中某个链环施行整 Dehn 手术得到}。
+构造三维流形的另一普适工具是\term{Dehn 手术}：对 $S^3$ 中纽结 $K$，挖去开管状邻域 $N(K)\cong S^1\times \operatorname{int}(D^2)$，再按有理斜率 $p/q \in \Q\cup\{\infty\}$ 将实心环面 $D^2\times S^1$ 的经圈 $\partial D^2\times\{\pt\}$ 粘贴到边界环面 $\partial N(K)$ 上的曲线 $p\mu + q\lambda$（其中 $\mu$ 为经圈，$\lambda$ 为规范 Seifert 零标架纬圈）。当 $q=1$ 时称为整手术。Lickorish--Wallace 定理断言：\emph{每一个闭连通定向三维流形均可通过对 $S^3$ 中某个链环施行整 Dehn 手术得到}。
 
 从结构分解视角看，闭定向三维流形遵循两步典范剖分：
 \begin{enumerate}
@@ -297,7 +297,7 @@ $\mathrm{Sol}$ & 非 Seifert（Anosov 丛） & $|\tr A|>2$ 的 $T^2$ 映射环�
 任意闭定向三维流形经 Kneser--Milnor 素分解与 JSJ 环面分解后，所得每一内部块均容许有限体积的完备局部齐性度量，其模型恰为上述八大三维几何之一。特别地，若 $M$ 单连通闭，则其只能容许 $S^3$ 几何，从而 $M \cong S^3$（Poincar\'e 猜想）。
 \end{theorem}
 
-如第~6 章所述，几何化定理的完备证明由带手术的 Ricci 流 $\partial_t g = -2\Ric$ 与 Perelman 熵泛函实现。在八大几何中，双曲几何 $\Hyp^3$ 占据绝对主体，并呈现出二维所不具备的刚性：
+如第~6 章所述，几何化定理的完备证明由带手术的 Ricci 流 $\partial_t g = -2\Ric$ 与 Perelman 熵泛函实现。在八大几何中，双曲几何 $\Hyp^3$ 占据主体地位，并呈现出二维所不具备的刚性：
 
 \begin{theorem}[Mostow 刚性定理]\label{thm:ch13-mostow}
 设 $M_1, M_2$ 为维数 $n \ge 3$ 的闭连通双曲流形。若存在同伦等价 $f: M_1 \to M_2$，则 $f$ 同伦于一个唯一的等距微分同胚 $\tilde f: M_1 \xrightarrow{\sim} M_2$。
@@ -318,7 +318,7 @@ Mostow 刚性意味着当 $n\ge 3$ 时，闭双曲流形的几何量（如双曲
 由 Poincar\'e 对偶（第~10 章），$Q_M$ 在 $H^2(M;\Z)/\text{挠}$ 上是\term{幺模的}（矩阵行列式 $\det Q_M = \pm 1$）。若对所有 $\alpha$ 均有 $Q_M(\alpha,\alpha) \equiv 0 \pmod 2$，称 $Q_M$ 为\term{偶型}，否则称\term{奇型}。
 \end{definition}
 
-基本标本的交截形式一目了然：$Q_{S^4} = \emptyset$，$Q_{\CP^2} = (1)$，$Q_{\overline{\CP^2}} = (-1)$，$Q_{S^2\times S^2} = H = \begin{pmatrix}0&1\\1&0\end{pmatrix}$（偶不定型），而 $K3$ 曲面的交截形式为 $-2E_8 \oplus 3H$，其中 $E_8$ 是 8 阶正定偶幺模 Cartan 矩阵（对角元全为 $2$，按 $E_8$ Dynkin 图相连处为 $-1$，行列式为 $1$，且在 $\Z$ 上不可对角化）。
+基本标本的交截形式一目了然：$Q_{S^4} = \emptyset$，$Q_{\CP^2} = (1) $，$Q_{\overline{\CP^2}} = (-1)$，$Q_{S^2\times S^2} = H = \begin{pmatrix}0&1\\1&0\end{pmatrix}$（偶不定型），而 $K3$ 曲面的交截形式为 $-2E_8 \oplus 3H$，其中 $E_8$ 是 8 阶正定偶幺模 Cartan 矩阵（对角元全为 $2$，按 $E_8$ Dynkin 图相连处为 $-1$，行列式为 $1$，且在 $\Z$ 上不可对角化）。
 
 \begin{theorem}[Freedman 拓扑分类与 Donaldson 光滑对角化定理]\label{thm:ch13-freedman-donaldson}
 \begin{enumerate}
@@ -327,7 +327,7 @@ Mostow 刚性意味着当 $n\ge 3$ 时，闭双曲流形的几何量（如双曲
 \end{enumerate}
 \end{theorem}
 
-Donaldson 的证明开创了规范场拓扑：不妨设 $Q_M$ 负定（正定情形反转定向即可），在 $M$ 上 $c_2 = 1$ 的主 $\SU(2)$-丛上考察反自对偶（ASD）Yang--Mills 方程 $F_A^+ = 0$（见第~15 章）的模空间 $\mathcal{M}_{\mathrm{ASD}}$。$b_2^+ = 0$ 保证除可约联络外模空间是光滑 $5$ 维流形，其一端为 $M$ 本身，可约联络（与满足 $e^2 = -1$ 的类对 $\pm e$ 一一对应）处的锥点截面为反定向的 $\overline{\CP^2}$；于是 $M$ 与若干 $\overline{\CP^2}$ 拷贝配边，比较符号差即知这样的类对恰有 $\rank Q_M$ 个，从而 $Q_M$ 必可对角化为 $-I$。由此立即得到两条震动几何界的推论：其一，Freedman 构造的 $E_8$ 拓扑 $4$-流形\textbf{不存在任何光滑结构}；其二，结合 $K3$ 曲面与 Freedman 的拓扑 $h$-配边定理，可构造出与标准 $\R^4$ 同胚但\textbf{互不微分同胚}的\term{怪异 $\R^4$}（且有不可数多个），而对所有 $n \neq 4$，$\R^n$ 的光滑结构唯一！
+Donaldson 的证明开创了规范场拓扑：不妨设 $Q_M$ 负定（正定情形反转定向即可），在 $M$ 上 $c_2 = 1$ 的主 $\SU(2)$-丛上考察反自对偶（ASD）Yang--Mills 方程 $F_A^+ = 0$（见第~15 章）的模空间 $\mathcal{M}_{\mathrm{ASD}}$。$b_2^+ = 0$ 保证除可约联络外模空间是光滑 $5$ 维流形，其一端为 $M$ 本身，可约联络（与满足 $e^2 = -1$ 的类对 $\pm e$ 一一对应）处的锥点截面为反定向的 $\overline{\CP^2}$；于是 $M$ 与若干 $\overline{\CP^2}$ 拷贝配边，比较符号差即知这样的类对恰有 $\rank Q_M$ 个，从而 $Q_M$ 必可对角化为 $-I$。由此立即得到两条重要推论：其一，Freedman 构造的 $E_8$ 拓扑 $4$-流形\textbf{不存在任何光滑结构}；其二，结合 $K3$ 曲面与 Freedman 的拓扑 $h$-配边定理，可构造出与标准 $\R^4$ 同胚但\textbf{互不微分同胚}的\term{怪异 $\R^4$}（且有不可数多个），而对所有 $n \neq 4$，$\R^n$ 的光滑结构唯一。
 
 20 世纪 90 年代，Seiberg--Witten 方程用阿贝尔 $\U(1)$ 规范场与 $\Spinc$ 旋量场（见第~16 章）大幅简化了四维光滑不变量理论：给定定向闭黎曼 $4$-流形 $(M,g)$ 上的 $\Spinc$ 结构（附带行列式复线丛 $L$ 与正手性旋量丛 $W^+$），对 $L$ 上的 $\U(1)$-联络 $A$ 与正旋量截面 $\Phi \in \Gamma(W^+)$，\textbf{Seiberg--Witten 方程}写为
 \[
@@ -335,7 +335,7 @@ Donaldson 的证明开创了规范场拓扑：不妨设 $Q_M$ 负定（正定情
 \]
 其中 $D_A$ 为 $\Spinc$ Dirac 算子，$q(\Phi)$ 为旋量的二次无迹自对偶 $2$-形式。其解模空间自动紧致（无需瞬子冒泡紧化），计数带符号解给出光滑不变量 $\mathrm{SW}_M(\mathfrak{s}) \in \Z$，不仅数页之内重证 Donaldson 对角化定理，更证明了 Thom 猜想（$\CP^2$ 中光滑代数曲线在同调类中使亏格极小）。
 
-\begin{pitfall}[低维拓扑中的三处直觉陷阱]
+\begin{pitfall}[低维拓扑中的三类常见误区]
 \begin{enumerate}
   \item \textbf{Alexander 多项式盲区}：$\Delta_K(t) = \Delta_K(t^{-1})$ 恒对称，且存在非平凡纽结（如 Kinoshita--Terasaka 11 交叉结）满足 $\Delta_K(t) = 1$；Jones 多项式虽能识别三叶结手性，但仍未知 $V_K(t)=1$ 是否等价于 $K$ 为平凡结。
   \item \textbf{二维与三维刚性鸿沟}：$\Sigma_g$（$g\ge 2$）拥有连续 $6g-6$ 维双曲度量空间，切不可类推至三维——由 Mostow 刚性，闭双曲 $3$-流形根本不存在非平凡的连续双曲度量形变。
@@ -344,7 +344,7 @@ Donaldson 的证明开创了规范场拓扑：不妨设 $Q_M$ 负定（正定情
 \end{pitfall}
 
 \begin{masterbox}[跨卷贯通：辫幺半范畴、量子群与低维几何的统一视野]
-Kauffman 括号的展开公理 $\langle \text{交叉} \rangle = A\langle D_0 \rangle + A^{-1}\langle D_\infty \rangle$ 绝非孤立的组合技巧：将平面链环沿垂直高度切片，交叉点对应卷一·第~12 章中\term{辫幺半范畴}的编织同构 $\sigma_{V,W}: V\otimes W \to W\otimes V$，极值杯帽对应刚性对偶的求值与余求值态射，而 R-III 移动正是 Yang--Baxter 方程 $(\sigma\otimes\id)(\id\otimes\sigma)(\sigma\otimes\id) = (\id\otimes\sigma)(\sigma\otimes\id)(\id\otimes\sigma)$。在代数侧，卷三·第~16 章的量子群 $U_q(\fsl_2)$ 在基本二维表示上的泛 $R$-矩阵恰好经 Temperley--Lieb 代数实现 Kauffman 括号（取 $q = -A^2$，则 $t = A^{-4} = q^{-2}$、$q^{-1} = -t^{1/2}$，与该章约定一致）。另一方面，三维流形的几何化调用第~6 章的 Ricci 流，而四维光滑不变量则直接架起通往第~15--16 章主丛联络、Yang--Mills 瞬子与 $\Spinc$ Dirac 算子的桥梁。
+Kauffman 括号的展开公理 $\langle \text{交叉} \rangle = A\langle D_0 \rangle + A^{-1}\langle D_\infty \rangle$ 并非孤立的组合技巧：将平面链环沿垂直高度切片，交叉点对应卷一·第~12 章中\term{辫幺半范畴}的编织同构 $\sigma_{V,W}: V\otimes W \to W\otimes V$，极值杯帽对应刚性对偶的求值与余求值态射，而 R-III 移动正是 Yang--Baxter 方程 $(\sigma\otimes\id)(\id\otimes\sigma)(\sigma\otimes\id) = (\id\otimes\sigma)(\sigma\otimes\id)(\id\otimes\sigma)$。在代数侧，卷三·第~16 章的量子群 $U_q(\fsl_2)$ 在基本二维表示上的泛 $R$-矩阵恰好经 Temperley--Lieb 代数实现 Kauffman 括号（取 $q = -A^2$，则 $t = A^{-4} = q^{-2}$、$q^{-1} = -t^{1/2}$，与该章约定一致）。另一方面，三维流形的几何化调用第~6 章的 Ricci 流，而四维光滑不变量则直接架起通往第~15--16 章主丛联络、Yang--Mills 瞬子与 $\Spinc$ Dirac 算子的桥梁。
 \end{masterbox}
 
 % ============================================================================

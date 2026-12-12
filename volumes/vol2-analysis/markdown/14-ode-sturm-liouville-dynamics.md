@@ -30,7 +30,7 @@ $$
 > \det\Phi(t) = \det\Phi(t_0)\,\exp\!\left(\int_{t_0}^{t} \operatorname{tr} A(s)\,\mathrm{d} s\right).
 > $$
 
-**证明.** 记 $\Phi(t)$ 的第 $j$ 行为行向量 $r_j(t) = (\phi_{j1}(t), \dots, \phi_{jn}(t))$。由 $\Phi' = A\Phi$ 得 $r_j'(t) = \sum_{k=1}^n a_{jk}(t)\,r_k(t)$。因为行列式关于 $n$ 个行向量是多重线性的，按莱布尼茨求导法则，
+**证明.** 记 $\Phi(t)$ 的第 $j$ 行为行向量 $r_j(t) = (\phi_{j1}(t), \dots, \phi_{jn}(t))$。由 $\Phi' = A\Phi$ 得 $r_j'(t) = \sum_{k=1}^n a_{jk}(t)\,r_k(t)$。因为行列式关于 $n$ 个行向量是多重线性的，按 Leibniz 求导法则，
   
 $$
 W'(t) = \frac{\mathrm{d}}{\mathrm{d} t}\det\begin{pmatrix} r_1(t) \\ \vdots \\ r_n(t) \end{pmatrix}
@@ -57,7 +57,7 @@ $$
 
 ### 14.1.2 周期线性系统与 Floquet 定理
 
-考虑 $T$-周期连续系数系统 $x'(t) = A(t)x(t)$，其中 $A(t + T) = A(t)$（$T > 0$）。对初始时刻 $t_0$，称 $M(t_0) \coloneqq \Phi(t_0 + T, t_0) = \Phi(t_0 + T)\Phi(t_0)^{-1}$（取主基本解矩阵 $\Phi(0) = I_n$ 时即 $M(0) = \Phi(T)$）为**单值矩阵（monodromy matrix）**。若改换初始时刻 $t_1$，由状态转移群性质与周期性 $\Phi(t_1+T, t_0+T) = \Phi(t_1, t_0)$ 得 $M(t_1) = \Phi(t_1, t_0) M(t_0) \Phi(t_1, t_0)^{-1}$，故单值矩阵的相似类、特征值（称为 **Floquet 乘子** $\mu_j \in \sigma(M)$）及 Jordan 结构均与 $t_0$ 无关。称满足 $e^{T\rho_j} = \mu_j$ 的复数 $\rho_j$（在模 $\frac{2\pi i}{T}\mathbb{Z}$ 意义下）为 **Floquet 指数**。
+考虑 $T$-周期连续系数系统 $x'(t) = A(t)x(t)$，其中 $A(t + T) = A(t)$（$T > 0$）。对初始时刻 $t_0$，称 $M(t_0) \coloneqq \Phi(t_0 + T, t_0) = \Phi(t_0 + T)\Phi(t_0)^{-1}$（取主基本解矩阵 $\Phi(0) = I_n$ 时即 $M(0) = \Phi(T)$）为**单值矩阵**（monodromy matrix）。若改换初始时刻 $t_1$，由状态转移群性质与周期性 $\Phi(t_1+T, t_0+T) = \Phi(t_1, t_0)$ 得 $M(t_1) = \Phi(t_1, t_0) M(t_0) \Phi(t_1, t_0)^{-1}$，故单值矩阵的相似类、特征值（称为 **Floquet 乘子** $\mu_j \in \sigma(M)$）及 Jordan 结构均与 $t_0$ 无关。称满足 $e^{T\rho_j} = \mu_j$ 的复数 $\rho_j$（在模 $\frac{2\pi i}{T}\mathbb{Z}$ 意义下）为 **Floquet 指数**。
 
 > [!IMPORTANT] 定理 14.2（Floquet 定理）
 > 设 $A \in C(\mathbb{R}, M_n(\mathbb{C}))$ 满足 $A(t + T) = A(t)$（$T > 0$）。则系统 $x' = A(t)x$ 的任意基本解矩阵 $\Phi(t)$ 均可分解为
@@ -173,7 +173,7 @@ $$
 
 ## 14.2 非线性定性理论：不变流形、Lyapunov 方法与分岔
 
-考察自治非线性微分方程 $x' = f(x)$（$f \in C^r(U, \mathbb{R}^n)$，$r \ge 1$，$U \subseteq \mathbb{R}^n$ 开），记其局部相流为 $\varphi_t(x)$。若 $f(x^*) = 0$，称 $x^*$ 为**平衡点（不动点）**。若雅可比矩阵 $A \coloneqq Df(x^*)$ 在虚轴上无特征值（$\sigma(A) \cap i\mathbb{R} = \emptyset$），称 $x^*$ 为**双曲平衡点**。
+考察自治非线性微分方程 $x' = f(x)$（$f \in C^r(U, \mathbb{R}^n)$，$r \ge 1$，$U \subseteq \mathbb{R}^n$ 开），记其局部相流为 $\varphi_t(x)$。若 $f(x^*) = 0$，称 $x^*$ 为**平衡点（不动点）**。若 Jacobian 矩阵 $A \coloneqq Df(x^*)$ 在虚轴上无特征值（$\sigma(A) \cap i\mathbb{R} = \emptyset$），称 $x^*$ 为**双曲平衡点**。
 
 ### 14.2.1 Hartman–Grobman 线性化与不变流形定理
 
@@ -291,7 +291,7 @@ $$
 ### 14.3.2 一致双曲、Anosov 映射、Lyapunov 指数与拓扑熵
 
 > [!NOTE] 定义 14.15（Anosov 微分同胚）
-> 紧致光滑流形 $M$（配 Riemann 度规）上的微分同胚 $f : M \to M$ 称为 **Anosov 微分同胚**（全流形一致双曲），若存在连续且 $Df$-不变的切丛直和分解 $TM = E^s \oplus E^u$ 及常数 $C \ge 1,\; \lambda \in (0, 1)$，使对一切 $x \in M$ 与 $n \ge 0$ 有
+> 紧致光滑流形 $M$（配黎曼度量）上的微分同胚 $f : M \to M$ 称为 **Anosov 微分同胚**（全流形一致双曲），若存在连续且 $Df$-不变的切丛直和分解 $TM = E^s \oplus E^u$ 及常数 $C \ge 1,\; \lambda \in (0, 1)$，使对一切 $x \in M$ 与 $n \ge 0$ 有
 >
 > $$
 > \|Df^n_x v\| \le C\lambda^n \|v\| \; (v \in E^s_x), \quad
@@ -334,7 +334,7 @@ $$
 H(I, \theta) = H_0(I) + \varepsilon H_1(I, \theta)
 $$
 
-时，经典摄动级数展开中不可避免地出现形如 $\frac{1}{i k \cdot \omega(I)}$（$k \in \mathbb{Z}^n \setminus \{0\}$）的**小分母（small divisors）**——共振频率 $k \cdot \omega = 0$ 在相空间中稠密，曾使天体力学长期稳定性问题长期悬而未决。
+时，经典摄动级数展开中不可避免地出现形如 $\frac{1}{i k \cdot \omega(I)}$（$k \in \mathbb{Z}^n \setminus \{0\}$）的**小分母**（small divisors）——共振频率 $k \cdot \omega = 0$ 在相空间中稠密，曾使天体力学长期稳定性问题长期悬而未决。
 
 > [!IMPORTANT] 定理 14.17（KAM 环面保持定理（Kolmogorov–Arnold–Moser））
 > 设解析哈密顿量 $H_0$ 在有界开域 $D \subset \mathbb{R}^n$ 上满足非退化扭转条件 $\det\!\bigl(\frac{\partial^2 H_0}{\partial I^2}\bigr) \neq 0$，并记满足 **Diophantine 无理条件**

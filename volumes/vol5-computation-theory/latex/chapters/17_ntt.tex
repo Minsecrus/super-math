@@ -4,30 +4,30 @@
 \chapter{代数与数论算法引擎}\label{ch:17}
 
 \begin{intuition}[从多项式乘法到算术困难性：代数算法的双翼]
-现代计算理论与密码系统立于两类相辅相成的代数引擎之上：一翼将高次多项式与大整数乘法加速至近线性时间，另一翼则刻画整数分解与离散对数的精细算法边界，为安全参数提供定量尺度。
+现代计算理论与密码系统依托两类相辅相成的代数方法：一方面将高次多项式与大整数乘法加速至近线性时间，另一方面刻画整数分解与离散对数的算法边界，为安全参数提供定量尺度。
 \begin{enumerate}
-  \item \textbf{有限域求值与精确蝶形}：用系数表示计算两个 $n$ 次多项式乘积需要 $O(n^2)$ 次运算；若改在 $2n$ 个\term{求值点}\idxtarget{idx:ch17-evaluation-point}上记录函数值，乘积便坍缩为 $O(n)$ 次逐点相乘。在复平面 $\C$ 上借助单位根做快速 Fourier 变换会引入浮点舍入误差，而在素数有限域 $\F_p$（满足 $n\mid p-1$）中选取本原单位根，便能在零舍入误差下完成 $O(n\log n)$ 精确卷积。
+  \item \textbf{有限域求值与精确蝶形}：用系数表示计算两个 $n$ 次多项式乘积需要 $O(n^2)$ 次运算；若改在 $2n$ 个\term{求值点}\idxtarget{idx:ch17-evaluation-point}上记录函数值，乘积便化简为 $O(n)$ 次逐点相乘。在复平面 $\C$ 上借助单位根做快速 Fourier 变换会引入浮点舍入误差，而在素数有限域 $\F_p$（满足 $n\mid p-1$）中选取本原单位根，便能在零舍入误差下完成 $O(n\log n)$ 精确卷积。
   \item \textbf{群结构中的素性判别}：Fermat 小定理给出的 $a^{N-1}\equiv 1\pmod N$ 存在无穷多合数反例（Carmichael 数），根源在于仅检测了乘法群的指数而未检测平方根的唯一性。将平方链中“首次出现 $1$ 之前必经 $-1$”的域性质纳入检验，即可在单轮将奇合数的漏判率压至至多 $1/4$。
   \item \textbf{指数碰撞与群阶分解}：在抽象循环群中，把未知指数写成 $b$-进制两位形式，能以 $O(\sqrt{m})$ 步碰撞替代 $O(m)$ 穷举；若群阶可分解为小素数幂，Pohlig--Hellman 算法进一步把困难度降到最大素因子的平方根，这直接决定了密码群为何必须选取大素数阶子群。
 \end{enumerate}
-本章系统建立上述三类代数与数论算法引擎及其完整证明，并用 Rust 实现零依赖的迭代数论变换、确定性素性判定与大合数分解程序。
+本章系统建立上述三类代数与数论算法及其完整证明，并用 Rust 实现零依赖的迭代数论变换、确定性素性判定与大合数分解程序。
 \end{intuition}
 
 % ----------------------------------------------------------------------------
 \section{Cooley--Tukey FFT 与有限域原根 NTT}\label{sec:ch17-fft-ntt}
 % ----------------------------------------------------------------------------
 
-离散 Fourier 变换的代数本质并不依赖复数的解析拓扑，而只要求底环 $R$ 中存在本原 $n$ 次单位根且 $n$ 可逆。回忆卷三·第~7 章，有限域 $\F_p$ 的非零元乘法群 $\F_p^\times$ 是阶为 $p-1$ 的循环群，设 $g$ 为其生成元（原根）；只要 $n\mid (p-1)$，元素 $\omega := g^{(p-1)/n}$ 的乘法阶恰好等于 $n$。
+离散 Fourier 变换的代数本质并不依赖复数的解析拓扑，而只要求底环 $R$ 中存在本原 $n$ 次单位根且 $n$ 可逆。回忆卷三·第~7 章，有限域 $\F_p$ 的非零元乘法群 $\F_p^\times$ 是阶为 $p-1$ 的循环群，设 $g$ 为其生成元（原根）；只要 $n\mid (p-1)$，元素 $\omega \coloneqq g^{(p-1)/n}$ 的乘法阶恰好等于 $n$。
 
 \begin{definition}[本原单位根与数论变换]\label{def:ch17-ntt}\idxtarget{idx:ch17-ntt}
 设 $R$ 为含幺交换环（本章主要取 $\C$ 或素域 $\F_p$），正整数 $n$ 在 $R$ 中可逆（即 $n\cdot 1_R\in R^\times$）。称 $\omega\in R^\times$ 为\term{本原 $n$ 次单位根}（primitive $n$-th root of unity），若满足 $\omega^n = 1$ 且对任意 $1\le d < n$ 均有 $\omega^d - 1\in R^\times$（在域中这等价于 $\omega$ 的乘法阶恰为 $n$）。对向量 $a=(a_0,a_1,\dots,a_{n-1})\in R^n$（对应多项式 $A(X)=\sum_{j=0}^{n-1} a_j X^j$），定义其\term{数论变换}（Number Theoretic Transform, NTT；在 $\C$ 上即离散 Fourier 变换 DFT）$\widehat{a}=\mathrm{NTT}_{n,\omega}(a)\in R^n$ 为
 \begin{equation}\label{eq:ch17-ntt-def}
-  \widehat{a}_k := A(\omega^k) = \sum_{j=0}^{n-1} a_j \omega^{jk},
+  \widehat{a}_k \coloneqq A(\omega^k) = \sum_{j=0}^{n-1} a_j \omega^{jk},
   \qquad k = 0, 1, \dots, n-1.
 \end{equation}
 （注：本节按多项式求值惯例取正指数 $\omega^{+jk}$，与卷六·第~6 章复数 FFT 的负指数 $\omega_N^{-kn}$ 互为共轭。）进一步，定义 $a,b\in R^n$ 的\term{循环卷积} $c = a \star_n b\in R^n$ 为商环 $R[X]/(X^n-1)$ 中的乘积系数：
 \[
-  c_m := \sum_{\substack{0\le i,j<n \\ i+j\equiv m\pmod n}} a_i b_j,
+  c_m \coloneqq \sum_{\substack{0\le i,j<n \\ i+j\equiv m\pmod n}} a_i b_j,
   \qquad m = 0, 1, \dots, n-1.
 \]
 \end{definition}
@@ -75,7 +75,7 @@
   A(\omega^{k+n/2}) &= A_{\mathrm{e}}(\omega^{2k}) - \omega^k A_{\mathrm{o}}(\omega^{2k}).
 \end{aligned}
 \end{equation}
-进一步，定义 $s$ 位\term{位反转置换} $\mathrm{rev}_s\!\left(\sum_{t=0}^{s-1} b_t 2^t\right) := \sum_{t=0}^{s-1} b_t 2^{s-1-t}$。先按 $a_j \mapsto a_{\mathrm{rev}_s(j)}$ 重排输入数组，再对步长 $L=2,4,\dots,n$ 自底向上原地执行 \eqref{eq:ch17-butterfly} 的旋转蝶形合并，可在 $O(n\log n)$ 次环运算与 $O(1)$ 额外空间内精确计算 $\mathrm{NTT}_{n,\omega}(a)$。
+进一步，定义 $s$ 位\term{位反转置换} $\mathrm{rev}_s\!\left(\sum_{t=0}^{s-1} b_t 2^t\right) \coloneqq \sum_{t=0}^{s-1} b_t 2^{s-1-t}$。先按 $a_j \mapsto a_{\mathrm{rev}_s(j)}$ 重排输入数组，再对步长 $L=2,4,\dots,n$ 自底向上原地执行 \eqref{eq:ch17-butterfly} 的旋转蝶形合并，可在 $O(n\log n)$ 次环运算与 $O(1)$ 额外空间内精确计算 $\mathrm{NTT}_{n,\omega}(a)$。
 \end{theorem}
 
 \begin{proof}
@@ -89,21 +89,21 @@
 在后量子环格密码（见第~20 章）中，核心多项式运算大多发生在分圆商环 $\F_p[X]/(X^n+1)$（$n=2^s$）内，其乘积称为\term{负包裹卷积}\idxtarget{idx:ch17-negacyclic-convolution}（negacyclic convolution）：凡次数 $i+j\ge n$ 的项须变号折回至 $X^{i+j-n}$。若按普通卷积先补零至 $2n$ 再取余，空间与时间均翻倍；借助本原 $2n$ 次单位根，可将长度严格压缩回 $n$。
 
 \begin{proposition}[基于 $\psi$-扭转的 $n$ 点负包裹卷积]\label{prop:ch17-negacyclic}
-设素数 $p$ 满足 $2n\mid (p-1)$（$n=2^s$），$\psi\in\F_p^\times$ 为本原 $2n$ 次单位根，记 $\omega := \psi^2$（故 $\psi^n=-1$ 且 $\omega$ 为本原 $n$ 次单位根）。对 $A(X)=\sum_{j=0}^{n-1} a_j X^j$ 与 $B(X)=\sum_{j=0}^{n-1} b_j X^j$，定义扭转向量 $\tilde{a}_j := a_j \psi^j$、$\tilde{b}_j := b_j \psi^j$，计算 $n$ 点循环卷积 $\tilde{c} := \mathrm{NTT}_{n,\omega}^{-1}\bigl(\mathrm{NTT}_{n,\omega}(\tilde{a})\odot \mathrm{NTT}_{n,\omega}(\tilde{b})\bigr)$（$\odot$ 为逐点乘积），再作逆扭转 $c_j := \tilde{c}_j \psi^{-j}$。则 $C(X)=\sum_{j=0}^{n-1} c_j X^j$ 恰好等于 $A(X)B(X)\bmod (X^n+1)$。
+设素数 $p$ 满足 $2n\mid (p-1)$（$n=2^s$），$\psi\in\F_p^\times$ 为本原 $2n$ 次单位根，记 $\omega \coloneqq \psi^2$（故 $\psi^n=-1$ 且 $\omega$ 为本原 $n$ 次单位根）。对 $A(X)=\sum_{j=0}^{n-1} a_j X^j$ 与 $B(X)=\sum_{j=0}^{n-1} b_j X^j$，定义扭转向量 $\tilde{a}_j \coloneqq a_j \psi^j$、$\tilde{b}_j \coloneqq b_j \psi^j$，计算 $n$ 点循环卷积 $\tilde{c} \coloneqq \mathrm{NTT}_{n,\omega}^{-1}\bigl(\mathrm{NTT}_{n,\omega}(\tilde{a})\odot \mathrm{NTT}_{n,\omega}(\tilde{b})\bigr)$（$\odot$ 为逐点乘积），再作逆扭转 $c_j \coloneqq \tilde{c}_j \psi^{-j}$。则 $C(X)=\sum_{j=0}^{n-1} c_j X^j$ 恰好等于 $A(X)B(X)\bmod (X^n+1)$。
 \end{proposition}
 
 \begin{proof}
-注意到多项式 $\widetilde{A}(X):=\sum_{j=0}^{n-1} \tilde{a}_j X^j = A(\psi X)$。映射 $\Phi:\F_p[X]/(X^n+1)\to \F_p[Y]/(Y^n-1)$ 由 $X\mapsto \psi Y$ 诱导，因 $(\psi Y)^n + 1 = \psi^n Y^n + 1 = -(Y^n-1)\equiv 0\pmod{Y^n-1}$，故 $\Phi$ 是良定义的环同态；又 $\psi\in\F_p^\times$，其逆映射为 $Y\mapsto \psi^{-1}X$，故 $\Phi$ 为环同构。因此 $\widetilde{C}(Y) \equiv \widetilde{A}(Y)\widetilde{B}(Y)\pmod{Y^n-1}$ 经逆同构映回得 $C(X)=\widetilde{C}(\psi^{-1}X)=\sum_{j=0}^{n-1}\tilde{c}_j \psi^{-j} X^j \equiv A(X)B(X)\pmod{X^n+1}$。实质上，这等价于在 $X^n+1$ 的全部 $n$ 个单根 $\psi\omega^0,\psi\omega^1,\dots,\psi\omega^{n-1}$ 上直接求值并反演。
+注意到多项式 $\widetilde{A}(X)\coloneqq\sum_{j=0}^{n-1} \tilde{a}_j X^j = A(\psi X)$。映射 $\Phi:\F_p[X]/(X^n+1)\to \F_p[Y]/(Y^n-1)$ 由 $X\mapsto \psi Y$ 诱导，因 $(\psi Y)^n + 1 = \psi^n Y^n + 1 = -(Y^n-1)\equiv 0\pmod{Y^n-1}$，故 $\Phi$ 是良定义的环同态；又 $\psi\in\F_p^\times$，其逆映射为 $Y\mapsto \psi^{-1}X$，故 $\Phi$ 为环同构。因此 $\widetilde{C}(Y) \equiv \widetilde{A}(Y)\widetilde{B}(Y)\pmod{Y^n-1}$ 经逆同构映回得 $C(X)=\widetilde{C}(\psi^{-1}X)=\sum_{j=0}^{n-1}\tilde{c}_j \psi^{-j} X^j \equiv A(X)B(X)\pmod{X^n+1}$。实质上，这等价于在 $X^n+1$ 的全部 $n$ 个单根 $\psi\omega^0,\psi\omega^1,\dots,\psi\omega^{n-1}$ 上直接求值并反演。
 \end{proof}
 
 \begin{example}[{$\F_{17}[X]/(X^4+1)$ 上的四点负包裹卷积}]\label{ex:ch17-negacyclic-17}
-取 $p=17, n=4$，$A(X)=1+2X+3X^3$，$B(X)=2+X+4X^2+X^3$。先手算普通乘积 $A(X)B(X)=2+5X+6X^2+15X^3+5X^4+12X^5+3X^6$，将 $X^4\equiv -1$ 代入得模 $X^4+1$ 余式 $(-3,-7,3,15)\equiv (14,10,3,15)\pmod{17}$（对比普通循环卷积则把后三项相加，常数项变为 $2+5=7$）。现用命题~\ref{prop:ch17-negacyclic}：在 $\F_{17}^\times$ 中 $\psi=2$ 满足 $2^4=16\equiv -1$，故 $\omega=4$ 为本原 $4$ 次根。扭转得 $\tilde{a}=(1,4,0,7)$、$\tilde{b}=(2,2,16,8)$；四点 NTT 给出 $\widehat{\tilde{a}}=(12,6,7,13)$、$\widehat{\tilde{b}}=(11,13,8,10)$，逐点相乘模 $17$ 得 $(13,10,5,11)$；以 $\omega^{-1}=13$、$4^{-1}=13$ 反变换并逐项乘 $\psi^{-j}\in(1,9,13,15)$，精确还原 $(14,10,3,15)$。在工程应用中，素数 $P=998\,244\,353=119\cdot 2^{23}+1$ 拥有原根 $g=3$，可直接支持长度高达 $2^{23}$ 的循环卷积与高达 $2^{22}$ 的负包裹卷积。
+取 $p=17, n=4$，$A(X)=1+2X+3X^3$，$B(X)=2+X+4X^2+X^3$。先手算普通乘积 $A(X)B(X)=2+5X+6X^2+15X^3+5X^4+12X^5+3X^6$，将 $X^4\equiv -1$ 代入得模 $X^4+1$ 余式 $(-3,-7,3,15)\equiv (14,10,3,15)\pmod{17}$（对比普通循环卷积则把后三项相加，常数项变为 $2+5=7$）。现用命题~\ref{prop:ch17-negacyclic}：在 $\F_{17}^\times$ 中 $\psi=2$ 满足 $2^4=16\equiv -1$，故 $\omega=4$ 为本原 $4$ 次根。扭转得 $\tilde{a}=(1,4,0,7)$、$\tilde{b}=(2,2,16,8)$；四点 NTT 给出 $\widehat{\tilde{a}}=(12,6,7,13)$、$\widehat{\tilde{b}}=(11,13,8,10)$，逐点相乘模 $17$ 得 $(13,10,5,11)$；以 $\omega^{-1}=13$、$4^{-1}=13$ 逆变换并逐项乘 $\psi^{-j}\in(1,9,13,15)$，精确还原 $(14,10,3,15)$。在工程应用中，素数 $P=998\,244\,353=119\cdot 2^{23}+1$ 拥有原根 $g=3$，可直接支持长度高达 $2^{23}$ 的循环卷积与高达 $2^{22}$ 的负包裹卷积。
 \end{example}
 
 若待求的是整数环 $\Z[X]$ 上的精确卷积（系数可能超出单个 $32$ 位 NTT 素数），则需组合多个 NTT 模数并用\term{中国剩余定理}\idxtarget{idx:ch17-chinese-remainder-theorem}（Chinese Remainder Theorem, CRT）重建整数系数。
 
 \begin{proposition}[多模数 CRT 整数卷积重建]\label{prop:ch17-crt-conv}
-设 $a,b\in\Z^n$ 的普通卷积精确系数满足 $|c_m|\le B$（若输入绝对值至多 $H$ 且较短序列长 $r$，可取 $B = rH^2$）。选取两两互素且均支持所需变换长度的 NTT 素数 $p_1,\dots,p_k$，满足总模数 $M:=\prod_{i=1}^k p_i > 2B$。在各 $\F_{p_i}$ 内分别用 NTT 算得余数 $c_m^{(i)} \equiv c_m\pmod{p_i}$，则由 CRT 在模 $M$ 的唯一\term{剩余类}\idxtarget{idx:ch17-residue-class} $u_m \in [0, M-1]$ 处取居中代表元
+设 $a,b\in\Z^n$ 的普通卷积精确系数满足 $|c_m|\le B$（若输入绝对值至多 $H$ 且较短序列长 $r$，可取 $B = rH^2$）。选取两两互素且均支持所需变换长度的 NTT 素数 $p_1,\dots,p_k$，满足总模数 $M\coloneqq\prod_{i=1}^k p_i > 2B$。在各 $\F_{p_i}$ 内分别用 NTT 算得余数 $c_m^{(i)} \equiv c_m\pmod{p_i}$，则由 CRT 在模 $M$ 的唯一\term{剩余类}\idxtarget{idx:ch17-residue-class} $u_m \in [0, M-1]$ 处取居中代表元
 \[
   c_m =
   \begin{cases}
@@ -124,7 +124,7 @@
 
 数论算法的基础原语是高效模幂运算。对任意结合幺半群（如 $\Z_N$ 乘法、矩阵环或椭圆曲线群）中的元素 $a$ 与非负整数指数 $e=\sum_{j=0}^{L-1} e_j 2^j$（$e_j\in\{0,1\}$），\term{重复平方}\idxtarget{idx:ch17-repeated-squaring}（repeated squaring）通过递推 $a^{2^{j+1}}=(a^{2^j})^2$ 并在 $e_j=1$ 时累乘，仅需至多 $2\lfloor\log_2 e\rfloor$ 次群运算即算得 $a^e$；在 $\Z_N$ 中位复杂度为 $O(\log e\cdot M(\log N))$，其中 $M(b)$ 为 $b$ 位整数乘法代价。
 
-利用重复平方可在多项式时间内判定有限域中的平方元素并求其平方根。设 $p$ 为奇素数，定义\term{Legendre 符号}：对 $p\nmid a$，若存在 $x$ 使 $x^2\equiv a\pmod p$（称 $a$ 为二次剩余）则 $\left(\frac{a}{p}\right):=1$，否则 $\left(\frac{a}{p}\right):=-1$；规定 $\left(\frac{0}{p}\right):=0$。由 Euler 判别准则，$\left(\frac{a}{p}\right)\equiv a^{(p-1)/2}\pmod p$。当 $p\equiv 3\pmod 4$ 时，$x=a^{(p+1)/4}$ 直接满足 $x^2=a^{(p+1)/2}=a\cdot a^{(p-1)/2}\equiv a\pmod p$；而当 $p\equiv 1\pmod 4$ 时，需系统消去 $p-1$ 中的 $2$-进因子。
+利用重复平方可在多项式时间内判定有限域中的平方元素并求其平方根。设 $p$ 为奇素数，定义\term{Legendre 符号}：对 $p\nmid a$，若存在 $x$ 使 $x^2\equiv a\pmod p$（称 $a$ 为二次剩余）则 $\left(\frac{a}{p}\right)\coloneqq1$，否则 $\left(\frac{a}{p}\right)\coloneqq-1$；规定 $\left(\frac{0}{p}\right)\coloneqq0$。由 Euler 判别准则，$\left(\frac{a}{p}\right)\equiv a^{(p-1)/2}\pmod p$。当 $p\equiv 3\pmod 4$ 时，$x=a^{(p+1)/4}$ 直接满足 $x^2=a^{(p+1)/2}=a\cdot a^{(p-1)/2}\equiv a\pmod p$；而当 $p\equiv 1\pmod 4$ 时，需系统消去 $p-1$ 中的 $2$-进因子。
 
 \begin{theorem}[Tonelli--Shanks 模平方根算法]\label{thm:ch17-tonelli-shanks}\idxtarget{idx:ch17-tonelli-shanks}
 设 $p$ 为奇素数，写 $p-1 = 2^s q$（$q$ 为奇数，$s\ge 1$），给定二次剩余 $a\in\F_p^\times$ 与任一二次非剩余 $z\in\F_p^\times$。初始化
@@ -143,15 +143,15 @@
 
 初始时，$R^2 = a^{q+1} = a\cdot t$ 满足 (i)。因 $z$ 是二次非剩余，Euler 准则给出 $c^{2^{s-1}} = z^{2^{s-1}q} = z^{(p-1)/2} \equiv -1\pmod p$，故 $\operatorname{ord}(c)=2^s=2^m$，满足 (ii)。因 $a$ 是二次剩余，$t^{2^{s-1}}=a^{(p-1)/2}\equiv 1\pmod p$，满足 (iii)。
 
-若某轮开始时 $t\neq 1$，由 (iii) 知 $t$ 的乘法阶为 $2^i$ 且满足 $1\le i\le m-1$，故算法必然找到唯一的最小 $i\in\{1,\dots,m-1\}$ 使得 $t^{2^i}\equiv 1$ 且 $t^{2^{i-1}}\equiv -1$。由于 $b = c^{2^{m-i-1}}$，更新后的 $c' := b^2 = c^{2^{m-i}}$ 满足 $(c')^{2^{i-1}} = c^{2^{m-1}}\equiv -1$，故 $\operatorname{ord}(c')=2^i=2^{m'}$，保持 (ii)。进一步，$(R')^2 = (Rb)^2 = R^2 b^2 \equiv a (t b^2) = a t'$，保持 (i)。最后，由 $t^{2^{i-1}}\equiv -1$ 与 $(b^2)^{2^{i-1}} = (c')^{2^{i-1}}\equiv -1$，立得 $(t')^{2^{i-1}} = t^{2^{i-1}}(b^2)^{2^{i-1}}\equiv (-1)(-1) = 1$，保持 (iii)。
+若某轮开始时 $t\neq 1$，由 (iii) 知 $t$ 的乘法阶为 $2^i$ 且满足 $1\le i\le m-1$，故算法必然找到唯一的最小 $i\in\{1,\dots,m-1\}$ 使得 $t^{2^i}\equiv 1$ 且 $t^{2^{i-1}}\equiv -1$。由于 $b = c^{2^{m-i-1}}$，更新后的 $c' \coloneqq b^2 = c^{2^{m-i}}$ 满足 $(c')^{2^{i-1}} = c^{2^{m-1}}\equiv -1$，故 $\operatorname{ord}(c')=2^i=2^{m'}$，保持 (ii)。进一步，$(R')^2 = (Rb)^2 = R^2 b^2 \equiv a (t b^2) = a t'$，保持 (i)。最后，由 $t^{2^{i-1}}\equiv -1$ 与 $(b^2)^{2^{i-1}} = (c')^{2^{i-1}}\equiv -1$，立得 $(t')^{2^{i-1}} = t^{2^{i-1}}(b^2)^{2^{i-1}}\equiv (-1)(-1) = 1$，保持 (iii)。
 
 每轮严格满足 $1\le m' = i < m$，因此 $m$ 严格递减，至多经 $s-1$ 轮必达 $t=1$；此时由 (i) 得 $R^2\equiv a\cdot 1 = a\pmod p$。随机均匀采样 $z\in\F_p^\times$ 每次命中非剩余的概率为 $1/2$，期望 $2$ 次即可完成准备；主循环内寻 $i$ 与算 $b$ 每轮至多 $O(m)$ 次平方，累计 $O(s^2)$ 次乘法，加上初始化模幂总计 $O(\log p + s^2)$ 次域乘法。
 \end{proof}
 
-转向素性判定：Fermat 小定理断言若 $N$ 为素数，则所有 $a\in\Z_N^\times$ 皆满足 $a^{N-1}\equiv 1\pmod N$。然而存在无穷多合数使全部互素底数都满足此同余式，彻底击穿朴素 Fermat 检验。
+转向素性判定：Fermat 小定理断言若 $N$ 为素数，则所有 $a\in\Z_N^\times$ 皆满足 $a^{N-1}\equiv 1\pmod N$。然而存在无穷多合数使全部互素底数都满足此同余式，使朴素 Fermat 检验失效。
 
 \begin{definition}[Carmichael 数]\label{def:ch17-carmichael}\idxtarget{idx:ch17-carmichael-number}
-称奇合数 $N$ 为\term{Carmichael 数}，若对一切满足 $\gcd(a,N)=1$ 的整数 $a$，恒有 $a^{N-1}\equiv 1\pmod N$（即 Fermat 伪证集合 $L_N := \{a\in\Z_N^\times : a^{N-1}\equiv 1\pmod N\}$ 等于整个群 $\Z_N^\times$）。
+称奇合数 $N$ 为\term{Carmichael 数}，若对一切满足 $\gcd(a,N)=1$ 的整数 $a$，恒有 $a^{N-1}\equiv 1\pmod N$（即 Fermat 伪证集合 $L_N \coloneqq \{a\in\Z_N^\times : a^{N-1}\equiv 1\pmod N\}$ 等于整个群 $\Z_N^\times$）。
 \end{definition}
 
 \begin{lemma}[Carmichael 数的结构特征（Korselt 必要条件）]\label{lem:ch17-korselt}
@@ -161,12 +161,12 @@
 \begin{proof}
 设 $N=\prod_{i=1}^r p_i^{e_i}$ 为素因子分解。由 CRT，群同构 $\Z_N^\times \iso \prod_{i=1}^r \Z_{p_i^{e_i}}^\times$，且因 $p_i$ 为奇素数，每个分量群 $\Z_{p_i^{e_i}}^\times$ 皆为阶 $\varphi(p_i^{e_i})=p_i^{e_i-1}(p_i-1)$ 的循环群。因此 $a^{N-1}\equiv 1\pmod N$ 对所有 $a\in\Z_N^\times$ 成立，当且仅当指数 $N-1$ 被每个循环分量的阶整除，即对一切 $i$ 有 $p_i^{e_i-1}(p_i-1)\mid (N-1)$。若某个 $e_i\ge 2$，则 $p_i\mid (N-1)$，与 $p_i\mid N$ 矛盾，故必有 $e_i=1$ 且 $(p_i-1)\mid (N-1)$。
 
-因 $N$ 为合数，$r\ge 2$。若 $r=2$，即 $N=p_1 p_2$（$p_1 < p_2$），则 $N-1 = (p_2-1)p_1 + (p_1-1)$。由 $(p_2-1)\mid (N-1)$ 推出 $(p_2-1)\mid (p_1-1)$，但 $0 < p_1-1 < p_2-1$，矛盾！故必有 $r\ge 3$。
+因 $N$ 为合数，$r\ge 2$。若 $r=2$，即 $N=p_1 p_2$（$p_1 < p_2$），则 $N-1 = (p_2-1)p_1 + (p_1-1)$。由 $(p_2-1)\mid (N-1)$ 推出 $(p_2-1)\mid (p_1-1)$，但 $0 < p_1-1 < p_2-1$，矛盾。故必有 $r\ge 3$。
 \end{proof}
 
 为识破包括 Carmichael 数在内的全部奇合数，Miller--Rabin 检验进一步检查模 $N$ 下 $1$ 的平方根是否仅限于 $\pm 1$。设奇整数 $N>1$，写 $N-1 = 2^h t$（$t$ 奇，$h\ge 1$）。对底数 $a\in\Z_N^\times$，定义\term{强伪素数底数集}（strong liars）为
 \begin{equation}\label{eq:ch17-mr-set}
-  L'_N := \bigl\{a\in\Z_N^\times : a^t\equiv 1\ \text{或}\ \exists j\in\{0,\dots,h-1\}\text{ 使 } a^{2^j t}\equiv -1 \pmod N\bigr\}.
+  L'_N \coloneqq \bigl\{a\in\Z_N^\times : a^t\equiv 1\ \text{或}\ \exists j\in\{0,\dots,h-1\}\text{ 使 } a^{2^j t}\equiv -1 \pmod N\bigr\}.
 \end{equation}
 单轮\term{Miller--Rabin 素性检验}\idxtarget{idx:ch17-miller-rabin}随机抽取 $a\in\{1,\dots,N-1\}$，若 $\gcd(a,N)>1$ 或 $a\notin L'_N$ 则断定 $N$ 为合数，否则报告“可能素数”。
 
@@ -188,9 +188,9 @@
   |L'_N| \le p-1 = \frac{p^e-1}{p^{e-1}+\dots+1} \le \frac{N-1}{4}.
 \]
 
-\textbf{情形二：$r\ge 2$（至少两个不同奇素因子）}。由 CRT 得群同构 $\theta:\Z_N^\times\iso \prod_{i=1}^r \Z_{p_i^{e_i}}^\times$。记各循环分量阶为 $\varphi(p_i^{e_i}) = 2^{h_i} t_i$（$t_i$ 奇，$h_i\ge 1$），令 $g := \min\{h, h_1, \dots, h_r\}\ge 1$。
+\textbf{情形二：$r\ge 2$（至少两个不同奇素因子）}。由 CRT 得群同构 $\theta:\Z_N^\times\iso \prod_{i=1}^r \Z_{p_i^{e_i}}^\times$。记各循环分量阶为 $\varphi(p_i^{e_i}) = 2^{h_i} t_i$（$t_i$ 奇，$h_i\ge 1$），令 $g \coloneqq \min\{h, h_1, \dots, h_r\}\ge 1$。
 
-我们首先断言：对任意 $a\in L'_N$，恒有 $a^{2^g t} \equiv 1\pmod N$。若 $g=h$，由 $L'_N\subseteq L_N$ 平凡成立。若 $g<h$，反设 $a^{2^g t}\not\equiv 1$，取最小 $j\in\{g,\dots,h-1\}$ 使 $a^{2^{j+1}t}\equiv 1$；按 $L'_N$ 定义必有 $a^{2^j t}\equiv -1\pmod N$。选定达到最小值的指标 $i$ 使 $h_i = g \le j$，记 $\theta(a)=(a_1,\dots,a_r)$，则分量满足 $(a_i^t)^{2^j}\equiv -1\pmod{p_i^{e_i}}$，这意味着元素 $a_i^t$ 在 $\Z_{p_i^{e_i}}^\times$ 中的乘法阶恰好为 $2^{j+1}$。但 $2^{j+1} > 2^{h_i}$ 不能整除群阶 $2^{h_i}t_i$，矛盾！断言成立。
+我们首先断言：对任意 $a\in L'_N$，恒有 $a^{2^g t} \equiv 1\pmod N$。若 $g=h$，由 $L'_N\subseteq L_N$ 平凡成立。若 $g<h$，反设 $a^{2^g t}\not\equiv 1$，取最小 $j\in\{g,\dots,h-1\}$ 使 $a^{2^{j+1}t}\equiv 1$；按 $L'_N$ 定义必有 $a^{2^j t}\equiv -1\pmod N$。选定达到最小值的指标 $i$ 使 $h_i = g \le j$，记 $\theta(a)=(a_1,\dots,a_r)$，则分量满足 $(a_i^t)^{2^j}\equiv -1\pmod{p_i^{e_i}}$，这意味着元素 $a_i^t$ 在 $\Z_{p_i^{e_i}}^\times$ 中的乘法阶恰好为 $2^{j+1}$。但 $2^{j+1} > 2^{h_i}$ 不能整除群阶 $2^{h_i}t_i$，矛盾。断言成立。
 
 由上述断言与 \eqref{eq:ch17-mr-set}，每个 $a\in L'_N$ 必满足 $a^{2^{g-1}t}\equiv \pm 1\pmod N$，即 $L'_N \subseteq \rho_{g-1}^{-1}(\{1,-1\})$。因为 $\rho_{g-1}$ 是群同态，陪集至多两支，故
 \begin{equation}\label{eq:ch17-mr-coset}
@@ -236,7 +236,7 @@ Miller--Rabin 给出了高效的 $\ccoNP$ 随机化算法（$\mathrm{PRIMES}\in\
 
 \begin{pitfall}[根阶退化与 Fermat 伪素数的两类常见失误]
 \begin{enumerate}
-  \item \textbf{NTT 仅检验 $\omega^n=1$ 导致变换塌缩}：若对 $n=2^s$ 误取 $\omega=1$（或任何阶严格整除 $n/2$ 的根，如 $n=4$ 时在 $\F_{17}$ 中取 $\omega=16=-1$），虽然满足 $\omega^n=1$，却违背本原根条件 $\omega^{n/2}=-1$。此时范德蒙矩阵降秩，例如在 $\F_{17}$ 中用 $\omega=-1$ 变换向量 $(1,0,-1,0)$ 得到全零向量 $(0,0,0,0)$，反演彻底失效。此外，在命题~\ref{prop:ch17-negacyclic} 的负包裹卷积中，若遗漏最终逐项乘以 $\psi^{-j}$ 的逆扭转，常数项看似正确而高次项全部偏移。
+  \item \textbf{NTT 仅检验 $\omega^n=1$ 导致变换塌缩}：若对 $n=2^s$ 误取 $\omega=1$（或任何阶严格整除 $n/2$ 的根，如 $n=4$ 时在 $\F_{17}$ 中取 $\omega=16=-1$），虽然满足 $\omega^n=1$，却违背本原根条件 $\omega^{n/2}=-1$。此时范德蒙矩阵降秩，例如在 $\F_{17}$ 中用 $\omega=-1$ 变换向量 $(1,0,-1,0)$ 得到全零向量 $(0,0,0,0)$，反演完全失效。此外，在命题~\ref{prop:ch17-negacyclic} 的负包裹卷积中，若遗漏最终逐项乘以 $\psi^{-j}$ 的逆扭转，常数项看似正确而高次项全部偏移。
   \item \textbf{混淆 Fermat 检验与 Miller--Rabin 检验}：对 Carmichael 数 $561$ 或 $1729$，无论随机尝试多少个互素底数，Fermat 检验的错误率恒为 $100\%$，根本无法靠重复抽样放大成功率；唯有引入平方链的非平凡平方根检查，才能得到与输入结构无关的统一上界 $1/4$。
 \end{enumerate}
 \end{pitfall}
@@ -247,28 +247,28 @@ Miller--Rabin 给出了高效的 $\ccoNP$ 随机化算法（$\mathrm{PRIMES}\in\
 
 当素性检验确认 $N$ 为合数后，寻找非平凡因子在计算上远比判素困难。绝大多数现代整数分解算法围绕两条机制展开：未知素因子模下的伪随机碰撞，以及构造非平凡的平方同余 $u^2\equiv v^2\pmod N$（$u\not\equiv \pm v\pmod N \implies 1 < \gcd(u-v, N) < N$）。
 
-\textbf{Pollard-$\rho$ 整数分解}\idxtarget{idx:ch17-pollard-rho}利用模未知素因子 $p\mid N$ 的生日碰撞。选取简单多项式迭代 $f(x):=x^2+c\bmod N$（$c\notin\{0,-2\}$）并令 $x_{k+1}=f(x_k)$。虽然无法直接观测 $x_k\bmod p$，但每当 $x_i\equiv x_j\pmod p$ 而 $x_i\not\equiv x_j\pmod N$ 时，$\gcd(|x_i-x_j|, N)$ 即暴露因子 $p$ 的倍数。将 $f$ 在 $\Z_p$ 上视作随机映射，由生日悖论启发式分析，序列在约 $\sqrt{\pi p/2}=O(p^{1/2})$ 步内进入循环（形似希腊字母 $\rho$）。采用 Floyd 快慢指针（$x_k$ 与 $x_{2k}$）或 Brent 倍增步长法仅需 $O(1)$ 空间即可捕获碰撞；工程上还可将相邻 $B$ 步的差值连乘 $\prod |x_{2k}-x_k|\bmod N$ 后仅算一次 $\gcd$，大幅摊薄最大公因数开销。由于最小素因子 $p\le \sqrt{N}$，Pollard-$\rho$ 的启发式期望运行时间为 $O(N^{1/4})$ 次模乘，对 $64$ 位乃至 $80$ 位合数极快。
+\textbf{Pollard-$\rho$ 整数分解}\idxtarget{idx:ch17-pollard-rho}利用模未知素因子 $p\mid N$ 的生日碰撞。选取简单多项式迭代 $f(x)\coloneqq x^2+c\bmod N$（$c\notin\{0,-2\}$）并令 $x_{k+1}=f(x_k)$。虽然无法直接观测 $x_k\bmod p$，但每当 $x_i\equiv x_j\pmod p$ 而 $x_i\not\equiv x_j\pmod N$ 时，$\gcd(|x_i-x_j|, N)$ 即暴露因子 $p$ 的倍数。将 $f$ 在 $\Z_p$ 上视作随机映射，由生日悖论启发式分析，序列在约 $\sqrt{\pi p/2}=O(p^{1/2})$ 步内进入循环（形似希腊字母 $\rho$）。采用 Floyd 快慢指针（$x_k$ 与 $x_{2k}$）或 Brent 倍增步长法仅需 $O(1)$ 空间即可捕获碰撞；工程上还可将相邻 $B$ 步的差值连乘 $\prod |x_{2k}-x_k|\bmod N$ 后仅算一次 $\gcd$，大幅摊薄最大公因数开销。由于最小素因子 $p\le \sqrt{N}$，Pollard-$\rho$ 的启发式期望运行时间为 $O(N^{1/4})$ 次模乘，对 $64$ 位乃至 $80$ 位合数极快。
 
-对大合数（如百位以上 RSA 模数），指数时间 $O(N^{1/4})$ 仍不可行，须转向基于平滑数的亚指数算法，其经典代表为\term{二次筛法}（Quadratic Sieve, QS）。令 $\tilde{n}:=\lfloor\sqrt{N}\rfloor$，考察二次多项式 $F(s):=(s+\tilde{n})^2 - N$（$s=1,2,\dots,z$），显然 $F(s)\equiv (s+\tilde{n})^2\pmod N$ 且当 $z=N^{o(1)}$ 时 $F(s)=O(z N^{1/2})\approx N^{1/2}$，远小于 $N$。固定平滑界 $y$，构建因子基 $\mathcal{B} := \{p\le y : p=2 \text{ 或 } \left(\frac{N}{p}\right)=1\}$（设 $|\mathcal{B}|=k$）。关键提速在于不必逐个试除 $F(s)$：对每个 $p\in\mathcal{B}$，用定理~\ref{thm:ch17-tonelli-shanks} 的 Tonelli--Shanks 算法求出同余方程 $(s+\tilde{n})^2\equiv N\pmod p$ 的至多两个根 $r_1,r_2$，随后沿等差数列 $s\equiv r_j\pmod p$ 对数组 $v[1\dots z]$ 批量筛除（或累加 $\log p$），总筛法代价仅 $O(z\log\log y)$。收集到 $k+1$ 个 $y$-平滑关系 $F(s_i)=\prod_{p\in\mathcal{B}} p^{e_{i,p}}$ 后，将指数向量模 $2$ 放入 $\F_2$ 矩阵作高斯消元，必存在非空子集 $S$ 使所有素因子指数之和皆为偶数，从而得到平方同余
+对大合数（如百位以上 RSA 模数），指数时间 $O(N^{1/4})$ 仍不可行，须转向基于平滑数的亚指数算法，其经典代表为\term{二次筛法}（Quadratic Sieve, QS）。令 $\tilde{n}\coloneqq\lfloor\sqrt{N}\rfloor$，考察二次多项式 $F(s)\coloneqq(s+\tilde{n})^2 - N$（$s=1,2,\dots,z$），显然 $F(s)\equiv (s+\tilde{n})^2\pmod N$ 且当 $z=N^{o(1)}$ 时 $F(s)=O(z N^{1/2})\approx N^{1/2}$，远小于 $N$。固定平滑界 $y$，构建因子基 $\mathcal{B} \coloneqq \{p\le y : p=2 \text{ 或 } \left(\frac{N}{p}\right)=1\}$（设 $|\mathcal{B}|=k$）。关键提速在于不必逐个试除 $F(s)$：对每个 $p\in\mathcal{B}$，用定理~\ref{thm:ch17-tonelli-shanks} 的 Tonelli--Shanks 算法求出同余方程 $(s+\tilde{n})^2\equiv N\pmod p$ 的至多两个根 $r_1,r_2$，随后沿等差数列 $s\equiv r_j\pmod p$ 对数组 $v[1\dots z]$ 批量筛除（或累加 $\log p$），总筛法代价仅 $O(z\log\log y)$。收集到 $k+1$ 个 $y$-平滑关系 $F(s_i)=\prod_{p\in\mathcal{B}} p^{e_{i,p}}$ 后，将指数向量模 $2$ 放入 $\F_2$ 矩阵作高斯消元，必存在非空子集 $S$ 使所有素因子指数之和皆为偶数，从而得到平方同余
 \[
-  u := \prod_{i\in S}(s_i+\tilde{n}),
+  u \coloneqq \prod_{i\in S}(s_i+\tilde{n}),
   \qquad
-  v := \prod_{p\in\mathcal{B}} p^{\frac12\sum_{i\in S} e_{i,p}},
+  v \coloneqq \prod_{p\in\mathcal{B}} p^{\frac12\sum_{i\in S} e_{i,p}},
   \qquad
   u^2 \equiv v^2 \pmod N.
 \]
 当 $N$ 含 $r\ge 2$ 个互异奇素因子时，随机线性相关解给出非平凡拆分（$u\not\equiv \pm v$）的概率至少为 $1-2^{-(r-1)}\ge 1/2$。按 Dickman 平滑概率估计，随机 $N^{1/2}$ 级整数为 $y$-平滑的概率约为 $\exp\bigl(-\tfrac14\frac{\ln N}{\ln y}\ln\ln N\bigr)$；平衡筛法代价 $k/\hat{\sigma}$ 与因子基规模 $k\approx y/\ln y$，取最优平滑界 $\ln y = \tfrac12\sqrt{\ln N\ln\ln N}$，即得亚指数复杂度
 \[
-  L_N[1/2, 1] := \exp\!\Bigl((1+o(1))\sqrt{\ln N\ln\ln N}\Bigr).
+  L_N[1/2, 1] \coloneqq \exp\!\Bigl((1+o(1))\sqrt{\ln N\ln\ln N}\Bigr).
 \]
 
 与整数分解并立的另一大数论问题是循环群中的离散对数问题（DLP）：给定阶为 $m$ 的循环群 $G=\langle g\rangle$ 与目标元 $h\in G$，求唯一指数 $x\in\{0,1,\dots,m-1\}$ 使得 $g^x=h$。
 
 \begin{theorem}[大步小步法（Baby-Step Giant-Step, BSGS）]\label{thm:ch17-bsgs}\idxtarget{idx:ch17-bsgs}
-设 $G=\langle g\rangle$ 是已知阶 $m$ 的循环群，$h\in G$。令 $b:=\lceil\sqrt{m}\rceil$，执行如下两阶段算法：
+设 $G=\langle g\rangle$ 是已知阶 $m$ 的循环群，$h\in G$。令 $b\coloneqq\lceil\sqrt{m}\rceil$，执行如下两阶段算法：
 \begin{enumerate}
   \item \textbf{小步建表}：计算 $g^0, g^1, \dots, g^{b-1}$，将映射 $g^j \mapsto j$ 存入哈希表 $T$。
-  \item \textbf{大步扫描}：计算步子 $\gamma := g^{-b}$；对 $i=0,1,\dots,\lfloor m/b\rfloor$ 依次计算 $w_i := h\gamma^i$ 并查表 $T$。一旦命中 $w_i = g^j$，立即输出 $x = i b + j$。
+  \item \textbf{大步扫描}：计算步子 $\gamma \coloneqq g^{-b}$；对 $i=0,1,\dots,\lfloor m/b\rfloor$ 依次计算 $w_i \coloneqq h\gamma^i$ 并查表 $T$。一旦命中 $w_i = g^j$，立即输出 $x = i b + j$。
 \end{enumerate}
 该算法必以精确结果 $x=\log_g h$ 终止，消耗 $O(\sqrt{m})$ 次群运算与 $O(\sqrt{m})$ 个群元存储空间（哈希查找均摊 $O(1)$）。
 \end{theorem}
@@ -292,12 +292,12 @@ Miller--Rabin 给出了高效的 $\ccoNP$ 随机化算法（$\mathrm{PRIMES}\in\
 \end{proposition}
 
 \begin{proof}
-首先对每个素幂因子 $q^e = q_k^{e_k}$ 单独计算 $x_k := x\bmod q^e$。令 $m_k := m / q^e$，并设 $g_k := g^{m_k}$、$h_k := h^{m_k}$，则 $g_k$ 生成 $G$ 中阶恰为 $q^e$ 的唯一子群，且 $h_k = g_k^{x_k}$。将 $x_k\in[0, q^e-1]$ 写成 $q$-进制展开：
+首先对每个素幂因子 $q^e = q_k^{e_k}$ 单独计算 $x_k \coloneqq x\bmod q^e$。令 $m_k \coloneqq m / q^e$，并设 $g_k \coloneqq g^{m_k}$、$h_k \coloneqq h^{m_k}$，则 $g_k$ 生成 $G$ 中阶恰为 $q^e$ 的唯一子群，且 $h_k = g_k^{x_k}$。将 $x_k\in[0, q^e-1]$ 写成 $q$-进制展开：
 \[
   x_k = d_0 + d_1 q + d_2 q^2 + \dots + d_{e-1} q^{e-1},
   \qquad d_t\in\{0,1,\dots,q-1\}.
 \]
-记 $\bar{g} := g_k^{q^{e-1}}$，其阶恰好为素数 $q$。按 $t=0,1,\dots,e-1$ 归纳求数字 $d_t$：假设已知部分和 $S_t := \sum_{j=0}^{t-1} d_j q^j$（$S_0=0$），令余量 $u_t := h_k g_k^{-S_t} = g_k^{d_t q^t + d_{t+1} q^{t+1} + \dots}$。将其提升至 $q^{e-1-t}$ 次幂，高于 $t$ 阶的项因指数含因子 $q^e$ 而全部消去，仅剩
+记 $\bar{g} \coloneqq g_k^{q^{e-1}}$，其阶恰好为素数 $q$。按 $t=0,1,\dots,e-1$ 归纳求数字 $d_t$：假设已知部分和 $S_t \coloneqq \sum_{j=0}^{t-1} d_j q^j$（$S_0=0$），令余量 $u_t \coloneqq h_k g_k^{-S_t} = g_k^{d_t q^t + d_{t+1} q^{t+1} + \dots}$。将其提升至 $q^{e-1-t}$ 次幂，高于 $t$ 阶的项因指数含因子 $q^e$ 而全部消去，仅剩
 \[
   u_t^{q^{e-1-t}} = \bigl(g_k^{q^{e-1}}\bigr)^{d_t} = \bar{g}^{d_t}.
 \]
@@ -308,15 +308,15 @@ Miller--Rabin 给出了高效的 $\ccoNP$ 随机化算法（$\mathrm{PRIMES}\in\
 取素数 $p=29$，原根 $g=2$ 生成阶 $m=28=2^2\cdot 7$ 的循环群，求解 $2^x\equiv 18\pmod{29}$。
 \begin{enumerate}
   \item \textbf{BSGS 求解}：取 $b=\lceil\sqrt{28}\rceil=6$。小步表记录 $2^0,\dots,2^5\bmod 29$ 依次为 $1,2,4,8,16,3$。大步步子 $2^{-6}\equiv 6^{-1}\equiv 5\pmod{29}$。扫描得 $w_0=18$ 未命中，$w_1=18\cdot 5=90\equiv 3\pmod{29}$ 命中 $j=5$，即得 $x=1\cdot 6+5=11$。
-  \item \textbf{Pohlig--Hellman 求解}：对 $q_1^{e_1}=2^2$，令 $g_1=2^7\equiv 12$（阶 $4$）、$h_1=18^7\equiv 17$、$\bar{g}_1=12^2\equiv -1$。由 $h_1^2\equiv -1=\bar{g}_1^1$ 得 $d_0=1$；再算 $(h_1 g_1^{-1})^1 \equiv 17\cdot 17\equiv -1=\bar{g}_1^1$ 得 $d_1=1$，故 $x\equiv 1+2=3\pmod 4$。对 $q_2=7$，令 $g_2=2^4=16$（阶 $7$）、$h_2=18^4\equiv 25$，在 $7$ 阶子群中求得 $16^4\equiv 25\pmod{29}$，故 $x\equiv 4\pmod 7$。由 CRT 合并 $x\equiv 3\pmod 4$ 与 $x\equiv 4\pmod 7$，立得 $x=11$。特别地，NTT 素数 $998\,244\,353$ 的群阶为 $2^{23}\cdot 7\cdot 17$，最大素因子仅 $17$，在其中离散对数可瞬间攻破，因而绝不可用作密码学离散对数模数。
+  \item \textbf{Pohlig--Hellman 求解}：对 $q_1^{e_1}=2^2$，令 $g_1=2^7\equiv 12$（阶 $4$）、$h_1=18^7\equiv 17$、$\bar{g}_1=12^2\equiv -1$。由 $h_1^2\equiv -1=\bar{g}_1^1$ 得 $d_0=1$；再算 $(h_1 g_1^{-1})^1 \equiv 17\cdot 17\equiv -1=\bar{g}_1^1$ 得 $d_1=1$，故 $x\equiv 1+2=3\pmod 4$。对 $q_2=7$，令 $g_2=2^4=16$（阶 $7$）、$h_2=18^4\equiv 25$，在 $7$ 阶子群中求得 $16^4\equiv 25\pmod{29}$，故 $x\equiv 4\pmod 7$。由 CRT 合并 $x\equiv 3\pmod 4$ 与 $x\equiv 4\pmod 7$，立得 $x=11$。特别地，NTT 素数 $998\,244\,353$ 的群阶为 $2^{23}\cdot 7\cdot 17$，最大素因子仅 $17$，在其中离散对数可被快速求解，因而绝不可用作密码学离散对数模数。
 \end{enumerate}
 \end{example}
 
 % ----------------------------------------------------------------------------
-\section{算法镜像：Rust 迭代 NTT、负包裹卷积与素性分解引擎}\label{sec:ch17-code-mirror}
+\section{算法镜像：Rust 迭代 NTT、负包裹卷积与素性分解算法}\label{sec:ch17-code-mirror}
 % ----------------------------------------------------------------------------
 
-本节用零外部依赖的 Rust 2021 实现本章核心算法引擎并完成多维交叉核验：
+本节用零外部依赖的 Rust 2021 实现本章核心算法并完成多维交叉核验：
 \begin{enumerate}
   \item 在模 $P=998\,244\,353$（原根 $g=3$）上实现定理~\ref{thm:ch17-ct-fft} 的原地迭代位反转 $O(n\log n)$ NTT，同时实现补零普通卷积与命题~\ref{prop:ch17-negacyclic} 的 $n$ 点 $\psi$-扭转负包裹卷积，并与 $O(n^2)$ 朴素乘法逐项断言一致。
   \item 基于 \texttt{u128} 模乘实现确定性 $64$ 位 Miller--Rabin 素性判定，显式统计 Carmichael 数 $561$ 的强伪素数底数个数（验证 $|L'_{561}|=10$），并验证 $998\,244\,353$ 与 Mersenne 素数 $2^{61}-1$。
@@ -542,14 +542,14 @@ is_prime(2^61-1)=true
 Factor 561: [3, 11, 17]
 Factor big: [1000000007, 1000000009]
 \end{verbatim}
-迭代位反转 NTT 与 $\psi$-扭转负包裹卷积在模 $998\,244\,353$ 下均与朴素卷积零误差吻合（其中负包裹结果首项 $998\,244\,212\equiv -141\pmod P$ 正是高次折回变号相减的结果）；对 $561$ 的穷举精准复现了例~\ref{ex:ch17-561} 的 $320$ 个单位中仅有 $10$ 个强伪素数底数；Pollard-$\rho$ 在毫秒级内完成了 $60$ 位半素数 $1\,000\,000\,007\times 1\,000\,000\,009$ 的完全分解。
+迭代位反转 NTT 与 $\psi$-扭转负包裹卷积在模 $998\,244\,353$ 下均与朴素卷积零误差吻合（其中负包裹结果首项 $998\,244\,212\equiv -141\pmod P$ 正是高次折回变号相减的结果）；对 $561$ 的穷举准确复现了例~\ref{ex:ch17-561} 的 $320$ 个单位中仅有 $10$ 个强伪素数底数；Pollard-$\rho$ 快速完成了 $60$ 位半素数 $1\,000\,000\,007\times 1\,000\,000\,009$ 的完全分解。
 
 \begin{masterbox}[多维视角与跨卷贯通：有限域变换、数论结构与现代密码]
-本章的代数算法引擎构成后三章乃至全书计算模块的底层加速器与安全标尺：
+本章的代数与数论算法为后三章及全书计算模块提供了核心工具与安全基准：
 \begin{enumerate}
-  \item \textbf{代数与组合接口}：有限域乘法群的循环性（卷三·第~7 章）与 CRT 环分解是 NTT、Tonelli--Shanks、Miller--Rabin 和 Pohlig--Hellman 的共同根基；将本章的 $O(n\log n)$ NTT 替换第~1 章形式幂级数牛顿求逆中的朴素乘法，即可把多项式求逆、对数与指数全部提速至 $O(n\log n)$。
-  \item \textbf{密码与零知识接口}：第~18 章 Reed--Solomon 码的快速多点求值与插值直接复用 NTT；第~19 章 Schnorr 协议与 KZG 承诺要求离散对数与双线性配对困难（须规避 Pohlig--Hellman 攻击而选用大素数阶群），且 QAP 商多项式除法与 FRI 折叠均以 $2$-幂子群上的 NTT 为核心引擎；第~20 章 Ring-LWE 与全同态加密的环乘法核心正是命题~\ref{prop:ch17-negacyclic} 的负包裹卷积 $\Z_q[X]/(X^n+1)$。
-  \item \textbf{数值计算对照}：卷六·第~6 章中的连续与离散复 Fourier 变换采用同一 Cooley--Tukey 蝶形拓扑（正变换指数分别为本节正号 $\omega^{+jk}$ 与该卷负号 $\omega_N^{-kn}$，互为共轭），但须处理非均匀采样误差与浮点条件数；有限域 NTT 则以数论同余彻底消除了舍入漂移。
+  \item \textbf{代数与组合接口}：有限域乘法群的循环性（卷三·第~7 章）与 CRT 环分解是 NTT、Tonelli--Shanks、Miller--Rabin 和 Pohlig--Hellman 的共同根基；将本章的 $O(n\log n)$ NTT 替换第~1 章形式幂级数 Newton 求逆中的朴素乘法，即可把多项式求逆、对数与指数全部提速至 $O(n\log n)$。
+  \item \textbf{密码与零知识接口}：第~18 章 Reed--Solomon 码的快速多点求值与插值直接复用 NTT；第~19 章 Schnorr 协议与 KZG 承诺要求离散对数与双线性配对困难（须规避 Pohlig--Hellman 攻击而选用大素数阶群），且 QAP 商多项式除法与 FRI 折叠均以 $2$-幂子群上的 NTT 为核心算法；第~20 章 Ring-LWE 与全同态加密的环乘法核心正是命题~\ref{prop:ch17-negacyclic} 的负包裹卷积 $\Z_q[X]/(X^n+1)$。
+  \item \textbf{数值计算对照}：卷六·第~6 章中的连续与离散复 Fourier 变换采用同一 Cooley--Tukey 蝶形拓扑（正变换指数分别为本节正号 $\omega^{+jk}$ 与该卷负号 $\omega_N^{-kn}$，互为共轭），但须处理非均匀采样误差与浮点条件数；有限域 NTT 则以数论同余消除了浮点舍入误差。
 \end{enumerate}
 \end{masterbox}
 
@@ -558,7 +558,7 @@ Factor big: [1000000007, 1000000009]
   \item \label{ex:ch17-2}\easy 证明 $N=1729=7\cdot 13\cdot 19$ 是 Carmichael 数；再取底数 $a=2$ 手动执行 Miller--Rabin 检验（$1728=2^6\cdot 27$），不仅证伪其素性，且从平方链中直接提取 $1729$ 的非平凡因子。
   \item \label{ex:ch17-3}\med 针对命题~\ref{prop:ch17-crt-conv}，构造一个违反 $M>2B$ 导致带符号整数恢复失败的具体反例；再对两模数 $M=p_1 p_2$（$\gcd(p_1,p_2)=1$），推导无须对 $M$ 取模的 Garner 重建公式 $u = r_1 + p_1\bigl((r_2-r_1)p_1^{-1}\bmod p_2\bigr)$ 并证明其落在 $[0, p_1 p_2-1]$ 且满足同余条件。
   \item \label{ex:ch17-4}\med 设 $p$ 为奇素数，证明 $\F_p^\times$ 中的二次剩余构成指数为 $2$ 的子群（恰有 $(p-1)/2$ 个非零平方），进而证明 Euler 判别准则 $a^{(p-1)/2}\equiv \left(\frac{a}{p}\right)\pmod p$；最后证明当 $p\equiv 3\pmod 4$ 时 $x=a^{(p+1)/4}$ 确为 $a$ 的平方根，并说明为何该闭式在 $p\equiv 1\pmod 4$ 时失效。
-  \item \label{ex:ch17-5}\hard 设 $N=p_1 p_2\cdots p_r$（$r\ge 2$）为无平方因子奇合数，记 $N-1=2^h t$ 与 $p_i-1=2^{h_i}t_i$（$t,t_i$ 皆为奇数），令 $g:=\min\{h,h_1,\dots,h_r\}$。证明 Miller--Rabin 强伪素数底数集的精确基数公式（Monier--Rabin 公式）：
+  \item \label{ex:ch17-5}\hard 设 $N=p_1 p_2\cdots p_r$（$r\ge 2$）为无平方因子奇合数，记 $N-1=2^h t$ 与 $p_i-1=2^{h_i}t_i$（$t,t_i$ 皆为奇数），令 $g\coloneqq\min\{h,h_1,\dots,h_r\}$。证明 Miller--Rabin 强伪素数底数集的精确基数公式（Monier--Rabin 公式）：
   \[
     |L'_N| = \left(1 + \frac{2^{rg}-1}{2^r-1}\right)\prod_{i=1}^r \gcd(t, t_i),
   \]

@@ -52,7 +52,7 @@
 \end{solution}
 
 \begin{solution}[3.4]
-记 $v(x) := x - F(x) \neq 0$，单位方向向量 $u(x) := v(x)/\|v(x)\|$。自 $F(x)$ 经 $x$ 延伸的射线可写作 $r(x) = x + s(x)\,u(x)$，其中取非负根
+记 $v(x) \coloneqq x - F(x) \neq 0$，单位方向向量 $u(x) \coloneqq v(x)/\|v(x)\|$。自 $F(x)$ 经 $x$ 延伸的射线可写作 $r(x) = x + s(x)\,u(x)$，其中取非负根
 \[
   s(x) = -\langle x, u(x)\rangle + \sqrt{\langle x, u(x)\rangle^2 + 1 - \|x\|^2}
 \]
@@ -60,7 +60,7 @@
 \end{solution}
 
 \begin{solution}[3.5]
-取 $V := \{p \in \R^3 : \dist(p, C) < \frac{1}{2}\}$ 为圆周 $C$ 的开管状邻域，则 $V \cong S^1 \times D^2$，光滑同伦等价于 $S^1$。交集 $M \cap V = V \setminus C \cong S^1 \times (D^2 \setminus \{0\})$ 光滑形变收缩至环面 $S^1 \times S^1 = T^2$。由同伦不变性（定理~\ref{thm:ch3-homotopy}）及例~\ref{ex:ch3-sn-t2}：
+取 $V \coloneqq \{p \in \R^3 : \dist(p, C) < \frac{1}{2}\}$ 为圆周 $C$ 的开管状邻域，则 $V \cong S^1 \times D^2$，光滑同伦等价于 $S^1$。交集 $M \cap V = V \setminus C \cong S^1 \times (D^2 \setminus \{0\})$ 光滑形变收缩至环面 $S^1 \times S^1 = T^2$。由同伦不变性（定理~\ref{thm:ch3-homotopy}）及例~\ref{ex:ch3-sn-t2}：
 \begin{align*}
   H^k_{\dR}(V) &\cong H^k_{\dR}(S^1) \cong (\R, \R, 0, 0), \\
   H^k_{\dR}(M \cap V) &\cong H^k_{\dR}(T^2) \cong (\R, \R^2, \R, 0),
@@ -84,13 +84,13 @@
 \begin{itemize}
   \item 对 $H^1_{\dR}(M)$，取光滑映射 $F : \R^3 \setminus C \to \R^2 \setminus \{0\}$，$F(x,y,z) = (x^2+y^2-1, z)$，拉回穿孔平面角形式 $\omega$ 得闭 $1$-形式
   \[
-    \alpha_1 := F^*\omega
+    \alpha_1 \coloneqq F^*\omega
     = \frac{-2z(x\,\dd x + y\,\dd y) + (x^2+y^2-1)\,\dd z}{(x^2+y^2-1)^2 + z^2}.
   \]
   它在整个 $\R^3 \setminus C$（含 $z$ 轴）上处处光滑且闭，沿环绕 $C$ 一周的小经圈 $\gamma(t) = (1+\varepsilon\cos t, 0, \varepsilon\sin t)$ 积分得 $\int_\gamma \alpha_1 = 2\pi \neq 0$，故 $[\alpha_1]$ 生成 $H^1_{\dR}(M)$（测量环路与 $C$ 的环绕数）。
   \item 对 $H^2_{\dR}(M)$，任取 $p_0 = (1,0,0) \in C$，以 $p_0$ 为中心的立体角闭 $2$-形式
   \[
-    \eta_{p_0} := \frac{(x-1)\,\dd y\wedge\dd z + y\,\dd z\wedge\dd x + z\,\dd x\wedge\dd y}{\bigl((x-1)^2 + y^2 + z^2\bigr)^{3/2}}
+    \eta_{p_0} \coloneqq \frac{(x-1)\,\dd y\wedge\dd z + y\,\dd z\wedge\dd x + z\,\dd x\wedge\dd y}{\bigl((x-1)^2 + y^2 + z^2\bigr)^{3/2}}
   \]
   在 $\R^3 \setminus C \subset \R^3 \setminus \{p_0\}$ 上光滑且闭，沿包围整个圆周 $C$ 的大球面 $S^2_2$（半径 $2$）积分得 $4\pi \neq 0$，故 $[\eta_{p_0}]$ 生成 $H^2_{\dR}(M)$。
 \end{itemize}

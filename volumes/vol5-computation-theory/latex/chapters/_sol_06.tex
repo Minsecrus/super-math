@@ -12,7 +12,7 @@
 \[
   \lambda_2(K_n) = \frac{n}{n-1}.
 \]
-考察任意非空真子集 $S\subsetneq V$，由对称性可设 $1\le k:=|S|\le\lfloor n/2\rfloor$。因为 $S$ 中每个顶点恰与 $V\setminus S$ 中全部 $n-k$ 个顶点相连，故边界边数为 $|\partial S|=k(n-k)$，体积为 $\operatorname{vol}(S)=(n-1)k\le \operatorname{vol}(V\setminus S)$，电导为
+考察任意非空真子集 $S\subsetneq V$，由对称性可设 $1\le k\coloneqq|S|\le\lfloor n/2\rfloor$。因为 $S$ 中每个顶点恰与 $V\setminus S$ 中全部 $n-k$ 个顶点相连，故边界边数为 $|\partial S|=k(n-k)$，体积为 $\operatorname{vol}(S)=(n-1)k\le \operatorname{vol}(V\setminus S)$，电导为
 \[
   \phi(S) = \frac{k(n-k)}{(n-1)k} = \frac{n-k}{n-1}.
 \]
@@ -20,7 +20,7 @@
 \[
   h(K_n) = \frac{n-\lfloor n/2\rfloor}{n-1} = \frac{\lceil n/2\rceil}{n-1}.
 \]
-检验 Cheeger 双边不等式 $\frac{h^2}{2}\le\lambda_2\le 2h$：一方面 $h(K_n)\le 1$ 推出 $\frac{h(K_n)^2}{2}\le \frac{1}{2} < 1 < \frac{n}{n-1}=\lambda_2(K_n)$；另一方面 $2\lceil n/2\rceil\ge n$ 推出 $2h(K_n)=\frac{2\lceil n/2\rceil}{n-1}\ge \frac{n}{n-1}=\lambda_2(K_n)$。特别地，当 $n$ 为偶数时 $2\lceil n/2\rceil=n$，上界 $\lambda_2(K_n)=2h(K_n)$ 精确取等！
+检验 Cheeger 双边不等式 $\frac{h^2}{2}\le\lambda_2\le 2h$：一方面 $h(K_n)\le 1$ 推出 $\frac{h(K_n)^2}{2}\le \frac{1}{2} < 1 < \frac{n}{n-1}=\lambda_2(K_n)$；另一方面 $2\lceil n/2\rceil\ge n$ 推出 $2h(K_n)=\frac{2\lceil n/2\rceil}{n-1}\ge \frac{n}{n-1}=\lambda_2(K_n)$。特别地，当 $n$ 为偶数时 $2\lceil n/2\rceil=n$，上界 $\lambda_2(K_n)=2h(K_n)$ 精确取等。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch6-2}]

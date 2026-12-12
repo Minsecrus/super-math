@@ -12,7 +12,7 @@
 \]
 对任意单值映射 $T:\R\to\R$，推前测度 $T_\#\delta_0 = \delta_{T(0)}$ 仍是单点 Dirac 测度，不可能等于支持在两点的 $\nu$，故 Monge 问题无可行解。
 
-对一维高斯分布 $\mu=\mathcal{N}(m_0,\sigma_0^2),\,\nu=\mathcal{N}(m_1,\sigma_1^2)$，记标准正态分布函数为 $\Phi$。它们的分位数函数分别为 $F_\mu^{-1}(u) = m_0 + \sigma_0 \Phi^{-1}(u)$ 与 $F_\nu^{-1}(u) = m_1 + \sigma_1 \Phi^{-1}(u)$。令 $Z := \Phi^{-1}(U)\sim\mathcal{N}(0,1)$（$U\sim\mathrm{Unif}(0,1)$），代入定理~\ref{thm:ch17-1d-ot} 的公式 \eqref{eq:ch17-1d-wp} 得
+对一维高斯分布 $\mu=\mathcal{N}(m_0,\sigma_0^2),\,\nu=\mathcal{N}(m_1,\sigma_1^2)$，记标准正态分布函数为 $\Phi$。它们的分位数函数分别为 $F_\mu^{-1}(u) = m_0 + \sigma_0 \Phi^{-1}(u)$ 与 $F_\nu^{-1}(u) = m_1 + \sigma_1 \Phi^{-1}(u)$。令 $Z \coloneqq \Phi^{-1}(U)\sim\mathcal{N}(0,1)$（$U\sim\mathrm{Unif}(0,1)$），代入定理~\ref{thm:ch17-1d-ot} 的公式 \eqref{eq:ch17-1d-wp} 得
 \begin{align*}
   \Wass_2^2(\mu,\nu)
   &= \int_0^1 \bigl|(m_0-m_1) + (\sigma_0-\sigma_1)\Phi^{-1}(u)\bigr|^2\,\dd u \\
@@ -31,11 +31,11 @@
     \Var(\nu_t) = m^2 + \sigma^2 - (2t-1)^2 m^2 = \sigma^2 + 4t(1-t)m^2.
   \]
 \end{enumerate}
-在 $t=1/2$ 处，两者均值同为 $0$，但位移中点 $\mu_{1/2}=\mathcal{N}(0,\sigma^2)$ 保持原有紧凑单峰（方差 $\sigma^2$），而线性混合 $\nu_{1/2}$ 呈现两峰分离于 $\pm m$ 的双峰结构，方差暴增至 $\sigma^2+m^2$（当 $m>\sigma$ 时在原点 $0$ 处甚至为局部极小值）。
+在 $t=1/2$ 处，两者均值同为 $0$，但位移中点 $\mu_{1/2}=\mathcal{N}(0,\sigma^2)$ 保持原有紧凑单峰（方差 $\sigma^2$），而线性混合 $\nu_{1/2}$ 呈现两峰分离于 $\pm m$ 的双峰结构，方差增至 $\sigma^2+m^2$（当 $m>\sigma$ 时在原点 $0$ 处甚至为局部极小值）。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch17-3}]
-\textbf{方法（a）对偶法}：设 $v\in\R^d$ 为任意单位向量（$\|v\|_2=1$），令线性函数 $f_v(x):=\langle v, x\rangle$。由 Cauchy--Schwarz 不等式 $|f_v(x)-f_v(y)|=|\langle v,x-y\rangle|\le \|x-y\|_2$，故 $\|f_v\|_{\mathrm{Lip}}\le 1$。应用定理~\ref{thm:ch17-kr-duality} 的 \eqref{eq:ch17-kr} 得
+\textbf{方法（a）对偶法}：设 $v\in\R^d$ 为任意单位向量（$\|v\|_2=1$），令线性函数 $f_v(x)\coloneqq\langle v, x\rangle$。由 Cauchy--Schwarz 不等式 $|f_v(x)-f_v(y)|=|\langle v,x-y\rangle|\le \|x-y\|_2$，故 $\|f_v\|_{\mathrm{Lip}}\le 1$。应用定理~\ref{thm:ch17-kr-duality} 的 \eqref{eq:ch17-kr} 得
 \[
   \Wass_1(\mu,\nu)
   \ge \sup_{\|v\|_2=1} \left(\int \langle v,x\rangle\,\dd\mu - \int \langle v,y\rangle\,\dd\nu\right)
@@ -48,7 +48,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch17-4}]
-令 $D := X_1 - X_0$。因 $(X_0,X_1)$ 联合高斯且独立，$(D, X_t)$ 也服从零均值二维联合高斯分布，计算其方差与协方差：
+令 $D \coloneqq X_1 - X_0$。因 $(X_0,X_1)$ 联合高斯且独立，$(D, X_t)$ 也服从零均值二维联合高斯分布，计算其方差与协方差：
 \begin{align*}
   \Var(X_t) &= (1-t)^2\Var(X_0) + t^2\Var(X_1) = (1-t)^2 + t^2, \\
   \Cov(D, X_t) &= \Cov\bigl(X_1-X_0,\, (1-t)X_0+t X_1\bigr) = t - (1-t) = 2t - 1.
@@ -59,7 +59,7 @@
 \]
 注意在 $t=1/2$ 时 $u_{1/2}(x)\equiv 0$，尽管每个单条直线轨道的瞬时速度 $X_1-X_0$ 几乎必然非零。
 
-记标准差函数 $s(t):=\sqrt{(1-t)^2+t^2}>0$，直接求导得 $s'(t)=\frac{2t-1}{s(t)}$，故 ODE 化为 $\dot{y}_t = \frac{s'(t)}{s(t)}y_t$。由此 $\frac{\dd}{\dd t}\bigl(\frac{y_t}{s(t)}\bigr)=0$，结合 $s(0)=1$ 得精确解析流：
+记标准差函数 $s(t)\coloneqq\sqrt{(1-t)^2+t^2}>0$，直接求导得 $s'(t)=\frac{2t-1}{s(t)}$，故 ODE 化为 $\dot{y}_t = \frac{s'(t)}{s(t)}y_t$。由此 $\frac{\dd}{\dd t}\bigl(\frac{y_t}{s(t)}\bigr)=0$，结合 $s(0)=1$ 得精确解析流：
 \[
   Y_t = s(t)\, Y_0 = \sqrt{(1-t)^2+t^2}\, Y_0.
 \]
@@ -73,7 +73,7 @@
   = \log\frac{u_i e^{-C_{ik}/\varepsilon} v_k \cdot u_j e^{-C_{j\ell}/\varepsilon} v_\ell}{u_i e^{-C_{i\ell}/\varepsilon} v_\ell \cdot u_j e^{-C_{jk}/\varepsilon} v_k}
   = -\frac{C_{ik}+C_{j\ell}-C_{i\ell}-C_{jk}}{\varepsilon}.
 \]
-反之，若正矩阵 $P\in U(a,b)$ 满足该条件，则矩阵 $G_{ij} := C_{ij} + \varepsilon\log P_{ij}$ 对任意 $i,j,k,\ell$ 满足 $G_{ik}+G_{j\ell}-G_{i\ell}-G_{jk}=0$，固定 $(j,\ell)=(1,1)$ 即得 $G_{ik} = \alpha_i + \beta_k$，从而 $P$ 必具对角缩放形式，由定理~\ref{thm:ch17-sinkhorn-form} 唯一性知 $P=P^*$。
+反之，若正矩阵 $P\in U(a,b)$ 满足该条件，则矩阵 $G_{ij} \coloneqq C_{ij} + \varepsilon\log P_{ij}$ 对任意 $i,j,k,\ell$ 满足 $G_{ik}+G_{j\ell}-G_{i\ell}-G_{jk}=0$，固定 $(j,\ell)=(1,1)$ 即得 $G_{ik} = \alpha_i + \beta_k$，从而 $P$ 必具对角缩放形式，由定理~\ref{thm:ch17-sinkhorn-form} 唯一性知 $P=P^*$。
 
 (i) 对 $\mu=\frac{1}{2}\delta_0+\frac{1}{2}\delta_1$ 与 $C=\bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$，由对称性设 $P_{11}^*=P_{22}^*=p,\, P_{12}^*=P_{21}^*=q$，满足 $p+q=\frac{1}{2}$。应用交叉比条件 $\log\frac{p^2}{q^2} = -\frac{0+0-1-1}{\varepsilon} = \frac{2}{\varepsilon}$，得 $\frac{q}{p}=e^{-1/\varepsilon}$，解得 $p=\frac{1}{2(1+e^{-1/\varepsilon})},\, q=\frac{e^{-1/\varepsilon}}{2(1+e^{-1/\varepsilon})}$。计算 $\mathrm{OT}_\varepsilon(\mu,\mu)$：
 \begin{align*}
@@ -82,7 +82,7 @@
   &= 2q + \varepsilon\left[2p\log\frac{2}{1+e^{-1/\varepsilon}} + 2q\left(\log\frac{2}{1+e^{-1/\varepsilon}} - \frac{1}{\varepsilon}\right)\right]
    = \varepsilon\log\frac{2}{1+e^{-1/\varepsilon}}.
 \end{align*}
-(ii) 令 $g(\varepsilon):=\mathrm{OT}_\varepsilon(\mu,\mu) = \varepsilon\log\frac{2}{1+e^{-1/\varepsilon}}$，记 $t=\frac{1}{\varepsilon}>0$，则 $g(\varepsilon) = \frac{\log(2/(1+e^{-t}))}{t}$。对 $t$ 求导并记 $h(t):=t\log\frac{2}{1+e^{-t}}$ 易验：由于函数 $\varphi(t)=\log\frac{2}{1+e^{-t}}$ 满足 $\varphi(0)=0$ 且 $\varphi''(t) = -\frac{e^{-t}}{(1+e^{-t})^2} < 0$（严格凹），割线斜率 $\frac{\varphi(t)-\varphi(0)}{t-0}$ 关于 $t>0$ 严格递减，从而 $g(\varepsilon)$ 关于 $\varepsilon>0$ 严格递增！又 $\lim_{\varepsilon\to 0^+}g(\varepsilon)=0$ 且 $\lim_{\varepsilon\to\infty}g(\varepsilon)=\varphi'(0)=\frac{1}{2}$。而 $\mathrm{OT}_\varepsilon(\mu,\delta_{1/2}) = \frac{1}{2}\cdot\frac{1}{4}+\frac{1}{2}\cdot\frac{1}{4} = \frac{1}{4} \in (0,\frac{1}{2})$，故由介值定理存在唯一阈值 $\varepsilon_0\approx 0.455$ 使 $\varepsilon>\varepsilon_0$ 时 $\mathrm{OT}_\varepsilon(\mu,\mu) > \mathrm{OT}_\varepsilon(\mu,\delta_{1/2})$。
+(ii) 令 $g(\varepsilon)\coloneqq\mathrm{OT}_\varepsilon(\mu,\mu) = \varepsilon\log\frac{2}{1+e^{-1/\varepsilon}}$，记 $t=\frac{1}{\varepsilon}>0$，则 $g(\varepsilon) = \frac{\log(2/(1+e^{-t}))}{t}$。对 $t$ 求导并记 $h(t)\coloneqq t\log\frac{2}{1+e^{-t}}$ 易验：由于函数 $\varphi(t)=\log\frac{2}{1+e^{-t}}$ 满足 $\varphi(0)=0$ 且 $\varphi''(t) = -\frac{e^{-t}}{(1+e^{-t})^2} < 0$（严格凹），割线斜率 $\frac{\varphi(t)-\varphi(0)}{t-0}$ 关于 $t>0$ 严格递减，从而 $g(\varepsilon)$ 关于 $\varepsilon>0$ 严格递增。又 $\lim_{\varepsilon\to 0^+}g(\varepsilon)=0$ 且 $\lim_{\varepsilon\to\infty}g(\varepsilon)=\varphi'(0)=\frac{1}{2}$。而 $\mathrm{OT}_\varepsilon(\mu,\delta_{1/2}) = \frac{1}{2}\cdot\frac{1}{4}+\frac{1}{2}\cdot\frac{1}{4} = \frac{1}{4} \in (0,\frac{1}{2})$，故由介值定理存在唯一阈值 $\varepsilon_0\approx 0.455$ 使 $\varepsilon>\varepsilon_0$ 时 $\mathrm{OT}_\varepsilon(\mu,\mu) > \mathrm{OT}_\varepsilon(\mu,\delta_{1/2})$。
 
 (iii) 因 $g(\varepsilon)$ 严格递增且上确界为 $\frac{1}{2}$，对一切有限 $\varepsilon>0$ 严格成立 $g(\varepsilon)<\frac{1}{2}$；又 $\mathrm{OT}_\varepsilon(\delta_{1/2},\delta_{1/2})=0$，故 $S_\varepsilon(\mu,\delta_{1/2}) = \frac{1}{4} - \frac{1}{2}g(\varepsilon) > 0$ 恒成立。
 \end{solution}

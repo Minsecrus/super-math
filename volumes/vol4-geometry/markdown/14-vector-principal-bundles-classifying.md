@@ -1,14 +1,14 @@
 # 第 14 章 向量丛、主 $G$-丛与分类空间
 
 > [!TIP] 从局部乘积到整体扭转：四大标本上的丛拓扑
-> 若一族线性空间或几何纤维随底流形上的点连续变动，局部上它不过是直积 $U \times F$，但整体却可能出现无法解开的拓扑扭转。四件基本标本即刻揭示全部奥秘：在圆周 $S^1 \cong {\mathbb{RP}}^1$ 上，平凡圆柱 $S^1\times{\mathbb{R}}$ 与 Möbius 实线丛 $\gamma^1_{\mathbb{R}}$ 局部完全相同，但后者剥去零截面后仍连通，任何连续整体截面必在某处归零；然而把两份 Möbius 丛做直和却奇迹般解扭为平凡平面丛 $\gamma^1_{\mathbb{R}} \oplus \gamma^1_{\mathbb{R}} \cong \underline{{\mathbb{R}}}^2$。在环面 $T^2$ 上切丛 $TT^2 \cong \underline{{\mathbb{R}}}^2$ 平凡，而在二维球面 $S^2$ 上，毛球定理迫使 $TS^2$ 非平凡，却在添入一条平凡法线丛后立即变平：$TS^2 \oplus \underline{{\mathbb{R}}} \cong \underline{{\mathbb{R}}}^3$。一般射影空间 ${\mathbb{RP}}^n, {\mathbb{CP}}^n$ 上的重言线丛进一步暗示：所有扭转归根结底都来自拉回一个“万有丛”。本章将这一直觉系统化为向量丛、主 $G$-丛与分类空间 $BG$ 的严密理论，为第 15–16 章的规范场联络与示性类奠定全部架构。
+> 若一族线性空间或几何纤维随底流形上的点连续变动，局部上它不过是直积 $U \times F$，但整体却可能出现无法解开的拓扑扭转。四件基本标本即能说明其核心现象：在圆周 $S^1 \cong {\mathbb{RP}}^1$ 上，平凡圆柱 $S^1\times{\mathbb{R}}$ 与 Möbius 实线丛 $\gamma^1_{\mathbb{R}}$ 局部完全相同，但后者剥去零截面后仍连通，任何连续整体截面必在某处归零；然而将两份 Möbius 丛作直和却化为平凡平面丛 $\gamma^1_{\mathbb{R}} \oplus \gamma^1_{\mathbb{R}} \cong \underline{{\mathbb{R}}}^2$。在环面 $T^2$ 上切丛 $TT^2 \cong \underline{{\mathbb{R}}}^2$ 平凡，而在二维球面 $S^2$ 上，毛球定理迫使 $TS^2$ 非平凡，却在添入一条平凡法线丛后立即变平：$TS^2 \oplus \underline{{\mathbb{R}}} \cong \underline{{\mathbb{R}}}^3$。一般射影空间 ${\mathbb{RP}}^n, {\mathbb{CP}}^n$ 上的重言线丛进一步暗示：所有扭转归根结底都来自拉回一个“万有丛”。本章将这一直觉系统化为向量丛、主 $G$-丛与分类空间 $BG$ 的严密理论，为第 15–16 章的规范场联络与示性类奠定全部架构。
 
 ## 14.1 纤维丛、向量丛、过渡函数与拉回丛
 
 ### 14.1.1 局部平凡纤维丛、向量丛与 1-上循环重构
 
 > [!NOTE] 定义 14.1（纤维丛与向量丛）
-> 设 $F$ 为拓扑空间（或光滑流形），群 $G$ 有效连续（或光滑）左作用于 $F$（记 $\rho: G \to \operatorname{Aut}(F)$）。一个以 $B$ 为**底空间**、$E$ 为**全空间**、$F$ 为**典型纤维**、$G$ 为**结构群**的**纤维丛** $(E,\pi,B,F)$ 是满连续（或光滑）映射 $\pi: E \to B$，满足**局部平凡性**：存在 $B$ 的开覆盖 $\{U_\alpha\}_{\alpha\in I}$ 及一族同胚（或微分同胚）$\varphi_\alpha: \pi^{-1}(U_\alpha) \xrightarrow{\sim} U_\alpha \times F$（称为**局部平凡化**），使 $\mathrm{pr}_1 \circ \varphi_\alpha = \pi$，且在非空交集 $U_{\alpha\beta} := U_\alpha \cap U_\beta$ 上转换映射形如
+> 设 $F$ 为拓扑空间（或光滑流形），群 $G$ 有效连续（或光滑）左作用于 $F$（记 $\rho: G \to \operatorname{Aut}(F)$）。一个以 $B$ 为**底空间**、$E$ 为**全空间**、$F$ 为**典型纤维**、$G$ 为**结构群**的**纤维丛** $(E,\pi,B,F)$ 是满连续（或光滑）映射 $\pi: E \to B$，满足**局部平凡性**：存在 $B$ 的开覆盖 $\{U_\alpha\}_{\alpha\in I}$ 及一族同胚（或微分同胚）$\varphi_\alpha: \pi^{-1}(U_\alpha) \xrightarrow{\sim} U_\alpha \times F$（称为**局部平凡化**），使 $\mathrm{pr}_1 \circ \varphi_\alpha = \pi$，且在非空交集 $U_{\alpha\beta} \coloneqq U_\alpha \cap U_\beta$ 上转换映射形如
 >
 > $$
 > (\varphi_\alpha \circ \varphi_\beta^{-1})(x, v) = \bigl(x,\, \rho(g_{\alpha\beta}(x))\, v\bigr),
@@ -16,7 +16,7 @@
 >
 > 其中 $g_{\alpha\beta}: U_{\alpha\beta} \to G$ 连续（或光滑），称为**过渡函数**。
 >
-> 当 $F = \mathbb{K}^r$（$\mathbb{K} = {\mathbb{R}}$ 或 ${\mathbb{C}}$）、$G = \mathrm{GL}_r(\mathbb{K})$ 为自然线性作用且每条纤维 $E_x := \pi^{-1}(x)$ 赋予与 $\varphi_\alpha$ 兼容的 $\mathbb{K}$-向量空间结构时，称 $\pi: E \to B$ 为秩 $r$ 实/复**向量丛**。底空间 $B$ 上两向量丛间的**丛态射**为覆盖 $\mathrm{id}_B$ 且在每条纤维上为线性映射的连续（光滑）映射；若纤维上均为线性同构，则由局部矩阵逆（Cramer 法则）的连续性自动知其为**丛同构**。记 $B$ 上秩 $r$ 实/复向量丛同构类集合为 $\operatorname{Vect}^r_{\mathbb{K}}(B)$，记秩 $r$ 平凡丛 $B \times \mathbb{K}^r$ 为 $\underline{\mathbb{K}}^r$。
+> 当 $F = \mathbb{K}^r$（$\mathbb{K} = {\mathbb{R}}$ 或 ${\mathbb{C}}$）、$G = \mathrm{GL}_r(\mathbb{K})$ 为自然线性作用且每条纤维 $E_x \coloneqq \pi^{-1}(x)$ 赋予与 $\varphi_\alpha$ 兼容的 $\mathbb{K}$-向量空间结构时，称 $\pi: E \to B$ 为秩 $r$ 实/复**向量丛**。底空间 $B$ 上两向量丛间的**丛态射**为覆盖 $\mathrm{id}_B$ 且在每条纤维上为线性映射的连续（光滑）映射；若纤维上均为线性同构，则由局部矩阵逆（Cramer 法则）的连续性自动知其为**丛同构**。记 $B$ 上秩 $r$ 实/复向量丛同构类集合为 $\operatorname{Vect}^r_{\mathbb{K}}(B)$，记秩 $r$ 平凡丛 $B \times \mathbb{K}^r$ 为 $\underline{\mathbb{K}}^r$。
 
 局部平凡化 $\varphi_\alpha$ 所诱导的过渡函数族 $\{g_{\alpha\beta}: U_{\alpha\beta} \to G\}$（因 $G$ 作用有效）自动满足三条**1-上循环条件**：
 
@@ -43,7 +43,7 @@ $$
 >
 > $$
 > \operatorname{Vect}^r_{\mathbb{K}}(B) \xrightarrow{\;\sim\;} \check{H}^1\bigl(B;\, \mathrm{GL}_r(\mathbb{K})\bigr)
->   := \varinjlim_{\mathcal{U}} \check{H}^1\bigl(\mathcal{U};\, \mathrm{GL}_r(\mathbb{K})\bigr).
+>   \coloneqq \varinjlim_{\mathcal{U}} \check{H}^1\bigl(\mathcal{U};\, \mathrm{GL}_r(\mathbb{K})\bigr).
 > $$
 
 **证明.** 上循环条件 (14.1) 的三条恰好对应关系 $\sim$ 的自反性、对称性与传递性，故 $\sim$ 为等价关系且 $\pi: E \to B$ 良定义。对每个 $\alpha$，自然商映射限制为 $\psi_\alpha: U_\alpha\times\mathbb{K}^r \to \pi^{-1}(U_\alpha)$。由于 $(x,v)_\alpha \sim (x,w)_\alpha \iff w = g_{\alpha\alpha}(x)v = v$，$\psi_\alpha$ 单射；对任意 $y \in \pi^{-1}(U_\alpha)$，若 $y = [x,u]_\beta$ 则 $x \in U_{\alpha\beta}$ 且 $y = [x, g_{\alpha\beta}(x)u]_\alpha$，故 $\psi_\alpha$ 满射。对任意开集 $V \subset U_\alpha \times \mathbb{K}^r$，其饱和原像在 $U_\beta \times \mathbb{K}^r$ 中的交集为 $\{(x,u) \in U_{\alpha\beta}\times\mathbb{K}^r \mid (x, g_{\alpha\beta}(x)u) \in V\}$，由 $g_{\alpha\beta}$ 连续知其开，故 $\psi_\alpha$ 为开映射从而同胚；令 $\varphi_\alpha = \psi_\alpha^{-1}$ 即得局部平凡化，且 $(\varphi_\alpha\circ\varphi_\beta^{-1})(x,u) = (x, g_{\alpha\beta}(x)u)$，在各纤维上线性同构。（若 $B$ 为 Hausdorff 空间，对不同点 $e_1, e_2 \in E$：若 $\pi(e_1)\neq\pi(e_2)$ 用底空间开邻域拉回分离，若同属一纤维 $\pi^{-1}(x)\subset \pi^{-1}(U_\alpha)$ 则由 $U_\alpha\times\mathbb{K}^r$ 的 Hausdorff 性分离。）
@@ -95,9 +95,9 @@ flowchart LR
 
 #### 例 14.4（经典标本与贴合构造）
 
-1. **重言线丛与 Möbius 丛**：在 ${\mathbb{RP}}^n$（或 ${\mathbb{CP}}^n$）上，**重言线丛** $\gamma^1_{\mathbb{K}}$ 的全空间为 $\{(\ell, v) \in {\mathbb{P}}^n(\mathbb{K})\times \mathbb{K}^{n+1} \mid v \in \ell\}$。当 $n=1, \mathbb{K}={\mathbb{R}}$ 时，${\mathbb{RP}}^1 \cong S^1$ 且 $\gamma^1_{\mathbb{R}}$ 即 Möbius 线丛（将 $[0,\pi]\times{\mathbb{R}}$ 两端按 $(0,t)\sim(\pi,-t)$ 黏合）。其正交补 $(\gamma^1_{\mathbb{R}})^\perp$ 满足 $\gamma^1_{\mathbb{R}} \oplus (\gamma^1_{\mathbb{R}})^\perp \cong \underline{{\mathbb{R}}}^{n+1}$；在 ${\mathbb{RP}}^1$ 上平面 $90^\circ$ 旋转给出 $(\gamma^1_{\mathbb{R}})^\perp \cong \gamma^1_{\mathbb{R}}$，故 $\gamma^1_{\mathbb{R}} \oplus \gamma^1_{\mathbb{R}} \cong \underline{{\mathbb{R}}}^2$！
+1. **重言线丛与 Möbius 丛**：在 ${\mathbb{RP}}^n$（或 ${\mathbb{CP}}^n$）上，**重言线丛** $\gamma^1_{\mathbb{K}}$ 的全空间为 $\{(\ell, v) \in {\mathbb{P}}^n(\mathbb{K})\times \mathbb{K}^{n+1} \mid v \in \ell\}$。当 $n=1, \mathbb{K}={\mathbb{R}}$ 时，${\mathbb{RP}}^1 \cong S^1$ 且 $\gamma^1_{\mathbb{R}}$ 即 Möbius 线丛（将 $[0,\pi]\times{\mathbb{R}}$ 两端按 $(0,t)\sim(\pi,-t)$ 粘合）。其正交补 $(\gamma^1_{\mathbb{R}})^\perp$ 满足 $\gamma^1_{\mathbb{R}} \oplus (\gamma^1_{\mathbb{R}})^\perp \cong \underline{{\mathbb{R}}}^{n+1}$；在 ${\mathbb{RP}}^1$ 上平面 $90^\circ$ 旋转给出 $(\gamma^1_{\mathbb{R}})^\perp \cong \gamma^1_{\mathbb{R}}$，故 $\gamma^1_{\mathbb{R}} \oplus \gamma^1_{\mathbb{R}} \cong \underline{{\mathbb{R}}}^2$。
 2. **球面切丛的稳定平凡性**：将单位球面 $S^n \subset {\mathbb{R}}^{n+1}$ 的切丛 $TS^n = \{(x,v) \mid x\perp v\}$ 与法线丛 $NS^n = \{(x,tx)\} \cong \underline{{\mathbb{R}}}$ 做直和，映射 $(x,v,tx)\mapsto (x,v+tx)$ 给出 $TS^n \oplus \underline{{\mathbb{R}}} \cong \underline{{\mathbb{R}}}^{n+1}$。虽仅 $S^1, S^3, S^7$ 具有平凡切丛，但所有球面切丛皆**稳定平凡**。
-3. **球面上的贴合构造**：将 $S^k = D^k_+ \cup_{S^{k-1}} D^k_-$ 分成南北半球，任给映射 $f: S^{k-1} \to \mathrm{GL}_n(\mathbb{K})$（称为**贴合函数**），在 $(D^k_+\times\mathbb{K}^n) \sqcup (D^k_-\times\mathbb{K}^n)$ 中按 $(x,v)_- \sim (x, f(x)v)_+$ 黏合即得向量丛 $E_f \to S^k$。例如，$TS^2$ 的赤道贴合函数为旋转矩阵 $R(2\theta) \in \mathrm{SO}(2)$（绕数 $2$），而 ${\mathbb{CP}}^1 \cong S^2$ 上重言复线丛 $\gamma^1_{\mathbb{C}} = {\mathcal{O}}(-1)$ 的贴合函数为 $z \mapsto z \in \mathrm{GL}_1({\mathbb{C}})$（绕数 $1$）。
+3. **球面上的贴合构造**：将 $S^k = D^k_+ \cup_{S^{k-1}} D^k_-$ 分成南北半球，任给映射 $f: S^{k-1} \to \mathrm{GL}_n(\mathbb{K})$（称为**贴合函数**），在 $(D^k_+\times\mathbb{K}^n) \sqcup (D^k_-\times\mathbb{K}^n)$ 中按 $(x,v)_- \sim (x, f(x)v)_+$ 粘合即得向量丛 $E_f \to S^k$。例如，$TS^2$ 的赤道贴合函数为旋转矩阵 $R(2\theta) \in \mathrm{SO}(2)$（绕数 $2$），而 ${\mathbb{CP}}^1 \cong S^2$ 上重言复线丛 $\gamma^1_{\mathbb{C}} = {\mathcal{O}}(-1)$ 的贴合函数为 $z \mapsto z \in \mathrm{GL}_1({\mathbb{C}})$（绕数 $1$）。
 
 ### 14.1.3 纤维度规与短正合列分裂
 
@@ -138,7 +138,7 @@ $$
 > 1. 右作用保纤维（$\pi(p\cdot g) = \pi(p)$）且在每条纤维上**自由且传递**（故 $B \cong P/G$）；
 > 2. 存在开覆盖 $\{U_\alpha\}$ 及 $G$-等变局部平凡化 $\varphi_\alpha: \pi^{-1}(U_\alpha) \xrightarrow{\sim} U_\alpha \times G$，即 $\varphi_\alpha(p\cdot g) = (\pi(p),\, \mathrm{pr}_2(\varphi_\alpha(p))\,g)$。
 
-对主 $G$-丛，局部平凡化与局部截面完全等价：给定局部截面 $s_\alpha: U_\alpha \to P$，映射 $(x, g) \mapsto s_\alpha(x)\cdot g$ 的逆恰为 $G$-等变局部平凡化；反之，取 $s_\alpha(x) = \varphi_\alpha^{-1}(x, e)$ 即得局部截面。由此立得一个关键判据：**主 $G$-丛平凡当且仅当它存在全局截面**（与向量丛恒有零截面截然不同！）。在交集 $U_{\alpha\beta}$ 上，由 $G$-等变性知 $\varphi_\alpha(\varphi_\beta^{-1}(x, g)) = (x, g_{\alpha\beta}(x) g)$（左乘过渡函数 $g_{\alpha\beta}: U_{\alpha\beta} \to G$，满足 $s_\beta(x) = s_\alpha(x)\cdot g_{\alpha\beta}(x)$）。与定理 14.2 完全相同，主 $G$-丛同构类由第一 Čech 上同调集分类：$\operatorname{Prin}_G(B) \cong \check{H}^1(B; G)$。
+对主 $G$-丛，局部平凡化与局部截面完全等价：给定局部截面 $s_\alpha: U_\alpha \to P$，映射 $(x, g) \mapsto s_\alpha(x)\cdot g$ 的逆恰为 $G$-等变局部平凡化；反之，取 $s_\alpha(x) = \varphi_\alpha^{-1}(x, e)$ 即得局部截面。由此立得一个关键判据：**主 $G$-丛平凡当且仅当它存在全局截面**（与向量丛恒有零截面不同）。在交集 $U_{\alpha\beta}$ 上，由 $G$-等变性知 $\varphi_\alpha(\varphi_\beta^{-1}(x, g)) = (x, g_{\alpha\beta}(x) g)$（左乘过渡函数 $g_{\alpha\beta}: U_{\alpha\beta} \to G$，满足 $s_\beta(x) = s_\alpha(x)\cdot g_{\alpha\beta}(x)$）。与定理 14.2 完全相同，主 $G$-丛同构类由第一 Čech 上同调集分类：$\operatorname{Prin}_G(B) \cong \check{H}^1(B; G)$。
 
 向量丛与主丛通过两项互逆的典范构造紧密相连：
 
@@ -146,7 +146,7 @@ $$
 - **伴随丛**：给定主 $G$-丛 $\pi: P \to B$ 及 $G$ 在空间 $F$ 上的左作用 $\rho: G \to \operatorname{Aut}(F)$，在 $P \times F$ 上作自由右 $G$-作用 $(p, f)\cdot g = (p\cdot g,\, \rho(g^{-1})f)$，定义商空间
   
 $$
-P \times_G F := (P \times F) / G, \qquad \pi_F([p, f]) = \pi(p),
+P \times_G F \coloneqq (P \times F) / G, \qquad \pi_F([p, f]) = \pi(p),
 $$
 
   称为**伴随纤维丛**（当 $F$ 为线性表示空间时称为伴随向量丛）。
@@ -169,7 +169,7 @@ $$
 [p', \tilde s(p')] = [p\cdot g,\, \rho(g^{-1})\tilde s(p)] = [p, \tilde s(p)],
 $$
 
-故 $s(\pi(p)) := [p, \tilde s(p)]$ 良定义且在局部截面下连续（光滑），构成 $P\times_G F$ 的截面。反之，任给截面 $s \in \Gamma(P\times_G F)$ 与 $p \in P$，因 $G$ 在纤维 $P_{\pi(p)}$ 上自由传递，$s(\pi(p))$ 可唯一写成 $[p, \tilde s(p)]$ 的形式；由 $[p\cdot g, \tilde s(p\cdot g)] = [p, \tilde s(p)] = [p\cdot g, \rho(g^{-1})\tilde s(p)]$ 得 $\tilde s(p\cdot g) = \rho(g^{-1})\tilde s(p)$，且在局部平凡化下 $\tilde s(s_\alpha(x)\cdot g) = \rho(g^{-1})f_\alpha(x)$ 光滑。显然两映射互逆。 $\blacksquare$
+故 $s(\pi(p)) \coloneqq [p, \tilde s(p)]$ 良定义且在局部截面下连续（光滑），构成 $P\times_G F$ 的截面。反之，任给截面 $s \in \Gamma(P\times_G F)$ 与 $p \in P$，因 $G$ 在纤维 $P_{\pi(p)}$ 上自由传递，$s(\pi(p))$ 可唯一写成 $[p, \tilde s(p)]$ 的形式；由 $[p\cdot g, \tilde s(p\cdot g)] = [p, \tilde s(p)] = [p\cdot g, \rho(g^{-1})\tilde s(p)]$ 得 $\tilde s(p\cdot g) = \rho(g^{-1})\tilde s(p)$，且在局部平凡化下 $\tilde s(s_\alpha(x)\cdot g) = \rho(g^{-1})f_\alpha(x)$ 光滑。显然两映射互逆。 $\blacksquare$
 
 这一双射在下一章（第 15 章）至关重要：伴随向量丛上的截面（物质场）和伴随丛值微分形式（曲率场强）都可以等价地拉回为主丛 $P$ 上的水平 $G$-等变函数或微分形式进行无坐标微积分。
 
@@ -186,10 +186,10 @@ $$
 （充分性）设 $\sigma \in \Gamma(P\times_G(G/H))$ 为全局截面。由命题 14.7(2)，$\sigma$ 对应唯一的光滑 $G$-等变映射 $\tilde\sigma: P \to G/H$，满足 $\tilde\sigma(p\cdot g) = g^{-1}\tilde\sigma(p)$。定义子集
 
 $$
-Q := \tilde\sigma^{-1}(eH) = \{p \in P \mid \tilde\sigma(p) = eH\} \subset P.
+Q \coloneqq \tilde\sigma^{-1}(eH) = \{p \in P \mid \tilde\sigma(p) = eH\} \subset P.
 $$
 
-首先，$Q$ 保持右 $H$-作用：对 $p\in Q, h\in H$，$\tilde\sigma(p\cdot h) = h^{-1}(eH) = eH$。其次，对任意 $x\in B$，任取 $p \in P_x$ 设 $\tilde\sigma(p) = gH$，则 $p\cdot g \in P_x$ 满足 $\tilde\sigma(p\cdot g) = g^{-1}(gH) = eH$，故 $Q_x$ 非空；若 $p_1, p_2 \in Q_x$ 满足 $p_2 = p_1\cdot g$，则 $eH = \tilde\sigma(p_2) = g^{-1}(eH)$ 迫使 $g \in H$，从而 $H$ 在 $Q_x$ 上自由传递。最后验证局部平凡性：由于 $G \to G/H$ 为局部平凡主 $H$-丛，对任意 $x_0\in B$ 取 $P$ 的局部截面 $s: U \to P$；缩小邻域 $U$ 使复合 $\tilde\sigma\circ s: U \to G/H$ 落在 $G \to G/H$ 的局部截面 $c: W \to G$（$c(w)\in w$）的定义域内。令 $\hat s(x) := s(x)\cdot c(\tilde\sigma(s(x))) \in P_x$，则
+首先，$Q$ 保持右 $H$-作用：对 $p\in Q, h\in H$，$\tilde\sigma(p\cdot h) = h^{-1}(eH) = eH$。其次，对任意 $x\in B$，任取 $p \in P_x$ 设 $\tilde\sigma(p) = gH$，则 $p\cdot g \in P_x$ 满足 $\tilde\sigma(p\cdot g) = g^{-1}(gH) = eH$，故 $Q_x$ 非空；若 $p_1, p_2 \in Q_x$ 满足 $p_2 = p_1\cdot g$，则 $eH = \tilde\sigma(p_2) = g^{-1}(eH)$ 迫使 $g \in H$，从而 $H$ 在 $Q_x$ 上自由传递。最后验证局部平凡性：由于 $G \to G/H$ 为局部平凡主 $H$-丛，对任意 $x_0\in B$ 取 $P$ 的局部截面 $s: U \to P$；缩小邻域 $U$ 使复合 $\tilde\sigma\circ s: U \to G/H$ 落在 $G \to G/H$ 的局部截面 $c: W \to G$（$c(w)\in w$）的定义域内。令 $\hat s(x) \coloneqq s(x)\cdot c(\tilde\sigma(s(x))) \in P_x$，则
 
 $$
 \tilde\sigma(\hat s(x)) = c(\tilde\sigma(s(x)))^{-1}\,\tilde\sigma(s(x)) = eH,
@@ -220,11 +220,11 @@ $$
 
 **证明.** 设 $F: X \times I \to B$（$I = [0,1]$）为 $f_0$ 到 $f_1$ 的同伦。由于 $(F^*E)|_{X\times\{t\}} \cong f_t^*E$（$t=0,1$），只需证明对任意 $X\times I$ 上的向量丛（主 $G$-丛论证逐字相同）$p: \widetilde E \to X \times I$，均有 $\widetilde E|_{X\times\{0\}} \cong \widetilde E|_{X\times\{1\}}$。分三步证明：
 
-**步骤 1（区间拼接引理）**：若 $\widetilde E$ 限制在 $X\times[a,c]$ 与 $X\times[c,b]$ 上均平凡（设平凡化为 $h_1, h_2$），则 $\widetilde E$ 在 $X\times[a,b]$ 上平凡。事实上，在截面 $X\times\{c\}$ 上 $h_1\circ h_2^{-1}(x,c,v) = (x,c, \tau(x)v)$（$\tau: X\to\mathrm{GL}_r$）。用新平凡化 $\tilde h_2(e) := (x, t, \tau(x)\,\mathrm{pr}_3(h_2(e)))$ 替换 $h_2$，则 $h_1$ 与 $\tilde h_2$ 在 $X\times\{c\}$ 上完全重合，遂胶合为 $X\times[a,b]$ 上的全局平凡化。
+**步骤 1（区间拼接引理）**：若 $\widetilde E$ 限制在 $X\times[a,c]$ 与 $X\times[c,b]$ 上均平凡（设平凡化为 $h_1, h_2$），则 $\widetilde E$ 在 $X\times[a,b]$ 上平凡。事实上，在截面 $X\times\{c\}$ 上 $h_1\circ h_2^{-1}(x,c,v) = (x,c, \tau(x)v)$（$\tau: X\to\mathrm{GL}_r$）。用新平凡化 $\tilde h_2(e) \coloneqq (x, t, \tau(x)\,\mathrm{pr}_3(h_2(e)))$ 替换 $h_2$，则 $h_1$ 与 $\tilde h_2$ 在 $X\times\{c\}$ 上完全重合，遂胶合为 $X\times[a,b]$ 上的全局平凡化。
 
 **步骤 2（柱状平凡化覆盖）**：对每点 $x\in X$，利用 $I = [0,1]$ 的紧性，存在有限剖分 $0 = t_0 < t_1 < \dots < t_k = 1$ 及 $x$ 的开邻域 $U_{x,1},\dots,U_{x,k}$ 使 $\widetilde E$ 在每个 $U_{x,j}\times[t_{j-1}, t_j]$ 上平凡。令 $U_x = \bigcap_{j=1}^k U_{x,j}$，反复应用步骤 1 即知 $\widetilde E$ 在整个柱面 $U_x \times I$ 上平凡。这样便得到 $X$ 的开覆盖 $\{U_\alpha\}$ 使 $\widetilde E|_{U_\alpha\times I}$ 均平凡。
 
-**步骤 3（单位分解逐片推移）**：由 $X$ 仿紧（经由标准仿紧性引理：任何开覆盖可加细为可数开覆盖 $\{V_i\}_{i\ge 1}$，其中每个 $V_i = \bigsqcup_\lambda V_{i,\lambda}$ 为若干互不相交开集之并且每个 $V_{i,\lambda}$ 含于某 $U_\alpha$，故 $\widetilde E$ 在每个 $V_i \times I$ 上仍平凡！当 $X$ 紧致时直接取有限子覆盖 $\{V_1,\dots,V_m\}$ 即可），取从属于 $\{V_i\}$ 的局部有限单位分解 $\{\phi_i\}_{i\ge 1}$。对每个 $i \ge 0$ 记部分和 $\psi_i = \sum_{j=1}^i \phi_j$（约定 $\psi_0 \equiv 0$），记其图像为 $X_i = \{(x,\psi_i(x))\} \subset X\times I$，记限制丛 $E_i = \widetilde E|_{X_i}$。在 $V_i\times I$ 上取平凡化 $\theta_i: \widetilde E|_{V_i\times I} \xrightarrow{\sim} V_i \times I \times \mathbb{K}^r$，定义逐纤维同构 $h_i: E_i \to E_{i-1}$：在 $V_i$ 外令 $h_i$ 为恒等（该处 $\phi_i = 0$ 故 $\psi_i = \psi_{i-1}$），在 $V_i$ 上令
+**步骤 3（单位分解逐片推移）**：由 $X$ 仿紧（经由标准仿紧性引理：任何开覆盖可加细为可数开覆盖 $\{V_i\}_{i\ge 1}$，其中每个 $V_i = \bigsqcup_\lambda V_{i,\lambda}$ 为若干互不相交开集之并且每个 $V_{i,\lambda}$ 含于某 $U_\alpha$，故 $\widetilde E$ 在每个 $V_i \times I$ 上仍平凡。当 $X$ 紧致时直接取有限子覆盖 $\{V_1,\dots,V_m\}$ 即可），取从属于 $\{V_i\}$ 的局部有限单位分解 $\{\phi_i\}_{i\ge 1}$。对每个 $i \ge 0$ 记部分和 $\psi_i = \sum_{j=1}^i \phi_j$（约定 $\psi_0 \equiv 0$），记其图像为 $X_i = \{(x,\psi_i(x))\} \subset X\times I$，记限制丛 $E_i = \widetilde E|_{X_i}$。在 $V_i\times I$ 上取平凡化 $\theta_i: \widetilde E|_{V_i\times I} \xrightarrow{\sim} V_i \times I \times \mathbb{K}^r$，定义逐纤维同构 $h_i: E_i \to E_{i-1}$：在 $V_i$ 外令 $h_i$ 为恒等（该处 $\phi_i = 0$ 故 $\psi_i = \psi_{i-1}$），在 $V_i$ 上令
 
 $$
 h_i\bigl(\theta_i^{-1}(x, \psi_i(x), v)\bigr) = \theta_i^{-1}(x, \psi_{i-1}(x), v).
@@ -246,8 +246,8 @@ $$
 > 沿标准包含 ${\mathbb{R}}^N \hookrightarrow {\mathbb{R}}^{N+1}$（末位补零）取直极限（弱拓扑），定义无穷 Grassmannian 与无穷 Stiefel 空间：
 >
 > $$
-> B\mathrm{O}(k) := \operatorname{Gr}_k({\mathbb{R}}^\infty) = \varinjlim_N \operatorname{Gr}_k({\mathbb{R}}^N), \qquad
->   E\mathrm{O}(k) := V_k({\mathbb{R}}^\infty) = \varinjlim_N V_k({\mathbb{R}}^N),
+> B\mathrm{O}(k) \coloneqq \operatorname{Gr}_k({\mathbb{R}}^\infty) = \varinjlim_N \operatorname{Gr}_k({\mathbb{R}}^N), \qquad
+>   E\mathrm{O}(k) \coloneqq V_k({\mathbb{R}}^\infty) = \varinjlim_N V_k({\mathbb{R}}^N),
 > $$
 >
 > 连同万有主 $\mathrm{O}(k)$-丛 $\pi: E\mathrm{O}(k) \to B\mathrm{O}(k)$ 与万有秩 $k$ 实向量丛 $\gamma^k_{\mathbb{R}} \to B\mathrm{O}(k)$。将 ${\mathbb{R}}$ 换为 ${\mathbb{C}}$ 同样得到 $E\mathrm{U}(k) = V_k({\mathbb{C}}^\infty) \to B\mathrm{U}(k) = \operatorname{Gr}_k({\mathbb{C}}^\infty)$。（等价的解析模型是以可分 Hilbert 空间 $\mathcal{H}$ 上的满秩单射标架空间 $\mathrm{St}_k(\mathcal{H}) \to \operatorname{Gr}_k(\mathcal{H})$ 替代直极限，二者同伦等价。另参见卷三·第 12 章中 $\operatorname{Gr}(k,N)$ 的射影簇与 Plücker 嵌入构造，以及卷六·第 13 章中的黎曼流形优化——注意卷六以环境维数居前而记作 $\operatorname{Gr}(N,k)$ 与 $\operatorname{St}(N,k)$。）
@@ -263,7 +263,7 @@ $$
 
 构造两段线性同伦，并在每步复合连续的 Gram–Schmidt 正交化算子 $\mathrm{GS}$（保持标准正交标架不变）：
 
-**第一段同伦**：对 $t \in [0,1]$，定义线性映射 $L_t(v) = (1-t)v + t T_{\mathrm{ev}}(v)$。断言对任意 $t \in [0,1]$，$L_t: {\mathbb{R}}^\infty \to {\mathbb{R}}^\infty$ 均单射！确实，$t=0,1$ 时显然；对 $t\in(0,1)$，任取非零向量 $v = (x_1,x_2,\dots) \in {\mathbb{R}}^\infty$，令 $m = \min\{j \ge 1 \mid x_j \neq 0\}$ 为其首个非零分量指标。观察 $T_{\mathrm{ev}}(v)$ 的第 $m$ 个分量：若 $m$ 为奇数则该分量为 $0$；若 $m = 2q$ 为偶数则该分量为 $x_q$，由 $q < 2q = m$ 及极小性知 $x_q = 0$。故两种情形下 $L_t(v)$ 的第 $m$ 个分量均等于 $(1-t)x_m \neq 0$，证得 $L_t$ 单射！因而 $(v_1,\dots,v_k) \mapsto \mathrm{GS}(L_t(v_1),\dots,L_t(v_k))$ 良定义，在每个有限阶段连续映入 $V_k({\mathbb{R}}^{2N})$，由 $I$ 局部紧知其诱导 $V_k({\mathbb{R}}^\infty)\times I$ 上的连续同伦 $H_1$，将 $\mathrm{id}$ 形变至 $(T_{\mathrm{ev}})_*$（像全部落在偶坐标子空间 ${\mathbb{R}}^\infty_{\mathrm{ev}}$ 中）。
+**第一段同伦**：对 $t \in [0,1]$，定义线性映射 $L_t(v) = (1-t)v + t T_{\mathrm{ev}}(v)$。断言对任意 $t \in [0,1]$，$L_t: {\mathbb{R}}^\infty \to {\mathbb{R}}^\infty$ 均单射。确实，$t=0,1$ 时显然；对 $t\in(0,1)$，任取非零向量 $v = (x_1,x_2,\dots) \in {\mathbb{R}}^\infty$，令 $m = \min\{j \ge 1 \mid x_j \neq 0\}$ 为其首个非零分量指标。观察 $T_{\mathrm{ev}}(v)$ 的第 $m$ 个分量：若 $m$ 为奇数则该分量为 $0$；若 $m = 2q$ 为偶数则该分量为 $x_q$，由 $q < 2q = m$ 及极小性知 $x_q = 0$。故两种情形下 $L_t(v)$ 的第 $m$ 个分量均等于 $(1-t)x_m \neq 0$，证得 $L_t$ 单射。因而 $(v_1,\dots,v_k) \mapsto \mathrm{GS}(L_t(v_1),\dots,L_t(v_k))$ 良定义，在每个有限阶段连续映入 $V_k({\mathbb{R}}^{2N})$，由 $I$ 局部紧知其诱导 $V_k({\mathbb{R}}^\infty)\times I$ 上的连续同伦 $H_1$，将 $\mathrm{id}$ 形变至 $(T_{\mathrm{ev}})_*$（像全部落在偶坐标子空间 ${\mathbb{R}}^\infty_{\mathrm{ev}}$ 中）。
 
 **第二段同伦**：取前 $k$ 个奇数标准基向量 $e_1, e_3, \dots, e_{2k-1} \in {\mathbb{R}}^\infty_{\mathrm{odd}}$。对任意 $(v_1,\dots,v_k) \in V_k({\mathbb{R}}^\infty)$ 与 $t\in[0,1]$，考察
 
@@ -277,7 +277,7 @@ $$
 \Bigl\|\sum_{i=1}^k c_i u_i(t)\Bigr\|^2 = (1-t)^2\Bigl\|\sum_{i=1}^k c_i v_i\Bigr\|^2 + t^2\sum_{i=1}^k c_i^2 = \bigl((1-t)^2 + t^2\bigr)\sum_{i=1}^k c_i^2.
 $$
 
-因 $(1-t)^2 + t^2 \ge \frac{1}{2} > 0$ 对所有 $t\in[0,1]$ 成立，向量组 $(u_1(t),\dots,u_k(t))$ 处处线性无关！令 $H_2 = \mathrm{GS}(u_1(t),\dots,u_k(t))$ 即把 $(T_{\mathrm{ev}})_*$ 连续形变至常值标架 $(e_1, e_3, \dots, e_{2k-1})$。连接 $H_1$ 与 $H_2$ 即证 $V_k({\mathbb{R}}^\infty)$ 可缩。复情形 $V_k({\mathbb{C}}^\infty)$ 论证完全一致。 $\blacksquare$
+因 $(1-t)^2 + t^2 \ge \frac{1}{2} > 0$ 对所有 $t\in[0,1]$ 成立，向量组 $(u_1(t),\dots,u_k(t))$ 处处线性无关。令 $H_2 = \mathrm{GS}(u_1(t),\dots,u_k(t))$ 即把 $(T_{\mathrm{ev}})_*$ 连续形变至常值标架 $(e_1, e_3, \dots, e_{2k-1})$。连接 $H_1$ 与 $H_2$ 即证 $V_k({\mathbb{R}}^\infty)$ 可缩。复情形 $V_k({\mathbb{C}}^\infty)$ 论证完全一致。 $\blacksquare$
 
 ### 14.3.3 主 $G$-丛的同伦分类定理与分类空间表
 
@@ -297,13 +297,13 @@ $$
 
 **证明.** 由定理 14.10，$\Theta$ 良定义（同伦映射拉回同构的主 $G$-丛）。下面证明双射性。注意到主 $G$-丛 $P \to M$ 同构于 $f^*EG$ 当且仅当存在 $G$-等变映射 $\tilde f: P \to EG$ 覆盖 $f: M \to BG$；而由命题 14.7(2)，$G$-等变映射 $\tilde f: P \to EG$ 与伴随纤维丛 $P \times_G EG \to M$（典型纤维为 $EG$）的全局截面一一对应（覆盖映射 $f$ 恰为 $\tilde f$ 在 $G$-轨道商 $M = P/G \to EG/G = BG$ 上的诱导映射）。
 
-**满射性**：给定主 $G$-丛 $P \to M$（不妨设 $M$ 为 CW 复形：若仿紧空间 $M$ 与 CW 复形 $K$ 同伦等价，由于 CW 复形仿紧，定理 14.10 说明沿同伦等价的拉回在 $\operatorname{Prin}_G(M)$ 与 $\operatorname{Prin}_G(K)$ 之间互逆，而 $[M, BG] \cong [K, BG]$ 显然；仿紧性在此不可省略），欲构造 $P \times_G EG \to M$ 的全局截面。按骨架 $M^{(0)} \subset M^{(1)} \subset \cdots$ 归纳：在每个 $0$-胞腔上任选纤维中一点；设已在 $(n-1)$-骨架 $M^{(n-1)}$ 上构造出连续截面 $s_{n-1}$。对每个特征映射 $\chi: (D^n, S^{n-1}) \to (M^{(n)}, M^{(n-1)})$，因 $D^n$ 可缩，拉回丛 $\chi^*(P\times_G EG) \cong D^n \times EG$ 平凡。此时将 $s_{n-1}\circ\chi|_{S^{n-1}}$ 延拓至 $D^n$ 等价于把连续映射 $S^{n-1} \to EG$ 延拓至 $D^n$，而由 $\pi_{n-1}(EG) = 0$ 该延拓必存在！因 CW 复形赋予弱拓扑，逐骨架延拓粘合为全局连续截面，对应 $G$-等变映射 $\tilde f: P \to EG$ 及其诱导分类映射 $f: M \to BG$，满足 $P \cong f^*EG$。
+**满射性**：给定主 $G$-丛 $P \to M$（不妨设 $M$ 为 CW 复形：若仿紧空间 $M$ 与 CW 复形 $K$ 同伦等价，由于 CW 复形仿紧，定理 14.10 说明沿同伦等价的拉回在 $\operatorname{Prin}_G(M)$ 与 $\operatorname{Prin}_G(K)$ 之间互逆，而 $[M, BG] \cong [K, BG]$ 显然；仿紧性在此不可省略），欲构造 $P \times_G EG \to M$ 的全局截面。按骨架 $M^{(0)} \subset M^{(1)} \subset \cdots$ 归纳：在每个 $0$-胞腔上任选纤维中一点；设已在 $(n-1)$-骨架 $M^{(n-1)}$ 上构造出连续截面 $s_{n-1}$。对每个特征映射 $\chi: (D^n, S^{n-1}) \to (M^{(n)}, M^{(n-1)})$，因 $D^n$ 可缩，拉回丛 $\chi^*(P\times_G EG) \cong D^n \times EG$ 平凡。此时将 $s_{n-1}\circ\chi|_{S^{n-1}}$ 延拓至 $D^n$ 等价于把连续映射 $S^{n-1} \to EG$ 延拓至 $D^n$，而由 $\pi_{n-1}(EG) = 0$ 该延拓必存在。因 CW 复形赋予弱拓扑，逐骨架延拓粘合为全局连续截面，对应 $G$-等变映射 $\tilde f: P \to EG$ 及其诱导分类映射 $f: M \to BG$，满足 $P \cong f^*EG$。
 
-**单射性**：设 $f_0^*EG \cong f_1^*EG \cong P$，对应两条 $G$-等变映射 $\tilde f_0, \tilde f_1: P \to EG$，从而给出 $P\times_G EG \to M$ 的两个全局截面 $s_0, s_1$。考虑 $M \times I$ 上的柱面伴随丛 $(P\times I)\times_G EG \to M\times I$（纤维仍为 $EG$），$(s_0, s_1)$ 构成了子复形 $M\times\{0,1\}$ 上的已有截面。沿相对 CW 对 $(M\times I, M\times\{0,1\})$ 的各维胞腔逐阶延拓（每次障碍依然落在 $\pi_{n-1}(EG) = 0$ 中！），即得全局截面 $S$，等价于 $G$-等变同伦 $\tilde F: P\times I \to EG$ 连接 $\tilde f_0$ 与 $\tilde f_1$。降到 $G$-轨道商即得同伦 $F: M\times I \to BG$ 连接 $f_0$ 与 $f_1$，故 $[f_0] = [f_1]$。
+**单射性**：设 $f_0^*EG \cong f_1^*EG \cong P$，对应两条 $G$-等变映射 $\tilde f_0, \tilde f_1: P \to EG$，从而给出 $P\times_G EG \to M$ 的两个全局截面 $s_0, s_1$。考虑 $M \times I$ 上的柱面伴随丛 $(P\times I)\times_G EG \to M\times I$（纤维仍为 $EG$），$(s_0, s_1)$ 构成了子复形 $M\times\{0,1\}$ 上的已有截面。沿相对 CW 对 $(M\times I, M\times\{0,1\})$ 的各维胞腔逐阶延拓（每次障碍依然落在 $\pi_{n-1}(EG) = 0$ 中），即得全局截面 $S$，等价于 $G$-等变同伦 $\tilde F: P\times I \to EG$ 连接 $\tilde f_0$ 与 $\tilde f_1$。降到 $G$-轨道商即得同伦 $F: M\times I \to BG$ 连接 $f_0$ 与 $f_1$，故 $[f_0] = [f_1]$。
 
-注记：对任意紧李群 $G$，由 Peter–Weyl 定理存在忠实表示 $G \hookrightarrow \mathrm{U}(k)$，只需取 $EG = V_k({\mathbb{C}}^\infty)$ 并置 $BG = V_k({\mathbb{C}}^\infty)/G$ 即显式实现万有主 $G$-丛；而对紧基空间上的秩 $k$ 实向量丛，也可直接将定理 14.5(3) 的纤维单射嵌入 $\Phi: E \hookrightarrow M\times{\mathbb{R}}^N$ 改写为具体的高斯分类映射 $f(x) = \Phi(E_x) \in \operatorname{Gr}_k({\mathbb{R}}^N) \subset \operatorname{Gr}_k({\mathbb{R}}^\infty)$。 $\blacksquare$
+注记：对任意紧李群 $G$，由 Peter–Weyl 定理存在忠实表示 $G \hookrightarrow \mathrm{U}(k)$，只需取 $EG = V_k({\mathbb{C}}^\infty)$ 并置 $BG = V_k({\mathbb{C}}^\infty)/G$ 即显式实现万有主 $G$-丛；而对紧基空间上的秩 $k$ 实向量丛，也可直接将定理 14.5(3) 的纤维单射嵌入 $\Phi: E \hookrightarrow M\times{\mathbb{R}}^N$ 改写为具体的 Gauss 分类映射 $f(x) = \Phi(E_x) \in \operatorname{Gr}_k({\mathbb{R}}^N) \subset \operatorname{Gr}_k({\mathbb{R}}^\infty)$。 $\blacksquare$
 
-由同伦长正合列 $\pi_{k}(EG) \to \pi_k(BG) \to \pi_{k-1}(G) \to \pi_{k-1}(EG)$ 及 $\pi_*(EG)=0$ 立得 $\pi_k(BG) \cong \pi_{k-1}(G)$（$k\ge 1$）。特别地，当 $G$ 离散时，$BG$ 是非球面空间 $K(G,1)$；当 $G = \mathrm{U}(1) \simeq S^1$ 时，$B\mathrm{U}(1) = {\mathbb{CP}}^\infty = K({\mathbb{Z}}, 2)$，由此立即得到复线丛的经典分类：$\operatorname{Vect}^1_{\mathbb{C}}(M) \cong [M, K({\mathbb{Z}},2)] \cong H^2(M;{\mathbb{Z}})$（即第一 Chern 类完全分类复线丛！）。常见李群的分类空间汇总如表 14.2（表中 ${\mathbb{H}}{\mathbb{P}}^\infty$ 表无穷四元数射影空间）。
+由同伦长正合列 $\pi_{k}(EG) \to \pi_k(BG) \to \pi_{k-1}(G) \to \pi_{k-1}(EG)$ 及 $\pi_*(EG)=0$ 立得 $\pi_k(BG) \cong \pi_{k-1}(G)$（$k\ge 1$）。特别地，当 $G$ 离散时，$BG$ 是非球面空间 $K(G,1)$；当 $G = \mathrm{U}(1) \simeq S^1$ 时，$B\mathrm{U}(1) = {\mathbb{CP}}^\infty = K({\mathbb{Z}}, 2)$，由此立即得到复线丛的经典分类：$\operatorname{Vect}^1_{\mathbb{C}}(M) \cong [M, K({\mathbb{Z}},2)] \cong H^2(M;{\mathbb{Z}})$（即第一 Chern 类完全分类复线丛）。常见李群的分类空间汇总如表 14.2（表中 ${\mathbb{H}}{\mathbb{P}}^\infty$ 表无穷四元数射影空间）。
 
 **表 14.2：经典群的万有主丛 $EG \to BG$ 与同伦分类**
 
@@ -316,15 +316,15 @@ $$
 | $\mathrm{O}(k)$ | $V_k({\mathbb{R}}^\infty)$ | $\operatorname{Gr}_k({\mathbb{R}}^\infty)$ | 秩 $k$ 实向量丛 |
 | $\mathrm{U}(k)$ | $V_k({\mathbb{C}}^\infty)$ | $\operatorname{Gr}_k({\mathbb{C}}^\infty)$ | 秩 $k$ 复向量丛 |
 
-> [!WARNING] 向量丛中的三处经典陷阱
-> 1. **稳定平凡 $\not\Rightarrow$ 平凡**：在 $S^1$ 上 $\gamma^1_{\mathbb{R}} \oplus \gamma^1_{\mathbb{R}} \cong \underline{{\mathbb{R}}}^2$，在 $S^2$ 上 $TS^2 \oplus \underline{{\mathbb{R}}} \cong \underline{{\mathbb{R}}}^3$，但 $\gamma^1_{\mathbb{R}}$ 与 $TS^2$ 均非平凡！因此向量丛直和没有消去律（这正是 $K$-理论仅对稳定等价类构造 Grothendieck 群的原因）。
+> [!WARNING] 向量丛中的三类常见误区
+> 1. **稳定平凡 $\not\Rightarrow$ 平凡**：在 $S^1$ 上 $\gamma^1_{\mathbb{R}} \oplus \gamma^1_{\mathbb{R}} \cong \underline{{\mathbb{R}}}^2$，在 $S^2$ 上 $TS^2 \oplus \underline{{\mathbb{R}}} \cong \underline{{\mathbb{R}}}^3$，但 $\gamma^1_{\mathbb{R}}$ 与 $TS^2$ 均非平凡。因此向量丛直和没有消去律（这正是 $K$-理论仅对稳定等价类构造 Grothendieck 群的原因）。
 > 2. **非紧基空间无稳定逆**：定理 14.5(3) 的紧性假设不可或缺。在非紧（无穷维）空间 ${\mathbb{RP}}^\infty$ 上，重言线丛 $\gamma^1_{\mathbb{R}}$ 没有任何有限秩补丛 $E'$ 使其直和平凡（否则全 Stiefel–Whitney 类 $(1+a)\smile w(E') = 1$ 将迫使 $w(E') = 1+a+a^2+\cdots$ 在无穷高维仍非零，与 $E'$ 有限秩矛盾）。
 > 3. **实、复标架群连通性之别**：$\mathrm{GL}_n({\mathbb{C}})$ 道路连通，故 $S^1$ 上所有复向量丛皆平凡；而 $\mathrm{GL}_n({\mathbb{R}})$ 有两个连通分支（$\det > 0$ 与 $\det < 0$），故 $S^1$ 上每阶实向量丛恰有两类（可定向平凡丛与不可定向扭转丛）。
 
 > [!NOTE] 从 Grothendieck 纤维化到规范场与示性类：纤维丛的三大视野
 > 本章的分类定理 $[M, BG] \xrightarrow{\sim} \operatorname{Prin}_G(M)$ 将三个数学分支合为一炉：
 >
-> 1. **范畴视角（卷一·第 4 章，拉回丛纤维化另见卷一·第 16 章）**：逆变函子 $\operatorname{Prin}_G(-): \mathrm{hCW}^{\mathrm{op}} \to {\mathbf{Set}}_*$ 被对象 $BG$ **可表**（Yoneda 引理），万有主丛 $EG \to BG$ 恰是泛元素！
+> 1. **范畴视角（卷一·第 4 章，拉回丛纤维化另见卷一·第 16 章）**：逆变函子 $\operatorname{Prin}_G(-): \mathrm{hCW}^{\mathrm{op}} \to {\mathbf{Set}}_*$ 被对象 $BG$ **可表**（Yoneda 引理），万有主丛 $EG \to BG$ 恰是泛元素。
 > 2. **微分几何视角（第 15 章）**：在主 $G$-丛上引入联络 $1$-形式 $A \in \Omega^1(P;{\mathfrak{g}})$ 与曲率 $F = \mathrm{d} A + \frac{1}{2}[A,A]$，局部规范变换正是上循环共轭 $g'_{\alpha\beta} = h_\alpha g_{\alpha\beta} h_\beta^{-1}$ 的无穷小版本。
 > 3. **代数拓扑视角（第 16 章）**：由于每个主 $G$-丛都由唯一同伦类 $f: M \to BG$ 拉回，万有上同调类 $c \in H^*(BG)$ 的拉回 $f^*(c) \in H^*(M)$ 自动给出自然**示性类**（Stiefel–Whitney 类、Chern 类、Pontryagin 类），并通过 Chern–Weil 同态与曲率多项式精确吻合。
 

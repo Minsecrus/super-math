@@ -24,9 +24,9 @@
 > 其中 $W_s$ 为 $m$ 维标准布朗运动，控制过程 $u_s\in U\subseteq{\mathbb{R}}^k$ 为容许适应过程。给定运行代价率 $\ell:[0,T]\times{\mathbb{R}}^n\times U\to{\mathbb{R}}$ 与**终端成本**（terminal cost）$g:{\mathbb{R}}^n\to{\mathbb{R}}$，定义从时刻 $t$、状态 $x$ 出发的总期望代价与**最优值函数**：
 >
 > $$
-> J(t,x;u) := \mathbb{E}_{t,x}\!\left[\int_t^T \ell(s,X_s,u_s)\,\mathrm{d} s + g(X_T)\right],
+> J(t,x;u) \coloneqq \mathbb{E}_{t,x}\!\left[\int_t^T \ell(s,X_s,u_s)\,\mathrm{d} s + g(X_T)\right],
 >   \quad
->   V(t,x) := \inf_{u} J(t,x;u).
+>   V(t,x) \coloneqq \inf_{u} J(t,x;u).
 > $$
 >
 > 当扩散矩阵 $\sigma\equiv 0$ 时，(14.1) 退化为确定性常微分控制系统 $\dot{x}(s) = b(s,x(s),u(s))$。
@@ -40,7 +40,7 @@ $$
 对光滑值函数沿 (14.1) 施行 It\^o 展开并令 $h\to 0^+$，即得 HJB 方程；反之，若已知 HJB 方程的经典解，可通过下述验证定理直接确立全局最优性。
 
 > [!IMPORTANT] 定理 14.2（HJB 验证定理与 Pontryagin 极大值原理）
-> 记受控扩散生成元为 $\mathcal{L}^u \phi(t,x) := b(t,x,u)^T \nabla_x \phi + \frac{1}{2}\operatorname{Tr}\!\bigl(\sigma\sigma^T \nabla^2_{xx}\phi\bigr)$。
+> 记受控扩散生成元为 $\mathcal{L}^u \phi(t,x) \coloneqq b(t,x,u)^T \nabla_x \phi + \frac{1}{2}\operatorname{Tr}\!\bigl(\sigma\sigma^T \nabla^2_{xx}\phi\bigr)$。
 >
 > 1. **HJB 验证定理**：设 $v\in C^{1,2}([0,T]\times{\mathbb{R}}^n)$ 满足**Hamilton–Jacobi–Bellman（HJB）方程**
 >
@@ -50,7 +50,7 @@ $$
 > $$
 >
 >   记 $\mathcal{K}$ 为使随机积分 $\int_t^\cdot \nabla_x v(s,X_s)^T \sigma(s,X_s,u_s)\,\mathrm{d} W_s$ 成为**真鞅**（例如在二次增长与平方可积条件下）的容许适应控制类（与卷二·第 21 章定理 21.11 一致）。则对一切 $u\in\mathcal{K}$ 均有 $v(t,x)\le J(t,x;u)$；若存在反馈律 $u^*(t,x)$ 逐点达到 (14.2) 右端下确界且闭环方程诱导唯一强解满足 $u^*\in\mathcal{K}$，则 $v = V$ 且 $u^*$ 在 $\mathcal{K}$ 中全局最优。
-> 2. **Pontryagin 极大值原理**：在确定性情形（$\sigma\equiv 0$）下，定义 Hamilton 函数 $H(t,x,u,p) := p^T b(t,x,u) - \ell(t,x,u)$。若最优轨迹 $x^*(t)$ 邻域内 $V\in C^2$，令**协态**（costate）为 $p(t) := -\nabla_x V(t,x^*(t))$，则沿最优轨线满足正则方程与逐点极大值条件：
+> 2. **Pontryagin 极大值原理**：在确定性情形（$\sigma\equiv 0$）下，定义 Hamilton 函数 $H(t,x,u,p) \coloneqq p^T b(t,x,u) - \ell(t,x,u)$。若最优轨迹 $x^*(t)$ 邻域内 $V\in C^2$，令**协态**（costate）为 $p(t) \coloneqq -\nabla_x V(t,x^*(t))$，则沿最优轨线满足正则方程与逐点极大值条件：
 >
 > $$
 > \dot{p}(t) = -\nabla_x H\bigl(t,x^*(t),u^*(t),p(t)\bigr),
@@ -62,7 +62,7 @@ $$
 
 **证明.** (1) 在真鞅容许控制类 $\mathcal{K}$ 下，对 $v(s,X_s)$ 施以 It\^o 公式并结合 (14.2) 推出 $v(t,x)\le J(t,x;u)$ 及反馈律 $u^*$ 逐点取等的完整验证过程见卷二·第 21 章（定理 21.11），此处径直调用，并将证明重心留给本定理新增的确定性 Pontryagin 极大值原理。
 
-(2) 当 $\sigma\equiv 0$ 时，HJB 方程化为 $\partial_t V(t,x) + \inf_{u\in U}\{\ell(t,x,u) + b(t,x,u)^T \nabla_x V(t,x)\} = 0$。代入 $p = -\nabla_x V$，最小化 $\ell - p^T b$ 等价于最大化 $H(t,x,u,p) = p^T b - \ell$，且记 $F(t,x) := \partial_t V(t,x) + \ell(t,x,u^*) + b(t,x,u^*)^T \nabla_x V(t,x)$。由 $F(t,x)\ge 0$ 且在 $x=x^*(t)$ 处取最小值 $0$，其关于 $x$ 的梯度在 $x^*(t)$ 处必为零：
+(2) 当 $\sigma\equiv 0$ 时，HJB 方程化为 $\partial_t V(t,x) + \inf_{u\in U}\{\ell(t,x,u) + b(t,x,u)^T \nabla_x V(t,x)\} = 0$。代入 $p = -\nabla_x V$，最小化 $\ell - p^T b$ 等价于最大化 $H(t,x,u,p) = p^T b - \ell$，且记 $F(t,x) \coloneqq \partial_t V(t,x) + \ell(t,x,u^*) + b(t,x,u^*)^T \nabla_x V(t,x)$。由 $F(t,x)\ge 0$ 且在 $x=x^*(t)$ 处取最小值 $0$，其关于 $x$ 的梯度在 $x^*(t)$ 处必为零：
 
 $$
 \nabla_x \partial_t V + \nabla_x \ell + (\nabla_x b)^T \nabla_x V + (\nabla^2_{xx} V)\, b = 0,
@@ -79,7 +79,7 @@ $$
 
 而终端条件 $V(T,x)=g(x)$ 直接给出 $p(T)=-\nabla g(x^*(T))$。 $\blacksquare$
 
-即使 $V$ 不可微（如最优控制发生开关切换），Pontryagin 极大值原理借助针状变分仍作为必要条件成立，但它仅刻画平稳轨线而不能直接保证全局最优；相比之下，HJB 的非光滑情形则由卷二·第 17 章的粘性解理论处理。在线性动力学与二次代价这一黄金特例中，值函数精确保持二次型，HJB 方程闭合为矩阵微分或递推方程。
+即使 $V$ 不可微（如最优控制发生开关切换），Pontryagin 极大值原理借助针状变分仍作为必要条件成立，但它仅刻画平稳轨线而不能直接保证全局最优；相比之下，HJB 的非光滑情形则由卷二·第 17 章的粘性解理论处理。在线性动力学与二次代价这一经典特例中，值函数精确保持二次型，HJB 方程闭合为矩阵微分或递推方程。
 
 > [!IMPORTANT] 定理 14.3（离散与连续 LQR 与 Riccati 方程）
 > 1. **离散有限时域 LQR**：考虑线性系统 $x_{t+1} = A x_t + B u_t$（$t=0,\dots,N-1$），二次代价为
@@ -94,7 +94,7 @@ $$
 > P_t = Q + A^T P_{t+1} A - A^T P_{t+1} B\bigl(R + B^T P_{t+1} B\bigr)^{-1} B^T P_{t+1} A, \tag{14.4}
 > $$
 >
->   唯一最优控制为线性状态反馈 $u_t^* = -K_t x_t$，增益矩阵 $K_t := (R + B^T P_{t+1} B)^{-1} B^T P_{t+1} A$。若 $(A,B)$ 可镇定且 $(A, Q^{1/2})$ 可检测，则 $N\to\infty$ 时 $P_t$ 收敛至**离散代数 Riccati 方程（DARE）**的唯一半正定稳定解 $P_\infty$，且闭环矩阵 $A-BK_\infty$ 的谱半径严格小于 $1$。
+>   唯一最优控制为线性状态反馈 $u_t^* = -K_t x_t$，增益矩阵 $K_t \coloneqq (R + B^T P_{t+1} B)^{-1} B^T P_{t+1} A$。若 $(A,B)$ 可镇定且 $(A, Q^{1/2})$ 可检测，则 $N\to\infty$ 时 $P_t$ 收敛至**离散代数 Riccati 方程（DARE）**的唯一半正定稳定解 $P_\infty$，且闭环矩阵 $A-BK_\infty$ 的谱半径严格小于 $1$。
 > 2. **连续无限时域 LQR**：对 $\dot{x} = Ax + Bu$ 与代价 $\int_0^\infty (x^T Q x + u^T R u)\,\mathrm{d} t$，在可镇定与可检测条件下，最优反馈为 $u^* = -R^{-1} B^T P x$，其中 $P\succeq 0$ 为**连续代数 Riccati 方程（CARE）**
 >
 > $$
@@ -113,7 +113,7 @@ V_t(x)
 \end{aligned}
 $$
 
-其中 $S_t := R + B^T P_{t+1} B$。因为 $R\succ 0$ 且 $P_{t+1}\succeq 0$，故 $S_t \succeq R \succ 0$ 严格正定可逆。关于 $u$ 配方（等价于令梯度 $2 S_t u + 2 B^T P_{t+1} A x = 0$），得唯一极小点
+其中 $S_t \coloneqq R + B^T P_{t+1} B$。因为 $R\succ 0$ 且 $P_{t+1}\succeq 0$，故 $S_t \succeq R \succ 0$ 严格正定可逆。关于 $u$ 配方（等价于令梯度 $2 S_t u + 2 B^T P_{t+1} A x = 0$），得唯一极小点
 
 $$
 u_t^* = -S_t^{-1} B^T P_{t+1} A x = -K_t x.
@@ -151,17 +151,17 @@ $$
 > [!NOTE] 定义 14.5（随机与对抗多臂老虎机及遗憾分解）
 > 设有 $K\ge 2$ 条臂、总时域 $T\ge K$。在每轮 $t=1,\dots,T$，算法根据历史 $\mathcal{F}_{t-1}$ 选择臂 $A_t\in\{1,\dots,K\}$。
 >
-> 1. **随机老虎机**：臂 $i$ 的回报独立同分布于支集在 $[0,1]$ 的未知分布 $\nu_i$，均值 $\mu_i$，记最优均值 $\mu^* := \max_i \mu_i$ 与次优间隙 $\Delta_i := \mu^* - \mu_i$。定义 $N_i(t) := \sum_{s=1}^t \mathbf{1}_{\{A_s=i\}}$，则**期望遗憾**满足精确分解恒等式
+> 1. **随机老虎机**：臂 $i$ 的回报独立同分布于支集在 $[0,1]$ 的未知分布 $\nu_i$，均值 $\mu_i$，记最优均值 $\mu^* \coloneqq \max_i \mu_i$ 与次优间隙 $\Delta_i \coloneqq \mu^* - \mu_i$。定义 $N_i(t) \coloneqq \sum_{s=1}^t \mathbf{1}_{\{A_s=i\}}$，则**期望遗憾**满足精确分解恒等式
 >
 > $$
-> \operatorname{Regret}_T := T\mu^* - \mathbb{E}\!\left[\sum_{t=1}^T X_t\right]
+> \operatorname{Regret}_T \coloneqq T\mu^* - \mathbb{E}\!\left[\sum_{t=1}^T X_t\right]
 >     = \sum_{i=1}^K \Delta_i\,\mathbb{E}[N_i(T)]. \tag{14.6}
 > $$
 > 2. **盲对抗老虎机**：对手在博弈开始前预先固定全部损失矩阵 $(\ell_{t,i})_{t\le T, i\le K} \in [0,1]^{T\times K}$，算法每轮观测所选臂损失 $\ell_{t,A_t}$，期望遗憾定义为与事后最优单臂之差：
 >
 > $$
 > \operatorname{Regret}_T^{\mathrm{adv}}
->     := \mathbb{E}\!\left[\sum_{t=1}^T \ell_{t,A_t}\right] - \min_{1\le i\le K}\sum_{t=1}^T \ell_{t,i}.
+>     \coloneqq \mathbb{E}\!\left[\sum_{t=1}^T \ell_{t,A_t}\right] - \min_{1\le i\le K}\sum_{t=1}^T \ell_{t,i}.
 > $$
 
 随机环境中，面对不确定性保持乐观（optimism in the face of uncertainty）引导我们构造**置信上界**算法 `UCB1`：前 $K$ 轮各拉每臂一次；对 $t = K+1,\dots,T$，记 $\widehat{\mu}_i(t-1)$ 为臂 $i$ 截至第 $t-1$ 轮的经验均值，选择使置信上界最大的臂
@@ -186,7 +186,7 @@ $$
 > \operatorname{Regret}_T \le 4\sqrt{2 K T \ln T} + 2K.
 > $$
 
-**证明.** (1) 不妨设臂 $1$ 最优（$\mu_1=\mu^*$），固定任意次优臂 $i$（$\Delta_i>0$），并令 $\widehat{\mu}_{j,s}$ 表示臂 $j$ 前 $s$ 次独立观测的样本均值。取整数阈值 $m := \bigl\lceil \frac{8\ln T}{\Delta_i^2}\bigr\rceil \ge 1$。因为初始化阶段臂 $i$ 已被拉动 $1$ 次，在后续所有轮次中至多有 $m-1$ 次拉动发生在 $N_i(t-1) < m$ 时，故有确定性不等式
+**证明.** (1) 不妨设臂 $1$ 最优（$\mu_1=\mu^*$），固定任意次优臂 $i$（$\Delta_i>0$），并令 $\widehat{\mu}_{j,s}$ 表示臂 $j$ 前 $s$ 次独立观测的样本均值。取整数阈值 $m \coloneqq \bigl\lceil \frac{8\ln T}{\Delta_i^2}\bigr\rceil \ge 1$。因为初始化阶段臂 $i$ 已被拉动 $1$ 次，在后续所有轮次中至多有 $m-1$ 次拉动发生在 $N_i(t-1) < m$ 时，故有确定性不等式
 
 $$
 N_i(T) \le m + \sum_{t=K+1}^T \mathbf{1}_{\{A_t = i,\; N_i(t-1)\ge m\}}.
@@ -206,7 +206,7 @@ E_1:\ \widehat{\mu}_{1,s_1} + \sqrt{\frac{2\ln t}{s_1}} \le \mu_1,\qquad
   E_2:\ \widehat{\mu}_{i,s} - \sqrt{\frac{2\ln t}{s}} \ge \mu_i,
 $$
 
-以及 $E_3:\ \mu_1 - \mu_i < 2\sqrt{\frac{2\ln t}{s}}$（否则三者皆假直接推出 $\widehat{\mu}_{i,s}+\sqrt{\frac{2\ln t}{s}} < \mu_i + 2\sqrt{\frac{2\ln t}{s}} \le \mu_1 < \widehat{\mu}_{1,s_1}+\sqrt{\frac{2\ln t}{s_1}}$，矛盾）。然而因 $s \ge m \ge \frac{8\ln T}{\Delta_i^2} \ge \frac{8\ln t}{\Delta_i^2}$，有 $2\sqrt{\frac{2\ln t}{s}} \le \Delta_i = \mu_1-\mu_i$，故事件 $E_3$ 恒为空集！
+以及 $E_3:\ \mu_1 - \mu_i < 2\sqrt{\frac{2\ln t}{s}}$（否则三者皆假直接推出 $\widehat{\mu}_{i,s}+\sqrt{\frac{2\ln t}{s}} < \mu_i + 2\sqrt{\frac{2\ln t}{s}} \le \mu_1 < \widehat{\mu}_{1,s_1}+\sqrt{\frac{2\ln t}{s_1}}$，矛盾）。然而因 $s \ge m \ge \frac{8\ln T}{\Delta_i^2} \ge \frac{8\ln t}{\Delta_i^2}$，有 $2\sqrt{\frac{2\ln t}{s}} \le \Delta_i = \mu_1-\mu_i$，故事件 $E_3$ 恒为空集。
 
 对 $s_1\in\{1,\dots,t-1\}$ 与 $s\in\{m,\dots,t-1\}$ 取并界，并对取值于 $[0,1]$ 的独立同分布样本应用 Hoeffding 不等式（第 15 章将给出完整证明：$\mathbb{P}(\widehat{\mu}_{j,r}-\mu_j\ge \varepsilon)\le e^{-2r\varepsilon^2}$），得
 
@@ -269,12 +269,12 @@ $$
 
 **证明.** 由于 $\mathcal{A}$ 不含内部随机性，对手可在博弈前离线完整模拟 $\mathcal{A}$ 在“每轮观测损失恒为 $1$”时的确定性选臂序列 $a_1,\dots,a_T$，并预先固定损失矩阵为 $\ell_{t,a_t}=1$、$\ell_{t,j}=0$（$j\neq a_t$）。于是 $\mathcal{A}$ 每轮均承受损失 $1$，总损失为 $T$；另一方面，所有 $K$ 条臂的总损失之和恰为 $\sum_{i=1}^K\sum_{t=1}^T \ell_{t,i} = T$，故必存在某条固定臂 $i^*$ 的总损失不超过 $T/K$，从而遗憾至少为 $T - T/K = (1-1/K)T$。 $\blacksquare$
 
-由此可见，要在对抗环境中获得次线性遗憾，算法必须引入随机化探索，其基石是**EXP3**（指数权重探索与利用）。初始化权重 $w_{1,i}=1$；第 $t$ 轮按概率 $p_{t,i} = w_{t,i}/W_t$（$W_t:=\sum_{j=1}^K w_{t,j}$）抽取 $A_t\sim p_t$，观测 $\ell_{t,A_t}\in[0,1]$ 后构造重要性加权损失估计并作乘法更新：
+由此可见，要在对抗环境中获得次线性遗憾，算法必须引入随机化探索，其基石是**EXP3**（指数权重探索与利用）。初始化权重 $w_{1,i}=1$；第 $t$ 轮按概率 $p_{t,i} = w_{t,i}/W_t$（$W_t\coloneqq\sum_{j=1}^K w_{t,j}$）抽取 $A_t\sim p_t$，观测 $\ell_{t,A_t}\in[0,1]$ 后构造重要性加权损失估计并作乘法更新：
 
 $$
-\widehat{\ell}_{t,i} := \frac{\mathbf{1}_{\{A_t=i\}}}{p_{t,i}}\,\ell_{t,i},
+\widehat{\ell}_{t,i} \coloneqq \frac{\mathbf{1}_{\{A_t=i\}}}{p_{t,i}}\,\ell_{t,i},
   \qquad
-  w_{t+1,i} := w_{t,i}\exp\bigl(-\eta\,\widehat{\ell}_{t,i}\bigr), \tag{14.8}
+  w_{t+1,i} \coloneqq w_{t,i}\exp\bigl(-\eta\,\widehat{\ell}_{t,i}\bigr), \tag{14.8}
 $$
 
 其中 $\eta>0$ 为学习率。
@@ -346,27 +346,27 @@ $$
 
 ## 14.3 MDP、Bellman 压缩性、值/策略迭代与策略梯度
 
-当动作不仅影响即时奖励，还改变下一时刻的状态分布时，老虎机推广为马尔可夫决策过程（MDP）。
+当动作不仅影响即时奖励，还改变下一时刻的状态分布时，老虎机推广为 Markov 决策过程（MDP）。
 
 > [!NOTE] 定义 14.11（有限折扣 MDP 与 Bellman 算子）
 > 无限时域折扣 MDP 为五元组 $(\mathcal{S}, \mathcal{A}, P, r, \gamma)$，其中 $\mathcal{S}, \mathcal{A}$ 为有限状态与动作集，$P(s'\mid s,a)$ 为转移概率核，$r:\mathcal{S}\times\mathcal{A}\to[-R_{\max},R_{\max}]$ 为有界期望奖励，$\gamma\in[0,1)$ 为折扣因子。对平稳随机策略 $\pi(a\mid s)$，状态值函数与动作值函数定义为
 >
 > $$
-> v^\pi(s) := \mathbb{E}^\pi\!\left[\sum_{t=0}^\infty \gamma^t r(S_t,A_t)\,\middle|\, S_0=s\right],
+> v^\pi(s) \coloneqq \mathbb{E}^\pi\!\left[\sum_{t=0}^\infty \gamma^t r(S_t,A_t)\,\middle|\, S_0=s\right],
 >   \qquad
->   q^\pi(s,a) := r(s,a) + \gamma\sum_{s'} P(s'\mid s,a) v^\pi(s').
+>   q^\pi(s,a) \coloneqq r(s,a) + \gamma\sum_{s'} P(s'\mid s,a) v^\pi(s').
 > $$
 >
 > 在值空间 ${\mathbb{R}}^{|\mathcal{S}|}$ 上定义**策略评价算子** $T^\pi$ 与**Bellman 最优算子** $T$：
 >
 > $$
 > \begin{aligned}
-> (T^\pi v)(s) &:= \sum_{a\in\mathcal{A}}\pi(a\mid s)\!\left(r(s,a) + \gamma\sum_{s'\in\mathcal{S}}P(s'\mid s,a)v(s')\right), \\
->   (T v)(s) &:= \max_{a\in\mathcal{A}}\!\left(r(s,a) + \gamma\sum_{s'\in\mathcal{S}}P(s'\mid s,a)v(s')\right).
+> (T^\pi v)(s) &\coloneqq \sum_{a\in\mathcal{A}}\pi(a\mid s)\!\left(r(s,a) + \gamma\sum_{s'\in\mathcal{S}}P(s'\mid s,a)v(s')\right), \\
+>   (T v)(s) &\coloneqq \max_{a\in\mathcal{A}}\!\left(r(s,a) + \gamma\sum_{s'\in\mathcal{S}}P(s'\mid s,a)v(s')\right).
 > \end{aligned}
 > $$
 >
-> 简记 $r^\pi(s) := \sum_a \pi(a\mid s)r(s,a)$ 与 $P^\pi(s'\mid s) := \sum_a \pi(a\mid s)P(s'\mid s,a)$，则 $T^\pi v = r^\pi + \gamma P^\pi v$。
+> 简记 $r^\pi(s) \coloneqq \sum_a \pi(a\mid s)r(s,a)$ 与 $P^\pi(s'\mid s) \coloneqq \sum_a \pi(a\mid s)P(s'\mid s,a)$，则 $T^\pi v = r^\pi + \gamma P^\pi v$。
 
 > [!IMPORTANT] 定理 14.12（Bellman $\gamma$-压缩性、值迭代与策略迭代收敛）
 > 对任意有限折扣 MDP（$\gamma\in[0,1)$）：
@@ -416,13 +416,13 @@ $$
 
 (3) 由贪心定义 $T^{\pi_{k+1}} v^{\pi_k} = T v^{\pi_k} \ge T^{\pi_k} v^{\pi_k} = v^{\pi_k}$。重复应用保序算子 $T^{\pi_{k+1}}$ 得 $(T^{\pi_{k+1}})^m v^{\pi_k} \ge v^{\pi_k}$，令 $m\to\infty$ 即得 $v^{\pi_{k+1}} \ge v^{\pi_k}$。若 $v^{\pi_{k+1}} = v^{\pi_k}$，则 $T v^{\pi_k} = T^{\pi_{k+1}} v^{\pi_k} = T^{\pi_{k+1}} v^{\pi_{k+1}} = v^{\pi_{k+1}} = v^{\pi_k}$，由不动点唯一性必有 $v^{\pi_k}=v^*$。因有限确定性策略总数 $|\mathcal{A}|^{|\mathcal{S}|}$ 有限且严格改进不可循环，策略迭代必于有限步终止于最优解。 $\blacksquare$
 
-当状态或动作空间庞大甚至连续时，显式维护值表不再可行，转向直接优化参数化可微策略 $\pi_\theta(a\mid s)$（$\theta\in{\mathbb{R}}^d$）。令目标函数为给定初始状态分布 $\rho_0$ 下的期望折扣回报 $J(\theta) := \sum_s \rho_0(s) v^{\pi_\theta}(s)$。表面上看，$\nabla_\theta J(\theta)$ 似乎需要通过未知环境转移核 $P$ 对稳态状态分布求导，而下面这一定理出人意料地消除了状态分布导数项！
+当状态或动作空间庞大甚至连续时，显式维护值表不再可行，转向直接优化参数化可微策略 $\pi_\theta(a\mid s)$（$\theta\in{\mathbb{R}}^d$）。令目标函数为给定初始状态分布 $\rho_0$ 下的期望折扣回报 $J(\theta) \coloneqq \sum_s \rho_0(s) v^{\pi_\theta}(s)$。表面上看，$\nabla_\theta J(\theta)$ 似乎需要通过未知环境转移核 $P$ 对稳态状态分布求导，而下面这一定理直接消除了状态分布导数项。
 
 > [!IMPORTANT] 定理 14.13（策略梯度定理与基线方差缩减）
 > 设策略 $\pi_\theta(a\mid s)>0$ 对所有 $(s,a)$ 关于 $\theta$ 连续可微。定义策略 $\pi_\theta$ 的归一化折扣状态访问分布
 >
 > $$
-> d_\gamma^{\pi_\theta}(s) := (1-\gamma)\sum_{t=0}^\infty \gamma^t\,\mathbb{P}^{\pi_\theta}(S_t = s \mid S_0\sim\rho_0).
+> d_\gamma^{\pi_\theta}(s) \coloneqq (1-\gamma)\sum_{t=0}^\infty \gamma^t\,\mathbb{P}^{\pi_\theta}(S_t = s \mid S_0\sim\rho_0).
 > $$
 >
 > 则对任意仅依赖于状态的**基线函数**（baseline）$b:\mathcal{S}\to{\mathbb{R}}$，均精确成立
@@ -439,7 +439,7 @@ $$
 \begin{aligned}
 \nabla_\theta v^\pi(s)
   &= \sum_a \Bigl[\nabla_\theta \pi(a\mid s)\,q^\pi(s,a) + \pi(a\mid s)\,\nabla_\theta q^\pi(s,a)\Bigr] \\
-  &= \underbrace{\sum_a \nabla_\theta \pi(a\mid s)\,q^\pi(s,a)}_{=: \phi(s)}
+  &= \underbrace{\sum_a \nabla_\theta \pi(a\mid s)\,q^\pi(s,a)}_{\eqqcolon \phi(s)}
    + \gamma \sum_{s'} P^\pi(s'\mid s)\,\nabla_\theta v^\pi(s').
 \end{aligned}
 $$
@@ -467,7 +467,7 @@ $$
 
 两式相减即证 (14.11)。特别地，取基线 $b(s)=v^\pi(s)$ 时，$q^\pi(s,a)-v^\pi(s)$ 即为优势函数 $A^\pi(s,a)$，它在不引入偏差的前提下显著降低蒙特卡洛梯度估计的方差。 $\blacksquare$
 
-当试图把值函数估计（时序差分 TD 学习）推广到函数逼近与离策略数据时，压缩映射保证会轰然倒塌，构成强化学习中最著名的数值陷阱。
+当试图把值函数估计（时序差分 TD 学习）推广到函数逼近与离策略数据时，压缩映射保证不再成立，构成强化学习中最典型的数值失稳现象。
 
 #### 例 14.14（Baird 星形反例与“死亡三角”TD 发散）
 
@@ -480,10 +480,10 @@ $$
 
 $$
 w_{k+1} = w_k + \alpha\,\Phi^T D_b\bigl(\gamma P^\pi - I\bigr)\Phi\,w_k
-  =: (I + \alpha M)\,w_k,
+  \eqqcolon (I + \alpha M)\,w_k,
 $$
 
-可以显式计算矩阵 $M = \Phi^T D_b(\gamma P^\pi - I)\Phi$ 的特征值。对向量 $u = (1,1,1,1,1,1,1,1)^T$（或 $w$ 在共享权重 $w_8$ 方向），因为 $v_w(7) = w_7 + 2w_8$ 中 $w_8$ 系数为 $2$，经 $\gamma P^\pi$ 回传给全部 $6$ 个上部状态后产生正向强化 $\gamma\cdot 2w_8$，而每个上部状态自身特征 $w_8$ 系数仅为 $1$！直接计算可知 $M$ 具有严格正实特征值 $\lambda_{\max}(M) \approx +0.2393 > 0$，因而对*任意正步长* $\alpha > 0$，迭代阵 $I+\alpha M$ 谱半径严格大于 $1$，参数向量 $\|w_k\|_2$ 必呈指数级发散至无穷大！
+可以显式计算矩阵 $M = \Phi^T D_b(\gamma P^\pi - I)\Phi$ 的特征值。对向量 $u = (1,1,1,1,1,1,1,1)^T$（或 $w$ 在共享权重 $w_8$ 方向），因为 $v_w(7) = w_7 + 2w_8$ 中 $w_8$ 系数为 $2$，经 $\gamma P^\pi$ 回传给全部 $6$ 个上部状态后产生正向强化 $\gamma\cdot 2w_8$，而每个上部状态自身特征 $w_8$ 系数仅为 $1$。直接计算可知 $M$ 具有严格正实特征值 $\lambda_{\max}(M) \approx +0.2393 > 0$，因而对*任意正步长* $\alpha > 0$，迭代阵 $I+\alpha M$ 谱半径严格大于 $1$，参数向量 $\|w_k\|_2$ 必呈指数级发散至无穷大。
 
 > [!WARNING] 死亡三角：离策略、自举与函数逼近不可兼得的稳定性
 > 例 14.14 中的三个要素——**函数逼近**（跨状态共享参数 $w_8$）、**自举**（TD 以 $\gamma v_w(S')$ 作目标而非完整蒙特卡洛回报）与**离策略采样**（$D_b \neq D_\pi$）——合称**死亡三角**。三者缺一即可恢复稳定：若改为表格型（$\Phi=I$），Bellman 算子在 $\|\cdot\|_\infty$ 下严格压缩；若改为在策略平稳采样（$D_b = D_\pi$），习题 14.5 证明投影算子 $\Pi_{D_\pi} T^\pi$ 在 $\|\cdot\|_{D_\pi}$ 下保持 $\gamma$-压缩；若改用双时间尺度梯度 TD（如 TDC）直接极小化投影 Bellman 误差，亦可在离策略下恢复收敛。
@@ -651,7 +651,7 @@ Maint MDP: VI=10.0000 PG=9.9938 p=0.9999
 Baird TD: lam_max=0.2393 |w0|=10.34 |w200|=431.3
 ```
 
-实验结果从三个维度精确印证了本章理论：（1）离散 LQR 逆向 Riccati 递推在 $300$ 步后与 DARE 精确解误差降至 $3.21\times 10^{-12}$，闭环谱半径为 $0.9512 < 1$，倒立摆偏差经 $120$ 步（$6\,\mathrm{s}$）缩至 $2.23\times 10^{-3}$；（2）随机环境中，Thompson 采样（遗憾 $23.4$）与 `UCB1`（$87.0$）均显著优于保守对抗算法 `EXP3`（$116.8$）；而在盲对抗环境中，确定性 `UCB1` 恰好触及命题 14.8 的线性下界 $\frac{3}{4}T=2250.0$，而随机化 `EXP3` 的遗憾仅为 $3.0$，远低于理论最坏上界 $182.4$；（3）维修 MDP 上值迭代收敛至 $10.0000$、策略梯度升至 $9.9938$（$p=0.9999$），而 Baird 反例中半梯度算子 $M$ 存在正特征值 $0.2393$，使 $\|w_k\|_2$ 仅在 $200$ 步内就从 $10.34$ 暴涨至 $431.3$。
+实验结果从三个维度精确印证了本章理论：(1) 离散 LQR 逆向 Riccati 递推在 $300$ 步后与 DARE 精确解误差降至 $3.21\times 10^{-12}$，闭环谱半径为 $0.9512 < 1$，倒立摆偏差经 $120$ 步（$6\,\mathrm{s}$）缩至 $2.23\times 10^{-3}$；(2) 随机环境中，Thompson 采样（遗憾 $23.4$）与 `UCB1`（$87.0$）均显著优于保守对抗算法 `EXP3`（$116.8$）；而在盲对抗环境中，确定性 `UCB1` 恰好触及命题 14.8 的线性下界 $\frac{3}{4}T=2250.0$，而随机化 `EXP3` 的遗憾仅为 $3.0$，远低于理论最坏上界 $182.4$；(3) 维修 MDP 上值迭代收敛至 $10.0000$、策略梯度升至 $9.9938$（$p=0.9999$），而 Baird 反例中半梯度算子 $M$ 存在正特征值 $0.2393$，使 $\|w_k\|_2$ 仅在 $200$ 步内就从 $10.34$ 增至 $431.3$。
 
 > [!NOTE] 多维视角与跨卷贯通：最优控制、在线学习与动态规划的统一
 > 本章串联起经典控制论、统计在线学习与现代强化学习，并与全书前后章节构成深刻呼应：
@@ -666,5 +666,5 @@ Baird TD: lam_max=0.2393 |w0|=10.34 |w200|=431.3
 2. **14.2** **[基础]**  在有限折扣 MDP 中设 $\gamma = 0.95$。利用定理 14.12 的误差界，分别求出：（a）保证值函数误差 $\|v - v^*\|_\infty \le 0.01$ 所需的 Bellman 残差阈值 $\|Tv - v\|_\infty$；（b）保证由 $v$ 提取的贪心策略满足 $\|v^{\pi_v} - v^*\|_\infty \le 0.02$ 所需的残差阈值。
 3. **14.3** **[进阶]**  设对抗老虎机某轮选择概率向量为 $p_t\in\Delta_K$（所有 $p_{t,i}>0$），损失向量 $\ell_t\in[0,1]^K$ 固定。证明重要性加权估计 $\widehat{\ell}_{t,i} = \mathbf{1}_{\{A_t=i\}}\ell_{t,i}/p_{t,i}$ 的无偏性，计算其精确条件方差 $\operatorname{Var}(\widehat{\ell}_{t,i}\mid\mathcal{F}_{t-1})$，并分析为何当 $p_{t,i}$ 极小时引入 $\gamma$-均匀探索混合 $p'_{t,i}=(1-\gamma)p_{t,i}+\gamma/K$ 能压制方差却引入 $O(\gamma)$ 偏差。
 4. **14.4** **[进阶]**  对章首的维修 MDP（运行获利 $3$ 后终止，检修获利 $1$ 并留在本状态，折扣因子 $\gamma=0.9$），考虑参数化平稳策略：以概率 $p(\theta) = (1+e^{-\theta})^{-1}$ 选择检修、$1-p(\theta)$ 选择运行至停机。先直接求闭式值函数 $v(\theta)$ 及其导数 $\frac{\mathrm{d} v}{\mathrm{d}\theta}$，再在 $\theta=0$（即 $p=\frac{1}{2}$）处用定理 14.13 的式 (14.11) 逐项核对，验证两者精确相等。
-5. **14.5** **[挑战]**  设固定平稳策略 $\pi$ 诱导的有限 Markov 链不可约且具有严格正平稳分布 $d^\pi$（即 $(d^\pi)^T P^\pi = (d^\pi)^T$，$d^\pi(s)>0$）。令 $D_\pi := \operatorname{diag}(d^\pi)$，定义加权内积 $\langle u,v\rangle_{D_\pi} := u^T D_\pi v$ 与范数 $\|u\|_{D_\pi} := \sqrt{u^T D_\pi u}$。证明：（a）策略评价算子 $T^\pi$ 在 $\|\cdot\|_{D_\pi}$ 下为 $\gamma$-压缩；（b）若 $\Pi_{D_\pi}$ 是到线性子空间 $\mathcal{V}=\operatorname{range}(\Phi)$ 的 $D_\pi$-正交投影，则投影 Bellman 算子 $\Pi_{D_\pi} T^\pi$ 仍为 $\gamma$-压缩；（c）构造一个 $2$ 状态反例说明若将平稳权重 $d^\pi$ 换为非平稳离策略权重 $w$，则 $T^\pi$ 在 $\|\cdot\|_W$ 下可能扩张（从而解释 Baird 反例的深层根源）。
+5. **14.5** **[挑战]**  设固定平稳策略 $\pi$ 诱导的有限 Markov 链不可约且具有严格正平稳分布 $d^\pi$（即 $(d^\pi)^T P^\pi = (d^\pi)^T$，$d^\pi(s)>0$）。令 $D_\pi \coloneqq \operatorname{diag}(d^\pi)$，定义加权内积 $\langle u,v\rangle_{D_\pi} \coloneqq u^T D_\pi v$ 与范数 $\|u\|_{D_\pi} \coloneqq \sqrt{u^T D_\pi u}$。证明：（a）策略评价算子 $T^\pi$ 在 $\|\cdot\|_{D_\pi}$ 下为 $\gamma$-压缩；（b）若 $\Pi_{D_\pi}$ 是到线性子空间 $\mathcal{V}=\operatorname{range}(\Phi)$ 的 $D_\pi$-正交投影，则投影 Bellman 算子 $\Pi_{D_\pi} T^\pi$ 仍为 $\gamma$-压缩；（c）构造一个 $2$ 状态反例说明若将平稳权重 $d^\pi$ 换为非平稳离策略权重 $w$，则 $T^\pi$ 在 $\|\cdot\|_W$ 下可能扩张（从而解释 Baird 反例的深层根源）。
 6. **14.6** **[编程]**  编写自包含 Python 程序完成两项定量对比：（a）在例 14.4 的连续倒立摆 LQR 中，将控制权重 $R$ 由 $1$ 增至 $4$，用 `scipy.linalg.solve_continuous_are` 核验 Riccati 残差、闭环特征值以及角度增益变为 $1+\frac{\sqrt{5}}{2}$ 的解析结论；（b）在例 14.14 的 Baird 反例上对比离策略半梯度 TD（发散）与残差梯度法（直接最小化均方 Bellman 误差 $\frac{1}{2}\|\Phi w - \gamma P^\pi\Phi w\|_{D_b}^2$）的权重范数演化，输出第 $0, 100, 400$ 步的 $\|w_k\|_2$ 与残差。

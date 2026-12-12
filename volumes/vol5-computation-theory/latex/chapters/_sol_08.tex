@@ -40,12 +40,12 @@
 \begin{solution}[\ref{ex:ch8-3}]
 首先验证遗传性：$\emptyset$ 显然满足 $|\emptyset\cap D_t|=0\le t$，且若 $I\subseteq J\in\mathcal{I}$，则 $|I\cap D_t|\le |J\cap D_t|\le t$，故 $I\in\mathcal{I}$。
 
-下证增广公理：任取 $I,J\in\mathcal{I}$ 满足 $|I|<|J|$。令 $r$ 为使不等式取紧（即 $|I\cap D_r|=r$）的最大正整数时刻；若对一切 $t\ge 1$ 皆有 $|I\cap D_t|<t$，则约定 $r:=0$ 与 $D_0:=\emptyset$。由于 $J\in\mathcal{I}$，总有 $|J\cap D_r|\le r = |I\cap D_r|$。结合 $|I|<|J|$，在 $D_r$ 之外必有
+下证增广公理：任取 $I,J\in\mathcal{I}$ 满足 $|I|<|J|$。令 $r$ 为使不等式取紧（即 $|I\cap D_r|=r$）的最大正整数时刻；若对一切 $t\ge 1$ 皆有 $|I\cap D_t|<t$，则约定 $r\coloneqq0$ 与 $D_0\coloneqq\emptyset$。由于 $J\in\mathcal{I}$，总有 $|J\cap D_r|\le r = |I\cap D_r|$。结合 $|I|<|J|$，在 $D_r$ 之外必有
 \[
   |J\setminus D_r| = |J| - |J\cap D_r|
   > |I| - |I\cap D_r| = |I\setminus D_r|.
 \]
-因此存在某个任务 $e\in (J\setminus I)\setminus D_r$（即 $d_e > r$）。考察 $I':=I\cup\{e\}$ 对全部约束 $t\ge 1$ 的满足情况：
+因此存在某个任务 $e\in (J\setminus I)\setminus D_r$（即 $d_e > r$）。考察 $I'\coloneqq I\cup\{e\}$ 对全部约束 $t\ge 1$ 的满足情况：
 \begin{itemize}
   \item 对 $1\le t\le r$：因 $d_e > r\ge t$，故 $e\notin D_t$，从而 $|I'\cap D_t|=|I\cap D_t|\le t$；
   \item 对 $t > r$：由 $r$ 的极大性必有 $|I\cap D_t|\le t-1$，加入单个元素 $e$ 后仍有 $|I'\cap D_t|\le |I\cap D_t|+1\le t$。
@@ -76,7 +76,7 @@
 \begin{solution}[\ref{ex:ch8-5}]
 (1) 任何确定性在线策略唯一等价于选择一个购买日 $t\in\N_+\cup\{\infty\}$（前 $t-1$ 天租，若持续至第 $t$ 天则买入；$t=\infty$ 表示永不买）。若 $t=\infty$，当实际天数 $T\to\infty$ 时比值 $T/B\to\infty$。对有限 $t\ge 1$，取对手序列 $T=t$，此时算法总费用为 $t-1+B$，离线最优为 $\min(t,B)$，比值为
 \[
-  \rho(t) := \frac{t-1+B}{\min(t,B)}
+  \rho(t) \coloneqq \frac{t-1+B}{\min(t,B)}
   = \begin{cases}
       1 + \frac{B-1}{t}, & 1\le t\le B, \\
       1 + \frac{t-1}{B}, & t > B.
@@ -84,7 +84,7 @@
 \]
 显然 $\rho(t)$ 在 $t\le B$ 上严格递减、在 $t\ge B$ 上严格递增，故在 $t=B$ 处取得唯一最小值 $2-1/B$。反过来，当 $t=B$ 时检验一切 $T\ge 1$：若 $T<B$，算法仅付租金 $T=\mathrm{OPT}(T)$（比值 $1$）；若 $T\ge B$，算法付 $2B-1$ 而 $\mathrm{OPT}(T)=B$（比值 $2-1/B$）。故 $t=B$ 达到精确最优竞争比 $2-1/B$。
 
-(2) 记 $q:=1-\frac{1}{B}$。由归一化条件 $1=\sum_{j=1}^B c\,q^{B-j} = c\,\frac{1-q^B}{1-q} = c\,B(1-q^B)$，得 $c=\frac{1}{B(1-q^B)}$。对任意实际天数 $T\in\{1,\dots,B\}$，算法期望代价为
+(2) 记 $q\coloneqq1-\frac{1}{B}$。由归一化条件 $1=\sum_{j=1}^B c\,q^{B-j} = c\,\frac{1-q^B}{1-q} = c\,B(1-q^B)$，得 $c=\frac{1}{B(1-q^B)}$。对任意实际天数 $T\in\{1,\dots,B\}$，算法期望代价为
 \begin{align*}
   \E\bigl[\mathrm{ALG}(T)\bigr]
   &= \sum_{j=1}^T (j-1+B)p_j + \sum_{j=T+1}^B T\,p_j.
@@ -190,5 +190,5 @@ k=4 bst: OPT=141 LRU=1.82 FIFO=1.84 MRK=1.86
 k=8 cyc: OPT=57 LRU=7.02 FIFO=7.02 MRK=2.47
 k=8 bst: OPT=97 LRU=1.88 FIFO=2.30 MRK=2.09
 \end{verbatim}
-在 $k+1$ 页循环对抗序列上，\texttt{LRU} 与 \texttt{FIFO} 的缺页比分别高达 $3.88$（$k=4$）与 $7.02$（$k=8$，因初载项略低于渐近极限 $4$ 与 $8$），而随机 \texttt{Marking} 凭借阶段内随机淘汰将比值骤降至 $2.05$ 与 $2.47$，印证了 $O(\ln k)$ 对数级改善；在局部突发序列上，三类策略的经验竞争比均位于 $1.82$–$2.30$ 之间，且所有实例均严格满足确定性竞争上界 $\mathrm{ALG}\le k\,\mathrm{OPT}+k$。
+在 $k+1$ 页循环对抗序列上，\texttt{LRU} 与 \texttt{FIFO} 的缺页比分别高达 $3.88$（$k=4$）与 $7.02$（$k=8$，因初载项略低于渐近极限 $4$ 与 $8$），而随机 \texttt{Marking} 借助阶段内随机淘汰将比值降至 $2.05$ 与 $2.47$，印证了 $O(\ln k)$ 对数级改善；在局部突发序列上，三类策略的经验竞争比均位于 $1.82$–$2.30$ 之间，且所有实例均严格满足确定性竞争上界 $\mathrm{ALG}\le k\,\mathrm{OPT}+k$。
 \end{solution}

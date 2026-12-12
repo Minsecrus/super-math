@@ -1,7 +1,7 @@
 # 第 1 章 浮点算术、后向稳定性与自动微分
 
 > [!TIP] 有限精度下的误差传播与可微编程的起点
-> 在双精度浮点环境中计算 $f(x)=\sqrt{1+x}-1$，当取 $x=10^{-16}$ 时，第一步加法 $\operatorname{fl}(1+x)$ 因舍入直接落回 $1$，最终输出 $0$——相对误差达到 $100\%$。若改写为代数等价的 $x/(\sqrt{1+x}+1)$，则可保留几乎全部 $16$ 位十进制有效数字。该函数的条件数在 $x\to 0^+$ 时趋于 $1$，意味着问题本身极其良态，灾难性误差完全源于运算顺序。
+> 在双精度浮点环境中计算 $f(x)=\sqrt{1+x}-1$，当取 $x=10^{-16}$ 时，第一步加法 $\operatorname{fl}(1+x)$ 因舍入直接落回 $1$，最终输出 $0$——相对误差达到 $100\%$。若改写为代数等价的 $x/(\sqrt{1+x}+1)$，则可保留几乎全部 $16$ 位十进制有效数字。该函数的条件数在 $x\to 0^+$ 时趋于 $1$，意味着问题本身良态，严重误差完全源于运算顺序。
 >
 > 进入现代科学计算与机器学习，我们不仅要控制代数求值的舍入误差，还须对由数百万条基本运算、甚至嵌套隐式方程求解器构成的复杂程序求精确梯度。本章建立计算数学的两块基石：
 >
@@ -20,7 +20,7 @@
 >   \qquad s\in\{0,1\},\ d_j\in\{0,1\},\ e_{\min}\le e\le e_{\max}.
 > $$
 >
-> 对双精度（`binary64`），$p=53$，指数范围 $[-1022, 1023]$；对单精度（`binary32`），$p=24$。定义**单位舍入**（unit roundoff）为 $u := 2^{-p}$（双精度下 $u = 2^{-53}\approx 1.11\times 10^{-16}$；数值 $1$ 上方的相邻间距称为机器精度 $\varepsilon_{\mathrm{mach}} = 2u = 2^{1-p}$）。
+> 对双精度（`binary64`），$p=53$，指数范围 $[-1022, 1023]$；对单精度（`binary32`），$p=24$。定义**单位舍入**（unit roundoff）为 $u \coloneqq 2^{-p}$（双精度下 $u = 2^{-53}\approx 1.11\times 10^{-16}$；数值 $1$ 上方的相邻间距称为机器精度 $\varepsilon_{\mathrm{mach}} = 2u = 2^{1-p}$）。
 >
 > 采用**向最近值舍入、平局取偶**规则且无上溢或下溢至次正规数时，记 $\operatorname{fl}(\cdot)$ 为浮点求值算子，满足**标准浮点算术模型**：
 >
@@ -40,7 +40,7 @@
 > 1. 问题 $f$ 在 $x$ 处的**局部相对条件数**定义为
 >
 > $$
-> \kappa(f,x) := \lim_{\varepsilon\to 0^+}
+> \kappa(f,x) \coloneqq \lim_{\varepsilon\to 0^+}
 >     \sup_{0<\|\Delta x\|\le\varepsilon\|x\|}
 >     \frac{\|f(x+\Delta x)-f(x)\|/\|f(x)\|}{\|\Delta x\|/\|x\|}
 >     = \frac{\|Df(x)\|\,\|x\|}{\|f(x)\|}.
@@ -48,7 +48,7 @@
 > 2. 数值输出 $\widehat{y}$ 的**相对前向误差**定义为 $\frac{\|\widehat{y}-f(x)\|}{\|f(x)\|}$；其**相对后向误差**定义为使 $\widehat{y}=f(x+\Delta x)$ 成立的最小相对输入扰动：
 >
 > $$
-> \eta(\widehat{y}) := \inf\left\{\frac{\|\Delta x\|}{\|x\|} : \widehat{y} = f(x+\Delta x)\right\}.
+> \eta(\widehat{y}) \coloneqq \inf\left\{\frac{\|\Delta x\|}{\|x\|} : \widehat{y} = f(x+\Delta x)\right\}.
 > $$
 > 3. 若对所有合法输入均有 $\eta(\widehat{f}(x))=O(u)$（常数仅与问题规模呈温和多项式依赖），称算法 $\widehat{f}$ 是**后向稳定**（backward stable）的。
 
@@ -59,7 +59,7 @@ $$
   \le \kappa(f,x)\,\eta + o(\eta). \tag{1.2}
 $$
 
-公式 (1.2) 划清了责任边界：算法设计师追求将后向误差压至 $O(u)$；若问题本身病态（$\kappa(f,x)\gg 1$），即便最完美的后向稳定算法仍会产生大前向误差。
+公式 (1.2) 划清了责任边界：算法设计师追求将后向误差压至 $O(u)$；若问题本身病态（$\kappa(f,x)\gg 1$），即便后向稳定的算法仍会产生较大的前向误差。
 
 为在多步浮点运算中简洁追踪乘积形如 $\prod_{j=1}^k(1+\delta_j)^{\pm 1}$ 的累计舍入，引入如下标准工具引理。
 
@@ -69,7 +69,7 @@ $$
 > $$
 > \prod_{j=1}^{k} (1 + \delta_j)^{\rho_j} = 1 + \theta_k,
 >   \qquad
->   |\theta_k| \le \gamma_k := \frac{ku}{1 - ku}.
+>   |\theta_k| \le \gamma_k \coloneqq \frac{ku}{1 - ku}.
 > $$
 
 **证明.** 对 $k$ 作数学归纳。当 $k=1$ 时：若 $\rho_1=+1$，则 $|\theta_1|=|\delta_1|\le u \le \frac{u}{1-u}=\gamma_1$；若 $\rho_1=-1$，则
@@ -118,7 +118,7 @@ $$ $\blacksquare$
 > \frac{|\widehat{s}_n - s_n|}{|s_n|}
 >     \le \gamma_{n-1}\cdot\frac{\sum_{i=1}^n |x_i|}{\bigl|\sum_{i=1}^n x_i\bigr|}. \tag{1.3}
 > $$
-> 2. **平衡二叉配对求和**将上述因子 $\gamma_{n-1}$ 锐降至 $\gamma_{\lceil\log_2 n\rceil}$。
+> 2. **平衡二叉配对求和**将上述因子 $\gamma_{n-1}$ 降至 $\gamma_{\lceil\log_2 n\rceil}$。
 > 3. **向量内积** $\widehat{z} = \operatorname{fl}(x^T y)$（$x,y\in{\mathbb{R}}^n$，$nu<1$）满足 $|\widehat{z}-x^T y|\le \gamma_n |x|^T |y|$。
 
 **证明.** (1) 按 $n$ 递推展开：$\widehat{s}_2 = (x_1+x_2)(1+\delta_2)$，$\widehat{s}_3 = (\widehat{s}_2+x_3)(1+\delta_3)$，归纳可得
@@ -135,13 +135,13 @@ $$
 
 (3) 每个乘积满足 $\operatorname{fl}(x_i y_i)=x_i y_i(1+\eta_i)$（$|\eta_i|\le u$），随后对 $n$ 个乘积作顺序求和，每个分量 $x_i y_i$ 至多经历 $1+(n-1)=n$ 次舍入，故 $\widehat{z}=\sum_{i=1}^n x_i y_i(1+\tilde\theta_i)$ 且 $|\tilde\theta_i|\le \gamma_n$，取绝对值即证。 $\blacksquare$
 
-式 (1.3) 精确揭示了**灾难性相消**的根源：因子 $\kappa_{\mathrm{sum}}(x) := \frac{\sum |x_i|}{|\sum x_i|}$ 恰是求和问题在 $\ell_\infty$ 相对扰动下的条件数！当正负大数相消使 $|\sum x_i|\ll \sum |x_i|$ 时，即便顺序求和与二叉求和都是后向稳定的，前向相对误差仍会被 $\kappa_{\mathrm{sum}}(x)$ 巨幅放大。
+式 (1.3) 精确揭示了**灾难性相消**的根源：因子 $\kappa_{\mathrm{sum}}(x) \coloneqq \frac{\sum |x_i|}{|\sum x_i|}$ 恰是求和问题在 $\ell_\infty$ 相对扰动下的条件数。当正负大数相消使 $|\sum x_i|\ll \sum |x_i|$ 时，即便顺序求和与二叉求和都是后向稳定的，前向相对误差仍会被 $\kappa_{\mathrm{sum}}(x)$ 显著放大。
 
 #### 例 1.5（对数配分函数（Log-Sum-Exp）的上下溢防护与二阶几何）
 
-在统计推断与深度学习中，频繁需由对数权重 $x\in{\mathbb{R}}^n$ 计算对数配分函数 $L(x):=\log\sum_{i=1}^n e^{x_i}$ 与归一化概率 $p_i(x):=e^{x_i}/\sum_j e^{x_j}$。若 $x=(1000, 999, 998)$，双精度下 $e^{1000}>\text{DBL\_MAX}\approx 1.8\times 10^{308}$ 立即上溢为 $+\infty$，导致 $\infty/\infty=\mathrm{NaN}$；若 $x=(-1000,-1001,-1002)$，分子分母全下溢为 $0$，导致 $0/0=\mathrm{NaN}$。
+在统计推断与深度学习中，频繁需由对数权重 $x\in{\mathbb{R}}^n$ 计算对数配分函数 $L(x)\coloneqq\log\sum_{i=1}^n e^{x_i}$ 与归一化概率 $p_i(x)\coloneqq e^{x_i}/\sum_j e^{x_j}$。若 $x=(1000, 999, 998)$，双精度下 $e^{1000}>\text{DBL\_MAX}\approx 1.8\times 10^{308}$ 立即上溢为 $+\infty$，导致 $\infty/\infty=\mathrm{NaN}$；若 $x=(-1000,-1001,-1002)$，分子分母全下溢为 $0$，导致 $0/0=\mathrm{NaN}$。
 
-提取最大值 $m:=\max_{1\le i\le n} x_i$ 并改写为平移恒等式
+提取最大值 $m\coloneqq\max_{1\le i\le n} x_i$ 并改写为平移恒等式
 
 $$
 L(x) = m + \log\sum_{i=1}^{n} e^{x_i - m},
@@ -149,7 +149,7 @@ L(x) = m + \log\sum_{i=1}^{n} e^{x_i - m},
   p_i(x) = \frac{e^{x_i-m}}{\sum_{j=1}^n e^{x_j-m}}.
 $$
 
-此时每项指数 $x_i-m\le 0$ 故 $e^{x_i-m}\in [0,1]$，且至少有一项恰为 $1$，从而分母被牢牢锁定在 $[1,n]$ 内，彻底消除上溢与全下溢。进一步求一阶与二阶方向导数：对任意 $v\in{\mathbb{R}}^n$，
+此时每项指数 $x_i-m\le 0$ 故 $e^{x_i-m}\in [0,1]$，且至少有一项恰为 $1$，从而分母严格落于 $[1,n]$ 内，避免了上溢与全下溢。进一步求一阶与二阶方向导数：对任意 $v\in{\mathbb{R}}^n$，
 
 $$
 DL(x)v = \sum_{i=1}^n p_i v_i = p^T v,
@@ -159,11 +159,11 @@ $$
 
 由此立刻看出：(i) $L$ 全局凸；(ii) 零空间 $\ker\nabla^2 L(x) = \operatorname{span}\{\mathbf{1}\}$ 恰对应平移不变性 $L(x+c\mathbf{1})=L(x)+c$；(iii) 当需要极小尾部事件的负对数概率 $-\log p_k$ 时（如 $x=(0,-1000)$），必须直接计算 $L(x)-x_k\approx 1000$，切忌先计算已下溢为 $0$ 的 $p_k$ 再取对数。
 
-> [!WARNING] 经典 Gram–Schmidt 的失正交灾难
+> [!WARNING] 经典 Gram–Schmidt 的正交性丧失
 > 考虑 $4\times 3$ Läuchli 型矩阵，列向量为 $a_j = e_1 + \varepsilon e_{j+1}$（$j=1,2,3$），取双精度 $\varepsilon = 10^{-8}$（满足 $\varepsilon > \sqrt{u}\approx 1.05\times 10^{-8}$ 的临界区，或 $\varepsilon = 10^{-8}$ 使 $\operatorname{fl}(1+\varepsilon^2)=1$）。三列高度近似共线，但线性无关。
 >
-> - **经典 Gram–Schmidt（CGS）**一次性减去新列对所有已得基的投影 $r_j = a_j - \sum_{i<j}(q_i^T a_j)q_i$：首步 $\operatorname{fl}(\|a_1\|_2)=\operatorname{fl}(\sqrt{1+\varepsilon^2})=1$，故 $q_1\approx a_1$；第二步 $a_2 - (q_1^T a_2)q_1 = \varepsilon(e_3-e_2)$，归一化得 $q_2\approx \frac{e_3-e_2}{\sqrt{2}}$；第三步计算 $q_2^T a_3$ 时，因 $a_3=e_1+\varepsilon e_4$ 与 $q_2$ 精确正交，$q_2^T a_3 = 0$，于是 $r_3 = a_3 - (q_1^T a_3)q_1 = \varepsilon(e_4-e_2)$，归一化得 $q_3\approx \frac{e_4-e_2}{\sqrt{2}}$！结果 $|q_2^T q_3|\approx \mathbf{0.5}$，正交性全线崩溃！
-> - **修正 Gram–Schmidt（MGS）**在减去 $q_1$ 分量后，改对*剩余向量* $r_3^{(1)}=a_3-(q_1^T a_3)q_1=\varepsilon(e_4-e_2)$ 再与 $q_2$ 作内积，立即检出非零重叠 $-\varepsilon/\sqrt{2}$ 并将其消去，从而将正交误差压回 $O(\kappa(A)u)\approx 10^{-8}$；而第 2 章的 Householder QR 更可无条件保证 $\|Q^TQ-I\|=O(u)\approx 10^{-16}$。
+> - **经典 Gram–Schmidt**（CGS）一次性减去新列对所有已得基的投影 $r_j = a_j - \sum_{i<j}(q_i^T a_j)q_i$：首步 $\operatorname{fl}(\|a_1\|_2)=\operatorname{fl}(\sqrt{1+\varepsilon^2})=1$，故 $q_1\approx a_1$；第二步 $a_2 - (q_1^T a_2)q_1 = \varepsilon(e_3-e_2)$，归一化得 $q_2\approx \frac{e_3-e_2}{\sqrt{2}}$；第三步计算 $q_2^T a_3$ 时，因 $a_3=e_1+\varepsilon e_4$ 与 $q_2$ 精确正交，$q_2^T a_3 = 0$，于是 $r_3 = a_3 - (q_1^T a_3)q_1 = \varepsilon(e_4-e_2)$，归一化得 $q_3\approx \frac{e_4-e_2}{\sqrt{2}}$。结果 $|q_2^T q_3|\approx \mathbf{0.5}$，正交性严重丧失。
+> - **修正 Gram–Schmidt**（MGS）在减去 $q_1$ 分量后，改对*剩余向量* $r_3^{(1)}=a_3-(q_1^T a_3)q_1=\varepsilon(e_4-e_2)$ 再与 $q_2$ 作内积，立即检出非零重叠 $-\varepsilon/\sqrt{2}$ 并将其消去，从而将正交误差压回 $O(\kappa(A)u)\approx 10^{-8}$；而第 2 章的 Householder QR 更可无条件保证 $\|Q^TQ-I\|=O(u)\approx 10^{-16}$。
 
 ## 1.2 计算图上的前向模式（JVP）与反向模式（VJP）自动微分
 
@@ -172,22 +172,22 @@ $$
 > [!NOTE] 定义 1.6（计算图、对偶数环与前向/反向模式 AD）
 > 设可微映射 $f:{\mathbb{R}}^n\to{\mathbb{R}}^m$ 由一个有向无环图（DAG）程序表达：输入节点为 $v_{1-n},\dots,v_0$（对应 $x_1,\dots,x_n$），中间及输出节点依次按拓扑序计算 $v_k = \varphi_k\bigl((v_j)_{j\in\mathrm{Pa}(k)}\bigr)$（$k=1,\dots,L$），其中每个 $\varphi_k$ 为已知偏导的基本原语（加、乘、初等函数或矩阵算子），最后 $m$ 个节点输出 $y = f(x)$。
 >
-> 1. **对偶数环与前向模式（JVP）**：构造交换代数 ${\mathbb{R}}[\varepsilon]/(\varepsilon^2)$（即满足 $\varepsilon^2=0$ 的形式元 $\varepsilon$，运算 $(a+b\varepsilon)(c+d\varepsilon)=ac+(ad+bc)\varepsilon$）。沿给定切方向 $\dot{x}=v\in{\mathbb{R}}^n$ 初始化 $\dot{v}_{i-n}=v_i$，按前向拓扑序同步递推切量
+> 1. **对偶数环与前向模式**（JVP）：构造交换代数 ${\mathbb{R}}[\varepsilon]/(\varepsilon^2)$（即满足 $\varepsilon^2=0$ 的形式元 $\varepsilon$，运算 $(a+b\varepsilon)(c+d\varepsilon)=ac+(ad+bc)\varepsilon$）。沿给定切方向 $\dot{x}=v\in{\mathbb{R}}^n$ 初始化 $\dot{v}_{i-n}=v_i$，按前向拓扑序同步递推切量
 >
 > $$
 > \dot{v}_k = \sum_{j\in\mathrm{Pa}(k)} \frac{\partial \varphi_k}{\partial v_j}\,\dot{v}_j,
 >     \qquad k=1,\dots,L.
 > $$
 >
->   终点输出的切量即**雅可比向量积**（JVP）$J_f(x)v$。
-> 2. **伴随量与反向模式（VJP）**：给定输出余向量 $\bar{y}=w\in{\mathbb{R}}^m$，记目标标量 $\psi(x):=w^T f(x)$。在完成前向求值并记录中间值（称为**磁带**，tape）后，初始化输出伴随量 $\bar{v}_{L-m+r}=w_r$（其余节点初始化为 $0$），按*逆拓扑序* $k=L,\dots,1$ 累加伴随量（称为**伴随回扫**）：
+>   终点输出的切量即**Jacobian 向量积**（JVP）$J_f(x)v$。
+> 2. **伴随量与反向模式**（VJP）：给定输出余向量 $\bar{y}=w\in{\mathbb{R}}^m$，记目标标量 $\psi(x)\coloneqq w^T f(x)$。在完成前向求值并记录中间值（称为**磁带**，tape）后，初始化输出伴随量 $\bar{v}_{L-m+r}=w_r$（其余节点初始化为 $0$），按*逆拓扑序* $k=L,\dots,1$ 累加伴随量（称为**伴随回扫**）：
 >
 > $$
 > \bar{v}_j \;\mathrel{+}=\; \bar{v}_k\,\frac{\partial \varphi_k}{\partial v_j},
 >     \qquad \forall j\in\mathrm{Pa}(k), \tag{1.4}
 > $$
 >
->   等价地 $\bar{v}_j = \sum_{k\in\mathrm{Ch}(j)} \bar{v}_k \frac{\partial \varphi_k}{\partial v_j}$。回扫结束时，输入节点的伴随向量 $(\bar{v}_{1-n},\dots,\bar{v}_0)^T$ 恰为**向量雅可比积**（VJP）$J_f(x)^T w$。
+>   等价地 $\bar{v}_j = \sum_{k\in\mathrm{Ch}(j)} \bar{v}_k \frac{\partial \varphi_k}{\partial v_j}$。回扫结束时，输入节点的伴随向量 $(\bar{v}_{1-n},\dots,\bar{v}_0)^T$ 恰为**向量 Jacobian 积**（VJP）$J_f(x)^T w$。
 
 从微分几何观点（卷四·第 1 章）看，前向模式实现的是切映射推前 $\mathrm{d} f_x:T_x{\mathbb{R}}^n\to T_{f(x)}{\mathbb{R}}^m$，反向模式实现的则是余切映射拉回 $\mathrm{d} f_x^*: T_{f(x)}^*{\mathbb{R}}^m\to T_x^*{\mathbb{R}}^n$，二者通过自然配对构成线性伴随对偶：
 
@@ -211,7 +211,7 @@ flowchart LR
 > \bigl\langle w,\, \mathrm{JVP}_f(x; v)\bigr\rangle
 >     = \bigl\langle \mathrm{VJP}_f(x; w),\, v\bigr\rangle.
 > $$
-> 3. 若 $f:{\mathbb{R}}^n\to{\mathbb{R}}$ 为 $C^2$ 标量函数，令 $g(x):=\mathrm{VJP}_f(x; 1)=\nabla f(x)$，再对梯度程序 $g$ 沿方向 $v$ 运行一次前向模式（**前向套反向**，Forward-over-Reverse），即以与单次梯度同阶的代价得到精确 **Hessian 向量积** $\nabla^2 f(x)\,v$，无须显式构造 $n\times n$ Hessian 矩阵。
+> 3. 若 $f:{\mathbb{R}}^n\to{\mathbb{R}}$ 为 $C^2$ 标量函数，令 $g(x)\coloneqq\mathrm{VJP}_f(x; 1)=\nabla f(x)$，再对梯度程序 $g$ 沿方向 $v$ 运行一次前向模式（**前向套反向**，Forward-over-Reverse），即以与单次梯度同阶的代价得到精确 **Hessian 向量积** $\nabla^2 f(x)\,v$，无须显式构造 $n\times n$ Hessian 矩阵。
 
 **证明.** (1) 前向模式对拓扑序号 $k$ 归纳：假设所有 $j<k$ 均满足 $\dot{v}_j = D v_j(x)v$，则链式法则给出 $D v_k(x)v = \sum_{j\in\mathrm{Pa}(k)} \frac{\partial\varphi_k}{\partial v_j} D v_j(x)v = \dot{v}_k$。反向模式按逆拓扑序从 $L$ 向下归纳：假设对所有满足 $j<k$ 的节点 $k$ 已有 $\bar{v}_k = \frac{\partial\psi}{\partial v_k}$（即把 $v_k$ 视作自变量变动时对最终标量 $\psi$ 的总偏导）。因为 $v_j$ 对最终输出 $\psi$ 的一切影响都且仅通过其直接子节点集 $\mathrm{Ch}(j)$ 传导，多元链式法则给出
 
@@ -226,7 +226,7 @@ $$
 
 (2) 与 (3) 均由线性伴随恒等式 $\langle w, J_f v\rangle = \langle J_f^T w, v\rangle$ 及 $J_{\nabla f}(x) = \nabla^2 f(x)$ 直接得出。 $\blacksquare$
 
-反向模式之所以支撑起千万乃至万亿参数的现代优化与深度学习，是因为下面的惊人复杂度定理——求全部 $n$ 个偏导的总算术工作量与输入维数 $n$ 完全无关！
+反向模式适用于大规模参数优化与深度学习，其理论基础是下面的复杂度定理：求全部 $n$ 个偏导数的总算术工作量与输入维数 $n$ 无关。
 
 > [!IMPORTANT] 定理 1.8（廉价梯度原理（Baur–Strassen 定理））
 > 设 $f:{\mathbb{R}}^n\to{\mathbb{R}}$ 可由含 $S$ 个二元算术门（加、减、乘、除）的算术计算图求值。则存在计算值与完整梯度 $(f(x),\nabla f(x))\in{\mathbb{R}}^{n+1}$ 的算术计算图，其总运算次数不超过 $5S$（更一般地，对一般基本原语 DAG，若每类原语的局部偏导求值与乘加开销不超过原语自身的常数倍 $c_0$，则反向模式求 $\nabla f(x)$ 的总时间不超过前向求值的 $(1+c_0)$ 倍，与输入维数 $n$ 无关）。
@@ -256,10 +256,10 @@ $$
 
 ## 1.3 隐函数微分与不动点、优化层的伴随求导
 
-在物理仿真与可微优化中，状态变量 $z^*(\theta)\in{\mathbb{R}}^d$ 往往不是参数 $\theta\in{\mathbb{R}}^p$ 的显式复合，而是由非线性方程 $F(z^*,\theta)=0$、不动点方程 $z^*=T(z^*,\theta)$ 或最优性条件 $\nabla_z g(z^*,\theta)=0$ 隐式刻画。若直接把迭代求解器展开 $K$ 步再做反向 AD，不仅磁带内存随 $K$ 线性增长，还会受制于迭代截断与条件分支。借助卷二·第 3 章的隐函数定理，可彻底绕过展开历史。
+在物理仿真与可微优化中，状态变量 $z^*(\theta)\in{\mathbb{R}}^d$ 往往不是参数 $\theta\in{\mathbb{R}}^p$ 的显式复合，而是由非线性方程 $F(z^*,\theta)=0$、不动点方程 $z^*=T(z^*,\theta)$ 或最优性条件 $\nabla_z g(z^*,\theta)=0$ 隐式刻画。若直接把迭代求解器展开 $K$ 步再做反向 AD，不仅磁带内存随 $K$ 线性增长，还会受制于迭代截断与条件分支。借助卷二·第 3 章的隐函数定理，可直接基于收敛解求导而无需展开迭代历史。
 
 > [!IMPORTANT] 定理 1.9（隐式层伴随微分定理）
-> 设 $F:{\mathbb{R}}^d\times{\mathbb{R}}^p\to{\mathbb{R}}^d$ 与标量损失 $L:{\mathbb{R}}^d\times{\mathbb{R}}^p\to{\mathbb{R}}$ 在 $(z^*,\theta)$ 邻域内连续可微，满足 $F(z^*,\theta)=0$ 且偏 Jacobian 矩阵 $A := \partial_z F(z^*,\theta)\in{\mathbb{R}}^{d\times d}$ 可逆。令 $B := \partial_\theta F(z^*,\theta)\in{\mathbb{R}}^{d\times p}$，记总损失 $\ell(\theta) := L(z^*(\theta),\theta)$。则：
+> 设 $F:{\mathbb{R}}^d\times{\mathbb{R}}^p\to{\mathbb{R}}^d$ 与标量损失 $L:{\mathbb{R}}^d\times{\mathbb{R}}^p\to{\mathbb{R}}$ 在 $(z^*,\theta)$ 邻域内连续可微，满足 $F(z^*,\theta)=0$ 且偏 Jacobian 矩阵 $A \coloneqq \partial_z F(z^*,\theta)\in{\mathbb{R}}^{d\times d}$ 可逆。令 $B \coloneqq \partial_\theta F(z^*,\theta)\in{\mathbb{R}}^{d\times p}$，记总损失 $\ell(\theta) \coloneqq L(z^*(\theta),\theta)$。则：
 >
 > 1. 解映射 $\theta\mapsto z^*(\theta)$ 在 $\theta$ 邻域内唯一存在且 $C^1$，其 Jacobian 满足线性系统
 >
@@ -290,7 +290,7 @@ $$
   = \nabla_\theta L + B^T \lambda,
 $$
 
-其中 $\lambda := -A^{-T}\nabla_z L$ 恰为 (1.5) 的唯一解。注意整个过程仅须知道收敛后的最终解 $z^*$，无需保存求解器的任何中间迭代轨迹，且当 $d$ 很大时，方程 (1.5) 只需用反向 AD 提供矩阵-向量乘 $v\mapsto A^T v$，交由第 3 章的 Krylov 迭代求解器（如 GMRES/CG）即可。
+其中 $\lambda \coloneqq -A^{-T}\nabla_z L$ 恰为 (1.5) 的唯一解。注意整个过程仅须知道收敛后的最终解 $z^*$，无需保存求解器的任何中间迭代轨迹，且当 $d$ 很大时，方程 (1.5) 只需用反向 AD 提供矩阵-向量乘 $v\mapsto A^T v$，交由第 3 章的 Krylov 迭代求解器（如 GMRES/CG）即可。
 
 (3) 当 $F(z,\theta)=z-T(z,\theta)$ 时，$A = I-\partial_z T$、$B=-\partial_\theta T$。由 $\|\partial_z T\|\le q<1$，Neumann 级数 $\sum_{k=0}^\infty (\partial_z T)^k$ 绝对收敛且为 $A^{-1}$（同时满足 $\|A^{-1}\|\le \frac{1}{1-q}$）。令 $\mu=-\lambda$ 代入 (1.5) 与 (1.6) 即得结论。 $\blacksquare$
 
@@ -299,7 +299,7 @@ $$
 那么，将不动点迭代 $z_{k+1}=T(z_k,\theta)$ 展开 $k$ 步直接做反向 AD（称为**展开求导**，unrolling），其导数与真实隐式导数 $\partial_\theta z^*$ 之间有多大偏差？下面的命题给出精确的收敛率刻画。
 
 > [!IMPORTANT] 命题 1.10（展开求导与隐式导数的定量收敛比较）
-> 设不动点算子 $T:{\mathbb{R}}^d\times{\mathbb{R}}^p\to{\mathbb{R}}^d$ 在闭球内 $C^2$ 且对所有 $(z,\theta)$ 一致满足收缩条件 $\|\partial_z T(z,\theta)\|\le q < 1$，并设 $\partial_z T, \partial_\theta T$ 均关于 $z$ 满足 Lipschitz 连续。记 $z_{k+1}(\theta)=T(z_k(\theta),\theta)$（初值 $z_0$ 与 $\theta$ 无关），$J_k := \partial_\theta z_k(\theta)$，$J_* := \partial_\theta z^*(\theta)$。则：
+> 设不动点算子 $T:{\mathbb{R}}^d\times{\mathbb{R}}^p\to{\mathbb{R}}^d$ 在闭球内 $C^2$ 且对所有 $(z,\theta)$ 一致满足收缩条件 $\|\partial_z T(z,\theta)\|\le q < 1$，并设 $\partial_z T, \partial_\theta T$ 均关于 $z$ 满足 Lipschitz 连续。记 $z_{k+1}(\theta)=T(z_k(\theta),\theta)$（初值 $z_0$ 与 $\theta$ 无关），$J_k \coloneqq \partial_\theta z_k(\theta)$，$J_* \coloneqq \partial_\theta z^*(\theta)$。则：
 >
 > 1. 在线性特例 $T(z,\theta)=Mz + C\theta$（$\|M\|\le q<1$，$z_0=0$）下，精确成立
 >
@@ -312,18 +312,18 @@ $$
 
 **证明.** (1) 逐步微分 $z_{k+1}=Mz_k+C\theta$ 得 $J_{k+1}=MJ_k+C$（$J_0=0$），直接展开即 $J_k = \sum_{j=0}^{k-1} M^j C$。而精确隐式导数为 $J_*=(I-M)^{-1}C = \sum_{j=0}^\infty M^j C$，两式相减即得 $J_k - J_* = -\sum_{j=k}^\infty M^j C = -M^k(I-M)^{-1}C$，取范数立得误差界。
 
-(2) 对迭代式微分得 $J_{k+1} = A_k J_k + B_k$，其中 $A_k:=\partial_z T(z_k,\theta), B_k:=\partial_\theta T(z_k,\theta)$；而 $J_* = A_* J_* + B_*$。相减并插入交叉项得
+(2) 对迭代式微分得 $J_{k+1} = A_k J_k + B_k$，其中 $A_k\coloneqq\partial_z T(z_k,\theta), B_k\coloneqq\partial_\theta T(z_k,\theta)$；而 $J_* = A_* J_* + B_*$。相减并插入交叉项得
 
 $$
 J_{k+1} - J_* = A_k(J_k - J_*) + (A_k - A_*)J_* + (B_k - B_*).
 $$
 
-由 Banach 压缩定理（卷二·第 3 章），$\|z_k - z^*\|\le q^k \|z_0 - z^*\|$；结合 $A_k, B_k$ 关于 $z$ 的 Lipschitz 连续性，存在常数 $M_1>0$ 使 $\|(A_k-A_*)J_* + (B_k-B_*)\| \le M_1 q^k$。令 $e_k := \|J_k - J_*\|$，则 $e_{k+1} \le q e_k + M_1 q^k$。两边同除以 $q^{k+1}$ 得 $\frac{e_{k+1}}{q^{k+1}} \le \frac{e_k}{q^k} + \frac{M_1}{q}$，累加 $k$ 步即得 $e_k \le \bigl(e_0 + \frac{M_1}{q} k\bigr)q^k = O(k q^{k-1})$。 $\blacksquare$
+由 Banach 压缩定理（卷二·第 3 章），$\|z_k - z^*\|\le q^k \|z_0 - z^*\|$；结合 $A_k, B_k$ 关于 $z$ 的 Lipschitz 连续性，存在常数 $M_1>0$ 使 $\|(A_k-A_*)J_* + (B_k-B_*)\| \le M_1 q^k$。令 $e_k \coloneqq \|J_k - J_*\|$，则 $e_{k+1} \le q e_k + M_1 q^k$。两边同除以 $q^{k+1}$ 得 $\frac{e_{k+1}}{q^{k+1}} \le \frac{e_k}{q^k} + \frac{M_1}{q}$，累加 $k$ 步即得 $e_k \le \bigl(e_0 + \frac{M_1}{q} k\bigr)q^k = O(k q^{k-1})$。 $\blacksquare$
 
-> [!WARNING] 按状态残差早停导致的“一步梯度骗局”
-> 自动微分只忠实求取*实际执行代码路径*的导数，而非数学极限的导数。考虑一维收缩映射 $z_{k+1} = 0.99 z_k + \theta$，在 $\theta=0$、初值 $z_0=0$ 处启动带容差停机的迭代求解器：第 $1$ 步后 $z_1=0$，状态残差 $|z_1-z_0|=0$ 立即触发早停！然而对该单步执行路径做反向 AD 返回 $\frac{\mathrm{d} z_1}{\mathrm{d}\theta}=1$，而真实不动点 $z^*(\theta)=\frac{\theta}{1-0.99}=100\theta$ 的导数为 $100$，相对梯度误差高达 $\mathbf{99\%}$！由此可见，隐式层的梯度精度不仅依赖状态残差 $\|z_k-T(z_k,\theta)\|$，还须独立监控伴随方程 (1.5) 的线性残差 $\|A^T\lambda + \nabla_z L\|$。
+> [!WARNING] 按状态残差早停导致的单步梯度失真
+> 自动微分只求取*实际执行代码路径*的导数，而非数学极限的导数。考虑一维收缩映射 $z_{k+1} = 0.99 z_k + \theta$，在 $\theta=0$、初值 $z_0=0$ 处启动带容差停机的迭代求解器：第 $1$ 步后 $z_1=0$，状态残差 $|z_1-z_0|=0$ 随即触发早停。然而对该单步执行路径做反向 AD 返回 $\frac{\mathrm{d} z_1}{\mathrm{d}\theta}=1$，而真实不动点 $z^*(\theta)=\frac{\theta}{1-0.99}=100\theta$ 的导数为 $100$，相对梯度误差达 $\mathbf{99\%}$。由此可见，隐式层的梯度精度不仅依赖状态残差 $\|z_k-T(z_k,\theta)\|$，还须独立监控伴随方程 (1.5) 的线性残差 $\|A^T\lambda + \nabla_z L\|$。
 
-## 1.4 数值镜像：失正交翻车、自包含反向 AD 引擎与隐式层求导
+## 1.4 数值镜像：失正交对比、自包含反向 AD 引擎与隐式层求导
 
 本节用纯 Python（NumPy / SciPy，零外部重依赖）构造三合一数值验证实验，完整复现本章全部核心现象（工业界大规模生产中，类似自动微分与隐式求导机制由 `JAX`、`PyTorch` 等框架底层自动调度）：
 
@@ -502,7 +502,7 @@ Unroll K= 5: rel_grad_err=3.628e-03
 Unroll K=15: rel_grad_err=3.138e-08
 ```
 
-实验结果从三个维度精确印证了本章理论：(1) Läuchli 矩阵上 CGS 正交误差直接塌陷至 $0.5$，MGS 将其压至 $O(\kappa u)\approx 7.07\times 10^{-9}$，而 Householder QR 达到机器精度 $2.22\times 10^{-16}$；(2) 自包含反向模式 `Var` 与前向对偶数 `Dual` 在极大对数权重 $(1000,999,998)$ 下以机器精度（梯度误差 $1.39\times 10^{-17}$、点积检验 $1.42\times 10^{-14}$）通过解析检验，而中心差分在 $h=10^{-5}\approx u^{1/3}$ 附近达到约 $1.98\times 10^{-11}$ 的极限精度后随 $h\to 10^{-10}$ 急剧恶化至 $9.15\times 10^{-9}$；(3) 不动点层展开 $K=1$ 步的相对梯度误差高达 $42.9\%$，随 $K$ 增大按 $q^K$ 指数衰减（$K=15$ 时降至 $3.14\times 10^{-8}$），而隐式伴随法仅解一次 $2\times 2$ 线性系统便直接取得机器精度梯度。
+实验结果从三个维度印证了本章理论：(1) Läuchli 矩阵上 CGS 正交误差升至 $0.5$，MGS 将其压至 $O(\kappa u)\approx 7.07\times 10^{-9}$，而 Householder QR 达到机器精度 $2.22\times 10^{-16}$；(2) 自包含反向模式 `Var` 与前向对偶数 `Dual` 在极大对数权重 $(1000,999,998)$ 下以机器精度（梯度误差 $1.39\times 10^{-17}$、点积检验 $1.42\times 10^{-14}$）通过解析检验，而中心差分在 $h=10^{-5}\approx u^{1/3}$ 附近达到约 $1.98\times 10^{-11}$ 的极限精度后随 $h\to 10^{-10}$ 恶化至 $9.15\times 10^{-9}$；(3) 不动点层展开 $K=1$ 步的相对梯度误差为 $42.9\%$，随 $K$ 增大按 $q^K$ 指数衰减（$K=15$ 时降至 $3.14\times 10^{-8}$），而隐式伴随法仅解一次 $2\times 2$ 线性系统便直接取得机器精度梯度。
 
 > [!NOTE] 多维视角与跨卷贯通：条件数、余切拉回与伴随思想的统一
 > 本章建立的“灵敏度—稳定性—伴随”三元组贯穿整个第六卷并与前五卷紧密相连：

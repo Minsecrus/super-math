@@ -64,7 +64,7 @@
 \[
   \dd(A\wedge A\wedge A) = (\dd A)\wedge A\wedge A - A\wedge(\dd A)\wedge A + A\wedge A\wedge\dd A.
 \]
-利用矩阵迹的循环对称性（对 1-形式跨过 3-形式需附因子 $(-1)^{1\cdot 3} = -1$！）：
+利用矩阵迹的循环对称性（对 1-形式跨过 3-形式需附因子 $(-1)^{1\cdot 3} = -1$）：
 \begin{align*}
   \tr\bigl(A\wedge(\dd A)\wedge A\bigr) &= -\tr\bigl((\dd A)\wedge A\wedge A\bigr), \\
   \tr\bigl(A\wedge A\wedge\dd A\bigr) &= \tr\bigl((\dd A)\wedge A\wedge A\bigr),
@@ -74,11 +74,11 @@
   \dd\left(\tr\bigl(A\wedge\dd A + \frac{2}{3}A\wedge A\wedge A\bigr)\right)
   = \tr\bigl(\dd A\wedge\dd A + 2(\dd A)\wedge A\wedge A\bigr).
 \]
-另一方面，$F_A\wedge F_A = (\dd A + A\wedge A)\wedge(\dd A + A\wedge A) = \dd A\wedge\dd A + \dd A\wedge A\wedge A + A\wedge A\wedge\dd A + A\wedge A\wedge A\wedge A$。再由循环对称性，$\tr(A\wedge A\wedge\dd A) = \tr(\dd A\wedge A\wedge A)$，且 $\tr(A^{\wedge 4}) = (-1)^{1\cdot 3}\tr(A^{\wedge 4}) = -\tr(A^{\wedge 4}) = 0$！于是 $\tr(F_A\wedge F_A) = \tr(\dd A\wedge\dd A + 2\dd A\wedge A\wedge A)$，乘以 $-\frac{1}{8\pi^2}$ 即证 $\dd\,\mathrm{CS}(A) = -\frac{1}{8\pi^2}\tr(F_A\wedge F_A) = -c_2(A)$。
+另一方面，$F_A\wedge F_A = (\dd A + A\wedge A)\wedge(\dd A + A\wedge A) = \dd A\wedge\dd A + \dd A\wedge A\wedge A + A\wedge A\wedge\dd A + A\wedge A\wedge A\wedge A$。再由循环对称性，$\tr(A\wedge A\wedge\dd A) = \tr(\dd A\wedge A\wedge A)$，且 $\tr(A^{\wedge 4}) = (-1)^{1\cdot 3}\tr(A^{\wedge 4}) = -\tr(A^{\wedge 4}) = 0$。于是 $\tr(F_A\wedge F_A) = \tr(\dd A\wedge\dd A + 2\dd A\wedge A\wedge A)$，乘以 $-\frac{1}{8\pi^2}$ 即证 $\dd\,\mathrm{CS}(A) = -\frac{1}{8\pi^2}\tr(F_A\wedge F_A) = -c_2(A)$。
 \end{solution}
 
 \begin{solution}[16.4]
-（a）任一复流形 $M$ 均典范可定向（$w_1(TM)=0$），且其 Stiefel--Whitney 类与 Chern 类满足基本关系：对任意复向量丛 $E$，其底层实丛 $E_{\R}$ 的偶 Stiefel--Whitney 类恰为 Chern 类的模 2 约化，$w_{2k}(E_{\R}) \equiv c_k(E) \pmod 2$（由分裂原理与复线丛情形 $w_2(L_{\R}) \equiv e(L_{\R}) = c_1(L)\pmod 2$ 即得）。对 $M = \CP^n$，由命题~\ref{prop:ch16-chern-cpn} 有 $c_1(T\CP^n) = (n+1)h \in H^2(\CP^n;\Z)$，模 2 约化得
+(a) 任一复流形 $M$ 均典范可定向（$w_1(TM)=0$），且其 Stiefel--Whitney 类与 Chern 类满足基本关系：对任意复向量丛 $E$，其底层实丛 $E_{\R}$ 的偶 Stiefel--Whitney 类恰为 Chern 类的模 2 约化，$w_{2k}(E_{\R}) \equiv c_k(E) \pmod 2$（由分裂原理与复线丛情形 $w_2(L_{\R}) \equiv e(L_{\R}) = c_1(L)\pmod 2$ 即得）。对 $M = \CP^n$，由命题~\ref{prop:ch16-chern-cpn} 有 $c_1(T\CP^n) = (n+1)h \in H^2(\CP^n;\Z)$，模 2 约化得
 \[
   w_2(T\CP^n) = (n+1)\bar h \in H^2(\CP^n;\Z/2),
 \]
@@ -91,7 +91,7 @@
 \]
 另一方面，$\Spinc$ 结构的充要条件是 $w_2(T\CP^n)$ 存在整系数提升 $c\in H^2(\CP^n;\Z)$；既然 $w_2(T\CP^n)$ 正是整类 $c_1(T\CP^n)=(n+1)h$ 的模 2 约化，故对一切 $n\ge 1$，$\CP^n$ 恒允许 $\Spinc$ 结构。
 
-（b）由例~\ref{ex:ch16-rpn-sw}，在 $(\Z/2)[\alpha]/(\alpha^{n+1})$ 中 $w(T\RP^n) = (1+\alpha)^{n+1}$：
+(b) 由例~\ref{ex:ch16-rpn-sw}，在 $(\Z/2)[\alpha]/(\alpha^{n+1})$ 中 $w(T\RP^n) = (1+\alpha)^{n+1}$：
 \begin{itemize}
   \item $n=2$：$w(T\RP^2) = (1+\alpha)^3 = 1 + \alpha + \alpha^2$。$w_1 = \alpha \neq 0$，不可定向，故亦非 $\Spin$。
   \item $n=3$：$w(T\RP^3) = (1+\alpha)^4 = 1$（因 $\alpha^4=0$）。$w_1 = 0$ 且 $w_2 = 0$，可定向且允许 $\Spin$ 结构（事实上 $\RP^3\cong\SO(3)$ 可平行化）。
@@ -101,7 +101,7 @@
 \end{solution}
 
 \begin{solution}[16.5]
-设非零旋量 $\psi\in\Gamma(M,\mathbb{S})$ 满足 $D\psi = \lambda\psi$（因 $D$ 自伴，故 $\lambda\in\R$）。取实常数 $a = \frac{\lambda}{n}$，定义修正联络 $\tilde\nabla_X\psi := \nabla^{\mathbb{S}}_X\psi + a\, X\cdot\psi$。在任意点的标准正交标架 $\{e_1,\dots,e_n\}$ 下逐点计算 $\|\tilde\nabla\psi\|^2$：
+设非零旋量 $\psi\in\Gamma(M,\mathbb{S})$ 满足 $D\psi = \lambda\psi$（因 $D$ 自伴，故 $\lambda\in\R$）。取实常数 $a = \frac{\lambda}{n}$，定义修正联络 $\tilde\nabla_X\psi \coloneqq \nabla^{\mathbb{S}}_X\psi + a\, X\cdot\psi$。在任意点的标准正交标架 $\{e_1,\dots,e_n\}$ 下逐点计算 $\|\tilde\nabla\psi\|^2$：
 \[
   \|\tilde\nabla\psi\|^2
   = \sum_{i=1}^n \bigl\|\nabla^{\mathbb{S}}_{e_i}\psi + a\,e_i\cdot\psi\bigr\|^2
@@ -137,7 +137,7 @@
 \end{solution}
 
 \begin{solution}[16.6]
-在四维复 Weyl 表示中，取分块矩阵 $\gamma_k = \begin{pmatrix} 0 & i\sigma_k \\ i\sigma_k & 0 \end{pmatrix}$（$k=1,2,3$）与 $\gamma_4 = \begin{pmatrix} 0 & I_2 \\ -I_2 & 0 \end{pmatrix}$，手征算子 $\Gamma = -\gamma_1\gamma_2\gamma_3\gamma_4 = \mathrm{diag}(1,1,-1,-1)$。在二维平坦环面 $T^2=(\R/2\pi\Z)^2$ 上，周期 $(0,0)$ 与反周期 $(\frac{1}{2},\frac{1}{2})$ 旋量场按傅里叶基 $e^{i(k_1 x + k_2 y)}$（$k_j = n_j + a_j$，$n_j\in\Z$）展开，Dirac 算子 $D = i\sigma_1\partial_x + i\sigma_2\partial_y$ 化为分块对角化的 $2\times 2$ 矩阵 $D_{\mathbf{k}} = -k_1\sigma_1 - k_2\sigma_2$。
+在四维复 Weyl 表示中，取分块矩阵 $\gamma_k = \begin{pmatrix} 0 & i\sigma_k \\ i\sigma_k & 0 \end{pmatrix}$（$k=1,2,3$）与 $\gamma_4 = \begin{pmatrix} 0 & I_2 \\ -I_2 & 0 \end{pmatrix}$，手征算子 $\Gamma = -\gamma_1\gamma_2\gamma_3\gamma_4 = \mathrm{diag}(1,1,-1,-1)$。在二维平坦环面 $T^2=(\R/2\pi\Z)^2$ 上，周期 $(0,0)$ 与反周期 $(\frac{1}{2},\frac{1}{2})$ 旋量场按 Fourier 基 $e^{i(k_1 x + k_2 y)}$（$k_j = n_j + a_j$，$n_j\in\Z$）展开，Dirac 算子 $D = i\sigma_1\partial_x + i\sigma_2\partial_y$ 化为分块对角化的 $2\times 2$ 矩阵 $D_{\mathbf{k}} = -k_1\sigma_1 - k_2\sigma_2$。
 
 \begin{pythoncode}
 import numpy as np

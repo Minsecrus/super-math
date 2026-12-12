@@ -4,7 +4,7 @@
 \section*{第~15 章\texorpdfstring{\quad}{ }集中不等式、高维几何与随机矩阵}
 
 \begin{solution}[\ref{ex:ch15-1}]
-令中心化变量 $Y_i := X_i - 0.01 \in [-0.01, 0.99]$（区间长度 $b_i - a_i = 1$，一致绝对值上界 $M = 0.99 < 1$），总方差 $v = \sum_{i=1}^{1000}\Var(X_i) = 1000\times 0.01\times 0.99 = 9.9$，目标偏差 $t = 15$。
+令中心化变量 $Y_i \coloneqq X_i - 0.01 \in [-0.01, 0.99]$（区间长度 $b_i - a_i = 1$，一致绝对值上界 $M = 0.99 < 1$），总方差 $v = \sum_{i=1}^{1000}\Var(X_i) = 1000\times 0.01\times 0.99 = 9.9$，目标偏差 $t = 15$。
 \begin{enumerate}
   \item \textbf{Hoeffding 不等式} \eqref{eq:ch15-hoeffding}：仅利用区间长度 $b_i-a_i=1$，得
   \[
@@ -21,7 +21,7 @@
   \]
   （若保守代 $M=1$ 则为 $\exp(-112.5/14.9)\approx 5.26\times 10^{-4}$）。
 \end{enumerate}
-Bernstein 界比 Hoeffding 界锐利超过 $1000$ 倍：因为 Hoeffding 引理对支集在 $[0,1]$ 的任意变量默认最坏方差代理 $\frac{1}{4}$（对应 $p=0.5$，总方差代理高达 $250$），彻底丢失了稀有事件 $p=0.01$ 带来 $25$ 倍方差缩减的信息。
+Bernstein 界比 Hoeffding 界锐利超过 $1000$ 倍：因为 Hoeffding 引理对支集在 $[0,1]$ 的任意变量默认最坏方差代理 $\frac{1}{4}$（对应 $p=0.5$，总方差代理高达 $250$），忽略了稀有事件 $p=0.01$ 带来 $25$ 倍方差缩减的信息。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch15-2}]
@@ -52,7 +52,7 @@ Bernstein 界比 Hoeffding 界锐利超过 $1000$ 倍：因为 Hoeffding 引理�
 \begin{solution}[\ref{ex:ch15-3}]
 (a) 当 $k<d$ 时，线性映射 $G:\R^d\to\R^k$ 的秩至多为 $k<d$，由秩-零度定理其零空间 $\ker(G)$ 维数至少为 $d-k\ge 1$，必存在非零向量 $v\in\ker(G)$。对该向量有 $\|Gv\|_2 = 0 \neq \|v\|_2$，任何相对保距条件均失效。不矛盾之处在于 JL 引理中的点集必须\emph{预先独立于随机矩阵 $G$ 固定}，而 $\ker(G)$ 中的向量依赖 $G$ 的实现。
 
-(b) 固定 $r$ 维子空间 $V\subseteq\R^d$，其单位球面 $S_V := \{v\in V : \|v\|_2=1\}$ 等距同构于 $S^{r-1}$。由线性齐次性，全体 $v\in V$ 满足 $(1-\varepsilon)\|v\|_2^2 \le \|Gv\|_2^2 \le (1+\varepsilon)\|v\|_2^2$ 等价于令 $P_V:\R^r\to V$ 为 $V$ 的正交基矩阵、对称矩阵 $M := (GP_V)^T(GP_V) - I_r\in\R^{r\times r}$ 满足 $\|M\|_{\mathrm{op}}\le \varepsilon$。
+(b) 固定 $r$ 维子空间 $V\subseteq\R^d$，其单位球面 $S_V \coloneqq \{v\in V : \|v\|_2=1\}$ 等距同构于 $S^{r-1}$。由线性齐次性，全体 $v\in V$ 满足 $(1-\varepsilon)\|v\|_2^2 \le \|Gv\|_2^2 \le (1+\varepsilon)\|v\|_2^2$ 等价于令 $P_V:\R^r\to V$ 为 $V$ 的正交基矩阵、对称矩阵 $M \coloneqq (GP_V)^T(GP_V) - I_r\in\R^{r\times r}$ 满足 $\|M\|_{\mathrm{op}}\le \varepsilon$。
 
 取 $S^{r-1}$ 上的 $\frac{1}{4}$-网 $\mathcal{N}_{1/4}$，由定理~\ref{thm:ch15-nonasymp-sv}(1) 有 $|\mathcal{N}_{1/4}|\le (1+8)^r = 9^r$ 且 $\|M\|_{\mathrm{op}} \le 2\max_{u\in\mathcal{N}_{1/4}} |\langle Mu,u\rangle|$。因此只要对所有 $u\in\mathcal{N}_{1/4}$ 同时成立 $|\|GP_V u\|_2^2 - 1| \le \varepsilon/2$，即保证 $\|M\|_{\mathrm{op}}\le \varepsilon$。由定理~\ref{thm:ch15-jl} 证明中的单向量 $\chi_k^2$ 尾界，单个网点违背 $\varepsilon/2$ 精度（$\varepsilon\in(0,1)$）的概率至多为 $2\exp(-k(\varepsilon/2)^2/8) = 2\exp(-k\varepsilon^2/32)$。对至多 $9^r$ 个网点取并界，令
 \[
@@ -72,7 +72,7 @@ Bernstein 界比 Hoeffding 界锐利超过 $1000$ 倍：因为 Hoeffding 引理�
   = \frac{1}{4}.
 \]
 
-(b) 设 $m=5$ 张草图彼此独立，记每张草图超限事件为 $B_r := \{|\widehat{x}_i^{(r)} - x_i| \ge 2R/\sqrt{b}\}$，其概率 $p := \Prob(B_r)\le \frac{1}{4}$。中位数 $\widetilde{x}_i$ 落出区间 $[x_i - 2R/\sqrt{b},\, x_i + 2R/\sqrt{b}]$，当且仅当至少有 $\lceil 5/2\rceil = 3$ 个独立估计同时落出该区间，即 $Z := \sum_{r=1}^5 \mathbf{1}_{B_r} \ge 3$。因二项尾概率 $\sum_{j=3}^5\binom{5}{j}p^j(1-p)^{5-j}$ 关于 $p\in[0,1]$ 单调递增，代入 $p=\frac{1}{4}$ 得
+(b) 设 $m=5$ 张草图彼此独立，记每张草图超限事件为 $B_r \coloneqq \{|\widehat{x}_i^{(r)} - x_i| \ge 2R/\sqrt{b}\}$，其概率 $p \coloneqq \Prob(B_r)\le \frac{1}{4}$。中位数 $\widetilde{x}_i$ 落出区间 $[x_i - 2R/\sqrt{b},\, x_i + 2R/\sqrt{b}]$，当且仅当至少有 $\lceil 5/2\rceil = 3$ 个独立估计同时落出该区间，即 $Z \coloneqq \sum_{r=1}^5 \mathbf{1}_{B_r} \ge 3$。因二项尾概率 $\sum_{j=3}^5\binom{5}{j}p^j(1-p)^{5-j}$ 关于 $p\in[0,1]$ 单调递增，代入 $p=\frac{1}{4}$ 得
 \[
   \Prob(Z \ge 3)
   \le \binom{5}{3}\frac{3^2}{4^5} + \binom{5}{4}\frac{3}{4^5} + \binom{5}{5}\frac{1}{4^5}
@@ -169,5 +169,5 @@ th=0.2: lam1=2.227 (th=2.250)
 th=2.0: lam1=3.295 (th=3.375)
   cos2=0.826 (th=0.833) L1=0.069
 \end{verbatim}
-实验精确复现了 BBP 相变：（1）亚临界 $\theta=0.2 < 0.5$ 时，尖峰完全被高维噪声淹没，最大特征值 $2.227$ 贴近 MP 边缘 $2.250$，主成分与真方向 $e_1$ 的余弦平方仅为 $0.011$（理论渐近值 $0$）；（2）超临界 $\theta=2.0 > 0.5$ 时，最大特征值跃离连续谱至 $3.295$（理论值 $3.375$），主成分对齐度跃升至 $0.826$（高度贴近理论值 $\frac{5}{6}\approx 0.833$）；（3）两种情形下剔除最大特征值后的主体谱与 Marchenko--Pastur 密度的 $L^1$ 误差分别为 $0.088$ 与 $0.069$，直接佐证了仅凭经验谱直方图无法排除离群特征值的警示。
+实验精确复现了 BBP 相变：(1) 亚临界 $\theta=0.2 < 0.5$ 时，尖峰完全被高维噪声淹没，最大特征值 $2.227$ 贴近 MP 边缘 $2.250$，主成分与真方向 $e_1$ 的余弦平方仅为 $0.011$（理论渐近值 $0$）；(2) 超临界 $\theta=2.0 > 0.5$ 时，最大特征值跃离连续谱至 $3.295$（理论值 $3.375$），主成分对齐度跃升至 $0.826$（高度贴近理论值 $\frac{5}{6}\approx 0.833$）；(3) 两种情形下剔除最大特征值后的主体谱与 Marchenko--Pastur 密度的 $L^1$ 误差分别为 $0.088$ 与 $0.069$，直接佐证了仅凭经验谱直方图无法排除离群特征值的警示。
 \end{solution}

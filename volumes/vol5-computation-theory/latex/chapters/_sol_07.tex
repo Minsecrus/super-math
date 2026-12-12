@@ -33,13 +33,13 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch7-4}]
-记 $f_0, f_1, \dots$ 为 Edmonds--Karp 每次沿剩余图最短 $s$-$t$ 路增广后的流序列，对应最短弧数距离记作 $\ell_k(v):=\dist_{G_{f_k}}(s,v)$。由引理~\ref{lem:ch7-level-mono}(1)，对任意顶点 $v\in V$，距离序列 $\ell_k(v)$ 关于 $k$ 单调不减。
+记 $f_0, f_1, \dots$ 为 Edmonds--Karp 每次沿剩余图最短 $s$-$t$ 路增广后的流序列，对应最短弧数距离记作 $\ell_k(v)\coloneqq\dist_{G_{f_k}}(s,v)$。由引理~\ref{lem:ch7-level-mono}(1)，对任意顶点 $v\in V$，距离序列 $\ell_k(v)$ 关于 $k$ 单调不减。
 
 固定一条有向弧 $(u,v)$，假设它在第 $k$ 次增广中首次（或某次）成为最短增广路的瓶颈弧。此时 $(u,v)$ 位于分层图 $L_{f_k}$ 中，故
 \[
   \ell_k(v) = \ell_k(u) + 1.
 \]
-该次增广后 $(u,v)$ 饱和，从剩余网络中消失。若 $(u,v)$ 在之后的某第 $j>k$ 次增广中再次成为瓶颈弧，它必先在某个中间时刻 $i$（$k<i<j$）重新进入剩余网络——而唯一能令 $(u,v)$ 重现的操作，是第 $i$ 次最短增广路使用了其反向弧 $(v,u)$！于是在第 $i$ 轮有 $\ell_i(u)=\ell_i(v)+1$。结合距离单调不减性得
+该次增广后 $(u,v)$ 饱和，从剩余网络中消失。若 $(u,v)$ 在之后的某第 $j>k$ 次增广中再次成为瓶颈弧，它必先在某个中间时刻 $i$（$k<i<j$）重新进入剩余网络——而唯一能令 $(u,v)$ 重现的操作，是第 $i$ 次最短增广路使用了其反向弧 $(v,u)$。于是在第 $i$ 轮有 $\ell_i(u)=\ell_i(v)+1$。结合距离单调不减性得
 \[
   \ell_j(u) \ge \ell_i(u) = \ell_i(v) + 1 \ge \ell_k(v) + 1 = \ell_k(u) + 2.
 \]
@@ -49,11 +49,11 @@
 \begin{solution}[\ref{ex:ch7-5}]
 设 $G=(V,E)$ 为无桥 $3$-正则简单图。先验 $3|V|=2|E|$ 表明 $|V|$ 必为偶数。欲由定理~\ref{thm:ch7-tutte-berge} 的 Tutte $1$-因子条件证 $G$ 存在完美匹配，只需对任意子集 $U\subseteq V$ 证明 $o(G-U)\le |U|$。
 
-设 $K$ 是 $G-U$ 的任意一个奇数阶连通分量（$|V(K)|$ 为奇数），记 $m_K:=|\partial_G(V(K))|$ 为连接 $K$ 与 $U$ 的跨割边数。在 $K$ 内部对所有顶点的原图度数求和：
+设 $K$ 是 $G-U$ 的任意一个奇数阶连通分量（$|V(K)|$ 为奇数），记 $m_K\coloneqq|\partial_G(V(K))|$ 为连接 $K$ 与 $U$ 的跨割边数。在 $K$ 内部对所有顶点的原图度数求和：
 \[
   3|V(K)| = \sum_{v\in V(K)} \deg_G(v) = 2|E(K)| + m_K.
 \]
-因为 $3|V(K)|$ 为奇数而 $2|E(K)|$ 为偶数，故 $m_K$ 必为\textbf{奇数}。此外，$m_K\neq 1$（若 $m_K=1$，则该唯一跨割边删去后将使 $K$ 与其余部分断开，它必是 $G$ 的一条桥，与 $G$ 无桥矛盾！）；且若 $U\neq\emptyset$ 且 $G$ 连通，亦有 $m_K\neq 0$（若 $U=\emptyset$，则 $G$ 的每个连通分量也是无桥 $3$-正则图，顶点数均为偶数，故 $o(G)=0\le |\emptyset|$ 直接成立）。从而对每个奇分量 $K$ 均有 $m_K\ge 3$。
+因为 $3|V(K)|$ 为奇数而 $2|E(K)|$ 为偶数，故 $m_K$ 必为\textbf{奇数}。此外，$m_K\neq 1$（若 $m_K=1$，则该唯一跨割边删去后将使 $K$ 与其余部分断开，它必是 $G$ 的一条桥，与 $G$ 无桥矛盾）；且若 $U\neq\emptyset$ 且 $G$ 连通，亦有 $m_K\neq 0$（若 $U=\emptyset$，则 $G$ 的每个连通分量也是无桥 $3$-正则图，顶点数均为偶数，故 $o(G)=0\le |\emptyset|$ 直接成立）。从而对每个奇分量 $K$ 均有 $m_K\ge 3$。
 
 对 $G-U$ 的全部 $o(G-U)$ 个奇分量求和，这些跨割边全部射入 $U$，而 $U$ 中每个顶点的度数仅为 $3$，故
 \[
@@ -63,7 +63,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch7-6}]
-构造含负权边但无负环的 $5$-顶点有向图，调用 Bellman--Ford 求势能 $h$ 并验证全部重权边 $\widetilde{w}(u,v)=w(u,v)+h(u)-h(v)\ge 0$；随后用二叉堆（\texttt{BinaryHeap}）跑 $5$ 次 Dijkstra，与 Floyd--Warshall 核对全部 $25$ 对最短距离；最后加入负权回边触发负环报警。自包含 Rust 2021 代码如下：
+构造含负权边但无负环的 $5$-顶点有向图，调用 Bellman--Ford 求势能 $h$ 并验证全部重权边 $\widetilde{w}(u,v)=w(u,v)+h(u)-h(v)\ge 0$；随后用二叉堆（\texttt{BinaryHeap}）跑 $5$ 次 Dijkstra，与 Floyd--Warshall 核对全部 $25$ 对最短距离；最后加入负权回边以检测负环。自包含 Rust 2021 代码如下：
 
 \begin{rustcode}
 use std::cmp::Reverse;
@@ -173,5 +173,5 @@ Row 0 dist   = [0, 1, -3, 2, -4]
 Row 3 dist   = [2, -1, -5, 0, -2]
 Negative cycle detected: true
 \end{verbatim}
-Bellman--Ford 从零势能出发收敛至可行势 $h=(0,-1,-5,0,-4)$，将全部 $9$ 条含负权边（如 $-4,-5$）平移为非负重权，Dijkstra 所得 $5\times 5$ 全源最短路矩阵与 Floyd--Warshall 逐项相等；添入弧 $(2,0,-1)$ 后形成权为 $-4+6-5-1=-4$ 的负权环 $0\to 4\to 3\to 2\to 0$，第 $5$ 轮松弛立即报警拦截。
+Bellman--Ford 从零势能出发收敛至可行势 $h=(0,-1,-5,0,-4)$，将全部 $9$ 条含负权边（如 $-4,-5$）平移为非负重权，Dijkstra 所得 $5\times 5$ 全源最短路矩阵与 Floyd--Warshall 逐项相等；添入弧 $(2,0,-1)$ 后形成权为 $-4+6-5-1=-4$ 的负权环 $0\to 4\to 3\to 2\to 0$，第 $5$ 轮松弛即检测到负环。
 \end{solution}

@@ -71,7 +71,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch2-4}]
-令 $g(u):=u e^{-u}$。因 $g(0)=0$ 且 $g'(0)=1\neq 0$，由反函数定理，$g$ 在原点充分小邻域内是双全纯映射，其解析逆函数 $T(z)$ 满足 $T(0)=0$ 且 $T(z)e^{-T(z)}=z$，与 \eqref{eq:ch2-cayley-eq} 唯一形式解重合。
+令 $g(u)\coloneqq u e^{-u}$。因 $g(0)=0$ 且 $g'(0)=1\neq 0$，由反函数定理，$g$ 在原点充分小邻域内是双全纯映射，其解析逆函数 $T(z)$ 满足 $T(0)=0$ 且 $T(z)e^{-T(z)}=z$，与 \eqref{eq:ch2-cayley-eq} 唯一形式解重合。
 
 对 $n\ge 1$，先用分部积分或直接对 $T'(z)$ 提取 $[z^{n-1}]T'(z) = n[z^n]T(z)$：在围绕原点的充分小正向圆周 $\gamma_z$ 上，将其换元为小圆周 $\gamma_u$ 在 $g$ 下的像（局部单叶性保证缠绕数仍为 $1$），且 $T'(z)\,\dd z = \dd u$，故
 \begin{align*}
@@ -106,7 +106,7 @@
 \[
   \widehat{I}(z) = \exp\!\left(z + \frac{z^2}{2}\right).
 \]
-验证 $\widehat{I}(z)$ 的 Hayman 可容许性（$R=\infty$）：计算 $a(r)=r+r^2$ 与 $b(r)=r+2r^2$，当 $r\to\infty$ 时二者均趋于 $+\infty$，满足 (H1)。选取 $\theta_0(r):=r^{-5/6}$：
+验证 $\widehat{I}(z)$ 的 Hayman 可容许性（$R=\infty$）：计算 $a(r)=r+r^2$ 与 $b(r)=r+2r^2$，当 $r\to\infty$ 时二者均趋于 $+\infty$，满足 (H1)。选取 $\theta_0(r)\coloneqq r^{-5/6}$：
 \begin{itemize}
   \item \textbf{验证 (H2)}：记 $h(r e^{i\theta}) = r e^{i\theta} + \frac{1}{2}r^2 e^{2i\theta}$。按 $\theta$ 展开至二阶，三次余项阶数为 $O\bigl((r+4r^2)|\theta|^3\bigr)$。在 $|\theta|\le r^{-5/6}$ 上，该余项一致满足 $O(r^2\cdot r^{-5/2}) = O(r^{-1/2})\to 0$，故 $\widehat{I}(r e^{i\theta}) \sim \widehat{I}(r)\exp\bigl(i\theta a(r) - \frac{1}{2}\theta^2 b(r)\bigr)$ 一致成立。
   \item \textbf{验证 (H3)}：在 $r^{-5/6}\le|\theta|\le\pi$ 上，利用 $1-\cos\theta\ge 0$ 与 $\cos(2\theta)=1-2\sin^2\theta$：

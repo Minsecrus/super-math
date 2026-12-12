@@ -89,7 +89,7 @@ $$
 下考察整个 $B_n$ 中 $|\mathcal{F}|=\binom{n}{\lfloor n/2\rfloor}$ 的等号成立条件。由 (1.4) 须满足两重等号：其一，凡 $f_j>0$ 的层必使 $\binom{n}{j}=\binom{n}{\lfloor n/2\rfloor}$；其二，$\sum_j f_j/\binom{n}{j}=1$，即*每一条*极大链 $\mathcal{C}_\pi$ 都必须恰好命中 $\mathcal{F}$ 一次。
 
 - 当 $n=2m$ 为偶数时，仅有一层 $j=m$ 达到最大二项式系数，故 $\mathcal{F}\subseteq\binom{[n]}{m}$ 且 $|\mathcal{F}|=\binom{n}{m}$，最大反链唯一，必为 $\binom{[n]}{m}$。
-- 当 $n=2m+1$ 为奇数时，两层 $j=m$ 与 $j=m+1$ 同达最大值。设 $\mathcal{F}\subseteq\binom{[n]}{m}\cup\binom{[n]}{m+1}$ 且命中每条极大链。记 $\mathcal{A}=\mathcal{F}\cap\binom{[n]}{m}$。对任意 $S\in\mathcal{A}$ 与 $x\notin S$，因为每条极大链都必命中 $\mathcal{F}$ 且反链禁止 $S\subsetneq S\cup\{x\}$ 同时入列，故 $S\cup\{x\}\notin\mathcal{F}$。进而对任意 $y\in S$，包含 $S':=(S\cup\{x\})\setminus\{y\}$ 与 $S\cup\{x\}$ 的极大链不能命中 $S\cup\{x\}$，故必命中 $S'$，从而 $S'\in\mathcal{A}$。因任意两个 $m$-元子集均可通过有限次单元素替换相连，故若 $\mathcal{A}\neq\emptyset$，则必有 $\mathcal{A}=\binom{[n]}{m}$；否则 $\mathcal{F}=\binom{[n]}{m+1}$。因此 $n$ 为奇数时恰好存在上述两个最大反链。
+- 当 $n=2m+1$ 为奇数时，两层 $j=m$ 与 $j=m+1$ 同达最大值。设 $\mathcal{F}\subseteq\binom{[n]}{m}\cup\binom{[n]}{m+1}$ 且命中每条极大链。记 $\mathcal{A}=\mathcal{F}\cap\binom{[n]}{m}$。对任意 $S\in\mathcal{A}$ 与 $x\notin S$，因为每条极大链都必命中 $\mathcal{F}$ 且反链禁止 $S\subsetneq S\cup\{x\}$ 同时入列，故 $S\cup\{x\}\notin\mathcal{F}$。进而对任意 $y\in S$，包含 $S'\coloneqq(S\cup\{x\})\setminus\{y\}$ 与 $S\cup\{x\}$ 的极大链不能命中 $S\cup\{x\}$，故必命中 $S'$，从而 $S'\in\mathcal{A}$。因任意两个 $m$-元子集均可通过有限次单元素替换相连，故若 $\mathcal{A}\neq\emptyset$，则必有 $\mathcal{A}=\binom{[n]}{m}$；否则 $\mathcal{F}=\binom{[n]}{m+1}$。因此 $n$ 为奇数时恰好存在上述两个最大反链。
 
 ### 1.5
 
@@ -102,11 +102,11 @@ $$
   = \frac{q^p - q}{2p} + \frac{q^{(p+1)/2} - q}{2}.
 $$
 
-以 $p=5, q=2$ 检验：共有 $(2^5-2)/5 = 6$ 条非单色旋转轨道；而 $q^{(p+1)/2}-q = 2^3-2 = 6$！也就是说全部 $6$ 条非单色 $5$-珠二色颈链均自带反射对称轴（$1$ 黑与 $4$ 黑各 $1$ 条；$2$ 黑按短弧距 $1$ 或 $2$ 分 $2$ 条；$3$ 黑同理 $2$ 条，反射保持短弧距），故翻转下*一条也没有合并*，仍为 $6$ 条非单色轨道（连同 $2$ 条单色共 $8$ 类，与正文程序输出 $C_5=D_5=8$ 严格吻合）。
+以 $p=5, q=2$ 检验：共有 $(2^5-2)/5 = 6$ 条非单色旋转轨道；而 $q^{(p+1)/2}-q = 2^3-2 = 6$。也就是说全部 $6$ 条非单色 $5$-珠二色颈链均自带反射对称轴（$1$ 黑与 $4$ 黑各 $1$ 条；$2$ 黑按短弧距 $1$ 或 $2$ 分 $2$ 条；$3$ 黑同理 $2$ 条，反射保持短弧距），故翻转下*一条也没有合并*，仍为 $6$ 条非单色轨道（连同 $2$ 条单色共 $8$ 类，与正文程序输出 $C_5=D_5=8$ 严格吻合）。
 
 ### 1.6
 
-记 $F=\exp(B)$（$B(0)=0$），则 $\log F - B = 0$。将 $\Phi(F):=\log F - B$ 对 $F$ 作形式牛顿迭代（导数为 $1/F$）：
+记 $F=\exp(B)$（$B(0)=0$），则 $\log F - B = 0$。将 $\Phi(F)\coloneqq\log F - B$ 对 $F$ 作形式 Newton 迭代（导数为 $1/F$）：
 
 $$
 F_{k+1} \equiv F_k - \frac{\log F_k - B}{1/F_k}
@@ -219,7 +219,7 @@ Bell B_0..B_5: [1, 1, 2, 5, 15, 52]
 Bell B_6..B_9: [203, 877, 4140, 21147]
 ```
 
-牛顿迭代仅需 $\lceil\log_2 10\rceil=4$ 轮倍增便从 $\widehat{D}(z)=e^z-1$ 精确还原了 $B_0,\dots,B_9$，并与二项式递推结果逐项一致。
+Newton 迭代仅需 $\lceil\log_2 10\rceil=4$ 轮倍增便从 $\widehat{D}(z)=e^z-1$ 精确还原了 $B_0,\dots,B_9$，并与二项式递推结果逐项一致。
 
 ## 第 2 章\quad解析组合学：奇点分析与渐近估计
 
@@ -311,7 +311,7 @@ $$
 
 ### 2.4
 
-令 $g(u):=u e^{-u}$。因 $g(0)=0$ 且 $g'(0)=1\neq 0$，由反函数定理，$g$ 在原点充分小邻域内是双全纯映射，其解析逆函数 $T(z)$ 满足 $T(0)=0$ 且 $T(z)e^{-T(z)}=z$，与 (2.1) 唯一形式解重合。
+令 $g(u)\coloneqq u e^{-u}$。因 $g(0)=0$ 且 $g'(0)=1\neq 0$，由反函数定理，$g$ 在原点充分小邻域内是双全纯映射，其解析逆函数 $T(z)$ 满足 $T(0)=0$ 且 $T(z)e^{-T(z)}=z$，与 (2.1) 唯一形式解重合。
 
 对 $n\ge 1$，先用分部积分或直接对 $T'(z)$ 提取 $[z^{n-1}]T'(z) = n[z^n]T(z)$：在围绕原点的充分小正向圆周 $\gamma_z$ 上，将其换元为小圆周 $\gamma_u$ 在 $g$ 下的像（局部单叶性保证缠绕数仍为 $1$），且 $T'(z)\,\mathrm{d} z = \mathrm{d} u$，故
 
@@ -360,7 +360,7 @@ $$
 \widehat{I}(z) = \exp\!\left(z + \frac{z^2}{2}\right).
 $$
 
-验证 $\widehat{I}(z)$ 的 Hayman 可容许性（$R=\infty$）：计算 $a(r)=r+r^2$ 与 $b(r)=r+2r^2$，当 $r\to\infty$ 时二者均趋于 $+\infty$，满足 (H1)。选取 $\theta_0(r):=r^{-5/6}$：
+验证 $\widehat{I}(z)$ 的 Hayman 可容许性（$R=\infty$）：计算 $a(r)=r+r^2$ 与 $b(r)=r+2r^2$，当 $r\to\infty$ 时二者均趋于 $+\infty$，满足 (H1)。选取 $\theta_0(r)\coloneqq r^{-5/6}$：
 
 - **验证 (H2)**：记 $h(r e^{i\theta}) = r e^{i\theta} + \frac{1}{2}r^2 e^{2i\theta}$。按 $\theta$ 展开至二阶，三次余项阶数为 $O\bigl((r+4r^2)|\theta|^3\bigr)$。在 $|\theta|\le r^{-5/6}$ 上，该余项一致满足 $O(r^2\cdot r^{-5/2}) = O(r^{-1/2})\to 0$，故 $\widehat{I}(r e^{i\theta}) \sim \widehat{I}(r)\exp\bigl(i\theta a(r) - \frac{1}{2}\theta^2 b(r)\bigr)$ 一致成立。
 - **验证 (H3)**：在 $r^{-5/6}\le|\theta|\le\pi$ 上，利用 $1-\cos\theta\ge 0$ 与 $\cos(2\theta)=1-2\sin^2\theta$：
@@ -492,11 +492,11 @@ $$
 **(2) 色数与边色数**。
 
 - 对 $5$-圈 $C_5$：最大度 $\Delta=2$，因含奇圈故 $\chi(C_5)>2$，而依次染 $1,2,1,2,3$ 可行，故 $\chi(C_5)=3$；同理任何边着色中每种颜色形成匹配（至多含 $\lfloor 5/2\rfloor=2$ 条边），$2$ 色至多覆盖 $4<5$ 条边，而交替染 $1,2,1,2,3$ 可行，故 $\chi'(C_5)=3$。
-- 对 Petersen 图 $P$（$10$ 顶点、$15$ 边、$3$-正则）：因含 $C_5$ 故 $\chi(P)\ge 3$；由 Brooks 定理（非完全图亦非奇圈的连通 $3$-正则图），立得 $\chi(P)\le\Delta=3$，故 $\chi(P)=3$。至于边色数，由 Vizing 定理 $\chi'(P)\in\{3,4\}$。若存在正常 $3$-边着色，则三色各为一个完美匹配，且任意两色并集形成偶数长圈分解（覆盖全部 $10$ 顶点）；但 Petersen 图的任意 $2$-因子分解只能由两个 $5$-圈构成（无法拆分为偶圈），矛盾！故 $\chi'(P)=4$。
+- 对 Petersen 图 $P$（$10$ 顶点、$15$ 边、$3$-正则）：因含 $C_5$ 故 $\chi(P)\ge 3$；由 Brooks 定理（非完全图亦非奇圈的连通 $3$-正则图），立得 $\chi(P)\le\Delta=3$，故 $\chi(P)=3$。至于边色数，由 Vizing 定理 $\chi'(P)\in\{3,4\}$。若存在正常 $3$-边着色，则三色各为一个完美匹配，且任意两色并集形成偶数长圈分解（覆盖全部 $10$ 顶点）；但 Petersen 图的任意 $2$-因子分解只能由两个 $5$-圈构成（无法拆分为偶圈），矛盾。故 $\chi'(P)=4$。
 
 ### 3.3
 
-固定 $r\ge 1$，对顶点数 $n$ 作归纳。当 $n\le r$ 时，$T_{n,r}=K_n$，结论平凡。现设 $n>r$ 且对一切少于 $n$ 个顶点的 $K_{r+1}$-自由图结论均成立。取 $n$-顶点 $K_{r+1}$-自由图 $G$ 中边数最大者。由于边数极大且 $n>r$，$G$ 必包含一个 $r$-团 $K$（否则可不断补边直至首次出现 $K_r$ 而仍无 $K_{r+1}$）。记 $U:=V(G)\setminus K$（$|U|=n-r$）。
+固定 $r\ge 1$，对顶点数 $n$ 作归纳。当 $n\le r$ 时，$T_{n,r}=K_n$，结论平凡。现设 $n>r$ 且对一切少于 $n$ 个顶点的 $K_{r+1}$-自由图结论均成立。取 $n$-顶点 $K_{r+1}$-自由图 $G$ 中边数最大者。由于边数极大且 $n>r$，$G$ 必包含一个 $r$-团 $K$（否则可不断补边直至首次出现 $K_r$ 而仍无 $K_{r+1}$）。记 $U\coloneqq V(G)\setminus K$（$|U|=n-r$）。
 
 将 $G$ 的边分为三部分统计：
 
@@ -511,7 +511,7 @@ e(G) = \binom{r}{2} + e(K,U) + e(G[U])
   \le \binom{r}{2} + (r-1)(n-r) + e(T_{n-r, r}).
 $$
 
-另一方面，在 Tur\'an 图 $T_{n,r}$ 中从 $r$ 个独立部里各选 $1$ 个顶点构成一个 $r$-团 $K^*$，余下 $n-r$ 个顶点恰好诱导同构于 $T_{n-r, r}$ 的平衡完全 $r$-部图，且每个余下顶点恰与 $K^*$ 中不同部的 $r-1$ 个顶点相连。因此上式右端严格等于 $e(T_{n,r})$！故 $e(G)\le e(T_{n,r})$，归纳完成。
+另一方面，在 Tur\'an 图 $T_{n,r}$ 中从 $r$ 个独立部里各选 $1$ 个顶点构成一个 $r$-团 $K^*$，余下 $n-r$ 个顶点恰好诱导同构于 $T_{n-r, r}$ 的平衡完全 $r$-部图，且每个余下顶点恰与 $K^*$ 中不同部的 $r-1$ 个顶点相连。因此上式右端严格等于 $e(T_{n,r})$。故 $e(G)\le e(T_{n,r})$，归纳完成。
 
 ### 3.4
 
@@ -532,13 +532,13 @@ $$
 现设 $n=2k$ 为偶数且取等 $m=k^2$。上述两处不等式必同时取等：
 
 1. Cauchy–Schwarz 取等迫使所有顶点度数相等，故对一切 $v\in V$ 有 $d(v)=\frac{2m}{n}=k$。
-2. 任取一顶点 $u\in V$，记 $A:=N(u)$（$|A|=k$）与 $B:=V\setminus A$（$|B|=k$，含 $u$）。因 $G$ 无三角形，$A$ 中任意两点无边，故 $A$ 是独立集；于是每个 $a\in A$ 的全部 $k$ 个邻点都必须落在 $B$ 中，迫使 $A$ 与 $B$ 之间连满全部 $k^2$ 条边！既然总边数已达 $m=k^2$，故 $B$ 内部也无任何边，即 $G\cong K_{k,k}$ 在同构意义下唯一。
+2. 任取一顶点 $u\in V$，记 $A\coloneqq N(u)$（$|A|=k$）与 $B\coloneqq V\setminus A$（$|B|=k$，含 $u$）。因 $G$ 无三角形，$A$ 中任意两点无边，故 $A$ 是独立集；于是每个 $a\in A$ 的全部 $k$ 个邻点都必须落在 $B$ 中，迫使 $A$ 与 $B$ 之间连满全部 $k^2$ 条边。既然总边数已达 $m=k^2$，故 $B$ 内部也无任何边，即 $G\cong K_{k,k}$ 在同构意义下唯一。
 
 ### 3.5
 
 **(1) 上界 $R(3,3,3)\le 17$**。对 $K_{17}$ 的边任作红、蓝、绿三着色，任取一顶点 $v$，其余 $16$ 条关联边由鸽巢原理至少有 $\lceil 16/3\rceil=6$ 条同色（不妨设红色），记该同色邻点集为 $S$（$|S|\ge 6$）。若 $S$ 内部存在一条红边，则连同 $v$ 形成红三角形；否则 $S$ 内部仅使用蓝、绿两色。由例 3.6(1) 已知 $R(3,3)=6$，故 $S$ 内部必含蓝三角形或绿三角形。从而 $R(3,3,3)\le 17$。
 
-**(2) 下界 $R(3,3,3)>16$（$\mathbb{F}_{16}$ 陪集着色）**。取 $16$ 元有限域 $\mathbb{F}_{16} \cong \mathbb{F}_2[x]/(x^4+x+1)$，其乘法群 $\mathbb{F}_{16}^\times$ 为 $15$ 阶循环群，记生成元为 $g$（即 $x$ 的剩余类）。令 $H_0 := \langle g^3\rangle = \{1, g^3, g^6, g^9, g^{12}\}$ 为 $\mathbb{F}_{16}^\times$ 的 $5$ 阶立方子群，三个陪集 $H_0, H_1=g H_0, H_2=g^2 H_0$ 构成 $\mathbb{F}_{16}^\times$ 的划分。
+**(2) 下界 $R(3,3,3)>16$（$\mathbb{F}_{16}$ 陪集着色）**。取 $16$ 元有限域 $\mathbb{F}_{16} \cong \mathbb{F}_2[x]/(x^4+x+1)$，其乘法群 $\mathbb{F}_{16}^\times$ 为 $15$ 阶循环群，记生成元为 $g$（即 $x$ 的剩余类）。令 $H_0 \coloneqq \langle g^3\rangle = \{1, g^3, g^6, g^9, g^{12}\}$ 为 $\mathbb{F}_{16}^\times$ 的 $5$ 阶立方子群，三个陪集 $H_0, H_1=g H_0, H_2=g^2 H_0$ 构成 $\mathbb{F}_{16}^\times$ 的划分。
 
 将 $K_{16}$ 的顶点与 $\mathbb{F}_{16}$ 一一对应。因 $\mathbb{F}_{16}$ 特征为 $2$，对任意 $u\neq v$ 有 $u-v = v-u \in\mathbb{F}_{16}^\times$；将无向边 $uv$ 染为颜色 $c\in\{0,1,2\}$ 当且仅当 $u-v\in H_c$。若存在颜色 $c$ 的单色三角形 $(u,v,w)$，记 $a=u-v, b=v-w\in H_c$，则 $a+b = u-w \in H_c$；两边同乘 $a^{-1}\in H_c^{-1}$ 推出 $1 + b a^{-1}\in H_0$（因为 $b a^{-1}\in H_0$ 且 $a^{-1} H_c = H_0$），等价于在 $H_0$ 中存在两元素和为 $1$（即 $x+y=1, x,y\in H_0$）。然而在 $\mathbb{F}_2[x]/(x^4+x+1)$ 中显式列出 $H_0$ 全部 $5$ 个元素：
 
@@ -546,7 +546,7 @@ $$
 1,\quad x^3,\quad x^6 = x^3+x^2,\quad x^9 = x^3+x,\quad x^{12} = x^3+x^2+x+1.
 $$
 
-逐对检查 $1 + H_0 = \{0,\ x^3+1,\ x^3+x^2+1,\ x^3+x+1,\ x^3+x^2+x\}$，与 $H_0$ 完全不相交！故该 $3$-着色不含任何单色三角形，证得 $R(3,3,3)=17$。
+逐对检查 $1 + H_0 = \{0,\ x^3+1,\ x^3+x^2+1,\ x^3+x+1,\ x^3+x^2+x\}$，与 $H_0$ 完全不相交。故该 $3$-着色不含任何单色三角形，证得 $R(3,3,3)=17$。
 
 ### 3.6
 
@@ -657,7 +657,7 @@ G(24,.5)  | 154 |  348 |   900.9 | 0.3863
 
 ### 4.1
 
-记 $q:=1-p\in(0,1)$。单个顶点 $u$ 孤立需缺失与其相连的全部 $n-1$ 条边，故 $\mathbb{P}(A_u)=q^{n-1}$。对两个互异顶点 $u,v$，二者同时孤立需缺失 $u$ 与 $V\setminus\{u,v\}$ 之间的 $n-2$ 条边、$v$ 与 $V\setminus\{u,v\}$ 之间的 $n-2$ 条边，以及公共边 $uv$，共计 $2n-3$ 条边。于是
+记 $q\coloneqq1-p\in(0,1)$。单个顶点 $u$ 孤立需缺失与其相连的全部 $n-1$ 条边，故 $\mathbb{P}(A_u)=q^{n-1}$。对两个互异顶点 $u,v$，二者同时孤立需缺失 $u$ 与 $V\setminus\{u,v\}$ 之间的 $n-2$ 条边、$v$ 与 $V\setminus\{u,v\}$ 之间的 $n-2$ 条边，以及公共边 $uv$，共计 $2n-3$ 条边。于是
 
 $$
 \mathbb{P}(A_u\cap A_v) = q^{2n-3} = \frac{1}{q}\,q^{2(n-1)} > \mathbb{P}(A_u)\mathbb{P}(A_v),
@@ -685,7 +685,7 @@ $$
 
 ### 4.2
 
-每个 $4$-元顶点子集形成 $K_4$ 需全部 $\binom{4}{2}=6$ 条边同时存在（概率 $p^6$），故 $\mu := \mathbb{E}[X_{K_4}] = \binom{n}{4}p^6 \sim \frac{n^4 p^6}{24}$。
+每个 $4$-元顶点子集形成 $K_4$ 需全部 $\binom{4}{2}=6$ 条边同时存在（概率 $p^6$），故 $\mu \coloneqq \mathbb{E}[X_{K_4}] = \binom{n}{4}p^6 \sim \frac{n^4 p^6}{24}$。
 
 1. **下侧（$p = o(n^{-2/3})$）**：此时 $n^4 p^6 = (n^{2/3}p)^6 \to 0$，由一阶矩方法（命题 4.2(1)）得 $\mathbb{P}(X_{K_4}\ge 1)\le\mu\to 0$。
 2. **上侧（$n^{-2/3} = o(p)$）**：此时 $\mu\to\infty$。两个互异的 $4$-元子集 $S_1,S_2$ 对应的 $K_4$ 事件不独立，当且仅当 $|S_1\cap S_2|\in\{2,3\}$（共享 $0$ 或 $1$ 个顶点时不共享任何边，相互独立）：
@@ -746,7 +746,7 @@ $$
 
 由此立得 $R(k,k) > n - \binom{n}{k} 2^{1-\binom{k}{2}}$。
 
-为优化 $n$，令 $f(n) := n - \frac{n^k}{k!} 2^{1-\binom{k}{2}}$ 并对连续变量 $n$ 求导置零：
+为优化 $n$，令 $f(n) \coloneqq n - \frac{n^k}{k!} 2^{1-\binom{k}{2}}$ 并对连续变量 $n$ 求导置零：
 
 $$
 f'(n) = 1 - \frac{n^{k-1}}{(k-1)!} 2^{1-\binom{k}{2}} = 0
@@ -761,21 +761,21 @@ n^* \sim \frac{k}{e}\cdot 2^{k/2},
   R(k,k) \ge \bigl(1 - o(1)\bigr)\frac{k}{e}\,2^{k/2}.
 $$
 
-对照定理 4.3 的一阶矩渐近下界 $\frac{k}{e\sqrt{2}}2^{k/2}$，删除法恰好将渐近常系数严格提升了 $\sqrt{2}$ 倍！
+对照定理 4.3 的一阶矩渐近下界 $\frac{k}{e\sqrt{2}}2^{k/2}$，删除法将渐近常系数提升了 $\sqrt{2}$ 倍。
 
 ### 4.5
 
 为每个顶点 $v\in V(G)$ 独立均匀随机地从其列表 $C(v)$ 中选取一个颜色 $X_v\in C(v)$（每个颜色被选中概率为 $1/L$）。对每条边 $e=uv\in E(G)$ 及任意共享颜色 $c\in C(u)\cap C(v)$，定义坏事件
 
 $$
-A_{e,c} := \{X_u = c \text{ 且 } X_v = c\}.
+A_{e,c} \coloneqq \{X_u = c \text{ 且 } X_v = c\}.
 $$
 
 显然若所有坏事件 $A_{e,c}$ 均不发生，则所得随机着色为合法列表着色。
 
 计算单事件概率与依赖度：
 
-1. 由 $X_u, X_v$ 独立，$\mathbb{P}(A_{e,c}) = \frac{1}{L^2} =: p$。
+1. 由 $X_u, X_v$ 独立，$\mathbb{P}(A_{e,c}) = \frac{1}{L^2} \eqqcolon p$。
 2. 事件 $A_{e,c}$ 仅依赖随机变量 $\{X_u, X_v\}$，故它与所有不含端点 $u$ 或 $v$ 的事件 $A_{e',c'}$ 相互独立。统计与 $A_{e,c}$ 共享端点 $u$（或 $v$）的坏事件个数：先固定颜色 $c'\in C(u)$（共 $L$ 种选择）；按题设，颜色 $c'$ 至多出现在 $u$ 的 $D$ 个邻点列表中，故涉及 $u$ 且颜色为 $c'$ 的边至多 $D$ 条，合计涉及 $u$ 的坏事件至多 $L D$ 个（含 $A_{e,c}$ 自身）。对称地，涉及 $v$ 的坏事件亦至多 $L D$ 个。扣除自身后，依赖图最大度满足
 
 $$
@@ -888,7 +888,7 @@ n=2^12: E[X2] = 0.001006
 n=2^14: E[X2] = 0.000295
 ```
 
-临界窗实测连通率在 $n=400$ 上便已紧贴 Gumbel 极限曲线 $e^{-e^{-c}}$（从 $c=-1$ 的 $6.8\%$ 跃升至 $c=2$ 的 $88.0\%$）；同时两顶点孤立分量的精确期望随 $n$ 每增至 $4$ 倍近似缩减为 $1/3.4$（印证 $\frac{\ln n}{2n}$ 衰减律），为引理 4.13 提供了直观的定量佐证。
+临界窗实测连通率在 $n=400$ 上便已紧贴 Gumbel 极限曲线 $e^{-e^{-c}}$（从 $c=-1$ 的 $6.8\%$ 上升至 $c=2$ 的 $88.0\%$）；同时两顶点孤立分量的精确期望随 $n$ 每增至 $4$ 倍近似缩减为 $1/3.4$（印证 $\frac{\ln n}{2n}$ 衰减律），为引理 4.13 提供了直观的定量佐证。
 
 ## 第 5 章\quad加性组合、布尔函数 Fourier 分析与性质检测
 
@@ -978,7 +978,7 @@ $$
 
 ### 5.4
 
-令 $g:=\mathrm{T}_{\sqrt{3}} f$（形式定义为 $\widehat{g}(S):=3^{|S|/2}\widehat{f}(S)$），则 $\mathrm{T}_{1/\sqrt{3}} g = f$。对 $g$ 应用定理 5.12 的 $(2,4)$-超压缩得
+令 $g\coloneqq\mathrm{T}_{\sqrt{3}} f$（形式定义为 $\widehat{g}(S)\coloneqq3^{|S|/2}\widehat{f}(S)$），则 $\mathrm{T}_{1/\sqrt{3}} g = f$。对 $g$ 应用定理 5.12 的 $(2,4)$-超压缩得
 
 $$
 \|f\|_4 = \|\mathrm{T}_{1/\sqrt{3}} g\|_4 \le \|g\|_2.
@@ -993,7 +993,7 @@ $$
 
 开方即证得 Bonami 引理 $\|f\|_4\le 3^{k/2}\|f\|_2$。
 
-现设 $f\not\equiv 0$，则 $\|f\|_2>0$。记 $E:=\{x\in\{-1,1\}^n : f(x)\neq 0\}$。因 $f^2 = f^2\mathbf{1}_E$，应用 Cauchy–Schwarz 不等式与 Bonami 引理：
+现设 $f\not\equiv 0$，则 $\|f\|_2>0$。记 $E\coloneqq\{x\in\{-1,1\}^n : f(x)\neq 0\}$。因 $f^2 = f^2\mathbf{1}_E$，应用 Cauchy–Schwarz 不等式与 Bonami 引理：
 
 $$
 \|f\|_2^2 = \mathbb{E}\bigl[f^2\mathbf{1}_E\bigr]
@@ -1016,7 +1016,7 @@ $$
 \end{aligned}
 $$
 
-内层期望等于 $1$ 当且仅当 $a+b+c\equiv 0$ 且 $b+2c\equiv 0\pmod{N}$，否则为 $0$。从第二式得 $b\equiv -2c$，代入第一式得 $a\equiv c\pmod{N}$。令 $k:=c$，立得
+内层期望等于 $1$ 当且仅当 $a+b+c\equiv 0$ 且 $b+2c\equiv 0\pmod{N}$，否则为 $0$。从第二式得 $b\equiv -2c$，代入第一式得 $a\equiv c\pmod{N}$。令 $k\coloneqq c$，立得
 
 $$
 \Lambda_3(\mathbf{1}_A)
@@ -1128,7 +1128,7 @@ $$
 \lambda_2(K_n) = \frac{n}{n-1}.
 $$
 
-考察任意非空真子集 $S\subsetneq V$，由对称性可设 $1\le k:=|S|\le\lfloor n/2\rfloor$。因为 $S$ 中每个顶点恰与 $V\setminus S$ 中全部 $n-k$ 个顶点相连，故边界边数为 $|\partial S|=k(n-k)$，体积为 $\operatorname{vol}(S)=(n-1)k\le \operatorname{vol}(V\setminus S)$，电导为
+考察任意非空真子集 $S\subsetneq V$，由对称性可设 $1\le k\coloneqq|S|\le\lfloor n/2\rfloor$。因为 $S$ 中每个顶点恰与 $V\setminus S$ 中全部 $n-k$ 个顶点相连，故边界边数为 $|\partial S|=k(n-k)$，体积为 $\operatorname{vol}(S)=(n-1)k\le \operatorname{vol}(V\setminus S)$，电导为
 
 $$
 \phi(S) = \frac{k(n-k)}{(n-1)k} = \frac{n-k}{n-1}.
@@ -1140,7 +1140,7 @@ $$
 h(K_n) = \frac{n-\lfloor n/2\rfloor}{n-1} = \frac{\lceil n/2\rceil}{n-1}.
 $$
 
-检验 Cheeger 双边不等式 $\frac{h^2}{2}\le\lambda_2\le 2h$：一方面 $h(K_n)\le 1$ 推出 $\frac{h(K_n)^2}{2}\le \frac{1}{2} < 1 < \frac{n}{n-1}=\lambda_2(K_n)$；另一方面 $2\lceil n/2\rceil\ge n$ 推出 $2h(K_n)=\frac{2\lceil n/2\rceil}{n-1}\ge \frac{n}{n-1}=\lambda_2(K_n)$。特别地，当 $n$ 为偶数时 $2\lceil n/2\rceil=n$，上界 $\lambda_2(K_n)=2h(K_n)$ 精确取等！
+检验 Cheeger 双边不等式 $\frac{h^2}{2}\le\lambda_2\le 2h$：一方面 $h(K_n)\le 1$ 推出 $\frac{h(K_n)^2}{2}\le \frac{1}{2} < 1 < \frac{n}{n-1}=\lambda_2(K_n)$；另一方面 $2\lceil n/2\rceil\ge n$ 推出 $2h(K_n)=\frac{2\lceil n/2\rceil}{n-1}\ge \frac{n}{n-1}=\lambda_2(K_n)$。特别地，当 $n$ 为偶数时 $2\lceil n/2\rceil=n$，上界 $\lambda_2(K_n)=2h(K_n)$ 精确取等。
 
 ### 6.2
 
@@ -1334,7 +1334,7 @@ $$
 
 ### 7.4
 
-记 $f_0, f_1, \dots$ 为 Edmonds–Karp 每次沿剩余图最短 $s$-$t$ 路增广后的流序列，对应最短弧数距离记作 $\ell_k(v):=\operatorname{dist}_{G_{f_k}}(s,v)$。由引理 7.11(1)，对任意顶点 $v\in V$，距离序列 $\ell_k(v)$ 关于 $k$ 单调不减。
+记 $f_0, f_1, \dots$ 为 Edmonds–Karp 每次沿剩余图最短 $s$-$t$ 路增广后的流序列，对应最短弧数距离记作 $\ell_k(v)\coloneqq\operatorname{dist}_{G_{f_k}}(s,v)$。由引理 7.11(1)，对任意顶点 $v\in V$，距离序列 $\ell_k(v)$ 关于 $k$ 单调不减。
 
 固定一条有向弧 $(u,v)$，假设它在第 $k$ 次增广中首次（或某次）成为最短增广路的瓶颈弧。此时 $(u,v)$ 位于分层图 $L_{f_k}$ 中，故
 
@@ -1342,7 +1342,7 @@ $$
 \ell_k(v) = \ell_k(u) + 1.
 $$
 
-该次增广后 $(u,v)$ 饱和，从剩余网络中消失。若 $(u,v)$ 在之后的某第 $j>k$ 次增广中再次成为瓶颈弧，它必先在某个中间时刻 $i$（$k<i<j$）重新进入剩余网络——而唯一能令 $(u,v)$ 重现的操作，是第 $i$ 次最短增广路使用了其反向弧 $(v,u)$！于是在第 $i$ 轮有 $\ell_i(u)=\ell_i(v)+1$。结合距离单调不减性得
+该次增广后 $(u,v)$ 饱和，从剩余网络中消失。若 $(u,v)$ 在之后的某第 $j>k$ 次增广中再次成为瓶颈弧，它必先在某个中间时刻 $i$（$k<i<j$）重新进入剩余网络——而唯一能令 $(u,v)$ 重现的操作，是第 $i$ 次最短增广路使用了其反向弧 $(v,u)$。于是在第 $i$ 轮有 $\ell_i(u)=\ell_i(v)+1$。结合距离单调不减性得
 
 $$
 \ell_j(u) \ge \ell_i(u) = \ell_i(v) + 1 \ge \ell_k(v) + 1 = \ell_k(u) + 2.
@@ -1354,13 +1354,13 @@ $$
 
 设 $G=(V,E)$ 为无桥 $3$-正则简单图。先验 $3|V|=2|E|$ 表明 $|V|$ 必为偶数。欲由定理 7.14 的 Tutte $1$-因子条件证 $G$ 存在完美匹配，只需对任意子集 $U\subseteq V$ 证明 $o(G-U)\le |U|$。
 
-设 $K$ 是 $G-U$ 的任意一个奇数阶连通分量（$|V(K)|$ 为奇数），记 $m_K:=|\partial_G(V(K))|$ 为连接 $K$ 与 $U$ 的跨割边数。在 $K$ 内部对所有顶点的原图度数求和：
+设 $K$ 是 $G-U$ 的任意一个奇数阶连通分量（$|V(K)|$ 为奇数），记 $m_K\coloneqq|\partial_G(V(K))|$ 为连接 $K$ 与 $U$ 的跨割边数。在 $K$ 内部对所有顶点的原图度数求和：
 
 $$
 3|V(K)| = \sum_{v\in V(K)} \deg_G(v) = 2|E(K)| + m_K.
 $$
 
-因为 $3|V(K)|$ 为奇数而 $2|E(K)|$ 为偶数，故 $m_K$ 必为**奇数**。此外，$m_K\neq 1$（若 $m_K=1$，则该唯一跨割边删去后将使 $K$ 与其余部分断开，它必是 $G$ 的一条桥，与 $G$ 无桥矛盾！）；且若 $U\neq\emptyset$ 且 $G$ 连通，亦有 $m_K\neq 0$（若 $U=\emptyset$，则 $G$ 的每个连通分量也是无桥 $3$-正则图，顶点数均为偶数，故 $o(G)=0\le |\emptyset|$ 直接成立）。从而对每个奇分量 $K$ 均有 $m_K\ge 3$。
+因为 $3|V(K)|$ 为奇数而 $2|E(K)|$ 为偶数，故 $m_K$ 必为**奇数**。此外，$m_K\neq 1$（若 $m_K=1$，则该唯一跨割边删去后将使 $K$ 与其余部分断开，它必是 $G$ 的一条桥，与 $G$ 无桥矛盾）；且若 $U\neq\emptyset$ 且 $G$ 连通，亦有 $m_K\neq 0$（若 $U=\emptyset$，则 $G$ 的每个连通分量也是无桥 $3$-正则图，顶点数均为偶数，故 $o(G)=0\le |\emptyset|$ 直接成立）。从而对每个奇分量 $K$ 均有 $m_K\ge 3$。
 
 对 $G-U$ 的全部 $o(G-U)$ 个奇分量求和，这些跨割边全部射入 $U$，而 $U$ 中每个顶点的度数仅为 $3$，故
 
@@ -1372,7 +1372,7 @@ $$
 
 ### 7.6
 
-构造含负权边但无负环的 $5$-顶点有向图，调用 Bellman–Ford 求势能 $h$ 并验证全部重权边 $\widetilde{w}(u,v)=w(u,v)+h(u)-h(v)\ge 0$；随后用二叉堆（`BinaryHeap`）跑 $5$ 次 Dijkstra，与 Floyd–Warshall 核对全部 $25$ 对最短距离；最后加入负权回边触发负环报警。自包含 Rust 2021 代码如下：
+构造含负权边但无负环的 $5$-顶点有向图，调用 Bellman–Ford 求势能 $h$ 并验证全部重权边 $\widetilde{w}(u,v)=w(u,v)+h(u)-h(v)\ge 0$；随后用二叉堆（`BinaryHeap`）跑 $5$ 次 Dijkstra，与 Floyd–Warshall 核对全部 $25$ 对最短距离；最后加入负权回边以检测负环。自包含 Rust 2021 代码如下：
 
 ```rust
 use std::cmp::Reverse;
@@ -1484,7 +1484,7 @@ Row 3 dist   = [2, -1, -5, 0, -2]
 Negative cycle detected: true
 ```
 
-Bellman–Ford 从零势能出发收敛至可行势 $h=(0,-1,-5,0,-4)$，将全部 $9$ 条含负权边（如 $-4,-5$）平移为非负重权，Dijkstra 所得 $5\times 5$ 全源最短路矩阵与 Floyd–Warshall 逐项相等；添入弧 $(2,0,-1)$ 后形成权为 $-4+6-5-1=-4$ 的负权环 $0\to 4\to 3\to 2\to 0$，第 $5$ 轮松弛立即报警拦截。
+Bellman–Ford 从零势能出发收敛至可行势 $h=(0,-1,-5,0,-4)$，将全部 $9$ 条含负权边（如 $-4,-5$）平移为非负重权，Dijkstra 所得 $5\times 5$ 全源最短路矩阵与 Floyd–Warshall 逐项相等；添入弧 $(2,0,-1)$ 后形成权为 $-4+6-5-1=-4$ 的负权环 $0\to 4\to 3\to 2\to 0$，第 $5$ 轮松弛即检测到负环。
 
 ## 第 8 章\quad拟阵、次模优化、近似算法与在线竞争
 
@@ -1532,14 +1532,14 @@ $$
 
 首先验证遗传性：$\emptyset$ 显然满足 $|\emptyset\cap D_t|=0\le t$，且若 $I\subseteq J\in\mathcal{I}$，则 $|I\cap D_t|\le |J\cap D_t|\le t$，故 $I\in\mathcal{I}$。
 
-下证增广公理：任取 $I,J\in\mathcal{I}$ 满足 $|I|<|J|$。令 $r$ 为使不等式取紧（即 $|I\cap D_r|=r$）的最大正整数时刻；若对一切 $t\ge 1$ 皆有 $|I\cap D_t|<t$，则约定 $r:=0$ 与 $D_0:=\emptyset$。由于 $J\in\mathcal{I}$，总有 $|J\cap D_r|\le r = |I\cap D_r|$。结合 $|I|<|J|$，在 $D_r$ 之外必有
+下证增广公理：任取 $I,J\in\mathcal{I}$ 满足 $|I|<|J|$。令 $r$ 为使不等式取紧（即 $|I\cap D_r|=r$）的最大正整数时刻；若对一切 $t\ge 1$ 皆有 $|I\cap D_t|<t$，则约定 $r\coloneqq0$ 与 $D_0\coloneqq\emptyset$。由于 $J\in\mathcal{I}$，总有 $|J\cap D_r|\le r = |I\cap D_r|$。结合 $|I|<|J|$，在 $D_r$ 之外必有
 
 $$
 |J\setminus D_r| = |J| - |J\cap D_r|
   > |I| - |I\cap D_r| = |I\setminus D_r|.
 $$
 
-因此存在某个任务 $e\in (J\setminus I)\setminus D_r$（即 $d_e > r$）。考察 $I':=I\cup\{e\}$ 对全部约束 $t\ge 1$ 的满足情况：
+因此存在某个任务 $e\in (J\setminus I)\setminus D_r$（即 $d_e > r$）。考察 $I'\coloneqq I\cup\{e\}$ 对全部约束 $t\ge 1$ 的满足情况：
 
 - 对 $1\le t\le r$：因 $d_e > r\ge t$，故 $e\notin D_t$，从而 $|I'\cap D_t|=|I\cap D_t|\le t$；
 - 对 $t > r$：由 $r$ 的极大性必有 $|I\cap D_t|\le t-1$，加入单个元素 $e$ 后仍有 $|I'\cap D_t|\le |I\cap D_t|+1\le t$。
@@ -1577,7 +1577,7 @@ $$
 (1) 任何确定性在线策略唯一等价于选择一个购买日 $t\in{\mathbb{N}}_+\cup\{\infty\}$（前 $t-1$ 天租，若持续至第 $t$ 天则买入；$t=\infty$ 表示永不买）。若 $t=\infty$，当实际天数 $T\to\infty$ 时比值 $T/B\to\infty$。对有限 $t\ge 1$，取对手序列 $T=t$，此时算法总费用为 $t-1+B$，离线最优为 $\min(t,B)$，比值为
 
 $$
-\rho(t) := \frac{t-1+B}{\min(t,B)}
+\rho(t) \coloneqq \frac{t-1+B}{\min(t,B)}
   = \begin{cases}
       1 + \frac{B-1}{t}, & 1\le t\le B, \\
       1 + \frac{t-1}{B}, & t > B.
@@ -1586,7 +1586,7 @@ $$
 
 显然 $\rho(t)$ 在 $t\le B$ 上严格递减、在 $t\ge B$ 上严格递增，故在 $t=B$ 处取得唯一最小值 $2-1/B$。反过来，当 $t=B$ 时检验一切 $T\ge 1$：若 $T<B$，算法仅付租金 $T=\mathrm{OPT}(T)$（比值 $1$）；若 $T\ge B$，算法付 $2B-1$ 而 $\mathrm{OPT}(T)=B$（比值 $2-1/B$）。故 $t=B$ 达到精确最优竞争比 $2-1/B$。
 
-(2) 记 $q:=1-\frac{1}{B}$。由归一化条件 $1=\sum_{j=1}^B c\,q^{B-j} = c\,\frac{1-q^B}{1-q} = c\,B(1-q^B)$，得 $c=\frac{1}{B(1-q^B)}$。对任意实际天数 $T\in\{1,\dots,B\}$，算法期望代价为
+(2) 记 $q\coloneqq1-\frac{1}{B}$。由归一化条件 $1=\sum_{j=1}^B c\,q^{B-j} = c\,\frac{1-q^B}{1-q} = c\,B(1-q^B)$，得 $c=\frac{1}{B(1-q^B)}$。对任意实际天数 $T\in\{1,\dots,B\}$，算法期望代价为
 
 $$
 \begin{aligned}
@@ -1702,7 +1702,7 @@ k=8 cyc: OPT=57 LRU=7.02 FIFO=7.02 MRK=2.47
 k=8 bst: OPT=97 LRU=1.88 FIFO=2.30 MRK=2.09
 ```
 
-在 $k+1$ 页循环对抗序列上，`LRU` 与 `FIFO` 的缺页比分别高达 $3.88$（$k=4$）与 $7.02$（$k=8$，因初载项略低于渐近极限 $4$ 与 $8$），而随机 `Marking` 凭借阶段内随机淘汰将比值骤降至 $2.05$ 与 $2.47$，印证了 $O(\ln k)$ 对数级改善；在局部突发序列上，三类策略的经验竞争比均位于 $1.82$–$2.30$ 之间，且所有实例均严格满足确定性竞争上界 $\mathrm{ALG}\le k\,\mathrm{OPT}+k$。
+在 $k+1$ 页循环对抗序列上，`LRU` 与 `FIFO` 的缺页比分别高达 $3.88$（$k=4$）与 $7.02$（$k=8$，因初载项略低于渐近极限 $4$ 与 $8$），而随机 `Marking` 借助阶段内随机淘汰将比值降至 $2.05$ 与 $2.47$，印证了 $O(\ln k)$ 对数级改善；在局部突发序列上，三类策略的经验竞争比均位于 $1.82$–$2.30$ 之间，且所有实例均严格满足确定性竞争上界 $\mathrm{ALG}\le k\,\mathrm{OPT}+k$。
 
 ## 第 9 章\quad算法博弈论、机制设计与分布式共识导引
 
@@ -1743,9 +1743,9 @@ $$
 
 记收益矩阵 $u_1(a,b)\in\{0,+1,-1\}$（按 $(a-b)\bmod 3$ 依次对应 $0,1,2$）。在联合分布 $\sigma=\frac{1}{3}\delta_{(0,1)}+\frac{1}{3}\delta_{(1,0)}+\frac{1}{3}\delta_{(2,2)}$ 下，双方均按建议行动时，甲在三种情形下的收益依次为 $-1,+1,0$，期望收益为 $\mathbb{E}[u_1]=0$；乙对称地亦得 $0$。
 
-检验 CCE 条件（看建议前改用固定行动 $a'\in\{0,1,2\}$）：注意乙的边缘分布恰为 $(1/3,1/3,1/3)$ 均匀分布！因此无论甲固定改出 $a'=0,1$ 还是 $2$，与均匀随机的乙对弈时胜负平概率皆为 $1/3$，期望收益恒为 $0=\mathbb{E}[u_1]$；对乙完全对称。故 $\sigma$ 是精确的粗相关均衡（$\varepsilon=0$）。
+检验 CCE 条件（看建议前改用固定行动 $a'\in\{0,1,2\}$）：注意乙的边缘分布恰为 $(1/3,1/3,1/3)$ 均匀分布。因此无论甲固定改出 $a'=0,1$ 还是 $2$，与均匀随机的乙对弈时胜负平概率皆为 $1/3$，期望收益恒为 $0=\mathbb{E}[u_1]$；对乙完全对称。故 $\sigma$ 是精确的粗相关均衡（$\varepsilon=0$）。
 
-检验相关均衡条件（看到自身建议后再选择替换规则 $r:\{0,1,2\}\to\{0,1,2\}$）：一旦甲收到建议 $0$（石头），条件分布确定乙必出 $1$（布）；甲若改出 $2$（剪刀），该事件上的收益由 $-1$ 跃升至 $+1$，单此一项便使总期望增益提升 $\frac{1}{3}\cdot 2=\frac{2}{3}$。进一步，若甲采用最优条件偏离表 $r(0)=2,\ r(1)=1,\ r(2)=0$，则在三种建议对下分别打出 $(2,1),(1,0),(0,2)$，三战全胜，期望收益升至 $+1$，最大条件偏离增益为 $+1>0$，故 $\sigma$ 不是相关均衡。
+检验相关均衡条件（看到自身建议后再选择替换规则 $r:\{0,1,2\}\to\{0,1,2\}$）：一旦甲收到建议 $0$（石头），条件分布确定乙必出 $1$（布）；甲若改出 $2$（剪刀），该事件上的收益由 $-1$ 提高至 $+1$，单此一项便使总期望增益提升 $\frac{1}{3}\cdot 2=\frac{2}{3}$。进一步，若甲采用最优条件偏离表 $r(0)=2,\ r(1)=1,\ r(2)=0$，则在三种建议对下分别打出 $(2,1),(1,0),(0,2)$，三种情形均获胜，期望收益升至 $+1$，最大条件偏离增益为 $+1>0$，故 $\sigma$ 不是相关均衡。
 
 ### 9.4
 
@@ -1906,18 +1906,18 @@ Stable count: 4 / 24
 (1) 反设存在一阶句子集 $\Sigma$ 使其模型恰好为全体有限结构。对每个整数 $n\ge 2$，构造“论域至少含 $n$ 个元素”的一阶句子
 
 $$
-\lambda_n := \exists x_1\cdots\exists x_n \bigwedge_{1\le i<j\le n} (x_i\neq x_j).
+\lambda_n \coloneqq \exists x_1\cdots\exists x_n \bigwedge_{1\le i<j\le n} (x_i\neq x_j).
 $$
 
-考虑句子集 $\Gamma:=\Sigma\cup\{\lambda_n : n\ge 2\}$。对 $\Gamma$ 的任意有限子集 $\Gamma_0$，设其中出现的 $\lambda_n$ 最大下标为 $N$，则任意大小 $\ge N$ 的有限结构既满足 $\Sigma$ 又满足全部 $\lambda_n\in\Gamma_0$。由紧致性定理，$\Gamma$ 存在模型 $\mathcal{M}$；但 $\mathcal{M}$ 满足所有 $\lambda_n$ 从而论域必无限，与 $\mathcal{M}\models\Sigma$ 推出 $\mathcal{M}$ 有限矛盾！
+考虑句子集 $\Gamma\coloneqq\Sigma\cup\{\lambda_n : n\ge 2\}$。对 $\Gamma$ 的任意有限子集 $\Gamma_0$，设其中出现的 $\lambda_n$ 最大下标为 $N$，则任意大小 $\ge N$ 的有限结构既满足 $\Sigma$ 又满足全部 $\lambda_n\in\Gamma_0$。由紧致性定理，$\Gamma$ 存在模型 $\mathcal{M}$；但 $\mathcal{M}$ 满足所有 $\lambda_n$ 从而论域必无限，与 $\mathcal{M}\models\Sigma$ 推出 $\mathcal{M}$ 有限矛盾。
 
 (2) 在图论语言 $\mathcal{L}=\{E\}$ 中，反设句子集 $\Sigma$ 恰好刻画全体连通无向图。添加两个新常元 $a,b$，对每个 $n\ge 1$ 写出断言“$a$ 与 $b$ 间不存在长恰为 $n$ 的路径”的一阶句子
 
 $$
-\delta_n := \neg\exists v_1\cdots\exists v_{n-1}\bigl(E(a,v_1)\land E(v_1,v_2)\land\cdots\land E(v_{n-1},b)\bigr),
+\delta_n \coloneqq \neg\exists v_1\cdots\exists v_{n-1}\bigl(E(a,v_1)\land E(v_1,v_2)\land\cdots\land E(v_{n-1},b)\bigr),
 $$
 
-（$\delta_0$ 取 $a\neq b$，$\delta_1$ 取 $\neg E(a,b)$）。令 $\Gamma:=\Sigma\cup\{\delta_n : n\ge 0\}$。任意有限子集 $\Gamma_0$ 仅含至多到 $N$ 的 $\delta_n$，在长为 $N+1$ 的有限路径图（它是连通图故满足 $\Sigma$）中将 $a,b$ 解释为两端点即可满足 $\Gamma_0$。由紧致性，$\Gamma$ 存在模型 $G$；在 $G$ 中 $a^G$ 与 $b^G$ 间无任何有限长路径，故 $G$ 不连通，与 $G\models\Sigma$ 矛盾！
+（$\delta_0$ 取 $a\neq b$，$\delta_1$ 取 $\neg E(a,b)$）。令 $\Gamma\coloneqq\Sigma\cup\{\delta_n : n\ge 0\}$。任意有限子集 $\Gamma_0$ 仅含至多到 $N$ 的 $\delta_n$，在长为 $N+1$ 的有限路径图（它是连通图故满足 $\Sigma$）中将 $a,b$ 解释为两端点即可满足 $\Gamma_0$。由紧致性，$\Gamma$ 存在模型 $G$；在 $G$ 中 $a^G$ 与 $b^G$ 间无任何有限长路径，故 $G$ 不连通，与 $G\models\Sigma$ 矛盾。
 
 ### 10.3
 
@@ -1934,7 +1934,7 @@ $$
   \bigl((2\mid y)\land 4-y\le 2z\bigr).
 $$
 
-(2) 在实闭域中，$x^2+bx+c=0$ 存在实根当且仅当判别式 $\Delta:=b^2-4c\ge 0$，两实根为 $r_1\le r_2$，满足韦达关系 $r_1+r_2=-b$ 与 $r_1 r_2=c$。至少有一个正根等价于最大根 $r_2=\frac{-b+\sqrt{\Delta}}{2}>0$，即 $\sqrt{\Delta}>b$：
+(2) 在实闭域中，$x^2+bx+c=0$ 存在实根当且仅当判别式 $\Delta\coloneqq b^2-4c\ge 0$，两实根为 $r_1\le r_2$，满足韦达关系 $r_1+r_2=-b$ 与 $r_1 r_2=c$。至少有一个正根等价于最大根 $r_2=\frac{-b+\sqrt{\Delta}}{2}>0$，即 $\sqrt{\Delta}>b$：
 
 - 当 $b<0$ 时，$\sqrt{\Delta}\ge 0 > b$ 自动成立，故只需 $\Delta\ge 0$；
 - 当 $b\ge 0$ 时，$\sqrt{\Delta}>b \iff \Delta > b^2 \iff b^2-4c > b^2 \iff c < 0$（此时自动有 $\Delta = b^2-4c > 0$）。
@@ -1947,17 +1947,17 @@ $$
 
 ### 10.4
 
-将可数顶点集排为序列 $V=\{v_1,v_2,v_3,\dots\}$，记前缀导出子图 $G_m:=G[\{v_1,\dots,v_m\}]$（$m\ge 0$，约定 $G_0$ 为空图）。构造一棵有根着色树 $\mathcal{T}$：第 $m$ 层节点全体为 $G_m$ 的所有合法 $k$-着色映射 $c:\{v_1,\dots,v_m\}\to[k]$（第 $0$ 层仅有唯一根节点——空映射 $\varnothing$）；若 $m\ge 1$，将第 $m$ 层着色 $c$ 的父节点定义为其在前缀 $\{v_1,\dots,v_{m-1}\}$ 上的限制 $c|_{\{v_1,\dots,v_{m-1}\}}$（显为 $G_{m-1}$ 的合法着色）。
+将可数顶点集排为序列 $V=\{v_1,v_2,v_3,\dots\}$，记前缀导出子图 $G_m\coloneqq G[\{v_1,\dots,v_m\}]$（$m\ge 0$，约定 $G_0$ 为空图）。构造一棵有根着色树 $\mathcal{T}$：第 $m$ 层节点全体为 $G_m$ 的所有合法 $k$-着色映射 $c:\{v_1,\dots,v_m\}\to[k]$（第 $0$ 层仅有唯一根节点——空映射 $\varnothing$）；若 $m\ge 1$，将第 $m$ 层着色 $c$ 的父节点定义为其在前缀 $\{v_1,\dots,v_{m-1}\}$ 上的限制 $c|_{\{v_1,\dots,v_{m-1}\}}$（显为 $G_{m-1}$ 的合法着色）。
 
-验证 König 无穷树引理的两条前提：（a）树 $\mathcal{T}$ 含无穷多节点，因假设每个有限子图 $G_m$ 都至少有 $1$ 个合法 $k$-着色，故每一层 $m\ge 0$ 皆非空；（b）树 $\mathcal{T}$ 有限分支，因每个第 $m$ 层节点扩展至 $v_{m+1}$ 时至多有 $k$ 种颜色可选，从而至多有 $k$ 个孩子。由 König 引理（从根节点出发递归选取具有无穷多后代的孩子：若某节点有无穷多后代而有限个孩子全只有有限后代，则总后代数有限，矛盾），$\mathcal{T}$ 必含一条无穷路径 $\varnothing = c_0 \subset c_1 \subset c_2 \subset \cdots$。
+验证 König 无穷树引理的两条前提：(a) 树 $\mathcal{T}$ 含无穷多节点，因假设每个有限子图 $G_m$ 都至少有 $1$ 个合法 $k$-着色，故每一层 $m\ge 0$ 皆非空；(b) 树 $\mathcal{T}$ 有限分支，因每个第 $m$ 层节点扩展至 $v_{m+1}$ 时至多有 $k$ 种颜色可选，从而至多有 $k$ 个孩子。由 König 引理（从根节点出发递归选取具有无穷多后代的孩子：若某节点有无穷多后代而有限个孩子全只有有限后代，则总后代数有限，矛盾），$\mathcal{T}$ 必含一条无穷路径 $\varnothing = c_0 \subset c_1 \subset c_2 \subset \cdots$。
 
-令 $c^* := \bigcup_{m\ge 0} c_m : V\to[k]$。由于相邻着色互为扩张，$c^*$ 是良定义的全局着色；对任意边 $v_i v_j\in E$，取 $m=\max(i,j)$，则 $c^*(v_i)=c_m(v_i)\neq c_m(v_j)=c^*(v_j)$，故 $c^*$ 确为 $G$ 的合法 $k$-着色。
+令 $c^* \coloneqq \bigcup_{m\ge 0} c_m : V\to[k]$。由于相邻着色互为扩张，$c^*$ 是良定义的全局着色；对任意边 $v_i v_j\in E$，取 $m=\max(i,j)$，则 $c^*(v_i)=c_m(v_i)\neq c_m(v_j)=c^*(v_j)$，故 $c^*$ 确为 $G$ 的合法 $k$-着色。
 
 ### 10.5
 
-(1) 设 $T\vdash H\leftrightarrow\Box H$，特别地其反向蕴含为 $T\vdash\Box H\to H$。直接对句子 $\varphi:=H$ 调用定理 10.18(1)（Löb 定理），立即推出 $T\vdash H$！（可见与不可证的 Gödel 句 $G\leftrightarrow\neg\Box G$ 截然相反，“断言自身可证”的 Henkin 句恰是可证定理。）
+(1) 设 $T\vdash H\leftrightarrow\Box H$，特别地其反向蕴含为 $T\vdash\Box H\to H$。直接对句子 $\varphi\coloneqq H$ 调用定理 10.18(1)（Löb 定理），立即推出 $T\vdash H$。（可见与不可证的 Gödel 句 $G\leftrightarrow\neg\Box G$ 相反，“断言自身可证”的 Henkin 句恰是可证定理。）
 
-(2) 考察 $\bot$ 的否定 $\neg\bot$（即 $0\neq S(0)$，恰为 Robinson $Q$ 的公理之一），它是 $T$ 的定理！取 $\neg\bot$ 的一个固定 $T$-证明编码 $q_0\in{\mathbb{N}}$，则由 $\mathrm{Prf}_T$ 的表示性有 $T\vdash \mathrm{Prf}_T(\overline{q_0},\overline{\ulcorner\neg\bot\urcorner})$。又因 $T$ 一致，对每个有限自然数 $k<q_0$，$k$ 都不是 $\bot$ 的证明编码，故 $T\vdash\neg\mathrm{Prf}_T(\overline{k},\overline{\ulcorner\bot\urcorner})$，合并得 $T\vdash\forall y<\overline{q_0}\,\neg\mathrm{Prf}_T(y,\overline{\ulcorner\bot\urcorner})$。正如定理 10.17 第二步那样，对任意 $y$ 分 $y<\overline{q_0}$ 与 $\overline{q_0}\le y$ 两种情形：前者否决 $\mathrm{Prf}_T(y,\overline{\ulcorner\bot\urcorner})$，后者由 $z=\overline{q_0}\le y$ 否决 $\forall z\le y\,\neg\mathrm{Prf}_T(z,\overline{\ulcorner\neg\bot\urcorner})$。因此
+(2) 考察 $\bot$ 的否定 $\neg\bot$（即 $0\neq S(0)$，恰为 Robinson $Q$ 的公理之一），它是 $T$ 的定理。取 $\neg\bot$ 的一个固定 $T$-证明编码 $q_0\in{\mathbb{N}}$，则由 $\mathrm{Prf}_T$ 的表示性有 $T\vdash \mathrm{Prf}_T(\overline{q_0},\overline{\ulcorner\neg\bot\urcorner})$。又因 $T$ 一致，对每个有限自然数 $k<q_0$，$k$ 都不是 $\bot$ 的证明编码，故 $T\vdash\neg\mathrm{Prf}_T(\overline{k},\overline{\ulcorner\bot\urcorner})$，合并得 $T\vdash\forall y<\overline{q_0}\,\neg\mathrm{Prf}_T(y,\overline{\ulcorner\bot\urcorner})$。正如定理 10.17 第二步那样，对任意 $y$ 分 $y<\overline{q_0}$ 与 $\overline{q_0}\le y$ 两种情形：前者否决 $\mathrm{Prf}_T(y,\overline{\ulcorner\bot\urcorner})$，后者由 $z=\overline{q_0}\le y$ 否决 $\forall z\le y\,\neg\mathrm{Prf}_T(z,\overline{\ulcorner\neg\bot\urcorner})$。因此
 
 $$
 T \vdash \neg\exists y\,\Bigl(\mathrm{Prf}_T(y,\overline{\ulcorner\bot\urcorner})
@@ -2084,7 +2084,7 @@ M=8: UNSAT (lemmas=13)
 M=9: SAT starts=[0, 2, 5, 7] (lemmas=6)
 ```
 
-当截止期 $M=8$ 小于总耗时 $9$ 时，`DPLL(T)` 经 $13$ 条负环冲突引理学习自动剪枝全部排列分支，严格判定不可满足；放宽至 $M=9$ 后，求解器学习 $6$ 条负环引理即锁定无隙紧凑调度 $t=(0,2,5,7)$（占用区间依次为 $[0,2),[2,5),[5,7),[7,9)$），与全部优先约束、边界与单机互斥断言逐一吻合。
+当截止期 $M=8$ 小于总耗时 $9$ 时，`DPLL(T)` 经 $13$ 条负环冲突引理学习自动剪枝全部排列分支，严格判定不可满足；放宽至 $M=9$ 后，求解器学习 $6$ 条负环引理即求得无空闲调度 $t=(0,2,5,7)$（占用区间依次为 $[0,2),[2,5),[5,7),[7,9)$），与全部优先约束、边界与单机互斥断言逐一吻合。
 
 ## 第 11 章\quad形式语言、时序逻辑、可计算性与 Kolmogorov 复杂度
 
@@ -2092,7 +2092,7 @@ M=9: SAT starts=[0, 2, 5, 7] (lemmas=6)
 
 定义 $5$ 状态 DFA $M_5=(Q,\{0,1\},\delta,0,\{0\})$，其中 $Q=\{0,1,2,3,4\}$，$\delta(r,b)=(2r+b)\bmod 5$。对串长归纳立知读完串 $w$ 后所处状态恰为 $w$ 的无符号二进制值模 $5$ 的余数，故 $L(M_5)=L_5$，于是 $\mathrm{ind}(\sim_{L_5})\le 5$。
 
-为证 $\mathrm{ind}(\sim_{L_5})\ge 5$，任取 $5$ 个代表前缀 $u_0=\varepsilon, u_1=1, u_2=10, u_3=11, u_4=100$，其数值模 $5$ 依次为 $0,1,2,3,4$。对任意两不同余数 $r,s\in\{0,1,2,3,4\}$（$r\neq s$），取 $3$ 位二进制串 $w_r$ 表示非负整数 $b_r := (-8r)\bmod 5 \in\{0,1,2,3,4\}$（因 $4 < 2^3=8$，必可写为恰 $3$ 位二进制串，不足高位补 $0$）。将 $w_r$ 接在余数 $s$ 之后，所得新余数为
+为证 $\mathrm{ind}(\sim_{L_5})\ge 5$，任取 $5$ 个代表前缀 $u_0=\varepsilon, u_1=1, u_2=10, u_3=11, u_4=100$，其数值模 $5$ 依次为 $0,1,2,3,4$。对任意两不同余数 $r,s\in\{0,1,2,3,4\}$（$r\neq s$），取 $3$ 位二进制串 $w_r$ 表示非负整数 $b_r \coloneqq (-8r)\bmod 5 \in\{0,1,2,3,4\}$（因 $4 < 2^3=8$，必可写为恰 $3$ 位二进制串，不足高位补 $0$）。将 $w_r$ 接在余数 $s$ 之后，所得新余数为
 
 $$
 (8s + b_r) \bmod 5 = 8(s - r) \bmod 5.
@@ -2129,13 +2129,13 @@ $$
 
 **(a) $L_{\mathrm{reg}}$ 不可判定**。由于空语言 $\emptyset$ 是正则语言，而上下文无关语言 $\{0^n 1^n : n\ge 0\}\in\mathsf{RE}$ 不是正则语言，故 $\mathcal{P}_{\mathrm{reg}}$ 是 $\mathsf{RE}$ 的非平凡语义子族，由定理 11.14（Rice 定理）立知 $L_{\mathrm{reg}}$ 不可判定。给出从 $\mathrm{HALT}_{\mathrm{TM}}$ 的显式归约：给定 $\langle M,w\rangle$，构造新机器 $M'$，在输入 $x$ 上先模拟 $M(w)$；若 $M(w)$ 停机，则检查 $x$ 是否形如 $0^n 1^n$（是则接受，否则拒绝）。于是若 $M(w)$ 停机，则 $L(M')=\{0^n 1^n\}$ 非正则（$\langle M'\rangle\notin L_{\mathrm{reg}}$）；若 $M(w)$ 不停机，则 $L(M')=\emptyset$ 正则（$\langle M'\rangle\in L_{\mathrm{reg}}$）。故若 $L_{\mathrm{reg}}$ 可判定，翻转其输出便判定 $\mathrm{HALT}_{\mathrm{TM}}$，矛盾。
 
-**(b) $L_{100}$ 可判定**。Rice 定理不适用于 $L_{100}$，因为“前 $100$ 步访问状态 $q^*$”依赖机器的内部执行轨迹与状态名（语法/计算过程性质），而非仅依赖最终语言 $L(M)$——两台识别同一空语言的图灵机完全可能一台在 $100$ 步内经过 $q^*$ 而另一台不经过。其判定器极简单：在输入 $\langle M\rangle$ 上用通用机 $U$ 模拟 $M(\varepsilon)$ 至多 $100$ 步，实时监控当前状态是否等于 $q^*$；若 $100$ 步内触及 $q^*$ 则接受，否则（含提前停机或满 $100$ 步未触及）一律拒绝。该模拟器总在有限步内终止，故 $L_{100}\in\mathsf{R}$。
+**(b) $L_{100}$ 可判定**。Rice 定理不适用于 $L_{100}$，因为“前 $100$ 步访问状态 $q^*$”依赖机器的内部执行轨迹与状态名（语法/计算过程性质），而非仅依赖最终语言 $L(M)$——两台识别同一空语言的图灵机完全可能一台在 $100$ 步内经过 $q^*$ 而另一台不经过。其判定器较为简单：在输入 $\langle M\rangle$ 上用通用机 $U$ 模拟 $M(\varepsilon)$ 至多 $100$ 步，实时监控当前状态是否等于 $q^*$；若 $100$ 步内触及 $q^*$ 则接受，否则（含提前停机或满 $100$ 步未触及）一律拒绝。该模拟器总在有限步内终止，故 $L_{100}\in\mathsf{R}$。
 
 ### 11.5
 
 对每个 $x\in\{0,1\}^*$，使 $V(r)=x$ 的合法程序 $r$ 恰好与使 $U(p)=x$ 的程序 $p$ 一一对应（经比特复写映射 $p\mapsto r$），且恒有 $|r|=2|p|$。取最短程序立得 $C_V(x)=2C_U(x)$，从而 $C_V(x)-C_U(x)=C_U(x)$。由定理 11.18(1)，对任意正整数 $n$ 存在 $n$ 位串 $x_n$ 满足 $C_U(x_n)\ge n$，于是 $C_V(x_n)-C_U(x_n)\ge n\to\infty$，差值无界。这表明：仅有“可计算模拟”并不足以保证常数不变性，必须要求模拟机能以固定长前缀接原样程序执行。
 
-现证忙碌海狸增长压制定理。给定任意全可计算函数 $f:{\mathbb{N}}\to{\mathbb{N}}$，定义单调严格递增全可计算函数 $F(n):=1+\sum_{k=0}^{n} f(k)$，并取一台计算 $F$ 的确定单带图灵机 $M_F$（设其有 $c_1$ 个状态，以一元记法 $1^n$ 为输入并输出 $1^{F(n)}$ 后停机）。另构造固定状态数 $c_2$ 的翻倍机 $M_{\mathrm{dbl}}$（将 $1^n$ 变为 $1^{2n}$）与空带生成机 $G_n$（用 $n$ 个状态在空白带上连续写 $n$ 个 $1$）。将机器串接为复合单带机 $N_n := G_n \to M_{\mathrm{dbl}} \to M_F$：总状态数为 $n + c_f$（其中常数 $c_f:=c_1+c_2$ 仅依赖 $f$）。机器 $N_n$ 从空白带出发必然停机，且停机时至少已向纸带输出 $F(2n)$ 个 $1$，故其步数至少为 $F(2n) > f(2n) \ge f(n)$，即对一切 $n\ge 1$ 有 $S(n+c_f) \ge F(2n) > f(n)$。取新全可计算函数 $\tilde{f}(n):=n\cdot f(n+c_f)$ 重复上述论证，对所有 $m\ge c_{\tilde{f}}+c_f$（令 $n=m-c_{\tilde{f}}$）可得 $S(m) > \tilde{f}(m-c_{\tilde{f}})$，由此立得 $\lim_{n\to\infty} S(n)/f(n)=\infty$。
+现证忙碌海狸函数的超可计算增长性质。给定任意全可计算函数 $f:{\mathbb{N}}\to{\mathbb{N}}$，定义单调严格递增全可计算函数 $F(n)\coloneqq1+\sum_{k=0}^{n} f(k)$，并取一台计算 $F$ 的确定单带图灵机 $M_F$（设其有 $c_1$ 个状态，以一元记法 $1^n$ 为输入并输出 $1^{F(n)}$ 后停机）。另构造固定状态数 $c_2$ 的翻倍机 $M_{\mathrm{dbl}}$（将 $1^n$ 变为 $1^{2n}$）与空带生成机 $G_n$（用 $n$ 个状态在空白带上连续写 $n$ 个 $1$）。将机器串接为复合单带机 $N_n \coloneqq G_n \to M_{\mathrm{dbl}} \to M_F$：总状态数为 $n + c_f$（其中常数 $c_f\coloneqq c_1+c_2$ 仅依赖 $f$）。机器 $N_n$ 从空白带出发必然停机，且停机时至少已向纸带输出 $F(2n)$ 个 $1$，故其步数至少为 $F(2n) > f(2n) \ge f(n)$，即对一切 $n\ge 1$ 有 $S(n+c_f) \ge F(2n) > f(n)$。取新全可计算函数 $\tilde{f}(n)\coloneqq n\cdot f(n+c_f)$ 重复上述论证，对所有 $m\ge c_{\tilde{f}}+c_f$（令 $n=m-c_{\tilde{f}}$）可得 $S(m) > \tilde{f}(m-c_{\tilde{f}})$，由此立得 $\lim_{n\to\infty} S(n)/f(n)=\infty$。
 
 ### 11.6
 
@@ -2293,13 +2293,13 @@ Print bug lasso: pref=[0, 1, 2], cyc=[2, 1, 2]
 Print cap-1 safe: true
 ```
 
-分划细化确认标准 $5$ 状态与冗余 $10$ 状态模 $5$ 自动机均坍缩至唯一 $5$ 个等价类（且 $r$ 与 $r+5$ 同类）；打印任务模型在未限制缺纸次数时检出无限重试套索 $0\to (1\to 2)^\omega$，增设重试状态 $4$ 后接受环彻底消除，验证了 $\mathrm{G}(\text{start}\to\mathrm{F}\,\text{done})$。
+分划细化确认标准 $5$ 状态与冗余 $10$ 状态模 $5$ 自动机均归约为唯一 $5$ 个等价类（且 $r$ 与 $r+5$ 同类）；打印任务模型在未限制缺纸次数时检出无限重试套索 $0\to (1\to 2)^\omega$，增设重试状态 $4$ 后接受环被消除，验证了 $\mathrm{G}(\text{start}\to\mathrm{F}\,\text{done})$。
 
 ## 第 12 章\quad经典时间空间复杂度与描述复杂度
 
 ### 12.1
 
-设 $L\in\mathsf{P}$ 由多项式时间确定机 $M$ 判定。取空证书 $y=\varepsilon$ 并令验证器 $V(x,y):=M(x)$，立得 $L\in\mathsf{NP}$。又因为翻转 $M$ 的输出即得 $\overline{L}$ 的多项式时间判定器，故 $\mathsf{P}$ 对补封闭：$\overline{L}\in\mathsf{P}\subseteq\mathsf{NP}$，从而 $L\in\mathsf{coNP}$。于是 $\mathsf{P}\subseteq\mathsf{NP}\cap\mathsf{coNP}$。
+设 $L\in\mathsf{P}$ 由多项式时间确定机 $M$ 判定。取空证书 $y=\varepsilon$ 并令验证器 $V(x,y)\coloneqq M(x)$，立得 $L\in\mathsf{NP}$。又因为翻转 $M$ 的输出即得 $\overline{L}$ 的多项式时间判定器，故 $\mathsf{P}$ 对补封闭：$\overline{L}\in\mathsf{P}\subseteq\mathsf{NP}$，从而 $L\in\mathsf{coNP}$。于是 $\mathsf{P}\subseteq\mathsf{NP}\cap\mathsf{coNP}$。
 
 再证 $\mathsf{NP}\subseteq\mathsf{PSPACE}$（取补及 $\mathsf{PSPACE}$ 对补封闭同时给出 $\mathsf{coNP}\subseteq\mathsf{PSPACE}$）：设 $L\in\mathsf{NP}$ 对应多项式时间验证器 $V(x,y)$，证书长 $p(|x|)$ 且运行时间不超过 $q(|x|)$。构造确定机依次按字典序枚举全部 $2^{p(|x|)}$ 个证书 $y\in\{0,1\}^{p(|x|)}$，对每个 $y$ 模拟 $V(x,y)$ 并在每次试验结束后擦除复用工作带。因模拟 $V(x,y)$ 耗时不超过 $q(|x|)$，至多访问 $q(|x|)$ 个带格，故总工作空间为 $O(p(|x|)+q(|x|))=\operatorname{poly}(|x|)$，即 $L\in\mathsf{PSPACE}$。
 
@@ -2318,7 +2318,7 @@ Print cap-1 safe: true
 
 ### 12.3
 
-**$\mathrm{PATH}$ 的 $\mathsf{NL}$-完全性**：成员性 $\mathrm{PATH}\in\mathsf{NL}$ 显见——从 $u=s$ 开始维护当前顶点编号与步数计数器（共 $O(\log n)$ 位），每步非确定猜一条出边 $(u,v)$ 更新 $u\leftarrow v$，若在 $n-1$ 步内到达 $t$ 即接受。困难性：任取 $L\in\mathsf{NL}$ 及 $O(\log n)$ 空间非确定机 $M$。给定输入 $x$（$|x|=n$），构造对数空间归约机输出配置图 $G_{M,x}$ 及起终点 $(c_{\mathrm{start}},c_{\mathrm{acc}})$：由于每个格局仅占 $c\log n$ 位，归约机只需按序枚举全部格局对 $(C,C')$（用两个 $c\log n$ 位计数器），逐对检查 $C\to C'$ 是否为 $M$ 在 $x$ 上的合法单步转移并流式输出邻接表，无需在工作带存整张图！工作空间 $O(\log n)$，且 $x\in L\iff \langle G_{M,x},c_{\mathrm{start}},c_{\mathrm{acc}}\rangle\in\mathrm{PATH}$。
+**$\mathrm{PATH}$ 的 $\mathsf{NL}$-完全性**：成员性 $\mathrm{PATH}\in\mathsf{NL}$ 显见——从 $u=s$ 开始维护当前顶点编号与步数计数器（共 $O(\log n)$ 位），每步非确定猜一条出边 $(u,v)$ 更新 $u\leftarrow v$，若在 $n-1$ 步内到达 $t$ 即接受。困难性：任取 $L\in\mathsf{NL}$ 及 $O(\log n)$ 空间非确定机 $M$。给定输入 $x$（$|x|=n$），构造对数空间归约机输出配置图 $G_{M,x}$ 及起终点 $(c_{\mathrm{start}},c_{\mathrm{acc}})$：由于每个格局仅占 $c\log n$ 位，归约机只需按序枚举全部格局对 $(C,C')$（用两个 $c\log n$ 位计数器），逐对检查 $C\to C'$ 是否为 $M$ 在 $x$ 上的合法单步转移并流式输出邻接表，无需在工作带存整张图。工作空间为 $O(\log n)$，且 $x\in L\iff \langle G_{M,x},c_{\mathrm{start}},c_{\mathrm{acc}}\rangle\in\mathrm{PATH}$。
 
 **Savitch 基例允许 $0$ 步与时间上界**：最短路径长度 $d$ 未必恰好是 $2$ 的幂（例如 $d=3$ 须拆为 $2+1$，而 $1$ 步再拆为 $1+0$）。允许 $k=0$ 时以 $u=v$ 为真（$0$ 步可达），即可用“至多 $2^k$ 步”统一覆盖任意 $\le 2^k$ 的真实路长。设配置图顶点数为 $N\le 2^{c s(n)}$，令 $T(k)$ 为调用 $\mathrm{Reach}(u,v,k)$ 的最坏步数。每层遍历全部 $N$ 个中点 $w$，每个中点最多引发 $2$ 次 $k-1$ 层调用，故 $T(k)\le 2N\,T(k-1) + O(N s(n))$，展开至 $k=\lceil\log_2 N\rceil=O(s(n))$ 得
 
@@ -2346,12 +2346,12 @@ $$
 **(2) 连通性不可由 $\mathrm{FO}$ 定义**：反设存在一阶句 $\varphi_{\mathrm{conn}}$ 在所有（含有限与无限）图中，至少对全部有限图精确刻画连通性；实则稍作加强，若存在 $\varphi_{\mathrm{conn}}$ 对任意图（甚至仅针对有限图）成立当且仅当图连通，考察扩充两个常元 $c,d$ 的一阶理论
 
 $$
-\Gamma := \{\varphi_{\mathrm{conn}}\} \cup \{\neg\delta_m(c,d) : m\ge 0\},
+\Gamma \coloneqq \{\varphi_{\mathrm{conn}}\} \cup \{\neg\delta_m(c,d) : m\ge 0\},
 $$
 
-其中 $\delta_m(c,d)$ 为表达“$c$ 与 $d$ 之间存在长为 $m$ 的路径”的一阶公式（$\delta_0(c,d):= (c=d)$，$\delta_m(c,d):=\exists v_1\cdots\exists v_{m-1}(E(c,v_1)\land\dots\land E(v_{m-1},d))$）。对 $\Gamma$ 的任意有限子集 $\Gamma_0$，设其中出现的最大路径长为 $M$，取长 $M+1$ 的有限连通链图并将 $c,d$ 置为两端点即构成 $\Gamma_0$ 的有限模型！由一阶逻辑紧致性定理（第 10 章），$\Gamma$ 有模型 $\mathcal{M}$；但在 $\mathcal{M}$ 中 $c$ 与 $d$ 无任何有限路径相连故不连通，若仅限于有限图语义，也可直接用长 $2^{q+1}$ 圈 $C_{2^{q+1}}$ 与两个不交长 $2^q$ 圈 $C_{2^q}\sqcup C_{2^q}$ 作 $q$ 轮 Ehrenfeucht–Fra\"issé 博弈：复制者总保持同构半径邻域，证明任何量词秩 $\le q$ 的 $\mathrm{FO}$ 句都无法区分二者，从而有限图连通性不在 $\mathrm{FO}$ 内。
+其中 $\delta_m(c,d)$ 为表达“$c$ 与 $d$ 之间存在长为 $m$ 的路径”的一阶公式（$\delta_0(c,d)\coloneqq (c=d)$，$\delta_m(c,d)\coloneqq\exists v_1\cdots\exists v_{m-1}(E(c,v_1)\land\dots\land E(v_{m-1},d))$）。对 $\Gamma$ 的任意有限子集 $\Gamma_0$，设其中出现的最大路径长为 $M$，取长 $M+1$ 的有限连通链图并将 $c,d$ 置为两端点即构成 $\Gamma_0$ 的有限模型。由一阶逻辑紧致性定理（第 10 章），$\Gamma$ 有模型 $\mathcal{M}$；但在 $\mathcal{M}$ 中 $c$ 与 $d$ 无任何有限路径相连故不连通，若仅限于有限图语义，也可直接用长 $2^{q+1}$ 圈 $C_{2^{q+1}}$ 与两个不交长 $2^q$ 圈 $C_{2^q}\sqcup C_{2^q}$ 作 $q$ 轮 Ehrenfeucht–Fra\"issé 博弈：复制者总保持同构半径邻域，证明任何量词秩 $\le q$ 的 $\mathrm{FO}$ 句都无法区分二者，从而有限图连通性不在 $\mathrm{FO}$ 内。
 
-**(3) 连通性在无序 $\mathrm{FO}(\mathrm{LFP})$ 中**：定义二元可达关系 $R(x,y) := [\mathrm{lfp}_{R,x,y}\,(x=y \lor E(x,y) \lor \exists z\,(R(x,z)\land E(z,y)))](x,y)$（$R$ 仅正出现），则连通性即 $\forall x\forall y\,R(x,y)$，完全无需内置线序。
+**(3) 连通性在无序 $\mathrm{FO}(\mathrm{LFP})$ 中**：定义二元可达关系 $R(x,y) \coloneqq [\mathrm{lfp}_{R,x,y}\,(x=y \lor E(x,y) \lor \exists z\,(R(x,z)\land E(z,y)))](x,y)$（$R$ 仅正出现），则连通性即 $\forall x\forall y\,R(x,y)$，完全无需内置线序。
 
 ### 12.6
 
@@ -2463,7 +2463,7 @@ IS counts c_0..c_5: [1, 2, 3, 4, 4, 4]
 Certify 0 -/-> 5: unreach=true
 ```
 
-加入回边 $(4,1)$ 后，路径 $4\to 1\to 2\to 3$ 恰长 $3$ 步，故 $k=1$（至多 $2$ 步）返回假而 $k=2$（至多 $4$ 步）返回真；顶点 $0$ 无入边，在 $k=3$ 时 Savitch 需穷举全部中点组合，调用数飙升至 $374$ 次（印证 $2^{O(s^2)}$ 时间与 $O(s^2)$ 空间的权衡）。在双分量图上，归纳计数精确给出 $[1,2,3,4,4,4]$ 并在核验全部 $c_5=4$ 个可达点后确证 $5$ 不可达，与 BFS 结果完全一致。
+加入回边 $(4,1)$ 后，路径 $4\to 1\to 2\to 3$ 恰长 $3$ 步，故 $k=1$（至多 $2$ 步）返回假而 $k=2$（至多 $4$ 步）返回真；顶点 $0$ 无入边，在 $k=3$ 时 Savitch 需穷举全部中点组合，调用数增至 $374$ 次（印证 $2^{O(s^2)}$ 时间与 $O(s^2)$ 空间的权衡）。在双分量图上，归纳计数精确给出 $[1,2,3,4,4,4]$ 并在核验全部 $c_5=4$ 个可达点后确证 $5$ 不可达，与 BFS 结果完全一致。
 
 ## 第 13 章\quad电路、通信、证明复杂度与细粒度/参数化硬度
 
@@ -2472,16 +2472,16 @@ Certify 0 -/-> 5: unreach=true
 利用第 11 章的不可判定停机语言 $\mathrm{HALT}_{\mathrm{TM}}$，将全体图灵机-输入对 $\langle M,w\rangle$ 按标准二进制无前导零解释与正整数 $n\in{\mathbb{N}}_+$ 一一对应，定义一元语言
 
 $$
-U_{\mathrm{HALT}} := \bigl\{1^n : n\text{ 对应的 }\langle M,w\rangle\in\mathrm{HALT}_{\mathrm{TM}}\bigr\}.
+U_{\mathrm{HALT}} \coloneqq \bigl\{1^n : n\text{ 对应的 }\langle M,w\rangle\in\mathrm{HALT}_{\mathrm{TM}}\bigr\}.
 $$
 
 因为映射 $\langle M,w\rangle\mapsto 1^n$ 可计算（反之亦然），若 $U_{\mathrm{HALT}}$ 可判定则 $\mathrm{HALT}_{\mathrm{TM}}$ 可判定，故 $U_{\mathrm{HALT}}\notin\mathsf{R}$。
 
-然而 $U_{\mathrm{HALT}}\in\mathsf{P}/\mathsf{poly}$！事实上*任何*一元语言 $U\subseteq\{1\}^*$ 都属于 $\mathsf{P}/\mathsf{poly}$：对每个输入长度 $n\ge 1$，若 $1^n\in U$，则令电路 $C_n$ 为常值逻辑与门 $x_1\land x_2\land\cdots\land x_n$（仅在全 $1$ 串上输出 $1$，规模 $n-1$）；若 $1^n\notin U$，则令 $C_n$ 为恒输出 $0$ 的单门电路（规模 $1$）。因为非一致电路定义只要求每个长度 $n$ *存在*小电路 $C_n$，不要求存在统一算法由 $n$ 生成 $C_n$，于是电路族本身充当了无穷多不可计算建议位。反之，由时间层级定理存在可判定却需超多项式电路（甚至结合 Shannon 计数在对角化中于 $\mathsf{EXPSPACE}$ 构造显式高复杂度可判定语言）的语言，故 $\mathsf{R}$ 与 $\mathsf{P}/\mathsf{poly}$ 互不包含。
+然而 $U_{\mathrm{HALT}}\in\mathsf{P}/\mathsf{poly}$。事实上*任何*一元语言 $U\subseteq\{1\}^*$ 都属于 $\mathsf{P}/\mathsf{poly}$：对每个输入长度 $n\ge 1$，若 $1^n\in U$，则令电路 $C_n$ 为常值逻辑与门 $x_1\land x_2\land\cdots\land x_n$（仅在全 $1$ 串上输出 $1$，规模 $n-1$）；若 $1^n\notin U$，则令 $C_n$ 为恒输出 $0$ 的单门电路（规模 $1$）。因为非一致电路定义只要求每个长度 $n$ *存在*小电路 $C_n$，不要求存在统一算法由 $n$ 生成 $C_n$，于是电路族本身充当了无穷多不可计算建议位。反之，由时间层级定理存在可判定却需超多项式电路（甚至结合 Shannon 计数在对角化中于 $\mathsf{EXPSPACE}$ 构造显式高复杂度可判定语言）的语言，故 $\mathsf{R}$ 与 $\mathsf{P}/\mathsf{poly}$ 互不包含。
 
 ### 13.2
 
-**归结可靠性**：设真值赋值 $\alpha$ 同时满足 $C\lor x$ 与 $D\lor\neg x$。反设 $\alpha$ 证伪 $C\lor D$，则 $\alpha(C)=0$ 且 $\alpha(D)=0$。于是为满足 $C\lor x$ 必有 $\alpha(x)=1$，为满足 $D\lor\neg x$ 必有 $\alpha(\neg x)=1$（即 $\alpha(x)=0$），矛盾！故 $\alpha$ 必满足 $C\lor D$。
+**归结可靠性**：设真值赋值 $\alpha$ 同时满足 $C\lor x$ 与 $D\lor\neg x$。反设 $\alpha$ 证伪 $C\lor D$，则 $\alpha(C)=0$ 且 $\alpha(D)=0$。于是为满足 $C\lor x$ 必有 $\alpha(x)=1$，为满足 $D\lor\neg x$ 必有 $\alpha(\neg x)=1$（即 $\alpha(x)=0$），矛盾。故 $\alpha$ 必满足 $C\lor D$。
 
 **$\mathrm{PHP}_2^3$ 的 $10$ 步对称归结反驳**：初始子句包括三只鸽子的存在子句 $P_i=(p_{i,1}\lor p_{i,2})$（$i=1,2,3$）与两洞的互斥子句 $H_{i,j,k}=(\neg p_{i,k}\lor\neg p_{j,k})$（$1\le i<j\le 3,\ k\in\{1,2\}$）。对称消去两洞即在 $10$ 步内导出空子句 $\square$：
 
@@ -2494,19 +2494,19 @@ $$
 
 ### 13.3
 
-考察对角集合 $D:=\{(x,x) : x\in\{0,1\}^n\}$（共 $2^n$ 对，均满足 $\mathrm{EQ}_n(x,x)=1$）。由引理 13.9，最优协议的每片 $1$-叶子对应单色矩形 $A_\ell\times B_\ell$。若某片 $1$-叶子同时包含两条不同的对角输入 $(x,x)$ 与 $(x',x')$（$x\neq x'$），则矩形闭包性迫使 $(x,x')\in A_\ell\times B_\ell$，于是协议对 $(x,x')$ 也输出 $1$，与 $\mathrm{EQ}_n(x,x')=0$ 矛盾！因此每片 $1$-叶子至多覆盖 $D$ 中的 $1$ 个元素，协议至少有 $2^n$ 片 $1$-叶子。当 $n\ge 1$ 时存在不等输入对 $(0^n, 10^{n-1})$，故至少还须有 $1$ 片 $0$-叶子。总叶数 $L\ge 2^n+1$，于是树深 $D(\mathrm{EQ}_n)\ge\lceil\log_2(2^n+1)\rceil = n+1$。
+考察对角集合 $D\coloneqq\{(x,x) : x\in\{0,1\}^n\}$（共 $2^n$ 对，均满足 $\mathrm{EQ}_n(x,x)=1$）。由引理 13.9，最优协议的每片 $1$-叶子对应单色矩形 $A_\ell\times B_\ell$。若某片 $1$-叶子同时包含两条不同的对角输入 $(x,x)$ 与 $(x',x')$（$x\neq x'$），则矩形闭包性迫使 $(x,x')\in A_\ell\times B_\ell$，于是协议对 $(x,x')$ 也输出 $1$，与 $\mathrm{EQ}_n(x,x')=0$ 矛盾。因此每片 $1$-叶子至多覆盖 $D$ 中的 $1$ 个元素，协议至少有 $2^n$ 片 $1$-叶子。当 $n\ge 1$ 时存在不等输入对 $(0^n, 10^{n-1})$，故至少还须有 $1$ 片 $0$-叶子。总叶数 $L\ge 2^n+1$，于是树深 $D(\mathrm{EQ}_n)\ge\lceil\log_2(2^n+1)\rceil = n+1$。
 
 匹配上界的 $(n+1)$ 位协议：甲直接发送全部 $n$ 位输入 $x$，乙比较 $x=y$ 后回传 $1$ 位答案，双方共同获知输出。若放宽为仅需乙输出，乙收到 $x$ 后无需回传，总通信降至 $n$ 位；此时同一片叶子（对话历史 $x$）上乙可根据本地输入 $y$ 输出不同答案，不再要求叶子单色，故额外的 $0$-叶子计数不再适用。
 
 ### 13.4
 
-**Buss 核正确性与规模**：设 $S$ 为图 $G$ 大小不超过 $k$ 的任意顶点覆盖。若 $\deg(v)>k$ 且 $v\notin S$，则为覆盖与 $v$ 关联的全部 $\deg(v)$ 条边，$S$ 必须包含 $v$ 的全部邻居，推出 $|S|\ge\deg(v)\ge k+1$，矛盾！故 $v\in S$，删去 $v$ 及关联边并将预算减 $1$ 严格保持解存在性；孤立点不关联任何边，删去同样等价。每轮删点至少减 $1$ 顶点，总预处理时间 $O(n+m)$ 多项式。规约终止时若 $k\ge 0$ 且所有剩余点度 $\le k$，任意大小 $\le k$ 的覆盖至多覆盖 $k\cdot k=k^2$ 条边，故 $|E'|>k^2$ 必无解；若 $|E'|\le k^2$，由于无孤立点，每条边贡献至多 $2$ 个端点，必有 $|V'|\le 2|E'|\le 2k^2$，构成严格多项式核。
+**Buss 核正确性与规模**：设 $S$ 为图 $G$ 大小不超过 $k$ 的任意顶点覆盖。若 $\deg(v)>k$ 且 $v\notin S$，则为覆盖与 $v$ 关联的全部 $\deg(v)$ 条边，$S$ 必须包含 $v$ 的全部邻居，推出 $|S|\ge\deg(v)\ge k+1$，矛盾。故 $v\in S$，删去 $v$ 及关联边并将预算减 $1$ 严格保持解存在性；孤立点不关联任何边，删去同样等价。每轮删点至少减 $1$ 顶点，总预处理时间 $O(n+m)$ 多项式。规约终止时若 $k\ge 0$ 且所有剩余点度 $\le k$，任意大小 $\le k$ 的覆盖至多覆盖 $k\cdot k=k^2$ 条边，故 $|E'|>k^2$ 必无解；若 $|E'|\le k^2$，由于无孤立点，每条边贡献至多 $2$ 个端点，必有 $|V'|\le 2|E'|\le 2k^2$，构成严格多项式核。
 
-**补集归约破坏 $\mathsf{FPT}$**：在归约 $(G,k)\text{-IS}\mapsto (G,n-k)\text{-VC}$ 中，新参数 $k':=n-k$ 随总顶点数 $n$ 线性增长。代入 $k'$-$\mathrm{VC}$ 的 $O(2^{k'}n)$ 算法得到的时间为 $O(2^{n-k}n)$，对固定 $k$ 仍是关于 $n$ 的指数时间，而非 $f(k)\cdot n^c$。参数化归约要求新参数满足 $k'\le g(k)$（仅依赖原参数 $k$ 而与 $n$ 无关）。
+**补集归约破坏 $\mathsf{FPT}$**：在归约 $(G,k)\text{-IS}\mapsto (G,n-k)\text{-VC}$ 中，新参数 $k'\coloneqq n-k$ 随总顶点数 $n$ 线性增长。代入 $k'$-$\mathrm{VC}$ 的 $O(2^{k'}n)$ 算法得到的时间为 $O(2^{n-k}n)$，对固定 $k$ 仍是关于 $n$ 的指数时间，而非 $f(k)\cdot n^c$。参数化归约要求新参数满足 $k'\le g(k)$（仅依赖原参数 $k$ 而与 $n$ 无关）。
 
 ### 13.5
 
-**深度 $2$ 计算 $\mathrm{PARITY}_n$ 的精确下界**：先设 $D = T_1\lor T_2\lor\cdots\lor T_m$ 是计算 $\mathrm{PARITY}_n$ 的 DNF，每个项 $T_j$ 是若干文字的合取。若某项 $T_j$ 宽度严格小于 $n$，则至少缺失某个变元 $x_i$；任取满足 $T_j$ 的赋值 $a$，将 $a$ 的第 $i$ 位翻转得 $a'$，则 $a'$ 仍满足 $T_j$ 从而 $D(a)=D(a')=1$，但 $\mathrm{PARITY}_n(a)\neq\mathrm{PARITY}_n(a')$，矛盾！故每项 $T_j$ 必须包含全部 $n$ 个变元（宽度恰为 $n$），因此每项至多仅被唯一的真值赋值满足。由于 $\mathrm{PARITY}_n^{-1}(1)$ 恰有 $2^{n-1}$ 个输入，DNF 至少需 $2^{n-1}$ 个项。对 CNF，考察 $\neg\mathrm{PARITY}_n$ 经 De Morgan 律化为计算奇偶取反的 DNF，同理每子句宽 $n$ 且至少需 $2^{n-1}$ 个子句。
+**深度 $2$ 计算 $\mathrm{PARITY}_n$ 的精确下界**：先设 $D = T_1\lor T_2\lor\cdots\lor T_m$ 是计算 $\mathrm{PARITY}_n$ 的 DNF，每个项 $T_j$ 是若干文字的合取。若某项 $T_j$ 宽度严格小于 $n$，则至少缺失某个变元 $x_i$；任取满足 $T_j$ 的赋值 $a$，将 $a$ 的第 $i$ 位翻转得 $a'$，则 $a'$ 仍满足 $T_j$ 从而 $D(a)=D(a')=1$，但 $\mathrm{PARITY}_n(a)\neq\mathrm{PARITY}_n(a')$，矛盾。故每项 $T_j$ 必须包含全部 $n$ 个变元（宽度恰为 $n$），因此每项至多仅被唯一的真值赋值满足。由于 $\mathrm{PARITY}_n^{-1}(1)$ 恰有 $2^{n-1}$ 个输入，DNF 至少需 $2^{n-1}$ 个项。对 CNF，考察 $\neg\mathrm{PARITY}_n$ 经 De Morgan 律化为计算奇偶取反的 DNF，同理每子句宽 $n$ 且至少需 $2^{n-1}$ 个子句。
 
 **从判定电路到见证电路的自归约构造**：设 $C_m$ 为判定长度至多 $m$ 的 $\mathrm{SAT}$ 实例的布尔电路（规模 $p(m)$）。对含 $n$ 个待定变元 $v_1,\dots,v_n$ 的公式 $\phi(u,v)$，串联 $n$ 级电路块：第 $j$ 级接收前缀 $(v_1,\dots,v_{j-1})$，将当前已定比特与 $v_j=1$ 硬连线代入公式 $\phi(u,\cdot)$（用常数大小的布尔门替换固定文字），送入电路 $C_m$ 输出一位比特，直接作为 $v_j$ 的取值并传入后续各级。总电路规模为 $n\cdot(p(m)+O(|\phi|))=\operatorname{poly}(|\phi|)$；按 $j=1,\dots,n$ 归纳可知，只要 $\exists v\,\phi(u,v)=1$，每一步所选的 $v_j$ 均保持剩余子公式可满足，最终输出合法见证 $v$。
 
@@ -2634,7 +2634,7 @@ Buss k=5: forced=[0], kerV=11
 3SAT->OV (N=8, d=6): ov=25, sat=25
 ```
 
-在 $12$ 顶点图上，Buss 核化在 $k=5$ 时立刻锁定高次点 $0$（度 $6>5$）强制入解并缩减预算，而有界搜索树求出精确最小顶点覆盖大小 $7$，与全量 $2^{12}=4096$ 暴力核验完全一致；在 $6$ 变元 $3$-CNF 的中间相遇归约中，左右两半生成的 $8\times 6$ 布尔矩阵 $A,B$ 满足 $A B^\top$ 中零元素个数与全部满足赋值总数同为 $25$，直观印证定理 13.15 的等价性。
+在 $12$ 顶点图上，Buss 核化在 $k=5$ 时立即识别高次点 $0$（度 $6>5$）强制入解并缩减预算，而有界搜索树求出精确最小顶点覆盖大小 $7$，与全量 $2^{12}=4096$ 暴力核验完全一致；在 $6$ 变元 $3$-CNF 的中间相遇归约中，左右两半生成的 $8\times 6$ 布尔矩阵 $A,B$ 满足 $A B^\top$ 中零元素个数与全部满足赋值总数同为 $25$，直观印证定理 13.15 的等价性。
 
 ## 第 14 章\quad计数复杂度与代数复杂度
 
@@ -2698,7 +2698,7 @@ $$
 
 ### 14.4
 
-设自归约关系 $R$ 深度至多 $m=\operatorname{poly}(|x|)$，每步分为 $k=2$ 个子实例 $x_0,x_1$。先用精确计数预言机求 $Z=|W(x)|$；若 $Z=0$ 则报告无解。否则沿树从根向下走 $m$ 步：在节点 $u$ 处查询 $a:=|W(u_0)|$ 与 $b:=|W(u)|=|W(u_0)|+|W(u_1)|$，以精确概率 $a/b$ 进入 $u_0$，以概率 $1-a/b$ 进入 $u_1$。对任一叶解 $y\in W(x)$，沿其唯一路径 $u^{(0)},\dots,u^{(m)}$ 的总采样概率为望远镜乘积
+设自归约关系 $R$ 深度至多 $m=\operatorname{poly}(|x|)$，每步分为 $k=2$ 个子实例 $x_0,x_1$。先用精确计数预言机求 $Z=|W(x)|$；若 $Z=0$ 则报告无解。否则沿树从根向下走 $m$ 步：在节点 $u$ 处查询 $a\coloneqq|W(u_0)|$ 与 $b\coloneqq|W(u)|=|W(u_0)|+|W(u_1)|$，以精确概率 $a/b$ 进入 $u_0$，以概率 $1-a/b$ 进入 $u_1$。对任一叶解 $y\in W(x)$，沿其唯一路径 $u^{(0)},\dots,u^{(m)}$ 的总采样概率为望远镜乘积
 
 $$
 \prod_{t=0}^{m-1} \frac{|W(u^{(t+1)})|}{|W(u^{(t)})|}
@@ -2707,19 +2707,19 @@ $$
 
 即严格均匀分布。
 
-为仅用公平独立随机比特精确模拟事件“以概率 $a/b$ 成功”（$0\le a\le b$，$b\ge 1$），令 $\ell:=\lceil\log_2 b\rceil$（使 $2^{\ell-1}<b\le 2^\ell$）。反复独立抽取 $\ell$ 个随机比特并读作整数 $r\in\{0,1,\dots,2^\ell-1\}$：若 $r\ge b$ 则拒绝重抽；若 $r<b$ 则接受并当且仅当 $r<a$ 时输出 $0$（否则输出 $1$）。条件于 $r<b$，$r$ 在 $\{0,\dots,b-1\}$ 上严格均匀，故输出 $0$ 的概率恰为 $a/b$。每次尝试的接受概率为 $b/2^\ell > 1/2$，故尝试次数服从期望 $<2$ 的几何分布，单步期望消耗随机比特 $<2\ell=O(\log|W(x)|)=\operatorname{poly}(|x|)$，整体为期望多项式时间严格均匀采样器。
+为仅用公平独立随机比特精确模拟事件“以概率 $a/b$ 成功”（$0\le a\le b$，$b\ge 1$），令 $\ell\coloneqq\lceil\log_2 b\rceil$（使 $2^{\ell-1}<b\le 2^\ell$）。反复独立抽取 $\ell$ 个随机比特并读作整数 $r\in\{0,1,\dots,2^\ell-1\}$：若 $r\ge b$ 则拒绝重抽；若 $r<b$ 则接受并当且仅当 $r<a$ 时输出 $0$（否则输出 $1$）。条件于 $r<b$，$r$ 在 $\{0,\dots,b-1\}$ 上严格均匀，故输出 $0$ 的概率恰为 $a/b$。每次尝试的接受概率为 $b/2^\ell > 1/2$，故尝试次数服从期望 $<2$ 的几何分布，单步期望消耗随机比特 $<2\ell=O(\log|W(x)|)=\operatorname{poly}(|x|)$，整体为期望多项式时间严格均匀采样器。
 
 对公式 $\psi=(x\lor y)\land(\neg x\lor z)\land y$，满足赋值恰为 $(0,1,0),(0,1,1),(1,1,1)$ 共 $3$ 个：
 
 - $x=0$ 分支计数 $a=2$，$x=1$ 分支计数 $1$，故以 $2/3$ 选 $x=0$（进而 $y=1$，再公平选 $z\in\{0,1\}$）和 $1/3$ 选 $x=1$（必取 $y=z=1$），三解概率皆为 $1/3$。
-- 若改为在两可满足分支间各以 $1/2$ 均匀分支，则三解概率畸变为 $(1/4, 1/4, 1/2)$，违背均匀性。
+- 若改为在两可满足分支间各以 $1/2$ 均匀分支，则三解概率变为 $(1/4, 1/4, 1/2)$，违背均匀性。
 
 ### 14.5
 
 *紧性构造*：对任意有限子集 $S\subseteq\mathbb{F}$ 与整数 $1\le d\le |S|$，任取 $S$ 中 $d$ 个互异元素 $s_1,\dots,s_d$，定义非零多项式
 
 $$
-P(x_1,\dots,x_n) := \prod_{j=1}^{d} (x_1 - s_j).
+P(x_1,\dots,x_n) \coloneqq \prod_{j=1}^{d} (x_1 - s_j).
 $$
 
 显然 $\deg(P)=d$，且 $P(r_1,\dots,r_n)=0 \iff r_1\in\{s_1,\dots,s_d\}$，其概率恰为 $d/|S|$，说明引理 14.15 的界不可一般性改进。
@@ -2850,7 +2850,7 @@ N=5000: est= 1585.9 rel_err=0.0063
 
 ### 15.1
 
-（a）由定理 15.11，和校验协议在 $m$ 轮、每变量次数至多 $d$、域大小 $|\mathbb{F}|$ 时的可靠性误差来自每轮至多 $d/|\mathbb{F}|$ 的坏挑战概率沿 $m$ 轮取并集界，即总上界为 $md/|\mathbb{F}|$。代入 $m=10, d=2, |\mathbb{F}|=1009$，得可靠性误差上界为
+(a) 由定理 15.11，和校验协议在 $m$ 轮、每变量次数至多 $d$、域大小 $|\mathbb{F}|$ 时的可靠性误差来自每轮至多 $d/|\mathbb{F}|$ 的坏挑战概率沿 $m$ 轮取并集界，即总上界为 $md/|\mathbb{F}|$。代入 $m=10, d=2, |\mathbb{F}|=1009$，得可靠性误差上界为
 
 $$
 \frac{10\times 2}{1009} = \frac{20}{1009} \approx 0.01982.
@@ -2858,7 +2858,7 @@ $$
 
 若希望将可靠性误差压至 $10^{-6}$ 以下，只需在至少 $2\times 10^7$ 元的素域（或扩域）上运行，每轮通信量仅增至 $O(\log p)$ 比特。
 
-（b）对 $\mathsf{RP}$ 算法，当 $x\notin L$ 时单次运行接受概率严格为 $0$，故独立运行 $k=5$ 次后“至少一次接受”的假阳性概率仍严格为 $0$。当 $x\in L$ 时，单次拒绝概率至多 $\tfrac12$，由 $5$ 次运行的独立性，全部拒绝的假阴性概率至多
+(b) 对 $\mathsf{RP}$ 算法，当 $x\notin L$ 时单次运行接受概率严格为 $0$，故独立运行 $k=5$ 次后“至少一次接受”的假阳性概率仍严格为 $0$。当 $x\in L$ 时，单次拒绝概率至多 $\tfrac12$，由 $5$ 次运行的独立性，全部拒绝的假阴性概率至多
 
 $$
 \left(\frac{1}{2}\right)^5 = \frac{1}{32} = 0.03125.
@@ -2879,7 +2879,7 @@ $$
 
 ### 15.3
 
-记 $g_1(X)\in\mathbb{F}_p[X]$ 为真实的第 $1$ 轮一元和多项式（满足 $g_1(0)+g_1(1)=H$），记偏差 $\Delta := H' - H \neq 0$。若验证者忽略次数检验 $\deg(s_1)\le d$，作弊者可在 $\mathbb{F}_p$ 上通过 Lagrange 插值构造满足以下 $p$ 个点值条件的多项式 $s_1(X)$（次数至多 $p-1$）：
+记 $g_1(X)\in\mathbb{F}_p[X]$ 为真实的第 $1$ 轮一元和多项式（满足 $g_1(0)+g_1(1)=H$），记偏差 $\Delta \coloneqq H' - H \neq 0$。若验证者忽略次数检验 $\deg(s_1)\le d$，作弊者可在 $\mathbb{F}_p$ 上通过 Lagrange 插值构造满足以下 $p$ 个点值条件的多项式 $s_1(X)$（次数至多 $p-1$）：
 
 $$
 s_1(0) = g_1(0) + \Delta,
@@ -2889,22 +2889,22 @@ s_1(0) = g_1(0) + \Delta,
   s_1(a) = g_1(a)\ \ (\forall a\in\mathbb{F}_p\setminus\{0,1\}).
 $$
 
-利用有限域上的点值指示多项式可直接写出无须求解线性方程组的显式公式：由 Fermat 小定理，对一切 $a\in\mathbb{F}_p^\times$ 均有 $a^{p-1}=1$，从而 $\delta_0(X) := 1 - X^{p-1}$ 满足 $\delta_0(0)=1$ 且在全部非零域元素处取 $0$。令
+利用有限域上的点值指示多项式可直接写出无须求解线性方程组的显式公式：由 Fermat 小定理，对一切 $a\in\mathbb{F}_p^\times$ 均有 $a^{p-1}=1$，从而 $\delta_0(X) \coloneqq 1 - X^{p-1}$ 满足 $\delta_0(0)=1$ 且在全部非零域元素处取 $0$。令
 
 $$
-s_1(X) := g_1(X) + \Delta\,(1 - X^{p-1}).
+s_1(X) \coloneqq g_1(X) + \Delta\,(1 - X^{p-1}).
 $$
 
 直接核验：
 
-1. 在端点 $0,1$ 处，$s_1(0)+s_1(1) = (g_1(0)+\Delta) + g_1(1) = H + \Delta = H'$，完美骗过验证者的首轮端点和检查；
-2. 对全部 $p-1$ 个非零挑战点 $r\in\mathbb{F}_p^\times$（甚至包括 $r=1$），均有 $\delta_0(r)=0$，故 $s_1(r)=g_1(r)$！
+1. 在端点 $0,1$ 处，$s_1(0)+s_1(1) = (g_1(0)+\Delta) + g_1(1) = H + \Delta = H'$，可以通过验证者的首轮端点和检查；
+2. 对全部 $p-1$ 个非零挑战点 $r\in\mathbb{F}_p^\times$（甚至包括 $r=1$），均有 $\delta_0(r)=0$，故 $s_1(r)=g_1(r)$。
 
-于是自第 $2$ 轮起，作弊者面对的是一个*完全真实*的子和声明 $c_1=g_1(r_1)$，只需诚实执行后续所有轮次便必通过终轮核查。验证者仅在首轮恰巧抽中 $r_1=0$ 时才会察觉，接受假和的概率高达 $1-\frac{1}{p}$（若将偏差 $\Delta$ 拆分至 $0$ 与 $1$ 两点，例如加 $\Delta_0\delta_0(X)+\Delta_1\delta_1(X)$，则逃脱概率为 $1-\frac{2}{p}$）。因此，严格检验 $\deg(s_j)\le d\ll p$ 是保障差多项式 $s_j-g_j$ 根数受控于 $d$ 的生死防线。
+于是自第 $2$ 轮起，作弊者面对的是一个*完全真实*的子和声明 $c_1=g_1(r_1)$，只需诚实执行后续所有轮次便必通过终轮核查。验证者仅在首轮恰巧抽中 $r_1=0$ 时才会察觉，接受假和的概率高达 $1-\frac{1}{p}$（若将偏差 $\Delta$ 拆分至 $0$ 与 $1$ 两点，例如加 $\Delta_0\delta_0(X)+\Delta_1\delta_1(X)$，则逃脱概率为 $1-\frac{2}{p}$）。因此，严格检验 $\deg(s_j)\le d\ll p$ 是保证差多项式 $s_j-g_j$ 根数不超过 $d$ 的关键条件。
 
 ### 15.4
 
-考察奇奇偶线性方程 $x\oplus y\oplus z=1$（即 $x+y+z\equiv 1\pmod 2$），其在 $\{0,1\}^3$ 中的 $4$ 个*不满足*赋值恰为汉明权为偶数的 $(0,0,0),(1,1,0),(1,0,1),(0,1,1)$。它们分别对应禁止子句：
+考察奇校验线性方程 $x\oplus y\oplus z=1$（即 $x+y+z\equiv 1\pmod 2$），其在 $\{0,1\}^3$ 中的 $4$ 个*不满足*赋值恰为 Hamming 权为偶数的 $(0,0,0),(1,1,0),(1,0,1),(0,1,1)$。它们分别对应禁止子句：
 
 $$
 C_1=(x\lor y\lor z),\qquad C_2=(\neg x\lor\neg y\lor z),
@@ -2914,7 +2914,7 @@ $$
 C_3=(\neg x\lor y\lor\neg z),\qquad C_4=(x\lor\neg y\lor\neg z).
 $$
 
-若 $(x,y,z)$ 满足 $x\oplus y\oplus z=1$（汉明权为 $1$ 或 $3$），则它不等于上述任何禁止模式，故 $C_1,\dots,C_4$ 全部为真（满足率 $4/4$）；若 $(x,y,z)$ 违背方程（汉明权为 $0$ 或 $2$），则它精确命中 $4$ 个禁止模式中的唯一一个，使对应唯一一条子句为假、其余 $3$ 条为真（满足率 $3/4$）。例如：
+若 $(x,y,z)$ 满足 $x\oplus y\oplus z=1$（Hamming 权为 $1$ 或 $3$），则它不等于上述任何禁止模式，故 $C_1,\dots,C_4$ 全部为真（满足率 $4/4$）；若 $(x,y,z)$ 违背方程（Hamming 权为 $0$ 或 $2$），则它精确命中 $4$ 个禁止模式中的唯一一个，使对应唯一一条子句为假、其余 $3$ 条为真（满足率 $3/4$）。例如：
 
 - 取 $(1,0,0)$（满足方程）：$C_1=1, C_2=1, C_3=1, C_4=1$，全真；
 - 取 $(0,0,0)$（违背方程）：$C_1=0$，而 $C_2=C_3=C_4=1$，恰 $3$ 真；
@@ -2926,11 +2926,11 @@ $$
 
 ### 15.5
 
-（a）固定随机串 $\omega\in\{0,1\}^{r(n)}$（共 $M=2^{r(n)}=n^c=\operatorname{poly}(n)$ 条）。由于自适应验证者最多查询 $q$ 个二元位置，其查询过程展开为一棵深度至多 $q$ 的满二叉树：深度 $0$ 有 $1$ 个根查询位，深度 $1$ 至多 $2$ 个，…，深度 $q-1$ 至多 $2^{q-1}$ 个，因此该树中可能被触及的全部证明位置并集大小至多 $q'\le \sum_{i=0}^{q-1} 2^i = 2^q-1$（仍是常数）。将该并集去重后记为 $S_\omega$，对 $S_\omega$ 上全部 $2^{|S_\omega|}=O(1)$ 种局部赋值模拟 $V(\varphi;\omega)$ 的自适应运行，即得显式局部约束 $\Psi_\omega$，总归约耗时仍为 $\operatorname{poly}(n)$。
+(a) 固定随机串 $\omega\in\{0,1\}^{r(n)}$（共 $M=2^{r(n)}=n^c=\operatorname{poly}(n)$ 条）。由于自适应验证者最多查询 $q$ 个二元位置，其查询过程展开为一棵深度至多 $q$ 的满二叉树：深度 $0$ 有 $1$ 个根查询位，深度 $1$ 至多 $2$ 个，…，深度 $q-1$ 至多 $2^{q-1}$ 个，因此该树中可能被触及的全部证明位置并集大小至多 $q'\le \sum_{i=0}^{q-1} 2^i = 2^q-1$（仍是常数）。将该并集去重后记为 $S_\omega$，对 $S_\omega$ 上全部 $2^{|S_\omega|}=O(1)$ 种局部赋值模拟 $V(\varphi;\omega)$ 的自适应运行，即得显式局部约束 $\Psi_\omega$，总归约耗时仍为 $\operatorname{poly}(n)$。
 
 保留重复约束的重数至关重要：若两条不同随机串 $\omega_1\neq\omega_2$ 恰好导出相同的约束真值表，在验证者的均匀随机抽样下该约束实际占有 $2/M$ 的概率权；若合并去重，将会改变不同约束的相对权重，从而破坏“约束满足比例精确等于验证者接受概率”这一恒等关系。
 
-（b）**FGLSS 冲突图构造**：设 $L\in\mathsf{PCP}_{1,s}[r(n), q]$（$M=2^{r(n)}=\operatorname{poly}(n)$）。构造无向图 $G_x=(V,E)$：对每条随机串 $\omega\in\{0,1\}^{r(n)}$ 及每一种能使 $V(x;\omega)$ 接受的局部回答元组 $a\in\{0,1\}^q$，建立一个顶点 $(\omega, a)$（顶点数 $|V|\le M\cdot 2^q=\operatorname{poly}(n)$）。在两顶点 $(\omega_1, a_1)$ 与 $(\omega_2, a_2)$ 之间连冲突边，当且仅当：（1）$\omega_1=\omega_2$ 且 $a_1\neq a_2$；或（2）两串查询了同一个证明位置 $i$，但 $a_1$ 与 $a_2$ 对位置 $i$ 给出了矛盾比特。
+(b) **FGLSS 冲突图构造**：设 $L\in\mathsf{PCP}_{1,s}[r(n), q]$（$M=2^{r(n)}=\operatorname{poly}(n)$）。构造无向图 $G_x=(V,E)$：对每条随机串 $\omega\in\{0,1\}^{r(n)}$ 及每一种能使 $V(x;\omega)$ 接受的局部回答元组 $a\in\{0,1\}^q$，建立一个顶点 $(\omega, a)$（顶点数 $|V|\le M\cdot 2^q=\operatorname{poly}(n)$）。在两顶点 $(\omega_1, a_1)$ 与 $(\omega_2, a_2)$ 之间连冲突边，当且仅当：(1) $\omega_1=\omega_2$ 且 $a_1\neq a_2$；或 (2) 两串查询了同一个证明位置 $i$，但 $a_1$ 与 $a_2$ 对位置 $i$ 给出了矛盾比特。
 
 容易验证：任何证明 $\pi$ 在所有接受串 $\omega$ 上诱导出一个无冲突独立集，大小恰为 $M\cdot \mathbb{P}_\omega[V^\pi(x;\omega)=1]$；反之，任意独立集 $I\subseteq V$ 在每条 $\omega$ 至多含一点且所有公共证明位取值一致，故可补全为合法证明 $\pi$，接受概率至少 $|I|/M$。因此最大独立集大小精确满足 $\alpha(G_x) = M\cdot\max_\pi\mathbb{P}_\omega[V^\pi(x;\omega)=1]$：当 $x\in L$ 时 $\alpha(G_x)=M$，当 $x\notin L$ 时 $\alpha(G_x)\le sM$。由此以优于 $s$ 的常数比率近似最大独立集已是 $\mathsf{NP}$-困难（经图幂放大还可推至 $n^{1-\varepsilon}$ 不可近似性）。
 
@@ -3016,7 +3016,7 @@ z^2 == R_z(z^2) in F_17 only on: [0, 1]
 
 ### 16.1
 
-令 $P:=\ket{s}\bra{s}$。由于 $\ket{s}$ 为单位向量（$\braket{s}{s}=1$），$P$ 满足 $P^\dagger=P$ 与幂等性 $P^2=\ket{s}\braket{s}{s}\bra{s}=P$。由此直接验证 $D=2P-I$ 的 Hermitian 性与自逆酉性：
+令 $P\coloneqq\ket{s}\bra{s}$。由于 $\ket{s}$ 为单位向量（$\braket{s}{s}=1$），$P$ 满足 $P^\dagger=P$ 与幂等性 $P^2=\ket{s}\braket{s}{s}\bra{s}=P$。由此直接验证 $D=2P-I$ 的 Hermitian 性与自逆酉性：
 
 $$
 D^\dagger = 2P^\dagger - I = 2P - I = D,
@@ -3030,7 +3030,7 @@ $$
 
 对 $N=4, M=1$，旋转基准角满足 $\sin\theta=\frac{1}{\sqrt{4}}=\frac{1}{2}$，故 $\theta=\frac{\pi}{6}$。由定理 16.10 公式 (16.5)：
 
-- $k=1$ 时：$(2\cdot 1+1)\theta = 3\cdot\frac{\pi}{6} = \frac{\pi}{2}$，命中概率 $p_1 = \sin^2(\pi/2) = 1$（单次查询即可确定性找出目标！）；
+- $k=1$ 时：$(2\cdot 1+1)\theta = 3\cdot\frac{\pi}{6} = \frac{\pi}{2}$，命中概率 $p_1 = \sin^2(\pi/2) = 1$（单次查询即可确定性找出目标）；
 - $k=2$ 时：$(2\cdot 2+1)\theta = 5\cdot\frac{\pi}{6}$，命中概率 $p_2 = \sin^2(5\pi/6) = \frac{1}{4}$。
 
 这是因为 $k=1$ 时态矢量已经精确转至目标轴 $\ket{w}$，继续执行第二次迭代将再逆时针旋转 $2\theta=\pi/3$，越过目标轴转入第二象限（距目标轴偏离 $\pi/3$），导致概率回落至 $\cos^2(\pi/3)=1/4$。
@@ -3051,17 +3051,17 @@ $$
 \rho_A = p\ket{0}\bra{0} + (1-p)\ket{1}\bra{1} = \begin{pmatrix} p & 0 \\ 0 & 1-p \end{pmatrix}.
 $$
 
-其两个本征值为 $p$ 与 $1-p$，故 von Neumann 熵恰等于二元 Shannon 熵：
+其两个特征值为 $p$ 与 $1-p$，故 von Neumann 熵恰等于二元 Shannon 熵：
 
 $$
-S(\rho_A) = h_2(p) := -p\log_2 p - (1-p)\log_2(1-p).
+S(\rho_A) = h_2(p) \coloneqq -p\log_2 p - (1-p)\log_2(1-p).
 $$
 
 当 $p=0$ 或 $p=1$ 时，$\ket{\psi_p}$ 为直积态 $\ket{11}$ 或 $\ket{00}$，$\rho_A$ 为纯态且 $S(\rho_A)=0$；当 $p=\tfrac12$ 时，$\ket{\psi_{1/2}}=\ket{\Phi^+}$ 为最大纠缠 Bell 态，$\rho_A=\tfrac12 I_2$，此时 $S(\rho_A)=-\tfrac12\log_2\tfrac12-\tfrac12\log_2\tfrac12=1$ 比特，达到单量子比特熵的绝对极大值。
 
 ### 16.3
 
-在 Hadamard 基 $\ket{\pm}=\frac{1}{\sqrt{2}}(\ket{0}\pm\ket{1})$ 下，$X\ket{\pm}=\pm\ket{\pm}$ 而 $Z\ket{\pm}=\ket{\mp}$。因此对逻辑态 $\ket{\psi_L}=\alpha\ket{+++}+\beta\ket{---}$，两个生成元 $X_1 X_2$ 与 $X_2 X_3$ 均以本征值 $+1$ 固定 $\ket{\psi_L}$。当第 $j\in\{1,2,3\}$ 位发生单比特相位翻转 $Z_j$ 时，利用 $Z_j X_j = -X_j Z_j$ 读出症状对 $(X_1 X_2, X_2 X_3)$：
+在 Hadamard 基 $\ket{\pm}=\frac{1}{\sqrt{2}}(\ket{0}\pm\ket{1})$ 下，$X\ket{\pm}=\pm\ket{\pm}$ 而 $Z\ket{\pm}=\ket{\mp}$。因此对逻辑态 $\ket{\psi_L}=\alpha\ket{+++}+\beta\ket{---}$，两个生成元 $X_1 X_2$ 与 $X_2 X_3$ 均以特征值 $+1$ 固定 $\ket{\psi_L}$。当第 $j\in\{1,2,3\}$ 位发生单比特相位翻转 $Z_j$ 时，利用 $Z_j X_j = -X_j Z_j$ 读出症状对 $(X_1 X_2, X_2 X_3)$：
 
 - 无错：$(+1,+1)$；  $Z_1$ 错误：$(-1,+1)$；
 - $Z_2$ 错误：$(-1,-1)$；  $Z_3$ 错误：$(+1,-1)$。
@@ -3089,7 +3089,7 @@ $$
 
 ### 16.4
 
-令 $\alpha := y/Q$，假设既约分数 $s/r$（$r\ge 1, \gcd(s,r)=1$）满足 $|\alpha - s/r| < \frac{1}{2r^2}$。设 $p_k/q_k$ 是 $\alpha$ 的连分数展开中满足 $q_k \le r < q_{k+1}$ 的渐近分数（若 $\alpha$ 为有限连分数最后一项 $p_m/q_m=\alpha$ 且 $q_m\le r$，只需检验 $s/r=p_m/q_m$）。反设 $s/r \neq p_k/q_k$，则整数 $|s q_k - r p_k| \ge 1$，从而
+令 $\alpha \coloneqq y/Q$，假设既约分数 $s/r$（$r\ge 1, \gcd(s,r)=1$）满足 $|\alpha - s/r| < \frac{1}{2r^2}$。设 $p_k/q_k$ 是 $\alpha$ 的连分数展开中满足 $q_k \le r < q_{k+1}$ 的渐近分数（若 $\alpha$ 为有限连分数最后一项 $p_m/q_m=\alpha$ 且 $q_m\le r$，只需检验 $s/r=p_m/q_m$）。反设 $s/r \neq p_k/q_k$，则整数 $|s q_k - r p_k| \ge 1$，从而
 
 $$
 \frac{1}{r q_k} \le \left|\frac{s}{r} - \frac{p_k}{q_k}\right|.
@@ -3104,9 +3104,9 @@ $$
   = \left(\frac{1}{r} + \frac{1}{q_k}\right)|r\alpha - s|.
 $$
 
-整理得 $|r\alpha - s| \ge \frac{1}{r + q_k} \ge \frac{1}{2r}$（因 $q_k\le r$），即 $|\alpha - s/r| \ge \frac{1}{2r^2}$，与前提 $|\alpha - s/r| < \frac{1}{2r^2}$ 矛盾！故必有 $s/r = p_k/q_k$。
+整理得 $|r\alpha - s| \ge \frac{1}{r + q_k} \ge \frac{1}{2r}$（因 $q_k\le r$），即 $|\alpha - s/r| \ge \frac{1}{2r^2}$，与前提 $|\alpha - s/r| < \frac{1}{2r^2}$ 矛盾。故必有 $s/r = p_k/q_k$。
 
-当随机抽得 $s=2$ 而真阶 $r=6$ 时，$\gcd(s,r)=2>1$，连分数仅能还原既约分数 $2/6=1/3$，读出的候选分母 $r'=3$ 只是真阶 $6$ 的真因子（验证 $a^3\not\equiv 1\pmod N$ 即可察觉）。独立运行相位估计两次获得既约分母 $r_1=r/\gcd(s_1,r)$ 与 $r_2=r/\gcd(s_2,r)$ 并取最小公倍数 $\mathrm{lcm}(r_1,r_2)$：对任一素数 $p\mid r$，两独立均匀数 $s_1,s_2$ 同被 $p$ 整除的概率至多 $1/p^2$，故 $\gcd(s_1,s_2)=1$ 的概率超过 $\prod_p(1-p^{-2})=6/\pi^2\approx 0.608$，常次重复即可高概率锁定真阶 $r$。
+当随机抽得 $s=2$ 而真阶 $r=6$ 时，$\gcd(s,r)=2>1$，连分数仅能还原既约分数 $2/6=1/3$，读出的候选分母 $r'=3$ 只是真阶 $6$ 的真因子（验证 $a^3\not\equiv 1\pmod N$ 即可察觉）。独立运行相位估计两次获得既约分母 $r_1=r/\gcd(s_1,r)$ 与 $r_2=r/\gcd(s_2,r)$ 并取最小公倍数 $\mathrm{lcm}(r_1,r_2)$：对任一素数 $p\mid r$，两独立均匀数 $s_1,s_2$ 同被 $p$ 整除的概率至多 $1/p^2$，故 $\gcd(s_1,s_2)=1$ 的概率超过 $\prod_p(1-p^{-2})=6/\pi^2\approx 0.608$，常数次重复即可高概率确定真阶 $r$。
 
 ### 16.5
 
@@ -3128,7 +3128,7 @@ $$
 代入 $k=1$、$t=1$（纠正任意单比特误差），不等式化为 $1 + 3n \le 2^{n-1}$。逐一检验：
 
 - $n=4$：$1+3\cdot 4=13 > 8=2^3$，不满足；
-- $n=5$：$1+3\cdot 5=16 = 2^4$，恰好取等！
+- $n=5$：$1+3\cdot 5=16 = 2^4$，恰好取等。
 
 故至少需要 $n=5$ 个物理量子比特才能编码 $1$ 个容忍任意单比特错误的逻辑量子比特，而 $[[5,1,3]]$ 码精确填满全部 $16$ 个症状子空间，是最小的完美量子纠错码。
 
@@ -3233,7 +3233,7 @@ $$
 
 反例构造：取单模数 $M=17$，已知真实带符号系数界 $B=9$（此时 $2B=18 > 17=M$）。因为 $9\equiv -8\pmod{17}$，余数 $u=9$ 无法区分真实值究竟是 $+9$ 还是 $-8$；若强行按居中规则映射到 $(-8.5, 8.5]$，将把真实的 $+9$ 错还原为 $-8$。
 
-Garner 公式验证：设 $u = r_1 + p_1 k$，其中 $k := (r_2 - r_1)p_1^{-1}\bmod p_2 \in \{0,1,\dots,p_2-1\}$（$p_1^{-1}$ 为 $p_1$ 模 $p_2$ 的逆元，因 $\gcd(p_1,p_2)=1$ 而存在），且 $r_1\in\{0,\dots,p_1-1\}$。首先估计范围：
+Garner 公式验证：设 $u = r_1 + p_1 k$，其中 $k \coloneqq (r_2 - r_1)p_1^{-1}\bmod p_2 \in \{0,1,\dots,p_2-1\}$（$p_1^{-1}$ 为 $p_1$ 模 $p_2$ 的逆元，因 $\gcd(p_1,p_2)=1$ 而存在），且 $r_1\in\{0,\dots,p_1-1\}$。首先估计范围：
 
 $$
 0 \le u = r_1 + p_1 k \le (p_1-1) + p_1(p_2-1) = p_1 p_2 - 1,
@@ -3243,11 +3243,11 @@ $$
 
 ### 17.4
 
-考察平方同态 $\sigma:\mathbb{F}_p^\times\to\mathbb{F}_p^\times$，$x\mapsto x^2$。其核为 $\operatorname{ker}\sigma = \{x\in\mathbb{F}_p^\times : x^2-1=0\} = \{1,-1\}$；因 $p$ 为奇素数，$1\neq -1$，故 $|\operatorname{ker}\sigma|=2$。由群第一同构定理，像集 $Q := \operatorname{im}\sigma$（即全体非零二次剩余）是 $\mathbb{F}_p^\times$ 的子群，且 $|Q| = |\mathbb{F}_p^\times|/|\operatorname{ker}\sigma| = (p-1)/2$，指数为 $2$。
+考察平方同态 $\sigma:\mathbb{F}_p^\times\to\mathbb{F}_p^\times$，$x\mapsto x^2$。其核为 $\operatorname{ker}\sigma = \{x\in\mathbb{F}_p^\times : x^2-1=0\} = \{1,-1\}$；因 $p$ 为奇素数，$1\neq -1$，故 $|\operatorname{ker}\sigma|=2$。由群第一同构定理，像集 $Q \coloneqq \operatorname{im}\sigma$（即全体非零二次剩余）是 $\mathbb{F}_p^\times$ 的子群，且 $|Q| = |\mathbb{F}_p^\times|/|\operatorname{ker}\sigma| = (p-1)/2$，指数为 $2$。
 
-对 Euler 判别准则：若 $a\in Q$，写 $a=x^2$，由 Fermat 小定理得 $a^{(p-1)/2} = x^{p-1} \equiv 1\pmod p$。这表明 $Q$ 中全部 $(p-1)/2$ 个元素均是域上 $(p-1)/2$ 次多项式 $f(X) := X^{(p-1)/2} - 1$ 的根；而域上 $d$ 次非零多项式至多有 $d$ 个根，故 $f(X)$ 恰以 $Q$ 为全部根集。对任意 $a\in\mathbb{F}_p^\times$，因 $(a^{(p-1)/2})^2 = a^{p-1}\equiv 1$，故 $a^{(p-1)/2}\in\{1,-1\}$；当且仅当 $a\notin Q$ 时 $a^{(p-1)/2}\neq 1$，从而必等于 $-1 = \left(\frac{a}{p}\right)$。
+对 Euler 判别准则：若 $a\in Q$，写 $a=x^2$，由 Fermat 小定理得 $a^{(p-1)/2} = x^{p-1} \equiv 1\pmod p$。这表明 $Q$ 中全部 $(p-1)/2$ 个元素均是域上 $(p-1)/2$ 次多项式 $f(X) \coloneqq X^{(p-1)/2} - 1$ 的根；而域上 $d$ 次非零多项式至多有 $d$ 个根，故 $f(X)$ 恰以 $Q$ 为全部根集。对任意 $a\in\mathbb{F}_p^\times$，因 $(a^{(p-1)/2})^2 = a^{p-1}\equiv 1$，故 $a^{(p-1)/2}\in\{1,-1\}$；当且仅当 $a\notin Q$ 时 $a^{(p-1)/2}\neq 1$，从而必等于 $-1 = \left(\frac{a}{p}\right)$。
 
-当 $p\equiv 3\pmod 4$ 时，$(p+1)/4$ 为整数。若 $a$ 是二次剩余，令 $x := a^{(p+1)/4}$，则 $x^2 = a^{(p+1)/2} = a\cdot a^{(p-1)/2} \equiv a\cdot 1 = a\pmod p$。当 $p\equiv 1\pmod 4$ 时，$(p+1)/4$ 不是整数，无法定义 $a^{(p+1)/4}$；本质上此时 $2$-Sylow 子群阶 $2^s\ge 4$，仅靠单次指数 $(q+1)/2$ 只能消去奇数部 $q$，留下阶整除 $2^{s-1}$ 的 $2$-进残差 $t=a^q$，必须借助 Tonelli–Shanks 迭代逐比特消去。
+当 $p\equiv 3\pmod 4$ 时，$(p+1)/4$ 为整数。若 $a$ 是二次剩余，令 $x \coloneqq a^{(p+1)/4}$，则 $x^2 = a^{(p+1)/2} = a\cdot a^{(p-1)/2} \equiv a\cdot 1 = a\pmod p$。当 $p\equiv 1\pmod 4$ 时，$(p+1)/4$ 不是整数，无法定义 $a^{(p+1)/4}$；本质上此时 $2$-Sylow 子群阶 $2^s\ge 4$，仅靠单次指数 $(q+1)/2$ 只能消去奇数部 $q$，留下阶整除 $2^{s-1}$ 的 $2$-进残差 $t=a^q$，必须借助 Tonelli–Shanks 迭代逐比特消去。
 
 ### 17.5
 
@@ -3257,7 +3257,7 @@ $$
 L'_N = S_{\mathrm{id}} \sqcup \bigsqcup_{j=0}^{h-1} S_j,
 $$
 
-其中 $S_{\mathrm{id}} := \{a\in{\mathbb{Z}}_N^\times : a^t\equiv 1\}$，$S_j := \{a\in{\mathbb{Z}}_N^\times : a^{2^j t}\equiv -1\}$。首先由定理 17.10 证明中的断言，若 $j\ge g$，则存在某指标 $i$ 使 $h_i\le j$，于是分量方程 $a_i^{2^j t}=-1$ 要求 $a_i^t$ 的阶为 $2^{j+1}>2^{h_i}$，无解，故对所有 $j\ge g$ 均有 $S_j = \emptyset$。
+其中 $S_{\mathrm{id}} \coloneqq \{a\in{\mathbb{Z}}_N^\times : a^t\equiv 1\}$，$S_j \coloneqq \{a\in{\mathbb{Z}}_N^\times : a^{2^j t}\equiv -1\}$。首先由定理 17.10 证明中的断言，若 $j\ge g$，则存在某指标 $i$ 使 $h_i\le j$，于是分量方程 $a_i^{2^j t}=-1$ 要求 $a_i^t$ 的阶为 $2^{j+1}>2^{h_i}$，无解，故对所有 $j\ge g$ 均有 $S_j = \emptyset$。
 
 其次计算 $S_{\mathrm{id}}$ 与每个 $S_j$（$0\le j\le g-1$）的基数。对任意 $j\in\{0,\dots,g-1\}$ 与任意分量 $i\in\{1,\dots,r\}$，考察循环群 ${\mathbb{Z}}_{p_i}^\times$ 上的同态 $\phi_{i,j}: x\mapsto x^{2^j t}$：
 
@@ -3397,7 +3397,7 @@ sqrt(2) mod P = 116195171
 log_3(123456789) mod P = 772453214
 ```
 
-算法在 $P=998\,244\,353$ 上瞬间求得 $116\,195\,171^2 \equiv 2\pmod P$ 与 $3^{772\,453\,214}\equiv 123\,456\,789\pmod P$：尽管群阶接近 $10^9$，因 $P-1=2^{23}\cdot 7\cdot 17$ 高度平滑，Pohlig–Hellman 仅需 $23$ 次二阶子群检验加阶 $7$、$17$ 两次极小 BSGS 便完成了离散对数求解。
+算法在 $P=998\,244\,353$ 上快速求得 $116\,195\,171^2 \equiv 2\pmod P$ 与 $3^{772\,453\,214}\equiv 123\,456\,789\pmod P$：尽管群阶接近 $10^9$，因 $P-1=2^{23}\cdot 7\cdot 17$ 高度平滑，Pohlig–Hellman 仅需 $23$ 次二阶子群检验加阶 $7$、$17$ 两次极小 BSGS 便完成了离散对数求解。
 
 ## 第 18 章\quad信息论、信源/信道编码与现代纠错码
 
@@ -3416,9 +3416,9 @@ $$
 
 ### 18.2
 
-(1) 对任意两个不同码字 $c,c'\in C$，因 $C$ 是 $\mathbb{F}_q^n$ 的线性子空间，差向量 $w := c - c'$ 仍属于 $C\setminus\{0\}$，且 $\Delta(c, c') = \Delta(c-c', 0) = \mathrm{wt}(w)$。反之，对任意 $w\in C\setminus\{0\}$，因 $0\in C$ 有 $\mathrm{wt}(w)=\Delta(w,0)$。两边取最小即得 $d(C)=\min_{w\in C\setminus\{0\}}\mathrm{wt}(w)$。
+(1) 对任意两个不同码字 $c,c'\in C$，因 $C$ 是 $\mathbb{F}_q^n$ 的线性子空间，差向量 $w \coloneqq c - c'$ 仍属于 $C\setminus\{0\}$，且 $\Delta(c, c') = \Delta(c-c', 0) = \mathrm{wt}(w)$。反之，对任意 $w\in C\setminus\{0\}$，因 $0\in C$ 有 $\mathrm{wt}(w)=\Delta(w,0)$。两边取最小即得 $d(C)=\min_{w\in C\setminus\{0\}}\mathrm{wt}(w)$。
 
-(2) 记 $H$ 的 $n$ 个列向量为 $h_1,\dots,h_n\in\mathbb{F}_q^{n-k}$。一个非零向量 $w=(w_1,\dots,w_n)\in\mathbb{F}_q^n$ 属于 $C=\operatorname{ker}(H)$，当且仅当 $\sum_{j=1}^n w_j h_j = 0$，这等价于以 $w$ 的支撑集 $\operatorname{supp}(w):=\{j : w_j\neq 0\}$ 为下标的列向量组 $\{h_j : j\in\operatorname{supp}(w)\}$ 线性相关。因此 $C$ 存在重量为 $r$ 的非零码字当且仅当 $H$ 中存在 $r$ 个线性相关的列，取最小正整数 $r$ 即证 $d(C)$ 等于 $H$ 中线性相关列的最小个数。
+(2) 记 $H$ 的 $n$ 个列向量为 $h_1,\dots,h_n\in\mathbb{F}_q^{n-k}$。一个非零向量 $w=(w_1,\dots,w_n)\in\mathbb{F}_q^n$ 属于 $C=\operatorname{ker}(H)$，当且仅当 $\sum_{j=1}^n w_j h_j = 0$，这等价于以 $w$ 的支集 $\operatorname{supp}(w)\coloneqq\{j : w_j\neq 0\}$ 为下标的列向量组 $\{h_j : j\in\operatorname{supp}(w)\}$ 线性相关。因此 $C$ 存在重量为 $r$ 的非零码字当且仅当 $H$ 中存在 $r$ 个线性相关的列，取最小正整数 $r$ 即证 $d(C)$ 等于 $H$ 中线性相关列的最小个数。
 
 ### 18.3
 
@@ -3438,7 +3438,7 @@ H = \begin{pmatrix}
   \end{pmatrix}.
 $$
 
-显然 $\operatorname{rank}(H)=3$，故 $k=\dim\operatorname{ker}(H)=4$、$|C|=2^4=16$。任意 $1$ 列非零、任意 $2$ 列互异故两两之和非零，而前 $3$ 列相加为零，由题18.2(2) 得 $d(C)=3$。伴随式译码：若接收字 $y=c\oplus e$ 含至多 $1$ 位错误，计算 $s := Hy^\top = Hc^\top \oplus He^\top = He^\top$。若 $s=0$ 则无错；若第 $j$ 位翻转（$e=e_j$），则 $s$ 恰好等于 $H$ 的第 $j$ 列，将其视作二进制整数即可 $O(n)$ 直接定位并翻转第 $j$ 位恢复 $c$。
+显然 $\operatorname{rank}(H)=3$，故 $k=\dim\operatorname{ker}(H)=4$、$|C|=2^4=16$。任意 $1$ 列非零、任意 $2$ 列互异故两两之和非零，而前 $3$ 列相加为零，由题18.2(2) 得 $d(C)=3$。伴随式译码：若接收字 $y=c\oplus e$ 含至多 $1$ 位错误，计算 $s \coloneqq Hy^\top = Hc^\top \oplus He^\top = He^\top$。若 $s=0$ 则无错；若第 $j$ 位翻转（$e=e_j$），则 $s$ 恰好等于 $H$ 的第 $j$ 列，将其视作二进制整数即可 $O(n)$ 直接定位并翻转第 $j$ 位恢复 $c$。
 
 ### 18.4
 
@@ -3473,7 +3473,7 @@ $$
 
 括号内恰为 Hasse 偏导系数 $Q^{(u,v)}(\alpha,\beta)$，它是关于待定系数 $\{c_{i,j}\}$ 的齐次线性表达式。要求在 $(\alpha,\beta)$ 处以重数 $r$ 消失即对全部 $u+v<r$ 施加 $Q^{(u,v)}(\alpha,\beta)=0$，共 $1+2+\dots+r = \binom{r+1}{2}$ 个线性方程。
 
-现设 $f(\alpha)=\beta$，则 $f(X+\alpha)-\beta$ 是常数项为零的多项式，可写作 $X h(X)$（$h\in\mathbb{F}_q[X]$）。令 $g(X):=Q(X,f(X))$，考察其平移：
+现设 $f(\alpha)=\beta$，则 $f(X+\alpha)-\beta$ 是常数项为零的多项式，可写作 $X h(X)$（$h\in\mathbb{F}_q[X]$）。令 $g(X)\coloneqq Q(X,f(X))$，考察其平移：
 
 $$
 g(X+\alpha) = Q\bigl(X+\alpha,\, \beta + X h(X)\bigr)
@@ -3488,7 +3488,7 @@ $$
 t > \frac{D}{r} \approx \sqrt{(k-1)n\Bigl(1 + \frac{1}{r}\Bigr)} \approx \sqrt{R\Bigl(1+\frac{1}{r}\Bigr)}\,n.
 $$
 
-当 $r=1$ 时因子 $1+1/r=2$ 给出 $1-\sqrt{2R}$；随着 $r\to\infty$，边界项 $\frac{r(r+1)}{2}$ 与 $\frac{r^2}{2}$ 之比 $1+1/r\to 1$，因子 $2$ 彻底消去，极限可纠错误比例精确趋近 $1-\sqrt{R}$。
+当 $r=1$ 时因子 $1+1/r=2$ 给出 $1-\sqrt{2R}$；随着 $r\to\infty$，边界项 $\frac{r(r+1)}{2}$ 与 $\frac{r^2}{2}$ 之比 $1+1/r\to 1$，因子 $2$ 消去，极限可纠错误比例趋近于 $1-\sqrt{R}$。
 
 ### 18.6
 
@@ -3600,7 +3600,7 @@ $$
 
 代入 $f(X)=s+a_1 X$ 验算：$\lambda_1 f(1) + \lambda_2 f(2) = 2(s+a_1) - (s+2a_1) = s$，精确还原秘密。
 
-若禁止最高次系数 $a_{t-1}=0$，完美隐私立即被破坏。以 $t=2$ 为例：若要求 $a_1\neq 0$（即斜率非零），则第 $1$ 方看到份额 $y_1=s+a_1 x_1$ 后，由于 $a_1 x_1\neq 0$，立即得知 $s\neq y_1$！此时秘密为 $s=y_1$ 时观测到 $y_1$ 的概率为 $0$，而秘密为 $s'\neq y_1$ 时观测到 $y_1$ 的概率为 $\frac{1}{q-1}>0$，违背完美隐私定义。因此所有 $t-1$ 个随机系数必须在整个 $\mathbb{F}_q$（含 $0$）上独立均匀抽取。
+若禁止最高次系数 $a_{t-1}=0$，完美隐私立即被破坏。以 $t=2$ 为例：若要求 $a_1\neq 0$（即斜率非零），则第 $1$ 方看到份额 $y_1=s+a_1 x_1$ 后，由于 $a_1 x_1\neq 0$，立即得知 $s\neq y_1$。此时秘密为 $s=y_1$ 时观测到 $y_1$ 的概率为 $0$，而秘密为 $s'\neq y_1$ 时观测到 $y_1$ 的概率为 $\frac{1}{q-1}>0$，违背完美隐私定义。因此所有 $t-1$ 个随机系数必须在整个 $\mathbb{F}_q$（含 $0$）上独立均匀抽取。
 
 ### 19.2
 
@@ -3624,7 +3624,7 @@ $$
 
 ### 19.3
 
-**(1) 确定性公钥加密必破 IND-CPA**：在公钥体制中，敌手天然持有公钥 $\mathrm{pk}$ 并可自行运行加密算法 $\mathrm{Enc}_{\mathrm{pk}}(\cdot)$。敌手只需任选两条互异等长明文 $m_0\neq m_1$ 作为挑战提交，收到挑战密文 $c^* = \mathrm{Enc}_{\mathrm{pk}}(m_b)$ 后，自行计算 $c_0 := \mathrm{Enc}_{\mathrm{pk}}(m_0)$；因为加密是确定性的，若 $c^*=c_0$ 则必有 $b=0$，否则 $b=1$。敌手仅耗时一次加密便以概率 $1$ 获胜（优势 $1/2$，非可忽略）。因此一切 IND-CPA 安全公钥加密必须引入新随机性。
+**(1) 确定性公钥加密不满足 IND-CPA**：在公钥体制中，敌手天然持有公钥 $\mathrm{pk}$ 并可自行运行加密算法 $\mathrm{Enc}_{\mathrm{pk}}(\cdot)$。敌手只需任选两条互异等长明文 $m_0\neq m_1$ 作为挑战提交，收到挑战密文 $c^* = \mathrm{Enc}_{\mathrm{pk}}(m_b)$ 后，自行计算 $c_0 \coloneqq \mathrm{Enc}_{\mathrm{pk}}(m_0)$；因为加密是确定性的，若 $c^*=c_0$ 则必有 $b=0$，否则 $b=1$。敌手仅耗时一次加密便以概率 $1$ 获胜（优势 $1/2$，非可忽略）。因此一切 IND-CPA 安全公钥加密必须引入新随机性。
 
 **(2) Schnorr 复用随机数的密钥抽取**：两份合法应答满足群方程 $g^{z_1}=A Y^{c_1}$ 与 $g^{z_2}=A Y^{c_2}$。相除消去 $A$ 得 $g^{z_1-z_2} = Y^{c_1-c_2}$，等价于指数模群阶 $q$ 满足线性同余
 
@@ -3639,7 +3639,7 @@ $$
 **(1) 正确性与次数保持**：记秘密 $x,y,a,b,c$ 对应的共享多项式分别为 $f_x, f_y, f_a, f_b, f_c\in\mathbb{F}_q[X]$，次数均严格小于 $t$，常数项依次为 $x, y, a, b, ab$。公开重构 $d=x-a$ 与 $e=y-b$ 后，各方本地按常数 $d,e$ 构造线性组合多项式
 
 $$
-F(X) := f_c(X) + d f_b(X) + e f_a(X) + d e.
+F(X) \coloneqq f_c(X) + d f_b(X) + e f_a(X) + d e.
 $$
 
 显然 $\deg F \le \max(\deg f_c, \deg f_b, \deg f_a) < t$，且常数项为
@@ -3654,7 +3654,7 @@ $$
 
 ### 19.5
 
-假设 PPT 敌手 $\mathcal{A}$ 在收到 SRS $\bigl(g_1, g_1^\tau,\dots,g_1^{\tau^D};\, g_2, g_2^\tau\bigr)$ 后，输出同一承诺 $C\in\mathbb{G}_1$、同一点 $z\in\mathbb{F}_p$ 以及两份值不同（$v\neq v'\in\mathbb{F}_p$）但均通过配对校验 (19.4) 的开启证明 $(v,\pi)$ 与 $(v',\pi')$。若 $z=\tau$（表现为 $g_2^\tau = g_2^z$），则已直接求得秘密 $\tau$，任选 $z'\neq\tau$ 即可轻易计算 $g_1^{1/(\tau-z')}$ 攻破 $D$-SDH。
+假设 PPT 敌手 $\mathcal{A}$ 在收到 SRS $\bigl(g_1, g_1^\tau,\dots,g_1^{\tau^D};\, g_2, g_2^\tau\bigr)$ 后，输出同一承诺 $C\in\mathbb{G}_1$、同一点 $z\in\mathbb{F}_p$ 以及两份值不同（$v\neq v'\in\mathbb{F}_p$）但均通过配对校验 (19.4) 的开启证明 $(v,\pi)$ 与 $(v',\pi')$。若 $z=\tau$（表现为 $g_2^\tau = g_2^z$），则已直接求得秘密 $\tau$，任选 $z'\neq\tau$ 即可轻易计算 $g_1^{1/(\tau-z')}$ 求解 $D$-SDH。
 
 下设 $z\neq\tau$。由两份开启均满足 (19.4)：
 
@@ -3681,10 +3681,10 @@ $$
 因 $v\neq v'\in\mathbb{F}_p$，$v'-v$ 在 $\mathbb{F}_p^\times$ 中可逆。令归约算法输出
 
 $$
-W := \bigl(\pi\cdot (\pi')^{-1}\bigr)^{(v'-v)^{-1}\bmod p} \in \mathbb{G}_1.
+W \coloneqq \bigl(\pi\cdot (\pi')^{-1}\bigr)^{(v'-v)^{-1}\bmod p} \in \mathbb{G}_1.
 $$
 
-直接验证得 $W^{\tau-z} = g_1$，即 $W = g_1^{1/(\tau-z)}$，从而 $(z, W)$ 成为 $D$-SDH 问题的精确解。因此在 $D$-SDH 假设下，任何 PPT 敌手攻破 KZG 求值绑定性的概率必可忽略。
+直接验证得 $W^{\tau-z} = g_1$，即 $W = g_1^{1/(\tau-z)}$，从而 $(z, W)$ 成为 $D$-SDH 问题的精确解。因此在 $D$-SDH 假设下，任何 PPT 敌手破坏 KZG 求值绑定性的概率必可忽略。
 
 ### 19.6
 
@@ -3778,7 +3778,7 @@ x=1, y=1 -> row=2, AND=1
 
 注意到 $B' = B U$，其中 $U = \begin{pmatrix}1 & 3\\ 0 & 1\end{pmatrix}\in\mathrm{GL}_2({\mathbb{Z}})$ 满足 $\det U = 1$（整矩阵且逆矩阵 $U^{-1}=\begin{pmatrix}1 & -3\\ 0 & 1\end{pmatrix}$ 亦为整矩阵）。故 $B'{\mathbb{Z}}^2 = B U{\mathbb{Z}}^2 = B{\mathbb{Z}}^2$，二者生成同一格 $\Lambda = 2{\mathbb{Z}}\times 3{\mathbb{Z}}$。其基本体积为 $\det(\Lambda) = |\det B| = 6$。对任意非零格点 $(2m, 3n)\neq (0,0)$：若 $m\neq 0$ 则长度至少 $2$；若 $m=0$ 则 $n\neq 0$，长度至少 $3$。向量 $(2,0)$ 达到 $2$，故 $\lambda_1(\Lambda)=2$。
 
-一般满秩整格 $\Lambda\subseteq{\mathbb{Z}}^n$ 最短非零向量的存在性：因 $\Lambda$ 满秩非平凡，任取一个非零格向量 $w\in\Lambda\setminus\{0\}$，记 $R := \|w\|_2 > 0$。考察闭球 $\overline{B}_2(0, R)$ 与 $\Lambda\setminus\{0\}$ 之交集 $F := (\Lambda\setminus\{0\})\cap \overline{B}_2(0, R)$。由于 $w\in F$，$F$ 非空；又 $\Lambda\subseteq{\mathbb{Z}}^n$ 且 $\overline{B}_2(0, R)\subseteq [-R, R]^n$ 中每维至多含 $2\lfloor R\rfloor+1$ 个整数，故 $F$ 必为有限非空集合（对一般实格 $\mathcal{L}(B)$，因 $B^{-1}$ 连续，闭球在 $B^{-1}$ 下的像有界，同样仅含有限个整系数向量）。有限非空实数集 $\{\|v\|_2 : v\in F\}$ 必然达到最小值，故最短非零格向量一定存在。
+一般满秩整格 $\Lambda\subseteq{\mathbb{Z}}^n$ 最短非零向量的存在性：因 $\Lambda$ 满秩非平凡，任取一个非零格向量 $w\in\Lambda\setminus\{0\}$，记 $R \coloneqq \|w\|_2 > 0$。考察闭球 $\overline{B}_2(0, R)$ 与 $\Lambda\setminus\{0\}$ 之交集 $F \coloneqq (\Lambda\setminus\{0\})\cap \overline{B}_2(0, R)$。由于 $w\in F$，$F$ 非空；又 $\Lambda\subseteq{\mathbb{Z}}^n$ 且 $\overline{B}_2(0, R)\subseteq [-R, R]^n$ 中每维至多含 $2\lfloor R\rfloor+1$ 个整数，故 $F$ 必为有限非空集合（对一般实格 $\mathcal{L}(B)$，因 $B^{-1}$ 连续，闭球在 $B^{-1}$ 下的像有界，同样仅含有限个整系数向量）。有限非空实数集 $\{\|v\|_2 : v\in F\}$ 必然达到最小值，故最短非零格向量一定存在。
 
 ### 20.2
 
@@ -3825,7 +3825,7 @@ $$
 
 且在整数格 $\Lambda=\Lambda^*={\mathbb{Z}}^n$ 上 $\lambda_1=\lambda_n=1$ 精确取等。
 
-反例：取二维对角格 $\Lambda_M := \mathrm{diag}(M, M^{-1}){\mathbb{Z}}^2$（$M>1$），则其对偶格为 $\Lambda_M^* = \mathrm{diag}(M^{-1}, M){\mathbb{Z}}^2$。二者最短非零向量分别为 $(0, M^{-1})$ 与 $(M^{-1}, 0)$（恰好正交，内积为零！），从而 $\lambda_1(\Lambda_M)\cdot\lambda_1(\Lambda_M^*) = M^{-2}\to 0$（$M\to\infty$）。这说明乘积中必须出现 $\lambda_n(\Lambda^*)$ 才能保证存在与最短向量非正交的对偶向量。
+反例：取二维对角格 $\Lambda_M \coloneqq \mathrm{diag}(M, M^{-1}){\mathbb{Z}}^2$（$M>1$），则其对偶格为 $\Lambda_M^* = \mathrm{diag}(M^{-1}, M){\mathbb{Z}}^2$。二者最短非零向量分别为 $(0, M^{-1})$ 与 $(M^{-1}, 0)$（恰好正交，内积为零），从而 $\lambda_1(\Lambda_M)\cdot\lambda_1(\Lambda_M^*) = M^{-2}\to 0$（$M\to\infty$）。这说明乘积中必须出现 $\lambda_n(\Lambda^*)$ 才能保证存在与最短向量非正交的对偶向量。
 
 ### 20.5
 
@@ -3852,7 +3852,7 @@ $$
   = 2^{n(n-1)/4}\det(\Lambda).
 $$
 
-**(3)** 固定 $1\le j\le n$，取 $j$ 个线性无关的格向量 $v_1,\dots,v_j\in\Lambda$ 满足 $\max_{1\le r\le j}\|v_r\|_2 = \lambda_j(\Lambda)$。将每个 $v_r$ 写作基的整线性组合，记其最大非零系数下标为 $k_r\in\{1,\dots,n\}$。因 $v_1,\dots,v_j$ 线性无关，它们不可能全部落在维数小于 $j$ 的子空间 $\operatorname{span}(b_1,\dots,b_{j-1})$ 中，故必存在某个 $r_0$ 使 $k := k_{r_0}\ge j$。由命题 20.4(2) 的正交投影论证，$\|v_{r_0}\|_2 \ge \|b_k^*\|_2$。联立 (1) 与 $k\ge j$ 时的衰减关系 $\|b_j^*\|_2^2 \le 2^{k-j}\|b_k^*\|_2^2$：
+**(3)** 固定 $1\le j\le n$，取 $j$ 个线性无关的格向量 $v_1,\dots,v_j\in\Lambda$ 满足 $\max_{1\le r\le j}\|v_r\|_2 = \lambda_j(\Lambda)$。将每个 $v_r$ 写作基的整线性组合，记其最大非零系数下标为 $k_r\in\{1,\dots,n\}$。因 $v_1,\dots,v_j$ 线性无关，它们不可能全部落在维数小于 $j$ 的子空间 $\operatorname{span}(b_1,\dots,b_{j-1})$ 中，故必存在某个 $r_0$ 使 $k \coloneqq k_{r_0}\ge j$。由命题 20.4(2) 的正交投影论证，$\|v_{r_0}\|_2 \ge \|b_k^*\|_2$。联立 (1) 与 $k\ge j$ 时的衰减关系 $\|b_j^*\|_2^2 \le 2^{k-j}\|b_k^*\|_2^2$：
 
 $$
 \|b_j\|_2^2 \le 2^{j-1}\|b_j^*\|_2^2
@@ -3950,4 +3950,4 @@ LLL basis norms: [3.0, 3.0, 3.0]
 Babai recovery: raw=4/100, LLL=100/100
 ```
 
-原始下三角倾斜基首列范数高达 $304.5$，迫使后两阶 Gram–Schmidt 正交残量剧烈萎缩，令 Babai 逐步舍入区域严重扁平化、精确恢复率跌至仅 $4/100$；经 LLL 约简后基向量全部回归正交短基（范数 $[3.0, 3.0, 3.0]$），对落在 $[-0.8, 0.8]^3\subset (-1.5, 1.5)^3$ 内的全部 $100$ 组随机扰动实现 $100/100$ 完美复原。
+原始下三角倾斜基首列范数达 $304.5$，使后两阶 Gram–Schmidt 正交残量大幅缩小，导致 Babai 逐步舍入区域高度扁平、精确恢复率仅为 $4/100$；经 LLL 约简后基向量变为正交短基（范数 $[3.0, 3.0, 3.0]$），对落在 $[-0.8, 0.8]^3\subset (-1.5, 1.5)^3$ 内的全部 $100$ 组随机扰动均实现 $100/100$ 精确复原。

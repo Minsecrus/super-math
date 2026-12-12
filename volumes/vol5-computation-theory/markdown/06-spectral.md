@@ -4,7 +4,7 @@
 > 在 $n$ 顶点环 $C_n$ 上作随机游走，即使走上数千步仍滞留在起点附近；而若保持每个顶点的度数仅为常数 $d$，将边重新织成一张高度连通的稀疏网络，随机游走只需 $O(\log n)$ 步便几乎均匀覆盖全图。谱图论揭示了图的线性代数特征值与组合几何瓶颈之间的精确对应：
 >
 > 1. **二次型与代数连通度**：图 Laplacian 的二次型 $x^\top L x=\sum_{uv\in E}(x_u-x_v)^2$ 度量顶点势函数的离散 Dirichlet 能量。Courant–Fischer 极小极大原理将第二小特征值 $\lambda_2$ 刻画为一切非平凡势函数的最小能量商；$\lambda_2>0$ 当且仅当图连通，且 $\lambda_2$ 越大，图越难被低代价切开。
-> 2. **Cheeger 等周界与游走混合**：离散 Cheeger 双边不等式 $\frac{h^2}{2}\le \lambda_2\le 2h$ 将难以直接计算的组合电导 $h(G)$ 与多项式时间可求的谱隙 $\lambda_2$ 牢牢绑定，其证明本身更直接给出基于 Fiedler 向量排序的扫面割算法；同一谱隙亦通过 Expander Mixing Lemma 保证边分布的伪随机性，并控制懒惰游走的总变差收敛速率。
+> 2. **Cheeger 等周界与游走混合**：离散 Cheeger 双边不等式 $\frac{h^2}{2}\le \lambda_2\le 2h$ 将难以直接计算的组合电导 $h(G)$ 与多项式时间可求的谱隙 $\lambda_2$ 建立定量联系，其证明本身更直接给出基于 Fiedler 向量排序的扫面割算法；同一谱隙亦通过 Expander Mixing Lemma 保证边分布的伪随机性，并控制懒惰游走的总变差收敛速率。
 > 3. **谱隙极限与组合构造**：有限正则图的谱隙不能无限增大——普遍覆盖树上的 Catalan 闭走计数迫使非平凡特征值渐近不小于 $2\sqrt{d-1}$（Alon–Boppana 界）。达到此极限的 Ramanujan 图具有最优扩张，而 Zig-Zag 乘积仅用初等组合迭代即可显式构造常数度扩图族。
 
 ## 6.1 邻接矩阵、图 Laplacian、Courant–Fischer 与代数连通度
@@ -12,11 +12,11 @@
 设 $G=(V,E)$ 为含 $n=|V|$ 个顶点的有限无向简单图（允许边带正权，本节默认单位边权且无孤立点）。矩阵与特征值理论将图的邻接关系转化为欧氏空间 ${\mathbb{R}}^V\cong{\mathbb{R}}^n$ 上的对称线性算子。
 
 > [!NOTE] 定义 6.1（邻接矩阵、组合与归一化 Laplacian）
-> 设 $G=(V,E)$ 的顶点度向量为 $d=(d_u)_{u\in V}$（$d_u>0$），度对角阵 $D:=\operatorname{diag}(d_1,\dots,d_n)$。
+> 设 $G=(V,E)$ 的顶点度向量为 $d=(d_u)_{u\in V}$（$d_u>0$），度对角阵 $D\coloneqq\operatorname{diag}(d_1,\dots,d_n)$。
 >
-> 1. **邻接矩阵** $A\in{\mathbb{R}}^{n\times n}$ 满足 $A_{uv}=\mathbf{1}_{uv\in E}$；若 $G$ 为 $d$-正则图，记其按降序排列的实特征值为 $d=\alpha_1\ge\alpha_2\ge\dots\ge\alpha_n\ge -d$，并定义非平凡谱半径 $\alpha(G):=\max(|\alpha_2|,|\alpha_n|)$ 与归一化扩张参数 $\gamma(G):=\alpha(G)/d$。
-> 2. **组合 Laplacian** 定义为 $L:=D-A$，其按升序排列的特征值记作 $0=\mu_1\le\mu_2\le\dots\le\mu_n$。
-> 3. **归一化 Laplacian** 定义为 $\mathcal{L}:=D^{-1/2}LD^{-1/2}=I-D^{-1/2}AD^{-1/2}$，其按升序排列的特征值记作 $0=\lambda_1\le\lambda_2\le\dots\le\lambda_n\le 2$。对 $d$-正则图，有 $\mathcal{L}=I-\frac{1}{d}A$ 及 $\lambda_k=1-\alpha_k/d$。
+> 1. **邻接矩阵** $A\in{\mathbb{R}}^{n\times n}$ 满足 $A_{uv}=\mathbf{1}_{uv\in E}$；若 $G$ 为 $d$-正则图，记其按降序排列的实特征值为 $d=\alpha_1\ge\alpha_2\ge\dots\ge\alpha_n\ge -d$，并定义非平凡谱半径 $\alpha(G)\coloneqq\max(|\alpha_2|,|\alpha_n|)$ 与归一化扩张参数 $\gamma(G)\coloneqq\alpha(G)/d$。
+> 2. **组合 Laplacian** 定义为 $L\coloneqq D-A$，其按升序排列的特征值记作 $0=\mu_1\le\mu_2\le\dots\le\mu_n$。
+> 3. **归一化 Laplacian** 定义为 $\mathcal{L}\coloneqq D^{-1/2}LD^{-1/2}=I-D^{-1/2}AD^{-1/2}$，其按升序排列的特征值记作 $0=\lambda_1\le\lambda_2\le\dots\le\lambda_n\le 2$。对 $d$-正则图，有 $\mathcal{L}=I-\frac{1}{d}A$ 及 $\lambda_k=1-\alpha_k/d$。
 
 为每条无向边 $e=uv\in E$ 任选一个定向，构造 $|E|\times n$ 关联矩阵 $B$（$B_{e,u}=1, B_{e,v}=-1$，其余为 $0$）。直接乘积表明 $L=B^\top B$ 与边定向无关，故对任意 $x\in{\mathbb{R}}^n$ 成立离散能量恒等式：
 
@@ -43,14 +43,14 @@ $$
 >   = \max_{\dim W = n-k+1}\;\min_{0\neq x\in W} \frac{x^\top M x}{x^\top x}. \tag{6.3}
 > $$
 
-**证明.** 由实对称矩阵谱定理，存在标准正交特征基 $v_1,\dots,v_n$ 满足 $M v_j=\theta_j v_j$。取 $U_0:=\operatorname{span}\{v_1,\dots,v_k\}$（维数为 $k$），对任意非零 $x=\sum_{j=1}^k c_j v_j\in U_0$，有
+**证明.** 由实对称矩阵谱定理，存在标准正交特征基 $v_1,\dots,v_n$ 满足 $M v_j=\theta_j v_j$。取 $U_0\coloneqq\operatorname{span}\{v_1,\dots,v_k\}$（维数为 $k$），对任意非零 $x=\sum_{j=1}^k c_j v_j\in U_0$，有
 
 $$
 \frac{x^\top M x}{x^\top x}
   = \frac{\sum_{j=1}^k \theta_j c_j^2}{\sum_{j=1}^k c_j^2} \le \theta_k,
 $$
 
-故极小极大值不超过 $\theta_k$。另一方面，对任意 $k$ 维子空间 $U$，令 $W_0:=\operatorname{span}\{v_k,\dots,v_n\}$（维数为 $n-k+1$）。因 $\dim U + \dim W_0 = n+1 > n$，交空间 $U\cap W_0$ 必含非零向量 $x=\sum_{j=k}^n c_j v_j$，其 Rayleigh 商满足
+故极小极大值不超过 $\theta_k$。另一方面，对任意 $k$ 维子空间 $U$，令 $W_0\coloneqq\operatorname{span}\{v_k,\dots,v_n\}$（维数为 $n-k+1$）。因 $\dim U + \dim W_0 = n+1 > n$，交空间 $U\cap W_0$ 必含非零向量 $x=\sum_{j=k}^n c_j v_j$，其 Rayleigh 商满足
 
 $$
 \frac{x^\top M x}{x^\top x}
@@ -101,13 +101,13 @@ $$
 
 图 $G$ 是否有“稀疏瓶颈”由其电导（离散等周常数）衡量。寻找精确最小电导割是 $\mathsf{NP}$-难问题，但归一化 Laplacian 的第二特征值 $\lambda_2$ 既从上下两面夹逼电导，又能直接在多项式时间内导出近似最优割。
 
-> [!NOTE] 定义 6.6（体积极与图的电导（Cheeger 常数））
-> 对子集 $S\subseteq V$，定义其**体积** $\operatorname{vol}(S):=\sum_{u\in S} d_u$，边边界 $\partial S:=\{\{u,v\}\in E : u\in S,\ v\notin S\}$。当 $0<\operatorname{vol}(S)<\operatorname{vol}(V)$ 时，定义割 $(S, V\setminus S)$ 的**电导**（conductance）与整张图的 **Cheeger 常数**为
+> [!NOTE] 定义 6.6（体积与图的电导（Cheeger 常数））
+> 对子集 $S\subseteq V$，定义其**体积** $\operatorname{vol}(S)\coloneqq\sum_{u\in S} d_u$，边边界 $\partial S\coloneqq\{\{u,v\}\in E : u\in S,\ v\notin S\}$。当 $0<\operatorname{vol}(S)<\operatorname{vol}(V)$ 时，定义割 $(S, V\setminus S)$ 的**电导**（conductance）与整张图的 **Cheeger 常数**为
 >
 > $$
-> \phi(S) := \frac{|\partial S|}{\min\bigl(\operatorname{vol}(S),\,\operatorname{vol}(V\setminus S)\bigr)},
+> \phi(S) \coloneqq \frac{|\partial S|}{\min\bigl(\operatorname{vol}(S),\,\operatorname{vol}(V\setminus S)\bigr)},
 >   \qquad
->   h(G) := \min_{\emptyset\neq S\subsetneq V} \phi(S). \tag{6.5}
+>   h(G) \coloneqq \min_{\emptyset\neq S\subsetneq V} \phi(S). \tag{6.5}
 > $$
 >
 > 在 $d$-正则图中，$\operatorname{vol}(S)=d|S|$，故 $\phi(S)=\frac{|\partial S|}{d\min(|S|,n-|S|)}$。
@@ -120,9 +120,9 @@ $$
 >   \qquad\Bigl(\text{等价地 }\frac{\lambda_2}{2}\le h(G)\le \sqrt{2\lambda_2}\Bigr). \tag{6.6}
 > $$
 >
-> 进一步，设 $y\in{\mathbb{R}}^n$ 为满足 $y^\top D\mathbf{1}=0$ 的任意非零向量且 $\rho:=\frac{y^\top L y}{y^\top D y}$。将顶点按 $y_{v_1}\le y_{v_2}\le\dots\le y_{v_n}$ 排序，则 $n-1$ 个前缀**扫面割**（sweep cut）$S_k:=\{v_1,\dots,v_k\}$（$1\le k<n$）中必存在至少一个满足 $\phi(S_k)\le \sqrt{2\rho}$。取 $y$ 为 Fiedler 向量即得 $\phi(S_k)\le \sqrt{2\lambda_2}$。
+> 进一步，设 $y\in{\mathbb{R}}^n$ 为满足 $y^\top D\mathbf{1}=0$ 的任意非零向量且 $\rho\coloneqq\frac{y^\top L y}{y^\top D y}$。将顶点按 $y_{v_1}\le y_{v_2}\le\dots\le y_{v_n}$ 排序，则 $n-1$ 个前缀**扫面割**（sweep cut）$S_k\coloneqq\{v_1,\dots,v_k\}$（$1\le k<n$）中必存在至少一个满足 $\phi(S_k)\le \sqrt{2\rho}$。取 $y$ 为 Fiedler 向量即得 $\phi(S_k)\le \sqrt{2\lambda_2}$。
 
-**证明.** **上界 $\lambda_2\le 2h(G)$**：取达到 $h(G)$ 的子集 $S$，不妨设 $\operatorname{vol}(S)\le\operatorname{vol}(V)/2$（否则改取 $V\setminus S$）。记 $c:=\operatorname{vol}(S)/\operatorname{vol}(V)\le 1/2$，令 $y:=\mathbf{1}_S - c\mathbf{1}$。直接检验 $y^\top D\mathbf{1}=\operatorname{vol}(S)-c\operatorname{vol}(V)=0$，且
+**证明.** **上界 $\lambda_2\le 2h(G)$**：取达到 $h(G)$ 的子集 $S$，不妨设 $\operatorname{vol}(S)\le\operatorname{vol}(V)/2$（否则改取 $V\setminus S$）。记 $c\coloneqq\operatorname{vol}(S)/\operatorname{vol}(V)\le 1/2$，令 $y\coloneqq\mathbf{1}_S - c\mathbf{1}$。直接检验 $y^\top D\mathbf{1}=\operatorname{vol}(S)-c\operatorname{vol}(V)=0$，且
 
 $$
 y^\top L y = |\partial S|,
@@ -133,7 +133,7 @@ $$
 
 代入命题 6.3(2) 的变分公式，立得 $\lambda_2\le \frac{y^\top L y}{y^\top D y}\le \frac{2|\partial S|}{\operatorname{vol}(S)} = 2h(G)$。
 
-**下界 $h(G)\le\sqrt{2\lambda_2}$ 与扫面割**：重标顶点使 $y_1\le y_2\le\dots\le y_n$。取最小指标 $j\in[n]$ 使 $\sum_{a=1}^j d_a \ge \operatorname{vol}(V)/2$，并作平移 $z:=y - y_j\mathbf{1}$，则 $z_1\le\dots\le z_j=0\le\dots\le z_n$。因 $L\mathbf{1}=0$ 且 $y^\top D\mathbf{1}=0$，有
+**下界 $h(G)\le\sqrt{2\lambda_2}$ 与扫面割**：重标顶点使 $y_1\le y_2\le\dots\le y_n$。取最小指标 $j\in[n]$ 使 $\sum_{a=1}^j d_a \ge \operatorname{vol}(V)/2$，并作平移 $z\coloneqq y - y_j\mathbf{1}$，则 $z_1\le\dots\le z_j=0\le\dots\le z_n$。因 $L\mathbf{1}=0$ 且 $y^\top D\mathbf{1}=0$，有
 
 $$
 z^\top L z = y^\top L y,
@@ -141,9 +141,9 @@ z^\top L z = y^\top L y,
   z^\top D z = y^\top D y + y_j^2\operatorname{vol}(V) \ge y^\top D y,
 $$
 
-故新商 $\rho':=\frac{z^\top L z}{z^\top D z}\le \rho$。注意 $z$ 必非零（否则 $y$ 为常向量，与 $y\neq 0$ 及 $y^\top D\mathbf{1}=0$ 矛盾）；伸缩 $z$ 使其满足 $z_1^2+z_n^2=1$（不改变 $\rho'$ 与排序）。
+故新商 $\rho'\coloneqq\frac{z^\top L z}{z^\top D z}\le \rho$。注意 $z$ 必非零（否则 $y$ 为常向量，与 $y\neq 0$ 及 $y^\top D\mathbf{1}=0$ 矛盾）；伸缩 $z$ 使其满足 $z_1^2+z_n^2=1$（不改变 $\rho'$ 与排序）。
 
-在区间 $[z_1,z_n]$ 上按概率密度 $p(t):=2|t|$ 抽取随机阈值 $\tau$（验证总概率 $\int_{z_1}^0(-2t)\mathrm{d} t+\int_0^{z_n}2t\,\mathrm{d} t = z_1^2+z_n^2=1$），并定义随机前缀割 $S_\tau:=\{a\in V : z_a\le\tau\}$。
+在区间 $[z_1,z_n]$ 上按概率密度 $p(t)\coloneqq2|t|$ 抽取随机阈值 $\tau$（验证总概率 $\int_{z_1}^0(-2t)\mathrm{d} t+\int_0^{z_n}2t\,\mathrm{d} t = z_1^2+z_n^2=1$），并定义随机前缀割 $S_\tau\coloneqq\{a\in V : z_a\le\tau\}$。
 
 1. **期望分母**：由中位点 $j$ 的选取，当 $\tau<0$ 时 $S_\tau\subseteq\{1,\dots,j-1\}$，故 $\operatorname{vol}(S_\tau)<\operatorname{vol}(V)/2$；当 $\tau\ge 0$ 时 $V\setminus S_\tau\subseteq\{j+1,\dots,n\}$，故 $\operatorname{vol}(V\setminus S_\tau)\le\operatorname{vol}(V)/2$。于是
 
@@ -183,7 +183,7 @@ $$
 由例 6.5(1) 可见，在 $n$-圈 $C_n$ 上电导为 $h(C_n)=\frac{2}{2\lfloor n/2\rfloor}=\Theta(n^{-1})$，而 $\lambda_2(C_n)=\Theta(n^{-2})$，表明 Cheeger 下界 $\lambda_2\ge h^2/2$ 的平方阶对一般图不可改进。除了控制最坏割，正则图若具有一致较小的非平凡谱半径 $\alpha(G)=\max(|\alpha_2|,|\alpha_n|)$，其任意两个子集间的边数都会紧密贴合随机图期望。
 
 > [!IMPORTANT] 定理 6.8（Expander Mixing Lemma）
-> 设 $G=(V,E)$ 为 $n$ 顶点 $d$-正则无向图，非平凡邻接谱半径为 $\alpha:=\max(|\alpha_2|,|\alpha_n|)$。对任意子集 $S,T\subseteq V$，记 $e(S,T):=\sum_{u\in S, v\in T} A_{uv}=\mathbf{1}_S^\top A\mathbf{1}_T$（$S\cap T$ 内部每条边双向各计一次）。则
+> 设 $G=(V,E)$ 为 $n$ 顶点 $d$-正则无向图，非平凡邻接谱半径为 $\alpha\coloneqq\max(|\alpha_2|,|\alpha_n|)$。对任意子集 $S,T\subseteq V$，记 $e(S,T)\coloneqq\sum_{u\in S, v\in T} A_{uv}=\mathbf{1}_S^\top A\mathbf{1}_T$（$S\cap T$ 内部每条边双向各计一次）。则
 >
 > $$
 > \left|e(S,T) - \frac{d|S||T|}{n}\right|
@@ -213,10 +213,10 @@ $$
 谱隙同样直接决定随机游走趋近均匀平稳分布的速度。为消除二部图的周期-$2$ 震荡，标准做法是在每步以概率 $1/2$ 留在原地。
 
 > [!IMPORTANT] 定理 6.9（懒惰随机游走的总变差混合时间界）
-> 设 $G$ 为连通 $n$ 顶点 $d$-正则图，定义**懒惰随机游走**转移矩阵 $P:=\frac{1}{2}\bigl(I+\frac{1}{d}A\bigr)=I-\frac{1}{2}\mathcal{L}$，均匀分布记作 $\pi:=\frac{1}{n}\mathbf{1}$。对任意初始概率分布 $p_0\in{\mathbb{R}}^n$（$p_0\ge 0, \mathbf{1}^\top p_0=1$），记 $t$ 步分布 $p_t:=P^t p_0$，其与 $\pi$ 的**总变差距离**（total variation distance）满足
+> 设 $G$ 为连通 $n$ 顶点 $d$-正则图，定义**懒惰随机游走**转移矩阵 $P\coloneqq\frac{1}{2}\bigl(I+\frac{1}{d}A\bigr)=I-\frac{1}{2}\mathcal{L}$，均匀分布记作 $\pi\coloneqq\frac{1}{n}\mathbf{1}$。对任意初始概率分布 $p_0\in{\mathbb{R}}^n$（$p_0\ge 0, \mathbf{1}^\top p_0=1$），记 $t$ 步分布 $p_t\coloneqq P^t p_0$，其与 $\pi$ 的**总变差距离**（total variation distance）满足
 >
 > $$
-> \|p_t - \pi\|_{\mathrm{TV}} := \frac{1}{2}\|p_t - \pi\|_1
+> \|p_t - \pi\|_{\mathrm{TV}} \coloneqq \frac{1}{2}\|p_t - \pi\|_1
 >   \le \frac{\sqrt{n}}{2}\left(1 - \frac{\lambda_2}{2}\right)^t
 >   \le \frac{\sqrt{n}}{2}\,e^{-\lambda_2 t/2}. \tag{6.8}
 > $$
@@ -240,7 +240,7 @@ $$
 >
 > 特别地，固定度扩图族必具有对数级直径 $\Delta(G_n)=O(\log n)$。
 
-**证明.** 记 $\widehat{A}:=\frac{1}{d}A$，$\pi:=\frac{1}{n}\mathbf{1}$。对任意两顶点 $u,v\in V$ 与步数 $t\ge 1$，将 $e_u=\pi+(e_u-\pi)$、$e_v=\pi+(e_v-\pi)$ 代入，利用 $\widehat{A}\pi=\pi$ 及 $\|e_u-\pi\|_2^2=1-\frac{1}{n}$：
+**证明.** 记 $\widehat{A}\coloneqq\frac{1}{d}A$，$\pi\coloneqq\frac{1}{n}\mathbf{1}$。对任意两顶点 $u,v\in V$ 与步数 $t\ge 1$，将 $e_u=\pi+(e_u-\pi)$、$e_v=\pi+(e_v-\pi)$ 代入，利用 $\widehat{A}\pi=\pi$ 及 $\|e_u-\pi\|_2^2=1-\frac{1}{n}$：
 
 $$
 (\widehat{A}^t)_{uv}
@@ -253,7 +253,7 @@ $$
 
 #### 例 6.11（反例：正则哑铃图的极小谱隙与慢混合）
 
-取两份 $m$ 阶完全图 $K_m$（$m\ge 4$），从左右两团各删去一条内部边 $u_1u_2$ 与 $v_1v_2$，再添入两条跨团桥边 $u_1v_1, u_2v_2$，构成 $n=2m$ 个顶点的 $(m-1)$-正则**哑铃图** $D_m$。尽管 $D_m$ 的直径仅为 $3$ 且局部极度稠密，但左右两团 $V_1, V_2$ 之间仅有 $2$ 条桥边：
+取两份 $m$ 阶完全图 $K_m$（$m\ge 4$），从左右两团各删去一条内部边 $u_1u_2$ 与 $v_1v_2$，再添入两条跨团桥边 $u_1v_1, u_2v_2$，构成 $n=2m$ 个顶点的 $(m-1)$-正则**哑铃图** $D_m$。尽管 $D_m$ 的直径仅为 $3$ 且局部高度稠密，但左右两团 $V_1, V_2$ 之间仅有 $2$ 条桥边：
 
 $$
 h(D_m) \le \phi(V_1) = \frac{2}{m(m-1)} = \Theta(m^{-2}).
@@ -270,7 +270,7 @@ $$
 既然非平凡谱半径 $\alpha(G)$ 越小，图的扩张性与混合速度就越优，我们自然追问：对固定度数 $d\ge 3$ 且顶点数 $n\to\infty$ 的图族，$\alpha(G)$ 究竟能压到多低？答案由无穷 $d$-正则覆盖树的谱半径给出精确极限。
 
 > [!IMPORTANT] 定理 6.12（Alon–Boppana 渐近谱下界）
-> 固定整数 $d\ge 3$。设 $G$ 为任意 $n$ 顶点 $d$-正则连通图，直径为 $\Delta\ge 3$，记 $k:=\lfloor(\Delta-1)/2\rfloor\ge 1$。则其非平凡邻接谱半径满足
+> 固定整数 $d\ge 3$。设 $G$ 为任意 $n$ 顶点 $d$-正则连通图，直径为 $\Delta\ge 3$，记 $k\coloneqq\lfloor(\Delta-1)/2\rfloor\ge 1$。则其非平凡邻接谱半径满足
 >
 > $$
 > \alpha(G) = \max(|\alpha_2|, |\alpha_n|)
@@ -283,7 +283,7 @@ $$
 > \liminf_{n\to\infty} \alpha(G_n) \ge 2\sqrt{d-1}. \tag{6.11}
 > $$
 
-**证明.** 任取 $G$ 中距离恰为直径 $\Delta$ 的两顶点 $s,t\in V$，构造测试向量 $f:=e_s-e_t$。显然 $f\perp\mathbf{1}$ 且 $\|f\|_2^2=2$。因对称矩阵 $A^{2k}$ 限制在 $\mathbf{1}^\perp$ 上的最大特征值为 $\alpha(G)^{2k}$，由 Rayleigh 商不等式得
+**证明.** 任取 $G$ 中距离恰为直径 $\Delta$ 的两顶点 $s,t\in V$，构造测试向量 $f\coloneqq e_s-e_t$。显然 $f\perp\mathbf{1}$ 且 $\|f\|_2^2=2$。因对称矩阵 $A^{2k}$ 限制在 $\mathbf{1}^\perp$ 上的最大特征值为 $\alpha(G)^{2k}$，由 Rayleigh 商不等式得
 
 $$
 \alpha(G)^{2k} \ge \frac{f^\top A^{2k} f}{\|f\|_2^2}
@@ -316,18 +316,18 @@ $$
 
 设素数 $q\equiv 1\pmod{4}$。以有限域 $\mathbb{F}_q$ 为顶点集，两顶点 $x,y$ 连边当且仅当 $x-y$ 为 $\mathbb{F}_q^\times$ 中的非零二次剩余（因 $-1$ 是二次剩余故为无向图），即得 $d=\frac{q-1}{2}$-正则 **Paley 图** $P_q$。作为阿贝尔群 $(\mathbb{F}_q,+)$ 上的 Cayley 图，其特征向量为加性特征标 $\chi_a(x)=e^{2\pi i ax/q}$；由二次 Gauss 和模长 $|\sum_{t\in\mathbb{F}_q^\times}\bigl(\frac{t}{q}\bigr)e^{2\pi i at/q}|=\sqrt{q}$，全部非平凡特征值恰为 $\frac{-1\pm\sqrt{q}}{2}$。于是 $\alpha(P_q)=\frac{\sqrt{q}+1}{2}$，直接验算可知对一切 $q\ge 5$ 皆满足 $\frac{\sqrt{q}+1}{2}\le 2\sqrt{\frac{q-1}{2}-1}=\sqrt{2q-6}$，故每张 Paley 图都是 Ramanujan 图（不过其度数随 $q$ 线性增长，并非固定度扩图族）。
 
-利用数论与自守形式（如 $\mathrm{PSL}_2(\mathbb{F}_q)$ 上的 Lubotzky–Phillips–Sarnak 构造）可得到固定度 Ramanujan 扩图族；而如果只需显式构造常数度扩图族（无需深入数论工具），**Zig-Zag 乘积**提供了完全初等、纯组合的迭代引擎。
+利用数论与自守形式（如 $\mathrm{PSL}_2(\mathbb{F}_q)$ 上的 Lubotzky–Phillips–Sarnak 构造）可得到固定度 Ramanujan 扩图族；而如果只需显式构造常数度扩图族（无需深入数论工具），**Zig-Zag 乘积**提供了初等的纯组合迭代构造方法。
 
 > [!NOTE] 定义 6.15（旋转映射与 Zig-Zag 乘积）
 > 设 $G$ 为 $N$ 顶点 $D$-正则图，为每条边两端分配 $[D]$ 中的端口编号，定义对合**旋转映射** $\mathrm{Rot}_G:V(G)\times[D]\to V(G)\times[D]$：若顶点 $v$ 的第 $i$ 条边连向顶点 $w$ 的第 $j$ 号端口，则 $\mathrm{Rot}_G(v,i)=(w,j)$（记其对应的 $ND\times ND$ 对称置换阵为 $P$，满足 $P^2=I$）。设 $H$ 为顶点集 $[D]$ 上的 $d$-正则图，归一化邻接阵为 $\widehat{B}_H=\frac{1}{d}A_H$。定义 **Zig-Zag 乘积** $G\mathbin{\textcircled{z}} H$ 为顶点集 $V(G)\times[D]$ 上度为 $d^2$ 的正则图：从 $(v,i)$ 出发，先在云 $v$ 内部沿 $H$ 走一步至 $(v,i')$（zig），再沿旋转映射跨云至 $(w,j')=\mathrm{Rot}_G(v,i')$，最后在云 $w$ 内部沿 $H$ 走一步至 $(w,j)$（zag）。其归一化随机游走算子为
 >
 > $$
-> Z := \widetilde{B}\, P\, \widetilde{B},
+> Z \coloneqq \widetilde{B}\, P\, \widetilde{B},
 >   \qquad
->   \widetilde{B} := I_N \otimes \widehat{B}_H. \tag{6.12}
+>   \widetilde{B} \coloneqq I_N \otimes \widehat{B}_H. \tag{6.12}
 > $$
 
-Zig-Zag 单步转移可由如下算子复合图直观呈现：两次云内小图游走（$\widetilde{B}$）夹住一次跨云确定性对合交换（$P$），使新图度数恒锁定为 $d^2$ 而不再随大图度 $D$ 膨胀：
+Zig-Zag 单步转移可由如下算子复合图直观呈现：两次云内小图游走（$\widetilde{B}$）夹住一次跨云确定性对合交换（$P$），使新图度数恒保持为 $d^2$ 而不随大图度 $D$ 增长：
 
 ```mermaid
 flowchart LR
@@ -345,16 +345,16 @@ flowchart LR
 >
 > $$
 > \gamma \le \varphi(\alpha,\beta)
->   := \frac{\alpha+\beta^2 + \sqrt{(\alpha-\beta^2)^2 + 4\beta^2}}{2}
+>   \coloneqq \frac{\alpha+\beta^2 + \sqrt{(\alpha-\beta^2)^2 + 4\beta^2}}{2}
 >   \le \max(\alpha,\beta^2) + \beta \le \alpha + \beta + \beta^2. \tag{6.13}
 > $$
 >
-> 进而，只要固定一张 $(D^4, D, 1/5)$-基础扩图 $H$，令 $G_1:=H^2$ 并按 $G_{k+1}:=G_k^2\mathbin{\textcircled{z}} H$ 迭代（$G^2$ 为二步路径图，度平方、谱扩张平方），则 $\{G_k\}_{k\ge 1}$ 构成显式 $(D^{4k}, D^2, 1/2)$-常数度扩图族。
+> 进而，只要固定一张 $(D^4, D, 1/5)$-基础扩图 $H$，令 $G_1\coloneqq H^2$ 并按 $G_{k+1}\coloneqq G_k^2\mathbin{\textcircled{z}} H$ 迭代（$G^2$ 为二步路径图，度平方、谱扩张平方），则 $\{G_k\}_{k\ge 1}$ 构成显式 $(D^{4k}, D^2, 1/2)$-常数度扩图族。
 
-**证明.** 任取与全 $1$ 向量正交的 $f\in{\mathbb{R}}^{ND}$（$f\perp\mathbf{1}_{ND}$）。将 $f$ 按每个云 $v\in V(G)$ 的局部均值作正交分解 $f = f^\parallel + f^\perp$，其中 $f^\parallel(v,i):=\frac{1}{D}\sum_{j=1}^D f(v,j)$ 在每朵云上取常值，$f^\perp:=f-f^\parallel$ 在每朵云上和为零。显然 $f^\parallel\perp f^\perp$，$\|f\|_2^2=\|f^\parallel\|_2^2+\|f^\perp\|_2^2$，且 $f^\parallel\perp\mathbf{1}_{ND}$。考察 $\widetilde{B}$ 与 $P$ 对两分量的作用：
+**证明.** 任取与全 $1$ 向量正交的 $f\in{\mathbb{R}}^{ND}$（$f\perp\mathbf{1}_{ND}$）。将 $f$ 按每个云 $v\in V(G)$ 的局部均值作正交分解 $f = f^\parallel + f^\perp$，其中 $f^\parallel(v,i)\coloneqq\frac{1}{D}\sum_{j=1}^D f(v,j)$ 在每朵云上取常值，$f^\perp\coloneqq f-f^\parallel$ 在每朵云上和为零。显然 $f^\parallel\perp f^\perp$，$\|f\|_2^2=\|f^\parallel\|_2^2+\|f^\perp\|_2^2$，且 $f^\parallel\perp\mathbf{1}_{ND}$。考察 $\widetilde{B}$ 与 $P$ 对两分量的作用：
 
 - 由 $\widehat{B}_H\mathbf{1}_D=\mathbf{1}_D$ 得 $\widetilde{B}f^\parallel=f^\parallel$；由 $H$ 的谱界 $\beta$ 及每朵云上 $f^\perp\perp\mathbf{1}_D$ 得 $\|\widetilde{B}f^\perp\|_2\le\beta\|f^\perp\|_2$。
-- 定义缩并向量 $g\in{\mathbb{R}}^N$ 为 $g(v):=\sqrt{D}\,f^\parallel(v,1)$，则 $\|g\|_2=\|f^\parallel\|_2$、$g\perp\mathbf{1}_N$，且旋转映射定义给出
+- 定义缩并向量 $g\in{\mathbb{R}}^N$ 为 $g(v)\coloneqq\sqrt{D}\,f^\parallel(v,1)$，则 $\|g\|_2=\|f^\parallel\|_2$、$g\perp\mathbf{1}_N$，且旋转映射定义给出
 
 $$
 (f^\parallel)^\top P f^\parallel
@@ -365,7 +365,7 @@ $$
   从而 $|(f^\parallel)^\top P f^\parallel|\le \alpha\|g\|_2^2=\alpha\|f^\parallel\|_2^2$。
 - 因 $P$ 为正交置换阵（$\|P\|_2=1$），Cauchy–Schwarz 给出 $|(f^\parallel)^\top P\widetilde{B}f^\perp|\le \beta\|f^\parallel\|_2\|f^\perp\|_2$ 与 $|(\widetilde{B}f^\perp)^\top P\widetilde{B}f^\perp|\le \beta^2\|f^\perp\|_2^2$。
 
-将 $f=f^\parallel+f^\perp$ 代入二次型 $f^\top Z f = (\widetilde{B}f)^\top P(\widetilde{B}f)$ 并记 $x:=\|f^\parallel\|_2, y:=\|f^\perp\|_2$，得
+将 $f=f^\parallel+f^\perp$ 代入二次型 $f^\top Z f = (\widetilde{B}f)^\top P(\widetilde{B}f)$ 并记 $x\coloneqq\|f^\parallel\|_2, y\coloneqq\|f^\perp\|_2$，得
 
 $$
 |f^\top Z f| \le \alpha x^2 + 2\beta xy + \beta^2 y^2
@@ -544,7 +544,7 @@ TV(t) t=5,15,30,60:
   D8     : 0.3558 0.2627 0.1668 0.0673
 ```
 
-输出精确印证了本章全部定量理论：Paley 图 $P_{17}$ 的非平凡谱半径 $\alpha=\frac{\sqrt{17}+1}{2}\approx 2.562$ 远低于 Alon–Boppana 极限 $2\sqrt{7}\approx 5.292$，是严格 Ramanujan 图；$4$-正则随机图 $\alpha=3.557$ 紧贴 $2\sqrt{3}\approx 3.464$；Zig-Zag 乘积 $P_{13}\mathbin{\textcircled{z}} K_6$ 实测归一化扩张 $\gamma=0.4561$ 紧密满足定理 6.16 上界 $\varphi(0.384,0.200)=0.4756<1$；在哑铃图 $D_8$ 上，扫面割精准切开左右两团，命中精确最优电导 $\phi=\frac{2}{56}=0.0357$，满足 Cheeger 双边不等式 $\frac{\phi^2}{2}\approx 0.00064\le \lambda_2=0.0596\le 2\phi=0.0714$ 且 $\phi\le\sqrt{2\lambda_2}=0.3453$；而在懒惰随机游走中，$P_{17}$ 仅用 $15$ 步总变差即降至 $0.0005$，哑铃图 $D_8$ 在 $60$ 步后仍有 $0.0673$ 的显著偏差，定量验证了谱隙与混合时间的反比律。
+输出精确印证了本章全部定量理论：Paley 图 $P_{17}$ 的非平凡谱半径 $\alpha=\frac{\sqrt{17}+1}{2}\approx 2.562$ 远低于 Alon–Boppana 极限 $2\sqrt{7}\approx 5.292$，是严格 Ramanujan 图；$4$-正则随机图 $\alpha=3.557$ 紧贴 $2\sqrt{3}\approx 3.464$；Zig-Zag 乘积 $P_{13}\mathbin{\textcircled{z}} K_6$ 实测归一化扩张 $\gamma=0.4561$ 紧密满足定理 6.16 上界 $\varphi(0.384,0.200)=0.4756<1$；在哑铃图 $D_8$ 上，扫面割准确切开左右两团，达到精确最优电导 $\phi=\frac{2}{56}=0.0357$，满足 Cheeger 双边不等式 $\frac{\phi^2}{2}\approx 0.00064\le \lambda_2=0.0596\le 2\phi=0.0714$ 且 $\phi\le\sqrt{2\lambda_2}=0.3453$；而在懒惰随机游走中，$P_{17}$ 仅用 $15$ 步总变差即降至 $0.0005$，哑铃图 $D_8$ 在 $60$ 步后仍有 $0.0673$ 的显著偏差，定量验证了谱隙与混合时间的反比律。
 
 > [!NOTE] 多维视角与跨卷贯通：从离散微积分到伪随机性与对数空间
 > 谱图论位于连续几何、代数组合与计算复杂度的枢纽位置：
@@ -560,4 +560,4 @@ TV(t) t=5,15,30,60:
 3. **6.3** **[进阶]**  设 $G$ 为连通无向简单图（$|V|\ge 2$）。证明 $\lambda_n(\mathcal{L})\le 2$，且 $\lambda_n(\mathcal{L})=2$ 当且仅当 $G$ 为二部图；并写出达到 $\lambda_n=2$ 的精确特征向量。
 4. **6.4** **[进阶]**  利用 Expander Mixing Lemma（定理 6.8）证明 **Hoffman 独立数界**：对任意 $n$ 顶点 $d$-正则图 $G$，其最大独立集大小 $\alpha_{\mathrm{ind}}(G)$ 满足 $\alpha_{\mathrm{ind}}(G)\le \frac{-\alpha_n}{d-\alpha_n}n$（更弱但无需符号区分的形式为 $\alpha_{\mathrm{ind}}(G)\le \frac{\alpha(G)}{d+\alpha(G)}n$）。
 5. **6.5** **[挑战]**  设 $G$ 为 $n$ 顶点连通 $d$-正则图，给定总变差阈值 $\varepsilon\in(0,1/2)$。证明懒惰随机游走在步数 $t\ge \frac{4}{h(G)^2}\ln\!\left(\frac{\sqrt{n}}{2\varepsilon}\right)$ 后必满足 $\|p_t-\pi\|_{\mathrm{TV}}\le\varepsilon$；并以哑铃图 $D_m$ 为例说明该 $h^{-2}$ 依赖在 $D_m$ 上是否紧致（对比 $D_m$ 的精确混合步数阶与 $h(D_m)^{-2}$；一般可逆 Markov 链的电导与混合时间推广见卷六·第 16 章）。
-6. **6.6** **[编程]**  编写自包含 Python（NumPy）程序完成两项验证：（a）在 $8$-圈 $C_8$ 上计算归一化 Laplacian 全谱、枚举全部大小不超过 $4$ 的割并核对扫面割达到精确电导 $h(C_8)=1/4$；（b）在 $3$-维立方体 $Q_3$ 上用接地 Laplacian 矩阵求解顶点 $000$ 到 $111$ 的有效电阻 $R=5/6$，并验证在体对角线添边后生成树数由 $384$ 精确增至 $384(1+R)=704$。
+6. **6.6** **[编程]**  编写自包含 Python（NumPy）程序完成两项验证：(a) 在 $8$-圈 $C_8$ 上计算归一化 Laplacian 全谱、枚举全部大小不超过 $4$ 的割并核对扫面割达到精确电导 $h(C_8)=1/4$；(b) 在 $3$-维立方体 $Q_3$ 上用接地 Laplacian 矩阵求解顶点 $000$ 到 $111$ 的有效电阻 $R=5/6$，并验证在体对角线添边后生成树数由 $384$ 精确增至 $384(1+R)=704$。

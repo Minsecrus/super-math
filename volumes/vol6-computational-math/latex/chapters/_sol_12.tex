@@ -27,7 +27,7 @@
 \[
   \alpha_* = \frac{1^2 + 1^2}{1\cdot 1^2 + \cond\cdot 1^2} = \frac{2}{\cond + 1}.
 \]
-更新一步得 $x_1 = 1 - \frac{2}{\cond+1} = \frac{\cond-1}{\cond+1}$、$y_1 = \frac{1}{\cond} - \frac{2}{\cond+1}\cdot 1 = -\frac{\cond-1}{\cond+1}\cdot\frac{1}{\cond}$。令 $r := \frac{\cond-1}{\cond+1}$，可见 $z_1 = (r, -r/\cond)^T$ 的梯度为 $g_1 = (r, -r)^T$，其两分量绝对值依然相等，因此每步精确步长恒为 $\alpha_*=\frac{2}{\cond+1}$！数学归纳立得
+更新一步得 $x_1 = 1 - \frac{2}{\cond+1} = \frac{\cond-1}{\cond+1}$、$y_1 = \frac{1}{\cond} - \frac{2}{\cond+1}\cdot 1 = -\frac{\cond-1}{\cond+1}\cdot\frac{1}{\cond}$。令 $r \coloneqq \frac{\cond-1}{\cond+1}$，可见 $z_1 = (r, -r/\cond)^T$ 的梯度为 $g_1 = (r, -r)^T$，其两分量绝对值依然相等，因此每步精确步长恒为 $\alpha_*=\frac{2}{\cond+1}$。数学归纳立得
 \[
   x_k = r^k,\qquad
   y_k = \frac{(-r)^k}{\cond},\qquad
@@ -52,7 +52,7 @@
   x_1 = \mathcal{S}_\lambda\bigl(x_0 - (x_0 - A^T b)\bigr) = \mathcal{S}_\lambda(A^T b)
   = \argmin_{z\in\R^d}\left\{\frac{1}{2}\|z - A^T b\|_2^2 + \lambda\|z\|_1\right\},
 \]
-恰为原目标的精确唯一全局极小点，单步收敛！
+恰为原目标的精确唯一全局极小点，单步收敛。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch12-4}]
@@ -69,7 +69,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch12-5}]
-(1) 固定 $x\in\R^d$，构造辅助函数 $\phi_x(z) := f(z) - \langle\grad f(x), z\rangle$。由 $f$ 凸且 $L$-光滑，知 $\phi_x$ 亦凸且 $L$-光滑，且在 $z=x$ 处 $\grad\phi_x(x)=0$ 故 $x$ 为 $\phi_x$ 的全局极小点。对 $\phi_x$ 在任意点 $y$ 处沿负梯度走一步 $y^+ = y - \frac{1}{L}\grad\phi_x(y)$ 并应用下降引理式~\eqref{eq:ch12-descent-lemma}：
+(1) 固定 $x\in\R^d$，构造辅助函数 $\phi_x(z) \coloneqq f(z) - \langle\grad f(x), z\rangle$。由 $f$ 凸且 $L$-光滑，知 $\phi_x$ 亦凸且 $L$-光滑，且在 $z=x$ 处 $\grad\phi_x(x)=0$ 故 $x$ 为 $\phi_x$ 的全局极小点。对 $\phi_x$ 在任意点 $y$ 处沿负梯度走一步 $y^+ = y - \frac{1}{L}\grad\phi_x(y)$ 并应用下降引理式~\eqref{eq:ch12-descent-lemma}：
 \[
   \phi_x(x) \le \phi_x(y^+) \le \phi_x(y) - \frac{1}{2L}\|\grad\phi_x(y)\|_2^2,
 \]
@@ -79,7 +79,7 @@
   \ge \frac{1}{L}\|\grad f(x) - \grad f(y)\|_2^2.
 \]
 
-(2) 若 $f$ 同时 $\mu$-强凸且 $L$-光滑，则函数 $\psi(x) := f(x) - \frac{\mu}{2}\|x\|_2^2$ 是凸且 $(L-\mu)$-光滑的！对 $\psi$ 应用上述余强制性（当 $L=\mu$ 时直接有 $\grad f(x)=L(x-x^*)$ 一步收敛；设 $L>\mu$），代入 $\grad\psi(x)-\grad\psi(x^*) = \grad f(x) - \mu(x-x^*)$：
+(2) 若 $f$ 同时 $\mu$-强凸且 $L$-光滑，则函数 $\psi(x) \coloneqq f(x) - \frac{\mu}{2}\|x\|_2^2$ 是凸且 $(L-\mu)$-光滑的。对 $\psi$ 应用上述余强制性（当 $L=\mu$ 时直接有 $\grad f(x)=L(x-x^*)$ 一步收敛；设 $L>\mu$），代入 $\grad\psi(x)-\grad\psi(x^*) = \grad f(x) - \mu(x-x^*)$：
 \[
   \langle\grad f(x) - \mu(x-x^*),\, x-x^*\rangle
   \ge \frac{1}{L-\mu}\|\grad f(x) - \mu(x-x^*)\|_2^2.
@@ -89,7 +89,7 @@
   \langle\grad f(x),\, x-x^*\rangle
   \ge \frac{\mu L}{L+\mu}\|x-x^*\|_2^2 + \frac{1}{L+\mu}\|\grad f(x)\|_2^2.
 \]
-现取步长 $\eta = \frac{2}{L+\mu}$，展开 $\|x_{k+1}-x^*\|_2^2 = \|x_k-x^*\|_2^2 - 2\eta\langle\grad f(x_k), x_k-x^*\rangle + \eta^2\|\grad f(x_k)\|_2^2$ 并代入上式：系数为 $\eta^2 - \frac{2\eta}{L+\mu} = 0$ 的梯度平方项精确消失！余下
+现取步长 $\eta = \frac{2}{L+\mu}$，展开 $\|x_{k+1}-x^*\|_2^2 = \|x_k-x^*\|_2^2 - 2\eta\langle\grad f(x_k), x_k-x^*\rangle + \eta^2\|\grad f(x_k)\|_2^2$ 并代入上式：系数为 $\eta^2 - \frac{2\eta}{L+\mu} = 0$ 的梯度平方项精确消失。余下
 \[
   \|x_{k+1}-x^*\|_2^2
   \le \left(1 - \frac{4\mu L}{(L+\mu)^2}\right)\|x_k-x^*\|_2^2
@@ -198,5 +198,5 @@ Quad: LS=346 DivF=6.1e+02
 NAG=100(up=25) RstNAG=64(up=0)
 DiagLasso 1% steps: ISTA=459 FISTA=37 ADMM=49
 \end{verbatim}
-结果全面印证了理论分析与陷阱机制：(a) 在二维病态二次谷底上，精确线搜索恰需 $346$ 步（与习题~\ref{ex:ch12-2} 解析值吻合），步长越界 $\eta=2.05/L$ 经 $120$ 步目标值膨胀至 $6.1\times 10^2$；未知强凸参数 $\mu$ 时采用凸 Nesterov 动量需 $100$ 步并出现 $25$ 次目标值反弹（非单调涟漪），引入自适应梯度重启后彻底消除全部反弹（$0$ 次）并将收敛步数锐减至 $64$ 步。(b) 在对角病态 Lasso 上，第二坐标曲率仅 $0.01$，ISTA 每步误差乘 $0.99$，精确在第 $459$ 步首度降至 $1\%$ 相对误差（与 $\lceil\ln 0.01/\ln 0.99\rceil=459$ 完全一致），而 FISTA（$37$ 步）与 ADMM（$49$ 步）将迭代数压缩了一个数量级。
+结果验证了理论分析与数值现象：(a) 在二维病态二次谷底上，精确线搜索恰需 $346$ 步（与习题~\ref{ex:ch12-2} 解析值吻合），步长越界 $\eta=2.05/L$ 经 $120$ 步目标值膨胀至 $6.1\times 10^2$；未知强凸参数 $\mu$ 时采用凸 Nesterov 动量需 $100$ 步并出现 $25$ 次目标值反弹（非单调涟漪），引入自适应梯度重启后消除了全部反弹（$0$ 次）并将收敛步数降至 $64$ 步。(b) 在对角病态 Lasso 上，第二坐标曲率仅 $0.01$，ISTA 每步误差乘 $0.99$，精确在第 $459$ 步首度降至 $1\%$ 相对误差（与 $\lceil\ln 0.01/\ln 0.99\rceil=459$ 完全一致），而 FISTA（$37$ 步）与 ADMM（$49$ 步）将迭代数压缩了一个数量级。
 \end{solution}

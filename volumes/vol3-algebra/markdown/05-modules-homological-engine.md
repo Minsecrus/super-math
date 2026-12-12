@@ -51,7 +51,7 @@
 
   **唯一性。**$PA$ 的每一行是 $A$ 各行的 $R$-线性组合。把 $PA$ 的一个 $k$ 阶子式按行多重线性展开，每一项是 $P$ 的元素之积乘以 $A$ 在某 $k$ 行（可能重复）上的同列子式，重复行的子式为零，其余是 $\pm$ $A$ 的 $k$ 阶子式。故 $\Delta_k(PA) \subseteq \Delta_k(A)$；对列同理得 $\Delta_k(PAQ) \subseteq \Delta_k(A)$。$P, Q$ 可逆，故等号成立。对 $D$，行集 $I$ 与列集 $J$ 上的子式仅当 $I = J \subseteq \{1, \dots, s\}$ 时非零，值为 $\prod_{i\in I} d_i$；因 $d_{i_j}$ 被 $d_j$ 整除，这些乘积都被 $d_1\cdots d_k$ 整除。所以 $\Delta_k(A) = \Delta_k(D) = (d_1 \cdots d_k)$，从而 $s$ 与 $d_k = (d_1\cdots d_k)/(d_1 \cdots d_{k-1})$ 在相差单位的意义下唯一。 $\blacksquare$
 
-当 $R$ 是 Euclid 整环（如 ${\mathbb{Z}}$、$k[x]$）时，第一步可以只用带余除法与初等行列变换完成，通常的计算机实现采用的就是这一算法。对一般 PID，$2\times 2$ 的 Bezout 块不可省：已知 ${\mathbb{Z}}[(1+\sqrt{-19})/2]$ 是 PID，但其 $\mathrm{SL}_2$ 不由初等矩阵生成。
+当 $R$ 是欧氏整环（如 ${\mathbb{Z}}$、$k[x]$）时，第一步可以只用带余除法与初等行列变换完成，通常的计算机实现采用的就是这一算法。对一般 PID，$2\times 2$ 的 Bezout 块不可省：已知 ${\mathbb{Z}}[(1+\sqrt{-19})/2]$ 是 PID，但其 $\mathrm{SL}_2$ 不由初等矩阵生成。
 
 #### 例 5.5（手算一个 Smith 标准型）
 
@@ -61,7 +61,7 @@ $$
 A = \begin{pmatrix} 2 & 4 \\ 2 & -2 \\ 4 & 2 \end{pmatrix}.
 $$
 
-  元素的最大公因数为 $2$，三个 $2$ 阶子式为 $-12, -12, 12$，故 $\Delta_1 = (2)$，$\Delta_2 = (12)$，不变因子为 $d_1 = 2$、$d_2 = 6$。由下面定理 5.6 的证明，$G \cong {\mathbb{Z}}^3/A{\mathbb{Z}}^2 \cong {\mathbb{Z}}/2 \oplus {\mathbb{Z}}/6 \oplus {\mathbb{Z}}$。第 5.4 节的脚本给出同一结果与变换矩阵。
+  元素的最大公因数为 $2$，三个 $2$ 阶子式为 $-12, -12, 12$，故 $\Delta_1 = (2) $，$\Delta_2 = (12)$，不变因子为 $d_1 = 2$、$d_2 = 6$。由下面定理 5.6 的证明，$G \cong {\mathbb{Z}}^3/A{\mathbb{Z}}^2 \cong {\mathbb{Z}}/2 \oplus {\mathbb{Z}}/6 \oplus {\mathbb{Z}}$。第 5.4 节的脚本给出同一结果与变换矩阵。
 
 ### 5.1.3 结构定理：不变因子、初等因子与对偶
 
@@ -250,7 +250,7 @@ flowchart LR
 由定理 5.27，有限表现的平坦模 $M$ 是投射模：写 $M = \operatorname{colim} F_i$，$F_i$ 有限生成自由；$M$ 有限表现时 $\operatorname{Hom}_R(M, -)$ 与滤余极限交换，故 $\mathrm{id}_M$ 经某个 $F_i \to M$ 分解，$M$ 是 $F_i$ 的直和项。结合定理 5.17，Noether 局部环上的有限生成平坦模是自由模。
 
 > [!WARNING] 自由、投射、平坦、无挠之间的严格包含
-> 一般地，自由 $\Rightarrow$ 投射 $\Rightarrow$ 平坦 $\Rightarrow$ 无挠（整环上），每个箭头都不可逆，且失效各有其度量。（1）投射不自由：例 5.16 中的理想 ${\mathfrak{p}}$，障碍是类群中的非零元 $[{\mathfrak{p}}]$；$M_n(k)$ 上的列空间 $k^n$，障碍是维数不被 $n^2$ 整除。（2）平坦不投射：${\mathbb{Q}}$ 是平坦 ${\mathbb{Z}}$-模，但由第 5.3 节，$\operatorname{Ext}^1_{\mathbb{Z}}({\mathbb{Q}}, {\mathbb{Z}}) \ne 0$，而投射模的 $\operatorname{Ext}^1$ 全为零。（3）无挠不平坦：在 $R = k[x, y]$ 中，${\mathfrak{m}} = (x, y)$ 无挠。令 $c_x(f)$、$c_y(f)$ 分别为 $f$ 中单项式 $x$、$y$ 的系数，$\beta(f, g) = c_x(f)\, c_y(g) \in k$。因 ${\mathfrak{m}}$ 中元素常数项为零，$c_x(rf) = r(0)c_x(f)$，$c_y(rg) = r(0)c_y(g)$，故 $\beta$ 是 $R$-双线性的（$R$ 经 $r \mapsto r(0)$ 作用于 $k$），诱导 ${\mathfrak{m}} \otimes_R {\mathfrak{m}} \to k$，把 $x \otimes y - y \otimes x$ 映为 $1$。于是 $x \otimes y - y\otimes x \ne 0$，但它在 $R \otimes_R {\mathfrak{m}} = {\mathfrak{m}}$ 中的像是 $xy - yx = 0$。由理想判据，${\mathfrak{m}}$ 不平坦。
+> 一般地，自由 $\Rightarrow$ 投射 $\Rightarrow$ 平坦 $\Rightarrow$ 无挠（整环上），每个箭头都不可逆，且失效各有其度量。(1) 投射不自由：例 5.16 中的理想 ${\mathfrak{p}}$，障碍是类群中的非零元 $[{\mathfrak{p}}]$；$M_n(k)$ 上的列空间 $k^n$，障碍是维数不被 $n^2$ 整除。(2) 平坦不投射：${\mathbb{Q}}$ 是平坦 ${\mathbb{Z}}$-模，但由第 5.3 节，$\operatorname{Ext}^1_{\mathbb{Z}}({\mathbb{Q}}, {\mathbb{Z}}) \ne 0$，而投射模的 $\operatorname{Ext}^1$ 全为零。(3) 无挠不平坦：在 $R = k[x, y]$ 中，${\mathfrak{m}} = (x, y)$ 无挠。令 $c_x(f)$、$c_y(f)$ 分别为 $f$ 中单项式 $x$、$y$ 的系数，$\beta(f, g) = c_x(f)\, c_y(g) \in k$。因 ${\mathfrak{m}}$ 中元素常数项为零，$c_x(rf) = r(0)c_x(f)$，$c_y(rg) = r(0)c_y(g)$，故 $\beta$ 是 $R$-双线性的（$R$ 经 $r \mapsto r(0)$ 作用于 $k$），诱导 ${\mathfrak{m}} \otimes_R {\mathfrak{m}} \to k$，把 $x \otimes y - y \otimes x$ 映为 $1$。于是 $x \otimes y - y\otimes x \ne 0$，但它在 $R \otimes_R {\mathfrak{m}} = {\mathfrak{m}}$ 中的像是 $xy - yx = 0$。由理想判据，${\mathfrak{m}}$ 不平坦。
 
 ## 5.3 Tor 与 Ext 的计算
 
@@ -417,7 +417,7 @@ flowchart LR
 
 #### 数值与代码镜像：Lean 4 / Mathlib：Module、Module.Free 与 Module.Projective
 
-在 Mathlib 中，`Module R M` 表示加法交换幺半群 `M` 上满足分配律与结合律的 `R`-数乘结构，本章的左模即 `[AddCommGroup M] [Module R M]`。`Module.Free R M` 断言 `M` 在某个指标类型上有一组基。`Module.Projective R P` 的定义是：存在线性映射 $s$ 从 `P` 到以 `P` 的元素为基的自由模（有限支撑函数模 `Finsupp P R`），且 $s$ 是典范满射的右逆；这正是命题 5.14 中的条件 (d)。下面的代码陈述四个事实：自由模投射（对应 (d)$\Rightarrow$(a)），$R \times R$ 投射，域上向量空间投射，以及投射模的提升性质。
+在 Mathlib 中，`Module R M` 表示加法交换幺半群 `M` 上满足分配律与结合律的 `R`-数乘结构，本章的左模即 `[AddCommGroup M] [Module R M]`。`Module.Free R M` 断言 `M` 在某个指标类型上有一组基。`Module.Projective R P` 的定义是：存在线性映射 $s$ 从 `P` 到以 `P` 的元素为基的自由模（有限支集函数模 `Finsupp P R`），且 $s$ 是典范满射的右逆；这正是命题 5.14 中的条件 (d)。下面的代码陈述四个事实：自由模投射（对应 (d)$\Rightarrow$(a)），$R \times R$ 投射，域上向量空间投射，以及投射模的提升性质。
 
 ```lean
 import Mathlib

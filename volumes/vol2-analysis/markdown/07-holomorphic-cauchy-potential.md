@@ -3,7 +3,7 @@
 > [!TIP] 一维复可微为何蕴含解析刚性？
 > 在实分析中，正则性是逐级递进的：存在处处 $C^1$ 却处处不 $C^2$ 的函数，也存在紧支光滑函数 $C_c^\infty(\mathbb{R})$，这意味着实光滑函数在局部区间上的取值对外部几乎没有约束。然而在复平面 $\mathbb{C}$ 上，情形截然不同：只要一个函数在开集上**一次复可微**，它便自动无穷次可微、在任意内圆盘上展为收敛幂级数，且由任意带聚点的子集唯一决定全局。
 >
->   这种**全纯刚性（holomorphic rigidity）**源自复数乘法的几何约束：作为 $\mathbb{R}^2 \to \mathbb{R}^2$ 的映射，复可微迫使其 $2\times 2$ 实 Jacobian 矩阵落入“伸缩复合旋转”的二维共形子空间（Cauchy–Riemann 方程），使 $\partial_{\bar{z}} f = 0$ 成为一阶椭圆偏微分方程组，实部与虚部均满足 Laplace 方程 $\Delta u = \Delta v = 0$。本章从 Wirtinger 算子与 Goursat 引理出发，建立 Cauchy 积分理论、留数与 Rouché 零点计数理论，并贯通 Riemann 共形映射定理与调和位势论。
+>   这种**全纯刚性**（holomorphic rigidity）源自复数乘法的几何约束：作为 $\mathbb{R}^2 \to \mathbb{R}^2$ 的映射，复可微迫使其 $2\times 2$ 实 Jacobian 矩阵落入“伸缩复合旋转”的二维共形子空间（Cauchy–Riemann 方程），使 $\partial_{\bar{z}} f = 0$ 成为一阶椭圆偏微分方程组，实部与虚部均满足 Laplace 方程 $\Delta u = \Delta v = 0$。本章从 Wirtinger 算子与 Goursat 引理出发，建立 Cauchy 积分理论、留数与 Rouché 零点计数理论，并贯通 Riemann 共形映射定理与调和位势论。
 
 ## 7.1 Cauchy–Riemann 方程、Goursat 引理与 Cauchy 积分公式
 
@@ -16,7 +16,7 @@
 > f'(z_0) \coloneqq \lim_{h \to 0} \frac{f(z_0 + h) - f(z_0)}{h} \qquad (h \in \mathbb{C} \setminus \{0\})
 > $$
 >
->   存在，称 $f$ 在 $z_0$ 处**复可微（complex-differentiable）**。若 $f$ 在 $z_0$ 的某个开邻域内每点都复可微，称 $f$ 在 $z_0$ 处**全纯（holomorphic，或解析）**；若在开集 $\Omega$ 每点全纯，记 $f \in \mathcal{O}(\Omega)$。全平面 $\mathbb{C}$ 上全纯的函数称为**整函数（entire function）**。
+>   存在，称 $f$ 在 $z_0$ 处**复可微**（complex-differentiable）。若 $f$ 在 $z_0$ 的某个开邻域内每点都复可微，称 $f$ 在 $z_0$ 处**全纯**（holomorphic，或解析）；若在开集 $\Omega$ 每点全纯，记 $f \in \mathcal{O}(\Omega)$。全平面 $\mathbb{C}$ 上全纯的函数称为**整函数**（entire function）。
 
 将 $z = x + iy$ 与 $\bar{z} = x - iy$ 视为形式独立坐标（$x = \frac{z+\bar{z}}{2},\; y = \frac{z-\bar{z}}{2i}$），自然诱导出复微分算子的标准基底。
 
@@ -220,7 +220,7 @@ $$
 > \end{gathered}
 > $$
 >
->   其中半径 $\rho \in (r, R)$ 任取。负幂和 $\sum_{n=1}^\infty c_{-n}(z-z_0)^{-n}$ 称为 $f$ 在 $z_0$ 处的**主部（principal part）**。
+>   其中半径 $\rho \in (r, R)$ 任取。负幂和 $\sum_{n=1}^\infty c_{-n}(z-z_0)^{-n}$ 称为 $f$ 在 $z_0$ 处的**主部**（principal part）。
 
 **证明.** 固定 $z \in A(z_0; r, R)$，取 $r < r_1 < |z - z_0| < R_1 < R$。沿连接内外圆周的割线将圆环边界化为简单闭路（两割线往返积分抵消），由 Cauchy 积分公式得
   
@@ -243,9 +243,9 @@ $$
 > [!IMPORTANT] 定理 7.8（孤立奇点分类与 Casorati–Weierstrass 定理）
 > 设 $f$ 在去心圆盘 $0 < |z - z_0| < R$ 全纯（称 $z_0$ 为**孤立奇点**），其 Laurent 展开为 $\sum_{n=-\infty}^\infty c_n(z-z_0)^n$。则 $z_0$ 必属以下三类之一：
 >
-> 1. **可去奇点（removable singularity）**：$c_n = 0$（$\forall n < 0$）$\iff$ 补定义 $f(z_0)=c_0$ 后全纯 $\iff$ **Riemann 定理**：$f$ 在 $z_0$ 某去心邻域内有界；
-> 2. **极点（pole）**：存在最大正整数 $m \ge 1$（称为极点的**阶**）使 $c_{-m} \neq 0$ 且 $c_n = 0$（$\forall n < -m$）$\iff$ 存在 $z_0$ 某邻域内全纯且满足 $g(z_0) \neq 0$ 的函数 $g$ 使 $f(z) = (z - z_0)^{-m} g(z)$ $\iff$ $\lim_{z\to z_0}|f(z)| = \infty$；
-> 3. **本性奇点（essential singularity）**：存在无穷多个 $n < 0$ 使 $c_n \neq 0$ $\iff$ **Casorati–Weierstrass 定理**：对任意 $\delta \in (0, R)$，像集 $f\bigl(D_\delta(z_0)\setminus\{z_0\}\bigr)$ 在 $\mathbb{C}$ 中稠密。
+> 1. **可去奇点**（removable singularity）：$c_n = 0$（$\forall n < 0$）$\iff$ 补定义 $f(z_0)=c_0$ 后全纯 $\iff$ **Riemann 定理**：$f$ 在 $z_0$ 某去心邻域内有界；
+> 2. **极点**（pole）：存在最大正整数 $m \ge 1$（称为极点的**阶**）使 $c_{-m} \neq 0$ 且 $c_n = 0$（$\forall n < -m$）$\iff$ 存在 $z_0$ 某邻域内全纯且满足 $g(z_0) \neq 0$ 的函数 $g$ 使 $f(z) = (z - z_0)^{-m} g(z)$ $\iff$ $\lim_{z\to z_0}|f(z)| = \infty$；
+> 3. **本性奇点**（essential singularity）：存在无穷多个 $n < 0$ 使 $c_n \neq 0$ $\iff$ **Casorati–Weierstrass 定理**：对任意 $\delta \in (0, R)$，像集 $f\bigl(D_\delta(z_0)\setminus\{z_0\}\bigr)$ 在 $\mathbb{C}$ 中稠密。
 
 **证明.** (1) **Riemann 可去奇点定理**：若 $|f(z)| \le M$ 于 $0 < |z - z_0| < r$，定义辅助函数 $h(z) = (z - z_0)^2 f(z)$（$z\neq z_0$）且 $h(z_0) = 0$。因 $|h(z)/(z-z_0)| = |z-z_0||f(z)| \le M|z-z_0| \to 0$，故 $h$ 在 $z_0$ 复可微且 $h'(z_0) = 0$，从而 $h \in \mathcal{O}(D_r(z_0))$ 且其 Taylor 展开从二次项起：$h(z) = \sum_{n=2}^\infty a_n (z-z_0)^n$。除以 $(z-z_0)^2$ 即得 $f$ 在 $z_0$ 全纯。
 
@@ -257,10 +257,10 @@ $$
 
 ### 7.2.2 留数定理、辐角原理与 Rouché 定理
 
-在开集 $\Omega$ 内除孤立极点外处处全纯的函数称为**亚纯函数（meromorphic function）**。Laurent 展开中唯一对闭围道积分做出非零贡献的恰是 $-1$ 次幂系数 $c_{-1}$。
+在开集 $\Omega$ 内除孤立极点外处处全纯的函数称为**亚纯函数**（meromorphic function）。Laurent 展开中唯一对闭围道积分做出非零贡献的恰是 $-1$ 次幂系数 $c_{-1}$。
 
 > [!IMPORTANT] 定理 7.10（Cauchy 留数定理）
-> 定义 $f$ 在孤立奇点 $a$ 处的**留数（residue）**为 Laurent 系数 $\operatorname{Res}(f, a) \coloneqq c_{-1}$。设 $\Omega \subseteq \mathbb{C}$ 为区域，$\gamma$ 为 $\Omega$ 内正向简单闭分段光滑围道且 $\gamma \sim_\Omega 0$，$f$ 在 $\Omega$ 除 $\gamma$ 内部有限个孤立奇点 $a_1, \dots, a_k$ 外全纯（且 $\gamma$ 不经奇点）。则
+> 定义 $f$ 在孤立奇点 $a$ 处的**留数**（residue）为 Laurent 系数 $\operatorname{Res}(f, a) \coloneqq c_{-1}$。设 $\Omega \subseteq \mathbb{C}$ 为区域，$\gamma$ 为 $\Omega$ 内正向简单闭分段光滑围道且 $\gamma \sim_\Omega 0$，$f$ 在 $\Omega$ 除 $\gamma$ 内部有限个孤立奇点 $a_1, \dots, a_k$ 外全纯（且 $\gamma$ 不经奇点）。则
 >
 > $$
 > \oint_\gamma f(z)\,\mathrm{d} z = 2\pi i \sum_{j=1}^{k} \operatorname{Res}(f, a_j).
@@ -307,7 +307,7 @@ $$
 > [!IMPORTANT] 定理 7.12（辐角原理、Rouché 定理与 Hurwitz 推论）
 > 设 $\gamma$ 为区域 $\Omega$ 内正向简单闭围道且 $\gamma \sim_\Omega 0$。
 >
-> 1. **辐角原理（Argument Principle）**：若 $f$ 在 $\Omega$ 亚纯且 $\gamma$ 不经过 $f$ 的任何零点与极点，记 $Z(f,\gamma)$ 与 $P(f,\gamma)$ 分别为 $f$ 在 $\gamma$ 内部的零点总数与极点总数（均按重数/阶数计数），则
+> 1. **辐角原理**（Argument Principle）：若 $f$ 在 $\Omega$ 亚纯且 $\gamma$ 不经过 $f$ 的任何零点与极点，记 $Z(f,\gamma)$ 与 $P(f,\gamma)$ 分别为 $f$ 在 $\gamma$ 内部的零点总数与极点总数（均按重数/阶数计数），则
 >
 > $$
 > \frac{1}{2\pi i}\oint_\gamma \frac{f'(z)}{f(z)}\,\mathrm{d} z = Z(f, \gamma) - P(f, \gamma).
@@ -395,7 +395,7 @@ $$
 
   (2) **唯一性**：若 $f_1, f_2$ 均满足条件，则 $h = f_2 \circ f_1^{-1} \in \operatorname{Aut}(\mathbb{D})$ 且 $h(0)=0,\; h'(0) = f_2'(z_0)/f_1'(z_0) > 0$；由定理 7.15(3) 必有 $h = \mathrm{id}_{\mathbb{D}}$，故 $f_1 = f_2$。
 
-  **存在性（Koebe–Carathéodory 变分极值证明）**：考察单射全纯映射族
+  **存在性**（Koebe–Carathéodory 变分极值证明）：考察单射全纯映射族
   
 $$
 \mathcal{F} \coloneqq \bigl\{g : \Omega \to \mathbb{D} \text{ 全纯单射} \;\big|\; g(z_0) = 0,\; g'(z_0) > 0\bigr\}.
@@ -428,7 +428,7 @@ $$
 ### 7.3.2 调和函数位势论：Poisson 核、Harnack 不等式与 Perron 方法
 
 > [!NOTE] 定义 7.18（调和函数与共轭调和函数）
-> 设 $\Omega \subseteq \mathbb{C}$ 为开集。称 $u \in C^2(\Omega, \mathbb{R})$ 为**调和函数（harmonic function）**，若它满足二维 Laplace 方程 $\Delta u = u_{xx} + u_{yy} = 0$。若存在 $v \in C^2(\Omega, \mathbb{R})$ 使 $f = u + iv \in \mathcal{O}(\Omega)$，称 $v$ 为 $u$ 的**共轭调和函数**。
+> 设 $\Omega \subseteq \mathbb{C}$ 为开集。称 $u \in C^2(\Omega, \mathbb{R})$ 为**调和函数**（harmonic function），若它满足二维 Laplace 方程 $\Delta u = u_{xx} + u_{yy} = 0$。若存在 $v \in C^2(\Omega, \mathbb{R})$ 使 $f = u + iv \in \mathcal{O}(\Omega)$，称 $v$ 为 $u$ 的**共轭调和函数**。
 
 若 $f = u + iv \in \mathcal{O}(\Omega)$，由 Cauchy–Riemann 方程 $u_{xx} + u_{yy} = v_{yx} - v_{xy} = 0$，实部与虚部均调和。反之，在**单连通**区域 $\Omega$ 上，给定调和函数 $u$，令 $h \coloneqq u_x - i u_y$，易验 $h$ 满足 CR 方程（$(u_x)_x = -(u_y)_y$ 且 $(u_x)_y = -(-u_y)_x$），故 $h \in \mathcal{O}(\Omega)$。由单连通性，$h$ 有全纯原函数 $F = \tilde{u} + iv$ 满足 $F' = \tilde{u}_x - i \tilde{u}_y = u_x - i u_y$，故 $\tilde{u} - u$ 为常数，补齐常数即得 $u = \operatorname{Re} F$。由此立得二维调和函数的局部无穷光滑性（$u \in C^\infty$）、**圆周均值性质** $u(z_0) = \frac{1}{2\pi}\int_0^{2\pi} u(z_0 + r e^{i\theta})\,\mathrm{d}\theta$（取 Cauchy 公式实部）以及**强极值原理**（非常数调和函数不在连通域内点取极值）。
 
@@ -458,7 +458,7 @@ $$
 > \frac{1 - r}{1 + r}\, u(0) \le u(r e^{i\theta}) \le \frac{1 + r}{1 - r}\, u(0).
 > $$
 
-**证明.** (1) 唯一性直接来自极值原理：两解之差在边界为零，故在 $\overline{\mathbb{D}}$ 恒零。存在性：记 $z = r e^{i\theta}$，注意到 $P_r(\theta - \varphi) = \operatorname{Re}\frac{e^{i\varphi}+z}{e^{i\varphi}-z}$，积分号下把实部提至外层可见 $u(z) = \operatorname{Re}\bigl[\frac{1}{2\pi}\int_{-\pi}^\pi \frac{e^{i\varphi}+z}{e^{i\varphi}-z} h(\varphi)\,\mathrm{d}\varphi\bigr]$ 是全纯函数的实部，因而在 $\mathbb{D}$ 内调和。再检验 $P_r(\theta)$ 构成**近似恒等核（good kernel）**的三大性质：
+**证明.** (1) 唯一性直接来自极值原理：两解之差在边界为零，故在 $\overline{\mathbb{D}}$ 恒零。存在性：记 $z = r e^{i\theta}$，注意到 $P_r(\theta - \varphi) = \operatorname{Re}\frac{e^{i\varphi}+z}{e^{i\varphi}-z}$，积分号下把实部提至外层可见 $u(z) = \operatorname{Re}\bigl[\frac{1}{2\pi}\int_{-\pi}^\pi \frac{e^{i\varphi}+z}{e^{i\varphi}-z} h(\varphi)\,\mathrm{d}\varphi\bigr]$ 是全纯函数的实部，因而在 $\mathbb{D}$ 内调和。再检验 $P_r(\theta)$ 构成**近似恒等核**（good kernel）的三大性质：
   
 - **正性**：$1 - 2r\cos\theta + r^2 \ge (1-r)^2 > 0$，故 $P_r(\theta) > 0$；
 - **归一化**：由级数展开逐项积分得 $\frac{1}{2\pi}\int_{-\pi}^\pi P_r(\theta)\,\mathrm{d}\theta = 1$；
@@ -482,7 +482,7 @@ $$
 Harnack 不等式有直接而深刻的应用：若 $u \ge 0$ 在全平面 $\mathbb{C}$ 调和，对任意固定 $z$ 取半径 $R > |z|$ 的圆盘得 $\frac{R-|z|}{R+|z|} u(0) \le u(z) \le \frac{R+|z|}{R-|z|} u(0)$，令 $R \to \infty$ 即可推出**非负调和函数的 Liouville 定理**（必为常数）；同样可推出递增调和函数列要么局部一致发散至 $+\infty$、要么局部一致收敛至调和函数（**Harnack 原理**）。
 
 \paragraph{Perron 次调和包络法简介}
-如何脱离圆盘共形对称性，在任意一般有界区域 $\Omega \subset \mathbb{C}$ 上对连续边值 $h \in C(\partial\Omega, \mathbb{R})$ 求解 Dirichlet 问题 $\Delta u = 0,\; u|_{\partial\Omega} = h$？**Perron 方法**提供了通向现代椭圆 PDE（第 16 章）与粘性解（第 17 章）的变分构造：称 $v \in C(\Omega, \mathbb{R})$ 为**次调和函数（subharmonic）**，若对任意内闭圆盘 $\overline{D_r(z_0)} \subset \Omega$ 均有 $v(z_0) \le \frac{1}{2\pi}\int_0^{2\pi} v(z_0 + r e^{i\theta})\,\mathrm{d}\theta$。定义 **Perron 族**
+如何脱离圆盘共形对称性，在任意一般有界区域 $\Omega \subset \mathbb{C}$ 上对连续边值 $h \in C(\partial\Omega, \mathbb{R})$ 求解 Dirichlet 问题 $\Delta u = 0,\; u|_{\partial\Omega} = h$？**Perron 方法**提供了通向现代椭圆 PDE（第 16 章）与粘性解（第 17 章）的变分构造：称 $v \in C(\Omega, \mathbb{R})$ 为**次调和函数**（subharmonic），若对任意内闭圆盘 $\overline{D_r(z_0)} \subset \Omega$ 均有 $v(z_0) \le \frac{1}{2\pi}\int_0^{2\pi} v(z_0 + r e^{i\theta})\,\mathrm{d}\theta$。定义 **Perron 族**
 
 $$
 \begin{gathered}
@@ -491,7 +491,7 @@ $$
 \end{gathered}
 $$
 
-并取逐点上包络 $u(z) \coloneqq \sup_{v \in \mathcal{P}_h} v(z)$。由于两个次调和函数取逐点极大 $\max(v_1, v_2)$ 仍次调和，且在任意内圆盘 $D$ 内用 Poisson 核将 $v$ 替换为边界值相同的调和函数（**Poisson 修正**）只增不减并留在 $\mathcal{P}_h$ 内，结合 Harnack 原理可严格证明**上包络 $u$ 必在 $\Omega$ 内部调和**。而 $u$ 在边界点 $\zeta_0 \in \partial\Omega$ 能否连续取到 $h(\zeta_0)$，精确取决于 $\zeta_0$ 处是否存在局部**障碍函数（barrier）**（局部正调和函数且在 $\zeta_0$ 趋于 $0$；例如任意满足外锥条件的光滑或分片光滑边界点皆存在障碍函数）。
+并取逐点上包络 $u(z) \coloneqq \sup_{v \in \mathcal{P}_h} v(z)$。由于两个次调和函数取逐点极大 $\max(v_1, v_2)$ 仍次调和，且在任意内圆盘 $D$ 内用 Poisson 核将 $v$ 替换为边界值相同的调和函数（**Poisson 修正**）只增不减并留在 $\mathcal{P}_h$ 内，结合 Harnack 原理可严格证明**上包络 $u$ 必在 $\Omega$ 内部调和**。而 $u$ 在边界点 $\zeta_0 \in \partial\Omega$ 能否连续取到 $h(\zeta_0)$，精确取决于 $\zeta_0$ 处是否存在局部**障碍函数**（barrier）（局部正调和函数且在 $\zeta_0$ 趋于 $0$；例如任意满足外锥条件的光滑或分片光滑边界点皆存在障碍函数）。
 
 > [!WARNING] 去心圆盘的 Dirichlet 不可解反例：孤立边界点无障碍函数
 > 考察去心单位圆盘 $\Omega = \mathbb{D} \setminus \{0\}$，其拓扑边界为 $\partial\Omega = \partial\mathbb{D} \cup \{0\}$。指定连续边界数据 $h(e^{i\theta}) \equiv 0$ 与 $h(0) = 1$。尽管 $\Omega$ 有界且 $h$ 在 $\partial\Omega$ 连续，该 Dirichlet 问题**不存在经典解**。原因在于：对任意 $\varepsilon > 0$，函数 $w_\varepsilon(z) = -\varepsilon\ln|z|$ 在 $\Omega$ 内调和，在 $|z|=1$ 为 $0$ 而在 $z\to 0$ 趋于 $+\infty$。若存在有界调和解 $u$ 满足 $u|_{\partial\mathbb{D}} = 0$，极值原理给出 $|u(z)| \le -\varepsilon\ln|z|$；令 $\varepsilon \to 0^+$ 迫使 $u \equiv 0$，故无法在原点连续取到 $1$（孤立边界点对数容量为零，无法构造障碍函数）。

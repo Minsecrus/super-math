@@ -690,7 +690,7 @@ if __name__ == "__main__":
 
 ## 第 6 章
 
-**6.1.** **第一步（Lyapunov 对数凸性）**。若 $p_1 = \infty$，则 $\frac{1}{p} = \frac{1-\theta}{p_0}$，即 $p_0 = (1-\theta)p$ 且 $p - p_0 = \theta p$，故
+**6.1.** **第一步**（Lyapunov 对数凸性）。若 $p_1 = \infty$，则 $\frac{1}{p} = \frac{1-\theta}{p_0}$，即 $p_0 = (1-\theta)p$ 且 $p - p_0 = \theta p$，故
   
 $$
 \int_X |f|^p\,\mathrm{d}\mu = \int_X |f|^{p_0} |f|^{p - p_0}\,\mathrm{d}\mu \le \|f\|_\infty^{\theta p} \|f\|_{p_0}^{(1-\theta)p},
@@ -750,7 +750,7 @@ $$
 
   开 $p$ 次方立得 $\|Tf\|_p \le A^{1 - 1/p} B^{1/p} \|f\|_p$。
 
-  **证法二（Riesz–Thorin 插值法）**。由上述两端估计已知 $\|T\|_{L^\infty \to L^\infty} \le A$（$p_0 = q_0 = \infty, M_0 = A$）与 $\|T\|_{L^1 \to L^1} \le B$（$p_1 = q_1 = 1, M_1 = B$）。对任意 $p \in (1, \infty)$，取 $\theta = 1/p \in (0, 1)$，满足 $\frac{1}{p_\theta} = \frac{1-\theta}{\infty} + \frac{\theta}{1} = \frac{1}{p}$ 且 $q_\theta = p$。直接套用 Riesz–Thorin 复插值定理 6.11 即得 $\|T\|_{L^p \to L^p} \le A^{1 - 1/p} B^{1/p}$。
+  **证法二**（Riesz–Thorin 插值法）。由上述两端估计已知 $\|T\|_{L^\infty \to L^\infty} \le A$（$p_0 = q_0 = \infty, M_0 = A$）与 $\|T\|_{L^1 \to L^1} \le B$（$p_1 = q_1 = 1, M_1 = B$）。对任意 $p \in (1, \infty)$，取 $\theta = 1/p \in (0, 1)$，满足 $\frac{1}{p_\theta} = \frac{1-\theta}{\infty} + \frac{\theta}{1} = \frac{1}{p}$ 且 $q_\theta = p$。直接套用 Riesz–Thorin 复插值定理 6.11 即得 $\|T\|_{L^p \to L^p} \le A^{1 - 1/p} B^{1/p}$。
 
 **6.4.** **(a) $L^\infty([0, 1])$ 不可分**。对每个 $t \in (0, 1)$ 定义 $f_t \coloneqq \mathbf{1}_{[0, t]} \in L^\infty([0, 1])$。对任意 $0 < s < t < 1$，差函数 $|f_t - f_s| = \mathbf{1}_{(s, t]}$ 在正测度区间 $(s, t]$ 上恒取 $1$，故 $\|f_t - f_s\|_\infty = 1$。由此以 $f_t$ 为心、$1/2$ 为半径的开球族 $\{B_{1/2}(f_t)\}_{t \in (0,1)}$ 构成不可数个两两不相交的非空开集。任何稠密子集 $D \subseteq L^\infty([0, 1])$ 必在每个球内至少含有一点，故 $|D| \ge |(0, 1)| = 2^{\aleph_0}$，不可能是可数集。
 
@@ -1608,7 +1608,7 @@ $$
 
   与 $\{\varphi_n\}$ 在 $S_{X^*}$ 中稠密矛盾。故 $X = M$ 可分。
 
-  **逆命题反例**：取 $X = \ell^1(\mathbb{N})$，有限支撑有理序列在其中稠密故 $X$ 可分；但其对偶 $(\ell^1)^* \cong \ell^\infty(\mathbb{N})$ 不可分（全部 $\{0, 1\}$-序列构成基数为 $\mathfrak{c}$ 的集合，任意两不同成员间距恒为 $1$）。
+  **逆命题反例**：取 $X = \ell^1(\mathbb{N})$，有限支集有理序列在其中稠密故 $X$ 可分；但其对偶 $(\ell^1)^* \cong \ell^\infty(\mathbb{N})$ 不可分（全部 $\{0, 1\}$-序列构成基数为 $\mathfrak{c}$ 的集合，任意两不同成员间距恒为 $1$）。
 
 **11.2.** 按闭图像定理（定理 11.9），只需验证图像 $\Gamma(T) \subseteq H \times H$ 闭。设序列 $(x_n) \subseteq H$ 满足 $x_n \to x$ 且 $T x_n \to y$（于 $H$ 中）。对任意 $z \in H$，利用内积连续性与 $T$ 的对称性：
   
@@ -2769,7 +2769,7 @@ $$
 $$
 \int_\mathbb{R} W_u(x, \xi)\,\mathrm{d}\xi = \int_\mathbb{R} e^{2\pi i \cdot 0 \cdot \xi} (\mathcal{F}_v F)(x, \xi)\,\mathrm{d}\xi = F(x, 0) = |u(x)|^2.
 $$
-- 固定 $\xi$，对 $x$ 积分并作保面积线性换元 $r = x + \frac{v}{2},\; s = x - \frac{v}{2}$（$v = r - s$，雅可比行列式 $|\det\frac{\partial(x,v)}{\partial(r,s)}| = 1$）：
+- 固定 $\xi$，对 $x$ 积分并作保面积线性换元 $r = x + \frac{v}{2},\; s = x - \frac{v}{2}$（$v = r - s$，Jacobian 行列式 $|\det\frac{\partial(x,v)}{\partial(r,s)}| = 1$）：
     
 $$
 \begin{aligned}

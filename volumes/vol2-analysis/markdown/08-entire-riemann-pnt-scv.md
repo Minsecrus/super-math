@@ -17,12 +17,12 @@
 > [!IMPORTANT] 命题 8.2（无穷乘积绝对收敛判准）
 > $\prod_{n=1}^\infty (1 + a_n)$ 绝对收敛（从而收敛且任意重排不改极限）$\iff \sum_{n=1}^\infty |a_n| < \infty$。进一步，若函数列 $f_n \in \mathcal{O}(\Omega)$ 满足 $\sum_{n=1}^\infty |f_n(z)|$ 在 $\Omega$ 的每个紧集上一致收敛，则 $F(z) \coloneqq \prod_{n=1}^\infty (1 + f_n(z))$ 在 $\Omega$ 局部一致收敛为全纯函数，其零点集恰为各因子零点之并（计重数），且在非零点处对数导数可逐项求导：$\frac{F'(z)}{F(z)} = \sum_{n=1}^\infty \frac{f_n'(z)}{1 + f_n(z)}$。
 
-**证明.** 利用初等不等式 $1 + x \le e^x$（$x \ge 0$）及当 $|w| \le \frac{1}{2}$ 时 $\frac{1}{2}|w| \le |\operatorname{Log}(1+w)| \le 2|w|$（由泰勒级数 $|\sum_{k=1}^\infty \frac{(-1)^{k-1}w^k}{k}| \le |w|\sum_{k=0}^\infty 2^{-k} = 2|w|$）。若 $\sum |f_n|$ 在紧集 $K$ 一致收敛，取 $N$ 使 $n > N$ 时 $\sup_K |f_n| \le \frac{1}{2}$，则 $\sum_{n>N} \operatorname{Log}(1 + f_n(z))$ 在 $K$ 上绝对一致收敛于全纯函数 $H(z)$，取指数立得尾段乘积一致收敛至处处非零的全纯函数 $e^{H(z)}$。对数导数逐项求导由第 7 章全纯一致极限可微性（定理 7.6(5)）即得。 $\blacksquare$
+**证明.** 利用初等不等式 $1 + x \le e^x$（$x \ge 0$）及当 $|w| \le \frac{1}{2}$ 时 $\frac{1}{2}|w| \le |\operatorname{Log}(1+w)| \le 2|w|$（由 Taylor 级数 $|\sum_{k=1}^\infty \frac{(-1)^{k-1}w^k}{k}| \le |w|\sum_{k=0}^\infty 2^{-k} = 2|w|$）。若 $\sum |f_n|$ 在紧集 $K$ 一致收敛，取 $N$ 使 $n > N$ 时 $\sup_K |f_n| \le \frac{1}{2}$，则 $\sum_{n>N} \operatorname{Log}(1 + f_n(z))$ 在 $K$ 上绝对一致收敛于全纯函数 $H(z)$，取指数立得尾段乘积一致收敛至处处非零的全纯函数 $e^{H(z)}$。对数导数逐项求导由第 7 章全纯一致极限可微性（定理 7.6(5)）即得。 $\blacksquare$
 
 当给定零点序列 $|a_n| \to \infty$ 但 $\sum |a_n|^{-1} = \infty$（例如 $a_n = n$）时，朴素乘积 $\prod (1 - z/a_n)$ 发散。Weierstrass 的方法是在每个线性因子外乘以无零点的指数收敛因子，以抵消对数展开的前 $p$ 阶项。
 
 > [!NOTE] 定义 8.3（Weierstrass 典范因子）
-> 对每个非负整数 $p \in \mathbb{N}$，定义 $p$ 阶 **Weierstrass 典范因子（elementary factor）**为
+> 对每个非负整数 $p \in \mathbb{N}$，定义 $p$ 阶 **Weierstrass 典范因子**（elementary factor）为
 >
 > $$
 > \begin{gathered}
@@ -83,7 +83,7 @@ $$
 Weierstrass 分解中的指数因子 $e^{g(z)}$ 增长速度不受限制。若对整函数在无穷远处的模长施加有限阶指数型增长界，则 $g(z)$ 必退化为有限次多项式。
 
 > [!NOTE] 定义 8.7（整函数的增长阶）
-> 设 $f$ 为非常数整函数，记 $M_f(r) \coloneqq \max_{|z|=r}|f(z)|$。定义 $f$ 的**增长阶（order of growth）**为
+> 设 $f$ 为非常数整函数，记 $M_f(r) \coloneqq \max_{|z|=r}|f(z)|$。定义 $f$ 的**增长阶**（order of growth）为
 >
 > $$
 > \rho(f) \coloneqq \limsup_{r \to \infty} \frac{\ln\ln M_f(r)}{\ln r} \in [0, +\infty].
@@ -219,7 +219,7 @@ $$
 \end{aligned}
 $$
 
-  记 Jacobi $\theta$ 函数 $\theta(t) \coloneqq \sum_{n=-\infty}^\infty e^{-\pi n^2 t} = 1 + 2\psi(t)$（$t > 0$）。由 Gaussian 核的自对偶 Fourier 变换与 Poisson 求和公式（第 9 章严格证明），$\theta(t)$ 满足精确模变换方程
+  记 Jacobi $\theta$ 函数 $\theta(t) \coloneqq \sum_{n=-\infty}^\infty e^{-\pi n^2 t} = 1 + 2\psi(t)$（$t > 0$）。由高斯核的自对偶 Fourier 变换与 Poisson 求和公式（第 9 章严格证明），$\theta(t)$ 满足精确模变换方程
   
 $$
 \begin{gathered}
@@ -276,7 +276,7 @@ $$
 
 > [!IMPORTANT] 定理 8.12（Newman 复解析陶伯定理与素数定理（PNT））
 > 1. **Newman 陶伯定理**：设 $f : [0, \infty) \to \mathbb{C}$ 有界（$\|f\|_\infty < \infty$）且在任意有限区间分段连续。若其 Laplace 变换 $g(z) \coloneqq \int_0^\infty f(t) e^{-zt}\,\mathrm{d} t$（$\operatorname{Re} z > 0$）可全纯延拓至包含闭右半平面 $\{\operatorname{Re} z \ge 0\}$ 的某个开邻域 $\Omega$，则广义积分 $\int_0^\infty f(t)\,\mathrm{d} t$ 收敛且恰等于 $g(0)$。
-> 2. **素数定理（Prime Number Theorem）**：记素数计数函数 $\pi(x) \coloneqq \#\{p \le x \mid p \text{ 素数}\}$ 与对数积分 $\operatorname{Li}(x) \coloneqq \int_2^x \frac{\mathrm{d} t}{\ln t}$，则当 $x \to \infty$ 时
+> 2. **素数定理**（Prime Number Theorem）：记素数计数函数 $\pi(x) \coloneqq \#\{p \le x \mid p \text{ 素数}\}$ 与对数积分 $\operatorname{Li}(x) \coloneqq \int_2^x \frac{\mathrm{d} t}{\ln t}$，则当 $x \to \infty$ 时
 >
 > $$
 > \pi(x) \sim \operatorname{Li}(x) \sim \frac{x}{\ln x}
@@ -361,7 +361,7 @@ $$
 单周期亚纯函数（如 $e^{2\pi i z}$ 与 $\cot(\pi z)$）自然生活在圆柱面 $\mathbb{C}/\mathbb{Z}$ 上；若同时施加两个 $\mathbb{R}$-线性无关的周期，则进入紧复环面 $\mathbb{C}/\Lambda$ 的双周期世界。
 
 > [!NOTE] 定义 8.14（格、复环面与椭圆函数）
-> 设 $\omega_1, \omega_2 \in \mathbb{C}\setminus\{0\}$ 满足 $\tau \coloneqq \omega_2/\omega_1 \notin \mathbb{R}$（不妨设 $\operatorname{Im}\tau > 0$），称离散加法子群 $\Lambda \coloneqq \mathbb{Z}\omega_1 \oplus \mathbb{Z}\omega_2$ 为 $\mathbb{C}$ 中的**格（lattice）**，商空间 $\mathbb{C}/\Lambda$ 配备商复结构后构成紧致一维复流形（**复环面**）。定义在 $\mathbb{C}$ 上且满足 $f(z + \omega) = f(z)$（$\forall \omega \in \Lambda$）的亚纯函数称为关于 $\Lambda$ 的**椭圆函数（elliptic function）**。
+> 设 $\omega_1, \omega_2 \in \mathbb{C}\setminus\{0\}$ 满足 $\tau \coloneqq \omega_2/\omega_1 \notin \mathbb{R}$（不妨设 $\operatorname{Im}\tau > 0$），称离散加法子群 $\Lambda \coloneqq \mathbb{Z}\omega_1 \oplus \mathbb{Z}\omega_2$ 为 $\mathbb{C}$ 中的**格**（lattice），商空间 $\mathbb{C}/\Lambda$ 配备商复结构后构成紧致一维复流形（**复环面**）。定义在 $\mathbb{C}$ 上且满足 $f(z + \omega) = f(z)$（$\forall \omega \in \Lambda$）的亚纯函数称为关于 $\Lambda$ 的**椭圆函数**（elliptic function）。
 
 记基本平行四边形 $\Pi_a = \{a + t_1\omega_1 + t_2\omega_2 \mid 0 \le t_1, t_2 < 1\}$。由于闭包 $\overline{\Pi_a}$ 紧致，任何**全纯**椭圆函数在 $\mathbb{C}$ 上有界，由 Liouville 定理必为**常数**。进一步，取边界 $\partial\Pi_a$ 不经极点，对边平移积分因双周期性两两反向抵消，故 $\oint_{\partial\Pi_a} f(z)\,\mathrm{d} z = 0$，由留数定理得椭圆函数在一个基本域内**留数之和恒为零**——这立即排除了“仅含一个单极点”的非常数椭圆函数。因此最简非平凡椭圆函数在基本域内极点总阶数至少为 $2$。Weierstrass 恰以 $2$ 阶极点构造出整个椭圆函数域的生成元。
 
@@ -426,14 +426,14 @@ $$
 >
 > $$
 >
->   从而一切连通黎曼面皆可表示为这三大万有覆叠空间模去离散自由全纯自同构群的商（衔卷四·第 9、13 章万有覆叠与双曲曲面几何）。
+>   从而一切连通黎曼面皆可表示为这三大万有覆叠空间模去离散自由全纯自同构群的商（衔接卷四·第 9、13 章万有覆叠与双曲曲面几何）。
 
 ### 8.3.2 多复变函数（SCV）初探：Hartogs 现象、伪凸性与 $\bar\partial$-问题
 
 当自变量从单复变 $z \in \mathbb{C}$ 迈向高维复欧氏空间 $z = (z_1, \dots, z_n) \in \mathbb{C}^n$（$n \ge 2$），多复变分析呈现出与一维截然不同的刚性与几何特征。
 
 > [!NOTE] 定义 8.17（多圆盘、特征边界与多复变全纯函数）
-> 对中心 $a \in \mathbb{C}^n$ 与多半径 $\rho = (\rho_1, \dots, \rho_n) \in \mathbb{R}_{>0}^n$，定义**多圆盘（polydisc）** $\Delta_\rho(a) \coloneqq \{z \in \mathbb{C}^n \mid |z_k - a_k| < \rho_k,\; 1 \le k \le n\}$（特别记单位多圆盘 $\mathbb{D}^n = \Delta_1(0)$ 与单位欧氏球 $\mathbb{B}^n = \{z \in \mathbb{C}^n \mid \|z\| < 1\}$）。开集 $U \subseteq \mathbb{C}^n$ 上的函数 $f : U \to \mathbb{C}$ 称为**全纯的**（$f \in \mathcal{O}(U)$），若它局部有界且对每个变元 $z_k$ 分别复可微（等价地，实可微且满足全纯方程组 $\bar\partial f \coloneqq \sum_{k=1}^n \frac{\partial f}{\partial\bar{z}_k}\,\mathrm{d}\bar{z}_k = 0$；事实上 Hartogs 定理表明“分别全纯”本身已自动蕴含局部有界）。
+> 对中心 $a \in \mathbb{C}^n$ 与多半径 $\rho = (\rho_1, \dots, \rho_n) \in \mathbb{R}_{>0}^n$，定义**多圆盘**（polydisc） $\Delta_\rho(a) \coloneqq \{z \in \mathbb{C}^n \mid |z_k - a_k| < \rho_k,\; 1 \le k \le n\}$（特别记单位多圆盘 $\mathbb{D}^n = \Delta_1(0)$ 与单位欧氏球 $\mathbb{B}^n = \{z \in \mathbb{C}^n \mid \|z\| < 1\}$）。开集 $U \subseteq \mathbb{C}^n$ 上的函数 $f : U \to \mathbb{C}$ 称为**全纯的**（$f \in \mathcal{O}(U)$），若它局部有界且对每个变元 $z_k$ 分别复可微（等价地，实可微且满足全纯方程组 $\bar\partial f \coloneqq \sum_{k=1}^n \frac{\partial f}{\partial\bar{z}_k}\,\mathrm{d}\bar{z}_k = 0$；事实上 Hartogs 定理表明“分别全纯”本身已自动蕴含局部有界）。
 >
 >   迭代应用一维 Cauchy 公式，对 $f \in C(\overline{\Delta_\rho(a)}) \cap \mathcal{O}(\Delta_\rho(a))$ 立即得到**多圆盘 Cauchy 积分公式**：
 >
@@ -444,7 +444,7 @@ $$
 > \end{gathered}
 > $$
 >
->   其中 $\Gamma \coloneqq \partial\Delta_{\rho_1}(a_1) \times \cdots \times \partial\Delta_{\rho_n}(a_n)$ 称为**特征边界（distinguished boundary）**。注意 $\Gamma$ 仅为 $n$ 维实环面，其维数远小于拓扑边界 $\partial\Delta_\rho(a)$ 的实维数 $2n - 1$。
+>   其中 $\Gamma \coloneqq \partial\Delta_{\rho_1}(a_1) \times \cdots \times \partial\Delta_{\rho_n}(a_n)$ 称为**特征边界**（distinguished boundary）。注意 $\Gamma$ 仅为 $n$ 维实环面，其维数远小于拓扑边界 $\partial\Delta_\rho(a)$ 的实维数 $2n - 1$。
 
 多圆盘内的函数值完全由维数更低的特征边界 $\Gamma$ 决定，这一现象直接引出了多复变中特有的**Hartogs 延拓现象**。
 
@@ -510,13 +510,13 @@ $$
 既然单复变中任意开集都是某个全纯函数的自然边界（可在边界稠密集外构造奇点），而 $\mathbb{C}^n$（$n \ge 2$）中的挖洞域却强制所有全纯函数自动填满空洞，哪些区域才真正是全纯函数的“自然存在域”？
 
 > [!NOTE] 定义 8.19（全纯域、Levi 形式与伪凸性）
-> 若区域 $\Omega \subseteq \mathbb{C}^n$ 上不存在连通开集 $W \not\subseteq \Omega$ 满足“$W \cap \Omega$ 的某连通分支上每个 $f \in \mathcal{O}(\Omega)$ 都能全纯延拓至 $W$”，称 $\Omega$ 为**全纯域（domain of holomorphy）**。设 $\Omega = \{z \in \mathbb{C}^n \mid r(z) < 0\}$ 具有 $C^2$ 光滑定义函数 $r$（$\mathrm{d} r|_{\partial\Omega} \neq 0$）。在边界点 $p \in \partial\Omega$，定义**全纯切空间**
+> 若区域 $\Omega \subseteq \mathbb{C}^n$ 上不存在连通开集 $W \not\subseteq \Omega$ 满足“$W \cap \Omega$ 的某连通分支上每个 $f \in \mathcal{O}(\Omega)$ 都能全纯延拓至 $W$”，称 $\Omega$ 为**全纯域**（domain of holomorphy）。设 $\Omega = \{z \in \mathbb{C}^n \mid r(z) < 0\}$ 具有 $C^2$ 光滑定义函数 $r$（$\mathrm{d} r|_{\partial\Omega} \neq 0$）。在边界点 $p \in \partial\Omega$，定义**全纯切空间**
 >
 > $$
 > T_p^{(1,0)}(\partial\Omega) \coloneqq \left\{a \in \mathbb{C}^n \;\middle|\; \sum_{k=1}^{n} \frac{\partial r}{\partial z_k}(p)\, a_k = 0\right\}
 > $$
 >
->   以及 Hermite 二次型——**Levi 形式（Levi form）**：
+>   以及 Hermite 二次型——**Levi 形式**（Levi form）：
 >
 > $$
 > \begin{gathered}
@@ -527,7 +527,7 @@ $$
 >
 >   若对每个 $p \in \partial\Omega$ 与任意非零 $a \in T_p^{(1,0)}(\partial\Omega)$ 皆有 $L_p(a) \ge 0$（resp. $L_p(a) > 0$），称 $\Omega$ 为**（强）Levi 伪凸域**。
 
-实凸域必是 Levi 伪凸域，但 Levi 伪凸性是纯双全纯不变量（远弱于欧氏凸性）。多复变理论的核心结果——**Oka–Cartan–Grauert–Hörmander 定理（Levi 问题的解答）**——建立了几何、分析与上同调三者的等价性：
+实凸域必是 Levi 伪凸域，但 Levi 伪凸性是纯双全纯不变量（远弱于欧氏凸性）。多复变理论的核心结果——**Oka–Cartan–Grauert–Hörmander 定理**（Levi 问题的解答）——建立了几何、分析与上同调三者的等价性：
 
 $$
 \begin{gathered}
@@ -660,7 +660,7 @@ $$
     (a) 借助 $\ln\zeta(\sigma) = \sum_p \ln\bigl((1 - p^{-\sigma})^{-1}\bigr)$ 在 $\sigma \to 1^+$ 时的发散性及不等式 $\ln\frac{1}{1-x} \le 2x$（$0 \le x \le \frac{1}{2}$），证明 Euler 的**素数倒数发散定理** $\sum_{p \text{ 素数}} \frac{1}{p} = +\infty$；
     (b) 结合定理 8.10(2) 的延拓公式 $\zeta(s) = \frac{1}{s-1} + 1 - s\int_1^\infty \frac{x-\lfloor x\rfloor}{x^{s+1}}\,\mathrm{d} x$，证明 $\lim_{s \to 1}\bigl(\zeta(s) - \frac{1}{s-1}\bigr) = \gamma$（Euler–Mascheroni 常数 $\gamma = \lim_{N\to\infty}(\sum_{k=1}^N \frac{1}{k} - \ln N)$）。
 4. **8.4** **[进阶]**
-    设 $\Lambda = \mathbb{Z} \oplus i\mathbb{Z}$ 为正方形高斯整数格。利用旋转对称性 $i\Lambda = \Lambda$ 严格证明：
+    设 $\Lambda = \mathbb{Z} \oplus i\mathbb{Z}$ 为正方形 Gauss 整数格。利用旋转对称性 $i\Lambda = \Lambda$ 严格证明：
     (a) 模不变量满足 $g_3(\Lambda) = 0$ 而 $g_2(\Lambda) > 0$；
     (b) 恒等式 $\wp(iz) = -\wp(z)$ 成立，进而求得三个半周期值 $e_1 = \wp(\frac{1}{2}),\; e_2 = \wp(\frac{i}{2}),\; e_3 = \wp(\frac{1+i}{2})$ 满足 $e_3 = 0$ 与 $e_2 = -e_1$。
 5. **8.5** **[挑战]**

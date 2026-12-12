@@ -15,13 +15,13 @@
 \]
 将 $k=8$ 个对角逆矩求和即得 $\frac{8}{4}=2$，叠加尾部基准项 $1$ 给出因子 $3$。若改报均方根（RMS）误差 $\bigl(\E\|A - QQ^T A\|_F^2\bigr)^{1/2}$，由 Jensen 不等式 $\E\|A-QQ^T A\|_F \le (\E\|A-QQ^T A\|_F^2)^{1/2}$，对应的放大因子为 $\sqrt{3}\approx 1.732$，实践中切忌将平方误差因子与线性范数因子混用。
 
-当矩阵精确满足 $\rank(A) = k$ 时，其尾奇异值矩阵 $\Sigma_2 = 0$，即 $A = U_1 \Sigma_1 V_1^T$。此时仅取 $p=0$（$\Omega\in\R^{n\times k}$ 独立标准高斯）使 $\Omega_1 = V_1^T\Omega \in \R^{k\times k}$ 为标准高斯方阵。因为奇异矩阵集合 $\{\det M = 0\}$ 在 $\R^{k\times k}$ 中为零测度代数超曲面，而高斯分布关于 Lebesgue 测度绝对连续，故 $\Omega_1$ 以概率 $1$ 非奇异！于是 $Y = A\Omega = U_1(\Sigma_1\Omega_1)$ 与 $U_1$ 张成完全相同的 $k$ 维列空间，从而 $Q Q^T A = U_1 U_1^T A = A$ 以概率 $1$ 精确无损恢复（此时无需 $\E\|\Omega_1^{-1}\|_F^2 < \infty$，因为 $\Sigma_2 = 0$ 直接消去了误差项）。
+当矩阵精确满足 $\rank(A) = k$ 时，其尾奇异值矩阵 $\Sigma_2 = 0$，即 $A = U_1 \Sigma_1 V_1^T$。此时仅取 $p=0$（$\Omega\in\R^{n\times k}$ 独立标准高斯）使 $\Omega_1 = V_1^T\Omega \in \R^{k\times k}$ 为标准高斯方阵。因为奇异矩阵集合 $\{\det M = 0\}$ 在 $\R^{k\times k}$ 中为零测度代数超曲面，而高斯分布关于 Lebesgue 测度绝对连续，故 $\Omega_1$ 以概率 $1$ 非奇异。于是 $Y = A\Omega = U_1(\Sigma_1\Omega_1)$ 与 $U_1$ 张成完全相同的 $k$ 维列空间，从而 $Q Q^T A = U_1 U_1^T A = A$ 以概率 $1$ 精确无损恢复（此时无需 $\E\|\Omega_1^{-1}\|_F^2 < \infty$，因为 $\Sigma_2 = 0$ 直接消去了误差项）。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch4-2}]
 设 $U\in\R^{m\times r}$ 为 $\Range(A)$ 的任一组标准正交基（$U^T U = I_r$）。
 \begin{enumerate}
-  \item \textbf{基无关性与范围 $[0,1]$}：任意另一组标准正交基必形如 $\widetilde{U} = U Q$（$Q\in O(r)$），于是第 $i$ 行的欧氏范数平方保持不变：$\|\widetilde{U}_{i,:}\|_2^2 = \|U_{i,:} Q\|_2^2 = \|U_{i,:}\|_2^2$。更几何地，记正交投影矩阵 $P := U U^T$（仅依赖于子空间 $\Range(A)$），则
+  \item \textbf{基无关性与范围 $[0,1]$}：任意另一组标准正交基必形如 $\widetilde{U} = U Q$（$Q\in O(r)$），于是第 $i$ 行的欧氏范数平方保持不变：$\|\widetilde{U}_{i,:}\|_2^2 = \|U_{i,:} Q\|_2^2 = \|U_{i,:}\|_2^2$。更几何地，记正交投影矩阵 $P \coloneqq U U^T$（仅依赖于子空间 $\Range(A)$），则
   \[
     \ell_i(A) = \|U_{i,:}\|_2^2 = e_i^T U U^T e_i = e_i^T P^2 e_i = \|P e_i\|_2^2.
   \]
@@ -35,19 +35,19 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch4-3}]
-取 $m=2,\ n=1$，设列矩阵 $A = e_1 = (1,0)^T$，右端向量 $b = e_2 = (0,1)^T$，参数 $M > 0$ 任意大。构造 $1\times 2$ 草图矩阵 $S := (1, M)$。
+取 $m=2,\ n=1$，设列矩阵 $A = e_1 = (1,0)^T$，右端向量 $b = e_2 = (0,1)^T$，参数 $M > 0$ 任意大。构造 $1\times 2$ 草图矩阵 $S \coloneqq (1, M)$。
 \begin{enumerate}
-  \item 对 $\Range(A) = \operatorname{span}\{e_1\}$ 内任意向量 $v = x e_1$，有 $Sv = x$，故 $\|Sv\|_2 = |x| = \|v\|_2$，$S$ 在 $\Range(A)$ 上甚至是\emph{精确等距}（$\varepsilon = 0$）！
+  \item 对 $\Range(A) = \operatorname{span}\{e_1\}$ 内任意向量 $v = x e_1$，有 $Sv = x$，故 $\|Sv\|_2 = |x| = \|v\|_2$，$S$ 在 $\Range(A)$ 上甚至是\emph{精确等距}（$\varepsilon = 0$）。
   \item 原最小二乘问题 $\min_x \|x e_1 - e_2\|_2^2 = \min_x (x^2 + 1)$ 的唯一最优解为 $x^* = 0$，最优残差 $\|Ax^*-b\|_2 = 1$。
-  \item 但在草图空间中，$S(Ax - b) = x - M$，故草图最小二乘解为 $\widehat{x} = M$！将其代回原目标得 $\|A\widehat{x} - b\|_2 = \sqrt{1 + M^2}$，随 $M\to\infty$ 可任意发散！根本原因在于 $S$ 仅保距于 $\Range(A)$，却破坏了 $b$ 与 $\Range(A)$ 之间的正交性（将本应垂直于 $A$ 的残差 $b$ 严重投影到了 $SA$ 方向上）。
+  \item 但在草图空间中，$S(Ax - b) = x - M$，故草图最小二乘解为 $\widehat{x} = M$。将其代回原目标得 $\|A\widehat{x} - b\|_2 = \sqrt{1 + M^2}$，随 $M\to\infty$ 可任意发散。根本原因在于 $S$ 仅保距于 $\Range(A)$，却破坏了 $b$ 与 $\Range(A)$ 之间的正交性（将本应垂直于 $A$ 的残差 $b$ 严重投影到了 $SA$ 方向上）。
 \end{enumerate}
-相反，在命题~\ref{prop:ch4-sketched-ls}(2) 的草图预条件范式中，我们\emph{并不}用 $S$ 压缩右端 $b$，而是仅用 $SA = Q_s R_s$ 构造右预条件子 $R_s^{-1}$，然后在未压缩的原空间中对精确目标 $\min_y \|A R_s^{-1} y - b\|_2$ 执行迭代求解！只要 $S$ 在 $\Range(A)$ 上满足 $\varepsilon$-嵌入，就有
+相反，在命题~\ref{prop:ch4-sketched-ls}(2) 的草图预条件范式中，我们\emph{并不}用 $S$ 压缩右端 $b$，而是仅用 $SA = Q_s R_s$ 构造右预条件子 $R_s^{-1}$，然后在未压缩的原空间中对精确目标 $\min_y \|A R_s^{-1} y - b\|_2$ 执行迭代求解。只要 $S$ 在 $\Range(A)$ 上满足 $\varepsilon$-嵌入，就有
 \[
   \frac{1}{1+\varepsilon}\|y\|_2^2 \le \|A R_s^{-1} y\|_2^2 \le \frac{1}{1-\varepsilon}\|y\|_2^2,
   \qquad
   \cond_2(A R_s^{-1}) \le \sqrt{\frac{1+\varepsilon}{1-\varepsilon}},
 \]
-与右端 $b$ 是否被 $S$ 扭曲完全无关。特别地，在上述反例中 $SA = (1)$、$R_s = (1)$，原空间迭代直接求解 $\min_y\|y e_1 - e_2\|_2$，一步即可精确返回真解 $x^* = 0$。
+与右端 $b$ 是否被 $S$ 扭曲完全无关。特别地，在上述反例中 $SA = (1) $、$R_s = (1) $，原空间迭代直接求解 $\min_y\|y e_1 - e_2\|_2$，一步即可精确返回真解 $x^* = 0$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch4-4}]
@@ -70,11 +70,11 @@
 \[
   \det(s A + t B) = \det\begin{pmatrix} t & s \\ s & 0 \end{pmatrix} = -s^2.
 \]
-矩阵 $sA + tB$ 秩为 $1$ 当且仅当 $\det(sA+tB)=0$ 且 $(s,t)\neq(0,0)$，即 $s = 0,\ t\neq 0$！因此 $\operatorname{span}\{A,B\}$ 中一切秩一矩阵皆为 $B$ 的标量倍，不可能存在两个线性无关的秩一矩阵，矛盾！故 $\rank_{\mathrm{CP}}(\mathcal{X}) = 3 > 2$。
+矩阵 $sA + tB$ 秩为 $1$ 当且仅当 $\det(sA+tB)=0$ 且 $(s,t)\neq(0,0)$，即 $s = 0,\ t\neq 0$。因此 $\operatorname{span}\{A,B\}$ 中一切秩一矩阵皆为 $B$ 的标量倍，不可能存在两个线性无关的秩一矩阵，矛盾。故 $\rank_{\mathrm{CP}}(\mathcal{X}) = 3 > 2$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch4-5}]
-设 $E = U\Sigma V^T$ 为 SVD，非零奇异值为 $\sigma_1,\dots,\sigma_r$。令 $z := V^T g \in \R^n$；由标准高斯分布的正交不变性，$z_1,\dots,z_n$ 仍独立同分布于 $\mathcal{N}(0,1)$。直接计算
+设 $E = U\Sigma V^T$ 为 SVD，非零奇异值为 $\sigma_1,\dots,\sigma_r$。令 $z \coloneqq V^T g \in \R^n$；由标准高斯分布的正交不变性，$z_1,\dots,z_n$ 仍独立同分布于 $\mathcal{N}(0,1)$。直接计算
 \[
   \|E g\|_2^2 = \|U\Sigma z\|_2^2 = \sum_{i=1}^{r} \sigma_i^2 z_i^2.
 \]
@@ -90,9 +90,9 @@
   = 2\|E^T E\|_F^2
   \le 2\left(\sum_{i=1}^{r} \sigma_i^2\right)^2 = 2\|E\|_F^4.
 \]
-注记：若改用 Rademacher 探针 $z\in\{\pm 1\}^n$ 估计矩阵 $M = E^T E$ 的迹，因 $z_i^2 \equiv 1$ 消去了对角项方差，其方差进一步降至 $2\sum_{i\neq j} M_{ij}^2 \le 2\|M\|_F^2$（当 $M$ 为对角阵时甚至零方差精确命中）。取 $s$ 个独立同分布的高斯探针 $g_1,\dots,g_s$，记均值估计量 $\widehat{F}_s := \frac{1}{s}\sum_{j=1}^s \|E g_j\|_2^2$，则 $\E[\widehat{F}_s] = \|E\|_F^2$ 且方差降至 $\Var(\widehat{F}_s) = \frac{2\|E^T E\|_F^2}{s} \le \frac{2}{s}\|E\|_F^4$，相对标准差不超过 $\frac{\sqrt{\Var(\widehat{F}_s)}}{\|E\|_F^2} \le \sqrt{\frac{2}{s}}$，仅需 $s$ 次矩阵-向量乘即可评估误差量级。
+注记：若改用 Rademacher 探针 $z\in\{\pm 1\}^n$ 估计矩阵 $M = E^T E$ 的迹，因 $z_i^2 \equiv 1$ 消去了对角项方差，其方差进一步降至 $2\sum_{i\neq j} M_{ij}^2 \le 2\|M\|_F^2$（当 $M$ 为对角阵时甚至零方差精确命中）。取 $s$ 个独立同分布的高斯探针 $g_1,\dots,g_s$，记均值估计量 $\widehat{F}_s \coloneqq \frac{1}{s}\sum_{j=1}^s \|E g_j\|_2^2$，则 $\E[\widehat{F}_s] = \|E\|_F^2$ 且方差降至 $\Var(\widehat{F}_s) = \frac{2\|E^T E\|_F^2}{s} \le \frac{2}{s}\|E\|_F^4$，相对标准差不超过 $\frac{\sqrt{\Var(\widehat{F}_s)}}{\|E\|_F^2} \le \sqrt{\frac{2}{s}}$，仅需 $s$ 次矩阵-向量乘即可评估误差量级。
 
-若误将训练草图 $\Omega$ 的列 $\omega_j$ 当作探针，由于 $Q$ 正是由 $A\Omega$ 的列空间生成，必有 $(I-QQ^T)A\omega_j = 0$，即 $E\omega_j \equiv 0$！此时估计量恒输出 $0$，与真实误差 $\|E\|_F$ 毫无关系。
+若误将训练草图 $\Omega$ 的列 $\omega_j$ 当作探针，由于 $Q$ 正是由 $A\Omega$ 的列空间生成，必有 $(I-QQ^T)A\omega_j = 0$，即 $E\omega_j \equiv 0$。此时估计量恒输出 $0$，与真实误差 $\|E\|_F$ 毫无关系。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch4-6}]
@@ -148,5 +148,5 @@ print(f"MC s=32 (4000 runs): mean={avg32.mean():.4f} "
 Exact 2^8: mean=4.00 var=2.00 vals=[0,2,4,6,8]
 MC s=32 (4000 runs): mean=3.9940 std=0.2503
 \end{verbatim}
-（a）对 $100$ 维余弦张量，直接表示需天文数字级别的条目，而基于旋转矩阵连乘的秩 $2$ 张量列车仅需维护 $2$ 个实状态并在 $100$ 步标量乘法内即恢复 $\cos(50) \approx 0.964966028492$，绝对误差仅 $2.22\times 10^{-16}$（双精度机器极限）。（b）环形平滑算子的二次型可化简为 $Q = 4 + \frac{1}{2}\sum_{i=1}^8 z_i z_{i+1} = 8 - D$（$D$ 为相邻符号跳变次数，闭环上必为偶数），穷举全部 $256$ 个符号向量零抽样误差地验证了 $\E[Q]=4.00$、$\Var(Q)=2.00$ 与取值集 $\{0,2,4,6,8\}$；独立平均 $s=32$ 次探针经 $4000$ 次蒙特卡罗重复测得均值 $3.9940$、标准差 $0.2503$，与理论值 $4$ 及 $\sqrt{2/32} = 0.25$ 高度吻合，仅需矩阵-向量乘黑盒即可准确估计有效自由度。
+（a）对 $100$ 维余弦张量，直接存储需指数规模的条目，而基于旋转矩阵连乘的秩 $2$ 张量列车仅需维护 $2$ 个实状态并在 $100$ 步标量乘法内即恢复 $\cos(50) \approx 0.964966028492$，绝对误差仅 $2.22\times 10^{-16}$（双精度机器极限）。（b）环形平滑算子的二次型可化简为 $Q = 4 + \frac{1}{2}\sum_{i=1}^8 z_i z_{i+1} = 8 - D$（$D$ 为相邻符号跳变次数，闭环上必为偶数），穷举全部 $256$ 个符号向量零抽样误差地验证了 $\E[Q]=4.00$、$\Var(Q)=2.00$ 与取值集 $\{0,2,4,6,8\}$；独立平均 $s=32$ 次探针经 $4000$ 次蒙特卡罗重复测得均值 $3.9940$、标准差 $0.2503$，与理论值 $4$ 及 $\sqrt{2/32} = 0.25$ 高度吻合，仅需矩阵-向量乘黑盒即可准确估计有效自由度。
 \end{solution}

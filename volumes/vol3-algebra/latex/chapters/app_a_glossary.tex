@@ -29,11 +29,11 @@
     轨道--稳定子与 Burnside 引理 & Orbit--Stabilizer / Burnside's Lemma & $|Gx| = [G : \Stab x]$；轨道数 $= \frac{1}{|G|}\sum_g |X^g|$ & \texttt{MulAction.orbit}、\texttt{MulAction.stabilizer}；项链计数 \\
     Sylow 定理 & Sylow Theorems & Sylow $p$-子群存在且共轭，$n_p \equiv 1 \pmod p$，$n_p \mid m$ & \texttt{Sylow p G}；$A_4$ 无 $6$ 阶子群 \\
     合成列与可解群 & Composition Series / Solvable Group & Jordan--Hölder：合成因子计重数唯一；有限可解群的合成因子均为素数阶循环群 & SymPy \texttt{composition\_series}；合成因子不决定群 \\
-    自由群与群展示 & Free Group / Presentation & $F(X)$ 是忘却函子的左伴随之值；$\langle S \mid R\rangle = F(S)/\langle\!\langle R\rangle\!\rangle$；自由群的子群自由 & \texttt{FreeGroup}、\texttt{PresentedGroup}；SymPy \texttt{free\_group} \\
+    自由群与群展示 & Free Group / Presentation & $F(X)$ 是遗忘函子的左伴随之值；$\langle S \mid R\rangle = F(S)/\langle\!\langle R\rangle\!\rangle$；自由群的子群自由 & \texttt{FreeGroup}、\texttt{PresentedGroup}；SymPy \texttt{free\_group} \\
     拟等距与双曲群 & Quasi-isometry / Hyperbolic Group & Švarc--Milnor 引理；$\delta$-细三角形，Dehn 算法解字问题 & $\SL_2(\Z) \cong \Z/4 *_{\Z/2} \Z/6$；乒乓引理给出自由子群 \\
     Maschke 定理与 Schur 引理 & Maschke's Theorem / Schur's Lemma & $\Char k \nmid |G|$ 时完全可约；$k$ 代数闭时 $\End_G(V) = k$ & \texttt{Representation}、\texttt{MonoidAlgebra}；$\F_p[\Z/p]$ 不可分解而非单 \\
     特征标正交关系 & Orthogonality Relations & $\langle \chi_V, \chi_W\rangle = \dim\Hom_G(V, W)$；不可约表示个数等于共轭类数，$\sum (\dim V_i)^2 = |G|$ & $D_4$ 与 $Q_8$ 的特征标表相同 \\
-    Frobenius 互反律 & Frobenius Reciprocity & $\Hom_G(\Ind_H^G W, V) \cong \Hom_H(W, \Res_H^G V)$，即 $\Ind \dashv \Res$ & 卷一·第 8 章 Kan 扩张的特例 \\
+    Frobenius 互反律 & Frobenius Reciprocity & $\Hom_G(\Ind_H^G W, V) \cong \Hom_H(W, \Res_H^G V)$，即 $\Ind \dashv \Res$ & 卷一·第~8 章 Kan 扩张的特例 \\
     Specht 模与钩长公式 & Specht Module / Hook Length Formula & $S^\lambda$（$\lambda \vdash n$）给出 $S_n$ 全部不可约表示；$f^\lambda = n!/\prod h(i,j)$ & Python 比对钩长公式与标准 Young 表计数 \\
     Schur--Weyl 对偶 & Schur--Weyl Duality & $V^{\otimes n} \cong \bigoplus_\lambda S_\lambda V \otimes S^\lambda$ & $(\C^3)^{\otimes 3}$：$27 = 10 + 16 + 1$ \\
     \bottomrule
@@ -153,7 +153,7 @@
     Cartan 矩阵与 Dynkin 图 & Cartan Matrix / Dynkin Diagram & $a_{ij} = \langle\alpha_i, \alpha_j^\vee\rangle$；分类 $A_n, B_n, C_n, D_n, E_{6,7,8}, F_4, G_2$ & $|W(E_8)| = 696\,729\,600$ \\
     Coxeter 群 & Coxeter Group & $\langle s_i \mid (s_is_j)^{m_{ij}}\rangle$；交换条件；$S_n$ 中长度即逆序数 & \texttt{CoxeterSystem} \\
     李群、指数映射与 BCH 公式 & Lie Group / Exponential Map / BCH & $\log(e^Xe^Y) = X + Y + \frac12[X,Y] + \frac1{12}([X,[X,Y]] + [Y,[Y,X]]) + \cdots$ & $\SU(2) \to \SO(3)$：同一李代数对应不同的群 \\
-    泛包络代数与 PBW 定理 & Universal Enveloping Algebra / PBW & $U$ 是忘却函子的左伴随；有序单项式构成基，$\gr U(\fg) \cong \Sym(\fg)$ & \texttt{UniversalEnvelopingAlgebra} \\
+    泛包络代数与 PBW 定理 & Universal Enveloping Algebra / PBW & $U$ 是遗忘函子的左伴随；有序单项式构成基，$\gr U(\fg) \cong \Sym(\fg)$ & \texttt{UniversalEnvelopingAlgebra} \\
     Verma 模与最高权定理 & Verma Module / Highest Weight Theorem & $M(\lambda) = U(\fg) \otimes_{U(\fb)} \C_\lambda$；有限维不可约表示 $\leftrightarrow$ 支配整权 & $\fsl_2$：$V(n)$ 的权为 $n, n-2, \dots, -n$ \\
     Weyl 特征标公式 & Weyl Character Formula & $\operatorname{ch} L(\lambda) = \sum_w \sgn(w) e^{w(\lambda+\rho)} / \sum_w \sgn(w) e^{w\rho}$；维数公式 & SymPy Freudenthal 递推：$\fsl_3$ 的 $L(2,1)$ 维数为 $15$ \\
     Peter--Weyl 与 Borel--Weil & Peter--Weyl / Borel--Weil & $L^2(K) \cong \widehat\bigoplus V \otimes V^*$；旗簇上线丛的整体截面实现不可约表示 & $H^0(\PP^1, \OO(n)) \cong V(n)$ \\
@@ -181,7 +181,7 @@
     导出张量积 & Derived Tensor Product & $M \otimes^{\mathbf{L}}_A N = P \otimes_A N$（$P \to M$ 为半自由分解），$H_n = \Tor_n$ & 普通张量积不保持拟同构 \\
     二次对偶与 Koszul 代数 & Quadratic Dual / Koszul Algebra & $A^! = T(V^*)/(R^\perp)$；$\Sym(V)^! = \bigwedge(V^*)$；Koszul 时 $H_A(t)H_{A^!}(-t) = 1$ & SymPy 检验 Hilbert 级数关系（仅为必要条件） \\
     Bar--Cobar 与扭曲态射 & Bar--Cobar / Twisting Morphism & $\Hom(\Omega C, A) \cong \operatorname{Tw}(C, A) \cong \Hom(C, BA)$ & $H_*(BA) \cong \Tor^A_*(k, k)$ \\
-    算畴的 Koszul 对偶 & Koszul Duality of Operads & $\mathrm{Com}^! = \mathrm{Lie}$，$\mathrm{Ass}^! = \mathrm{Ass}$ & 卷一·第 14 章算畴 \\
+    算畴的 Koszul 对偶 & Koszul Duality of Operads & $\mathrm{Com}^! = \mathrm{Lie}$，$\mathrm{Ass}^! = \mathrm{Ass}$ & 卷一·第~14 章算畴 \\
     余切复形与 André--Quillen 同调 & Cotangent Complex / Andr\'e--Quillen Homology & $H_0(\Lcot_{B/A}) = \Omega_{B/A}$；光滑 $\iff \Lcot_{B/A}$ 拟同构于投射模 $\Omega_{B/A}$ & 完全交：$\Lcot \simeq [I/I^2 \to \Omega_P \otimes B]$ \\
     椭圆曲线群律与 $j$-不变量 & Group Law / $j$-invariant & $E(k) \cong \Pic^0(E)$；$j = 1728 \cdot 4a^3/(4a^3 + 27b^2)$ & $j$ 相同仅说明在 $\bar k$ 上同构（扭曲） \\
     Mordell--Weil 定理与 Hasse 界 & Mordell--Weil Theorem / Hasse Bound & $E(K)$ 有限生成；$|\#E(\F_q) - q - 1| \le 2\sqrt q$ & Python 实现群律并求点的阶 \\

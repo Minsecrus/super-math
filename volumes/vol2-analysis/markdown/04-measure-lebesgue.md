@@ -10,7 +10,7 @@
 要同时保持平移不变性与可数可加性，我们无法对 $\mathbb{R}^d$ 的*全部*子集都赋予合理的体积（见下文 Vitali 不可测集）。因此必须先限定可测集合的范围。
 
 > [!NOTE] 定义 4.1（$\sigma$-代数、Borel 集与测度空间）
-> 设 $X$ 为非空集合。称子集族 $\mathcal{F} \subseteq \mathcal{P}(X)$ 为 $X$ 上的一个 **$\sigma$-代数（$\sigma$-algebra）**，若满足：
+> 设 $X$ 为非空集合。称子集族 $\mathcal{F} \subseteq \mathcal{P}(X)$ 为 $X$ 上的一个 **$\sigma$-代数**（$\sigma$-algebra），若满足：
 >
 > 1. $\emptyset \in \mathcal{F}$；
 > 2. **补集封闭**：$E \in \mathcal{F} \implies E^c \coloneqq X \setminus E \in \mathcal{F}$；
@@ -24,7 +24,7 @@
 > \mu\Bigl(\bigsqcup_{n=1}^{\infty} E_n\Bigr) = \sum_{n=1}^{\infty} \mu(E_n).
 > $$
 >
->   三元组 $(X, \mathcal{F}, \mu)$ 称为**测度空间**。若 $\mu(X) < \infty$ 称其为**有限测度空间**（若 $\mu(X)=1$ 则为**概率空间**）；若存在 $X_n \in \mathcal{F}$ 使 $X = \bigcup_{n=1}^\infty X_n$ 且 $\mu(X_n) < \infty$，称其为**$\sigma$-有限测度空间**；若对任意零测集 $N \in \mathcal{F}$（$\mu(N)=0$）的一切子集 $A \subseteq N$ 均有 $A \in \mathcal{F}$，称测度空间是**完备的（complete）**。
+>   三元组 $(X, \mathcal{F}, \mu)$ 称为**测度空间**。若 $\mu(X) < \infty$ 称其为**有限测度空间**（若 $\mu(X)=1$ 则为**概率空间**）；若存在 $X_n \in \mathcal{F}$ 使 $X = \bigcup_{n=1}^\infty X_n$ 且 $\mu(X_n) < \infty$，称其为**$\sigma$-有限测度空间**；若对任意零测集 $N \in \mathcal{F}$（$\mu(N)=0$）的一切子集 $A \subseteq N$ 均有 $A \in \mathcal{F}$，称测度空间是**完备的**（complete）。
 
 由 De Morgan 律，$\sigma$-代数自动对可数交与集差封闭。可数可加性立刻赋予测度优良的极限连续性。
 
@@ -48,7 +48,7 @@
 直接在一整个 $\sigma$-代数上验证可数可加性较为困难；Carathéodory 的构造策略分为两步：先在全体幂集 $\mathcal{P}(X)$ 上定义只要求次可加的**外测度**，再用一条代数切分准则筛出使之严格可加的极大 $\sigma$-代数。
 
 > [!NOTE] 定义 4.3（外测度与 Carathéodory 可测性）
-> 称映射 $\mu^* : \mathcal{P}(X) \to [0, \infty]$ 为 $X$ 上的**外测度（outer measure）**，若满足：
+> 称映射 $\mu^* : \mathcal{P}(X) \to [0, \infty]$ 为 $X$ 上的**外测度**（outer measure），若满足：
 >
 > 1. $\mu^*(\emptyset) = 0$；
 > 2. **单调性**：$A \subseteq B \implies \mu^*(A) \le \mu^*(B)$；

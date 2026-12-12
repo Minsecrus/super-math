@@ -11,7 +11,7 @@
 ### 3.1.1 Banach 压缩映射原理与定量误差界
 
 > [!NOTE] 定义 3.1（压缩映射）
-> 设 $(X, d)$ 为度量空间。映射 $T : X \to X$ 称为**压缩映射（contraction）**，若存在常数 $q \in [0, 1)$ 使得对一切 $x, y \in X$ 均有
+> 设 $(X, d)$ 为度量空间。映射 $T : X \to X$ 称为**压缩映射**（contraction），若存在常数 $q \in [0, 1)$ 使得对一切 $x, y \in X$ 均有
 >
 > $$
 > d(Tx, Ty) \le q\, d(x, y).
@@ -110,7 +110,7 @@ $$
 
   因 $K$ 紧致，$(x_n)$ 存在收敛子列 $x_{n_k} \to x^* \in K$；由 $T$ 连续，令 $k \to \infty$ 立得 $\|Tx^* - x^*\| = 0$，即 $Tx^* = x^*$。 $\blacksquare$
 
-实际 PDE 中很难凭空猜出一个满足 $T(K) \subseteq K$ 的紧凸不变集 $K$。Jean Leray 与 Julius Schauder 在 1934 年用无穷维紧微扰算子 $I - K$ 的**拓扑度（Leray–Schauder degree）** $\deg(I - K, \Omega, 0)$ 建立了著名的同伦延拓判准：设 $0 \in \Omega$，若沿着同伦族 $I - \lambda K$（$\lambda \in [0, 1]$）在边界 $\partial\Omega$ 上始终不出现零点，则拓扑度守恒 $\deg(I - K, \Omega, 0) = \deg(I, \Omega, 0) = 1 \neq 0$，从而必有解。由此得到非线性分析中常用的先验估计判准：
+实际 PDE 中很难凭空猜出一个满足 $T(K) \subseteq K$ 的紧凸不变集 $K$。Jean Leray 与 Julius Schauder 在 1934 年用无穷维紧微扰算子 $I - K$ 的**拓扑度**（Leray–Schauder degree） $\deg(I - K, \Omega, 0)$ 建立了著名的同伦延拓判准：设 $0 \in \Omega$，若沿着同伦族 $I - \lambda K$（$\lambda \in [0, 1]$）在边界 $\partial\Omega$ 上始终不出现零点，则拓扑度守恒 $\deg(I - K, \Omega, 0) = \deg(I, \Omega, 0) = 1 \neq 0$，从而必有解。由此得到非线性分析中常用的先验估计判准：
 
 > [!IMPORTANT] 定理 3.6（Leray–Schauder / Schaefer 择一定理）
 > 设 $X$ 为 Banach 空间，$K : X \to X$ 为**全连续（紧）映射**（即连续且将任意有界集映入相对紧集）。则以下两件事必居其一：
@@ -289,7 +289,7 @@ $$
   对 $\Phi$ 应用反函数定理（定理 3.11），得局部 $C^1$ 逆 $\Phi^{-1}(x, z) = (x, \psi(x, z))$。令 $g(x) \coloneqq \psi(x, 0)$，则 $(x, g(x)) = \Phi^{-1}(x, 0) \iff F(x, g(x)) = 0$。对恒等式 $F(x, g(x)) \equiv 0$ 应用链式法则得 $D_x F + D_y F \circ Dg = 0$，左乘 $[D_y F]^{-1}$ 即得隐式微分公式。 $\blacksquare$
 
 > [!IMPORTANT] 定理 3.13（有限维常秩定理（分析版本））
-> 设 $U \subseteq \mathbb{R}^n$ 为开集，$F \in C^1(U, \mathbb{R}^m)$。若在 $x_0 \in U$ 的某邻域内雅可比矩阵 $DF(x)$ 的秩恒等于常数 $r$，则存在 $x_0$ 附近的局部 $C^1$ 微分同胚 $\varphi$ 与 $F(x_0)$ 附近的局部 $C^1$ 微分同胚 $\psi$，使复合映射化为典范线性投影–嵌入标准型：
+> 设 $U \subseteq \mathbb{R}^n$ 为开集，$F \in C^1(U, \mathbb{R}^m)$。若在 $x_0 \in U$ 的某邻域内 Jacobian 矩阵 $DF(x)$ 的秩恒等于常数 $r$，则存在 $x_0$ 附近的局部 $C^1$ 微分同胚 $\varphi$ 与 $F(x_0)$ 附近的局部 $C^1$ 微分同胚 $\psi$，使复合映射化为典范线性投影–嵌入标准型：
 >
 > $$
 > (\psi \circ F \circ \varphi^{-1})(u_1, \dots, u_n) = (u_1, \dots, u_r, 0, \dots, 0).
@@ -375,7 +375,7 @@ if __name__ == "__main__":
 > [!NOTE] 多维视角贯通：非线性分析的三大支点
 > - **硬分析与定量算法视角**：Banach 压缩映射不仅证明存在唯一性，更给出显式几何收敛速率与 Bielecki 指数加权范数技巧；Neumann 级数则把线性扰动的定量逆界直接注入反函数定理。
 > - **软分析与拓扑度视角**：当压缩性缺失时，Schauder 投影把无穷维紧凸映射化归为有限维 Brouwer 定理，而 Leray–Schauder 择一将非线性 PDE 的存在性问题转化为建立一致先验估计。
-> - **几何与优化接口（卷四 Ch. 1 / 卷六 Ch. 1、9）**：Fréchet 微分、隐函数微分公式 $Dg = -(D_y F)^{-1} D_x F$ 与常秩定理直接应用于流形几何的正则子流形刻画，以及科学计算中的隐式自动微分与伴随灵敏度法。
+> - **几何与优化接口（卷四·第 1 章 / 卷六·第 1、9 章）**：Fréchet 微分、隐函数微分公式 $Dg = -(D_y F)^{-1} D_x F$ 与常秩定理直接应用于流形几何的正则子流形刻画，以及科学计算中的隐式自动微分与伴随灵敏度法。
 
 ## 本章习题
 

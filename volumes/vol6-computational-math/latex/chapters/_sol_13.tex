@@ -8,9 +8,9 @@
 \[
   \|z_{k+1}\|_2^2 = \bigl(1 - (a\eta)^2 + (a\eta)^4\bigr)\|z_k\|_2^2.
 \]
-令 $s:=(a\eta)^2 > 0$，收缩因子为 $\phi(s) = 1 - s + s^2 = \bigl(s-\frac{1}{2}\bigr)^2 + \frac{3}{4}$。因此严格收缩 $\phi(s)<1$ 等价于 $0<s<1$，即稳定步长区间为 $0 < \eta < \frac{1}{|a|}$；当 $s=\frac{1}{2}$ 即最优步长 $\eta^* = \frac{1}{\sqrt{2}\,|a|}$ 时，取得最小单步收缩因子 $\frac{3}{4}$。
+令 $s\coloneqq(a\eta)^2 > 0$，收缩因子为 $\phi(s) = 1 - s + s^2 = \bigl(s-\frac{1}{2}\bigr)^2 + \frac{3}{4}$。因此严格收缩 $\phi(s)<1$ 等价于 $0<s<1$，即稳定步长区间为 $0 < \eta < \frac{1}{|a|}$；当 $s=\frac{1}{2}$ 即最优步长 $\eta^* = \frac{1}{\sqrt{2}\,|a|}$ 时，取得最小单步收缩因子 $\frac{3}{4}$。
 
-(2) 交替 GDA 迭代矩阵为 $M_{\mathrm{alt}} = \begin{pmatrix}1 & -\eta a \\ \eta a & 1-\eta^2 a^2\end{pmatrix}$，其行列式 $\det M_{\mathrm{alt}} = 1$，特征多项式为 $\lambda^2 - (2-\eta^2 a^2)\lambda + 1 = 0$。当判别式 $(2-\eta^2 a^2)^2 - 4 = \eta^2 a^2(\eta^2 a^2 - 4) < 0$ 即 $0 < \eta < \frac{2}{|a|}$ 时，两特征值为共轭单位模复根，轨道有界。直接代入检验二次型 $Q(x,y):=x^2 + y^2 - \eta a x y$：
+(2) 交替 GDA 迭代矩阵为 $M_{\mathrm{alt}} = \begin{pmatrix}1 & -\eta a \\ \eta a & 1-\eta^2 a^2\end{pmatrix}$，其行列式 $\det M_{\mathrm{alt}} = 1$，特征多项式为 $\lambda^2 - (2-\eta^2 a^2)\lambda + 1 = 0$。当判别式 $(2-\eta^2 a^2)^2 - 4 = \eta^2 a^2(\eta^2 a^2 - 4) < 0$ 即 $0 < \eta < \frac{2}{|a|}$ 时，两特征值为共轭单位模复根，轨道有界。直接代入检验二次型 $Q(x,y)\coloneqq x^2 + y^2 - \eta a x y$：
 \begin{align*}
   Q(x^+, y^+)
   &= (x-\eta a y)^2 + \bigl(y+\eta a(x-\eta a y)\bigr)^2 - \eta a(x-\eta a y)\bigl(y+\eta a(x-\eta a y)\bigr) \\
@@ -51,23 +51,23 @@
   = \grad f(x_t) - \grad f(\tilde{x}) + \grad f(\tilde{x})
   = \grad f(x_t),
 \]
-故 $\tilde{v}_t$ 仍为无偏估计。然而计算其在 $x_t=\tilde{x}=x^*$ 处的方差时，记单样本梯度在 $x^*$ 处的方差为 $\sigma_*^2 := \E_i\|\grad f_i(x^*)-\grad f(x^*)\|_2^2$（一般严格为正，除非各样本在 $x^*$ 同时梯度为零）。由独立性，两独立随机变量之差的方差等于方差之和：
+故 $\tilde{v}_t$ 仍为无偏估计。然而计算其在 $x_t=\tilde{x}=x^*$ 处的方差时，记单样本梯度在 $x^*$ 处的方差为 $\sigma_*^2 \coloneqq \E_i\|\grad f_i(x^*)-\grad f(x^*)\|_2^2$（一般严格为正，除非各样本在 $x^*$ 同时梯度为零）。由独立性，两独立随机变量之差的方差等于方差之和：
 \[
   \E\|\tilde{v}_t - \grad f(x^*)\|_2^2
   = \E\|\grad f_{i_t}(x^*)\|_2^2 + \E\|\grad f_{j_t}(x^*)\|_2^2
-  = 2\sigma_*^2 > 0!
+  = 2\sigma_*^2 > 0.
 \]
-可见独立抽样不但未能消去方差，反而使最优解处的噪声方差加倍为 $2\sigma_*^2$！具体地，若采用定步长 $\eta$，迭代误差平方的期望将在半径 $O(\eta\sigma_*^2/\mu)$ 的噪声球外停滞不前，完全退化为比普通 SGD 方差还差两倍的慢算法。相反，共享同一样本 $i_t$ 时，$\grad f_{i_t}(x_t) - \grad f_{i_t}(\tilde{x})$ 在 $x_t\to\tilde{x}\to x^*$ 时逐样本严格趋于零，结合分量 $L$-光滑性得方差界
+可见独立抽样不但未能消去方差，反而使最优解处的噪声方差加倍为 $2\sigma_*^2$。具体地，若采用定步长 $\eta$，迭代误差平方的期望将在半径 $O(\eta\sigma_*^2/\mu)$ 的噪声球外停滞不前，完全退化为比普通 SGD 方差还差两倍的慢算法。相反，共享同一样本 $i_t$ 时，$\grad f_{i_t}(x_t) - \grad f_{i_t}(\tilde{x})$ 在 $x_t\to\tilde{x}\to x^*$ 时逐样本严格趋于零，结合分量 $L$-光滑性得方差界
 \[
   \E\bigl\|\grad f_{i_t}(x_t) - \grad f_{i_t}(\tilde{x}) + \grad f(\tilde{x}) - \grad f(x_t)\bigr\|_2^2
   \le \E\|\grad f_{i_t}(x_t) - \grad f_{i_t}(\tilde{x})\|_2^2
   \le L^2\|x_t - \tilde{x}\|_2^2,
 \]
-从而梯度方差随迭代点趋近最优点自动熄灭，成就常数步长下的线性收敛。
+从而梯度方差随迭代点趋近最优点自动趋零，保证常数步长下的线性收敛。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch13-4}]
-由 $X\in\operatorname{St}(n,p)$ 与 $Z\in T_X\operatorname{St}(n,p)$，有 $X^T X = I_p$ 且 $X^T Z + Z^T X = 0$。令 $M := I_p + Z^T Z \succ 0$，展开 $(X+Z)^T(X+Z) = X^T X + (X^T Z + Z^T X) + Z^T Z = M$。于是
+由 $X\in\operatorname{St}(n,p)$ 与 $Z\in T_X\operatorname{St}(n,p)$，有 $X^T X = I_p$ 且 $X^T Z + Z^T X = 0$。令 $M \coloneqq I_p + Z^T Z \succ 0$，展开 $(X+Z)^T(X+Z) = X^T X + (X^T Z + Z^T X) + Z^T Z = M$。于是
 \[
   R_X^{\mathrm{pol}}(Z)^T R_X^{\mathrm{pol}}(Z)
   = M^{-1/2}(X+Z)^T(X+Z)M^{-1/2}
@@ -86,9 +86,9 @@
 \begin{solution}[\ref{ex:ch13-5}]
 鞍点条件为 $F(x,y)=(By, -B^T x)=(0,0)$。因 $B\in\R^{m\times n}$ 列满秩（$\rank B = n < m$），$By=0\iff y=0$，而 $B^T x=0\iff x\in\Null(B^T)$（维数 $m-n\ge 1$）。故鞍点集为仿射子空间 $\mathcal{Z}^* = \Null(B^T)\times\{0\}$，存在无穷多鞍点。
 
-作全奇异值分解 $B = U\Sigma V^T$（$U=[U_1, U_2]\in O(m)$，$V\in O(n)$，$\Sigma = \binom{\Sigma_1}{0}$，$\Sigma_1=\diag(\sigma_1,\dots,\sigma_n)$ 且 $\sigma_1\ge\dots\ge\sigma_n>0$，其中 $U_2$ 的列张成 $\Null(B^T)$）。作正交变量变换 $\tilde{x}_1 := U_1^T x\in\R^n$、$\tilde{x}_2 := U_2^T x\in\R^{m-n}$ 与 $\tilde{y} := V^T y\in\R^n$。因 $B^T U_2=0$，每步外梯度更新中 $\tilde{x}_2$ 的梯度分量恒为零，故 $\tilde{x}_2^{(k)}\equiv\tilde{x}_2^{(0)}$ 保持不变，即 $P_{\Null(B^T)} x_k \equiv P_{\Null(B^T)} x_0$！
+作全奇异值分解 $B = U\Sigma V^T$（$U=[U_1, U_2]\in O(m)$，$V\in O(n)$，$\Sigma = \binom{\Sigma_1}{0}$，$\Sigma_1=\diag(\sigma_1,\dots,\sigma_n)$ 且 $\sigma_1\ge\dots\ge\sigma_n>0$，其中 $U_2$ 的列张成 $\Null(B^T)$）。作正交变量变换 $\tilde{x}_1 \coloneqq U_1^T x\in\R^n$、$\tilde{x}_2 \coloneqq U_2^T x\in\R^{m-n}$ 与 $\tilde{y} \coloneqq V^T y\in\R^n$。因 $B^T U_2=0$，每步外梯度更新中 $\tilde{x}_2$ 的梯度分量恒为零，故 $\tilde{x}_2^{(k)}\equiv\tilde{x}_2^{(0)}$ 保持不变，即 $P_{\Null(B^T)} x_k \equiv P_{\Null(B^T)} x_0$。
 
-对其余 $n$ 对耦合标量 $(\tilde{x}_{1,j}, \tilde{y}_j)$（$j=1,\dots,n$），目标彻底解耦为 $n$ 个独立的标量双线性博弈 $\sigma_j \tilde{x}_{1,j}\tilde{y}_j$。由习题~\ref{ex:ch13-1}，当 $0<\eta<1/\sigma_1 = 1/\|B\|_2$ 时，每对坐标平方和按因子 $r_j := 1 - \eta^2\sigma_j^2 + \eta^4\sigma_j^4 \in (0,1)$ 严格收缩，从而 $(\tilde{x}_1^{(k)}, \tilde{y}^{(k)})\to(0,0)$，原空间迭代点必线性收敛至唯一极限 $(P_{\Null(B^T)}x_0,\, 0)$。记 $\rho_{\max} := \max_{1\le j\le n}(1-\eta^2\sigma_j^2+\eta^4\sigma_j^4)$，当 $\sigma_n \ll \sigma_1$ 且取 $\eta\approx \frac{1}{\sqrt{2}\sigma_1}$ 时，最慢方向对应最小奇异值 $\sigma_n=\sigma_{\min}(B)$，其单步收缩因子为 $r_n \approx 1 - \frac{1}{2\cond(B)^2}$，故收敛步数按条件数平方 $O(\cond(B)^2\log(1/\varepsilon))$ 增长。
+对其余 $n$ 对耦合标量 $(\tilde{x}_{1,j}, \tilde{y}_j)$（$j=1,\dots,n$），目标完全解耦为 $n$ 个独立的标量双线性博弈 $\sigma_j \tilde{x}_{1,j}\tilde{y}_j$。由习题~\ref{ex:ch13-1}，当 $0<\eta<1/\sigma_1 = 1/\|B\|_2$ 时，每对坐标平方和按因子 $r_j \coloneqq 1 - \eta^2\sigma_j^2 + \eta^4\sigma_j^4 \in (0,1)$ 严格收缩，从而 $(\tilde{x}_1^{(k)}, \tilde{y}^{(k)})\to(0,0)$，原空间迭代点必线性收敛至唯一极限 $(P_{\Null(B^T)}x_0,\, 0)$。记 $\rho_{\max} \coloneqq \max_{1\le j\le n}(1-\eta^2\sigma_j^2+\eta^4\sigma_j^4)$，当 $\sigma_n \ll \sigma_1$ 且取 $\eta\approx \frac{1}{\sqrt{2}\sigma_1}$ 时，最慢方向对应最小奇异值 $\sigma_n=\sigma_{\min}(B)$，其单步收缩因子为 $r_n \approx 1 - \frac{1}{2\cond(B)^2}$，故收敛步数按条件数平方 $O(\cond(B)^2\log(1/\varepsilon))$ 增长。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch13-6}]
@@ -151,5 +151,5 @@ ZO bias h=0.05: emp=0.0025 h2=0.0025
 PCA eps=0: v=(0.0000,1.0000) val=1.0000
 PCA eps=1e-3: v=(1.0000,0.0000) val=3.0000
 \end{verbatim}
-实验结果精确印证了两类核心现象：(a) 在 $d=32$ 维两点 Rademacher 零阶估计中，尽管第 $1$ 个坐标逐次无偏精确为 $1$，其余 $31$ 个正交噪声坐标使单次全向量平方误差恒为 $31$；平均 $m=64$ 个独立方向（耗费 $128$ 次查询）后，$1000$ 组重复试验的经验均方误差为 $0.4791$，紧密吻合理论预测 $31/64=0.4844$；而在三次非线性函数 $x_1+x_1^3$ 上，步长 $h$ 从 $0.10$ 减半至 $0.05$ 使中心差分偏差精确按 $h^2$ 从 $0.0100$ 降至 $0.0025$。(b) 在单位圆主成分最大化问题上，极小特征向量 $(0,1)$ 的切投影梯度恒为零，无微扰时黎曼梯度上升彻底停滞于最小 Rayleigh 商 $1.0000$；一旦向主方向施加 $10^{-3}$ 微扰，该驻点作为流形上的严格鞍点在 $50$ 步内迅速被逃离，精确收敛至最大特征向量 $(1.0000,0.0000)$ 与最大 Rayleigh 商 $3.0000$。
+实验结果精确印证了两类核心现象：(a) 在 $d=32$ 维两点 Rademacher 零阶估计中，尽管第 $1$ 个坐标逐次无偏精确为 $1$，其余 $31$ 个正交噪声坐标使单次全向量平方误差恒为 $31$；平均 $m=64$ 个独立方向（耗费 $128$ 次查询）后，$1000$ 组重复试验的经验均方误差为 $0.4791$，紧密吻合理论预测 $31/64=0.4844$；而在三次非线性函数 $x_1+x_1^3$ 上，步长 $h$ 从 $0.10$ 减半至 $0.05$ 使中心差分偏差精确按 $h^2$ 从 $0.0100$ 降至 $0.0025$。(b) 在单位圆主成分最大化问题上，极小特征向量 $(0,1)$ 的切投影梯度恒为零，无微扰时黎曼梯度上升停滞于最小 Rayleigh 商 $1.0000$；一旦向主方向施加 $10^{-3}$ 微扰，该驻点作为流形上的严格鞍点在 $50$ 步内迅速被逃离，精确收敛至最大特征向量 $(1.0000,0.0000)$ 与最大 Rayleigh 商 $3.0000$。
 \end{solution}

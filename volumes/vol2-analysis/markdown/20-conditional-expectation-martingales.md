@@ -4,7 +4,7 @@
 > 若第 19 章研究的是“全局一次性观测”下的统计极限，那么现代随机分析真正迈入动态世界的门槛，在于用数学精准刻画**随时间递增的信息流（滤子）**。给定当前掌握的部分信息 $\mathcal{G} \subseteq \mathcal{F}$，对未知随机量 $X$ 的最佳估计是什么？
 >
 > - **条件期望的几何与测度刻画**：在 $L^2$ 中，$\mathbb{E}[X \mid \mathcal{G}]$ 恰是向已知信息子空间 $L^2(\mathcal{G})$ 的**正交投影**（均方最优预测）；在一般 $L^1$ 中，第 5 章的 **Radon–Nikodym 定理**保证了它的存在性与唯一性；
-> - **鞅与停时**：**鞅（martingale）**是“未来条件期望恒等于当下”的公平博弈抽象；**Doob 极大不等式**控制全路径最大振幅，**Doob 上穿引理与鞅收敛定理**保证 $L^1$ 有界下鞅几乎必然收敛，而**可选停时定理**界定了何时“择机离场”仍保持期望守恒；
+> - **鞅与停时**：**鞅**（martingale）是“未来条件期望恒等于当下”的公平博弈抽象；**Doob 极大不等式**控制全路径最大振幅，**Doob 上穿引理与鞅收敛定理**保证 $L^1$ 有界下鞅几乎必然收敛，而**可选停时定理**界定了何时“择机离场”仍保持期望守恒；
 > - **走向随机微积分的桥梁**：**Doob–Meyer 分解**将任意带趋势的下鞅唯一拆解为“公平噪声（鞅或局部鞅）+ 可预测递增补偿过程”，直接引出第 21 章布朗二次变差与 It\^o 积分。
 
 ## 20.1 滤子空间与条件期望的存在唯一性
@@ -12,8 +12,8 @@
 > [!NOTE] 定义 20.1（滤子、适应过程与条件期望）
 > 设 $(\Omega, \mathcal{F}, \mathbb{P})$ 为概率空间，指标集 $I = \mathbb{N}$（离散时间）或 $I = [0, \infty)$（连续时间）。
 >
-> 1. 一族递增子 $\sigma$-代数 $(\mathcal{F}_t)_{t \in I}$（即 $s \le t \implies \mathcal{F}_s \subseteq \mathcal{F}_t \subseteq \mathcal{F}$）称为**滤子（filtration）**；四元组 $(\Omega, \mathcal{F}, (\mathcal{F}_t)_{t \in I}, \mathbb{P})$ 称为**带滤概率空间**。在连续时间情形，通常假设满足**通常条件**：$\mathcal{F}_0$ 包含一切 $\mathbb{P}$-零测集，且滤子右连续（$\mathcal{F}_t = \bigcap_{s > t}\mathcal{F}_s$）。
-> 2. 随机过程 $(X_t)_{t \in I}$ 称为 **$(\mathcal{F}_t)$-适应的**，若对每个 $t \in I$，$X_t$ 均 $\mathcal{F}_t$-可测。在离散时间，若 $H_n$ 对一切 $n \ge 1$ 皆 $\mathcal{F}_{n-1}$-可测，称 $(H_n)$ 为**可预测过程（predictable）**。
+> 1. 一族递增子 $\sigma$-代数 $(\mathcal{F}_t)_{t \in I}$（即 $s \le t \implies \mathcal{F}_s \subseteq \mathcal{F}_t \subseteq \mathcal{F}$）称为**滤子**（filtration）；四元组 $(\Omega, \mathcal{F}, (\mathcal{F}_t)_{t \in I}, \mathbb{P})$ 称为**带滤概率空间**。在连续时间情形，通常假设满足**通常条件**：$\mathcal{F}_0$ 包含一切 $\mathbb{P}$-零测集，且滤子右连续（$\mathcal{F}_t = \bigcap_{s > t}\mathcal{F}_s$）。
+> 2. 随机过程 $(X_t)_{t \in I}$ 称为 **$(\mathcal{F}_t)$-适应的**，若对每个 $t \in I$，$X_t$ 均 $\mathcal{F}_t$-可测。在离散时间，若 $H_n$ 对一切 $n \ge 1$ 皆 $\mathcal{F}_{n-1}$-可测，称 $(H_n)$ 为**可预测过程**（predictable）。
 > 3. 设 $\mathcal{G} \subseteq \mathcal{F}$ 为子 $\sigma$-代数，$X \in L^1(\Omega, \mathcal{F}, \mathbb{P})$。称随机变量 $Y$ 为 $X$ 关于 $\mathcal{G}$ 的**条件期望**，记作 $Y = \mathbb{E}[X \mid \mathcal{G}]$，若满足：
 >
 > - $Y$ 是 $\mathcal{G}$-可测且 $Y \in L^1(\Omega, \mathcal{G}, \mathbb{P})$；
@@ -40,7 +40,7 @@
 > 设 $X, Y \in L^1(\Omega, \mathcal{F}, \mathbb{P})$，$\mathcal{H} \subseteq \mathcal{G} \subseteq \mathcal{F}$ 为子 $\sigma$-代数。下列等式与不等式均在几乎必然意义下成立：
 >
 > 1. **线性性、保序性与收缩性**：$\mathbb{E}[aX + bY \mid \mathcal{G}] = a\mathbb{E}[X\mid\mathcal{G}] + b\mathbb{E}[Y\mid\mathcal{G}]$；$X \le Y \implies \mathbb{E}[X\mid\mathcal{G}] \le \mathbb{E}[Y\mid\mathcal{G}]$；且 $\mathbb{E}\bigl[|\mathbb{E}[X\mid\mathcal{G}]|\bigr] \le \mathbb{E}[|X|]$。
-> 2. **塔性质（Tower Property）**：$\mathbb{E}\bigl[\mathbb{E}[X \mid \mathcal{G}] \mid \mathcal{H}\bigr] = \mathbb{E}[X \mid \mathcal{H}]$；特别取 $\mathcal{H} = \{\emptyset, \Omega\}$ 得全期望公式 $\mathbb{E}[\mathbb{E}[X\mid\mathcal{G}]] = \mathbb{E}[X]$。
+> 2. **塔性质**（Tower Property）：$\mathbb{E}\bigl[\mathbb{E}[X \mid \mathcal{G}] \mid \mathcal{H}\bigr] = \mathbb{E}[X \mid \mathcal{H}]$；特别取 $\mathcal{H} = \{\emptyset, \Omega\}$ 得全期望公式 $\mathbb{E}[\mathbb{E}[X\mid\mathcal{G}]] = \mathbb{E}[X]$。
 > 3. **取出已知量**：若 $Z$ 为 $\mathcal{G}$-可测且 $XZ \in L^1$，则 $\mathbb{E}[XZ \mid \mathcal{G}] = Z\,\mathbb{E}[X \mid \mathcal{G}]$。
 > 4. **独立性退化**：若 $\sigma(X)$ 与 $\mathcal{G}$ 独立，则 $\mathbb{E}[X \mid \mathcal{G}] = \mathbb{E}[X]$。
 > 5. **条件 Jensen 不等式**：若 $\varphi : \mathbb{R} \to \mathbb{R}$ 为凸函数且 $\varphi(X) \in L^1$，则
@@ -56,7 +56,7 @@
 > [!NOTE] 定义 20.4（鞅、下鞅、上鞅与鞅变换）
 > 设 $(\Omega, \mathcal{F}, (\mathcal{F}_t)_{t \in I}, \mathbb{P})$ 为带滤概率空间，过程 $(X_t)_{t \in I}$ 满足 $(\mathcal{F}_t)$-适应且 $\mathbb{E}[|X_t|] < \infty$（$\forall t \in I$）。
 >
-> 1. 若对一切 $s \le t$ 均有 $\mathbb{E}[X_t \mid \mathcal{F}_s] = X_s$（分别 $\ge X_s$、$\le X_s$）a.s.，称 $(X_t)$ 为**鞅（martingale）**（分别**下鞅 / submartingale**、**上鞅 / supermartingale**）。
+> 1. 若对一切 $s \le t$ 均有 $\mathbb{E}[X_t \mid \mathcal{F}_s] = X_s$（分别 $\ge X_s$、$\le X_s$）a.s.，称 $(X_t)$ 为**鞅**（martingale）（分别**下鞅 / submartingale**、**上鞅 / supermartingale**）。
 > 2. 在离散时间 $I = \mathbb{N}$，给定适应过程 $(X_n)$ 与可预测过程 $(H_n)_{n \ge 1}$（$H_n \in \mathcal{F}_{n-1}$），定义**鞅变换（离散随机积分）**为 $(H \cdot X)_0 \coloneqq 0$，以及
 >
 > $$
@@ -164,7 +164,7 @@ $$
 
   后者为可数个零测集之并，概率为 $0$。故极限 $X_\infty \coloneqq \lim_{n\to\infty} X_n$ 几乎必然存在。最后验证 $X_\infty \in L^1$：利用 $|X_n| = 2X_n^+ - X_n$ 及下鞅性 $\mathbb{E}[X_n] \ge \mathbb{E}[X_0]$，有 $\mathbb{E}[|X_n|] \le 2\sup_k \mathbb{E}[X_k^+] - \mathbb{E}[X_0] < \infty$；由 Fatou 引理得 $\mathbb{E}[|X_\infty|] \le \liminf_{n\to\infty}\mathbb{E}[|X_n|] < \infty$，从而 $X_\infty$ 几乎必然有限且可积。对非负上鞅 $Z_n \ge 0$，令 $X_n = -Z_n \le 0$ 满足 $X_n^+ \equiv 0$ 即得推论。 $\blacksquare$
 
-然而，$L^1$ 有界鞅的几乎必然收敛**并不自动保证 $L^1$ 收敛**。要跨越 a.s. 收敛与 $L^1$ 收敛之间的差距，恰需**一致可积性（uniform integrability, UI）**：随机变量族 $\mathcal{C} \subseteq L^1$ 称为一致可积，若 $\lim_{K \to \infty} \sup_{X \in \mathcal{C}} \mathbb{E}[|X|\mathbf{1}_{\{|X| > K\}}] = 0$。（例如 $L^p$ 有界族（$p > 1$）或被单一 $L^1$ 函数控制的族皆自动一致可积。）由 Vitali 收敛定理（$X_n \xrightarrow{\mathbb{P}} X$ 且 UI $\iff X_n \xrightarrow{L^1} X$）立得闭鞅的充要刻画：
+然而，$L^1$ 有界鞅的几乎必然收敛**并不自动保证 $L^1$ 收敛**。要跨越 a.s. 收敛与 $L^1$ 收敛之间的差距，恰需**一致可积性**（uniform integrability, UI）：随机变量族 $\mathcal{C} \subseteq L^1$ 称为一致可积，若 $\lim_{K \to \infty} \sup_{X \in \mathcal{C}} \mathbb{E}[|X|\mathbf{1}_{\{|X| > K\}}] = 0$。（例如 $L^p$ 有界族（$p > 1$）或被单一 $L^1$ 函数控制的族皆自动一致可积。）由 Vitali 收敛定理（$X_n \xrightarrow{\mathbb{P}} X$ 且 UI $\iff X_n \xrightarrow{L^1} X$）立得闭鞅的充要刻画：
 
 > [!IMPORTANT] 定理 20.9（一致可积鞅的 $L^1$ 收敛定理）
 > 设 $(M_n)_{n \ge 0}$ 为鞅，记 $\mathcal{F}_\infty \coloneqq \sigma\bigl(\bigcup_{n=0}^\infty \mathcal{F}_n\bigr)$。以下四条等价：
@@ -174,12 +174,12 @@ $$
 > 3. 存在 $X \in L^1$ 使 $M_n = \mathbb{E}[X \mid \mathcal{F}_n]$（即闭鞅，且此时 $M_\infty = \mathbb{E}[X \mid \mathcal{F}_\infty]$）；
 > 4. $M_n \to M_\infty$ 几乎必然且 $\lim_{n\to\infty}\mathbb{E}[|M_n|] = \mathbb{E}[|M_\infty|] < \infty$。
 
- **证明要点**：$(1) \Rightarrow (2)$：UI 蕴含 $\sup_n \mathbb{E}[|M_n|] < \infty$，由定理 20.8 得 $M_n \to M_\infty$ a.s.，再由 Vitali 收敛定理得 $L^1$ 收敛。$(2) \Rightarrow (3)$：对任意 $A \in \mathcal{F}_n$ 与 $m \ge n$，鞅性给出 $\int_A M_n\,\mathrm{d}\mathbb{P} = \int_A M_m\,\mathrm{d}\mathbb{P} \xrightarrow{m\to\infty} \int_A M_\infty\,\mathrm{d}\mathbb{P}$（因 $L^1$ 收敛），故 $M_n = \mathbb{E}[M_\infty \mid \mathcal{F}_n]$。$(3) \Rightarrow (1)$：由条件 Jensen 不等式，$|M_n| \le \mathbb{E}[|X| \mid \mathcal{F}_n]$；对任意 $\varepsilon > 0$，由 $X \in L^1$ 的绝对连续性取 $\delta > 0$ 使 $\mathbb{P}(A) < \delta \implies \int_A |X|\,\mathrm{d}\mathbb{P} < \varepsilon$，取 $K > \mathbb{E}[|X|]/\delta$ 则 $\mathbb{P}(|M_n|>K) \le \mathbb{E}[|X|]/K < \delta$，从而 $\int_{\{|M_n|>K\}} |M_n|\,\mathrm{d}\mathbb{P} \le \int_{\{|M_n|>K\}} |X|\,\mathrm{d}\mathbb{P} < \varepsilon$ 对一切 $n$ 一致成立。$(2) \Leftrightarrow (4)$ 由 Scheffé 引理直接给出。
+ **证明要点**：$(1) \Rightarrow (2) $：UI 蕴含 $\sup_n \mathbb{E}[|M_n|] < \infty$，由定理 20.8 得 $M_n \to M_\infty$ a.s.，再由 Vitali 收敛定理得 $L^1$ 收敛。$(2) \Rightarrow (3) $：对任意 $A \in \mathcal{F}_n$ 与 $m \ge n$，鞅性给出 $\int_A M_n\,\mathrm{d}\mathbb{P} = \int_A M_m\,\mathrm{d}\mathbb{P} \xrightarrow{m\to\infty} \int_A M_\infty\,\mathrm{d}\mathbb{P}$（因 $L^1$ 收敛），故 $M_n = \mathbb{E}[M_\infty \mid \mathcal{F}_n]$。$(3) \Rightarrow (1) $：由条件 Jensen 不等式，$|M_n| \le \mathbb{E}[|X| \mid \mathcal{F}_n]$；对任意 $\varepsilon > 0$，由 $X \in L^1$ 的绝对连续性取 $\delta > 0$ 使 $\mathbb{P}(A) < \delta \implies \int_A |X|\,\mathrm{d}\mathbb{P} < \varepsilon$，取 $K > \mathbb{E}[|X|]/\delta$ 则 $\mathbb{P}(|M_n|>K) \le \mathbb{E}[|X|]/K < \delta$，从而 $\int_{\{|M_n|>K\}} |M_n|\,\mathrm{d}\mathbb{P} \le \int_{\{|M_n|>K\}} |X|\,\mathrm{d}\mathbb{P} < \varepsilon$ 对一切 $n$ 一致成立。$(2) \Leftrightarrow (4) $ 由 Scheffé 引理直接给出。
 
 ## 20.3 停时、可选停时定理与 Doob–Meyer 分解
 
 > [!NOTE] 定义 20.10（停时与停时 $\sigma$-代数）
-> 设 $(\mathcal{F}_t)_{t \in I}$ 为滤子。随机时刻 $\tau : \Omega \to I \cup \{\infty\}$ 称为**停时（stopping time）**，若对一切 $t \in I$ 均有 $\{\tau \le t\} \in \mathcal{F}_t$（决策“是否在时刻 $t$ 之前停止”仅依赖截至 $t$ 的历史信息，不依赖未来信息）。定义**停时 $\sigma$-代数**为
+> 设 $(\mathcal{F}_t)_{t \in I}$ 为滤子。随机时刻 $\tau : \Omega \to I \cup \{\infty\}$ 称为**停时**（stopping time），若对一切 $t \in I$ 均有 $\{\tau \le t\} \in \mathcal{F}_t$（决策“是否在时刻 $t$ 之前停止”仅依赖截至 $t$ 的历史信息，不依赖未来信息）。定义**停时 $\sigma$-代数**为
 >
 > $$
 > \mathcal{F}_\tau \coloneqq \bigl\{A \in \mathcal{F}_\infty \;\big|\; \forall t \in I,\; A \cap \{\tau \le t\} \in \mathcal{F}_t\bigr\},

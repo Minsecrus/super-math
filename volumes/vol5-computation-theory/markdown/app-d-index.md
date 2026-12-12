@@ -46,7 +46,7 @@
 - **Carmichael number** — Carmichael 数
 - **Certificate** — 证书
 - **Channel coding theorem** — 信道编码定理
-- **Character** — 字符
+- **Character** — 特征标
 - **Chinese remainder theorem** — 中国剩余定理
 - **Chomsky hierarchy** — Chomsky 谱系
 - **Chosen plaintext indistinguishability** — 选择明文不可区分性
@@ -133,7 +133,7 @@
 - **Giant component** — 巨分支
 - **Gödel–Rosser incompleteness theorem** — Gödel–Rosser 不完备定理
 - **Goldreich–Levin hard-core predicate** — Goldreich–Levin 硬核谓词
-- **Graph Laplacian** — 图拉普拉斯矩阵
+- **Graph Laplacian** — 图 Laplace 矩阵
 - **Grover amplitude amplification** — Grover 振幅放大搜索
 - **GSW fully homomorphic encryption** — GSW 全同态加密
 
@@ -345,7 +345,7 @@
 
 - **Tarski's undefinability theorem** — Tarski 真理不可定义定理
 - **Temporal logic** — 时序逻辑
-- **Three-term arithmetic progression** — 三项列
+- **Three-term arithmetic progression** — $3$-项等差数列
 - **Threshold function** — 阈值函数
 - **Threshold sharing** — 阈值分享
 - **Toda's theorem** — Toda 定理

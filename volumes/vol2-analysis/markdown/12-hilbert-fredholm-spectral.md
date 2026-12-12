@@ -76,7 +76,7 @@ $$
 对有界算子 $T \in \mathcal{B}(H_1, H_2)$，Riesz 表示定理唯一确定其**伴随算子** $T^* \in \mathcal{B}(H_2, H_1)$，满足 $\langle T^* y, x\rangle = \langle y, Tx\rangle$ 且 $\|T^*\| = \|T\|$、$\|T^* T\| = \|T\|^2$。最贴近有限维矩阵的有界算子是**紧算子**：
 
 > [!NOTE] 定义 12.3（紧算子）
-> 算子 $K \in \mathcal{B}(H_1, H_2)$ 称为**紧算子（compact operator）**，记 $K \in \mathcal{K}(H_1, H_2)$，若 $K$ 将 $H_1$ 中任意有界集映为 $H_2$ 中的相对紧集（等价地：任意有界序列 $(x_n)$ 均有子列使 $K x_{n_k}$ 强收敛）。
+> 算子 $K \in \mathcal{B}(H_1, H_2)$ 称为**紧算子**（compact operator），记 $K \in \mathcal{K}(H_1, H_2)$，若 $K$ 将 $H_1$ 中任意有界集映为 $H_2$ 中的相对紧集（等价地：任意有界序列 $(x_n)$ 均有子列使 $K x_{n_k}$ 强收敛）。
 
 Hilbert 空间上的紧算子族 $\mathcal{K}(H)$ 是 $\mathcal{B}(H)$ 中的范数闭双边 $*$-理想，且恰等于有限秩算子全体 $\mathcal{F}(H)$ 的范数闭包（由对 $K(B_H)$ 取有限 $\varepsilon$-网并正交投影到其有限维张成空间即得）。例如积分算子 $(Kf)(x) = \int_0^1 k(x,y)f(y)\,\mathrm{d} y$（只要核 $k \in L^2([0,1]^2)$，称为 **Hilbert–Schmidt 算子**）均为紧算子。紧自伴算子具有与有限维对称矩阵类似的标准正交对角化：
 
@@ -128,7 +128,7 @@ $$
 > 2. 值域 $\operatorname{ran} T$ 是 $H_2$ 的闭子空间（注：由开映射定理，有限余维自动蕴含值域闭）；
 > 3. $\dim \operatorname{coker} T \coloneqq \dim(H_2 / \operatorname{ran} T) = \dim \ker T^* < \infty$。
 >
->   定义其**解析指标（analytic index）**为整数
+>   定义其**解析指标**（analytic index）为整数
 >
 > $$
 > \operatorname{ind}(T) \coloneqq \dim \ker T - \dim \operatorname{coker} T = \dim \ker T - \dim \ker T^* \in \mathbb{Z}.
@@ -137,7 +137,7 @@ $$
 > [!IMPORTANT] 定理 12.6（Atkinson 刻画、Fredholm 择一性与指标稳定性）
 > 设 $H, H_1, H_2, H_3$ 为 Hilbert 空间。
 >
-> 1. **Atkinson 定理（模紧可逆）**：$T \in \mathcal{B}(H_1, H_2)$ 是 Fredholm 算子，当且仅当存在**参量（parametrix）** $S \in \mathcal{B}(H_2, H_1)$ 使 $S T - I_{H_1} \in \mathcal{K}(H_1)$ 且 $T S - I_{H_2} \in \mathcal{K}(H_2)$（当 $H_1 = H_2 = H$ 时等价于 $T$ 在 Calkin 代数 $\mathcal{B}(H)/\mathcal{K}(H)$ 中可逆）。
+> 1. **Atkinson 定理（模紧可逆）**：$T \in \mathcal{B}(H_1, H_2)$ 是 Fredholm 算子，当且仅当存在**参量**（parametrix） $S \in \mathcal{B}(H_2, H_1)$ 使 $S T - I_{H_1} \in \mathcal{K}(H_1)$ 且 $T S - I_{H_2} \in \mathcal{K}(H_2)$（当 $H_1 = H_2 = H$ 时等价于 $T$ 在 Calkin 代数 $\mathcal{B}(H)/\mathcal{K}(H)$ 中可逆）。
 > 2. **指标可加与局部常值（同伦不变性）**：若 $T_1 \in \mathcal{B}(H_2, H_3)$ 与 $T_2 \in \mathcal{B}(H_1, H_2)$ 皆 Fredholm，则 $T_1 T_2$ 亦 Fredholm 且 $\operatorname{ind}(T_1 T_2) = \operatorname{ind}(T_1) + \operatorname{ind}(T_2)$。对任意 Fredholm 算子 $T$，存在 $\varepsilon > 0$ 使当 $\|B\| < \varepsilon$ 时 $T + B$ 仍 Fredholm 且 $\operatorname{ind}(T + B) = \operatorname{ind}(T)$。
 > 3. **紧扰动不变性与 Fredholm 择一性**：若 $T$ 为 Fredholm 算子且 $K \in \mathcal{K}(H_1, H_2)$，则 $T + K$ 仍为 Fredholm 算子且
 >
@@ -172,9 +172,9 @@ $$
 > [!NOTE] 定义 12.8（稠定无界算子、闭性与伴随算子）
 > 设 $H$ 为 Hilbert 空间。
 >
-> 1. 一个**无界线性算子**是一对 $(T, \mathcal{D}(T))$，其中 $\mathcal{D}(T) \subseteq H$ 为线性子空间，$T : \mathcal{D}(T) \to H$ 线性。若 $\overline{\mathcal{D}(T)} = H$ 则称 $T$ **稠定（densely defined）**。若 $\mathcal{D}(T) \subseteq \mathcal{D}(S)$ 且 $S|_{\mathcal{D}(T)} = T$，则称 $S$ 是 $T$ 的**扩张**，记 $T \subseteq S$。
+> 1. 一个**无界线性算子**是一对 $(T, \mathcal{D}(T))$，其中 $\mathcal{D}(T) \subseteq H$ 为线性子空间，$T : \mathcal{D}(T) \to H$ 线性。若 $\overline{\mathcal{D}(T)} = H$ 则称 $T$ **稠定**（densely defined）。若 $\mathcal{D}(T) \subseteq \mathcal{D}(S)$ 且 $S|_{\mathcal{D}(T)} = T$，则称 $S$ 是 $T$ 的**扩张**，记 $T \subseteq S$。
 > 2. 若图像 $\Gamma(T) = \{(x, Tx) \mid x \in \mathcal{D}(T)\}$ 在 $H \times H$ 中闭（等价于 $\mathcal{D}(T)$ 赋予图像范数 $\|x\|_T \coloneqq (\|x\|^2 + \|Tx\|^2)^{1/2}$ 为 Hilbert 空间），则称 $T$ 为**闭算子**。若 $\overline{\Gamma(T)}$ 仍是某个算子 $\overline{T}$ 的图像（即不存在 $(0, y) \in \overline{\Gamma(T)}$ 使 $y \neq 0$），则称 $T$ **可闭**，称 $\overline{T}$ 为其**闭包**。
-> 3. 对稠定算子 $(T, \mathcal{D}(T))$，定义其**伴随算子（adjoint）** $(T^*, \mathcal{D}(T^*))$：
+> 3. 对稠定算子 $(T, \mathcal{D}(T))$，定义其**伴随算子**（adjoint） $(T^*, \mathcal{D}(T^*))$：
 >
 > $$
 > \begin{gathered}
@@ -184,7 +184,7 @@ $$
 > $$
 >
 >     由于 $\mathcal{D}(T)$ 稠密，上述 $z$ 唯一（等价于 $x \mapsto \langle y, Tx\rangle$ 在 $\mathcal{D}(T)$ 上有界再借 Riesz 表示），定义 $T^* y \coloneqq z$。
-> 4. 稠定算子 $T$ 称为：**对称的（symmetric）**，若 $T \subseteq T^*$（即 $\langle y, Tx\rangle = \langle Ty, x\rangle$ 对一切 $x, y \in \mathcal{D}(T)$）；**自伴的（self-adjoint）**，若 $T = T^*$（特别要求**定义域严格相等** $\mathcal{D}(T) = \mathcal{D}(T^*)$）；**本质自伴的（essentially self-adjoint）**，若 $T$ 对称且其闭包 $\overline{T}$ 自伴（等价于 $T$ 有唯一的自伴扩张，此时称 $\mathcal{D}(T)$ 为 $\overline{T}$ 的**核（core）**）。
+> 4. 稠定算子 $T$ 称为：**对称的**（symmetric），若 $T \subseteq T^*$（即 $\langle y, Tx\rangle = \langle Ty, x\rangle$ 对一切 $x, y \in \mathcal{D}(T)$）；**自伴的**（self-adjoint），若 $T = T^*$（特别要求**定义域严格相等** $\mathcal{D}(T) = \mathcal{D}(T^*)$）；**本质自伴的**（essentially self-adjoint），若 $T$ 对称且其闭包 $\overline{T}$ 自伴（等价于 $T$ 有唯一的自伴扩张，此时称 $\mathcal{D}(T)$ 为 $\overline{T}$ 的**核**（core））。
 
 注意定义域与伴随之间存在**反序关系**：$T \subseteq S \implies S^* \subseteq T^*$。同时，$T^*$ 恒为闭算子（因 $\Gamma(T^*) = (V\Gamma(T))^\perp$，其中酉翻转 $V(x,y) = (-y, x)$）；且只要 $T$ 对称，由 $T \subseteq T^*$ 与 $T^*$ 闭立得 $T$ 自动可闭，满足 $T \subseteq \overline{T} = T^{**} \subseteq T^*$。
 
@@ -226,7 +226,7 @@ $$
 由此立见 $T \pm i I$ 必单射，且当 $T$ 为闭对称算子时，值域 $\operatorname{ran}(T \pm i I)$ 必为 $H$ 的**闭子空间**，其正交补恰为 $\operatorname{ran}(T \pm i I)^\perp = \ker(T^* \mp i I)$。
 
 > [!IMPORTANT] 定理 12.9（自伴基本判准与 von Neumann 亏指数分类）
-> 设 $(T, \mathcal{D}(T))$ 为闭对称算子。定义其正负**亏子空间**与**亏指数（deficiency indices）**：
+> 设 $(T, \mathcal{D}(T))$ 为闭对称算子。定义其正负**亏子空间**与**亏指数**（deficiency indices）：
 >
 > $$
 > \mathcal{K}_\pm \coloneqq \ker(T^* \mp i I) = \operatorname{ran}(T \pm i I)^\perp, \qquad n_\pm(T) \coloneqq \dim \mathcal{K}_\pm.
@@ -280,13 +280,13 @@ $$
 ### 12.3.1 预解集、谱三分分解与自伴算子实谱
 
 > [!NOTE] 定义 12.10（预解集、预解算子与谱的三分分解）
-> 设 $(T, \mathcal{D}(T))$ 为 Hilbert 空间 $H$ 上的闭算子。其**预解集（resolvent set）**定义为
+> 设 $(T, \mathcal{D}(T))$ 为 Hilbert 空间 $H$ 上的闭算子。其**预解集**（resolvent set）定义为
 >
 > $$
 > \rho(T) \coloneqq \bigl\{\lambda \in \mathbb{C} \;\big|\; T - \lambda I : \mathcal{D}(T) \to H \text{ 为双射}\bigr\}.
 > $$
 >
->   对 $\lambda \in \rho(T)$，由闭图像定理（定理 11.9），**预解算子** $R_\lambda(T) \coloneqq (T - \lambda I)^{-1} \in \mathcal{B}(H)$ 自动有界。余集 $\sigma(T) \coloneqq \mathbb{C} \setminus \rho(T)$ 称为 $T$ 的**谱（spectrum）**，它总为 $\mathbb{C}$ 的闭子集，且互斥分解为三部分：
+>   对 $\lambda \in \rho(T)$，由闭图像定理（定理 11.9），**预解算子** $R_\lambda(T) \coloneqq (T - \lambda I)^{-1} \in \mathcal{B}(H)$ 自动有界。余集 $\sigma(T) \coloneqq \mathbb{C} \setminus \rho(T)$ 称为 $T$ 的**谱**（spectrum），它总为 $\mathbb{C}$ 的闭子集，且互斥分解为三部分：
 >
 > 1. **点谱** $\sigma_p(T) = \{\lambda \in \mathbb{C} \mid \ker(T - \lambda I) \neq \{0\}\}$（特征值全体）；
 > 2. **连续谱** $\sigma_c(T) = \{\lambda \in \mathbb{C} \mid T - \lambda I \text{ 单射，值域稠密但非全空间 } H\}$；
@@ -308,7 +308,7 @@ $$
 当自伴算子存在连续谱（如位置算子 $(Q\psi)(x) = x\psi(x)$ 不存在特征函数）时，有限和 $\sum \lambda_k P_k$ 必须升级为关于**投影值测度**的 Lebesgue 风格积分。
 
 > [!NOTE] 定义 12.12（投影值测度（PVM））
-> 设 $\mathcal{B}(\mathbb{R})$ 为 $\mathbb{R}$ 的 Borel $\sigma$-代数。映射 $E : \mathcal{B}(\mathbb{R}) \to \mathcal{B}(H)$ 称为**投影值测度（projection-valued measure, PVM）**，若：
+> 设 $\mathcal{B}(\mathbb{R})$ 为 $\mathbb{R}$ 的 Borel $\sigma$-代数。映射 $E : \mathcal{B}(\mathbb{R}) \to \mathcal{B}(H)$ 称为**投影值测度**（projection-valued measure, PVM），若：
 >
 > 1. 对任意 $\Delta \in \mathcal{B}(\mathbb{R})$，$E(\Delta)$ 是 $H$ 上的正交投影（$E(\Delta)^2 = E(\Delta) = E(\Delta)^*$）；
 > 2. $E(\emptyset) = 0$，$E(\mathbb{R}) = I$，且 $E(\Delta_1 \cap \Delta_2) = E(\Delta_1) E(\Delta_2)$；
@@ -338,7 +338,7 @@ $$
 >
 >   而且 $f \mapsto f(T) = \int_{\sigma(T)} f(\lambda)\,\mathrm{d} E(\lambda)$ 给出从有界 Borel 函数代数 $B(\sigma(T))$ 到 $\mathcal{B}(H)$ 的保单位 $*$-同态（**Borel 函数演算**），满足 $\|f(T)\| \le \|f\|_\infty$、$f(T)^* = \bar{f}(T)$，且对无界 Borel 函数仍有 $f(T)^* = \bar{f}(T)$ 与 $g(T)f(T) \subseteq (gf)(T)$。
 
-**经由 Cayley 变换的严格证明架构.** **第一步（Cayley 变换化无界自伴为有界酉算子）**：因 $T = T^*$，定理 12.9(1) 保证 $T \pm iI : \mathcal{D}(T) \to H$ 均为双射。定义 **Cayley 变换**
+**经由 Cayley 变换的严格证明架构.** **第一步**（Cayley 变换化无界自伴为有界酉算子）：因 $T = T^*$，定理 12.9(1) 保证 $T \pm iI : \mathcal{D}(T) \to H$ 均为双射。定义 **Cayley 变换**
   
 $$
 U \coloneqq (T - iI)(T + iI)^{-1} \in \mathcal{B}(H).

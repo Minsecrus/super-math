@@ -11,7 +11,7 @@
 
 ### 17.1.1 特征线相交与有限时间梯度爆破
 
-考察一维标量非线性双曲守恒律的 Cauchy 问题（$f \in C^2(\mathbb{R})$ 称为**通量函数（flux）**，$u_0 \in C^1_b(\mathbb{R})$）：
+考察一维标量非线性双曲守恒律的 Cauchy 问题（$f \in C^2(\mathbb{R})$ 称为**通量函数**（flux），$u_0 \in C^1_b(\mathbb{R})$）：
 
 $$
 \partial_t u + \partial_x \bigl(f(u)\bigr) = 0 \quad (x \in \mathbb{R},\; t > 0), \qquad u(x, 0) = u_0(x). \tag{17.1}
@@ -41,9 +41,9 @@ $$
 > T^* \coloneqq -\frac{1}{m} = -\frac{1}{\inf_{x_0 \in \mathbb{R}} \bigl(f''(u_0(x_0))\, u_0'(x_0)\bigr)} < \infty,
 > $$
 >
->     在 $[0, T^*)$ 上存在唯一 $C^1$ 解，且 $\lim_{t \to (T^*)^-} \|u_x(\cdot, t)\|_{L^\infty(\mathbb{R})} = +\infty$。特别地，对无粘 Burgers 方程（$f'' \equiv 1$），只要 $u_0$ 非单调不减，便在 $T^* = -1 / \inf u_0'$ 处形成**激波（shock）**。
+>     在 $[0, T^*)$ 上存在唯一 $C^1$ 解，且 $\lim_{t \to (T^*)^-} \|u_x(\cdot, t)\|_{L^\infty(\mathbb{R})} = +\infty$。特别地，对无粘 Burgers 方程（$f'' \equiv 1$），只要 $u_0$ 非单调不减，便在 $T^* = -1 / \inf u_0'$ 处形成**激波**（shock）。
 
-**证明.** 对特征映射 $X(t; x_0) = x_0 + f'(u_0(x_0)) t$ 关于 $x_0$ 求偏导得雅可比因子
+**证明.** 对特征映射 $X(t; x_0) = x_0 + f'(u_0(x_0)) t$ 关于 $x_0$ 求偏导得 Jacobian 因子
   
 $$
 J(t; x_0) \coloneqq \frac{\partial X}{\partial x_0}(t; x_0) = 1 + t\, f''\bigl(u_0(x_0)\bigr)\, u_0'(x_0) = 1 + t\, a(x_0).
@@ -102,7 +102,7 @@ $$
 > 考察无粘 Burgers 方程 $u_t + (\frac{1}{2}u^2)_x = 0$ 的**上升阶跃 Riemann 初值**：$u_0(x) = 0$（$x < 0$），$u_0(x) = 1$（$x > 0$）。左侧特征线斜率为 $0$，右侧特征线斜率为 $1$，中间扇形区 $0 < x < t$ 没有任何初值特征线抵达，导致至少存在两类不同的分布弱解：
 >
 > 1. **非物理膨胀激波**：$u_1(x, t) = 0$（$x < t/2$），$u_1(x, t) = 1$（$x > t/2$）。激波速度 $s = \frac{1}{2} = \frac{1/2 - 0}{1 - 0}$ 满足 Rankine–Hugoniot 条件 (17.4)，但特征线从间断线两侧*向外射出*，违背因果决定性。
-> 2. **物理中心稀疏波（rarefaction wave）**：连续分段光滑解
+> 2. **物理中心稀疏波**（rarefaction wave）：连续分段光滑解
 >
 > $$
 > u_2(x, t) =
@@ -127,7 +127,7 @@ $$
 > $$
 > f'(u_L) > s = \frac{f(u_R) - f(u_L)}{u_R - u_L} > f'(u_R) \quad (\text{等价于 } u_L > u_R).
 > $$
-> 2. **熵–熵流对（entropy–entropy flux pair）**：一对函数 $(\eta, q) \in C^2(\mathbb{R})^2$ 满足 $\eta$ 凸（$\eta'' \ge 0$）且 $q'(u) = \eta'(u) f'(u)$。对粘性正则方程 $u^\varepsilon_t + f(u^\varepsilon)_x = \varepsilon u^\varepsilon_{xx}$ 乘以 $\eta'(u^\varepsilon)$ 得
+> 2. **熵–熵流对**（entropy–entropy flux pair）：一对函数 $(\eta, q) \in C^2(\mathbb{R})^2$ 满足 $\eta$ 凸（$\eta'' \ge 0$）且 $q'(u) = \eta'(u) f'(u)$。对粘性正则方程 $u^\varepsilon_t + f(u^\varepsilon)_x = \varepsilon u^\varepsilon_{xx}$ 乘以 $\eta'(u^\varepsilon)$ 得
 >
 > $$
 > \partial_t \eta(u^\varepsilon) + \partial_x q(u^\varepsilon) = \varepsilon\,\partial_{xx}\eta(u^\varepsilon) - \varepsilon\,\eta''(u^\varepsilon)(u^\varepsilon_x)^2 \le \varepsilon\,\partial_{xx}\eta(u^\varepsilon).
@@ -212,12 +212,12 @@ $$
 > [!NOTE] 定义 17.7（Crandall–Lions 粘性解）
 > 设 $U = \mathbb{R}^n \times (0, T)$，$H \in C(\mathbb{R}^n \times \mathbb{R}^n)$。
 >
-> 1. 上半连续函数 $u \in \mathrm{USC}(U)$ 称为 (17.7) 的**粘性子解（viscosity subsolution）**，若对任意 $\varphi \in C^1(U)$ 及 $u - \varphi$ 的任意局部极大值点 $(x_0, t_0) \in U$，均有
+> 1. 上半连续函数 $u \in \mathrm{USC}(U)$ 称为 (17.7) 的**粘性子解**（viscosity subsolution），若对任意 $\varphi \in C^1(U)$ 及 $u - \varphi$ 的任意局部极大值点 $(x_0, t_0) \in U$，均有
 >
 > $$
 > \varphi_t(x_0, t_0) + H\bigl(x_0, D\varphi(x_0, t_0)\bigr) \le 0.
 > $$
-> 2. 下半连续函数 $u \in \mathrm{LSC}(U)$ 称为 (17.7) 的**粘性超解（viscosity supersolution）**，若对任意 $\varphi \in C^1(U)$ 及 $u - \varphi$ 的任意局部极小值点 $(x_0, t_0) \in U$，均有
+> 2. 下半连续函数 $u \in \mathrm{LSC}(U)$ 称为 (17.7) 的**粘性超解**（viscosity supersolution），若对任意 $\varphi \in C^1(U)$ 及 $u - \varphi$ 的任意局部极小值点 $(x_0, t_0) \in U$，均有
 >
 > $$
 > \varphi_t(x_0, t_0) + H\bigl(x_0, D\varphi(x_0, t_0)\bigr) \ge 0.
@@ -327,7 +327,7 @@ $$
 
 ### 17.3.1 NLS 与 KdV 方程的守恒律与孤子平衡
 
-**非线性 Schrödinger 方程（NLS）**与 **Korteweg–de Vries（KdV）方程**是两类典型的色散非线性波方程：
+**非线性 Schrödinger 方程**（NLS）与 **Korteweg–de Vries（KdV）方程**是两类典型的色散非线性波方程：
 
 $$
 \begin{align*}
@@ -336,14 +336,14 @@ i u_t + \Delta u &= \mu\, |u|^{p-1} u \qquad (x \in \mathbb{R}^n,\; \mu \in \{\p
 \end{align*}
 $$
 
-在 NLS 方程 (17.9) 中，$\mu = +1$ 称为**散焦（defocusing）**（排斥自作用），$\mu = -1$ 称为**聚焦（focusing）**（吸引自作用）。将 (17.9) 分别与 $\overline{u}$ 取虚部、与 $\overline{u}_t$ 取实部并对全空间分部积分，立即得到两大基本守恒律：
+在 NLS 方程 (17.9) 中，$\mu = +1$ 称为**散焦**（defocusing）（排斥自作用），$\mu = -1$ 称为**聚焦**（focusing）（吸引自作用）。将 (17.9) 分别与 $\overline{u}$ 取虚部、与 $\overline{u}_t$ 取实部并对全空间分部积分，立即得到两大基本守恒律：
 
 $$
 M[u] \coloneqq \int_{\mathbb{R}^n} |u|^2\,\mathrm{d} x, \qquad
   E[u] \coloneqq \frac{1}{2}\int_{\mathbb{R}^n} |\nabla u|^2\,\mathrm{d} x + \frac{\mu}{p+1}\int_{\mathbb{R}^n} |u|^{p+1}\,\mathrm{d} x.
 $$
 
-当线性色散展宽效应与聚焦非线性自吸引达成平衡时，可形成保持波形不变的**孤子（soliton）**：
+当线性色散展宽效应与聚焦非线性自吸引达成平衡时，可形成保持波形不变的**孤子**（soliton）：
 
 - 一维聚焦三次 NLS（$i u_t + u_{xx} + |u|^2 u = 0$）存在精确驻波孤子 $u(x, t) = \sqrt{2}\,\operatorname{sech}(x)\,e^{it}$（以及任意 Galilei 助推孤子 $\sqrt{2\omega}\operatorname{sech}(\sqrt{\omega}(x-ct)) e^{i(cx/2 + (\omega - c^2/4)t)}$），其质量 $M[u] = 4$、能量 $E[u] = -2/3$。
 - KdV 方程 (17.10) 同时守恒 $\int u\,\mathrm{d} x$、$\frac{1}{2}\int u^2\,\mathrm{d} x$ 及哈密顿量 $H[u] = \int_\mathbb{R} (\frac{1}{2} u_x^2 - u^3)\,\mathrm{d} x$（且为无穷维完全可积系统，拥有无穷多守恒律），具有行波孤子 $u(x, t) = \frac{c}{2}\operatorname{sech}^2\!\bigl(\frac{\sqrt{c}}{2}(x - ct)\bigr)$（$c > 0$）：波幅越高、传播越快。
@@ -370,7 +370,7 @@ $$
 色散衰减估计 (17.11) 将 $L^{p'}$ 映到 $L^p$，无法直接用于固定时刻的非线性迭代闭环。将时间积分纳入考量后，Strichartz 建立了混合时空范数下的平均平滑估计。
 
 > [!IMPORTANT] 定理 17.12（Strichartz 混合时空估计）
-> 称指标对 $(q, r)$ 为 **Schrödinger 可容许对（admissible pair）**，若满足标度条件与范围限制：
+> 称指标对 $(q, r)$ 为 **Schrödinger 可容许对**（admissible pair），若满足标度条件与范围限制：
 >
 > $$
 > \frac{2}{q} + \frac{n}{r} = \frac{n}{2}, \qquad 2 \le q, r \le \infty, \qquad (q, r, n) \neq (2, \infty, 2). \tag{17.12}
@@ -413,7 +413,7 @@ $$
 (\Phi u)(t) \coloneqq e^{it\Delta} u_0 - i\mu \int_0^t e^{i(t-s)\Delta} \bigl(|u|^{p-1} u\bigr)(s)\,\mathrm{d} s.
 $$
 
-在 **$L^2$-次临界（subcritical）** 区间 $1 < p < 1 + \frac{4}{n}$ 内，取 $r = p + 1$ 与 $q = \frac{4(p+1)}{n(p-1)} > 2$，使 $(q, r)$ 为可容许对。此时 $r' = \frac{p+1}{p} = \frac{r}{p}$，故 $\||u|^{p-1} u\|_{L^{r'}_x} = \|u\|_{L^r_x}^p$；在时间方向用 Hölder 不等式提取小时间步长因子 $T^\theta$（$\theta = 1 - \frac{n(p-1)}{4} > 0$）：
+在 **$L^2$-次临界**（subcritical）区间 $1 < p < 1 + \frac{4}{n}$ 内，取 $r = p + 1$ 与 $q = \frac{4(p+1)}{n(p-1)} > 2$，使 $(q, r)$ 为可容许对。此时 $r' = \frac{p+1}{p} = \frac{r}{p}$，故 $\||u|^{p-1} u\|_{L^{r'}_x} = \|u\|_{L^r_x}^p$；在时间方向用 Hölder 不等式提取小时间步长因子 $T^\theta$（$\theta = 1 - \frac{n(p-1)}{4} > 0$）：
 
 $$
 \||u|^{p-1} u\|_{L^{q'}_t([0,T]; L^{r'}_x)} \le T^{\theta} \|u\|_{L^q_t([0,T]; L^r_x)}^p.
@@ -460,7 +460,7 @@ $$
 >     \int \|\nabla u_\lambda\|_{L^2(\mathbb{R}^3)}^2\,\mathrm{d} t = \lambda^{-1}\int \|\nabla u\|_{L^2(\mathbb{R}^3)}^2\,\mathrm{d} t.
 > $$
 >
->   当 $\lambda \to +\infty$（对应局部微尺度放大）时，能量约束按 $\lambda^{-1} \to 0$ 失去控制——换言之，三维能量范数是**超临界（supercritical）**的。与之对比，标度不变的临界空间是 $L^\infty_t L^3_x$、$L^\infty_t \dot{H}^{1/2}_x$ 或 Serrin 混合类 $L^q_t L^r_x$（$\frac{2}{q} + \frac{3}{r} = 1,\, r > 3$），它比能量控制 $L^\infty_t L^2_x \cap L^2_t \dot{H}^1_x$ 高出**半阶空间导数**。在二维空间中，$\|u_\lambda\|_{L^2(\mathbb{R}^2)}^2 = \|u\|_{L^2(\mathbb{R}^2)}^2$ 恰好临界，因此二维 Leray–Hopf 弱解已知全局唯一且无穷光滑；而跨越三维这半阶导数的临界差距，至今仍是七大千禧年数学难题之一。
+>   当 $\lambda \to +\infty$（对应局部微尺度放大）时，能量约束按 $\lambda^{-1} \to 0$ 失去控制——换言之，三维能量范数是**超临界**（supercritical）的。与之对比，标度不变的临界空间是 $L^\infty_t L^3_x$、$L^\infty_t \dot{H}^{1/2}_x$ 或 Serrin 混合类 $L^q_t L^r_x$（$\frac{2}{q} + \frac{3}{r} = 1,\, r > 3$），它比能量控制 $L^\infty_t L^2_x \cap L^2_t \dot{H}^1_x$ 高出**半阶空间导数**。在二维空间中，$\|u_\lambda\|_{L^2(\mathbb{R}^2)}^2 = \|u\|_{L^2(\mathbb{R}^2)}^2$ 恰好临界，因此二维 Leray–Hopf 弱解已知全局唯一且无穷光滑；而跨越三维这半阶导数的临界差距，至今仍是七大千禧年数学难题之一。
 
 ## 17.4 数值镜像：守恒格式激波捕捉与分裂步长孤子 NLS
 
@@ -468,7 +468,7 @@ $$
 
 #### 数值与代码镜像：Python / NumPy：Burgers 守恒熵格式与 Split-Step Fourier 孤子仿真
 
-下方自包含脚本实现两项核心数值验证（高维自动微分与 GPU 加速版本可在 JAX 中直接替换数组后端）：(1) 对比 **Godunov 精确黎曼通量**与 **Lax–Friedrichs 通量**在无粘 Burgers 方程激波（$u_L=1, u_R=0$）与稀疏波（$u_L=0, u_R=1$）问题上相对精确 Kruzhkov 熵解的 $L^1$ 误差；(2) 用二阶 Strang **分裂步长 Fourier 法（Split-Step Fourier）**求解一维聚焦三次 NLS 精确孤子 $u(x, t) = \sqrt{2}\,\operatorname{sech}(x)\, e^{it}$，并监测离散质量 $M[u]$ 与哈密顿能量 $E[u]$ 的高精度守恒。
+下方自包含脚本实现两项核心数值验证（高维自动微分与 GPU 加速版本可在 JAX 中直接替换数组后端）：(1) 对比 **Godunov 精确 Riemann 通量**与 **Lax–Friedrichs 通量**在无粘 Burgers 方程激波（$u_L=1, u_R=0$）与稀疏波（$u_L=0, u_R=1$）问题上相对精确 Kruzhkov 熵解的 $L^1$ 误差；(2) 用二阶 Strang **分裂步长 Fourier 法**（Split-Step Fourier）求解一维聚焦三次 NLS 精确孤子 $u(x, t) = \sqrt{2}\,\operatorname{sech}(x)\, e^{it}$，并监测离散质量 $M[u]$ 与哈密顿能量 $E[u]$ 的高精度守恒。
 
 ```python
 import numpy as np
@@ -548,15 +548,15 @@ if __name__ == "__main__":
     demo_nls_soliton()
 ```
 
-  **现象解读**：在 $N = 400$ 网格与 $T = 0.5$ 下，两种单调守恒格式均自动收敛至物理稀疏波而非膨胀激波；Godunov 格式凭借精确黎曼求解器大幅削减了数值粘性，激波 $L^1$ 误差为 $2.49 \times 10^{-3}$（Lax–Friedrichs 为 $1.55 \times 10^{-2}$），稀疏波误差为 $9.06 \times 10^{-3}$（Lax–Friedrichs 为 $3.21 \times 10^{-2}$）。在聚焦三次 NLS 孤子演化中，Strang 分裂步长法对线性酉群与非线性相位旋转分别精确保模，400 步后 $L^2$ 质量误差为 $2.71 \times 10^{-13}$（机器精度量级），能量漂移为 $1.77 \times 10^{-9}$（精确值 $M = 4, E = -2/3$），相对解析孤子的全时域 $L^2$ 误差为 $7.53 \times 10^{-5}$。
+  **现象解读**：在 $N = 400$ 网格与 $T = 0.5$ 下，两种单调守恒格式均自动收敛至物理稀疏波而非膨胀激波；Godunov 格式凭借精确 Riemann 求解器大幅削减了数值粘性，激波 $L^1$ 误差为 $2.49 \times 10^{-3}$（Lax–Friedrichs 为 $1.55 \times 10^{-2}$），稀疏波误差为 $9.06 \times 10^{-3}$（Lax–Friedrichs 为 $3.21 \times 10^{-2}$）。在聚焦三次 NLS 孤子演化中，Strang 分裂步长法对线性酉群与非线性相位旋转分别精确保模，400 步后 $L^2$ 质量误差为 $2.71 \times 10^{-13}$（机器精度量级），能量漂移为 $1.77 \times 10^{-9}$（精确值 $M = 4, E = -2/3$），相对解析孤子的全时域 $L^2$ 误差为 $7.53 \times 10^{-5}$。
 
 ——
 
 > [!NOTE] 多维视角贯通：非线性 PDE 的三大广义解范式与跨卷流向
 > | 方程原型 | 奇性机制 | 广义解与唯一性内核 | 后续章节 / 跨卷直供 |
 | --- | --- | --- | --- |
-| 守恒律 $u_t + f(u)_x = 0$ | 特征交汇激波 | Kruzhkov 熵不等式与 $L^1$ 收缩 | 卷六 Ch. 8 FVM / TVD 格式 |
-| HJ 方程 $u_t + H(x, Du) = 0$ | 焦散折角 | Crandall–Lions 粘性比较原理 | 第 21 章 HJB 控制 · 卷六 Ch. 14 |
+| 守恒律 $u_t + f(u)_x = 0$ | 特征交汇激波 | Kruzhkov 熵不等式与 $L^1$ 收缩 | 卷六·第 8 章 FVM / TVD 格式 |
+| HJ 方程 $u_t + H(x, Du) = 0$ | 焦散折角 | Crandall–Lions 粘性比较原理 | 第 21 章 HJB 控制 · 卷六·第 14 章 |
 | 色散 NLS / KdV | 色散 vs 聚焦 | Strichartz $L^q_t L^r_x$ 与 Duhamel | 第 18 章微局部传播 · 卷六谱法 |
 | 3D Navier–Stokes | 涡旋拉伸 | Leray–Hopf 能量不等式（超临界） | 卷六流体计算 · 公开正则难题 |
 
@@ -565,7 +565,7 @@ if __name__ == "__main__":
 1. **17.1** **[基础]**
     考察无粘 Burgers 方程 $u_t + (\frac{1}{2}u^2)_x = 0$。利用定理 17.1 分别计算以下两个光滑初值的精确梯度爆破时间 $T^*$ 及首次形成激波的特征线出发位置 $x_0^*$：(a) $u_0(x) = (1 + x^2)^{-1}$；(b) $u_0(x) = -\arctan x$。
 2. **17.2** **[基础]**
-    写出无粘 Burgers 方程对任意常值黎曼初值 $u_0(x) = u_L\,\mathbf{1}_{x < 0} + u_R\,\mathbf{1}_{x > 0}$（$u_L, u_R \in \mathbb{R}$）的唯一 Kruzhkov 熵解（分 $u_L > u_R$ 与 $u_L \le u_R$ 两种情形）。选取二次凸熵 $\eta(u) = \frac{1}{2}u^2$ 与熵流 $q(u) = \frac{1}{3}u^3$，直接验证在 Lax 激波情形（$u_L > u_R$）下分布熵产生率满足严格的耗散不等式 $\partial_t \eta(u) + \partial_x q(u) = -\frac{1}{12}(u_L - u_R)^3 \delta(x - st) < 0$，而在稀疏波情形下恒为零。
+    写出无粘 Burgers 方程对任意常值 Riemann 初值 $u_0(x) = u_L\,\mathbf{1}_{x < 0} + u_R\,\mathbf{1}_{x > 0}$（$u_L, u_R \in \mathbb{R}$）的唯一 Kruzhkov 熵解（分 $u_L > u_R$ 与 $u_L \le u_R$ 两种情形）。选取二次凸熵 $\eta(u) = \frac{1}{2}u^2$ 与熵流 $q(u) = \frac{1}{3}u^3$，直接验证在 Lax 激波情形（$u_L > u_R$）下分布熵产生率满足严格的耗散不等式 $\partial_t \eta(u) + \partial_x q(u) = -\frac{1}{12}(u_L - u_R)^3 \delta(x - st) < 0$，而在稀疏波情形下恒为零。
 3. **17.3** **[进阶]**
     考虑一维程函方程 $|u'(x)| - 1 = 0$ 于区间 $(-1, 1)$ 上，配边值 $u(-1) = u(1) = 0$。严格依据 Crandall–Lions 粘性解定义（定义 17.7）证明：
     (a) 帐篷函数 $u_1(x) = 1 - |x|$ 是该边值问题的粘性解；
@@ -576,7 +576,7 @@ if __name__ == "__main__":
     (b) 显式计算一维初值 $g(x) = |x|$ 对应的粘性解 $u(x, t)$，并检验 $u_x(x, t)$ 恰是无粘 Burgers 方程对应初值 $\operatorname{sgn}(x)$ 的物理稀疏波。
 5. **17.5** **[挑战]**
     （**聚焦三次 NLS 的维里恒等式与 Glassey 有限时间爆破**）设 $n \ge 2$，$u \in C^1\bigl([0, T); \mathcal{S}(\mathbb{R}^n)\bigr)$ 是聚焦三次 NLS 方程 $i u_t + \Delta u + |u|^2 u = 0$ 的光滑速降解。定义空间二阶矩（方差）泛函 $V(t) \coloneqq \int_{\mathbb{R}^n} |x|^2 |u(x, t)|^2\,\mathrm{d} x$。
-    (a) 严格推导**维里（virial）恒等式**：
+    (a) 严格推导**维里恒等式**（virial identity）：
     
 $$
 V'(t) = 4\operatorname{Im}\int_{\mathbb{R}^n} (x \cdot \nabla u)\,\overline{u}\,\mathrm{d} x, \qquad

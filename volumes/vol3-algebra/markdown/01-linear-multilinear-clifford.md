@@ -256,9 +256,9 @@ $$
 **证明.** 存在性：若 $q$ 迷向，由命题 1.31 分出 $\mathcal{H}$，对补空间归纳。唯一性：若 $m\mathcal{H} \oplus q_a \cong m'\mathcal{H} \oplus q'_a$ 且 $m \le m'$，由定理 1.33 消去 $m\mathcal{H}$ 得 $q_a \cong (m' - m)\mathcal{H} \oplus q'_a$；$q_a$ 各向异性迫使 $m' = m$，从而 $q_a \cong q'_a$。 $\blacksquare$
 
 > [!NOTE] 定义 1.35（Witt 环）
-> 称非退化型 $q, q'$ **Witt 等价**（Witt equivalent），若存在 $a, b$ 使 $q \oplus a\mathcal{H} \cong q' \oplus b\mathcal{H}$。等价类的集合记为 $W(k)$，加法为 $\oplus$，乘法由张量积给出：$\langle a_i\rangle_i \otimes \langle b_j\rangle_j = \langle a_i b_j\rangle_{i,j}$（Gram 矩阵的 Kronecker 积，合同关系 $(P \otimes P')^{\mathsf T}(G \otimes G')(P \otimes P') = P^{\mathsf T}GP \otimes P'^{\mathsf T}G'P'$ 保证良定）。称 $W(k)$ 为 $k$ 的 **Witt 环**（Witt ring）。
+> 称非退化型 $q, q'$ **Witt 等价**（Witt equivalent），若存在 $a, b$ 使 $q \oplus a\mathcal{H} \cong q' \oplus b\mathcal{H}$。等价类的集合记为 $W(k)$，加法为 $\oplus$，乘法由张量积给出：$\langle a_i\rangle_i \otimes \langle b_j\rangle_j = \langle a_i b_j\rangle_{i,j}$（Gram 矩阵的 Kronecker 积，合同关系 $(P \otimes P')^{\mathsf T}(G \otimes G')(P \otimes P') = P^{\mathsf T}GP \otimes P'^{\mathsf T}G'P'$ 保证良定义）。称 $W(k)$ 为 $k$ 的 **Witt 环**（Witt ring）。
 
-运算良定来自 $\mathcal{H} \otimes \langle a_1, \dots, a_n\rangle = \bigoplus_i \langle a_i, -a_i\rangle \cong n\mathcal{H}$。$\oplus$ 与 $\otimes$ 的结合律、交换律与分配律在等距类层面已经成立；又 $[q] + [\langle -1\rangle \otimes q] = [\bigoplus_i \langle a_i, -a_i\rangle] = 0$，每个类都有加法逆元，故 $W(k)$ 是交换环。由定理 1.34，每个 Witt 类恰含一个各向异性型（至多差等距）；$\dim q \bmod 2$ 给出满环同态 $W(k) \to {\mathbb{Z}}/2$，其核 $I(k)$ 称为**基本理想**（fundamental ideal）。
+运算良定义来自 $\mathcal{H} \otimes \langle a_1, \dots, a_n\rangle = \bigoplus_i \langle a_i, -a_i\rangle \cong n\mathcal{H}$。$\oplus$ 与 $\otimes$ 的结合律、交换律与分配律在等距类层面已经成立；又 $[q] + [\langle -1\rangle \otimes q] = [\bigoplus_i \langle a_i, -a_i\rangle] = 0$，每个类都有加法逆元，故 $W(k)$ 是交换环。由定理 1.34，每个 Witt 类恰含一个各向异性型（至多差等距）；$\dim q \bmod 2$ 给出满环同态 $W(k) \to {\mathbb{Z}}/2$，其核 $I(k)$ 称为**基本理想**（fundamental ideal）。
 
 > [!IMPORTANT] 定理 1.36（若干 Witt 环）
 > (1) $W({\mathbb{C}}) \cong {\mathbb{Z}}/2$；(2) 惯性指数差 $p - s$ 诱导环同构 $W({\mathbb{R}}) \cong {\mathbb{Z}}$；(3) 设 $q$ 为奇数，则 $|W({\mathbb{F}}_q)| = 4$，且

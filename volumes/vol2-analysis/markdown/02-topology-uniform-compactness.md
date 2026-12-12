@@ -1,7 +1,7 @@
 # 第 2 章 点集拓扑、一致空间与紧致性理论
 
 > [!TIP] 为什么分析学家不能只停留在度量空间与序列？
-> 在 $\mathbb{R}^n$ 中，距离 $d(x,y) = \|x - y\|_2$ 足以刻画收敛与连续。然而进入无穷维函数空间后，会出现两个本质变化：第一，第 11 章将遇到的**弱拓扑**、**弱$^*$ 拓扑**以及 $[0,1]$ 上的**逐点收敛拓扑**均**不可度量化**——在这些空间中，仅靠自然数指标的序列无法完全刻画闭包与连续性，需要引入**网（nets）**与**滤子（filters）**。第二，“一致连续”与“Cauchy 完备性”并非纯拓扑性质（例如开区间 $(0,1)$ 与实直线 $\mathbb{R}$ 同胚，但前者不完备而后者完备），因此需要 André Weil 引入的**一致空间**。
+> 在 $\mathbb{R}^n$ 中，距离 $d(x,y) = \|x - y\|_2$ 足以刻画收敛与连续。然而进入无穷维函数空间后，会出现两个本质变化：第一，第 11 章将遇到的**弱拓扑**、**弱$^*$ 拓扑**以及 $[0,1]$ 上的**逐点收敛拓扑**均**不可度量化**——在这些空间中，仅靠自然数指标的序列无法完全刻画闭包与连续性，需要引入**网**（nets）与**滤子**（filters）。第二，“一致连续”与“Cauchy 完备性”并非纯拓扑性质（例如开区间 $(0,1)$ 与实直线 $\mathbb{R}$ 同胚，但前者不完备而后者完备），因此需要 André Weil 引入的**一致空间**。
 >
 >   在各类拓扑性质中，对分析学最为关键的是**紧致性**与**完备性**：Tychonoff 定理（乘积紧性）、Baire 纲定理（完备空间不可分解为可数个无处稠密集之并）、Arzelà–Ascoli 定理（函数族相对紧判准）与 Stone–Weierstrass 定理（函数代数稠密逼近）构成了现代分析的四个核心结构定理。
 
@@ -12,8 +12,8 @@
 ### 2.1.1 超越序列：网与滤子收敛
 
 > [!NOTE] 定义 2.1（有向集、网与滤子）
-> 1. 非空预序集 $(D, \preceq)$ 称为**有向集（directed set）**，若任意 $\alpha, \beta \in D$ 均有公共上界 $\gamma \in D$（$\alpha, \beta \preceq \gamma$）。映射 $x_\bullet : D \to X$ 称为 $X$ 中的**网（net）**。称网 $(x_\alpha)_{\alpha \in D}$ **收敛**于 $x \in X$（记 $x_\alpha \to x$），若对 $x$ 的任意邻域 $U$，存在 $\alpha_0 \in D$ 使 $\alpha \succeq \alpha_0 \Rightarrow x_\alpha \in U$。
-> 2. $X$ 上的非空子集族 $\mathcal{F} \subseteq \mathcal{P}(X)$ 称为**滤子（filter）**，若：(i) $\emptyset \notin \mathcal{F}$；(ii) $A, B \in \mathcal{F} \Rightarrow A \cap B \in \mathcal{F}$；(iii) $A \in \mathcal{F},\, A \subseteq B \Rightarrow B \in \mathcal{F}$。包含关系下的极大滤子称为**超滤子（ultrafilter）**。称滤子 $\mathcal{F}$ 收敛于 $x$（记 $\mathcal{F} \to x$），若 $\mathcal{N}(x) \subseteq \mathcal{F}$。
+> 1. 非空预序集 $(D, \preceq)$ 称为**有向集**（directed set），若任意 $\alpha, \beta \in D$ 均有公共上界 $\gamma \in D$（$\alpha, \beta \preceq \gamma$）。映射 $x_\bullet : D \to X$ 称为 $X$ 中的**网**（net）。称网 $(x_\alpha)_{\alpha \in D}$ **收敛**于 $x \in X$（记 $x_\alpha \to x$），若对 $x$ 的任意邻域 $U$，存在 $\alpha_0 \in D$ 使 $\alpha \succeq \alpha_0 \Rightarrow x_\alpha \in U$。
+> 2. $X$ 上的非空子集族 $\mathcal{F} \subseteq \mathcal{P}(X)$ 称为**滤子**（filter），若：(i) $\emptyset \notin \mathcal{F}$；(ii) $A, B \in \mathcal{F} \Rightarrow A \cap B \in \mathcal{F}$；(iii) $A \in \mathcal{F},\, A \subseteq B \Rightarrow B \in \mathcal{F}$。包含关系下的极大滤子称为**超滤子**（ultrafilter）。称滤子 $\mathcal{F}$ 收敛于 $x$（记 $\mathcal{F} \to x$），若 $\mathcal{N}(x) \subseteq \mathcal{F}$。
 
 滤子与网互为对偶翻译：每个网 $(x_\alpha)$ 诱导尾滤子 $\mathcal{F} = \{A \subseteq X \mid \exists \alpha_0,\, \forall \alpha \succeq \alpha_0,\, x_\alpha \in A\}$，而每个滤子 $\mathcal{F}$ 在按反向包含排序的有向集 $D_{\mathcal{F}} = \{(x, F) \mid x \in F \in \mathcal{F}\}$ 上诱导典范网。
 
@@ -45,7 +45,7 @@ $$
 度量空间让我们能说“$x$ 与 $y$ 的距离小于 $\varepsilon$”且这个 $\varepsilon$ 在全空间通用；纯拓扑空间剥离了不同点邻域大小的横向比较。André Weil 的**一致空间**保留了“全空间统一邻近尺度”而无需假定可数度量基。
 
 > [!NOTE] 定义 2.4（一致空间（Uniform Space））
-> 集合 $X$ 上的一个**一致结构（uniformity）**是 $X \times X$ 上的滤子 $\mathcal{U}$（其元素称为**近邻 / entourages**），满足：
+> 集合 $X$ 上的一个**一致结构**（uniformity）是 $X \times X$ 上的滤子 $\mathcal{U}$（其元素称为**近邻 / entourages**），满足：
 >
 > 1. **自反性**：每个 $U \in \mathcal{U}$ 包含对角线 $\Delta_X = \{(x, x) \mid x \in X\}$；
 > 2. **对称性**：$U \in \mathcal{U} \implies U^{-1} \coloneqq \{(y, x) \mid (x, y) \in U\} \in \mathcal{U}$；
@@ -74,7 +74,7 @@ $$
 > 对任意拓扑空间 $X$，以下四条等价：
 >
 > 1. **有限子覆盖**：$X$ 的任意开覆盖皆有有限子覆盖；
-> 2. **有限交性质（FIP）**：若闭集族 $\{K_i\}_{i \in I}$ 满足任意有限子族之交非空，则总交 $\bigcap_{i\in I} K_i \neq \emptyset$；
+> 2. **有限交性质**（FIP）：若闭集族 $\{K_i\}_{i \in I}$ 满足任意有限子族之交非空，则总交 $\bigcap_{i\in I} K_i \neq \emptyset$；
 > 3. **超滤子收敛**：$X$ 上*每一个*超滤子都至少收敛于 $X$ 中某一点；
 > 4. **子网收敛**：$X$ 中每个网都存在收敛子网。
 
@@ -114,7 +114,7 @@ flowchart LR
 
 ### 2.3.1 Baire 纲定理与“典型连续函数处处不可微”
 
-称拓扑空间 $X$ 中的子集 $E$ 为**无处稠密（nowhere dense）**，若其闭包无内点（$\operatorname{int}(\overline{E}) = \emptyset$）；可数个无处稠密集之并称为**第一纲集（meager / 贫集）**，其补集（必包含可数个稠密开集之交）称为**残差集（residual / 泛型集）**。
+称拓扑空间 $X$ 中的子集 $E$ 为**无处稠密**（nowhere dense），若其闭包无内点（$\operatorname{int}(\overline{E}) = \emptyset$）；可数个无处稠密集之并称为**第一纲集**（meager / 贫集），其补集（必包含可数个稠密开集之交）称为**残差集**（residual / 泛型集）。
 
 > [!IMPORTANT] 定理 2.9（Baire 纲定理）
 > 设 $(X, d)$ 为完备度量空间（或局部紧 Hausdorff 空间）。若 $\{U_n\}_{n=1}^\infty$ 是一列稠密开集，则其交集 $\bigcap_{n=1}^\infty U_n$ 仍在 $X$ 中稠密。等价地，完备度量空间中的非空开集不可能是第一纲集。
@@ -136,7 +136,7 @@ $$
 在有限维 $\mathbb{R}^d$ 中，“闭且有界 $\Leftrightarrow$ 紧致”（Heine–Borel）。但在无穷维空间 $C([0,1])$ 中，单位闭球虽闭且有界却非紧致（例如高频振荡族 $\sin(nx)$ 无收敛子列）。要在函数空间中恢复相对紧性，必须排除高频无限振荡，这正是**等度连续性**的作用。
 
 > [!NOTE] 定义 2.11（等度连续性与相对紧）
-> 设 $(K, d)$ 为紧致度量空间，在 $C(K, \mathbb{R})$ 上赋予一致范数 $\|f\|_\infty = \sup_{x\in K}|f(x)|$，设 $\mathcal{F} \subseteq C(K, \mathbb{R})$。称 $\mathcal{F}$ 在 $K$ 上**等度连续（equicontinuous）**，若对任意 $x \in K$ 与 $\varepsilon > 0$，存在*仅依赖 $x, \varepsilon$ 而与 $f \in \mathcal{F}$ 无关*的 $\delta > 0$，使得对一切 $f \in \mathcal{F}$ 与 $y \in K$，只要 $d(x, y) < \delta$ 就有 $|f(x) - f(y)| < \varepsilon$。称 $\mathcal{F}$ 在 $C(K, \mathbb{R})$ 中**相对紧（预紧）**，若其闭包 $\overline{\mathcal{F}}$ 紧致（等价于 $\mathcal{F}$ 中每个序列均有在 $C(K, \mathbb{R})$ 中一致收敛的子列）。
+> 设 $(K, d)$ 为紧致度量空间，在 $C(K, \mathbb{R})$ 上赋予一致范数 $\|f\|_\infty = \sup_{x\in K}|f(x)|$，设 $\mathcal{F} \subseteq C(K, \mathbb{R})$。称 $\mathcal{F}$ 在 $K$ 上**等度连续**（equicontinuous），若对任意 $x \in K$ 与 $\varepsilon > 0$，存在*仅依赖 $x, \varepsilon$ 而与 $f \in \mathcal{F}$ 无关*的 $\delta > 0$，使得对一切 $f \in \mathcal{F}$ 与 $y \in K$，只要 $d(x, y) < \delta$ 就有 $|f(x) - f(y)| < \varepsilon$。称 $\mathcal{F}$ 在 $C(K, \mathbb{R})$ 中**相对紧（预紧）**，若其闭包 $\overline{\mathcal{F}}$ 紧致（等价于 $\mathcal{F}$ 中每个序列均有在 $C(K, \mathbb{R})$ 中一致收敛的子列）。
 
 > [!IMPORTANT] 定理 2.12（Arzelà–Ascoli 定理）
 > 设 $(K, d)$ 为紧致度量空间。函数族 $\mathcal{F} \subseteq C(K, \mathbb{R})$ 关于一致范数 $\|f\|_\infty$ 相对紧，当且仅当：
@@ -271,7 +271,7 @@ if __name__ == "__main__":
 ——
 
 > [!NOTE] 多维视角贯通：紧致性与完备性
-> - **范畴与代数视角（卷一 Ch. 6–8）**：Stone–Čech 紧化 $\beta \dashv U$ 是左伴随反射子，而 $\mathbf{cHaus} \simeq \mathbf{Set}^\beta$ 揭示了紧 Hausdorff 空间正是“为每个超滤子赋予唯一极限”的无穷元代数，Tychonoff 定理实质上就是代数范畴中遗忘函子创造乘积（RAPL）的直接体现。
+> - **范畴与代数视角（卷一·第 6–8 章）**：Stone–Čech 紧化 $\beta \dashv U$ 是左伴随反射子，而 $\mathbf{cHaus} \simeq \mathbf{Set}^\beta$ 揭示了紧 Hausdorff 空间正是“为每个超滤子赋予唯一极限”的无穷元代数，Tychonoff 定理实质上就是代数范畴中遗忘函子创造乘积（RAPL）的直接体现。
 > - **拓扑与反例视角**：非可数乘积 $\{0,1\}^{[0,1]}$ 迫使我们从序列推广至网与滤子；复多项式无法逼近 $\bar{z}$ 准确指明了自共轭闭性在复分析与 $C^*$-代数中的核心地位。
 > - **分析工具视角**：Baire 纲定理把“稠密”强化为“残差集”，Arzelà–Ascoli 给出函数空间紧性的可检验判准（直接通向第 3 章 Schauder 不动点与第 15 章 Rellich–Kondrachov 紧嵌入），Stone–Weierstrass 则提供了从简单代数生成全连续函数空间的一般性稠密逼近工具。
 

@@ -288,7 +288,7 @@ if __name__ == "__main__":
 \section*{第 6 章}
 
 \begin{solution}[6.1]
-  \textbf{第一步（Lyapunov 对数凸性）}。若 $p_1 = \infty$，则 $\frac{1}{p} = \frac{1-\theta}{p_0}$，即 $p_0 = (1-\theta)p$ 且 $p - p_0 = \theta p$，故
+  \textbf{第一步}（Lyapunov 对数凸性）。若 $p_1 = \infty$，则 $\frac{1}{p} = \frac{1-\theta}{p_0}$，即 $p_0 = (1-\theta)p$ 且 $p - p_0 = \theta p$，故
   \[
     \int_X |f|^p\,\dd\mu = \int_X |f|^{p_0} |f|^{p - p_0}\,\dd\mu \le \|f\|_\infty^{\theta p} \|f\|_{p_0}^{(1-\theta)p},
   \]
@@ -334,7 +334,7 @@ if __name__ == "__main__":
   \]
   开 $p$ 次方立得 $\|Tf\|_p \le A^{1 - 1/p} B^{1/p} \|f\|_p$。
 
-  \textbf{证法二（Riesz--Thorin 插值法）}。由上述两端估计已知 $\|T\|_{L^\infty \to L^\infty} \le A$（$p_0 = q_0 = \infty, M_0 = A$）与 $\|T\|_{L^1 \to L^1} \le B$（$p_1 = q_1 = 1, M_1 = B$）。对任意 $p \in (1, \infty)$，取 $\theta = 1/p \in (0, 1)$，满足 $\frac{1}{p_\theta} = \frac{1-\theta}{\infty} + \frac{\theta}{1} = \frac{1}{p}$ 且 $q_\theta = p$。直接套用 Riesz--Thorin 复插值定理~\ref{thm:ch6-riesz-thorin} 即得 $\|T\|_{L^p \to L^p} \le A^{1 - 1/p} B^{1/p}$。
+  \textbf{证法二}（Riesz--Thorin 插值法）。由上述两端估计已知 $\|T\|_{L^\infty \to L^\infty} \le A$（$p_0 = q_0 = \infty, M_0 = A$）与 $\|T\|_{L^1 \to L^1} \le B$（$p_1 = q_1 = 1, M_1 = B$）。对任意 $p \in (1, \infty)$，取 $\theta = 1/p \in (0, 1)$，满足 $\frac{1}{p_\theta} = \frac{1-\theta}{\infty} + \frac{\theta}{1} = \frac{1}{p}$ 且 $q_\theta = p$。直接套用 Riesz--Thorin 复插值定理~\ref{thm:ch6-riesz-thorin} 即得 $\|T\|_{L^p \to L^p} \le A^{1 - 1/p} B^{1/p}$。
 \end{solution}
 
 \begin{solution}[6.4]

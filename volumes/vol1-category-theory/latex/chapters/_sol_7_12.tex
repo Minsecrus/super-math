@@ -162,7 +162,7 @@ a([x_1, \dots, x_n])
   \[
   \eta_C \circ a = Ta \circ \eta_{TC} = Ta \circ T\eta_C = T(a \circ \eta_C) = T(\id_C) = \id_{TC}.
   \]
-  因此 $\eta_C$ 是同构，且代数结构映射必然唯一等于 $a = \eta_C^{-1}$！
+  因此 $\eta_C$ 是同构，且代数结构映射必然唯一等于 $a = \eta_C^{-1}$。
   \item \textbf{（$\Leftarrow$）}反之，若 $\eta_C \colon C \to TC$ 是同构，令 $a \coloneqq \eta_C^{-1} \colon TC \to C$。显然 $a \circ \eta_C = \id_C$。为验证结合律 $a \circ \mu_C = a \circ Ta$，将两边右乘同构 $\eta_{TC} = T\eta_C$：
   \[
   (a \circ \mu_C) \circ \eta_{TC} = a \circ \id_{TC} = a, \qquad
@@ -286,7 +286,7 @@ h \circ f = h \circ g, \qquad h \circ s = \id_Z, \qquad g \circ t = \id_Y, \qqua
   \[
   (h \circ m_N) \circ (f \times f) = h \circ f \circ m_M = h \circ g \circ m_M = (h \circ m_N) \circ (g \times g).
   \]
-  因 $(-)^{\times 2}$ 保持分裂余等化子，顶行 $h \times h$ 是 $(f \times f, g \times g)$ 在 $\Set$ 中的余等化子！故存在\textbf{唯一}映射 $m_Q \colon Q \times Q \to Q$ 使 $m_Q \circ (h \times h) = h \circ m_N$（即 $h$ 保持乘法）。
+  因 $(-)^{\times 2}$ 保持分裂余等化子，顶行 $h \times h$ 是 $(f \times f, g \times g)$ 在 $\Set$ 中的余等化子。故存在\textbf{唯一}映射 $m_Q \colon Q \times Q \to Q$ 使 $m_Q \circ (h \times h) = h \circ m_N$（即 $h$ 保持乘法）。
 
   检验 $(Q, m_Q, e_Q)$ 满足幺半群公理：
   \begin{itemize}[leftmargin=1.5em]
@@ -316,7 +316,7 @@ h \circ f = h \circ g, \qquad h \circ s = \id_Z, \qquad g \circ t = \id_Y, \qqua
 \end{solution}
 
 \begin{solution}[7.6]
-以下给出纯标准 Haskell 完整实现（无须任何语言扩展），涵盖（a）基于 \texttt{Store (Int, Int) Bool} 余单子的康威生命游戏一步演化，以及（b）基于 \texttt{StreamF} 与展开态射 \texttt{ana} 的平方无限流与埃拉托色尼素数无限流。
+以下给出纯标准 Haskell 完整实现（无须任何语言扩展），涵盖 (a) 基于 \texttt{Store (Int, Int) Bool} 余单子的康威生命游戏一步演化，以及 (b) 基于 \texttt{StreamF} 与展开态射 \texttt{ana} 的平方无限流与埃拉托色尼素数无限流。
 
 \begin{haskellcode}
 -- =====================================================================
@@ -473,7 +473,7 @@ takeStream k (Fix (StreamF e rest))
 \]
 （等价地，对每个无理点 $x$ 与任意 $\varepsilon > 0$，存在有理数 $q_1 < x < q_2$ 使得 $f(q_2) - f(q_1) < \varepsilon$）。
 
-\textbf{重要注记}：此充要条件\emph{不要求} $f$ 在有理点处连续！例如 $f(q) = 0\ (q < 0),\; f(q) = 1\ (q \ge 0)$ 在有理点 $0$ 间断，但处处满足 $\Lan_K f = \Ran_K f$；相反，在无理点 $\sqrt{2}$ 处跳跃的函数 $g(q) = 0\ (q < \sqrt{2}),\; g(q) = 1\ (q > \sqrt{2})$ 给出 $\Lan_K g(\sqrt{2}) = 0 < 1 = \Ran_K g(\sqrt{2})$，二者不等。
+\textbf{重要注记}：此充要条件\emph{不要求} $f$ 在有理点处连续。例如 $f(q) = 0\ (q < 0),\; f(q) = 1\ (q \ge 0)$ 在有理点 $0$ 间断，但处处满足 $\Lan_K f = \Ran_K f$；相反，在无理点 $\sqrt{2}$ 处跳跃的函数 $g(q) = 0\ (q < \sqrt{2}),\; g(q) = 1\ (q > \sqrt{2})$ 给出 $\Lan_K g(\sqrt{2}) = 0 < 1 = \Ran_K g(\sqrt{2})$，二者不等。
 \end{solution}
 
 \begin{solution}[8.3]
@@ -497,7 +497,7 @@ A \xrightarrow{\;\id_A\;} A \xrightarrow{\;f\;} B,
 \end{center}
 \begin{itemize}[leftmargin=1.8em]
   \item \emph{唯一性}：条件 $(\alpha d^1) \circ \eta = \gamma$ 迫使 $\alpha_0 = \gamma_0,\; \alpha_2 = \gamma_2$；左方框交换迫使 $\alpha_1 = \alpha_1 \circ \id_A = u \circ \alpha_0 = u \circ \gamma_0$。
-  \item \emph{存在性}：取 $\alpha = (\gamma_0,\; u \circ \gamma_0,\; \gamma_2)$，左方框平凡交换，右方框由 $v \circ \alpha_1 = v \circ u \circ \gamma_0 = \gamma_2 \circ f = \alpha_2 \circ f$ 自动交换！
+  \item \emph{存在性}：取 $\alpha = (\gamma_0,\; u \circ \gamma_0,\; \gamma_2)$，左方框平凡交换，右方框由 $v \circ \alpha_1 = v \circ u \circ \gamma_0 = \gamma_2 \circ f = \alpha_2 \circ f$ 自动交换。
 \end{itemize}
 故 $(L, \eta)$ 确为 $F$ 沿 $d^1$ 的左 Kan 扩张（亦与逗号范畴 $(d^1 \downarrow 0) \iso \mathbf{1},\; (d^1 \downarrow 1) \iso \mathbf{1},\; (d^1 \downarrow 2)$ 含终对象 $\id_2$ 的逐点计算吻合）。
 
@@ -506,14 +506,14 @@ A \xrightarrow{\;\id_A\;} A \xrightarrow{\;f\;} B,
 \[
 A \xrightarrow{\;f\;} B \xrightarrow{\;\id_B\;} B,
 \]
-取余单位 $\varepsilon \coloneqq (\id_A, \id_B) \colon R \circ d^1 \xrightarrow{=} F$（因 $\id_B \circ f = f$）。任取 $G = (X \xrightarrow{u} Y \xrightarrow{v} Z)$ 及自然变换 $\delta = (\delta_0, \delta_2) \colon G \circ d^1 \Rightarrow F$（满足 $f \circ \delta_0 = \delta_2 \circ v \circ u$）。要使 $\beta = (\beta_0, \beta_1, \beta_2) \colon G \Rightarrow R$ 满足 $\varepsilon \circ (\beta d^1) = \delta$，条件迫使 $\beta_0 = \delta_0,\; \beta_2 = \delta_2$，且右方框迫使 $\beta_1 = \id_B \circ \beta_1 = \beta_2 \circ v = \delta_2 \circ v$；代入左方框得 $\beta_1 \circ u = \delta_2 \circ v \circ u = f \circ \delta_0 = f \circ \beta_0$，自动交换！故 $(R, \varepsilon) = \Ran_{d^1} F$。
+取余单位 $\varepsilon \coloneqq (\id_A, \id_B) \colon R \circ d^1 \xrightarrow{=} F$（因 $\id_B \circ f = f$）。任取 $G = (X \xrightarrow{u} Y \xrightarrow{v} Z)$ 及自然变换 $\delta = (\delta_0, \delta_2) \colon G \circ d^1 \Rightarrow F$（满足 $f \circ \delta_0 = \delta_2 \circ v \circ u$）。要使 $\beta = (\beta_0, \beta_1, \beta_2) \colon G \Rightarrow R$ 满足 $\varepsilon \circ (\beta d^1) = \delta$，条件迫使 $\beta_0 = \delta_0,\; \beta_2 = \delta_2$，且右方框迫使 $\beta_1 = \id_B \circ \beta_1 = \beta_2 \circ v = \delta_2 \circ v$；代入左方框得 $\beta_1 \circ u = \delta_2 \circ v \circ u = f \circ \delta_0 = f \circ \beta_0$，自动交换。故 $(R, \varepsilon) = \Ran_{d^1} F$。
 
 \textbf{3. 均为严格扩张但一般不同构的原因：}
-由于 $d^1$ 全忠实且 $L \circ d^1 = F = R \circ d^1$，二者都是严格扩张（与推论~\ref{cor:ch8-ff-extension} 一致）。但若存在自然同构 $\phi = (\phi_0, \phi_1, \phi_2) \colon L \xrightarrow{\iso} R$，则左方框给出 $\phi_1 = \phi_1 \circ \id_A = f \circ \phi_0$，其中 $\phi_0 \colon A \to A$ 与 $\phi_1 \colon A \to B$ 皆为同构，从而 $f = \phi_1 \circ \phi_0^{-1}$ \textbf{必然是同构}！因此，只要 $f \colon A \to B$ 不是同构（例如 $\Set$ 中任意非双射映射），$\Lan_{d^1} F$ 与 $\Ran_{d^1} F$ 便绝不同构。
+由于 $d^1$ 全忠实且 $L \circ d^1 = F = R \circ d^1$，二者都是严格扩张（与推论~\ref{cor:ch8-ff-extension} 一致）。但若存在自然同构 $\phi = (\phi_0, \phi_1, \phi_2) \colon L \xrightarrow{\iso} R$，则左方框给出 $\phi_1 = \phi_1 \circ \id_A = f \circ \phi_0$，其中 $\phi_0 \colon A \to A$ 与 $\phi_1 \colon A \to B$ 皆为同构，从而 $f = \phi_1 \circ \phi_0^{-1}$ \textbf{必然是同构}。因此，只要 $f \colon A \to B$ 不是同构（例如 $\Set$ 中任意非双射映射），$\Lan_{d^1} F$ 与 $\Ran_{d^1} F$ 便不同构。
 \end{solution}
 
 \begin{solution}[8.4]
-\textbf{（a）右 Kan 扩张端公式的完整证明。}
+\textbf{(a) 右 Kan 扩张端公式的完整证明。}
 
 对每个 $d \in \cat{D}$，定义 $R(d) \coloneqq \int_{c \in \cat{C}} \bigl[\cat{D}(d, Kc),\, Fc\bigr]$（其关于 $d$ 的协变函子性来自 $\cat{D}(-, Kc)$ 的逆变性与余张量 $[S, E]$ 在第一变元上的逆变性，负负得正）。任取函子 $G \colon \cat{D} \to \cat{E}$，利用端/余端微积分逐步推导自然同构链：
 \begin{align*}
@@ -528,7 +528,7 @@ A \xrightarrow{\;f\;} B \xrightarrow{\;\id_B\;} B,
 其中倒数第二步将逆变函子 $d \mapsto \cat{E}(Gd, Fc)$ 代入式~\eqref{eq:ch8-ninja-contra}（取 $x = Kc$）。上述每一步均对 $G \in \Fun(\cat{D}, \cat{E})$ 自然，从而按定义~\ref{def:ch8-kan} 与米田引理确立 $R \iso \Ran_K F$（余单位 $\varepsilon_c \colon R(Kc) \to Fc$ 由取 $G = R$ 时追踪 $\id_R$ 得到：先投影至 $[\cat{D}(Kc, Kc), Fc]$ 再在 $\id_{Kc}$ 处求值）。
 
 \medskip
-\noindent\textbf{（b）双自然变换逐分量复合失败的具体反例。}
+\noindent\textbf{(b) 双自然变换逐分量复合失败的具体反例。}
 
 取底范畴 $\cat{C} = \mathbf{2} = (0 \xrightarrow{f} 1)$（仅有两个对象 $0, 1$ 与一条非恒等态射 $f \colon 0 \to 1$），靶范畴 $\cat{D} = \Set$。定义三个双函子 $P, Q, R \colon \mathbf{2}\op \times \mathbf{2} \to \Set$：
 \begin{itemize}[leftmargin=1.8em]
@@ -550,8 +550,8 @@ A \xrightarrow{\;f\;} B \xrightarrow{\;\id_B\;} B,
   \text{上路：}\;& Q(\id_0, f)\bigl(\alpha_0(P(f, \id_0)(*))\bigr) = f \circ \id_0 = f, \\
   \text{下路：}\;& Q(f, \id_1)\bigl(\alpha_1(P(\id_1, f)(*))\bigr) = \id_1 \circ f = f,
   \end{align*}
-  两路相等，六边形交换！
-  \item \textbf{$\beta$ 是双自然变换}：在 $f \colon 0 \to 1$ 处，六边形的起点是 $Q(1, 0) = \Hom_{\mathbf{2}}(1, 0) = \emptyset$。从空集出发的任意两条映射必然相等，六边形空真交换！
+  两路相等，六边形交换。
+  \item \textbf{$\beta$ 是双自然变换}：在 $f \colon 0 \to 1$ 处，六边形的起点是 $Q(1, 0) = \Hom_{\mathbf{2}}(1, 0) = \emptyset$。从空集出发的任意两条映射必然相等，六边形空真交换。
   \item \textbf{逐分量复合 $\gamma \coloneqq \beta \circ \alpha$ 不是双自然变换}：易得 $\gamma_0(*) = \beta_0(\id_0) = 0$ 而 $\gamma_1(*) = \beta_1(\id_1) = 1$。考察在 $f \colon 0 \to 1$ 处六边形对 $* \in P(1, 0)$ 的作用：
   \begin{align*}
   \text{上路：}\;& R(\id_0, f)\bigl(\gamma_0(P(f, \id_0)(*))\bigr) = \gamma_0(*) = 0, \\
@@ -639,7 +639,7 @@ A \xrightarrow{\;f\;} B \xrightarrow{\;\id_B\;} B,
   \[
   (G\varepsilon') \circ (\mu' G) = (G\varepsilon') \circ (G\varepsilon' FG) = (G\varepsilon') \circ (GFG\varepsilon') = \varepsilon \circ (T^G \varepsilon),
   \]
-  故按唯一性，余稠密单子的乘法 $\mu = \mu' = G\varepsilon' F$！
+  故按唯一性，余稠密单子的乘法 $\mu = \mu' = G\varepsilon' F$。
 \end{itemize}
 因此 $(T^G, \eta, \mu)$ 与伴随诱导单子 $(GF, \eta', G\varepsilon' F)$ 作为单子同构。
 \end{solution}
@@ -774,7 +774,7 @@ function runCodensityBench(n = 2000): void {
   \[
   (\Ran_M M)(A) \iso \int_{R} \bigl[\cat{C}(A, MR),\, MR\bigr] \;\longleftrightarrow\; \forall r.\; (a \to m\,r) \to m\,r.
   \]
-  这恰是将普通值 $m\,a$ 经由\textbf{续延传递（CPS）}嵌入米田表示中。观察 \texttt{bindCF} 的实现：\texttt{(m >>= f) k = m (\textbackslash a -> f a k)}。无论外层代码如何按左结合嵌套 \texttt{((m1 >>= f1) >>= f2) >>= ...}，展开后传入最终续延 $k = \texttt{Pure}$ 时，求值次序都被自动\textbf{右结合化}为 \texttt{m1 (\textbackslash a1 -> f1 a1 (\textbackslash a2 -> f2 a2 ...))}！每个 \texttt{Emit} 构造子只在最终 \texttt{lowerCF} 处被构造恰好一次，彻底消除重复遍历，从而将时间复杂度从 $O(n^2)$ 严格降至 $O(n)$。
+  这恰是将普通值 $m\,a$ 经由\textbf{续延传递}（CPS）嵌入米田表示中。观察 \texttt{bindCF} 的实现：\texttt{(m >>= f) k = m (\textbackslash a -> f a k)}。无论外层代码如何按左结合嵌套 \texttt{((m1 >>= f1) >>= f2) >>= ...}，展开后传入最终续延 $k = \texttt{Pure}$ 时，求值次序都被自动\textbf{右结合化}为 \texttt{m1 (\textbackslash a1 -> f1 a1 (\textbackslash a2 -> f2 a2 ...))}。每个 \texttt{Emit} 构造子只在最终 \texttt{lowerCF} 处被构造恰好一次，消除了重复遍历，从而将时间复杂度从 $O(n^2)$ 降至 $O(n)$。
 \end{itemize}
 \end{solution}
 
@@ -834,7 +834,7 @@ function runCodensityBench(n = 2000): void {
   &= F(f, \id_{C'}) \circ F(\id_B, u) = F(f, u) \\
   &= F(\id_{B'}, u) \circ F(f, \id_C) = F(B', u) \circ \lambda F(f)_C.
   \end{align*}
-  因此 $\lambda F(f)$ 确为自然变换！
+  因此 $\lambda F(f)$ 确为自然变换。
   \item 验证 $\lambda F$ 是函子：对任意 $C \in \cat{C}$，$\lambda F(\id_B)_C = F(\id_B, \id_C) = \id_{F(B,C)} = (\id_{\lambda F(B)})_C$；对可复合态射 $B \xrightarrow{f} B' \xrightarrow{g} B''$，
   \[
   \bigl(\lambda F(g) \circ \lambda F(f)\bigr)_C = F(g, \id_C) \circ F(f, \id_C) = F(g \circ f, \id_C) = \lambda F(g \circ f)_C.
@@ -860,7 +860,7 @@ function runCodensityBench(n = 2000): void {
 \end{solution}
 
 \begin{solution}[9.3]
-\textbf{（a）验证 $\ev_{A,B} = [(\pi_1 u)\,(\pi_2 u)]$ 是良定义的求值态射。}
+\textbf{(a) 验证 $\ev_{A,B} = [(\pi_1 u)\,(\pi_2 u)]$ 是良定义的求值态射。}
 
 取变量 $u \colon [A \to B] \times A$。依据定义~\ref{def:ch9-stlc}(2) 的项形成规则：由投影规则得 $\pi_1 u \colon [A \to B]$ 与 $\pi_2 u \colon A$；再由函数应用规则得项 $(\pi_1 u)\,(\pi_2 u) \colon B$，且其自由变量集仅为 $\{u\}$。故等价类 $\ev_{A,B} \coloneqq [(\pi_1 u)\,(\pi_2 u)]$ 是语法范畴 $\cat{C}(\mathcal{L})$ 中从 $[A \to B] \times A$ 到 $B$ 的合法态射。
 
@@ -874,7 +874,7 @@ function runCodensityBench(n = 2000): void {
 其中第二步使用 $(\times\text{-}\beta)$ 及合同律。因为定理~\ref{thm:ch9-lambek-equiv} 已证 $\Gamma$ 与 $\Lambda$ 互逆，$\ev_{A,B}$ 精确满足指数对象的泛性质。
 
 \medskip
-\noindent\textbf{（b）严格推导 $\ev_{A,B} \circ \bigl(\Lambda([\varphi(u)]) \times \id_A\bigr) = [\varphi(u)]$。}
+\noindent\textbf{(b) 严格推导 $\ev_{A,B} \circ \bigl(\Lambda([\varphi(u)]) \times \id_A\bigr) = [\varphi(u)]$。}
 
 设 $[\varphi(u)] \colon C \times A \to B$（自由变量 $u \colon C \times A$）。选取与 $u$ 不同的新变量 $z \colon C$ 及不在 $\varphi$ 中自由出现的变量 $x \colon A$（若有冲突则先由 $(\alpha)$ 重命名）。按定义，
 \[
@@ -911,17 +911,17 @@ x \wedge y \le z \;\Longleftrightarrow\; x \le (y \Rightarrow z),
 \textbf{预备事实}：由自反性 $\neg a \le (a \Rightarrow 0)$ 经伴随立得 $\neg a \wedge a \le 0$（从而 $a \wedge \neg a = 0$）。此外，$\neg$ 是\textbf{反序映射}：若 $x \le y$，则 $\neg y \wedge x \le \neg y \wedge y \le 0$，由伴随得 $\neg y \le (x \Rightarrow 0) = \neg x$。
 
 \begin{enumerate}[leftmargin=2em]
-  \item \textbf{（a）证明 $a \le \neg\neg a$}：由交换律 $a \wedge \neg a = \neg a \wedge a \le 0$，对其应用伴随公理（取 $x = a,\; y = \neg a,\; z = 0$）立得
+  \item \textbf{(a) 证明 $a \le \neg\neg a$}：由交换律 $a \wedge \neg a = \neg a \wedge a \le 0$，对其应用伴随公理（取 $x = a,\; y = \neg a,\; z = 0$）立得
   \[
   a \le (\neg a \Rightarrow 0) = \neg\neg a.
   \]
 
-  \item \textbf{（b）证明 $\neg\neg\neg a = \neg a$}：
+  \item \textbf{(b) 证明 $\neg\neg\neg a = \neg a$}：
   一方面，将 (a) 应用于元素 $\neg a$ 得 $\neg a \le \neg\neg(\neg a) = \neg\neg\neg a$；
   另一方面，对 (a) 的不等式 $a \le \neg\neg a$ 施加反序映射 $\neg$ 得 $\neg(\neg\neg a) \le \neg a$。
   由偏序反对称性即得 $\neg\neg\neg a = \neg a$。
 
-  \item \textbf{（c）证明 $\neg(a \vee b) = \neg a \wedge \neg b$}：
+  \item \textbf{(c) 证明 $\neg(a \vee b) = \neg a \wedge \neg b$}：
   先直接验证分配律 $c \wedge (a \vee b) = (c \wedge a) \vee (c \wedge b)$（亦是左伴随 $(c \wedge -)$ 保余积的特例）：由 $a, b \le a \vee b$ 显然 $(c \wedge a) \vee (c \wedge b) \le c \wedge (a \vee b)$；反之记 $d = (c \wedge a) \vee (c \wedge b)$，因 $a \wedge c \le d$ 且 $b \wedge c \le d$，由伴随得 $a \le (c \Rightarrow d)$ 且 $b \le (c \Rightarrow d)$，故 $a \vee b \le (c \Rightarrow d)$，再经伴随逆向得 $(a \vee b) \wedge c \le d$。
 
   现在对任意 $c \in H$ 建立等价链：
@@ -948,7 +948,7 @@ U \cup \neg U &= (\R \setminus \{0\}) \cup \emptyset = \R \setminus \{0\} \neq \
 \end{solution}
 
 \begin{solution}[9.5]
-\textbf{（a）无点满射 $A \to \mathbf{2}^A$ 的证明（Cantor 定理的范畴推广）。}
+\textbf{(a) 无点满射 $A \to \mathbf{2}^A$ 的证明（Cantor 定理的范畴推广）。}
 
 用反证法：假设存在对象 $A \in \cat{C}$ 与点满射 $g \colon A \to \mathbf{2}^A$（即对每个整体元素 $\ulcorner h \urcorner \colon 1 \to \mathbf{2}^A$，均存在整体元素 $a \colon 1 \to A$ 使 $g \circ a = \ulcorner h \urcorner$）。
 
@@ -959,10 +959,10 @@ U \cup \neg U &= (\R \setminus \{0\}) \cup \emptyset = \R \setminus \{0\} \neq \
 = \ev_{A, \mathbf{2}} \circ (\ulcorner h \urcorner \times \id_A) \circ \langle \id_1, x \rangle
 = h \circ \pi_2 \circ \langle \id_1, x \rangle = h \circ x.
 \]
-由此 $\tilde{g} \colon A \times A \to \mathbf{2}$ 满足定理~\ref{thm:ch9-lawvere}（Lawvere 不动点定理）的点满射前提。应用定理~\ref{thm:ch9-lawvere}，对象 $\mathbf{2}$ 必具有不动点性质：对自态射 $\neg \colon \mathbf{2} \to \mathbf{2}$，存在整体元素 $y \colon 1 \to \mathbf{2}$ 使 $\neg \circ y = y$。这与假设“$\neg \colon \mathbf{2} \to \mathbf{2}$ 无不动点”（其非平凡性亦由 $t \neq f$ 及 $\neg t = f,\; \neg f = t$ 所见证）直接矛盾！故对任意对象 $A \in \cat{C}$，不存在点满射 $A \to \mathbf{2}^A$。
+由此 $\tilde{g} \colon A \times A \to \mathbf{2}$ 满足定理~\ref{thm:ch9-lawvere}（Lawvere 不动点定理）的点满射前提。应用定理~\ref{thm:ch9-lawvere}，对象 $\mathbf{2}$ 必具有不动点性质：对自态射 $\neg \colon \mathbf{2} \to \mathbf{2}$，存在整体元素 $y \colon 1 \to \mathbf{2}$ 使 $\neg \circ y = y$。这与假设“$\neg \colon \mathbf{2} \to \mathbf{2}$ 无不动点”（其非平凡性亦由 $t \neq f$ 及 $\neg t = f,\; \neg f = t$ 所见证）直接矛盾。故对任意对象 $A \in \cat{C}$，不存在点满射 $A \to \mathbf{2}^A$。
 
 \medskip
-\noindent\textbf{（b）自然数对象（NNO）在 CCC 中由无参数原始递归提升为带参数原始递归。}
+\noindent\textbf{(b) 自然数对象（NNO）在 CCC 中由无参数原始递归提升为带参数原始递归。}
 
 回忆自然数对象 $(N, 0 \colon 1 \to N, s \colon N \to N)$ 的无参数泛性质：对任意对象 $X \in \cat{C}$、整体元素 $x_0 \colon 1 \to X$ 与自态射 $k \colon X \to X$，存在\textbf{唯一}态射 $u \colon N \to X$ 满足
 \[
@@ -1022,7 +1022,7 @@ f \circ (\id_B \times s)
 \end{solution}
 
 \begin{solution}[9.6]
-以下用不含任何递归、异常或 \texttt{undefined} 的全函数 Haskell 代码给出（a）全部指数律同构见证与（b）直觉主义命题逻辑重言式的构造性证明：
+以下用不含任何递归、异常或 \texttt{undefined} 的全函数 Haskell 代码给出 (a) 全部指数律同构见证与 (b) 直觉主义命题逻辑重言式的构造性证明：
 
 \begin{haskellcode}
 import Data.Void (Void, absurd)
@@ -1079,12 +1079,12 @@ doubleNegLEM refuteLEM =
 \textbf{为何 $\neg\neg(A \vee \neg A)$ 在直觉主义逻辑中竟是可证的？}
 \begin{itemize}[leftmargin=1.8em]
   \item 直接证明排中律 $A \vee \neg A$ 要求我们在对命题 $A$ 一无所知时，就凭空给出 $A$ 的构造性证据（\texttt{Left a}）或构造出 $A$ 导致矛盾的证明（\texttt{Right notA}），这对一般类型 $A$ 在计算上是不可能的（例如当 $A$ 代表停机命题时，这相当于解决停机问题）。
-  \item 然而，证明\textbf{双重否定} $\neg\neg(A \vee \neg A) = ((A \vee \neg A) \to \bot) \to \bot$ 只需表明“\textbf{排中律不可能被反驳}”！此时我们手中被赋予了一个假设的反驳者 \texttt{refuteLEM :: Either a (a -> Void) -> Void}。利用它，我们分两步触发矛盾：
+  \item 然而，证明\textbf{双重否定} $\neg\neg(A \vee \neg A) = ((A \vee \neg A) \to \bot) \to \bot$ 只需表明“\textbf{排中律不可能被反驳}”。此时我们被赋予了一个假设的反驳者 \texttt{refuteLEM :: Either a (a -> Void) -> Void}。利用它，我们分两步触发矛盾：
   \begin{enumerate}[leftmargin=1.8em]
-    \item 先假设得到一个 $a \colon A$，把它包成 \texttt{Left a} 交由 \texttt{refuteLEM} 立刻推导出 \texttt{Void}——这本身就构造出了一个合法函数 \texttt{notA :: a -> Void}（即证明了 $\neg A$）！
-    \item 随后，立刻把这个刚刚构造好的 \texttt{Right notA :: Either a (Not a)} 再次交由 \texttt{refuteLEM}，直接得出 \texttt{Void}！
+    \item 先假设得到一个 $a \colon A$，把它包成 \texttt{Left a} 交由 \texttt{refuteLEM} 立刻推导出 \texttt{Void}——这本身就构造出了一个合法函数 \texttt{notA :: a -> Void}（即证明了 $\neg A$）。
+    \item 随后，把这个构造好的 \texttt{Right notA :: Either a (Not a)} 再次交由 \texttt{refuteLEM}，直接得出 \texttt{Void}。
   \end{enumerate}
-  从计算视角看，构造性证明借助\textbf{续延（continuation）的重入调用}：先“假装”自己只有 $\neg A$（\texttt{Right notA}）去投喂反驳者；如果反驳者真的设法回传了一个 $a \colon A$ 来测试我们的 \texttt{notA}，我们就顺势反悔，把这枚 $a$ 改成 \texttt{Left a} 重新喂回给同一个反驳者！因此“$\neg(A \vee \neg A)$ 必然自相矛盾”在直觉主义逻辑中完全成立，这与“无证据地断定 $A \vee \neg A$ 成立”存在本质区别。
+  从计算视角看，构造性证明借助\textbf{续延}（continuation）\textbf{的重入调用}：先“假装”自己只有 $\neg A$（\texttt{Right notA}）去调用反驳者；如果反驳者回传了一个 $a \colon A$ 来测试 \texttt{notA}，便将这枚 $a$ 改包为 \texttt{Left a} 重新传入同一个反驳者。因此“$\neg(A \vee \neg A)$ 必然自相矛盾”在直觉主义逻辑中完全成立，这与“无证据地断定 $A \vee \neg A$ 成立”存在本质区别。
 \end{itemize}
 \end{solution}
 
@@ -1146,7 +1146,7 @@ doubleNegLEM refuteLEM =
   \[
   (1\,3)(1\,2)(1\,3)^{-1} = (2\,3) \notin S_2,
   \]
-  故 $S_2$ 不是 $S_3$ 的正规子群，从而 $\iota \colon S_2 \hookrightarrow S_3$ \textbf{不可能是任何群同态的核}！
+  故 $S_2$ 不是 $S_3$ 的正规子群，从而 $\iota \colon S_2 \hookrightarrow S_3$ \textbf{不可能是任何群同态的核}。
   更具体地，$S_2$ 在 $S_3$ 中的正规闭包包含全部对换 $(1\,2), (2\,3), (1\,3)$，即等于整个 $S_3$，因而 $\Coker(\iota) = S_3 / S_3 = \{e\}$，继而 $\Img(\iota) = \Ker(S_3 \to \{e\}) = S_3 \ncong S_2 = \Coim(\iota)$，直接违背注~\ref{rem:ch10-abelian-equiv} 的纯范畴刻画与公理 (AB3)（此外 $\Grp$ 中积与自由积不同构，亦非加性范畴）。
 \end{enumerate}
 \end{solution}
@@ -1212,7 +1212,7 @@ doubleNegLEM refuteLEM =
 
 先明确记号：记 $i_k^A \colon \Ker(d_k^A) \hookrightarrow A_k$ 为核嵌入，$q_k^A \colon A_k \twoheadrightarrow \Coker(d_{k+1}^A)$ 为余核投影（$B, C$ 同理）。因为由公理 (AB3)，$d_{k+1}^A$ 分解为满态射 $A_{k+1} \twoheadrightarrow \Coim(d_{k+1}^A) \xrightarrow{\iso} \Img(d_{k+1}^A)$ 接单态射 $\Img(d_{k+1}^A) \hookrightarrow A_k$，故一个态射 $p \colon A_k \to W$ 满足 $p \circ d_{k+1}^A = 0$ 当且仅当 $p \circ (\Img(d_{k+1}^A) \hookrightarrow A_k) = 0$，从而 $A_k/\Img(d_{k+1}^A) \coloneqq \Coker(\Img(d_{k+1}^A) \hookrightarrow A_k) \iso \Coker(d_{k+1}^A)$。
 
-以下给出\textbf{两种完全严格的纯范畴证明}：先给出直接基于泛性质的初等证明（完全独立，不借用蛇引理），再指出用蛇引理的一行快捷推导，最后补全竖直态射 $\bar{d}_n$ 与同调的识别，彻底闭合定理~\ref{thm:ch10-les} 的证明。
+以下给出\textbf{两种完全严格的纯范畴证明}：先给出直接基于泛性质的初等证明（完全独立，不借用蛇引理），再指出用蛇引理的一行快捷推导，最后补全竖直态射 $\bar{d}_n$ 与同调的识别，完成定理~\ref{thm:ch10-les} 的证明。
 
 \textbf{第一步：证明下行 $0 \to \Ker(d_{n-1}^A) \xrightarrow{f'_{n-1}} \Ker(d_{n-1}^B) \xrightarrow{g'_{n-1}} \Ker(d_{n-1}^C)$ 正合。}
 \begin{enumerate}[leftmargin=2em]
@@ -1227,19 +1227,19 @@ doubleNegLEM refuteLEM =
   \[
   f_{n-2} \circ d_{n-1}^A \circ k = d_{n-1}^B \circ f_{n-1} \circ k = d_{n-1}^B \circ i_{n-1}^B \circ h = 0.
   \]
-  因 $f_{n-2}$ 为单态射，立得 $d_{n-1}^A \circ k = 0$！由 $i_{n-1}^A = \Ker(d_{n-1}^A)$，存在唯一 $\tilde{k} \colon W \to \Ker(d_{n-1}^A)$ 使 $i_{n-1}^A \circ \tilde{k} = k$。验证：
+  因 $f_{n-2}$ 为单态射，立得 $d_{n-1}^A \circ k = 0$。由 $i_{n-1}^A = \Ker(d_{n-1}^A)$，存在唯一 $\tilde{k} \colon W \to \Ker(d_{n-1}^A)$ 使 $i_{n-1}^A \circ \tilde{k} = k$。验证：
   \[
   i_{n-1}^B \circ (f'_{n-1} \circ \tilde{k}) = f_{n-1} \circ i_{n-1}^A \circ \tilde{k} = f_{n-1} \circ k = i_{n-1}^B \circ h,
   \]
-  因 $i_{n-1}^B$ 单故 $f'_{n-1} \circ \tilde{k} = h$（且因 $f'_{n-1}$ 单，$\tilde{k}$ 唯一）。由此证明了 $f'_{n-1} = \Ker(g'_{n-1})$，下行精确正合！
+  因 $i_{n-1}^B$ 单故 $f'_{n-1} \circ \tilde{k} = h$（且因 $f'_{n-1}$ 单，$\tilde{k}$ 唯一）。由此证明了 $f'_{n-1} = \Ker(g'_{n-1})$，下行精确正合。
 \end{enumerate}
 
 \textbf{第二步：证明上行 $A_n/\Img(d_{n+1}^A) \xrightarrow{\bar{f}_n} B_n/\Img(d_{n+1}^B) \xrightarrow{\bar{g}_n} C_n/\Img(d_{n+1}^C) \to 0$ 正合。}
-这精确是第一步在\textbf{对偶阿贝尔范畴 $\cat{A}\op$} 中的镜像！具体地：在 $\cat{A}\op$ 中，$0 \to C_k \xrightarrow{g_k\op} B_k \xrightarrow{f_k\op} A_k \to 0$ 是短正合列，而 $\Coker_{\cat{A}}(d_{n+1}^A) = \Ker_{\cat{A}\op}((d_{n+1}^A)\op)$。由第一步立得 $0 \to \Coker(d_{n+1}^C) \to \Coker(d_{n+1}^B) \to \Coker(d_{n+1}^A)$ 在 $\cat{A}\op$ 中正合，反转箭头即得 $\cat{A}$ 中的右正合列
+这精确是第一步在\textbf{对偶阿贝尔范畴 $\cat{A}\op$} 中的镜像。具体地：在 $\cat{A}\op$ 中，$0 \to C_k \xrightarrow{g_k\op} B_k \xrightarrow{f_k\op} A_k \to 0$ 是短正合列，而 $\Coker_{\cat{A}}(d_{n+1}^A) = \Ker_{\cat{A}\op}((d_{n+1}^A)\op)$。由第一步立得 $0 \to \Coker(d_{n+1}^C) \to \Coker(d_{n+1}^B) \to \Coker(d_{n+1}^A)$ 在 $\cat{A}\op$ 中正合，反转箭头即得 $\cat{A}$ 中的右正合列
 \[
 \Coker(d_{n+1}^A) \xrightarrow{\;\bar{f}_n\;} \Coker(d_{n+1}^B) \xrightarrow{\;\bar{g}_n\;} \Coker(d_{n+1}^C) \longrightarrow 0.
 \]
-（\emph{注}：亦可通过直接对两层短正合列 $0 \to A_{n+1} \to B_{n+1} \to C_{n+1} \to 0$ 与 $0 \to A_n \to B_n \to C_n \to 0$ 应用蛇引理的余核段，以及对第 $n-1, n-2$ 层应用蛇引理的核段，瞬间得到上述两行正合列！）
+（\emph{注}：亦可通过直接对两层短正合列 $0 \to A_{n+1} \to B_{n+1} \to C_{n+1} \to 0$ 与 $0 \to A_n \to B_n \to C_n \to 0$ 应用蛇引理的余核段，以及对第 $n-1, n-2$ 层应用蛇引理的核段，直接得到上述两行正合列。）
 
 \textbf{第三步：验证辅助图竖直态射 $\bar{d}_n$ 的良定义性及核/余核与同调的重合。}
 对 $A_\bullet$（$B_\bullet, C_\bullet$ 相同），因 $d_{n-1}^A \circ d_n^A = 0$，存在唯一 $\tilde{d}_n^A \colon A_n \to \Ker(d_{n-1}^A)$ 使 $i_{n-1}^A \circ \tilde{d}_n^A = d_n^A$；又 $i_{n-1}^A \circ \tilde{d}_n^A \circ d_{n+1}^A = d_n^A \circ d_{n+1}^A = 0$ 且 $i_{n-1}^A$ 单，故 $\tilde{d}_n^A \circ d_{n+1}^A = 0$，从而唯一分解为 $\tilde{d}_n^A = \bar{d}_n^A \circ q_n^A$，其中 $\bar{d}_n^A \colon \Coker(d_{n+1}^A) \to \Ker(d_{n-1}^A)$。由 $i_{n-1}^A$ 单、$q_n^A$ 满及 $f, g$ 为链映射，辅助图中两方框皆自动交换。最后：
@@ -1291,7 +1291,7 @@ b_0 = (4 - 0) - 3 = 1, \qquad
 b_1 = (6 - 3) - 3 = 0, \qquad
 b_2 = (4 - 3) - 0 = 1,
 \]
-且欧拉示性数 $\chi(S^2) = 4 - 6 + 4 = 2 = b_0 - b_1 + b_2$ 完全吻合！
+且 Euler 示性数 $\chi(S^2) = 4 - 6 + 4 = 2 = b_0 - b_1 + b_2$ 完全吻合。
 
 \medskip
 \noindent\textbf{第二部分：TypeScript 完整验证程序。}
@@ -1420,7 +1420,7 @@ console.log("S^2 complex valid:", isValid, "Betti numbers:", betti);
 \neg\neg\{1\} = \neg(\emptyset) = S \neq \{1\}, \qquad
 \{1\} \lor \neg\{1\} = \{1\} \cup \emptyset = \{1\} \neq S.
 \]
-可见双重否定消去律与排中律在 Sierpiński 拓扑斯 $\Sh(S)$ 中均不成立。
+可见双重否定消去律与排中律在 Sierpiński Topos $\Sh(S)$ 中均不成立。
 \end{solution}
 
 \begin{solution}[11.2]
@@ -1454,7 +1454,7 @@ c \le (a \Rightarrow b) \;\Longleftrightarrow\; (a \land c) \le b, \qquad \neg a
 \end{solution}
 
 \begin{solution}[11.3]
-先记下一个通用事实：对任意拓扑空间 $X$ 与开集 $U \in \mathrm{Open}(X)$，若某开覆盖 $U = \bigcup_{i \in I} U_i$ 中\textbf{包含 $U$ 本身}（即存在 $i_0 \in I$ 使 $U_{i_0} = U$），则任何预层 $F$ 在该覆盖上的层等化子条件皆自动满足！原因在于：对任意相容截面族 $(s_i \in F(U_i))_{i \in I}$，整体截面唯一被迫取为 $s \coloneqq s_{i_0} \in F(U)$，而对每个 $j \in I$ 由相容性自动有 $s|_{U_j} = s_{i_0}|_{U_{i_0} \cap U_j} = s_j|_{U_j} = s_j$。相反，对空集 $U = \emptyset$ 的\textbf{空覆盖}（指标集 $I = \emptyset$），等化子条件要求 $F(\emptyset) \to \prod_{i \in \emptyset} F(U_i) \iso 1$ 为等化子（两条平行箭头均射向空积 $1$，彼此相等），从而\textbf{等价于 $F(\emptyset) \iso 1$（单点集）}。
+先记下一个通用事实：对任意拓扑空间 $X$ 与开集 $U \in \mathrm{Open}(X)$，若某开覆盖 $U = \bigcup_{i \in I} U_i$ 中\textbf{包含 $U$ 本身}（即存在 $i_0 \in I$ 使 $U_{i_0} = U$），则任何预层 $F$ 在该覆盖上的层等化子条件皆自动满足。原因在于：对任意相容截面族 $(s_i \in F(U_i))_{i \in I}$，整体截面唯一被迫取为 $s \coloneqq s_{i_0} \in F(U)$，而对每个 $j \in I$ 由相容性自动有 $s|_{U_j} = s_{i_0}|_{U_{i_0} \cap U_j} = s_j|_{U_j} = s_j$。相反，对空集 $U = \emptyset$ 的\textbf{空覆盖}（指标集 $I = \emptyset$），等化子条件要求 $F(\emptyset) \to \prod_{i \in \emptyset} F(U_i) \iso 1$ 为等化子（两条平行箭头均射向空积 $1$，彼此相等），从而\textbf{等价于 $F(\emptyset) \iso 1$（单点集）}。
 
 \begin{enumerate}[leftmargin=2em]
   \item \textbf{证明 $\Sh(\{*\}) \eqv \Set$ 且 $\Omega(\{*\}) \iso \mathbf{2}$}：
@@ -1472,9 +1472,9 @@ c \le (a \Rightarrow b) \;\Longleftrightarrow\; (a \land c) \le b, \qquad \neg a
   \begin{itemize}[leftmargin=1.5em]
     \item 对 $U = S$：由于包含点 $0$ 的开集\emph{只有} $S$ 自己，故 $S$ 的任何开覆盖必包含 $S$ 本身，层条件自动满足；
     \item 对 $U = \{1\}$：不含 $\{1\}$ 的开子集仅有 $\emptyset$，无法覆盖 $\{1\}$，故 $\{1\}$ 的任何开覆盖必包含 $\{1\}$ 本身，层条件自动满足；
-    \item 对 $U = \emptyset$：同样唯有空覆盖 $I = \emptyset$ 给出非平凡约束 $F(\emptyset) \iso 1$！
+    \item 对 $U = \emptyset$：同样唯有空覆盖 $I = \emptyset$ 给出非平凡约束 $F(\emptyset) \iso 1$。
   \end{itemize}
-  结论：预层 $F \colon \mathrm{Open}(S)\op \to \Set$ 是层，\textbf{当且仅当 $F(\emptyset) \iso 1$}！
+  结论：预层 $F \colon \mathrm{Open}(S)\op \to \Set$ 是层，\textbf{当且仅当 $F(\emptyset) \iso 1$}。
 
   于是层 $F \in \Sh(S)$ 的全部非平凡数据就是限制映射 $r_F \colon F(S) \to F(\{1\})$（因为到单点集 $F(\emptyset)$ 的映射唯一），而层态射 $\tau \colon F \Rightarrow G$ 就是一对集合映射 $(\tau_S, \tau_{\{1\}})$ 满足交换方框 $r_G \circ \tau_S = \tau_{\{1\}} \circ r_F$（在 $\emptyset$ 处的分量与方框由终对象 $G(\emptyset) \iso 1$ 唯一确定且自动交换）。定义函子：
   \[
@@ -1508,7 +1508,7 @@ c \le (a \Rightarrow b) \;\Longleftrightarrow\; (a \land c) \le b, \qquad \neg a
 \[
 \mathrm{Sieve}(*) \xrightarrow{\;\iso\;} \N \cup \{\infty\}, \qquad S_n \longmapsto n,\quad \emptyset \longmapsto \infty
 \]
-是一个双射！
+是一个双射。
 
 \textbf{2. 计算 $\Omega$ 上的演化映射 $\sigma \coloneqq \Omega(1) \colon \Omega(*) \to \Omega(*)$：}
 按定理~\ref{thm:ch11-presheaf-topos}，态射 $1 \in \Hom_{BM}(*, *)$ 诱导的限制映射为拉回筛 $1^*(S) = \{u \in \N \mid 1 + u \in S\}$。逐类计算：
@@ -1525,7 +1525,7 @@ c \le (a \Rightarrow b) \;\Longleftrightarrow\; (a \land c) \le b, \qquad \neg a
 \textbf{3. 真值态射 $\mathrm{true} \colon 1 \to \Omega$ 与特征映射的动力系统意义：}
 终对象 $1$ 是单点集 $\{*\}$ 配备恒等演化。按定理~\ref{thm:ch11-presheaf-topos}，$\mathrm{true}(*)$ 选取极大筛 $t_* = \N = S_0$，在 $\N \cup \{\infty\}$ 中对应元素 $\mathbf{0}$（验证它是动力系统同态：$\sigma(0) = 0$）。
 
-进一步，对任意离散动力系统 $(X, \alpha)$ 及其不变子系统 $A \subseteq X$（满足 $\alpha(A) \subseteq A$），特征态射 $\chi_A \colon X \to \Omega$ 将 $x \in X$ 映到筛 $\{k \in \N \mid \alpha^k(x) \in A\}$：若存在 $k \in \N$ 使 $\alpha^k(x) \in A$，则由 $A$ 的不变性该筛恰为 $S_{n_0}$（$n_0 = \min\{k \in \N \mid \alpha^k(x) \in A\}$，即“经过多少步演化首次落入 $A$”），否则为 $\emptyset \leftrightarrow \infty$（“永不落入 $A$”）。显然 $\chi_A(x) = 0 \iff x \in A$，且 $\chi_A(\alpha(x)) = \sigma(\chi_A(x))$（演化一步后倒计时减 $1$）！
+进一步，对任意离散动力系统 $(X, \alpha)$ 及其不变子系统 $A \subseteq X$（满足 $\alpha(A) \subseteq A$），特征态射 $\chi_A \colon X \to \Omega$ 将 $x \in X$ 映到筛 $\{k \in \N \mid \alpha^k(x) \in A\}$：若存在 $k \in \N$ 使 $\alpha^k(x) \in A$，则由 $A$ 的不变性该筛恰为 $S_{n_0}$（$n_0 = \min\{k \in \N \mid \alpha^k(x) \in A\}$，即“经过多少步演化首次落入 $A$”），否则为 $\emptyset \leftrightarrow \infty$（“永不落入 $A$”）。显然 $\chi_A(x) = 0 \iff x \in A$，且 $\chi_A(\alpha(x)) = \sigma(\chi_A(x))$（演化一步后倒计时减 $1$）。
 \end{solution}
 
 \begin{solution}[11.5]
@@ -1546,14 +1546,14 @@ c \le (a \Rightarrow b) \;\Longleftrightarrow\; (a \land c) \le b, \qquad \neg a
 
   \item \textbf{小余积存在、不交且泛}：存在性已由引理第 2 步确立。
   \begin{itemize}[leftmargin=1.5em]
-    \item \emph{不交性}：需要每个余积嵌入 $\iota_j \colon (X_j, p_j) \to (\coprod_i X_i, \langle p_i \rangle)$ 是单态射，且对 $j \neq k$，拉回 $(X_j, p_j) \times_{(\coprod_i X_i, \langle p_i \rangle)} (X_k, p_k)$ 是始对象 $(0 \to B)$。因 $\Sigma_B$ 创造拉回、余积与始对象并反映单态射，上述条件逐字等价于 $\cat{E}$ 中余积 $\coprod_i X_i$ 的不交性，故成立！
-    \item \emph{泛性（拉回稳定性）}：将余积锥 $\{\iota_i\}$ 沿任意态射 $g \colon (Y, q) \to (\coprod_i X_i, \langle p_i \rangle)$ 在 $\cat{E}/B$ 中拉回，所得图经 $\Sigma_B$ 恰好是在 $\cat{E}$ 中沿 $g \colon Y \to \coprod_i X_i$ 的拉回锥。由 $\cat{E}$ 中余积的泛性，拉回锥在 $\cat{E}$ 中仍是余积，再由 $\Sigma_B$ 创造余积即知它在 $\cat{E}/B$ 中亦是余积！
+    \item \emph{不交性}：需要每个余积嵌入 $\iota_j \colon (X_j, p_j) \to (\coprod_i X_i, \langle p_i \rangle)$ 是单态射，且对 $j \neq k$，拉回 $(X_j, p_j) \times_{(\coprod_i X_i, \langle p_i \rangle)} (X_k, p_k)$ 是始对象 $(0 \to B)$。因 $\Sigma_B$ 创造拉回、余积与始对象并反映单态射，上述条件逐字等价于 $\cat{E}$ 中余积 $\coprod_i X_i$ 的不交性，故成立。
+    \item \emph{泛性（拉回稳定性）}：将余积锥 $\{\iota_i\}$ 沿任意态射 $g \colon (Y, q) \to (\coprod_i X_i, \langle p_i \rangle)$ 在 $\cat{E}/B$ 中拉回，所得图经 $\Sigma_B$ 恰好是在 $\cat{E}$ 中沿 $g \colon Y \to \coprod_i X_i$ 的拉回锥。由 $\cat{E}$ 中余积的泛性，拉回锥在 $\cat{E}$ 中仍是余积，再由 $\Sigma_B$ 创造余积即知它在 $\cat{E}/B$ 中亦是余积。
   \end{itemize}
 
   \item \textbf{等价关系有效且其余等化子泛}：
-  设 $r \colon (R, s) \hookrightarrow (X, p) \times_B (X, p)$ 是 $\cat{E}/B$ 中对象 $(X, p)$ 上的等价关系。注意在 $\cat{E}$ 中，典范态射 $X \times_B X \to X \times X$ 恒为单态射（若 $u, v \colon W \rightrightarrows X \times_B X$ 复合到 $X \times X$ 相等，则它们到两个分量 $X$ 的投影相等，由拉回泛唯一性立得 $u = v$）。因此复合 $R \hookrightarrow X \times_B X \hookrightarrow X \times X$ 是 $\cat{E}$ 中的单态射，且由于 $\Sigma_B$ 精确保持有限积上的核对与拉回构造，$(R \hookrightarrow X \times X)$ 的自反、对称与传递性在 $\cat{E}$ 中完全成立，即它是 $\cat{E}$ 中 $X$ 上的等价关系！
+  设 $r \colon (R, s) \hookrightarrow (X, p) \times_B (X, p)$ 是 $\cat{E}/B$ 中对象 $(X, p)$ 上的等价关系。注意在 $\cat{E}$ 中，典范态射 $X \times_B X \to X \times X$ 恒为单态射（若 $u, v \colon W \rightrightarrows X \times_B X$ 复合到 $X \times X$ 相等，则它们到两个分量 $X$ 的投影相等，由拉回泛唯一性立得 $u = v$）。因此复合 $R \hookrightarrow X \times_B X \hookrightarrow X \times X$ 是 $\cat{E}$ 中的单态射，且由于 $\Sigma_B$ 精确保持有限积上的核对与拉回构造，$(R \hookrightarrow X \times X)$ 的自反、对称与传递性在 $\cat{E}$ 中完全成立，即它是 $\cat{E}$ 中 $X$ 上的等价关系。
 
-  由 $\cat{E}$ 的有效性公理，$R \rightrightarrows X$ 在 $\cat{E}$ 中是其余等化子 $c \colon X \twoheadrightarrow Q$ 的核对（$R \iso X \times_Q X$）。由引理第 1--2 步，$\Sigma_B$ 创造余等化子与拉回，故 $(Q, \bar{p})$ 是 $(R, s) \rightrightarrows (X, p)$ 在 $\cat{E}/B$ 中的余等化子，且 $(R, s)$ 正是 $c$ 在 $\cat{E}/B$ 中的核对！故 $\cat{E}/B$ 中每个等价关系皆有效。同样地，任意等价关系余等化子在 $\cat{E}/B$ 中的拉回由 $\Sigma_B$ 映为 $\cat{E}$ 中的对应拉回，由 $\cat{E}$ 的泛性仍为余等化子，从而在 $\cat{E}/B$ 中仍为余等化子！
+  由 $\cat{E}$ 的有效性公理，$R \rightrightarrows X$ 在 $\cat{E}$ 中是其余等化子 $c \colon X \twoheadrightarrow Q$ 的核对（$R \iso X \times_Q X$）。由引理第 1--2 步，$\Sigma_B$ 创造余等化子与拉回，故 $(Q, \bar{p})$ 是 $(R, s) \rightrightarrows (X, p)$ 在 $\cat{E}/B$ 中的余等化子，且 $(R, s)$ 正是 $c$ 在 $\cat{E}/B$ 中的核对。故 $\cat{E}/B$ 中每个等价关系皆有效。同样地，任意等价关系余等化子在 $\cat{E}/B$ 中的拉回由 $\Sigma_B$ 映为 $\cat{E}$ 中的对应拉回，由 $\cat{E}$ 的泛性仍为余等化子，从而在 $\cat{E}/B$ 中仍为余等化子。
 
   \item \textbf{小分离集（生成集）的存在性}：
   设 $\mathcal{G}$ 是 $\cat{E}$ 的一个小分离集。定义 $\cat{E}/B$ 中的对象族：
@@ -1562,7 +1562,7 @@ c \le (a \Rightarrow b) \;\Longleftrightarrow\; (a \land c) \le b, \qquad \neg a
   \]
   \begin{itemize}[leftmargin=1.5em]
     \item \emph{小性}：因 $\mathcal{G}$ 是小集合且 $\cat{E}$ 局部小（每个 $\Hom_{\cat{E}}(G, B)$ 为集合），故 $\mathcal{G}_B = \coprod_{G \in \mathcal{G}} \Hom_{\cat{E}}(G, B)$ 仍是小集合。
-    \item \emph{分离性（与强生成性）}：任取 $\cat{E}/B$ 中两条不同态射 $f \neq g \colon (X, p) \rightrightarrows (Y, q)$。因在 $\cat{E}$ 中 $f \neq g \colon X \rightrightarrows Y$，由 $\mathcal{G}$ 的分离性存在 $G \in \mathcal{G}$ 与 $x \colon G \to X$ 使 $f \circ x \neq g \circ x$。令 $u \coloneqq p \circ x \colon G \to B$，则 $(G, u) \in \mathcal{G}_B$ 且 $x \colon (G, u) \to (X, p)$ 是 $\cat{E}/B$ 中的合法态射，满足 $f \circ x \neq g \circ x$！（若按强生成集要求每个对象被来自 $\mathcal{G}_B$ 的态射联合满射覆盖：在 $\cat{E}$ 中取满态射 $\coprod_{G \in \mathcal{G},\, x \colon G \to X} G \twoheadrightarrow X$，给每一支赋以结构态射 $p \circ x \colon G \to B$，由 $\Sigma_B$ 创造余积并反映满态射，立得 $\cat{E}/B$ 中满态射 $\coprod_{(G, u) \in \mathcal{G}_B,\, x \colon (G,u) \to (X,p)} (G, u) \twoheadrightarrow (X, p)$。）
+    \item \emph{分离性（与强生成性）}：任取 $\cat{E}/B$ 中两条不同态射 $f \neq g \colon (X, p) \rightrightarrows (Y, q)$。因在 $\cat{E}$ 中 $f \neq g \colon X \rightrightarrows Y$，由 $\mathcal{G}$ 的分离性存在 $G \in \mathcal{G}$ 与 $x \colon G \to X$ 使 $f \circ x \neq g \circ x$。令 $u \coloneqq p \circ x \colon G \to B$，则 $(G, u) \in \mathcal{G}_B$ 且 $x \colon (G, u) \to (X, p)$ 是 $\cat{E}/B$ 中的合法态射，满足 $f \circ x \neq g \circ x$（若按强生成集要求每个对象被来自 $\mathcal{G}_B$ 的态射联合满射覆盖：在 $\cat{E}$ 中取满态射 $\coprod_{G \in \mathcal{G},\, x \colon G \to X} G \twoheadrightarrow X$，给每一支赋以结构态射 $p \circ x \colon G \to B$，由 $\Sigma_B$ 创造余积并反映满态射，立得 $\cat{E}/B$ 中满态射 $\coprod_{(G, u) \in \mathcal{G}_B,\, x \colon (G,u) \to (X,p)} (G, u) \twoheadrightarrow (X, p)$）。
   \end{itemize}
 \end{enumerate}
 综上，$\cat{E}/B$ 满足全部 Giraud 公理，故仍为 Grothendieck Topos。
@@ -1707,7 +1707,7 @@ for (const topo of topologies) {
 \pi_2 \circ (\id_A \times \lambda_B) \circ \alpha_{A,1,B}
 &= \lambda_B \circ \pi_2 \circ \alpha_{A,1,B} = \pi_2 \circ \langle \pi_2 \circ \pi_1, \pi_2 \rangle = \pi_2 = \pi_2 \circ (\rho_A \times \id_B).
 \end{align*}
-由积的泛唯一性，三角形公理成立！
+由积的泛唯一性，三角形公理成立。
 
 \textbf{3. 验证五边形公理：}
 设从 $((A \times B) \times C) \times D$ 到四个分量的典范投影记为
@@ -1737,7 +1737,7 @@ L &= (\id_A \times \alpha_{B, C, D}) \circ \alpha_{A, B \times C, D} \circ \bigl
   &= (\id_A \times \alpha_{B, C, D}) \circ \bigl\langle p_A,\; \langle \langle p_B, p_C \rangle, p_D \rangle \bigr\rangle
    = \bigl\langle p_A,\; \langle p_B,\, \langle p_C, p_D \rangle \rangle \bigr\rangle.
 \end{align*}
-因此对每个分量 $X \in \{A, B, C, D\}$ 均有 $q_X \circ L = p_X = q_X \circ R$；由嵌套二元积的泛唯一性立得 $L = R$，五边形公理成立！
+因此对每个分量 $X \in \{A, B, C, D\}$ 均有 $q_X \circ L = p_X = q_X \circ R$；由嵌套二元积的泛唯一性立得 $L = R$，五边形公理成立。
 （顺带可见，对称六边形公理中从 $(A \times B) \times C$ 到 $B \times (C \times A)$ 的两条路径在分量 $B, C, A$ 上的投影均为 $\pi_2 \pi_1,\; \pi_2,\; \pi_1 \pi_1$，亦自动相等，从而 $(\cat{C}, \times, 1)$ 构成对称幺半范畴。）
 \end{solution}
 
@@ -1828,7 +1828,7 @@ L &= (\id_A \times \alpha_{B, C, D}) \circ \alpha_{A, B \times C, D} \circ \bigl
   = \mathrm{mult}\bigl(x,\, \mathrm{mult}(y, z)\bigr).
 \]
 
-\textbf{（1）验证互换律与复合律：}
+\textbf{(1)验证互换律与复合律：}
 
 先建立一条辅助引理：对任意函数 $g : X \to Y$ 与 $x \in F(X)$，均有 $\mathrm{pure}(g) \circledast x = F(g)(x)$。事实上，由 $\mathrm{mult}$ 自然性与 $\ev \circ (\mathrm{const}_g \times \id_X) = g \circ \lambda_X$（因 $(*, x') \mapsto g(x')$），结合左单位方块得
 \begin{align*}
@@ -1894,7 +1894,7 @@ L &= (\id_A \times \alpha_{B, C, D}) \circ \alpha_{A, B \times C, D} \circ \bigl
   \end{align*}
 \end{itemize}
 
-\textbf{（2）证明 $|W| \ge 2$ 时常值函子 $T = \mathrm{Const}_W$ 不可能成为单子：}
+\textbf{(2)证明 $|W| \ge 2$ 时常值函子 $T = \mathrm{Const}_W$ 不可能成为单子：}
 回忆常值函子 $T : \Set \to \Set$ 定义为 $T(A) = W$，且对任意态射 $f : A \to B$ 均有 $T(f) = \id_W : W \to W$。
 
 首先考察任意自然变换 $\eta : \id_\Set \Rightarrow T$（特别地，由 $W$ 的单位元 $e$ 诱导的 $\mathrm{pure}_A(a) = e$）。任取集合 $B$ 及 $b \in B$，对常值映射 $\mathrm{const}_b : 1 \to B$（$* \mapsto b$）应用 $\eta$ 的自然性：
@@ -1911,7 +1911,7 @@ L &= (\id_A \times \alpha_{B, C, D}) \circ \alpha_{A, B \times C, D} \circ \bigl
   \[
     (\mathrm{join}_A \circ \eta_W)(w) = \mathrm{join}_A(w_0).
   \]
-  由此复合映射 $\mathrm{join}_A \circ \eta_W$ 的像集仅为单元素集合 $\{\mathrm{join}_A(w_0)\}$。但 $|W| \ge 2$，任取两个互异元素 $w_1 \neq w_2 \in W$，不可能同时成立 $\mathrm{join}_A(w_0) = w_1$ 与 $\mathrm{join}_A(w_0) = w_2$，故 $\mathrm{join}_A \circ \eta_W \neq \id_W$，无论怎样定义 $\mathrm{join}_A$ 皆产生矛盾！
+  由此复合映射 $\mathrm{join}_A \circ \eta_W$ 的像集仅为单元素集合 $\{\mathrm{join}_A(w_0)\}$。但 $|W| \ge 2$，任取两个互异元素 $w_1 \neq w_2 \in W$，不可能同时成立 $\mathrm{join}_A(w_0) = w_1$ 与 $\mathrm{join}_A(w_0) = w_2$，故 $\mathrm{join}_A \circ \eta_W \neq \id_W$，无论怎样定义 $\mathrm{join}_A$ 皆产生矛盾。
 
   \item \textbf{单子右单位律 $\mathrm{join}_A \circ T(\eta_A) = \id_{TA}$}（对应 Kleisli 复合的左单位律 $\eta_Y \circ_{\mathrm{kl}} k = k$，即 Haskell 中的 \texttt{m >>= return = m}）：由于 $T(\eta_A) = \id_W$，该式唯一迫使 $\mathrm{join}_A = \id_W$，但代入上式立得 $\id_W \circ \eta_W(w) = w_0 \neq w$（对 $w \neq w_0$），同样矛盾。
 \end{enumerate}
@@ -1919,7 +1919,7 @@ L &= (\id_A \times \alpha_{B, C, D}) \circ \alpha_{A, B \times C, D} \circ \bigl
 \end{solution}
 
 \begin{solution}[12.4]
-\textbf{（1）严格辫幺半范畴中的 Yang--Baxter 方程：}
+\textbf{(1)严格辫幺半范畴中的 Yang--Baxter 方程：}
 在严格辫幺半范畴中结合子 $\alpha$ 皆为恒等态射，定义~\ref{def:ch12-braided} 中的两条六边形公理分别化简为：
 \begin{align*}
   \text{(H1)}\quad \sigma_{A, B \otimes C} &= (\id_B \otimes \sigma_{A,C}) \circ (\sigma_{A,B} \otimes \id_C), \\
@@ -1951,7 +1951,7 @@ L &= (\id_A \times \alpha_{B, C, D}) \circ \alpha_{A, B \times C, D} \circ \bigl
 \]
 （完全对偶地，也可从右端出发，先后应用 (H2)、$\sigma$ 关于 $(\sigma_{A,B}, \id_C)$ 的自然性与再次应用 (H2) 直接推回左端。）这就证明了 Yang--Baxter 方程。
 
-\textbf{（2）借助 Fox 定理证明 $(\Vect_k, \otimes_k, k)$ 的非克隆刚性：}
+\textbf{(2)借助 Fox 定理证明 $(\Vect_k, \otimes_k, k)$ 的非克隆刚性：}
 反证法。假设 $(\Vect_k, \otimes_k, k)$ 中的每个向量空间 $V$ 都配备了满足全部自然性与幺半相容条件的余交换余幺半群结构 $(\Delta_V : V \to V \otimes_k V,\; !_V : V \to k)$。则由 Fox 定理（命题~\ref{prop:ch12-fox-theorem}），必同时得出两项刚性结论：
 \begin{enumerate}[leftmargin=2em]
   \item 幺半单位对象 $k$ 必须是 $\Vect_k$ 的终对象；
@@ -2029,7 +2029,7 @@ L &= (\id_A \times \alpha_{B, C, D}) \circ \alpha_{A, B \times C, D} \circ \bigl
 \end{enumerate}
 故 $(B^* \otimes A^*, \eta_{A \otimes B}, \varepsilon_{A \otimes B})$ 确为 $A \otimes B$ 的对偶；由对偶唯一性立得 $(A \otimes B)^* \iso B^* \otimes A^*$。
 
-\textbf{（1）证明迹乘法性 $\Tr(f \otimes g) = \Tr(f) \circ \Tr(g)$ 与维数乘法性：}
+\textbf{(1)证明迹乘法性 $\Tr(f \otimes g) = \Tr(f) \circ \Tr(g)$ 与维数乘法性：}
 由六边形公理（结合 $\gamma_{B,A} \circ \gamma_{A,B} = \id$），对称同构 $\gamma_{A \otimes B, B^* \otimes A^*}$ 可显式分解为：
 \begin{align*}
   \gamma_{A \otimes B, B^* \otimes A^*}
@@ -2078,12 +2078,12 @@ L &= (\id_A \times \alpha_{B, C, D}) \circ \alpha_{A, B \times C, D} \circ \bigl
   &= (s \otimes \id_I) \circ (\id_I \otimes t) = s \circ t \\
   &= (\id_I \otimes t) \circ (s \otimes \id_I) = t \circ s.
 \end{align*}
-因此 $\Tr(f \otimes g) = \Tr(g) \otimes \Tr(f) = \Tr(f) \circ \Tr(g)$！特别地，令 $f = \id_A,\; g = \id_B$，立得
+因此 $\Tr(f \otimes g) = \Tr(g) \otimes \Tr(f) = \Tr(f) \circ \Tr(g)$。特别地，令 $f = \id_A,\; g = \id_B$，立得
 \[
   \dim(A \otimes B) = \Tr(\id_A \otimes \id_B) = \dim(A) \cdot \dim(B).
 \]
 
-\textbf{（2）证明对偶不变性 $\Tr(f^*) = \Tr(f)$ 与共轭不变性 $\Tr(h \circ f \circ h^{-1}) = \Tr(f)$：}
+\textbf{(2)证明对偶不变性 $\Tr(f^*) = \Tr(f)$ 与共轭不变性 $\Tr(h \circ f \circ h^{-1}) = \Tr(f)$：}
 首先为 $A^*$ 构造对偶对象 $A$（即证明 $(A^*)^* \iso A$），定义其杯与帽为
 \begin{align*}
   \eta_{A^*} &\coloneqq \gamma_{A, A^*} \circ \eta_A : I \to A^* \otimes A, \\
@@ -2125,7 +2125,7 @@ L &= (\id_A \times \alpha_{B, C, D}) \circ \alpha_{A, B \times C, D} \circ \bigl
 \end{solution}
 
 \begin{solution}[12.6]
-\textbf{（1）Haskell 并集错误验证器 \texttt{Validation e} 与表单校验对比：}
+\textbf{(1)Haskell 并集错误验证器 \texttt{Validation e} 与表单校验对比：}
 
 注意到为 \texttt{Validation e} 实现 \texttt{LaxMonoidal} 仅需 \texttt{Semigroup e}（因 \texttt{unit = Success ()} 并不需要错误幺元 \texttt{mempty}，仅在两侧均为 \texttt{Failure} 时用 \texttt{(<>)} 合并错误）。由于 \texttt{Applicative} 实例直接由 \texttt{pureFromLax}/\texttt{apFromLax} 导出，它能并行评估全部校验分支并收集所有错误；相比之下，\texttt{Either e} 的 \texttt{Applicative} 必须与其 \texttt{Monad} 的串行短路语义相容，因此遇到首个 \texttt{Left} 便提前终止。
 
@@ -2199,7 +2199,7 @@ mkUserEither name age =
 （注：\texttt{Validation e} 无法配备与此 \texttt{Applicative} 相容的 \texttt{Monad} 实例：若 \texttt{ap} 由 \texttt{(>>=)} 导出，则 \texttt{Failure e1 >>= k} 在没有 \texttt{a} 可传给 \texttt{k} 时只能立即短路返回 \texttt{Failure e1}，绝无可能得到 \texttt{Failure (e1 <> e2)}。）
 
 \medskip
-\noindent\textbf{（2）TypeScript 复数紧闭矩阵引擎、全 4 支 Pauli 隐形传态与自动断言：}
+\noindent\textbf{(2)TypeScript 复数紧闭矩阵引擎、全 4 支 Pauli 隐形传态与自动断言：}
 
 下面将第~\ref{ch:12}~章代码镜像的紧闭引擎升级为复数矩阵 \texttt{CMat}，并按例~\ref{ex:ch12-teleportation} 实现完整归一化因子 $\frac{1}{2}$ 与共轭转置校正 $U_k^\dagger$（特别注意 $(XZ)^\dagger = ZX = -XZ$），同时对 $d = 2, 3$ 的蛇形等式及非方阵 $A \in \C^{2 \times 3},\; B \in \C^{3 \times 2}$ 的迹循环性 $\Tr(AB) = \Tr(BA)$ 执行自动断言：
 

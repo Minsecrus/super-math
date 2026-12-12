@@ -16,13 +16,13 @@
 \[
   \Var_{\mathrm{anti}} = \frac{1}{2}\Bigl(\frac{4}{45} - \frac{7}{90}\Bigr) = \frac{1}{180},
 \]
-而两次独立抽样平均的方差为 $\frac{1}{2}\cdot\frac{4}{45} = \frac{2}{45} = \frac{8}{180}$，对偶采样在同等函数求值次数下将方差严格缩减了 $8$ 倍！
+而两次独立抽样平均的方差为 $\frac{1}{2}\cdot\frac{4}{45} = \frac{2}{45} = \frac{8}{180}$，对偶采样在同等函数求值次数下将方差严格缩减了 $8$ 倍。
 
 (b) 取控制变量 $Z = U$（$\E[Z] = \frac{1}{2}$，$\Var(Z) = \frac{1}{12}$）。计算协方差：
 \[
   \Cov(U^2, U) = \E[U^3] - \E[U^2]\E[U] = \frac{1}{4} - \frac{1}{3}\cdot\frac{1}{2} = \frac{1}{12}.
 \]
-由命题~\ref{prop:ch10-cv-strat}(1)，最优系数 $c^* = \frac{\Cov(U^2, U)}{\Var(U)} = \frac{1/12}{1/12} = 1$；相关系数平方为 $\rho^2 = \frac{(1/12)^2}{(4/45)(1/12)} = \frac{15}{16} = 0.9375$；单样本最优控制变量估计 $U^2 - (U - \frac{1}{2})$ 的方差骤降至
+由命题~\ref{prop:ch10-cv-strat}(1)，最优系数 $c^* = \frac{\Cov(U^2, U)}{\Var(U)} = \frac{1/12}{1/12} = 1$；相关系数平方为 $\rho^2 = \frac{(1/12)^2}{(4/45)(1/12)} = \frac{15}{16} = 0.9375$；单样本最优控制变量估计 $U^2 - (U - \frac{1}{2})$ 的方差降至
 \[
   \Var(X_{c^*}) = (1 - \rho^2)\Var(U^2) = \frac{1}{16}\cdot\frac{4}{45} = \frac{1}{180},
 \]
@@ -63,7 +63,7 @@
   = \frac{1}{(5+\mu)\sqrt{2\pi}}
   \exp\!\left(\frac{(\mu - 5)^2}{2} - 25\right).
 \]
-指数项 $(\mu - 5)^2 / 2 - 25$ 关于 $\mu$ 在 $\mu = 5$ 处达到全局极小值 $-25$（与 $p^2 \propto e^{-25}$ 同阶，故 $\E_{q_5}[W^2]/p^2 = O(1)$，将相对方差相比朴素 MC 压低了逾 $10^6$ 倍）！而若继续把均值推远至 $\mu = 10$，则 $(\mu-5)^2/2 = +12.5$，二阶矩反而暴增 $e^{12.5} \approx 2.7\times 10^5$ 倍：原因是真实积分质量集中在刚刚越过阈值 $y \in [5, 5.5]$ 的窄带内，而 $q_{10}$ 在该处密度极稀薄，偶发落入该窄带的样本携带天文数字权重 $\exp(-10\cdot 5 + 50) = 1 \gg p$，导致方差反弹爆炸。
+指数项 $(\mu - 5)^2 / 2 - 25$ 关于 $\mu$ 在 $\mu = 5$ 处达到全局极小值 $-25$（与 $p^2 \propto e^{-25}$ 同阶，故 $\E_{q_5}[W^2]/p^2 = O(1)$，将相对方差相比朴素 MC 降低了逾 $10^6$ 倍）。而若继续把均值推远至 $\mu = 10$，则 $(\mu-5)^2/2 = +12.5$，二阶矩反而增大 $e^{12.5} \approx 2.7\times 10^5$ 倍：原因是真实积分质量集中在刚刚越过阈值 $y \in [5, 5.5]$ 的窄带内，而 $q_{10}$ 在该处密度极稀薄，偶发落入该窄带的样本携带极大权重 $\exp(-10\cdot 5 + 50) = 1 \gg p$，导致方差急剧增大。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch10-4}]
@@ -73,7 +73,7 @@
   = \frac{1}{M-1}\sum_{i=1}^{7} (x_i - 0)(x_i^2 - 4)
   = \frac{1}{6}\sum_{i=1}^{7} (x_i^3 - 4x_i) = 0,
 \]
-因为 $x_i^3 - 4x_i$ 是关于原点的奇函数，正负成对样本精确抵消！于是集合卡尔曼增益 $\widehat{K} = \frac{\widehat{P}_{xy}}{\widehat{P}_{yy} + R} = 0$，导致无论实测值 $y_{\mathrm{obs}}=4$ 多么精确（即便 $R \to 0$），所有集合成员更新量为零、纹丝不动。
+因为 $x_i^3 - 4x_i$ 是关于原点的奇函数，正负成对样本精确抵消。于是集合卡尔曼增益 $\widehat{K} = \frac{\widehat{P}_{xy}}{\widehat{P}_{yy} + R} = 0$，导致无论实测值 $y_{\mathrm{obs}}=4$ 多么精确（即便 $R \to 0$），所有集合成员更新量为零。
 
 (b) 将集合整体右移 $1$ 变为 $\tilde{x}_i = x_i + 1$（均值 $\bar{\tilde{x}} = 1$），则 $\tilde{y}_i = (x_i+1)^2 = x_i^2 + 2x_i + 1$，均值 $\bar{\tilde{y}} = 4 + 0 + 1 = 5$。利用中心化偏差 $\tilde{x}_i - 1 = x_i$ 与 $\tilde{y}_i - 5 = (x_i^2 - 4) + 2x_i$：
 \[
@@ -91,9 +91,9 @@
 \begin{solution}[\ref{ex:ch10-5}]
 已知偏差界 $|\E[P_L-P]|\le 2^{-L}$、层差方差 $V_\ell \le 2^{-\ell}$、单样本成本 $C_\ell = 2^\ell$。给定容差 $\varepsilon \in (0, e^{-1})$：
 
-\textbf{第一步：构造 $L$ 与 $N_\ell$}。取最细层数 $L := \lceil \log_2(\sqrt{2}/\varepsilon) \rceil$，则 $2^{-L} \le \varepsilon/\sqrt{2}$，故偏差平方 $(\E[P_L-P])^2 \le \frac{1}{2}\varepsilon^2$，且 $2^L < 2\sqrt{2}\,\varepsilon^{-1}$。注意到每层乘积 $\sqrt{V_\ell C_\ell} \le \sqrt{2^{-\ell}\cdot 2^\ell} = 1$，故求和 $S_L := \sum_{\ell=0}^L \sqrt{V_\ell C_\ell} \le L+1$。在每层 $\ell=0,\dots,L$ 取整数样本量
+\textbf{第一步：构造 $L$ 与 $N_\ell$}。取最细层数 $L \coloneqq \lceil \log_2(\sqrt{2}/\varepsilon) \rceil$，则 $2^{-L} \le \varepsilon/\sqrt{2}$，故偏差平方 $(\E[P_L-P])^2 \le \frac{1}{2}\varepsilon^2$，且 $2^L < 2\sqrt{2}\,\varepsilon^{-1}$。注意到每层乘积 $\sqrt{V_\ell C_\ell} \le \sqrt{2^{-\ell}\cdot 2^\ell} = 1$，故求和 $S_L \coloneqq \sum_{\ell=0}^L \sqrt{V_\ell C_\ell} \le L+1$。在每层 $\ell=0,\dots,L$ 取整数样本量
 \[
-  N_\ell := \left\lceil 2\varepsilon^{-2} (L+1)\,2^{-\ell} \right\rceil.
+  N_\ell \coloneqq \left\lceil 2\varepsilon^{-2} (L+1)\,2^{-\ell} \right\rceil.
 \]
 
 \textbf{第二步：验证 MSE 与总成本上界}。抽样方差满足
@@ -115,7 +115,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch10-6}]
-对于 (a)，重要性对数权重直接按对数密度差 $\log w(y) = -\frac{1}{2}\sum_{j=1}^d y_j^2 + \frac{1}{2\sigma^2}\sum_{j=1}^d y_j^2 + d\log\sigma$ 并采用第~1 章的平移稳定 Log-Sum-Exp 计算归一化权重，彻底杜绝 $d=100$ 下的浮点下溢。对于 (b)，令 RBF 核 $k(x,x') = \sigma_f^2 \exp\bigl(-\frac{(x-x')^2}{2\ell^2}\bigr)$，利用 Cholesky 分解高效计算定理~\ref{thm:ch10-gp-posterior} 中的对数边缘似然 \eqref{eq:ch10-gp-lml} 与后验方差。自包含验证程序如下：
+对于 (a)，重要性对数权重直接按对数密度差 $\log w(y) = -\frac{1}{2}\sum_{j=1}^d y_j^2 + \frac{1}{2\sigma^2}\sum_{j=1}^d y_j^2 + d\log\sigma$ 并采用第~1 章的平移稳定 Log-Sum-Exp 计算归一化权重，避免了 $d=100$ 下的浮点下溢。对于 (b)，令 RBF 核 $k(x,x') = \sigma_f^2 \exp\bigl(-\frac{(x-x')^2}{2\ell^2}\bigr)$，利用 Cholesky 分解高效计算定理~\ref{thm:ch10-gp-posterior} 中的对数边缘似然 \eqref{eq:ch10-gp-lml} 与后验方差。自包含验证程序如下：
 
 \begin{pythoncode}
 import numpy as np
@@ -193,5 +193,5 @@ GP opt: sf=0.795 ell=0.240
 x=0.4: mu=+0.650 (true=+0.588) var=0.0042
 x=2.0: mu=-0.000 var=0.6318 (prior=0.6318)
 \end{verbatim}
-两项诊断与理论严丝合缝：(a) 在仅 $20\%$ 标准差偏差下，实测 $\mathrm{ESS}/N$ 从 $d=2$ 的 $90.67\%$ 沿理论指数曲线一路跌落至 $d=100$ 的 $0.73\%$（理论 $0.74\%$），直观警示了高维重要性采样与粒子滤波的退化风险；(b) 通过极大化对数边缘似然自动标定出 $\sigma_f = 0.795,\ \ell = 0.240$，在内插点 $x=0.4$ 处预测均值 $+0.650$ 紧贴含噪真值 $+0.588$ 且后验方差缩窄至 $0.0042$，而在远离观测区的外推点 $x=2.0$ 处后验均值平滑归零、后验方差精确恢复至先验方差 $0.6318$。
+两项诊断结果与理论高度一致：(a) 在仅 $20\%$ 标准差偏差下，实测 $\mathrm{ESS}/N$ 从 $d=2$ 的 $90.67\%$ 沿理论指数曲线降至 $d=100$ 的 $0.73\%$（理论 $0.74\%$），直观警示了高维重要性采样与粒子滤波的退化风险；(b) 通过极大化对数边缘似然自动标定出 $\sigma_f = 0.795,\ \ell = 0.240$，在内插点 $x=0.4$ 处预测均值 $+0.650$ 紧贴含噪真值 $+0.588$ 且后验方差缩窄至 $0.0042$，而在远离观测区的外推点 $x=2.0$ 处后验均值平滑归零、后验方差精确恢复至先验方差 $0.6318$。
 \end{solution}

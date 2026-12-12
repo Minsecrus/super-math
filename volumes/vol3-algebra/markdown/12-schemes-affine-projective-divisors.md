@@ -142,7 +142,7 @@ $$
 ### 12.2.2 扭转层与 Hilbert 多项式
 
 > [!NOTE] 定义 12.13（扭转层）
-> 设 $M = \bigoplus_{d \in {\mathbb{Z}}} M_d$ 为分次 $S$-模，令 $M(n)_d = M_{n+d}$。$\operatorname{Proj} S$ 上的层 $\widetilde M$ 由 $\widetilde M(D_+(f)) = M_{(f)}$（$M_f$ 的零次部分）确定。${\mathcal{O}}(n) := \widetilde{S(n)}$ 称为**扭转层**（twisting sheaf）。
+> 设 $M = \bigoplus_{d \in {\mathbb{Z}}} M_d$ 为分次 $S$-模，令 $M(n)_d = M_{n+d}$。$\operatorname{Proj} S$ 上的层 $\widetilde M$ 由 $\widetilde M(D_+(f)) = M_{(f)}$（$M_f$ 的零次部分）确定。${\mathcal{O}}(n) \coloneqq \widetilde{S(n)}$ 称为**扭转层**（twisting sheaf）。
 
 在 ${\mathbb{P}}^n_A$ 上，$S(m)_{(x_i)} = x_i^m S_{(x_i)}$ 是秩 $1$ 的自由 $S_{(x_i)}$-模，故 ${\mathcal{O}}(m)$ 局部同构于 ${\mathcal{O}}$，从 $D_+(x_i)$ 到 $D_+(x_j)$ 的转移函数是 $(x_i/x_j)^m$；由此 ${\mathcal{O}}(m) \otimes {\mathcal{O}}(m') \cong {\mathcal{O}}(m + m')$。
 
@@ -230,7 +230,7 @@ $$
 ### 12.2.4 Grassmannian 与 Plücker 嵌入
 
 > [!NOTE] 定义 12.21（Grassmannian 与 Plücker 坐标）
-> 设 $0 < r < n$。$k^n$ 的全体 $r$ 维子空间之集记为 $\operatorname{Gr}(r, n)$（常记作 $\operatorname{Gr}(k, n)$，此处 $k$ 已用于表示域）。对秩为 $r$ 的 $r \times n$ 矩阵 $M$，其行空间 $W$ 的 **Plücker 坐标**是全部 $r$ 阶子式 $p_J(M)$（$J \subseteq \{1, \dots, n\}$，$|J| = r$），即 $w_1 \wedge \cdots \wedge w_r$ 在 $\bigwedge^r k^n$ 的基 $e_J$ 下的坐标（第 1.3 节），$w_i$ 为 $M$ 的行。换基 $M \mapsto gM$（$g \in \mathrm{GL}_r(k)$）使全部子式乘以 $\det g$，故得良定的 **Plücker 映射** $\operatorname{Gr}(r, n) \to {\mathbb{P}}^N_k$，$N = \binom{n}{r} - 1$。其在实域上的光滑流形构造（记作 $\operatorname{Gr}_k({\mathbb{R}}^N)$）见卷四·第 14 章，在流形优化中的应用见卷六·第 13 章（后者记作 $\operatorname{Gr}(n, p)$，两个参数次序与本卷相反）。
+> 设 $0 < r < n$。$k^n$ 的全体 $r$ 维子空间之集记为 $\operatorname{Gr}(r, n)$（常记作 $\operatorname{Gr}(k, n)$，此处 $k$ 已用于表示域）。对秩为 $r$ 的 $r \times n$ 矩阵 $M$，其行空间 $W$ 的 **Plücker 坐标**是全部 $r$ 阶子式 $p_J(M)$（$J \subseteq \{1, \dots, n\}$，$|J| = r$），即 $w_1 \wedge \cdots \wedge w_r$ 在 $\bigwedge^r k^n$ 的基 $e_J$ 下的坐标（第 1.3 节），$w_i$ 为 $M$ 的行。换基 $M \mapsto gM$（$g \in \mathrm{GL}_r(k)$）使全部子式乘以 $\det g$，故得良定义的 **Plücker 映射** $\operatorname{Gr}(r, n) \to {\mathbb{P}}^N_k$，$N = \binom{n}{r} - 1$。其在实域上的光滑流形构造（记作 $\operatorname{Gr}_k({\mathbb{R}}^N)$）见卷四·第 14 章，在流形优化中的应用见卷六·第 13 章（后者记作 $\operatorname{Gr}(n, p)$，两个参数次序与本卷相反）。
 
 > [!IMPORTANT] 命题 12.22
 > (1) 若 $\omega = w_1 \wedge \cdots \wedge w_r \ne 0$，则 $W = \{v \in k^n : v \wedge \omega = 0\}$；因而 Plücker 映射是单射。
@@ -327,7 +327,7 @@ flowchart LR
 > [!IMPORTANT] 定理 12.30（$\operatorname{Cl} {\mathbb{P}}^n_k \cong {\mathbb{Z}}$）
 > 映射 $\deg : \operatorname{Div} {\mathbb{P}}^n_k \to {\mathbb{Z}}$，$V_+(g) \mapsto \deg g$（$g$ 不可约齐次）诱导同构 $\operatorname{Cl} {\mathbb{P}}^n_k \cong {\mathbb{Z}}$，由超平面类生成。
 
-**证明.** ${\mathbb{P}}^n_k$ 的素除子对应 $S = k[x_0, \dots, x_n]$ 中高度 $1$ 的齐次素理想；它含非零齐次元，因而含其某个（必为齐次的）不可约因子 $g$，由高度得它等于 $(g)$。故素除子恰为 $V_+(g)$，$g$ 不可约齐次，在相差常数的意义下唯一；$\deg$ 良定。$K({\mathbb{P}}^n_k)$ 由同次齐次多项式之商 $f = G/H$ 组成。在 $V_+(g)$ 与之相交的某个仿射卡 $D_+(x_i)$ 中把 $G, H$ 去齐次化，可见 $v_{V_+(g)}(f)$ 等于 $g$ 在 $G$ 中的重数减去在 $H$ 中的重数，故 $\deg \operatorname{div}(f) = \deg G - \deg H = 0$。反之若 $D = \sum n_i V_+(g_i)$ 满足 $\sum n_i \deg g_i = 0$，则 $f = \prod g_i^{n_i}$ 是零次齐次分式，$\operatorname{div}(f) = D$。所以主除子恰为 $\operatorname{ker}(\deg)$，而超平面的次数为 $1$。 $\blacksquare$
+**证明.** ${\mathbb{P}}^n_k$ 的素除子对应 $S = k[x_0, \dots, x_n]$ 中高度 $1$ 的齐次素理想；它含非零齐次元，因而含其某个（必为齐次的）不可约因子 $g$，由高度得它等于 $(g)$。故素除子恰为 $V_+(g)$，$g$ 不可约齐次，在相差常数的意义下唯一；$\deg$ 良定义。$K({\mathbb{P}}^n_k)$ 由同次齐次多项式之商 $f = G/H$ 组成。在 $V_+(g)$ 与之相交的某个仿射卡 $D_+(x_i)$ 中把 $G, H$ 去齐次化，可见 $v_{V_+(g)}(f)$ 等于 $g$ 在 $G$ 中的重数减去在 $H$ 中的重数，故 $\deg \operatorname{div}(f) = \deg G - \deg H = 0$。反之若 $D = \sum n_i V_+(g_i)$ 满足 $\sum n_i \deg g_i = 0$，则 $f = \prod g_i^{n_i}$ 是零次齐次分式，$\operatorname{div}(f) = D$。所以主除子恰为 $\operatorname{ker}(\deg)$，而超平面的次数为 $1$。 $\blacksquare$
 
 > [!NOTE] 定义 12.31（Cartier 除子）
 > 整概形 $X$ 上的 **Cartier 除子**（Cartier divisor）是族 $\{(U_i, f_i)\}$，其中 $U_i$ 构成开覆盖，$f_i \in K^\times$ 且 $f_i/f_j \in {\mathcal{O}}_X(U_i \cap U_j)^\times$；两族若并起来仍满足此条件则视为相同。它们在乘法下成群 $\operatorname{CDiv} X$，主 Cartier 除子形如 $\{(X, f)\}$，商群记为 $\operatorname{CaCl} X$。Cartier 除子 $D$ 决定可逆层 ${\mathcal{O}}_X(D) \subseteq K$，在 $U_i$ 上由 $f_i^{-1}$ 生成。
@@ -338,7 +338,7 @@ flowchart LR
 >   (2) $\{(U_i, f_i)\} \mapsto \sum_Y v_Y(f_i)\, Y$（对每个 $Y$ 取与之相交的 $U_i$）是单同态 $\operatorname{CDiv} X \to \operatorname{Div} X$，把主除子映为主除子。
 >   (3) 若 $X$ 的每个局部环都是唯一分解整环（例如 $X$ 是域上的光滑簇，此时局部环是正则局部环，而正则局部环是唯一分解整环，证明从略），则 (2) 是同构，从而 $\operatorname{Pic} X \cong \operatorname{CaCl} X \cong \operatorname{Cl} X$。
 
-**证明要点.** (1) 整概形上的可逆层都可嵌入常值层 $K$；选定局部平凡化即得一个 Cartier 除子，不同选择相差主除子。(2) $f_i/f_j$ 是 $U_i \cap U_j$ 上的单位，赋值相同，故良定。若像为零，则每个 $f_i$ 在 $U_i$ 上无零点无极点，由代数 Hartogs 性质 $f_i, f_i^{-1} \in {\mathcal{O}}(U_i)$，即该 Cartier 除子平凡。(3) 设 $Y$ 为素除子，$x \in X$。若 $x \notin Y$，在 $U_x = X \setminus Y$ 上取 $f_x = 1$。若 $x \in Y$，$Y$ 对应 ${\mathcal{O}}_{X,x}$ 中高度 $1$ 的素理想，在唯一分解整环中它是主理想 $(f_x)$；$\operatorname{div}(f_x)$ 在 $x$ 附近等于 $Y$ 加上不经过 $x$ 的有限个素除子，去掉它们得 $x$ 的开邻域 $U_x$。这些 $(U_x, f_x)$ 构成 Cartier 除子，像为 $Y$。 $\blacksquare$
+**证明要点.** (1) 整概形上的可逆层都可嵌入常值层 $K$；选定局部平凡化即得一个 Cartier 除子，不同选择相差主除子。(2) $f_i/f_j$ 是 $U_i \cap U_j$ 上的单位，赋值相同，故良定义。若像为零，则每个 $f_i$ 在 $U_i$ 上无零点无极点，由代数 Hartogs 性质 $f_i, f_i^{-1} \in {\mathcal{O}}(U_i)$，即该 Cartier 除子平凡。(3) 设 $Y$ 为素除子，$x \in X$。若 $x \notin Y$，在 $U_x = X \setminus Y$ 上取 $f_x = 1$。若 $x \in Y$，$Y$ 对应 ${\mathcal{O}}_{X,x}$ 中高度 $1$ 的素理想，在唯一分解整环中它是主理想 $(f_x)$；$\operatorname{div}(f_x)$ 在 $x$ 附近等于 $Y$ 加上不经过 $x$ 的有限个素除子，去掉它们得 $x$ 的开邻域 $U_x$。这些 $(U_x, f_x)$ 构成 Cartier 除子，像为 $Y$。 $\blacksquare$
 
 于是 $\operatorname{Pic} {\mathbb{P}}^n_k \cong {\mathbb{Z}}$，由 ${\mathcal{O}}(1)$ 生成（${\mathbb{P}}^n_k$ 与 ${\mathbb{A}}^n_k$ 的局部环都是多项式环的局部化，因而是唯一分解整环，定理 12.32(3) 适用；超平面 $V_+(x_0)$ 对应的 Cartier 除子在 $D_+(x_i)$ 上取 $x_0/x_i$，其可逆层同构于 ${\mathcal{O}}(1)$），$\operatorname{Pic} {\mathbb{A}}^n_k = 0$。
 

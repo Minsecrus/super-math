@@ -41,7 +41,7 @@
   \item $p=1,3$：$p=1$ 时 $p(p-1)=0$，故 $\tau|_{p=1} = -*$；$p=3$ 时 $p(p-1)=6$，$i^6=-1$，故 $\tau|_{p=3} = +*$。从而对 $\alpha\in\Omega^1$ 有 $\tau^2\alpha = \tau(-*\alpha) = (+*)(-*\alpha) = -*^2\alpha = -(-1)\alpha = \alpha$，对 $p=3$ 同理；
   \item $p=2$：$p(p-1)=2$，$i^2=-1$，故 $\tau = +*$，因 $*^2=+1$，得 $\tau^2 = +1$。
 \end{itemize}
-其次验证 $\tau(\dd+\dd^*) = -(\dd+\dd^*)\tau$。在偶数维 $4$-流形上 $\dd^* = -*\dd*$。对 $\alpha\in\Omega^p$，记 $\epsilon_p := i^{p(p-1)+2}$，易见 $\epsilon_p \in \{+1,-1\}$ 且 $\epsilon_{4-p} = (-1)^p \epsilon_p$，同时直接核对各 $p$ 知 $\epsilon_{p+1} = (-1)^p \epsilon_p$（因为 $(p+1)p - p(p-1) = 2p$，$i^{2p} = (-1)^p$）。于是
+其次验证 $\tau(\dd+\dd^*) = -(\dd+\dd^*)\tau$。在偶数维 $4$-流形上 $\dd^* = -*\dd*$。对 $\alpha\in\Omega^p$，记 $\epsilon_p \coloneqq i^{p(p-1)+2}$，易见 $\epsilon_p \in \{+1,-1\}$ 且 $\epsilon_{4-p} = (-1)^p \epsilon_p$，同时直接核对各 $p$ 知 $\epsilon_{p+1} = (-1)^p \epsilon_p$（因为 $(p+1)p - p(p-1) = 2p$，$i^{2p} = (-1)^p$）。于是
 \begin{align*}
   (\tau\dd)\alpha &= \epsilon_{p+1}*\dd\alpha, \\
   (\dd^*\tau)\alpha &= -*\dd*\bigl(\epsilon_p *\alpha\bigr)
@@ -107,12 +107,12 @@
 \begin{itemize}
   \item 当 $d\ge 0$ 时，由 Kodaira/Bott 消失定理知 $H^1(\CP^2,\OO(d))=H^2(\CP^2,\OO(d))=0$，而 $H^0(\CP^2,\OO(d))$ 为三元 $d$ 次齐次多项式空间，维数恰为 $\binom{d+2}{2} = \frac{(d+2)(d+1)}{2}$。
   \item 当 $d=-1,-2$ 时，公式给出 $\chi=0$，与 $H^q(\CP^2,\OO(d))=0$（$\forall q$）吻合。
-  \item 当 $d\le -3$ 时，因典范线丛 $K_{\CP^2} = \OO(-3)$，Serre 对偶给出 $H^2(\CP^2,\OO(d)) \iso H^0(\CP^2,\OO(-3-d))^*$，而 $H^0=H^1=0$，故 $\chi = \dim H^2(\CP^2,\OO(d)) = \binom{(-3-d)+2}{2} = \frac{(-d-1)(-d-2)}{2} = \frac{(d+2)(d+1)}{2}$，与 HRR 公式精确一致！
+  \item 当 $d\le -3$ 时，因典范线丛 $K_{\CP^2} = \OO(-3)$，Serre 对偶给出 $H^2(\CP^2,\OO(d)) \iso H^0(\CP^2,\OO(-3-d))^*$，而 $H^0=H^1=0$，故 $\chi = \dim H^2(\CP^2,\OO(d)) = \binom{(-3-d)+2}{2} = \frac{(-d-1)(-d-2)}{2} = \frac{(d+2)(d+1)}{2}$，与 HRR 公式精确一致。
 \end{itemize}
 \end{solution}
 
 \begin{solution}[19.5]
-（1）记 $h\in H^2(\CP^3;\Z)$ 为超平面类，$i: X_d \into \CP^3$ 为嵌入，$h_X = i^*h$ 满足 $\int_{X_d} h_X^2 = d$。由法丛正合列 $0\to TX_d \to T\CP^3|_{X_d} \to \OO(d)|_{X_d} \to 0$ 及 $c(T\CP^3)=(1+h)^4$，在 $H^*(X_d;\Z)$ 中截断至 $h_X^2$ 项计算：
+(1) 记 $h\in H^2(\CP^3;\Z)$ 为超平面类，$i: X_d \into \CP^3$ 为嵌入，$h_X = i^*h$ 满足 $\int_{X_d} h_X^2 = d$。由法丛正合列 $0\to TX_d \to T\CP^3|_{X_d} \to \OO(d)|_{X_d} \to 0$ 及 $c(T\CP^3)=(1+h)^4$，在 $H^*(X_d;\Z)$ 中截断至 $h_X^2$ 项计算：
 \begin{align*}
   c(TX_d) &= (1+h_X)^4 (1+dh_X)^{-1} \\
   &= \bigl(1 + 4h_X + 6h_X^2\bigr)\bigl(1 - dh_X + d^2 h_X^2\bigr) \\
@@ -129,7 +129,7 @@
   \int_{X_d} p_1(TX_d) = d(4 - d^2).
 \]
 
-（2）由 Lefschetz 超平面定理知 $X_d$ 单连通，故 $H^2(X_d;\Z)$ 无挠，且 $w_2(TX_d) \equiv c_1(TX_d) = (4-d)h_X \pmod 2$。由于 $h_X$ 是 $H^2(X_d;\Z)$ 中不可被 $2$ 整除的元素（由 Lefschetz 超平面定理，$H_2(X_d;\Z)\to H_2(\CP^3;\Z)\iso\Z$ 满射；取 $S\in H_2(X_d;\Z)$ 映到直线类 $[\CP^1]$，则 $\langle h_X, S\rangle = \langle h, [\CP^1]\rangle = 1$，再结合 $H^3(X_d;\Z)$ 无挠与万有系数定理知 $h_X$ 的模 $2$ 约化非零），$w_2(TX_d)=0$ 当且仅当 $4-d \equiv 0 \pmod 2$，即 $d$ 为\textbf{偶数}。对偶数 $d = 2m$（$m\ge 1$），$X_d$ 是闭单连通 Spin 4-流形，由公式得
+(2) 由 Lefschetz 超平面定理知 $X_d$ 单连通，故 $H^2(X_d;\Z)$ 无挠，且 $w_2(TX_d) \equiv c_1(TX_d) = (4-d)h_X \pmod 2$。由于 $h_X$ 是 $H^2(X_d;\Z)$ 中不可被 $2$ 整除的元素（由 Lefschetz 超平面定理，$H_2(X_d;\Z)\to H_2(\CP^3;\Z)\iso\Z$ 满射；取 $S\in H_2(X_d;\Z)$ 映到直线类 $[\CP^1]$，则 $\langle h_X, S\rangle = \langle h, [\CP^1]\rangle = 1$，再结合 $H^3(X_d;\Z)$ 无挠与万有系数定理知 $h_X$ 的模 $2$ 约化非零），$w_2(TX_d)=0$ 当且仅当 $4-d \equiv 0 \pmod 2$，即 $d$ 为\textbf{偶数}。对偶数 $d = 2m$（$m\ge 1$），$X_d$ 是闭单连通 Spin 4-流形，由公式得
 \begin{align*}
   \Ahat(X_d) &= -\frac{1}{24}\int_{X_d} p_1(TX_d)
   = \frac{d(d^2 - 4)}{24} = \frac{m(m^2 - 1)}{3}, \\
@@ -138,7 +138,7 @@
 \end{align*}
 核对：$m=1$（二次曲面 $X_2 \iso S^2\times S^2$）时 $\Ahat(X_2)=0,\ \sigma(X_2)=0$；$m=2$（$K3$ 曲面 $X_4$）时 $\Ahat(X_4)=2,\ \sigma(X_4)=-16$。
 
-（3）当 $d=2m \ge 4$（即 $m \ge 2$）时，显然 $\Ahat(X_d) = \frac{m(m^2-1)}{3} \ge 2 > 0$。因 $X_d$ 为紧连通 Spin 流形且 $\Ahat(X_d)\neq 0$，直接应用推论~\ref{cor:ch19-psc-obstruction} 即证 $X_d$ 不允许任何正标量曲率黎曼度规。
+(3) 当 $d=2m \ge 4$（即 $m \ge 2$）时，显然 $\Ahat(X_d) = \frac{m(m^2-1)}{3} \ge 2 > 0$。因 $X_d$ 为紧连通 Spin 流形且 $\Ahat(X_d)\neq 0$，直接应用推论~\ref{cor:ch19-psc-obstruction} 即证 $X_d$ 不允许任何正标量曲率黎曼度规。
 \end{solution}
 
 \begin{solution}[19.6]

@@ -11,7 +11,7 @@
 \[
 \int_M \omega^n = \int_M \dd(\beta \wedge \omega^{n-1}) = \int_{\partial M} \beta \wedge \omega^{n-1} = 0.
 \]
-但这与 $\omega^n$ 是处处非零的体积形式（在典范定向下 $\int_M \omega^n > 0$）矛盾！故闭辛流形上的 $\omega$ 必非恰当，即 $[\omega] \neq 0 \in H^2_{\dR}(M)$。
+但这与 $\omega^n$ 是处处非零的体积形式（在典范定向下 $\int_M \omega^n > 0$）矛盾。故闭辛流形上的 $\omega$ 必非恰当，即 $[\omega] \neq 0 \in H^2_{\dR}(M)$。
 
 对 $n \ge 2$，球面 $S^{2n}$ 满足 $H^2_{\dR}(S^{2n}) = 0$，即 $S^{2n}$ 上任何闭 $2$-形式都是恰当的。由上述结论即知 $S^{2n}$（$n \ge 2$）不能赋予任何辛形式。
 \end{solution}
@@ -25,7 +25,7 @@
   = \int_\gamma \dd H
   = \int_0^{2\pi} \dd t = 2\pi,
 \]
-矛盾！也可从极值原理看：紧流形 $T^2$ 上任何光滑函数 $H$ 必有临界点（极大值点），该点处 $X_H = 0$，而 $X = \partial_{\theta_1}$ 处处非零。
+矛盾。也可从极值原理看：紧流形 $T^2$ 上任何光滑函数 $H$ 必有临界点（极大值点），该点处 $X_H = 0$，而 $X = \partial_{\theta_1}$ 处处非零。
 
 $X = \partial_{\theta_1}$ 的时间-$\alpha$ 流为 $\varphi_\alpha(\theta_1, \theta_2) = (\theta_1 + \alpha \bmod 2\pi,\; \theta_2)$。当 $\alpha \notin 2\pi\Z$ 时，对所有点均有 $\theta_1 + \alpha \not\equiv \theta_1 \pmod{2\pi}$，故 $\varphi_\alpha$ 没有任何不动点。
 \end{solution}
@@ -61,9 +61,9 @@ $X = \partial_{\theta_1}$ 的时间-$\alpha$ 流为 $\varphi_\alpha(\theta_1, \t
 \end{solution}
 
 \begin{solution}[8.4]
-记 $\R^{2n+2}$ 上的径向 Liouville 向量场为 $Y := \frac{1}{2}\sum_{k=1}^{n+1}(x_k\partial_{x_k} + y_k\partial_{y_k})$，其与标准辛形式 $\omega_0 = \sum_{k=1}^{n+1} \dd x_k\wedge\dd y_k$ 的缩并恰为
+记 $\R^{2n+2}$ 上的径向 Liouville 向量场为 $Y \coloneqq \frac{1}{2}\sum_{k=1}^{n+1}(x_k\partial_{x_k} + y_k\partial_{y_k})$，其与标准辛形式 $\omega_0 = \sum_{k=1}^{n+1} \dd x_k\wedge\dd y_k$ 的缩并恰为
 \[
-\tilde\alpha := \iota_Y\omega_0
+\tilde\alpha \coloneqq \iota_Y\omega_0
 = \frac{1}{2}\sum_{k=1}^{n+1}(x_k\,\dd y_k - y_k\,\dd x_k),
 \]
 且 $\alpha = i^*\tilde\alpha$（$i\colon S^{2n+1}\into\R^{2n+2}$）。直接求外微分得 $\dd\tilde\alpha = \omega_0$，于是
@@ -81,17 +81,17 @@ $X = \partial_{\theta_1}$ 的时间-$\alpha$ 流为 $\varphi_\alpha(\theta_1, \t
 
 为求 Reeb 向量场 $R$，考虑切于 $S^{2n+1}$ 的向量场
 \[
-R := 2\sum_{k=1}^{n+1}\left(x_k\frac{\partial}{\partial y_k} - y_k\frac{\partial}{\partial x_k}\right).
+R \coloneqq 2\sum_{k=1}^{n+1}\left(x_k\frac{\partial}{\partial y_k} - y_k\frac{\partial}{\partial x_k}\right).
 \]
 首先，$R(\sum(x_k^2+y_k^2)) = 0$，故 $R$ 切于 $S^{2n+1}$；其次，在 $S^{2n+1}$ 上计算
 \[
 \alpha(R) = \frac{1}{2}\sum_{k=1}^{n+1} 2(x_k^2 + y_k^2) = |z|^2 = 1;
 \]
-再次，$\iota_R(\dd\tilde\alpha) = \iota_R\omega_0 = -2\sum_{k=1}^{n+1}(x_k\dd x_k + y_k\dd y_k) = -\dd(|z|^2)$，其限制到 $S^{2n+1}$（$|z|^2 \equiv 1$）恒为零，故 $\iota_R\dd\alpha = 0$。由唯一性，$R$ 正是 $\alpha$ 的 Reeb 向量场！在复坐标 $z_k = x_k + iy_k$ 下，$R(z) = 2iz$，其流 $\phi_t(z) = e^{2it}z$ 的全体轨道都是周期为 $\pi$ 的 Hopf 大圆。
+再次，$\iota_R(\dd\tilde\alpha) = \iota_R\omega_0 = -2\sum_{k=1}^{n+1}(x_k\dd x_k + y_k\dd y_k) = -\dd(|z|^2)$，其限制到 $S^{2n+1}$（$|z|^2 \equiv 1$）恒为零，故 $\iota_R\dd\alpha = 0$。由唯一性，$R$ 正是 $\alpha$ 的 Reeb 向量场。在复坐标 $z_k = x_k + iy_k$ 下，$R(z) = 2iz$，其流 $\phi_t(z) = e^{2it}z$ 的全体轨道都是周期为 $\pi$ 的 Hopf 大圆。
 \end{solution}
 
 \begin{solution}[8.5]
-因为线性映射 $A := PM\colon \R^{2n} \to \R^2$ 满射（$M$ 可逆且 $P$ 满射），单位球 $B^{2n}(r)$ 在 $A$ 下的像为
+因为线性映射 $A \coloneqq PM\colon \R^{2n} \to \R^2$ 满射（$M$ 可逆且 $P$ 满射），单位球 $B^{2n}(r)$ 在 $A$ 下的像为
 \[
 A\bigl(B^{2n}(r)\bigr)
 = \bigl\{w \in \R^2 : w^T (A A^T)^{-1} w \le r^2\bigr\}.
@@ -111,7 +111,7 @@ A A^T = \begin{pmatrix} \|u\|^2 & \langle u, v\rangle \\ \langle u, v\rangle & \
   = \langle M^T e_1, J_0 M^T f_1\rangle
   = \langle u, J_0 v\rangle.
 \]
-因为 $J_0$ 是正交矩阵，有 $\|J_0 v\| = \|v\|$ 且 $\langle u, J_0 v\rangle^2$ 与 $\langle u, v\rangle^2$ 之和满足：向量 $v$ 与 $J_0 v$ 相互正交（$\langle v, J_0 v\rangle = 0$）且等长 $\|v\|$！将 $u$ 投影到正交二维子空间 $\operatorname{span}\{v, J_0 v\}$ 上，由 Bessel 不等式立即得
+因为 $J_0$ 是正交矩阵，有 $\|J_0 v\| = \|v\|$ 且 $\langle u, J_0 v\rangle^2$ 与 $\langle u, v\rangle^2$ 之和满足：向量 $v$ 与 $J_0 v$ 相互正交（$\langle v, J_0 v\rangle = 0$）且等长 $\|v\|$。将 $u$ 投影到正交二维子空间 $\operatorname{span}\{v, J_0 v\}$ 上，由 Bessel 不等式立即得
 \[
 \|u\|^2 \ge \frac{\langle u, v\rangle^2}{\|v\|^2}
           + \frac{\langle u, J_0 v\rangle^2}{\|J_0 v\|^2}

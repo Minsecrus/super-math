@@ -17,7 +17,7 @@
 > [!IMPORTANT] 定理 2.2（轨道–稳定子定理）
 > 设 $G$ 作用于 $X$，$x \in X$。则 $\operatorname{Stab}(gx) = g\,\operatorname{Stab}(x)\,g^{-1}$，且 $g\operatorname{Stab}(x) \mapsto gx$ 是 $G$-集同构 $G/\operatorname{Stab}(x) \xrightarrow{\sim} Gx$。特别地，$G$ 有限时 $|Gx| = [G : \operatorname{Stab}(x)]$ 整除 $|G|$；每个传递 $G$-集都同构于某个 $G/H$。
 
-**证明.** 若 $h \in \operatorname{Stab}(x)$，则 $(ghg^{-1})(gx) = gx$，故 $g\operatorname{Stab}(x)g^{-1} \subseteq \operatorname{Stab}(gx)$；对点 $gx$ 与元素 $g^{-1}$ 用同一论证得反向包含。映射 $g\operatorname{Stab}(x) \mapsto gx$ 良定且单：$gx = g'x \iff g^{-1}g' \in \operatorname{Stab}(x) \iff g\operatorname{Stab}(x) = g'\operatorname{Stab}(x)$。它的像是 $Gx$，并且与 $G$ 的左作用交换。 $\blacksquare$
+**证明.** 若 $h \in \operatorname{Stab}(x)$，则 $(ghg^{-1})(gx) = gx$，故 $g\operatorname{Stab}(x)g^{-1} \subseteq \operatorname{Stab}(gx)$；对点 $gx$ 与元素 $g^{-1}$ 用同一论证得反向包含。映射 $g\operatorname{Stab}(x) \mapsto gx$ 良定义且单：$gx = g'x \iff g^{-1}g' \in \operatorname{Stab}(x) \iff g\operatorname{Stab}(x) = g'\operatorname{Stab}(x)$。它的像是 $Gx$，并且与 $G$ 的左作用交换。 $\blacksquare$
 
 > [!IMPORTANT] 引理 2.3（Burnside 引理）
 > 有限群 $G$ 作用于有限集 $X$ 时，轨道个数等于不动点个数的平均值：
@@ -144,7 +144,7 @@ $$
 > \frac{A'(A \cap B)}{A'(A \cap B')} \cong \frac{A \cap B}{(A' \cap B)(A \cap B')} \cong \frac{B'(A \cap B)}{B'(A' \cap B)} .
 > $$
 
-**证明.** $A \cap B$ 正规化 $A'$，故 $A'(A \cap B)$ 是子群；$A' \cap B = A' \cap (A \cap B)$ 与 $A \cap B'$ 都正规于 $A \cap B$，故 $D = (A' \cap B)(A \cap B')$ 正规于 $A \cap B$。定义 $\varphi \colon A'(A \cap B) \to (A \cap B)/D$，$\varphi(ax) = xD$（$a \in A'$，$x \in A \cap B$）。若 $ax = a_1x_1$，则 $x_1x^{-1} = a_1^{-1}a \in A' \cap B \subseteq D$，故 $\varphi$ 良定。由 $(ax)(a_1x_1) = a(xa_1x^{-1})\cdot xx_1$ 与 $xa_1x^{-1} \in A'$ 知 $\varphi$ 是满同态，其核为 $A'D = A'(A \cap B')$。这给出第一个正规性与第一个同构；关于 $B$ 的一侧对称可得。 $\blacksquare$
+**证明.** $A \cap B$ 正规化 $A'$，故 $A'(A \cap B)$ 是子群；$A' \cap B = A' \cap (A \cap B)$ 与 $A \cap B'$ 都正规于 $A \cap B$，故 $D = (A' \cap B)(A \cap B')$ 正规于 $A \cap B$。定义 $\varphi \colon A'(A \cap B) \to (A \cap B)/D$，$\varphi(ax) = xD$（$a \in A'$，$x \in A \cap B$）。若 $ax = a_1x_1$，则 $x_1x^{-1} = a_1^{-1}a \in A' \cap B \subseteq D$，故 $\varphi$ 良定义。由 $(ax)(a_1x_1) = a(xa_1x^{-1})\cdot xx_1$ 与 $xa_1x^{-1} \in A'$ 知 $\varphi$ 是满同态，其核为 $A'D = A'(A \cap B')$。这给出第一个正规性与第一个同构；关于 $B$ 的一侧对称可得。 $\blacksquare$
 
 > [!IMPORTANT] 定理 2.17（Schreier 加细定理）
 > 群 $G$ 的任意两条次正规列都有等价的加细。
@@ -205,7 +205,7 @@ $$
 > [!IMPORTANT] 命题 2.25（分裂判据）
 > 对扩张 $1 \to N \to G \xrightarrow{\pi} Q \to 1$（把 $N$ 视为 $G$ 的正规子群），下列条件等价：(1) 扩张分裂；(2) 存在子群 $K \le G$ 使 $N \cap K = 1$ 且 $NK = G$（称 $K$ 为 $N$ 的**补**，complement）；(3) 存在 $\theta$ 与同构 $N \rtimes_\theta Q \xrightarrow{\sim} G$，它在 $N$ 上为恒等并与到 $Q$ 的投影相容。此时 $\theta(q)(n) = s(q)\,n\,s(q)^{-1}$。
 
-**证明.** (1)$\Rightarrow$(2)：取 $K = s(Q)$；$\pi|_K$ 是同构，故 $N \cap K = 1$，且 $g = \bigl(g\,s(\pi g)^{-1}\bigr)\,s(\pi g) \in NK$。(2)$\Rightarrow$(3)：$\pi|_K \colon K \to Q$ 是同构，令 $s = (\pi|_K)^{-1}$ 与 $\theta(q)(n) = s(q)ns(q)^{-1}$；映射 $(n, q) \mapsto n\,s(q)$ 由 $NK = G$ 与 $N \cap K = 1$ 是双射，而 $n s(q)\, n' s(q') = n\,\bigl(s(q)n's(q)^{-1}\bigr)\,s(qq')$ 说明它是同态。(3)$\Rightarrow$(1)：$q \mapsto (1, q)$ 给出截面。 $\blacksquare$
+**证明.** (1) $\Rightarrow$(2)：取 $K = s(Q)$；$\pi|_K$ 是同构，故 $N \cap K = 1$，且 $g = \bigl(g\,s(\pi g)^{-1}\bigr)\,s(\pi g) \in NK$。(2) $\Rightarrow$(3)：$\pi|_K \colon K \to Q$ 是同构，令 $s = (\pi|_K)^{-1}$ 与 $\theta(q)(n) = s(q)ns(q)^{-1}$；映射 $(n, q) \mapsto n\,s(q)$ 由 $NK = G$ 与 $N \cap K = 1$ 是双射，而 $n s(q)\, n' s(q') = n\,\bigl(s(q)n's(q)^{-1}\bigr)\,s(qq')$ 说明它是同态。(3) $\Rightarrow$(1)：$q \mapsto (1, q)$ 给出截面。 $\blacksquare$
 
 #### 例 2.26
 
@@ -223,7 +223,7 @@ $$
 x \cdot f(y, z) - f(xy, z) + f(x, yz) - f(x, y) = 0, \tag{2.2}
 $$
 
-  即 $f$ 是 $2$-上循环；把 $s$ 换成 $c(x)s(x)$ 使 $f$ 改变上边缘 $x \cdot c(y) - c(xy) + c(x)$。于是扩张给出良定的类 $[f] \in H^2(Q, N)$，分裂扩张对应 $[f] = 0$；第 6.1 节证明这给出给定作用下扩张等价类与 $H^2(Q, N)$ 之间的双射。例如平凡作用下 $H^2({\mathbb{Z}}/2, {\mathbb{Z}}/2) \cong {\mathbb{Z}}/2$，两个类分别对应 $({\mathbb{Z}}/2)^2$ 与 ${\mathbb{Z}}/4$。
+  即 $f$ 是 $2$-上循环；把 $s$ 换成 $c(x)s(x)$ 使 $f$ 改变上边缘 $x \cdot c(y) - c(xy) + c(x)$。于是扩张给出良定义的类 $[f] \in H^2(Q, N)$，分裂扩张对应 $[f] = 0$；第 6.1 节证明这给出给定作用下扩张等价类与 $H^2(Q, N)$ 之间的双射。例如平凡作用下 $H^2({\mathbb{Z}}/2, {\mathbb{Z}}/2) \cong {\mathbb{Z}}/2$，两个类分别对应 $({\mathbb{Z}}/2)^2$ 与 ${\mathbb{Z}}/4$。
 
 > [!WARNING] 合成因子不决定群，扩张类也不决定中间群
 > Jordan–Hölder 定理只确定合成因子的多重集：${\mathbb{Z}}/4$ 与 $({\mathbb{Z}}/2)^2$、${\mathbb{Z}}/6$ 与 $S_3$ 分别有相同的合成因子，区别在于因子之间如何组合，由作用 $\theta$ 与 $H^2$ 中的类度量。反过来，不同的扩张类可以给出同构的中间群：$Q = ({\mathbb{Z}}/2)^2$ 平凡地作用于 $N = {\mathbb{Z}}/2$ 时，$H^2(Q, N) \cong ({\mathbb{Z}}/2)^3$ 有 $8$ 个类，对应的中间群为 $({\mathbb{Z}}/2)^3$（$1$ 类）、${\mathbb{Z}}/4 \times {\mathbb{Z}}/2$（$3$ 类）、$D_4$（$3$ 类）、$Q_8$（$1$ 类）。原因是扩张的等价要求在 $N$ 与 $Q$ 上都是恒等，而群同构没有这一要求。另须注意幂零性对扩张不封闭：$1 \to U_2 \to B_2 \to T_2 \to 1$ 两端交换，$|k| > 2$ 时 $B_2$ 却不幂零。另一方面，若 $N \subseteq Z(G)$ 且 $G/N$ 幂零，则 $G$ 幂零（$Z_{i+1}(G)$ 包含 $Z_i(G/N)$ 的原像）。
@@ -233,7 +233,7 @@ $$
 ### 2.3.1 自由群、Nielsen–Schreier 定理与群展示
 
 > [!NOTE] 定义 2.29（自由群）
-> 设 $X$ 为集合。群 $F(X)$ 连同映射 $\iota \colon X \to F(X)$ 称为 $X$ 上的**自由群**（free group），若对任意群 $G$ 与映射 $\varphi \colon X \to G$，存在唯一同态 $\Phi \colon F(X) \to G$ 使 $\Phi \circ \iota = \varphi$。换言之，$\operatorname{Hom}_{{\mathbf{Grp}}}(F(X), G) \cong \operatorname{Hom}_{{\mathbf{Set}}}(X, UG)$ 对 $X$ 与 $G$ 自然，自由函子 $F$ 是忘却函子 $U \colon {\mathbf{Grp}} \to {\mathbf{Set}}$ 的左伴随（卷一·第 6 章）。
+> 设 $X$ 为集合。群 $F(X)$ 连同映射 $\iota \colon X \to F(X)$ 称为 $X$ 上的**自由群**（free group），若对任意群 $G$ 与映射 $\varphi \colon X \to G$，存在唯一同态 $\Phi \colon F(X) \to G$ 使 $\Phi \circ \iota = \varphi$。换言之，$\operatorname{Hom}_{{\mathbf{Grp}}}(F(X), G) \cong \operatorname{Hom}_{{\mathbf{Set}}}(X, UG)$ 对 $X$ 与 $G$ 自然，自由函子 $F$ 是遗忘函子 $U \colon {\mathbf{Grp}} \to {\mathbf{Set}}$ 的左伴随（卷一·第 6 章）。
 
 由泛性质，自由群在唯一同构意义下唯一。构造如下：令 $X^{-1} = \{x^{-1} \mid x \in X\}$ 为一组新符号，**字**（word）是字母表 $X \sqcup X^{-1}$ 上的有限序列；不含相邻的 $xx^{-1}$ 或 $x^{-1}x$ 的字称为**既约字**（reduced word）。删去或插入这样一对字母生成字之间的等价关系 $\sim$。
 
@@ -347,7 +347,7 @@ $$
 
   而 $G \cdot B = X$ 说明轨道在 $X$ 中 $D$-稠密，所以轨道映射是拟等距。换成其他有限生成集只改变双 Lipschitz 常数。 $\blacksquare$
 
-Švarc–Milnor 引理有三个直接推论。其一，闭 Riemann 流形 $M$ 的基本群有限生成，并拟等距于万有覆叠 $\tilde M$；例如亏格 $g \ge 2$ 的闭曲面群拟等距于双曲平面 $\mathbb{H}^2$，而 ${\mathbb{Z}}^n$ 拟等距于 ${\mathbb{R}}^n$。其二，有限生成群 $G$ 的有限指数子群 $H$ 有限生成，并且拟等距于 $G$（$H$ 在 $\operatorname{Cay}(G, S)$ 上的作用满足定理条件）。其三，若 $G$ 有限生成，$N \trianglelefteq G$ 有限，则 $G$ 与 $G/N$ 拟等距（$G$ 在 $G/N$ 的 Cayley 图上的作用满足定理条件）。
+Švarc–Milnor 引理有三个直接推论。其一，闭黎曼流形 $M$ 的基本群有限生成，并拟等距于万有覆叠 $\tilde M$；例如亏格 $g \ge 2$ 的闭曲面群拟等距于双曲平面 $\mathbb{H}^2$，而 ${\mathbb{Z}}^n$ 拟等距于 ${\mathbb{R}}^n$。其二，有限生成群 $G$ 的有限指数子群 $H$ 有限生成，并且拟等距于 $G$（$H$ 在 $\operatorname{Cay}(G, S)$ 上的作用满足定理条件）。其三，若 $G$ 有限生成，$N \trianglelefteq G$ 有限，则 $G$ 与 $G/N$ 拟等距（$G$ 在 $G/N$ 的 Cayley 图上的作用满足定理条件）。
 
 ### 2.3.4 双曲群、Dehn 算法与 Bass–Serre 树
 
@@ -498,7 +498,7 @@ print("A^2 =", mul(A, A), "B^3 =", mul(mul(B, B), B))
 > - **$G$-集**：传递 $G$-集在同构意义下由稳定子的共轭类完全分类（$X \cong G/\operatorname{Stab}(x)$），有限 $G$-集是传递 $G$-集的不交并；轨道个数由 Burnside 引理计算，其加权形式即 Pólya 计数（卷五·第 1 章）。置换表示的特征标是第 3 章特征标理论的第一批例子。
 > - **有限群**：合成因子（计重数）是有限群的不变量（Jordan–Hölder），但不能完全分类群。$N$ 交换时，给定作用下的扩张由 $H^2(Q, N)$ 完全分类（第 6.1 节）；$N$ 非交换时还涉及 $H^3$ 中的障碍。有限交换群由初等因子完全分类（第 5.1 节）；有限幂零群恰是 $p$-群的直积；互素阶扩张总分裂（Schur–Zassenhaus）。
 > - **可解性**：有限群可解当且仅当合成因子都是素数阶循环群，这正是多项式根式可解的群论条件（第 8.1 节）；李代数中的可解与幂零见第 14.1 节。
-> - **自由群与展示**：自由函子左伴随于忘却函子（卷一·第 6 章）；自由群由秩分类，子群仍自由，有限指数时秩由 Schreier 公式给出；有限展示群的字问题一般不可判定；Coxeter 展示见第 14.3 节。
+> - **自由群与展示**：自由函子左伴随于遗忘函子（卷一·第 6 章）；自由群由秩分类，子群仍自由，有限指数时秩由 Schreier 公式给出；有限展示群的字问题一般不可判定；Coxeter 展示见第 14.3 节。
 > - **无限群的几何**：有限生成群的拟等距类是几何群论的基本对象，双曲性、增长型、端点数都是拟等距不变量。自由融积与 HNN 扩张对应树上的作用（Bass–Serre），与 Seifert–van Kampen 定理（卷四·第 9 章）给出的基本群分解相互印证。
 
 ## 本章习题

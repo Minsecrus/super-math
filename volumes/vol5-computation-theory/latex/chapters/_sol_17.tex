@@ -33,7 +33,7 @@
 \begin{solution}[\ref{ex:ch17-3}]
 反例构造：取单模数 $M=17$，已知真实带符号系数界 $B=9$（此时 $2B=18 > 17=M$）。因为 $9\equiv -8\pmod{17}$，余数 $u=9$ 无法区分真实值究竟是 $+9$ 还是 $-8$；若强行按居中规则映射到 $(-8.5, 8.5]$，将把真实的 $+9$ 错还原为 $-8$。
 
-Garner 公式验证：设 $u = r_1 + p_1 k$，其中 $k := (r_2 - r_1)p_1^{-1}\bmod p_2 \in \{0,1,\dots,p_2-1\}$（$p_1^{-1}$ 为 $p_1$ 模 $p_2$ 的逆元，因 $\gcd(p_1,p_2)=1$ 而存在），且 $r_1\in\{0,\dots,p_1-1\}$。首先估计范围：
+Garner 公式验证：设 $u = r_1 + p_1 k$，其中 $k \coloneqq (r_2 - r_1)p_1^{-1}\bmod p_2 \in \{0,1,\dots,p_2-1\}$（$p_1^{-1}$ 为 $p_1$ 模 $p_2$ 的逆元，因 $\gcd(p_1,p_2)=1$ 而存在），且 $r_1\in\{0,\dots,p_1-1\}$。首先估计范围：
 \[
   0 \le u = r_1 + p_1 k \le (p_1-1) + p_1(p_2-1) = p_1 p_2 - 1,
 \]
@@ -41,11 +41,11 @@ Garner 公式验证：设 $u = r_1 + p_1 k$，其中 $k := (r_2 - r_1)p_1^{-1}\b
 \end{solution}
 
 \begin{solution}[\ref{ex:ch17-4}]
-考察平方同态 $\sigma:\F_p^\times\to\F_p^\times$，$x\mapsto x^2$。其核为 $\Ker\sigma = \{x\in\F_p^\times : x^2-1=0\} = \{1,-1\}$；因 $p$ 为奇素数，$1\neq -1$，故 $|\Ker\sigma|=2$。由群第一同构定理，像集 $Q := \Img\sigma$（即全体非零二次剩余）是 $\F_p^\times$ 的子群，且 $|Q| = |\F_p^\times|/|\Ker\sigma| = (p-1)/2$，指数为 $2$。
+考察平方同态 $\sigma:\F_p^\times\to\F_p^\times$，$x\mapsto x^2$。其核为 $\Ker\sigma = \{x\in\F_p^\times : x^2-1=0\} = \{1,-1\}$；因 $p$ 为奇素数，$1\neq -1$，故 $|\Ker\sigma|=2$。由群第一同构定理，像集 $Q \coloneqq \Img\sigma$（即全体非零二次剩余）是 $\F_p^\times$ 的子群，且 $|Q| = |\F_p^\times|/|\Ker\sigma| = (p-1)/2$，指数为 $2$。
 
-对 Euler 判别准则：若 $a\in Q$，写 $a=x^2$，由 Fermat 小定理得 $a^{(p-1)/2} = x^{p-1} \equiv 1\pmod p$。这表明 $Q$ 中全部 $(p-1)/2$ 个元素均是域上 $(p-1)/2$ 次多项式 $f(X) := X^{(p-1)/2} - 1$ 的根；而域上 $d$ 次非零多项式至多有 $d$ 个根，故 $f(X)$ 恰以 $Q$ 为全部根集。对任意 $a\in\F_p^\times$，因 $(a^{(p-1)/2})^2 = a^{p-1}\equiv 1$，故 $a^{(p-1)/2}\in\{1,-1\}$；当且仅当 $a\notin Q$ 时 $a^{(p-1)/2}\neq 1$，从而必等于 $-1 = \left(\frac{a}{p}\right)$。
+对 Euler 判别准则：若 $a\in Q$，写 $a=x^2$，由 Fermat 小定理得 $a^{(p-1)/2} = x^{p-1} \equiv 1\pmod p$。这表明 $Q$ 中全部 $(p-1)/2$ 个元素均是域上 $(p-1)/2$ 次多项式 $f(X) \coloneqq X^{(p-1)/2} - 1$ 的根；而域上 $d$ 次非零多项式至多有 $d$ 个根，故 $f(X)$ 恰以 $Q$ 为全部根集。对任意 $a\in\F_p^\times$，因 $(a^{(p-1)/2})^2 = a^{p-1}\equiv 1$，故 $a^{(p-1)/2}\in\{1,-1\}$；当且仅当 $a\notin Q$ 时 $a^{(p-1)/2}\neq 1$，从而必等于 $-1 = \left(\frac{a}{p}\right)$。
 
-当 $p\equiv 3\pmod 4$ 时，$(p+1)/4$ 为整数。若 $a$ 是二次剩余，令 $x := a^{(p+1)/4}$，则 $x^2 = a^{(p+1)/2} = a\cdot a^{(p-1)/2} \equiv a\cdot 1 = a\pmod p$。当 $p\equiv 1\pmod 4$ 时，$(p+1)/4$ 不是整数，无法定义 $a^{(p+1)/4}$；本质上此时 $2$-Sylow 子群阶 $2^s\ge 4$，仅靠单次指数 $(q+1)/2$ 只能消去奇数部 $q$，留下阶整除 $2^{s-1}$ 的 $2$-进残差 $t=a^q$，必须借助 Tonelli--Shanks 迭代逐比特消去。
+当 $p\equiv 3\pmod 4$ 时，$(p+1)/4$ 为整数。若 $a$ 是二次剩余，令 $x \coloneqq a^{(p+1)/4}$，则 $x^2 = a^{(p+1)/2} = a\cdot a^{(p-1)/2} \equiv a\cdot 1 = a\pmod p$。当 $p\equiv 1\pmod 4$ 时，$(p+1)/4$ 不是整数，无法定义 $a^{(p+1)/4}$；本质上此时 $2$-Sylow 子群阶 $2^s\ge 4$，仅靠单次指数 $(q+1)/2$ 只能消去奇数部 $q$，留下阶整除 $2^{s-1}$ 的 $2$-进残差 $t=a^q$，必须借助 Tonelli--Shanks 迭代逐比特消去。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch17-5}]
@@ -53,7 +53,7 @@ Garner 公式验证：设 $u = r_1 + p_1 k$，其中 $k := (r_2 - r_1)p_1^{-1}\b
 \[
   L'_N = S_{\mathrm{id}} \sqcup \bigsqcup_{j=0}^{h-1} S_j,
 \]
-其中 $S_{\mathrm{id}} := \{a\in\Z_N^\times : a^t\equiv 1\}$，$S_j := \{a\in\Z_N^\times : a^{2^j t}\equiv -1\}$。首先由定理~\ref{thm:ch17-miller-rabin} 证明中的断言，若 $j\ge g$，则存在某指标 $i$ 使 $h_i\le j$，于是分量方程 $a_i^{2^j t}=-1$ 要求 $a_i^t$ 的阶为 $2^{j+1}>2^{h_i}$，无解，故对所有 $j\ge g$ 均有 $S_j = \emptyset$。
+其中 $S_{\mathrm{id}} \coloneqq \{a\in\Z_N^\times : a^t\equiv 1\}$，$S_j \coloneqq \{a\in\Z_N^\times : a^{2^j t}\equiv -1\}$。首先由定理~\ref{thm:ch17-miller-rabin} 证明中的断言，若 $j\ge g$，则存在某指标 $i$ 使 $h_i\le j$，于是分量方程 $a_i^{2^j t}=-1$ 要求 $a_i^t$ 的阶为 $2^{j+1}>2^{h_i}$，无解，故对所有 $j\ge g$ 均有 $S_j = \emptyset$。
 
 其次计算 $S_{\mathrm{id}}$ 与每个 $S_j$（$0\le j\le g-1$）的基数。对任意 $j\in\{0,\dots,g-1\}$ 与任意分量 $i\in\{1,\dots,r\}$，考察循环群 $\Z_{p_i}^\times$ 上的同态 $\phi_{i,j}: x\mapsto x^{2^j t}$：
 \begin{itemize}
@@ -190,5 +190,5 @@ fn main() {
 sqrt(2) mod P = 116195171
 log_3(123456789) mod P = 772453214
 \end{verbatim}
-算法在 $P=998\,244\,353$ 上瞬间求得 $116\,195\,171^2 \equiv 2\pmod P$ 与 $3^{772\,453\,214}\equiv 123\,456\,789\pmod P$：尽管群阶接近 $10^9$，因 $P-1=2^{23}\cdot 7\cdot 17$ 高度平滑，Pohlig--Hellman 仅需 $23$ 次二阶子群检验加阶 $7$、$17$ 两次极小 BSGS 便完成了离散对数求解。
+算法在 $P=998\,244\,353$ 上快速求得 $116\,195\,171^2 \equiv 2\pmod P$ 与 $3^{772\,453\,214}\equiv 123\,456\,789\pmod P$：尽管群阶接近 $10^9$，因 $P-1=2^{23}\cdot 7\cdot 17$ 高度平滑，Pohlig--Hellman 仅需 $23$ 次二阶子群检验加阶 $7$、$17$ 两次极小 BSGS 便完成了离散对数求解。
 \end{solution}

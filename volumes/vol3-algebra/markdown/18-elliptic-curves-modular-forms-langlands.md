@@ -1,7 +1,7 @@
 # 第 18 章 椭圆曲线、模形式与 Langlands 纲领鸟瞰
 
 > [!TIP] 从三次曲线上的有理点到 Galois 表示与自守形式
-> 本章研究三类对象以及它们之间的对应。椭圆曲线是带一个指定有理点的亏格 $1$ 光滑射影曲线，它的点构成 Abel 群；有理数域上这个群有限生成（Mordell–Weil 定理），但至今没有已证明总能算出其秩的算法。模形式是上半平面上对 $\mathrm{SL}_2({\mathbb{Z}})$ 的同余子群满足变换规律的全纯函数；对 Hecke 特征形式，Fourier 系数就是 Hecke 算子的特征值，并满足乘法关系。联系两者的是 $L$-函数：在椭圆曲线一侧，素数 $p$ 处的数据是 $a_p = p + 1 - \#E({\mathbb{F}}_p)$，即 Frobenius 在 $\ell$-进 Tate 模上的迹；在模形式一侧是 Hecke 特征值。模性定理断言每条有理椭圆曲线的 $a_p$ 都是某个权 $2$ 新形式的 Fourier 系数。Langlands 纲领把这一现象推广为 $n$ 维 Galois 表示与 $\mathrm{GL}_n$ 自守表示之间的猜想对应，其 $n = 1$ 情形就是类域论。
+> 本章研究三类对象以及它们之间的对应。椭圆曲线是带一个指定有理点的亏格 $1$ 光滑射影曲线，它的点构成阿贝尔群；有理数域上这个群有限生成（Mordell–Weil 定理），但至今没有已证明总能算出其秩的算法。模形式是上半平面上对 $\mathrm{SL}_2({\mathbb{Z}})$ 的同余子群满足变换规律的全纯函数；对 Hecke 特征形式，Fourier 系数就是 Hecke 算子的特征值，并满足乘法关系。联系两者的是 $L$-函数：在椭圆曲线一侧，素数 $p$ 处的数据是 $a_p = p + 1 - \#E({\mathbb{F}}_p)$，即 Frobenius 在 $\ell$-进 Tate 模上的迹；在模形式一侧是 Hecke 特征值。模性定理断言每条有理椭圆曲线的 $a_p$ 都是某个权 $2$ 新形式的 Fourier 系数。Langlands 纲领把这一现象推广为 $n$ 维 Galois 表示与 $\mathrm{GL}_n$ 自守表示之间的猜想对应，其 $n = 1$ 情形就是类域论。
 >
 >   三大试水宇宙中的对照如下。算术一侧：$y^2 = x^3 - 2$ 上的有理点 $(3, 5)$ 生成无限循环子群，而 $y^2 + y = x^3 - x^2$ 只有 $5$ 个有理点；二次域 ${\mathbb{Q}}(\sqrt d)$ 给出二次扭曲 $dy^2 = x^3 + ax + b$，对 $p \nmid 2d\Delta$，它的 $a_p$ 是原曲线的 $a_p$ 乘以 Legendre 符号 $\bigl(\frac dp\bigr)$。几何一侧：$E$ 的仿射坐标环是 $k[x, y]/(y^2 - x^3 - ax - b)$，判别式 $\Delta \ne 0$ 就是光滑性条件，群律来自 $E(k) \cong \operatorname{Pic}^0(E)$（第 13.2 节）。非交换线性一侧：$\mathrm{SL}_2({\mathbb{Z}})$ 以分式线性变换作用于上半平面，模曲线是商空间；Hecke 算子来自行列式为 $n$ 的整矩阵；$\ell$-进 Galois 表示取值于 $\mathrm{GL}_2({\mathbb{Z}}_\ell)$，Frobenius 的特征多项式 $X^2 - a_pX + p$ 把三种视角联系在一起。
 >
@@ -65,7 +65,7 @@ ${\mathbb{P}}^2$ 中的直线与 $E$ 恰交于三个点（计重数）：对直�
 > 对 $P, Q \in E(k)$，令 $R$ 为直线 $PQ$（$P = Q$ 时取 $P$ 处切线）与 $E$ 的第三个交点，再令 $P \oplus Q$ 为直线 $RO$ 与 $E$ 的第三个交点。对 (18.1)，过 $R = (x_R, y_R)$ 与 $O$ 的是竖直线 $x = x_R$，故 $P \oplus Q = (x_R, -y_R - a_1x_R - a_3)$。因为 $P$、$Q$ 与直线的系数都在 $k$ 中，$R$ 与 $P \oplus Q$ 也是 $k$-有理点。
 
 > [!IMPORTANT] 定理 18.5（群律）
-> 映射 $\kappa\colon E(k) \to \operatorname{Pic}^0(E)$，$P \mapsto [P - O]$ 满足 $\kappa(P \oplus Q) = \kappa(P) + \kappa(Q)$。因此 $(E(k), \oplus)$ 是以 $O$ 为零元的 Abel 群，$\kappa$ 是群同构，$P = (x, y)$ 的逆元为 $(x, -y - a_1x - a_3)$。
+> 映射 $\kappa\colon E(k) \to \operatorname{Pic}^0(E)$，$P \mapsto [P - O]$ 满足 $\kappa(P \oplus Q) = \kappa(P) + \kappa(Q)$。因此 $(E(k), \oplus)$ 是以 $O$ 为零元的阿贝尔群，$\kappa$ 是群同构，$P = (x, y)$ 的逆元为 $(x, -y - a_1x - a_3)$。
 
 **证明.** 设 $\ell = 0$ 是直线 $PQ$ 的线性型，$\ell' = 0$ 是直线 $RO$ 的线性型。有理函数 $\ell/Z$ 在 $E$ 上的零点是直线与 $E$ 的三个交点（零点阶等于相交重数），极点只在 $O$ 处且为三阶，故 $\operatorname{div}(\ell/Z) = P + Q + R - 3O$。同理 $\operatorname{div}(\ell'/Z) = R + (P \oplus Q) + O - 3O$。相减得
   
@@ -73,7 +73,7 @@ $$
 \operatorname{div}(\ell/\ell') = (P - O) + (Q - O) - \bigl((P \oplus Q) - O\bigr),
 $$
 
-  故 $\kappa(P) + \kappa(Q) = \kappa(P \oplus Q)$。由第 13.2 节 Riemann–Roch 定理的推论，$\kappa$ 是双射，于是 $\oplus$ 正是 Abel 群 $\operatorname{Pic}^0(E)$ 的运算经 $\kappa$ 搬运所得，交换律、结合律、零元与逆元都由此得到。$\kappa(O) = 0$ 说明 $O$ 是零元。过 $P$ 与 $O$ 的竖直线交 $E$ 于 $P$、$O$ 与 $P' = (x, -y - a_1x - a_3)$，取 $Q = P'$ 时 $R = O$，再取直线 $OO$（切线 $Z = 0$）得 $P \oplus P' = O$。 $\blacksquare$
+  故 $\kappa(P) + \kappa(Q) = \kappa(P \oplus Q)$。由第 13.2 节 Riemann–Roch 定理的推论，$\kappa$ 是双射，于是 $\oplus$ 正是阿贝尔群 $\operatorname{Pic}^0(E)$ 的运算经 $\kappa$ 搬运所得，交换律、结合律、零元与逆元都由此得到。$\kappa(O) = 0$ 说明 $O$ 是零元。过 $P$ 与 $O$ 的竖直线交 $E$ 于 $P$、$O$ 与 $P' = (x, -y - a_1x - a_3)$，取 $Q = P'$ 时 $R = O$，再取直线 $OO$（切线 $Z = 0$）得 $P \oplus P' = O$。 $\blacksquare$
 
 此后把 $\oplus$ 写作 $+$，$nP$ 表示 $P$ 的 $n$ 倍。结合律若从坐标公式直接验证是冗长的计算，这里由除子类群的结合律自动得出。对短型 $y^2 = x^3 + ax + b$，把 $y = \lambda x + \nu$ 代入得 $x^3 - \lambda^2x^2 + \cdots = 0$，三根之和为 $\lambda^2$，于是得到显式公式：若 $x_1 \ne x_2$，令 $\lambda = (y_2 - y_1)/(x_2 - x_1)$；若 $P_1 = P_2$ 且 $y_1 \ne 0$，令 $\lambda = (3x_1^2 + a)/(2y_1)$。则
 
@@ -100,7 +100,7 @@ $x_1 = x_2$、$y_1 = -y_2$ 时和为 $O$。
 > [!IMPORTANT] 定理 18.8（挠点的结构）
 > 设 $E$ 为 $k$ 上的椭圆曲线，$n \ge 1$ 且 $\operatorname{char} k \nmid n$。则 $E[n] = \{P \in E(\bar k) : nP = O\} \cong ({\mathbb{Z}}/n)^2$。
 
-**证明.** $k = {\mathbb{C}}$ 时由定理 18.7，$E[n] = \frac1n\Lambda/\Lambda \cong ({\mathbb{Z}}/n)^2$。一般情形分两步。**第一步（要点）**：乘 $n$ 映射 $[n]\colon E \to E$ 的次数为 $n^2$（可用除法多项式计算：$x(nP) = \phi_n(x)/\psi_n^2(x)$，其中 $\phi_n$ 与 $\psi_n^2$ 互素，首项分别为 $x^{n^2}$ 与 $n^2x^{n^2 - 1}$，故 $x \circ [n]$ 作为 $x$ 的有理函数次数为 $n^2$；在特征零时也可从 ${\mathbb{C}}$ 的情形得到）；当 $\operatorname{char} k \nmid n$ 时 $[n]$ 把不变微分 $\omega$ 拉回为 $n\omega \ne 0$，故 $[n]$ 可分，其核的点数等于次数。于是对一切与 $\operatorname{char} k$ 互素的 $d$，$\#E[d] = d^2$。**第二步**：设 $n = \prod_\ell \ell^{e_\ell}$。有限 Abel 群 $E[n]$ 是其各 $\ell$-准素部分 $E[\ell^{e_\ell}]$ 的直和。由第 5.1 节的结构定理，$\ell$-群 $E[\ell^{e}]$ 是若干循环群 ${\mathbb{Z}}/\ell^{c_i}$ 之和，循环因子的个数等于 $\dim_{{\mathbb{F}}_\ell}E[\ell^e][\ell] = \dim_{{\mathbb{F}}_\ell}E[\ell] = 2$。故 $E[\ell^e] \cong {\mathbb{Z}}/\ell^{c_1} \times {\mathbb{Z}}/\ell^{c_2}$，$c_i \le e$，而 $c_1 + c_2 = 2e$（阶为 $\ell^{2e}$），得 $c_1 = c_2 = e$。由中国剩余定理，$E[n] \cong \bigoplus_\ell({\mathbb{Z}}/\ell^{e_\ell})^2 \cong ({\mathbb{Z}}/n)^2$。 $\blacksquare$
+**证明.** $k = {\mathbb{C}}$ 时由定理 18.7，$E[n] = \frac1n\Lambda/\Lambda \cong ({\mathbb{Z}}/n)^2$。一般情形分两步。**第一步（要点）**：乘 $n$ 映射 $[n]\colon E \to E$ 的次数为 $n^2$（可用除法多项式计算：$x(nP) = \phi_n(x)/\psi_n^2(x)$，其中 $\phi_n$ 与 $\psi_n^2$ 互素，首项分别为 $x^{n^2}$ 与 $n^2x^{n^2 - 1}$，故 $x \circ [n]$ 作为 $x$ 的有理函数次数为 $n^2$；在特征零时也可从 ${\mathbb{C}}$ 的情形得到）；当 $\operatorname{char} k \nmid n$ 时 $[n]$ 把不变微分 $\omega$ 拉回为 $n\omega \ne 0$，故 $[n]$ 可分，其核的点数等于次数。于是对一切与 $\operatorname{char} k$ 互素的 $d$，$\#E[d] = d^2$。**第二步**：设 $n = \prod_\ell \ell^{e_\ell}$。有限阿贝尔群 $E[n]$ 是其各 $\ell$-准素部分 $E[\ell^{e_\ell}]$ 的直和。由第 5.1 节的结构定理，$\ell$-群 $E[\ell^{e}]$ 是若干循环群 ${\mathbb{Z}}/\ell^{c_i}$ 之和，循环因子的个数等于 $\dim_{{\mathbb{F}}_\ell}E[\ell^e][\ell] = \dim_{{\mathbb{F}}_\ell}E[\ell] = 2$。故 $E[\ell^e] \cong {\mathbb{Z}}/\ell^{c_1} \times {\mathbb{Z}}/\ell^{c_2}$，$c_i \le e$，而 $c_1 + c_2 = 2e$（阶为 $\ell^{2e}$），得 $c_1 = c_2 = e$。由中国剩余定理，$E[n] \cong \bigoplus_\ell({\mathbb{Z}}/\ell^{e_\ell})^2 \cong ({\mathbb{Z}}/n)^2$。 $\blacksquare$
 
 当 $\operatorname{char} k = p > 0$ 时，$E[p^r]$ 或者为 $0$（**超奇异**，supersingular），或者同构于 ${\mathbb{Z}}/p^r$（**寻常**，ordinary）。两个简单例子：对 $\operatorname{char} k \ne 2$ 与 $y^2 = (x - e_1)(x - e_2)(x - e_3)$，$E[2] = \{O, (e_1, 0), (e_2, 0), (e_3, 0)\}$，因为 $2P = O$ 当且仅当 $P$ 处切线竖直；$3P = O$ 当且仅当 $P$ 处切线与 $E$ 的第三个交点是 $P$ 本身，即 $P$ 是拐点，故当 $\operatorname{char} k \ne 3$ 时 $E[3]$ 由 $E$ 的 $9$ 个拐点组成（$\operatorname{char} k = 3$ 时拐点只有 $1$ 个或 $3$ 个，与上面的 $E[p^r]$ 结构一致）。
 
@@ -134,12 +134,12 @@ $$
 证明从略，它需要研究模曲线 $X_1(N)$ 的有理点。与之对照，$E({\overline{\mathbb{Q}}})_{\mathrm{tors}} \cong ({\mathbb{Q}}/{\mathbb{Z}})^2$；$E({\mathbb{Q}})_{\mathrm{tors}}$ 远小于此，说明 Galois 群在挠点上的作用的像很大（第 18.3 节）。
 
 > [!IMPORTANT] 定理 18.12（Mordell–Weil）
-> 对数域 $K$ 上的椭圆曲线 $E$，$E(K)$ 是有限生成 Abel 群，从而 $E(K) \cong E(K)_{\mathrm{tors}} \oplus {\mathbb{Z}}^r$。整数 $r$ 称为 $E(K)$ 的**秩**（rank）。
+> 对数域 $K$ 上的椭圆曲线 $E$，$E(K)$ 是有限生成阿贝尔群，从而 $E(K) \cong E(K)_{\mathrm{tors}} \oplus {\mathbb{Z}}^r$。整数 $r$ 称为 $E(K)$ 的**秩**（rank）。
 
 证明分为三部分：弱 Mordell–Weil 定理（$E(K)/mE(K)$ 有限）、高度函数的三条性质，以及把二者结合起来的下降引理。下降引理是纯群论的，我们完整证明。
 
 > [!IMPORTANT] 引理 18.13（下降引理）
-> 设 $A$ 为 Abel 群，$m \ge 2$，$A/mA$ 有限。设 $h\colon A \to {\mathbb{R}}_{\ge 0}$ 满足：(i) 对每个 $B$，$\{P : h(P) \le B\}$ 有限；(ii) 对每个 $Q \in A$ 存在 $C_Q$ 使 $h(P + Q) \le 2h(P) + C_Q$ 对一切 $P$ 成立；(iii) 存在 $C$ 使 $h(mP) \ge m^2h(P) - C$。则 $A$ 有限生成。
+> 设 $A$ 为阿贝尔群，$m \ge 2$，$A/mA$ 有限。设 $h\colon A \to {\mathbb{R}}_{\ge 0}$ 满足：(i) 对每个 $B$，$\{P : h(P) \le B\}$ 有限；(ii) 对每个 $Q \in A$ 存在 $C_Q$ 使 $h(P + Q) \le 2h(P) + C_Q$ 对一切 $P$ 成立；(iii) 存在 $C$ 使 $h(mP) \ge m^2h(P) - C$。则 $A$ 有限生成。
 
 **证明.** 取 $A/mA$ 的代表元 $Q_1, \dots, Q_s$，令 $C' = \max_i C_{-Q_i}$。任取 $P \in A$，写 $P = mP_1 + Q_{i_1}$。由 (iii)、(ii) 与 $m \ge 2$，
   
@@ -326,7 +326,7 @@ $$
 $$
 \begin{aligned}
       T_pT_{p^r}&: \textstyle\sum_{i=0}^{\min(v+1, r)} p^{i(k-1)}c_i + \sum_{i=1}^{\min(v, r+1)} p^{i(k-1)}c_i, \\
-      T_{p^{r+1}}&: \textstyle\sum_{i=0}^{\min(v, r+1)} p^{i(k-1)}c_i, \qquad c_i := c(lp^{r+1-2i}),\\
+      T_{p^{r+1}}&: \textstyle\sum_{i=0}^{\min(v, r+1)} p^{i(k-1)}c_i, \qquad c_i \coloneqq c(lp^{r+1-2i}),\\
       p^{k-1}T_{p^{r-1}}&: \textstyle\sum_{i=1}^{\min(v, r-1)+1} p^{i(k-1)}c_i ,
     \end{aligned}
 $$
@@ -337,7 +337,7 @@ $$
 > 设 $0 \ne f \in M_k$，$k > 0$，且 $T_nf = \lambda_nf$ 对一切 $n$ 成立。则 $c(1) \ne 0$；规范化使 $c(1) = 1$ 后，$c(n) = \lambda_n$，从而 $c(mn) = c(m)c(n)$（$\gcd(m, n) = 1$），$c(p^{r+1}) = c(p)c(p^r) - p^{k-1}c(p^{r-1})$，并且在 $\operatorname{Re}s$ 充分大时
 >
 > $$
-> L(f, s) := \sum_{n \ge 1}c(n)n^{-s} = \prod_p\bigl(1 - c(p)p^{-s} + p^{k-1-2s}\bigr)^{-1}. \tag{18.5}
+> L(f, s) \coloneqq \sum_{n \ge 1}c(n)n^{-s} = \prod_p\bigl(1 - c(p)p^{-s} + p^{k-1-2s}\bigr)^{-1}. \tag{18.5}
 > $$
 >
 >   特别地 $\tau(mn) = \tau(m)\tau(n)$（$\gcd(m, n) = 1$），$\tau(p^{r+1}) = \tau(p)\tau(p^r) - p^{11}\tau(p^{r-1})$。
@@ -555,7 +555,7 @@ c(mn) = c(m)c(n) for gcd 1, c(p^2) = c(p)^2 - p: True
 p=47: N=40 = {2: 3, 5: 1}, point orders [1, 2, 4, 5, 10, 20]
 ```
 
-  **结果解读**：(1) $c_4 = 16$、$\Delta = -11$、$j = -4096/11$ 与例 18.3 一致。(2) 对全部 $15$ 个素数 $p \le 47$，由点数得到的 $a_p$ 与 $q\prod(1 - q^n)^2(1 - q^{11n})^2$ 的第 $p$ 个系数相同，包括坏素数 $p = 11$：约化曲线有 $11$ 个射影点（$10$ 个光滑点构成 ${\mathbb{F}}_{11}^\times$，另加结点），$a_{11} = 1$ 对应分裂乘性约化。这是定理 18.36 对 $E$ 与 $f_{11}$ 的数值体现。(3) 比值 $|a_p|/(2\sqrt p)$ 的最大值为 $p = 2$ 时的 $0.707$，均不超过 $1$，即 Hasse 界；$a_{19} = a_{29} = 0$。(4) $(0, 0)$ 在每个 $\tilde E({\mathbb{F}}_p)$ 中的阶都是 $5$，好素数处各 $\#\tilde E({\mathbb{F}}_p)$ 都被 $5$ 整除（$p = 11$ 时 $5$ 整除光滑点的个数 $10$），与例 18.17 的同余 $a_p \equiv 1 + p \pmod 5$ 相符。(5) 系数满足 $c(mn) = c(m)c(n)$ 与 $c(p^2) = c(p)^2 - p$（$p \le 7$），这是 $f_{11}$ 为 Hecke 特征形式的表现（推论 18.28 在水平 $11$ 的类比）。(6) $\#\tilde E({\mathbb{F}}_{47}) = 40 = 2^3 \cdot 5$，点阶的最大值为 $20$，故该群不是循环群；阶 $40$、指数 $20$ 的 Abel 群只能是 ${\mathbb{Z}}/2 \times {\mathbb{Z}}/20$。这与 $E({\mathbb{F}}_q) \cong {\mathbb{Z}}/n_1 \times {\mathbb{Z}}/n_2$（$n_1 \mid n_2$，$n_1 \mid q - 1$）的一般结构相符，$n_1 = 2 \mid 46$。
+  **结果解读**：(1) $c_4 = 16$、$\Delta = -11$、$j = -4096/11$ 与例 18.3 一致。(2) 对全部 $15$ 个素数 $p \le 47$，由点数得到的 $a_p$ 与 $q\prod(1 - q^n)^2(1 - q^{11n})^2$ 的第 $p$ 个系数相同，包括坏素数 $p = 11$：约化曲线有 $11$ 个射影点（$10$ 个光滑点构成 ${\mathbb{F}}_{11}^\times$，另加结点），$a_{11} = 1$ 对应分裂乘性约化。这是定理 18.36 对 $E$ 与 $f_{11}$ 的数值体现。(3) 比值 $|a_p|/(2\sqrt p)$ 的最大值为 $p = 2$ 时的 $0.707$，均不超过 $1$，即 Hasse 界；$a_{19} = a_{29} = 0$。(4) $(0, 0)$ 在每个 $\tilde E({\mathbb{F}}_p)$ 中的阶都是 $5$，好素数处各 $\#\tilde E({\mathbb{F}}_p)$ 都被 $5$ 整除（$p = 11$ 时 $5$ 整除光滑点的个数 $10$），与例 18.17 的同余 $a_p \equiv 1 + p \pmod 5$ 相符。(5) 系数满足 $c(mn) = c(m)c(n)$ 与 $c(p^2) = c(p)^2 - p$（$p \le 7$），这是 $f_{11}$ 为 Hecke 特征形式的表现（推论 18.28 在水平 $11$ 的类比）。(6) $\#\tilde E({\mathbb{F}}_{47}) = 40 = 2^3 \cdot 5$，点阶的最大值为 $20$，故该群不是循环群；阶 $40$、指数 $20$ 的阿贝尔群只能是 ${\mathbb{Z}}/2 \times {\mathbb{Z}}/20$。这与 $E({\mathbb{F}}_q) \cong {\mathbb{Z}}/n_1 \times {\mathbb{Z}}/n_2$（$n_1 \mid n_2$，$n_1 \mid q - 1$）的一般结构相符，$n_1 = 2 \mid 46$。
 
 ——
 

@@ -25,9 +25,9 @@
 \]
 给定任意势函数 $h:V\to\R$，定义\term{重权函数}（reweighting）为
 \begin{equation}\label{eq:ch7-reweight}
-  \widetilde{w}(u,v) := w(u,v) + h(u) - h(v), \qquad (u,v)\in E.
+  \widetilde{w}(u,v) \coloneqq w(u,v) + h(u) - h(v), \qquad (u,v)\in E.
 \end{equation}
-称有向闭步行 $C=(v_0,v_1,\dots,v_k=v_0)$ 为\term{负权环}（negative cycle），若其总权 $w(C):=\sum_{j=0}^{k-1} w(v_j,v_{j+1})<0$。
+称有向闭步行 $C=(v_0,v_1,\dots,v_k=v_0)$ 为\term{负权环}（negative cycle），若其总权 $w(C)\coloneqq\sum_{j=0}^{k-1} w(v_j,v_{j+1})<0$。
 \end{definition}
 
 对任意从 $a$ 到 $b$ 的有向路径 $P=(v_0=a, v_1,\dots,v_k=b)$，重权和产生首尾相消的望远镜求和：
@@ -41,13 +41,13 @@
 \begin{theorem}[势能存在性、Bellman--Ford 负环判别与 Johnson 算法]\label{thm:ch7-johnson}
 设 $G=(V,E,w)$ 为含 $n$ 个顶点的带权有向图。向 $G$ 添加超级源 $s_0\notin V$ 及 $n$ 条零权弧 $(s_0,v)$（$v\in V$），初始化 $d_0(s_0)=0$、$d_0(v)=+\infty$（$v\in V$），按如下 Bellman--Ford 递推执行 $n$ 轮全弧松弛：
 \[
-  d_k(v) := \min\Bigl(d_{k-1}(v),\;\min_{(u,v)\in E\cup(\{s_0\}\times V)}\bigl(d_{k-1}(u)+w(u,v)\bigr)\Bigr).
+  d_k(v) \coloneqq \min\Bigl(d_{k-1}(v),\;\min_{(u,v)\in E\cup(\{s_0\}\times V)}\bigl(d_{k-1}(u)+w(u,v)\bigr)\Bigr).
 \]
 则以下三项等价：
 \begin{enumerate}
   \item $G$ 不含负权环；
   \item 存在可行势函数 $h:V\to\R$ 使重权 $\widetilde{w}\ge 0$ 处处非负；
-  \item 第 $n+1$ 轮松弛不再严格降低任何顶点的 $d$-值（即 $d_{n+1}=d_n$，记 $h(v):=d_n(v)$ 即为可行势）。
+  \item 第 $n+1$ 轮松弛不再严格降低任何顶点的 $d$-值（即 $d_{n+1}=d_n$，记 $h(v)\coloneqq d_n(v)$ 即为可行势）。
 \end{enumerate}
 当无负权环时，先以 $O(VE)$ 运行一次 Bellman--Ford 求得势能 $h$，再用非负权 $\widetilde{w}$ 对每个源点各跑一次二叉堆 Dijkstra 算法，即在 $O\bigl(V(E+V\log V)\bigr)$ 时间内求得全部顶点对最短路（稀疏图下远优于 Floyd--Warshall 的 $O(V^3)$）。
 \end{theorem}
@@ -57,7 +57,7 @@
 
 \textbf{(1)$\Rightarrow$(3)}：易对 $k$ 归纳验证，$d_k(v)$ 恰等于增广图中从 $s_0$ 到 $v$ 且至多含 $k$ 条弧的有向步行最小权。当 $G$ 无负权环时，任意从 $s_0$ 到 $v$ 的有向步行若重复经过某顶点，删去其间非负权子环不增加总权，故最短步行必可在至多含 $n$ 条弧的简单路径（首步由 $s_0$ 进入 $V$，其后在 $V$ 内至多走 $n-1$ 步）上达到。因此对一切 $v\in V$ 均有 $d_{n+1}(v)=d_n(v)$，且由第 $n+1$ 轮松弛定义立刻推出 $d_n(v)\le d_n(u)+w(u,v)$ 对全部 $(u,v)\in E$ 成立。
 
-\textbf{(3)$\Rightarrow$(2)}：若 $d_{n+1}=d_n$，所有 $d_n(v)\le 0$ 均有限（因存在单弧 $s_0\to v$ 权为 $0$），且满足 $d_n(v)\le d_n(u)+w(u,v)$，故 $h:=d_n$ 恰使 $\widetilde{w}(u,v)=w(u,v)+h(u)-h(v)\ge 0$。最后，在非负权 $\widetilde{w}$ 上 Dijkstra 算法正确性由贪心出队不变式保证，还原原距离仅需 $\dist_w(a,b)=\dist_{\widetilde{w}}(a,b)-h(a)+h(b)$。
+\textbf{(3)$\Rightarrow$(2)}：若 $d_{n+1}=d_n$，所有 $d_n(v)\le 0$ 均有限（因存在单弧 $s_0\to v$ 权为 $0$），且满足 $d_n(v)\le d_n(u)+w(u,v)$，故 $h\coloneqq d_n$ 恰使 $\widetilde{w}(u,v)=w(u,v)+h(u)-h(v)\ge 0$。最后，在非负权 $\widetilde{w}$ 上 Dijkstra 算法正确性由贪心出队不变式保证，还原原距离仅需 $\dist_w(a,b)=\dist_{\widetilde{w}}(a,b)-h(a)+h(b)$。
 \end{proof}
 
 \begin{example}[Johnson 势能重权与负环判别手算算例]\label{ex:ch7-johnson-worked}
@@ -72,14 +72,14 @@
 \section{最大流最小割定理、LP 对偶、Edmonds--Karp 与 Dinic 复杂度}\label{sec:ch7-maxflow-dinic}
 % ----------------------------------------------------------------------------
 
-网络流是组合优化的核心引擎：它既是一类具有全幺模约束的线性规划，又能通过纯图论增广在强多项式时间内同时产出原始最优解与对偶最优证书。
+网络流是组合优化的核心模型：它既是一类具有全幺模约束的线性规划，又能通过纯图论增广在强多项式时间内同时产出原始最优解与对偶最优证书。
 
 \begin{definition}[流网络、可行流、剩余网络与 $s$-$t$ 割]\label{def:ch7-flow}\idxtarget{idx:ch7-flow}\idxtarget{idx:ch7-residual-network}
 \term{流网络}是一个四元组 $(G,c,s,t)$，其中 $G=(V,E)$ 为有限有向图，$s,t\in V$（$s\neq t$）为源点与汇点，$c:E\to\R_{\ge 0}$ 为容量函数（不失一般性假设无反向平行弧，否则可插中点拆分）。
 \begin{enumerate}
-  \item 称 $f:E\to\R$ 为\term{可行流}，若满足容量限制 $0\le f(e)\le c(e)$（$\forall e\in E$）及所有中间顶点 $v\in V\setminus\{s,t\}$ 处的\term{流守恒} $\sum_{e\in\delta^+(v)} f(e)=\sum_{e\in\delta^-(v)} f(e)$。流的值定义为源点净流出 $|f|:=\sum_{e\in\delta^+(s)} f(e)-\sum_{e\in\delta^-(s)} f(e)$。
-  \item 给定可行流 $f$，定义\term{剩余网络} $G_f=(V,E_f)$：对每条原弧 $e=(u,v)\in E$，若 $c_f(u,v):=c(e)-f(e)>0$ 则置正向剩余弧 $(u,v)$；若 $c_f(v,u):=f(e)>0$ 则置反向剩余弧 $(v,u)$。$G_f$ 中的有向 $s$-$t$ 简单路径称为\term{增广路}\idxtarget{idx:ch7-augmenting-path}（augmenting path），其瓶颈容量为 $\Delta:=\min_{a\in P} c_f(a)>0$。
-  \item 称顶点划分 $(S,T)$（$s\in S, t\in T, S\sqcup T=V$）为\term{$s$-$t$ 割}，其容量定义为出割弧容量之和 $c(S,T):=\sum_{u\in S,v\in T,(u,v)\in E} c(u,v)$。
+  \item 称 $f:E\to\R$ 为\term{可行流}，若满足容量限制 $0\le f(e)\le c(e)$（$\forall e\in E$）及所有中间顶点 $v\in V\setminus\{s,t\}$ 处的\term{流守恒} $\sum_{e\in\delta^+(v)} f(e)=\sum_{e\in\delta^-(v)} f(e)$。流的值定义为源点净流出 $|f|\coloneqq\sum_{e\in\delta^+(s)} f(e)-\sum_{e\in\delta^-(s)} f(e)$。
+  \item 给定可行流 $f$，定义\term{剩余网络} $G_f=(V,E_f)$：对每条原弧 $e=(u,v)\in E$，若 $c_f(u,v)\coloneqq c(e)-f(e)>0$ 则置正向剩余弧 $(u,v)$；若 $c_f(v,u)\coloneqq f(e)>0$ 则置反向剩余弧 $(v,u)$。$G_f$ 中的有向 $s$-$t$ 简单路径称为\term{增广路}\idxtarget{idx:ch7-augmenting-path}（augmenting path），其瓶颈容量为 $\Delta\coloneqq\min_{a\in P} c_f(a)>0$。
+  \item 称顶点划分 $(S,T)$（$s\in S, t\in T, S\sqcup T=V$）为\term{$s$-$t$ 割}，其容量定义为出割弧容量之和 $c(S,T)\coloneqq\sum_{u\in S,v\in T,(u,v)\in E} c(u,v)$。
 \end{enumerate}
 \end{definition}
 
@@ -108,13 +108,13 @@
 \end{theorem}
 
 \begin{proof}
-(3)$\Rightarrow$(1) 直接由引理~\ref{lem:ch7-weak-duality} 给出：任何可行流 $f'$ 均满足 $|f'|\le c(S,T)=|f|$。
+(3) $\Rightarrow$(1) 直接由引理~\ref{lem:ch7-weak-duality} 给出：任何可行流 $f'$ 均满足 $|f'|\le c(S,T)=|f|$。
 
-(1)$\Rightarrow$(2) 用反证法：若 $G_f$ 中存在瓶颈容量 $\Delta>0$ 的 $s$-$t$ 增广路 $P$，沿 $P$ 的正向弧加 $\Delta$、反向弧减 $\Delta$，所得 $f'$ 仍满足容量限制与流守恒，且 $|f'|=|f|+\Delta>|f|$，与 $f$ 最大矛盾。
+(1) $\Rightarrow$(2) 用反证法：若 $G_f$ 中存在瓶颈容量 $\Delta>0$ 的 $s$-$t$ 增广路 $P$，沿 $P$ 的正向弧加 $\Delta$、反向弧减 $\Delta$，所得 $f'$ 仍满足容量限制与流守恒，且 $|f'|=|f|+\Delta>|f|$，与 $f$ 最大矛盾。
 
-(2)$\Rightarrow$(3)：设 $G_f$ 无 $s$-$t$ 增广路，令 $S:=\{v\in V : G_f\text{ 中存在 }s\text{ 到 }v\text{ 的有向路径}\}$、$T:=V\setminus S$。则 $s\in S$ 且 $t\in T$，故 $(S,T)$ 是 $s$-$t$ 割。对任意跨割原弧 $e=(u,v)\in E$：若 $u\in S,v\in T$，必有 $f(e)=c(e)$（否则正向剩余弧 $(u,v)\in E_f$ 迫使 $v\in S$）；若 $u\in T,v\in S$，必有 $f(e)=0$（否则反向剩余弧 $(v,u)\in E_f$ 迫使 $u\in S$）。由引理~\ref{lem:ch7-weak-duality} 的等号条件立得 $|f|=c(S,T)$。
+(2) $\Rightarrow$(3)：设 $G_f$ 无 $s$-$t$ 增广路，令 $S\coloneqq\{v\in V : G_f\text{ 中存在 }s\text{ 到 }v\text{ 的有向路径}\}$、$T\coloneqq V\setminus S$。则 $s\in S$ 且 $t\in T$，故 $(S,T)$ 是 $s$-$t$ 割。对任意跨割原弧 $e=(u,v)\in E$：若 $u\in S,v\in T$，必有 $f(e)=c(e)$（否则正向剩余弧 $(u,v)\in E_f$ 迫使 $v\in S$）；若 $u\in T,v\in S$，必有 $f(e)=0$（否则反向剩余弧 $(v,u)\in E_f$ 迫使 $u\in S$）。由引理~\ref{lem:ch7-weak-duality} 的等号条件立得 $|f|=c(S,T)$。
 
-为证最大流存在性，注意到全体可行流构成的\term{可行域} $\mathcal{F}\subseteq \prod_{e\in E}[0,c(e)]\subset\R^{|E|}$ 是非空有界闭凸多面体（含零流 $f\equiv 0$），线性目标 $f\mapsto |f|$ 在紧集 $\mathcal{F}$ 上必达最大值，故由 (1)$\Rightarrow$(3) 即得 $\max_f |f|=\min_{(S,T)} c(S,T)$。当 $c(e)\in\Z_{\ge 0}$ 时，从零流开始反复沿任意增广路增广（Ford--Fulkerson 过程）：每步瓶颈 $\Delta\ge 1$ 皆为正整数，流值严格递增至少 $1$ 且受限于整数上界 $c(\{s\},V\setminus\{s\})$，故有限步内终止于无增广路的整数可行流，由 (2)$\Rightarrow$(1) 其恰为整数最大流。
+为证最大流存在性，注意到全体可行流构成的\term{可行域} $\mathcal{F}\subseteq \prod_{e\in E}[0,c(e)]\subset\R^{|E|}$ 是非空有界闭凸多面体（含零流 $f\equiv 0$），线性目标 $f\mapsto |f|$ 在紧集 $\mathcal{F}$ 上必达最大值，故由 (1) $\Rightarrow$(3) 即得 $\max_f |f|=\min_{(S,T)} c(S,T)$。当 $c(e)\in\Z_{\ge 0}$ 时，从零流开始反复沿任意增广路增广（Ford--Fulkerson 过程）：每步瓶颈 $\Delta\ge 1$ 皆为正整数，流值严格递增至少 $1$ 且受限于整数上界 $c(\{s\},V\setminus\{s\})$，故有限步内终止于无增广路的整数可行流，由 (2) $\Rightarrow$(1) 其恰为整数最大流。
 \end{proof}
 
 \begin{corollary}[Menger 路径-割对偶定理]\label{cor:ch7-menger}
@@ -152,7 +152,7 @@
   &\ge \sum_{e=(u,v)\in E} f_e (p_u - p_v) \\
   &= p_s|f| - p_t|f| + \sum_{v\neq s,t} p_v\!\Bigl(\sum_{e\in\delta^+(v)}f_e - \sum_{e\in\delta^-(v)}f_e\Bigr) = |f|.
 \end{align*}
-另一方面，取定理~\ref{thm:ch7-mfmc} 产出的最大流 $f^*$ 与最小割 $(S,T)$，置 $p_u:=\mathbf{1}_{u\in S}$ 与 $y_{uv}:=\mathbf{1}_{u\in S,v\in T}$。显然 $p_s=1,p_t=0$ 且对所有弧满足 $y_{uv}\ge p_u-p_v$，目标值 $\sum_e c_e y_e = c(S,T)=|f^*|$ 精确达到下界，故 $(p,y)$ 为 $0$-$1$ 对偶最优解且强对偶成立；等号条件恰对应互补松弛：$y_e>0\Rightarrow f_e=c_e$，且 $f_e>0\Rightarrow y_{uv}=p_u-p_v$。
+另一方面，取定理~\ref{thm:ch7-mfmc} 产出的最大流 $f^*$ 与最小割 $(S,T)$，置 $p_u\coloneqq\mathbf{1}_{u\in S}$ 与 $y_{uv}\coloneqq\mathbf{1}_{u\in S,v\in T}$。显然 $p_s=1,p_t=0$ 且对所有弧满足 $y_{uv}\ge p_u-p_v$，目标值 $\sum_e c_e y_e = c(S,T)=|f^*|$ 精确达到下界，故 $(p,y)$ 为 $0$-$1$ 对偶最优解且强对偶成立；等号条件恰对应互补松弛：$y_e>0\Rightarrow f_e=c_e$，且 $f_e>0\Rightarrow y_{uv}=p_u-p_v$。
 \end{proof}
 
 \begin{example}[指派问题的对偶势能证书与灵敏度阈值]\label{ex:ch7-assignment-sensitivity}
@@ -165,10 +165,10 @@
 逐格检验剩余费用矩阵 $c_{ij}-u_i-v_j$，按行依次为 $(1-t,0,0)$、$(0,0,3+t)$、$(1-t,2-t,0)$：只要 $0\le t\le 1$，全部 $9$ 格均非负，且 $\pi_0$ 的三格剩余费用恒为 $0$，故 $\sum u_i+\sum v_j=5+t$ 证明 $\pi_0$ 在区间 $[0,1]$ 上始终最优；当 $t=1$ 时出现三个费用均为 $6$ 的最优解 $(1,0,2),(0,1,2),(2,1,0)$；而当 $t>1$ 时固定使用 $t=1$ 的证书 $u(1)=(3,1,2), v(1)=(1,-1,0)$ 依然可行，且排列 $(0,1,2)$ 总费用恒等于下界 $6<5+t$，因而 $t=1$ 恰为必须改派的精确临界点。
 \end{example}
 
-不过，若放弃整数容量而允许无理容量，朴素 Ford--Fulkerson 算法即使每步只选合法增广路，也可能永不终止且收敛到远小于最大流的错误极限！
+不过，若放弃整数容量而允许无理容量，朴素 Ford--Fulkerson 算法即使每步只选合法增广路，也可能永不终止，且收敛到远小于最大流的极限值。
 
 \begin{example}[反例：无理容量网络上 Ford--Fulkerson 永不终止（Zwick 构造）]\label{ex:ch7-zwick-irrational}
-构造含 $6$ 个顶点 $\{s, v_1, v_2, v_3, v_4, t\}$ 与 $9$ 条弧的有向网络：令黄金分割倒数 $\phi:=\frac{\sqrt{5}-1}{2}\approx 0.6180$（满足 $1-\phi=\phi^2$ 及 $\phi^k-\phi^{k+1}=\phi^{k+2}$），取大整数 $X\ge 10$。$6$ 条外围弧 $(s,v_1),(s,v_3),(s,v_4),(v_1,t),(v_2,t),(v_4,t)$ 容量均为 $X$；$3$ 条核心弧 $e_1=(v_1,v_2)$、$e_2=(v_3,v_2)$、$e_3=(v_3,v_4)$ 容量依次为 $1, 1, \phi$。取割 $S=\{s,v_3,v_4\}$ 可见最大流恰为 $2X+1$（$s\to v_1\to t$ 与 $s\to v_4\to t$ 各送 $X$，$s\to v_3\to v_2\to t$ 送 $1$）。
+构造含 $6$ 个顶点 $\{s, v_1, v_2, v_3, v_4, t\}$ 与 $9$ 条弧的有向网络：令黄金分割倒数 $\phi\coloneqq\frac{\sqrt{5}-1}{2}\approx 0.6180$（满足 $1-\phi=\phi^2$ 及 $\phi^k-\phi^{k+1}=\phi^{k+2}$），取大整数 $X\ge 10$。$6$ 条外围弧 $(s,v_1),(s,v_3),(s,v_4),(v_1,t),(v_2,t),(v_4,t)$ 容量均为 $X$；$3$ 条核心弧 $e_1=(v_1,v_2)$、$e_2=(v_3,v_2)$、$e_3=(v_3,v_4)$ 容量依次为 $1, 1, \phi$。取割 $S=\{s,v_3,v_4\}$ 可见最大流恰为 $2X+1$（$s\to v_1\to t$ 与 $s\to v_4\to t$ 各送 $X$，$s\to v_3\to v_2\to t$ 送 $1$）。
 
 现按如下策略选取增广路：第 $0$ 步沿 $s\to v_3\xrightarrow{e_2}v_2\to t$ 增广 $1$，使 $(e_1,e_2,e_3)$ 的正向剩余容量变为 $(1,0,\phi)=(\phi^0,0,\phi^1)$。设第 $k$ 阶段（$k\ge 1$ 奇）正向剩余容量为 $(\phi^{k-1},0,\phi^k)$ 且 $e_2$ 反向剩余为 $1$，依序执行 $4$ 次增广：
 \begin{enumerate}
@@ -190,7 +190,7 @@
 消除上述病理只需规范增广路的长度选择：每次只沿最短剩余路增广（Edmonds--Karp），或在整张最短路分层网络中一次性推满阻塞流（Dinic）。
 
 \begin{lemma}[最短路分层距离单调性]\label{lem:ch7-level-mono}\idxtarget{idx:ch7-breadth-first-search}
-记 $\ell_f(v):=\dist_{G_f}(s,v)$ 为从 $s$ 沿剩余网络 $G_f$ 执行\term{广度优先搜索}（BFS）所得的最短弧数距离。定义\term{分层网络} $L_f:=(V, E_L)$，其中 $E_L:=\{(u,v)\in E_f : \ell_f(v)=\ell_f(u)+1\}$。若 $g$ 是 $L_f$ 中的任意可行流（即仅沿 $E_L$ 增广，记更新后流为 $f'=f+g$），则：
+记 $\ell_f(v)\coloneqq\dist_{G_f}(s,v)$ 为从 $s$ 沿剩余网络 $G_f$ 执行\term{广度优先搜索}（BFS）所得的最短弧数距离。定义\term{分层网络} $L_f\coloneqq(V, E_L)$，其中 $E_L\coloneqq\{(u,v)\in E_f : \ell_f(v)=\ell_f(u)+1\}$。若 $g$ 是 $L_f$ 中的任意可行流（即仅沿 $E_L$ 增广，记更新后流为 $f'=f+g$），则：
 \begin{enumerate}
   \item 对一切 $v\in V$ 均有 $\ell_{f'}(v)\ge \ell_f(v)$；
   \item 若 $g$ 是 $L_f$ 的\term{阻塞流}\idxtarget{idx:ch7-blocking-flow}（blocking flow，即 $L_f$ 中删去被 $g$ 饱和的弧后不存在 $s$-$t$ 路径），则严格增层 $\ell_{f'}(t)\ge \ell_f(t)+1$。
@@ -200,7 +200,7 @@
 \begin{proof}
 (1) 考察 $G_{f'}$ 中任意弧 $(u,v)\in E_{f'}$。若 $(u,v)$ 原已属于 $E_f$，则由最短路三角不等式有 $\ell_f(v)\le \ell_f(u)+1$；若 $(u,v)$ 为增广 $g$ 新产生的反向弧，则其原向弧 $(v,u)\in E_L$ 满足 $\ell_f(u)=\ell_f(v)+1$，从而 $\ell_f(v)=\ell_f(u)-1 < \ell_f(u)+1$。故对 $G_{f'}$ 中任意长为 $k$ 的有向路 $s=v_0\to v_1\to\dots\to v_k=v$，逐弧累加得 $\ell_f(v)=\sum_{j=0}^{k-1}(\ell_f(v_{j+1})-\ell_f(v_j))\le k$。取遍全部 $s$-$v$ 路即得 $\ell_{f'}(v)\ge \ell_f(v)$。
 
-(2) 设 $P=(v_0=s,\dots,v_k=t)$ 是 $G_{f'}$ 中的最短 $s$-$t$ 路，由 (1) 知 $k\ge \ell_f(t)$。若 $k=\ell_f(t)$，则累加式 $\sum_{j=0}^{k-1}(\ell_f(v_{j+1})-\ell_f(v_j))=\ell_f(t)=k$ 迫使每条弧 $(v_j,v_{j+1})$ 均满足 $\ell_f(v_{j+1})=\ell_f(v_j)+1$。这既排除了一切新反向弧（其层差为 $-1$），也说明每条弧均属未饱和的旧分层弧 $E_L$，从而 $P$ 是 $L_f$ 中残存的 $s$-$t$ 路径，与 $g$ 为阻塞流矛盾！故必有 $\ell_{f'}(t)\ge \ell_f(t)+1$。
+(2) 设 $P=(v_0=s,\dots,v_k=t)$ 是 $G_{f'}$ 中的最短 $s$-$t$ 路，由 (1) 知 $k\ge \ell_f(t)$。若 $k=\ell_f(t)$，则累加式 $\sum_{j=0}^{k-1}(\ell_f(v_{j+1})-\ell_f(v_j))=\ell_f(t)=k$ 迫使每条弧 $(v_j,v_{j+1})$ 均满足 $\ell_f(v_{j+1})=\ell_f(v_j)+1$。这既排除了一切新反向弧（其层差为 $-1$），也说明每条弧均属未饱和的旧分层弧 $E_L$，从而 $P$ 是 $L_f$ 中残存的 $s$-$t$ 路径，与 $g$ 为阻塞流矛盾。故必有 $\ell_{f'}(t)\ge \ell_f(t)+1$。
 \end{proof}
 
 由引理~\ref{lem:ch7-level-mono}(1) 立刻可得 \term{Edmonds--Karp 算法}的强多项式复杂度：每次沿单条最短路增广至少饱和一条瓶颈弧；同一弧 $(u,v)$ 若再次成为瓶颈，期间必曾被反向使用，其时 $\ell'(u)=\ell'(v)+1\ge \ell(v)+1=\ell(u)+2$，层数至少增 $2$，故每条弧至多饱和 $|V|/2$ 次，总增广轮数 $O(VE)$、总时间 $O(VE^2)$（完全不依赖容量数值）。Dinic 算法通过整轮阻塞流进一步削去一个 $|E|/|V|$ 因子，并在单位容量网络上实现平方根级加速。
@@ -217,9 +217,9 @@
 \begin{proof}
 (1) 由引理~\ref{lem:ch7-level-mono}(2)，每轮阻塞流使 $\ell_f(t)$ 至少加 $1$；因简单路至多含 $V-1$ 条弧，算法至多执行 $V-1$ 轮。在单轮分层图 $L_f$ 中，弧只删不增，故无法抵达 $t$ 的死胡同分支永无须回溯重探；所有推进当前弧指针的失败尝试合计 $O(E)$；而每次成功沿一条长至多 $V-1$ 的路推送流量时至少饱和 $1$ 条分层弧（最多发生 $E$ 次），总耗时 $O(VE)$。乘以 $V-1$ 轮即得 $O(V^2 E)$。
 
-(2) 当所有边容量均为 $1$ 时，单轮阻塞流中每条经过的弧一旦推流即立即饱和并被永久越过，故单轮 BFS+DFS 耗时仅为 $O(E)$！设 $k:=\lceil\sqrt{V}\rceil$，前 $k$ 轮总耗时 $O(kE)=O(E\sqrt{V})$。若第 $k$ 轮后尚未终止，则 $\ell_f(t)\ge k+1$。令 $f^*$ 为最大流，差流 $h:=f^*-f$ 满足 $|h|=|f^*|-|f|=:r$ 且在 $G_f$ 中仍是单位顶点容量可行流（因每个中间顶点入度或出度为 $1$），可分解为 $r$ 条内部顶点两两不相交的 $s$-$t$ 路径。每条路径长至少 $\ell_f(t)\ge k+1$，故至少占 $k$ 个内部顶点，于是 $rk\le V-2\implies r\le \sqrt{V}$。此后每轮至少使流值加 $1$，故剩余轮数至多 $\sqrt{V}$，总轮数不超过 $2\sqrt{V}$，总时间 $O(E\sqrt{V})$。
+(2) 当所有边容量均为 $1$ 时，单轮阻塞流中每条经过的弧一旦推流即立即饱和并被永久越过，故单轮 BFS+DFS 耗时仅为 $O(E)$。设 $k\coloneqq\lceil\sqrt{V}\rceil$，前 $k$ 轮总耗时 $O(kE)=O(E\sqrt{V})$。若第 $k$ 轮后尚未终止，则 $\ell_f(t)\ge k+1$。令 $f^*$ 为最大流，差流 $h\coloneqq f^*-f$ 满足 $|h|=|f^*|-|f|\eqqcolon r$ 且在 $G_f$ 中仍是单位顶点容量可行流（因每个中间顶点入度或出度为 $1$），可分解为 $r$ 条内部顶点两两不相交的 $s$-$t$ 路径。每条路径长至少 $\ell_f(t)\ge k+1$，故至少占 $k$ 个内部顶点，于是 $rk\le V-2\implies r\le \sqrt{V}$。此后每轮至少使流值加 $1$，故剩余轮数至多 $\sqrt{V}$，总轮数不超过 $2\sqrt{V}$，总时间 $O(E\sqrt{V})$。
 
-(3) 对一般单位边容量简单图（允许任意顶点度），单轮仍为 $O(E)$。一方面，取 $k_1:=\lceil\sqrt{E}\rceil$，经过 $k_1$ 轮后 $r$ 条边不相交 $s$-$t$ 路径总弧数满足 $r(k_1+1)\le E\implies r<\sqrt{E}$，总轮数 $O(\sqrt{E})$，耗时 $O(E^{3/2})$。另一方面，取 $k_2:=\lceil V^{2/3}\rceil$：经过 $k_2$ 轮后 $L:=\ell_f(t)\ge k_2+1$，将顶点按层分为 $V_j:=\{v : \ell_f(v)=j\}$（$0\le j\le L$）。因 $\sum_{j=0}^{L-1}(|V_j|+|V_{j+1}|)\le 2V$，由鸽笼原理必存在某层 $j$ 使 $|V_j|+|V_{j+1}|\le 2V/L$；由算术-几何平均不等式，跨层割 $(V_{\le j}, V_{>j})$ 在简单图中的剩余弧数至多为
+(3) 对一般单位边容量简单图（允许任意顶点度），单轮仍为 $O(E)$。一方面，取 $k_1\coloneqq\lceil\sqrt{E}\rceil$，经过 $k_1$ 轮后 $r$ 条边不相交 $s$-$t$ 路径总弧数满足 $r(k_1+1)\le E\implies r<\sqrt{E}$，总轮数 $O(\sqrt{E})$，耗时 $O(E^{3/2})$。另一方面，取 $k_2\coloneqq\lceil V^{2/3}\rceil$：经过 $k_2$ 轮后 $L\coloneqq\ell_f(t)\ge k_2+1$，将顶点按层分为 $V_j\coloneqq\{v : \ell_f(v)=j\}$（$0\le j\le L$）。因 $\sum_{j=0}^{L-1}(|V_j|+|V_{j+1}|)\le 2V$，由鸽笼原理必存在某层 $j$ 使 $|V_j|+|V_{j+1}|\le 2V/L$；由算术-几何平均不等式，跨层割 $(V_{\le j}, V_{>j})$ 在简单图中的剩余弧数至多为
 \[
   |V_j|\cdot |V_{j+1}| \le \left(\frac{|V_j|+|V_{j+1}|}{2}\right)^2 \le \frac{V^2}{L^2} \le V^{2/3}.
 \]
@@ -236,7 +236,7 @@
 设 $G=(L\sqcup R, E)$ 为二分图。
 \begin{enumerate}
   \item \textbf{K\"onig 定理}：最大匹配数等于最小点覆盖数，即 $\nu(G)=\tau(G)$。
-  \item \textbf{Hall 定理与亏缺公式}：记 $N(U):=\{r\in R : \exists u\in U,\ ur\in E\}$。$G$ 的最大匹配大小满足
+  \item \textbf{Hall 定理与亏缺公式}：记 $N(U)\coloneqq\{r\in R : \exists u\in U,\ ur\in E\}$。$G$ 的最大匹配大小满足
   \begin{equation}\label{eq:ch7-hall-deficiency}
     \nu(G) = |L| - \max_{U\subseteq L}\bigl(|U| - |N(U)|\bigr).
   \end{equation}
@@ -245,13 +245,13 @@
 \end{theorem}
 
 \begin{proof}
-(1) 构造单位容量流网络：添源 $s$、汇 $t$，连弧 $(s,u)$（$u\in L$）与 $(v,t)$（$v\in R$）容量均为 $1$，将每条原边 $uv\in E$ 定向为 $(u,v)$ 并赋容量 $+\infty$（取 $|L|+1$ 即可）。整数可行流与 $G$ 的匹配一一对应，由定理~\ref{thm:ch7-mfmc}，最大流值等于 $\nu(G)$ 且等于最小 $s$-$t$ 割 $(S,T)$ 的容量 $c(S,T)$。因 $c(S,T)\le |L|<\infty$，必不存在任何原弧从 $S\cap L$ 指向 $T\cap R$，故每条边 $uv\in E$ 要么 $u\in T\cap L$、要么 $v\in S\cap R$。于是集合 $C:=(T\cap L)\cup(S\cap R)$ 是点覆盖，且其大小为
+(1) 构造单位容量流网络：添源 $s$、汇 $t$，连弧 $(s,u)$（$u\in L$）与 $(v,t)$（$v\in R$）容量均为 $1$，将每条原边 $uv\in E$ 定向为 $(u,v)$ 并赋容量 $+\infty$（取 $|L|+1$ 即可）。整数可行流与 $G$ 的匹配一一对应，由定理~\ref{thm:ch7-mfmc}，最大流值等于 $\nu(G)$ 且等于最小 $s$-$t$ 割 $(S,T)$ 的容量 $c(S,T)$。因 $c(S,T)\le |L|<\infty$，必不存在任何原弧从 $S\cap L$ 指向 $T\cap R$，故每条边 $uv\in E$ 要么 $u\in T\cap L$、要么 $v\in S\cap R$。于是集合 $C\coloneqq(T\cap L)\cup(S\cap R)$ 是点覆盖，且其大小为
 \[
   |C| = |T\cap L| + |S\cap R| = c(S,T) = \nu(G).
 \]
 结合弱对偶 $\nu(G)\le\tau(G)\le |C|=\nu(G)$，立得 $\nu(G)=\tau(G)$。
 
-(2) 对任意点覆盖 $C\subseteq L\cup R$，记 $U:=L\setminus C$。因为 $U$ 与 $R\setminus C$ 之间无边，必有 $N(U)\subseteq R\cap C$，从而 $|C| = (|L|-|U|) + |R\cap C| \ge |L| - (|U|-|N(U)|)$。反之，对任意 $U\subseteq L$，取 $C_U:=(L\setminus U)\cup N(U)$ 恰为点覆盖，大小为 $|L|-(|U|-|N(U)|)$。取最小值并应用 K\"onig 定理即得 $\nu(G)=\tau(G)=\min_{U\subseteq L}(|L|-|U|+|N(U)|)$，此即 \eqref{eq:ch7-hall-deficiency}；取 $U=\emptyset$ 可见亏缺非负，故 $\nu(G)=|L|\iff \forall U\subseteq L,\ |N(U)|\ge |U|$。
+(2) 对任意点覆盖 $C\subseteq L\cup R$，记 $U\coloneqq L\setminus C$。因为 $U$ 与 $R\setminus C$ 之间无边，必有 $N(U)\subseteq R\cap C$，从而 $|C| = (|L|-|U|) + |R\cap C| \ge |L| - (|U|-|N(U)|)$。反之，对任意 $U\subseteq L$，取 $C_U\coloneqq(L\setminus U)\cup N(U)$ 恰为点覆盖，大小为 $|L|-(|U|-|N(U)|)$。取最小值并应用 K\"onig 定理即得 $\nu(G)=\tau(G)=\min_{U\subseteq L}(|L|-|U|+|N(U)|)$，此即 \eqref{eq:ch7-hall-deficiency}；取 $U=\emptyset$ 可见亏缺非负，故 $\nu(G)=|L|\iff \forall U\subseteq L,\ |N(U)|\ge |U|$。
 \end{proof}
 
 一旦离开二分图，K\"onig 定理立即失效：三角形 $K_3$ 仅有 $\nu(K_3)=1$，却需要 $\tau(K_3)=2$ 个顶点才能覆盖全部边（分数匹配松弛在每条边取 $1/2$ 给出假上界 $3/2$）。一般图最大匹配的精确极小极大对偶，由奇数阶连通分量的奇偶障碍刻画。
@@ -269,11 +269,11 @@
 
 \textbf{下界（$\ge$，对 $|V|$ 归纳）}：当 $V=\emptyset$ 时平凡成立。若 $G$ 不连通，对各连通分量分别用归纳假设并相加即得。下设 $G$ 连通，分两种情形：
 \begin{itemize}
-  \item \textbf{情形一}：存在顶点 $v\in V$ 被 $G$ 的\emph{每一个}最大匹配所覆盖。则 $\nu(G-v)=\nu(G)-1$。由归纳假设，存在 $U'\subseteq V\setminus\{v\}$ 使 $\nu(G-v)=\frac{1}{2}\bigl(|V|-1+|U'|-o(G-v-U')\bigr)$。令 $U:=U'\cup\{v\}$，则
+  \item \textbf{情形一}：存在顶点 $v\in V$ 被 $G$ 的\emph{每一个}最大匹配所覆盖。则 $\nu(G-v)=\nu(G)-1$。由归纳假设，存在 $U'\subseteq V\setminus\{v\}$ 使 $\nu(G-v)=\frac{1}{2}\bigl(|V|-1+|U'|-o(G-v-U')\bigr)$。令 $U\coloneqq U'\cup\{v\}$，则
   \[
     \nu(G) = \nu(G-v)+1 = \frac{|V|+|U|-o(G-U)}{2}.
   \]
-  \item \textbf{情形二}：不存在被所有最大匹配共同覆盖的顶点（特别地 $\nu(G)<|V|/2$）。我们断言必有 $\nu(G)=\frac{|V|-1}{2}$——此时 $G$ 必有奇数个顶点，$o(G)=1$，取 $U=\emptyset$ 即达等号。用反证法：设每个最大匹配均漏掉至少 $2$ 个顶点。在所有最大匹配 $M$ 及相异漏点对 $(u,v)$ 中，选定使图距离 $\dist_G(u,v)$ 最小的一组 $(M,u,v)$。若 $\dist_G(u,v)=1$，则 $uv\in E$，可将 $M$ 增广为 $M\cup\{uv\}$，矛盾！故 $\dist_G(u,v)\ge 2$，在一条最短 $u$-$v$ 路径上任取一个内部顶点 $t$（满足 $\dist_G(u,t)<\dist_G(u,v)$ 且 $\dist_G(t,v)<\dist_G(u,v)$）。由情形二假设，存在漏掉 $t$ 的最大匹配 $N$；在所有漏掉 $t$ 的最大匹配中，取使交集 $|M\cap N|$ 最大的一个。由 $\dist_G(u,v)$ 的极小性，$N$ 必同时覆盖 $u$ 与 $v$。因 $|M|=|N|$ 且 $N$ 覆盖了至少 $2$ 个被 $M$ 漏掉的顶点（$u,v$），故 $M$ 也必覆盖至少 $2$ 个被 $N$ 漏掉的顶点，其中至少有 $1$ 个顶点 $x\neq t$。设 $e=xy\in M$。此时 $y$ 必被某条边 $f\in N$ 覆盖（否则 $N\cup\{e\}$ 是比 $N$ 更大的匹配，矛盾），从而 $y\neq t$ 且 $f\notin M$。令 $N':=(N\setminus\{f\})\cup\{e\}$，则 $N'$ 仍是漏掉 $t$ 的最大匹配，却满足 $|M\cap N'|=|M\cap N|+1$，与 $N$ 的选取矛盾！
+  \item \textbf{情形二}：不存在被所有最大匹配共同覆盖的顶点（特别地 $\nu(G)<|V|/2$）。我们断言必有 $\nu(G)=\frac{|V|-1}{2}$——此时 $G$ 必有奇数个顶点，$o(G)=1$，取 $U=\emptyset$ 即达等号。用反证法：设每个最大匹配均漏掉至少 $2$ 个顶点。在所有最大匹配 $M$ 及相异漏点对 $(u,v)$ 中，选定使图距离 $\dist_G(u,v)$ 最小的一组 $(M,u,v)$。若 $\dist_G(u,v)=1$，则 $uv\in E$，可将 $M$ 增广为 $M\cup\{uv\}$，矛盾。故 $\dist_G(u,v)\ge 2$，在一条最短 $u$-$v$ 路径上任取一个内部顶点 $t$（满足 $\dist_G(u,t)<\dist_G(u,v)$ 且 $\dist_G(t,v)<\dist_G(u,v)$）。由情形二假设，存在漏掉 $t$ 的最大匹配 $N$；在所有漏掉 $t$ 的最大匹配中，取使交集 $|M\cap N|$ 最大的一个。由 $\dist_G(u,v)$ 的极小性，$N$ 必同时覆盖 $u$ 与 $v$。因 $|M|=|N|$ 且 $N$ 覆盖了至少 $2$ 个被 $M$ 漏掉的顶点（$u,v$），故 $M$ 也必覆盖至少 $2$ 个被 $N$ 漏掉的顶点，其中至少有 $1$ 个顶点 $x\neq t$。设 $e=xy\in M$。此时 $y$ 必被某条边 $f\in N$ 覆盖（否则 $N\cup\{e\}$ 是比 $N$ 更大的匹配，矛盾），从而 $y\neq t$ 且 $f\notin M$。令 $N'\coloneqq(N\setminus\{f\})\cup\{e\}$，则 $N'$ 仍是漏掉 $t$ 的最大匹配，却满足 $|M\cap N'|=|M\cap N|+1$，与 $N$ 的选取矛盾。
 \end{itemize}
 \end{proof}
 
@@ -282,13 +282,13 @@
 \end{lemma}
 
 \begin{proof}
-若存在 $M$-增广路 $P$，取对称差 $M\triangle E(P)$ 仍是合法匹配且基数增 $1$，故 $M$ 非最大。反之，若 $M$ 非最大，任取匹配 $M'$ 满足 $|M'|>|M|$，考察对称差子图 $H:=(V, M\triangle M')$。$H$ 中每个顶点至多关联 $M$ 与 $M'$ 各一条边，故最大度不超过 $2$，从而 $H$ 的每个连通分量必为偶长交替圈或交替路径。每条偶圈含相同条数的 $M$-边与 $M'$-边；因 $|M'|>|M|$，必存在至少一条路径分量所含 $M'$-边比 $M$-边多 $1$ 条，其两端点均被 $M$ 漏掉，恰为一条 $M$-增广路。
+若存在 $M$-增广路 $P$，取对称差 $M\triangle E(P)$ 仍是合法匹配且基数增 $1$，故 $M$ 非最大。反之，若 $M$ 非最大，任取匹配 $M'$ 满足 $|M'|>|M|$，考察对称差子图 $H\coloneqq(V, M\triangle M')$。$H$ 中每个顶点至多关联 $M$ 与 $M'$ 各一条边，故最大度不超过 $2$，从而 $H$ 的每个连通分量必为偶长交替圈或交替路径。每条偶圈含相同条数的 $M$-边与 $M'$-边；因 $|M'|>|M|$，必存在至少一条路径分量所含 $M'$-边比 $M$-边多 $1$ 条，其两端点均被 $M$ 漏掉，恰为一条 $M$-增广路。
 \end{proof}
 
 由引理~\ref{lem:ch7-berge}，寻找最大匹配归结为从漏点集 $W$ 生长\term{$M$-交替森林}\idxtarget{idx:ch7-alternating-forest}（偶层点沿未匹配边探出、奇层点沿匹配边推进）。但在一般图中，若同一棵交替树的两个偶层点间出现未匹配边，便闭合为一个奇圈——直接标为“已访问”会漏掉反向穿圈的增广路。Edmonds 的洞见是将其收缩为单个超顶点。
 
 \begin{theorem}[Edmonds 带花树收缩定理]\label{thm:ch7-blossom}\idxtarget{idx:ch7-blossom-contraction}
-设 $M$ 为图 $G$ 的匹配，奇圈 $C=(v_0,v_1,\dots,v_{2k},v_{2k+1}=v_0)$ 称为\term{$M$-花朵}（blossom），若 $v_0$ 未被 $M$ 覆盖（或由一条偶长 $M$-交替花茎连至某漏点；沿花茎翻转 $M$ 不改 $|M|$ 故可归约至 $v_0$ 为漏点），且 $C$ 恰含 $k$ 条匹配边 $v_1v_2,v_3v_4,\dots,v_{2k-1}v_{2k}$。将 $C$ 收缩为单个顶点 $c$ 得商图 $G/C$ 与匹配 $M/C:=M\setminus E(C)$。则 $M$ 在 $G$ 中最大当且仅当 $M/C$ 在 $G/C$ 中最大（等价地，$G$ 存在 $M$-增广路当且仅当 $G/C$ 存在 $(M/C)$-增广路）。
+设 $M$ 为图 $G$ 的匹配，奇圈 $C=(v_0,v_1,\dots,v_{2k},v_{2k+1}=v_0)$ 称为\term{$M$-花朵}（blossom），若 $v_0$ 未被 $M$ 覆盖（或由一条偶长 $M$-交替花茎连至某漏点；沿花茎翻转 $M$ 不改 $|M|$ 故可归约至 $v_0$ 为漏点），且 $C$ 恰含 $k$ 条匹配边 $v_1v_2,v_3v_4,\dots,v_{2k-1}v_{2k}$。将 $C$ 收缩为单个顶点 $c$ 得商图 $G/C$ 与匹配 $M/C\coloneqq M\setminus E(C)$。则 $M$ 在 $G$ 中最大当且仅当 $M/C$ 在 $G/C$ 中最大（等价地，$G$ 存在 $M$-增广路当且仅当 $G/C$ 存在 $(M/C)$-增广路）。
 \end{theorem}
 
 \begin{proof}
@@ -314,7 +314,7 @@
 
 \begin{pitfall}[网络流与匹配中的两类关键陷阱]
 \begin{enumerate}
-  \item \textbf{遗漏剩余反向弧或单轮阻塞流误作最大流}：仅沿正向弧增广会如章首例子般困死于局部极大流；另一方面，在 Dinic 单轮分层图 $L_f$ 中若追求“分层最大流”而非阻塞流，既不降低渐近轮数，也无法绕开跨轮反向回退弧的必要性。
+  \item \textbf{遗漏剩余反向弧或单轮阻塞流误作最大流}：仅沿正向弧增广会如章首例子般停滞于非最大的局部极大流；另一方面，在 Dinic 单轮分层图 $L_f$ 中若追求“分层最大流”而非阻塞流，既不降低渐近轮数，也无法绕开跨轮反向回退弧的必要性。
   \item \textbf{在一般图上套用二分图 BFS 交替标记}：在含奇圈的一般图里，若简单以偶/奇层单色标记顶点而不收缩花朵，同一顶点可能按一条路径为奇点、按绕奇圈的另一路径为偶点，过早剪枝将导致漏掉合法的 $M$-增广路。
 \end{enumerate}
 \end{pitfall}
@@ -323,7 +323,7 @@
 \section{算法镜像：Rust Dinic 最大流、最小割证书与 K\"onig 匹配对偶}\label{sec:ch7-code-mirror}
 % ----------------------------------------------------------------------------
 
-本节以零外部依赖的 Rust 2021 实现完整的 Dinic 最大流引擎（含 BFS 分层图与当前弧指针 DFS）、基于最终剩余图可达集的最小割证书提取器，以及二分图最大匹配与 K\"onig 最小点覆盖/Hall 亏缺双对偶核验器，在两张典型网络上交叉检验定理~\ref{thm:ch7-mfmc}、\ref{thm:ch7-dinic} 与 \ref{thm:ch7-konig-hall}。
+本节以零外部依赖的 Rust 2021 实现完整的 Dinic 最大流算法（含 BFS 分层图与当前弧指针 DFS）、基于最终剩余图可达集的最小割证书提取器，以及二分图最大匹配与 K\"onig 最小点覆盖/Hall 亏缺双对偶核验器，在两张典型网络上交叉检验定理~\ref{thm:ch7-mfmc}、\ref{thm:ch7-dinic} 与 \ref{thm:ch7-konig-hall}。
 
 \begin{codemirror}[Rust Dinic 最大流、最小割证书与 K\"onig/Hall 对偶核验]
 \begin{rustcode}
@@ -490,14 +490,14 @@ Bip: nu=5, cover=5, phases=1
 Konig L=[3, 4, 5], R=[0, 1]
 Hall witness U=[0, 1, 2], N(U)=[0, 1]
 \end{verbatim}
-两项实验均与本章对偶定理严密一致：第一张 $6$-顶点有向网络仅用 $2$ 轮 Dinic 分层阻塞流即达最大流 $23$，剩余图可达集 $S=\{0,1,2,4\}$ 切出弧 $(1,3),(4,3),(4,5)$，容量和 $12+7+4=23$ 精确兑现最大流最小割定理；第二张 $6\times 6$ 二分图在单轮分层内求得最大匹配 $\nu=5$，由剩余可达集自动读出大小为 $5$ 的 K\"onig 最小点覆盖 $L_{\mathrm{cov}}\cup R_{\mathrm{cov}}=\{3,4,5\}\cup\{0,1\}$（程序逐边验证覆盖全部 $13$ 条边），并同步导出 Hall 亏缺见证子集 $U=\{0,1,2\}$ 与 $N(U)=\{0,1\}$（满足 $|U|-|N(U)|=3-2=1=6-\nu$）。
+两项实验均与本章对偶定理完全一致：第一张 $6$-顶点有向网络仅用 $2$ 轮 Dinic 分层阻塞流即达最大流 $23$，剩余图可达集 $S=\{0,1,2,4\}$ 切出弧 $(1,3),(4,3),(4,5)$，容量和 $12+7+4=23$ 验证了最大流最小割定理；第二张 $6\times 6$ 二分图在单轮分层内求得最大匹配 $\nu=5$，由剩余可达集自动读出大小为 $5$ 的 K\"onig 最小点覆盖 $L_{\mathrm{cov}}\cup R_{\mathrm{cov}}=\{3,4,5\}\cup\{0,1\}$（程序逐边验证覆盖全部 $13$ 条边），并同步导出 Hall 亏缺见证子集 $U=\{0,1,2\}$ 与 $N(U)=\{0,1\}$（满足 $|U|-|N(U)|=3-2=1=6-\nu$）。
 
 \begin{masterbox}[多维视角与跨卷贯通：从强对偶、偏序链覆盖到拟阵交与近似算法]
 本章的势能、网络流与匹配对偶构成了组合优化与算法设计的核心中枢：
 \begin{enumerate}
   \item \textbf{组合与线性规划接口}：第~1 章的 Dilworth 偏序集最小链覆盖定理等价于可比二分图上的 K\"onig 定理（定理~\ref{thm:ch7-konig-hall}）；而最大流最小割、最短路势能以及一般图匹配多面体（含奇集割约束 $|M\cap E(U)|\le\frac{|U|-1}{2}$）则是卷六·第~11 章线性规划强对偶在全幺模与全对偶整数（TDI）系统上的典范实现。
   \item \textbf{拟阵与更高阶算法接口}：二分图匹配是两个划分拟阵的公共独立集，第~8 章将把交替增广路与 K\"onig 极小极大推广至一般拟阵交与近似算法（原始-对偶法），而第~6 章的 Laplacian 线性系统求解器更催生了基于内点法与电气流的近线性时间最大流算法。
-  \item \textbf{复杂度接口}：虽然单商品最大流与一般图最大匹配均属 $\cP$，但多商品整数流与 $3$-维匹配（3DM）立即跃升为第~12 章的经典 $\cNP$-完全问题，清晰划出了多项式可解对偶与计算难解性之间的边界。
+  \item \textbf{复杂度接口}：虽然单商品最大流与一般图最大匹配均属 $\cP$，但多商品整数流与 $3$-维匹配（3DM）则属于第~12 章的经典 $\cNP$-完全问题，清晰划出了多项式可解对偶与计算难解性之间的边界。
 \end{enumerate}
 \end{masterbox}
 
@@ -507,5 +507,5 @@ Hall witness U=[0, 1, 2], N(U)=[0, 1]
   \item \label{ex:ch7-3}\med 设 $G=(L\sqcup R, E)$ 为 $d$-正则二分图（$d\ge 1$，每个顶点度均为 $d$）。利用 Hall 婚配定理证明 $|L|=|R|$ 且 $G$ 必存在完美匹配；进而证明 $G$ 的边集可分解为 $d$ 个两两不相交的完美匹配。
   \item \label{ex:ch7-4}\med 证明 Edmonds--Karp 最短增广路算法中，任意一条固定弧 $(u,v)$ 成为增广路瓶颈弧的总次数至多为 $|V|/2$，由此严格推导出 $O(VE)$ 增广轮数与 $O(VE^2)$ 总时间界。
   \item \label{ex:ch7-5}\hard 利用 Tutte--Berge 公式（定理~\ref{thm:ch7-tutte-berge}）证明 \term{Petersen $1$-因子定理}：任意无桥的 $3$-正则无向简单图 $G$ 必存在完美匹配。（提示：对任意 $U\subseteq V$，统计连接 $U$ 与 $G-U$ 的各奇分量之间的边数，并利用奇分量中顶点数与度数奇偶性证明每个奇分量至少向 $U$ 发出 $3$ 条边。）
-  \item \label{ex:ch7-6}\codeex 编写自包含 Rust 2021 程序，实现 Bellman--Ford 势能计算、Johnson 重权与二叉堆 Dijkstra 全源最短路算法：在含负权边（但无负环）的 $5$-顶点有向图上核验全部重权边非负，并与 Floyd--Warshall 算法逐对交叉核验 $5\times 5$ 距离矩阵；随后添入一条制造负权环的新边，验证算法准确报警。
+  \item \label{ex:ch7-6}\codeex 编写自包含 Rust 2021 程序，实现 Bellman--Ford 势能计算、Johnson 重权与二叉堆 Dijkstra 全源最短路算法：在含负权边（但无负环）的 $5$-顶点有向图上核验全部重权边非负，并与 Floyd--Warshall 算法逐对交叉核验 $5\times 5$ 距离矩阵；随后添入一条制造负权环的新边，验证算法准确检测到负环。
 \end{exercises}

@@ -74,7 +74,7 @@
   \]
   $G$ 在直线集上可迁：非零向量 $v$ 可扩充为基，以之为列的矩阵把 $\langle e_1\rangle$ 送到 $\langle v\rangle$。同理平面的一组基可扩充为 $\F_q^3$ 的基，$G$ 在平面集上可迁。由轨道--稳定子定理，直线集 $\cong G/P_2$、平面集 $\cong G/P_1$，$\F_q^3$ 中直线与平面各有 $q^2+q+1$ 个。直线个数也可直接数：$q^3-1$ 个非零向量，每条直线含 $q-1$ 个。
 
-  \textbf{(c)} 因 $B\subseteq P_i$，$\pi_i\colon G/B\to G/P_i$，$gB\mapsto gP_i$ 良定且满射，纤维 $\pi_i^{-1}(gP_i)=gP_i/B$ 经左乘 $g^{-1}$ 与 $P_i/B$ 一一对应。取左上角 $2\times2$ 块给出满同态 $P_1\to\GL_2(\F_q)$，其核（$A=I$ 的矩阵）含于 $B$，$B$ 的像是上三角群 $B_2$，故 $P_1/B\cong\GL_2(\F_q)/B_2\cong\PP^1(\F_q)$（例~\ref{ex:ch16-gl3f2}）；$P_2$ 用右下角块同理。几何上，$G/B$ 是旗 $L\subset W$ 之集，$\pi_1$ 记住 $W$，纤维是 $W$ 中的直线；$\pi_2$ 记住 $L$，纤维是含 $L$ 的平面，即 $\F_q^3/L$ 中的直线。两种方式都得到
+  \textbf{(c)} 因 $B\subseteq P_i$，$\pi_i\colon G/B\to G/P_i$，$gB\mapsto gP_i$ 良定义且满射，纤维 $\pi_i^{-1}(gP_i)=gP_i/B$ 经左乘 $g^{-1}$ 与 $P_i/B$ 一一对应。取左上角 $2\times2$ 块给出满同态 $P_1\to\GL_2(\F_q)$，其核（$A=I$ 的矩阵）含于 $B$，$B$ 的像是上三角群 $B_2$，故 $P_1/B\cong\GL_2(\F_q)/B_2\cong\PP^1(\F_q)$（例~\ref{ex:ch16-gl3f2}）；$P_2$ 用右下角块同理。几何上，$G/B$ 是旗 $L\subset W$ 之集，$\pi_1$ 记住 $W$，纤维是 $W$ 中的直线；$\pi_2$ 记住 $L$，纤维是含 $L$ 的平面，即 $\F_q^3/L$ 中的直线。两种方式都得到
   \[
     |G/B|=(q^2+q+1)(q+1)=1+2q+2q^2+q^3 .
   \]
@@ -160,7 +160,7 @@
   \[
     w=v_+v_--q^{-1}v_-v_+ .
   \]
-  令 $u_1=Fu_0=q^{-1}v_+v_-+v_-v_+$，$u_2=v_-v_-$。由上表，$Fu_1=(q+q^{-1})u_2=[2]u_2$，$Fu_2=0$，$Eu_1=(q+q^{-1})u_0=[2]u_0$，$Eu_2=u_1$，$Ku_j=q^{2-2j}u_j$；与 $V_2$ 的公式（$Fv_0=v_1$，$Fv_1=[2]v_2$，$Ev_1=[2]v_0$，$Ev_2=v_1$）逐项一致，故 $v_j\mapsto u_j$ 是模同构 $V_2\cong U:=\langle u_0,u_1,u_2\rangle$。又 $Ew=0$，$Kw=w$，$Fw=v_-v_--q^{-1}\cdot q\,v_-v_-=0$，故 $kw\cong V_0$。在权 $1$ 空间中 $u_1,w$ 的坐标行列式为 $-q^{-2}-1=-q^{-2}(q^2+1)\neq0$（$q^4\neq1$），所以 $V_1\otimes V_1=U\oplus kw\cong V_2\oplus V_0$。这一分解也是 $C$ 的特征空间分解：$C$ 在 $U$ 上为 $c_2$，在 $kw$ 上为 $c_0$，二者由 (b) 不同。
+  令 $u_1=Fu_0=q^{-1}v_+v_-+v_-v_+$，$u_2=v_-v_-$。由上表，$Fu_1=(q+q^{-1})u_2=[2]u_2$，$Fu_2=0$，$Eu_1=(q+q^{-1})u_0=[2]u_0$，$Eu_2=u_1$，$Ku_j=q^{2-2j}u_j$；与 $V_2$ 的公式（$Fv_0=v_1$，$Fv_1=[2]v_2$，$Ev_1=[2]v_0$，$Ev_2=v_1$）逐项一致，故 $v_j\mapsto u_j$ 是模同构 $V_2\cong U\coloneqq\langle u_0,u_1,u_2\rangle$。又 $Ew=0$，$Kw=w$，$Fw=v_-v_--q^{-1}\cdot q\,v_-v_-=0$，故 $kw\cong V_0$。在权 $1$ 空间中 $u_1,w$ 的坐标行列式为 $-q^{-2}-1=-q^{-2}(q^2+1)\neq0$（$q^4\neq1$），所以 $V_1\otimes V_1=U\oplus kw\cong V_2\oplus V_0$。这一分解也是 $C$ 的特征空间分解：$C$ 在 $U$ 上为 $c_2$，在 $kw$ 上为 $c_0$，二者由 (b) 不同。
 
   最后，由 $\check R_0$ 的矩阵，$\check R_0(v_+v_-)=v_-v_+$，$\check R_0(v_-v_+)=v_+v_-+(q-q^{-1})v_-v_+$，$\check R_0(v_\pm v_\pm)=q\,v_\pm v_\pm$。于是 $\check R_0u_0=qu_0$，$\check R_0u_2=qu_2$，
   \[

@@ -22,7 +22,7 @@
   \[
     \int_\Omega u(x)\, D^\alpha \varphi(x)\,\dd x = (-1)^{|\alpha|} \int_\Omega v(x)\,\varphi(x)\,\dd x,
   \]
-  则称 $v$ 为 $u$ 的 $\alpha$ 阶\textbf{弱导数（weak derivative）}，仍记作 $D^\alpha u \coloneqq v$（由变分基本引理，$v$ 在几乎处处意义下唯一）。
+  则称 $v$ 为 $u$ 的 $\alpha$ 阶\textbf{弱导数}（weak derivative），仍记作 $D^\alpha u \coloneqq v$（由变分基本引理，$v$ 在几乎处处意义下唯一）。
 
   对整数 $k \ge 0$ 与指数 $1 \le p \le \infty$，定义 \textbf{Sobolev 空间}
   \[
@@ -79,7 +79,7 @@
 因为边界 $\partial\Omega$ 的 $n$ 维 Lebesgue 测度为零，普通 $L^p(\Omega)$ 函数根本无法谈论边界值——例如在 $(0, 1)$ 上 $\varphi_\varepsilon(x) = e^{-x^2/\varepsilon}$ 满足 $\|\varphi_\varepsilon\|_{L^1} \to 0$，却恒有 $\varphi_\varepsilon(0) = 1$，故逐点限制算子在 $L^1$ 中无界。然而一阶弱导数的存在赋予了 Sobolev 函数清晰的边界意义：
 
 \begin{theorem}[Sobolev 迹定理]\label{thm:ch15-trace}
-  \idxtarget{idx:sobolev_trace}设 $\Omega \subset \R^n$ 为边界 $\partial\Omega$ 属 $C^1$（或 Lipschitz）类的有界开域（或半空间 $\R^n_+$），$1 \le p < \infty$。则存在唯一的有界线性\textbf{迹算子（trace operator）}
+  \idxtarget{idx:sobolev_trace}设 $\Omega \subset \R^n$ 为边界 $\partial\Omega$ 属 $C^1$（或 Lipschitz）类的有界开域（或半空间 $\R^n_+$），$1 \le p < \infty$。则存在唯一的有界线性\textbf{迹算子}（trace operator）
   \[
     T : W^{1,p}(\Omega) \longrightarrow L^p(\partial\Omega), \qquad \|Tu\|_{L^p(\partial\Omega)} \le C\|u\|_{W^{1,p}(\Omega)},
   \]
@@ -229,7 +229,7 @@
 从而将 $L^1$ 紧性提升至全部次临界 $L^q$。
 
 \begin{pitfall}[临界指数 $q = p^*$ 处的集中现象与紧性失效]
-  紧嵌入 $W_0^{1,p}(\Omega) \Subset L^q(\Omega)$ 不能延拓至临界指数 $q = p^*$。设 $0 \in \Omega$，取非零光滑截断函数 $\varphi \in C_c^\infty(B_1(0))$（$\|\varphi\|_{L^{p^*}} > 0$），构造标度集中\textbf{泡序列（bubble sequence）}：
+  紧嵌入 $W_0^{1,p}(\Omega) \Subset L^q(\Omega)$ 不能延拓至临界指数 $q = p^*$。设 $0 \in \Omega$，取非零光滑截断函数 $\varphi \in C_c^\infty(B_1(0))$（$\|\varphi\|_{L^{p^*}} > 0$），构造标度集中\textbf{泡序列}（bubble sequence）：
   \[
     u_k(x) \coloneqq k^{\frac{n-p}{p}}\,\varphi(kx) \in C_c^\infty(\Omega) \qquad (k \text{ 充分大}).
   \]
@@ -253,8 +253,8 @@
 \begin{theorem}[变分直接法存在性定理]\label{thm:ch15-direct-method}
   \idxtarget{idx:direct_method_variational}设 $X$ 为自反 Banach 空间，$M \subseteq X$ 为非空弱序列闭子集（例如任意闭凸子集，由第~11 章 Mazur 引理保证）。设泛函 $J : M \to (-\infty, +\infty]$ 真（不恒为 $+\infty$）且满足：
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
-    \item \textbf{强制性（coercivity）}：当 $u \in M$ 且 $\|u\|_X \to \infty$ 时，$J(u) \to +\infty$；
-    \item \textbf{弱序列下半连续性（wlsc）}：若 $u_k \in M$ 满足 $u_k \rightharpoonup u$（弱收敛），则
+    \item \textbf{强制性}（coercivity）：当 $u \in M$ 且 $\|u\|_X \to \infty$ 时，$J(u) \to +\infty$；
+    \item \textbf{弱序列下半连续性}（wlsc）：若 $u_k \in M$ 满足 $u_k \rightharpoonup u$（弱收敛），则
     \[
       J(u) \le \liminf_{k \to \infty} J(u_k).
     \]
@@ -270,7 +270,7 @@
   从而 $m > -\infty$ 且 $J(u^*) = m$，极小元存在。
 \end{proof}
 
-如何检验泛函 $J$ 弱序列下半连续？最根本的判准是\textbf{凸性}：若 $J : X \to \R$ 凸且强下半连续（特别地连续），则其任意下水平集 $\{J \le c\}$ 均闭凸，由 Mazur 引理必弱闭，从而 $J$ 自动弱序列下半连续。对积分泛函 $J(u) = \int_\Omega L(x, u, \nabla u)\,\dd x$，Tonelli 定理表明只需拉格朗日量关于梯度变量 $p \mapsto L(x, z, p)$ \textbf{凸}（配合适当下界）即可确保弱下半连续；若对 $p$ 非凸，则可能因高频锯齿震荡导致极小元不存在。
+如何检验泛函 $J$ 弱序列下半连续？最根本的判准是\textbf{凸性}：若 $J : X \to \R$ 凸且强下半连续（特别地连续），则其任意下水平集 $\{J \le c\}$ 均闭凸，由 Mazur 引理必弱闭，从而 $J$ 自动弱序列下半连续。对积分泛函 $J(u) = \int_\Omega L(x, u, \nabla u)\,\dd x$，Tonelli 定理表明只需 Lagrange 量关于梯度变量 $p \mapsto L(x, z, p)$ \textbf{凸}（配合适当下界）即可确保弱下半连续；若对 $p$ 非凸，则可能因高频锯齿震荡导致极小元不存在。
 
 \begin{pitfall}[非凸梯度的 Bolza 锯齿反例：下确界不可达]
   考察 $W_0^{1,4}(0, 1)$ 上的双井梯度泛函
@@ -416,8 +416,8 @@ if __name__ == "__main__":
 \begin{masterbox}[多维视角贯通：Sobolev 几何、拓扑临界点与科学计算]
   \begin{itemize}[leftmargin=1.6em]
     \item \textbf{标度与紧性双轴}：标度变换 $u_\lambda(x)=u(\lambda x)$ 直接确定 $p^*=\frac{np}{n-p}$ 与 $1-\frac{n}{p}$；紧嵌入只在严格次临界 $q<p^*$ 成立，而临界泡集中则是现代几何分析的核心主题。
-    \item \textbf{通往流形拓扑（卷四 Ch.~17）}：山路引理是无穷维 Morse 理论的初阶化身——极小极大临界点的 Morse 指标控制与形变引理直接延展为流形上的 Morse 不等式与辛 Floer 同调。
-    \item \textbf{通往有限元与优化（卷六 Ch.~9、13）}：弱变分形式与 Poincar\'e 强制性是有限元 Galerkin 误差 C\'ea 引理的直接基石；NEB/字符串法则是计算化学与高维非凸优化搜索过渡态鞍点的标准算法。
+    \item \textbf{通往流形拓扑（卷四·第~17 章）}：山路引理是无穷维 Morse 理论的初阶化身——极小极大临界点的 Morse 指标控制与形变引理直接延展为流形上的 Morse 不等式与辛 Floer 同调。
+    \item \textbf{通往有限元与优化（卷六·第~9、13 章）}：弱变分形式与 Poincar\'e 强制性是有限元 Galerkin 误差 C\'ea 引理的直接基石；NEB/字符串法则是计算化学与高维非凸优化搜索过渡态鞍点的标准算法。
   \end{itemize}
 \end{masterbox}
 

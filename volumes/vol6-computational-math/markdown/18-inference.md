@@ -1,7 +1,7 @@
 # 第 18 章 现代数理统计推断、高维估计与信息几何
 
-> [!TIP] 从参数坐标的任意性到高维几何与收缩奇迹
-> 估计一枚硬币的正面概率时，既可用概率 $p\in(0,1)$ 参数化，也可用对数胜算 $\theta=\log\frac{p}{1-p}\in{\mathbb{R}}$ 参数化。当 $p$ 靠近 $0$ 时，$p$ 的微小变动对应 $\theta$ 的剧烈跃迁；若直接按欧氏步长作梯度下降，优化轨迹会随参数写法剧烈变形。与此同时，现代统计学在维度 $d$ 远超样本量 $n$ 时，以及在经典欧氏多维均值估计（$d\ge 3$）中，双双颠覆了低维直觉：在 $d\gg n$ 的线性回归里，全局设计阵秩亏却不妨碍 $\ell_1$ 正则（Lasso）以近乎神谕的速率精准恢复稀疏真值；而在三维以上各向同性高斯均值估计中，看似完美的样本均值竟然被一个带有偏差的非线性收缩估计量在全部参数空间上严格击败！
+> [!TIP] 从参数坐标依赖性到高维几何与收缩估计
+> 估计一枚硬币的正面概率时，既可用概率 $p\in(0,1)$ 参数化，也可用对数胜算 $\theta=\log\frac{p}{1-p}\in{\mathbb{R}}$ 参数化。当 $p$ 靠近 $0$ 时，$p$ 的微小变动对应 $\theta$ 的剧烈跃迁；若直接按欧氏步长作梯度下降，优化轨迹会随参数写法剧烈变形。与此同时，现代统计学在维度 $d$ 远超样本量 $n$ 时，以及在经典欧氏多维均值估计（$d\ge 3$）中，均偏离了低维直觉：在 $d\gg n$ 的线性回归里，全局设计阵秩亏却不妨碍 $\ell_1$ 正则（Lasso）以接近神谕速率恢复稀疏真值；而在三维以上各向同性高斯均值估计中，样本均值在全部参数空间上均被一个带有偏差的非线性收缩估计量严格占优。
 >
 > 本章围绕三条核心主线建立现代数理统计的几何与非渐近骨架：
 >
@@ -11,7 +11,7 @@
 
 ## 18.1 指数族、充分统计量、凸对偶与 M-估计渐近
 
-指数族囊括了高斯、Bernoulli、Poisson、Gamma 与多项分布等绝大多数参数统计模型，其非凡的解析简洁性完全源于对数配分函数的凸几何结构。
+指数族囊括了高斯、Bernoulli、Poisson、Gamma 与多项分布等绝大多数参数统计模型，其解析简洁性源于对数配分函数的凸几何结构。
 
 > [!NOTE] 定义 18.1（指数族、充分统计量与对数配分函数）
 > 设样本空间 $\mathcal{X}$ 赋予基测度 $\nu$，映射 $T:\mathcal{X}\to{\mathbb{R}}^d$ 为特征统计量，非负函数 $h:\mathcal{X}\to[0,\infty)$ 为基密度。由**自然参数** $\theta\in\Theta\subseteq{\mathbb{R}}^d$ 索引的**指数族**定义为密度族
@@ -23,10 +23,10 @@
 > 其中**对数配分函数**（累积量生成函数）定义为
 >
 > $$
-> A(\theta) := \log \int_{\mathcal{X}} h(x)\exp\bigl(\langle\theta, T(x)\rangle\bigr)\,\mathrm{d}\nu(x),
+> A(\theta) \coloneqq \log \int_{\mathcal{X}} h(x)\exp\bigl(\langle\theta, T(x)\rangle\bigr)\,\mathrm{d}\nu(x),
 > $$
 >
-> 自然参数域为 $\Theta := \{\theta\in{\mathbb{R}}^d : A(\theta) < \infty\}$。若 $\Theta$ 为非空开集，称该族为**正则指数族**；若不存在非零向量 $u\in{\mathbb{R}}^d$ 使 $\langle u, T(X)\rangle$ 几乎处处为常数，称该族为**最小表示**。对独立同分布样本 $X_1,\dots,X_n\sim p_\theta$，联合密度仅通过样本和 $S_n := \sum_{i=1}^n T(X_i)$ 依赖数据，故由 Fisher–Neyman 因子分解定理，$S_n$（或样本均值 $\bar{T}_n := \frac{1}{n}S_n$）是关于 $\theta$ 的**充分统计量**。映射 $\theta\mapsto \eta(\theta):=\mathbb{E}_\theta[T(X)]$ 给出指数族的**均值坐标**。
+> 自然参数域为 $\Theta \coloneqq \{\theta\in{\mathbb{R}}^d : A(\theta) < \infty\}$。若 $\Theta$ 为非空开集，称该族为**正则指数族**；若不存在非零向量 $u\in{\mathbb{R}}^d$ 使 $\langle u, T(X)\rangle$ 几乎处处为常数，称该族为**最小表示**。对独立同分布样本 $X_1,\dots,X_n\sim p_\theta$，联合密度仅通过样本和 $S_n \coloneqq \sum_{i=1}^n T(X_i)$ 依赖数据，故由 Fisher–Neyman 因子分解定理，$S_n$（或样本均值 $\bar{T}_n \coloneqq \frac{1}{n}S_n$）是关于 $\theta$ 的**充分统计量**。映射 $\theta\mapsto \eta(\theta)\coloneqq\mathbb{E}_\theta[T(X)]$ 给出指数族的**均值坐标**。
 
 > [!IMPORTANT] 定理 18.2（指数族矩生成、凸对偶与 Bregman 散度恒等式）
 > 设 $\{p_\theta\}_{\theta\in\Theta}$ 为正则指数族。则：
@@ -39,7 +39,7 @@
 > $$
 >
 >   且 $A$ 在 $\Theta$ 上严格凸当且仅当该指数族为最小表示。
-> 2. 记 $A^*(\eta) := \sup_{\theta\in\Theta}\{\langle\theta,\eta\rangle - A(\theta)\}$ 为 $A$ 的 Legendre 共轭函数。在最小正则情形下，$\theta\mapsto\eta=\nabla A(\theta)$ 是 $\Theta$ 到均值参数开集 $\mathcal{M}^\circ$ 的微分同胚，其逆映射为 $\theta(\eta)=\nabla A^*(\eta)$，且对任意 $\theta,\theta'\in\Theta$ 精确成立 **KL–Bregman 恒等式**：
+> 2. 记 $A^*(\eta) \coloneqq \sup_{\theta\in\Theta}\{\langle\theta,\eta\rangle - A(\theta)\}$ 为 $A$ 的 Legendre 共轭函数。在最小正则情形下，$\theta\mapsto\eta=\nabla A(\theta)$ 是 $\Theta$ 到均值参数开集 $\mathcal{M}^\circ$ 的微分同胚，其逆映射为 $\theta(\eta)=\nabla A^*(\eta)$，且对任意 $\theta,\theta'\in\Theta$ 精确成立 **KL–Bregman 恒等式**：
 >
 > $$
 > \mathrm{KL}(p_\theta \| p_{\theta'})
@@ -47,7 +47,7 @@
 >     = D_{A^*}(\eta, \eta'), \tag{18.3}
 > $$
 >
->   其中 $D_h(u,v) := h(u) - h(v) - \langle\nabla h(v), u-v\rangle$ 为凸函数 $h$ 诱导的 Bregman 散度。
+>   其中 $D_h(u,v) \coloneqq h(u) - h(v) - \langle\nabla h(v), u-v\rangle$ 为凸函数 $h$ 诱导的 Bregman 散度。
 
 **证明.** (1) 因为 $\theta$ 为 $\Theta$ 的内点，在局部闭球内控制收敛定理允许在积分号下任意阶求导。对归一化恒等式 $\int h(x)e^{\langle\theta,T(x)\rangle - A(\theta)}\,\mathrm{d}\nu(x) \equiv 1$ 关于 $\theta$ 求一阶梯度，得
 
@@ -88,10 +88,10 @@ D_A(\theta',\theta)
 \end{aligned}
 $$ $\blacksquare$
 
-依据定理 18.2，独立同分布样本上的负平均对数似然 $-\frac{1}{n}\sum_{i=1}^n\log p_\theta(X_i) = A(\theta) - \langle\theta,\bar{T}_n\rangle + \text{const}$ 恒为凸函数！当 $\bar{T}_n\in\mathcal{M}^\circ$ 时，内点**极大似然解** $\widehat\theta_n$ 唯一存在，且满足**矩匹配方程** $\nabla A(\widehat\theta_n) = \bar{T}_n$（即令模型均值坐标精确等于样本充分统计量均值）。将极大似然推广至任意光滑经验风险极小化，便得到 M-估计理论。
+依据定理 18.2，独立同分布样本上的负平均对数似然 $-\frac{1}{n}\sum_{i=1}^n\log p_\theta(X_i) = A(\theta) - \langle\theta,\bar{T}_n\rangle + \text{const}$ 恒为凸函数。当 $\bar{T}_n\in\mathcal{M}^\circ$ 时，内点**极大似然解** $\widehat\theta_n$ 唯一存在，且满足**矩匹配方程** $\nabla A(\widehat\theta_n) = \bar{T}_n$（即令模型均值坐标精确等于样本充分统计量均值）。将极大似然推广至任意光滑经验风险极小化，便得到 M-估计理论。
 
 > [!IMPORTANT] 命题 18.3（M-估计的渐近正态性与三明治协方差）
-> 设 $X_1,\dots,X_n\stackrel{\mathrm{i.i.d.}}{\sim} P$，损失函数 $\ell(\theta;x)$ 关于 $\theta\in\Theta\subseteq{\mathbb{R}}^d$ 二阶连续可微，总体真值 $\theta_0 := \operatorname*{arg\,min}_\theta \mathbb{E}[\ell(\theta;X)]$ 为 $\Theta$ 的内点，满足一阶条件 $\mathbb{E}[\nabla\ell(\theta_0;X)]=0$。定义 M-估计量 $\widehat\theta_n := \operatorname*{arg\,min}_\theta \frac{1}{n}\sum_{i=1}^n \ell(\theta;X_i)$。假设 $\widehat\theta_n\xrightarrow{\mathbb{P}}\theta_0$，总体 Hessian $H := \mathbb{E}[\nabla^2\ell(\theta_0;X)]$ 正定，得分协方差 $V := \operatorname{Cov}(\nabla\ell(\theta_0;X))$ 有限，且局部经验 Hessian 依概率一致收敛至 $H$。则
+> 设 $X_1,\dots,X_n\stackrel{\mathrm{i.i.d.}}{\sim} P$，损失函数 $\ell(\theta;x)$ 关于 $\theta\in\Theta\subseteq{\mathbb{R}}^d$ 二阶连续可微，总体真值 $\theta_0 \coloneqq \operatorname*{arg\,min}_\theta \mathbb{E}[\ell(\theta;X)]$ 为 $\Theta$ 的内点，满足一阶条件 $\mathbb{E}[\nabla\ell(\theta_0;X)]=0$。定义 M-估计量 $\widehat\theta_n \coloneqq \operatorname*{arg\,min}_\theta \frac{1}{n}\sum_{i=1}^n \ell(\theta;X_i)$。假设 $\widehat\theta_n\xrightarrow{\mathbb{P}}\theta_0$，总体 Hessian $H \coloneqq \mathbb{E}[\nabla^2\ell(\theta_0;X)]$ 正定，得分协方差 $V \coloneqq \operatorname{Cov}(\nabla\ell(\theta_0;X))$ 有限，且局部经验 Hessian 依概率一致收敛至 $H$。则
 >
 > $$
 > \sqrt{n}(\widehat\theta_n - \theta_0)
@@ -99,13 +99,13 @@ $$ $\blacksquare$
 >   \xrightarrow{d} \mathcal{N}\bigl(0,\, H^{-1} V H^{-T}\bigr). \tag{18.4}
 > $$
 >
-> 特别地，当模型正确设定且取负对数似然 $\ell(\theta;x)=-\log p_\theta(x)$ 时，由下节 Bartlett 恒等式有 $H=V=I(\theta_0)$，**渐近协方差** $H^{-1}VH^{-T}$ 精确坍缩为逆 Fisher 信息阵 $I(\theta_0)^{-1}$。
+> 特别地，当模型正确设定且取负对数似然 $\ell(\theta;x)=-\log p_\theta(x)$ 时，由下节 Bartlett 恒等式有 $H=V=I(\theta_0)$，**渐近协方差** $H^{-1}VH^{-T}$ 退化为逆 Fisher 信息阵 $I(\theta_0)^{-1}$。
 
-**证明.** 记 $g_n(\theta) := \frac{1}{n}\sum_{i=1}^n \nabla\ell(\theta;X_i)$ 与 $H_n(\theta):=\frac{1}{n}\sum_{i=1}^n \nabla^2\ell(\theta;X_i)$。当 $\widehat\theta_n$ 落入 $\theta_0$ 邻域（概率趋于 $1$）时，$g_n(\widehat\theta_n)=0$。沿线段 $\theta_t := \theta_0 + t(\widehat\theta_n-\theta_0)$（$t\in[0,1]$）应用微积分基本定理：
+**证明.** 记 $g_n(\theta) \coloneqq \frac{1}{n}\sum_{i=1}^n \nabla\ell(\theta;X_i)$ 与 $H_n(\theta)\coloneqq\frac{1}{n}\sum_{i=1}^n \nabla^2\ell(\theta;X_i)$。当 $\widehat\theta_n$ 落入 $\theta_0$ 邻域（概率趋于 $1$）时，$g_n(\widehat\theta_n)=0$。沿线段 $\theta_t \coloneqq \theta_0 + t(\widehat\theta_n-\theta_0)$（$t\in[0,1]$）应用微积分基本定理：
 
 $$
 0 = g_n(\widehat\theta_n) = g_n(\theta_0) + \widetilde{H}_n (\widehat\theta_n - \theta_0),
-  \qquad \widetilde{H}_n := \int_0^1 H_n(\theta_t)\,\mathrm{d} t.
+  \qquad \widetilde{H}_n \coloneqq \int_0^1 H_n(\theta_t)\,\mathrm{d} t.
 $$
 
 由 $\widehat\theta_n\xrightarrow{\mathbb{P}}\theta_0$ 及 $H_n$ 在 $\theta_0$ 邻域的一致收敛性，有 $\widetilde{H}_n\xrightarrow{\mathbb{P}} H$，从而以趋于 $1$ 的概率 $\widetilde{H}_n$ 可逆且 $\widetilde{H}_n^{-1}\xrightarrow{\mathbb{P}} H^{-1}$。两边左乘 $\sqrt{n}\,\widetilde{H}_n^{-1}$ 得 $\sqrt{n}(\widehat\theta_n-\theta_0) = -\widetilde{H}_n^{-1}\sqrt{n}\,g_n(\theta_0)$。而由多维中心极限定理，$\sqrt{n}\,g_n(\theta_0)\xrightarrow{d}\mathcal{N}(0,V)$；最后由 Slutsky 引理立得 (18.4)。 $\blacksquare$
@@ -121,11 +121,11 @@ $$
 渐近协方差 $I(\theta_0)^{-1}$ 并非偶然出现的极限，而是所有正则无偏估计量在有限样本下都无法逾越的精度下界，同时它赋予参数空间以自然的黎曼度规。
 
 > [!NOTE] 定义 18.5（得分函数与 Fisher 信息矩阵）
-> 设正则参数密度族 $\{p_\theta\}_{\theta\in\Theta}$（$\Theta\subseteq{\mathbb{R}}^d$ 开集）具有与 $\theta$ 无关的公共支撑，且对每个 $x$，$\theta\mapsto p_\theta(x)$ 二阶可微并允许对参数求导与关于 $x$ 积分交换。定义**得分函数**（score function）与**Fisher 信息矩阵**为
+> 设正则参数密度族 $\{p_\theta\}_{\theta\in\Theta}$（$\Theta\subseteq{\mathbb{R}}^d$ 开集）具有与 $\theta$ 无关的公共支集，且对每个 $x$，$\theta\mapsto p_\theta(x)$ 二阶可微并允许对参数求导与关于 $x$ 积分交换。定义**得分函数**（score function）与**Fisher 信息矩阵**为
 >
 > $$
-> s_\theta(X) := \nabla_\theta \log p_\theta(X), \qquad
->   I(\theta) := \mathbb{E}_\theta\bigl[s_\theta(X) s_\theta(X)^T\bigr] \in {\mathbb{R}}^{d\times d}. \tag{18.5}
+> s_\theta(X) \coloneqq \nabla_\theta \log p_\theta(X), \qquad
+>   I(\theta) \coloneqq \mathbb{E}_\theta\bigl[s_\theta(X) s_\theta(X)^T\bigr] \in {\mathbb{R}}^{d\times d}. \tag{18.5}
 > $$
 
 在积分号下可微条件下，对 $\int p_\theta = 1$ 求导即得得分零均值 $\mathbb{E}_\theta[s_\theta(X)] = \int \nabla_\theta p_\theta = \nabla_\theta(1) = 0$。对其再次求导，利用 $\nabla^2_\theta\log p_\theta = \frac{\nabla^2_\theta p_\theta}{p_\theta} - s_\theta s_\theta^T$ 与 $\int \nabla^2_\theta p_\theta = 0$，立即推出 **Bartlett 二阶恒等式**：
@@ -134,10 +134,10 @@ $$
 I(\theta) = \operatorname{Cov}_\theta\bigl(s_\theta(X)\bigr) = -\mathbb{E}_\theta\bigl[\nabla^2_\theta \log p_\theta(X)\bigr].
 $$
 
-特别地，对 $n$ 个独立同分布样本，总得分 $S_n(\theta) := \sum_{i=1}^n s_\theta(X_i)$ 满足 $\mathbb{E}_\theta[S_n(\theta)]=0$ 且信息量满足严格可加性 $I_n(\theta)=\operatorname{Cov}_\theta(S_n(\theta))=n I(\theta)$。对指数族 (18.1)，更有 $I(\theta)=\nabla^2 A(\theta)=\operatorname{Cov}_\theta(T(X))$。
+特别地，对 $n$ 个独立同分布样本，总得分 $S_n(\theta) \coloneqq \sum_{i=1}^n s_\theta(X_i)$ 满足 $\mathbb{E}_\theta[S_n(\theta)]=0$ 且信息量满足严格可加性 $I_n(\theta)=\operatorname{Cov}_\theta(S_n(\theta))=n I(\theta)$。对指数族 (18.1)，更有 $I(\theta)=\nabla^2 A(\theta)=\operatorname{Cov}_\theta(T(X))$。
 
 > [!IMPORTANT] 定理 18.6（多元 Cramér–Rao 信息下界）
-> 设 $X_1,\dots,X_n\stackrel{\mathrm{i.i.d.}}{\sim} p_\theta$ 满足定义 18.5 的正则条件且单样本 Fisher 信息阵 $I(\theta)\succ 0$。设统计量 $\widehat{g}(X_1,\dots,X_n)\in{\mathbb{R}}^m$ 具有有限二阶矩，是可微函数 $g:\Theta\to{\mathbb{R}}^m$ 的无偏估计（$\mathbb{E}_\theta[\widehat{g}] = g(\theta)$），且允许对 $\int \widehat{g}(x)\prod_i p_\theta(x_i)\,\mathrm{d} x$ 在积分号下求导。记 $J_g(\theta) := \partial_\theta g(\theta)\in{\mathbb{R}}^{m\times d}$，则在半正定序下恒有
+> 设 $X_1,\dots,X_n\stackrel{\mathrm{i.i.d.}}{\sim} p_\theta$ 满足定义 18.5 的正则条件且单样本 Fisher 信息阵 $I(\theta)\succ 0$。设统计量 $\widehat{g}(X_1,\dots,X_n)\in{\mathbb{R}}^m$ 具有有限二阶矩，是可微函数 $g:\Theta\to{\mathbb{R}}^m$ 的无偏估计（$\mathbb{E}_\theta[\widehat{g}] = g(\theta)$），且允许对 $\int \widehat{g}(x)\prod_i p_\theta(x_i)\,\mathrm{d} x$ 在积分号下求导。记 $J_g(\theta) \coloneqq \partial_\theta g(\theta)\in{\mathbb{R}}^{m\times d}$，则在半正定序下恒有
 >
 > $$
 > \operatorname{Cov}_\theta(\widehat{g}) \succeq \frac{1}{n}\, J_g(\theta)\, I(\theta)^{-1}\, J_g(\theta)^T. \tag{18.6}
@@ -145,7 +145,7 @@ $$
 >
 > 特别地，当 $m=1$ 时，$\operatorname{Var}_\theta(\widehat{g}) \ge \frac{1}{n}\nabla g(\theta)^T I(\theta)^{-1}\nabla g(\theta)$；取等号当且仅当 $\widehat{g}-g(\theta)$ 几乎处处是总得分 $S_n(\theta)$ 的线性组合。
 
-**证明.** 记 $Z := \widehat{g} - g(\theta)\in{\mathbb{R}}^m$ 与总得分 $S := S_n(\theta) = \sum_{i=1}^n \nabla_\theta\log p_\theta(X_i)\in{\mathbb{R}}^d$，则 $\mathbb{E}_\theta[Z]=0$、$\mathbb{E}_\theta[S]=0$ 且 $\mathbb{E}_\theta[SS^T] = n I(\theta)$。对无偏恒等式 $\int \widehat{g}(x) p_\theta^{(n)}(x)\,\mathrm{d} x = g(\theta)$ 两端关于 $\theta$ 求 Jacobian 并利用 $\nabla_\theta p_\theta^{(n)} = p_\theta^{(n)} S^T$，得交叉协方差恒等式
+**证明.** 记 $Z \coloneqq \widehat{g} - g(\theta)\in{\mathbb{R}}^m$ 与总得分 $S \coloneqq S_n(\theta) = \sum_{i=1}^n \nabla_\theta\log p_\theta(X_i)\in{\mathbb{R}}^d$，则 $\mathbb{E}_\theta[Z]=0$、$\mathbb{E}_\theta[S]=0$ 且 $\mathbb{E}_\theta[SS^T] = n I(\theta)$。对无偏恒等式 $\int \widehat{g}(x) p_\theta^{(n)}(x)\,\mathrm{d} x = g(\theta)$ 两端关于 $\theta$ 求 Jacobian 并利用 $\nabla_\theta p_\theta^{(n)} = p_\theta^{(n)} S^T$，得交叉协方差恒等式
 
 $$
 \mathbb{E}_\theta[Z S^T]
@@ -154,13 +154,13 @@ $$
   = J_g(\theta).
 $$
 
-构造联合随机向量 $W := (Z^T, S^T)^T\in{\mathbb{R}}^{m+d}$，其分块协方差矩阵必半正定：
+构造联合随机向量 $W \coloneqq (Z^T, S^T)^T\in{\mathbb{R}}^{m+d}$，其分块协方差矩阵必半正定：
 
 $$
 \operatorname{Cov}_\theta(W) = \begin{pmatrix} \operatorname{Cov}_\theta(\widehat{g}) & J_g(\theta) \\ J_g(\theta)^T & n I(\theta) \end{pmatrix} \succeq 0.
 $$
 
-对任意向量 $u\in{\mathbb{R}}^m$，选取测试向量 $w := \bigl(u^T,\ -u^T J_g(\theta)(n I(\theta))^{-1}\bigr)^T\in{\mathbb{R}}^{m+d}$，代入非负二次型 $w^T\operatorname{Cov}_\theta(W)w \ge 0$ 并展开化简（即取右下块 $nI(\theta)\succ 0$ 的 Schur 补）：
+对任意向量 $u\in{\mathbb{R}}^m$，选取测试向量 $w \coloneqq \bigl(u^T,\ -u^T J_g(\theta)(n I(\theta))^{-1}\bigr)^T\in{\mathbb{R}}^{m+d}$，代入非负二次型 $w^T\operatorname{Cov}_\theta(W)w \ge 0$ 并展开化简（即取右下块 $nI(\theta)\succ 0$ 的 Schur 补）：
 
 $$
 \begin{aligned}
@@ -172,17 +172,17 @@ $$
 
 因 $u\in{\mathbb{R}}^m$ 任意，立得矩阵不等式 (18.6)。当 $m=1$ 时取等当且仅当上述平方期望为 $0$，即 $\widehat{g}-g(\theta) = \frac{1}{n}\nabla g(\theta)^T I(\theta)^{-1} S_n(\theta)$ 几乎处处成立。 $\blacksquare$
 
-若将参数密度族 $\mathcal{S} = \{p_\theta : \theta\in\Theta\}$ 视作光滑流形（称为**统计流形**），对微小位移 $\mathrm{d}\theta$ 展开相对熵即得 $\mathrm{KL}(p_\theta \| p_{\theta+\mathrm{d}\theta}) = \frac{1}{2}\mathrm{d}\theta^T I(\theta)\mathrm{d}\theta + O(\|\mathrm{d}\theta\|^3)$。由此可知 $I(\theta)$ 是分布空间上与参数坐标选择无关的内蕴黎曼度规！
+若将参数密度族 $\mathcal{S} = \{p_\theta : \theta\in\Theta\}$ 视作光滑流形（称为**统计流形**），对微小位移 $\mathrm{d}\theta$ 展开相对熵即得 $\mathrm{KL}(p_\theta \| p_{\theta+\mathrm{d}\theta}) = \frac{1}{2}\mathrm{d}\theta^T I(\theta)\mathrm{d}\theta + O(\|\mathrm{d}\theta\|^3)$。由此可知 $I(\theta)$ 是分布空间上与参数坐标选择无关的内蕴黎曼度规。
 
 > [!NOTE] 定义 18.7（Fisher–Rao 度规、$\alpha$-联络与自然梯度）
-> 设 $\mathcal{S}=\{p_\theta : \theta\in\Theta\}$ 为正则统计流形（$I(\theta)\succ 0$），记 $\ell_\theta(x):=\log p_\theta(x)$。
+> 设 $\mathcal{S}=\{p_\theta : \theta\in\Theta\}$ 为正则统计流形（$I(\theta)\succ 0$），记 $\ell_\theta(x)\coloneqq\log p_\theta(x)$。
 >
-> 1. **Fisher–Rao 黎曼度规**：在切空间 $T_\theta\mathcal{S}$ 上定义内积 $g_{ij}(\theta) := I_{ij}(\theta) = \mathbb{E}_\theta[\partial_i\ell_\theta\,\partial_j\ell_\theta]$。
-> 2. **Amari–Chentsov $\alpha$-联络**：定义对称三阶协变张量 $T_{ijk}(\theta) := \mathbb{E}_\theta[\partial_i\ell_\theta\,\partial_j\ell_\theta\,\partial_k\ell_\theta]$。对任意 $\alpha\in{\mathbb{R}}$，定义**$\alpha$-联络**的 Christoffel 符号为
+> 1. **Fisher–Rao 黎曼度规**：在切空间 $T_\theta\mathcal{S}$ 上定义内积 $g_{ij}(\theta) \coloneqq I_{ij}(\theta) = \mathbb{E}_\theta[\partial_i\ell_\theta\,\partial_j\ell_\theta]$。
+> 2. **Amari–Chentsov $\alpha$-联络**：定义对称三阶协变张量 $T_{ijk}(\theta) \coloneqq \mathbb{E}_\theta[\partial_i\ell_\theta\,\partial_j\ell_\theta\,\partial_k\ell_\theta]$。对任意 $\alpha\in{\mathbb{R}}$，定义**$\alpha$-联络**的 Christoffel 符号为
 >
 > $$
 > \Gamma_{ij,k}^{(\alpha)}(\theta)
->     := \Gamma_{ij,k}^{(0)}(\theta) - \frac{\alpha}{2} T_{ijk}(\theta)
+>     \coloneqq \Gamma_{ij,k}^{(0)}(\theta) - \frac{\alpha}{2} T_{ijk}(\theta)
 >      = \mathbb{E}_\theta\!\left[\Bigl(\partial_i\partial_j\ell_\theta + \frac{1-\alpha}{2}\partial_i\ell_\theta\,\partial_j\ell_\theta\Bigr)\partial_k\ell_\theta\right], \tag{18.7}
 > $$
 >
@@ -190,7 +190,7 @@ $$
 > 3. **自然梯度**：给定可微目标 $L:\Theta\to{\mathbb{R}}$，其在 Fisher–Rao 流形上的黎曼梯度称为**自然梯度**：
 >
 > $$
-> \widetilde{\nabla} L(\theta) := I(\theta)^{-1}\nabla L(\theta). \tag{18.8}
+> \widetilde{\nabla} L(\theta) \coloneqq I(\theta)^{-1}\nabla L(\theta). \tag{18.8}
 > $$
 
 > [!IMPORTANT] 命题 18.8（自然梯度的 KL 信赖域刻画、协变性与镜像等价）
@@ -239,26 +239,26 @@ $$
 \end{aligned}
 $$ $\blacksquare$
 
-由推论 18.9 立即可见，最大似然矩匹配正是把经验分布沿 $m$-测地线向 $e$-平坦指数族子流形作正交信息投影！
+由推论 18.9 立即可见，最大似然矩匹配正是把经验分布沿 $m$-测地线向 $e$-平坦指数族子流形作正交信息投影。
 
-> [!WARNING] 奇异统计模型与可变支撑的 Fisher 信息失效反例
-> 定理 18.6 与命题 18.3 强烈依赖公共支撑与 $I(\theta)\succ 0$ 两大前提，一旦失效便出现截然不同的统计速率：
+> [!WARNING] 奇异统计模型与可变支集的 Fisher 信息失效反例
+> 定理 18.6 与命题 18.3 依赖公共支集与 $I(\theta)\succ 0$ 两项前提，一旦失效便出现截然不同的统计速率：
 >
-> - **可变支撑打破 $O(n^{-1})$ 界**：设 $X_1,\dots,X_n\stackrel{\mathrm{i.i.d.}}{\sim}\mathrm{Unif}[0,\theta]$（$\theta>0$）。密度 $p_\theta(x)=\theta^{-1}\mathbf{1}_{[0,\theta]}(x)$ 的支撑随 $\theta$ 移动，对积分 $\int_0^\theta p_\theta(x)\,\mathrm{d} x=1$ 求导必须计入上限边界项，盲目忽略边界得 $\partial_\theta\log p_\theta = -1/\theta$（期望非零！）。事实上，修正极大似然估计 $\widehat\theta_n = \frac{n+1}{n}\max_i X_i$ 严格无偏，而其方差为 $\frac{\theta^2}{n(n+2)} = O(n^{-2})$，远快于经典正则模型的 $O(n^{-1})$！
-> - **奇异模型 Fisher 退化**：考察对称双高斯混合 $p_\mu(x) = \frac{1}{2}\phi(x) + \frac{1}{2}\phi(x-\mu)$（$\phi$ 为标准正态密度）。在 $\mu=0$ 处，$\partial_\mu p_\mu(x)|_{\mu=0} = \frac{1}{2}x\phi(x)$；若再加权重参数 $(w,\mu)$，当 $w=0$ 时 $\mu$ 完全不可辨识，信息矩阵在边界退化奇异（$\det I = 0$）；甚至在对称混合 $\frac{1}{2}\phi(x-\mu)+\frac{1}{2}\phi(x+\mu)$ 中，$\partial_\mu p_\mu(x)|_{\mu=0}\equiv 0$，导致 $I(0)=0$，极大似然估计的收敛速率从 $n^{-1/2}$ 恶化为 $n^{-1/4}$！
+> - **可变支集打破 $O(n^{-1})$ 界**：设 $X_1,\dots,X_n\stackrel{\mathrm{i.i.d.}}{\sim}\mathrm{Unif}[0,\theta]$（$\theta>0$）。密度 $p_\theta(x)=\theta^{-1}\mathbf{1}_{[0,\theta]}(x)$ 的支集随 $\theta$ 移动，对积分 $\int_0^\theta p_\theta(x)\,\mathrm{d} x=1$ 求导必须计入上限边界项，盲目忽略边界得 $\partial_\theta\log p_\theta = -1/\theta$（期望非零）。事实上，修正极大似然估计 $\widehat\theta_n = \frac{n+1}{n}\max_i X_i$ 严格无偏，而其方差为 $\frac{\theta^2}{n(n+2)} = O(n^{-2})$，快于经典正则模型的 $O(n^{-1})$。
+> - **奇异模型 Fisher 退化**：考察对称双高斯混合 $p_\mu(x) = \frac{1}{2}\phi(x) + \frac{1}{2}\phi(x-\mu)$（$\phi$ 为标准正态密度）。在 $\mu=0$ 处，$\partial_\mu p_\mu(x)|_{\mu=0} = \frac{1}{2}x\phi(x)$；若再加权重参数 $(w,\mu)$，当 $w=0$ 时 $\mu$ 完全不可辨识，信息矩阵在边界退化奇异（$\det I = 0$）；甚至在对称混合 $\frac{1}{2}\phi(x-\mu)+\frac{1}{2}\phi(x+\mu)$ 中，$\partial_\mu p_\mu(x)|_{\mu=0}\equiv 0$，导致 $I(0)=0$，极大似然估计的收敛速率从 $n^{-1/2}$ 退化为 $n^{-1/4}$。
 
 ## 18.3 高维估计：Lasso 限制特征值界、低秩补全与 James–Stein 收缩
 
-当特征维数 $d$ 远大于样本数 $n$ 时，线性模型 $y = X\beta^* + \xi$ 的经验 Gram 矩阵 $\frac{1}{n}X^T X\in{\mathbb{R}}^{d\times d}$ 秩至多为 $n < d$，全局最小特征值必为 $0$，普通最小二乘彻底失效。然而若真参数 $\beta^*$ 具有低维结构（如仅有 $s\ll n$ 个非零坐标），我们只需在误差实际落入的低维锥上保证曲率非退化即可！
+当特征维数 $d$ 远大于样本数 $n$ 时，线性模型 $y = X\beta^* + \xi$ 的经验 Gram 矩阵 $\frac{1}{n}X^T X\in{\mathbb{R}}^{d\times d}$ 秩至多为 $n < d$，全局最小特征值必为 $0$，普通最小二乘不再唯一可解。然而若真参数 $\beta^*$ 具有低维结构（如仅有 $s\ll n$ 个非零坐标），我们只需在误差实际落入的低维锥上保证曲率非退化即可。
 
 > [!NOTE] 定义 18.10（高维 Lasso 与限制特征值（RE）条件）
-> 考虑高维线性回归模型 $y = X\beta^* + \xi$（$X\in{\mathbb{R}}^{n\times d}$，$\xi\sim\mathcal{N}(0,\sigma^2 I_n)$），真参数支撑 $S := \operatorname{supp}(\beta^*)$ 满足 $|S|=s\ll n$。给定正则参数 $\lambda>0$，**Lasso 估计量**定义为凸优化解
+> 考虑高维线性回归模型 $y = X\beta^* + \xi$（$X\in{\mathbb{R}}^{n\times d}$，$\xi\sim\mathcal{N}(0,\sigma^2 I_n)$），真参数支集 $S \coloneqq \operatorname{supp}(\beta^*)$ 满足 $|S|=s\ll n$。给定正则参数 $\lambda>0$，**Lasso 估计量**定义为凸优化解
 >
 > $$
 > \widehat\beta \in \operatorname*{arg\,min}_{\beta\in{\mathbb{R}}^d} \left\{\frac{1}{2n}\|y - X\beta\|_2^2 + \lambda\|\beta\|_1\right\}. \tag{18.10}
 > $$
 >
-> 对指标集 $S\subseteq\{1,\dots,d\}$ 与常数 $\gamma>0$，定义**稀疏误差锥** $\mathcal{C}(S,\gamma) := \{v\in{\mathbb{R}}^d : \|v_{S^c}\|_1 \le \gamma\|v_S\|_1\}$。若存在 $\kappa > 0$ 使
+> 对指标集 $S\subseteq\{1,\dots,d\}$ 与常数 $\gamma>0$，定义**稀疏误差锥** $\mathcal{C}(S,\gamma) \coloneqq \{v\in{\mathbb{R}}^d : \|v_{S^c}\|_1 \le \gamma\|v_S\|_1\}$。若存在 $\kappa > 0$ 使
 >
 > $$
 > \frac{1}{n}\|X v\|_2^2 \ge \kappa^2 \|v\|_2^2, \qquad \forall v \in \mathcal{C}(S, 3), \tag{18.11}
@@ -270,10 +270,10 @@ $$ $\blacksquare$
 > 在定义 18.10 设定下，假设设计矩阵各列归一化满足 $\max_{1\le j\le d}\frac{1}{\sqrt{n}}\|X_{\cdot j}\|_2 \le M$，且满足 $\mathrm{RE}(S,3)$ 条件 (18.11)。对任意置信参数 $\delta\in(0,1)$，选取正则系数
 >
 > $$
-> \lambda := 2 M \sigma \sqrt{\frac{2\log(2d/\delta)}{n}}.
+> \lambda \coloneqq 2 M \sigma \sqrt{\frac{2\log(2d/\delta)}{n}}.
 > $$
 >
-> 则以至少 $1-\delta$ 的概率，误差向量 $\Delta := \widehat\beta - \beta^*$ 落入锥 $\mathcal{C}(S,3)$ 中，并且同时满足精确的 $\ell_2$ 估计误差界、$\ell_1$ 误差界与预测误差界：
+> 则以至少 $1-\delta$ 的概率，误差向量 $\Delta \coloneqq \widehat\beta - \beta^*$ 落入锥 $\mathcal{C}(S,3)$ 中，并且同时满足精确的 $\ell_2$ 估计误差界、$\ell_1$ 误差界与预测误差界：
 >
 > $$
 > \|\widehat\beta - \beta^*\|_2 \le \frac{3\sqrt{s}\,\lambda}{\kappa^2}
@@ -296,7 +296,7 @@ $$
   \le \frac{1}{n}\langle X^T\xi, \Delta\rangle + \lambda\bigl(\|\beta^*\|_1 - \|\beta^*+\Delta\|_1\bigr). \tag{18.13}
 $$
 
-**第二步（高概率噪声事件与误差锥推导）**：对每个列坐标 $j\in\{1,\dots,d\}$，随机变量 $Z_j := \frac{1}{n}X_{\cdot j}^T\xi$ 服从均值为 $0$、方差 $\frac{\sigma^2}{n^2}\|X_{\cdot j}\|_2^2 \le \frac{M^2\sigma^2}{n}$ 的高斯分布。由高斯尾界 $\mathbb{P}(|Z_j| > t) \le 2\exp\bigl(-\frac{n t^2}{2 M^2\sigma^2}\bigr)$ 并对 $j=1,\dots,d$ 取并集，令 $t = \frac{\lambda}{2} = M\sigma\sqrt{\frac{2\log(2d/\delta)}{n}}$ 即得事件 $\mathcal{E} := \bigl\{\|\frac{1}{n}X^T\xi\|_\infty \le \frac{\lambda}{2}\bigr\}$ 的概率满足
+**第二步（高概率噪声事件与误差锥推导）**：对每个列坐标 $j\in\{1,\dots,d\}$，随机变量 $Z_j \coloneqq \frac{1}{n}X_{\cdot j}^T\xi$ 服从均值为 $0$、方差 $\frac{\sigma^2}{n^2}\|X_{\cdot j}\|_2^2 \le \frac{M^2\sigma^2}{n}$ 的高斯分布。由高斯尾界 $\mathbb{P}(|Z_j| > t) \le 2\exp\bigl(-\frac{n t^2}{2 M^2\sigma^2}\bigr)$ 并对 $j=1,\dots,d$ 取并集，令 $t = \frac{\lambda}{2} = M\sigma\sqrt{\frac{2\log(2d/\delta)}{n}}$ 即得事件 $\mathcal{E} \coloneqq \bigl\{\|\frac{1}{n}X^T\xi\|_\infty \le \frac{\lambda}{2}\bigr\}$ 的概率满足
 
 $$
 \mathbb{P}(\mathcal{E}^c) \le 2d \exp\!\left(-\frac{n(\lambda/2)^2}{2 M^2\sigma^2}\right) = \delta.
@@ -314,7 +314,7 @@ $$
 \frac{1}{n}\|X\Delta\|_2^2 + \lambda\|\Delta_{S^c}\|_1 \le 3\lambda\|\Delta_S\|_1. \tag{18.14}
 $$
 
-舍去非负的 $\frac{1}{n}\|X\Delta\|_2^2$ 即得 $\|\Delta_{S^c}\|_1 \le 3\|\Delta_S\|_1$，故 $\Delta\in\mathcal{C}(S,3)$！
+舍去非负的 $\frac{1}{n}\|X\Delta\|_2^2$ 即得 $\|\Delta_{S^c}\|_1 \le 3\|\Delta_S\|_1$，故 $\Delta\in\mathcal{C}(S,3)$。
 
 **第三步（结合 RE 条件完成误差界）**：既然 $\Delta\in\mathcal{C}(S,3)$，应用 $\mathrm{RE}(S,3)$ 条件 (18.11) 与 Cauchy–Schwarz 不等式 $\|\Delta_S\|_1 \le \sqrt{s}\|\Delta_S\|_2 \le \sqrt{s}\|\Delta\|_2$，结合 (18.14)（舍去 $\lambda\|\Delta_{S^c}\|_1\ge 0$）得
 
@@ -324,10 +324,10 @@ $$
 
 消去 $\|\Delta\|_2$ 立得 $\|\Delta\|_2 \le \frac{3\sqrt{s}\lambda}{\kappa^2}$；再代回 $\frac{1}{n}\|X\Delta\|_2^2 \le 3\sqrt{s}\lambda\|\Delta\|_2$ 即得预测误差界 $\frac{9s\lambda^2}{\kappa^2}$（并且顺带给出 $\|\Delta\|_1 \le 4\|\Delta_S\|_1 \le \frac{12 s\lambda}{\kappa^2}$）。 $\blacksquare$
 
-定理 18.11 的威力在于维数 $d$ 仅以*对数* $\log d$ 进入误差界！只要样本量满足 $n \gtrsim s\log d$，即便 $d \gg n$ 仍可一致恢复稀疏信号。将向量稀疏性自然推广到矩阵空间，便得到低秩矩阵补全的凸松弛理论。
+定理 18.11 的关键性质在于维数 $d$ 仅以*对数* $\log d$ 进入误差界。只要样本量满足 $n \gtrsim s\log d$，即便 $d \gg n$ 仍可一致恢复稀疏信号。将向量稀疏性自然推广到矩阵空间，便得到低秩矩阵补全的凸松弛理论。
 
 > [!IMPORTANT] 命题 18.12（低秩矩阵补全的核范数松弛与非相干性）
-> 设未知矩阵 $M^*\in{\mathbb{R}}^{n_1\times n_2}$ 具有低秩 $r\ll \min(n_1,n_2)$，仅观测到其随机索引子集 $\Omega$ 上的元素 $P_\Omega(M^*)$。矩阵的**核范数**（迹范数）定义为奇异值之和 $\|M\|_* := \sum_{i=1}^{\min(n_1,n_2)}\sigma_i(M)$，它是谱范数单位球上秩函数的紧凸包络。相应的凸松弛程序为
+> 设未知矩阵 $M^*\in{\mathbb{R}}^{n_1\times n_2}$ 具有低秩 $r\ll \min(n_1,n_2)$，仅观测到其随机索引子集 $\Omega$ 上的元素 $P_\Omega(M^*)$。矩阵的**核范数**（迹范数）定义为奇异值之和 $\|M\|_* \coloneqq \sum_{i=1}^{\min(n_1,n_2)}\sigma_i(M)$，它是谱范数单位球上秩函数的紧凸包络。相应的凸松弛程序为
 >
 > $$
 > \min_{M\in{\mathbb{R}}^{n_1\times n_2}} \|M\|_* \qquad\text{s.t.}\quad P_\Omega(M) = P_\Omega(M^*).
@@ -335,7 +335,7 @@ $$
 >
 > 若真矩阵 $M^* = U\Sigma V^T$ 的奇异子空间满足**非相干条件**（$\max_i\|U^T e_i\|_2^2 \le \frac{\mu_0 r}{n_1},\,\max_j\|V^T e_j\|_2^2 \le \frac{\mu_0 r}{n_2}$，排除诸如 $e_1 e_1^T$ 这类能量高度集中在单个未观测条目的稀疏低秩矩阵），则当均匀随机采样数满足 $m = |\Omega| \gtrsim \mu_0 r (n_1+n_2)\log^2(n_1+n_2)$ 时，核范数极小化以高概率精确恢复 $M^*$。
 
-回到最基础的高斯均值估计问题 $X\sim\mathcal{N}(\theta,\sigma^2 I_d)$：人们曾长期相信样本均值（即单样本 $X$）是最优的无偏与极大似然估计。下面的 Stein 奇迹证明，只要维度 $d\ge 3$，向原点适度收缩即可在*每一点 $\theta\in{\mathbb{R}}^d$* 严格降低总均方风险！
+回到最基础的高斯均值估计问题 $X\sim\mathcal{N}(\theta,\sigma^2 I_d)$：人们曾长期相信样本均值（即单样本 $X$）是最优的无偏与极大似然估计。下面的 James–Stein 定理证明，只要维度 $d\ge 3$，向原点适度收缩即可在*每一点 $\theta\in{\mathbb{R}}^d$* 严格降低总均方风险。
 
 > [!IMPORTANT] 定理 18.13（Stein 引理与 $d\ge 3$ James–Stein 严格占优定理）
 > 设 $X\sim\mathcal{N}(\theta, \sigma^2 I_d)$（$\sigma>0$ 已知）。
@@ -348,7 +348,7 @@ $$
 > 2. **James–Stein 严格占优**：当 $d\ge 3$ 时，定义 **James–Stein 收缩估计量**
 >
 > $$
-> \widehat\theta_{\mathrm{JS}}(X) := \left(1 - \frac{(d-2)\sigma^2}{\|X\|_2^2}\right) X. \tag{18.16}
+> \widehat\theta_{\mathrm{JS}}(X) \coloneqq \left(1 - \frac{(d-2)\sigma^2}{\|X\|_2^2}\right) X. \tag{18.16}
 > $$
 >
 >   则对*所有*参数 $\theta\in{\mathbb{R}}^d$，其总平方风险满足精确恒等式
@@ -362,7 +362,7 @@ $$
 >
 >   因此，当 $d\ge 3$ 时，极大似然估计 $\widehat\theta_{\mathrm{MLE}}=X$ 在平方损失下**不可容许**（inadmissible）。
 
-**证明.** (1) 固定除第 $j$ 维外的其余坐标 $x_{-j}$，记一维高斯密度 $\phi_j(x_j) := (2\pi\sigma^2)^{-1/2}\exp\bigl(-\frac{(x_j-\theta_j)^2}{2\sigma^2}\bigr)$，它满足关键微分恒等式 $(x_j-\theta_j)\phi_j(x_j) = -\sigma^2 \phi_j'(x_j)$。对第 $j$ 维作分部积分：
+**证明.** (1) 固定除第 $j$ 维外的其余坐标 $x_{-j}$，记一维高斯密度 $\phi_j(x_j) \coloneqq (2\pi\sigma^2)^{-1/2}\exp\bigl(-\frac{(x_j-\theta_j)^2}{2\sigma^2}\bigr)$，它满足关键微分恒等式 $(x_j-\theta_j)\phi_j(x_j) = -\sigma^2 \phi_j'(x_j)$。对第 $j$ 维作分部积分：
 
 $$
 \int_{-\infty}^{+\infty} (x_j-\theta_j) g_j(x)\phi_j(x_j)\,\mathrm{d} x_j
@@ -371,7 +371,7 @@ $$
 
 边界项为 $0$，对其余坐标取期望并对 $j=1,\dots,d$ 求和，即证 (18.15)。
 
-(2) 写 $\widehat\theta_c(X) := X + g_c(X)$，其中 $g_c(x) := -\frac{c\sigma^2}{\|x\|_2^2}x$（常数 $c>0$）。直接展开平方风险差：
+(2) 写 $\widehat\theta_c(X) \coloneqq X + g_c(X)$，其中 $g_c(x) \coloneqq -\frac{c\sigma^2}{\|x\|_2^2}x$（常数 $c>0$）。直接展开平方风险差：
 
 $$
 \begin{aligned}
@@ -386,7 +386,7 @@ $$
 \operatorname{div} g_c(x) = -c\sigma^2\left(\frac{d}{\|x\|_2^2} - \frac{2\|x\|_2^2}{\|x\|_2^4}\right) = -\frac{c(d-2)\sigma^2}{\|x\|_2^2}.
 $$
 
-因为 $d\ge 3$，极坐标体积元 $r^{d-1}\mathrm{d} r$ 使得 $\int_{\|x\|\le 1} \frac{1}{\|x\|_2^2}\,\mathrm{d} x \propto \int_0^1 r^{d-3}\,\mathrm{d} r < \infty$，故 $\mathbb{E}_\theta[\|X\|_2^{-2}] < \infty$ 有限！对原点挖去半径 $\varepsilon>0$ 的小球 $B_\varepsilon(0)$，在 ${\mathbb{R}}^d\setminus B_\varepsilon(0)$ 上应用散度定理得边界积分
+因为 $d\ge 3$，极坐标体积元 $r^{d-1}\mathrm{d} r$ 使得 $\int_{\|x\|\le 1} \frac{1}{\|x\|_2^2}\,\mathrm{d} x \propto \int_0^1 r^{d-3}\,\mathrm{d} r < \infty$，故 $\mathbb{E}_\theta[\|X\|_2^{-2}] < \infty$ 有限。对原点挖去半径 $\varepsilon>0$ 的小球 $B_\varepsilon(0)$，在 ${\mathbb{R}}^d\setminus B_\varepsilon(0)$ 上应用散度定理得边界积分
 
 $$
 \left|\int_{\partial B_\varepsilon(0)} g_c(x)\cdot n(x)\, p_\theta(x)\,\mathrm{d} S\right|
@@ -394,7 +394,7 @@ $$
   = O(\varepsilon^{d-2}) \xrightarrow{\varepsilon\downarrow 0} 0
 $$
 
-（恰在 $d\ge 3$ 时 $\varepsilon^{d-2}\to 0$ 成立！）。由此 Stein 恒等式对 $g_c$ 严格成立，代入风险差并利用 $\|g_c(X)\|_2^2 = \frac{c^2\sigma^4}{\|X\|_2^2}$ 得
+（恰在 $d\ge 3$ 时 $\varepsilon^{d-2}\to 0$ 成立）。由此 Stein 恒等式对 $g_c$ 严格成立，代入风险差并利用 $\|g_c(X)\|_2^2 = \frac{c^2\sigma^4}{\|X\|_2^2}$ 得
 
 $$
 \mathbb{E}_\theta\|\widehat\theta_c(X)-\theta\|_2^2 - d\sigma^2
@@ -405,8 +405,8 @@ $$
 
 #### 例 18.14（正部 James–Stein 改进与互相关性 RE 下界）
 
-(1) **正部收缩与维数临界点**：当 $d=1$ 或 $d=2$ 时，$d-2\le 0$ 使上式退化，样本均值实际上是可容许的；当 $d\ge 3$ 时，注意到在 $\|X\|_2^2 < (d-2)\sigma^2$ 的小球内，式 (18.16) 会把观测向量反向拉过原点。将收缩因子截断为非负即得**正部 James–Stein 估计** $\widehat\theta_{\mathrm{JS}+}(X) := \bigl(1 - \frac{(d-2)\sigma^2}{\|X\|_2^2}\bigr)_+ X$，其在全部 $\theta\in{\mathbb{R}}^d$ 上比 $\widehat\theta_{\mathrm{JS}}$ 具有更低的风险；在 $\theta=0$ 处，由 $\mathbb{E}[\chi_d^{-2}]=\frac{1}{d-2}$ 可知 $\widehat\theta_{\mathrm{JS}}$ 风险直接从 $d\sigma^2$ 锐降至 $2\sigma^2$（节省比例高达 $\frac{d-2}{d}$）！
-(2) **从列互相关性验证 RE 常数**：设设计阵 $X$ 各列满足 $\frac{1}{n}\|X_{\cdot j}\|_2^2 = 1$ 且不同列最大互相关性 $\mu := \max_{j\neq k}\frac{1}{n}|X_{\cdot j}^T X_{\cdot k}|$。对任意 $v\in\mathcal{C}(S,3)$，有 $\|v\|_1 \le 4\|v_S\|_1 \le 4\sqrt{s}\|v\|_2$，展开二次型得
+(1) **正部收缩与维数临界点**：当 $d=1$ 或 $d=2$ 时，$d-2\le 0$ 使上式退化，样本均值实际上是可容许的；当 $d\ge 3$ 时，注意到在 $\|X\|_2^2 < (d-2)\sigma^2$ 的小球内，式 (18.16) 会把观测向量反向拉过原点。将收缩因子截断为非负即得**正部 James–Stein 估计** $\widehat\theta_{\mathrm{JS}+}(X) \coloneqq \bigl(1 - \frac{(d-2)\sigma^2}{\|X\|_2^2}\bigr)_+ X$，其在全部 $\theta\in{\mathbb{R}}^d$ 上比 $\widehat\theta_{\mathrm{JS}}$ 具有更低的风险；在 $\theta=0$ 处，由 $\mathbb{E}[\chi_d^{-2}]=\frac{1}{d-2}$ 可知 $\widehat\theta_{\mathrm{JS}}$ 风险从 $d\sigma^2$ 降至 $2\sigma^2$（风险降低比例为 $\frac{d-2}{d}$）。
+(2) **从列互相关性验证 RE 常数**：设设计阵 $X$ 各列满足 $\frac{1}{n}\|X_{\cdot j}\|_2^2 = 1$ 且不同列最大互相关性 $\mu \coloneqq \max_{j\neq k}\frac{1}{n}|X_{\cdot j}^T X_{\cdot k}|$。对任意 $v\in\mathcal{C}(S,3)$，有 $\|v\|_1 \le 4\|v_S\|_1 \le 4\sqrt{s}\|v\|_2$，展开二次型得
 
 $$
 \frac{1}{n}\|Xv\|_2^2
@@ -425,7 +425,7 @@ $$
 
 | 范式 | 核心对象与条件 | 误差 / 收敛性质 | 典型局限 |
 | --- | --- | --- | --- |
-| 指数族 MLE | $\nabla A(\widehat\theta)=\bar{T}_n$、$D_{A^*}$ | $\sqrt{n}$-渐近正态，$I(\theta_0)^{-1}$ | 边界无内点解；$d\gg n$ 崩溃 |
+| 指数族 MLE | $\nabla A(\widehat\theta)=\bar{T}_n$、$D_{A^*}$ | $\sqrt{n}$-渐近正态，$I(\theta_0)^{-1}$ | 边界无内点解；$d\gg n$ 秩亏失效 |
 | 自然梯度 | $I(\theta)^{-1}\nabla L$、$\pm 1$ 联络 | 重参数化协变；条件数无关 | 高维 $I(\theta)$ 求逆代价高 |
 | Lasso 回归 | $\ell_1$ 正则 + $\mathrm{RE}(S,3)$ | $\ell_2$ 误差 $O(\sigma\sqrt{s\log d/n})$ | 高度共线特征违背 RE |
 | 核范数补全 | $\\|M\\|_*$ + 非相干条件 | $m\gtrsim \mu_0 r n\log^2 n$ 精确恢复 | 尖峰稀疏低秩矩阵不可恢复 |
@@ -544,20 +544,20 @@ n=480 d=800 err=0.1054 err/sc=1.60 cone=0.00
 |th|=10.0 MLE= 9.94 JS= 9.34 JS+= 9.34 th= 9.40
 ```
 
-实验结果从三方面定量印证了本章理论：(1) 在条件数为 $100$ 的非对角高斯族上，欧氏梯度经 $30$ 步后误差仍高达 $2.812$，而自然梯度经 $30$ 步已降至 $3.358\times 10^{-9}$，步长 $\tau=1$ 更在单步内以 $5.77\times 10^{-15}$ 机器精度直达真值；(2) 高维 Lasso 在 $(n,d)=(120,200),(240,400),(480,800)$ 三档尺度下，归一化误差比 $\|\widehat\beta-\beta^*\|_2 / (\sigma\sqrt{s\log d/n})$ 稳定保持在 $1.60\text{--}1.82$ 之间，平均锥比 $\|\Delta_{S^c}\|_1/\|\Delta_S\|_1\le 0.01\ll 3$；(3) 在 $d=10$ 高斯均值估计中，无论 $\|\theta\|_2$ 为 $0,2,5$ 还是 $10$，James–Stein（风险 $2.02,4.37,7.93,9.34$）与正部收缩估计（$1.26,3.95,7.93,9.34$）均全面严格占优 MLE（约 $10.0$），且与定理 18.13 的 Stein 理论风险（$1.99,4.34,7.96,9.40$）精确吻合。
+实验结果从三方面定量印证了本章理论：(1) 在条件数为 $100$ 的非对角高斯族上，欧氏梯度经 $30$ 步后误差仍高达 $2.812$，而自然梯度经 $30$ 步已降至 $3.358\times 10^{-9}$，步长 $\tau=1$ 更在单步内以 $5.77\times 10^{-15}$ 机器精度收敛至真值；(2) 高维 Lasso 在 $(n,d)=(120,200),(240,400),(480,800)$ 三档尺度下，归一化误差比 $\|\widehat\beta-\beta^*\|_2 / (\sigma\sqrt{s\log d/n})$ 稳定保持在 $1.60\text{--}1.82$ 之间，平均锥比 $\|\Delta_{S^c}\|_1/\|\Delta_S\|_1\le 0.01\ll 3$；(3) 在 $d=10$ 高斯均值估计中，无论 $\|\theta\|_2$ 为 $0,2,5$ 还是 $10$，James–Stein（风险 $2.02,4.37,7.93,9.34$）与正部收缩估计（$1.26,3.95,7.93,9.34$）均严格占优 MLE（约 $10.0$），且与定理 18.13 的 Stein 理论风险（$1.99,4.34,7.96,9.40$）精确吻合。
 
 > [!NOTE] 多维视角与跨卷贯通：凸对偶、黎曼几何与高维统计的汇流
-> 本章的核心结构把前五卷与本卷前文多条线索熔于一炉：
+> 本章的核心结构衔接了前五卷与本卷前文的多条主线：
 >
-> 1. **凸分析与优化接口**：定理 18.2 的对数配分函数与负熵互为第 11 章意义下的 Legendre 凸共轭；命题 18.8 则表明，指数族上的自然梯度本质上是第 12 章 Bregman 镜像下降在信息流形上的黎曼化身。
+> 1. **凸分析与优化接口**：定理 18.2 的对数配分函数与负熵互为第 11 章意义下的 Legendre 凸共轭；命题 18.8 则表明，指数族上的自然梯度本质上是第 12 章 Bregman 镜像下降在信息流形上的黎曼对应。
 > 2. **微分几何接口**：Fisher–Rao 度规与 Amari–Chentsov $\alpha$-联络直接接入卷四·第 4 章的黎曼联络理论，并通过互为对偶的 $(\pm 1)$-平坦联络将 KL 散度与广义勾股定理几何化。
 > 3. **高维概率与信息论接口**：定理 18.11 的高斯最大值并集界与亚高斯设计阵高概率满足 RE 条件，直接承接第 15 章的高维集中不等式；而如何证明 $O(\sigma\sqrt{s\log d/n})$ 与 $d\sigma^2/n$ 是*任何*算法都无法突破的极限，正是下一章（第 19 章）信息论极小极大下界的主题。
 
 ## 本章习题
 
 1. **18.1** **[基础]**  对 Bernoulli 分布 $p(x)=p^x(1-p)^{1-x}$（$x\in\{0,1\},\,p\in(0,1)$），分别在概率坐标 $p$ 与自然对数胜算坐标 $\theta=\log\frac{p}{1-p}$ 下计算得分函数与单样本 Fisher 信息量 $I_p(p)$、$I_\theta(\theta)$，并验证坐标变换法则 $I_\theta(\theta) = (\frac{\mathrm{d} p}{\mathrm{d}\theta})^2 I_p(p)$ 及样本比例 $\bar{X}_n$ 达到 Cramér–Rao 下界。
-2. **18.2** **[基础]**  设 $X_1,\dots,X_n\stackrel{\mathrm{i.i.d.}}{\sim}\mathrm{Poisson}(\lambda)$（$\lambda>0$）。将其写成标准指数族形式 (18.1)，求出自然参数 $\theta$、对数配分函数 $A(\theta)$、共轭对偶函数 $A^*(\eta)$ 与两泊松分布间的 $\mathrm{KL}(\mathrm{Poisson}(\lambda_1)\|\mathrm{Poisson}(\lambda_2))$，并验证其恰为 Bregman 散度 $D_{A^*}(\lambda_1,\lambda_2)$。
+2. **18.2** **[基础]**  设 $X_1,\dots,X_n\stackrel{\mathrm{i.i.d.}}{\sim}\mathrm{Poisson}(\lambda)$（$\lambda>0$）。将其写成标准指数族形式 (18.1)，求出自然参数 $\theta$、对数配分函数 $A(\theta)$、共轭对偶函数 $A^*(\eta)$ 与两 Poisson 分布间的 $\mathrm{KL}(\mathrm{Poisson}(\lambda_1)\|\mathrm{Poisson}(\lambda_2))$，并验证其恰为 Bregman 散度 $D_{A^*}(\lambda_1,\lambda_2)$。
 3. **18.3** **[进阶]**  考察单样本位置-尺度一元高斯族 $\mathcal{N}(\mu,\sigma^2)$（参数 $\theta=(\mu,\sigma)\in{\mathbb{R}}\times{\mathbb{R}}_{>0}$）。显式计算 $2\times 2$ Fisher 信息矩阵 $I(\mu,\sigma)$，说明其诱导的 Fisher–Rao 度规与常负曲率双曲上半平面（Poincaré 度规）相差仅常数尺度，并求出三阶张量 $T_{ijk}$ 的非零分量。
 4. **18.4** **[进阶]**  推广定理 18.11 的锥条件：若将正则参数放松为仅满足 $\|\frac{1}{n}X^T\xi\|_\infty \le c\lambda$（常数 $0\le c < 1$），推导修正后的基本不等式与误差锥系数 $\gamma(c)=\frac{1+c}{1-c}$；分析当无噪声（$c=0$）、真参数 $\beta^*=0$ 以及临界点 $c\uparrow 1$ 时的几何退化含义。
-5. **18.5** **[挑战]**  对单样本非退化多元高斯均值估计 $X\sim\mathcal{N}(\theta,\sigma^2 I_d)$（$d\ge 3$），证明：\ (i) 对任意已知目标中心 $m\in{\mathbb{R}}^d$，中心化收缩估计 $\widehat\theta_m(X) := m + (1 - \frac{(d-2)\sigma^2}{\|X-m\|_2^2})(X-m)$ 亦处处严格占优 $X$；(ii) 利用 $\mathbb{E}[\chi_d^{-2}]=\frac{1}{d-2}$ 计算 $\widehat\theta_{\mathrm{JS}}$ 在 $\theta=0$ 处的精确风险，并给出在一般 $\theta$ 处满足风险显式上界 $\mathbb{E}_\theta\|\widehat\theta_{\mathrm{JS}}-\theta\|_2^2 \le d\sigma^2 - \frac{(d-2)^2\sigma^4}{d\sigma^2 + \|\theta\|_2^2}$ 的 Jensen 不等式证明。
+5. **18.5** **[挑战]**  对单样本非退化多元高斯均值估计 $X\sim\mathcal{N}(\theta,\sigma^2 I_d)$（$d\ge 3$），证明：\ (i) 对任意已知目标中心 $m\in{\mathbb{R}}^d$，中心化收缩估计 $\widehat\theta_m(X) \coloneqq m + (1 - \frac{(d-2)\sigma^2}{\|X-m\|_2^2})(X-m)$ 亦处处严格占优 $X$；(ii) 利用 $\mathbb{E}[\chi_d^{-2}]=\frac{1}{d-2}$ 计算 $\widehat\theta_{\mathrm{JS}}$ 在 $\theta=0$ 处的精确风险，并给出在一般 $\theta$ 处满足风险显式上界 $\mathbb{E}_\theta\|\widehat\theta_{\mathrm{JS}}-\theta\|_2^2 \le d\sigma^2 - \frac{(d-2)^2\sigma^4}{d\sigma^2 + \|\theta\|_2^2}$ 的 Jensen 不等式证明。
 6. **18.6** **[编程]**  编写自包含 Python 程序，利用奇异值软阈值（SVT）与交替方向乘子法（ADMM）求解核范数低秩补全程序 $\min_M \|M\|_*$ s.t. $P_\Omega(M)=P_\Omega(M^*)$：构造 $40\times 40$ 秩 $r=2$ 的非相干低秩矩阵与单元素尖峰矩阵 $e_1 e_1^T$，在 $45\%$ 随机观测率下分别运行求解器，定量比较两者的相对恢复误差与最终有效秩，印证命题 18.12 中非相干条件的必要性。

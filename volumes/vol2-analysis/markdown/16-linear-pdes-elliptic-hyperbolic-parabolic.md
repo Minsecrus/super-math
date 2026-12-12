@@ -37,7 +37,7 @@ $$
 > 设 $H$ 为实 Hilbert 空间，$B : H \times H \to \mathbb{R}$ 为双线性型，存在常数 $M, \alpha > 0$ 满足：
 >
 > 1. **有界性**：$|B[u, v]| \le M\,\|u\|\,\|v\|$（$\forall u, v \in H$）；
-> 2. **强制性（coercivity）**：$B[u, u] \ge \alpha\,\|u\|^2$（$\forall u \in H$）。
+> 2. **强制性**（coercivity）：$B[u, u] \ge \alpha\,\|u\|^2$（$\forall u \in H$）。
 >
 >   则对任意有界线性泛函 $F \in H^*$，存在**唯一**的 $u \in H$ 使 $B[u, v] = \langle F, v \rangle$（$\forall v \in H$），且满足稳定性先验界 $\|u\| \le \alpha^{-1}\|F\|_{H^*}$。
 
@@ -71,7 +71,7 @@ $$
 >     特别地，当 $\gamma_0 = 0$（例如 $b \equiv 0$ 且 $c \ge 0$）时，结合第 15 章 Poincaré 不等式（定理 15.8），$B$ 直接强制，由定理 16.1 对任意 $f \in H^{-1}(\Omega)$ 存在**唯一**弱解 $u \in H_0^1(\Omega)$。
 > 2. **Fredholm 择一性**：对一般有界可测系数 $b_i, c$，取 $\gamma > \gamma_0$ 使 $L_\gamma \coloneqq L + \gamma I$ 按 (1) 具有连续逆 $L_\gamma^{-1} : L^2(\Omega) \to H_0^1(\Omega)$。将方程 $Lu = f$ 改写为 $u - \gamma K u = L_\gamma^{-1}f$，其中 $K \coloneqq \iota \circ L_\gamma^{-1} : L^2(\Omega) \to H_0^1(\Omega) \subset\subset L^2(\Omega)$ 由 **Rellich–Kondrachov 紧嵌入**（定理 15.9）为**紧算子**。调用第 12 章 Fredholm 择一性即得：要么对一切 $f \in L^2(\Omega)$ 存在唯一弱解，要么齐次方程 $Lu = 0$ 有有限维非零解空间 $\ker L$，此时 $Lu = f$ 有解当且仅当 $f \perp \ker L^*$。
 
-**证明补充（Gå rding 估计）**：由一致椭圆性与 Cauchy–Schwarz / Young $\varepsilon$-不等式，
+**证明补充**（Gå rding 估计）：由一致椭圆性与 Cauchy–Schwarz / Young $\varepsilon$-不等式，
 
 $$
 \theta\|\nabla u\|_2^2 \le B[u, u] + \|b\|_\infty\|\nabla u\|_2\|u\|_2 - (\inf c)\|u\|_2^2
@@ -259,7 +259,7 @@ $$
 \widehat{u}(t, \xi) = e^{-4\pi^2 t |\xi|^2}\,\widehat{g}(\xi) \qquad (t > 0).
 $$
 
-调用高斯函数的精确 Fourier 逆变换 $\int_{\mathbb{R}^n} e^{-\pi a|\xi|^2} e^{2\pi i x\cdot\xi}\,\mathrm{d}\xi = a^{-n/2} e^{-\pi|x|^2/a}$（取 $a = 4\pi t$），卷积定理立即交付热方程基本解——**热核（heat kernel）**：
+调用高斯函数的精确 Fourier 逆变换 $\int_{\mathbb{R}^n} e^{-\pi a|\xi|^2} e^{2\pi i x\cdot\xi}\,\mathrm{d}\xi = a^{-n/2} e^{-\pi|x|^2/a}$（取 $a = 4\pi t$），卷积定理立即交付热方程基本解——**热核**（heat kernel）：
 
 $$
 u(x, t) = (K_t * g)(x) = \int_{\mathbb{R}^n} K_t(x - y)\,g(y)\,\mathrm{d} y, \qquad
@@ -305,7 +305,7 @@ $$
 
   因 $\overline{U}_T$ 紧致，$v_\varepsilon$ 必在某点 $(x_0, t_0) \in \overline{U}_T$ 取达最大值。断言 $(x_0, t_0) \in \Gamma_T$。反证假设 $(x_0, t_0) \in U_T = \Omega \times (0, T]$：
   
-- 因为 $x_0 \in \Omega$ 是空间开集内点，函数 $x \mapsto v_\varepsilon(x, t_0)$ 在 $x_0$ 取极大值，故海森矩阵 $D_x^2 v_\varepsilon(x_0, t_0) \preceq 0$，从而迹 $\Delta v_\varepsilon(x_0, t_0) \le 0$；
+- 因为 $x_0 \in \Omega$ 是空间开集内点，函数 $x \mapsto v_\varepsilon(x, t_0)$ 在 $x_0$ 取极大值，故 Hessian 矩阵 $D_x^2 v_\varepsilon(x_0, t_0) \preceq 0$，从而迹 $\Delta v_\varepsilon(x_0, t_0) \le 0$；
 - 若 $t_0 \in (0, T)$，则 $\partial_t v_\varepsilon(x_0, t_0) = 0$；若 $t_0 = T$（顶盖），由左侧趋近 $T^-$ 单调上行必有 $\partial_t v_\varepsilon(x_0, T) \ge 0$。
 
   无论哪种情形均有 $\partial_t v_\varepsilon(x_0, t_0) - \Delta v_\varepsilon(x_0, t_0) \ge 0$，与先前严格小于 $0$ 矛盾。因此 $\max_{\overline{U}_T} v_\varepsilon = \max_{\Gamma_T} v_\varepsilon \le \max_{\Gamma_T} u$。于是对一切 $(x, t) \in \overline{U}_T$ 有 $u(x, t) \le \max_{\Gamma_T} u + \varepsilon T$，令 $\varepsilon \to 0^+$ 即得证。将结论同时应用于 $w = u_1 - u_2$ 与 $-w$ 立得唯一性与 $L^\infty$ 压缩稳定界。 $\blacksquare$
@@ -327,7 +327,7 @@ $$
 >     Ax \coloneqq \lim_{t \to 0^+} \frac{T(t)x - x}{t}.
 > $$
 
-对每个 $x \in D(A)$，轨道 $u(t) = T(t)x$ 满足 $u \in C^1([0, \infty), X)$ 且 $u'(t) = Au(t) = T(t)Ax$；而对 $x \notin D(A)$，$T(t)x$ 仅为连续广义解（对非齐次方程 $u' = Au + g$，Duhamel 积分 $u(t) = T(t)x_0 + \int_0^t T(t-s)g(s)\,\mathrm{d} s$ 给出**温和解（mild solution）**）。究竟哪些无界算子 $A$ 能生成良定压缩 $C_0$-半群？Hille–Yosida 定理给出了完整刻画：
+对每个 $x \in D(A)$，轨道 $u(t) = T(t)x$ 满足 $u \in C^1([0, \infty), X)$ 且 $u'(t) = Au(t) = T(t)Ax$；而对 $x \notin D(A)$，$T(t)x$ 仅为连续广义解（对非齐次方程 $u' = Au + g$，Duhamel 积分 $u(t) = T(t)x_0 + \int_0^t T(t-s)g(s)\,\mathrm{d} s$ 给出**温和解**（mild solution））。究竟哪些无界算子 $A$ 能生成良定义压缩 $C_0$-半群？Hille–Yosida 定理给出了完整刻画：
 
 > [!IMPORTANT] 定理 16.9（Hille–Yosida 生成元定理）
 > 设 $X$ 为 Banach 空间。线性算子 $A : D(A) \subseteq X \to X$ 是某个**压缩 $C_0$-半群** $\{T(t)\}_{t \ge 0}$ 的无穷小生成元，当且仅当：
@@ -360,13 +360,13 @@ $$
 
   由此立知 $R_\lambda x \in D(A)$ 且 $(\lambda I - A)R_\lambda x = x$；对 $x \in D(A)$ 同理得 $R_\lambda(\lambda I - A)x = x$，即 $R_\lambda = (\lambda I - A)^{-1}$ 且 $\|(\lambda I - A)^{-1}\| \le \lambda^{-1}$。此外由 $x_h = \frac{1}{h}\int_0^h T(s)x\,\mathrm{d} s \in D(A)$ 与 $x_h \to x$ 证得 $D(A)$ 稠密，而预解有界蕴含 $A$ 闭。
 
-  **充分性（Yosida 逼近构造半群）**：设 (1)–(2) 成立。对大参数 $\lambda > 0$，引入有界 **Yosida 逼近算子**
+  **充分性**（Yosida 逼近构造半群）：设 (1)–(2) 成立。对大参数 $\lambda > 0$，引入有界 **Yosida 逼近算子**
   
 $$
 A_\lambda \coloneqq \lambda A R(\lambda, A) = \lambda^2 R(\lambda, A) - \lambda I \in \mathcal{B}(X).
 $$
 
-  因 $A_\lambda$ 有界，指数半群 $T_\lambda(t) \coloneqq e^{t A_\lambda}$ 良定且自动满足压缩界：
+  因 $A_\lambda$ 有界，指数半群 $T_\lambda(t) \coloneqq e^{t A_\lambda}$ 良定义且自动满足压缩界：
   
 $$
 \bigl\|e^{t A_\lambda}\bigr\| = e^{-\lambda t}\bigl\|e^{t\lambda^2 R(\lambda, A)}\bigr\|
@@ -482,7 +482,7 @@ if __name__ == "__main__":
 | 存在性核心方法 | Lax–Milgram + Fredholm | 能量守恒 + $C_0$-酉群 | 热核 + Hille–Yosida 半群 |
 | 内部正则性 | 提升（$H^2$ / $C^{2,\alpha}$ / $C^\alpha$） | 不提升（奇性沿光锥传播） | 瞬时 $C^\infty$ 强平滑 |
 | 传播与可逆性 | 全局即时响应（稳态） | 有限速度 $c$、时间可逆 | 无限速度、逆时间病态 |
-| 跨卷接口 | 卷四 Ch. 17 / 卷六 Ch. 9 | 第 17–18 章 / 卷六 Ch. 8 | 第 19、21 章 / 卷四 Ch. 19 |
+| 跨卷接口 | 卷四·第 17 章 / 卷六·第 9 章 | 第 17–18 章 / 卷六·第 8 章 | 第 19、21 章 / 卷四·第 19 章 |
 
 ## 本章习题
 

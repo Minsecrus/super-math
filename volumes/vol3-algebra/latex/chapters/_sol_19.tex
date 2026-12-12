@@ -10,7 +10,7 @@
   \[ f = x f_1 + (x + 1) f_2 + (2x + 1). \]
   两个余式 $x + y + 1$ 与 $2x + 1$ 不同（特征为 $2$ 时后者是 $1$，仍不同）。两种情形中各 $a_if_i$ 的多重次数都不超过 $\multideg(f) = (2, 1)$。
 
-  \textbf{(b)} $\lcm(xy, y^2) = xy^2$，$S(f_1, f_2) = yf_1 - xf_2 = x - y$。它的单项式 $x$、$y$ 都不被 $xy$、$y^2$ 整除，故关于 $(f_1, f_2)$ 的余式就是 $x - y \ne 0$，由定理~\ref{thm:ch19-buchberger-criterion} 的 (1)$\Rightarrow$(2)，$\{f_1, f_2\}$ 不是 Gröbner 基。（也可直接看出：$x - y \in I$，而 $\LT(x - y) = x$ 不被 $xy$、$y^2$ 整除。）
+  \textbf{(b)} $\lcm(xy, y^2) = xy^2$，$S(f_1, f_2) = yf_1 - xf_2 = x - y$。它的单项式 $x$、$y$ 都不被 $xy$、$y^2$ 整除，故关于 $(f_1, f_2)$ 的余式就是 $x - y \ne 0$，由定理~\ref{thm:ch19-buchberger-criterion} 的 (1) $\Rightarrow$(2)，$\{f_1, f_2\}$ 不是 Gröbner 基。（也可直接看出：$x - y \in I$，而 $\LT(x - y) = x$ 不被 $xy$、$y^2$ 整除。）
 
   按定理~\ref{thm:ch19-buchberger-algorithm} 加入 $f_3 = x - y$。新的对为
   \[ \begin{aligned} S(f_1, f_3) &= f_1 - yf_3 = y^2 - 1 = f_2, \\ S(f_2, f_3) &= xf_2 - y^2f_3 = y^3 - x = -f_3 + yf_2, \end{aligned} \]
@@ -80,7 +80,7 @@
   \[ \begin{aligned} S(f, g) &= x^\beta f - x^\alpha g = x^\beta f' - x^\alpha g' \\ &= (g - g')f' - (f - f')g' = f'g - g'f. \end{aligned} \]
   设 $f', g'$ 都非零，$\gamma = \multideg(f')$，$\delta = \multideg(g')$。若 $\gamma + \beta = \delta + \alpha$，则对每个 $\alpha_i > 0$ 的 $i$ 有 $\beta_i = 0$，从而 $\gamma_i = \delta_i + \alpha_i \ge \alpha_i$，即 $x^\alpha \mid x^\gamma$；由推论~\ref{cor:ch19-wellorder}，$\gamma \ge \alpha$，与 $f'$ 的单项式都小于 $\LM(f)$ 矛盾。所以 $\multideg(f'g) = \gamma + \beta$ 与 $\multideg(g'f) = \delta + \alpha$ 不同，由定义~\ref{def:ch19-leading}，$\multideg S(f, g)$ 等于二者中的较大者，两项的多重次数都不超过它。若 $g' = 0$，则 $S(f, g) = f'g$ 只有一项；$f' = 0$ 时类似；$f' = g' = 0$ 时 $S(f, g) = 0$。各种情形下 $S(f, g) = f'\cdot g + (-g')\cdot f$ 都是关于 $\{f, g\}$ 的标准表示，从而关于任何含 $f, g$ 的有限集也是标准表示。
 
-  \textbf{(b)} 以 $f_i/\LC(f_i)$ 代替 $f_i$ 不改变理想与首单项式，可设 $\LC(f_i) = 1$。$i \ne j$ 时 $x_i^{d_i}$ 与 $x_j^{d_j}$ 互素，由 (a)，每个 $S(f_i, f_j)$ 都有标准表示，由定理~\ref{thm:ch19-buchberger-criterion} 的 (3)$\Rightarrow$(1)，$\{f_1, \dots, f_n\}$ 是 $I$ 的 Gröbner 基。于是 $(\LT(I)) = (x_1^{d_1}, \dots, x_n^{d_n})$，由引理~\ref{lem:ch19-monomial-ideal}(1)，标准单项式恰为 $x^\alpha$（$0 \le \alpha_i < d_i$），共 $d_1\cdots d_n$ 个。由推论~\ref{cor:ch19-standard}，$\dim_kS/I = d_1\cdots d_n$。
+  \textbf{(b)} 以 $f_i/\LC(f_i)$ 代替 $f_i$ 不改变理想与首单项式，可设 $\LC(f_i) = 1$。$i \ne j$ 时 $x_i^{d_i}$ 与 $x_j^{d_j}$ 互素，由 (a)，每个 $S(f_i, f_j)$ 都有标准表示，由定理~\ref{thm:ch19-buchberger-criterion} 的 (3) $\Rightarrow$(1)，$\{f_1, \dots, f_n\}$ 是 $I$ 的 Gröbner 基。于是 $(\LT(I)) = (x_1^{d_1}, \dots, x_n^{d_n})$，由引理~\ref{lem:ch19-monomial-ideal}(1)，标准单项式恰为 $x^\alpha$（$0 \le \alpha_i < d_i$），共 $d_1\cdots d_n$ 个。由推论~\ref{cor:ch19-standard}，$\dim_kS/I = d_1\cdots d_n$。
 
   \textbf{(c)} 记 $D = d_1\cdots d_n$。设 $p_1, \dots, p_N \in V(I)$ 互异。$g \in I$ 时 $g(p_j) = 0$，故 $\ev_{p_j} : S/I \to k$，$[g] \mapsto g(p_j)$ 是定义良好的线性泛函。对 $i \ne j$ 取坐标 $l$ 使 $p_{i,l} \ne p_{j,l}$，令
   \[ \textstyle h_j = \prod_{i \ne j}\dfrac{x_l - p_{i,l}}{p_{j,l} - p_{i,l}}\quad(l = l(i, j)), \]

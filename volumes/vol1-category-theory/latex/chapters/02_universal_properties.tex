@@ -1,9 +1,9 @@
-\chapter{泛性质：用“最好”来定义一切}\label{ch:2}
+\chapter{泛性质：用泛构造刻画数学对象}\label{ch:2}
 
 \begin{intuition}[从“内部如何构造”转向“外部如何交互”]
-  两个自然数的\emph{最小公倍数}与两个向量空间的\emph{直和}究竟有何共同之处？离散拓扑空间、自由群、多项式环 $\Z[x]$ 与向量空间的张量积背后，隐藏着怎样的同一张蓝图？答案正是全书最重要的核心思想——\textbf{泛性质（universal property）}。
+  两个自然数的\emph{最小公倍数}与两个向量空间的\emph{直和}有何共同之处？离散拓扑空间、自由群、多项式环 $\Z[x]$ 与向量空间的张量积背后，隐藏着怎样的同一张蓝图？答案正是全书的核心思想——\textbf{泛性质}（universal property）。
 
-  为什么称它为“泛（universal）”？因为它不靠罗列对象的内部元素或具体构造配方来定义对象，而是以“\textbf{对所在宇宙中的一切对象 $X$ 而言，存在唯一的态射满足……}”来刻画该对象与整个范畴宇宙的关系。设想在范畴里先画出一个由对象和箭头组成的\emph{模式（pattern）}，满足该模式的候选者往往成千上万；于是我们借助态射的\emph{分解（factorization）}给所有候选者排出高下，而满足泛性质的对象就是那个独一无二的“\textbf{最优解}”——既不因信息残缺而“太小”，也不因携带冗余自由度而“太大”。一旦某个对象满足了泛性质，你甚至可以\textbf{彻底忘掉它是怎么构造出来的}，因为泛性质本身已在唯一同构意义下锁定了它的一切行为！
+  为什么称它为“泛（universal）”？因为它不靠罗列对象的内部元素或具体构造配方来定义对象，而是以“\textbf{对所在范畴中的一切对象 $X$ 而言，存在唯一的态射满足……}”来刻画该对象与整个范畴的交互关系。设想在范畴里先画出一个由对象和箭头组成的\emph{模式（pattern）}，满足该模式的候选者往往众多；于是我们借助态射的\emph{分解（factorization）}对所有候选者进行排序比较，而满足泛性质的对象就是那个在唯一同构意义下的“\textbf{最优解}”——既不因信息残缺而“太小”，也不因携带冗余自由度而“太大”。一旦某个对象满足了泛性质，后续推演便可以\textbf{不再依赖其具体构造方式}，因为泛性质本身已在唯一同构意义下锁定了它的全部结构性质。
 \end{intuition}
 
 % ============================================================================
@@ -15,16 +15,16 @@
 \begin{definition}[始对象、终对象与零对象]\label{def:ch2-init-term}
   设 $\cat{C}$ 为任意范畴。
   \begin{enumerate}[leftmargin=1.8em]
-    \item \idxtarget{idx:initial_object}称对象 $0 \in \cat{C}$ 为\textbf{始对象（initial object）}，若对 $\cat{C}$ 中\emph{任意}对象 $X$，存在\textbf{唯一}的态射 $!_X : 0 \to X$（即 $|\cat{C}(0, X)| = 1$）。
-    \item \idxtarget{idx:terminal_object}对偶地，称对象 $1 \in \cat{C}$ 为\textbf{终对象（terminal / final object）}，若对 $\cat{C}$ 中\emph{任意}对象 $X$，存在\textbf{唯一}的态射 $!^X : X \to 1$（即 $|\cat{C}(X, 1)| = 1$）。
-    \item 若一个对象同时是始对象又是终对象，称它为\textbf{零对象（zero object）}。
+    \item \idxtarget{idx:initial_object}称对象 $0 \in \cat{C}$ 为\textbf{始对象}（initial object），若对 $\cat{C}$ 中\emph{任意}对象 $X$，存在\textbf{唯一}的态射 $!_X : 0 \to X$（即 $|\cat{C}(0, X)| = 1$）。
+    \item \idxtarget{idx:terminal_object}对偶地，称对象 $1 \in \cat{C}$ 为\textbf{终对象}（terminal / final object），若对 $\cat{C}$ 中\emph{任意}对象 $X$，存在\textbf{唯一}的态射 $!^X : X \to 1$（即 $|\cat{C}(X, 1)| = 1$）。
+    \item 若一个对象同时是始对象又是终对象，称它为\textbf{零对象}（zero object）。
   \end{enumerate}
 \end{definition}
 
-一个范畴中可能存在不止一个终对象（例如 $\Set$ 中任何单点集 $\{a\}$、$\{b\}$ 都是终对象），但它们之间绝非任意同构，而是被\textbf{唯一的同构}牢牢锁死。
+一个范畴中可能存在不止一个终对象（例如 $\Set$ 中任何单点集 $\{a\}$、$\{b\}$ 都是终对象），但它们之间绝非任意同构，而是由\textbf{唯一的同构}彼此关联。
 
 \begin{theorem}[始对象与终对象的唯一性]\label{thm:ch2-init-term-unique}
-  在任意范畴 $\cat{C}$ 中，任意两个始对象之间都存在\textbf{唯一}的同构；对偶地，任意两个终对象之间也都存在\textbf{唯一}的同构。换言之，由全体终对象（或全体始对象）张成的满子范畴要么为空，要么是一个\textbf{可缩群胚（contractible groupoid）}（即任意两对象间恰有一条态射的群胚）。
+  在任意范畴 $\cat{C}$ 中，任意两个始对象之间都存在\textbf{唯一}的同构；对偶地，任意两个终对象之间也都存在\textbf{唯一}的同构。换言之，由全体终对象（或全体始对象）张成的满子范畴要么为空，要么是一个\textbf{可缩群胚}（contractible groupoid）（即任意两对象间恰有一条态射的群胚）。
 \end{theorem}
 
 \begin{proof}
@@ -40,13 +40,13 @@
   同理，考察 $f \circ g : I_2 \to I_2$ 与 $\id_{I_2} : I_2 \to I_2$，因 $I_2$ 是始对象，必有 $f \circ g = \id_{I_2}$。因此 $f$ 与 $g$ 互为逆同构。又因从 $I_1$ 到 $I_2$ 原本就只有唯一一条态射 $f$，所以 $I_1$ 与 $I_2$ 之间的同构不仅存在，而且\textbf{唯一}。
 \end{proof}
 
-正因定理 \ref{thm:ch2-init-term-unique} 所确立的“\textbf{在唯一同构意义下的唯一性（uniqueness up to unique isomorphism）}”，范畴学家可以放心使用定冠词，称呼“\emph{这个}始对象”或“\emph{这个}终对象”。另一个立竿见影的推论是：\textbf{任何以始对象为共同起点、或以终对象为共同终点的两条并行复合路径，必然自动相等！}
+正因定理~\ref{thm:ch2-init-term-unique} 所确立的“\textbf{在唯一同构意义下的唯一性}（uniqueness up to unique isomorphism）”，范畴论中可以使用定冠词，称呼“\emph{这个}始对象”或“\emph{这个}终对象”。另一个直接推论是：\textbf{任何以始对象为共同起点、或以终对象为共同终点的两条并行复合路径，必然自动相等。}
 
 \begin{example}[各大范畴中的始对象与终对象]\label{ex:ch2-init-term-zoo}
   \begin{enumerate}[leftmargin=1.8em]
-    \item \textbf{整数环 $\Z$ 是 $\Ring$ 的始对象}：任给幺环 $R$，定义 $\phi : \Z \to R$ 为 $\phi(n) = 1_R + \cdots + 1_R$（$n$ 个，$n > 0$）、$\phi(0) = 0_R$、$\phi(-n) = -\phi(n)$。容易检验 $\phi$ 是环同态。反之，任何环同态 $\psi : \Z \to R$ 必须保持乘法单位元 $\psi(1) = 1_R$，又因保持加法与负元，必迫使 $\psi(n) = \phi(n)$ 对一切 $n \in \Z$ 成立，故唯一！由此立刻得出一项优雅结论：\emph{任何从 $\Z$ 出发的幺环同态多边形图无须计算便自动交换}。同时，$\Ring$ 的终对象是零环 $\{0\}$（其中 $0=1$），可见 $\Ring$ 没有零对象；但在不要求保单位元的非幺环范畴 $\mathbf{Rng}$ 中，$\{0\}$ 才是零对象。
-    \item \textbf{不存在的情形}：域范畴 $\mathbf{Field}$ 既无始对象也无终对象，因为不同特征的域之间根本不存在域同态！简单无向图范畴 $\Grph$（不允许自环）以空图为始对象，但\textbf{没有终对象}：潜在的终对象只能有一个顶点，而无自环的单顶点图没有边，故任何含边的图都不可能映入它（而在允许多重边和自环的多重图范畴中，单顶点带一条自环的图才是终对象）。
-    \item \textbf{整除偏序 $(\N, \mid)$}：$1$ 整除一切自然数，故 $1$ 是始对象；一切自然数都整除 $0$（$0 = n \cdot 0$），故 $0$ 反而是终对象！
+    \item \textbf{整数环 $\Z$ 是 $\Ring$ 的始对象}：任给幺环 $R$，定义 $\phi : \Z \to R$ 为 $\phi(n) = 1_R + \cdots + 1_R$（$n$ 个，$n > 0$）、$\phi(0) = 0_R$、$\phi(-n) = -\phi(n)$。容易检验 $\phi$ 是环同态。反之，任何环同态 $\psi : \Z \to R$ 必须保持乘法单位元 $\psi(1) = 1_R$，又因保持加法与负元，必迫使 $\psi(n) = \phi(n)$ 对一切 $n \in \Z$ 成立，故唯一。由此立刻得到一项直接结论：\emph{任何从 $\Z$ 出发的幺环同态多边形图无须计算便自动交换}。同时，$\Ring$ 的终对象是零环 $\{0\}$（其中 $0=1$），可见 $\Ring$ 没有零对象；但在不要求保单位元的非幺环范畴 $\mathbf{Rng}$ 中，$\{0\}$ 才是零对象。
+    \item \textbf{不存在的情形}：域范畴 $\mathbf{Field}$ 既无始对象也无终对象，因为不同特征的域之间不存在域同态。简单无向图范畴 $\Grph$（不允许自环）以空图为始对象，但\textbf{没有终对象}：潜在的终对象只能有一个顶点，而无自环的单顶点图没有边，故任何含边的图都不可能映入它（而在允许多重边和自环的多重图范畴中，单顶点带一条自环的图才是终对象）。
+    \item \textbf{整除偏序 $(\N, \mid)$}：$1$ 整除一切自然数，故 $1$ 是始对象；一切自然数都整除 $0$（$0 = n \cdot 0$），故 $0$ 为终对象。
   \end{enumerate}
 \end{example}
 
@@ -71,9 +71,9 @@
 \end{adjustbox}
 \end{table}
 
-\begin{pitfall}[莫被“始/终”的字面含义误导！]
+\begin{pitfall}[避免对“始/终”的字面误解]
   \begin{itemize}[leftmargin=1.6em]
-    \item \textbf{终对象并非“没有出箭头”}：在 $\Set$ 中，单点集 $1$ 固然只接受来自 $X$ 的唯一入箭头，但它却有极其丰富的出箭头 $1 \to X$——每一个出箭头恰好挑出 $X$ 中的一个元素！同样，\textbf{始对象也并非“没有入箭头”}：在 $\Vect_k$ 中，零空间既是始对象又接受来自一切向量空间的零映射。
+    \item \textbf{终对象并非“没有出箭头”}：在 $\Set$ 中，单点集 $1$ 固然只接受来自 $X$ 的唯一入箭头，但它却有丰富的出箭头 $1 \to X$——每一个出箭头恰好挑出 $X$ 中的一个元素。同样，\textbf{始对象也并非“没有入箭头”}：在 $\Vect_k$ 中，零空间既是始对象又接受来自一切向量空间的零映射。
     \item \textbf{唯一性条件不可或缺}：在 $\Set$ 中，任何非空集合（例如两元集 $\mathrm{Bool} = \{\mathrm{True}, \mathrm{False}\}$）都接受来自每个集合 $A$ 的常值函数（如常 $\mathrm{True}$ 与常 $\mathrm{False}$），但因不唯一，$\mathrm{Bool}$ 不是终对象。
   \end{itemize}
 \end{pitfall}
@@ -84,25 +84,25 @@
 
 笛卡尔积 $X \times Y$ 在集合论中被定义为有序对 $\{(x,y) \mid x \in X, y \in Y\}$。可是，如果身处一个没有“元素”概念的一般范畴，我们怎么刻画 $X \times Y$？
 
-在 $\Set$ 中，一个元素就是一条来自终对象 $1$ 的映射；“$X \times Y$ 的元素恰由 $X$ 的一个元素与 $Y$ 的一个元素配对而成”用箭头写出来，就是“映射 $1 \to X \times Y$ 一一对应于映射对 $(1 \to X,\, 1 \to Y)$”。将 $1$ 推广为任意测试对象 $A$，便得到不提任何元素的纯范畴定义！
+在 $\Set$ 中，一个元素就是一条来自终对象 $1$ 的映射；“$X \times Y$ 的元素恰由 $X$ 的一个元素与 $Y$ 的一个元素配对而成”用箭头写出来，就是“映射 $1 \to X \times Y$ 一一对应于映射对 $(1 \to X,\, 1 \to Y)$”。将 $1$ 推广为任意测试对象 $A$，便得到不提任何元素的纯范畴定义。
 
 从“排名选优”的角度看，要找类型 \texttt{Int} 与 \texttt{Bool} 的积，所有带两条投影 $p : C \to \mathrm{Int},\, q : C \to \mathrm{Bool}$ 的对象 $C$ 都是候选者：
 \begin{itemize}[leftmargin=1.8em]
   \item 候选者 $C_1 = \mathrm{Int}$（配 $p(x)=x,\; q(x)=\mathrm{True}$）\textbf{太小了}：它丢掉了 \texttt{Bool} 维度的 $\mathrm{False}$，无法还原出 $(\mathrm{Int}, \mathrm{Bool})$ 的第二投影；
-  \item 候选者 $C_2 = (\mathrm{Int}, \mathrm{Int}, \mathrm{Bool})$（配 $p(x,\_, \_)=x,\; q(\_,\_,b)=b$）\textbf{太大了}：尽管它保留了所有信息，但将 $(\mathrm{Int}, \mathrm{Bool})$ 映入 $C_2$ 时中间那个多余的 \texttt{Int} 可任填 $x$ 或 $42$，分解\textbf{不唯一}！
+  \item 候选者 $C_2 = (\mathrm{Int}, \mathrm{Int}, \mathrm{Bool})$（配 $p(x,\_, \_)=x,\; q(\_,\_,b)=b$）\textbf{太大了}：尽管它保留了所有信息，但将 $(\mathrm{Int}, \mathrm{Bool})$ 映入 $C_2$ 时中间那个多余的 \texttt{Int} 可任填 $x$ 或 $42$，分解\textbf{不唯一}。
   \item 唯有 $P = (\mathrm{Int}, \mathrm{Bool})$ 配标准投影 $(\mathrm{fst}, \mathrm{snd})$，对任何候选者 $(C, p, q)$ 都存在\textbf{唯一}的分解态射 $m(c) = (p(c), q(c))$ 使得 $\mathrm{fst} \circ m = p$ 且 $\mathrm{snd} \circ m = q$。
 \end{itemize}
 
 \begin{definition}[范畴积 / Product]\label{def:ch2-product}
-  \idxtarget{idx:product}\idxtarget{idx:universal_property}设 $X, Y$ 为范畴 $\cat{C}$ 中的对象。$X$ 与 $Y$ 的一个\textbf{（二元）积（binary product）}是一个三元组 $(P, p_1, p_2)$，其中 $P \in \cat{C}$，$p_1 : P \to X$ 与 $p_2 : P \to Y$ 称为\textbf{投影（projections）}，满足如下泛性质：对任意对象 $A \in \cat{C}$ 及任意态射对 $f_1 : A \to X,\; f_2 : A \to Y$，存在\textbf{唯一}的态射 $\bar{f} = \langle f_1, f_2 \rangle : A \to P$ 使得下方积泛性质图交换（即 $p_1 \circ \langle f_1, f_2 \rangle = f_1$ 且 $p_2 \circ \langle f_1, f_2 \rangle = f_2$）。此时常记 $P$ 为 $X \times Y$。
+  \idxtarget{idx:product}\idxtarget{idx:universal_property}设 $X, Y$ 为范畴 $\cat{C}$ 中的对象。$X$ 与 $Y$ 的一个\textbf{（二元）积}（binary product）是一个三元组 $(P, p_1, p_2)$，其中 $P \in \cat{C}$，$p_1 : P \to X$ 与 $p_2 : P \to Y$ 称为\textbf{投影}（projections），满足如下泛性质：对任意对象 $A \in \cat{C}$ 及任意态射对 $f_1 : A \to X,\; f_2 : A \to Y$，存在\textbf{唯一}的态射 $\bar{f} = \langle f_1, f_2 \rangle : A \to P$ 使得下方积泛性质图交换（即 $p_1 \circ \langle f_1, f_2 \rangle = f_1$ 且 $p_2 \circ \langle f_1, f_2 \rangle = f_2$）。此时常记 $P$ 为 $X \times Y$。
 
-  更一般地，对任意指标集 $I$ 与对象族 $(X_i)_{i \in I}$，其\textbf{积}是一对 $(\prod_{i\in I} X_i,\; (p_i : \prod_{j} X_j \to X_i)_{i\in I})$，满足对任意对象 $A$ 与态射族 $(f_i : A \to X_i)_{i\in I}$，存在唯一态射 $\langle f_i \rangle_{i\in I} : A \to \prod_{i\in I} X_i$ 使 $p_i \circ \langle f_j \rangle = f_i$ 对一切 $i \in I$ 成立。特别地，\textbf{空族（$I = \emptyset$）的积恰好就是终对象 $1$}（正如算术中零个数的乘积为 $1$）！
+  更一般地，对任意指标集 $I$ 与对象族 $(X_i)_{i \in I}$，其\textbf{积}是一对 $(\prod_{i\in I} X_i,\; (p_i : \prod_{j} X_j \to X_i)_{i\in I})$，满足对任意对象 $A$ 与态射族 $(f_i : A \to X_i)_{i\in I}$，存在唯一态射 $\langle f_i \rangle_{i\in I} : A \to \prod_{i\in I} X_i$ 使 $p_i \circ \langle f_j \rangle = f_i$ 对一切 $i \in I$ 成立。特别地，\textbf{空族（$I = \emptyset$）的积恰好就是终对象 $1$}（正如算术中零个数的乘积为 $1$）。
 \end{definition}
 
-将上述定义中的所有箭头反转，立即由对偶原理获得\textbf{余积（coproduct / sum）}。
+将上述定义中的所有箭头反转，立即由对偶原理获得\textbf{余积}（coproduct / sum）。
 
 \begin{definition}[范畴余积 / Coproduct]\label{def:ch2-coproduct}
-  \idxtarget{idx:coproduct}设 $X, Y \in \cat{C}$。$X$ 与 $Y$ 的一个\textbf{（二元）余积（coproduct）}（亦称\textbf{和 / sum}）是一个三元组 $(Q, \iota_1, \iota_2)$，其中 $\iota_1 : X \to Q$ 与 $\iota_2 : Y \to Q$ 称为\textbf{余投影 / 注入（injections / coprojections）}，满足：对任意对象 $B \in \cat{C}$ 及任意态射对 $g_1 : X \to B,\; g_2 : Y \to B$，存在\textbf{唯一}的态射 $\bar{g} = [g_1, g_2] : Q \to B$ 使得下方余积泛性质图交换（即 $[g_1, g_2] \circ \iota_1 = g_1$ 且 $[g_1, g_2] \circ \iota_2 = g_2$）。常记 $Q$ 为 $X \sqcup Y$ 或 $X + Y$。特别地，\textbf{空族的余积恰好就是始对象 $0$}。
+  \idxtarget{idx:coproduct}设 $X, Y \in \cat{C}$。$X$ 与 $Y$ 的一个\textbf{（二元）余积}（coproduct）（亦称\textbf{和 / sum}）是一个三元组 $(Q, \iota_1, \iota_2)$，其中 $\iota_1 : X \to Q$ 与 $\iota_2 : Y \to Q$ 称为\textbf{余投影 / 注入}（injections / coprojections），满足：对任意对象 $B \in \cat{C}$ 及任意态射对 $g_1 : X \to B,\; g_2 : Y \to B$，存在\textbf{唯一}的态射 $\bar{g} = [g_1, g_2] : Q \to B$ 使得下方余积泛性质图交换（即 $[g_1, g_2] \circ \iota_1 = g_1$ 且 $[g_1, g_2] \circ \iota_2 = g_2$）。常记 $Q$ 为 $X \sqcup Y$ 或 $X + Y$。特别地，\textbf{空族的余积恰好就是始对象 $0$}。
 \end{definition}
 
 \[
@@ -135,21 +135,21 @@
   将 $(P, p_1, p_2)$ 自身代入其泛性质的唯一性部分，立得 $v \circ u = \id_P$。完全对称地可得 $u \circ v = \id_{P'}$。故 $u$ 是满足 $p'_i \circ u = p_i$ 的唯一同构。余积情形由对偶原理直接成立。
 \end{proof}
 
-投影态射 $p_1, p_2$ 是积结构本身不可分割的一部分——如果只说 $P \iso P'$ 而不要求与投影相容，例如当 $X = Y$ 时交换分量 $(x,y) \mapsto (y,x)$ 也是 $X \times X$ 的自同构，从而不再唯一！
+投影态射 $p_1, p_2$ 是积结构本身不可分割的一部分——如果只说 $P \iso P'$ 而不要求与投影相容，例如当 $X = Y$ 时交换分量 $(x,y) \mapsto (y,x)$ 也是 $X \times X$ 的自同构，从而不再唯一。
 
-\begin{example}[积与余积在六大宇宙中的“七十二变”]\label{ex:ch2-prod-coprod-zoo}
+\begin{example}[若干核心范畴中的积与余积]\label{ex:ch2-prod-coprod-zoo}
   \begin{enumerate}[leftmargin=1.8em]
     \item \textbf{在 $\Set$ 中}：积是笛卡尔积 $X \times Y$，$\langle f_1, f_2 \rangle(a) = (f_1(a), f_2(a))$；余积是不交并 $X \sqcup Y = (\{1\}\times X) \cup (\{2\}\times Y)$（即使 $X, Y$ 相交也会贴上来源标签区分），$[g_1, g_2]$ 即按来源分支求值。尽管积与余积互为对偶，但在 $\Set$ 中 $X \times Y$（基数相乘）与 $X \sqcup Y$（基数相加）迥然不同，根源在于函数本身的不对称性（全定义但未必满射，可多对一坍缩但不可一对多分裂）。
     \item \textbf{在 $\Top$ 中}：积是赋予\textbf{积拓扑}的 $X \times Y$——积拓扑正是使 $p_1, p_2$ 连续的\emph{最粗（最小）拓扑}，专门设计为让任何映射 $t \mapsto (x(t), y(t))$ 连续当且仅当每个分量连续；余积是赋予不交并拓扑的 $X \sqcup Y$。
-    \item \textbf{在 $\Vect_k$ 与 $\Ab$ 中（积与余积重合）}：对任意有限个向量空间 $X_1, X_2$，其直和 $X_1 \oplus X_2$ 配备投影 $p_1(x_1,x_2)=x_1,\; p_2(x_1,x_2)=x_2$ 是范畴积；配备嵌入 $\iota_1(x_1)=(x_1,0),\; \iota_2(x_2)=(0,x_2)$ 又是范畴余积（线性映射 $[g_1,g_2](x_1,x_2) = g_1(x_1) + g_2(x_2)$ 由加法唯一确定）！这种有限积与有限余积自然重合的现象称为\textbf{双积（biproduct）}，将在第 10 章阿贝尔范畴中大放异彩。（注意：无穷族时直积 $\prod X_i$ 与直和 $\bigoplus X_i$ 不再相同！）
-    \item \textbf{在 $\Grp$ 中}：积是群的直积 $G \times H$；但群的余积绝不是直积，而是由 $G$ 与 $H$ 的交替简约字构成的\textbf{自由积（free product）} $G * H$！
-    \item \textbf{在偏序集 $(P, \le)$ 中}：因为所有图自动交换，积 $(z \le x,\, z \le y$ 且对一切下界 $a$ 有 $a \le z)$ 恰为\textbf{最大下界 / 交（meet）} $x \wedge y$；余积恰为\textbf{最小上界 / 并（join）} $x \vee y$！具体到三个熟知偏序：
+    \item \textbf{在 $\Vect_k$ 与 $\Ab$ 中（积与余积重合）}：对任意有限个向量空间 $X_1, X_2$，其直和 $X_1 \oplus X_2$ 配备投影 $p_1(x_1,x_2)=x_1,\; p_2(x_1,x_2)=x_2$ 是范畴积；配备嵌入 $\iota_1(x_1)=(x_1,0),\; \iota_2(x_2)=(0,x_2)$ 又是范畴余积（线性映射 $[g_1,g_2](x_1,x_2) = g_1(x_1) + g_2(x_2)$ 由加法唯一确定）。这种有限积与有限余积自然重合的现象称为\textbf{双积}（biproduct），将在第 10 章阿贝尔范畴中发挥核心作用。（注意：无穷族时直积 $\prod X_i$ 与直和 $\bigoplus X_i$ 不再相同。）
+    \item \textbf{在 $\Grp$ 中}：积是群的直积 $G \times H$；但群的余积并非直积，而是由 $G$ 与 $H$ 的交替简约字构成的\textbf{自由积}（free product） $G * H$。
+    \item \textbf{在偏序集 $(P, \le)$ 中}：因为所有图自动交换，积 $(z \le x,\, z \le y$ 且对一切下界 $a$ 有 $a \le z)$ 恰为\textbf{最大下界 / 交}（meet） $x \wedge y$；余积恰为\textbf{最小上界 / 并}（join） $x \vee y$。具体到三个熟知偏序：
     \begin{itemize}[leftmargin=1.6em]
       \item $(\R, \le)$ 中：积是 $\min\{x, y\}$，余积是 $\max\{x, y\}$（无穷族则对应 $\inf$ 与 $\sup$）；
       \item 幂集 $(\mathcal{P}(S), \subseteq)$ 中：积是交集 $X \cap Y$，余积是并集 $X \cup Y$；
-      \item 整除偏序 $(\N, \mid)$ 中：积是最大公约数 $\gcd(x, y)$，余积是最小公倍数 $\mathrm{lcm}(x, y)$！
+      \item 整除偏序 $(\N, \mid)$ 中：积是最大公约数 $\gcd(x, y)$，余积是最小公倍数 $\mathrm{lcm}(x, y)$。
     \end{itemize}
-    至此，本章开篇的谜题迎刃而解：\textbf{最小公倍数 $\mathrm{lcm}(x, y)$ 与向量空间直和 $U \oplus V$，在范畴论的鸟瞰视野下竟然是同一个概念——余积！}
+    由此可见，\textbf{最小公倍数 $\mathrm{lcm}(x, y)$ 与向量空间直和 $U \oplus V$ 在范畴论视角下具有相同的泛性质，同属余积。}
   \end{enumerate}
 \end{example}
 
@@ -164,7 +164,7 @@
     \midrule
     $\Set$ & 笛卡尔积 $X \times Y$ & 不交并 $X \sqcup Y$ \\
     $\Top$ & 积拓扑空间 $X \times Y$ & 不交并拓扑空间 $X \sqcup Y$ \\
-    $\Vect_k$ / $\Ab$ & 直和 $X \oplus Y$ & 直和 $X \oplus Y$（双积重合！） \\
+    $\Vect_k$ / $\Ab$ & 直和 $X \oplus Y$ & 直和 $X \oplus Y$（双积重合） \\
     $\Grp$ & 群直积 $G \times H$ & 群自由积 $G * H$ \\
     $\CRing$ & 环直积 $R \times S$ & 环张量积 $R \otimes_{\Z} S$ \\
     偏序集 $(P, \le)$ & 最大下界 $x \wedge y$（$\min / \cap / \gcd$） & 最小上界 $x \vee y$（$\max / \cup / \mathrm{lcm}$） \\
@@ -178,12 +178,12 @@
 \section{广义泛性质：自由对象、自然数对象与张量积}\label{sec:ch2-general-up}
 % ============================================================================
 
-泛性质远不止始对象、终对象、积与余积。综观现代数学，一类极为重要的泛性质是\textbf{“映出（mapping out）”型泛性质}（对应自由构造与商构造），另一类是\textbf{“映入（mapping in）”型泛性质}（对应子对象与积构造）。
+泛性质远不止始对象、终对象、积与余积。综观现代数学，一类重要的泛性质是\textbf{“映出（mapping out）”型泛性质}（对应自由构造与商构造），另一类是\textbf{“映入（mapping in）”型泛性质}（对应子对象与积构造）。
 
 \begin{example}[自由对象与离散空间：跨范畴的“映出”泛性质]\label{ex:ch2-free}
   \begin{enumerate}[leftmargin=1.8em]
     \item \textbf{以集合 $S$ 为基的自由向量空间 $V$}：设 $i : S \to V$ 将 $s \in S$ 映到基向量 $v_s$。线性代数中“线性映射由它在基上的取值唯一确定”，用交换图表示即下方第一图：对任意向量空间 $W$ 和任意\emph{集合函数} $f : S \to W$，存在\textbf{唯一}的\emph{线性映射} $\bar{f} : V \to W$ 使得 $\bar{f} \circ i = f$。
-    \item \textbf{离散拓扑空间 $D(S)$}：赋予集合 $S$ 离散拓扑（所有子集皆开），配恒等函数 $i : S \to D(S)$。则对任意拓扑空间 $X$ 和任意集合函数 $f : S \to X$，存在唯一的\emph{连续映射} $\bar{f} : D(S) \to X$ 使 $\bar{f} \circ i = f$。尽管看似平淡，但若把离散拓扑换成平庸拓扑 $\{\emptyset, S\}$ 该性质即刻失效，且此泛性质在同胚意义下唯一锁定了离散拓扑！
+    \item \textbf{离散拓扑空间 $D(S)$}：赋予集合 $S$ 离散拓扑（所有子集皆开），配恒等函数 $i : S \to D(S)$。则对任意拓扑空间 $X$ 和任意集合函数 $f : S \to X$，存在唯一的\emph{连续映射} $\bar{f} : D(S) \to X$ 使 $\bar{f} \circ i = f$。尽管看似平淡，但若把离散拓扑换成平庸拓扑 $\{\emptyset, S\}$ 该性质即刻失效，且此泛性质在同胚意义下唯一确定了离散拓扑。
     \item \textbf{自由群与多项式环}：整数加群 $\Z$（配生成元 $1$）满足 $\Grp(\Z, G) \iso U(G)$，是单生成元自由群；更一般地，自由群 $F_n$（配生成元 $x_1,\dots,x_n$）满足群同态 $\phi : F_n \to G$ 与 $G$ 中任意 $n$-元组 $(g_1,\dots,g_n)$ 一一对应。而在 $\Ring$ 中，整系数一元多项式环 $\Z[x]$（配元素 $x \in \Z[x]$）是单生成元自由幺环：对任意幺环 $R$ 与任意元素 $r \in R$，存在唯一环同态 $\phi : \Z[x] \to R$ 满足 $\phi(x) = r$（即“把多项式在 $r$ 处求值”）。
   \end{enumerate}
 \end{example}
@@ -206,11 +206,11 @@
 \]
 
 \begin{example}[自然数对象：递归原理的范畴本质]\label{ex:ch2-nno}
-  \idxtarget{idx:natural_numbers_obj}称三元组 $(X, x_0 : 1 \to X, f : X \to X)$ 为一个\textbf{离散动力系统（discrete dynamical system）}，它描述从初始状态 $x_0$ 出发反复演化 $x_{n+1} = f(x_n)$ 的过程。数学递归原理断言：自然数集 $\N$ 配零元 $0 : 1 \to \N$ 与后继函数 $s : \N \to \N$ 构成\textbf{泛离散动力系统}（即离散动力系统范畴中的\textbf{始对象}）——对任意 $(X, x_0, f)$，存在唯一的映射 $r : \N \to X$ 使上方第二图交换，即 $r(0) = x_0$ 且 $r(n+1) = f(r(n))$！这一刻画可原封不动移植到任意带终对象的范畴，定义出逻辑与类型论中的\textbf{自然数对象（natural numbers object）}。
+  \idxtarget{idx:natural_numbers_obj}称三元组 $(X, x_0 : 1 \to X, f : X \to X)$ 为一个\textbf{离散动力系统}（discrete dynamical system），它描述从初始状态 $x_0$ 出发反复演化 $x_{n+1} = f(x_n)$ 的过程。数学递归原理断言：自然数集 $\N$ 配零元 $0 : 1 \to \N$ 与后继函数 $s : \N \to \N$ 构成\textbf{泛离散动力系统}（即离散动力系统范畴中的\textbf{始对象}）——对任意 $(X, x_0, f)$，存在唯一的映射 $r : \N \to X$ 使上方第二图交换，即 $r(0) = x_0$ 且 $r(n+1) = f(r(n))$。这一刻画可原封不动移植到任意带终对象的范畴，定义出逻辑与类型论中的\textbf{自然数对象}（natural numbers object）。
 \end{example}
 
-\begin{example}[向量空间的张量积：彻底忘掉构造！]\label{ex:ch2-tensor}
-  设 $U, V$ 为域 $k$ 上的向量空间。映射 $f : U \times V \to W$ 称为\textbf{双线性的（bilinear）}，若固定任一变元后它对另一变元都是线性的（例如点积 $\R^n \times \R^n \to \R$ 或叉积 $\R^3 \times \R^3 \to \R^3$）。$U$ 与 $V$ 的\textbf{张量积（tensor product）}是一个向量空间 $T = U \otimes_k V$ 配一条双线性映射 $b : U \times V \to T$（写作 $(u,v) \mapsto u \otimes v$），满足如下泛性质：对任意向量空间 $W$ 和任意双线性映射 $f : U \times V \to W$，存在\textbf{唯一}的\emph{线性映射} $\bar{f} : T \to W$ 使得 $\bar{f} \circ b = f$（即把双线性问题彻底化归为线性问题！）。
+\begin{example}[向量空间的张量积：不依赖构造的刻画]\label{ex:ch2-tensor}
+  设 $U, V$ 为域 $k$ 上的向量空间。映射 $f : U \times V \to W$ 称为\textbf{双线性的}（bilinear），若固定任一变元后它对另一变元都是线性的（例如点积 $\R^n \times \R^n \to \R$ 或叉积 $\R^3 \times \R^3 \to \R^3$）。$U$ 与 $V$ 的\textbf{张量积}（tensor product）是一个向量空间 $T = U \otimes_k V$ 配一条双线性映射 $b : U \times V \to T$（写作 $(u,v) \mapsto u \otimes v$），满足如下泛性质：对任意向量空间 $W$ 和任意双线性映射 $f : U \times V \to W$，存在\textbf{唯一}的\emph{线性映射} $\bar{f} : T \to W$ 使得 $\bar{f} \circ b = f$（即将双线性问题归约为线性问题）。
 \end{example}
 
 \[
@@ -242,36 +242,36 @@
 \begin{proof}
   (1) 在 $(T, b)$ 的泛性质中取 $W = T'$ 与 $f = b'$，得唯一线性映射 $j : T \to T'$ 满足 $j \circ b = b'$；对称地，由 $(T', b')$ 的泛性质得唯一线性映射 $j' : T' \to T$ 满足 $j' \circ b' = b$。于是线性映射 $j' \circ j : T \to T$ 满足 $(j' \circ j) \circ b = j' \circ b' = b = \id_T \circ b$。对 $(T, b)$ 自身应用泛性质的唯一性，即得 $j' \circ j = \id_T$；同理 $j \circ j' = \id_{T'}$，故 $j$ 是唯一同构。
 
-  (2) 设 $b : U \times V \to U \otimes_k V$ 与 $b' : V \times U \to V \otimes_k U$ 为各自的泛双线性映射，令 $\tau : U \times V \to V \times U,\; (u, v) \mapsto (v, u)$ 为交换映射。易见复合 $b' \circ \tau : U \times V \to V \otimes_k U$ 是双线性的！由 $(U \otimes_k V, b)$ 的泛性质，存在唯一线性映射 $\phi : U \otimes_k V \to V \otimes_k U$ 使得 $\phi \circ b = b' \circ \tau$（即 $\phi(u \otimes v) = v \otimes u$）。对称地，对 $b \circ \tau^{-1}$ 应用 $(V \otimes_k U, b')$ 的泛性质，得唯一线性映射 $\psi : V \otimes_k U \to U \otimes_k V$ 使 $\psi \circ b' = b \circ \tau^{-1}$。计算得
+  (2) 设 $b : U \times V \to U \otimes_k V$ 与 $b' : V \times U \to V \otimes_k U$ 为各自的泛双线性映射，令 $\tau : U \times V \to V \times U,\; (u, v) \mapsto (v, u)$ 为交换映射。易见复合 $b' \circ \tau : U \times V \to V \otimes_k U$ 是双线性的。由 $(U \otimes_k V, b)$ 的泛性质，存在唯一线性映射 $\phi : U \otimes_k V \to V \otimes_k U$ 使得 $\phi \circ b = b' \circ \tau$（即 $\phi(u \otimes v) = v \otimes u$）。对称地，对 $b \circ \tau^{-1}$ 应用 $(V \otimes_k U, b')$ 的泛性质，得唯一线性映射 $\psi : V \otimes_k U \to U \otimes_k V$ 使 $\psi \circ b' = b \circ \tau^{-1}$。计算得
   \[
     (\psi \circ \phi) \circ b = \psi \circ b' \circ \tau = b \circ \tau^{-1} \circ \tau = b = \id_{U \otimes_k V} \circ b,
   \]
-  由唯一性即得 $\psi \circ \phi = \id_{U \otimes_k V}$；同理 $\phi \circ \psi = \id_{V \otimes_k U}$。故 $\phi$ 是线性同构！
+  由唯一性即得 $\psi \circ \phi = \id_{U \otimes_k V}$；同理 $\phi \circ \psi = \id_{V \otimes_k U}$。故 $\phi$ 是线性同构。
 \end{proof}
 
 \begin{remark}[所有泛性质的统一归宿]\label{rem:ch2-unification}
-  回看本章全部例子，你会发现一个惊人的共同骨架：积是“锥范畴”中的\emph{终对象}，余积是“余锥范畴”中的\emph{始对象}，张量积是“从 $U \times V$ 出发的双线性映射范畴”中的\emph{始对象}，自然数对象是“离散动力系统范畴”中的\emph{始对象}！在第 4--6 章引入函子、米田引理、极限与伴随之后，所有这些泛性质都将严丝合缝地统一为三大标准形态：\textbf{可表函子（米田）、极限/余极限、以及伴随函子}。
+  回看本章全部例子，可以观察到一个共同结构：积是“锥范畴”中的\emph{终对象}，余积是“余锥范畴”中的\emph{始对象}，张量积是“从 $U \times V$ 出发的双线性映射范畴”中的\emph{始对象}，自然数对象是“离散动力系统范畴”中的\emph{始对象}。在第 4--6 章引入函子、米田引理、极限与伴随之后，所有这些泛性质都将统一归入三大标准形态：\textbf{可表函子（米田）、极限/余极限、以及伴随函子}。
 \end{remark}
 
 % ============================================================================
 \section{代码与类型镜像：代数数据类型（ADT）与类型半环}\label{sec:ch2-adt}
 % ============================================================================
 
-\idxtarget{idx:adt}在现代函数式编程与类型论中，第 \ref{sec:ch2-initial-terminal}--\ref{sec:ch2-prod-coprod} 节的四大基础泛构造——始对象、终对象、积、余积——直接孕育了\textbf{代数数据类型（Algebraic Data Types, ADT）}。
+\idxtarget{idx:adt}在现代函数式编程与类型论中，第~\ref{sec:ch2-initial-terminal}--\ref{sec:ch2-prod-coprod}~节的四大基础泛构造——始对象、终对象、积、余积——直接孕育了\textbf{代数数据类型}（Algebraic Data Types, ADT）。
 
 \begin{codemirror}[Factorizer、记录、标签联合与类型半环（Rig）]
   在 Haskell 中，积的泛性质由高阶函数 \texttt{factorizer} 见证，余积的规范实现是标准库类型 \texttt{Either a b = Left a | Right b}。命名积类型即记录（record / struct，如描述化学元素的记录 \texttt{Element}，与三元组 \texttt{(String, String, Int)} 同构）；而像 \texttt{Bool}、\texttt{Maybe a}（同构于 \texttt{Either () a}）与递归列表 \texttt{List a} 则是典型的和类型或积和组合类型。
 
-  \textbf{类型在同构意义下构成一个交换半环（commutative semiring / rig，戏称“无负号的 ring”）}！其中 \texttt{Void} 扮演加法零元 $0$，\texttt{()} 扮演乘法单位元 $1$，\texttt{Either} 扮演加法 $+$，元组 \texttt{(a, b)} 扮演乘法 $\times$。它们在同构意义下满足熟悉的算术法则：
+  \textbf{类型在同构意义下构成一个交换半环}（commutative semiring，常简称 rig）。其中 \texttt{Void} 扮演加法零元 $0$，\texttt{()} 扮演乘法单位元 $1$，\texttt{Either} 扮演加法 $+$，元组 \texttt{(a, b)} 扮演乘法 $\times$。它们在同构意义下满足熟悉的算术法则：
   \[
     a \times 1 \iso a, \qquad a + 0 \iso a, \qquad a \times 0 \iso 0, \qquad
     a \times (b + c) \iso (a \times b) + (a \times c).
   \]
-  更令人惊叹的是递归列表类型 \texttt{data List a = Nil | Cons a (List a)}。将其翻译为类型代数方程即 $L(a) \iso 1 + a \times L(a)$。尽管类型不能做减法和除法，我们却可以反复代入并运用分配律展开：
+  进一步考察递归列表类型 \texttt{data List a = Nil | Cons a (List a)}。将其翻译为类型代数方程即 $L(a) \iso 1 + a \times L(a)$。尽管类型不能做减法和除法，我们却可以反复代入并运用分配律展开：
   \[
-    L(a) = 1 + a \cdot L(a) = 1 + a(1 + a \cdot L(a)) = 1 + a + a^2 + a^3 + \cdots!
+    L(a) = 1 + a \cdot L(a) = 1 + a(1 + a \cdot L(a)) = 1 + a + a^2 + a^3 + \cdots.
   \]
-  右边恰好是“空表 $1$，或单元素 $a$，或二元组 $a^2$，或三元组 $a^3$，……”的无穷和——\textbf{这精确道出了有限列表的数学本质，也是“代数数据类型”得名之由来！}
+  右边恰好是“空表 $1$，或单元素 $a$，或二元组 $a^2$，或三元组 $a^3$，……”的无穷和——\textbf{这精确刻画了有限列表的组合结构，也是“代数数据类型”得名的由来。}
 
 \begin{haskellcode}
 -- Factorizer、分配律同构与递归 ADT
@@ -336,7 +336,7 @@ export const sumToProd = <A, B, C>(e: Either<readonly [A, B], readonly [A, C]>):
   \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{@{}llll@{}}
     \toprule
-    \textbf{范畴泛构造} & \textbf{算术半环（Rig）} & \textbf{数据类型（Haskell / TS）} & \textbf{命题逻辑} \\
+    \textbf{范畴泛构造} & \textbf{算术半环}（Rig） & \textbf{数据类型}（Haskell / TS） & \textbf{命题逻辑} \\
     \midrule
     始对象 $0$ & $0$ & \texttt{Void} / \texttt{never} & 假命题 $\bot$ \\
     终对象 $1$ & $1$ & \texttt{()} / \texttt{Unit} & 真命题 $\top$ \\
@@ -351,8 +351,8 @@ export const sumToProd = <A, B, C>(e: Either<readonly [A, B], readonly [A, C]>):
 
 \begin{masterbox}[多维视角贯通：诠释“泛性质”的四种维度]
   \begin{itemize}[leftmargin=1.6em]
-    \item \textbf{抽象脱耦视角}：通过单点集 $1$、整数环 $\Z$、自由向量空间、离散拓扑与张量积可以看到，\emph{一旦证出泛性质，便可以彻底忘掉具体构造}，只靠外部箭头的唯一分解进行推演。
-    \item \textbf{无坐标与高阶结构视角}：泛性质赋予我们坐标无关的证明威力（例如无须选基即证 $U \otimes_k V \iso V \otimes_k U$）；“在唯一同构下唯一”意味着满足泛性质的对象张成可缩群胚，而自然数对象更将数学归纳与递归纳入始对象框架。
+    \item \textbf{抽象脱耦视角}：通过单点集 $1$、整数环 $\Z$、自由向量空间、离散拓扑与张量积可以看到，\emph{一旦证出泛性质，便无需再依赖具体构造}，只靠外部箭头的唯一分解即可进行推演。
+    \item \textbf{无坐标与高阶结构视角}：泛性质赋予我们坐标无关的证明优势（例如无须选基即证 $U \otimes_k V \iso V \otimes_k U$）；“在唯一同构下唯一”意味着满足泛性质的对象张成可缩群胚，而自然数对象更将数学归纳与递归纳入始对象框架。
     \item \textbf{结构态射与观测视角}：泛性质必须连同结构态射（如投影 $p_1, p_2$ 或双线性映射 $\otimes$）一并给出；积正如同“用两只眼睛同时观测 $X$ 与 $Y$ 的合并观测仪”，缺了投影便无从谈起唯一同构。
     \item \textbf{优化排名与类型代数视角}：将泛性质理解为“候选者排名 + 分解子（factorizer）”，便直接通向代数数据类型、类型半环与 Curry--Howard 逻辑对应，把抽象箭头化作日常可写的类型算术。
   \end{itemize}
@@ -361,7 +361,7 @@ export const sumToProd = <A, B, C>(e: Either<readonly [A, B], readonly [A, C]>):
 % ============================================================================
 \begin{exercises}
   \item \easy
-    设 $S$ 为集合，赋予 $S$ 平庸拓扑（仅 $\emptyset$ 与 $S$ 为开集），记所得拓扑空间为 $I(S)$。模仿例 \ref{ex:ch2-free}(2) 中离散空间 $D(S)$ 的泛性质，写出并证明 $I(S)$ 所满足的对偶（“映入”型）泛性质。
+    设 $S$ 为集合，赋予 $S$ 平庸拓扑（仅 $\emptyset$ 与 $S$ 为开集），记所得拓扑空间为 $I(S)$。模仿例~\ref{ex:ch2-free}(2) 中离散空间 $D(S)$ 的泛性质，写出并证明 $I(S)$ 所满足的对偶（“映入”型）泛性质。
 
   \item \easy
     记 $\Z[x]$ 为整系数一元多项式环。
@@ -372,12 +372,12 @@ export const sumToProd = <A, B, C>(e: Either<readonly [A, B], readonly [A, C]>):
     固定群同态 $\theta : G \to H$，记 $\varepsilon : G \to H$ 为平凡同态（将一切元素映至 $1_H$），$\iota : \ker(\theta) \hookrightarrow G$ 为核的包含映射。显然 $\theta \circ \iota = \varepsilon \circ \iota$。请用纯态射语言写出并证明 $(\ker(\theta), \iota)$ 在 $\Grp$ 中所满足的泛性质（即作为 $\theta$ 与 $\varepsilon$ 的\emph{等化子}）。
 
   \item \med
-    仅使用例 \ref{ex:ch2-tensor} 中张量积的泛性质（不得选取向量空间的基），构造并证明如下典范线性同构：
+    仅使用例~\ref{ex:ch2-tensor} 中张量积的泛性质（不得选取向量空间的基），构造并证明如下典范线性同构：
     (a) 对任意 $k$-向量空间 $V$，$k \otimes_k V \iso V$；
     (b) 对任意 $k$-向量空间 $U, V, W$，$U \otimes_k (V \otimes_k W) \iso (U \otimes_k V) \otimes_k W$。
 
   \item \hard
-    (a) 设拓扑空间 $X = U \cup V$ 由两个开子集覆盖，设包含映射构成交换方块 $U \cap V \hookrightarrow U \hookrightarrow X$ 与 $U \cap V \hookrightarrow V \hookrightarrow X$。验证其黏合泛性质：对任意拓扑空间 $Y$ 及连续映射 $f : U \to Y,\; g : V \to Y$，只要 $f|_{U\cap V} = g|_{U\cap V}$，便存在唯一连续映射 $h : X \to Y$ 使 $h|_U = f$ 且 $h|_V = g$（提示：利用开覆盖的局部性检验连续性）。
+    (a) 设拓扑空间 $X = U \cup V$ 由两个开子集覆盖，设包含映射构成交换方块 $U \cap V \hookrightarrow U \hookrightarrow X$ 与 $U \cap V \hookrightarrow V \hookrightarrow X$。验证其粘合泛性质：对任意拓扑空间 $Y$ 及连续映射 $f : U \to Y,\; g : V \to Y$，只要 $f|_{U\cap V} = g|_{U\cap V}$，便存在唯一连续映射 $h : X \to Y$ 使 $h|_U = f$ 且 $h|_V = g$（提示：利用开覆盖的局部性检验连续性）。
     (b) 设范畴 $\cat{C}$ 具有二元积与终对象 $1$。仅利用积与终对象的泛性质，证明对任意 $A, B, C \in \cat{C}$ 均有典范同构 $(A \times B) \times C \iso A \times (B \times C)$ 与 $A \times 1 \iso A$。
 
   \item \codeex

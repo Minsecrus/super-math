@@ -77,7 +77,7 @@ $$
 结论 (4) 的两半难度不同。非 ED 的部分是初等的：不是域的 ED 必有“万有旁因子”，而 ${\mathbb{Z}}[\theta]$ 中没有（习题 4.5）。PID 的部分证明从略，它依赖 Dedekind 整环的类群理论（第 11 章）：关键在于用 Minkowski 界把需要检验的素理想限制到范数不超过 $2$ 者，再验证 $2$ 在 ${\mathbb{Z}}[\theta]$ 中惰性，从而类数为 $1$。
 
 > [!WARNING] 不可约不等于素；好的性质不一定传递
-> (1) 在一般整环中，“不可约”严格弱于“素”。${\mathbb{Z}}[\sqrt{-5}]$ 中 $2 \mid (1 + \sqrt{-5})(1 - \sqrt{-5})$，而 $2$ 不整除任一因子；理想 ${\mathfrak{p}} = (2, 1 + \sqrt{-5})$ 不是主理想且 ${\mathfrak{p}}^2 = (2)$。对 Dedekind 整环，唯一分解失效的程度由理想类群 $\operatorname{Cl}(R)$ 度量：$R$ 是 UFD 当且仅当 $\operatorname{Cl}(R) = 0$，此处 $\operatorname{Cl} \cong {\mathbb{Z}}/2$（第 11 章）。 (2) PID 性质不传给多项式环（$k[x]$ 是 PID，$k[x, y]$ 不是），UFD 性质则传递（定理 4.8）。 (3) UFD 的子环不必是 UFD。几何宇宙中尖点曲线的坐标环 $k[x^2, x^3] \subset k[x]$ 里有 $x^6 = (x^2)^3 = (x^3)^2$，而 $x^2, x^3$ 在子环中都不可约（子环没有一次元素）。障碍在于 $k[x^2, x^3]$ 不是整闭的：$x = x^3/x^2$ 属于其分式域、满足 $T^2 - x^2 = 0$，却不在该环中。
+> (1) 在一般整环中，“不可约”严格弱于“素”。${\mathbb{Z}}[\sqrt{-5}]$ 中 $2 \mid (1 + \sqrt{-5})(1 - \sqrt{-5})$，而 $2$ 不整除任一因子；理想 ${\mathfrak{p}} = (2, 1 + \sqrt{-5})$ 不是主理想且 ${\mathfrak{p}}^2 = (2) $。对 Dedekind 整环，唯一分解失效的程度由理想类群 $\operatorname{Cl}(R)$ 度量：$R$ 是 UFD 当且仅当 $\operatorname{Cl}(R) = 0$，此处 $\operatorname{Cl} \cong {\mathbb{Z}}/2$（第 11 章）。 (2) PID 性质不传给多项式环（$k[x]$ 是 PID，$k[x, y]$ 不是），UFD 性质则传递（定理 4.8）。 (3) UFD 的子环不必是 UFD。几何宇宙中尖点曲线的坐标环 $k[x^2, x^3] \subset k[x]$ 里有 $x^6 = (x^2)^3 = (x^3)^2$，而 $x^2, x^3$ 在子环中都不可约（子环没有一次元素）。障碍在于 $k[x^2, x^3]$ 不是整闭的：$x = x^3/x^2$ 属于其分式域、满足 $T^2 - x^2 = 0$，却不在该环中。
 
 ### 4.1.3 Jacobson 根与非交换 Nakayama 引理
 
@@ -94,13 +94,13 @@ $$
 >
 >   因此 $J(R) = \bigcap_M \operatorname{Ann}_R(M)$（$M$ 取遍单左模）是双边理想；由于 (3) 关于左右对称，$J(R)$ 也等于全体极大右理想之交。
 
-**证明.** (1)$\Rightarrow$(2)：若 $1 - ra$ 无左逆，则 $R(1 - ra)$ 是真左理想，由定理 4.2(1) 含于某极大左理想 ${\mathfrak{m}}$；又 $ra \in {\mathfrak{m}}$，于是 $1 = (1 - ra) + ra \in {\mathfrak{m}}$，矛盾。
+**证明.** (1) $\Rightarrow$(2)：若 $1 - ra$ 无左逆，则 $R(1 - ra)$ 是真左理想，由定理 4.2(1) 含于某极大左理想 ${\mathfrak{m}}$；又 $ra \in {\mathfrak{m}}$，于是 $1 = (1 - ra) + ra \in {\mathfrak{m}}$，矛盾。
 
-  (2)$\Rightarrow$(4)：设 $M$ 为单模，$m \in M$ 而 $am \ne 0$，则 $R(am) = M$，有 $r$ 使 $m = ram$，即 $(1 - ra)m = 0$；左乘 $1 - ra$ 的左逆得 $m = 0$，与 $am \ne 0$ 矛盾。
+  (2) $\Rightarrow$(4)：设 $M$ 为单模，$m \in M$ 而 $am \ne 0$，则 $R(am) = M$，有 $r$ 使 $m = ram$，即 $(1 - ra)m = 0$；左乘 $1 - ra$ 的左逆得 $m = 0$，与 $am \ne 0$ 矛盾。
 
-  (4)$\Rightarrow$(1)：对极大左理想 ${\mathfrak{m}}$，$R/{\mathfrak{m}}$ 是单模，$a \cdot (1 + {\mathfrak{m}}) = 0$ 即 $a \in {\mathfrak{m}}$。
+  (4) $\Rightarrow$(1)：对极大左理想 ${\mathfrak{m}}$，$R/{\mathfrak{m}}$ 是单模，$a \cdot (1 + {\mathfrak{m}}) = 0$ 即 $a \in {\mathfrak{m}}$。
 
-  至此 $J(R) = \bigcap_M \operatorname{Ann}_R(M)$ 是双边理想。(2)$\Rightarrow$(3)：先设 $b \in J(R)$，取 $u$ 使 $u(1 - b) = 1$。则 $u = 1 + ub$，而 $-ub \in J(R)$，对它用 (2)（取 $r = 1$）知 $u$ 有左逆 $v$。于是 $v = vu(1 - b) = 1 - b$，从而 $(1 - b)u = vu = 1$，$1 - b$ 是单位。对 $b = ras \in J(R)$ 应用即得 (3)。(3)$\Rightarrow$(2)：取 $s = 1$。 $\blacksquare$
+  至此 $J(R) = \bigcap_M \operatorname{Ann}_R(M)$ 是双边理想。(2) $\Rightarrow$(3)：先设 $b \in J(R)$，取 $u$ 使 $u(1 - b) = 1$。则 $u = 1 + ub$，而 $-ub \in J(R)$，对它用 (2)（取 $r = 1$）知 $u$ 有左逆 $v$。于是 $v = vu(1 - b) = 1 - b$，从而 $(1 - b)u = vu = 1$，$1 - b$ 是单位。对 $b = ras \in J(R)$ 应用即得 (3)。(3) $\Rightarrow$(2)：取 $s = 1$。 $\blacksquare$
 
 > [!IMPORTANT] 定理 4.12（Nakayama 引理）
 > 设 $M$ 为有限生成左 $R$-模，$I \subseteq J(R)$ 为左理想（例如 $I = J(R)$）。
@@ -671,7 +671,7 @@ print("isoclasses with dim (1,2,1):", parts((1, 2, 1), roots))
 ## 本章习题
 
 1. **4.1** **[基础]**
-    在 $R = {\mathbb{Z}}[\sqrt{-5}]$ 中利用范数 $\operatorname{N}(a + b\sqrt{-5}) = a^2 + 5b^2$：(a) 证明 $R^\times = \{\pm 1\}$，且 $2, 3, 1 \pm \sqrt{-5}$ 都是不可约元、两两不相伴；(b) 证明 $2$ 不是素元；(c) 证明 ${\mathfrak{p}} = (2, 1 + \sqrt{-5})$ 不是主理想，并验证 ${\mathfrak{p}}^2 = (2)$。
+    在 $R = {\mathbb{Z}}[\sqrt{-5}]$ 中利用范数 $\operatorname{N}(a + b\sqrt{-5}) = a^2 + 5b^2$：(a) 证明 $R^\times = \{\pm 1\}$，且 $2, 3, 1 \pm \sqrt{-5}$ 都是不可约元、两两不相伴；(b) 证明 $2$ 不是素元；(c) 证明 ${\mathfrak{p}} = (2, 1 + \sqrt{-5})$ 不是主理想，并验证 ${\mathfrak{p}}^2 = (2) $。
 2. **4.2** **[基础]**
     设 $B$ 为布尔环。(a) 证明 $B$ 的每个有限生成理想都是主理想（提示：$(a, b) = (a + b + ab)$）；(b) 证明 $J(B) = \operatorname{nil}(B) = 0$；(c) 利用命题 4.54 与中国剩余定理证明有限布尔环同构于某个 ${\mathbb{F}}_2^n$。
 3. **4.3** **[进阶]**

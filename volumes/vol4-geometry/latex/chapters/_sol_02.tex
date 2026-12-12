@@ -68,7 +68,7 @@
 \]
 由于 $\{\omega\wedge\eta^a\wedge\eta^b : 1\le a<b\le n-1\}$ 在 $\bigwedge^3 T^*U$ 中线性无关，必有全部系数 $h_{ab}\equiv 0$，即 $\dd\omega=\theta\wedge\omega$，从而 $\mathcal{D}$ 完全可积。
 
-(b) 对 $\eta = yz\,\dd x + xz\,\dd y + xy\,\dd z$，注意 $\eta = \dd(xyz)$ 是恰当 1-形式，故 $\dd\eta = 0$，从而 $\eta\wedge\dd\eta=0$，所定义分布在 $\eta$ 的非零点集（$\R^3$ 去掉三条坐标轴，坐标轴上 $\eta=0$ 故 $\ker\eta$ 不是 2 维分布）上完全可积！其积分子流形族即水平曲面族 $xyz = c$（$c\in\R$）在该开集中的连通分支。
+(b) 对 $\eta = yz\,\dd x + xz\,\dd y + xy\,\dd z$，注意 $\eta = \dd(xyz)$ 是恰当 1-形式，故 $\dd\eta = 0$，从而 $\eta\wedge\dd\eta=0$，所定义分布在 $\eta$ 的非零点集（$\R^3$ 去掉三条坐标轴，坐标轴上 $\eta=0$ 故 $\ker\eta$ 不是 2 维分布）上完全可积。其积分子流形族即水平曲面族 $xyz = c$（$c\in\R$）在该开集中的连通分支。
 
 对 $\alpha=\dd z - y\,\dd x$，有 $\dd\alpha = -\dd y\wedge\dd x = \dd x\wedge\dd y$，计算得
 \[
@@ -85,24 +85,24 @@
 \]
 故 $[X,Y]\in\fg$，$\fg$ 构成 $\XX(G)$ 的李子代数。
 
-考察线性映射 $\ev_e:\fg\to T_eG,\ X\mapsto X_e$。若 $X_e=0$，则对所有 $g\in G$，有 $X_g = (\dd L_g)_e(X_e)=0$，故 $\ev_e$ 单射。反之，对任意 $v\in T_eG$，定义向量场 $X^v_g := (\dd L_g)_e(v)$。它显然左不变：对任意 $h,g\in G$，由 $L_h\circ L_g=L_{hg}$ 及链式法则得
+考察线性映射 $\ev_e:\fg\to T_eG,\ X\mapsto X_e$。若 $X_e=0$，则对所有 $g\in G$，有 $X_g = (\dd L_g)_e(X_e)=0$，故 $\ev_e$ 单射。反之，对任意 $v\in T_eG$，定义向量场 $X^v_g \coloneqq (\dd L_g)_e(v)$。它显然左不变：对任意 $h,g\in G$，由 $L_h\circ L_g=L_{hg}$ 及链式法则得
 \[
   (\dd L_h)_g(X^v_g) = (\dd L_h)_g(\dd L_g)_e(v) = (\dd L_{hg})_e(v) = X^v_{hg}.
 \]
 又因群乘法 $m:G\times G\to G$ 光滑，$g\mapsto (\dd L_g)_e(v)=\dd m_{(g,e)}(0_g, v)$ 为光滑截面，即 $X^v\in\fg$ 且 $\ev_e(X^v)=v$。故 $\ev_e:\fg\xrightarrow{\sim} T_eG$ 是线性同构。
 
-(b) 设 $X\in\fg$，记过单位元 $e$ 的极大积分曲线为 $\gamma:(a,b)\to G$（含 $0\in(a,b)$）。对任意 $g\in G$，因 $X$ 左不变，曲线 $\sigma_g(t):=L_g(\gamma(t))=g\cdot\gamma(t)$ 满足 $\sigma_g(0)=g$ 且
+(b) 设 $X\in\fg$，记过单位元 $e$ 的极大积分曲线为 $\gamma:(a,b)\to G$（含 $0\in(a,b)$）。对任意 $g\in G$，因 $X$ 左不变，曲线 $\sigma_g(t)\coloneqq L_g(\gamma(t))=g\cdot\gamma(t)$ 满足 $\sigma_g(0)=g$ 且
 \[
   \dot{\sigma}_g(t) = (\dd L_g)_{\gamma(t)}(\dot{\gamma}(t))
   = (\dd L_g)_{\gamma(t)}(X_{\gamma(t)}) = X_{g\cdot\gamma(t)} = X_{\sigma_g(t)}.
 \]
-因此 $\sigma_g(t)$ 是 $X$ 过 $g$ 的积分曲线，其存在区间至少包含统一的 $(a,b)$！特别取 $\varepsilon>0$ 使 $(-\varepsilon,\varepsilon)\subseteq(a,b)$，则局部流 $\Phi_t^X(g)=g\cdot\gamma(t)$ 对\textbf{一切} $g\in G$ 与 $|t|<\varepsilon$ 均有定义。与定理~\ref{thm:ch2-flow-completeness}(2) 证明完全相同，利用一致时间步长 $\varepsilon$ 通过有限次复合将 $\Phi_t^X$ 延拓至全部 $\R\times G$，并保持 $\Phi_t^X(g)=g\cdot\Phi_t^X(e)$ 恒成立。故 $X$ 完备。
+因此 $\sigma_g(t)$ 是 $X$ 过 $g$ 的积分曲线，其存在区间至少包含统一的 $(a,b)$。特别取 $\varepsilon>0$ 使 $(-\varepsilon,\varepsilon)\subseteq(a,b)$，则局部流 $\Phi_t^X(g)=g\cdot\gamma(t)$ 对\textbf{一切} $g\in G$ 与 $|t|<\varepsilon$ 均有定义。与定理~\ref{thm:ch2-flow-completeness}(2) 证明完全相同，利用一致时间步长 $\varepsilon$ 通过有限次复合将 $\Phi_t^X$ 延拓至全部 $\R\times G$，并保持 $\Phi_t^X(g)=g\cdot\Phi_t^X(e)$ 恒成立。故 $X$ 完备。
 \end{solution}
 
 \begin{solution}[2.5]
 引入四元光滑函数
 \[
-  F(s_1,s_2,s_3,s_4) := f\bigl(\Phi_{-s_4}^Y\circ\Phi_{-s_3}^X\circ\Phi_{s_2}^Y\circ\Phi_{s_1}^X(p)\bigr),
+  F(s_1,s_2,s_3,s_4) \coloneqq f\bigl(\Phi_{-s_4}^Y\circ\Phi_{-s_3}^X\circ\Phi_{s_2}^Y\circ\Phi_{s_1}^X(p)\bigr),
 \]
 则 $(f\circ c)(t) = F(t,t,t,t)$。记 $g(t)=(f\circ c)(t)$，由多元链式法则有
 \[

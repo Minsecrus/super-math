@@ -6,14 +6,14 @@
 \begin{intuition}[分析学为何始于实数完备性与无穷集合]
   如果只做有限次四则运算，有理数域 $\Q$ 似乎已经足够。然而早在发现 $\sqrt{2} \notin \Q$ 时，人们便意识到几何直线在稠密的有理点之间仍有不可数多个空隙。19 世纪，数学家在研究 Fourier 级数的收敛点集与函数间断点集的复杂性时，又促使 Georg Cantor 建立了集合论、基数理论与超限序数。
 
-  由此形成了现代分析学的两种互补风格：\textbf{软分析（soft analysis）}借助选择公理、Zorn 引理与拓扑结构，在不显式构造公式的情况下确立存在性；\textbf{硬分析（hard analysis）}则依托实数完备性、区间套与定量不等式，给出精确的误差估计。本章从 ZFC 公理与超限归纳出发，证明实数完备性的七个等价命题，并以 Cantor 集与“魔鬼楼梯”展示实函数的典型反例。
+  由此形成了现代分析学的两种互补风格：\textbf{软分析}（soft analysis）借助选择公理、Zorn 引理与拓扑结构，在不显式构造公式的情况下确立存在性；\textbf{硬分析}（hard analysis）则依托实数完备性、区间套与定量不等式，给出精确的误差估计。本章从 ZFC 公理与超限归纳出发，证明实数完备性的七个等价命题，并以 Cantor 集与“魔鬼楼梯”展示实函数的典型反例。
 \end{intuition}
 
 % ============================================================================
 \section{ZFC 公理系统、选择公理、Zorn 引理与超限归纳}\label{sec:ch1-zfc}
 % ============================================================================
 
-在朴素集合论中，“所有不属于自身的集合构成的集合” $R = \{x \mid x \notin x\}$ 触发了 Russell 悖论。为给分析学（以及卷一第~1 章所述的局部小范畴与 Grothendieck 宇宙）提供无矛盾的地基，现代数学普遍采用 \textbf{Zermelo--Fraenkel 带选择公理的公理系统（ZFC）}。
+在朴素集合论中，“所有不属于自身的集合构成的集合” $R = \{x \mid x \notin x\}$ 触发了 Russell 悖论。为给分析学（以及卷一·第~1 章所述的局部小范畴与 Grothendieck 宇宙）提供无矛盾的地基，现代数学普遍采用 \textbf{Zermelo--Fraenkel 带选择公理的公理系统}（ZFC）。
 
 \begin{table}[htbp]
   \centering
@@ -31,7 +31,7 @@
     无穷公理 & 存在归纳集（从而存在 $\N$） & 序列、级数与自然数归纳法的源头 \\
     替换模式 & 集合在类函数下的像仍为集合 & 构造超限序数与递归序列 \\
     基础（正则） & 非空集必有 $\in$-极小元 & 排除 $x \in x$ 与无穷递降 $\in$-链 \\
-    \textbf{选择公理（AC）} & 非空集族的笛卡尔积非空 & Zorn 引理、Hahn--Banach、Tychonoff \\
+    \textbf{选择公理}（AC） & 非空集族的笛卡尔积非空 & Zorn 引理、Hahn--Banach、Tychonoff \\
     \bottomrule
   \end{tabular}
   \end{adjustbox}
@@ -44,13 +44,13 @@
 \begin{definition}[偏序集、全序集与良序集]\label{def:ch1-well-order}
   \idxtarget{idx:well_order}设 $(P, \le)$ 为偏序集（自反、反对称、传递；见卷一·例~1.8）。
   \begin{enumerate}[leftmargin=1.8em]
-    \item 若对任意 $x, y \in P$ 均有 $x \le y$ 或 $y \le x$，称 $(P, \le)$ 为\textbf{全序集（或链，chain）}。
-    \item 若 $P$ 的每个非空子集 $S \subseteq P$ 均含\textbf{最小元}（即存在 $m \in S$ 使 $\forall s \in S,\, m \le s$），称 $(P, \le)$ 为\textbf{良序集（well-ordered set）}（良序必为全序，因为双元素集 $\{x,y\}$ 有最小元）。
-    \item 对良序集 $(W, \le)$ 中的元素 $\alpha \in W$，称 $W_{<\alpha} \coloneqq \{\beta \in W \mid \beta < \alpha\}$ 为 $\alpha$ 决定的\textbf{真初段（proper initial segment）}。
+    \item 若对任意 $x, y \in P$ 均有 $x \le y$ 或 $y \le x$，称 $(P, \le)$ 为\textbf{全序集}（或\textbf{链}，chain）。
+    \item 若 $P$ 的每个非空子集 $S \subseteq P$ 均含\textbf{最小元}（即存在 $m \in S$ 使 $\forall s \in S,\, m \le s$），称 $(P, \le)$ 为\textbf{良序集}（well-ordered set）（良序必为全序，因为双元素集 $\{x,y\}$ 有最小元）。
+    \item 对良序集 $(W, \le)$ 中的元素 $\alpha \in W$，称 $W_{<\alpha} \coloneqq \{\beta \in W \mid \beta < \alpha\}$ 为 $\alpha$ 决定的\textbf{真初段}（proper initial segment）。
   \end{enumerate}
 \end{definition}
 
-在 von Neumann 构造中，每个\textbf{序数（ordinal）} $\alpha$ 恰等于所有小于它的序数构成的集合 $\alpha = \{\beta \mid \beta < \alpha\}$：从 $0 = \emptyset$、后继序数 $\alpha + 1 = \alpha \cup \{\alpha\}$ 到第一个无穷极限序数 $\omega = \N$，再延续至 $\omega + 1, \dots, \omega \cdot 2, \dots, \omega_1$（首个不可数序数）。任意良序集均序同构于唯一一个序数。
+在 von Neumann 构造中，每个\textbf{序数}（ordinal） $\alpha$ 恰等于所有小于它的序数构成的集合 $\alpha = \{\beta \mid \beta < \alpha\}$：从 $0 = \emptyset$、后继序数 $\alpha + 1 = \alpha \cup \{\alpha\}$ 到第一个无穷极限序数 $\omega = \N$，再延续至 $\omega + 1, \dots, \omega \cdot 2, \dots, \omega_1$（首个不可数序数）。任意良序集均序同构于唯一一个序数。
 
 \begin{theorem}[超限归纳与超限递归原理]\label{thm:ch1-transfinite}
   \idxtarget{idx:transfinite_induction}设 $(W, \le)$ 为良序集。
@@ -76,13 +76,13 @@
 在分析学中，很少有人直接使用良序定理，但几乎每个核心非构造性定理（Hahn--Banach 延拓、Tychonoff 乘积紧性、极大理想存在性、Hamel 基）都依赖 \textbf{Zorn 引理}。回想卷一·例~1.18：在范畴 $\Set$ 中，选择公理精确等价于“每个满态射都是分裂满态射”。
 
 \begin{definition}[上界与极大元]\label{def:ch1-maximal}
-  设 $(P, \le)$ 为偏序集，$C \subseteq P$。若 $u \in P$ 满足 $\forall c \in C,\, c \le u$，称 $u$ 为 $C$ 的\textbf{上界}。若 $m \in P$ 满足“不存在 $x \in P$ 使 $m < x$”（即 $m \le x \Rightarrow x = m$），称 $m$ 为 $P$ 的\textbf{极大元（maximal element）}。
+  设 $(P, \le)$ 为偏序集，$C \subseteq P$。若 $u \in P$ 满足 $\forall c \in C,\, c \le u$，称 $u$ 为 $C$ 的\textbf{上界}。若 $m \in P$ 满足“不存在 $x \in P$ 使 $m < x$”（即 $m \le x \Rightarrow x = m$），称 $m$ 为 $P$ 的\textbf{极大元}（maximal element）。
 \end{definition}
 
 \begin{theorem}[选择公理、Zorn 引理与良序定理等价]\label{thm:ch1-ac-zorn-wo}
   \idxtarget{idx:zorn_lemma}\idxtarget{idx:axiom_of_choice}在 ZF 公理系统下，以下三个命题两两等价：
   \begin{enumerate}[leftmargin=2.0em, label=(\roman*)]
-    \item \textbf{选择公理（AC）}：对任意非空集合族 $\{A_i\}_{i \in I}$（每个 $A_i \neq \emptyset$），存在选择函数 $c : I \to \bigcup_{i\in I} A_i$ 使 $\forall i \in I,\, c(i) \in A_i$；
+    \item \textbf{选择公理}（AC）：对任意非空集合族 $\{A_i\}_{i \in I}$（每个 $A_i \neq \emptyset$），存在选择函数 $c : I \to \bigcup_{i\in I} A_i$ 使 $\forall i \in I,\, c(i) \in A_i$；
     \item \textbf{Zorn 引理}：设 $(P, \le)$ 为非空偏序集，若 $P$ 中每条链（全序子集）$C \subseteq P$ 在 $P$ 中均有上界，则 $P$ 至少存在一个极大元；
     \item \textbf{Zermelo 良序定理}：任意集合 $X$ 上皆存在一个良序关系 $\preceq$。
   \end{enumerate}
@@ -138,7 +138,7 @@
 有理数域 $(\Q, +, \cdot, \le)$ 是一个有序域，却不完备：集合 $A = \{q \in \Q \mid q^2 < 2\}$ 非空且有上界 $2$，但在 $\Q$ 中没有最小上界。
 
 \begin{definition}[有序域与 Archimedean 性质]\label{def:ch1-archimedean}
-  \idxtarget{idx:archimedean}称一个配备全序 $\le$ 的域 $(F, +, \cdot, \le)$ 为\textbf{有序域（ordered field）}，若序与运算相容：$x \le y \Rightarrow x + z \le y + z$，且 $x \ge 0,\, y \ge 0 \Rightarrow xy \ge 0$。若对任意 $x \in F$ 均存在 $n \in \N$ 使 $n > x$（等价于对任意 $\varepsilon > 0$ 存在 $n \in \N_{>0}$ 使 $1/n < \varepsilon$），称 $F$ 满足 \textbf{Archimedean 性质}。
+  \idxtarget{idx:archimedean}称一个配备全序 $\le$ 的域 $(F, +, \cdot, \le)$ 为\textbf{有序域}（ordered field），若序与运算相容：$x \le y \Rightarrow x + z \le y + z$，且 $x \ge 0,\, y \ge 0 \Rightarrow xy \ge 0$。若对任意 $x \in F$ 均存在 $n \in \N$ 使 $n > x$（等价于对任意 $\varepsilon > 0$ 存在 $n \in \N_{>0}$ 使 $1/n < \varepsilon$），称 $F$ 满足 \textbf{Archimedean 性质}。
 \end{definition}
 
 在有序域 $F$ 中可定义绝对值 $|x| \coloneqq \max(x, -x)$、开区间 $(a,b) \coloneqq \{x \in F \mid a < x < b\}$ 以及序列极限与 Cauchy 序列（以 $F$ 中正元 $\varepsilon > 0$ 度量）。从 $\Q$ 构造完备有序域 $\R$ 有两条经典路径：
@@ -222,7 +222,7 @@
 \section{序拓扑、Cantor 集与病态实函数初遇}\label{sec:ch1-cantor}
 % ============================================================================
 
-在任意全序集 $(X, \le)$ 上，以所有开射线 $(-\infty, b), (a, +\infty)$ 及开区间 $(a, b)$ 生成的拓扑称为\textbf{序拓扑（order topology）}。实直线的标准度量拓扑恰为序拓扑，其中的闭子集已能呈现复杂的分形结构。
+在任意全序集 $(X, \le)$ 上，以所有开射线 $(-\infty, b), (a, +\infty)$ 及开区间 $(a, b)$ 生成的拓扑称为\textbf{序拓扑}（order topology）。实直线的标准度量拓扑恰为序拓扑，其中的闭子集已能呈现复杂的分形结构。
 
 \subsection{Cantor 三分集：零长度的不可数完备集}
 
@@ -356,7 +356,7 @@ if __name__ == "__main__":
     利用超限归纳法或 Zorn 引理证明：任何交换幺环 $R \neq \{0\}$ 至少包含一个极大理想（提示：考察由全部真理想构成的偏序集 $(\mathcal{I}, \subseteq)$，注意验证非空性与链的并集不含单位元 $1$）。
 
   \item \easy
-    在 Archimedean 有序域 $F$ 中，不绕道其他等价命题，直接由\textbf{确界原理 (LUB)} 推出 \textbf{Heine--Borel 有限覆盖定理 (HB)}（提示：令 $E = \{x \in [a, b] \mid [a, x] \text{ 可被 } \mathcal{U} \text{ 的有限子族覆盖}\}$，考察 $c = \sup E$）。
+    在 Archimedean 有序域 $F$ 中，不绕道其他等价命题，直接由\textbf{确界原理}（LUB）推出 \textbf{Heine--Borel 有限覆盖定理}（HB）（提示：令 $E = \{x \in [a, b] \mid [a, x] \text{ 可被 } \mathcal{U} \text{ 的有限子族覆盖}\}$，考察 $c = \sup E$）。
 
   \item \med
     设 $f : \R \to \R$ 满足 Cauchy 函数方程 $f(x + y) = f(x) + f(y)$。证明：只要 $f$ 在某一点连续，或在某一非空开区间 $(a, b)$ 上有上界，则必存在常数 $c \in \R$ 使 $f(x) = cx$ 对一切 $x \in \R$ 成立（对比 Hamel 基构造的非连续解，可见微弱的正则性条件即可排除病态解）。

@@ -15,9 +15,9 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch18-2}]
-(1) 对任意两个不同码字 $c,c'\in C$，因 $C$ 是 $\F_q^n$ 的线性子空间，差向量 $w := c - c'$ 仍属于 $C\setminus\{0\}$，且 $\Delta(c, c') = \Delta(c-c', 0) = \mathrm{wt}(w)$。反之，对任意 $w\in C\setminus\{0\}$，因 $0\in C$ 有 $\mathrm{wt}(w)=\Delta(w,0)$。两边取最小即得 $d(C)=\min_{w\in C\setminus\{0\}}\mathrm{wt}(w)$。
+(1) 对任意两个不同码字 $c,c'\in C$，因 $C$ 是 $\F_q^n$ 的线性子空间，差向量 $w \coloneqq c - c'$ 仍属于 $C\setminus\{0\}$，且 $\Delta(c, c') = \Delta(c-c', 0) = \mathrm{wt}(w)$。反之，对任意 $w\in C\setminus\{0\}$，因 $0\in C$ 有 $\mathrm{wt}(w)=\Delta(w,0)$。两边取最小即得 $d(C)=\min_{w\in C\setminus\{0\}}\mathrm{wt}(w)$。
 
-(2) 记 $H$ 的 $n$ 个列向量为 $h_1,\dots,h_n\in\F_q^{n-k}$。一个非零向量 $w=(w_1,\dots,w_n)\in\F_q^n$ 属于 $C=\Ker(H)$，当且仅当 $\sum_{j=1}^n w_j h_j = 0$，这等价于以 $w$ 的支撑集 $\operatorname{supp}(w):=\{j : w_j\neq 0\}$ 为下标的列向量组 $\{h_j : j\in\operatorname{supp}(w)\}$ 线性相关。因此 $C$ 存在重量为 $r$ 的非零码字当且仅当 $H$ 中存在 $r$ 个线性相关的列，取最小正整数 $r$ 即证 $d(C)$ 等于 $H$ 中线性相关列的最小个数。
+(2) 记 $H$ 的 $n$ 个列向量为 $h_1,\dots,h_n\in\F_q^{n-k}$。一个非零向量 $w=(w_1,\dots,w_n)\in\F_q^n$ 属于 $C=\Ker(H)$，当且仅当 $\sum_{j=1}^n w_j h_j = 0$，这等价于以 $w$ 的支集 $\operatorname{supp}(w)\coloneqq\{j : w_j\neq 0\}$ 为下标的列向量组 $\{h_j : j\in\operatorname{supp}(w)\}$ 线性相关。因此 $C$ 存在重量为 $r$ 的非零码字当且仅当 $H$ 中存在 $r$ 个线性相关的列，取最小正整数 $r$ 即证 $d(C)$ 等于 $H$ 中线性相关列的最小个数。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch18-3}]
@@ -33,7 +33,7 @@
     1 & 0 & 1 & 0 & 1 & 0 & 1
   \end{pmatrix}.
 \]
-显然 $\operatorname{rank}(H)=3$，故 $k=\dim\Ker(H)=4$、$|C|=2^4=16$。任意 $1$ 列非零、任意 $2$ 列互异故两两之和非零，而前 $3$ 列相加为零，由题~\ref{ex:ch18-2}(2) 得 $d(C)=3$。伴随式译码：若接收字 $y=c\oplus e$ 含至多 $1$ 位错误，计算 $s := Hy^\top = Hc^\top \oplus He^\top = He^\top$。若 $s=0$ 则无错；若第 $j$ 位翻转（$e=e_j$），则 $s$ 恰好等于 $H$ 的第 $j$ 列，将其视作二进制整数即可 $O(n)$ 直接定位并翻转第 $j$ 位恢复 $c$。
+显然 $\operatorname{rank}(H)=3$，故 $k=\dim\Ker(H)=4$、$|C|=2^4=16$。任意 $1$ 列非零、任意 $2$ 列互异故两两之和非零，而前 $3$ 列相加为零，由题~\ref{ex:ch18-2}(2) 得 $d(C)=3$。伴随式译码：若接收字 $y=c\oplus e$ 含至多 $1$ 位错误，计算 $s \coloneqq Hy^\top = Hc^\top \oplus He^\top = He^\top$。若 $s=0$ 则无错；若第 $j$ 位翻转（$e=e_j$），则 $s$ 恰好等于 $H$ 的第 $j$ 列，将其视作二进制整数即可 $O(n)$ 直接定位并翻转第 $j$ 位恢复 $c$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch18-4}]
@@ -60,7 +60,7 @@
 \end{align*}
 括号内恰为 Hasse 偏导系数 $Q^{(u,v)}(\alpha,\beta)$，它是关于待定系数 $\{c_{i,j}\}$ 的齐次线性表达式。要求在 $(\alpha,\beta)$ 处以重数 $r$ 消失即对全部 $u+v<r$ 施加 $Q^{(u,v)}(\alpha,\beta)=0$，共 $1+2+\dots+r = \binom{r+1}{2}$ 个线性方程。
 
-现设 $f(\alpha)=\beta$，则 $f(X+\alpha)-\beta$ 是常数项为零的多项式，可写作 $X h(X)$（$h\in\F_q[X]$）。令 $g(X):=Q(X,f(X))$，考察其平移：
+现设 $f(\alpha)=\beta$，则 $f(X+\alpha)-\beta$ 是常数项为零的多项式，可写作 $X h(X)$（$h\in\F_q[X]$）。令 $g(X)\coloneqq Q(X,f(X))$，考察其平移：
 \[
   g(X+\alpha) = Q\bigl(X+\alpha,\, \beta + X h(X)\bigr)
   = \sum_{u+v\ge r} Q^{(u,v)}(\alpha,\beta)\, X^{u+v} h(X)^v.
@@ -71,7 +71,7 @@
 \[
   t > \frac{D}{r} \approx \sqrt{(k-1)n\Bigl(1 + \frac{1}{r}\Bigr)} \approx \sqrt{R\Bigl(1+\frac{1}{r}\Bigr)}\,n.
 \]
-当 $r=1$ 时因子 $1+1/r=2$ 给出 $1-\sqrt{2R}$；随着 $r\to\infty$，边界项 $\frac{r(r+1)}{2}$ 与 $\frac{r^2}{2}$ 之比 $1+1/r\to 1$，因子 $2$ 彻底消去，极限可纠错误比例精确趋近 $1-\sqrt{R}$。
+当 $r=1$ 时因子 $1+1/r=2$ 给出 $1-\sqrt{2R}$；随着 $r\to\infty$，边界项 $\frac{r(r+1)}{2}$ 与 $\frac{r^2}{2}$ 之比 $1+1/r\to 1$，因子 $2$ 消去，极限可纠错误比例趋近于 $1-\sqrt{R}$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch18-6}]

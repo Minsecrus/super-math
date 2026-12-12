@@ -1,7 +1,7 @@
 \section*{第 5 章}
 
 \begin{solution}[5.1]
-(a) 定义 $(0,4)$-张量 $R_0(X, Y, Z, W) := k\big(\langle Y, Z \rangle\langle X, W \rangle - \langle X, Z \rangle\langle Y, W \rangle\big)$，并设 $T := R - R_0$（此处 $R(X, Y, Z, W) = \langle R(X, Y)Z, W \rangle$）。易验证 $R_0$ 满足定理~\ref{thm:ch5-symmetries}(1)--(4) 的全部代数对称性，故 $T$ 亦满足这四条对称性。由题设 $K_p(\pi) = k$ 知对任意 $X, Y \in T_p M$ 成立
+(a) 定义 $(0,4)$-张量 $R_0(X, Y, Z, W) \coloneqq k\big(\langle Y, Z \rangle\langle X, W \rangle - \langle X, Z \rangle\langle Y, W \rangle\big)$，并设 $T \coloneqq R - R_0$（此处 $R(X, Y, Z, W) = \langle R(X, Y)Z, W \rangle$）。易验证 $R_0$ 满足定理~\ref{thm:ch5-symmetries}(1)--(4) 的全部代数对称性，故 $T$ 亦满足这四条对称性。由题设 $K_p(\pi) = k$ 知对任意 $X, Y \in T_p M$ 成立
 \[
 T(X, Y, Y, X) = 0.
 \]
@@ -96,7 +96,7 @@ K(X, Y) &= \langle R(X, Y)Y, X \rangle = -\frac{1}{4}\langle [[X, Y], Y], X \ran
 = -\frac{1}{4}\sum_{i=1}^n \langle \ad_Y \ad_X E_i, E_i \rangle \\
 &= -\frac{1}{4}\tr(\ad_X \circ \ad_Y),
 \end{align*}
-其中最后一步用到了迹的循环不变性。若 $G$ 为紧致半单 Lie 群，则其 Killing 型 $B(X, Y) = \tr(\ad_X \circ \ad_Y)$ 严格负定，故 $\kappa := -B$ 定义了 $G$ 上一个双不变度规。在该度规下 $\Ric = \frac{1}{4}\kappa > 0$，且紧致流形必测地完备，于是存在 $k > 0$ 使 $\Ric \ge (n-1)k\kappa$。由 Bonnet--Myers 定理~\ref{thm:ch5-bonnet-myers} 即得 $\pi_1(G)$ 为有限群。
+其中最后一步用到了迹的循环不变性。若 $G$ 为紧致半单 Lie 群，则其 Killing 型 $B(X, Y) = \tr(\ad_X \circ \ad_Y)$ 严格负定，故 $\kappa \coloneqq -B$ 定义了 $G$ 上一个双不变度规。在该度规下 $\Ric = \frac{1}{4}\kappa > 0$，且紧致流形必测地完备，于是存在 $k > 0$ 使 $\Ric \ge (n-1)k\kappa$。由 Bonnet--Myers 定理~\ref{thm:ch5-bonnet-myers} 即得 $\pi_1(G)$ 为有限群。
 \end{solution}
 
 \begin{solution}[5.4]
@@ -112,7 +112,7 @@ K(X, Y) &= \langle R(X, Y)Y, X \rangle = -\frac{1}{4}\langle [[X, Y], Y], X \ran
 \]
 由此 $D_t J \equiv 0$，结合 $J(0) = 0$ 即得 $J \equiv 0$。故 $\gamma$ 上不存在共轭点。由第~\ref{subsec:ch5-jacobi} 节关于共轭点与 $\exp_p$ 临界点的等价刻画，对任意 $v \in T_p M$，微分 $(\dd\exp_p)_v$ 非退化，从而 $\exp_p$ 处处为局部微分同胚。
 
-(b) 沿 $\gamma(t) = \exp_p(tu)$ 求 $f(t) := |J(t)|^2$ 在 $t = 0$ 处的各阶导数。已知 $J(0) = 0$，$J'(0) := D_t J(0) = w$（$|w|=1$）。由 Jacobi 方程：
+(b) 沿 $\gamma(t) = \exp_p(tu)$ 求 $f(t) \coloneqq |J(t)|^2$ 在 $t = 0$ 处的各阶导数。已知 $J(0) = 0$，$J'(0) \coloneqq D_t J(0) = w$（$|w|=1$）。由 Jacobi 方程：
 \begin{align*}
 J''(0) &= -R(J(0), u)u = 0, \\
 J'''(0) &= -\big((\nabla_u R)(J, u)u + R(J', u)u\big)\big|_{t=0} = -R(w, u)u.
@@ -140,7 +140,7 @@ f^{(4)}(0) &= 2\big(4\langle J', J''' \rangle + 3|J''|^2 + \langle J, J^{(4)} \r
 \begin{solution}[5.5]
 (a) 因 $M^m$ 为双侧超曲面，其上存在全局单位法向量场 $\nu$（单侧时法向变分 $\phi\nu$ 无法整体定义，结论可能失效）。在面积第二变分公式~\eqref{eq:ch5-area-second} 中选取常值测试函数 $\phi \equiv 1$，则 $\nabla\phi \equiv 0$，且由 $\overline{\Ric} > 0$ 与 $|\II|^2 \ge 0$ 得
 \[
-Q(1, 1) := -\int_M 1 \cdot L(1)\,\dd V_g = -\int_M \big(|\II|^2 + \overline{\Ric}(\nu, \nu)\big)\,\dd V_g < 0.
+Q(1, 1) \coloneqq -\int_M 1 \cdot L(1)\,\dd V_g = -\int_M \big(|\II|^2 + \overline{\Ric}(\nu, \nu)\big)\,\dd V_g < 0.
 \]
 因此存在使面积严格减小的光滑法向变分，$M^m$ 必然不稳定（Morse 指标至少为 $1$）。
 

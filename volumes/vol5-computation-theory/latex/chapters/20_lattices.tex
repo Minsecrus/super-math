@@ -3,12 +3,12 @@
 % ============================================================================
 \chapter{格几何算法、后量子密码与全同态加密}\label{ch:20}
 
-\begin{intuition}[倾斜长基、最短向量与带噪线性方程：后量子计算的几何长城]
-第~17 与第~19 章建立的 RSA 与离散对数密码依赖整数分解和循环群阶的代数困难性，在量子 Fourier 变换（第~16 章 Shor 算法）面前均失去防线。高维欧氏空间中的离散点阵——格——以全新的几何困难性重建了后量子密码与全同态计算：
+\begin{intuition}[倾斜长基、最短向量与带噪线性方程：格密码与全同态加密]
+第~17 与第~19 章建立的 RSA 与离散对数密码依赖整数分解和循环群阶的代数困难性，在量子 Fourier 变换（第~16 章 Shor 算法）下均可在多项式时间内求解。高维欧氏空间中的离散点阵——格——以全新的几何困难性重建了后量子密码与全同态计算：
 \begin{enumerate}
   \item \textbf{同一格点的好基与坏基}：同一个离散格既可由近乎正交的短向量生成，也可由夹角极小的超长向量生成；两个几乎平行的长向量之差可能异常短小。Minkowski 凸体定理从体积直接给出最短非零向量的存在上界，而 LLL 算法通过不断消去投影并交换失衡邻基，在多项式时间内找到近似因子为 $2^{(n-1)/2}$ 的短基。
-  \item \textbf{微小噪声引发的计算相变}：无噪声的模 $q$ 线性方程组 $\langle a_i, s\rangle \equiv b_i\pmod q$ 只需高斯消元即可在多项式时间内瞬间解出秘密 $s$；但只要在每个方程右侧叠加微小的独立随机误差 $e_i$，问题便骤然跃迁为带误差学习（LWE），其平均情形困难性可归约至高维格上的最坏情形最短向量近似问题，目前尚无已知高效量子算法攻破。
-  \item \textbf{在噪声预算内直接对密文计算}：把明文比特编码在模 $q$ 圆周的对径中心 $0$ 与 $\lfloor q/2\rfloor$，只要噪声范数不越过 $q/4$ 分界线，解密就能无损舍入。利用小工具矩阵 $G$ 构造的 GSW 矩阵密文更实现了不对称的同态乘法噪声增长，使同态求值深度突破指数瓶颈，最终借自举技术刷新噪声，成就任意深度的全同态加密（FHE）。
+  \item \textbf{微小噪声引发的计算相变}：无噪声的模 $q$ 线性方程组 $\langle a_i, s\rangle \equiv b_i\pmod q$ 只需高斯消元即可在多项式时间内直接解出秘密 $s$；但只要在每个方程右侧叠加微小的独立随机误差 $e_i$，问题便转化为带误差学习（LWE），其平均情形困难性可归约至高维格上的最坏情形最短向量近似问题，目前尚无已知高效量子算法求解。
+  \item \textbf{在噪声预算内直接对密文计算}：把明文比特编码在模 $q$ 圆周的对径中心 $0$ 与 $\lfloor q/2\rfloor$，只要噪声范数不越过 $q/4$ 分界线，解密就能无损舍入。利用小工具矩阵 $G$ 构造的 GSW 矩阵密文更实现了不对称的同态乘法噪声增长，使同态求值深度摆脱指数增长限制，最终借自举技术刷新噪声，实现任意深度的全同态加密（FHE）。
 \end{enumerate}
 本章系统建立格几何、LLL 约简、LWE 与 GSW 全同态加密的完整证明体系，并在 Python (NumPy) 中实测 LLL 背包破译与 LWE/GSW 同态噪声演化。
 \end{intuition}
@@ -20,9 +20,9 @@
 \begin{definition}[欧氏格、基本平行体与最短向量问题]\label{def:ch20-lattice}\idxtarget{idx:ch20-full-rank-lattice}\idxtarget{idx:ch20-lattice-vector}\idxtarget{idx:ch20-fundamental-parallelepiped}\idxtarget{idx:ch20-lattices}\idxtarget{idx:ch20-shortest-vector-problem}
 设 $b_1,\dots,b_n\in\R^n$ 线性无关，记列矩阵 $B=[b_1,\dots,b_n]\in\mathrm{GL}_n(\R)$。由 $B$ 生成的 $n$ 维\term{满秩格}（full-rank lattice）定义为整系数线性组合集合
 \[
-  \Lambda = \mathcal{L}(B) := B\Z^n = \Bigl\{\sum_{i=1}^n z_i b_i : z_i\in\Z\Bigr\},
+  \Lambda = \mathcal{L}(B) \coloneqq B\Z^n = \Bigl\{\sum_{i=1}^n z_i b_i : z_i\in\Z\Bigr\},
 \]
-其元素称为\term{格向量}。两矩阵 $B, B'\in\mathrm{GL}_n(\R)$ 生成同一格当且仅当存在\term{幺模矩阵} $U\in\mathrm{GL}_n(\Z)$（即整矩阵且 $\det U = \pm 1$）使 $B'=BU$。定义基 $B$ 对应的半开\term{基本平行体}为 $\mathcal{P}(B) := B[0,1)^n = \bigl\{\sum_{i=1}^n \alpha_i b_i : \alpha_i\in[0,1)\bigr\}$，其欧氏体积 $\det(\Lambda) := \Vol(\mathcal{P}(B)) = |\det B|$ 不依赖基的选取，称为格的\term{行列式}或\term{基本体积}（covolume）。
+其元素称为\term{格向量}。两矩阵 $B, B'\in\mathrm{GL}_n(\R)$ 生成同一格当且仅当存在\term{幺模矩阵} $U\in\mathrm{GL}_n(\Z)$（即整矩阵且 $\det U = \pm 1$）使 $B'=BU$。定义基 $B$ 对应的半开\term{基本平行体}为 $\mathcal{P}(B) \coloneqq B[0,1)^n = \bigl\{\sum_{i=1}^n \alpha_i b_i : \alpha_i\in[0,1)\bigr\}$，其欧氏体积 $\det(\Lambda) \coloneqq \Vol(\mathcal{P}(B)) = |\det B|$ 不依赖基的选取，称为格的\term{行列式}或\term{基本体积}（covolume）。
 
 对 $1\le i\le n$，定义格的第 $i$ 个\term{逐次极小值}（successive minimum）$\lambda_i(\Lambda)$ 为使闭球 $\overline{B}_2(0, r)$ 至少包含 $i$ 个线性无关格向量的最小半径 $r>0$；特别地，$\lambda_1(\Lambda) = \min_{v\in\Lambda\setminus\{0\}} \|v\|_2$ 为非零最短格向量的欧氏长度。给定基 $B$ 求达到 $\|v\|_2 = \lambda_1(\Lambda)$（或至多 $\gamma\lambda_1(\Lambda)$）的非零格向量称为\term{最短向量问题}（$\mathrm{SVP}$ / $\mathrm{SVP}_\gamma$）；另给定目标 $y\in\R^n$ 求距 $y$ 最近的格向量称为最近向量问题（$\mathrm{CVP}$）。
 \end{definition}
@@ -45,7 +45,7 @@
 \end{corollary}
 
 \begin{proof}
-对任意 $\varepsilon>0$，取原点对称闭超立方体 $K_\varepsilon := [-r, r]^n$，其中 $r := \det(\Lambda)^{1/n} + \varepsilon$。显然 $\Vol(K_\varepsilon) = (2r)^n > 2^n\det(\Lambda)$。由定理~\ref{thm:ch20-minkowski}，$K_\varepsilon$ 含非零格向量 $v\in\Lambda\setminus\{0\}$，其满足 $\|v\|_\infty \le r$，从而欧氏范数 $\|v\|_2 \le \sqrt{n}\|v\|_\infty \le \sqrt{n}\bigl(\det(\Lambda)^{1/n}+\varepsilon\bigr)$。因格离散且闭球内仅有有限个格点，令 $\varepsilon\to 0^+$ 即得 \eqref{eq:ch20-mink1}。（若改取欧氏闭球 $B_2(0, R)$，由球体积公式 $\Vol(B_2(0,R))=\frac{\pi^{n/2}}{\Gamma(n/2+1)}R^n$ 还可将常数收紧至 $\sqrt{\frac{2n}{\pi e}}(1+o(1))\det(\Lambda)^{1/n}$。）
+对任意 $\varepsilon>0$，取原点对称闭超立方体 $K_\varepsilon \coloneqq [-r, r]^n$，其中 $r \coloneqq \det(\Lambda)^{1/n} + \varepsilon$。显然 $\Vol(K_\varepsilon) = (2r)^n > 2^n\det(\Lambda)$。由定理~\ref{thm:ch20-minkowski}，$K_\varepsilon$ 含非零格向量 $v\in\Lambda\setminus\{0\}$，其满足 $\|v\|_\infty \le r$，从而欧氏范数 $\|v\|_2 \le \sqrt{n}\|v\|_\infty \le \sqrt{n}\bigl(\det(\Lambda)^{1/n}+\varepsilon\bigr)$。因格离散且闭球内仅有有限个格点，令 $\varepsilon\to 0^+$ 即得 \eqref{eq:ch20-mink1}。（若改取欧氏闭球 $B_2(0, R)$，由球体积公式 $\Vol(B_2(0,R))=\frac{\pi^{n/2}}{\Gamma(n/2+1)}R^n$ 还可将常数收紧至 $\sqrt{\frac{2n}{\pi e}}(1+o(1))\det(\Lambda)^{1/n}$。）
 \end{proof}
 
 在算法层面，刻画一组基 $B=[b_1,\dots,b_n]$ 的“倾斜程度”与格最短向量下界的核心工具是 Gram--Schmidt 正交化。
@@ -53,11 +53,11 @@
 \begin{proposition}[Gram--Schmidt 正交残量与最短向量下界]\label{prop:ch20-gs}\idxtarget{idx:ch20-orthogonal-residual}
 设 $B=[b_1,\dots,b_n]$ 为格 $\Lambda$ 的基。递归定义\term{Gram--Schmidt 正交残量} $b_1^*,\dots,b_n^*$ 与投影系数 $\mu_{i,j}$：
 \[
-  b_1^* := b_1,
+  b_1^* \coloneqq b_1,
   \qquad
-  \mu_{i,j} := \frac{\langle b_i, b_j^*\rangle}{\|b_j^*\|_2^2}\ \ (j<i),
+  \mu_{i,j} \coloneqq \frac{\langle b_i, b_j^*\rangle}{\|b_j^*\|_2^2}\ \ (j<i),
   \qquad
-  b_i^* := b_i - \sum_{j=1}^{i-1} \mu_{i,j} b_j^*.
+  b_i^* \coloneqq b_i - \sum_{j=1}^{i-1} \mu_{i,j} b_j^*.
 \]
 则：(1) $\det(\Lambda) = \prod_{i=1}^n \|b_i^*\|_2$；(2) 对任意非零格向量 $v\in\Lambda\setminus\{0\}$，必有
 \begin{equation}\label{eq:ch20-gs-lb}
@@ -68,7 +68,7 @@
 \begin{proof}
 (1) 将定义写作矩阵分解 $B = B^* M^\top$，其中 $B^*=[b_1^*,\dots,b_n^*]$ 各列两两正交，$M$ 为对角线全 $1$ 的下三角矩阵（$\det M = 1$）。于是 $\det(\Lambda)^2 = \det(B^\top B) = \det\bigl((B^*)^\top B^*\bigr) = \prod_{i=1}^n \|b_i^*\|_2^2$。
 
-(2) 任取非零格向量 $v = \sum_{i=1}^n z_i b_i$（$z_i\in\Z$ 不全为零），设 $k := \max\{i : z_i\neq 0\}$ 为最后一个非零系数下标，故 $|z_k|\ge 1$。考虑 $v$ 在单位向量 $b_k^*/\|b_k^*\|_2$ 方向上的正交投影：由于 $b_k^*$ 正交于前 $k-1$ 个向量张成的空间 $\operatorname{span}(b_1,\dots,b_{k-1})$，且 $\langle b_k, b_k^*\rangle = \|b_k^*\|_2^2$，由 Cauchy--Schwarz 不等式得
+(2) 任取非零格向量 $v = \sum_{i=1}^n z_i b_i$（$z_i\in\Z$ 不全为零），设 $k \coloneqq \max\{i : z_i\neq 0\}$ 为最后一个非零系数下标，故 $|z_k|\ge 1$。考虑 $v$ 在单位向量 $b_k^*/\|b_k^*\|_2$ 方向上的正交投影：由于 $b_k^*$ 正交于前 $k-1$ 个向量张成的空间 $\operatorname{span}(b_1,\dots,b_{k-1})$，且 $\langle b_k, b_k^*\rangle = \|b_k^*\|_2^2$，由 Cauchy--Schwarz 不等式得
 \[
   \|v\|_2 \ge \frac{|\langle v, b_k^*\rangle|}{\|b_k^*\|_2}
   = \frac{|z_k|\,\|b_k^*\|_2^2}{\|b_k^*\|_2}
@@ -78,7 +78,7 @@
 \end{proof}
 
 \begin{example}[Babai 最近平面法与基顺序的几何敏感性]\label{ex:ch20-babai}
-给定基 $B=[b_1,\dots,b_n]$ 与目标点 $y\in\R^n$，\textbf{Babai 最近平面法}从 $i=n$ 逆序降至 $1$，令 $c_i := \bigl\lfloor\langle y, b_i^*\rangle / \|b_i^*\|_2^2\bigr\rceil$ 并更新 $y \gets y - c_i b_i$，输出格点 $\sum c_i b_i$（残差满足落在正交砖块 $\sum [-\frac12,\frac12] b_i^*$ 内，误差至多 $\frac12\sqrt{\sum \|b_i^*\|_2^2}$）。考察平面基 $b_1=(2,0), b_2=(1,2)$ 与目标 $y=(0.9, 0.9)$：正交残量 $b_1^*=(2,0), b_2^*=(0,2)$，沿 $b_2^*$ 投影 $0.9/2=0.45\mapsto 0$，沿 $b_1^*$ 投影 $0.45\mapsto 0$，返回原点 $(0,0)$（距离平方 $1.62$）。但格点 $b_2=(1,2)$ 到 $y$ 的距离平方仅为 $0.1^2+1.1^2=1.22 < 1.62$！事实上对整段目标 $(t,t)$（$5/6 < t < 1$），该基序下的最近平面法均会漏掉真正最近点 $(1,2)$；而一旦交换基顺序为 $(b_2, b_1)$，正交残量变为 $(1,2)$ 与 $(8/5,-4/5)$，两步舍入分别得 $0.225\mapsto 0$ 与 $0.54\mapsto 1$，立刻命中精确最近点 $(1,2)$。这说明高效格算法离不开先将基约简至正交残量均衡的良好状态。
+给定基 $B=[b_1,\dots,b_n]$ 与目标点 $y\in\R^n$，\textbf{Babai 最近平面法}从 $i=n$ 逆序降至 $1$，令 $c_i \coloneqq \bigl\lfloor\langle y, b_i^*\rangle / \|b_i^*\|_2^2\bigr\rceil$ 并更新 $y \gets y - c_i b_i$，输出格点 $\sum c_i b_i$（残差满足落在正交砖块 $\sum [-\frac12,\frac12] b_i^*$ 内，误差至多 $\frac12\sqrt{\sum \|b_i^*\|_2^2}$）。考察平面基 $b_1=(2,0), b_2=(1,2)$ 与目标 $y=(0.9, 0.9)$：正交残量 $b_1^*=(2,0), b_2^*=(0,2)$，沿 $b_2^*$ 投影 $0.9/2=0.45\mapsto 0$，沿 $b_1^*$ 投影 $0.45\mapsto 0$，返回原点 $(0,0)$（距离平方 $1.62$）。但格点 $b_2=(1,2)$ 到 $y$ 的距离平方仅为 $0.1^2+1.1^2=1.22 < 1.62$。事实上对整段目标 $(t,t)$（$5/6 < t < 1$），该基序下的最近平面法均会漏掉真正最近点 $(1,2)$；而一旦交换基顺序为 $(b_2, b_1)$，正交残量变为 $(1,2)$ 与 $(8/5,-4/5)$，两步舍入分别得 $0.225\mapsto 0$ 与 $0.54\mapsto 1$，立刻命中精确最近点 $(1,2)$。这说明高效格算法离不开先将基约简至正交残量均衡的良好状态。
 \end{example}
 
 % ----------------------------------------------------------------------------
@@ -90,7 +90,7 @@
 \begin{definition}[$\delta$-LLL 约简基与 Lov\'asz 条件]\label{def:ch20-lll}\idxtarget{idx:ch20-lll-reduction}\idxtarget{idx:ch20-lovasz-condition}
 固定松弛参数 $\delta\in(1/4, 1)$（经典取 $\delta=3/4$）。称满秩格 $\Lambda$ 的有序基 $B=[b_1,\dots,b_n]$ 为\term{$\delta$-LLL 约简基}，若其 Gram--Schmidt 分解满足以下两条性质：
 \begin{enumerate}
-  \item \textbf{尺寸约简（Size-reduced）}：对一切 $1\le j < i\le n$，均有 $|\mu_{i,j}| \le \frac{1}{2}$。
+  \item \textbf{尺寸约简}（Size-reduced）：对一切 $1\le j < i\le n$，均有 $|\mu_{i,j}| \le \frac{1}{2}$。
   \item \textbf{Lov\'asz 条件}：对一切 $2\le i\le n$，在 $\operatorname{span}(b_1,\dots,b_{i-2})^\perp$ 中的二维投影满足
   \begin{equation}\label{eq:ch20-lovasz}
     \delta \|b_{i-1}^*\|_2^2 \le \|\mu_{i,i-1} b_{i-1}^* + b_i^*\|_2^2
@@ -100,7 +100,7 @@
 \end{definition}
 
 \begin{theorem}[LLL 约简基的 $2^{(n-1)/2}$ 近似界与 Hermite 因子]\label{thm:ch20-lll-approx}
-设 $B=[b_1,\dots,b_n]$ 为格 $\Lambda$ 的 $\delta$-LLL 约简基，记 $\alpha := (\delta - 1/4)^{-1} > 1$（当 $\delta=3/4$ 时 $\alpha=2$）。则：
+设 $B=[b_1,\dots,b_n]$ 为格 $\Lambda$ 的 $\delta$-LLL 约简基，记 $\alpha \coloneqq (\delta - 1/4)^{-1} > 1$（当 $\delta=3/4$ 时 $\alpha=2$）。则：
 \begin{enumerate}
   \item 对所有 $2\le i\le n$ 成立 $\|b_i^*\|_2^2 \ge \alpha^{-1}\|b_{i-1}^*\|_2^2$；
   \item 首向量满足 $\mathrm{SVP}$ 近似界 $\|b_1\|_2 \le \alpha^{(n-1)/2}\lambda_1(\Lambda)$（$\delta=3/4$ 时为 $2^{(n-1)/2}\lambda_1(\Lambda)$）；
@@ -133,7 +133,7 @@
 \textbf{LLL 算法流程}：输入整基 $B=[b_1,\dots,b_n]\in\Z^{n\times n}$，反复执行两步直至停止：(a) \textbf{尺寸约简步}：对 $i=2,\dots,n$ 及逆序 $j=i-1,\dots,1$，令 $b_i \gets b_i - \lfloor\mu_{i,j}\rceil b_j$（强制所有 $|\mu_{i,j}|\le 1/2$）；(b) \textbf{Lov\'asz 交换步}：若存在下标 $i\in\{2,\dots,n\}$ 违背 \eqref{eq:ch20-lovasz}，即 $\|b_i^* + \mu_{i,i-1} b_{i-1}^*\|_2^2 < \delta\|b_{i-1}^*\|_2^2$，则交换 $b_{i-1}\leftrightarrow b_i$ 并重新更新 Gram--Schmidt 正交化，重复 (a)；否则输出当前基。
 
 \begin{theorem}[LLL 算法的正确性与势能几何衰减多项式终止性]\label{thm:ch20-lll-poly}
-设输入为满秩整基 $B^{(0)}=[b_1^{(0)},\dots,b_n^{(0)}]\in\Z^{n\times n}$，记 $M := \max_{1\le i\le n}\|b_i^{(0)}\|_2$，固定 $\delta\in(1/4, 1)$。则 LLL 算法必在至多
+设输入为满秩整基 $B^{(0)}=[b_1^{(0)},\dots,b_n^{(0)}]\in\Z^{n\times n}$，记 $M \coloneqq \max_{1\le i\le n}\|b_i^{(0)}\|_2$，固定 $\delta\in(1/4, 1)$。则 LLL 算法必在至多
 \begin{equation}\label{eq:ch20-lll-swaps}
   S \le \frac{n(n+1)}{\log_2(1/\delta)}\log_2 M = O(n^2 \log M)
 \end{equation}
@@ -143,9 +143,9 @@
 \begin{proof}
 \textbf{正确性}：尺寸约简步与邻基交换均等价于右乘幺模矩阵 $U\in\mathrm{GL}_n(\Z)$，故始终保持格 $\Lambda$ 不变。逆序减去 $b_j$（从 $j=i-1$ 降至 $1$）因 $b_j\in\operatorname{span}(b_1,\dots,b_j)$ 不改变任意 $b_k^*$，且修正 $\mu_{i,j}$ 时仅影响更小下标 $j'<j$ 的投影系数，故内循环结束时所有 $|\mu_{i,j}|\le 1/2$；算法停止当且仅当全部 Lov\'asz 条件亦成立，从而输出必为 $\delta$-LLL 约简基。
 
-\textbf{势能几何衰减}：对当前基 $B$，记前 $k$ 个基向量生成的子格为 $\Lambda_k := \mathcal{L}(b_1,\dots,b_k)$，其 $k$ 维体积为 $d_k(B) := \det(\Lambda_k) = \prod_{j=1}^k \|b_j^*\|_2$。定义\term{LLL 势能函数}
+\textbf{势能几何衰减}：对当前基 $B$，记前 $k$ 个基向量生成的子格为 $\Lambda_k \coloneqq \mathcal{L}(b_1,\dots,b_k)$，其 $k$ 维体积为 $d_k(B) \coloneqq \det(\Lambda_k) = \prod_{j=1}^k \|b_j^*\|_2$。定义\term{LLL 势能函数}
 \[
-  D(B) := \prod_{k=1}^{n} d_k(B) = \prod_{i=1}^{n} \|b_i^*\|_2^{n-i+1}.
+  D(B) \coloneqq \prod_{k=1}^{n} d_k(B) = \prod_{i=1}^{n} \|b_i^*\|_2^{n-i+1}.
 \]
 首先考察尺寸约简步：因所有正交残量 $b_i^*$ 不变，势能 $D(B)$ 严格不变。
 
@@ -160,9 +160,9 @@
     < \sqrt{\delta}.
   \]
 \end{itemize}
-即每执行一次交换，势能 $D(B)$ 至少乘以严格小于 $1$ 的常数 $\sqrt{\delta}$！
+即每执行一次交换，势能 $D(B)$ 至少乘以严格小于 $1$ 的常数 $\sqrt{\delta}$。
 
-最后上下定界：由于每步基 $B$ 均为满秩整矩阵，每个前缀 Gram 矩阵 $G_k := B_k^\top B_k$ 均为正定整矩阵，其行列式 $d_k(B)^2 = \det(G_k)$ 为正整数，故 $d_k(B)\ge 1$，从而始终有 $D(B)\ge 1$。而初始势能满足
+最后上下定界：由于每步基 $B$ 均为满秩整矩阵，每个前缀 Gram 矩阵 $G_k \coloneqq B_k^\top B_k$ 均为正定整矩阵，其行列式 $d_k(B)^2 = \det(G_k)$ 为正整数，故 $d_k(B)\ge 1$，从而始终有 $D(B)\ge 1$。而初始势能满足
 \[
   D(B^{(0)}) = \prod_{i=1}^n \|b_i^{(0)*}\|_2^{n-i+1}
   \le \prod_{i=1}^n \|b_i^{(0)}\|_2^{n-i+1}
@@ -171,15 +171,15 @@
 设共发生 $S$ 次交换，则 $1 \le D(B^{(S)}) < (\sqrt{\delta})^S D(B^{(0)}) \le \delta^{S/2} M^{n(n+1)/2}$，两边取对数立得 \eqref{eq:ch20-lll-swaps}。配合整系数 Gram 行列式分数表示（防有理数位长膨胀），每步算术位长亦受输入多项式控制，故 LLL 为严格多项式时间算法。
 \end{proof}
 
-\begin{example}[LLL 击破低密度子集和（背包）密码]\label{ex:ch20-knapsack}
-给定公开正整数权重 $a_1,\dots,a_n$ 与目标和 $S = \sum_{i=1}^n a_i x_i$（$x_i\in\{0,1\}$ 为待求秘密比特）。若密度 $d := n/\log_2(\max_i a_i)$ 较低（如 Merkle--Hellman 背包密码），可构造 $(n+1)$ 维整格基矩阵
+\begin{example}[LLL 求解低密度子集和（背包）密码]\label{ex:ch20-knapsack}
+给定公开正整数权重 $a_1,\dots,a_n$ 与目标和 $S = \sum_{i=1}^n a_i x_i$（$x_i\in\{0,1\}$ 为待求秘密比特）。若密度 $d \coloneqq n/\log_2(\max_i a_i)$ 较低（如 Merkle--Hellman 背包密码），可构造 $(n+1)$ 维整格基矩阵
 \[
   B = \begin{pmatrix}
     2 I_n & -\mathbf{1}_n \\
     K a^\top & -K S
   \end{pmatrix} \in \Z^{(n+1)\times (n+1)},
 \]
-其中 $K$ 为大罚权重（如 $K > \sqrt{n}$）。令整数系数向量 $z := (x_1,\dots,x_n, 1)^\top$，则目标格向量为 $v := Bz = (2x_1-1,\dots,2x_n-1, 0)^\top$，其欧氏长度仅为 $\|v\|_2 = \sqrt{n}$，在末维为零的短向量中极为突出！当密度足够低（例如 $d < 0.94$）时，$v$ 以极高概率成为格的最短向量之一，运行 LLL 约简后只需扫描约简基中末位为 $0$ 且前 $n$ 位全为 $\pm 1$ 的短列，即可直接读出全部秘密比特 $x_i = (v_i+1)/2$（见第~\ref{sec:ch20-code-mirror} 节实测）。
+其中 $K$ 为大罚权重（如 $K > \sqrt{n}$）。令整数系数向量 $z \coloneqq (x_1,\dots,x_n, 1)^\top$，则目标格向量为 $v \coloneqq Bz = (2x_1-1,\dots,2x_n-1, 0)^\top$，其欧氏长度仅为 $\|v\|_2 = \sqrt{n}$，在末维为零的短向量中明显短于其他格向量。当密度足够低（例如 $d < 0.94$）时，$v$ 以极高概率成为格的最短向量之一，运行 LLL 约简后只需扫描约简基中末位为 $0$ 且前 $n$ 位全为 $\pm 1$ 的短列，即可直接读出全部秘密比特 $x_i = (v_i+1)/2$（见第~\ref{sec:ch20-code-mirror} 节实测）。
 \end{example}
 
 % ----------------------------------------------------------------------------
@@ -191,18 +191,18 @@
 \begin{definition}[对偶格与高斯平滑参数]\label{def:ch20-dual-smoothing}\idxtarget{idx:ch20-dual-lattice}\idxtarget{idx:ch20-smoothing-parameter}
 对满秩格 $\Lambda = \mathcal{L}(B)\subset\R^n$，定义其\term{对偶格}（dual lattice）为
 \[
-  \Lambda^* := \bigl\{y\in\R^n : \langle y, x\rangle\in\Z,\ \forall x\in\Lambda\bigr\} = \mathcal{L}(B^{-\top}),
+  \Lambda^* \coloneqq \bigl\{y\in\R^n : \langle y, x\rangle\in\Z,\ \forall x\in\Lambda\bigr\} = \mathcal{L}(B^{-\top}),
 \]
-满足 $(\Lambda^*)^*=\Lambda$ 与 $\det(\Lambda^*)=\det(\Lambda)^{-1}$。对尺度 $s>0$，定义高斯函数 $\rho_s(x):=\exp(-\pi\|x\|_2^2/s^2)$ 及可数集合之和 $\rho_s(A):=\sum_{x\in A}\rho_s(x)$。给定容差 $\varepsilon>0$，定义格 $\Lambda$ 的\term{高斯平滑参数}为
+满足 $(\Lambda^*)^*=\Lambda$ 与 $\det(\Lambda^*)=\det(\Lambda)^{-1}$。对尺度 $s>0$，定义高斯函数 $\rho_s(x)\coloneqq\exp(-\pi\|x\|_2^2/s^2)$ 及可数集合之和 $\rho_s(A)\coloneqq\sum_{x\in A}\rho_s(x)$。给定容差 $\varepsilon>0$，定义格 $\Lambda$ 的\term{高斯平滑参数}为
 \[
-  \eta_\varepsilon(\Lambda) := \min\bigl\{s > 0 : \rho_{1/s}(\Lambda^*\setminus\{0\}) \le \varepsilon\bigr\}.
+  \eta_\varepsilon(\Lambda) \coloneqq \min\bigl\{s > 0 : \rho_{1/s}(\Lambda^*\setminus\{0\}) \le \varepsilon\bigr\}.
 \]
 \end{definition}
 
 平滑参数的深刻几何意义源自 Poisson 求和公式。下面的命题说明：一旦高斯宽度跨越 $\eta_\varepsilon(\Lambda)$，离散格上任意陪集的高斯总质量便几乎与位移 $c$ 无关。
 
 \begin{proposition}[平滑参数下的陪集高斯平坦性]\label{prop:ch20-smoothing-flat}
-设 $\Lambda\subset\R^n$ 为满秩格，$\varepsilon\in(0,1)$，$s\ge \eta_\varepsilon(\Lambda)$。则对任意平移中心 $c\in\R^n$，陪集高斯质量 $\rho_s(c+\Lambda):=\sum_{x\in c+\Lambda}\rho_s(x)$ 满足
+设 $\Lambda\subset\R^n$ 为满秩格，$\varepsilon\in(0,1)$，$s\ge \eta_\varepsilon(\Lambda)$。则对任意平移中心 $c\in\R^n$，陪集高斯质量 $\rho_s(c+\Lambda)\coloneqq\sum_{x\in c+\Lambda}\rho_s(x)$ 满足
 \begin{equation}\label{eq:ch20-smooth-coset}
   \frac{s^n}{\det(\Lambda)}(1-\varepsilon)
   \le \rho_s(c+\Lambda)
@@ -212,7 +212,7 @@
 \end{proposition}
 
 \begin{proof}
-对平移高斯函数 $f(x):=\rho_s(x+c)=\exp(-\pi\|x+c\|_2^2/s^2)$，其 Fourier 变换为 $\widehat{f}(y)=s^n e^{2\pi i\langle c, y\rangle}\rho_{1/s}(y)$。在满秩格 $\Lambda$ 与对偶格 $\Lambda^*$ 上应用 Poisson 求和公式 $\sum_{x\in\Lambda} f(x) = \det(\Lambda)^{-1}\sum_{y\in\Lambda^*}\widehat{f}(y)$，将 $y=0$ 项（贡献 $1$）分离出来得
+对平移高斯函数 $f(x)\coloneqq\rho_s(x+c)=\exp(-\pi\|x+c\|_2^2/s^2)$，其 Fourier 变换为 $\widehat{f}(y)=s^n e^{2\pi i\langle c, y\rangle}\rho_{1/s}(y)$。在满秩格 $\Lambda$ 与对偶格 $\Lambda^*$ 上应用 Poisson 求和公式 $\sum_{x\in\Lambda} f(x) = \det(\Lambda)^{-1}\sum_{y\in\Lambda^*}\widehat{f}(y)$，将 $y=0$ 项（贡献 $1$）分离出来得
 \[
   \rho_s(c+\Lambda)
   = \frac{s^n}{\det(\Lambda)}\Bigl(1 + \sum_{y\in\Lambda^*\setminus\{0\}} e^{2\pi i\langle c, y\rangle}\rho_{1/s}(y)\Bigr).
@@ -221,11 +221,11 @@
 \end{proof}
 
 \begin{definition}[带误差学习（LWE）与 Ring-LWE 问题]\label{def:ch20-lwe}\idxtarget{idx:ch20-lwe}\idxtarget{idx:ch20-decision-problem}
-固定维度 $n$、模数 $q\ge 2$ 及 $\Z$ 上的小误差分布 $\chi$（如离散高斯分布 $D_{\Z,\alpha q}$）。固定秘密 $s\in\Z_q^n$，定义 \term{LWE 分布} $A_{s,\chi}$：均匀随机抽 $a\stackrel{\$}{\leftarrow}\Z_q^n$，独立抽 $e\leftarrow\chi$，输出样本 $(a,\, b := \langle a, s\rangle + e\bmod q)\in\Z_q^n\times\Z_q$。
+固定维度 $n$、模数 $q\ge 2$ 及 $\Z$ 上的小误差分布 $\chi$（如离散高斯分布 $D_{\Z,\alpha q}$）。固定秘密 $s\in\Z_q^n$，定义 \term{LWE 分布} $A_{s,\chi}$：均匀随机抽 $a\stackrel{\$}{\leftarrow}\Z_q^n$，独立抽 $e\leftarrow\chi$，输出样本 $(a,\, b \coloneqq \langle a, s\rangle + e\bmod q)\in\Z_q^n\times\Z_q$。
 \begin{enumerate}
-  \item \textbf{搜索 LWE（Search-LWE）}：给定多项式个来自 $A_{s,\chi}$ 的独立样本，求秘密 $s$。
-  \item \textbf{判别 LWE（Decision-LWE）}：这是一个\term{判别问题}——区分给定的样本流来自 $A_{s,\chi}$（$s\stackrel{\$}{\leftarrow}\Z_q^n$）还是来自 $\Z_q^n\times\Z_q$ 上的真正均匀分布。
-  \item \textbf{环 LWE（Ring-LWE）}：在分圆商环 $R_q := \Z_q[X]/(X^n+1)$（$n=2^k$）上取 $s\in R_q$，样本为 $(a, a\cdot s + e)\in R_q\times R_q$。借第~17 章负包裹 NTT，单次环乘仅需 $O(n\log n)$ 运算并将公钥尺寸缩小 $n$ 倍，但其等价线性矩阵具有反循环相关性，安全性依托理想格上的结构化难题。
+  \item \textbf{搜索 LWE}（Search-LWE）：给定多项式个来自 $A_{s,\chi}$ 的独立样本，求秘密 $s$。
+  \item \textbf{判别 LWE}（Decision-LWE）：这是一个\term{判别问题}——区分给定的样本流来自 $A_{s,\chi}$（$s\stackrel{\$}{\leftarrow}\Z_q^n$）还是来自 $\Z_q^n\times\Z_q$ 上的真正均匀分布。
+  \item \textbf{环 LWE}（Ring-LWE）：在分圆商环 $R_q \coloneqq \Z_q[X]/(X^n+1)$（$n=2^k$）上取 $s\in R_q$，样本为 $(a, a\cdot s + e)\in R_q\times R_q$。借第~17 章负包裹 NTT，单次环乘仅需 $O(n\log n)$ 运算并将公钥尺寸缩小 $n$ 倍，但其等价线性矩阵具有反循环相关性，安全性依托理想格上的结构化难题。
 \end{enumerate}
 \end{definition}
 
@@ -236,9 +236,9 @@ LWE 之所以成为后量子密码标准（如 ML-KEM 与 ML-DSA）的基石，�
 \begin{theorem}[Regev LWE 公钥加密的噪声界与 IND-CPA 归约]\label{thm:ch20-regev-enc}
 选定参数 $(n, q, m, \chi)$，满足 $m \ge (n+1)\log_2 q + 2\lambda$。体制如下：
 \begin{itemize}
-  \item \textbf{密钥生成}：抽取秘密 $s\stackrel{\$}{\leftarrow}\Z_q^n$，采样 $m$ 个 LWE 样本拼成公钥矩阵 $A := \binom{\bar{A}}{b^\top}\in\Z_q^{(n+1)\times m}$，其中 $b^\top = s^\top\bar{A} + e^\top\pmod q$（记 $t := (-s^\top, 1)^\top\in\Z_q^{n+1}$，则 $t^\top A = e^\top\pmod q$）。
-  \item \textbf{加密比特 $\mu\in\{0,1\}$}：均匀抽取二元向量 $x\stackrel{\$}{\leftarrow}\{0,1\}^m$，输出密文 $c := A x + \bigl(0,\dots,0,\mu\lfloor q/2\rfloor\bigr)^\top\in\Z_q^{n+1}$。
-  \item \textbf{解密}：计算 $v := t^\top c \bmod q$；若 $v$ 到 $0$ 的模 $q$ 圆周距离 $\|v\|_q := \min_{k\in\Z}|v-kq| < q/4$ 则输出 $0$，否则输出 $1$。
+  \item \textbf{密钥生成}：抽取秘密 $s\stackrel{\$}{\leftarrow}\Z_q^n$，采样 $m$ 个 LWE 样本拼成公钥矩阵 $A \coloneqq \binom{\bar{A}}{b^\top}\in\Z_q^{(n+1)\times m}$，其中 $b^\top = s^\top\bar{A} + e^\top\pmod q$（记 $t \coloneqq (-s^\top, 1)^\top\in\Z_q^{n+1}$，则 $t^\top A = e^\top\pmod q$）。
+  \item \textbf{加密比特 $\mu\in\{0,1\}$}：均匀抽取二元向量 $x\stackrel{\$}{\leftarrow}\{0,1\}^m$，输出密文 $c \coloneqq A x + \bigl(0,\dots,0,\mu\lfloor q/2\rfloor\bigr)^\top\in\Z_q^{n+1}$。
+  \item \textbf{解密}：计算 $v \coloneqq t^\top c \bmod q$；若 $v$ 到 $0$ 的模 $q$ 圆周距离 $\|v\|_q \coloneqq \min_{k\in\Z}|v-kq| < q/4$ 则输出 $0$，否则输出 $1$。
 \end{itemize}
 则：(1) 只要累积噪声满足 $|\langle e, x\rangle| < \lfloor q/2\rfloor / 2$（偶 $q$ 即 $|\langle e, x\rangle| < q/4$），解密 $100\%$ 正确；(2) 若判别 $\mathrm{LWE}_{n,q,\chi,m}$ 困难，则该方案满足 IND-CPA 安全性。
 \end{theorem}
@@ -254,19 +254,19 @@ LWE 之所以成为后量子密码标准（如 ML-KEM 与 ML-DSA）的基石，�
 (2) \textbf{IND-CPA 两步混合归约}：只需证明 $(A, \mathrm{Enc}_A(0))$ 与 $(A, \mathrm{Enc}_A(1))$ 计算不可区分（公钥方案中敌手可自行生成加密，语义安全等价于 IND-CPA）。
 \begin{itemize}
   \item \textbf{混合 $H_0 \to H_1$（替换公钥为均匀随机矩阵）}：将真实 LWE 公钥 $A=\binom{\bar{A}}{s^\top\bar{A}+e^\top}$ 替换为均匀随机矩阵 $A^*\stackrel{\$}{\leftarrow}\Z_q^{(n+1)\times m}$。任何以不可忽略优势区分 $H_0$ 与 $H_1$ 的敌手直接构成判别 $\mathrm{LWE}_{n,q,\chi,m}$ 的区分器。
-  \item \textbf{混合 $H_1$ 的统计隐藏（剩余哈希引理）}：在 $H_1$ 中，$A^*$ 均匀随机于 $\Z_q^{(n+1)\times m}$，而 $x\stackrel{\$}{\leftarrow}\{0,1\}^m$ 具有 $m$ 比特最小熵。映射族 $\{x\mapsto A^* x\bmod q\}$ 是 $\Z_q^{n+1}$ 上的通用哈希族；因 $2^m \ge q^{n+1}\cdot 2^{2\lambda}$，由剩余哈希引理（Leftover Hash Lemma），联合分布 $(A^*, A^* x\bmod q)$ 与 $\Z_q^{(n+1)\times m}\times\Z_q^{n+1}$ 上的真均匀分布 $(A^*, u)$ 的统计距离至多 $\frac{1}{2}\sqrt{q^{n+1}/2^m} \le 2^{-\lambda-1}$。在真均匀向量 $u$ 上加常数偏置 $(0,\dots,\mu\lfloor q/2\rfloor)^\top$ 分布完全不变，故无论 $\mu=0$ 或 $1$，挑战密文均与均匀分布统计不可区分！
+  \item \textbf{混合 $H_1$ 的统计隐藏（剩余哈希引理）}：在 $H_1$ 中，$A^*$ 均匀随机于 $\Z_q^{(n+1)\times m}$，而 $x\stackrel{\$}{\leftarrow}\{0,1\}^m$ 具有 $m$ 比特最小熵。映射族 $\{x\mapsto A^* x\bmod q\}$ 是 $\Z_q^{n+1}$ 上的通用哈希族；因 $2^m \ge q^{n+1}\cdot 2^{2\lambda}$，由剩余哈希引理（Leftover Hash Lemma），联合分布 $(A^*, A^* x\bmod q)$ 与 $\Z_q^{(n+1)\times m}\times\Z_q^{n+1}$ 上的真均匀分布 $(A^*, u)$ 的统计距离至多 $\frac{1}{2}\sqrt{q^{n+1}/2^m} \le 2^{-\lambda-1}$。在真均匀向量 $u$ 上加常数偏置 $(0,\dots,\mu\lfloor q/2\rfloor)^\top$ 分布完全不变，故无论 $\mu=0$ 或 $1$，挑战密文均与均匀分布统计不可区分。
 \end{itemize}
 联立两步即证方案 IND-CPA 安全。
 \end{proof}
 
-观察 Regev 密文：$c_1+c_2$ 的噪声仅线性相加 $e_1+e_2$，天然支持\textbf{同态加法}。但在 BGV/BFV 等第二代方案中，直接把密文视作关于 $s$ 的一次多项式相乘，既导致噪声呈乘积爆炸（$d$ 层乘法最坏达 $B^{2^d}$），又把秘密向量维度从 $s$ 膨胀至 $s\otimes s$，必须引入密钥切换（重线性化）与模数切换。第三代 \textbf{GSW 全同态加密}\idxtarget{idx:ch20-gsw-fhe}借助二进制小工具矩阵，把明文编码为密文矩阵的近似特征值，优雅地同时消除了密钥膨胀与对称噪声爆炸。
+观察 Regev 密文：$c_1+c_2$ 的噪声仅线性相加 $e_1+e_2$，天然支持\textbf{同态加法}。但在 BGV/BFV 等第二代方案中，直接把密文视作关于 $s$ 的一次多项式相乘，既导致噪声呈乘积级增长（$d$ 层乘法最坏达 $B^{2^d}$），又把秘密向量维度从 $s$ 膨胀至 $s\otimes s$，必须引入密钥切换（重线性化）与模数切换。第三代 \textbf{GSW 全同态加密}\idxtarget{idx:ch20-gsw-fhe}借助二进制小工具矩阵，把明文编码为密文矩阵的近似特征值，同时消除了密钥膨胀与对称噪声增长。
 
 \begin{theorem}[GSW 矩阵同态加密与不对称乘法噪声界]\label{thm:ch20-gsw}
-令 $\ell := \lceil\log_2 q\rceil$，$N := (n+1)\ell$。定义\term{二进制小工具矩阵} $G := I_{n+1}\otimes (1, 2, 4, \dots, 2^{\ell-1})\in\Z_q^{(n+1)\times N}$，以及确定性比特分解逆算子 $G^{-1}:\Z_q^{(n+1)\times N}\to\{0,1\}^{N\times N}$，其将矩阵每个元素展成 $\ell$ 位二进制列向量，恒满足 $G\cdot G^{-1}(M) \equiv M\pmod q$。设秘密向量 $t=(-s^\top, 1)^\top$ 与公钥矩阵 $\bar{A}\in\Z_q^{(n+1)\times m}$ 满足 $t^\top\bar{A} = e_0^\top\pmod q$。加密比特 $\mu\in\{0,1\}$ 时，随机抽 $R\stackrel{\$}{\leftarrow}\{0,1\}^{m\times N}$，输出密文矩阵
+令 $\ell \coloneqq \lceil\log_2 q\rceil$，$N \coloneqq (n+1)\ell$。定义\term{二进制小工具矩阵} $G \coloneqq I_{n+1}\otimes (1, 2, 4, \dots, 2^{\ell-1})\in\Z_q^{(n+1)\times N}$，以及确定性比特分解逆算子 $G^{-1}:\Z_q^{(n+1)\times N}\to\{0,1\}^{N\times N}$，其将矩阵每个元素展成 $\ell$ 位二进制列向量，恒满足 $G\cdot G^{-1}(M) \equiv M\pmod q$。设秘密向量 $t=(-s^\top, 1)^\top$ 与公钥矩阵 $\bar{A}\in\Z_q^{(n+1)\times m}$ 满足 $t^\top\bar{A} = e_0^\top\pmod q$。加密比特 $\mu\in\{0,1\}$ 时，随机抽 $R\stackrel{\$}{\leftarrow}\{0,1\}^{m\times N}$，输出密文矩阵
 \[
-  C := \mu G + \bar{A} R \pmod q \in \Z_q^{(n+1)\times N},
+  C \coloneqq \mu G + \bar{A} R \pmod q \in \Z_q^{(n+1)\times N},
 \]
-其满足近似左特征方程 $t^\top C \equiv \mu\, t^\top G + e_C^\top \pmod q$（其中初始噪声 $e_C^\top := e_0^\top R$）。对两份密文 $C_1, C_2$（对应明文 $\mu_1,\mu_2\in\{0,1\}$ 与噪声 $e_1, e_2$），定义同态加法 $C_+ := C_1+C_2\pmod q$、同态乘法 $C_\times := C_1\cdot G^{-1}(C_2)\pmod q$ 及同态 $\mathrm{NAND}$ 门 $C_{\mathrm{NAND}} := G - C_1\cdot G^{-1}(C_2)\pmod q$。则：
+其满足近似左特征方程 $t^\top C \equiv \mu\, t^\top G + e_C^\top \pmod q$（其中初始噪声 $e_C^\top \coloneqq e_0^\top R$）。对两份密文 $C_1, C_2$（对应明文 $\mu_1,\mu_2\in\{0,1\}$ 与噪声 $e_1, e_2$），定义同态加法 $C_+ \coloneqq C_1+C_2\pmod q$、同态乘法 $C_\times \coloneqq C_1\cdot G^{-1}(C_2)\pmod q$ 及同态 $\mathrm{NAND}$ 门 $C_{\mathrm{NAND}} \coloneqq G - C_1\cdot G^{-1}(C_2)\pmod q$。则：
 \begin{enumerate}
   \item $C_+$ 加密 $\mu_1+\mu_2$，噪声 $e_+ = e_1+e_2$；$C_\times$ 加密 $\mu_1\mu_2$，噪声满足
   \begin{equation}\label{eq:ch20-gsw-noise}
@@ -274,7 +274,7 @@ LWE 之所以成为后量子密码标准（如 ML-KEM 与 ML-DSA）的基石，�
     \qquad
     \|e_\times\|_\infty \le |\mu_1|\,\|e_2\|_\infty + N\,\|e_1\|_\infty.
   \end{equation}
-  \item 沿右结合链 $C^{(d)} := C_{\mathrm{fresh},d}\cdot G^{-1}(C^{(d-1)})$ 连续执行 $d$ 次二元比特乘法，噪声增长仅随深度\emph{线性累加}：$\|e^{(d)}\|_\infty \le (d N + 1) B_{\mathrm{fresh}}$（其中 $B_{\mathrm{fresh}}$ 为新鲜密文噪声上界），彻底摆脱 $B^{2^d}$ 双指数爆炸。
+  \item 沿右结合链 $C^{(d)} \coloneqq C_{\mathrm{fresh},d}\cdot G^{-1}(C^{(d-1)})$ 连续执行 $d$ 次二元比特乘法，噪声增长仅随深度\emph{线性累加}：$\|e^{(d)}\|_\infty \le (d N + 1) B_{\mathrm{fresh}}$（其中 $B_{\mathrm{fresh}}$ 为新鲜密文噪声上界），从而避免 $B^{2^d}$ 双指数增长。
 \end{enumerate}
 \end{theorem}
 
@@ -298,7 +298,7 @@ LWE 之所以成为后量子密码标准（如 ML-KEM 与 ML-DSA）的基石，�
 归纳即得 $\|e^{(d)}\|_\infty \le (d N + 1) B_{\mathrm{fresh}}$。
 \end{proof}
 
-若待求值电路深度超过预设的分层噪声预算，则需借助 Gentry \textbf{自举技术}（bootstrapping）：在公钥中额外附上私钥比特的加密副本（循环安全假设），每当密文噪声逼近 $q/4$ 之前，在密文域内同态执行该方案自身的\term{解密电路}\idxtarget{idx:ch20-decryption-circuit}（例如把浅层解密电路由 Barrington 定理译为多项式长度置换矩阵右结合连乘，利用定理~\ref{thm:ch20-gsw}(2) 仅耗多项式噪声！），即可将老密文刷新为保持同一明文、噪声重回初始小界的新鲜密文，实现无界深度全同态计算。
+若待求值电路深度超过预设的分层噪声预算，则需借助 Gentry \textbf{自举技术}（bootstrapping）：在公钥中额外附上私钥比特的加密副本（循环安全假设），每当密文噪声逼近 $q/4$ 之前，在密文域内同态执行该方案自身的\term{解密电路}\idxtarget{idx:ch20-decryption-circuit}（例如把浅层解密电路由 Barrington 定理译为多项式长度置换矩阵右结合连乘，利用定理~\ref{thm:ch20-gsw}(2) 仅耗多项式噪声），即可将老密文刷新为保持同一明文、噪声重回初始小界的新鲜密文，实现无界深度全同态计算。
 
 \begin{table}[htbp]
 \centering
@@ -315,17 +315,17 @@ GSW FHE & $\Z_q^{(n+1)\times N}$ 小工具 & 不对称准线性 & 无（特征�
 \end{tabular}
 \end{table}
 
-\begin{example}[噪声越过 $q/4$ 分界线的解密雪崩反例]\label{ex:ch20-overflow}
+\begin{example}[噪声越过 $q/4$ 分界线的解密失败反例]\label{ex:ch20-overflow}
 \begin{enumerate}
   \item \textbf{圆周舍入越界}：取 $q=64$，两编码中心为 $0$ 与 $32$，安全界为 $q/4=16$。若连续将 $8$ 份均加密 $0$、单份噪声为 $+2$ 的密文相加，总噪声恰达 $16$，落在 $0$ 与 $32$ 的正中分界线上；再加第 $9$ 份（噪声 $18$）时，到 $32$ 的圆周距离仅为 $14 < 18$，解密器立即把明文 $0$ 误判为 $1$。
-  \item \textbf{二次乘积雪崩}：考虑奇模数 $q=257$ 的奇偶编码模型 $c(s)\equiv m+2e\pmod{257}$（取居中代表元于 $[-128,128]$ 内按奇偶读出 $m$）。两密文 $c_1(s)=5=1+2\cdot 2$ 与 $c_2(s)=-3=1+2(-2)$ 均加密 $1$；相乘得 $-15$（奇数，仍正确给出 $1\cdot 1=1$）；若再平方一次，真实整数为 $(-15)^2=225$，越过半模 $128$ 经模 $257$ 居中折回为 $225-257=-32$——减去奇数 $257$ 瞬间翻转奇偶性，解密出错误的 $0$，此后即使刷新噪声也已无法挽回。
+  \item \textbf{二次乘积越界}：考虑奇模数 $q=257$ 的奇偶编码模型 $c(s)\equiv m+2e\pmod{257}$（取居中代表元于 $[-128,128]$ 内按奇偶读出 $m$）。两密文 $c_1(s)=5=1+2\cdot 2$ 与 $c_2(s)=-3=1+2(-2)$ 均加密 $1$；相乘得 $-15$（奇数，仍正确给出 $1\cdot 1=1$）；若再平方一次，真实整数为 $(-15)^2=225$，越过半模 $128$ 经模 $257$ 居中折回为 $225-257=-32$——减去奇数 $257$ 会直接翻转奇偶性，解密出错误的 $0$，此后即使刷新噪声也已无法挽回。
 \end{enumerate}
 \end{example}
 
 \begin{pitfall}[格算法与同态加密的三类典型陷阱]
 \begin{enumerate}
   \item \textbf{混淆实可逆与幺模整可逆}：对基矩阵右乘行列式为 $2$ 的整矩阵（如将某列乘 $2$）虽不改变实张成空间 $\R^n$，却使基本体积翻倍并丢失原格一半陪集；一切格基变换必须严格限于 $\mathrm{GL}_n(\Z)$。
-  \item \textbf{忽视模 $q$ 圆周拓扑与噪声边界}：在模 $q=64$ 下收到 $61$ 时，普通整数距离 $|61-0|=61$ 极大，但圆周距离 $\|61\|_{64}=3$ 极小，解密必须采用圆周距离；此外，自举刷新只能在当前密文尚未越过 $q/4$ 边界前执行，已经雪崩的密文自举后只会忠实保留翻转后的错误比特。
+  \item \textbf{忽视模 $q$ 圆周拓扑与噪声边界}：在模 $q=64$ 下收到 $61$ 时，普通整数距离 $|61-0|=61$ 极大，但圆周距离 $\|61\|_{64}=3$ 极小，解密必须采用圆周距离；此外，自举刷新只能在当前密文尚未越过 $q/4$ 边界前执行，已经越界的密文自举后只会保留翻转后的错误比特。
   \item \textbf{将 Ring-LWE 直接等同于标准 LWE}：尽管 Ring-LWE 可借负包裹 NTT 加速，其展开矩阵的行间存在强代数耦合，不能仅由矩阵展开推出其安全性等价于一般 LWE，须明确建立在理想格困难假设之上。
 \end{enumerate}
 \end{pitfall}
@@ -334,9 +334,9 @@ GSW FHE & $\Z_q^{(n+1)\times N}$ 小工具 & 不对称准线性 & 无（特征�
 \section{算法镜像：Python LLL 格约简、背包破译与 LWE/GSW 同态噪声追踪}\label{sec:ch20-code-mirror}
 % ----------------------------------------------------------------------------
 
-本节用 Python (NumPy，固定随机种子) 完整实现并验证本章两大核心算法引擎：
+本节用 Python (NumPy，固定随机种子) 完整实现并验证本章两类核心算法：
 \begin{enumerate}
-  \item 实现完整 $\delta=3/4$ LLL 格基约简算法，先在强倾斜 $4$ 维整基上验证行列式绝对值守恒、Lov\'asz 条件与首向量长度剧降；再构造例~\ref{ex:ch20-knapsack} 的 $8$ 维低密度子集和背包实例，展示 LLL 直接抽出全部 $8$ 个秘密比特。
+  \item 实现完整 $\delta=3/4$ LLL 格基约简算法，先在强倾斜 $4$ 维整基上验证行列式绝对值守恒、Lov\'asz 条件与首向量长度显著缩短；再构造例~\ref{ex:ch20-knapsack} 的 $8$ 维低密度子集和背包实例，展示 LLL 直接抽出全部 $8$ 个秘密比特。
   \item 实现定理~\ref{thm:ch20-regev-enc} 的玩具级 Regev LWE 同态加法（显式追踪累加噪声直至越过 $q/4$ 触发解密翻转）与定理~\ref{thm:ch20-gsw} 的 GSW 二进制小工具矩阵同态乘法与 $\mathrm{NAND}$ 门，实时打印右结合深链乘法中噪声无穷范数 $\|e\|_\infty$ 的线性受控增长，并断言每次解密均与明文布尔值完全一致。
 \end{enumerate}
 
@@ -510,21 +510,21 @@ LWE q=256 add err 60->dec=0, 70->dec=1
 GSW chain ||e||_inf (d=0..3): [5, 47, 81, 104]
 GSW dec(1^4)=1, NAND(1,1)=0
 \end{verbatim}
-程序完整复现了本章全部几何与密码现象：LLL 将强倾斜 $4$ 维基的首向量从 $101.00$ 骤压至精确最短向量 $1.00$，并在 $8$ 维子集和背包格上一步精确抽取全部秘密比特 $[1,0,1,1,0,1,0,1]$；在模 $q=256$（分界 $q/4=64$）的 LWE 加法链中，噪声 $60<64$ 仍准确译为 $0$，而跨界至 $70>64$ 立刻翻转成 $1$；在模 $q=4096$（分界 $1024$）的 GSW 矩阵同态右结合深链乘法中，噪声无穷范数依次按 $5\to 47\to 81\to 104$ 近线性稳步增长（远低于 $1024$ 阈值），最终四连乘与 $\mathrm{NAND}$ 门全部零差错解密。
+程序完整复现了本章全部几何与密码现象：LLL 将强倾斜 $4$ 维基的首向量从 $101.00$ 缩减至精确最短向量 $1.00$，并在 $8$ 维子集和背包格上一步精确抽取全部秘密比特 $[1,0,1,1,0,1,0,1]$；在模 $q=256$（分界 $q/4=64$）的 LWE 加法链中，噪声 $60<64$ 仍准确译为 $0$，而跨界至 $70>64$ 立刻翻转成 $1$；在模 $q=4096$（分界 $1024$）的 GSW 矩阵同态右结合深链乘法中，噪声无穷范数依次按 $5\to 47\to 81\to 104$ 近线性稳步增长（远低于 $1024$ 阈值），最终四连乘与 $\mathrm{NAND}$ 门全部零差错解密。
 
 \begin{masterbox}[多维视角与跨卷贯通：第五卷计算理论与现代密码的总汇合]
 至此，《超级计算理论》二十章由离散组合、逻辑极限、复杂度层级、量子计算一路抵达代数算法、纠错码、零知识证明与格密码，形成首尾闭环的完整知识网：
 \begin{enumerate}
-  \item \textbf{卷内四章协同（第~17--20 章）}：第~17 章的有限域负包裹 NTT 为本章 Ring-LWE 与全同态加密提供 $O(n\log n)$ 环乘法引擎；第~18 章的编码距离与有界译码思想在格中化身为最近向量（CVP）与 LWE 译码；第~19 章的 IND-CPA 混合归约与模拟证明框架则直接护航 Regev 与 GSW 的后量子语义安全。
-  \item \textbf{与第三卷、第六卷的跨卷对照}：格的 Gram 矩阵行列式与幺模等价源自卷三·第~1 章线性代数与卷三·第~5 章整环模论（并呼应卷三·第~11 章理想格与 Minkowski 界）；Gram--Schmidt 正交化与 QR 分解在卷六·第~2 章中允许任意连续正交变换，而格算法将其严格锁入离散群 $\mathrm{GL}_n(\Z)$，正因“离散整系数约束”，连续空间平凡的正交化骤然升格为计算困难的 SVP/CVP。
-  \item \textbf{前沿延展视野}：把本章 LWE/GSW 与第~19 章零知识证明融合，即催生基于格的后量子零知识证明与不可区分混淆（iO）前沿，连接起现代计算复杂性、代数几何与密码工程的最高峰。
+  \item \textbf{卷内四章协同（第~17--20 章）}：第~17 章的有限域负包裹 NTT 为本章 Ring-LWE 与全同态加密提供 $O(n\log n)$ 环乘法算法；第~18 章的编码距离与有界译码思想在格中对应于最近向量（CVP）与 LWE 译码；第~19 章的 IND-CPA 混合归约与模拟证明框架则直接用于证明 Regev 与 GSW 的后量子语义安全。
+  \item \textbf{与第三卷、第六卷的跨卷对照}：格的 Gram 矩阵行列式与幺模等价源自卷三·第~1 章线性代数与卷三·第~5 章整环模论（并呼应卷三·第~11 章理想格与 Minkowski 界）；Gram--Schmidt 正交化与 QR 分解在卷六·第~2 章中允许任意连续正交变换，而格算法将其严格锁入离散群 $\mathrm{GL}_n(\Z)$，正因“离散整系数约束”，连续空间中平凡的正交化问题转化为计算困难的 SVP/CVP。
+  \item \textbf{前沿延展视野}：把本章 LWE/GSW 与第~19 章零知识证明融合，即催生基于格的后量子零知识证明与不可区分混淆（iO）前沿，连接起现代计算复杂性、代数几何与密码工程的前沿方向。
 \end{enumerate}
 \end{masterbox}
 
 \begin{exercises}
   \item \label{ex:ch20-1}\easy 设对角基 $B=\mathrm{diag}(2,3)$ 与剪切基 $B'=\begin{pmatrix}2 & 6\\ 0 & 3\end{pmatrix}$。证明二者生成同一二维格 $\Lambda$，求出其基本体积 $\det(\Lambda)$ 与最短非零向量长度 $\lambda_1(\Lambda)$；再证明对任意满秩整数格 $\Lambda\subseteq\Z^n$，最短非零向量必然存在（不会出现无限逼近下确界而取不到的情形）。
   \item \label{ex:ch20-2}\easy 将定理~\ref{thm:ch20-minkowski}（Minkowski 凸体定理）应用于二维欧氏闭圆盘 $B_2(0, R)$，证明任意二维满秩格 $\Lambda\subset\R^2$ 均满足 $\lambda_1(\Lambda)\le 2\sqrt{\det(\Lambda)/\pi}$；并与二维六角正三角格（基 $b_1=(1,0), b_2=(1/2, \sqrt{3}/2)$）的实际比值 $\lambda_1(\Lambda)/\sqrt{\det(\Lambda)}$ 比较。
-  \item \label{ex:ch20-3}\med 设模数 $q=64$，定义模 $q$ 圆周距离 $\|a\|_q := \min_{k\in\Z}|a-kq|$。证明圆周距离满足三角不等式 $\|a+b\|_q \le \|a\|_q + \|b\|_q$；进而判断：当两份 LWE 密文各自的绝对噪声满足 $|e_1|, |e_2|\le 7$ 时，其和能否在最近中心译码下保证无误？若放宽至 $|e_1|,|e_2|\le 8$ 会发生什么？
+  \item \label{ex:ch20-3}\med 设模数 $q=64$，定义模 $q$ 圆周距离 $\|a\|_q \coloneqq \min_{k\in\Z}|a-kq|$。证明圆周距离满足三角不等式 $\|a+b\|_q \le \|a\|_q + \|b\|_q$；进而判断：当两份 LWE 密文各自的绝对噪声满足 $|e_1|, |e_2|\le 7$ 时，其和能否在最近中心译码下保证无误？若放宽至 $|e_1|,|e_2|\le 8$ 会发生什么？
   \item \label{ex:ch20-4}\med 设满秩格 $\Lambda=\mathcal{L}(B)\subset\R^n$，证明其对偶格 $\Lambda^* = \mathcal{L}(B^{-\top})$ 且 $\det(\Lambda^*)=\det(\Lambda)^{-1}$；再直接由定义与 Cauchy--Schwarz 不等式证明转移下界 $\lambda_1(\Lambda)\cdot\lambda_n(\Lambda^*) \ge 1$（说明在 $\Z^n$ 上取等），并构造二维反例证明若将 $\lambda_n(\Lambda^*)$ 替换为 $\lambda_1(\Lambda^*)$ 则乘积 $\lambda_1(\Lambda)\cdot\lambda_1(\Lambda^*)$ 可任意趋近于 $0$。
   \item \label{ex:ch20-5}\hard 设 $B=[b_1,\dots,b_n]$ 为满秩格 $\Lambda$ 的 $\delta$-LLL 约简基（取 $\delta=3/4$）。在定理~\ref{thm:ch20-lll-approx} 的基础上进一步证明：(1) 对每个 $1\le j\le n$ 均有 $\|b_j\|_2^2 \le 2^{j-1}\|b_j^*\|_2^2$；(2) 正交缺陷满足 $\prod_{i=1}^n \|b_i\|_2 \le 2^{n(n-1)/4}\det(\Lambda)$；(3) 对全部逐次极小值成立 $\|b_j\|_2 \le 2^{(n-1)/2}\lambda_j(\Lambda)$（$1\le j\le n$）。
   \item \label{ex:ch20-6}\codeex 编写自包含 Python（NumPy）程序，在完整 LLL 约简基础上实现例~\ref{ex:ch20-babai} 的 Babai 最近平面译码算法：构造下三角强倾斜三维整格基 $B=3\begin{pmatrix}1 & 0 & 0\\ 10 & 1 & 0\\ 101 & 10 & 1\end{pmatrix}$（列向量严重失衡，最短向量长仍为 $3$），在 $100$ 次随机实验（固定种子）中向随机格点叠加均方小扰动 $\eta\sim\mathrm{Unif}([-0.8, 0.8]^3)$，对比在原始倾斜基上直接运行 Babai 与先经 LLL 约简再运行 Babai 的精确格点恢复成功率。

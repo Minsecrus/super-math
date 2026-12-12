@@ -12,7 +12,7 @@
   \item $\lambda < 0$：$t \in (\frac{1}{2\lambda}, +\infty)$（正向对一切 $t \ge 0$ 永存扩张）。
 \end{itemize}
 
-(b) 记 $r^2 = x^2 + y^2$，则 $\rho^2 = (1 + r^2)^{-1}$，$\ln\rho = -\frac{1}{2}\ln(1 + r^2)$。利用极坐标欧氏拉普拉斯算子 $\Delta_{\mathrm{Euc}} f(r) = f'' + \frac{1}{r}f'$ 计算：
+(b) 记 $r^2 = x^2 + y^2$，则 $\rho^2 = (1 + r^2)^{-1}$，$\ln\rho = -\frac{1}{2}\ln(1 + r^2)$。利用极坐标欧氏 Laplace 算子 $\Delta_{\mathrm{Euc}} f(r) = f'' + \frac{1}{r}f'$ 计算：
 \[
 (\ln\rho)' = -\frac{r}{1 + r^2}, \qquad
 \Delta_{\mathrm{Euc}}\ln\rho = -\frac{1 - r^2}{(1 + r^2)^2} - \frac{1}{1 + r^2} = -\frac{2}{(1 + r^2)^2}.
@@ -30,7 +30,7 @@
 = \left.\frac{-4 e^{4s}(1 + r^2)}{(e^{4s} + r^2)^2}\right|_{s=0} g_0
 = -\frac{4}{1 + r^2} g_0 = -2\Ric(g_0).
 \]
-又 $Y$ 是梯度场：取 $f := -\ln(1 + r^2)$，则 $\grad_{g_0} f = (1 + r^2)\,\partial_r f\,\partial_r = -2r\,\partial_r = Y$，于是 $\LieL_Y g_0 = 2\Hess_{g_0} f$，上式即 $\Ric(g_0) + \Hess_{g_0} f = 0$。因此满足稳态（$\lambda = 0$）梯度 Ricci 孤立子方程~\eqref{eq:ch6-soliton}（以 $r = \sinh s$ 代入即 $f = -2\ln\cosh s$，与正文一致）。
+又 $Y$ 是梯度场：取 $f \coloneqq -\ln(1 + r^2)$，则 $\grad_{g_0} f = (1 + r^2)\,\partial_r f\,\partial_r = -2r\,\partial_r = Y$，于是 $\LieL_Y g_0 = 2\Hess_{g_0} f$，上式即 $\Ric(g_0) + \Hess_{g_0} f = 0$。因此满足稳态（$\lambda = 0$）梯度 Ricci 孤立子方程~\eqref{eq:ch6-soliton}（以 $r = \sinh s$ 代入即 $f = -2\ln\cosh s$，与正文一致）。
 \end{solution}
 
 \begin{solution}[6.2]
@@ -95,7 +95,7 @@ R_{\mu\nu} = 8\pi G T_{\mu\nu} + \frac{1}{2}(4\Lambda - 8\pi G T) g_{\mu\nu} - \
 \end{solution}
 
 \begin{solution}[6.5]
-(a) 先设 $\tau = 1/2$，兼容条件为 $\int_{\R^n} (2\pi)^{-n/2} e^{-f}\,\dd x = 1$。令 $v(x) := e^{|x|^2/4 - f(x)/2}$，则 $v^2\,\dd\mu = (2\pi)^{-n/2} e^{-f}\,\dd x$，故 $\int_{\R^n} v^2\,\dd\mu = 1$。计算梯度模长：
+(a) 先设 $\tau = 1/2$，兼容条件为 $\int_{\R^n} (2\pi)^{-n/2} e^{-f}\,\dd x = 1$。令 $v(x) \coloneqq e^{|x|^2/4 - f(x)/2}$，则 $v^2\,\dd\mu = (2\pi)^{-n/2} e^{-f}\,\dd x$，故 $\int_{\R^n} v^2\,\dd\mu = 1$。计算梯度模长：
 \[
 \nabla v = \frac{1}{2}(x - \nabla f) v \implies |\nabla v|^2\,\dd\mu
 = \left(\frac{|x|^2}{4} - \frac{x \cdot \nabla f}{2} + \frac{|\nabla f|^2}{4}\right) e^{-f} \frac{\dd x}{(2\pi)^{n/2}}.

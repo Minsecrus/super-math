@@ -40,7 +40,7 @@
 > [!IMPORTANT] 定理 11.6（整基的存在）
 > 设 $K$ 为 $n$ 次数域。则 ${\mathcal{O}}_K$ 是秩 $n$ 的自由 ${\mathbb{Z}}$-模；${\mathcal{O}}_K$ 的每个非零理想 ${\mathfrak{a}}$ 也是秩 $n$ 的自由 ${\mathbb{Z}}$-模，${\mathfrak{a}} \cap {\mathbb{Z}} \neq 0$，且 ${\mathcal{O}}_K/{\mathfrak{a}}$ 有限。
 
-**证明.** 对 $\beta \in K$，若 $m$ 是其极小多项式系数的公分母，则 $m\beta$ 满足首一整系数方程，$m\beta \in {\mathcal{O}}_K$。于是可取 $K/{\mathbb{Q}}$ 的一组基 $\beta_1, \dots, \beta_n \in {\mathcal{O}}_K$。由引理 11.5(2) 迹形式非退化，存在对偶基 $\beta_1^\vee, \dots, \beta_n^\vee$ 使 $\operatorname{Tr}(\beta_i\beta_j^\vee) = \delta_{ij}$。对 $\alpha \in {\mathcal{O}}_K$ 写 $\alpha = \sum_jc_j\beta_j^\vee$，则 $c_j = \operatorname{Tr}(\alpha\beta_j) \in {\mathbb{Z}}$（引理 11.5(3)）。故 $\bigoplus_i{\mathbb{Z}}\beta_i \subseteq {\mathcal{O}}_K \subseteq \bigoplus_j{\mathbb{Z}}\beta_j^\vee$；有限生成自由 Abel 群的子群自由，秩夹在两端之间，故 ${\mathcal{O}}_K \cong {\mathbb{Z}}^n$。若 $0 \neq \alpha \in {\mathfrak{a}}$，则 $\operatorname{N}(\alpha)/\alpha = \prod_{\sigma \neq \mathrm{id}}\sigma(\alpha)$ 属于 $K$ 且在 ${\mathbb{Z}}$ 上整，故属于 ${\mathcal{O}}_K$，于是 $m \coloneqq |\operatorname{N}(\alpha)|$ 是 ${\mathfrak{a}} \cap {\mathbb{Z}}$ 的非零元，$m{\mathcal{O}}_K \subseteq {\mathfrak{a}} \subseteq {\mathcal{O}}_K$。所以 ${\mathfrak{a}}$ 是秩 $n$ 的自由模，${\mathcal{O}}_K/{\mathfrak{a}}$ 是 ${\mathcal{O}}_K/m{\mathcal{O}}_K \cong ({\mathbb{Z}}/m)^n$ 的商，从而有限。 $\blacksquare$
+**证明.** 对 $\beta \in K$，若 $m$ 是其极小多项式系数的公分母，则 $m\beta$ 满足首一整系数方程，$m\beta \in {\mathcal{O}}_K$。于是可取 $K/{\mathbb{Q}}$ 的一组基 $\beta_1, \dots, \beta_n \in {\mathcal{O}}_K$。由引理 11.5(2) 迹形式非退化，存在对偶基 $\beta_1^\vee, \dots, \beta_n^\vee$ 使 $\operatorname{Tr}(\beta_i\beta_j^\vee) = \delta_{ij}$。对 $\alpha \in {\mathcal{O}}_K$ 写 $\alpha = \sum_jc_j\beta_j^\vee$，则 $c_j = \operatorname{Tr}(\alpha\beta_j) \in {\mathbb{Z}}$（引理 11.5(3)）。故 $\bigoplus_i{\mathbb{Z}}\beta_i \subseteq {\mathcal{O}}_K \subseteq \bigoplus_j{\mathbb{Z}}\beta_j^\vee$；有限生成自由阿贝尔群的子群自由，秩夹在两端之间，故 ${\mathcal{O}}_K \cong {\mathbb{Z}}^n$。若 $0 \neq \alpha \in {\mathfrak{a}}$，则 $\operatorname{N}(\alpha)/\alpha = \prod_{\sigma \neq \mathrm{id}}\sigma(\alpha)$ 属于 $K$ 且在 ${\mathbb{Z}}$ 上整，故属于 ${\mathcal{O}}_K$，于是 $m \coloneqq |\operatorname{N}(\alpha)|$ 是 ${\mathfrak{a}} \cap {\mathbb{Z}}$ 的非零元，$m{\mathcal{O}}_K \subseteq {\mathfrak{a}} \subseteq {\mathcal{O}}_K$。所以 ${\mathfrak{a}}$ 是秩 $n$ 的自由模，${\mathcal{O}}_K/{\mathfrak{a}}$ 是 ${\mathcal{O}}_K/m{\mathcal{O}}_K \cong ({\mathbb{Z}}/m)^n$ 的商，从而有限。 $\blacksquare$
 
 ${\mathcal{O}}_K$ 的一组 ${\mathbb{Z}}$-基 $\omega_1, \dots, \omega_n$ 称为 $K$ 的**整基**（integral basis）。两组整基之间的过渡矩阵属于 $\mathrm{GL}_n({\mathbb{Z}})$，行列式为 $\pm 1$，故 $d_K \coloneqq D(\omega_1, \dots, \omega_n) \in {\mathbb{Z}}\setminus\{0\}$ 与整基的选取无关，称为 $K$ 的判别式。由 Smith 标准型（第 5.1 节），${\mathbb{Z}}^n$ 中满秩子格的指数等于过渡矩阵行列式的绝对值，于是对生成 $K$ 的 $\alpha \in {\mathcal{O}}_K$（极小多项式为 $f$）有 $\operatorname{disc}(f) = D(1, \alpha, \dots, \alpha^{n-1}) = [{\mathcal{O}}_K : {\mathbb{Z}}[\alpha]]^2\,d_K$。对二次域，$D(1, \sqrt d) = \det\left(\begin{smallmatrix} 2 & 0\\ 0 & 2d\end{smallmatrix}\right) = 4d$，$D\bigl(1, \frac{1+\sqrt d}{2}\bigr) = \det\left(\begin{smallmatrix} 2 & 1\\ 1 & \frac{1+d}{2}\end{smallmatrix}\right) = d$，故 $d \equiv 2, 3 \pmod 4$ 时 $d_K = 4d$，$d \equiv 1 \pmod 4$ 时 $d_K = d$。
 
@@ -92,14 +92,14 @@ ${\mathcal{O}}_K$ 的一组 ${\mathbb{Z}}$-基 $\omega_1, \dots, \omega_n$ 称�
 若 $IJ = A$，则 $J \subseteq (A:I)$ 且 $A = IJ \subseteq I(A:I) \subseteq A$，于是 $J = J\cdot I(A:I) = (A:I)$：逆若存在必为 $(A:I)$，记作 $I^{-1}$。非零主分式理想 $xA$ 总可逆，逆为 $x^{-1}A$。
 
 > [!IMPORTANT] 定理 11.15（Dedekind 整环中分式理想可逆）
-> 设 $A$ 是 Dedekind 整环。则 $A$ 的每个分式理想 $I$ 都可逆，$I^{-1} = (A:I)$；分式理想全体在乘法下构成 Abel 群 $\mathcal{I}_A$，单位元为 $A$。
+> 设 $A$ 是 Dedekind 整环。则 $A$ 的每个分式理想 $I$ 都可逆，$I^{-1} = (A:I)$；分式理想全体在乘法下构成阿贝尔群 $\mathcal{I}_A$，单位元为 $A$。
 
 **证明.** $I(A:I) \subseteq A$ 是理想。设它不等于 $A$，则它含于某极大理想 ${\mathfrak{m}}$。$A$ 是 Noether 的，故 $dI$ 有限生成，$I = (a_1, \dots, a_r)$。由命题 11.12，$A_{\mathfrak{m}}$ 是 DVR，其分式理想 $IA_{\mathfrak{m}}$ 是主的；$IA_{\mathfrak{m}}$ 的元素形如 $y/s$（$y \in I$，$s \notin {\mathfrak{m}}$），故可取生成元 $y \in I$，$IA_{\mathfrak{m}} = yA_{\mathfrak{m}}$。于是 $a_i/y \in A_{\mathfrak{m}}$，写 $a_i/y = c_i/s_i$，$c_i \in A$，$s_i \notin {\mathfrak{m}}$。令 $s = s_1\cdots s_r \notin {\mathfrak{m}}$，则 $(s/y)a_i \in A$ 对一切 $i$ 成立，即 $s/y \in (A:I)$，从而 $s = y\cdot(s/y) \in I(A:I) \subseteq {\mathfrak{m}}$，矛盾。 $\blacksquare$
 
 ### 11.1.4 理想的唯一分解
 
 > [!IMPORTANT] 定理 11.16（理想唯一分解）
-> 设 $A$ 是 Dedekind 整环。$A$ 的每个非零真理想都可写成 ${\mathfrak{a}} = {\mathfrak{p}}_1^{e_1}\cdots{\mathfrak{p}}_g^{e_g}$（${\mathfrak{p}}_i$ 为互异非零素理想，$e_i \geq 1$），且这种写法在不计次序的意义下唯一。因此 $\mathcal{I}_A$ 是以非零素理想为基的自由 Abel 群：每个分式理想唯一地写成 $I = \prod_{\mathfrak{p}}{\mathfrak{p}}^{v_{\mathfrak{p}}(I)}$，$v_{\mathfrak{p}}(I) \in {\mathbb{Z}}$ 只对有限个 ${\mathfrak{p}}$ 非零。
+> 设 $A$ 是 Dedekind 整环。$A$ 的每个非零真理想都可写成 ${\mathfrak{a}} = {\mathfrak{p}}_1^{e_1}\cdots{\mathfrak{p}}_g^{e_g}$（${\mathfrak{p}}_i$ 为互异非零素理想，$e_i \geq 1$），且这种写法在不计次序的意义下唯一。因此 $\mathcal{I}_A$ 是以非零素理想为基的自由阿贝尔群：每个分式理想唯一地写成 $I = \prod_{\mathfrak{p}}{\mathfrak{p}}^{v_{\mathfrak{p}}(I)}$，$v_{\mathfrak{p}}(I) \in {\mathbb{Z}}$ 只对有限个 ${\mathfrak{p}}$ 非零。
 
 **证明.** **第一步**：若 $0 \neq {\mathfrak{a}} \subseteq {\mathfrak{p}}$，${\mathfrak{p}}$ 极大，则 ${\mathfrak{a}} \subsetneq {\mathfrak{p}}^{-1}{\mathfrak{a}} \subseteq A$。后一包含由 ${\mathfrak{p}}^{-1}{\mathfrak{a}} \subseteq {\mathfrak{p}}^{-1}{\mathfrak{p}} = A$ 得到。若 ${\mathfrak{p}}^{-1}{\mathfrak{a}} = {\mathfrak{a}}$：因 ${\mathfrak{p}}^{-1} \neq A$（否则 $A = {\mathfrak{p}}{\mathfrak{p}}^{-1} = {\mathfrak{p}}$），取 $x \in {\mathfrak{p}}^{-1}\setminus A$，则 $x{\mathfrak{a}} \subseteq {\mathfrak{a}}$，而 ${\mathfrak{a}}$ 是有限生成忠实 $A$-模，由行列式技巧 $x$ 在 $A$ 上整，于是 $x \in A$，矛盾。
 
@@ -131,7 +131,7 @@ $$
 (6) = {\mathfrak{p}}_2^2\,{\mathfrak{p}}_3\,{\mathfrak{p}}_3' = ({\mathfrak{p}}_2{\mathfrak{p}}_3)({\mathfrak{p}}_2{\mathfrak{p}}_3'),
 $$
 
-  $6 = 2\cdot 3$ 与 $6 = (1+\sqrt{-5})(1-\sqrt{-5})$ 只是同一组素理想的两种组合。${\mathfrak{p}}_2$ 不是主理想：若 ${\mathfrak{p}}_2 = (\alpha)$，则 $(\alpha^2) = (2)$，而 $A^\times = \{\pm 1\}$，故 $\alpha^2 = \pm 2$，$\operatorname{N}(\alpha) = 2$，即 $a^2 + 5b^2 = 2$，无解。同理若 ${\mathfrak{p}}_3 = (\alpha)$，则 ${\mathfrak{p}}_3' = (\bar\alpha)$，$(3) = (\alpha\bar\alpha)$，$a^2 + 5b^2 = 3$，无解。
+  $6 = 2\cdot 3$ 与 $6 = (1+\sqrt{-5})(1-\sqrt{-5})$ 只是同一组素理想的两种组合。${\mathfrak{p}}_2$ 不是主理想：若 ${\mathfrak{p}}_2 = (\alpha)$，则 $(\alpha^2) = (2) $，而 $A^\times = \{\pm 1\}$，故 $\alpha^2 = \pm 2$，$\operatorname{N}(\alpha) = 2$，即 $a^2 + 5b^2 = 2$，无解。同理若 ${\mathfrak{p}}_3 = (\alpha)$，则 ${\mathfrak{p}}_3' = (\bar\alpha)$，$(3) = (\alpha\bar\alpha)$，$a^2 + 5b^2 = 3$，无解。
 
 ## 11.2 类群、单位与素理想分解
 
@@ -198,7 +198,7 @@ Minkowski 凸体定理给出格中最短非零向量长度的上界，其在格�
 
 #### 例 11.26（几个虚二次域的类群）
 
-  (1) 对 $K = {\mathbb{Q}}(i), {\mathbb{Q}}(\sqrt{-2}), {\mathbb{Q}}(\sqrt{-3}), {\mathbb{Q}}(\sqrt{-7})$，$|d_K| = 4, 8, 3, 7$，界 $\frac2\pi|d_K|^{1/2}$ 依次约为 $1.27, 1.80, 1.10, 1.68$，均小于 $2$，每个类都含 ${\mathcal{O}}_K$，故 $h_K = 1$。(2) $K = {\mathbb{Q}}(\sqrt{-5})$，$d_K = -20$，界约为 $2.85$。每个类含范数 $\leq 2$ 的整理想，即 ${\mathcal{O}}_K$ 或范数为 $2$ 的素理想；后者含 $2$，整除 $(2) = {\mathfrak{p}}_2^2$，只能是 ${\mathfrak{p}}_2$。由例 11.18，${\mathfrak{p}}_2$ 非主而 ${\mathfrak{p}}_2^2 = (2)$，故 $\operatorname{Cl}({\mathbb{Q}}(\sqrt{-5})) \cong {\mathbb{Z}}/2$，由 $[{\mathfrak{p}}_2]$ 生成；又 ${\mathfrak{p}}_2{\mathfrak{p}}_3 = (1+\sqrt{-5})$ 给出 $[{\mathfrak{p}}_3] = [{\mathfrak{p}}_2]^{-1} = [{\mathfrak{p}}_2]$。
+  (1) 对 $K = {\mathbb{Q}}(i), {\mathbb{Q}}(\sqrt{-2}), {\mathbb{Q}}(\sqrt{-3}), {\mathbb{Q}}(\sqrt{-7})$，$|d_K| = 4, 8, 3, 7$，界 $\frac2\pi|d_K|^{1/2}$ 依次约为 $1.27, 1.80, 1.10, 1.68$，均小于 $2$，每个类都含 ${\mathcal{O}}_K$，故 $h_K = 1$。(2) $K = {\mathbb{Q}}(\sqrt{-5})$，$d_K = -20$，界约为 $2.85$。每个类含范数 $\leq 2$ 的整理想，即 ${\mathcal{O}}_K$ 或范数为 $2$ 的素理想；后者含 $2$，整除 $(2) = {\mathfrak{p}}_2^2$，只能是 ${\mathfrak{p}}_2$。由例 11.18，${\mathfrak{p}}_2$ 非主而 ${\mathfrak{p}}_2^2 = (2) $，故 $\operatorname{Cl}({\mathbb{Q}}(\sqrt{-5})) \cong {\mathbb{Z}}/2$，由 $[{\mathfrak{p}}_2]$ 生成；又 ${\mathfrak{p}}_2{\mathfrak{p}}_3 = (1+\sqrt{-5})$ 给出 $[{\mathfrak{p}}_3] = [{\mathfrak{p}}_2]^{-1} = [{\mathfrak{p}}_2]$。
 
 ### 11.2.2 Dirichlet 单位定理与 Pell 方程
 
@@ -394,7 +394,7 @@ Hasse–Minkowski 定理对更高次的型不成立。Selmer 的例子 $3x^3 + 4
 
 证明从略：关键在于对每个理想类计数范数不超过 $x$ 的整理想，借助对数嵌入的基本区域把它化为格点计数，主项系数为 $2^{r_1}(2\pi)^{r_2}R_K/(w_K|d_K|^{1/2})$，与类无关，乘以 $h_K$ 即得留数。$K = {\mathbb{Q}}$ 时得 $\zeta$ 的留数 $1$（卷二·第 8 章）。对 $K = {\mathbb{Q}}(i)$，由例 11.35(1)，$p \equiv 1 \pmod 4$ 的 Euler 因子为 $(1 - p^{-s})^{-2}$，$p \equiv 3$ 的为 $(1 - p^{-2s})^{-1}$，$p = 2$ 的为 $(1 - 2^{-s})^{-1}$，故 $\zeta_{{\mathbb{Q}}(i)}(s) = \zeta(s)L(s, \chi_{-4})$，$\chi_{-4}$ 为模 $4$ 的非平凡特征标。留数为 $L(1, \chi_{-4}) = 1 - \frac13 + \frac15 - \cdots = \frac\pi4$，公式右端为 $\frac{2\pi\cdot 1\cdot 1}{4\cdot 2} = \frac\pi4$。一般虚二次域给出 Dirichlet 类数公式 $h_K = \frac{w_K|d_K|^{1/2}}{2\pi}L(1, \chi_{d_K})$。
 
-设 $L/K$ 是数域的 Galois 扩张，${\mathfrak{P}} \mid {\mathfrak{p}}$ 且 ${\mathfrak{p}}$ 在 $L$ 中不分歧。存在唯一的 $\operatorname{Frob}_{\mathfrak{P}} \in \operatorname{Gal}(L/K)$ 使 $\operatorname{Frob}_{\mathfrak{P}}({\mathfrak{P}}) = {\mathfrak{P}}$ 且 $\operatorname{Frob}_{\mathfrak{P}}(x) \equiv x^{\operatorname{N}({\mathfrak{p}})} \pmod{\mathfrak{P}}$ 对一切 $x \in {\mathcal{O}}_L$ 成立，其阶为 $f({\mathfrak{P}}/{\mathfrak{p}})$（证明要点：稳定 ${\mathfrak{P}}$ 的分解群满射到剩余域扩张的 Galois 群，不分歧时为同构，后者由 Frobenius 自同构生成）。${\mathfrak{P}}$ 换成 $\sigma{\mathfrak{P}}$ 时 $\operatorname{Frob}$ 被共轭；$\operatorname{Gal}(L/K)$ 为 Abel 群时它只依赖于 ${\mathfrak{p}}$，记为 **Artin 符号**（Artin symbol）$({\mathfrak{p}}, L/K)$。由命题 11.36，$(p, {\mathbb{Q}}(\zeta_m)/{\mathbb{Q}}) = \sigma_p$。Chebotarev 密度定理（陈述）断言：对 $\operatorname{Gal}(L/K)$ 的共轭类 $C$，Frobenius 落在 $C$ 中的素理想的密度为 $|C|/[L:K]$。
+设 $L/K$ 是数域的 Galois 扩张，${\mathfrak{P}} \mid {\mathfrak{p}}$ 且 ${\mathfrak{p}}$ 在 $L$ 中不分歧。存在唯一的 $\operatorname{Frob}_{\mathfrak{P}} \in \operatorname{Gal}(L/K)$ 使 $\operatorname{Frob}_{\mathfrak{P}}({\mathfrak{P}}) = {\mathfrak{P}}$ 且 $\operatorname{Frob}_{\mathfrak{P}}(x) \equiv x^{\operatorname{N}({\mathfrak{p}})} \pmod{\mathfrak{P}}$ 对一切 $x \in {\mathcal{O}}_L$ 成立，其阶为 $f({\mathfrak{P}}/{\mathfrak{p}})$（证明要点：稳定 ${\mathfrak{P}}$ 的分解群满射到剩余域扩张的 Galois 群，不分歧时为同构，后者由 Frobenius 自同构生成）。${\mathfrak{P}}$ 换成 $\sigma{\mathfrak{P}}$ 时 $\operatorname{Frob}$ 被共轭；$\operatorname{Gal}(L/K)$ 为阿贝尔群时它只依赖于 ${\mathfrak{p}}$，记为 **Artin 符号**（Artin symbol）$({\mathfrak{p}}, L/K)$。由命题 11.36，$(p, {\mathbb{Q}}(\zeta_m)/{\mathbb{Q}}) = \sigma_p$。Chebotarev 密度定理（陈述）断言：对 $\operatorname{Gal}(L/K)$ 的共轭类 $C$，Frobenius 落在 $C$ 中的素理想的密度为 $|C|/[L:K]$。
 
 > [!IMPORTANT] 定理 11.52（Artin 互反律）
 > 设 $L/K$ 是数域的有限 Abel 扩张，$S$ 为在 $L$ 中分歧的素理想集合，$\mathcal{I}_K^S$ 为与 $S$ 互素的分式理想群。则存在模 $\mathfrak{f}$（${\mathcal{O}}_K$ 的整理想与若干实位的形式积，其素因子恰为 $S$ 中的素理想），使 Artin 映射

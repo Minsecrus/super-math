@@ -14,12 +14,12 @@
 ### 13.1.1 导出函子上同调与 Čech 上同调
 
 > [!NOTE] 定义 13.1（层上同调）
-> 设 $X$ 为拓扑空间，${\mathbf{Ab}}(X)$ 为 $X$ 上 Abel 群层的范畴（层与 Topos 的一般理论见卷一·第 11 章）；它是有足够多内射对象的 Abel 范畴，整体截面函子 $\Gamma(X,-)\colon {\mathbf{Ab}}(X) \to {\mathbf{Ab}}$ 左正合。层 $F$ 的第 $i$ 个**层上同调群**（sheaf cohomology group）定义为右导出函子 $H^i(X, F) \coloneqq R^i\Gamma(X, F)$：取内射分解 $0 \to F \to I^0 \to I^1 \to \cdots$，$H^i(X, F)$ 是复形 $\Gamma(X, I^\bullet)$ 的第 $i$ 个上同调。
+> 设 $X$ 为拓扑空间，${\mathbf{Ab}}(X)$ 为 $X$ 上阿贝尔群层的范畴（层与 Topos 的一般理论见卷一·第 11 章）；它是有足够多内射对象的阿贝尔范畴，整体截面函子 $\Gamma(X,-)\colon {\mathbf{Ab}}(X) \to {\mathbf{Ab}}$ 左正合。层 $F$ 的第 $i$ 个**层上同调群**（sheaf cohomology group）定义为右导出函子 $H^i(X, F) \coloneqq R^i\Gamma(X, F)$：取内射分解 $0 \to F \to I^0 \to I^1 \to \cdots$，$H^i(X, F)$ 是复形 $\Gamma(X, I^\bullet)$ 的第 $i$ 个上同调。
 
 由导出函子的一般性质：$H^0(X, F) = \Gamma(X, F)$；层的短正合列 $0 \to F' \to F \to F'' \to 0$ 函子性地给出长正合列 $\cdots \to H^i(X, F) \to H^i(X, F'') \xrightarrow{\delta} H^{i+1}(X, F') \to \cdots$。若 $(X, {\mathcal{O}}_X)$ 为环化空间，用内射 ${\mathcal{O}}_X$-模分解计算得到同一组群（内射 ${\mathcal{O}}_X$-模是松弛层，而松弛层是 $\Gamma$-零调的），且当 $X$ 为 $k$-概形、$F$ 为 ${\mathcal{O}}_X$-模时 $H^i(X, F)$ 自然是 $k$-向量空间，记 $h^i(X, F) = \dim_k H^i(X, F)$。导出函子便于建立理论，计算则依赖 Čech 复形。
 
 > [!NOTE] 定义 13.2（Čech 复形）
-> 设 $\mathcal U = \{U_0, \dots, U_r\}$ 为 $X$ 的有限开覆盖，$F$ 为 Abel 群层，记 $U_{i_0 \cdots i_p} = U_{i_0} \cap \cdots \cap U_{i_p}$。令 $\check C^p(\mathcal U, F) = \prod_{i_0 < \cdots < i_p} F(U_{i_0\cdots i_p})$，微分为
+> 设 $\mathcal U = \{U_0, \dots, U_r\}$ 为 $X$ 的有限开覆盖，$F$ 为阿贝尔群层，记 $U_{i_0 \cdots i_p} = U_{i_0} \cap \cdots \cap U_{i_p}$。令 $\check C^p(\mathcal U, F) = \prod_{i_0 < \cdots < i_p} F(U_{i_0\cdots i_p})$，微分为
 >
 > $$
 > (dc)_{i_0\cdots i_{p+1}} = \sum_{s=0}^{p+1} (-1)^s\, c_{i_0 \cdots \widehat{i_s} \cdots i_{p+1}}\big|_{U_{i_0\cdots i_{p+1}}}.
@@ -163,7 +163,7 @@ $$
 
 ### 13.2.2 曲线、除子与亏格
 
-本节余下部分中，**曲线**（curve）指域 $k$ 上光滑、射影、几何整的一维概形 $C$。每个闭点 $P$ 的局部环是离散赋值环，赋值记为 $\operatorname{ord}_P$。除子群 $\operatorname{Div}(C)$ 是闭点生成的自由 Abel 群，$\deg \sum n_P P = \sum n_P [\kappa(P):k]$。非零有理函数 $f$ 给出主除子 $\operatorname{div}(f) = \sum \operatorname{ord}_P(f) P$；非常值 $f$ 定义有限态射 $f\colon C \to {\mathbb{P}}^1$，其次数 $[k(C):k(f)]$ 等于极点除子 $(f)_\infty$ 的次数，也等于零点除子的次数，故 $\deg\operatorname{div}(f) = 0$（第 11.2 节 $\sum e_i f_i = n$ 的几何形式）。$\operatorname{Pic}(C) = \operatorname{Div}(C)/\{\operatorname{div}(f)\}$ 与可逆层同构类群一致（第 12.3 节）。对除子 $D$ 令
+本节余下部分中，**曲线**（curve）指域 $k$ 上光滑、射影、几何整的一维概形 $C$。每个闭点 $P$ 的局部环是离散赋值环，赋值记为 $\operatorname{ord}_P$。除子群 $\operatorname{Div}(C)$ 是闭点生成的自由阿贝尔群，$\deg \sum n_P P = \sum n_P [\kappa(P):k]$。非零有理函数 $f$ 给出主除子 $\operatorname{div}(f) = \sum \operatorname{ord}_P(f) P$；非常值 $f$ 定义有限态射 $f\colon C \to {\mathbb{P}}^1$，其次数 $[k(C):k(f)]$ 等于极点除子 $(f)_\infty$ 的次数，也等于零点除子的次数，故 $\deg\operatorname{div}(f) = 0$（第 11.2 节 $\sum e_i f_i = n$ 的几何形式）。$\operatorname{Pic}(C) = \operatorname{Div}(C)/\{\operatorname{div}(f)\}$ 与可逆层同构类群一致（第 12.3 节）。对除子 $D$ 令
 
 $$
 L(D) = H^0(C, {\mathcal{O}}_C(D)) = \{f \in k(C)^\times : \operatorname{div}(f) + D \ge 0\} \cup \{0\},
@@ -267,18 +267,18 @@ $$
 > 设 $k$ 为域，$k^s$ 为可分闭包，$G = \operatorname{Gal}(k^s/k)$。
 >
 > 1. 平展 $k$-代数恰为有限个有限可分扩张的乘积，且 $A \mapsto \operatorname{Hom}_k(A, k^s)$ 是平展 $k$-代数范畴到有限连续 $G$-集范畴的反等价。
-> 2. 层 $F \mapsto M_F = \varinjlim_{k'} F(\operatorname{Spec} k')$（$k'$ 过 $k^s$ 中有限 Galois 子扩张）给出 $(\operatorname{Spec} k)_{\text{ét}}$ 上 Abel 群层范畴与离散 $G$-模范畴之间的等价，且 $\Gamma(\operatorname{Spec} k, F) = M_F^G$。
+> 2. 层 $F \mapsto M_F = \varinjlim_{k'} F(\operatorname{Spec} k')$（$k'$ 过 $k^s$ 中有限 Galois 子扩张）给出 $(\operatorname{Spec} k)_{\text{ét}}$ 上阿贝尔群层范畴与离散 $G$-模范畴之间的等价，且 $\Gamma(\operatorname{Spec} k, F) = M_F^G$。
 
 **证明要点.** (1) 平展 $k$-代数 $A$ 的 $\Omega_{A/k} = 0$ 且有限型，维数为零，故为 Artin 环，是局部 Artin 环之积；非分歧条件迫使每个因子是可分扩域。反等价是 Galois 基本定理（第 7.2 节）及其射有限形式（第 8.3 节）的重述：开子群 $H \le G$（必为有限指数）对应不动域 $(k^s)^H$。(2) 对 Galois 覆盖 $\operatorname{Spec} K \to \operatorname{Spec} k'$，$K \otimes_{k'} K \cong \prod_{\operatorname{Gal}(K/k')} K$，层条件化为 $F(k') = F(K)^{\operatorname{Gal}(K/k')}$；由此 $M_F$ 是离散 $G$-模，逆函子为 $M \mapsto (A \mapsto \operatorname{Hom}_G(\operatorname{Hom}_k(A, k^s), M))$。 $\blacksquare$
 
 ### 13.3.2 平展上同调、Galois 上同调与 $\ell$-进上同调
 
-$X_{\text{ét}}$ 上 Abel 群层范畴是有足够多内射对象的 Abel 范畴，定义平展上同调 $H^i_{\text{ét}}(X, F) = R^i\Gamma(X, F)$。它有长正合列，对态射逆变。
+$X_{\text{ét}}$ 上阿贝尔群层范畴是有足够多内射对象的阿贝尔范畴，定义平展上同调 $H^i_{\text{ét}}(X, F) = R^i\Gamma(X, F)$。它有长正合列，对态射逆变。
 
 > [!IMPORTANT] 定理 13.26（$\operatorname{Spec} k$ 的平展上同调即 Galois 上同调）
 > 在定理 13.25 的记号下，$H^i_{\text{ét}}(\operatorname{Spec} k, F) \cong H^i(G, M_F)$，右边是射有限群的连续上同调 $\varinjlim_{k'} H^i(\operatorname{Gal}(k'/k), M_F^{\operatorname{Gal}(k^s/k')})$。
 
-**证明.** Abel 范畴之间的等价保持内射对象与正合性，并把 $\Gamma(\operatorname{Spec} k, -)$ 对应到 $M \mapsto M^G$。两侧都是对应左正合函子的右导出函子，故同构。离散 $G$-模的上同调等于有限商群上同调的余极限，是第 6.1 节群上同调的射有限版本。 $\blacksquare$
+**证明.** 阿贝尔范畴之间的等价保持内射对象与正合性，并把 $\Gamma(\operatorname{Spec} k, -)$ 对应到 $M \mapsto M^G$。两侧都是对应左正合函子的右导出函子，故同构。离散 $G$-模的上同调等于有限商群上同调的余极限，是第 6.1 节群上同调的射有限版本。 $\blacksquare$
 
 由此得到试水宇宙中的一批具体结论。设 $\operatorname{char} k \nmid n$。Kummer 正合列的长正合列与 Hilbert 定理 90（$H^1(k, {\mathbb{G}_m}) = 0$，第 8.2 节）给出 $H^1(k, \mu_n) \cong k^\times/k^{\times n}$，以及 $H^2(k, \mu_n) \cong \operatorname{Br}(k)[n]$（用到 $H^2(k, {\mathbb{G}_m}) \cong \operatorname{Br}(k)$；Brauer 群见第 4.2 节）。取 $k = {\mathbb{Q}}$、$n = 2$：$H^1({\mathbb{Q}}, {\mathbb{Z}}/2) = \operatorname{Hom}_{\mathrm{cont}}(G_{\mathbb{Q}}, {\mathbb{Z}}/2) \cong {\mathbb{Q}}^\times/{\mathbb{Q}}^{\times 2}$，非零元恰对应二次域 ${\mathbb{Q}}(\sqrt d)$。取 $k = {\mathbb{F}}_q$：$G \cong \widehat{\mathbb{Z}}$ 由 Frobenius $\varphi$ 拓扑生成，对有限 $G$-模 $M$ 有 $H^1({\mathbb{F}}_q, M) = M/(\varphi - 1)M$ 与 $H^i({\mathbb{F}}_q, M) = 0$（$i \ge 2$）。非交换系数时 $H^1$ 是带基点集合：$H^1(k, \mathrm{GL}_n)$ 平凡（Hilbert 90 的一般形式），$H^1(k, \mathrm{PGL}_n)$ 与 $n^2$ 维中心单 $k$-代数的同构类一一对应（Skolem–Noether 定理给出 $\operatorname{Aut}(M_n) = \mathrm{PGL}_n$）。对一般概形，Hilbert 90 推广为 $H^1_{\text{ét}}(X, {\mathbb{G}_m}) \cong \operatorname{Pic}(X)$；对 $X = \operatorname{Spec}{\mathcal{O}}_K$ 即 $\operatorname{Cl}(K)$。
 
@@ -342,7 +342,7 @@ $$
 \sum_{n \ge 2g-1} A_n T^n = \frac{h}{q-1}\Bigl(\frac{q^g T^{2g-1}}{1 - qT} - \frac{T^{2g-1}}{1 - T}\Bigr).
 $$
 
-  （$g = 0$ 时求和从 $n = 0$ 起，结论相同。）因此 $P(T) := (1-T)(1-qT)Z(T) = (1-T)(1-qT)Q(T) + \frac{h}{q-1}T^{2g-1}\bigl(q^g(1-T) - (1-qT)\bigr)$，其中 $Q = \sum_{n \le 2g-2} A_nT^n$；这是次数 $\le 2g$ 的整系数多项式（$Z \in 1 + T{\mathbb{Z}}[[T]]$），$P(0) = 1$，代入 $T = 1$ 得 $P(1) = h$。设 $g \ge 1$（$g = 0$ 时 $P = 1$），$T^{2g}$ 的系数为 $qA_{2g-2} - hq(q^{g-1}-1)/(q-1)$。在次数 $2g - 2$ 中，$[D] \ne [K]$ 时 $K - D$ 为非主的零次除子，$\ell(D) = g - 1$；$[D] = [K]$ 时 $\ell = g$。故 $A_{2g-2} = \bigl((h-1)(q^{g-1}-1) + q^g - 1\bigr)/(q-1)$，代入得 $T^{2g}$ 的系数为 $q^g$。 $\blacksquare$
+  （$g = 0$ 时求和从 $n = 0$ 起，结论相同。）因此 $P(T) \coloneqq (1-T)(1-qT)Z(T) = (1-T)(1-qT)Q(T) + \frac{h}{q-1}T^{2g-1}\bigl(q^g(1-T) - (1-qT)\bigr)$，其中 $Q = \sum_{n \le 2g-2} A_nT^n$；这是次数 $\le 2g$ 的整系数多项式（$Z \in 1 + T{\mathbb{Z}}[[T]]$），$P(0) = 1$，代入 $T = 1$ 得 $P(1) = h$。设 $g \ge 1$（$g = 0$ 时 $P = 1$），$T^{2g}$ 的系数为 $qA_{2g-2} - hq(q^{g-1}-1)/(q-1)$。在次数 $2g - 2$ 中，$[D] \ne [K]$ 时 $K - D$ 为非主的零次除子，$\ell(D) = g - 1$；$[D] = [K]$ 时 $\ell = g$。故 $A_{2g-2} = \bigl((h-1)(q^{g-1}-1) + q^g - 1\bigr)/(q-1)$，代入得 $T^{2g}$ 的系数为 $q^g$。 $\blacksquare$
 
 记 $P(T) = \prod_{i=1}^{2g}(1 - \alpha_iT)$，取对数得
 

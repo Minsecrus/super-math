@@ -134,9 +134,9 @@
   \end{enumerate}
 \end{theorem}
 \begin{proof}
-  (1)$\Rightarrow$(2)：$S(g_i, g_j) \in I$，用命题~\ref{prop:ch19-normal-form}。(2)$\Rightarrow$(3)：由定理~\ref{thm:ch19-division}(2)。
+  (1) $\Rightarrow$(2)：$S(g_i, g_j) \in I$，用命题~\ref{prop:ch19-normal-form}。(2) $\Rightarrow$(3)：由定理~\ref{thm:ch19-division}(2)。
 
-  (3)$\Rightarrow$(1)：设 $0 \ne f \in I$。在 $f$ 的全部表示 $f = \sum_ih_ig_i$ 中，取使 $\delta = \max\{\multideg(h_ig_i) : h_ig_i \ne 0\}$ 最小的一个（良序性）。于是 $\multideg(f) \le \delta$。设 $\multideg(f) < \delta$。令 $T = \{i : \multideg(h_ig_i) = \delta\}$，$\LT(h_i) = c_ix^{\alpha(i)}$，把 $f$ 写成
+  (3) $\Rightarrow$(1)：设 $0 \ne f \in I$。在 $f$ 的全部表示 $f = \sum_ih_ig_i$ 中，取使 $\delta = \max\{\multideg(h_ig_i) : h_ig_i \ne 0\}$ 最小的一个（良序性）。于是 $\multideg(f) \le \delta$。设 $\multideg(f) < \delta$。令 $T = \{i : \multideg(h_ig_i) = \delta\}$，$\LT(h_i) = c_ix^{\alpha(i)}$，把 $f$ 写成
   \[ \textstyle f = \sum_{i \in T}c_ix^{\alpha(i)}g_i + \sum_{i \in T}\bigl(h_i - \LT(h_i)\bigr)g_i + \sum_{i \notin T}h_ig_i. \]
   后两个和中每项的多重次数都小于 $\delta$，故第一个和 $f_0$ 为零或多重次数小于 $\delta$。由引理~\ref{lem:ch19-cancel}，$f_0$ 是诸 $x^{\delta - \gamma_{jl}}S(g_j, g_l)$ 的 $k$-线性组合，且这些多项式的多重次数都小于 $\delta$。由 (3)，$S(g_j, g_l) = \sum_\nu a_\nu g_\nu$ 是标准表示，于是 $x^{\delta - \gamma_{jl}}S(g_j, g_l) = \sum_\nu x^{\delta - \gamma_{jl}}a_\nu g_\nu$，右边每项的多重次数不超过左边的多重次数，从而小于 $\delta$。代回去便得到 $f$ 的一个表示，其中每项的多重次数都小于 $\delta$，与 $\delta$ 的极小性矛盾。故 $\multideg(f) = \delta = \multideg(h_ig_i)$ 对某个 $i$ 成立，$\LT(g_i) \mid \LT(f)$。于是 $(\LT(I)) \subseteq (\LT(g_1), \dots, \LT(g_t))$，反包含显然。
 \end{proof}

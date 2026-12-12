@@ -4,7 +4,7 @@
 \section*{第~12 章\texorpdfstring{\quad}{ }经典时间空间复杂度与描述复杂度}
 
 \begin{solution}[\ref{ex:ch12-1}]
-设 $L\in\cP$ 由多项式时间确定机 $M$ 判定。取空证书 $y=\varepsilon$ 并令验证器 $V(x,y):=M(x)$，立得 $L\in\cNP$。又因为翻转 $M$ 的输出即得 $\overline{L}$ 的多项式时间判定器，故 $\cP$ 对补封闭：$\overline{L}\in\cP\subseteq\cNP$，从而 $L\in\ccoNP$。于是 $\cP\subseteq\cNP\cap\ccoNP$。
+设 $L\in\cP$ 由多项式时间确定机 $M$ 判定。取空证书 $y=\varepsilon$ 并令验证器 $V(x,y)\coloneqq M(x)$，立得 $L\in\cNP$。又因为翻转 $M$ 的输出即得 $\overline{L}$ 的多项式时间判定器，故 $\cP$ 对补封闭：$\overline{L}\in\cP\subseteq\cNP$，从而 $L\in\ccoNP$。于是 $\cP\subseteq\cNP\cap\ccoNP$。
 
 再证 $\cNP\subseteq\cPSPACE$（取补及 $\cPSPACE$ 对补封闭同时给出 $\ccoNP\subseteq\cPSPACE$）：设 $L\in\cNP$ 对应多项式时间验证器 $V(x,y)$，证书长 $p(|x|)$ 且运行时间不超过 $q(|x|)$。构造确定机依次按字典序枚举全部 $2^{p(|x|)}$ 个证书 $y\in\{0,1\}^{p(|x|)}$，对每个 $y$ 模拟 $V(x,y)$ 并在每次试验结束后擦除复用工作带。因模拟 $V(x,y)$ 耗时不超过 $q(|x|)$，至多访问 $q(|x|)$ 个带格，故总工作空间为 $O(p(|x|)+q(|x|))=\poly(|x|)$，即 $L\in\cPSPACE$。
 
@@ -23,7 +23,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch12-3}]
-\textbf{$\mathrm{PATH}$ 的 $\cNL$-完全性}：成员性 $\mathrm{PATH}\in\cNL$ 显见——从 $u=s$ 开始维护当前顶点编号与步数计数器（共 $O(\log n)$ 位），每步非确定猜一条出边 $(u,v)$ 更新 $u\leftarrow v$，若在 $n-1$ 步内到达 $t$ 即接受。困难性：任取 $L\in\cNL$ 及 $O(\log n)$ 空间非确定机 $M$。给定输入 $x$（$|x|=n$），构造对数空间归约机输出配置图 $G_{M,x}$ 及起终点 $(c_{\mathrm{start}},c_{\mathrm{acc}})$：由于每个格局仅占 $c\log n$ 位，归约机只需按序枚举全部格局对 $(C,C')$（用两个 $c\log n$ 位计数器），逐对检查 $C\to C'$ 是否为 $M$ 在 $x$ 上的合法单步转移并流式输出邻接表，无需在工作带存整张图！工作空间 $O(\log n)$，且 $x\in L\iff \langle G_{M,x},c_{\mathrm{start}},c_{\mathrm{acc}}\rangle\in\mathrm{PATH}$。
+\textbf{$\mathrm{PATH}$ 的 $\cNL$-完全性}：成员性 $\mathrm{PATH}\in\cNL$ 显见——从 $u=s$ 开始维护当前顶点编号与步数计数器（共 $O(\log n)$ 位），每步非确定猜一条出边 $(u,v)$ 更新 $u\leftarrow v$，若在 $n-1$ 步内到达 $t$ 即接受。困难性：任取 $L\in\cNL$ 及 $O(\log n)$ 空间非确定机 $M$。给定输入 $x$（$|x|=n$），构造对数空间归约机输出配置图 $G_{M,x}$ 及起终点 $(c_{\mathrm{start}},c_{\mathrm{acc}})$：由于每个格局仅占 $c\log n$ 位，归约机只需按序枚举全部格局对 $(C,C')$（用两个 $c\log n$ 位计数器），逐对检查 $C\to C'$ 是否为 $M$ 在 $x$ 上的合法单步转移并流式输出邻接表，无需在工作带存整张图。工作空间为 $O(\log n)$，且 $x\in L\iff \langle G_{M,x},c_{\mathrm{start}},c_{\mathrm{acc}}\rangle\in\mathrm{PATH}$。
 
 \textbf{Savitch 基例允许 $0$ 步与时间上界}：最短路径长度 $d$ 未必恰好是 $2$ 的幂（例如 $d=3$ 须拆为 $2+1$，而 $1$ 步再拆为 $1+0$）。允许 $k=0$ 时以 $u=v$ 为真（$0$ 步可达），即可用“至多 $2^k$ 步”统一覆盖任意 $\le 2^k$ 的真实路长。设配置图顶点数为 $N\le 2^{c s(n)}$，令 $T(k)$ 为调用 $\mathrm{Reach}(u,v,k)$ 的最坏步数。每层遍历全部 $N$ 个中点 $w$，每个中点最多引发 $2$ 次 $k-1$ 层调用，故 $T(k)\le 2N\,T(k-1) + O(N s(n))$，展开至 $k=\lceil\log_2 N\rceil=O(s(n))$ 得
 \[
@@ -47,11 +47,11 @@
 
 \textbf{(2) 连通性不可由 $\mathrm{FO}$ 定义}：反设存在一阶句 $\varphi_{\mathrm{conn}}$ 在所有（含有限与无限）图中，至少对全部有限图精确刻画连通性；实则稍作加强，若存在 $\varphi_{\mathrm{conn}}$ 对任意图（甚至仅针对有限图）成立当且仅当图连通，考察扩充两个常元 $c,d$ 的一阶理论
 \[
-  \Gamma := \{\varphi_{\mathrm{conn}}\} \cup \{\neg\delta_m(c,d) : m\ge 0\},
+  \Gamma \coloneqq \{\varphi_{\mathrm{conn}}\} \cup \{\neg\delta_m(c,d) : m\ge 0\},
 \]
-其中 $\delta_m(c,d)$ 为表达“$c$ 与 $d$ 之间存在长为 $m$ 的路径”的一阶公式（$\delta_0(c,d):= (c=d)$，$\delta_m(c,d):=\exists v_1\cdots\exists v_{m-1}(E(c,v_1)\land\dots\land E(v_{m-1},d))$）。对 $\Gamma$ 的任意有限子集 $\Gamma_0$，设其中出现的最大路径长为 $M$，取长 $M+1$ 的有限连通链图并将 $c,d$ 置为两端点即构成 $\Gamma_0$ 的有限模型！由一阶逻辑紧致性定理（第~10 章），$\Gamma$ 有模型 $\mathcal{M}$；但在 $\mathcal{M}$ 中 $c$ 与 $d$ 无任何有限路径相连故不连通，若仅限于有限图语义，也可直接用长 $2^{q+1}$ 圈 $C_{2^{q+1}}$ 与两个不交长 $2^q$ 圈 $C_{2^q}\sqcup C_{2^q}$ 作 $q$ 轮 Ehrenfeucht--Fra\"iss\'e 博弈：复制者总保持同构半径邻域，证明任何量词秩 $\le q$ 的 $\mathrm{FO}$ 句都无法区分二者，从而有限图连通性不在 $\mathrm{FO}$ 内。
+其中 $\delta_m(c,d)$ 为表达“$c$ 与 $d$ 之间存在长为 $m$ 的路径”的一阶公式（$\delta_0(c,d)\coloneqq (c=d)$，$\delta_m(c,d)\coloneqq\exists v_1\cdots\exists v_{m-1}(E(c,v_1)\land\dots\land E(v_{m-1},d))$）。对 $\Gamma$ 的任意有限子集 $\Gamma_0$，设其中出现的最大路径长为 $M$，取长 $M+1$ 的有限连通链图并将 $c,d$ 置为两端点即构成 $\Gamma_0$ 的有限模型。由一阶逻辑紧致性定理（第~10 章），$\Gamma$ 有模型 $\mathcal{M}$；但在 $\mathcal{M}$ 中 $c$ 与 $d$ 无任何有限路径相连故不连通，若仅限于有限图语义，也可直接用长 $2^{q+1}$ 圈 $C_{2^{q+1}}$ 与两个不交长 $2^q$ 圈 $C_{2^q}\sqcup C_{2^q}$ 作 $q$ 轮 Ehrenfeucht--Fra\"iss\'e 博弈：复制者总保持同构半径邻域，证明任何量词秩 $\le q$ 的 $\mathrm{FO}$ 句都无法区分二者，从而有限图连通性不在 $\mathrm{FO}$ 内。
 
-\textbf{(3) 连通性在无序 $\mathrm{FO}(\mathrm{LFP})$ 中}：定义二元可达关系 $R(x,y) := [\mathrm{lfp}_{R,x,y}\,(x=y \lor E(x,y) \lor \exists z\,(R(x,z)\land E(z,y)))](x,y)$（$R$ 仅正出现），则连通性即 $\forall x\forall y\,R(x,y)$，完全无需内置线序。
+\textbf{(3) 连通性在无序 $\mathrm{FO}(\mathrm{LFP})$ 中}：定义二元可达关系 $R(x,y) \coloneqq [\mathrm{lfp}_{R,x,y}\,(x=y \lor E(x,y) \lor \exists z\,(R(x,z)\land E(z,y)))](x,y)$（$R$ 仅正出现），则连通性即 $\forall x\forall y\,R(x,y)$，完全无需内置线序。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch12-6}]
@@ -161,5 +161,5 @@ Savitch 4->0 k=3: false, calls=374
 IS counts c_0..c_5: [1, 2, 3, 4, 4, 4]
 Certify 0 -/-> 5: unreach=true
 \end{verbatim}
-加入回边 $(4,1)$ 后，路径 $4\to 1\to 2\to 3$ 恰长 $3$ 步，故 $k=1$（至多 $2$ 步）返回假而 $k=2$（至多 $4$ 步）返回真；顶点 $0$ 无入边，在 $k=3$ 时 Savitch 需穷举全部中点组合，调用数飙升至 $374$ 次（印证 $2^{O(s^2)}$ 时间与 $O(s^2)$ 空间的权衡）。在双分量图上，归纳计数精确给出 $[1,2,3,4,4,4]$ 并在核验全部 $c_5=4$ 个可达点后确证 $5$ 不可达，与 BFS 结果完全一致。
+加入回边 $(4,1)$ 后，路径 $4\to 1\to 2\to 3$ 恰长 $3$ 步，故 $k=1$（至多 $2$ 步）返回假而 $k=2$（至多 $4$ 步）返回真；顶点 $0$ 无入边，在 $k=3$ 时 Savitch 需穷举全部中点组合，调用数增至 $374$ 次（印证 $2^{O(s^2)}$ 时间与 $O(s^2)$ 空间的权衡）。在双分量图上，归纳计数精确给出 $[1,2,3,4,4,4]$ 并在核验全部 $c_5=4$ 个可达点后确证 $5$ 不可达，与 BFS 结果完全一致。
 \end{solution}

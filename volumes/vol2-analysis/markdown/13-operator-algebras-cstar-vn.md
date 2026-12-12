@@ -101,7 +101,7 @@ $$
 
   **第三步（满射性）**：$\Gamma(A) \subseteq C(\Delta(A))$ 是含常函数 $\mathbf{1} = \widehat{1}$、对复共轭封闭（第一步）且分离 $\Delta(A)$ 点的闭子代数（若 $\chi_1 \neq \chi_2$ 则必存在 $a \in A$ 使 $\widehat{a}(\chi_1) \neq \widehat{a}(\chi_2)$）。由复数版 Stone–Weierstrass 定理（定理 2.13 及第 2.3 节陷阱注记），$\Gamma(A) = C(\Delta(A))$。 $\blacksquare$
 
-调用**卷一·第 3 章**的范畴等价语言，交换 Gelfand–Naimark 定理给出了代数与拓扑之间的**反变范畴等价**（其中 $\mathbf{CommC^*_1}$ 为交换幺 $C^*$-代数与保单位 $*$-同态范畴）：
+调用**卷一·第 3 章**的范畴等价语言，交换 Gelfand–Naimark 定理给出了代数与拓扑之间的**逆变范畴等价**（其中 $\mathbf{CommC^*_1}$ 为交换幺 $C^*$-代数与保单位 $*$-同态范畴）：
 
 ```mermaid
 flowchart LR
@@ -126,15 +126,15 @@ flowchart LR
 
 ## 13.2 非交换 $C^*$-代数、态与 GNS 表示构造
 
-一旦放弃交换律，$\Delta(A)$ 甚至可能是空集（例如 $M_n(\mathbb{C})$（$n \ge 2$）不存在非零的到 $\mathbb{C}$ 的代数同态）。取代特征标成为非交换“点”的对象，是**态（states）**与 Hilbert 空间表示。
+一旦放弃交换律，$\Delta(A)$ 甚至可能是空集（例如 $M_n(\mathbb{C})$（$n \ge 2$）不存在非零的到 $\mathbb{C}$ 的代数同态）。取代特征标成为非交换“点”的对象，是**态**（states）与 Hilbert 空间表示。
 
 ### 13.2.1 正元、正泛函与态空间
 
 > [!NOTE] 定义 13.5（正元、正泛函与态）
 > 设 $A$ 为幺 $C^*$-代数。
 >
-> 1. 元素 $a \in A$ 称为**正元（positive element）**，记 $a \ge 0$，若 $a = a^*$ 且 $\sigma_A(a) \subseteq [0, \infty)$。由推论 13.4 施加函数 $\sqrt{t}$，正元等价于存在唯一正平方根 $a^{1/2} \ge 0$ 使 $a = (a^{1/2})^2$（也等价于 $a = b^* b$，$b \in A$）。
-> 2. 线性泛函 $\omega : A \to \mathbb{C}$ 称为**正泛函**，若对一切 $a \in A$ 均有 $\omega(a^* a) \ge 0$。若正泛函还满足归一化条件 $\omega(1) = 1$，则称 $\omega$ 为 $A$ 上的**态（state）**。全体态构成 $B_{A^*}$ 中的弱$^*$ 紧凸子集 $\mathcal{S}(A)$，其 Krein–Milman 极点（定理 11.16）称为**纯态（pure states）**。
+> 1. 元素 $a \in A$ 称为**正元**（positive element），记 $a \ge 0$，若 $a = a^*$ 且 $\sigma_A(a) \subseteq [0, \infty)$。由推论 13.4 施加函数 $\sqrt{t}$，正元等价于存在唯一正平方根 $a^{1/2} \ge 0$ 使 $a = (a^{1/2})^2$（也等价于 $a = b^* b$，$b \in A$）。
+> 2. 线性泛函 $\omega : A \to \mathbb{C}$ 称为**正泛函**，若对一切 $a \in A$ 均有 $\omega(a^* a) \ge 0$。若正泛函还满足归一化条件 $\omega(1) = 1$，则称 $\omega$ 为 $A$ 上的**态**（state）。全体态构成 $B_{A^*}$ 中的弱$^*$ 紧凸子集 $\mathcal{S}(A)$，其 Krein–Milman 极点（定理 11.16）称为**纯态**（pure states）。
 
 正泛函在幺 $C^*$-代数上具有三条基本性质：(1) **半内积 Cauchy–Schwarz 不等式**：$|\omega(a^* b)|^2 \le \omega(a^* a)\,\omega(b^* b)$ 且 $\omega(a^*) = \overline{\omega(a)}$（由 $\omega((a + t b)^*(a + tb)) \ge 0$ 对任意 $t \in \mathbb{C}$ 成立立得）；(2) **自动有界**：$\|\omega\|_{A^*} = \omega(1)$（证：对任意 $a \in A$，因 $\|a\|^2 1 - a^* a \ge 0$ 有 $\omega(a^* a) \le \|a\|^2 \omega(1)$，结合 $|\omega(a)|^2 = |\omega(1^* a)|^2 \le \omega(1)\,\omega(a^* a) \le \|a\|^2 \omega(1)^2$ 即得）；(3) **关键左乘控制界**：对一切 $a, b \in A$，
 
@@ -232,8 +232,8 @@ $C^*$-代数只要求范数闭，常常缺少足够的投影（例如 $C([0,1])$
 | 拓扑名称 | 生成半范数族 / 收敛判准（$T_\alpha \to T$） | 典型性质与连续性 |
 | --- | --- | --- |
 | **范数拓扑** | $\\|T_\alpha - T\\| \to 0$ | 乘法、对合均联合连续；定义 $C^*$-代数 |
-| **强算子拓扑 (SOT)** | $\forall x \in \mathcal{H},\; \\|(T_\alpha - T)x\\| \to 0$ | 乘法在有界球上联合连续；**对合不连续** |
-| **弱算子拓扑 (WOT)** | $\forall x, y \in \mathcal{H},\; \|\langle y, (T_\alpha - T)x\rangle\| \to 0$ | 对合连续；有界闭球 WOT-紧（Alaoglu） |
+| **强算子拓扑**（SOT） | $\forall x \in \mathcal{H},\; \\|(T_\alpha - T)x\\| \to 0$ | 乘法在有界球上联合连续；**对合不连续** |
+| **弱算子拓扑**（WOT） | $\forall x, y \in \mathcal{H},\; \|\langle y, (T_\alpha - T)x\rangle\| \to 0$ | 对合连续；有界闭球 WOT-紧（Alaoglu） |
 | **超弱（$\sigma$-弱）拓扑** | $\forall \sum\\|x_n\\|^2, \sum\\|y_n\\|^2 < \infty,\; \|\sum\langle y_n, (T_\alpha-T)x_n\rangle\|\to 0$ | 恰为迹类前对偶 $\mathcal{L}^1(\mathcal{H})^*$ 的弱$^*$ 拓扑 |
 
   
@@ -246,13 +246,13 @@ $C^*$-代数只要求范数闭，常常缺少足够的投影（例如 $C([0,1])$
 
 ### 13.3.2 von Neumann 双交换子定理与 Kaplansky 稠密性定理
 
-对任意子集 $\mathcal{M} \subseteq \mathcal{B}(\mathcal{H})$，定义其**交换子（commutant）**为
+对任意子集 $\mathcal{M} \subseteq \mathcal{B}(\mathcal{H})$，定义其**交换子**（commutant）为
 
 $$
 \mathcal{M}' \coloneqq \bigl\{T \in \mathcal{B}(\mathcal{H}) \;\big|\; TA = AT,\; \forall A \in \mathcal{M}\bigr\},
 $$
 
-以及**双交换子（bicommutant）** $\mathcal{M}'' \coloneqq (\mathcal{M}')'$。若 $\mathcal{M}$ 自伴（$A \in \mathcal{M} \Rightarrow A^* \in \mathcal{M}$），则 $\mathcal{M}'$ 必为含 $I$ 的 WOT-闭（从而 SOT-闭、范数闭）$*$-子代数。von Neumann 证明了以下将代数交换子与算子拓扑闭包联系起来的定理：
+以及**双交换子**（bicommutant） $\mathcal{M}'' \coloneqq (\mathcal{M}')'$。若 $\mathcal{M}$ 自伴（$A \in \mathcal{M} \Rightarrow A^* \in \mathcal{M}$），则 $\mathcal{M}'$ 必为含 $I$ 的 WOT-闭（从而 SOT-闭、范数闭）$*$-子代数。von Neumann 证明了以下将代数交换子与算子拓扑闭包联系起来的定理：
 
 > [!IMPORTANT] 定理 13.8（von Neumann 双交换子定理）
 > 设 $M \subseteq \mathcal{B}(\mathcal{H})$ 为含单位元 $I$ 的 $*$-子代数。则以下三条等价：
@@ -303,10 +303,10 @@ $$
 
 ### 13.3.3 因子与 Murray–von Neumann 分类掠影
 
-任意交换 von Neumann 代数（在可分 Hilbert 空间上）皆同构于某测度空间的 $L^\infty(X, \mu)$（验证了“von Neumann 代数 = 非交换测度论”，参见习题 13.4）；与之相对，中心平凡的 von Neumann 代数称为**因子（factors）**，它们构成一般 von Neumann 代数分解的基本单元。
+任意交换 von Neumann 代数（在可分 Hilbert 空间上）皆同构于某测度空间的 $L^\infty(X, \mu)$（验证了“von Neumann 代数 = 非交换测度论”，参见习题 13.4）；与之相对，中心平凡的 von Neumann 代数称为**因子**（factors），它们构成一般 von Neumann 代数分解的基本单元。
 
 > [!NOTE] 定义 13.10（中心、因子与投影等价）
-> 设 $M \subseteq \mathcal{B}(\mathcal{H})$ 为 von Neumann 代数，其**中心**为 $Z(M) \coloneqq M \cap M'$。若 $Z(M) = \mathbb{C} I$，则称 $M$ 为**因子（factor）**。在 $M$ 的投影格 $\mathcal{P}(M) = \{p \in M \mid p^2 = p = p^*\}$ 上定义 **Murray–von Neumann 等价**：$p \sim q$ 当且仅当存在部分等距 $v \in M$ 使 $v^* v = p$ 且 $v v^* = q$；定义序 $p \precsim q \iff \exists q_0 \le q,\, p \sim q_0$。称投影 $p$ **有限**，若不存在真子投影 $q < p$ 使 $q \sim p$（Dedekind 有限性）；称非零投影 $p$ **极小**，若 $0 < q \le p \Rightarrow q = p$。
+> 设 $M \subseteq \mathcal{B}(\mathcal{H})$ 为 von Neumann 代数，其**中心**为 $Z(M) \coloneqq M \cap M'$。若 $Z(M) = \mathbb{C} I$，则称 $M$ 为**因子**（factor）。在 $M$ 的投影格 $\mathcal{P}(M) = \{p \in M \mid p^2 = p = p^*\}$ 上定义 **Murray–von Neumann 等价**：$p \sim q$ 当且仅当存在部分等距 $v \in M$ 使 $v^* v = p$ 且 $v v^* = q$；定义序 $p \precsim q \iff \exists q_0 \le q,\, p \sim q_0$。称投影 $p$ **有限**，若不存在真子投影 $q < p$ 使 $q \sim p$（Dedekind 有限性）；称非零投影 $p$ **极小**，若 $0 < q \le p \Rightarrow q = p$。
 
 在因子中，任意两个投影总可比较（$p \precsim q$ 或 $q \precsim p$），而一般 von Neumann 代数则可唯一中心分解为四大纯型直和 $M = M P_{\mathrm{I}} \oplus M P_{\mathrm{II}_1} \oplus M P_{\mathrm{II}_\infty} \oplus M P_{\mathrm{III}}$。对因子而言，恰好落入如下四类之一：
 
@@ -320,7 +320,7 @@ $$
 | 类型 | 投影与迹的本质特征 | 相对维数像集 | 典范标本与跨卷联系 |
 | --- | --- | --- | --- |
 | **$\mathrm{I}_n$（$n \in \mathbb{N} \cup \{\infty\}$）** | 存在极小投影 | $\{0, 1, \dots, n\}$ | $M \cong \mathcal{B}(\mathcal{H}_n)$；经典量子力学 |
-| **$\mathrm{II}_1$** | 无极小投影，$I$ 有限；存在唯一忠实正规迹态 $\tau$ | 连续闭区间 $[0, 1]$ | 超有限因子 $R$、自由群因子 $L(F_2)$；Jones 纽结指标（卷四 Ch. 13） |
+| **$\mathrm{II}_1$** | 无极小投影，$I$ 有限；存在唯一忠实正规迹态 $\tau$ | 连续闭区间 $[0, 1]$ | 超有限因子 $R$、自由群因子 $L(F_2)$；Jones 纽结指标（卷四·第 13 章） |
 | **$\mathrm{II}_\infty$** | 无极小投影，$I$ 无限，但含非零有限投影（半有限迹） | 连续半直线 $[0, \infty]$ | $N \bar\otimes \mathcal{B}(\ell^2)$（$N$ 为 $\mathrm{II}_1$ 因子） |
 | **$\mathrm{III}$** | 任何非零投影均无限；**无任何非零半有限迹** | $\{0, \infty\}$ | 相对论量子场论局域代数与热平衡 KMS 态 |
 
@@ -396,7 +396,7 @@ if __name__ == "__main__":
 ——
 
 > [!NOTE] 知识脉络与跨章联系：算子代数框架
-> - **范畴对偶视角（卷一 Ch. 3）**：交换 Gelfand–Naimark 定理将 $\mathbf{CommC^*_1}^{\mathrm{op}} \simeq \mathbf{cHaus}$ 确立为分析与拓扑之间的基本反变对偶，与卷三中的布尔代数 Stone 对偶及仿射概形对偶 $\mathbf{CRing}^{\mathrm{op}} \simeq \mathbf{AffSch}$ 处于同一概念脉络。
+> - **范畴对偶视角（卷一·第 3 章）**：交换 Gelfand–Naimark 定理将 $\mathbf{CommC^*_1}^{\mathrm{op}} \simeq \mathbf{cHaus}$ 确立为分析与拓扑之间的基本逆变对偶，与卷三中的布尔代数 Stone 对偶及仿射概形对偶 $\mathbf{CRing}^{\mathrm{op}} \simeq \mathbf{AffSch}$ 处于同一概念脉络。
 > - **前置工具的汇合**：本章综合运用了前文多项核心工具——Neumann 级数（第 3 章）、Liouville 与 Laurent 展开（第 7 章）、Stone–Weierstrass（第 2 章）、Hahn–Banach、一致有界性、Banach–Alaoglu 与 Krein–Milman（第 11 章）共同织就了非交换谱与表示理论。
 > - **物理与低维拓扑出口**：GNS 构造把混合态纯化为循环矢量，von Neumann 双交换子定理奠定非交换测度论，而 $\mathrm{II}_1$ 型因子的连续维数与子因子理论直接联系到**卷四·第 13 章**中的 Jones 纽结多项式。
 
@@ -413,7 +413,7 @@ if __name__ == "__main__":
     (a) 交换情形：$A = C(K)$（$K$ 紧 Hausdorff），态 $\omega_\mu(f) = \int_K f\,\mathrm{d}\mu$（$\mu$ 为 Radon 概率测度）；
     (b) 非交换迹情形：$A = M_n(\mathbb{C})$，归一化迹态 $\tau(X) = \frac{1}{n}\operatorname{Tr}(X)$，并求出像代数 $\pi_\tau(A)$ 在 $\mathcal{B}(\mathcal{H}_\tau)$ 中的交换子 $\pi_\tau(A)'$。
 4. **13.4** **[进阶]**
-    在 $\mathcal{H} = L^2([0, 1])$ 上，考虑全体有界可测函数构成的乘法算子代数 $M \coloneqq \{M_f \mid f \in L^\infty([0, 1])\} \subseteq \mathcal{B}(\mathcal{H})$（其中 $(M_f u)(x) = f(x) u(x)$）。证明 $M$ 是**极大交换自伴代数（MASA）**，即 $M' = M$（特别地，$M = M''$ 为交换 von Neumann 代数）。
+    在 $\mathcal{H} = L^2([0, 1])$ 上，考虑全体有界可测函数构成的乘法算子代数 $M \coloneqq \{M_f \mid f \in L^\infty([0, 1])\} \subseteq \mathcal{B}(\mathcal{H})$（其中 $(M_f u)(x) = f(x) u(x)$）。证明 $M$ 是**极大交换自伴代数**（MASA），即 $M' = M$（特别地，$M = M''$ 为交换 von Neumann 代数）。
 5. **13.5** **[挑战]**
     （**$\mathcal{B}(\ell^2(\mathbb{N}))$ 上迹态的不存在性与超有限 $\mathrm{II}_1$ 型因子构造**）
     (a) 证明在 $\mathcal{B}(\ell^2(\mathbb{N}))$ 上**不存在任何迹态**（即不存在满足 $\tau(AB) = \tau(BA)$ 的态 $\tau$）。（提示：将 $\ell^2(\mathbb{N})$ 拆分为奇偶下标两个等距副本，构造两等距算子 $V_1, V_2$ 使 $V_1^* V_1 = V_2^* V_2 = I$ 且 $V_1 V_1^* + V_2 V_2^* = I$。）

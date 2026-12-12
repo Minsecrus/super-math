@@ -1,7 +1,7 @@
 \section*{第 18 章}
 
 \begin{solution}[18.1]
-(1) 在 $\C^{2n}$ 上构造可逆分块矩阵 $P := \begin{pmatrix}I_n & I_n\\ -iI_n & iI_n\end{pmatrix}$，其逆为 $P^{-1} = \frac{1}{2}\begin{pmatrix}I_n & iI_n\\ I_n & -iI_n\end{pmatrix}$。直接作分块矩阵乘法：
+(1) 在 $\C^{2n}$ 上构造可逆分块矩阵 $P \coloneqq \begin{pmatrix}I_n & I_n\\ -iI_n & iI_n\end{pmatrix}$，其逆为 $P^{-1} = \frac{1}{2}\begin{pmatrix}I_n & iI_n\\ I_n & -iI_n\end{pmatrix}$。直接作分块矩阵乘法：
 \begin{align*}
   P^{-1}\begin{pmatrix}A & -B\\ B & A\end{pmatrix}P
   &= \frac{1}{2}\begin{pmatrix}A+iB & -B+iA\\ A-iB & -B-iA\end{pmatrix}
@@ -15,7 +15,7 @@
   = \det(A+iB)\overline{\det(A+iB)}
   = |\det(A+iB)|^2 > 0.
 \]
-对任意殆复流形 $(M^{2n},J)$，每点切空间均具复标架 $\{e_1,Je_1,\dots,e_n,Je_n\}$，任意两个此种标架间的实过渡矩阵必形如 $\begin{pmatrix}A&-B\\ B&A\end{pmatrix}$（因与 $J_0$ 交换），行列式恒正！由此在全流形上拼出一致定向，故殆复流形典范可定向。
+对任意殆复流形 $(M^{2n},J)$，每点切空间均具复标架 $\{e_1,Je_1,\dots,e_n,Je_n\}$，任意两个此种标架间的实过渡矩阵必形如 $\begin{pmatrix}A&-B\\ B&A\end{pmatrix}$（因与 $J_0$ 交换），行列式恒正。由此在全流形上拼出一致定向，故殆复流形典范可定向。
 
 (2) 设 $\dim_\C M = 1$（实维数 $2$）。基本 $(1,1)$-形式 $\omega\in\Omega^2(M)$ 是一个实 $2$-形式，其外微分 $\dd\omega\in\Omega^3(M)$。因 $\dim_\R M=2$，一切 $3$-形式恒为零（$\Omega^3(M)=0$），故 $\dd\omega\equiv 0$ 自动成立，任意 Hermite 度规皆为 K\"ahler 度规。
 \end{solution}
@@ -56,7 +56,7 @@ Hodge 菱形由上至下为 $1$；$0,0$；$0,2,0$；$0,0$；$1$，关于水平�
 
 现考察基本 $(1,1)$-形式 $\omega$：
 \begin{enumerate}[label=(\arabic*)]
-  \item \textbf{恰当性}：因 $(M,J,g)$ 是 K\"ahler 流形，$\dd\omega=0$。由 Cartan 魔法公式，
+  \item \textbf{恰当性}：因 $(M,J,g)$ 是 K\"ahler 流形，$\dd\omega=0$。由 Cartan 魔术公式，
   \[
     \LieL_X\omega = \dd(\iota_X\omega) + \iota_X(\dd\omega) = \dd(\iota_X\omega) \in \dd\Omega^1(M).
   \]
@@ -66,7 +66,7 @@ Hodge 菱形由上至下为 $1$；$0,0$；$0,2,0$；$0,0$；$1$，关于水平�
     \qquad
     \dd^*(\LieL_X\omega) = \LieL_X(\dd^*\omega) = 0,
   \]
-  故 $\LieL_X\omega\in\mathcal{H}^2(M)$ 为调和 $2$-形式！
+  故 $\LieL_X\omega\in\mathcal{H}^2(M)$ 为调和 $2$-形式。
 \end{enumerate}
 在紧流形上，由第~17 章 Hodge 分解定理知 $\mathcal{H}^2(M)\cap\dd\Omega^1(M)=\{0\}$，因此 $\LieL_X\omega = 0$。最后对恒等式 $\omega(Y,Z)=g(JY,Z)$ 取 Lie 导数并代入 $\LieL_X\omega=0, \LieL_X g=0$：
 \[
@@ -76,13 +76,13 @@ Hodge 菱形由上至下为 $1$；$0,0$；$0,2,0$；$0,0$；$1$，关于水平�
 \end{solution}
 
 \begin{solution}[18.4]
-(1) 设 $\phi\in\Omega^{1,1}(M)$ 为实 $\dd$-恰当 $(1,1)$-形式（故 $\bar\phi=\phi$ 且 $\dd\phi=0$）。由定理~\ref{thm:ch18-hodge-diamond}(3) 的全局 $\partial\dbar$-引理，存在光滑复值函数 $\gamma\in C^\infty(M,\C)$ 使 $\phi = \partial\dbar\gamma$。令复函数 $\psi := -i\gamma$，则 $\phi = i\partial\dbar\psi$。对两边取复共轭，利用 $\bar\phi=\phi$ 及 $\dbar\partial=-\partial\dbar$：
+(1) 设 $\phi\in\Omega^{1,1}(M)$ 为实 $\dd$-恰当 $(1,1)$-形式（故 $\bar\phi=\phi$ 且 $\dd\phi=0$）。由定理~\ref{thm:ch18-hodge-diamond}(3) 的全局 $\partial\dbar$-引理，存在光滑复值函数 $\gamma\in C^\infty(M,\C)$ 使 $\phi = \partial\dbar\gamma$。令复函数 $\psi \coloneqq -i\gamma$，则 $\phi = i\partial\dbar\psi$。对两边取复共轭，利用 $\bar\phi=\phi$ 及 $\dbar\partial=-\partial\dbar$：
 \[
   \phi = \bar\phi = \overline{i\partial\dbar\psi} = -i\dbar\partial\bar\psi = i\partial\dbar\bar\psi.
 \]
-两式取平均即得 $\phi = i\partial\dbar\Bigl(\frac{\psi+\bar\psi}{2}\Bigr) = i\partial\dbar u$，其中 $u := \operatorname{Re}\psi \in C^\infty(M,\R)$ 为实值光滑函数！
+两式取平均即得 $\phi = i\partial\dbar\Bigl(\frac{\psi+\bar\psi}{2}\Bigr) = i\partial\dbar u$，其中 $u \coloneqq \operatorname{Re}\psi \in C^\infty(M,\R)$ 为实值光滑函数。
 
-若另有实函数 $u_1$ 满足 $i\partial\dbar u_1 = i\partial\dbar u$，令 $v := u_1-u$，则 $i\partial\dbar v = 0$。应用 $\Lambda$ 算子并借 K\"ahler 恒等式 $[\Lambda,\partial]=i\dbar^*$（及 $\Lambda|_{\Omega^0}=0$）：
+若另有实函数 $u_1$ 满足 $i\partial\dbar u_1 = i\partial\dbar u$，令 $v \coloneqq u_1-u$，则 $i\partial\dbar v = 0$。应用 $\Lambda$ 算子并借 K\"ahler 恒等式 $[\Lambda,\partial]=i\dbar^*$（及 $\Lambda|_{\Omega^0}=0$）：
 \[
   0 = \Lambda(i\partial\dbar v) = i[\Lambda,\partial](\dbar v)
     = i(i\dbar^*)(\dbar v) = -\dbar^*\dbar v = -\Delta_{\dbar} v = -\frac{1}{2}\Delta_{\dd} v.
@@ -93,11 +93,11 @@ Hodge 菱形由上至下为 $1$；$0,0$；$0,2,0$；$0,0$；$1$，关于水平�
 \[
   \omega^n = \dd(i\dbar\Phi)\wedge\omega^{n-1} = \dd\bigl(i\dbar\Phi\wedge\omega^{n-1}\bigr).
 \]
-由 Stokes 定理得 $\int_M \omega^n = 0$；然而 $\frac{1}{n!}\omega^n = \dd\Vol$ 是严格正体积形式，必有 $\int_M \omega^n = n!\Vol(M) > 0$，矛盾！故紧致 K\"ahler 流形上绝无全局 K\"ahler 势。
+由 Stokes 定理得 $\int_M \omega^n = 0$；然而 $\frac{1}{n!}\omega^n = \dd\Vol$ 是严格正体积形式，必有 $\int_M \omega^n = n!\Vol(M) > 0$，矛盾。故紧致 K\"ahler 流形上不存在全局 K\"ahler 势。
 \end{solution}
 
 \begin{solution}[18.5]
-(1) 记 $h := H|_X \in H^2(X;\Z)$。由切丛短正合列 $0\to TX\to T\CP^N|_X\to N_{X/\CP^N}\to 0$ 及 Chern 类的 Whitney 乘积公式，有
+(1) 记 $h \coloneqq H|_X \in H^2(X;\Z)$。由切丛短正合列 $0\to TX\to T\CP^N|_X\to N_{X/\CP^N}\to 0$ 及 Chern 类的 Whitney 乘积公式，有
 \[
   c(TX) = \frac{c(T\CP^N|_X)}{c(N_{X/\CP^N})} = \frac{(1+h)^{N+1}}{1+dh}.
 \]
@@ -127,7 +127,7 @@ Hodge 菱形由上至下为 $1$；$0,0$；$0,2,0$；$0,0$；$1$，关于水平�
 
 现检验 $\SU(n)$（$n\ge 3$）在 $\Lambda^{2,0}\C^n$ 上无非零不动点。考虑极大环面中的对角元 $D=\mathrm{diag}(e^{i\theta_1},\dots,e^{i\theta_n})$（$\sum_\ell\theta_\ell\in 2\pi\Z$），它在基元 $\dd z^j\wedge\dd z^k$（$j<k$）上作用为乘以 $e^{-i(\theta_j+\theta_k)}$，故这些基元是 $D$ 的公共特征向量，一个 $(2,0)$-余向量 $\sum_{j<k}a_{jk}\dd z^j\wedge\dd z^k$ 在全体 $D$ 下不变当且仅当对每个 $a_{jk}\neq 0$ 的指标对，$e^{-i(\theta_j+\theta_k)}=1$ 对全体 $D$ 成立。但对任意 $j<k$，因 $n\ge 3$ 可另取 $\ell\notin\{j,k\}$，令 $\theta_j=\theta_k=\pi/3$、$\theta_\ell=-2\pi/3$、其余为 $0$，则 $D\in\SU(n)$ 且 $e^{-i(\theta_j+\theta_k)}=e^{-2\pi i/3}\neq 1$。故所有 $a_{jk}=0$，不存在非零平行 $(2,0)$-形式，即 $h^{2,0}(M) = h^{0,2}(M) = 0$。（$n=2$ 时 $\theta_1+\theta_2\equiv 0$，$\dd z^1\wedge\dd z^2$ 不变，与 $K3$ 曲面 $h^{2,0}=1$ 相符。）
 
-由此得 $H^2(M;\R) = H^{1,1}(M,\R)$。因有理上同调 $H^2(M;\Q)$ 在实空间 $H^2(M;\R)$ 中稠密，而正定 $(1,1)$-调和形式构成 $H^{1,1}(M,\R)$ 中的非空开锥（包含 $[\omega]$），故可在 $[\omega]$ 充分小邻域内取到一个严格正定调和 $(1,1)$-形式 $\tilde\omega$ 使 $[\tilde\omega]\in H^2(M;\Q)$。乘以正整数公分母 $m$ 后，$[m\tilde\omega]\in H^2(M;\Z)$ 是一个整 K\"ahler 类！由指数层正合列 $H^1(M,\OO^*)\xrightarrow{c_1} H^2(M;\Z)\to H^2(M,\OO)=0$（因 $h^{0,2}=0$），存在全纯线丛 $L$ 使 $c_1(L)=[m\tilde\omega]$；任取 $L$ 上 Hermite 度规 $h_0$，则 $\frac{i}{2\pi}\Theta_{h_0}-m\tilde\omega$ 为实 $\dd$-恰当 $(1,1)$-形式，由习题~18.4(1) 可写为 $i\partial\dbar u$，于是 $h:=h_0e^{2\pi u}$ 满足 $\frac{i}{2\pi}\Theta_h = m\tilde\omega>0$，故 $L>0$；按 Kodaira 嵌入定理（定理~\ref{thm:ch18-kodaira-embed}），$M$ 必为射影代数流形。
+由此得 $H^2(M;\R) = H^{1,1}(M,\R)$。因有理上同调 $H^2(M;\Q)$ 在实空间 $H^2(M;\R)$ 中稠密，而正定 $(1,1)$-调和形式构成 $H^{1,1}(M,\R)$ 中的非空开锥（包含 $[\omega]$），故可在 $[\omega]$ 充分小邻域内取到一个严格正定调和 $(1,1)$-形式 $\tilde\omega$ 使 $[\tilde\omega]\in H^2(M;\Q)$。乘以正整数公分母 $m$ 后，$[m\tilde\omega]\in H^2(M;\Z)$ 是一个整 K\"ahler 类。由指数层正合列 $H^1(M,\OO^*)\xrightarrow{c_1} H^2(M;\Z)\to H^2(M,\OO)=0$（因 $h^{0,2}=0$），存在全纯线丛 $L$ 使 $c_1(L)=[m\tilde\omega]$；任取 $L$ 上 Hermite 度规 $h_0$，则 $\frac{i}{2\pi}\Theta_{h_0}-m\tilde\omega$ 为实 $\dd$-恰当 $(1,1)$-形式，由习题~18.4(1) 可写为 $i\partial\dbar u$，于是 $h\coloneqq h_0e^{2\pi u}$ 满足 $\frac{i}{2\pi}\Theta_h = m\tilde\omega>0$，故 $L>0$；按 Kodaira 嵌入定理（定理~\ref{thm:ch18-kodaira-embed}），$M$ 必为射影代数流形。
 \end{solution}
 
 \begin{solution}[18.6]

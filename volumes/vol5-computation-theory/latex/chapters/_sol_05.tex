@@ -67,7 +67,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch5-4}]
-令 $g:=\Noise_{\sqrt{3}} f$（形式定义为 $\widehat{g}(S):=3^{|S|/2}\widehat{f}(S)$），则 $\Noise_{1/\sqrt{3}} g = f$。对 $g$ 应用定理~\ref{thm:ch5-hypercontractivity} 的 $(2,4)$-超压缩得
+令 $g\coloneqq\Noise_{\sqrt{3}} f$（形式定义为 $\widehat{g}(S)\coloneqq3^{|S|/2}\widehat{f}(S)$），则 $\Noise_{1/\sqrt{3}} g = f$。对 $g$ 应用定理~\ref{thm:ch5-hypercontractivity} 的 $(2,4)$-超压缩得
 \[
   \|f\|_4 = \|\Noise_{1/\sqrt{3}} g\|_4 \le \|g\|_2.
 \]
@@ -78,7 +78,7 @@
 \]
 开方即证得 Bonami 引理 $\|f\|_4\le 3^{k/2}\|f\|_2$。
 
-现设 $f\not\equiv 0$，则 $\|f\|_2>0$。记 $E:=\{x\in\{-1,1\}^n : f(x)\neq 0\}$。因 $f^2 = f^2\mathbf{1}_E$，应用 Cauchy--Schwarz 不等式与 Bonami 引理：
+现设 $f\not\equiv 0$，则 $\|f\|_2>0$。记 $E\coloneqq\{x\in\{-1,1\}^n : f(x)\neq 0\}$。因 $f^2 = f^2\mathbf{1}_E$，应用 Cauchy--Schwarz 不等式与 Bonami 引理：
 \[
   \|f\|_2^2 = \E\bigl[f^2\mathbf{1}_E\bigr]
   \le \bigl(\E[f^4]\bigr)^{1/2}\bigl(\E[\mathbf{1}_E]\bigr)^{1/2}
@@ -95,7 +95,7 @@
   &= \sum_{a,b,c\in\Z/N\Z} \widehat{\mathbf{1}_A}(a)\widehat{\mathbf{1}_A}(b)\widehat{\mathbf{1}_A}(c)\,
      \E_{x,d}\bigl[\chi_{a+b+c}(x)\chi_{b+2c}(d)\bigr].
 \end{align*}
-内层期望等于 $1$ 当且仅当 $a+b+c\equiv 0$ 且 $b+2c\equiv 0\pmod{N}$，否则为 $0$。从第二式得 $b\equiv -2c$，代入第一式得 $a\equiv c\pmod{N}$。令 $k:=c$，立得
+内层期望等于 $1$ 当且仅当 $a+b+c\equiv 0$ 且 $b+2c\equiv 0\pmod{N}$，否则为 $0$。从第二式得 $b\equiv -2c$，代入第一式得 $a\equiv c\pmod{N}$。令 $k\coloneqq c$，立得
 \[
   \Lambda_3(\mathbf{1}_A)
   = \sum_{k=0}^{N-1} \widehat{\mathbf{1}_A}(k)^2\,\widehat{\mathbf{1}_A}(-2k).

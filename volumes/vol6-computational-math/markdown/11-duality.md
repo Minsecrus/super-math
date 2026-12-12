@@ -3,7 +3,7 @@
 > [!TIP] 从几何支撑、对偶定价到松弛与整数割
 > 考虑将三角形图 $K_3$ 的三个顶点划分为两组以最大化跨组边数（最大割问题）：若每个顶点仅允许取符号 $s_i\in\{+1,-1\}$，则任意划分至多切断 $2$ 条边。若把标量符号放宽为单位球面上的向量 $v_i\in{\mathbb{R}}^3$（$\|v_i\|_2=1$），令三向量在同一平面内两两夹角为 $120^\circ$，则每条边的贡献 $\frac{1}{2}(1-v_i^T v_j)$ 均达到 $\frac{3}{4}$，总松弛值高达 $\frac{9}{4}$。多出的 $\frac{1}{4}$ 并非数值误差，而是将非凸组合约束松弛为半正定锥约束所产生的结构性松弛间隙。
 >
-> 凸分析与对偶理论正是把“寻找可行最优解”转化为“构造不可逾越的代数下界证书”的统一框架。本章建立现代约束优化与离散松弛的三重支柱：
+> 凸分析与对偶理论将“寻找可行最优解”与“构造严格的代数下界证书”纳入统一框架。本章围绕三条主线建立现代约束优化与离散松弛理论：
 >
 > 1. **凸对偶与近端光滑化**：由超平面分离定理出发，完整证明 Fenchel–Moreau 二次共轭定理、Fenchel 弱对偶证书与 Moreau 恒等式，为非光滑优化提供可微替代与分裂接口；
 > 2. **锥规划、强对偶与多项式层次**：刻画单纯形顶点与约化成本几何，证明 Slater 条件下的强对偶与 KKT 充要性（并构造 Slater 失效导致严格对偶间隙的凸反例），将线性规划推广至半定规划与多项式平方和（SOS）Lasserre 层次；
@@ -14,7 +14,7 @@
 凸分析的几何核心在于：闭凸集可由其全体支撑半空间之交完全重构。把这一几何事实施加到函数的上图，便自然派生出次微分、Fenchel 共轭与近端映射三件基本工具。
 
 > [!NOTE] 定义 11.1（正常闭凸函数、次微分与 Fenchel 共轭）
-> 设扩展实值函数 $f:{\mathbb{R}}^n\to{\mathbb{R}}\cup\{+\infty\}$。其有效定义域为 $\operatorname{dom} f := \{x\in{\mathbb{R}}^n : f(x) < +\infty\}$，上图为 $\operatorname{epi} f := \{(x,t)\in{\mathbb{R}}^n\times{\mathbb{R}} : f(x)\le t\}$。若 $\operatorname{dom} f\neq\emptyset$ 且 $\operatorname{epi} f$ 是 ${\mathbb{R}}^{n+1}$ 中的闭凸集，称 $f$ 为**正常闭凸函数**（等价于正常、凸且下半连续）。
+> 设扩展实值函数 $f:{\mathbb{R}}^n\to{\mathbb{R}}\cup\{+\infty\}$。其有效定义域为 $\operatorname{dom} f \coloneqq \{x\in{\mathbb{R}}^n : f(x) < +\infty\}$，上图为 $\operatorname{epi} f \coloneqq \{(x,t)\in{\mathbb{R}}^n\times{\mathbb{R}} : f(x)\le t\}$。若 $\operatorname{dom} f\neq\emptyset$ 且 $\operatorname{epi} f$ 是 ${\mathbb{R}}^{n+1}$ 中的闭凸集，称 $f$ 为**正常闭凸函数**（等价于正常、凸且下半连续）。
 >
 > 1. 在 $x\in\operatorname{dom} f$ 处，若向量 $s\in{\mathbb{R}}^n$ 满足对所有 $z\in{\mathbb{R}}^n$ 均有
 >
@@ -26,7 +26,7 @@
 > 2. 函数 $f$ 的**Fenchel 共轭**（或 Legendre–Fenchel 变换）定义为
 >
 > $$
-> f^*(s) := \sup_{x\in{\mathbb{R}}^n}\bigl(\langle s, x\rangle - f(x)\bigr),
+> f^*(s) \coloneqq \sup_{x\in{\mathbb{R}}^n}\bigl(\langle s, x\rangle - f(x)\bigr),
 >     \qquad s\in{\mathbb{R}}^n. \tag{11.1}
 > $$
 >
@@ -37,15 +37,15 @@
 > [!IMPORTANT] 定理 11.2（闭凸集的严格超平面分离定理）
 > 设 $C\subseteq{\mathbb{R}}^n$ 为非空闭凸集，点 $y\notin C$。则：
 >
-> 1. $C$ 中存在唯一欧氏投影点 $p = \operatorname{Proj}_C(y) := \operatorname*{arg\,min}_{z\in C}\|z-y\|_2$，且满足变分不等式
+> 1. $C$ 中存在唯一欧氏投影点 $p = \operatorname{Proj}_C(y) \coloneqq \operatorname*{arg\,min}_{z\in C}\|z-y\|_2$，且满足变分不等式
 >
 > $$
 > \langle y - p,\, z - p\rangle \le 0,
 >     \qquad \forall z\in C. \tag{11.2}
 > $$
-> 2. 令非零法向量 $a := y - p \neq 0$，则存在 $\varepsilon = \|y-p\|_2^2 > 0$ 使对所有 $z\in C$ 均有 $\langle a, y\rangle \ge \langle a, z\rangle + \varepsilon$，即超平面严格分离 $y$ 与 $C$。
+> 2. 令非零法向量 $a \coloneqq y - p \neq 0$，则存在 $\varepsilon = \|y-p\|_2^2 > 0$ 使对所有 $z\in C$ 均有 $\langle a, y\rangle \ge \langle a, z\rangle + \varepsilon$，即超平面严格分离 $y$ 与 $C$。
 
-**证明.** (1) 在有限维欧氏空间 ${\mathbb{R}}^n$ 中，任取 $z_0\in C$ 并记 $r := \|z_0-y\|_2$，则极小化 $\|z-y\|_2^2$ 等价于在非空紧集 $C\cap\overline{B}(y,r)$ 上极小化连续函数，由紧集上连续函数必取最值（卷二·第 1–2 章 Bolzano–Weierstrass 与紧致性）知极小点 $p$ 存在；更一般地，闭凸集最佳逼近点的存在唯一性可直接调用卷二·第 12 章（定理 12.2）的 Hilbert 空间闭凸集投影定理。下证变分不等式：对任意 $z\in C$ 及 $t\in(0,1]$，因 $p+t(z-p)\in C$，有
+**证明.** (1) 在有限维欧氏空间 ${\mathbb{R}}^n$ 中，任取 $z_0\in C$ 并记 $r \coloneqq \|z_0-y\|_2$，则极小化 $\|z-y\|_2^2$ 等价于在非空紧集 $C\cap\overline{B}(y,r)$ 上极小化连续函数，由紧集上连续函数必取最值（卷二·第 1–2 章 Bolzano–Weierstrass 与紧致性）知极小点 $p$ 存在；更一般地，闭凸集最佳逼近点的存在唯一性可直接调用卷二·第 12 章（定理 12.2）的 Hilbert 空间闭凸集投影定理。下证变分不等式：对任意 $z\in C$ 及 $t\in(0,1]$，因 $p+t(z-p)\in C$，有
 
 $$
 \|p - y\|_2^2
@@ -71,7 +71,7 @@ $$
 > 设 $f:{\mathbb{R}}^n\to{\mathbb{R}}\cup\{+\infty\}$ 为正常闭凸函数。则：
 >
 > 1. **Fenchel–Young 不等式**：对一切 $x,s\in{\mathbb{R}}^n$ 恒有 $f(x)+f^*(s)\ge\langle s,x\rangle$，且等号成立当且仅当 $s\in\partial f(x)$。
-> 2. **二次共轭对合**：$\operatorname{dom} f^*\neq\emptyset$（故 $f^*$ 亦为正常闭凸函数），且对所有 $x\in{\mathbb{R}}^n$ 均有 $f^{**}(x) := (f^*)^*(x) = f(x)$。由此立得次微分互逆：$s\in\partial f(x)\iff x\in\partial f^*(s)$。
+> 2. **二次共轭对合**：$\operatorname{dom} f^*\neq\emptyset$（故 $f^*$ 亦为正常闭凸函数），且对所有 $x\in{\mathbb{R}}^n$ 均有 $f^{**}(x) \coloneqq (f^*)^*(x) = f(x)$。由此立得次微分互逆：$s\in\partial f(x)\iff x\in\partial f^*(s)$。
 
 **证明.** (1) 由定义式 (11.1) 即有 $f^*(s)\ge\langle s,x\rangle - f(x)$。取等等价于 $\langle s,x\rangle - f(x)\ge\langle s,z\rangle - f(z)$ 对一切 $z\in{\mathbb{R}}^n$ 成立，移项恰为 $f(z)\ge f(x)+\langle s,z-x\rangle$，即 $s\in\partial f(x)$。
 
@@ -84,13 +84,13 @@ $$
   \qquad \forall (x,t)\in\operatorname{epi} f. \tag{11.3}
 $$
 
-由于 $(\bar{x},t)\in\operatorname{epi} f$ 对一切 $t\ge f(\bar{x})$ 成立，令 $t\to+\infty$ 必有 $\alpha\le 0$。若 $\alpha=0$，代入 $(x,t)=(\bar{x},f(\bar{x}))$ 将导出 $0\le -\varepsilon$ 矛盾！故严格有 $\alpha<0$。令 $s_1 := a/(-\alpha)$，对所有 $x\in\operatorname{dom} f$ 取 $t=f(x)$ 代入 (11.3) 并除以 $-\alpha$ 得
+由于 $(\bar{x},t)\in\operatorname{epi} f$ 对一切 $t\ge f(\bar{x})$ 成立，令 $t\to+\infty$ 必有 $\alpha\le 0$。若 $\alpha=0$，代入 $(x,t)=(\bar{x},f(\bar{x}))$ 将导出 $0\le -\varepsilon$ 矛盾。故严格有 $\alpha<0$。令 $s_1 \coloneqq a/(-\alpha)$，对所有 $x\in\operatorname{dom} f$ 取 $t=f(x)$ 代入 (11.3) 并除以 $-\alpha$ 得
 
 $$
 \langle s_1, x\rangle - f(x) \le \langle s_1, \bar{x}\rangle - \bar{t} - \frac{\varepsilon}{-\alpha} < +\infty,
 $$
 
-故 $f^*(s_1)<+\infty$，即 $s_1\in\operatorname{dom} f^*$ 非空！同时可见 $f$ 具有全局仿射下界 $\langle s_1,x\rangle - f^*(s_1)$。
+故 $f^*(s_1)<+\infty$，即 $s_1\in\operatorname{dom} f^*$ 非空。同时可见 $f$ 具有全局仿射下界 $\langle s_1,x\rangle - f^*(s_1)$。
 
 现任取 $x_0\in{\mathbb{R}}^n$ 及满足 $t_0 < f(x_0)$ 的任意实数 $t_0$（无论 $x_0\in\operatorname{dom} f$ 还是 $f(x_0)=+\infty$ 均可）。因为 $(x_0,t_0)\notin\operatorname{epi} f$，再对 $(x_0,t_0)$ 与 $\operatorname{epi} f$ 应用严格分离定理，得 $(a,\alpha)\neq 0$ 与 $\delta>0$ 使
 
@@ -101,8 +101,8 @@ $$
 
 且同样有 $\alpha\le 0$。分两种情形：
 
-- 若 $\alpha<0$，令 $s := a/(-\alpha)$，同上可得 $f^*(s)\le\langle s,x_0\rangle - t_0 - \delta/(-\alpha)$，移项即得 $f^{**}(x_0)\ge\langle s,x_0\rangle - f^*(s) > t_0$。
-- 若 $\alpha=0$（此时必有 $x_0\notin\operatorname{dom} f$，即 $f(x_0)=+\infty$），则 $\langle a, x - x_0\rangle \le -\delta$ 对所有 $x\in\operatorname{dom} f$ 成立。利用已得 $s_1\in\operatorname{dom} f^*$，对任意 $\lambda>0$ 构造 $s_\lambda := s_1 + \lambda a$。对一切 $x\in\operatorname{dom} f$ 有
+- 若 $\alpha<0$，令 $s \coloneqq a/(-\alpha)$，同上可得 $f^*(s)\le\langle s,x_0\rangle - t_0 - \delta/(-\alpha)$，移项即得 $f^{**}(x_0)\ge\langle s,x_0\rangle - f^*(s) > t_0$。
+- 若 $\alpha=0$（此时必有 $x_0\notin\operatorname{dom} f$，即 $f(x_0)=+\infty$），则 $\langle a, x - x_0\rangle \le -\delta$ 对所有 $x\in\operatorname{dom} f$ 成立。利用已得 $s_1\in\operatorname{dom} f^*$，对任意 $\lambda>0$ 构造 $s_\lambda \coloneqq s_1 + \lambda a$。对一切 $x\in\operatorname{dom} f$ 有
 
 $$
 \langle s_\lambda, x\rangle - f(x)
@@ -125,7 +125,7 @@ $$
 由 Fenchel–Young 不等式立刻获得复合优化问题最简洁的对偶证书。
 
 > [!IMPORTANT] 命题 11.4（Fenchel–Rockafellar 弱对偶与最优性证书）
-> 设 $f:{\mathbb{R}}^n\to{\mathbb{R}}\cup\{+\infty\}$ 与 $g:{\mathbb{R}}^m\to{\mathbb{R}}\cup\{+\infty\}$ 为正常闭凸函数，$A\in{\mathbb{R}}^{m\times n}$。定义原始目标 $P(x):=f(x)+g(Ax)$ 与对偶目标 $D(y):=-f^*(-A^T y)-g^*(y)$。则：
+> 设 $f:{\mathbb{R}}^n\to{\mathbb{R}}\cup\{+\infty\}$ 与 $g:{\mathbb{R}}^m\to{\mathbb{R}}\cup\{+\infty\}$ 为正常闭凸函数，$A\in{\mathbb{R}}^{m\times n}$。定义原始目标 $P(x)\coloneqq f(x)+g(Ax)$ 与对偶目标 $D(y)\coloneqq-f^*(-A^T y)-g^*(y)$。则：
 >
 > 1. **弱对偶**：对任意 $x\in{\mathbb{R}}^n, y\in{\mathbb{R}}^m$ 恒有 $P(x)\ge D(y)$，差值 $P(x)-D(y)\ge 0$ 称为**对偶间隙**（duality gap）。
 > 2. **零间隙充要条件**：$P(x)=D(y)$（从而 $x$ 为原始最优解且 $y$ 为对偶最优解）当且仅当 $-A^T y\in\partial f(x)$ 且 $y\in\partial g(Ax)$。
@@ -147,8 +147,8 @@ $$
 >
 > $$
 > \begin{aligned}
-> e_\tau f(x) &:= \inf_{z\in{\mathbb{R}}^n}\left\{f(z) + \frac{1}{2\tau}\|z - x\|_2^2\right\}, \\
->   \operatorname{prox}_{\tau f}(x) &:= \operatorname*{arg\,min}_{z\in{\mathbb{R}}^n}\left\{f(z) + \frac{1}{2\tau}\|z - x\|_2^2\right\}.
+> e_\tau f(x) &\coloneqq \inf_{z\in{\mathbb{R}}^n}\left\{f(z) + \frac{1}{2\tau}\|z - x\|_2^2\right\}, \\
+>   \operatorname{prox}_{\tau f}(x) &\coloneqq \operatorname*{arg\,min}_{z\in{\mathbb{R}}^n}\left\{f(z) + \frac{1}{2\tau}\|z - x\|_2^2\right\}.
 > \end{aligned}
 > $$
 >
@@ -167,7 +167,7 @@ $$
 
 **证明.** (1) $p$ 极小化 $h(z)=f(z)+\frac{1}{2\tau}\|z-x\|_2^2$ 当且仅当 $0\in\partial h(p)=\partial f(p)+\frac{1}{\tau}(p-x)$，移项即得 $\frac{1}{\tau}(x-p)\in\partial f(p)$。
 
-(2) 令 $p:=\operatorname{prox}_{\tau f}(x)$、$q:=\frac{1}{\tau}(x-p)$。由 (1) 知 $q\in\partial f(p)$。由定理 11.3(2) 的次微分互逆关系，这等价于 $p\in\partial f^*(q)$。将其改写为
+(2) 令 $p\coloneqq\operatorname{prox}_{\tau f}(x)$、$q\coloneqq\frac{1}{\tau}(x-p)$。由 (1) 知 $q\in\partial f(p)$。由定理 11.3(2) 的次微分互逆关系，这等价于 $p\in\partial f^*(q)$。将其改写为
 
 $$
 \tau\left(\frac{x}{\tau} - q\right) = x - \tau q = p \in \partial f^*(q),
@@ -182,7 +182,7 @@ $$
   \iff \|p - q\|_2^2 \le \langle p - q,\, x - y\rangle.
 $$
 
-又将包络展开为 $e_\tau f(x) = \frac{1}{2\tau}\|x\|_2^2 - \sup_{z}\bigl(\langle x/\tau, z\rangle - f(z) - \frac{1}{2\tau}\|z\|_2^2\bigr) = \frac{1}{2\tau}\|x\|_2^2 - \psi^*(x/\tau)$，其中 $\psi(z):=f(z)+\frac{1}{2\tau}\|z\|_2^2$ 为 $(1/\tau)$-强凸函数。对任意 $x,y$ 及 $p=\operatorname{prox}_{\tau f}(x)$，直接比较定义得
+又将包络展开为 $e_\tau f(x) = \frac{1}{2\tau}\|x\|_2^2 - \sup_{z}\bigl(\langle x/\tau, z\rangle - f(z) - \frac{1}{2\tau}\|z\|_2^2\bigr) = \frac{1}{2\tau}\|x\|_2^2 - \psi^*(x/\tau)$，其中 $\psi(z)\coloneqq f(z)+\frac{1}{2\tau}\|z\|_2^2$ 为 $(1/\tau)$-强凸函数。对任意 $x,y$ 及 $p=\operatorname{prox}_{\tau f}(x)$，直接比较定义得
 
 $$
 e_\tau f(y) \le f(p) + \frac{1}{2\tau}\|p - y\|_2^2
@@ -200,7 +200,7 @@ $$
   \quad \text{s.t.}\quad \|A^T y\|_\infty \le \lambda.
 $$
 
-对任意迭代点 $x$ 及其残差 $r := Ax - b$，只需按 $y := r / \max(1, \|A^T r\|_\infty/\lambda)$ 缩放即得严格对偶可行点，从而实时计算原始-对偶间隙 $P(x)-D(y)$ 作为无偏停机证书。另一方面，由定理 11.6(2)，$\operatorname{prox}_{\tau\lambda\|\cdot\|_1}(x) = x - \operatorname{Proj}_{[-\tau\lambda,\tau\lambda]^n}(x)$ 恰为逐分量**软阈值算子** $\mathcal{S}_{\tau\lambda}(x)_i = \operatorname{sign}(x_i)\max(|x_i|-\tau\lambda, 0)$。
+对任意迭代点 $x$ 及其残差 $r \coloneqq Ax - b$，只需按 $y \coloneqq r / \max(1, \|A^T r\|_\infty/\lambda)$ 缩放即得严格对偶可行点，从而实时计算原始-对偶间隙 $P(x)-D(y)$ 作为无偏停机证书。另一方面，由定理 11.6(2)，$\operatorname{prox}_{\tau\lambda\|\cdot\|_1}(x) = x - \operatorname{Proj}_{[-\tau\lambda,\tau\lambda]^n}(x)$ 恰为逐分量**软阈值算子** $\mathcal{S}_{\tau\lambda}(x)_i = \operatorname{sign}(x_i)\max(|x_i|-\tau\lambda, 0)$。
 
 ## 11.2 单纯形几何、Slater 强对偶、半定规划与多项式 SOS 层次
 
@@ -214,8 +214,8 @@ $$
 > $$
 > c^T x = c_B^T A_B^{-1}b + \bar{c}_N^T x_N,
 >   \qquad
->   \bar{c}_N := c_N - A_N^T y,
->   \quad y := A_B^{-T} c_B.
+>   \bar{c}_N \coloneqq c_N - A_N^T y,
+>   \quad y \coloneqq A_B^{-T} c_B.
 > $$
 >
 > 向量 $\bar{c}_N$ 称为非基变量的**约化成本**（reduced cost）。当 $\bar{c}_N\ge 0$ 时，任何 $x_N\ge 0$ 皆不降目标，同时 $y=A_B^{-T}c_B$ 自动满足对偶约束 $A^T y \le c$ 且 $b^T y = c_B^T x_B = c^T x$，直接提供强对偶证书；反之若某 $\bar{c}_j < 0$，则令 $x_j$ 沿方向 $d_B = -A_B^{-1}a_j$ 递增并按最小比值 $\min_{i:d_{B,i}<0}(-x_{B,i}/d_{B,i})$ 选离基变量完成换基（退化时按最小下标选入/离基的 Bland 规则保证有限步终止、永不循环）。
@@ -242,12 +242,12 @@ $$
 > 考虑凸优化问题
 >
 > $$
-> p^* := \inf_{x\in\mathcal{D}}\; f_0(x)
+> p^* \coloneqq \inf_{x\in\mathcal{D}}\; f_0(x)
 >   \quad\text{s.t.}\quad
 >   f_i(x)\le 0\ (i=1,\dots,m),\;\; Ax = b, \tag{11.5}
 > $$
 >
-> 其中 $f_0,\dots,f_m$ 在公共定义域 $\mathcal{D}:=\bigcap_{i=0}^m\operatorname{dom} f_i$ 上凸，$A\in{\mathbb{R}}^{p\times n}$。定义 Lagrange 函数 $L(x,\lambda,\nu):=f_0(x)+\sum_{i=1}^m\lambda_i f_i(x)+\nu^T(Ax-b)$（$\lambda\in{\mathbb{R}}^m_+,\nu\in{\mathbb{R}}^p$）与对偶函数 $g(\lambda,\nu):=\inf_{x\in\mathcal{D}} L(x,\lambda,\nu)$，对偶最优值为 $d^*:=\sup_{\lambda\ge 0,\nu} g(\lambda,\nu)\le p^*$。
+> 其中 $f_0,\dots,f_m$ 在公共定义域 $\mathcal{D}\coloneqq\bigcap_{i=0}^m\operatorname{dom} f_i$ 上凸，$A\in{\mathbb{R}}^{p\times n}$。定义 Lagrange 函数 $L(x,\lambda,\nu)\coloneqq f_0(x)+\sum_{i=1}^m\lambda_i f_i(x)+\nu^T(Ax-b)$（$\lambda\in{\mathbb{R}}^m_+,\nu\in{\mathbb{R}}^p$）与对偶函数 $g(\lambda,\nu)\coloneqq\inf_{x\in\mathcal{D}} L(x,\lambda,\nu)$，对偶最优值为 $d^*\coloneqq\sup_{\lambda\ge 0,\nu} g(\lambda,\nu)\le p^*$。
 >
 > 1. **Slater 条件**：存在严格可行点 $\tilde{x}\in\operatorname{ri}\mathcal{D}$ 使 $A\tilde{x}=b$ 且 $f_i(\tilde{x})<0$（$i=1,\dots,m$；仿射不等式仅需 $f_i(\tilde{x})\le 0$）。
 > 2. **KKT 条件**（设 $f_0,\dots,f_m$ 可微）：点组 $(x^*,\lambda^*,\nu^*)$ 满足原始可行（$f_i(x^*)\le 0, Ax^*=b$）、对偶可行（$\lambda^*\ge 0$）、**互补松弛**（$\lambda_i^* f_i(x^*)=0,\ \forall i$）以及平稳性 $\nabla f_0(x^*)+\sum_{i=1}^m\lambda_i^*\nabla f_i(x^*)+A^T\nu^*=0$。
@@ -262,8 +262,8 @@ $$
 
 $$
 \begin{aligned}
-\mathcal{A} &:= \bigl\{(u,v,t) : \exists x\in\mathcal{D},\ f_i(x)\le u_i\ (\forall i),\ Ax-b=v,\ f_0(x)\le t\bigr\}, \\
-  \mathcal{B} &:= \bigl\{(0,0,s) : s < p^*\bigr\}.
+\mathcal{A} &\coloneqq \bigl\{(u,v,t) : \exists x\in\mathcal{D},\ f_i(x)\le u_i\ (\forall i),\ Ax-b=v,\ f_0(x)\le t\bigr\}, \\
+  \mathcal{B} &\coloneqq \bigl\{(0,0,s) : s < p^*\bigr\}.
 \end{aligned}
 $$
 
@@ -283,9 +283,9 @@ $$
   \qquad \forall x\in\mathcal{D}. \tag{11.8}
 $$
 
-下证必有 $\mu>0$。反设 $\mu=0$，则 (11.8) 化为 $\sum_{i=1}^m\tilde{\lambda}_i f_i(x)+\tilde{\nu}^T(Ax-b)\ge 0$ 对一切 $x\in\mathcal{D}$ 成立。代入 Slater 点 $\tilde{x}$ 得 $\sum_{i=1}^m\tilde{\lambda}_i f_i(\tilde{x})\ge 0$。因 $\tilde{\lambda}_i\ge 0$ 且 $f_i(\tilde{x})<0$，迫使 $\tilde{\lambda}=0$。于是 $\tilde{\nu}^T(Ax-b)\ge 0$ 对 $\tilde{x}\in\operatorname{int}\mathcal{D}$ 邻域内一切 $x$ 成立，从而 $A^T\tilde{\nu}=0$。结合 $\operatorname{rank} A = p$，必有 $\tilde{\nu}=0$，与 $(\tilde{\lambda},\tilde{\nu},\mu)\neq 0$ 矛盾！
+下证必有 $\mu>0$。反设 $\mu=0$，则 (11.8) 化为 $\sum_{i=1}^m\tilde{\lambda}_i f_i(x)+\tilde{\nu}^T(Ax-b)\ge 0$ 对一切 $x\in\mathcal{D}$ 成立。代入 Slater 点 $\tilde{x}$ 得 $\sum_{i=1}^m\tilde{\lambda}_i f_i(\tilde{x})\ge 0$。因 $\tilde{\lambda}_i\ge 0$ 且 $f_i(\tilde{x})<0$，迫使 $\tilde{\lambda}=0$。于是 $\tilde{\nu}^T(Ax-b)\ge 0$ 对 $\tilde{x}\in\operatorname{int}\mathcal{D}$ 邻域内一切 $x$ 成立，从而 $A^T\tilde{\nu}=0$。结合 $\operatorname{rank} A = p$，必有 $\tilde{\nu}=0$，与 $(\tilde{\lambda},\tilde{\nu},\mu)\neq 0$ 矛盾。
 
-故 $\mu>0$。令 $\lambda^*:=\tilde{\lambda}/\mu\ge 0$、$\nu^*:=\tilde{\nu}/\mu$，将 (11.8) 两端同除以 $\mu$ 并对 $x\in\mathcal{D}$ 取下确界，得 $g(\lambda^*,\nu^*)\ge p^*$。结合弱对偶 $g(\lambda^*,\nu^*)\le d^*\le p^*$，立得 $g(\lambda^*,\nu^*)=d^*=p^*$。
+故 $\mu>0$。令 $\lambda^*\coloneqq\tilde{\lambda}/\mu\ge 0$、$\nu^*\coloneqq\tilde{\nu}/\mu$，将 (11.8) 两端同除以 $\mu$ 并对 $x\in\mathcal{D}$ 取下确界，得 $g(\lambda^*,\nu^*)\ge p^*$。结合弱对偶 $g(\lambda^*,\nu^*)\le d^*\le p^*$，立得 $g(\lambda^*,\nu^*)=d^*=p^*$。
 
 (2) 必要性：设 $x^*$ 最优，取 (1) 所得对偶最优解 $(\lambda^*,\nu^*)$。由强对偶及原始/对偶可行性有
 
@@ -316,12 +316,12 @@ $$
 > g(\lambda) = \inf_{x\in{\mathbb{R}},\, y>0}\left(e^{-x} + \lambda\frac{x^2}{y}\right).
 > $$
 >
-> 一方面被积项恒正故 $g(\lambda)\ge 0$；另一方面取测试序列 $(x_k, y_k)=(k, (\lambda+1)k^3)\in\mathcal{D}$，有 $e^{-k}+\frac{\lambda}{\lambda+1}\frac{1}{k}\to 0$。故对一切 $\lambda\ge 0$ 恒有 $g(\lambda)=0$，对偶最优值 $d^* = \mathbf{0}$！该凸问题出现严格正对偶间隙 $p^*-d^* = 1 > 0$。需注意：习题 11.5 还将给出 $p^*=d^*$ 但有限 KKT 乘子仍不存在的微妙退化情形。
+> 一方面被积项恒正故 $g(\lambda)\ge 0$；另一方面取测试序列 $(x_k, y_k)=(k, (\lambda+1)k^3)\in\mathcal{D}$，有 $e^{-k}+\frac{\lambda}{\lambda+1}\frac{1}{k}\to 0$。故对一切 $\lambda\ge 0$ 恒有 $g(\lambda)=0$，对偶最优值 $d^* = \mathbf{0}$。该凸问题出现严格正对偶间隙 $p^*-d^* = 1 > 0$。需注意：习题 11.5 还将给出 $p^*=d^*$ 但有限 KKT 乘子仍不存在的微妙退化情形。
 
 将非负象限 ${\mathbb{R}}^n_+$ 替换为一般闭凸尖锥 $\mathcal{K}$（二阶锥 $\mathcal{Q}^n$ 或半正定矩阵锥 $\mathbb{S}^n_+$），即得统一锥规划谱系 $\mathrm{LP}\subset\mathrm{SOCP}\subset\mathrm{SDP}$。
 
 > [!NOTE] 定义 11.12（半定规划（SDP）及其锥对偶）
-> 记 $\mathbb{S}^n$ 为 $n\times n$ 实对称矩阵空间，配 Frobenius 内积 $\langle U, V\rangle = \operatorname{Tr}(UV)$，其半正定锥 $\mathbb{S}^n_+ := \{X\in\mathbb{S}^n : X\succeq 0\}$ 满足自对偶性 $(\mathbb{S}^n_+)^* = \mathbb{S}^n_+$。给定 $C,A_1,\dots,A_m\in\mathbb{S}^n$ 与 $b\in{\mathbb{R}}^m$，记线性算子 $\mathcal{A}(X)_i := \langle A_i, X\rangle$ 及其伴随 $\mathcal{A}^*(y):=\sum_{i=1}^m y_i A_i$，标准形**半定规划**原始-对偶对为
+> 记 $\mathbb{S}^n$ 为 $n\times n$ 实对称矩阵空间，配 Frobenius 内积 $\langle U, V\rangle = \operatorname{Tr}(UV)$，其半正定锥 $\mathbb{S}^n_+ \coloneqq \{X\in\mathbb{S}^n : X\succeq 0\}$ 满足自对偶性 $(\mathbb{S}^n_+)^* = \mathbb{S}^n_+$。给定 $C,A_1,\dots,A_m\in\mathbb{S}^n$ 与 $b\in{\mathbb{R}}^m$，记线性算子 $\mathcal{A}(X)_i \coloneqq \langle A_i, X\rangle$ 及其伴随 $\mathcal{A}^*(y)\coloneqq\sum_{i=1}^m y_i A_i$，标准形**半定规划**原始-对偶对为
 >
 > $$
 > \begin{aligned}
@@ -336,17 +336,17 @@ $$
 
 #### 例 11.13（最大割（Max-Cut）SDP 松弛与 Goemans–Williamson 舍入）
 
-给定带非负边权 $w_{ij}\ge 0$ 的无向图 $G=(V,E)$（$|V|=n$），图拉普拉斯矩阵 $L$ 定义为 $L_{ii}=\sum_j w_{ij}$、$L_{ij}=-w_{ij}$（$i\neq j$）。最大割问题 $\max_{s\in\{\pm 1\}^n}\frac{1}{4}s^T L s = \max_{s\in\{\pm 1\}^n}\frac{1}{4}\langle L, ss^T\rangle$ 的核心非凸障碍在于 $\operatorname{rank}(ss^T)=1$。去掉秩一约束而保留 $X\succeq 0$ 与 $\operatorname{diag}(X)=\mathbf{1}$，即得最大割 SDP 松弛：
+给定带非负边权 $w_{ij}\ge 0$ 的无向图 $G=(V,E)$（$|V|=n$），图 Laplace 矩阵 $L$ 定义为 $L_{ii}=\sum_j w_{ij}$、$L_{ij}=-w_{ij}$（$i\neq j$）。最大割问题 $\max_{s\in\{\pm 1\}^n}\frac{1}{4}s^T L s = \max_{s\in\{\pm 1\}^n}\frac{1}{4}\langle L, ss^T\rangle$ 的核心非凸障碍在于 $\operatorname{rank}(ss^T)=1$。去掉秩一约束而保留 $X\succeq 0$ 与 $\operatorname{diag}(X)=\mathbf{1}$，即得最大割 SDP 松弛：
 
 $$
-p_{\mathrm{SDP}} := \max_{X\in\mathbb{S}^n}\; \frac{1}{4}\langle L, X\rangle
+p_{\mathrm{SDP}} \coloneqq \max_{X\in\mathbb{S}^n}\; \frac{1}{4}\langle L, X\rangle
   \quad\text{s.t.}\quad
   X_{ii}=1\ (\forall i),\;\; X\succeq 0.
 $$
 
 对三角形 $K_3$（三边权均为 $1$），由 $\mathbf{1}^T X\mathbf{1}\ge 0$ 得 $\sum_{i<j}X_{ij}\ge -3/2$，故割值 $\sum_{i<j}(1-X_{ij})/2 \le 9/4$，且在 $X_{ij}=-1/2$（$i\neq j$，对应三向量互成 $120^\circ$）处达到。
 
-为从 SDP 最优解 $X^*=V^T V$（列向量 $v_i\in\mathbb{S}^{n-1}$）恢复离散割，**Goemans–Williamson 舍入**抽取标准高斯随机向量 $r\sim\mathcal{N}(0,I_n)$ 并令 $s_i := \operatorname{sign}(v_i^T r)$。直接调用卷五·第 8 章（定理 8.13）的随机超平面舍入近似比定理，即得期望割值保证 $\mathbb{E}[\mathrm{Cut}(s)] \ge \alpha_{\mathrm{GW}}\,p_{\mathrm{SDP}}$（其中 $\alpha_{\mathrm{GW}} \approx 0.87856$）。对 $K_3$ 而言，相邻向量夹角 $\theta=2\pi/3$ 使每条边被割概率恰为 $2/3$，期望割值为 $3\times(2/3)=2$，精确达到最大整割（第 11.4 节数值镜像将进一步在 $10$ 顶点 Petersen 图上实测该松弛界 $12.5$ 与舍入近似比 $0.8798$）。
+为从 SDP 最优解 $X^*=V^T V$（列向量 $v_i\in\mathbb{S}^{n-1}$）恢复离散割，**Goemans–Williamson 舍入**抽取标准高斯随机向量 $r\sim\mathcal{N}(0,I_n)$ 并令 $s_i \coloneqq \operatorname{sign}(v_i^T r)$。直接调用卷五·第 8 章（定理 8.13）的随机超平面舍入近似比定理，即得期望割值保证 $\mathbb{E}[\mathrm{Cut}(s)] \ge \alpha_{\mathrm{GW}}\,p_{\mathrm{SDP}}$（其中 $\alpha_{\mathrm{GW}} \approx 0.87856$）。对 $K_3$ 而言，相邻向量夹角 $\theta=2\pi/3$ 使每条边被割概率恰为 $2/3$，期望割值为 $3\times(2/3)=2$，精确达到最大整割（第 11.4 节数值镜像将进一步在 $10$ 顶点 Petersen 图上实测该松弛界 $12.5$ 与舍入近似比 $0.8798$）。
 
 半定规划的另一深远应用在于将非凸多项式全局优化转化为递增阶数的凸 SDP 层次。
 
@@ -354,15 +354,15 @@ $$
 > 设 $p\in{\mathbb{R}}[x_1,\dots,x_n]$ 为次数不超过 $2d$ 的多元实多项式，$v_d(x)$ 为次数不超过 $d$ 的全体单项式列向量（维数 $N=\binom{n+d}{d}$）。则：
 >
 > 1. $p$ 可表示为有限个实多项式平方和 $p(x)=\sum_k q_k(x)^2$（称为 SOS 多项式），当且仅当存在半正定 Gram 矩阵 $Q\in\mathbb{S}^N_+$ 使 $p(x)\equiv v_d(x)^T Q v_d(x)$。展开比对各单项式系数，判定 SOS 归结为一个可行性 SDP。
-> 2. 考察紧半代数集 $K=\{x\in{\mathbb{R}}^n : g_1(x)\ge 0,\dots,g_m(x)\ge 0\}$ 上的全局极小化 $p^*=\inf_{x\in K} p(x)$。若其二次模 $\mathcal{M}(g):=\{\sigma_0+\sum_{i=1}^m\sigma_i g_i : \sigma_i\text{ 为 SOS}\}$ 满足**阿基米德条件**（存在 $R>0$ 使 $R-\|x\|_2^2\in\mathcal{M}(g)$），定义第 $r$ 阶 **Lasserre 下界**
+> 2. 考察紧半代数集 $K=\{x\in{\mathbb{R}}^n : g_1(x)\ge 0,\dots,g_m(x)\ge 0\}$ 上的全局极小化 $p^*=\inf_{x\in K} p(x)$。若其二次模 $\mathcal{M}(g)\coloneqq\{\sigma_0+\sum_{i=1}^m\sigma_i g_i : \sigma_i\text{ 为 SOS}\}$ 满足**阿基米德条件**（存在 $R>0$ 使 $R-\|x\|_2^2\in\mathcal{M}(g)$），定义第 $r$ 阶 **Lasserre 下界**
 >
 > $$
-> \gamma_r := \sup\left\{\gamma\in{\mathbb{R}} : p - \gamma = \sigma_0 + \sum_{i=1}^m \sigma_i g_i,\;\deg(\sigma_i g_i)\le 2r\right\},
+> \gamma_r \coloneqq \sup\left\{\gamma\in{\mathbb{R}} : p - \gamma = \sigma_0 + \sum_{i=1}^m \sigma_i g_i,\;\deg(\sigma_i g_i)\le 2r\right\},
 > $$
 >
 >   则每个 $\gamma_r$ 可由单个 SDP 计算，且由 Putinar 正性定理（Positivstellensatz）单调收敛于真值：$\gamma_r\uparrow p^*$（$r\to\infty$）。
 
-**证明.** (1) 本结论即卷三·第 8 章（引理 8.49）Gram 矩阵刻画在实数域 ${\mathbb{R}}$ 上的特例：若 $p(x)=v_d(x)^T Q v_d(x)$ 且 $Q\succeq 0$，作谱分解 $Q=\sum_k \lambda_k u_k u_k^T$（$\lambda_k\ge 0$）并令 $q_k(x):=\sqrt{\lambda_k}\,u_k^T v_d(x)$ 即得 $p(x)=\sum_k q_k(x)^2$；反之若 $p=\sum_k q_k^2$，最高次项为正平方和不相消故每个 $q_k$ 次数至多为 $d$，写成 $q_k(x)=u_k^T v_d(x)$，则 $Q:=\sum_k u_k u_k^T\succeq 0$ 满足 $p(x)=v_d(x)^T Q v_d(x)$。
+**证明.** (1) 本结论即卷三·第 8 章（引理 8.49）Gram 矩阵刻画在实数域 ${\mathbb{R}}$ 上的特例：若 $p(x)=v_d(x)^T Q v_d(x)$ 且 $Q\succeq 0$，作谱分解 $Q=\sum_k \lambda_k u_k u_k^T$（$\lambda_k\ge 0$）并令 $q_k(x)\coloneqq\sqrt{\lambda_k}\,u_k^T v_d(x)$ 即得 $p(x)=\sum_k q_k(x)^2$；反之若 $p=\sum_k q_k^2$，最高次项为正平方和不相消故每个 $q_k$ 次数至多为 $d$，写成 $q_k(x)=u_k^T v_d(x)$，则 $Q\coloneqq\sum_k u_k u_k^T\succeq 0$ 满足 $p(x)=v_d(x)^T Q v_d(x)$。
 
 (2) 若 $p-\gamma = \sigma_0+\sum_{i=1}^m\sigma_i g_i$ 且 $\sigma_i$ 为 SOS，则对任意 $x\in K$ 有 $g_i(x)\ge 0$ 与 $\sigma_i(x)\ge 0$，故 $p(x)\ge\gamma$，从而 $\gamma_r\le\gamma_{r+1}\le p^*$。由 Putinar 正性定理，在阿基米德条件下，对任意 $\varepsilon>0$，在 $K$ 上严格正的多项式 $p(x)-(p^*-\varepsilon)$ 必属于 $\mathcal{M}(g)$，故对充分大的阶数 $r$ 成立 $\gamma_r \ge p^*-\varepsilon$，即 $\lim_{r\to\infty}\gamma_r = p^*$。 $\blacksquare$
 
@@ -371,7 +371,7 @@ $$
 单纯形法沿多面体边界顶点游走，虽在实践中极快，但在病态多面体（如 Klee–Minty 变形立方体）上最坏需遍历指数级顶点。内点法另辟蹊径，以对数障碍函数构造严格内部的光滑**中心路径**，配合 Newton 法实现多项式时间收敛。
 
 > [!NOTE] 定义 11.15（自协调函数、$\nu$-自协调障碍与中心路径）
-> 设开凸集 $\Omega\subseteq{\mathbb{R}}^n$ 上 $C^3$ 凸函数 $\phi:\Omega\to{\mathbb{R}}$ 满足边界发散（$x_k\to\partial\Omega\implies\phi(x_k)\to+\infty$）。若对任意 $x\in\Omega$ 与方向 $h\in{\mathbb{R}}^n$，一元限制 $g(t):=\phi(x+th)$ 满足
+> 设开凸集 $\Omega\subseteq{\mathbb{R}}^n$ 上 $C^3$ 凸函数 $\phi:\Omega\to{\mathbb{R}}$ 满足边界发散（$x_k\to\partial\Omega\implies\phi(x_k)\to+\infty$）。若对任意 $x\in\Omega$ 与方向 $h\in{\mathbb{R}}^n$，一元限制 $g(t)\coloneqq\phi(x+th)$ 满足
 >
 > $$
 > |g'''(0)| \le 2\bigl(g''(0)\bigr)^{3/2}, \tag{11.9}
@@ -386,9 +386,9 @@ $$
 >
 > 称 $\phi$ 为**$\nu$-自协调障碍函数**。典型实例包括：非负象限 ${\mathbb{R}}^n_{++}$ 上的 $\phi(x)=-\sum_{i=1}^n\log x_i$（$\nu=n$），以及正定锥 $\mathbb{S}^n_{++}$ 上的 $\phi(X)=-\log\det X$（$\nu=n$）。
 >
-> 给定障碍参数 $t>0$（或对偶尺度 $\mu=1/t>0$），线性目标 $c^T x$ 的**中心路径**定义为极小点轨迹 $x^*(t):=\operatorname*{arg\,min}\{t c^T x + \phi(x) : Ax=b,\, x\in\Omega\}$。
+> 给定障碍参数 $t>0$（或对偶尺度 $\mu=1/t>0$），线性目标 $c^T x$ 的**中心路径**定义为极小点轨迹 $x^*(t)\coloneqq\operatorname*{arg\,min}\{t c^T x + \phi(x) : Ax=b,\, x\in\Omega\}$。
 
-自协调条件 (11.9) 的精妙之处在于*仿射不变性*：在任意可逆线性变换下，三阶导数与二阶导数的 $3/2$ 次幂之比保持不变，从而保证 Newton 法的局部收敛邻域与问题的欧氏条件数彻底脱钩！
+自协调条件 (11.9) 的核心性质在于*仿射不变性*：在任意可逆线性变换下，三阶导数与二阶导数的 $3/2$ 次幂之比保持不变，从而保证 Newton 法的局部收敛邻域不依赖问题的欧氏条件数。
 
 > [!IMPORTANT] 命题 11.16（中心路径对偶间隙与内点法多项式复杂度）
 > 设 $\phi$ 为凸可行域 $\mathcal{F}=\{x\in\overline{\Omega}: Ax=b\}$ 上的 $\nu$-自协调对数障碍（满足 $\langle \nabla\phi(x), z-x\rangle \le \nu$ 对一切 $x\in\Omega, z\in\mathcal{F}$；特别地对 LP 的 $\phi(x)=-\sum_{i=1}^n\log x_i$ 与 SDP 的 $\phi(X)=-\log\det X$ 精确成立）。则：
@@ -399,8 +399,8 @@ $$
 > 0 \le c^T x^*(t) - p^* \le \frac{\nu}{t}. \tag{11.10}
 > $$
 >
->   特别地，对标准形 LP 令 $s^*(t) := \mu\bigl(x^*(t)\bigr)^{-1}$（逐分量倒数，$\mu=1/t$），则 $x^*(t)\circ s^*(t)=\mu\mathbf{1}$，原始-对偶间隙恰为 $\langle x^*(t), s^*(t)\rangle = n\mu$。
-> 2. **短步路径跟踪复杂度**：定义无量纲 Newton 减量 $\lambda_t(x) := \bigl(\nabla F_t(x)^T[\nabla^2 F_t(x)]^{-1}\nabla F_t(x)\bigr)^{1/2}$（其中 $F_t(x)=tc^T x+\phi(x)$）。当 $\lambda_t(x)\le\frac{1}{4}$ 时，单步纯 Newton 更新满足二次收缩 $\lambda_t(x^+)\le 2\lambda_t(x)^2$；每步将 $t$ 按 $t^+= (1 + \frac{1}{15\sqrt{\nu}})t$ 放大并执行单步 Newton 即可留在中心邻域内，将对偶间隙缩至 $\varepsilon$ 仅需 $O\bigl(\sqrt{\nu}\log(\nu/(t_0\varepsilon))\bigr)$ 次 Newton 步。
+>   特别地，对标准形 LP 令 $s^*(t) \coloneqq \mu\bigl(x^*(t)\bigr)^{-1}$（逐分量倒数，$\mu=1/t$），则 $x^*(t)\circ s^*(t)=\mu\mathbf{1}$，原始-对偶间隙恰为 $\langle x^*(t), s^*(t)\rangle = n\mu$。
+> 2. **短步路径跟踪复杂度**：定义无量纲 Newton 减量 $\lambda_t(x) \coloneqq \bigl(\nabla F_t(x)^T[\nabla^2 F_t(x)]^{-1}\nabla F_t(x)\bigr)^{1/2}$（其中 $F_t(x)=tc^T x+\phi(x)$）。当 $\lambda_t(x)\le\frac{1}{4}$ 时，单步纯 Newton 更新满足二次收缩 $\lambda_t(x^+)\le 2\lambda_t(x)^2$；每步将 $t$ 按 $t^+= (1 + \frac{1}{15\sqrt{\nu}})t$ 放大并执行单步 Newton 即可留在中心邻域内，将对偶间隙缩至 $\varepsilon$ 仅需 $O\bigl(\sqrt{\nu}\log(\nu/(t_0\varepsilon))\bigr)$ 次 Newton 步。
 
 **证明.** (1) 中心点 $x^*(t)$ 的一阶最优性条件表明，存在等式乘子 $y\in{\mathbb{R}}^m$ 使 $t c + \nabla\phi(x^*(t)) - A^T y = 0$。对任意可行点 $z\in\mathcal{F}$，由 $A(z-x^*(t))=0$ 得
 
@@ -416,7 +416,7 @@ $$
   = n - \sum_{i=1}^n \frac{z_i}{x_i^*(t)} \le n = \nu
 $$
 
-（对 SDP 障碍 $-\log\det X$ 亦有 $\langle -X^{-1}, Z-X\rangle = n - \operatorname{Tr}(X^{-1}Z)\le n$）。两边同除以 $t$ 并对可行点 $z$ 取下确界即得 (11.10)。在 LP 中令 $\tilde{y}:=y/t$ 与 $s^*(t):=-\frac{1}{t}\nabla\phi(x^*(t)) = \mu(x^*(t))^{-1} > 0$，则 $A^T\tilde{y}+s^*(t)=c$ 对偶可行，且 $c^T x^*(t)-b^T\tilde{y} = (x^*(t))^T s^*(t) = n\mu$。
+（对 SDP 障碍 $-\log\det X$ 亦有 $\langle -X^{-1}, Z-X\rangle = n - \operatorname{Tr}(X^{-1}Z)\le n$）。两边同除以 $t$ 并对可行点 $z$ 取下确界即得 (11.10)。在 LP 中令 $\tilde{y}\coloneqq y/t$ 与 $s^*(t)\coloneqq-\frac{1}{t}\nabla\phi(x^*(t)) = \mu(x^*(t))^{-1} > 0$，则 $A^T\tilde{y}+s^*(t)=c$ 对偶可行，且 $c^T x^*(t)-b^T\tilde{y} = (x^*(t))^T s^*(t) = n\mu$。
 
 (2) 令 $t^+ = (1+\theta)t$，在 $x=x^*(t)$ 处 $\nabla F_{t^+}(x) = (1+\theta)\nabla F_t(x) - \theta\nabla\phi(x) = -\theta\nabla\phi(x)$（在可行子空间上），结合自协调障碍定义得更新后的 Newton 减量受控于 $\lambda_{t^+}(x) \le \theta\sqrt{\nu}$。取 $\theta = c_0/\sqrt{\nu}$ 使 $\lambda_{t^+}(x)$ 仍位于纯 Newton 二次收敛域内，则经过 $K$ 次放大后 $t_K = t_0(1+c_0/\sqrt{\nu})^K$。欲使 $\nu/t_K\le\varepsilon$，取对数并利用 $\log(1+u)\ge u/2$（$u\in(0,1]$）即得 $K = O(\sqrt{\nu}\log(\nu/(t_0\varepsilon)))$。 $\blacksquare$
 
@@ -431,12 +431,12 @@ $$
 
 并沿严格保持 $x>0, s>0$ 的最大比例步长前进。消去 $\Delta x,\Delta s$ 化归为对称正定正规方程 $(A D A^T)\Delta y = r_p + A\bigl((x\circ r_d - r_c)/s\bigr)$（其中 $D=\operatorname{diag}(x/s)$，$r_c=\mu_t\mathbf{1}-x\circ s$）。实用中仅需 $10$–$40$ 步即可将对偶间隙与可行残差同步压至机器精度，迭代次数几乎不随维数 $n$ 增长。
 
-当决策变量叠加离散整性要求 $x\in{\mathbb{Z}}^n$ 时，便进入混合整数线性规划（MILP）领域：一般而言 MILP 是 NP-难的（卷五·第 12 章），但当约束矩阵具有特殊组合结构时，其线性规划松弛竟天然精确！
+当决策变量叠加离散整性要求 $x\in{\mathbb{Z}}^n$ 时，便进入混合整数线性规划（MILP）领域：一般而言 MILP 是 NP-难的（卷五·第 12 章），但当约束矩阵具有特殊组合结构时，其线性规划松弛自动给出整数最优解。
 
 > [!NOTE] 定义 11.18（全幺模性、分支定界与 Gomory 割平面）
-> 1. **全幺模矩阵（TUM）**：若整数矩阵 $A\in{\mathbb{Z}}^{m\times n}$ 的每一个方子矩阵行列式均属于 $\{-1, 0, +1\}$（特别地，其全部元素只能取 $0,\pm 1$），称 $A$ 是**全幺模**的。
-> 2. **分支定界（Branch-and-Bound）**：对 MILP $\min\{c^T x : Ax\le b, x\in{\mathbb{Z}}^n\}$，先求解 LP 松弛得下界 $z_{\mathrm{LP}}$ 与解 $x^*$；若某分量 $x_j^*\notin{\mathbb{Z}}$，则将可行域无损劈裂为两个子问题 $x_j\le\lfloor x_j^*\rfloor$ 与 $x_j\ge\lceil x_j^*\rceil$ 递归搜索，并用当前最优整数解上界 $z_{\mathrm{inc}}$ 剪除一切满足 $z_{\mathrm{LP}}\ge z_{\mathrm{inc}}$ 的子树。
-> 3. **Gomory 分数割**：在纯整数 LP 松弛的最优单纯形表中，若某基变量行 $x_i + \sum_{j\in N} a_{ij} x_j = b_i$ 的右端 $b_i\notin{\mathbb{Z}}$，记小数部分 $\{u\}:=u-\lfloor u\rfloor\in[0,1)$。因可行整数解满足 $x_i + \sum_{j\in N}\lfloor a_{ij}\rfloor x_j \le b_i$ 且左端为整数，故必 $\le \lfloor b_i\rfloor$；与原等式相减即得**Gomory 割**
+> 1. **全幺模矩阵**（TUM）：若整数矩阵 $A\in{\mathbb{Z}}^{m\times n}$ 的每一个方子矩阵行列式均属于 $\{-1, 0, +1\}$（特别地，其全部元素只能取 $0,\pm 1$），称 $A$ 是**全幺模**的。
+> 2. **分支定界**（Branch-and-Bound）：对 MILP $\min\{c^T x : Ax\le b, x\in{\mathbb{Z}}^n\}$，先求解 LP 松弛得下界 $z_{\mathrm{LP}}$ 与解 $x^*$；若某分量 $x_j^*\notin{\mathbb{Z}}$，则将可行域无损劈裂为两个子问题 $x_j\le\lfloor x_j^*\rfloor$ 与 $x_j\ge\lceil x_j^*\rceil$ 递归搜索，并用当前最优整数解上界 $z_{\mathrm{inc}}$ 剪除一切满足 $z_{\mathrm{LP}}\ge z_{\mathrm{inc}}$ 的子树。
+> 3. **Gomory 分数割**：在纯整数 LP 松弛的最优单纯形表中，若某基变量行 $x_i + \sum_{j\in N} a_{ij} x_j = b_i$ 的右端 $b_i\notin{\mathbb{Z}}$，记小数部分 $\{u\}\coloneqq u-\lfloor u\rfloor\in[0,1)$。因可行整数解满足 $x_i + \sum_{j\in N}\lfloor a_{ij}\rfloor x_j \le b_i$ 且左端为整数，故必 $\le \lfloor b_i\rfloor$；与原等式相减即得**Gomory 割**
 >
 > $$
 > \sum_{j\in N} \{a_{ij}\}\, x_j \ge \{b_i\}. \tag{11.11}
@@ -447,21 +447,21 @@ $$
 下面的经典定理给出了多面体顶点对一切整数右端保持整性的充要刻画。
 
 > [!IMPORTANT] 定理 11.19（Hoffman–Kruskal 全幺模整性定理）
-> 设 $A\in{\mathbb{Z}}^{m\times n}$。则 $A$ 为全幺模矩阵，当且仅当对任意整数向量 $b\in{\mathbb{Z}}^m$，多面体 $P(b):=\{x\in{\mathbb{R}}^n : Ax\le b,\, x\ge 0\}$ 的每一个顶点均为整数向量。
+> 设 $A\in{\mathbb{Z}}^{m\times n}$。则 $A$ 为全幺模矩阵，当且仅当对任意整数向量 $b\in{\mathbb{Z}}^m$，多面体 $P(b)\coloneqq\{x\in{\mathbb{R}}^n : Ax\le b,\, x\ge 0\}$ 的每一个顶点均为整数向量。
 
 **证明.** （$\Rightarrow$）设 $A$ 全幺模，$b\in{\mathbb{Z}}^m$。引入松弛向量 $s=b-Ax\ge 0$，将 $P(b)$ 化为标准形 $[A, I_m]\binom{x}{s}=b,\ x\ge 0, s\ge 0$。对 $[A, I_m]$ 的任意方子阵按单位阵块各列展开行列式，其值（至多差符号）等于 $A$ 的某个更小方子阵的行列式（或为 $1$），故 $[A,I_m]$ 亦全幺模。对 $P(b)$ 的任一顶点，其对应的 $m\times m$ 可逆基矩阵 $B$ 满足 $\det B\in\{+1,-1\}$。由 Cramer 法则与伴随矩阵公式，$B^{-1} = (\det B)^{-1}\operatorname{adj}(B)\in{\mathbb{Z}}^{m\times m}$。因此基本变量向量 $B^{-1}b\in{\mathbb{Z}}^m$，而非基变量为 $0$，故该顶点必为整数向量。
 
 （$\Leftarrow$）假设对所有 $b\in{\mathbb{Z}}^m$，$P(b)$ 的每个顶点均为整数向量。任取 $A$ 的一个 $k\times k$ 非奇异方子阵 $M$，欲证 $|\det M|=1$，只需证明 $M^{-1}\in{\mathbb{Z}}^{k\times k}$（即对每个标准基向量 $e_j\in{\mathbb{Z}}^k$ 均有 $M^{-1}e_j\in{\mathbb{Z}}^k$，因为整数矩阵 $M, M^{-1}$ 满足 $\det(M)\det(M^{-1})=1$ 必有 $\det M\in\{\pm 1\}$）。
 
-不妨通过行列置换将 $M$ 置于 $A$ 的左上角 $k\times k$ 块（不改变 $P(b)$ 的整性），记 $A = \begin{pmatrix} M & A_{12} \\ N & A_{22} \end{pmatrix}$，其中 $N\in{\mathbb{Z}}^{(m-k)\times k}$。固定 $j\in\{1,\dots,k\}$，选取足够大的整数向量 $z\in{\mathbb{Z}}^k$ 使 $y := z + M^{-1}e_j \ge 0$（甚至严格大于 $0$）。随后构造整数右端向量 $b=\binom{b_1}{b_2}\in{\mathbb{Z}}^m$：
+不妨通过行列置换将 $M$ 置于 $A$ 的左上角 $k\times k$ 块（不改变 $P(b)$ 的整性），记 $A = \begin{pmatrix} M & A_{12} \\ N & A_{22} \end{pmatrix}$，其中 $N\in{\mathbb{Z}}^{(m-k)\times k}$。固定 $j\in\{1,\dots,k\}$，选取足够大的整数向量 $z\in{\mathbb{Z}}^k$ 使 $y \coloneqq z + M^{-1}e_j \ge 0$（甚至严格大于 $0$）。随后构造整数右端向量 $b=\binom{b_1}{b_2}\in{\mathbb{Z}}^m$：
 
 $$
-b_1 := M y = M z + e_j \in {\mathbb{Z}}^k,
+b_1 \coloneqq M y = M z + e_j \in {\mathbb{Z}}^k,
   \qquad
-  b_2 := \lceil N y \rceil \in {\mathbb{Z}}^{m-k}
+  b_2 \coloneqq \lceil N y \rceil \in {\mathbb{Z}}^{m-k}
 $$
 
-（逐分量向上取整）。考察向量 $v := \binom{y}{0}\in{\mathbb{R}}^n$：首先 $v\ge 0$ 且 $Av = \binom{My}{Ny} \le \binom{b_1}{b_2}=b$，故 $v\in P(b)$；其次在 $v$ 处紧约束至少包含前 $k$ 条不等式 $(Av)_1=b_1$ 与后 $n-k$ 条非负约束 $v_{k+1}=\dots=v_n=0$，其联合约束矩阵为
+（逐分量向上取整）。考察向量 $v \coloneqq \binom{y}{0}\in{\mathbb{R}}^n$：首先 $v\ge 0$ 且 $Av = \binom{My}{Ny} \le \binom{b_1}{b_2}=b$，故 $v\in P(b)$；其次在 $v$ 处紧约束至少包含前 $k$ 条不等式 $(Av)_1=b_1$ 与后 $n-k$ 条非负约束 $v_{k+1}=\dots=v_n=0$，其联合约束矩阵为
 
 $$
 \begin{pmatrix} M & A_{12} \\ 0 & I_{n-k} \end{pmatrix},
@@ -469,11 +469,11 @@ $$
   \det\begin{pmatrix} M & A_{12} \\ 0 & I_{n-k} \end{pmatrix} = \det M \neq 0.
 $$
 
-由于在 $v$ 处存在 $n$ 个线性无关的紧约束，$v$ 必为 $P(b)$ 的顶点！依假设 $v\in{\mathbb{Z}}^n$，从而 $y = z + M^{-1}e_j\in{\mathbb{Z}}^k$。因 $z\in{\mathbb{Z}}^k$，立得 $M^{-1}e_j\in{\mathbb{Z}}^k$。由 $j$ 的任意性得 $M^{-1}\in{\mathbb{Z}}^{k\times k}$，从而 $\det M\in\{\pm 1\}$，证毕。 $\blacksquare$
+由于在 $v$ 处存在 $n$ 个线性无关的紧约束，$v$ 必为 $P(b)$ 的顶点。依假设 $v\in{\mathbb{Z}}^n$，从而 $y = z + M^{-1}e_j\in{\mathbb{Z}}^k$。因 $z\in{\mathbb{Z}}^k$，立得 $M^{-1}e_j\in{\mathbb{Z}}^k$。由 $j$ 的任意性得 $M^{-1}\in{\mathbb{Z}}^{k\times k}$，从而 $\det M\in\{\pm 1\}$，证毕。 $\blacksquare$
 
 #### 例 11.20（奇环 $C_5$ 与偶环 $C_6$ 站点覆盖：全幺模失效与整数割）
 
-在 $n$ 站环形线路上选最少站点设置检查员，使每条相邻边至少被一端覆盖，即 $\min\{\sum_{i=0}^{n-1}x_i : x_i+x_{i+1\bmod n}\ge 1,\ x_i\in\{0,1\}\}$。约束矩阵为循环阵 $A_n = I_n + P_n$（$P_n$ 为循环移位阵）。计算行列式得 $\det A_n = 1 + (-1)^{n-1}$：当 $n=5$ 时 $\det A_5 = 2\notin\{0,\pm 1\}$，全幺模性失效！其 LP 松弛存在唯一分数最优解 $x^*=(\frac{1}{2},\dots,\frac{1}{2})$，松弛值为 $\frac{5}{2}$，而整数最优值为 $3$。将 $5$ 条约束各乘 $\frac{1}{2}$ 相加并对右端向上取整，即得 Chv\'atal–Gomory 有效割 $\sum_{i=0}^4 x_i\ge 3$，一举填平松弛间隙。相反，当 $n=6$（二分图）时 $A_6$ 满足全幺模性，松弛值与整数值同为 $3$。
+在 $n$ 站环形线路上选最少站点设置检查员，使每条相邻边至少被一端覆盖，即 $\min\{\sum_{i=0}^{n-1}x_i : x_i+x_{i+1\bmod n}\ge 1,\ x_i\in\{0,1\}\}$。约束矩阵为循环阵 $A_n = I_n + P_n$（$P_n$ 为循环移位阵）。计算行列式得 $\det A_n = 1 + (-1)^{n-1}$：当 $n=5$ 时 $\det A_5 = 2\notin\{0,\pm 1\}$，全幺模性失效。其 LP 松弛存在唯一分数最优解 $x^*=(\frac{1}{2},\dots,\frac{1}{2})$，松弛值为 $\frac{5}{2}$，而整数最优值为 $3$。将 $5$ 条约束各乘 $\frac{1}{2}$ 相加并对右端向上取整，即得 Chv\'atal–Gomory 有效割 $\sum_{i=0}^4 x_i\ge 3$，从而消除松弛间隙。相反，当 $n=6$（二分图）时 $A_6$ 满足全幺模性，松弛值与整数值同为 $3$。
 
 表 11.1 总结了本章四类核心优化问题的锥结构、强对偶条件与代表算法。
 
@@ -494,7 +494,7 @@ $$
 
 工业建模环境中，`CVXPY` 等凸优化建模语言可将规范凸问题自动编译并派发至底层锥求解器；本节完全依靠纯 Python（NumPy / SciPy）从零实现两套核心算法并输出量化诊断：
 
-1. **标准形 LP 原始-对偶路径跟踪内点法**：在随机生成的可行有界 LP（$m=8, n=20$）上构造牛顿 KKT 系统并执行阻尼中心路径迭代，追踪原始残差、对偶残差与对偶间隙 $x^T s = n\mu$ 降至 $10^{-11}$ 量级，与 `scipy.optimize.linprog` 交叉校验；
+1. **标准形 LP 原始-对偶路径跟踪内点法**：在随机生成的可行有界 LP（$m=8, n=20$）上构造 Newton KKT 系统并执行阻尼中心路径迭代，追踪原始残差、对偶残差与对偶间隙 $x^T s = n\mu$ 降至 $10^{-11}$ 量级，与 `scipy.optimize.linprog` 交叉校验；
 2. **Petersen 图 Max-Cut SDP 对数行列式内点求解与 Goemans–Williamson 舍入**：对 $10$ 顶点 $15$ 边 Petersen 图，沿对偶对数行列式障碍 $\psi_\mu(\nu)=\mathbf{1}^T\nu-\mu\log\det(\operatorname{diag}(\nu)-\frac{1}{4}L)$ 精确执行 Newton 路径跟踪（梯度 $\mathbf{1}-\mu\operatorname{diag}(S^{-1})$，Hessian $\mu(S^{-1}\circ S^{-1})$），再以随机超平面舍入 $400$ 次并与 $2^{10}$ 全枚举真值对比。
 
 ### LP 原始-对偶内点法与 Max-Cut SDP 障碍 Newton + GW 舍入
@@ -628,7 +628,7 @@ Exact=12 GW_best=12 GW_mean=11.00 ratio=0.8798
 > [!NOTE] 多维视角与跨卷贯通：对合对偶、实代数几何与离散精确性
 > 本章建立的“支撑—对偶—松弛—割平面”谱系在全书中占据承上启下的枢纽位置：
 >
-> 1. **范畴与分析接口**：Fenchel 共轭 $f\mapsto f^*$ 是有序函数格上的反变 Galois 伴随（卷一·第 6 章），而 Fenchel–Moreau 定理 $f^{**}=f$ 刻画了正常闭凸函数作为该伴随闭包不动点的精确地位。
+> 1. **范畴与分析接口**：Fenchel 共轭 $f\mapsto f^*$ 是有序函数格上的逆变 Galois 伴随（卷一·第 6 章），而 Fenchel–Moreau 定理 $f^{**}=f$ 刻画了正常闭凸函数作为该伴随闭包不动点的精确地位。
 > 2. **代数与组合接口**：命题 11.14 的 SOS/Lasserre 层次把卷三·第 8 章实闭域上的非负多项式判定转化为半定规划；定理 11.19 的全幺模整性直接解释了卷五·第 7 章网络流与二分图匹配中为何 LP 松弛零间隙且自动产出整数解。
 > 3. **后续优化与随机接口**：本节的近端算子 $\operatorname{prox}_{\tau f}$ 与 Moreau 包络将是第 12 章近端梯度（ISTA/FISTA）与 ADMM 算子分裂的核心原语；Slater 强对偶思想亦将在第 17 章升级为无穷维最优传输的 Kantorovich 对偶定理。
 

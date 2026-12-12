@@ -20,17 +20,17 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch20-2}]
-将平移变量 $\delta^{(k)} := w^{(k)} - w^{(0)}$ 代入梯度下降递推式（注意 $Xw^{(k)} - y = X\delta^{(k)} - (y - Xw^{(0)})$）：
+将平移变量 $\delta^{(k)} \coloneqq w^{(k)} - w^{(0)}$ 代入梯度下降递推式（注意 $Xw^{(k)} - y = X\delta^{(k)} - (y - Xw^{(0)})$）：
 \[
   \delta^{(k+1)} = \delta^{(k)} - \eta X^T\bigl(X\delta^{(k)} - \tilde{y}\bigr),
-  \qquad \tilde{y} := y - Xw^{(0)}, \quad \delta^{(0)} = 0.
+  \qquad \tilde{y} \coloneqq y - Xw^{(0)}, \quad \delta^{(0)} = 0.
 \]
 因 $y\in\Range(X)$，必有 $\tilde{y}\in\Range(X)$。直接对 $\delta^{(k)}$ 应用定理~\ref{thm:ch20-implicit-bias}(1)，在 $0<\eta<2/\|X\|_2^2$ 时 $\delta^{(k)}$ 收敛至欠定方程 $X\delta = \tilde{y}$ 的唯一最小 $\ell_2$ 范数解 $\delta^\infty = X^\dagger \tilde{y} = X^\dagger(y - Xw^{(0)})$，其中 $X^\dagger = V\Sigma^{-1}U^T$ 为 Moore--Penrose 伪逆。于是
 \[
   w^\infty = w^{(0)} + \delta^\infty
   = X^\dagger y + (I_p - X^\dagger X) w^{(0)}.
 \]
-几何上，$P_{\ker X} := I_p - X^\dagger X$ 是向 $\ker(X)$ 的正交投影。因为每步梯度增量始终属于 $\Range(X^T)=\ker(X)^\perp$，梯度下降完整保留了初值在 $\ker(X)$ 中的分量 $P_{\ker X} w^{(0)}$；对任意满足 $Xw=y$ 的解，有 $w - w^\infty \in \ker(X)$ 且 $w^\infty - w^{(0)} = \delta^\infty \in \Range(X^T) \perp (w - w^\infty)$，由勾股定理 $\|w - w^{(0)}\|_2^2 = \|w - w^\infty\|_2^2 + \|w^\infty - w^{(0)}\|_2^2$，故 $w^\infty$ 是唯一距离初值最近的插值解。
+几何上，$P_{\ker X} \coloneqq I_p - X^\dagger X$ 是向 $\ker(X)$ 的正交投影。因为每步梯度增量始终属于 $\Range(X^T)=\ker(X)^\perp$，梯度下降完整保留了初值在 $\ker(X)$ 中的分量 $P_{\ker X} w^{(0)}$；对任意满足 $Xw=y$ 的解，有 $w - w^\infty \in \ker(X)$ 且 $w^\infty - w^{(0)} = \delta^\infty \in \Range(X^T) \perp (w - w^\infty)$，由勾股定理 $\|w - w^{(0)}\|_2^2 = \|w - w^\infty\|_2^2 + \|w^\infty - w^{(0)}\|_2^2$，故 $w^\infty$ 是唯一距离初值最近的插值解。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch20-3}]
@@ -47,12 +47,12 @@
 将 $\eta=0.05$ 代入两组初值（两者初始输出均为 $2$、$r=1$、$ab=1$、初始损失均为 $L_0=0.5$）：
 \begin{itemize}
   \item 初值 $(1,1)$：$K=8$，$a_+=b_+=0.9>0$，增量 $\Delta f = -0.05\times 8 + 8\times 0.0025 = -0.38$，新输出 $1.62$，步后损失 $L_1 = \frac{1}{2}(0.62)^2 = 0.1922 < 0.5$（单调下降）；
-  \item 初值 $(1/4,4)$：$K=4(\frac{1}{16}+16)=64.25$，$a_+=0.25-0.4=-0.15$、$b_+=4-0.025=3.975>0$，增量 $\Delta f = -0.05\times 64.25 + 0.02 = -3.1925$，新输出跨过目标跌至 $-1.1925$，步后损失暴增至 $L_1 = \frac{1}{2}(-2.1925)^2 \approx 2.4035 \gg 0.5$！因学习率 $\eta=0.05$ 超出了冻结线性稳定极限 $2/K\approx 0.0311$。
+  \item 初值 $(1/4,4)$：$K=4(\frac{1}{16}+16)=64.25$，$a_+=0.25-0.4=-0.15$、$b_+=4-0.025=3.975>0$，增量 $\Delta f = -0.05\times 64.25 + 0.02 = -3.1925$，新输出跨过目标跌至 $-1.1925$，步后损失增至 $L_1 = \frac{1}{2}(-2.1925)^2 \approx 2.4035 \gg 0.5$，因学习率 $\eta=0.05$ 超出了冻结线性稳定极限 $2/K\approx 0.0311$。
 \end{itemize}
 \end{solution}
 
 \begin{solution}[\ref{ex:ch20-4}]
-在薄奇异值分解 $X=U\Sigma V^T$（$X^\dagger = V\Sigma^{-1}U^T$）下，插值解噪声分量为 $\delta\widehat\theta := X^\dagger\xi = V\Sigma^{-1}U^T\xi$。固定 $X$，其协方差矩阵为
+在薄奇异值分解 $X=U\Sigma V^T$（$X^\dagger = V\Sigma^{-1}U^T$）下，插值解噪声分量为 $\delta\widehat\theta \coloneqq X^\dagger\xi = V\Sigma^{-1}U^T\xi$。固定 $X$，其协方差矩阵为
 \[
   \Cov(\delta\widehat\theta \mid X)
   = V\Sigma^{-1} U^T (\sigma^2 I_n) U \Sigma^{-1} V^T
@@ -65,24 +65,24 @@
   = \Tr\!\bigl(C\,\Cov(\delta\widehat\theta\mid X)\bigr)
   = \sigma^2 \sum_{j} \frac{v_j^T C v_j}{\sigma_j^2}.
 \]
-考察 $2\times 2$ 对角设计 $X=\diag(1,\varepsilon)$（$\varepsilon\ll 1$），有 $\sigma_1=1,\sigma_2=\varepsilon$ 与 $v_1=e_1, v_2=e_2$。若新输入各向同性 $C=I_2$，则预测方差为 $\sigma^2(1+\varepsilon^{-2})\to\infty$（小奇异值引发方差爆炸）；若测试分布与训练小奇异方向一致衰减，取 $C=\diag(1,\varepsilon^2)$，则预测方差化为 $\sigma^2(1 + \frac{\varepsilon^2}{\varepsilon^2}) = 2\sigma^2$，完全消除 $\varepsilon^{-2}$ 奇异性——这正是命题~\ref{prop:ch20-benign} 良性过拟合中测试协方差抑制尾空间噪声的微观模型。
+考察 $2\times 2$ 对角设计 $X=\diag(1,\varepsilon)$（$\varepsilon\ll 1$），有 $\sigma_1=1,\sigma_2=\varepsilon$ 与 $v_1=e_1, v_2=e_2$。若新输入各向同性 $C=I_2$，则预测方差为 $\sigma^2(1+\varepsilon^{-2})\to\infty$（小奇异值引发方差发散）；若测试分布与训练小奇异方向一致衰减，取 $C=\diag(1,\varepsilon^2)$，则预测方差化为 $\sigma^2(1 + \frac{\varepsilon^2}{\varepsilon^2}) = 2\sigma^2$，完全消除 $\varepsilon^{-2}$ 奇异性——这正是命题~\ref{prop:ch20-benign} 良性过拟合中测试协方差抑制尾空间噪声的微观模型。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch20-5}]
-对 $G(w) = \log(\frac{1}{n}F(w))$ 直接应用链式法则得 $\grad G(w) = \frac{1}{F(w)}\grad F(w)$，其中标量因子 $F(w) > 0$ 处处严格为正！考虑原生指数损失梯度流 $\frac{\dd w}{\dd t} = -\grad F(w(t))$，引入严格递增的非线性时间重参数化函数
+对 $G(w) = \log(\frac{1}{n}F(w))$ 直接应用链式法则得 $\grad G(w) = \frac{1}{F(w)}\grad F(w)$，其中标量因子 $F(w) > 0$ 处处严格为正。考虑原生指数损失梯度流 $\frac{\dd w}{\dd t} = -\grad F(w(t))$，引入严格递增的非线性时间重参数化函数
 \[
-  \tau(t) := \int_0^t F\bigl(w(s)\bigr)\,\dd s, \qquad \frac{\dd\tau}{\dd t} = F(w(t)) > 0.
+  \tau(t) \coloneqq \int_0^t F\bigl(w(s)\bigr)\,\dd s, \qquad \frac{\dd\tau}{\dd t} = F(w(t)) > 0.
 \]
-令 $\tilde{w}(\tau) := w(t(\tau))$，由链式法则立即验证：
+令 $\tilde{w}(\tau) \coloneqq w(t(\tau))$，由链式法则立即验证：
 \[
   \frac{\dd\tilde{w}}{\dd\tau}
   = \frac{\dd w}{\dd t}\cdot\frac{\dd t}{\dd\tau}
   = -\grad F(w(t))\cdot\frac{1}{F(w(t))}
   = -\grad G\bigl(\tilde{w}(\tau)\bigr).
 \]
-可见两条梯度流仅相差正标量时钟速度，在参数空间 $\R^d$ 中严格沿着\emph{同一条几何轨道}演进！进而检查总重参数化时长 $\tau(\infty) = \int_0^\infty F(w(s))\,\dd s$：由定理~\ref{thm:ch20-implicit-bias} 证明中的下界 $\|\grad F(w)\|_2 = F(w)\|\grad G(w)\|_2 \ge \gamma^* F(w)$，反设 $\tau(\infty) < \infty$，则沿轨迹 $\tilde{w}(\tau)$ 停留在有限时刻 $\tau(\infty)$，从而 $F(w(t))\to c > 0$，矛盾于 $\int_0^\infty F(w(s))\,\dd s < \infty$！故 $\tau(t)\to +\infty$（$t\to\infty$），从而原生指数梯度流同样满足 $\frac{w(t)}{\|w(t)\|_2}\to u^*$。
+可见两条梯度流仅相差正标量时钟速度，在参数空间 $\R^d$ 中严格沿着\emph{同一条几何轨道}演进。进而检查总重参数化时长 $\tau(\infty) = \int_0^\infty F(w(s))\,\dd s$：由定理~\ref{thm:ch20-implicit-bias} 证明中的下界 $\|\grad F(w)\|_2 = F(w)\|\grad G(w)\|_2 \ge \gamma^* F(w)$，反设 $\tau(\infty) < \infty$，则沿轨迹 $\tilde{w}(\tau)$ 停留在有限时刻 $\tau(\infty)$，从而 $F(w(t))\to c > 0$，与 $\int_0^\infty F(w(s))\,\dd s < \infty$ 矛盾。故 $\tau(t)\to +\infty$（$t\to\infty$），从而原生指数梯度流同样满足 $\frac{w(t)}{\|w(t)\|_2}\to u^*$。
 
-最后估计原生时间 $t$ 下的增长速率：沿 $\dot{w}=-\grad F(w)$ 有 $\frac{\dd}{\dd t}F(w(t)) = -\|\grad F(w(t))\|_2^2 \le -(\gamma^*)^2 F(w(t))^2$，解该微分不等式 $\frac{\dd}{\dd t}(F^{-1}) \ge (\gamma^*)^2$ 得 $F(w(t)) \le \frac{1}{F(w(0))^{-1}+(\gamma^*)^2 t} = O(t^{-1})$；同时取 $M := \max_i\|x_i\|_2$ 有 $\|\grad F(w)\|_2 \le M F(w)$，同理得 $F(w(t)) \ge \frac{1}{F(w(0))^{-1}+M^2 t} = \Omega(t^{-1})$。于是 $G(w(t)) = \log(\frac{1}{n}F(w(t))) = -\log t + O(1)$，结合定理~\ref{thm:ch20-implicit-bias} 中 $\min_i y_i x_i^T w(t) = -G(w(t)) + O(1) = \log t + O(1)$ 与 $\min_i y_i x_i^T w(t) \sim \gamma^*\|w(t)\|_2$，立得 $\|w(t)\|_2 = \Theta(\log t)$。
+最后估计原生时间 $t$ 下的增长速率：沿 $\dot{w}=-\grad F(w)$ 有 $\frac{\dd}{\dd t}F(w(t)) = -\|\grad F(w(t))\|_2^2 \le -(\gamma^*)^2 F(w(t))^2$，解该微分不等式 $\frac{\dd}{\dd t}(F^{-1}) \ge (\gamma^*)^2$ 得 $F(w(t)) \le \frac{1}{F(w(0))^{-1}+(\gamma^*)^2 t} = O(t^{-1})$；同时取 $M \coloneqq \max_i\|x_i\|_2$ 有 $\|\grad F(w)\|_2 \le M F(w)$，同理得 $F(w(t)) \ge \frac{1}{F(w(0))^{-1}+M^2 t} = \Omega(t^{-1})$。于是 $G(w(t)) = \log(\frac{1}{n}F(w(t))) = -\log t + O(1)$，结合定理~\ref{thm:ch20-implicit-bias} 中 $\min_i y_i x_i^T w(t) = -G(w(t)) + O(1) = \log t + O(1)$ 与 $\min_i y_i x_i^T w(t) \sim \gamma^*\|w(t)\|_2$，立得 $\|w(t)\|_2 = \Theta(\log t)$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch20-6}]
@@ -169,5 +169,5 @@ LogGD k= 200: ||w||= 5.61 cos=0.99417 gap=0.0301
 LogGD k=5000: ||w||= 8.60 cos=0.99617 gap=0.0234
 LogExp k=300: ||w||=95.43 cos=0.999931 gap=0.00269
 \end{verbatim}
-实验结果双向印证了定理~\ref{thm:ch20-double-descent}、定理~\ref{thm:ch20-implicit-bias} 与题~\ref{ex:ch20-5}：(1) 在无信号高斯回归（$n=40$）中，最小范数插值经验风险紧贴理论公式（如 $p=10,30,60,120$ 实测 $0.35,3.39,2.11,0.50$ 对理论 $0.34,3.33,2.11,0.51$），在插值阈值两侧 $p=36,44$ 处暴冲至 $12.44$ 与 $12.00$，精确呈现对称双下降峰；(2) 无显式正则的原生逻辑回归梯度下降在 $k=10,200,5000$ 步间权重范数仅按对数缓慢增长（$3.52\to 5.61\to 8.60$），与硬间隔 SVM 方向的余弦相似度单调升至 $0.99617$、间隔误差降至 $0.0234$；而采用题~\ref{ex:ch20-5} 对数指数损失（时间重参数化加速）仅 $300$ 步权重范数即线性推进至 $95.43$，余弦相似度高达 $0.999931$、间隔误差锐降至 $0.00269$。
+实验结果双向印证了定理~\ref{thm:ch20-double-descent}、定理~\ref{thm:ch20-implicit-bias} 与题~\ref{ex:ch20-5}：(1) 在无信号高斯回归（$n=40$）中，最小范数插值经验风险紧贴理论公式（如 $p=10,30,60,120$ 实测 $0.35,3.39,2.11,0.50$ 对理论 $0.34,3.33,2.11,0.51$），在插值阈值两侧 $p=36,44$ 处升至 $12.44$ 与 $12.00$，精确呈现对称双下降峰；(2) 无显式正则的原生逻辑回归梯度下降在 $k=10,200,5000$ 步间权重范数仅按对数缓慢增长（$3.52\to 5.61\to 8.60$），与硬间隔 SVM 方向的余弦相似度单调升至 $0.99617$、间隔误差降至 $0.0234$；而采用题~\ref{ex:ch20-5} 对数指数损失（时间重参数化加速）仅 $300$ 步权重范数即线性推进至 $95.43$，余弦相似度达 $0.999931$、间隔误差降至 $0.00269$。
 \end{solution}

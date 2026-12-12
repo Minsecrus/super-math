@@ -80,7 +80,7 @@
 \begin{solution}[7.5]
   \textbf{(a) 单扩张 $\Rightarrow$ 中间域有限。}设 $L = K(\gamma)$，$f = m_{\gamma,K}$，$M$ 为中间域，$g = m_{\gamma,M}$。$f \in M[x]$ 以 $\gamma$ 为根，由命题~\ref{prop:ch7-simple}(1)，$g$ 在 $M[x]$ 中整除 $f$，从而 $g$ 是 $f$ 在 $L[x]$ 中的首一因子。令 $M_0 \subseteq M$ 为 $g$ 的系数在 $K$ 上生成的域。$g \in M_0[x]$ 在 $M$ 上不可约，故在 $M_0$ 上也不可约（$M_0[x]$ 中的分解也是 $M[x]$ 中的分解），又首一且以 $\gamma$ 为根，所以 $g = m_{\gamma,M_0}$。由 $L = M_0(\gamma) = M(\gamma)$ 与命题~\ref{prop:ch7-simple}(1)，$[L:M_0] = \deg g = [L:M]$，再由塔定律 $[M:M_0] = 1$，即 $M = M_0$。因此 $M \mapsto m_{\gamma,M}$ 是从中间域集合到“$f$ 在 $L[x]$ 中的首一因子”集合的单射。$L[x]$ 是唯一分解整环，写 $f = \prod_i \pi_i^{e_i}$（$\pi_i$ 首一不可约），首一因子只有 $\prod_i \pi_i^{k_i}$（$0 \le k_i \le e_i$）有限个，故中间域有限。
 
-  \textbf{(a) 中间域有限 $\Rightarrow$ 单扩张。}若 $K$ 有限，则 $L$ 有限，$L^\times$ 循环（命题~\ref{prop:ch7-cyclic}），其生成元 $w$ 满足 $L = K(w)$。设 $K$ 无限。先证：对任意 $\alpha, \beta \in L$，存在 $\gamma$ 使 $K(\alpha, \beta) = K(\gamma)$。映射 $c \mapsto K(\alpha + c\beta)$ 把无限集 $K$ 映到有限的中间域集合，故有 $c \ne c'$ 使 $K(\alpha + c\beta) = K(\alpha + c'\beta) =: M$。于是
+  \textbf{(a) 中间域有限 $\Rightarrow$ 单扩张。}若 $K$ 有限，则 $L$ 有限，$L^\times$ 循环（命题~\ref{prop:ch7-cyclic}），其生成元 $w$ 满足 $L = K(w)$。设 $K$ 无限。先证：对任意 $\alpha, \beta \in L$，存在 $\gamma$ 使 $K(\alpha, \beta) = K(\gamma)$。映射 $c \mapsto K(\alpha + c\beta)$ 把无限集 $K$ 映到有限的中间域集合，故有 $c \ne c'$ 使 $K(\alpha + c\beta) = K(\alpha + c'\beta) \eqqcolon M$。于是
   \[
     \beta = \frac{(\alpha + c\beta) - (\alpha + c'\beta)}{c - c'} \in M, \qquad \alpha = (\alpha + c\beta) - c\beta \in M,
   \]

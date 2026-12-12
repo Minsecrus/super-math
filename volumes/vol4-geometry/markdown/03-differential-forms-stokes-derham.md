@@ -1,7 +1,7 @@
 # 第 3 章 外微分形式、Stokes 定理与 de Rham 上同调
 
 > [!TIP] 从微积分基本定理到整体拓扑障碍
-> 在欧氏空间中，梯度、旋度与散度貌似三个互不相干的微分算子，并分别配有牛顿–莱布尼茨公式、Green 公式、经典 Stokes 公式与 Gauss 散度定理。进入光滑流形后，只要将标量函数、协变向量场与通量密度统一表述为**微分 $k$-形式**，上述算子便坍缩为唯一一个与坐标和度规无关的外微分算子 $\mathrm{d}$，而 $\operatorname{curl}\operatorname{grad} = 0$ 与 $\operatorname{div}\operatorname{curl} = 0$ 共同化归为代数恒等式 $\mathrm{d}^2 = 0$，所有微积分积分定理则凝练为唯一的广义 Stokes 公式 $\int_M \mathrm{d}\omega = \int_{\partial M}\omega$。
+> 在欧氏空间中，梯度、旋度与散度貌似三个互不相干的微分算子，并分别配有 Newton–Leibniz 公式、Green 公式、经典 Stokes 公式与 Gauss 散度定理。进入光滑流形后，只要将标量函数、协变向量场与通量密度统一表述为**微分 $k$-形式**，上述算子便坍缩为唯一一个与坐标和度规无关的外微分算子 $\mathrm{d}$，而 $\operatorname{curl}\operatorname{grad} = 0$ 与 $\operatorname{div}\operatorname{curl} = 0$ 共同化归为代数恒等式 $\mathrm{d}^2 = 0$，所有微积分积分定理则凝练为唯一的广义 Stokes 公式 $\int_M \mathrm{d}\omega = \int_{\partial M}\omega$。
 >
 > 回到四大几何标本更能看清分析与拓扑的咬合：在圆周 $S^1$ 上，角形式 $\mathrm{d}\theta$ 局部处处是函数的微分，却因 $\int_{S^1}\mathrm{d}\theta = 2\pi \neq 0$ 而无法写成整体函数的微分；在球面 $S^2$ 与环面 $T^2$ 上，处处非零的面积形式赋予流形定向并生成非平凡的顶阶上同调类，而在实射影空间 ${\mathbb{RP}}^{2m}$ 上对径映射翻转定向，故不存在整体体积形式。刻画“闭形式是否必为恰当形式”的商空间 $H^k_{\mathrm{dR}}(M)$，正是将微积分转化为同伦不变拓扑不变量的桥梁。
 
@@ -10,7 +10,7 @@
 设 $M$ 为 $n$ 维光滑流形。由卷三·第 1 章的外代数理论，对每一点 $p \in M$ 与整数 $0 \le k \le n$，余切空间 $T_p^*M$ 的 $k$ 次外幂 $\bigwedge^k T_p^*M$ 与 $T_p M$ 上的 $k$ 重交错多重线性形式空间自然同构。将各点纤维拼合，便得 $M$ 上的光滑向量丛 $\bigwedge^k T^*M \to M$（秩为 $\binom{n}{k}$），当 $k > n$ 或 $k < 0$ 时约定为零丛。
 
 > [!NOTE] 定义 3.1（微分 $k$-形式与外积）
-> 向量丛 $\bigwedge^k T^*M$ 的全体光滑截面空间记为 $\Omega^k(M) := \Gamma(\bigwedge^k T^*M)$，其元素称为 $M$ 上的**微分 $k$-形式**（特别地，$\Omega^0(M) = C^\infty(M)$）。对 $\alpha \in \Omega^p(M)$ 与 $\beta \in \Omega^q(M)$，采用行列式（无 $\frac{1}{2}$ 因子）约定逐点定义其**外积**（楔积）$\alpha \wedge \beta \in \Omega^{p+q}(M)$：对任意 $v_1,\dots,v_{p+q} \in T_p M$，
+> 向量丛 $\bigwedge^k T^*M$ 的全体光滑截面空间记为 $\Omega^k(M) \coloneqq \Gamma(\bigwedge^k T^*M)$，其元素称为 $M$ 上的**微分 $k$-形式**（特别地，$\Omega^0(M) = C^\infty(M)$）。对 $\alpha \in \Omega^p(M)$ 与 $\beta \in \Omega^q(M)$，采用行列式（无 $\frac{1}{2}$ 因子）约定逐点定义其**外积**（楔积）$\alpha \wedge \beta \in \Omega^{p+q}(M)$：对任意 $v_1,\dots,v_{p+q} \in T_p M$，
 >
 > $$
 > \begin{gathered}
@@ -27,7 +27,7 @@
 > (\alpha \wedge \beta)(X, Y) = \alpha(X)\beta(Y) - \alpha(Y)\beta(X). \tag{3.1}
 > $$
 
-在此约定下，直和 $\Omega^*(M) = \bigoplus_{k=0}^n \Omega^k(M)$ 构成结合且分级交换的 ${\mathbb{R}}$-代数，即对 $\alpha \in \Omega^p(M), \beta \in \Omega^q(M)$ 满足 $\alpha \wedge \beta = (-1)^{pq}\beta \wedge \alpha$。在局部坐标卡 $(U; x^1,\dots,x^n)$ 中，基底 $k$-形式 $\mathrm{d} x^I := \mathrm{d} x^{i_1} \wedge \cdots \wedge \mathrm{d} x^{i_k}$（$I = (i_1 < \cdots < i_k)$）满足 $(\mathrm{d} x^{i_1}\wedge\cdots\wedge\mathrm{d} x^{i_k})(v_1,\dots,v_k) = \det(\mathrm{d} x^{i_a}(v_b))$，任意 $\alpha \in \Omega^k(M)$ 在 $U$ 上可唯一展开为
+在此约定下，直和 $\Omega^*(M) = \bigoplus_{k=0}^n \Omega^k(M)$ 构成结合且分级交换的 ${\mathbb{R}}$-代数，即对 $\alpha \in \Omega^p(M), \beta \in \Omega^q(M)$ 满足 $\alpha \wedge \beta = (-1)^{pq}\beta \wedge \alpha$。在局部图卡 $(U; x^1,\dots,x^n)$ 中，基底 $k$-形式 $\mathrm{d} x^I \coloneqq \mathrm{d} x^{i_1} \wedge \cdots \wedge \mathrm{d} x^{i_k}$（$I = (i_1 < \cdots < i_k)$）满足 $(\mathrm{d} x^{i_1}\wedge\cdots\wedge\mathrm{d} x^{i_k})(v_1,\dots,v_k) = \det(\mathrm{d} x^{i_a}(v_b))$，任意 $\alpha \in \Omega^k(M)$ 在 $U$ 上可唯一展开为
 
 $$
 \alpha|_U = \sum_{1 \le i_1 < \cdots < i_k \le n}
@@ -39,10 +39,10 @@ $$
 与切向量场不同，微分形式沿任意光滑映射（不要求微分同胚）都可自然逆变拉回。
 
 > [!IMPORTANT] 命题 3.2（拉回的函子性与代数同态性）
-> 设 $F : M \to N$ 为光滑映射。定义**拉回映射** $F^* : \Omega^k(N) \to \Omega^k(M)$ 如下：对 $k=0$，$F^*g := g \circ F$；对 $k \ge 1$ 与 $v_1,\dots,v_k \in T_p M$，
+> 设 $F : M \to N$ 为光滑映射。定义**拉回映射** $F^* : \Omega^k(N) \to \Omega^k(M)$ 如下：对 $k=0$，$F^*g \coloneqq g \circ F$；对 $k \ge 1$ 与 $v_1,\dots,v_k \in T_p M$，
 >
 > $$
-> (F^*\alpha)_p(v_1,\dots,v_k) := \alpha_{F(p)}(\mathrm{d} F_p(v_1),\dots,\mathrm{d} F_p(v_k)).
+> (F^*\alpha)_p(v_1,\dots,v_k) \coloneqq \alpha_{F(p)}(\mathrm{d} F_p(v_1),\dots,\mathrm{d} F_p(v_k)).
 > $$
 >
 > 则 $F^* : \Omega^*(N) \to \Omega^*(M)$ 为分级代数同态，即 $F^*(\alpha \wedge \beta) = F^*\alpha \wedge F^*\beta$；且对复合映射满足 $(G \circ F)^* = F^* \circ G^*$ 与 $\mathrm{id}_M^* = \mathrm{id}_{\Omega^*(M)}$。
@@ -55,7 +55,7 @@ $$
 > 对任意光滑流形 $M$，存在唯一的 ${\mathbb{R}}$-线性映射族 $\mathrm{d} : \Omega^k(M) \to \Omega^{k+1}(M)$（$k \ge 0$），称为**外微分**，满足：
 >
 > 1. 若 $f \in \Omega^0(M)$，则 $\mathrm{d} f \in \Omega^1(M)$ 为函数微分，即 $(\mathrm{d} f)(X) = X(f)$；
-> 2. 幂零性：$\mathrm{d}^2 := \mathrm{d} \circ \mathrm{d} = 0$；
+> 2. 幂零性：$\mathrm{d}^2 \coloneqq \mathrm{d} \circ \mathrm{d} = 0$；
 > 3. 分级 Leibniz 律：对 $\alpha \in \Omega^p(M)$ 与 $\beta \in \Omega^q(M)$，
 >
 > $$
@@ -66,10 +66,10 @@ $$
 
 **证明.** **步骤 1（局部性）**：设满足 (1)–(3) 的算子 $\mathrm{d}$ 存在，且 $\alpha \in \Omega^k(M)$ 在开集 $U \subset M$ 上为零。对任意 $p \in U$，取光滑鼓包函数 $\chi \in C^\infty(M)$ 满足 $\chi(p) = 1$ 且 $\operatorname{supp}\chi \subset U$。于是 $\chi\alpha \equiv 0$，由 (3) 得 $0 = \mathrm{d}(\chi\alpha) = \mathrm{d}\chi \wedge \alpha + \chi\,\mathrm{d}\alpha$。在点 $p$ 处 $\alpha_p = 0$ 且 $\chi(p) = 1$，故 $(\mathrm{d}\alpha)_p = 0$。这表明 $(\mathrm{d}\alpha)_p$ 仅依赖 $\alpha$ 在 $p$ 任意小邻域上的取值。
 
-**步骤 2（局部存在性与唯一性）**：在坐标卡 $(U; x^1,\dots,x^n)$ 中，对 $\alpha = \sum_I a_I\,\mathrm{d} x^I$（$I = (i_1 < \cdots < i_k)$）定义
+**步骤 2（局部存在性与唯一性）**：在图卡 $(U; x^1,\dots,x^n)$ 中，对 $\alpha = \sum_I a_I\,\mathrm{d} x^I$（$I = (i_1 < \cdots < i_k)$）定义
 
 $$
-\mathrm{d}_U \alpha := \sum_I \mathrm{d} a_I \wedge \mathrm{d} x^I
+\mathrm{d}_U \alpha \coloneqq \sum_I \mathrm{d} a_I \wedge \mathrm{d} x^I
   = \sum_{j=1}^n \sum_I \frac{\partial a_I}{\partial x^j}\,
     \mathrm{d} x^j \wedge \mathrm{d} x^I. \tag{3.2}
 $$
@@ -94,11 +94,11 @@ $$
 \end{aligned}
 $$
 
-由线性性知 (3) 成立。另一方面，任何满足 (1)–(3) 的算子 $\mathrm{d}$ 在 $U$ 上必满足 $\mathrm{d}(\mathrm{d} x^i) = \mathrm{d}^2 x^i = 0$，从而由 (3) 归纳得 $\mathrm{d}(\mathrm{d} x^I) = 0$，继而 $\mathrm{d}(a_I\,\mathrm{d} x^I) = \mathrm{d} a_I \wedge \mathrm{d} x^I = \mathrm{d}_U(a_I\,\mathrm{d} x^I)$。这就证明了在任意坐标卡上 $\mathrm{d}$ 唯一等于 $\mathrm{d}_U$。
+由线性性知 (3) 成立。另一方面，任何满足 (1)–(3) 的算子 $\mathrm{d}$ 在 $U$ 上必满足 $\mathrm{d}(\mathrm{d} x^i) = \mathrm{d}^2 x^i = 0$，从而由 (3) 归纳得 $\mathrm{d}(\mathrm{d} x^I) = 0$，继而 $\mathrm{d}(a_I\,\mathrm{d} x^I) = \mathrm{d} a_I \wedge \mathrm{d} x^I = \mathrm{d}_U(a_I\,\mathrm{d} x^I)$。这就证明了在任意图卡上 $\mathrm{d}$ 唯一等于 $\mathrm{d}_U$。
 
-**步骤 3（整体拼合与自然性）**：在任意两张坐标卡交叠处 $U \cap V$，因 $\mathrm{d}_U$ 与 $\mathrm{d}_V$ 均满足公理 (1)–(3)，由步骤 2 的唯一性必有 $\mathrm{d}_U|_{U\cap V} = \mathrm{d}_V|_{U\cap V}$，故拼成整体唯一的外微分算子 $\mathrm{d}$。
+**步骤 3（整体拼合与自然性）**：在任意两张图卡交叠处 $U \cap V$，因 $\mathrm{d}_U$ 与 $\mathrm{d}_V$ 均满足公理 (1)–(3)，由步骤 2 的唯一性必有 $\mathrm{d}_U|_{U\cap V} = \mathrm{d}_V|_{U\cap V}$，故拼成整体唯一的外微分算子 $\mathrm{d}$。
 
-最后证自然性 $\mathrm{d}(F^*\alpha) = F^*(\mathrm{d}\alpha)$。对 $f \in \Omega^0(N)$ 与 $v \in T_p M$，有 $(F^*\mathrm{d} f)_p(v) = \mathrm{d} f_{F(p)}(\mathrm{d} F_p v) = \mathrm{d}(f \circ F)_p(v) = (\mathrm{d} F^*f)_p(v)$。在 $N$ 的局部坐标卡中写 $\alpha = \sum_I a_I\,\mathrm{d} y^I$，利用命题 3.2 与 $\mathrm{d}(F^*\mathrm{d} y^i) = \mathrm{d}^2(F^*y^i) = 0$ 得
+最后证自然性 $\mathrm{d}(F^*\alpha) = F^*(\mathrm{d}\alpha)$。对 $f \in \Omega^0(N)$ 与 $v \in T_p M$，有 $(F^*\mathrm{d} f)_p(v) = \mathrm{d} f_{F(p)}(\mathrm{d} F_p v) = \mathrm{d}(f \circ F)_p(v) = (\mathrm{d} F^*f)_p(v)$。在 $N$ 的局部图卡中写 $\alpha = \sum_I a_I\,\mathrm{d} y^I$，利用命题 3.2 与 $\mathrm{d}(F^*\mathrm{d} y^i) = \mathrm{d}^2(F^*y^i) = 0$ 得
 
 $$
 \begin{aligned}
@@ -108,7 +108,7 @@ $$
 \end{aligned}
 $$ $\blacksquare$
 
-外微分亦可脱离坐标卡，用向量场的方向导数与 Lie 括号直接刻画。
+外微分亦可脱离图卡，用向量场的方向导数与 Lie 括号直接刻画。
 
 > [!IMPORTANT] 命题 3.4（外微分的 Cartan 无坐标公式）
 > 对任意 $\alpha \in \Omega^k(M)$ 与向量场 $X_0,\dots,X_k \in {\mathfrak{X}}(M)$，有
@@ -136,7 +136,7 @@ $$
 
 恰好与前项逐一抵消，故 $D\alpha(f X_0, X_1,\dots,X_k) = f\,D\alpha(X_0,\dots,X_k)$。由反对称性知 $D\alpha$ 在全部变元上皆 $C^\infty(M)$-线性，因而是合法的 $(k+1)$-形式。
 
-既然 $\mathrm{d}\alpha$ 与 $D\alpha$ 均为张量场，只需在局部坐标卡 $(U; x^1,\dots,x^n)$ 中对 $\alpha = g\,\mathrm{d} x^{r_1}\wedge\cdots\wedge\mathrm{d} x^{r_k}$ 及坐标基向量 $X_i = \partial_{x^{s_i}}$ 检验相等。由于 $[\partial_{x^{s_i}}, \partial_{x^{s_j}}] = 0$，第二和为零，而第一和化为
+既然 $\mathrm{d}\alpha$ 与 $D\alpha$ 均为张量场，只需在局部图卡 $(U; x^1,\dots,x^n)$ 中对 $\alpha = g\,\mathrm{d} x^{r_1}\wedge\cdots\wedge\mathrm{d} x^{r_k}$ 及坐标基向量 $X_i = \partial_{x^{s_i}}$ 检验相等。由于 $[\partial_{x^{s_i}}, \partial_{x^{s_j}}] = 0$，第二和为零，而第一和化为
 
 $$
 \sum_{i=0}^k (-1)^i \frac{\partial g}{\partial x^{s_i}}\,
@@ -149,15 +149,15 @@ $$
 为将向量场生成的局部流作用与外微分联系起来，引入缩并（内积）算子。
 
 > [!NOTE] 定义 3.5（内积算子）
-> 给定向量场 $X \in {\mathfrak{X}}(M)$，定义**内积**（缩并）算子 $\iota_X : \Omega^k(M) \to \Omega^{k-1}(M)$：对 $k=0$ 置 $\iota_X f := 0$；对 $k \ge 1$ 置
+> 给定向量场 $X \in {\mathfrak{X}}(M)$，定义**内积**（缩并）算子 $\iota_X : \Omega^k(M) \to \Omega^{k-1}(M)$：对 $k=0$ 置 $\iota_X f \coloneqq 0$；对 $k \ge 1$ 置
 >
 > $$
-> (\iota_X\alpha)(X_2,\dots,X_k) := \alpha(X, X_2,\dots,X_k).
+> (\iota_X\alpha)(X_2,\dots,X_k) \coloneqq \alpha(X, X_2,\dots,X_k).
 > $$
 
 由外积定义直接验证，$\iota_X$ 是次数为 $-1$ 的分级反导子：对 $\alpha \in \Omega^p(M), \beta \in \Omega^q(M)$ 有 $\iota_X(\alpha \wedge \beta) = (\iota_X\alpha)\wedge\beta + (-1)^p \alpha \wedge (\iota_X\beta)$，且由交错性立即得 $\iota_X^2 = 0$。
 
-回忆对向量场 $X \in {\mathfrak{X}}(M)$ 生成的局部单参数微分同胚流 $\phi_t$，微分形式 $\alpha \in \Omega^k(M)$ 沿 $X$ 的 Lie 导数定义为 $\mathcal{L}_X\alpha := \left.\frac{\mathrm{d}}{\mathrm{d} t}\right|_{t=0} \phi_t^*\alpha$。
+回忆对向量场 $X \in {\mathfrak{X}}(M)$ 生成的局部单参数微分同胚流 $\phi_t$，微分形式 $\alpha \in \Omega^k(M)$ 沿 $X$ 的 Lie 导数定义为 $\mathcal{L}_X\alpha \coloneqq \left.\frac{\mathrm{d}}{\mathrm{d} t}\right|_{t=0} \phi_t^*\alpha$。
 
 > [!IMPORTANT] 定理 3.6（Cartan 魔术公式）
 > 对任意向量场 $X \in {\mathfrak{X}}(M)$ 与微分形式 $\alpha \in \Omega^k(M)$，恒有
@@ -166,7 +166,7 @@ $$
 > \mathcal{L}_X \alpha = \mathrm{d}(\iota_X \alpha) + \iota_X(\mathrm{d} \alpha). \tag{3.5}
 > $$
 
-**证明.** 记 $R_X := \mathrm{d} \circ \iota_X + \iota_X \circ \mathrm{d} : \Omega^k(M) \to \Omega^k(M)$。先检验 $R_X$ 与 $\mathcal{L}_X$ 同为保持阶数的分级（$0$ 阶）导子且均与 $\mathrm{d}$ 交换：
+**证明.** 记 $R_X \coloneqq \mathrm{d} \circ \iota_X + \iota_X \circ \mathrm{d} : \Omega^k(M) \to \Omega^k(M)$。先检验 $R_X$ 与 $\mathcal{L}_X$ 同为保持阶数的分级（$0$ 阶）导子且均与 $\mathrm{d}$ 交换：
 
 - 与 $\mathrm{d}$ 交换：因 $\mathrm{d}^2 = 0$，有 $\mathrm{d} R_X = \mathrm{d} \iota_X \mathrm{d} = R_X \mathrm{d}$；同时由定理 3.3 知 $\phi_t^*(\mathrm{d}\alpha) = \mathrm{d}(\phi_t^*\alpha)$，对 $t$ 在 $0$ 处求导即得 $\mathcal{L}_X(\mathrm{d}\alpha) = \mathrm{d}(\mathcal{L}_X\alpha)$。
 - $0$ 阶导子律：对 $\alpha \in \Omega^p(M)$ 与 $\beta \in \Omega^q(M)$，由 $\mathrm{d}$ 与 $\iota_X$ 的分级反导子律展开：
@@ -186,7 +186,7 @@ $$
 
   两式相加，交叉项符号恰好两两相反抵消，故 $R_X(\alpha\wedge\beta) = (R_X\alpha)\wedge\beta + \alpha\wedge(R_X\beta)$。对 $\phi_t^*(\alpha\wedge\beta) = \phi_t^*\alpha \wedge \phi_t^*\beta$ 在 $t=0$ 处求导，亦得 $\mathcal{L}_X(\alpha\wedge\beta) = (\mathcal{L}_X\alpha)\wedge\beta + \alpha\wedge(\mathcal{L}_X\beta)$。
 
-任取局部坐标卡 $(U; x^1,\dots,x^n)$，因任意 $k$-形式可表为函数与 $\mathrm{d} x^i$ 的有限线性组合及楔积，而两个与 $\mathrm{d}$ 交换的 $0$ 阶导子只要在 $\Omega^0(U)$ 上相等，便在 $\mathrm{d} x^i$ 及所有形式上全等。对 $f \in C^\infty(M)$，有
+任取局部图卡 $(U; x^1,\dots,x^n)$，因任意 $k$-形式可表为函数与 $\mathrm{d} x^i$ 的有限线性组合及楔积，而两个与 $\mathrm{d}$ 交换的 $0$ 阶导子只要在 $\Omega^0(U)$ 上相等，便在 $\mathrm{d} x^i$ 及所有形式上全等。对 $f \in C^\infty(M)$，有
 
 $$
 R_X f = \mathrm{d}(\iota_X f) + \iota_X(\mathrm{d} f) = 0 + (\mathrm{d} f)(X) = X(f) = \mathcal{L}_X f,
@@ -200,10 +200,10 @@ $$
 > 设 $G$ 为李群，${\mathfrak{g}} = T_e G$ 为其李代数。定义左不变的 ${\mathfrak{g}}$-值 $1$-形式 $\theta \in \Omega^1(G; {\mathfrak{g}})$ 为
 >
 > $$
-> \theta_g(v) := (\mathrm{d} L_{g^{-1}})_g(v), \qquad v \in T_g G,
+> \theta_g(v) \coloneqq (\mathrm{d} L_{g^{-1}})_g(v), \qquad v \in T_g G,
 > $$
 >
-> 称为**左不变 Maurer–Cartan 1-形式**（对矩阵李群 $G \subset \mathrm{GL}(m,{\mathbb{R}})$ 简记为 $\theta = g^{-1}\mathrm{d} g$）。记 ${\mathfrak{g}}$-值 $1$-形式的括号 $[\alpha,\beta](X,Y) := [\alpha(X),\beta(Y)] - [\alpha(Y),\beta(X)]$，则 $\theta$ 满足**Maurer–Cartan 结构方程**
+> 称为**左不变 Maurer–Cartan 1-形式**（对矩阵李群 $G \subset \mathrm{GL}(m,{\mathbb{R}})$ 简记为 $\theta = g^{-1}\mathrm{d} g$）。记 ${\mathfrak{g}}$-值 $1$-形式的括号 $[\alpha,\beta](X,Y) \coloneqq [\alpha(X),\beta(Y)] - [\alpha(Y),\beta(X)]$，则 $\theta$ 满足**Maurer–Cartan 结构方程**
 >
 > $$
 > \mathrm{d}\theta + \frac{1}{2}[\theta, \theta] = 0. \tag{3.6}
@@ -238,12 +238,12 @@ $$
 >
 > 满足上述条件的流形称为**可定向流形**；两个处处非零 $n$-形式 $\mu, \mu'$ 若满足 $\mu' = f\mu$（$f > 0$）则定义同一**定向**。
 
-**证明.** $(2)\Rightarrow(1)$：设 $\mu \in \Omega^n(M)$ 处处非零。在任意连通坐标卡 $(U; x^1,\dots,x^n)$ 中写 $\mu|_U = f(x)\,\mathrm{d} x^1\wedge\cdots\wedge\mathrm{d} x^n$，因 $\mu$ 处处非零且 $U$ 连通，$f$ 恒正或恒负。若 $f < 0$，仅需令 $\tilde x^1 = -x^1, \tilde x^j = x^j$（$j \ge 2$）即得正系数坐标卡。在两张此类坐标卡交叠处，$g(y)\det(\partial y^i/\partial x^j) = f(x)$，由 $f > 0, g > 0$ 立即推出 $\det(\partial y^i/\partial x^j) > 0$。
+**证明.** $(2)\Rightarrow(1)$：设 $\mu \in \Omega^n(M)$ 处处非零。在任意连通图卡 $(U; x^1,\dots,x^n)$ 中写 $\mu|_U = f(x)\,\mathrm{d} x^1\wedge\cdots\wedge\mathrm{d} x^n$，因 $\mu$ 处处非零且 $U$ 连通，$f$ 恒正或恒负。若 $f < 0$，仅需令 $\tilde x^1 = -x^1, \tilde x^j = x^j$（$j \ge 2$）即得正系数图卡。在两张此类图卡交叠处，$g(y)\det(\partial y^i/\partial x^j) = f(x)$，由 $f > 0, g > 0$ 立即推出 $\det(\partial y^i/\partial x^j) > 0$。
 
 $(1)\Rightarrow(2)$：取从属于定向图册 $\{U_\alpha\}$ 的光滑单位分解 $\{\rho_\alpha\}$，记 $\varphi_\alpha = (x_\alpha^1,\dots,x_\alpha^n)$，令
 
 $$
-\mu := \sum_\alpha \rho_\alpha\,\mathrm{d} x_\alpha^1 \wedge \cdots \wedge \mathrm{d} x_\alpha^n \in \Omega^n(M).
+\mu \coloneqq \sum_\alpha \rho_\alpha\,\mathrm{d} x_\alpha^1 \wedge \cdots \wedge \mathrm{d} x_\alpha^n \in \Omega^n(M).
 $$
 
 在任一图卡 $U_\beta$ 上，记转移 Jacobian 为 $J_{\alpha\beta} = \det(\partial x_\alpha^i / \partial x_\beta^j) > 0$，则
@@ -257,41 +257,41 @@ $$
 
 #### 例 3.9（四大标本的可定向性对比）
 
-(1) 单位球面 $S^n \subset {\mathbb{R}}^{n+1}$ 可定向：取径向外法场 $N = \sum_{i=1}^{n+1} x^i \partial_{x^i}$，限制 $n$-形式 $\mu_{S^n} := (\iota_N(\mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^{n+1}))|_{S^n}$ 到 $S^n$ 上，因 $N$ 处处横截于 $S^n$，故 $\mu_{S^n}$ 处处非零。
+(1) 单位球面 $S^n \subset {\mathbb{R}}^{n+1}$ 可定向：取径向外法场 $N = \sum_{i=1}^{n+1} x^i \partial_{x^i}$，限制 $n$-形式 $\mu_{S^n} \coloneqq (\iota_N(\mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^{n+1}))|_{S^n}$ 到 $S^n$ 上，因 $N$ 处处横截于 $S^n$，故 $\mu_{S^n}$ 处处非零。
 (2) 环面 $T^2 = S^1 \times S^1$ 配备全局无奇点的 $2$-形式 $\mathrm{d}\theta^1 \wedge \mathrm{d}\theta^2$，故可定向。
 (3) 实射影空间 ${\mathbb{RP}}^n = S^n / \{x \sim -x\}$ 的对径映射 $a(x) = -x$ 在 ${\mathbb{R}}^{n+1}$ 上拉回体积形式满足 $a^*(\mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^{n+1}) = (-1)^{n+1}\mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^{n+1}$，且 $a_* N = N$，因而 $a^*\mu_{S^n} = (-1)^{n+1}\mu_{S^n}$。当 $n = 2m$ 为偶数时，$a$ 翻转定向，${\mathbb{RP}}^{2m}$ 不存在处处非零的 $2m$-形式，故**不可定向**；当 $n = 2m+1$ 为奇数时，$a$ 保定向，${\mathbb{RP}}^{2m+1}$ 可定向。类似地，Möbius 带因绕中心圆一周翻转法向而不可定向，尽管其边界 $S^1$ 本身可定向。
 
 > [!NOTE] 定义 3.10（带边流形与外法向优先边界定向）
-> 记闭上半空间为 ${\mathbb{R}}^n_+ := \{(x^1,\dots,x^n) \in {\mathbb{R}}^n : x^n \ge 0\}$。**$n$ 维带边光滑流形** $M$ 是指第二可数 Hausdorff 空间，配备映射到 ${\mathbb{R}}^n_+$ 中开集的坐标卡图册，且转移映射可局部光滑延拓至 ${\mathbb{R}}^n$ 中的开集。所有映射到边界超平面 $\{x^n = 0\}$ 的点组成其**边界** $\partial M$，它自然成为无边 $(n-1)$ 维光滑流形。
+> 记闭上半空间为 ${\mathbb{R}}^n_+ \coloneqq \{(x^1,\dots,x^n) \in {\mathbb{R}}^n : x^n \ge 0\}$。**$n$ 维带边光滑流形** $M$ 是指第二可数 Hausdorff 空间，配备映射到 ${\mathbb{R}}^n_+$ 中开集的图卡图册，且转移映射可局部光滑延拓至 ${\mathbb{R}}^n$ 中的开集。所有映射到边界超平面 $\{x^n = 0\}$ 的点组成其**边界** $\partial M$，它自然成为无边 $(n-1)$ 维光滑流形。
 >
-> 若 $M$ 已定向（由正定向体积形式 $\mu$ 给出），设 $\nu$ 为沿 $\partial M$ 处处指向外部的向量场（在 ${\mathbb{R}}^n_+$ 边界卡中如 $\nu = -\partial_{x^n}$）。按**外法向优先法则**，规定 $\partial M$ 上的**诱导边界定向**由 $(n-1)$-形式 $\iota_\nu\mu|_{\partial M}$ 给出；换言之，$T_p(\partial M)$ 的基底 $(v_1,\dots,v_{n-1})$ 为正定向，当且仅当 $(\nu_p, v_1,\dots,v_{n-1})$ 为 $T_p M$ 的正定向基底。
+> 若 $M$ 已定向（由正定向体积形式 $\mu$ 给出），设 $\nu$ 为沿 $\partial M$ 处处指向外部的向量场（在 ${\mathbb{R}}^n_+$ 边界图卡中如 $\nu = -\partial_{x^n}$）。按**外法向优先法则**，规定 $\partial M$ 上的**诱导边界定向**由 $(n-1)$-形式 $\iota_\nu\mu|_{\partial M}$ 给出；换言之，$T_p(\partial M)$ 的基底 $(v_1,\dots,v_{n-1})$ 为正定向，当且仅当 $(\nu_p, v_1,\dots,v_{n-1})$ 为 $T_p M$ 的正定向基底。
 
-在 ${\mathbb{R}}^n_+$ 的正定向边界坐标卡 $(U; x^1,\dots,x^n)$ 中，取 $\mu = \mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^n$ 与外法向 $\nu = -\partial_{x^n}$，则直接算得诱导边界定向形式为
+在 ${\mathbb{R}}^n_+$ 的正定向边界图卡 $(U; x^1,\dots,x^n)$ 中，取 $\mu = \mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^n$ 与外法向 $\nu = -\partial_{x^n}$，则直接算得诱导边界定向形式为
 
 $$
 \iota_{-\partial_{x^n}}(\mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^n)\big|_{x^n=0}
   = (-1)^n\,\mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^{n-1}. \tag{3.7}
 $$
 
-在两张边界坐标卡交叠处，因 $y^n|_{x^n=0} \equiv 0$ 且 $x^n > 0 \Rightarrow y^n > 0$，必有 $\partial y^n / \partial x^j|_{x^n=0} = 0$（$j < n$）与 $\partial y^n / \partial x^n|_{x^n=0} > 0$，故 Jacobian 分块三角阵给出 $\det(J_M) = \det(J_{\partial M})\cdot (\partial y^n/\partial x^n) > 0 \Rightarrow \det(J_{\partial M}) > 0$，证明了诱导边界定向完全良定义。
+在两张边界图卡交叠处，因 $y^n|_{x^n=0} \equiv 0$ 且 $x^n > 0 \Rightarrow y^n > 0$，必有 $\partial y^n / \partial x^j|_{x^n=0} = 0$（$j < n$）与 $\partial y^n / \partial x^n|_{x^n=0} > 0$，故 Jacobian 分块三角阵给出 $\det(J_M) = \det(J_{\partial M})\cdot (\partial y^n/\partial x^n) > 0 \Rightarrow \det(J_{\partial M}) > 0$，证明了诱导边界定向完全良定义。
 
 > [!NOTE] 定义 3.11（定向流形上的微分形式积分）
-> 设 $M$ 为定向 $n$ 维（可带边）光滑流形，$\omega \in \Omega^n_c(M)$ 为紧支集 $n$-形式。若 $\operatorname{supp}\omega$ 落在单张正定向坐标卡 $(U, \varphi)$ 内，且 $(\varphi^{-1})^*\omega = f(x)\,\mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^n$，定义
+> 设 $M$ 为定向 $n$ 维（可带边）光滑流形，$\omega \in \Omega^n_c(M)$ 为紧支 $n$-形式。若 $\operatorname{supp}\omega$ 落在单张正定向图卡 $(U, \varphi)$ 内，且 $(\varphi^{-1})^*\omega = f(x)\,\mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^n$，定义
 >
 > $$
-> \int_M \omega := \int_{\varphi(U)} f(x)\,\mathrm{d} x^1 \cdots \mathrm{d} x^n.
+> \int_M \omega \coloneqq \int_{\varphi(U)} f(x)\,\mathrm{d} x^1 \cdots \mathrm{d} x^n.
 > $$
 >
 > 对一般 $\omega \in \Omega^n_c(M)$，任取从属于正定向图册 $\{U_\alpha\}$ 的光滑单位分解 $\{\rho_\alpha\}$，定义有限和
 >
 > $$
-> \int_M \omega := \sum_\alpha \int_M \rho_\alpha \omega.
+> \int_M \omega \coloneqq \sum_\alpha \int_M \rho_\alpha \omega.
 > $$
 
-在两张正定向坐标卡交叠处，因 $\det(\partial y^i/\partial x^j) > 0$，普通重积分换元公式中的 $|\det J|$ 与微分形式拉回因子 $\det J$ 完全一致，再对两组单位分解 $\{\rho_\alpha\}, \{\tau_\beta\}$ 取双和 $\sum_{\alpha,\beta} \int_M \rho_\alpha \tau_\beta \omega$，即证 $\int_M \omega$ 与图册和单位分解的选择均无关。
+在两张正定向图卡交叠处，因 $\det(\partial y^i/\partial x^j) > 0$，普通重积分换元公式中的 $|\det J|$ 与微分形式拉回因子 $\det J$ 完全一致，再对两组单位分解 $\{\rho_\alpha\}, \{\tau_\beta\}$ 取双和 $\sum_{\alpha,\beta} \int_M \rho_\alpha \tau_\beta \omega$，即证 $\int_M \omega$ 与图册和单位分解的选择均无关。
 
 > [!IMPORTANT] 定理 3.12（广义 Stokes 定理）
-> 设 $M$ 为定向 $n$ 维带边光滑流形，$\partial M$ 配备诱导边界定向，记包含映射为 $i : \partial M \hookrightarrow M$。则对任意紧支集 $(n-1)$-形式 $\omega \in \Omega^{n-1}_c(M)$，成立
+> 设 $M$ 为定向 $n$ 维带边光滑流形，$\partial M$ 配备诱导边界定向，记包含映射为 $i : \partial M \hookrightarrow M$。则对任意紧支 $(n-1)$-形式 $\omega \in \Omega^{n-1}_c(M)$，成立
 >
 > $$
 > \int_M \mathrm{d}\omega = \int_{\partial M} i^*\omega. \tag{3.8}
@@ -299,7 +299,7 @@ $$
 >
 > 特别地，若 $\partial M = \varnothing$，则 $\int_M \mathrm{d}\omega = 0$。
 
-**证明.** 取从属于正定向图册 $\{U_\alpha\}$ 的单位分解 $\{\rho_\alpha\}$，将 $\omega$ 拆为有限和 $\omega = \sum_\alpha \rho_\alpha\omega$（紧支集仅与有限多个 $\operatorname{supp}\rho_\alpha$ 相交）。由外微分与积分的线性性，只需证明对支集落在单张正定向坐标卡 $U$ 内的紧支集形式 $\eta = \rho_\alpha\omega$ 有 $\int_M \mathrm{d}\eta = \int_{\partial M} i^*\eta$。在坐标卡中写出
+**证明.** 取从属于正定向图册 $\{U_\alpha\}$ 的单位分解 $\{\rho_\alpha\}$，将 $\omega$ 拆为有限和 $\omega = \sum_\alpha \rho_\alpha\omega$（紧支集仅与有限多个 $\operatorname{supp}\rho_\alpha$ 相交）。由外微分与积分的线性性，只需证明对支集落在单张正定向图卡 $U$ 内的紧支形式 $\eta = \rho_\alpha\omega$ 有 $\int_M \mathrm{d}\eta = \int_{\partial M} i^*\eta$。在图卡中写出
 
 $$
 \eta = \sum_{j=1}^n (-1)^{j-1} a_j(x)\,\mathrm{d} x^1 \wedge \cdots \wedge \widehat{\mathrm{d} x^j} \wedge \cdots \wedge \mathrm{d} x^n,
@@ -314,8 +314,8 @@ $$
 
 分两种情形：
 
-1. **内部坐标卡**（$U \cap \partial M = \varnothing$，像在 ${\mathbb{R}}^n$ 中）：此时 $i^*\eta = 0$，且存在 $R > 0$ 使 $\operatorname{supp} a_j \subset [-R, R]^n$。由 Fubini 定理与微积分基本定理，对每个 $j$ 有 $\int_{-R}^R \frac{\partial a_j}{\partial x^j}\,\mathrm{d} x^j = a_j|_{x^j=-R}^{x^j=R} = 0$，故 $\int_M \mathrm{d}\eta = 0 = \int_{\partial M} i^*\eta$。
-2. **边界坐标卡**（像在 ${\mathbb{R}}^n_+ = \{x^n \ge 0\}$ 中）：对 $1 \le j \le n-1$，沿 $x^j \in [-R, R]$ 积分仍为零；对 $j = n$，沿 $x^n \in [0, R]$ 积分得
+1. **内部图卡**（$U \cap \partial M = \varnothing$，像在 ${\mathbb{R}}^n$ 中）：此时 $i^*\eta = 0$，且存在 $R > 0$ 使 $\operatorname{supp} a_j \subset [-R, R]^n$。由 Fubini 定理与微积分基本定理，对每个 $j$ 有 $\int_{-R}^R \frac{\partial a_j}{\partial x^j}\,\mathrm{d} x^j = a_j|_{x^j=-R}^{x^j=R} = 0$，故 $\int_M \mathrm{d}\eta = 0 = \int_{\partial M} i^*\eta$。
+2. **边界图卡**（像在 ${\mathbb{R}}^n_+ = \{x^n \ge 0\}$ 中）：对 $1 \le j \le n-1$，沿 $x^j \in [-R, R]$ 积分仍为零；对 $j = n$，沿 $x^n \in [0, R]$ 积分得
   
 $$
 \begin{aligned}
@@ -380,15 +380,15 @@ $$
 构成一个上链复形，称为 $M$ 的**de Rham 复形**。
 
 > [!NOTE] 定义 3.15（闭形式、恰当形式与 de Rham 上同调）
-> 称 $\alpha \in \Omega^k(M)$ 为**闭形式**，若 $\mathrm{d}\alpha = 0$；称为**恰当形式**，若存在 $\beta \in \Omega^{k-1}(M)$ 满足 $\alpha = \mathrm{d}\beta$。记 $Z^k_{\mathrm{dR}}(M) := \operatorname{ker}(\mathrm{d} : \Omega^k \to \Omega^{k+1})$ 与 $B^k_{\mathrm{dR}}(M) := \operatorname{im}(\mathrm{d} : \Omega^{k-1} \to \Omega^k)$（约定 $B^0_{\mathrm{dR}}(M) = 0$），则商空间
+> 称 $\alpha \in \Omega^k(M)$ 为**闭形式**，若 $\mathrm{d}\alpha = 0$；称为**恰当形式**，若存在 $\beta \in \Omega^{k-1}(M)$ 满足 $\alpha = \mathrm{d}\beta$。记 $Z^k_{\mathrm{dR}}(M) \coloneqq \operatorname{ker}(\mathrm{d} : \Omega^k \to \Omega^{k+1})$ 与 $B^k_{\mathrm{dR}}(M) \coloneqq \operatorname{im}(\mathrm{d} : \Omega^{k-1} \to \Omega^k)$（约定 $B^0_{\mathrm{dR}}(M) = 0$），则商空间
 >
 > $$
-> H^k_{\mathrm{dR}}(M) := Z^k_{\mathrm{dR}}(M) / B^k_{\mathrm{dR}}(M)
+> H^k_{\mathrm{dR}}(M) \coloneqq Z^k_{\mathrm{dR}}(M) / B^k_{\mathrm{dR}}(M)
 > $$
 >
 > 称为 $M$ 的**$k$ 阶 de Rham 上同调群**。
 
-直接验证可知：$H^0_{\mathrm{dR}}(M)$ 是 $M$ 上局部常值函数空间，故对连通流形 $H^0_{\mathrm{dR}}(M) \cong {\mathbb{R}}$；当 $k > \dim M$ 时 $H^k_{\mathrm{dR}}(M) = 0$。外积在商空间上诱导出良定义的分级交换乘法 $[\alpha] \smile [\beta] := [\alpha \wedge \beta]$（若 $\alpha' = \alpha + \mathrm{d}\gamma$ 且 $\mathrm{d}\beta = 0$，则 $\alpha'\wedge\beta - \alpha\wedge\beta = \mathrm{d}(\gamma\wedge\beta)$），使 $H^*_{\mathrm{dR}}(M) := \bigoplus_{k=0}^n H^k_{\mathrm{dR}}(M)$ 成为分级交换 ${\mathbb{R}}$-代数。再由 $\mathrm{d}(F^*\alpha) = F^*(\mathrm{d}\alpha)$，每个光滑映射 $F : M \to N$ 诱导分级代数同态 $F^* : H^*_{\mathrm{dR}}(N) \to H^*_{\mathrm{dR}}(M)$，构成从光滑流形范畴到分级交换代数范畴的反变函子。
+直接验证可知：$H^0_{\mathrm{dR}}(M)$ 是 $M$ 上局部常值函数空间，故对连通流形 $H^0_{\mathrm{dR}}(M) \cong {\mathbb{R}}$；当 $k > \dim M$ 时 $H^k_{\mathrm{dR}}(M) = 0$。外积在商空间上诱导出良定义的分级交换乘法 $[\alpha] \smile [\beta] \coloneqq [\alpha \wedge \beta]$（若 $\alpha' = \alpha + \mathrm{d}\gamma$ 且 $\mathrm{d}\beta = 0$，则 $\alpha'\wedge\beta - \alpha\wedge\beta = \mathrm{d}(\gamma\wedge\beta)$），使 $H^*_{\mathrm{dR}}(M) \coloneqq \bigoplus_{k=0}^n H^k_{\mathrm{dR}}(M)$ 成为分级交换 ${\mathbb{R}}$-代数。再由 $\mathrm{d}(F^*\alpha) = F^*(\mathrm{d}\alpha)$，每个光滑映射 $F : M \to N$ 诱导分级代数同态 $F^* : H^*_{\mathrm{dR}}(N) \to H^*_{\mathrm{dR}}(M)$，构成从光滑流形范畴到分级交换代数范畴的逆变函子。
 
 > [!IMPORTANT] 定理 3.16（de Rham 上同调的同伦不变性）
 > 设 $F_0, F_1 : M \to N$ 光滑同伦，即存在光滑映射 $F : M \times [0,1] \to N$（可光滑延拓至 $M \times (-\varepsilon, 1+\varepsilon)$）满足 $F(x,0) = F_0(x)$ 与 $F(x,1) = F_1(x)$。则诱导同态完全相等：
@@ -402,7 +402,7 @@ $$
 **证明.** 记 $i_t : M \to M \times [0,1]$ 为切片包含 $i_t(x) = (x, t)$，记 $\partial_t$ 为 $[0,1]$ 方向的标准向量场。定义**同伦算子** $K : \Omega^k(M \times [0,1]) \to \Omega^{k-1}(M)$（$k \ge 1$，对 $k=0$ 置 $K=0$）：对任意 $x \in M$ 与 $v_1,\dots,v_{k-1} \in T_x M$，
 
 $$
-(K\eta)_x(v_1,\dots,v_{k-1}) := \int_0^1
+(K\eta)_x(v_1,\dots,v_{k-1}) \coloneqq \int_0^1
   \bigl(i_t^*(\iota_{\partial_t}\eta)\bigr)_x(v_1,\dots,v_{k-1})\,\mathrm{d} t.
 $$
 
@@ -459,7 +459,7 @@ $$
 > \omega = \frac{-y\,\mathrm{d} x + x\,\mathrm{d} y}{x^2 + y^2} \in \Omega^1({\mathbb{R}}^2 \setminus \{0\}).
 > $$
 >
-> 直接微分可验 $\partial_x\bigl(\frac{x}{x^2+y^2}\bigr) = \frac{y^2-x^2}{(x^2+y^2)^2} = \partial_y\bigl(\frac{-y}{x^2+y^2}\bigr)$，故 $\mathrm{d}\omega = 0$。然而沿单位圆 $S^1$（参数 $x=\cos t, y=\sin t$）积分得 $\int_{S^1}\omega = \int_0^{2\pi} \mathrm{d} t = 2\pi \neq 0$。若存在整体光滑函数 $f \in C^\infty({\mathbb{R}}^2\setminus\{0\})$ 使 $\omega = \mathrm{d} f$，则由 Stokes 定理必有 $\int_{S^1}\omega = \int_{S^1}\mathrm{d} f = 0$，矛盾！只有挖去一条射线（如负实轴）得到星形开集 ${\mathbb{R}}^2 \setminus {\mathbb{R}}_{\le 0}$ 后，$\omega$ 才可写成极角函数的微分 $\mathrm{d}\theta$。因此 $S^1$ 上习称的“$\mathrm{d}\theta$”实质上是一个非恰当的闭 $1$-形式，而非任何单值整体函数的外微分。
+> 直接微分可验 $\partial_x\bigl(\frac{x}{x^2+y^2}\bigr) = \frac{y^2-x^2}{(x^2+y^2)^2} = \partial_y\bigl(\frac{-y}{x^2+y^2}\bigr)$，故 $\mathrm{d}\omega = 0$。然而沿单位圆 $S^1$（参数 $x=\cos t, y=\sin t$）积分得 $\int_{S^1}\omega = \int_0^{2\pi} \mathrm{d} t = 2\pi \neq 0$。若存在整体光滑函数 $f \in C^\infty({\mathbb{R}}^2\setminus\{0\})$ 使 $\omega = \mathrm{d} f$，则由 Stokes 定理必有 $\int_{S^1}\omega = \int_{S^1}\mathrm{d} f = 0$，矛盾。只有挖去一条射线（如负实轴）得到星形开集 ${\mathbb{R}}^2 \setminus {\mathbb{R}}_{\le 0}$ 后，$\omega$ 才可写成极角函数的微分 $\mathrm{d}\theta$。因此 $S^1$ 上习称的“$\mathrm{d}\theta$”实质上是一个非恰当的闭 $1$-形式，而非任何单值整体函数的外微分。
 
 为系统计算复杂流形的 de Rham 上同调，需要将流形分解为简单开集的并并追踪交集上的粘贴障碍。
 
@@ -486,7 +486,7 @@ $$
 上述短正合列与外微分 $\mathrm{d}$ 交换，从而成为上链复形的短正合列。借助 $\{\rho_U, \rho_V\}$ 显式构造连接同态 $\delta^* : H^k_{\mathrm{dR}}(U\cap V) \to H^{k+1}_{\mathrm{dR}}(M)$：对闭形式 $\eta \in Z^k_{\mathrm{dR}}(U \cap V)$，在 $U \cap V$ 上因 $\mathrm{d}\eta = 0$ 与 $\rho_U + \rho_V = 1$ 有 $\mathrm{d}(\rho_U\eta) = -\mathrm{d}(\rho_V\eta)$，故可定义整体闭 $(k+1)$-形式
 
 $$
-\delta^*\eta := \begin{cases}
+\delta^*\eta \coloneqq \begin{cases}
     -\mathrm{d}(\rho_V\eta) & \text{在 } U \text{ 上}, \\
     \mathrm{d}(\rho_U\eta) & \text{在 } V \text{ 上}.
   \end{cases}
@@ -496,7 +496,7 @@ $$
 
 - 在 $H^k(U)\oplus H^k(V)$ 处：$j^* i^* = 0$ 显然；若 $j^*([\beta],[\gamma]) = 0$，则 $\gamma - \beta = \mathrm{d}\tau$（$\tau \in \Omega^{k-1}(U\cap V)$），将 $\beta$ 替换为同类的 $\tilde\beta = \beta + \mathrm{d}(\rho_V\tau)$、$\gamma$ 替换为 $\tilde\gamma = \gamma - \mathrm{d}(\rho_U\tau)$（$\rho_V\tau$ 在 $U\setminus\operatorname{supp}\rho_V$ 上零延拓，$\rho_U\tau$ 同理），则在 $U\cap V$ 上 $\tilde\gamma - \tilde\beta = \gamma - \beta - \mathrm{d}\tau = 0$，可拼成整体闭形式 $\alpha$ 满足 $i^*[\alpha] = ([\beta],[\gamma])$。
 - 在 $H^k(U\cap V)$ 处：若 $\eta = \gamma - \beta$（均闭），则 $\delta^*\eta$ 在 $U$ 上为 $-\mathrm{d}(\rho_V(\gamma-\beta)) = -\mathrm{d}(\rho_U\beta + \rho_V\gamma)$（因 $\mathrm{d}\beta = 0$ 且 $\rho_V\beta = \beta - \rho_U\beta$），在 $V$ 上为 $\mathrm{d}(\rho_U(\gamma-\beta)) = -\mathrm{d}(\rho_U\beta + \rho_V\gamma)$（因 $\mathrm{d}\gamma = 0$），故为整体恰当形式，即 $\delta^* j^* = 0$。反之若 $\delta^*\eta = \mathrm{d}\alpha$（$\alpha \in \Omega^k(M)$），令 $\beta = -\rho_V\eta - \alpha|_U$ 与 $\gamma = \rho_U\eta - \alpha|_V$，二者均闭且 $\gamma - \beta = \eta$。
-- 在 $H^{k+1}(M)$ 处：$i^*(\delta^*\eta) = ([-\mathrm{d}(\rho_V\eta)], [\mathrm{d}(\rho_U\eta)]) = (0,0)$；反之若 $\alpha \in Z^{k+1}_{\mathrm{dR}}(M)$ 满足 $\alpha|_U = \mathrm{d}\beta$ 且 $\alpha|_V = \mathrm{d}\gamma$，则 $\eta := \gamma - \beta \in Z^k_{\mathrm{dR}}(U\cap V)$，且在 $U$ 上 $\delta^*\eta - \alpha = -\mathrm{d}(\rho_V(\gamma-\beta)) - \mathrm{d}\beta = -\mathrm{d}(\rho_U\beta + \rho_V\gamma)$，在 $V$ 上 $\delta^*\eta - \alpha = \mathrm{d}(\rho_U(\gamma-\beta)) - \mathrm{d}\gamma = -\mathrm{d}(\rho_U\beta + \rho_V\gamma)$。因此 $\delta^*\eta - \alpha$ 整体恰当，即 $[\alpha] = \delta^*[\gamma-\beta]$。 $\blacksquare$
+- 在 $H^{k+1}(M)$ 处：$i^*(\delta^*\eta) = ([-\mathrm{d}(\rho_V\eta)], [\mathrm{d}(\rho_U\eta)]) = (0,0)$；反之若 $\alpha \in Z^{k+1}_{\mathrm{dR}}(M)$ 满足 $\alpha|_U = \mathrm{d}\beta$ 且 $\alpha|_V = \mathrm{d}\gamma$，则 $\eta \coloneqq \gamma - \beta \in Z^k_{\mathrm{dR}}(U\cap V)$，且在 $U$ 上 $\delta^*\eta - \alpha = -\mathrm{d}(\rho_V(\gamma-\beta)) - \mathrm{d}\beta = -\mathrm{d}(\rho_U\beta + \rho_V\gamma)$，在 $V$ 上 $\delta^*\eta - \alpha = \mathrm{d}(\rho_U(\gamma-\beta)) - \mathrm{d}\gamma = -\mathrm{d}(\rho_U\beta + \rho_V\gamma)$。因此 $\delta^*\eta - \alpha$ 整体恰当，即 $[\alpha] = \delta^*[\gamma-\beta]$。 $\blacksquare$
 
 #### 例 3.19（球面 $S^n$ 与环面 $T^2$ 的 de Rham 上同调）
 
@@ -505,7 +505,7 @@ $$
 对 $n \ge 2$，将 $S^n$ 覆盖为去北极开集 $U = S^n \setminus \{N\} \cong {\mathbb{R}}^n$ 与去南极开集 $V = S^n \setminus \{S\} \cong {\mathbb{R}}^n$，则交集 $U \cap V \cong S^{n-1} \times {\mathbb{R}}$ 同伦等价于 $S^{n-1}$。由 Poincaré 引理，$H^k_{\mathrm{dR}}(U) = H^k_{\mathrm{dR}}(V) = 0$（$k \ge 1$），且 $U, V, U\cap V$ 均连通。代入 Mayer–Vietoris 序列 (3.10)：
 
 - 在低阶处，$0 \to H^0(S^n) \to {\mathbb{R}} \oplus {\mathbb{R}} \xrightarrow{j^*} {\mathbb{R}} \xrightarrow{\delta^*} H^1(S^n) \to 0$ 中 $j^*(a,b)=b-a$ 满射，故 $H^1_{\mathrm{dR}}(S^n) = 0$；
-- 对 $k \ge 2$，序列缩为 $0 \to H^{k-1}_{\mathrm{dR}}(S^{n-1}) \xrightarrow{\;\delta^*\;} H^k_{\mathrm{dR}}(S^n) \to 0$，即 $\delta^*$ 为同构！
+- 对 $k \ge 2$，序列缩为 $0 \to H^{k-1}_{\mathrm{dR}}(S^{n-1}) \xrightarrow{\;\delta^*\;} H^k_{\mathrm{dR}}(S^n) \to 0$，即 $\delta^*$ 为同构。
 
 由此对 $n$ 归纳立得
 
@@ -598,7 +598,7 @@ print(f'Stokes: surf={s_val:.10f}, bdy={b_val:.10f}, '
 | `C4_outside` | $0.000000000$ | $0.0000$ | 零伦闭环，由 Stokes 积分为 $0$ |
 | `Stokes` | $4.7123889804$ | 误差 $0.00\times 10^{0}$ | 曲面与边界积分均精确等于 $\frac{3\pi}{2}$ |
 
-可见周期平滑闭曲线上的梯形积分以指数速度收敛至机器精度；尽管 $C_1$ 与 $C_2$ 的几何形状与曲率截然不同，但因二者在 ${\mathbb{R}}^2\setminus\{0\}$ 中同伦，闭形式 $\omega$ 的周期积分严格保持为 $2\pi$；而在不包围原点的 $C_4$ 上，$\omega$ 在所围单连通区域内恰当，积分立降为零。
+可见周期平滑闭曲线上的梯形积分以指数速度收敛至机器精度；尽管 $C_1$ 与 $C_2$ 的几何形状与曲率截然不同，但因二者在 ${\mathbb{R}}^2\setminus\{0\}$ 中同伦，闭形式 $\omega$ 的周期积分严格保持为 $2\pi$；而在不包围原点的 $C_4$ 上，$\omega$ 在所围单连通区域内恰当，积分为零。
 
 ——
 
@@ -608,16 +608,16 @@ print(f'Stokes: surf={s_val:.10f}, bdy={b_val:.10f}, '
 2. **3.2** **[基础]**  在 ${\mathbb{R}}^3$ 上考察 $2$-形式 $\omega = x\,\mathrm{d} y\wedge\mathrm{d} z + y\,\mathrm{d} z\wedge\mathrm{d} x + z\,\mathrm{d} x\wedge\mathrm{d} y$ 与径向向量场 $X = x\partial_x + y\partial_y + z\partial_z$。
 (a) 计算 $\mathrm{d}\omega$、$\iota_X\omega$ 与 $\mathcal{L}_X\omega$，直接验证 Cartan 魔术公式 $\mathcal{L}_X\omega = \mathrm{d}\iota_X\omega + \iota_X\mathrm{d}\omega$；
 (b) 证明 $\omega = \iota_X(\mathrm{d} x\wedge\mathrm{d} y\wedge\mathrm{d} z)$，并据此说明限制形式 $i^*\omega$ 在单位球面 $S^2$ 上处处非零且 $\int_{S^2} i^*\omega = 4\pi$。
-3. **3.3** **[进阶]**  设 $G \subset \mathrm{GL}(m, {\mathbb{R}})$ 为紧致矩阵李群，$\theta = g^{-1}\mathrm{d} g \in \Omega^1(G; {\mathfrak{g}})$ 为左不变 Maurer–Cartan $1$-形式。定义 $G$ 上的标量 $3$-形式（称为 Cartan $3$-形式）$\eta := \operatorname{tr}(\theta \wedge \theta \wedge \theta) \in \Omega^3(G)$。
+3. **3.3** **[进阶]**  设 $G \subset \mathrm{GL}(m, {\mathbb{R}})$ 为紧致矩阵李群，$\theta = g^{-1}\mathrm{d} g \in \Omega^1(G; {\mathfrak{g}})$ 为左不变 Maurer–Cartan $1$-形式。定义 $G$ 上的标量 $3$-形式（称为 Cartan $3$-形式）$\eta \coloneqq \operatorname{tr}(\theta \wedge \theta \wedge \theta) \in \Omega^3(G)$。
 (a) 证明对任意矩阵值形式 $A \in \Omega^p(G; {\mathfrak{gl}}_m)$ 与 $B \in \Omega^q(G; {\mathfrak{gl}}_m)$，有 $\operatorname{tr}(A \wedge B) = (-1)^{pq}\operatorname{tr}(B \wedge A)$；
 (b) 利用 Maurer–Cartan 方程 $\mathrm{d}\theta + \theta \wedge \theta = 0$ 证明 $\mathrm{d}\eta = 0$；
 (c) 对 $G = \mathrm{SU}(2) \cong S^3$ 证明 $\eta \neq 0$，从而给出 $H^3_{\mathrm{dR}}(\mathrm{SU}(2)) \cong {\mathbb{R}}$ 的非零生成元。
 4. **3.4** **[进阶]**  补全推论 3.14(2) 中光滑 Brouwer 不动点定理的解析细节：给定无不动点的光滑映射 $F : B^n \to B^n$，写出射线收缩映射 $r : B^n \to S^{n-1}$ 的显式代数公式，严格证明其根号内判别式在 $B^n$ 上严格为正（从而 $r$ 处处光滑）且 $r|_{S^{n-1}} = \mathrm{id}_{S^{n-1}}$。
-5. **3.5** **[挑战]**  设 $C = \{(x,y,0) \in {\mathbb{R}}^3 : x^2 + y^2 = 1\}$ 为 ${\mathbb{R}}^3$ 中的单位圆周，令 $M := {\mathbb{R}}^3 \setminus C$。选取 $M$ 与 $C$ 的开管状邻域 $V$ 构成 ${\mathbb{R}}^3 = M \cup V$ 的开覆盖，利用 Mayer–Vietoris 长正合序列（定理 3.18）完整计算 $M$ 的全部 de Rham 上同调群 $H^k_{\mathrm{dR}}({\mathbb{R}}^3 \setminus C)$（$k=0,1,2,3$），并说明 $H^1_{\mathrm{dR}}(M)$ 与 $H^2_{\mathrm{dR}}(M)$ 的几何生成含义。
+5. **3.5** **[挑战]**  设 $C = \{(x,y,0) \in {\mathbb{R}}^3 : x^2 + y^2 = 1\}$ 为 ${\mathbb{R}}^3$ 中的单位圆周，令 $M \coloneqq {\mathbb{R}}^3 \setminus C$。选取 $M$ 与 $C$ 的开管状邻域 $V$ 构成 ${\mathbb{R}}^3 = M \cup V$ 的开覆盖，利用 Mayer–Vietoris 长正合序列（定理 3.18）完整计算 $M$ 的全部 de Rham 上同调群 $H^k_{\mathrm{dR}}({\mathbb{R}}^3 \setminus C)$（$k=0,1,2,3$），并说明 $H^1_{\mathrm{dR}}(M)$ 与 $H^2_{\mathrm{dR}}(M)$ 的几何生成含义。
 6. **3.6** **[编程]**  在穿孔三维空间 ${\mathbb{R}}^3 \setminus \{0\}$ 上考虑立体角闭 $2$-形式
 
 $$
 \eta = \frac{x\,\mathrm{d} y\wedge\mathrm{d} z + y\,\mathrm{d} z\wedge\mathrm{d} x + z\,\mathrm{d} x\wedge\mathrm{d} y}{(x^2 + y^2 + z^2)^{3/2}}.
 $$
 
-先解析证明 $\mathrm{d}\eta = 0$；再编写自包含 `numpy`/`scipy` 代码，利用球坐标参数化分别计算 $\eta$ 沿（i）单位球面 $S^2$、（ii）包围原点的偏心椭球 $\frac{(x-0.3)^2}{4} + \frac{(y+0.2)^2}{2.25} + (z-0.1)^2 = 1$、（iii）不包围原点的平移球面 $(x-3)^2 + y^2 + z^2 = 1$ 的曲面积分，验证 $[\eta] \neq 0 \in H^2_{\mathrm{dR}}({\mathbb{R}}^3\setminus\{0\})$ 与通量 $4\pi{\mathbb{Z}}$ 量子化。
+先解析证明 $\mathrm{d}\eta = 0$；再编写自包含 `numpy`/`scipy` 代码，利用球坐标参数化分别计算 $\eta$ 沿 (i) 单位球面 $S^2$、(ii) 包围原点的偏心椭球 $\frac{(x-0.3)^2}{4} + \frac{(y+0.2)^2}{2.25} + (z-0.1)^2 = 1$、(iii) 不包围原点的平移球面 $(x-3)^2 + y^2 + z^2 = 1$ 的曲面积分，验证 $[\eta] \neq 0 \in H^2_{\mathrm{dR}}({\mathbb{R}}^3\setminus\{0\})$ 与通量 $4\pi{\mathbb{Z}}$ 量子化。

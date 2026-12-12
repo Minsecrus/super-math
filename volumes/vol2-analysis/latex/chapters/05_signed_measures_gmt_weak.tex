@@ -6,7 +6,7 @@
 \begin{intuition}[测度论的三个拓展方向：求导、几何测度与弱收敛]
   第~4 章建立了非负测度与 Lebesgue 积分理论，但分析中的许多对象并不限于非负体积：电荷分布有正有负，阶跃函数的广义导数是 Dirac 脉冲，分形集合的维数往往不是整数，而概率论与最优传输则关注一列离散经验测度 $\frac{1}{N}\sum_{i=1}^N \delta_{X_i}$ 何时收敛到连续分布。
 
-  本章沿三条主线拓展测度理论：(1) \textbf{符号测度与求导}——借助 Hahn--Jordan 分解与 Radon--Nikodym 定理，精确刻画“一个测度何时拥有关于另一测度的密度函数”；(2) \textbf{几何测度论（GMT）}——借 Hausdorff 测度、Rademacher 可微性、面积/余面积公式与有限周长集，把微积分的弧长、面积与等周不等式延拓到非光滑与分形情形；(3) \textbf{对偶与弱收敛}——通过 Riesz--Markov--Kakutani 表示将测度视作连续函数空间的对偶元，以 Portmanteau 与 Prokhorov 定理奠定现代概率论（第~19--21 章）与最优传输（卷六）的拓扑基础。
+  本章沿三条主线拓展测度理论：(1) \textbf{符号测度与求导}——借助 Hahn--Jordan 分解与 Radon--Nikodym 定理，精确刻画“一个测度何时拥有关于另一测度的密度函数”；(2) \textbf{几何测度论}（GMT）——借 Hausdorff 测度、Rademacher 可微性、面积/余面积公式与有限周长集，把微积分的弧长、面积与等周不等式延拓到非光滑与分形情形；(3) \textbf{对偶与弱收敛}——通过 Riesz--Markov--Kakutani 表示将测度视作连续函数空间的对偶元，以 Portmanteau 与 Prokhorov 定理奠定现代概率论（第~19--21 章）与最优传输（卷六）的拓扑基础。
 \end{intuition}
 
 % ============================================================================
@@ -16,7 +16,7 @@
 \subsection{符号测度、全变差与 Hahn--Jordan 分解}
 
 \begin{definition}[符号测度、正负集与全变差]\label{def:ch5-signed-measure}
-  \idxtarget{idx:signed_measure}设 $(X, \mathcal{F})$ 为可测空间。映射 $\nu : \mathcal{F} \to [-\infty, \infty]$ 称为\textbf{符号测度（signed measure）}，若满足：
+  \idxtarget{idx:signed_measure}设 $(X, \mathcal{F})$ 为可测空间。映射 $\nu : \mathcal{F} \to [-\infty, \infty]$ 称为\textbf{符号测度}（signed measure），若满足：
   \begin{enumerate}[leftmargin=2.0em, label=(\roman*)]
     \item $\nu(\emptyset) = 0$，且 $\nu$ 至多取 $+\infty$ 与 $-\infty$ 之一（避免 $\infty - \infty$）；
     \item 对任意两两不交列 $\{E_n\}_{n=1}^\infty \subseteq \mathcal{F}$，有 $\nu\bigl(\bigsqcup_{n=1}^\infty E_n\bigr) = \sum_{n=1}^\infty \nu(E_n)$，且当左端有限时右端级数绝对收敛（因重排不交并集顺序结果不变）。
@@ -27,7 +27,7 @@
   \]
 \end{definition}
 
-两个正测度 $\mu_1, \mu_2$ 称为\textbf{互相奇异（mutually singular）}，记作 $\mu_1 \perp \mu_2$，若存在分划 $X = A \sqcup B$（$A, B \in \mathcal{F}$）使 $\mu_1(B) = 0$ 且 $\mu_2(A) = 0$。下面的经典分解表明：任何符号测度都将空间划分为正集与负集两部分。
+两个正测度 $\mu_1, \mu_2$ 称为\textbf{互相奇异}（mutually singular），记作 $\mu_1 \perp \mu_2$，若存在分划 $X = A \sqcup B$（$A, B \in \mathcal{F}$）使 $\mu_1(B) = 0$ 且 $\mu_2(A) = 0$。下面的经典分解表明：任何符号测度都将空间划分为正集与负集两部分。
 
 \begin{theorem}[Hahn--Jordan 分解定理]\label{thm:ch5-hahn-jordan}
   \idxtarget{idx:hahn_jordan}设 $\nu$ 为 $(X, \mathcal{F})$ 上的符号测度。
@@ -53,7 +53,7 @@
 \subsection{绝对连续性与 Radon--Nikodym--Lebesgue 分解}
 
 \begin{definition}[绝对连续与奇异]\label{def:ch5-ac-singular}
-  设 $\mu$ 为 $(X, \mathcal{F})$ 上的正测度，$\nu$ 为符号（或复）测度。称 $\nu$ 关于 $\mu$ \textbf{绝对连续（absolutely continuous）}，记作 $\nu \ll \mu$，若对一切 $E \in \mathcal{F}$ 满足 $\mu(E) = 0 \implies \nu(E) = 0$。当 $\nu$ 为有限符号测度时，$\nu \ll \mu$ 等价于“$\varepsilon$-$\delta$ 刻画”：$\forall \varepsilon > 0,\; \exists \delta > 0$ 使 $\mu(E) < \delta \implies |\nu|(E) < \varepsilon$。称 $\nu \perp \mu$，若 $|\nu| \perp \mu$。
+  设 $\mu$ 为 $(X, \mathcal{F})$ 上的正测度，$\nu$ 为符号（或复）测度。称 $\nu$ 关于 $\mu$ \textbf{绝对连续}（absolutely continuous），记作 $\nu \ll \mu$，若对一切 $E \in \mathcal{F}$ 满足 $\mu(E) = 0 \implies \nu(E) = 0$。当 $\nu$ 为有限符号测度时，$\nu \ll \mu$ 等价于“$\varepsilon$-$\delta$ 刻画”：$\forall \varepsilon > 0,\; \exists \delta > 0$ 使 $\mu(E) < \delta \implies |\nu|(E) < \varepsilon$。称 $\nu \perp \mu$，若 $|\nu| \perp \mu$。
 \end{definition}
 
 绝对连续与互相奇异是两种截然对立的极端：若 $\nu \ll \mu$ 且 $\nu \perp \mu$，则必有 $\nu \equiv 0$。下面的核心定理不仅把任意测度唯一地拆成这两大极端，而且利用 Hilbert 空间的正交几何（von Neumann 技巧）简洁地证明了广义导数的存在性。
@@ -69,7 +69,7 @@
 \begin{proof}
   借 Jordan 分解 $\nu = \nu^+ - \nu^-$ 与 $\sigma$-有限耗尽 $X = \bigsqcup_{k=1}^\infty X_k$（$\mu(X_k), \nu^\pm(X_k) < \infty$），只需对\textbf{有限正测度} $\mu, \nu$ 证之（各块拼合后取和即得一般情形）。
 
-  \textbf{第一步（von Neumann Hilbert 空间构造）}。定义有限正测度 $\lambda \coloneqq \mu + \nu$，考察实内积空间 $H = L^2(X, \lambda)$（其完备性见第~6 章定理~\ref{thm:ch6-riesz-fischer}）。定义线性泛函 $L(g) \coloneqq \int_X g\,\dd\nu$。由 Cauchy--Schwarz 不等式与 $\nu \le \lambda$，
+  \textbf{第一步}（von Neumann Hilbert 空间构造）。定义有限正测度 $\lambda \coloneqq \mu + \nu$，考察实内积空间 $H = L^2(X, \lambda)$（其完备性见第~6 章定理~\ref{thm:ch6-riesz-fischer}）。定义线性泛函 $L(g) \coloneqq \int_X g\,\dd\nu$。由 Cauchy--Schwarz 不等式与 $\nu \le \lambda$，
   \[
     |L(g)| \le \int_X |g|\,\dd\nu \le \int_X |g|\,\dd\lambda \le \sqrt{\lambda(X)}\,\|g\|_{L^2(\lambda)},
   \]
@@ -125,7 +125,7 @@
   \end{enumerate}
 \end{theorem}
 
-\begin{example}[奇异连续测度的教科书标本：Cantor 魔鬼测度 $\mu_\varphi$]\label{ex:ch5-cantor-measure}
+\begin{example}[奇异连续测度的典型范例：Cantor 魔鬼测度 $\mu_\varphi$]\label{ex:ch5-cantor-measure}
   回顾第~1 章例~\ref{ex:ch1-devil-staircase} 中的 Cantor 魔鬼楼梯函数 $\varphi : [0, 1] \to [0, 1]$。因 $\varphi$ 单调不减且连续，其诱导的 Lebesgue--Stieltjes 概率测度 $\mu_\varphi$ 满足：
   \begin{enumerate}[leftmargin=2.0em, label=(\roman*)]
     \item \textbf{无原子（连续性）}：对一切单点 $x \in [0, 1]$，$\mu_\varphi(\{x\}) = \varphi(x^+) - \varphi(x^-) = 0$；
@@ -165,7 +165,7 @@
   \]
 \end{definition}
 
-在 $\R^n$ 中，$\mathcal{H}^0$ 即计数测度，$\mathcal{H}^1$ 与光滑曲线弧长一致；借助\textbf{等径不等式（Isodiametric Inequality）}——给定直径 $d$ 的 $\R^n$ 子集以直径 $d$ 的球体体积最大，即 $m^n(A) \le \omega_n (\frac{\diam A}{2})^n$——可以严格证明\textbf{顶维一致性}：$\mathcal{H}^n = m^n$。下面用第~5.1 节的 Cantor 测度计算 Cantor 集的分形维数。
+在 $\R^n$ 中，$\mathcal{H}^0$ 即计数测度，$\mathcal{H}^1$ 与光滑曲线弧长一致；借助\textbf{等径不等式}（Isodiametric Inequality）——给定直径 $d$ 的 $\R^n$ 子集以直径 $d$ 的球体体积最大，即 $m^n(A) \le \omega_n (\frac{\diam A}{2})^n$——可以严格证明\textbf{顶维一致性}：$\mathcal{H}^n = m^n$。下面用第~5.1 节的 Cantor 测度计算 Cantor 集的分形维数。
 
 \begin{example}[精确计算 $\dim_{\mathcal{H}}(\mathcal{C}) = \ln 2 / \ln 3$]\label{ex:ch5-cantor-dim}
   令 $s \coloneqq \frac{\ln 2}{\ln 3}$，满足 $2 \cdot 3^{-s} = 1$。
@@ -208,12 +208,12 @@
 \begin{theorem}[面积公式与余面积公式]\label{thm:ch5-area-coarea}
   \idxtarget{idx:area_coarea_formula}设 $f : \R^n \to \R^m$ 为 Lipschitz 映射，$A \subseteq \R^n$ 为 Lebesgue 可测集。
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
-    \item \textbf{（面积公式，Area Formula，$n \le m$）} 定义 $n$ 维雅可比伸缩因子 $Jf(x) \coloneqq \sqrt{\det\bigl(Df(x)^\top Df(x)\bigr)}$，则
+    \item \textbf{（面积公式，Area Formula，$n \le m$）} 定义 $n$ 维 Jacobian 伸缩因子 $Jf(x) \coloneqq \sqrt{\det\bigl(Df(x)^\top Df(x)\bigr)}$，则
     \[
       \int_A Jf(x)\,\dd x = \int_{\R^m} \mathcal{H}^0\bigl(A \cap f^{-1}(y)\bigr)\,\dd\mathcal{H}^n(y).
     \]
     特别地，当 $f$ 单射时，$\mathcal{H}^n(f(A)) = \int_A Jf(x)\,\dd x$（涵盖曲线弧长、参数曲面面积与 $n=m$ 时的变量替换公式）。
-    \item \textbf{（余面积公式，Coarea Formula，$n \ge m$）} 定义余面积雅可比因子 $J^* f(x) \coloneqq \sqrt{\det\bigl(Df(x)\,Df(x)^\top\bigr)}$（当 $m=1$ 时退化为梯度模长 $J^* f(x) = |\nabla f(x)|$），则
+    \item \textbf{（余面积公式，Coarea Formula，$n \ge m$）} 定义余面积 Jacobian 因子 $J^* f(x) \coloneqq \sqrt{\det\bigl(Df(x)\,Df(x)^\top\bigr)}$（当 $m=1$ 时退化为梯度模长 $J^* f(x) = |\nabla f(x)|$），则
     \[
       \int_A J^* f(x)\,\dd x = \int_{\R^m} \mathcal{H}^{n-m}\bigl(A \cap f^{-1}(y)\bigr)\,\dd y.
     \]
@@ -247,10 +247,10 @@
     &\int_\Omega u(x)\,\operatorname{div}\phi(x)\,\dd x \;\Big|\; \\
     &\phi \in C_c^1(\Omega, \R^n),\; \|\phi\|_\infty \le 1\Bigr\}.
   \end{align*}
-  若 $|Du|(\Omega) < \infty$，称 $u \in \BV(\Omega)$；由下节 Riesz--Markov--Kakutani 表示，分布梯度 $Du$ 恰是一个 $\R^n$-值有限 Radon 测度，其全变差测度为 $|Du|$。对可测集 $E \subseteq \R^n$，称 $E$ 在 $\Omega$ 中为\textbf{有限周长集（Caccioppoli 集）}，若 $|D\mathbf{1}_E|(\Omega) < \infty$（当 $m^n(E \cap \Omega) < \infty$ 时等价于 $\mathbf{1}_E \in \BV(\Omega)$），并定义其\textbf{周长}为 $P(E; \Omega) \coloneqq |D\mathbf{1}_E|(\Omega)$。
+  若 $|Du|(\Omega) < \infty$，称 $u \in \BV(\Omega)$；由下节 Riesz--Markov--Kakutani 表示，分布梯度 $Du$ 恰是一个 $\R^n$-值有限 Radon 测度，其全变差测度为 $|Du|$。对可测集 $E \subseteq \R^n$，称 $E$ 在 $\Omega$ 中为\textbf{有限周长集}（Caccioppoli 集），若 $|D\mathbf{1}_E|(\Omega) < \infty$（当 $m^n(E \cap \Omega) < \infty$ 时等价于 $\mathbf{1}_E \in \BV(\Omega)$），并定义其\textbf{周长}为 $P(E; \Omega) \coloneqq |D\mathbf{1}_E|(\Omega)$。
 \end{definition}
 
-当 $E$ 具有 $C^1$ 边界时，由散度定理立知 $P(E; \Omega) = \mathcal{H}^{n-1}(\partial E \cap \Omega)$；对一般有限周长集，De Giorgi 结构定理进一步证明存在测度论\textbf{约化边界（reduced boundary）} $\partial^* E$（在其每点处存在测度论外单位法向），使得 $P(E; \Omega) = \mathcal{H}^{n-1}(\partial^* E \cap \Omega)$，且 $u \in \BV(\Omega)$ 满足 \textbf{BV 余面积公式}：
+当 $E$ 具有 $C^1$ 边界时，由散度定理立知 $P(E; \Omega) = \mathcal{H}^{n-1}(\partial E \cap \Omega)$；对一般有限周长集，De Giorgi 结构定理进一步证明存在测度论\textbf{约化边界}（reduced boundary） $\partial^* E$（在其每点处存在测度论外单位法向），使得 $P(E; \Omega) = \mathcal{H}^{n-1}(\partial^* E \cap \Omega)$，且 $u \in \BV(\Omega)$ 满足 \textbf{BV 余面积公式}：
 \[
   |Du|(\Omega) = \int_{-\infty}^{\infty} P\bigl(\{x \in \Omega \mid u(x) > t\};\,\Omega\bigr)\,\dd t.
 \]
@@ -287,7 +287,7 @@
 \end{theorem}
 
 \begin{definition}[测度的弱（窄）收敛]\label{def:ch5-weak-conv}
-  \idxtarget{idx:weak_convergence_measures}设 $(S, d)$ 为度量空间，$\{\mu_n\}_{n=1}^\infty$ 与 $\mu$ 为 $S$ 上的有限 Borel 正测度（典型情形为概率测度 $\mathcal{P}(S)$）。称 $\mu_n$ \textbf{弱收敛（或窄收敛，weak / narrow convergence）}于 $\mu$，记作 $\mu_n \Rightarrow \mu$，若对一切有界连续函数 $f \in C_b(S)$ 均有
+  \idxtarget{idx:weak_convergence_measures}设 $(S, d)$ 为度量空间，$\{\mu_n\}_{n=1}^\infty$ 与 $\mu$ 为 $S$ 上的有限 Borel 正测度（典型情形为概率测度 $\mathcal{P}(S)$）。称 $\mu_n$ \textbf{弱收敛}（或\textbf{窄收敛}，weak / narrow convergence）于 $\mu$，记作 $\mu_n \Rightarrow \mu$，若对一切有界连续函数 $f \in C_b(S)$ 均有
   \[
     \lim_{n\to\infty} \int_S f\,\dd\mu_n = \int_S f\,\dd\mu.
   \]
@@ -331,7 +331,7 @@
 在紧空间上，Riesz 表示配合第~11 章 Banach--Alaoglu 定理立得概率测度空间 $\mathcal{P}(X)$ 紧致；但在非紧度量空间（如 $\R^d$ 或连续路径空间 $C([0,1])$）上，质量可能逃逸到无穷远处。下面这一概念刻画了测度族的质量不向无穷远处逃逸的性质。
 
 \begin{definition}[胎紧性（Tightness）]\label{def:ch5-tightness}
-  称度量空间 $S$ 上一族概率测度 $\Gamma \subseteq \mathcal{P}(S)$ 是\textbf{胎紧的（tight）}，若对任意 $\varepsilon > 0$，均存在\textbf{紧子集} $K_\varepsilon \subseteq S$ 使得
+  称度量空间 $S$ 上一族概率测度 $\Gamma \subseteq \mathcal{P}(S)$ 是\textbf{胎紧的}（tight），若对任意 $\varepsilon > 0$，均存在\textbf{紧子集} $K_\varepsilon \subseteq S$ 使得
   \[
     \sup_{\mu \in \Gamma} \mu(S \setminus K_\varepsilon) < \varepsilon.
   \]

@@ -4,7 +4,7 @@
 \section*{第~4 章\texorpdfstring{\quad}{ }概率方法与随机图相变}
 
 \begin{solution}[\ref{ex:ch4-1}]
-记 $q:=1-p\in(0,1)$。单个顶点 $u$ 孤立需缺失与其相连的全部 $n-1$ 条边，故 $\Prob(A_u)=q^{n-1}$。对两个互异顶点 $u,v$，二者同时孤立需缺失 $u$ 与 $V\setminus\{u,v\}$ 之间的 $n-2$ 条边、$v$ 与 $V\setminus\{u,v\}$ 之间的 $n-2$ 条边，以及公共边 $uv$，共计 $2n-3$ 条边。于是
+记 $q\coloneqq1-p\in(0,1)$。单个顶点 $u$ 孤立需缺失与其相连的全部 $n-1$ 条边，故 $\Prob(A_u)=q^{n-1}$。对两个互异顶点 $u,v$，二者同时孤立需缺失 $u$ 与 $V\setminus\{u,v\}$ 之间的 $n-2$ 条边、$v$ 与 $V\setminus\{u,v\}$ 之间的 $n-2$ 条边，以及公共边 $uv$，共计 $2n-3$ 条边。于是
 \[
   \Prob(A_u\cap A_v) = q^{2n-3} = \frac{1}{q}\,q^{2(n-1)} > \Prob(A_u)\Prob(A_v),
 \]
@@ -25,7 +25,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch4-2}]
-每个 $4$-元顶点子集形成 $K_4$ 需全部 $\binom{4}{2}=6$ 条边同时存在（概率 $p^6$），故 $\mu := \E[X_{K_4}] = \binom{n}{4}p^6 \sim \frac{n^4 p^6}{24}$。
+每个 $4$-元顶点子集形成 $K_4$ 需全部 $\binom{4}{2}=6$ 条边同时存在（概率 $p^6$），故 $\mu \coloneqq \E[X_{K_4}] = \binom{n}{4}p^6 \sim \frac{n^4 p^6}{24}$。
 \begin{enumerate}
   \item \textbf{下侧（$p = o(n^{-2/3})$）}：此时 $n^4 p^6 = (n^{2/3}p)^6 \to 0$，由一阶矩方法（命题~\ref{prop:ch4-moments}(1)）得 $\Prob(X_{K_4}\ge 1)\le\mu\to 0$。
   \item \textbf{上侧（$n^{-2/3} = o(p)$）}：此时 $\mu\to\infty$。两个互异的 $4$-元子集 $S_1,S_2$ 对应的 $K_4$ 事件不独立，当且仅当 $|S_1\cap S_2|\in\{2,3\}$（共享 $0$ 或 $1$ 个顶点时不共享任何边，相互独立）：
@@ -75,7 +75,7 @@
 \]
 由此立得 $R(k,k) > n - \binom{n}{k} 2^{1-\binom{k}{2}}$。
 
-为优化 $n$，令 $f(n) := n - \frac{n^k}{k!} 2^{1-\binom{k}{2}}$ 并对连续变量 $n$ 求导置零：
+为优化 $n$，令 $f(n) \coloneqq n - \frac{n^k}{k!} 2^{1-\binom{k}{2}}$ 并对连续变量 $n$ 求导置零：
 \[
   f'(n) = 1 - \frac{n^{k-1}}{(k-1)!} 2^{1-\binom{k}{2}} = 0
   \implies n^* = \Bigl((k-1)!\,2^{\binom{k}{2}-1}\Bigr)^{1/(k-1)}.
@@ -86,19 +86,19 @@
   \qquad
   R(k,k) \ge \bigl(1 - o(1)\bigr)\frac{k}{e}\,2^{k/2}.
 \]
-对照定理~\ref{thm:ch4-ramsey-lower} 的一阶矩渐近下界 $\frac{k}{e\sqrt{2}}2^{k/2}$，删除法恰好将渐近常系数严格提升了 $\sqrt{2}$ 倍！
+对照定理~\ref{thm:ch4-ramsey-lower} 的一阶矩渐近下界 $\frac{k}{e\sqrt{2}}2^{k/2}$，删除法将渐近常系数提升了 $\sqrt{2}$ 倍。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch4-5}]
 为每个顶点 $v\in V(G)$ 独立均匀随机地从其列表 $C(v)$ 中选取一个颜色 $X_v\in C(v)$（每个颜色被选中概率为 $1/L$）。对每条边 $e=uv\in E(G)$ 及任意共享颜色 $c\in C(u)\cap C(v)$，定义坏事件
 \[
-  A_{e,c} := \{X_u = c \text{ 且 } X_v = c\}.
+  A_{e,c} \coloneqq \{X_u = c \text{ 且 } X_v = c\}.
 \]
 显然若所有坏事件 $A_{e,c}$ 均不发生，则所得随机着色为合法列表着色。
 
 计算单事件概率与依赖度：
 \begin{enumerate}
-  \item 由 $X_u, X_v$ 独立，$\Prob(A_{e,c}) = \frac{1}{L^2} =: p$。
+  \item 由 $X_u, X_v$ 独立，$\Prob(A_{e,c}) = \frac{1}{L^2} \eqqcolon p$。
   \item 事件 $A_{e,c}$ 仅依赖随机变量 $\{X_u, X_v\}$，故它与所有不含端点 $u$ 或 $v$ 的事件 $A_{e',c'}$ 相互独立。统计与 $A_{e,c}$ 共享端点 $u$（或 $v$）的坏事件个数：先固定颜色 $c'\in C(u)$（共 $L$ 种选择）；按题设，颜色 $c'$ 至多出现在 $u$ 的 $D$ 个邻点列表中，故涉及 $u$ 且颜色为 $c'$ 的边至多 $D$ 条，合计涉及 $u$ 的坏事件至多 $L D$ 个（含 $A_{e,c}$ 自身）。对称地，涉及 $v$ 的坏事件亦至多 $L D$ 个。扣除自身后，依赖图最大度满足
   \[
     d \le 2LD - 1 \implies d + 1 \le 2LD.
@@ -205,5 +205,5 @@ n=2^10: E[X2] = 0.003314
 n=2^12: E[X2] = 0.001006
 n=2^14: E[X2] = 0.000295
 \end{verbatim}
-临界窗实测连通率在 $n=400$ 上便已紧贴 Gumbel 极限曲线 $e^{-e^{-c}}$（从 $c=-1$ 的 $6.8\%$ 跃升至 $c=2$ 的 $88.0\%$）；同时两顶点孤立分量的精确期望随 $n$ 每增至 $4$ 倍近似缩减为 $1/3.4$（印证 $\frac{\ln n}{2n}$ 衰减律），为引理~\ref{lem:ch4-mid-comp} 提供了直观的定量佐证。
+临界窗实测连通率在 $n=400$ 上便已紧贴 Gumbel 极限曲线 $e^{-e^{-c}}$（从 $c=-1$ 的 $6.8\%$ 上升至 $c=2$ 的 $88.0\%$）；同时两顶点孤立分量的精确期望随 $n$ 每增至 $4$ 倍近似缩减为 $1/3.4$（印证 $\frac{\ln n}{2n}$ 衰减律），为引理~\ref{lem:ch4-mid-comp} 提供了直观的定量佐证。
 \end{solution}

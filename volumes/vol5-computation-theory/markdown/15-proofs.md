@@ -1,10 +1,10 @@
 # 第 15 章 随机复杂度、交互证明与 PCP 定理
 
 > [!TIP] 从掷币算法到交互盘问与局部可检验证明
-> 经典证明是静态且确定性的：验证者逐行核查整篇证明，拒绝任何失误。一旦向计算与证明引入**随机性**与**交互性**，整个复杂度版图发生三次剧烈重构：
+> 经典证明是静态且确定性的：验证者逐行核查整篇证明，拒绝任何失误。一旦向计算与证明引入**随机性**与**交互性**，复杂度理论的格局随之在三个方向上发生重要拓展：
 >
 > 1. **随机计算与去随机化**：允许算法掷硬币并容忍有界错误，催生了 $\mathsf{BPP},\mathsf{RP},\mathsf{ZPP},\mathsf{RL}$。借助独立重复或扩图随机游走，错误率可被指数压低；反过来，Adleman、Sipser–G\'acs–Lautemann 与 Nisan–Wigderson 证明了随机性并不像直觉那样凌驾于非一致性电路、多项式层级或计算困难性之上。
-> 2. **交互式证明与代数压缩**：若允许验证者向计算无界的证明者提出随机挑战，验证者无需遍历指数空间即可核查全局断言。核心引擎是有限域上的**和校验（Sum-Check）协议**；辅以线性化降次算子抑制次数爆炸，Shamir 定理证明了交互证明类 $\mathsf{IP}$ 恰好等于整个多项式空间类 $\mathsf{PSPACE}$。
+> 2. **交互式证明与代数压缩**：若允许验证者向计算无界的证明者提出随机挑战，验证者无需遍历指数空间即可核查全局断言。核心工具是有限域上的**和校验（Sum-Check）协议**；辅以线性化降次算子控制多项式次数增长，Shamir 定理证明了交互证明类 $\mathsf{IP}$ 恰好等于整个多项式空间类 $\mathsf{PSPACE}$。
 > 3. **局部抽查与不可近似性**：PCP 定理将交互式盘问固化回静态证明——只需对数个随机比特并抽读证明中常数个比特，便可对所有 $\mathsf{NP}$ 命题实现常数可靠性间隙。借助长码与布尔 Fourier 分析，Hå{}stad 的 3-比特线性测试将这一视角推至极限，证明对 $\mathsf{Max\text{-}3SAT}$ 实现优于 $7/8+\varepsilon$ 的近似已是 $\mathsf{NP}$-困难。
 
 ## 15.1 $\mathsf{BPP},\mathsf{RP},\mathsf{ZPP},\mathsf{RL}$、误差放大与去随机化
@@ -15,7 +15,7 @@
 > 设 $M(x,r)$ 为最坏情形多项式时间确定性图灵机，对长 $n=|x|$ 的输入使用 $m=p(n)$ 个均匀独立随机比特 $r\in\{0,1\}^m$：
 >
 > 1. **双侧有界误差 $\mathsf{BPP}$**：$L\in\mathsf{BPP}$ 当且仅当对一切 $x$，若 $x\in L$ 则 $\mathbb{P}_r[M(x,r)=1]\ge \tfrac23$，若 $x\notin L$ 则 $\mathbb{P}_r[M(x,r)=1]\le \tfrac13$。
-> 2. **单侧误差 $\mathsf{RP}$ 与 $\mathsf{coRP}$**：$L\in\mathsf{RP}$ 当且仅当 $x\in L\Rightarrow \mathbb{P}_r[M(x,r)=1]\ge \tfrac12$ 且 $x\notin L\Rightarrow \mathbb{P}_r[M(x,r)=1]=0$；定义 $\mathsf{coRP}:=\{L : \overline{L}\in\mathsf{RP}\}$。
+> 2. **单侧误差 $\mathsf{RP}$ 与 $\mathsf{coRP}$**：$L\in\mathsf{RP}$ 当且仅当 $x\in L\Rightarrow \mathbb{P}_r[M(x,r)=1]\ge \tfrac12$ 且 $x\notin L\Rightarrow \mathbb{P}_r[M(x,r)=1]=0$；定义 $\mathsf{coRP}\coloneqq\{L : \overline{L}\in\mathsf{RP}\}$。
 > 3. **零误差期望多项式时间 $\mathsf{ZPP}$**：$L\in\mathsf{ZPP}$ 当且仅当存在输出值在 $\{0,1,\bot\}$ 中的多项式时间机器，永不输出错误答案且输出 $\bot$ 的概率至多 $\tfrac12$（等价于 $\mathsf{ZPP}=\mathsf{RP}\cap\mathsf{coRP}$）。
 > 4. **随机对数空间 $\mathsf{RL}$**：工作带限长 $O(\log n)$、运行时间 $\operatorname{poly}(n)$ 且随机带*单向只读一次*的 $\mathsf{RP}$ 型机器所判定的语言类（显然 $\mathsf{L}\subseteq\mathsf{RL}\subseteq\mathsf{NL}$）。
 
@@ -27,10 +27,10 @@
 > 1. **独立多数决**：独立运行 $M$ 共 $k$ 次（消耗 $kr$ 个随机比特）并输出多数结果，则误判概率不超过 $e^{-2k\delta^2}$（当 $\delta=\tfrac16$ 时至多 $e^{-k/18}$）。
 > 2. **扩图随机游走省币放大**：取顶点集 $\{0,1\}^r$ 上可显式构造的常数度 $d$-正则谱扩图 $G$（归一化第二特征值 $\lambda<1$，见第 6 章）。均匀选起点 $v_1\in\{0,1\}^r$ 后在 $G$ 上走 $k-1$ 步随机游走得 $v_1,\dots,v_k$，对 $M(x,v_1),\dots,M(x,v_k)$ 取多数决。若 $\lambda\le \tfrac16$，则总消耗仅 $r+(k-1)\log_2 d = r+O(k)$ 个随机比特，而误判率仍指数衰减为 $2^{-\Omega(k)}$。
 
-**证明.** （1）令示性随机变量 $X_i\in\{0,1\}$ 表示第 $i$ 次独立运行是否答错，则 $\mathbb{E}[X_i]\le \tfrac12-\delta$。多数决出错蕴含 $\frac1k\sum_{i=1}^k X_i \ge \tfrac12 \ge \mathbb{E}[\bar{X}]+\delta$。由卷六·第 15 章的 Hoeffding 界（另见卷二·第 20 章鞅差版）直接得 $\mathbb{P}[\bar{X}-\mathbb{E}[\bar{X}]\ge \delta]\le e^{-2k\delta^2}$；取 $\delta=\tfrac16$ 即得 $e^{-k/18}$。
-（2）记坏顶点集 $B\subseteq\{0,1\}^r$，令 $\mu:=|B|/2^r$（可先以常数次独立重复压小 $\mu$），设 $P_B$ 为落在 $B$ 上的坐标正交投影。由第 6 章，扩图归一化转移矩阵分解为 $\widehat{A}=\mathbf{1}\mathbf{1}^\top/2^r+E$（$\|E\|_2\le\lambda$），得 $\|P_B\widehat{A}P_B\|_2\le \mu+\lambda$，且由 $\|P_B(\mathbf{1}\mathbf{1}^\top/2^r)\|_2=\sqrt{\mu}$ 得 $\|P_B\widehat{A}\|_2\le \sqrt{\mu}+\lambda$。对给定子集 $S\subseteq[k]$（$|S|\ge k/2$），令 $M_t=P_B$（$t\in S$）或 $I$（$t\notin S$），从均匀分布 $u=2^{-r}\mathbf{1}$ 出发在 $S$ 各步皆命中 $B$ 的概率为 $\mathbf{1}^\top M_k\widehat{A}\cdots\widehat{A}M_1 u$，由 $\|\widehat{A}\|_2=1$、$\|P_B u\|_2=\sqrt{\mu}\cdot 2^{-r/2}$ 与 Cauchy–Schwarz 递推即得上界 $(\sqrt{\mu}+\lambda)^{|S|}$；对全部 $\le 2^k$ 个子集 $S$ 求和，即得当 $\mu$ 与 $\lambda$ 足够小时误判率呈 $2^{-\Omega(k)}$ 衰减，且总随机比特仅从 $kr$ 降为 $r+O(k)$。 $\blacksquare$
+**证明.** (1) 令示性随机变量 $X_i\in\{0,1\}$ 表示第 $i$ 次独立运行是否答错，则 $\mathbb{E}[X_i]\le \tfrac12-\delta$。多数决出错蕴含 $\frac1k\sum_{i=1}^k X_i \ge \tfrac12 \ge \mathbb{E}[\bar{X}]+\delta$。由卷六·第 15 章的 Hoeffding 界（另见卷二·第 20 章鞅差版）直接得 $\mathbb{P}[\bar{X}-\mathbb{E}[\bar{X}]\ge \delta]\le e^{-2k\delta^2}$；取 $\delta=\tfrac16$ 即得 $e^{-k/18}$。
+(2) 记坏顶点集 $B\subseteq\{0,1\}^r$，令 $\mu\coloneqq|B|/2^r$（可先以常数次独立重复压小 $\mu$），设 $P_B$ 为落在 $B$ 上的坐标正交投影。由第 6 章，扩图归一化转移矩阵分解为 $\widehat{A}=\mathbf{1}\mathbf{1}^\top/2^r+E$（$\|E\|_2\le\lambda$），得 $\|P_B\widehat{A}P_B\|_2\le \mu+\lambda$，且由 $\|P_B(\mathbf{1}\mathbf{1}^\top/2^r)\|_2=\sqrt{\mu}$ 得 $\|P_B\widehat{A}\|_2\le \sqrt{\mu}+\lambda$。对给定子集 $S\subseteq[k]$（$|S|\ge k/2$），令 $M_t=P_B$（$t\in S$）或 $I$（$t\notin S$），从均匀分布 $u=2^{-r}\mathbf{1}$ 出发在 $S$ 各步皆命中 $B$ 的概率为 $\mathbf{1}^\top M_k\widehat{A}\cdots\widehat{A}M_1 u$，由 $\|\widehat{A}\|_2=1$、$\|P_B u\|_2=\sqrt{\mu}\cdot 2^{-r/2}$ 与 Cauchy–Schwarz 递推即得上界 $(\sqrt{\mu}+\lambda)^{|S|}$；对全部 $\le 2^k$ 个子集 $S$ 求和，即得当 $\mu$ 与 $\lambda$ 足够小时误判率呈 $2^{-\Omega(k)}$ 衰减，且总随机比特仅从 $kr$ 降为 $r+O(k)$。 $\blacksquare$
 
-利用误差放大将误判率压至输入总数 $2^n$ 的倒数以下，只需概率法的一次并集界便可彻底消除随机性，代价是退化为非一致多项式规模电路。
+利用误差放大将误判率压至输入总数 $2^n$ 的倒数以下，只需概率法的一次并集界便可消除随机性，代价是退化为非一致多项式规模电路。
 
 > [!IMPORTANT] 定理 15.3（Adleman 定理）
 > 任何双侧有界误差随机多项式时间语言皆拥有多项式规模非一致布尔电路：
@@ -54,7 +54,7 @@ $$
 
 因此必然存在至少一个通用好随机串 $r_0\in\{0,1\}^m$，使得对*所有* $x\in\{0,1\}^n$ 均成立 $M'(x,r_0)=L(x)$。将 $r_0$ 作为长 $\operatorname{poly}(n)$ 的非一致建议串硬编码进模拟 $M'$ 的多项式规模布尔电路 $C_n$，即得 $C_n(x)=L(x)$ 对一切 $x\in\{0,1\}^n$ 成立。 $\blacksquare$
 
-更进一步，无需非一致建议串，仅借助多项式层级的两层交替量词即可确定性捕获 $\mathsf{BPP}$。其几何直觉极为优美：接受随机串集合在是例时几乎填满超立方体 $\{0,1\}^m$（只需少量平移即可彻底覆盖全空间），而在否例时极其稀疏（任何少量平移的并都不可能填满全空间）。
+更进一步，无需非一致建议串，仅借助多项式层级的两层交替量词即可确定性捕获 $\mathsf{BPP}$。其几何直觉直观清晰：接受随机串集合在是例时几乎填满超立方体 $\{0,1\}^m$（只需少量平移即可完全覆盖全空间），而在否例时极其稀疏（任何少量平移的并都不可能填满全空间）。
 
 > [!IMPORTANT] 定理 15.4（Sipser–G\'acs–Lautemann 定理）
 > 双侧有界误差类完全落入多项式层级第二层：
@@ -71,7 +71,7 @@ x\in L \implies |S_x| \ge (1 - 2^{-n})2^m,
   x\notin L \implies |S_x| \le 2^{-n} 2^m,
 $$
 
-其中 $S_x:=\{r\in\{0,1\}^m : M(x,r)=1\}$（不失一般性设 $n$ 充分大，使 $k:=\lfloor m/n\rfloor + 1$ 满足 $k < 2^n$，因 $m=\operatorname{poly}(n)$ 必对一切大 $n$ 成立，有限个小输入可查表处理）。
+其中 $S_x\coloneqq\{r\in\{0,1\}^m : M(x,r)=1\}$（不失一般性设 $n$ 充分大，使 $k\coloneqq\lfloor m/n\rfloor + 1$ 满足 $k < 2^n$，因 $m=\operatorname{poly}(n)$ 必对一切大 $n$ 成立，有限个小输入可查表处理）。
 
 下面断言，对所有此类输入 $x\in\{0,1\}^n$，均成立如下 $\Sigma_2^p$ 等价刻画（$\oplus$ 为按位异或）：
 
@@ -110,7 +110,7 @@ $$
 
 由于 $k=\operatorname{poly}(n)$ 且 $M$ 运行多项式时间，(15.1) 直接给出 $L\in\Sigma_2^p$。 $\blacksquare$
 
-若希望彻底实现*确定性*去随机化（即证明 $\mathsf{BPP}=\mathsf{P}$），核心工具是把确定性计算中的**电路下界**转化为**伪随机生成器（PRG）**。
+若希望实现*确定性*去随机化（即证明 $\mathsf{BPP}=\mathsf{P}$），核心工具是把确定性计算中的**电路下界**转化为**伪随机生成器**（PRG）。
 
 > [!NOTE] 定义 15.5（伪随机生成器与 Nisan–Wigderson 构造）
 > 1. 称函数 $G:\{0,1\}^\ell\to\{0,1\}^m$（$\ell<m$）为对规模 $S$ 电路的**$\varepsilon$-伪随机生成器**，若对任意规模 $\le S$ 的布尔电路 $D:\{0,1\}^m\to\{0,1\}$ 均有
@@ -122,7 +122,7 @@ $$
 >
 > $$
 > \mathrm{NW}^f_{\mathcal{I}}(z)
->     := \bigl(f(z|_{I_1}),\, f(z|_{I_2}),\, \dots,\, f(z|_{I_m})\bigr)\in\{0,1\}^m,
+>     \coloneqq \bigl(f(z|_{I_1}),\, f(z|_{I_2}),\, \dots,\, f(z|_{I_m})\bigr)\in\{0,1\}^m,
 > $$
 >
 >   其中 $z|_{I_j}\in\{0,1\}^n$ 表示将种子 $z\in\{0,1\}^\ell$ 限制在坐标子集 $I_j$ 上。
@@ -132,7 +132,7 @@ $$
 > [!IMPORTANT] 定理 15.6（Nisan–Wigderson 困难性到随机性定理）
 > 设 $\mathcal{I}=\{I_1,\dots,I_m\}$ 为 $(\ell,n,d)$-组合设计，布尔函数 $f:\{0,1\}^n\to\{0,1\}$ 满足：对任何规模不超过 $S + m\cdot (d+1)2^d$ 的电路 $B$，均有 $\mathbb{P}_{u\sim U_n}[B(u)=f(u)] < \tfrac12 + \frac{\varepsilon}{m}$。则 $\mathrm{NW}^f_{\mathcal{I}}$ 是对规模 $S$ 电路的 $\varepsilon$-伪随机生成器。
 >
-> 特别地，若存在函数族 $f\in\mathsf{E}:=\mathsf{DTIME}(2^{O(n)})$ 具有指数平均电路下界 $2^{\Omega(n)}$（结合 Impagliazzo–Wigderson 最坏到平均情形放大，仅需最坏电路下界 $2^{\Omega(n)}$），取 $n=\Theta(\log m)$、$d=\Theta(\log m)$、$\ell=O(n^2/d)=O(\log m)$，便得 $\mathsf{BPP}=\mathsf{P}$。
+> 特别地，若存在函数族 $f\in\mathsf{E}\coloneqq\mathsf{DTIME}(2^{O(n)})$ 具有指数平均电路下界 $2^{\Omega(n)}$（结合 Impagliazzo–Wigderson 最坏到平均情形放大，仅需最坏电路下界 $2^{\Omega(n)}$），取 $n=\Theta(\log m)$、$d=\Theta(\log m)$、$\ell=O(n^2/d)=O(\log m)$，便得 $\mathsf{BPP}=\mathsf{P}$。
 
 **证明.** 用反证法与**混合论证**（hybrid argument）。假设存在规模 $\le S$ 的判别电路 $D$ 使
 
@@ -141,28 +141,28 @@ $$
   - \mathbb{P}_{w\sim U_m}\bigl[D(w)=1\bigr] > \varepsilon
 $$
 
-（若差为负则对 $D$ 取反）。记 $R=(R_1,\dots,R_m):=\mathrm{NW}^f_{\mathcal{I}}(Z)$（$Z\sim U_\ell$）并与独立均匀串 $W\sim U_m$ 构造 $m+1$ 个混合分布 $H_0,\dots,H_m$：
+（若差为负则对 $D$ 取反）。记 $R=(R_1,\dots,R_m)\coloneqq\mathrm{NW}^f_{\mathcal{I}}(Z)$（$Z\sim U_\ell$）并与独立均匀串 $W\sim U_m$ 构造 $m+1$ 个混合分布 $H_0,\dots,H_m$：
 
 $$
-H_i := (R_1,\dots,R_i, W_{i+1},\dots,W_m), \qquad 0\le i\le m.
+H_i \coloneqq (R_1,\dots,R_i, W_{i+1},\dots,W_m), \qquad 0\le i\le m.
 $$
 
 由于 $H_0=W$ 且 $H_m=R$，伸缩求和给出 $\sum_{i=1}^m\bigl(\mathbb{P}[D(H_i)=1]-\mathbb{P}[D(H_{i-1})=1]\bigr) > \varepsilon$，故必存在某个下标 $i\in[m]$ 使 $\mathbb{P}[D(H_i)=1]-\mathbb{P}[D(H_{i-1})=1] > \varepsilon/m$。
 
-按 Yao 预测引理构造预测器：给定前缀 $(R_1,\dots,R_{i-1})$，随机抽取后缀 $(W_i,\dots,W_m)$，若 $D(R_1,\dots,R_{i-1},W_i,\dots,W_m)=1$ 则输出 $W_i$，否则输出 $1\oplus W_i$。直接条件计算可知该预测器命中 $R_i$ 的概率恰好等于 $\tfrac12 + \bigl(\mathbb{P}[D(H_i)=1]-\mathbb{P}[D(H_{i-1})=1]\bigr) > \tfrac12 + \frac{\varepsilon}{m}$。由平均论证，可固定后缀比特 $w_i,\dots,w_m$ 以及种子在 $I_i$ 之外的全部坐标 $z_2 := z|_{[\ell]\setminus I_i}$，得到仅以 $z_1:=z|_{I_i}\sim U_n$ 为输入的规模 $\le S$ 预测电路 $C$，满足
+按 Yao 预测引理构造预测器：给定前缀 $(R_1,\dots,R_{i-1})$，随机抽取后缀 $(W_i,\dots,W_m)$，若 $D(R_1,\dots,R_{i-1},W_i,\dots,W_m)=1$ 则输出 $W_i$，否则输出 $1\oplus W_i$。直接条件计算可知该预测器命中 $R_i$ 的概率恰好等于 $\tfrac12 + \bigl(\mathbb{P}[D(H_i)=1]-\mathbb{P}[D(H_{i-1})=1]\bigr) > \tfrac12 + \frac{\varepsilon}{m}$。由平均论证，可固定后缀比特 $w_i,\dots,w_m$ 以及种子在 $I_i$ 之外的全部坐标 $z_2 \coloneqq z|_{[\ell]\setminus I_i}$，得到仅以 $z_1\coloneqq z|_{I_i}\sim U_n$ 为输入的规模 $\le S$ 预测电路 $C$，满足
 
 $$
 \mathbb{P}_{z_1\sim U_n}\Bigl[C\bigl(f_1(z_1),\dots,f_{i-1}(z_1)\bigr) = f(z_1)\Bigr]
   > \frac{1}{2} + \frac{\varepsilon}{m},
 $$
 
-其中 $f_j(z_1) := f(z_1|_{I_j\cap I_i}, z_2|_{I_j\setminus I_i})$。关键之处在于组合设计的低重叠性：对每个 $j < i$，由于 $|I_j\cap I_i|\le d$，函数 $f_j(z_1)$ 实际上至多依赖 $z_1$ 的 $d$ 个坐标，因而可用真值表直接编码为规模不超过 $(d+1)2^d$ 的小型布尔电路！将这 $i-1 < m$ 个小电路接入 $C$ 的输入端，便合成出总规模至多 $S + m(d+1)2^d$ 的电路 $B(z_1)$ 以超过 $\tfrac12+\frac{\varepsilon}{m}$ 的概率计算 $f(z_1)$，与假设矛盾。 $\blacksquare$
+其中 $f_j(z_1) \coloneqq f(z_1|_{I_j\cap I_i}, z_2|_{I_j\setminus I_i})$。关键之处在于组合设计的低重叠性：对每个 $j < i$，由于 $|I_j\cap I_i|\le d$，函数 $f_j(z_1)$ 实际上至多依赖 $z_1$ 的 $d$ 个坐标，因而可用真值表直接编码为规模不超过 $(d+1)2^d$ 的小型布尔电路。将这 $i-1 < m$ 个小电路接入 $C$ 的输入端，便合成出总规模至多 $S + m(d+1)2^d$ 的电路 $B(z_1)$ 以超过 $\tfrac12+\frac{\varepsilon}{m}$ 的概率计算 $f(z_1)$，与假设矛盾。 $\blacksquare$
 
 类似思想也可推广至对数空间类 $\mathsf{RL}$：由于 $\mathsf{RL}$ 的随机带单向只读一次，Nisan 伪随机生成器利用两两独立哈希递归构造出种子长度 $O(\log^2 n)$ 的对数空间 PRG，无条件推出 $\mathsf{RL}\subseteq\mathsf{DSPACE}(\log^2 n)$。
 
 #### 例 15.7（多项式求值构造 $(\ell,n,d)$-组合设计）
 
-如何显式构造定理 15.6 所需的低重叠设计？取素数 $q\ge n$，令全集为二维格点 $[\ell]\cong \mathbb{F}_q\times\mathbb{F}_q$（即 $\ell=q^2$）。对每个次数不超过 $d$ 的一元多项式 $p\in\mathbb{F}_q[t]$（共有 $q^{d+1}$ 个），定义其图像子集 $I_p := \{(a, p(a)) : a\in\mathbb{F}_q\}$（截取前 $n$ 列即得大小 $n$ 的子集）。因为任意两个不同次数 $\le d$ 的多项式至多在 $d$ 个点处相交，必有 $|I_p\cap I_{p'}|\le d$！例如取 $q=7, n=7, d=2$，仅用 $\ell=49$ 位种子便可生出 $m=7^3=343$ 个两两重叠至多 $2$ 位的子集，将种子长度从 $343$ 压缩至 $49$，直观体现了有限域代数如何驱动组合设计与去随机化。
+如何显式构造定理 15.6 所需的低重叠设计？取素数 $q\ge n$，令全集为二维格点 $[\ell]\cong \mathbb{F}_q\times\mathbb{F}_q$（即 $\ell=q^2$）。对每个次数不超过 $d$ 的一元多项式 $p\in\mathbb{F}_q[t]$（共有 $q^{d+1}$ 个），定义其图像子集 $I_p \coloneqq \{(a, p(a)) : a\in\mathbb{F}_q\}$（截取前 $n$ 列即得大小 $n$ 的子集）。因为任意两个不同次数 $\le d$ 的多项式至多在 $d$ 个点处相交，必有 $|I_p\cap I_{p'}|\le d$。例如取 $q=7, n=7, d=2$，仅用 $\ell=49$ 位种子便可生出 $m=7^3=343$ 个两两重叠至多 $2$ 位的子集，将种子长度从 $343$ 压缩至 $49$，直观体现了有限域代数如何驱动组合设计与去随机化。
 
 ## 15.2 交互证明、和校验协议与 Shamir 定理 $\mathsf{IP}=\mathsf{PSPACE}$
 
@@ -176,24 +176,24 @@ $$
 >
 > 若验证者每轮发送的消息均是其刚掷出的公开随机串（无隐藏私钥），相应类记作**公共硬币协议类 $\mathsf{AM}$**（恒定轮次时特指 $\mathsf{AM}[2]$）。
 
-在揭晓 $\mathsf{IP}$ 的惊人表达力之前，先看一个尚不知是否属于 $\mathsf{NP}$ 却拥有极简两轮交互证明的经典例子。
+在证明 $\mathsf{IP}$ 的表达能力之前，先看一个尚不知是否属于 $\mathsf{NP}$、但具有简洁两轮交互证明的经典例子。
 
 #### 例 15.9（图非同构（$\mathsf{GNI}$）的交互证明）
 
 给定两张 $n$ 顶点图 $G_0, G_1$，证明者欲向验证者证明 $G_0\not\cong G_1$：
 
-1. $V$ 秘密均匀抽取 $b\in\{0,1\}$ 与随机置换 $\pi\in S_n$，构造同构副本 $H:=\pi(G_b)$ 发送给 $P$；
+1. $V$ 秘密均匀抽取 $b\in\{0,1\}$ 与随机置换 $\pi\in S_n$，构造同构副本 $H\coloneqq\pi(G_b)$ 发送给 $P$；
 2. $P$ 向 $V$ 回复猜测 $b'\in\{0,1\}$，$V$ 当且仅当 $b'=b$ 时接受。
 
-若 $G_0\not\cong G_1$，无界证明者 $P$ 唯一识别 $H$ 究竟与 $G_0$ 还是 $G_1$ 同构，恒返 $b'=b$（完备性 $1$）。若 $G_0\cong G_1$，则对任意固定 $H$，其在 $b=0$ 与 $b=1$ 下生成的条件分布完全相同，无论 $P^*$ 算力多强都无法从 $H$ 中读出任何关于 $b$ 的信息，猜中概率恰为 $\tfrac12$！独立重复 $2$ 次即可将可靠性误差降至 $\tfrac14<\tfrac13$。注意该协议看似依赖 $V$ 隐藏私有硬币 $b$，但 Goldwasser–Sipser 协议变换定理表明任何私有硬币 $k$-轮交互证明均可借助两两独立哈希的下界协议改写为 $k+2$ 轮公共硬币协议。
+若 $G_0\not\cong G_1$，无界证明者 $P$ 唯一识别 $H$ 究竟与 $G_0$ 还是 $G_1$ 同构，恒返 $b'=b$（完备性 $1$）。若 $G_0\cong G_1$，则对任意固定 $H$，其在 $b=0$ 与 $b=1$ 下生成的条件分布完全相同，无论 $P^*$ 算力多强都无法从 $H$ 中读出任何关于 $b$ 的信息，猜中概率恰为 $\tfrac12$。独立重复 $2$ 次即可将可靠性误差降至 $\tfrac14<\tfrac13$。注意该协议看似依赖 $V$ 隐藏私有硬币 $b$，但 Goldwasser–Sipser 协议变换定理表明任何私有硬币 $k$-轮交互证明均可借助两两独立哈希的下界协议改写为 $k+2$ 轮公共硬币协议。
 
-将布尔问题代数化并借助有限域多项式进行多轮降维核查，是 $\mathsf{IP}$ 超越 $\mathsf{NP}$ 乃至 $\mathsf{PH}$ 的总钥匙。首先建立布尔函数到有限域多项式的典范桥梁。
+将布尔问题代数化并借助有限域多项式进行多轮降维核查，是刻画 $\mathsf{IP}$ 能力的核心方法。首先建立布尔函数到有限域多项式的典范桥梁。
 
 > [!NOTE] 定义 15.10（多线性扩张（MLE））
 > 设 $\mathbb{F}$ 为域，$f:\{0,1\}^m\to\mathbb{F}$ 为任意函数。称每个变元单独次数皆至多为 $1$ 的多元多项式 $\widetilde{f}\in\mathbb{F}[x_1,\dots,x_m]$ 为 $f$ 的**多线性扩张**（multilinear extension），若对一切 $b\in\{0,1\}^m$ 均有 $\widetilde{f}(b)=f(b)$。对每个 $w\in\{0,1\}^m$，定义**多线性 Lagrange 基多项式**
 >
 > $$
-> \chi_w(x_1,\dots,x_m) := \prod_{i=1}^{m}\bigl(x_i w_i + (1-x_i)(1-w_i)\bigr),
+> \chi_w(x_1,\dots,x_m) \coloneqq \prod_{i=1}^{m}\bigl(x_i w_i + (1-x_i)(1-w_i)\bigr),
 > $$
 >
 > 则 $\widetilde{f}$ 存在且唯一，显式表为
@@ -213,24 +213,24 @@ $$
 >
 > 存在 $m$ 轮公共硬币交互协议：总通信量为 $m(d+1)$ 个域元素，验证者仅调用一次 $g(r_1,\dots,r_m)$ 求值，具有完备性 $1$ 与至多 $md/|\mathbb{F}|$ 的可靠性误差。
 
-**证明.** 记 $c_0:=H$。对轮次 $j=1,2,\dots,m$ 依次执行：
+**证明.** 记 $c_0\coloneqq H$。对轮次 $j=1,2,\dots,m$ 依次执行：
 
 1. 诚实证明者计算一元多项式
 
 $$
-g_j(X_j) := \sum_{b_{j+1},\dots,b_m\in\{0,1\}} g(r_1,\dots,r_{j-1}, X_j, b_{j+1},\dots,b_m),
+g_j(X_j) \coloneqq \sum_{b_{j+1},\dots,b_m\in\{0,1\}} g(r_1,\dots,r_{j-1}, X_j, b_{j+1},\dots,b_m),
 $$
 
   向验证者发送一个声称等于 $g_j$ 的一元多项式 $s_j(X_j)$（给出其 $d+1$ 个系数）。
-2. 验证者核查 $\deg(s_j)\le d$ 以及 $s_j(0)+s_j(1)=c_{j-1}$；若不通过则立即拒绝。否则独立均匀抽取挑战点 $r_j\in\mathbb{F}$ 发给证明者，并更新当前声明为 $c_j := s_j(r_j)$。
+2. 验证者核查 $\deg(s_j)\le d$ 以及 $s_j(0)+s_j(1)=c_{j-1}$；若不通过则立即拒绝。否则独立均匀抽取挑战点 $r_j\in\mathbb{F}$ 发给证明者，并更新当前声明为 $c_j \coloneqq s_j(r_j)$。
 
 全部 $m$ 轮结束后，验证者在单点 $(r_1,\dots,r_m)$ 独立求值 $g(r_1,\dots,r_m)$，当且仅当 $c_m = g(r_1,\dots,r_m)$ 时接受。
 
 *完备性*：若 (15.3) 成立且证明者诚实发送 $s_j=g_j$，显然每轮 $\deg(g_j)\le d$、$g_1(0)+g_1(1)=H=c_0$、$g_j(0)+g_j(1)=g_{j-1}(r_{j-1})=c_{j-1}$，且末轮 $c_m=g_m(r_m)=g(r_1,\dots,r_m)$，故验证者以概率 $1$ 接受。
 
-*可靠性*：设 $c_0 = H \neq \sum_{b\in\{0,1\}^m} g(b)$，任取作弊证明者 $P^*$。约定 $g_0:= \sum_b g(b)$，记事件 $F_j := \{c_j \neq g_j(r_j)\}$（即第 $j$ 轮结束后声明仍为假；特别地 $F_0$ 恒发生，而 $F_m$ 不发生等价于通过终轮核查）。若 $V$ 最终接受，则从 $F_0$ 为真变到 $F_m$ 为假，必存在首次“由假转真”的轮次 $j\in\{1,\dots,m\}$，即事件 $E_j := F_{j-1}\land\neg F_j$（且 $V$ 在第 $j$ 轮未拒绝）发生。
+*可靠性*：设 $c_0 = H \neq \sum_{b\in\{0,1\}^m} g(b)$，任取作弊证明者 $P^*$。约定 $g_0\coloneqq \sum_b g(b)$，记事件 $F_j \coloneqq \{c_j \neq g_j(r_j)\}$（即第 $j$ 轮结束后声明仍为假；特别地 $F_0$ 恒发生，而 $F_m$ 不发生等价于通过终轮核查）。若 $V$ 最终接受，则从 $F_0$ 为真变到 $F_m$ 为假，必存在首次“由假转真”的轮次 $j\in\{1,\dots,m\}$，即事件 $E_j \coloneqq F_{j-1}\land\neg F_j$（且 $V$ 在第 $j$ 轮未拒绝）发生。
 
-条件于 $F_{j-1}$ 成立（$c_{j-1}\neq g_{j-1}(r_{j-1}) = g_j(0)+g_j(1)$），要通过第 $j$ 轮和核查，作弊者发送的 $s_j$ 必满足 $s_j(0)+s_j(1)=c_{j-1}\neq g_j(0)+g_j(1)$，因而 $s_j$ 与 $g_j$ 必为两个*不同*的次数 $\le d$ 一元多项式！于是差多项式 $s_j - g_j$ 非零且在 $\mathbb{F}$ 中至多有 $d$ 个根。由于 $r_j$ 是在收到 $s_j$ 之后独立均匀抽取的，有
+条件于 $F_{j-1}$ 成立（$c_{j-1}\neq g_{j-1}(r_{j-1}) = g_j(0)+g_j(1)$），要通过第 $j$ 轮和核查，作弊者发送的 $s_j$ 必满足 $s_j(0)+s_j(1)=c_{j-1}\neq g_j(0)+g_j(1)$，因而 $s_j$ 与 $g_j$ 必为两个*不同*的次数 $\le d$ 一元多项式。于是差多项式 $s_j - g_j$ 非零且在 $\mathbb{F}$ 中至多有 $d$ 个根。由于 $r_j$ 是在收到 $s_j$ 之后独立均匀抽取的，有
 
 $$
 \mathbb{P}\bigl[s_j(r_j)=g_j(r_j) \mid F_{j-1},\ \text{第 }j\text{ 轮核查通过}\bigr] \le \frac{d}{|\mathbb{F}|}.
@@ -244,7 +244,7 @@ $$
   \le \sum_{j=1}^{m} \frac{d}{|\mathbb{F}|} = \frac{md}{|\mathbb{F}|}.
 $$ $\blacksquare$
 
-由定理 15.11 立即可将 $\mathsf{\#SAT}$ 放入 $\mathsf{IP}$（算术化 3CNF 公式 $\varphi$ 为 $3m$-次多项式并在大素域 $\mathbb{F}_p$ 上跑和校验，说明 $\mathsf{P}^{\sharpP}\subseteq\mathsf{IP}$，从而由第 14 章 Toda 定理已涵盖整个 $\mathsf{PH}$）。先用一个小算例透视和校验的逐轮记账。
+由定理 15.11 立即可将 $\mathsf{\#SAT}$ 放入 $\mathsf{IP}$（算术化 3CNF 公式 $\varphi$ 为 $3m$-次多项式并在大素域 $\mathbb{F}_p$ 上跑和校验，说明 $\mathsf{P}^{\sharpP}\subseteq\mathsf{IP}$，从而由第 14 章 Toda 定理已涵盖整个 $\mathsf{PH}$）。先用一个小算例说明和校验的逐轮过程。
 
 #### 例 15.12（素域 $\mathbb{F}_{17}$ 上的两轮和校验与多线性扩张）
 
@@ -268,13 +268,13 @@ $$
   \qquad Q_i\in\{\exists,\forall\}.
 $$
 
-先将 $\varphi$ 算术化为多项式 $p_\varphi\in{\mathbb{Z}}[x_1,\dots,x_m]$：令 $\neg u\mapsto 1-u$、$u\land v\mapsto uv$、$u\lor v\mapsto 1-(1-u)(1-v)$，则在全部 $b\in\{0,1\}^m$ 上 $p_\varphi(b)=\varphi(b)\in\{0,1\}$ 且总次数至多 $D_0:=L$。接着定义三类作用在多项式上的算子：
+先将 $\varphi$ 算术化为多项式 $p_\varphi\in{\mathbb{Z}}[x_1,\dots,x_m]$：令 $\neg u\mapsto 1-u$、$u\land v\mapsto uv$、$u\lor v\mapsto 1-(1-u)(1-v)$，则在全部 $b\in\{0,1\}^m$ 上 $p_\varphi(b)=\varphi(b)\in\{0,1\}$ 且总次数至多 $D_0\coloneqq L$。接着定义三类作用在多项式上的算子：
 
 $$
 \begin{aligned}
-(\Pi_{x} f) &:= f|_{x=0}\cdot f|_{x=1} &&\text{（对应 }\forall x\text{）}, \\
-  (\amalg_{x} f) &:= 1 - (1-f|_{x=0})(1-f|_{x=1}) &&\text{（对应 }\exists x\text{）}, \\
-  (R_{z} f)(x) &:= (1-z)\,f|_{z=0} + z\,f|_{z=1} &&\text{（对变量 }z\text{ 线性化降次）}.
+(\Pi_{x} f) &\coloneqq f|_{x=0}\cdot f|_{x=1} &&\text{（对应 }\forall x\text{）}, \\
+  (\amalg_{x} f) &\coloneqq 1 - (1-f|_{x=0})(1-f|_{x=1}) &&\text{（对应 }\exists x\text{）}, \\
+  (R_{z} f)(x) &\coloneqq (1-z)\,f|_{z=0} + z\,f|_{z=1} &&\text{（对变量 }z\text{ 线性化降次）}.
 \end{aligned}
 $$
 
@@ -283,10 +283,10 @@ $$
 为防止每次 $\Pi_{x_i}$ 或 $\amalg_{x_i}$ 使其余变量次数翻倍，在每个量词算子 $O_i\in\{\Pi_{x_i},\amalg_{x_i}\}$ 的左侧（自内向外展开视角下即消除 $x_i$ 之后），对所有外层剩余变量 $x_1,\dots,x_{i-1}$ 依次施加线性化算子 $R_{x_1} R_{x_2}\cdots R_{x_{i-1}}$（并在最内层 $p_\varphi$ 之外先对全部 $m$ 个变量施以 $R_{x_1}\cdots R_{x_m}$）：
 
 $$
-\mathcal{E}(\Psi) := O_1\, R_{x_1} O_2\, R_{x_1} R_{x_2} O_3 \cdots O_m\, R_{x_1}\cdots R_{x_m}\, p_\varphi. \tag{15.4}
+\mathcal{E}(\Psi) \coloneqq O_1\, R_{x_1} O_2\, R_{x_1} R_{x_2} O_3 \cdots O_m\, R_{x_1}\cdots R_{x_m}\, p_\varphi. \tag{15.4}
 $$
 
-算子总数为 $T = m + \frac{m(m+1)}{2} = O(m^2)$。由于每次施加 $O_i$ 前，当前多项式在每个自由变元上的单独次数均已被 $R$ 压至至多 $1$，故经乘积运算 $O_i$ 后各变元次数至多变为 $2$，随后立刻再被降回 $1$！只有最内层 $p_\varphi$ 处单变元次数可能高达 $D:=\max(L,2)$。
+算子总数为 $T = m + \frac{m(m+1)}{2} = O(m^2)$。由于每次施加 $O_i$ 前，当前多项式在每个自由变元上的单独次数均已被 $R$ 压至至多 $1$，故经乘积运算 $O_i$ 后各变元次数至多变为 $2$，随后立即再被降回 $1$。只有最内层 $p_\varphi$ 处单变元次数可能高达 $D\coloneqq\max(L,2)$。
 
 选取素数 $p > 3 T D$，在有限域 $\mathbb{F}_p$ 上从左至右沿 (15.4) 逐个剥离算子，维护当前自由变量赋值 $(r_1,\dots,r_k)$ 与当前声明值 $c$（初始 $c=1$）：
 
@@ -297,13 +297,13 @@ $$
 
 与定理 15.11 完全相同，若 $\Psi$ 为真则诚实证明者以概率 $1$ 通过；若 $\Psi$ 为假（真实常数值为 $0\neq 1$），任何通过终轮核查的作弊策略必在某一步 $t\in[T]$ 首次由假声明转为真声明，而该步发出的非零差多项式次数至多 $D$，命中零点概率至多 $D/p$。由并集界，总可靠性误差至多 $TD/p < \tfrac13$。故 $\mathsf{TQBF}\in\mathsf{IP}$，从而 $\mathsf{PSPACE}\subseteq\mathsf{IP}$。 $\blacksquare$
 
-> [!WARNING] 无线性化导致的次数爆炸与抽样次序陷阱
-> 1. **省略降次算子 $R_z$ 引发指数次数爆炸**：考察带 $k$ 个全称量词的简单式子 $\forall x_k\cdots\forall x_1\, f(x_1,\dots,x_k, z)$，其中 $f$ 关于 $z$ 为一次（如 $f(x,z)=z$）。每剥离一层 $\forall x_i$（取乘积 $f|_{x_i=0}\cdot f|_{x_i=1}$），变量 $z$ 的次数便翻倍：$z\to z^2\to z^4\to\cdots\to z^{2^k}$！在无线性化算子 $R_z$ 时，证明者仅发送最后一个关于 $z$ 的一元多项式就需要 $2^k+1$ 个系数，彻底摧毁验证者的多项式时间边界。注意 $R_z(z^2)=z$ 与 $z^2$ 在 $\mathbb{F}_p\setminus\{0,1\}$ 上取值不同，故协议必须严格记录每步降次算子所在位置。
+> [!WARNING] 无线性化导致的次数指数增长与抽样次序陷阱
+> 1. **省略降次算子 $R_z$ 引发指数次数增长**：考察带 $k$ 个全称量词的简单式子 $\forall x_k\cdots\forall x_1\, f(x_1,\dots,x_k, z)$，其中 $f$ 关于 $z$ 为一次（如 $f(x,z)=z$）。每剥离一层 $\forall x_i$（取乘积 $f|_{x_i=0}\cdot f|_{x_i=1}$），变量 $z$ 的次数便翻倍：$z\to z^2\to z^4\to\cdots\to z^{2^k}$。在无线性化算子 $R_z$ 时，证明者仅发送最后一个关于 $z$ 的一元多项式就需要 $2^k+1$ 个系数，从而破坏验证者的多项式时间界限。注意 $R_z(z^2)=z$ 与 $z^2$ 在 $\mathbb{F}_p\setminus\{0,1\}$ 上取值不同，故协议必须严格记录每步降次算子所在位置。
 > 2. **随机挑战必须在收到多项式之后公布**：若验证者提前泄露本轮挑战点 $r_j$，作弊者总可构造一次多项式 $s_j(X)$ 同时满足端点和 $s_j(0)+s_j(1)=c_{j-1}$ 与单点吻合 $s_j(r_j)=g_j(r_j)$（除非 $2r_j=1$），使可靠性误差骤升至接近 $1$。多项式根数上界仅对独立于多项式系数的事后随机抽样有效。
 
 ## 15.3 PCP 定理、长码测试与不可近似性
 
-交互证明通过“主动对话”释放了随机核查的力量。令人惊叹的是，即便取消交互、退回静态书面证明，只要允许验证者将证明写为带冗余纠错的特殊格式并随机抽查常数个比特，依然足以刻画整个 $\mathsf{NP}$——而且这种刻画直接锁死了诸多经典组合优化问题的近似极限。
+交互证明通过“主动对话”释放了随机核查的力量。进一步地，即便取消交互、退回静态书面证明，只要将证明编码为带冗余纠错的特殊格式并随机抽查常数个比特，依然足以刻画整个 $\mathsf{NP}$——并且这种刻画直接确立了诸多经典组合优化问题的不可近似阈值。
 
 > [!NOTE] 定义 15.14（概率可检验证明（PCP）类）
 > 设 $r,q:{\mathbb{N}}\to{\mathbb{N}}$，$0\le s < c\le 1$。语言 $L$ 属于**$\mathsf{PCP}_{c,s}[r(n), q(n)]$**, 若存在多项式时间随机验证者 $V$，对长 $n$ 输入 $x$ 至多使用 $r(n)$ 个均匀随机比特，非自适应地向静态二进制证明串 $\pi\in\{0,1\}^*$ 至多查询 $q(n)$ 个位置并输出接受或拒绝，满足：
@@ -317,7 +317,7 @@ $$
 \mathsf{NP} = \mathsf{PCP}_{1, 1/2}\bigl[O(\log n),\ O(1)\bigr].
 $$
 
-该定理的深远影响首先体现在它与**间隙约束满足问题（$\mathsf{Gap}\text{-}q\mathsf{CSP}$）**的完全等价性。一个二元字母表上的 $q$-元约束满足实例 $\Psi=(\Psi_1,\dots,\Psi_M)$ 由 $M$ 个约束组成，每个约束 $\Psi_j:\{0,1\}^q\to\{0,1\}$ 仅作用于变量集 $y_1,\dots,y_N$ 中的至多 $q$ 个变量；记其最大可满足约束比例为 $\mathrm{val}(\Psi):=\max_{y\in\{0,1\}^N}\frac{1}{M}\sum_{j=1}^M \Psi_j(y)$。
+该定理的深远影响首先体现在它与**间隙约束满足问题（$\mathsf{Gap}\text{-}q\mathsf{CSP}$）**的完全等价性。一个二元字母表上的 $q$-元约束满足实例 $\Psi=(\Psi_1,\dots,\Psi_M)$ 由 $M$ 个约束组成，每个约束 $\Psi_j:\{0,1\}^q\to\{0,1\}$ 仅作用于变量集 $y_1,\dots,y_N$ 中的至多 $q$ 个变量；记其最大可满足约束比例为 $\mathrm{val}(\Psi)\coloneqq\max_{y\in\{0,1\}^N}\frac{1}{M}\sum_{j=1}^M \Psi_j(y)$。
 
 > [!IMPORTANT] 定理 15.15（PCP 定理与 $\mathsf{Gap}\text{-}q\mathsf{CSP}$ 的等价性）
 > 对任意常数 $q\ge 2$ 与 $0<s<1$，以下两命题等价：
@@ -325,14 +325,14 @@ $$
 > 1. $\mathsf{NP} = \mathsf{PCP}_{1,s}[O(\log n), q]$；
 > 2. 存在多项式时间确定性归约，将任意 $\mathsf{3SAT}$ 实例 $\varphi$ 映射为 $q$-元 CSP 实例 $\Psi$，满足：若 $\varphi\in\mathsf{3SAT}$ 则 $\mathrm{val}(\Psi)=1$，若 $\varphi\notin\mathsf{3SAT}$ 则 $\mathrm{val}(\Psi)\le s$（即以优于 $s$ 的比率近似最大可满足约束数是 $\mathsf{NP}$-困难的）。
 
-**证明.** （1）$\Rightarrow$（2）：设 $\mathsf{3SAT}$ 拥有使用 $r(n)=c_0\log_2 n$ 个随机比特、查询 $q$ 个证明位的 $\mathsf{PCP}_{1,s}$ 验证者 $V$。给定输入 $\varphi$，因 $M:=2^{r(n)}=n^{c_0}=\operatorname{poly}(n)$，归约算法可在多项式时间内遍历全部 $M$ 条随机串 $\omega\in\{0,1\}^{r(n)}$。固定某条 $\omega$ 时，$V(\varphi;\omega)$ 读取的 $q$ 个证明下标 $i_1(\omega),\dots,i_q(\omega)$ 随之唯一确定；对这 $q$ 个位置的全部 $2^q$ 种布尔赋值逐一模拟 $V$（因 $q$ 为常数，耗时 $2^q\cdot\operatorname{poly}(n)=\operatorname{poly}(n)$），即可写出显式局部约束 $\Psi_\omega(\pi_{i_1(\omega)},\dots,\pi_{i_q(\omega)})$。将证明串 $\pi$ 中实际被查询到的位置（总数至多 $qM=\operatorname{poly}(n)$）视作布尔变量，汇总全部 $M$ 条局部约束（保留重复出现次数）构成 $q$-CSP 实例 $\Psi$。则对任意赋值 $\pi$，满足约束的比例精确等于 $\mathbb{P}_\omega[V^\pi(\varphi;\omega)=1]$，从而 $\varphi\in\mathsf{3SAT}\Rightarrow \mathrm{val}(\Psi)=1$，而 $\varphi\notin\mathsf{3SAT}\Rightarrow \mathrm{val}(\Psi)\le s$。
+**证明.** (1) $\Rightarrow$(2)：设 $\mathsf{3SAT}$ 拥有使用 $r(n)=c_0\log_2 n$ 个随机比特、查询 $q$ 个证明位的 $\mathsf{PCP}_{1,s}$ 验证者 $V$。给定输入 $\varphi$，因 $M\coloneqq2^{r(n)}=n^{c_0}=\operatorname{poly}(n)$，归约算法可在多项式时间内遍历全部 $M$ 条随机串 $\omega\in\{0,1\}^{r(n)}$。固定某条 $\omega$ 时，$V(\varphi;\omega)$ 读取的 $q$ 个证明下标 $i_1(\omega),\dots,i_q(\omega)$ 随之唯一确定；对这 $q$ 个位置的全部 $2^q$ 种布尔赋值逐一模拟 $V$（因 $q$ 为常数，耗时 $2^q\cdot\operatorname{poly}(n)=\operatorname{poly}(n)$），即可写出显式局部约束 $\Psi_\omega(\pi_{i_1(\omega)},\dots,\pi_{i_q(\omega)})$。将证明串 $\pi$ 中实际被查询到的位置（总数至多 $qM=\operatorname{poly}(n)$）视作布尔变量，汇总全部 $M$ 条局部约束（保留重复出现次数）构成 $q$-CSP 实例 $\Psi$。则对任意赋值 $\pi$，满足约束的比例精确等于 $\mathbb{P}_\omega[V^\pi(\varphi;\omega)=1]$，从而 $\varphi\in\mathsf{3SAT}\Rightarrow \mathrm{val}(\Psi)=1$，而 $\varphi\notin\mathsf{3SAT}\Rightarrow \mathrm{val}(\Psi)\le s$。
 
-（2）$\Rightarrow$（1）：给定任意 $L\in\mathsf{NP}$，先经 Cook–Levin 归约至 $\mathsf{3SAT}$，再施加（2）中的间隙归约得到含 $M=\operatorname{poly}(n)$ 条约束的 $q$-CSP 实例 $\Psi$。验证者 $V$ 将证明串 $\pi$ 解读为 $\Psi$ 的变量赋值，耗费 $\lceil\log_2 M\rceil=O(\log n)$ 个随机比特均匀抽取一条约束 $\Psi_j$，读取其涉及的 $q$ 个比特并当且仅当 $\Psi_j(\pi)=1$ 时接受。若 $x\in L$，取最优赋值作证明即以概率 $1$ 接受；若 $x\notin L$，任何证明通过概率皆 $\le \mathrm{val}(\Psi)\le s$。 $\blacksquare$
+(2) $\Rightarrow$(1)：给定任意 $L\in\mathsf{NP}$，先经 Cook–Levin 归约至 $\mathsf{3SAT}$，再施加 (2) 中的间隙归约得到含 $M=\operatorname{poly}(n)$ 条约束的 $q$-CSP 实例 $\Psi$。验证者 $V$ 将证明串 $\pi$ 解读为 $\Psi$ 的变量赋值，耗费 $\lceil\log_2 M\rceil=O(\log n)$ 个随机比特均匀抽取一条约束 $\Psi_j$，读取其涉及的 $q$ 个比特并当且仅当 $\Psi_j(\pi)=1$ 时接受。若 $x\in L$，取最优赋值作证明即以概率 $1$ 接受；若 $x\notin L$，任何证明通过概率皆 $\le \mathrm{val}(\Psi)\le s$。 $\blacksquare$
 
-为了把 PCP 间隙压缩到惊人的最优紧界（如 $\mathsf{Max\text{-}3SAT}$ 的 $7/8$ 阈值），需要把 $\mathsf{NP}$ 见证的局部赋值编码为极致冗余的**长码**，并结合第 5 章的布尔 Fourier 分析开展局部测试。
+为了将 PCP 间隙收紧至最优阈值（如 $\mathsf{Max\text{-}3SAT}$ 的 $7/8$ 阈值），需要将 $\mathsf{NP}$ 见证的局部赋值编码为高度冗余的**长码**，并结合第 5 章的布尔 Fourier 分析开展局部测试。
 
 > [!NOTE] 定义 15.16（长码与 BLR 线性测试）
-> 1. 对 $k$ 比特串 $a\in\{0,1\}^k$，其**长码**（Long Code）定义为映射 $L_a:\{\pm 1\}^{2^k}\to\{\pm 1\}$：将每个布尔函数 $f:\{0,1\}^k\to\{\pm 1\}$ 视作索引，规定 $L_a(f):=f(a)$。等价地，长码恰是超立方体 $\{\pm 1\}^{2^k}$ 上仅依赖单个坐标 $a$ 的**独裁函数**（dictator function），长度高达 $2^{2^k}$（当 $k=O(1)$ 时仍为常数）。
+> 1. 对 $k$ 比特串 $a\in\{0,1\}^k$，其**长码**（Long Code）定义为映射 $L_a:\{\pm 1\}^{2^k}\to\{\pm 1\}$：将每个布尔函数 $f:\{0,1\}^k\to\{\pm 1\}$ 视作索引，规定 $L_a(f)\coloneqq f(a)$。等价地，长码恰是超立方体 $\{\pm 1\}^{2^k}$ 上仅依赖单个坐标 $a$ 的**独裁函数**（dictator function），长度高达 $2^{2^k}$（当 $k=O(1)$ 时仍为常数）。
 > 2. **BLR 线性测试**：检验函数 $g:\mathbb{F}_2^N\to\{\pm 1\}$ 是否接近某个线性特征 $\chi_S(x)=(-1)^{\langle S,x\rangle}$，只需独立均匀抽取 $x,y\in\mathbb{F}_2^N$ 并检验 $g(x)g(y)g(x\oplus y)=1$。由第 5 章布尔 Fourier 展开 $g=\sum_S \widehat{g}(S)\chi_S$，接受概率精确等于
 >
 > $$
@@ -341,9 +341,9 @@ $$
 >     \le \frac{1}{2} + \frac{1}{2}\max_S |\widehat{g}(S)|,
 > $$
 >
->   其中末步用到 Parseval 恒等式 $\sum_S \widehat{g}(S)^2 = 1$。因此只要接受率超过 $\tfrac12+\delta$，必存在某个线性特征与 $g$ 的相关性至少 $2\delta$！
+>   其中末步用到 Parseval 恒等式 $\sum_S \widehat{g}(S)^2 = 1$。因此只要接受率超过 $\tfrac12+\delta$，必存在某个线性特征与 $g$ 的相关性至少 $2\delta$。
 
-在长码中，独裁函数恰是汉明权重为 $1$ 的特殊线性特征。为了在仅作 $3$ 次查询的前提下排除高权重（$|S|\ge 2$）线性特征，Hå{}stad 在乘积查询中注入微小独立翻转噪声 $\eta\sim\mathrm{Ber}(\varepsilon)$（检验 $g(x)g(y)g(x\circ y\circ\eta)=1$），其接受概率的 Fourier 表达式变为
+在长码中，独裁函数恰是 Hamming 权重为 $1$ 的特殊线性特征。为了在仅作 $3$ 次查询的前提下排除高权重（$|S|\ge 2$）线性特征，Hå{}stad 在乘积查询中注入微小独立翻转噪声 $\eta\sim\mathrm{Ber}(\varepsilon)$（检验 $g(x)g(y)g(x\circ y\circ\eta)=1$），其接受概率的 Fourier 表达式变为
 
 $$
 \frac{1}{2} + \frac{1}{2}\sum_{S} (1-2\varepsilon)^{|S|} \widehat{g}(S)^3,
@@ -357,15 +357,15 @@ $$
 > 1. **Hå{}stad 3-比特 PCP**：$\mathsf{NP} = \mathsf{PCP}_{1-\varepsilon,\ 1/2+\varepsilon}[O(\log n), 3]$，且验证者每次测试均为 $\mathbb{F}_2$ 上的 $3$-元线性奇偶检验 $\pi_{i_1}\oplus\pi_{i_2}\oplus\pi_{i_3}=b$（由此以优于 $\tfrac12+\varepsilon$ 的近似比求解 $\mathsf{Max\text{-}E3LIN}$ 是 $\mathsf{NP}$-困难的）。
 > 2. **$\mathsf{Max\text{-}3SAT}$ 紧不可近似性**：以优于 $\tfrac78+\varepsilon$ 的近似比在多项式时间内近似求解 $\mathsf{Max\text{-}3SAT}$ 是 $\mathsf{NP}$-困难的（若 $\mathsf{P}\neq\mathsf{NP}$，则随机赋值达到的期望比例 $\tfrac78$ 已不可超越）。
 
-**证明.** 承接（1）证明（2）。由（1）与定理 15.15 的相同归约框架，对任意 $\delta>0$，区分一个 $\mathbb{F}_2$ 上 $3$-元线性方程组系统 $\mathcal{L}=\{e_1,\dots,e_M\}$ 究竟满足“至少 $(1-\delta)M$ 个方程同时可满足”还是“至多 $(\tfrac12+\delta)M$ 个方程同时可满足”是 $\mathsf{NP}$-困难的。
+**证明.** 承接 (1) 证明(2)。由 (1) 与定理 15.15 的相同归约框架，对任意 $\delta>0$，区分一个 $\mathbb{F}_2$ 上 $3$-元线性方程组系统 $\mathcal{L}=\{e_1,\dots,e_M\}$ 究竟满足“至少 $(1-\delta)M$ 个方程同时可满足”还是“至多 $(\tfrac12+\delta)M$ 个方程同时可满足”是 $\mathsf{NP}$-困难的。
 
-将每个方程 $e_j$ 等价改写为 $4$ 条恰好含 $3$ 个互异变量的 3CNF 子句。具体而言，对偶奇偶方程 $x\oplus y\oplus z=0$，其全部 $4$ 个不满足赋值为 $(1,0,0),(0,1,0),(0,0,1),(1,1,1)$，对应 $4$ 条子句
+将每个方程 $e_j$ 等价改写为 $4$ 条恰好含 $3$ 个互异变量的 3CNF 子句。具体而言，对偶校验方程 $x\oplus y\oplus z=0$，其全部 $4$ 个不满足赋值为 $(1,0,0),(0,1,0),(0,0,1),(1,1,1)$，对应 $4$ 条子句
 
 $$
 (\neg x\lor y\lor z),\quad (x\lor\neg y\lor z),\quad (x\lor y\lor\neg z),\quad (\neg x\lor\neg y\lor\neg z);
 $$
 
-对奇奇偶方程 $x\oplus y\oplus z=1$，同理取其余 $4$ 条互补子句 $(x\lor y\lor z)$、$(\neg x\lor\neg y\lor z)$、$(\neg x\lor y\lor\neg z)$、$(x\lor\neg y\lor\neg z)$。直接检验可知：
+对奇校验方程 $x\oplus y\oplus z=1$，同理取其余 $4$ 条互补子句 $(x\lor y\lor z)$、$(\neg x\lor\neg y\lor z)$、$(\neg x\lor y\lor\neg z)$、$(x\lor\neg y\lor\neg z)$。直接检验可知：
 
 - 若赋值 $(x,y,z)$ 满足方程 $e_j$，则 $4$ 条子句全部为真（贡献 $4$）；
 - 若赋值 $(x,y,z)$ 违背方程 $e_j$，则它恰好命中 $4$ 个禁止模式之一，从而恰好满足 $3$ 条子句（贡献 $3$）。
@@ -552,17 +552,17 @@ k=11: iid=0.1168( 66b) walk=0.2377(36b)
 k=21: iid=0.0500(126b) walk=0.1795(66b)
 ```
 
-实验结果清晰印证了本章三条理论规律：（1）多线性扩张在全部 $16$ 个布尔点上无误差还原函数表，真实总和为 $558$，且 $200$ 轮诚实和校验以 $100\%$ 完备性通过；（2）恶意证明者篡改首轮一次项伪造假和时，在 $2000$ 次试验中仅逃脱 $6$ 次（经验概率 $0.0030$），严格低于定理 15.11 的理论可靠性上界 $md/p = 8/1009 \approx 0.0079$；（3）对于 $64$ 顶点的 $8$-正则 Margulis–Gabber–Galil 扩图，实测归一化第二特征值 $|\lambda_2|=0.8336 < \frac{5\sqrt{2}}{8}\approx 0.8839$；在坏集密度 $21/64\approx 0.328$ 下，当重复次数增至 $k=21$ 时，扩图游走将随机比特消耗从 $126$ 比特压缩至 $66$ 比特（节省近半），同时误判率从 $0.2855$ 单调下降至 $0.2377$ 与 $0.1795$，直观展现了谱隙 $|\lambda_2|$ 对随机比特与衰减速率之间折中的定量支配。
+实验结果清晰印证了本章三条理论规律：(1) 多线性扩张在全部 $16$ 个布尔点上无误差还原函数表，真实总和为 $558$，且 $200$ 轮诚实和校验以 $100\%$ 完备性通过；(2) 恶意证明者篡改首轮一次项伪造假和时，在 $2000$ 次试验中仅逃脱 $6$ 次（经验概率 $0.0030$），严格低于定理 15.11 的理论可靠性上界 $md/p = 8/1009 \approx 0.0079$；(3) 对于 $64$ 顶点的 $8$-正则 Margulis–Gabber–Galil 扩图，实测归一化第二特征值 $|\lambda_2|=0.8336 < \frac{5\sqrt{2}}{8}\approx 0.8839$；在坏集密度 $21/64\approx 0.328$ 下，当重复次数增至 $k=21$ 时，扩图游走将随机比特消耗从 $126$ 比特压缩至 $66$ 比特（节省近半），同时误判率从 $0.2855$ 单调下降至 $0.2377$ 与 $0.1795$，直观展现了谱隙 $|\lambda_2|$ 对随机比特与衰减速率之间折中的定量支配。
 
 > [!NOTE] 多维视角与跨卷贯通：从 Fourier 谱到现代零知识证明
-> 1. **与谱图论和布尔分析的贯通**：命题 15.2(2) 的省币误差放大直接调用第 6 章的扩图谱隙，而定理 15.17 的长码测试则以第 5 章布尔 Fourier 系数 $\widehat{g}(S)$ 与 Parseval 恒等式为核心引擎，展示了调和分析如何充当计算复杂度的显微工具。
+> 1. **与谱图论和布尔分析的贯通**：命题 15.2(2) 的省币误差放大直接调用第 6 章的扩图谱隙，而定理 15.17 的长码测试则以第 5 章布尔 Fourier 系数 $\widehat{g}(S)$ 与 Parseval 恒等式为核心工具，展示了调和分析在计算复杂度下界证明中的作用。
 > 2. **与代数复杂度和现代密码协议的贯通**：和校验协议本质上是第 14 章 Schwartz–Zippel 恒等检验在多轮条件期望上的动态展开；而多线性扩张（MLE）、和校验协议与低次 PCP/IOP 进一步演化为第 19 章现代简洁零知识证明系统（如 GKR 协议、ZK-SNARK 与 STARK）的底层验证骨架。
 
 ## 本章习题
 
-1. **15.1** **[基础]**  （a）在一个 $m=10$ 变量、每变量次数 $d=2$、有限域大小 $|\mathbb{F}|=1009$ 的和校验协议中，给出可靠性误差上界；（b）若一个 $\mathsf{RP}$ 算法被独立运行 $k=5$ 次且只要有一次接受就输出接受，给出两侧误判率上界。
+1. **15.1** **[基础]**  (a) 在一个 $m=10$ 变量、每变量次数 $d=2$、有限域大小 $|\mathbb{F}|=1009$ 的和校验协议中，给出可靠性误差上界；(b) 若一个 $\mathsf{RP}$ 算法被独立运行 $k=5$ 次且只要有一次接受就输出接受，给出两侧误判率上界。
 2. **15.2** **[基础]**  严格证明 $\mathsf{ZPP} = \mathsf{RP} \cap \mathsf{coRP}$（包括由期望多项式时间零误差算法构造 $\mathsf{RP}/\mathsf{coRP}$ 算法的 Markov 截断，以及反向交替运行的期望步数界）。
 3. **15.3** **[进阶]**  说明在和校验协议每轮中验证者为何*必须*检验 $\deg(s_j)\le d$：设有限域 $|\mathbb{F}|=p>2$，真实和为 $H$，作弊者宣称假和 $H'\neq H$。利用 Lagrange 插值显式构造一个次数至多 $p-1$ 的单变量多项式 $s_1\in\mathbb{F}_p[X]$，使其满足 $s_1(0)+s_1(1)=H'$，同时在全部 $p-2$ 个非布尔点 $r\in\mathbb{F}_p\setminus\{0,1\}$ 处严格满足 $s_1(r)=g_1(r)$，从而使验证者接受假和的概率高达 $1-\tfrac{2}{p}$。
-4. **15.4** **[进阶]**  验证定理 15.17 中奇奇偶方程 $x\oplus y\oplus z=1$ 所对应的 $4$ 条 3CNF 子句在满足方程时全真、违背方程时恰有 $3$ 条为真；并解释为何若存在*完美完备性*的 $3$-比特线性 PCP（即 $\mathsf{NP}=\mathsf{PCP}_{1,1/2+\varepsilon}[O(\log n),3]$ 且所有检查均为 $\mathbb{F}_2$ 线性方程），将直接导致 $\mathsf{P}=\mathsf{NP}$。
-5. **15.5** **[挑战]**  设验证者使用 $r=c\log_2 n$ 个随机比特并对证明作至多 $q$ 次*自适应*二元查询（后一次查询位置可依赖先前读取的比特值）。（a）说明为何仍可在多项式时间内归约为 $\mathsf{Gap}\text{-}q'\mathsf{CSP}$（其中 $q'\le 2^q-1$），并解释为何保留约束重数不可或缺；（b）给出 FGLSS 冲突图构造，证明常数间隙 PCP 蕴含最大独立集问题的常数因子不可近似性。
-6. **15.6** **[编程]**  编写自包含 Python 程序在素域 $\mathbb{F}_{17}$ 上完成两项实验：（a）对二元多项式 $g(x,y)=xy+x+2y$，验证诚实和校验转录（$H=7, g_1(x)=3x+2$），再对假声明 $H'=8$ 构造一次伪造多项式 $\tilde{s}_1(x)=g_1(x)+x$，穷举全部 $r\in\mathbb{F}_{17}$ 验证其恰仅在 $r=0$ 逃脱（概率 $1/17$）；（b）对 $k$ 层嵌套全称量词作用下的 $z$-一次式，分别计算不加降次算子 $R_z$ 与施加 $R_z$ 后的多项式次数（$k=1,\dots,5$），并在 $\mathbb{F}_{17}$ 上数值核验 $R_z(z^2)=z$ 与 $z^2$ 在 $\{0,1\}$ 上一致但在非布尔点上相异。
+4. **15.4** **[进阶]**  验证定理 15.17 中奇校验方程 $x\oplus y\oplus z=1$ 所对应的 $4$ 条 3CNF 子句在满足方程时全真、违背方程时恰有 $3$ 条为真；并解释为何若存在*完美完备性*的 $3$-比特线性 PCP（即 $\mathsf{NP}=\mathsf{PCP}_{1,1/2+\varepsilon}[O(\log n),3]$ 且所有检查均为 $\mathbb{F}_2$ 线性方程），将直接导致 $\mathsf{P}=\mathsf{NP}$。
+5. **15.5** **[挑战]**  设验证者使用 $r=c\log_2 n$ 个随机比特并对证明作至多 $q$ 次*自适应*二元查询（后一次查询位置可依赖先前读取的比特值）。(a) 说明为何仍可在多项式时间内归约为 $\mathsf{Gap}\text{-}q'\mathsf{CSP}$（其中 $q'\le 2^q-1$），并解释为何保留约束重数不可或缺；(b) 给出 FGLSS 冲突图构造，证明常数间隙 PCP 蕴含最大独立集问题的常数因子不可近似性。
+6. **15.6** **[编程]**  编写自包含 Python 程序在素域 $\mathbb{F}_{17}$ 上完成两项实验：(a) 对二元多项式 $g(x,y)=xy+x+2y$，验证诚实和校验转录（$H=7, g_1(x)=3x+2$），再对假声明 $H'=8$ 构造一次伪造多项式 $\tilde{s}_1(x)=g_1(x)+x$，穷举全部 $r\in\mathbb{F}_{17}$ 验证其恰仅在 $r=0$ 逃脱（概率 $1/17$）；(b) 对 $k$ 层嵌套全称量词作用下的 $z$-一次式，分别计算不加降次算子 $R_z$ 与施加 $R_z$ 后的多项式次数（$k=1,\dots,5$），并在 $\mathbb{F}_{17}$ 上数值核验 $R_z(z^2)=z$ 与 $z^2$ 在 $\{0,1\}$ 上一致但在非布尔点上相异。

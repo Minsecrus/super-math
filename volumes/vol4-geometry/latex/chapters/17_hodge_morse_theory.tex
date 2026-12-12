@@ -24,10 +24,10 @@
 在紧支光滑 $k$-形式空间 $\Omega_c^k(M)$（当 $M$ 闭时即 $\Omega^k(M)$）上，定义全局 \term{$L^2$ 内积}与范数：
 \[
   \langle \alpha,\beta\rangle_{L^2}
-  := \int_M \langle\alpha,\beta\rangle\,\dd\Vol
+  \coloneqq \int_M \langle\alpha,\beta\rangle\,\dd\Vol
   = \int_M \alpha\wedge *\beta,
   \qquad
-  \|\alpha\|_{L^2} := \langle\alpha,\alpha\rangle_{L^2}^{1/2}.
+  \|\alpha\|_{L^2} \coloneqq \langle\alpha,\alpha\rangle_{L^2}^{1/2}.
 \]
 \end{definition}
 
@@ -52,7 +52,7 @@
 \idxtarget{idx:ch17-codifferential}
 定义\term{余微分}（codifferential）$\dd^*\colon \Omega^k(M)\to\Omega^{k-1}(M)$ 为（约定 $\dd^*|_{\Omega^0}=0$）：
 \begin{equation}\label{eq:ch17-codiff-def}
-  \dd^*\beta := (-1)^{n(k+1)+1}*\dd *\beta,
+  \dd^*\beta \coloneqq (-1)^{n(k+1)+1}*\dd *\beta,
   \qquad \beta\in\Omega^k(M).
 \end{equation}
 则对任意 $\alpha\in\Omega^{k-1}_c(M)$ 与 $\beta\in\Omega^k_c(M)$（当 $M$ 闭时对任意光滑形式），均有形式伴随恒等式
@@ -92,9 +92,9 @@
 \idxtarget{idx:ch17-hodge-laplacian}
 定向 Riemann 流形 $(M,g)$ 上的 \term{Hodge--Laplacian 算子}定义为二阶线性微分算子
 \[
-  \Delta := \dd\dd^* + \dd^*\dd \colon \Omega^k(M) \longrightarrow \Omega^k(M).
+  \Delta \coloneqq \dd\dd^* + \dd^*\dd \colon \Omega^k(M) \longrightarrow \Omega^k(M).
 \]
-满足 $\Delta\omega=0$ 的 $k$-形式称为\term{调和 $k$-形式}（harmonic $k$-form），其全体构成的实向量空间记为 $\mathcal{H}^k(M) := \ker\bigl(\Delta|_{\Omega^k(M)}\bigr)$。
+满足 $\Delta\omega=0$ 的 $k$-形式称为\term{调和 $k$-形式}（harmonic $k$-form），其全体构成的实向量空间记为 $\mathcal{H}^k(M) \coloneqq \ker\bigl(\Delta|_{\Omega^k(M)}\bigr)$。
 \end{definition}
 
 在 $0$-形式 $f\in C^\infty(M)$ 上，$\Delta f = \dd^*\dd f = -\divv(\grad f)$，是正半定算子（与 Euclid 空间中 $-\sum\partial_i^2$ 一致，从而特征值非负）。
@@ -146,7 +146,7 @@
 \end{align*}
 \end{proof}
 
-要从有限维线性代数的正交直和过渡到无穷维微分形式空间，核心分析引擎是 $\Delta$ 的椭圆性。在任意点 $p\in M$ 的 Riemann 法坐标中，直接展开 $\dd\dd^*+\dd^*\dd$ 的二阶主部可得主象征 $\sigma_2(\Delta)(p,\xi) = |\xi|_g^2\,\id_{\Lambda^k T_p^*M}$（当 $\xi\neq 0$ 时为正定数乘），故 $\Delta$ 是二阶自伴椭圆微分算子。调用卷二·第~16 章的椭圆正则性定理与卷二·第~15 章的 Sobolev 紧嵌入定理，便得微分几何与全局分析的核心基石：
+要从有限维线性代数的正交直和过渡到无穷维微分形式空间，核心分析工具是 $\Delta$ 的椭圆性。在任意点 $p\in M$ 的 Riemann 法坐标中，直接展开 $\dd\dd^*+\dd^*\dd$ 的二阶主部可得主象征 $\sigma_2(\Delta)(p,\xi) = |\xi|_g^2\,\id_{\Lambda^k T_p^*M}$（当 $\xi\neq 0$ 时为正定数乘），故 $\Delta$ 是二阶自伴椭圆微分算子。调用卷二·第~16 章的椭圆正则性定理与卷二·第~15 章的 Sobolev 紧嵌入定理，便得微分几何与全局分析的基本定理：
 
 \begin{theorem}[Hodge 分解定理]\label{thm:ch17-hodge-decomp}
 \idxtarget{idx:ch17-hodge-decomp}
@@ -189,7 +189,7 @@
   L^2\Omega^k = \ker\Delta \oplus \Img(\Delta|_{W^{2,2}})
   = \mathcal{H}^k(M) \oplus \Delta(W^{2,2}\Omega^k).
 \]
-若 $\omega\in\Omega^k(M)$ 光滑，记其正交分解为 $\omega = H\omega + \Delta\eta$（其中 $\eta\in W^{2,2}\Omega^k\cap\mathcal{H}^k(M)^\perp$ 唯一）。由于 $\Delta\eta = \omega - H\omega \in C^\infty$，由高阶椭圆正则性（逐阶提升 Sobolev 指标并应用 Sobolev 嵌入）即得 $\eta\in\Omega^k(M)$！定义 $G\omega := \eta$，则 $\Omega^k(M) = \mathcal{H}^k(M)\oplus\Delta\Omega^k(M)$ 且 $\omega = H\omega + \Delta G\omega$。
+若 $\omega\in\Omega^k(M)$ 光滑，记其正交分解为 $\omega = H\omega + \Delta\eta$（其中 $\eta\in W^{2,2}\Omega^k\cap\mathcal{H}^k(M)^\perp$ 唯一）。由于 $\Delta\eta = \omega - H\omega \in C^\infty$，由高阶椭圆正则性（逐阶提升 Sobolev 指标并应用 Sobolev 嵌入）即得 $\eta\in\Omega^k(M)$。定义 $G\omega \coloneqq \eta$，则 $\Omega^k(M) = \mathcal{H}^k(M)\oplus\Delta\Omega^k(M)$ 且 $\omega = H\omega + \Delta G\omega$。
 
 \emph{第四步（三项正交分解）。}由 $\Delta\Omega^k = (\dd\dd^*+\dd^*\dd)\Omega^k \subseteq \dd\Omega^{k-1}+\dd^*\Omega^{k+1}$ 及如下两两正交性：对任意 $h\in\mathcal{H}^k$, $\mu\in\Omega^{k-1}$, $\nu\in\Omega^{k+1}$，
 \begin{align*}
@@ -231,7 +231,7 @@
 \[
   \Delta\omega(x) = \sum_{|I|=k}\sum_{m\in\Z^n} 4\pi^2|m|^2\,c_{I,m} e^{2\pi i m\cdot x}\,\dd x^I.
 \]
-因此 $\Delta\omega = 0 \iff 4\pi^2|m|^2 c_{I,m} = 0$（$\forall\,m\in\Z^n$）$\iff c_{I,m}=0$ 对所有 $m\neq 0$ 成立！这立即给出 $\mathcal{H}^k(T^n) = \operatorname{span}_\R\{\dd x^I \mid |I|=k\}$（全体常系数 $k$-形式），从而 $b_k(T^n) = \binom{n}{k}$。不仅如此，正交投影 $H$ 与 Green 算子 $G$ 在 Fourier 基底下完全对角化：
+因此 $\Delta\omega = 0 \iff 4\pi^2|m|^2 c_{I,m} = 0$（$\forall\,m\in\Z^n$）$\iff c_{I,m}=0$ 对所有 $m\neq 0$ 成立。这立即给出 $\mathcal{H}^k(T^n) = \operatorname{span}_\R\{\dd x^I \mid |I|=k\}$（全体常系数 $k$-形式），从而 $b_k(T^n) = \binom{n}{k}$。不仅如此，正交投影 $H$ 与 Green 算子 $G$ 在 Fourier 基底下完全对角化：
 \[
   H\omega = \sum_{|I|=k} c_{I,0}\,\dd x^I,
   \qquad
@@ -243,7 +243,7 @@
 \begin{pitfall}[非紧流形与不可定向流形上 Hodge 理论的失效]
 定理~\ref{thm:ch17-hodge-decomp} 强烈依赖流形的\textbf{紧致无边}与\textbf{可定向}条件：
 \begin{enumerate}[label=(\arabic*)]
-  \item \textbf{非紧致性破坏分部积分与紧嵌入}：在 Euclid 空间 $\R^n$（$n\ge 1$）上，线性函数 $f(x)=x^1$ 满足 $\Delta f = 0$，但 $\dd f = \dd x^1 \neq 0$，引理~\ref{lem:ch17-harmonic-equiv}(1) 失效。即使限定 $L^2$ 调和形式，在 $\R^n$ 上常数函数仅 $0$ 属于 $L^2(\R^n)$，故 $\mathcal{H}^0_{L^2}(\R^n)=\{0\}$，与 $H^0_{\dR}(\R^n)\cong\R$ 不再同构！
+  \item \textbf{非紧致性破坏分部积分与紧嵌入}：在 Euclid 空间 $\R^n$（$n\ge 1$）上，线性函数 $f(x)=x^1$ 满足 $\Delta f = 0$，但 $\dd f = \dd x^1 \neq 0$，引理~\ref{lem:ch17-harmonic-equiv}(1) 失效。即使限定 $L^2$ 调和形式，在 $\R^n$ 上常数函数仅 $0$ 属于 $L^2(\R^n)$，故 $\mathcal{H}^0_{L^2}(\R^n)=\{0\}$，与 $H^0_{\dR}(\R^n)\cong\R$ 不再同构。
   \item \textbf{不可定向性阻断全局星算子}：在偶维实射影空间 $\RP^{2m}$ 上不存在全局非零体积形式，无法定义全局 $*:\Omega^k\to\Omega^{n-k}$。处理之道是引入定向线丛扭转的伪微分形式，或拉回至定向二重覆盖 $\pi\colon S^{2m}\to\RP^{2m}$，此时 $H^k_{\dR}(\RP^{2m})$ 同构于 $S^{2m}$ 上在对径映射 $\tau$ 下不变的调和 $k$-形式空间（例如当 $k=2m$ 时 $\tau^*(\dd\Vol)=-\dd\Vol$，故 $b_{2m}(\RP^{2m})=0$）。
 \end{enumerate}
 \end{pitfall}
@@ -258,7 +258,7 @@
 \idxtarget{idx:ch17-morse-function}
 设 $p\in\Crit(f)$ 为光滑函数 $f\colon M\to\R$ 的临界点。定义 $f$ 在 $p$ 处的\term{Hessian 双线性型} $\Hess_p(f)\colon T_pM\times T_pM\to\R$ 为
 \[
-  \Hess_p(f)(v,w) := (XYf)(p),
+  \Hess_p(f)(v,w) \coloneqq (XYf)(p),
 \]
 其中 $X,Y\in\XX(M)$ 是任意满足 $X_p=v, Y_p=w$ 的光滑向量场。
 \begin{enumerate}[label=(\arabic*)]
@@ -289,9 +289,9 @@
 \[
   f(x) = \int_0^1 \frac{\dd}{\dd t}f(tx)\,\dd t
        = \sum_{i=1}^n x^i g_i(x),
-  \qquad g_i(x) := \int_0^1 \frac{\partial f}{\partial x^i}(tx)\,\dd t.
+  \qquad g_i(x) \coloneqq \int_0^1 \frac{\partial f}{\partial x^i}(tx)\,\dd t.
 \]
-每个 $g_i$ 在 $B_\delta(0)$ 上光滑，且因 $p$ 是临界点有 $g_i(0) = \partial_i f(0) = 0$。对每个 $g_i$ 再次应用 Hadamard 引理得 $g_i(x) = \sum_{j=1}^n x^j \tilde{h}_{ij}(x)$，其中 $\tilde{h}_{ij}$ 光滑。令对称化函数 $h_{ij}(x) := \frac{1}{2}(\tilde{h}_{ij}(x)+\tilde{h}_{ji}(x))$，则
+每个 $g_i$ 在 $B_\delta(0)$ 上光滑，且因 $p$ 是临界点有 $g_i(0) = \partial_i f(0) = 0$。对每个 $g_i$ 再次应用 Hadamard 引理得 $g_i(x) = \sum_{j=1}^n x^j \tilde{h}_{ij}(x)$，其中 $\tilde{h}_{ij}$ 光滑。令对称化函数 $h_{ij}(x) \coloneqq \frac{1}{2}(\tilde{h}_{ij}(x)+\tilde{h}_{ji}(x))$，则
 \[
   f(x) = \sum_{i,j=1}^n h_{ij}(x)x^i x^j,
   \qquad h_{ij}(x) = h_{ji}(x).
@@ -302,7 +302,7 @@
 \begin{equation}\label{eq:ch17-ind-step}
   f(u) = \sum_{a=1}^r \varepsilon_a (u^a)^2 + \sum_{i,j=r+1}^n h_{ij}^{(r)}(u)\,u^i u^j,
 \end{equation}
-其中 $\varepsilon_a\in\{+1,-1\}$，且对称矩阵 $\bigl(h_{ij}^{(r)}(0)\bigr)_{i,j>r}$ 非退化。$r=0$ 已由第一步成立。假设 \eqref{eq:ch17-ind-step} 对 $r-1$ 成立（为简洁略去上标 $(r-1)$）。因对称矩阵 $(h_{ij}(0))_{i,j\ge r}$ 非退化，对坐标 $(u^r,\dots,u^n)$ 作一次常系数线性变换即可使 $h_{rr}(0)\neq 0$。取 $\varepsilon_r := \sgn(h_{rr}(0))\in\{\pm 1\}$，在充分小的邻域内 $|h_{rr}(u)|>0$ 光滑。对二次型作配方：
+其中 $\varepsilon_a\in\{+1,-1\}$，且对称矩阵 $\bigl(h_{ij}^{(r)}(0)\bigr)_{i,j>r}$ 非退化。$r=0$ 已由第一步成立。假设 \eqref{eq:ch17-ind-step} 对 $r-1$ 成立（为简洁略去上标 $(r-1)$）。因对称矩阵 $(h_{ij}(0))_{i,j\ge r}$ 非退化，对坐标 $(u^r,\dots,u^n)$ 作一次常系数线性变换即可使 $h_{rr}(0)\neq 0$。取 $\varepsilon_r \coloneqq \sgn(h_{rr}(0))\in\{\pm 1\}$，在充分小的邻域内 $|h_{rr}(u)|>0$ 光滑。对二次型作配方：
 \begin{align*}
   \sum_{i,j\ge r} h_{ij}(u)u^i u^j
   &= \varepsilon_r |h_{rr}(u)|\biggl(u^r + \sum_{j>r}\frac{h_{rj}(u)}{h_{rr}(u)}u^j\biggr)^2 \\
@@ -310,10 +310,10 @@
 \end{align*}
 据此定义新坐标映射 $\tilde{u}=\Phi(u)$：
 \[
-  \tilde{u}^r := \sqrt{|h_{rr}(u)|}\biggl(u^r + \sum_{j>r}\frac{h_{rj}(u)}{h_{rr}(u)}u^j\biggr),
-  \qquad \tilde{u}^k := u^k\;(k\neq r).
+  \tilde{u}^r \coloneqq \sqrt{|h_{rr}(u)|}\biggl(u^r + \sum_{j>r}\frac{h_{rj}(u)}{h_{rr}(u)}u^j\biggr),
+  \qquad \tilde{u}^k \coloneqq u^k\;(k\neq r).
 \]
-在原点 $u=0$ 处，Jacobi 矩阵 $D\Phi(0)$ 是上三角阵，其对角元除第 $r$ 项为 $\sqrt{|h_{rr}(0)|}>0$ 外其余全为 $1$，故 $\det D\Phi(0)=\sqrt{|h_{rr}(0)|}\neq 0$。由反函数定理，$\Phi$ 在 $0$ 的某个开邻域上是光滑微分同胚；令 $h_{ij}^{(r)}(\tilde{u}) := \bigl(h_{ij}-\frac{h_{ri}h_{rj}}{h_{rr}}\bigr)\circ\Phi^{-1}(\tilde{u})$；由 Schur 补公式 $\det\bigl(h_{ij}(0)\bigr)_{i,j\ge r} = h_{rr}(0)\det\bigl(h^{(r)}_{ij}(0)\bigr)_{i,j>r}$ 知后者仍非退化，即完成第 $r$ 步归纳。
+在原点 $u=0$ 处，Jacobi 矩阵 $D\Phi(0)$ 是上三角阵，其对角元除第 $r$ 项为 $\sqrt{|h_{rr}(0)|}>0$ 外其余全为 $1$，故 $\det D\Phi(0)=\sqrt{|h_{rr}(0)|}\neq 0$。由反函数定理，$\Phi$ 在 $0$ 的某个开邻域上是光滑微分同胚；令 $h_{ij}^{(r)}(\tilde{u}) \coloneqq \bigl(h_{ij}-\frac{h_{ri}h_{rj}}{h_{rr}}\bigr)\circ\Phi^{-1}(\tilde{u})$；由 Schur 补公式 $\det\bigl(h_{ij}(0)\bigr)_{i,j\ge r} = h_{rr}(0)\det\bigl(h^{(r)}_{ij}(0)\bigr)_{i,j>r}$ 知后者仍非退化，即完成第 $r$ 步归纳。
 
 当 $r=n$ 时重排坐标使全部 $\varepsilon_a=-1$ 排在前 $\tilde\lambda$ 位，得形如 \eqref{eq:ch17-morse-normal} 的表达式。在 $y$-坐标下 $\Hess_p(f) = \mathrm{diag}(-2,\dots,-2,+2,\dots,+2)$，其负特征值个数为 $\tilde\lambda$；由指标的坐标无关性知 $\tilde\lambda=\lambda$。
 \end{proof}
@@ -326,25 +326,25 @@
 在 Morse 坐标 \eqref{eq:ch17-morse-normal} 中，$\dd f = 2\bigl(-\sum_{i=1}^\lambda y^i\dd y^i + \sum_{j=\lambda+1}^n y^j\dd y^j\bigr)$ 仅在 $y=0$ 处为零，故 $p$ 在邻域 $U$ 内无其他临界点。当 $M$ 紧致时，由离散子集的紧致性即知 $\Crit(f)$ 有限。
 \end{proof}
 
-Morse 函数不仅存在，而且在函数空间中几乎无处不在：
+Morse 函数不仅存在，而且在函数空间中是稠密的：
 
 \begin{proposition}[Morse 函数的稠密性]\label{prop:ch17-morse-dense}
-设 $M\subset\R^N$ 为嵌入 Euclid 空间的光滑子流形（总可由第~1 章 Whitney 嵌入定理实现），$f\in C^\infty(M)$。对每个 $a\in\R^N$ 令线性扰动函数 $f_a(x) := f(x) - \langle a,x\rangle$。则对几乎所有 $a\in\R^N$（除去一个 Lebesgue 零测集），$f_a$ 都是 Morse 函数。特别地，当 $M$ 紧致时，Morse 函数在 $C^\infty(M)$ 中按 $C^2$ 拓扑稠密（事实上开且稠密）。
+设 $M\subset\R^N$ 为嵌入 Euclid 空间的光滑子流形（总可由第~1 章 Whitney 嵌入定理实现），$f\in C^\infty(M)$。对每个 $a\in\R^N$ 令线性扰动函数 $f_a(x) \coloneqq f(x) - \langle a,x\rangle$。则对几乎所有 $a\in\R^N$（除去一个 Lebesgue 零测集），$f_a$ 都是 Morse 函数。特别地，当 $M$ 紧致时，Morse 函数在 $C^\infty(M)$ 中按 $C^2$ 拓扑稠密（事实上开且稠密）。
 \end{proposition}
 
 \begin{proof}
-用可数个局部坐标图卡 $\{U_\alpha\}$ 覆盖 $M$，使每块图卡中坐标投影 $\pi_\alpha\colon\R^N\to\R^n$（取某 $n$ 个标准坐标分量，不妨设为 $(x^1,\dots,x^n)$）限制在 $U_\alpha$ 上为光滑嵌入。将其余坐标写为 $(x^{n+1},\dots,x^N) = \psi(x^1,\dots,x^n)$，并将 $a=(a',a'')\in\R^n\times\R^{N-n}$ 拆分。固定 $a''\in\R^{N-n}$，记 $g_{a''}(x^1,\dots,x^n) := f(x',\psi(x')) - \langle a'',\psi(x')\rangle$，则
+用可数个局部坐标图卡 $\{U_\alpha\}$ 覆盖 $M$，使每块图卡中坐标投影 $\pi_\alpha\colon\R^N\to\R^n$（取某 $n$ 个标准坐标分量，不妨设为 $(x^1,\dots,x^n)$）限制在 $U_\alpha$ 上为光滑嵌入。将其余坐标写为 $(x^{n+1},\dots,x^N) = \psi(x^1,\dots,x^n)$，并将 $a=(a',a'')\in\R^n\times\R^{N-n}$ 拆分。固定 $a''\in\R^{N-n}$，记 $g_{a''}(x^1,\dots,x^n) \coloneqq f(x',\psi(x')) - \langle a'',\psi(x')\rangle$，则
 \[
   f_a(x',\psi(x')) = g_{a''}(x') - \sum_{i=1}^n a_i x^i.
 \]
-于是点 $x'\in\pi_\alpha(U_\alpha)$ 是 $f_a$ 的临界点当且仅当 $\nabla g_{a''}(x') = a'$，且该临界点退化当且仅当 $\det D(\nabla g_{a''})(x') = 0$，即 $a'$ 是光滑映射 $\nabla g_{a''}\colon \pi_\alpha(U_\alpha)\to\R^n$ 的临界值！由 Sard 定理（第~1 章），对每个固定的 $a''$，使 $f_a|_{U_\alpha}$ 含退化临界点的 $a'\in\R^n$ 构成零测集；再由 Fubini 定理，对应的 $a\in\R^N$ 在 $\R^N$ 中零测。对可数个图卡 $U_\alpha$ 取并仍为零测集，故几乎所有 $a\in\R^N$ 均给出 Morse 函数 $f_a$。当 $M$ 紧致时 $\|\langle a,x\rangle|_M\|_{C^2}=O(|a|)$，取 $a\to 0$ 即得 $C^2$ 稠密性。
+于是点 $x'\in\pi_\alpha(U_\alpha)$ 是 $f_a$ 的临界点当且仅当 $\nabla g_{a''}(x') = a'$，且该临界点退化当且仅当 $\det D(\nabla g_{a''})(x') = 0$，即 $a'$ 是光滑映射 $\nabla g_{a''}\colon \pi_\alpha(U_\alpha)\to\R^n$ 的临界值。由 Sard 定理（第~1 章），对每个固定的 $a''$，使 $f_a|_{U_\alpha}$ 含退化临界点的 $a'\in\R^n$ 构成零测集；再由 Fubini 定理，对应的 $a\in\R^N$ 在 $\R^N$ 中零测。对可数个图卡 $U_\alpha$ 取并仍为零测集，故几乎所有 $a\in\R^N$ 均给出 Morse 函数 $f_a$。当 $M$ 紧致时 $\|\langle a,x\rangle|_M\|_{C^2}=O(|a|)$，取 $a\to 0$ 即得 $C^2$ 稠密性。
 \end{proof}
 
 % ============================================================================
 \section{句柄附着、CW 重构与 Morse 不等式}\label{sec:ch17-handle-ineq}
 % ============================================================================
 
-设 $f\colon M^n\to\R$ 为光滑函数，记其子水平集为 $M^a := f^{-1}((-\infty,a])$。当 $M$ 紧致时，所有 $M^a$ 自动紧致。下面两条基本定理完整刻画 $M^a$ 随水平值 $a$ 递增时的光滑与同伦演变。
+设 $f\colon M^n\to\R$ 为光滑函数，记其子水平集为 $M^a \coloneqq f^{-1}((-\infty,a])$。当 $M$ 紧致时，所有 $M^a$ 自动紧致。下面两条基本定理完整刻画 $M^a$ 随水平值 $a$ 递增时的光滑与同伦演变。
 
 \begin{theorem}[第一 Morse 基本定理：无临界值的微分同胚]\label{thm:ch17-first-morse}
 设 $a<b$ 使闭带状区域 $f^{-1}([a,b])$ 紧致且不含 $f$ 的临界点。则 $M^b$ 微分同胚于 $M^a$，且 $M^a$ 是 $M^b$ 的强形变收缩核。
@@ -353,7 +353,7 @@ Morse 函数不仅存在，而且在函数空间中几乎无处不在：
 \begin{proof}
 在 $M$ 上任取一个 Riemann 度规 $g$。因 $f^{-1}([a,b])$ 紧致且与闭集 $\Crit(f)$ 不交，存在包含 $f^{-1}([a,b])$ 的相对紧开集 $W$ 使 $\overline{W}\cap\Crit(f)=\emptyset$，故在 $\overline{W}$ 上 $|\grad f|_g^2 \ge \delta > 0$。取光滑隆起函数 $\rho\colon M\to[0,1]$，使 $\rho|_{f^{-1}([a,b])}\equiv 1$ 且 $\supp(\rho)\subset W$，定义紧支光滑向量场
 \[
-  V := -\rho\,\frac{\grad f}{|\grad f|_g^2} \in \XX_c(M).
+  V \coloneqq -\rho\,\frac{\grad f}{|\grad f|_g^2} \in \XX_c(M).
 \]
 由于 $V$ 紧支，它生成定义在全时间 $\R$ 上的单参数微分同胚群 $\Phi_t\colon M\to M$。对任意 $x\in M$，沿轨线有
 \[
@@ -363,7 +363,7 @@ Morse 函数不仅存在，而且在函数空间中几乎无处不在：
 
 进一步，定义连续映射 $R\colon M^b\times[0,1]\to M^b$ 为
 \[
-  R(x,s) := \begin{cases}
+  R(x,s) \coloneqq \begin{cases}
     x, & f(x)\le a, \\
     \Phi_{s(f(x)-a)}(x), & a\le f(x)\le b.
   \end{cases}
@@ -371,7 +371,7 @@ Morse 函数不仅存在，而且在函数空间中几乎无处不在：
 直接检验 $R(\cdot,0)=\id_{M^b}$，$R(M^b,1)\subset M^a$，且对所有 $x\in M^a$ 有 $R(x,s)=x$，故 $M^a$ 是 $M^b$ 的强形变收缩核。
 \end{proof}
 
-当 $a$ 越过一个临界值时，子水平集的拓扑发生精确的手术跃迁。称 $H^{\lambda,n} := D^\lambda\times D^{n-\lambda}$ 为\term{$n$ 维 $\lambda$-句柄}，其边界分为附着部 $\partial_- H^{\lambda,n} = \partial D^\lambda\times D^{n-\lambda}$ 与自由部 $\partial_+ H^{\lambda,n} = D^\lambda\times \partial D^{n-\lambda}$，其中 $D^\lambda\times\{0\}$ 称为句柄的\term{核}（core）。
+当 $a$ 越过一个临界值时，子水平集的拓扑发生精确的手术跃迁。称 $H^{\lambda,n} \coloneqq D^\lambda\times D^{n-\lambda}$ 为\term{$n$ 维 $\lambda$-句柄}，其边界分为附着部 $\partial_- H^{\lambda,n} = \partial D^\lambda\times D^{n-\lambda}$ 与自由部 $\partial_+ H^{\lambda,n} = D^\lambda\times \partial D^{n-\lambda}$，其中 $D^\lambda\times\{0\}$ 称为句柄的\term{核}（core）。
 
 \begin{theorem}[第二 Morse 基本定理：胞腔与句柄附着]\label{thm:ch17-second-morse}
 \idxtarget{idx:ch17-handle-attachment}
@@ -395,10 +395,10 @@ Morse 函数不仅存在，而且在函数空间中几乎无处不在：
 \]
 （因曲线从 $(0,\mu(0))$ 降至 $(2\varepsilon,0)$ 仅需平均斜率大于 $-1/2$，例如取 $\mu(0)=\frac{3}{2}\varepsilon$ 即可满足 $-1<\mu'\le 0$。）定义修正光滑函数 $F\colon M\to\R$：在 $U$ 内令
 \[
-  F(y) := f(y) - \mu\bigl(|y_-|^2 + 2|y_+|^2\bigr)
+  F(y) \coloneqq f(y) - \mu\bigl(|y_-|^2 + 2|y_+|^2\bigr)
   = c - |y_-|^2 + |y_+|^2 - \mu\bigl(|y_-|^2 + 2|y_+|^2\bigr),
 \]
-在 $M\setminus U$ 上令 $F:=f$。记 $\xi := |y_-|^2 + 2|y_+|^2$，则 $F$ 具有四条关键性质：
+在 $M\setminus U$ 上令 $F\coloneqq f$。记 $\xi \coloneqq |y_-|^2 + 2|y_+|^2$，则 $F$ 具有四条关键性质：
 \begin{enumerate}[label=(\roman*)]
   \item \textbf{不产生新临界点}：在 $U$ 内直接求微分，
   \[
@@ -406,12 +406,12 @@ Morse 函数不仅存在，而且在函数空间中几乎无处不在：
             + 2\bigl(1-2\mu'(\xi)\bigr)\sum_{j=\lambda+1}^n y^j\dd y^j.
   \]
   因 $-1<\mu'(\xi)\le 0$，故 $1+\mu'(\xi)>0$ 且 $1-2\mu'(\xi)\ge 1>0$，于是 $\dd F=0$ 在 $U$ 内仅在 $y=0$（即 $p$）成立，故 $\Crit(F)=\Crit(f)$。
-  \item \textbf{高层子水平集重合}：因 $F\le f$，总有 $M^{c+\varepsilon}\subseteq F^{-1}((-\infty,c+\varepsilon])$；反之，若 $F(y)\le c+\varepsilon$ 且 $\xi<2\varepsilon$，则 $f(y)=c-|y_-|^2+|y_+|^2 \le c+\frac{1}{2}\xi < c+\varepsilon$，故精确有 $\{F\le c+\varepsilon\} = M^{c+\varepsilon}$！
-  \item \textbf{越过临界值}：因 $F(p)=c-\mu(0)<c-\varepsilon$，区域 $F^{-1}([c-\varepsilon,c+\varepsilon])$ 紧致且不含 $F$ 的任何临界点！应用定理~\ref{thm:ch17-first-morse} 于 $F$，立即得到微分同胚与强形变收缩
+  \item \textbf{高层子水平集重合}：因 $F\le f$，总有 $M^{c+\varepsilon}\subseteq F^{-1}((-\infty,c+\varepsilon])$；反之，若 $F(y)\le c+\varepsilon$ 且 $\xi<2\varepsilon$，则 $f(y)=c-|y_-|^2+|y_+|^2 \le c+\frac{1}{2}\xi < c+\varepsilon$，故精确有 $\{F\le c+\varepsilon\} = M^{c+\varepsilon}$。
+  \item \textbf{越过临界值}：因 $F(p)=c-\mu(0)<c-\varepsilon$，区域 $F^{-1}([c-\varepsilon,c+\varepsilon])$ 紧致且不含 $F$ 的任何临界点。应用定理~\ref{thm:ch17-first-morse} 于 $F$，立即得到微分同胚与强形变收缩
   \[
     M^{c+\varepsilon} = \{F\le c+\varepsilon\} \cong \{F\le c-\varepsilon\}.
   \]
-  \item \textbf{强形变收缩至胞腔附着与句柄识别}：记核心 $\lambda$-胞腔 $e^\lambda := \{(y_-,0)\in U \mid |y_-|^2\le \varepsilon\}$，其边界 $\partial e^\lambda = \{|y_-|^2=\varepsilon,y_+=0\}\subset \{f=c-\varepsilon\}=\partial M^{c-\varepsilon}$。检验 $e^\lambda\subset \{F\le c-\varepsilon\}$：因 $F(y_-,0)=c-|y_-|^2-\mu(|y_-|^2)$，其对 $|y_-|^2$ 的导数为 $-(1+\mu')<0$，而在 $|y_-|^2=0$ 处 $F(0)=c-\mu(0)<c-\varepsilon$，故沿 $e^\lambda$ 恒有 $F\le c-\varepsilon$。最后，记 $H := \overline{\{F\le c-\varepsilon\}\setminus M^{c-\varepsilon}}$；因在 $\xi\ge 2\varepsilon$ 处 $F=f$，故 $H\subset\{\xi\le 2\varepsilon\}\subset U$，且 $H\subset\{f\ge c-\varepsilon\}$。注意 $\partial F/\partial(|y_+|^2) = 1-2\mu'(\xi)>0$，故缩小 $|y_+|$ 时 $F$ 与 $f$ 均不增。对 $t\in[0,1]$ 定义 $r_t$：在 $M^{c-\varepsilon}$ 上恒等；在 $H\cap\{|y_-|^2\le\varepsilon\}$ 上令 $r_t(y_-,y_+) := (y_-,ty_+)$，此时 $f(y_-,ty_+)\ge c-|y_-|^2\ge c-\varepsilon$，$t=0$ 时落在 $e^\lambda$ 上；在 $H\cap\{|y_-|^2\ge\varepsilon\}$ 上（此处 $f\ge c-\varepsilon$ 给出 $|y_+|^2\ge|y_-|^2-\varepsilon$）令 $r_t(y_-,y_+) := (y_-,s_t y_+)$，其中 $s_t := t+(1-t)\bigl((|y_-|^2-\varepsilon)/|y_+|^2\bigr)^{1/2}\in[0,1]$，即把 $|y_+|$ 线性缩至 $(|y_-|^2-\varepsilon)^{1/2}$，$t=0$ 时恰落在 $\{f=c-\varepsilon\}=\partial M^{c-\varepsilon}$ 上。两种情形在 $|y_-|^2=\varepsilon$ 处吻合，且在 $H\cap\partial M^{c-\varepsilon}$ 上 $s_t\equiv 1$，故 $r_t$ 连续、$r_1=\id$、$r_t$ 在 $M^{c-\varepsilon}\cup e^\lambda$ 上恒等、$r_0$ 的像为 $M^{c-\varepsilon}\cup e^\lambda$。这就构造了 $\{F\le c-\varepsilon\}$ 到 $M^{c-\varepsilon}\cup e^\lambda$ 的强形变收缩，证毕 (1)。同时在径向坐标 $(r_-,r_+)=(|y_-|,|y_+|)$ 平面中，$H$ 恰为双曲线 $r_+^2-r_-^2\ge -\varepsilon$ 与光滑曲线 $r_+^2-r_-^2-\mu(r_-^2+2r_+^2)\le -\varepsilon$ 所夹区域，它同胚（棱角光滑化后微分同胚）于 $D^\lambda\times D^{n-\lambda}$，从而证毕 (2)。
+  \item \textbf{强形变收缩至胞腔附着与句柄识别}：记核心 $\lambda$-胞腔 $e^\lambda \coloneqq \{(y_-,0)\in U \mid |y_-|^2\le \varepsilon\}$，其边界 $\partial e^\lambda = \{|y_-|^2=\varepsilon,y_+=0\}\subset \{f=c-\varepsilon\}=\partial M^{c-\varepsilon}$。检验 $e^\lambda\subset \{F\le c-\varepsilon\}$：因 $F(y_-,0)=c-|y_-|^2-\mu(|y_-|^2)$，其对 $|y_-|^2$ 的导数为 $-(1+\mu')<0$，而在 $|y_-|^2=0$ 处 $F(0)=c-\mu(0)<c-\varepsilon$，故沿 $e^\lambda$ 恒有 $F\le c-\varepsilon$。最后，记 $H \coloneqq \overline{\{F\le c-\varepsilon\}\setminus M^{c-\varepsilon}}$；因在 $\xi\ge 2\varepsilon$ 处 $F=f$，故 $H\subset\{\xi\le 2\varepsilon\}\subset U$，且 $H\subset\{f\ge c-\varepsilon\}$。注意 $\partial F/\partial(|y_+|^2) = 1-2\mu'(\xi)>0$，故缩小 $|y_+|$ 时 $F$ 与 $f$ 均不增。对 $t\in[0,1]$ 定义 $r_t$：在 $M^{c-\varepsilon}$ 上恒等；在 $H\cap\{|y_-|^2\le\varepsilon\}$ 上令 $r_t(y_-,y_+) \coloneqq (y_-,ty_+)$，此时 $f(y_-,ty_+)\ge c-|y_-|^2\ge c-\varepsilon$，$t=0$ 时落在 $e^\lambda$ 上；在 $H\cap\{|y_-|^2\ge\varepsilon\}$ 上（此处 $f\ge c-\varepsilon$ 给出 $|y_+|^2\ge|y_-|^2-\varepsilon$）令 $r_t(y_-,y_+) \coloneqq (y_-,s_t y_+)$，其中 $s_t \coloneqq t+(1-t)\bigl((|y_-|^2-\varepsilon)/|y_+|^2\bigr)^{1/2}\in[0,1]$，即把 $|y_+|$ 线性缩至 $(|y_-|^2-\varepsilon)^{1/2}$，$t=0$ 时恰落在 $\{f=c-\varepsilon\}=\partial M^{c-\varepsilon}$ 上。两种情形在 $|y_-|^2=\varepsilon$ 处吻合，且在 $H\cap\partial M^{c-\varepsilon}$ 上 $s_t\equiv 1$，故 $r_t$ 连续、$r_1=\id$、$r_t$ 在 $M^{c-\varepsilon}\cup e^\lambda$ 上恒等、$r_0$ 的像为 $M^{c-\varepsilon}\cup e^\lambda$。这就构造了 $\{F\le c-\varepsilon\}$ 到 $M^{c-\varepsilon}\cup e^\lambda$ 的强形变收缩，证毕 (1)。同时在径向坐标 $(r_-,r_+)=(|y_-|,|y_+|)$ 平面中，$H$ 恰为双曲线 $r_+^2-r_-^2\ge -\varepsilon$ 与光滑曲线 $r_+^2-r_-^2-\mu(r_-^2+2r_+^2)\le -\varepsilon$ 所夹区域，它同胚（棱角光滑化后微分同胚）于 $D^\lambda\times D^{n-\lambda}$，从而证毕 (2)。
 \end{enumerate}
 \end{proof}
 
@@ -427,14 +427,14 @@ Morse 函数不仅存在，而且在函数空间中几乎无处不在：
 \end{corollary}
 
 \begin{proof}
-(1) 按临界值递增顺序 $c_1<\cdots<c_\nu$ 逐一应用定理~\ref{thm:ch17-first-morse} 与~\ref{thm:ch17-second-morse}，并对 $M^{c_i-\varepsilon}$ 已同伦等价的 CW 复形 $K_{i-1}$ 用以下两条同伦论事实归纳：沿同伦的附着映射黏合胞腔所得空间同伦等价；附着映射 $\partial D^\lambda\to K_{i-1}$ 由胞腔逼近定理可同伦到 $(\lambda-1)$-骨架内。于是每步得到多一个 $\lambda$-胞腔的 CW 复形 $K_i\simeq M^{c_i+\varepsilon}$。
+(1) 按临界值递增顺序 $c_1<\cdots<c_\nu$ 逐一应用定理~\ref{thm:ch17-first-morse} 与~\ref{thm:ch17-second-morse}，并对 $M^{c_i-\varepsilon}$ 已同伦等价的 CW 复形 $K_{i-1}$ 用以下两条同伦论事实归纳：沿同伦的附着映射粘合胞腔所得空间同伦等价；附着映射 $\partial D^\lambda\to K_{i-1}$ 由胞腔逼近定理可同伦到 $(\lambda-1)$-骨架内。于是每步得到多一个 $\lambda$-胞腔的 CW 复形 $K_i\simeq M^{c_i+\varepsilon}$。
 
-(2) $f$ 在紧流形 $M$ 上必取到全局极小值 $a$ 与全局极大值 $b$，此二点恰为全部临界点，指标必分别为 $0$ 与 $n$。取充分小 $\varepsilon>0$，由 Morse 引理知 $M^{a+\varepsilon}\cong D^n$ 且 $M\setminus\operatorname{int}(M^{b-\varepsilon}) = \{f\ge b-\varepsilon\}\cong D^n$。又区间 $[a+\varepsilon,b-\varepsilon]$ 不含临界值，由定理~\ref{thm:ch17-first-morse} 知 $M^{b-\varepsilon}\cong M^{a+\varepsilon}\cong D^n$。于是 $M$ 由两个闭 $n$-球盘 $D_-^n,D_+^n$ 沿边界球面经某个微分同胚 $\varphi\colon\partial D_+^n\to\partial D_-^n$ 黏合而成。将 $\varphi$ 径向锥延拓为同胚 $\tilde\varphi\colon D_+^n\to D_+^n$（令 $\tilde\varphi(r\theta)=r\varphi(\theta)$），即构造出 $M = D_-^n\cup_\varphi D_+^n \approx D_-^n\cup_{\id} D_+^n \approx S^n$ 的同胚！
+(2) $f$ 在紧流形 $M$ 上必取到全局极小值 $a$ 与全局极大值 $b$，此二点恰为全部临界点，指标必分别为 $0$ 与 $n$。取充分小 $\varepsilon>0$，由 Morse 引理知 $M^{a+\varepsilon}\cong D^n$ 且 $M\setminus\operatorname{int}(M^{b-\varepsilon}) = \{f\ge b-\varepsilon\}\cong D^n$。又区间 $[a+\varepsilon,b-\varepsilon]$ 不含临界值，由定理~\ref{thm:ch17-first-morse} 知 $M^{b-\varepsilon}\cong M^{a+\varepsilon}\cong D^n$。于是 $M$ 由两个闭 $n$-球盘 $D_-^n,D_+^n$ 沿边界球面经某个微分同胚 $\varphi\colon\partial D_+^n\to\partial D_-^n$ 粘合而成。将 $\varphi$ 径向锥延拓为同胚 $\tilde\varphi\colon D_+^n\to D_+^n$（令 $\tilde\varphi(r\theta)=r\varphi(\theta)$），即构造出 $M = D_-^n\cup_\varphi D_+^n \approx D_-^n\cup_{\id} D_+^n \approx S^n$ 的同胚。
 \end{proof}
 
-注意 Reeb 定理中的锥延拓 $\tilde\varphi$ 在原点处仅保证连续而未必光滑：在高维（如 $n=7$）时，存在由非平凡 $\varphi\in\Diff(S^6)$ 黏合而成的\term{怪球}（exotic sphere，见第~12 章），它们同胚于 $S^7$ 且允许仅含 $2$ 个临界点的 Morse 函数，却不微分同胚于标准 $S^7$！
+注意 Reeb 定理中的锥延拓 $\tilde\varphi$ 在原点处仅保证连续而未必光滑：在高维（如 $n=7$）时，存在由非平凡 $\varphi\in\Diff(S^6)$ 粘合而成的\term{怪球}（exotic sphere，见第~12 章），它们同胚于 $S^7$ 且允许仅含 $2$ 个临界点的 Morse 函数，却不微分同胚于标准 $S^7$。
 
-接下来将句柄分解翻译为同调的定量界限。对任意域 $\mathbb{F}$ 与有限维分次向量空间 $A_\bullet=\bigoplus_{k\ge 0} A_k$，记其 Poincar\'e 多项式为 $P_{A_\bullet}(t) := \sum_{k\ge 0} (\dim_{\mathbb{F}} A_k)t^k$。
+接下来将句柄分解翻译为同调的定量界限。对任意域 $\mathbb{F}$ 与有限维分次向量空间 $A_\bullet=\bigoplus_{k\ge 0} A_k$，记其 Poincar\'e 多项式为 $P_{A_\bullet}(t) \coloneqq \sum_{k\ge 0} (\dim_{\mathbb{F}} A_k)t^k$。
 
 \begin{lemma}[长正合列的次可加性]\label{lem:ch17-subadd}
 设 $\cdots\to A_k \xrightarrow{i_k} B_k \xrightarrow{j_k} C_k \xrightarrow{\partial_k} A_{k-1}\to\cdots$ 是有限维分次 $\mathbb{F}$-向量空间的长正合列（当 $k<0$ 或 $k>n$ 时各项为零）。则存在非负整系数多项式 $Q(t)$ 使得
@@ -456,12 +456,12 @@ Morse 函数不仅存在，而且在函数空间中几乎无处不在：
   = \sum_{k\ge 0} (\alpha_k + \alpha_{k-1})t^k
   = (1+t)\sum_{k\ge 0}\alpha_k t^k,
 \]
-其中 $Q(t) := \sum_{k\ge 0}\alpha_k t^k$ 具有非负整数系数。
+其中 $Q(t) \coloneqq \sum_{k\ge 0}\alpha_k t^k$ 具有非负整数系数。
 \end{proof}
 
 \begin{theorem}[强、弱 Morse 不等式与 Euler 示性数]\label{thm:ch17-morse-ineq}
 \idxtarget{idx:ch17-morse-inequalities}
-设 $f\colon M^n\to\R$ 为闭流形上的 Morse 函数，$c_k(f)$ 为指标为 $k$ 的临界点个数，$b_k(M;\mathbb{F})=\dim_{\mathbb{F}} H_k(M;\mathbb{F})$ 为任一系数域 $\mathbb{F}$ 下的 Betti 数。记 Morse 多项式 $P_f(t):=\sum_{k=0}^n c_k(f)t^k$ 与 Poincar\'e 多项式 $P_M(t):=\sum_{k=0}^n b_k(M;\mathbb{F})t^k$。则存在非负整系数多项式 $Q(t)=\sum_{k=0}^{n-1} q_k t^k$ 满足
+设 $f\colon M^n\to\R$ 为闭流形上的 Morse 函数，$c_k(f)$ 为指标为 $k$ 的临界点个数，$b_k(M;\mathbb{F})=\dim_{\mathbb{F}} H_k(M;\mathbb{F})$ 为任一系数域 $\mathbb{F}$ 下的 Betti 数。记 Morse 多项式 $P_f(t)\coloneqq\sum_{k=0}^n c_k(f)t^k$ 与 Poincar\'e 多项式 $P_M(t)\coloneqq\sum_{k=0}^n b_k(M;\mathbb{F})t^k$。则存在非负整系数多项式 $Q(t)=\sum_{k=0}^{n-1} q_k t^k$ 满足
 \begin{equation}\label{eq:ch17-morse-poly}
   P_f(t) - P_M(t) = (1+t)Q(t).
 \end{equation}
@@ -474,7 +474,7 @@ Morse 函数不仅存在，而且在函数空间中几乎无处不在：
 \end{theorem}
 
 \begin{proof}
-设 $f$ 的全部不同临界值为 $v_1 < v_2 < \cdots < v_\nu$。取正则值 $t_0 < v_1 < t_1 < v_2 < \cdots < v_\nu < t_\nu$，并记过滤子流形 $M_i := M^{t_i}$（故 $M_0=\emptyset$，$M_\nu=M$）。对每个 $1\le i\le \nu$，偶 $(M_i,M_{i-1})$ 诱导同调长正合列
+设 $f$ 的全部不同临界值为 $v_1 < v_2 < \cdots < v_\nu$。取正则值 $t_0 < v_1 < t_1 < v_2 < \cdots < v_\nu < t_\nu$，并记过滤子流形 $M_i \coloneqq M^{t_i}$（故 $M_0=\emptyset$，$M_\nu=M$）。对每个 $1\le i\le \nu$，偶 $(M_i,M_{i-1})$ 诱导同调长正合列
 \[
   \cdots \to H_k(M_{i-1}) \to H_k(M_i) \to H_k(M_i,M_{i-1}) \to H_{k-1}(M_{i-1})\to\cdots
 \]
@@ -482,11 +482,11 @@ Morse 函数不仅存在，而且在函数空间中几乎无处不在：
 \[
   P_{M_{i-1}}(t) + P_{M_i,M_{i-1}}(t) - P_{M_i}(t) = (1+t)Q_i(t).
 \]
-对 $i=1,\dots,\nu$ 作望远镜求和，结合 $P_{M_0}=0$ 与 $P_{M_\nu}=P_M$，令 $Q(t):=\sum_{i=1}^\nu Q_i(t)$ 得
+对 $i=1,\dots,\nu$ 作望远镜求和，结合 $P_{M_0}=0$ 与 $P_{M_\nu}=P_M$，令 $Q(t)\coloneqq\sum_{i=1}^\nu Q_i(t)$ 得
 \[
   \sum_{i=1}^\nu P_{M_i,M_{i-1}}(t) - P_M(t) = (1+t)Q(t).
 \]
-另一方面，记 $\Crit_i := \Crit(f)\cap f^{-1}(v_i)$。由定理~\ref{thm:ch17-second-morse} 及奇异同调的切除定理（第~10 章），相对同调分解为句柄核心胞腔之直和：
+另一方面，记 $\Crit_i \coloneqq \Crit(f)\cap f^{-1}(v_i)$。由定理~\ref{thm:ch17-second-morse} 及奇异同调的切除定理（第~10 章），相对同调分解为句柄核心胞腔之直和：
 \[
   H_*(M_i,M_{i-1};\mathbb{F})
   \cong \bigoplus_{p\in\Crit_i} H_*(D^{\lambda(p)},\partial D^{\lambda(p)};\mathbb{F}).
@@ -504,14 +504,14 @@ Morse 函数不仅存在，而且在函数空间中几乎无处不在：
   \item \textbf{环面 $T^2$}：倾斜放置于 $\R^3$ 中的高度函数恰有 $1$ 个极小、$2$ 个鞍点、$1$ 个极大（见第~\ref{sec:ch17-code} 节数值检验），$P_h(t)=1+2t+t^2=P_{T^2}(t)$，亦完美。
   \item \textbf{复射影空间 $\CP^n$}：在齐次坐标 $[z_0:\cdots:z_n]$ 下定义
   \[
-    f([z_0:\cdots:z_n]) := \frac{\sum_{j=0}^n j\,|z_j|^2}{\sum_{j=0}^n |z_j|^2}.
+    f([z_0:\cdots:z_n]) \coloneqq \frac{\sum_{j=0}^n j\,|z_j|^2}{\sum_{j=0}^n |z_j|^2}.
   \]
   在仿射图卡 $V_k=\{z_k\neq 0\}$ 上取坐标 $v_j = z_j/z_k$（$j\neq k$），展开得
   \[
     f|_{V_k}(v) = \frac{k + \sum_{j\neq k} j|v_j|^2}{1 + \sum_{j\neq k}|v_j|^2}
     = k + \sum_{j\neq k}(j-k)|v_j|^2 + O(|v|^4).
   \]
-  求微分易见 $f$ 在 $V_k$ 中仅有唯一临界点 $p_k=(0,\dots,0)$（即 $[0:\cdots:1:\cdots:0]$）；写 $v_j=x_j+iy_j$，Hessian 为 $2\sum_{j\neq k}(j-k)(x_j^2+y_j^2)$，对每个 $j<k$ 贡献 $2$ 个负特征值，故 $\lambda(p_k)=2k$（$k=0,1,\dots,n$）。因此 $P_f(t) = 1 + t^2 + t^4 + \cdots + t^{2n}$。由于所有奇数次项系数 $c_{2m+1}=0$，在 $P_f(t)-P_{\CP^n}(t)=(1+t)Q(t)$ 中若 $Q\neq 0$ 则必在某奇数次出现正项导致矛盾，故 $Q\equiv 0$！无需任何繁琐胞腔黏合计算，立得 $\CP^n$ 在任意域 $\mathbb{F}$ 上的全部 Betti 数：
+  求微分易见 $f$ 在 $V_k$ 中仅有唯一临界点 $p_k=(0,\dots,0)$（即 $[0:\cdots:1:\cdots:0]$）；写 $v_j=x_j+iy_j$，Hessian 为 $2\sum_{j\neq k}(j-k)(x_j^2+y_j^2)$，对每个 $j<k$ 贡献 $2$ 个负特征值，故 $\lambda(p_k)=2k$（$k=0,1,\dots,n$）。因此 $P_f(t) = 1 + t^2 + t^4 + \cdots + t^{2n}$。由于所有奇数次项系数 $c_{2m+1}=0$，在 $P_f(t)-P_{\CP^n}(t)=(1+t)Q(t)$ 中若 $Q\neq 0$ 则必在某奇数次出现正项导致矛盾，故 $Q\equiv 0$。无需任何繁琐胞腔粘合计算，立得 $\CP^n$ 在任意域 $\mathbb{F}$ 上的全部 Betti 数：
   \[
     P_{\CP^n,\mathbb{F}}(t) = 1 + t^2 + t^4 + \cdots + t^{2n}.
   \]
@@ -520,10 +520,10 @@ Morse 函数不仅存在，而且在函数空间中几乎无处不在：
 
 \begin{masterbox}[从 Hodge 与 Morse 到 Morse--Smale 复形、Floer 同调与 Witten 形变]
 \idxtarget{idx:ch17-morse-complex}
-Hodge 理论与 Morse 理论看似一静一动，却在两个更深层面上完全合流：
+Hodge 理论与 Morse 理论看似分别来自分析与拓扑两个方向，但在以下两方面密切贯通：
 \begin{enumerate}[label=(\arabic*)]
-  \item \textbf{Morse--Smale 链复形与无穷维推广}：选取度规 $g$ 使任意临界点 $p,q$ 的不稳定流形 $W^u(p)$（$-\grad f$ 离开 $p$ 的流线簇）与稳定流形 $W^s(q)$（流入 $q$ 的流线簇）横截相交（$W^u(p)\pitchfork W^s(q)$，称为 Morse--Smale 条件）。记 $C_k^{\mathrm{Morse}}(f):=\bigoplus_{\lambda(p)=k}\Z\cdot p$，当 $\lambda(p)-\lambda(q)=1$ 时统计带定向符号的负梯度流线数 $n(p,q)$，定义边缘算子 $\partial p := \sum_{\lambda(q)=k-1} n(p,q)\,q$。可证 $\partial^2=0$（来自二维流线模空间的紧化边界），且其同调 $H_*(C_\bullet^{\mathrm{Morse}}(f),\partial)\cong H_*(M;\Z)$！第~12 章的 $h$-配边定理正是通过抵消相邻指标临界点间的唯一梯度流线得以实现；而第~8 章的辛 Floer 同调，则将此框架推广至自由环路空间上的辛作用量泛函。
-  \item \textbf{Witten 超对称形变}：对参数 $t>0$ 构造共轭外微分 $\dd_t := e^{-tf}\dd e^{tf} = \dd + t\,\dd f\wedge$ 及其形变 Hodge--Laplacian $\Delta_t = \dd_t\dd_t^* + \dd_t^*\dd_t = \Delta + t^2|\dd f|^2 + t(\LieL_{\grad f} + \LieL_{\grad f}^*)$。其核维数 $\dim\ker\Delta_t|_{\Omega^k} = b_k(M)$ 恒定不变；当 $t\to+\infty$ 时，势能项 $t^2|\dd f|^2$ 将低能本征态局域化到 $\Crit(f)$ 附近，每个指标为 $k$ 的临界点恰好给出一个近似零模（量子谐振子基态），高阶量子隧穿（瞬子）矩阵元恰好重现 Morse--Smale 边界算子 $\partial$——Hodge 理论的椭圆分析与 Morse 理论的临界点拓扑由此彻底贯通。
+  \item \textbf{Morse--Smale 链复形与无穷维推广}：选取度规 $g$ 使任意临界点 $p,q$ 的不稳定流形 $W^u(p)$（$-\grad f$ 离开 $p$ 的流线簇）与稳定流形 $W^s(q)$（流入 $q$ 的流线簇）横截相交（$W^u(p)\pitchfork W^s(q)$，称为 Morse--Smale 条件）。记 $C_k^{\mathrm{Morse}}(f)\coloneqq\bigoplus_{\lambda(p)=k}\Z\cdot p$，当 $\lambda(p)-\lambda(q)=1$ 时统计带定向符号的负梯度流线数 $n(p,q)$，定义边缘算子 $\partial p \coloneqq \sum_{\lambda(q)=k-1} n(p,q)\,q$。可证 $\partial^2=0$（来自二维流线模空间的紧化边界），且其同调 $H_*(C_\bullet^{\mathrm{Morse}}(f),\partial)\cong H_*(M;\Z)$。第~12 章的 $h$-配边定理正是通过抵消相邻指标临界点间的唯一梯度流线得以实现；而第~8 章的辛 Floer 同调，则将此框架推广至自由环路空间上的辛作用量泛函。
+  \item \textbf{Witten 超对称形变}：对参数 $t>0$ 构造共轭外微分 $\dd_t \coloneqq e^{-tf}\dd e^{tf} = \dd + t\,\dd f\wedge$ 及其形变 Hodge--Laplacian $\Delta_t = \dd_t\dd_t^* + \dd_t^*\dd_t = \Delta + t^2|\dd f|^2 + t(\LieL_{\grad f} + \LieL_{\grad f}^*)$。其核维数 $\dim\ker\Delta_t|_{\Omega^k} = b_k(M)$ 恒定不变；当 $t\to+\infty$ 时，势能项 $t^2|\dd f|^2$ 将低能本征态局部化到 $\Crit(f)$ 附近，每个指标为 $k$ 的临界点恰好给出一个近似零模（量子谐振子基态），高阶量子隧穿（瞬子）矩阵元恰好重现 Morse--Smale 边界算子 $\partial$——Hodge 理论的椭圆分析与 Morse 理论的临界点拓扑由此贯通。
 \end{enumerate}
 \end{masterbox}
 
@@ -537,7 +537,7 @@ Hodge 理论与 Morse 理论看似一静一动，却在两个更深层面上完�
   h_\alpha(\theta,\phi)
   = (R + r\cos\phi)\sin\theta\sin\alpha + r\sin\phi\cos\alpha,
 \]
-用多初值牛顿法（\texttt{scipy.optimize.root}）搜寻全部临界点，并由 Hessian 矩阵的特征值符号读出 Morse 指标分布 $(c_0,c_1,c_2)$，同时在 $40\times 40$ 周期网格上计算子水平集 $M^a=\{h_\alpha\le a\}$ 的连通分支数 $b_0(M^a)$ 与网格 Euler 示性数 $\chi(M^a)=V-E+F$；类似地在球极投影图卡中检验 $S^2$ 的高度函数。随后在 $M=64$ 离散周期网格 $S^1$ 上用最小二乘求解离散 Hodge 正交分解 $\omega = h + \dd f$（$1$-形式）。
+用多初值 Newton 法（\texttt{scipy.optimize.root}）搜寻全部临界点，并由 Hessian 矩阵的特征值符号读出 Morse 指标分布 $(c_0,c_1,c_2)$，同时在 $40\times 40$ 周期网格上计算子水平集 $M^a=\{h_\alpha\le a\}$ 的连通分支数 $b_0(M^a)$ 与网格 Euler 示性数 $\chi(M^a)=V-E+F$；类似地在球极投影图卡中检验 $S^2$ 的高度函数。随后在 $M=64$ 离散周期网格 $S^1$ 上用最小二乘求解离散 Hodge 正交分解 $\omega = h + \dd f$（$1$-形式）。
 \end{codemirror}
 
 \begin{pythoncode}
@@ -657,13 +657,13 @@ print(f'S1 <h,df>={np.dot(h1,df):.2e}, '
 
 \item \med （最小能量调和代表元）设 $(M,g)$ 为闭定向 Riemann 流形。证明：
   (1) 若 $\alpha\in\Omega^k(M)$ 闭，则其 Hodge 分解退化为 $\alpha = H\alpha + \dd\mu$；若 $\alpha$ 余闭，则退化为 $\alpha = H\alpha + \dd^*\nu$。
-  (2) 在固定 de Rham 上同调类 $[\alpha]\in H^k_{\dR}(M)$ 内，唯一调和代表元 $H\alpha$ 是 $L^2$-能量泛函 $E(\omega):=\int_M |\omega|^2\,\dd\Vol$ 的严格唯一全局极小值点。
+  (2) 在固定 de Rham 上同调类 $[\alpha]\in H^k_{\dR}(M)$ 内，唯一调和代表元 $H\alpha$ 是 $L^2$-能量泛函 $E(\omega)\coloneqq\int_M |\omega|^2\,\dd\Vol$ 的严格唯一全局极小值点。
 
 \item \med （空隙条件与完美 Morse 函数）设 $f\colon M\to\R$ 是闭流形上的 Morse 函数，且满足\term{空隙条件}（lacunary condition）：对任意临界点 $p,q\in\Crit(f)$，均有 $|\lambda(p)-\lambda(q)|\neq 1$。利用过滤子流形偶 $(M_i,M_{i-1})$ 的同调长正合列，通过归纳法证明：对任意系数域 $\mathbb{F}$，每个连接同态 $\partial\colon H_k(M_i,M_{i-1};\mathbb{F})\to H_{k-1}(M_{i-1};\mathbb{F})$ 均为零，从而 $f$ 是 $\mathbb{F}$-完美 Morse 函数。
 
 \item \hard （$\RP^n$ 上的 Morse 函数与系数域依赖性）取实数 $\lambda_0 < \lambda_1 < \cdots < \lambda_n$，在实射影空间 $\RP^n$ 上定义光滑函数
   \[
-    f([x_0:\cdots:x_n]) := \frac{\sum_{j=0}^n \lambda_j x_j^2}{\sum_{j=0}^n x_j^2}.
+    f([x_0:\cdots:x_n]) \coloneqq \frac{\sum_{j=0}^n \lambda_j x_j^2}{\sum_{j=0}^n x_j^2}.
   \]
   (1) 求出 $f$ 的全部临界点及其 Morse 指标，证明 $f$ 是 Morse 函数且 $P_f(t)=1+t+t^2+\cdots+t^n$。
   (2) 对比 $\mathbb{F}_2$ 与 $\Q$ 系数下 $\RP^n$ 的 Poincar\'e 多项式，验证 $f$ 在 $\mathbb{F}_2$ 上完美、在 $\Q$ 上（当 $n\ge 2$ 时）不完美，并显式写出满足 $P_f(t)-P_{\RP^n,\Q}(t)=(1+t)Q(t)$ 的多项式 $Q(t)$。

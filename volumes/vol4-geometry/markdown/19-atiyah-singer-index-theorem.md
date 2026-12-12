@@ -1,10 +1,10 @@
-# 第 19 章 整体几何的终极合流：Atiyah–Singer 指标定理
+# 第 19 章 整体几何的统一：Atiyah–Singer 指标定理
 
 > [!TIP] 从试水标本看局部曲率与整体维数差
 > 回顾全卷反复检验的四类试水标本，可以清晰地看到局部解析方程的解空间维数与整体拓扑不变量之间存在着紧密的对应：
 >
 > - 在圆周 $S^1$ 上，任何椭圆线性微分算子作用在周期函数空间上，其核维数与余核维数之差恒为零；但若引入 Hardy 投影构造非局部的 Toeplitz 算子，则其维数差等于符号函数缠绕数的相反数。
-> - 在二维球面 $S^2$ 上，一方面 Gauss 曲率积分 $\frac{1}{2\pi}\int_{S^2}K\,\mathrm{d} A = 2$ 精确等于 Euler 示性数 $\chi(S^2)$；另一方面，$S^2$ 允许正标量曲率度规，而正标量曲率会通过 Lichnerowicz 公式彻底消灭调和旋量。
+> - 在二维球面 $S^2$ 上，一方面 Gauss 曲率积分 $\frac{1}{2\pi}\int_{S^2}K\,\mathrm{d} A = 2$ 精确等于 Euler 示性数 $\chi(S^2)$；另一方面，$S^2$ 允许正标量曲率度规，而正标量曲率会通过 Lichnerowicz 公式排除非零调和旋量。
 > - 在平坦环面 $T^2$ 上，曲率恒为零，所有示性积分同时为零，恰与 $\chi(T^2)=0$ 以及旋量 Dirac 指标 $\widehat{A}(T^2)=0$ 吻合。
 > - 在实射影空间 ${\mathbb{RP}}^n$ 上，偶数维 ${\mathbb{RP}}^{2k}$ 不可定向，需提升至定向二重覆盖 $S^{2k}$ 计算特征积分；奇数维 ${\mathbb{RP}}^{2k+1}$ 虽可定向，但与 $S^1$ 一样，其上所有局部椭圆微分算子的解析指标皆为零。
 >
@@ -19,7 +19,7 @@
 设 $M$ 为 $n$ 维光滑流形，$E, F \to M$ 为 $M$ 上光滑复（或实）向量丛，记 $\Gamma(E) = C^\infty(M,E)$ 为光滑截面空间。对任意光滑函数 $f \in C^\infty(M)$，令 $\operatorname{ad}(f)$ 作用在线性映射 $P: \Gamma(E) \to \Gamma(F)$ 上为换位子
 
 $$
-\operatorname{ad}(f)P := [P, f] = P \circ m_f - m_f \circ P,
+\operatorname{ad}(f)P \coloneqq [P, f] = P \circ m_f - m_f \circ P,
 $$
 
 其中 $m_f$ 表示以 $f$ 做逐点数乘。
@@ -27,7 +27,7 @@ $$
 > [!NOTE] 定义 19.1（$m$ 阶线性微分算子）
 > 递归定义 $E$ 到 $F$ 的至多 $m$ 阶线性偏微分算子空间 $\mathrm{PDO}^{(m)}(E,F)$：
 >
-> 1. 零阶算子即丛同态：$\mathrm{PDO}^{(0)}(E,F) := \Gamma(\operatorname{Hom}(E,F))$，即满足对一切 $f\in C^\infty(M)$ 皆有 $\operatorname{ad}(f)P = 0$ 的线性算子；
+> 1. 零阶算子即丛同态：$\mathrm{PDO}^{(0)}(E,F) \coloneqq \Gamma(\operatorname{Hom}(E,F))$，即满足对一切 $f\in C^\infty(M)$ 皆有 $\operatorname{ad}(f)P = 0$ 的线性算子；
 > 2. 对 $m \ge 1$，规定 $\mathrm{PDO}^{(m)}(E,F)$ 为所有满足如下条件的线性映射 $P: \Gamma(E)\to\Gamma(F)$ 之集合：
 >
 > $$
@@ -58,7 +58,7 @@ $$
 >
 > $$
 > \sigma_m(P)(x_0,\xi)
->     := \frac{1}{m!}\bigl(\operatorname{ad}(f)^m P\bigr)\big|_{x_0} \in \operatorname{Hom}(E_{x_0}, F_{x_0}).
+>     \coloneqq \frac{1}{m!}\bigl(\operatorname{ad}(f)^m P\bigr)\big|_{x_0} \in \operatorname{Hom}(E_{x_0}, F_{x_0}).
 > $$
 >
 >   在局部坐标表示 $P = \sum_{|\alpha|\le m} A_\alpha(x)\partial^\alpha$ 中，有 $\sigma_m(P)(x,\xi) = \sum_{|\alpha|=m} A_\alpha(x)\,\xi^\alpha$。
@@ -74,7 +74,7 @@ $$
 \operatorname{ad}(f)\operatorname{ad}(g)P = [[P,g],f] = [[P,f],g] + [P,[f,g]] = \operatorname{ad}(g)\operatorname{ad}(f)P,
 $$
 
-故 $\operatorname{ad}(f_1)\cdots\operatorname{ad}(f_m)P$ 关于 $f_1,\dots,f_m$ 完全对称。为证其仅依赖 $\mathrm{d} f_j(x_0)$，因 $\operatorname{ad}(\text{常数})=0$，可先各减去常数使 $f_j(x_0)=g_j(x_0)=0$。逐个替换变量，仅需证明当 $Q := \operatorname{ad}(f_2)\cdots\operatorname{ad}(f_m)P \in \mathrm{PDO}^{(1)}$ 且 $\varphi = f_1-g_1$ 满足 $\varphi(x_0)=0,\ \mathrm{d}\varphi(x_0)=0$ 时，有 $(\operatorname{ad}(\varphi)Q)|_{x_0}=0$。在 $x_0$ 的局部坐标中应用 Hadamard 引理两次，可知凡在 $x_0$ 处函数值与一阶微分同为零的光滑函数皆可写成有限和 $\varphi = \sum_r \alpha_r\beta_r$，其中 $\alpha_r(x_0)=\beta_r(x_0)=0$。于是
+故 $\operatorname{ad}(f_1)\cdots\operatorname{ad}(f_m)P$ 关于 $f_1,\dots,f_m$ 完全对称。为证其仅依赖 $\mathrm{d} f_j(x_0)$，因 $\operatorname{ad}(\text{常数})=0$，可先各减去常数使 $f_j(x_0)=g_j(x_0)=0$。逐个替换变量，仅需证明当 $Q \coloneqq \operatorname{ad}(f_2)\cdots\operatorname{ad}(f_m)P \in \mathrm{PDO}^{(1)}$ 且 $\varphi = f_1-g_1$ 满足 $\varphi(x_0)=0,\ \mathrm{d}\varphi(x_0)=0$ 时，有 $(\operatorname{ad}(\varphi)Q)|_{x_0}=0$。在 $x_0$ 的局部坐标中应用 Hadamard 引理两次，可知凡在 $x_0$ 处函数值与一阶微分同为零的光滑函数皆可写成有限和 $\varphi = \sum_r \alpha_r\beta_r$，其中 $\alpha_r(x_0)=\beta_r(x_0)=0$。于是
 
 $$
 (\operatorname{ad}(\varphi)Q)\big|_{x_0}
@@ -168,14 +168,14 @@ $$
 > 1. **有限维性与正则性**：$\ker D \subset \Gamma(E)$ 与 $\ker D^* \subset \Gamma(F)$ 皆由光滑截面构成且维数有限，并有 $L^2$ 正交分解 $L^2(F) = \operatorname{im} D \oplus \ker D^*$（其中 $\operatorname{im} D$ 指 $D: H^m(E)\to L^2(F)$ 的闭值域）。于是 $D: H^{s+m}(E)\to H^s(F)$ 是 Fredholm 算子，其**解析指标**
 >
 > $$
-> \operatorname{ind}(D) := \dim\ker D - \dim\operatorname{coker} D = \dim\ker D - \dim\ker D^* \in {\mathbb{Z}}
+> \operatorname{ind}(D) \coloneqq \dim\ker D - \dim\operatorname{coker} D = \dim\ker D - \dim\ker D^* \in {\mathbb{Z}}
 > $$
 >
 >   良定且不依赖 $s$ 及度规选取。
 > 2. **紧扰动与低阶不变性**：若 $B \in \mathrm{PDO}^{(m-1)}(E,F)$ 为任意低阶微分算子，则 $D+B$ 仍椭圆且 $\operatorname{ind}(D+B) = \operatorname{ind}(D)$。
 > 3. **同伦不变性**：若 $\{D_t\}_{t\in[0,1]} \subset \mathrm{PDO}^{(m)}(E,F)$ 是一族系数连续依赖于 $t$ 的椭圆微分算子，则 $\operatorname{ind}(D_0) = \operatorname{ind}(D_1)$。特别地，$\operatorname{ind}(D)$ 仅取决于主符号 $\sigma_m(D)$ 在椭圆符号中的同伦类；允许伪微分算子后，它进一步仅取决于紧支 $K$-理论类 $[\sigma_m(D)] \in K(T^*M)$。
 
-**证明.** （1）由紧流形上的椭圆正则性与 Gå{}rding 先验估计（参见卷二·第 16 章），对任意 $s\in{\mathbb{R}}$ 存在常数 $C_s>0$ 使得
+**证明.** (1) 由紧流形上的椭圆正则性与 Gå{}rding 先验估计（参见卷二·第 16 章），对任意 $s\in{\mathbb{R}}$ 存在常数 $C_s>0$ 使得
 
 $$
 \|u\|_{H^{s+m}} \le C_s\bigl(\|Du\|_{H^s} + \|u\|_{H^s}\bigr),
@@ -186,15 +186,15 @@ $$
 
 其次证明 $\operatorname{im} D$ 在 $L^2(F)$ 中闭。取正交补 $V = (\ker D)^\perp \subset H^m(E)$，断言存在 $c>0$ 使 $\|u\|_{H^m} \le c\|Du\|_{L^2}$ 对一切 $u\in V$ 成立。如若不然，存在单位列 $\{u_k\}\subset V$（$\|u_k\|_{H^m}=1$）满足 $Du_k \to 0$ 于 $L^2$。由 Rellich 紧性，提取子列使 $u_{k_j}$ 在 $L^2$ 中收敛；再据 (19.2) 知 $\{u_{k_j}\}$ 在 $H^m$ 中 Cauchy 收敛至某 $u\in V$，满足 $\|u\|_{H^m}=1$ 且 $Du=0$，与 $u\in (\ker D)^\perp$ 矛盾。该估计立即推出 $\operatorname{im} D$ 闭，从而 $\operatorname{coker} D \cong (\operatorname{im} D)^\perp = \ker D^*$，故 $D$ 为 Fredholm 算子且 $\operatorname{ind}(D) = \dim\ker D - \dim\ker D^*$。
 
-（2）任一 $B\in\mathrm{PDO}^{(m-1)}(E,F)$ 作为映射 $H^m(E)\to H^1(F) \hookrightarrow L^2(F)$ 是有界算子与紧嵌入的复合，因而是紧算子。调用卷二·第 12 章中 Fredholm 指标的紧扰动不变性（与连续扰动局部常值性），立即得出 $\operatorname{ind}(D+B) = \operatorname{ind}(D)$。
+(2) 任一 $B\in\mathrm{PDO}^{(m-1)}(E,F)$ 作为映射 $H^m(E)\to H^1(F) \hookrightarrow L^2(F)$ 是有界算子与紧嵌入的复合，因而是紧算子。调用卷二·第 12 章中 Fredholm 指标的紧扰动不变性（与连续扰动局部常值性），立即得出 $\operatorname{ind}(D+B) = \operatorname{ind}(D)$。
 
-（3）当 $D_t$ 系数关于 $t\in[0,1]$ 连续变化时，$t \mapsto D_t \in \mathcal{B}(H^m(E), L^2(F))$ 在算子范数下连续。由于 Fredholm 算子集 $\mathrm{Fred}(H^m(E), L^2(F))$ 是开集且指标映射 $\operatorname{ind}: \mathrm{Fred} \to {\mathbb{Z}}$ 局部常值（卷二·第 12 章），连通区间 $[0,1]$ 上的连续函数 $t\mapsto \operatorname{ind}(D_t)$ 必为常数，故 $\operatorname{ind}(D_0)=\operatorname{ind}(D_1)$。若两个同阶椭圆算子具有同伦的主符号，可经单位分解构造连接二者的主符号同伦对应的椭圆算子族，结合（2）的低阶不变性即知指标仅依赖主符号的同伦类。 $\blacksquare$
+(3) 当 $D_t$ 系数关于 $t\in[0,1]$ 连续变化时，$t \mapsto D_t \in \mathcal{B}(H^m(E), L^2(F))$ 在算子范数下连续。由于 Fredholm 算子集 $\mathrm{Fred}(H^m(E), L^2(F))$ 是开集且指标映射 $\operatorname{ind}: \mathrm{Fred} \to {\mathbb{Z}}$ 局部常值（卷二·第 12 章），连通区间 $[0,1]$ 上的连续函数 $t\mapsto \operatorname{ind}(D_t)$ 必为常数，故 $\operatorname{ind}(D_0)=\operatorname{ind}(D_1)$。若两个同阶椭圆算子具有同伦的主符号，可经单位分解构造连接二者的主符号同伦对应的椭圆算子族，结合 (2) 的低阶不变性即知指标仅依赖主符号的同伦类。 $\blacksquare$
 
-> [!WARNING] 自伴算子与奇数维闭流形上的零指标陷阱
-> 在首次计算椭圆算子指标时，有两类极易误入的“恒为零”情形必须明辨：
+> [!WARNING] 自伴算子与奇数维闭流形上的零指标情形
+> 在首次计算椭圆算子指标时，有两类容易混淆的“恒为零”情形需要注意：
 >
-> 1. **形式自伴算子指标恒为零**：若 $E=F$ 且 $D = D^*$，则 $\ker D = \ker D^*$，故 $\operatorname{ind}(D) = 0$。例如未分次的 Hodge 算子 $\mathrm{d}+\mathrm{d}^*: \Omega^\bullet(M)\to\Omega^\bullet(M)$ 以及完整的 Spin Dirac 算子 $D: \Gamma(\mathbb{S})\to\Gamma(\mathbb{S})$ 都是形式自伴的，指标皆为零！唯有利用 ${\mathbb{Z}}/2$-分次 $E = E^+ \oplus E^-$（要求 $D$ 为奇算子，把正部映到负部），限制出非自伴的手征分量 $D^+: \Gamma(E^+)\to\Gamma(E^-)$（其伴随为 $D^-: \Gamma(E^-)\to\Gamma(E^+)$），才可能得到非零的指标 $\operatorname{ind}(D^+)$。
-> 2. **奇数维闭流形上所有局部微分算子指标恒为零**：设 $\dim M = 2k+1$ 为奇数，$D\in\mathrm{PDO}^{(m)}(E,F)$ 为任意椭圆线性微分算子，则必有 $\operatorname{ind}(D)=0$！其根源在于主符号的齐次宇称：$\sigma_m(D)(x,-\xi) = (-1)^m\sigma_m(D)(x,\xi)$。在余切球丛 $S(T^*M)$ 中，纤维是偶数维球面 $S^{2k}$，纤维上的对跖映射 $\xi\mapsto -\xi$ 反转定向（映射度 $(-1)^{2k+1}=-1$），因此 $S(T^*M)$ 上对跖自同胚反转总空间定向，却只将符号类 $[\sigma_m(D)]$ 乘以可同伦于恒等的常数标量变换，从而在指标积分中迫使 $\operatorname{ind}(D) = -\operatorname{ind}(D) \implies \operatorname{ind}(D)=0$。
+> 1. **形式自伴算子指标恒为零**：若 $E=F$ 且 $D = D^*$，则 $\ker D = \ker D^*$，故 $\operatorname{ind}(D) = 0$。例如未分次的 Hodge 算子 $\mathrm{d}+\mathrm{d}^*: \Omega^\bullet(M)\to\Omega^\bullet(M)$ 以及完整的 Spin Dirac 算子 $D: \Gamma(\mathbb{S})\to\Gamma(\mathbb{S})$ 都是形式自伴的，指标皆为零。唯有利用 ${\mathbb{Z}}/2$-分次 $E = E^+ \oplus E^-$（要求 $D$ 为奇算子，把正部映到负部），限制出非自伴的手征分量 $D^+: \Gamma(E^+)\to\Gamma(E^-)$（其伴随为 $D^-: \Gamma(E^-)\to\Gamma(E^+)$），才可能得到非零的指标 $\operatorname{ind}(D^+)$。
+> 2. **奇数维闭流形上所有局部微分算子指标恒为零**：设 $\dim M = 2k+1$ 为奇数，$D\in\mathrm{PDO}^{(m)}(E,F)$ 为任意椭圆线性微分算子，则必有 $\operatorname{ind}(D)=0$。其根源在于主符号的齐次宇称：$\sigma_m(D)(x,-\xi) = (-1)^m\sigma_m(D)(x,\xi)$。在余切球丛 $S(T^*M)$ 中，纤维是偶数维球面 $S^{2k}$，纤维上的对跖映射 $\xi\mapsto -\xi$ 反转定向（映射度 $(-1)^{2k+1}=-1$），因此 $S(T^*M)$ 上对跖自同胚反转总空间定向，却只将符号类 $[\sigma_m(D)]$ 乘以可同伦于恒等的常数标量变换，从而在指标积分中迫使 $\operatorname{ind}(D) = -\operatorname{ind}(D) \implies \operatorname{ind}(D)=0$。
 >
 > 值得对照的是：圆周 $S^1$ 上带 Hardy 投影 $P_+$ 的 Toeplitz 算子 $T_a = P_+ m_a P_+$ 并不是局部微分算子，而是**伪微分算子**——其主符号在零维余切球面 $S^0 = \{+1, -1\}$ 上分别取 $a(\theta)$ 与 $1$，打破了正负频率间的多项式对称性，因此可以产生非零指标 $-\mathrm{wind}(a)$（第 19.4 节代码将直接演示这一现象）。
 
@@ -274,20 +274,20 @@ $$
 设 $M^{4k}$ 为 $4k$ 维紧定向黎曼流形。中维上同调 $H^{2k}(M;{\mathbb{R}})$ 上装备非退化对称双线性**交截形式**
 
 $$
-I_M(\alpha, \beta) := \int_M \alpha \wedge \beta.
+I_M(\alpha, \beta) \coloneqq \int_M \alpha \wedge \beta.
 $$
 
-记 $b_{2k}^+$ 与 $b_{2k}^-$ 分别为 $I_M$ 的正、负惯性指数，定义 $M$ 的**符号差**（signature）为 $\sigma(M) := b_{2k}^+ - b_{2k}^- \in {\mathbb{Z}}$。由 Poincaré–Lefschetz 对偶及偶对 $(N, M)$ 的上同调长正合序列可知，$\sigma(M)$ 是定向配边不变量：若 $M^{4k} = \partial N^{4k+1}$ 为紧定向流形边界，则 $i^*H^{2k}(N;{\mathbb{R}})\subset H^{2k}(M;{\mathbb{R}})$ 是半维迷向子空间，从而 $\sigma(M)=0$。
+记 $b_{2k}^+$ 与 $b_{2k}^-$ 分别为 $I_M$ 的正、负惯性指数，定义 $M$ 的**符号差**（signature）为 $\sigma(M) \coloneqq b_{2k}^+ - b_{2k}^- \in {\mathbb{Z}}$。由 Poincaré–Lefschetz 对偶及偶对 $(N, M)$ 的上同调长正合序列可知，$\sigma(M)$ 是定向配边不变量：若 $M^{4k} = \partial N^{4k+1}$ 为紧定向流形边界，则 $i^*H^{2k}(N;{\mathbb{R}})\subset H^{2k}(M;{\mathbb{R}})$ 是半维迷向子空间，从而 $\sigma(M)=0$。
 
 为用椭圆算子刻画 $\sigma(M)$，在复微分形式丛 $\Omega_{\mathbb{C}}^\bullet(M)$ 上引入线性对合算子 $\tau$: 对 $p$-形式 $\alpha\in\Omega_{\mathbb{C}}^p(M)$ 规定
 
 $$
-\tau(\alpha) := i^{p(p-1)+2k} * \alpha. \tag{19.6}
+\tau(\alpha) \coloneqq i^{p(p-1)+2k} * \alpha. \tag{19.6}
 $$
 
 容易直接检验：在 $4k$ 维定向流形上 $*^2 = (-1)^{p(4k-p)} = (-1)^p$，而 $i^{2p(p-1)+4k} = (-1)^{p(p-1)} = 1$ 且 $* \alpha$ 次数为 $4k-p$，核验指数 $(4k-p)(4k-p-1) + p(p-1) + 4k \equiv 2p^2 \equiv 2p \pmod 4$，故 $\tau^2(\alpha) = i^{2p}(-1)^p\alpha = \alpha$。类似地，利用 $\mathrm{d}^* = -*\mathrm{d}*$ 可直接验证 $\tau\mathrm{d} = -\mathrm{d}^*\tau$ 且 $\tau\mathrm{d}^* = -\mathrm{d}\tau$，从而 $\tau$ 与 $D = \mathrm{d}+\mathrm{d}^*$ 严格反交换：$\tau D = -D\tau$。
 
-按 $\tau$ 的 $\pm 1$ 特征空间将复形式分解为 $\Omega_{\mathbb{C}}^\bullet(M) = \Omega^+(M)\oplus\Omega^-(M)$，并将 $D$ 限制为**符号差算子** $D_{\mathrm{sig}}^+ := \mathrm{d}+\mathrm{d}^*: \Omega^+(M) \to \Omega^-(M)$。
+按 $\tau$ 的 $\pm 1$ 特征空间将复形式分解为 $\Omega_{\mathbb{C}}^\bullet(M) = \Omega^+(M)\oplus\Omega^-(M)$，并将 $D$ 限制为**符号差算子** $D_{\mathrm{sig}}^+ \coloneqq \mathrm{d}+\mathrm{d}^*: \Omega^+(M) \to \Omega^-(M)$。
 
 > [!IMPORTANT] 推论 19.8（Hirzebruch 符号差定理）
 > 对任意 $4k$ 维紧定向黎曼流形 $M$，符号差算子 $D_{\mathrm{sig}}^+$ 的解析指标等于流形符号差 $\sigma(M)$，并满足
@@ -303,7 +303,7 @@ $$
 >   \sigma(M^8) = \frac{1}{45}\int_{M^8}\bigl(7p_2(TM) - p_1(TM)^2\bigr).
 > $$
 
-**证明.** 首先计算解析指标。因 $\tau$ 与 $\Delta = D^2$ 交换，调和空间分解为 $\mathcal{H}^\bullet_{\mathbb{C}}(M) = \mathcal{H}^+ \oplus \mathcal{H}^-$，于是 $\operatorname{ind}(D_{\mathrm{sig}}^+) = \dim\mathcal{H}^+ - \dim\mathcal{H}^-$。对任意 $p\neq 2k$，对合 $\tau$ 将 $\mathcal{H}^p$ 同构地映到 $\mathcal{H}^{4k-p}$，于是对任意 $\alpha\in\mathcal{H}^p$，向量 $\alpha+\tau\alpha \in \mathcal{H}^+$ 与 $\alpha-\tau\alpha \in \mathcal{H}^-$ 构成一一配对，所有非中维调和形式在维数差中完全抵消！仅剩中维 $p=2k$，此时 $i^{2k(2k-1)+2k} = i^{4k^2} = 1$，即 $\tau|_{\mathcal{H}^{2k}} = *$。对实调和 $2k$-形式 $\alpha\in\mathcal{H}^{2k}(M;{\mathbb{R}})$，若 $*\alpha = \pm\alpha$，则
+**证明.** 首先计算解析指标。因 $\tau$ 与 $\Delta = D^2$ 交换，调和空间分解为 $\mathcal{H}^\bullet_{\mathbb{C}}(M) = \mathcal{H}^+ \oplus \mathcal{H}^-$，于是 $\operatorname{ind}(D_{\mathrm{sig}}^+) = \dim\mathcal{H}^+ - \dim\mathcal{H}^-$。对任意 $p\neq 2k$，对合 $\tau$ 将 $\mathcal{H}^p$ 同构地映到 $\mathcal{H}^{4k-p}$，于是对任意 $\alpha\in\mathcal{H}^p$，向量 $\alpha+\tau\alpha \in \mathcal{H}^+$ 与 $\alpha-\tau\alpha \in \mathcal{H}^-$ 构成一一配对，所有非中维调和形式在维数差中完全抵消。仅剩中维 $p=2k$，此时 $i^{2k(2k-1)+2k} = i^{4k^2} = 1$，即 $\tau|_{\mathcal{H}^{2k}} = *$。对实调和 $2k$-形式 $\alpha\in\mathcal{H}^{2k}(M;{\mathbb{R}})$，若 $*\alpha = \pm\alpha$，则
 
 $$
 I_M(\alpha,\alpha) = \int_M \alpha\wedge\alpha = \pm\int_M \alpha\wedge*\alpha = \pm\|\alpha\|_{L^2}^2,
@@ -337,7 +337,7 @@ $$
 \sigma({\mathbb{CP}}^2) = \int_{{\mathbb{CP}}^2} \frac{1}{3}p_1(T{\mathbb{CP}}^2) = \int_{{\mathbb{CP}}^2} h^2 = 1,
 $$
 
-与 ${\mathbb{CP}}^1\subset{\mathbb{CP}}^2$ 自交数为 $+1$ 完全一致！更一般地，因 $\sigma(M^4)\in{\mathbb{Z}}$，定理立即蕴含非平凡的**整性定理**：对任意闭定向 4-流形 $M^4$，其第一 Pontrjagin 数 $\int_{M^4} p_1(TM)$ 必为 $3$ 的倍数（而任意一般实向量丛 $V\to M^4$ 的 $p_1(V)$ 并不具备此整除性）。
+与 ${\mathbb{CP}}^1\subset{\mathbb{CP}}^2$ 自交数为 $+1$ 完全一致。更一般地，因 $\sigma(M^4)\in{\mathbb{Z}}$，定理立即蕴含非平凡的**整性定理**：对任意闭定向 4-流形 $M^4$，其第一 Pontrjagin 数 $\int_{M^4} p_1(TM)$ 必为 $3$ 的倍数（而任意一般实向量丛 $V\to M^4$ 的 $p_1(V)$ 并不具备此整除性）。
 
 ### 19.2.3 特例三：Hirzebruch–Riemann–Roch 定理
 
@@ -345,7 +345,7 @@ $$
 > 设 $M$ 为复 $m$ 维紧复流形，$E\to M$ 为全纯向量丛。考虑扭转 Dolbeault 算子 $D_E^+ = \sqrt{2}(\bar{\partial}_E + \bar{\partial}_E^*): \Omega^{0,\mathrm{even}}(M,E) \to \Omega^{0,\mathrm{odd}}(M,E)$，则全纯 Euler 示性数满足
 >
 > $$
-> \chi(M,E) := \sum_{q=0}^m (-1)^q \dim_{\mathbb{C}} H^{0,q}_{\bar{\partial}}(M,E)
+> \chi(M,E) \coloneqq \sum_{q=0}^m (-1)^q \dim_{\mathbb{C}} H^{0,q}_{\bar{\partial}}(M,E)
 >   = \operatorname{ind}(D_E^+) = \int_M \operatorname{ch}(E)\,\operatorname{td}(T^{1,0}M). \tag{19.8}
 > $$
 >
@@ -370,15 +370,15 @@ $$
 对偶数维紧 Spin 流形 $M^{2m}$ 上的非扭转手征 Dirac 算子 $D^+: \Gamma(\mathbb{S}^+)\to\Gamma(\mathbb{S}^-)$，取 $E = \underline{{\mathbb{C}}}$ 立即得到
 
 $$
-\operatorname{ind}(D^+) = \int_M \widehat{A}(TM) =: \widehat{A}(M) \in {\mathbb{Z}}. \tag{19.9}
+\operatorname{ind}(D^+) = \int_M \widehat{A}(TM) \eqqcolon \widehat{A}(M) \in {\mathbb{Z}}. \tag{19.9}
 $$
 
-由于 $\widehat{A}(TM)$ 仅含 $4k$ 次 Pontrjagin 多项式，当 $\dim M \equiv 2 \pmod 4$ 时 $\widehat{A}(M) = 0$；当 $\dim M = 4k$ 时，$\widehat{A}(M)$ 是 Spin 流形的整值示性数（且当 $k$ 为奇数如 $4$ 维时，因旋量丛具四元数结构，$\dim_{\mathbb{C}}\ker D^\pm$ 必为偶数，故 $\widehat{A}(M^4) \in 2{\mathbb{Z}}$——这正是 Rokhlin 定理“闭 Spin $4$-流形符号差被 $16$ 整除”的指标论证明：$\sigma = \frac{1}{3}p_1 = -8(-\frac{1}{24}p_1) = -8\widehat{A}(M^4) \in 16{\mathbb{Z}}$！）。
+由于 $\widehat{A}(TM)$ 仅含 $4k$ 次 Pontrjagin 多项式，当 $\dim M \equiv 2 \pmod 4$ 时 $\widehat{A}(M) = 0$；当 $\dim M = 4k$ 时，$\widehat{A}(M)$ 是 Spin 流形的整值示性数（且当 $k$ 为奇数如 $4$ 维时，因旋量丛具四元数结构，$\dim_{\mathbb{C}}\ker D^\pm$ 必为偶数，故 $\widehat{A}(M^4) \in 2{\mathbb{Z}}$——这正是 Rokhlin 定理“闭 Spin $4$-流形符号差被 $16$ 整除”的指标论证明：$\sigma = \frac{1}{3}p_1 = -8(-\frac{1}{24}p_1) = -8\widehat{A}(M^4) \in 16{\mathbb{Z}}$）。
 
 > [!IMPORTANT] 推论 19.11（Lichnerowicz 正标量曲率障碍定理）
-> 设 $M^{4k}$ 为紧连通 Spin 流形。若 $\widehat{A}(M) \neq 0$，则 $M$ 上不存在任何标量曲率处处非负且不恒为零（特别地，处处严格为正 $\operatorname{Scal}_g > 0$）的黎曼度规 $g$。特别地，$K3$ 曲面绝不允许正标量曲率度规。
+> 设 $M^{4k}$ 为紧连通 Spin 流形。若 $\widehat{A}(M) \neq 0$，则 $M$ 上不存在任何标量曲率处处非负且不恒为零（特别地，处处严格为正 $\operatorname{Scal}_g > 0$）的黎曼度规 $g$。特别地，$K3$ 曲面不允许正标量曲率度规。
 
-**证明.** 反设 $M$ 上存在黎曼度规 $g$ 满足 $\operatorname{Scal}_g \ge 0$ 且不恒为零。直接调用第 16 章的 Lichnerowicz 消失定理（推论 16.17），立得 $\ker D^+ = \ker D^- = 0$。结合指标公式 (19.9)，推出 $\widehat{A}(M) = \operatorname{ind}(D^+) = 0$，与假设矛盾！
+**证明.** 反设 $M$ 上存在黎曼度规 $g$ 满足 $\operatorname{Scal}_g \ge 0$ 且不恒为零。直接调用第 16 章的 Lichnerowicz 消失定理（推论 16.17），立得 $\ker D^+ = \ker D^- = 0$。结合指标公式 (19.9)，推出 $\widehat{A}(M) = \operatorname{ind}(D^+) = 0$，与假设矛盾。
 
 对 $K3$ 曲面（可实现为 ${\mathbb{CP}}^3$ 中光滑 4 次超曲面 $X_4$），由伴随公式 $T{\mathbb{CP}}^3|_{X_4} \cong TX_4 \oplus {\mathcal{O}}(4)|_{X_4}$ 得全 Chern 类
 
@@ -417,10 +417,10 @@ $$
 > 对 ${\mathbb{Z}}/2$-分次 Hilbert 空间 $H=H^+\oplus H^-$ 上的任意迹类算子 $A = \begin{pmatrix}A_{++} & A_{+-}\\ A_{-+} & A_{--}\end{pmatrix}$，定义其**超迹**（supertrace）为
 >
 > $$
-> \operatorname{str}(A) := \operatorname{tr}(\varepsilon A) = \operatorname{tr}(A_{++}) - \operatorname{tr}(A_{--}).
+> \operatorname{str}(A) \coloneqq \operatorname{tr}(\varepsilon A) = \operatorname{tr}(A_{++}) - \operatorname{tr}(A_{--}).
 > $$
 
-仿照超范畴中的 Koszul 符号律（参见卷一·第 13 章），对两个齐次算子定义超换位子 $[A,B]_s := AB - (-1)^{|A||B|}BA$；若 $A,B$ 中之一为迹类、另一有界，则直接分块展开可证 $\operatorname{str}([A,B]_s) = 0$。
+仿照超范畴中的 Koszul 符号律（参见卷一·第 13 章），对两个齐次算子定义超换位子 $[A,B]_s \coloneqq AB - (-1)^{|A||B|}BA$；若 $A,B$ 中之一为迹类、另一有界，则直接分块展开可证 $\operatorname{str}([A,B]_s) = 0$。
 
 现在设 $E = E^+\oplus E^-$ 为紧黎曼流形 $(M^n,g)$ 上的 ${\mathbb{Z}}/2$-分次 Hermite 向量丛，$D: \Gamma(E)\to\Gamma(E)$ 为一阶奇形式自伴椭圆微分算子（如前述全部几何 Dirac 算子），分块写为
 
@@ -430,7 +430,7 @@ D = \begin{pmatrix} 0 & D^- \\ D^+ & 0 \end{pmatrix},
   \quad D^2 = \begin{pmatrix} D^- D^+ & 0 \\ 0 & D^+ D^- \end{pmatrix}.
 $$
 
-记 $\Delta^+ := D^- D^+$、$\Delta^- := D^+ D^-$，二者皆为二阶非负自伴椭圆算子。由紧流形上椭圆算子谱定理（参见第 17.1 节与卷二·第 12、16 章），$L^2(E^\pm)$ 有由光滑特征截面构成的标准正交基，对应离散特征值 $0 \le \lambda_0^\pm \le \lambda_1^\pm \le \cdots \to +\infty$，且满足 Weyl 计数渐近 $N(\Lambda) := \#\{\lambda_j \le \Lambda\} = O(\Lambda^{n/2})$。因此对任意 $t>0$，热半群 $e^{-t D^2}$ 皆为迹类算子（级数 $\sum_j e^{-t\lambda_j}$ 绝对收敛），且具有光滑积分核（热核）$k_t(x,y) \in \operatorname{Hom}(E_y, E_x)$，满足
+记 $\Delta^+ \coloneqq D^- D^+$、$\Delta^- \coloneqq D^+ D^-$，二者皆为二阶非负自伴椭圆算子。由紧流形上椭圆算子谱定理（参见第 17.1 节与卷二·第 12、16 章），$L^2(E^\pm)$ 有由光滑特征截面构成的标准正交基，对应离散特征值 $0 \le \lambda_0^\pm \le \lambda_1^\pm \le \cdots \to +\infty$，且满足 Weyl 计数渐近 $N(\Lambda) \coloneqq \#\{\lambda_j \le \Lambda\} = O(\Lambda^{n/2})$。因此对任意 $t>0$，热半群 $e^{-t D^2}$ 皆为迹类算子（级数 $\sum_j e^{-t\lambda_j}$ 绝对收敛），且具有光滑积分核（热核）$k_t(x,y) \in \operatorname{Hom}(E_y, E_x)$，满足
 
 $$
 \bigl(e^{-t D^2} u\bigr)(x) = \int_M k_t(x,y)\,u(y)\,\mathrm{d}\operatorname{Vol}_g(y),
@@ -445,7 +445,7 @@ $$
 >   = \operatorname{tr}\bigl(e^{-t D^- D^+}\bigr) - \operatorname{tr}\bigl(e^{-t D^+ D^-}\bigr). \tag{19.10}
 > $$
 
-**证明.** 对每个非负实数 $\lambda \ge 0$，记 $E_\lambda^\pm := \ker(\Delta^\pm - \lambda\,\mathrm{id}) \subset \Gamma(E^\pm)$ 为对应的有限维特征空间。首先注意到
+**证明.** 对每个非负实数 $\lambda \ge 0$，记 $E_\lambda^\pm \coloneqq \ker(\Delta^\pm - \lambda\,\mathrm{id}) \subset \Gamma(E^\pm)$ 为对应的有限维特征空间。首先注意到
 
 $$
 D^+(D^- D^+) = (D^+ D^-)D^+, \quad D^-(D^+ D^-) = (D^- D^+)D^-,
@@ -454,8 +454,8 @@ $$
 故 $D^+$ 将 $E_\lambda^+$ 映入 $E_\lambda^-$，$D^-$ 将 $E_\lambda^-$ 映入 $E_\lambda^+$。当 $\lambda > 0$ 时，定义线性映射
 
 $$
-T_\lambda := \lambda^{-1/2} D^+: E_\lambda^+ \to E_\lambda^-,
-  \quad S_\lambda := \lambda^{-1/2} D^-: E_\lambda^- \to E_\lambda^+.
+T_\lambda \coloneqq \lambda^{-1/2} D^+: E_\lambda^+ \to E_\lambda^-,
+  \quad S_\lambda \coloneqq \lambda^{-1/2} D^-: E_\lambda^- \to E_\lambda^+.
 $$
 
 对任意 $u \in E_\lambda^+$ 有 $(S_\lambda \circ T_\lambda)u = \lambda^{-1} D^- D^+ u = \lambda^{-1}(\lambda u) = u$，对任意 $v\in E_\lambda^-$ 同样有 $(T_\lambda \circ S_\lambda)v = \lambda^{-1} D^+ D^- v = v$。因此 $T_\lambda: E_\lambda^+ \xrightarrow{\sim} E_\lambda^-$ 为线性（实际上是酉）同构，从而对一切 $\lambda > 0$ 严格成立
@@ -492,9 +492,9 @@ $$
   = -\frac{1}{2}\operatorname{str}\Bigl(\bigl[D,\, D e^{-t D^2}\bigr]_s\Bigr) = 0,
 $$
 
-因为 $D$ 与 $D e^{-t D^2}$ 皆为奇算子，其超换位子恰为 $2D^2 e^{-t D^2}$。令 $t\to +\infty$ 时所有正特征值指数衰减，直接回归 $\dim\ker D^+ - \dim\ker D^-$；而令 $t\to 0^+$ 时热核高度局部化于对角线附近，把整体解析指标转化为纯局部几何积分！
+因为 $D$ 与 $D e^{-t D^2}$ 皆为奇算子，其超换位子恰为 $2D^2 e^{-t D^2}$。令 $t\to +\infty$ 时所有正特征值指数衰减，直接回归 $\dim\ker D^+ - \dim\ker D^-$；而令 $t\to 0^+$ 时热核高度局部化于对角线附近，把整体解析指标转化为纯局部几何积分。
 
-### 19.3.2 热核渐近展开、奇迹抵消与两条证明路线
+### 19.3.2 热核渐近展开、超迹抵消与两条证明路线
 
 由紧流形上二阶广义 Laplacian $D^2$ 的热核渐近理论（Minakshisundaram–Pleijel 参数核展开，其欧氏原型为卷二·第 16.3 节的 Gauss 热核），当 $t\to 0^+$ 时，对角热核 $k_t(x,x)\in\operatorname{End}(E_x)$ 具有一致渐近展开
 
@@ -512,7 +512,7 @@ $$
 
 由于左端为常数整数，右端一切含负幂 $t^{j-n/2}$（$j < n/2$）的奇异项积分必定全部消失，仅当 $n=2m$ 为偶数且 $j=m$ 时余下常数项 $\operatorname{ind}(D^+) = (4\pi)^{-m}\int_M \operatorname{str}(a_m(x))\,\mathrm{d}\operatorname{Vol}_g(x)$。
 
-从表面上看，系数 $a_m(x)$ 涉及高阶曲率导数，其复杂度随维数急剧增长；然而对几何 Dirac 算子而言，实际上连**逐点超迹** $\operatorname{str}(a_j(x))$ 对一切 $j < m$ 皆恒等于零，且 $j=m$ 时曲率导数项全部相消，仅留存 Chern–Weil 曲率多项式！这一现象被称为热核展开的**奇迹抵消**（fantastic cancellations），构成了**局部指标定理**的核心：
+从表面上看，系数 $a_m(x)$ 涉及高阶曲率导数，其复杂度随维数急剧增长；然而对几何 Dirac 算子而言，实际上连**逐点超迹** $\operatorname{str}(a_j(x))$ 对一切 $j < m$ 皆恒等于零，且 $j=m$ 时曲率导数项全部相消，仅留存 Chern–Weil 曲率多项式。这一现象在文献中常称为热核展开的**超迹抵消**（fantastic cancellations），构成了**局部指标定理**的核心：
 
 $$
 \lim_{t\to 0^+} \operatorname{str}\bigl(k_t(x,x)\bigr)\,\mathrm{d}\operatorname{Vol}_g(x)
@@ -526,7 +526,7 @@ H_0 = -\sum_{j=1}^{2m}\!\left(\partial_j - \frac{1}{4}\sum_k (\Omega_{x_0})_{jk}
   + F^E_{x_0}.
 $$
 
-借助经典 Mehler 谐振子热核公式，直接求出 $H_0$ 在原点处 $t=1$ 的热核值，其行列式因子正是 $\det^{1/2}\!\left(\frac{\Omega_{x_0}/2}{\sinh(\Omega_{x_0}/2)}\right) = \widehat{A}(\Omega_{x_0})$，而外部曲率指数给出 $\operatorname{tr}(e^{-F^E_{x_0}}) = \operatorname{ch}(F^E_{x_0})$，一步到位地证出局部指标定理！
+借助经典 Mehler 谐振子热核公式，直接求出 $H_0$ 在原点处 $t=1$ 的热核值，其行列式因子正是 $\det^{1/2}\!\left(\frac{\Omega_{x_0}/2}{\sinh(\Omega_{x_0}/2)}\right) = \widehat{A}(\Omega_{x_0})$，而外部曲率指数给出 $\operatorname{tr}(e^{-F^E_{x_0}}) = \operatorname{ch}(F^E_{x_0})$，直接证出局部指标定理。
 
 > [!NOTE] 热核分析证明与 $K$-理论拓扑证明的双重视角
 > Atiyah–Singer 指标定理之所以成为现代几何的枢纽，在于它拥有两条相得益彰的证明路线，打通了全卷几乎所有核心分支：
@@ -536,7 +536,7 @@ $$
 
 ## 19.4 几何镜像：Gauss–Bonnet 刚性与超迹不变性
 
-本节用自包含的 `numpy`/`scipy` 数值实验验证本章两大核心机制：（1）在单位球面 $S^2$、三轴椭球与环面 $T^2$ 上，对比连续高精度求积与多层级离散三角网格的 Gauss–Bonnet 积分，检验局部曲率密度的 $O(h^2)$ 收敛阶及全局拓扑和在任意粗糙网格下的精确刚性；（2）在圆周 $S^1$ 的 Hardy 空间上构造带非平凡耦合势的 Toeplitz–Dirac 分次算子，经 Fourier 截断数值验证 McKean–Singer 超迹 $\operatorname{str}(e^{-t D^2})$ 在跨越 500 倍的时间尺度上恒等于解析指标 $\operatorname{ind}(D^+)$。
+本节用自包含的 `numpy`/`scipy` 数值实验验证本章两大核心机制：(1) 在单位球面 $S^2$、三轴椭球与环面 $T^2$ 上，对比连续高精度求积与多层级离散三角网格的 Gauss–Bonnet 积分，检验局部曲率密度的 $O(h^2)$ 收敛阶及全局拓扑和在任意粗糙网格下的精确刚性；(2) 在圆周 $S^1$ 的 Hardy 空间上构造带非平凡耦合势的 Toeplitz–Dirac 分次算子，经 Fourier 截断数值验证 McKean–Singer 超迹 $\operatorname{str}(e^{-t D^2})$ 在跨越 500 倍的时间尺度上恒等于解析指标 $\operatorname{ind}(D^+)$。
 
 ——
 
@@ -691,7 +691,7 @@ for k in [0, 2]:
 上述脚本的实际运行输出如下：
 
 - **连续高精度 Gauss–Bonnet 积分**：单位球面 $S^2$ 得 $2.00000000000000$，三轴椭球 $(a,b,c)=(1.5,1.0,0.7)$ 得 $1.99999999999999$，环面 $T^2$ 得 $-0.00000000000001$，全部精确到 $10^{-14}$ 级别，直观展示拓扑积分对度规形变的绝对刚性。
-- **离散角亏与局部曲率收敛**：在球面细分网格（$32, 128, 512, 2048$ 个三角形）上，离散角亏总和 $\frac{1}{2\pi}\sum_v d(v)$ 在每一层级皆为 $2.0000000000000$（即便仅 32 个面亦无任何离散化误差！），同时基于 Voronoi 对偶面积的局部曲率 $L^2$ 误差依次为 $6.716\times 10^{-1}, 1.790\times 10^{-1}, 4.578\times 10^{-2}, 1.154\times 10^{-2}$，每加密一倍误差缩小近 $4$ 倍（精确二阶收敛 $O(h^2)$）。在环面 $T^2$ 的 $N\times N$ 均匀网格（$N=16,32,64$）上，$\chi$ 依次为 $-1.10\times 10^{-14}, -3.80\times 10^{-14}, -1.61\times 10^{-13}$（纯舍入误差），最大局部曲率误差依次为 $1.6337\times 10^{-2}, 4.3651\times 10^{-3}, 1.1094\times 10^{-3}$，实测收敛阶由 $1.90$ 趋近 $1.98$（严格 $O(h^2)$）。
+- **离散角亏与局部曲率收敛**：在球面细分网格（$32, 128, 512, 2048$ 个三角形）上，离散角亏总和 $\frac{1}{2\pi}\sum_v d(v)$ 在每一层级皆为 $2.0000000000000$（即便仅 32 个面亦无离散化误差），同时基于 Voronoi 对偶面积的局部曲率 $L^2$ 误差依次为 $6.716\times 10^{-1}, 1.790\times 10^{-1}, 4.578\times 10^{-2}, 1.154\times 10^{-2}$，每加密一倍误差缩小近 $4$ 倍（精确二阶收敛 $O(h^2)$）。在环面 $T^2$ 的 $N\times N$ 均匀网格（$N=16,32,64$）上，$\chi$ 依次为 $-1.10\times 10^{-14}, -3.80\times 10^{-14}, -1.61\times 10^{-13}$（纯舍入误差），最大局部曲率误差依次为 $1.6337\times 10^{-2}, 4.3651\times 10^{-3}, 1.1094\times 10^{-3}$，实测收敛阶由 $1.90$ 趋近 $1.98$（严格 $O(h^2)$）。
 - **圆周 $S^1$ 上的 McKean–Singer 超迹**：当 $k=0$（无频移）时，对 $t\in\{0.01,0.10,1.00,5.00\}$ 正负热迹同步从 $8.7894$ 衰减至 $0.0109$，超迹恒为 $0.0000000000$；当 $k=2$（缠绕数为 $-2$ 的 Toeplitz–Dirac 算子，带耦合势 $\varepsilon=0.3$）时，在 $t=0.01, 0.10, 1.00, 5.00$ 处 $(\operatorname{tr} e^{-tD^-D^+},\ \operatorname{tr} e^{-tD^+D^-})$ 依次为 $(8.8412, 6.8412)$、$(2.8609, 0.8609)$、$(2.0005, 0.0005)$、$(2.0000, 0.0000)$，尽管两项热迹随 $t$ 剧烈变化，它们的差值 $\operatorname{str}(e^{-tD^2})$ 恒精确锁定于解析指标 $2.0000000000$。
 
 ## 本章习题
@@ -701,4 +701,4 @@ for k in [0, 2]:
 3. **19.3** **[进阶]**  由 Euler 短正合列导出 ${\mathbb{CP}}^n$ 的总 Pontrjagin 类 $p(T{\mathbb{CP}}^n) = (1+h^2)^{n+1}$。利用 $L_2 = \frac{1}{45}(7p_2 - p_1^2)$ 显式计算 $\sigma({\mathbb{CP}}^4)$ 与 $\sigma({\mathbb{CP}}^2\times{\mathbb{CP}}^2)$，并验证符号差的乘性 $\sigma({\mathbb{CP}}^2\times{\mathbb{CP}}^2) = \sigma({\mathbb{CP}}^2)^2$。
 4. **19.4** **[进阶]**  在复射影平面 ${\mathbb{CP}}^2$ 上，由 $c(T{\mathbb{CP}}^2)=(1+h)^3$ 计算 Todd 类 $\operatorname{td}(T{\mathbb{CP}}^2)$，再应用 Hirzebruch–Riemann–Roch 定理计算全纯线丛 ${\mathcal{O}}(d)$（$d\in{\mathbb{Z}}$）的全纯 Euler 示性数 $\chi({\mathbb{CP}}^2,{\mathcal{O}}(d))$，并与 $d\ge 0$ 时三元 $d$ 次齐次多项式空间维数以及 $d\le -3$ 时的 Serre 对偶 $H^2({\mathbb{CP}}^2,{\mathcal{O}}(d)) \cong H^0({\mathbb{CP}}^2,{\mathcal{O}}(-3-d))^*$ 进行核对。
 5. **19.5** **[挑战]**  考虑 ${\mathbb{CP}}^3$ 中由齐次 $d$ 次多项式定义的光滑复曲面 $X_d \subset {\mathbb{CP}}^3$（其法丛为 ${\mathcal{O}}(d)|_{X_d}$，且 $\int_{X_d} h^2 = d$）。(a) 求 $X_d$ 的第一、第二 Chern 类 $c_1(TX_d)$、$c_2(TX_d)$ 以及第一 Pontrjagin 数 $\int_{X_d} p_1(TX_d)$；(b) 判定哪些正整数 $d$ 使 $X_d$ 为 Spin 流形，并对这些 $d$ 计算 $\widehat{A}(X_d)$ 与 $\sigma(X_d)$；(c) 利用推论 19.11 证明：对一切偶数 $d \ge 4$，光滑超曲面 $X_d$ 均不允许正标量曲率黎曼度规。
-6. **19.6** **[编程]**  编写自包含的 `numpy` 脚本（不依赖符号计算库），利用截断幂级数乘法与求逆算法自动计算 Todd 类生成函数 $\frac{x}{1-e^{-x}}$、Hirzebruch $L$-类生成函数 $\frac{x}{\tanh x}$ 与 $\widehat{A}$-类生成函数 $\frac{x/2}{\sinh(x/2)}$ 至 $x^8$ 阶的 Taylor 系数；进而数值验算：（a）${\mathbb{CP}}^2,{\mathbb{CP}}^4,{\mathbb{CP}}^6$ 的符号差（取 $[h^{2n}] L(h)^{2n+1}$）；（b）${\mathbb{CP}}^2$ 上 ${\mathcal{O}}(d)$（$d=-2,\dots,3$）的 Hirzebruch–Riemann–Roch 公式；（c）$K3$ 曲面的 $\sigma(K3)$、$\widehat{A}(K3)$ 与 $\chi(K3,{\mathcal{O}})$ 的整性。
+6. **19.6** **[编程]**  编写自包含的 `numpy` 脚本（不依赖符号计算库），利用截断幂级数乘法与求逆算法自动计算 Todd 类生成函数 $\frac{x}{1-e^{-x}}$、Hirzebruch $L$-类生成函数 $\frac{x}{\tanh x}$ 与 $\widehat{A}$-类生成函数 $\frac{x/2}{\sinh(x/2)}$ 至 $x^8$ 阶的 Taylor 系数；进而数值验算：(a) ${\mathbb{CP}}^2,{\mathbb{CP}}^4,{\mathbb{CP}}^6$ 的符号差（取 $[h^{2n}] L(h)^{2n+1}$）；(b) ${\mathbb{CP}}^2$ 上 ${\mathcal{O}}(d)$（$d=-2,\dots,3$）的 Hirzebruch–Riemann–Roch 公式；(c) $K3$ 曲面的 $\sigma(K3)$、$\widehat{A}(K3)$ 与 $\chi(K3,{\mathcal{O}})$ 的整性。

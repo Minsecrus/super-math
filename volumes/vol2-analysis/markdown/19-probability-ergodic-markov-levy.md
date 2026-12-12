@@ -3,7 +3,7 @@
 > [!TIP] 从测度论到随机演化：独立、平均与无穷可分
 > 在第 4–5 章建立的 Lebesgue 测度框架下，**概率空间**看似只是总测度为 $1$ 的有限测度空间 $(\Omega, \mathcal{F}, \mathbb{P})$；然而刻画概率论核心特征的，是纯粹测度论中并不存在的**独立性**与**时间演化结构**。面对大量随机变量的叠加或动力系统的长时轨道，现代分析揭示了三个层层递进的宏观规律：
 >
-> - **三尺度极限定理谱**：独立同分布部分和 $S_n = \sum_{k=1}^n X_k$ 在 $O(n)$ 均值尺度服从**强大数定律（SLLN）**，在 $O(\sqrt{n})$ 涨落尺度由**中心极限定理（CLT）**刻画为高斯分布，而在偏离均值 $O(n)$ 尺度的罕见事件上则由 **Cramér 大偏差原理（LDP）**通过凸对偶速率函数刻画指数衰减；
+> - **三尺度极限定理谱**：独立同分布部分和 $S_n = \sum_{k=1}^n X_k$ 在 $O(n)$ 均值尺度服从**强大数定律**（SLLN），在 $O(\sqrt{n})$ 涨落尺度由**中心极限定理**（CLT）刻画为高斯分布，而在偏离均值 $O(n)$ 尺度的罕见事件上则由 **Cramér 大偏差原理**（LDP）通过凸对偶速率函数刻画指数衰减；
 > - **超越独立性的长时平均**：在保测动力系统 $(X, \mathcal{B}, \mu, T)$ 中，**Poincaré 复现**、**von Neumann $L^2$ 遍历定理**与 **Birkhoff 逐点遍历定理**将独立平均推广为确定性轨道的时间平均，直接呼应第 14 章的光滑动力系统；
 > - **半群与跳跃生成元**：连续时间 **Markov 转移半群**借助第 16 章的 Hille–Yosida 定理化归为无穷小生成元 $\mathcal{L}$，而 **Lévy–Khintchine 公式**则把一切独立平稳增量过程精确拆解为“漂移 + 高斯扩散 + 跳跃测度”三个基本成分。
 
@@ -74,7 +74,7 @@ $$
 > 1. 若 $\mu_n \Rightarrow \mu$，则对一切 $t \in \mathbb{R}$ 有 $\varphi_n(t) \to \varphi_\mu(t)$。
 > 2. 反之，若对一切 $t \in \mathbb{R}$，极限 $\varphi(t) \coloneqq \lim_{n\to\infty}\varphi_n(t)$ 存在且 $\varphi$ 在 $t = 0$ 处连续，则存在唯一概率测度 $\mu$ 使 $\varphi = \varphi_\mu$ 且 $\mu_n \Rightarrow \mu$。
 
- **证明要点**：(1) 由 $x \mapsto e^{itx}$ 有界连续直接得证。(2) 关键在于借助第 5 章 Prokhorov 紧性定理验证 $\{\mu_n\}$ **胎紧（tight）**。对任意 $u > 0$，用 Fubini 定理算得截断不等式
+ **证明要点**：(1) 由 $x \mapsto e^{itx}$ 有界连续直接得证。(2) 关键在于借助第 5 章 Prokhorov 紧性定理验证 $\{\mu_n\}$ **胎紧**（tight）。对任意 $u > 0$，用 Fubini 定理算得截断不等式
 
 $$
 \begin{aligned}
@@ -199,7 +199,7 @@ $$
 
 ## 19.2 保测动力系统与遍历定理
 
-当随机观察序列 $X_k = f(T^k x)$ 由确定性动力系统的轨道迭代产生时，独立性不再成立，取而代之的是**平稳性（保测性）**。设 $(X, \mathcal{B}, \mu)$ 为概率空间。可测映射 $T : X \to X$ 称为**保测变换（measure-preserving）**，若对一切 $A \in \mathcal{B}$ 有 $\mu(T^{-1}A) = \mu(A)$；称四元组 $(X, \mathcal{B}, \mu, T)$ 为**保测动力系统**。
+当随机观察序列 $X_k = f(T^k x)$ 由确定性动力系统的轨道迭代产生时，独立性不再成立，取而代之的是**平稳性（保测性）**。设 $(X, \mathcal{B}, \mu)$ 为概率空间。可测映射 $T : X \to X$ 称为**保测变换**（measure-preserving），若对一切 $A \in \mathcal{B}$ 有 $\mu(T^{-1}A) = \mu(A)$；称四元组 $(X, \mathcal{B}, \mu, T)$ 为**保测动力系统**。
 
 > [!IMPORTANT] 定理 19.7（Poincaré 复现定理）
 > 设 $(X, \mathcal{B}, \mu, T)$ 为有限保测系统（$\mu(X) < \infty$），$A \in \mathcal{B}$ 满足 $\mu(A) > 0$。则对 $\mu$-几乎所有点 $x \in A$，轨道 $\{T^n x\}_{n=1}^\infty$ 均会**无穷多次**返回集合 $A$。
@@ -213,7 +213,7 @@ $$
   迫使 $\mu(B) = 0$。从而几乎所有 $x \in A$ 至少返回 $A$ 一次。将此结论应用于保测映射 $T^m$（$m = 1, 2, \dots$），记 $N_m = \{x \in A \mid \forall j \ge 1,\; T^{mj}x \notin A\}$，则 $\mu(N_m) = 0$；取可数并 $N = \bigcup_{m=1}^\infty N_m$ 仍有 $\mu(N) = 0$，且任意 $x \in A \setminus N$ 必无穷多次返回 $A$。 $\blacksquare$
 
 > [!NOTE] 定义 19.8（不变 $\sigma$-代数与遍历性）
-> 集合 $A \in \mathcal{B}$ 称为 **$T$-不变集**，若 $T^{-1}A = A$（全体不变集构成子 $\sigma$-代数 $\mathcal{I} \subseteq \mathcal{B}$）。称保测系统 $(X, \mathcal{B}, \mu, T)$ 是**遍历的（ergodic）**，若任意不变集 $A \in \mathcal{I}$ 皆满足 $\mu(A) = 0$ 或 $\mu(A) = 1$（等价地，任何 $T$-不变可测函数 $f \circ T = f$ 几乎处处为常数）。
+> 集合 $A \in \mathcal{B}$ 称为 **$T$-不变集**，若 $T^{-1}A = A$（全体不变集构成子 $\sigma$-代数 $\mathcal{I} \subseteq \mathcal{B}$）。称保测系统 $(X, \mathcal{B}, \mu, T)$ 是**遍历的**（ergodic），若任意不变集 $A \in \mathcal{I}$ 皆满足 $\mu(A) = 0$ 或 $\mu(A) = 1$（等价地，任何 $T$-不变可测函数 $f \circ T = f$ 几乎处处为常数）。
 
 遍历性是动力系统的“不可约性”：系统无法拆成两块互不往来的正测度相空间。呼应第 14 章的光滑动力系统，圆周 $\mathbb{T} = \mathbb{R}/\mathbb{Z}$ 上的**无理旋转** $T_\alpha(x) = (x + \alpha) \bmod 1$（$\alpha \notin \mathbb{Q}$）与二维环面 $\mathbb{T}^2$ 上的双曲 **Arnold 猫映射** $T(x,y) = (2x+y, x+y) \bmod 1$ 均为经典遍历系统；前者仅遍历而不混合，后者则具备指数级强混合性（见习题 19.4 与 19.6）。
 
@@ -321,7 +321,7 @@ $$
 | 有限状态连续链 | $\sum_{j} q_{ij} f(j)$（$q_{ij}\ge 0\,(j\neq i),\, \sum_j q_{ij}=0$） | 矩阵指数 $e^{tQ}$ |
 | 复合 Poisson 过程 | $\lambda \int_\mathbb{R} \bigl(f(x+y) - f(x)\bigr)\,\mu_Y(\mathrm{d} y)$ | 有界积分算子 |
 | It\^o 扩散过程 | $b(x)\cdot\nabla f + \frac{1}{2}\operatorname{tr}(\sigma\sigma^\top \nabla^2 f)$ | 二阶抛物 PDE（第 16/21 章） |
-| 对称 $\alpha$-稳定过程 | $c_\alpha\,\mathrm{p.v.}\!\int_{\mathbb{R}^d} \frac{f(x+y)-f(x)}{\|y\|^{d+\alpha}}\,\mathrm{d} y$ | 分数阶拉普拉斯 $-(-\Delta)^{\alpha/2}$ |
+| 对称 $\alpha$-稳定过程 | $c_\alpha\,\mathrm{p.v.}\!\int_{\mathbb{R}^d} \frac{f(x+y)-f(x)}{\|y\|^{d+\alpha}}\,\mathrm{d} y$ | 分数阶 Laplace 算子 $-(-\Delta)^{\alpha/2}$ |
 
   
 
@@ -350,7 +350,7 @@ $$
 >
 >   反之，对任意满足上述条件的三元组 $(b, \sigma^2, \nu)$，存在（依分布）唯一的实值 Lévy 过程，使其特征函数满足 $\mathbb{E}[e^{iu X_t}] = e^{t\psi(u)}$。
 
- **结构解读（Lévy–It\^o 路径分解与拟微分生成元）**：公式 (19.1) 的三项在轨道层面对应四块独立叠加：确定性漂移 $bt$、连续高斯布朗运动 $\sigma B_t$（见第 21 章）、大跳（$|y| \ge 1$，因 $\nu(|y|\ge 1) < \infty$ 构成有限活动复合 Poisson 过程），以及无穷多小跳（$|y| < 1$，需减去漂移补偿项 $iuy\,\mathbf{1}_{|y|<1}$ 借 $e^{iuy}-1-iuy = O(y^2)$ 保证积分收敛为纯跳跃 $L^2$ 鞅）。在 Fourier 侧，该 Lévy 过程的 Feller 生成元在 Schwartz 函数 $f \in \mathcal{S}(\mathbb{R})$ 上恰是第 18 章的常系数拟微分算子
+ **结构解读**（Lévy–It\^o 路径分解与拟微分生成元）：公式 (19.1) 的三项在轨道层面对应四块独立叠加：确定性漂移 $bt$、连续高斯布朗运动 $\sigma B_t$（见第 21 章）、大跳（$|y| \ge 1$，因 $\nu(|y|\ge 1) < \infty$ 构成有限活动复合 Poisson 过程），以及无穷多小跳（$|y| < 1$，需减去漂移补偿项 $iuy\,\mathbf{1}_{|y|<1}$ 借 $e^{iuy}-1-iuy = O(y^2)$ 保证积分收敛为纯跳跃 $L^2$ 鞅）。在 Fourier 侧，该 Lévy 过程的 Feller 生成元在 Schwartz 函数 $f \in \mathcal{S}(\mathbb{R})$ 上恰是第 18 章的常系数拟微分算子
 
 $$
 (\mathcal{L} f)(x) = \int_\mathbb{R} \psi(2\pi\xi)\,\widehat{f}(\xi)\,e^{2\pi i x \xi}\,\mathrm{d}\xi.
@@ -430,7 +430,7 @@ if __name__ == "__main__":
     demo_levy_regimes()
 ```
 
-  **现象解读**：在 $n = 40,\, a = 2.0$ 处，精确尾概率为 $2.8087 \times 10^{-7}$，$5 \times 10^4$ 次朴素抽样完全零命中（$0.0000$），而指数倾移重要抽样在同样样本量下即给出 $2.7750 \times 10^{-7} \pm 3.43 \times 10^{-9}$ 的高精度无偏估计，与 Cramér 指数速率 $I(2) \approx 0.30685$（含次指数多项式修正使 $-\frac{1}{n}\ln\mathbb{P} \approx 0.37713$）相符。同时，丢番图无理数 $\sqrt{2}$ 驱动的圆周旋转在 $N = 10^5$ 时误差降至 $3.87 \times 10^{-6}$（呈近似 $O(N^{-1})$ 的遍历平均收敛，远快于随机采样的 $O(N^{-1/2})$）。最后，万步增量的“最大增量 / 中位增量”比值在高斯布朗运动中仅约 $5.8$，在 $\alpha = 1.2$ 稳定 Lévy 过程中达到 $1325.9$，而复合 Poisson 仅有 $43$ 次孤立大跳，三种微观路径特征对比清晰。
+  **现象解读**：在 $n = 40,\, a = 2.0$ 处，精确尾概率为 $2.8087 \times 10^{-7}$，$5 \times 10^4$ 次朴素抽样完全零命中（$0.0000$），而指数倾移重要抽样在同样样本量下即给出 $2.7750 \times 10^{-7} \pm 3.43 \times 10^{-9}$ 的高精度无偏估计，与 Cramér 指数速率 $I(2) \approx 0.30685$（含次指数多项式修正使 $-\frac{1}{n}\ln\mathbb{P} \approx 0.37713$）相符。同时，Diophantine 无理数 $\sqrt{2}$ 驱动的圆周旋转在 $N = 10^5$ 时误差降至 $3.87 \times 10^{-6}$（呈近似 $O(N^{-1})$ 的遍历平均收敛，远快于随机采样的 $O(N^{-1/2})$）。最后，万步增量的“最大增量 / 中位增量”比值在高斯布朗运动中仅约 $5.8$，在 $\alpha = 1.2$ 稳定 Lévy 过程中达到 $1325.9$，而复合 Poisson 仅有 $43$ 次孤立大跳，三种微观路径特征对比清晰。
 
 ——
 

@@ -1,7 +1,7 @@
 # 第 10 章 同调、上同调环与 Poincaré 对偶
 
 > [!TIP] 从非阿贝尔回路迈向高维空洞、乘法环与流形对偶
-> 基本群虽能精细刻画一维回路的非交换纠缠，但面对二维及以上空洞便骤然失明：球面 $S^2, S^3$ 与复射影平面 ${\mathbb{CP}}^2$ 均单连通，基本群全为零。同调理论以可交换的链复形换取各维空洞的系统可算性：$H_k(S^n)$ 在 $k=n$ 处精准捕获 $n$ 维空腔，$H_1({\mathbb{RP}}^2;{\mathbb{Z}})\cong{\mathbb{Z}}/2$ 保留了不可定向扭转，而 $H_2(T^2;{\mathbb{Z}})\cong{\mathbb{Z}}$ 辨认出二维闭壳。对偶地，上同调不仅与同调经万有系数定理紧密耦合，还天然携带杯积乘法，将分次群升级为分次交换环——借此可一举区分具有完全相同同调群的 ${\mathbb{CP}}^2$ 与 $S^2\vee S^4$，以及 $T^2$ 与 $S^1\vee S^1\vee S^2$。当空间是闭定向 $n$ 维流形时，Poincaré 对偶通过与基本类 $[M]$ 作帽积，将 $k$ 维上同调与 $(n-k)$ 维同调刚性锁定；推广到向量丛则化为 Thom 同构与 Euler 类，成为示性类与指标理论的拓扑枢纽。
+> 基本群虽能刻画一维回路的非交换结构，但无法探测二维及以上的高维空洞：球面 $S^2, S^3$ 与复射影平面 ${\mathbb{CP}}^2$ 均单连通，基本群全为零。同调理论以可交换的链复形换取各维空洞的系统可算性：$H_k(S^n)$ 在 $k=n$ 处精准捕获 $n$ 维空腔，$H_1({\mathbb{RP}}^2;{\mathbb{Z}})\cong{\mathbb{Z}}/2$ 保留了不可定向扭转，而 $H_2(T^2;{\mathbb{Z}})\cong{\mathbb{Z}}$ 辨认出二维闭壳。对偶地，上同调不仅与同调经万有系数定理紧密耦合，还天然携带杯积乘法，将分次群升级为分次交换环——借此可区分具有完全相同同调群的 ${\mathbb{CP}}^2$ 与 $S^2\vee S^4$，以及 $T^2$ 与 $S^1\vee S^1\vee S^2$。当空间是闭定向 $n$ 维流形时，Poincaré 对偶通过与基本类 $[M]$ 作帽积，将 $k$ 维上同调与 $(n-k)$ 维同调刚性锁定；推广到向量丛则化为 Thom 同构与 Euler 类，成为示性类与指标理论的拓扑枢纽。
 
 ## 10.1 CW 复形、奇异与胞腔同调、切除公理与 Lefschetz 不动点
 
@@ -121,7 +121,7 @@ H_k({\mathbb{CP}}^n;{\mathbb{Z}})\cong
     \end{cases}
 $$
 2. **环面 $T^2$（及一般闭可定向曲面 $\Sigma_g$）**：$\Sigma_g$ 有 $1$ 个 $0$-胞腔、$2g$ 个 $1$-胞腔、$1$ 个 $2$-胞腔（贴附字 $\prod_{i=1}^g[a_i,b_i]$）。仅有一个 $0$-胞腔故 $d_1=0$；每个 $1$-胞腔在交换子乘积中正反各出现一次，故 $d_2=0$。于是 $H_0\cong H_2\cong{\mathbb{Z}}$，$H_1(\Sigma_g;{\mathbb{Z}})\cong{\mathbb{Z}}^{2g}$（对 $T^2$ 为 ${\mathbb{Z}}^2$）。
-3. **实射影空间 ${\mathbb{RP}}^n$**：每维 $0\le k\le n$ 恰有一个胞腔 $e^k$，且 $k$-胞腔贴附映射 $\varphi_k:S^{k-1}\to{\mathbb{RP}}^{k-1}$ 为 $2$ 叶对径覆叠。将 ${\mathbb{RP}}^{k-2}$ 压成一点后，$q\circ\varphi_k:S^{k-1}\to S^{k-1}$ 将南北两开半球分别同胚映至目标球面，两半球由对径映射（度 $(-1)^k$）相联系，故由局部度求和得 $d_k(e^k)=\bigl(1+(-1)^k\bigr)e^{k-1}$，即 $k$ 偶（$>0$）时为乘以 $2$，$k$ 奇时为零！胞腔链复形为
+3. **实射影空间 ${\mathbb{RP}}^n$**：每维 $0\le k\le n$ 恰有一个胞腔 $e^k$，且 $k$-胞腔贴附映射 $\varphi_k:S^{k-1}\to{\mathbb{RP}}^{k-1}$ 为 $2$ 叶对径覆叠。将 ${\mathbb{RP}}^{k-2}$ 压成一点后，$q\circ\varphi_k:S^{k-1}\to S^{k-1}$ 将南北两开半球分别同胚映至目标球面，两半球由对径映射（度 $(-1)^k$）相联系，故由局部度求和得 $d_k(e^k)=\bigl(1+(-1)^k\bigr)e^{k-1}$，即 $k$ 偶（$>0$）时为乘以 $2$，$k$ 奇时为零。胞腔链复形为
   
 $$
 0\to {\mathbb{Z}} \xrightarrow{d_n} \cdots \xrightarrow{\;0\;} {\mathbb{Z}} \xrightarrow{\;2\;} {\mathbb{Z}} \xrightarrow{\;0\;} {\mathbb{Z}} \to 0.
@@ -172,7 +172,7 @@ $$
 d(y,g(x))\ge d(x,f(x))-d(x,y)-d(f(x),g(x))>\varepsilon-\tfrac{\varepsilon}{3}-\tfrac{\varepsilon}{3}=\tfrac{\varepsilon}{3}>0.
 $$
 
-因而 $\sigma\cap g(\sigma)=\emptyset$！现在考察链复形 $C_*(K'';{\mathbb{Q}})$ 上的复合链映射 $\phi_\#=s_\#\circ g_\#$，其中 $s_\#:C_*(K';{\mathbb{Q}})\to C_*(K'';{\mathbb{Q}})$ 为重分链映射（将 $K'$ 中每个单纯形映为其所含 $K''$-子单纯形的带符号和，在同调上诱导恒同）。对任意基元 $\sigma\in K''$，由于 $g(\sigma)$ 与 $\sigma$ 不相交，$s_\#(g_\#(\sigma))$ 的支撑完全落在 $g(\sigma)$ 内，故其展开式中 $\sigma$ 的系数必为 $0$！于是对每一维 $k$，矩阵 $\phi_\#|_{C_k(K'';{\mathbb{Q}})}$ 的主对角元全为零，即 $\operatorname{tr}(\phi_\#|_{C_k})=0$。由 Hopf 迹公式 (10.2) 得
+因而 $\sigma\cap g(\sigma)=\emptyset$。现在考察链复形 $C_*(K'';{\mathbb{Q}})$ 上的复合链映射 $\phi_\#=s_\#\circ g_\#$，其中 $s_\#:C_*(K';{\mathbb{Q}})\to C_*(K'';{\mathbb{Q}})$ 为重分链映射（将 $K'$ 中每个单纯形映为其所含 $K''$-子单纯形的带符号和，在同调上诱导恒同）。对任意基元 $\sigma\in K''$，由于 $g(\sigma)$ 与 $\sigma$ 不相交，$s_\#(g_\#(\sigma))$ 的支集完全落在 $g(\sigma)$ 内，故其展开式中 $\sigma$ 的系数必为 $0$。于是对每一维 $k$，矩阵 $\phi_\#|_{C_k(K'';{\mathbb{Q}})}$ 的主对角元全为零，即 $\operatorname{tr}(\phi_\#|_{C_k})=0$。由 Hopf 迹公式 (10.2) 得
 
 $$
 L(f)=L(g)=\sum_k(-1)^k\operatorname{tr}\bigl(\phi_*|_{H_k(K'';{\mathbb{Q}})}\bigr)=\sum_k(-1)^k\operatorname{tr}\bigl(\phi_\#|_{C_k}\bigr)=0,
@@ -184,7 +184,7 @@ $$
 
 ## 10.2 上同调群、杯积环、万有系数与 Künneth 公式
 
-对空间 $X$ 与阿贝尔群 $G$，将奇异链复形 $(C_*(X),\partial)$ 施加反变函子 $\operatorname{Hom}_{\mathbb{Z}}(-,G)$，得到**奇异上链复形** $C^n(X;G)=\operatorname{Hom}_{\mathbb{Z}}(C_n(X),G)$，上边缘算子 $\delta^n:C^n(X;G)\to C^{n+1}(X;G)$ 定义为 $(\delta^n\varphi)(\sigma)=\varphi(\partial_{n+1}\sigma)$。显然 $\delta^{n+1}\circ\delta^n=0$，其上同调群记作 $H^n(X;G)=\operatorname{ker}\delta^n/\operatorname{im}\delta^{n-1}$，给出反变函子 $H^n(-;G):{\mathbf{Top}}^{\mathrm{op}}\to{\mathbf{Ab}}$。相对上链 $C^n(X,A;G)$ 定义为在 $C_n(A)$ 上为零的上链，给出 $H^n(X,A;G)$ 与空间对长正合列、切除与 Mayer–Vietoris 性质。
+对空间 $X$ 与阿贝尔群 $G$，将奇异链复形 $(C_*(X),\partial)$ 施加逆变函子 $\operatorname{Hom}_{\mathbb{Z}}(-,G)$，得到**奇异上链复形** $C^n(X;G)=\operatorname{Hom}_{\mathbb{Z}}(C_n(X),G)$，上边缘算子 $\delta^n:C^n(X;G)\to C^{n+1}(X;G)$ 定义为 $(\delta^n\varphi)(\sigma)=\varphi(\partial_{n+1}\sigma)$。显然 $\delta^{n+1}\circ\delta^n=0$，其上同调群记作 $H^n(X;G)=\operatorname{ker}\delta^n/\operatorname{im}\delta^{n-1}$，给出逆变函子 $H^n(-;G):{\mathbf{Top}}^{\mathrm{op}}\to{\mathbf{Ab}}$。相对上链 $C^n(X,A;G)$ 定义为在 $C_n(A)$ 上为零的上链，给出 $H^n(X,A;G)$ 与空间对长正合列、切除与 Mayer–Vietoris 性质。
 
 上同调群与同调群之间的精确关系由万有系数定理给出，它是卷三·第 5 章（定理 5.35）中一般主理想整环（PID）上链复形万有系数定理在 $R={\mathbb{Z}}$ 与奇异链复形上的特化（导出函子 $\operatorname{Ext}^1_{\mathbb{Z}}$ 与 $\operatorname{Tor}_1^{\mathbb{Z}}$ 亦见卷三·第 5 章）。
 
@@ -312,9 +312,9 @@ $$ $\blacksquare$
 对 $T^n=(S^1)^n$ 反复应用定理 10.9，因 $H^*(S^1;{\mathbb{Z}})\cong\Lambda_{\mathbb{Z}}[\alpha]$（$|\alpha|=1$）每维均有限生成自由，立得 $H^*(T^n;{\mathbb{Z}})\cong\Lambda_{\mathbb{Z}}[\alpha_1,\dots,\alpha_n]$（外代数）。
 
 > [!WARNING] UCT 分裂的非自然性与非循环空间的盲区
-> 使用万有系数定理与同调群时须谨防两个常见陷阱：
+> 使用万有系数定理与同调群时须注意两个常见误区：
 >
-> 1. **UCT 短正合列虽分裂，但分裂不自然**：考虑商映射 $q:{\mathbb{RP}}^2\to {\mathbb{RP}}^2/{\mathbb{RP}}^1\cong S^2$。在 $2$ 维整系数上同调上，$H^2(S^2;{\mathbb{Z}})\cong{\mathbb{Z}}$ 而 $H^2({\mathbb{RP}}^2;{\mathbb{Z}})\cong{\mathbb{Z}}/2$。通过胞腔上链可知 $q^*:H^2(S^2;{\mathbb{Z}})\to H^2({\mathbb{RP}}^2;{\mathbb{Z}})$ 是满同态 ${\mathbb{Z}}\twoheadrightarrow{\mathbb{Z}}/2$（非零！）。然而 $H_2({\mathbb{RP}}^2;{\mathbb{Z}})=0$ 且 $H_1(S^2;{\mathbb{Z}})=0$，故在 (10.3) 中，$\operatorname{Hom}(H_2(q),{\mathbb{Z}})=0$ 且 $\operatorname{Ext}^1_{\mathbb{Z}}(H_1(q),{\mathbb{Z}})=0$！若 (10.3) 存在自然分裂，则 $q^*$ 必等于上述两个零映射之直和即为零，矛盾。
+> 1. **UCT 短正合列虽分裂，但分裂不自然**：考虑商映射 $q:{\mathbb{RP}}^2\to {\mathbb{RP}}^2/{\mathbb{RP}}^1\cong S^2$。在 $2$ 维整系数上同调上，$H^2(S^2;{\mathbb{Z}})\cong{\mathbb{Z}}$ 而 $H^2({\mathbb{RP}}^2;{\mathbb{Z}})\cong{\mathbb{Z}}/2$。通过胞腔上链可知 $q^*:H^2(S^2;{\mathbb{Z}})\to H^2({\mathbb{RP}}^2;{\mathbb{Z}})$ 是满同态 ${\mathbb{Z}}\twoheadrightarrow{\mathbb{Z}}/2$（非零）。然而 $H_2({\mathbb{RP}}^2;{\mathbb{Z}})=0$ 且 $H_1(S^2;{\mathbb{Z}})=0$，故在 (10.3) 中，$\operatorname{Hom}(H_2(q),{\mathbb{Z}})=0$ 且 $\operatorname{Ext}^1_{\mathbb{Z}}(H_1(q),{\mathbb{Z}})=0$。若 (10.3) 存在自然分裂，则 $q^*$ 必等于上述两个零映射之直和即为零，矛盾。
 > 2. **全零约化同调不蕴含可缩**：将两个 $2$-胞腔沿字 $a^5b^{-3}$ 与 $b^3(ab)^{-2}$ 附着到 $S^1\vee S^1$ 所得 $2$-复形 $X$，其胞腔边缘矩阵 $d_2=\bigl(\begin{smallmatrix}5&-2\\-3&1\end{smallmatrix}\bigr)$ 行列式为 $-1$，故对一切 $k$ 均有 $\tilde H_k(X;{\mathbb{Z}})=0$（无圈空间）；但其基本群 $\pi_1(X)=\langle a,b\mid a^5=b^3=(ab)^2\rangle$ 满射到正十二面体旋转群 $A_5$（实为阶 $120$ 的二元二十面体群），故 $X$ 远非可缩。
 
 ## 10.3 定向流形基本类、Poincaré 对偶与向量丛 Thom 同构
@@ -351,9 +351,9 @@ $$
 $$
 
   （左端零项来自 $H_{n+1}(M\mid A\cap B)=0$），且高维 $i>n$ 项夹在零群间故消失；对局部相容截面，$\mu_A$ 与 $\mu_B$ 在 $A\cap B$ 处必均映为唯一的 $\mu_{A\cap B}$，故 $(\mu_A,-\mu_B)\in\operatorname{ker}\Psi=\operatorname{im}\Phi$，存在唯一 $\mu_{A\cup B}$ 映至二者。
-- **有限卡覆盖归约**：紧集 $A$ 可表为有限个各自落入欧氏卡 ${\mathbb{R}}^n\subseteq M$ 内的紧集之并 $A_1\cup\cdots\cup A_m$，对 $m$ 归纳结合拼合步即归结到 $A\subseteq{\mathbb{R}}^n\subseteq M$。
+- **有限图卡覆盖归约**：紧集 $A$ 可表为有限个各自落入欧氏图卡 ${\mathbb{R}}^n\subseteq M$ 内的紧集之并 $A_1\cup\cdots\cup A_m$，对 $m$ 归纳结合拼合步即归结到 $A\subseteq{\mathbb{R}}^n\subseteq M$。
 - **有限凸集并**：若 $A\subseteq{\mathbb{R}}^n$ 紧凸，切除得 $H_i(M\mid A)\cong H_i({\mathbb{R}}^n\mid A)\xrightarrow{\sim} H_i({\mathbb{R}}^n\mid x)$（因 ${\mathbb{R}}^n\setminus A$ 与 ${\mathbb{R}}^n\setminus\{x\}$ 均形变收缩至大球面），结论平凡；对有限凸紧集并再由拼合步归纳成立。
-- **任意紧集 $A\subseteq{\mathbb{R}}^n$**：任取相对闭链 $z\in C_i({\mathbb{R}}^n,{\mathbb{R}}^n\setminus A)$，$\partial z$ 的紧支撑距 $A$ 有正距离 $\delta>0$；用有限个半径小于 $\delta$ 的闭球覆盖 $A$ 并记其为 $K$，则 $z$ 决定 $\alpha_K\in H_i(M\mid K)$ 映至 $[z]$。当 $i>n$ 时由上步 $\alpha_K=0$ 故 $[z]=0$；当 $i=n$ 时若 $[z]_x=0$（$\forall x\in A$），则每个球上 $\alpha_K$ 均映为零，故 $\alpha_K=0$ 证得唯一性，而存在性直接由包含 $A$ 的单个大球 $B$ 的 $\mu_B$ 限制给出。  $\blacksquare$
+- **任意紧集 $A\subseteq{\mathbb{R}}^n$**：任取相对闭链 $z\in C_i({\mathbb{R}}^n,{\mathbb{R}}^n\setminus A)$，$\partial z$ 的紧支集距 $A$ 有正距离 $\delta>0$；用有限个半径小于 $\delta$ 的闭球覆盖 $A$ 并记其为 $K$，则 $z$ 决定 $\alpha_K\in H_i(M\mid K)$ 映至 $[z]$。当 $i>n$ 时由上步 $\alpha_K=0$ 故 $[z]=0$；当 $i=n$ 时若 $[z]_x=0$（$\forall x\in A$），则每个球上 $\alpha_K$ 均映为零，故 $\alpha_K=0$ 证得唯一性，而存在性直接由包含 $A$ 的单个大球 $B$ 的 $\mu_B$ 限制给出。  $\blacksquare$
 
 为表述 Poincaré 对偶，引入联系上同调与同调的**帽积**（cap product）：对 $\varphi\in C^k(X;R)$ 与奇异 $n$-单纯形 $\sigma:\Delta^n\to X$（$k\le n$），定义 $\varphi\frown\sigma\in C_{n-k}(X;R)$ 为
 
@@ -379,7 +379,7 @@ $$
 2. 求值伴随律：$\langle \psi,\varphi\frown c\rangle=\langle\psi\smile\varphi,c\rangle$（$\psi\in H^{n-k},\varphi\in H^k$）；
 3. 投影公式：$f_*\bigl((f^*\alpha)\frown c\bigr)=\alpha\frown f_*(c)$。
 
-对于非紧开集 $U\subseteq M$，定义**紧支撑上同调**为紧集按包含定向的直极限
+对于非紧开集 $U\subseteq M$，定义**紧支上同调**为紧集按包含定向的直极限
 
 $$
 H^k_c(U;R)=\varinjlim_{K\subseteq U\text{ 紧}} H^k(U,U\setminus K;R).
@@ -404,7 +404,7 @@ $$
 
 **第 1 步（$U\cong{\mathbb{R}}^n$）**：闭球 $B_r\subseteq{\mathbb{R}}^n$ 共尾，故 $H^k_c({\mathbb{R}}^n;R)\cong H^k({\mathbb{R}}^n,{\mathbb{R}}^n\setminus\{0\};R)$ 在 $k=n$ 时为 $R$，其余维数为 $0$；这与 $H_{n-k}({\mathbb{R}}^n;R)$ 吻合。当 $k=n$ 时，对任意 $\alpha\in H^n({\mathbb{R}}^n,{\mathbb{R}}^n\setminus B_r;R)$，由求值伴随律 $\langle 1,\alpha\frown\mu_{B_r}\rangle=\langle 1\smile\alpha,\mu_{B_r}\rangle=\langle\alpha,\mu_{B_r}\rangle$。因为 $H_n({\mathbb{R}}^n,{\mathbb{R}}^n\setminus B_r;R)\cong R\cdot\mu_{B_r}$ 自由，$h:H^n({\mathbb{R}}^n,{\mathbb{R}}^n\setminus B_r;R)\xrightarrow{\sim}\operatorname{Hom}_R(R\cdot\mu_{B_r},R)$ 为同构，故 $\alpha\mapsto\alpha\frown\mu_{B_r}$ 为同构，从而 $D_{{\mathbb{R}}^n}$ 是同构。
 
-**第 2 步（Mayer–Vietoris 粘合步）**：设 $U=V\cup W$（$V,W$ 开），假设 $D_V,D_W,D_{V\cap W}$ 均为同构。对紧集 $K\subseteq V$ 与 $L\subseteq W$，相对上同调 Mayer–Vietoris 序列取关于 $(K,L)$ 的直极限（直极限在阿贝尔群范畴中正合）得紧支撑上同调的长正合列，并与同调 Mayer–Vietoris 序列构成（至多差符号的）交换梯图：
+**第 2 步**（Mayer–Vietoris 粘合步）：设 $U=V\cup W$（$V,W$ 开），假设 $D_V,D_W,D_{V\cap W}$ 均为同构。对紧集 $K\subseteq V$ 与 $L\subseteq W$，相对上同调 Mayer–Vietoris 序列取关于 $(K,L)$ 的直极限（直极限在阿贝尔群范畴中正合）得紧支上同调的长正合列，并与同调 Mayer–Vietoris 序列构成（至多差符号的）交换梯图：
 
 ```mermaid
 flowchart LR
@@ -432,9 +432,9 @@ flowchart LR
 
 **第 3 步（${\mathbb{R}}^n$ 中任意开集）**：若 $U$ 为有限个凸开集 $V_1,\dots,V_m\subseteq{\mathbb{R}}^n$ 之并，因凸集之交仍凸（同胚于 ${\mathbb{R}}^n$），对 $m$ 归纳结合第 1、2 步知 $D_U$ 同构。对一般开集 $U\subseteq{\mathbb{R}}^n$，将 $U$ 写为可数个开球 $B_1,B_2,\dots$ 之并，令 $U_m=B_1\cup\cdots\cup B_m$，则 $U_1\subseteq U_2\subseteq\cdots$ 递增并覆盖 $U$。因任意紧子集与奇异链均落入某 $U_m$，有 $H^k_c(U)\cong\varinjlim H^k_c(U_m)$ 与 $H_{n-k}(U)\cong\varinjlim H_{n-k}(U_m)$，故 $D_U=\varinjlim D_{U_m}$ 为同构。
 
-**第 4 步（有限个坐标卡之并）**：若 $U=U_1\cup\cdots\cup U_m$（每个 $U_j\cong{\mathbb{R}}^n$），对 $m$ 归纳：记 $V=U_1\cup\cdots\cup U_{m-1}, W=U_m$，则 $V\cap W$ 是 $W\cong{\mathbb{R}}^n$ 的开子集，故 $D_{V\cap W}$ 由第 3 步同构，$D_W$ 由第 1 步同构，$D_V$ 由归纳假设同构；由第 2 步得 $D_U$ 同构。特别地，任意闭流形 $M$ 可被有限个坐标卡覆盖，证毕！
+**第 4 步（有限个图卡之并）**：若 $U=U_1\cup\cdots\cup U_m$（每个 $U_j\cong{\mathbb{R}}^n$），对 $m$ 归纳：记 $V=U_1\cup\cdots\cup U_{m-1}, W=U_m$，则 $V\cap W$ 是 $W\cong{\mathbb{R}}^n$ 的开子集，故 $D_{V\cap W}$ 由第 3 步同构，$D_W$ 由第 1 步同构，$D_V$ 由归纳假设同构；由第 2 步得 $D_U$ 同构。特别地，任意闭流形 $M$ 可被有限个图卡覆盖，证毕。
 
-**第 5 步（一般非紧流形）**：对按包含偏序的全体满足 $D_U$ 同构的开子集族应用 Zorn 引理（链的并由紧支撑直极限保持同构），若极大开集 $U\ne M$，取含 $x\in M\setminus U$ 的坐标卡 $W\cong{\mathbb{R}}^n$，因 $U\cap W\subseteq W$ 由第 3 步同构，第 2 步给出 $U\cup W$ 亦满足条件，矛盾。故 $U=M$。 $\blacksquare$
+**第 5 步（一般非紧流形）**：对按包含偏序的全体满足 $D_U$ 同构的开子集族应用 Zorn 引理（链的并由紧支直极限保持同构），若极大开集 $U\ne M$，取含 $x\in M\setminus U$ 的图卡 $W\cong{\mathbb{R}}^n$，因 $U\cap W\subseteq W$ 由第 3 步同构，第 2 步给出 $U\cup W$ 亦满足条件，矛盾。故 $U=M$。 $\blacksquare$
 
 > [!IMPORTANT] 推论 10.13（奇数维流形示性数与射影空间上同调环）
 > 1. 任意奇数维闭流形 $M^{2m+1}$（无论是否可定向）满足 $\chi(M)=0$。
@@ -505,8 +505,8 @@ Euler 类 $e(E)$ 是阻碍向量丛存在无零点截面的第一拓扑不变量
 > [!NOTE] 拓扑对偶与微分分析对偶的跨章贯通
 > 在光滑定向 $n$-流形 $M$ 上，第 3 章建立的 de Rham 上同调与本章奇异上同调满足 de Rham 同构 $H^k_\mathrm{dR}(M)\cong H^k(M;{\mathbb{R}})$（证明要点：沿光滑奇异单形积分 $\omega\mapsto\bigl(\sigma\mapsto\int_\sigma\omega\bigr)$ 由 Stokes 定理给出上链映射；两边都满足 Mayer–Vietoris 序列，且在凸开集及其有限交上由 Poincaré 引理同为 ${\mathbb{R}}$（$k=0$）或 $0$（$k>0$），对好覆盖的开集个数归纳并取极限即得同构）。在此桥梁下，本章两大对偶定理展现出清晰的分析镜像：
 >
-> - **Poincaré 对偶**：拓扑端由帽积 $D_M(\alpha)=\alpha\frown[M]$ 给出 $H^k_c(M;{\mathbb{R}})\xrightarrow{\sim} H_{n-k}(M;{\mathbb{R}})$；分析端在紧支撑微分形式 $\Omega^{\bullet}_c(M)$ 上定义 Kronecker 积分配对 $\langle\omega,\eta\rangle_\kappa=\int_M\omega\wedge\eta$，经 Stokes 公式降为非退化配对 $H^k_\mathrm{dR}(M)\times H^{n-k}_{\mathrm{dR},c}(M)\to{\mathbb{R}}$，给出同构 $H^k_\mathrm{dR}(M)\xrightarrow{\sim}\bigl(H^{n-k}_{\mathrm{dR},c}(M)\bigr)^*$。
-> - **Thom 同构**：对光滑定向秩 $r$ 向量丛 $\pi:E\to M$，紧支撑 de Rham 形式的沿纤维积分 $\pi_*:\Omega^{\bullet}_{cv}(E)\to\Omega^{\bullet-r}(M)$ 恰为 Thom 同构 $\Phi(\omega)=\pi^*\omega\wedge u_E$ 的逆映射（其中 $u_E$ 由每根纤维上积分为 $1$ 的闭形式代表）；当 $M$ 为闭流形且 $E=TM$ 时，$\int_M e(TM)=\chi(M)$ 预告了流形曲率积分的拓扑刚性。
+> - **Poincaré 对偶**：拓扑端由帽积 $D_M(\alpha)=\alpha\frown[M]$ 给出 $H^k_c(M;{\mathbb{R}})\xrightarrow{\sim} H_{n-k}(M;{\mathbb{R}})$；分析端在紧支微分形式 $\Omega^{\bullet}_c(M)$ 上定义 Kronecker 积分配对 $\langle\omega,\eta\rangle_\kappa=\int_M\omega\wedge\eta$，经 Stokes 公式降为非退化配对 $H^k_\mathrm{dR}(M)\times H^{n-k}_{\mathrm{dR},c}(M)\to{\mathbb{R}}$，给出同构 $H^k_\mathrm{dR}(M)\xrightarrow{\sim}\bigl(H^{n-k}_{\mathrm{dR},c}(M)\bigr)^*$。
+> - **Thom 同构**：对光滑定向秩 $r$ 向量丛 $\pi:E\to M$，紧支 de Rham 形式的沿纤维积分 $\pi_*:\Omega^{\bullet}_{cv}(E)\to\Omega^{\bullet-r}(M)$ 恰为 Thom 同构 $\Phi(\omega)=\pi^*\omega\wedge u_E$ 的逆映射（其中 $u_E$ 由每根纤维上积分为 $1$ 的闭形式代表）；当 $M$ 为闭流形且 $E=TM$ 时，$\int_M e(TM)=\chi(M)$ 预告了流形曲率积分的拓扑刚性。
 
 ## 10.4 几何拓扑镜像：单纯同调、模 2 挠与杯积计算
 
@@ -517,7 +517,7 @@ Euler 类 $e(E)$ 是阻碍向量丛存在无零点截面的第一拓扑不变量
 本节用纯 `numpy` 在两个显式二维单纯复形上落实本章全部核心概念：
 
 1. 构造 $3\times 3$ 周期网格三角化的闭环面 $T^2$（$V=9,E=27,F=18$）与 $6$ 顶点最小三角化的实射影平面 ${\mathbb{RP}}^2$（二十面体对径商，$V=6,E=15,F=10$），按全局顶点全序组装整系数边界矩阵 $\partial_1,\partial_2$ 并验证 $\partial_1\partial_2=0$。
-2. 分别用实数矩阵秩与 $\mathbb{F}_2$ 上高斯消元计算 Betti 数 $(b_0,b_1,b_2)$，直接观测 ${\mathbb{RP}}^2$ 的 ${\mathbb{Z}}/2$ 挠跳变：$b_1({\mathbb{R}})=0$ 而 $b_1(\mathbb{F}_2)=1$，$b_2({\mathbb{R}})=0$ 而 $b_2(\mathbb{F}_2)=1$。
+2. 分别用实数矩阵秩与 $\mathbb{F}_2$ 上 Gauss 消元计算 Betti 数 $(b_0,b_1,b_2)$，直接观测 ${\mathbb{RP}}^2$ 的 ${\mathbb{Z}}/2$ 挠跳变：$b_1({\mathbb{R}})=0$ 而 $b_1(\mathbb{F}_2)=1$，$b_2({\mathbb{R}})=0$ 而 $b_2(\mathbb{F}_2)=1$。
 3. 通过奇异值分解求取 $T^2$ 的整系数基本类 $2$-闭链 $[T^2]\in\operatorname{ker}\partial_2$，构造经纬穿越 $1$-上循环 $\alpha,\beta\in\operatorname{ker}\partial_2^T$，按定义 10.7 的 Alexander–Whitney 顶点序公式 $(\alpha\smile\beta)([v_0,v_1,v_2])=\alpha([v_0,v_1])\beta([v_1,v_2])$ 显式计算杯积求值，验证反对称性与非退化性。
 
 ——
@@ -638,7 +638,7 @@ RP2: Betti(R)=(1, 0, 0), Betti(F2)=(1, 1, 1)
 <b cup b, [T2]> = 0
 ```
 
-**结果解读**：环面 $T^2$ 无挠且可定向，实数与 $\mathbb{F}_2$ 的 Betti 数均为 $(1,2,1)$（$\chi=0$）；实射影平面 ${\mathbb{RP}}^2$ 在 ${\mathbb{R}}$ 系数下 Betti 数为 $(1,0,0)$（$H_1={\mathbb{Z}}/2$ 被域 ${\mathbb{R}}$ 杀死，$H_2=0$ 因不可定向），切换至 $\mathbb{F}_2$ 后立即浮现 $(1,1,1)$，完美印证万有系数定理式 (10.4) 中 $\operatorname{Tor}_1^{\mathbb{Z}}({\mathbb{Z}}/2,{\mathbb{Z}}/2)\cong{\mathbb{Z}}/2$ 与不可定向流形 ${\mathbb{Z}}/2$-基本类的存在性。在单纯 $T^2$ 上，杯积配对满足 $\langle\alpha\smile\beta,[T^2]\rangle=-1=-\langle\beta\smile\alpha,[T^2]\rangle$ 及 $\langle\alpha\smile\alpha,[T^2]\rangle=\langle\beta\smile\beta,[T^2]\rangle=0$，精确数值印证了外代数结构 $H^*(T^2;{\mathbb{Z}})\cong\Lambda_{\mathbb{Z}}[\alpha,\beta]$ 与 Poincaré 对偶的幺模性。
+**结果解读**：环面 $T^2$ 无挠且可定向，实数与 $\mathbb{F}_2$ 的 Betti 数均为 $(1,2,1)$（$\chi=0$）；实射影平面 ${\mathbb{RP}}^2$ 在 ${\mathbb{R}}$ 系数下 Betti 数为 $(1,0,0)$（$H_1={\mathbb{Z}}/2$ 在域 ${\mathbb{R}}$ 下消去，$H_2=0$ 因不可定向），切换至 $\mathbb{F}_2$ 后出现 $(1,1,1)$，准确印证万有系数定理式 (10.4) 中 $\operatorname{Tor}_1^{\mathbb{Z}}({\mathbb{Z}}/2,{\mathbb{Z}}/2)\cong{\mathbb{Z}}/2$ 与不可定向流形 ${\mathbb{Z}}/2$-基本类的存在性。在单纯 $T^2$ 上，杯积配对满足 $\langle\alpha\smile\beta,[T^2]\rangle=-1=-\langle\beta\smile\alpha,[T^2]\rangle$ 及 $\langle\alpha\smile\alpha,[T^2]\rangle=\langle\beta\smile\beta,[T^2]\rangle=0$，精确数值印证了外代数结构 $H^*(T^2;{\mathbb{Z}})\cong\Lambda_{\mathbb{Z}}[\alpha,\beta]$ 与 Poincaré 对偶的幺模性。
 
 ## 本章习题
 

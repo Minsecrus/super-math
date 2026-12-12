@@ -49,13 +49,13 @@
 
 | 术语（中文 / English） | 数学定义与核心定理 | 误差界与收敛率 | Python 速查与反例 |
 | --- | --- | --- | --- |
-| 刚性、A/L-稳定与 DAE Stiffness / A-L-Stability | 稳定域包含左半复平面为 A-稳定，且 $\|R(\infty)\|=0$ 为 L-稳定；Dahlquist 第二障碍阶 $\le 2$ | 隐式欧拉/Radau L-稳定衰减刚性模态；梯形法 A-稳定但非 L-稳定 | 显式欧拉步长越过 $2/\|\lambda\|$ 刚性爆破；高指标 DAE 需降指标或投影 |
+| 刚性、A/L-稳定与 DAE Stiffness / A-L-Stability | 稳定域包含左半复平面为 A-稳定，且 $\|R(\infty)\|=0$ 为 L-稳定；Dahlquist 第二障碍阶 $\le 2$ | 隐式 Euler/Radau L-稳定衰减刚性模态；梯形法 A-稳定但非 L-稳定 | 显式 Euler 步长越过 $2/\|\lambda\|$ 刚性发散；高指标 DAE 需降指标或投影 |
 | 辛积分器与修正哈密顿量 Symplectic Integrator | 单步流映射保持辛 2-形式 $\mathrm{d} q\wedge\mathrm{d} p$（如 Störmer–Verlet、隐式中点） | 后向误差分析保证指数长时间内精确守恒修正哈密顿量 $\widetilde{H}=H+O(h^2)$ | 开普勒轨道上 RK4 长期能量单调漂移，Verlet 能量有界振荡 |
 | 数值 SDE（EM / Milstein） Euler–Maruyama / Milstein | It\^o SDE 离散化；Milstein 补充 $\frac{1}{2}\sigma\sigma'((\Delta W)^2-\Delta t)$ 项 | EM 强阶 $1/2$、弱阶 $1$；Milstein 强阶 $1$，需核验均方稳定步长 | 几何布朗运动实测对数误差斜率区分强路径逼近与弱期望逼近 |
 | Lax 等价与 von Neumann Lax–Richtmyer / CFL | 适定线性初值问题中，相容格式收敛 $\iff$ 稳定；Fourier 放大因子 $\|G(\xi)\|\le 1+O(\Delta t)$ | 迎风格式 CFL 条件 $\|\nu\|=\|a\|\Delta t/\Delta x\le 1$ | FTCS 解平流方程无条件不稳定；修正方程揭示数值耗散与频散 |
 | 守恒律、熵解与 TVD Conservation Law / TVD | 守恒有限体积更新满足 Lax–Wendroff 弱解定理；Rankine–Hugoniot 决定激波速度 | Godunov 障碍：线性单调格式至多一阶；MUSCL 限制器（minmod）保 TVD | 非守恒离散算错激波速度；Lax–Wendroff 在 Burgers 激波处伪振荡 |
 | 有限元、Céa 与 Aubin–Nitsche FEM / Céa / Adjoint | 弱形式 $a(u_h,v_h)=\ell(v_h)$ 满足 Galerkin 正交性与 Céa 准最优界 | P1 有限元 $H^1$ 误差 $O(h)$，经 Aubin–Nitsche 对偶达 $L^2$ 超收敛 $O(h^2)$ | 对流主导无稳定化产生振荡；伴随状态法以 $O(1)$ 次 PDE 求解算全梯度 |
-| 方差缩减与 MLMC Variance Reduction / MLMC | 控制变量、重要性采样（IS）与多层伸缩期望 $\mathbb{E}[P_L]=\mathbb{E}[P_0]+\sum\mathbb{E}[P_\ell-P_{\ell-1}]$ | MLMC 复杂度从标准 MC $O(\varepsilon^{-3})$ 降至 $O(\varepsilon^{-2})$ | 高维 IS 权重集中导致有效样本量 ESS 塌缩 |
+| 方差缩减与 MLMC Variance Reduction / MLMC | 控制变量、重要性采样（IS）与多层伸缩期望 $\mathbb{E}[P_L]=\mathbb{E}[P_0]+\sum\mathbb{E}[P_\ell-P_{\ell-1}]$ | MLMC 复杂度从标准 MC $O(\varepsilon^{-3})$ 降至 $O(\varepsilon^{-2})$ | 高维 IS 权重集中导致有效样本量 ESS 退化 |
 | QMC 与数据同化（GP/EnKF） QMC / Koksma–Hlawka / EnKF | 低差异序列（Sobol）积分误差 $\le V_{\mathrm{HK}}(f)D_N^*$；高斯过程后验闭式、EnKF 集合更新 | QMC 近似 $O((\log N)^d/N)$；粒子滤波高维权重退化，EnKF 保持低秩协方差 | `scipy.stats.qmc.Sobol` 对比 MC/MLMC；Lorenz-63 同化实测 |
 
 ## 第四编：凸分析、现代优化与序列决策控制（第 11–14 章）
@@ -71,10 +71,10 @@
 | Fenchel 对偶与近端算子 Fenchel / Proximal | $f^*(y)=\sup_x(\langle y,x\rangle-f(x))$；闭真凸函数 $f^{**}=f$；Moreau 恒等式 $x=\operatorname{prox}_f(x)+\operatorname{prox}_{f^*}(x)$ | 联系原/对偶次微分 $y\in\partial f(x)\iff x\in\partial f^*(y)$ | $\ell_1$ 范数近端算子即软阈值算子，支撑 ISTA/FISTA 与 ADMM |
 | Slater、KKT、SDP 与 TUM KKT / SDP / TUM | Slater 严格可行推强对偶与 KKT 充要；自协调障碍内点法多项式求解；全幺模矩阵顶点整性 | 内点法迭代 $O(\sqrt{\nu}\log(1/\varepsilon))$；Max-Cut SDP 舍入达 $0.878$ 近似 | Slater 失效可致严格对偶间隙；手写路径跟踪 LP 内点法追间隙 |
 | 光滑/强凸 GD 与 NAG GD / Nesterov Acceleration | $L$-光滑降阶引理；$\mu$-强凸线性收敛；Nesterov 动量借估计序列/势能函数加速 | 光滑 $O(1/k)\to O(1/k^2)$；强凸 $(1-1/\kappa)^k\to (1-1/\sqrt{\kappa})^k$ | 步长超 $2/L$ 发散；NAG 目标值可出现非单调波纹（需重启技巧） |
-| 镜像下降、OCO 与 ADMM Mirror Descent / OCO / ADMM | Bregman 散度 $D_\phi(x,y)$ 匹配非欧几何；ADMM 交替极小化增广拉格朗日 | 单纯形熵镜像下降达 $O(\sqrt{T\ln d})$ 遗憾；ADMM 原始/对偶残差趋零 | 病态 Lasso 同台对比 ISTA、FISTA、L-BFGS 与 ADMM |
+| 镜像下降、OCO 与 ADMM Mirror Descent / OCO / ADMM | Bregman 散度 $D_\phi(x,y)$ 匹配非欧几何；ADMM 交替极小化增广 Lagrange | 单纯形熵镜像下降达 $O(\sqrt{T\ln d})$ 遗憾；ADMM 原始/对偶残差趋零 | 病态 Lasso 同台对比 ISTA、FISTA、L-BFGS 与 ADMM |
 | PL 条件、SVRG 与外梯度 PL / SVRG / Extragradient | PL 条件 $\frac{1}{2}\\|\nabla f\\|^2\ge\mu(f-f^*)$ 取代凸性；外梯度法前瞻一步修正旋转场 | 非凸 GD $O(1/T)$ 驻点；PL 与 SVRG 线性收敛；扰动 GD 逃离严格鞍点 | 双线性极小极大 $\min_x\max_y x^TAy$ 上同时 GD 螺线发散，外梯度收缩 |
 | 黎曼流形优化与贝叶斯优化 Riemannian / BayesOpt | 切空间梯度 $\nabla_{\mathcal{M}}f=\operatorname{Proj}_{T_x\mathcal{M}}(\nabla f)$ 配合回缩 $R_x$；GP 采集函数（UCB/EI） | Stiefel 流形 QR/极分解回缩保持 $X^TX=I$ 至机器精度 $<10^{-14}$ | 欧氏步长直接离开流形；手写 Stiefel 黎曼梯度解 PCA/Brockett |
-| LQR、老虎机与强化学习 LQR / Bandits / MDP | 线性二次调节由离散 Riccati 方程闭式反馈；Bellman 算子 $\gamma$-压缩；策略梯度定理 | UCB1 实例遗憾 $O(\sum\frac{\ln T}{\Delta_i})$；EXP3 对抗遗憾 $O(\sqrt{KT\ln K})$ | Baird 死三角展示离线+函数逼近+自举可致 TD 发散 |
+| LQR、老虎机与强化学习 LQR / Bandits / MDP | 线性二次调节由离散 Riccati 方程闭式反馈；Bellman 算子 $\gamma$-压缩；策略梯度定理 | UCB1 实例遗憾 $O(\sum\frac{\ln T}{\Delta_i})$；EXP3 对抗遗憾 $O(\sqrt{KT\ln K})$ | Baird 死亡三角展示离线+函数逼近+自举可致 TD 发散 |
 
 ## 第五编：高维随机、计算推断、最优传输与现代学习理论（第 15–20 章）
 
@@ -90,7 +90,7 @@
 | Wigner 与 Marchenko–Pastur Semicircle / MP Law | 对称随机阵谱收敛至半圆律 $\frac{1}{2\pi}\sqrt{4-x^2}$；样本协方差谱服从 MP 律 | 矩法由 Catalan 非交叉配对导出半圆律；高维 $d/n\to\gamma$ 特征值展宽 | 样本数不足时样本协方差特征值严重偏离总体真谱 |
 | MCMC、Langevin 与 VI MCMC / ULA / MALA / VI | 细致平衡推平稳分布；MALA/HMC 结合梯度与接受步；变分推断极大化 ELBO | 对数 Sobolev（LSI）推连续 Langevin $\mathrm{KL}$ 指数衰减；CAVI 单调不降 | ULA 离散步长留渐近偏差；平均场 VI 低估相关方差且易漏多峰 |
 | 最优传输与 Sinkhorn Optimal Transport / Sinkhorn | Kantorovich 松弛与 Brenier 凸势梯度映射；Benamou–Brenier 流体动态公式 | 熵正则 OT 由 Sinkhorn 矩阵缩放依 Hilbert 度量线性收敛 | 熵正则致 $W_\varepsilon(\mu,\mu)>0$，须用 Sinkhorn 散度去偏；对数域防溢出 |
-| 反向 SDE 与条件流匹配 Score SDE / CFM | Anderson 时间反演 SDE 依赖得分 $\nabla\log p_t$；概率流 ODE 与 CFM 边际化等价 | CFM 将难算的边际速度回归化为无偏条件速度最小二乘 | 2D 混合分布实跑对数域 Sinkhorn、CFM 流匹配与反向 OU 采样 |
+| 反向 SDE 与条件流匹配 Score SDE / CFM | Anderson 时间反演 SDE 依赖得分 $\nabla\log p_t$；概率流 ODE 与 CFM 边际化等价 | CFM 将难算的边际速度回归化为无偏条件速度最小二乘 | 2D 混合分布数值验证对数域 Sinkhorn、CFM 流匹配与反向 OU 采样 |
 | 指数族、信息几何与 Lasso Exponential Family / Info Geom | 对数配分 $A(\eta)$ 凸对偶映射自然与均值参数；Fisher–Rao 度规诱导自然梯度 | Cramér–Rao 界；$d\ge 3$ James–Stein 严格占优 MLE；Lasso RE 界 $O(\sigma\sqrt{\frac{s\log d}{n}})$ | 奇异统计模型 Fisher 阵退化；高维线性回归需限制特征值条件 |
 | 极小极大下界与泛化理论 Le Cam / Fano / Rademacher | Le Cam 两点、Fano 多假设与 Assouad 超立方体下界；Rademacher、VC/Sauer–Shelah、PAC–Bayes | 高斯均值估计极小极大下界 $\Omega(\sigma^2 d/n)$；一致泛化界 $O(\mathfrak{R}_n+\sqrt{\frac{\ln(1/\delta)}{n}})$ | 过参数化插值网络满足良性过拟合，经典一致收敛界变得空洞 |
-| NTK、双下降与神经算子 NTK / Double Descent / FNO | 无限宽惰性区 NTK 冻结成核回归；平均场 Wasserstein 梯度流实现特征学习 | 最小范数插值在 $p/n\to 1$ 处方差发散呈双下降；FNO 谱卷积跨分辨率泛化 | PINN 具高频谱偏置；纯 NumPy 实跑随机特征双下降与 1D 迷你 FNO |
+| NTK、双下降与神经算子 NTK / Double Descent / FNO | 无限宽惰性区 NTK 冻结成核回归；平均场 Wasserstein 梯度流实现特征学习 | 最小范数插值在 $p/n\to 1$ 处方差发散呈双下降；FNO 谱卷积跨分辨率泛化 | PINN 具高频谱偏置；纯 NumPy 实现随机特征双下降与 1D 迷你 FNO |

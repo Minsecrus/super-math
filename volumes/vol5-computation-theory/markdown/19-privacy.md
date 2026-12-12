@@ -1,7 +1,7 @@
 # 第 19 章 现代密码学基石、安全多方计算与零知识证明
 
-> [!TIP] 从信息论隐藏到计算不可区分：密码学的三座高塔
-> 密码学的根本任务是在敌手拥有观测、篡改乃至主动交互能力的环境中，同时维持机密性、真实性与计算正确性。现代密码理论沿着三个逐层递进的维度构筑其大厦：
+> [!TIP] 从信息论保密到计算不可区分：现代密码学的三个核心方向
+> 密码学的根本任务是在敌手拥有观测、篡改乃至主动交互能力的环境中，同时维持机密性、真实性与计算正确性。现代密码理论沿三个递进层面展开：
 >
 > 1. **计算安全原语（不可逆转随机）**：一次性密码本（OTP）实现绝对信息论保密，却要求密钥与消息等长。引入计算复杂性视角后，只需一个难以求逆的单向函数，即可借 Goldreich–Levin 硬核谓词萃取伪随机位，进而扩展为伪随机生成器（PRG）、伪随机函数（PRF）与抵抗选择明文攻击的随机化加密（IND-CPA）。
 > 2. **零知识与简洁证明（可验不泄密）**：证明者如何令验证者确信某个 $\mathsf{NP}$ 见证（例如离散对数私钥或算术电路的合法执行轨迹）存在，同时不泄露任何额外信息？$\Sigma$-协议通过“承诺—随机挑战—应答”三轮交互平衡了特别可靠性与诚实验证者零知识；将算术电路编译为 R1CS/QAP 多项式整除关系并配以 KZG 配对承诺或 FRI 折叠，更将验证代价压缩至对数乃至常数级（ZK-SNARK / STARK）。
@@ -14,28 +14,28 @@
 安全参数记为 $\lambda\in{\mathbb{N}}$。称函数 $\varepsilon:{\mathbb{N}}\to{\mathbb{R}}_{\ge 0}$ 为**可忽略函数**（negligible，记作 $\varepsilon(\lambda)=\operatorname{negl}(\lambda)$），若对任意常数 $c>0$，当 $\lambda$ 充分大时皆有 $\varepsilon(\lambda) < \lambda^{-c}$。称概率多项式时间算法为 PPT 算法。
 
 > [!NOTE] 定义 19.1（单向函数、PRG、PRF 与抗碰撞哈希）
-> 1. **单向函数（OWF）**：多项式时间可计算函数 $f:\{0,1\}^*\to\{0,1\}^*$ 称为单向函数，若对任意 PPT 敌手 $\mathcal{A}$，有
+> 1. **单向函数**（OWF）：多项式时间可计算函数 $f:\{0,1\}^*\to\{0,1\}^*$ 称为单向函数，若对任意 PPT 敌手 $\mathcal{A}$，有
 >
 > $$
 > \mathbb{P}_{x\stackrel{\$}{\leftarrow}\{0,1\}^\lambda}\bigl[f(\mathcal{A}(1^\lambda, f(x))) = f(x)\bigr] = \operatorname{negl}(\lambda).
 > $$
-> 2. **伪随机生成器（PRG）**：确定性多项式时间算法 $G:\{0,1\}^\lambda\to\{0,1\}^{\ell(\lambda)}$（拉伸长度 $\ell(\lambda)>\lambda$），若对任意 PPT 区分器 $\mathcal{D}$，优势 $\bigl|\mathbb{P}[\mathcal{D}(G(U_\lambda))=1] - \mathbb{P}[\mathcal{D}(U_{\ell(\lambda)})=1]\bigr| = \operatorname{negl}(\lambda)$。
-> 3. **伪随机函数（PRF）**：密钥化函数族 $F:\{0,1\}^\lambda\times\{0,1\}^n\to\{0,1\}^m$，若对任意可适应性查询预言机的 PPT 区分器 $\mathcal{D}$，有
+> 2. **伪随机生成器**（PRG）：确定性多项式时间算法 $G:\{0,1\}^\lambda\to\{0,1\}^{\ell(\lambda)}$（拉伸长度 $\ell(\lambda)>\lambda$），若对任意 PPT 区分器 $\mathcal{D}$，优势 $\bigl|\mathbb{P}[\mathcal{D}(G(U_\lambda))=1] - \mathbb{P}[\mathcal{D}(U_{\ell(\lambda)})=1]\bigr| = \operatorname{negl}(\lambda)$。
+> 3. **伪随机函数**（PRF）：密钥化函数族 $F:\{0,1\}^\lambda\times\{0,1\}^n\to\{0,1\}^m$，若对任意可适应性查询预言机的 PPT 区分器 $\mathcal{D}$，有
 >
 > $$
 > \begin{aligned}
 > \operatorname{Adv}_{\mathrm{PRF}}(\mathcal{D})
->     &:= \Bigl|\mathbb{P}_{k\stackrel{\$}{\leftarrow}\{0,1\}^\lambda}\bigl[\mathcal{D}^{F_k(\cdot)}(1^\lambda)=1\bigr] \\
+>     &\coloneqq \Bigl|\mathbb{P}_{k\stackrel{\$}{\leftarrow}\{0,1\}^\lambda}\bigl[\mathcal{D}^{F_k(\cdot)}(1^\lambda)=1\bigr] \\
 >     &\qquad - \mathbb{P}_{f\stackrel{\$}{\leftarrow}\mathrm{Func}_{n,m}}\bigl[\mathcal{D}^{f(\cdot)}(1^\lambda)=1\bigr]\Bigr|
 >      = \operatorname{negl}(\lambda).
 > \end{aligned}
 > $$
-> 4. **抗碰撞哈希族（CRHF）**：压缩函数族 $\{H_s:\{0,1\}^*\to\{0,1\}^\lambda\}$，若对任意 PPT 敌手 $\mathcal{A}$，给定随机索引 $s$ 找到 $x\neq x'$ 使 $H_s(x)=H_s(x')$ 的概率为 $\operatorname{negl}(\lambda)$。
+> 4. **抗碰撞哈希族**（CRHF）：压缩函数族 $\{H_s:\{0,1\}^*\to\{0,1\}^\lambda\}$，若对任意 PPT 敌手 $\mathcal{A}$，给定随机索引 $s$ 找到 $x\neq x'$ 使 $H_s(x)=H_s(x')$ 的概率为 $\operatorname{negl}(\lambda)$。
 
 单向函数虽然难以整体求逆，却可能直接泄露输入的某些比特（例如若 $f$ 单向，则 $f'(x_1\|x_2)=(f(x_1), x_2)$ 仍单向但暴露了后半输入）。能否从*任意*单向函数构造出一个几乎无法预测的单一比特（**硬核谓词**，hard-core predicate）？下面的基本定理给出了肯定回答，并将第 18 章的 Hadamard 局部可译码思想直接引入密码学。
 
 > [!IMPORTANT] 定理 19.2（Goldreich–Levin 硬核谓词定理）
-> 设 $f:\{0,1\}^n\to\{0,1\}^*$ 为单向函数，定义扩展单向函数 $g(x,r):=\bigl(f(x), r\bigr)$（$|x|=|r|=n$）与二元随机内积谓词 $b(x,r):=\langle x, r\rangle\bmod 2 = \bigoplus_{k=1}^n x_k r_k$。则 $b$ 是 $g$ 的硬核谓词：对任意 PPT 预测器 $\mathcal{A}$，
+> 设 $f:\{0,1\}^n\to\{0,1\}^*$ 为单向函数，定义扩展单向函数 $g(x,r)\coloneqq\bigl(f(x), r\bigr)$（$|x|=|r|=n$）与二元随机内积谓词 $b(x,r)\coloneqq\langle x, r\rangle\bmod 2 = \bigoplus_{k=1}^n x_k r_k$。则 $b$ 是 $g$ 的硬核谓词：对任意 PPT 预测器 $\mathcal{A}$，
 >
 > $$
 > \mathbb{P}_{x,r\stackrel{\$}{\leftarrow}\{0,1\}^n}\bigl[\mathcal{A}(f(x), r) = \langle x, r\rangle\bigr] \le \frac{1}{2} + \operatorname{negl}(n).
@@ -44,13 +44,13 @@
 **证明.** 反证法。假设存在 PPT 预测器 $\mathcal{A}$ 与不可忽略函数 $\varepsilon=\varepsilon(n)$ 使得 $\mathbb{P}_{x,r}[\mathcal{A}(f(x),r)=\langle x,r\rangle] \ge \frac12 + \varepsilon$。由 Markov 平均论证，至少占总比例 $\varepsilon$ 的“好”输入 $x\in\{0,1\}^n$ 满足
 
 $$
-p_x := \mathbb{P}_{r\stackrel{\$}{\leftarrow}\{0,1\}^n}\bigl[\mathcal{A}(f(x), r) = \langle x, r\rangle\bigr] \ge \frac{1}{2} + \frac{\varepsilon}{2}.
+p_x \coloneqq \mathbb{P}_{r\stackrel{\$}{\leftarrow}\{0,1\}^n}\bigl[\mathcal{A}(f(x), r) = \langle x, r\rangle\bigr] \ge \frac{1}{2} + \frac{\varepsilon}{2}.
 $$
 
 对任意给定像 $y=f(x)$，构造下述多项式时间求逆算法 $\mathcal{B}(y)$：
 
-1. 取参数 $m := \bigl\lceil \log_2(2n/\varepsilon^2 + 1)\bigr\rceil$（故 $M := 2^m - 1 \ge 2n/\varepsilon^2$ 且 $2^m = O(n/\varepsilon^2)$ 为多项式）。独立均匀抽取 $m$ 个向量 $s_1,\dots,s_m\in\mathbb{F}_2^n$。对每个非空子集 $I\subseteq\{1,\dots,m\}$，定义组合向量 $r_I := \bigoplus_{j\in I} s_j\in\mathbb{F}_2^n$。
-2. 穷举全部 $2^m$ 个猜测向量 $t=(t_1,\dots,t_m)\in\mathbb{F}_2^m$（意图猜中真实内积 $t_j = \langle x, s_j\rangle$）。对每个 $t$，记 $b_I := \bigoplus_{j\in I} t_j$；再对每个坐标 $k=1,\dots,n$ 与全部 $M$ 个非空子集 $I$，计算单票估计 $v_I^{(k)} := b_I \oplus \mathcal{A}(y, r_I\oplus e_k)$，取 $M$ 票中的多数值作为 $\hat{x}_k$。
+1. 取参数 $m \coloneqq \bigl\lceil \log_2(2n/\varepsilon^2 + 1)\bigr\rceil$（故 $M \coloneqq 2^m - 1 \ge 2n/\varepsilon^2$ 且 $2^m = O(n/\varepsilon^2)$ 为多项式）。独立均匀抽取 $m$ 个向量 $s_1,\dots,s_m\in\mathbb{F}_2^n$。对每个非空子集 $I\subseteq\{1,\dots,m\}$，定义组合向量 $r_I \coloneqq \bigoplus_{j\in I} s_j\in\mathbb{F}_2^n$。
+2. 穷举全部 $2^m$ 个猜测向量 $t=(t_1,\dots,t_m)\in\mathbb{F}_2^m$（意图猜中真实内积 $t_j = \langle x, s_j\rangle$）。对每个 $t$，记 $b_I \coloneqq \bigoplus_{j\in I} t_j$；再对每个坐标 $k=1,\dots,n$ 与全部 $M$ 个非空子集 $I$，计算单票估计 $v_I^{(k)} \coloneqq b_I \oplus \mathcal{A}(y, r_I\oplus e_k)$，取 $M$ 票中的多数值作为 $\hat{x}_k$。
 3. 若所得候选 $\hat{x}=(\hat{x}_1,\dots,\hat{x}_n)$ 满足 $f(\hat{x})=y$，则立即输出 $\hat{x}$。
 
 现在分析当 $x$ 为“好”输入且穷举到达唯一正确猜测 $t_j=\langle x, s_j\rangle$ 时的成功概率。此时由线性性恒有 $b_I = \langle x, r_I\rangle$，故对任意 $I, k$，
@@ -59,7 +59,7 @@ $$
 v_I^{(k)} = x_k \iff \mathcal{A}(y, r_I\oplus e_k) = \langle x, r_I\oplus e_k\rangle.
 $$
 
-关键在于集合 $\{r_I\oplus e_k\}_{I\neq\emptyset}$ 中每个向量在 $\mathbb{F}_2^n$ 上严格均匀分布且*两两独立*（对 $I\neq J$，不失一般性存在 $j_0\in I\setminus J$，独立随机元 $s_{j_0}$ 仅出现在 $r_I$ 中而不在 $r_J$ 中）。固定坐标 $k$，记示性变量 $W_I := \mathbf{1}_{\{v_I^{(k)}=x_k\}}$，则 $\mathbb{E}[W_I]=p_x \ge \frac12 + \frac{\varepsilon}{2}$ 且两两独立保证方差可加：
+关键在于集合 $\{r_I\oplus e_k\}_{I\neq\emptyset}$ 中每个向量在 $\mathbb{F}_2^n$ 上严格均匀分布且*两两独立*（对 $I\neq J$，不失一般性存在 $j_0\in I\setminus J$，独立随机元 $s_{j_0}$ 仅出现在 $r_I$ 中而不在 $r_J$ 中）。固定坐标 $k$，记示性变量 $W_I \coloneqq \mathbf{1}_{\{v_I^{(k)}=x_k\}}$，则 $\mathbb{E}[W_I]=p_x \ge \frac12 + \frac{\varepsilon}{2}$ 且两两独立保证方差可加：
 
 $$
 \operatorname{Var}\!\Bigl(\sum_{I\neq\emptyset} W_I\Bigr) = \sum_{I\neq\emptyset} \operatorname{Var}(W_I) = M p_x(1-p_x) \le \frac{M}{4}.
@@ -73,19 +73,19 @@ $$
   = \frac{1}{M\varepsilon^2} \le \frac{1}{2n}.
 $$
 
-对 $k=1,\dots,n$ 取联合界，全部 $n$ 位同时精确恢复（$\hat{x}=x$）的概率至少为 $1 - n\cdot\frac{1}{2n} = \frac12$。综合“好”输入比例 $\varepsilon$，PPT 算法 $\mathcal{B}$ 成功求逆 $f$ 的概率至少为 $\varepsilon/2$，与 $f$ 的单向性矛盾！ $\blacksquare$
+对 $k=1,\dots,n$ 取联合界，全部 $n$ 位同时精确恢复（$\hat{x}=x$）的概率至少为 $1 - n\cdot\frac{1}{2n} = \frac12$。综合“好”输入比例 $\varepsilon$，PPT 算法 $\mathcal{B}$ 成功求逆 $f$ 的概率至少为 $\varepsilon/2$，与 $f$ 的单向性矛盾。 $\blacksquare$
 
-由硬核谓词 $b$ 可立即构造拉伸 $1$ 比特的 PRG（若 $f$ 为单向置换，则 $(x,r)\mapsto (f(x), r, b(x,r))$ 为 PRG），再经 Blum–Micali 迭代与 GGM 二叉树构造即可从任意单向函数一路筑成 PRG 与 PRF。在对称加密领域，信息论基准与计算安全标准分别由下述两条定理奠定。
+由硬核谓词 $b$ 可立即构造拉伸 $1$ 比特的 PRG（若 $f$ 为单向置换，则 $(x,r)\mapsto (f(x), r, b(x,r))$ 为 PRG），再经 Blum–Micali 迭代与 GGM 二叉树构造即可从任意单向函数构造出 PRG 与 PRF。在对称加密领域，信息论基准与计算安全标准分别由下述两条定理奠定。
 
 > [!IMPORTANT] 命题 19.3（一次性密码本（OTP）完美保密充要条件）
-> 设消息 $M$ 取值于有限群 $({\mathbb{Z}}_q, +)$ 且对所有 $m\in{\mathbb{Z}}_q$ 有正先验概率 $\mathbb{P}(M=m)>0$，密钥 $K\in{\mathbb{Z}}_q$ 独立于 $M$，密文定义为 $C := (M+K)\bmod q$。则该体制满足信息论**完美保密**（$M$ 与 $C$ 统计独立，即 $I(M;C)=0$），当且仅当 $K$ 在 ${\mathbb{Z}}_q$ 上服从严格均匀分布。特别地，任何完美保密加密体制的密钥空间熵必须满足 $H(K)\ge H(M)$。
+> 设消息 $M$ 取值于有限群 $({\mathbb{Z}}_q, +)$ 且对所有 $m\in{\mathbb{Z}}_q$ 有正先验概率 $\mathbb{P}(M=m)>0$，密钥 $K\in{\mathbb{Z}}_q$ 独立于 $M$，密文定义为 $C \coloneqq (M+K)\bmod q$。则该体制满足信息论**完美保密**（$M$ 与 $C$ 统计独立，即 $I(M;C)=0$），当且仅当 $K$ 在 ${\mathbb{Z}}_q$ 上服从严格均匀分布。特别地，任何完美保密加密体制的密钥空间熵必须满足 $H(K)\ge H(M)$。
 
-**证明.** 记 $p_m := \mathbb{P}(M=m)>0$ 与 $q_k := \mathbb{P}(K=k)$。对任意 $m,c\in{\mathbb{Z}}_q$，联合概率为 $\mathbb{P}(M=m, C=c) = p_m q_{(c-m)\bmod q}$。若 $K$ 均匀（$q_k=1/q$），则 $\mathbb{P}(C=c)=\sum_m p_m/q = 1/q$，从而 $\mathbb{P}(M=m, C=c)=p_m\mathbb{P}(C=c)$，严格独立。反之，若 $M$ 与 $C$ 独立，则对任意 $m_1, m_2$ 与 $c=0$ 有 $p_{m_1} q_{-m_1} = p_{m_1}\mathbb{P}(C=0)$，消去 $p_{m_1}>0$ 得对一切 $m\in{\mathbb{Z}}_q$ 均有 $q_{-m}=\mathbb{P}(C=0)$ 为常数，迫使 $q_k\equiv 1/q$。一般地，由正确解密 $H(M\mid C, K)=0$ 与完美保密 $H(M\mid C)=H(M)$，利用链式法则立得 $H(K) \ge H(K\mid C) \ge I(M; K\mid C) = H(M\mid C) - H(M\mid C, K) = H(M)$。 $\blacksquare$
+**证明.** 记 $p_m \coloneqq \mathbb{P}(M=m)>0$ 与 $q_k \coloneqq \mathbb{P}(K=k)$。对任意 $m,c\in{\mathbb{Z}}_q$，联合概率为 $\mathbb{P}(M=m, C=c) = p_m q_{(c-m)\bmod q}$。若 $K$ 均匀（$q_k=1/q$），则 $\mathbb{P}(C=c)=\sum_m p_m/q = 1/q$，从而 $\mathbb{P}(M=m, C=c)=p_m\mathbb{P}(C=c)$，严格独立。反之，若 $M$ 与 $C$ 独立，则对任意 $m_1, m_2$ 与 $c=0$ 有 $p_{m_1} q_{-m_1} = p_{m_1}\mathbb{P}(C=0)$，消去 $p_{m_1}>0$ 得对一切 $m\in{\mathbb{Z}}_q$ 均有 $q_{-m}=\mathbb{P}(C=0)$ 为常数，迫使 $q_k\equiv 1/q$。一般地，由正确解密 $H(M\mid C, K)=0$ 与完美保密 $H(M\mid C)=H(M)$，利用链式法则立得 $H(K) \ge H(K\mid C) \ge I(M; K\mid C) = H(M\mid C) - H(M\mid C, K) = H(M)$。 $\blacksquare$
 
-现代对称加密用计算安全的**选择明文不可区分性**（IND-CPA）摆脱等长密钥的桎梏：敌手 $\mathcal{A}$ 可适应性地向加密预言机 $\mathrm{Enc}_k(\cdot)$ 查询多项式次明文并观察密文，随后提交一对等长挑战明文 $(m_0, m_1)$，挑战者随机掷币 $b\stackrel{@@DOLLAR@@}{\leftarrow}\{0,1\}$ 返回 $c^*\gets \mathrm{Enc}_k(m_b)$，敌手继续查询后输出猜测 $b'$；若对所有 PPT 敌手均有 $\operatorname{Adv}_{\mathrm{CPA}}(\mathcal{A}):=\bigl|\mathbb{P}[b'=b]-\tfrac12\bigr|=\operatorname{negl}(\lambda)$，则称方案 IND-CPA 安全。若进一步赋予敌手解密预言机（仅禁止查询挑战密文 $c^*$ 本身），则对应更强的**选择密文安全性**（IND-CCA），它要求密文不可篡改（通常由“先加密后认证” Encrypt-then-MAC 实现）。
+现代对称加密用计算安全的**选择明文不可区分性**（IND-CPA）摆脱等长密钥的桎梏：敌手 $\mathcal{A}$ 可适应性地向加密预言机 $\mathrm{Enc}_k(\cdot)$ 查询多项式次明文并观察密文，随后提交一对等长挑战明文 $(m_0, m_1)$，挑战者随机掷币 $b\stackrel{@@DOLLAR@@}{\leftarrow}\{0,1\}$ 返回 $c^*\gets \mathrm{Enc}_k(m_b)$，敌手继续查询后输出猜测 $b'$；若对所有 PPT 敌手均有 $\operatorname{Adv}_{\mathrm{CPA}}(\mathcal{A})\coloneqq\bigl|\mathbb{P}[b'=b]-\tfrac12\bigr|=\operatorname{negl}(\lambda)$，则称方案 IND-CPA 安全。若进一步赋予敌手解密预言机（仅禁止查询挑战密文 $c^*$ 本身），则对应更强的**选择密文安全性**（IND-CCA），它要求密文不可篡改（通常由“先加密后认证” Encrypt-then-MAC 实现）。
 
 > [!IMPORTANT] 定理 19.4（由 PRF 构造 IND-CPA 安全加密的混合归约）
-> 设 $F:\{0,1\}^\lambda\times\{0,1\}^n\to\{0,1\}^n$ 为安全 PRF。定义随机化加密方案 $\Pi=(\mathrm{Enc}, \mathrm{Dec})$：对明文 $m\in\{0,1\}^n$，均匀抽取随机初始化向量 $r\stackrel{@@DOLLAR@@}{\leftarrow}\{0,1\}^n$，输出 $\mathrm{Enc}_k(m):=(r,\, F_k(r)\oplus m)$；解密计算 $m = F_k(r)\oplus c_2$。则对任意至多发起 $q$ 次加密查询的 PPT 敌手 $\mathcal{A}$，存在 PPT 区分器 $\mathcal{B}$ 满足
+> 设 $F:\{0,1\}^\lambda\times\{0,1\}^n\to\{0,1\}^n$ 为安全 PRF。定义随机化加密方案 $\Pi=(\mathrm{Enc}, \mathrm{Dec})$：对明文 $m\in\{0,1\}^n$，均匀抽取随机初始化向量 $r\stackrel{@@DOLLAR@@}{\leftarrow}\{0,1\}^n$，输出 $\mathrm{Enc}_k(m)\coloneqq(r,\, F_k(r)\oplus m)$；解密计算 $m = F_k(r)\oplus c_2$。则对任意至多发起 $q$ 次加密查询的 PPT 敌手 $\mathcal{A}$，存在 PPT 区分器 $\mathcal{B}$ 满足
 >
 > $$
 > \operatorname{Adv}_{\mathrm{CPA}}(\mathcal{A}) \le \operatorname{Adv}_{\mathrm{PRF}}(\mathcal{B}) + \frac{q}{2^n}. \tag{19.1}
@@ -118,37 +118,37 @@ $$
 e(g_1^a, g_2^b) = e(g_1, g_2)^{ab}, \qquad \forall a,b\in\mathbb{F}_p.
 $$
 
-配对允许在不泄露指数 $a,b$ 的情况下，公开检验 $c = ab$ 是否成立（只需核对 $e(g_1^a, g_2^b)=e(g_1^c, g_2)$），这正是 KZG 承诺与主流配对型 ZK-SNARK 的代数引擎。
+配对允许在不泄露指数 $a,b$ 的情况下，公开检验 $c = ab$ 是否成立（只需核对 $e(g_1^a, g_2^b)=e(g_1^c, g_2)$），这正是 KZG 承诺与主流配对型 ZK-SNARK 的代数基础。
 
-#### 例 19.5（ECB 确定性泄露与随机数复用的两类经典破产反例）
+#### 例 19.5（ECB 确定性泄露与随机数复用的两类安全性失效反例）
 
-1. **ECB 模式击穿 IND-CPA**：若加密算法确定性（无随机 $r$，如直接分块调用分组密码 $c_i=E_k(m_i)$），敌手只需提交挑战 $m_0 = 0^n\|0^n$ 与 $m_1 = 0^n\|1^n$，收到 $c^*=c_1^*\|c_2^*$ 后只需检查 $c_1^* \stackrel{?}{=} c_2^*$ 便以概率 $1$ 获胜（优势 $1/2$），彻底破坏语义安全。
-2. **复用随机掩码 $r$ 的毁灭性后果**：在定理 19.4 中若两次加密复用同一 $r$，则两密文异或直接暴露明文异或 $c_2^{(1)}\oplus c_2^{(2)} = m_1\oplus m_2$。更严重的是，在 Schnorr 或 ECDSA 签名中若对两条不同消息复用同一临时随机数 $k$，两份合法应答 $z_1=k+c_1 x, z_2=k+c_2 x\pmod q$ 相减立刻解出长期私钥 $x = (z_1-z_2)(c_1-c_2)^{-1}\bmod q$。
+1. **ECB 模式不满足 IND-CPA**：若加密算法确定性（无随机 $r$，如直接分块调用分组密码 $c_i=E_k(m_i)$），敌手只需提交挑战 $m_0 = 0^n\|0^n$ 与 $m_1 = 0^n\|1^n$，收到 $c^*=c_1^*\|c_2^*$ 后只需检查 $c_1^* \stackrel{?}{=} c_2^*$ 便以概率 $1$ 获胜（优势 $1/2$），破坏语义安全。
+2. **复用随机掩码 $r$ 导致密钥泄露**：在定理 19.4 中若两次加密复用同一 $r$，则两密文异或直接暴露明文异或 $c_2^{(1)}\oplus c_2^{(2)} = m_1\oplus m_2$。更严重的是，在 Schnorr 或 ECDSA 签名中若对两条不同消息复用同一临时随机数 $k$，两份合法应答 $z_1=k+c_1 x, z_2=k+c_2 x\pmod q$ 相减立刻解出长期私钥 $x = (z_1-z_2)(c_1-c_2)^{-1}\bmod q$。
 
 ## 19.2 零知识证明、$\Sigma$-协议与 ZK-SNARK / FRI-STARK 骨架
 
-设 $R\subseteq\{0,1\}^*\times\{0,1\}^*$ 为多项式时间可验证的 $\mathsf{NP}$ 关系，陈述 $y$ 拥有见证 $w$ 记作 $(y,w)\in R$。一个**知识证明**（proof of knowledge）不仅使验证者相信 $y\in L_R$，更保证任何能高概率通过验证的证明者内部必然“掌握”有效见证 $w$（可借黑盒回绕抽取出 $w$）。最典雅的结构是三轮公开币**$\Sigma$-协议**：证明者先发承诺 $A$，验证者返回均匀随机挑战 $c$，证明者回复应答 $z$，验证者确定性判定 $\mathrm{Verify}(y, A, c, z)\in\{0,1\}$。
+设 $R\subseteq\{0,1\}^*\times\{0,1\}^*$ 为多项式时间可验证的 $\mathsf{NP}$ 关系，陈述 $y$ 拥有见证 $w$ 记作 $(y,w)\in R$。一个**知识证明**（proof of knowledge）不仅使验证者相信 $y\in L_R$，更保证任何能高概率通过验证的证明者内部必然“掌握”有效见证 $w$（可借黑盒回绕抽取出 $w$）。最典型的结构是三轮公开币**$\Sigma$-协议**：证明者先发承诺 $A$，验证者返回均匀随机挑战 $c$，证明者回复应答 $z$，验证者确定性判定 $\mathrm{Verify}(y, A, c, z)\in\{0,1\}$。
 
 > [!IMPORTANT] 定理 19.6（Schnorr $\Sigma$-协议的特别可靠性与完美 HVZK）
-> 设 $G=\langle g\rangle$ 为素数阶 $q$ 循环群，公开陈述 $Y\in G$，秘密见证 $x\in\mathbb{F}_q$ 满足 $Y=g^x$。Schnorr 协议执行如下三步：(1) 证明者随机抽 $r\stackrel{@@DOLLAR@@}{\leftarrow}\mathbb{F}_q$，发送 $A:=g^r$；(2) 验证者随机抽 $c\stackrel{@@DOLLAR@@}{\leftarrow}\mathbb{F}_q$ 并发送；(3) 证明者计算 $z := r + cx\bmod q$ 并发送；验证者当且仅当 $g^z = A Y^c$ 时接受。该协议严格满足：
+> 设 $G=\langle g\rangle$ 为素数阶 $q$ 循环群，公开陈述 $Y\in G$，秘密见证 $x\in\mathbb{F}_q$ 满足 $Y=g^x$。Schnorr 协议执行如下三步：(1) 证明者随机抽 $r\stackrel{@@DOLLAR@@}{\leftarrow}\mathbb{F}_q$，发送 $A\coloneqq g^r$；(2) 验证者随机抽 $c\stackrel{@@DOLLAR@@}{\leftarrow}\mathbb{F}_q$ 并发送；(3) 证明者计算 $z \coloneqq r + cx\bmod q$ 并发送；验证者当且仅当 $g^z = A Y^c$ 时接受。该协议严格满足：
 >
 > 1. **完备性**：诚实证明者总以概率 $1$ 使验证者接受。
 > 2. **特别可靠性（知识抽取）**：给定任意两份首消息相同、挑战互异的接受记录 $(A, c_1, z_1)$ 与 $(A, c_2, z_2)$（$c_1\neq c_2\in\mathbb{F}_q$），可确定性高效抽取出满足 $g^x=Y$ 的唯一见证 $x$。
-> 3. **完美诚实验证者零知识（HVZK）**：存在无须知晓 $x$ 的 PPT 模拟器 $\mathcal{S}(Y)$，其输出记录分布与真实诚实交互记录分布*完全相同*。
+> 3. **完美诚实验证者零知识**（HVZK）：存在无须知晓 $x$ 的 PPT 模拟器 $\mathcal{S}(Y)$，其输出记录分布与真实诚实交互记录分布*完全相同*。
 
 **证明.** (1) **完备性**：诚实执行时 $g^z = g^{r+cx} = g^r (g^x)^c = A Y^c$，必被接受。
 
 (2) **特别可靠性**：由两份记录均通过验证，有 $g^{z_1} = A Y^{c_1}$ 与 $g^{z_2} = A Y^{c_2}$。两式相除消去未知的 $A$，得 $g^{z_1 - z_2} = Y^{c_1 - c_2}$。因 $q$ 为素数且 $c_1\neq c_2\in\mathbb{F}_q$，差值 $c_1 - c_2$ 在 $\mathbb{F}_q^\times$ 中存在唯一逆元 $(c_1-c_2)^{-1}\bmod q$。令
 
 $$
-x := (z_1 - z_2)(c_1 - c_2)^{-1} \bmod q,
+x \coloneqq (z_1 - z_2)(c_1 - c_2)^{-1} \bmod q,
 $$
 
-则 $g^x = \bigl(g^{z_1-z_2}\bigr)^{(c_1-c_2)^{-1}} = Y^{(c_1-c_2)(c_1-c_2)^{-1}} = Y$，精确抽出见证 $x$！（由此亦知，未掌握 $x$ 的作弊者固定 $A$ 后至多对 $1$ 个挑战 $c$ 有解，单轮可靠性误差精确为 $1/q$。）
+则 $g^x = \bigl(g^{z_1-z_2}\bigr)^{(c_1-c_2)^{-1}} = Y^{(c_1-c_2)(c_1-c_2)^{-1}} = Y$，精确抽出见证 $x$。（由此亦知，未掌握 $x$ 的作弊者固定 $A$ 后至多对 $1$ 个挑战 $c$ 有解，单轮可靠性误差精确为 $1/q$。）
 
-(3) **完美 HVZK**：构造模拟器 $\mathcal{S}(Y)$：独立均匀抽取 $c\stackrel{@@DOLLAR@@}{\leftarrow}\mathbb{F}_q$ 与 $z\stackrel{@@DOLLAR@@}{\leftarrow}\mathbb{F}_q$，逆向设定 $A := g^z Y^{-c}$，输出三元组 $(A, c, z)$。核对分布等价性：在真实交互中，$(r, c)$ 在 $\mathbb{F}_q^2$ 上均匀分布，对固定 $x$，映射 $(r, c)\mapsto (r+cx\bmod q,\, c) = (z, c)$ 是 $\mathbb{F}_q^2$ 上的双射，故真实记录中的 $(z, c)$ 同样在 $\mathbb{F}_q^2$ 上严格均匀分布；而条件 $g^z = A Y^c$ 唯一锁定 $A = g^z Y^{-c}$。因此在真实协议与模拟器输出中，每个合法三元组 $(A, c, z)$ 出现的概率均恰为 $q^{-2}$，分布逐点完全一致！ $\blacksquare$
+(3) **完美 HVZK**：构造模拟器 $\mathcal{S}(Y)$：独立均匀抽取 $c\stackrel{@@DOLLAR@@}{\leftarrow}\mathbb{F}_q$ 与 $z\stackrel{@@DOLLAR@@}{\leftarrow}\mathbb{F}_q$，逆向设定 $A \coloneqq g^z Y^{-c}$，输出三元组 $(A, c, z)$。核对分布等价性：在真实交互中，$(r, c)$ 在 $\mathbb{F}_q^2$ 上均匀分布，对固定 $x$，映射 $(r, c)\mapsto (r+cx\bmod q,\, c) = (z, c)$ 是 $\mathbb{F}_q^2$ 上的双射，故真实记录中的 $(z, c)$ 同样在 $\mathbb{F}_q^2$ 上严格均匀分布；而条件 $g^z = A Y^c$ 唯一锁定 $A = g^z Y^{-c}$。因此在真实协议与模拟器输出中，每个合法三元组 $(A, c, z)$ 出现的概率均恰为 $q^{-2}$，分布逐点完全一致。 $\blacksquare$
 
-通过 **Fiat–Shamir 变换**，令非交互挑战 $c := H(g, Y, A)$（$H$ 为随机预言机模型下的哈希函数，若作签名则把消息 $m$ 一并置入哈希 $c=H(g, Y, A, m)$），可将任意公开币 $\Sigma$-协议压缩为单条非交互证明 $(A, z)$（即 Schnorr 签名）。
+通过 **Fiat–Shamir 变换**，令非交互挑战 $c \coloneqq H(g, Y, A)$（$H$ 为随机预言机模型下的哈希函数，若作签名则把消息 $m$ 一并置入哈希 $c=H(g, Y, A, m)$），可将任意公开币 $\Sigma$-协议压缩为单条非交互证明 $(A, z)$（即 Schnorr 签名）。
 
 如何把一般大规模计算（任意算术电路）证明压缩至常数或对数级大小？现代 ZK-SNARK 的核心桥梁是将电路算术化为**一阶约束系统与二次算术程序**（R1CS / QAP）。
 
@@ -159,12 +159,12 @@ $$
 > \langle A_i, w\rangle \cdot \langle B_i, w\rangle = \langle C_i, w\rangle, \tag{19.2}
 > $$
 >
-> 其中 $A_i, B_i, C_i$ 为各矩阵第 $i$ 行。选定 $\mathbb{F}_p$ 中 $m$ 个互异求值点 $H=\{\omega_1,\dots,\omega_m\}$，定义**消失多项式** $Z_H(X):=\prod_{i=1}^m (X-\omega_i)$；对每列 $j=0,\dots,\ell-1$，作次数小于 $m$ 的唯一 Lagrange 插值多项式 $u_j, v_j, t_j\in\mathbb{F}_p[X]$，使其满足 $u_j(\omega_i)=A_{i,j}$、$v_j(\omega_i)=B_{i,j}$、$t_j(\omega_i)=C_{i,j}$。记组合多项式
+> 其中 $A_i, B_i, C_i$ 为各矩阵第 $i$ 行。选定 $\mathbb{F}_p$ 中 $m$ 个互异求值点 $H=\{\omega_1,\dots,\omega_m\}$，定义**消失多项式** $Z_H(X)\coloneqq\prod_{i=1}^m (X-\omega_i)$；对每列 $j=0,\dots,\ell-1$，作次数小于 $m$ 的唯一 Lagrange 插值多项式 $u_j, v_j, t_j\in\mathbb{F}_p[X]$，使其满足 $u_j(\omega_i)=A_{i,j}$、$v_j(\omega_i)=B_{i,j}$、$t_j(\omega_i)=C_{i,j}$。记组合多项式
 >
 > $$
-> U_w(X):=\sum_{j=0}^{\ell-1} w_j u_j(X),\quad
->   V_w(X):=\sum_{j=0}^{\ell-1} w_j v_j(X),\quad
->   T_w(X):=\sum_{j=0}^{\ell-1} w_j t_j(X).
+> U_w(X)\coloneqq\sum_{j=0}^{\ell-1} w_j u_j(X),\quad
+>   V_w(X)\coloneqq\sum_{j=0}^{\ell-1} w_j v_j(X),\quad
+>   T_w(X)\coloneqq\sum_{j=0}^{\ell-1} w_j t_j(X).
 > $$
 >
 > 则 $w$ 满足全部 $m$ 条 R1CS 约束 (19.2)，当且仅当存在商多项式 $h(X)\in\mathbb{F}_p[X]$（$\deg h \le m-2$）使得
@@ -173,7 +173,7 @@ $$
 > U_w(X)\, V_w(X) - T_w(X) = h(X)\, Z_H(X). \tag{19.3}
 > $$
 
-**证明.** 记 $P_w(X) := U_w(X)V_w(X) - T_w(X)$，显然 $\deg P_w \le 2(m-1)$。对每个 $i\in\{1,\dots,m\}$，直接代入求值点 $\omega_i$：
+**证明.** 记 $P_w(X) \coloneqq U_w(X)V_w(X) - T_w(X)$，显然 $\deg P_w \le 2(m-1)$。对每个 $i\in\{1,\dots,m\}$，直接代入求值点 $\omega_i$：
 
 $$
 U_w(\omega_i) = \sum_{j=0}^{\ell-1} w_j A_{i,j} = \langle A_i, w\rangle,
@@ -184,7 +184,7 @@ $$
 依据 Schwartz–Zippel 引理，若 $P_w(X)$ 不被 $Z_H(X)$ 整除，则对均匀随机挑战点 $z\in\mathbb{F}_p$，恒等式 $U_w(z)V_w(z)-T_w(z) = h(z)Z_H(z)$ 误碰成立的概率至多 $\frac{2m}{p}$。为防止证明者先看到 $z$ 再伪造数值，需要用**多项式承诺**（Polynomial Commitment）将多项式提前锁定，主流 ZK-SNARK 与 ZK-STARK 正是在此分道扬镳：
 
 > [!IMPORTANT] 命题 19.8（KZG 多项式承诺的配对校验骨架）
-> 在素数阶 $p$ 双线性配对群 $e:\mathbb{G}_1\times\mathbb{G}_2\to\mathbb{G}_T$ 中，可信初始化生成结构化参考串（SRS）$\bigl(g_1, g_1^\tau, \dots, g_1^{\tau^D};\, g_2, g_2^\tau\bigr)$ 后销毁秘密 $\tau\stackrel{@@DOLLAR@@}{\leftarrow}\mathbb{F}_p^\times$。对任意次数至多 $D$ 的多项式 $f(X)=\sum_{j=0}^D f_j X^j$，承诺者利用加法同态计算承诺 $C := g_1^{f(\tau)} = \prod_{j=0}^D (g_1^{\tau^j})^{f_j}$。欲向验证者证明 $f(z)=v$，承诺者计算商多项式 $q(X):=\frac{f(X)-v}{X-z}$ 并发送单群元开启证明 $\pi := g_1^{q(\tau)}$；验证者仅凭两次配对核验
+> 在素数阶 $p$ 双线性配对群 $e:\mathbb{G}_1\times\mathbb{G}_2\to\mathbb{G}_T$ 中，可信初始化生成结构化参考串（SRS）$\bigl(g_1, g_1^\tau, \dots, g_1^{\tau^D};\, g_2, g_2^\tau\bigr)$ 后销毁秘密 $\tau\stackrel{@@DOLLAR@@}{\leftarrow}\mathbb{F}_p^\times$。对任意次数至多 $D$ 的多项式 $f(X)=\sum_{j=0}^D f_j X^j$，承诺者利用加法同态计算承诺 $C \coloneqq g_1^{f(\tau)} = \prod_{j=0}^D (g_1^{\tau^j})^{f_j}$。欲向验证者证明 $f(z)=v$，承诺者计算商多项式 $q(X)\coloneqq\frac{f(X)-v}{X-z}$ 并发送单群元开启证明 $\pi \coloneqq g_1^{q(\tau)}$；验证者仅凭两次配对核验
 >
 > $$
 > e\bigl(C\cdot g_1^{-v},\, g_2\bigr) = e\bigl(\pi,\, g_2^\tau\cdot g_2^{-z}\bigr). \tag{19.4}
@@ -204,10 +204,10 @@ $$
 
 在 $D$-强 Diffie–Hellman（$D$-SDH）假设下，不知 $\tau$ 的敌手无法在同一承诺 $C$ 下将同一点 $z$ 开启到两个不同值（见习题 19.5）。 $\blacksquare$
 
-相比之下，**FRI-STARK** 彻底消除了可信初始化与椭圆曲线配对（因而天然抗量子）：证明者在规模为 $2$-幂的乘法子群 $D\subset\mathbb{F}_p^\times$ 上对多项式求值并作 Merkle 树承诺；为证明该求值表接近某个次数 $<d$ 的 Reed–Solomon 码字，将函数奇偶拆分为 $E(x^2):=\frac{f(x)+f(-x)}{2}$ 与 $O(x^2):=\frac{f(x)-f(-x)}{2x}$，接收随机挑战 $\alpha\in\mathbb{F}_p$ 后折叠为半长表 $g_\alpha(y):=E(y)+\alpha O(y)$。经过 $\log_2 d$ 轮折叠，最终常数直接公开，验证者仅抽查少量 Merkle 路径即可借助第 18 章的列表译码邻近性界实现 $O(\log^2 d)$ 透明验证。
+相比之下，**FRI-STARK** 无需可信初始化与椭圆曲线配对（因而天然抗量子）：证明者在规模为 $2$-幂的乘法子群 $D\subset\mathbb{F}_p^\times$ 上对多项式求值并作 Merkle 树承诺；为证明该求值表接近某个次数 $<d$ 的 Reed–Solomon 码字，将函数奇偶拆分为 $E(x^2)\coloneqq\frac{f(x)+f(-x)}{2}$ 与 $O(x^2)\coloneqq\frac{f(x)-f(-x)}{2x}$，接收随机挑战 $\alpha\in\mathbb{F}_p$ 后折叠为半长表 $g_\alpha(y)\coloneqq E(y)+\alpha O(y)$。经过 $\log_2 d$ 轮折叠，最终常数直接公开，验证者仅抽查少量 Merkle 路径即可借助第 18 章的列表译码邻近性界实现 $O(\log^2 d)$ 透明验证。
 
 > [!IMPORTANT] 命题 19.9（FRI 奇偶折叠的单轮完全可靠性）
-> 设 $D\subset\mathbb{F}_p^\times$ 为 $2n$ 阶乘法子群（$p$ 为奇素数），$D^2=\{x^2 : x\in D\}$ 为其 $n$ 阶平方子群，$d=2k\le 2n$ 为偶数。给定任意函数表 $f:D\to\mathbb{F}_p$，按上述公式定义 $E,O:D^2\to\mathbb{F}_p$ 及折叠表 $g_\alpha := E + \alpha O$。若 $f$ *不是*任何次数严格小于 $d$ 的多项式在 $D$ 上的求值表，则至多存在一个 $\alpha\in\mathbb{F}_p$ 使 $g_\alpha$ 成为某个次数严格小于 $d/2$ 的多项式在 $D^2$ 上的求值表。
+> 设 $D\subset\mathbb{F}_p^\times$ 为 $2n$ 阶乘法子群（$p$ 为奇素数），$D^2=\{x^2 : x\in D\}$ 为其 $n$ 阶平方子群，$d=2k\le 2n$ 为偶数。给定任意函数表 $f:D\to\mathbb{F}_p$，按上述公式定义 $E,O:D^2\to\mathbb{F}_p$ 及折叠表 $g_\alpha \coloneqq E + \alpha O$。若 $f$ *不是*任何次数严格小于 $d$ 的多项式在 $D$ 上的求值表，则至多存在一个 $\alpha\in\mathbb{F}_p$ 使 $g_\alpha$ 成为某个次数严格小于 $d/2$ 的多项式在 $D^2$ 上的求值表。
 
 **证明.** 反设存在两个互异挑战 $\alpha\neq\beta\in\mathbb{F}_p$ 使 $g_\alpha$ 与 $g_\beta$ 分别等于次数小于 $k=d/2$ 的多项式 $P_\alpha, P_\beta\in\mathbb{F}_p[Y]$ 在 $D^2$ 上的求值。因 $\alpha-\beta\in\mathbb{F}_p^\times$，作线性消元得对所有 $y\in D^2$：
 
@@ -223,15 +223,15 @@ $$
 f(x) = E(x^2) + x O(x^2)
 $$
 
-恰好是次数至多 $\max(2(k-1), 2(k-1)+1) = 2k-1 < d$ 的多项式在 $D$ 上的求值，与假设矛盾！因此均匀抽样 $\alpha\stackrel{@@DOLLAR@@}{\leftarrow}\mathbb{F}_p$ 时，不合法表在整表折叠中侥幸通过的概率至多 $1/p$。 $\blacksquare$
+恰好是次数至多 $\max(2(k-1), 2(k-1)+1) = 2k-1 < d$ 的多项式在 $D$ 上的求值，与假设矛盾。因此均匀抽样 $\alpha\stackrel{@@DOLLAR@@}{\leftarrow}\mathbb{F}_p$ 时，不合法表在整表折叠中侥幸通过的概率至多 $1/p$。 $\blacksquare$
 
 #### 例 19.10（$y=x^3+x+5$ 的 R1CS–QAP 算术化与 FRI 折叠检验）
 
-1. **R1CS 展平**：令见证向量 $w=(1, x, y, v_1, v_2)$，将 $y=x^3+x+5$ 拆为三条一阶约束：$x\cdot x = v_1$、$v_1\cdot x = v_2$、$(v_2+x+5)\cdot 1 = y$。在 $H=\{1,2,3\}$ 上插值后，合法赋值 $x=3\implies w=(1,3,35,9,27)$ 使 $U_w V_w - T_w$ 精确被 $Z_H(X)=(X-1)(X-2)(X-3)$ 整除；若伪造 $y=36$，则 $P_w(3)=-1\neq 0$，整除立破。
-2. **FRI 折叠**：在 $\mathbb{F}_{17}$ 的 $8$ 阶子群 $D=\langle 2\rangle$ 上，取 $f(X)=3+2X+5X^2+4X^3$，有 $f(2)=8, f(-2)=4$，立即读出 $E(4)=(8+4)/2=6$ 与 $O(4)=(8-4)/4=1$。对随机挑战 $\alpha=3$，折叠值 $g(4)=E(4)+3 O(4)=9$，与 $g(Y)=(3+5Y)+3(2+4Y)=9+17Y\equiv 9\pmod{17}$ 严丝合缝。若原表不满足次数界，至多有 $1$ 个 $\alpha\in\mathbb{F}_{17}$ 能使整张折叠表落入低次空间（误差率至多 $1/17$）。
+1. **R1CS 展平**：令见证向量 $w=(1, x, y, v_1, v_2)$，将 $y=x^3+x+5$ 拆为三条一阶约束：$x\cdot x = v_1$、$v_1\cdot x = v_2$、$(v_2+x+5)\cdot 1 = y$。在 $H=\{1,2,3\}$ 上插值后，合法赋值 $x=3\implies w=(1,3,35,9,27)$ 使 $U_w V_w - T_w$ 精确被 $Z_H(X)=(X-1)(X-2)(X-3)$ 整除；若伪造 $y=36$，则 $P_w(3)=-1\neq 0$，整除关系不再成立。
+2. **FRI 折叠**：在 $\mathbb{F}_{17}$ 的 $8$ 阶子群 $D=\langle 2\rangle$ 上，取 $f(X)=3+2X+5X^2+4X^3$，有 $f(2)=8, f(-2)=4$，立即读出 $E(4)=(8+4)/2=6$ 与 $O(4)=(8-4)/4=1$。对随机挑战 $\alpha=3$，折叠值 $g(4)=E(4)+3 O(4)=9$，与 $g(Y)=(3+5Y)+3(2+4Y)=9+17Y\equiv 9\pmod{17}$ 完全一致。若原表不满足次数界，至多有 $1$ 个 $\alpha\in\mathbb{F}_{17}$ 能使整张折叠表落入低次空间（误差率至多 $1/17$）。
 
 > **注 19.11（主流零知识证明范式的核心权衡）**：
-表 19.1 概括了三类代表性证明系统的密码学假设、初始化要求与渐近代价（$m$ 为电路约束数）：配对型 KZG-SNARK 追求极致的常数级证明长度与验证时间，而 FRI-STARK 以对数平方证明长度换取完全透明初始化与后量子抗性。
+表 19.1 概括了三类代表性证明系统的密码学假设、初始化要求与渐近代价（$m$ 为电路约束数）：配对型 KZG-SNARK 实现了常数级证明长度与验证时间，而 FRI-STARK 以对数平方证明长度换取完全透明初始化与后量子抗性。
 
 
 
@@ -256,14 +256,14 @@ $$
 > 2. **完美隐私**：对任意规模严格小于 $t$ 的联盟 $U\subset [n]$（$|U|\le t-1$）及任意两个秘密 $s, s'\in\mathcal{S}$，联盟观察到的联合份额分布 $(y_i)_{i\in U}$ 完全相同。
 
 > [!IMPORTANT] 定理 19.13（Shamir $(t,n)$-门限共享的完美隐私与重构定理）
-> 设有限域 $\mathbb{F}_q$ 满足 $q > n$，选定 $n$ 个互异非零求值点 $x_1,\dots,x_n\in\mathbb{F}_q^\times$。分发秘密 $s\in\mathbb{F}_q$ 时，独立均匀抽取 $a_1,\dots,a_{t-1}\stackrel{@@DOLLAR@@}{\leftarrow}\mathbb{F}_q$，构造次数小于 $t$ 的多项式 $f(X) := s + \sum_{j=1}^{t-1} a_j X^j$，令第 $i$ 份份额为 $y_i := f(x_i)$。则该方案满足严格正确重构与信息论完美隐私。
+> 设有限域 $\mathbb{F}_q$ 满足 $q > n$，选定 $n$ 个互异非零求值点 $x_1,\dots,x_n\in\mathbb{F}_q^\times$。分发秘密 $s\in\mathbb{F}_q$ 时，独立均匀抽取 $a_1,\dots,a_{t-1}\stackrel{@@DOLLAR@@}{\leftarrow}\mathbb{F}_q$，构造次数小于 $t$ 的多项式 $f(X) \coloneqq s + \sum_{j=1}^{t-1} a_j X^j$，令第 $i$ 份份额为 $y_i \coloneqq f(x_i)$。则该方案满足严格正确重构与信息论完美隐私。
 
 **证明.** (1) **重构**：任取 $t$ 个不同参与方组成 $T\subseteq [n]$（$|T|=t$）。由卷三·第 7 章有限域上的 Lagrange 插值公式，次数小于 $t$ 的多项式 $f$ 由其在 $t$ 个互异点 $\{x_i\}_{i\in T}$ 的取值唯一确定，特别在 $X=0$ 处有
 
 $$
 s = f(0) = \sum_{i\in T} y_i \lambda_i^{(T)},
   \qquad
-  \lambda_i^{(T)} := \prod_{j\in T\setminus\{i\}} \frac{-x_j}{x_i - x_j}. \tag{19.5}
+  \lambda_i^{(T)} \coloneqq \prod_{j\in T\setminus\{i\}} \frac{-x_j}{x_i - x_j}. \tag{19.5}
 $$
 
 (2) **完美隐私**：设联盟 $U=\{i_1,\dots,i_r\}$（$r\le t-1$）观察到任意给定向量 $(v_1,\dots,v_r)\in\mathbb{F}_q^r$。固定任意秘密候选 $s\in\mathbb{F}_q$，考察满足 $f(0)=s$ 且 $f(x_{i_k})=v_k$（$k=1,\dots,r$）的次数小于 $t$ 的多项式个数。由于 $0$ 与 $x_{i_1},\dots,x_{i_r}$ 是 $r+1\le t$ 个互异域元素，额外任选 $t-1-r$ 个与它们互异的点并赋予任意取值（共 $q^{t-1-r}$ 种赋值组合），每种组合经 $t$ 点插值唯一确定一个合法多项式 $f$。因为总随机空间共有 $q^{t-1}$ 个等概率系数元组 $(a_1,\dots,a_{t-1})$，故
@@ -275,13 +275,13 @@ $$
 
 它在 $\mathbb{F}_q^r$ 上严格均匀且完全独立于 $s$，即证完美隐私。 $\blacksquare$
 
-记秘密 $x$ 的 Shamir 共享向量为 $[x]$。由于多项式求值是线性的，任意公开线性组合 $[ax+by]=a[x]+b[y]$ 均可在本地零通信完成。但逐点相乘 $[x]\odot[y]$ 会把多项式次数翻倍至 $2t-2$。高效 MPC（如 BGW 与 SPDZ）通过离线预生成随机 **Beaver 乘法三元组** $([a], [b], [c])$（满足 $c=ab$）解决乘法：在线阶段各方本地计算并公开重构掩码差 $d := x-a$ 与 $e := y-b$，随后本地计算线性组合 $[xy] = [c] + d[b] + e[a] + de$（常数 $de$ 加到常数份额），全程保持多项式次数不增且不泄密（见习题 19.4）。
+记秘密 $x$ 的 Shamir 共享向量为 $[x]$。由于多项式求值是线性的，任意公开线性组合 $[ax+by]=a[x]+b[y]$ 均可在本地零通信完成。但逐点相乘 $[x]\odot[y]$ 会把多项式次数翻倍至 $2t-2$。高效 MPC（如 BGW 与 SPDZ）通过离线预生成随机 **Beaver 乘法三元组** $([a], [b], [c])$（满足 $c=ab$）解决乘法：在线阶段各方本地计算并公开重构掩码差 $d \coloneqq x-a$ 与 $e \coloneqq y-b$，随后本地计算线性组合 $[xy] = [c] + d[b] + e[a] + de$（常数 $de$ 加到常数份额），全程保持多项式次数不增且不泄密（见习题 19.4）。
 
-在两方安全计算中，核心密码原语是**二选一不经意传输**（$1$-out-of-$2$ Oblivious Transfer, OT）：发送者 $P_1$ 持有两条消息 $(m_0, m_1)$，接收者 $P_2$ 持有选择位 $b\in\{0,1\}$；协议结束后 $P_2$ 仅习得 $m_b$（对 $m_{1-b}$ 一无所知），$P_1$ 对 $b$ 一无所知。在素数阶 $q$ 循环群 $G=\langle g\rangle$（配随机预言机 $H$）中，极简两轮 DDH-OT 如下：
+在两方安全计算中，核心密码原语是**二选一不经意传输**（$1$-out-of-$2$ Oblivious Transfer, OT）：发送者 $P_1$ 持有两条消息 $(m_0, m_1)$，接收者 $P_2$ 持有选择位 $b\in\{0,1\}$；协议结束后 $P_2$ 仅习得 $m_b$（对 $m_{1-b}$ 一无所知），$P_1$ 对 $b$ 一无所知。在素数阶 $q$ 循环群 $G=\langle g\rangle$（配随机预言机 $H$）中，简洁的两轮 DDH-OT 如下：
 
-1. $P_1$ 选 $a\stackrel{@@DOLLAR@@}{\leftarrow}\mathbb{F}_q$，发送 $A:=g^a$。
-2. $P_2$ 选 $k\stackrel{@@DOLLAR@@}{\leftarrow}\mathbb{F}_q$，若 $b=0$ 则发 $B:=g^k$，若 $b=1$ 则发 $B:=A g^k$。
-3. $P_1$ 计算两把密钥 $K_0 := H(B^a)$、$K_1 := H\bigl((B A^{-1})^a\bigr)$，发送加密对 $(c_0, c_1) := \bigl(K_0\oplus m_0,\, K_1\oplus m_1\bigr)$。
+1. $P_1$ 选 $a\stackrel{@@DOLLAR@@}{\leftarrow}\mathbb{F}_q$，发送 $A\coloneqq g^a$。
+2. $P_2$ 选 $k\stackrel{@@DOLLAR@@}{\leftarrow}\mathbb{F}_q$，若 $b=0$ 则发 $B\coloneqq g^k$，若 $b=1$ 则发 $B\coloneqq A g^k$。
+3. $P_1$ 计算两把密钥 $K_0 \coloneqq H(B^a)$、$K_1 \coloneqq H\bigl((B A^{-1})^a\bigr)$，发送加密对 $(c_0, c_1) \coloneqq \bigl(K_0\oplus m_0,\, K_1\oplus m_1\bigr)$。
 4. $P_2$ 计算 $K_b = H(A^k)$ 并输出 $m_b = c_b\oplus K_b$。
 
 > [!IMPORTANT] 命题 19.14（两轮 DDH-OT 的正确性、完美接收者隐私与 CDH 安全性）
@@ -291,7 +291,7 @@ $$
 
 (2) 无论 $b=0$ 或 $b=1$，因 $k$ 在 $\mathbb{F}_q$ 上独立均匀抽取，群乘法平移 $g^k\mapsto A g^k$ 是 $G$ 上的双射，故 $B$ 在两种选择下均严格服从 $G$ 上的均匀分布，$P_1$ 获取的关于 $b$ 的互信息为零。
 
-(3) 给定 CDH 实例 $(g, X=g^a, Y=g^u)$，目标求 $g^{au}$。若敌手 $P_2$ 在协议收到 $A=g^a$ 并发送 $B$ 后能同时向随机预言机 $H$ 查询到 $Z_0 = B^a$ 与 $Z_1 = (BA^{-1})^a$，则 $Z_0 Z_1^{-1} = A^a = g^{a^2}$；由自归约恒等式 $g^{au} = \bigl((XY)^{a+u} X^{-a} Y^{-u}\bigr)^{2^{-1}\bmod q}$ 可从平方 DH 预言机多项式时间求解一般 CDH，矛盾！故 $P_2$ 至多获知两把密钥之一。 $\blacksquare$
+(3) 给定 CDH 实例 $(g, X=g^a, Y=g^u)$，目标求 $g^{au}$。若敌手 $P_2$ 在协议收到 $A=g^a$ 并发送 $B$ 后能同时向随机预言机 $H$ 查询到 $Z_0 = B^a$ 与 $Z_1 = (BA^{-1})^a$，则 $Z_0 Z_1^{-1} = A^a = g^{a^2}$；由自归约恒等式 $g^{au} = \bigl((XY)^{a+u} X^{-a} Y^{-u}\bigr)^{2^{-1}\bmod q}$ 可从平方 DH 预言机多项式时间求解一般 CDH，矛盾。故 $P_2$ 至多获知两把密钥之一。 $\blacksquare$
 
 #### 例 19.15（Beaver 三元组在线安全乘法数值追踪）
 
@@ -299,14 +299,14 @@ $$
 
 借助 OT，**Yao 混淆电路**（Garbled Circuit）将任意两方布尔电路 $C(x,y)$ 的安全求值压成常数轮交互：混淆方 $P_1$ 为电路每根导线 $w$ 独立生成两把随机对称密钥标签 $(W_w^0, W_w^1)$，并把每个二输入布尔门 $g(u,v)=z$ 的 $4$ 行真值表加密为 $\mathrm{Enc}_{W_u^\alpha, W_v^\beta}(W_z^{g(\alpha,\beta)})$ 后随机打乱行序（配合置入标签末位的“点选置换”颜色位指出对应行，免去试解密）。协议执行时，$P_1$ 发送全部混淆门表、输出线译码表以及对应自身输入 $x$ 的导线标签；$P_2$ 对自己输入 $y$ 的每一位运行一次 $1$-out-of-$2$ OT，无泄露地获取对应标签 $W_{y_i}^{y_i}$。随后 $P_2$ 沿拓扑序逐门仅解开唯一有效行，最终仅得到输出线标签与结果 $C(x,y)$。在半诚实模型下，模拟器只需为每根线仅生成一条“活跃”标签，把每个门其余 $3$ 条从未触达的密文行替换为随机串，借助底层的 IND-CPA 安全性即可证明与真实协议视图计算不可区分。
 
-> [!WARNING] 密码协议中三类致命实现陷阱
-> 1. **Shamir 共享分配零点或禁止首系数为零**：若将求值点 $x_i=0$ 分配给某方，其份额 $f(0)=s$ 直接泄露秘密；若强行要求多项式次数*恰好*为 $t-1$（禁止 $a_{t-1}=0$），则会破坏所有 $r=t-1$ 份观测的均匀性（例如 $t=2$ 时一份观测 $y_1$ 将直接排除秘密 $s=y_1$！）。
-> 2. **随机数复用与 Fiat–Shamir 漏哈希陈述**：Schnorr 签名复用随机数 $k$ 瞬间泄密；而在 Fiat–Shamir 变换中若仅算 $c=H(A)$ 而遗漏公开陈述 $Y$，敌手可先选 $(c,z)$ 伪造 $A$ 与匹配陈述 $Y=(g^z A^{-1})^{c^{-1}}$（弱 Fiat–Shamir 攻击）。
+> [!WARNING] 密码协议中的三类常见实现陷阱
+> 1. **Shamir 共享分配零点或禁止首系数为零**：若将求值点 $x_i=0$ 分配给某方，其份额 $f(0)=s$ 直接泄露秘密；若强行要求多项式次数*恰好*为 $t-1$（禁止 $a_{t-1}=0$），则会破坏所有 $r=t-1$ 份观测的均匀性（例如 $t=2$ 时一份观测 $y_1$ 将直接排除秘密 $s=y_1$）。
+> 2. **随机数复用与 Fiat–Shamir 漏哈希陈述**：Schnorr 签名复用随机数 $k$ 会直接泄露私钥；而在 Fiat–Shamir 变换中若仅算 $c=H(A)$ 而遗漏公开陈述 $Y$，敌手可先选 $(c,z)$ 伪造 $A$ 与匹配陈述 $Y=(g^z A^{-1})^{c^{-1}}$（弱 Fiat–Shamir 攻击）。
 > 3. **混淆 HVZK 与恶意验证者零知识、混淆保密性与完整性**：定理 19.6 仅保证验证者诚实均匀选取 $c$ 时零知识；面对可依 $A$ 偏选 $c$ 的恶意验证者须经额外承诺改造。同样，定理 19.4 的 PRF-CTR 加密虽满足 IND-CPA，却可被敌手按位翻转密文篡改明文，完全不具备 IND-CCA 安全性。
 
 ## 19.4 算法镜像：Python Schnorr 零知识、Shamir 共享与 R1CS–QAP 验证器
 
-本节用 Python（标准库，固定随机种子）完整实现并验证本章三大核心密码协议引擎：
+本节用 Python（标准库，固定随机种子）完整实现并验证本章三类核心密码协议：
 
 1. 在安全素数 $p=2039=2q+1$（素数阶子群 $q=1019$，生成元 $g=4$）上实现定理 19.6 的 Schnorr $\Sigma$-协议，依次运行诚实交互验证、同首消息双挑战回绕知识抽取器（精确还原私钥 $x$），以及无私钥 HVZK 模拟器（$200$ 组模拟记录全部通过验证）。
 2. 在 $\mathbb{F}_{257}$ 上实现定理 19.13 的 Shamir $(3,5)$-门限共享与 Lagrange 重构，断言全部 $\binom{5}{3}=10$ 个三元子集皆还原秘密 $s=197$；另在 $\mathbb{F}_{11}$ 上全量穷举校验 $(3,5)$ 方案任意两份份额的完美均匀分布（每个观测向量恰有 $11$ 个原像多项式）。
@@ -481,15 +481,15 @@ QAP forged y=36 rem=[256, 130, 128]
 > [!NOTE] 多维视角与跨卷贯通：编码、复杂性与后量子过渡的枢纽
 > 现代密码学与零知识证明是计算理论各分支的汇聚点：
 >
-> 1. **与编码及算法引擎的双向耦合**：Goldreich–Levin 证明本质上是 Hadamard 码（第 18 章）的列表译码；Shamir 秘密共享与 Reed–Solomon 擦除译码共享同一有限域插值映射；大规模 QAP 商多项式 $h=(UV-T)/Z_H$ 与 FRI 折叠直接依赖第 17 章的有限域 NTT 在乘法子群上 $O(m\log m)$ 求值。
+> 1. **与编码及代数算法的联系**：Goldreich–Levin 证明本质上是 Hadamard 码（第 18 章）的列表译码；Shamir 秘密共享与 Reed–Solomon 擦除译码共享同一有限域插值映射；大规模 QAP 商多项式 $h=(UV-T)/Z_H$ 与 FRI 折叠直接依赖第 17 章的有限域 NTT 在乘法子群上 $O(m\log m)$ 求值。
 > 2. **与复杂度理论的深度对话**：单向函数存在即推出 $\mathsf{P}\neq\mathsf{NP}$（反之未知）；$\Sigma$-协议与 SNARK 分别是第 15 章交互式证明 $\mathsf{IP}$ 与概率可检验证明（PCP）的密码学精炼——前者借助随机预言机压缩交互，后者通过多项式承诺替代巨型 PCP 证明串。
-> 3. **后量子迁移接口**：本章的 Schnorr、DDH-OT 与 KZG 配对全部依托离散对数假设，一旦面临第 16 章的 Shor 量子算法便会瓦解；第 20 章将转向欧氏格与带误差学习（LWE），以几何最短向量困难性重建抗量子加密与全同态计算（甚至无需交互即可直接对密文执行任意电路）。
+> 3. **后量子迁移接口**：本章的 Schnorr、DDH-OT 与 KZG 配对全部依托离散对数假设，在第 16 章的 Shor 量子算法下均不再安全；第 20 章将转向欧氏格与带误差学习（LWE），以几何最短向量困难性重建抗量子加密与全同态计算（甚至无需交互即可直接对密文执行任意电路）。
 
 ## 本章习题
 
 1. **19.1** **[基础]**  在 Shamir $(2,3)$-门限共享中，取求值点 $x_1=1, x_2=2$，写出 Lagrange 重构权重 $\lambda_1, \lambda_2$ 并验证对一次多项式 $f(X)=s+a_1 X$ 成立 $\lambda_1 f(1)+\lambda_2 f(2)=s$。再说明为何随机多项式必须允许最高次系数 $a_{t-1}=0$（举 $t=2$ 反例）。
 2. **19.2** **[基础]**  传感器状态 $M\in{\mathbb{Z}}_3$ 具有先验分布 $(1/2, 1/3, 1/6)$，独立掩码 $K\in{\mathbb{Z}}_3$，公开 $C=(M+K)\bmod 3$。若 $K$ 仅在 $\{0,1\}$ 上等概率取值（$q_0=q_1=1/2, q_2=0$），写出 $(M, C)$ 联合概率表，求最佳后验猜测成功率与互信息 $I(M;C)$，并与 $K\sim\mathrm{Unif}({\mathbb{Z}}_3)$ 对比。
 3. **19.3** **[进阶]**  证明任何确定性公钥加密方案均无法满足 IND-CPA 安全性；再说明在素数阶 $q$ 群的 Schnorr 协议中，若证明者对同一随机承诺 $A=g^r$ 在两个不同挑战 $c_1\neq c_2$ 下给出了合法应答 $z_1, z_2$，如何唯一提取出私钥 $x$（说明为何 $q$ 必须是素数或要求 $\gcd(c_1-c_2, q)=1$）。
-4. **19.4** **[进阶]**  设有限域 $\mathbb{F}_q$ 上的 Shamir $(t,n)$-共享持有秘密 $[x], [y]$ 及独立均匀的 Beaver 乘法三元组 $([a], [b], [c])$（$c=ab$）。令 $d:=x-a, e:=y-b$ 并公开重构 $(d, e)$，证明：(1) 线性组合 $[c]+d[b]+e[a]+de$ 是 $xy$ 的有效次数 $<t$ 共享；(2) 对任意人数 $<t$ 的联盟，公开 $(d,e)$ 后其联合视图与 $(x,y)$ 信息论独立。
+4. **19.4** **[进阶]**  设有限域 $\mathbb{F}_q$ 上的 Shamir $(t,n)$-共享持有秘密 $[x], [y]$ 及独立均匀的 Beaver 乘法三元组 $([a], [b], [c])$（$c=ab$）。令 $d\coloneqq x-a, e\coloneqq y-b$ 并公开重构 $(d, e)$，证明：(1) 线性组合 $[c]+d[b]+e[a]+de$ 是 $xy$ 的有效次数 $<t$ 共享；(2) 对任意人数 $<t$ 的联盟，公开 $(d,e)$ 后其联合视图与 $(x,y)$ 信息论独立。
 5. **19.5** **[挑战]**  证明 KZG 多项式承诺（命题 19.8）在 $D$-强 Diffie–Hellman（$D$-SDH）假设下的求值绑定性：$D$-SDH 假设给定 $(g_1, g_1^\tau,\dots,g_1^{\tau^D}; g_2, g_2^\tau)$，任何 PPT 敌手难以输出对 $(z, g_1^{1/(\tau-z)})$（$z\neq\tau$）。证明若敌手能为同一承诺 $C$ 和同一点 $z$ 输出两份不同值的有效开启 $(v,\pi)$ 与 $(v',\pi')$（$v\neq v'$），则可直接构造出 $g_1^{1/(\tau-z)}$ 攻破 $D$-SDH。
 6. **19.6** **[编程]**  编写自包含 Python 程序，利用安全素数群（$p=2039, q=1019, g=4$）实现 $1$-out-of-$2$ DDH 不经意传输（OT），并基于 SHA-256 对称加密实现单个二输入 `AND` 门的 Yao 混淆电路（含随机行置换与点选颜色位）：遍历全部 $4$ 种输入组合 $(x,y)\in\{0,1\}^2$，验证接收者仅经 OT 获得对应输入标签并只解开混淆表中唯一一行，所得输出与明文 $x\wedge y$ 完全吻合。

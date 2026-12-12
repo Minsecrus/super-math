@@ -45,7 +45,7 @@
   \]
   即 $Z^n = B^n$，$H^n(G, M) = 0$。
 
-  \textbf{(b)} 令 $G = E/M$，$\pi\colon E \to G$ 为商映射。$M$ 作为 $G$-模时运算写成加法，在 $E$ 中计算时仍写成乘法（对 $m, m' \in M$，$E$ 中的乘积 $mm'$ 即 $m + m'$）。对 $e \in E$、$m \in M$ 令 $\pi(e)m = eme^{-1}$。它是良定的：若 $\pi(e') = \pi(e)$，则 $e' = em_0$，$m_0 \in M$，由 $M$ 交换得 $e'me'^{-1} = em_0mm_0^{-1}e^{-1} = eme^{-1}$。于是 $M$ 成为 $G$-模，$1 \to M \to E \to G \to 1$ 是定义~\ref{def:ch6-extension} 意义下的扩张（相容条件按构造成立）。$|G| = [E : M]$ 与 $|M|$ 互素，由 (a)，$H^1(G, M) = H^2(G, M) = 0$。
+  \textbf{(b)} 令 $G = E/M$，$\pi\colon E \to G$ 为商映射。$M$ 作为 $G$-模时运算写成加法，在 $E$ 中计算时仍写成乘法（对 $m, m' \in M$，$E$ 中的乘积 $mm'$ 即 $m + m'$）。对 $e \in E$、$m \in M$ 令 $\pi(e)m = eme^{-1}$。它是良定义的：若 $\pi(e') = \pi(e)$，则 $e' = em_0$，$m_0 \in M$，由 $M$ 交换得 $e'me'^{-1} = em_0mm_0^{-1}e^{-1} = eme^{-1}$。于是 $M$ 成为 $G$-模，$1 \to M \to E \to G \to 1$ 是定义~\ref{def:ch6-extension} 意义下的扩张（相容条件按构造成立）。$|G| = [E : M]$ 与 $|M|$ 互素，由 (a)，$H^1(G, M) = H^2(G, M) = 0$。
 
   \emph{存在性}。由定理~\ref{thm:ch6-h2-extensions}，扩张类落在 $H^2(G, M) = 0$ 中，故扩张可裂：存在群同态 $\varsigma\colon G \to E$ 使 $\pi\varsigma = \id$。令 $C = \varsigma(G)$。$\pi|_C$ 单而 $M = \Ker\pi$，故 $C \cap M = 1$；对 $e \in E$，$e = \bigl(e\,\varsigma(\pi(e))^{-1}\bigr)\varsigma(\pi(e))$，第一个因子属于 $\Ker\pi = M$，故 $MC = E$。$C$ 是补群。
 

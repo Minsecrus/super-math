@@ -7,7 +7,7 @@
 
 ## 5.1 曲率张量、Gauss–Codazzi 方程与极小曲面
 
-设 $(M^n, g)$ 为 $n$ 维光滑 Riemann 流形，$\nabla$ 为其 Levi-Civita 联络，记 $\langle X, Y \rangle := g(X, Y)$。本节建立曲率张量的代数与微分恒等式，分析各类缩并曲率，并通过子流形第二基本形式推导 Gauss–Codazzi 方程与极小曲面的变分理论。
+设 $(M^n, g)$ 为 $n$ 维光滑 Riemann 流形，$\nabla$ 为其 Levi-Civita 联络，记 $\langle X, Y \rangle \coloneqq g(X, Y)$。本节建立曲率张量的代数与微分恒等式，分析各类缩并曲率，并通过子流形第二基本形式推导 Gauss–Codazzi 方程与极小曲面的变分理论。
 
 ### 5.1.1 Riemann 曲率张量与 Bianchi 恒等式
 
@@ -15,14 +15,14 @@
 > $(M, g)$ 的**Riemann 曲率张量**（Riemann curvature tensor）定义为映射 $R : {\mathfrak{X}}(M) \times {\mathfrak{X}}(M) \times {\mathfrak{X}}(M) \to {\mathfrak{X}}(M)$：
 >
 > $$
-> R(X, Y)Z := \nabla_X \nabla_Y Z - \nabla_Y \nabla_X Z - \nabla_{[X, Y]} Z. \tag{5.1}
+> R(X, Y)Z \coloneqq \nabla_X \nabla_Y Z - \nabla_Y \nabla_X Z - \nabla_{[X, Y]} Z. \tag{5.1}
 > $$
 >
 > 在局部坐标 $(x^1, \dots, x^n)$ 下，定义 $(1,3)$-型分量 $R^\ell{}_{kij}$ 与 $(0,4)$-型分量 $R_{mkij}$ 为
 >
 > $$
 > R(\partial_i, \partial_j)\partial_k = R^\ell{}_{kij}\,\partial_\ell, \qquad
-> R_{mkij} := g_{m\ell} R^\ell{}_{kij} = \langle R(\partial_i, \partial_j)\partial_k, \partial_m \rangle. \tag{5.2}
+> R_{mkij} \coloneqq g_{m\ell} R^\ell{}_{kij} = \langle R(\partial_i, \partial_j)\partial_k, \partial_m \rangle. \tag{5.2}
 > $$
 
 由 Levi-Civita 联络的 Leibniz 法则直接检验，$R(X, Y)Z$ 对 $X, Y, Z$ 均为 $C^\infty(M)$-多重线性，故 $R$ 是 $(1,3)$-型光滑张量场。在局部坐标下展开 $\nabla_{\partial_i}(\Gamma^m_{jk}\partial_m)$，立得 Christoffel 符号表达式：
@@ -51,7 +51,7 @@ $$
 > (\nabla_X R)(Y, Z)W + (\nabla_Y R)(Z, X)W + (\nabla_Z R)(X, Y)W = 0,
 > $$
 >
->   其中 $(\nabla_X R)(Y, Z)W := \nabla_X(R(Y, Z)W) - R(\nabla_X Y, Z)W - R(Y, \nabla_X Z)W - R(Y, Z)\nabla_X W$。
+>   其中 $(\nabla_X R)(Y, Z)W \coloneqq \nabla_X(R(Y, Z)W) - R(\nabla_X Y, Z)W - R(Y, \nabla_X Z)W - R(Y, Z)\nabla_X W$。
 
 **证明.** (1) 直接由定义式 (5.1) 及 $[X, Y] = -[Y, X]$ 得到。
 
@@ -80,10 +80,10 @@ R(X, Y)Z + R(Y, Z)X + R(Z, X)Y
 \end{aligned}
 $$
 
-(4) 记四线性形式 $F(A, B, C, D) := \langle R(A, B)C, D \rangle$，并设
+(4) 记四线性形式 $F(A, B, C, D) \coloneqq \langle R(A, B)C, D \rangle$，并设
 
 $$
-S(A, B, C, D) := F(A, B, C, D) + F(B, C, A, D) + F(C, A, B, D).
+S(A, B, C, D) \coloneqq F(A, B, C, D) + F(B, C, A, D) + F(C, A, B, D).
 $$
 
 由 (3) 知 $S \equiv 0$。利用 (1)、(2) 展开如下四项交错和：
@@ -125,17 +125,17 @@ $$
 > 1. 对切空间 $T_p M$ 中任意二维子空间 $\pi = \operatorname{span}(X, Y) \in \operatorname{Gr}_2(T_p M)$，定义其**截面曲率**（sectional curvature）为
 >
 > $$
-> K_p(\pi) = K(X, Y) := \frac{\langle R(X, Y)Y, X \rangle}{|X|^2 |Y|^2 - \langle X, Y \rangle^2}. \tag{5.4}
+> K_p(\pi) = K(X, Y) \coloneqq \frac{\langle R(X, Y)Y, X \rangle}{|X|^2 |Y|^2 - \langle X, Y \rangle^2}. \tag{5.4}
 > $$
 >
 >   由定理 5.2(1)(2)(4) 易验证 $K_p(\pi)$ 与基 $(X, Y)$ 的选取无关，分母即为 $(X, Y)$ 所张平行四边形面积的平方。
 > 2. 定义**Ricci 曲率张量**（Ricci curvature）为线性自同态 $Z \mapsto R(Z, X)Y$ 的迹：
 >
 > $$
-> \operatorname{Ric}(X, Y) := \operatorname{tr}\big(Z \mapsto R(Z, X)Y\big) = \sum_{i=1}^n \langle R(e_i, X)Y, e_i \rangle, \tag{5.5}
+> \operatorname{Ric}(X, Y) \coloneqq \operatorname{tr}\big(Z \mapsto R(Z, X)Y\big) = \sum_{i=1}^n \langle R(e_i, X)Y, e_i \rangle, \tag{5.5}
 > $$
 >
->   其中 $\{e_1, \dots, e_n\}$ 为 $T_p M$ 的任意标准正交基。局部坐标下 $R_{ij} := \operatorname{Ric}(\partial_i, \partial_j) = R^\ell{}_{j\ell i} = R^\ell{}_{i\ell j}$。由成对交换对称性，$\operatorname{Ric}$ 是对称 $(0,2)$-张量。对单位向量 $u \in T_p M$，补成标准正交基 $\{u, e_2, \dots, e_n\}$，则
+>   其中 $\{e_1, \dots, e_n\}$ 为 $T_p M$ 的任意标准正交基。局部坐标下 $R_{ij} \coloneqq \operatorname{Ric}(\partial_i, \partial_j) = R^\ell{}_{j\ell i} = R^\ell{}_{i\ell j}$。由成对交换对称性，$\operatorname{Ric}$ 是对称 $(0,2)$-张量。对单位向量 $u \in T_p M$，补成标准正交基 $\{u, e_2, \dots, e_n\}$，则
 >
 > $$
 > \operatorname{Ric}(u, u) = \sum_{i=2}^n K(u, e_i),
@@ -145,7 +145,7 @@ $$
 > 3. 定义**标量曲率**（scalar curvature）为 $\operatorname{Ric}$ 关于度规的迹：
 >
 > $$
-> \operatorname{Scal} := \operatorname{tr}_g(\operatorname{Ric}) = g^{ij} R_{ij} = \sum_{i=1}^n \operatorname{Ric}(e_i, e_i) = \sum_{i \neq j} K(e_i, e_j). \tag{5.6}
+> \operatorname{Scal} \coloneqq \operatorname{tr}_g(\operatorname{Ric}) = g^{ij} R_{ij} = \sum_{i=1}^n \operatorname{Ric}(e_i, e_i) = \sum_{i \neq j} K(e_i, e_j). \tag{5.6}
 > $$
 
 当 $n = 2$ 时，每点只有一个切平面，记 $K = K(e_1, e_2)$ 为**Gauss 曲率**，此时 $\operatorname{Ric} = K g$，$\operatorname{Scal} = 2K$。在任意维数 $n \ge 2$ 下，曲率张量具有如下标度律：若将度规放缩为 $g_\lambda = \lambda^2 g$（$\lambda > 0$ 常数），则 Christoffel 符号与 $(1,3)$-型张量 $R$ 均不变，故 $\operatorname{Ric}_{g_\lambda} = \operatorname{Ric}_g$，而
@@ -185,7 +185,7 @@ $$
 \bar\nabla_X \nu = -S_\nu(X) + \nabla^\perp_X \nu. \tag{5.7}
 $$
 
-其中 $\nabla_X Y = (\bar\nabla_X Y)^\top$ 恰好是诱导度规 $g$ 的 Levi-Civita 联络；$\mathrm{I\!I}(X, Y) := (\bar\nabla_X Y)^\perp \in \Gamma(NM)$ 称为**第二基本形式**（second fundamental form），由 $\bar\nabla$ 无挠性知 $\mathrm{I\!I}(X, Y) = \mathrm{I\!I}(Y, X)$ 为对称双线性张量；$S_\nu(X) := -(\bar\nabla_X \nu)^\top$ 称为沿 $\nu$ 方向的**形状算子**（Weingarten 映射）；$\nabla^\perp$ 为法丛联络。对 $\langle Y, \nu \rangle = 0$ 沿 $X$ 求导即得伴随关系
+其中 $\nabla_X Y = (\bar\nabla_X Y)^\top$ 恰好是诱导度规 $g$ 的 Levi-Civita 联络；$\mathrm{I\!I}(X, Y) \coloneqq (\bar\nabla_X Y)^\perp \in \Gamma(NM)$ 称为**第二基本形式**（second fundamental form），由 $\bar\nabla$ 无挠性知 $\mathrm{I\!I}(X, Y) = \mathrm{I\!I}(Y, X)$ 为对称双线性张量；$S_\nu(X) \coloneqq -(\bar\nabla_X \nu)^\top$ 称为沿 $\nu$ 方向的**形状算子**（Weingarten 映射）；$\nabla^\perp$ 为法丛联络。对 $\langle Y, \nu \rangle = 0$ 沿 $X$ 求导即得伴随关系
 
 $$
 \langle S_\nu(X), Y \rangle = \langle \mathrm{I\!I}(X, Y), \nu \rangle, \tag{5.8}
@@ -211,7 +211,7 @@ $$
 > (\bar R(X, Y)Z)^\perp = (\tilde\nabla_X \mathrm{I\!I})(Y, Z) - (\tilde\nabla_Y \mathrm{I\!I})(X, Z), \tag{5.10}
 > $$
 >
->   其中 $(\tilde\nabla_X \mathrm{I\!I})(Y, Z) := \nabla^\perp_X(\mathrm{I\!I}(Y, Z)) - \mathrm{I\!I}(\nabla_X Y, Z) - \mathrm{I\!I}(Y, \nabla_X Z)$。
+>   其中 $(\tilde\nabla_X \mathrm{I\!I})(Y, Z) \coloneqq \nabla^\perp_X(\mathrm{I\!I}(Y, Z)) - \mathrm{I\!I}(\nabla_X Y, Z) - \mathrm{I\!I}(Y, \nabla_X Z)$。
 
 **证明.** 由 (5.7) 计算二阶协变导数：
 
@@ -250,7 +250,7 @@ $$
 > 等距浸入 $M^m \hookrightarrow (\bar M, \bar g)$ 的**平均曲率向量**（mean curvature vector）定义为第二基本形式的迹：
 >
 > $$
-> H := \operatorname{tr}_g \mathrm{I\!I} = \sum_{i=1}^m \mathrm{I\!I}(e_i, e_i) \in \Gamma(NM).
+> H \coloneqq \operatorname{tr}_g \mathrm{I\!I} = \sum_{i=1}^m \mathrm{I\!I}(e_i, e_i) \in \Gamma(NM).
 > $$
 >
 > 若 $H \equiv 0$，称 $M^m$ 为**极小子流形**（当 $m=2$ 时称**极小曲面**，minimal surface）。对 ${\mathbb{R}}^3$ 中带单位法向 $\nu$ 的曲面，记标量平均曲率 $H_{\mathrm{sc}} = \frac{1}{2}(\kappa_1 + \kappa_2)$，则 $H = 2 H_{\mathrm{sc}}\nu$，极小性等价于 $\kappa_1 + \kappa_2 \equiv 0$，从而必有 $K = \kappa_1\kappa_2 = -\kappa_1^2 \le 0$。
@@ -275,7 +275,7 @@ $$
 > \end{aligned} \tag{5.12}
 > $$
 >
->   其中 $L\phi := \Delta_M \phi + \big(|\mathrm{I\!I}|^2 + \overline{\operatorname{Ric}}(\nu, \nu)\big)\phi$（$\Delta_M = \operatorname{div}_M \operatorname{grad}_M$）称为**稳定性算子**（Jacobi 算子）。
+>   其中 $L\phi \coloneqq \Delta_M \phi + \big(|\mathrm{I\!I}|^2 + \overline{\operatorname{Ric}}(\nu, \nu)\big)\phi$（$\Delta_M = \operatorname{div}_M \operatorname{grad}_M$）称为**稳定性算子**（Jacobi 算子）。
 
 **证明.** (1) 在 $p \in M$ 取在 $p$ 点标准正交的局部切标架 $\{e_1, \dots, e_m\}$，记 $g_{ij}(s) = \langle (F_s)_* e_i, (F_s)_* e_j \rangle$。由于 $[V, e_i] = 0$，在 $s = 0$ 处有
 
@@ -330,7 +330,7 @@ $$
 设 $(M^n, g)$ 为 Riemann 流形，$p \in M$。由常微分方程解的存在唯一性与光滑依赖性，对每个充分小的切向量 $v \in T_p M$，存在唯一测地线 $\gamma_v : [0, 1] \to M$ 满足 $\gamma_v(0) = p$，$\dot\gamma_v(0) = v$。记 $\mathcal{E}_p \subset T_p M$ 为使 $\gamma_v(1)$ 有定义的极大星形开邻域，定义**指数映射**（exponential map）
 
 $$
-\exp_p : \mathcal{E}_p \longrightarrow M, \qquad \exp_p(v) := \gamma_v(1).
+\exp_p : \mathcal{E}_p \longrightarrow M, \qquad \exp_p(v) \coloneqq \gamma_v(1).
 $$
 
 由缩放性质 $\gamma_{sv}(t) = \gamma_v(st)$，易得 $(\mathrm{d}\exp_p)_0 = \mathrm{id}_{T_p M}$。由反函数定理，存在 $\varepsilon > 0$ 使 $\exp_p : B_\varepsilon(0) \to U_p = \exp_p(B_\varepsilon(0))$ 为微分同胚。选取 $T_p M$ 的标准正交基 $\{e_1, \dots, e_n\}$，映射 $q = \exp_p(\sum x^i e_i) \mapsto (x^1, \dots, x^n)$ 定义了以 $p$ 为中心的**Riemann 法坐标系**（normal coordinates）。在法坐标原点 $p$ 处，因所有过原点的直线 $t \mapsto t v^i$ 均为测地线，立得
@@ -352,7 +352,7 @@ $$
 \langle (\mathrm{d}\exp_p)_v(v), (\mathrm{d}\exp_p)_v(\lambda v) \rangle = \lambda |\dot\gamma_v(1)|^2 = \lambda |v|^2 = \langle v, \lambda v \rangle_p.
 $$
 
-对切向分量 $w_\perp \perp v$，在 $T_p M$ 中取曲线 $v(s)$ 位于球面 $\{u \in T_p M : |u| = |v|\}$ 上，满足 $v(0) = v$ 且 $v'(0) = w_\perp$。构造光滑映射 $\alpha(s, t) := \exp_p(t v(s))$（$t \in [0, 1]$，$|s|$ 充分小）。记 $T = \partial_t\alpha$，$S = \partial_s\alpha$，则对每个 $s$，曲线 $t \mapsto \alpha(s, t)$ 都是速率恒为 $|v|$ 的测地线，故 $D_t T = 0$ 且 $\langle T, T \rangle \equiv |v|^2$。计算
+对切向分量 $w_\perp \perp v$，在 $T_p M$ 中取曲线 $v(s)$ 位于球面 $\{u \in T_p M : |u| = |v|\}$ 上，满足 $v(0) = v$ 且 $v'(0) = w_\perp$。构造光滑映射 $\alpha(s, t) \coloneqq \exp_p(t v(s))$（$t \in [0, 1]$，$|s|$ 充分小）。记 $T = \partial_t\alpha$，$S = \partial_s\alpha$，则对每个 $s$，曲线 $t \mapsto \alpha(s, t)$ 都是速率恒为 $|v|$ 的测地线，故 $D_t T = 0$ 且 $\langle T, T \rangle \equiv |v|^2$。计算
 
 $$
 \frac{\partial}{\partial t}\langle T, S \rangle
@@ -367,7 +367,7 @@ $$
 
 ### 5.2.2 能量与弧长泛函的第一、第二变分公式
 
-设 $\Omega_{p,q}$ 为连接 $p$ 与 $q$ 的分段光滑连续路径 $\gamma : [a, b] \to M$ 之空间。定义**弧长泛函** $L(\gamma) := \int_a^b |\dot\gamma(t)|\,\mathrm{d} t$ 与**能量泛函** $E(\gamma) := \frac{1}{2}\int_a^b |\dot\gamma(t)|^2\,\mathrm{d} t$。由 Cauchy–Schwarz 不等式，
+设 $\Omega_{p,q}$ 为连接 $p$ 与 $q$ 的分段光滑连续路径 $\gamma : [a, b] \to M$ 之空间。定义**弧长泛函** $L(\gamma) \coloneqq \int_a^b |\dot\gamma(t)|\,\mathrm{d} t$ 与**能量泛函** $E(\gamma) \coloneqq \frac{1}{2}\int_a^b |\dot\gamma(t)|^2\,\mathrm{d} t$。由 Cauchy–Schwarz 不等式，
 
 $$
 L(\gamma)^2 \le 2(b - a) E(\gamma),
@@ -375,7 +375,7 @@ $$
 
 等号成立当且仅当 $|\dot\gamma(t)|$ 几乎处处为常数。故 $E$ 的极小值点恰好是常速参数化的最短测地线。
 
-对 $\gamma \in \Omega_{p,q}$，取带分点 $a = t_0 < t_1 < \dots < t_k = b$ 的分段光滑变分 $\alpha : (-\varepsilon, \varepsilon) \times [a, b] \to M$（$\alpha_0 = \gamma$），变分场 $V(t) = \partial_s \alpha(0, t)$。记节点处左、右切向量跳变为 $\Delta_{t_i}\dot\gamma := \dot\gamma(t_i^+) - \dot\gamma(t_i^-)$。若端点固定（$\alpha_s(a) \equiv p$，$\alpha_s(b) \equiv q$，故 $V(a) = V(b) = 0$），称 $\alpha$ 为**真变分**。
+对 $\gamma \in \Omega_{p,q}$，取带分点 $a = t_0 < t_1 < \dots < t_k = b$ 的分段光滑变分 $\alpha : (-\varepsilon, \varepsilon) \times [a, b] \to M$（$\alpha_0 = \gamma$），变分场 $V(t) = \partial_s \alpha(0, t)$。记节点处左、右切向量跳变为 $\Delta_{t_i}\dot\gamma \coloneqq \dot\gamma(t_i^+) - \dot\gamma(t_i^-)$。若端点固定（$\alpha_s(a) \equiv p$，$\alpha_s(b) \equiv q$，故 $V(a) = V(b) = 0$），称 $\alpha$ 为**真变分**。
 
 > [!IMPORTANT] 定理 5.11（第一变分与第二变分公式（Synge 公式））
 > 1. **能量第一变分**：对任意分段光滑变分 $\alpha_s$，有
@@ -388,7 +388,7 @@ $$
 > $$
 >
 >   因此 $\gamma \in \Omega_{p,q}$ 是 $E$ 在所有真变分下的临界点，当且仅当 $\gamma$ 处处光滑且为测地线（$D_t\dot\gamma \equiv 0$）。
-> 2. **能量第二变分与指标形式**：设 $\gamma : [0, \ell] \to M$ 为光滑测地线，$\alpha(s_1, s_2, t)$ 为其双参数真变分，变分场为 $V = \partial_{s_1}\alpha|_{0}$，$W = \partial_{s_2}\alpha|_{0}$。则对称双线性**指标形式**（index form）$I(V, W) := \left.\frac{\partial^2 E}{\partial s_1 \partial s_2}\right|_{(0,0)}$ 给出为
+> 2. **能量第二变分与指标形式**：设 $\gamma : [0, \ell] \to M$ 为光滑测地线，$\alpha(s_1, s_2, t)$ 为其双参数真变分，变分场为 $V = \partial_{s_1}\alpha|_{0}$，$W = \partial_{s_2}\alpha|_{0}$。则对称双线性**指标形式**（index form）$I(V, W) \coloneqq \left.\frac{\partial^2 E}{\partial s_1 \partial s_2}\right|_{(0,0)}$ 给出为
 >
 > $$
 > \begin{aligned}
@@ -397,7 +397,7 @@ $$
 >      - \int_0^\ell \langle W, D_t^2 V + R(V, \dot\gamma)\dot\gamma \rangle\,\mathrm{d} t.
 > \end{aligned} \tag{5.15}
 > $$
-> 3. **弧长第二变分（Synge 公式）**：若 $\gamma : [0, \ell] \to M$ 为单位速测地线（$|\dot\gamma| \equiv 1$），$\alpha_s$ 为一般光滑单参数变分（允许端点移动），记 $V^\perp := V - \langle V, \dot\gamma \rangle\dot\gamma$，则
+> 3. **弧长第二变分**（Synge 公式）：若 $\gamma : [0, \ell] \to M$ 为单位速测地线（$|\dot\gamma| \equiv 1$），$\alpha_s$ 为一般光滑单参数变分（允许端点移动），记 $V^\perp \coloneqq V - \langle V, \dot\gamma \rangle\dot\gamma$，则
 >
 > $$
 > \left.\frac{\mathrm{d}^2 L(\alpha_s)}{\mathrm{d} s^2}\right|_{s=0}
@@ -464,10 +464,10 @@ $$
 > [!IMPORTANT] 定理 5.13（测地线越过首个共轭点即丧失局部极小性）
 > 设 $\gamma : [0, \ell] \to M$ 是连接 $p = \gamma(0)$ 与 $q = \gamma(\ell)$ 的测地线。若存在 $t_1 \in (0, \ell)$ 使 $\gamma(t_1)$ 与 $p$ 沿 $\gamma$ 共轭，则存在真变分场 $U$ 使 $I(U, U) < 0$；特别地，$\gamma$ 在 $\Omega_{p,q}$ 中不再是局部极小测地线。
 
-**证明.** 由共轭点定义，存在非零 Jacobi 场 $J$ 沿 $\gamma|_{[0, t_1]}$ 满足 $J(0) = 0$ 且 $J(t_1) = 0$。由二阶线性 ODE 唯一性，必有 $v_1 := D_t J(t_1^-) \neq 0$（否则 $J(t_1) = D_t J(t_1^-) = 0$ 迫使 $J \equiv 0$）。定义沿 $[0, \ell]$ 的分段光滑真变分场：
+**证明.** 由共轭点定义，存在非零 Jacobi 场 $J$ 沿 $\gamma|_{[0, t_1]}$ 满足 $J(0) = 0$ 且 $J(t_1) = 0$。由二阶线性 ODE 唯一性，必有 $v_1 \coloneqq D_t J(t_1^-) \neq 0$（否则 $J(t_1) = D_t J(t_1^-) = 0$ 迫使 $J \equiv 0$）。定义沿 $[0, \ell]$ 的分段光滑真变分场：
 
 $$
-V(t) := \begin{cases}
+V(t) \coloneqq \begin{cases}
 J(t), & t \in [0, t_1], \\
 0, & t \in [t_1, \ell].
 \end{cases}
@@ -479,7 +479,7 @@ $$
 I(V, W) = -\langle W(t_1), \Delta_{t_1} D_t V \rangle - 0 = -\langle -v_1, -v_1 \rangle = -|v_1|^2 < 0.
 $$
 
-对任意 $\varepsilon > 0$，令 $U_\varepsilon := V + \varepsilon W$，则
+对任意 $\varepsilon > 0$，令 $U_\varepsilon \coloneqq V + \varepsilon W$，则
 
 $$
 I(U_\varepsilon, U_\varepsilon) = I(V, V) + 2\varepsilon I(V, W) + \varepsilon^2 I(W, W)
@@ -499,7 +499,7 @@ $$
 
 ### 5.3.1 Hopf–Rinow 定理
 
-在连通 Riemann 流形 $(M, g)$ 上，定义两点间距离 $d_g(p, q) := \inf\{L(\gamma) : \gamma \in \Omega_{p,q}\}$。由法球内径向测地线的极小性易证 $(M, d_g)$ 是与流形拓扑一致的度量空间。称 $(M, g)$ **测地完备**，若每条测地线都可延拓至整个实轴 ${\mathbb{R}}$（等价于对每点 $p \in M$，$\exp_p$ 定义在整个 $T_p M$ 上）。
+在连通 Riemann 流形 $(M, g)$ 上，定义两点间距离 $d_g(p, q) \coloneqq \inf\{L(\gamma) : \gamma \in \Omega_{p,q}\}$。由法球内径向测地线的极小性易证 $(M, d_g)$ 是与流形拓扑一致的度量空间。称 $(M, g)$ **测地完备**，若每条测地线都可延拓至整个实轴 ${\mathbb{R}}$（等价于对每点 $p \in M$，$\exp_p$ 定义在整个 $T_p M$ 上）。
 
 > [!IMPORTANT] 定理 5.14（Hopf–Rinow 定理）
 > 设 $(M, g)$ 为连通 Riemann 流形。以下四个命题等价：
@@ -513,7 +513,7 @@ $$
 
 **证明.** (1) $\Rightarrow$ (2)：设 $\gamma : [0, b) \to M$ 为单位速极大测地线且 $b < \infty$。对任意单调递增趋于 $b$ 的序列 $t_k \uparrow b$，有 $d_g(\gamma(t_k), \gamma(t_m)) \le |t_k - t_m|$，故 $\{\gamma(t_k)\}$ 为 Cauchy 列。由度量完备性，$\gamma(t_k) \to x_0 \in M$。取 $x_0$ 的一致法邻域 $W$（存在 $\delta > 0$ 使对任意 $y \in W$，$\exp_y$ 在 $B_\delta(0)$ 上有定义）。当 $k$ 充分大时 $\gamma(t_k) \in W$ 且 $b - t_k < \delta/2$，于是沿 $\gamma(t_k)$ 处切向量作指数映射即可将 $\gamma$ 光滑延拓越过 $b$，矛盾。故 $b = \infty$。
 
-(2) $\Rightarrow$ (3) 平凡。下证关键命题：(3) $\Rightarrow$ **从 $p$ 出发可由极小测地线连接任意 $q \in M$**。设 $r = d_g(p, q) > 0$。取充分小 $\delta \in (0, r)$ 使 $S_\delta := \exp_p(\partial B_\delta(0))$ 为 $p$ 的光滑测地球面。由紧致性，连续函数 $x \mapsto d_g(x, q)$ 在 $S_\delta$ 上于某点 $x_0 = \exp_p(\delta v)$（$|v|=1$）取最小值。因每条连接 $p$ 与 $q$ 的路径必与 $S_\delta$ 相交，由三角不等式得
+(2) $\Rightarrow$ (3) 平凡。下证关键命题：(3) $\Rightarrow$ **从 $p$ 出发可由极小测地线连接任意 $q \in M$**。设 $r = d_g(p, q) > 0$。取充分小 $\delta \in (0, r)$ 使 $S_\delta \coloneqq \exp_p(\partial B_\delta(0))$ 为 $p$ 的光滑测地球面。由紧致性，连续函数 $x \mapsto d_g(x, q)$ 在 $S_\delta$ 上于某点 $x_0 = \exp_p(\delta v)$（$|v|=1$）取最小值。因每条连接 $p$ 与 $q$ 的路径必与 $S_\delta$ 相交，由三角不等式得
 
 $$
 \delta + d_g(x_0, q) = d_g(p, q) = r, \qquad \text{即 } d_g(x_0, q) = r - \delta.
@@ -522,16 +522,16 @@ $$
 考虑单位速测地线 $\gamma(t) = \exp_p(tv)$（由 (3) 对一切 $t \in {\mathbb{R}}$ 有定义），置闭集
 
 $$
-A := \{t \in [0, r] : d_g(\gamma(t), q) = r - t\}.
+A \coloneqq \{t \in [0, r] : d_g(\gamma(t), q) = r - t\}.
 $$
 
-因 $\delta \in A$，故 $A$ 非空；令 $t_0 := \sup A \in [\delta, r]$。由连续性 $t_0 \in A$。若 $t_0 < r$，则在 $\gamma(t_0)$ 周围取充分小的测地球面 $S_{\delta'}(\gamma(t_0))$（$0 < \delta' < r - t_0$），同理存在 $x_1 \in S_{\delta'}(\gamma(t_0))$ 使
+因 $\delta \in A$，故 $A$ 非空；令 $t_0 \coloneqq \sup A \in [\delta, r]$。由连续性 $t_0 \in A$。若 $t_0 < r$，则在 $\gamma(t_0)$ 周围取充分小的测地球面 $S_{\delta'}(\gamma(t_0))$（$0 < \delta' < r - t_0$），同理存在 $x_1 \in S_{\delta'}(\gamma(t_0))$ 使
 
 $$
 \delta' + d_g(x_1, q) = d_g(\gamma(t_0), q) = r - t_0.
 $$
 
-于是 $d_g(p, x_1) \ge d_g(p, q) - d_g(x_1, q) = t_0 + \delta'$。另一方面，先沿 $\gamma|_{[0, t_0]}$ 从 $p$ 到 $\gamma(t_0)$，再沿径向测地线从 $\gamma(t_0)$ 到 $x_1$ 的分段曲线总长为 $t_0 + \delta'$，故必为连接 $p$ 与 $x_1$ 的最短路径。由第一变分定理 5.11(1)，它在 $\gamma(t_0)$ 处无折角，因而正是 $\gamma$ 的延拓，即 $x_1 = \gamma(t_0 + \delta')$！于是 $t_0 + \delta' \in A$，与 $t_0 = \sup A$ 矛盾。故 $t_0 = r$，从而 $\gamma(r) = q$ 且 $L(\gamma|_{[0,r]}) = r = d_g(p, q)$。
+于是 $d_g(p, x_1) \ge d_g(p, q) - d_g(x_1, q) = t_0 + \delta'$。另一方面，先沿 $\gamma|_{[0, t_0]}$ 从 $p$ 到 $\gamma(t_0)$，再沿径向测地线从 $\gamma(t_0)$ 到 $x_1$ 的分段曲线总长为 $t_0 + \delta'$，故必为连接 $p$ 与 $x_1$ 的最短路径。由第一变分定理 5.11(1)，它在 $\gamma(t_0)$ 处无折角，因而正是 $\gamma$ 的延拓，即 $x_1 = \gamma(t_0 + \delta')$。于是 $t_0 + \delta' \in A$，与 $t_0 = \sup A$ 矛盾。故 $t_0 = r$，从而 $\gamma(r) = q$ 且 $L(\gamma|_{[0,r]}) = r = d_g(p, q)$。
 
 (3) $\Rightarrow$ (4)：设 $K \subset M$ 为有界闭集，则存在 $R > 0$ 使 $K \subset \overline{B_R(p)}$。由上一步，对任意 $q \in K$ 均存在单位向量 $v$ 与 $t \le R$ 使 $q = \exp_p(tv)$，故 $K$ 是紧集 $\exp_p(\overline{B_R(0)})$ 的闭子集，从而紧致。
 
@@ -549,14 +549,14 @@ $$
 > 则 $M$ 的直径满足
 >
 > $$
-> \operatorname{diam}(M) := \sup_{p, q \in M} d_g(p, q) \le \frac{\pi}{\sqrt{k}}. \tag{5.18}
+> \operatorname{diam}(M) \coloneqq \sup_{p, q \in M} d_g(p, q) \le \frac{\pi}{\sqrt{k}}. \tag{5.18}
 > $$
 >
 > 特别地，$M$ 紧致，且其基本群 $\pi_1(M)$ 为有限群。
 
-**证明.** 设 $p, q \in M$ 为任意两点，$\ell := d_g(p, q)$。由 Hopf–Rinow 定理 5.14，存在连接 $p$ 与 $q$ 的单位速极小测地线 $\gamma : [0, \ell] \to M$。因 $\gamma$ 极小，对一切分段光滑真变分场 $V$ 均有指标形式 $I(V, V) \ge 0$。
+**证明.** 设 $p, q \in M$ 为任意两点，$\ell \coloneqq d_g(p, q)$。由 Hopf–Rinow 定理 5.14，存在连接 $p$ 与 $q$ 的单位速极小测地线 $\gamma : [0, \ell] \to M$。因 $\gamma$ 极小，对一切分段光滑真变分场 $V$ 均有指标形式 $I(V, V) \ge 0$。
 
-沿 $\gamma$ 选取平行标准正交标架 $\{E_1, \dots, E_{n-1}, \dot\gamma\}$，对每个 $i = 1, \dots, n - 1$ 定义测试变分场 $W_i(t) := \sin\!\big(\frac{\pi t}{\ell}\big) E_i(t)$。显然 $W_i(0) = W_i(\ell) = 0$，且 $D_t^2 W_i = -\frac{\pi^2}{\ell^2} W_i$。代入指标形式 (5.15) 并对 $i = 1, \dots, n - 1$ 求和：
+沿 $\gamma$ 选取平行标准正交标架 $\{E_1, \dots, E_{n-1}, \dot\gamma\}$，对每个 $i = 1, \dots, n - 1$ 定义测试变分场 $W_i(t) \coloneqq \sin\!\big(\frac{\pi t}{\ell}\big) E_i(t)$。显然 $W_i(0) = W_i(\ell) = 0$，且 $D_t^2 W_i = -\frac{\pi^2}{\ell^2} W_i$。代入指标形式 (5.15) 并对 $i = 1, \dots, n - 1$ 求和：
 
 $$
 \begin{aligned}
@@ -573,14 +573,14 @@ $$
 
 最后，考虑万有覆叠空间 $\pi : \tilde M \to M$ 并赋予拉回度规 $\tilde g = \pi^* g$。因局部等距且任何测地线均可提升，$(\tilde M, \tilde g)$ 亦为完备连通流形，且满足相同的 Ricci 曲率下界 $\widetilde{\operatorname{Ric}} \ge (n - 1)k\tilde g$。再应用已证结论得 $\tilde M$ 紧致。覆叠纤维 $\pi^{-1}(p)$ 是紧空间 $\tilde M$ 的离散闭子集，故必有限，从而 $|\pi_1(M)| = |\pi^{-1}(p)| < \infty$。 $\blacksquare$
 
-注意 Bonnet–Myers 界是精确的：对单位球面 $S^n$，$k = 1$ 且 $\operatorname{diam}(S^n) = \pi$ 恰好取等（Cheng 最大直径定理进一步表明等号成立当且仅当 $M$ 等距于常曲率球面）；而平坦环面 $T^2$ 有 $\pi_1(T^2) = {\mathbb{Z}}^2$ 无限，故由定理 5.15 立即可断定 $T^2$ 上不存在任何处处 $\operatorname{Ric} > 0$ 的 Riemann 度规（$T^2$ 紧致，逐点 $\operatorname{Ric} > 0$ 蕴含一致下界 $\operatorname{Ric} \ge (n-1)k\,g$，$k > 0$）！
+注意 Bonnet–Myers 界是精确的：对单位球面 $S^n$，$k = 1$ 且 $\operatorname{diam}(S^n) = \pi$ 恰好取等（Cheng 最大直径定理进一步表明等号成立当且仅当 $M$ 等距于常曲率球面）；而平坦环面 $T^2$ 有 $\pi_1(T^2) = {\mathbb{Z}}^2$ 无限，故由定理 5.15 立即可断定 $T^2$ 上不存在任何处处 $\operatorname{Ric} > 0$ 的 Riemann 度规（$T^2$ 紧致，逐点 $\operatorname{Ric} > 0$ 蕴含一致下界 $\operatorname{Ric} \ge (n-1)k\,g$，$k > 0$）。
 
 ### 5.3.3 Bishop–Gromov 相对体积比较定理
 
 Bonnet–Myers 揭示了正 Ricci 曲率对直径的刚性约束；进一步地，任意 Ricci 曲率下界 $\operatorname{Ric} \ge (n-1)k g$（$k \in {\mathbb{R}}$ 可正、可零、可负）均严格控制测地球体积的相对增长速率。记常曲率 $k$ 模型空间 $M_k^n$ 的标准正弦函数为
 
 $$
-\operatorname{sn}_k(r) := \begin{cases}
+\operatorname{sn}_k(r) \coloneqq \begin{cases}
 \dfrac{\sin(\sqrt{k}\, r)}{\sqrt{k}}, & k > 0, \\[6pt]
 r, & k = 0, \\[4pt]
 \dfrac{\sinh(\sqrt{-k}\, r)}{\sqrt{-k}}, & k < 0,
@@ -598,7 +598,7 @@ $$
 >
 > 在 $(0, \infty)$ 上单调不增（若 $k > 0$，区间为 $(0, \pi/\sqrt{k}]$），且当 $r \to 0^+$ 时趋于 $1$。特别地，对一切 $r > 0$ 有绝对比较 $\operatorname{Vol}(B_p(r)) \le \operatorname{Vol}(B_k(r))$。
 
-**证明骨架（基于矩阵 Riccati 方程与极坐标积分）.** 在 $T_p M$ 中取单位球面 $S^{n-1} \subset T_p M$。对每个方向 $\theta \in S^{n-1}$，记 $c(\theta) \in (0, \infty]$ 为射线 $\gamma_\theta(r) = \exp_p(r\theta)$ 到达割点的时间。星形开集 $\mathcal{D}_p = \{r\theta : 0 < r < c(\theta)\}$ 通过 $\exp_p$ 微分同胚于 $M \setminus (\{p\} \cup \mathrm{Cut}(p))$，且割迹 $\mathrm{Cut}(p)$ 测度为零。在极坐标 $(r, \theta)$ 下，由 Gauss 引理度规裂解为 $g = \mathrm{d} r^2 + g_r$，体积元记作 $\mathrm{d} V_g = \mathcal{A}(r, \theta)\,\mathrm{d} r\,\mathrm{d}\theta$（若 $r \ge c(\theta)$ 则约定 $\mathcal{A}(r, \theta) := 0$）。
+**证明骨架（基于矩阵 Riccati 方程与极坐标积分）.** 在 $T_p M$ 中取单位球面 $S^{n-1} \subset T_p M$。对每个方向 $\theta \in S^{n-1}$，记 $c(\theta) \in (0, \infty]$ 为射线 $\gamma_\theta(r) = \exp_p(r\theta)$ 到达割点的时间。星形开集 $\mathcal{D}_p = \{r\theta : 0 < r < c(\theta)\}$ 通过 $\exp_p$ 微分同胚于 $M \setminus (\{p\} \cup \mathrm{Cut}(p))$，且割迹 $\mathrm{Cut}(p)$ 测度为零。在极坐标 $(r, \theta)$ 下，由 Gauss 引理度规裂解为 $g = \mathrm{d} r^2 + g_r$，体积元记作 $\mathrm{d} V_g = \mathcal{A}(r, \theta)\,\mathrm{d} r\,\mathrm{d}\theta$（若 $r \ge c(\theta)$ 则约定 $\mathcal{A}(r, \theta) \coloneqq 0$）。
 
 **第一步：矩阵 Jacobi 方程与 Riccati 不等式。**固定 $\theta \in S^{n-1}$，沿 $\gamma_\theta$ 取平行标准正交标架 $\{E_1, \dots, E_{n-1}, \dot\gamma_\theta\}$。令 $J_i(r) = (\mathrm{d}\exp_p)_{r\theta}(r E_i)$（$i = 1, \dots, n-1$），它们是满足 $J_i(0) = 0$，$D_r J_i(0) = E_i$ 的正交 Jacobi 场。定义 $(n-1) \times (n-1)$ 矩阵 $A(r)$ 使 $J_j(r) = \sum_{i} A_{ij}(r) E_i(r)$，则 $\mathcal{A}(r, \theta) = \det A(r) > 0$（对 $r \in (0, c(\theta))$），且 $A(r)$ 满足矩阵 Jacobi 方程
 
@@ -608,19 +608,19 @@ $$
 
 其中 $\mathcal{R}_{ij}(r) = \langle R(E_j, \dot\gamma_\theta)\dot\gamma_\theta, E_i \rangle$ 为对称矩阵，其迹 $\operatorname{tr} \mathcal{R}(r) = \operatorname{Ric}(\dot\gamma_\theta, \dot\gamma_\theta)$。
 
-引入测地球面的形状算子 $U(r) := A'(r) A(r)^{-1}$。因为 $(A^\top A' - (A')^\top A)' = A^\top A'' - (A'')^\top A = -A^\top \mathcal{R} A + A^\top \mathcal{R}^\top A = 0$ 且初值为零，故 $U(r)$ 为对称矩阵。对 $U$ 求导得**矩阵 Riccati 方程**：
+引入测地球面的形状算子 $U(r) \coloneqq A'(r) A(r)^{-1}$。因为 $(A^\top A' - (A')^\top A)' = A^\top A'' - (A'')^\top A = -A^\top \mathcal{R} A + A^\top \mathcal{R}^\top A = 0$ 且初值为零，故 $U(r)$ 为对称矩阵。对 $U$ 求导得**矩阵 Riccati 方程**：
 
 $$
 U'(r) + U(r)^2 + \mathcal{R}(r) = 0.
 $$
 
-取迹，令 $m(r) := \operatorname{tr} U(r) = \frac{\partial_r \mathcal{A}(r, \theta)}{\mathcal{A}(r, \theta)}$（测地球面的平均曲率）。由 Cauchy–Schwarz 不等式 $\operatorname{tr}(U^2) \ge \frac{1}{n-1}(\operatorname{tr} U)^2$ 及曲率假设 $\operatorname{tr}\mathcal{R} \ge (n-1)k$，得标量 Riccati 微分不等式：
+取迹，令 $m(r) \coloneqq \operatorname{tr} U(r) = \frac{\partial_r \mathcal{A}(r, \theta)}{\mathcal{A}(r, \theta)}$（测地球面的平均曲率）。由 Cauchy–Schwarz 不等式 $\operatorname{tr}(U^2) \ge \frac{1}{n-1}(\operatorname{tr} U)^2$ 及曲率假设 $\operatorname{tr}\mathcal{R} \ge (n-1)k$，得标量 Riccati 微分不等式：
 
 $$
 m'(r) + \frac{m(r)^2}{n - 1} + (n - 1)k \le 0. \tag{5.20}
 $$
 
-**第二步：面积元比的单调性。**在模型空间 $M_k^n$ 中，对应的测地球面平均曲率 $m_k(r) := (n-1)\frac{\operatorname{sn}_k'(r)}{\operatorname{sn}_k(r)}$ 严格满足等式 $m_k' + \frac{m_k^2}{n-1} + (n-1)k = 0$。令 $f(r) := \mathcal{A}(r, \theta)^{1/(n-1)}$，则 $f'/f = \frac{m}{n-1}$，不等式 (5.20) 化为
+**第二步：面积元比的单调性。**在模型空间 $M_k^n$ 中，对应的测地球面平均曲率 $m_k(r) \coloneqq (n-1)\frac{\operatorname{sn}_k'(r)}{\operatorname{sn}_k(r)}$ 严格满足等式 $m_k' + \frac{m_k^2}{n-1} + (n-1)k = 0$。令 $f(r) \coloneqq \mathcal{A}(r, \theta)^{1/(n-1)}$，则 $f'/f = \frac{m}{n-1}$，不等式 (5.20) 化为
 
 $$
 f''(r) + k f(r) \le 0, \qquad f(0) = 0,\quad f'(0) = 1.
@@ -635,7 +635,7 @@ $$
 
 且在 $r = 0$ 处值为 $0$，故对一切 $r \in (0, c(\theta))$ 有 $\frac{\mathrm{d}}{\mathrm{d} r}\!\left(\frac{f(r)}{\operatorname{sn}_k(r)}\right) \le 0$。两边取 $n-1$ 次幂知 $\frac{\mathcal{A}(r, \theta)}{\operatorname{sn}_k(r)^{n-1}}$ 在 $(0, c(\theta))$ 上单调不增；由于在 $r \ge c(\theta)$ 处 $\mathcal{A}(r, \theta) = 0$，该比值在整个 $(0, \infty)$ 上仍保持单调不增。
 
-**第三步：积分传递单调性。**对 $\theta \in S^{n-1}$ 积分，得球面面积比 $\phi(r) / \psi(r)$ 单调不增，其中 $\phi(r) := \int_{S^{n-1}} \mathcal{A}(r, \theta)\,\mathrm{d}\theta$，$\psi(r) := \omega_{n-1}\operatorname{sn}_k(r)^{n-1}$。最后验证一般微积分引理：若非负可积函数满足 $\phi/\psi$ 单调不增，则对 $0 < r_1 < r_2$ 有
+**第三步：积分传递单调性。**对 $\theta \in S^{n-1}$ 积分，得球面面积比 $\phi(r) / \psi(r)$ 单调不增，其中 $\phi(r) \coloneqq \int_{S^{n-1}} \mathcal{A}(r, \theta)\,\mathrm{d}\theta$，$\psi(r) \coloneqq \omega_{n-1}\operatorname{sn}_k(r)^{n-1}$。最后验证一般微积分引理：若非负可积函数满足 $\phi/\psi$ 单调不增，则对 $0 < r_1 < r_2$ 有
 
 $$
 \frac{\int_0^{r_1} \phi}{\int_0^{r_1} \psi} - \frac{\int_{r_1}^{r_2} \phi}{\int_{r_1}^{r_2} \psi}
@@ -654,7 +654,7 @@ $$
 由法坐标系中 $g_{ij}(x) = \delta_{ij} + O(|x|^2)$ 知 $r \to 0^+$ 时比值趋于 $1$，定理得证。 $\blacksquare$
 
 > [!NOTE] 贯通视角：曲率比较如何为非光滑几何铺路
-> 仔细审视 Bishop–Gromov 定理 5.16 的结论：函数 $r \mapsto \operatorname{Vol}(B_p(r))/\operatorname{Vol}(B_k(r))$ 的单调性只涉及**距离** $d_g$ 与**测度** $\operatorname{Vol}$，完全不显式出现二阶导数或坐标卡！这一惊人观察正是现代综合曲率理论的出发点：在第 7 章中，我们将看到如何用测地三角形比较（Alexandrov $\mathrm{CAT}(k)$ 空间）刻画截面曲率界，以及如何用最优传输 Wasserstein 空间上的熵凸性（Lott–Sturm–Villani $\mathrm{CD}(K, N)$ 条件）在无光滑结构的度量测度空间上重建 Ricci 曲率下界与 Bishop–Gromov 体积比较定理；同时，测地线是路径空间上能量泛函的临界点，指标形式 (5.15) 正是其 Hessian，其负惯性指数等于内部共轭点按重数计数之和（Morse 指标定理）——这是第 17 章有限维 Morse 理论在路径空间上的无穷维原型。
+> 仔细审视 Bishop–Gromov 定理 5.16 的结论：函数 $r \mapsto \operatorname{Vol}(B_p(r))/\operatorname{Vol}(B_k(r))$ 的单调性只涉及**距离** $d_g$ 与**测度** $\operatorname{Vol}$，完全不显式出现二阶导数或图卡。这一观察正是现代综合曲率理论的出发点：在第 7 章中，我们将看到如何用测地三角形比较（Alexandrov $\mathrm{CAT}(k)$ 空间）刻画截面曲率界，以及如何用最优传输 Wasserstein 空间上的熵凸性（Lott–Sturm–Villani $\mathrm{CD}(K, N)$ 条件）在无光滑结构的度量测度空间上重建 Ricci 曲率下界与 Bishop–Gromov 体积比较定理；同时，测地线是路径空间上能量泛函的临界点，指标形式 (5.15) 正是其 Hessian，其负惯性指数等于内部共轭点按重数计数之和（Morse 指标定理）——这是第 17 章有限维 Morse 理论在路径空间上的无穷维原型。
 
 ## 5.4 几何镜像：Jacobi 场聚焦、极小曲面与体积比较
 

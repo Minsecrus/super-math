@@ -183,7 +183,7 @@ $d^2(c \otimes a) = \sum c'' \otimes (v'v)a$，其中 $\sum c'' \otimes v' \otim
 \end{proposition}
 
 \begin{proof}
-  $\Sym(V)$：取 $V$ 的基 $x_1, \dots, x_n$。对 $J = \{j_1 < \cdots < j_m\}$ 令 $a_J = \sum_{\sigma \in S_m}\sgn(\sigma)\,x_{j_{\sigma(1)}} \otimes \cdots \otimes x_{j_{\sigma(m)}}$。把 $\sigma$ 与 $\sigma \circ (i+1\ i+2)$ 配对可见 $a_J \in V^{\otimes i}RV^{\otimes j}$；不同的 $J$ 支撑不交，故诸 $a_J$ 线性无关。又 $\dim A^{\text{!`}(m)} = \dim\bigwedge^m(V^*) = \binom nm$，所以 $\{a_J\}$ 是 $A^{\text{!`}(m)}$ 的基。按末位拆分 $a_J = \sum_p (-1)^{m-p}a_{J \setminus j_p} \otimes x_{j_p}$，得 $d(a_J \otimes f) = \sum_p (-1)^{m-p}a_{J\setminus j_p} \otimes x_{j_p}f$；把第 $m$ 项乘以 $(-1)^{m(m-1)/2}$ 后，这正是第~10.1 节的 Koszul 复形 $K_\bullet(x_1, \dots, x_n)$。$x_1, \dots, x_n$ 是正则序列，故它是 $k$ 的分解。
+  $\Sym(V)$：取 $V$ 的基 $x_1, \dots, x_n$。对 $J = \{j_1 < \cdots < j_m\}$ 令 $a_J = \sum_{\sigma \in S_m}\sgn(\sigma)\,x_{j_{\sigma(1)}} \otimes \cdots \otimes x_{j_{\sigma(m)}}$。把 $\sigma$ 与 $\sigma \circ (i+1\ i+2)$ 配对可见 $a_J \in V^{\otimes i}RV^{\otimes j}$；不同的 $J$ 支集不交，故诸 $a_J$ 线性无关。又 $\dim A^{\text{!`}(m)} = \dim\bigwedge^m(V^*) = \binom nm$，所以 $\{a_J\}$ 是 $A^{\text{!`}(m)}$ 的基。按末位拆分 $a_J = \sum_p (-1)^{m-p}a_{J \setminus j_p} \otimes x_{j_p}$，得 $d(a_J \otimes f) = \sum_p (-1)^{m-p}a_{J\setminus j_p} \otimes x_{j_p}f$；把第 $m$ 项乘以 $(-1)^{m(m-1)/2}$ 后，这正是第~10.1 节的 Koszul 复形 $K_\bullet(x_1, \dots, x_n)$。$x_1, \dots, x_n$ 是正则序列，故它是 $k$ 的分解。
 
   $T(V)$：$R = 0$，$A^{\text{!`}} = k \oplus V$，$K$ 为 $0 \to V \otimes T(V) \to T(V) \to k$，$v \otimes a \mapsto va$ 是到 $T(V)^{(\ge 1)}$ 的同构。
 
@@ -246,7 +246,7 @@ $d^2(c \otimes a) = \sum c'' \otimes (v'v)a$，其中 $\sum c'' \otimes v' \otim
 \end{theorem}
 
 \begin{proof}[证明要点]
-  (1)$\Rightarrow$(2)：$K \to k$ 是自由分解，$K \otimes_A k = A^{\text{!`}}$ 的微分为零，故 $\Tor^A_n(k,k) = A^{\text{!`}(n)}$。(1)$\Leftrightarrow$(2)$\Leftrightarrow$(3) 由定理~\ref{thm:ch17-bar-cobar} 用于 $\kappa$。(2)$\Leftrightarrow$(4)：逐权取线性对偶，$\Ext$ 是 $\Tor$ 的对偶，Yoneda 积对偶于余乘法；由 $\Ext^1$ 生成的子代数恰是对角部分 $\bigoplus_n(A^{\text{!`}(n)})^* = A^!$。最后，$A^!$ 的左 Koszul 复形逐权对偶于 $A$ 的右 Koszul 复形，左右 Koszul 性等价。
+  (1) $\Rightarrow$(2)：$K \to k$ 是自由分解，$K \otimes_A k = A^{\text{!`}}$ 的微分为零，故 $\Tor^A_n(k,k) = A^{\text{!`}(n)}$。(1) $\Leftrightarrow$(2)$\Leftrightarrow$(3) 由定理~\ref{thm:ch17-bar-cobar} 用于 $\kappa$。(2) $\Leftrightarrow$(4)：逐权取线性对偶，$\Ext$ 是 $\Tor$ 的对偶，Yoneda 积对偶于余乘法；由 $\Ext^1$ 生成的子代数恰是对角部分 $\bigoplus_n(A^{\text{!`}(n)})^* = A^!$。最后，$A^!$ 的左 Koszul 复形逐权对偶于 $A$ 的右 Koszul 复形，左右 Koszul 性等价。
 \end{proof}
 
 于是 $\Ext_{\Sym V}(k, k) \cong \bigwedge(V^*)$，$\Ext_{\bigwedge V}(k, k) \cong \Sym(V^*)$：多项式环与外代数的这一对偶是 Bernstein--Gelfand--Gelfand 对应的代数基础。
@@ -312,7 +312,7 @@ $d^2(c \otimes a) = \sum c'' \otimes (v'v)a$，其中 $\sum c'' \otimes v' \otim
 \end{proposition}
 
 \begin{proof}
-  $H_0$ 是 $(d_0 - d_1)\colon \Omega_{P_1/A} \otimes B \to \Omega_{P_0/A} \otimes B$ 的余核。对 $B$-模 $M$，$\Hom_B(H_0, M)$ 是满足 $Dd_0 = Dd_1$ 的导子 $D \in \Der_A(P_0, M)$ 之集（第~13.2 节的泛性质）。$B = P_0/I$，$I = (d_0 - d_1)P_1$，而 $D$ 在 $I$ 上为零当且仅当 $Dd_0 = Dd_1$，这又等价于 $D$ 下降为 $B$ 上的导子。故 $\Hom_B(H_0, M) \cong \Der_A(B, M) \cong \Hom_B(\Omega_{B/A}, M)$，由 Yoneda 引理 $H_0 \cong \Omega_{B/A}$。$\Lcot_{B/A}$ 由自由模构成，$D^0 = \Hom_B(H_0, M)$。
+  $H_0$ 是 $(d_0 - d_1)\colon \Omega_{P_1/A} \otimes B \to \Omega_{P_0/A} \otimes B$ 的余核。对 $B$-模 $M$，$\Hom_B(H_0, M)$ 是满足 $Dd_0 = Dd_1$ 的导子 $D \in \Der_A(P_0, M)$ 之集（第~13.2 节的泛性质）。$B = P_0/I$，$I = (d_0 - d_1)P_1$，而 $D$ 在 $I$ 上为零当且仅当 $Dd_0 = Dd_1$，这又等价于 $D$ 下降为 $B$ 上的导子。故 $\Hom_B(H_0, M) \cong \Der_A(B, M) \cong \Hom_B(\Omega_{B/A}, M)$，由米田引理 $H_0 \cong \Omega_{B/A}$。$\Lcot_{B/A}$ 由自由模构成，$D^0 = \Hom_B(H_0, M)$。
 \end{proof}
 
 \begin{theorem}[余切复形的基本性质]\label{thm:ch17-cotangent}
@@ -387,7 +387,7 @@ $d^2(c \otimes a) = \sum c'' \otimes (v'v)a$，其中 $\sum c'' \otimes v' \otim
 \end{proof}
 
 \begin{example}[超曲面的 Tjurina 代数]\label{ex:ch17-tjurina}
-  设 $P = k[x_1, \dots, x_n]$，$0 \ne f \in P$，$B = P/(f)$。$I/I^2 = B\bar f$ 自由，$\Der_k(P, B) = B^n$，限制映射为 $(g_j) \mapsto \sum_j g_j\,\partial f/\partial x_j$。由定理~\ref{thm:ch17-exal}，$T^1(B) \cong k[x_1, \dots, x_n]/(f, \partial_1 f, \dots, \partial_n f)$，类 $[g]$ 对应形变 $k[\varepsilon][x]/(f - \varepsilon g)$（在 $E_\varphi$ 中 $f = \varphi(\bar f) = \varepsilon g$）。尖点 $y^2 = x^3$（$\Char k \ne 2, 3$）：$T^1 = k[x,y]/(x^2, y)$，基为 $1, x$，对应 $y^2 = x^3 + \varepsilon(ax + b)$；结点 $xy = 0$：$T^1 = k$，对应 $xy = \varepsilon$；若 $(f, \partial_1f, \dots, \partial_nf) = (1)$（光滑超曲面），则 $T^1 = 0$。
+  设 $P = k[x_1, \dots, x_n]$，$0 \ne f \in P$，$B = P/(f)$。$I/I^2 = B\bar f$ 自由，$\Der_k(P, B) = B^n$，限制映射为 $(g_j) \mapsto \sum_j g_j\,\partial f/\partial x_j$。由定理~\ref{thm:ch17-exal}，$T^1(B) \cong k[x_1, \dots, x_n]/(f, \partial_1 f, \dots, \partial_n f)$，类 $[g]$ 对应形变 $k[\varepsilon][x]/(f - \varepsilon g)$（在 $E_\varphi$ 中 $f = \varphi(\bar f) = \varepsilon g$）。尖点 $y^2 = x^3$（$\Char k \ne 2, 3$）：$T^1 = k[x,y]/(x^2, y)$，基为 $1, x$，对应 $y^2 = x^3 + \varepsilon(ax + b)$；结点 $xy = 0$：$T^1 = k$，对应 $xy = \varepsilon$；若 $(f, \partial_1f, \dots, \partial_nf) = (1) $（光滑超曲面），则 $T^1 = 0$。
 \end{example}
 
 \begin{remark}[障碍与 Hochschild 上同调]\label{rem:ch17-obstruction}

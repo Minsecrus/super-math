@@ -24,17 +24,17 @@ $$
 在无穷维空间中，若仅在某子空间 $M \subset X$ 上构造了一个有界线性泛函 $f_0$，能否在不放大其范数的前提下将其延拓至全空间 $X$？回答这一问题需要次线性泛函的凸支配机制与 Zorn 引理（定理 1.4）。
 
 > [!NOTE] 定义 11.1（次线性泛函与半范数）
-> 设 $X$ 为实向量空间。映射 $p : X \to \mathbb{R}$ 称为**次线性泛函（sublinear functional）**，若对一切 $x, y \in X$ 与 $\lambda \ge 0$ 满足：
+> 设 $X$ 为实向量空间。映射 $p : X \to \mathbb{R}$ 称为**次线性泛函**（sublinear functional），若对一切 $x, y \in X$ 与 $\lambda \ge 0$ 满足：
 >
 > $$
 > p(x + y) \le p(x) + p(y), \qquad p(\lambda x) = \lambda\, p(x).
 > $$
 >
->   若 $X$ 为 $\mathbb{K}$-向量空间且 $p : X \to [0, \infty)$ 满足三角不等式与绝对齐次性 $p(\alpha x) = |\alpha|\,p(x)$（$\forall \alpha \in \mathbb{K}$），则称 $p$ 为**半范数（seminorm）**。
+>   若 $X$ 为 $\mathbb{K}$-向量空间且 $p : X \to [0, \infty)$ 满足三角不等式与绝对齐次性 $p(\alpha x) = |\alpha|\,p(x)$（$\forall \alpha \in \mathbb{K}$），则称 $p$ 为**半范数**（seminorm）。
 
 > [!IMPORTANT] 定理 11.2（Hahn–Banach 分析延拓定理）
 > 1. **实情形（次线性支配）**：设 $X$ 为实向量空间，$p : X \to \mathbb{R}$ 为次线性泛函，$M \subseteq X$ 为线性子空间。若线性泛函 $f_0 : M \to \mathbb{R}$ 满足 $f_0(x) \le p(x)$（$\forall x \in M$），则存在线性延拓 $f : X \to \mathbb{R}$ 使 $f|_M = f_0$ 且 $f(x) \le p(x)$（$\forall x \in X$）。
-> 2. **复情形（Bohnenblust–Sobczyk）**：设 $X$ 为复向量空间，$p : X \to [0, \infty)$ 为半范数，$M \subseteq X$ 为复子空间。若复线性泛函 $f_0 : M \to \mathbb{C}$ 满足 $|f_0(x)| \le p(x)$（$\forall x \in M$），则存在复线性延拓 $f : X \to \mathbb{C}$ 使 $f|_M = f_0$ 且 $|f(x)| \le p(x)$（$\forall x \in X$）。
+> 2. **复情形**（Bohnenblust–Sobczyk）：设 $X$ 为复向量空间，$p : X \to [0, \infty)$ 为半范数，$M \subseteq X$ 为复子空间。若复线性泛函 $f_0 : M \to \mathbb{C}$ 满足 $|f_0(x)| \le p(x)$（$\forall x \in M$），则存在复线性延拓 $f : X \to \mathbb{C}$ 使 $f|_M = f_0$ 且 $|f(x)| \le p(x)$（$\forall x \in X$）。
 
 **证明.** **(1) 实情形证明**：分“单步增维”与“Zorn 超限极大化”两步。
 
@@ -100,7 +100,7 @@ $$
 
 ### 11.1.2 Hahn–Banach 几何分离定理
 
-Hahn–Banach 定理的几何形式即凸几何中的**超平面分离定理**。设 $U \subseteq X$ 为包含原点的凸开集（特别地，对任意 $x \in X$ 存在 $\lambda > 0$ 使 $x \in \lambda U$，称为**吸收的**）。定义其 **Minkowski 规范泛函（gauge）**
+Hahn–Banach 定理的几何形式即凸几何中的**超平面分离定理**。设 $U \subseteq X$ 为包含原点的凸开集（特别地，对任意 $x \in X$ 存在 $\lambda > 0$ 使 $x \in \lambda U$，称为**吸收的**）。定义其 **Minkowski 规范泛函**（gauge）
 
 $$
 p_U(x) \coloneqq \inf\{\lambda > 0 \mid x \in \lambda U\}.
@@ -131,7 +131,7 @@ $$
 > [!WARNING] 无穷维陷阱：借助 Hamel 基构造处处不连续的线性泛函
 > 在有限维赋范空间中，线性自动蕴含连续。然而在**任意无穷维赋范空间** $(X, \|\cdot\|)$ 上，总存在**不连续（无界）的线性泛函**。
 >
->   **构造（Hamel 基法）**：由 Zorn 引理（参见例 1.5），$X$ 存在一组代数线性基（Hamel 基）$\{e_i\}_{i \in I}$，其中指标集 $I$ 无限。挑出可数子列 $\{e_{i_n}\}_{n=1}^\infty$，在基元上定义
+>   **构造**（Hamel 基法）：由 Zorn 引理（参见例 1.5），$X$ 存在一组代数线性基（Hamel 基）$\{e_i\}_{i \in I}$，其中指标集 $I$ 无限。挑出可数子列 $\{e_{i_n}\}_{n=1}^\infty$，在基元上定义
 >
 > $$
 > \varphi(e_{i_n}) \coloneqq n\,\|e_{i_n}\| \quad (n \ge 1), \qquad \varphi(e_i) \coloneqq 0 \quad (i \notin \{i_n\}),
@@ -250,8 +250,8 @@ $$
 > [!NOTE] 定义 11.10（弱拓扑与弱$^*$ 拓扑）
 > 设 $X$ 为赋范空间。
 >
-> 1. $X$ 上的**弱拓扑（weak topology）** $\sigma(X, X^*)$ 是使全部 $\varphi \in X^*$ 保持连续的最粗拓扑（初拓扑）。网 $(x_\alpha)$ 弱收敛于 $x$（记 $x_\alpha \rightharpoonup x$），当且仅当 $\varphi(x_\alpha) \to \varphi(x)$（$\forall \varphi \in X^*$）。
-> 2. 对偶空间 $X^*$ 上的**弱$^*$ 拓扑（weak$^*$ topology）** $\sigma(X^*, X)$ 是使全部求值映射 $Jx : \varphi \mapsto \varphi(x)$（$x \in X$）保持连续的最粗拓扑。网 $(\varphi_\alpha)$ 弱$^*$ 收敛于 $\varphi$（记 $\varphi_\alpha \stackrel{*}{\rightharpoonup} \varphi$），当且仅当 $\varphi_\alpha(x) \to \varphi(x)$（$\forall x \in X$）。
+> 1. $X$ 上的**弱拓扑**（weak topology） $\sigma(X, X^*)$ 是使全部 $\varphi \in X^*$ 保持连续的最粗拓扑（初拓扑）。网 $(x_\alpha)$ 弱收敛于 $x$（记 $x_\alpha \rightharpoonup x$），当且仅当 $\varphi(x_\alpha) \to \varphi(x)$（$\forall \varphi \in X^*$）。
+> 2. 对偶空间 $X^*$ 上的**弱$^*$ 拓扑**（weak$^*$ topology） $\sigma(X^*, X)$ 是使全部求值映射 $Jx : \varphi \mapsto \varphi(x)$（$x \in X$）保持连续的最粗拓扑。网 $(\varphi_\alpha)$ 弱$^*$ 收敛于 $\varphi$（记 $\varphi_\alpha \stackrel{*}{\rightharpoonup} \varphi$），当且仅当 $\varphi_\alpha(x) \to \varphi(x)$（$\forall x \in X$）。
 
 由推论 11.3(2)，$X^*$ 分离 $X$ 的点，故 $\sigma(X, X^*)$ 与 $\sigma(X^*, X)$ 皆为 Hausdorff 拓扑，但当 $\dim X = \infty$ 时二者均**不可度量化**（须用第 2 章的网与滤子刻画闭包）。然而对**凸集**而言，严格几何分离定理 11.4(2) 立即给出 **Mazur 引理**：*凸子集 $C \subseteq X$ 在范数拓扑下闭，当且仅当它在弱拓扑 $\sigma(X, X^*)$ 下闭*。因此只要 $x_n \rightharpoonup x$，必存在有限凸组合列 $y_k \in \operatorname{conv}\{x_n \mid n \ge k\}$ 在**范数意义下强收敛**于 $x$。
 
@@ -288,7 +288,7 @@ $$
 ### 11.3.2 自反空间、Goldstine 稠密性与 Kakutani 判准
 
 > [!NOTE] 定义 11.12（自反空间）
-> 称 Banach 空间 $X$ 为**自反的（reflexive）**，若推论 11.3(3) 中的典范等距嵌入 $J : X \hookrightarrow X^{**}$ 是**满射**（即 $J(X) = X^{**}$）。
+> 称 Banach 空间 $X$ 为**自反的**（reflexive），若推论 11.3(3) 中的典范等距嵌入 $J : X \hookrightarrow X^{**}$ 是**满射**（即 $J(X) = X^{**}$）。
 
 所有 Hilbert 空间（第 12 章）以及 $L^p(\Omega)$、$\ell^p$（$1 < p < \infty$，第 6 章）皆为自反空间；相反，$c_0$、$\ell^1$、$L^1([0,1])$、$L^\infty([0,1])$ 与 $C([0,1])$ 均**非自反**。自反性精确等价于原空间闭单位球的弱紧性：
 
@@ -317,7 +317,7 @@ $$
 对于 $C^\infty(\Omega)$ 或快速下降函数空间 $\mathcal{S}(\mathbb{R}^n)$（第 9 章），我们不再有单一范数，而是有一族半范数刻画各阶导数与权衰减。
 
 > [!NOTE] 定义 11.14（局部凸空间与 Fréchet 空间）
-> 设 $X$ 为 $\mathbb{K}$-向量空间，$\{p_\alpha\}_{\alpha \in A}$ 为 $X$ 上一族**分离点的半范数**（即 $\forall \alpha,\, p_\alpha(x) = 0 \Rightarrow x = 0$）。由全体有限交半范数球 $V_{\alpha_1,\dots,\alpha_m;\,\varepsilon} = \{x \in X \mid \max_{1\le j\le m} p_{\alpha_j}(x) < \varepsilon\}$ 作为原点邻域基生成的拓扑使 $X$ 成为 Hausdorff **局部凸拓扑向量空间（LCS）**（同时构成第 2.1 节的一致空间）。若半范数族可数 $\{p_k\}_{k=1}^\infty$ 且 $X$ 关于诱导平移不变度量
+> 设 $X$ 为 $\mathbb{K}$-向量空间，$\{p_\alpha\}_{\alpha \in A}$ 为 $X$ 上一族**分离点的半范数**（即 $\forall \alpha,\, p_\alpha(x) = 0 \Rightarrow x = 0$）。由全体有限交半范数球 $V_{\alpha_1,\dots,\alpha_m;\,\varepsilon} = \{x \in X \mid \max_{1\le j\le m} p_{\alpha_j}(x) < \varepsilon\}$ 作为原点邻域基生成的拓扑使 $X$ 成为 Hausdorff **局部凸拓扑向量空间**（LCS）（同时构成第 2.1 节的一致空间）。若半范数族可数 $\{p_k\}_{k=1}^\infty$ 且 $X$ 关于诱导平移不变度量
 >
 > $$
 > d(x, y) \coloneqq \sum_{k=1}^\infty 2^{-k} \frac{p_k(x - y)}{1 + p_k(x - y)}
@@ -330,7 +330,7 @@ $$
 在任意 Hausdorff 局部凸空间中，严格几何分离定理 11.4(2) 依旧成立，由此可得紧致凸集的极点表示定理——**Krein–Milman 定理**：
 
 > [!NOTE] 定义 11.15（极子集（面）与极点）
-> 设 $K$ 为向量空间 $X$ 中的凸集。非空子集 $F \subseteq K$ 称为 $K$ 的**极子集（extreme subset / 面）**，若对一切 $x, y \in K$ 与 $t \in (0, 1)$，只要 $t x + (1-t)y \in F$ 就必有 $x, y \in F$。若单点集 $\{e\}$ 是 $K$ 的极子集（即 $e$ 不落在 $K$ 中任何非退化开线段内部），则称 $e$ 为 $K$ 的**极点（extreme point）**，全体极点记为 $\operatorname{ext}(K)$。
+> 设 $K$ 为向量空间 $X$ 中的凸集。非空子集 $F \subseteq K$ 称为 $K$ 的**极子集**（extreme subset / 面），若对一切 $x, y \in K$ 与 $t \in (0, 1)$，只要 $t x + (1-t)y \in F$ 就必有 $x, y \in F$。若单点集 $\{e\}$ 是 $K$ 的极子集（即 $e$ 不落在 $K$ 中任何非退化开线段内部），则称 $e$ 为 $K$ 的**极点**（extreme point），全体极点记为 $\operatorname{ext}(K)$。
 
 > [!IMPORTANT] 定理 11.16（Krein–Milman 极点定理）
 > 设 $X$ 为 Hausdorff 局部凸空间，$K \subseteq X$ 为非空**紧致凸子集**。则 $\operatorname{ext}(K) \neq \emptyset$，且 $K$ 等于其全体极点凸包的闭包：
@@ -371,7 +371,7 @@ Krein–Milman 定理在后续各章有重要应用：与 Banach–Alaoglu 定�
 > \mathcal{B}\bigl(\mathcal{S}(\mathbb{R}^n),\, \mathcal{S}'(\mathbb{R}^m)\bigr) \;\cong\; \mathcal{S}'(\mathbb{R}^{m+n}).
 > $$
 
-在有限维中，每个线性算子都由矩阵 $(K_{ij})$ 表示；在 $L^2(\mathbb{R}^n)$ 这类 Banach 空间中却不存在普遍的 $L^2$-积分核（例如恒等算子 $I$ 的“核”是奇异 Dirac 分布 $\delta(x - y) \notin L^2(\mathbb{R}^{2n})$，微分算子 $P = \sum_{|\alpha|\le m} a_\alpha(x) D_x^\alpha$ 的核则是 $K_P(x,y) = \sum_{|\alpha|\le m} a_\alpha(x) D_x^\alpha \delta(x - y)$）。正是因为 $\mathcal{S}(\mathbb{R}^n)$ 具有超越一般 Banach 空间的**核性（nuclearity）**（由半范数间嵌入为迹类/Hilbert–Schmidt 算子所刻画），Schwartz 核定理才能把无穷维中的*所有*连续分布算子统一还原为分布核 $K_T$，为第 9 章常系数 PDE 基本解与第 18 章拟微分算子量化 $\mathrm{Op}(a)$ 提供统一框架。
+在有限维中，每个线性算子都由矩阵 $(K_{ij})$ 表示；在 $L^2(\mathbb{R}^n)$ 这类 Banach 空间中却不存在普遍的 $L^2$-积分核（例如恒等算子 $I$ 的“核”是奇异 Dirac 分布 $\delta(x - y) \notin L^2(\mathbb{R}^{2n})$，微分算子 $P = \sum_{|\alpha|\le m} a_\alpha(x) D_x^\alpha$ 的核则是 $K_P(x,y) = \sum_{|\alpha|\le m} a_\alpha(x) D_x^\alpha \delta(x - y)$）。正是因为 $\mathcal{S}(\mathbb{R}^n)$ 具有超越一般 Banach 空间的**核性**（nuclearity）（由半范数间嵌入为迹类/Hilbert–Schmidt 算子所刻画），Schwartz 核定理才能把无穷维中的*所有*连续分布算子统一还原为分布核 $K_T$，为第 9 章常系数 PDE 基本解与第 18 章拟微分算子量化 $\mathrm{Op}(a)$ 提供统一框架。
 
 ## 11.4 数值镜像：极点凸重构与弱收敛振荡序列
 

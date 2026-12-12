@@ -3,14 +3,14 @@
 % ============================================================================
 \chapter{多项式、有理逼近、样条与数值求积}\label{ch:5}
 
-\begin{intuition}[从等距插值灾难到解析几何决定逼近率]
-考虑在 $[-1,1]$ 上处处无穷次可微的 Runge 函数 $f(x)=\frac{1}{1+25x^2}$。若在 $[-1,1]$ 上取 $n+1$ 个等距节点构造 $n$ 次插值多项式，当 $n$ 从 $10$ 增至 $40$ 时，区间两端的最大误差非但不趋于零，反而从 $1.92$ 暴增至 $10^5$ 以上。Weierstrass 定理明明保证连续函数可被多项式任意一致逼近，为何提高插值次数却酿成指数级灾难？
+\begin{intuition}[等距插值发散与解析域对逼近率的决定作用]
+考虑在 $[-1,1]$ 上处处无穷次可微的 Runge 函数 $f(x)=\frac{1}{1+25x^2}$。若在 $[-1,1]$ 上取 $n+1$ 个等距节点构造 $n$ 次插值多项式，当 $n$ 从 $10$ 增至 $40$ 时，区间两端的最大误差非但不趋于零，反而从 $1.92$ 增至 $10^5$ 以上。尽管 Weierstrass 定理保证连续函数可被多项式任意一致逼近，提高等距插值次数仍可能导致指数级发散。
 
-答案藏在复平面奇点与节点分布的几何交互中：$f(x)$ 在复平面上存在共轭极点 $\pm i/5$，紧贴实轴。将节点改为按余弦聚集于端点的 Chebyshev 网格后，插值误差立即以几何速度衰减；而若改用有理函数逼近，仅 $2$ 次分母便可将极点精确吸收，误差瞬间落至机器精度。相对地，对于在原点存在尖角奇性的 $|x|$，任何 $n$ 次多项式的最佳一致误差都被锁死在 $O(n^{-1})$，有理逼近却能凭借极点向尖点指数聚集实现根指数收敛 $O(e^{-\pi\sqrt{n}})$。本章围绕三条主线建立函数逼近与数值积分的现代理论：
+其原因在于复平面奇点与节点分布的几何交互：$f(x)$ 在复平面上存在共轭极点 $\pm i/5$，紧贴实轴。将节点改为按余弦聚集于端点的 Chebyshev 网格后，插值误差即以几何速度衰减；而若改用有理函数逼近，仅 $2$ 次分母便可将极点精确吸收，误差降至机器精度。相对地，对于在原点存在尖角奇性的 $|x|$，任何 $n$ 次多项式的最佳一致误差均受限于 $O(n^{-1})$，有理逼近却能凭借极点向尖点指数聚集实现根指数收敛 $O(e^{-\pi\sqrt{n}})$。本章围绕三条主线建立函数逼近与数值积分的现代理论：
 \begin{enumerate}
   \item \textbf{极小极大、插值与有理逼近}：证明 Chebyshev 首一多项式的极小极大性质、等振荡定理与 Bernstein 椭圆几何收敛率，揭示 Lebesgue 常数对插值算子范数的控制，并引入 Pad\'e 与 AAA 重心有理逼近；
   \item \textbf{正交多项式与高阶求积}：从三项递推与 Jacobi 矩阵出发，完整证明 Gauss 求积的 $2n-1$ 阶代数精度、权重正性与 Golub--Welsch 特征值算法，并与基于快速余弦变换的 Clenshaw--Curtis 求积对照；
-  \item \textbf{样条与变分最优性}：构造自然三次样条与局部支撑的 B-样条基，证明自然三次样条在二阶 Sobolev 空间 $H^2$ 中唯一极小化弯曲能量的 Holladay 变分定理。
+  \item \textbf{样条与变分最优性}：构造自然三次样条与紧支 B-样条基，证明自然三次样条在二阶 Sobolev 空间 $H^2$ 中唯一极小化弯曲能量的 Holladay 变分定理。
 \end{enumerate}
 \end{intuition}
 
@@ -18,40 +18,40 @@
 \section{Chebyshev 等振荡、Lebesgue 常数与有理逼近}\label{sec:ch5-chebyshev-rational}
 % ----------------------------------------------------------------------------
 
-设 $\cat{P}_n$ 为次数不超过 $n$ 的实系数代数多项式空间，在连续函数空间 $C([-1,1])$ 上赋予一致范数 $\|f\|_\infty := \max_{x\in[-1,1]}|f(x)|$。函数逼近论的出发点是刻画最佳一致逼近的存在性、唯一性与可构造替代。
+设 $\cat{P}_n$ 为次数不超过 $n$ 的实系数代数多项式空间，在连续函数空间 $C([-1,1])$ 上赋予一致范数 $\|f\|_\infty \coloneqq \max_{x\in[-1,1]}|f(x)|$。函数逼近论的出发点是刻画最佳一致逼近的存在性、唯一性与可构造替代。
 
 \begin{definition}[最佳一致逼近、连续模与 Chebyshev 多项式]\label{def:ch5-best-approx}\idxtarget{idx:ch5-best-uniform-approximation}\idxtarget{idx:ch5-modulus-of-continuity}
 设 $f\in C([-1,1])$，定义如下基本对象：
 \begin{enumerate}
-  \item $f$ 的 $n$ 次\term{最佳一致逼近误差}为 $E_n(f) := \inf_{p\in\cat{P}_n}\|f-p\|_\infty$；达到下确界的多项式 $p^*\in\cat{P}_n$ 称为 $f$ 的 $n$ 次最佳一致逼近。
+  \item $f$ 的 $n$ 次\term{最佳一致逼近误差}为 $E_n(f) \coloneqq \inf_{p\in\cat{P}_n}\|f-p\|_\infty$；达到下确界的多项式 $p^*\in\cat{P}_n$ 称为 $f$ 的 $n$ 次最佳一致逼近。
   \item $f$ 的\term{连续模}（modulus of continuity）定义为
   \[
-    \omega_f(\delta) := \sup\bigl\{|f(x)-f(y)| : x,y\in[-1,1],\ |x-y|\le\delta\bigr\},\qquad \delta>0.
+    \omega_f(\delta) \coloneqq \sup\bigl\{|f(x)-f(y)| : x,y\in[-1,1],\ |x-y|\le\delta\bigr\},\qquad \delta>0.
   \]
   \item 对 $n\in\N$，第一类 \term{Chebyshev 多项式} $T_n\in\cat{P}_n$ 定义为
   \begin{equation}\label{eq:ch5-cheb-def}
-    T_n(x) := \cos(n\theta),\qquad x=\cos\theta\in[-1,1].
+    T_n(x) \coloneqq \cos(n\theta),\qquad x=\cos\theta\in[-1,1].
   \end{equation}
   由积化和差恒等式 $\cos((n+1)\theta)+\cos((n-1)\theta)=2\cos\theta\cos(n\theta)$，$T_n$ 满足三项递推 $T_0(x)=1$、$T_1(x)=x$ 与
   \[
     T_{n+1}(x) = 2x\,T_n(x) - T_{n-1}(x),\qquad n\ge 1.
   \]
-  区间 $[-1,1]$ 上含端点的 $n+1$ 个极值点 $x_j := \cos(j\pi/n)$（$j=0,1,\dots,n$）称为第二类 \term{Chebyshev 节点}。
+  区间 $[-1,1]$ 上含端点的 $n+1$ 个极值点 $x_j \coloneqq \cos(j\pi/n)$（$j=0,1,\dots,n$）称为第二类 \term{Chebyshev 节点}。
 \end{enumerate}
 \end{definition}
 
-对任意 $f\in C([0,1])$，记二项随机变量 $K\sim\mathrm{Bin}(n,x)$，其期望 $B_n f(x) := \E[f(K/n)] = \sum_{k=0}^n f(k/n)\binom{n}{k}x^k(1-x)^{n-k}$ 称为 \term{Bernstein 多项式}。将事件按 $|K/n-x|\le\delta$ 及其补集分解，并利用方差 $\Var(K/n)=\frac{x(1-x)}{n}\le\frac{1}{4n}$ 与 Chebyshev 不等式，可得定量 Weierstrass 界
+对任意 $f\in C([0,1])$，记二项随机变量 $K\sim\mathrm{Bin}(n,x)$，其期望 $B_n f(x) \coloneqq \E[f(K/n)] = \sum_{k=0}^n f(k/n)\binom{n}{k}x^k(1-x)^{n-k}$ 称为 \term{Bernstein 多项式}。将事件按 $|K/n-x|\le\delta$ 及其补集分解，并利用方差 $\Var(K/n)=\frac{x(1-x)}{n}\le\frac{1}{4n}$ 与 Chebyshev 不等式，可得定量 Weierstrass 界
 \[
   \|B_n f - f\|_\infty \le \omega_f(\delta) + \frac{\|f\|_\infty}{2n\delta^2}.
 \]
 先取小 $\delta>0$ 使 $\omega_f(\delta)$ 任意小，再令 $n\to\infty$，即以构造性概率论证证明多项式在 $C([0,1])$ 中稠密（Weierstrass 逼近定理）。然而 Bernstein 算子收敛极慢（即使对光滑函数也仅达 $O(n^{-1})$）；欲逼近理论极限 $E_n(f)$，必须借助 Chebyshev 多项式的极小极大结构。
 
 \begin{theorem}[Chebyshev 首一多项式极小极大定理]\label{thm:ch5-minimax-monic}\idxtarget{idx:ch5-monic-polynomial}
-对任意整数 $n\ge 1$，记 $\widetilde{\cat{P}}_n := \{x^n + q(x) : q\in\cat{P}_{n-1}\}$ 为所有 $n$ 次\term{首一多项式}（monic polynomial）的集合。则对一切 $p\in\widetilde{\cat{P}}_n$ 恒有
+对任意整数 $n\ge 1$，记 $\widetilde{\cat{P}}_n \coloneqq \{x^n + q(x) : q\in\cat{P}_{n-1}\}$ 为所有 $n$ 次\term{首一多项式}（monic polynomial）的集合。则对一切 $p\in\widetilde{\cat{P}}_n$ 恒有
 \begin{equation}\label{eq:ch5-minimax-bound}
   \|p\|_\infty = \max_{x\in[-1,1]} |p(x)| \ge 2^{1-n},
 \end{equation}
-且等号当且仅当 $p(x) = \widetilde{T}_n(x) := 2^{1-n} T_n(x)$ 时成立。
+且等号当且仅当 $p(x) = \widetilde{T}_n(x) \coloneqq 2^{1-n} T_n(x)$ 时成立。
 \end{theorem}
 
 \begin{proof}
@@ -61,7 +61,7 @@
 \]
 且对一切 $x\in[-1,1]$ 有 $|\widetilde{T}_n(x)|\le 2^{1-n}$，故 $\|\widetilde{T}_n\|_\infty = 2^{1-n}$。
 
-现设某 $p\in\widetilde{\cat{P}}_n$ 满足 $\|p\|_\infty \le 2^{1-n}$ 且 $p\not\equiv \widetilde{T}_n$。构造差多项式 $r(x) := \widetilde{T}_n(x) - p(x)$，因两者首项 $x^n$ 精确抵消，故 $r\in\cat{P}_{n-1}$ 非零。先假定严格不等式 $\|p\|_\infty < 2^{1-n}$：则在每个 $x_j$ 上，$r(x_j)$ 与 $(-1)^j$ 同号，故 $r$ 在 $n$ 个开区间 $(x_{j+1},x_j)$（$j=0,\dots,n-1$）内各至少有一个实根，合计至少 $n$ 个互异实根，与 $\deg r\le n-1$ 矛盾！由此证得 \eqref{eq:ch5-minimax-bound}。
+现设某 $p\in\widetilde{\cat{P}}_n$ 满足 $\|p\|_\infty \le 2^{1-n}$ 且 $p\not\equiv \widetilde{T}_n$。构造差多项式 $r(x) \coloneqq \widetilde{T}_n(x) - p(x)$，因两者首项 $x^n$ 精确抵消，故 $r\in\cat{P}_{n-1}$ 非零。先假定严格不等式 $\|p\|_\infty < 2^{1-n}$：则在每个 $x_j$ 上，$r(x_j)$ 与 $(-1)^j$ 同号，故 $r$ 在 $n$ 个开区间 $(x_{j+1},x_j)$（$j=0,\dots,n-1$）内各至少有一个实根，合计至少 $n$ 个互异实根，与 $\deg r\le n-1$ 矛盾。由此证得 \eqref{eq:ch5-minimax-bound}。
 
 再证唯一性：若 $\|p\|_\infty = 2^{1-n}$，则在每个 $x_j$ 处有 $(-1)^j r(x_j) \ge 0$。若 $r$ 在内部节点 $x_j$（$1\le j\le n-1$）处取零，由于 $p(x)$ 与 $\widetilde{T}_n(x)$ 在该点同取局部极值 $\pm 2^{1-n}$，必有 $p'(x_j)=\widetilde{T}_n'(x_j)=0$，即 $x_j$ 至少是 $r$ 的二重根。计入重数后，把 $n$ 个相邻区间 $(x_{j+1},x_j)$ 上的符号变化（或端点/内点重根）累加，可验证 $r$ 在 $[-1,1]$ 上按重数计至少有 $n$ 个根（对任意非零 $r\in\cat{P}_{n-1}$ 考察 $r_\varepsilon = (1-\varepsilon)\widetilde{T}_n - p$，或直接将连续零点区段两端符号比较）：具体而言，若将所有使 $r(x_j)=0$ 的内点记为重数 $\ge 2$、使 $(-1)^j r(x_j)>0$ 与 $(-1)^k r(x_k)>0$ 之间若 $k-j$ 为奇数则内含至少一个变号根，则每一段长度为 $m$ 的节点间隔至少贡献 $m$ 个计重根，总计至少 $n$ 个根，迫使 $r\equiv 0$，即 $p=\widetilde{T}_n$。
 \end{proof}
@@ -69,7 +69,7 @@
 这一“交错极值计数根”的思想可以直接推广为一般连续函数最佳一致逼近的充要刻画。
 
 \begin{theorem}[Chebyshev 等振荡定理]\label{thm:ch5-equioscillation}\idxtarget{idx:ch5-approximation}
-设 $f\in C([-1,1])$，$n\in\N$。多项式 $p^*\in\cat{P}_n$ 是 $f$ 在 $\cat{P}_n$ 中的最佳一致逼近，当且仅当误差函数 $e(x):=f(x)-p^*(x)$ 在 $[-1,1]$ 上至少存在 $n+2$ 个\term{等振荡点} $-1\le t_0 < t_1 < \dots < t_{n+1}\le 1$，满足
+设 $f\in C([-1,1])$，$n\in\N$。多项式 $p^*\in\cat{P}_n$ 是 $f$ 在 $\cat{P}_n$ 中的最佳一致逼近，当且仅当误差函数 $e(x)\coloneqq f(x)-p^*(x)$ 在 $[-1,1]$ 上至少存在 $n+2$ 个\term{等振荡点} $-1\le t_0 < t_1 < \dots < t_{n+1}\le 1$，满足
 \begin{equation}\label{eq:ch5-equiosc}
   e(t_j) = \sigma (-1)^j \|e\|_\infty,\qquad j=0,1,\dots,n+1,
 \end{equation}
@@ -79,22 +79,22 @@
 \begin{proof}
 存在性由有限维空间闭球紧性直接保证：$\cat{P}_n$ 中满足 $\|p\|_\infty \le 2\|f\|_\infty$ 的子集紧致，连续泛函 $p\mapsto\|f-p\|_\infty$ 必在该紧集上达到最小值。
 
-先证\textbf{充分性与唯一性}：设 $p^*\in\cat{P}_n$ 使 $e=f-p^*$ 满足 \eqref{eq:ch5-equiosc}（若 $\|e\|_\infty=0$ 则显然唯一最优）。任取 $q\in\cat{P}_n$ 满足 $\|f-q\|_\infty \le \|e\|_\infty$，记 $r:=q-p^* = e - (f-q)\in\cat{P}_n$。则在每个等振荡点 $t_j$ 上有 $\sigma(-1)^j r(t_j) = \sigma(-1)^j e(t_j) - \sigma(-1)^j(f(t_j)-q(t_j)) \ge \|e\|_\infty - \|f-q\|_\infty \ge 0$。若 $\|f-q\|_\infty < \|e\|_\infty$，则上述不等式全为严格不等式，$r$ 在 $n+1$ 个开区间 $(t_j,t_{j+1})$ 内各至少有一个根，与 $\deg r\le n$ 矛盾，故 $p^*$ 必为最佳逼近。进一步，若 $\|f-q\|_\infty = \|e\|_\infty$，则由上述同一计重论证，任何使 $r(t_j)=0$ 的内点必使 $r$ 局部不变号（偶数重根，至少 $2$ 重），累计重根数至少为 $n+1$，故 $r\equiv 0$ 即 $q=p^*$，唯一性亦同时证毕。
+先证\textbf{充分性与唯一性}：设 $p^*\in\cat{P}_n$ 使 $e=f-p^*$ 满足 \eqref{eq:ch5-equiosc}（若 $\|e\|_\infty=0$ 则显然唯一最优）。任取 $q\in\cat{P}_n$ 满足 $\|f-q\|_\infty \le \|e\|_\infty$，记 $r\coloneqq q-p^* = e - (f-q)\in\cat{P}_n$。则在每个等振荡点 $t_j$ 上有 $\sigma(-1)^j r(t_j) = \sigma(-1)^j e(t_j) - \sigma(-1)^j(f(t_j)-q(t_j)) \ge \|e\|_\infty - \|f-q\|_\infty \ge 0$。若 $\|f-q\|_\infty < \|e\|_\infty$，则上述不等式全为严格不等式，$r$ 在 $n+1$ 个开区间 $(t_j,t_{j+1})$ 内各至少有一个根，与 $\deg r\le n$ 矛盾，故 $p^*$ 必为最佳逼近。进一步，若 $\|f-q\|_\infty = \|e\|_\infty$，则由上述同一计重论证，任何使 $r(t_j)=0$ 的内点必使 $r$ 局部不变号（偶数重根，至少 $2$ 重），累计重根数至少为 $n+1$，故 $r\equiv 0$ 即 $q=p^*$，唯一性亦同时证毕。
 
-再证\textbf{必要性}（反证）：设 $p^*$ 最优且 $E:=\|e\|_\infty > 0$，但最大交错等振荡点列的长度 $m < n+2$。令 $A_+ := \{x: e(x)=E\}$、$A_- := \{x: e(x)=-E\}$，由连续性可将 $[-1,1]$ 划分为若干互不相交的相邻闭区间，使交替仅包含 $A_+$ 或 $A_-$ 的极值点，从而可取 $m-1$ 个分离点 $-1 < s_1 < s_2 < \dots < s_{m-1} < 1$（$m-1\le n$），满足在每段内 $e(x)$ 仅能触及 $+E$ 与 $-E$ 之一。令 $h(x) := \pm \prod_{r=1}^{m-1}(x-s_r)\in\cat{P}_n$，调整首项符号使 $h$ 在每个极值点处与 $e$ 严格同号。由紧性，存在 $\eta>0$ 使在极值点邻域 $|e(x)|\ge E-\eta$ 上 $e(x)h(x)\ge c_0 > 0$。取充分小的 $\varepsilon>0$，则 $p^* + \varepsilon h\in\cat{P}_n$ 在极值点邻域上严格压低 $|e(x)-\varepsilon h(x)|$，而在其余区域 $|e(x)|+\varepsilon\|h\|_\infty < E$，于是 $\|f-(p^*+\varepsilon h)\|_\infty < E$，与 $p^*$ 最优矛盾。
+再证\textbf{必要性}（反证）：设 $p^*$ 最优且 $E\coloneqq\|e\|_\infty > 0$，但最大交错等振荡点列的长度 $m < n+2$。令 $A_+ \coloneqq \{x: e(x)=E\}$、$A_- \coloneqq \{x: e(x)=-E\}$，由连续性可将 $[-1,1]$ 划分为若干互不相交的相邻闭区间，使交替仅包含 $A_+$ 或 $A_-$ 的极值点，从而可取 $m-1$ 个分离点 $-1 < s_1 < s_2 < \dots < s_{m-1} < 1$（$m-1\le n$），满足在每段内 $e(x)$ 仅能触及 $+E$ 与 $-E$ 之一。令 $h(x) \coloneqq \pm \prod_{r=1}^{m-1}(x-s_r)\in\cat{P}_n$，调整首项符号使 $h$ 在每个极值点处与 $e$ 严格同号。由紧性，存在 $\eta>0$ 使在极值点邻域 $|e(x)|\ge E-\eta$ 上 $e(x)h(x)\ge c_0 > 0$。取充分小的 $\varepsilon>0$，则 $p^* + \varepsilon h\in\cat{P}_n$ 在极值点邻域上严格压低 $|e(x)-\varepsilon h(x)|$，而在其余区域 $|e(x)|+\varepsilon\|h\|_\infty < E$，于是 $\|f-(p^*+\varepsilon h)\|_\infty < E$，与 $p^*$ 最优矛盾。
 \end{proof}
 
 实际计算最佳逼近需用 Remez 迭代算法；但在绝大多数科学计算中，直接构造 Chebyshev 节点上的多项式插值几乎与最佳逼近无异。下面通过 Lebesgue 常数与第二类重心公式将插值误差定量化。
 
 \begin{definition}[Lagrange 插值算子、Lebesgue 常数与重心公式]\label{def:ch5-lebesgue-bary}\idxtarget{idx:ch5-node-polynomial}\idxtarget{idx:ch5-lebesgue-constant}\idxtarget{idx:ch5-barycentric-interpolation}
-给定 $[-1,1]$ 上 $n+1$ 个互异节点 $x_0,\dots,x_n$，定义\term{节点多项式} $\ell(x) := \prod_{j=0}^n (x-x_j)$ 及第 $j$ 个 Lagrange 基多项式 $\ell_j(x) := \prod_{k\neq j}\frac{x-x_k}{x_j-x_k} = \frac{\ell(x)}{\ell'(x_j)(x-x_j)}$。线性投影算子 $P_n: C([-1,1])\to\cat{P}_n$ 定义为 $(P_n f)(x) := \sum_{j=0}^n f(x_j)\ell_j(x)$。
+给定 $[-1,1]$ 上 $n+1$ 个互异节点 $x_0,\dots,x_n$，定义\term{节点多项式} $\ell(x) \coloneqq \prod_{j=0}^n (x-x_j)$ 及第 $j$ 个 Lagrange 基多项式 $\ell_j(x) \coloneqq \prod_{k\neq j}\frac{x-x_k}{x_j-x_k} = \frac{\ell(x)}{\ell'(x_j)(x-x_j)}$。线性投影算子 $P_n: C([-1,1])\to\cat{P}_n$ 定义为 $(P_n f)(x) \coloneqq \sum_{j=0}^n f(x_j)\ell_j(x)$。
 \begin{enumerate}
   \item $P_n$ 在一致范数下的算子范数称为该节点集的 \term{Lebesgue 常数}：
   \[
-    \Lambda_n := \|P_n\|_{\infty\to\infty}
+    \Lambda_n \coloneqq \|P_n\|_{\infty\to\infty}
     = \max_{x\in[-1,1]} \sum_{j=0}^n |\ell_j(x)|.
   \]
-  \item 定义\term{重心权} $w_j := \frac{1}{\ell'(x_j)} = \prod_{k\neq j}(x_j-x_k)^{-1}$。因 $\sum_{j=0}^n \ell_j(x)\equiv 1$，将 $P_n f(x)=\ell(x)\sum_j \frac{w_j f_j}{x-x_j}$ 除以 $1=\ell(x)\sum_j \frac{w_j}{x-x_j}$，消去 $\ell(x)$ 得到\term{第二类重心插值公式}：
+  \item 定义\term{重心权} $w_j \coloneqq \frac{1}{\ell'(x_j)} = \prod_{k\neq j}(x_j-x_k)^{-1}$。因 $\sum_{j=0}^n \ell_j(x)\equiv 1$，将 $P_n f(x)=\ell(x)\sum_j \frac{w_j f_j}{x-x_j}$ 除以 $1=\ell(x)\sum_j \frac{w_j}{x-x_j}$，消去 $\ell(x)$ 得到\term{第二类重心插值公式}：
   \begin{equation}\label{eq:ch5-barycentric}
     (P_n f)(x)
     = \frac{\sum_{j=0}^n \dfrac{w_j}{x-x_j}\,f(x_j)}{\sum_{j=0}^n \dfrac{w_j}{x-x_j}},
@@ -128,10 +128,10 @@
   \le (1 + \|P_n\|_{\infty\to\infty})\|f - p^*\|_\infty
   = (1+\Lambda_n)E_n(f).
 \]
-(2) 若 $x=x_j$ 结论平凡。否则固定 $x\notin\{x_0,\dots,x_n\}$，构造辅助函数 $g(t) := f(t) - (P_n f)(t) - c\,\ell(t)$，选常数 $c = \frac{f(x)-(P_n f)(x)}{\ell(x)}$ 使 $g(x)=0$。于是 $g$ 在 $[-1,1]$ 上至少有 $n+2$ 个互异零点 $x_0,\dots,x_n,x$。反复应用 Rolle 定理 $n+1$ 次，存在 $\xi\in(-1,1)$ 使 $g^{(n+1)}(\xi) = f^{(n+1)}(\xi) - c\,(n+1)! = 0$，回代 $c$ 即证。
+(2) 若 $x=x_j$ 结论平凡。否则固定 $x\notin\{x_0,\dots,x_n\}$，构造辅助函数 $g(t) \coloneqq f(t) - (P_n f)(t) - c\,\ell(t)$，选常数 $c = \frac{f(x)-(P_n f)(x)}{\ell(x)}$ 使 $g(x)=0$。于是 $g$ 在 $[-1,1]$ 上至少有 $n+2$ 个互异零点 $x_0,\dots,x_n,x$。反复应用 Rolle 定理 $n+1$ 次，存在 $\xi\in(-1,1)$ 使 $g^{(n+1)}(\xi) = f^{(n+1)}(\xi) - c\,(n+1)! = 0$，回代 $c$ 即证。
 \end{proof}
 
-不等式 \eqref{eq:ch5-lebesgue-ineq} 阐明了节点选择的决定性意义：对等距节点，Lebesgue 常数随 $n$ 呈指数爆炸，渐近满足 $\Lambda_n^{\mathrm{equi}}\sim \frac{2^{n+1}}{e\,n\log n}$；而对第二类 Chebyshev 节点，$\Lambda_n^{\mathrm{Cheb}}\le \frac{2}{\pi}\log(n+1)+1$——即使取到 $n=1000$，因子 $1+\Lambda_n^{\mathrm{Cheb}}$ 仍不足 $7$！换言之，Chebyshev 插值几乎损失不到一个十进制有效数字就追平了理论最佳逼近。更进一步，若函数可解析延拓至复平面，则 Chebyshev 级数与插值呈现精确的几何收敛率。
+不等式 \eqref{eq:ch5-lebesgue-ineq} 阐明了节点选择的决定性意义：对等距节点，Lebesgue 常数随 $n$ 呈指数增长，渐近满足 $\Lambda_n^{\mathrm{equi}}\sim \frac{2^{n+1}}{e\,n\log n}$；而对第二类 Chebyshev 节点，$\Lambda_n^{\mathrm{Cheb}}\le \frac{2}{\pi}\log(n+1)+1$——即使取到 $n=1000$，因子 $1+\Lambda_n^{\mathrm{Cheb}}$ 仍不足 $7$。换言之，Chebyshev 插值几乎损失不到一个十进制有效数字就追平了理论最佳逼近。更进一步，若函数可解析延拓至复平面，则 Chebyshev 级数与插值呈现精确的几何收敛率。
 
 \begin{theorem}[Bernstein 椭圆解析几何收敛定理]\label{thm:ch5-bernstein-ellipse}\idxtarget{idx:ch5-bernstein-ellipse}
 对参数 $\rho>1$，定义复平面上的 \term{Bernstein 椭圆} $E_\rho$ 为圆周 $|z|=\rho$ 在 Joukowski 映射 $x=\frac{1}{2}(z+z^{-1})$ 下的像（焦点在 $\pm 1$，半长轴 $\frac{1}{2}(\rho+\rho^{-1})$，半短轴 $\frac{1}{2}(\rho-\rho^{-1})$）。设 $f:[-1,1]\to\R$ 可解析延拓至 $E_\rho$ 内部且满足 $|f(x)|\le M$，其 Chebyshev 级数为 $f(x)=\sum_{k=0}^\infty a_k T_k(x)$。则：
@@ -140,7 +140,7 @@
   \begin{equation}\label{eq:ch5-cheb-coeff-decay}
     |a_k| \le 2M\rho^{-k}.
   \end{equation}
-  \item 截断投影 $f_n := \sum_{k=0}^n a_k T_k$ 与 Chebyshev 插值 $p_n := P_n^{\mathrm{Cheb}} f$ 分别满足
+  \item 截断投影 $f_n \coloneqq \sum_{k=0}^n a_k T_k$ 与 Chebyshev 插值 $p_n \coloneqq P_n^{\mathrm{Cheb}} f$ 分别满足
   \begin{equation}\label{eq:ch5-bernstein-rate}
     \|f - f_n\|_\infty \le \frac{2M\rho^{-n}}{\rho - 1},
     \qquad
@@ -150,7 +150,7 @@
 \end{theorem}
 
 \begin{proof}
-(1) 令 $x=\frac{1}{2}(z+z^{-1})$，将 $f$ 提升为圆环 $\rho^{-1}<|z|<\rho$ 上的偶解析函数 $F(z) := f\bigl(\frac{z+z^{-1}}{2}\bigr) = F(z^{-1})$。当 $z=e^{i\theta}$ 在单位圆上时，$T_k(x)=\cos(k\theta)=\frac{1}{2}(z^k+z^{-k})$，故 $F$ 的 Laurent 展开为 $F(z) = a_0 + \frac{1}{2}\sum_{k=1}^\infty a_k(z^k+z^{-k})$。由 Cauchy 积分公式（卷二·第~7 章），对任意 $1<r<\rho$ 将积分路径从单位圆连续形变至 $|z|=r$：
+(1) 令 $x=\frac{1}{2}(z+z^{-1})$，将 $f$ 提升为圆环 $\rho^{-1}<|z|<\rho$ 上的偶解析函数 $F(z) \coloneqq f\bigl(\frac{z+z^{-1}}{2}\bigr) = F(z^{-1})$。当 $z=e^{i\theta}$ 在单位圆上时，$T_k(x)=\cos(k\theta)=\frac{1}{2}(z^k+z^{-k})$，故 $F$ 的 Laurent 展开为 $F(z) = a_0 + \frac{1}{2}\sum_{k=1}^\infty a_k(z^k+z^{-k})$。由 Cauchy 积分公式（卷二·第~7 章），对任意 $1<r<\rho$ 将积分路径从单位圆连续形变至 $|z|=r$：
 \[
   a_k = \frac{1}{\pi i}\oint_{|z|=1} F(z) z^{-k-1}\,\dd z
   = \frac{1}{\pi i}\oint_{|z|=r} F(z) z^{-k-1}\,\dd z,\qquad k\ge 1.
@@ -165,40 +165,40 @@
 对第二类 Chebyshev 节点 $x_j=\cos(j\pi/n)$，三角混叠恒等式表明对任意 $k=2mn\pm r$（$0\le r\le n$）均有 $T_k(x_j)=T_r(x_j)$。于是插值多项式 $p_n = \sum_{r=0}^n c_r T_r$ 与 $f_n$ 的系数差完全由高阶项混叠产生：$c_r - a_r = \sum_{m=1}^\infty (a_{2mn-r}+a_{2mn+r})$（$1\le r\le n-1$），$c_0-a_0=\sum_{m=1}^\infty a_{2mn}$，$c_n-a_n=\sum_{m=1}^\infty a_{(2m+1)n}$。每个下标 $k\ge n+1$ 恰出现在某一个 $c_r - a_r$ 中一次，因此 $\|p_n - f_n\|_\infty \le \sum_{k=n+1}^\infty |a_k|$，再由三角不等式 $\|f - p_n\|_\infty \le \|f-f_n\|_\infty + \|p_n-f_n\|_\infty \le 2\sum_{k=n+1}^\infty |a_k| \le \frac{4M\rho^{-n}}{\rho-1}$。
 \end{proof}
 
-\begin{example}[经典反例：等距 Runge 爆炸与 $|x|$ 的多项式慢收敛]\label{ex:ch5-runge-abs}
-上述理论立刻量化了两类截然不同的逼近病理：
+\begin{example}[经典反例：等距 Runge 发散与 $|x|$ 的多项式慢收敛]\label{ex:ch5-runge-abs}
+上述理论量化了两类截然不同的逼近退化现象：
 \begin{enumerate}
-  \item \textbf{Runge 现象}：$f(x)=\frac{1}{1+25x^2}$ 在 $\R$ 上 $C^\infty$，但在复平面有极点 $x=\pm \frac{i}{5}$。解半短轴方程 $\frac{1}{2}(\rho-\rho^{-1})=\frac{1}{5}$ 得最大解析 Bernstein 椭圆参数 $\rho = \frac{1+\sqrt{26}}{5}\approx 1.2198$。因此 Chebyshev 插值以约 $1.22^{-n}$ 几何收敛（$n=40$ 时误差已降至 $3.4\times 10^{-4}$）。反观等距节点，其势函数等值线穿过了复平面矩形内距实轴约 $0.5255$ 的区域，极点 $\pm 0.2i$ 位于该区域深处，迫使等距插值误差在端点附近按指数放大并彻底发散。
-  \item \textbf{非光滑函数 $|x|$}：奇点 $x=0$ 直接落在逼近区间 $[-1,1]$ 内部，故不存在任何 $\rho>1$ 的解析 Bernstein 椭圆。其 Chebyshev 级数 $|x|=\frac{2}{\pi} + \frac{4}{\pi}\sum_{m=1}^\infty \frac{(-1)^{m+1}}{4m^2-1}T_{2m}(x)$ 的系数仅按 $O(m^{-2})$ 代数衰减，因而任何 $n$ 次多项式的最佳一致逼近误差都被锁死在 $E_n(|x|)\sim \frac{\beta}{n}$（$\beta\approx 0.28017$），增加千倍次数也仅多获三位精度。
+  \item \textbf{Runge 现象}：$f(x)=\frac{1}{1+25x^2}$ 在 $\R$ 上 $C^\infty$，但在复平面有极点 $x=\pm \frac{i}{5}$。解半短轴方程 $\frac{1}{2}(\rho-\rho^{-1})=\frac{1}{5}$ 得最大解析 Bernstein 椭圆参数 $\rho = \frac{1+\sqrt{26}}{5}\approx 1.2198$。因此 Chebyshev 插值以约 $1.22^{-n}$ 几何收敛（$n=40$ 时误差已降至 $3.4\times 10^{-4}$）。反观等距节点，其势函数等值线穿过了复平面矩形内距实轴约 $0.5255$ 的区域，极点 $\pm 0.2i$ 位于该区域深处，导致等距插值误差在端点附近按指数放大并最终发散。
+  \item \textbf{非光滑函数 $|x|$}：奇点 $x=0$ 直接落在逼近区间 $[-1,1]$ 内部，故不存在任何 $\rho>1$ 的解析 Bernstein 椭圆。其 Chebyshev 级数 $|x|=\frac{2}{\pi} + \frac{4}{\pi}\sum_{m=1}^\infty \frac{(-1)^{m+1}}{4m^2-1}T_{2m}(x)$ 的系数仅按 $O(m^{-2})$ 代数衰减，因而任何 $n$ 次多项式的最佳一致逼近误差均受限于 $E_n(|x|)\sim \frac{\beta}{n}$（$\beta\approx 0.28017$），增加千倍次数也仅多获三位精度。
 \end{enumerate}
 \end{example}
 
-多项式对近实轴极点与区间内奇点的无力，自然引出允许分母零点（极点）自由配置的有理函数空间 $\cat{R}_{m,k} := \{P/Q : P\in\cat{P}_m,\ Q\in\cat{P}_k,\ Q\not\equiv 0\}$。
+多项式对近实轴极点与区间内奇点的无力，自然引出允许分母零点（极点）自由配置的有理函数空间 $\cat{R}_{m,k} \coloneqq \{P/Q : P\in\cat{P}_m,\ Q\in\cat{P}_k,\ Q\not\equiv 0\}$。
 
 \begin{definition}[Pad\'e 逼近与 AAA 重心有理逼近]\label{def:ch5-pade-aaa}\idxtarget{idx:ch5-aaa-algorithm}
 设目标函数为 $f$：
 \begin{enumerate}
   \item \textbf{Pad\'e 逼近}：给定 $f$ 在原点的幂级数 $\sum_{j=0}^\infty c_j x^j$，$(m,k)$ 型 Pad\'e 逼近 $R_{m,k}=P/Q\in\cat{R}_{m,k}$ 由线性化条件 $Q(x)f(x)-P(x)=O(x^{m+k+1})$（$Q(0)=1$）确定。它仅利用原点局部导数信息，在原点的 Taylor 意义下阶数最优，但易在远离原点处失真。
-  \item \textbf{AAA（Adaptive Antoulas--Anderson）算法}：给定样本集 $Z\subset\C$ 及函数值 $F=f(Z)$，以\term{重心有理形式}表示逼近函数
+  \item \textbf{AAA 算法}（Adaptive Antoulas--Anderson）：给定样本集 $Z\subset\C$ 及函数值 $F=f(Z)$，以\term{重心有理形式}表示逼近函数
   \begin{equation}\label{eq:ch5-aaa-bary}
     r(x) = \frac{N(x)}{D(x)}
     = \frac{\sum_{j=1}^m \dfrac{w_j f_j}{x - z_j}}{\sum_{j=1}^m \dfrac{w_j}{x - z_j}},
   \end{equation}
-  其中 $\{z_1,\dots,z_m\}\subset Z$ 为动态选出的\term{支撑点}，$f_j=f(z_j)$，权重向量 $w=(w_1,\dots,w_m)^T$ 满足 $\|w\|_2=1$。每一步采用贪心策略：先将当前残差 $|f(x)-r(x)|$ 最大的样本点加入支撑集；再对剩余测试点集 $Z^{(m)}:=Z\setminus\{z_1,\dots,z_m\}$ 构造 \term{Loewner 矩阵}
+  其中 $\{z_1,\dots,z_m\}\subset Z$ 为动态选出的\term{支撑点}，$f_j=f(z_j)$，权重向量 $w=(w_1,\dots,w_m)^T$ 满足 $\|w\|_2=1$。每一步采用贪心策略：先将当前残差 $|f(x)-r(x)|$ 最大的样本点加入支撑点集；再对剩余测试点集 $Z^{(m)}\coloneqq Z\setminus\{z_1,\dots,z_m\}$ 构造 \term{Loewner 矩阵}
   \[
-    L_{ij} := \frac{f(x_i) - f_j}{x_i - z_j},\qquad x_i\in Z^{(m)},\ j=1,\dots,m,
+    L_{ij} \coloneqq \frac{f(x_i) - f_j}{x_i - z_j},\qquad x_i\in Z^{(m)},\ j=1,\dots,m,
   \]
   解线性化最小二乘 $\min_{\|w\|_2=1}\|Lw\|_2$（取 $L$ 的最小右奇异向量），直至最大残差低于设定阈值。
 \end{enumerate}
 \end{definition}
 
-由于式 \eqref{eq:ch5-aaa-bary} 对任意非零权向量 $w$ 自动满足 $r(z_j)=f_j$（只要 $w_j\neq 0$），且 $(Lw)_i = f(x_i)D(x_i)-N(x_i)$，最小化 $\|Lw\|_2$ 以一次 SVD 便完成了非线性有理拟合的核心步骤。相比多项式对 $|x|$ 的 $O(n^{-1})$ 龟速，Newman 定理证明 $n$ 次有理函数对 $|x|$ 可达惊人的根指数收敛 $O(e^{-\pi\sqrt{n}})$——AAA 无需预先知道奇点位置即可自动将极点向原点指数加密。
+由于式 \eqref{eq:ch5-aaa-bary} 对任意非零权向量 $w$ 自动满足 $r(z_j)=f_j$（只要 $w_j\neq 0$），且 $(Lw)_i = f(x_i)D(x_i)-N(x_i)$，最小化 $\|Lw\|_2$ 以一次 SVD 便完成了非线性有理拟合的核心步骤。相比多项式对 $|x|$ 的 $O(n^{-1})$ 慢代数收敛，Newman 定理证明 $n$ 次有理函数对 $|x|$ 可达到根指数收敛 $O(e^{-\pi\sqrt{n}})$——AAA 无需预先知道奇点位置即可自动将极点向原点指数加密。
 
 \begin{pitfall}[重心极限求值与有理逼近的 Froissart 伪极点]
 实现重心插值 \eqref{eq:ch5-barycentric} 或 AAA 公式 \eqref{eq:ch5-aaa-bary} 时存在两大经典陷阱：
 \begin{enumerate}
   \item \textbf{支撑点除零}：当求值点 $x$ 恰与某个节点 $z_j$ 重合时，分子分母均出现 $\infty$ 导致 \texttt{NaN}；必须在代码中显式检测 $|x-z_j|\le 10^{-15}$ 并直接返回精确极限值 $f_j$。
-  \item \textbf{Froissart 双重奇点（伪极点）}：当有理次数过高、样本含噪或对偶函数误取奇数支撑点时，逼近函数可能在样本间隙产生一对间距极小（如 $10^{-12}$）、留数极小的伪极点与零点。它们在离散样本集 $Z$ 上几乎不可见，却会在更细的独立检验网格上引发局部尖刺爆炸！因此工程上必须在独立密网格上检验误差，并对留数过小的支撑点执行清理（cleanup）重算。
+  \item \textbf{Froissart 双重奇点（伪极点）}：当有理次数过高、样本含噪或对偶函数误取奇数支撑点时，逼近函数可能在样本间隙产生一对间距极小（如 $10^{-12}$）、留数极小的伪极点与零点。它们在离散样本集 $Z$ 上几乎不可见，却会在更细的独立检验网格上引发局部尖峰误差。因此工程上必须在独立密网格上检验误差，并对留数过小的支撑点执行清理（cleanup）重算。
 \end{enumerate}
 \end{pitfall}
 
@@ -206,12 +206,12 @@
 \section{正交多项式、Golub--Welsch 与数值求积}\label{sec:ch5-quadrature}
 % ----------------------------------------------------------------------------
 
-数值计算带权定积分 $I(f) := \int_a^b f(x)w(x)\,\dd x$（其中权函数 $w(x)>0$ 几乎处处成立且各阶矩 $\mu_k := \int_a^b x^k w(x)\,\dd x$ 有限）时，等距 Newton--Cotes 公式在 $n\ge 8$ 后会出现负权重并因 Runge 现象而发散。要同时实现最高代数精度、全部正权重与数值稳定，核心武器正是加权正交多项式。
+数值计算带权定积分 $I(f) \coloneqq \int_a^b f(x)w(x)\,\dd x$（其中权函数 $w(x)>0$ 几乎处处成立且各阶矩 $\mu_k \coloneqq \int_a^b x^k w(x)\,\dd x$ 有限）时，等距 Newton--Cotes 公式在 $n\ge 8$ 后会出现负权重并因 Runge 现象而发散。要同时实现最高代数精度、全部正权重与数值稳定，核心工具正是加权正交多项式。
 
 \begin{definition}[正交多项式族与 Jacobi 三对角矩阵]\label{def:ch5-orthog-poly}\idxtarget{idx:ch5-orthogonal-polynomial}
-在区间 $[a,b]$ 上定义加权内积 $\langle f,g\rangle_w := \int_a^b f(x)g(x)w(x)\,\dd x$。对单项式基 $1,x,x^2,\dots$ 执行 Gram--Schmidt 正交归一化（规定首项系数为正），得到唯一一列\term{正交归一多项式} $\{p_k\}_{k=0}^\infty$，满足 $\deg p_k = k$ 与 $\langle p_j,p_k\rangle_w = \delta_{jk}$（特别地 $p_0(x)\equiv \mu_0^{-1/2}$）。与递推系数 $\alpha_k, \beta_k$ 对应的 $n\times n$ 对称三对角矩阵
+在区间 $[a,b]$ 上定义加权内积 $\langle f,g\rangle_w \coloneqq \int_a^b f(x)g(x)w(x)\,\dd x$。对单项式基 $1,x,x^2,\dots$ 执行 Gram--Schmidt 正交归一化（规定首项系数为正），得到唯一一列\term{正交归一多项式} $\{p_k\}_{k=0}^\infty$，满足 $\deg p_k = k$ 与 $\langle p_j,p_k\rangle_w = \delta_{jk}$（特别地 $p_0(x)\equiv \mu_0^{-1/2}$）。与递推系数 $\alpha_k, \beta_k$ 对应的 $n\times n$ 对称三对角矩阵
 \[
-  J_n :=
+  J_n \coloneqq
   \begin{pmatrix}
     \alpha_0 & \beta_1 & & \\
     \beta_1 & \alpha_1 & \ddots & \\
@@ -235,15 +235,15 @@
 \end{theorem}
 
 \begin{proof}
-(1) 因 $x p_k\in\cat{P}_{k+1}$，它必可唯一展开为 $x p_k = \sum_{j=0}^{k+1} c_{kj} p_j$，系数 $c_{kj}=\langle x p_k, p_j\rangle_w = \langle p_k, x p_j\rangle_w$。当 $j\le k-2$ 时，$\deg(x p_j) = j+1 \le k-1 < k$，由 $p_k$ 与 $\cat{P}_{k-1}$ 全体正交立得 $c_{kj}=0$！仅余 $j\in\{k-1,k,k+1\}$ 三项，对称性给 $c_{k,k-1}=\langle p_k, x p_{k-1}\rangle_w = c_{k-1,k} =: \beta_k$。比较 $x p_{k-1}$ 与 $\beta_k p_k$ 的首项系数（均正），即知 $\beta_k > 0$。
+(1) 因 $x p_k\in\cat{P}_{k+1}$，它必可唯一展开为 $x p_k = \sum_{j=0}^{k+1} c_{kj} p_j$，系数 $c_{kj}=\langle x p_k, p_j\rangle_w = \langle p_k, x p_j\rangle_w$。当 $j\le k-2$ 时，$\deg(x p_j) = j+1 \le k-1 < k$，由 $p_k$ 与 $\cat{P}_{k-1}$ 全体正交立得 $c_{kj}=0$。仅余 $j\in\{k-1,k,k+1\}$ 三项，对称性给 $c_{k,k-1}=\langle p_k, x p_{k-1}\rangle_w = c_{k-1,k} \eqqcolon \beta_k$。比较 $x p_{k-1}$ 与 $\beta_k p_k$ 的首项系数（均正），即知 $\beta_k > 0$。
 
-(2) 设 $p_n$ 在开区间 $(a,b)$ 内所有\emph{奇数重}实根为 $r_1,\dots,r_m$（必有 $0\le m\le n$）。构造辅助多项式 $q(x):=\prod_{j=1}^m(x-r_j)$（若 $m=0$ 令 $q\equiv 1$）。由于 $q$ 与 $p_n$ 在 $(a,b)$ 内恰在相同的点变号，乘积 $p_n(x)q(x)$ 在 $(a,b)$ 上严格保持同一符号且不恒为零，故 $\langle p_n, q\rangle_w = \int_a^b p_n(x)q(x)w(x)\,\dd x \neq 0$。若 $m < n$，则 $q\in\cat{P}_{n-1}$ 必与 $p_n$ 正交，矛盾！故 $m=n$，即 $p_n$ 的全部 $n$ 个根均落在 $(a,b)$ 内且均为简单实根。
+(2) 设 $p_n$ 在开区间 $(a,b)$ 内所有\emph{奇数重}实根为 $r_1,\dots,r_m$（必有 $0\le m\le n$）。构造辅助多项式 $q(x)\coloneqq\prod_{j=1}^m(x-r_j)$（若 $m=0$ 令 $q\equiv 1$）。由于 $q$ 与 $p_n$ 在 $(a,b)$ 内恰在相同的点变号，乘积 $p_n(x)q(x)$ 在 $(a,b)$ 上严格保持同一符号且不恒为零，故 $\langle p_n, q\rangle_w = \int_a^b p_n(x)q(x)w(x)\,\dd x \neq 0$。若 $m < n$，则 $q\in\cat{P}_{n-1}$ 必与 $p_n$ 正交，矛盾。故 $m=n$，即 $p_n$ 的全部 $n$ 个根均落在 $(a,b)$ 内且均为简单实根。
 \end{proof}
 
-当 $[a,b]=[-1,1]$ 且 $w(x)\equiv 1$ 时，$p_k$ 即归一化 Legendre 多项式，其 Jacobi 递推系数具有对称闭式 $\alpha_k=0$、$\beta_k = \frac{k}{\sqrt{4k^2-1}}$（$k\ge 1$）。以正交多项式零点作求积节点，将代数精度瞬间翻倍。
+当 $[a,b]=[-1,1]$ 且 $w(x)\equiv 1$ 时，$p_k$ 即归一化 Legendre 多项式，其 Jacobi 递推系数具有对称闭式 $\alpha_k=0$、$\beta_k = \frac{k}{\sqrt{4k^2-1}}$（$k\ge 1$）。以正交多项式零点作求积节点，可将代数精度提高一倍。
 
 \begin{theorem}[Gauss 求积的 $2n-1$ 阶代数精度与权重正性]\label{thm:ch5-gauss-quad}
-取 $n$ 次正交归一多项式 $p_n$ 的 $n$ 个互异零点 $x_1,\dots,x_n\in(a,b)$ 为求积节点，令权重为 $w_j := \int_a^b \ell_j(x)w(x)\,\dd x$（$\ell_j$ 为相应 Lagrange 基）。则 $n$ 点 \term{Gauss 求积公式} $Q_n(f):=\sum_{j=1}^n w_j f(x_j)$ 满足：
+取 $n$ 次正交归一多项式 $p_n$ 的 $n$ 个互异零点 $x_1,\dots,x_n\in(a,b)$ 为求积节点，令权重为 $w_j \coloneqq \int_a^b \ell_j(x)w(x)\,\dd x$（$\ell_j$ 为相应 Lagrange 基）。则 $n$ 点 \term{Gauss 求积公式} $Q_n(f)\coloneqq\sum_{j=1}^n w_j f(x_j)$ 满足：
 \begin{enumerate}
   \item \textbf{最高代数精度}：$Q_n(f)=I(f)$ 对一切 $f\in\cat{P}_{2n-1}$ 精确成立；且不存在任何 $n$ 点求积公式能对全部 $\cat{P}_{2n}$ 精确。
   \item \textbf{权重严格为正}：对所有 $j=1,\dots,n$ 有 $w_j > 0$，且 $\sum_{j=1}^n w_j = \mu_0$。
@@ -253,7 +253,7 @@
 \begin{proof}
 (1) 任取 $f\in\cat{P}_{2n-1}$，以 $p_n$ 作带余除法得 $f = p_n q + r$，其中 $q,r\in\cat{P}_{n-1}$。一方面，因 $p_n\perp \cat{P}_{n-1}$，有 $\int_a^b p_n q w\,\dd x = 0$，故 $I(f)=I(r)$。另一方面，在所有节点处 $p_n(x_j)=0$，故 $f(x_j)=r(x_j)$，进而 $Q_n(f)=Q_n(r)$。而 $r\in\cat{P}_{n-1}$ 可由其 Lagrange 插值精确重构 $r(x)=\sum_{j=1}^n r(x_j)\ell_j(x)$，两端带权积分即得 $I(r)=\sum_{j=1}^n w_j r(x_j)=Q_n(r)$，从而 $Q_n(f)=I(f)$。
 
-反之，对任意给定的 $n$ 个节点 $\tilde{x}_1,\dots,\tilde{x}_n$，构造 $2n$ 次多项式 $g(x):=\prod_{j=1}^n (x-\tilde{x}_j)^2\in\cat{P}_{2n}$。它在全部节点取零，故任何基于这 $n$ 个节点的求积值均为 $0$，但 $I(g)=\int_a^b g(x)w(x)\,\dd x > 0$，因此代数精度绝不可能达到 $2n$。
+反之，对任意给定的 $n$ 个节点 $\tilde{x}_1,\dots,\tilde{x}_n$，构造 $2n$ 次多项式 $g(x)\coloneqq\prod_{j=1}^n (x-\tilde{x}_j)^2\in\cat{P}_{2n}$。它在全部节点取零，故任何基于这 $n$ 个节点的求积值均为 $0$，但 $I(g)=\int_a^b g(x)w(x)\,\dd x > 0$，因此代数精度绝不可能达到 $2n$。
 
 (2) 对任意 $j\in\{1,\dots,n\}$，多项式 $\ell_j(x)^2$ 次数为 $2n-2 \le 2n-1$，故由 (1) 求积公式对其精确成立：
 \[
@@ -274,7 +274,7 @@
 \end{theorem}
 
 \begin{proof}
-记列向量 $\mathbf{p}(x) := (p_0(x),p_1(x),\dots,p_{n-1}(x))^T$。将三项递推 \eqref{eq:ch5-three-term} 对 $k=0,\dots,n-1$ 叠写成矩阵恒等式：
+记列向量 $\mathbf{p}(x) \coloneqq (p_0(x),p_1(x),\dots,p_{n-1}(x))^T$。将三项递推 \eqref{eq:ch5-three-term} 对 $k=0,\dots,n-1$ 叠写成矩阵恒等式：
 \[
   x\,\mathbf{p}(x) = J_n\,\mathbf{p}(x) + \beta_n p_n(x)\,e_n.
 \]
@@ -284,7 +284,7 @@
 \[
   \delta_{rs} = \langle p_r, p_s\rangle_w = \sum_{j=1}^n w_j p_r(x_j) p_s(x_j).
 \]
-定义 $n\times n$ 矩阵 $U$，其 $(r,j)$ 元为 $\sqrt{w_j}\,p_{r-1}(x_j)$（$r,j=1,\dots,n$）。上式等价于 $U U^T = I_n$，故 $U$ 是正交矩阵，其各列均为单位向量！于是第 $j$ 列 $\sqrt{w_j}\,\mathbf{p}(x_j)$ 恰为 $J_n$ 对应于 $x_j$ 的归一化特征向量 $\pm v_j$。取首分量平方：
+定义 $n\times n$ 矩阵 $U$，其 $(r,j)$ 元为 $\sqrt{w_j}\,p_{r-1}(x_j)$（$r,j=1,\dots,n$）。上式等价于 $U U^T = I_n$，故 $U$ 是正交矩阵，其各列均为单位向量。于是第 $j$ 列 $\sqrt{w_j}\,\mathbf{p}(x_j)$ 恰为 $J_n$ 对应于 $x_j$ 的归一化特征向量 $\pm v_j$。取首分量平方：
 \[
   v_{1,j}^2 = w_j\,p_0(x_j)^2 = \frac{w_j}{\mu_0},
 \]
@@ -296,7 +296,7 @@
 \begin{proposition}[Clenshaw--Curtis 求积、嵌套性与收敛对比]\label{prop:ch5-clenshaw-curtis}\idxtarget{idx:ch5-clenshaw-curtis}
 在 $[-1,1]$ 上对 $f$ 在 $n+1$ 个第二类 Chebyshev 节点 $x_j=\cos(j\pi/n)$ 上作插值 $p_n(x)=\sum_{k=0}^n c_k T_k(x)$，逐项积分得到 \term{Clenshaw--Curtis 求积}：
 \begin{equation}\label{eq:ch5-cc-formula}
-  I_n^{\mathrm{CC}}(f) := \int_{-1}^1 p_n(x)\,\dd x
+  I_n^{\mathrm{CC}}(f) \coloneqq \int_{-1}^1 p_n(x)\,\dd x
   = \sum_{\substack{0\le k\le n\\ k\text{ 偶}}} \frac{2\,c_k}{1 - k^2}.
 \end{equation}
 该公式满足：(1) 代数精度至少为 $n$（当 $n$ 为偶数时达 $n+1$）；(2) 所有权重均为正且可通过长度为 $2n$ 的离散余弦/Fourier 逆变换在 $O(n\log n)$ 时间内计算；(3) 节点集在倍增 $n\to 2n$ 时严格嵌套（旧函数值可全部复用）；(4) 若 $f$ 在 Bernstein 椭圆 $E_\rho$ 内解析有界，则 Gauss--Legendre 满足 $|I(f)-Q_n^{\mathrm{GL}}(f)|=O(\rho^{-2n})$，而 Clenshaw--Curtis 在渐近上界为 $O(\rho^{-n})$，但在拐点前几乎以同等速率逼近。
@@ -337,7 +337,7 @@
 \[
   I = \int_0^1 \frac{2}{1+t^2}\,\dd t = 2\arctan(1) = \frac{\pi}{2}.
 \]
-代换后的被积函数 $g(t)=\frac{2}{1+t^2}$ 在复平面上的极点位于 $t=\pm i$，距区间 $[0,1]$ 的线性映射标准区间 $[-1,1]$ 颇远，具有充裕的 Bernstein 椭圆解析域！在相同节点数 $n=16$ 下，误差立即从 $5.28\times 10^{-2}$ 骤降至 $2.00\times 10^{-15}$，恢复机器精度几何收敛。
+代换后的被积函数 $g(t)=\frac{2}{1+t^2}$ 在复平面上的极点位于 $t=\pm i$，距区间 $[0,1]$ 的线性映射标准区间 $[-1,1]$ 较远，具有充裕的 Bernstein 椭圆解析域。在相同节点数 $n=16$ 下，误差由 $5.28\times 10^{-2}$ 降至 $2.00\times 10^{-15}$，恢复机器精度几何收敛。
 \end{example}
 
 % ----------------------------------------------------------------------------
@@ -347,18 +347,18 @@
 当函数光滑度有限、数据存在局部突变或节点呈任意非均匀分布时，全局高次多项式难以胜任，此时应改用低次分段光滑多项式——样条（spline）。
 
 \begin{definition}[三次样条、自然边界条件与弯曲能量]\label{def:ch5-cubic-spline}\idxtarget{idx:ch5-natural-spline}\idxtarget{idx:ch5-bending-energy}
-给定严格递增剖分 $\Delta: a=x_0 < x_1 < \dots < x_m = b$，记步长 $h_j := x_{j+1}-x_j$（$j=0,\dots,m-1$）。
+给定严格递增剖分 $\Delta: a=x_0 < x_1 < \dots < x_m = b$，记步长 $h_j \coloneqq x_{j+1}-x_j$（$j=0,\dots,m-1$）。
 \begin{enumerate}
   \item 函数 $s\in C^2([a,b])$ 称为关于 $\Delta$ 的\term{三次样条}，若它在每个子区间 $[x_j,x_{j+1}]$ 上均为次数不超过 $3$ 的多项式。
   \item 给定插值数据 $s(x_j)=y_j$（$j=0,\dots,m$），三次样条共有 $4m$ 个待定系数，而端点插值与内节点 $C^0,C^1,C^2$ 连续性共提供 $4m-2$ 个线性约束。补充\term{自然边界条件} $s''(a)=s''(b)=0$ 后所得唯一插值样条称为\term{自然三次样条}（其他常用边界条件包括夹持边界给定 $s'(a),s'(b)$ 与非扭结边界要求 $s'''$ 在 $x_1,x_{m-1}$ 连续）。
-  \item 在二阶 Sobolev 空间 $H^2([a,b]) := \{f\in C^1([a,b]) : f'\text{ 绝对连续},\ f''\in L^2([a,b])\}$ 中，定义\term{弯曲能量}泛函
+  \item 在二阶 Sobolev 空间 $H^2([a,b]) \coloneqq \{f\in C^1([a,b]) : f'\text{ 绝对连续},\ f''\in L^2([a,b])\}$ 中，定义\term{弯曲能量}泛函
   \[
-    J(f) := \int_a^b \bigl(f''(x)\bigr)^2\,\dd x.
+    J(f) \coloneqq \int_a^b \bigl(f''(x)\bigr)^2\,\dd x.
   \]
 \end{enumerate}
 \end{definition}
 
-记内节点弯矩 $M_j := s''(x_j)$（$j=0,\dots,m$，自然条件下 $M_0=M_m=0$）。因 $s''$ 在 $[x_j,x_{j+1}]$ 上线性，二次积分并代入 $s(x_j)=y_j,\ s(x_{j+1})=y_{j+1}$ 立得显式分段表达
+记内节点弯矩 $M_j \coloneqq s''(x_j)$（$j=0,\dots,m$，自然条件下 $M_0=M_m=0$）。因 $s''$ 在 $[x_j,x_{j+1}]$ 上线性，二次积分并代入 $s(x_j)=y_j,\ s(x_{j+1})=y_{j+1}$ 立得显式分段表达
 \begin{align}\label{eq:ch5-spline-piece}
   s(x) &= \frac{M_j}{6h_j}(x_{j+1}-x)^3 + \frac{M_{j+1}}{6h_j}(x-x_j)^3 \nonumber\\
        &\quad + \Bigl(\frac{y_j}{h_j}-\frac{M_j h_j}{6}\Bigr)(x_{j+1}-x)
@@ -382,7 +382,7 @@
 \end{theorem}
 
 \begin{proof}
-令差函数 $v := f - s \in H^2([a,b])$，则 $v(x_j)=0$（$j=0,\dots,m$）。展开 $f''=s''+v''$ 的平方积分得
+令差函数 $v \coloneqq f - s \in H^2([a,b])$，则 $v(x_j)=0$（$j=0,\dots,m$）。展开 $f''=s''+v''$ 的平方积分得
 \[
   \int_a^b (f'')^2\,\dd x
   = \int_a^b (s'')^2\,\dd x + \int_a^b (v'')^2\,\dd x + 2\int_a^b s''(x)v''(x)\,\dd x.
@@ -409,28 +409,28 @@
 作为对照，穿过同三点的全局二次抛物线 $q(x)=2x-x^2$ 具有常曲率 $q''(x)\equiv -2$，其弯曲能量 $J(q)=\int_0^2 4\,\dd x = 8 > 6$；且两者差函数的弯曲能量为 $J(q-s)=2\int_0^1 (-2+3x)^2\,\dd x = 2$，精准满足 $8 = 6 + 2$。
 \end{example}
 
-在几何造型、数值偏微分方程与高阶样条逼近中，直接以分段幂基表示容易病态，标准工程基是具有最小紧支撑的 B-样条（Basis-spline）。
+在几何造型、数值偏微分方程与高阶样条逼近中，直接以分段幂基表示容易病态，标准工程基是具有最小紧支的 B-样条（Basis-spline）。
 
 \begin{definition}[Cox--de Boor 递推与 $p$ 次 B-样条基]\label{def:ch5-bspline}\idxtarget{idx:ch5-b-spline}
-给定单调不减的\term{节点向量} $\tau = (t_0\le t_1\le\dots\le t_{N+p})$，定义 $0$ 次 B-样条为半开区间示性函数 $B_{i,0}(x):=\mathbf{1}_{[t_i,t_{i+1})}(x)$，并对次数 $r=1,\dots,p$ 由 \term{Cox--de Boor 递推}定义
+给定单调不减的\term{节点向量} $\tau = (t_0\le t_1\le\dots\le t_{N+p})$，定义 $0$ 次 B-样条为半开区间示性函数 $B_{i,0}(x)\coloneqq\mathbf{1}_{[t_i,t_{i+1})}(x)$，并对次数 $r=1,\dots,p$ 由 \term{Cox--de Boor 递推}定义
 \begin{equation}\label{eq:ch5-cox-deboor}
-  B_{i,r}(x) := \frac{x - t_i}{t_{i+r}-t_i}B_{i,r-1}(x)
+  B_{i,r}(x) \coloneqq \frac{x - t_i}{t_{i+r}-t_i}B_{i,r-1}(x)
               + \frac{t_{i+r+1}-x}{t_{i+r+1}-t_{i+1}}B_{i+1,r-1}(x),
 \end{equation}
 约定分母为零时对应分式取 $0$。
 \end{definition}
 
-\begin{proposition}[B-样条的紧支撑、非负性与单位分解]\label{prop:ch5-bspline-props}
+\begin{proposition}[B-样条的紧支性、非负性与单位分解]\label{prop:ch5-bspline-props}
 由递推 \eqref{eq:ch5-cox-deboor} 生成的 $p$ 次 B-样条基满足：
 \begin{enumerate}
-  \item \textbf{最小紧支撑}：$\supp(B_{i,p})\subseteq [t_i, t_{i+p+1}]$，从而在任一区间 $[t_k,t_{k+1})$ 上至多有 $p+1$ 个 B-样条非零；
+  \item \textbf{最小紧支}：$\supp(B_{i,p})\subseteq [t_i, t_{i+p+1}]$，从而在任一区间 $[t_k,t_{k+1})$ 上至多有 $p+1$ 个 B-样条非零；
   \item \textbf{非负性}：对一切 $x\in\R$ 有 $B_{i,p}(x)\ge 0$（内部严格为正）；
   \item \textbf{单位分解与凸包性}：对任意 $x\in[t_p, t_N)$ 恒有 $\sum_{i=0}^{N-1} B_{i,p}(x) = 1$；故样条曲线 $\sum_i c_i B_{i,p}(x)$ 必局部落在相应 $p+1$ 个控制点 $c_i$ 的凸包之内。
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-对次数 $r=0,1,\dots,p$ 作归纳。当 $r=0$ 时，$B_{i,0}=\mathbf{1}_{[t_i,t_{i+1})}$ 显然支撑在 $[t_i,t_{i+1}]$、非负且在 $[t_0,t_N)$ 上互斥求和恒为 $1$。设结论对 $r-1$ 成立：在递推式 \eqref{eq:ch5-cox-deboor} 中，$B_{i,r-1}$ 支撑于 $[t_i,t_{i+r}]$，在此区间内权系数 $\frac{x-t_i}{t_{i+r}-t_i}\in[0,1]$；同理 $B_{i+1,r-1}$ 支撑于 $[t_{i+1},t_{i+r+1}]$，其权系数亦落在 $[0,1]$。于是 $B_{i,r}\ge 0$ 且支撑包含于两区间的并 $[t_i,t_{i+r+1}]$。
+对次数 $r=0,1,\dots,p$ 作归纳。当 $r=0$ 时，$B_{i,0}=\mathbf{1}_{[t_i,t_{i+1})}$ 显然支集包含于 $[t_i,t_{i+1}]$、非负且在 $[t_0,t_N)$ 上互斥求和恒为 $1$。设结论对 $r-1$ 成立：在递推式 \eqref{eq:ch5-cox-deboor} 中，$B_{i,r-1}$ 的支集包含于 $[t_i,t_{i+r}]$，在此区间内权系数 $\frac{x-t_i}{t_{i+r}-t_i}\in[0,1]$；同理 $B_{i+1,r-1}$ 的支集包含于 $[t_{i+1},t_{i+r+1}]$，其权系数亦落在 $[0,1]$。于是 $B_{i,r}\ge 0$ 且支集包含于两区间的并 $[t_i,t_{i+r+1}]$。
 
 再证单位分解：对 $x\in[t_r, t_N)$，利用 $B_{i,r-1}(x)=0$（当 $i<0$ 或 $i\ge N$ 时在有效区间内不贡献）将求和按 $B_{i,r-1}$ 重新配对整理：
 \begin{align*}
@@ -442,7 +442,7 @@
 \end{align*}
 \end{proof}
 
-由于紧支撑性，以 $p$ 次 B-样条作基函数构造插值或配点系统时，系数矩阵为带宽不超过 $2p+1$ 的带状矩阵；且当节点均为单节点时，$B_{i,p}\in C^{p-1}$，恰好张成整个 $p$ 次样条空间。
+由于紧支性，以 $p$ 次 B-样条作基函数构造插值或配点系统时，系数矩阵为带宽不超过 $2p+1$ 的带状矩阵；且当节点均为单节点时，$B_{i,p}\in C^{p-1}$，恰好张成整个 $p$ 次样条空间。
 
 % ----------------------------------------------------------------------------
 \section{数值镜像：重心插值、AAA 有理逼近与求积实测}\label{sec:ch5-code-mirror}
@@ -451,7 +451,7 @@
 本节编写自包含 Python（纯 NumPy）实验程序，完整验证本章两大核心数值路线：
 \begin{enumerate}
   \item 手写第二类重心插值公式 \eqref{eq:ch5-barycentric} 与基于 Loewner 矩阵 SVD 的 AAA 重心有理逼近（式~\eqref{eq:ch5-aaa-bary}），在 Runge 函数 $f(x)=\frac{1}{1+25x^2}$ 与非光滑函数 $|x|$ 上定量对比等距插值、Chebyshev 插值与 AAA 的最大一致误差；
-  \item 手写基于 Jacobi 矩阵特征分解的 Golub--Welsch 算法（式~\eqref{eq:ch5-gw-weights}）与基于 FFT 的 Clenshaw--Curtis 求积（式~\eqref{eq:ch5-cc-formula}），对比两者在解析函数 $\frac{1}{1+x^2}$ 与 $\frac{1}{1+25x^2}$ 上的收敛速度，并验证例~\ref{ex:ch5-endpoint-singularity} 的 $x=t^2$ 代换对端点奇性积分的修复威力。
+  \item 手写基于 Jacobi 矩阵特征分解的 Golub--Welsch 算法（式~\eqref{eq:ch5-gw-weights}）与基于 FFT 的 Clenshaw--Curtis 求积（式~\eqref{eq:ch5-cc-formula}），对比两者在解析函数 $\frac{1}{1+x^2}$ 与 $\frac{1}{1+25x^2}$ 上的收敛速度，并验证例~\ref{ex:ch5-endpoint-singularity} 的 $x=t^2$ 代换对端点奇性积分的修复效果。
 \end{enumerate}
 
 \begin{codemirror}[重心插值、自写 AAA 有理逼近与 Golub--Welsch / Clenshaw--Curtis 求积]
@@ -598,14 +598,14 @@ Sing n= 4: raw=1.95e-01 sub=9.63e-06
 Sing n= 8: raw=1.03e-01 sub=3.53e-11
 Sing n=16: raw=5.28e-02 sub=2.00e-15
 \end{verbatim}
-实测数据与本章定理严丝合缝：(1) 在 Runge 函数上，等距插值误差从 $1.92$ 暴涨至 $1.05\times 10^5$；Chebyshev 插值每增 $10$ 阶误差缩小约 $1.2198^{10}\approx 7.3$ 倍（$n=40$ 达 $3.40\times 10^{-4}$）；而自写 AAA 仅用 $3$ 个支撑点（$2$ 次有理式）便以 $1.11\times 10^{-15}$ 精确复现极点结构；(2) 在非光滑 $|x|$ 上，Chebyshev 插值从 $9.73\times 10^{-2}$ 缓慢降至 $2.98\times 10^{-2}$（严格符合 $O(n^{-1})$），而 AAA 在 $20$ 次时误差已骤降至 $6.18\times 10^{-5}$，展示出有理逼近对尖点奇性的根指数加速威力；(3) 在解析被积函数 $\frac{1}{1+x^2}$（$\rho=1+\sqrt{2}\approx 2.414$）上，Gauss--Legendre 在 $n=24$ 时已触达机器精度 $4.44\times 10^{-16}$，而仅具半阶代数精度的 Clenshaw--Curtis 亦达 $1.34\times 10^{-13}$；(4) 对端点奇性积分 $\int_0^1\frac{\dd x}{\sqrt{x}(1+x)}$，未代换的 $16$ 点 Gauss--Legendre 误差仍为 $5.28\times 10^{-2}$，经 $x=t^2$ 消除分支奇性后仅 $16$ 点便达 $2.00\times 10^{-15}$。
+实测数据与本章定理一致：(1) 在 Runge 函数上，等距插值误差从 $1.92$ 增至 $1.05\times 10^5$；Chebyshev 插值每增 $10$ 阶误差缩小约 $1.2198^{10}\approx 7.3$ 倍（$n=40$ 达 $3.40\times 10^{-4}$）；而自写 AAA 仅用 $3$ 个支撑点（$2$ 次有理式）便以 $1.11\times 10^{-15}$ 精确复现极点结构；(2) 在非光滑 $|x|$ 上，Chebyshev 插值从 $9.73\times 10^{-2}$ 缓慢降至 $2.98\times 10^{-2}$（严格符合 $O(n^{-1})$），而 AAA 在 $20$ 次时误差已降至 $6.18\times 10^{-5}$，展示出有理逼近对尖点奇性的根指数收敛特性；(3) 在解析被积函数 $\frac{1}{1+x^2}$（$\rho=1+\sqrt{2}\approx 2.414$）上，Gauss--Legendre 在 $n=24$ 时已达到机器精度 $4.44\times 10^{-16}$，而仅具半阶代数精度的 Clenshaw--Curtis 亦达 $1.34\times 10^{-13}$；(4) 对端点奇性积分 $\int_0^1\frac{\dd x}{\sqrt{x}(1+x)}$，未代换的 $16$ 点 Gauss--Legendre 误差仍为 $5.28\times 10^{-2}$，经 $x=t^2$ 消除分支奇性后仅 $16$ 点便达 $2.00\times 10^{-15}$。
 
-\begin{masterbox}[多维视角与跨卷贯通：极小极大、正交谱与变分样条的深层统一]
-本章看似分属“插值—求积—样条”三个经典主题，实则共享同一套结构引擎并与全套六卷紧密咬合：
+\begin{masterbox}[多维视角与跨卷贯通：极小极大、正交谱与变分样条的统一]
+本章的“插值—求积—样条”三个主题共享同一套分析与代数框架，并与全套六卷前后衔接：
 \begin{enumerate}
-  \item \textbf{复分析与泛函接口}：定理~\ref{thm:ch5-bernstein-ellipse} 通过 Joukowski 共形映射与卷二·第~7 章 Cauchy 积分，将实轴上的多项式逼近率翻译为复平面最近奇点的几何距离；定理~\ref{thm:ch5-holladay} 则是卷二·第~12 章 Hilbert 空间正交投影在 Sobolev 半范数 $\int(f'')^2$ 上的具体化身。
-  \item \textbf{数值线性代数与 Krylov 接口}：定理~\ref{thm:ch5-minimax-monic} 的 Chebyshev 极小极大性质正是第~3 章共轭梯度法（CG）证明 $\bigl(\frac{\sqrt{\cond}-1}{\sqrt{\cond}+1}\bigr)^k$ 收敛率的核心引理；而定理~\ref{thm:ch5-golub-welsch} 中的对称三对角 Jacobi 矩阵，与第~3 章对称 Lanczos 迭代生成的三对角矩阵在代数上完全同构——Lanczos 求矩阵函数二次型 $v^T f(A)v$ 本质上就是在矩阵谱测度上执行 Gauss 求积！
-  \item \textbf{偏微分方程与机器学习接口}：B-样条的局部紧支撑、单位分解与带状矩阵结构，直接构成第~9 章有限元方法（FEM）与等几何分析的基函数原型；而 Holladay 最小弯曲能量变分问题将在第~6 章推广为一般再生核 Hilbert 空间（RKHS）中的平滑样条与核岭回归表示定理。
+  \item \textbf{复分析与泛函接口}：定理~\ref{thm:ch5-bernstein-ellipse} 通过 Joukowski 共形映射与卷二·第~7 章 Cauchy 积分，将实轴上的多项式逼近率转化为复平面最近奇点的几何距离；定理~\ref{thm:ch5-holladay} 则是卷二·第~12 章 Hilbert 空间正交投影在 Sobolev 半范数 $\int(f'')^2$ 上的具体体现。
+  \item \textbf{数值线性代数与 Krylov 接口}：定理~\ref{thm:ch5-minimax-monic} 的 Chebyshev 极小极大性质正是第~3 章共轭梯度法（CG）证明 $\bigl(\frac{\sqrt{\cond}-1}{\sqrt{\cond}+1}\bigr)^k$ 收敛率的核心引理；而定理~\ref{thm:ch5-golub-welsch} 中的对称三对角 Jacobi 矩阵，与第~3 章对称 Lanczos 迭代生成的三对角矩阵在代数上完全同构——Lanczos 求矩阵函数二次型 $v^T f(A)v$ 本质上就是在矩阵谱测度上执行 Gauss 求积。
+  \item \textbf{偏微分方程与机器学习接口}：B-样条的局部紧支性、单位分解与带状矩阵结构，直接构成第~9 章有限元方法（FEM）与等几何分析的基函数原型；而 Holladay 最小弯曲能量变分问题将在第~6 章推广为一般再生核 Hilbert 空间（RKHS）中的平滑样条与核岭回归表示定理。
 \end{enumerate}
 \end{masterbox}
 
