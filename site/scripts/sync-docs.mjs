@@ -20,48 +20,42 @@ const VOLUMES = [
     dir: 'vol1-category-theory',
     num: '第一卷',
     name: '超级范畴论',
-    subtitle: '结构、计算与高阶综合',
-    lang: 'Haskell / TypeScript'
+    subtitle: '结构、计算与高阶综合'
   },
   {
     key: 'vol2',
     dir: 'vol2-analysis',
     num: '第二卷',
     name: '超级分析学',
-    subtitle: '正则性、对偶、算子与随机演化',
-    lang: 'Python (NumPy / SciPy)'
+    subtitle: '正则性、对偶、算子与随机演化'
   },
   {
     key: 'vol3',
     dir: 'vol3-algebra',
     num: '第三卷',
     name: '超级代数学',
-    subtitle: '对称、分类、几何对偶与算术前沿',
-    lang: 'Lean 4 (+ SymPy)'
+    subtitle: '对称、分类、几何对偶与算术前沿'
   },
   {
     key: 'vol4',
     dir: 'vol4-geometry',
     num: '第四卷',
     name: '超级几何学',
-    subtitle: '流形、曲率、同伦与规范场',
-    lang: 'Python (NumPy / SciPy)'
+    subtitle: '流形、曲率、同伦与规范场'
   },
   {
     key: 'vol5',
     dir: 'vol5-computation-theory',
     num: '第五卷',
     name: '超级计算理论',
-    subtitle: '组合、逻辑、复杂度与现代密码',
-    lang: 'Rust / Python'
+    subtitle: '组合、逻辑、复杂度与现代密码'
   },
   {
     key: 'vol6',
     dir: 'vol6-computational-math',
     num: '第六卷',
     name: '超级计算数学',
-    subtitle: '逼近、数值、优化与高维随机',
-    lang: 'Python (JAX / SciPy)'
+    subtitle: '逼近、数值、优化与高维随机'
   }
 ]
 
@@ -395,8 +389,7 @@ function withExercises(vol, n, raw) {
       return `\n#### ${id} · ${level} {#exercise-${count}}\n\n[查看解答 →](${solutions}#answer-${count})\n\n`
     })
   if (count !== 6) throw new Error(`${vol.key} 第 ${n} 章有 ${count} 道习题`)
-  const heading = body.replace(/^(# .+)$/m, `$1\n\n[${vol.num}目录](/${vol.key}/)　·　[本章习题](#exercises)　·　[习题全解](${solutions})`)
-  return `${heading}\n## 本章习题 {#exercises}\n\n${rows.replace(/^    (?=\S)/gm, '')}`
+  return `${body}\n## 本章习题 {#exercises}\n\n${rows.replace(/^    (?=\S)/gm, '')}`
 }
 
 function splitSolutions(vol, dir) {
@@ -420,12 +413,11 @@ function splitSolutions(vol, dir) {
         return `### ${id} {#answer-${count}}\n\n[← 返回原题](${chapter.link}#exercise-${count})\n\n`
       })
     if (count !== 6) throw new Error(`${vol.key} 第 ${n} 章有 ${count} 道解答`)
-    const header = `# ${title}\n\n[← ${chapter.text}](${chapter.link})　·　[全解目录](/${vol.key}/solutions/)\n\n`
-    write(path.join(solDir, `${slug(n)}.md`), transformMarkdown(header + body + '\n'))
+    write(path.join(solDir, `${slug(n)}.md`), transformMarkdown(`# ${title}\n\n${body}\n`))
     items.push({ text: title, link })
-    entries.push(`- [${chapter.text}](${link}) · [原题](${chapter.link}#exercises)`)
+    entries.push(`- [${chapter.text}](${link})`)
   }
-  write(path.join(solDir, 'index.md'), `# ${vol.num} · ${vol.name}习题全解\n\n[本卷目录](/${vol.key}/) · 每章 6 题，共 ${items.length*6} 题。\n\n${entries.join('\n')}\n`)
+  write(path.join(solDir, 'index.md'), `# ${vol.num} · ${vol.name}习题全解\n\n${entries.join('\n')}\n`)
   return items
 }
 
@@ -443,14 +435,10 @@ function syncVolume(vol, sidebar) {
   const dir = path.join(DOCS_DIR, vol.key)
   ensureDir(dir)
   vol.pdfs = copyVolumePdfs(vol)
-  const manifest = read(path.join(vol.root, 'sources', 'MANIFEST.md'))
-    .replaceAll('../sources_txt/INDEX.md)', `https://github.com/Minsecrus/super-math/blob/main/volumes/${vol.dir}/sources_txt/INDEX.md)`)
-  write(path.join(dir, 'manifest.md'), transformMarkdown(manifest))
   const nav = {
     text: `${vol.num}《${vol.name}》`,
     items: [
-      { text: '全卷目录与 PDF', link: `/${vol.key}/` },
-      { text: '开放获取原典清单', link: `/${vol.key}/manifest` }
+      { text: '本卷目录', link: `/${vol.key}/` }
     ]
   }
   sidebar[`/${vol.key}/`] = [nav, ...vol.groups]
@@ -482,76 +470,34 @@ function syncVolume(vol, sidebar) {
     })
     return `## ${g.text}\n\n${list.join('\n')}`
   }).join('\n\n')
-  const count = vol.chapters.length
   write(path.join(dir, 'index.md'), `${baseImport}
 # ${nav.text}
 
-> ${vol.subtitle}<br>
-> ${count} 章 · ${6*count} 题　/　${vol.lang}
-
-[从第一章读起](${vol.chapters[0].link})　·　[习题全解](/${vol.key}/solutions/)　·　[名词索引](/${vol.key}/app-d-index)　·　[原典清单](/${vol.key}/manifest)
+> ${vol.subtitle}
 
 ${summary}
 
 ## 本卷 PDF
 
 ${pdfLinks(vol.key, vol.pdfs)}
-
-[查看合订本和其他分卷](/guide/downloads)
 `)
 }
 
-const routes = [
-  ['代数与算法', '怎样把对称性变成计数方法？', '从群作用与轨道出发，把置换分解对应到生成函数，再把有限域乘法用于快速卷积。', [[1, 2], [3, 2], [5, 1], [3, 7], [5, 17]]],
-  ['几何与离散化', '曲面上的方程怎样变成矩阵？', '从切空间、外微分读到弱导数，比较离散外微分与有限元各自保留的结构。', [[4, 1], [4, 3], [2, 15], [4, 20], [6, 9]]],
-  ['概率与计算', '随机游走何时接近平稳？', '比较谱隙、混合速度与采样误差，再用数值积分中的实验检验估计量的波动。', [[2, 19], [2, 20], [5, 6], [6, 16], [6, 10]]]
-]
-
-function syncGuides(sidebar, books) {
+function syncGuides(books) {
   const dir = path.join(DOCS_DIR, 'guide')
   ensureDir(dir)
-  const sources = [
-    ['PREFACE', 'preface', '总前言'],
-    ['ROADMAP', 'roadmap', '全书总纲与依赖图'],
-    ['SOURCES', 'sources', '原典参考书目'],
-    ['STYLE_GUIDE', 'style-guide', '编写与排版规范']
-  ]
-  for (const [name, slug] of sources) {
-    let raw = read(path.join(REPO_ROOT, name + '.md'))
-    for (const [src, out] of sources) raw = raw.replaceAll(`](./${src}.md)`, `](/guide/${out})`)
-    for (const vol of VOLUMES) {
-      raw = raw.replaceAll(`./volumes/${vol.dir}/sources/MANIFEST.md`, `/${vol.key}/manifest`)
-    }
-    write(path.join(dir, slug + '.md'), transformMarkdown(raw))
-  }
-  sidebar['/guide/'] = [
-    { text: '阅读指南', items: [
-      { text: '总前言', link: '/guide/preface' },
-      { text: '跨卷阅读路线', link: '/guide/routes' },
-      { text: '术语索引', link: '/guide/terms' },
-      { text: 'PDF 下载', link: '/guide/downloads' },
-      ...sources.slice(1).map(([, slug, text]) => ({ text, link: `/guide/${slug}` }))
-    ] },
-    { text: '分卷阅读', items: VOLUMES.map((v) => ({ text: `${v.num}《${v.name}》`, link: `/${v.key}/` })) }
-  ]
+  const preface = read(path.join(REPO_ROOT, 'PREFACE.md'))
+    .replace(' [`SOURCES.md`](./SOURCES.md) 及', '')
+  write(path.join(dir, 'preface.md'), transformMarkdown(preface))
 
-  write(path.join(dir, 'routes.md'), '# 跨卷阅读路线\n\n' + routes.map(([area, question, intro, stops]) => {
-    const list = stops.map(([v, n]) => {
-      const ch = chapters.get(`vol${v}/${n}`)
-      return `1. [${VOLUMES[v-1].num} · ${ch.text}](${ch.link})`
-    })
-    return `## ${area}\n\n**${question}** ${intro}\n\n${list.join('\n')}`
-  }).join('\n\n'))
   write(path.join(dir, 'downloads.md'), `${baseImport}
 # PDF 下载
-
-若希望在一个文件里对照题解，请下载 **超级数学 · 含习题全解**，点击各章的“本章习题”即可跳到对应解答。若希望分屏阅读，请将主书和习题全解放在同一目录，保留原文件名，使用支持跨文件跳转的 PDF 阅读器。
 
 ## 全书合订本
 
 ${pdfLinks('book', books)}
 
-${VOLUMES.map((v) => `## ${v.num} · ${v.name}\n\n${pdfLinks(v.key, v.pdfs)}\n\n[在线阅读](/${v.key}/)`).join('\n\n')}
+${VOLUMES.map((v) => `## ${v.num} · ${v.name}\n\n${pdfLinks(v.key, v.pdfs)}`).join('\n\n')}
 `)
 
   write(path.join(dir, 'terms.json'), JSON.stringify(terms))
@@ -566,19 +512,15 @@ import entries from './terms.json'
 
 # 术语索引
 
-按中文、英文或符号查找。每个词条都链接到对应分卷的收录章节。
-
 <TermFinder :entries="entries" />
 `)
 }
 
-function home(books) {
+function home() {
   const volumes = VOLUMES.map((v) => ({
-    key: v.key, name: v.name, num: v.num, subtitle: v.subtitle,
-    count: v.chapters.length, first: v.chapters[0].link, lang: v.lang
+    key: v.key, name: v.name, num: v.num, subtitle: v.subtitle
   }))
-  const downloads = books.map((f) => ({ name: f, href: pdfUrl('book', f) }))
-  write(path.join(DOCS_DIR, 'library.json'), JSON.stringify({ volumes, downloads, count: chapters.size, terms: terms.length }))
+  write(path.join(DOCS_DIR, 'library.json'), JSON.stringify({ volumes }))
   write(path.join(DOCS_DIR, 'index.md'), `---
 layout: page
 title: 超级数学
@@ -602,8 +544,8 @@ function main() {
   const sidebar = {}
   const books = copyBookPdfs()
   for (const vol of VOLUMES) syncVolume(vol, sidebar)
-  syncGuides(sidebar, books)
-  home(books)
+  syncGuides(books)
+  home()
   write(SIDEBAR_OUT, JSON.stringify(sidebar, null, 2) + '\n')
   console.log(`[sync-docs] ${chapters.size} 章，${chapters.size * 6} 题与解答，${terms.length} 条术语，${crossLinks} 处跨卷链接`)
 }

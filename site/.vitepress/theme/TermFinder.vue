@@ -91,7 +91,7 @@ a.entry {
   overflow-wrap: anywhere;
 }
 .entry :deep(span) { min-width: 0 }
-.entry :deep(.katex) { max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; display: inline-block }
+.entry :deep(.katex *) { overflow-wrap: normal; word-break: normal }
 a.entry:hover { background: var(--vp-c-brand-soft) }
 .entry small { white-space: nowrap; color: var(--vp-c-brand-1) }
 @media(max-width: 620px) {

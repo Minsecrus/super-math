@@ -46,8 +46,9 @@
 .sm-math-block {
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 0.35rem 0;
+  padding: 0.35rem 2px;
   margin: 0.5rem 0;
+  scrollbar-width: thin;
 }
 
 .sm-math-block .katex-display {
@@ -82,19 +83,9 @@
   white-space: pre-wrap;
 }
 
-/* 页面栏宽保持不变。超长的行内算式、表格和程序各自滚动，不推宽正文。 */
+/* 页面栏宽保持不变。行间算式、表格和程序各自滚动，行内算式按 KaTeX 原子块自然折行。 */
 .vp-doc { overflow-wrap: anywhere }
 .vp-doc p, .vp-doc li { line-height: 1.95 }
-.vp-doc .sm-math-inline {
-  display: inline-block;
-  max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  vertical-align: middle;
-  scrollbar-width: thin;
-  padding-block: .15em;
-}
-.vp-doc .sm-math-inline > .katex { display: block; line-height: 1.25 }
 .sm-math-block .katex-display { min-width: max-content }
 .vp-doc .katex * { overflow-wrap: normal; word-break: normal }
 .vp-doc table { max-width: 100%; scrollbar-width: thin }
@@ -102,10 +93,6 @@
 .vp-doc pre { tab-size: 4; max-width: 100%; overflow-x: auto }
 .vp-doc .custom-block { border-radius: 3px }
 .vp-doc .custom-block-title { line-height: 1.8 }
-.vp-doc h1 + p:has(a[href*="/solutions/"]) {
-  font-size: .875rem;
-  margin-bottom: 1.6rem;
-}
 .vp-doc :is(h3,h4)[id^="exercise-"],
 .vp-doc :is(h3,h4)[id^="answer-"] {
   border-top: 1px solid var(--vp-c-divider);

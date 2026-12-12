@@ -75,7 +75,7 @@ export default defineConfig({
   },
 
   themeConfig: {
-    siteTitle: '超级数学 · Super Math',
+    siteTitle: '超级数学',
     outline: {
       level: [2, 3],
       label: '本页目录'
@@ -90,16 +90,7 @@ export default defineConfig({
           .map(([link, entries]: [string, any]) => ({ text: entries[0].text, link }))
       },
       { text: '术语索引', link: '/guide/terms' },
-      { text: 'PDF 下载', link: '/guide/downloads' },
-      {
-        text: '阅读指南',
-        items: [
-          { text: '跨卷阅读路线', link: '/guide/routes' },
-          { text: '章节总纲与依赖图', link: '/guide/roadmap' },
-          { text: '原典参考书目', link: '/guide/sources' },
-          { text: '编写与排版规范', link: '/guide/style-guide' }
-        ]
-      }
+      { text: 'PDF 下载', link: '/guide/downloads' }
     ],
     sidebar,
     socialLinks: [
