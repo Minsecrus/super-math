@@ -5,15 +5,16 @@
   "scripts": {
     "sync": "node scripts/sync-docs.mjs",
     "dev": "npm run sync && vitepress dev .",
-    "build": "npm run sync && vitepress build .",
-    "preview": "vitepress preview ."
+    "build": "npm run sync && vitepress build . && npm run check",
+    "preview": "vitepress preview .",
+    "check": "node scripts/check-site.mjs"
   },
   "dependencies": {
     "katex": "^0.16.21",
     "mermaid": "^11.4.1"
   },
   "devDependencies": {
-    "@mdit/plugin-katex": "^0.22.0",
+    "@mdit/plugin-tex": "^0.22.0",
     "markdown-it-container": "^4.0.0",
     "vitepress": "^1.6.4"
   }
