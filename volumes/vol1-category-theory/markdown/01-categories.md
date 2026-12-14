@@ -50,7 +50,7 @@
 在严格集合论基础中，通常借助真类（proper classes）或 Grothendieck 宇宙来严谨化“小”与“大”。本书中遇到的大多数常见范畴（如 $\mathbf{Set}, \mathbf{Grp}, \mathbf{Top}$）都不是小范畴，但均为局部小范畴。
 
 > [!NOTE] 大小问题与 Grothendieck 宇宙防线
-> 若允许构造“所有范畴之范畴”并对其自身取函子范畴 $[\mathcal{C}^{\mathrm{op}},\mathbf{Set}]$，将触发 Russell 悖论；同时米田引理与小极限要求 $\mathcal{C}(A,B)$ 是真正集合。标准防线是 **Grothendieck 宇宙公理**：每个集合皆属于某个传递且对配对、幂集及 $\mathcal{U}$-索引并（对任意 $I\in\mathcal{U}$ 与 $\{x_i\}_{i\in I}\subseteq\mathcal{U}$ 有 $\bigcup_{i\in I}x_i\in\mathcal{U}$）封闭的集合 $\mathcal{U}$（在 ZFC 中等价于存在任意大的强不可达基数 $\kappa$，使无限宇宙具层级形态 $\mathcal{U}=V_\kappa$）。称 $\mathcal{U}$ 的元素为 $\mathcal{U}$-小集合，则 $\mathbf{Set}_{\mathcal{U}},\mathbf{Cat}_{\mathcal{U}}$ 只是更高层宇宙 $\mathcal{U}'\ni\mathcal{U}$ 中的小范畴，借层级塔 $\mathcal{U}_0\in\mathcal{U}_1\in\cdots$ 即可安全处理大构造。
+> 若允许构造“所有范畴之范畴”并对其自身取函子范畴 $[\mathcal{C}^{\mathrm{op}},\mathbf{Set}]$，将触发 Russell 悖论；同时米田引理与小极限要求 $\mathcal{C}(A,B)$ 是真正集合。标准防线是 **Grothendieck 宇宙公理**：每个集合皆属于某个传递且对配对、幂集及 $\mathcal{U}$-索引并（对任意 $I\in\mathcal{U}$ 与 $\{x_i\}_{i\in I}\subseteq\mathcal{U}$ 有 $\bigcup_{i\in I}x_i\in\mathcal{U}$）封闭的集合 $\mathcal{U}$（在 ZFC 中等价于存在任意大的强不可达基数 $\kappa$，使不可数宇宙具层级形态 $\mathcal{U}=V_\kappa$）。称 $\mathcal{U}$ 的元素为 $\mathcal{U}$-小集合，则 $\mathbf{Set}_{\mathcal{U}},\mathbf{Cat}_{\mathcal{U}}$ 只是更高层宇宙 $\mathcal{U}'\ni\mathcal{U}$ 中的小范畴，借层级塔 $\mathcal{U}_0\in\mathcal{U}_1\in\cdots$ 即可安全处理大构造。
 
 范畴论最强大的推演工具是**交换图**（commutative diagrams）。非正式地说，范畴 $\mathcal{C}$ 中的一个**图**（diagram）是由 $\mathcal{C}$ 的若干对象（作顶点）与态射（作有向边）组成的有向多重图（同一对象或态射可多次出现，且每个顶点的恒等态射及沿路径的复合隐式存在）。
 
@@ -251,7 +251,7 @@ flowchart LR
 
 > **注 1.12（对偶原理与适用边界）**：
   由于范畴公理在“反转一切箭头、交换源与目标、反转复合顺序”的操作下完全自对偶，且显然有 $(\mathcal{C}^{\mathrm{op}})^{\mathrm{op}} = \mathcal{C}$，我们得到**对偶原理**（Principle of Duality）：*任何仅从范畴公理推导出、对一切范畴 $\mathcal{C}$ 成立的定理（或定义），将其陈述与证明中的所有箭头与复合方向反转后，得到的对偶命题（或对偶概念）也自动对一切范畴成立。*
-  由此，范畴论中的许多核心概念都成对出现：积与余积、单态射与满态射、极限与余极限、单子与余单子（而不会出现“余余单子”，因为反转两次即回到原范畴）。但须注意：**对偶原理只适用于关于一般范畴 $\mathcal{C}$ 的命题，不能直接套用于某个特定具体范畴。** 例如 $\mathbf{Set}$ 与 $\mathbf{Set}^{\mathrm{op}}$ 具有截然不同的性质（在 $\mathbf{Set}$ 中空集没有入箭头却有唯一出箭头，而在 $\mathbf{Set}^{\mathrm{op}}$ 中恰好相反）。
+  由此，范畴论中的许多核心概念都成对出现：积与余积、单态射与满态射、极限与余极限、单子与余单子（而不会出现“余余单子”，因为反转两次即回到原范畴）。但须注意：**对偶原理只适用于关于一般范畴 $\mathcal{C}$ 的命题，不能直接套用于某个特定具体范畴。** 例如 $\mathbf{Set}$ 与 $\mathbf{Set}^{\mathrm{op}}$ 具有截然不同的性质（在 $\mathbf{Set}$ 中，空集 $\emptyset$ 除 $\mathrm{id}_\emptyset$ 外没有入箭头，却向任意集合都有唯一出箭头；而在 $\mathbf{Set}^{\mathrm{op}}$ 中恰好相反）。
 
 ## 1.4 同构、群胚与单满态射的精细谱系
 
@@ -411,7 +411,7 @@ $$
 
 > [!WARNING] 两大经典思维陷阱
 > 1. **单边逆不自动推出双边逆**：考虑投影 $f : \mathbb{R}^2 \to \mathbb{R},\; (x,y) \mapsto x$ 与嵌入 $g : \mathbb{R} \to \mathbb{R}^2,\; x \mapsto (x,0)$。尽管 $f \circ g = \mathrm{id}_{\mathbb{R}}$，但 $(g \circ f)(x,y) = (x,0) \neq \mathrm{id}_{\mathbb{R}^2}(x,y)$。因此检验同构必须分别验证两个方向。
-> 2. **“单态射 + 满态射”不蕴含“同构”**：集合论容易形成“单射 + 满射 $\Rightarrow$ 双射”的固有印象，但那其实是 $\mathbf{Set}$ 中单满态射皆分裂的副产品（命题 1.17(3)）。在 $\mathbf{Top}$（$[0,1) \to S^1$）、$\mathbf{Ring}$（$\mathbb{Z} \hookrightarrow \mathbb{Q}$）与 $\mathbf{Mon}$（$\mathbb{N} \hookrightarrow \mathbb{Z}$，见习题 1.3）中，既单又满却非同构的态射并不罕见。
+> 2. **“单态射 + 满态射”不蕴含“同构”**：集合论容易形成“单射 + 满射 $\Rightarrow$ 双射”的固有印象，但这其实是**平衡范畴**（如 $\mathbf{Set}, \mathbf{Grp}, \mathbf{Ab}$）的特殊性质——在 ZFC 的 $\mathbf{Set}$ 中虽也可借满态射分裂与命题 1.17(3) 推出此结论，但平衡性本身并不依赖选择公理或态射分裂（而且空集单态射 $\emptyset \hookrightarrow Y$ 在 $Y \neq \emptyset$ 时本就不分裂）。在 $\mathbf{Top}$（$[0,1) \to S^1$）、$\mathbf{Ring}$（$\mathbb{Z} \hookrightarrow \mathbb{Q}$）与 $\mathbf{Mon}$（$\mathbb{N} \hookrightarrow \mathbb{Z}$，见习题 1.3）中，既单又满却非同构的态射并不罕见。
 
 ## 1.5 代码与类型镜像：Hask、纯函数与幺半群
 

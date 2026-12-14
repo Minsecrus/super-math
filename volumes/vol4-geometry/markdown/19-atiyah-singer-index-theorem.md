@@ -71,7 +71,7 @@ $$
 **证明.** 由 Jacobi 恒等式及函数乘法的交换性 $[f,g]=0$，有
 
 $$
-\operatorname{ad}(f)\operatorname{ad}(g)P = [[P,g],f] = [[P,f],g] + [P,[f,g]] = \operatorname{ad}(g)\operatorname{ad}(f)P,
+\operatorname{ad}(f)\operatorname{ad}(g)P = [[P,g],f] = [[P,f],g] - [P,[f,g]] = \operatorname{ad}(g)\operatorname{ad}(f)P,
 $$
 
 故 $\operatorname{ad}(f_1)\cdots\operatorname{ad}(f_m)P$ 关于 $f_1,\dots,f_m$ 完全对称。为证其仅依赖 $\mathrm{d} f_j(x_0)$，因 $\operatorname{ad}(\text{常数})=0$，可先各减去常数使 $f_j(x_0)=g_j(x_0)=0$。逐个替换变量，仅需证明当 $Q \coloneqq \operatorname{ad}(f_2)\cdots\operatorname{ad}(f_m)P \in \mathrm{PDO}^{(1)}$ 且 $\varphi = f_1-g_1$ 满足 $\varphi(x_0)=0,\ \mathrm{d}\varphi(x_0)=0$ 时，有 $(\operatorname{ad}(\varphi)Q)|_{x_0}=0$。在 $x_0$ 的局部坐标中应用 Hadamard 引理两次，可知凡在 $x_0$ 处函数值与一阶微分同为零的光滑函数皆可写成有限和 $\varphi = \sum_r \alpha_r\beta_r$，其中 $\alpha_r(x_0)=\beta_r(x_0)=0$。于是
@@ -251,10 +251,10 @@ $$
 \operatorname{ind}(D_{\mathrm{dR}}^+) = \sum_{k=0}^{2m} (-1)^k b_k(M) = \chi(M).
 $$
 
-在拓扑侧，复化外代数丛作为 Clifford 模同构于旋量丛的自张量积 $\Lambda^\bullet T_{\mathbb{C}}^*M \cong \mathbb{S}\otimes\mathbb{S}^*$，其中偶数/奇数形式分解对应于以虚拟丛 $E_{\mathrm{dR}} = \mathbb{S}^+ - \mathbb{S}^-$ 扭转 $\mathbb{S}$。由 Spin 群权分解知 $\mathbb{S}^\pm$ 的权为 $\frac{1}{2}(\pm x_1 \pm \cdots \pm x_m)$（负号个数为偶/奇），故其 Chern 特征之差为
+在拓扑侧，复化外代数丛作为 Clifford 模同构于旋量丛的张量积 $\Lambda^\bullet T_{\mathbb{C}}^*M \cong \mathbb{S}\otimes\mathbb{S}^*$，其中偶数/奇数形式分解 $\Lambda^{\mathrm{even}} = \bigl(\mathbb{S}^+\otimes(\mathbb{S}^+)^*\bigr) \oplus \bigl(\mathbb{S}^-\otimes(\mathbb{S}^-)^*\bigr)$ 与 $\Lambda^{\mathrm{odd}} = \bigl(\mathbb{S}^+\otimes(\mathbb{S}^-)^*\bigr) \oplus \bigl(\mathbb{S}^-\otimes(\mathbb{S}^+)^*\bigr)$ 对应于以对偶虚拟丛 $E_{\mathrm{dR}} = (\mathbb{S}^+)^* - (\mathbb{S}^-)^*$ 扭转 $\mathbb{S}$。由 Spin 群权分解知 $\mathbb{S}^\pm$ 的权为 $\frac{1}{2}(\pm x_1 \pm \cdots \pm x_m)$（正号个数为偶/奇，与下文 $\Lambda^{0,\bullet}T^*M\cong\mathbb{S}\otimes K_M^{-1/2}$ 一致），从而对偶丛 $(\mathbb{S}^\pm)^*$ 的权恰为负号个数偶/奇，故其 Chern 特征之差为
 
 $$
-\operatorname{ch}(\mathbb{S}^+ - \mathbb{S}^-)
+\operatorname{ch}\bigl((\mathbb{S}^+)^* - (\mathbb{S}^-)^*\bigr)
   = \prod_{j=1}^m \bigl(e^{x_j/2} - e^{-x_j/2}\bigr)
   = \prod_{j=1}^m 2\sinh(x_j/2).
 $$
@@ -262,9 +262,11 @@ $$
 代入扭转 Dirac 指标公式 (19.4)，各项双曲正弦严格约去：
 
 $$
-\widehat{A}(TM)\,\operatorname{ch}(\mathbb{S}^+ - \mathbb{S}^-)
-  = \prod_{j=1}^m \frac{x_j/2}{\sinh(x_j/2)} \cdot 2\sinh(x_j/2)
-  = \prod_{j=1}^m x_j = e(TM).
+\begin{aligned}
+\widehat{A}(TM)\,\operatorname{ch}\bigl((\mathbb{S}^+)^* - (\mathbb{S}^-)^*\bigr)
+  &= \prod_{j=1}^m \frac{x_j/2}{\sinh(x_j/2)} \cdot 2\sinh(x_j/2) \\
+  &= \prod_{j=1}^m x_j = e(TM).
+\end{aligned}
 $$
 
 结合 Chern–Weil 理论中 Euler 类的 Pfaffian 表示 $e(TM) = [\operatorname{Pf}(\frac{1}{2\pi}\Omega)]$（参见第 16.2 节），即证 (19.5)。当 $m=1$ 时，按第 4.2 节与第 16.2 节的约定 $\Omega^1{}_2 = K\,\mathrm{d} A$，即 $\Omega = \begin{pmatrix}0 & K\,\mathrm{d} A\\ -K\,\mathrm{d} A & 0\end{pmatrix}$，$\operatorname{Pf}(\frac{1}{2\pi}\Omega) = \frac{1}{2\pi}K\,\mathrm{d} A$，而 $\chi(\Sigma_g)=2-2g$，公式精准还原。 $\blacksquare$
@@ -526,7 +528,13 @@ H_0 = -\sum_{j=1}^{2m}\!\left(\partial_j - \frac{1}{4}\sum_k (\Omega_{x_0})_{jk}
   + F^E_{x_0}.
 $$
 
-借助经典 Mehler 谐振子热核公式，直接求出 $H_0$ 在原点处 $t=1$ 的热核值，其行列式因子正是 $\det^{1/2}\!\left(\frac{\Omega_{x_0}/2}{\sinh(\Omega_{x_0}/2)}\right) = \widehat{A}(\Omega_{x_0})$，而外部曲率指数给出 $\operatorname{tr}(e^{-F^E_{x_0}}) = \operatorname{ch}(F^E_{x_0})$，直接证出局部指标定理。
+借助经典 Mehler 谐振子热核公式，求出 $H_0$ 在原点处 $t=1$ 的热核值为
+
+$$
+(4\pi)^{-m}\det^{1/2}\!\left(\frac{\Omega_{x_0}/2}{\sinh(\Omega_{x_0}/2)}\right)e^{-F^E_{x_0}}.
+$$
+
+结合旋量超迹在最高次项上的 Berezin 因子 $\operatorname{str}(e_1\cdots e_{2m}) = (-2i)^m$，总前因子 $(4\pi)^{-m}(-2i)^m = \bigl(\frac{-i}{2\pi}\bigr)^m$ 恰将 $2m$ 次分量中每个 $2$-形式乘以 $\frac{-i}{2\pi}$，从而把行列式因子与外部曲率迹分别化为 $\det^{1/2}\!\left(\frac{i\Omega_{x_0}/(4\pi)}{\sinh(i\Omega_{x_0}/(4\pi))}\right) = \widehat{A}(\Omega_{x_0})$ 与 $\operatorname{tr}\bigl(e^{\frac{i}{2\pi}F^E_{x_0}}\bigr) = \operatorname{ch}(F^E_{x_0})$，直接证出局部指标定理。
 
 ### 19.3.3 带边流形的 Atiyah–Patodi–Singer 指标定理与族指标定理
 

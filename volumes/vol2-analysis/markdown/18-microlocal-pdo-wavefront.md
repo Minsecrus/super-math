@@ -169,7 +169,7 @@ $$
   最后证 (2)：记 Bessel 势算子 $\langle D \rangle^s \coloneqq \operatorname{Op}(\langle\xi\rangle^s) \in \Psi^s$，它是 $H^s(\mathbb{R}^n) \to L^2(\mathbb{R}^n)$ 的等距同构。对 $A \in \Psi^m$，由复合定理 18.4 知共轭算子 $\langle D \rangle^{s-m} A \langle D \rangle^{-s} \in \Psi^0 \subset \mathcal{B}(L^2)$，故 $\|Au\|_{H^{s-m}} = \|\langle D \rangle^{s-m} A \langle D \rangle^{-s} (\langle D \rangle^s u)\|_{L^2} \le C \|u\|_{H^s}$。 $\blacksquare$
 
 > [!WARNING] 临界符号类 $S^0_{1,1}$ 的 $L^2$ 有界性失效
-> Calder\'on–Vaillancourt 定理的一般形式覆盖所有 $0 \le \delta \le \rho \le 1$ 且 $\delta < 1$ 的零阶符号，但在临界情形 $\rho = \delta = 1$（即 $S^0_{1,1}$）中 $L^2$ 有界性失效。构造 Ching 反例：$a(x, \xi) = \sum_{j=1}^\infty e^{-2\pi i \, 2^j x_1}\,\psi(2^{-j}\xi)$（其中 $\psi \in C_c^\infty$ 支于环带 $1 \le |\xi| \le 2$），每次求 $x$ 导数乘出 $2^j \asymp \langle\xi\rangle$，每次求 $\xi$ 导数乘出 $2^{-j} \asymp \langle\xi\rangle^{-1}$，故 $a \in S^0_{1,1}$；然而它把不同二进频带 $\widehat{u}_j$ 的高频能量全部搬移到零频附近发生相干叠加，$\|\operatorname{Op}(a) u\|_{L^2}$ 相对 $\|u\|_{L^2}$ 无界。
+> Calder\'on–Vaillancourt 定理的一般形式覆盖所有 $0 \le \delta \le \rho \le 1$ 且 $\delta < 1$ 的零阶符号，但在临界情形 $\rho = \delta = 1$（即 $S^0_{1,1}$）中 $L^2$ 有界性失效。构造 Ching 反例：$a(x, \xi) = \sum_{j=1}^\infty e^{-2\pi i \, 2^j x_1}\,\psi(2^{-j}\xi)$（其中 $\psi \in C_c^\infty$ 支于环带 $\frac{3}{4} \le |\xi| \le \frac{5}{4}$，且对第一坐标单位向量 $e_1$ 满足 $\psi(e_1) = 1$），每次求 $x$ 导数乘出 $2^j \asymp \langle\xi\rangle$，每次求 $\xi$ 导数乘出 $2^{-j} \asymp \langle\xi\rangle^{-1}$，故 $a \in S^0_{1,1}$；然而它把不同二进频带（集中在 $2^j e_1$ 附近）的 $\widehat{u}_j$ 高频能量全部搬移到零频附近发生相干叠加，$\|\operatorname{Op}(a) u\|_{L^2}$ 相对 $\|u\|_{L^2}$ 无界。
 
 ## 18.2 拟局部性、椭圆参量构造与椭圆正则性
 

@@ -167,13 +167,13 @@ LTL 与 CTL 的表达力互不包含。例如在一个允许无限重试的打�
 
 \begin{proposition}[多带模拟与 Post 判定准则]\label{prop:ch11-multitape-post}
 \begin{enumerate}
-  \item 任意 $k$ 带图灵机 $M$ 在时间 $T(n)$ 内完成的计算，均可由单带图灵机 $M'$ 在 $O(T(n)^2)$ 时间与 $O(S(n))$ 空间内模拟。
+  \item 任意 $k$ 带图灵机 $M$ 在时间 $T(n)\ge n$ 与总空间 $S(n)$（计入全部 $k$ 条纸带，满足 $n\le S(n)=O(T(n))$）内完成的计算，均可由单带图灵机 $M'$ 在 $O(T(n)S(n))\subseteq O(T(n)^2)$ 时间与 $O(S(n))$ 空间内模拟。
   \item 语言 $L\subseteq\Sigma^*$ 可判定（$L\in\mathsf{R}$），当且仅当 $L$ 与其补语言 $\overline{L}\coloneqq\Sigma^*\setminus L$ 均图灵可识别（$L\in\mathsf{RE}\cap\mathsf{coRE}$）。
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(1) 将 $M$ 的 $k$ 条纸带内容用分隔符 $\#$ 依次拼接在 $M'$ 的单条纸带上，并对字母表扩充“带点副本” $\dot{a}$（$a\in\Gamma$）以标记各条带当前读写头所在位置。每模拟 $M$ 的一步，单带机 $M'$ 从左至右扫描全部活跃区（总长至多 $O(T(n))$）读出 $k$ 个带点符号并暂存于有限控制状态，再回扫更新写入符号与移动标记；若某条带需扩张则将右侧区段整体右移一格。单步模拟耗时 $O(T(n))$，总时间 $O(T(n)^2)$。
+(1) 将 $M$ 的 $k$ 条纸带内容用分隔符 $\#$ 依次拼接在 $M'$ 的单条纸带上，并对字母表扩充“带点副本” $\dot{a}$（$a\in\Gamma$）以标记各条带当前读写头所在位置（初始化拼接输入带耗时 $O(n)$）。因 $M$ 的活跃区总长始终不超过 $S(n)+k+1=O(S(n))$，故 $M'$ 总空间为 $O(S(n))$。每模拟 $M$ 的一步，$M'$ 从左至右扫描全部活跃区读出 $k$ 个带点符号并暂存于有限控制状态，再回扫更新写入符号与移动标记；若某条带需扩张则将右侧区段整体右移一格。单步模拟耗时 $O(S(n))$，连同初始化总时间为 $O(n+T(n)S(n))=O(T(n)S(n))\subseteq O(T(n)^2)$。
 
 (2) 若 $L\in\mathsf{R}$，翻转判定器的接受与拒绝态即得 $\overline{L}$ 的判定器，故 $L,\overline{L}\in\mathsf{RE}$。反之，设 $M_1, M_2$ 分别识别 $L$ 与 $\overline{L}$。构造判定器 $D$：在输入 $w$ 上交替模拟 $M_1(w)$ 与 $M_2(w)$ 各走一步（双带并行，再按 (1) 化为单带）。因对每个 $w\in\Sigma^*$ 恰有 $w\in L$ 或 $w\in\overline{L}$ 之一成立，$M_1$ 与 $M_2$ 必有一者在有限步内接受；若 $M_1$ 先接受则 $D$ 接受，若 $M_2$ 先接受则 $D$ 拒绝，从而 $D$ 总停机并判定 $L$。
 \end{proof}
@@ -205,7 +205,7 @@ LTL 与 CTL 的表达力互不包含。例如在一个允许无限重试的打�
   \[
     Y \coloneqq \lambda f.\,(\lambda x.\,f(x\,x))(\lambda x.\,f(x\,x)),
   \]
-  直接展开即得 $Y f \to_\beta (\lambda x.\,f(xx))(\lambda x.\,f(xx)) \to_\beta f(Yf)$，从而在无命名语法下实现一般递归。
+  直接展开即得 $Y f \to_\beta (\lambda x.\,f(xx))(\lambda x.\,f(xx)) \to_\beta f\bigl((\lambda x.\,f(xx))(\lambda x.\,f(xx))\bigr) \leftarrow_\beta f(Yf)$，即 $Yf =_\beta f(Yf)$，从而在无命名语法下实现一般递归。
 \end{enumerate}
 \end{definition}
 
@@ -216,7 +216,7 @@ LTL 与 CTL 的表达力互不包含。例如在一个允许无限重试的打�
 \begin{enumerate}
   \item $f$ 是图灵机可计算的；
   \item $f$ 是部分 $\mu$-递归函数；
-  \item $f$ 是无类型 $\lambda$-演算可定义的（即存在闭 $\lambda$-项 $F$ 使 $F\,\underline{n_1}\cdots\underline{n_k}$ 经 $\beta$-归约至范式 $\underline{m}$ 当且仅当 $f(n_1,\dots,n_k)=m$）。
+  \item $f$ 是无类型 $\lambda$-演算可定义的（即存在闭 $\lambda$-项 $F$，当 $f(n_1,\dots,n_k)=m$ 时 $F\,\underline{n_1}\cdots\underline{n_k}$ 经 $\beta$-归约至范式 $\underline{m}$，当 $f(n_1,\dots,n_k)$ 无定义时无 $\beta$-范式）。
 \end{enumerate}
 \end{theorem}
 
@@ -327,7 +327,7 @@ Kleene 递归定理说明任何程序在语法上皆可“获取自身源码”�
 \end{proposition}
 
 \begin{proof}
-若存在全可计算函数 $f$ 使对无穷多 $n$ 有 $S(n)\le f(n)$，不妨先取单调递增的全可计算上界 $g(n)\coloneqq\max_{k\le n} f(k)$，则可由一台图灵机 $M_g$ 计算 $g$。事实上，若能由全可计算函数 $h(n)\ge S(n)$ 对一切 $n$ 给出上界，则判定一台 $n$ 状态机是否在空白带上停机只需模拟至多 $h(n)$ 步，这会直接判定空带停机问题（由 $\mathrm{HALT}_{\mathrm{TM}}$ 归约易知空带停机同样不可判定），矛盾。更精细地，对任意全可计算 $f$，构造仅含 $c_f$ 个状态的常值机先算出 $n$ 再执行 $f(2n)+1$ 步，可证明存在常数 $c$ 使对一切 $n$ 有 $S(n+c) > f(n)$，故 $S(n)$ 最终严格压制任何全可计算函数。已知精确小值有 $S(1)=1, S(2)=6, S(3)=21$（此时 $\Sigma(3)=6$ 在 $13$ 或 $14$ 步达成）与 $S(4)=107$（$\Sigma(4)=13$）。
+首先，若存在全可计算函数 $h(n)\ge S(n)$ 对一切 $n$ 给出上界（特别地若 $S$ 可计算），则判定一台 $n$ 状态机是否在空白带上停机只需模拟至多 $h(n)$ 步，这将直接判定空带停机问题（由 $\mathrm{HALT}_{\mathrm{TM}}$ 归约易知其不可判定），矛盾；故 $S(n)$ 不可计算。进一步地，对任意全可计算函数 $f:\N\to\N$，令单调非降全可计算函数 $g(k)\coloneqq\max_{j\le k} f(j)$。构造含 $n+c_f$ 个状态的单带机（常数 $c_f\ge 1$ 仅依赖 $f$）：先用 $n$ 个状态在空白带上写下 $1^n$，再接入固定状态数 $c_f$ 的子机将 $1^n$ 翻倍为 $1^{2n}$ 并执行超过 $g(2n)$ 步后停机，立得 $S(n+c_f)>g(2n)$ 对所有 $n\ge 1$ 成立。取 $N_0\coloneqq 2c_f$，对一切 $m\ge N_0$ 令 $n\coloneqq m-c_f\ge c_f\ge 1$，则 $2n=2m-2c_f\ge m$，从而 $S(m)=S(n+c_f)>g(2n)\ge g(m)\ge f(m)$。已知精确小值有 $S(1)=1, S(2)=6, S(3)=21$（此时 $\Sigma(3)=6$ 在 $13$ 或 $14$ 步达成）与 $S(4)=107$（$\Sigma(4)=13$）。
 \end{proof}
 
 停机问题远非不可判定性的终点，而是通向无穷阶不可计算谱系的第一级台阶。\term{递归论}（computability / recursion theory）通过算术与解析层级、图灵度及优先权方法精细刻画不可计算问题的相对难度。
@@ -401,7 +401,7 @@ Kleene 递归定理说明任何程序在语法上皆可“获取自身源码”�
 \begin{theorem}[不可压缩性存在定理与 $C(x)$ 的不可计算性]\label{thm:ch11-incompressible}
 \begin{enumerate}
   \item \textbf{不可压缩字符串的存在性与高密度}：对任意长度 $n\ge 1$ 与整数 $c\ge 1$，长度为 $n$ 的 $2^n$ 个二进制串中至少有 $(1 - 2^{-c})2^n$ 个满足 $C(x)\ge n-c$；特别地，对每个 $n\ge 1$ 均存在满足 $C(x)\ge n$ 的\term{不可压缩串}。
-  \item \textbf{$C(x)$ 不可计算}：不存在任何图灵机能对一切输入 $x\in\{0,1\}^*$ 计算出精确值 $C(x)$（事实上，对任何无界递增的全可计算函数 $b(x)$，甚至不存在可计算的非平凡下界函数 $g(x)\le C(x)$ 满足 $\sup_x g(x)=\infty$）。
+  \item \textbf{$C(x)$ 不可计算}：不存在任何图灵机能对一切输入 $x\in\{0,1\}^*$ 计算出精确值 $C(x)$（事实上，甚至不存在满足 $\sup_x g(x)=\infty$ 的全可计算下界函数 $g:\{0,1\}^*\to\N$ 使对所有 $x$ 有 $g(x)\le C(x)$）。
 \end{enumerate}
 \end{theorem}
 
@@ -675,6 +675,6 @@ Fixed Kripke check: safe=true
   \item \label{ex:ch11-4}\med 判定以下两个关于图灵机编码的语言是否可判定，并分别给出严格证明（若不可判定请同时说明能否直接套用 Rice 定理并给出从 $\mathrm{HALT}_{\mathrm{TM}}$ 的显式归约）：
   (a) $L_{\mathrm{reg}} \coloneqq \{\langle M\rangle : L(M)\text{ 是正则语言}\}$；
   (b) $L_{100} \coloneqq \{\langle M\rangle : M\text{ 在空输入 }\varepsilon\text{ 上前 }100\text{ 步内访问过指定状态 }q^*\}$。
-  \item \label{ex:ch11-5}\hard 设 $U$ 为命题~\ref{prop:ch11-invariance} 中的加法最优通用机，构造非最优通用机 $V$：仅接受每个比特均成对重复的输入程序 $p_1 p_1 p_2 p_2\cdots p_k p_k$，解码出 $p=p_1\cdots p_k$ 后模拟 $U(p)$（其余输入均不停机）。证明 $C_V(x)=2C_U(x)$，并证明差值 $C_V(x)-C_U(x)$ 在 $x\in\{0,1\}^*$ 上无界。进一步证明：若 $S(n)$ 为忙碌海狸步数函数，则对任意全可计算函数 $f:\N\to\N$，存在常数 $c_f$ 使对所有 $n\ge 1$ 有 $S(n+c_f) > f(n)$（且由此推出 $\lim_{n\to\infty} S(n)/f(n)=\infty$）。
+  \item \label{ex:ch11-5}\hard 设 $U$ 为命题~\ref{prop:ch11-invariance} 中的加法最优通用机，构造非最优通用机 $V$：仅接受每个比特均成对重复的输入程序 $p_1 p_1 p_2 p_2\cdots p_k p_k$，解码出 $p=p_1\cdots p_k$ 后模拟 $U(p)$（其余输入均不停机）。证明 $C_V(x)=2C_U(x)$，并证明差值 $C_V(x)-C_U(x)$ 在 $x\in\{0,1\}^*$ 上无界。进一步证明：若 $S(n)$ 为忙碌海狸步数函数，则对任意正整数值全可计算函数 $f:\N\to\N_+$，存在常数 $c_f$ 使对所有 $n\ge 1$ 有 $S(n+c_f) > f(n)$（且由此推出 $\lim_{n\to\infty} S(n)/f(n)=\infty$）。
   \item \label{ex:ch11-6}\codeex 编写自包含 Rust 程序完成两项验证：(1) 用 Moore 分划细化算法对二进制模 $5$ 与一个故意冗余的 $10$ 状态模 $5$ DFA 作极小化，实测二者均化简为 $5$ 个等价类并验证可区分后缀；(2) 扩展本节嵌套 DFS 模型检验器，在 $4$ 状态打印任务模型（$0$ 等待 $\to 1$ 处理 $\to \{2\text{ 缺纸},3\text{ 完成}\}$，$2\to 1$，$3\to 3$）上检出 $\mathrm{G}(\text{start}\to\mathrm{F}\,\text{done})$ 的无限重试套索反例，再将重试上限改为至多 $1$ 次（增设状态 $4$，$2\to 4\to 3$）并验证反例消失。
 \end{exercises}

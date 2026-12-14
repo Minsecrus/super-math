@@ -39,7 +39,7 @@
 则：
 \begin{enumerate}
   \item $\widehat{I}_N^{\mathrm{IS}}$ 严格无偏，其单样本方差为 $\sigma_q^2 \coloneqq \int \frac{f(x)^2 p(x)^2}{q(x)}\,\dd x - I^2$；
-  \item 在所有合法提议密度中，极小化 $\sigma_q^2$ 的\textbf{唯一最优提议密度}为
+  \item 当 $\E_p[|f(X)|]>0$ 时，在所有合法提议密度中极小化 $\sigma_q^2$ 的\textbf{唯一最优提议密度}为
   \begin{equation}\label{eq:ch10-is-qstar}
     q^*(x) = \frac{|f(x)|\,p(x)}{\int |f(t)|\,p(t)\,\dd t},
   \end{equation}
@@ -88,7 +88,7 @@
   \qquad
   \frac{\mathrm{ESS}}{N} \approx \left(\frac{2\sigma^2 - 1}{\sigma^4}\right)^{d/2}.
 \end{equation}
-由于不等式 $\sigma^4 - (2\sigma^2 - 1) = (\sigma^2 - 1)^2 > 0$（对一切 $\sigma \neq 1$），底数严格小于 $1$，有效样本占比必随维数 $d$ \textbf{指数衰减}。例如仅 $20\%$ 的标准差偏差（$\sigma = 1.2$），在 $d=100$ 维下即有 $\frac{\mathrm{ESS}}{N} \approx (1.88/2.0736)^{50} \approx 7.4\times 10^{-3}$；若 $\sigma = 1.5$、$d=100$，则 $\frac{\mathrm{ESS}}{N} \approx 9.5\times 10^{-9}$——一亿个样本的有效信息量不足一个样本。
+由于不等式 $\sigma^4 - (2\sigma^2 - 1) = (\sigma^2 - 1)^2 > 0$（对一切 $\sigma \neq 1$），底数严格小于 $1$，有效样本占比必随维数 $d$ \textbf{指数衰减}。例如仅 $20\%$ 的标准差偏差（$\sigma = 1.2$），在 $d=100$ 维下即有 $\frac{\mathrm{ESS}}{N} \approx (1.88/2.0736)^{50} \approx 7.4\times 10^{-3}$；若 $\sigma = 1.5$、$d=100$，则 $\frac{\mathrm{ESS}}{N} \approx 9.7\times 10^{-9}$——一亿个样本的有效信息量不足一个样本。
 \end{example}
 
 与改变抽样分布的重要性采样不同，\term{控制变量}、\term{对偶变量}与\term{分层抽样}在不改变目标分布的前提下利用先验解析信息与对称性安全降噪。
@@ -169,9 +169,9 @@
 
 \textbf{第一步：确定最细层数 $L$}。选最小非负整数 $L$ 使 $c_1 2^{-\alpha L} \le \varepsilon/\sqrt{2}$，即
 \[
-  L \coloneqq \left\lceil \frac{\log_2(\sqrt{2} c_1 \varepsilon^{-1})}{\alpha} \right\rceil,
+  L \coloneqq \max\!\left\{0,\ \left\lceil \frac{\log_2(\sqrt{2} c_1 \varepsilon^{-1})}{\alpha} \right\rceil\right\},
 \]
-由此立得 $(\E[P_L - P])^2 \le \frac{1}{2}\varepsilon^2$，且 $2^{\alpha L} \le 2^\alpha \sqrt{2} c_1 \varepsilon^{-1}$。
+由此立得 $(\E[P_L - P])^2 \le \frac{1}{2}\varepsilon^2$，且由 $\varepsilon<e^{-1}<1$ 有 $2^{\alpha L} \le \max(1,\, 2^\alpha \sqrt{2} c_1)\,\varepsilon^{-1}$。
 
 \textbf{第二步：最优样本分配}。先将 $N_\ell$ 放宽为正实数，极小化成本 $\sum_{\ell=0}^L N_\ell C_\ell$ 且满足 $\sum_{\ell=0}^L V_\ell / N_\ell \le \frac{1}{2}\varepsilon^2$。由 Cauchy--Schwarz 不等式：
 \[
@@ -180,18 +180,18 @@
   \le \left(\sum_{\ell=0}^{L} \frac{V_\ell}{N_\ell}\right)
       \left(\sum_{\ell=0}^{L} N_\ell C_\ell\right),
 \]
-等号成立当且仅当 $N_\ell$ 正比于 $\sqrt{V_\ell / C_\ell}$。记 $S_L \coloneqq \sum_{j=0}^L \sqrt{V_j C_j}$，取向上取整的整数样本量
+对 $V_\ell, C_\ell > 0$，等号成立当且仅当 $N_\ell$ 正比于 $\sqrt{V_\ell / C_\ell}$。为避免个别层出现 $V_\ell = 0$ 导致 $N_\ell = 0$ 或除零，改用严格正上界 $\widetilde{V}_\ell \coloneqq c_2 2^{-\beta\ell}$、$\widetilde{C}_\ell \coloneqq c_3 2^{\gamma\ell}$ 并记 $S_L \coloneqq \sum_{j=0}^L \sqrt{\widetilde{V}_j \widetilde{C}_j} > 0$，取向上取整的正整数样本量
 \[
-  N_\ell \coloneqq \left\lceil 2\varepsilon^{-2} S_L \sqrt{\frac{V_\ell}{C_\ell}} \right\rceil.
+  N_\ell \coloneqq \left\lceil 2\varepsilon^{-2} S_L \sqrt{\frac{\widetilde{V}_\ell}{\widetilde{C}_\ell}} \right\rceil \ge 1.
 \]
-代入抽样方差立得 $\sum_{\ell=0}^L \frac{V_\ell}{N_\ell} \le \frac{\varepsilon^2}{2 S_L}\sum_{\ell=0}^L \sqrt{V_\ell C_\ell} = \frac{1}{2}\varepsilon^2$，故总均方误差 $\mathrm{MSE} \le \frac{1}{2}\varepsilon^2 + \frac{1}{2}\varepsilon^2 = \varepsilon^2$。
+代入抽样方差立得 $\sum_{\ell=0}^L \frac{V_\ell}{N_\ell} \le \sum_{\ell=0}^L \frac{\widetilde{V}_\ell}{N_\ell} \le \frac{\varepsilon^2}{2 S_L}\sum_{\ell=0}^L \sqrt{\widetilde{V}_\ell \widetilde{C}_\ell} = \frac{1}{2}\varepsilon^2$，故总均方误差 $\mathrm{MSE} \le \frac{1}{2}\varepsilon^2 + \frac{1}{2}\varepsilon^2 = \varepsilon^2$。
 
-\textbf{第三步：三区态总成本估计}。由 $\lceil x \rceil \le x + 1$，总成本上界为
+\textbf{第三步：三区态总成本估计}。由 $\lceil x \rceil \le x + 1$ 与 $C_\ell \le \widetilde{C}_\ell$，总成本上界为
 \[
   C_{\mathrm{tot}} = \sum_{\ell=0}^{L} N_\ell C_\ell
   \le 2\varepsilon^{-2} S_L^2 + \sum_{\ell=0}^{L} C_\ell.
 \]
-先估计取整余项 $\sum_{\ell=0}^L C_\ell \le c_3 \sum_{\ell=0}^L 2^{\gamma\ell} = O(2^{\gamma L}) = O(\varepsilon^{-\gamma/\alpha})$；因题设 $\alpha \ge \frac{1}{2}\min(\beta,\gamma)$，容易验证 $\gamma/\alpha \le 2 + \max(0, \gamma-\beta)/\alpha$，故取整余项永远不超过主项 $2\varepsilon^{-2} S_L^2$ 的阶数。现估计关键几何级数 $S_L \le \sqrt{c_2 c_3}\sum_{\ell=0}^L 2^{(\gamma - \beta)\ell / 2}$：
+先估计取整余项 $\sum_{\ell=0}^L C_\ell \le c_3 \sum_{\ell=0}^L 2^{\gamma\ell} = O(2^{\gamma L}) = O(\varepsilon^{-\gamma/\alpha})$；因题设 $\alpha \ge \frac{1}{2}\min(\beta,\gamma)$，容易验证 $\gamma/\alpha \le 2 + \max(0, \gamma-\beta)/\alpha$，故取整余项永远不超过主项 $2\varepsilon^{-2} S_L^2$ 的阶数。现估计关键几何级数 $S_L = \sqrt{c_2 c_3}\sum_{\ell=0}^L 2^{(\gamma - \beta)\ell / 2}$：
 \begin{itemize}
   \item 当 $\beta > \gamma$ 时，公比 $2^{-(\beta-\gamma)/2} < 1$，级数一致有界 $S_L \le \frac{\sqrt{c_2 c_3}}{1 - 2^{-(\beta-\gamma)/2}} = O(1)$，故 $C_{\mathrm{tot}} = O(\varepsilon^{-2})$；
   \item 当 $\beta = \gamma$ 时，每项为 $1$，故 $S_L \le \sqrt{c_2 c_3}(L+1) = O(\log \varepsilon^{-1})$，平方得 $C_{\mathrm{tot}} = O(\varepsilon^{-2}(\log\varepsilon)^2)$；

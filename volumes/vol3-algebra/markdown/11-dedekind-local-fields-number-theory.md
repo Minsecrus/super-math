@@ -167,7 +167,7 @@ $$
 \sum_{\lambda\in\Lambda}\operatorname{vol}\bigl((S - \lambda)\cap F\bigr) = \operatorname{vol}(S) > \operatorname{vol}(F),
 $$
 
-  故存在 $\lambda \neq \mu$ 使 $(S - \lambda)\cap(S - \mu) \neq \emptyset$，即 $x - \lambda = y - \mu$，$x, y \in S$。于是 $0 \neq \lambda - \mu = x - y = \frac12(2x) + \frac12(-2y) \in X$，因为 $2x, -2y \in X$ 且 $X$ 凸。若 $X$ 紧且只有 $\geq$，对每个 $\varepsilon > 0$，$(1+\varepsilon)X$ 含非零格点；这些格点都落在紧集 $2X$ 中，只有有限个，故某个非零格点属于一切 $(1+\varepsilon)X$，从而属于闭集 $X$。 $\blacksquare$
+  故存在 $\lambda \neq \mu$ 使 $(S - \lambda)\cap(S - \mu) \neq \emptyset$，即 $x - \lambda = y - \mu$，$x, y \in S$。于是 $0 \neq \lambda - \mu = x - y = \frac12(2x) + \frac12(-2y) \in X$，因为 $2x, -2y \in X$ 且 $X$ 凸。若 $X$ 紧且只有 $\geq$，对每个 $0 < \varepsilon \leq 1$，$(1+\varepsilon)X$ 含非零格点；因 $0 \in X$ 且 $X$ 凸，这些格点都落在紧集 $2X$ 中，只有有限个，故某个非零格点属于一切 $(1+\varepsilon)X$（$0 < \varepsilon \leq 1$），从而属于闭集 $X$。 $\blacksquare$
 
 Minkowski 凸体定理给出格中最短非零向量长度的上界，其在格密码中的应用见卷五·第 20 章。
 
@@ -232,7 +232,7 @@ $$
 p_k = a_k p_{k-1} + p_{k-2}, \qquad q_k = a_k q_{k-1} + q_{k-2} \quad (k \ge 0).
 $$
 
-由矩阵乘法 $\left(\begin{smallmatrix} p_k & p_{k-1}\\ q_k & q_{k-1}\end{smallmatrix}\right) = \prod_{j=0}^k \left(\begin{smallmatrix} a_j & 1\\ 1 & 0\end{smallmatrix}\right)$ 取行列式得 $p_k q_{k-1} - p_{k-1} q_k = (-1)^{k-1}$，故 $\gcd(p_k, q_k) = 1$；且对无理数 $\alpha$ 有 $|\alpha - p_k/q_k| < 1/(q_k q_{k+1}) < 1/q_k^2$。经典 Lagrange 定理（证明从略）断言：实无理数 $\alpha$ 的连分数最终周期当且仅当 $\alpha$ 是二次无理数；特别地，对非平方正整数 $d$，$\sqrt d = [a_0; \overline{a_1, \dots, a_\ell}]$ 的渐近分数满足 $p_{\ell-1}^2 - d q_{\ell-1}^2 = (-1)^\ell$，直接给出例 11.29 中 Pell 方程的基本解。
+由矩阵乘法 $\left(\begin{smallmatrix} p_k & p_{k-1}\\ q_k & q_{k-1}\end{smallmatrix}\right) = \prod_{j=0}^k \left(\begin{smallmatrix} a_j & 1\\ 1 & 0\end{smallmatrix}\right)$ 取行列式得 $p_k q_{k-1} - p_{k-1} q_k = (-1)^{k-1}$，故 $\gcd(p_k, q_k) = 1$；且对无理数 $\alpha$ 有 $|\alpha - p_k/q_k| < 1/(q_k q_{k+1}) \le 1/q_k^2$。经典 Lagrange 定理（证明从略）断言：实无理数 $\alpha$ 的连分数最终周期当且仅当 $\alpha$ 是二次无理数；特别地，对非平方正整数 $d$，$\sqrt d = [a_0; \overline{a_1, \dots, a_\ell}]$ 的渐近分数满足 $p_{\ell-1}^2 - d q_{\ell-1}^2 = (-1)^\ell$，直接给出例 11.29 中 Pell 方程的基本解。
 
 对于一般实数，有理逼近的普遍上界由 Dirichlet 给出，而代数数难以被有理数过快逼近的性质则构成判别超越数的基础。
 
@@ -286,7 +286,7 @@ $$
   设 $L/K$ Galois，$G = \operatorname{Gal}(L/K)$。$\sigma \in G$ 保持 ${\mathcal{O}}_L$ 与 ${\mathfrak{p}}{\mathcal{O}}_L$，故置换 $\{{\mathfrak{P}}_i\}$。若某个 $\mathfrak{Q} \mid {\mathfrak{p}}$ 不在 ${\mathfrak{P}}$ 的轨道 $\{\sigma{\mathfrak{P}}\}$ 中，由中国剩余定理取 $\beta \in \mathfrak{Q}$ 使 $\beta \equiv 1 \pmod{\sigma{\mathfrak{P}}}$ 对一切 $\sigma$ 成立。则 $\operatorname{N}_{L/K}(\beta) = \prod_\sigma\sigma(\beta) \in \mathfrak{Q}\cap{\mathcal{O}}_K = {\mathfrak{p}} \subseteq {\mathfrak{P}}$，素理想 ${\mathfrak{P}}$ 含某个 $\sigma(\beta)$，即 $\beta \in \sigma^{-1}{\mathfrak{P}}$，矛盾。$\sigma$ 把 ${\mathfrak{p}}{\mathcal{O}}_L$ 的分解变为自身的分解，并诱导 ${\mathcal{O}}_L/{\mathfrak{P}} \cong {\mathcal{O}}_L/\sigma{\mathfrak{P}}$，故各 $e_i$、$f_i$ 分别相等。 $\blacksquare$
 
 > [!IMPORTANT] 定理 11.35（Dedekind–Kummer）
-> 设 $K = {\mathbb{Q}}(\alpha)$，$\alpha \in {\mathcal{O}}_K$ 的极小多项式为 $f \in {\mathbb{Z}}[x]$，素数 $p \nmid [{\mathcal{O}}_K : {\mathbb{Z}}[\alpha]]$。设 $\bar f = \prod_{i=1}^g\bar g_i^{e_i}$ 是 ${\mathbb{F}}_p[x]$ 中的分解（$\bar g_i$ 互异、首一、不可约），$g_i \in {\mathbb{Z}}[x]$ 为其提升。则 ${\mathfrak{P}}_i = (p, g_i(\alpha))$ 是互异的素理想，
+> 设 $K = {\mathbb{Q}}(\alpha)$，$\alpha \in {\mathcal{O}}_K$ 的极小多项式为 $f \in {\mathbb{Z}}[x]$，素数 $p \nmid [{\mathcal{O}}_K : {\mathbb{Z}}[\alpha]]$。设 $\bar f = \prod_{i=1}^g\bar g_i^{e_i}$ 是 ${\mathbb{F}}_p[x]$ 中的分解（$\bar g_i$ 互异、首一、不可约），$g_i \in {\mathbb{Z}}[x]$ 为其首一提升。则 ${\mathfrak{P}}_i = (p, g_i(\alpha))$ 是互异的素理想，
 >
 > $$
 > p{\mathcal{O}}_K = {\mathfrak{P}}_1^{e_1}\cdots{\mathfrak{P}}_g^{e_g},\qquad [{\mathcal{O}}_K/{\mathfrak{P}}_i : {\mathbb{F}}_p] = \deg g_i.
@@ -552,7 +552,7 @@ $$
 证明从略：关键在于对每个理想类计数范数不超过 $x$ 的整理想，借助对数嵌入的基本区域把它化为格点计数，主项系数为 $2^{r_1}(2\pi)^{r_2}R_K/(w_K|d_K|^{1/2})$，与类无关，乘以 $h_K$ 即得留数。$K = {\mathbb{Q}}$ 时得 $\zeta$ 的留数 $1$（卷二·第 8 章）。对 $K = {\mathbb{Q}}(i)$，由例 11.39(1)，$p \equiv 1 \pmod 4$ 的 Euler 因子为 $(1 - p^{-s})^{-2}$，$p \equiv 3$ 的为 $(1 - p^{-2s})^{-1}$，$p = 2$ 的为 $(1 - 2^{-s})^{-1}$，故 $\zeta_{{\mathbb{Q}}(i)}(s) = \zeta(s)L(s, \chi_{-4})$，$\chi_{-4}$ 为模 $4$ 的非平凡特征标。留数为 $L(1, \chi_{-4}) = 1 - \frac13 + \frac15 - \cdots = \frac\pi4$，公式右端为 $\frac{2\pi\cdot 1\cdot 1}{4\cdot 2} = \frac\pi4$。一般虚二次域给出 Dirichlet 类数公式 $h_K = \frac{w_K|d_K|^{1/2}}{2\pi}L(1, \chi_{d_K})$。
 
 > **注 11.62（Tate 论文与 Adèle 调和分析）**：
-  借助 Adèle 环 ${\mathbb{A}}_K$ 与 Idèle 群 ${\mathbb{A}}_K^\times$（定义 11.52），**Tate 论文**（Tate's thesis）用局部紧阿贝尔群上的 Fourier 分析（卷二·第 9 章）统一给出 $\zeta_K(s)$ 与一般 Hecke $L$-函数 $L(s, \chi)$ 的亚纯延拓、函数方程与留数。固定非平凡加法特征标 $\psi = \prod_v \psi_v \colon {\mathbb{A}}_K/K \to S^1$，则 ${\mathbb{A}}_K$ 自对偶且 $K^\perp = K$，故对 Bruhat–Schwartz 函数 $f = \prod_v f_v \in \mathcal{S}({\mathbb{A}}_K)$ 成立 Adèle Poisson 求和公式 $\sum_{x \in K} f(x) = \sum_{x \in K} \widehat f(x)$。对 Idèle 类特征标（Hecke 特征标）$\chi \colon {\mathbb{A}}_K^\times/K^\times \to {\mathbb{C}}^\times$，在 $\operatorname{Re} s > 1$ 时定义整体 zeta 积分
+  借助 Adèle 环 ${\mathbb{A}}_K$ 与 Idèle 群 ${\mathbb{A}}_K^\times$（定义 11.52），**Tate 论文**（Tate's thesis）用局部紧阿贝尔群上的 Fourier 分析（卷二·第 9 章）统一给出 $\zeta_K(s)$ 与一般 Hecke $L$-函数 $L(s, \chi)$ 的亚纯延拓、函数方程与留数。固定非平凡加法特征标 $\psi = \prod_v \psi_v \colon {\mathbb{A}}_K/K \to S^1$，则 ${\mathbb{A}}_K$ 自对偶且 $K^\perp = K$，故对 Bruhat–Schwartz 函数 $f = \prod_v f_v \in \mathcal{S}({\mathbb{A}}_K)$ 成立 Adèle Poisson 求和公式 $\sum_{x \in K} f(x) = \sum_{x \in K} \widehat f(x)$。对酉 Idèle 类特征标（酉 Hecke 特征标）$\chi \colon {\mathbb{A}}_K^\times/K^\times \to S^1$，在 $\operatorname{Re} s > 1$ 时定义整体 zeta 积分
   
 $$
 Z(f, \chi, s) \coloneqq \int_{{\mathbb{A}}_K^\times} f(x)\,\chi(x)\,|x|_{{\mathbb{A}}_K}^s\, d^\times x,
@@ -580,7 +580,7 @@ $$
   \end{aligned}
 $$
 
-并且有限 Abel 扩张与 $C_K$ 中有限指数开子群之间构成反序双射（存在性定理，证明从略，需要第 6.1 节群上同调与 Idèle 类群的 Tate 上同调计算）。三个特例说明其内容。(a) 取 $\mathfrak{f} = 1$（对应开子群 $K^\times U_K$，结合命题 11.53(3)）：$K$ 的极大不分歧 Abel 扩张 $H$（**Hilbert 类域**，Hilbert class field）满足 $\operatorname{Gal}(H/K) \cong \operatorname{Cl}(K)$，且 ${\mathfrak{p}}$ 在 $H$ 中完全分裂当且仅当 ${\mathfrak{p}}$ 是主理想。对 $K = {\mathbb{Q}}(\sqrt{-5})$，$H = K(i)$，于是 $p = a^2 + 5b^2$ 当且仅当 $p$ 在 ${\mathbb{Q}}(\sqrt{-5}, i)$ 中完全分裂，即 $\bigl(\frac{-1}p\bigr) = \bigl(\frac{-5}p\bigr) = 1$，$p \equiv 1, 9 \pmod{20}$。(b) $K = {\mathbb{Q}}$：Kronecker–Weber 定理断言 ${\mathbb{Q}}$ 的每个 Abel 扩张含于某个 ${\mathbb{Q}}(\zeta_m)$，此时 Artin 映射就是 $({\mathbb{Z}}/m)^\times \cong \operatorname{Gal}({\mathbb{Q}}(\zeta_m)/{\mathbb{Q}})$，$p \mapsto \sigma_p$。(c) 局部类域论：对局部域的有限 Abel 扩张 $L_w/K_v$，$K_v^\times/\operatorname{N}(L_w^\times) \cong \operatorname{Gal}(L_w/K_v)$。非 Abel 情形的推广是 Langlands 纲领（第 18.3 节）。二次互反律是 (b) 的最简单情形，下面用分圆域给出完整证明。
+并且有限 Abel 扩张与 $C_K$ 中有限指数开子群之间构成反序双射（存在性定理，证明从略，需要第 6.1 节群上同调与 Idèle 类群的 Tate 上同调计算）。三个特例说明其内容。(a) 取 $\mathfrak{f} = 1$（对应开子群 $K^\times U_K$，结合命题 11.53(3)）：$K$ 的极大不分歧 Abel 扩张 $H$（**Hilbert 类域**，Hilbert class field）满足 $\operatorname{Gal}(H/K) \cong \operatorname{Cl}(K)$，且 ${\mathfrak{p}}$ 在 $H$ 中完全分裂当且仅当 ${\mathfrak{p}}$ 是主理想。对 $K = {\mathbb{Q}}(\sqrt{-5})$，$H = K(i)$，于是对奇素数 $p \neq 5$，$p = a^2 + 5b^2$ 当且仅当 $p$ 在 ${\mathbb{Q}}(\sqrt{-5}, i)$ 中完全分裂，即 $\bigl(\frac{-1}p\bigr) = \bigl(\frac{-5}p\bigr) = 1$，$p \equiv 1, 9 \pmod{20}$。(b) $K = {\mathbb{Q}}$：Kronecker–Weber 定理断言 ${\mathbb{Q}}$ 的每个 Abel 扩张含于某个 ${\mathbb{Q}}(\zeta_m)$，此时 Artin 映射就是 $({\mathbb{Z}}/m)^\times \cong \operatorname{Gal}({\mathbb{Q}}(\zeta_m)/{\mathbb{Q}})$，$p \mapsto \sigma_p$。(c) 局部类域论：对局部域的有限 Abel 扩张 $L_w/K_v$，$K_v^\times/\operatorname{N}(L_w^\times) \cong \operatorname{Gal}(L_w/K_v)$。非 Abel 情形的推广是 Langlands 纲领（第 18.3 节）。二次互反律是 (b) 的最简单情形，下面用分圆域给出完整证明。
 
 > [!IMPORTANT] 定理 11.64（二次互反律）
 > 对互异的奇素数 $p, q$，$\bigl(\frac qp\bigr)\bigl(\frac pq\bigr) = (-1)^{\frac{p-1}2\cdot\frac{q-1}2}$。

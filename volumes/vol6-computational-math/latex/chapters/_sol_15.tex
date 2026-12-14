@@ -120,7 +120,7 @@ Bernstein 界比 Hoeffding 界锐利超过 $1000$ 倍：因为 Hoeffding 引理�
   = \frac{d + 2 + n - 1}{n}
   = 1 + \frac{d + 1}{n}.
 \]
-当 $d/n = c$ 时，它等于 $1 + c + \frac{1}{n}$，精确比 Marchenko--Pastur 极限二阶矩 $1+c$ 多出一个 $O(1/n)$ 的有限样本正偏差项（源于高斯四阶累积量与对角自交互项）。
+当 $d/n = c$ 时，它等于 $1 + c + \frac{1}{n}$，精确比 Marchenko--Pastur 极限二阶矩 $1+c$ 多出一个 $O(1/n)$ 的有限样本正偏差项（源于高斯四阶矩 $\E[Z_a^4]=3$ 与同列对角自交互项；高斯四阶累积量本身为零）。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch15-6}]

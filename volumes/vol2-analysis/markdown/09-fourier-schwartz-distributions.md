@@ -399,7 +399,7 @@ $$
 >   （特别地，$\mu(\widehat{G}) = f(0)$，当 $f(0) = 1$ 时 $\mu$ 为概率测度；在 $G = \mathbb{R}^n$ 上即 $f(x) = \int_{\mathbb{R}^n} e^{2\pi i x\cdot\xi}\,\mathrm{d}\mu(\xi)$）。
 
 **证明核心路径.** **充分性**直接检验：$\sum_{j,k} c_j \bar{c}_k f(x_j - x_k) = \int_{\widehat{G}} \bigl|\sum_j c_j \chi(x_j)\bigr|^2\,\mathrm{d}\mu(\chi) \ge 0$，且由控制收敛知 $f$ 连续。
-  **必要性**将群卷积代数接入第 13 章交换 Banach 代数与 GNS 框架：对任意 $\varphi \in L^1(G)$，由正定性（用 Riemann 和逼近）得 $\Lambda_f(\varphi^* * \varphi) \coloneqq \iint f(x - y)\varphi(x)\overline{\varphi(y)}\,\mathrm{d} x\,\mathrm{d} y \ge 0$，其中 $\varphi^*(x) = \overline{\varphi(-x)}$。因此 $\Lambda_f(\varphi) \coloneqq \int_G f(x)\varphi(-x)\,\mathrm{d} x$ 定义了交换 Banach $*$-代数 $L^1(G)$（其极大理想空间恰为 $\widehat{G}$）上的连续正线性泛函，满足 $|\Lambda_f(\varphi)| \le f(0)\|\widehat{\varphi}\|_\infty$（借 $C^*(G) \cong C_0(\widehat{G})$ 的 Gelfand 表示或 Krein–Milman 极点分解）。由第 5 章 Riesz–Markov–Kakutani 表示定理 5.18，存在唯一有限正 Borel 测度 $\mu$ 于 $\widehat{G}$ 上使 $\int_G f(x)\varphi(-x)\,\mathrm{d} x = \int_{\widehat{G}} \widehat{\varphi}(\chi)\,\mathrm{d}\mu(\chi)$；利用 Fubini 换序与 $f$ 的连续性即证 $f(x) = \int_{\widehat{G}} \chi(x)\,\mathrm{d}\mu(\chi)$。 $\blacksquare$
+  **必要性**将群卷积代数接入第 13 章交换 Banach 代数与 GNS 框架：定义 $\Lambda_f(\varphi) \coloneqq \int_G f(x)\varphi(-x)\,\mathrm{d} x$ 与对合 $\varphi^*(x) \coloneqq \overline{\varphi(-x)}$；对任意 $\varphi \in L^1(G)$，作变量替换并由正定性（用 Riemann 和逼近）得 $\Lambda_f(\varphi^* * \varphi) = \iint_{G \times G} f(x - y)\overline{\varphi(x)}\varphi(y)\,\mathrm{d} x\,\mathrm{d} y \ge 0$。因此 $\Lambda_f$ 定义了交换 Banach $*$-代数 $L^1(G)$（其极大理想空间恰为 $\widehat{G}$）上的连续正线性泛函，满足 $|\Lambda_f(\varphi)| \le f(0)\|\widehat{\varphi}\|_\infty$（借 $C^*(G) \cong C_0(\widehat{G})$ 的 Gelfand 表示或 Krein–Milman 极点分解）。由第 5 章 Riesz–Markov–Kakutani 表示定理 5.18，存在唯一有限正 Borel 测度 $\mu$ 于 $\widehat{G}$ 上使 $\int_G f(x)\varphi(-x)\,\mathrm{d} x = \int_{\widehat{G}} \widehat{\varphi}(\chi)\,\mathrm{d}\mu(\chi)$；利用 Fubini 换序与 $f$ 的连续性即证 $f(x) = \int_{\widehat{G}} \chi(x)\,\mathrm{d}\mu(\chi)$。 $\blacksquare$
 
 > **注 9.17（Laplace/Mellin 变换与径向 Fourier 变换下的 Bessel 函数与球谐函数）**：
   
@@ -416,7 +416,7 @@ $$
 
 ### 9.3.1 缓增分布 $\mathcal{S}'(\mathbb{R}^n)$、广义导数与分布 Fourier 变换
 
-记 $\mathcal{D}(\mathbb{R}^n)$ 为赋予紧支一致收敛拓扑的 $C_c^\infty(\mathbb{R}^n)$，其连续对偶 $\mathcal{D}'(\mathbb{R}^n)$ 为一般**分布空间**。为了在其上自然地定义 Fourier 变换，我们把测试空间放宽为 $\mathcal{S}(\mathbb{R}^n)$，从而对偶空间相应收紧为“无穷远处多项式缓增”的分布：
+记 $\mathcal{D}(\mathbb{R}^n)$ 为赋予严格诱导极限拓扑（其序列收敛要求支集含于某公共紧集且函数及各阶偏导数一致收敛）的 $C_c^\infty(\mathbb{R}^n)$，其连续对偶 $\mathcal{D}'(\mathbb{R}^n)$ 为一般**分布空间**。为了在其上自然地定义 Fourier 变换，我们把测试空间放宽为 $\mathcal{S}(\mathbb{R}^n)$，从而对偶空间相应收紧为“无穷远处多项式缓增”的分布：
 
 > [!NOTE] 定义 9.18（缓增分布、广义导数与分布 Fourier 变换）
 > 连续线性泛函 $u : \mathcal{S}(\mathbb{R}^n) \to \mathbb{C}$ 称为 **缓增分布**（tempered distribution），全体记为 $\mathcal{S}'(\mathbb{R}^n)$（记号 $\langle u, \varphi\rangle \coloneqq u(\varphi)$）。连续性等价于：存在 $C > 0$ 与 $N \in \mathbb{N}_0$ 使

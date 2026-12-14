@@ -97,7 +97,7 @@ $$
 >
 > 1. **Ryll–Nardzewski 定理**：$T$ 是 $\aleph_0$-范畴的，当且仅当对一切 $n\ge 1$，完备 $n$-型空间 $S_n(T)$ 有限（等价地，每个 $n$ 上仅有有限个不等价的 $n$-元公式；典型范例是无端点稠密全序理论 $\mathrm{DLO}$，Cantor 往返论证给出其唯一可数模型 $({\mathbb{Q}},<)$）。
 > 2. **Morley 范畴性定理**：若 $T$ 对*某一个*不可数基数 $\kappa$ 是 $\kappa$-范畴的，则 $T$ 对*一切*不可数基数 $\lambda$ 均为 $\lambda$-范畴的（例如特征 $p$ 代数闭域理论 $\mathrm{ACF}_p$ 并非 $\aleph_0$-范畴，但对任意不可数基数 $\kappa$ 均由超越次数唯一决定同构型，参见卷三·第 7 章）。
-> 3. **稳定性与 $o$-极小性**：在 Shelah 分类理论中，称 $T$ 为**$\kappa$-稳定的**，若对任意模型 $\mathcal{M}\models T$ 及基数 $\le\kappa$ 的参数集 $A\subseteq M$，带参数 $1$-型空间满足 $|S_1(A)|\le\kappa$；稳定性等价于禁止一阶公式在模型内定义无限线性序（如 $\mathrm{ACF}_p$ 稳定而 $\mathrm{DLO},\mathrm{PA}$ 不稳定）。在不稳定的有序结构一侧，若稠密线性序结构 $(M,<,\dots)$ 中一切带参数一阶可定义的一元子集皆为有限个点与开区间之并，则称其为**$o$-极小结构**（$o$-minimal structure）：例如实闭域 $({\mathbb{R}},0,1,+,\cdot,<)$ 由 Tarski–Seidenberg 量词消去（命题 10.12(2)）具备 $o$-极小性，其全部高维可定义集享有胞腔分解与驯顺拓扑性质，彻底排除了 ${\mathbb{Z}}\subset{\mathbb{R}}$ 等病理离散集的出现。
+> 3. **稳定性与 $o$-极小性**：在 Shelah 分类理论中，称 $T$ 为**$\kappa$-稳定的**，若对任意模型 $\mathcal{M}\models T$ 及基数 $\le\kappa$ 的参数集 $A\subseteq M$，带参数 $1$-型空间满足 $|S_1(A)|\le\kappa$；若存在无限基数 $\kappa$ 使 $T$ 为 $\kappa$-稳定，则称 $T$ 为**稳定的**。稳定性等价于禁止**序性质**（即不存在一阶公式 $\varphi(\bar{x},\bar{y})$ 与模型 $\mathcal{M}\models T$ 中的无穷元组序列 $\{\bar{a}_i\}_{i<\omega}$ 使得 $\mathcal{M}\models\varphi(\bar{a}_i,\bar{a}_j)\iff i<j$；如 $\mathrm{ACF}_p$ 稳定，而 $\mathrm{DLO},\mathrm{PA}$ 以及不能一阶定义无限线性序的随机图理论均不稳定）。在不稳定的有序结构一侧，若稠密线性序结构 $(M,<,\dots)$ 中一切带参数一阶可定义的一元子集皆为有限个点与开区间之并，则称其为**$o$-极小结构**（$o$-minimal structure）：例如实闭域 $({\mathbb{R}},0,1,+,\cdot,<)$ 由 Tarski–Seidenberg 量词消去（命题 10.12(2)）具备 $o$-极小性，其全部高维可定义集享有胞腔分解与驯顺拓扑性质，彻底排除了 ${\mathbb{Z}}\subset{\mathbb{R}}$ 等病理离散集的出现。
 
 ## 10.2 Gentzen 矢列演算切消、量词消去与 `DPLL(T)` SMT
 
@@ -172,12 +172,12 @@ flowchart LR
 当研究对象从纯逻辑转向具体数学理论 $T$ 时，另一条核心算法路径是将带量词公式等价化简为无量词公式。
 
 > [!IMPORTANT] 命题 10.12（量词消去与理论可判定性）
-> 称一阶理论 $T$ 具有**有效量词消去**（quantifier elimination, QE），若存在算法对任意公式 $\varphi(\vec{y})$ 构造无量词公式 $\psi(\vec{y})$ 使 $T\vdash \forall\vec{y}\,(\varphi(\vec{y})\leftrightarrow\psi(\vec{y}))$。若 $T$ 具有有效量词消去且可判定全部无变元原子句，则 $T$ 是可判定理论。两类经典范例为：
+> 称一阶理论 $T$ 具有**有效量词消去**（quantifier elimination, QE），若存在算法对任意公式 $\varphi(\vec{y})$ 构造无量词公式 $\psi(\vec{y})$ 使 $T\vdash \forall\vec{y}\,(\varphi(\vec{y})\leftrightarrow\psi(\vec{y}))$。若一致理论 $T$ 具有有效量词消去，且对任意无变元原子句 $\alpha$ 均满足 $T\vdash\alpha$ 或 $T\vdash\neg\alpha$ 并可有效判定二者之一，则 $T$ 是完备且可判定的理论。两类经典范例为：
 >
 > 1. **Presburger 算术** $\mathrm{Th}({\mathbb{Z}},0,1,+,<)$：仅含整数加法与序，在语言扩充模同余谓词 $\{m\mid t\}_{m\ge 2}$ 后具备有效量词消去（Cooper/Presburger 算法），故可判定；加入模同余必不可少，因 $\exists x\,(2x=y)$ 刻画偶数集，无法用线性不等式的有限布尔组合表达。
 > 2. **实闭域理论** $\mathrm{Th}({\mathbb{R}},0,1,+,\cdot,<)$：借助 Sturm 序列与圆柱代数分解具备有效量词消去（见卷三·第 19 章）；例如二次方程可解性 $\exists x\,(x^2+bx+c=0)$ 消去量词后等价于 $b^2-4c\ge 0$。
 
-**证明.** 对任意句子 $\varphi$，由有效量词消去算法将其化为不含变元与量词的等价句子 $\psi$；$\psi$ 仅为有限个无变元原子句的布尔组合，逐一调用原子句判定器并按真值表求值即在有限步内判定 $T\vdash\varphi$ 与否。 $\blacksquare$
+**证明.** 对任意句子 $\varphi$，由有效量词消去算法将其化为不含变元与量词的等价句子 $\psi$；$\psi$ 仅为有限个无变元原子句的布尔组合。因 $T$ 一致且每个无变元原子句在 $T$ 中可决断，逐一调用原子句判定器赋予唯一真值并按真值表求值，即可在有限步内判定 $T\vdash\psi$ 或 $T\vdash\neg\psi$（从而判定 $T\vdash\varphi$ 与否并证得 $T$ 完备）。 $\blacksquare$
 
 #### 例 10.13（矢列切消一步降阶与二次判别式量词消去）
 
@@ -228,7 +228,7 @@ $$
 与 Presburger 算术（仅有加法）的可判定性形成鲜明对比，一旦自然数算术同时具备加法与乘法，任何有效公理化且一致的形式系统都将不可避免地遭遇不完备性与自证一致性壁垒。
 
 > [!NOTE] 定义 10.17（Robinson $Q$、Peano 算术与可证性谓词）
-> 在一阶算术语言 $\mathcal{L}_A=\{0,S,+,\cdot,<\}$ 中，对每个自然数 $n\in{\mathbb{N}}$ 定义其**数码**（numeral）$\overline{n}\coloneqq S^n(0)$。**Robinson 算术** $Q$ 是仅由 $7$ 条有限非逻辑公理构成的极弱算术理论：
+> 在一阶算术语言 $\mathcal{L}_A=\{0,S,+,\cdot\}$ 中，对每个自然数 $n\in{\mathbb{N}}$ 定义其**数码**（numeral）$\overline{n}\coloneqq S^n(0)$。**Robinson 算术** $Q$ 是仅由 $7$ 条有限非逻辑公理构成的极弱算术理论：
 >
 > $$
 > \begin{aligned}
@@ -239,7 +239,7 @@ $$
 > \end{aligned}
 > $$
 >
-> 并定义序 $x\le y\leftrightarrow \exists z\,(x+z=y)$；在 $Q$ 上添加对全部 $\mathcal{L}_A$-公式成立的一阶归纳模式 $\bigl(\varphi(0)\land\forall x\,(\varphi(x)\to\varphi(S(x)))\bigr)\to\forall x\,\varphi(x)$，即得**Peano 算术** $\mathrm{PA}$。
+> 并作为定义缩写引入序关系 $x\le y\coloneqq \exists z\,(z+x=y)$ 与 $x<y\coloneqq (x\le y\land x\neq y)$；在 $Q$ 上添加对全部 $\mathcal{L}_A$-公式成立的一阶归纳模式 $\bigl(\varphi(0)\land\forall x\,(\varphi(x)\to\varphi(S(x)))\bigr)\to\forall x\,\varphi(x)$，即得**Peano 算术** $\mathrm{PA}$。
 >
 > 通过素数幂或配对编码，可将 $\mathcal{L}_A$ 中的每个符号、项、公式 $\varphi$ 与有限证明序列 $\pi$ 有效映射为唯一自然数（**Gödel 编码**），记作 $\ulcorner\varphi\urcorner\in{\mathbb{N}}$。借助仅用加乘即可定义的 Gödel $\beta$-函数 $\beta(c,d,i)\coloneqq\mathrm{rem}\bigl(c,\,1+(i+1)d\bigr)$ 及中国剩余定理，任意有限自然数序列 $(a_0,\dots,a_k)$ 均可由一对自然数 $(c,d)$ 精确编码（使 $\beta(c,d,i)=a_i$），从而所有可计算函数与递归关系均在 $Q$ 中**可表示**：对 $k$-元可计算函数 $f$ 存在公式 $F(\vec{x},y)$ 使对一切 $\vec{n}\in{\mathbb{N}}^k$ 有 $Q\vdash \forall y\,(F(\overline{\vec{n}},y)\leftrightarrow y=\overline{f(\vec{n})})$。特别地，对任意有效公理化理论 $T\supseteq Q$，二元原始递归关系“$y$ 是公式 $x$ 在 $T$ 中某个形式证明的编码”在 $Q$ 中可由公式 $\mathrm{Prf}_T(y,x)$ 表示；由此定义 $T$ 的**可证性谓词**
 >
@@ -446,6 +446,8 @@ def make_idl_checker(atoms):
                 edges.append((y, x, c, v))
             else:
                 edges.append((x, y, -c - 1, -v))
+        if not vs:
+            return True, {}
         vs = sorted(vs)
         dist = {u: 0 for u in vs}
         par = {u: None for u in vs}

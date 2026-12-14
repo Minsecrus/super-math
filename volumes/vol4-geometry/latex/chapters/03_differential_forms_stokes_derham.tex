@@ -229,7 +229,7 @@ $(1)\Rightarrow(2)$：取从属于定向图册 $\{U_\alpha\}$ 的光滑单位分
 \begin{example}[四大标本的可定向性对比]\label{ex:ch3-orient-specimens}
 (1) 单位球面 $S^n \subset \R^{n+1}$ 可定向：取径向外法场 $N = \sum_{i=1}^{n+1} x^i \partial_{x^i}$，限制 $n$-形式 $\mu_{S^n} \coloneqq (\iota_N(\dd x^1 \wedge \cdots \wedge \dd x^{n+1}))|_{S^n}$ 到 $S^n$ 上，因 $N$ 处处横截于 $S^n$，故 $\mu_{S^n}$ 处处非零。
 (2) 环面 $T^2 = S^1 \times S^1$ 配备全局无奇点的 $2$-形式 $\dd\theta^1 \wedge \dd\theta^2$，故可定向。
-(3) 实射影空间 $\RP^n = S^n / \{x \sim -x\}$ 的对径映射 $a(x) = -x$ 在 $\R^{n+1}$ 上拉回体积形式满足 $a^*(\dd x^1 \wedge \cdots \wedge \dd x^{n+1}) = (-1)^{n+1}\dd x^1 \wedge \cdots \wedge \dd x^{n+1}$，且 $a_* N = N$，因而 $a^*\mu_{S^n} = (-1)^{n+1}\mu_{S^n}$。当 $n = 2m$ 为偶数时，$a$ 翻转定向，$\RP^{2m}$ 不存在处处非零的 $2m$-形式，故\textbf{不可定向}；当 $n = 2m+1$ 为奇数时，$a$ 保定向，$\RP^{2m+1}$ 可定向。类似地，M\"obius 带因绕中心圆一周翻转法向而不可定向，尽管其边界 $S^1$ 本身可定向。
+(3) 实射影空间 $\RP^n = S^n / \{x \sim -x\}$ 的对径映射 $a(x) = -x$ 在 $\R^{n+1}$ 上拉回体积形式满足 $a^*(\dd x^1 \wedge \cdots \wedge \dd x^{n+1}) = (-1)^{n+1}\dd x^1 \wedge \cdots \wedge \dd x^{n+1}$，且 $a_* N = N$，因而 $a^*\mu_{S^n} = (-1)^{n+1}\mu_{S^n}$。当 $n = 2m \ge 2$ 为正偶数时，$S^{2m}$ 连通且 $a$ 翻转 $\mu_{S^{2m}}$ 的符号，故 $\RP^{2m}$ 不存在处处非零的 $2m$-形式，从而\textbf{不可定向}；当 $n = 2m+1$ 为奇数（或退化情形 $n = 0$）时，$\RP^n$ 可定向。类似地，M\"obius 带因绕中心圆一周翻转法向而不可定向，尽管其边界 $S^1$ 本身可定向。
 \end{example}
 
 \begin{definition}[带边流形与外法向优先边界定向]\label{def:ch3-bdy-orient}\idxtarget{idx:ch3-manifold-boundary}
@@ -566,8 +566,8 @@ print(f'Stokes: surf={s_val:.10f}, bdy={b_val:.10f}, '
 (a) 计算 $\dd\omega$、$\iota_X\omega$ 与 $\LieL_X\omega$，直接验证 Cartan 魔术公式 $\LieL_X\omega = \dd\iota_X\omega + \iota_X\dd\omega$；
 (b) 证明 $\omega = \iota_X(\dd x\wedge\dd y\wedge\dd z)$，并据此说明限制形式 $i^*\omega$ 在单位球面 $S^2$ 上处处非零且 $\int_{S^2} i^*\omega = 4\pi$。
 
-\item \med 设 $G \subset \GL(m, \R)$ 为紧致矩阵李群，$\theta = g^{-1}\dd g \in \Omega^1(G; \fg)$ 为左不变 Maurer--Cartan $1$-形式。定义 $G$ 上的标量 $3$-形式（称为 Cartan $3$-形式）$\eta \coloneqq \tr(\theta \wedge \theta \wedge \theta) \in \Omega^3(G)$。
-(a) 证明对任意矩阵值形式 $A \in \Omega^p(G; \fgl_m)$ 与 $B \in \Omega^q(G; \fgl_m)$，有 $\tr(A \wedge B) = (-1)^{pq}\tr(B \wedge A)$；
+\item \med 设 $G \subset \GL(m, \C)$ 为紧致矩阵李群（经共轭可落入 $\U(m)$），$\theta = g^{-1}\dd g \in \Omega^1(G; \fg)$ 为左不变 Maurer--Cartan $1$-形式。定义 $G$ 上的标量 $3$-形式（称为 Cartan $3$-形式）$\eta \coloneqq \tr(\theta \wedge \theta \wedge \theta) \in \Omega^3(G)$（对紧致子群自动取实值）。
+(a) 证明对任意矩阵值形式 $A \in \Omega^p(G; \fgl(m, \C))$ 与 $B \in \Omega^q(G; \fgl(m, \C))$，有 $\tr(A \wedge B) = (-1)^{pq}\tr(B \wedge A)$；
 (b) 利用 Maurer--Cartan 方程 $\dd\theta + \theta \wedge \theta = 0$ 证明 $\dd\eta = 0$；
 (c) 对 $G = \SU(2) \cong S^3$ 证明 $\eta \neq 0$，从而给出 $H^3_{\dR}(\SU(2)) \cong \R$ 的非零生成元。
 

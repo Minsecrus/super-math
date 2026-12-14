@@ -112,7 +112,7 @@ flowchart LR
 
 #### 例 16.6（子对象纤维化与离散纤维化）
 
-  (1) 当 $\mathcal{C}$ 有拉回时，将 $\operatorname{cod}$ 限制到单态射同构类构成**子对象纤维化** $\operatorname{Sub}(\mathcal{C}) \to \mathcal{C}$；其纤维 $\operatorname{Sub}(I)$ 皆为偏序集（**偏序纤维化**）。(2) 若纤维化的所有纤维 $\mathcal{E}_I$ 皆为离散范畴，则称为**离散纤维化**；此时每个提升在对象上严格唯一，且一切态射皆笛卡尔——这正是第 4 章预层元素范畴 $\int F \to \mathcal{B}$ 的本质。
+  (1) 当 $\mathcal{C}$ 良幂且有拉回时，将 $\operatorname{cod}$ 限制到单态射同构类构成**子对象纤维化** $\operatorname{Sub}(\mathcal{C}) \to \mathcal{C}$；其纤维 $\operatorname{Sub}(I)$ 皆为偏序集（**偏序纤维化**）。(2) 若纤维化的所有纤维 $\mathcal{E}_I$ 皆为离散范畴，则称为**离散纤维化**；此时每个提升在对象上严格唯一，且一切态射皆笛卡尔——这正是第 4 章预层元素范畴 $\int F \to \mathcal{B}$ 的本质。
 
 ## 16.2 索引范畴与 Grothendieck 构造
 
@@ -149,10 +149,10 @@ flowchart LR
 > $$
 > - **投影**：$\pi_\Phi(I, X) = I$，$\pi_\Phi(u, \alpha) = u$。
 
-记 $\mathbf{Fib}(\mathcal{B})$ 为 $\mathcal{B}$ 上 Grothendieck 纤维化、笛卡尔函子（$p' \circ F = p$ 且保笛卡尔态射）与竖直自然变换构成的 2-范畴，$\mathbf{PsFun}(\mathcal{B}^{\mathrm{op}}, \mathbf{Cat})$ 为伪函子构成的 2-范畴。
+记 $\mathbf{Fib}(\mathcal{B})$ 为 $\mathcal{B}$ 上**具小纤维**的 Grothendieck 纤维化、笛卡尔函子（$p' \circ F = p$ 且保笛卡尔态射）与竖直自然变换构成的 2-范畴，$\mathbf{PsFun}(\mathcal{B}^{\mathrm{op}}, \mathbf{Cat})$ 为伪函子、伪自然变换与修饰（modification）构成的 2-范畴（若含大纤维如 $\mathbf{Mod} \to \mathbf{CRing}$，则在固定 Grothendieck 宇宙下将 $\mathbf{Cat}$ 换作 $\mathbf{CAT}$ 同样成立）。
 
 > [!IMPORTANT] 定理 16.9（Grothendieck 纤维化等价定理）
-> Grothendieck 构造诱导 2-范畴等价：
+> 在选择公理下（或改取带劈裂纤维化），Grothendieck 构造诱导 2-范畴等价：
 >
 > $$
 > \mathbf{Fib}(\mathcal{B}) \;\simeq\; \mathbf{PsFun}(\mathcal{B}^{\mathrm{op}}, \mathbf{Cat}).
@@ -164,7 +164,7 @@ flowchart LR
 
   反之，若 $(u, \alpha)$ 笛卡尔，因 $(u, \mathrm{id}_{u^*(Y)})$ 亦为 $u$ 在 $Y$ 处的笛卡尔提升，由命题 16.2(1) 得唯一竖直同构 $(\mathrm{id}_I, \theta) : (I, X) \xrightarrow{\cong} (I, u^*(Y))$（其中 $\theta : X \to \mathrm{id}_I^*(u^*(Y))$ 因 $(\mathrm{id}_I, \theta)$ 可逆且 $\iota_I, \gamma_{\mathrm{id}_I,\mathrm{id}_I}$ 皆同构而在 $\Phi(I)$ 中同构）满足 $(u, \mathrm{id}_{u^*(Y)}) \circ (\mathrm{id}_I, \theta) = (u, \alpha)$。按复合公式得 $\alpha = \gamma_{\mathrm{id}_I, u, Y} \circ \theta$，故 $\alpha$ 是 $\Phi(I)$ 中的同构。
 
-  **第二步（纤维化转伪函子）**：对纤维化 $p : \mathcal{E} \to \mathcal{B}$ 任取劈裂 $\{\tilde{u}_Y : u^*(Y) \to Y\}$。令 $\Psi_p(I) \coloneqq \mathcal{E}_I$，由笛卡尔泛性质定义重索引函子 $u^* : \mathcal{E}_J \to \mathcal{E}_I$；利用命题 16.2(1)(3) 比较 $\mathrm{id}_X$ 与 $\widetilde{\mathrm{id}_I}_X$、$\tilde{v}_Z \circ \tilde{u}_{v^*(Z)}$ 与 $\widetilde{v \circ u}_Z$，唯一确定竖直同构 $\iota_I$ 与 $\gamma_{u,v}$，相干律由笛卡尔提升的唯一性自动成立。
+  **第二步（纤维化转伪函子）**：由选择公理，对纤维化 $p : \mathcal{E} \to \mathcal{B}$ 任取劈裂 $\{\tilde{u}_Y : u^*(Y) \to Y\}$。令 $\Psi_p(I) \coloneqq \mathcal{E}_I$，由笛卡尔泛性质定义重索引函子 $u^* : \mathcal{E}_J \to \mathcal{E}_I$；利用命题 16.2(1)(3) 比较 $\mathrm{id}_X$ 与 $\widetilde{\mathrm{id}_I}_X$、$\tilde{v}_Z \circ \tilde{u}_{v^*(Z)}$ 与 $\widetilde{v \circ u}_Z$，唯一确定竖直同构 $\iota_I$ 与 $\gamma_{u,v}$，相干律由笛卡尔提升的唯一性自动成立。
 
   **第三步（往返等价）**：定义 $E : \int_{\mathcal{B}} \Psi_p \to \mathcal{E}$ 为 $E(I, X) \coloneqq X$，$E(u, \alpha) \coloneqq \tilde{u}_Y \circ \alpha$。显然 $p \circ E = \pi_{\Psi_p}$ 且 $E$ 对象双射；对任意位于 $u$ 之上的 $g : X \to Y$，由 $\tilde{u}_Y$ 笛卡尔性存在唯一竖直 $\alpha : X \to u^*(Y)$ 使 $\tilde{u}_Y \circ \alpha = g$，故 $E$ 全忠实且恰保笛卡尔态射。反方向 $\Psi_{\pi_\Phi} \simeq \Phi$ 同理得证。 $\blacksquare$
 

@@ -10,7 +10,7 @@
 
 ## 12.1 时间与空间层级定理、$\mathsf{P}/\mathsf{NP}$ 与多项式归约
 
-按输入位长 $n=|x|$ 计价计算资源。为测度亚线性空间（如 $S(n)=O(\log n)$），约定空间受限图灵机配备一条只读输入带与一条可读写工作带，空间开销仅计工作带上访问过的带格数。函数 $T:{\mathbb{N}}\to{\mathbb{N}}$ 称为**时间可构造的**，若存在图灵机在输入 $1^n$ 上恰以 $O(T(n))$ 时间输出 $T(n)$ 的二进制表示（常见函数 $n\log n, n^c, 2^n$ 均满足）；类似定义**空间可构造的** $S(n)\ge\log n$。
+按输入位长 $n=|x|$ 计价计算资源。为测度亚线性空间（如 $S(n)=O(\log n)$），约定空间受限图灵机配备一条只读输入带与一条可读写工作带，空间开销仅计工作带上访问过的带格数。满足 $T(n)\ge n$ 的函数 $T:{\mathbb{N}}\to{\mathbb{N}}$ 称为**时间可构造的**，若存在图灵机在输入 $1^n$ 上恰以 $O(T(n))$ 时间输出 $T(n)$ 的二进制表示（常见函数 $n\log n, n^c, 2^n$ 均满足）；类似定义**空间可构造的** $S(n)\ge\log n$。
 
 > [!NOTE] 定义 12.1（时间与空间复杂度类、格局图与多项式归约）
 > 1. 记 $\mathsf{DTIME}(T(n))$（分别 $\mathsf{NTIME}(T(n))$）为可由确定（分别非确定）多带图灵机在 $O(T(n))$ 步内判定的语言类；$\mathsf{DSPACE}(S(n))$ 与 $\mathsf{NSPACE}(S(n))$ 类似按工作带格数定义。核心时间与空间类定义为
@@ -34,12 +34,12 @@
 给同类计算模型提供严格更多的渐近时间或空间，确实能严格扩大可判定语言族。这由带显式资源时钟的对角化方法确立。
 
 > [!IMPORTANT] 定理 12.2（确定性时间与空间层级定理）
-> 1. **时间层级定理**：若 $g:{\mathbb{N}}\to{\mathbb{N}}$ 时间可构造且 $f(n)\log f(n) = o(g(n))$，则 $\mathsf{DTIME}(f(n)) \subsetneq \mathsf{DTIME}(g(n))$。
+> 1. **时间层级定理**：若 $g:{\mathbb{N}}\to{\mathbb{N}}$ 时间可构造（$g(n)\ge n$）且 $f:{\mathbb{N}}\to{\mathbb{N}}_+$ 满足 $f(n)\log f(n) = o(g(n))$，则 $\mathsf{DTIME}(f(n)) \subsetneq \mathsf{DTIME}(g(n))$。
 > 2. **空间层级定理**：若 $g:{\mathbb{N}}\to{\mathbb{N}}$ 空间可构造（$g(n)\ge\log n$）且 $f(n) = o(g(n))$，则 $\mathsf{DSPACE}(f(n)) \subsetneq \mathsf{DSPACE}(g(n))$。
 
 **证明.** (1) 构造确定多带对角化机 $D$：在输入 $x\in\{0,1\}^*$（设 $|x|=n$）上，将 $x$ 解析为 $\langle M\rangle 10^k$（把末尾的 $10^k$ 视作任意长度填充，若格式不合则拒绝）。$D$ 首先在 $O(g(n))$ 时间内算出步数预算 $B \coloneqq g(n)$，随后用两带通用模拟机（第 11 章）在时钟计数不超过 $B$ 步的前提下模拟 $M(x)$。若 $M(x)$ 在预算内停机并输出 $b\in\{0,1\}$，则 $D$ 翻转输出 $1-b$；若预算耗尽仍未停机，$D$ 直接输出 $0$。由设计显然 $L(D)\in\mathsf{DTIME}(g(n))$。
 
-反设 $L(D)\in\mathsf{DTIME}(f(n))$，则存在确定机 $M$ 在不超过 $c_M f(n)$ 步内判定 $L(D)$。模拟 $M(x)$ 的两带通用开销至多为 $c_U c_M f(n)\log f(n)$（其中 $c_U$ 仅依赖 $\langle M\rangle$ 的字母表与状态数）。由于 $f(n)\log f(n)=o(g(n))$，只要填充 $0^k$ 足够长使 $n=|\langle M\rangle 10^k|$ 满足 $c_U c_M f(n)\log f(n) < g(n)$，则 $D$ 在输入 $x^*\coloneqq\langle M\rangle 10^k$ 上必在预算内完整模拟 $M(x^*)$ 并翻转其答案，即 $D(x^*)=1-M(x^*)$，与 $L(M)=L(D)$ 矛盾。
+反设 $L(D)\in\mathsf{DTIME}(f(n))$，则存在确定机 $M$ 在不超过 $c_M f(n)$ 步内判定 $L(D)$。模拟 $M(x)$ 的两带通用开销至多为 $c_U c_M f(n)\log(f(n)+2)$（其中 $c_U$ 仅依赖 $\langle M\rangle$ 的字母表、状态数与常数 $c_M$）。因 $g(n)\ge n\to\infty$ 且 $f(n)\log f(n)=o(g(n))$，故亦有 $f(n)\log(f(n)+2)=o(g(n))$；只要填充 $0^k$ 足够长使 $n=|\langle M\rangle 10^k|$ 满足 $c_U c_M f(n)\log(f(n)+2) < g(n)$，则 $D$ 在输入 $x^*\coloneqq\langle M\rangle 10^k$ 上必在预算内完整模拟 $M(x^*)$ 并翻转其答案，即 $D(x^*)=1-M(x^*)$，与 $L(M)=L(D)$ 矛盾。
 
 (2) 空间情形的构造完全平行：机 $D$ 先用 $O(g(n))$ 空间在工作带上标出 $g(n)$ 个格子的界标，再模拟 $M(x)$。与时间模拟不同，工作带每格仅需将 $M$ 的带符用常数位编码，故模拟开销为线性 $c_M f(n)$ 而无对数因子；同时需另设长 $O(g(n))$ 位的步数计数器以防 $M(x)$ 陷入死循环（超过 $2^{c' g(n)}$ 步必已重复格局，直接强停输出 $0$）。取充分长填充使 $c_M f(n) < g(n)$，在 $x^*=\langle M\rangle 10^k$ 上再次推出 $D(x^*)=1-M(x^*)$ 的矛盾。 $\blacksquare$
 
@@ -66,14 +66,14 @@ $$
 U_B \coloneqq \{1^n : \exists x\in\{0,1\}^n,\ x\in B\}.
 $$
 
-显然对任何 $B$ 均有 $U_B\in\mathsf{NP}^B$（非确定猜一个 $x\in\{0,1\}^n$ 并一次查询确认 $x\in B$）。下面按阶段 $i=1,2,\dots$ 逐一枚举全部神谕图灵机 $M_1, M_2, \dots$，确保 $M_i^B$ 不能在 $2^{n/10}$ 步内判定 $U_B$（从而排除所有多项式时间机）：
+显然对任何 $B$ 均有 $U_B\in\mathsf{NP}^B$（非确定猜一个 $x\in\{0,1\}^n$ 并一次查询确认 $x\in B$）。下面按阶段 $i=1,2,\dots$ 枚举全部神谕图灵机 $M_1, M_2, \dots$，并约定每台神谕图灵机均在序列中出现无穷多次（因每阶段所选 $n_i$ 严格递增，对任意多项式时间界 $p(n)$ 必存在该机出现的某阶段满足 $p(n_i)\le 2^{n_i/10}$）：
 
 初始 $B=\emptyset$，维护已定性（确定入 $B$ 或永不入 $B$）的有限串集。在第 $i$ 阶段，选取严格大于所有已定性串长且满足 $2^{n_i/10} < 2^{n_i}$ 的整数 $n_i$，在输入 $1^{n_i}$ 上模拟 $M_i$ 至多 $2^{n_i/10}$ 步：
 
 - 若 $M_i$ 询问已定性串，按既定归属作答；若询问未定性串 $q$，一律答“否”并将 $q$ 永久标记为不在 $B$ 中。
 - 模拟结束后，若 $M_i$ 在步限内*接受* $1^{n_i}$，则将全部长度为 $n_i$ 的串标记为不在 $B$ 中（确保 $1^{n_i}\notin U_B$）；若 $M_i$*拒绝*或超时，注意到 $M_i$ 至多查询了 $2^{n_i/10} < 2^{n_i}$ 个长为 $n_i$ 的串，必存在未被查询过的 $x^*\in\{0,1\}^{n_i}$，将 $x^*$ 放入 $B$（确保 $1^{n_i}\in U_B$）。
 
-如此构造的 $B$ 对每个阶段 $i$ 均破坏 $M_i^B$ 在 $2^{n/10}$ 步内判定 $U_B$ 的可能，故 $U_B\notin\mathsf{P}^B$，即 $\mathsf{P}^B\neq\mathsf{NP}^B$。 $\blacksquare$
+对任意多项式时间神谕机 $M^B$（运行时间 $p(n)$），取其出现的满足 $p(n_i)\le 2^{n_i/10}$ 的阶段 $i$，则 $M^B(1^{n_i})$ 必在步限内停机且输出与 $U_B(1^{n_i})$ 相反，故 $U_B\notin\mathsf{P}^B$，即 $\mathsf{P}^B\neq\mathsf{NP}^B$。 $\blacksquare$
 
 定理 12.2 以及后文 Savitch 与 Immerman–Szelepcsényi 定理的证明对任意神谕 $O$ 皆原封不动成立（称为**相对化**技术）；定理 12.3 表明，任何能相对化的证明策略都不可能解决 $\mathsf{P}$ 与 $\mathsf{NP}$ 问题——真正突破必须像 Cook–Levin 定理那样深入剖析计算的局部代数或组合结构。
 
@@ -84,7 +84,7 @@ $\mathrm{SAT}$ 判定给定合取范式（CNF）布尔公式是否存在满足�
 > [!IMPORTANT] 定理 12.4（Cook–Levin 定理）
 > $\mathrm{SAT}$ 与 $\mathrm{3SAT}$ 均为 $\mathsf{NP}$-完全语言。
 
-**证明.** 显然 $\mathrm{SAT},\mathrm{3SAT}\in\mathsf{NP}$（以真值赋值为证书，线性时间核验各子句）。下证对任意 $L\in\mathsf{NP}$ 均有 $L\le_p\mathrm{SAT}$。设单带非确定图灵机 $M=(Q,\Sigma,\Gamma,\delta,q_0,q_{\mathrm{acc}},q_{\mathrm{rej}})$ 在至多 $T(n)\le n^k$ 步内判定 $L$（不妨令停机态 $q_{\mathrm{acc}},q_{\mathrm{rej}}$ 原地自环，使任意停机分支均可延展至恰 $T(n)$ 步）。
+**证明.** 显然 $\mathrm{SAT},\mathrm{3SAT}\in\mathsf{NP}$（以真值赋值为证书，线性时间核验各子句）。下证对任意 $L\in\mathsf{NP}$ 均有 $L\le_p\mathrm{SAT}$。设单带非确定图灵机 $M=(Q,\Sigma,\Gamma,\delta,q_0,q_{\mathrm{acc}},q_{\mathrm{rej}})$ 在至多 $T(n)\coloneqq n^k+c$（$k,c\ge 1$，故恒有 $T(n)\ge n+1$）步内判定 $L$（不妨令停机态 $q_{\mathrm{acc}},q_{\mathrm{rej}}$ 原地自环，使停机后格局保持至末行）。
 
 给定输入 $w=w_1\cdots w_n$，令 $m\coloneqq T(n)+3$，将 $M$ 的一次计算铺展为 $m\times m$ 的**格局表**（tableau）：第 $i$ 行（$0\le i\le m-1$）记录第 $i$ 步的完整格局，第 $0$ 列与第 $m-1$ 列固定为边界哨兵 $\#$。表内每格取值于常数大小的扩展符号集 $C \coloneqq \Gamma \cup (Q\times\Gamma) \cup \{\#\}$，其中 $(q,a)$ 表示读写头当前位于该格、状态为 $q$ 且带符为 $a$。引入 $m^2|C|=O(n^{2k})$ 个布尔变元 $x_{i,j,s}$（$0\le i,j<m,\ s\in C$），意为“格 $(i,j)$ 填入符号 $s$”。构造合取公式 $\Phi_{M,w} \coloneqq \phi_{\mathrm{cell}}\land\phi_{\mathrm{start}}\land\phi_{\mathrm{acc}}\land\phi_{\mathrm{move}}$：
 
@@ -93,7 +93,7 @@ $\mathrm{SAT}$ 判定给定合取范式（CNF）布尔公式是否存在满足�
 $$
 \phi_{\mathrm{cell}} \coloneqq \bigwedge_{0\le i,j < m}\!\Biggl[\Bigl(\bigvee_{s\in C} x_{i,j,s}\Bigr) \land \bigwedge_{\substack{s,t\in C \\ s\neq t}} (\neg x_{i,j,s}\lor\neg x_{i,j,t})\Biggr].
 $$
-2. **初格局约束 $\phi_{\mathrm{start}}$**：固定第 $0$ 行为 $\#,(q_0,w_1),w_2,\dots,w_n,\sqcup,\dots,\sqcup,\#$，由 $m$ 个单文字子句构成。
+2. **初格局约束 $\phi_{\mathrm{start}}$**：固定第 $0$ 行为 $\#,(q_0,w_1),w_2,\dots,w_n,\sqcup,\dots,\sqcup,\#$（空串 $n=0$ 时首格为 $(q_0,\sqcup)$），由 $m$ 个单文字子句构成。
 3. **接受约束 $\phi_{\mathrm{acc}}$**：要求末行出现接受态，
 
 $$
@@ -323,7 +323,7 @@ $$
 >
 > 则 $\mathrm{CVP}$ 在对数空间归约下是 $\mathsf{P}$-完全的。特别地，若 $\mathrm{CVP}\in\mathsf{NC}$，则 $\mathsf{P}=\mathsf{NC}$。
 
-**证明.** 显然 $\mathrm{CVP}\in\mathsf{P}$（按输入给定的拓扑序逐门计算真值）。为证对数空间困难性，任取 $L\in\mathsf{P}$，设确定性单带图灵机 $M$ 在 $T(n)\le n^k$ 步内判定 $L$（停机态原地自环）。与定理 12.4 平行，将 $M$ 在长 $n$ 输入 $x$ 上的唯一确定性计算展开为 $m\times m$（$m\coloneqq T(n)+3$）格局表，每格符号取自常数集 $C$ 并以固定长度 $b=\lceil\log_2|C|\rceil$ 位二进制编码。
+**证明.** 显然 $\mathrm{CVP}\in\mathsf{P}$（按输入给定的拓扑序逐门计算真值）。为证对数空间困难性，任取 $L\in\mathsf{P}$，设确定性单带图灵机 $M$ 在至多 $T(n)\coloneqq n^k+c$（$k,c\ge 1$，故 $T(n)\ge n+1$）步内判定 $L$（停机态原地自环）。与定理 12.4 平行，将 $M$ 在长 $n$ 输入 $x$ 上的唯一确定性计算展开为 $m\times m$（$m\coloneqq T(n)+3$）格局表，每格符号取自常数集 $C$ 并以固定长度 $b=\lceil\log_2|C|\rceil$ 位二进制编码。
 
 因 $M$ 是确定性的，第 $i+1$ 行第 $j$ 格的 $b$ 位编码完全由第 $i$ 行三邻格 $(i,j-1),(i,j),(i,j+1)$ 的 $3b$ 位编码唯一决定，故存在一个仅依赖 $M$、规模为常数 $O(1)$ 的组合布尔子电路 $G_{\mathrm{step}}:\{0,1\}^{3b}\to\{0,1\}^b$ 精确实现单步局部转移。构造全局电路 $C_{M,x}$：第 $0$ 行的 $m b$ 个门由常值输入门直接编码初格局（含 $x$）；对 $i=0,\dots,m-2$ 与 $j=1,\dots,m-2$ 逐格实例化拷贝 $G_{\mathrm{step}}^{(i,j)}$ 并接至上行三邻格输出；最后用深度 $O(\log m)$ 的 $\lor$ 门树检测末行是否存在接受态编码。整个电路规模为 $O(m^2)=\operatorname{poly}(n)$；由于连接结构完全规则，归约机器仅需维护常数个位长 $O(\log m)=O(\log n)$ 的行列计数器 $(i,j)$ 即可按拓扑序流式输出 $\langle C_{M,x}, x\rangle$，严格属于对数空间归约，且显然 $x\in L\iff C_{M,x}(x)=1$。 $\blacksquare$
 

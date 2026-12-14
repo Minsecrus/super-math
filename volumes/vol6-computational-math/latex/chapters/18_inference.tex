@@ -264,11 +264,11 @@
 当响应变量 $Y_i$ 为二值分类、计数或正偏态分布时，线性高斯假设不再适用。广义线性模型将线性预测子通过单调连接函数嵌入离散型或连续型指数族。
 
 \begin{proposition}[广义线性模型（GLM）：典范连接、偏差与 IRLS / Fisher 得分迭代]\label{prop:ch18-glm}\idxtarget{idx:ch18-glm}
-设独立观测 $Y_i$ 服从单参数分散指数族
+设独立观测 $Y_1,\dots,Y_n$ 服从单参数分散指数族
 \[
   p(y_i;\theta_i,\phi) = \exp\!\left(\frac{y_i\theta_i - b(\theta_i)}{a(\phi)} + c(y_i,\phi)\right),
 \]
-其均值与方差由定理~\ref{thm:ch18-exp-duality} 给出：$\mu_i = b'(\theta_i)$、$\Var(Y_i) = a(\phi) b''(\theta_i) \eqqcolon a(\phi) V(\mu_i)$。给定光滑严格单调\textbf{连接函数}（link function）$g$ 将均值连结至线性预测子 $\eta_i \coloneqq x_i^T\beta = g(\mu_i)$：
+其中 $a(\phi)>0$，其均值与方差由定理~\ref{thm:ch18-exp-duality} 给出：$\mu_i = b'(\theta_i)$、$\Var(Y_i) = a(\phi) b''(\theta_i) \eqqcolon a(\phi) V(\mu_i) > 0$。设设计矩阵 $X = [x_1,\dots,x_n]^T\in\R^{n\times p}$ 列满秩，光滑严格单调\textbf{连接函数}（link function）$g$（$g'$ 处处非零）将均值连结至线性预测子 $\eta_i \coloneqq x_i^T\beta = g(\mu_i)$：
 \begin{enumerate}
   \item \textbf{典范连接}（canonical link）：当选取 $g = (b')^{-1}$ 使自然参数直接等于线性预测子 $\theta_i = \eta_i = x_i^T\beta$（如高斯取恒等、Bernoulli 取 logit、Poisson 取对数）时，$X^T y$ 为 $\beta$ 的充分统计量，对数似然 $\ell(\beta)$ 严格凹，得分方程化为残差正交条件 $X^T(y - \mu(\beta)) = 0$，且观测负 Hessian 与期望 Fisher 信息阵精确相等。
   \item \textbf{偏差与 Bregman 散度}：定义\textbf{偏差}（deviance）为拟合模型与饱和模型（$\widetilde\mu_i = y_i$）两倍缩放对数似然差，由式~\eqref{eq:ch18-kl-bregman} 恰等于 Bregman 散度和：

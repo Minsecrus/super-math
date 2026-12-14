@@ -219,7 +219,7 @@
   \[
     H_n(G, M) \coloneqq \Tor_n^{\Z[G]}(\Z, M) \qquad (n \ge 0).
   \]
-  它是右正合的\textbf{余不变量}（coinvariants）函子 $M \mapsto M_G \coloneqq M/\langle gm - m : g \in G,\ m \in M \rangle \cong \Z \otimes_{\Z[G]} M$ 的左导出函子，可用标准分解 $P_\bullet \otimes_{\Z[G]} M$ 计算。
+  它是右正合的\textbf{余不变量}（coinvariants）函子 $M \mapsto M_G \coloneqq M/\langle gm - m : g \in G,\ m \in M \rangle \cong \Z \otimes_{\Z[G]} M$ 的左导出函子；将标准分解 $P_\bullet$ 经 $x \cdot g \coloneqq g^{-1}x$ 视为右 $\Z[G]$-模后，可用复形 $P_\bullet \otimes_{\Z[G]} M$ 的同调计算。
 \end{definition}
 
 \begin{proposition}[低次群同调与 Hopf 公式]\label{prop:ch6-low-homology}
@@ -245,7 +245,7 @@
   \]
 \end{definition}
 
-等价地，将 $\Z$ 的投射分解 $P_\bullet \to \Z$ 与其 $\Z$-对偶 $\Z \to P^\bullet = \Hom_\Z(P_\bullet, \Z)$ 沿复合 $P_0 \xrightarrow{\varepsilon} \Z \xrightarrow{\varepsilon^*} P_0^*$ 拼接成覆盖一切整数次的无环自由 $\Z[G]$-复形（\textbf{完全分解}，complete resolution）$F_\bullet$，则 $\widehat{H}^n(G, M) \cong H^n(\Hom_{\Z[G]}(F_\bullet, M))$ 对一切 $n \in \Z$ 统一成立。于是每个 $G$-模短正合列 $0 \to M' \to M \to M'' \to 0$ 皆诱导双向无限长正合列 $\cdots \to \widehat{H}^{-1}(G, M'') \to \widehat{H}^0(G, M') \to \widehat{H}^0(G, M) \to \widehat{H}^0(G, M'') \to \widehat{H}^1(G, M') \to \cdots$。特别地，对有限循环群 $G = \langle\sigma\rangle$，命题~\ref{prop:ch6-cyclic} 的周期性延拓到全体整数：$\widehat{H}^{k+2}(G, M) \cong \widehat{H}^k(G, M)$（$\forall\, k \in \Z$）。
+等价地，将 $\Z$ 的有限生成自由 $\Z[G]$-分解 $P_\bullet \to \Z$（例如标准分解）与其 $\Z$-对偶 $\Z \to P^\bullet = \Hom_\Z(P_\bullet, \Z)$ 沿复合 $P_0 \xrightarrow{\varepsilon} \Z \xrightarrow{\varepsilon^*} P_0^*$ 拼接成覆盖一切整数次的无环自由 $\Z[G]$-复形（\textbf{完全分解}，complete resolution）$F_\bullet$，则 $\widehat{H}^n(G, M) \cong H^n(\Hom_{\Z[G]}(F_\bullet, M))$ 对一切 $n \in \Z$ 统一成立。于是每个 $G$-模短正合列 $0 \to M' \to M \to M'' \to 0$ 皆诱导双向无限长正合列 $\cdots \to \widehat{H}^{-1}(G, M'') \to \widehat{H}^0(G, M') \to \widehat{H}^0(G, M) \to \widehat{H}^0(G, M'') \to \widehat{H}^1(G, M') \to \cdots$。特别地，对有限循环群 $G = \langle\sigma\rangle$，命题~\ref{prop:ch6-cyclic} 的周期性延拓到全体整数：$\widehat{H}^{k+2}(G, M) \cong \widehat{H}^k(G, M)$（$\forall\, k \in \Z$）。
 
 在局部类域论（第~11.3 节）中，设 $L/K$ 为局部域的有限 Galois 扩张、$G = \Gal(L/K)$，局部基本类 $u_{L/K} \in H^2(G, L^\times)$（$H^2(G, L^\times) \cong \tfrac{1}{[L:K]}\Z/\Z$ 的生成元）经下述杯积诱导对一切 $n \in \Z$ 成立的 \textbf{Tate 同构} $\widehat{H}^n(G, \Z) \xrightarrow{\sim} \widehat{H}^{n+2}(G, L^\times)$；取 $n = -2$ 即得局部 Artin 互反同构：
 \[
@@ -374,7 +374,7 @@
 \end{theorem}
 
 \begin{proof}[证明要点]
-  “当且仅当”直接来自~\eqref{eq:ch6-deformation-eq}。关键是 $\delta\mathrm{Ob}_n = 0$。Gerstenhaber 在 $C^\bullet(A, A)$ 上引入预李积 $f \circ g = \sum_i \pm f(\dots, g(\dots), \dots)$ 与括号 $[f, g] = f \circ g - (-1)^{(p-1)(q-1)}g \circ f$（$f \in C^p$，$g \in C^q$），它使 $C^{\bullet+1}(A, A)$ 成为分次李代数，且 $\delta f = (-1)^{q-1}[\mu, f]$；结合性等价于 $\mu_t \circ \mu_t = 0$（$\Char k \ne 2$ 时即 $[\mu_t, \mu_t] = 0$）。于是 $\mathrm{Ob}_n$ 是各 $\mu_i \circ \mu_j$ 之和。Gerstenhaber 给出了用 $f \circ \delta g$、$\delta f \circ g$ 与杯积表示 $\delta(f \circ g)$ 的公式；对 $\mathrm{Ob}_n$ 求和时杯积项成对抵消，再代入低阶方程 $\delta\mu_j = \sum \mu_a \circ \mu_b$，$\delta\mathrm{Ob}_n$ 化为形如 $(\mu_a \circ \mu_b) \circ \mu_c - \mu_a \circ (\mu_b \circ \mu_c)$（$a + b + c = n$）的结合子之和，由预李恒等式（结合子关于后两个变元对称）而相消。刚性的证明是对 $n$ 归纳：若形变的最低非零项为 $\mu_n$，则由~\eqref{eq:ch6-deformation-eq}，$\mu_n$ 是 2-上循环，$\HH^2(A) = 0$ 给出 $\mu_n = \delta\psi$。重复定理~\ref{thm:ch6-hh2-deformation} 的计算可知，以 $\phi = \id - t^n\psi$ 作等价所得的形变 $\mu_t'$（即 $\phi(\mu_t'(a, b)) = \mu_t(\phi(a), \phi(b))$）的 $t^n$ 项为 $\mu_n - \delta\psi = 0$，最低非零项的次数升高；这些等价的无穷复合在 $t$-进拓扑下收敛，给出到平凡形变的等价。
+  “当且仅当”直接来自~\eqref{eq:ch6-deformation-eq}。关键是 $\delta\mathrm{Ob}_n = 0$。Gerstenhaber 在 $C^\bullet(A, A)$ 上引入预李积 $f \circ g = \sum_i \pm f(\dots, g(\dots), \dots)$ 与括号 $[f, g] = f \circ g - (-1)^{(p-1)(q-1)}g \circ f$（$f \in C^p$，$g \in C^q$），它使 $C^{\bullet+1}(A, A)$ 成为分次李代数，且 $\delta f = (-1)^{p-1}[\mu, f]$；结合性等价于 $\mu_t \circ \mu_t = 0$（$\Char k \ne 2$ 时即 $[\mu_t, \mu_t] = 0$）。于是 $\mathrm{Ob}_n$ 是各 $\mu_i \circ \mu_j$ 之和。Gerstenhaber 给出了用 $f \circ \delta g$、$\delta f \circ g$ 与杯积表示 $\delta(f \circ g)$ 的公式；对 $\mathrm{Ob}_n$ 求和时杯积项成对抵消，再代入低阶方程 $\delta\mu_j = \sum \mu_a \circ \mu_b$，$\delta\mathrm{Ob}_n$ 化为形如 $(\mu_a \circ \mu_b) \circ \mu_c - \mu_a \circ (\mu_b \circ \mu_c)$（$a + b + c = n$）的结合子之和，由分次预李恒等式（结合子关于后两个变元分次对称，对 2-上链即反对称）而相消。刚性的证明是对 $n$ 归纳：若形变的最低非零项为 $\mu_n$，则由~\eqref{eq:ch6-deformation-eq}，$\mu_n$ 是 2-上循环，$\HH^2(A) = 0$ 给出 $\mu_n = \delta\psi$。重复定理~\ref{thm:ch6-hh2-deformation} 的计算可知，以 $\phi = \id - t^n\psi$ 作等价所得的形变 $\mu_t'$（即 $\phi(\mu_t'(a, b)) = \mu_t(\phi(a), \phi(b))$）的 $t^n$ 项为 $\mu_n - \delta\psi = 0$，最低非零项的次数升高；这些等价的无穷复合在 $t$-进拓扑下收敛，给出到平凡形变的等价。
 \end{proof}
 
 \subsection{例子：多项式代数、可分代数与 HKR 定理}

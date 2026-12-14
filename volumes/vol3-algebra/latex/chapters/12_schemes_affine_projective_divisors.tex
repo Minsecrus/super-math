@@ -396,7 +396,7 @@
 \end{proof}
 
 \begin{theorem}[$\Cl \PP^n_k \cong \Z$]\label{thm:ch12-cl-pn}
-  映射 $\deg : \Div \PP^n_k \to \Z$，$V_+(g) \mapsto \deg g$（$g$ 不可约齐次）诱导同构 $\Cl \PP^n_k \cong \Z$，由超平面类生成。
+  设 $n \ge 1$。映射 $\deg : \Div \PP^n_k \to \Z$，$V_+(g) \mapsto \deg g$（$g$ 不可约齐次）诱导同构 $\Cl \PP^n_k \cong \Z$，由超平面类生成。
 \end{theorem}
 
 \begin{proof}
@@ -418,7 +418,7 @@
   (1) 整概形上的可逆层都可嵌入常值层 $K$；选定局部平凡化即得一个 Cartier 除子，不同选择相差主除子。(2) $f_i/f_j$ 是 $U_i \cap U_j$ 上的单位，赋值相同，故良定义。若像为零，则每个 $f_i$ 在 $U_i$ 上无零点无极点，由代数 Hartogs 性质 $f_i, f_i^{-1} \in \OO(U_i)$，即该 Cartier 除子平凡。(3) 设 $Y$ 为素除子，$x \in X$。若 $x \notin Y$，在 $U_x = X \setminus Y$ 上取 $f_x = 1$。若 $x \in Y$，$Y$ 对应 $\OO_{X,x}$ 中高度 $1$ 的素理想，在唯一分解整环中它是主理想 $(f_x)$；$\divv(f_x)$ 在 $x$ 附近等于 $Y$ 加上不经过 $x$ 的有限个素除子，去掉它们得 $x$ 的开邻域 $U_x$。这些 $(U_x, f_x)$ 构成 Cartier 除子，像为 $Y$。
 \end{proof}
 
-于是 $\Pic \PP^n_k \cong \Z$，由 $\OO(1)$ 生成（$\PP^n_k$ 与 $\A^n_k$ 的局部环都是多项式环的局部化，因而是唯一分解整环，定理~\ref{thm:ch12-weil-cartier}(3) 适用；超平面 $V_+(x_0)$ 对应的 Cartier 除子在 $D_+(x_i)$ 上取 $x_0/x_i$，其可逆层同构于 $\OO(1)$），$\Pic \A^n_k = 0$。
+于是对 $n \ge 1$ 有 $\Pic \PP^n_k \cong \Z$，由 $\OO(1)$ 生成（$\PP^n_k$ 与 $\A^n_k$ 的局部环都是多项式环的局部化，因而是唯一分解整环，定理~\ref{thm:ch12-weil-cartier}(3) 适用；超平面 $V_+(x_0)$ 对应的 Cartier 除子在 $D_+(x_i)$ 上取 $x_0/x_i$，其可逆层同构于 $\OO(1)$），$\Pic \A^n_k = 0$。
 
 \begin{theorem}[锥面的类群]\label{thm:ch12-cone}
   设 $k$ 为域（特征任意），$A = k[x, y, z]/(xy - z^2)$，$X = \Spec A$，$L = V(x, z)$。则 $A$ 是 Noether 正规整环，$\Cl X \cong \Z/2$，由 $[L]$ 生成。
@@ -472,12 +472,12 @@
   其中 $\mathcal{I}^0 \coloneqq \OO_X$；在仿射开集 $U = \Spec A$ 上记 $I = \mathcal{I}(U)$，则 $\pi^{-1}(U) = \Proj \bigoplus_{d \ge 0} I^d$。例外除子为 $E \coloneqq \pi^{-1}(Z)$，其理想层 $\mathcal{I}\OO_{\Bl_Z X} \cong \OO_{\Bl_Z X}(1)$ 是可逆层。
 \end{definition}
 
-态射 $\pi \colon \Bl_Z X \to X$ 是射影（因而真）的双有理态射，在 $X \setminus Z$ 上是同构，并满足\textbf{泛性质}：任何使拉回理想层 $f^{-1}\mathcal{I} \cdot \OO_W$ 为可逆理想层的态射 $f \colon W \to X$ 都唯一地分解经过 $\pi$（仿射局部上，若 $I B = (a)$ 为非零因子生成的主理想，则分次代数同态 $\bigoplus I^d \to B[t]$ 诱导 $\Spec B \to \Proj\bigoplus I^d$）。取 $A = k[x, y]$、$I = (x, y)$，Rees 代数 $\bigoplus_{d \ge 0} I^d \cong k[x,y][u,v]/(xv - yu)$ 恰回到定义~\ref{def:ch12-blowup}。
+态射 $\pi \colon \Bl_Z X \to X$ 是射影（因而真）态射，在 $X \setminus Z$ 上是同构（特别地，当 $X$ 整且 $Z \subsetneq X$ 时为双有理态射），并满足\textbf{泛性质}：任何使拉回理想层 $f^{-1}\mathcal{I} \cdot \OO_W$ 为可逆理想层的态射 $f \colon W \to X$ 都唯一地分解经过 $\pi$（仿射局部上，若 $I B = (a)$ 为非零因子生成的主理想，则分次代数同态 $\bigoplus I^d \to B[t]$ 诱导 $\Spec B \to \Proj\bigoplus I^d$）。取 $A = k[x, y]$、$I = (x, y)$，Rees 代数 $\bigoplus_{d \ge 0} I^d \cong k[x,y][u,v]/(xv - yu)$ 恰回到定义~\ref{def:ch12-blowup}。
 
 一般吹胀是高维奇点消解与双有理分类的基本手术。
 
 \begin{theorem}[Hironaka 奇点消解定理]\label{thm:ch12-hironaka}
-  \idxtarget{idx:ch12-hironaka}设 $k$ 为特征 $0$ 域，$X$ 为 $k$ 上既约有限型分离概形。则存在光滑簇 $\widetilde X$ 与真双有理态射 $\pi \colon \widetilde X \to X$（称为\textbf{奇点消解}，resolution of singularities），使 $\pi$ 在光滑轨迹 $X_{\mathrm{sm}}$ 上为同构，且 $\pi$ 可分解为有限次沿光滑闭中心的吹胀之复合（并可进一步使 $\pi^{-1}(X_{\mathrm{sing}})$ 为简单正规交叉除子）。
+  \idxtarget{idx:ch12-hironaka}设 $k$ 为特征 $0$ 域，$X$ 为 $k$ 上既约有限型分离概形。则存在光滑 $k$-概形 $\widetilde X$ 与真双有理态射 $\pi \colon \widetilde X \to X$（称为\textbf{奇点消解}，resolution of singularities），使 $\pi$ 在光滑轨迹 $X_{\mathrm{sm}}$ 上为同构，且 $\pi$ 可分解为有限次沿光滑闭中心的吹胀之复合（并可进一步使 $\pi^{-1}(X_{\mathrm{sing}})$ 为简单正规交叉除子）。
 \end{theorem}
 
 证明从略（核心是对奇点局部重数与 Hilbert--Samuel 函数的字典序不变量作诱导下降；特征 $p > 0$ 时曲线、曲面与三维簇已解决，四维及以上仍是公开问题）。
@@ -509,9 +509,9 @@
 每个 $U_\sigma$ 都含 $U_{\{0\}} = \Spec k[M] = T$ 为稠密开子概形，且 $T$ 的乘法延拓为 $T$ 在 $X_\Sigma$ 上的代数作用。扇的几何与 $X_\Sigma$ 的代数几何之间存在如下精确字典（证明要点：光滑性化为 $S_\sigma \cong \N^r \times \Z^{n-r}$，真性由单参数子群 $N = \Hom(\Gm, T)$ 施于定理~\ref{thm:ch12-valuative-criteria}(2) 看出）。
 
 \begin{proposition}[环面簇的组合字典]\label{prop:ch12-toric-dict}
-  设 $\Sigma$ 为 $N_\R$ 中的扇，$\Sigma(k)$ 为其 $k$ 维锥之集。
+  设 $\Sigma$ 为 $N_\R$ 中的扇，$\Sigma(d)$ 为其 $d$ 维锥之集。
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
-    \item （轨道--锥对应）$\sigma \in \Sigma(k)$ 与 $X_\Sigma$ 中的 $(n - k)$ 维 $T$-轨道 $O(\sigma)$ 一一对应，且 $\tau \preceq \sigma \iff O(\sigma) \subseteq \overline{O(\tau)}$。特别地，每条射线 $\rho \in \Sigma(1)$ 对应一个 $T$-不变素除子 $D_\rho = \overline{O(\rho)}$。
+    \item （轨道--锥对应）$\sigma \in \Sigma(d)$ 与 $X_\Sigma$ 中的 $(n - d)$ 维 $T$-轨道 $O(\sigma)$ 一一对应，且 $\tau \preceq \sigma \iff O(\sigma) \subseteq \overline{O(\tau)}$。特别地，每条射线 $\rho \in \Sigma(1)$ 对应一个 $T$-不变素除子 $D_\rho = \overline{O(\rho)}$。
     \item （光滑与真性）$X_\Sigma$ 光滑当且仅当每个 $\sigma \in \Sigma$ 可由 $N$ 的某组 $\Z$-基的一部分生成（单模锥）；$X_\Sigma$ 在 $k$ 上真当且仅当扇的支集 $|\Sigma| \coloneqq \bigcup_{\sigma \in \Sigma} \sigma = N_\R$（完备扇）。
     \item （类群与吹胀）设 $\Sigma(1)$ 张成 $N_\R$，对每条射线 $\rho$ 取本原格生成元 $u_\rho \in N$，定义 $\alpha(m) \coloneqq \sum_\rho \langle m, u_\rho\rangle D_\rho$，则有正合列
     \[
@@ -634,7 +634,7 @@ print("q(e1e2 + e3e4) =", q(w))
   \begin{itemize}[leftmargin=1.4em]
     \item \textbf{仿射概形与模}：$X \mapsto \Gamma(X, \OO_X)$ 是仿射概形的完全不变量（定理~\ref{thm:ch12-anti-equivalence}）；$\Spec A$ 上的准凝聚层由 $A$-模完全决定（定理~\ref{thm:ch12-qcoh-affine}）；一般概形由其点函子决定（米田引理，卷一·第~4 章）。
     \item \textbf{射影子概形}：Hilbert 多项式给出离散不变量，即维数（多项式次数）与次数（首项系数乘以 $r!$）；平面曲线的总相交数由次数之积决定（Bézout）。$\Gr(2,4)$ 是 $\PP^5$ 中的二次超曲面。
-    \item \textbf{线丛与除子}：$\Pic \PP^n_k \cong \Cl \PP^n_k \cong \Z$（由次数分类）；$\Cl \A^n_k = 0$；局部唯一分解时 $\Pic = \Cl$；锥面 $xy = z^2$ 有 $\Cl = \Z/2$ 而 $\Pic = 0$；Dedekind 整环 $A$ 有 $\Pic(\Spec A) = \Cl(A)$（第~11 章）。
+    \item \textbf{线丛与除子}：$\Pic \PP^n_k \cong \Cl \PP^n_k \cong \Z$（$n \ge 1$，由次数分类）；$\Cl \A^n_k = 0$；局部唯一分解时 $\Pic = \Cl$；锥面 $xy = z^2$ 有 $\Cl = \Z/2$ 而 $\Pic = 0$；Dedekind 整环 $A$ 有 $\Pic(\Spec A) = \Cl(A)$（第~11 章）。
     \item \textbf{分离性、真性与双有理分类}：分离性与真性由对角闭性与泛闭性定义，并由赋值判据化为离散赋值环提升的唯一性与存在性；簇在双有理意义下由函数域 $K(X)/k$ 分类，一般吹胀 $\Bl_Z X = \underline{\Proj}_X \bigoplus \mathcal{I}^d$ 支撑特征 $0$ 的 Hironaka 奇点消解与高维极小模型纲领（Mori 锥定理）；环面簇 $X_\Sigma$ 则将光滑、真性、类群与吹胀完全编码为扇 $\Sigma$ 的组合结构。
     \item \textbf{跨章接口}：素谱的拓扑与维数依赖第~9 章，Bézout 定理用到第~10 章的正则序列；$\Spec$ 对偶与 Stone 对偶、Gelfand 对偶并列（第~4.3 节，卷二·第~13 章）；米田引理、层的粘合与纤维化分别见卷一·第~4、11、16 章；$\OO(n)$、Hilbert 多项式与除子将在第~13 章由层上同调、Serre 对偶与 Riemann--Roch 重新解释；全纯线丛与吹胀的应用见卷四·第~18 章。
   \end{itemize}

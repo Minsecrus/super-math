@@ -147,7 +147,7 @@ $$
 
 > [!IMPORTANT] 定理 1.6（Whitney 弱嵌入定理与强嵌入定理）
 > 1. **紧致流形弱嵌入**：任意 $n$ 维紧致光滑流形 $M$ 都可光滑嵌入某个欧氏空间 ${\mathbb{R}}^N$ 中。
-> 2. **Whitney 强嵌入定理**：任意 $n$ 维光滑流形 $M$（无论紧与否）均可光滑嵌入 ${\mathbb{R}}^{2n}$；若 $n\ge 2$，则可光滑浸入 ${\mathbb{R}}^{2n-1}$。
+> 2. **Whitney 强嵌入定理**：任意 $n$ 维光滑流形 $M$（$n\ge 1$，无论紧与否）均可光滑嵌入 ${\mathbb{R}}^{2n}$；若 $n\ge 2$，则可光滑浸入 ${\mathbb{R}}^{2n-1}$。
 
 **证明.** 此处完整证明紧致情形的构造性弱嵌入。由紧性选取有限个图卡 $(U_i,\varphi_i)$（$i=1,\dots,k$），使得 $B_2(0)\subseteq\varphi_i(U_i)$ 且开集 $W_i=\varphi_i^{-1}(B_1(0))$ 覆盖 $M$。由引理 1.4，对每个 $i$ 构造光滑函数 $\lambda_i\in C^\infty(M)$ 满足 $0\le\lambda_i\le 1$、$\lambda_i|_{\overline{W_i}}\equiv 1$ 且 $\operatorname{supp}\lambda_i\subseteq U_i$。定义映射 $F: M\to {\mathbb{R}}^{k(n+1)}$ 为
 
@@ -339,7 +339,7 @@ $$
 > T_p\bigl(f^{-1}(Z)\bigr) = (\mathrm{d} f_p)^{-1}\bigl(T_{f(p)} Z\bigr).
 > $$
 >
-> 特别地，若两子流形 $Y, Z\subseteq N$ 横截相交，则 $Y\cap Z$ 为嵌入子流形且 $\operatorname{codim}_N(Y\cap Z) = \operatorname{codim}_N(Y)+\operatorname{codim}_N(Z)$。
+> 特别地，若两嵌入子流形 $Y, Z\subseteq N$ 横截相交且 $Y\cap Z\neq\emptyset$，则 $Y\cap Z$ 为 $N$ 的嵌入子流形且 $\operatorname{codim}_N(Y\cap Z) = \operatorname{codim}_N(Y)+\operatorname{codim}_N(Z)$。
 
 **证明.** 对任意 $p\in f^{-1}(Z)$，取 $q=f(p)\in Z$ 处的切片图卡 $(V,\psi)$，将后 $c$ 个坐标分量记作淹没 $g: V\to{\mathbb{R}}^c$，使得 $Z\cap V = g^{-1}(0)$ 且 $T_q Z = \ker\mathrm{d} g_q$。令 $U=f^{-1}(V)\ni p$，考虑复合映射 $g\circ f: U\to{\mathbb{R}}^c$，显然 $f^{-1}(Z)\cap U = (g\circ f)^{-1}(0)$。检验 $0$ 为 $g\circ f$ 的正则值：对任意 $v\in{\mathbb{R}}^c$，因 $\mathrm{d} g_q$ 满射，存在 $w\in T_qN$ 使 $\mathrm{d} g_q(w)=v$；由横截条件 $w=\mathrm{d} f_p(u)+z$（$u\in T_pM, z\in T_qZ=\ker\mathrm{d} g_q$），于是
 
@@ -419,7 +419,7 @@ $$
 
 即 $\deg(f_1;q)=\deg(f_0;q)$（取模 2 即得 $\deg_2$ 的同伦不变性）。进而，若 $q'$ 是 $f_0$ 与 $f_1$ 的*任一*公共正则值，由第一步，$\deg(f_0;\cdot)$ 与 $\deg(f_1;\cdot)$ 在 $q'$ 的某个邻域 $V'$ 上均为常值；而由 Sard 定理，$V'$ 中存在 $F,f_0,f_1$ 的公共正则值 $q$，故 $\deg(f_0;q')=\deg(f_0;q)=\deg(f_1;q)=\deg(f_1;q')$。因此等式对 $f_0,f_1$ 的任意公共正则值成立。
 
-**第三步（与正则值无关）**：对连通流形 $N$ 上任意两个正则值 $q_0,q_1$，在局部球内易构造紧支集微分同胚将近邻两点互换且与 $\mathrm{id}_N$ 光滑同伦；由连通性沿有限条重叠坐标球复合，即得与 $\mathrm{id}_N$ 光滑同伦的微分同胚 $h:N\to N$ 满足 $h(q_0)=q_1$。由第二步应用于 $h$ 与 $\mathrm{id}_N$（二者的一切值均为正则值）知 $h$ 保定向，于是 $(h\circ f)^{-1}(q_1)=f^{-1}(q_0)$ 且各原像点的符号不变，故 $\deg(f;q_0)=\deg(h\circ f;q_1)$。又 $q_1$ 同时是 $f$ 与 $h\circ f$ 的正则值，而 $h\circ f$ 与 $f$ 光滑同伦，由第二步得
+**第三步（与正则值无关）**：对连通流形 $N$ 上任意两个正则值 $q_0,q_1$（若 $q_0=q_1$ 则平凡，故可设 $n\ge 1$），在局部坐标球内借紧支集向量场的流易构造紧支集微分同胚，将球内一点映至另一点且与 $\mathrm{id}_N$ 光滑同伦；由连通性沿有限条重叠坐标球复合，即得与 $\mathrm{id}_N$ 光滑同伦的微分同胚 $h:N\to N$ 满足 $h(q_0)=q_1$。由第二步应用于 $h$ 与 $\mathrm{id}_N$（二者的一切值均为正则值）知 $h$ 保定向，于是 $(h\circ f)^{-1}(q_1)=f^{-1}(q_0)$ 且各原像点的符号不变，故 $\deg(f;q_0)=\deg(h\circ f;q_1)$。又 $q_1$ 同时是 $f$ 与 $h\circ f$ 的正则值，而 $h\circ f$ 与 $f$ 光滑同伦，由第二步得
 
 $$
 \deg(f;q_0) = \deg(h\circ f; q_1) = \deg(f; q_1).
@@ -596,6 +596,6 @@ for name, fn, rts in cases:
 1. **1.1** **[基础]**  证明例 1.3 中实射影空间 ${\mathbb{RP}}^n=({\mathbb{R}}^{n+1}\setminus\{0\})/{\mathbb{R}}^\times$ 的商拓扑是 Hausdorff 且第二可数的，且典范商映射 $\pi: S^n\to{\mathbb{RP}}^n$ 是光滑局部微分同胚；进一步构造显式微分同胚 ${\mathbb{RP}}^1\cong S^1$。
 2. **1.2** **[基础]**  设 $\mathrm{SU}(n)=\{U\in M_n({\mathbb{C}}): U^*U=I,\ \det U=1\}$ 为特殊酉群（其中 $U^*=\overline{U}^\top$）。利用正则值原像定理（定理 1.11）证明 $\mathrm{U}(n)$ 与 $\mathrm{SU}(n)$ 均为 $M_n({\mathbb{C}})\cong{\mathbb{R}}^{2n^2}$ 中的光滑嵌入子流形，求它们的实维数，并证明单位元处切空间为 $T_I\mathrm{SU}(n)={\mathfrak{su}}(n)=\{X\in M_n({\mathbb{C}}): X^*+X=0,\ \operatorname{tr} X=0\}$。
 3. **1.3** **[进阶]**  考虑光滑映射 $\iota:(-1,\infty)\to{\mathbb{R}}^2$，定义为 $\iota(t)=(t^2-1, t(t^2-1))$。(a) 证明 $\iota$ 是单射浸入，但并非光滑嵌入；(b) 证明一般结论：若 $M$ 为*紧致*光滑流形，则任意单射浸入 $f:M\to N$ 必为光滑嵌入。
-4. **1.4** **[进阶]**  (a) 严格证明单位球面 $S^n\subset{\mathbb{R}}^{n+1}$ 上对径映射 $A(x)=-x$ 的 Brouwer 映射度为 $\deg(A)=(-1)^{n+1}$，并由此证明 ${\mathbb{RP}}^n$ 可定向当且仅当 $n$ 为奇数；(b) 利用 Brouwer 映射度（或带边 1-流形横截论证）证明不存在光滑收缩映射 $r: D^n\to S^{n-1}$（即 $r|_{S^{n-1}}=\mathrm{id}$），进而推导出光滑 Brouwer 不动点定理：任意光滑映射 $f:D^n\to D^n$ 必有不动点。
+4. **1.4** **[进阶]**  设 $n\ge 1$。(a) 严格证明单位球面 $S^n\subset{\mathbb{R}}^{n+1}$ 上对径映射 $A(x)=-x$ 的 Brouwer 映射度为 $\deg(A)=(-1)^{n+1}$，并由此证明 ${\mathbb{RP}}^n$ 可定向当且仅当 $n$ 为奇数；(b) 利用 Brouwer 映射度（或带边 1-流形横截论证）证明不存在光滑收缩映射 $r: D^n\to S^{n-1}$（即 $r|_{S^{n-1}}=\mathrm{id}$），进而推导出光滑 Brouwer 不动点定理：任意光滑映射 $f:D^n\to D^n$ 必有不动点。
 5. **1.5** **[挑战]**  设 $p(z)=z^d+a_{d-1}z^{d-1}+\cdots+a_0$ 为 $d\ge 1$ 次复多项式，通过球极投影（识别 $S^2\cong{\mathbb{C}}\cup\{\infty\}$）将其延拓为映射 $\tilde{p}:S^2\to S^2$，规定 $\tilde{p}(\infty)=\infty$。(a) 证明 $\tilde{p}$ 在 $\infty$ 处光滑，且在 $S^2$ 赋予标准复定向下 $\deg(\tilde{p})=d$；(b) 由此给出代数基本定理的微分拓扑证明；(c) 证明一般边界障碍命题：若紧致定向无边流形 $M^n$ 是紧致定向带边流形 $W^{n+1}$ 的边界（$M=\partial W$），且光滑映射 $f:M\to N^n$（$N$ 为紧致连通定向无边流形）可光滑延拓为 $F:W\to N^n$，则必有 $\deg(f)=0$。
 6. **1.6** **[编程]**  编写自包含的纯 `numpy` 程序，通过孤立零点周围小圆环绕数数值计算并验证 Poincaré–Hopf 指标定理：(a) 在 $S^2$ 上分别检验偶极场 $V_{\mathrm{dip}}(p)=e_3-p_3 p$、四极梯度场 $V_{\mathrm{quad}}(p)=\nabla_{S^2}(x^2-y^2)$（共 6 个零点）与单零点场 $V_{\mathrm{single}}(x,y,z)=(1-z-x^2,-xy,x(1-z))$，验证三者零点指标之和均为 $\chi(S^2)=2$；(b) 在环面 $T^2$ 上检验向量场 $V(\theta,\phi)=(\sin\theta,\sin\phi)$ 的 4 个零点指标之和为 $\chi(T^2)=0$。

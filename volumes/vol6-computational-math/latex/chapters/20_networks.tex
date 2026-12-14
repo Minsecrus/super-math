@@ -147,7 +147,7 @@ $\tau^{\circ k}$ 将 $[0,1]$ 均分为 $2^{k-1}$ 个长度为 $2^{1-k}$ 的帐�
     \qquad \rho = \frac{1}{m}\sum_{j=1}^m \delta_{\omega_j},
   \end{equation}
   其中 $\omega_j=(a_j,w_j)\in\R^{d+1}$ 为粒子参数，$\Phi(x;\omega)=a\sigma(w^T x)$。对风险泛函 $\mathcal{L}(\rho)\coloneqq\frac{1}{2}\E_{(X,Y)}[(f(\rho;X)-Y)^2]$，沿按宽度放大 $m$ 倍学习率的梯度流 $\dot\omega_j = -m\grad_{\omega_j}\mathcal{L}(\rho_t)$ 演化，每个粒子受力为 $-\grad_\omega \psi(\rho_t;\omega_j)$，其中欧氏第一变分为 $\psi(\rho;\omega) \coloneqq \frac{\delta\mathcal{L}}{\delta\rho}(\rho)(\omega) = \E[(f(\rho;X)-Y)\Phi(X;\omega)]$。
-  \item \textbf{最大更新参数化}（$\mu$P）：对深层宽度为 $m$ 的多层网络，按层分别设定初始化方差、乘子与学习率的宽度幂次（如输入层初始化 $O(1)$、学习率 $O(1)$；隐藏层初始化方差 $O(m^{-1})$、学习率 $O(m^{-1})$；输出层初始化方差 $O(m^{-2})$ 或 $O(m^{-1})$ 加 $1/m$ 输出乘子），使所有中间层的激活值与单步特征更新 $\Delta h_\ell$ 在 $m\to\infty$ 极限下同时保持 $\Theta(1)$ 非退化量级，避免 NTK 惰性退化或梯度爆炸。
+  \item \textbf{最大更新参数化}（$\mu$P）：对深层宽度为 $m$ 的多层网络，按层分别设定初始化方差、乘子与学习率的宽度幂次——在无显式乘子的标准形式下，输入层、隐藏层、输出层初始化方差分别取 $\Theta(1),\,\Theta(m^{-1}),\,\Theta(m^{-2})$（输出层亦等价于方差 $\Theta(1)$ 加 $1/m$ 输出乘子）；配 SGD 时三层学习率分别取 $\Theta(m),\,\Theta(1),\,\Theta(m^{-1})$，配逐坐标归一化的 Adam（第~\ref{subsec:ch20-adam-eos} 节）时则取 $\Theta(1),\,\Theta(m^{-1}),\,\Theta(m^{-1})$——使所有中间层的激活值与单步特征更新 $\Delta h_\ell$ 在 $m\to\infty$ 极限下同时保持 $\Theta(1)$ 非退化量级，避免 NTK 惰性退化或梯度爆炸。
 \end{enumerate}
 \end{definition}
 
@@ -176,7 +176,7 @@ $\tau^{\circ k}$ 将 $[0,1]$ 均分为 $2^{k-1}$ 个长度为 $2^{1-k}$ 的帐�
 \begin{equation}\label{eq:ch20-q-rec}
   q^{(\ell+1)} = \sigma_w^2\,\E_{Z\sim\mathcal{N}(0,1)}\!\left[\sigma\!\left(\sqrt{q^{(\ell)}}\,Z\right)^2\right] + \sigma_b^2.
 \end{equation}
-特别地，对 ReLU 激活 $\sigma(z)=\max(0,z)$（$\sigma_b=0$），因 $\E[(Z)_+^2]=\frac{1}{2}$，递推化为 $q^{(\ell+1)} = \frac{\sigma_w^2}{2}q^{(\ell)}$，唯一非退化临界初始化方差为 $\sigma_w^2 = 2$（即 He 初始化）；若再按 $\mu$P 规则将输出层权重方差缩至 $O(m^{-2})$ 并将隐藏层学习率取为 $\Theta(m^{-1})$、输入层学习率取为 $\Theta(1)$，则全部隐层激活变动 $\Delta h^{(\ell)} = \Theta(1)$ 在任意深度与宽度下皆实现稳定特征学习。
+特别地，对 ReLU 激活 $\sigma(z)=\max(0,z)$（$\sigma_b=0$），因 $\E[(Z)_+^2]=\frac{1}{2}$，递推化为 $q^{(\ell+1)} = \frac{\sigma_w^2}{2}q^{(\ell)}$，唯一非退化临界初始化方差为 $\sigma_w^2 = 2$（即 He 初始化）；若再按 $\mu$P 规则将输出层权重方差缩至 $\Theta(m^{-2})$，并配以 SGD 学习率（输入层 $\Theta(m)$、隐藏层 $\Theta(1)$、输出层 $\Theta(m^{-1})$）或 Adam 学习率（输入层 $\Theta(1)$、隐藏层与输出层 $\Theta(m^{-1})$），则全部隐层激活变动 $\Delta h^{(\ell)} = \Theta(1)$ 在任意深度与宽度下皆实现稳定特征学习。
 \end{proposition}
 
 \begin{proof}
@@ -250,7 +250,7 @@ $\tau^{\circ k}$ 将 $[0,1]$ 均分为 $2^{k-1}$ 个长度为 $2^{1-k}$ 的帐�
 当带噪声的回归模型沿着参数维数 $p$ 穿越插值阈值 $p=n$ 时，最小范数插值解的测试风险呈现出违背传统直觉的\term{双下降}（double descent）曲线：在欠参数区先降后升，在 $p=n$ 处出现发散峰，进入过参数区 $p>n$ 后则再度下降。下面的精确计算完整揭示了其随机矩阵机理。
 
 \begin{theorem}[无岭最小范数插值的精确双下降与 $p/n\to 1$ 方差发散]\label{thm:ch20-double-descent}\idxtarget{idx:ch20-double-descent}
-设设计矩阵 $X\in\R^{n\times p}$ 的元素独立同分布于 $\mathcal{N}(0,1)$，观测模型为 $y = X\theta^* + \xi$（噪声 $\xi\sim\mathcal{N}(0,\sigma^2 I_n)$ 独立于 $X$）。记最小 $\ell_2$ 范数插值/最小二乘估计为 $\widehat\theta \coloneqq X^\dagger y$，其在独立新样本 $x_{\mathrm{new}}\sim\mathcal{N}(0,I_p)$ 上的期望超额预测风险为 $R(\widehat\theta) \coloneqq \E_{X,\xi}\|\widehat\theta - \theta^*\|_2^2$。则：
+设设计矩阵 $X\in\R^{n\times p}$ 的元素独立同分布于 $\mathcal{N}(0,1)$，观测模型为 $y = X\theta^* + \xi$（噪声 $\xi\sim\mathcal{N}(0,\sigma^2 I_n)$，$\sigma>0$，独立于 $X$）。记最小 $\ell_2$ 范数插值/最小二乘估计为 $\widehat\theta \coloneqq X^\dagger y$，其在独立新样本 $x_{\mathrm{new}}\sim\mathcal{N}(0,I_p)$ 上的期望超额预测风险为 $R(\widehat\theta) \coloneqq \E_{X,\xi}\|\widehat\theta - \theta^*\|_2^2$。则：
 \begin{equation}\label{eq:ch20-dd-exact}
   R(\widehat\theta) = \begin{cases}
     \displaystyle \sigma^2 \frac{p}{n - p - 1}, & p \le n - 2\quad\text{（欠参数区）}, \\[9pt]
@@ -376,7 +376,7 @@ $\tau^{\circ k}$ 将 $[0,1]$ 均分为 $2^{k-1}$ 个长度为 $2^{1-k}$ 的帐�
     \dot{x}_i(t)
     = \Proj_{T_{x_i} S^{d-1}}\!\left(\sum_{j=1}^{T} \frac{e^{\beta\langle x_i, x_j\rangle}}{\sum_{\ell=1}^T e^{\beta\langle x_i, x_\ell\rangle}}\, V x_j\right).
   \]
-  当值矩阵 $V = I_d$ 且采用对称归一化时，该系统恰是球面交互能量 $\mathcal{E}(\mu) \coloneqq \frac{1}{2\beta}\iint_{S^{d-1}\times S^{d-1}} e^{\beta\langle x,y\rangle}\,\dd\mu(x)\dd\mu(y)$ 在球面 Wasserstein 几何下的梯度流，解释了深层注意力词元自发聚簇（亚稳态聚类）的动力学行为。
+  当值矩阵 $V = I_d$ 且以常系数 $1/T$ 替代行相关分母时，该系统恰是球面交互能量 $\mathcal{E}(\mu) \coloneqq -\frac{1}{2\beta}\iint_{S^{d-1}\times S^{d-1}} e^{\beta\langle x,y\rangle}\,\dd\mu(x)\dd\mu(y)$ 在球面 Wasserstein 几何下的梯度流（若采用全局对称分母 $\frac{1}{T}\sum_{a,b}e^{\beta\langle x_a,x_b\rangle}$，则对应对数能量 $-\frac{1}{2\beta}\log\iint e^{\beta\langle x,y\rangle}\,\dd\mu\dd\mu$），解释了深层注意力词元自发聚簇（亚稳态聚类）的动力学行为。
 \end{enumerate}
 \end{definition}
 

@@ -164,7 +164,7 @@ $$
 > [!IMPORTANT] 定理 16.5（Schauder $C^{2,\alpha}$ 估计与 De Giorgi–Nash–Moser 定理）
 > 设 $L$ 为 $\Omega \subset \mathbb{R}^n$ 上的一致椭圆算子（常数 $\theta, \Lambda$），$V \subset\subset \Omega$。
 >
-> 1. **Schauder 内部估计**：若 $\alpha \in (0, 1)$ 且 $a_{ij} \in C^{1,\alpha}(\Omega)$、$b_i, c, f \in C^{0,\alpha}(\Omega)$（对非散度型方程 $-\sum a_{ij}\partial_i\partial_j u + \sum b_i\partial_i u + c u = f$ 仅需 $a_{ij} \in C^{0,\alpha}(\Omega)$），则弱解 $u \in C^{2,\alpha}_{\mathrm{loc}}(\Omega)$ 且满足 $\|u\|_{C^{2,\alpha}(V)} \le C\bigl(\|f\|_{C^{0,\alpha}(\Omega)} + \|u\|_{C^0(\Omega)}\bigr)$。
+> 1. **Schauder 内部估计**：若 $\alpha \in (0, 1)$ 且 $a_{ij} \in C^{1,\alpha}(\Omega)$、$b_i, c, f \in C^{0,\alpha}(\Omega)$，则散度型方程的弱解满足 $u \in C^{2,\alpha}_{\mathrm{loc}}(\Omega)$ 且 $\|u\|_{C^{2,\alpha}(V)} \le C\bigl(\|f\|_{C^{0,\alpha}(\Omega)} + \|u\|_{C^0(\Omega)}\bigr)$（对非散度型方程 $-\sum a_{ij}\partial_i\partial_j u + \sum b_i\partial_i u + c u = f$ 的 $C^2(\Omega)$ 古典解，仅需 $a_{ij}, b_i, c, f \in C^{0,\alpha}(\Omega)$ 即可得同样的 $C^{2,\alpha}_{\mathrm{loc}}$ 正则性与内部估计）。
 > 2. **De Giorgi–Nash–Moser 正则性与 Harnack 不等式**：即使系数 $a_{ij} \in L^\infty(\Omega)$ **仅有界可测而无任何连续性**，齐次散度型方程 $-\nabla\cdot(A\nabla u) = 0$ 的任意弱解 $u \in H^1(\Omega)$ 仍必属局部 Hölder 空间 $C^{0,\alpha}_{\mathrm{loc}}(\Omega)$（某 $\alpha = \alpha(n, \Lambda/\theta) \in (0, 1)$）；且一切**非负弱解**在连通紧子域 $V \subset\subset \Omega$ 上满足 **Harnack 不等式**
 >
 > $$

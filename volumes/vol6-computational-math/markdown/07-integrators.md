@@ -39,7 +39,7 @@
 > [!IMPORTANT] 定理 7.2（显式 RK 局限与隐式 Euler、中点法、Radau IIA 的 A/L-稳定性）
 > 对定义 7.1 的单步 RK 方法：
 >
-> 1. 任意显式 $s$ 级 RK 方法的稳定函数 $R(z)$ 均为次数不超过 $s$ 的多项式，其绝对稳定域 $\mathcal{S}$ 必有界，故绝不可能 A-稳定；
+> 1. 任意相容的显式 $s$ 级 RK 方法（$\sum_{i=1}^s b_i=1$）的稳定函数 $R(z)$ 均为次数介于 $1$ 与 $s$ 之间的非常数多项式，其绝对稳定域 $\mathcal{S}$ 必有界，故绝不可能 A-稳定；
 > 2. 隐式 Euler 法（$R(z)=\frac{1}{1-z}$）既 A-稳定又 L-稳定；
 > 3. 隐式中点法与梯形法（$R(z)=\frac{1+z/2}{1-z/2}$）A-稳定，但不 L-稳定（$\lim_{|z|\to\infty} R(z) = -1$）；
 > 4. 两级三阶 Radau IIA 方法
@@ -54,7 +54,7 @@
 >
 >   具有稳定函数 $R(z)=\frac{1+z/3}{1 - 2z/3 + z^2/6}$，同时严格满足 A-稳定与 L-稳定。
 
-**证明.** (1) 当 $A$ 严格下三角时，$A^s=0$ 幂零，故 $(I-zA)^{-1}=\sum_{k=0}^{s-1} z^k A^k$，代入 (7.1) 知 $R(z)$ 是非常数多项式（至少 $R(z)=1+z+\cdots$）。当 $|z|\to\infty$ 时 $|R(z)|\to\infty$，因此 $\mathcal{S}$ 必有界，无法包含 ${\mathbb{C}}^-$。
+**证明.** (1) 当 $A$ 严格下三角时，$A^s=0$ 幂零，故 $(I-zA)^{-1}=\sum_{k=0}^{s-1} z^k A^k$，代入 (7.1) 并由相容性 $b^T\mathbf{1}=1$ 知 $R(z)=1+z+\cdots$ 是次数介于 $1$ 与 $s$ 之间的非常数多项式。当 $|z|\to\infty$ 时 $|R(z)|\to\infty$，因此 $\mathcal{S}$ 必有界，无法包含 ${\mathbb{C}}^-$。
 
 (2) 对隐式 Euler 法，当 $\operatorname{Re}z\le 0$ 时 $|1-z|^2 = (1-\operatorname{Re}z)^2 + (\operatorname{Im}z)^2 \ge 1$，故 $|R(z)| = |1-z|^{-1} \le 1$（A-稳定）；且当 $\operatorname{Re}z\to -\infty$ 时 $|1-z|^{-1}\to 0$（L-稳定）。
 
@@ -106,7 +106,7 @@ $$
   = (1 - \cos\theta)^2 \ge 0.
 $$
 
-因而稳定域边界完全位于右半平面 $\operatorname{Re}z\ge 0$。当 $z\to -\infty$ 时特征方程 $(\frac{3}{2}-z)\zeta^2 - 2\zeta + \frac{1}{2}=0$ 的两个根均趋于 $0$（位于单位圆内），由根对参数的连续性，整个左半平面 ${\mathbb{C}}^-$ 的特征根皆严格满足 $|\zeta|<1$，且无穷远极限为零，故 BDF2 同时 A-稳定与 L-稳定。 $\blacksquare$
+因而稳定域边界位于右半平面 $\operatorname{Re}z\ge 0$，且仅在 $\theta\equiv 0\pmod{2\pi}$ 时于原点 $z=0$ 触及虚轴。当 $\operatorname{Re}z\to -\infty$ 时特征方程 $(\frac{3}{2}-z)\zeta^2 - 2\zeta + \frac{1}{2}=0$ 的两个根均趋于 $0$（位于单位圆内），由根对参数的连续性，在连通区域 ${\mathbb{C}}^-\setminus\{0\}$ 上特征根皆严格满足 $|\zeta|<1$（而在 $z=0$ 处由前述零稳定性为单根 $\zeta_1=1$ 与 $\zeta_2=\frac{1}{3}$），且 $\operatorname{Re}z\to -\infty$ 时两根均趋于零，故 BDF2 同时 A-稳定与 L-稳定。 $\blacksquare$
 
 当刚性参数趋于无穷大（奇异摄动极限 $\varepsilon\to 0$）时，快变量微分方程退化为纯代数约束，系统演化为**微分代数方程（DAE）**。
 
@@ -291,7 +291,7 @@ $$
   = \begin{pmatrix} \tau(S_V-S_V^T) & I \\ -I & 0 \end{pmatrix} = J.
 $$
 
-同理 $(D\Phi_\tau^T)^T J\, D\Phi_\tau^T = J$。因为满足 (7.6) 的映射在复合下构成群（链式法则 $(AB)^T J (AB) = B^T(A^T J A)B = J$），故 $\Phi_h^{\mathrm{SV}}$ 严格保辛。时间对称性由 $(\Phi_{h/2}^V)^{-1}=\Phi_{-h/2}^V$ 与 $(\Phi_h^T)^{-1}=\Phi_{-h}^T$ 直接推出，而任何一致的时间对称单步法局部截断误差只含奇数次 $h$，故精度必为偶数阶（此处二阶）。
+同理 $(D\Phi_\tau^T)^T J\, D\Phi_\tau^T = J$。因为满足 (7.6) 的映射在复合下构成群（链式法则 $(AB)^T J (AB) = B^T(A^T J A)B = J$），故 $\Phi_h^{\mathrm{SV}}$ 严格保辛。时间对称性由 $(\Phi_{h/2}^V)^{-1}=\Phi_{-h/2}^V$ 与 $(\Phi_h^T)^{-1}=\Phi_{-h}^T$ 直接推出；由 $\Phi_{-h}\circ\Phi_h=\mathrm{id}$，任何相容时间对称单步法的单步局部误差首项 $\Phi_h(z)-\varphi_h(z)=C(z)h^{p+1}+O(h^{p+2})$ 必满足 $\bigl(1+(-1)^{p+1}\bigr)C(z)=0$（等价地，修正方程有效生成元仅含奇数次 $h$），故精度阶 $p$ 必为偶数（此处为二阶）。
 
 (2) 记 $\bar{z}\coloneqq\frac{z_n+z_{n+1}}{2}$ 与对称 Hessian 矩阵 $S\coloneqq\nabla^2 H(\bar{z})=S^T$。对隐式中点方程两端关于 $z_n$ 求全微分得
 

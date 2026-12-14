@@ -22,7 +22,7 @@
 当给定零点序列 $|a_n| \to \infty$ 但 $\sum |a_n|^{-1} = \infty$（例如 $a_n = n$）时，朴素乘积 $\prod (1 - z/a_n)$ 发散。Weierstrass 的方法是在每个线性因子外乘以无零点的指数收敛因子，以抵消对数展开的前 $p$ 阶项。
 
 > [!NOTE] 定义 8.3（Weierstrass 典范因子）
-> 对每个非负整数 $p \in \mathbb{N}$，定义 $p$ 阶 **Weierstrass 典范因子**（elementary factor）为
+> 记 $\mathbb{N}_0 \coloneqq \{0, 1, 2, \dots\}$。对每个非负整数 $p \in \mathbb{N}_0$，定义 $p$ 阶 **Weierstrass 典范因子**（elementary factor）为
 >
 > $$
 > \begin{gathered}
@@ -45,7 +45,7 @@ $$
   因 $|w| \le 1$ 时 $|1 - e^w| = \bigl|\sum_{m=1}^\infty \frac{w^m}{m!}\bigr| \le |w|\sum_{m=1}^\infty \frac{1}{m!} = (e-1)|w| < 2|w|$，立得 $|1 - E_p(z)| \le 4|z|^{p+1}$。 $\blacksquare$
 
 > [!IMPORTANT] 定理 8.5（Weierstrass 乘积分解定理）
-> 设 $\{a_n\}_{n=1}^\infty \subset \mathbb{C}\setminus\{0\}$ 为任意无有限聚点的序列（允许重复以表重数，故 $|a_n| \to \infty$），$m \in \mathbb{N}$。则存在非负整数列 $\{p_n\}$（例如直接取 $p_n = n - 1$）使典范乘积 $P(z) = z^m \prod_{n=1}^\infty E_{p_n}(z/a_n)$ 在 $\mathbb{C}$ 上局部一致收敛为恰以 $0$（$m$ 重）及 $\{a_n\}$ 为零点的整函数。进而，**任意非零整函数 $f \in \mathcal{O}(\mathbb{C})$ 皆可分解为**
+> 设 $\{a_n\}_{n=1}^\infty \subset \mathbb{C}\setminus\{0\}$ 为任意无有限聚点的序列（允许重复以表重数，故 $|a_n| \to \infty$），$m \in \mathbb{N}_0$。则存在非负整数列 $\{p_n\}$（例如直接取 $p_n = n - 1$）使典范乘积 $P(z) = z^m \prod_{n=1}^\infty E_{p_n}(z/a_n)$ 在 $\mathbb{C}$ 上局部一致收敛为恰以 $0$（$m$ 重）及 $\{a_n\}$ 为零点的整函数。进而，**任意非零整函数 $f \in \mathcal{O}(\mathbb{C})$ 皆可分解为**
 >
 > $$
 > f(z) = e^{g(z)} z^m \prod_{n=1}^{\infty} E_{p_n}\!\left(\frac{z}{a_n}\right),
@@ -198,7 +198,7 @@ $$
 > $$
 >
 >
-> 1. **函数方程与亚纯延拓**：$\Gamma(s+1) = s\Gamma(s)$（特别 $\Gamma(n+1) = n!$），据此可逐带唯一亚纯延拓至全平面 $\mathbb{C}$，全部奇点为非正整数 $s = -n$（$n \in \mathbb{N}$）处的单极点，留数 $\operatorname{Res}(\Gamma, -n) = \frac{(-1)^n}{n!}$。
+> 1. **函数方程与亚纯延拓**：$\Gamma(s+1) = s\Gamma(s)$（特别 $\Gamma(n+1) = n!$），据此可逐带唯一亚纯延拓至全平面 $\mathbb{C}$，全部奇点为非正整数 $s = -n$（$n \in \mathbb{N}_0$）处的单极点，留数 $\operatorname{Res}(\Gamma, -n) = \frac{(-1)^n}{n!}$。
 > 2. **Euler 余元（反射）公式与无零点性**：对一切 $s \in \mathbb{C} \setminus \mathbb{Z}$，
 >
 > $$

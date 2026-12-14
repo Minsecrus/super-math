@@ -290,9 +290,9 @@ Krylov 子空间不仅能求解线性方程，还构成了大规模稀疏特征�
 \begin{definition}[预条件共轭梯度（PCG）、不完全 Cholesky 与 Schwarz 区域分解]\label{def:ch3-precond-ic-schwarz}\idxtarget{idx:ch3-preconditioning}\idxtarget{idx:ch3-incomplete-cholesky}\idxtarget{idx:ch3-schwarz-domain-decomposition}
 设 $A\in\R^{n\times n}$ 对称正定。
 \begin{enumerate}
-  \item \textbf{预条件与 PCG}：选取易于求逆（即解 $Mz = r$ 代价为 $O(n)$）的对称正定\term{预条件子} $M\approx A$。将原方程等价改写为对称正定系统 $(M^{-1/2} A M^{-1/2})(M^{1/2} x) = M^{-1/2} b$，代入 CG 算法并消去显式平方根 $M^{1/2}$，即得 \term{PCG 迭代}：仅把标准 CG 中的 $r_k^T r_k$ 替换为 $r_k^T z_k$（其中 $z_k = M^{-1}r_k$），方向更新为 $p_{k+1} = z_{k+1} + \beta_k p_k$。其收敛速率由 $\cond_2(M^{-1}A)$ 决定。
+  \item \textbf{预条件与 PCG}：选取易于求逆（即解 $Mz = r$ 代价为 $O(n)$）的对称正定\term{预条件子} $M\approx A$。将原方程等价改写为对称正定系统 $(M^{-1/2} A M^{-1/2})(M^{1/2} x) = M^{-1/2} b$，代入 CG 算法并消去显式平方根 $M^{1/2}$，即得 \term{PCG 迭代}：仅把标准 CG 中的 $r_k^T r_k$ 替换为 $r_k^T z_k$（其中 $z_k = M^{-1}r_k$），方向更新为 $p_{k+1} = z_{k+1} + \beta_k p_k$。其收敛速率由对称化条件数 $\cond_2(M^{-1/2} A M^{-1/2}) = \lambda_{\max}(M^{-1}A)/\lambda_{\min}(M^{-1}A)$ 决定。
   \item \textbf{零填充不完全 Cholesky $\mathrm{IC}(0)$}：在 Cholesky 消元过程中仅保留属于 $A$ 原稀疏图样 $\mathcal{S}(A)$ 内的位置、丢弃其余一切填充元，得到稀疏下三角因子 $\widetilde{L}$ 并取 $M = \widetilde{L}\widetilde{L}^T$（非对称系统对应 $\mathrm{ILU}(0)$）。对 $M$-矩阵（如五点/七点椭圆离散算子），$\mathrm{IC}(0)$ 保证存在且严格正定，可把条件数常数压低一个量级，但渐近阶仍随网格加密增长。
-  \item \textbf{加性 Schwarz 区域分解}：将计算域 $\Omega$ 剖分为 $S$ 个带重叠宽度 $\delta$ 的子域 $\Omega_s$，记限制算子 $R_s$ 与局部刚度阵 $A_s = R_s A R_s^T$。单层加性 Schwarz 预条件子定义为 $M_{\mathrm{AS}}^{-1} \coloneqq \sum_{s=1}^S R_s^T A_s^{-1} R_s$，高度适合并行计算。由于信息每步仅跨越一个子域，单层算法条件数随子域直径 $H$ 按 $O(H^{-2})$ 退化；叠加一个全局粗网格求解项 $R_0^T A_0^{-1} R_0$ 构成\term{两层加性 Schwarz} 后，条件数即满足经典界 $\cond_2(M_{\mathrm{2L}}^{-1} A) \le C(1 + H/\delta)$，实现与细网格规模 $h$ 无关的并行可扩展性。
+  \item \textbf{加性 Schwarz 区域分解}：将计算域 $\Omega$ 剖分为 $S$ 个带重叠宽度 $\delta$ 的子域 $\Omega_s$，记限制算子 $R_s$ 与局部刚度阵 $A_s = R_s A R_s^T$。单层加性 Schwarz 预条件子定义为 $M_{\mathrm{AS}}^{-1} \coloneqq \sum_{s=1}^S R_s^T A_s^{-1} R_s$，高度适合并行计算。由于信息每步仅跨越一个子域，单层算法条件数随子域直径 $H$ 按 $O(H^{-2})$ 退化；叠加一个全局粗网格求解项 $R_0^T A_0^{-1} R_0$ 构成\term{两层加性 Schwarz} 后，对称化预条件算子的条件数即满足经典界 $\cond_2(M_{\mathrm{2L}}^{-1/2} A M_{\mathrm{2L}}^{-1/2}) \le C(1 + H/\delta)$，实现与细网格规模 $h$ 无关的并行可扩展性。
 \end{enumerate}
 \end{definition}
 

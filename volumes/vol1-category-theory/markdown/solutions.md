@@ -1035,7 +1035,7 @@ $$
 \mathbf{Vect}_k(k \otimes_k V, U) \;\cong\; \operatorname{Bilin}(k, V; U) \;\cong\; \mathbf{Vect}_k(V, U).
 $$
 
-由推论 4.9，立即得出典范线性同构 $k \otimes_k V \cong V$（且因同构链对 $V$ 也自然，由习题 4.5(b) 立知该同构关于 $V$ 自然；追踪 $\mathrm{id}_V$ 恰送 $v \mapsto 1 \otimes v$，其逆送 $\lambda \otimes v \mapsto \lambda v$）。
+由推论 4.9，立即得出典范线性同构 $k \otimes_k V \cong V$（且因同构链对 $V$ 也自然，由习题 4.5(b) 立知该同构关于 $V$ 自然；追踪 $\mathrm{id}_V$ 恰送 $\lambda \otimes v \mapsto \lambda v$，其逆追踪 $\mathrm{id}_{k\otimes_k V}$ 恰送 $v \mapsto 1 \otimes v$）。
 
 **(b) 自然同构 $U \otimes_k (V \otimes_k W) \cong (U \otimes_k V) \otimes_k W$。**
 记 $\operatorname{Trilin}(U, V, W; Z)$ 为从 $U \times V \times W$ 到 $Z$ 的全体三线性映射构成的集合（关于 $Z \in \mathbf{Vect}_k$ 由后复合成为协变函子）。
@@ -1377,7 +1377,7 @@ $$
   而逐点计算的预层余积给出
   
 $$
-\bigl|(\mathbf{y}(1) \sqcup \mathbf{y}(1))(2)\bigr| = |\mathbf{Set}(2, 1) \sqcup \mathbf{Set}(2, 1)| = 1 + 1 = 2 \neq 4!
+\bigl|(\mathbf{y}(1) \sqcup \mathbf{y}(1))(2)\bigr| = |\mathbf{Set}(2, 1) \sqcup \mathbf{Set}(2, 1)| = 1 + 1 = 2 \neq 4.
 $$
 
   （后者丢失了把 $2$ 的两个元素分别映至 $0$ 与 $1$ 的两条非恒常映射。）故 $\mathbf{y}(1 \sqcup 1) \ncong \mathbf{y}(1) \sqcup \mathbf{y}(1)$，$\mathbf{y}$ 不保持余极限。
@@ -1524,8 +1524,8 @@ for (const a of [1, 2, 3]) {
   const matches = pb.rows.filter((r) => pb.p1(r) === f1(a) && pb.p2(r) === f2(a));
   assert(matches.length === 1 && matches[0][0] === pair[0] && matches[0][1] === pair[1], "pb unique");
 }
-// (ii) Coequalizer 校验: 粘合 0 与 2、2 与 4，得到两个等价类
-const coeq = coequalizer([0, 2], [0, 1, 2, 3, 4], (x) => x, (x) => x + 2);
+// (ii) Coequalizer 校验: 粘合 0 与 2、1 与 3、2 与 4，得到按奇偶性划分的两个等价类
+const coeq = coequalizer([0, 1, 2], [0, 1, 2, 3, 4], (x) => x, (x) => x + 2);
 assert(coeq.classes.length === 2, "coeq classes");
 const gParity = (y: number) => y % 2; // 满足 gParity(s(x)) === gParity(t(x))
 const gBar = coeq.mediate(gParity);

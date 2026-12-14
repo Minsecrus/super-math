@@ -81,9 +81,9 @@
   = \frac{1}{6}\sum_{i=1}^{7} x_i\bigl(x_i^2 - 4 + 2x_i\bigr)
   = 0 + 2\widehat{P}_{xx} = \frac{28}{3}.
 \]
-又 $\widehat{P}_{\tilde{y}\tilde{y}} = \frac{1}{6}\sum_{i=1}^7 ((x_i^2-4)^2 + 4x_i^2) = \frac{76}{6} + \frac{112}{6} = \frac{94}{3}$，故增益为
+又 $\widehat{P}_{\tilde{y}\tilde{y}} = \frac{1}{6}\sum_{i=1}^7 ((x_i^2-4)^2 + 4x_i^2) = \frac{84}{6} + \frac{112}{6} = \frac{98}{3}$，故增益为
 \[
-  \widehat{K} = \frac{28/3}{94/3 + 0.01} = \frac{28}{94.03} \approx 0.2978 > 0.
+  \widehat{K} = \frac{28/3}{98/3 + 0.01} = \frac{28}{98.03} \approx 0.2856 > 0.
 \]
 这一鲜明对比揭示了 EnKF 的本质局限：它仅依靠状态与观测间的\emph{线性相关性} $\widehat{P}_{xy}$ 构造仿射更新；对于二次观测 $y=x^2+\varepsilon$ 诱导的对称双峰后验（集中在 $x \approx \pm 2$），EnKF 既无法从对称先验中分裂出双峰，又会因正负分支互协方差抵消而完全丧失校正能力，此时须改用粒子滤波或高斯混合滤波。
 \end{solution}

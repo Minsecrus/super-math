@@ -202,7 +202,7 @@ Ill-conditioned cancellation (exact=100000):
   kahan=0.000e+00  sort=0.000e+00
 ```
 
-在交错调和级数中，顺序累加产生了 $3.63\times 10^{-14}$ 的累计舍入误差，而平衡二叉求和与 Kahan 补偿均将误差压至 $0$。在病态相消序列 $[10^{16}, 1,\dots,1, -10^{16}]$ 中，顺序累加因 $10^{16}+1=10^{16}$ 吸收全部 $10^5$ 个 $1$（相对误差 $100\%$）；平衡二叉求和因绝大部分 $1$ 先在底层树枝配对汇总，仅最左叶节点与 $10^{16}$ 相邻的两个 $1$ 被吸收（相对误差 $2/10^5=2.0\times 10^{-5}$）；而 Kahan 补偿与按绝对值排序累加均将相对误差降至 $0$。
+在交错调和级数中，顺序累加产生了 $3.63\times 10^{-14}$ 的累计舍入误差，而平衡二叉求和与 Kahan 补偿均将误差压至 $0$。在病态相消序列 $[10^{16}, 1,\dots,1, -10^{16}]$ 中，顺序累加因 $10^{16}+1=10^{16}$ 吸收全部 $10^5$ 个 $1$（相对误差 $100\%$）；平衡二叉求和因绝大部分 $1$ 先在底层树枝配对汇总，仅首尾两叶分别与 $+10^{16}$、$-10^{16}$ 直接配对的两个 $1$ 被吸收（次层起配对和均为 $\operatorname{ulp}(10^{16})=2$ 的整数倍而精确累加，故相对误差为 $2/10^5=2.0\times 10^{-5}$）；而 Kahan 补偿与按绝对值排序累加均将相对误差降至 $0$。
 
 ## 第 2 章\quad稠密分解与非线性求解
 
@@ -1790,7 +1790,7 @@ E_{ab}^2 = \int_a^b (w')^2\,\mathrm{d} x - \frac{(w(b)-w(a))^2}{b-a}
   = \frac{9}{8}\bigl(\sqrt{b}-\sqrt{a}\bigr) - \frac{(b^{3/4}-a^{3/4})^2}{b-a}.
 $$
 
-特别地，首段 $[0, h_1]$ 上 $E_{0,h_1}^2 = \frac{1}{8}\sqrt{h_1}$：等距网格 $h_1=1/n$ 时仅首段即导致能量误差下界 $\Omega(n^{-1/4})$；而分级网格 $x_j=(j/n)^6$ 将首段压至 $h_1=n^{-6}$，使各段误差均衡为 $O(n^{-3})$，总能量误差恢复最优 $O(n^{-1})$。自包含验证程序如下：
+特别地，首段 $[0, h_1]$ 上 $E_{0,h_1}^2 = \frac{1}{8}\sqrt{h_1}$：等距网格 $h_1=1/n$ 时仅首段即导致能量误差下界 $\Omega(n^{-1/4})$；而分级网格 $x_j=(j/n)^6$ 将首段压至 $h_1=n^{-6}$，使各段误差平方均衡为 $O(n^{-3})$，总能量误差恢复最优 $O(n^{-1})$。自包含验证程序如下：
 
 ```python
 import numpy as np
@@ -1961,10 +1961,10 @@ $$
   = 0 + 2\widehat{P}_{xx} = \frac{28}{3}.
 $$
 
-又 $\widehat{P}_{\tilde{y}\tilde{y}} = \frac{1}{6}\sum_{i=1}^7 ((x_i^2-4)^2 + 4x_i^2) = \frac{76}{6} + \frac{112}{6} = \frac{94}{3}$，故增益为
+又 $\widehat{P}_{\tilde{y}\tilde{y}} = \frac{1}{6}\sum_{i=1}^7 ((x_i^2-4)^2 + 4x_i^2) = \frac{84}{6} + \frac{112}{6} = \frac{98}{3}$，故增益为
 
 $$
-\widehat{K} = \frac{28/3}{94/3 + 0.01} = \frac{28}{94.03} \approx 0.2978 > 0.
+\widehat{K} = \frac{28/3}{98/3 + 0.01} = \frac{28}{98.03} \approx 0.2856 > 0.
 $$
 
 这一鲜明对比揭示了 EnKF 的本质局限：它仅依靠状态与观测间的*线性相关性* $\widehat{P}_{xy}$ 构造仿射更新；对于二次观测 $y=x^2+\varepsilon$ 诱导的对称双峰后验（集中在 $x \approx \pm 2$），EnKF 既无法从对称先验中分裂出双峰，又会因正负分支互协方差抵消而完全丧失校正能力，此时须改用粒子滤波或高斯混合滤波。
@@ -3059,7 +3059,7 @@ $$
   = 1 + \frac{d + 1}{n}.
 $$
 
-当 $d/n = c$ 时，它等于 $1 + c + \frac{1}{n}$，精确比 Marchenko–Pastur 极限二阶矩 $1+c$ 多出一个 $O(1/n)$ 的有限样本正偏差项（源于高斯四阶累积量与对角自交互项）。
+当 $d/n = c$ 时，它等于 $1 + c + \frac{1}{n}$，精确比 Marchenko–Pastur 极限二阶矩 $1+c$ 多出一个 $O(1/n)$ 的有限样本正偏差项（源于高斯四阶矩 $\mathbb{E}[Z_a^4]=3$ 与同列对角自交互项；高斯四阶累积量本身为零）。
 
 ### 15.6
 
@@ -3441,7 +3441,7 @@ $$
 \end{aligned}
 $$
 
-(ii) 令 $g(\varepsilon)\coloneqq\mathrm{OT}_\varepsilon(\mu,\mu) = \varepsilon\log\frac{2}{1+e^{-1/\varepsilon}}$，记 $t=\frac{1}{\varepsilon}>0$，则 $g(\varepsilon) = \frac{\log(2/(1+e^{-t}))}{t}$。对 $t$ 求导并记 $h(t)\coloneqq t\log\frac{2}{1+e^{-t}}$ 易验：由于函数 $\varphi(t)=\log\frac{2}{1+e^{-t}}$ 满足 $\varphi(0)=0$ 且 $\varphi''(t) = -\frac{e^{-t}}{(1+e^{-t})^2} < 0$（严格凹），割线斜率 $\frac{\varphi(t)-\varphi(0)}{t-0}$ 关于 $t>0$ 严格递减，从而 $g(\varepsilon)$ 关于 $\varepsilon>0$ 严格递增。又 $\lim_{\varepsilon\to 0^+}g(\varepsilon)=0$ 且 $\lim_{\varepsilon\to\infty}g(\varepsilon)=\varphi'(0)=\frac{1}{2}$。而 $\mathrm{OT}_\varepsilon(\mu,\delta_{1/2}) = \frac{1}{2}\cdot\frac{1}{4}+\frac{1}{2}\cdot\frac{1}{4} = \frac{1}{4} \in (0,\frac{1}{2})$，故由介值定理存在唯一阈值 $\varepsilon_0\approx 0.455$ 使 $\varepsilon>\varepsilon_0$ 时 $\mathrm{OT}_\varepsilon(\mu,\mu) > \mathrm{OT}_\varepsilon(\mu,\delta_{1/2})$。
+(ii) 令 $g(\varepsilon)\coloneqq\mathrm{OT}_\varepsilon(\mu,\mu) = \varepsilon\log\frac{2}{1+e^{-1/\varepsilon}}$，记 $t=\frac{1}{\varepsilon}>0$，则 $g(\varepsilon) = \frac{\varphi(t)}{t}$，其中 $\varphi(t)\coloneqq\log\frac{2}{1+e^{-t}}$。因 $\varphi(0)=0$ 且 $\varphi''(t) = -\frac{e^{-t}}{(1+e^{-t})^2} < 0$（严格凹），割线斜率 $\frac{\varphi(t)-\varphi(0)}{t-0}$ 关于 $t>0$ 严格递减，从而 $g(\varepsilon)$ 关于 $\varepsilon>0$ 严格递增。又 $\lim_{\varepsilon\to 0^+}g(\varepsilon)=0$ 且 $\lim_{\varepsilon\to\infty}g(\varepsilon)=\varphi'(0)=\frac{1}{2}$。而 $\mathrm{OT}_\varepsilon(\mu,\delta_{1/2}) = \frac{1}{2}\cdot\frac{1}{4}+\frac{1}{2}\cdot\frac{1}{4} = \frac{1}{4} \in (0,\frac{1}{2})$，故由介值定理存在唯一阈值 $\varepsilon_0\approx 0.410$ 使 $\varepsilon>\varepsilon_0$ 时 $\mathrm{OT}_\varepsilon(\mu,\mu) > \mathrm{OT}_\varepsilon(\mu,\delta_{1/2})$。
 
 (iii) 因 $g(\varepsilon)$ 严格递增且上确界为 $\frac{1}{2}$，对一切有限 $\varepsilon>0$ 严格成立 $g(\varepsilon)<\frac{1}{2}$；又 $\mathrm{OT}_\varepsilon(\delta_{1/2},\delta_{1/2})=0$，故 $S_\varepsilon(\mu,\delta_{1/2}) = \frac{1}{4} - \frac{1}{2}g(\varepsilon) > 0$ 恒成立。
 
@@ -3467,8 +3467,8 @@ def hilbert_dist(log_u, log_u_ref):
     return float(np.max(d) - np.min(d))
 
 def birkhoff_rate2(C_mat, eps):
-    # 计算核矩阵对数交叉比上界与 Birkhoff 收缩因子平方
-    M = C_mat[:, :, None, None] + C_mat[None, None, :, :]
+    # 按轴序 (i, j, k, l) 计算核矩阵对数交叉比上界与 Birkhoff 收缩因子平方
+    M = C_mat[:, None, :, None] + C_mat[None, :, None, :]
     M = M - C_mat[:, None, None, :] - C_mat[None, :, :, None]
     log_eta = float(np.max(M) / eps)
     lam = float(np.tanh(0.25 * log_eta))
@@ -3506,12 +3506,12 @@ for eps in (0.60, 0.25, 0.10):
 **实际运行输出与解读**：
 
 ```text
-eps=0.60 emp=0.1139 bnd=0.4408 m=2.8e-16 cr=2.2e-15
-eps=0.25 emp=0.3452 bnd=0.9175 m=1.1e-16 cr=2.2e-15
+eps=0.60 emp=0.1139 bnd=0.4421 m=2.8e-16 cr=2.2e-15
+eps=0.25 emp=0.3452 bnd=0.9182 m=1.1e-16 cr=2.2e-15
 eps=0.10 emp=0.5969 bnd=0.9997 m=1.7e-16 cr=3.6e-15
 ```
 
-实验结果清晰印证了命题 17.15 与题17.5 的理论预测：在单位正方形 $[0,1]^2$ 上的随机 $8\times 8$ 二次代价矩阵上，当正则尺度由 $\varepsilon=0.60$ 降至 $0.25$ 再降至 $0.10$ 时，经验 Hilbert 每步收缩率由 $0.1139$ 升至 $0.3452$ 与 $0.5969$，且每档均严格小于理论最坏 Birkhoff 上界 $\lambda(K)^2=\tanh^2(\frac{1}{4}\log\eta(K))$（依次为 $0.4408,\,0.9175,\,0.9997$），印证了小 $\varepsilon$ 下收缩率逼近 $1$ 的退化规律。同时，最终迭代解将边缘 $\ell_1$ 残差控制在 $3\times 10^{-16}$ 以内、对数交叉比最优性残差控制在 $4\times 10^{-15}$ 以内，从必要与充分两侧双重确证了所得矩阵为全局唯一的熵正则最优耦合。
+实验结果清晰印证了命题 17.15 与题17.5 的理论预测：在单位正方形 $[0,1]^2$ 上的随机 $8\times 8$ 二次代价矩阵上，当正则尺度由 $\varepsilon=0.60$ 降至 $0.25$ 再降至 $0.10$ 时，经验 Hilbert 每步收缩率由 $0.1139$ 升至 $0.3452$ 与 $0.5969$，且每档均严格小于理论最坏 Birkhoff 上界 $\lambda(K)^2=\tanh^2(\frac{1}{4}\log\eta(K))$（依次为 $0.4421,\,0.9182,\,0.9997$），印证了小 $\varepsilon$ 下收缩率逼近 $1$ 的退化规律。同时，最终迭代解将边缘 $\ell_1$ 残差控制在 $3\times 10^{-16}$ 以内、对数交叉比最优性残差控制在 $4\times 10^{-15}$ 以内，从必要与充分两侧双重确证了所得矩阵为全局唯一的熵正则最优耦合。
 
 ## 第 18 章\quad现代数理统计推断、高维估计与信息几何
 

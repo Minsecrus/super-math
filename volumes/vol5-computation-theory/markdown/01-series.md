@@ -38,7 +38,7 @@ $$
   \log(1+B) \coloneqq \sum_{k=1}^{\infty}\frac{(-1)^{k-1}B^k}{k},
 $$
 
-它们互为复合逆且满足 $\exp(B_1+B_2)=\exp(B_1)\exp(B_2)$ 与 $D\log(1+B) = \frac{DB}{1+B}$。
+对 $A\in 1+zR[[z]]$ 简记 $\log A\coloneqq\log(1+(A-1))$，则 $\exp:zR[[z]]\to 1+zR[[z]]$ 与 $\log:1+zR[[z]]\to zR[[z]]$ 互为逆映射（亦即 $\exp(z)-1$ 与 $\log(1+z)$ 在 $zR[[z]]$ 中互为形式复合逆），且满足 $\exp(B_1+B_2)=\exp(B_1)\exp(B_2)$ 与 $D\log(1+B) = \frac{DB}{1+B}$。
 
 > [!IMPORTANT] 命题 1.2（形式幂级数可逆性与 Newton 倍增求逆）
 > 设 $A(z)=\sum_{n\ge 0} a_n z^n\in R[[z]]$。
@@ -377,18 +377,18 @@ $$
 
 代入带权 Burnside 公式 (1.7) 即得 (1.8)。 $\blacksquare$
 
-从结构视角看，P\'olya 定理可用下面的交换图概括：先按群元把 $C^D$ 投影至不动点子集再按轮换展开，与先取群作用商集 $C^D/G$ 再对轨道求和完全一致：
+从结构视角看，P\'olya 定理可概括为权函数空间上的交换图：由颜色权 $w\in R^C$ 先诱导轨道权 $\overline{W}\in R^{C^D/G}$（$\overline{W}(\mathcal{O})\coloneqq W(f)$，$f\in\mathcal{O}$）再对全部轨道求和，与先计算幂和元组 $(p_1,\dots,p_n)\in R^n$ 再代入轮换指标多项式 $Z_G$ 在 $R$ 中严格相等：
 
 ```mermaid
 flowchart LR
-    n0_0["C^D"]
-    n0_1["C^D/G"]
-    n1_0["R"]
-    n1_1["Z_G(p_1,\dots,p_n)"]
-    n0_0 -->|"π_G"| n0_1
-    n0_0 -->|"权 W"| n1_0
-    n0_1 -->|"轨道求和"| n1_1
-    n1_0 -->|"\frac1|G|\sum_gFix(g)"| n1_1
+    n0_0["R^C"]
+    n0_1["R^C^D/G"]
+    n1_0["R^n"]
+    n1_1["R"]
+    n0_0 -->|"w↦ \overlineW"| n0_1
+    n0_0 -->|"w↦ (p_1,\dots,p_n)"| n1_0
+    n0_1 -->|"\sum_O\in C^D/G"| n1_1
+    n1_0 -->|"Z_G"| n1_1
 ```
 
 #### 例 1.18（颈链、手链与正方体着色的精确计数）
@@ -454,7 +454,7 @@ $$
 
 本节用零外部依赖的 Rust 2021 实现本章两类核心算法并在同一程序中完成双向核验：
 
-1. 在模素数 $P=998\,244\,353$ 的形式幂级数环 $\mathbb{F}_P[[z]]$ 上实现朴素乘法、命题 1.2 的 Newton 倍增求逆 `fps_inv` 以及基于 $\log A = \int (A'/A)\,\mathrm{d} z$ 的形式对数 `fps_log`，并分别验证 Catalan 数、错排数、Bell 数与标号连通图数 $c_1,\dots,c_7$（后者同时与例 1.5(3) 的整数递推核对）。
+1. 在模素数 $P=998\,244\,353$ 的形式幂级数环 $\mathbb{F}_P[[z]]$ 上实现朴素乘法、命题 1.2 的 Newton 倍增求逆 `fps_inv` 以及基于 $\log A = \int (A'/A)\,\mathrm{d} z$ 的形式对数 `fps_log`，并分别验证错排数 $D_0,\dots,D_7$ 与标号连通图数 $c_1,\dots,c_7$（Bell 数的形式指数 Newton 迭代留作习题 1.6）。
 2. 用精确 `u128` 算术实现循环群 $C_n$、二面体群 $D_n$ 与正方体旋转群的 P\'olya 轮换指标公式，并与全量暴力规范形（最小旋转 / 最小旋转翻转代表）枚举作逐项交叉检验。
 
 ### Rust 形式幂级数 Newton 求逆、对数连通图与 P\'olya 对称计数

@@ -199,13 +199,13 @@ import numpy as np
 
 def demo_azuma_and_unbounded_stop() -> None:
     rng = np.random.default_rng(20)
-    # (a) 历史状态调制的非独立鞅差和 vs Azuma-Hoeffding 界
+    # (a) 历史状态符号调制步幅的非独立鞅差和 vs Azuma-Hoeffding 界
     n_az, M_az = 100, 100000
     D = rng.choice([-1.0, 1.0], size=(M_az, n_az))
     S_az = np.zeros(M_az)
     for k in range(n_az):
-        sgn = np.where(S_az >= 0.0, 1.0, -1.0)
-        S_az += sgn * D[:, k]
+        amp = np.where(S_az >= 0.0, 1.0, 0.5)
+        S_az += amp * D[:, k]
     for t in [10.0, 20.0, 30.0]:
         emp = float(np.mean(np.abs(S_az) >= t))
         bnd = float(2.0 * np.exp(-t * t / (2.0 * n_az)))
@@ -226,7 +226,7 @@ def demo_azuma_and_unbounded_stop() -> None:
 if __name__ == "__main__":
     demo_azuma_and_unbounded_stop()
 \end{pythoncode}
-  实验结果清晰印证：(a) 在 $t = 10, 20, 30$ 处，实证尾概率 $0.370,\, 0.0571,\, 3.42 \times 10^{-3}$ 严格落于 Azuma--Hoeffding 理论界 $1.21,\, 0.271,\, 2.22 \times 10^{-2}$ 之内；(b) 随着截断上限 $T_{\max}$ 按 $10$ 倍扩增（$10^2 \to 10^3 \to 10^4$），命中 $+1$ 比例趋近 $1$（$0.9194 \to 0.9764 \to 0.9927$），截断平均停时按 $\sqrt{10} \approx 3.16$ 倍发散（$15.25 \to 47.67 \to 148.87$），而极少数未命中轨道的深幅回撤精确抵消了 $+1$ 盈利，使 $\E[S_{\tau \wedge T_{\max}}] \approx 0$ 始终守恒。
+  实验结果清晰印证：(a) 在 $t = 10, 20, 30$ 处，实证尾概率 $0.161,\, 0.0200,\, 1.26 \times 10^{-3}$ 严格落于 Azuma--Hoeffding 理论界 $1.21,\, 0.271,\, 2.22 \times 10^{-2}$ 之内；(b) 随着截断上限 $T_{\max}$ 按 $10$ 倍扩增（$10^2 \to 10^3 \to 10^4$），命中 $+1$ 比例趋近 $1$（$0.9194 \to 0.9764 \to 0.9927$），截断平均停时按 $\sqrt{10} \approx 3.16$ 倍发散（$15.25 \to 47.67 \to 148.87$），而极少数未命中轨道的深幅回撤精确抵消了 $+1$ 盈利，使 $\E[S_{\tau \wedge T_{\max}}] \approx 0$ 始终守恒。
 \end{solution}
 
 % ============================================================================

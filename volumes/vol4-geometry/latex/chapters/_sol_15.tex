@@ -14,7 +14,7 @@
   &= \Ad_{h^{-1}}\Ad_{g^{-1}}(\pi^*A) + \Ad_{h^{-1}}\theta_L
    = \Ad_{h^{-1}}\omega_{(x,g)}.
 \end{align*}
-(3) 计算曲率 $\Omega = \dd\omega + \frac{1}{2}[\omega\wedge\omega]$：在矩阵群记号下写作 $\omega = g^{-1}(\pi^*A)g + \theta_L$，因 $\dd(g^{-1}) = -g^{-1}(\dd g)g^{-1} = -g^{-1}\theta_L$ 且 $\dd\theta_L + \theta_L\wedge\theta_L = 0$，展开得
+(3) 计算曲率 $\Omega = \dd\omega + \frac{1}{2}[\omega\wedge\omega]$：在矩阵群记号下写作 $\omega = g^{-1}(\pi^*A)g + \theta_L$，因 $\dd(g^{-1}) = -g^{-1}(\dd g)g^{-1} = -\theta_L g^{-1}$ 且 $\dd\theta_L + \theta_L\wedge\theta_L = 0$，展开得
 \begin{align*}
   \dd\omega &= -\theta_L\wedge(g^{-1}\pi^*A\,g) + g^{-1}(\pi^*\dd A)g \\
   &\quad - (g^{-1}\pi^*A\,g)\wedge\theta_L - \theta_L\wedge\theta_L, \\
@@ -42,7 +42,7 @@
   s_0(w) = \frac{(1, w)}{\sqrt{1+|w|^2}}, \qquad
   s_1(u) = \frac{(u, 1)}{\sqrt{1+|u|^2}}.
 \]
-拉回 $\omega$ 得（注意到 $\frac{1}{\sqrt{1+|w|^2}}\dd\frac{1}{\sqrt{1+|w|^2}} + \frac{|w|^2}{\sqrt{1+|w|^2}}\dd\frac{1}{\sqrt{1+|w|^2}} = \frac{1}{2}\dd\ln(1+|w|^2)$ 的实部与另一项抵消）：
+拉回 $\omega$ 得（注意到 $\frac{1}{\sqrt{1+|w|^2}}\dd\frac{1}{\sqrt{1+|w|^2}} + \frac{|w|^2}{\sqrt{1+|w|^2}}\dd\frac{1}{\sqrt{1+|w|^2}} = -\frac{1}{2}\dd\ln(1+|w|^2)$ 恰好与 $\frac{\bar w\,\dd w}{1+|w|^2}$ 的实部抵消）：
 \begin{align*}
   A_0 &= s_0^*\omega = \frac{\bar w\,\dd w - w\,\dd\bar w}{2(1+|w|^2)}, \\
   A_1 &= s_1^*\omega = \frac{\bar u\,\dd u - u\,\dd\bar u}{2(1+|u|^2)}.

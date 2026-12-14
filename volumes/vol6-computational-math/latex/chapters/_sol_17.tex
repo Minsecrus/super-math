@@ -82,7 +82,7 @@
   &= 2q + \varepsilon\left[2p\log\frac{2}{1+e^{-1/\varepsilon}} + 2q\left(\log\frac{2}{1+e^{-1/\varepsilon}} - \frac{1}{\varepsilon}\right)\right]
    = \varepsilon\log\frac{2}{1+e^{-1/\varepsilon}}.
 \end{align*}
-(ii) 令 $g(\varepsilon)\coloneqq\mathrm{OT}_\varepsilon(\mu,\mu) = \varepsilon\log\frac{2}{1+e^{-1/\varepsilon}}$，记 $t=\frac{1}{\varepsilon}>0$，则 $g(\varepsilon) = \frac{\log(2/(1+e^{-t}))}{t}$。对 $t$ 求导并记 $h(t)\coloneqq t\log\frac{2}{1+e^{-t}}$ 易验：由于函数 $\varphi(t)=\log\frac{2}{1+e^{-t}}$ 满足 $\varphi(0)=0$ 且 $\varphi''(t) = -\frac{e^{-t}}{(1+e^{-t})^2} < 0$（严格凹），割线斜率 $\frac{\varphi(t)-\varphi(0)}{t-0}$ 关于 $t>0$ 严格递减，从而 $g(\varepsilon)$ 关于 $\varepsilon>0$ 严格递增。又 $\lim_{\varepsilon\to 0^+}g(\varepsilon)=0$ 且 $\lim_{\varepsilon\to\infty}g(\varepsilon)=\varphi'(0)=\frac{1}{2}$。而 $\mathrm{OT}_\varepsilon(\mu,\delta_{1/2}) = \frac{1}{2}\cdot\frac{1}{4}+\frac{1}{2}\cdot\frac{1}{4} = \frac{1}{4} \in (0,\frac{1}{2})$，故由介值定理存在唯一阈值 $\varepsilon_0\approx 0.455$ 使 $\varepsilon>\varepsilon_0$ 时 $\mathrm{OT}_\varepsilon(\mu,\mu) > \mathrm{OT}_\varepsilon(\mu,\delta_{1/2})$。
+(ii) 令 $g(\varepsilon)\coloneqq\mathrm{OT}_\varepsilon(\mu,\mu) = \varepsilon\log\frac{2}{1+e^{-1/\varepsilon}}$，记 $t=\frac{1}{\varepsilon}>0$，则 $g(\varepsilon) = \frac{\varphi(t)}{t}$，其中 $\varphi(t)\coloneqq\log\frac{2}{1+e^{-t}}$。因 $\varphi(0)=0$ 且 $\varphi''(t) = -\frac{e^{-t}}{(1+e^{-t})^2} < 0$（严格凹），割线斜率 $\frac{\varphi(t)-\varphi(0)}{t-0}$ 关于 $t>0$ 严格递减，从而 $g(\varepsilon)$ 关于 $\varepsilon>0$ 严格递增。又 $\lim_{\varepsilon\to 0^+}g(\varepsilon)=0$ 且 $\lim_{\varepsilon\to\infty}g(\varepsilon)=\varphi'(0)=\frac{1}{2}$。而 $\mathrm{OT}_\varepsilon(\mu,\delta_{1/2}) = \frac{1}{2}\cdot\frac{1}{4}+\frac{1}{2}\cdot\frac{1}{4} = \frac{1}{4} \in (0,\frac{1}{2})$，故由介值定理存在唯一阈值 $\varepsilon_0\approx 0.410$ 使 $\varepsilon>\varepsilon_0$ 时 $\mathrm{OT}_\varepsilon(\mu,\mu) > \mathrm{OT}_\varepsilon(\mu,\delta_{1/2})$。
 
 (iii) 因 $g(\varepsilon)$ 严格递增且上确界为 $\frac{1}{2}$，对一切有限 $\varepsilon>0$ 严格成立 $g(\varepsilon)<\frac{1}{2}$；又 $\mathrm{OT}_\varepsilon(\delta_{1/2},\delta_{1/2})=0$，故 $S_\varepsilon(\mu,\delta_{1/2}) = \frac{1}{4} - \frac{1}{2}g(\varepsilon) > 0$ 恒成立。
 \end{solution}
@@ -108,8 +108,8 @@ def hilbert_dist(log_u, log_u_ref):
     return float(np.max(d) - np.min(d))
 
 def birkhoff_rate2(C_mat, eps):
-    # 计算核矩阵对数交叉比上界与 Birkhoff 收缩因子平方
-    M = C_mat[:, :, None, None] + C_mat[None, None, :, :]
+    # 按轴序 (i, j, k, l) 计算核矩阵对数交叉比上界与 Birkhoff 收缩因子平方
+    M = C_mat[:, None, :, None] + C_mat[None, :, None, :]
     M = M - C_mat[:, None, None, :] - C_mat[None, :, :, None]
     log_eta = float(np.max(M) / eps)
     lam = float(np.tanh(0.25 * log_eta))
@@ -146,9 +146,9 @@ for eps in (0.60, 0.25, 0.10):
 
 \textbf{实际运行输出与解读}：
 \begin{verbatim}
-eps=0.60 emp=0.1139 bnd=0.4408 m=2.8e-16 cr=2.2e-15
-eps=0.25 emp=0.3452 bnd=0.9175 m=1.1e-16 cr=2.2e-15
+eps=0.60 emp=0.1139 bnd=0.4421 m=2.8e-16 cr=2.2e-15
+eps=0.25 emp=0.3452 bnd=0.9182 m=1.1e-16 cr=2.2e-15
 eps=0.10 emp=0.5969 bnd=0.9997 m=1.7e-16 cr=3.6e-15
 \end{verbatim}
-实验结果清晰印证了命题~\ref{prop:ch17-hilbert} 与题~\ref{ex:ch17-5} 的理论预测：在单位正方形 $[0,1]^2$ 上的随机 $8\times 8$ 二次代价矩阵上，当正则尺度由 $\varepsilon=0.60$ 降至 $0.25$ 再降至 $0.10$ 时，经验 Hilbert 每步收缩率由 $0.1139$ 升至 $0.3452$ 与 $0.5969$，且每档均严格小于理论最坏 Birkhoff 上界 $\lambda(K)^2=\tanh^2(\frac{1}{4}\log\eta(K))$（依次为 $0.4408,\,0.9175,\,0.9997$），印证了小 $\varepsilon$ 下收缩率逼近 $1$ 的退化规律。同时，最终迭代解将边缘 $\ell_1$ 残差控制在 $3\times 10^{-16}$ 以内、对数交叉比最优性残差控制在 $4\times 10^{-15}$ 以内，从必要与充分两侧双重确证了所得矩阵为全局唯一的熵正则最优耦合。
+实验结果清晰印证了命题~\ref{prop:ch17-hilbert} 与题~\ref{ex:ch17-5} 的理论预测：在单位正方形 $[0,1]^2$ 上的随机 $8\times 8$ 二次代价矩阵上，当正则尺度由 $\varepsilon=0.60$ 降至 $0.25$ 再降至 $0.10$ 时，经验 Hilbert 每步收缩率由 $0.1139$ 升至 $0.3452$ 与 $0.5969$，且每档均严格小于理论最坏 Birkhoff 上界 $\lambda(K)^2=\tanh^2(\frac{1}{4}\log\eta(K))$（依次为 $0.4421,\,0.9182,\,0.9997$），印证了小 $\varepsilon$ 下收缩率逼近 $1$ 的退化规律。同时，最终迭代解将边缘 $\ell_1$ 残差控制在 $3\times 10^{-16}$ 以内、对数交叉比最优性残差控制在 $4\times 10^{-15}$ 以内，从必要与充分两侧双重确证了所得矩阵为全局唯一的熵正则最优耦合。
 \end{solution}

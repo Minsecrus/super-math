@@ -131,7 +131,7 @@ $$
 与求解混合 Nash 均衡的 $\mathsf{PPAD}$ 困难形成鲜明对比，粗相关均衡可以通过简单的分布式在线学习快速逼近（其基于 Bregman 散度的镜像下降异路证法另见卷六·第 12 章）。
 
 > [!IMPORTANT] 定理 9.9（乘法权重无悔学习收敛至粗相关均衡）
-> 在有限代价博弈的 $T$ 轮重复博弈中，设每轮代价归一化至 $[0,1]$。若参与者 $i$（纯策略数 $m_i=|A_i|$）运行**乘法权重更新**（MWU）：初置 $w_a^{(1)}=1$，第 $t$ 轮按 $p_{i,a}^{(t)}=w_a^{(t)}/\sum_b w_b^{(t)}$ 选行动，观测各行动损失 $\ell_a^{(t)}=c_i(a,a_{-i}^{(t)})\in[0,1]$ 后按 $w_a^{(t+1)}=w_a^{(t)} e^{-\eta\ell_a^{(t)}}$ 更新（取 $\eta=\sqrt{2\ln m_i/T}$），则：
+> 在有限代价博弈的 $T$ 轮重复博弈中，设每轮代价归一化至 $[0,1]$。若参与者 $i$（纯策略数 $m_i=|A_i|\ge 2$；$m_i=1$ 时遗憾恒为 $0$）运行**乘法权重更新**（MWU）：初置 $w_a^{(1)}=1$，第 $t$ 轮采用混合策略 $p_{i,a}^{(t)}=w_a^{(t)}/\sum_b w_b^{(t)}$，观测各行动相对其余参与者当前混合策略的期望损失 $\ell_a^{(t)}\coloneqq c_i(a,p_{-i}^{(t)})=\mathbb{E}_{a_{-i}\sim\prod_{j\neq i}p_j^{(t)}}[c_i(a,a_{-i})]\in[0,1]$ 后按 $w_a^{(t+1)}=w_a^{(t)} e^{-\eta\ell_a^{(t)}}$ 更新（取 $\eta=\sqrt{2\ln m_i/T}$），则：
 >
 > 1. 参与者 $i$ 的外部遗憾满足
 >
@@ -287,9 +287,11 @@ $$
 当最大步长趋于 $0$ 时，单调有界函数 $x$ 的上下 Riemann–Stieltjes 和收敛至同一极限 $\int_0^b z\,\mathrm{d} x(z)$，分部积分即得唯一公式 $p(b)=b x(b)-\int_0^b x(z)\,\mathrm{d} z$（取 $p(0)=0$）。反之，给定任意单调不减的 $x$ 与由 (9.5) 定义的 $p$，对真实估值 $v$ 与任意报价 $b$ 有
 
 $$
-u(v) - u(b)
-  = (v-b)x(b) + \int_b^v x(z)\,\mathrm{d} z
-  = \int_b^v \bigl(x(z) - x(b)\bigr)\,\mathrm{d} z \ge 0,
+\begin{aligned}
+  \bigl(v\,x(v) - p(v)\bigr) - \bigl(v\,x(b) - p(b)\bigr)
+  &= -(v-b)x(b) + \int_b^v x(z)\,\mathrm{d} z \\
+  &= \int_b^v \bigl(x(z) - x(b)\bigr)\,\mathrm{d} z \ge 0,
+\end{aligned}
 $$
 
 （无论 $v\ge b$ 还是 $v<b$，被积函数与积分方向同号），故 $(x,p)$ 确为 DSIC。
@@ -391,7 +393,7 @@ $$
 在分布式系统中，节点间不仅缺乏全局时钟，还可能发生停机崩溃甚至拜占庭恶意篡改。
 
 > [!NOTE] 定义 9.19（二值分布式共识问题）
-> 设 $n$ 个进程 $p_1,\dots,p_n$ 各持初始输入 $v_i\in\{0,1\}$，通过点对点消息通信，各自至多执行一次不可撤销的写决定操作 $d_i\in\{0,1\}$。一个**共识协议**须同时满足：
+> 设 $n\ge 2$ 个进程 $p_1,\dots,p_n$ 各持初始输入 $v_i\in\{0,1\}$，通过点对点消息通信，各自至多执行一次不可撤销的写决定操作 $d_i\in\{0,1\}$。一个**共识协议**须同时满足：
 >
 > 1. **一致性**（Safety）：任意两个正常进程若作出决定，必决定相同的值；
 > 2. **有效性**（Validity）：若所有正常进程初始输入同为 $v\in\{0,1\}$，则任何决定值必为 $v$；
@@ -423,7 +425,7 @@ $$
 > 1. **裂脑下界**：当总节点数 $n\le 3f$ 时，不存在任何协议同时满足一致性、有效性与终止性。
 > 2. **法定人数充分条件**：当 $n=3f+1$ 时，取证书法定人数（quorum）大小为 $q=2f+1$，既保证 $f$ 个恶意节点静默时其余 $n-f=2f+1$ 个诚实节点仍能推动活性，又保证任意两个法定人数 $Q_1,Q_2$ 的交集 $|Q_1\cap Q_2|\ge f+1$ 中至少含 $1$ 个诚实节点，从而封堵同轮双花冲突。
 
-**证明.** (1) 反设存在 $n\le 3f$ 的正确协议。将全体节点划分为三个非空无交子集 $A,B,C$，使 $1\le |A|,|B|,|C|\le f$（对 $n\le 3f$ 恒可行，若 $n<3$ 则 $f\ge 1$ 更显然）。构造三个场景：
+**证明.** (1) 反设存在 $n\le 3f$ 的正确协议。将全体节点划分为三个无交子集 $A,B,C$，使 $A,B$ 非空且 $|A|,|B|,|C|\le f$（对 $2\le n\le 3f$ 恒可行：当 $n\ge 3$ 时三者皆非空，当 $n=2$ 时取 $A=\{p_1\}, B=\{p_2\}, C=\emptyset$）。构造三个场景：
 
 - **场景 $\mathcal{E}_0$**：$A\cup C$ 诚实且输入全为 $0$，$B$ 全部静默崩溃（$|B|\le f$）。由有效性（或结合 $B$ 初始亦为 $0$ 的不可区分性）与终止性，$A$ 在有限时间内决定 $0$。
 - **场景 $\mathcal{E}_1$**：$B\cup C$ 诚实且输入全为 $1$，$A$ 全部静默崩溃（$|A|\le f$）。对称地，$B$ 在有限时间内决定 $1$。
@@ -460,7 +462,7 @@ $$
 > 2. 对确定性查询函数 $f:\mathcal{X}^n\to{\mathbb{R}}^d$，定义其**$\ell_p$-全局敏感度**（$p\in\{1,2\}$）为 $\Delta_p f \coloneqq \max_{D\sim D'}\|f(D)-f(D')\|_p$。
 
 > [!IMPORTANT] 定理 9.24（Laplace 与高斯机制、后处理不变性与组合定理）
-> 1. **Laplace 机制（纯 $\varepsilon$-DP）**：对查询 $f:\mathcal{X}^n\to{\mathbb{R}}^d$，输出 $\mathcal{M}_{\mathrm{Lap}}(D)\coloneqq f(D)+(\eta_1,\dots,\eta_d)$，其中 $\eta_j\stackrel{\mathrm{i.i.d.}}{\sim}\mathrm{Lap}(b)$（密度 $\frac{1}{2b}e^{-|z|/b}$）且尺度 $b\coloneqq \Delta_1 f/\varepsilon$。则 $\mathcal{M}_{\mathrm{Lap}}$ 满足 $(\varepsilon,0)$-差分隐私。
+> 1. **Laplace 机制（纯 $\varepsilon$-DP）**：对 $\varepsilon>0$ 与查询 $f:\mathcal{X}^n\to{\mathbb{R}}^d$（若 $\Delta_1 f=0$ 则直接无噪输出 $f(D)$），当 $\Delta_1 f>0$ 时输出 $\mathcal{M}_{\mathrm{Lap}}(D)\coloneqq f(D)+(\eta_1,\dots,\eta_d)$，其中 $\eta_j\stackrel{\mathrm{i.i.d.}}{\sim}\mathrm{Lap}(b)$（密度 $\frac{1}{2b}e^{-|z|/b}$）且尺度 $b\coloneqq \Delta_1 f/\varepsilon$。则 $\mathcal{M}_{\mathrm{Lap}}$ 满足 $(\varepsilon,0)$-差分隐私。
 > 2. **高斯机制（近似 $(\varepsilon,\delta)$-DP）**：对 $\varepsilon,\delta\in(0,1)$，输出 $\mathcal{M}_{\mathrm{G}}(D)\coloneqq f(D)+\mathcal{N}(0,\sigma^2 I_d)$，其中 $\sigma\ge \frac{\Delta_2 f}{\varepsilon}\sqrt{2\ln(1.25/\delta)}$，则 $\mathcal{M}_{\mathrm{G}}$ 满足 $(\varepsilon,\delta)$-差分隐私（高维下 $\Delta_2 f$ 较 $\Delta_1 f$ 可节省 $\sqrt{d}$ 因子）。
 > 3. **后处理不变性**：若 $\mathcal{M}$ 满足 $(\varepsilon,\delta)$-DP，则对任意不依赖原始数据的（可随机化）后处理映射 $g$，复合算法 $g\circ\mathcal{M}$ 依然满足 $(\varepsilon,\delta)$-DP。
 > 4. **基础组合与高级组合**：自适应顺序执行 $k$ 个满足 $(\varepsilon_j,\delta_j)$-DP 的机制，其整体输出满足 $(\sum_{j=1}^k\varepsilon_j,\ \sum_{j=1}^k\delta_j)$-DP（基础组合）。进一步，若全部 $k$ 个机制均为 $(\varepsilon,\delta)$-DP，则对任意额外容差 $\delta'\in(0,1)$，联合机制满足 $(\varepsilon_{\mathrm{tot}},\ k\delta+\delta')$-DP，其中
@@ -471,7 +473,7 @@ $$
 >     = O\!\bigl(\varepsilon\sqrt{k\ln(1/\delta')}\bigr) \quad (\varepsilon\ll 1/\sqrt{k}). \tag{9.11}
 > $$
 
-**证明.** 仅证 (1)、(3) 及 (2)、(4) 的核心步骤。(1) 对任意相邻 $D\sim D'$ 与任意 $z\in{\mathbb{R}}^d$，由三角不等式 $\|z-f(D')\|_1-\|z-f(D)\|_1\le \|f(D)-f(D')\|_1\le\Delta_1 f$，密度比满足
+**证明.** 仅证 (1)、(3) 及 (2)、(4) 的核心步骤。(1) $\Delta_1 f=0$ 时 $f$ 为常值查询结论平凡；当 $\Delta_1 f>0$ 时，对任意相邻 $D\sim D'$ 与任意 $z\in{\mathbb{R}}^d$，由三角不等式 $\|z-f(D')\|_1-\|z-f(D)\|_1\le \|f(D)-f(D')\|_1\le\Delta_1 f$，密度比满足
 
 $$
 \frac{p_{\mathcal{M}_{\mathrm{Lap}}(D)}(z)}{p_{\mathcal{M}_{\mathrm{Lap}}(D')}(z)}

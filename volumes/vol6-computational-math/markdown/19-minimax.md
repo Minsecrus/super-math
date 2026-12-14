@@ -165,11 +165,14 @@ $$
 >     \mathfrak{M}(\Theta, \rho^2) \ge a^2\left(1 - \frac{I(J;X) + \log 2}{\log M}\right). \tag{19.7}
 > $$
 >
->   进一步，对任意支配所有 $P_{\theta_j}$ 的参考测度 $Q$，互信息均满足便于计算的上界
+>   进一步，对任意支配所有 $P_{\theta_j}$ 的参考测度 $Q$，互信息满足如下两条便于计算的上界（后者由特取 $Q=\bar{P}\coloneqq\frac{1}{M}\sum_{k=1}^M P_{\theta_k}$ 得到）：
 >
 > $$
-> I(J; X) \le \frac{1}{M}\sum_{j=1}^{M} \mathrm{KL}(P_{\theta_j} \| Q)
->     \le \max_{j,k}\mathrm{KL}(P_{\theta_j}\|P_{\theta_k}). \tag{19.8}
+> \begin{aligned}
+>     I(J; X) &\le \frac{1}{M}\sum_{j=1}^{M} \mathrm{KL}(P_{\theta_j} \| Q), \\
+>     I(J; X) &\le \frac{1}{M^2}\sum_{j,k=1}^{M}\mathrm{KL}(P_{\theta_j}\|P_{\theta_k})
+>     \le \max_{j,k}\mathrm{KL}(P_{\theta_j}\|P_{\theta_k}).
+>   \end{aligned} \tag{19.8}
 > $$
 
 **证明.** (1) 在归约式 (19.5) 中取 $M=2$。对任一二元检验器 $\Psi$，记判为 $1$ 的区域为 $A \coloneqq \{x : \Psi(x)=1\}$，则两类错误概率之和为
@@ -205,7 +208,7 @@ $$
   = I(J;X) + \mathrm{KL}(\bar{P}\|Q) \ge I(J;X).
 $$
 
-而取 $Q=\bar{P}$ 并对凸函数 $Q'\mapsto \mathrm{KL}(P_{\theta_j}\|Q')$ 用 Jensen 不等式即得第二重不等式。 $\blacksquare$
+而取 $Q=\bar{P}$ 并对凸函数 $Q'\mapsto \mathrm{KL}(P_{\theta_j}\|Q')$ 用 Jensen 不等式即得第二条上界。 $\blacksquare$
 
 对于按坐标可加的高维参数空间（如 ${\mathbb{R}}^d$ 中的欧氏平方损失），Assouad 方法将 $d$ 维估计直接拆解为 $d$ 个平行的一维 Le Cam 两点检验，简洁地导出精确维数依赖。
 
@@ -666,7 +669,7 @@ $$
 定理 19.22 表明只要稳定性满足 $\beta = O(1/n)$，无需任何假设空间维数或 Rademacher 复杂度限制即可获得 $O(n^{-1/2})$ 泛化保证：(1) 对 $G$-Lipschitz 凸损失施加 $\frac{\lambda}{2}\|w\|_2^2$ Tikhonov 正则化的经验风险极小化，其一致稳定性精确满足 $\beta \le \frac{2 G^2}{\lambda n}$；(2) 对 $G$-Lipschitz、$L$-光滑凸损失运行步长 $\eta_t \le 2/L$ 的 $T$ 步随机梯度下降（SGD），由于每步梯度更新非扩张，单样本扰动仅在抽中该样本的步中累积，导出稳定性界 $\beta \le \frac{2 G^2}{n}\sum_{t=1}^T \eta_t$，从理论上证明了**早停（early stopping）本身即隐式正则化**；(3) 若随机算法满足 **$\varepsilon$-差分隐私**（differential privacy，即对任意相邻数据集 $S,S^{(i)}$ 与可测输出集 $E$ 满足 $\mathbb{P}(\mathcal{A}(S)\in E) \le e^\varepsilon \mathbb{P}(\mathcal{A}(S^{(i)})\in E)$），则算法天然具备期望稳定性 $\beta \le (e^\varepsilon - 1) M$，从而防止自适应数据分析中的重复查询过拟合。
 
 > [!WARNING] 反例：一致收敛无法解释过参数化模型的良性过拟合
-> 经典 VC 维与 Rademacher 泛化界 (19.14) 依赖**算法无关的一致收敛**（即要求整个假设族上 $\sup_{f\in\mathcal{F}}|Pf - P_n f|\to 0$），但在现代过参数化机器学习中这一前提不再成立。考察带 $15\%$ 标签翻转噪声的二分类问题：假设一个高维过参数化函数族 $\mathcal{F}$ 足够丰富，能够以*零训练误差*精确插值任意随机标记（正如深层神经网络或高维核插值器在随机标签实验中所表现的那样）。一方面，经验风险 $\widehat{L}_n(\widehat{f})=0$ 而任意模型的贝叶斯最优总体风险至少为 $0.15$，甚至插值函数在噪声之外仍可取得接近 $0.15$ 的良好泛化（良性过拟合）；另一方面，既然 $\mathcal{F}$ 能插值任意 Rademacher 符号 $\sigma\in\{\pm 1\}^n$，其经验 Rademacher 复杂度直接退化至平凡上界 $\widehat{\mathfrak{R}}_n(\mathcal{F};S) = \mathbb{E}_\sigma[\sup_f\frac{1}{n}\sum_i\sigma_i f(x_i)] = 1$，使 (19.14) 给出平凡的 $>2$ 泛化上界。这一反例说明仅靠一致收敛框架不足以刻画过参数化学习，需要转向依赖优化轨迹与数据分布的 PAC–Bayes 界及第 20 章的隐式偏置与良性过拟合理论。
+> 经典 VC 维与 Rademacher 泛化界 (19.14) 依赖**算法无关的一致收敛**（即要求整个假设族上 $\sup_{f\in\mathcal{F}}|Pf - P_n f|\to 0$），但在现代过参数化机器学习中这一前提不再成立。考察带 $15\%$ 标签翻转噪声的二分类问题：假设高维过参数化分类器族 $\mathcal{H}\subseteq\{\pm 1\}^{\mathcal{X}}$ 足够丰富，能够以*零训练误差*精确插值任意随机标记（正如深层神经网络或高维核插值器在随机标签实验中所表现的那样）。一方面，经验风险 $\widehat{L}_n(\widehat{h})=0$ 而任意模型的贝叶斯最优总体风险至少为 $0.15$，甚至插值函数在噪声之外仍可取得接近 $0.15$ 的良好泛化（良性过拟合）；另一方面，既然 $\mathcal{H}$ 能插值任意 Rademacher 符号 $\sigma\in\{\pm 1\}^n$，其复杂度达 $\widehat{\mathfrak{R}}_n(\mathcal{H};S)=\mathbb{E}_\sigma[\sup_{h\in\mathcal{H}}\frac{1}{n}\sum_i\sigma_i h(x_i)]=1$，从而诱导的 $0\text{--}1$ 损失类 $\mathcal{F}\coloneqq\{(x,y)\mapsto\frac{1-yh(x)}{2}:h\in\mathcal{H}\}\subseteq\{0,1\}^{\mathcal{Z}}$ 复杂度退化至平凡最大值 $\widehat{\mathfrak{R}}_n(\mathcal{F};S)=\frac{1}{2}$，使 (19.14) 给出平凡的 $>1$ 泛化上界。这一反例说明仅靠一致收敛框架不足以刻画过参数化学习，需要转向依赖优化轨迹与数据分布的 PAC–Bayes 界及第 20 章的隐式偏置与良性过拟合理论。
 
 
 
@@ -690,7 +693,7 @@ $$
 
 1. **高维均值风险 vs Assouad / Fano 下界对数斜率**：在 $d=16,\sigma=1$ 下扫描 $n\in\{20,40,80,160,320\}$，实测样本均值平方风险并与 Assouad 理论下界（$\frac{\sigma^2 d}{16n}$）及 Fano 正交稀疏包装下界同台比较，最小二乘拟合双对数斜率以验证 $-1.00$ 的极小极大缩放律；
 2. **Rademacher 复杂度上界与插值区失效演示**：对 $\ell_2$ 单位球线性族对比经验 Rademacher 复杂度 $\widehat{\mathfrak{R}}_n$ 与 Frobenius 理论界 $\|X\|_F/n$，并对比欠参数（$d=10\ll n=100$）与过参数化（$d=400\gg n=100$）二分类线性插值器的符号拟合能力；
-3. **PAC–Bayes 泛化界实测**：在合成二维线性可分带噪二分类任务上，取标准高斯先验 $\pi=\mathcal{N}(0,I_d)$ 与数据训练后验 $Q=\mathcal{N}(\widehat w, \tau^2 I_d)$，解析计算 $\mathrm{KL}(Q\|\pi)$ 与式 (19.20) 的最优 $\lambda$ 泛化界，对比经验风险、真实测试风险与 Rademacher 界。
+3. **PAC–Bayes 泛化界实测**：在合成四维线性可分带噪二分类任务上，取标准高斯先验 $\pi=\mathcal{N}(0,I_d)$ 与数据训练后验 $Q=\mathcal{N}(\widehat w, \tau^2 I_d)$，解析计算 $\mathrm{KL}(Q\|\pi)$ 与式 (19.20) 在样本无关预设参数 $\lambda=5\sqrt{n}$ 下的泛化界，对比经验风险、真实测试风险与 Rademacher 界。
 
 ### 高维均值极小极大斜率、Rademacher 复杂度与 PAC–Bayes 泛化界
 
@@ -763,9 +766,11 @@ kl_qp = 0.5 * (float(w @ w) + d_pb * (tau ** 2 - 1.0
 W_q = w + tau * rng.normal(size=(400, d_pb))
 emp_q = float(np.mean((X_tr @ W_q.T > 0.0) != y_tr[:, None]))
 test_q = float(np.mean((X_te @ W_q.T > 0.0) != y_te[:, None]))
-# 最优 lambda 使 KL/lam + lam/(8n) 取最小值 sqrt((KL+log(1/d))/(2n))
+# 按 PAC-Bayes 定理须在观测样本前固定 lambda (此处预设 5*sqrt(n))
+lam_pb = 5.0 * np.sqrt(n_pb)
 pb_gap = float(
-    np.sqrt((kl_qp + np.log(1.0 / delta)) / (2.0 * n_pb)))
+    (kl_qp + np.log(1.0 / delta)) / lam_pb
+    + lam_pb / (8.0 * n_pb))
 pb_bnd = emp_q + pb_gap
 # 对比有界线性族 Rademacher 界 (范数 B=||w||, 1-Lipschitz 代理)
 rad_lin = float(
@@ -792,10 +797,10 @@ Log-log slope: emp=-1.002 Assouad=-1.000
 d= 10 Rad=0.0967 bnd=0.0995 rand_acc=0.627
 d=400 Rad=0.0995 bnd=0.0996 rand_acc=1.000
 PAC-Bayes: emp=0.204 test=0.217 KL=4.69
-Bounds   : PB=0.302 (gap=0.098) Rad_gap=0.486
+Bounds   : PB=0.312 (gap=0.108) Rad_gap=0.486
 ```
 
-实验结果从三个维度精确印证了本章理论：(1) 在 $d=16$ 高维高斯均值估计中，样本均值风险与 Assouad 理论下界 $\frac{d}{16n}$ 之比稳定保持在 $15.82\text{--}16.02$（精确理论比值 $16$），两者双对数斜率分别为 $-1.002$ 与 $-1.000$，印证了 $\Theta(\sigma^2 d/n)$ 极小极大最优率；(2) 在单位球线性族中，经验 Rademacher 复杂度（$0.0967,\,0.0995$）紧贴 Frobenius 理论界（$0.0995,\,0.0996$），但当维数增至过参数化区 $d=400>n=100$ 时，无约束线性模型拟合纯随机符号的准确率跃升至 $1.000$，直观呈现了一致收敛界在插值区的失效；(3) 在合成二分类任务中，高斯后验（$\mathrm{KL}=4.69$）的 PAC–Bayes 上界 $0.302$（泛化间隙 $0.098$）严格且紧凑地包住真实测试风险 $0.217$，显著优于全局 Rademacher 间隙 $0.486$。
+实验结果从三个维度精确印证了本章理论：(1) 在 $d=16$ 高维高斯均值估计中，样本均值风险与 Assouad 理论下界 $\frac{d}{16n}$ 之比稳定保持在 $15.82\text{--}16.02$（精确理论比值 $16$），两者双对数斜率分别为 $-1.002$ 与 $-1.000$，印证了 $\Theta(\sigma^2 d/n)$ 极小极大最优率；(2) 在单位球线性族中，经验 Rademacher 复杂度（$0.0967,\,0.0995$）紧贴 Frobenius 理论界（$0.0995,\,0.0996$），但当维数增至过参数化区 $d=400>n=100$ 时，无约束线性模型拟合纯随机符号的准确率跃升至 $1.000$，直观呈现了一致收敛界在插值区的失效；(3) 在合成二分类任务中，高斯后验（$\mathrm{KL}=4.69$）在预设 $\lambda=5\sqrt{n}$ 下的 PAC–Bayes 上界 $0.312$（泛化间隙 $0.108$）严格且紧凑地包住真实测试风险 $0.217$，显著优于全局 Rademacher 间隙 $0.486$。
 
 > [!NOTE] 多维视角与跨卷贯通：信息不可逆性、统计极限与泛化理论的桥梁
 > 本章构成了计算数学中“信息—统计—学习”三角的理论中枢：

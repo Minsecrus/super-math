@@ -30,13 +30,13 @@ $$
 g(t) = (1 - 2\lambda t) g_0
 $$
 
-  是 (6.1) 的显式解。特别地，单位圆球 $(S^n, g_0)$（或 ${\mathbb{RP}}^n$）满足 $\operatorname{Ric}(g_0) = (n - 1)g_0$，故
+  是 (6.1) 的显式解。特别地，对 $n \ge 2$，单位圆球 $(S^n, g_0)$（或 ${\mathbb{RP}}^n$）满足 $\operatorname{Ric}(g_0) = (n - 1)g_0$，故
   
 $$
 g(t) = \big(1 - 2(n - 1)t\big) g_0
 $$
 
-  保持圆球形状并在有限**灭绝时间** $T = \frac{1}{2(n - 1)}$ 缩为一点；常负曲率双曲流形满足 $\operatorname{Ric}(g_0) = -(n - 1)g_0$，则 $g(t) = (1 + 2(n - 1)t) g_0$ 对所有 $t \ge 0$ 永存并均匀扩张。
+  保持圆球形状并在有限**灭绝时间** $T = \frac{1}{2(n - 1)}$ 缩为一点；$n$ 维常负曲率双曲流形满足 $\operatorname{Ric}(g_0) = -(n - 1)g_0$，则 $g(t) = (1 + 2(n - 1)t) g_0$ 对所有 $t \ge 0$ 永存并均匀扩张。
 2. **梯度 Ricci 孤立子**：一般地，若存在光滑函数 $f : M \to {\mathbb{R}}$ 与常数 $\lambda \in {\mathbb{R}}$ 满足
   
 $$
@@ -184,7 +184,7 @@ $$
 >   = 2\tau \int_M \left|\operatorname{Ric} + \operatorname{Hess}(f) - \frac{g}{2\tau}\right|^2 u\,\mathrm{d} V_g \ge 0, \tag{6.10}
 > $$
 >
->   等号仅在收缩梯度 Ricci 孤立子上成立。类似地，保持 $\mathrm{d} m = e^{-f}\mathrm{d} V_g$ 不变时 $\frac{\mathrm{d}}{\mathrm{d} t}\mathcal{F} = 2\int_M |\operatorname{Ric} + \operatorname{Hess} f|^2 e^{-f}\,\mathrm{d} V_g \ge 0$。
+>   等号仅在收缩梯度 Ricci 孤立子上成立。类似地，沿修正 Ricci 流 $\partial_t g = -2(\operatorname{Ric} + \operatorname{Hess} f)$、$\partial_t f = -\Delta f - \operatorname{Scal}$（逐点保持测度 $\mathrm{d} m = e^{-f}\mathrm{d} V_g$ 不变），或经 $\nabla f$ 的流拉回至标准 Ricci 流 $\partial_t g = -2\operatorname{Ric}$ 与 $\partial_t f = -\Delta f + |\nabla f|^2 - \operatorname{Scal}$（$e^{-f}$ 满足共轭热方程，总积分 $\int_M e^{-f}\mathrm{d} V_g$ 守恒），均有 $\frac{\mathrm{d}}{\mathrm{d} t}\mathcal{F} = 2\int_M |\operatorname{Ric} + \operatorname{Hess} f|^2 e^{-f}\,\mathrm{d} V_g \ge 0$。
 > 2. 泛函具有标度不变性 $\mathcal{W}(g, f, \tau) = \mathcal{W}(\tau^{-1} g, f, 1)$；在欧氏空间 ${\mathbb{R}}^n$ 上由 Gross 对数 Sobolev 不等式知 $\mathcal{W}(g_{\mathrm{Euc}}, f, \tau) \ge 0$（见习题 6.5）。
 > 3. **非局部塌缩定理**：设 $g(t)$（$t \in [0, T)$，$T < \infty$）为闭流形上的 Ricci 流，$\rho > 0$。则存在仅依赖 $g(0)$、$T$ 与 $\rho$ 的常数 $\kappa > 0$，使对任意 $t \in [0, T)$、$x \in M$ 及 $0 < r \le \rho$，只要在 $B_t(x, r)$ 内曲率满足 $|\operatorname{Riem}| \le r^{-2}$，便有体积下界 $\operatorname{Vol}_{g(t)}(B_t(x, r)) \ge \kappa r^n$（尺度上界 $\rho$ 不可去：静态平坦环面上 $r \to \infty$ 即为反例）。
 
@@ -305,7 +305,7 @@ $$
 > [!IMPORTANT] 定理 6.11（类时测地线局部极大化固有时）
 > 在时间定向 Lorentz 流形 $(M, g)$ 的法凸邻域 $U$ 内，若 $q$ 可由 $U$ 内的未来定向类时曲线从 $p$ 到达，则连接 $p$ 到 $q$ 的唯一未来定向类时测地线 $\gamma_0 \subset U$ 严格**极大化**一切位于 $U$ 内连接 $p$ 到 $q$ 的未来定向类时曲线的固有时。
 
-**证明.** 在 $U$ 内取以 $p$ 为中心的法坐标，令径向未来定向类时测地线 $\gamma_0(t) = \exp_p(t v)$（$|v|_L = 1$，$t \in [0, T]$，$\gamma_0(T) = q$）。由 Lorentz 版 Gauss 引理（其证明仅依赖联络的无挠性与度规相容性，与第 5.2 节的 Gauss 引理完全相同），函数 $r(\exp_p(w)) \coloneqq \sqrt{-g_p(w, w)}$ 在 $I^+(p) \cap U$ 上光滑，且其梯度向量场 $N \coloneqq -\operatorname{grad} r$ 恰为沿径向测地线的单位未来定向切向量场，满足 $g(N, N) = -1$ 且 $g(\dot c, N) = -\mathrm{d} r(\dot c)$。
+**证明.** 在 $U$ 内取以 $p$ 为中心的法坐标，令径向未来定向类时测地线 $\gamma_0(t) = \exp_p(t v)$（$|v|_L = 1$，$t \in [0, T]$，$\gamma_0(T) = q$）。由 Lorentz 版 Gauss 引理（其证明仅依赖联络的无挠性与度规相容性，与第 5.2 节的 Gauss 引理完全相同），函数 $r(\exp_p(w)) \coloneqq \sqrt{-g_p(w, w)}$ 在 $U$ 内的局部时序未来 $I^+_U(p) \coloneqq \{\exp_p(w) \in U : w \text{ 为未来定向类时向量}\}$ 上光滑，且其梯度向量场 $N \coloneqq -\operatorname{grad} r$ 恰为沿径向测地线的单位未来定向切向量场，满足 $g(N, N) = -1$ 且 $g(\dot c, N) = -\mathrm{d} r(\dot c)$。
 
 任取 $U$ 内从 $p$ 到 $q$ 的分段光滑未来定向类时曲线 $c : [0, 1] \to U$。在每个光滑段上，因 $\dot c$ 与 $N$ 均未来定向类时，应用反向 Cauchy–Schwarz 不等式 (6.12)：
 
@@ -525,7 +525,7 @@ $$
 \begin{aligned}
 R_{tr} &= \frac{2}{r}\dot\beta, \qquad
 R_{\theta\theta} = e^{-2\beta}\big(r(\beta' - \alpha') - 1\big) + 1, \\
-R_{tt} &= \ddot\beta + \dot\beta^2 - \dot\alpha\dot\beta + e^{2(\alpha-\beta)}\!\left(\alpha'' + \alpha'^2 - \alpha'\beta' + \frac{2}{r}\alpha'\right), \\
+R_{tt} &= -(\ddot\beta + \dot\beta^2 - \dot\alpha\dot\beta) + e^{2(\alpha-\beta)}\!\left(\alpha'' + \alpha'^2 - \alpha'\beta' + \frac{2}{r}\alpha'\right), \\
 R_{rr} &= -\!\left(\alpha'' + \alpha'^2 - \alpha'\beta' - \frac{2}{r}\beta'\right) + e^{2(\beta-\alpha)}(\ddot\beta + \dot\beta^2 - \dot\alpha\dot\beta),
 \end{aligned}
 $$
@@ -761,7 +761,7 @@ $$
 
 由此说明在真空（$T_{\mu\nu} = 0$）但 $\Lambda \neq 0$ 时，任何解必是 Einstein 流形 $\operatorname{Ric} = \Lambda g$（常曲率解分别对应 $\Lambda > 0$ 的 de Sitter 时空与 $\Lambda < 0$ 的反 de Sitter 时空）。
 5. **6.5** **[挑战]**  **欧氏 $\mathcal{W}$-熵非负性与紧致不完备 Lorentz 环面。**
-(a) 已知 ${\mathbb{R}}^n$ 上关于 Gauss 测度 $\mathrm{d}\mu = (2\pi)^{-n/2}e^{-|x|^2/2}\,\mathrm{d} x$ 的 Gross 对数 Sobolev 不等式：对任意满足 $\int_{{\mathbb{R}}^n} v^2\,\mathrm{d}\mu = 1$ 的光滑函数 $v$ 有 $\int_{{\mathbb{R}}^n} v^2\ln|v|\,\mathrm{d}\mu \le \int_{{\mathbb{R}}^n} |\nabla v|^2\,\mathrm{d}\mu$（等号当且仅当 $v = e^{a\cdot x - |a|^2}$，$a \in {\mathbb{R}}^n$；其在 Langevin 采样指数收敛中的密度形式见卷六·第 16 章）。通过替换 $v = e^{|x|^2/4 - f/2}$ 先证 $\tau = 1/2$ 时的 $\mathcal{W}(g_{\mathrm{Euc}}, f, 1/2) \ge 0$，再利用标度不变性证对一切兼容 $(f, \tau)$ 有 $\mathcal{W}(g_{\mathrm{Euc}}, f, \tau) \ge 0$（等号当且仅当 $f(x) = \frac{|x - x_0|^2}{4\tau}$，$x_0 \in {\mathbb{R}}^n$）。
+(a) 已知 ${\mathbb{R}}^n$ 上关于 Gauss 测度 $\mathrm{d}\mu = (2\pi)^{-n/2}e^{-|x|^2/2}\,\mathrm{d} x$ 的 Gross 对数 Sobolev 不等式：对任意满足 $\int_{{\mathbb{R}}^n} v^2\,\mathrm{d}\mu = 1$ 的光滑函数 $v$ 有 $\int_{{\mathbb{R}}^n} v^2\ln|v|\,\mathrm{d}\mu \le \int_{{\mathbb{R}}^n} |\nabla v|^2\,\mathrm{d}\mu$（等号当且仅当 $v = \pm e^{a\cdot x - |a|^2}$，$a \in {\mathbb{R}}^n$；其在 Langevin 采样指数收敛中的密度形式见卷六·第 16 章）。通过替换 $v = e^{|x|^2/4 - f/2}$ 先证 $\tau = 1/2$ 时的 $\mathcal{W}(g_{\mathrm{Euc}}, f, 1/2) \ge 0$，再利用标度不变性证对一切兼容 $(f, \tau)$ 有 $\mathcal{W}(g_{\mathrm{Euc}}, f, \tau) \ge 0$（等号当且仅当 $f(x) = \frac{|x - x_0|^2}{4\tau}$，$x_0 \in {\mathbb{R}}^n$）。
 (b) 在 Clifton–Pohl 环面 $T^2 = ({\mathbb{R}}^2 \setminus \{0\})/\langle(u, v) \mapsto (2u, 2v)\rangle$ 上赋予 Lorentz 度规 $g = \frac{2\,\mathrm{d} u\,\mathrm{d} v}{u^2 + v^2}$。计算联络分量 $\Gamma^u_{uu}$，求解沿 $v = 0$ 的类光测地线，证明它在有限仿射参数内不可延拓（故紧致 Lorentz 流形未必测地完备）。
 6. **6.6** **[编程]**  **Schwarzschild Kretschmann 标量有限差分验证与径向自由下落。**
 编写自包含 Python 代码（仅用 `numpy` 与 `scipy`）：

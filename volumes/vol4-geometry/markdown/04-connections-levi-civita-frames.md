@@ -261,7 +261,7 @@ $$
 >   T_E F \coloneqq (\nabla^M_{E^v} F^v)^h + (\nabla^M_{E^v} F^h)^v.
 > $$
 
-注意 $T \equiv 0$ 等价于每根纤维均为全测地子流形，而 $A \equiv 0$ 等价于水平分布 $\mathcal{H}$ 对合（局部等距于黎曼乘积）。
+注意 $T \equiv 0$ 等价于每根纤维均为全测地子流形，而 $A \equiv 0$ 等价于水平分布 $\mathcal{H}$ 对合；当且仅当 $A \equiv 0$ 且 $T \equiv 0$ 同时成立时，$(M, g_M)$ 局部等距于黎曼乘积。
 
 > [!IMPORTANT] 定理 4.11（O'Neill 黎曼淹没曲率公式）
 > 设 $\pi : (M, g_M) \to (B, g_B)$ 为黎曼淹没，$X, Y \in {\mathfrak{X}}(B)$ 为局部标准正交向量场，$\tilde X, \tilde Y$ 为其基本水平提升。则：
@@ -409,12 +409,12 @@ $$
 >
 > 1. $\operatorname{Hol}_p(M, g)$ 是正交群 $\mathrm{O}(T_p M)$ 的子群，$\operatorname{Hol}^0_p(M, g) \subset \mathrm{SO}(T_p M)$ 是其正规子群；
 > 2. 沿连接 $p$ 到 $q$ 的曲线 $\delta$，有共轭同构 $\operatorname{Hol}_q(M, g) = P_\delta \circ \operatorname{Hol}_p(M, g) \circ P_\delta^{-1}$；
-> 3. 将闭环同伦类 $[\gamma] \in \pi_1(M, p)$ 映到陪集 $P_\gamma \operatorname{Hol}^0_p(M, g)$，诱导出满群同态 $\pi_1(M, p) \twoheadrightarrow \operatorname{Hol}_p(M, g) / \operatorname{Hol}^0_p(M, g)$；
+> 3. 沿用第 9 章基本群的道路拼接约定（$[\gamma_1][\gamma_2] = [\gamma_1 \cdot \gamma_2]$ 表示先沿 $\gamma_1$ 再沿 $\gamma_2$），将闭环同伦类 $[\gamma] \in \pi_1(M, p)$ 映到陪集 $P_\gamma^{-1} \operatorname{Hol}^0_p(M, g)$，诱导出满群同态 $\pi_1(M, p) \twoheadrightarrow \operatorname{Hol}_p(M, g) / \operatorname{Hol}^0_p(M, g)$；
 > 4. （完整原理）$M$ 上整体平行的张量场（$\nabla S = 0$）与 $T_p M$ 上在 $\operatorname{Hol}_p(M, g)$ 作用下不变的代数张量一一对应。
 
-**证明.** (1) 闭环拼接 $\gamma_2 * \gamma_1$ 对应复合 $P_{\gamma_2} \circ P_{\gamma_1}$，逆行闭环 $\gamma^{-1}(t) = \gamma(1-t)$ 对应 $P_\gamma^{-1}$，故 $\operatorname{Hol}_p$ 成群；对零伦闭环 $\gamma$，沿同伦缩点族 $\gamma_s$ 的平行移动 $P_{\gamma_s} \in \mathrm{O}(T_p M)$ 连续连接 $P_\gamma$ 与 $\mathrm{id}$，故 $\det P_\gamma = +1$ 且 $\operatorname{Hol}^0_p \subset \mathrm{SO}(T_p M)$；又任意闭环 $\beta$ 与零伦闭环 $\gamma$ 的共轭 $\beta * \gamma * \beta^{-1}$ 仍零伦，故 $\operatorname{Hol}^0_p \trianglelefteq \operatorname{Hol}_p$。
-(2) 若 $\gamma'$ 为 $q$ 处闭环，则 $\delta^{-1} * \gamma' * \delta$ 为 $p$ 处闭环，且 $P_{\delta^{-1}*\gamma'*\delta} = P_\delta^{-1} \circ P_{\gamma'} \circ P_\delta$。
-(3) 若 $\gamma_1 \simeq \gamma_2$（保基点同伦），则 $\gamma_2^{-1} * \gamma_1$ 零伦，故 $P_{\gamma_2}^{-1} P_{\gamma_1} \in \operatorname{Hol}^0_p$，映至同一陪集，显然满同态。
+**证明.** (1) 按道路拼接约定（$\gamma_1 \cdot \gamma_2$ 先沿 $\gamma_1$ 再沿 $\gamma_2$），平行移动满足 $P_{\gamma_1 \cdot \gamma_2} = P_{\gamma_2} \circ P_{\gamma_1}$，逆行闭环 $\gamma^{-1}(t) = \gamma(1-t)$ 对应 $P_\gamma^{-1}$，故 $\operatorname{Hol}_p$ 成群；对零伦闭环 $\gamma$，沿同伦缩点族 $\gamma_s$ 的平行移动 $P_{\gamma_s} \in \mathrm{O}(T_p M)$ 连续连接 $P_\gamma$ 与 $\mathrm{id}$，故 $\det P_\gamma = +1$ 且 $\operatorname{Hol}^0_p \subset \mathrm{SO}(T_p M)$；又对任意闭环 $\beta$ 与零伦闭环 $\gamma$，共轭闭环 $\beta^{-1} \cdot \gamma \cdot \beta$ 仍零伦且对应 $P_\beta \circ P_\gamma \circ P_\beta^{-1} \in \operatorname{Hol}^0_p$，故 $\operatorname{Hol}^0_p \trianglelefteq \operatorname{Hol}_p$。
+(2) 若 $\gamma'$ 为 $q$ 处闭环，则 $\delta \cdot \gamma' \cdot \delta^{-1}$ 为 $p$ 处闭环，且 $P_{\delta \cdot \gamma' \cdot \delta^{-1}} = P_\delta^{-1} \circ P_{\gamma'} \circ P_\delta$（反之对 $p$ 处闭环 $\gamma$ 取 $\delta^{-1} \cdot \gamma \cdot \delta$ 即得双向包含）。
+(3) 若 $\gamma_1 \simeq \gamma_2$（保基点同伦），则 $\gamma_1^{-1} \cdot \gamma_2$ 零伦，故 $P_{\gamma_2} P_{\gamma_1}^{-1} = P_{\gamma_1^{-1} \cdot \gamma_2} \in \operatorname{Hol}^0_p$，从而 $P_{\gamma_1}^{-1} \operatorname{Hol}^0_p = P_{\gamma_2}^{-1} \operatorname{Hol}^0_p$；又由 $P_{\gamma_1 \cdot \gamma_2}^{-1} = (P_{\gamma_2} \circ P_{\gamma_1})^{-1} = P_{\gamma_1}^{-1} \circ P_{\gamma_2}^{-1}$ 及 $\operatorname{Hol}^0_p \trianglelefteq \operatorname{Hol}_p$ 知该映射为满群同态。
 (4) 若 $\nabla S = 0$，则 $S$ 沿一切曲线平行，从而 $S_p$ 为 $\operatorname{Hol}_p$-不变；反之给定 $\operatorname{Hol}_p$-不变张量 $S_p$，对任一点 $q$ 沿路径 $\delta$ 定义 $S_q \coloneqq P_\delta(S_p)$，由不变性它与路径选取无关且满足 $\nabla S = 0$。 $\blacksquare$
 
 #### 例 4.19（单位球面 $S^2$ 上的平行移动与球面三角形角亏）

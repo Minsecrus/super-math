@@ -358,7 +358,7 @@ flowchart LR
 
 凭借 Beck 定理，我们可以统一证明 $\mathbf{Mon}, \mathbf{Grp}, \mathbf{Ab}, \mathbf{Ring}, {}_R\mathbf{Mod}, \mathbf{Vect}_k, \mathbf{Set}_*$ 在 $\mathbf{Set}$ 上皆为单子性的；进一步地，利用 Kuratowski 闭包公理与紧 Hausdorff 空间连续映射必为闭映射的性质，可以证明遗忘函子 $U \colon \mathbf{cHaus} \to \mathbf{Set}$ 也是单子性的（其单子正是超滤子单子 $\beta$）。这表明**紧 Hausdorff 拓扑空间可视为一种带有无穷元运算的代数结构**。相反，拓扑空间遗忘函子 $\mathbf{Top} \to \mathbf{Set}$ 和域范畴（甚至没有左伴随）都不是单子性的。
 
-在实际验证单子性时，直接检验任意 $U$-分裂对的余等化子有时略显繁复。注意到定理 7.12 的证明只用到了典范自由展示 $(Ta, \mu_A)$ 与 $(Fa, \varepsilon_{FA})$ 的余等化子，而它们都自动拥有公共截面（$T\eta_A$ 与 $F\eta_{UA}$）。称平行对 $f, g \colon X \rightrightarrows Y$ 为**自反平行对**（reflexive pair），若存在公共截面 $r \colon Y \to X$ 使 $f \circ r = \mathrm{id}_Y = g \circ r$；其余等化子称为**自反余等化子**（reflexive coequalizer）。由此可得到更易检验的充分判据：
+在实际验证单子性时，直接检验任意 $U$-分裂对的余等化子有时略显繁复。注意到定理 7.12 的证明只用到了典范自由展示 $(Ta, \mu_A)$ 与 $(Fa, \varepsilon_{FA})$ 的余等化子，而它们都自动拥有公共截面（$T\eta_A$ 与 $F\eta_A$）。称平行对 $f, g \colon X \rightrightarrows Y$ 为**自反平行对**（reflexive pair），若存在公共截面 $r \colon Y \to X$ 使 $f \circ r = \mathrm{id}_Y = g \circ r$；其余等化子称为**自反余等化子**（reflexive coequalizer）。由此可得到更易检验的充分判据：
 
 > [!IMPORTANT] 定理 7.13（粗单子性定理（Crude Monadicity Theorem））
 > 设 $U \colon \mathcal{D} \to \mathcal{C}$ 存在左伴随 $F \dashv U$，并且满足下列三条条件：
@@ -560,7 +560,7 @@ joinState :: State s (State s a) -> State s a
 -- 对应 mu = R . eps . L: 用 uncurry runState 作为余单位 eps
 joinState ssa = State (uncurry runState . runState ssa)
 
-data Store s a = Store (s -> a) s
+data Store s a = Store (s -> a) s deriving Functor
 
 class Functor w => Comonad w where
   extract   :: w a -> a

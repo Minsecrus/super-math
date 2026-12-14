@@ -1,7 +1,7 @@
 # 第 5 章 极限与余极限：泛构造的统一框架
 
 > [!TIP] 用方程切分子空间，还是用局部片粘合对象？
-> 在数学的各个分支中，将若干已有对象及其之间的映射按给定相容条件拼装出新对象的构造，往往对应于计算一个**极限**（limit）或者**余极限**（colimit）。例如：群同态的核、两个集合的笛卡尔积、最大公约数、函数的原像、形式幂级数环都是极限；而集合的不交并、商群、最小公倍数、群作用的轨道空间、把圆盘贴到圆周上粘出环面都是余极限。
+> 在数学的各个分支中，将若干已有对象及其之间的映射按给定相容条件拼装出新对象的构造，往往对应于计算一个**极限**（limit）或者**余极限**（colimit）。例如：群同态的核、两个集合的笛卡尔积、最大公约数、函数的原像、形式幂级数环都是极限；而集合的不交并、商群、最小公倍数、群作用的轨道空间、把圆盘贴到两个圆周的楔和 $S^1 \vee S^1$ 上粘出环面都是余极限。
 >
 >
 > - **约束优化视角**：在偏序集 $(X, \le)$ 中，子集 $S$ 的极限是最大下界（下确界 $\inf S$），即“所有位于 $S$ 下方的对象中最大的那一个”；余极限是最小上界（上确界 $\sup S$），即“所有位于 $S$ 上方的对象中最小的那一个”。一般范畴中的极限与余极限，正是这种约束极值思想向高维箭头网络的推广。
@@ -40,23 +40,23 @@ flowchart LR
     n0_2 -->|"μ_k"| n1_1
 ```
 
-把图 $D$ 上所有锥收集起来，就构成**锥范畴** $\operatorname{Cone}(D)$（亦同构于逗号范畴 $\Delta \downarrow D$）：其对象为锥 $(c, \lambda : \Delta c \Rightarrow D)$，从 $(c, \lambda)$ 到 $(c', \lambda')$ 的锥态射是 $\mathcal{C}$ 中态射 $h : c \to c'$ 使得 $\lambda'_j \circ h = \lambda_j$ 对一切 $j \in \mathcal{J}$ 成立（简记 $\lambda' \circ \Delta h = \lambda$）。同时，记 $\operatorname{Cone}(c, D) \coloneqq [\mathcal{J}, \mathcal{C}](\Delta c, D)$ 为顶点是 $c$ 的所有锥构成的集合，这自然给出一个预层 $\operatorname{Cone}(-, D) : \mathcal{C}^{\mathrm{op}} \to \mathbf{Set}$（通过前复合 $-\circ \Delta f$ 作用在态射上）。
+把图 $D$ 上所有锥收集起来，就构成**锥范畴** $\operatorname{Cone}(D)$（亦同构于逗号范畴 $\Delta \downarrow D$）：其对象为锥 $(c, \lambda : \Delta c \Rightarrow D)$，从 $(c, \lambda)$ 到 $(c', \lambda')$ 的锥态射是 $\mathcal{C}$ 中态射 $h : c \to c'$ 使得 $\lambda'_j \circ h = \lambda_j$ 对一切 $j \in \mathcal{J}$ 成立（简记 $\lambda' \circ \Delta h = \lambda$）。同时，当 $\mathcal{C}$ 局部小时，记 $\operatorname{Cone}(c, D) \coloneqq [\mathcal{J}, \mathcal{C}](\Delta c, D)$ 为顶点是 $c$ 的所有锥构成的集合，这自然给出一个预层 $\operatorname{Cone}(-, D) : \mathcal{C}^{\mathrm{op}} \to \mathbf{Set}$（通过前复合 $-\circ \Delta f$ 作用在态射上）。
 
 借助第 4 章的米田引理与元素范畴，**极限**与**余极限**立刻呈现出三种完全等价的面貌：
 
 > [!NOTE] 定义 5.2（极限与余极限）
 > 设 $\mathcal{J}$ 为小范畴，$D : \mathcal{J} \to \mathcal{C}$ 为图。
 >
-> 1. **极限**（limit）定义如下（下列三种表述等价）：
+> 1. **极限**（limit）定义如下（当 $\mathcal{C}$ 局部小时下列三种表述等价，一般范畴适用前两种）：
 >
 > - *显式泛锥*：一个锥 $(L, p : \Delta L \Rightarrow D)$（称为**极限锥**，$p_j : L \to D(j)$ 称为**投影**），使得对任意锥 $(c, \lambda : \Delta c \Rightarrow D)$，存在**唯一**态射 $\bar{\lambda} : c \to L$ 使 $p_j \circ \bar{\lambda} = \lambda_j$ 对一切 $j \in \mathcal{J}$ 成立；
-> - *终对象表述*：锥范畴 $\operatorname{Cone}(D) = \int \operatorname{Cone}(-, D)$ 中的**终对象**；
-> - *可表函子表述*：预层 $\operatorname{Cone}(-, D) : \mathcal{C}^{\mathrm{op}} \to \mathbf{Set}$ 的表示，即对象 $L = \lim D \in \mathcal{C}$ 配以关于 $c$ 自然的同构
+> - *终对象表述*：锥范畴 $\operatorname{Cone}(D) \cong (\Delta \downarrow D)$（当 $\mathcal{C}$ 局部小时亦即 $\int \operatorname{Cone}(-, D)$）中的**终对象**；
+> - *可表函子表述*（当 $\mathcal{C}$ 局部小时）：预层 $\operatorname{Cone}(-, D) : \mathcal{C}^{\mathrm{op}} \to \mathbf{Set}$ 的表示，即对象 $L = \lim D \in \mathcal{C}$ 配以关于 $c$ 自然的同构
 >
 > $$
 > \mathcal{C}(c, \lim D) \cong \operatorname{Cone}(c, D) = [\mathcal{J}, \mathcal{C}](\Delta c, D).
 > $$
-> 2. **余极限**（colimit）为对偶概念：余锥范畴 $D \downarrow \Delta$ 中的**始对象**，等价于协变函子 $\operatorname{Cone}(D, -) = [\mathcal{J}, \mathcal{C}](D, \Delta(-))$ 的表示，即对象 $C = \operatorname{colim} D \in \mathcal{C}$ 配以余极限余锥（其腿 $q_j : D(j) \to C$ 称为**余投影/嵌入**）与自然同构
+> 2. **余极限**（colimit）为对偶概念：余锥范畴 $D \downarrow \Delta$ 中的**始对象**；当 $\mathcal{C}$ 局部小时，等价于协变函子 $\operatorname{Cone}(D, -) = [\mathcal{J}, \mathcal{C}](D, \Delta(-))$ 的表示，即对象 $C = \operatorname{colim} D \in \mathcal{C}$ 配以余极限余锥（其腿 $q_j : D(j) \to C$ 称为**余投影/嵌入**）与自然同构
 >
 > $$
 > \mathcal{C}(\operatorname{colim} D, c) \cong \operatorname{Cone}(D, c) = [\mathcal{J}, \mathcal{C}](D, \Delta c).
@@ -252,7 +252,7 @@ $$
 
 - **代数遗忘函子创造极限，不保余极限**：遗忘函子 $U : \mathbf{Grp} \to \mathbf{Set}$ 严格创造全部小极限（给定两群 $G_1, G_2$，在笛卡尔积 $U(G_1)\times U(G_2)$ 上存在*唯一*群结构使两投影成为群同态，即分量乘法）。同理 $\mathbf{Ab}, \mathbf{Ring}, \mathbf{Vect}_k \to \mathbf{Set}$ 均创造极限，从而这些代数范畴全部完备。但它们不保持余极限（例如 $U(\{e\}) = 1 \neq \emptyset$，$U(V\oplus W) \neq U(V)\sqcup U(W)$）。
 - **拓扑遗忘函子保一切极限与余极限，却不反映极限**：$U : \mathbf{Top} \to \mathbf{Set}$ 既连续又余连续（第 6 章将看到因为它同时有左、右伴随），但它不反映二元积：在底层积集 $U(X)\times U(Y)$ 上赋予离散拓扑，虽然映到 $\mathbf{Set}$ 中是积锥，在 $\mathbf{Top}$ 中却不是积拓扑。
-- **幂集与概率分布函子——探测系统复杂性的反例**：协变幂集函子 $\mathcal{P} : \mathbf{Set} \to \mathbf{Set}$ 既不保余积也不保积：$\mathcal{P}(X)\sqcup \mathcal{P}(Y) \subsetneq \mathcal{P}(X\sqcup Y)$（漏掉了跨越 $X$ 与 $Y$ 的“混合子集”），且典范映射 $\mathcal{P}(X\times Y) \to \mathcal{P}(X)\times \mathcal{P}(Y)$ 满而不单（不同二维图形可有完全相同的坐标轴投影）。另一个重要例子是概率分布函子 $\mathcal{D} : \mathbf{Set} \to \mathbf{Set}$：$\mathcal{D}(X\times Y)$ 是联合分布集，$\mathcal{D}(X)\times \mathcal{D}(Y)$ 是边缘分布对集，典范映射 $\mathcal{D}(X\times Y) \to \mathcal{D}(X)\times \mathcal{D}(Y)$ 把联合分布映成边缘分布，**遗忘了统计相关性（耦合）**。例如同一对边缘分布 $(p, p)$ 既可来自独立乘积分布 $p\otimes p$，也可来自对角线完全相关分布。从系统科学的角度看，不保持积或余积的函子，恰恰捕捉了“整体大于部分之和”的涌现复杂性。
+- **幂集与概率分布函子——探测系统复杂性的反例**：协变幂集函子 $\mathcal{P} : \mathbf{Set} \to \mathbf{Set}$ 既不保余积也不保积：典范映射 $\mathcal{P}(X)\sqcup \mathcal{P}(Y) \to \mathcal{P}(X\sqcup Y)$ 既不单射（左右两支的空集 $\emptyset$ 均映至同一个 $\emptyset$），在 $X, Y$ 非空时也不满射（漏掉了跨越 $X$ 与 $Y$ 的“混合子集”）；典范映射 $\mathcal{P}(X\times Y) \to \mathcal{P}(X)\times \mathcal{P}(Y)$ 一般亦既不满射（$Y \neq \emptyset$ 时 $(\emptyset, Y)$ 无原像）也不单射（当 $|X|, |Y| \ge 2$ 时，不同二维子集可有完全相同的坐标轴投影）。另一个重要例子是概率分布函子 $\mathcal{D} : \mathbf{Set} \to \mathbf{Set}$：$\mathcal{D}(X\times Y)$ 是联合分布集，$\mathcal{D}(X)\times \mathcal{D}(Y)$ 是边缘分布对集，典范映射 $\mathcal{D}(X\times Y) \to \mathcal{D}(X)\times \mathcal{D}(Y)$ 把联合分布映成边缘分布，**遗忘了统计相关性（耦合）**。例如同一对边缘分布 $(p, p)$ 既可来自独立乘积分布 $p\otimes p$，也可来自对角线完全相关分布。从系统科学的角度看，不保持积或余积的函子，恰恰捕捉了“整体大于部分之和”的涌现复杂性。
 
 > [!IMPORTANT] 定理 5.11（可表函子保持极限，米田嵌入保且反映极限）
 > 设 $\mathcal{C}$ 为局部小范畴，$R \in \operatorname{Ob}(\mathcal{C})$，$D : \mathcal{J} \to \mathcal{C}$ 为小图。
@@ -267,7 +267,7 @@ $$
 > $$
 > \mathcal{C}\bigl(\operatorname{colim}_{j\in\mathcal{J}} D(j), R\bigr) \;\cong\; \lim_{j\in\mathcal{J}^{\mathrm{op}}} \mathcal{C}(D(j), R).
 > $$
-> 3. **函子范畴的逐点极限**：若 $\mathcal{A}$ 为小范畴，求值函子 $\operatorname{ev} : [\mathcal{A}, \mathcal{C}] \to \mathcal{C}^{\operatorname{Ob}(\mathcal{A})}$ 严格创造一切极限与余极限；特别地，预层范畴 $[\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]$ 完备且余完备，所有极限与余极限均逐点在 $\mathbf{Set}$ 中计算。
+> 3. **函子范畴的逐点极限**：对任意范畴 $\mathcal{A}, \mathcal{D}$，求值函子族 $(\operatorname{ev}_a : [\mathcal{A}, \mathcal{D}] \to \mathcal{D})_{a \in \operatorname{Ob}(\mathcal{A})}$ 联合严格创造一切小极限与小余极限（若 $\mathcal{A}$ 为小范畴，即单个求值函子 $\operatorname{ev} : [\mathcal{A}, \mathcal{D}] \to \mathcal{D}^{\operatorname{Ob}(\mathcal{A})}$ 严格创造它们）；特别地，对任意局部小范畴 $\mathcal{C}$，预层范畴 $[\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]$ 完备且余完备，所有小极限与小余极限均逐点在 $\mathbf{Set}$ 中计算。
 > 4. 由此，米田嵌入 $\mathbf{y} : \mathcal{C} \hookrightarrow [\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]$ **保持并反映** $\mathcal{C}$ 中存在的一切极限（但一般不保持余极限）。
 
 **证明.** 由定理 5.6(1)，图 $\mathcal{C}(R, D(-)) : \mathcal{J} \to \mathbf{Set}$ 的极限为
@@ -284,11 +284,11 @@ $$
 
 这就证明了 (1)（且它解释了为何前文所有可表遗忘函子均连续）。在 (1) 中将 $\mathcal{C}$ 换作 $\mathcal{C}^{\mathrm{op}}$，立即得到 (2)——注意右侧依然是 $\mathbf{Set}$ 中的极限而非余极限，例如 $\mathcal{C}(X \sqcup Y, R) \cong \mathcal{C}(X, R) \times \mathcal{C}(Y, R)$。
 
-对于 (3)，给定图 $K : \mathcal{J} \to [\mathcal{A}, \mathcal{C}]$，若对每个 $a \in \mathcal{A}$ 均存在极限 $L(a) = \lim_j K(j)(a)$，则对态射 $f : a \to a'$，由自然变换族 $K(-)(f) : K(-)(a) \Rightarrow K(-)(a')$ 及极限的函子性唯一诱导 $L(f) : L(a) \to L(a')$，从而拼成函子 $L \in [\mathcal{A}, \mathcal{C}]$ 及自然极限锥，其泛性质逐点由 $\mathcal{C}$ 中极限的泛性质保证（余极限完全对偶）。最后，结合 (1) 与 (3)，$(\lim_j \mathbf{y}(D(j)))(R) = \lim_j \mathcal{C}(R, D(j)) \cong \mathcal{C}(R, \lim D) = \mathbf{y}(\lim D)(R)$，故 $\mathbf{y}$ 保持一切极限；又因 $\mathbf{y}$ 全忠实（推论 4.8），自动反映一切极限，(4) 证毕。 $\blacksquare$
+对于 (3)，给定小图 $K : \mathcal{J} \to [\mathcal{A}, \mathcal{D}]$，若对每个 $a \in \mathcal{A}$ 均给定极限锥 $L(a) = \lim_j K(j)(a)$，则对态射 $f : a \to a'$，由自然变换族 $K(-)(f) : K(-)(a) \Rightarrow K(-)(a')$ 及极限锥泛性质唯一诱导 $L(f) : L(a) \to L(a')$，从而拼成唯一函子 $L \in [\mathcal{A}, \mathcal{D}]$ 及自然极限锥，其泛性质逐点由 $\mathcal{D}$ 中极限的泛性质保证（余极限完全对偶；特别取 $\mathcal{A} = \mathcal{C}^{\mathrm{op}},\; \mathcal{D} = \mathbf{Set}$，结合定理 5.6 的典范极限/余极限公式即得 $[\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]$ 完备且余完备）。最后，结合 (1) 与 (3)，$(\lim_j \mathbf{y}(D(j)))(R) = \lim_j \mathcal{C}(R, D(j)) \cong \mathcal{C}(R, \lim D) = \mathbf{y}(\lim D)(R)$，故 $\mathbf{y}$ 保持一切极限；又因 $\mathbf{y}$ 全忠实（推论 4.8），自动反映一切极限，(4) 证毕。 $\blacksquare$
 
 ## 5.5 代码与类型镜像：连续函子、拉回连接与类型统一
 
-在编程语言 $\mathbf{Hask}$ 与 $\mathbf{Type}$ 中，可表函子的连续性（定理 5.11）化作了程序员每天都在直觉使用的代数类型法则，而拉回与等化子则对应数据库内连接（inner join）与编译器的类型统一算法。
+在编程语言 $\mathbf{Hask}$ 与 $\mathbf{Type}$ 中，可表函子的连续性（定理 5.11）化作了程序员每天都在直觉使用的代数类型法则，而拉回与余等化子则分别对应数据库内连接（inner join）与编译器的类型统一算法。
 
 ——
 
@@ -322,7 +322,7 @@ pullbackList :: Eq c => [a] -> [b] -> (a -> c) -> (b -> c) -> [(a, b)]
 pullbackList xs ys s t = [(x, y) | x <- xs, y <- ys, s x == t y]
 ```
 
-拉回在编译器的**类型推导**（Hindley–Milner unification）中也有直接对应：推导函数 `twice f x = f (f x)` 时，编译器得到类型约束 `t0 = t1 -> t2` 与 `t0 = t2 -> t3`；特化 `t1 = t2 = t3 = Int` 只是无数普通锥之一，而最一般合一子（most general unifier）`twice :: (t -> t) -> t -> t` 正是约束图中的泛极值（拉回/余等化子）。
+余等化子在编译器的**类型推导**（Hindley–Milner unification）中也有直接对应：推导函数 `twice f x = f (f x)` 时，编译器得到类型约束 `t0 = t1 -> t2` 与 `t0 = t2 -> t3`，即类型替换范畴中的平行对；特化 `t1 = t2 = t3 = Int` 只是无数普通合一余锥之一，而最一般合一子（most general unifier）`twice :: (t -> t) -> t -> t` 正是该平行对的**余等化子**（余极限；在对偶的实例化视角下则对应等化子）。
 
 在 TypeScript 中，我们可以同时体现可表连续性与带泛中介态射的强类型拉回（SQL 内连接）：
 
@@ -385,7 +385,7 @@ function pullbackJoin<X, Y, Z>(
 > - **具体构造与几何视角**：从积、等化子、拉回及其对偶三大原型出发，对照“用方程切割空间（极限）”与“用补丁粘合流形（余极限）”两种几何构造范式（如球面 $S^2$ 的双重构造），进而提炼出完备性判定与可表保极限的核心机制。
 > - **自然变换与表象视角**：直接把锥定义为自然变换 $\Delta c \Rightarrow D$、把极限定义为预层 $\operatorname{Cone}(-, D)$ 的表示及锥范畴终对象，借助“楼上/楼下”的保持–反映–创造层级与函子范畴的逐点极限，实现全理论的高度统一。
 > - **序论优化与复杂系统视角**：将极限与余极限视作偏序下确界/上确界在高维箭头网络中的约束极值推广，既直观解释了群作用的不变元与轨道空间，又借由幂集与概率分布函子揭示了“不保积/余积即涌现相关性”的深刻含义。
-> - **计算与类型系统视角**：用自然性抽象取代逐图手工追查，使可表连续性落实为函数类型与和/积类型的代数分配律，并让拉回与等化子直接对应关系数据库内连接以及 Hindley–Milner 类型统一算法。
+> - **计算与类型系统视角**：用自然性抽象取代逐图手工追查，使可表连续性落实为函数类型与和/积类型的代数分配律，并让拉回与余等化子直接对应关系数据库内连接以及 Hindley–Milner 类型统一算法。
 
 ## 本章习题
 

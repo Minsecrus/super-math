@@ -129,13 +129,13 @@ $$
 从几何视角看，测度集中本质上是等周不等式的等价表述：若集合占据一半概率质量，其微小的度量邻域便几乎覆盖整个空间的概率质量。
 
 > [!IMPORTANT] 定理 15.4（高斯等周不等式与 Talagrand 凸距离不等式）
-> 1. **高斯等周与 Lipschitz 集中**：设 $\gamma_n$ 为 ${\mathbb{R}}^n$ 上的标准高斯测度，$\Phi(a) \coloneqq \frac{1}{\sqrt{2\pi}}\int_{-\infty}^a e^{-s^2/2}\,\mathrm{d} s$。对任意 Borel 集 $A\subseteq{\mathbb{R}}^n$，若 $\gamma_n(A)=\Phi(a)$，则其欧氏 $t$-邻域 $A_t \coloneqq \{x\in{\mathbb{R}}^n : \mathrm{dist}_2(x,A)\le t\}$ 满足
+> 1. **高斯等周与 Lipschitz 集中**：设 $\gamma_n$ 为 ${\mathbb{R}}^n$ 上的标准高斯测度，$\Phi(a) \coloneqq \frac{1}{\sqrt{2\pi}}\int_{-\infty}^a e^{-s^2/2}\,\mathrm{d} s$。对任意 Borel 集 $A\subseteq{\mathbb{R}}^n$，若 $\gamma_n(A)=\Phi(a)$，则对任意 $t\ge 0$，其欧氏 $t$-邻域 $A_t \coloneqq \{x\in{\mathbb{R}}^n : \mathrm{dist}_2(x,A)\le t\}$ 满足
 >
 > $$
 > \gamma_n(A_t) \ge \Phi(a + t),
 > $$
 >
->   当且仅当 $A$ 为**半空间** $\{x\in{\mathbb{R}}^n : \langle u,x\rangle \le a\}$（$\|u\|_2=1$）时取等。特别地，若 $f:{\mathbb{R}}^n\to{\mathbb{R}}$ 为 $L$-Lipschitz 函数（$|f(x)-f(y)|\le L\|x-y\|_2$），$Z\sim\mathcal{N}(0,I_n)$，记 $M_f$ 为 $f(Z)$ 的中位数，则对一切 $t\ge 0$ 有
+>   当 $A$ 为**半空间** $\{x\in{\mathbb{R}}^n : \langle u,x\rangle \le a\}$（$\|u\|_2=1$）时取等（对 $t>0$ 且 $0<\gamma_n(A)<1$，取等当且仅当闭包 $\overline{A}$ 为此类半空间）。特别地，若 $f:{\mathbb{R}}^n\to{\mathbb{R}}$ 为 $L$-Lipschitz 函数（$|f(x)-f(y)|\le L\|x-y\|_2$），$Z\sim\mathcal{N}(0,I_n)$，记 $M_f$ 为 $f(Z)$ 的中位数，则对一切 $t\ge 0$ 有
 >
 > $$
 > \mathbb{P}\bigl(f(Z) - M_f \ge t\bigr) \le \exp\!\left(-\frac{t^2}{2L^2}\right)
@@ -563,10 +563,10 @@ $$
 > $$
 > d^{2/3}\bigl(\lambda_{\max}(H_d) - 2\bigr) \xrightarrow{d} \mathrm{TW}_\beta. \tag{15.13}
 > $$
-> 2. **样本协方差边缘普适性**：在定理 15.15 的亚指数矩假设下（实矩阵 $\beta=1$），设 $d/n\to c\in(0,\infty)$ 且 $\lambda_+ = (1+\sqrt{c})^2$，记边缘涨落尺度 $\sigma_{n,d} \coloneqq \frac{(1+\sqrt{c})^{4/3}}{c^{1/6}}\, n^{-2/3}$。则
+> 2. **样本协方差边缘普适性**：在定理 15.15 的亚指数矩假设下（实矩阵 $\beta=1$），设 $c_n\coloneqq d/n\to c\in(0,\infty)$，记有限样本谱右端 $\lambda_{+,n} \coloneqq (1+\sqrt{c_n})^2$ 与边缘涨落尺度 $\sigma_{n,d} \coloneqq \frac{(1+\sqrt{c_n})^{4/3}}{c_n^{1/6}}\, n^{-2/3}$。则
 >
 > $$
-> \frac{\lambda_{\max}(S_n) - \lambda_+}{\sigma_{n,d}} \xrightarrow{d} \mathrm{TW}_1. \tag{15.14}
+> \frac{\lambda_{\max}(S_n) - \lambda_{+,n}}{\sigma_{n,d}} \xrightarrow{d} \mathrm{TW}_1. \tag{15.14}
 > $$
 
 > **注 15.18（软边缘 $d^{-2/3}$ 标度与非对称尾部的几何直觉）**：
@@ -670,7 +670,7 @@ $$
 
 移项即得 $\|M\|_{\mathrm{op}} \le \frac{1}{1-2\varepsilon}\max_{x\in\mathcal{N}_\varepsilon}|\langle Mx,x\rangle|$。
 
-令 $M = \frac{1}{m}A^T A - I_n$ 并取 $\varepsilon = 1/4$（此时 $|\mathcal{N}_{1/4}|\le 9^n$ 且因子 $\frac{1}{1-2\varepsilon}=2$）。对每个固定 $x\in\mathcal{N}_{1/4}$，$\langle Mx,x\rangle = \frac{1}{m}\sum_{i=1}^m (\langle a_i,x\rangle^2 - 1)$ 为独立零均值次指数变量之和，应用次指数 Bernstein 界并对至多 $9^n$ 个网点取并界，即得高概率界 $\|\frac{1}{m}A^T A - I_n\|_{\mathrm{op}} \le \max(\delta,\delta^2)$（$\delta = C K^2(\sqrt{n/m}+t/\sqrt{m})$）；由 $|z-1|\le\max(|z^2-1|, |z^2-1|^{1/2})$（$z\ge 0$）立即化为 (15.18)。 $\blacksquare$
+令 $M = \frac{1}{m}A^T A - I_n$ 并取 $\varepsilon = 1/4$（此时 $|\mathcal{N}_{1/4}|\le 9^n$ 且因子 $\frac{1}{1-2\varepsilon}=2$）。对每个固定 $x\in\mathcal{N}_{1/4}$，$\langle Mx,x\rangle = \frac{1}{m}\sum_{i=1}^m (\langle a_i,x\rangle^2 - 1)$ 为独立零均值次指数变量之和，应用次指数 Bernstein 界并对至多 $9^n$ 个网点取并界，即得高概率界 $\|\frac{1}{m}A^T A - I_n\|_{\mathrm{op}} \le \max(\delta,\delta^2)$（$\delta = C K^2(\sqrt{n/m}+t/\sqrt{m})$）；由 $|z-1|\le\min(|z^2-1|, |z^2-1|^{1/2})$（$z\ge 0$）立即化为 (15.18)。 $\blacksquare$
 
 > [!WARNING] 经验谱直方图的盲区：弱收敛无法屏蔽离群特征值
 > 在定理 15.16 的尖峰协方差模型 $\Sigma = I_d + \theta e_1 e_1^T$（$\theta > 0$）中，单个特征值对经验谱测度 $\mu_{S_n}$ 仅贡献 $1/d\to 0$ 的权重，因此无论尖峰强度 $\theta$ 多大，直方图主体始终贴合 Marchenko–Pastur 密度 (15.8)。然而一旦 $\theta > \sqrt{c}$，最大样本特征值已跃迁至离群位置 $(1+\theta)(1+c/\theta)$，彻底改变算子范数与主子空间结构。因此工程分析中不能仅凭谱直方图吻合推断极值特征值受控，必须辅以定理 15.8、定理 15.21 的非渐近极值界，或按定理 15.17 的 Tracy–Widom 边缘分位数执行离群谱检验。
@@ -682,7 +682,7 @@ $$
 1. **Wigner 半圆律**：在 $d=600$ 对称 Rademacher Wigner 矩阵（非高斯普适验证）上核对 $2,4$ 阶谱矩（理论 $C_1=1, C_2=2$）及直方图与半圆密度的 $L^1$ 误差；
 2. **Marchenko–Pastur 律**：分别检验良态纵横比 $c=1/4$（$d=200,n=800$）与秩亏高维情形 $c=4$（$d=400,n=100$，零特征值原子质量 $0.75$）的谱边缘与理论密度拟合；
 3. **JL 随机降维保距**：将 $N=100$ 个 $800$ 维向量高斯投影至 $k=250$ 与 $k=500$ 维，验证最大相对平方距离畸变随 $k^{-1/2}$ 收缩；
-4. **矩阵 Bernstein 尾界检验**：对 $n=400$ 个独立有界对称随机矩阵 $X_k = \frac{1}{n}(v_k v_k^T - I_d)$（$v_k\in\{\pm 1\}^d, d=20$）作 $400$ 次蒙特卡洛重复，检验经验尾概率严格受控于定理 15.8 的理论解析界。
+4. **矩阵 Bernstein 尾界检验**：对 $n=600$ 个独立有界对称随机矩阵 $X_k = \frac{1}{n}(v_k v_k^T - I_d)$（$v_k\in\{\pm 1\}^d, d=20$）作 $400$ 次蒙特卡洛重复，检验经验尾概率严格受控于定理 15.8 的理论解析界。
 
 ### Wigner 半圆律、MP 谱拟合、JL 降维与矩阵 Bernstein 尾界验证
 

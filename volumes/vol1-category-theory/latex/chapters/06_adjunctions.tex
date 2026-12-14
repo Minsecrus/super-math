@@ -25,7 +25,7 @@
     \[
       (k \circ f^\sharp)^\flat = Gk \circ f^\flat, \qquad (f^\sharp \circ Fh)^\flat = f^\flat \circ h
     \]
-    （等价地，$\cat{D}$ 中方框 $k \circ f^\sharp = g^\sharp \circ Fh$ 交换当且仅当 $\cat{C}$ 中转置方框 $Gk \circ f^\flat = g^\flat \circ h$ 交换）。
+    （等价地，对任意 $u^\sharp : Fc' \to d$ 与 $v^\sharp : Fc \to d'$，$\cat{D}$ 中方框 $k \circ u^\sharp = v^\sharp \circ Fh$ 交换当且仅当 $\cat{C}$ 中转置方框 $Gk \circ u^\flat = v^\flat \circ h$ 交换）。
   \item \idxtarget{idx:counit}\idxtarget{idx:triangle_identities}\idxtarget{idx:unit_adj}\textbf{单位与余单位（三角恒等式刻画）}：一对自然变换 $\eta : \id_{\cat{C}} \Rightarrow GF$（称为\textbf{单位}（unit））与 $\varepsilon : FG \Rightarrow \id_{\cat{D}}$（称为\textbf{余单位}（counit）），满足如下两条\textbf{三角恒等式}（triangle identities）：
     \[
       \varepsilon F \circ F\eta = \id_F, \qquad G\varepsilon \circ \eta G = \id_G.
@@ -55,7 +55,7 @@
 \end{adjustbox}
 \]
 
-这两条三角恒等式有一个直观的几何解读：$\eta_c : c \to GFc$ 位于 $\cat{C}$ 中，而 $\varepsilon_d : FGd \to d$ 位于 $\cat{D}$ 中，两者无法直接复合；但经 $F$ 或 $G$“翻译”到同一范畴后，$\varepsilon_{Fc}$ 恰是 $F\eta_c$ 的左逆，$G\varepsilon_d$ 恰是 $\eta_{Gd}$ 的右逆——用弦图语言来说，就是将呈 S 形弯曲的弦图拉直。
+这两条三角恒等式有一个直观的几何解读：$\eta_c : c \to GFc$ 位于 $\cat{C}$ 中，而 $\varepsilon_d : FGd \to d$ 位于 $\cat{D}$ 中，两者无法直接复合；但经 $F$ 或 $G$“翻译”到同一范畴后，$\varepsilon_{Fc}$ 恰是 $F\eta_c$ 的左逆，$\eta_{Gd}$ 恰是 $G\varepsilon_d$ 的右逆——用弦图语言来说，就是将呈 S 形弯曲的弦图拉直。
 
 \begin{proof}[定理~\ref{thm:ch6-adj-equiv} 的完整证明]
 \textbf{第一步：(1) $\implies$ (2)。}
@@ -169,7 +169,7 @@
       [\cat{J}, \cat{C}](\Delta c, D) \iso \cat{C}(c, \lim_{\cat{J}} D), \qquad
       \cat{C}(\Colim_{\cat{J}} D, c) \iso [\cat{J}, \cat{C}](D, \Delta c).
     \]
-    特化 $\cat{J} = \emptyset$ 得始/终对象 $0 \adj (! : \cat{C} \to \mathbf{1}) \adj 1$；特化 $\cat{J} = \mathbf{2}$ 得余积与积 $(+) \adj \Delta \adj (\times)$。
+    特化 $\cat{J} = \emptyset$ 得始/终对象 $0 \adj (! : \cat{C} \to \mathbf{1}) \adj 1$；特化 $\cat{J} = \mathbf{1} + \mathbf{1}$（二元离散范畴）得余积与积 $(+) \adj \Delta \adj (\times)$。
   \item 范畴 $\cat{C}$ 称为\textbf{笛卡尔闭范畴}（cartesian closed category, CCC），若它有有限积且对每个 $B \in \cat{C}$，函子 $-\times B : \cat{C} \to \cat{C}$ 有右伴随 $(-)^B$，即自然同构 $\cat{C}(A \times B, C) \iso \cat{C}(A, C^B)$（柯里化），其余单位正是求值态射 $\ev_{B,C} : C^B \times B \to C$。$\Set$、$\Cat$ 以及任意小范畴的预层范畴 $[\cat{A}\op, \Set]$ 都是笛卡尔闭范畴（参见第 9、11 章）。
 \end{itemize}
 \end{example}

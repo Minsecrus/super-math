@@ -101,7 +101,7 @@ $$
 
   **第三步（满射性）**：$\Gamma(A) \subseteq C(\Delta(A))$ 是含常函数 $\mathbf{1} = \widehat{1}$、对复共轭封闭（第一步）且分离 $\Delta(A)$ 点的闭子代数（若 $\chi_1 \neq \chi_2$ 则必存在 $a \in A$ 使 $\widehat{a}(\chi_1) \neq \widehat{a}(\chi_2)$）。由复数版 Stone–Weierstrass 定理（定理 2.21 及第 2.3 节陷阱注记），$\Gamma(A) = C(\Delta(A))$。 $\blacksquare$
 
-调用**卷一·第 3 章**的范畴等价语言，交换 Gelfand–Naimark 定理给出了代数与拓扑之间的**逆变范畴等价**（其中 $\mathbf{CommC^*_1}$ 为交换幺 $C^*$-代数与保单位 $*$-同态范畴）：
+调用**卷一·第 3 章**的范畴等价语言，交换 Gelfand–Naimark 定理给出了代数与拓扑之间的**逆变范畴等价**（记 $\mathbf{CommC^*_1}$ 为交换幺 $C^*$-代数与保单位 $*$-同态范畴，并纳入退化零代数 $\{0\}$ 作为终对象，其中 $1 = 0$、$\Delta(\{0\}) = \emptyset$，以与始对象 $\emptyset \in \mathbf{cHaus}$ 对应）：
 
 ```mermaid
 flowchart LR
@@ -111,7 +111,7 @@ flowchart LR
     n0_1 -->|"C(-)"| n0_0
 ```
 
-其中紧 Hausdorff 空间上的连续映射 $\phi : K_1 \to K_2$ 精确对应拉回 $*$-同态 $\phi^* : C(K_2) \to C(K_1)$，而单点空间对应 $\mathbb{C}$、闭子集对应闭理想商、开嵌入对应紧化，这构成了非交换几何的出发点。
+其中紧 Hausdorff 空间上的连续映射 $\phi : K_1 \to K_2$ 精确对应拉回 $*$-同态 $\phi^* : C(K_2) \to C(K_1)$，而空集 $\emptyset$ 对应零代数 $\{0\}$、单点空间对应 $\mathbb{C}$、闭子集对应闭理想商、开嵌入对应紧化，这构成了非交换几何的出发点。
 
 作为直接推论，即便在**非交换**幺 $C^*$-代数 $A$ 中，任意单个**正规元** $a$（满足 $a^* a = a a^*$）与 $1$ 生成的闭 $*$-子代数 $C^*(1, a)$ 都是交换的，且求值映射 $\chi \mapsto \chi(a)$ 将 $\Delta(C^*(1, a))$ 同胚映为 $\sigma_A(a)$（注：子 $C^*$-代数中的谱与大代数谱恒相等，称为**谱不变性**）。由此立即导出第 12.3 节所调用的**连续函数演算**：
 
@@ -234,7 +234,7 @@ $C^*$-代数只要求范数闭，常常缺少足够的投影（例如 $C([0,1])$
 | **范数拓扑** | $\\|T_\alpha - T\\| \to 0$ | 乘法、对合均联合连续；定义 $C^*$-代数 |
 | **强算子拓扑**（SOT） | $\forall x \in \mathcal{H},\; \\|(T_\alpha - T)x\\| \to 0$ | 乘法在有界球上联合连续；**对合不连续** |
 | **弱算子拓扑**（WOT） | $\forall x, y \in \mathcal{H},\; \|\langle y, (T_\alpha - T)x\rangle\| \to 0$ | 对合连续；有界闭球 WOT-紧（Alaoglu） |
-| **超弱（$\sigma$-弱）拓扑** | $\forall \sum\\|x_n\\|^2, \sum\\|y_n\\|^2 < \infty,\; \|\sum\langle y_n, (T_\alpha-T)x_n\rangle\|\to 0$ | 恰为迹类前对偶 $\mathcal{L}^1(\mathcal{H})^*$ 的弱$^*$ 拓扑 |
+| **超弱（$\sigma$-弱）拓扑** | $\forall \sum\\|x_n\\|^2, \sum\\|y_n\\|^2 < \infty,\; \|\sum\langle y_n, (T_\alpha-T)x_n\rangle\|\to 0$ | 恰为 $\mathcal{B}(\mathcal{H}) \cong \mathcal{S}_1(\mathcal{H})^*$ 上的弱$^*$ 拓扑 $\sigma(\mathcal{B}(\mathcal{H}), \mathcal{S}_1(\mathcal{H}))$ |
 
   
 
@@ -403,7 +403,7 @@ if __name__ == "__main__":
 ## 本章习题
 
 1. **13.1** **[基础]**
-    设 $A, B$ 为幺 $C^*$-代数。仅从 $C^*$-恒等式 (13.1) 出发证明：
+    设 $A, B$ 为含乘法单位元 $1$ 的 $C^*$-代数（暂不预设 $\|1\| = 1$）。仅从 $C^*$-恒等式 (13.1) 出发证明：
     (a) 对一切 $a \in A$ 有 $\|a^*\| = \|a\|$，且当 $A \neq \{0\}$ 时必有 $\|1\| = 1$；
     (b) 任意保单位 $*$-同态 $\Phi : A \to B$ **自动压缩**：$\|\Phi(a)\|_B \le \|a\|_A$（提示：先对自伴元用谱包含 $\sigma_B(\Phi(x)) \subseteq \sigma_A(x)$ 与谱半径公式 $r(x) = \|x\|$）；进一步若 $\Phi$ 单射则 $\Phi$ 必为**等距**（从而 $C^*$-代数上的范数是纯代数唯一确定的）。
 2. **13.2** **[基础]**

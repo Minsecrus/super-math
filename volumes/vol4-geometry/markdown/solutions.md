@@ -55,7 +55,7 @@ $$
 
 **1.4.** (a) 在 $S^n\subset{\mathbb{R}}^{n+1}$ 上取标准外法向诱导定向：$(e_1,\dots,e_n)$ 是 $T_x S^n$ 的正定向基 $\iff (x, e_1,\dots,e_n)$ 是 ${\mathbb{R}}^{n+1}$ 的正定向基。因 $A:S^n\to S^n$ 为微分同胚（单点原像），只需在单点 $x\in S^n$ 判定 $\mathrm{d} A_x$ 是否保定向。由 $\mathrm{d} A_x(e_j)=-e_j$ 以及 $A(x)=-x$，比较 $(A(x), \mathrm{d} A_x(e_1),\dots,\mathrm{d} A_x(e_n))=(-x,-e_1,\dots,-e_n)$ 与 $(x,e_1,\dots,e_n)$ 的过渡矩阵，恰为 $-I_{n+1}$，其行列式为 $(-1)^{n+1}$。故 $\mathrm{d} A_x$ 保定向当且仅当 $(-1)^{n+1}=+1$（即 $n$ 为奇数），因此 $\deg(A)=(-1)^{n+1}$。
 
-对 ${\mathbb{RP}}^n = S^n/\{I, A\}$：若 ${\mathbb{RP}}^n$ 可定向，拉回定向至覆盖空间 $S^n$（习题 1.1 已证 $\pi$ 为局部微分同胚），由于 $\pi\circ A=\pi$，该定向必为 $A$ 所保持，从而 $\deg(A)=+1$，强制 $n$ 为奇数。反之，若 $n$ 为奇数，$A$ 保 $S^n$ 的标准定向，于是 $S^n$ 上任意定向图册经 $\pi$ 局部推前至 ${\mathbb{RP}}^n$ 时，重叠处转移映射只差恒等或 $A$，Jacobian 行列式恒正，故 ${\mathbb{RP}}^n$ 可定向。
+对 ${\mathbb{RP}}^n = S^n/\{I, A\}$：若 ${\mathbb{RP}}^n$ 可定向，拉回定向至覆盖空间 $S^n$（习题 1.1 已证 $\pi$ 为局部微分同胚），由于 $\pi\circ A=\pi$，该定向必为 $A$ 所保持（因 $n\ge 1$ 时 $S^n$ 连通，自映射的映射度不依赖定向选取），从而 $\deg(A)=+1$，强制 $n$ 为奇数。反之，若 $n$ 为奇数，$A$ 保 $S^n$ 的标准定向，于是 $S^n$ 上任意定向图册经 $\pi$ 局部推前至 ${\mathbb{RP}}^n$ 时，重叠处转移映射只差恒等或 $A$，Jacobian 行列式恒正，故 ${\mathbb{RP}}^n$ 可定向。
 
 (b) 反证法：假设存在光滑收缩 $r:D^n\to S^{n-1}$ 使 $r|_{S^{n-1}}=\mathrm{id}_{S^{n-1}}$。将 $D^n$ 视为带边紧致定向流形（$\partial D^n=S^{n-1}$），由 Sard 定理在 $S^{n-1}$ 中选取 $r$ 的正则值 $q$（$q$ 也是 $\mathrm{id}_{S^{n-1}}$ 的正则值）。于是 $W=r^{-1}(q)$ 是紧致带边 1 维流形，其边界 $\partial W = W\cap S^{n-1} = \{q\}$ 仅含**一个点**。但紧致带边 1 维流形的连通分支只能是无边界圆周或有两个端点的闭区间，边界点总数必为偶数，矛盾。
 
@@ -1227,7 +1227,7 @@ $$
 = \int_{{\mathbb{R}}^n} \left(\frac{1}{2}|\nabla f|^2 + f - n\right)\frac{e^{-f}\,\mathrm{d} x}{(2\pi)^{n/2}} \ge 0,
 $$
 
-等号成立当且仅当 $v = e^{a\cdot x - |a|^2}$（$a \in {\mathbb{R}}^n$；Gaussian 对数 Sobolev 不等式的全部极值函数，$v \equiv 1$ 为 $a = 0$ 情形），即 $f(x) = \frac{|x - x_0|^2}{2}$（$x_0 = 2a$）。对一般 $\tau > 0$，由标度不变性 $\mathcal{W}(g_{\mathrm{Euc}}, f, \tau) = \mathcal{W}\!\left(\frac{1}{2\tau} g_{\mathrm{Euc}}, f, \frac{1}{2}\right)$ 及 ${\mathbb{R}}^n$ 对缩放等距（坐标缩放 $\tilde x = x/\sqrt{2\tau}$），立即得 $\mathcal{W}(g_{\mathrm{Euc}}, f, \tau) \ge 0$，等号当且仅当 $f(x) = \frac{|x - x_0|^2}{4\tau}$（平移不变性亦直接说明 $x_0$ 任意）。
+因 $v > 0$，等号成立当且仅当 $v = e^{a\cdot x - |a|^2}$（$a \in {\mathbb{R}}^n$；Gaussian 对数 Sobolev 不等式的全部正极值函数，$v \equiv 1$ 为 $a = 0$ 情形），即 $f(x) = \frac{|x - x_0|^2}{2}$（$x_0 = 2a$）。对一般 $\tau > 0$，由标度不变性 $\mathcal{W}(g_{\mathrm{Euc}}, f, \tau) = \mathcal{W}\!\left(\frac{1}{2\tau} g_{\mathrm{Euc}}, f, \frac{1}{2}\right)$ 及 ${\mathbb{R}}^n$ 对缩放等距（坐标缩放 $\tilde x = x/\sqrt{2\tau}$），立即得 $\mathcal{W}(g_{\mathrm{Euc}}, f, \tau) \ge 0$，等号当且仅当 $f(x) = \frac{|x - x_0|^2}{4\tau}$（平移不变性亦直接说明 $x_0$ 任意）。
 
 (b) 在局部坐标 $(u, v)$ 下，$g_{uu} = g_{vv} = 0$，$g_{uv} = g_{vu} = \frac{1}{u^2 + v^2}$，逆度规 $g^{uu} = g^{vv} = 0$，$g^{uv} = g^{vu} = u^2 + v^2$。计算沿 $v = 0$ 的 Christoffel 符号：
 
@@ -1409,7 +1409,7 @@ $$
 \le t\bigl(d(p,\bar{q})^2 - d(p,\bar{p})^2 - (1-t)d(\bar{p},\bar{q})^2\bigr).
 $$
 
-除以 $t > 0$ 并令 $t \to 0^+$，得 $d(p, \bar{q})^2 \ge d(p,\bar{p})^2 + d(\bar{p},\bar{q})^2$，故欧氏比较角 $\alpha \coloneqq \tilde{\measuredangle}_0(\bar{p}\,{}^p_{\bar{q}}) \ge \frac{\pi}{2}$；对任意 $z \in ]\bar{p}\bar{q}]$ 与 $p' \in ]\bar{p}p]$ 重复此论证（注意 $\pi_C(p') = \bar{p}$：若有 $c \in C$ 使 $d(p', c) < d(p', \bar{p})$，则 $d(p, c) \le d(p, p') + d(p', c) < d(p, \bar{p})$，矛盾），得 $\tilde{\measuredangle}_0(\bar{p}\,{}^{p'}_{z}) \ge \frac{\pi}{2}$；令 $p', z \to \bar{p}$，即得 Alexandrov 夹角 $\measuredangle[\bar{p}\,{}^p_{\bar{q}}] \ge \frac{\pi}{2}$。同理 $\measuredangle[\bar{q}\,{}^q_{\bar{p}}] \ge \frac{\pi}{2}$。
+除以 $t > 0$ 并令 $t \to 0^+$，得 $d(p, \bar{q})^2 \ge d(p,\bar{p})^2 + d(\bar{p},\bar{q})^2$；同理有 $d(q, \bar{p})^2 \ge d(q,\bar{q})^2 + d(\bar{p},\bar{q})^2$。若 $p = \bar{p}$ 或 $q = \bar{q}$，两式已直接给出 $d(p, q) \ge d(\bar{p}, \bar{q})$，故以下设 $p \neq \bar{p}$ 且 $q \neq \bar{q}$。此时由上式知欧氏比较角 $\alpha \coloneqq \tilde{\measuredangle}_0(\bar{p}\,{}^p_{\bar{q}}) \ge \frac{\pi}{2}$；对任意 $z \in ]\bar{p}\bar{q}]$ 与 $p' \in ]\bar{p}p]$ 重复此论证（注意 $\pi_C(p') = \bar{p}$：若有 $c \in C$ 使 $d(p', c) < d(p', \bar{p})$，则 $d(p, c) \le d(p, p') + d(p', c) < d(p, \bar{p})$，矛盾），得 $\tilde{\measuredangle}_0(\bar{p}\,{}^{p'}_{z}) \ge \frac{\pi}{2}$；令 $p', z \to \bar{p}$，即得 Alexandrov 夹角 $\measuredangle[\bar{p}\,{}^p_{\bar{q}}] \ge \frac{\pi}{2}$。同理 $\measuredangle[\bar{q}\,{}^q_{\bar{p}}] \ge \frac{\pi}{2}$。
 
 记 $\theta_1 \coloneqq \tilde{\measuredangle}_0(\bar{q}\,{}^{\bar{p}}_p)$ 与 $\theta_2 \coloneqq \tilde{\measuredangle}_0(\bar{q}\,{}^p_q)$。由 $\mathrm{CAT}(0)$ 夹角比较及夹角三角不等式，
 
@@ -2928,7 +2928,7 @@ S \begin{pmatrix} I_n & 0 \\ 0 & g \end{pmatrix} S^\top
   = \begin{pmatrix} g & 0 \\ 0 & I_n \end{pmatrix} = g \oplus I_n,
 $$
 
-故 $H_1(x) = (f(x)\oplus I_n)(g(x)\oplus I_n) = f(x)g(x) \oplus I_n$，恰为 $E_{fg} \oplus \underline{{\mathbb{C}}}^n$ 的贴合函数。由 (a) 的双射性立得 $E_f \oplus E_g \cong E_{fg} \oplus \underline{{\mathbb{C}}}^n$。特别地，在 ${\mathbb{CP}}^1 \cong S^2$ 上取 $n=1$、$f(z) = g(z) = z$（$\gamma^1_{\mathbb{C}}$ 的贴合函数），则 $fg(z) = z^2$ 为 $(\gamma^1_{\mathbb{C}})^{\otimes 2}$ 的贴合函数，遂得 $\gamma^1_{\mathbb{C}} \oplus \gamma^1_{\mathbb{C}} \cong (\gamma^1_{\mathbb{C}})^{\otimes 2} \oplus \underline{{\mathbb{C}}}$。
+故 $H_1(x) = (f(x)\oplus I_n)(g(x)\oplus I_n) = f(x)g(x) \oplus I_n$，恰为 $E_{fg} \oplus \underline{{\mathbb{C}}}^n$ 的贴合函数。由 (a) 的双射性立得 $E_f \oplus E_g \cong E_{fg} \oplus \underline{{\mathbb{C}}}^n$。特别地，在 ${\mathbb{CP}}^1 \cong S^2$ 上取 $n=1$、$f(z) = g(z) = z^{-1}$（$\gamma^1_{\mathbb{C}}$ 的贴合函数），则 $fg(z) = z^{-2}$ 为 $(\gamma^1_{\mathbb{C}})^{\otimes 2}$ 的贴合函数，遂得 $\gamma^1_{\mathbb{C}} \oplus \gamma^1_{\mathbb{C}} \cong (\gamma^1_{\mathbb{C}})^{\otimes 2} \oplus \underline{{\mathbb{C}}}$。
 
 **14.6.** 按题设编写自包含 `numpy` 验证代码：
 
@@ -3006,7 +3006,7 @@ $$
 \end{aligned}
 $$
 
-(3) 计算曲率 $\Omega = \mathrm{d}\omega + \frac{1}{2}[\omega\wedge\omega]$：在矩阵群记号下写作 $\omega = g^{-1}(\pi^*A)g + \theta_L$，因 $\mathrm{d}(g^{-1}) = -g^{-1}(\mathrm{d} g)g^{-1} = -g^{-1}\theta_L$ 且 $\mathrm{d}\theta_L + \theta_L\wedge\theta_L = 0$，展开得
+(3) 计算曲率 $\Omega = \mathrm{d}\omega + \frac{1}{2}[\omega\wedge\omega]$：在矩阵群记号下写作 $\omega = g^{-1}(\pi^*A)g + \theta_L$，因 $\mathrm{d}(g^{-1}) = -g^{-1}(\mathrm{d} g)g^{-1} = -\theta_L g^{-1}$ 且 $\mathrm{d}\theta_L + \theta_L\wedge\theta_L = 0$，展开得
 
 $$
 \begin{aligned}
@@ -3042,7 +3042,7 @@ s_0(w) = \frac{(1, w)}{\sqrt{1+|w|^2}}, \qquad
   s_1(u) = \frac{(u, 1)}{\sqrt{1+|u|^2}}.
 $$
 
-拉回 $\omega$ 得（注意到 $\frac{1}{\sqrt{1+|w|^2}}\mathrm{d}\frac{1}{\sqrt{1+|w|^2}} + \frac{|w|^2}{\sqrt{1+|w|^2}}\mathrm{d}\frac{1}{\sqrt{1+|w|^2}} = \frac{1}{2}\mathrm{d}\ln(1+|w|^2)$ 的实部与另一项抵消）：
+拉回 $\omega$ 得（注意到 $\frac{1}{\sqrt{1+|w|^2}}\mathrm{d}\frac{1}{\sqrt{1+|w|^2}} + \frac{|w|^2}{\sqrt{1+|w|^2}}\mathrm{d}\frac{1}{\sqrt{1+|w|^2}} = -\frac{1}{2}\mathrm{d}\ln(1+|w|^2)$ 恰好与 $\frac{\bar w\,\mathrm{d} w}{1+|w|^2}$ 的实部抵消）：
 
 $$
 \begin{aligned}
@@ -3736,7 +3736,7 @@ $$
 $$
 \mathcal{L}_X\omega = \mathrm{d}(\iota_X\omega) + \iota_X(\mathrm{d}\omega) = \mathrm{d}(\iota_X\omega) \in \mathrm{d}\Omega^1(M).
 $$
-2. **调和性**：由定理 18.7 知 $\nabla\omega=0$，而任意平行形式必既闭又余闭（由局部平行标准正交标架下 $\mathrm{d}=\sum e^i\wedge\nabla_{e_i}$ 与 $\mathrm{d}^*=-\sum \iota_{e_i}\nabla_{e_i}$ 立即得 $\mathrm{d}\omega=0, \mathrm{d}^*\omega=0$）。利用交换性：
+2. **调和性**：由定理 18.7 知 $\nabla\omega=0$，而任意平行形式必既闭又余闭（在任意局部标准正交标架下均有 $\mathrm{d}=\sum e^i\wedge\nabla_{e_i}$ 与 $\mathrm{d}^*=-\sum \iota_{e_i}\nabla_{e_i}$，故立即得 $\mathrm{d}\omega=0, \mathrm{d}^*\omega=0$）。利用交换性：
   
 $$
 \mathrm{d}(\mathcal{L}_X\omega) = \mathcal{L}_X(\mathrm{d}\omega) = 0,

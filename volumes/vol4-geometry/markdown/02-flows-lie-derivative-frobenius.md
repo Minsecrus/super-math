@@ -399,7 +399,7 @@ $$
 
 故 $[X,Y]\in\bigcap_\alpha\ker\omega^\alpha=\Gamma(U,\mathcal{D})$，$\mathcal{D}$ 对合。
 
-$(1)\Rightarrow(2)$：缩小开集 $U$，将 $\omega^1,\dots,\omega^{n-k}$ 补全为 $T^*U$ 的光滑局部余标架 $\{\omega^1,\dots,\omega^{n-k},\eta^1,\dots,\eta^k\}$，并取其对偶切标架 $\{Z_1,\dots,Z_{n-k}, X_1,\dots,X_k\}$（于是 $X_1,\dots,X_k$ 张成 $\mathcal{D}|_U$）。将 2-形式 $\mathrm{d}\omega^\alpha$ 在余标架的楔积基下展开：
+$(1)\Rightarrow(2)$：对每点 $p\in U$，取开邻域 $V_p\subseteq U$，将 $\omega^1,\dots,\omega^{n-k}$ 补全为 $T^*V_p$ 的光滑局部余标架 $\{\omega^1,\dots,\omega^{n-k},\eta^1,\dots,\eta^k\}$，并取其对偶切标架 $\{Z_1,\dots,Z_{n-k}, X_1,\dots,X_k\}$（于是 $X_1,\dots,X_k$ 张成 $\mathcal{D}|_{V_p}$）。在 $V_p$ 上将 2-形式 $\mathrm{d}\omega^\alpha$ 在余标架的楔积基下展开：
 
 $$
 \mathrm{d}\omega^\alpha
@@ -414,7 +414,7 @@ $$
 h^\alpha_{ab} = (\mathrm{d}\omega^\alpha)(X_a,X_b) = -\omega^\alpha([X_a,X_b]) = 0.
 $$
 
-故第三项消失，剩余两项均可提出右因子 $\omega^\beta$，即 $\mathrm{d}\omega^\alpha=\sum_\beta\theta^\alpha_\beta\wedge\omega^\beta$。余维数 $1$ 情形见习题 2.3。 $\blacksquare$
+故第三项消失，剩余两项均可提出右因子 $\omega^\beta$，即在 $V_p$ 上存在 $\theta^{(p)\alpha}{}_\beta\in\Omega^1(V_p)$ 满足 $\mathrm{d}\omega^\alpha|_{V_p}=\sum_\beta\theta^{(p)\alpha}{}_\beta\wedge\omega^\beta|_{V_p}$。最后取 $U$ 上从属于开覆盖 $\{V_p\}_{p\in U}$ 的光滑单位分解 $\{\rho_j\}$（$\operatorname{supp}\rho_j\subseteq V_{p_j}$），令 $\theta^\alpha_\beta \coloneqq \sum_j \rho_j \theta^{(p_j)\alpha}{}_\beta \in \Omega^1(U)$（在 $U\setminus V_{p_j}$ 上零延拓），则 $\sum_\beta\theta^\alpha_\beta\wedge\omega^\beta = \sum_j \rho_j\,\mathrm{d}\omega^\alpha = \mathrm{d}\omega^\alpha$ 在整个 $U$ 上成立。余维数 $1$ 情形见习题 2.3。 $\blacksquare$
 
 > **注 2.14（整体叶状结构、Reeb 叶状结构与稳定性定理）**：
 Frobenius 定理保证了完全可积分布的*局部*平坦图卡，但各片极大连通积分子流形（叶）的*整体*拓扑行为可以相当复杂：一片叶通常仅为浸入而非嵌入子流形（例如二维环面 $T^2={\mathbb{R}}^2/{\mathbb{Z}}^2$ 上无理斜率常向量场 $\partial_x+\alpha\partial_y$ 的每片叶均在 $T^2$ 中稠密）。对余维数 $1$ 的叶状结构，两类核心整体现象尤为重要：

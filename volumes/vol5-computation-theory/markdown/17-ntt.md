@@ -226,7 +226,7 @@ $$
 
 分子后一因子中的 $\ell-1$ 个整数模 $\ell$ 依次同余于 $-1,-2,\dots,-(\ell-1)$，皆不被 $\ell$ 整除，故 $\binom{N}{\ell}$ 的 $\ell$-进赋值恰好为 $e-1$，从而 $\ell^e\nmid \binom{N}{\ell}$。又 $\gcd(a,N)=1$ 保证 $\ell\nmid a^{N-\ell}$，因此 $X^\ell$ 项系数模 $N$ 非零，(17.9) 必不成立。 $\blacksquare$
 
-直接检验 (17.9) 需比较 $N+1$ 个系数，对输入位长 $\ell=\lceil\log_2 N\rceil$ 仍是指数时间。AKS 算法通过三步将检验压缩至多项式时间：(1) 先用二分根检验排除完全幂 $N=a^b$（$b\ge 2$）；(2) 顺序寻找最小整数 $r>1$ 使 $N$ 在 ${\mathbb{Z}}_r^\times$ 中的乘法阶 $\operatorname{ord}_r(N) > 4\ell^2$（借助素数乘积的 Chebyshev 下界可证必存在满足 $r=O(\ell^5)$ 的好素数 $r$，若途中发现 $1<\gcd(N,r)<N$ 直接判合数）；(3) 将 (17.9) 压入小商环 ${\mathbb{Z}}_N[X]/(X^r-1)$ 中，对 $a=1,2,\dots,\lfloor 2\sqrt{r}\,\ell\rfloor+1$ 逐一用重复平方核验 $(X+a)^N \equiv X^N + a \pmod{X^r-1, N}$。其深刻之处在于反证合数无法全部通过：若合数 $N$ 通过全部同余检查，则商域 $\mathbb{F}_\ell[X]/(h(X))$（$\ell\mid N$，$h$ 为 $r$-次分圆多项式的不可约因子）中由 $X+a$ 生成的乘法子群 $G$ 既因大量平移积线性独立而拥有指数下界，又因 Frobenius 自同态与 $N$-次幂诱导的有限倍数组合而受到严格上界约束，二者矛盾迫使 $N$ 必为 $\ell$ 的幂，与第一步无完全幂冲突。配合快速多项式乘法，AKS 算法在 $\widetilde{O}(\ell^6)$ 确定性时间内判定任意整数的素性。
+直接检验 (17.9) 需比较 $N+1$ 个系数，对输入位长 $\ell=\lceil\log_2 N\rceil$ 仍是指数时间。AKS 算法通过三步将检验压缩至多项式时间：(1) 先用二分根检验排除完全幂 $N=a^b$（$b\ge 2$）；(2) 顺序寻找最小整数 $r>1$ 使 $N$ 在 ${\mathbb{Z}}_r^\times$ 中的乘法阶 $\operatorname{ord}_r(N) > 4\ell^2$（借助素数乘积的 Chebyshev 下界可证必存在满足 $r=O(\ell^5)$ 的好素数 $r$，若途中发现 $1<\gcd(N,r)<N$ 直接判合数）；(3) 将 (17.9) 压入小商环 ${\mathbb{Z}}_N[X]/(X^r-1)$ 中，对 $a=1,2,\dots,\lfloor 2\sqrt{r}\,\ell\rfloor+1$ 逐一用重复平方核验 $(X+a)^N \equiv X^N + a \pmod{X^r-1, N}$。其深刻之处在于反证合数无法全部通过：若合数 $N$ 通过全部同余检查，则商域 $\mathbb{F}_p[X]/(h(X))$（$p\mid N$ 为 $N$ 的任一素因子，$h$ 为 $r$-次分圆多项式的不可约因子）中由 $X+a$ 生成的乘法子群 $G$ 既因大量平移积线性独立而拥有指数下界，又因 Frobenius 自同态与 $N$-次幂诱导的有限倍数组合而受到严格上界约束，二者矛盾迫使 $N$ 必为 $p$ 的幂，与第一步无完全幂冲突。配合快速多项式乘法，AKS 算法在 $\widetilde{O}(\ell^6)$ 确定性时间内判定任意整数的素性。
 
 > [!WARNING] 根阶退化与 Fermat 伪素数的两类常见失误
 > 1. **NTT 仅检验 $\omega^n=1$ 导致变换塌缩**：若对 $n=2^s$ 误取 $\omega=1$（或任何阶严格整除 $n/2$ 的根，如 $n=4$ 时在 $\mathbb{F}_{17}$ 中取 $\omega=16=-1$），虽然满足 $\omega^n=1$，却违背本原根条件 $\omega^{n/2}=-1$。此时范德蒙矩阵降秩，例如在 $\mathbb{F}_{17}$ 中用 $\omega=-1$ 变换向量 $(1,0,-1,0)$ 得到全零向量 $(0,0,0,0)$，反演完全失效。此外，在命题 17.4 的负包裹卷积中，若遗漏最终逐项乘以 $\psi^{-j}$ 的逆扭转，常数项看似正确而高次项全部偏移。
@@ -248,7 +248,7 @@ u \coloneqq \prod_{i\in S}(s_i+\tilde{n}),
   u^2 \equiv v^2 \pmod N.
 $$
 
-当 $N$ 含 $r\ge 2$ 个互异奇素因子时，随机线性相关解给出非平凡拆分（$u\not\equiv \pm v$）的概率至少为 $1-2^{-(r-1)}\ge 1/2$。按 Dickman 平滑概率估计，随机 $N^{1/2}$ 级整数为 $y$-平滑的概率约为 $\hat{\sigma} = \exp\bigl(-\tfrac14\frac{\ln N}{\ln y}\ln\ln N\bigr)$；平衡筛法代价 $k/\hat{\sigma}$ 与因子基规模 $k\approx y/\ln y$，取最优平滑界 $\ln y = \tfrac12\sqrt{\ln N\ln\ln N}$，即得亚指数复杂度
+当 $N$ 含 $r\ge 2$ 个互异奇素因子时，随机线性相关解给出非平凡拆分（$u\not\equiv \pm v$）的概率至少为 $1-2^{-(r-1)}\ge 1/2$。按 Dickman 平滑概率估计，随机 $N^{1/2}$ 级整数为 $y$-平滑的概率约为 $\hat{\sigma} = \exp\bigl(-\tfrac14\frac{\ln N}{\ln y}\ln\ln N\bigr)$；平衡筛法代价 $k/\hat{\sigma}$ 与稀疏 $\mathbb{F}_2$ 消元代价 $\widetilde{O}(k^2)$（等价于令因子基规模 $k\approx y/\ln y$ 与 $1/\hat{\sigma}$ 平衡以极小化 $k/\hat{\sigma}$），取最优平滑界 $\ln y = \tfrac12\sqrt{\ln N\ln\ln N}$，即得亚指数复杂度
 
 $$
 L_N[1/2, 1] \coloneqq \exp\!\Bigl((1+o(1))\sqrt{\ln N\ln\ln N}\Bigr).

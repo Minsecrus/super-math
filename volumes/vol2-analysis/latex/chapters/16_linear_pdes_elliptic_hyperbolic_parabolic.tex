@@ -141,7 +141,7 @@ Lax--Milgram 交付的弱解起初仅属 $H^1(\Omega)$——二阶弱导数是�
 \begin{theorem}[Schauder $C^{2,\alpha}$ 估计与 De Giorgi--Nash--Moser 定理]\label{thm:ch16-schauder-dgnm}
   \idxtarget{idx:schauder_estimates}\idxtarget{idx:de_giorgi_nash_moser}设 $L$ 为 $\Omega \subset \R^n$ 上的一致椭圆算子（常数 $\theta, \Lambda$），$V \Subset \Omega$。
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
-    \item \textbf{Schauder 内部估计}：若 $\alpha \in (0, 1)$ 且 $a_{ij} \in C^{1,\alpha}(\Omega)$、$b_i, c, f \in C^{0,\alpha}(\Omega)$（对非散度型方程 $-\sum a_{ij}\partial_i\partial_j u + \sum b_i\partial_i u + c u = f$ 仅需 $a_{ij} \in C^{0,\alpha}(\Omega)$），则弱解 $u \in C^{2,\alpha}_{\Loc}(\Omega)$ 且满足 $\|u\|_{C^{2,\alpha}(V)} \le C\bigl(\|f\|_{C^{0,\alpha}(\Omega)} + \|u\|_{C^0(\Omega)}\bigr)$。
+    \item \textbf{Schauder 内部估计}：若 $\alpha \in (0, 1)$ 且 $a_{ij} \in C^{1,\alpha}(\Omega)$、$b_i, c, f \in C^{0,\alpha}(\Omega)$，则散度型方程的弱解满足 $u \in C^{2,\alpha}_{\Loc}(\Omega)$ 且 $\|u\|_{C^{2,\alpha}(V)} \le C\bigl(\|f\|_{C^{0,\alpha}(\Omega)} + \|u\|_{C^0(\Omega)}\bigr)$（对非散度型方程 $-\sum a_{ij}\partial_i\partial_j u + \sum b_i\partial_i u + c u = f$ 的 $C^2(\Omega)$ 古典解，仅需 $a_{ij}, b_i, c, f \in C^{0,\alpha}(\Omega)$ 即可得同样的 $C^{2,\alpha}_{\Loc}$ 正则性与内部估计）。
     \item \textbf{De Giorgi--Nash--Moser 正则性与 Harnack 不等式}：即使系数 $a_{ij} \in L^\infty(\Omega)$ \textbf{仅有界可测而无任何连续性}，齐次散度型方程 $-\nabla\cdot(A\nabla u) = 0$ 的任意弱解 $u \in H^1(\Omega)$ 仍必属局部 H\"older 空间 $C^{0,\alpha}_{\Loc}(\Omega)$（某 $\alpha = \alpha(n, \Lambda/\theta) \in (0, 1)$）；且一切\textbf{非负弱解}在连通紧子域 $V \Subset \Omega$ 上满足 \textbf{Harnack 不等式}
     \[
       \sup_{V} u \le C(n, \Lambda/\theta, V, \Omega)\,\inf_{V} u.

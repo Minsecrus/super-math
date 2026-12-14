@@ -28,7 +28,7 @@
 > (k \circ f^\sharp)^\flat = Gk \circ f^\flat, \qquad (f^\sharp \circ Fh)^\flat = f^\flat \circ h
 > $$
 >
->     （等价地，$\mathcal{D}$ 中方框 $k \circ f^\sharp = g^\sharp \circ Fh$ 交换当且仅当 $\mathcal{C}$ 中转置方框 $Gk \circ f^\flat = g^\flat \circ h$ 交换）。
+>     （等价地，对任意 $u^\sharp : Fc' \to d$ 与 $v^\sharp : Fc \to d'$，$\mathcal{D}$ 中方框 $k \circ u^\sharp = v^\sharp \circ Fh$ 交换当且仅当 $\mathcal{C}$ 中转置方框 $Gk \circ u^\flat = v^\flat \circ h$ 交换）。
 > 2. **单位与余单位（三角恒等式刻画）**：一对自然变换 $\eta : \mathrm{id}_{\mathcal{C}} \Rightarrow GF$（称为**单位**（unit））与 $\varepsilon : FG \Rightarrow \mathrm{id}_{\mathcal{D}}$（称为**余单位**（counit）），满足如下两条**三角恒等式**（triangle identities）：
 >
 > $$
@@ -60,7 +60,7 @@ flowchart LR
     n0_1 -->|"Gε_d"| n1_1
 ```
 
-这两条三角恒等式有一个直观的几何解读：$\eta_c : c \to GFc$ 位于 $\mathcal{C}$ 中，而 $\varepsilon_d : FGd \to d$ 位于 $\mathcal{D}$ 中，两者无法直接复合；但经 $F$ 或 $G$“翻译”到同一范畴后，$\varepsilon_{Fc}$ 恰是 $F\eta_c$ 的左逆，$G\varepsilon_d$ 恰是 $\eta_{Gd}$ 的右逆——用弦图语言来说，就是将呈 S 形弯曲的弦图拉直。
+这两条三角恒等式有一个直观的几何解读：$\eta_c : c \to GFc$ 位于 $\mathcal{C}$ 中，而 $\varepsilon_d : FGd \to d$ 位于 $\mathcal{D}$ 中，两者无法直接复合；但经 $F$ 或 $G$“翻译”到同一范畴后，$\varepsilon_{Fc}$ 恰是 $F\eta_c$ 的左逆，$\eta_{Gd}$ 恰是 $G\varepsilon_d$ 的右逆——用弦图语言来说，就是将呈 S 形弯曲的弦图拉直。
 
 **定理 6.1 的完整证明.** **第一步：(1) $\implies$ (2)。**
 给定双边自然双射 $(-)^\flat : \mathcal{D}(Fc, d) \xrightarrow{\sim} \mathcal{C}(c, Gd)$ 及其逆 $(-)^\sharp$。对每个 $c \in \mathcal{C}$ 定义 $\eta_c \coloneqq (\mathrm{id}_{Fc})^\flat : c \to GFc$；对每个 $d \in \mathcal{D}$ 定义 $\varepsilon_d \coloneqq (\mathrm{id}_{Gd})^\sharp : FGd \to d$。
@@ -192,7 +192,7 @@ $$
       \mathcal{C}(\operatorname{colim}_{\mathcal{J}} D, c) \cong [\mathcal{J}, \mathcal{C}](D, \Delta c).
 $$
 
-    特化 $\mathcal{J} = \emptyset$ 得始/终对象 $0 \dashv (! : \mathcal{C} \to \mathbf{1}) \dashv 1$；特化 $\mathcal{J} = \mathbf{2}$ 得余积与积 $(+) \dashv \Delta \dashv (\times)$。
+    特化 $\mathcal{J} = \emptyset$ 得始/终对象 $0 \dashv (! : \mathcal{C} \to \mathbf{1}) \dashv 1$；特化 $\mathcal{J} = \mathbf{1} + \mathbf{1}$（二元离散范畴）得余积与积 $(+) \dashv \Delta \dashv (\times)$。
 - 范畴 $\mathcal{C}$ 称为**笛卡尔闭范畴**（cartesian closed category, CCC），若它有有限积且对每个 $B \in \mathcal{C}$，函子 $-\times B : \mathcal{C} \to \mathcal{C}$ 有右伴随 $(-)^B$，即自然同构 $\mathcal{C}(A \times B, C) \cong \mathcal{C}(A, C^B)$（柯里化），其余单位正是求值态射 $\operatorname{ev}_{B,C} : C^B \times B \to C$。$\mathbf{Set}$、$\mathbf{Cat}$ 以及任意小范畴的预层范畴 $[\mathcal{A}^{\mathrm{op}}, \mathbf{Set}]$ 都是笛卡尔闭范畴（参见第 9、11 章）。
 
 ## 6.3 伴随演算与反射子范畴

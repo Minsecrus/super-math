@@ -25,10 +25,10 @@
 > 设语言 $L$ 由多项式时间随机算法 $M$ 以双侧错误率至多 $\tfrac13$（或一般地 $\tfrac12-\delta$，$\delta=1/\operatorname{poly}(n)$）判定，单次耗费 $r$ 个随机比特。
 >
 > 1. **独立多数决**：独立运行 $M$ 共 $k$ 次（消耗 $kr$ 个随机比特）并输出多数结果，则误判概率不超过 $e^{-2k\delta^2}$（当 $\delta=\tfrac16$ 时至多 $e^{-k/18}$）。
-> 2. **扩图随机游走省币放大**：取顶点集 $\{0,1\}^r$ 上可显式构造的常数度 $d$-正则谱扩图 $G$（归一化第二特征值 $\lambda<1$，见第 6 章）。均匀选起点 $v_1\in\{0,1\}^r$ 后在 $G$ 上走 $k-1$ 步随机游走得 $v_1,\dots,v_k$，对 $M(x,v_1),\dots,M(x,v_k)$ 取多数决。若 $\lambda\le \tfrac16$，则总消耗仅 $r+(k-1)\log_2 d = r+O(k)$ 个随机比特，而误判率仍指数衰减为 $2^{-\Omega(k)}$。
+> 2. **扩图随机游走省币放大**：对常数错误率情形，先经 $O(1)$ 次独立重复将单次坏集密度压至 $\mu\le\tfrac{1}{100}$（单次耗费 $r'=O(r)$ 比特），再取 $\{0,1\}^{r'}$ 上可显式构造的常数度 $d$-正则谱扩图 $G$（归一化第二特征值 $\lambda\le\tfrac{1}{10}$，见第 6 章）。均匀选起点 $v_1\in\{0,1\}^{r'}$ 后在 $G$ 上走 $k-1$ 步随机游走得 $v_1,\dots,v_k$ 并取多数决，则总消耗仅 $r'+(k-1)\log_2 d = O(r+k)$ 个随机比特，而误判率仍指数衰减为 $2^{-\Omega(k)}$（具体至多 $(4/5)^{k/2}$；注：若改用扩图 Chernoff 界，甚至无需预放大即可直接以 $r+(k-1)\log_2 d$ 比特达成 $e^{-\Omega((1-\lambda)\delta^2 k)}$）。
 
 **证明.** (1) 令示性随机变量 $X_i\in\{0,1\}$ 表示第 $i$ 次独立运行是否答错，则 $\mathbb{E}[X_i]\le \tfrac12-\delta$。多数决出错蕴含 $\frac1k\sum_{i=1}^k X_i \ge \tfrac12 \ge \mathbb{E}[\bar{X}]+\delta$。由卷六·第 15 章的 Hoeffding 界（另见卷二·第 20 章鞅差版）直接得 $\mathbb{P}[\bar{X}-\mathbb{E}[\bar{X}]\ge \delta]\le e^{-2k\delta^2}$；取 $\delta=\tfrac16$ 即得 $e^{-k/18}$。
-(2) 记坏顶点集 $B\subseteq\{0,1\}^r$，令 $\mu\coloneqq|B|/2^r$（可先以常数次独立重复压小 $\mu$），设 $P_B$ 为落在 $B$ 上的坐标正交投影。由第 6 章，扩图归一化转移矩阵分解为 $\widehat{A}=\mathbf{1}\mathbf{1}^\top/2^r+E$（$\|E\|_2\le\lambda$），得 $\|P_B\widehat{A}P_B\|_2\le \mu+\lambda$，且由 $\|P_B(\mathbf{1}\mathbf{1}^\top/2^r)\|_2=\sqrt{\mu}$ 得 $\|P_B\widehat{A}\|_2\le \sqrt{\mu}+\lambda$。对给定子集 $S\subseteq[k]$（$|S|\ge k/2$），令 $M_t=P_B$（$t\in S$）或 $I$（$t\notin S$），从均匀分布 $u=2^{-r}\mathbf{1}$ 出发在 $S$ 各步皆命中 $B$ 的概率为 $\mathbf{1}^\top M_k\widehat{A}\cdots\widehat{A}M_1 u$，由 $\|\widehat{A}\|_2=1$、$\|P_B u\|_2=\sqrt{\mu}\cdot 2^{-r/2}$ 与 Cauchy–Schwarz 递推即得上界 $(\sqrt{\mu}+\lambda)^{|S|}$；对全部 $\le 2^k$ 个子集 $S$ 求和，即得当 $\mu$ 与 $\lambda$ 足够小时误判率呈 $2^{-\Omega(k)}$ 衰减，且总随机比特仅从 $kr$ 降为 $r+O(k)$。 $\blacksquare$
+(2) 对预放大后的随机算法（耗费 $r'=O(r)$ 比特），记坏顶点集 $B\subseteq\{0,1\}^{r'}$，令 $\mu\coloneqq|B|/2^{r'}\le\tfrac{1}{100}$，设 $P_B$ 为落在 $B$ 上的坐标正交投影。由第 6 章，扩图归一化转移矩阵分解为 $\widehat{A}=\mathbf{1}\mathbf{1}^\top/2^{r'}+E$（$\|E\|_2\le\lambda\le\tfrac{1}{10}$），得 $\|P_B\widehat{A}P_B\|_2\le \mu+\lambda$，且由 $\|P_B(\mathbf{1}\mathbf{1}^\top/2^{r'})\|_2=\sqrt{\mu}$ 得 $\|P_B\widehat{A}\|_2\le \sqrt{\mu}+\lambda\le\tfrac15$。对给定子集 $S\subseteq[k]$（$|S|\ge k/2$），令 $M_t=P_B$（$t\in S$）或 $I$（$t\notin S$），从均匀分布 $u=2^{-r'}\mathbf{1}$ 出发在 $S$ 各步皆命中 $B$ 的概率为 $\mathbf{1}^\top M_k\widehat{A}\cdots\widehat{A}M_1 u$，由 $\|\widehat{A}\|_2=1$、$\|P_B u\|_2=\sqrt{\mu}\cdot 2^{-r'/2}$ 与 Cauchy–Schwarz 递推即得上界 $(\sqrt{\mu}+\lambda)^{|S|}\le 5^{-|S|}$；对全部至多 $2^k$ 个满足 $|S|\ge k/2$ 的子集求和，立得误判率至多 $2^k(1/5)^{k/2}=(4/5)^{k/2}=2^{-\Omega(k)}$，且总随机比特仅从 $kr$ 降为 $O(r+k)$。 $\blacksquare$
 
 利用误差放大将误判率压至输入总数 $2^n$ 的倒数以下，只需概率法的一次并集界便可消除随机性，代价是退化为非一致多项式规模电路。
 
@@ -211,7 +211,7 @@ $$
 > H = \sum_{b_1\in\{0,1\}}\sum_{b_2\in\{0,1\}}\cdots\sum_{b_m\in\{0,1\}} g(b_1,b_2,\dots,b_m), \tag{15.3}
 > $$
 >
-> 存在 $m$ 轮公共硬币交互协议：总通信量为 $m(d+1)$ 个域元素，验证者仅调用一次 $g(r_1,\dots,r_m)$ 求值，具有完备性 $1$ 与至多 $md/|\mathbb{F}|$ 的可靠性误差。
+> 存在 $m$ 轮公共硬币交互协议：证明者通信量为 $m(d+1)$ 个域元素（含验证者挑战共至多 $m(d+2)$ 个域元素），验证者仅调用一次 $g(r_1,\dots,r_m)$ 求值，具有完备性 $1$ 与至多 $md/|\mathbb{F}|$ 的可靠性误差。
 
 **证明.** 记 $c_0\coloneqq H$。对轮次 $j=1,2,\dots,m$ 依次执行：
 
@@ -347,11 +347,11 @@ $$
 > 对任意常数 $q\ge 2$ 与 $0<s<1$，以下两命题等价：
 >
 > 1. $\mathsf{NP} = \mathsf{PCP}_{1,s}[O(\log n), q]$；
-> 2. 存在多项式时间确定性归约，将任意 $\mathsf{3SAT}$ 实例 $\varphi$ 映射为 $q$-元 CSP 实例 $\Psi$，满足：若 $\varphi\in\mathsf{3SAT}$ 则 $\mathrm{val}(\Psi)=1$，若 $\varphi\notin\mathsf{3SAT}$ 则 $\mathrm{val}(\Psi)\le s$（即以优于 $s$ 的比率近似最大可满足约束数是 $\mathsf{NP}$-困难的）。
+> 2. 存在多项式时间确定性归约，将任意 $\mathsf{3SAT}$ 实例 $\varphi$ 映射为约束总数 $M$ 为 $2$ 的幂的 $q$-元 CSP 实例 $\Psi$，满足：若 $\varphi\in\mathsf{3SAT}$ 则 $\mathrm{val}(\Psi)=1$，若 $\varphi\notin\mathsf{3SAT}$ 则 $\mathrm{val}(\Psi)\le s$（即以优于 $s$ 的比率近似最大可满足约束数是 $\mathsf{NP}$-困难的；注：若一般归约输出的 $M$ 非 $2$ 的幂，补添 $2^{\lceil\log_2 M\rceil}-M$ 条恒真约束即可化为 $2$ 的幂，并将否例界至多放宽至 $\frac{1+s}{2}<1$）。
 
 **证明.** (1) $\Rightarrow$(2)：设 $\mathsf{3SAT}$ 拥有使用 $r(n)=c_0\log_2 n$ 个随机比特、查询 $q$ 个证明位的 $\mathsf{PCP}_{1,s}$ 验证者 $V$。给定输入 $\varphi$，因 $M\coloneqq2^{r(n)}=n^{c_0}=\operatorname{poly}(n)$，归约算法可在多项式时间内遍历全部 $M$ 条随机串 $\omega\in\{0,1\}^{r(n)}$。固定某条 $\omega$ 时，$V(\varphi;\omega)$ 读取的 $q$ 个证明下标 $i_1(\omega),\dots,i_q(\omega)$ 随之唯一确定；对这 $q$ 个位置的全部 $2^q$ 种布尔赋值逐一模拟 $V$（因 $q$ 为常数，耗时 $2^q\cdot\operatorname{poly}(n)=\operatorname{poly}(n)$），即可写出显式局部约束 $\Psi_\omega(\pi_{i_1(\omega)},\dots,\pi_{i_q(\omega)})$。将证明串 $\pi$ 中实际被查询到的位置（总数至多 $qM=\operatorname{poly}(n)$）视作布尔变量，汇总全部 $M$ 条局部约束（保留重复出现次数）构成 $q$-CSP 实例 $\Psi$。则对任意赋值 $\pi$，满足约束的比例精确等于 $\mathbb{P}_\omega[V^\pi(\varphi;\omega)=1]$，从而 $\varphi\in\mathsf{3SAT}\Rightarrow \mathrm{val}(\Psi)=1$，而 $\varphi\notin\mathsf{3SAT}\Rightarrow \mathrm{val}(\Psi)\le s$。
 
-(2) $\Rightarrow$(1)：给定任意 $L\in\mathsf{NP}$，先经 Cook–Levin 归约至 $\mathsf{3SAT}$，再施加 (2) 中的间隙归约得到含 $M=\operatorname{poly}(n)$ 条约束的 $q$-CSP 实例 $\Psi$。验证者 $V$ 将证明串 $\pi$ 解读为 $\Psi$ 的变量赋值，耗费 $\lceil\log_2 M\rceil=O(\log n)$ 个随机比特均匀抽取一条约束 $\Psi_j$，读取其涉及的 $q$ 个比特并当且仅当 $\Psi_j(\pi)=1$ 时接受。若 $x\in L$，取最优赋值作证明即以概率 $1$ 接受；若 $x\notin L$，任何证明通过概率皆 $\le \mathrm{val}(\Psi)\le s$。 $\blacksquare$
+(2) $\Rightarrow$(1)：给定任意 $L\in\mathsf{NP}$，先经 Cook–Levin 归约至 $\mathsf{3SAT}$，再施加 (2) 中的间隙归约得到含 $M=\operatorname{poly}(n)$ 条约束的 $q$-CSP 实例 $\Psi$。验证者 $V$ 将证明串 $\pi$ 解读为 $\Psi$ 的变量赋值，因 $M$ 为 $2$ 的幂，耗费 $\log_2 M=O(\log n)$ 个均匀随机比特恰可精确均匀抽取一条约束 $\Psi_j$，读取其涉及的 $q$ 个比特并当且仅当 $\Psi_j(\pi)=1$ 时接受。若 $x\in L$，取最优赋值作证明即以概率 $1$ 接受；若 $x\notin L$，任何证明通过概率皆 $\le \mathrm{val}(\Psi)\le s$。 $\blacksquare$
 
 由定理 15.17，证明 PCP 定理完全等价于在多项式时间内把 $\mathsf{3SAT}$ 初始极微小的 $1/m$ 不可满足间隙“放大”为绝对常数间隙 $\alpha_0>0$。下面给出 Dinur 的**组合间隙放大**（Combinatorial Gap Amplification）自包含证明骨架：它绕开了早期冗长的低次代数曲面测试，仅凭第 6 章的扩图随机游走与常数规模局部复合便在 $O(\log n)$ 轮内完成间隙放大。
 

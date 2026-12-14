@@ -22,7 +22,7 @@
   \begin{equation}\label{eq:ch12-parallelogram}
     \|x + y\|^2 + \|x - y\|^2 = 2\|x\|^2 + 2\|y\|^2 \qquad (\forall x, y \in H),
   \end{equation}
-  且内积可由范数经\textbf{极化恒等式}唯一复原：
+  且内积可由范数经\textbf{极化恒等式}唯一复原（实情形为 $\langle x, y\rangle = \frac{1}{4}(\|x + y\|^2 - \|x - y\|^2)$；复情形为）：
   \[
     \langle x, y\rangle = \frac{1}{4}\sum_{k=0}^{3} i^{-k}\,\|x + i^k y\|^2.
   \]
@@ -142,9 +142,15 @@ Hilbert 空间上的紧算子族 $\mathcal{K}(H)$ 是 $\mathcal{B}(H)$ 中的范
 \begin{proof}[证明要点]
   (1) 若 $T$ Fredholm，记 $H_1 = \ker T \oplus (\ker T)^\perp$ 与 $H_2 = \operatorname{ran} T \oplus (\operatorname{ran} T)^\perp$。限制 $T_0 : (\ker T)^\perp \to \operatorname{ran} T$ 是有界双射，由有界逆定理（推论~\ref{cor:ch11-bounded-inverse}）得 $T_0^{-1} \in \mathcal{B}$；将其在 $(\operatorname{ran} T)^\perp$ 上延拓为零得 $S$，立见 $ST - I = -P_{\ker T}$ 与 $TS - I = -P_{(\operatorname{ran} T)^\perp}$ 皆为有限秩紧算子。反之若 $ST = I + K_1,\, TS = I + K_2$，由 $K_1|_{\ker T} = -I$ 将 $\ker T$ 的闭单位球映为紧集得 $\dim\ker T < \infty$；进而在 $(\ker T)^\perp$ 上 $T$ 必下方有界（否则取单位列 $x_n \in (\ker T)^\perp$ 使 $Tx_n \to 0$，由 $x_n + K_1 x_n = ST x_n \to 0$ 抽子列可得非零核元素落入 $(\ker T)^\perp$，矛盾），故 $\operatorname{ran} T$ 闭。对 $S^* T^* = I + K_2^*$ 同理得 $\dim\ker T^* < \infty$，从而 $\dim(H_2/\operatorname{ran} T) = \dim\ker T^* < \infty$。
 
-  (2) 令 $S$ 为 $T$ 的上述广义逆，利用小扰动 $T + B$ 在分块矩阵 $(\ker T \oplus (\ker T)^\perp) \to (\operatorname{ran} T \oplus (\operatorname{ran} T)^\perp)$ 中的 Schur 补（因 $\|B\| < \|T_0^{-1}\|^{-1}$ 时主块仍可逆，由 Neumann 级数引理~\ref{lem:ch3-neumann}），将 $T + B$ 约化为有限维线性映射 $\ker T \to (\operatorname{ran} T)^\perp$，由线性代数秩-零化度定理立得 $\operatorname{ind}(T + B) = \dim\ker T - \dim(\operatorname{ran} T)^\perp = \operatorname{ind}(T)$。乘积公式则借块对角同伦 $\begin{pmatrix} T_1 & 0 \\ 0 & T_2 \end{pmatrix} \sim \begin{pmatrix} T_1 T_2 & 0 \\ 0 & I \end{pmatrix}$ 立见。
+  (2) 令 $S$ 为 $T$ 的上述广义逆，利用小扰动 $T + B$ 在分块矩阵 $(\ker T \oplus (\ker T)^\perp) \to (\operatorname{ran} T \oplus (\operatorname{ran} T)^\perp)$ 中的 Schur 补（因 $\|B\| < \|T_0^{-1}\|^{-1}$ 时主块仍可逆，由 Neumann 级数引理~\ref{lem:ch3-neumann}），将 $T + B$ 约化为有限维线性映射 $\ker T \to (\operatorname{ran} T)^\perp$，由线性代数秩-零化度定理立得 $\operatorname{ind}(T + B) = \dim\ker T - \dim(\operatorname{ran} T)^\perp = \operatorname{ind}(T)$。对乘积公式，在 $\mathcal{B}(H_1 \oplus H_2,\, H_3 \oplus H_2)$ 中考察连续 Fredholm 旋转同伦（$\theta \in [0, \frac{\pi}{2}]$）：
+  \[
+    \begin{psmallmatrix} T_1 & 0 \\ 0 & I_{H_2} \end{psmallmatrix}
+    \begin{psmallmatrix} \cos\theta\,I_{H_2} & -\sin\theta\,I_{H_2} \\ \sin\theta\,I_{H_2} & \cos\theta\,I_{H_2} \end{psmallmatrix}
+    \begin{psmallmatrix} T_2 & 0 \\ 0 & I_{H_2} \end{psmallmatrix},
+  \]
+  它在 $\theta = 0$ 与 $\theta = \frac{\pi}{2}$ 处分别连接 $\begin{psmallmatrix} T_1 T_2 & 0 \\ 0 & I_{H_2} \end{psmallmatrix}$ 与 $\begin{psmallmatrix} 0 & -T_1 \\ T_2 & 0 \end{psmallmatrix}$，由指标局部常值立得 $\operatorname{ind}(T_1 T_2) = \operatorname{ind}(T_1) + \operatorname{ind}(T_2)$。
 
-  (3) 任给紧算子 $K$，连续路径 $t \mapsto T + t K$（$t \in [0, 1]$）在 Calkin 代数中恒与 $T$ 同类，故由 (1) 处处为 Fredholm 算子。连通区间 $[0, 1]$ 上的局部常值整数函数 $\operatorname{ind}(T + tK)$ 必恒为常数，故 $\operatorname{ind}(T + K) = \operatorname{ind}(T)$。
+  (3) 任给紧算子 $K \in \mathcal{K}(H_1, H_2)$，设 $S \in \mathcal{B}(H_2, H_1)$ 为 $T$ 的参量，则对一切 $t \in [0, 1]$ 均有 $S(T + tK) - I_{H_1} \in \mathcal{K}(H_1)$ 与 $(T + tK)S - I_{H_2} \in \mathcal{K}(H_2)$，故由 (1) 知连续路径 $t \mapsto T + tK$ 处处为 Fredholm 算子。连通区间 $[0, 1]$ 上的局部常值整数函数 $\operatorname{ind}(T + tK)$ 必恒为常数，故 $\operatorname{ind}(T + K) = \operatorname{ind}(T)$。
 \end{proof}
 
 \begin{example}[单边移位算子与直供卷四 Atiyah--Singer 指标定理]\label{ex:ch12-shift-index}

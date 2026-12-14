@@ -16,7 +16,7 @@
 > [!NOTE] 定义 12.1（$L$-光滑性、$\mu$-强凸性与条件数）
 > 设可微函数 $f:{\mathbb{R}}^d\to{\mathbb{R}}$。
 >
-> 1. 若存在 $L>0$ 使梯度满足 $L$-Lipschitz 连续：$\|\nabla f(x)-\nabla f(y)\|_2 \le L\|x-y\|_2$（$\forall x,y\in{\mathbb{R}}^d$），称 $f$ 为**$L$-光滑**的。等价的二次上界（**下降引理**）为
+> 1. 若存在 $L>0$ 使梯度满足 $L$-Lipschitz 连续：$\|\nabla f(x)-\nabla f(y)\|_2 \le L\|x-y\|_2$（$\forall x,y\in{\mathbb{R}}^d$），称 $f$ 为**$L$-光滑**的。由此导出二次上界（**下降引理**；当 $f$ 为凸函数时二者等价）：
 >
 > $$
 > f(y) \le f(x) + \langle \nabla f(x), y - x\rangle + \frac{L}{2}\|y - x\|_2^2,
@@ -537,7 +537,7 @@ $$
 > [!IMPORTANT] 定理 12.16（ADMM 的残差与目标全局收敛定理）
 > 设 (12.20) 中 $f,g$ 为正常闭凸函数，未增广 Lagrange 函数 $L_0(x,z,y)=f(x)+g(z)+y^T(Ax+Bz-c)$ 存在鞍点 $(x^*, z^*, y^*)$（最优值 $p^*\coloneqq f(x^*)+g(z^*)$），且子问题 (12.21)–(12.22) 均有解。则对任意 $\rho>0$，ADMM 迭代满足：
 >
-> 1. **Lyapunov 严格下降**：定义 $V_k \coloneqq \frac{1}{\rho}\|y_k - y^*\|_2^2 + \rho\|B(z_k - z^*)\|_2^2$，则
+> 1. **Lyapunov 单调下降**：定义 $V_k \coloneqq \frac{1}{\rho}\|y_k - y^*\|_2^2 + \rho\|B(z_k - z^*)\|_2^2$，则对一切 $k\ge 1$ 成立
 >
 > $$
 > V_{k+1} \le V_k - \rho\|r_{k+1}\|_2^2 - \rho\|B(z_{k+1} - z_k)\|_2^2. \tag{12.24}
@@ -577,9 +577,9 @@ $$
 \end{aligned}
 $$
 
-最后处理交叉项 $-2\rho\bigl(B(z_{k+1}-z_k)\bigr)^T r_{k+1}$：因为 $-B^T y_{k+1}\in\partial g(z_{k+1})$ 且 $-B^T y_k\in\partial g(z_k)$，次微分单调性给出 $\langle -B^T(y_{k+1}-y_k), z_{k+1}-z_k\rangle \ge 0$，由 $y_{k+1}-y_k=\rho r_{k+1}$ 恰知 $-\rho\bigl(B(z_{k+1}-z_k)\bigr)^T r_{k+1}\ge 0$。舍去此非负交叉项即得 (12.24)。
+最后对 $k\ge 1$ 处理交叉项 $-2\rho\bigl(B(z_{k+1}-z_k)\bigr)^T r_{k+1}$：由第 $k$ 步与第 $k-1$ 步的 $z,y$-更新最优性条件，同时有 $-B^T y_{k+1}\in\partial g(z_{k+1})$ 与 $-B^T y_k\in\partial g(z_k)$，次微分单调性给出 $\langle -B^T(y_{k+1}-y_k), z_{k+1}-z_k\rangle \ge 0$，由 $y_{k+1}-y_k=\rho r_{k+1}$ 恰知 $-\rho\bigl(B(z_{k+1}-z_k)\bigr)^T r_{k+1}\ge 0$。舍去此非负交叉项即得 $k\ge 1$ 时的 (12.24)。
 
-(2) 将 (12.24) 从 $k=0$ 累加至 $\infty$ 得 $\sum_{k=1}^\infty\bigl(\rho\|r_k\|_2^2 + \rho\|B(z_k-z_{k-1})\|_2^2\bigr)\le V_0 < \infty$，故 $r_k\to 0$ 且 $B(z_k-z_{k-1})\to 0$，从而对偶残差 $s_k=\rho A^T B(z_k-z_{k-1})\to 0$。同时 $V_k\le V_0$ 保证序列 $\{y_k\}$ 与 $\{B(z_k-z^*)\}$ 一致有界。将 $r_{k+1}\to 0$ 与 $B(z_{k+1}-z_k)\to 0$ 代入双边夹逼式 (12.25)–(12.26)，两端同时趋于 $0$，立证 $\lim_{k\to\infty} p_k = p^*$。 $\blacksquare$
+(2) 将 (12.24) 从 $k=1$ 累加至 $\infty$ 得 $\sum_{k=2}^\infty\bigl(\rho\|r_k\|_2^2 + \rho\|B(z_k-z_{k-1})\|_2^2\bigr)\le V_1 < \infty$，故 $r_k\to 0$ 且 $B(z_k-z_{k-1})\to 0$，从而对偶残差 $s_k=\rho A^T B(z_k-z_{k-1})\to 0$。同时 $V_k\le V_1$（$k\ge 1$）保证序列 $\{y_k\}$ 与 $\{B(z_k-z^*)\}$ 一致有界。将 $r_{k+1}\to 0$ 与 $B(z_{k+1}-z_k)\to 0$ 代入双边夹逼式 (12.25)–(12.26)，两端同时趋于 $0$，立证 $\lim_{k\to\infty} p_k = p^*$。 $\blacksquare$
 
 ### 12.3.1 极大单调算子、Douglas–Rachford 分裂与 Chambolle–Pock PDHG
 

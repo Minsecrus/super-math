@@ -168,7 +168,7 @@ $$
 
 1. **球面空间**（$k > 0$）：半径 $r = 1/\sqrt{k}$ 的球面 $S^n(r) \subset {\mathbb{R}}^{n+1}$，单位球面 $S^n$ 上 $K \equiv +1$，$\operatorname{Ric} = (n-1)g$。
 2. **欧氏空间**（$k = 0$）：$({\mathbb{R}}^n, g_{\mathrm{Euc}})$，满足 $R \equiv 0$。
-3. **双曲空间**（$k < 0$）：上半空间模型 ${\mathbb{H}}^n = \{(x^1, \dots, x^n) \in {\mathbb{R}}^n : x^n > 0\}$ 配度规 $g = (x^n)^{-2}\sum_{i=1}^n (\mathrm{d} x^i)^2$。当 $n = 2$ 时，取标准正交活动标架的余标架 $\theta^1 = y^{-1}\mathrm{d} x$，$\theta^2 = y^{-1}\mathrm{d} y$，则 $\mathrm{d}\theta^1 = y^{-2}\mathrm{d} x \wedge \mathrm{d} y = (y^{-1}\mathrm{d} x) \wedge \theta^2$，$\mathrm{d}\theta^2 = 0$。由 Cartan 第一结构方程 $\mathrm{d}\theta^\alpha = -\omega^\alpha{}_\beta \wedge \theta^\beta$ 及反对称性 $\omega^1{}_2 = -\omega^2{}_1$，唯一解出联络 1-形式 $\omega^1{}_2 = -y^{-1}\mathrm{d} x$，进而由第二结构方程得曲率 2-形式
+3. **双曲空间**（$k < 0$）：上半空间模型 ${\mathbb{H}}^n(k) = \{(x^1, \dots, x^n) \in {\mathbb{R}}^n : x^n > 0\}$ 配度规 $g = |k|^{-1}(x^n)^{-2}\sum_{i=1}^n (\mathrm{d} x^i)^2$（特别地，$k = -1$ 时为标准双曲空间 ${\mathbb{H}}^n$）。当 $n = 2$、$k = -1$ 时，取标准正交活动标架的余标架 $\theta^1 = y^{-1}\mathrm{d} x$，$\theta^2 = y^{-1}\mathrm{d} y$，则 $\mathrm{d}\theta^1 = y^{-2}\mathrm{d} x \wedge \mathrm{d} y = (y^{-1}\mathrm{d} x) \wedge \theta^2$，$\mathrm{d}\theta^2 = 0$。由 Cartan 第一结构方程 $\mathrm{d}\theta^\alpha = -\omega^\alpha{}_\beta \wedge \theta^\beta$ 及反对称性 $\omega^1{}_2 = -\omega^2{}_1$，唯一解出联络 1-形式 $\omega^1{}_2 = -y^{-1}\mathrm{d} x$，进而由第二结构方程得曲率 2-形式
   
 $$
 \Omega^1{}_2 = \mathrm{d}\omega^1{}_2 = y^{-2}\,\mathrm{d} y \wedge \mathrm{d} x = -\theta^1 \wedge \theta^2,
@@ -348,7 +348,7 @@ $$
   = k + \langle x^\perp, H \rangle = k.
 $$
 
-注意 $\nabla^\Sigma r = x^\top / r$，故 $|\nabla^\Sigma r|^2 = |x^\top|^2/r^2 = 1 - |x^\perp|^2/r^2$；而且 $\Delta_\Sigma(r^2) = 2\operatorname{div}_\Sigma(x^\top) = 2k > 0$，表明 $r|_\Sigma$ 在任意正测度子集上均非常值，从而 $|\nabla^\Sigma r| > 0$ 几乎处处成立。
+注意 $\nabla^\Sigma r = x^\top / r$，故 $|\nabla^\Sigma r|^2 = |x^\top|^2/r^2 = 1 - |x^\perp|^2/r^2$；而且 $\Delta_\Sigma(r^2) = 2\operatorname{div}_\Sigma(x^\top) = 2k > 0$。在闭集 $Z \coloneqq \{\nabla^\Sigma(r^2) = 0\}$ 的任意 Lebesgue 密度点处均有 $\operatorname{Hess}_\Sigma(r^2) = 0$ 从而 $\Delta_\Sigma(r^2) = 0$，矛盾；故 $Z$ 测度为零，又因 $\{r = 0\} \subseteq Z$ 且 $\nabla^\Sigma(r^2) = 2r\nabla^\Sigma r$，立得 $|\nabla^\Sigma r| > 0$ 几乎处处成立。
 
 由 Sard 定理，对几乎处处半径 $t \in (0, R)$，$t$ 为 $r|_\Sigma$ 的正则值，$\partial(\Sigma \cap B_t)$ 光滑，且单位外共法向量为 $\eta = \nabla^\Sigma r / |\nabla^\Sigma r| = x^\top / |x^\top|$，满足 $\langle x^\top, \eta \rangle = t|\nabla^\Sigma r|$。在 $\Sigma \cap B_t$ 上应用散度定理：
 
@@ -651,7 +651,7 @@ $$
 ### 5.3.2 Bonnet–Myers 定理
 
 > [!IMPORTANT] 定理 5.19（Bonnet–Myers 定理）
-> 设 $(M^n, g)$ 为完备连通 Riemann 流形。若存在常数 $k > 0$ 使对一切切向量 $X \in TM$ 成立
+> 设 $(M^n, g)$（$n \ge 2$）为完备连通 Riemann 流形。若存在常数 $k > 0$ 使对一切切向量 $X \in TM$ 成立
 >
 > $$
 > \operatorname{Ric}(X, X) \ge (n - 1)k |X|^2,
@@ -680,7 +680,7 @@ $$
 \end{aligned}
 $$
 
-因为 $\int_0^\ell \sin^2(\frac{\pi t}{\ell})\,\mathrm{d} t = \frac{\ell}{2} > 0$，必有 $\frac{\pi^2}{\ell^2} - k \ge 0$，即 $\ell \le \frac{\pi}{\sqrt{k}}$。由 $p, q$ 任意性得 $\operatorname{diam}(M) \le \frac{\pi}{\sqrt{k}}$。因 $M$ 有界闭，由 Hopf–Rinow 定理即知 $M$ 紧致。
+因为 $n \ge 2$ 且 $\int_0^\ell \sin^2(\frac{\pi t}{\ell})\,\mathrm{d} t = \frac{\ell}{2} > 0$，必有 $\frac{\pi^2}{\ell^2} - k \ge 0$，即 $\ell \le \frac{\pi}{\sqrt{k}}$。由 $p, q$ 任意性得 $\operatorname{diam}(M) \le \frac{\pi}{\sqrt{k}}$。因 $M$ 有界闭，由 Hopf–Rinow 定理即知 $M$ 紧致。
 
 最后，考虑万有覆叠空间 $\pi : \tilde M \to M$ 并赋予拉回度规 $\tilde g = \pi^* g$。因局部等距且任何测地线均可提升，$(\tilde M, \tilde g)$ 亦为完备连通流形，且满足相同的 Ricci 曲率下界 $\widetilde{\operatorname{Ric}} \ge (n - 1)k\tilde g$。再应用已证结论得 $\tilde M$ 紧致。覆叠纤维 $\pi^{-1}(p)$ 是紧空间 $\tilde M$ 的离散闭子集，故必有限，从而 $|\pi_1(M)| = |\pi^{-1}(p)| < \infty$。 $\blacksquare$
 
@@ -698,10 +698,10 @@ r, & k = 0, \\[4pt]
 \end{cases}
 $$
 
-则 $M_k^n$ 中半径为 $r$ 的测地球体积为 $\operatorname{Vol}(B_k(r)) = \omega_{n-1}\int_0^r \operatorname{sn}_k(s)^{n-1}\,\mathrm{d} s$，其中 $\omega_{n-1} = \operatorname{Area}(S^{n-1}) = \frac{2\pi^{n/2}}{\Gamma(n/2)}$。
+则 $M_k^n$ 中半径为 $r$ 的测地球体积为 $\operatorname{Vol}(B_k(r)) = \omega_{n-1}\int_0^r \operatorname{sn}_k(s)^{n-1}\,\mathrm{d} s$（$k > 0$ 时适用于 $0 < r \le \pi/\sqrt{k}$；若 $r > \pi/\sqrt{k}$ 则 $B_k(r) = M_k^n$，体积恒为 $\operatorname{Vol}(M_k^n)$），其中 $\omega_{n-1} = \operatorname{Area}(S^{n-1}) = \frac{2\pi^{n/2}}{\Gamma(n/2)}$。
 
 > [!IMPORTANT] 定理 5.20（Bishop–Gromov 相对体积比较定理）
-> 设 $(M^n, g)$ 为完备 Riemann 流形，满足 $\operatorname{Ric} \ge (n - 1)k g$（$k \in {\mathbb{R}}$）。则对任意 $p \in M$，相对体积比函数
+> 设 $(M^n, g)$（$n \ge 2$）为完备 Riemann 流形，满足 $\operatorname{Ric} \ge (n - 1)k g$（$k \in {\mathbb{R}}$）。则对任意 $p \in M$，相对体积比函数
 >
 > $$
 > r \longmapsto \frac{\operatorname{Vol}(B_p(r))}{\operatorname{Vol}(B_k(r))} \tag{5.21}
@@ -744,7 +744,7 @@ $$
 = (f'' + k f)\operatorname{sn}_k \le 0,
 $$
 
-且在 $r = 0$ 处值为 $0$，故对一切 $r \in (0, c(\theta))$ 有 $\frac{\mathrm{d}}{\mathrm{d} r}\!\left(\frac{f(r)}{\operatorname{sn}_k(r)}\right) \le 0$。两边取 $n-1$ 次幂知 $\frac{\mathcal{A}(r, \theta)}{\operatorname{sn}_k(r)^{n-1}}$ 在 $(0, c(\theta))$ 上单调不增；由于在 $r \ge c(\theta)$ 处 $\mathcal{A}(r, \theta) = 0$，该比值在整个 $(0, \infty)$ 上仍保持单调不增。
+且在 $r = 0$ 处值为 $0$，故对一切 $r \in (0, c(\theta))$ 有 $\frac{\mathrm{d}}{\mathrm{d} r}\!\left(\frac{f(r)}{\operatorname{sn}_k(r)}\right) \le 0$。两边取 $n-1$ 次幂知 $\frac{\mathcal{A}(r, \theta)}{\operatorname{sn}_k(r)^{n-1}}$ 在 $(0, c(\theta))$ 上单调不增；由于在 $r \ge c(\theta)$ 处 $\mathcal{A}(r, \theta) = 0$（且 $k > 0$ 时由 Bonnet–Myers 定理知 $c(\theta) \le \pi/\sqrt{k}$，从而 $\operatorname{sn}_k > 0$），该比值在 $k \le 0$ 时于 $(0, \infty)$、在 $k > 0$ 时于 $(0, \pi/\sqrt{k})$ 上仍保持单调不增。
 
 **第三步：积分传递单调性。**对 $\theta \in S^{n-1}$ 积分，得球面面积比 $\phi(r) / \psi(r)$ 单调不增，其中 $\phi(r) \coloneqq \int_{S^{n-1}} \mathcal{A}(r, \theta)\,\mathrm{d}\theta$，$\psi(r) \coloneqq \omega_{n-1}\operatorname{sn}_k(r)^{n-1}$。最后验证一般微积分引理：若非负可积函数满足 $\phi/\psi$ 单调不增，则对 $0 < r_1 < r_2$ 有
 
@@ -775,7 +775,7 @@ $$
 > |J(t)| \ge |\tilde J(t)|. \tag{5.23}
 > $$
 >
->   特别地，取 $\tilde M = M_k^n$（常曲率 $k$）：若 $K_M \le k$，则 $|J(t)| \ge \operatorname{sn}_k(t)|D_t J(0)|$；反之若 $K_M \ge k$ 且 $\gamma$ 无共轭点，则 $|J(t)| \le \operatorname{sn}_k(t)|D_t J(0)|$。
+>   特别地，取 $\tilde M = M_k^n$（常曲率 $k$）：若 $K_M \le k$（当 $k > 0$ 时要求 $\ell \le \pi/\sqrt{k}$），则 $|J(t)| \ge \operatorname{sn}_k(t)|D_t J(0)|$；反之若 $K_M \ge k$ 且 $\gamma$ 在 $(0, \ell)$ 内无共轭点，则 $|J(t)| \le \operatorname{sn}_k(t)|D_t J(0)|$。
 > 2. **Toponogov 三角形比较定理**：设 $(M^n, g)$ 为完备 Riemann 流形且截面曲率满足 $K \ge k$（$k \in {\mathbb{R}}$）。设 $\triangle(p, q, r)$ 为 $M$ 中三边均为极小测地线（长 $a, b, c$）的测地三角形，在常曲率模型平面 $M_k^2$ 中构造同边长比较三角形 $\tilde{\triangle}(\tilde p, \tilde q, \tilde r)$，则对应内角满足 $\alpha \ge \tilde\alpha$、$\beta \ge \tilde\beta$、$\gamma \ge \tilde\gamma$（更一般地，若仅要求 $pq, pr$ 极小、$qr$ 为满足 $a \le b+c$ 且 $k>0$ 时 $a \le \pi/\sqrt{k}$ 的测地线，则与 $qr$ 相邻的两内角仍满足 $\beta \ge \tilde\beta$、$\gamma \ge \tilde\gamma$）；等价地（铰链形式），若两极小测地线自 $p$ 以夹角 $\alpha$ 出发且长为 $b, c$，则端点距离满足 $d_g(q, r) \le d_{M_k^2}(\tilde q, \tilde r)$。
 
 **Rauch 比较定理的证明.** 先回忆**指标引理**：若测地线段 $\tilde\gamma|_{[0, t_0]}$ 无共轭点，则对任意与 Jacobi 场 $\tilde V$ 具有相同端值（$\bar V(0) = \tilde V(0) = 0$、$\bar V(t_0) = \tilde V(t_0)$）的分段光滑正交向量场 $\bar V$，由无共轭点推知指标形式在零端点真变分场 $W = \bar V - \tilde V$ 上半正定，故 $I_{\tilde\gamma}(\bar V, \bar V) = I_{\tilde\gamma}(\tilde V, \tilde V) + I_{\tilde\gamma}(W, W) \ge I_{\tilde\gamma}(\tilde V, \tilde V)$（交叉项 $I_{\tilde\gamma}(\tilde V, W) = 0$ 因 $\tilde V$ 满足 Jacobi 方程）。

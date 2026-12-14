@@ -247,15 +247,16 @@
 粘性解理论的关键性质是不假定解具有可微性，仅靠“双变量加倍与二次惩罚”即可建立全局比较原理与唯一性。
 
 \begin{theorem}[Hamilton--Jacobi 粘性解比较原理]\label{thm:ch17-comparison}
-  \idxtarget{idx:viscosity_comparison}设 $H \in C(\R^n \times \R^n)$ 在任意 $\R^n \times B_R(0)$ 上一致连续，且满足结构连续模条件：存在连续函数 $\omega : [0, \infty) \to [0, \infty)$（$\omega(0) = 0$）使对一切 $x, y, p \in \R^n$ 均有 $|H(x, p) - H(y, p)| \le \omega\bigl(|x - y|(1 + |p|)\bigr)$（例如 $H = H(p)$ 仅依赖梯度，或 $H$ 关于 $x$ 一致 Lipschitz 且对有界 $p$ 在 $x$ 上一致连续）。设 $u, v \in BUC(\R^n \times [0, T])$（有界一致连续）分别为~\eqref{eq:ch17-hj} 的粘性子解与粘性超解。若 $u(x, 0) \le v(x, 0)$（$\forall x \in \R^n$），则 $u(x, t) \le v(x, t)$ 对一切 $(x, t) \in \R^n \times [0, T]$ 成立。
+  \idxtarget{idx:viscosity_comparison}设 $H \in C(\R^n \times \R^n)$ 在任意 $\R^n \times B_R(0)$ 上一致连续，且满足结构连续模条件：存在连续函数 $\omega : [0, \infty) \to [0, \infty)$（$\omega(0) = 0$）使对一切 $x, y, p \in \R^n$ 均有 $|H(x, p) - H(y, p)| \le \omega\bigl(|x - y|(1 + |p|)\bigr)$（例如 $H = H(p)$ 仅依赖梯度，或 $H$ 关于 $x$ 一致 Lipschitz 且对有界 $p$ 在 $x$ 上一致连续）。设 $u, v \in UC(\R^n \times [0, T])$（一致连续）分别为~\eqref{eq:ch17-hj} 的粘性子解与粘性超解。若 $u(x, 0) \le v(x, 0)$（$\forall x \in \R^n$），则 $u(x, t) \le v(x, t)$ 对一切 $(x, t) \in \R^n \times [0, T]$ 成立。
 \end{theorem}
 
 \begin{proof}
-  反证。假设 $\sigma \coloneqq \sup_{\R^n \times [0, T]} (u - v) > 0$。选取 $\lambda > 0$ 使 $\lambda T < \sigma / 4$，引入时间严格单调阻尼 $\tilde{u}(x, t) \coloneqq u(x, t) - \frac{\lambda}{T - t} - \lambda t$（使之在 $t \to T^-$ 处趋于 $-\infty$），则 $\tilde{u}$ 仍满足 $\tilde{u}_t + H(x, D\tilde{u}) \le -\lambda$（粘性意义）且 $\sup(\tilde{u} - v) > \sigma / 2$。为便于在无界空间取到最大值并分离 $(x,t)$ 与 $(y,s)$，对大参数 $\alpha > 0$ 与小惩罚 $\delta > 0$ 构造双变量加倍泛函：
+  先由一致连续性知存在常数 $C_1 > 0$ 使 $|w(x, t) - w(x', t')| \le C_1(|x - x'| + |t - t'| + 1)$（$w \in \{u, v\}$），结合 $u(\cdot, 0) \le v(\cdot, 0)$ 立得 $u(x, t) - v(y, s) = [u(x, t) - u(x, 0)] + [u(x, 0) - v(x, 0)] + [v(x, 0) - v(x, s)] + [v(x, s) - v(y, s)] \le C_0 + C_1|x - y|$（$C_0 \coloneqq C_1(2T + 3)$），特别地 $u - v$ 在 $\R^n \times [0, T]$ 上有上界。
+  反证。假设 $\sigma \coloneqq \sup_{\R^n \times [0, T]} (u - v) > 0$。由 $u - v$ 在 $\R^n \times [0, T]$ 上的连续性，先选取 $(x_*, t_*) \in \R^n \times [0, T)$ 使 $u(x_*, t_*) - v(x_*, t_*) > 3\sigma / 4$，再选取充分小的 $\lambda > 0$ 使 $\frac{\lambda}{T - t_*} + \lambda t_* < \sigma / 4$。引入时间严格单调阻尼 $\tilde{u}(x, t) \coloneqq u(x, t) - \frac{\lambda}{T - t} - \lambda t$（使之在 $t \to T^-$ 处趋于 $-\infty$），则 $\tilde{u}$ 仍满足 $\tilde{u}_t + H(x, D\tilde{u}) \le -\lambda$（粘性意义）且 $\sup(\tilde{u} - v) \ge \tilde{u}(x_*, t_*) - v(x_*, t_*) > \sigma / 2$。为便于在无界空间取到最大值并分离 $(x,t)$ 与 $(y,s)$，对大参数 $\alpha > 0$ 与小惩罚 $\delta > 0$ 构造双变量加倍泛函：
   \[
     \Phi_{\alpha, \delta}(x, t, y, s) \coloneqq \tilde{u}(x, t) - v(y, s) - \frac{\alpha}{2}\bigl(|x - y|^2 + |t - s|^2\bigr) - \delta(|x|^2 + |y|^2).
   \]
-  因 $\tilde{u}, v$ 上有界，故当 $|x| + |y| \to \infty$ 时 $\Phi_{\alpha,\delta} \to -\infty$，必在某点 $(\hat{x}, \hat{t}, \hat{y}, \hat{s})$ 达到全局极大值 $M_{\alpha,\delta} \ge \sigma / 3$（对充分小 $\delta$）。记 $M_\alpha \coloneqq \sup_{\R^n\times[0,T)\times\R^n\times[0,T]}\bigl(\tilde{u}(x,t)-v(y,s)-\frac{\alpha}{2}(|x-y|^2+|t-s|^2)\bigr)$，则对固定 $\alpha$ 有 $\lim_{\delta\to 0^+} M_{\alpha,\delta} = M_\alpha$，且 $\alpha \mapsto M_\alpha$ 单调递减有下界故极限存在；又由极值定义
+  对 $\alpha \ge 1$，由 $u(x, t) - v(y, s) \le C_0 + C_1|x - y|$ 与 Young 不等式得 $\Phi_{\alpha, \delta} \le C_0 + C_1^2 - \frac{\lambda}{T - t} - \frac{\alpha}{4}(|x - y|^2 + |t - s|^2) - \delta(|x|^2 + |y|^2)$，故当 $|x| + |y| \to \infty$ 或 $t \to T^-$ 时 $\Phi_{\alpha,\delta} \to -\infty$，必在某点 $(\hat{x}, \hat{t}, \hat{y}, \hat{s})$ 达到全局极大值 $M_{\alpha,\delta} \ge \sigma / 3$（对充分小 $\delta$）。记 $M_\alpha \coloneqq \sup_{\R^n\times[0,T)\times\R^n\times[0,T]}\bigl(\tilde{u}(x,t)-v(y,s)-\frac{\alpha}{2}(|x-y|^2+|t-s|^2)\bigr)$，则对固定 $\alpha$ 有 $\lim_{\delta\to 0^+} M_{\alpha,\delta} = M_\alpha$，且 $\alpha \mapsto M_\alpha$ 单调递减有下界故极限存在；又由极值定义
   \[
     M_{\alpha/2,\delta} \ge \Phi_{\alpha/2, \delta}(\hat{x}, \hat{t}, \hat{y}, \hat{s}) = M_{\alpha,\delta} + \frac{\alpha}{4}\bigl(|\hat{x}-\hat{y}|^2 + |\hat{t}-\hat{s}|^2\bigr),
   \]
@@ -276,7 +277,7 @@
 当 $H = H(p)$ 仅依赖梯度且凸超线性增长时，粘性解拥有一个连接变分法与最优控制的显式闭式解。
 
 \begin{proposition}[Hopf--Lax 公式与最优控制值函数]\label{prop:ch17-hopf-lax}
-  \idxtarget{idx:hopf_lax}设 $H : \R^n \to \R$ 凸且超线性（$\lim_{|p|\to\infty} H(p)/|p| = +\infty$），其 Legendre--Fenchel 共轭 Lagrangian 为 $L(v) \coloneqq H^*(v) = \sup_{p\in\R^n}(p\cdot v - H(p))$。设初值 $g \in \Lip(\R^n)$，则 $u_t + H(Du) = 0,\; u(\cdot, 0) = g$ 的唯一粘性解由 \textbf{Hopf--Lax 公式}给出：
+  \idxtarget{idx:hopf_lax}设 $H : \R^n \to \R$ 凸且超线性（$\lim_{|p|\to\infty} H(p)/|p| = +\infty$），其 Legendre--Fenchel 共轭 Lagrangian 为 $L(v) \coloneqq H^*(v) = \sup_{p\in\R^n}(p\cdot v - H(p))$。设初值 $g \in \Lip(\R^n)$，则 $u_t + H(Du) = 0,\; u(\cdot, 0) = g$ 在 $UC(\R^n \times [0, T])$（任意 $T > 0$）中的唯一粘性解由 \textbf{Hopf--Lax 公式}给出：
   \begin{equation}\label{eq:ch17-hopf-lax}
     u(x, t) = \inf_{y \in \R^n} \left\{ g(y) + t\, L\!\left(\frac{x - y}{t}\right) \right\}
     = \inf_{\substack{\gamma \in W^{1,1}([0,t];\R^n)\\ \gamma(t) = x}} \left\{ g(\gamma(0)) + \int_0^t L\bigl(\dot{\gamma}(s)\bigr)\,\dd s \right\}.
@@ -291,7 +292,7 @@
   \]
   由此立即验证 $u$ 是粘性解：
   (1) 若 $u - \varphi$ 在 $(x_0, t_0)$ 取局部极大值，则对任意固定速度 $v \in \R^n$ 及小 $h > 0$，取 $z = x_0 - h v$ 得 $\varphi(x_0, t_0) - \varphi(x_0 - h v, t_0 - h) \le u(x_0, t_0) - u(x_0 - h v, t_0 - h) \le h L(v)$。除以 $h$ 并令 $h \to 0^+$ 得 $\varphi_t(x_0, t_0) + v \cdot D\varphi(x_0, t_0) - L(v) \le 0$，对 $v \in \R^n$ 取上确界并利用凸共轭对合 $L^* = H$，即得 $\varphi_t + H(D\varphi) \le 0$。
-  (2) 若 $u - \varphi$ 在 $(x_0, t_0)$ 取局部极小值，反证假设 $\varphi_t(x_0, t_0) + H(D\varphi(x_0, t_0)) = -\theta < 0$；由连续性在 $(x_0, t_0)$ 邻域内恒有 $\varphi_t + p \cdot v - L(v) \le -\theta/2$（$\forall v$），沿任意抵达 $(x_0, t_0)$ 的近最优轨迹 $\gamma$ 对 $\frac{\dd}{\dd s}\varphi(\gamma(s), s)$ 积分并与动态规划原理比较即导矛盾。故 $u$ 为粘性解，再由定理~\ref{thm:ch17-comparison} 唯一。
+  (2) 若 $u - \varphi$ 在 $(x_0, t_0)$ 取局部极小值，反证假设 $\varphi_t(x_0, t_0) + H(D\varphi(x_0, t_0)) = -\theta < 0$；由连续性在 $(x_0, t_0)$ 邻域内恒有 $\varphi_t + p \cdot v - L(v) \le -\theta/2$（$\forall v$），沿任意抵达 $(x_0, t_0)$ 的近最优轨迹 $\gamma$ 对 $\frac{\dd}{\dd s}\varphi(\gamma(s), s)$ 积分并与动态规划原理比较即导矛盾。故 $u$ 为粘性解；又由 $g \in \Lip(\R^n)$ 与动态规划原理易验 $u \in \Lip(\R^n \times [0, T]) \subset UC(\R^n \times [0, T])$，再由定理~\ref{thm:ch17-comparison} 即得唯一性。
 \end{proof}
 
 此公式正是确定性最优控制值函数满足动态规划 HJB 方程的原型；在第~21 章引入布朗噪声后，它演化为二阶随机 HJB 方程，并直供卷六·第~14 章动态规划与最优控制数值方法。
@@ -473,7 +474,7 @@
     \|u_\lambda(t)\|_{L^2(\R^3)}^2 = \lambda^{-1}\|u(\lambda^2 t)\|_{L^2(\R^3)}^2, \qquad
     \int \|\nabla u_\lambda\|_{L^2(\R^3)}^2\,\dd t = \lambda^{-1}\int \|\nabla u\|_{L^2(\R^3)}^2\,\dd t.
   \]
-  当 $\lambda \to +\infty$（对应局部微尺度放大）时，能量约束按 $\lambda^{-1} \to 0$ 失去控制——换言之，三维能量范数是\textbf{超临界}（supercritical）的。与之对比，标度不变的临界空间是 $L^\infty_t L^3_x$、$L^\infty_t \dot{H}^{1/2}_x$ 或 Serrin 混合类 $L^q_t L^r_x$（$\frac{2}{q} + \frac{3}{r} = 1,\, r > 3$），它比能量控制 $L^\infty_t L^2_x \cap L^2_t \dot{H}^1_x$ 高出\textbf{半阶空间导数}。在二维空间中，$\|u_\lambda\|_{L^2(\R^2)}^2 = \|u\|_{L^2(\R^2)}^2$ 恰好临界，因此二维 Leray--Hopf 弱解已知全局唯一且无穷光滑；而跨越三维这半阶导数的临界差距，至今仍是七大千禧年数学难题之一。
+  当 $\lambda \to 0^+$（将局部微尺度放大至单位尺度）时，放大后解的能量范数按 $\lambda^{-1} \to +\infty$ 发散（等价地，当 $\lambda \to +\infty$ 将解压缩至微尺度 $\lambda^{-1}$ 时，任意小的能量 $\lambda^{-1} \to 0$ 仍可支撑任意大的速度振幅 $\lambda \to +\infty$），能量约束在微尺度上失去控制——换言之，三维能量范数是\textbf{超临界}（supercritical）的。与之对比，标度不变的临界空间是 $L^\infty_t L^3_x$、$L^\infty_t \dot{H}^{1/2}_x$ 或 Serrin 混合类 $L^q_t L^r_x$（$\frac{2}{q} + \frac{3}{r} = 1,\, r > 3$），它比能量控制 $L^\infty_t L^2_x \cap L^2_t \dot{H}^1_x$ 高出\textbf{半阶空间导数}。在二维空间中，$\|u_\lambda\|_{L^2(\R^2)}^2 = \|u\|_{L^2(\R^2)}^2$ 恰好临界，因此二维 Leray--Hopf 弱解已知全局唯一且无穷光滑；而跨越三维这半阶导数的临界差距，至今仍是七大千禧年数学难题之一。
 \end{pitfall}
 
 \subsection{可积 PDE、动理学方程与反问题 Carleman 估计}

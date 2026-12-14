@@ -284,7 +284,7 @@ $$
 >
 > $$
 > f(S_k) \ge \left(1 - \left(1 - \frac{1}{k}\right)^k\right)\mathrm{OPT}
->          > \left(1 - \frac{1}{e}\right)\mathrm{OPT}. \tag{8.7}
+>          \ge \left(1 - \frac{1}{e}\right)\mathrm{OPT}. \tag{8.7}
 > $$
 
 **证明.** 任取达到最优值的集合 $O=\{o_1,\dots,o_r\}$（由单调性可补足使 $r=k$）。固定步数 $i\in\{0,\dots,k-1\}$，依次利用单调性、伸缩和、次模边际递减性以及贪心步的极大选取性质：
@@ -299,7 +299,7 @@ f(O) &\le f(S_i\cup O)
 \end{aligned}
 $$
 
-记残差 $\delta_i \coloneqq f(O) - f(S_i)$，上式改写为 $\delta_i - \delta_{i+1} \ge \frac{1}{k}\delta_i$，即 $\delta_{i+1}\le (1-\frac{1}{k})\delta_i$。从 $\delta_0=f(O)-f(\emptyset)=\mathrm{OPT}$ 迭代 $k$ 步得 $\delta_k \le (1-\frac{1}{k})^k \mathrm{OPT}$，结合初等严格不等式 $(1-\frac{1}{k})^k < e^{-1}$ 即得 (8.7)。 $\blacksquare$
+记残差 $\delta_i \coloneqq f(O) - f(S_i)$，上式改写为 $\delta_i - \delta_{i+1} \ge \frac{1}{k}\delta_i$，即 $\delta_{i+1}\le (1-\frac{1}{k})\delta_i$。从 $\delta_0=f(O)-f(\emptyset)=\mathrm{OPT}$ 迭代 $k$ 步得 $\delta_k \le (1-\frac{1}{k})^k \mathrm{OPT}$，结合初等严格不等式 $(1-\frac{1}{k})^k < e^{-1}$ 即得 (8.7)（且当 $\mathrm{OPT}>0$ 时末处不等式严格成立）。 $\blacksquare$
 
 这一 $1-1/e\approx 0.6321$ 常数在两种意义下均不可改进：在值神谕模型下，任何达到 $(1-1/e+\varepsilon)$-近似的算法都需要指数次查询；在计算复杂度层面，对最大 $k$-覆盖问题实现 $(1-1/e+\varepsilon)$-近似将导致 $\mathsf{P}=\mathsf{NP}$。
 

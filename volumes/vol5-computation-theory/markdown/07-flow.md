@@ -80,7 +80,7 @@ $$
 
 > [!IMPORTANT] 命题 7.5（三类核心动态数据结构：Fibonacci 堆、伸展树与动态树）
 > 1. **Fibonacci 堆**：由一组满足堆序的树构成，维护树根数 $t(H)$ 与已失去过一个子节点的**标记节点**数 $m(H)$，取势能 $\Phi(H)\coloneqq t(H)+2m(H)$。通过惰性合并与**级联剪枝**（cascading cut）：当某节点降键违背堆序时将其切出为新根，若其父节点未被标记则置标，若已标记则继续切出父节点并取消标记，沿祖先链递归。设单次降键触发 $k\ge 0$ 次级联剪枝，则实际代价为 $O(k+1)$、新增 $k+1$ 棵树、净减少至少 $k-1$ 个标记节点（被剪出的 $k$ 个祖先均取消标记，仅最终父节点可能新增 $1$ 个标记），故势能变化 $\Delta\Phi\le (k+1)-2(k-1)=3-k$，摊还代价仅为 $O(1)$；而 `extract-min` 通过同度树合并保证最大度数 $D(n)=O(\log n)$，摊还代价 $O(\log n)$。由此 Dijkstra 最短路达到最优比较模型界 $O(E+V\log V)$。
-> 2. **伸展树（Splay Tree）**：自调整二叉搜索树，每次访问节点 $x$ 后通过 `Zig`、`Zig-Zig` 与 `Zig-Zag` 旋转将 $x$ 提升至树根。记节点 $v$ 的子树大小为 $s(v)$、秩为 $r(v)\coloneqq\lfloor\log_2 s(v)\rfloor$，取势能 $\Phi(T)\coloneqq\sum_{v\in T} r(v)$。由访问引理，单次伸展操作 $\mathrm{splay}(x)$ 的摊还旋转次数不超过 $3\bigl(r(\mathrm{root})-r(x)\bigr)+1=O(\log n)$，且自动具备静态最优性与工作集局部性。
+> 2. **伸展树（Splay Tree）**：自调整二叉搜索树，每次访问节点 $x$ 后通过 `Zig`、`Zig-Zig` 与 `Zig-Zag` 旋转将 $x$ 提升至树根。记节点 $v$ 的子树大小为 $s(v)$、秩为 $r(v)\coloneqq\log_2 s(v)$，取势能 $\Phi(T)\coloneqq\sum_{v\in T} r(v)$。由访问引理，单次伸展操作 $\mathrm{splay}(x)$ 的摊还旋转次数不超过 $3\bigl(r(\mathrm{root})-r(x)\bigr)+1=O(\log n)$，且自动具备静态最优性与工作集局部性。
 > 3. **Link–Cut 动态树**：通过重轻偏爱路径剖分将动态森林拆为若干不相交路径，每条路径用按深度为键的辅助伸展树维护。核心操作 `access`$(v)$ 沿实虚边切换将根到 $v$ 的路径整体暴露为一棵辅助伸展树，借助势能分析摊还耗时仅 $O(\log n)$，从而在 $O(\log n)$ 摊还时间内支持加边 `link`、断边 `cut` 与根到点路径最小容量查询/整路减流。将其嵌入第 7.2 节的 Dinic 算法，单轮阻塞流由 $O(VE)$ 加速至 $O(E\log V)$，使一般网络最大流总时间降至 $O(VE\log V)$。
 
 ## 7.2 最大流最小割定理、LP 对偶、Edmonds–Karp 与 Dinic 复杂度

@@ -269,13 +269,13 @@ $$ $\blacksquare$
 严格不等号极易发生：取 $f_n = \mathbf{1}_{[n, n+1]}$（质量逃向无穷）或 $f_n = n\,\mathbf{1}_{(0, 1/n)}$（质量塌缩为尖峰），均有 $f_n \to 0$ 处处成立，但 $0 = \int \liminf f_n < \liminf \int f_n = 1$。为排除质量逃逸与集中现象，只需给出一个可积的控制函数 $g$。
 
 > [!IMPORTANT] 定理 4.11（Lebesgue 控制收敛定理（DCT））
-> 设 $\{f_n\}_{n=1}^\infty$ 为可测函数列，满足 $f_n \to f$ $\mu$-a.e.，且存在非负可积函数 $g \in L^1(X, \mu)$ 使 $|f_n| \le g$ $\mu$-a.e. 对一切 $n$ 成立。则 $f \in L^1(X, \mu)$，且
+> 设 $\{f_n\}_{n=1}^\infty$ 与 $f$ 为实/复值可测函数（若 $\mu$ 完备则 $f$ 的可测性自动成立），满足 $f_n \to f$ $\mu$-a.e.，且存在非负可积函数 $g \in L^1(X, \mu)$ 使 $|f_n| \le g$ $\mu$-a.e. 对一切 $n$ 成立。则 $f \in L^1(X, \mu)$，且
 >
 > $$
 > \lim_{n\to\infty} \int_X |f_n - f|\,\mathrm{d}\mu = 0, \qquad \lim_{n\to\infty} \int_X f_n\,\mathrm{d}\mu = \int_X f\,\mathrm{d}\mu.
 > $$
 
-**证明.** 在零测集外修正不影响积分，不妨设收敛与控制处处成立。由 $|f| = \lim |f_n| \le g \in L^1$ 知 $f \in L^1(\mu)$，且 $|f_n - f| \le 2g$。对非负函数列 $h_n \coloneqq 2g - |f_n - f| \ge 0$ 应用 Fatou 引理 4.10：
+**证明.** 在零测集上修正不影响积分，不妨设收敛、控制与 $g < \infty$ 处处成立。由 $|f| = \lim |f_n| \le g \in L^1$ 知 $f \in L^1(\mu)$，且 $|f_n - f| \le 2g$。对非负函数列 $h_n \coloneqq 2g - |f_n - f| \ge 0$ 应用 Fatou 引理 4.10：
   
 $$
 \begin{aligned}
@@ -490,7 +490,7 @@ Kolmogorov 扩张定理以 Polish 空间的拓扑完备性为支撑，奠定了�
 
 ## 4.4 数值镜像：胖 Cantor 集可积性对照与 Fubini 奇异核检验
 
-在计算数学中，Riemann 可积与 Lebesgue 可积的鸿沟具象为“确定性网格求积”与“测度采样（Monte Carlo）”的本质差异：Smith–Volterra–Cantor 胖 Cantor 集 $C_{\text{fat}} \subset [0, 1]$（第 $k$ 步从剩余 $2^{k-1}$ 段中各挖去长度为 $4^{-k}$ 的中心开区间）处处无内点却具有正测度 $m(C_{\text{fat}}) = 1 - \sum_{k=1}^\infty 2^{k-1} 4^{-k} = 1/2$，其示性函数 $\mathbf{1}_{C_{\text{fat}}}$ 的下 Darboux 和恒为 $0$、上 Darboux 和为 $1/2$，因而 Riemann 不可积，却拥有精确 Lebesgue 积分 $1/2$。
+在计算数学中，Riemann 可积与 Lebesgue 可积的鸿沟具象为“确定性网格求积”与“测度采样（Monte Carlo）”的本质差异：Smith–Volterra–Cantor 胖 Cantor 集 $C_{\text{fat}} \subset [0, 1]$（第 $k$ 步从剩余 $2^{k-1}$ 段中各挖去长度为 $4^{-k}$ 的中心开区间）处处无内点却具有正测度 $m(C_{\text{fat}}) = 1 - \sum_{k=1}^\infty 2^{k-1} 4^{-k} = 1/2$，其示性函数 $\mathbf{1}_{C_{\text{fat}}}$ 的下 Darboux 和恒为 $0$、上 Darboux 积分为 $1/2$，因而 Riemann 不可积，却拥有精确 Lebesgue 积分 $1/2$。
 
 ——
 
@@ -557,7 +557,7 @@ if __name__ == "__main__":
     demo_fubini_counterexample()
 ```
 
-  **现象解读**：在 $10$ 阶胖 Cantor 集上，上 Darboux 和为 $0.500488$、下 Darboux 和恒为 $0$（Riemann 积分上下界之差达 $1/2$），而 $2 \times 10^5$ 次独立均匀采样给出的 Lebesgue 积分估计为 $0.500715$，接近理论测度值 $1/2$。在 Fubini 反例中，随截断 $\varepsilon = 10^{-1}, 10^{-2}, 10^{-3}$ 递降，两次累次积分分别单调逼近 $+\pi/4 \approx 0.785398$（$\varepsilon = 10^{-3}$ 时为 $+0.784398$）与 $-\pi/4$（$-0.784398$），而绝对积分 $\iint_{[\varepsilon,1]^2} |f|$ 则按对数律 $0.9311 \to 3.0544 \to 5.3390$ 发散（每缩小 $10$ 倍增幅约 $\ln 10 \approx 2.30$），直观反映了 Tonelli 可积条件不成立的原因。
+  **现象解读**：在 $10$ 阶胖 Cantor 集上，覆盖给出的上 Darboux 积分界为 $0.500488$、下 Darboux 和恒为 $0$（Riemann 积分上下界之差达 $1/2$），而 $2 \times 10^5$ 次独立均匀采样给出的 Lebesgue 积分估计为 $0.500715$，接近理论测度值 $1/2$。在 Fubini 反例中，随截断 $\varepsilon = 10^{-1}, 10^{-2}, 10^{-3}$ 递降，两次累次积分分别单调逼近 $+\pi/4 \approx 0.785398$（$\varepsilon = 10^{-3}$ 时为 $+0.784398$）与 $-\pi/4$（$-0.784398$），而绝对积分 $\iint_{[\varepsilon,1]^2} |f|$ 则按对数律 $0.9311 \to 3.0544 \to 5.3390$ 发散（每缩小 $10$ 倍增幅约 $\ln 10 \approx 2.30$），直观反映了 Tonelli 可积条件不成立的原因。
 
 ——
 

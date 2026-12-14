@@ -19,7 +19,7 @@
 > H_n(X)=\operatorname{ker}\partial_n/\operatorname{im}\partial_{n+1}
 > $$
 >
->   称为 $X$ 的第 $n$ 个**奇异同调群**。对任意阿贝尔群 $G$，令 $C_n(X;G)=C_n(X)\otimes_{\mathbb{Z}} G$ 定义系数在 $G$ 中的同调群 $H_n(X;G)$；通过增广 $\varepsilon:C_0(X)\to{\mathbb{Z}}$（$\sum n_i\sigma_i\mapsto\sum n_i$）定义**约化同调群** $\tilde H_n(X)$（仅在 $n=0$ 时满足 $H_0(X)\cong\tilde H_0(X)\oplus{\mathbb{Z}}$）。
+>   称为 $X$ 的第 $n$ 个**奇异同调群**。对任意阿贝尔群 $G$，令 $C_n(X;G)=C_n(X)\otimes_{\mathbb{Z}} G$ 定义系数在 $G$ 中的同调群 $H_n(X;G)$；通过增广 $\varepsilon:C_0(X)\to{\mathbb{Z}}$（$\sum n_i\sigma_i\mapsto\sum n_i$）定义**约化同调群** $\tilde H_n(X)$（对非空空间 $X$，仅在 $n=0$ 时与普通同调不同，满足 $H_0(X)\cong\tilde H_0(X)\oplus{\mathbb{Z}}$）。
 
 连续映射 $f:X\to Y$ 诱导链映射 $f_\#:C_n(X)\to C_n(Y)$（$\sigma\mapsto f\circ\sigma$），进而诱导同态 $f_*:H_n(X)\to H_n(Y)$，使 $H_n:{\mathbf{Top}}\to{\mathbf{Ab}}$ 成为协变函子。对子空间对 $(X,A)$，商链复形 $C_n(X,A)=C_n(X)/C_n(A)$ 的同调记作相对同调群 $H_n(X,A)$。短正合链复形列 $0\to C_*(A)\to C_*(X)\to C_*(X,A)\to 0$ 经蛇引理（卷一·第 10 章）诱导出**空间对长正合列**：
 
@@ -246,7 +246,7 @@ $$
 0\to\operatorname{Hom}(H_k(X),G)\to\operatorname{Hom}(Z_k,G)\xrightarrow{j_k^*}\operatorname{Hom}(B_k,G)\to\operatorname{Ext}^1_{\mathbb{Z}}(H_k(X),G)\to 0.
 $$
 
-因此 $\operatorname{ker}(j_n^*)\cong\operatorname{Hom}(H_n(X),G)$ 而 $\operatorname{coker}(j_{n-1}^*)\cong\operatorname{Ext}^1_{\mathbb{Z}}(H_{n-1}(X),G)$，即得 (10.3)。最后，分裂映射 $p_n:C_n\to Z_n$ 将每个 $\psi\in\operatorname{Hom}(H_n(X),G)\subseteq\operatorname{Hom}(Z_n,G)$ 拉回为上循环 $p_n^*\psi\in C^n(X;G)$（因 $p_n\circ\partial_{n+1}=j_n\circ\partial_{n+1}$ 而 $\psi|_{B_n}=0$），给出 $h$ 的右逆，故序列分裂。 $\blacksquare$
+因此 $\operatorname{ker}(j_n^*)\cong\operatorname{Hom}(H_n(X),G)$ 而 $\operatorname{coker}(j_{n-1}^*)\cong\operatorname{Ext}^1_{\mathbb{Z}}(H_{n-1}(X),G)$，即得 (10.3)。最后，分裂映射 $p_n:C_n\to Z_n$ 将每个 $\psi\in\operatorname{Hom}(H_n(X),G)\subseteq\operatorname{Hom}(Z_n,G)$ 拉回为上循环 $p_n^*\psi\in C^n(X;G)$（对任意 $c\in C_{n+1}$，因 $\partial_{n+1}c\in B_n\subseteq Z_n$、$p_n|_{Z_n}=\mathrm{id}_{Z_n}$ 且 $\psi|_{B_n}=0$，有 $(\delta^n(p_n^*\psi))(c)=\psi(p_n(\partial_{n+1}c))=\psi(\partial_{n+1}c)=0$），给出 $h$ 的右逆，故序列分裂。 $\blacksquare$
 
 对于有限生成同调群 $H_k(X)\cong F_k\oplus T_k$（$F_k$ 自由、$T_k$ 有限挠），因 $\operatorname{Ext}^1_{\mathbb{Z}}({\mathbb{Z}},{\mathbb{Z}})=0$ 且 $\operatorname{Ext}^1_{\mathbb{Z}}({\mathbb{Z}}/m,{\mathbb{Z}})\cong{\mathbb{Z}}/m$，当 $G={\mathbb{Z}}$ 时 (10.3) 揭示出一条直观规律：上同调保持自由部分不动，却将同调的挠部分*上移一维*：$H^n(X;{\mathbb{Z}})\cong F_n\oplus T_{n-1}$。例如对 ${\mathbb{RP}}^2$，$H_*({\mathbb{RP}}^2;{\mathbb{Z}})=({\mathbb{Z}},{\mathbb{Z}}/2,0)$，立即给出 $H^*({\mathbb{RP}}^2;{\mathbb{Z}})=({\mathbb{Z}},0,{\mathbb{Z}}/2)$。
 
@@ -304,7 +304,7 @@ $$
 
 逐项计算 $\partial P+P\partial$，中间 $j=i$ 交叉项因 $(-1)^{n+i}\varepsilon_{n-i+1}=-\varepsilon_{n-i}$ 两两抵消，且 $j\ne i$ 项与 $-P\partial$ 严格吻合，最终留存 $\varepsilon_n[w_n,\dots,w_0]-[v_0,\dots,v_n]=\rho(\sigma)-\sigma$。故 $\rho^*=\mathrm{id}$ 于上同调上（且保 $C_*(A)$），立得 $\alpha\smile\beta=(-1)^{pq}\beta\smile\alpha$。 $\blacksquare$
 
-上同调环的乘法结构极大增强了区分拓扑空间的能力。设 $X=\bigvee_\alpha X_\alpha$ 为良好基点花束，则约化上同调环同构于直积环 $\tilde H^*(\bigvee_\alpha X_\alpha;R)\cong\prod_\alpha \tilde H^*(X_\alpha;R)$，不同分支间一切正维数上同调类的杯积皆为零。由此立即区分两对具有完全同构同调群与上同调群的经典空间：
+上同调环的乘法结构极大增强了区分拓扑空间的能力。设 $X=\bigvee_\alpha X_\alpha$ 为良好基点花束，则逐维有 $\tilde H^k(\bigvee_\alpha X_\alpha;R)\cong\prod_\alpha \tilde H^k(X_\alpha;R)$ 且与杯积相容（对有限花束给出分次环直积同构 $\tilde H^*(\bigvee_{i=1}^m X_i;R)\cong\prod_{i=1}^m \tilde H^*(X_i;R)$），不同分支间一切正维数上同调类的杯积皆为零。由此立即区分两对具有完全同构同调群与上同调群的经典空间：
 
 - **${\mathbb{CP}}^2$ 与 $S^2\vee S^4$**：二者同调群均在 $0,2,4$ 维为 ${\mathbb{Z}}$、余维为零。在 $H^*(S^2\vee S^4;{\mathbb{Z}})$ 中，任何 $2$-维类 $\alpha$ 满足 $\alpha\smile\alpha=0$；但在下一节将证 $H^*({\mathbb{CP}}^2;{\mathbb{Z}})\cong{\mathbb{Z}}[\alpha]/(\alpha^3)$，生成元平方 $\alpha^2\ne 0$，故二者不同伦等价（从而 ${\mathbb{CP}}^2$ 的 $4$-胞腔贴附映射即 Hopf 映射 $S^3\to S^2$ 非零伦）。
 - **$T^2$ 与 $S^1\vee S^1\vee S^2$**：二者同调群均为 $({\mathbb{Z}},{\mathbb{Z}}^2,{\mathbb{Z}})$。在 $H^*(S^1\vee S^1\vee S^2;{\mathbb{Z}})$ 中任意两正维数类杯积皆零；但在环面 $T^2$ 上，下一定理与第 10.4 节计算表明 $H^*(T^2;{\mathbb{Z}})\cong\Lambda_{\mathbb{Z}}[\alpha,\beta]$，满足 $\alpha\smile\beta=-\beta\smile\alpha\ne 0$，故二者不同伦等价。

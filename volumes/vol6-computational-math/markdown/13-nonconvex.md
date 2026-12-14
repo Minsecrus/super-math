@@ -151,31 +151,38 @@ $$
 在严格鞍点 $x_s$ 的局部二次近似 $f(x_s+\delta)\approx f(x_s)+\frac{1}{2}\delta^T H \delta$ 下，沿负曲率特征方向 $e_1$（特征值 $-\gamma<0$），每步梯度更新将分量按 $\delta_{t+1,1}=(1+\eta\gamma)\delta_{t,1}$ 指数放大。下面的命题在考虑三阶 Hessian 变化的前提下，定量刻画了扰动梯度下降如何以高概率迅速逃离严格鞍点。
 
 > [!IMPORTANT] 命题 13.8（负曲率指数放大与严格鞍点逃逸机理）
-> 设 $f:{\mathbb{R}}^d\to{\mathbb{R}}$ 具有 $L$-Lipschitz 梯度与 $\rho$-Lipschitz Hessian，$x_s$ 为 $\gamma$-严格鞍点（$\nabla f(x_s)=0$，$\lambda_{\min}(\nabla^2 f(x_s))=-\gamma<0$，单位特征向量 $e_1$）。考虑两条从 $x_s$ 邻域出发的梯度下降轨迹 $x_t, x_t'$（步长 $\eta\le 1/L$），初值仅沿负曲率方向相差 $x_0' - x_0 = r_0 e_1$（$r_0>0$）。若两轨迹在 $T$ 步内均留在球 $B(x_s, R)$ 中（其中 $R \coloneqq \frac{\gamma}{4\rho}$），则其差向量 $w_t \coloneqq x_t' - x_t$ 满足指数分离下界
+> 设 $f:{\mathbb{R}}^d\to{\mathbb{R}}$ 具有 $L$-Lipschitz 梯度与 $\rho$-Lipschitz Hessian，$x_s$ 为 $\gamma$-严格鞍点（$\nabla f(x_s)=0$，$\lambda_{\min}(\nabla^2 f(x_s))=-\gamma<0$，单位特征向量 $e_1$）。考虑两条从 $x_s$ 邻域出发的梯度下降轨迹 $x_t, x_t'$（步长 $0<\eta\le 1/L$），初值仅沿负曲率方向相差 $x_0' - x_0 = r_0 e_1$（$r_0>0$）。对给定步数 $T\ge 1$，记耦合半径 $R \coloneqq \frac{1}{3\eta\rho T}$；若两轨迹在 $T$ 步内均留在球 $B(x_s, R)$ 中，则其差向量 $w_t \coloneqq x_t' - x_t$ 满足指数分离下界
 >
 > $$
-> \|w_t\|_2 \ge \frac{1}{2}\left(1 + \frac{\eta\gamma}{2}\right)^t r_0,
+> \|w_t\|_2 \ge \frac{1}{2}(1 + \eta\gamma)^t r_0,
 >   \qquad \forall t\le T. \tag{13.6}
 > $$
 >
-> 由此推出至少有一条轨迹必在 $T_s = O\!\left(\frac{1}{\eta\gamma}\log\frac{\gamma}{\rho r_0}\right)$ 步内逃出 $B(x_s, R)$；因而在球 $B(x_s, r)$ 内被困于鞍点附近的“滞留区域”沿 $e_1$ 方向的切片厚度至多为 $O(r_0)$，取 $r_0 = \delta_{\mathrm{fail}}\, r/\sqrt{d}$ 即可保证单次均匀球扰动以至少 $1-\delta_{\mathrm{fail}}$ 的概率在 $\widetilde{O}(1/(\eta\gamma))$ 步内成功逃逸。
+> 由此推出当 $\frac{\gamma}{\rho r_0}\ge e$ 时，取 $T_s \coloneqq \bigl\lceil\frac{2}{\eta\gamma}\ln\frac{\gamma}{\rho r_0}\bigr\rceil$ 与对应半径 $R_s \coloneqq \frac{1}{3\eta\rho T_s} = \Theta\!\left(\frac{\gamma}{\rho\ln(\gamma/(\rho r_0))}\right)$，至少有一条轨迹必在 $T_s$ 步内逃出 $B(x_s, R_s)$；因而在球 $B(x_s, r)$ 内被困于鞍点附近的“滞留区域”沿 $e_1$ 方向的切片厚度至多为 $O(r_0)$，取 $r_0 = \delta_{\mathrm{fail}}\, r/\sqrt{d}$ 即可保证单次均匀球扰动以至少 $1-\delta_{\mathrm{fail}}$ 的概率在 $\widetilde{O}(1/(\eta\gamma))$ 步内成功逃逸。
 
-**证明.** 记 $H \coloneqq \nabla^2 f(x_s)$。由微积分基本定理，两轨迹之差满足线性化误差方程
+**证明.** 记 $H \coloneqq \nabla^2 f(x_s)$ 与 $M \coloneqq I - \eta H$。由微积分基本定理，两轨迹之差满足线性化误差方程
 
 $$
 w_{t+1} = w_t - \eta\bigl(\nabla f(x_t') - \nabla f(x_t)\bigr)
-  = (I - \eta H)w_t - \eta \Delta_t w_t,
+  = M w_t - \eta \Delta_t w_t,
 $$
 
-其中 $\Delta_t \coloneqq \int_0^1 \bigl(\nabla^2 f(x_t + \tau w_t) - H\bigr)\mathrm{d}\tau$。只要 $x_t, x_t'\in B(x_s, R)$，由 Hessian 的 $\rho$-Lipschitz 连续性知 $\|\Delta_t\|_2 \le \rho R = \frac{\gamma}{4}$。记投影分量 $u_t \coloneqq \langle e_1, w_t\rangle$ 及正交分量 $v_t \coloneqq w_t - u_t e_1$。将差方程分别投影至 $e_1$ 与 $e_1^\perp$：因 $(I-\eta H)e_1 = (1+\eta\gamma)e_1$，且 $I-\eta H$ 在 $e_1^\perp$ 上算子范数至多为 $1+\eta\gamma$，得
+其中 $\Delta_t \coloneqq \int_0^1 \bigl(\nabla^2 f(x_t + \tau w_t) - H\bigr)\mathrm{d}\tau$。因 $B(x_s, R)$ 为凸集且 $x_t, x_t'\in B(x_s, R)$，由 Hessian 的 $\rho$-Lipschitz 连续性知 $\|\Delta_t\|_2 \le \rho R$。又由 $H$ 的特征值落于 $[-\gamma, L]$ 及 $0<\eta\le 1/L$，有 $0\preceq M \preceq (1+\eta\gamma)I$，故 $\|M\|_2 = 1+\eta\gamma$，且 $M^t w_0 = (1+\eta\gamma)^t r_0 e_1$。
+
+将递推展开为 $w_t = p_t + q_t$，其中 $p_t \coloneqq M^t w_0$、$q_t \coloneqq -\eta\sum_{\tau=0}^{t-1} M^{t-1-\tau}\Delta_\tau w_\tau$。对 $t=0,1,\dots,T$ 用数学归纳法证 $\|q_t\|_2 \le \frac{1}{2}\|p_t\|_2 = \frac{1}{2}(1+\eta\gamma)^t r_0$：当 $t=0$ 时 $q_0=0$ 平凡成立；设对一切 $\tau < t$ 成立，则 $\|w_\tau\|_2 \le \|p_\tau\|_2 + \|q_\tau\|_2 \le \frac{3}{2}(1+\eta\gamma)^\tau r_0$，于是
 
 $$
-|u_{t+1}| \ge (1+\eta\gamma)|u_t| - \frac{\eta\gamma}{4}\bigl(|u_t| + \|v_t\|_2\bigr),
-  \qquad
-  \|v_{t+1}\|_2 \le (1+\eta\gamma)\|v_t\|_2 + \frac{\eta\gamma}{4}\bigl(|u_t| + \|v_t\|_2\bigr).
+\begin{aligned}
+\|q_t\|_2
+  &\le \eta\sum_{\tau=0}^{t-1} \|M\|_2^{t-1-\tau}\,\|\Delta_\tau\|_2\,\|w_\tau\|_2 \\
+  &\le \eta\rho R\sum_{\tau=0}^{t-1} (1+\eta\gamma)^{t-1-\tau}\cdot\frac{3}{2}(1+\eta\gamma)^\tau r_0 \\
+  &= \frac{3}{2}\eta\rho R\,t\,(1+\eta\gamma)^{t-1} r_0 \\
+  &\le \frac{3}{2}\eta\rho R T\,(1+\eta\gamma)^t r_0
+   = \frac{1}{2}\|p_t\|_2,
+\end{aligned}
 $$
 
-在初始时刻 $u_0=r_0, \|v_0\|_2=0$。用归纳法核对不变锥 $\|v_t\|_2 \le |u_t|$（仅需一步步验证增长率）：若 $\|v_t\|_2 \le |u_t|$，则首式立即给出 $|u_{t+1}| \ge \bigl(1 + \frac{\eta\gamma}{2}\bigr)|u_t|$（更精细的耦合控制可把 $\|v_t\|_2$ 压在 $|u_t|$ 以下）；在二阶项受控区 $R=\frac{\gamma}{4\rho}$ 内递推即得 $\|w_t\|_2 \ge |u_t| \ge \frac{1}{2}(1+\frac{\eta\gamma}{2})^t r_0$。当右端超过球直径 $2R$ 时，两轨迹不可能同时留在 $B(x_s, R)$ 内，解出逃逸步数 $T_s = O(\frac{1}{\eta\gamma}\log\frac{\gamma}{\rho r_0})$。 $\blacksquare$
+最后一步用到 $3\eta\rho R T = 1$。由三角不等式得 $\|w_t\|_2 \ge \|p_t\|_2 - \|q_t\|_2 \ge \frac{1}{2}(1+\eta\gamma)^t r_0$，即证 (13.6)。最后，因 $\gamma\le L$ 故 $0<\eta\gamma\le 1$，从而 $\ln(1+\eta\gamma)>\frac{\eta\gamma}{2}$；取 $T=T_s=\bigl\lceil\frac{2}{\eta\gamma}\ln\frac{\gamma}{\rho r_0}\bigr\rceil$（$\frac{\gamma}{\rho r_0}\ge e$）得 $\|w_{T_s}\|_2 > \frac{1}{2}\exp(\frac{\eta\gamma}{2}T_s)r_0 \ge \frac{\gamma}{2\rho}$，而 $2R_s = \frac{2}{3\eta\rho T_s} \le \frac{\gamma}{3\rho\ln(\gamma/(\rho r_0))} \le \frac{\gamma}{3\rho} < \frac{\gamma}{2\rho}$，与两轨迹同留 $B(x_s, R_s)$ 必有 $\|w_{T_s}\|_2\le 2R_s$ 矛盾，故至少一条轨迹必在 $T_s$ 步内逃出。 $\blacksquare$
 
 ### 13.1.1 约束非线性规划、非光滑非凸优化与结构化拓展
 
@@ -475,7 +482,7 @@ $$
 当目标函数为无法获取导数（甚至内部为黑盒仿真器）的昂贵标量函数时，优化进入**零阶（无导数）与贝叶斯优化**领域。
 
 > [!IMPORTANT] 命题 13.21（高斯平滑零阶梯度估计与贝叶斯优化采集函数）
-> 1. **两点高斯平滑梯度估计**：对局部 Lipschitz 连续函数 $f:{\mathbb{R}}^d\to{\mathbb{R}}$ 与平滑半径 $\delta>0$，定义高斯卷积平滑函数 $f_\delta(x) \coloneqq \mathbb{E}_{u\sim\mathcal{N}(0,I_d)}[f(x+\delta u)]$。则 $f_\delta$ 处处可微，且其精确梯度可由仅需两次函数查询的中心差分无偏估计给出：
+> 1. **两点高斯平滑梯度估计**：对全局 Lipschitz 连续函数 $f:{\mathbb{R}}^d\to{\mathbb{R}}$ 与平滑半径 $\delta>0$，定义高斯卷积平滑函数 $f_\delta(x) \coloneqq \mathbb{E}_{u\sim\mathcal{N}(0,I_d)}[f(x+\delta u)]$。则 $f_\delta$ 处处可微，且其精确梯度可由仅需两次函数查询的中心差分无偏估计给出：
 >
 > $$
 > \nabla f_\delta(x)
@@ -646,4 +653,4 @@ Saddle f(T=120): GD=6.89e-25 PGD=-0.250000
 3. **13.3** **[进阶]**  在 SVRG 更新 (13.4) 中，若把快照项与当前项改用两个*独立*抽取的样本 $i_t, j_t$（即 $\tilde{v}_t=\nabla f_{i_t}(x_t)-\nabla f_{j_t}(\tilde{x})+\nabla f(\tilde{x})$），计算 $\tilde{v}_t$ 的期望与在 $x_t=\tilde{x}=x^*$ 处的方差，严格说明为何共享同一样本 $i_t$ 是方差缩减成立的必要前提。
 4. **13.4** **[进阶]**  对任意 $X\in\operatorname{St}(n,p)$ 与切向量 $Z\in T_X\operatorname{St}(n,p)$，证明极分解回缩 $R_X^{\mathrm{pol}}(Z)=(X+Z)(I_p+Z^T Z)^{-1/2}$ 严格满足 $R_X^{\mathrm{pol}}(Z)^T R_X^{\mathrm{pol}}(Z)=I_p$；再以单位圆 $\operatorname{St}(2,1)$ 上 $A=\operatorname{diag}(3,1)$、起点 $v=(\frac{3}{5},\frac{4}{5})^T$ 为例，手算一步单位化回缩与同弧长测地线终点的夹角差，验证二者在零点附近相差三阶小量。
 5. **13.5** **[挑战]**  考虑一般矩形矩阵 $B\in{\mathbb{R}}^{m\times n}$（$m>n$ 且列满秩）上的双线性博弈 $f(x,y)=x^T B y$。刻画全部鞍点集合，利用奇异值分解 $B=U\Sigma V^T$ 证明当 $0<\eta<1/\|B\|_2$ 时，外梯度法从任意初值 $(x_0,y_0)$ 均线性收敛至 $(P_{\operatorname{null}(B^T)} x_0,\, 0)$，并给出由最小非零奇异值 $\sigma_{\min}(B)$ 决定的最慢收缩率。
-6. **13.6** **[编程]**  编写自包含 Python 程序实现两项验证：（a）在 $d=32$ 维线性目标 $f(x)=e_1^T x$ 与非线性目标 $g(x)=x_1+x_1^3$ 上验证两点 Rademacher/高斯零阶梯度估计的零偏差与均方误差公式 $\mathbb{E}\|\hat{g}-a\|_2^2 = (d-1)\|a\|_2^2$（随样本数 $m$ 按 $1/m$ 衰减），并测出非线性偏差 $O(h^2)$；（b）在单位圆主成分问题 $A=\operatorname{diag}(3,1)$ 上，从零切梯度驻点 $(0,1)$ 对比无微扰停滞与 $10^{-3}$ 微扰后迅速收敛至全局极大点 $(1,0)$。
+6. **13.6** **[编程]**  编写自包含 Python 程序实现两项验证：（a）在 $d=32$ 维线性目标 $f(x)=e_1^T x$ 与非线性目标 $g(x)=x_1+x_1^3$ 上验证两点 Rademacher 零阶梯度估计的零偏差与均方误差公式 $\mathbb{E}\|\hat{g}-a\|_2^2 = (d-1)\|a\|_2^2$（对比命题 13.21 中高斯估计的 $(d+1)\|a\|_2^2$，并检验随样本数 $m$ 按 $1/m$ 衰减），并测出非线性偏差 $O(h^2)$；（b）在单位圆主成分问题 $A=\operatorname{diag}(3,1)$ 上，从零切梯度驻点 $(0,1)$ 对比无微扰停滞与 $10^{-3}$ 微扰后迅速收敛至全局极大点 $(1,0)$。

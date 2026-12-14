@@ -230,7 +230,7 @@ $\lambda$-演算是函数式编程的形式语法基础，而带乘积与单位�
 \end{center}
 
 \begin{remark}[为何是\emph{直觉主义}逻辑，而非经典布尔逻辑？]
-在一般双笛卡尔闭范畴中，我们永远可以构造态射 $A \to \neg\neg A = 0^{(0^A)}$（即 $\lambda a.\,\lambda k.\,k\,a$），却\textbf{一般无法构造反向态射 $\neg\neg A \to A$ 或排中律 $1 \to A + \neg A$}（在非布尔的 Heyting 代数如实直线开集格 $\mathcal{O}(\R)$ 中，$\neg\neg U = \operatorname{int}(\overline{U}) \ne U$，排中律 $U \cup \neg U = \R$ 亦不成立）。进一步地，Joyal 定理指出：如果在一个双笛卡尔闭范畴中要求存在反证法同构 $\neg\neg A \iso A$（或存在一个从 $A \Rightarrow B$ 到经典析取 $\neg A \vee B$ 的态射族并保持积与和结构），那么任意两对象间至多只有一条态射——整个范畴将\textbf{坍缩为布尔偏序集}，丧失了区分“同一命题的两个不同证明（同一类型的两个不同程序）”的能力。因此，\textbf{构造性（直觉主义）逻辑天然就是计算的逻辑}。
+在一般双笛卡尔闭范畴中，我们永远可以构造态射 $A \to \neg\neg A = 0^{(0^A)}$（即 $\lambda a.\,\lambda k.\,k\,a$），却\textbf{一般无法构造反向态射 $\neg\neg A \to A$ 或排中律 $1 \to A + \neg A$}（在非布尔的 Heyting 代数如实直线开集格 $\mathcal{O}(\R)$ 中，$\neg\neg U = \operatorname{int}(\overline{U}) \ne U$，排中律 $U \cup \neg U = \R$ 亦不成立）。进一步地，Joyal 定理指出：如果在一个双笛卡尔闭范畴中要求存在反证法同构 $\neg\neg A \iso A$（或存在关于 $A, B$ 自然的态射族 $(A \Rightarrow B) \to (\neg A \vee B)$），那么任意两对象间至多只有一条态射——整个范畴将\textbf{坍缩为布尔预序集}（等价于布尔代数），丧失了区分“同一命题的两个不同证明（同一类型的两个不同程序）”的能力。因此，\textbf{构造性（直觉主义）逻辑天然就是计算的逻辑}。
 \end{remark}
 
 \section{笛卡尔闭范畴中的不动点：Lawvere 定理与指称语义}\label{sec:9-fixed-points}
@@ -355,7 +355,7 @@ const doubleNegIntro = <A>(a: A): Not<Not<A>> => (notA) => notA(a);
 const contrapositive = <A, B>(f: (a: A) => B) =>
   (notB: Not<B>): Not<A> => (a) => notB(f(a));
 
-// 3. 严格求值语言中的 Z-组合子 (用递归类型编码 Lawvere 自反对象 $D \iso D^D$)
+// 3. 严格求值语言中的 Z-组合子 (用递归类型编码 Lawvere 定理中的 $D \iso Y^D$，其中 $Y = B^A$)
 type Self<A, B> = (self: Self<A, B>) => (x: A) => B;
 const Z = <A, B>(f: (rec: (x: A) => B) => (x: A) => B): ((x: A) => B) => {
   const step: Self<A, B> = (self) => f((x) => self(self)(x));

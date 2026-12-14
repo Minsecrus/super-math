@@ -114,17 +114,16 @@ $$
 >     且对 $A \in \mathcal{C}$ 与 $F \in [\mathcal{C}, \mathbf{Set}]$ 双边自然。
 
 > **注 4.6（大小问题的自动控制）**：
-当 $\mathcal{C}$ 仅仅局部小而非小范畴时，两预层之间的所有自然变换全体先验上可能是一个真类（未必构成小集合）。但下面双射的构造性证明自动表明，$[\mathcal{C}^{\mathrm{op}}, \mathbf{Set}](H_A, X)$ 与小集合 $X(A)$ 等势，因此它本身必然是一个**小集合**。此外，“双边自然”的严格含义是：复合双函子
+当 $\mathcal{C}$ 仅仅局部小而非小范畴时，两预层之间的所有自然变换全体先验上可能是一个真类（未必构成小集合）。但下面双射的构造性证明自动表明，$[\mathcal{C}^{\mathrm{op}}, \mathbf{Set}](H_A, X)$ 与小集合 $X(A)$ 等势，因此它本身必然是一个**小集合**。此外，“双边自然”的严格含义是：双函子
 
 $$
 \begin{aligned}
-\mathcal{C}^{\mathrm{op}} \times [\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]
-    &\xrightarrow{\;\mathbf{y}^{\mathrm{op}} \times \mathrm{id}\;} [\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]^{\mathrm{op}} \times [\mathcal{C}^{\mathrm{op}}, \mathbf{Set}] \xrightarrow{\;\operatorname{Hom}\;} \mathbf{Set}, \\
+\mathcal{C}^{\mathrm{op}} \times [\mathcal{C}^{\mathrm{op}}, \mathbf{Set}] &\longrightarrow \mathbf{Set}, \\
   (A, X) &\longmapsto [\mathcal{C}^{\mathrm{op}}, \mathbf{Set}](H_A, X)
 \end{aligned}
 $$
 
-与求值双函子 $\operatorname{ev} : \mathcal{C}^{\mathrm{op}} \times [\mathcal{C}^{\mathrm{op}}, \mathbf{Set}] \to \mathbf{Set},\; (A, X) \mapsto X(A)$ 之间存在自然同构。
+（将态射对 $(h : B \to A,\; \theta : X \Rightarrow X')$ 映至 $\alpha \mapsto \theta \circ \alpha \circ H_h$，且由上述小性其取值确落入 $\mathbf{Set}$）与求值双函子 $\operatorname{ev} : \mathcal{C}^{\mathrm{op}} \times [\mathcal{C}^{\mathrm{op}}, \mathbf{Set}] \to \mathbf{Set},\; (A, X) \mapsto X(A)$ 之间存在自然同构。
 
 米田引理的证明看似篇幅较长，实际上每一步都由自然性唯一决定，是范畴论图表推演的典型范例。下面我们给出逆变形式的**完整证明**（协变形式仅需将 $\mathcal{C}$ 换作 $\mathcal{C}^{\mathrm{op}}$ 即可立得）。
 
@@ -249,10 +248,10 @@ $$
 > \mathbf{y} = H_\bullet : \mathcal{C} \longrightarrow [\mathcal{C}^{\mathrm{op}}, \mathbf{Set}],
 > $$
 >
-> 它将对象 $A \in \mathcal{C}$ 映至可表预层 $H_A = \mathcal{C}(-, A)$，将态射 $f : A \to A'$ 映至后复合自然变换 $H_f = f_* : H_A \Rightarrow H_{A'}$（其 $B$-分量为 $p \mapsto f \circ p$）。对偶地，**逆变米田嵌入** $\mathbf{y}^{\mathrm{op}} = H^\bullet : \mathcal{C}^{\mathrm{op}} \to [\mathcal{C}, \mathbf{Set}]$ 将 $A$ 映至 $H^A$，将 $f : A \to A'$ 映至前复合 $f^* : H^{A'} \Rightarrow H^A$。
+> 它将对象 $A \in \mathcal{C}$ 映至可表预层 $H_A = \mathcal{C}(-, A)$，将态射 $f : A \to A'$ 映至后复合自然变换 $H_f = f_* : H_A \Rightarrow H_{A'}$（其 $B$-分量为 $p \mapsto f \circ p$）。对偶地，**逆变米田嵌入** $\mathbf{y}_{\mathcal{C}^{\mathrm{op}}} = H^\bullet : \mathcal{C}^{\mathrm{op}} \to [\mathcal{C}, \mathbf{Set}]$ 将 $A$ 映至 $H^A$，将 $f : A \to A'$ 映至前复合 $f^* : H^{A'} \Rightarrow H^A$。
 
 > [!IMPORTANT] 推论 4.8（米田嵌入定理）
-> 对任意局部小范畴 $\mathcal{C}$，米田嵌入 $\mathbf{y} : \mathcal{C} \to [\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]$ 与 $\mathbf{y}^{\mathrm{op}} : \mathcal{C}^{\mathrm{op}} \to [\mathcal{C}, \mathbf{Set}]$ 都是**全忠实函子**（full and faithful functors）。即对任意对象 $A, A' \in \mathcal{C}$，诱导映射
+> 对任意局部小范畴 $\mathcal{C}$，米田嵌入 $\mathbf{y} : \mathcal{C} \to [\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]$ 与 $\mathbf{y}_{\mathcal{C}^{\mathrm{op}}} : \mathcal{C}^{\mathrm{op}} \to [\mathcal{C}, \mathbf{Set}]$ 都是**全忠实函子**（full and faithful functors）。即对任意对象 $A, A' \in \mathcal{C}$，诱导映射
 >
 > $$
 > \mathcal{C}(A, A') \xrightarrow{\;\sim\;} [\mathcal{C}^{\mathrm{op}}, \mathbf{Set}](H_A, H_{A'}), \qquad f \longmapsto H_f

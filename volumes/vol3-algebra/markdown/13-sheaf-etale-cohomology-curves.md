@@ -136,7 +136,7 @@ $$
 >
 > 1. **Stein 分解**（Stein factorization）：若 $f$ 真，则 $f_*{\mathcal{O}}_X$ 是有限凝聚 ${\mathcal{O}}_Y$-代数；令 $Y' \coloneqq \underline{\operatorname{Spec}}_Y(f_*{\mathcal{O}}_X)$，则 $f$ 分解为 $X \xrightarrow{f'} Y' \xrightarrow{g} Y$，其中 $g$ 有限，$f'$ 真且 $f'_*{\mathcal{O}}_X = {\mathcal{O}}_{Y'}$，从而 $f'$ 的每个几何纤维非空且连通。
 > 2. **Zariski 主定理**（Zariski's Main Theorem）：
->     (a) 若 $f$ 为双有理真态射且 $Y$ 正规，则 $f_*{\mathcal{O}}_X = {\mathcal{O}}_Y$，因而 $f$ 的所有纤维连通；
+>     (a) 若 $X, Y$ 为整概形、$Y$ 正规且 $f$ 为双有理真态射，则 $f_*{\mathcal{O}}_X = {\mathcal{O}}_Y$，因而 $f$ 的所有纤维连通；
 >     (b) 一般地，任意分离有限型拟有限态射（纤维皆为有限集）$f \colon X \to Y$ 可分解为开浸入 $X \hookrightarrow \overline X$ 后接有限态射 $\overline X \to Y$。
 
 **证明要点.** (1) 由真态射的凝聚有限性，$f_*{\mathcal{O}}_X$ 凝聚，故 $g$ 为有限态射；因 $f$ 经 $g$ 分解，由 $f_*{\mathcal{O}}_X = g_*f'_*{\mathcal{O}}_X$ 与相对仿射性得 $f'_*{\mathcal{O}}_X = {\mathcal{O}}_{Y'}$。$f'$ 的纤维连通性来自形式函数定理 $\widehat{(f'_*{\mathcal{O}}_X)}_{y'} \cong \varprojlim_n H^0(X_n, {\mathcal{O}}_{X_n})$：若纤维不连通则存在非平凡幂等元，它提升为局部环 $\widehat{{\mathcal{O}}}_{Y',y'}$ 中的非平凡幂等元，与局部环无非平凡幂等元矛盾。(2a) 对 Stein 分解中的有限双有理态射 $g \colon Y' \to Y$，在仿射开集上 $B$ 是正规整环 $A$ 的有限扩张且 $\operatorname{Frac} B = \operatorname{Frac} A$，由正规性 $B = A$，故 $g$ 是同构，(2a) 即从 (1) 得出。(2b) 证明从略（构造 ${\mathcal{O}}_Y$ 在 $f_*{\mathcal{O}}_X$ 中的整闭包并验证拟有限点处的开性）。 $\blacksquare$
@@ -311,7 +311,7 @@ $$
 ### 13.3.1 Grothendieck 拓扑与平展景
 
 > [!NOTE] 定义 13.27（景与层）
-> **Grothendieck 拓扑**（Grothendieck topology）由范畴 $\mathcal C$ 与每个对象 $U$ 的一族“覆盖” $\{U_i \to U\}_{i \in I}$ 组成，满足：(a) 若 $\{U_i \to U\}$ 为覆盖、$V \to U$ 为态射，则纤维积 $U_i \times_U V$ 存在且 $\{U_i \times_U V \to V\}$ 为覆盖；(b) 覆盖的覆盖的复合仍为覆盖；(c) 同构 $\{U \xrightarrow{\sim} U\}$ 是覆盖。配有 Grothendieck 拓扑的范畴称为**景**（site）。预层 $F\colon \mathcal C^{\mathrm{op}} \to {\mathbf{Set}}$ 称为**层**，若对每个覆盖，
+> **Grothendieck 拓扑**（Grothendieck topology）由范畴 $\mathcal C$ 与每个对象 $U$ 的一族“覆盖” $\{U_i \to U\}_{i \in I}$ 组成，满足：(a) 若 $\{U_i \to U\}$ 为覆盖、$V \to U$ 为态射，则纤维积 $U_i \times_U V$ 存在且 $\{U_i \times_U V \to V\}$ 为覆盖；(b) 覆盖的覆盖的复合仍为覆盖；(c) 同构 $\{V \xrightarrow{\sim} U\}$ 是覆盖。配有 Grothendieck 拓扑的范畴称为**景**（site）。预层 $F\colon \mathcal C^{\mathrm{op}} \to {\mathbf{Set}}$ 称为**层**，若对每个覆盖，
 >
 > $$
 > F(U) \to \prod_i F(U_i) \rightrightarrows \prod_{i,j} F(U_i \times_U U_j)

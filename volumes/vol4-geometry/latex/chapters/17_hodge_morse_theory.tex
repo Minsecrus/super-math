@@ -502,7 +502,7 @@ Morse 函数不仅存在，而且在函数空间中是稠密的：
   \mu(s) = 0 \;(\forall\,s\ge 2\varepsilon), \qquad
   -1 < \mu'(s) \le 0 \;(\forall\,s\ge 0).
 \]
-（因曲线从 $(0,\mu(0))$ 降至 $(2\varepsilon,0)$ 仅需平均斜率大于 $-1/2$，例如取 $\mu(0)=\frac{3}{2}\varepsilon$ 即可满足 $-1<\mu'\le 0$。）定义修正光滑函数 $F\colon M\to\R$：在 $U$ 内令
+（只要取 $\mu(0)\in(\varepsilon,2\varepsilon)$，例如 $\mu(0)=\frac{3}{2}\varepsilon$，曲线从 $(0,\mu(0))$ 降至 $(2\varepsilon,0)$ 的平均斜率 $-\frac{\mu(0)}{2\varepsilon}\in(-1,-\frac{1}{2})$ 严格大于 $-1$，故可平滑构造满足 $-1<\mu'\le 0$ 的函数。）定义修正光滑函数 $F\colon M\to\R$：在 $U$ 内令
 \[
   F(y) \coloneqq f(y) - \mu\bigl(|y_-|^2 + 2|y_+|^2\bigr)
   = c - |y_-|^2 + |y_+|^2 - \mu\bigl(|y_-|^2 + 2|y_+|^2\bigr),

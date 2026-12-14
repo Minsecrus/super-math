@@ -418,13 +418,16 @@
 \begin{haskellcode}
 import Prelude hiding (not)
 
--- Heyting 代数: 伴随律 c <= (a ==> b)  <=>  (a /\ c) <= b
-class Ord a => Heyting a where
+-- Heyting 代数: 偏序由 a <= b <=> meet a b == a 给出, 伴随律 leq c (a ==> b) <=> leq (meet a c) b
+class Eq a => Heyting a where
   bot   :: a
   top   :: a
   meet  :: a -> a -> a
   join  :: a -> a -> a
   (==>) :: a -> a -> a
+
+leq :: Heyting a => a -> a -> Bool
+leq a b = meet a b == a
 
 neg :: Heyting a => a -> a
 neg a = a ==> bot

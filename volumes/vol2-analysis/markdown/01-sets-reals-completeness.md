@@ -110,7 +110,7 @@ $$
 f(x + y) = f(x) + f(y), \qquad \forall x, y \in \mathbb{R}
 $$
 
-  的**非连续解**，而且可证其图像在 $\mathbb{R}^2$ 中处处稠密。第 4 章还会看到，它甚至不是 Lebesgue 可测函数。
+  的**非连续解**，而且可证其图像在 $\mathbb{R}^2$ 中处处稠密。结合第 4–5 章的 Lusin 定理与 Steinhaus 定理还可证明，它甚至不是 Lebesgue 可测函数。
 
 > [!WARNING] Zorn 引理的三大高频误用
 > 1. **忘记检验偏序集非空**：若 $P = \emptyset$，则空链无上界；应用前必须先构造至少一个起点元素 $p_0 \in P$。
@@ -203,7 +203,7 @@ $$
 > \mathbb{R}((t)) \coloneqq \Bigl\{\sum_{k=m}^{\infty} c_k t^k \;\Big|\; m \in \mathbb{Z},\; c_k \in \mathbb{R}\Bigr\},
 > $$
 >
->   规定非零级数为正当且仅当其最低次非零系数 $c_m > 0$。则 $0 < t < r$ 对一切实数 $r > 0$ 成立，即 $t$ 是无穷小元，$\mathbb{R}((t))$ 是**非 Archimedean 有序域**。在序拓扑下，$\{t^N\}_{N\in\mathbb{N}}$ 在正元中可数共初：对任意正元 $\varepsilon = a_r t^r + \cdots$（$a_r > 0$），总有 $0 < t^{r+1} < \varepsilon$。因此若 $(x_n)$ 为 Cauchy 序列，则对每个 $k \in \mathbb{Z}$ 存在 $N_k$ 使一切 $m, n \ge N_k$ 满足 $|x_m - x_n| < t^{k+1}$；按序定义，这直接迫使 $x_m$ 与 $x_n$ 在一切不高于 $k$ 次的项上完全相同，即每个 $t^k$ 系数均最终常值（且最低次数一致有下界）。由这些极限系数构成级数 $x \in \mathbb{R}((t))$：对任意正元 $\varepsilon = a_r t^r + \cdots$，当 $n \ge N_r$ 时 $x_n - x$ 仅含 $r+1$ 次及以上项，从而 $|x_n - x| < \varepsilon$，故 $x_n \to x$。由此可见 $\mathbb{R}((t))$ 满足 Cauchy 完备性；然而有上界集合 $\{n t \mid n \in \mathbb{N}\}$（例如以 $1$ 为上界）在 $\mathbb{R}((t))$ 中**没有上确界**（对任意上界 $u$，由 $(n+1)t \le u$ 即得 $nt \le u - t$，故 $u - t$ 仍是上界）。
+>   规定非零级数为正当且仅当其最低次非零系数 $c_m > 0$。则 $0 < t < r$ 对一切实数 $r > 0$ 成立，即 $t$ 是无穷小元，$\mathbb{R}((t))$ 是**非 Archimedean 有序域**。在序拓扑下，$\{t^N\}_{N\in\mathbb{N}}$ 在正元中可数共初：对任意正元 $\varepsilon = a_r t^r + \cdots$（$a_r > 0$），取 $N \coloneqq \max(1, r+1) \in \mathbb{N}$ 总有 $0 < t^N \le t^{r+1} < \varepsilon$。因此若 $(x_n)$ 为 Cauchy 序列，则对每个 $k \in \mathbb{Z}$ 存在 $N_k$ 使一切 $m, n \ge N_k$ 满足 $|x_m - x_n| < t^{k+1}$；按序定义，这直接迫使 $x_m$ 与 $x_n$ 在一切不高于 $k$ 次的项上完全相同，即每个 $t^k$ 系数均最终常值（且最低次数一致有下界）。由这些极限系数构成级数 $x \in \mathbb{R}((t))$：对任意正元 $\varepsilon = a_r t^r + \cdots$，当 $n \ge N_r$ 时 $x_n - x$ 仅含 $r+1$ 次及以上项，从而 $|x_n - x| < \varepsilon$，故 $x_n \to x$。由此可见 $\mathbb{R}((t))$ 满足 Cauchy 完备性；然而有上界集合 $\{n t \mid n \in \mathbb{N}\}$（例如以 $1$ 为上界）在 $\mathbb{R}((t))$ 中**没有上确界**（对任意上界 $u$，由 $(n+1)t \le u$ 即得 $nt \le u - t$，故 $u - t$ 仍是上界）。
 
 ## 1.3 序拓扑、Cantor 集与病态实函数初遇
 

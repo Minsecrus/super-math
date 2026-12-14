@@ -32,7 +32,7 @@
 当给定零点序列 $|a_n| \to \infty$ 但 $\sum |a_n|^{-1} = \infty$（例如 $a_n = n$）时，朴素乘积 $\prod (1 - z/a_n)$ 发散。Weierstrass 的方法是在每个线性因子外乘以无零点的指数收敛因子，以抵消对数展开的前 $p$ 阶项。
 
 \begin{definition}[Weierstrass 典范因子]\label{def:ch8-canonical-factor}
-  对每个非负整数 $p \in \N$，定义 $p$ 阶 \textbf{Weierstrass 典范因子}（elementary factor）为
+  记 $\N_0 \coloneqq \{0, 1, 2, \dots\}$。对每个非负整数 $p \in \N_0$，定义 $p$ 阶 \textbf{Weierstrass 典范因子}（elementary factor）为
   \begin{gather*}
     E_0(z) \coloneqq 1 - z, \\
     E_p(z) \coloneqq (1 - z)\exp\!\left(z + \frac{z^2}{2} + \cdots + \frac{z^p}{p}\right)
@@ -54,7 +54,7 @@
 \end{proof}
 
 \begin{theorem}[Weierstrass 乘积分解定理]\label{thm:ch8-weierstrass-factorization}
-  \idxtarget{idx:weierstrass_factorization}设 $\{a_n\}_{n=1}^\infty \subset \C\setminus\{0\}$ 为任意无有限聚点的序列（允许重复以表重数，故 $|a_n| \to \infty$），$m \in \N$。则存在非负整数列 $\{p_n\}$（例如直接取 $p_n = n - 1$）使典范乘积 $P(z) = z^m \prod_{n=1}^\infty E_{p_n}(z/a_n)$ 在 $\C$ 上局部一致收敛为恰以 $0$（$m$ 重）及 $\{a_n\}$ 为零点的整函数。进而，\textbf{任意非零整函数 $f \in \mathcal{O}(\C)$ 皆可分解为}
+  \idxtarget{idx:weierstrass_factorization}设 $\{a_n\}_{n=1}^\infty \subset \C\setminus\{0\}$ 为任意无有限聚点的序列（允许重复以表重数，故 $|a_n| \to \infty$），$m \in \N_0$。则存在非负整数列 $\{p_n\}$（例如直接取 $p_n = n - 1$）使典范乘积 $P(z) = z^m \prod_{n=1}^\infty E_{p_n}(z/a_n)$ 在 $\C$ 上局部一致收敛为恰以 $0$（$m$ 重）及 $\{a_n\}$ 为零点的整函数。进而，\textbf{任意非零整函数 $f \in \mathcal{O}(\C)$ 皆可分解为}
   \[
     f(z) = e^{g(z)} z^m \prod_{n=1}^{\infty} E_{p_n}\!\left(\frac{z}{a_n}\right),
   \]
@@ -203,7 +203,7 @@ Weierstrass 分解中的指数因子 $e^{g(z)}$ 增长速度不受限制。若�
     \Gamma(s) \coloneqq \int_{0}^{\infty} t^{s-1} e^{-t}\,\dd t.
   \]
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
-    \item \textbf{函数方程与亚纯延拓}：$\Gamma(s+1) = s\Gamma(s)$（特别 $\Gamma(n+1) = n!$），据此可逐带唯一亚纯延拓至全平面 $\C$，全部奇点为非正整数 $s = -n$（$n \in \N$）处的单极点，留数 $\operatorname{Res}(\Gamma, -n) = \frac{(-1)^n}{n!}$。
+    \item \textbf{函数方程与亚纯延拓}：$\Gamma(s+1) = s\Gamma(s)$（特别 $\Gamma(n+1) = n!$），据此可逐带唯一亚纯延拓至全平面 $\C$，全部奇点为非正整数 $s = -n$（$n \in \N_0$）处的单极点，留数 $\operatorname{Res}(\Gamma, -n) = \frac{(-1)^n}{n!}$。
     \item \textbf{Euler 余元（反射）公式与无零点性}：对一切 $s \in \C \setminus \Z$，
     \[
       \Gamma(s)\Gamma(1-s) = \frac{\pi}{\sin(\pi s)}.

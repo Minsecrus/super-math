@@ -171,7 +171,7 @@ $$
 > $$
 > d_H^Z(A, B) \coloneqq \inf\bigl\{\varepsilon > 0 : A \subset U_\varepsilon(B) \text{ 且 } B \subset U_\varepsilon(A)\bigr\}.
 > $$
-> 2. 对任意两个紧度量空间 $X, Y$，定义**Gromov–Hausdorff 距离**为对所有公共度量空间 $Z$ 及等距嵌入 $\iota_X\colon X \hookrightarrow Z,\,\iota_Y\colon Y \hookrightarrow Z$ 取下确界：
+> 2. 对任意两个非空紧度量空间 $X, Y$，定义**Gromov–Hausdorff 距离**为对所有公共度量空间 $Z$ 及等距嵌入 $\iota_X\colon X \hookrightarrow Z,\,\iota_Y\colon Y \hookrightarrow Z$ 取下确界：
 >
 > $$
 > d_{\mathrm{GH}}(X, Y) \coloneqq \inf_{Z,\, \iota_X,\, \iota_Y} d_H^Z\bigl(\iota_X(X), \iota_Y(Y)\bigr). \tag{7.5}
@@ -191,13 +191,13 @@ $$
 > 特别地，若映射 $f\colon X \to Y$ 满足 $\sup_{x,x'} |d_Y(f(x),f(x')) - d_X(x,x')| \le \varepsilon$ 且 $f(X)$ 是 $Y$ 的 $\varepsilon$-网，称 $f$ 为**$\varepsilon$-等距**（或 $\varepsilon$-Gromov–Hausdorff 逼近）。
 
 > [!IMPORTANT] 定理 7.10（$d_{\mathrm{GH}}$ 的对应失真度刻画）
-> 对任意两个紧度量空间 $X, Y$，恒有
+> 对任意两个非空紧度量空间 $X, Y$，恒有
 >
 > $$
 > d_{\mathrm{GH}}(X, Y) = \frac{1}{2} \inf_{R} \operatorname{dis}(R), \tag{7.6}
 > $$
 >
-> 其中下确界取遍 $X$ 与 $Y$ 之间的全部对应关系 $R$。进而，在紧度量空间等距类集合 $\mathcal{M}_{\mathrm{comp}}$ 上，$d_{\mathrm{GH}}$ 构成一个度量，且 $d_{\mathrm{GH}}(X,Y) \ge \frac{1}{2}|\operatorname{diam}(X)-\operatorname{diam}(Y)|$。
+> 其中下确界取遍 $X$ 与 $Y$ 之间的全部对应关系 $R$。进而，在非空紧度量空间等距类集合 $\mathcal{M}_{\mathrm{comp}}$ 上，$d_{\mathrm{GH}}$ 构成一个度量，且 $d_{\mathrm{GH}}(X,Y) \ge \frac{1}{2}|\operatorname{diam}(X)-\operatorname{diam}(Y)|$。
 
 **证明.** **第一步（$\frac{1}{2}\inf_R \operatorname{dis}(R) \le d_{\mathrm{GH}}(X,Y)$）**：设 $X, Y$ 已等距嵌入公共空间 $(Z, d_Z)$ 且 $d_H^Z(X, Y) < r$。定义
 
@@ -286,7 +286,7 @@ $$
 > [!IMPORTANT] 推论 7.12（Ricci 曲率下界流形族的预紧性）
 > 固定维数 $n \ge 2$、曲率下界 $K \in {\mathbb{R}}$ 与直径上界 $D > 0$，记 $\mathcal{M}(n, K, D)$ 为所有满足 $\operatorname{Ric}_g \ge (n-1)K g$ 且 $\operatorname{diam}(M, g) \le D$ 的闭 $n$ 维黎曼流形构成的族。则 $\mathcal{M}(n, K, D)$ 在 Gromov–Hausdorff 拓扑下相对紧。
 
-**证明.** 只需验证一致覆盖数界。对任意 $M \in \mathcal{M}(n, K, D)$ 与 $\varepsilon > 0$，任取 $M$ 中的极大 $\varepsilon$-分离集 $\{x_1, \dots, x_m\}$（即两两间距 $\ge \varepsilon$）。极大性保证 $\{x_1, \dots, x_m\}$ 是 $M$ 的 $\varepsilon$-网；同时半径 $\varepsilon/2$ 的开球 $B(x_i, \varepsilon/2)$ 两两不交，且对每个 $i$ 均有 $B(x_i, D) = M$。记 $v_{n,K}(r)$ 为常截面曲率 $K$ 的 $n$ 维模型空间中半径 $r$ 球的体积。由第 5.3 节的 Bishop–Gromov 体积比较定理，
+**证明.** 只需验证一致覆盖数界。若 $\varepsilon > D$，任意单点即构成 $\varepsilon$-网，取 $N(\varepsilon) = 1$ 即可；故以下设 $0 < \varepsilon \le D$（从而 $\varepsilon/2 < D$）。对任意 $M \in \mathcal{M}(n, K, D)$，任取 $M$ 中的极大 $\varepsilon$-分离集 $\{x_1, \dots, x_m\}$（即两两间距 $\ge \varepsilon$）。极大性保证 $\{x_1, \dots, x_m\}$ 是 $M$ 的 $\varepsilon$-网；同时半径 $\varepsilon/2$ 的开球 $B(x_i, \varepsilon/2)$ 两两不交，且由 $\operatorname{diam}(M) \le D$ 有 $\bar{B}(x_i, D) = M$，从而 $\operatorname{Vol}(B(x_i, D)) = \operatorname{Vol}(M)$。记 $v_{n,K}(r)$ 为常截面曲率 $K$ 的 $n$ 维模型空间中半径 $r$ 球的体积。由第 5.3 节的 Bishop–Gromov 体积比较定理，
 
 $$
 \frac{\operatorname{Vol}\bigl(B(x_i, \varepsilon/2)\bigr)}{\operatorname{Vol}(M)}
@@ -421,12 +421,12 @@ $$
 \end{aligned} \tag{7.10}
 $$
 
-当 $\operatorname{Ric} \ge K g$ 时，(7.10) 给出 $D''(t) + \frac{K}{n}|\dot\gamma|^2 D(t) \le 0$，由 Sturm 比较定理得 $D(t) \ge \sigma^{(1-t)}_{K,n}(|\dot\gamma|)D(0) + \sigma^{(t)}_{K,n}(|\dot\gamma|)D(1)$。要得到精确的系数 $\tau^{(t)}_{K,N}$，还须把 $A(t)$ 按 $\dot\gamma$ 方向与其正交补分解为 $J_t = J^{\parallel}_t J^{\perp}_t$：一维因子 $J^{\parallel}_t$ 关于 $t$ 凹（不受曲率影响），而对 $(n-1)$ 维因子重复上述 Riccati 论证得 $f \coloneqq (J^{\perp}_t)^{1/(n-1)}$ 满足 $f'' + \frac{K|\dot\gamma|^2}{n-1}f \le 0$；当 $n \le N$ 时 $f^{(n-1)/(N-1)}$ 满足同型不等式（常数换为 $\frac{K|\dot\gamma|^2}{N-1}$），再对 $J_t^{1/N} = (J^{\parallel}_t)^{1/N}\bigl((J^{\perp}_t)^{1/(N-1)}\bigr)^{(N-1)/N}$ 用 Hölder 不等式合并，即得 $J_t(x)^{1/N} \ge \tau^{(1-t)}_{K,N}(|\dot\gamma|)J_0(x)^{1/N} + \tau^{(t)}_{K,N}(|\dot\gamma|)J_1(x)^{1/N}$；再代回 Monge–Ampère 关系 $\rho_t(F_t(x))^{-1/N} = \rho_0(x)^{-1/N} J_t(x)^{1/N}$ 并积分，即得 (7.9)（同理对 $\ln J_t = n\ln D$ 求二阶导得 $(\ln J_t)'' \le -K|\dot\gamma|^2$，积分即得 (7.8)）。反之，将熵凸性应用于支集集中在某点 $p$ 极小邻域内的测试测度，沿任意方向 $v \in T_p M$ 作二阶展开即可逐点反推出 $\operatorname{Ric}(v,v) \ge K|v|^2$ 与 $n \le N$。 $\blacksquare$
+当 $\operatorname{Ric} \ge K g$ 时，(7.10) 给出 $D''(t) + \frac{K}{n}|\dot\gamma|^2 D(t) \le 0$，由 Sturm 比较定理得 $D(t) \ge \sigma^{(1-t)}_{K,n}(|\dot\gamma|)D(0) + \sigma^{(t)}_{K,n}(|\dot\gamma|)D(1)$。要得到精确的系数 $\tau^{(t)}_{K,N}$，可将对称矩阵 $U(t)$ 按 $\dot\gamma$ 方向与其正交补分块并按迹分解 $\operatorname{tr} U = U_{\parallel\parallel} + \operatorname{tr} U_\perp$，相应令 $(\ln J^{\parallel}_t)' = U_{\parallel\parallel}$、$(\ln J^{\perp}_t)' = \operatorname{tr} U_\perp$（初值 $J^{\parallel}_0 = J^{\perp}_0 = 1$）使 $J_t = J^{\parallel}_t J^{\perp}_t$：因 $R(t)$ 沿 $\dot\gamma$ 为零且非对角块在 $U^2$ 中贡献非负项，Riccati 方程立给出一维因子 $J^{\parallel}_t$ 关于 $t$ 凹（$U_{\parallel\parallel}' + U_{\parallel\parallel}^2 \le 0$），而对 $(n-1)$ 维块（$n \ge 2$）重复上述论证得 $f \coloneqq (J^{\perp}_t)^{1/(n-1)}$ 满足 $f'' + \frac{K|\dot\gamma|^2}{n-1}f \le 0$；当 $n \le N$ 时 $f^{(n-1)/(N-1)}$ 满足同型不等式（常数换为 $\frac{K|\dot\gamma|^2}{N-1}$），再对 $J_t^{1/N} = (J^{\parallel}_t)^{1/N}\bigl((J^{\perp}_t)^{1/(N-1)}\bigr)^{(N-1)/N}$ 用 Hölder 不等式合并，即得 $J_t(x)^{1/N} \ge \tau^{(1-t)}_{K,N}(|\dot\gamma|)J_0(x)^{1/N} + \tau^{(t)}_{K,N}(|\dot\gamma|)J_1(x)^{1/N}$；再代回 Monge–Ampère 关系 $\rho_t(F_t(x))^{-1/N} = \rho_0(x)^{-1/N} J_t(x)^{1/N}$ 并积分，即得 (7.9)（同理对 $\ln J_t = n\ln D$ 求二阶导得 $(\ln J_t)'' \le -K|\dot\gamma|^2$，积分即得 (7.8)）。反之，将熵凸性应用于支集集中在某点 $p$ 极小邻域内的测试测度，沿任意方向 $v \in T_p M$ 作二阶展开即可逐点反推出 $\operatorname{Ric}(v,v) \ge K|v|^2$ 与 $n \le N$。 $\blacksquare$
 
 这一综合刻画的核心优势在于它在测度 Gromov–Hausdorff 极限下保持稳定，并无需任何光滑性即可推出经典体积与直径比较定理。
 
 > [!IMPORTANT] 定理 7.18（测度 GH 稳定性与非光滑比较定理）
-> 1. **稳定性**：设紧度量测度空间列 $(X_i, d_i, \mathfrak{m}_i)$ 在测度 Gromov–Hausdorff 意义下收敛至 $(X, d, \mathfrak{m})$（即存在 $\varepsilon_i$-等距 $f_i\colon X_i \to X$，$\varepsilon_i \to 0$，使 $(f_i)_*\mathfrak{m}_i \rightharpoonup \mathfrak{m}$ 弱-$*$ 收敛）。若每个 $(X_i, d_i, \mathfrak{m}_i)$ 均满足 $\mathrm{CD}(K, N)$（或 $\mathrm{CD}(K, \infty)$），则极限空间 $(X, d, \mathfrak{m})$ 亦满足 $\mathrm{CD}(K, N)$（或 $\mathrm{CD}(K, \infty)$）。
+> 1. **稳定性**：设紧度量测度空间列 $(X_i, d_i, \mathfrak{m}_i)$ 在测度 Gromov–Hausdorff 意义下收敛至 $(X, d, \mathfrak{m})$（即存在 Borel 可测的 $\varepsilon_i$-等距 $f_i\colon X_i \to X$，$\varepsilon_i \to 0$，使 $(f_i)_*\mathfrak{m}_i \rightharpoonup \mathfrak{m}$ 弱-$*$ 收敛）。若每个 $(X_i, d_i, \mathfrak{m}_i)$ 均满足 $\mathrm{CD}(K, N)$（或 $\mathrm{CD}(K, \infty)$），则极限空间 $(X, d, \mathfrak{m})$ 亦满足 $\mathrm{CD}(K, N)$（或 $\mathrm{CD}(K, \infty)$）。
 > 2. **非光滑 Bishop–Gromov 体积比较**：若 $(X, d, \mathfrak{m})$ 满足 $\mathrm{CD}(0, N)$（$1 < N < \infty$），则对任意 $x \in \operatorname{supp}(\mathfrak{m})$ 及 $0 < r_1 \le r_2$，有
 >
 > $$
@@ -703,7 +703,7 @@ S1:   n=6648 viol=2254 min=-3.55e-15 max=9.7478
 ## 本章习题
 
 1. **7.1** **[基础]**  设 $(X, d)$ 是完备度量空间，且任意两点 $x, y \in X$ 均存在**中点** $m \in X$（满足 $d(x,m) = d(m,y) = \frac{1}{2}d(x,y)$）。证明 $(X, d)$ 是测地空间；再构造一个不完备的长度空间，使其不是测地空间。
-2. **7.2** **[基础]**  对任意紧度量空间 $X$ 与单点空间 $\{\mathrm{pt}\}$，证明 $d_{\mathrm{GH}}(X, \{\mathrm{pt}\}) = \frac{1}{2}\operatorname{diam}(X)$；进而利用对应关系失真度证明平坦环面 $T_\varepsilon = S^1_1 \times S^1_\varepsilon$ 满足
+2. **7.2** **[基础]**  对任意非空紧度量空间 $X$ 与单点空间 $\{\mathrm{pt}\}$，证明 $d_{\mathrm{GH}}(X, \{\mathrm{pt}\}) = \frac{1}{2}\operatorname{diam}(X)$；进而利用对应关系失真度证明平坦环面 $T_\varepsilon = S^1_1 \times S^1_\varepsilon$ 满足
 
 $$
 \frac{\pi}{2}\bigl(\sqrt{1+\varepsilon^2} - 1\bigr)

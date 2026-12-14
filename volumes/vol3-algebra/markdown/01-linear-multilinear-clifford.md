@@ -516,7 +516,7 @@ flowchart LR
 ### 1.3.4 Clifford 代数与 Spin 群初见
 
 > [!NOTE] 定义 1.54（Clifford 代数）
-> 设 $(V, q)$ 是 $k$ 上二次空间，$\beta$ 为 $q(v) = \beta(v,v)$ 的对称双线性型。其 **Clifford 代数**（Clifford algebra）为
+> 设 $(V, q)$ 是任意域 $k$ 上的二次空间，即 $q\colon V \to k$ 满足 $q(\lambda v) = \lambda^2 q(v)$ 且极化 $B_q(u, v) \coloneqq q(u+v) - q(u) - q(v)$ 为对称双线性型（$\operatorname{char} k \ne 2$ 时 $B_q = 2\beta$，$q(v) = \beta(v, v)$）。其 **Clifford 代数**（Clifford algebra）为
 >
 > $$
 > \operatorname{C\ell}(V, q) = T(V)/(v \otimes v - q(v)\cdot 1 : v \in V).
@@ -524,10 +524,10 @@ flowchart LR
 >
 >   它满足泛性质：若 $A$ 是结合 $k$-代数，线性映射 $f\colon V \to A$ 满足 $f(v)^2 = q(v)\cdot 1$，则 $f$ 唯一延拓为代数同态 $\operatorname{C\ell}(V, q) \to A$。
 
-在 $\operatorname{C\ell}(V, q)$ 中，$uv + vu = q(u+v) - q(u) - q(v) = 2\beta(u, v)$，于是正交向量反交换（在黎曼与旋量几何中，如卷四·第 16 章，常取 $q = -g$ 使 $v \cdot w + w \cdot v = -2g(v, w)$）。$q = 0$ 时 $\operatorname{C\ell}(V, 0) = \bigwedge V$，一般的 $\operatorname{C\ell}(V,q)$ 可看作外代数的形变。定义关系 $v \otimes v - q(v)$ 位于偶次部分，故理想对 $T(V) = T^{\mathrm{even}} \oplus T^{\mathrm{odd}}$ 齐次，得到 ${\mathbb{Z}}/2$-分次 $\operatorname{C\ell} = \operatorname{C\ell}^0 \oplus \operatorname{C\ell}^1$，$\operatorname{C\ell}^a\operatorname{C\ell}^b \subseteq \operatorname{C\ell}^{a+b}$。
+在 $\operatorname{C\ell}(V, q)$ 中，$uv + vu = q(u+v) - q(u) - q(v) = B_q(u, v)$（$\operatorname{char} k \ne 2$ 时即 $2\beta(u, v)$），于是正交向量（$B_q(u, v) = 0$）反交换（在黎曼与旋量几何中，如卷四·第 16 章，常取 $q = -g$ 使 $v \cdot w + w \cdot v = -2g(v, w)$）。$q = 0$ 时 $\operatorname{C\ell}(V, 0) = \bigwedge V$，一般的 $\operatorname{C\ell}(V,q)$ 可看作外代数的形变。定义关系 $v \otimes v - q(v)$ 位于偶次部分，故理想对 $T(V) = T^{\mathrm{even}} \oplus T^{\mathrm{odd}}$ 齐次，得到 ${\mathbb{Z}}/2$-分次 $\operatorname{C\ell} = \operatorname{C\ell}^0 \oplus \operatorname{C\ell}^1$，$\operatorname{C\ell}^a\operatorname{C\ell}^b \subseteq \operatorname{C\ell}^{a+b}$。
 
 > [!IMPORTANT] 定理 1.55（Clifford 代数的基）
-> 设 $e_1, \dots, e_n$ 是 $(V, q)$ 的正交基（$\operatorname{char} k \ne 2$ 时由定理 1.29 存在），$a_i = q(e_i)$。则 $\{e_I = e_{i_1}\cdots e_{i_j} : i_1 < \dots < i_j\}$（$e_\varnothing = 1$）是 $\operatorname{C\ell}(V, q)$ 的基。特别地 $\dim\operatorname{C\ell}(V, q) = 2^n$，$V \to \operatorname{C\ell}(V,q)$ 单射，$\dim\operatorname{C\ell}^0 = \dim\operatorname{C\ell}^1 = 2^{n-1}$（$n \ge 1$）。
+> 设 $e_1, \dots, e_n$ 是 $(V, q)$ 关于 $B_q$ 的正交基（即 $i \ne j$ 时 $B_q(e_i, e_j) = 0$；$\operatorname{char} k \ne 2$ 时由定理 1.29 存在），$a_i = q(e_i)$。则 $\{e_I = e_{i_1}\cdots e_{i_j} : i_1 < \dots < i_j\}$（$e_\varnothing = 1$）是 $\operatorname{C\ell}(V, q)$ 的基。特别地 $\dim\operatorname{C\ell}(V, q) = 2^n$，$V \to \operatorname{C\ell}(V,q)$ 单射，$\dim\operatorname{C\ell}^0 = \dim\operatorname{C\ell}^1 = 2^{n-1}$（$n \ge 1$）。
 
 **证明.** 由 $e_i^2 = a_i$ 与 $e_ie_j = -e_je_i$（$i \ne j$），任一单项式可重排、约化为某个 $\pm(\prod a)\, e_I$，故 $\{e_I\}$ 张成。为证线性无关，取以 $\{\varepsilon_I : I \subseteq \{1, \dots, n\}\}$ 为基的 $2^n$ 维空间 $\Lambda$，记 $s_i(I) = \#\{j \in I : j < i\}$，定义 $\gamma_i \in \operatorname{End}_k(\Lambda)$：
   

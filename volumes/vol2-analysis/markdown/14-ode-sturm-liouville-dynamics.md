@@ -257,7 +257,7 @@ $$
 > 设 $f \in C^r(U, \mathbb{R}^n)$（$r \ge 1$），$f(x^*) = 0$。则在 $x^*$ 某小邻域 $V$ 内：
 >
 > 1. 存在唯一的局部 $C^r$ **稳定流形** $W_{\mathrm{loc}}^s(x^*) = \{x \in V \mid \forall t \ge 0,\; \varphi_t(x) \in V \text{ 且 } \varphi_t(x) \to x^*\}$（相切于 $E^s$）与唯一的局部 $C^r$ **不稳定流形** $W_{\mathrm{loc}}^u(x^*)$（时间反演定义，相切于 $E^u$），且流在其上呈指数收缩/扩张；
-> 2. 存在局部 $C^r$ 不变**中心流形** $W_{\mathrm{loc}}^c(x^*)$ 在 $x^*$ 处相切于 $E^c$（$W_{\mathrm{loc}}^c$ 一般**不唯一**）。当 $E^u = \{0\}$ 时，原点在原系统中的稳定性完全等价于流限制在低维中心流形 $W_{\mathrm{loc}}^c$ 上的稳定性（中心流形约化原理）。
+> 2. 当 $r < \infty$ 时，存在局部 $C^r$ 不变**中心流形** $W_{\mathrm{loc}}^c(x^*)$ 在 $x^*$ 处相切于 $E^c$（$W_{\mathrm{loc}}^c$ 一般**不唯一**；若 $f \in C^\infty$，则对每个有限 $k \ge 1$ 存在依赖 $k$ 的邻域 $V_k$ 上的 $C^k$ 中心流形，但未必存在局部 $C^\infty$ 中心流形）。当 $E^u = \{0\}$ 时，$x^*$ 在原系统中的稳定性完全等价于流限制在低维中心流形 $W_{\mathrm{loc}}^c$ 上的稳定性（中心流形约化原理）。
 
 #### 例 14.9（中心流形的非唯一性）
 
@@ -459,7 +459,7 @@ $$
 h_{\mathrm{top}}(f) \coloneqq \lim_{\varepsilon \to 0^+} \limsup_{n \to \infty} \frac{1}{n} \ln s(n, \varepsilon).
 $$
 
-直观而言，拓扑熵量化了随时间流逝能分辨出的不同轨道数目的指数增长率：对移位映射有 $h_{\mathrm{top}}(\sigma|_{\Sigma_2}) = \ln 2$；对 Arnold 猫映射有 $h_{\mathrm{top}}(f_A) = \ln\lambda_+ = \chi_+ = \ln\frac{3+\sqrt{5}}{2}$——这也是 Pesin 熵公式（对光滑保测系统，测度熵等于正 Lyapunov 指数之和；测度熵与变分原理详见第 19 章定义 19.14 与定理 19.15）的典型例子。
+直观而言，拓扑熵量化了随时间流逝能分辨出的不同轨道数目的指数增长率：对移位映射有 $h_{\mathrm{top}}(\sigma|_{\Sigma_2}) = \ln 2$；对 Arnold 猫映射有 $h_{\mathrm{top}}(f_A) = \ln\lambda_+ = \chi_+ = \ln\frac{3+\sqrt{5}}{2}$——这也是 Pesin 熵公式（对紧流形上 $C^2$ 微分同胚与关于黎曼体积绝对连续的不变概率测度 $\mu$，有 $h_\mu(f) = \int \sum_{\chi_i(x) > 0} \chi_i(x) m_i(x)\,\mathrm{d}\mu(x)$；测度熵与变分原理详见第 19 章定义 19.14 与定理 19.15）的典型例子。
 
 ### 14.3.3 保守哈密顿系统的 KAM 环面保持理论掠影
 
@@ -472,13 +472,13 @@ $$
 时，经典摄动级数展开中不可避免地出现形如 $\frac{1}{i k \cdot \omega(I)}$（$k \in \mathbb{Z}^n \setminus \{0\}$）的**小分母**（small divisors）——共振频率 $k \cdot \omega = 0$ 在相空间中稠密，曾使天体力学长期稳定性问题长期悬而未决。
 
 > [!IMPORTANT] 定理 14.19（KAM 环面保持定理（Kolmogorov–Arnold–Moser））
-> 设解析哈密顿量 $H_0$ 在有界开域 $D \subset \mathbb{R}^n$ 上满足非退化扭转条件 $\det\!\bigl(\frac{\partial^2 H_0}{\partial I^2}\bigr) \neq 0$，并记满足 **Diophantine 无理条件**
+> 设 $H_0(I)$ 与微扰 $H_1(I, \theta)$ 在有界开域 $D \subset \mathbb{R}^n$ 闭包 $\overline{D} \times \mathbb{T}^n$ 的某邻域上实解析，且 $H_0$ 在 $\overline{D}$ 上满足非退化扭转条件 $\det\!\bigl(\frac{\partial^2 H_0}{\partial I^2}\bigr) \neq 0$。固定 $\tau > n - 1$，对 $\gamma > 0$ 记满足 **Diophantine 无理条件**与边界距条件
 >
 > $$
-> |k \cdot \omega(I)| \ge \frac{\gamma}{|k|^\tau} \qquad (\forall k \in \mathbb{Z}^n \setminus \{0\},\; \tau > n - 1,\; \gamma > 0)
+> |k \cdot \omega(I)| \ge \frac{\gamma}{|k|^\tau} \quad (\forall k \in \mathbb{Z}^n \setminus \{0\}), \qquad \operatorname{dist}(I, \partial D) \ge \gamma
 > $$
 >
->   的强非共振作用集为 $D_\gamma$。则存在 $\varepsilon_0(\gamma) > 0$，使得对一切 $|\varepsilon| < \varepsilon_0(\gamma)$，所有对应 $I \in D_\gamma$ 的未微扰环面仅发生微小光滑形变而保持为微扰系统的不变准周期环面；被共振破坏的环面集合测度随 $\varepsilon \to 0$ 趋于零。
+>   的强非共振作用集为 $D_\gamma \subseteq D$。则存在 $\varepsilon_0(\gamma) > 0$，使得对一切 $|\varepsilon| < \varepsilon_0(\gamma)$，所有对应 $I \in D_\gamma$ 的未微扰环面仅发生微小光滑形变而保持为微扰系统的不变准周期环面；且随着 $\gamma \to 0^+$（相应 $\varepsilon \to 0$），被共振破坏或邻近边界的环面集合测度趋于零。
 
 KAM 理论通过二次收敛的 Newton–Nash 迭代控制小分母发散，揭示了保守相空间的混合结构：共振区域附近可能出现 Smale 马蹄与 Arnold 扩散等混沌现象，而正 Lebesgue 测度的 Cantor 环面家族则保持稳定。
 

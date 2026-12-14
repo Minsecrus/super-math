@@ -45,7 +45,7 @@ $$
 > [!IMPORTANT] 定理 3.3（Brouwer 不动点定理）
 > 二维闭圆盘 $D^2$ 到自身的任意连续映射 $f : D^2 \to D^2$ 必至少有一个不动点（即存在 $x \in D^2$ 使 $f(x) = x$）。
 
-**证明.** 反证法：假设存在连续映射 $f : D^2 \to D^2$ 对一切 $x \in D^2$ 均有 $f(x) \neq x$。对任意 $x \in D^2$，从 $f(x)$ 出发过 $x$ 作射线，交圆盘边界 $S^1$ 于唯一一点 $r(x)$。易见 $r : D^2 \to S^1$ 连续，且对边界上每一点 $x \in S^1$ 均有 $r(x) = x$。记边界嵌入为 $i : S^1 \hookrightarrow D^2$，则 $r \circ i = \mathrm{id}_{S^1}$（即 $i$ 在 $\mathbf{Top}$ 中是分裂单态射）。
+**证明.** 反证法：假设存在连续映射 $f : D^2 \to D^2$ 对一切 $x \in D^2$ 均有 $f(x) \neq x$。对任意 $x \in D^2$，从 $x$ 出发沿 $x - f(x)$ 方向作射线，交圆盘边界 $S^1$ 于唯一一点 $r(x)$。易见 $r : D^2 \to S^1$ 连续，且对边界上每一点 $x \in S^1$ 均有 $r(x) = x$。记边界嵌入为 $i : S^1 \hookrightarrow D^2$，则 $r \circ i = \mathrm{id}_{S^1}$（即 $i$ 在 $\mathbf{Top}$ 中是分裂单态射）。
 
   在 $S^1$ 上任取基点 $x_0$，将 $i$ 与 $r$ 视为带基点拓扑空间范畴 $\mathbf{Top}_*$ 中的态射，对其施加基本群函子 $\pi_1 : \mathbf{Top}_* \to \mathbf{Grp}$：
   
@@ -254,7 +254,7 @@ $$ $\blacksquare$
   平行的函子 $\longleftrightarrow$ **自然同构**；
   两个范畴 $\longleftrightarrow$ **范畴的等价**。
 
-为何“范畴的同构”（$G \circ F = \mathrm{id}_{\mathcal{C}}$ 且 $F \circ G = \mathrm{id}_{\mathcal{D}}$）过于严苛？考察集合与*部分函数*的范畴 $\mathbf{Set}_\partial$ 与带基点集合范畴 $\mathbf{Set}_*$：加基点函子 $(-)_+ : \mathbf{Set}_\partial \to \mathbf{Set}_*$ 与忘基点函子 $U : \mathbf{Set}_* \to \mathbf{Set}_\partial$ 满足 $U(-)_+ = \mathrm{id}_{\mathbf{Set}_\partial}$，但另一边 $(U-)_+$ 把 $(X, x)$ 变成了 $(X \setminus \{x\} \cup \{*\}, *)$——它与 $(X, x)$ *自然同构*，却并不*严格相等*。将严格等式放松为自然同构，便得到范畴论中最核心的“相同”概念：
+为何“范畴的同构”（$G \circ F = \mathrm{id}_{\mathcal{C}}$ 且 $F \circ G = \mathrm{id}_{\mathcal{D}}$）过于严苛？考察集合与*部分函数*的范畴 $\mathbf{Set}_\partial$ 与带基点集合范畴 $\mathbf{Set}_*$：加基点函子 $(-)_+ : \mathbf{Set}_\partial \to \mathbf{Set}_*$（$X_+ \coloneqq (X \sqcup \{*\}, *)$）与去基点函子 $U : \mathbf{Set}_* \to \mathbf{Set}_\partial$（$U(X, x) \coloneqq X \setminus \{x\}$）满足 $U(-)_+ \cong \mathrm{id}_{\mathbf{Set}_\partial}$，而 $(U-)_+$ 把 $(X, x)$ 映为 $\bigl((X \setminus \{x\}) \sqcup \{*\}, *\bigr)$——它与 $(X, x)$ *自然同构*，却并不*严格相等*。将严格等式放松为自然同构，便得到范畴论中最核心的“相同”概念：
 
 > [!NOTE] 定义 3.12（范畴的等价与骨架）
 > 1. 范畴 $\mathcal{C}$ 与 $\mathcal{D}$ 之间的一个**等价**（equivalence of categories）是一对函子 $F : \mathcal{C} \rightleftarrows \mathcal{D} : G$ 连同两个自然同构

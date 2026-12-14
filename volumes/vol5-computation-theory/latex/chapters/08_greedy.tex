@@ -278,7 +278,7 @@ $\mathcal{I}$ 中的成员称为\term{独立集}，其余子集称为相关集�
 设 $f:2^E\to\R_{\ge 0}$ 为归一化单调次模函数，$|E|\ge k\ge 1$。考虑基数约束贪心算法：置 $S_0=\emptyset$，对 $i=0,\dots,k-1$ 选取 $e_{i+1}\in\arg\max_{e\in E\setminus S_i}\Delta_e(S_i)$ 并令 $S_{i+1}=S_i\cup\{e_{i+1}\}$。记 $\mathrm{OPT}\coloneqq\max_{|S|\le k} f(S)$，则必有
 \begin{equation}\label{eq:ch8-submod-bound}
   f(S_k) \ge \left(1 - \left(1 - \frac{1}{k}\right)^k\right)\mathrm{OPT}
-         > \left(1 - \frac{1}{e}\right)\mathrm{OPT}.
+         \ge \left(1 - \frac{1}{e}\right)\mathrm{OPT}.
 \end{equation}
 \end{theorem}
 
@@ -291,7 +291,7 @@ $\mathcal{I}$ 中的成员称为\term{独立集}，其余子集称为相关集�
         \le f(S_i) + k\,\Delta_{e_{i+1}}(S_i)
         = f(S_i) + k\bigl(f(S_{i+1}) - f(S_i)\bigr).
 \end{align*}
-记残差 $\delta_i \coloneqq f(O) - f(S_i)$，上式改写为 $\delta_i - \delta_{i+1} \ge \frac{1}{k}\delta_i$，即 $\delta_{i+1}\le (1-\frac{1}{k})\delta_i$。从 $\delta_0=f(O)-f(\emptyset)=\mathrm{OPT}$ 迭代 $k$ 步得 $\delta_k \le (1-\frac{1}{k})^k \mathrm{OPT}$，结合初等严格不等式 $(1-\frac{1}{k})^k < e^{-1}$ 即得 \eqref{eq:ch8-submod-bound}。
+记残差 $\delta_i \coloneqq f(O) - f(S_i)$，上式改写为 $\delta_i - \delta_{i+1} \ge \frac{1}{k}\delta_i$，即 $\delta_{i+1}\le (1-\frac{1}{k})\delta_i$。从 $\delta_0=f(O)-f(\emptyset)=\mathrm{OPT}$ 迭代 $k$ 步得 $\delta_k \le (1-\frac{1}{k})^k \mathrm{OPT}$，结合初等严格不等式 $(1-\frac{1}{k})^k < e^{-1}$ 即得 \eqref{eq:ch8-submod-bound}（且当 $\mathrm{OPT}>0$ 时末处不等式严格成立）。
 \end{proof}
 
 这一 $1-1/e\approx 0.6321$ 常数在两种意义下均不可改进：在值神谕模型下，任何达到 $(1-1/e+\varepsilon)$-近似的算法都需要指数次查询；在计算复杂度层面，对最大 $k$-覆盖问题实现 $(1-1/e+\varepsilon)$-近似将导致 $\cP=\cNP$。

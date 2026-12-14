@@ -70,18 +70,17 @@ $$
 
 $$
 \angle d'cb = \angle d'ab = \angle dab, \quad
-  \angle cd'b = \angle cab, \quad
-  \angle bd'a = \angle bca = \alpha.
+  \angle cd'a = \angle cba.
 $$
 
-由于 $d$ 在线段 $ad'$ 内部，三角形外角大于不相邻内角，给出严格不等式：
+由于 $d$ 严格位于线段 $ad'$ 内部，射线 $cd'$ 落在 $\angle dcb$ 内部，且 $\angle cda$ 是 $\triangle cdd'$ 在顶点 $d$ 处的外角，于是得到严格不等式：
 
 $$
 \angle dcb > \angle d'cb = \angle dab, \quad
-  \angle cdb > \angle cd'b = \angle cab,
+  \angle cda > \angle cd'a = \angle cba,
 $$
 
-同理延长 $bd$ 交圆 $C$ 得 $\angle dca > \angle dba$ 与 $\angle cda > \angle cba$；另外原角 $\angle cad = \angle cab + \angle dab$ 严格大于其两分量，原角 $\angle cbd = \angle cba + \angle dba$ 亦然。汇总可见：翻转后新三角形 $\triangle acd$ 与 $\triangle bcd$ 的六个内角中，每一个都严格大于翻转前 $\triangle abc$ 与 $\triangle abd$ 六个内角中的某一个。因此六元组中的最小角在翻转后严格增大，整个剖分 $T$ 的排序角向量按字典序严格上升。
+同理延长 $bd$ 交圆 $C$ 得 $\angle dca > \angle dba$ 与 $\angle cdb > \angle cab$；另外原角 $\angle cad = \angle cab + \angle dab$ 严格大于其两分量，原角 $\angle cbd = \angle cba + \angle dba$ 亦然。汇总可见：翻转后新三角形 $\triangle acd$ 与 $\triangle bcd$ 的六个内角中，每一个都严格大于翻转前 $\triangle abc$ 与 $\triangle abd$ 六个内角中的某一个。因此六元组中的最小角在翻转后严格增大，整个剖分 $T$ 的排序角向量按字典序严格上升。
 
 **第二步（全局最优性与终止性）**：将平面点 $p=(x,y)\in{\mathbb{R}}^2$ 提升至三维标准抛物面 $\tilde{p} = (x,y,x^2+y^2)\in{\mathbb{R}}^3$。简单代数展开表明，平面圆方程 $(x-x_0)^2+(y-y_0)^2=r^2$ 恰对应于三维平面 $z = 2x_0 x + 2y_0 y + (r^2-x_0^2-y_0^2)$ 与抛物面的截线，且点 $d$ 在 $\triangle abc$ 外接圆内部当且仅当提升点 $\tilde{d}$ 严格位于空间三角形 $\triangle \tilde{a}\tilde{b}\tilde{c}$ 所在平面的下方。于是对非法边 $ab$ 执行边翻转后，空间多面体曲面在四边形 $acbd$ 上方的区域严格向下凹降，其与固定参考底面间围成的三维体积严格减少。由于有限点集的三角剖分总数有限，持续翻转非法边不会循环，必在有限步内终止于无任何非法边的局部 Delaunay 剖分。最后，由抛物面下凸包（lower convex hull）的唯一性知：局部无非法边等价于全局空外接圆准则，亦即唯一的 Delaunay 剖分 $\mathrm{Del}(P)$。故任意剖分经若干次严格增大字典序角向量的翻转必到达 $\mathrm{Del}(P)$，证毕。 $\blacksquare$
 

@@ -136,7 +136,7 @@ $$
 
 **证明.** 对任意 $c \in \mathcal{C}$，因为 $K$ 全忠实，态射 $Kx \to Kc$ 与态射 $x \to c$ 一一对应，故 $K$ 诱导出切片范畴与逗号范畴的同构 $\mathcal{C}/c \xrightarrow{\cong} (K \downarrow Kc)$，且与到 $\mathcal{C}$ 的投影相容。而切片范畴 $\mathcal{C}/c$ 拥有终对象 $\mathrm{id}_c \colon c \to c$。任意带终对象的图表的余极限就在终对象处取值（即余极限余锥在终对象处的腿是同构）。对照式 (8.1)，该腿恰好就是 $\eta_c = \lambda^{Kc}_{\mathrm{id}_{Kc}} \colon Fc \xrightarrow{\cong} \operatorname{Lan}_K F(Kc)$。 $\blacksquare$
 
-此外，逐点 Kan 扩张还具有深刻的保持性刻画：**左伴随保持一切左 Kan 扩张**；而在局部小范畴 $\mathcal{E}$ 中，右 Kan 扩张 $(\operatorname{Ran}_K F, \varepsilon)$ 是逐点的，当且仅当它被所有协变可表函子 $\mathcal{E}(e, -)$ 保持（对偶地，左 Kan 扩张是逐点的，当且仅当它被所有逆变可表函子 $\mathcal{E}(-, e)$ 保持）。在绝大多数实际应用中，发挥实质作用的均为逐点 Kan 扩张。
+此外，逐点 Kan 扩张还具有深刻的保持性刻画：**左伴随保持一切左 Kan 扩张**；而在局部小范畴 $\mathcal{E}$ 中，右 Kan 扩张 $(\operatorname{Ran}_K F, \varepsilon)$ 是逐点的，当且仅当它被所有协变可表函子 $\mathcal{E}(e, -) \colon \mathcal{E} \to \mathbf{Set}$ 保持（对偶地，左 Kan 扩张是逐点的，当且仅当所有逆变可表函子 $\mathcal{E}(-, e) \colon \mathcal{E}^{\mathrm{op}} \to \mathbf{Set}$ 均将其映为 $\mathbf{Set}$ 中的右 Kan 扩张，亦即被 $\mathcal{E}(-, e) \colon \mathcal{E} \to \mathbf{Set}^{\mathrm{op}}$ 保持）。在绝大多数实际应用中，发挥实质作用的均为逐点 Kan 扩张。
 
 ## 8.2 端、余端与“忍者米田引理”
 
@@ -224,18 +224,19 @@ flowchart LR
 ### 8.2.2 Fubini 定理、忍者米田引理与 Kan 扩张的积分公式
 
 > [!IMPORTANT] 定理 8.8（端与余端的 Fubini 定理）
-> 设 $F \colon \mathcal{C}^{\mathrm{op}} \times \mathcal{C} \times \mathcal{E}^{\mathrm{op}} \times \mathcal{E} \to \mathcal{D}$ 为函子。只要以下诸端（或余端）之一存在，其余亦存在且存在典范自然同构：
+> 设 $F \colon \mathcal{C}^{\mathrm{op}} \times \mathcal{C} \times \mathcal{E}^{\mathrm{op}} \times \mathcal{E} \to \mathcal{D}$ 为函子。若对一切 $c, c' \in \mathcal{C}$ 内层端 $\int_{e \in \mathcal{E}} F(c, c', e, e)$ 存在，且对一切 $e, e' \in \mathcal{E}$ 内层端 $\int_{c \in \mathcal{C}} F(c, c, e, e')$ 存在（特别地，当 $\mathcal{C}, \mathcal{E}$ 小且 $\mathcal{D}$ 完备时自动满足），则下式三个端只要有一个存在，其余亦存在且存在典范自然同构：
 >
 > $$
-> \int_{c \in \mathcal{C}} \int_{e \in \mathcal{E}} F(c,c,e,e) \cong \int_{(c,e) \in \mathcal{C}\times\mathcal{E}} F(c,c,e,e) \cong \int_{e \in \mathcal{E}} \int_{c \in \mathcal{C}} F(c,c,e,e),
+> \int_{c \in \mathcal{C}} \int_{e \in \mathcal{E}} F(c,c,e,e) \cong \int_{(c,e) \in \mathcal{C}\times\mathcal{E}} F(c,c,e,e) \cong \int_{e \in \mathcal{E}} \int_{c \in \mathcal{C}} F(c,c,e,e).
 > $$
 >
+> 对偶地，若对应内层余端均存在（如 $\mathcal{C}, \mathcal{E}$ 小且 $\mathcal{D}$ 余完备），则下式三个余端只要有一个存在，其余亦存在且存在典范自然同构：
 >
 > $$
 > \int^{c \in \mathcal{C}} \int^{e \in \mathcal{E}} F(c,c,e,e) \cong \int^{(c,e) \in \mathcal{C}\times\mathcal{E}} F(c,c,e,e) \cong \int^{e \in \mathcal{E}} \int^{c \in \mathcal{C}} F(c,c,e,e).
 > $$
 
-**证明思路.** 当 $\mathcal{D}$ 具有余幂（张量）$S \otimes D \coloneqq \coprod_{s \in S} D$ 时，可以证明取端函子 $\int_{\mathcal{C}} \colon \operatorname{Fun}(\mathcal{C}^{\mathrm{op}} \times \mathcal{C}, \mathcal{D}) \to \mathcal{D}$ 以函子 $H_{\mathcal{C}}(D) = \mathcal{C}(-, -) \otimes D$ 为左伴随。由余积的交换与结合律显然有 $H_{\mathcal{C} \times \mathcal{E}} \cong H_{\mathcal{C}} \circ H_{\mathcal{E}} \cong H_{\mathcal{E}} \circ H_{\mathcal{C}}$，根据右伴随的唯一性立得三个取端函子自然同构（余端完全对偶）。 $\blacksquare$
+**证明思路.** 按端的泛性质，从任意对象 $D \in \mathcal{D}$ 到内层端函子 $(c, c') \mapsto \int_{e \in \mathcal{E}} F(c, c', e, e)$ 的楔族 $(\alpha_c \colon D \to \int_e F(c, c, e, e))_{c \in \mathcal{C}}$，经与投影 $\pi_e$ 复合，恰好一一对应于同时关于 $c$ 与 $e$ 满足双自然性的楔族 $(\beta_{c,e} \colon D \to F(c, c, e, e))$——即 $F$ 在 $\mathcal{C} \times \mathcal{E}$ 上的楔。因此二者的楔范畴同构，其终对象（端）同存且典范同构；对另一累次端对称即得（当 $\mathcal{C}, \mathcal{E}$ 小且 $\mathcal{D}$ 完备具余幂 $S \otimes D \coloneqq \coprod_{s \in S} D$ 时，亦可由取端函子的左伴随 $H_{\mathcal{C}}(D) = \mathcal{C}(-, -) \otimes D$ 与右伴随唯一性直接推出；余端完全对偶）。 $\blacksquare$
 
 > [!IMPORTANT] 定理 8.9（忍者米田引理（Ninja Yoneda Lemma））
 > 对局部小范畴 $\mathcal{C}$ 上任意逆变函子 $K \colon \mathcal{C}^{\mathrm{op}} \to \mathbf{Set}$ 与协变函子 $H \colon \mathcal{C} \to \mathbf{Set}$，存在关于 $x \in \mathcal{C}$ 自然的同构：

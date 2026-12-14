@@ -328,7 +328,7 @@ $\mathbf{qCat}$、$\mathbf{CSS}$、Segal 范畴与笛卡尔纤维化宇宙均满
 > \mathrm{Map}_{\mathcal{X}}(X, \mathcal{U}_\kappa) \;\xrightarrow{\;\sim\;}\; (\mathcal{X}/X)^{\simeq}_{\kappa}
 > $$
 >
->   （右端为 $X$ 上相对 $\kappa$-紧态射构成的极大 $\infty$-群胚，即高阶纤维丛/依值类型族）。更重要的是，万有族 $\tilde{\mathcal{U}}_\kappa \to \mathcal{U}_\kappa$ 自动满足**单价性**（univalence）：两个纤维之间的等价空间与底空间 $\mathcal{U}_\kappa$ 上的路径空间等价。由此（结合严格化定理），**每一个 Grothendieck $\infty$-Topos 都是配备单价宇宙的同伦类型论（HoTT）的完备语义模型**。
+>   （右端为 $X$ 上相对 $\kappa$-紧态射构成的极大 $\infty$-群胚，即高阶纤维丛/依值类型族）。更重要的是，万有族 $\tilde{\mathcal{U}}_\kappa \to \mathcal{U}_\kappa$ 自动满足**单价性**（univalence）：两个纤维之间的等价空间与底空间 $\mathcal{U}_\kappa$ 上的路径空间等价。由此（取强不可达基数 $\kappa$ 以保证宇宙对 $\Pi$-类型封闭，并结合严格化定理），**每一个 Grothendieck $\infty$-Topos 都是配备单价宇宙的同伦类型论（HoTT）的可靠语义模型**。
 
 ### 18.4.3 可表示 $\infty$-范畴、对称幺半 $\infty$-范畴与 $(\infty, n)$-范畴展望
 

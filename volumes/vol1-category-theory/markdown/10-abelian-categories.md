@@ -149,7 +149,7 @@ flowchart LR
   
 - $\mathbf{Ab}$（阿贝尔群）、$\mathbf{Mod}_R$（环 $R$ 上的左模）、$\mathbf{Vect}_k$（域 $k$ 上的向量空间）与 $\mathbf{Mat}_k$（自然数与 $k$-矩阵范畴）都是加性范畴；任意带单位元环 $R$ 视为单对象预加性范畴（态射集为 $R$，复合为乘法），但一般不具备非平凡直和，故未必是加性范畴。
 - $\mathbf{Grp}$（所有群）虽有零对象 $\{e\}$，但二元积 $G \times H$ 与二元余积（自由积 $G * H$）并不同构，且两个群同态之和未必是群同态，因此 $\mathbf{Grp}$ **不是**加性范畴。
-- 有限生成自由 $R$-模范畴 $\mathbf{Free}_R^{\mathrm{fg}}$ 是加性范畴，但当 $R$ 不是域时它一般缺少核或余核（例如在主理想整环 $\mathbb{Z}$ 上，虽有全部核，但映射 $\mathbb{Z} \xrightarrow{\cdot 2} \mathbb{Z}$ 的余核 $\mathbb{Z}/2\mathbb{Z}$ 不是自由模）。
+- 有限生成自由 $R$-模范畴 $\mathbf{Free}_R^{\mathrm{fg}}$ 是加性范畴，但当 $R$ 不是域时一般不是阿贝尔范畴：例如取 $R = \mathbb{Z}/4\mathbb{Z}$，映射 $\mathbb{Z}/4\mathbb{Z} \xrightarrow{\cdot 2} \mathbb{Z}/4\mathbb{Z}$ 在其中既无核亦无余核（若核为 $R^r$，施加 $\operatorname{Hom}_R(R, -)$ 即得 $R^r \cong \mathbb{Z}/2\mathbb{Z}$，与 $4^r \neq 2$ 矛盾；由自对偶性 $\operatorname{Hom}_R(-, R)$ 亦无余核）；而在主理想整环 $\mathbb{Z}$ 上，$\mathbf{Free}_\mathbb{Z}^{\mathrm{fg}}$ 实际上拥有全部核与全部余核（$\mathbb{Z} \xrightarrow{\cdot 2} \mathbb{Z}$ 在其中的余核为 $0$ 而非 $\mathbb{Z}/2\mathbb{Z}$，一般映射的余核是其 $\mathbf{Ab}$-余核商去挠子群后的自由部分），但它违背下节的公理 (AB3)。
 
 ## 10.2 核、余核与阿贝尔范畴公理
 

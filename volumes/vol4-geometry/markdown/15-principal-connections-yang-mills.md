@@ -513,7 +513,7 @@ $$
 > 2. Hitchin 方程 (15.21) 的解 $(A,\Phi)$ 模去酉规范变换；
 > 3. $E$ 上的完全可约平坦 $\mathrm{GL}_r({\mathbb{C}})$-联络 $\nabla \coloneqq \mathrm{d}_A + \Phi + \Phi^{*_h}$（等价于基本群的半单复表示 $\rho\colon\pi_1(\Sigma_g)\to\mathrm{GL}_r({\mathbb{C}})$）。
 
-直接验证 $\nabla^2 = (F_A + [\Phi,\Phi^{*_h}]) + \mathrm{d}'_A\Phi^{*_h} + \bar{\partial}_A\Phi = 0$ 即见 Hitchin 方程正是 $\nabla$ 平坦的充要条件。进一步，取 Higgs 场特征多项式系数诱导出**Hitchin 纤维化** $\mathcal{M}_{\mathrm{Higgs}} \to \bigoplus_{j=1}^r H^0(\Sigma_g, K_{\Sigma_g}^{\otimes j})$，赋予 Higgs 丛模空间以超 Kähler 度规与代数完全可积系统结构，将规范场论、辛几何与表示簇深层融为一体。
+在 $\Sigma_g$ 上直接展开得 $\nabla^2 = (F_A + [\Phi,\Phi^{*_h}]) + (\mathrm{d}'_A\Phi^{*_h} + \bar{\partial}_A\Phi)$；结合调和度规条件 $\mathrm{d}_A^*(\Phi+\Phi^{*_h})=0$（等价于 $\mathrm{d}'_A\Phi^{*_h}-\bar{\partial}_A\Phi=0$），即见 Hitchin 方程等价于 $\nabla$ 平坦且度规 $h$ 调和（特别地，由 $\bar{\partial}_A\Phi=0$ 取共轭立得 $\mathrm{d}'_A\Phi^{*_h}=0$，故 Hitchin 解必给出平坦联络）。进一步，取 Higgs 场特征多项式系数诱导出**Hitchin 纤维化** $\mathcal{M}_{\mathrm{Higgs}} \to \bigoplus_{j=1}^r H^0(\Sigma_g, K_{\Sigma_g}^{\otimes j})$，赋予 Higgs 丛模空间以超 Kähler 度规与代数完全可积系统结构，将规范场论、辛几何与表示簇深层融为一体。
 
 > [!NOTE] 无坐标整体观、局部规范势与跨章贯通
 > 主丛联络展现了一个贯通全卷的双重框架：
@@ -644,7 +644,7 @@ for N in [8, 16, 32, 64]:
 
 1. **15.1** **[基础]**  设 $P = M\times G$ 为平凡主 $G$-丛，给定底流形上的 1-形式 $A\in\Omega^1(M;{\mathfrak{g}})$，在 $P$ 上定义 $\omega_{(x,g)} \coloneqq \operatorname{Ad}_{g^{-1}}(\pi^*A) + \theta_L$（矩阵群下写为 $g^{-1}Ag + g^{-1}\mathrm{d} g$）。直接验证 $\omega$ 满足联络 1-形式的两条公理 (15.2)–(15.3)，并计算其曲率 $\Omega$。
 2. **15.2** **[基础]**  考察 Hopf 纤维化 $\pi\colon S^3\to {\mathbb{CP}}^1 = S^2$（$S^3 = \{(z_1,z_2)\in{\mathbb{C}}^2 \mid |z_1|^2+|z_2|^2=1\}$，$\mathrm{U}(1)$ 经右乘 $(z_1,z_2)\cdot e^{i\theta} = (z_1e^{i\theta}, z_2e^{i\theta})$ 作用）。验证 $\omega \coloneqq \bar z_1\mathrm{d} z_1 + \bar z_2\mathrm{d} z_2$ 是 $S^3$ 上的 ${\mathfrak{u}}(1)$-值（纯虚）联络 1-形式；在两个标准仿射开集 $U_0=\{z_1\neq 0\}$ 与 $U_1=\{z_2\neq 0\}$ 上用归一化截面求局部规范势 $A_0, A_1$，验证变换律，并计算曲率 $F$ 及通量积分 $\frac{i}{2\pi}\int_{S^2} F$。
-3. **15.3** **[进阶]**  设 $\omega$ 是主 $G$-丛 $P\to M$ 上的联络，$\mathrm{d}_A\colon \Omega^k(M;\operatorname{Ad} P)\to \Omega^{k+1}(M;\operatorname{Ad} P)$ 为伴随丛上的外协变微分。证明对任意 $\eta\in\Omega^k(M;\operatorname{Ad} P)$ 成立 Ricci 型恒等式 $\mathrm{d}_A^2\eta = [F_A\wedge \eta]$；由此说明仅当联络平坦（$F_A=0$）时 $(\Omega^\bullet(M;\operatorname{Ad} P), \mathrm{d}_A)$ 才构成上链复形。
+3. **15.3** **[进阶]**  设 $\omega$ 是主 $G$-丛 $P\to M$ 上的联络，$\mathrm{d}_A\colon \Omega^k(M;\operatorname{Ad} P)\to \Omega^{k+1}(M;\operatorname{Ad} P)$ 为伴随丛上的外协变微分。证明对任意 $\eta\in\Omega^k(M;\operatorname{Ad} P)$ 成立 Ricci 型恒等式 $\mathrm{d}_A^2\eta = [F_A\wedge \eta]$；由此说明当联络平坦（$F_A=0$）时 $(\Omega^\bullet(M;\operatorname{Ad} P), \mathrm{d}_A)$ 构成上链复形，且当 ${\mathfrak{g}}$ 的中心平凡（如半单李群）时该条件亦必要。
 4. **15.4** **[进阶]**  证明在定向四维黎曼流形 $(M^4, g)$ 上，对任意正光滑函数 $e^{2f}$，共形度量 $\tilde g = e^{2f}g$ 诱导的 Hodge 星算子在 2-形式上满足 $\tilde * = *$；由此推出 Yang–Mills 泛函 $\mathcal{YM}(A)$ 及瞬子方程 $F_A = \pm *F_A$ 在四维共形变换下严格不变，并利用球极投影说明例 15.19 中的 BPST 1-瞬子在标准圆球面 $S^4$ 上亦为光滑自对偶瞬子。
 5. **15.5** **[挑战]**  设 $(M^4, g)$ 为闭定向四维黎曼流形，$A\in\mathcal{A}(P)$ 为反自对偶瞬子（$F_A^+ = 0$）。定义线性化算子 $\mathrm{d}_A^+\colon \Omega^1(M;\operatorname{Ad} P)\to \Omega^2_+(M;\operatorname{Ad} P)$ 为 $\mathrm{d}_A^+ a \coloneqq (\mathrm{d}_A a)^+ = \frac{1}{2}(1+*)\mathrm{d}_A a$。证明：
   (a) $\mathrm{d}_A^+ a = 0$ 恰是 $F_{A+ta}^+ = 0$ 在 $t=0$ 处的一阶线性化方程；

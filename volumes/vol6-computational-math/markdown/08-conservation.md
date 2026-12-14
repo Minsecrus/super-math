@@ -384,7 +384,7 @@ $$
 > $$
 >
 >   则当 $(U_L, U_R)$ 由任一孤立的激波或接触间断连接（即满足 Rankine–Hugoniot 条件 $F_R - F_L = s(U_R - U_L)$）时，Roe 数值通量*精确*等于对应的 Godunov 精确通量（$s>0$ 时为 $F_L$，$s<0$ 时为 $F_R$）。
-> 2. **HLL 与 HLLC 通量**：设左右最快信号波速估计满足 $S_L \le \min_p \lambda_p(U_L)$ 与 $S_R \ge \max_p \lambda_p(U_R)$。在忽略内部波结构的单中间态假设下，**HLL 通量**（Harten–Lax–van Leer flux）具有无需任何特征分解的闭式表达：
+> 2. **HLL 与 HLLC 通量**：设左右最快信号波速估计 $S_L \le S_R$ 包络局部 Riemann 问题 $(U_L,U_R)$ 的全部物理波速（特别满足 $S_L \le \min_p\{\lambda_p(U_L),\lambda_p(U_R)\}$ 与 $S_R \ge \max_p\{\lambda_p(U_L),\lambda_p(U_R)\}$，实用中常取含 Roe 特征值的 Einfeldt 估计 $S_L=\min(\lambda_1(U_L),\lambda_1(U_R),\widehat{\lambda}_1)$、$S_R=\max(\lambda_m(U_L),\lambda_m(U_R),\widehat{\lambda}_m)$）。在忽略内部波结构的单中间态假设下，**HLL 通量**（Harten–Lax–van Leer flux）具有无需任何特征分解的闭式表达：
 >
 > $$
 > F^{\mathrm{HLL}}(U_L, U_R) \coloneqq

@@ -14,7 +14,7 @@
 > [!NOTE] 定义 16.1（量子比特、密度矩阵、约化态与 Kraus 信道）
 > 1. **纯态与量子比特**：单个量子比特的**纯态**是 ${\mathbb{C}}^2$ 中的单位向量 $\ket{\psi}=\alpha\ket{0}+\beta\ket{1}$（$|\alpha|^2+|\beta|^2=1$，相差全局相位 $e^{i\phi}$ 的向量等价）；$n$ 量子比特复合系统由张量积空间 $\mathcal{H}=({\mathbb{C}}^2)^{\otimes n}\cong{\mathbb{C}}^{2^n}$ 承载，封闭演化由酉算子 $U$（$U^\dagger U=I$）给出。（注：本章采用物理 Dirac bra-ket 约定，复内积 $\braket{\phi}{\psi}$ 对第一变元共轭线性、对第二变元线性，与卷二·第 12 章 Hilbert 空间约定一致，而与第 5 章第二变元共轭线性约定互换槽位。）
 > 2. **密度矩阵与混态**：一般量子态（**混态**）由 $\mathcal{H}$ 上半正定、迹为 $1$ 的 Hermitian 算子 $\rho$（$\rho\succeq 0,\ \operatorname{Tr}(\rho)=1$）描述。若系综以概率 $p_k$ 处于纯态 $\ket{\psi_k}$，则 $\rho=\sum_k p_k\ket{\psi_k}\bra{\psi_k}$。$\rho$ 为纯态当且仅当 $\operatorname{Tr}(\rho^2)=1$（等价于 $\mathrm{rank}(\rho)=1$）。
-> 3. **测量与偏迹**：广义测量（POVM）由满足 $\sum_k M_k^\dagger M_k=I$ 的算子族 $\{M_k\}$ 定义，结果 $k$ 的概率为 $p_k=\operatorname{Tr}(M_k\rho M_k^\dagger)$（投影测量满足 $P_k^2=P_k=P_k^\dagger$，$p_k=\operatorname{Tr}(\rho P_k)$）。对二分系统 $\mathcal{H}_A\otimes\mathcal{H}_B$ 上的联合态 $\rho_{AB}$，子系统 $A$ 的**约化态**定义为**偏迹** $\rho_A\coloneqq\operatorname{Tr}_B(\rho_{AB})$，其唯一确定一切局域可观测量期望 $\operatorname{Tr}((O_A\otimes I_B)\rho_{AB})=\operatorname{Tr}(O_A\rho_A)$。
+> 3. **测量与偏迹**：广义测量由满足 $\sum_k M_k^\dagger M_k=I$ 的测量算子族 $\{M_k\}$ 定义，结果 $k$ 的概率为 $p_k=\operatorname{Tr}(M_k\rho M_k^\dagger)=\operatorname{Tr}(E_k\rho)$，其中半正定算子族 $E_k\coloneqq M_k^\dagger M_k\succeq 0$ 满足 $\sum_k E_k=I$，称为**正算子值测度**（POVM；投影测量为其特例，满足 $P_k^2=P_k=P_k^\dagger$，$p_k=\operatorname{Tr}(\rho P_k)$）。对二分系统 $\mathcal{H}_A\otimes\mathcal{H}_B$ 上的联合态 $\rho_{AB}$，子系统 $A$ 的**约化态**定义为**偏迹** $\rho_A\coloneqq\operatorname{Tr}_B(\rho_{AB})$，其唯一确定一切局域可观测量期望 $\operatorname{Tr}((O_A\otimes I_B)\rho_{AB})=\operatorname{Tr}(O_A\rho_A)$。
 > 4. **量子信道**（CPTP 映射）：开放量子系统的物理演化由完全正定保迹映射 $\mathcal{E}$ 描述，等价于存在**Kraus 表示**
 >
 > $$
@@ -79,7 +79,7 @@ $$
 > $$
 
 > [!IMPORTANT] 定理 16.4（Holevo 界）
-> 设发送方按分布 $p_x$ 制备态 $\rho_x$ 传输至接收方，接收方对收到的量子系统施加任意 POVM 测量 $\{M_y\}$ 获得经典输出随机变量 $Y$。则经典互信息 $I(X:Y)$ 必满足
+> 设发送方按分布 $p_x$ 制备态 $\rho_x$ 传输至接收方，接收方对收到的量子系统施加任意有限 POVM $\{E_y\}$ 获得经典输出随机变量 $Y$。则经典互信息 $I(X:Y)$ 必满足
 >
 > $$
 > I(X:Y) \le \chi(\{p_x,\rho_x\}) \le \log_2 d, \tag{16.3}
@@ -95,10 +95,10 @@ I(X:Q)_{\rho} = S(\rho_X) + S(\rho_Q) - S(\rho_{XQ})
   = \chi(\{p_x,\rho_x\}).
 $$
 
-令接收方引入初态 $\ket{0}_M$ 并以联合酉算子 $U_{QM}$ 实现 POVM $\{M_y\}$ 的 Stinespring 扩张，再把寄存器 $M$ 退相干至经典结果基 $\{\ket{y}_M\}$，得三方态 $\sigma_{XQM}$。因为酉演化保持熵不变，而量子信息论中的*强次可加性*（$S(\sigma_{XQM})+S(\sigma_M)\le S(\sigma_{XM})+S(\sigma_{QM})$）等价于丢弃子系统 $Q$ 不增加互信息（量子数据处理不等式），故
+令测量算子 $M_y\coloneqq\sqrt{E_y}$（满足 $\sum_y M_y^\dagger M_y=\sum_y E_y=I$）。接收方引入初态 $\ket{0}_M\ket{0}_E$，先以联合酉算子 $U_{QM}$ 实现测量 $\{M_y\}$ 的 Stinespring 扩张（$\ket{\psi}_Q\ket{0}_M\mapsto\sum_y (M_y\ket{\psi})_Q\ket{y}_M$），再对 $M,E$ 施加酉相干复制 $V_{ME}:\ket{y}_M\ket{z}_E\mapsto\ket{y}_M\ket{(z+y)\bmod m}_E$（$m$ 为结果数）得四方态 $\tau_{XQME}$。对 $Q,E$ 求偏迹后，由 $\operatorname{Tr}(\ket{y}\bra{y'}_E)=\delta_{yy'}$ 得边缘态 $\tau_{XM}=\sum_{x,y} p_x\operatorname{Tr}(E_y\rho_x)\ket{x}\bra{x}_X\otimes\ket{y}\bra{y}_M$，恰编码 $(X,Y)$ 的经典联合分布，故 $I(X:M)_\tau=I(X:Y)$。因为添加纯态辅助与酉演化均保持熵不变，有 $I(X:QME)_\tau=I(X:Q)_\rho$；而量子信息论中的*强次可加性*（$S(\tau_{ABC})+S(\tau_B)\le S(\tau_{AB})+S(\tau_{BC})$，取 $A=X, B=M, C=QE$）等价于丢弃子系统不增加互信息（量子数据处理不等式），故
 
 $$
-I(X:Y) = I(X:M)_\sigma \le I(X:QM)_\sigma = I(X:Q)_\rho = \chi(\{p_x,\rho_x\}).
+I(X:Y) = I(X:M)_\tau \le I(X:QME)_\tau = I(X:Q)_\rho = \chi(\{p_x,\rho_x\}).
 $$
 
 再由 $S(\rho_x)\ge 0$ 与 $S(\sum_x p_x\rho_x)\le \log_2 d$ 即得 (16.3)。 $\blacksquare$
@@ -247,7 +247,7 @@ $$
 \left|\frac{y}{Q} - \frac{s}{r}\right| \le \frac{1}{2Q} < \frac{1}{2N^2} < \frac{1}{2r^2}.
 $$
 
-由经典数论 Legendre 连分数定理，满足 $\bigl|\frac{y}{Q}-\frac{s}{r}\bigr|<\frac{1}{2r^2}$ 的既约分数 $s/r$ 必出现在 $y/Q$ 的连分数渐近分数序列中。只要 $\gcd(s,r)=1$（发生概率 $\varphi(r)/r=\Omega(1/\log\log N)$），即可直接从渐近分数分母读出真阶 $r$ 并经经典快速模幂验证 $a^r\equiv 1\pmod N$。 $\blacksquare$
+由经典数论 Legendre 连分数定理，既约分数 $s'/r'=s/r$（其中 $r'=r/\gcd(s,r)\le r$，故仍有 $\bigl|\frac{y}{Q}-\frac{s'}{r'}\bigr|<\frac{1}{2(r')^2}$）必出现在 $y/Q$ 的连分数渐近分数序列中。若单次运行恰满足 $\gcd(s,r)=1$（概率 $\varphi(r)/r=\Omega(1/\log\log N)$），即可直接读出真阶 $r$；进一步，独立运行两次 QPE 分别读出既约分母 $r_1,r_2$ 并取 $\mathrm{lcm}(r_1,r_2)$，因 $\mathrm{lcm}(r_1,r_2)=r$ 当且仅当 $\gcd(s_1,s_2,r)=1$，其概率为 $\prod_{p\mid r}(1-p^{-2})>6/\pi^2$（见习题 16.4），从而在同样 $O(L^3)$ 门复杂度内以常数概率至少 $(4/\pi^2)^2(6/\pi^2)$ 恢复真阶 $r$，再经经典快速模幂验证 $a^r\equiv 1\pmod N$。 $\blacksquare$
 
 #### 例 16.12（Shor 算法分解 $N=15$ 的相位峰与连分数提取）
 
@@ -324,7 +324,7 @@ $$
 > [!IMPORTANT] 命题 16.16（Feynman 路径求和与 $\mathsf{BQP}\subseteq\mathsf{P}^{\sharpP}\subseteq\mathsf{PSPACE}$）
 > 任意多项式规模量子线路的接受概率均可归约为多项式项有理路径振幅之和，从而 $\mathsf{BQP}\subseteq\mathsf{P}^{\sharpP}\subseteq\mathsf{PSPACE}$。
 
-**证明.** 不失一般性选用实通用门集 $\{H, \mathrm{Toffoli}\}$（将复数振幅拆为实部与虚部仅增 $1$ 比特，所有基本门矩阵元乘以 $\sqrt{2}$ 后均落入 $\{-1,0,1\}$）。设 $m$-比特量子线路含 $T=\operatorname{poly}(n)$ 个基本门 $U_1,\dots,U_T$，由矩阵乘法展开末态在计算基 $\ket{z}$ 上的振幅：
+**证明.** 不失一般性选用实通用门集 $\{H, \mathrm{Toffoli}\}$（将复数振幅拆为实部与虚部仅增 $1$ 比特，其中 $H$ 门矩阵元乘以 $\sqrt{2}$ 后与 $\mathrm{Toffoli}$ 门矩阵元均落入 $\{-1,0,1\}$）。设 $m$-比特量子线路含 $T=\operatorname{poly}(n)$ 个基本门 $U_1,\dots,U_T$，由矩阵乘法展开末态在计算基 $\ket{z}$ 上的振幅：
 
 $$
 \bra{z}U_T\cdots U_1\ket{x,0\cdots 0}
@@ -449,21 +449,20 @@ $$
 > \mathcal{C}(\mathcal{S}) \coloneqq \bigl\{\ket{\psi}\in({\mathbb{C}}^2)^{\otimes n} : g\ket{\psi}=\ket{\psi},\ \forall g\in\mathcal{S}\bigr\}.
 > $$
 >
-> 码空间投影算子为 $P_{\mathcal{C}}=\frac{1}{2^r}\prod_{j=1}^r(I+g_j)$；因非单位 Pauli 算子迹皆为 $0$，展开取迹立得 $\dim\mathcal{C}(\mathcal{S})=\operatorname{Tr}(P_{\mathcal{C}})=2^{n-r}$，可编码 $k\coloneqq n-r$ 个逻辑量子比特。记 $\mathcal{S}$ 在 $\mathcal{P}_n$ 中的中心化子为 $N(\mathcal{S})$，码距定义为 $d\coloneqq\min\{\mathrm{wt}(E) : E\in N(\mathcal{S})\setminus\mathcal{S}\}$（记作 $[[n,k,d]]$ 码）。若 Pauli 误差 $E$ 与某个生成元 $g_j$ 反对易，则 $g_j(E\ket{\psi})=-E\ket{\psi}$，测量症状向量 $(s_1,\dots,s_r)\in\mathbb{F}_2^r$ 直接标定误差而不坍缩逻辑态。
+> 码空间投影算子为 $P_{\mathcal{C}}=\frac{1}{2^r}\prod_{j=1}^r(I+g_j)$；因非单位 Pauli 算子迹皆为 $0$，展开取迹立得 $\dim\mathcal{C}(\mathcal{S})=\operatorname{Tr}(P_{\mathcal{C}})=2^{n-r}$，可编码 $k\coloneqq n-r$ 个逻辑量子比特。记 $\mathcal{S}$ 在 $\mathcal{P}_n$ 中的中心化子为 $N(\mathcal{S})$，令 $\langle iI\rangle\mathcal{S}\coloneqq\{\pm 1,\pm i\}\mathcal{S}$；当 $k\ge 1$ 时码距定义为 $d\coloneqq\min\{\mathrm{wt}(E) : E\in N(\mathcal{S})\setminus\langle iI\rangle\mathcal{S}\}$（记作 $[[n,k,d]]$ 码）。若 Pauli 误差 $E$ 与某个生成元 $g_j$ 反对易，则 $g_j(E\ket{\psi})=-E\ket{\psi}$，测量症状向量 $(s_1,\dots,s_r)\in\mathbb{F}_2^r$ 直接标定误差而不坍缩逻辑态。
 
 > [!IMPORTANT] 命题 16.21（稳定子码的 Knill–Laflamme 纠错判准）
 > 设 $\mathcal{C}(\mathcal{S})$ 为稳定子码，$\mathcal{E}\subseteq\mathcal{P}_n$ 为一组 Pauli 误差。若对一切 $E_a, E_b\in\mathcal{E}$ 均满足
 >
 > $$
-> E_a^\dagger E_b \notin N(\mathcal{S})\setminus\mathcal{S}
->   \quad\text{（即 } E_a^\dagger E_b\in\mathcal{S}\text{，或与某个 } g\in\mathcal{S}\text{ 反对易）},
+> E_a^\dagger E_b \notin N(\mathcal{S})\setminus\langle iI\rangle\mathcal{S}
 > $$
 >
-> 则 $\mathcal{C}(\mathcal{S})$ 可精确纠正 $\mathrm{span}(\mathcal{E})$ 中的任意误差信道。特别地，$[[n,k,d]]$ 码可纠正任意权重不超过 $t=\lfloor(d-1)/2\rfloor$ 的量子错误。
+> （即 $E_a^\dagger E_b\in\langle iI\rangle\mathcal{S}$，或与某个 $g\in\mathcal{S}$ 反对易），则 $\mathcal{C}(\mathcal{S})$ 可精确纠正 $\mathrm{span}(\mathcal{E})$ 中的任意误差信道。特别地，$[[n,k,d]]$ 码可纠正任意权重不超过 $t=\lfloor(d-1)/2\rfloor$ 的量子错误。
 
 **证明.** 任取 $E_a, E_b\in\mathcal{E}$ 并记 $F\coloneqq E_a^\dagger E_b\in\mathcal{P}_n$，检验定理 16.19 的条件 (16.6)：
 
-- 若 $F\in\mathcal{S}$（允许相差相位 $\pm 1,\pm i$），则在码空间 $\mathcal{C}(\mathcal{S})$ 上 $F$ 恒作用为标量 $c_{ab}I$，故 $P_{\mathcal{C}} F P_{\mathcal{C}} = c_{ab} P_{\mathcal{C}}$；
+- 若 $F\in\langle iI\rangle\mathcal{S}$，则在码空间 $\mathcal{C}(\mathcal{S})$ 上 $F$ 恒作用为标量 $c_{ab}I$（$c_{ab}\in\{\pm 1,\pm i\}$），故 $P_{\mathcal{C}} F P_{\mathcal{C}} = c_{ab} P_{\mathcal{C}}$；
 - 若存在 $g\in\mathcal{S}$ 与 $F$ 反对易（$Fg=-gF$），利用 $g P_{\mathcal{C}} = P_{\mathcal{C}} g = P_{\mathcal{C}}$ 得
 
 $$
@@ -475,7 +474,7 @@ $$
 
   迫使 $P_{\mathcal{C}} F P_{\mathcal{C}} = 0$（即 $c_{ab}=0$）。
 
-两种情形皆满足 Knill–Laflamme 条件，且对任意权重 $\le t$ 的 $E_a,E_b$ 有 $\mathrm{wt}(E_a^\dagger E_b)\le 2t < d$，由码距定义绝不落入 $N(\mathcal{S})\setminus\mathcal{S}$。 $\blacksquare$
+两种情形皆满足 Knill–Laflamme 条件，且对任意权重 $\le t$ 的 $E_a,E_b$ 有 $\mathrm{wt}(E_a^\dagger E_b)\le 2t < d$，由码距定义绝不落入 $N(\mathcal{S})\setminus\langle iI\rangle\mathcal{S}$。 $\blacksquare$
 
 稳定子量子纠错的完整信息流可概括为如下交换图：
 

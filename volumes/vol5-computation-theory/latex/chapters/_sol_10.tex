@@ -95,6 +95,8 @@ def idl_check(atoms, assign):
         vs.add(x); vs.add(y)
         edges.append((y, x, c, v) if val
                      else (x, y, -c - 1, -v))
+    if not vs:
+        return True, {}
     vs = sorted(vs)
     dist = {u: 0 for u in vs}
     par = {u: None for u in vs}

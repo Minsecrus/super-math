@@ -259,7 +259,7 @@ $$
 
 (1) 单位球面 $S^n \subset {\mathbb{R}}^{n+1}$ 可定向：取径向外法场 $N = \sum_{i=1}^{n+1} x^i \partial_{x^i}$，限制 $n$-形式 $\mu_{S^n} \coloneqq (\iota_N(\mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^{n+1}))|_{S^n}$ 到 $S^n$ 上，因 $N$ 处处横截于 $S^n$，故 $\mu_{S^n}$ 处处非零。
 (2) 环面 $T^2 = S^1 \times S^1$ 配备全局无奇点的 $2$-形式 $\mathrm{d}\theta^1 \wedge \mathrm{d}\theta^2$，故可定向。
-(3) 实射影空间 ${\mathbb{RP}}^n = S^n / \{x \sim -x\}$ 的对径映射 $a(x) = -x$ 在 ${\mathbb{R}}^{n+1}$ 上拉回体积形式满足 $a^*(\mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^{n+1}) = (-1)^{n+1}\mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^{n+1}$，且 $a_* N = N$，因而 $a^*\mu_{S^n} = (-1)^{n+1}\mu_{S^n}$。当 $n = 2m$ 为偶数时，$a$ 翻转定向，${\mathbb{RP}}^{2m}$ 不存在处处非零的 $2m$-形式，故**不可定向**；当 $n = 2m+1$ 为奇数时，$a$ 保定向，${\mathbb{RP}}^{2m+1}$ 可定向。类似地，Möbius 带因绕中心圆一周翻转法向而不可定向，尽管其边界 $S^1$ 本身可定向。
+(3) 实射影空间 ${\mathbb{RP}}^n = S^n / \{x \sim -x\}$ 的对径映射 $a(x) = -x$ 在 ${\mathbb{R}}^{n+1}$ 上拉回体积形式满足 $a^*(\mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^{n+1}) = (-1)^{n+1}\mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^{n+1}$，且 $a_* N = N$，因而 $a^*\mu_{S^n} = (-1)^{n+1}\mu_{S^n}$。当 $n = 2m \ge 2$ 为正偶数时，$S^{2m}$ 连通且 $a$ 翻转 $\mu_{S^{2m}}$ 的符号，故 ${\mathbb{RP}}^{2m}$ 不存在处处非零的 $2m$-形式，从而**不可定向**；当 $n = 2m+1$ 为奇数（或退化情形 $n = 0$）时，${\mathbb{RP}}^n$ 可定向。类似地，Möbius 带因绕中心圆一周翻转法向而不可定向，尽管其边界 $S^1$ 本身可定向。
 
 > [!NOTE] 定义 3.10（带边流形与外法向优先边界定向）
 > 记闭上半空间为 ${\mathbb{R}}^n_+ \coloneqq \{(x^1,\dots,x^n) \in {\mathbb{R}}^n : x^n \ge 0\}$。**$n$ 维带边光滑流形** $M$ 是指第二可数 Hausdorff 空间，配备映射到 ${\mathbb{R}}^n_+$ 中开集的图卡图册，且转移映射可局部光滑延拓至 ${\mathbb{R}}^n$ 中的开集。所有映射到边界超平面 $\{x^n = 0\}$ 的点组成其**边界** $\partial M$，它自然成为无边 $(n-1)$ 维光滑流形。
@@ -608,8 +608,8 @@ print(f'Stokes: surf={s_val:.10f}, bdy={b_val:.10f}, '
 2. **3.2** **[基础]**  在 ${\mathbb{R}}^3$ 上考察 $2$-形式 $\omega = x\,\mathrm{d} y\wedge\mathrm{d} z + y\,\mathrm{d} z\wedge\mathrm{d} x + z\,\mathrm{d} x\wedge\mathrm{d} y$ 与径向向量场 $X = x\partial_x + y\partial_y + z\partial_z$。
 (a) 计算 $\mathrm{d}\omega$、$\iota_X\omega$ 与 $\mathcal{L}_X\omega$，直接验证 Cartan 魔术公式 $\mathcal{L}_X\omega = \mathrm{d}\iota_X\omega + \iota_X\mathrm{d}\omega$；
 (b) 证明 $\omega = \iota_X(\mathrm{d} x\wedge\mathrm{d} y\wedge\mathrm{d} z)$，并据此说明限制形式 $i^*\omega$ 在单位球面 $S^2$ 上处处非零且 $\int_{S^2} i^*\omega = 4\pi$。
-3. **3.3** **[进阶]**  设 $G \subset \mathrm{GL}(m, {\mathbb{R}})$ 为紧致矩阵李群，$\theta = g^{-1}\mathrm{d} g \in \Omega^1(G; {\mathfrak{g}})$ 为左不变 Maurer–Cartan $1$-形式。定义 $G$ 上的标量 $3$-形式（称为 Cartan $3$-形式）$\eta \coloneqq \operatorname{tr}(\theta \wedge \theta \wedge \theta) \in \Omega^3(G)$。
-(a) 证明对任意矩阵值形式 $A \in \Omega^p(G; {\mathfrak{gl}}_m)$ 与 $B \in \Omega^q(G; {\mathfrak{gl}}_m)$，有 $\operatorname{tr}(A \wedge B) = (-1)^{pq}\operatorname{tr}(B \wedge A)$；
+3. **3.3** **[进阶]**  设 $G \subset \mathrm{GL}(m, {\mathbb{C}})$ 为紧致矩阵李群（经共轭可落入 $\mathrm{U}(m)$），$\theta = g^{-1}\mathrm{d} g \in \Omega^1(G; {\mathfrak{g}})$ 为左不变 Maurer–Cartan $1$-形式。定义 $G$ 上的标量 $3$-形式（称为 Cartan $3$-形式）$\eta \coloneqq \operatorname{tr}(\theta \wedge \theta \wedge \theta) \in \Omega^3(G)$（对紧致子群自动取实值）。
+(a) 证明对任意矩阵值形式 $A \in \Omega^p(G; {\mathfrak{gl}}(m, {\mathbb{C}}))$ 与 $B \in \Omega^q(G; {\mathfrak{gl}}(m, {\mathbb{C}}))$，有 $\operatorname{tr}(A \wedge B) = (-1)^{pq}\operatorname{tr}(B \wedge A)$；
 (b) 利用 Maurer–Cartan 方程 $\mathrm{d}\theta + \theta \wedge \theta = 0$ 证明 $\mathrm{d}\eta = 0$；
 (c) 对 $G = \mathrm{SU}(2) \cong S^3$ 证明 $\eta \neq 0$，从而给出 $H^3_{\mathrm{dR}}(\mathrm{SU}(2)) \cong {\mathbb{R}}$ 的非零生成元。
 4. **3.4** **[进阶]**  补全推论 3.14(2) 中光滑 Brouwer 不动点定理的解析细节：给定无不动点的光滑映射 $F : B^n \to B^n$，写出射线收缩映射 $r : B^n \to S^{n-1}$ 的显式代数公式，严格证明其根号内判别式在 $B^n$ 上严格为正（从而 $r$ 处处光滑）且 $r|_{S^{n-1}} = \mathrm{id}_{S^{n-1}}$。

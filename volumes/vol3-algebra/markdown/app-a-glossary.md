@@ -72,7 +72,7 @@
 | Hurwitz 1, 2, 4, 8 定理与八元数 | Hurwitz 1, 2, 4, 8 Theorem / Octonions | 有限维实赋范可除代数仅 ${\mathbb{R}}, {\mathbb{C}}, \mathbb{H}, \mathbb{O}$ 四类；Cayley–Dickson 倍增构造八元数 $\mathbb{O}$（交错非结合） | 16 维十六元数出现零因子；证明借助 Clifford 代数周期 $8$ |
 | Azumaya 代数 | Azumaya Algebra | 交换环 $R$ 上有限生成忠实投射代数 $A$，使 $A \otimes_R A^{\mathrm{op}} \xrightarrow{\sim} \operatorname{End}_R(A)$；模 Morita 等价给出 $\operatorname{Br}(R)$ | 逐极大理想纤维均为中心单代数；几何上嵌入 $H^2_{\text{ét}}(X, {\mathbb{G}_m})$ |
 | 箭图表示与 Gabriel 定理 | Quiver Representation / Gabriel's Theorem | 有限表示型 $\iff$ 底图为 ADE 型；不可分解表示 $\leftrightarrow$ Tits 型的正根 | SymPy：$A_3$ 恰有 $6$ 个正根；仿射型箭图为无穷型 |
-| 丛代数与箭图突变 | Cluster Algebra / Quiver Mutation | 顶点突变 $\mu_k$ 满足交换关系 $x_k x'_k = \prod x_i + \prod x_j$；Laurent 现象：丛变量均为初始丛的 Laurent 多项式 | 有限型箭图丛代数恰由 ADE 型 Dynkin 图分类；$A_2$ 突变呈五周期 |
+| 丛代数与箭图突变 | Cluster Algebra / Quiver Mutation | 顶点突变 $\mu_k$ 满足交换关系 $x_k x'_k = \prod x_i + \prod x_j$；Laurent 现象：丛变量均为初始丛的 Laurent 多项式 | 有限型连通箭图丛代数恰由 ADE 型 Dynkin 图分类；$A_2$ 突变呈五周期 |
 | Birkhoff 表示与 Stone 对偶 | Birkhoff Representation / Stone Duality | 有限分配格同构于并不可约元的下集格；布尔代数与 Stone 空间反等价 | `BooleanAlgebra`、`BooleanRing`；无限布尔代数以超滤子为点 |
 
   
@@ -118,7 +118,7 @@
 | Hilbert 定理 90 | Hilbert's Theorem 90 | 循环扩张中 $\operatorname{N}(\alpha) = 1 \Rightarrow \alpha = \beta/\sigma\beta$；一般地 $H^1(G, L^\times) = 0$ | 加法形式导出 Artin–Schreier 理论 |
 | Kummer 与 Artin–Schreier 理论 | Kummer / Artin–Schreier Theory | $\mu_n \subset K$ 时循环 $n$ 次扩张形如 $K(\sqrt[n]{a})$；特征 $p$ 下 $p$ 次循环扩张由 $x^p - x - a$ 给出 | 无单位根时 $x^n - a$ 的不可约性需排除 $a \in -4K^4$ |
 | 射有限群与 Krull 拓扑 | Profinite Group / Krull Topology | 无限 Galois 对应只对闭子群成立；$\operatorname{Gal}(\bar{\mathbb{F}}_q/{\mathbb{F}}_q) \cong \hat{\mathbb{Z}}$ | 存在指数有限的非闭子群 |
-| 实闭域与 Hilbert 第 17 问题 | Real Closed Field / Hilbert's 17th Problem | $R$ 实闭 $\iff R(\sqrt{-1})$ 代数闭；半正定多项式是有理函数的平方和 | Motzkin 多项式半正定却非多项式平方和 |
+| 实闭域与 Hilbert 第 17 问题 | Real Closed Field / Hilbert's 17th Problem | $R$ 实闭 $\iff -1 \notin R^2$ 且 $R(\sqrt{-1})$ 代数闭；半正定多项式是有理函数的平方和 | Motzkin 多项式半正定却非多项式平方和 |
 
 ## A.4 第四编：交换代数、代数数论与现代代数几何（第 9–13 章）
 
@@ -158,7 +158,7 @@
 | 素谱与概形 | Prime Spectrum / Scheme | ${\mathcal{O}}(D(f)) = R_f$；仿射概形范畴反等价于 ${\mathbf{CRing}}$ | `PrimeSpectrum`、`AlgebraicGeometry.Scheme` |
 | $\operatorname{Proj}$、${\mathcal{O}}(n)$ 与 Bézout 定理 | Proj / Twisting Sheaf / Bézout's Theorem | $\Gamma({\mathbb{P}}^n, {\mathcal{O}}(d)) = S_d$（$d \ge 0$）；$d$ 次与 $e$ 次平面曲线计重数交于 $de$ 点 | SymPy 结式计算相交重数 |
 | 分离、真态射与赋值判据 | Separated / Proper / Valuative Criteria | 分离 $\iff \Delta$ 闭浸入，真 $=$ 分离 $+$ 有限型 $+$ 普遍闭；赋值判据：$\operatorname{Spec} K \to X$ 至多唯一延拓（分离）/ 恰唯一延拓（真）至 $\operatorname{Spec} R$ | 双原点仿射直线不分离；${\mathbb{A}}^1$ 不真而 ${\mathbb{P}}^n$ 真 |
-| Weil 除子与 Cartier 除子 | Weil / Cartier Divisor | 局部 UFD 时 $\operatorname{Cl} = \operatorname{Pic}$；$\operatorname{Cl}({\mathbb{P}}^n) \cong {\mathbb{Z}}$ | 锥 $xy = z^2$：$\operatorname{Cl} \cong {\mathbb{Z}}/2$ 而 $\operatorname{Pic} = 0$ |
+| Weil 除子与 Cartier 除子 | Weil / Cartier Divisor | 局部 UFD 时 $\operatorname{Cl} = \operatorname{Pic}$；$\operatorname{Cl}({\mathbb{P}}^n) \cong {\mathbb{Z}}$（$n \ge 1$） | 锥 $xy = z^2$：$\operatorname{Cl} \cong {\mathbb{Z}}/2$ 而 $\operatorname{Pic} = 0$ |
 | 一般吹胀、Hironaka、MMP 与环面簇 | General Blow-up / Hironaka / MMP / Toric Variety | $\operatorname{Bl}_Z X = \operatorname{Proj} \bigoplus \mathcal{I}^d$ 使 $\mathcal{I}{\mathcal{O}}_{\widetilde X}$ 可逆；特征 $0$ 存在奇点消解；Mori 锥定理驱动 MMP；扇 $\Sigma$ 组合编码环面簇 $X_\Sigma$ | 完备/光滑环面簇对应全空间/幺模单纯扇；特征 $p$ 消解一般仍开放 |
 | 层上同调与 Serre 对偶 | Sheaf Cohomology / Serre Duality | $H^i({\mathbb{P}}^n, {\mathcal{O}}(d))$ 仅在 $i = 0, n$ 时可能非零；$H^i(F) \cong H^{n-i}(F^\vee \otimes \omega)^\vee$ | 仿射概形上准凝聚层高阶上同调消失 |
 | Stein 分解、Zariski 主定理与 GAGA | Stein Factorization / Zariski's Main Theorem / GAGA | 真态射分解为连通纤维真态射 $+$ 有限态射；准有限分离态射可开嵌入有限态射；${\mathbb{C}}$ 上真概形凝聚层及其上同调与解析情形等价 | ${\mathbb{A}}^1 \setminus \{0\} \hookrightarrow {\mathbb{A}}^1$ 示出 ZMT 中开嵌入不可略 |
@@ -203,9 +203,9 @@
   
 | 中文术语 | English Term | 数学定义 / 关键结论 | Lean 4 / SymPy 速查与反例提示 |
 | --- | --- | --- | --- |
-| 仿射群概形与 Hopf 代数 | Affine Group Scheme / Hopf Algebra | $G \mapsto {\mathcal{O}}(G)$ 给出与交换 Hopf 代数的反等价；对极 $S$ 是反同态 | `HopfAlgebra`；$\mu_p$ 在特征 $p$ 下非约化 |
+| 仿射群概形与 Hopf 代数 | Affine Group Scheme / Hopf Algebra | $G \mapsto {\mathcal{O}}(G)$ 给出与交换 Hopf 代数的反等价；对极 $S$ 是反同态 | `HopfAlgebra`；$\mu_p$ 在特征 $p$ 下非光滑（坐标环含幂零元） |
 | 经典不变量理论（Reynolds / Molien / CST） | Classical Invariant Theory / Reynolds / Molien / CST | 线性约化群作用的不变量环 $A^G$ 有限生成（Reynolds 算子）；Molien 公式给出 $H_{k[V]^G}(t)$；CST：$k[V]^G$ 为多项式环 $\iff G$ 由伪反射生成 | Nagata 构造幺幂群反例否定 Hilbert 第 14 问题；Weyl 群不变量环为多项式环 |
-| GIT 与 Hilbert–Mumford 判据 | GIT / Hilbert–Mumford Criterion | 射影 GIT 商 $X/\!\!/_{\!L}\,G = \operatorname{Proj} R(X, L)^G$ 分类半稳定点的闭轨道；数值判据由全部单参数子群权 $\mu^L(x, \lambda) \ge 0$（$> 0$）判定半稳定（稳定） | 稳定开集 $X^{\mathrm{s}}$ 上给出几何商；构造模空间的核心工具 |
+| GIT 与 Hilbert–Mumford 判据 | GIT / Hilbert–Mumford Criterion | 射影 GIT 商 $X/\!\!/_{\!L}\,G = \operatorname{Proj} R(X, L)^G$ 分类半稳定点的闭轨道；数值判据由全部单参数子群权 $\mu^L(x, \lambda) \ge 0$（对非平凡 $\lambda$ 有 $> 0$）判定半稳定（稳定） | 稳定开集 $X^{\mathrm{s}}$ 上给出几何商；构造模空间的核心工具 |
 | Bruhat 分解 | Bruhat Decomposition | $\mathrm{GL}_n = \bigsqcup_{w \in S_n} BwB$；$\|\mathrm{GL}_n({\mathbb{F}}_q)\| = \|B\|\sum_w q^{\ell(w)}$ | $\mathrm{GL}_3({\mathbb{F}}_2)$：$168 = 8 \cdot 21$ |
 | Hecke 代数与量子群 | Hecke Algebra / Quantum Group | $(T_i - q)(T_i + 1) = 0$ 加辫关系；$U_q({\mathfrak{sl}}_2)$ 及其泛 $R$-矩阵 | $q$ 为单位根时 Hecke 代数可不半单 |
 | Kazhdan–Lusztig 多项式 | Kazhdan–Lusztig Polynomials | Hecke 代数自对偶基 $C'_w = q^{-\ell(w)/2}\sum_{y \le w} P_{y,w}(q) T_y$；KL 猜想用 $P_{y,w}(1)$ 给出范畴 $\mathcal{O}$ 中 Verma 模的合成重数 | $P_{y,w}$ 系数非负，几何上是 Schubert 簇局部交上同调的 Poincaré 多项式 |
@@ -253,4 +253,4 @@
 | Liouville 初等积分与 Risch 算法 | Liouville's Theorem / Risch Algorithm | 初等原函数必形如 $v_0 + \sum c_i \ln u_i$（$u_i \in K^\times$）；Risch 算法在纯超越初等塔上判定并求初等原函数 | $\int e^{-x^2}\,dx$ 与 $\int \frac{e^x}{x}\,dx$ 无初等原函数；依赖常数零判定问题 |
 | 类型类与代数层级 | Type Class / Algebraic Hierarchy | 结构即依赖记录；实例搜索；`Monoid`、`Group`、`CommRing`、`Field` 逐级扩展 | Lean `class`、`instance`、`extends` |
 | 实例菱形与遗忘继承 | Instance Diamond / Forgetful Inheritance | 两条实例路径须定义相等；把 `nsmul`、`zsmul` 作为结构字段 | `Module R R` 的作用与环乘法定义相等 |
-| 代数自动化策略 | Algebraic Tactics | `ring`：Horner 范式与反射；`abel`：整系数线性组合范式；`linear_combination`；`polyrith`：Gröbner 证书 | `decide` 依赖 `Decidable` 实例 |
+| 代数自动化策略 | Algebraic Tactics | `ring`：稀疏 Horner 范式与产生证明的规范化；`abel`：整系数线性组合范式；`linear_combination`；`polyrith`：Gröbner 证书 | `decide` 依赖 `Decidable` 实例 |

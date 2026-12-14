@@ -168,7 +168,7 @@
     t\,\mu(A) \le \sum_{i=1}^{N(n)} \sum_{B \in \mathcal{F}_i} t\,\mu(B)
     < \sum_{i=1}^{N(n)} \sum_{B \in \mathcal{F}_i} \nu(B) \le N(n)\,\nu(U).
   \]
-  对外开集 $U \supseteq A$ 取下确界得核心弱型不等式 $t\,\mu(A) \le N(n)\,\nu(A)$。先取 $A$ 为 $\nu_s$ 的支集之补集上满足 $\overline{D}_\mu \nu_s > t$ 的子集，因 $\nu_s(A) = 0$ 立得 $\mu(A) = 0$，即 $D_\mu \nu_s = 0$ $\mu$-a.e.；进而记 $f \coloneqq \frac{\dd\nu_a}{\dd\mu} \in L^1_{\Loc}(\mu)$，在任意有界球上用 $C_c(\R^n)$ 函数 $g$ 在 $L^1(\mu)$ 中逼近 $f$（连续函数显然满足 $D_\mu(g\mu) = g$），对误差测度 $|f - g|\mu$ 施用上述弱型估计 $\mu\bigl(\{\overline{D}_\mu(|f - g|\mu) > t\}\bigr) \le \frac{N(n)}{t}\int |f - g|\,\dd\mu \to 0$，即证 $\overline{D}_\mu \nu = \underline{D}_\mu \nu = f = \frac{\dd\nu_a}{\dd\mu}$ $\mu$-a.e.。
+  对外开集 $U \supseteq A$ 取下确界得核心弱型不等式 $t\,\mu(A) \le N(n)\,\nu(A)$。由 $\nu_s \perp \mu$，存在 Borel 集 $B \subseteq \R^n$ 使 $\mu(B) = 0$ 且 $\nu_s(\R^n \setminus B) = 0$；取 $A \coloneqq \{x \in \R^n \setminus B \mid \overline{D}_\mu \nu_s(x) > t\}$，因 $\nu_s(A) = 0$ 立得 $\mu(A) = 0$，结合 $\mu(B) = 0$ 即证 $D_\mu \nu_s = 0$ $\mu$-a.e.；进而记 $f \coloneqq \frac{\dd\nu_a}{\dd\mu} \in L^1_{\Loc}(\mu)$，在任意有界球上用 $C_c(\R^n)$ 函数 $g$ 在 $L^1(\mu)$ 中逼近 $f$（连续函数显然满足 $D_\mu(g\mu) = g$），对误差测度 $|f - g|\mu$ 施用上述弱型估计 $\mu\bigl(\{\overline{D}_\mu(|f - g|\mu) > t\}\bigr) \le \frac{N(n)}{t}\int |f - g|\,\dd\mu \to 0$，即证 $\overline{D}_\mu \nu = \underline{D}_\mu \nu = f = \frac{\dd\nu_a}{\dd\mu}$ $\mu$-a.e.。
 \end{proof}
 
 \begin{example}[奇异连续测度的典型范例：Cantor 魔鬼测度 $\mu_\varphi$]\label{ex:ch5-cantor-measure}
@@ -351,7 +351,7 @@
       \sup_{j \ge 1} \Bigl(\mathbf{M}_W(T_j) + \mathbf{M}_W(\partial T_j)\Bigr) < \infty,
     \]
     则存在子列 $\{T_{j_\ell}\}$ 与整 $k$-流 $T \in \mathbf{I}_k(U)$，使得 $T_{j_\ell} \rightharpoonup T$ 在流弱拓扑下收敛（即对一切 $\omega \in \mathcal{D}^k(U)$ 有 $T_{j_\ell}(\omega) \to T(\omega)$），且质量满足弱下半连续性：$\mathbf{M}_W(T) \le \liminf_{\ell\to\infty} \mathbf{M}_W(T_{j_\ell})$。
-    \item \textbf{（广义 Plateau 问题解的存在性）} 设 $S \in \mathbf{I}_{k-1}(\R^n)$ 为紧支整 $(k-1)$-流且满足闭链条件 $\partial S = 0$（例如 $\R^3$ 中一条光滑定向闭曲线 $\Gamma$ 所定义的 $1$-流）。则存在紧支\textbf{质量极小化整 $k$-流} $T^* \in \mathbf{I}_k(\R^n)$，使得 $\partial T^* = S$ 且
+    \item \textbf{（广义 Plateau 问题解的存在性）} 设 $S \in \mathbf{I}_{k-1}(\R^n)$ 为紧支整 $(k-1)$-流且满足闭链条件：当 $k \ge 2$ 时 $\partial S = 0$，当 $k = 1$ 时总重数为零 $S(1) = 0$（例如 $\R^3$ 中一条光滑定向闭曲线 $\Gamma$ 所定义的 $1$-流，或 $k = 1$ 时 $\delta_q - \delta_p$）。则存在紧支\textbf{质量极小化整 $k$-流} $T^* \in \mathbf{I}_k(\R^n)$，使得 $\partial T^* = S$ 且
     \[
       \mathbf{M}(T^*) = \inf\bigl\{\mathbf{M}(T) \;\big|\; T \in \mathbf{I}_k(\R^n),\; \partial T = S\bigr\}.
     \]
@@ -359,7 +359,7 @@
 \end{theorem}
 
 \begin{proof}[存在性推演与正则性说明]
-  由 (1) 推 (2) 体现了直接变分法（参见第~15 章）的简洁结构：先由 $S$ 向原点作锥体构造得一个紧支填充整流 $T_0 \in \mathbf{I}_k(\R^n)$ 使 $\partial T_0 = S$ 且 $\mathbf{M}(T_0) < \infty$，从而下确界 $m_0$ 有限。取极小化列 $T_j \in \mathbf{I}_k(\R^n)$ 满足 $\partial T_j = S$ 且 $\mathbf{M}(T_j) \to m_0$；借向含 $\supp S$ 的闭凸球 $\overline{B}_R(0)$ 作最近点投影（Lipschitz 常数 $1$，不增质量且保持边界 $S$ 不变），可令全部 $T_j$ 支集含于 $\overline{B}_R(0)$。因 $\mathbf{M}(T_j) + \mathbf{M}(\partial T_j) \le m_0 + 1 + \mathbf{M}(S)$ 一致有界，由 Federer--Fleming 紧性定理 (1) 抽出弱收敛子列 $T_{j_\ell} \rightharpoonup T^* \in \mathbf{I}_k(\R^n)$。因边界算子 $\partial$ 弱连续故 $\partial T^* = S$，再由质量弱下半连续性得 $\mathbf{M}(T^*) \le \liminf \mathbf{M}(T_{j_\ell}) = m_0$，故 $T^*$ 为全局质量极小元。
+  由 (1) 推 (2) 体现了直接变分法（参见第~15 章）的简洁结构：先由 $S$ 向原点作锥体构造 $T_0 \coloneqq 0 \# S \in \mathbf{I}_k(\R^n)$（当 $k \ge 2$ 时 $\partial(0 \# S) = S - 0 \# \partial S = S$，当 $k = 1$ 时 $\partial(0 \# S) = S - S(1)\delta_0 = S$）得一个紧支填充整流使 $\partial T_0 = S$ 且 $\mathbf{M}(T_0) < \infty$，从而下确界 $m_0$ 有限。取极小化列 $T_j \in \mathbf{I}_k(\R^n)$ 满足 $\partial T_j = S$ 且 $\mathbf{M}(T_j) \to m_0$；借向含 $\supp S$ 的闭凸球 $\overline{B}_R(0)$ 作最近点投影（Lipschitz 常数 $1$，不增质量且保持边界 $S$ 不变），可令全部 $T_j$ 支集含于 $\overline{B}_R(0)$。因 $\mathbf{M}(T_j) + \mathbf{M}(\partial T_j) \le m_0 + 1 + \mathbf{M}(S)$ 一致有界，由 Federer--Fleming 紧性定理 (1) 抽出弱收敛子列 $T_{j_\ell} \rightharpoonup T^* \in \mathbf{I}_k(\R^n)$。因边界算子 $\partial$ 弱连续故 $\partial T^* = S$，再由质量弱下半连续性得 $\mathbf{M}(T^*) \le \liminf \mathbf{M}(T_{j_\ell}) = m_0$，故 $T^*$ 为全局质量极小元。
 
   对所得极小化流进一步检验内部正则性（De Giorgi--Almgren--Federer 理论，并与 Allard 变分流形正则性定理及卷四·第~5 章极小曲面理论衔接）：当余维数为 $1$（$k = n - 1$）时，$T^*$ 在除去一个 Hausdorff 维数不超过 $n - 8$ 的闭奇异集外处处为实解析极小超曲面——特别地在 $n \le 7$ 时内部无任何奇点，而 $n = 8$ 中 Simons 锥 $\{x_1^2+\cdots+x_4^2 = x_5^2+\cdots+x_8^2\}$ 首次给出真正的孤立奇点极小超曲面。
 \end{proof}

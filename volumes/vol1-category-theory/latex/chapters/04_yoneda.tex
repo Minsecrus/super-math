@@ -120,13 +120,12 @@
 \end{theorem}
 
 \begin{remark}[大小问题的自动控制]\label{rem:ch4-size}
-当 $\cat{C}$ 仅仅局部小而非小范畴时，两预层之间的所有自然变换全体先验上可能是一个真类（未必构成小集合）。但下面双射的构造性证明自动表明，$[\cat{C}\op, \Set](H_A, X)$ 与小集合 $X(A)$ 等势，因此它本身必然是一个\textbf{小集合}。此外，“双边自然”的严格含义是：复合双函子
+当 $\cat{C}$ 仅仅局部小而非小范畴时，两预层之间的所有自然变换全体先验上可能是一个真类（未必构成小集合）。但下面双射的构造性证明自动表明，$[\cat{C}\op, \Set](H_A, X)$ 与小集合 $X(A)$ 等势，因此它本身必然是一个\textbf{小集合}。此外，“双边自然”的严格含义是：双函子
 \begin{align*}
-  \cat{C}\op \times [\cat{C}\op, \Set]
-    &\xrightarrow{\;\yon\op \times \id\;} [\cat{C}\op, \Set]\op \times [\cat{C}\op, \Set] \xrightarrow{\;\Hom\;} \Set, \\
+  \cat{C}\op \times [\cat{C}\op, \Set] &\longrightarrow \Set, \\
   (A, X) &\longmapsto [\cat{C}\op, \Set](H_A, X)
 \end{align*}
-与求值双函子 $\ev : \cat{C}\op \times [\cat{C}\op, \Set] \to \Set,\; (A, X) \mapsto X(A)$ 之间存在自然同构。
+（将态射对 $(h : B \to A,\; \theta : X \Rightarrow X')$ 映至 $\alpha \mapsto \theta \circ \alpha \circ H_h$，且由上述小性其取值确落入 $\Set$）与求值双函子 $\ev : \cat{C}\op \times [\cat{C}\op, \Set] \to \Set,\; (A, X) \mapsto X(A)$ 之间存在自然同构。
 \end{remark}
 
 米田引理的证明看似篇幅较长，实际上每一步都由自然性唯一决定，是范畴论图表推演的典型范例。下面我们给出逆变形式的\textbf{完整证明}（协变形式仅需将 $\cat{C}$ 换作 $\cat{C}\op$ 即可立得）。
@@ -229,11 +228,11 @@
 \[
   \yon = H_\bullet : \cat{C} \longrightarrow [\cat{C}\op, \Set],
 \]
-它将对象 $A \in \cat{C}$ 映至可表预层 $H_A = \cat{C}(-, A)$，将态射 $f : A \to A'$ 映至后复合自然变换 $H_f = f_* : H_A \Rightarrow H_{A'}$（其 $B$-分量为 $p \mapsto f \circ p$）。对偶地，\textbf{逆变米田嵌入} $\yon\op = H^\bullet : \cat{C}\op \to [\cat{C}, \Set]$ 将 $A$ 映至 $H^A$，将 $f : A \to A'$ 映至前复合 $f^* : H^{A'} \Rightarrow H^A$。
+它将对象 $A \in \cat{C}$ 映至可表预层 $H_A = \cat{C}(-, A)$，将态射 $f : A \to A'$ 映至后复合自然变换 $H_f = f_* : H_A \Rightarrow H_{A'}$（其 $B$-分量为 $p \mapsto f \circ p$）。对偶地，\textbf{逆变米田嵌入} $\yon_{\cat{C}\op} = H^\bullet : \cat{C}\op \to [\cat{C}, \Set]$ 将 $A$ 映至 $H^A$，将 $f : A \to A'$ 映至前复合 $f^* : H^{A'} \Rightarrow H^A$。
 \end{definition}
 
 \begin{corollary}[米田嵌入定理]\label{cor:ch4-yoneda-ff}
-对任意局部小范畴 $\cat{C}$，米田嵌入 $\yon : \cat{C} \to [\cat{C}\op, \Set]$ 与 $\yon\op : \cat{C}\op \to [\cat{C}, \Set]$ 都是\textbf{全忠实函子}（full and faithful functors）。即对任意对象 $A, A' \in \cat{C}$，诱导映射
+对任意局部小范畴 $\cat{C}$，米田嵌入 $\yon : \cat{C} \to [\cat{C}\op, \Set]$ 与 $\yon_{\cat{C}\op} : \cat{C}\op \to [\cat{C}, \Set]$ 都是\textbf{全忠实函子}（full and faithful functors）。即对任意对象 $A, A' \in \cat{C}$，诱导映射
 \[
   \cat{C}(A, A') \xrightarrow{\;\sim\;} [\cat{C}\op, \Set](H_A, H_{A'}), \qquad f \longmapsto H_f
 \]

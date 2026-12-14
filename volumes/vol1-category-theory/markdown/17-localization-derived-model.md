@@ -258,7 +258,7 @@ flowchart LR
 > 1. 任意将小余积映为小积的逆变上同调函子 $H : \mathcal{T}^{\mathrm{op}} \to \mathbf{Ab}$ 皆**可表**，即存在 $E \in \mathcal{T}$ 使 $H(-) \cong \operatorname{Hom}_{\mathcal{T}}(-, E)$；
 > 2. 任意保持小余积的三角函子 $F : \mathcal{T} \to \mathcal{S}$ 皆存在右伴随 $G : \mathcal{S} \to \mathcal{T}$。
 
-在稳定同伦范畴 $\operatorname{Ho}(\mathbf{Sp})$ 中（以球谱 $\mathbb{S}$ 为单紧生成元），Brown 可表性定理立得：每一种广义上同调理论（如 $K$-理论、配边理论，见卷四·第 12 章）皆由某个谱 $E$ 唯一表出；在导出范畴 $D(R)$（以 $R$ 为紧生成元）及概形拟凝聚导出范畴 $D_{\mathrm{qc}}(X)$ 中，由此直接导出 Grothendieck 对偶中的右伴随 $f^!$。
+在稳定同伦范畴 $\operatorname{Ho}(\mathbf{Sp})$ 中（以球谱 $\mathbb{S}$ 为单紧生成元），Brown 可表性定理立得：每一种广义上同调理论（如 $K$-理论、配边理论，见卷四·第 12 章）皆由某个谱 $E$ 唯一表出；在导出范畴 $D(R)$（以 $R$ 为紧生成元）及拟紧拟分离概形的拟凝聚导出范畴 $D_{\mathrm{qc}}(X)$ 中，对拟紧拟分离态射 $f$ 由此直接导出 Grothendieck 对偶中的右伴随 $f^!$。
 
 ## 17.3 Quillen 模型范畴与弱分解系统
 
@@ -319,7 +319,7 @@ flowchart LR
 | 投射 ($\mathbf{Ch}_{\ge 0}(R)$) | 拟同构（$H_n$ 同构） | $\mathcal{C}$：余核投射分次单；$\mathcal{F}$：$n \ge 1$ 满 | 投射模复形 |
 
 > **注 17.16（Quillen 小对象论证（Small Object Argument））**：
-  在上纤维生成模型范畴（由小集 $I, J$ 生成，使 $\mathcal{F} = J^{\pitchfork}$、$\mathcal{F} \cap \mathcal{W} = I^{\pitchfork}$）中，对任意态射 $f : A \to B$ 分别对 $I$ 与 $J$ 沿足够大正则基数 $\kappa$ 作**超限推出合成**，逐级同步粘入所有待解提升方块并取余极限；凭借 $I, J$ 中定义域的小性（对应 $\operatorname{Hom}$ 保持 $\kappa$-滤波余极限），自动给出 (MC2) 的两组弱分解 $f = p \circ i$。
+  在上纤维生成模型范畴（由小集 $I, J$ 生成，使 $\mathcal{F} = J^{\pitchfork}$、$\mathcal{F} \cap \mathcal{W} = I^{\pitchfork}$）中，对任意态射 $f : A \to B$ 分别对 $I$ 与 $J$ 沿足够大正则基数 $\kappa$ 作**超限推出合成**，逐级同步粘入所有待解提升方块并取余极限；凭借 $I, J$ 中定义域的相对小性（即 $\operatorname{Hom}$ 保持由 $I, J$ 推出生成的 $\kappa$-超限序列余极限；在组合模型范畴中则更强地保持一切 $\kappa$-滤波余极限），自动给出 (MC2) 的两组弱分解 $f = p \circ i$。
 
 连接上述“拓扑/单纯集模型”与“链复形同调模型”的精确代数桥梁，正是古典同伦代数中的 Dold–Kan 对应：
 
@@ -408,7 +408,7 @@ flowchart LR
 > 设 $\mathcal{M}$ 为模型范畴，$\mathcal{J}$ 为小指标范畴。
 >
 > 1. **投射与内射图模型结构**：若 $\mathcal{M}$ 上纤维生成，则图范畴 $\mathcal{M}^{\mathcal{J}}$ 存在**投射模型结构**（弱等价与纤维化皆逐点定义），使 $\operatorname{colim}_{\mathcal{J}} \dashv \Delta$ 为 Quillen 伴随，定义**一般同伦余极限** $\operatorname{hocolim}_{\mathcal{J}} D \coloneqq \mathbf{L}\operatorname{colim}_{\mathcal{J}}(D) = \operatorname{colim}_{\mathcal{J}}(QD)$；对偶地，在组合模型范畴上存在**内射模型结构**（弱等价与上纤维化逐点定义），使 $\Delta \dashv \lim_{\mathcal{J}}$ 为 Quillen 伴随，定义**一般同伦极限** $\operatorname{holim}_{\mathcal{J}} D \coloneqq \mathbf{R}\lim_{\mathcal{J}}(D) = \lim_{\mathcal{J}}(RD)$。
-> 2. **Reedy 模型结构**：若 $\mathcal{J}$ 是**Reedy 范畴**（配备次数函数 $\deg : \operatorname{Ob}(\mathcal{J}) \to \mathbb{N}$ 及升次/降次宽子范畴 $\mathcal{J}_+, \mathcal{J}_-$ 使每条态射唯一分解为先降后升，典型实例含跨度、余跨度、可数塔 $\omega$ 及单纯形范畴 $\mathbf{\Delta}^{\mathrm{op}}$），则对**任意**模型范畴 $\mathcal{M}$（无需上纤维生成），$\mathcal{M}^{\mathcal{J}}$ 均典范配备 **Reedy 模型结构**：弱等价逐点定义，上纤维化与纤维化分别由逐对象的门闩对象（latching object $L_j D \to D_j \in \mathcal{C}$）与匹配对象（matching object $D_j \to M_j D \in \mathcal{F}$）归纳刻画。由此跨度上的 Reedy 上纤维替换与余跨度上的 Reedy 纤维替换直接复现定义 17.19 的映射柱与映射路径构造。
+> 2. **Reedy 模型结构**：若 $\mathcal{J}$ 是**Reedy 范畴**（配备次数函数 $\deg : \operatorname{Ob}(\mathcal{J}) \to \mathbb{N}$ 及升次/降次宽子范畴 $\mathcal{J}_+, \mathcal{J}_-$ 使每条态射唯一分解为先降后升，典型实例含跨度、余跨度、可数塔 $\omega$ 及单纯形范畴 $\mathbf{\Delta}^{\mathrm{op}}$），则对**任意**模型范畴 $\mathcal{M}$（无需上纤维生成），$\mathcal{M}^{\mathcal{J}}$ 均典范配备 **Reedy 模型结构**：弱等价逐点定义，态射 $f : D \to E$ 的上纤维化与纤维化分别由逐对象的相对门闩映射（relative latching map） $D_j \amalg_{L_j D} L_j E \to E_j \in \mathcal{C}$（特例 $D = \emptyset$ 即上纤维对象 $L_j E \to E_j \in \mathcal{C}$）与相对匹配映射（relative matching map） $D_j \to E_j \times_{M_j E} M_j D \in \mathcal{F}$（特例 $E = *$ 即纤维对象 $D_j \to M_j D \in \mathcal{F}$）归纳刻画。由此跨度上的 Reedy 上纤维替换与余跨度上的 Reedy 纤维替换直接复现定义 17.19 的映射柱与映射路径构造。
 
 最后，如同第 17.1 节在 1-范畴上局部化态射类 $W$，我们也可以在模型范畴上保持上纤维化不变、强行把一组额外态射 $S$ 提升为弱等价：
 

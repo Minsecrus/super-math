@@ -284,7 +284,7 @@ $$
 > \end{aligned}
 > $$
 >
->   若 $\mathcal{C}$ 具幂/余幂与锥形端/余端，则有如下端公式：
+>   若 $\mathcal{C}$ 具幂/余幂与 $\mathcal{V}$-丰富端/余端（例如同时具全部小锥形极限/余极限），则有如下丰富端公式：
 >
 > $$
 > \lim\nolimits^W D \;\cong\; \int_{j \in \mathcal{J}} D(j)^{W(j)}, \qquad

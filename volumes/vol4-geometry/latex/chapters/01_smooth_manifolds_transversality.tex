@@ -150,7 +150,7 @@
 \begin{theorem}[Whitney 弱嵌入定理与强嵌入定理]\label{thm:ch1-whitney-embedding}\idxtarget{idx:ch1-whitney-embedding}
 \begin{enumerate}
   \item \textbf{紧致流形弱嵌入}：任意 $n$ 维紧致光滑流形 $M$ 都可光滑嵌入某个欧氏空间 $\R^N$ 中。
-  \item \textbf{Whitney 强嵌入定理}：任意 $n$ 维光滑流形 $M$（无论紧与否）均可光滑嵌入 $\R^{2n}$；若 $n\ge 2$，则可光滑浸入 $\R^{2n-1}$。
+  \item \textbf{Whitney 强嵌入定理}：任意 $n$ 维光滑流形 $M$（$n\ge 1$，无论紧与否）均可光滑嵌入 $\R^{2n}$；若 $n\ge 2$，则可光滑浸入 $\R^{2n-1}$。
 \end{enumerate}
 \end{theorem}
 
@@ -338,7 +338,7 @@
 \[
   T_p\bigl(f^{-1}(Z)\bigr) = (\dd f_p)^{-1}\bigl(T_{f(p)} Z\bigr).
 \]
-特别地，若两子流形 $Y, Z\subseteq N$ 横截相交，则 $Y\cap Z$ 为嵌入子流形且 $\operatorname{codim}_N(Y\cap Z) = \operatorname{codim}_N(Y)+\operatorname{codim}_N(Z)$。
+特别地，若两嵌入子流形 $Y, Z\subseteq N$ 横截相交且 $Y\cap Z\neq\emptyset$，则 $Y\cap Z$ 为 $N$ 的嵌入子流形且 $\operatorname{codim}_N(Y\cap Z) = \operatorname{codim}_N(Y)+\operatorname{codim}_N(Z)$。
 \end{theorem}
 
 \begin{proof}
@@ -428,7 +428,7 @@
 \]
 即 $\deg(f_1;q)=\deg(f_0;q)$（取模 2 即得 $\deg_2$ 的同伦不变性）。进而，若 $q'$ 是 $f_0$ 与 $f_1$ 的\emph{任一}公共正则值，由第一步，$\deg(f_0;\cdot)$ 与 $\deg(f_1;\cdot)$ 在 $q'$ 的某个邻域 $V'$ 上均为常值；而由 Sard 定理，$V'$ 中存在 $F,f_0,f_1$ 的公共正则值 $q$，故 $\deg(f_0;q')=\deg(f_0;q)=\deg(f_1;q)=\deg(f_1;q')$。因此等式对 $f_0,f_1$ 的任意公共正则值成立。
 
-\textbf{第三步（与正则值无关）}：对连通流形 $N$ 上任意两个正则值 $q_0,q_1$，在局部球内易构造紧支集微分同胚将近邻两点互换且与 $\id_N$ 光滑同伦；由连通性沿有限条重叠坐标球复合，即得与 $\id_N$ 光滑同伦的微分同胚 $h:N\to N$ 满足 $h(q_0)=q_1$。由第二步应用于 $h$ 与 $\id_N$（二者的一切值均为正则值）知 $h$ 保定向，于是 $(h\circ f)^{-1}(q_1)=f^{-1}(q_0)$ 且各原像点的符号不变，故 $\deg(f;q_0)=\deg(h\circ f;q_1)$。又 $q_1$ 同时是 $f$ 与 $h\circ f$ 的正则值，而 $h\circ f$ 与 $f$ 光滑同伦，由第二步得
+\textbf{第三步（与正则值无关）}：对连通流形 $N$ 上任意两个正则值 $q_0,q_1$（若 $q_0=q_1$ 则平凡，故可设 $n\ge 1$），在局部坐标球内借紧支集向量场的流易构造紧支集微分同胚，将球内一点映至另一点且与 $\id_N$ 光滑同伦；由连通性沿有限条重叠坐标球复合，即得与 $\id_N$ 光滑同伦的微分同胚 $h:N\to N$ 满足 $h(q_0)=q_1$。由第二步应用于 $h$ 与 $\id_N$（二者的一切值均为正则值）知 $h$ 保定向，于是 $(h\circ f)^{-1}(q_1)=f^{-1}(q_0)$ 且各原像点的符号不变，故 $\deg(f;q_0)=\deg(h\circ f;q_1)$。又 $q_1$ 同时是 $f$ 与 $h\circ f$ 的正则值，而 $h\circ f$ 与 $f$ 光滑同伦，由第二步得
 \[
   \deg(f;q_0) = \deg(h\circ f; q_1) = \deg(f; q_1).
 \]
@@ -613,7 +613,7 @@ $z\mapsto z^2\bar{z}=|z|^2 z$ & 非全纯（同伦于 $\id$） & $+1$ & $+1.0000
 
 \item \med 考虑光滑映射 $\iota:(-1,\infty)\to\R^2$，定义为 $\iota(t)=(t^2-1, t(t^2-1))$。(a) 证明 $\iota$ 是单射浸入，但并非光滑嵌入；(b) 证明一般结论：若 $M$ 为\emph{紧致}光滑流形，则任意单射浸入 $f:M\to N$ 必为光滑嵌入。
 
-\item \med (a) 严格证明单位球面 $S^n\subset\R^{n+1}$ 上对径映射 $A(x)=-x$ 的 Brouwer 映射度为 $\deg(A)=(-1)^{n+1}$，并由此证明 $\RP^n$ 可定向当且仅当 $n$ 为奇数；(b) 利用 Brouwer 映射度（或带边 1-流形横截论证）证明不存在光滑收缩映射 $r: D^n\to S^{n-1}$（即 $r|_{S^{n-1}}=\id$），进而推导出光滑 Brouwer 不动点定理：任意光滑映射 $f:D^n\to D^n$ 必有不动点。
+\item \med 设 $n\ge 1$。(a) 严格证明单位球面 $S^n\subset\R^{n+1}$ 上对径映射 $A(x)=-x$ 的 Brouwer 映射度为 $\deg(A)=(-1)^{n+1}$，并由此证明 $\RP^n$ 可定向当且仅当 $n$ 为奇数；(b) 利用 Brouwer 映射度（或带边 1-流形横截论证）证明不存在光滑收缩映射 $r: D^n\to S^{n-1}$（即 $r|_{S^{n-1}}=\id$），进而推导出光滑 Brouwer 不动点定理：任意光滑映射 $f:D^n\to D^n$ 必有不动点。
 
 \item \hard 设 $p(z)=z^d+a_{d-1}z^{d-1}+\cdots+a_0$ 为 $d\ge 1$ 次复多项式，通过球极投影（识别 $S^2\cong\C\cup\{\infty\}$）将其延拓为映射 $\tilde{p}:S^2\to S^2$，规定 $\tilde{p}(\infty)=\infty$。(a) 证明 $\tilde{p}$ 在 $\infty$ 处光滑，且在 $S^2$ 赋予标准复定向下 $\deg(\tilde{p})=d$；(b) 由此给出代数基本定理的微分拓扑证明；(c) 证明一般边界障碍命题：若紧致定向无边流形 $M^n$ 是紧致定向带边流形 $W^{n+1}$ 的边界（$M=\partial W$），且光滑映射 $f:M\to N^n$（$N$ 为紧致连通定向无边流形）可光滑延拓为 $F:W\to N^n$，则必有 $\deg(f)=0$。
 

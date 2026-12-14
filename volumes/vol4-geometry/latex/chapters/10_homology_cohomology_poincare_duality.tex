@@ -21,7 +21,7 @@
   \[
     H_n(X)=\Ker\partial_n/\Img\partial_{n+1}
   \]
-  称为 $X$ 的第 $n$ 个\term{奇异同调群}。对任意阿贝尔群 $G$，令 $C_n(X;G)=C_n(X)\otimes_\Z G$ 定义系数在 $G$ 中的同调群 $H_n(X;G)$；通过增广 $\varepsilon:C_0(X)\to\Z$（$\sum n_i\sigma_i\mapsto\sum n_i$）定义\term{约化同调群} $\tilde H_n(X)$（仅在 $n=0$ 时满足 $H_0(X)\iso\tilde H_0(X)\oplus\Z$）。
+  称为 $X$ 的第 $n$ 个\term{奇异同调群}。对任意阿贝尔群 $G$，令 $C_n(X;G)=C_n(X)\otimes_\Z G$ 定义系数在 $G$ 中的同调群 $H_n(X;G)$；通过增广 $\varepsilon:C_0(X)\to\Z$（$\sum n_i\sigma_i\mapsto\sum n_i$）定义\term{约化同调群} $\tilde H_n(X)$（对非空空间 $X$，仅在 $n=0$ 时与普通同调不同，满足 $H_0(X)\iso\tilde H_0(X)\oplus\Z$）。
 \end{enumerate}
 \end{definition}
 
@@ -225,7 +225,7 @@
 \[
   0\to\Hom(H_k(X),G)\to\Hom(Z_k,G)\xrightarrow{j_k^*}\Hom(B_k,G)\to\Ext^1_\Z(H_k(X),G)\to 0.
 \]
-因此 $\Ker(j_n^*)\iso\Hom(H_n(X),G)$ 而 $\Coker(j_{n-1}^*)\iso\Ext^1_\Z(H_{n-1}(X),G)$，即得 \eqref{eq:ch10-uct-coh}。最后，分裂映射 $p_n:C_n\to Z_n$ 将每个 $\psi\in\Hom(H_n(X),G)\subseteq\Hom(Z_n,G)$ 拉回为上循环 $p_n^*\psi\in C^n(X;G)$（因 $p_n\circ\partial_{n+1}=j_n\circ\partial_{n+1}$ 而 $\psi|_{B_n}=0$），给出 $h$ 的右逆，故序列分裂。
+因此 $\Ker(j_n^*)\iso\Hom(H_n(X),G)$ 而 $\Coker(j_{n-1}^*)\iso\Ext^1_\Z(H_{n-1}(X),G)$，即得 \eqref{eq:ch10-uct-coh}。最后，分裂映射 $p_n:C_n\to Z_n$ 将每个 $\psi\in\Hom(H_n(X),G)\subseteq\Hom(Z_n,G)$ 拉回为上循环 $p_n^*\psi\in C^n(X;G)$（对任意 $c\in C_{n+1}$，因 $\partial_{n+1}c\in B_n\subseteq Z_n$、$p_n|_{Z_n}=\id_{Z_n}$ 且 $\psi|_{B_n}=0$，有 $(\delta^n(p_n^*\psi))(c)=\psi(p_n(\partial_{n+1}c))=\psi(\partial_{n+1}c)=0$），给出 $h$ 的右逆，故序列分裂。
 \end{proof}
 
 对于有限生成同调群 $H_k(X)\iso F_k\oplus T_k$（$F_k$ 自由、$T_k$ 有限挠），因 $\Ext^1_\Z(\Z,\Z)=0$ 且 $\Ext^1_\Z(\Z/m,\Z)\iso\Z/m$，当 $G=\Z$ 时 \eqref{eq:ch10-uct-coh} 揭示出一条直观规律：上同调保持自由部分不动，却将同调的挠部分\emph{上移一维}：$H^n(X;\Z)\iso F_n\oplus T_{n-1}$。例如对 $\RP^2$，$H_*(\RP^2;\Z)=(\Z,\Z/2,0)$，立即给出 $H^*(\RP^2;\Z)=(\Z,0,\Z/2)$。
@@ -278,7 +278,7 @@
 逐项计算 $\partial P+P\partial$，中间 $j=i$ 交叉项因 $(-1)^{n+i}\varepsilon_{n-i+1}=-\varepsilon_{n-i}$ 两两抵消，且 $j\ne i$ 项与 $-P\partial$ 严格吻合，最终留存 $\varepsilon_n[w_n,\dots,w_0]-[v_0,\dots,v_n]=\rho(\sigma)-\sigma$。故 $\rho^*=\id$ 于上同调上（且保 $C_*(A)$），立得 $\alpha\smile\beta=(-1)^{pq}\beta\smile\alpha$。
 \end{proof}
 
-上同调环的乘法结构极大增强了区分拓扑空间的能力。设 $X=\bigvee_\alpha X_\alpha$ 为良好基点花束，则约化上同调环同构于直积环 $\tilde H^*(\bigvee_\alpha X_\alpha;R)\iso\prod_\alpha \tilde H^*(X_\alpha;R)$，不同分支间一切正维数上同调类的杯积皆为零。由此立即区分两对具有完全同构同调群与上同调群的经典空间：
+上同调环的乘法结构极大增强了区分拓扑空间的能力。设 $X=\bigvee_\alpha X_\alpha$ 为良好基点花束，则逐维有 $\tilde H^k(\bigvee_\alpha X_\alpha;R)\iso\prod_\alpha \tilde H^k(X_\alpha;R)$ 且与杯积相容（对有限花束给出分次环直积同构 $\tilde H^*(\bigvee_{i=1}^m X_i;R)\iso\prod_{i=1}^m \tilde H^*(X_i;R)$），不同分支间一切正维数上同调类的杯积皆为零。由此立即区分两对具有完全同构同调群与上同调群的经典空间：
 \begin{itemize}
   \item \textbf{$\CP^2$ 与 $S^2\vee S^4$}：二者同调群均在 $0,2,4$ 维为 $\Z$、余维为零。在 $H^*(S^2\vee S^4;\Z)$ 中，任何 $2$-维类 $\alpha$ 满足 $\alpha\smile\alpha=0$；但在下一节将证 $H^*(\CP^2;\Z)\iso\Z[\alpha]/(\alpha^3)$，生成元平方 $\alpha^2\ne 0$，故二者不同伦等价（从而 $\CP^2$ 的 $4$-胞腔贴附映射即 Hopf 映射 $S^3\to S^2$ 非零伦）。
   \item \textbf{$T^2$ 与 $S^1\vee S^1\vee S^2$}：二者同调群均为 $(\Z,\Z^2,\Z)$。在 $H^*(S^1\vee S^1\vee S^2;\Z)$ 中任意两正维数类杯积皆零；但在环面 $T^2$ 上，下一定理与第~10.4 节计算表明 $H^*(T^2;\Z)\iso\Lambda_\Z[\alpha,\beta]$，满足 $\alpha\smile\beta=-\beta\smile\alpha\ne 0$，故二者不同伦等价。

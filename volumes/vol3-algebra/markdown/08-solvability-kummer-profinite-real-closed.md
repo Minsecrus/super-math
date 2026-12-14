@@ -455,7 +455,7 @@ ${\mathbb{Q}}$ 的实闭包是实代数数域 ${\overline{\mathbb{Q}}} \cap {\ma
 
 ### 8.3.4 Hilbert 第 17 问题与实 Positivstellensatz
 
-设 $R$ 为实闭域（例如 ${\mathbb{R}}$）。称 $f \in R[x_1, \dots, x_n]$ **半正定**（positive semidefinite），若 $f(a) \ge 0$ 对一切 $a \in R^n$ 成立；称其为**平方和**（sum of squares, SOS），若 $f = \sum g_i^2$，$g_i \in R[x_1, \dots, x_n]$。平方和显然半正定。Hilbert（1888）证明：$m$ 元 $d$ 次（$d$ 为偶数）齐次多项式中半正定与平方和两类重合，当且仅当 $m \le 2$、或 $d = 2$、或 $(m, d) = (3, 4)$。例 8.50 是 $m = 2$ 的非齐次形式。Hilbert 第 17 问题问：半正定多项式是否总是有理函数的平方和。
+设 $R$ 为实闭域（例如 ${\mathbb{R}}$）。称 $f \in R[x_1, \dots, x_n]$ **半正定**（positive semidefinite），若 $f(a) \ge 0$ 对一切 $a \in R^n$ 成立；称其为**平方和**（sum of squares, SOS），若 $f = \sum g_i^2$，$g_i \in R[x_1, \dots, x_n]$。平方和显然半正定。Hilbert（1888）证明：$m$ 元 $d$ 次（$d \ge 2$ 为偶数）齐次多项式中半正定与平方和两类重合，当且仅当 $m \le 2$、或 $d = 2$、或 $(m, d) = (3, 4)$。例 8.50 是 $m = 2$ 的非齐次形式。Hilbert 第 17 问题问：半正定多项式是否总是有理函数的平方和。
 
 > [!IMPORTANT] 定理 8.51（Artin, 1927）
 > 设 $R$ 实闭，$f \in R[x_1, \dots, x_n]$ 半正定。则 $f$ 是 $R(x_1, \dots, x_n)$ 中的平方和。
@@ -503,7 +503,7 @@ $$
 
 各条中“当”的方向是初等的。例如 (2)：若 $a \in S$，则 $p(a), q(a) \ge 0$，$p(a)g(a) = 1 + q(a) \ge 1$，故 $p(a) > 0$ 且 $g(a) > 0$。“仅当”的方向证明从略：(1) 的证明与定理 8.51 同一思路，若 $-1 \notin T$，则 $T$ 可扩充为 $R[x]$ 的某个素理想剩余域上的序（实谱中的点），在其实闭包中 $S$ 有点，再由 Tarski–Seidenberg 转移原理得到 $R^n$ 中的点；(2)–(4) 把关于 $g$ 的条件（$-g \ge 0$、$g \ne 0$ 等）并入 $f_1, \dots, f_s$ 后化归为 (1)，其中条件 $g \ne 0$ 用添加新变量 $z$ 与方程 $gz = 1$ 的办法（Rabinowitsch 技巧）表达。取 $f_i = -h_i^2$（$1 \le i \le s$），则 $S$ 是 $h_1, \dots, h_s$ 的公共零点集，(4) 化为实零点定理：$g$ 在 $S$ 上恒为零，当且仅当存在 $m \ge 0$ 与 $\sigma \in \Sigma R[x]^2$ 使 $g^{2m} + \sigma \in (h_1, \dots, h_s)$。最小的例子：$f_1 = x$，$f_2 = -1 - x$ 时 $S = \varnothing$，证书为 $-1 = f_1 + f_2$；$f_1 = \tfrac14 - x^2$，$g = 1 - x^2$ 时 $g > 0$ 于 $S = [-\tfrac12, \tfrac12]$，证书为 $\tfrac43 g = 1 + \tfrac43 f_1$，其中 $\tfrac43$ 是平方。
 
-限定 $\sigma_e$ 的次数后，寻找证书是关于诸 $\sigma_e$ 的 Gram 矩阵的半定可行性问题（引理 8.52），逐次提高次数得到半定规划层级；当 $f_1, \dots, f_s$ 生成的二次模 $\{\sigma_0 + \sum_i \sigma_i f_i\}$ 满足 Archimedes 条件（这蕴含 $S$ 紧）时，Putinar 定理给出不含乘积项的表示 $g = \sigma_0 + \sum_i \sigma_i f_i$（$g > 0$ 于 $S$）。这些数值方法见卷六·第 11 章；须注意求解器给出的近似 Gram 矩阵只在容差内满足约束，严格的证书还需有理化或精确验证；实闭域的量词消去与柱形代数分解见本卷第 19.2 节。
+限定 $\sigma_e$ 的次数后，寻找证书是关于诸 $\sigma_e$ 的 Gram 矩阵的半定可行性问题（引理 8.52），逐次提高次数得到半定规划层级；当 $R = {\mathbb{R}}$ 且 $f_1, \dots, f_s$ 生成的二次模 $\{\sigma_0 + \sum_i \sigma_i f_i\}$ 满足 Archimedes 条件（这蕴含 $S$ 紧）时，Putinar 定理给出不含乘积项的表示 $g = \sigma_0 + \sum_i \sigma_i f_i$（$g > 0$ 于 $S$）。这些数值方法见卷六·第 11 章；须注意求解器给出的近似 Gram 矩阵只在容差内满足约束，严格的证书还需有理化或精确验证；实闭域的量词消去与柱形代数分解见本卷第 19.2 节。
 
 ## 8.4 符号与形式化镜像
 

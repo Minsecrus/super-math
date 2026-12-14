@@ -249,7 +249,7 @@ LWE 之所以成为后量子密码标准（如 ML-KEM 与 ML-DSA）的基石，�
   t^\top c \equiv t^\top A x + \mu\lfloor q/2\rfloor
   \equiv \langle e, x\rangle + \mu\lfloor q/2\rfloor \pmod q.
 \]
-当 $\mu=0$ 时，因 $|\langle e, x\rangle|<q/4$，圆周距离 $\|v\|_q = |\langle e, x\rangle| < q/4$，正确输出 $0$；当 $\mu=1$ 时，由圆周三角不等式 $\|v\|_q \ge \|\lfloor q/2\rfloor\|_q - |\langle e,x\rangle| > \lfloor q/2\rfloor - q/4 \ge q/4$，正确输出 $1$。
+当 $\mu=0$ 时，因 $|\langle e, x\rangle|<\lfloor q/2\rfloor/2\le q/4$，圆周距离 $\|v\|_q = |\langle e, x\rangle| < q/4$，正确输出 $0$；当 $\mu=1$ 时，由圆周三角不等式得整数 $\|v\|_q \ge \|\lfloor q/2\rfloor\|_q - |\langle e,x\rangle| = \lfloor q/2\rfloor - |\langle e,x\rangle| > \lfloor q/2\rfloor/2$，从而必有 $\|v\|_q \ge \lfloor\lfloor q/2\rfloor/2\rfloor + 1 = \lfloor q/4\rfloor + 1 > q/4$，正确输出 $1$。
 
 (2) \textbf{IND-CPA 两步混合归约}：只需证明 $(A, \mathrm{Enc}_A(0))$ 与 $(A, \mathrm{Enc}_A(1))$ 计算不可区分（公钥方案中敌手可自行生成加密，语义安全等价于 IND-CPA）。
 \begin{itemize}
@@ -288,7 +288,7 @@ LWE 之所以成为后量子密码标准（如 ML-KEM 与 ML-DSA）的基石，�
   &\equiv \mu_1\bigl(\mu_2 t^\top G + e_2^\top\bigr) + e_1^\top G^{-1}(C_2) \\
   &= \mu_1\mu_2\, t^\top G + \bigl(\mu_1 e_2^\top + e_1^\top G^{-1}(C_2)\bigr) \pmod q.
 \end{align*}
-由于 $G^{-1}(C_2)\in\{0,1\}^{N\times N}$ 每个矩阵元皆为 $0$ 或 $1$，其任意一列与 $e_1^\top$ 的内积绝对值至多 $N\|e_1\|_\infty$。结合三角不等式立得 \eqref{eq:ch20-gsw-noise}。对于 $\mathrm{NAND}$ 门，$t^\top(G-C_\times) \equiv (1-\mu_1\mu_2)t^\top G - e_\times^\top\pmod q$，噪声范数界与 $C_\times$ 完全相同。解密时仅取 $C$ 中对应 $t^\top G$ 末位为 $2^{\ell-1}\approx q/2$ 的那一列 $c^*$（因 $t_{n+1}=1$，$(t^\top G)_{N} = 2^{\ell-1}$），计算 $t^\top c^*\bmod q \equiv \mu\cdot 2^{\ell-1} + (e_C)_N$，只要 $\|e_C\|_\infty < q/4$ 即精确读出 $\mu$。
+由于 $G^{-1}(C_2)\in\{0,1\}^{N\times N}$ 每个矩阵元皆为 $0$ 或 $1$，其任意一列与 $e_1^\top$ 的内积绝对值至多 $N\|e_1\|_\infty$。结合三角不等式立得 \eqref{eq:ch20-gsw-noise}。对于 $\mathrm{NAND}$ 门，$t^\top(G-C_\times) \equiv (1-\mu_1\mu_2)t^\top G - e_\times^\top\pmod q$，噪声范数界与 $C_\times$ 完全相同。解密时取 $C$ 末块中对应 $2^k$（$k\coloneqq\lfloor\log_2 q\rfloor-1$，故 $0\le k\le \ell-1$ 且 $q/4<2^k\le q/2$；当 $q=2^\ell$ 时即末列 $2^{\ell-1}=q/2$）的那一列 $c^*$，因 $t_{n+1}=1$ 有 $t^\top c^*\equiv \mu\cdot 2^k + (e_C)_*\pmod q$，且 $\|2^k\|_q=2^k$；只要 $\|e_C\|_\infty < 2^{k-1}$（当 $q=2^\ell$ 时即 $\|e_C\|_\infty<q/4$），由圆周三角不等式比较圆周距离 $\|t^\top c^*\|_q$ 与 $2^{k-1}$ 即可精确读出 $\mu$。
 
 (2) 在右结合乘法链中，每次放在左操作数位置的均为新鲜密文 $C_{\mathrm{fresh},j}$（$\mu_j\in\{0,1\}$ 且 $\|e_{\mathrm{fresh},j}\|_\infty\le B_{\mathrm{fresh}}$），因此由 \eqref{eq:ch20-gsw-noise} 得递推
 \[

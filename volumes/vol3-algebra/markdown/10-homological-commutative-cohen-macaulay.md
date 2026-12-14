@@ -236,14 +236,14 @@ $$
 >
 > 1. $M$ 有自由分解 $F_\bullet \to M$，其中 $F_i = A^{b_i}$ 有限且 $d(F_i) \subseteq {\mathfrak{m}} F_{i-1}$（称为**极小自由分解**，minimal free resolution）；
 > 2. $b_i = \dim_\kappa \operatorname{Tor}_i^A(\kappa, M)$（称为 Betti 数）；
-> 3. $\operatorname{pd}_A M = \sup\{i : \operatorname{Tor}_i^A(\kappa, M) \ne 0\}$。特别地，有限投射模是自由模。
+> 3. 当 $M \ne 0$ 时，$\operatorname{pd}_A M = \sup\{i : \operatorname{Tor}_i^A(\kappa, M) \ne 0\}$。特别地，有限投射模是自由模。
 
-**证明.** (1) 取 $M$ 的极小生成元组 $m_1, \dots, m_{b_0}$（$b_0 = \dim_\kappa M/{\mathfrak{m}} M$），得满射 $F_0 = A^{b_0} \to M$；由于 $F_0 \otimes \kappa \to M \otimes \kappa$ 是同构，核 $K_0 \subseteq {\mathfrak{m}} F_0$。$A$ 为 Noether 环，$K_0$ 有限，对 $K_0$ 重复此构造即可。(2) 由 (1)，$F_\bullet \otimes_A \kappa$ 的微分全为零，故 $\operatorname{Tor}_i^A(\kappa, M) \cong \kappa^{b_i}$。(3) 若 $\operatorname{pd} M = p < \infty$，用长度为 $p$ 的投射分解计算 $\operatorname{Tor}$ 得 $\operatorname{Tor}_i^A(\kappa, M) = 0$（$i > p$），于是 $b_i = 0$（$i > p$），$F_\bullet$ 本身是长度 $\le p$ 的投射分解，故 $\operatorname{pd} M = \max\{i : b_i \ne 0\}$。若 $\operatorname{pd} M = \infty$，则 $F_\bullet$ 不能有限，即 $b_i \ne 0$ 对无穷多个 $i$ 成立。 $\blacksquare$
+**证明.** (1) 取 $M$ 的极小生成元组 $m_1, \dots, m_{b_0}$（$b_0 = \dim_\kappa M/{\mathfrak{m}} M$），得满射 $F_0 = A^{b_0} \to M$；由于 $F_0 \otimes \kappa \to M \otimes \kappa$ 是同构，核 $K_0 \subseteq {\mathfrak{m}} F_0$。$A$ 为 Noether 环，$K_0$ 有限，对 $K_0$ 重复此构造即可。(2) 由 (1)，$F_\bullet \otimes_A \kappa$ 的微分全为零，故 $\operatorname{Tor}_i^A(\kappa, M) \cong \kappa^{b_i}$。(3) 设 $M \ne 0$，由 Nakayama 引理 $b_0 > 0$。若 $\operatorname{pd} M = p < \infty$，用长度为 $p$ 的投射分解计算 $\operatorname{Tor}$ 得 $\operatorname{Tor}_i^A(\kappa, M) = 0$（$i > p$），于是 $b_i = 0$（$i > p$），$F_\bullet$ 本身是长度 $\le p$ 的投射分解，故 $\operatorname{pd} M = \max\{i : b_i \ne 0\}$。若 $\operatorname{pd} M = \infty$，则 $F_\bullet$ 不能有限，即 $b_i \ne 0$ 对无穷多个 $i$ 成立。特别地，若 $M \ne 0$ 投射则 $\operatorname{pd} M = 0$，$F_1 = 0$，故 $M \cong F_0$ 自由（$M = 0$ 平凡）。 $\blacksquare$
 
 > [!IMPORTANT] 推论 10.21
 > Noether 局部环 $(A, {\mathfrak{m}}, \kappa)$ 满足 $\operatorname{gl.dim} A = \operatorname{pd}_A \kappa$。
 
-**证明.** 由 $\operatorname{Tor}$ 的平衡性，$\operatorname{Tor}_i^A(\kappa, M)$ 可用 $\kappa$ 的投射分解计算，故对有限模 $M$ 有 $\operatorname{pd} M = \sup\{i : \operatorname{Tor}^A_i(\kappa, M) \ne 0\} \le \operatorname{pd} \kappa$。由 Auslander 的结论，$\operatorname{gl.dim} A$ 由循环模（有限模）的投射维数决定，故 $\operatorname{gl.dim} A \le \operatorname{pd} \kappa$，反向不等式平凡。 $\blacksquare$
+**证明.** 由 $\operatorname{Tor}$ 的平衡性，$\operatorname{Tor}_i^A(\kappa, M)$ 可用 $\kappa$ 的投射分解计算，故对非零有限模 $M$ 有 $\operatorname{pd} M = \sup\{i : \operatorname{Tor}^A_i(\kappa, M) \ne 0\} \le \operatorname{pd} \kappa$（$M = 0$ 时显然）。由 Auslander 的结论，$\operatorname{gl.dim} A$ 由循环模（有限模）的投射维数决定，故 $\operatorname{gl.dim} A \le \operatorname{pd} \kappa$，反向不等式平凡。 $\blacksquare$
 
 ### 10.2.3 Auslander–Buchsbaum 公式
 
@@ -507,7 +507,7 @@ $$
 > [!IMPORTANT] 定理 10.45（Gorenstein 环的刻画）
 > 设 $(A, {\mathfrak{m}}, \kappa)$ 为维数 $d$ 的 Noether 局部环。下列条件等价：(i) $A$ 是 Gorenstein 环；(ii) $\operatorname{Ext}^i_A(\kappa, A) = 0$（$i \ne d$）且 $\operatorname{Ext}^d_A(\kappa, A) \cong \kappa$；(iii) $A$ 是 Cohen–Macaulay 环且 $r(A) = 1$；(iv) $A$ 是 Cohen–Macaulay 环，且对某个（从而每个）参数系 $\mathbf x$，Artin 环 $A/(\mathbf x)$ 的基座是一维的。此时 $\operatorname{inj.dim}_A A = d$。
 
-**证明要点.** 核心是 Bass 的结论：有限模 $N$ 的内射维数等于 $\sup\{i : \operatorname{Ext}^i_A(\kappa, N) \ne 0\}$，且有限时等于 $\operatorname{depth} A$。由此 (i)$\Rightarrow$(ii) 中 $\operatorname{Ext}^i(\kappa, A)$ 只能在 $i = \operatorname{depth} A = \operatorname{inj.dim} A$ 处非零，再结合 $\dim A \le \operatorname{inj.dim} A$ 与 Matlis 对偶得 $\operatorname{depth} A = d$ 及该 $\operatorname{Ext}$ 一维；(ii)$\Rightarrow$(iii) 由定理 10.17 直接得到。(iii)$\Leftrightarrow$(iv) 来自同构 $\operatorname{Ext}^d_A(\kappa, A) \cong \operatorname{Hom}_{A/(\mathbf x)}(\kappa, A/(\mathbf x))$（习题 10.5）。(iv)$\Rightarrow$(i) 需证明基座一维的 Artin 局部环自内射，并用正则序列把有限内射维数提升回 $A$；证明从略。 $\blacksquare$
+**证明要点.** 核心是 Bass 的结论：非零有限模 $N$ 的内射维数等于 $\sup\{i : \operatorname{Ext}^i_A(\kappa, N) \ne 0\}$，且有限时等于 $\operatorname{depth} A$。由此 (i)$\Rightarrow$(ii) 中 $\operatorname{Ext}^i(\kappa, A)$ 只能在 $i = \operatorname{depth} A = \operatorname{inj.dim} A$ 处非零，再结合 $\dim A \le \operatorname{inj.dim} A$ 与 Matlis 对偶得 $\operatorname{depth} A = d$ 及该 $\operatorname{Ext}$ 一维；(ii)$\Rightarrow$(iii) 由定理 10.17 直接得到。(iii)$\Leftrightarrow$(iv) 来自同构 $\operatorname{Ext}^d_A(\kappa, A) \cong \operatorname{Hom}_{A/(\mathbf x)}(\kappa, A/(\mathbf x))$（习题 10.5）。(iv)$\Rightarrow$(i) 需证明基座一维的 Artin 局部环自内射，并用正则序列把有限内射维数提升回 $A$；证明从略。 $\blacksquare$
 
 正则局部环是 Gorenstein 环：$\operatorname{gl.dim} A = d$ 迫使每个模的内射维数 $\le d$。若 $R$ 是 Gorenstein 局部环、$\mathbf f = f_1, \dots, f_c$ 是 $R$-正则序列，则 $R/(\mathbf f)$ 也是 Gorenstein 环（证明从略；与此相关，推论 10.8 给出 $\operatorname{Ext}^i_R(R/(\mathbf f), R)$ 只在 $i = c$ 处非零且同构于 $R/(\mathbf f)$）；$R$ 正则时称 $R/(\mathbf f)$ 为**完全交**（complete intersection）。Artin 情形下：$k[x,y]/(x^2, y^2)$ 的基座为 $k\cdot xy$，是 Gorenstein 环；$k[x,y]/(x,y)^2$ 的基座为 $kx \oplus ky$，是 Cohen–Macaulay 环而非 Gorenstein 环；$k[x,y,z]/(xy, xz, yz, x^2 - y^2, x^2 - z^2)$ 以 $1, x, y, z, x^2$ 为基，基座为 $k\cdot x^2$，是 Gorenstein 环，但其定义理想需要 $5$ 个生成元而高度为 $3$，不是完全交。于是有严格的包含链：正则 $\subsetneq$ 完全交 $\subsetneq$ Gorenstein $\subsetneq$ Cohen–Macaulay，最后一个包含的严格性由 $k[x,y]/(x,y)^2$ 给出，前两个由尖点与上述五个二次关系的例子给出。
 

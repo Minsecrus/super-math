@@ -92,7 +92,7 @@
 右端每一项都是形如 $\Sq^p\Sq^q$ 的复合且满足 $0<q<n$。将式~\eqref{eq:ch12-sqn-decomp} 作用在 $x\in H^n(C_f;\Z/2)$ 上：由于 $C_f$ 的约化上同调仅在 $n$ 与 $2n$ 维非零，每个中间类 $\Sq^q(x)\in H^{n+q}(C_f;\Z/2)$ 因 $n<n+q<2n$ 必为零。从而 $\Sq^n(x)=0$，与 $H_2(f)=1$ 矛盾。特别地，尽管 $\Sq^2\Sq^2=\Sq^3\Sq^1$ 不能把 $\Sq^4$ 分解（因 $\binom{1}{2}_2=0$），但 $n=3,5,6,\dots$ 全部被 Adem 关系直接排除。
 \end{proof}
 
-全体稳定模 $2$ 上同调运算在复合下构成的非交换分次结合 $\mathbb{F}_2$-代数称为\term{模 $2$ Steenrod 代数} $\mathcal{A}_2$\idxtarget{idx:ch12-steenrod-algebra}。式~\eqref{eq:ch12-sqn-decomp} 表明 $\mathcal{A}_2$ 由 $\{\Sq^{2^r}\}_{r\ge 0}$ 生成，且所有允许单项式 $\Sq^I=\Sq^{i_1}\cdots\Sq^{i_k}$（满足 $i_m\ge 2i_{m+1}$）构成 $\mathcal{A}_2$ 的线性基。对任意空间 $X$，$H^*(X;\Z/2)$ 是 $\mathcal{A}_2$-模。利用 $\mathcal{A}_2$ 上的自由分解可构造\term{Adams 谱序列}\idxtarget{idx:ch12-adams-ss}：
+全体稳定模 $2$ 上同调运算在复合下构成的非交换分次结合 $\mathbb{F}_2$-代数称为\term{模 $2$ Steenrod 代数} $\mathcal{A}_2$\idxtarget{idx:ch12-steenrod-algebra}。式~\eqref{eq:ch12-sqn-decomp} 表明 $\mathcal{A}_2$ 由 $\{\Sq^{2^r}\}_{r\ge 0}$ 生成，且所有允许单项式 $\Sq^I=\Sq^{i_1}\cdots\Sq^{i_k}$（满足 $i_m\ge 2i_{m+1}$ 且 $i_k\ge 1$，空序列对应 $\Sq^0=1$）构成 $\mathcal{A}_2$ 的线性基。对任意空间 $X$，$H^*(X;\Z/2)$ 是 $\mathcal{A}_2$-模。利用 $\mathcal{A}_2$ 上的自由分解可构造\term{Adams 谱序列}\idxtarget{idx:ch12-adams-ss}：
 \[
   E_2^{s,t}=\Ext_{\mathcal{A}_2}^{s,t}(\Z/2,\Z/2)\Longrightarrow {}_2\pi_{t-s}^S,
 \]
@@ -248,13 +248,13 @@ $\widetilde{\KO}(S^k)$ & $\Z$ & $\Z/2$ & $\Z/2$ & $0$ & $\Z$ & $0$ & $0$ & $0$ \
 （对广义同调理论 $E_*$，相应地有 $E^2_{p,q}\iso H_p(X;E_q(\pt))\Longrightarrow E_{p+q}(X)$）。
 \end{theorem}
 
-当取复 $K$-理论 $E=\KU$ 时，由 Bott 周期性有 $\KU^{2k}(\pt)\iso\Z$ 与 $\KU^{2k+1}(\pt)=0$，故 $E_2$ 页仅在偶数行 $q=2k$ 非零，一切偶次微分 $\dd_{2r}$ 自动为零；首个可能非零微分是整系数 Steenrod 运算 $\dd_3 = \Sq^3_{\Z}\colon H^p(X;\Z)\to H^{p+3}(X;\Z)$（它在有理化下消失）。事实上，对任意有限 CW 复形，$E_r\otimes\Q$ 上全部高阶微分恒为零，从而 AHSS 立即导出有理 Chern 示性标同构 $\KU^*(X)\otimes\Q\xrightarrow{\sim} H^*(X;\Q)[u,u^{-1}]$（$|u|=-2$）；而当 $H^*(X;\Z)$ 集中于偶数维时（如 $\CP^n$、复 Grassmannian 与 $S^{2m}$），谱序列直接坍塌于 $E_2$ 页，即 $K^0(X)$ 与 $H^{\mathrm{even}}(X;\Z)$ 加法同构。
+当取复 $K$-理论 $E=\KU$ 时，由 Bott 周期性有 $\KU^{2k}(\pt)\iso\Z$ 与 $\KU^{2k+1}(\pt)=0$，故 $E_2$ 页仅在偶数行 $q=2k$ 非零，一切偶次微分 $\dd_{2r}$ 自动为零；首个可能非零微分是整系数 Steenrod 运算 $\dd_3 = \Sq^3_{\Z}\colon H^p(X;\Z)\to H^{p+3}(X;\Z)$（它在有理化下消失）。事实上，对任意有限 CW 复形，$E_r\otimes\Q$ 上全部高阶微分恒为零，从而 AHSS 立即导出有理 Chern 示性标同构 $\KU^*(X)\otimes\Q\xrightarrow{\sim} H^*(X;\Q)[u,u^{-1}]$（$|u|=-2$）；而当 $H^*(X;\Z)$ 集中于偶数维且无挠时（如 $\CP^n$、复 Grassmannian 与 $S^{2m}$），谱序列直接坍塌于 $E_2$ 页且滤过短正合列逐层分裂，即 $K^0(X)$ 与 $H^{\mathrm{even}}(X;\Z)$ 加法同构。
 
 \begin{definition}[Bousfield 局部化]\label{def:ch12-bousfield}
 在稳定同伦范畴 $\mathrm{Ho}(\mathbf{Sp})$（卷一·第~18 章）中固定一个谱 $E$（表出广义同调 $E_*$）。称谱映射 $f\colon X\to Y$ 为 \term{$E$-等价}，若 $E_*(f)$ 为同构；称谱 $Z$ 为 \term{$E$-局部谱}（$E$-local spectrum），若对一切满足 $E_*(W)=0$ 的谱 $W$ 皆有 $[W,Z]=0$。\textbf{Bousfield 局部化定理}断言：对任意谱 $E$，存在幂等局部化函子 $L_E\colon\mathrm{Ho}(\mathbf{Sp})\to\mathrm{Ho}(\mathbf{Sp})$ 及自然变换 $\eta_X\colon X\to L_E X$，使 $\eta_X$ 是 $E$-等价且 $L_E X$ 为 $E$-局部谱（即 $\eta_X$ 在所有映入 $E$-局部谱的映射中具始对象泛性质）。
 \end{definition}
 
-特取 $E=H\Q$ 时，$L_{H\Q}$ 恰为有理化（滤去全部有限挠，对应第~11.3 节的有理同伦世界）；特取 $E=H\Z_{(p)}$ 时，给出素数 $p$ 处的局部化；而在下节的复配边与色同伦理论中，对 Morava $K$-理论 $K(n)$ 与 Johnson--Wilson 谱 $E(n)$ 施行 Bousfield 局部化，便将球面稳定同伦群按“色高”逐层剖解。
+特取 $E=H\Q$ 时，$L_{H\Q}$ 恰为有理化（滤去全部有限挠，对应第~11.3 节的有理同伦世界）；特取 $p$-局部球面谱 $E=\mathbb{S}_{(p)}$ 时，给出素数 $p$ 处的局部化（在下有界谱上与 $L_{H\Z_{(p)}}$ 一致）；而在下节的复配边与色同伦理论中，对 Morava $K$-理论 $K(n)$ 与 Johnson--Wilson 谱 $E(n)$ 施行 Bousfield 局部化，便将球面稳定同伦群按“色高”逐层剖解。
 
 % ============================================================================
 \section{Thom 配边理论与高维流形手术}\label{sec:ch12-bordism-surgery}
@@ -342,7 +342,7 @@ $\widetilde{\KO}(S^k)$ & $\Z$ & $\Z/2$ & $\Z/2$ & $0$ & $\Z$ & $0$ & $0$ & $0$ \
 \end{enumerate}
 \end{theorem}
 
-Quillen 定理将稳定同伦论直接映射到一维形式群的模叠（moduli stack）几何上：固定素数 $p$ 后，代数闭域 $\overline{\mathbb{F}}_p$ 上的形式群律按其 $p$-倍幂级数 $[p]_F(x) = u x^{p^n}+\cdots$ 的首项指数由单一不变量——\term{高度}（height）$n\in\{0,1,2,\dots,\infty\}$ 完全分类。对应于高度 $n$ 的几何-代数层次构成\term{色同伦论}的阶梯：高度 $0$ 是有理同伦论（$H\Q$）；高度 $1$ 是 $p$-进拓扑 $K$-理论 $\KU_p$（控制球面稳定同伦群中的 $J$-同态周期族）；高度 $2$ 对应椭圆上同调与拓扑模形式（$\mathrm{tmf}$）；一般高度 $n$ 由 Morava $K$-理论 $K(n)$ 与 Lubin--Tate 谱 $E_n$ 探测，借助定义~\ref{def:ch12-bousfield} 的 Bousfield 局部化 $L_{E(n)}$ 与 Devinatz--Hopkins--Smith 幂零周期定理，将复杂的球面稳定同伦群 $\pi_*^S$ 系统地组织为周期性色层。
+Quillen 定理将稳定同伦论直接映射到一维形式群的模叠（moduli stack）几何上：固定素数 $p$ 后，代数闭域 $\overline{\mathbb{F}}_p$ 上的形式群律按其 $p$-倍幂级数 $[p]_F(x) = u x^{p^n}+\cdots$（$u\neq 0$；当 $[p]_F=0$ 时记 $n=\infty$）的首项指数由单一不变量——\term{高度}（height）$n\in\{1,2,\dots,\infty\}$ 完全分类（特征零情形则对应高度 $0$）。对应于高度 $n$ 的几何-代数层次构成\term{色同伦论}的阶梯：高度 $0$ 是有理同伦论（$H\Q$）；高度 $1$ 是 $p$-进拓扑 $K$-理论 $\KU_p$（控制球面稳定同伦群中的 $J$-同态周期族）；高度 $2$ 对应椭圆上同调与拓扑模形式（$\mathrm{tmf}$）；一般高度 $n$ 由 Morava $K$-理论 $K(n)$ 与 Lubin--Tate 谱 $E_n$ 探测，借助定义~\ref{def:ch12-bousfield} 的 Bousfield 局部化 $L_{E(n)}$ 与 Devinatz--Hopkins--Smith 幂零周期定理，将复杂的球面稳定同伦群 $\pi_*^S$ 系统地组织为周期性色层。
 
 配边思想在高维流形分类中的核心应用是\term{手术理论}与 $h$-配边定理。在 $n$-流形 $M$ 上作一次 $k$-手术，即挖去嵌入 $S^k\times D^{n-k}$ 并沿共同边界 $S^k\times S^{n-k-1}$ 粘回 $D^{k+1}\times S^{n-k-1}$；其轨迹是在 $M\times[0,1]$ 顶面粘附一个 $(k+1)$-柄 $D^{k+1}\times D^{n-k}$ 所得的配边 $W$。
 
@@ -358,10 +358,10 @@ Quillen 定理将稳定同伦论直接映射到一维形式群的模叠（moduli
 
 Smale 定理的证明以 Morse 理论（第~17 章）将 $W$ 分解为柄体，再利用代数组合把冗余的低维柄挪至中维后成对消去；关键几何步是在 $(\dim W-1)$ 维水平面中沿嵌入 $2$-圆盘用\term{Whitney 技巧}消去附着球面与带球面之间多余的符号相反交点，这恰需 $\dim W\ge 6$：水平面维数 $\ge 5$ 时，$2$-圆盘在一般位置下是嵌入（$2+2<5$），且其内部可避开两球面。
 
-为了将 $h$-配边定理推广为任意给定同伦型上高维光滑流形的系统分类工具，Browder、Novikov、Sullivan 与 Wall 建立了现代\term{高维手术理论}（high-dimensional surgery theory）。给定闭 $n$ 维 Poincar\'e 复形 $X$（$n\ge 5$，基本群 $\pi\coloneqq\pi_1(X)$），定义其光滑\term{结构集}（structure set）$\mathcal{S}(X)$ 为全体从闭光滑 $n$-流形出发的简单同伦等价 $f\colon M^n\to X$ 模去 $s$-配边（或定向微分同胚）的等价类集合。第一步将流形构造问题化为同伦论（\term{法不变量}，由空间 $[X, G/\Orth]$ 分类，其中 $G/\Orth$ 为球面纤维化与稳定实向量丛分类空间的同伦纤维，对应 $1$ 度法映射 $f\colon M^n\to X$）；第二步则逐维施行手术消去 $f$ 在中维以下的一切同伦核，最终遇到的唯一中维障碍落入仅依赖群环 $\Z[\pi]$ 的 $4$-周期二次代数 $K$-群——\term{Wall 手术障碍群}（Wall $L$-groups）$L_n(\Z[\pi])$：
+为了将 $h$-配边定理推广为任意给定同伦型上高维光滑流形的系统分类工具，Browder、Novikov、Sullivan 与 Wall 建立了现代\term{高维手术理论}（high-dimensional surgery theory）。给定闭连通定向 $n$ 维 Poincar\'e 复形 $X$（$n\ge 5$，基本群 $\pi\coloneqq\pi_1(X)$），定义其光滑\term{结构集}（structure set）$\mathcal{S}(X)$ 为全体从闭光滑 $n$-流形出发的简单同伦等价 $f\colon M^n\to X$ 模去 $s$-配边（或定向微分同胚）的等价类集合。第一步将流形构造问题化为同伦论（\term{法不变量}，由空间 $[X, G/\Orth]$ 分类，其中 $G/\Orth$ 为球面纤维化与稳定实向量丛分类空间的同伦纤维，对应 $1$ 度法映射 $f\colon M^n\to X$）；第二步则逐维施行手术消去 $f$ 在中维以下的一切同伦核，最终遇到的唯一中维障碍落入仅依赖群环 $\Z[\pi]$ 的 $4$-周期二次代数 $K$-群——\term{Wall 手术障碍群}（Wall $L$-groups）$L_n(\Z[\pi])$：
 
 \begin{theorem}[Browder--Novikov--Sullivan--Wall 手术正合列]\label{thm:ch12-surgery-exact-seq}\idxtarget{idx:ch12-surgery-exact-seq}
-设 $X$ 为闭 $n$ 维光滑流形（$n\ge 5$），记 $\pi=\pi_1(X)$。则存在自然正合列（\term{手术正合列}）
+设 $X$ 为闭连通定向 $n$ 维光滑流形（$n\ge 5$），记 $\pi=\pi_1(X)$。则存在自然正合列（\term{手术正合列}）
 \begin{equation}\label{eq:ch12-surgery-seq}
   \cdots \longrightarrow L_{n+1}(\Z[\pi]) \longrightarrow \mathcal{S}(X)
   \xrightarrow{\;\eta\;} [X, G/\Orth] \xrightarrow{\;\theta\;} L_n(\Z[\pi]),

@@ -516,20 +516,20 @@ $e_i$ 是两两正交的幂等元，$1 = \sum_i e_i$；$kQ$ 有限维当且仅�
 \end{definition}
 
 \begin{example}[$A_2$ 丛代数的五周期性]\label{ex:ch4-cluster-a2}
-  对 $A_2$ 箭图 $1 \to 2$ 与初始丛 $(x_1, x_2)$，交替执行突变 $\mu_1, \mu_2, \mu_1, \mu_2, \mu_1$ 依次得到新的丛变量
+  对 $A_2$ 箭图 $1 \to 2$ 与初始丛 $(x_1, x_2)$，交替执行突变 $\mu_1, \mu_2, \mu_1$ 依次得到新的丛变量
   \[
     x_3 = \frac{1 + x_2}{x_1}, \qquad
     x_4 = \frac{1 + x_1 + x_2}{x_1 x_2}, \qquad
     x_5 = \frac{1 + x_1}{x_2},
   \]
-  下一步突变给出 $x_6 = (1 + x_5)/x_4 = x_1$，回到初始变量，形成五周期。全部丛变量恰有 $5 = 2 + 3$ 个（$2$ 个初始变量加 $A_2$ 的 $3$ 个正根），且每个有理函数的分母都恰好约简为 $x_1, x_2$ 的单项式。
+  继续执行突变 $\mu_2, \mu_1$ 依次给出 $x_6 = (1 + x_5)/x_4 = x_1$ 与 $x_7 = (1 + x_1)/x_5 = x_2$，回到初始丛 $\{x_1, x_2\}$（顺序互换），形成五周期。全部丛变量恰有 $5 = 2 + 3$ 个（$2$ 个初始变量加 $A_2$ 的 $3$ 个正根），且每个有理函数的分母都恰好约简为 $x_1, x_2$ 的单项式。
 \end{example}
 
 \begin{theorem}[Laurent 现象与有限型丛代数分类]\label{thm:ch4-cluster-fz}
   设 $\mathcal{A}(Q)$ 为无自环、无 $2$-圈箭图 $Q$ 定义的丛代数。
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
     \item（\textbf{Laurent 现象}，Laurent phenomenon）对任一固定丛 $(x_1, \dots, x_n)$，$\mathcal{A}(Q)$ 的每个丛变量均落入 Laurent 多项式环 $\Z[x_1^{\pm 1}, \dots, x_n^{\pm 1}]$ 中（且其展开系数皆为非负整数）。
-    \item（\textbf{有限型分类}）$\mathcal{A}(Q)$ 仅有有限多个丛变量，当且仅当 $Q$ 经有限次箭图突变等价于某个单边 ADE 型 Dynkin 图的定向。此时丛变量总数恰为 $n + |\Phi^+|$，与\textbf{几乎正根}集合 $\Phi_{\ge -1} \coloneqq \Phi^+ \cup \{-e_1, \dots, -e_n\}$ 一一对应。
+    \item（\textbf{有限型分类}）若 $Q$ 连通，则 $\mathcal{A}(Q)$ 仅有有限多个丛变量，当且仅当 $Q$ 经有限次箭图突变等价于某个单边 ADE 型 Dynkin 图的定向。此时丛变量总数恰为 $n + |\Phi^+|$，与\textbf{几乎正根}集合 $\Phi_{\ge -1} \coloneqq \Phi^+ \cup \{-e_1, \dots, -e_n\}$ 一一对应。
   \end{enumerate}
 \end{theorem}
 

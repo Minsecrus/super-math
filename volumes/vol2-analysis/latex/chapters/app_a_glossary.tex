@@ -132,7 +132,7 @@
     Schwartz 空间与 Plancherel & Schwartz Space \& Plancherel & $\widehat{f}(\xi)=\int f(x)e^{-2\pi i x\cdot\xi}\,\dd x$ 下 $\|\widehat{f}\|_{L^2}=\|f\|_{L^2}$、$\mathcal{F}^4=\id$ & 反例 $e^{-x^2}\sin(e^{x^2})\notin\Sch$；FFT 守恒精度 $10^{-16}$ \\
     Poisson 求和公式 & Poisson Summation Formula & $\sum_{k\in\Z^n} f(x+k)=\sum_{m\in\Z^n}\widehat{f}(m)e^{2\pi i m\cdot x}$ & 导出 $\theta$ 变换与 $\zeta(s)$ 方程；小 $t$ 频域求和指数加速 \\
     Haar、Pontryagin 与 Bochner & Haar / Pontryagin / Bochner & LCA 群唯一平移不变 Haar 测度；$\widehat{\widehat{G}}\cong G$；正定函数 $\iff$ 有限正测度变换 & 统一 $\R^n, \T^n, \Z^n, \Z/N\Z$ 调和分析；Bochner 直供第~19 章特征函数 \\
-    缓增分布与基本解 & Tempered Dist. \& Green Fn. & $-\Delta G=\delta$：$n\ge 3$ 为 $\frac{|x|^{2-n}}{(n-2)\omega_{n-1}}$，$n=2$ 为 $-\frac{1}{2\pi}\ln|x|$ & $e^x\cos(e^x)\in\Sch'$ vs $e^{|x|^2}\notin\Sch'$；主值 $\widehat{\operatorname{p.v.}(1/x)}=-i\pi\operatorname{sgn}\xi$ \\
+    缓增分布与基本解 & Tempered Dist. \& Green Fn. & $-\Delta G=\delta$：$n\ge 3$ 为 $\frac{|x|^{2-n}}{(n-2)|S^{n-1}|}$，$n=2$ 为 $-\frac{1}{2\pi}\ln|x|$ & $e^x\cos(e^x)\in\Sch'$ vs $e^{|x|^2}\notin\Sch'$；主值 $\widehat{\operatorname{p.v.}(1/x)}=-i\pi\operatorname{sgn}\xi$ \\
     Paley--Wiener 与不确定性 & Paley--Wiener \& Heisenberg & $\|x f\|_{L^2}\|\xi\widehat{f}\|_{L^2}\ge\frac{1}{4\pi}\|f\|_{L^2}^2$；紧支 $\iff$ 指数型整函数 & 高斯波包唯一取等（比值 $1.0000$）；非零函数与变换不可同紧支 \\
     Vitali 覆盖与极大函数 & Vitali \& HL Maximal Fn. & 贪心 $3B$ 抽不交子族；$Mf$ 弱 $(1,1)$ 界 $3^n/\lambda$ 及 $1<p\le\infty$ 强有界 & $Mf\ge c|x|^{-n}\notin L^1(\R^n)$；直接导出 Lebesgue 微分定理 \\
     Calder\'on--Zygmund 分解 & Calder\'on--Zygmund Decomp. & 停时二等分立方体将 $f\in L^1$ 拆为有界好部与零均值坏部 & 奇异积分弱 $(1,1)$ 与 John--Nirenberg 指数衰减核心引擎 \\
@@ -231,13 +231,13 @@
     中文术语 & English Term & 数学定义 / 关键定量核心 & 数值镜像与反例提示 \\
     \midrule
     Lax--Milgram 与椭圆正则 & Lax--Milgram \& DGNM Reg. & 强制双线性型唯一弱解；差分商 $H^2$、Schauder $C^{2,\alpha}$、DGNM $C^\alpha$ & 间断系数 $a\in\{1,4\}$ 弱解 $u'$ 跳 4 倍却保持连续 \\
-    椭圆强极值、Hopf 与 Harnack & Strong Max / Hopf / Harnack & 内点取极值必常；边界极值处外法导数严格正；$\sup_{B_r}u\le C\inf_{B_r}u$ & 抛物 Harnack 须带时间滞后 $t_1<t_2$；直连 Li--Yau 微分 Harnack \\
+    椭圆强极值、Hopf 与 Harnack & Strong Max / Hopf / Harnack & 内点取极值必常；边界极大值处外法导数严格正；$\sup_{B_r}u\le C\inf_{B_r}u$ & 抛物 Harnack 须带时间滞后 $t_1<t_2$；直连 Li--Yau 微分 Harnack \\
     双曲有限传播与 Huygens & Finite Speed \& Huygens & 光锥局部能量 $e'(t)\le 0$ 证有限速度 $c$；3D 无尾迹 vs 2D 有尾迹 & 1D 跳蛙 $\nu=1$ 精配光锥，$\nu=1.05$ 违背 CFL 指数失稳 \\
     热核与 Hille--Yosida 半群 & Heat Kernel \& Hille--Yosida & $K_t=(4\pi t)^{-n/2}e^{-|x|^2/(4t)}$ 瞬时平滑；$\|(\lambda I-A)^{-1}\|\le\lambda^{-1}$ & 逆热方程 $k=20$ 误差放大 $7.2\times 10^6$ 倍；连第~19 章 Feller \\
     Rankine--Hugoniot 与熵解 & Rankine--Hugoniot / Kruzhkov & $s[u]=[f(u)]$；Kruzhkov $\eta_k=|u-k|$ 熵不等式导出 $L^1$ 压缩唯一性 & 仅 RH 允许膨胀激波；Godunov 格式收敛至唯一熵解（卷六·第~8 章） \\
     Crandall--Lions 粘性解 & Viscosity Solution & 在 $u-\varphi$ 局部极值点处用 $D\varphi$ 代 $Du$ 检验；双变量加倍证比较原理 & 淘汰程函方程倒尖角 $|x|-1$ 伪解；Hopf--Lax 连第~21 章控制 \\
     ABP、K--S 与 Evans--Krylov & ABP / Krylov--Safonov / E--K & 上接触集 $L^n$ 界；非散度 $C^{0,\alpha}$ Harnack；凸凹 $F(D^2u)=0$ 的 $C^{2,\alpha}$ 正则 & 突破散度结构限制，奠定 HJB 与 Monge--Amp\`ere 经典正则性 \\
-    障碍问题与自由边界 & Obstacle \& Free Boundary & $\min(-\Delta u, u-\psi)=0$；变分不等式划分重合集与非重合集 $\Gamma$ & 跨界 $\Delta u$ 跳跃使最佳正则性封顶 $C^{1,1}_{\Loc}$；对应美式期权 \\
+    障碍问题与自由边界 & Obstacle \& Free Boundary & $\min(-\Delta u, u-\psi)=0$；变分不等式分出重合集与非重合集，交界为自由边界 $\Gamma$ & 跨界 $\Delta u$ 跳跃使最佳正则性封顶 $C^{1,1}_{\Loc}$；对应美式期权 \\
     Strichartz 估计与 Leray--Hopf & Strichartz / Leray--Hopf & 可容许对 $\frac{2}{q}+\frac{n}{r}=\frac{n}{2}$ 混合时空估计；3D NS 全局能量弱解 & 分裂步长 Fourier 保模求解 NLS 孤子；3D NS 能量超临界 \\
     Lax 对、Boltzmann 与 Carleman & Lax Pair / Boltzmann / Carleman & $L_t=[P,L]$ 等谱孤子；$H$-定理 $\dot{H}\le 0$ 趋 Maxwellian；指数权 Carleman 估计 & IST 线性化 KdV；CGO 解证 $n\ge 3$ Calder\'on 反问题唯一性 \\
     H\"ormander 符号与 Weyl 演算 & H\"ormander $S^m_{\rho,\delta}$ \& Weyl & $|\partial_x^\beta\partial_\xi^\alpha a|\le C\langle\xi\rangle^{m-\rho|\alpha|+\delta|\beta|}$；$a\# b$ 交换子主符号 $\frac{1}{2\pi i}\{a,b\}$ & 临界 $S^0_{1,1}$ 中 C--V 有界失效；Weyl 实符号严格自伴 \\
@@ -262,7 +262,7 @@
     CLT、Berry--Esseen 与 LIL & CLT / Berry--Esseen / LIL & Lindeberg 阵收敛正态；速率 $C\rho/(\sigma^3\sqrt{n})$；$\limsup S_n/\sqrt{2n\ln\ln n}=\sigma$ & 给出 CLT 精确一致误差界与几乎必然包络振幅；Cauchy 破 LLN \\
     Cram\'er、Sanov 与 F--W LDP & Cram\'er / Sanov / F--W LDP & 均值速率 $I(a)$；经验测度速率相对熵 $D_{\mathrm{KL}}(\nu\|\mu)$；小噪声扩散作用量 $I_{[0,T]}(\varphi)$ & 指数倾移重要抽样估算 $10^{-7}$ 尾概率与亚稳态势垒逃逸时间 \\
     Birkhoff、von Neumann 与 KS 熵 & Ergodic Thms. \& KS Entropy & 轨道时间平均趋条件期望；测度熵 $h_\mu(T)$、SMB 渐近均分与变分原理 & 无理旋转 $h_\mu=0$；Arnold 猫映射 $h_\mu=h_{\mathrm{top}}=\ln\frac{3+\sqrt{5}}{2}$ \\
-    Markov 链遍历与更新排队 & Markov Chain / Renewal / Little & 不可约非周期正常返 $\Rightarrow P^n(x,\cdot)\to\pi$；$N(t)/t\to 1/\mu$；$L=\lambda W$ & M/M/1 稳态几何分布要求 $\rho=\lambda/\mu<1$，否则非常返发散 \\
+    Markov 链遍历与更新排队 & Markov Chain / Renewal / Little & 不可约非周期正常返 $\Rightarrow P^n(x,\cdot)\to\pi$；$N(t)/t\to 1/\mu$；$L=\lambda W$ & M/M/1 稳态几何分布要求 $\rho=\lambda/\mu<1$（$\rho=1$ 零常返，$\rho>1$ 非常返） \\
     Feller、PRM 与 L\'evy--Khintchine & Feller / PRM / L\'evy--Khintchine & Campbell 公式 $\E[e^{-\int f\,\dd N}]=e^{-\int(1-e^{-f})\,\dd m}$；三元组 $(b,\sigma^2,\nu)$ & CMS 模拟 $\alpha$-稳定重尾跳跃（max/med $>10^3$）对比高斯 \\
     条件期望与滤子 & Cond. Expectation \& Filtration & $L^2$ 正交投影与 $L^1$ Radon--Nikodym 存在唯一；塔性质与条件 Jensen & 全方差公式即勾股定理；非线性滤波 $\pi_t(f)=\E[f(X_t)\mid\mathcal{Y}_t]$ \\
     Doob 极大与鞅收敛定理 & Doob Maximal \& Convergence & $\|X_n^*\|_{L^p}\le \frac{p}{p-1}\|X_n\|_{L^p}$；上穿引理证 $L^1$ 有界下鞅 a.s. 收敛 & 乘性随机游走 $\E[M_n]\equiv 1$ 却 $M_n\to 0$ a.s.（非 UI 质量逃逸） \\
@@ -280,7 +280,7 @@
     \toprule
     中文术语 & English Term & 数学定义 / 关键定量核心 & 数值镜像与反例提示 \\
     \midrule
-    布朗运动、Kolmogorov 与 Donsker & BM / Kolmogorov--Chentsov / Donsker & Haar 构造；$\E[d(X_t,X_s)^\alpha]\le C|t-s|^{1+\beta}\Rightarrow C^\gamma$ 修正；随机游走弱收敛至 $B$ & 加密网格验 $[B]_t\to 1$ 而全变差按 $\sqrt{2N/\pi}$ 发散 \\
+    布朗运动、Kolmogorov 与 Donsker & BM / Kolmogorov--Chentsov / Donsker & Haar 构造；$\E[d(X_t,X_s)^\alpha]\le C|t-s|^{1+\beta}\Rightarrow C^\gamma$ 修正；随机游走弱收敛至 $B$ & 加密网格验 $Q_\Pi\to [B]_1=1$ 而全变差按 $\sqrt{2N/\pi}$ 发散 \\
     强 Markov、反射与常返性 & Strong Markov / Reflection & Blumenthal 0--1 律；$\Prob(M_t\ge a)=2\Prob(B_t\ge a)$；$d\le 2$ 常返、$d\ge 3$ 非常返 & 反射原理给出首达时分布；2D 点极性而邻域常返 \\
     It\^o 积分与 L\'evy 特征 & It\^o Integral / L\'evy Char. & $\E[(\int H\,\dd B)^2]=\E[\int H^2\,\dd s]$；连续局部鞅 $[M^i,M^j]_t=\delta_{ij}t\iff$ 布朗运动 & GBM 上 Milstein ($O(\Delta t)$) 胜 Euler--Maruyama ($O(\Delta t^{1/2})$) \\
     It\^o 公式与 Tanaka 局部时 & It\^o Formula / Tanaka Local Time & 二阶修正 $\frac{1}{2}\sigma^2 f''\,\dd t$；$|B_t-a|=|B_0-a|+\int\operatorname{sgn}(B_s-a)\,\dd B_s+L_t^a$ & 奇异占据时间密度 $L_t^a$ 推广 It\^o 公式至一般凸函数 \\

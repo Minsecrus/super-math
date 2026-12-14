@@ -110,7 +110,7 @@ $$
 
   因 $K$ 紧致，$(x_n)$ 存在收敛子列 $x_{n_k} \to x^* \in K$；由 $T$ 连续，令 $k \to \infty$ 立得 $\|Tx^* - x^*\| = 0$，即 $Tx^* = x^*$。 $\blacksquare$
 
-实际 PDE 中很难凭空猜出一个满足 $T(K) \subseteq K$ 的紧凸不变集 $K$。Jean Leray 与 Julius Schauder 在 1934 年用无穷维紧微扰算子 $I - K$ 的**拓扑度**（Leray–Schauder degree） $\deg(I - K, \Omega, 0)$ 建立了著名的同伦延拓判准：设 $0 \in \Omega$，若沿着同伦族 $I - \lambda K$（$\lambda \in [0, 1]$）在边界 $\partial\Omega$ 上始终不出现零点，则拓扑度守恒 $\deg(I - K, \Omega, 0) = \deg(I, \Omega, 0) = 1 \neq 0$，从而必有解。由此得到非线性分析中常用的先验估计判准：
+实际 PDE 中很难凭空猜出一个满足 $T(K) \subseteq K$ 的紧凸不变集 $K$。Jean Leray 与 Julius Schauder 在 1934 年用无穷维紧微扰算子 $I - K$ 的**拓扑度**（Leray–Schauder degree） $\deg(I - K, \Omega, 0)$ 建立了著名的同伦延拓判准：设 $\Omega \subseteq X$ 为含原点的有界开集，若沿着同伦族 $I - \lambda K$（$\lambda \in [0, 1]$）在边界 $\partial\Omega$ 上始终不出现零点，则拓扑度守恒 $\deg(I - K, \Omega, 0) = \deg(I, \Omega, 0) = 1 \neq 0$，从而必有解。由此得到非线性分析中常用的先验估计判准：
 
 > [!IMPORTANT] 定理 3.6（Leray–Schauder / Schaefer 择一定理）
 > 设 $X$ 为 Banach 空间，$K : X \to X$ 为**全连续（紧）映射**（即连续且将任意有界集映入相对紧集）。则以下两件事必居其一：
@@ -204,7 +204,7 @@ $$
 > $$
 > (I - B)^{-1} = \sum_{k=0}^{\infty} B^k, \qquad \bigl\|(I - B)^{-1}\bigr\| \le \frac{1}{1 - \|B\|}.
 > $$
-> 2. $\mathrm{GL}(X, Y)$ 是 $\mathcal{B}(X, Y)$ 中的开集：若 $A \in \mathrm{GL}(X, Y)$ 且 $\|H\| < \|A^{-1}\|^{-1}$，则 $A + H \in \mathrm{GL}(X, Y)$，且求逆映射 $\mathrm{Inv} : A \mapsto A^{-1}$ 在 $\mathrm{GL}(X, Y)$ 上连续（事实上 $C^\infty$，导数为 $D(\mathrm{Inv})(A)[H] = -A^{-1} H A^{-1}$）。
+> 2. $\mathrm{GL}(X, Y)$ 是 $\mathcal{B}(X, Y)$ 中的开集：若 $A \in \mathrm{GL}(X, Y)$ 且 $\|A^{-1}\|\,\|H\| < 1$，则 $A + H \in \mathrm{GL}(X, Y)$，且求逆映射 $\mathrm{Inv} : A \mapsto A^{-1}$ 在 $\mathrm{GL}(X, Y)$ 上连续（事实上 $C^\infty$，导数为 $D(\mathrm{Inv})(A)[H] = -A^{-1} H A^{-1}$）。
 
 **证明.** (1) 因 $\sum_{k=0}^\infty \|B^k\| \le \sum_{k=0}^\infty \|B\|^k = (1-\|B\|)^{-1} < \infty$，完备空间 $\mathcal{B}(X, X)$ 中绝对收敛级数必收敛于某算子 $S$。直接乘开 $(I - B)\sum_{k=0}^N B^k = I - B^{N+1} \to I$，左右皆同，故 $S = (I - B)^{-1}$。
   (2) 写 $A + H = A(I + A^{-1}H)$。因 $\|{-A^{-1}H}\| \le \|A^{-1}\|\,\|H\| < 1$，由 (1) 知 $I + A^{-1}H$ 可逆，故 $(A+H)^{-1} = (I + A^{-1}H)^{-1} A^{-1} = A^{-1} - A^{-1} H A^{-1} + O(\|H\|^2)$，同时给出连续性与 Fréchet 导数。（本引理的有限维矩阵扰动版本与条件数分析见卷六·第 1–2 章。） $\blacksquare$
@@ -236,12 +236,12 @@ $$
 \|G_y(x_1) - G_y(x_2)\| \le \frac{1}{2}\|x_1 - x_2\|.
 $$
 
-  **第二步：存在唯一解与开像性质。** 令 $\delta \coloneqq \frac{r}{2\|A^{-1}\|}$，取 $y \in B_\delta(y_0)$。对任意 $x \in \overline{B}_r(x_0)$，注意到 $G_y(x_0) - x_0 = A^{-1}(y - y_0)$，有
+  **第二步：存在唯一解与开像性质。** 令 $\delta \coloneqq \frac{r}{2(\|A^{-1}\| + 1)} > 0$，取 $y \in B_\delta(y_0)$。对任意 $x \in \overline{B}_r(x_0)$，注意到 $G_y(x_0) - x_0 = A^{-1}(y - y_0)$，有
   
 $$
 \begin{aligned}
 \|G_y(x) - x_0\| &\le \|G_y(x) - G_y(x_0)\| + \|A^{-1}(y - y_0)\| \\
-    &< \frac{1}{2}r + \|A^{-1}\|\cdot\frac{r}{2\|A^{-1}\|} = r.
+    &\le \frac{1}{2}r + \|A^{-1}\|\cdot\frac{r}{2(\|A^{-1}\| + 1)} < r.
 \end{aligned}
 $$
 

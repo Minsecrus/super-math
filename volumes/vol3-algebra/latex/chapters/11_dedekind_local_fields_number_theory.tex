@@ -198,7 +198,7 @@ $\R^n$ 中的\textbf{格}（lattice）指由一组 $\R$-基生成的子群 $\Lam
 \begin{proof}
   设 $\operatorname{vol}(X) > 2^n\operatorname{covol}(\Lambda)$，令 $S = \frac12X$，则 $\operatorname{vol}(S) > \operatorname{vol}(F)$。由 $\R^n = \bigsqcup_{\lambda\in\Lambda}(\lambda + F)$ 得
   \[ \sum_{\lambda\in\Lambda}\operatorname{vol}\bigl((S - \lambda)\cap F\bigr) = \operatorname{vol}(S) > \operatorname{vol}(F), \]
-  故存在 $\lambda \neq \mu$ 使 $(S - \lambda)\cap(S - \mu) \neq \emptyset$，即 $x - \lambda = y - \mu$，$x, y \in S$。于是 $0 \neq \lambda - \mu = x - y = \frac12(2x) + \frac12(-2y) \in X$，因为 $2x, -2y \in X$ 且 $X$ 凸。若 $X$ 紧且只有 $\geq$，对每个 $\varepsilon > 0$，$(1+\varepsilon)X$ 含非零格点；这些格点都落在紧集 $2X$ 中，只有有限个，故某个非零格点属于一切 $(1+\varepsilon)X$，从而属于闭集 $X$。
+  故存在 $\lambda \neq \mu$ 使 $(S - \lambda)\cap(S - \mu) \neq \emptyset$，即 $x - \lambda = y - \mu$，$x, y \in S$。于是 $0 \neq \lambda - \mu = x - y = \frac12(2x) + \frac12(-2y) \in X$，因为 $2x, -2y \in X$ 且 $X$ 凸。若 $X$ 紧且只有 $\geq$，对每个 $0 < \varepsilon \leq 1$，$(1+\varepsilon)X$ 含非零格点；因 $0 \in X$ 且 $X$ 凸，这些格点都落在紧集 $2X$ 中，只有有限个，故某个非零格点属于一切 $(1+\varepsilon)X$（$0 < \varepsilon \leq 1$），从而属于闭集 $X$。
 \end{proof}
 
 Minkowski 凸体定理给出格中最短非零向量长度的上界，其在格密码中的应用见卷五·第~20 章。
@@ -267,7 +267,7 @@ Pell 方程的基本解与代数数的有理逼近由\idxtarget{idx:ch11-continu
 \[
   p_k = a_k p_{k-1} + p_{k-2}, \qquad q_k = a_k q_{k-1} + q_{k-2} \quad (k \ge 0).
 \]
-由矩阵乘法 $\begin{psmallmatrix} p_k & p_{k-1}\\ q_k & q_{k-1}\end{psmallmatrix} = \prod_{j=0}^k \begin{psmallmatrix} a_j & 1\\ 1 & 0\end{psmallmatrix}$ 取行列式得 $p_k q_{k-1} - p_{k-1} q_k = (-1)^{k-1}$，故 $\gcd(p_k, q_k) = 1$；且对无理数 $\alpha$ 有 $|\alpha - p_k/q_k| < 1/(q_k q_{k+1}) < 1/q_k^2$。经典 Lagrange 定理（证明从略）断言：实无理数 $\alpha$ 的连分数最终周期当且仅当 $\alpha$ 是二次无理数；特别地，对非平方正整数 $d$，$\sqrt d = [a_0; \overline{a_1, \dots, a_\ell}]$ 的渐近分数满足 $p_{\ell-1}^2 - d q_{\ell-1}^2 = (-1)^\ell$，直接给出例~\ref{ex:ch11-pell} 中 Pell 方程的基本解。
+由矩阵乘法 $\begin{psmallmatrix} p_k & p_{k-1}\\ q_k & q_{k-1}\end{psmallmatrix} = \prod_{j=0}^k \begin{psmallmatrix} a_j & 1\\ 1 & 0\end{psmallmatrix}$ 取行列式得 $p_k q_{k-1} - p_{k-1} q_k = (-1)^{k-1}$，故 $\gcd(p_k, q_k) = 1$；且对无理数 $\alpha$ 有 $|\alpha - p_k/q_k| < 1/(q_k q_{k+1}) \le 1/q_k^2$。经典 Lagrange 定理（证明从略）断言：实无理数 $\alpha$ 的连分数最终周期当且仅当 $\alpha$ 是二次无理数；特别地，对非平方正整数 $d$，$\sqrt d = [a_0; \overline{a_1, \dots, a_\ell}]$ 的渐近分数满足 $p_{\ell-1}^2 - d q_{\ell-1}^2 = (-1)^\ell$，直接给出例~\ref{ex:ch11-pell} 中 Pell 方程的基本解。
 
 对于一般实数，有理逼近的普遍上界由 Dirichlet 给出，而代数数难以被有理数过快逼近的性质则构成判别超越数的基础。
 
@@ -328,7 +328,7 @@ Pell 方程的基本解与代数数的有理逼近由\idxtarget{idx:ch11-continu
 \end{proof}
 
 \begin{theorem}[Dedekind--Kummer]\label{thm:ch11-dedekind-kummer}
-  \idxtarget{idx:ch11-dedekind-kummer}设 $K = \Q(\alpha)$，$\alpha \in \OO_K$ 的极小多项式为 $f \in \Z[x]$，素数 $p \nmid [\OO_K : \Z[\alpha]]$。设 $\bar f = \prod_{i=1}^g\bar g_i^{e_i}$ 是 $\F_p[x]$ 中的分解（$\bar g_i$ 互异、首一、不可约），$g_i \in \Z[x]$ 为其提升。则 $\fP_i = (p, g_i(\alpha))$ 是互异的素理想，
+  \idxtarget{idx:ch11-dedekind-kummer}设 $K = \Q(\alpha)$，$\alpha \in \OO_K$ 的极小多项式为 $f \in \Z[x]$，素数 $p \nmid [\OO_K : \Z[\alpha]]$。设 $\bar f = \prod_{i=1}^g\bar g_i^{e_i}$ 是 $\F_p[x]$ 中的分解（$\bar g_i$ 互异、首一、不可约），$g_i \in \Z[x]$ 为其首一提升。则 $\fP_i = (p, g_i(\alpha))$ 是互异的素理想，
   \[ p\OO_K = \fP_1^{e_1}\cdots\fP_g^{e_g},\qquad [\OO_K/\fP_i : \F_p] = \deg g_i. \]
 \end{theorem}
 
@@ -616,7 +616,7 @@ Hasse--Minkowski 定理对更高次的型不成立。Selmer 的例子 $3x^3 + 4y
 证明从略：关键在于对每个理想类计数范数不超过 $x$ 的整理想，借助对数嵌入的基本区域把它化为格点计数，主项系数为 $2^{r_1}(2\pi)^{r_2}R_K/(w_K|d_K|^{1/2})$，与类无关，乘以 $h_K$ 即得留数。$K = \Q$ 时得 $\zeta$ 的留数 $1$（卷二·第~8 章）。对 $K = \Q(i)$，由例~\ref{ex:ch11-split-examples}(1)，$p \equiv 1 \pmod 4$ 的 Euler 因子为 $(1 - p^{-s})^{-2}$，$p \equiv 3$ 的为 $(1 - p^{-2s})^{-1}$，$p = 2$ 的为 $(1 - 2^{-s})^{-1}$，故 $\zeta_{\Q(i)}(s) = \zeta(s)L(s, \chi_{-4})$，$\chi_{-4}$ 为模 $4$ 的非平凡特征标。留数为 $L(1, \chi_{-4}) = 1 - \frac13 + \frac15 - \cdots = \frac\pi4$，公式右端为 $\frac{2\pi\cdot 1\cdot 1}{4\cdot 2} = \frac\pi4$。一般虚二次域给出 Dirichlet 类数公式 $h_K = \frac{w_K|d_K|^{1/2}}{2\pi}L(1, \chi_{d_K})$。
 
 \begin{remark}[Tate 论文与 Ad\`ele 调和分析]\label{rem:ch11-tate-thesis}
-  \idxtarget{idx:ch11-tate-thesis}借助 Ad\`ele 环 $\A_K$ 与 Id\`ele 群 $\A_K^\times$（定义~\ref{def:ch11-adeles-ideles}），\textbf{Tate 论文}（Tate's thesis）用局部紧阿贝尔群上的 Fourier 分析（卷二·第~9 章）统一给出 $\zeta_K(s)$ 与一般 Hecke $L$-函数 $L(s, \chi)$ 的亚纯延拓、函数方程与留数。固定非平凡加法特征标 $\psi = \prod_v \psi_v \colon \A_K/K \to S^1$，则 $\A_K$ 自对偶且 $K^\perp = K$，故对 Bruhat--Schwartz 函数 $f = \prod_v f_v \in \mathcal{S}(\A_K)$ 成立 Ad\`ele Poisson 求和公式 $\sum_{x \in K} f(x) = \sum_{x \in K} \widehat f(x)$。对 Id\`ele 类特征标（Hecke 特征标）$\chi \colon \A_K^\times/K^\times \to \C^\times$，在 $\operatorname{Re} s > 1$ 时定义整体 zeta 积分
+  \idxtarget{idx:ch11-tate-thesis}借助 Ad\`ele 环 $\A_K$ 与 Id\`ele 群 $\A_K^\times$（定义~\ref{def:ch11-adeles-ideles}），\textbf{Tate 论文}（Tate's thesis）用局部紧阿贝尔群上的 Fourier 分析（卷二·第~9 章）统一给出 $\zeta_K(s)$ 与一般 Hecke $L$-函数 $L(s, \chi)$ 的亚纯延拓、函数方程与留数。固定非平凡加法特征标 $\psi = \prod_v \psi_v \colon \A_K/K \to S^1$，则 $\A_K$ 自对偶且 $K^\perp = K$，故对 Bruhat--Schwartz 函数 $f = \prod_v f_v \in \mathcal{S}(\A_K)$ 成立 Ad\`ele Poisson 求和公式 $\sum_{x \in K} f(x) = \sum_{x \in K} \widehat f(x)$。对酉 Id\`ele 类特征标（酉 Hecke 特征标）$\chi \colon \A_K^\times/K^\times \to S^1$，在 $\operatorname{Re} s > 1$ 时定义整体 zeta 积分
   \[
     Z(f, \chi, s) \coloneqq \int_{\A_K^\times} f(x)\,\chi(x)\,|x|_{\A_K}^s\, d^\times x,
   \]
@@ -638,7 +638,7 @@ Hasse--Minkowski 定理对更高次的型不成立。Selmer 的例子 $3x^3 + 4y
     &\xrightarrow{\ \sim\ } \Gal(L/K),
   \end{aligned}
 \]
-并且有限 Abel 扩张与 $C_K$ 中有限指数开子群之间构成反序双射（存在性定理，证明从略，需要第~6.1 节群上同调与 Id\`ele 类群的 Tate 上同调计算）。三个特例说明其内容。(a) 取 $\mathfrak{f} = 1$（对应开子群 $K^\times U_K$，结合命题~\ref{prop:ch11-adele-idele}(3)）：$K$ 的极大不分歧 Abel 扩张 $H$（\textbf{Hilbert 类域}，Hilbert class field）满足 $\Gal(H/K) \cong \Cl(K)$，且 $\fp$ 在 $H$ 中完全分裂当且仅当 $\fp$ 是主理想。对 $K = \Q(\sqrt{-5})$，$H = K(i)$，于是 $p = a^2 + 5b^2$ 当且仅当 $p$ 在 $\Q(\sqrt{-5}, i)$ 中完全分裂，即 $\bigl(\frac{-1}p\bigr) = \bigl(\frac{-5}p\bigr) = 1$，$p \equiv 1, 9 \pmod{20}$。(b) $K = \Q$：Kronecker--Weber 定理断言 $\Q$ 的每个 Abel 扩张含于某个 $\Q(\zeta_m)$，此时 Artin 映射就是 $(\Z/m)^\times \cong \Gal(\Q(\zeta_m)/\Q)$，$p \mapsto \sigma_p$。(c) 局部类域论：对局部域的有限 Abel 扩张 $L_w/K_v$，$K_v^\times/\Nm(L_w^\times) \cong \Gal(L_w/K_v)$。非 Abel 情形的推广是 Langlands 纲领（第~18.3 节）。二次互反律是 (b) 的最简单情形，下面用分圆域给出完整证明。
+并且有限 Abel 扩张与 $C_K$ 中有限指数开子群之间构成反序双射（存在性定理，证明从略，需要第~6.1 节群上同调与 Id\`ele 类群的 Tate 上同调计算）。三个特例说明其内容。(a) 取 $\mathfrak{f} = 1$（对应开子群 $K^\times U_K$，结合命题~\ref{prop:ch11-adele-idele}(3)）：$K$ 的极大不分歧 Abel 扩张 $H$（\textbf{Hilbert 类域}，Hilbert class field）满足 $\Gal(H/K) \cong \Cl(K)$，且 $\fp$ 在 $H$ 中完全分裂当且仅当 $\fp$ 是主理想。对 $K = \Q(\sqrt{-5})$，$H = K(i)$，于是对奇素数 $p \neq 5$，$p = a^2 + 5b^2$ 当且仅当 $p$ 在 $\Q(\sqrt{-5}, i)$ 中完全分裂，即 $\bigl(\frac{-1}p\bigr) = \bigl(\frac{-5}p\bigr) = 1$，$p \equiv 1, 9 \pmod{20}$。(b) $K = \Q$：Kronecker--Weber 定理断言 $\Q$ 的每个 Abel 扩张含于某个 $\Q(\zeta_m)$，此时 Artin 映射就是 $(\Z/m)^\times \cong \Gal(\Q(\zeta_m)/\Q)$，$p \mapsto \sigma_p$。(c) 局部类域论：对局部域的有限 Abel 扩张 $L_w/K_v$，$K_v^\times/\Nm(L_w^\times) \cong \Gal(L_w/K_v)$。非 Abel 情形的推广是 Langlands 纲领（第~18.3 节）。二次互反律是 (b) 的最简单情形，下面用分圆域给出完整证明。
 
 \begin{theorem}[二次互反律]\label{thm:ch11-qr}
   对互异的奇素数 $p, q$，$\bigl(\frac qp\bigr)\bigl(\frac pq\bigr) = (-1)^{\frac{p-1}2\cdot\frac{q-1}2}$。

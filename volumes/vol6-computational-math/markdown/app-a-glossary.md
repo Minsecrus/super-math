@@ -140,7 +140,7 @@
 | Stieltjes、BBP 与 TW 边缘 Stieltjes / BBP / Tracy–Widom | Stieltjes 变换 $m_\mu(z)=\int(x-z)^{-1}\mathrm{d}\mu$ 经反演定谱密；BBP 刻画尖峰协方差离群阈值 $\theta>\sqrt{c}$（总体特征值 $\ell_1>1+\sqrt{c}$）；最大特征值经 $d^{2/3}$ 或 $n^{2/3}$ 缩放收敛至 Tracy–Widom 律 | 低于 BBP 阈值 $\theta\le\sqrt{c}$ 时尖峰完全淹没于 MP 噪声体谱，特征向量与真信号正交 | 高维 PCA 主特征值显著高估真方差；四阶矩下边缘涨落具普适 TW 尺度 $O(n^{-2/3})$ |
 | 自由概率与 $R$-变换 Free Probability / $R$-Transform | 非交换概率空间中 Voiculescu 自由独立性刻画渐近独立随机矩阵；Cauchy 逆导出 $R$-变换 $R_{\mu\boxplus\nu}=R_\mu+R_\nu$ | 自由加性卷积线性化随机矩阵和的极限谱，自由累积量对应非交叉划分 | 经典独立对应对数特征函数相加，而大型独立随机阵之和服从自由卷积而非经典卷积 |
 | MCMC、Langevin 与 VI MCMC / ULA / MALA / VI | 细致平衡推平稳分布；MALA/HMC 结合梯度与接受步；变分推断极大化 ELBO | 对数 Sobolev（LSI）推连续 Langevin $\mathrm{KL}$ 指数衰减；CAVI 单调不降 | ULA 离散步长留渐近偏差；平均场 VI 低估相关方差且易漏多峰 |
-| Gibbs、NUTS 与 SVGD 采样 Gibbs / NUTS / SVGD | Gibbs 沿精确全条件无拒绝扫描；NUTS 借递归二叉树与回转判据自动定 HMC 步长；SVGD 用 Stein 核排斥驱动确定性粒子流 | 切片与 NUTS 免人工调路径长；SVGD 在 RKHS 中沿 KL 最速下降方向演化 | 强相关多峰下 Gibbs 混合极慢；有限粒子 SVGD 存在方差低估偏差 |
+| Gibbs、NUTS 与 SVGD 采样 Gibbs / NUTS / SVGD | Gibbs 沿精确全条件无拒绝扫描；NUTS 借递归二叉树与回转判据自动定 HMC 积分步数；SVGD 用 Stein 核排斥驱动确定性粒子流 | 切片与 NUTS 免人工调路径长；SVGD 在 RKHS 中沿 KL 最速下降方向演化 | 强相关多峰下 Gibbs 混合极慢；有限粒子 SVGD 存在方差低估偏差 |
 | 概率图与 Hammersley–Clifford PGM / Hammersley–Clifford | 有向贝叶斯网按 DAG 因子分解；无向 MRF 严格正分布满足 Markov 性 $\iff$ 极大团 Gibbs 势能分解（HC 定理） | 团势能分解化全局联合概率为局部因子乘积，支撑分布式消息传递 | 含零概率硬约束时 Hammersley–Clifford 充要性可失效（Moussouris 反例） |
 | BP/Bethe、Ising 与 AMP BP–Bethe / Ising / AMP | 和-积 BP 树上精确，含环不动点等价 Bethe 自由能驻点；Ising 展示铁磁相变与电导瓶颈；AMP 借 Onsager 反应项消除迭代相关 | 2D Ising $\beta>\beta_c$ 时电导 $e^{-\Omega(\sqrt{n})}$ 致指数慢混合；AMP 均方误差精确服从一维状态演化 | 略去 Onsager 项退化为 ISTA 破坏高斯解耦；环图强耦合下有环 BP 可振荡不收敛 |
 

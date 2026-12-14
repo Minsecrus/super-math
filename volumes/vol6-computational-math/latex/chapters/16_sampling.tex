@@ -105,7 +105,7 @@ Markov 链蒙特卡洛（MCMC）的核心思想是构造以目标分布 $\pi$ �
     \|P^t(x,\cdot) - \pi\|_{\TV}
     \le \frac{1}{2}\,\lambda_\star^t \sqrt{\frac{1}{\pi(x)} - 1},
   \end{equation}
-  从而对任意 $\varepsilon\in(0,1)$ 有 $t_{\mathrm{mix}}(\varepsilon) \le \left\lceil t_{\mathrm{rel}}\ln\!\left(\frac{1}{2\varepsilon\sqrt{\pi_{\min}}}\right)\right\rceil$。
+  从而对任意 $\varepsilon\in(0,1)$ 有 $t_{\mathrm{mix}}(\varepsilon) \le \max\bigl\{0,\,\bigl\lceil t_{\mathrm{rel}}\ln\bigl(\frac{1}{2\varepsilon\sqrt{\pi_{\min}}}\bigr)\bigr\rceil\bigr\}$。
   \item \textbf{Cheeger 电导不等式}：定义集合 $S\subset\mathcal{X}$ 的边界流 $Q(S,S^c) \coloneqq \sum_{x\in S, y\in S^c}\pi(x)P(x,y)$，链的\term{电导}（瓶颈比）为
   \[
     \Phi_\star \coloneqq \min_{0 < \pi(S)\le 1/2} \frac{Q(S, S^c)}{\pi(S)}.
@@ -140,7 +140,7 @@ Markov 链蒙特卡洛（MCMC）的核心思想是构造以目标分布 $\pi$ �
   \le \frac{1}{2}\|h_t\|_{L^2(\pi)}
   \le \frac{1}{2}\lambda_\star^t\sqrt{\frac{1}{\pi(x)}-1},
 \]
-即证 \eqref{eq:ch16-tv-spectral}。利用 $\lambda_\star = 1 - \gamma_\star \le e^{-\gamma_\star}$ 与 $\sqrt{\pi_{\min}^{-1}-1} \le \pi_{\min}^{-1/2}$，令 $\frac{1}{2}e^{-\gamma_\star t}\pi_{\min}^{-1/2} \le \varepsilon$ 即得混合时间上界。
+即证 \eqref{eq:ch16-tv-spectral}。利用 $\lambda_\star = 1 - \gamma_\star \le e^{-\gamma_\star}$ 与 $\sqrt{\pi_{\min}^{-1}-1} \le \pi_{\min}^{-1/2}$，令 $\frac{1}{2}e^{-\gamma_\star t}\pi_{\min}^{-1/2} \le \varepsilon$ 并取最小非负整数 $t$ 即得混合时间上界。
 
 (2) 仅完整证明几何瓶颈上界 $\gamma \le 2\Phi_\star$（下界 $\Phi_\star^2/2\le\gamma$ 由余面积公式与切比雪夫截断类似卷五·第~6 章定理 6.9 的图谱 Cheeger 论证给出）。由 Rayleigh 商变分刻画，
 \[
@@ -159,16 +159,16 @@ Markov 链蒙特卡洛（MCMC）的核心思想是构造以目标分布 $\pi$ �
 上界 $\gamma \le 2\Phi_\star$ 定量解释了开篇的双峰困锁：若两个模态之间被指数级低密度谷地隔开，使跨峰流 $Q(S,S^c)\sim e^{-\Delta U}$，则电导 $\Phi_\star$ 指数小，谱隙 $\gamma$ 必指数趋零，混合时间随之呈指数增长。为防止负特征值 $\lambda_n\approx -1$（近周期振荡）拖慢收敛，实用中常构造\term{懒惰链}。
 
 \begin{corollary}[懒惰 Markov 链的谱非负性与电导混合时间界]\label{cor:ch16-lazy}
-对任意关于 $\pi$ 可逆的转移矩阵 $P$，定义其\term{懒惰化链} $P_{\mathrm{lazy}} \coloneqq \frac{1}{2}(I + P)$（每步以概率 $\frac{1}{2}$ 留在原地）。则 $P_{\mathrm{lazy}}$ 关于 $\pi$ 可逆、所有特征值非负（落于 $[0,1]$），从而绝对谱隙恒等于第二特征值谱隙 $\gamma_\star(P_{\mathrm{lazy}}) = \frac{1}{2}\gamma(P) \ge \frac{1}{4}\Phi_\star(P)^2$，且混合时间满足
+对任意有限不可约且关于 $\pi$ 可逆的转移矩阵 $P$（$|\mathcal{X}|\ge 2$），定义其\term{懒惰化链} $P_{\mathrm{lazy}} \coloneqq \frac{1}{2}(I + P)$（每步以概率 $\frac{1}{2}$ 留在原地）。则 $P_{\mathrm{lazy}}$ 不可约非周期、关于 $\pi$ 可逆且所有特征值落于 $[0,1]$，从而绝对谱隙恒等于第二特征值谱隙 $\gamma_\star(P_{\mathrm{lazy}}) = \frac{1}{2}\gamma(P) \ge \frac{1}{4}\Phi_\star(P)^2 > 0$，且对任意 $\varepsilon\in(0,1)$ 混合时间满足
 \[
   t_{\mathrm{mix}}^{(P_{\mathrm{lazy}})}(\varepsilon)
-  \le \left\lceil \frac{4}{\Phi_\star(P)^2}\ln\!\left(\frac{1}{2\varepsilon\sqrt{\pi_{\min}}}\right)\right\rceil.
+  \le \max\!\left\{0,\;\left\lceil \frac{4}{\Phi_\star(P)^2}\ln\!\left(\frac{1}{2\varepsilon\sqrt{\pi_{\min}}}\right)\right\rceil\right\}.
 \]
 （懒惰化将谱移入 $[0,1]$ 以消除近周期负特征值振荡的机制与卷五·第~6 章习题 6.5 对应。）
 \end{corollary}
 
 \begin{proof}
-由 $P$ 为行随机阵知其特征值满足 $\lambda_j(P)\in[-1,1]$，故 $P_{\mathrm{lazy}} = \frac{1}{2}(I+P)$ 的特征值为 $\mu_j = \frac{1+\lambda_j(P)}{2}\in[0,1]$。因此 $\lambda_\star(P_{\mathrm{lazy}}) = \mu_2 = 1 - \frac{1}{2}(1-\lambda_2(P))$，即 $\gamma_\star(P_{\mathrm{lazy}}) = \frac{1}{2}\gamma(P)$。结合定理~\ref{thm:ch16-spectral-cheeger} 的下界 $\gamma(P)\ge\Phi_\star(P)^2/2$ 与谱隙混合时间界立证。
+由 $P$ 为行随机阵知其特征值满足 $\lambda_j(P)\in[-1,1]$，故 $P_{\mathrm{lazy}} = \frac{1}{2}(I+P)$ 的特征值为 $\mu_j = \frac{1+\lambda_j(P)}{2}\in[0,1]$。因此 $\lambda_\star(P_{\mathrm{lazy}}) = \mu_2 = 1 - \frac{1}{2}(1-\lambda_2(P))$，即 $\gamma_\star(P_{\mathrm{lazy}}) = \frac{1}{2}\gamma(P)$。因 $P_{\mathrm{lazy}}$ 对角元至少为 $\frac{1}{2}$ 且继承 $P$ 的不可约性，故 $P_{\mathrm{lazy}}$ 自动不可约非周期；结合 Cheeger 下界 $\gamma(P)\ge\Phi_\star(P)^2/2>0$ 与定理~\ref{thm:ch16-spectral-cheeger}(1) 的谱隙混合时间界立证。
 \end{proof}
 
 \begin{example}[不对称提议失衡与双态链有效样本量（ESS）]\label{ex:ch16-mh-ess}
@@ -239,7 +239,7 @@ Markov 链蒙特卡洛（MCMC）的核心思想是构造以目标分布 $\pi$ �
     = -\E_{X\sim\rho}\bigl[\Tr(\mathcal{A}_\pi\phi(X))\bigr]
     = -\langle \phi,\, \phi_{\rho,\pi}^*\rangle_{\mathcal{H}_k^d},
   \end{equation}
-  其中在单位球 $\|\phi\|_{\mathcal{H}_k^d}\le 1$ 上使 KL 下降最快的闭式向量场为
+  其中沿单位球 $\|\phi\|_{\mathcal{H}_k^d}\le 1$ 使 KL 下降最快的闭式方向（非零时归一化为 $\phi_{\rho,\pi}^*/\|\phi_{\rho,\pi}^*\|_{\mathcal{H}_k^d}$ 即达单位球极小）为
   \begin{equation}\label{eq:ch16-svgd-field}
     \phi_{\rho,\pi}^*(x)
     = \E_{y\sim\rho}\!\bigl[k(y,x)\grad\ln\pi(y) + \grad_y k(y,x)\bigr].
@@ -412,7 +412,7 @@ Markov 链蒙特卡洛（MCMC）的核心思想是构造以目标分布 $\pi$ �
     随机游走 MH & 无需 $\grad U$ & 无偏 & 步长缩为 $O(d^{-1/2})$，易困单峰 \\
     Gibbs / 切片 & 全条件或密度值 & 无偏 & 无拒绝率调参；强相关坐标慢混合 \\
     ULA & 需 $\grad U$ & $O(d\kappa L h)$ & $O(d/\varepsilon)$ 步长界；高 ESS 易掩偏差 \\
-    MALA & 需 $\grad U$ & 无偏 & 步长 $O(d^{-1/6})$，精度对数阶 \\
+    MALA & 需 $\grad U$ & 无偏 & 时间步长 $h=O(d^{-1/3})$（空间尺度 $O(d^{-1/6})$），精度对数阶 \\
     HMC / NUTS & 需 $\grad U$ & 无偏 & 辛动量长步探索，NUTS 自动选步数 \\
     SVGD & 需 $\grad U$ + 核 $k$ & 有限粒子有偏 & 确定性粒子流，排斥项保持多样性 \\
     平均场 CAVI & 闭式/期望 & 有结构偏差 & 快速优化，低估方差且漏多峰 \\
@@ -599,7 +599,7 @@ Markov 链蒙特卡洛（MCMC）的核心思想是构造以目标分布 $\pi$ �
 （$\beta>0$ 为逆温度，$h\in\R$ 为外磁场）。
 \begin{enumerate}
   \item \textbf{Curie--Weiss 平均场模型}：在完全图 $K_n$ 上取缩放耦合 $\beta/n$ 与 $h=0$，平均场磁化强度 $m = \frac{1}{n}\sum_i \E[X_i]$ 满足自洽方程 $m = \tanh(\beta m)$。当 $\beta \le \beta_c = 1$（高温无序相）时仅有唯一解 $m=0$；一旦 $\beta > 1$（低温铁磁相），解分岔为一对对称非零稳态 $\pm m^*(\beta)$，出现自发对称破缺。
-  \item \textbf{二维方格点阵与 MCMC 电导瓶颈}：在二维格点 $\Z^2$（$h=0$）上，Onsager 精确临界逆温度为 $\beta_c = \frac{1}{2}\ln(1+\sqrt{2}) \approx 0.4407$。当 $\beta < \beta_c$ 时，单点 Gibbs（Glauber）动力学满足 Dobrushin 唯一性并实现 $O(n\log n)$ 快速混合，且 BP 收敛至唯一顺磁解；一旦 $\beta > \beta_c$，全正与全负两宏观相之间隔着能量代价正比于界面周长的自由能势垒，导致定理~\ref{thm:ch16-spectral-cheeger} 的电导 $\Phi_\star \sim e^{-\Omega(\sqrt{n})}$，Glauber 采样器的混合时间呈指数发散，同时 Bethe 自由能出现多个局部极小值。
+  \item \textbf{二维方格点阵与 MCMC 电导瓶颈}：在二维格点 $\Z^2$（$h=0$）上，Onsager 精确临界逆温度为 $\beta_c = \frac{1}{2}\ln(1+\sqrt{2}) \approx 0.4407$。当 $\beta < \beta_c$ 时，系统满足强空间混合性，单点 Gibbs（Glauber）动力学实现 $O(n\log n)$ 快速混合（其中 Dobrushin 唯一性仅在 $\beta < \frac{1}{4}\ln 3 \approx 0.2747$ 内成立，有环 BP 仅在 Bethe 阈值 $\beta < \frac{1}{2}\ln 2 \approx 0.3466$ 内收敛至唯一顺磁解，越过该阈值即提前分岔出伪铁磁不动点）；一旦 $\beta > \beta_c$，全正与全负两宏观相之间隔着能量代价正比于界面周长的自由能势垒，导致定理~\ref{thm:ch16-spectral-cheeger} 的电导 $\Phi_\star \sim e^{-\Omega(\sqrt{n})}$，Glauber 采样器的混合时间呈指数发散，同时 Bethe 自由能出现多个局部极小值。
 \end{enumerate}
 \end{example}
 

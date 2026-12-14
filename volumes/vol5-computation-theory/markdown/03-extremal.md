@@ -128,10 +128,10 @@ $$
 \sum_{v\in V} \binom{d(v)}{s} \le (t-1)\binom{n}{s}.
 $$
 
-利用凸函数 $f(x)\coloneqq\binom{x}{s}$（在 $x\ge s-1$ 上为凸，且在 $[0,s-1]$ 置 $0$）的 Jensen 不等式，记平均度 $\bar{d}=2e(G)/n$：
+记平均度 $\bar{d}=2e(G)/n$。若 $\bar{d}\le s-1$，则所证上界平凡成立；故不妨设 $\bar{d}>s-1$。利用凸函数 $f(x)$（在 $x\ge s-1$ 上取 $\frac{x(x-1)\cdots(x-s+1)}{s!}$，在 $[0,s-1]$ 置 $0$）的 Jensen 不等式：
 
 $$
-n\frac{(\bar{d}-s+1)^s}{s!} \le n\binom{\bar{d}}{s} \le \sum_{v\in V}\binom{d(v)}{s} \le (t-1)\frac{n^s}{s!},
+n\frac{(\bar{d}-s+1)^s}{s!} \le n f(\bar{d}) \le \sum_{v\in V}\binom{d(v)}{s} \le (t-1)\frac{n^s}{s!},
 $$
 
 取 $s$ 次方根即得 $\bar{d} \le (t-1)^{1/s} n^{1-1/s} + s-1$，乘以 $n/2$ 即证。对 $s=t=2$，直接展开 $\sum_v \binom{d(v)}{2} \ge \frac{n}{2}\bar{d}(\bar{d}-1)$ 与上界 $\binom{n}{2}$ 解二次不等式立得 $\mathrm{ex}(n,C_4)\le \frac{n}{4}(1+\sqrt{4n-3})$。
@@ -233,7 +233,7 @@ $$
 >
 > 1. **细化单调性**：若划分 $\mathcal{Q}$ 细化 $\mathcal{P}$，则 $q(\mathcal{Q})\ge q(\mathcal{P})$。
 > 2. **单对能量跃升**：若 $(U,W)$ 不是 $\varepsilon$-正则对，且由 $A\subseteq U, B\subseteq W$（$|A|\ge\varepsilon|U|, |B|\ge\varepsilon|W|$，$|d(A,B)-d(U,W)|>\varepsilon$）见证，则将 $U$ 剖为 $\{A,U\setminus A\}$、$W$ 剖为 $\{B,W\setminus B\}$ 使该对能量净增至少 $\varepsilon^4\frac{|U||W|}{n^2}$。
-> 3. **全局细化跃升**：若 $\mathcal{P}$ 不是 $\varepsilon$-正则划分，则存在细化划分 $\mathcal{Q}$，使每块 $V_i$ 被细分为至多 $2^k$ 块（总块数 $\le k\cdot 2^k$），且满足 $q(\mathcal{Q}) > q(\mathcal{P}) + \varepsilon^5$。
+> 3. **全局细化跃升**：若 $\mathcal{P}$ 不是 $\varepsilon$-正则划分，则存在细化划分 $\mathcal{Q}$，使每块 $V_i$ 被细分为至多 $2^{k+1}$ 块（总块数 $\le k\cdot 2^{k+1}$），且满足 $q(\mathcal{Q}) > q(\mathcal{P}) + \varepsilon^5$。
 
 **证明.** **(1)** 固定一对块 $(U,W)$ 及其各自细化 $\{U_a\}, \{W_b\}$。独立均匀随机抽取 $(x,y)\in U\times W$，令随机变量 $Z\coloneqq d(U_a,W_b)$（当 $x\in U_a, y\in W_b$）。直接计算得 $\mathbb{E}[Z]=d(U,W)$ 且 $\mathbb{E}[Z^2]=\sum_{a,b}\frac{|U_a||W_b|}{|U||W|}d(U_a,W_b)^2$。由方差非负性 $\mathbb{E}[Z^2]-\mathbb{E}[Z]^2 = \operatorname{Var}(Z)\ge 0$，两端乘以 $\frac{|U||W|}{n^2}$ 并对全部块对 $(V_i,V_j)$ 求和即证 $q(\mathcal{Q})\ge q(\mathcal{P})$。
 
@@ -246,7 +246,7 @@ $$
   > \varepsilon^4.
 $$
 
-**(3)** 对每个非 $\varepsilon$-正则对 $(V_i,V_j)$，选取见证子集 $A_{i,j}\subseteq V_i$ 与 $B_{i,j}\subseteq V_j$。对每个 $i\in[k]$，用涉及 $V_i$ 的至多 $k$ 个见证子集（每个将 $V_i$ 一分为二）共同把 $V_i$ 切分为至多 $2^k$ 个原子块，形成全局共同细化 $\mathcal{Q}$。对每对 $(V_i,V_j)$，因 $\mathcal{Q}$ 细化了 $(V_i,V_j)$ 对应的见证二分划，结合 (1) 与 (2) 可知每个非正则对贡献能量增量 $> \varepsilon^4\frac{|V_i||V_j|}{n^2}$，正则对贡献 $\ge 0$。对所有 $(i,j)$ 求和：
+**(3)** 对每个非 $\varepsilon$-正则对 $(V_i,V_j)$（$i\le j$）选取见证子集 $A_{i,j}\subseteq V_i$ 与 $B_{i,j}\subseteq V_j$（对 $i<j$ 令 $(V_j,V_i)$ 共用见证对 $(B_{i,j},A_{i,j})$）。对每个 $i\in[k]$，来自非对角对的见证子集至多 $k-1$ 个，来自对角对 $(V_i,V_i)$ 的见证子集 $A_{i,i},B_{i,i}$ 至多 $2$ 个，合计至多 $k+1$ 个见证子集共同把 $V_i$ 切分为至多 $2^{k+1}$ 个原子块，形成全局共同细化 $\mathcal{Q}$。对每对 $(V_i,V_j)$，因 $\mathcal{Q}$ 细化了 $(V_i,V_j)$ 对应的见证二分划，结合 (1) 与 (2) 可知每个非正则对贡献能量增量 $> \varepsilon^4\frac{|V_i||V_j|}{n^2}$，正则对贡献 $\ge 0$。对所有 $(i,j)$ 求和：
 
 $$
 q(\mathcal{Q}) - q(\mathcal{P})
@@ -257,12 +257,12 @@ $$ $\blacksquare$
 > [!IMPORTANT] 定理 3.12（Szemerédi 正则性引理）
 > 对任意 $\varepsilon>0$，存在仅依赖 $\varepsilon$ 的常数 $M(\varepsilon)$，使得任意有限图 $G$ 都存在一个块数 $k\le M(\varepsilon)$ 的 $\varepsilon$-正则划分 $\mathcal{P}=\{V_1,\dots,V_k\}$。（进一步可在代价为 $O(\varepsilon^{-5})$ 层指数塔的 $M'(\varepsilon,m_0)$ 内使块数满足 $m_0\le k\le M'$ 且各块大小几乎相等，相差至多 $1$。）
 
-**证明.** 从平凡划分 $\mathcal{P}_0=\{V(G)\}$（块数 $k_0=1$，能量 $q(\mathcal{P}_0)\ge 0$）出发，迭代执行如下过程：若当前划分 $\mathcal{P}_t$ 已经是 $\varepsilon$-正则划分，立即停止；否则由引理 3.11(3) 构造细化 $\mathcal{P}_{t+1}$，其块数至多为 $k_{t+1}\le k_t\cdot 2^{k_t}$，且能量严格增加 $q(\mathcal{P}_{t+1}) > q(\mathcal{P}_t) + \varepsilon^5$。
+**证明.** 从平凡划分 $\mathcal{P}_0=\{V(G)\}$（块数 $k_0=1$，能量 $q(\mathcal{P}_0)\ge 0$）出发，迭代执行如下过程：若当前划分 $\mathcal{P}_t$ 已经是 $\varepsilon$-正则划分，立即停止；否则由引理 3.11(3) 构造细化 $\mathcal{P}_{t+1}$，其块数至多为 $k_{t+1}\le k_t\cdot 2^{k_t+1}$，且能量严格增加 $q(\mathcal{P}_{t+1}) > q(\mathcal{P}_t) + \varepsilon^5$。
 
-由于对任何划分均有 $0\le q(\mathcal{P}_t)\le 1$，该迭代至多执行 $T \coloneqq \lfloor \varepsilon^{-5}\rfloor$ 步即终止。于是输出划分的块数受控于将映射 $x\mapsto x 2^x$ 复合 $T$ 次的常数上界 $M(\varepsilon)$（量级为高 $O(\varepsilon^{-5})$ 的 $2$-指数塔）。若需均分各块，可在每步细化后再将各原子块切为相同大小的小块，将不足整块的残余顶点重新均分（仅带来可控的微小能量损失 $\le \varepsilon^5/2$，仍保证有限步终止）。 $\blacksquare$
+由于对任何划分均有 $0\le q(\mathcal{P}_t)\le 1$，该迭代至多执行 $T \coloneqq \lfloor \varepsilon^{-5}\rfloor$ 步即终止。于是输出划分的块数受控于将映射 $x\mapsto x 2^{x+1}$ 复合 $T$ 次的常数上界 $M(\varepsilon)$（量级为高 $O(\varepsilon^{-5})$ 的 $2$-指数塔）。若需均分各块，可在每步细化后再将各原子块切为相同大小的小块，将不足整块的残余顶点重新均分（仅带来可控的微小能量损失 $\le \varepsilon^5/2$，仍保证有限步终止）。 $\blacksquare$
 
 > [!IMPORTANT] 引理 3.13（三角形计数引理）
-> 设 $X,Y,Z$ 为图 $G$ 中两两 $\varepsilon$-正则的顶点子集，且三对边密度 $d(X,Y), d(X,Z), d(Y,Z)$ 均不小于 $2\varepsilon$。则跨 $X,Y,Z$ 的三角形个数至少为
+> 设 $X,Y,Z$ 为图 $G$ 中两两不相交且两两 $\varepsilon$-正则的顶点子集，且三对边密度 $d(X,Y), d(X,Z), d(Y,Z)$ 均不小于 $2\varepsilon$。则跨 $X,Y,Z$ 的三角形个数至少为
 >
 > $$
 > (1-2\varepsilon)\bigl(d(X,Y)-\varepsilon\bigr)\bigl(d(X,Z)-\varepsilon\bigr)\bigl(d(Y,Z)-\varepsilon\bigr)\,|X||Y||Z|.
@@ -273,9 +273,9 @@ $$ $\blacksquare$
 > [!IMPORTANT] 定理 3.14（三角形移除引理）
 > 对任意 $\varepsilon>0$，存在仅依赖 $\varepsilon$ 的常数 $\delta=\delta(\varepsilon)>0$，使得任意 $n$-顶点图 $G$ 若含少于 $\delta n^3$ 个三角形，则可删去至多 $\varepsilon n^2$ 条边使其成为无三角形图。
 
-**证明.** 取正则参数 $\eta \coloneqq \varepsilon/4$，对 $G$ 应用定理 3.12（均分版，要求最小块数 $m_0\ge 4/\varepsilon$）得到均分 $\eta$-正则划分 $\mathcal{P}=\{V_1,\dots,V_k\}$，其中 $m_0\le k\le M'(\eta, m_0)$。执行三类删边清理：
+**证明.** 不妨设 $\varepsilon\in(0,1)$（若 $\varepsilon\ge 1$，删去全部至多 $\binom{n}{2}\le\varepsilon n^2$ 条边即平凡成立）。取正则参数 $\eta \coloneqq \varepsilon/4\in(0,1/4)$ 与最小块数 $m_0\coloneqq\lceil 4/\varepsilon\rceil$，记定理 3.12 均分版给出的块数上界为 $M'\coloneqq M'(\eta, m_0)$，并令 $\delta(\varepsilon)\coloneqq (1-2\eta)\eta^3(2M')^{-3}>0$。因 $\delta(\varepsilon)<(2M')^{-3}$，当 $n<2M'$ 时条件“少于 $\delta n^3<1$ 个三角形”意味着 $G$ 已无三角形，结论平凡；故下设 $n\ge 2M'$。对 $G$ 应用定理 3.12（均分版）得到均分 $\eta$-正则划分 $\mathcal{P}=\{V_1,\dots,V_k\}$，满足 $m_0\le k\le M'$ 且每块大小 $|V_i|\ge\lfloor n/k\rfloor\ge\frac{n}{M'}-1\ge\frac{n}{2M'}$。执行三类删边清理：
 
-1. 删去所有块内部边（至多 $k\cdot\binom{\lceil n/k\rceil}{2} \le \frac{n^2}{2k} \le \frac{\varepsilon}{8}n^2$ 条）；
+1. 删去所有块内部边（由均分性每块均满足 $|V_i|-1\le\lfloor n/k\rfloor\le n/k$，故至多 $\sum_{i=1}^k\binom{|V_i|}{2} \le \frac{1}{2}\sum_{i=1}^k |V_i|\frac{n}{k} = \frac{n^2}{2k} \le \frac{\varepsilon}{8}n^2$ 条）；
 2. 删去所有非 $\eta$-正则对 $(V_i,V_j)$ 之间的全部边（至多 $\eta n^2 = \frac{\varepsilon}{4}n^2$ 条）；
 3. 删去所有密度 $d(V_i,V_j) < 2\eta$ 的块对之间的全部边（至多 $2\eta\binom{n}{2} < \frac{\varepsilon}{2}n^2$ 条）。
 
@@ -283,7 +283,7 @@ $$ $\blacksquare$
 
 $$
 (1-2\eta)\eta^3 |V_a||V_b||V_c|
-  \ge (1-2\eta)\eta^3\left(\frac{n}{2M'}\right)^3 \eqqcolon \delta(\varepsilon)\,n^3,
+  \ge (1-2\eta)\eta^3\left(\frac{n}{2M'}\right)^3 = \delta(\varepsilon)\,n^3,
 $$
 
 与假设 $G$ 含少于 $\delta n^3$ 个三角形矛盾。故 $G'$ 必为无三角形图。 $\blacksquare$
@@ -299,12 +299,12 @@ $$
 > 2. 若图 $G$ 可嵌入欧氏平面使边仅在公共端点相交，称 $G$ 为**平面图**（planar graph）。Kuratowski–Wagner 定理刻画平面图等价于不含 $K_5$ 与 $K_{3,3}$ 作为图子式（通过删点、删边与缩边可达之图）。
 > 3. 图 $G=(V,E)$ 的一个**树分解**由一棵树 $T$ 及每个节点 $t\in V(T)$ 对应的顶点袋 $B_t\subseteq V$ 构成，满足：(i) $\bigcup_t B_t = V$；(ii) 每条边 $uv\in E$ 至少共现于某个袋 $B_t$；(iii) 对每个顶点 $v\in V$，包含 $v$ 的所有袋构成 $T$ 的一棵连通子树。该分解的宽度为 $\max_t |B_t|-1$，所有树分解宽度的最小值称为 $G$ 的**树宽**（treewidth），记作 $\mathrm{tw}(G)$。
 
-例如，所有非空树的树宽为 $1$；长 $n\ge 3$ 的圈 $C_n$ 固定一点 $v_1$ 后依次将三元组 $\{v_1,v_i,v_{i+1}\}$ 连成路径树分解，袋大小至多 $3$，故 $\mathrm{tw}(C_n)=2$；而 $K_r$ 必整体落于某袋，故 $\mathrm{tw}(K_r)=r-1$。第 13 章将把有界树宽直接转化为线性时间动态规划。对平面图，Euler 示性数与 Kempe 链立刻给出经典的五色定理。
+例如，所有至少含一条边的树的树宽为 $1$（单点树 $K_1$ 的树宽为 $0$）；长 $n\ge 3$ 的圈 $C_n$ 固定一点 $v_1$ 后依次将三元组 $\{v_1,v_i,v_{i+1}\}$ 连成路径树分解，袋大小至多 $3$，故 $\mathrm{tw}(C_n)=2$；而 $K_r$ 必整体落于某袋，故 $\mathrm{tw}(K_r)=r-1$。第 13 章将把有界树宽直接转化为线性时间动态规划。对平面图，Euler 示性数与 Kempe 链立刻给出经典的五色定理。
 
 > [!IMPORTANT] 定理 3.16（平面图五色定理）
 > 任意有限简单平面图 $G$ 均满足 $\chi(G)\le 5$。
 
-**证明.** 先由连通平面嵌入的 Euler 公式 $v - e + f = 2$（当 $v\ge 3$ 时每个面边界至少含 $3$ 条边，故 $2e\ge 3f$）推出 $e\le 3v-6$；对非连通平面图逐分量相加仍成立 $e\le 3v-6$。从而平均度 $\frac{2e}{v} < 6$，即任何非空平面图必含一个度数 $\le 5$ 的顶点。
+**证明.** 先由连通平面嵌入的 Euler 公式 $v - e + f = 2$（当 $v\ge 3$ 时每个面边界闭游走至少含 $3$ 条边，桥边两侧各计一次，故 $2e\ge 3f$）推出 $e\le 3v-6$；对 $v\ge 3$ 的非连通平面图，可在不同连通分量间补加桥边使其连通并保持简单平面性，从而仍有 $e\le 3v-6$。故当 $v\ge 3$ 时平均度 $\frac{2e}{v} < 6$（$v\le 2$ 时各点度数 $\le 1$），即任何非空平面图必含一个度数 $\le 5$ 的顶点。
 
 下对顶点数 $n$ 作归纳。当 $n\le 5$ 时结论平凡。设 $n\ge 6$，取 $G$ 中一个度数 $\le 5$ 的顶点 $v$，由归纳假设对平面图 $G-v$ 存在一个合法 $5$-着色 $c:V\setminus\{v\}\to\{1,2,3,4,5\}$。若 $N(v)$ 中未用满 $5$ 种颜色，将空缺色直接赋给 $v$ 即毕。否则 $d(v)=5$，且按平面嵌入中围绕 $v$ 的顺时针次序，五个邻点 $v_1,v_2,v_3,v_4,v_5$ 依次染有互异颜色 $1,2,3,4,5$。
 

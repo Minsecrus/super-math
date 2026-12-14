@@ -436,7 +436,7 @@ $$
 
   **(b) 胖 Cantor 集 $C_{\text{fat}}$ 的 Riemann 与 Lebesgue 可积性对照**。设 $F_0 = [0, 1]$，第 $k$ 步从 $F_{k-1}$ 的 $2^{k-1}$ 段等长闭区间中心各挖去长为 $4^{-k}$ 的开区间得 $F_k$，令 $C_{\text{fat}} = \bigcap_{k=0}^\infty F_k$。所有被挖开区间两两不交，总测度为 $\sum_{k=1}^\infty 2^{k-1} 4^{-k} = \frac{1}{4}\sum_{j=0}^\infty 2^{-j} = \frac{1}{2}$，由测度上连续性得 $m(C_{\text{fat}}) = \lim_{k\to\infty} m(F_k) = 1 - \frac{1}{2} = \frac{1}{2}$。
 
-  由于 $F_k$ 由 $2^k$ 段等长闭区间构成，每段长度为 $\ell_k = m(F_k)/2^k = 2^{-(k+1)} + 2^{-(2k+1)} \to 0$，故 $C_{\text{fat}}$ 不含任何非空开区间（内点为空）。由此对 $[0, 1]$ 的任意分划 $P$，每个子区间 $I_i$ 必含 $C_{\text{fat}}^c$ 中的点，故 $\inf_{I_i} \mathbf{1}_{C_{\text{fat}}} = 0$，下 Darboux 积分恒为 $0$。另一方面，对任意分划 $P$，所有与 $C_{\text{fat}}$ 相交的子区间之并覆盖 $C_{\text{fat}}$，故上和 $U(\mathbf{1}_{C_{\text{fat}}}, P) \ge m(C_{\text{fat}}) = 1/2$；而取 $F_k$ 全部端点作分划 $P_k$ 时，被挖去开区间上的 $\sup$ 均为 $0$，恰得 $U(\mathbf{1}_{C_{\text{fat}}}, P_k) = m(F_k) = \frac{1}{2} + 2^{-(k+1)} \to \frac{1}{2}$。故上 Darboux 积分为 $1/2 \neq 0$，$\mathbf{1}_{C_{\text{fat}}}$ Riemann 不可积，但其 Lebesgue 积分恰等于 $m(C_{\text{fat}}) = 1/2$。
+  由于 $F_k$ 由 $2^k$ 段等长闭区间构成，每段长度为 $\ell_k = m(F_k)/2^k = 2^{-(k+1)} + 2^{-(2k+1)} \to 0$，故 $C_{\text{fat}}$ 不含任何非空开区间（内点为空）。由此对 $[0, 1]$ 的任意分划 $P$，每个子区间 $I_i$ 必含 $C_{\text{fat}}^c$ 中的点，故 $\inf_{I_i} \mathbf{1}_{C_{\text{fat}}} = 0$，下 Darboux 积分恒为 $0$。另一方面，对任意分划 $P$，所有与 $C_{\text{fat}}$ 相交的子区间之并覆盖 $C_{\text{fat}}$，故上和 $U(\mathbf{1}_{C_{\text{fat}}}, P) \ge m(C_{\text{fat}}) = 1/2$；而对第 $k$ 步已挖去的 $2^k - 1$ 个开区间 $(u_j, v_j)$（每段长度均至少为 $4^{-k}$），取 $\delta_k \coloneqq 4^{-(k+1)}$ 并以各 $[u_j + \delta_k, v_j - \delta_k] \subset (u_j, v_j) \subseteq C_{\text{fat}}^c$ 的端点（连同 $0, 1$）构成分划 $P_k$，则这些闭子区间上 $\sup \mathbf{1}_{C_{\text{fat}}} = 0$，其余子区间总长为 $m(F_k) + 2(2^k - 1)\delta_k = \frac{1}{2} + 2^{-k} - 2^{-(2k+1)}$，故 $U(\mathbf{1}_{C_{\text{fat}}}, P_k) \le \frac{1}{2} + 2^{-k} \to \frac{1}{2}$。故上 Darboux 积分为 $1/2 \neq 0$，$\mathbf{1}_{C_{\text{fat}}}$ Riemann 不可积，但其 Lebesgue 积分恰等于 $m(C_{\text{fat}}) = 1/2$。
 
 **4.5.** 先证 $\frac{\sin x}{x} \notin L^1(0, \infty)$：逐段拆分并缩减分母，
   
@@ -3216,13 +3216,13 @@ import numpy as np
 
 def demo_azuma_and_unbounded_stop() -> None:
     rng = np.random.default_rng(20)
-    # (a) 历史状态调制的非独立鞅差和 vs Azuma-Hoeffding 界
+    # (a) 历史状态符号调制步幅的非独立鞅差和 vs Azuma-Hoeffding 界
     n_az, M_az = 100, 100000
     D = rng.choice([-1.0, 1.0], size=(M_az, n_az))
     S_az = np.zeros(M_az)
     for k in range(n_az):
-        sgn = np.where(S_az >= 0.0, 1.0, -1.0)
-        S_az += sgn * D[:, k]
+        amp = np.where(S_az >= 0.0, 1.0, 0.5)
+        S_az += amp * D[:, k]
     for t in [10.0, 20.0, 30.0]:
         emp = float(np.mean(np.abs(S_az) >= t))
         bnd = float(2.0 * np.exp(-t * t / (2.0 * n_az)))
@@ -3244,7 +3244,7 @@ if __name__ == "__main__":
     demo_azuma_and_unbounded_stop()
 ```
 
-  实验结果清晰印证：(a) 在 $t = 10, 20, 30$ 处，实证尾概率 $0.370,\, 0.0571,\, 3.42 \times 10^{-3}$ 严格落于 Azuma–Hoeffding 理论界 $1.21,\, 0.271,\, 2.22 \times 10^{-2}$ 之内；(b) 随着截断上限 $T_{\max}$ 按 $10$ 倍扩增（$10^2 \to 10^3 \to 10^4$），命中 $+1$ 比例趋近 $1$（$0.9194 \to 0.9764 \to 0.9927$），截断平均停时按 $\sqrt{10} \approx 3.16$ 倍发散（$15.25 \to 47.67 \to 148.87$），而极少数未命中轨道的深幅回撤精确抵消了 $+1$ 盈利，使 $\mathbb{E}[S_{\tau \wedge T_{\max}}] \approx 0$ 始终守恒。
+  实验结果清晰印证：(a) 在 $t = 10, 20, 30$ 处，实证尾概率 $0.161,\, 0.0200,\, 1.26 \times 10^{-3}$ 严格落于 Azuma–Hoeffding 理论界 $1.21,\, 0.271,\, 2.22 \times 10^{-2}$ 之内；(b) 随着截断上限 $T_{\max}$ 按 $10$ 倍扩增（$10^2 \to 10^3 \to 10^4$），命中 $+1$ 比例趋近 $1$（$0.9194 \to 0.9764 \to 0.9927$），截断平均停时按 $\sqrt{10} \approx 3.16$ 倍发散（$15.25 \to 47.67 \to 148.87$），而极少数未命中轨道的深幅回撤精确抵消了 $+1$ 盈利，使 $\mathbb{E}[S_{\tau \wedge T_{\max}}] \approx 0$ 始终守恒。
 
 ## 第 21 章
 

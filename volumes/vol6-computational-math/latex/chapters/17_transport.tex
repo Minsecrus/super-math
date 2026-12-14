@@ -115,7 +115,7 @@
 因此任何 $c$-循环单调集 $\Gamma\subseteq\R^2$ 均不能包含满足 $x_1<x_2$ 且 $y_1>y_2$ 的严格交叉点对 $(x_1,y_1),(x_2,y_2)$（否则取 $m=2$ 即违背 \eqref{eq:ch17-c-cm}）。
 
 设 $\pi^*\in\Pi(\mu,\nu)$ 为最优耦合，故其支集 $\Gamma=\supp(\pi^*)$ 单调无交叉。对任意 $(x,y)\in\R^2$，考虑两区域 $A_1\coloneqq(-\infty,x]\times(y,+\infty)$ 与 $A_2\coloneqq(x,+\infty)\times(-\infty,y]$。若 $\Gamma$ 同时与 $A_1,A_2$ 相交，则可分别取点 $(x_1,y_1)\in\Gamma\cap A_1$ 与 $(x_2,y_2)\in\Gamma\cap A_2$，满足 $x_1\le x < x_2$ 与 $y_1 > y \ge y_2$，与无交叉性矛盾。故 $\pi^*(A_1)=0$ 或 $\pi^*(A_2)=0$。而由边缘条件 $\pi^*((-\infty,x]\times(-\infty,y]) = F_\mu(x)-\pi^*(A_1) = F_\nu(y)-\pi^*(A_2)$，两式中至少一个减项为 $0$ 且 $\pi^*(A_1),\pi^*(A_2)\ge 0$，故必精确成立 Fr\'echet--Hoeffding 上界 $F_{\pi^*}(x,y) = \min\{F_\mu(x),\, F_\nu(y)\}$。
-另一方面，对同单调耦合 $\pi_{\mathrm{mon}}$，由广义逆性质 $F_\mu^{-1}(u)\le x \iff u\le F_\mu(x)$，直接算得 $\Prob(F_\mu^{-1}(U)\le x,\ F_\nu^{-1}(U)\le y) = \Prob(U\le \min\{F_\mu(x),F_\nu(y)\}) = \min\{F_\mu(x),F_\nu(y)\}$。二维联合分布函数唯一确定 Borel 测度，故 $\pi^* = \pi_{\mathrm{mon}}$。这就证明了 (1) 与 $p>1$ 时的 \eqref{eq:ch17-1d-wp}。令 $p\downarrow 1$ 由控制收敛定理即得 $p=1$ 情形，且由 Fubini 定理把两条单调曲线 $y=F_\mu(x)$ 与 $y=F_\nu(x)$ 所围面积沿横纵两方向积分即得 $\int_0^1|F_\mu^{-1}(u)-F_\nu^{-1}(u)|\,\dd u = \int_\R|F_\mu(x)-F_\nu(x)|\,\dd x$。当 $\mu$ 无原子时，$F_\mu(X)\sim\mathrm{Unif}(0,1)$，于是 $(X, F_\nu^{-1}(F_\mu(X)))$ 的分布恰为 $\pi_{\mathrm{mon}}$，即得 (3)。
+另一方面，对同单调耦合 $\pi_{\mathrm{mon}}$，由广义逆性质 $F_\mu^{-1}(u)\le x \iff u\le F_\mu(x)$，直接算得 $\Prob(F_\mu^{-1}(U)\le x,\ F_\nu^{-1}(U)\le y) = \Prob(U\le \min\{F_\mu(x),F_\nu(y)\}) = \min\{F_\mu(x),F_\nu(y)\}$。二维联合分布函数唯一确定 Borel 测度，故 $\pi^* = \pi_{\mathrm{mon}}$。这就证明了 (1) 与 $p>1$ 时的 \eqref{eq:ch17-1d-wp}。对 $p=1$ 情形（$\mu,\nu\in\mathcal{P}_1(\R)$），利用 $|x-y|=\int_\R|\mathbf{1}_{\{x\le t\}}-\mathbf{1}_{\{y\le t\}}|\,\dd t$ 与 Tonelli 定理，任意耦合 $(X,Y)\sim\pi\in\Pi(\mu,\nu)$ 满足 $\E_\pi|X-Y|=\int_\R\E_\pi|\mathbf{1}_{\{X\le t\}}-\mathbf{1}_{\{Y\le t\}}|\,\dd t \ge \int_\R |F_\mu(t)-F_\nu(t)|\,\dd t$；而对 $\pi_{\mathrm{mon}}$，事件 $\{F_\mu^{-1}(U)\le t\}=\{U\le F_\mu(t)\}$ 与 $\{F_\nu^{-1}(U)\le t\}=\{U\le F_\nu(t)\}$ 相互嵌套使不等号处处取等，立得 $\Wass_1(\mu,\nu)=\int_\R|F_\mu(t)-F_\nu(t)|\,\dd t=\E_{\pi_{\mathrm{mon}}}|X-Y|=\int_0^1|F_\mu^{-1}(u)-F_\nu^{-1}(u)|\,\dd u$。当 $\mu$ 无原子时，$F_\mu(X)\sim\mathrm{Unif}(0,1)$，于是 $(X, F_\nu^{-1}(F_\mu(X)))$ 的分布恰为 $\pi_{\mathrm{mon}}$，即得 (3)。
 \end{proof}
 
 一维中“非减函数”恰是凸函数的导数。推广至高维欧氏空间 $\R^d$，Brenier 定理指出：只要源测度对 Lebesgue 测度绝对连续，二次成本下的最优耦合即退化为一个几乎处处唯一的 Monge 映射，而且它恰是某个凸函数的梯度。
@@ -329,15 +329,15 @@ Sinkhorn 迭代对任意正核 $K$ 均全局几何收敛，其原因可借助正
   d_H(K v, K v') \le \lambda(K)\, d_H(v, v'), \qquad
   \lambda(K) \coloneqq \frac{\sqrt{\eta(K)}-1}{\sqrt{\eta(K)}+1} < 1,
 \end{equation}
-其中 $\eta(K) \coloneqq \max_{i,j,k,\ell}\frac{K_{ik} K_{j\ell}}{K_{jk} K_{i\ell}} \in [1,\infty)$。由此，Sinkhorn 迭代 \eqref{eq:ch17-sinkhorn-iter} 以收缩率 $\lambda(K)^2$ 全局线性收敛：
-\[
-  d_H(u^{(\ell)}, u^*) \le \lambda(K)^{2\ell} d_H(u^{(0)}, u^*), \qquad
-  d_H(v^{(\ell)}, v^*) \le \lambda(K)^{2\ell} d_H(v^{(0)}, v^*).
-\]
+其中 $\eta(K) \coloneqq \max_{i,j,k,\ell}\frac{K_{ik} K_{j\ell}}{K_{jk} K_{i\ell}} \in [1,\infty)$。由此，自 $v^{(0)}\in\R_{>0}^m$ 启动的 Sinkhorn 迭代 \eqref{eq:ch17-sinkhorn-iter} 以收缩率 $\lambda(K)^2$ 全局线性收敛：
+\begin{align*}
+  d_H(v^{(\ell)}, v^*) &\le \lambda(K)^{2\ell} d_H(v^{(0)}, v^*) && (\ell\ge 0), \\
+  d_H(u^{(\ell)}, u^*) &\le \lambda(K)^{2\ell-1} d_H(v^{(0)}, v^*) && (\ell\ge 1).
+\end{align*}
 \end{proposition}
 
 \begin{proof}
-由于不动点 $(u^*,v^*)$ 满足 $u^* = a/(Kv^*)$ 与 $v^* = b/(K^T u^*)$，利用 $d_H$ 的逐项缩放不变性与取倒数不变性，并结合 \eqref{eq:ch17-birkhoff} 及 $\eta(K^T)=\eta(K)$，一步迭代即给出 $d_H(u^{(\ell+1)}, u^*) = d_H(K v^{(\ell)}, K v^*) \le \lambda(K)d_H(v^{(\ell)}, v^*)$，同理 $d_H(v^{(\ell)}, v^*) = d_H(K^T u^{(\ell)}, K^T u^*) \le \lambda(K)d_H(u^{(\ell)}, u^*)$。联立递推 $\ell$ 次立得 $d_H(u^{(\ell)}, u^*) \le \lambda(K)^{2\ell} d_H(u^{(0)}, u^*)$ 与 $v^{(\ell)}$ 的同阶界。注意当 $\varepsilon\to 0^+$ 时，$\eta(K) = \exp\bigl(\frac{1}{\varepsilon}\max(C_{jk}+C_{i\ell}-C_{ik}-C_{j\ell})\bigr)$ 指数增长，导致 $1-\lambda(K)\approx 2/\sqrt{\eta(K)}$ 急剧变小，这精确解释了过小正则强度下 Sinkhorn 收敛变慢的内在机理。
+由于不动点 $(u^*,v^*)$ 满足 $u^* = a/(Kv^*)$ 与 $v^* = b/(K^T u^*)$，利用 $d_H$ 的逐项缩放不变性与取倒数不变性，并结合 \eqref{eq:ch17-birkhoff} 及 $\eta(K^T)=\eta(K)$，对一切 $k\ge 0$ 一步迭代给出 $d_H(u^{(k+1)}, u^*) = d_H(K v^{(k)}, K v^*) \le \lambda(K)d_H(v^{(k)}, v^*)$，且 $d_H(v^{(k+1)}, v^*) = d_H(K^T u^{(k+1)}, K^T u^*) \le \lambda(K)d_H(u^{(k+1)}, u^*)$。联立递推即得 $d_H(v^{(\ell)}, v^*) \le \lambda(K)^{2\ell} d_H(v^{(0)}, v^*)$（$\ell\ge 0$）与 $d_H(u^{(\ell)}, u^*) \le \lambda(K)d_H(v^{(\ell-1)}, v^*) \le \lambda(K)^{2\ell-1} d_H(v^{(0)}, v^*)$（$\ell\ge 1$）。注意当 $\varepsilon\to 0^+$ 时，$\eta(K) = \exp\bigl(\frac{1}{\varepsilon}\max(C_{jk}+C_{i\ell}-C_{ik}-C_{j\ell})\bigr)$ 指数增长，导致 $1-\lambda(K)\approx 2/\sqrt{\eta(K)}$ 急剧变小，这精确解释了过小正则强度下 Sinkhorn 收敛变慢的内在机理。
 \end{proof}
 
 \begin{pitfall}[熵正则偏差反例：$\mathrm{OT}_\varepsilon(\mu,\mu) > 0$ 与方差坍缩]
@@ -525,7 +525,7 @@ Sinkhorn 迭代对任意正核 $K$ 均全局几何收敛，其原因可借助正
 \end{definition}
 
 \begin{theorem}[Schr\"odinger 桥的动静等价、势方程与 IPF 收敛]\label{thm:ch17-sb-ipf}
-假设 $\mu_0,\mu_1$ 具有紧支集或满足有限熵条件 $\inf_{\mathbb{Q}_0=\mu_0,\mathbb{Q}_1=\mu_1}\KL(\mathbb{Q}\Vert\mathbb{W}_\varepsilon) < \infty$。则：
+假设 $\mu_0,\mu_1$ 满足有限熵条件 $\inf_{\mathbb{Q}_0=\mu_0,\mathbb{Q}_1=\mu_1}\KL(\mathbb{Q}\Vert\mathbb{W}_\varepsilon) < \infty$（特别地，当 $\mu_0,\mu_1$ 关于 Lebesgue 测度绝对连续且具紧支集有界密度时自动成立）。则：
 \begin{enumerate}
   \item \textbf{动静等价性}：动态 Schr\"odinger 桥 \eqref{eq:ch17-sb} 存在唯一解 $\mathbb{P}^*$，其给定首尾端点的条件路径分布严格等于参考布朗桥 $\mathbb{P}^*_{\cdot\mid 0,1} = \mathbb{W}_{\varepsilon;\cdot\mid 0,1}$，而首尾联合边缘 $\pi^* \coloneqq \mathbb{P}^*_{0,1}$ 恰为静态熵正则最优传输问题
   \[

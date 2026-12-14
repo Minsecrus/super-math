@@ -437,7 +437,7 @@ $$
 > $$
 >
 >   特别地，对标准形 LP 令 $s^*(t) \coloneqq \mu\bigl(x^*(t)\bigr)^{-1}$（逐分量倒数，$\mu=1/t$），则 $x^*(t)\circ s^*(t)=\mu\mathbf{1}$，原始-对偶间隙恰为 $\langle x^*(t), s^*(t)\rangle = n\mu$。
-> 2. **短步路径跟踪复杂度**：定义无量纲 Newton 减量 $\lambda_t(x) \coloneqq \bigl(\nabla F_t(x)^T[\nabla^2 F_t(x)]^{-1}\nabla F_t(x)\bigr)^{1/2}$（其中 $F_t(x)=tc^T x+\phi(x)$）。当 $\lambda_t(x)\le\frac{1}{4}$ 时，单步纯 Newton 更新满足二次收缩 $\lambda_t(x^+)\le 2\lambda_t(x)^2$；每步将 $t$ 按 $t^+= (1 + \frac{1}{15\sqrt{\nu}})t$ 放大并执行单步 Newton 即可留在中心邻域内，将对偶间隙缩至 $\varepsilon$ 仅需 $O\bigl(\sqrt{\nu}\log(\nu/(t_0\varepsilon))\bigr)$ 次 Newton 步。
+> 2. **短步路径跟踪复杂度**：记 $F_t(x)\coloneqq tc^T x+\phi(x)$，令 $\Delta x_{\mathrm{nt}}$ 为等式约束 Newton 步（解 $\nabla^2 F_t(x)\Delta x + A^T w = -\nabla F_t(x),\ A\Delta x = 0$），定义约束 Newton 减量 $\lambda_t(x) \coloneqq \bigl(\Delta x_{\mathrm{nt}}^T \nabla^2 F_t(x)\Delta x_{\mathrm{nt}}\bigr)^{1/2}$（无等式约束时退化为 $(\nabla F_t^T[\nabla^2 F_t]^{-1}\nabla F_t)^{1/2}$）。当 $\lambda_t(x)<1$ 时，单步纯约束 Newton 更新满足二次收缩 $\lambda_t(x^+)\le \bigl(\frac{\lambda_t(x)}{1-\lambda_t(x)}\bigr)^2$（特别地 $\lambda_t(x)\le\frac{1}{4}$ 时有 $\lambda_t(x^+)\le 2\lambda_t(x)^2$）；对 $\nu\ge 1$，从满足 $\lambda_{t_0}(x_0)\le\frac{1}{4}$ 的严格可行点 $x_0$ 出发，每步将 $t$ 按 $t^+=\bigl(1 + \frac{1}{15\sqrt{\nu}}\bigr)t$ 放大并执行单步约束 Newton 即可维持 $\lambda_{t^+}(x^+)\le\frac{1}{4}$，将对偶间隙缩至 $\varepsilon$ 仅需 $O\bigl(\sqrt{\nu}\log(\nu/(t_0\varepsilon))\bigr)$ 次 Newton 步。
 
 **证明.** (1) 中心点 $x^*(t)$ 的一阶最优性条件表明，存在等式乘子 $y\in{\mathbb{R}}^m$ 使 $t c + \nabla\phi(x^*(t)) - A^T y = 0$。对任意可行点 $z\in\mathcal{F}$，由 $A(z-x^*(t))=0$ 得
 
@@ -455,7 +455,18 @@ $$
 
 （对 SDP 障碍 $-\log\det X$ 亦有 $\langle -X^{-1}, Z-X\rangle = n - \operatorname{Tr}(X^{-1}Z)\le n$）。两边同除以 $t$ 并对可行点 $z$ 取下确界即得 (11.10)。在 LP 中令 $\tilde{y}\coloneqq y/t$ 与 $s^*(t)\coloneqq-\frac{1}{t}\nabla\phi(x^*(t)) = \mu(x^*(t))^{-1} > 0$，则 $A^T\tilde{y}+s^*(t)=c$ 对偶可行，且 $c^T x^*(t)-b^T\tilde{y} = (x^*(t))^T s^*(t) = n\mu$。
 
-(2) 令 $t^+ = (1+\theta)t$，在 $x=x^*(t)$ 处 $\nabla F_{t^+}(x) = (1+\theta)\nabla F_t(x) - \theta\nabla\phi(x) = -\theta\nabla\phi(x)$（在可行子空间上），结合自协调障碍定义得更新后的 Newton 减量受控于 $\lambda_{t^+}(x) \le \theta\sqrt{\nu}$。取 $\theta = c_0/\sqrt{\nu}$ 使 $\lambda_{t^+}(x)$ 仍位于纯 Newton 二次收敛域内，则经过 $K$ 次放大后 $t_K = t_0(1+c_0/\sqrt{\nu})^K$。欲使 $\nu/t_K\le\varepsilon$，取对数并利用 $\log(1+u)\ge u/2$（$u\in(0,1]$）即得 $K = O(\sqrt{\nu}\log(\nu/(t_0\varepsilon)))$。 $\blacksquare$
+(2) 记局部范数 $\|v\|_x\coloneqq(v^T\nabla^2\phi(x)v)^{1/2}$。因 $\nabla^2 F_t(x)=\nabla^2\phi(x)$ 且对任意 $v\in\ker A$ 有 $\langle -\nabla F_t(x), v\rangle = \langle \nabla^2\phi(x)\Delta x_{\mathrm{nt}}, v\rangle$，由 Cauchy–Schwarz 不等式知约束 Newton 减量等价于对偶范数 $\lambda_t(x)=\sup\{\langle -\nabla F_t(x), v\rangle : Av=0,\, \|v\|_x\le 1\}$。令 $t^+=(1+\theta)t$，由 $\nabla F_{t^+}(x)=(1+\theta)\nabla F_t(x)-\theta\nabla\phi(x)$ 与三角不等式得
+
+$$
+\begin{aligned}
+\lambda_{t^+}(x)
+  &\le (1+\theta)\lambda_t(x)
+     + \theta\sup_{\|v\|_x\le 1}\langle\nabla\phi(x), v\rangle \\
+  &\le (1+\theta)\lambda_t(x) + \theta\sqrt{\nu}.
+\end{aligned}
+$$
+
+当 $\lambda_t(x)\le\frac{1}{4}$ 且取 $\theta=\frac{1}{15\sqrt{\nu}}$（$\nu\ge 1$）时，$\lambda_{t^+}(x)\le\frac{16}{15}\cdot\frac{1}{4}+\frac{1}{15}=\frac{1}{3}$，再由自协调二次收缩界得 $\lambda_{t^+}(x^+)\le\bigl(\frac{1/3}{1-1/3}\bigr)^2=\frac{1}{4}$，从而归纳维持在中心邻域内（结合 (1) 与邻域内 $\|x_K-x^*(t_K)\|_{x^*(t_K)}\le\frac{1}{2}$ 知 $c^T x_K - p^* \le 2\nu/t_K$）。经过 $K$ 次放大后 $t_K = t_0(1+\theta)^K$，欲使 $2\nu/t_K\le\varepsilon$，取对数并利用 $\log(1+u)\ge u/2$（$u\in(0,1]$）即得 $K = O(\sqrt{\nu}\log(\nu/(t_0\varepsilon)))$。 $\blacksquare$
 
 > **注 11.18（实用原始-对偶路径跟踪与正规方程消元）**：
 理论短步法为维持严格中心邻域每步仅微增 $t$（系数 $1+O(1/\sqrt{\nu})$），而现代大规模 LP/SDP 求解器均采用**原始-对偶路径跟踪**（primal-dual path-following）框架：将原始可行性 $Ax=b$、对偶可行性 $A^T y + s = c$ 与扰动互补条件 $x\circ s = \mu_t\mathbf{1}$（$\mu_t = \sigma \frac{x^T s}{n}$，居中参数 $\sigma\in(0,1)$）联立为非线性系统，每步求解线性化 Newton 方程
@@ -525,7 +536,7 @@ $$
 >     A y + B x \ge b,
 > $$
 >
->   其中 $Y\subset{\mathbb{Z}}^q$ 为耦合整数（或第一阶段）决策集，$x\in{\mathbb{R}}^n_+$ 为第二阶段连续变量。固定 $y$ 后，连续子问题的线性规划对偶为 $\max\{u^T(b - Ay) : B^T u \le d,\ u\ge 0\}$，其对偶多面体 $P_D \coloneqq \{u\ge 0 : B^T u \le d\}$ *与 $y$ 无关*。记 $P_D$ 的全体顶点为 $\{u^p\}_{p\in\mathcal{P}}$、全体极射线为 $\{r^s\}_{s\in\mathcal{R}}$。则原问题与如下仅含 $(y,\eta)\in Y\times{\mathbb{R}}$ 的主问题严格等价：
+>   其中 $Y\subset{\mathbb{Z}}^q$ 为耦合整数（或第一阶段）决策集，$x\in{\mathbb{R}}^n_+$ 为第二阶段连续变量。固定 $y$ 后，连续子问题的线性规划对偶为 $\max\{u^T(b - Ay) : B^T u \le d,\ u\ge 0\}$，其对偶多面体 $P_D \coloneqq \{u\ge 0 : B^T u \le d\}$ *与 $y$ 无关*。设 $P_D\neq\emptyset$，记 $P_D$ 的全体顶点为 $\{u^p\}_{p\in\mathcal{P}}$、全体极射线为 $\{r^s\}_{s\in\mathcal{R}}$。则原问题与如下仅含 $(y,\eta)\in Y\times{\mathbb{R}}$ 的主问题严格等价：
 >
 > $$
 > \min_{y\in Y,\, \eta\in{\mathbb{R}}}\; c^T y + \eta
@@ -546,7 +557,7 @@ $$
 >
 >   若所有 $k$ 皆满足 $\bar{c}_k^* \ge 0$，则全部未显式列出的指数级变量均具非负约化成本，当前 RMP 解即为完整主问题的全局最优解；否则将使 $\bar{c}_k^* < 0$ 的极点 $v_k^*$ 作为新列加入 RMP 继续迭代（在 MILP 中将列生成嵌入分支定界各节点即构成**分支定价法**，Branch-and-Price）。
 
-**证明.** (1) 固定 $y\in Y$，设 $P_D\neq\emptyset$（否则原问题在任意可行 $y$ 处无界）。由强对偶与 Farkas 引理，子问题 $\{x\ge 0 : Bx \ge b-Ay\}$ 可行当且仅当对偶问题有上界，即对一切极射线 $r^s\in\mathcal{R}$ 满足 $(r^s)^T(b-Ay)\le 0$；此时线性规划对偶最优值在有限顶点集 $\mathcal{P}$ 上达到，即 $\min_{x\ge 0, Bx\ge b-Ay} d^T x = \max_{p\in\mathcal{P}} (u^p)^T(b-Ay)$。引入辅助变量 $\eta$ 刻画上确界即证原问题与 (11.12) 精确等价；因 $|\mathcal{P}|+|\mathcal{R}|$ 有限且每步至少排除一个新顶点或射线，Benders 分解必在有限步内终止。
+**证明.** (1) 固定 $y\in Y$，在 $P_D\neq\emptyset$ 下（若 $P_D=\emptyset$，原问题或不可行或在任意可行 $y$ 处无界），由强对偶与 Farkas 引理，子问题 $\{x\ge 0 : Bx \ge b-Ay\}$ 可行当且仅当对偶问题有上界，即对一切极射线 $r^s\in\mathcal{R}$ 满足 $(r^s)^T(b-Ay)\le 0$；此时线性规划对偶最优值在有限顶点集 $\mathcal{P}$ 上达到，即 $\min_{x\ge 0, Bx\ge b-Ay} d^T x = \max_{p\in\mathcal{P}} (u^p)^T(b-Ay)$。引入辅助变量 $\eta$ 刻画上确界即证原问题与 (11.12) 精确等价；因 $|\mathcal{P}|+|\mathcal{R}|$ 有限且每步至少排除一个新顶点或射线，Benders 分解必在有限步内终止。
 
 (2) 对变量 $\lambda_{k,j}$ 对应的第 $j$ 列，其目标成本为 $c_k^T v_{k,j}$、耦合约束列向量为 $A_k v_{k,j}$、凸性约束系数为 $1$，故由定义 11.8 其约化成本恰为 $c_k^T v_{k,j} - \pi^T (A_k v_{k,j}) - \mu_k = (c_k - A_k^T\pi)^T v_{k,j} - \mu_k$。因线性函数在有界多面体 $\mathcal{P}_k$ 上的极小值必在顶点处取得，条件 $\bar{c}_k^* \ge 0$（$\forall k$）充要保证全空间所有列的约化成本非负，从而证明 RMP 最优解已达全局最优。在数学结构上，Dantzig–Wolfe 列生成与 Benders 割平面互为精确的线性规划对偶。 $\blacksquare$
 

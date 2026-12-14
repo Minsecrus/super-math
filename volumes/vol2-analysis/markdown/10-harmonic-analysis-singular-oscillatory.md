@@ -419,26 +419,26 @@ Bony 分解在现代非线性分析中具有两项标志性推论：(1) 对 $s >
 > [!IMPORTANT] 命题 10.15（Calder\'on–Zygmund 算子映 $L^\infty(\mathbb{R}^n)$ 入 $\mathrm{BMO}(\mathbb{R}^n)$）
 > 设 $T$ 为定理 10.6 中的奇异积分算子。若 $f \in L^\infty(\mathbb{R}^n)$，则（在模去常数意义下）$Tf \in \mathrm{BMO}(\mathbb{R}^n)$ 且 $\|Tf\|_{\mathrm{BMO}} \le C_n(A + B)\|f\|_{L^\infty}$。
 
-**证明.** 采用等价的球面 $\mathrm{BMO}$ 范数：任取球 $B = B_r(x_0)$，只需寻找常数 $c_B$ 使 $\frac{1}{|B|}\int_B |Tf - c_B| \lesssim (A+B)\|f\|_\infty$（三角不等式随即给出 $\frac{1}{|B|}\int_B |Tf - (Tf)_B| \le \frac{2}{|B|}\int_B |Tf - c_B|$）。将 $f$ 拆为近部 $f_1 \coloneqq f\mathbf{1}_{2B}$ 与远部 $f_2 \coloneqq f\mathbf{1}_{\mathbb{R}^n\setminus 2B}$。对近部由 Cauchy–Schwarz 与 $L^2$ 有界性：
+**证明.** 采用等价的球面 $\mathrm{BMO}$ 范数：任取球 $B_0 = B_r(x_0)$，只需寻找常数 $c_{B_0}$ 使 $\frac{1}{|B_0|}\int_{B_0} |Tf - c_{B_0}| \lesssim (A+B)\|f\|_\infty$（三角不等式随即给出 $\frac{1}{|B_0|}\int_{B_0} |Tf - (Tf)_{B_0}| \le \frac{2}{|B_0|}\int_{B_0} |Tf - c_{B_0}|$）。将 $f$ 拆为近部 $f_1 \coloneqq f\mathbf{1}_{2B_0}$ 与远部 $f_2 \coloneqq f\mathbf{1}_{\mathbb{R}^n\setminus 2B_0}$。对近部由 Cauchy–Schwarz 与 $L^2$ 有界性：
   
 $$
 \begin{aligned}
-\frac{1}{|B|}\int_B |Tf_1| &\le \frac{\|Tf_1\|_{L^2}}{|B|^{1/2}} \\
-    &\le \frac{A\|f_1\|_{L^2}}{|B|^{1/2}} \le 2^{n/2} A\|f\|_{L^\infty}.
+\frac{1}{|B_0|}\int_{B_0} |Tf_1| &\le \frac{\|Tf_1\|_{L^2}}{|B_0|^{1/2}} \\
+    &\le \frac{A\|f_1\|_{L^2}}{|B_0|^{1/2}} \le 2^{n/2} A\|f\|_{L^\infty}.
 \end{aligned}
 $$
 
-  对远部，取 $c_B \coloneqq \int_{\mathbb{R}^n\setminus 2B} K(x_0 - y) f(y)\,\mathrm{d} y$（精确地以差值核定义 $Tf_2(x) - c_B$）。对一切 $x \in B$ 与 $y \notin 2B$ 恒有 $|x_0 - y| \ge 2|x - x_0|$，调用 Hörmander 条件即得逐点界：
+  对远部，取 $c_{B_0} \coloneqq \int_{\mathbb{R}^n\setminus 2B_0} K(x_0 - y) f(y)\,\mathrm{d} y$（精确地以差值核定义 $Tf_2(x) - c_{B_0}$）。对一切 $x \in B_0$ 与 $y \notin 2B_0$ 恒有 $|x_0 - y| \ge 2|x - x_0|$，调用 Hörmander 条件即得逐点界：
   
 $$
 \begin{aligned}
-|Tf_2(x) - c_B|
+|Tf_2(x) - c_{B_0}|
     &\le \int_{|x_0-y|\ge 2|x-x_0|} |K(x-y) - K(x_0-y)|\,\|f\|_{L^\infty}\,\mathrm{d} y \\
     &\le B\|f\|_{L^\infty}.
 \end{aligned}
 $$
 
-  在 $B$ 上取平均并与近部相加，得球面平均振荡不超过 $2(2^{n/2}A + B)\|f\|_{L^\infty}$，从而 $\|Tf\|_{\mathrm{BMO}} \le C_n(A + B)\|f\|_{L^\infty}$。 $\blacksquare$
+  在 $B_0$ 上取平均并与近部相加，得球面平均振荡不超过 $2(2^{n/2}A + B)\|f\|_{L^\infty}$，从而 $\|Tf\|_{\mathrm{BMO}} \le C_n(A + B)\|f\|_{L^\infty}$。 $\blacksquare$
 
 > [!IMPORTANT] 定理 10.16（John–Nirenberg 指数衰减与 Fefferman 对偶定理）
 > 1. **John–Nirenberg 不等式**：存在仅依赖维数的常数 $c_1, c_2 > 0$，使对一切 $f \in \mathrm{BMO}(\mathbb{R}^n)$、立方体 $Q \subset \mathbb{R}^n$ 及 $\lambda > 0$，
@@ -454,11 +454,11 @@ $$
 > \bigl(H^1(\mathbb{R}^n)\bigr)^* \cong \mathrm{BMO}(\mathbb{R}^n).
 > $$
 
- 在原子分解下，Fefferman 对偶的“简单方向”一目了然：对支集在 $Q$ 上且零均值的 $H^1$-原子 $a$，有 $|\int f a| = |\int_Q (f - f_Q) a| \le |Q|^{-1}\int_Q |f - f_Q| \le \|f\|_{\mathrm{BMO}}$；由此借助命题 10.15 的对偶性立见 Calder\'on–Zygmund 算子同样有界地将 $H^1(\mathbb{R}^n)$ 映入 $L^1(\mathbb{R}^n)$（乃至 $H^1(\mathbb{R}^n)$），补全了端点谱系：
+ 在原子分解下，Fefferman 对偶的“简单方向”一目了然：对支集在 $Q$ 上且零均值的 $H^1$-原子 $a$，有 $|\int f a| = |\int_Q (f - f_Q) a| \le |Q|^{-1}\int_Q |f - f_Q| \le \|f\|_{\mathrm{BMO}}$；由此借助命题 10.15（应用于伴随算子 $T^*$）与对偶性，立见定理 10.6 中的每个 Calder\'on–Zygmund 算子均有界地将 $H^1(\mathbb{R}^n)$ 映入 $L^1(\mathbb{R}^n)$。若 $T$ 进一步为卷积型（平移不变）Calder\'on–Zygmund 算子（如 Hilbert 与 Riesz 变换；非卷积标准 C–Z 算子则须满足消去条件 $T(1) = T^*(1) = 0$），则由 $T$ 与 Riesz 变换可交换及对偶性，它亦有界映 $H^1(\mathbb{R}^n) \to H^1(\mathbb{R}^n)$ 与 $\mathrm{BMO}(\mathbb{R}^n) \to \mathrm{BMO}(\mathbb{R}^n)$，由此补全端点谱系：
 
 | **空间谱系** | $H^1 \subsetneq L^1$ | $L^p$（$1<p<\infty$） | $L^\infty \subsetneq \mathrm{BMO}$ |
 | --- | --- | --- | --- |
-| **C–Z 算子映射** | $H^1 \to H^1 \hookrightarrow L^1$；$L^1 \to L^{1,\infty}$ | $L^p \to L^p$（强有界） | $L^\infty \to \mathrm{BMO}$；$\mathrm{BMO} \to \mathrm{BMO}$ |
+| **卷积 C–Z 算子** | $H^1 \to H^1 \hookrightarrow L^1$；$L^1 \to L^{1,\infty}$ | $L^p \to L^p$（强有界） | $L^\infty \to \mathrm{BMO}$；$\mathrm{BMO} \to \mathrm{BMO}$ |
 | **对偶配对** | $(H^1)^* \cong \mathrm{BMO}$ | $(L^p)^* \cong L^{p'}$ | $(L^1)^* \cong L^\infty$ |
 
 ### 10.3.4 振荡积分、van der Corput 引理与稳相渐近法

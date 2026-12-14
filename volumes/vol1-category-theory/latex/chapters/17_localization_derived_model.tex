@@ -241,7 +241,7 @@
   \end{enumerate}
 \end{theorem}
 
-在稳定同伦范畴 $\Ho(\mathbf{Sp})$ 中（以球谱 $\mathbb{S}$ 为单紧生成元），Brown 可表性定理立得：每一种广义上同调理论（如 $K$-理论、配边理论，见卷四·第~12 章）皆由某个谱 $E$ 唯一表出；在导出范畴 $D(R)$（以 $R$ 为紧生成元）及概形拟凝聚导出范畴 $D_{\mathrm{qc}}(X)$ 中，由此直接导出 Grothendieck 对偶中的右伴随 $f^!$。
+在稳定同伦范畴 $\Ho(\mathbf{Sp})$ 中（以球谱 $\mathbb{S}$ 为单紧生成元），Brown 可表性定理立得：每一种广义上同调理论（如 $K$-理论、配边理论，见卷四·第~12 章）皆由某个谱 $E$ 唯一表出；在导出范畴 $D(R)$（以 $R$ 为紧生成元）及拟紧拟分离概形的拟凝聚导出范畴 $D_{\mathrm{qc}}(X)$ 中，对拟紧拟分离态射 $f$ 由此直接导出 Grothendieck 对偶中的右伴随 $f^!$。
 
 % ============================================================================
 \section{Quillen 模型范畴与弱分解系统}
@@ -315,7 +315,7 @@
 
 \begin{remark}[Quillen 小对象论证（Small Object Argument）]
   \label{rem:ch17-small-object}
-  在上纤维生成模型范畴（由小集 $I, J$ 生成，使 $\mathcal{F} = J^{\pitchfork}$、$\mathcal{F} \cap \mathcal{W} = I^{\pitchfork}$）中，对任意态射 $f : A \to B$ 分别对 $I$ 与 $J$ 沿足够大正则基数 $\kappa$ 作\textbf{超限推出合成}，逐级同步粘入所有待解提升方块并取余极限；凭借 $I, J$ 中定义域的小性（对应 $\Hom$ 保持 $\kappa$-滤波余极限），自动给出 (MC2) 的两组弱分解 $f = p \circ i$。
+  在上纤维生成模型范畴（由小集 $I, J$ 生成，使 $\mathcal{F} = J^{\pitchfork}$、$\mathcal{F} \cap \mathcal{W} = I^{\pitchfork}$）中，对任意态射 $f : A \to B$ 分别对 $I$ 与 $J$ 沿足够大正则基数 $\kappa$ 作\textbf{超限推出合成}，逐级同步粘入所有待解提升方块并取余极限；凭借 $I, J$ 中定义域的相对小性（即 $\Hom$ 保持由 $I, J$ 推出生成的 $\kappa$-超限序列余极限；在组合模型范畴中则更强地保持一切 $\kappa$-滤波余极限），自动给出 (MC2) 的两组弱分解 $f = p \circ i$。
 \end{remark}
 
 连接上述“拓扑/单纯集模型”与“链复形同调模型”的精确代数桥梁，正是古典同伦代数中的 Dold--Kan 对应：
@@ -401,7 +401,7 @@
   设 $\cat{M}$ 为模型范畴，$\cat{J}$ 为小指标范畴。
   \begin{enumerate}[leftmargin=2em]
     \item \textbf{投射与内射图模型结构}：若 $\cat{M}$ 上纤维生成，则图范畴 $\cat{M}^{\cat{J}}$ 存在\textbf{投射模型结构}（弱等价与纤维化皆逐点定义），使 $\Colim_{\cat{J}} \adj \Delta$ 为 Quillen 伴随，定义\term{一般同伦余极限} $\operatorname{hocolim}_{\cat{J}} D \coloneqq \mathbf{L}\Colim_{\cat{J}}(D) = \Colim_{\cat{J}}(QD)$；对偶地，在组合模型范畴上存在\textbf{内射模型结构}（弱等价与上纤维化逐点定义），使 $\Delta \adj \lim_{\cat{J}}$ 为 Quillen 伴随，定义\term{一般同伦极限} $\operatorname{holim}_{\cat{J}} D \coloneqq \mathbf{R}\lim_{\cat{J}}(D) = \lim_{\cat{J}}(RD)$。
-    \item \textbf{Reedy 模型结构}：若 $\cat{J}$ 是\textbf{Reedy 范畴}（配备次数函数 $\deg : \Obj(\cat{J}) \to \N$ 及升次/降次宽子范畴 $\cat{J}_+, \cat{J}_-$ 使每条态射唯一分解为先降后升，典型实例含跨度、余跨度、可数塔 $\omega$ 及单纯形范畴 $\symbf{\Delta}\op$），则对\textbf{任意}模型范畴 $\cat{M}$（无需上纤维生成），$\cat{M}^{\cat{J}}$ 均典范配备 \textbf{Reedy 模型结构}：弱等价逐点定义，上纤维化与纤维化分别由逐对象的门闩对象（latching object $L_j D \to D_j \in \mathcal{C}$）与匹配对象（matching object $D_j \to M_j D \in \mathcal{F}$）归纳刻画。由此跨度上的 Reedy 上纤维替换与余跨度上的 Reedy 纤维替换直接复现定义~\ref{def:ch17-hopushout-hopullback} 的映射柱与映射路径构造。
+    \item \textbf{Reedy 模型结构}：若 $\cat{J}$ 是\textbf{Reedy 范畴}（配备次数函数 $\deg : \Obj(\cat{J}) \to \N$ 及升次/降次宽子范畴 $\cat{J}_+, \cat{J}_-$ 使每条态射唯一分解为先降后升，典型实例含跨度、余跨度、可数塔 $\omega$ 及单纯形范畴 $\symbf{\Delta}\op$），则对\textbf{任意}模型范畴 $\cat{M}$（无需上纤维生成），$\cat{M}^{\cat{J}}$ 均典范配备 \textbf{Reedy 模型结构}：弱等价逐点定义，态射 $f : D \to E$ 的上纤维化与纤维化分别由逐对象的相对门闩映射（relative latching map） $D_j \amalg_{L_j D} L_j E \to E_j \in \mathcal{C}$（特例 $D = \emptyset$ 即上纤维对象 $L_j E \to E_j \in \mathcal{C}$）与相对匹配映射（relative matching map） $D_j \to E_j \times_{M_j E} M_j D \in \mathcal{F}$（特例 $E = *$ 即纤维对象 $D_j \to M_j D \in \mathcal{F}$）归纳刻画。由此跨度上的 Reedy 上纤维替换与余跨度上的 Reedy 纤维替换直接复现定义~\ref{def:ch17-hopushout-hopullback} 的映射柱与映射路径构造。
   \end{enumerate}
 \end{proposition}
 

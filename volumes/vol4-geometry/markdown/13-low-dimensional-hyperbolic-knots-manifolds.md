@@ -63,7 +63,7 @@ $$
 非平凡保定向等距 $g = \pm\begin{pmatrix} a&b\\c&d\end{pmatrix} \in \mathrm{PSL}_2({\mathbb{R}})$ 依迹绝对值 $|\operatorname{tr} g| = |a+d|$ 分为三类：
 
 - **椭圆型**（$|\operatorname{tr} g| < 2$）：在 ${\mathbb{H}}^2$ 内恰有一个不动点，绕该点作双曲旋转；
-- **抛物型**（$|\operatorname{tr} g| = 2$）：在 $\partial{\mathbb{H}}^2$ 上恰有一个不动点，共轭于平移 $w \mapsto w + 1$；
+- **抛物型**（$|\operatorname{tr} g| = 2$）：在 $\partial{\mathbb{H}}^2$ 上恰有一个不动点，在 $\mathrm{PSL}_2({\mathbb{R}})$ 中共轭于平移 $w \mapsto w \pm 1$（在 $\operatorname{Isom}({\mathbb{H}}^2)$ 中皆共轭于 $w \mapsto w + 1$）；
 - **双曲型**（$|\operatorname{tr} g| > 2$）：在 $\partial{\mathbb{H}}^2$ 上恰有两个相异不动点，连接它们的测地线为不变轴，沿轴平移距离 $\ell > 0$ 满足 $|\operatorname{tr} g| = 2\cosh(\ell/2)$。
 
 ### 13.1.3 Fuchsian 群、裤子分解与 Teichmüller 空间
@@ -315,10 +315,10 @@ $$
 > [!IMPORTANT] 定理 13.15（Khovanov 范畴化定理与平凡结探测）
 > 双分次同调群 $Kh^{i,j}(L)$ 在 Reidemeister 移动下同构不变，是定向链环的环境同痕不变量，且满足：
 >
-> 1. **Jones 多项式范畴化**：其量子分次 Euler 示性数精确还原未规范化的 Jones 多项式：
+> 1. **Jones 多项式范畴化**：其量子分次 Euler 示性数精确还原未规范化的 Jones 多项式（对单分支纽结化为 $(q+q^{-1})V_L(q^2)$）：
 >
 > $$
-> \sum_{i,j\in{\mathbb{Z}}} (-1)^i q^j\,\operatorname{rank} Kh^{i,j}(L) = (q + q^{-1})\,V_L(q^2). \tag{13.6}
+> \sum_{i,j\in{\mathbb{Z}}} (-1)^i q^j\,\operatorname{rank} Kh^{i,j}(L) = (q + q^{-1})\,\bigl.V_L(t)\bigr|_{t^{1/2}=-q}. \tag{13.6}
 > $$
 > 2. **严格更强的分辨力与平凡结探测**：$Kh(L)$ 能严格区分具有相同 Jones 多项式的非等价纽结（如 $5_1$ 与 $10_{132}$），其由 Lee 谱序列导出的整数 $s$-不变量给出光滑四维切片亏格下界（组合地重证 Milnor 环面结切片亏格猜想）；进一步（Kronheimer–Mrowka），Khovanov 同调探测平凡结：$\operatorname{rank} Kh(K) = 2 \iff K = 0_1$。
 

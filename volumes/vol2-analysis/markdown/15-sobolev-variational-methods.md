@@ -432,25 +432,25 @@ $$
 >   进一步，称族 $\{F_\varepsilon\}$ 是**等强制的**（equi-coercive），若对任意 $t \in \mathbb{R}$ 均存在紧子集 $K_t \subseteq X$，使得对一切 $\varepsilon > 0$ 有 $\{u \in X \mid F_\varepsilon(u) \le t\} \subseteq K_t$。
 
 > [!IMPORTANT] 定理 15.18（$\Gamma$-收敛基本定理）
-> 设 $F_\varepsilon \xrightarrow{\Gamma} F$ 于 $(X, d)$ 且 $\{F_\varepsilon\}$ 等强制。则：
+> 设 $(X, d)$ 非空，$F_\varepsilon \xrightarrow{\Gamma} F$ 于 $(X, d)$ 且 $\{F_\varepsilon\}$ 等强制。则：
 >
-> 1. 极限泛函 $F$ 在 $X$ 上必取达最小值，且极小值收敛：
+> 1. 极限泛函 $F$ 在 $X$ 上必取达最小值（允许为 $+\infty$ 或 $-\infty$），且极小值收敛：
 >
 > $$
 > \min_{u \in X} F(u) = \lim_{\varepsilon \to 0^+} \inf_{u \in X} F_\varepsilon(u);
 > $$
-> 2. 若序列 $(u_\varepsilon)$ 满足近似极小性 $\lim_{\varepsilon\to 0^+}\bigl(F_\varepsilon(u_\varepsilon) - \inf_X F_\varepsilon\bigr) = 0$，则 $(u_\varepsilon)$ 相对紧，且其任意聚点 $u^*$ 必为 $F$ 的全局极小元。
+> 2. 若进一步有 $\inf_X F < +\infty$，且序列 $(u_\varepsilon)$ 满足 $\lim_{\varepsilon\to 0^+} F_\varepsilon(u_\varepsilon) = \lim_{\varepsilon\to 0^+} \inf_X F_\varepsilon$（特别地，当 $\inf_X F_\varepsilon > -\infty$ 时即 $\lim_{\varepsilon\to 0^+}\bigl(F_\varepsilon(u_\varepsilon) - \inf_X F_\varepsilon\bigr) = 0$），则 $(u_\varepsilon)$ 相对紧，且其任意聚点 $u^*$ 必为 $F$ 的全局极小元。
 
-**证明.** 若 $\liminf_{\varepsilon\to 0^+} \inf_X F_\varepsilon = +\infty$，则由恢复序列立知 $F \equiv +\infty$，结论平凡。否则取近似极小列 $(u_\varepsilon)$ 及子列 $\varepsilon_k \to 0^+$ 使 $F_{\varepsilon_k}(u_{\varepsilon_k}) \to \liminf_{\varepsilon\to 0^+} \inf_X F_\varepsilon < +\infty$。由等强制性，$(u_{\varepsilon_k})$ 落入某紧集 $K_t$，故可抽子列（仍记为 $u_{\varepsilon_k}$）收敛于某 $u^* \in X$。结合 $\liminf$ 不等式得
+**证明.** 先对任意 $v \in X$ 取恢复序列 $\bar{v}_\varepsilon \to v$，则 $\limsup_{\varepsilon\to 0^+} \inf_X F_\varepsilon \le \limsup_{\varepsilon\to 0^+} F_\varepsilon(\bar{v}_\varepsilon) \le F(v)$；对 $v \in X$ 取下确界得 $\limsup_{\varepsilon\to 0^+} \inf_X F_\varepsilon \le \inf_X F$。若 $\liminf_{\varepsilon\to 0^+} \inf_X F_\varepsilon = +\infty$，则立得 $\lim_{\varepsilon\to 0^+} \inf_X F_\varepsilon = +\infty = \inf_X F$，故 $F \equiv +\infty$ 在非空空间 $X$ 上处处取达最小值 $+\infty$，(1) 成立而 (2) 前提不触发。否则，记 $\alpha \coloneqq \liminf_{\varepsilon\to 0^+} \inf_X F_\varepsilon < +\infty$，取子列 $\varepsilon_k \to 0^+$ 与 $u_k \in X$ 使 $F_{\varepsilon_k}(u_k) \to \alpha$。选实数 $t > \alpha$，由等强制性知充分大 $k$ 的 $u_k$ 均落入紧集 $K_t$，抽子列（仍记为 $u_k$）收敛于某 $u^* \in X$。结合 $\liminf$ 不等式得
   
 $$
 \begin{aligned}
-\inf_{X} F &\le F(u^*) \le \liminf_{k \to \infty} F_{\varepsilon_k}(u_{\varepsilon_k}) \\
-    &= \liminf_{\varepsilon \to 0^+} \inf_{X} F_\varepsilon.
+\inf_{X} F &\le F(u^*) \le \liminf_{k \to \infty} F_{\varepsilon_k}(u_k) \\
+    &= \liminf_{\varepsilon \to 0^+} \inf_{X} F_\varepsilon \le \limsup_{\varepsilon\to 0^+} \inf_X F_\varepsilon \le \inf_X F,
 \end{aligned}
 $$
 
-  反之，对任意 $v \in X$，取恢复序列 $\bar{v}_\varepsilon \to v$，则 $\limsup_{\varepsilon\to 0^+} \inf_X F_\varepsilon \le \limsup_{\varepsilon\to 0^+} F_\varepsilon(\bar{v}_\varepsilon) \le F(v)$；对 $v \in X$ 取下确界得 $\limsup_{\varepsilon\to 0^+} \inf_X F_\varepsilon \le \inf_X F$。串联两端不等式即证 $\lim_{\varepsilon\to 0^+} \inf_X F_\varepsilon = \inf_X F = F(u^*)$，且 $(u_\varepsilon)$ 的任意聚点均必使 $F$ 达到最小值。 $\blacksquare$
+  故 $\lim_{\varepsilon\to 0^+} \inf_X F_\varepsilon = \min_X F = F(u^*)$，证毕 (1)。在 (2) 的前提下，$\lim_{\varepsilon\to 0^+} F_\varepsilon(u_\varepsilon) = \min_X F < +\infty$，故存在 $t \in \mathbb{R}$ 使充分小 $\varepsilon$ 的 $u_\varepsilon$ 均落入紧集 $K_t$，从而 $(u_\varepsilon)$ 相对紧；对其任意聚点 $u^*$（$u_{\varepsilon_j} \to u^*$），由 $\liminf$ 不等式即得 $F(u^*) \le \liminf_j F_{\varepsilon_j}(u_{\varepsilon_j}) = \min_X F$。 $\blacksquare$
 
 #### 例 15.19（Modica–Mortola 相变泛函与界面周长极限）
 

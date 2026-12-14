@@ -168,7 +168,7 @@ $$
 
 联立两式并取 $\frac{1}{2(2q+1)}$ 次幂，即证式 (4.5)。即使原始草图失真因子 $(1+\|\Omega_2\Omega_1^+\|_2^2)^{1/2} = O(\sqrt{n/p})$ 高达 $100$，仅需 $q=2$（$2q+1=5$）即可将其压降至 $100^{1/5}\approx 2.5$。 $\blacksquare$
 
-两阶段随机化 SVD 的数据流与维数压缩过程可概括为如下交换图：
+两阶段随机化 SVD 的数据流与维数压缩过程可概括为如下近似分解图（左-底-右路径复合给出 $\widehat{A}_k = Q(\widetilde{U}_k\widetilde{U}_k^T)B = Q\widetilde{U}_k\Sigma_k V_k^T \approx A$）：
 
 ```mermaid
 flowchart LR
@@ -179,7 +179,7 @@ flowchart LR
     n0_0 -->|"A"| n0_1
     n0_0 -->|"B = Q^T A"| n1_0
     n0_1 -->|"Q^T"| n1_1
-    n1_0 -->|"\widetildeU_kΣ_k V_k^T 压缩"| n1_1
+    n1_0 -->|"\widetildeU_k\widetildeU_k^T 截断"| n1_1
     n1_1 -->|"Q"| n0_1
 ```
 
@@ -490,7 +490,7 @@ $$
 
 对 $(d-1)$ 阶张量 $C_2$ 应用归纳假设得 $\|C_2 - \widehat{C}_2\|_F^2 = \sum_{k=2}^{d-1} \|E_k\|_F^2$，代入上式即证得精确误差恒等式 (4.14)。
 
-最后证明准最优界。注意到 $M_k$ 由 $X^{\langle k\rangle}$ 左乘若干列正交矩阵（形如 $(I_{n_k}\otimes U_{k-1}^T)\cdots$）得到，而左乘正交投影永不增大矩阵的任意奇异值：$\sigma_j(M_k)\le \sigma_j(X^{\langle k\rangle})$。因此第 $k$ 步保留秩 $r_k$ 的截断尾能量满足
+最后证明准最优界。注意到 $M_k$ 由 $X^{\langle k\rangle}$ 左乘若干行标准正交矩阵（形如 $(I_{n_k}\otimes U_{k-1}^T)\cdots$，谱范数均为 $1$）得到，而左乘谱范数不超过 $1$ 的矩阵永不增大任意奇异值：$\sigma_j(M_k)\le \sigma_j(X^{\langle k\rangle})$。因此第 $k$ 步保留秩 $r_k$ 的截断尾能量满足
 
 $$
 \|E_k\|_F^2 = \sum_{j > r_k} \sigma_j(M_k)^2
@@ -531,7 +531,7 @@ $$
 
 本节用纯 Python（NumPy / SciPy，固定随机种子 `default_rng(42)`）实现三合一高维计算实验：
 
-1. 手写带 QR 重正交化的随机化 SVD（幂次 $q=0,1,2$），在 $300\times 200$ 缓慢衰减谱矩阵（$\sigma_j = (j+1)^{-0.7}$）上对比相对谱范数与 Frobenius 范数误差与精确 Eckart–Young 最优值；
+1. 手写带 QR 重正交化的随机化 SVD（幂次 $q=0,1,2$），在 $300\times 200$ 缓慢衰减谱矩阵（$\sigma_j = j^{-0.7},\ j=1,\dots,200$）上对比相对谱范数与 Frobenius 范数误差与精确 Eckart–Young 最优值；
 2. 在高相干 $200\times 200$ 半正定核矩阵（含少数极高杠杆尖峰行）上比较均匀采样与杠杆分数采样 Nyström 逼近的相对 Frobenius 误差，直观印证命题 4.8 与例 4.11；
 3. 从零实现 TT-SVD 算法，将 $5$ 维函数张量 $f(x_1,\dots,x_5) = \frac{1}{1 + x_1 + \cdots + x_5}$（$6^5 = 7776$ 个条目）在相对误差预算 $\delta = 10^{-6}$ 下自动压缩并验证重构精度与压缩率。
 

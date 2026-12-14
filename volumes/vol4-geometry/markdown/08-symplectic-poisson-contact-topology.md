@@ -283,7 +283,7 @@ $$
 > [!IMPORTANT] 定理 8.17（Weinstein 拉格朗日管状邻域定理）
 > 设 $L \subset (M^{2n}, \omega)$ 为紧致拉格朗日子流形。则存在 $L$ 在 $M$ 中的开邻域 $U$、$L$ 在余切丛 $T^*L$ 中零截面的开邻域 $U_0$ 以及辛同胚 $\psi\colon (U_0, \omega_{\mathrm{can}}) \to (U, \omega)$，满足 $\psi|_L = \mathrm{id}_L$。
 
-**证明要点.** 取与 $\omega$ 相容的殆复结构 $J$（见下文定义 8.19），则沿 $L$ 有正交分解 $T_L M = TL \oplus J(TL)$，而映射 $v \mapsto \omega(v, \cdot)|_{TL}$ 给出 $J(TL) \xrightarrow{\sim} T^*L$ 的向量丛同构，且将 $T_L M$ 上的辛形式 $\omega|_L$ 映为 $T_L(T^*L)$ 上的 $\omega_{\mathrm{can}}|_L$。由普通管状邻域定理，存在邻域微分同胚 $\phi\colon U_0 \to U$ 使 $\phi|_L = \mathrm{id}_L$ 且沿 $L$ 处处有 $\phi^*\omega|_L = \omega_{\mathrm{can}}|_L$。最后，对闭 $2$-形式 $\phi^*\omega - \omega_{\mathrm{can}}$ 应用管状邻域上的相对 Poincaré 引理（得原形式 $\mu$ 沿 $L$ 处处为零）与相对 Moser 同痕法，即修正 $\phi$ 为所求辛同胚 $\psi$。 $\blacksquare$
+**证明要点.** 取与 $\omega$ 相容的殆复结构 $J$（见下文定义 8.19），则沿 $L$ 有正交分解 $T_L M = TL \oplus J(TL)$，而映射 $v \mapsto \omega(\cdot, v)|_{TL}$ 给出 $J(TL) \xrightarrow{\sim} T^*L$ 的向量丛同构，且将 $T_L M$ 上的辛形式 $\omega|_L$ 映为 $T_L(T^*L)$ 上的 $\omega_{\mathrm{can}}|_L$。由普通管状邻域定理，存在邻域微分同胚 $\phi\colon U_0 \to U$ 使 $\phi|_L = \mathrm{id}_L$ 且沿 $L$ 处处有 $\phi^*\omega|_L = \omega_{\mathrm{can}}|_L$。最后，对闭 $2$-形式 $\phi^*\omega - \omega_{\mathrm{can}}$ 应用管状邻域上的相对 Poincaré 引理（得原形式 $\mu$ 沿 $L$ 处处为零）与相对 Moser 同痕法，即修正 $\phi$ 为所求辛同胚 $\psi$。 $\blacksquare$
 
 从保体积映射到辛同胚，是否存在本质的整体拓扑门槛？1985 年 Gromov 给出了根本性的肯定回答。记 $B^{2n}(r) \coloneqq \{z \in {\mathbb{R}}^{2n} : |z| \le r\}$ 为半径 $r$ 的欧氏闭球，$Z^{2n}(R) \coloneqq B^2(R) \times {\mathbb{R}}^{2n-2} = \{(q, p) \in {\mathbb{R}}^{2n} : q_1^2 + p_1^2 \le R^2\}$ 为半径 $R$ 的辛柱体。
 
@@ -346,7 +346,7 @@ $$
 > \qquad u\colon {\mathbb{R}} \times S^1 \to M. \tag{8.8}
 > $$
 
-与第 17 章有限维 Morse 理论的本质区别在于：$\mathcal{A}_H$ 的 Hessian 具有无穷多个正特征值与无穷多个负特征值，经典 Morse 指标均为 $\infty$，但任意两个临界轨道 $x, y$ 之间可通过谱流定义有限的**相对 Conley–Zehnder 指标** $\mu_{\mathrm{CZ}}(x) - \mu_{\mathrm{CZ}}(y) \in {\mathbb{Z}}$。以临界点集自由生成链复形 $CF_*(M, H)$，以连接相对指标差为 $1$ 的轨道的有限能量 Floer 柱面 (8.8) 的带符号计数定义边缘算子 $\partial_{\mathrm{Fl}}$（由 Gromov 紧致性与粘合定理保证 $\partial_{\mathrm{Fl}}^2 = 0$）。Floer 证明其同调 $HF_*(M, H)$ 与 $(H_t, J)$ 的选取无关；取 $C^2$-小的定常 Morse 函数 $H$ 时，Floer 柱面退化为普通 Morse 负梯度流线，由此得到典范同构 $HF_*(M, H) \cong H_*(M)$，直接导出 Arnold 猜想下界 (8.7)。
+与第 17 章有限维 Morse 理论的本质区别在于：$\mathcal{A}_H$ 的 Hessian 具有无穷多个正特征值与无穷多个负特征值，经典 Morse 指标均为 $\infty$，但任意两个临界轨道 $x, y$ 之间可通过谱流定义有限的**相对 Conley–Zehnder 指标** $\mu_{\mathrm{CZ}}(x) - \mu_{\mathrm{CZ}}(y) \in {\mathbb{Z}}$。以临界点集自由生成链复形 $CF_*(M, H)$，以连接相对指标差为 $1$ 的轨道的有限能量 Floer 柱面 (8.8) 的带符号计数定义边缘算子 $\partial_{\mathrm{Fl}}$（由 Gromov 紧致性与粘合定理保证 $\partial_{\mathrm{Fl}}^2 = 0$）。Floer 证明其同调 $HF_*(M, H)$ 与 $(H_t, J)$ 的选取无关；取 $C^2$-小的定常 Morse 函数 $H$ 时，有限能量 Floer 柱面不依赖 $t$ 且满足 $\partial_s u = J X_H(u) = \nabla H(u)$，即退化为 $-H$ 的普通 Morse 负梯度流线，由此得到典范同构 $HF_*(M, H) \cong H_*(M)$，直接导出 Arnold 猜想下界 (8.7)。
 
 在伪全纯曲线与 Floer 理论的推动下，现代辛拓扑进一步延伸出三大与复代数几何、表示论及量子物理深度交织的前沿结构。
 

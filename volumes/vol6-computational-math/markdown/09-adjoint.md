@@ -351,7 +351,7 @@ $$
 > [!IMPORTANT] 命题 9.11（模型降阶（MOR）：本征正交分解（POD）、约化基法（RBM）与 $n$-宽度）
 > 考虑参数化强制椭圆变分问题：对参数 $\mu\in\mathcal{P}$，求 $u_h(\mu)\in V_h$（高保真自由度 $N_h\gg 1$）满足 $a(u_h(\mu), v_h; \mu) = \ell(v_h; \mu)$（$\forall v_h\in V_h$），解流形记作 $\mathcal{M}_h \coloneqq \{u_h(\mu) : \mu\in\mathcal{P}\}$。构造 $r$ 维约化子空间 $V_r = \operatorname{span}\{\psi_1,\dots,\psi_r\} \subset V_h$（$r\ll N_h$），在 $V_r$ 上执行 Galerkin 投影求 $u_r(\mu)\in V_r$（当 $a,\ell$ 具仿射参数分解 $a(\cdot,\cdot;\mu) = \sum_{q=1}^{Q_a}\Theta_q(\mu)a_q(\cdot,\cdot)$ 时，离线预装配 $r\times r$ 小矩阵，在线单次查询仅耗 $O(r^3)$ 运算，与 $N_h$ 完全无关）。
 >
-> 1. **本征正交分解（POD）**：在采样参数 $\mu_1,\dots,\mu_M$ 下计算快照矩阵 $S = [U(\mu_1),\dots,U(\mu_M)]\in{\mathbb{R}}^{N_h\times M}$。在由对称正定权阵 $W = L^T L$ 诱导的能量内积下，对加权快照矩阵 $L S$ 作 SVD 得 $L S = \widetilde{U}\Sigma V^T$，取前 $r$ 列还原基底 $\Psi_r \coloneqq L^{-1}\widetilde{U}_{:,1:r}$。由第 2 章 Eckart–Young–Mirsky 定理，$V_r = \operatorname{range}(\Psi_r)$ 是唯一极小化快照总投影误差的 $r$ 维子空间，精确误差为
+> 1. **本征正交分解（POD）**：在采样参数 $\mu_1,\dots,\mu_M$ 下计算快照矩阵 $S = [U(\mu_1),\dots,U(\mu_M)]\in{\mathbb{R}}^{N_h\times M}$。在由对称正定权阵 $W = L^T L$ 诱导的能量内积下，对加权快照矩阵 $L S$ 作 SVD 得 $L S = \widetilde{U}\Sigma V^T$，取前 $r$ 列还原基底 $\Psi_r \coloneqq L^{-1}\widetilde{U}_{:,1:r}$。由第 2 章 Eckart–Young–Mirsky 定理，$V_r = \operatorname{range}(\Psi_r)$ 是极小化快照总投影误差的最优 $r$ 维子空间（当奇异值满足严格间隙 $\sigma_r(L S) > \sigma_{r+1}(L S)$ 时该子空间唯一），精确误差为
 >
 > $$
 > \min_{\dim V_r = r} \sum_{j=1}^{M} \bigl\|U(\mu_j) - \Pi_{V_r}^W U(\mu_j)\bigr\|_W^2
@@ -367,7 +367,7 @@ $$
 >   **贪心约化基算法**每步无需算全量高保真快照，仅在候选训练集上挑选 $\mu_{r+1} = \operatorname*{arg\,max}_\mu \Delta_r(\mu)$ 求解一次高保真解并正交并入 $V_r$。
 > 3. **与 Kolmogorov $n$-宽度的关联**：贪心 RBM 的最坏误差与第 5 章定理 5.23 定义的 Kolmogorov $n$-宽度 $d_r(\mathcal{M}_h; V)$ 同阶（若 $d_r\sim e^{-c r^\alpha}$ 则贪心误差亦指数衰减；而对流激波流形因 $d_r\gtrsim r^{-1/2}$ 导致线性 POD/RBM 维数居高不下）。
 
-**证明.** 对 (1)，记 $Y \coloneqq L S$ 与正交投影 $\widetilde{P}_r \coloneqq \widetilde{U}_{:,1:r}\widetilde{U}_{:,1:r}^T$，则对任意 $W$-正交基 $\Phi\in{\mathbb{R}}^{N_h\times r}$（$\Phi^T W\Phi=I_r$），令 $Q = L\Phi$（$Q^T Q = I_r$），有 $\sum_j \|U(\mu_j)-\Phi\Phi^T W U(\mu_j)\|_W^2 = \|(I - Q Q^T)Y\|_F^2 \ge \sum_{i>r}\sigma_i(Y)^2$，当且仅当 $Q = \widetilde{U}_{:,1:r}$ 时取等。对 (2)，定义残差泛函 $\langle r_r(\cdot;\mu), v_h\rangle \coloneqq \ell(v_h;\mu) - a(u_r(\mu), v_h;\mu) = a(u_h(\mu)-u_r(\mu), v_h;\mu)$。取 $v_h = u_h(\mu)-u_r(\mu)$ 并利用强制性得 $\alpha_{\mathrm{LB}}(\mu)\|u_h(\mu)-u_r(\mu)\|_V^2 \le \|r_r(\cdot;\mu)\|_{V_h'}\|u_h(\mu)-u_r(\mu)\|_V$，消去范数即证 (9.9)。 $\blacksquare$
+**证明.** 对 (1)，记 $Y \coloneqq L S$ 与正交投影 $\widetilde{P}_r \coloneqq \widetilde{U}_{:,1:r}\widetilde{U}_{:,1:r}^T$，则对任意 $W$-正交基 $\Phi\in{\mathbb{R}}^{N_h\times r}$（$\Phi^T W\Phi=I_r$），令 $Q = L\Phi$（$Q^T Q = I_r$），有 $\sum_j \|U(\mu_j)-\Phi\Phi^T W U(\mu_j)\|_W^2 = \|(I - Q Q^T)Y\|_F^2 \ge \sum_{i>r}\sigma_i(Y)^2$，当 $Q Q^T = \widetilde{P}_r$（即 $\operatorname{range}(Q) = \operatorname{range}(\widetilde{U}_{:,1:r})$）时取等（在 $\sigma_r(Y) > \sigma_{r+1}(Y)$ 时这也是取等的充要条件）。对 (2)，定义残差泛函 $\langle r_r(\cdot;\mu), v_h\rangle \coloneqq \ell(v_h;\mu) - a(u_r(\mu), v_h;\mu) = a(u_h(\mu)-u_r(\mu), v_h;\mu)$。取 $v_h = u_h(\mu)-u_r(\mu)$ 并利用强制性得 $\alpha_{\mathrm{LB}}(\mu)\|u_h(\mu)-u_r(\mu)\|_V^2 \le \|r_r(\cdot;\mu)\|_{V_h'}\|u_h(\mu)-u_r(\mu)\|_V$，消去范数即证 (9.9)。 $\blacksquare$
 
 > [!NOTE] 定义 9.12（数值均匀化与多尺度有限元（MsFEM））
 > 考虑含快速微观振荡系数的椭圆方程 $-\operatorname{div}\bigl(A^\varepsilon(x)\nabla u^\varepsilon\bigr) = f$（$u^\varepsilon|_{\partial\Omega}=0$），其中振荡尺度 $\varepsilon \ll h$，直接分辨微观结构需 $O(\varepsilon^{-d})$ 自由度。

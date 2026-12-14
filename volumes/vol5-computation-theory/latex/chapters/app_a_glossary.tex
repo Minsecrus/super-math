@@ -4,7 +4,7 @@
 \chapter{计算理论核心术语中英对照与“定义—复杂度—代码”速查词典}
 \label{app:a}
 
-本附录按全卷六编结构汇总计算理论、组合数学、逻辑、复杂性、量子信息与现代密码的核心术语。每一行并列同一概念的三重视角：\textbf{数学定义与核心定理}给出严格公理化表述或极值/等价定理；\textbf{结构与复杂度刻画}指明所属复杂度类、渐近主项或对偶结构；\textbf{Rust / Python 速查与反例}给出可落地实现要点或用以警示直觉误区的典型反例。记号与正文完全一致：$\log$ 默认以 $2$ 为底，$\F_q$ 为有限域，$\ket{\psi}$ 为量子纯态。
+本附录按全卷六编结构汇总计算理论、组合数学、逻辑、复杂性、量子信息与现代密码的核心术语。每一行并列同一概念的三重视角：\textbf{数学定义与核心定理}给出严格公理化表述或极值/等价定理；\textbf{结构与复杂度刻画}指明所属复杂度类、渐近主项或对偶结构；\textbf{Rust / Python 速查与反例}给出可落地实现要点或用以警示直觉误区的典型反例。记号与正文完全一致：$\log$ 默认以 $2$ 为底（形式幂级数中表形式自然对数），$\F_q$ 为有限域，$\ket{\psi}$ 为量子纯态。
 
 % ============================================================================
 \section{第一编：计数组合与解析组合学（第 1--2 章）}
@@ -25,7 +25,7 @@
     Burnside 与 P\'olya 定理 \newline Burnside / P\'olya & $|X/G|=\frac{1}{|G|}\sum_{g\in G}|X^g|$；着色数 $=Z_G(q,\dots,q)$ & 轮换指标 $Z_G$ 按群元轮换型展开 & Rust 精确 \texttt{u128} 算 $C_n, D_n$ 颈链并与暴力最小表示核验 \\
     Joyal 组合种与 LGV 引理 \newline Species / LGV Lemma & 组合种以函子统一 OGF/EGF；无圈有向图不相交路径族计数等于路径矩阵行列式 $\det(e(u_i,v_j))$ & 交叉对合抵消所有相交路径；经 Jacobi--Trudi 恒等式直连 Schur 多项式 & 须满足相容配对顺序条件；若非恒等置换也能无交叉连接则行列式带符号项 \\
     RSK 对应与 Young 表 \newline RSK / Young Tableaux & 非负整数矩阵双射于同形半标准 Young 表偶 $(P,Q)$，排列满足 $\sum_\lambda (f^\lambda)^2=n!$ & Schensted 行插入导出 Cauchy 恒等式 $\prod(1-x_iy_j)^{-1}=\sum s_\lambda(x)s_\lambda(y)$ & 排列插入表首行长度等于最长递增子序列（LIS），支持 $O(n\log n)$ 耐心排序 \\
-    符号方法 \newline Symbolic Method & 组合类算子 $\mathrm{SEQ}, \mathrm{SET}, \mathrm{CYC}, \mathrm{MSET}$ 直接转译为生成函数方程 & 无标号 $\mathrm{SEQ}(\mathcal{A})\mapsto (1-A)^{-1}$；有标号 $\mathrm{SET}\mapsto \exp$ & 递归二叉树 $\mathcal{T}=\mathcal{Z}\times\mathrm{SEQ}(\mathcal{T})$ 直接解出 Catalan 数 \\
+    符号方法 \newline Symbolic Method & 组合类算子 $\mathrm{SEQ}, \mathrm{SET}, \mathrm{CYC}, \mathrm{MSET}$ 直接转译为生成函数方程 & 无标号 $\mathrm{SEQ}(\mathcal{A})\mapsto (1-A)^{-1}$；有标号 $\mathrm{SET}\mapsto \exp$ & 一般平面有根树 $\mathcal{T}=\mathcal{Z}\times\mathrm{SEQ}(\mathcal{T})$ 直接解出 Catalan 数 \\
     Pringsheim 与迁移定理 \newline Pringsheim / Transfer & 非负系数级数主奇点必在正实轴 $\rho$；$(1-z/\rho)^{-\alpha}$ 迁移出 $\rho^{-n}n^{\alpha-1}/\Gamma(\alpha)$ & Hankel 围道决定次主导阶与误差 $O(\rho^{-n}n^{\alpha-2})$ & 存在多主奇点（如 $(1-z^2)^{-1}$）时周期振荡导致单奇点公式失效 \\
     鞍点法与 Hayman 容许性 \newline Saddle Point / Hayman & 沿过正实鞍点 $r$（$rA'(r)/A(r)=n$）的圆周积分取高斯主项 & 导出 Stirling 公式与 Hardy--Ramanujan 分拆数渐近 & Python 复圆周梯形法数值 Cauchy 积分高精度提取 $[z^n]A(z)$ \\
     \bottomrule
@@ -106,7 +106,7 @@
     术语（中文 / English） & 数学定义与核心定理 & 结构与复杂度刻画 & Rust / Python 速查与反例 \\
     \midrule
     摊还势能与动态数据结构 \newline Amortized / Dynamic DS & 势能法 $\hat{c}_i=c_i+\Phi(D_i)-\Phi(D_{i-1})$，由 $\Phi(D_n)\ge\Phi(D_0)$ 保证摊还和上界真实总代价 & Fibonacci 堆 $O(1)$ 均摊减键优化 Dijkstra；伸展树与 Link-Cut 动态树均摊 $O(\log n)$ & 单步最坏复杂度常为 $O(n)$；势能函数须始终非负以防透支信用 \\
-    势能重权与最大流最小割 \newline Potential / Max-Flow Min-Cut & $w_h(u,v)=w(u,v)+h(u)-h(v)\ge 0$；最大流值 $=$ 最小 $s$-$t$ 割容量（整性定理） & Johnson $O(VE+V^2\log V)$；Dinic $O(V^2E)$，单位容量 $O(E\sqrt{V})$ & 无理容量下 Ford--Fulkerson 可不终止；Rust Dinic 提取残量网最小割 \\
+    势能重权与最大流最小割 \newline Potential / Max-Flow Min-Cut & $w_h(u,v)=w(u,v)+h(u)-h(v)\ge 0$；最大流值 $=$ 最小 $s$-$t$ 割容量（整性定理） & Johnson $O(VE+V^2\log V)$；Dinic $O(V^2E)$，单位顶点容量 $O(E\sqrt{V})$ & 无理容量下 Ford--Fulkerson 可不终止；Rust Dinic 提取残量网最小割 \\
     最小费用流与 Push--Relabel \newline Min-Cost Flow / Push--Relabel & 可行流最优 $\iff$ 残量网无负费圈 $\iff$ 存在势能满足约化费用互补松弛；预流按高度标签局部推进 & 连续最短路配合势能重权保持边权非负；最高标号 Push--Relabel 达 $O(V^2\sqrt{E})$ & 若初图含负费用圈不能直接跑 Dijkstra，须先消圈或以 Bellman--Ford 建初始势能 \\
     匹配对偶与带花树 \newline Matching Duality / Blossom & 二分图最大匹配 $=$ 最小点覆盖（K\"onig）；一般图由 Tutte--Berge 奇分量刻画 & Edmonds 带花树收缩奇环使一般图最大匹配落入 $\cP$ & 非二分图奇环 $C_3$ 使最小点覆盖大于最大匹配（$2>1$） \\
     Birkhoff--von Neumann 定理 \newline Birkhoff--von Neumann & $n\times n$ 双随机矩阵多面体的全部极点恰为 $n!$ 个置换矩阵，任意双随机阵皆为置换阵凸组合 & 由 Hall 定理归纳分解；体现二分匹配约束全幺模整性与概率调度分解 & 非二分图分数匹配存在半整数极点（如奇环 $C_3$ 边全取 $1/2$），须加奇集花不等式 \\
@@ -273,7 +273,7 @@
     Shannon 熵与信道容量 \newline Entropy / Channel Capacity & $H(X)=-\sum p\log p$；BSC($p$) 容量 $C=1-H_2(p)$；码率 $R<C$ 存在可靠码 & Kraft/Huffman 达信源压缩极限；AEP 典型集证随机编码可达性 & 码率超过 $C$ 时任何译码器的误码率均受强逆定理下界限制 \\
     率失真与网络信息论 \newline Rate-Distortion / Network IT & 有损压缩极限 $R(D)=\min_{\E d\le D}I(X;\hat{X})$；Slepian--Wolf 分布式无损达联合熵；MAC 五边形容量域；窃听保密容量 $C_s=\max[I(X;Y)-I(X;Z)]$ & 统一有损失真权衡、多用户共享接入与物理层信息论保密边界 & Slepian--Wolf 编码端无需协同即可达联合熵，但译码端须执行联合典型译码 \\
     Plotkin/EB 界与 MacWilliams \newline Plotkin--EB / MacWilliams & Plotkin 证二元码 $\delta>1/2$（一般 $\delta>1-1/q$）仅常数码字；Elias--Bassalygo 改进球填充界；MacWilliams 以 Krawtchouk 多项式联系 $C$ 与 $C^\perp$ 重量分布 & $W_{C^\perp}(x,y)=|C|^{-1}W_C(x+(q-1)y,x-y)$，即有限域 $\F_q^n$ 上 Poisson 求和特例 & 由对偶码重量枚举子可直接计算原码最小距离与未检出错误率 \\
-    Reed--Solomon 与列表译码 \newline RS / Berlekamp--Welch & $\F_q$ 上度 $<k$ 多项式在 $n$ 点求值，达 Singleton 界 $d=n-k+1$ & BW 二元线性方程唯一纠 $\lfloor(d-1)/2\rfloor$ 错；Sudan 列表译码达 $1-\sqrt{R}$ & 超 $d/2$ 唯一译码失效；Python $\F_{257}$ 实跑 BW 译码与 LDPC 和积 \\
+    Reed--Solomon 与列表译码 \newline RS / Berlekamp--Welch & $\F_q$ 上度 $<k$ 多项式在 $n$ 点求值，达 Singleton 界 $d=n-k+1$ & BW 线性化唯一纠 $\lfloor(d-1)/2\rfloor$ 错；Guruswami--Sudan 列表译码达 $1-\sqrt{R}$ & 超 $d/2$ 唯一译码失效；Python $\F_{257}$ 实跑 BW 译码与 LDPC 和积 \\
     Reed--Muller 码与扩图码 \newline Reed--Muller / Expander Codes & $\mathrm{RM}(r,m)$ 为 $\F_2^m$ 上次数 $\le r$ 多元多项式求值，对偶为 $\mathrm{RM}(m-r-1,m)$；Sipser--Spielman 扩图码以线性时间比特翻转纠线性比例错 & Reed--Muller 已证明在 BSC/BEC 均达 Shannon 容量；扩图码需 Tanner 图扩张 $\gamma>3/4$ & 扩张不足 $3/4$ 时贪心比特翻转可能陷入高伴随式局部陷阱 \\
     \bottomrule
   \end{tabularx}
@@ -293,7 +293,7 @@
     零知识证明与 R1CS/QAP \newline ZK / Sigma / SNARK & 完备性、知识可靠性（抽取器）与零知识性（无见证模拟器） & Schnorr $\Sigma$-协议 + Fiat--Shamir；R1CS 约束等价 QAP 多项式整除 & 复用随机数 $k$ 导致两次响应相减直接泄私钥；Python 验 QAP 整除 \\
     门限共享与安全多方计算 \newline Shamir Secret Sharing / MPC & $(t,n)$ 门限：$t-1$ 次随机多项式求值，少于 $t$ 份信息论零泄露 & 不经意传输（OT）+ Yao 混淆电路实现任意函数半诚实安全计算 & 必须在大素域 $\F_p$ 上执行插值，整数域会泄露商与范围信息 \\
     Impagliazzo 五世界与 UC 框架 \newline Impagliazzo Worlds / UC & 依平均复杂度 $\mathsf{DistNP}$ 划分 Algorithmica 至 Cryptomania（Minicrypt 对称 vs Cryptomania 公钥）；UC 以环境区分器保并发任意组合安全 & 预言机分离揭示对称原语不足以黑盒构造公钥；UC 抵御多协议交错重放与并发攻击 & 纯标准模型下多项式时间 UC 实现一般两方计算不可能，须引入 CRS 等设立假设 \\
-    欧氏格、Minkowski 与 LLL \newline Lattice / Minkowski / LLL & $\Lambda=B\Z^n$；Minkowski 界 $\lambda_1\le\sqrt{n}\det(\Lambda)^{1/n}$；LLL 满足尺度约简与 Lov\'asz 条件 & LLL 在多项式时间给出 $2^{(n-1)/2}$-近似最短向量 & 势能函数 $D$ 每次交换严格乘 $\le 3/4$ 保证终止；Python LLL 求解背包实例 \\
+    欧氏格、Minkowski 与 LLL \newline Lattice / Minkowski / LLL & $\Lambda=B\Z^n$；Minkowski 界 $\lambda_1\le\sqrt{n}\det(\Lambda)^{1/n}$；LLL 满足尺度约简与 Lov\'asz 条件 & LLL 在多项式时间给出 $2^{(n-1)/2}$-近似最短向量 & 势能函数 $D$ 每次交换严格乘以 $<\sqrt{3/4}$（即 $D^2$ 乘以 $<3/4$）保证终止；Python LLL 求解背包实例 \\
     LWE 与全同态加密 \newline LWE / GSW FHE & 给定 $(A, As+e\bmod q)$ 与均匀分布不可区分；量子/经典归约至最坏格问题 & GSW 特征向量密文支持不对称乘法噪声增长，自举刷新噪声 & 噪声累计超过 $q/4$ 导致解密失败；Python 追踪 LWE/GSW 噪声演化 \\
     McEliece、SPHINCS+ 与同源 \newline McEliece / SPHINCS+ / Isogeny & Classic McEliece 依托隐藏二元 Goppa 码随机译码困难性；SPHINCS+ 以无状态超树与 FORS 仅靠哈希安全；同源密码依托超奇异曲线图寻路 & 与格并列后量子四大路线：McEliece 公钥大/密文极短，SPHINCS+ 公钥短，SQIsign 签名极短 & SIDH/SIKE 因公开挠点像已被经典多项式攻破，新方案须严格无挠点泄露 \\
     高级密码原语：ABE、FE 与 iO \newline ABE / FE / iO & ABE 按属性策略解密且抗合谋；FE 仅解密得函数值 $f(x)$；不可区分混淆（iO）使等价同规模电路混淆分布不可区分 & JLS 基于四项标准假设构出 iO，作为密码枢纽可导出 FE、NIZK 与 $\cPPAD$ 难解性 & 更强的虚拟黑盒混淆（VBB）对一般电路不可能存在；纯格后量子 iO 仍为前沿难题 \\

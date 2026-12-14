@@ -160,10 +160,10 @@ $$
 由此立刻看出：(i) $L$ 全局凸；(ii) 零空间 $\ker\nabla^2 L(x) = \operatorname{span}\{\mathbf{1}\}$ 恰对应平移不变性 $L(x+c\mathbf{1})=L(x)+c$；(iii) 当需要极小尾部事件的负对数概率 $-\log p_k$ 时（如 $x=(0,-1000)$），必须直接计算 $L(x)-x_k\approx 1000$，切忌先计算已下溢为 $0$ 的 $p_k$ 再取对数。
 
 > [!WARNING] 经典 Gram–Schmidt 的正交性丧失
-> 考虑 $4\times 3$ Läuchli 型矩阵，列向量为 $a_j = e_1 + \varepsilon e_{j+1}$（$j=1,2,3$），取双精度 $\varepsilon = 10^{-8}$（满足 $\varepsilon > \sqrt{u}\approx 1.05\times 10^{-8}$ 的临界区，或 $\varepsilon = 10^{-8}$ 使 $\operatorname{fl}(1+\varepsilon^2)=1$）。三列高度近似共线，但线性无关。
+> 考虑 $4\times 3$ Läuchli 型矩阵，列向量为 $a_j = e_1 + \varepsilon e_{j+1}$（$j=1,2,3$），取双精度 $\varepsilon = 10^{-8}$（满足 $\varepsilon < \sqrt{u}\approx 1.05\times 10^{-8}$，故 $\varepsilon^2 < u$ 使 $\operatorname{fl}(1+\varepsilon^2)=1$）。三列高度近似共线，但线性无关。
 >
 > - **经典 Gram–Schmidt**（CGS）一次性减去新列对所有已得基的投影 $r_j = a_j - \sum_{i<j}(q_i^T a_j)q_i$：首步 $\operatorname{fl}(\|a_1\|_2)=\operatorname{fl}(\sqrt{1+\varepsilon^2})=1$，故 $q_1\approx a_1$；第二步 $a_2 - (q_1^T a_2)q_1 = \varepsilon(e_3-e_2)$，归一化得 $q_2\approx \frac{e_3-e_2}{\sqrt{2}}$；第三步计算 $q_2^T a_3$ 时，因 $a_3=e_1+\varepsilon e_4$ 与 $q_2$ 精确正交，$q_2^T a_3 = 0$，于是 $r_3 = a_3 - (q_1^T a_3)q_1 = \varepsilon(e_4-e_2)$，归一化得 $q_3\approx \frac{e_4-e_2}{\sqrt{2}}$。结果 $|q_2^T q_3|\approx \mathbf{0.5}$，正交性严重丧失。
-> - **修正 Gram–Schmidt**（MGS）在减去 $q_1$ 分量后，改对*剩余向量* $r_3^{(1)}=a_3-(q_1^T a_3)q_1=\varepsilon(e_4-e_2)$ 再与 $q_2$ 作内积，立即检出非零重叠 $-\varepsilon/\sqrt{2}$ 并将其消去，从而将正交误差压回 $O(\kappa(A)u)\approx 10^{-8}$；而第 2 章的 Householder QR 更可无条件保证 $\|Q^TQ-I\|=O(u)\approx 10^{-16}$。
+> - **修正 Gram–Schmidt**（MGS）在减去 $q_1$ 分量后，改对*剩余向量* $r_3^{(1)}=a_3-(q_1^T a_3)q_1=\varepsilon(e_4-e_2)$ 再与 $q_2$ 作内积，立即检出非零重叠 $\varepsilon/\sqrt{2}$ 并将其消去，从而将正交误差压回 $O(\kappa(A)u)\approx 10^{-8}$；而第 2 章的 Householder QR 更可无条件保证 $\|Q^TQ-I\|=O(u)\approx 10^{-16}$。
 
 ### 1.1.1 混合精度算术、三精度迭代精化与区间算术
 
@@ -193,7 +193,7 @@ $$
 >     = O\bigl(u + \kappa_\infty(A)\, u_r\bigr), \tag{1.4}
 > $$
 >
->   且相对后向误差降至工作精度 $O(u)$。特别地，取 $u_r = u^2$ 时，即使 $\kappa_\infty(A)$ 高达 $u^{-1}$ 量级（只要 $c_n \kappa_\infty(A) u_f \ll 1$），前向误差仍可收敛至 $O(u)$。
+>   且相对后向误差降至工作精度 $O(u)$。特别地，取 $u_r = u^2$ 时，在整个收敛区间 $c_n \kappa_\infty(A) u_f < \frac{1}{2}$ 内均有 $\kappa_\infty(A) u_r = \kappa_\infty(A) u^2 \le \kappa_\infty(A) u_f u < \frac{u}{2 c_n} = O(u)$（在经典二精度分解 $u_f = u$ 下可涵盖接近 $(2 c_n u)^{-1}$ 的病态条件数），前向误差仍可收敛至工作精度 $O(u)$。
 > 2. **GMRES-IR 的 Higham–Mary 放宽条件**：在 GMRES-IR 中，无需单步矩阵 $G$ 严格压缩，只要满足 $c_n \kappa_\infty(A) u_f < 1$（使预条件算子 $MA = I - (\widehat{L}\widehat{U})^{-1}\Delta A = I - G$ 非奇异且有效条件数受控；若高精度 $u_r = u^2$ 同时用于预条件矩阵-向量乘且低精度因子不奇异，Carson–Higham 与 Higham–Mary 的进一步分析可将条件数容忍范围放宽至 $\kappa_\infty(A) \ll u_f^{-1} u^{-1/2}$），工作精度 GMRES 即能消除低精度因子中的孤立病态误差模态，在常数步内使后向误差降至 $O(u)$、极限前向误差同样达到式 (1.4)。当 $u_f$ 取半精度、$u$ 取双精度、$u_r$ 取四倍精度时，可在 $O(n^3)$ 主导开销全部落于半精度的前提下，稳定求解条件数接近 $u_f^{-1}$ 甚至更高量级的线性系统。
 
 **证明.** (1) 由 $\widehat{L}\widehat{U} = PA + \Delta A = PA\bigl(I + A^{-1}P^T \Delta A\bigr)$ 且 $\|A^{-1}P^T \Delta A\|_\infty \le \kappa_\infty(A) c_n u_f < \frac{1}{2}$，按 Neumann 级数引理可知 $\widehat{L}\widehat{U}$ 非奇异，且
@@ -258,7 +258,7 @@ $$
 
 若 $f(m)<0$，同理 $m - f(m)/a \le \overline{x}$ 蕴含 $f(\overline{x}) \ge f(m) + a(\overline{x}-m) \ge 0 > f(m)$。由介值定理必存在零点 $x^*\in\mathbf{x}$，结合严格单调性与 (a) 即得 $x^*$ 唯一且 $x^*\in N(\mathbf{x})$。
 
-对 (c)，设 $F'(\mathbf{x}_k) = [a_k, b_k]\subseteq [a,b]$（$a>0$）。由 $x^*\in\mathbf{x}_k$ 知 $|f(m_k)| = |f(m_k)-f(x^*)| \le b|m_k - x^*| \le \frac{b}{2} w(\mathbf{x}_k)$。计算 $N(\mathbf{x}_k)$ 的宽度：
+对 (c)，由包含单调性与 (a) 归纳可知 $x^*\in\mathbf{x}_{k+1}\subseteq\mathbf{x}_k$ 且 $F'(\mathbf{x}_k) = [a_k, b_k]\subseteq [a,b]$（$a>0$）。若 $f(m_k)=0$ 则 $w(\mathbf{x}_{k+1})=0$；否则因 $0\notin F'(\mathbf{x}_k)$，$N(\mathbf{x}_k)$ 严格位于中点 $m_k$ 的单侧，故 $\mathbf{x}_{k+1}=N(\mathbf{x}_k)\cap\mathbf{x}_k$ 必满足折半收缩 $w(\mathbf{x}_{k+1})\le \frac{1}{2}w(\mathbf{x}_k)\to 0$。进一步，由 $x^*\in\mathbf{x}_k$ 知 $|f(m_k)| = |f(m_k)-f(x^*)| \le b|m_k - x^*| \le \frac{b}{2} w(\mathbf{x}_k)$，计算 $N(\mathbf{x}_k)$ 的宽度：
 
 $$
 w\bigl(N(\mathbf{x}_k)\bigr)
@@ -267,7 +267,7 @@ w\bigl(N(\mathbf{x}_k)\bigr)
   \le \frac{b C}{2 a^2}\,w(\mathbf{x}_k)^2.
 $$
 
-由于 $\mathbf{x}_{k+1}\subseteq N(\mathbf{x}_k)$，故 $w(\mathbf{x}_{k+1}) = O\bigl(w(\mathbf{x}_k)^2\bigr)$，证毕。 $\blacksquare$
+结合 $\mathbf{x}_{k+1}\subseteq N(\mathbf{x}_k)$ 与 $w(\mathbf{x}_k)\to 0$，即证区间宽度二次收敛至零：$w(\mathbf{x}_{k+1}) = O\bigl(w(\mathbf{x}_k)^2\bigr)$，证毕。 $\blacksquare$
 
 ## 1.2 计算图上的前向模式（JVP）与反向模式（VJP）自动微分
 
@@ -284,14 +284,14 @@ $$
 > $$
 >
 >   终点输出的切量即**Jacobian 向量积**（JVP）$J_f(x)v$。
-> 2. **伴随量与反向模式**（VJP）：给定输出余向量 $\bar{y}=w\in{\mathbb{R}}^m$，记目标标量 $\psi(x)\coloneqq w^T f(x)$。在完成前向求值并记录中间值（称为**磁带**，tape）后，初始化输出伴随量 $\bar{v}_{L-m+r}=w_r$（其余节点初始化为 $0$），按*逆拓扑序* $k=L,\dots,1$ 累加伴随量（称为**伴随回扫**）：
+> 2. **伴随量与反向模式**（VJP）：给定输出余向量 $\bar{y}=w\in{\mathbb{R}}^m$，记目标标量 $\psi(x)\coloneqq w^T f(x)$。在完成前向求值并记录中间值（称为**磁带**，tape）后，设定初始伴随量 $\bar{v}_j^{(0)} \coloneqq w_r$（若 $j = L-m+r,\ 1\le r\le m$），其余节点 $\bar{v}_j^{(0)} \coloneqq 0$，置 $\bar{v}_j \leftarrow \bar{v}_j^{(0)}$，按*逆拓扑序* $k=L,\dots,1$ 累加伴随量（称为**伴随回扫**）：
 >
 > $$
 > \bar{v}_j \;\mathrel{+}=\; \bar{v}_k\,\frac{\partial \varphi_k}{\partial v_j},
 >     \qquad \forall j\in\mathrm{Pa}(k), \tag{1.6}
 > $$
 >
->   等价地 $\bar{v}_j = \sum_{k\in\mathrm{Ch}(j)} \bar{v}_k \frac{\partial \varphi_k}{\partial v_j}$。回扫结束时，输入节点的伴随向量 $(\bar{v}_{1-n},\dots,\bar{v}_0)^T$ 恰为**向量 Jacobian 积**（VJP）$J_f(x)^T w$。
+>   等价地对所有节点 $j$ 均有 $\bar{v}_j = \bar{v}_j^{(0)} + \sum_{k\in\mathrm{Ch}(j)} \bar{v}_k \frac{\partial \varphi_k}{\partial v_j}$。回扫结束时，输入节点的伴随向量 $(\bar{v}_{1-n},\dots,\bar{v}_0)^T$ 恰为**向量 Jacobian 积**（VJP）$J_f(x)^T w$。
 
 从微分几何观点（卷四·第 1 章）看，前向模式实现的是切映射推前 $\mathrm{d} f_x:T_x{\mathbb{R}}^n\to T_{f(x)}{\mathbb{R}}^m$，反向模式实现的则是余切映射拉回 $\mathrm{d} f_x^*: T_{f(x)}^*{\mathbb{R}}^m\to T_x^*{\mathbb{R}}^n$，二者通过自然配对构成线性伴随对偶：
 
@@ -317,13 +317,15 @@ flowchart LR
 > $$
 > 3. 若 $f:{\mathbb{R}}^n\to{\mathbb{R}}$ 为 $C^2$ 标量函数，令 $g(x)\coloneqq\mathrm{VJP}_f(x; 1)=\nabla f(x)$，再对梯度程序 $g$ 沿方向 $v$ 运行一次前向模式（**前向套反向**，Forward-over-Reverse），即以与单次梯度同阶的代价得到精确 **Hessian 向量积** $\nabla^2 f(x)\,v$，无须显式构造 $n\times n$ Hessian 矩阵。
 
-**证明.** (1) 前向模式对拓扑序号 $k$ 归纳：假设所有 $j<k$ 均满足 $\dot{v}_j = D v_j(x)v$，则链式法则给出 $D v_k(x)v = \sum_{j\in\mathrm{Pa}(k)} \frac{\partial\varphi_k}{\partial v_j} D v_j(x)v = \dot{v}_k$。反向模式按逆拓扑序从 $L$ 向下归纳：假设对所有满足 $j<k$ 的节点 $k$ 已有 $\bar{v}_k = \frac{\partial\psi}{\partial v_k}$（即把 $v_k$ 视作自变量变动时对最终标量 $\psi$ 的总偏导）。因为 $v_j$ 对最终输出 $\psi$ 的一切影响都且仅通过其直接子节点集 $\mathrm{Ch}(j)$ 传导，多元链式法则给出
+**证明.** (1) 前向模式对拓扑序号 $k$ 归纳：假设所有 $j<k$ 均满足 $\dot{v}_j = D v_j(x)v$，则链式法则给出 $D v_k(x)v = \sum_{j\in\mathrm{Pa}(k)} \frac{\partial\varphi_k}{\partial v_j} D v_j(x)v = \dot{v}_k$。反向模式按逆拓扑序从 $j=L$ 向下强归纳：假设对所有满足 $k>j$ 的节点 $k$ 已有 $\bar{v}_k = \frac{\partial\psi}{\partial v_k}$（即把 $v_k$ 视作自变量变动时对最终标量 $\psi$ 的总偏导；$j=L$ 时前提空真）。因为 $v_j$ 对 $\psi$ 的影响由其直接输出权重 $\bar{v}_j^{(0)}$ 与直接子节点集 $\mathrm{Ch}(j)$ 共同传导，多元链式法则给出
 
 $$
+\begin{aligned}
 \frac{\partial \psi}{\partial v_j}
-  = \sum_{k\in\mathrm{Ch}(j)} \frac{\partial\psi}{\partial v_k}\frac{\partial\varphi_k}{\partial v_j}
-  = \sum_{k\in\mathrm{Ch}(j)} \bar{v}_k \frac{\partial\varphi_k}{\partial v_j}
-  = \bar{v}_j.
+  &= \bar{v}_j^{(0)} + \sum_{k\in\mathrm{Ch}(j)} \frac{\partial\psi}{\partial v_k}\frac{\partial\varphi_k}{\partial v_j} \\
+  &= \bar{v}_j^{(0)} + \sum_{k\in\mathrm{Ch}(j)} \bar{v}_k \frac{\partial\varphi_k}{\partial v_j}
+   = \bar{v}_j.
+\end{aligned}
 $$
 
 归纳至输入节点即得 $\bar{v}_{i-n} = \frac{\partial (w^T f)}{\partial x_i} = (J_f(x)^T w)_i$。
@@ -412,7 +414,7 @@ $$
 >     \qquad
 >     \|J_k - J_*\| \le \frac{q^k}{1-q}\|C\|.
 > $$
-> 2. 在一般非线性收缩情形下，存在常数 $c>0$ 使 $\|J_k - J_*\| \le c\, k\, q^{k-1}$；即展开导数虽最终线性收敛至隐式导数，但比状态误差 $O(q^k)$ 多出一个线性因子 $k$，且收敛速度受收缩率 $q$ 强烈拖累。
+> 2. 在一般非线性收缩情形下，若 $q\in(0,1)$，存在常数 $c>0$ 使对一切 $k\ge 1$ 成立 $\|J_k - J_*\| \le c\, k\, q^{k-1}$（若 $q=0$ 则对一切 $k\ge 1$ 精确有 $J_k = J_*$）；即展开导数虽最终线性收敛至隐式导数，但比状态误差 $O(q^k)$ 多出一个线性因子 $k$，且收敛速度受收缩率 $q$ 强烈拖累。
 
 **证明.** (1) 逐步微分 $z_{k+1}=Mz_k+C\theta$ 得 $J_{k+1}=MJ_k+C$（$J_0=0$），直接展开即 $J_k = \sum_{j=0}^{k-1} M^j C$。而精确隐式导数为 $J_*=(I-M)^{-1}C = \sum_{j=0}^\infty M^j C$，两式相减即得 $J_k - J_* = -\sum_{j=k}^\infty M^j C = -M^k(I-M)^{-1}C$，取范数立得误差界。
 
@@ -422,7 +424,7 @@ $$
 J_{k+1} - J_* = A_k(J_k - J_*) + (A_k - A_*)J_* + (B_k - B_*).
 $$
 
-由 Banach 压缩定理（卷二·第 3 章），$\|z_k - z^*\|\le q^k \|z_0 - z^*\|$；结合 $A_k, B_k$ 关于 $z$ 的 Lipschitz 连续性，存在常数 $M_1>0$ 使 $\|(A_k-A_*)J_* + (B_k-B_*)\| \le M_1 q^k$。令 $e_k \coloneqq \|J_k - J_*\|$，则 $e_{k+1} \le q e_k + M_1 q^k$。两边同除以 $q^{k+1}$ 得 $\frac{e_{k+1}}{q^{k+1}} \le \frac{e_k}{q^k} + \frac{M_1}{q}$，累加 $k$ 步即得 $e_k \le \bigl(e_0 + \frac{M_1}{q} k\bigr)q^k = O(k q^{k-1})$。 $\blacksquare$
+由 Banach 压缩定理（卷二·第 3 章），$\|z_k - z^*\|\le q^k \|z_0 - z^*\|$；结合 $A_k, B_k$ 关于 $z$ 的 Lipschitz 连续性，存在常数 $M_1>0$ 使 $\|(A_k-A_*)J_* + (B_k-B_*)\| \le M_1 q^k$。若 $q=0$，则 $\partial_z T\equiv 0$ 使 $T(z,\theta)$ 与 $z$ 无关，对一切 $k\ge 1$ 立即有 $z_k=z^*$ 与 $J_k=J_*$。当 $q\in(0,1)$ 时，令 $e_k \coloneqq \|J_k - J_*\|$，则 $e_{k+1} \le q e_k + M_1 q^k$；对 $k\ge 1$ 直接归纳可得 $e_k \le q^k e_0 + k M_1 q^{k-1} = (q e_0 + k M_1) q^{k-1}$，取 $c \coloneqq q e_0 + M_1$ 即得对一切 $k\ge 1$ 成立 $e_k \le c\, k\, q^{k-1}$。 $\blacksquare$
 
 > [!WARNING] 按状态残差早停导致的单步梯度失真
 > 自动微分只求取*实际执行代码路径*的导数，而非数学极限的导数。考虑一维收缩映射 $z_{k+1} = 0.99 z_k + \theta$，在 $\theta=0$、初值 $z_0=0$ 处启动带容差停机的迭代求解器：第 $1$ 步后 $z_1=0$，状态残差 $|z_1-z_0|=0$ 随即触发早停。然而对该单步执行路径做反向 AD 返回 $\frac{\mathrm{d} z_1}{\mathrm{d}\theta}=1$，而真实不动点 $z^*(\theta)=\frac{\theta}{1-0.99}=100\theta$ 的导数为 $100$，相对梯度误差达 $\mathbf{99\%}$。由此可见，隐式层的梯度精度不仅依赖状态残差 $\|z_k-T(z_k,\theta)\|$，还须独立监控伴随方程 (1.7) 的线性残差 $\|A^T\lambda + \nabla_z L\|$。
@@ -621,10 +623,16 @@ Unroll K=15: rel_grad_err=3.138e-08
 2. **1.2** **[基础]**  解释为何单步浮点加法本身严格后向稳定（相对后向误差 $\le u$），却仍可能在顺序累加 $2^{53}, 1, -2^{53}$ 时产生 $100\%$ 的相对前向误差，并指出具体触发的舍入规则与条件数。
 3. **1.3** **[进阶]**  设标量函数 $f(x_1,x_2) = x_1 x_2 + \sin(x_1) + \log(x_2)$（$x_2>0$）。写出其拓扑有序的计算图，分别手工执行前向模式（沿 $v=(1,-1)^T$）与反向模式（求 $\nabla f(x)$），并用点积检验核对二者一致。
 4. **1.4** **[进阶]**  考察线性不动点迭代 $z_{k+1}=a z_k + \theta$（$|a|<1$，$z_0=0$）。求展开 $k$ 步的导数 $s_k=\frac{\mathrm{d} z_k}{\mathrm{d}\theta}$ 与精确隐式导数 $s_*$ 的相对误差；当 $a=0.99, \theta=0$ 时，求出使相对梯度误差不超过 $10^{-3}$ 所需的最少迭代步数 $k$，并给出无须预知 $s_*$ 的后验残差停机判据。
-5. **1.5** **[挑战]**  设非奇异线性系统 $Ax=b$（$b\neq 0$）的系数矩阵受到扰动 $\Delta A$，满足 $\|A^{-1}\Delta A\| = t < 1$（右端项 $b$ 无扰动）。证明扰动矩阵 $A+\Delta A$ 仍非奇异，且扰动解 $\widehat{x}$ 满足精确相对误差界
+5. **1.5** **[挑战]**  设非奇异线性系统 $Ax=b$（$b\neq 0$）的系数矩阵受到扰动 $\Delta A$，满足 $\|A^{-1}\Delta A\| = t < 1$（右端项 $b$ 无扰动）。证明扰动矩阵 $A+\Delta A$ 仍非奇异，且扰动解 $\widehat{x}$ 满足相对误差界
 
 $$
-\frac{\|\widehat{x} - x\|}{\|x\|} \le \frac{t}{1 - t}
+\frac{\|\widehat{x} - x\|}{\|x\|} \le \frac{t}{1 - t};
+$$
+
+  并证明当进一步满足 $\kappa(A)\,\|\Delta A\|/\|A\| < 1$ 时，成立第二重不等式
+
+$$
+\frac{\|\widehat{x} - x\|}{\|x\|}
     \le \frac{\kappa(A)\,\|\Delta A\|/\|A\|}{1 - \kappa(A)\,\|\Delta A\|/\|A\|},
 $$
 

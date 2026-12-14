@@ -30,7 +30,7 @@
 由 $\ln u \le u-1$（$u>0$，当且仅当 $u=1$ 取等），立得 Gibbs 不等式 $D_{\mathrm{KL}}(p\|q) = -\frac{1}{\ln 2}\sum_{p(x)>0} p(x)\ln\frac{q(x)}{p(x)} \ge \frac{1}{\ln 2}\sum_{p(x)>0}\bigl(p(x)-q(x)\bigr) \ge 0$，从而 $I(X;Y)\ge 0$ 且 $H(X)\le \log|\mathcal{X}|$。无损定长或变长压缩要求拼接后的比特流可无歧义切分，其中最简明的一类是**前缀码**（prefix code）：没有任何码字是另一码字的真前缀（等价于将各码字置于完全二叉树的互不为祖先的叶节点上）。
 
 > [!IMPORTANT] 定理 18.2（Kraft 不等式与 Shannon 信源编码定理）
-> 设信源符号集 $\mathcal{X}=\{1,\dots,m\}$ 的概率分布为 $p=(p_1,\dots,p_m)$（$p_i>0$）。
+> 设信源符号集 $\mathcal{X}=\{1,\dots,m\}$（$m\ge 2$）的概率分布为 $p=(p_1,\dots,p_m)$（$p_i>0$）。
 >
 > 1. **Kraft 不等式**：存在码长为 $(\ell_1,\dots,\ell_m)\in{\mathbb{N}}_+^m$ 的二元前缀码，当且仅当
 >
@@ -299,12 +299,12 @@ $$
 若错误数越过唯一译码半径 $\lfloor (d-1)/2\rfloor$，单个接收字可能同时靠近多个合法码字，唯一译码在信息论意义上已不可能。此时放宽要求，允许译码器输出包含真实消息的小规模候选列表（**列表译码**，list decoding），便能超越 $d/2 = (1-R)/2$ 界限。
 
 > [!IMPORTANT] 定理 18.15（Guruswami–Sudan 列表译码与 $1-\sqrt{R}$ 半径）
-> 对码率 $R = k/n$ 的 $\mathrm{RS}_q[n,k]$ 码，给定接收字 $y=(y_1,\dots,y_n)$ 与重数参数 $r\ge 1$，令加权次数界 $D \coloneqq \bigl\lceil\sqrt{(k-1)nr(r+1)}\bigr\rceil$。执行两步：
+> 对码率 $R = k/n$ 的 $\mathrm{RS}_q[n,k]$ 码（$2\le k\le n$），给定接收字 $y=(y_1,\dots,y_n)$ 与重数参数 $r\ge 1$，令加权次数界 $D \coloneqq \bigl\lceil\sqrt{(k-1)nr(r+1)}\bigr\rceil$。执行两步：
 >
 > 1. **重数二元插值**：求非零二元多项式 $Q(X,Y)=\sum_{i+(k-1)j\le D} c_{i,j} X^i Y^j\in\mathbb{F}_q[X,Y]$，使其在每个点 $(\alpha_m, y_m)$ 处以至少 $r$ 重消失（即平移展开 $Q(X+\alpha_m, Y+y_m)$ 中所有满足 $u+v < r$ 的单项式 $X^u Y^v$ 系数均为 $0$）。
 > 2. **因式分解筛选**：求 $Q(X,Y)$ 的全部形如 $Y-f(X)$（$\deg f < k$）的因式，输出其中满足 $\Delta(y, f)\le n-t$ 的所有 $f$。
 >
-> 只要正确吻合点数 $t > D/r$，该算法必在多项式时间内输出包含全部满足 $\Delta(y,f)\le n-t$ 的码字之列表。当取 $r=1$ 时（Sudan 算法），可纠错误比例达 $1-\sqrt{2R}$（在 $R<1/3$ 时已超越唯一译码界 $(1-R)/2$）；当取 $r = 2(k-1)n$ 时，可纠错误比例达到 Johnson 界 $1 - \sqrt{R}$，对任意 $R\in(0,1)$ 严格优于 $(1-R)/2$。
+> 只要正确吻合点数 $t > D/r$，该算法必在多项式时间内输出包含全部满足 $\Delta(y,f)\le n-t$ 的码字之列表。当取 $r=1$ 时（Sudan 算法），可纠错误比例达 $1-\sqrt{2R}$（在 $R<3-2\sqrt{2}\approx 0.1716$ 时已超越唯一译码界 $(1-R)/2$；若直接按小 $Y$-次数 $L=2$ 离散优化，则在 $R<1/3$ 时即可超越）；当取 $r = 2(k-1)n$ 时，可纠错误比例达到 Johnson 界 $1 - \sqrt{R}$，对任意 $R\in(0,1)$ 严格优于 $(1-R)/2$。
 
 **证明.** 设 $Q(X,Y)$ 的待定系数总数为 $N \coloneqq |\{(i,j)\in{\mathbb{N}}^2 : i+(k-1)j\le D\}|$，令 $L \coloneqq \lfloor D/(k-1)\rfloor$（$L$ 亦是 $Q$ 关于 $Y$ 的最高次数，从而控制输出列表大小至多 $L$）。直接求和得
 
@@ -329,7 +329,7 @@ $$
 Reed–Solomon 码的短板在于码长受限 $n\le q$（大码长迫使字母表同步膨胀）。为在小字母表 $\mathbb{F}_q$ 上构造长码，两条经典代数推广分别是取扩域连续零点的 BCH 码与将求值域从仿射直线推广至光滑射影曲线的代数几何码。
 
 > [!IMPORTANT] 命题 18.16（BCH 设计距离与代数几何码的 Riemann–Roch 参数界）
-> 1. **BCH 设计距离**：设 $\gcd(n,q)=1$，$\alpha$ 为某扩域 $\mathbb{F}_{q^m}$ 中的本原 $n$ 次单位根。定义窄义**BCH 码**为所有满足 $c(\alpha^b)=c(\alpha^{b+1})=\dots=c(\alpha^{b+\delta-2})=0$ 的多项式 $c(X)=\sum_{j=0}^{n-1} c_j X^j\in\mathbb{F}_q[X]$ 构成的子空间（其中 $\delta\ge 2$）。则其最小距离满足 $d \ge \delta$。
+> 1. **BCH 设计距离**：设 $\gcd(n,q)=1$，$\alpha$ 为某扩域 $\mathbb{F}_{q^m}$ 中的本原 $n$ 次单位根。定义**BCH 码**（取 $b=1$ 时称窄义 BCH 码）为所有满足 $c(\alpha^b)=c(\alpha^{b+1})=\dots=c(\alpha^{b+\delta-2})=0$ 的多项式 $c(X)=\sum_{j=0}^{n-1} c_j X^j\in\mathbb{F}_q[X]$ 构成的子空间（其中 $2\le\delta\le n$）。则任意非零码字重量均不小于 $\delta$（故非零码最小距离 $d \ge \delta$）。
 > 2. **代数几何（Goppa）码**：设 $\mathcal{X}/\mathbb{F}_q$ 为亏格 $g$ 的光滑射影代数曲线（见卷三·第 13 章），$P_1,\dots,P_n$ 为其上 $n$ 个互异 $\mathbb{F}_q$-有理点，$G$ 为支撑与 $\{P_1,\dots,P_n\}$ 不交且满足 $2g-2 < \deg G < n$ 的除子。定义求值码 $C_{\mathcal{L}}(P_1,\dots,P_n; G) \coloneqq \bigl\{\bigl(f(P_1),\dots,f(P_n)\bigr) : f\in\mathcal{L}(G)\bigr\}$，则其维数与最小距离满足
 >
 > $$
@@ -351,7 +351,7 @@ Reed–Solomon 码的短板在于码长受限 $n\le q$（大码长迫使字母�
 > n = 2^m, \qquad k = \sum_{j=0}^{r}\binom{m}{j}, \qquad d = 2^{m-r}
 > $$
 >
->   的线性码，且其对偶码满足 $\mathrm{RM}_2(r, m)^\perp = \mathrm{RM}_2(m - r - 1, m)$（特别地，$\mathrm{RM}_2(1, m)$ 恰为增广 Hadamard 码）。
+>   的线性码，且对 $0\le r < m$ 其对偶码满足 $\mathrm{RM}_2(r, m)^\perp = \mathrm{RM}_2(m - r - 1, m)$（$r=m$ 时对偶为零码 $\{0\}$；特别地，$\mathrm{RM}_2(1, m)$ 恰为增广 Hadamard 码）。
 > 2. **一般有限域情形（$r < q$）**：维数为 $\binom{m+r}{r}$，最小相对距离至少为 $1 - r/q$；且任一码字限制在 $\mathbb{F}_q^m$ 的任意仿射直线 $\{a + t b : t\in\mathbb{F}_q\}$ 上皆退化为一元 Reed–Solomon 码字 $\mathrm{RS}_q[q, r+1]$。
 
 **证明.** (1) 在 $\mathbb{F}_2$ 上 $X_i^2=X_i$，每个码字由次数至多 $r$ 的多线性单项式唯一线性组合给出，故维数 $k=\sum_{j=0}^r \binom{m}{j}$。对任意 $f\in\mathrm{RM}_2(r,m)$ 按末变元拆分写作 $f(x', x_m) = f_0(x') + x_m f_1(x')$，其中 $f_0\in\mathrm{RM}_2(r, m-1)$、$f_1\in\mathrm{RM}_2(r-1, m-1)$，对应码字拼接为 $(u \mid u+v)$（Plotkin 构造）。对 $m$ 归纳证 $d(r,m)=2^{m-r}$：基例 $r=0$（重复码 $d=2^m$）与 $r=m$（全空间 $d=1$）显然；一般情形若 $v\equiv 0$ 则 $u\neq 0$ 给出 $\mathrm{wt}(u\mid u)=2\mathrm{wt}(u)\ge 2\cdot 2^{(m-1)-r}=2^{m-r}$；若 $v\neq 0$，由三角不等式 $\mathrm{wt}(u)+\mathrm{wt}(u+v)\ge \mathrm{wt}(v)\ge d(r-1, m-1)=2^{m-r}$，且单项式 $X_1\cdots X_r$ 恰达 $2^{m-r}$。关于对偶性，任意 $f\in\mathrm{RM}_2(r,m)$ 与 $g\in\mathrm{RM}_2(m-r-1,m)$ 之积 $fg$ 总次数至多 $m-1$，故不含最高次项 $X_1\cdots X_m$，在全超立方体 $\mathbb{F}_2^m$ 上求和必为 $0$（各较低次单项式必缺某变元从而正反两半配对抵消），即 $\mathrm{RM}_2(m-r-1,m)\subseteq\mathrm{RM}_2(r,m)^\perp$；比较维数之和 $\sum_{j=0}^r\binom{m}{j}+\sum_{j=0}^{m-r-1}\binom{m}{j}=2^m$ 即得等号。
@@ -384,10 +384,10 @@ $$
 更进一步，若直接要求二分 Tanner 图具备第 6 章的**无损顶点扩张性**，则无须借助随机信道假设，便可在最坏对抗错误模型下同时证明常数相对距离与严格线性时间 $O(n)$ 确定性译码——这便是 Sipser–Spielman 扩图码。
 
 > [!IMPORTANT] 定理 18.19（Sipser–Spielman 扩图码与线性时间比特翻转译码）
-> 设二分 Tanner 图 $G=(L, R, E)$ 满足 $|L|=n,\ |R|=m<n$ 且左侧正则度为常数 $d_L$，定义其对应二元线性码 $C\coloneqq\operatorname{ker}(H)\le\mathbb{F}_2^n$（码率 $R(C)\ge 1-m/n$）。称 $G$ 为**$(\alpha,\gamma)$-左顶点扩图**，若对任意满足 $|S|\le \alpha n$ 的左部子集 $S\subseteq L$，其右部邻域满足 $|N(S)| > \gamma d_L |S|$。若扩张系数满足 $\gamma > \frac{3}{4}$，则：
+> 设二分 Tanner 图 $G=(L, R, E)$ 满足 $|L|=n,\ |R|=m<n$，左侧正则度为常数 $d_L$ 且右侧最大度为常数 $d_R$，定义其对应二元线性码 $C\coloneqq\operatorname{ker}(H)\le\mathbb{F}_2^n$（码率 $R(C)\ge 1-m/n$）。称 $G$ 为**$(\alpha,\gamma)$-左顶点扩图**，若对任意满足 $|S|\le \alpha n$ 的左部子集 $S\subseteq L$，其右部邻域满足 $|N(S)| > \gamma d_L |S|$。若扩张系数满足 $\gamma > \frac{3}{4}$，则：
 >
 > 1. **线性最小距离**：$d(C) > \alpha n$；
-> 2. **线性时间比特翻转译码**：定义贪心**比特翻转算法**（Flip）：输入接收字 $y\in\mathbb{F}_2^n$，只要存在左部变量节点 $v\in L$ 关联的*不满足*校验数严格超过 $d_L/2$，便翻转位 $y_v$，重复直至不存在此类节点。则对任意最坏错误数 $|E_0| < (2\gamma - 1)\lfloor\alpha n\rfloor$（因 $\gamma>\frac{3}{4}$，容错比例严格大于 $\frac{\alpha}{2}$），算法在至多 $O(n)$ 次翻转内必收敛回唯一正确码字；维护不满足校验队列时总时间为严格线性 $O(n)$。
+> 2. **线性时间比特翻转译码**：定义贪心**比特翻转算法**（Flip）：输入接收字 $y\in\mathbb{F}_2^n$，只要存在左部变量节点 $v\in L$ 关联的*不满足*校验数严格超过 $d_L/2$，便翻转位 $y_v$，重复直至不存在此类节点。则对任意最坏错误数 $|E_0| < (2\gamma - 1)\lfloor\alpha n\rfloor$（因 $\gamma>\frac{3}{4}$，容错比例严格大于 $\frac{\alpha}{2}$），算法在至多 $O(n)$ 次翻转内必收敛回唯一正确码字；因每步至多更新 $d_L d_R=O(1)$ 个相邻变量计数，维护待翻转队列时总时间为严格线性 $O(n)$。
 
 **证明.** 首先建立**唯一邻域引理**：对任意非空子集 $S\subseteq L$ 且 $|S|\le \alpha n$，记 $U(S)\subseteq N(S)$ 为在 $S$ 中恰有唯一邻居的右部节点集合。所有从 $S$ 出发的 $d_L|S|$ 条边中，指向 $U(S)$ 的各占 $1$ 条，指向 $N(S)\setminus U(S)$ 的每个节点至少占 $2$ 条，故
 
@@ -403,7 +403,7 @@ $$
 
 (1) 任取非零向量 $x\in\mathbb{F}_2^n$，记支集 $S\coloneqq\operatorname{supp}(x)$。若 $1\le |S|\le \alpha n$，因 $\gamma>\frac{3}{4}>\frac{1}{2}$，由 (18.11) 有 $|U(S)| > 0$。任取 $c\in U(S)$，因 $c$ 在 $S$ 中仅连有唯一非零位，校验节点 $c$ 的模 $2$ 奇偶和必为 $1$（不满足），故 $x\notin C$，证得 $d(C) > \alpha n$。
 
-(2) 由线性性不妨设发送全零码字，记第 $t$ 步后受损坐标集合为 $S_t\subseteq L$（初始 $|S_0|=|E_0|<(2\gamma-1)\lfloor\alpha n\rfloor$），当前不满足校验数为 $u_t$。每执行一次翻转，所选节点关联的不满足校验数 $>d_L/2$ 而满足校验数 $<d_L/2$，翻转后二者互换，故 $u_{t+1}\le u_t - 1$ 严格递减。由此算法至多运行 $u_0 \le d_L|S_0| = O(n)$ 步必然终止（此处每次翻转只需扫描常数 $d_L$ 个邻校验，维护待翻转队列的总代价为 $O(n)$）。
+(2) 由线性性不妨设发送全零码字，记第 $t$ 步后受损坐标集合为 $S_t\subseteq L$（初始 $|S_0|=|E_0|<(2\gamma-1)\lfloor\alpha n\rfloor$），当前不满足校验数为 $u_t$。每执行一次翻转，所选节点关联的不满足校验数 $>d_L/2$ 而满足校验数 $<d_L/2$，翻转后二者互换，故 $u_{t+1}\le u_t - 1$ 严格递减。由此算法至多运行 $u_0 \le d_L|S_0| = O(n)$ 步必然终止（每次翻转切换至多 $d_L$ 个邻校验状态，并更新其关联的至多 $d_L d_R=O(1)$ 个相邻变量节点计数，维护待翻转队列的总代价为 $O(n)$）。
 
 现证全过程始终保持 $|S_t| < \lfloor\alpha n\rfloor$：
 
@@ -519,23 +519,32 @@ def poly_div(num, den):
     return q, a
 
 def solve_mod_p(A, b):
-    n = len(b)
+    m, n = len(A), len(A[0])
     M = [row[:] + [bi % P] for row, bi in zip(A, b)]
+    piv_cols, r = [], 0
     for col in range(n):
-        piv = next(r for r in range(col, n) if M[r][col] != 0)
-        M[col], M[piv] = M[piv], M[col]
-        inv = pow(M[col][col], P - 2, P)
-        M[col] = [x * inv % P for x in M[col]]
-        for r in range(n):
-            if r != col and M[r][col] != 0:
-                f = M[r][col]
-                M[r] = [(x - f * y) % P
-                        for x, y in zip(M[r], M[col])]
-    return [M[i][n] for i in range(n)]
+        if r == m:
+            break
+        piv = next((i for i in range(r, m) if M[i][col]), None)
+        if piv is None:
+            continue
+        M[r], M[piv] = M[piv], M[r]
+        inv = pow(M[r][col], P - 2, P)
+        M[r] = [x * inv % P for x in M[r]]
+        for i in range(m):
+            if i != r and M[i][col]:
+                f = M[i][col]
+                M[i] = [(x - f * y) % P
+                        for x, y in zip(M[i], M[r])]
+        piv_cols.append(col)
+        r += 1
+    x = [0] * n
+    for row_i, pc in enumerate(piv_cols):
+        x[pc] = M[row_i][n]
+    return x
 
 def bw_decode(xs, ys, k, e):
     # Solve $Q(x_i) - y_i E_{low}(x_i) = y_i x_i^e$
-    n = len(xs)
     nq = k + e
     A, rhs = [], []
     for x, y in zip(xs, ys):
@@ -543,7 +552,7 @@ def bw_decode(xs, ys, k, e):
         row += [(-y * pow(x, j, P)) % P for j in range(e)]
         A.append(row)
         rhs.append((y * pow(x, e, P)) % P)
-    sol = solve_mod_p(A[:nq + e], rhs[:nq + e])
+    sol = solve_mod_p(A, rhs)
     Q = sol[:nq]
     E = sol[nq:] + [1]
     f, rem = poly_div(Q, E)

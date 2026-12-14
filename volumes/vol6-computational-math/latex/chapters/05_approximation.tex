@@ -79,9 +79,11 @@
 \begin{proof}
 存在性由有限维空间闭球紧性直接保证：$\cat{P}_n$ 中满足 $\|p\|_\infty \le 2\|f\|_\infty$ 的子集紧致，连续泛函 $p\mapsto\|f-p\|_\infty$ 必在该紧集上达到最小值。
 
-先证\textbf{充分性与唯一性}：设 $p^*\in\cat{P}_n$ 使 $e=f-p^*$ 满足 \eqref{eq:ch5-equiosc}（若 $\|e\|_\infty=0$ 则显然唯一最优）。任取 $q\in\cat{P}_n$ 满足 $\|f-q\|_\infty \le \|e\|_\infty$，记 $r\coloneqq q-p^* = e - (f-q)\in\cat{P}_n$。则在每个等振荡点 $t_j$ 上有 $\sigma(-1)^j r(t_j) = \sigma(-1)^j e(t_j) - \sigma(-1)^j(f(t_j)-q(t_j)) \ge \|e\|_\infty - \|f-q\|_\infty \ge 0$。若 $\|f-q\|_\infty < \|e\|_\infty$，则上述不等式全为严格不等式，$r$ 在 $n+1$ 个开区间 $(t_j,t_{j+1})$ 内各至少有一个根，与 $\deg r\le n$ 矛盾，故 $p^*$ 必为最佳逼近。进一步，若 $\|f-q\|_\infty = \|e\|_\infty$，则由上述同一计重论证，任何使 $r(t_j)=0$ 的内点必使 $r$ 局部不变号（偶数重根，至少 $2$ 重），累计重根数至少为 $n+1$，故 $r\equiv 0$ 即 $q=p^*$，唯一性亦同时证毕。
+先证\textbf{充分性}：设 $p^*\in\cat{P}_n$ 使 $e=f-p^*$ 满足 \eqref{eq:ch5-equiosc}（若 $\|e\|_\infty=0$ 则显然最优）。反证设存在 $q\in\cat{P}_n$ 满足 $\|f-q\|_\infty < \|e\|_\infty$，记 $r\coloneqq q-p^* = e - (f-q)\in\cat{P}_n$。则在每个等振荡点 $t_j$ 上均有 $\sigma(-1)^j r(t_j) = \sigma(-1)^j e(t_j) - \sigma(-1)^j(f(t_j)-q(t_j)) \ge \|e\|_\infty - \|f-q\|_\infty > 0$。于是 $r$ 在 $n+1$ 个开区间 $(t_j,t_{j+1})$ 内各至少有一个根，与 $\deg r\le n$ 矛盾，故 $p^*$ 必为最佳逼近。
 
 再证\textbf{必要性}（反证）：设 $p^*$ 最优且 $E\coloneqq\|e\|_\infty > 0$，但最大交错等振荡点列的长度 $m < n+2$。令 $A_+ \coloneqq \{x: e(x)=E\}$、$A_- \coloneqq \{x: e(x)=-E\}$，由连续性可将 $[-1,1]$ 划分为若干互不相交的相邻闭区间，使交替仅包含 $A_+$ 或 $A_-$ 的极值点，从而可取 $m-1$ 个分离点 $-1 < s_1 < s_2 < \dots < s_{m-1} < 1$（$m-1\le n$），满足在每段内 $e(x)$ 仅能触及 $+E$ 与 $-E$ 之一。令 $h(x) \coloneqq \pm \prod_{r=1}^{m-1}(x-s_r)\in\cat{P}_n$，调整首项符号使 $h$ 在每个极值点处与 $e$ 严格同号。由紧性，存在 $\eta>0$ 使在极值点邻域 $|e(x)|\ge E-\eta$ 上 $e(x)h(x)\ge c_0 > 0$。取充分小的 $\varepsilon>0$，则 $p^* + \varepsilon h\in\cat{P}_n$ 在极值点邻域上严格压低 $|e(x)-\varepsilon h(x)|$，而在其余区域 $|e(x)|+\varepsilon\|h\|_\infty < E$，于是 $\|f-(p^*+\varepsilon h)\|_\infty < E$，与 $p^*$ 最优矛盾。
+
+最后证\textbf{唯一性}：设 $p^*, q\in\cat{P}_n$ 均为最佳一致逼近，误差同为 $E$（$E=0$ 时显然 $p^*=q$）。取中点多项式 $p_m \coloneqq \frac{1}{2}(p^*+q)\in\cat{P}_n$，由三角不等式 $\|f-p_m\|_\infty \le \frac{1}{2}\|f-p^*\|_\infty + \frac{1}{2}\|f-q\|_\infty = E$，故 $p_m$ 亦为最佳逼近。由已证必要性，$f-p_m$ 存在 $n+2$ 个等振荡点 $t_0<\dots<t_{n+1}$ 满足 $f(t_j)-p_m(t_j)=\pm E$。由于 $\frac{1}{2}\bigl(f(t_j)-p^*(t_j)\bigr) + \frac{1}{2}\bigl(f(t_j)-q(t_j)\bigr) = \pm E$ 且两项绝对值均不超过 $E$，两者必同等于 $\pm E$，从而 $(p^*-q)(t_j)=0$（$j=0,\dots,n+1$）。次数不超过 $n$ 的多项式 $p^*-q$ 有 $n+2$ 个互异零点，必恒为零，即 $q=p^*$。
 \end{proof}
 
 实际计算最佳逼近需用 Remez 迭代算法；但在绝大多数科学计算中，直接构造 Chebyshev 节点上的多项式插值几乎与最佳逼近无异。下面通过 Lebesgue 常数与第二类重心公式将插值误差定量化。
@@ -225,17 +227,17 @@
 \begin{theorem}[三项递推关系与正交多项式零点分布]\label{thm:ch5-three-term}\idxtarget{idx:ch5-gaussian-quadrature-node}
 设 $\{p_k\}_{k\ge 0}$ 为正权内积 $\langle\cdot,\cdot\rangle_w$ 下的正交归一多项式族，约定 $p_{-1}\equiv 0,\ \beta_0=0$。则：
 \begin{enumerate}
-  \item \textbf{三项递推}：存在实数 $\alpha_k$ 与正实数 $\beta_k>0$ 使对一切 $k\ge 0$ 成立
+  \item \textbf{三项递推}：存在实数 $\alpha_k$（$k\ge 0$）与正实数 $\beta_k>0$（$k\ge 1$），使对一切 $k\ge 0$ 成立
   \begin{equation}\label{eq:ch5-three-term}
     x\,p_k(x) = \beta_{k+1} p_{k+1}(x) + \alpha_k p_k(x) + \beta_k p_{k-1}(x),
   \end{equation}
-  其中 $\alpha_k = \langle x p_k, p_k\rangle_w$，$\beta_k = \langle x p_k, p_{k-1}\rangle_w > 0$。
+  其中 $\alpha_k = \langle x p_k, p_k\rangle_w$（$k\ge 0$），$\beta_k = \langle x p_k, p_{k-1}\rangle_w > 0$（$k\ge 1$）。
   \item \textbf{单实内零点}：对任意 $n\ge 1$，$p_n(x)$ 在开区间 $(a,b)$ 内恰有 $n$ 个互异的简单实零点（称为\term{高斯节点}）。
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(1) 因 $x p_k\in\cat{P}_{k+1}$，它必可唯一展开为 $x p_k = \sum_{j=0}^{k+1} c_{kj} p_j$，系数 $c_{kj}=\langle x p_k, p_j\rangle_w = \langle p_k, x p_j\rangle_w$。当 $j\le k-2$ 时，$\deg(x p_j) = j+1 \le k-1 < k$，由 $p_k$ 与 $\cat{P}_{k-1}$ 全体正交立得 $c_{kj}=0$。仅余 $j\in\{k-1,k,k+1\}$ 三项，对称性给 $c_{k,k-1}=\langle p_k, x p_{k-1}\rangle_w = c_{k-1,k} \eqqcolon \beta_k$。比较 $x p_{k-1}$ 与 $\beta_k p_k$ 的首项系数（均正），即知 $\beta_k > 0$。
+(1) 因 $x p_k\in\cat{P}_{k+1}$，它必可唯一展开为 $x p_k = \sum_{j=0}^{k+1} c_{kj} p_j$，系数 $c_{kj}=\langle x p_k, p_j\rangle_w = \langle p_k, x p_j\rangle_w$。当 $j\le k-2$ 时，$\deg(x p_j) = j+1 \le k-1 < k$，由 $p_k$ 与 $\cat{P}_{k-1}$ 全体正交立得 $c_{kj}=0$。仅余 $j\in\{k-1,k,k+1\}$ 三项，对称性给 $c_{k,k-1}=\langle p_k, x p_{k-1}\rangle_w = c_{k-1,k} \eqqcolon \beta_k$（$k\ge 1$）。比较 $x p_{k-1}$ 与 $\beta_k p_k$ 的首项系数（均正），即知 $\beta_k > 0$（$k\ge 1$）。
 
 (2) 设 $p_n$ 在开区间 $(a,b)$ 内所有\emph{奇数重}实根为 $r_1,\dots,r_m$（必有 $0\le m\le n$）。构造辅助多项式 $q(x)\coloneqq\prod_{j=1}^m(x-r_j)$（若 $m=0$ 令 $q\equiv 1$）。由于 $q$ 与 $p_n$ 在 $(a,b)$ 内恰在相同的点变号，乘积 $p_n(x)q(x)$ 在 $(a,b)$ 上严格保持同一符号且不恒为零，故 $\langle p_n, q\rangle_w = \int_a^b p_n(x)q(x)w(x)\,\dd x \neq 0$。若 $m < n$，则 $q\in\cat{P}_{n-1}$ 必与 $p_n$ 正交，矛盾。故 $m=n$，即 $p_n$ 的全部 $n$ 个根均落在 $(a,b)$ 内且均为简单实根。
 \end{proof}
@@ -314,7 +316,7 @@
 \end{proof}
 
 \begin{remark}[离散余弦/正弦变换（DCT / DST）与边值谱计算]\label{rem:ch5-dct-dst}
-Chebyshev 节点 $x_j=\cos(j\pi/n)$ 上的展开系数 $c_k$ 与 Clenshaw--Curtis 权重实质上由\textbf{第一类离散余弦变换}（DCT-I）给出：$c_k = \frac{2}{n}\sum_{j=0}^n{}'' f(x_j)\cos(jk\pi/n)$（双撇表示首末项取半权）；而将区间均值采样于半整数节点 $\cos\bigl((j+\frac{1}{2})\pi/N\bigr)$ 时对应 \textbf{DCT-II}（广泛用于图像压缩与齐次 Neumann 边界条件特征基）。对称地，\textbf{第一类离散正弦变换}（DST-I）$y_k = \sum_{j=1}^n x_j\sin\bigl(\frac{jk\pi}{n+1}\bigr)$ 精确对角化第~3 章的一维 Dirichlet Poisson 三对角矩阵 $T_n$。所有 DCT 与 DST 均可通过实偶/奇对称延拓化归为实数 FFT，在 $O(n\log n)$ 时间内稳定求值，从而成为快速谱方法与快速椭圆 Poisson 求解器的基础组件。
+Chebyshev 节点 $x_j=\cos(j\pi/n)$ 上的展开系数 $c_k$ 与 Clenshaw--Curtis 权重实质上由\textbf{第一类离散余弦变换}（DCT-I）给出：$c_k = \frac{2}{n\gamma_k}\sum_{j=0}^n{}'' f(x_j)\cos(jk\pi/n)$（双撇表示首末项取半权，且 $\gamma_0=\gamma_n=2$，其余 $\gamma_k=1$）；而将区间均值采样于半整数节点 $\cos\bigl((j+\frac{1}{2})\pi/N\bigr)$ 时对应 \textbf{DCT-II}（广泛用于图像压缩与齐次 Neumann 边界条件特征基）。对称地，\textbf{第一类离散正弦变换}（DST-I）$y_k = \sum_{j=1}^n x_j\sin\bigl(\frac{jk\pi}{n+1}\bigr)$ 精确对角化第~3 章的一维 Dirichlet Poisson 三对角矩阵 $T_n$。所有 DCT 与 DST 均可通过实偶/奇对称延拓化归为实数 FFT，在 $O(n\log n)$ 时间内稳定求值，从而成为快速谱方法与快速椭圆 Poisson 求解器的基础组件。
 \end{remark}
 
 表~\ref{tab:ch5-quad-compare} 概括了三类主要一维数值求积公式的核心特性。

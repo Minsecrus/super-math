@@ -27,7 +27,7 @@
 
 ### 三、记号与约定
 
-- **渐近与组合**：采用标准 Bachmann–Landau 记号 $O, \Omega, \Theta, o, \omega$；$[n]=\{1,\dots,n\}$；$[z^n]A(z)$ 表示形式级数 $A(z)$ 中 $z^n$ 的系数；$\log$ 无下标时默认以 $2$ 为底，$\ln$ 为自然对数。
+- **渐近与组合**：采用标准 Bachmann–Landau 记号 $O, \Omega, \Theta, o, \omega$；$[n]=\{1,\dots,n\}$；$[z^n]A(z)$ 表示形式级数 $A(z)$ 中 $z^n$ 的系数；$\log$ 无下标时默认以 $2$ 为底（形式幂级数中的 $\log$ 表形式自然对数），$\ln$ 为自然对数。
 - **概率与图**：$\mathbb{P}[\cdot], \mathbb{E}[\cdot], \operatorname{Var}[\cdot]$ 表概率、期望与方差；无向简单图 $G=(V,E)$ 的邻接矩阵为 $A$，未归一化与归一化 Laplacian 分别为 $L=D-A$ 与 $\mathcal{L}=I-D^{-1/2}AD^{-1/2}$。
 - **复杂度与电路**：复杂度类统一用无衬线体（如 $\mathsf{P}$, $\mathsf{NP}$, $\mathsf{PSPACE}$, $\mathsf{BPP}$, $\mathsf{IP}$, $\mathsf{BQP}$, $\sharpP$, $\mathsf{VP}$, $\mathsf{VNP}$, $\mathsf{P}/\mathsf{poly}$）；$\operatorname{negl}(\lambda)$ 表安全参数 $\lambda$ 的可忽略函数。
 - **量子与有限域**：$\ket{\psi}, \bra{\psi}, \braket{\phi}{\psi}$ 为 Dirac 记号，密度矩阵 $\rho$ 满足 $\rho\succeq 0$ 与 $\operatorname{Tr}(\rho)=1$；$\mathbb{F}_q$ 表 $q$ 元有限域；欧氏格 $\Lambda=\mathcal{L}(B)\subset{\mathbb{R}}^n$ 的基本体积记为 $\det(\Lambda)$。

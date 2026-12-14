@@ -238,7 +238,7 @@ Cramér 定理处于大偏差理论的“第一层级”（样本均值）；将
 >       \end{cases}
 > $$
 >
->     即对任意闭集 $F \subseteq \mathcal{P}(E)$ 与开集 $G \subseteq \mathcal{P}(E)$ 均有 $\limsup \frac{1}{n}\ln\mathbb{P}(L_n \in F) \le -\inf_F I_{\mathrm{Sanov}}$ 及 $\liminf \frac{1}{n}\ln\mathbb{P}(L_n \in G) \ge -\inf_G I_{\mathrm{Sanov}}$（借压缩原理 $L_n \mapsto \int x\,\mathrm{d} L_n = \bar{X}_n$，立可还原定理 19.7：$I(a) = \inf\{D_{\mathrm{KL}}(\nu\|\mu) \mid \int x\,\mathrm{d}\nu = a\}$）。
+>     即对任意闭集 $F \subseteq \mathcal{P}(E)$ 与开集 $G \subseteq \mathcal{P}(E)$ 均有 $\limsup \frac{1}{n}\ln\mathbb{P}(L_n \in F) \le -\inf_F I_{\mathrm{Sanov}}$ 及 $\liminf \frac{1}{n}\ln\mathbb{P}(L_n \in G) \ge -\inf_G I_{\mathrm{Sanov}}$（当 $X_1$ 有界时，$\nu \mapsto \int x\,\mathrm{d}\nu$ 在弱拓扑下连续，借压缩原理 $L_n \mapsto \int x\,\mathrm{d} L_n = \bar{X}_n$ 立可还原定理 19.7：$I(a) = \inf\{D_{\mathrm{KL}}(\nu\|\mu) \mid \int x\,\mathrm{d}\nu = a\}$；一般满足指数矩条件的无界情形可经截断的指数逼近导出）。
 > 2. **Freidlin–Wentzell 小噪声扩散大偏差**：考察第 21 章中的小噪声随机微分方程 $\mathrm{d} X^\varepsilon_t = b(X^\varepsilon_t)\,\mathrm{d} t + \sqrt{\varepsilon}\,\mathrm{d} B_t$（$X^\varepsilon_0 = x_0 \in \mathbb{R}^d$，$b$ 全局 Lipschitz）。当 $\varepsilon \to 0^+$ 时，路径 $X^\varepsilon$ 的分布在 $C([0, T]; \mathbb{R}^d)$（配一致范数）上以速率 $\varepsilon^{-1}$ 满足大偏差原理，作用量速率函数为
 >
 > $$

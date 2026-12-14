@@ -187,7 +187,7 @@ $$
 $$
 
     不难证明 $\|\Lambda_N\|_{C(\mathbb{T})^*} = \|D_N\|_{L^1(\mathbb{T})} = \frac{4}{\pi^2}\ln N + O(1) \to \infty$（见习题 11.6 数值验证）。若每个连续周期函数的 Fourier 级数都在 $0$ 点收敛，则 $\{\Lambda_N\}$ 逐点有界，与定理 11.5 矛盾。事实上，令开集 $U_k = \{f \in C(\mathbb{T}) \mid \sup_N |\Lambda_N(f)| > k\}$，上述论证结合 Baire 纲表明 $\bigcap_{k=1}^\infty U_k$ 在 $C(\mathbb{T})$ 中构成稠密 $G_\delta$ 残差集，表明**绝大多数连续函数的 Fourier 级数在原点发散**。
-3. **Runge 等距插值发散**（呼应第 2.4 节）：类似地，等距节点 Lagrange 插值算子 $P_n : C([0,1]) \to C([0,1])$ 的算子范数（Lebesgue 常数）按 $\Lambda_n \sim \frac{2^n}{e\,n\ln n}$ 呈指数增长，故由一致有界性原理必存在连续函数使其等距插值一致发散。
+3. **Runge 等距插值发散**（呼应第 2.4 节）：类似地，$n + 1$ 个等距节点上的 $n$ 次 Lagrange 插值算子 $P_n : C([0,1]) \to C([0,1])$ 的算子范数（Lebesgue 常数）按 $\Lambda_n \sim \frac{2^{n+1}}{e\,n\ln n}$ 呈指数增长，故由一致有界性原理必存在连续函数使其等距插值一致发散。
 
 ### 11.2.2 开映射定理、有界逆定理与闭图像定理
 

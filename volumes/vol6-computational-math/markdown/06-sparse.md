@@ -125,7 +125,7 @@ $$
 >     \langle \psi_{j,k},\, \widetilde{\psi}_{j',k'}\rangle = \delta_{jj'}\delta_{kk'}
 > $$
 >
->   （离散滤波器等价于 $\sum_k h_k \widetilde{h}_{k-2m}=\delta_{0m}$ 且 $g_k = (-1)^k\widetilde{h}_{1-k},\ \widetilde{g}_k=(-1)^k h_{1-k}$）。双正交性允许分析与合成小波独立分配消失矩与光滑度，并同时实现紧支性与精确对称（如双正交 CDF 5/3 与 9/7 样条小波）。
+>   （离散滤波器须满足双正交必要条件 $\sum_k h_k \widetilde{h}_{k-2m}=\delta_{0m}$，并常取典范高通配对 $g_k = (-1)^k\widetilde{h}_{1-k},\ \widetilde{g}_k=(-1)^k h_{1-k}$，可差偶数平移或互逆缩放；由滤波器反推 $L^2$ 双正交还需满足 Cohen 谱条件）。双正交性允许分析与合成小波独立分配消失矩与光滑度，并同时实现紧支性与精确对称（如双正交 CDF 5/3 与 9/7 样条小波）。
 > 2. **提升格式**（lifting scheme）：直接于时域/空间域分三步原地构造任意有限长双正交小波分解：
 >
 > - **分裂**（Split）：将信号按偶奇下标拆分为 $s_k^{(0)} = x_{2k}$ 与 $d_k^{(0)} = x_{2k+1}$；
@@ -221,17 +221,19 @@ $$
 > \mathcal{J}(f) \coloneqq \mathcal{L}\bigl(f(x_1),\dots,f(x_n)\bigr) + \Omega(\|f\|_{\mathcal{H}}) \tag{6.7}
 > $$
 >
-> 在 $\mathcal{H}$ 上存在极小值点 $f^*$，则 $f^*$ 必属于有限维子空间 $\mathcal{H}_D \coloneqq \operatorname{span}\{k(\cdot,x_1),\dots,k(\cdot,x_n)\}$，即存在 $\alpha\in{\mathbb{R}}^n$ 使
+> 在 $\mathcal{H}$ 上存在有限值极小值点 $f^*$（即 $\mathcal{J}(f^*)<\infty$），则 $f^*$ 必属于有限维子空间 $\mathcal{H}_D \coloneqq \operatorname{span}\{k(\cdot,x_1),\dots,k(\cdot,x_n)\}$，即存在 $\alpha\in{\mathbb{R}}^n$ 使
 >
 > $$
 > f^*(x) = \sum_{i=1}^n \alpha_i\,k(x, x_i).
 > $$
 >
-> 特别地，对**核岭回归** $\min_{f\in\mathcal{H}}\bigl\{\sum_{i=1}^n(f(x_i)-y_i)^2 + \lambda\|f\|_{\mathcal{H}}^2\bigr\}$（$\lambda>0$），记 Gram 矩阵 $K_{ij}=k(x_i,x_j)$，其唯一最优解的系数向量精确满足线性方程组
+> 特别地，对**核岭回归** $\min_{f\in\mathcal{H}}\bigl\{\sum_{i=1}^n(f(x_i)-y_i)^2 + \lambda\|f\|_{\mathcal{H}}^2\bigr\}$（$\lambda>0$），记 Gram 矩阵 $K_{ij}=k(x_i,x_j)$，其唯一最优解可由线性方程组
 >
 > $$
-> (K + \lambda I_n)\,\alpha = y. \tag{6.8}
+> (K + \lambda I_n)\,\alpha = y \tag{6.8}
 > $$
+>
+> 的唯一解 $\alpha$ 给出。
 
 **证明.** 由于 $\mathcal{H}_D$ 是 Hilbert 空间 $\mathcal{H}$ 的有限维（故闭）子空间，任意 $f\in\mathcal{H}$ 均可唯一正交分解为 $f = f_D + f_\perp$，其中 $f_D\in\mathcal{H}_D$、$f_\perp\in\mathcal{H}_D^\perp$。对每个训练样本 $x_i$，由再生性质及 $k(\cdot,x_i)\in\mathcal{H}_D$ 得
 
@@ -248,7 +250,7 @@ $$
   \ge \mathcal{J}(f_D),
 $$
 
-且等号当且仅当 $\|f_\perp\|_{\mathcal{H}}=0$（即 $f_\perp = 0$）时成立。故任何全局极小值点 $f^*$ 必满足 $f^*=f_D\in\mathcal{H}_D$。
+且当 $\mathcal{J}(f)<\infty$ 时等号当且仅当 $\|f_\perp\|_{\mathcal{H}}=0$（即 $f_\perp = 0$）时成立。故任何有限值全局极小值点 $f^*$ 必满足 $f^*=f_D\in\mathcal{H}_D$。
 
 代入 $f=\sum_{i=1}^n\alpha_i k(\cdot,x_i)$ 至核岭回归目标：样本预测向量为 $K\alpha$，RKHS 范数平方为 $\|f\|_{\mathcal{H}}^2 = \alpha^T K\alpha$，故目标化为二次函数 $\Phi(\alpha) \coloneqq \|K\alpha - y\|_2^2 + \lambda \alpha^T K\alpha$。对其求梯度并置零得
 
@@ -284,26 +286,22 @@ $$
 > \|f - f_m\|_{L^2(\mu)} \le \frac{R\,\|f\|_{\mathcal{B}}}{\sqrt{m}}. \tag{6.9}
 > $$
 
-**证明.** 对任意 $\varepsilon>0$，由下确界定义存在符号测度 $\nu$ 表出 $f$ 且全变差 $B \coloneqq \int_\Theta |\mathrm{d}\nu(\theta)| \le \|f\|_{\mathcal{B}} + \varepsilon$（若 $B=0$ 则 $f\equiv 0$ 结论平凡）。利用 Jordan–Radon–Nikodym 分解写出 $\mathrm{d}\nu(\theta) = B\,s(\theta)\,\mathrm{d}\pi(\theta)$，其中 $s(\theta)\in\{+1,-1\}$ 为密度符号，而 $\pi \coloneqq |\nu|/B$ 为 $\Theta$ 上的概率测度。于是 $f$ 可改写为期望形式：
+**证明.** 若 $\|f\|_{L^2(\mu)}=0$，取 $c_1=\cdots=c_m=0$ 结论平凡。下设 $\|f\|_{L^2(\mu)}>0$，由 Minkowski 积分不等式知 $\|f\|_{L^2(\mu)}\le R\|f\|_{\mathcal{B}}$，故 $\|f\|_{\mathcal{B}}>0$。由下确界定义，存在符号测度 $\nu$ 表出 $f$ 且全变差满足 $B \coloneqq \int_\Theta |\mathrm{d}\nu(\theta)| \le (1 + m^{-1/2})\|f\|_{\mathcal{B}}$。利用 Jordan–Radon–Nikodym 分解写出 $\mathrm{d}\nu(\theta) = B\,s(\theta)\,\mathrm{d}\pi(\theta)$，其中 $s(\theta)\in\{+1,-1\}$ 为密度符号，$\pi \coloneqq |\nu|/B$ 为 $\Theta$ 上的概率测度，于是 $f(x) = \mathbb{E}_{\theta\sim\pi}\bigl[B\,s(\theta)\,\phi_\theta(x)\bigr]$。
 
-$$
-f(x) = \mathbb{E}_{\theta\sim\pi}\bigl[B\,s(\theta)\,\phi_\theta(x)\bigr].
-$$
-
-独立同分布抽取 $\theta_1,\dots,\theta_m\sim\pi$，构造随机经验均值 $F_m(x) \coloneqq \frac{1}{m}\sum_{j=1}^m Z_j(x)$，其中 $Z_j(x) \coloneqq B\,s(\theta_j)\phi_{\theta_j}(x)$ 满足 $\mathbb{E}[Z_j(x)]=f(x)$ 与权重总和 $\sum_{j=1}^m |B s(\theta_j)/m| = B$。利用 Fubini 定理交换空间积分与随机抽样期望，并由 $Z_1,\dots,Z_m$ 的独立同分布性消去全部交叉项：
+令缩放因子 $\lambda \coloneqq \|f\|_{\mathcal{B}}/B \in (0,1]$，由 $B\le (1+m^{-1/2})\|f\|_{\mathcal{B}}$ 得 $1-\lambda = \frac{B-\|f\|_{\mathcal{B}}}{B} \le \frac{\lambda}{\sqrt{m}}$，即 $(1-\lambda)^2 - \frac{\lambda^2}{m} \le 0$。独立同分布抽取 $\theta_1,\dots,\theta_m\sim\pi$，记 $Z_j(x)\coloneqq B\,s(\theta_j)\phi_{\theta_j}(x)$，并构造缩放随机逼近 $\widetilde{F}_m(x) \coloneqq \frac{\lambda}{m}\sum_{j=1}^m Z_j(x) = \sum_{j=1}^m c_j\phi_{\theta_j}(x)$，其中 $c_j \coloneqq \frac{\|f\|_{\mathcal{B}}s(\theta_j)}{m}$ 恒满足 $\sum_{j=1}^m |c_j| = \|f\|_{\mathcal{B}}$ 且 $\mathbb{E}[\widetilde{F}_m(x)] = \lambda f(x)$。由偏差–方差分解、Fubini 定理与 $\operatorname{Var}(Z_1(x)) = \mathbb{E}[Z_1(x)^2] - f(x)^2$ 得
 
 $$
 \begin{aligned}
-\mathbb{E}\bigl[\|F_m - f\|_{L^2(\mu)}^2\bigr]
-  &= \int_{\mathcal{X}} \mathbb{E}\Bigl[\Bigl(\frac{1}{m}\sum_{j=1}^m\bigl(Z_j(x)-f(x)\bigr)\Bigr)^2\Bigr]\mathrm{d}\mu(x) \\
-  &= \frac{1}{m}\int_{\mathcal{X}} \operatorname{Var}\bigl(Z_1(x)\bigr)\,\mathrm{d}\mu(x)
-   \le \frac{1}{m}\int_{\mathcal{X}} \mathbb{E}\bigl[Z_1(x)^2\bigr]\,\mathrm{d}\mu(x) \\
-  &= \frac{B^2}{m}\,\mathbb{E}_{\theta\sim\pi}\bigl[\|\phi_\theta\|_{L^2(\mu)}^2\bigr]
-   \le \frac{R^2 B^2}{m}.
+\mathbb{E}\bigl[\|\widetilde{F}_m - f\|_{L^2(\mu)}^2\bigr]
+  &= \int_{\mathcal{X}} \Bigl((1-\lambda)^2 f(x)^2
+     + \frac{\lambda^2}{m}\operatorname{Var}\bigl(Z_1(x)\bigr)\Bigr)\mathrm{d}\mu(x) \\
+  &= \Bigl((1-\lambda)^2 - \frac{\lambda^2}{m}\Bigr)\|f\|_{L^2(\mu)}^2 \\
+  &\quad + \frac{\lambda^2 B^2}{m}\,\mathbb{E}_{\theta\sim\pi}\bigl[\|\phi_\theta\|_{L^2(\mu)}^2\bigr]
+   \le \frac{R^2\|f\|_{\mathcal{B}}^2}{m}.
 \end{aligned}
 $$
 
-既然随机非负量 $\|F_m-f\|_{L^2(\mu)}^2$ 的期望不超过 $\frac{R^2 B^2}{m}$，必存在至少一个确定性样本实现 $(\theta_1,\dots,\theta_m)$ 使 $\|f_m-f\|_{L^2(\mu)} \le \frac{RB}{\sqrt{m}}$。令 $\varepsilon\to 0^+$（或在紧集 $\Theta$ 上取极限）即得 (6.9)。 $\blacksquare$
+既然非负随机量 $\|\widetilde{F}_m-f\|_{L^2(\mu)}^2$ 的期望不超过 $\frac{R^2\|f\|_{\mathcal{B}}^2}{m}$，必存在确定性样本实现 $(\theta_1,\dots,\theta_m)\in\Theta^m$ 使 $f_m$ 同时满足 $\sum_{j=1}^m |c_j| = \|f\|_{\mathcal{B}}$ 与 (6.9)。 $\blacksquare$
 
 定理 6.13 清晰地解释了自适应特征选取的优势：速率 $O(m^{-1/2})$ 的指数完全独立于维数 $d$；维数复杂性并未凭空消失，而是被严格封装在常数 $\|f\|_{\mathcal{B}}$ 之中（例如对 Fourier 空间函数，只要一阶频谱矩 $\int_{{\mathbb{R}}^d}\|\omega\|_2|\widehat{f}(\omega)|\,\mathrm{d}\omega < \infty$，Barron 范数即有界）。
 
@@ -403,7 +401,7 @@ $$
 
 （必要性）设每个 $s$-稀疏向量均被 (6.10) 唯一恢复。任取非零 $h\in\ker(A)\setminus\{0\}$ 及任意 $|S|\le s$。令 $x \coloneqq h_S\in\Sigma_s$，并取候选向量 $z \coloneqq -h_{S^c}$。因 $x - z = h_S + h_{S^c} = h\in\ker(A)$，有 $Az = Ax$；又 $h\neq 0$ 迫使 $z\neq x$（若 $z=x$ 则 $h_S=-h_{S^c}$ 在不相交支集上只能全零）。由 $x$ 的唯一最优性必有 $\|h_S\|_1 = \|x\|_1 < \|z\|_1 = \|h_{S^c}\|_1$，即 NSP 成立。 $\blacksquare$
 
-若只需针对某一个给定信号 $x$ 检验最优性，无需验证全局 NSP，只需构造一个**对偶唯一性证书** $w\in{\mathbb{R}}^m$ 满足 $A_S^T w = \operatorname{sgn}(x_S)$ 且 $\|A_{S^c}^T w\|_\infty < 1$（见习题 6.4）。然而验证确定性矩阵的 NSP 通常不可行；RIP 提供了可被高维随机矩阵概率验证的强几何充分条件。先证明支集不相交的向量在 RIP 算子下保持近似正交。
+若只需针对某一个给定信号 $x$（支集为 $S$ 且子矩阵 $A_S$ 列满秩）检验唯一最优性，无需验证全局 NSP，只需构造一个**对偶唯一性证书** $w\in{\mathbb{R}}^m$ 满足 $A_S^T w = \operatorname{sgn}(x_S)$ 且 $\|A_{S^c}^T w\|_\infty < 1$（见习题 6.4）。然而验证确定性矩阵的 NSP 通常不可行；RIP 提供了可被高维随机矩阵概率验证的强几何充分条件。先证明支集不相交的向量在 RIP 算子下保持近似正交。
 
 > [!IMPORTANT] 引理 6.18（RIP 极化近正交引理）
 > 设 $A$ 满足 $s+t$ 阶 RIP 且常数为 $\delta_{s+t}$。对任意支集不相交的向量 $u\in\Sigma_s$ 与 $v\in\Sigma_t$（$\operatorname{supp}(u)\cap\operatorname{supp}(v)=\emptyset$），必有
@@ -670,7 +668,7 @@ ADMM BP phase transition (n=64, 15 trials):
 
 ## 本章习题
 
-1. **6.1** **[基础]**  对四点信号 $x=(2,2,5,5)^T$ 手工执行两层标准正交 Haar 变换，并验证总 $\ell_2$ 能量守恒；再用式 (6.3) 显式检验 Daubechies-4 高通滤波器满足一阶与二阶离散消失矩 $\sum_{k=0}^3 g_k=0$ 及 $\sum_{k=0}^3 k g_k=0$。
+1. **6.1** **[基础]**  对四点信号 $x=(2,2,5,5)^T$ 手工执行两层标准正交 Haar 变换，并验证总 $\ell_2$ 能量守恒；再用式 (6.3) 显式检验 Daubechies-4 高通滤波器满足零阶与一阶离散消失矩 $\sum_{k=0}^3 g_k=0$ 及 $\sum_{k=0}^3 k g_k=0$。
 2. **6.2** **[基础]**  证明基追踪问题 (6.10) 等价于标准线性规划 $\min_{u,v\ge 0}\mathbf{1}^T(u+v)$ 满足 $A(u-v)=y$，并证明任意最优解必满足互补条件 $u_i v_i = 0$（$i=1,\dots,n$）。
 3. **6.3** **[进阶]**  证明若 $A\in{\mathbb{R}}^{m\times n}$ 满足 $2s$ 阶 RIP 且 $\delta_{2s}<1$，则任意两个不同的 $s$-稀疏向量必产生不同测量值（即 $\ell_0$ 唯一性）；再以三列矩阵 $a_1=(\frac{1}{5},\frac{1}{5})^T,\ a_2=(\frac{1}{2},0)^T,\ a_3=(0,\frac{1}{2})^T$ 构造反例，证明即便满足 $\delta_2<1$，基追踪仍可能无法恢复 $1$-稀疏向量 $e_1$。
 4. **6.4** **[进阶]**  证明**对偶唯一性证书**判据：设 $x\in{\mathbb{R}}^n$ 的支集为 $S$ 且子矩阵 $A_S$ 列满秩。若存在对偶向量 $w\in{\mathbb{R}}^m$ 满足 $A_S^T w = \operatorname{sgn}(x_S)$ 且 $\|A_{S^c}^T w\|_\infty < 1$，则 $x$ 是基追踪 (6.10) 的唯一全局最优解；并用该判据直接验证 $A=\begin{pmatrix}1 & 0 & 1/3 \\ 0 & 1 & 1/3\end{pmatrix}$ 下 $x=(2,-1,0)^T$ 的唯一恢复性。

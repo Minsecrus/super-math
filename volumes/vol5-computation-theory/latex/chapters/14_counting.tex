@@ -30,7 +30,7 @@
 \end{enumerate}
 \end{definition}
 
-由于第~12 章中 Cook--Levin 定理将非确定性图灵机的每条接受计算历史一对一地编码为布尔公式的满足赋值，因此计算布尔公式满足赋值个数的问题 $\mathsf{\#SAT}$ 乃至 $\mathsf{\#3SAT}$ 在保数归约下均是 $\sharpP$-完全的。然而，$\sharpP$-完全性并不要求对应的判定问题本身困难；矩阵的积和式便是最著名的例证。
+由于第~12 章中 Cook--Levin 定理将非确定性图灵机的每条接受计算历史（对确定验证器即每个合法见证）一对一地编码为布尔公式的满足赋值（化为 3CNF 时须改用双向等价 Tseitin 约束 $y\leftrightarrow(\ell_1\lor\ell_2)$ 替代第~12 章的单向拆分以保证辅助变元取值唯一），因此计算布尔公式满足赋值个数的问题 $\mathsf{\#SAT}$ 乃至 $\mathsf{\#3SAT}$ 在保数归约下均是 $\sharpP$-完全的。然而，$\sharpP$-完全性并不要求对应的判定问题本身困难；矩阵的积和式便是最著名的例证。
 
 \begin{definition}[积和式、有向圈覆盖与完美匹配]\label{def:ch14-permanent}\idxtarget{idx:ch14-permanent}\idxtarget{idx:ch14-perfect-matching}\idxtarget{idx:ch14-counting}
 设 $R$ 为含幺交换环，$A=(a_{ij})_{1\le i,j\le n}\in R^{n\times n}$。定义 $A$ 的\term{积和式}（permanent）为
@@ -104,11 +104,11 @@
 \end{itemize}
 由此，凡未被抵消的圈覆盖必在每个文字耦合处满足“子句外边未选 $\iff$ 变量对应文字取真”。结合子句部件必须至少漏掉一条外边的性质，有效圈覆盖与 $\varphi$ 的满足赋值一一对应，且因共有 $3m$ 个异或耦合部件，每个满足赋值恰好贡献 $4^{3m}$，故 $\perm(G')=4^{3m}\cdot\#\varphi$。
 
-\emph{第二阶段：化为非负零一矩阵}。设 $G'$ 有 $N$ 个顶点（$N=\poly(n,m)$）。先将权为 $2,3$ 的正边替换为对应条数的平行边；对每条平行边插入一个带权 $1$ 自环的细分顶点即可消除重边而不改变圈覆盖总权。为消去权 $-1$，注意 $|\perm(G')|\le N! < 2^{L-1}$（取 $L\coloneqq N^2+2$ 即可对所有 $N\ge 2$ 成立）。将图中每条权 $-1$ 的边替换为权 $2^L$ 的边，再把每条权 $2^L$ 的边拆成 $L$ 条串联的权 $2$ 边（每个中间串联顶点附权 $1$ 自环），并将每条权 $2$ 边化为两条细分平行边，便在多项式规模内得到无权简单有向图（即零一矩阵）$A$。因为 $2^L\equiv -1\pmod{2^L+1}$，有
+\emph{第二阶段：化为非负零一矩阵}。设 $G'$ 有 $N$ 个顶点（$N=\poly(n,m)$）。先将权为 $2,3$ 的正边替换为对应条数的平行边；对每条平行边插入一个带权 $1$ 自环的细分顶点即可消除重边而不改变圈覆盖总权。为消去权 $-1$，注意 $G'$ 边权绝对值至多为 $3$，故 $|\perm(G')|\le 3^N N! < 2^{L-1}$（取 $L\coloneqq N^2+2$ 即可对所有 $N\ge 2$ 成立）。将图中每条权 $-1$ 的边替换为权 $2^L$ 的边，再把每条权 $2^L$ 的边拆成 $L$ 条串联的权 $2$ 边（每个中间串联顶点附权 $1$ 自环），并将每条权 $2$ 边化为两条细分平行边，便在多项式规模内得到无权简单有向图（即零一矩阵）$A$。因为 $2^L\equiv -1\pmod{2^L+1}$，有
 \[
   \perm(A) \equiv \perm(G') \pmod{2^L+1}.
 \]
-向零一积和式预言机查询 $\perm(A)$，将其模 $2^L+1$ 归约到对称剩余系 $(-2^{L-1}, 2^{L-1}]$ 即唯一恢复 $\perm(G')$，再除以 $4^{3m}$ 便得 $\#\varphi$。
+向零一积和式预言机查询 $\perm(A)$，将其模 $2^L+1$ 归约到对称剩余系 $[-2^{L-1}, 2^{L-1}]$ 即唯一恢复 $\perm(G')$，再除以 $4^{3m}$ 便得 $\#\varphi$。
 \end{proof}
 
 \begin{example}[判定易而计数难的反差：匹配与 $\mathsf{2SAT}$]\label{ex:ch14-decision-vs-counting}
@@ -181,14 +181,14 @@ $\oplus\cP$ 具有极佳的代数封闭性：对变量不相交的公式 $\phi(x
 \begin{proof}
 任取 $L\in\Sigma_c^p\subseteq\cPH$，其输入 $x$ 可多项式时间规约为带 $c$ 层交替量词的布尔公式 $\Psi$（设各层变量总长 $\le n$）。证明分两步完成。
 
-\emph{第一步：随机归约 $\cPH$ 至 $\oplus\cP$（单侧误差归约）}。对任意存在量词子式 $\exists y\in\{0,1\}^\ell\,\phi(z,y)$，独立抽取 $t$ 组 $(k_j,h_j)$（每组均匀选 $k_j\in\{2,\dots,\ell+1\}$ 与 $h_j\sim\mathcal{H}_{\ell,k_j}$）。由引理~\ref{lem:ch14-vv}，若固定 $z$ 使解集 $S_z\coloneqq\{y:\phi(z,y)=1\}$ 非空，则单次试验满足 $\bigoplus_y\bigl(\phi(z,y)\land(h_j(y)=0^{k_j})\bigr)$ 的概率 $\ge \frac{1}{8\ell}$；令
+\emph{第一步：随机归约 $\cPH$ 至 $\oplus\cP$（双侧有界误差归约）}。对任意存在量词子式 $\exists y\in\{0,1\}^\ell\,\phi(z,y)$，独立抽取 $t$ 组 $(k_j,h_j)$（每组均匀选 $k_j\in\{2,\dots,\ell+1\}$ 与 $h_j\sim\mathcal{H}_{\ell,k_j}$）。由引理~\ref{lem:ch14-vv}，若固定 $z$ 使解集 $S_z\coloneqq\{y:\phi(z,y)=1\}$ 非空，则单次试验满足 $\bigoplus_y\bigl(\phi(z,y)\land(h_j(y)=0^{k_j})\bigr)$ 的概率 $\ge \frac{1}{8\ell}$；令
 \[
   \theta(z) \coloneqq \bigvee_{j=1}^{t}\bigoplus_{y}\bigl(\phi(z,y)\land (h_j(y)=0^{k_j})\bigr).
 \]
-当 $S_z=\emptyset$ 时 $\theta(z)$ 恒为假；当 $S_z\neq\emptyset$ 时，全部 $t$ 次试验皆失败的概率至多 $(1-\frac{1}{8\ell})^t \le e^{-t/(8\ell)}$。取 $t=\lceil 8\ell(n+\ln(10c))\rceil=\poly(n)$，按并集界可知以至少 $1-\frac{1}{10c}$ 的概率，对\emph{所有} $z\in\{0,1\}^n$ 同时成立 $\theta(z)\equiv\exists y\,\phi(z,y)$。利用 $\oplus\cP$ 对 $\neg,\land,\lor$ 的代数封闭性，可将 $t$ 路析取 $\theta(z)$ 改写为单个 $\oplus$ 量词，进而把内层 $\forall$（经由 $\forall=\neg\exists\neg$）或 $\exists$ 逐层消去。对 $c$ 层交替量词归纳 $c$ 次后（$c$ 为常数，每次放大规模仅增多项式倍），得到多项式时间随机算法 $M(x,r)$（使用 $m=\poly(n)$ 个随机比特 $r\in\{0,1\}^m$）输出无量词公式 $\psi_{x,r}$，满足：
+当 $S_z=\emptyset$ 时 $\theta(z)$ 恒为假；当 $S_z\neq\emptyset$ 时，全部 $t$ 次试验皆失败的概率至多 $(1-\frac{1}{8\ell})^t \le e^{-t/(8\ell)}$。取 $t=\lceil 8\ell(n+\ln(10c))\rceil=\poly(n)$，按并集界可知以至少 $1-\frac{1}{10c}$ 的概率，对\emph{所有} $z\in\{0,1\}^n$ 同时成立 $\theta(z)\equiv\exists y\,\phi(z,y)$。利用 $\oplus\cP$ 对 $\neg,\land,\lor$ 的代数封闭性，可将 $t$ 路析取 $\theta(z)$ 改写为单个 $\oplus$ 量词，进而把内层 $\forall$（经由 $\forall=\neg\exists\neg$，注意取反使误差转为双侧）或 $\exists$ 逐层消去。对 $c$ 层交替量词归纳 $c$ 次后（$c$ 为常数，每次放大规模仅增多项式倍，总错误率至多 $c\cdot\frac{1}{10c}=\frac{1}{10}<\frac13$），得到多项式时间随机算法 $M(x,r)$（使用 $m=\poly(n)$ 个随机比特 $r\in\{0,1\}^m$）输出无量词公式 $\psi_{x,r}$，满足：
 \begin{itemize}
   \item 若 $x\in L$，则 $\Prob_r[\#\psi_{x,r}\equiv 1\pmod 2]\ge \tfrac23$；
-  \item 若 $x\notin L$，则对一切 $r\in\{0,1\}^m$ 均有 $\#\psi_{x,r}\equiv 0\pmod 2$。
+  \item 若 $x\notin L$，则 $\Prob_r[\#\psi_{x,r}\equiv 1\pmod 2]\le \tfrac13$。
 \end{itemize}
 
 \emph{第二步：Toda 多项式模幂放大与去随机化}。考察整系数正系数多项式
@@ -215,11 +215,11 @@ $\oplus\cP$ 具有极佳的代数封闭性：对变量不相交的公式 $\phi(x
 \[
   \#\Theta_x = \sum_{r\in\{0,1\}^m} \#\psi^*_{x,r}.
 \]
-若 $x\notin L$，则每项皆同余于 $0\pmod{2^{m+1}}$，故 $\#\Theta_x\equiv 0\pmod{2^{m+1}}$。若 $x\in L$，设使 $\#\psi_{x,r}$ 为奇数的随机串有 $K$ 个，则 $\frac23\cdot 2^m\le K\le 2^m$，于是
+记 $K \coloneqq \bigl|\{r\in\{0,1\}^m : \#\psi_{x,r}\equiv 1\pmod 2\}\bigr|\in\{0,1,\dots,2^m\}$，则无论 $x\in L$ 否皆有
 \[
   \#\Theta_x \equiv -K \pmod{2^{m+1}}.
 \]
-因为 $0 < K \le 2^m < 2^{m+1}$，必有 $\#\Theta_x\not\equiv 0\pmod{2^{m+1}}$。因此只需向 $\mathsf{\#SAT}$ 预言机查询一次 $\#\Theta_x$ 并检验其是否能被 $2^{m+1}$ 整除，即可确定性判定 $x\in L$。
+由于 $0\le K\le 2^m < 2^{m+1}$，只需向 $\mathsf{\#SAT}$ 预言机查询一次 $\#\Theta_x$，取 $-\#\Theta_x$ 模 $2^{m+1}$ 在 $\{0,1,\dots,2^{m+1}-1\}$ 中的唯一代表元即精确还原整数 $K$。当 $x\in L$ 时 $K\ge\frac23\cdot 2^m$，当 $x\notin L$ 时 $K\le\frac13\cdot 2^m$，故检验 $K > 2^{m-1}$ 即可确定性判定 $x\in L$。
 \end{proof}
 
 % ----------------------------------------------------------------------------
@@ -453,7 +453,7 @@ $\oplus\cP$ 具有极佳的代数封闭性：对变量不相交的公式 $\phi(x
 \begin{enumerate}
   \item 与 $O(n!)$ 全排列展开在 $n\le 7$ 的随机小矩阵上逐项比对，随后快速计算 $n=1,\dots,12$ 阶错排矩阵 $J_n-I_n$ 的积和式 $D_n$；
   \item 精确检验定理~\ref{thm:ch14-valiant} 中 $4\times 4$ 异或部件矩阵 $W$（见 \eqref{eq:ch14-xor-gadget}）的全部 $6$ 个关键子式积和式，确认非合法配置精确抵消为 $0$ 而单边通过恰好贡献因子 $4$；
-  \item 演示 $n=6$ 阶去对角零一矩阵上 $\perm$ 与 $\det$ 的悬殊数值分叉。
+  \item 计算 $6\times 6$ 行权为 $3$ 的循环零一矩阵的积和式（$\perm=20$，而其行列式 $\det=0$），演示二者在零一矩阵上的本质分歧。
 \end{enumerate}
 
 \begin{codemirror}[Rust Gray 码 Ryser 积和式与 Valiant 异或部件检验]

@@ -171,7 +171,7 @@
 | 完整群 \newline Holonomy Group | Ambrose–Singer：完整代数由曲率值生成 | 沿回路的路径有序指数 | 平坦不等于平凡：$S^1$ 上常值势 $A = i\lambda\,\mathrm{d}\theta$（$\lambda \notin {\mathbb{Z}}$）完整非平凡 |
 | Yang–Mills 与瞬子 \newline Yang–Mills / Instanton | $\mathcal{YM}(A) = \frac{1}{2}\int\|F_A\|^2$；Euler–Lagrange 方程 $\mathrm{d}_A^* F_A = 0$ | 四维：$\mathcal{YM} \ge 4\pi^2\|k\|$，等号 $\iff F_A = \pm * F_A$ | BPST 瞬子 $k = \pm 1$ |
 | DUY 对应 \newline DUY / Hitchin–Kobayashi | 紧 Kähler 流形上全纯向量丛容许 Hermite–Einstein 度规 $\iff$ $\omega$-斜率多稳定 | 曲率收缩条件 $i\Lambda_\omega F_{A_h} = \lambda\,\mathrm{id}_E$ | 曲面零度情形退化为 Narasimhan–Seshadri 定理 |
-| Higgs 丛与非阿贝尔 Hodge \newline Higgs Bundle / Nonabelian Hodge | Higgs 丛 $(E,\Phi)$（$\Phi \in H^0(\operatorname{End} E \otimes K_\Sigma)$）与基本群约化复表示一一对应 | Hitchin 方程：$F_A + [\Phi, \Phi^{*_h}] = 0$，$\bar{\partial}_A \Phi = 0$ | 模空间带有超 Kähler 度规与 Hitchin 完全可积纤维化 |
+| Higgs 丛与非阿贝尔 Hodge \newline Higgs Bundle / Nonabelian Hodge | 零度多稳定 Higgs 丛 $(E,\Phi)$（$\Phi \in H^0(\operatorname{End} E \otimes K_\Sigma)$）与基本群约化复表示一一对应 | Hitchin 方程：$F_A + [\Phi, \Phi^{*_h}] = 0$，$\bar{\partial}_A \Phi = 0$ | 模空间带有超 Kähler 度规与 Hitchin 完全可积纤维化 |
 
   
   
@@ -208,7 +208,7 @@
 | 殆复结构与可积性 \newline Almost Complex Structure | $J^2 = -1$；$N_J = 0 \iff$ 来自复结构（Newlander–Nirenberg） | $\bar{\partial} = \sum_j \mathrm{d}\bar z^j \wedge \partial_{\bar z^j}$，$H^{p,q}_{\bar{\partial}}$ | $S^6$ 有殆复结构，其可积性至今未决 |
 | Kähler 流形 \newline Kähler Manifold | $\omega(X, Y) = g(JX, Y)$ 且 $\mathrm{d}\omega = 0$；$\Delta_{\mathrm{d}} = 2\Delta_{\partial} = 2\Delta_{\bar{\partial}}$ | 局部势 $\omega = i\partial\bar{\partial}\phi$ | Fubini–Study 势 $\log(1 + \|z\|^2)$；Hopf 曲面 $S^1 \times S^3$ 的 $b_1 = 1$，非 Kähler |
 | Hodge 菱形与 Lefschetz 硬定理 \newline Hodge Diamond / Hard Lefschetz | $h^{p,q} = h^{q,p} = h^{n-p,n-q}$；$L^k\colon H^{n-k} \xrightarrow{\cong} H^{n+k}$ | $\partial\bar{\partial}$-引理 | 紧 Kähler 流形奇数次 Betti 数为偶数 |
-| Hodge 指标与 Lefschetz 超平面 \newline Hodge Index / Lefschetz | 本原上同调上 $Q(\alpha,\bar\beta)$ 符号定号；光滑超平面截面 $Y = M \cap H$ 的 $\pi_k, H_k$ 在 $k < n-1$ 同构 | 复曲面交截型符号差为 $(1 + 2h^{2,0},\, h^{1,1}-1)$ | 射影超曲面（$n \ge 3$）自动单连通 |
+| Hodge 指标与 Lefschetz 超平面 \newline Hodge Index / Lefschetz | 本原空间 $P^{p,q}$ 上 $i^{p-q}Q(\alpha,\bar\beta)$ 严格正定；光滑超平面截面 $Y = M \cap H$ 的 $\pi_k, H_k$ 在 $k < n-1$ 同构 | 复曲面交截型符号差为 $(1 + 2h^{2,0},\, h^{1,1}-1)$ | 射影超曲面（$n \ge 3$）自动单连通 |
 | Kodaira 消没与嵌入 \newline Kodaira Vanishing / Embedding | $L$ 正 $\Rightarrow H^q(M, K_M \otimes L) = 0$（$q > 0$）；$M$ 射影 $\iff$ 有正线丛 | 正性：$\frac{i}{2\pi}\Theta_h$ 正定 | ${\mathbb{CP}}^n$ 上 ${\mathcal{O}}(1)$ 为正线丛 |
 | Calabi–Yau 流形 \newline Calabi–Yau Manifold | $c_1 = 0$ 的紧 Kähler 流形，每个 Kähler 类含唯一 Ricci 平坦度规 | 复 Monge–Ampère 方程 $(\omega + i\partial\bar{\partial}\phi)^n = e^F\omega^n$ | 复环面、K3 曲面；受限完整群 $\subseteq \mathrm{SU}(n)$ |
 | 校准几何与复结构形变 \newline Calibration / Kodaira–Spencer | 闭形式 $\phi\|_V \le \mathrm{d}\operatorname{Vol}_V$ 校准子流形同调体积极小（Harvey–Lawson）；$H^2(X,T_X)=0$ 形变无障碍 | 复形变满足 Maurer–Cartan 方程 $\bar{\partial}\mu + \frac{1}{2}[\mu,\mu] = 0$ | 特殊拉格朗日与 $G_2$ 结合子流形；Calabi–Yau 由 BTT 无障碍 |
@@ -224,7 +224,7 @@
 | 椭圆算子与解析指标 \newline Elliptic Operator / Index | 主符号 $\sigma(D)(\xi)$ 对 $\xi \neq 0$ 可逆；$\operatorname{ind} D = \dim\ker D - \dim\ker D^*$ | 紧扰动与同伦下指标不变 | 自伴椭圆算子指标为零 |
 | Atiyah–Singer 指标定理 \newline Atiyah–Singer Index Theorem | 解析指标 $=$ 拓扑指标；扭转 Dirac 算子 $\operatorname{ind} D_E^+ = \int_M \widehat{A}(TM)\operatorname{ch}(E)$ | 四大特例：Chern–Gauss–Bonnet、Hirzebruch 符号差、HRR、$\widehat{A}$-亏格 | 截断幂级数自动展开 Todd、$L$、$\widehat{A}$ 生成函数 |
 | McKean–Singer 公式 \newline McKean–Singer Formula | $\operatorname{ind} D^+ = \operatorname{str} e^{-tD^2}$ 对一切 $t > 0$ 成立 | 短时热核渐近展开给出局部指标密度 | $S^1$ 上 de Rham 复形的超迹数值恒为 $\chi(S^1) = 0$ |
-| APS 带边指标与族指标 \newline APS / Families Index | $\operatorname{ind} D^+_{\mathrm{APS}} = \int_W \widehat{A}\,\operatorname{ch} - \frac{h+\eta}{2}$；族指标 $\operatorname{ch}(\operatorname{ind} D) = \pi_!(\widehat{A}(T^{\mathrm{vert}}X)\operatorname{ch} E)$ | 全局谱边界条件抑制边界正谱；$\eta(A) = \sum_{\lambda\neq 0}\operatorname{sgn}\lambda\,\|\lambda\|^{-s}\|_0$ | $\eta$-不变量非局部，其跃变联系谱流与 Chern–Simons 类 |
+| APS 带边指标与族指标 \newline APS / Families Index | $\operatorname{ind} D^+_{\mathrm{APS}} = \int_W \widehat{A}\,\operatorname{ch} - \frac{h+\eta}{2}$；族指标 $\operatorname{ch}(\operatorname{ind} D) = \pi_!(\widehat{A}(T^{\mathrm{vert}}X)\operatorname{ch} E)$ | 全局谱边界条件抑制边界非负谱；$\eta(A) = \sum_{\lambda\neq 0}\operatorname{sgn}\lambda\,\|\lambda\|^{-s}\|_0$ | $\eta$-不变量非局部，其跃变联系谱流与 Chern–Simons 类 |
 | 离散外微积分与余切 Laplacian \newline DEC / Cotangent Laplacian | 离散 $\mathrm{d}_k = \partial_{k+1}^{\mathsf T}$，离散 Stokes 精确成立 | $L = \mathrm{d}_0^{\mathsf T} *_1 \mathrm{d}_0$，边权 $\frac{1}{2}(\cot\alpha_{ij} + \cot\beta_{ij})$ | `scipy.sparse.linalg.eigsh` 解广义特征问题；钝角网格出现负权 |
 | Delaunay 与 Alpha 复形 \newline Delaunay / Alpha Complex | Voronoi 图的对偶神经；Alpha 复形与球并同伦等价（神经定理） | 二维 Delaunay 剖分最大化最小角 | `scipy.spatial.Delaunay`、`ConvexHull` |
 | 计算几何算法与 $\varepsilon$-网 \newline Comp. Geometry / $\varepsilon$-Net | 扫描线、区域树、梯形分解点定位与有限 VC 维区域空间抽样 | Haussler–Welzl 样本量 $O(\frac{d_{\mathrm{VC}}}{\varepsilon}\log\frac{1}{\varepsilon} + \frac{1}{\varepsilon}\log\frac{1}{\delta})$ | 半空间、圆盘区域族具低 VC 维，支撑高维近似与统计学习 |
