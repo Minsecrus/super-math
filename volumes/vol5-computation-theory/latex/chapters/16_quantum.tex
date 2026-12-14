@@ -554,7 +554,7 @@ print(f"Bell entropy: S(AB)={s_ab:.1f} S(A)={s_a:.1f} bit")
 
 # 1. QFT 门分解 + 相位估计分解 N=15 (a=7, 真阶 r=4)
 def apply_inv_qft_on_top(psi, m, w_bits):
-    # 在高 m 比特辅助寄存器上执行逆 QFT 线路(命题 16.7)
+    # 在高 m 比特辅助寄存器上执行逆 QFT 线路(命题 16.10)
     st = psi.reshape([2] * (m + w_bits))
     for i in range(m // 2):
         st = np.swapaxes(st, i, m - 1 - i)

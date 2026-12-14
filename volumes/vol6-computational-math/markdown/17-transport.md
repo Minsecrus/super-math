@@ -258,7 +258,7 @@ Benamou–Brenier 公式揭示了一个深刻的形式黎曼几何结构（称�
 > [!IMPORTANT] 命题 17.11（Fokker–Planck 方程与相对熵耗散）
 > 设目标分布 $\pi(x) \propto e^{-V(x)}$（$V\in C^2({\mathbb{R}}^d)$），取自由能泛函为相对熵 $\mathcal{F}(\rho) \coloneqq \mathrm{KL}(\rho\|\pi) = \int \rho(x)\ln\frac{\rho(x)}{\pi(x)}\,\mathrm{d} x$。则：
 >
-> 1. $\mathcal{F}$ 的 Wasserstein 梯度流 (17.10) 恰为过阻尼 Langevin 扩散 $\mathrm{d} X_t = -\nabla V(X_t)\,\mathrm{d} t + \sqrt{2}\,\mathrm{d} W_t$ 的 Fokker–Planck 方程 $\partial_t \rho_t = \operatorname{div}(\rho_t\nabla V) + \Delta\rho_t$（参见卷二·第 21 章定理 21.8 的 Kolmogorov 前向方程）；
+> 1. $\mathcal{F}$ 的 Wasserstein 梯度流 (17.10) 恰为过阻尼 Langevin 扩散 $\mathrm{d} X_t = -\nabla V(X_t)\,\mathrm{d} t + \sqrt{2}\,\mathrm{d} W_t$ 的 Fokker–Planck 方程 $\partial_t \rho_t = \operatorname{div}(\rho_t\nabla V) + \Delta\rho_t$（参见卷二·第 21 章定理 21.13 的 Kolmogorov 前向方程）；
 > 2. 沿该梯度流，相对熵的瞬时耗散率精确等于相对 Fisher 信息：
 >
 > $$
@@ -266,7 +266,7 @@ Benamou–Brenier 公式揭示了一个深刻的形式黎曼几何结构（称�
 >     = -\int_{{\mathbb{R}}^d} \left\|\nabla\ln\frac{\rho_t(x)}{\pi(x)}\right\|_2^2 \rho_t(x)\,\mathrm{d} x \le 0. \tag{17.11}
 > $$
 
-**证明.** (1) 计算 $\mathrm{KL}(\rho\|\pi)$ 的第一变分 $\frac{\delta\mathcal{F}}{\delta\rho}(\rho) = \ln\frac{\rho}{\pi} + 1 = \ln\rho + V + \text{const}$，求空间梯度得 $\nabla\frac{\delta\mathcal{F}}{\delta\rho} = \frac{\nabla\rho}{\rho} + \nabla V$，代入 (17.10) 即得 $\partial_t \rho_t = \operatorname{div}\bigl(\rho_t(\frac{\nabla\rho_t}{\rho_t} + \nabla V)\bigr) = \Delta\rho_t + \operatorname{div}(\rho_t\nabla V)$，与卷二·第 21 章（定理 21.8）给出的过阻尼 Langevin 扩散 Fokker–Planck 方程完全一致。
+**证明.** (1) 计算 $\mathrm{KL}(\rho\|\pi)$ 的第一变分 $\frac{\delta\mathcal{F}}{\delta\rho}(\rho) = \ln\frac{\rho}{\pi} + 1 = \ln\rho + V + \text{const}$，求空间梯度得 $\nabla\frac{\delta\mathcal{F}}{\delta\rho} = \frac{\nabla\rho}{\rho} + \nabla V$，代入 (17.10) 即得 $\partial_t \rho_t = \operatorname{div}\bigl(\rho_t(\frac{\nabla\rho_t}{\rho_t} + \nabla V)\bigr) = \Delta\rho_t + \operatorname{div}(\rho_t\nabla V)$，与卷二·第 21 章（定理 21.13）给出的过阻尼 Langevin 扩散 Fokker–Planck 方程完全一致。
 
 (2) 由 (1) 知 $\partial_t\rho_t = \operatorname{div}\bigl(\rho_t\nabla\ln(\rho_t/\pi)\bigr)$，与第 16 章式 (16.7) 一致（仅势函数记号由 $U$ 换为 $V$）。直接调用第 16 章定理 16.10 证明中的 de Bruijn 耗散恒等式即得 (17.11)；从 Otto 度规视角看，该式恰表为梯度流能量耗散律 $\frac{\mathrm{d}}{\mathrm{d} t}\mathcal{F}(\rho_t) = -g_{\rho_t}\bigl(\nabla_{W_2}\mathcal{F}(\rho_t),\,\nabla_{W_2}\mathcal{F}(\rho_t)\bigr)$。 $\blacksquare$
 

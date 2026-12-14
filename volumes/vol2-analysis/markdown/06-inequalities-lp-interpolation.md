@@ -190,7 +190,7 @@ $$
 \end{aligned}
 $$
 
-  （与 Marcinkiewicz 插值常数的渐近对照见习题 6.5）。对离散情形，因 $(a_n) \in \ell^p$ 故 $|a_n| \to 0$，可将 $(|a_n|)$ 重排为非增数列 $a_1^* \ge a_2^* \ge \cdots \ge 0$，它保持 $\ell^p$ 范数不变且使每个部分和满足 $\sum_{k=1}^n a_k^* \ge \sum_{k=1}^n |a_k|$。令非增阶梯函数 $f \coloneqq \sum_{n=1}^\infty a_n^*\mathbf{1}_{(n-1, n]}$，则均值函数 $x \mapsto \frac{1}{x}\int_0^x f$ 亦单调不增，从而对一切 $x \in (n-1, n]$ 均有 $\frac{1}{x}\int_0^x f \ge \frac{1}{n}\int_0^n f = \frac{1}{n}\sum_{k=1}^n a_k^* \ge \frac{1}{n}\sum_{k=1}^n |a_k|$，分段积分并套用积分形式即证。
+  （尖锐性、不可达性、对偶形式及与 Marcinkiewicz 插值常数的渐近对照见习题 6.5）。对离散情形，因 $(a_n) \in \ell^p$ 故 $|a_n| \to 0$，可将 $(|a_n|)$ 重排为非增数列 $a_1^* \ge a_2^* \ge \cdots \ge 0$，它保持 $\ell^p$ 范数不变且使每个部分和满足 $\sum_{k=1}^n a_k^* \ge \sum_{k=1}^n |a_k|$。令非增阶梯函数 $f \coloneqq \sum_{n=1}^\infty a_n^*\mathbf{1}_{(n-1, n]}$，则均值函数 $x \mapsto \frac{1}{x}\int_0^x f$ 亦单调不增，从而对一切 $x \in (n-1, n]$ 均有 $\frac{1}{x}\int_0^x f \ge \frac{1}{n}\int_0^n f = \frac{1}{n}\sum_{k=1}^n a_k^* \ge \frac{1}{n}\sum_{k=1}^n |a_k|$，分段积分并套用积分形式即证。
 
   (2) 注意在 $\mathbb{R}^d \setminus \{0\}$ 上散度 $\operatorname{div}\bigl(|x|^{-p} x\bigr) = (d - p)|x|^{-p}$。因 $p < d$，$|x|^{-p}$ 与 $|x|^{1-p}$ 均在原点附近局部可积，在挖球域 $\{|x| > \varepsilon\}$ 上分部积分并令 $\varepsilon \to 0^+$，再施用 Hölder 不等式（共轭指标 $p$ 与 $p' = \frac{p}{p-1}$）：
   
@@ -805,13 +805,8 @@ $$
     (a) 构造 $L^\infty([0, 1])$ 中的不可数子集 $\{f_t\}_{t \in (0, 1)}$ 使任意 $s \neq t$ 满足 $\|f_s - f_t\|_\infty = 1$，由此证明 $L^\infty([0, 1])$ 不可分；
     (b) 在闭子空间 $C([0, 1]) \subset L^\infty([0, 1])$ 上定义点赋值泛函 $\delta_0(g) = g(0)$（第 11 章 Hahn–Banach 定理可将其保范延拓为 $\Lambda \in (L^\infty([0, 1]))^*$）。证明不存在任何 $h \in L^1([0, 1])$ 使得 $\int_0^1 g(x) h(x)\,\mathrm{d} x = g(0)$ 对一切 $g \in C([0, 1])$ 成立，从而 $L^1([0, 1]) \subsetneq (L^\infty([0, 1]))^*$。
 5. **6.5** **[挑战]**
-    **（Hardy 平均算子不等式：Minkowski 尖锐解 vs Marcinkiewicz 插值）** 对 $(0, \infty)$ 上的非负可测函数 $f$，定义 Hardy 平均算子 $(Hf)(x) \coloneqq \frac{1}{x} \int_0^x f(t)\,\mathrm{d} t$。
-    (a) 对任意 $1 < p < \infty$，作变量替换 $t = s x$ 并应用 Minkowski 积分不等式（定理 6.2(3)），严格证明**尖锐 Hardy 不等式**：
-    
-$$
-\|Hf\|_{L^p(0,\infty)} \le \frac{p}{p - 1}\,\|f\|_{L^p(0,\infty)};
-$$
-
+    **（Hardy 平均算子的尖锐常数、不可达性、对偶与 Marcinkiewicz 插值对照）** 承接定理 6.4(1) 中定义的 Hardy 平均算子 $(Hf)(x) \coloneqq \frac{1}{x} \int_0^x f(t)\,\mathrm{d} t$（$1 < p < \infty$）。
+    (a) 构造截断幂测试族 $f_\varepsilon(x) \coloneqq x^{-1/p + \varepsilon}\mathbf{1}_{(0, 1)}(x)$（$\varepsilon > 0$），令 $\varepsilon \to 0^+$ 严格证明定理 6.4(1) 中的常数 $\frac{p}{p-1}$ **尖锐不可改进**（即精确算子范数 $\|H\|_{L^p \to L^p} = \frac{p}{p-1}$），且对一切非零非负函数 $f \in L^p(0, \infty)$ 该等号**永不可达**；进一步利用 $L^p$ 对偶性（定理 6.9）导出伴随算子 $(H^* g)(x) \coloneqq \int_x^\infty \frac{g(t)}{t}\,\mathrm{d} t$ 的尖锐 Hardy 不等式 $\|H^* g\|_{L^q(0,\infty)} \le q\,\|g\|_{L^q(0,\infty)}$（$1 < q < \infty$）；
     (b) 证明 $H$ 在 $L^1(0, \infty)$ 上无界，却满足弱型 $(1, 1)$ 界 $\|Hf\|_{L^{1,\infty}} \le \|f\|_{L^1}$ 与强型 $(\infty, \infty)$ 界 $\|Hf\|_\infty \le \|f\|_\infty$；对比 Marcinkiewicz 插值定理 6.16 给出的常数 $2(\frac{p}{p-1})^{1/p}$ 与尖锐常数 $\frac{p}{p-1}$ 在 $p \to 1^+$ 与 $p \to \infty$ 时的渐近行为。
 6. **6.6** **[编程]**
     编写 Python 脚本完成两项实验：(a) 在 $(0, 1]$ 上采用对数网格 $x = e^s$（$s \in [-200, 0]$）对测试族 $f_\varepsilon(x) = x^{-1/p + \varepsilon}$（$\varepsilon \in \{0.2, 0.05, 0.01\}$）数值计算 $\|Hf_\varepsilon\|_p / \|f_\varepsilon\|_p$，验证当 $\varepsilon \to 0^+$ 时比值逼近习题 6.5 的尖锐 Hardy 常数 $p/(p-1)$（测试 $p = 1.5, 2.0, 3.0$）；(b) 对 $N = 16$ 维归一化离散 Fourier 变换矩阵 $(F_N)_{jk} = N^{-1/2} e^{-2\pi i jk / N}$，数值验证 Riesz–Thorin 插值界 $\|F_N\|_{\ell^p \to \ell^{p'}} \le N^{\frac{1}{2} - \frac{1}{p}}$（$p \in \{1, 1.25, 1.5, 1.75, 2\}$）及标准基向量 $e_0$ 精确取等。

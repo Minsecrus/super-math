@@ -186,14 +186,14 @@ $$
 \alpha_1 u(a) + \alpha_2 u'(a) = 0, \qquad \beta_1 u(b) + \beta_2 u'(b) = 0, \tag{14.1}
 $$
 
-其中 $|\alpha_1| + |\alpha_2| > 0$、$|\beta_1| + |\beta_2| > 0$（含 Dirichlet $u=0$、Neumann $u'=0$ 与 Robin 边值）。在加权 Hilbert 空间 $L^2_w([a, b])$（配内积 $\langle u, v \rangle_w \coloneqq \int_a^b u(x)\overline{v(x)}\,w(x)\,\mathrm{d} x$）上，取经典定义域 $\mathcal{D}(\mathcal{L}) \coloneqq \{u \in C^2([a, b]) \mid u \text{ 满足 } (14.1)\}$。
+其中 $|\alpha_1| + |\alpha_2| > 0$、$|\beta_1| + |\beta_2| > 0$（含 Dirichlet $u=0$、Neumann $u'=0$ 与 Robin 边值）。沿用第 12 章复内积约定（第一变元共轭线性、第二变元线性），在加权 Hilbert 空间 $L^2_w([a, b])$（配内积 $\langle u, v \rangle_w \coloneqq \int_a^b \overline{u(x)}\,v(x)\,w(x)\,\mathrm{d} x$）上，取经典定义域 $\mathcal{D}(\mathcal{L}) \coloneqq \{u \in C^2([a, b]) \mid u \text{ 满足 } (14.1)\}$。
 
 > [!IMPORTANT] 引理 14.5（Lagrange 恒等式与对称性）
 > 记修正 Wronskian $W_x(u, v) \coloneqq p(x)\bigl(u(x)v'(x) - u'(x)v(x)\bigr)$。对任意 $u, v \in C^2([a, b])$，成立 **Lagrange–Green 恒等式**：
 >
 > $$
 > \langle \mathcal{L}u, v \rangle_w - \langle u, \mathcal{L}v \rangle_w
->     = W_b(u, \overline{v}) - W_a(u, \overline{v}).
+>     = W_b(\overline{u}, v) - W_a(\overline{u}, v).
 > $$
 >
 >   特别地，当 $u, v \in \mathcal{D}(\mathcal{L})$ 时两端 Wronskian 均为零，故 $\mathcal{L}$ 是对称算子，其所有特征值均为**实数**且为**几何单重**，对应不同特征值的特征函数在 $L^2_w([a, b])$ 中两两正交。
@@ -201,11 +201,11 @@ $$
 **证明.** 分部积分两次直接给出
   
 $$
-\int_a^b \bigl(-(pu')'\overline{v} + u(p\overline{v}')'\bigr)\,\mathrm{d} x
-    = \bigl[p(u\overline{v}' - u'\overline{v})\bigr]_a^b = W_b(u, \overline{v}) - W_a(u, \overline{v}).
+\int_a^b \bigl(-(p\overline{u}')'v + \overline{u}(pv')'\bigr)\,\mathrm{d} x
+    = \bigl[p(\overline{u}v' - \overline{u}'v)\bigr]_a^b = W_b(\overline{u}, v) - W_a(\overline{u}, v).
 $$
 
-  若 $u, v \in \mathcal{D}(\mathcal{L})$，因 $\alpha_1, \alpha_2 \in \mathbb{R}$ 不全为零，齐次线性方程组 $\alpha_1 u(a) + \alpha_2 u'(a) = 0$ 与 $\alpha_1 \overline{v}(a) + \alpha_2 \overline{v}'(a) = 0$ 有非零解 $(\alpha_1, \alpha_2)$，迫使系数行列式 $u(a)\overline{v}'(a) - u'(a)\overline{v}(a) = 0$，即 $W_a(u, \overline{v}) = 0$；同理 $W_b(u, \overline{v}) = 0$。故 $\langle \mathcal{L}u, v \rangle_w = \langle u, \mathcal{L}v \rangle_w$。若 $\mathcal{L}u = \lambda u$（$u \neq 0$），由 $\lambda\|u\|_w^2 = \langle \mathcal{L}u, u \rangle_w = \overline{\lambda}\|u\|_w^2$ 知 $\lambda \in \mathbb{R}$；不同特征值对应特征函数正交同理立得。最后，若 $u, \tilde{u} \in \mathcal{D}(\mathcal{L})$ 对应同一特征值 $\lambda$，因两者同满足端点 $a$ 处边值条件故 $W_a(u, \tilde{u}) = 0$，由二阶 ODE 的 Abel/Liouville 恒等式（定理 14.1）知 $W_x(u, \tilde{u}) \equiv 0$，从而 $u, \tilde{u}$ 线性相关，特征值必单重。 $\blacksquare$
+  若 $u, v \in \mathcal{D}(\mathcal{L})$，因 $\alpha_1, \alpha_2 \in \mathbb{R}$ 不全为零，齐次线性方程组 $\alpha_1 \overline{u}(a) + \alpha_2 \overline{u}'(a) = 0$ 与 $\alpha_1 v(a) + \alpha_2 v'(a) = 0$ 有非零解 $(\alpha_1, \alpha_2)$，迫使系数行列式 $\overline{u}(a)v'(a) - \overline{u}'(a)v(a) = 0$，即 $W_a(\overline{u}, v) = 0$；同理 $W_b(\overline{u}, v) = 0$。故 $\langle \mathcal{L}u, v \rangle_w = \langle u, \mathcal{L}v \rangle_w$。若 $\mathcal{L}u = \lambda u$（$u \neq 0$），由 $\overline{\lambda}\|u\|_w^2 = \langle \mathcal{L}u, u \rangle_w = \langle u, \mathcal{L}u \rangle_w = \lambda\|u\|_w^2$ 知 $\lambda \in \mathbb{R}$；不同特征值对应特征函数正交同理立得。最后，若 $u, \tilde{u} \in \mathcal{D}(\mathcal{L})$ 对应同一特征值 $\lambda$，因两者同满足端点 $a$ 处边值条件故 $W_a(u, \tilde{u}) = 0$，由二阶 ODE 的 Abel/Liouville 恒等式（定理 14.1）知 $W_x(u, \tilde{u}) \equiv 0$，从而 $u, \tilde{u}$ 线性相关，特征值必单重。 $\blacksquare$
 
 微分算子 $\mathcal{L}$ 本身无界，但它的预解逆算子是**紧自伴积分算子**，从而可直接应用第 12 章 Hilbert 空间紧自伴算子谱定理。
 
@@ -216,7 +216,7 @@ $$
 > \lambda_1 < \lambda_2 < \lambda_3 < \cdots \longrightarrow +\infty,
 > $$
 >
->   且相应的实规范正交特征函数列 $\{e_k\}_{k=1}^\infty \subset \mathcal{D}(\mathcal{L})$ 构成 $L^2_w([a, b])$ 的**完备正交基**：对任意 $f \in L^2_w([a, b])$，广义 Fourier 级数 $f = \sum_{k=1}^\infty \langle f, e_k \rangle_w\,e_k$ 在 $L^2_w$ 中收敛。
+>   且相应的实规范正交特征函数列 $\{e_k\}_{k=1}^\infty \subset \mathcal{D}(\mathcal{L})$ 构成 $L^2_w([a, b])$ 的**完备正交基**：对任意 $f \in L^2_w([a, b])$，广义 Fourier 级数 $f = \sum_{k=1}^\infty \langle e_k, f \rangle_w\,e_k$ 在 $L^2_w$ 中收敛。
 
 **证明.** **第一步：平移避开零特征值并构造 Green 函数。** 先证可取实常数 $\mu \in \mathbb{R}$ 使 $0$ 不是 $\mathcal{L}_\mu \coloneqq \mathcal{L} + \mu I$ 的特征值（事实上若选 $\mu > -\min_{[a,b]}(q/w)$，对 Dirichlet/Neumann 边值可直接积分证 $\langle \mathcal{L}_\mu u, u \rangle_w > 0$；对一般 Robin 边值，若 $\mathcal{L}$ 全体实数皆为特征值将与 $L^2_w([a,b])$ 可分而特征函数正交矛盾，故必存在非特征实数 $-\mu$）。
 

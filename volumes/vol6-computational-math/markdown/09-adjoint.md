@@ -304,7 +304,7 @@ LBB 条件直接解释了有限元单元配对的成败与**体积锁死**（vol
 - 在 Stokes 方程中，若取同阶连续 $\mathbb{P}_1$–$\mathbb{P}_1$ 配对，压强空间过强导致存在非零棋盘格寄生压强模态满足 $b(v_h, q_h)=0$（$\beta_0=0$ 破坏 LBB）；若取 $\mathbb{P}_1$–$\mathbb{P}_0$（连续线性速度配分片常数压强），离散无散约束过多以致在典型网格上迫使 $K_h = \{0\}$，出现**体积锁死**（解退化为零）。经典 **Taylor–Hood 元（$\mathbb{P}_2$–$\mathbb{P}_1$）**将速度多项式提高一阶，严格满足一致 LBB 稳定并达最优 $O(h^2)$ 收敛；
 - 在混合 Poisson / Darcy 方程中，**Raviart–Thomas 元（$\mathrm{RT}_k$）**在每个单纯形 $K$ 上取 $\mathrm{RT}_k(K) \coloneqq [\mathbb{P}_k(K)]^d + x\,\mathbb{P}_k(K)$ 且仅强制跨单元面的法向分量 $\sigma\cdot n$ 连续，与间断压强 $\mathbb{P}_k^{\mathrm{disc}}$ 配对严格满足 LBB 条件，并在每个单元上精确保持局部质量守恒 $\int_K \operatorname{div}\sigma_h\,\mathrm{d} x = \int_K f\,\mathrm{d} x$。
 
-从更深层的几何拓扑视角看，Lagrange 节点元、Nédélec 边元、Raviart–Thomas 面元与分片常数元并非孤立发明，而是构成与卷四·第 5 章 de Rham 上同调及卷四·第 20 章离散外微积分（DEC）遥相呼应的完整代数链复形——这就是现代**有限元外微积分**（Finite Element Exterior Calculus，FEEC）。
+从更深层的几何拓扑视角看，Lagrange 节点元、Nédélec 边元、Raviart–Thomas 面元与分片常数元并非孤立发明，而是构成与卷四·第 3 章 de Rham 上同调及卷四·第 20 章离散外微积分（DEC）遥相呼应的完整代数链复形——这就是现代**有限元外微积分**（Finite Element Exterior Calculus，FEEC）。
 
 > [!IMPORTANT] 命题 9.10（有限元外微积分（FEEC）与交换离散 de Rham 子复形）
 > 在三维有界 Lipschitz 区域 $\Omega\subset{\mathbb{R}}^3$ 上，微分算子 $\nabla,\ \operatorname{curl},\ \operatorname{div}$ 构成连续 $L^2$ **de Rham 复形**（首行），对应 $0,1,2,3$-次微分形式空间；FEEC 构造协调有限元子空间族 $V_h^0\subset H^1(\Omega)$、$V_h^1\subset H(\operatorname{curl};\Omega)$、$V_h^2\subset H(\operatorname{div};\Omega)$、$V_h^3\subset L^2(\Omega)$ 及有界交换投影算子 $\pi_h^k$，形成如下严格交换的子复形图：

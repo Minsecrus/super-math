@@ -32,7 +32,7 @@
 | MINRES、LSQR 与稀疏特征值 MINRES / LSQR / IRAM / LOBPCG | MINRES 借三项 Lanczos 解对称不定系；LSQR 借 Golub–Kahan 双对角化解稀疏最小二乘；IRAM/LOBPCG 求极端特征对 | Krylov 逼近 $f(A)v$ 对 $k-1$ 次多项式精确；LSQR 避免显式构造 $A^TA$ | `scipy.sparse.linalg.minres`、`lsqr`、`eigsh`/`lobpcg`；对称不定阵忌用 CG |
 | 循环与 Toeplitz 预条件 Circulant / Toeplitz Precond. | 循环阵由 DFT 对角化 $C=F^*\Lambda F$；Toeplitz 嵌入 $2n$ 阶循环阵配 Strang/Chan 预条件 | 矩阵向量乘 $O(n\log n)$；正定 Wiener 类 Toeplitz 预条件谱聚集于 $1$，步数与 $n$ 无关 | `np.fft.fft` 快速乘；无预条件大尺寸病态 Toeplitz 迭代步数随 $n$ 增长 |
 | 多重网格与 FMM Multigrid / FMM | 高频靠光滑子（Jacobi/GS）衰减，低频在粗网格精确消除；FMM 层次低秩压缩远场 | V-Cycle 网格无关 $O(N)$ 收敛因子 $\rho<1$；FMM $O(N)$ 算 $N$-体势 | 2D Poisson 加密 $N=16\to 128$ 时 CG 步数线性涨而 V-Cycle 恒定 |
-| 随机化 SVD 与杠杆采样 RandSVD / Leverage Score | 高斯草图 $Y=(AA^T)^q A\Omega$ 正交化投影；Nyström 按列杠杆分数 $\ell_i=\\|V_{i,:}\\|_2^2$ 采样 | 期望 F 误差 $\le (1+\frac{k}{p-1})^{1/2}\sigma_{k+1}$；幂迭代 $q$ 压制缓慢谱衰减 | 高相干稀疏低秩阵上均匀采样严重失真，杠杆采样保持子空间嵌入 |
+| 随机化 SVD 与杠杆采样 RandSVD / Leverage Score | 高斯草图 $Y=(AA^T)^q A\Omega$ 正交化投影；Nyström 按列杠杆分数 $\ell_i=\\|V_{i,:}\\|_2^2$ 采样 | 期望 F 误差 $\le (1+\frac{k}{p-1})^{1/2}(\sum_{j>k}\sigma_j^2)^{1/2}$；幂迭代 $q$ 压制缓慢谱衰减 | 高相干稀疏低秩阵上均匀采样严重失真，杠杆采样保持子空间嵌入 |
 | Hutch++ 与随机 Kaczmarz Hutch++ / Rand. Kaczmarz | Hutch++ 对低秩投影精确求迹并仅对残差作 Hutchinson 估计；随机 Kaczmarz 按 $\\|a_i\\|_2^2/\\|A\\|_F^2$ 投影 | Hutch++ 将迹估计阵-向乘由 $O(\varepsilon^{-2})$ 降至 $O(\varepsilon^{-1})$；Kaczmarz 期望按 $(1-\kappa_F^{-2})^k$ 指数收敛 | 需 $A\succeq 0$ 保证 Hutch++ 界；高度相干方程按均匀行采样比按范数采样慢得多 |
 | 张量分解（CP/Tucker/TT） CP / Tucker / Tensor Train | CP 秩-1 和；Tucker 核张量乘因子阵；TT-SVD 串联三维核张量 | TT-SVD 满足全局截断界 $\\|{\mathcal A}-\widehat{\mathcal A}\\|_F\le\sqrt{\sum_{i=1}^{d-1}\varepsilon_i^2}$ | 打破高维存储 $O(n^d)$ 至 $O(d n r^2)$；CP 最佳低秩逼近未必存在 |
 
@@ -155,7 +155,7 @@
 | 最优传输与 Sinkhorn Optimal Transport / Sinkhorn | Kantorovich 松弛与 Brenier 凸势梯度映射；Benamou–Brenier 流体动态公式 | 熵正则 OT 由 Sinkhorn 矩阵缩放依 Hilbert 度量线性收敛 | 熵正则致 $W_\varepsilon(\mu,\mu)>0$，须用 Sinkhorn 散度去偏；对数域防溢出 |
 | 反向 SDE 与条件流匹配 Score SDE / CFM | Anderson 时间反演 SDE 依赖得分 $\nabla\log p_t$；概率流 ODE 与 CFM 边际化等价 | CFM 将难算的边际速度回归化为无偏条件速度最小二乘 | 2D 混合分布数值验证对数域 Sinkhorn、CFM 流匹配与反向 OU 采样 |
 | 随机插值与 Schrödinger 桥 Stoch. Interpolants / SB–IPF | 随机插值 $x_t=I_t(x_0,x_1)+\gamma(t)z$ 统一流匹配与扩散 SDE；Schrödinger 桥极小化路径相对熵，动静等价熵正则 OT | IPF（Sinkhorn 路径版）交替投影两边缘，满足熵投影全局收敛 | 相比直线流匹配，Schrödinger 桥自动寻找动力学最小弯折传输路径 |
-| 指数族、信息几何与 Lasso Exponential Family / Info Geom | 对数配分 $A(\eta)$ 凸对偶映射自然与均值参数；Fisher–Rao 度规诱导自然梯度 | Cramér–Rao 界；$d\ge 3$ James–Stein 严格占优 MLE；Lasso RE 界 $O(\sigma\sqrt{\frac{s\log d}{n}})$ | 奇异统计模型 Fisher 阵退化；高维线性回归需限制特征值条件 |
+| 指数族、信息几何与 Lasso Exponential Family / Info Geom | 对数配分 $A(\theta)$ 凸对偶映射自然与均值参数；Fisher–Rao 度规诱导自然梯度 | Cramér–Rao 界；$d\ge 3$ James–Stein 严格占优 MLE；Lasso RE 界 $O(\sigma\sqrt{\frac{s\log d}{n}})$ | 奇异统计模型 Fisher 阵退化；高维线性回归需限制特征值条件 |
 | UMVUE 与 Neyman–Pearson UMVUE / Neyman–Pearson | Rao–Blackwell 条件期望降方差，Lehmann–Scheffé 由完备充分统计量唯一定 UMVUE；NP 引理证似然比检验为简单假设最优势检验 | UMVUE 达到一致最小方差（未必紧贴 Cramér–Rao 下界）；单调似然比族推 UMP 检验 | 非完备充分统计量不能保证唯一 UMVUE；双侧检验一般不存在 UMP 检验 |
 | 三大渐近检验、BLUE 与 GLM LRT–Wald–Score / GLM | Wilks 似然比、Wald 与 Rao 得分检验局部渐近等价于 $\chi^2_r$；Gauss–Markov 证 OLS 为 BLUE；GLM 经典范连接与 IRLS 求解 | GLM 典范连接使对数似然全局凹且 IRLS 与 Newton–Raphson 重合 | 非正态重尾噪声下 OLS 虽仍为 BLUE 却远逊于稳健 M-估计；Wald 检验不具重参数化不变性 |
 | 自助法、保形预测与 FDR–BH Bootstrap / Conformal / FDR | Bootstrap/Jackknife 非参数估计抽样方差；分裂保形预测借可交换性构造区间；BH 过程排序 $p$-值控制错误发现率 | 分裂保形具精确有限样本无分布覆盖 $\ge 1-\alpha$；独立或 PRDS 下 BH 严格控 $\mathrm{FDR}\le q$ | 极值统计量上朴素 Bootstrap 失效；分布漂移破坏保形预测可交换性前提 |

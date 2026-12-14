@@ -263,7 +263,7 @@ $$
 > $$
 > \bigl|D^\alpha f(x) - D^\alpha f(y)\bigr| \le L\|x - y\|_2^{\beta - s}.
 > $$
-> 2. **$L^2$-Sobolev 椭球** $W^{\beta,2}(L)$：在周期域 $[0,1]^d$ 上，由 Fourier 系数满足加权平方和有界 $\sum_{k\in{\mathbb{Z}}^d} (1 + \|k\|_2^{2\beta})|\widehat{f}_k|^2 \le L^2$ 的函数构成（对接卷二·第 16 章与本卷第 9 章 Sobolev 空间）。
+> 2. **$L^2$-Sobolev 椭球** $W^{\beta,2}(L)$：在周期域 $[0,1]^d$ 上，由 Fourier 系数满足加权平方和有界 $\sum_{k\in{\mathbb{Z}}^d} (1 + \|k\|_2^{2\beta})|\widehat{f}_k|^2 \le L^2$ 的函数构成（对接卷二·第 15 章与本卷第 9 章 Sobolev 空间）。
 
 核密度估计与局部多项式回归分别针对密度估计与非参数回归给出了匹配下界的最优上界构造。
 

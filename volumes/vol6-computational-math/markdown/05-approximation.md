@@ -570,7 +570,7 @@ $$
 本节编写自包含 Python（纯 NumPy）实验程序，完整验证本章两大核心数值路线：
 
 1. 手写第二类重心插值公式 (5.4) 与基于 Loewner 矩阵 SVD 的 AAA 重心有理逼近（式 (5.8)），在 Runge 函数 $f(x)=\frac{1}{1+25x^2}$ 与非光滑函数 $|x|$ 上定量对比等距插值、Chebyshev 插值与 AAA 的最大一致误差；
-2. 手写基于 Jacobi 矩阵特征分解的 Golub–Welsch 算法（式 (5.10)）与基于 FFT 的 Clenshaw–Curtis 求积（式 (5.11)），对比两者在解析函数 $\frac{1}{1+x^2}$ 与 $\frac{1}{1+25x^2}$ 上的收敛速度，并验证例 5.15 的 $x=t^2$ 代换对端点奇性积分的修复效果。
+2. 手写基于 Jacobi 矩阵特征分解的 Golub–Welsch 算法（式 (5.10)）与基于 FFT 的 Clenshaw–Curtis 求积（式 (5.11)），对比两者在解析函数 $\frac{1}{1+x^2}$ 上的收敛速度，并验证例 5.15 的 $x=t^2$ 代换对端点奇性积分的修复效果。
 
 ### 重心插值、自写 AAA 有理逼近与 Golub–Welsch / Clenshaw–Curtis 求积
 

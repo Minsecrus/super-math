@@ -108,7 +108,7 @@ $$
 (\chi_A)_c(x) = \bigl\{\, f : b \to c \;\big|\; F(f)(x) \in A(b) \,\bigr\} \in \mathrm{Sieve}(c).
 $$
 
-  直观地说，$\chi_A(x)$ 精确记录了“沿着哪些态射 $f$ 限制后，截面 $x$ 会落入子预层 $A$ 中”。显然 $x \in A(c) \iff \mathrm{id}_c \in (\chi_A)_c(x) \iff (\chi_A)_c(x) = t_c = \mathrm{true}_c(*)$，这恰好等价于 $A$ 是 $\mathrm{true} : 1 \to \Omega$ 沿 $\chi_A$ 的拉回；自然性与唯一性均可逐点直接核验（亦可由 $F$ 是可表预层的余极限以及 $\operatorname{Sub}(\operatorname{colim} D) \cong \lim \operatorname{Sub}(D)$ 推出）。 $\blacksquare$
+  直观地说，$\chi_A(x)$ 精确记录了“沿着哪些态射 $f$ 限制后，截面 $x$ 会落入子预层 $A$ 中”。显然 $x \in A(c) \iff \mathrm{id}_c \in (\chi_A)_c(x) \iff (\chi_A)_c(x) = t_c = \mathrm{true}_c(*)$，这恰好等价于 $A$ 是 $\mathrm{true} : 1 \to \Omega$ 沿 $\chi_A$ 的拉回；自然性与唯一性均可逐点直接核验（亦可不借 $\Omega$ 的可表性，直接由 $\mathbf{Set}$ 中余极限逐点拉回稳定且有效得到 $\operatorname{Sub}(\operatorname{colim} D) \cong \lim \operatorname{Sub}(D)$，再结合 $F$ 是可表预层的余极限推出）。 $\blacksquare$
 
 #### 例 11.8（四大预层 Topos 与有向图分类子 $\Omega_{\mathbf{Grph}}$）
 

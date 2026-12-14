@@ -428,7 +428,7 @@
 \begin{enumerate}
   \item 在 $\varepsilon=10^{-8}$ 的 L\"auchli 矩阵上对比经典 Gram--Schmidt（CGS）、修正 Gram--Schmidt（MGS）与 Householder QR 的正交误差 $\|Q^TQ-I\|_\infty$；
   \item 从零编写支持动态计算图磁带的标量/向量反向模式自动微分引擎 \texttt{Var} 与对偶数前向引擎 \texttt{Dual}，检验复合函数与 Log-Sum-Exp 的梯度精确度、点积一致性以及中心差分随步长 $h$ 变化的 V 形截断-舍入曲线；
-  \item 对非线性收缩不动点层 $z = \frac{1}{2}\tanh(W z + \theta)$ 比较展开求导（$k=1,5,20$ 步）与定理~\ref{thm:ch1-implicit-diff} 隐式伴随求导的梯度误差衰减。
+  \item 对非线性收缩不动点层 $z = \frac{1}{2}\tanh(W z + \theta)$ 比较展开求导（$k=1,5,15$ 步）与定理~\ref{thm:ch1-implicit-diff} 隐式伴随求导的梯度误差衰减。
 \end{enumerate}
 
 \begin{codemirror}[失正交对比、自包含反向 AD / 对偶数引擎与隐式伴随求导]

@@ -326,16 +326,16 @@ $$
 
 **正交换子逃逸函数证明骨架.** 先借椭圆权重 $\langle D \rangle^{1-m}$ 把阶数约化至 $m = 1$ 且不妨设 $P = P^* \in \Psi^1$（主符号 $p \in S^1$ 实值）。第 (1) 条即命题 18.11(2)。为证第 (2) 条，设在双特征线起点 $\rho_0 = \gamma(0)$ 处 $u$ 微局部落于 $H^s$（受微局部椭圆算子 $B \in \Psi^0$ 控制），且整段 $\gamma([0, T])$ 远离 $\operatorname{WF}(Pu)$。沿流管构造非负光滑**逃逸函数**（escape function） $g \in S^0$（$g \ge 0$）满足：在终点 $\rho_1 = \gamma(T)$ 附近 $g > 0$，且在 $\operatorname{Ell}(B)$ 外部沿哈密顿流严格递减：$H_p g \le -\beta g$（$\beta > 0$ 充分大）。
 
-  取 $G = \operatorname{Op}(g) \in \Psi^0$。利用 $P^* = P$ 写出**正交换子能量恒等式**：
+  取 $G = \operatorname{Op}(g) \in \Psi^0$。利用 $P^* = P$ 与第 12 章内积约定（第一变元共轭线性、第二变元线性）写出**正交换子能量恒等式**：
   
 $$
-2\operatorname{Im}\langle G Pu,\, G u\rangle_{L^2} = \left\langle \frac{1}{i}\bigl[G^* G,\, P\bigr] u,\, u\right\rangle_{L^2}.
+2\operatorname{Im}\langle G Pu,\, G u\rangle_{L^2} = \left\langle \frac{1}{i}\bigl[P,\, G^* G\bigr] u,\, u\right\rangle_{L^2}.
 $$
 
   套用 Kohn–Nirenberg 交换子公式 (18.6)，算出右侧算子的主符号：
   
 $$
-\sigma_0\!\left(\frac{1}{i}[G^* G, P]\right) = \frac{1}{i}\cdot\frac{1}{2\pi i}\{g^2, p\} = \frac{1}{\pi}\, g\, (H_p g).
+\sigma_0\!\left(\frac{1}{i}[P, G^* G]\right) = \frac{1}{i}\cdot\frac{1}{2\pi i}\{p, g^2\} = -\frac{1}{\pi}\, g\, (H_p g).
 $$
 
   在 $\operatorname{Ell}(B)$ 之外有 $-\frac{1}{\pi} g H_p g \ge \frac{\beta}{\pi} g^2 \ge 0$。套用**锐 Gå rding 不等式**（若 $q \in S^0$ 非负则 $\operatorname{Re}\langle \operatorname{Op}(q)u, u\rangle \ge -C\|u\|_{H^{-1/2}}^2$，见习题 18.5 的半经典证明）与 Cauchy–Schwarz 不等式，立得先验传播估计
@@ -353,7 +353,7 @@ $$
 为在数值上可视化波前集 $\operatorname{WF}(u)$ 与双特征线流，常用两类时频分析工具：
 
 1. **Gabor 短时 Fourier 变换（STFT）频谱图**：$|S_u(x, \xi)|^2 \coloneqq \bigl|\int e^{-2\pi i y\cdot\xi} g(y - x) u(y)\,\mathrm{d} y\bigr|^2 \ge 0$（高斯窗 $g$），严格非负且无交叉干扰；
-2. **Wigner 准概率分布**：$W_u(x, \xi) \coloneqq \int_\mathbb{R} e^{-2\pi i v\xi} u(x + \frac{v}{2})\overline{u(x - \frac{v}{2})}\,\mathrm{d} v$，与 Weyl 量子化精确对偶 $\langle \operatorname{Op}^w(a) u, u \rangle = \iint a(x, \xi) W_u(x, \xi)\,\mathrm{d} x\,\mathrm{d}\xi$，其边缘积分严格还原 $|u(x)|^2$ 与 $|\widehat{u}(\xi)|^2$。
+2. **Wigner 准概率分布**：$W_u(x, \xi) \coloneqq \int_\mathbb{R} e^{-2\pi i v\xi} u(x + \frac{v}{2})\overline{u(x - \frac{v}{2})}\,\mathrm{d} v$，与 Weyl 量子化精确对偶 $\langle u, \operatorname{Op}^w(a) u \rangle = \iint a(x, \xi) W_u(x, \xi)\,\mathrm{d} x\,\mathrm{d}\xi$，其边缘积分严格还原 $|u(x)|^2$ 与 $|\widehat{u}(\xi)|^2$。
 
 ——
 

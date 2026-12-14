@@ -544,17 +544,16 @@
   \end{tcolorbox}%
 }
 
-% --- 习题环境与难度标记 ---
-\newcommand{\easy}{\mbox{\textcolor{AccentTeal}{\textbf{[基础]}}}\,}
-\newcommand{\med}{\mbox{\textcolor{PrimaryNavy}{\textbf{[进阶]}}}\,}
-\newcommand{\hard}{\mbox{\textcolor{AccentIndigo}{\textbf{[挑战]}}}\,}
-\newcommand{\codeex}{\mbox{\textcolor{AccentAmber}{\textbf{[编程]}}}\,}
+% --- 习题环境与难度标记（固定不可压缩间距避免 xeCJK 左括号负胶跨入右方括号框导致文本层错位） ---
+\newcommand{\easy}{\mbox{\textcolor{AccentTeal}{\textbf{[基础]}}}\nobreak\hspace{0.52em}\ignorespaces}
+\newcommand{\med}{\mbox{\textcolor{PrimaryNavy}{\textbf{[进阶]}}}\nobreak\hspace{0.52em}\ignorespaces}
+\newcommand{\hard}{\mbox{\textcolor{AccentIndigo}{\textbf{[挑战]}}}\nobreak\hspace{0.52em}\ignorespaces}
+\newcommand{\codeex}{\mbox{\textcolor{AccentAmber}{\textbf{[编程]}}}\nobreak\hspace{0.52em}\ignorespaces}
 
 \newenvironment{exercises}{%
-  \par\addvspace{7pt}%
+  \par\needspace{5\baselineskip}\addvspace{7pt}%
   \noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par\nopagebreak
-  \vspace{2pt}\noindent\phantomsection{\small\bfseries\color{AccentIndigo}本章习题}\par\nopagebreak
-  \addcontentsline{toc}{section}{本章习题}%
+  \vspace{2pt}\noindent\phantomsection\addcontentsline{toc}{section}{本章习题}{\small\bfseries\color{AccentIndigo}本章习题}\par\nopagebreak
   \vspace{1.5pt}\footnotesize
   \begin{enumerate}[label=\textbf{\thechapter.\arabic*}, leftmargin=2.2em, itemsep=2pt, parsep=0.5pt]%
 }{%

@@ -278,7 +278,7 @@ LBB 条件直接解释了有限元单元配对的成败与\textbf{体积锁死}�
   \item 在混合 Poisson / Darcy 方程中，\textbf{Raviart--Thomas 元（$\mathrm{RT}_k$）}在每个单纯形 $K$ 上取 $\mathrm{RT}_k(K) \coloneqq [\mathbb{P}_k(K)]^d + x\,\mathbb{P}_k(K)$ 且仅强制跨单元面的法向分量 $\sigma\cdot n$ 连续，与间断压强 $\mathbb{P}_k^{\mathrm{disc}}$ 配对严格满足 LBB 条件，并在每个单元上精确保持局部质量守恒 $\int_K \divv\sigma_h\,\dd x = \int_K f\,\dd x$。
 \end{itemize}
 
-从更深层的几何拓扑视角看，Lagrange 节点元、N\'ed\'elec 边元、Raviart--Thomas 面元与分片常数元并非孤立发明，而是构成与卷四·第~5 章 de Rham 上同调及卷四·第~20 章离散外微积分（DEC）遥相呼应的完整代数链复形——这就是现代\textbf{有限元外微积分}（Finite Element Exterior Calculus，FEEC）。
+从更深层的几何拓扑视角看，Lagrange 节点元、N\'ed\'elec 边元、Raviart--Thomas 面元与分片常数元并非孤立发明，而是构成与卷四·第~3 章 de Rham 上同调及卷四·第~20 章离散外微积分（DEC）遥相呼应的完整代数链复形——这就是现代\textbf{有限元外微积分}（Finite Element Exterior Calculus，FEEC）。
 
 \begin{proposition}[有限元外微积分（FEEC）与交换离散 de Rham 子复形]\label{prop:ch9-feec-derham}\idxtarget{idx:ch9-feec}
 在三维有界 Lipschitz 区域 $\Omega\subset\R^3$ 上，微分算子 $\grad,\ \operatorname{curl},\ \divv$ 构成连续 $L^2$ \textbf{de Rham 复形}（首行），对应 $0,1,2,3$-次微分形式空间；FEEC 构造协调有限元子空间族 $V_h^0\subset H^1(\Omega)$、$V_h^1\subset H(\operatorname{curl};\Omega)$、$V_h^2\subset H(\divv;\Omega)$、$V_h^3\subset L^2(\Omega)$ 及有界交换投影算子 $\pi_h^k$，形成如下严格交换的子复形图：

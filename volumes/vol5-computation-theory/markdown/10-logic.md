@@ -96,7 +96,7 @@ $$
 > 设 $T$ 为可数一阶语言中的完备理论且无有限模型。称 $T$ 为**$\kappa$-范畴的**（$\kappa$-categorical），若 $T$ 的全部基数为 $\kappa$ 的模型彼此同构。记 $S_n(T)$ 为 $T$ 上全部极大一致 $n$-变元公式集（即**完备 $n$-型**，complete $n$-types）构成的空间。
 >
 > 1. **Ryll–Nardzewski 定理**：$T$ 是 $\aleph_0$-范畴的，当且仅当对一切 $n\ge 1$，完备 $n$-型空间 $S_n(T)$ 有限（等价地，每个 $n$ 上仅有有限个不等价的 $n$-元公式；典型范例是无端点稠密全序理论 $\mathrm{DLO}$，Cantor 往返论证给出其唯一可数模型 $({\mathbb{Q}},<)$）。
-> 2. **Morley 范畴性定理**：若 $T$ 对*某一个*不可数基数 $\kappa$ 是 $\kappa$-范畴的，则 $T$ 对*一切*不可数基数 $\lambda$ 均为 $\lambda$-范畴的（例如特征 $p$ 代数闭域理论 $\mathrm{ACF}_p$ 并非 $\aleph_0$-范畴，但对任意不可数基数 $\kappa$ 均由超越次数唯一决定同构型，参见卷三·第 8 章）。
+> 2. **Morley 范畴性定理**：若 $T$ 对*某一个*不可数基数 $\kappa$ 是 $\kappa$-范畴的，则 $T$ 对*一切*不可数基数 $\lambda$ 均为 $\lambda$-范畴的（例如特征 $p$ 代数闭域理论 $\mathrm{ACF}_p$ 并非 $\aleph_0$-范畴，但对任意不可数基数 $\kappa$ 均由超越次数唯一决定同构型，参见卷三·第 7 章）。
 > 3. **稳定性与 $o$-极小性**：在 Shelah 分类理论中，称 $T$ 为**$\kappa$-稳定的**，若对任意模型 $\mathcal{M}\models T$ 及基数 $\le\kappa$ 的参数集 $A\subseteq M$，带参数 $1$-型空间满足 $|S_1(A)|\le\kappa$；稳定性等价于禁止一阶公式在模型内定义无限线性序（如 $\mathrm{ACF}_p$ 稳定而 $\mathrm{DLO},\mathrm{PA}$ 不稳定）。在不稳定的有序结构一侧，若稠密线性序结构 $(M,<,\dots)$ 中一切带参数一阶可定义的一元子集皆为有限个点与开区间之并，则称其为**$o$-极小结构**（$o$-minimal structure）：例如实闭域 $({\mathbb{R}},0,1,+,\cdot,<)$ 由 Tarski–Seidenberg 量词消去（命题 10.12(2)）具备 $o$-极小性，其全部高维可定义集享有胞腔分解与驯顺拓扑性质，彻底排除了 ${\mathbb{Z}}\subset{\mathbb{R}}$ 等病理离散集的出现。
 
 ## 10.2 Gentzen 矢列演算切消、量词消去与 `DPLL(T)` SMT

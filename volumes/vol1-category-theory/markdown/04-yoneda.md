@@ -318,7 +318,7 @@ G = BG(\bullet, \bullet) \xrightarrow{\;\sim\;} \operatorname{End}_{\text{右}G\
 $$
 
     特别地，右 $G$-集合 $G$ 的任何 $G$-等变自映射必由左乘某个 $g \in G$ 给出，从而必为双射（置换）。再经忠实的遗忘函子映入对称群 $\operatorname{Sym}(G)$，即得经典 Cayley 定理：任意群同构于某个置换群的子群。
-2. **线性代数行变换定理**：考虑矩阵范畴 $\mathbf{Mat}_R$（对象为正整数 $n$，态射 $m \to n$ 为 $R$ 上 $n\times m$ 矩阵，复合即矩阵乘法）。可表预层 $\mathbf{Mat}_R(-, n)$ 给出所有 $n$ 行矩阵构成的族。任一初等行变换（例如“把第 2 行的 $2$ 倍加到第 1 行”）与右乘任意矩阵可交换，故构成自然自同态 $\phi : \mathbf{Mat}_R(-, n) \Rightarrow \mathbf{Mat}_R(-, n)$。由米田嵌入，$\phi$ 必然等价于左乘某个 $n\times n$ 矩阵 $E$；且由米田公式，这个矩阵正是 $\phi_n(I_n)$——把该行变换施加于单位矩阵 $I_n$ 所得的初等矩阵。例如对 $2\times 3$ 矩阵：
+2. **线性代数行变换定理**：考虑矩阵范畴 $\mathbf{Mat}_R$（对象为自然数 $n \in \mathbb{N}$，态射 $m \to n$ 为 $R$ 上 $n\times m$ 矩阵，复合即矩阵乘法）。可表预层 $\mathbf{Mat}_R(-, n)$ 给出所有 $n$ 行矩阵构成的族。任一初等行变换（例如“把第 2 行的 $2$ 倍加到第 1 行”）与右乘任意矩阵可交换，故构成自然自同态 $\phi : \mathbf{Mat}_R(-, n) \Rightarrow \mathbf{Mat}_R(-, n)$。由米田嵌入，$\phi$ 必然等价于左乘某个 $n\times n$ 矩阵 $E$；且由米田公式，这个矩阵正是 $\phi_n(I_n)$——把该行变换施加于单位矩阵 $I_n$ 所得的初等矩阵。例如对 $2\times 3$ 矩阵：
     
 $$
 \begin{gathered}

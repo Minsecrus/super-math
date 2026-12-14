@@ -768,15 +768,41 @@ $$
 
   故 $\delta_0$ 的 Hahn–Banach 延拓 $\Lambda \in (L^\infty([0, 1]))^*$ 不能由任何 $L^1$ 函数表示。
 
-**6.5.** **(a) 尖锐 Hardy 不等式**。在 $(Hf)(x) = \frac{1}{x}\int_0^x f(t)\,\mathrm{d} t$ 中作代换 $t = s x$（$\mathrm{d} t = x\,\mathrm{d} s$），改写为 $(Hf)(x) = \int_0^1 f(s x)\,\mathrm{d} s$。应用 Minkowski 积分不等式（定理 6.2(3)）及换元 $u = sx$（$\mathrm{d} x = s^{-1}\,\mathrm{d} u$）：
+**6.5.** **(a) 尖锐性、不可达性与对偶 Hardy 不等式**。
   
+- *尖锐性*：对测试函数 $f_\varepsilon(x) = x^{-1/p + \varepsilon}\mathbf{1}_{(0, 1)}(x)$（$\varepsilon > 0$），直接积分得 $\|f_\varepsilon\|_{L^p(0,\infty)}^p = \int_0^1 x^{-1 + p\varepsilon}\,\mathrm{d} x = \frac{1}{p\varepsilon}$。而在 $x \in (0, 1)$ 上有
+    
+$$
+(H f_\varepsilon)(x) = \frac{1}{x}\int_0^x t^{-1/p + \varepsilon}\,\mathrm{d} t = \frac{x^{-1/p + \varepsilon}}{1 - \frac{1}{p} + \varepsilon} = \frac{f_\varepsilon(x)}{1 - \frac{1}{p} + \varepsilon},
+$$
+
+    在 $x \ge 1$ 上有 $(Hf_\varepsilon)(x) = \bigl(1 - \frac{1}{p} + \varepsilon\bigr)^{-1} x^{-1}$。于是
+    
 $$
 \begin{aligned}
-\|Hf\|_{L^p(0,\infty)}
-    &= \Bigl\|\int_0^1 f(s\,\cdot)\,\mathrm{d} s\Bigr\|_{L^p(0,\infty)} \le \int_0^1 \|f(s\,\cdot)\|_{L^p(0,\infty)}\,\mathrm{d} s \\
-    &= \int_0^1 s^{-1/p}\|f\|_{L^p(0,\infty)}\,\mathrm{d} s = \frac{1}{1 - 1/p}\|f\|_{L^p(0,\infty)} = \frac{p}{p-1}\|f\|_{L^p(0,\infty)}.
+\frac{\|Hf_\varepsilon\|_{L^p(0,\infty)}}{\|f_\varepsilon\|_{L^p(0,\infty)}}
+      &= \frac{1}{1 - \frac{1}{p} + \varepsilon}\left(1 + \frac{p\varepsilon}{p - 1}\right)^{1/p} \\
+      &= \frac{p}{p - 1}\left(1 + \frac{p\varepsilon}{p - 1}\right)^{-\frac{p-1}{p}} \xrightarrow{\varepsilon \to 0^+} \frac{p}{p - 1}.
 \end{aligned}
 $$
+
+    结合定理 6.4(1) 的上界，即证精确算子范数 $\|H\|_{L^p \to L^p} = \frac{p}{p-1}$。
+- *不可达性*：反设存在非零非负函数 $f \in L^p(0, \infty)$ 使 $\|Hf\|_p = \frac{p}{p-1}\|f\|_p > 0$。回溯定理 6.4(1) 所调用的 Minkowski 积分不等式证明（定理 6.2(3)），等号成立要求对几乎处处 $s \in (0, 1)$，Hölder 不等式在函数 $x \mapsto f(sx)$ 与 $x \mapsto (Hf)(x)^{p-1}$ 上均取等，故存在 $c(s) > 0$ 使 $f(sx) = c(s)(Hf)(x)$ 对几乎处处 $x > 0$ 成立。两边取 $L^p(\mathrm{d} x)$ 范数得 $s^{-1/p}\|f\|_p = c(s)\|Hf\|_p = c(s)\frac{p}{p-1}\|f\|_p$，从而 $c(s) = \frac{p-1}{p} s^{-1/p}$，即
+    
+$$
+(sx)^{1/p} f(sx) = \frac{p - 1}{p}\,x^{1/p}(Hf)(x) \qquad \text{对 a.e. } (s, x) \in (0, 1) \times (0, \infty).
+$$
+
+    因 $f \ge 0$ 非零，存在 $x_1 > 0$ 使 $x > x_1$ 时恒有 $(Hf)(x) > 0$。由 Fubini 定理，可选递增列 $x_k \uparrow \infty$ 使对每个 $k$ 均有 $0 < (Hf)(x_k) < \infty$，且令 $t = s x_k$ 后得 $t^{1/p} f(t) = \frac{p-1}{p} x_k^{1/p}(Hf)(x_k) \eqqcolon C_k > 0$ 对 a.e. $t \in (0, x_k)$ 成立。因区间 $(0, x_k)$ 逐次嵌套，所有 $C_k$ 必等于同一正常数 $C > 0$，故 $f(t) = C t^{-1/p}$ a.e. 于 $(0, \infty)$，这导致 $\int_0^\infty f(t)^p\,\mathrm{d} t = C^p \int_0^\infty t^{-1}\,\mathrm{d} t = +\infty$，与 $f \in L^p(0, \infty)$ 矛盾。
+- *对偶 Hardy 不等式*：对任意非负 $f \in L^p(0, \infty)$ 与 $g \in L^{p'}(0, \infty)$，由 Tonelli 定理 4.19(1) 换序得
+    
+$$
+\int_0^{\infty} (Hf)(x)\,g(x)\,\mathrm{d} x
+      = \int_0^{\infty} f(t)\left(\int_t^{\infty} \frac{g(x)}{x}\,\mathrm{d} x\right)\mathrm{d} t
+      = \int_0^{\infty} f(t)\,(H^* g)(t)\,\mathrm{d} t.
+$$
+
+    由 $L^p$ 对偶定理 6.9，伴随算子满足 $\|H^*\|_{L^{p'} \to L^{p'}} = \|H\|_{L^p \to L^p} = \frac{p}{p-1} = p'$。记 $q \coloneqq p' \in (1, \infty)$，即得尖锐对偶 Hardy 不等式 $\|H^* g\|_{L^q(0,\infty)} \le q\,\|g\|_{L^q(0,\infty)}$。
 
   **(b) 端点性质与 Marcinkiewicz 常数渐近对比**。在 $L^1(0, \infty)$ 上取 $f = \mathbf{1}_{(0, 1]}$，当 $x > 1$ 时 $(Hf)(x) = 1/x$，故 $\int_0^\infty (Hf)(x)\,\mathrm{d} x \ge \int_1^\infty \frac{\mathrm{d} x}{x} = +\infty$，$H$ 不在 $L^1$ 上有界。但对任意 $f \in L^1(0,\infty)$ 与 $\alpha > 0$，恒有 $(Hf)(x) \le \frac{\|f\|_1}{x}$，故 $\{x > 0 \mid (Hf)(x) > \alpha\} \subseteq (0, \|f\|_1 / \alpha)$，立得弱型 $(1,1)$ 界
   
@@ -2173,7 +2199,7 @@ $$
 
   由此 $u$ 在 $(0, 1)$ 上一致连续，可唯一延拓至 $[0, 1]$ 且保持同一半范数界；按密度逼近即对一般 $u \in H^1(0, 1)$ 成立。
 
-  **(b) 最佳 Poincaré 常数 $1/\pi$。** 由第 14 章 Sturm–Liouville 谱展开（或第 9 章正弦级数），$\{e_k(x) = \sqrt{2}\sin(k\pi x)\}_{k=1}^\infty$ 构成 $L^2(0, 1)$ 的完备规范正交基。对任意 $u \in C_c^\infty(0, 1)$，记 $c_k = \langle u, e_k \rangle_{L^2}$；分部积分得 $\langle u', \sqrt{2}\cos(k\pi x) \rangle_{L^2} = k\pi c_k$，由 Parseval 等式：
+  **(b) 最佳 Poincaré 常数 $1/\pi$。** 由第 14 章 Sturm–Liouville 谱展开（或第 9 章正弦级数），$\{e_k(x) = \sqrt{2}\sin(k\pi x)\}_{k=1}^\infty$ 构成 $L^2(0, 1)$ 的完备规范正交基。对任意 $u \in C_c^\infty(0, 1)$，记 $c_k = \langle e_k, u \rangle_{L^2}$；分部积分得 $\langle \sqrt{2}\cos(k\pi x), u' \rangle_{L^2} = k\pi c_k$，由 Parseval 等式：
   
 $$
 \|u'\|_{L^2(0,1)}^2 = \sum_{k=1}^{\infty} (k\pi)^2 |c_k|^2
@@ -2708,9 +2734,9 @@ if __name__ == "__main__":
 $$
 \begin{aligned}
 \langle x_j D_{x_j} u,\, v \rangle_{L^2}
-    &= \int_{\mathbb{R}^n} \frac{1}{2\pi i}(\partial_{x_j} u)(x)\, x_j\overline{v(x)}\,\mathrm{d} x
-    = -\frac{1}{2\pi i}\int_{\mathbb{R}^n} u(x)\,\partial_{x_j}\bigl(x_j \overline{v(x)}\bigr)\,\mathrm{d} x \\
-    &= \int_{\mathbb{R}^n} u(x)\,\overline{\frac{1}{2\pi i}\partial_{x_j}\bigl(x_j v(x)\bigr)}\,\mathrm{d} x
+    &= \int_{\mathbb{R}^n} \overline{x_j D_{x_j} u(x)}\,v(x)\,\mathrm{d} x
+    = \int_{\mathbb{R}^n} \left(-\frac{1}{2\pi i}\partial_{x_j}\overline{u(x)}\right) x_j v(x)\,\mathrm{d} x \\
+    &= \int_{\mathbb{R}^n} \overline{u(x)}\,\frac{1}{2\pi i}\partial_{x_j}\bigl(x_j v(x)\bigr)\,\mathrm{d} x
     = \bigl\langle u,\, D_{x_j}(x_j v) \bigr\rangle_{L^2}.
 \end{aligned}
 $$

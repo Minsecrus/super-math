@@ -311,7 +311,7 @@ Pell 方程的基本解与代数数的有理逼近由\idxtarget{idx:ch11-continu
   \idxtarget{idx:ch11-lindemann-weierstrass}若 $\alpha_1, \dots, \alpha_n \in \C$ 为两两互异的代数数，则 $e^{\alpha_1}, \dots, e^{\alpha_n}$ 在代数数域 $\Qbar$ 上线性无关。等价地，若 $\beta_1, \dots, \beta_m \in \Qbar$ 在 $\Q$ 上线性无关，则 $e^{\beta_1}, \dots, e^{\beta_m}$ 在 $\Q$ 上代数无关。
 \end{theorem}
 
-直接推论包括：(1) 对任意非零代数数 $\alpha$，$e^\alpha$ 为超越数（取 $\alpha_1 = 0, \alpha_2 = \alpha$），特别地 $e$ 是超越数；(2) $\pi$ 是超越数：否则 $i\pi \neq 0$ 为代数数，与 $e^{i\pi} + 1 = 0$ 矛盾。由此与第~7.3 节尺规作图的域扩张判据结合，得到化圆为方不可解的严格结论；(3) 对非零代数数 $\alpha$，$\sin\alpha, \cos\alpha$ 为超越数，对 $\alpha \in \Qbar \setminus \{0, 1\}$，$\ln\alpha$ 为超越数。
+直接推论包括：(1) 对任意非零代数数 $\alpha$，$e^\alpha$ 为超越数（取 $\alpha_1 = 0, \alpha_2 = \alpha$），特别地 $e$ 是超越数；(2) $\pi$ 是超越数：否则 $i\pi \neq 0$ 为代数数，与 $e^{i\pi} + 1 = 0$ 矛盾。由此与第~8.1 节尺规作图的域扩张判据结合，得到化圆为方不可解的严格结论；(3) 对非零代数数 $\alpha$，$\sin\alpha, \cos\alpha$ 为超越数，对 $\alpha \in \Qbar \setminus \{0, 1\}$，$\ln\alpha$ 为超越数。
 
 \subsection{素理想分解与 Dedekind--Kummer 定理}
 
@@ -565,7 +565,7 @@ Pell 方程的基本解与代数数的有理逼近由\idxtarget{idx:ch11-continu
   故 $\sigma \mapsto \bar c_\sigma \in \kappa_\fP^+$ 为群同态，核恰为 $G_{i+1}$。由 $\bigcap_i \fP^i R = 0$（Krull 交定理）及 $G$ 有限，充分大的 $i$ 有 $G_i = 1$。因有限域的乘法群是阶与 $p$ 互素的循环群，加法群是初等阿贝尔 $p$-群，$D_\fP$ 有一列逐次商均为阿贝尔群的正规子群链，故 $D_\fP$ 可解。
 \end{proof}
 
-当 $p \nmid e$ 时 $G_1 = 1$，称分歧为\textbf{驯分歧}（tame ramification）；当 $p \mid e$ 时 $G_1 \neq 1$，称为\textbf{野分歧}（wild ramification）。当 $\fp$ 不分歧时，$I_\fP = 1$，定理~\ref{thm:ch11-hilbert-ramification}(2) 给出典范同构 $D_\fP \xrightarrow{\sim} \Gal(\kappa_\fP/\kappa_\fp)$。有限域扩张的 Galois 群由 Frobenius 自同构 $x \mapsto x^{\Nm(\fp)}$ 生成，其唯一原像记作 $\Frob_\fP \in D_\fP$，称为 $\fP$ 处的 \textbf{Frobenius 元}（Frobenius element），它由条件 $\Frob_\fP(\fP) = \fP$ 及 $\Frob_\fP(x) \equiv x^{\Nm(\fp)} \pmod\fP$（$\forall x \in \OO_L$）唯一刻画，阶为 $f(\fP/\fp)$，且满足 $\Frob_{\sigma\fP} = \sigma \Frob_\fP \sigma^{-1}$。由此立即补全第~8.2 节中由模 $p$ 分解确定 Galois 群置换循环型的定理。
+当 $p \nmid e$ 时 $G_1 = 1$，称分歧为\textbf{驯分歧}（tame ramification）；当 $p \mid e$ 时 $G_1 \neq 1$，称为\textbf{野分歧}（wild ramification）。当 $\fp$ 不分歧时，$I_\fP = 1$，定理~\ref{thm:ch11-hilbert-ramification}(2) 给出典范同构 $D_\fP \xrightarrow{\sim} \Gal(\kappa_\fP/\kappa_\fp)$。有限域扩张的 Galois 群由 Frobenius 自同构 $x \mapsto x^{\Nm(\fp)}$ 生成，其唯一原像记作 $\Frob_\fP \in D_\fP$，称为 $\fP$ 处的 \textbf{Frobenius 元}（Frobenius element），它由条件 $\Frob_\fP(\fP) = \fP$ 及 $\Frob_\fP(x) \equiv x^{\Nm(\fp)} \pmod\fP$（$\forall x \in \OO_L$）唯一刻画，阶为 $f(\fP/\fp)$，且满足 $\Frob_{\sigma\fP} = \sigma \Frob_\fP \sigma^{-1}$。由此立即补全第~8.1 节注~\ref{rem:ch8-general-poly} 中由模 $p$ 分解确定 Galois 群置换循环型的定理。
 
 \begin{theorem}[Dedekind 的 Frobenius 循环型定理]\label{thm:ch11-dedekind-cycle}
   \idxtarget{idx:ch11-dedekind-cycle}设 $f \in \Z[x]$ 为无重根的首一多项式，$L$ 为 $f$ 在 $\Q$ 上的分裂域，$G = \Gal(L/\Q)$ 视为 $f$ 的根集 $R \subset \OO_L$ 上的置换群。若素数 $p \nmid \disc(f)$，且 $f \bmod p = \bar g_1 \cdots \bar g_r$ 为 $\F_p[x]$ 中首一不可约因子之积（$\deg \bar g_j = m_j$），则对 $L$ 中任意位于 $p$ 上方的素理想 $\fP$，$p$ 在 $L$ 中不分歧，且 $\Frob_\fP \in G$ 在 $R$ 上的置换分解为长度分别为 $m_1, \dots, m_r$ 的不相交轮换。

@@ -25,7 +25,7 @@
 >
 > 在连续函数空间 $(C(K), \|\cdot\|_\infty)$ 中稠密：即对任意 $f\in C(K)$ 与容差 $\varepsilon>0$，存在有限宽度单隐层网络 $g\in\mathcal{N}_1(\sigma)$ 使 $\sup_{x\in K}|f(x)-g(x)| < \varepsilon$。
 
-**连续 S 型激活的 Hahn–Banach 证明概要.** 反设 $\overline{\mathcal{N}_1(\sigma)} \neq C(K)$。由 Hahn–Banach 分离定理与 Riesz 表示定理（卷二·第 15 章），存在非零有限带号正则 Borel 测度 $\mu\in\mathcal{M}(K)$ 湮灭整个子空间 $\mathcal{N}_1(\sigma)$，即对一切 $w\in{\mathbb{R}}^d,\, b\in{\mathbb{R}}$ 均有 $\int_K \sigma(w^T x + b)\,\mathrm{d}\mu(x) = 0$。对任意给定 $w\in{\mathbb{R}}^d,\, b\in{\mathbb{R}}$ 与缩放参数 $\lambda > 0$，函数 $x\mapsto\sigma(\lambda(w^T x + b) + c)$ 一致有界，当 $\lambda\to+\infty$ 时逐点收敛至 $\mathbf{1}_{\{w^T x+b>0\}} + \sigma(c)\mathbf{1}_{\{w^T x+b=0\}}$。应用控制收敛定理（并令 $c\to-\infty$ 消去超平面项）立得对一切开半空间均有 $\mu(\{x\in K : w^T x + b > 0\}) = 0$，进而对任意一维有界连续函数 $h$ 均有 $\int_K h(w^T x)\,\mathrm{d}\mu(x) = 0$。特别地取 $h(t) = e^{\mathrm{i}t}$ 即得 $\mu$ 的 Fourier 变换 $\widehat{\mu}(w) = \int_K e^{\mathrm{i}w^T x}\,\mathrm{d}\mu(x) \equiv 0$（$\forall w\in{\mathbb{R}}^d$），迫使 $\mu = 0$，矛盾。（对 ReLU 激活，只需用差分 $\sigma(t+1)-\sigma(t)$ 构造连续分段线性 S 型函数即可直接归约至上证。） $\blacksquare$
+**连续 S 型激活的 Hahn–Banach 证明概要.** 反设 $\overline{\mathcal{N}_1(\sigma)} \neq C(K)$。由 Hahn–Banach 分离定理（卷二·第 11 章）与 Riesz–Markov 表示定理（卷二·第 5 章），存在非零有限带号正则 Borel 测度 $\mu\in\mathcal{M}(K)$ 湮灭整个子空间 $\mathcal{N}_1(\sigma)$，即对一切 $w\in{\mathbb{R}}^d,\, b\in{\mathbb{R}}$ 均有 $\int_K \sigma(w^T x + b)\,\mathrm{d}\mu(x) = 0$。对任意给定 $w\in{\mathbb{R}}^d,\, b\in{\mathbb{R}}$ 与缩放参数 $\lambda > 0$，函数 $x\mapsto\sigma(\lambda(w^T x + b) + c)$ 一致有界，当 $\lambda\to+\infty$ 时逐点收敛至 $\mathbf{1}_{\{w^T x+b>0\}} + \sigma(c)\mathbf{1}_{\{w^T x+b=0\}}$。应用控制收敛定理（并令 $c\to-\infty$ 消去超平面项）立得对一切开半空间均有 $\mu(\{x\in K : w^T x + b > 0\}) = 0$，进而对任意一维有界连续函数 $h$ 均有 $\int_K h(w^T x)\,\mathrm{d}\mu(x) = 0$。特别地取 $h(t) = e^{\mathrm{i}t}$ 即得 $\mu$ 的 Fourier 变换 $\widehat{\mu}(w) = \int_K e^{\mathrm{i}w^T x}\,\mathrm{d}\mu(x) \equiv 0$（$\forall w\in{\mathbb{R}}^d$），迫使 $\mu = 0$，矛盾。（对 ReLU 激活，只需用差分 $\sigma(t+1)-\sigma(t)$ 构造连续分段线性 S 型函数即可直接归约至上证。） $\blacksquare$
 
 尽管单隐层宽网络理论上可逼近任意连续函数，其所需神经元数却可能随目标复杂度或输入维数呈指数爆炸。下面的深度分离定理定量确立了深度复合相对浅层加宽的指数级表达优势。
 
@@ -631,7 +631,7 @@ $$
 
 1. **随机特征回归双下降峰与岭正则消除**：固定样本数 $n=40$，扫描随机 ReLU 特征数 $p\in\{12, 34, 40, 48, 120\}$，实测无岭最小范数解（`lstsq`）在插值阈值 $p=n=40$ 处的风险峰值与过参数区二次下降，并验证岭正则 $\lambda=0.15$ 消除该峰值；
 2. **有限宽 MLP 的 NTK 相对漂移监测**：在 NTK 标度 $m^{-1/2}$ 下对两层 `tanh` 网络扫描宽度 $m\in\{16, 64, 256, 1024\}$，追踪训练收敛前后经验 NTK 的相对 Frobenius 漂移 $\|K_T-K_0\|_F/\|K_0\|_F$，实证定理 20.4 预测的 $O(m^{-1/2})$ 核冻结衰减率；
-3. **纯 NumPy 一维迷你 FNO 学习周期热/黏性 Burgers 解算子与跨分辨率泛化**：构造含频域截断模态权重（$k_{\max}=6$）与局部逐点混合的迷你 FNO，在 $N=32$ 低分辨率网格上学习周期黏性 Burgers 方程一步演化算子 $u\mapsto u + \Delta t(\nu u_{xx} - \frac{1}{2}(u^2)_x)$，随后不加修改地将同一频域参数直接应用于 $N=64$ 与 $N=128$ 高分辨率网格检验零样本跨分辨率泛化精度。
+3. **纯 NumPy 一维迷你 FNO 学习周期黏性 Burgers 解算子与跨分辨率泛化**：构造含非负频域截断模态权重（$0\le k\le 6$，共 $7$ 个模态）的双通道迷你 FNO，在 $N=32$ 低分辨率网格上学习周期黏性 Burgers 方程半隐式谱一步演化算子 $u\mapsto (I - \Delta t\,\nu\partial_{xx})^{-1}\bigl(u - \frac{\Delta t}{2}(u^2)_x\bigr)$，随后不加修改地将同一频域参数直接应用于 $N=64$ 与 $N=128$ 高分辨率网格检验零样本跨分辨率泛化精度。
 
 ### 随机特征双下降、有限宽 NTK 漂移与纯 NumPy 迷你 FNO 跨分辨率实验
 
@@ -719,7 +719,7 @@ def make_burgers_data(N, n_samp, dt=0.02, nu=0.08):
     Y_hat = (U - 0.5j * dt * ks * V) / denom
     return u, np.fft.irfft(Y_hat, n=N, axis=1)
 
-# 仅在 N=32 上拟合前 kmax=7 个频域模态的两通道复权重 R(k)
+# 仅在 N=32 上拟合前 kmax=7 个非负频域模态 (k=0..6) 的两通道复权重 R(k)
 kmax = 7
 u_tr, y_tr_b = make_burgers_data(32, 30)
 U_tr = np.fft.rfft(u_tr, axis=1) / 32.0
@@ -764,7 +764,7 @@ Mini-FNO zero-shot N= 64: rel_L2=5.90e-16
 Mini-FNO zero-shot N=128: rel_L2=5.92e-16
 ```
 
-三组实验定量印证了本章的核心数学结构：(1) 在随机 ReLU 特征回归（$n=40$）中，无岭最小范数估计的中位测试误差由 $p=12$ 时的 $0.092$ 攀升至 $p=n=40$ 处的峰值 $9.357$（超过 $100$ 倍），进入过参数区 $p=120$ 后回落至 $0.141$，而岭正则 $\lambda=0.15$ 令误差全程平缓保持于 $0.063\text{--}0.077$，消除了该尖峰；(2) 在 NTK 标度的两层网络上，随宽度由 $m=16$ 增至 $64,256,1024$，经验 NTK 相对漂移由 $0.1420$ 降至 $0.0372,\,0.0059$ 与 $0.0024$，直接实证定理 20.4 的无限宽核冻结机理；(3) 仅在低分辨率 $N=32$ 网格上拟合前 $k_{\max}=7$ 个频域模态的迷你 FNO，零样本迁移至 $N=64$ 与 $N=128$ 网格后，相对 $L^2$ 算子预测误差均保持在 $6\times 10^{-16}$ 机器精度，验证了频域神经算子的分辨率无关性。
+三组实验定量印证了本章的核心数学结构：(1) 在随机 ReLU 特征回归（$n=40$）中，无岭最小范数估计的中位测试误差由 $p=12$ 时的 $0.092$ 攀升至 $p=n=40$ 处的峰值 $9.357$（超过 $100$ 倍），进入过参数区 $p=120$ 后回落至 $0.141$，而岭正则 $\lambda=0.15$ 令误差全程平缓保持于 $0.063\text{--}0.077$，消除了该尖峰；(2) 在 NTK 标度的两层网络上，随宽度由 $m=16$ 增至 $64,256,1024$，经验 NTK 相对漂移由 $0.1420$ 降至 $0.0372,\,0.0059$ 与 $0.0024$，直接实证定理 20.4 的无限宽核冻结机理；(3) 仅在低分辨率 $N=32$ 网格上拟合前 $7$ 个非负频域模态（$0\le k\le 6$）的迷你 FNO，零样本迁移至 $N=64$ 与 $N=128$ 网格后，相对 $L^2$ 算子预测误差均保持在 $6\times 10^{-16}$ 机器精度，验证了频域神经算子的分辨率无关性。
 
 > [!NOTE] 多维视角与全六卷终章贯通：从范畴公理到高维计算与智能理论
 > 至此，本卷各章以及全套六卷《超级数学》的理论脉络相互衔接：

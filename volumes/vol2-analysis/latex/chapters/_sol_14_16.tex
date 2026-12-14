@@ -158,7 +158,7 @@ if __name__ == "__main__":
   \]
   由此 $u$ 在 $(0, 1)$ 上一致连续，可唯一延拓至 $[0, 1]$ 且保持同一半范数界；按密度逼近即对一般 $u \in H^1(0, 1)$ 成立。
 
-  \textbf{(b) 最佳 Poincar\'e 常数 $1/\pi$。} 由第~14 章 Sturm--Liouville 谱展开（或第~9 章正弦级数），$\{e_k(x) = \sqrt{2}\sin(k\pi x)\}_{k=1}^\infty$ 构成 $L^2(0, 1)$ 的完备规范正交基。对任意 $u \in C_c^\infty(0, 1)$，记 $c_k = \langle u, e_k \rangle_{L^2}$；分部积分得 $\langle u', \sqrt{2}\cos(k\pi x) \rangle_{L^2} = k\pi c_k$，由 Parseval 等式：
+  \textbf{(b) 最佳 Poincar\'e 常数 $1/\pi$。} 由第~14 章 Sturm--Liouville 谱展开（或第~9 章正弦级数），$\{e_k(x) = \sqrt{2}\sin(k\pi x)\}_{k=1}^\infty$ 构成 $L^2(0, 1)$ 的完备规范正交基。对任意 $u \in C_c^\infty(0, 1)$，记 $c_k = \langle e_k, u \rangle_{L^2}$；分部积分得 $\langle \sqrt{2}\cos(k\pi x), u' \rangle_{L^2} = k\pi c_k$，由 Parseval 等式：
   \[
     \|u'\|_{L^2(0,1)}^2 = \sum_{k=1}^{\infty} (k\pi)^2 |c_k|^2
     \ge \pi^2 \sum_{k=1}^{\infty} |c_k|^2 = \pi^2 \|u\|_{L^2(0,1)}^2.

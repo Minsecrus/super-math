@@ -352,12 +352,32 @@ if __name__ == "__main__":
 \end{solution}
 
 \begin{solution}[6.5]
-  \textbf{(a) 尖锐 Hardy 不等式}。在 $(Hf)(x) = \frac{1}{x}\int_0^x f(t)\,\dd t$ 中作代换 $t = s x$（$\dd t = x\,\dd s$），改写为 $(Hf)(x) = \int_0^1 f(s x)\,\dd s$。应用 Minkowski 积分不等式（定理~\ref{thm:ch6-holder-minkowski}(3)）及换元 $u = sx$（$\dd x = s^{-1}\,\dd u$）：
-  \begin{align*}
-    \|Hf\|_{L^p(0,\infty)}
-    &= \Bigl\|\int_0^1 f(s\,\cdot)\,\dd s\Bigr\|_{L^p(0,\infty)} \le \int_0^1 \|f(s\,\cdot)\|_{L^p(0,\infty)}\,\dd s \\
-    &= \int_0^1 s^{-1/p}\|f\|_{L^p(0,\infty)}\,\dd s = \frac{1}{1 - 1/p}\|f\|_{L^p(0,\infty)} = \frac{p}{p-1}\|f\|_{L^p(0,\infty)}.
-  \end{align*}
+  \textbf{(a) 尖锐性、不可达性与对偶 Hardy 不等式}。
+  \begin{itemize}[leftmargin=1.6em]
+    \item \emph{尖锐性}：对测试函数 $f_\varepsilon(x) = x^{-1/p + \varepsilon}\mathbf{1}_{(0, 1)}(x)$（$\varepsilon > 0$），直接积分得 $\|f_\varepsilon\|_{L^p(0,\infty)}^p = \int_0^1 x^{-1 + p\varepsilon}\,\dd x = \frac{1}{p\varepsilon}$。而在 $x \in (0, 1)$ 上有
+    \[
+      (H f_\varepsilon)(x) = \frac{1}{x}\int_0^x t^{-1/p + \varepsilon}\,\dd t = \frac{x^{-1/p + \varepsilon}}{1 - \frac{1}{p} + \varepsilon} = \frac{f_\varepsilon(x)}{1 - \frac{1}{p} + \varepsilon},
+    \]
+    在 $x \ge 1$ 上有 $(Hf_\varepsilon)(x) = \bigl(1 - \frac{1}{p} + \varepsilon\bigr)^{-1} x^{-1}$。于是
+    \begin{align*}
+      \frac{\|Hf_\varepsilon\|_{L^p(0,\infty)}}{\|f_\varepsilon\|_{L^p(0,\infty)}}
+      &= \frac{1}{1 - \frac{1}{p} + \varepsilon}\left(1 + \frac{p\varepsilon}{p - 1}\right)^{1/p} \\
+      &= \frac{p}{p - 1}\left(1 + \frac{p\varepsilon}{p - 1}\right)^{-\frac{p-1}{p}} \xrightarrow{\varepsilon \to 0^+} \frac{p}{p - 1}.
+    \end{align*}
+    结合定理~\ref{thm:ch6-hardy}(1) 的上界，即证精确算子范数 $\|H\|_{L^p \to L^p} = \frac{p}{p-1}$。
+    \item \emph{不可达性}：反设存在非零非负函数 $f \in L^p(0, \infty)$ 使 $\|Hf\|_p = \frac{p}{p-1}\|f\|_p > 0$。回溯定理~\ref{thm:ch6-hardy}(1) 所调用的 Minkowski 积分不等式证明（定理~\ref{thm:ch6-holder-minkowski}(3)），等号成立要求对几乎处处 $s \in (0, 1)$，H\"older 不等式在函数 $x \mapsto f(sx)$ 与 $x \mapsto (Hf)(x)^{p-1}$ 上均取等，故存在 $c(s) > 0$ 使 $f(sx) = c(s)(Hf)(x)$ 对几乎处处 $x > 0$ 成立。两边取 $L^p(\dd x)$ 范数得 $s^{-1/p}\|f\|_p = c(s)\|Hf\|_p = c(s)\frac{p}{p-1}\|f\|_p$，从而 $c(s) = \frac{p-1}{p} s^{-1/p}$，即
+    \[
+      (sx)^{1/p} f(sx) = \frac{p - 1}{p}\,x^{1/p}(Hf)(x) \qquad \text{对 a.e. } (s, x) \in (0, 1) \times (0, \infty).
+    \]
+    因 $f \ge 0$ 非零，存在 $x_1 > 0$ 使 $x > x_1$ 时恒有 $(Hf)(x) > 0$。由 Fubini 定理，可选递增列 $x_k \uparrow \infty$ 使对每个 $k$ 均有 $0 < (Hf)(x_k) < \infty$，且令 $t = s x_k$ 后得 $t^{1/p} f(t) = \frac{p-1}{p} x_k^{1/p}(Hf)(x_k) \eqqcolon C_k > 0$ 对 a.e. $t \in (0, x_k)$ 成立。因区间 $(0, x_k)$ 逐次嵌套，所有 $C_k$ 必等于同一正常数 $C > 0$，故 $f(t) = C t^{-1/p}$ a.e. 于 $(0, \infty)$，这导致 $\int_0^\infty f(t)^p\,\dd t = C^p \int_0^\infty t^{-1}\,\dd t = +\infty$，与 $f \in L^p(0, \infty)$ 矛盾。
+    \item \emph{对偶 Hardy 不等式}：对任意非负 $f \in L^p(0, \infty)$ 与 $g \in L^{p'}(0, \infty)$，由 Tonelli 定理~\ref{thm:ch4-fubini-tonelli}(1) 换序得
+    \[
+      \int_0^{\infty} (Hf)(x)\,g(x)\,\dd x
+      = \int_0^{\infty} f(t)\left(\int_t^{\infty} \frac{g(x)}{x}\,\dd x\right)\dd t
+      = \int_0^{\infty} f(t)\,(H^* g)(t)\,\dd t.
+    \]
+    由 $L^p$ 对偶定理~\ref{thm:ch6-lp-duality}，伴随算子满足 $\|H^*\|_{L^{p'} \to L^{p'}} = \|H\|_{L^p \to L^p} = \frac{p}{p-1} = p'$。记 $q \coloneqq p' \in (1, \infty)$，即得尖锐对偶 Hardy 不等式 $\|H^* g\|_{L^q(0,\infty)} \le q\,\|g\|_{L^q(0,\infty)}$。
+  \end{itemize}
 
   \textbf{(b) 端点性质与 Marcinkiewicz 常数渐近对比}。在 $L^1(0, \infty)$ 上取 $f = \mathbf{1}_{(0, 1]}$，当 $x > 1$ 时 $(Hf)(x) = 1/x$，故 $\int_0^\infty (Hf)(x)\,\dd x \ge \int_1^\infty \frac{\dd x}{x} = +\infty$，$H$ 不在 $L^1$ 上有界。但对任意 $f \in L^1(0,\infty)$ 与 $\alpha > 0$，恒有 $(Hf)(x) \le \frac{\|f\|_1}{x}$，故 $\{x > 0 \mid (Hf)(x) > \alpha\} \subseteq (0, \|f\|_1 / \alpha)$，立得弱型 $(1,1)$ 界
   \[

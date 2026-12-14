@@ -248,7 +248,7 @@ u \coloneqq \prod_{i\in S}(s_i+\tilde{n}),
   u^2 \equiv v^2 \pmod N.
 $$
 
-当 $N$ 含 $r\ge 2$ 个互异奇素因子时，随机线性相关解给出非平凡拆分（$u\not\equiv \pm v$）的概率至少为 $1-2^{-(r-1)}\ge 1/2$。按 Dickman 平滑概率估计，随机 $N^{1/2}$ 级整数为 $y$-平滑的概率约为 $\exp\bigl(-\tfrac14\frac{\ln N}{\ln y}\ln\ln N\bigr)$；平衡筛法代价 $k/\hat{\sigma}$ 与因子基规模 $k\approx y/\ln y$，取最优平滑界 $\ln y = \tfrac12\sqrt{\ln N\ln\ln N}$，即得亚指数复杂度
+当 $N$ 含 $r\ge 2$ 个互异奇素因子时，随机线性相关解给出非平凡拆分（$u\not\equiv \pm v$）的概率至少为 $1-2^{-(r-1)}\ge 1/2$。按 Dickman 平滑概率估计，随机 $N^{1/2}$ 级整数为 $y$-平滑的概率约为 $\hat{\sigma} = \exp\bigl(-\tfrac14\frac{\ln N}{\ln y}\ln\ln N\bigr)$；平衡筛法代价 $k/\hat{\sigma}$ 与因子基规模 $k\approx y/\ln y$，取最优平滑界 $\ln y = \tfrac12\sqrt{\ln N\ln\ln N}$，即得亚指数复杂度
 
 $$
 L_N[1/2, 1] \coloneqq \exp\!\Bigl((1+o(1))\sqrt{\ln N\ln\ln N}\Bigr).
@@ -380,7 +380,7 @@ $$
 
 1. 在模 $P=998\,244\,353$（原根 $g=3$）上实现定理 17.3 的原地迭代位反转 $O(n\log n)$ NTT，同时实现补零普通卷积与命题 17.4 的 $n$ 点 $\psi$-扭转负包裹卷积，并与 $O(n^2)$ 朴素乘法逐项断言一致。
 2. 基于 `u128` 模乘实现确定性 $64$ 位 Miller–Rabin 素性判定，显式统计 Carmichael 数 $561$ 的强伪素数底数个数（验证 $|L'_{561}|=10$），并验证 $998\,244\,353$ 与 Mersenne 素数 $2^{61}-1$。
-3. 实现带 Brent 周期检测的 Pollard-$\rho$ 算法，递归分解 $60$ 位大半素数 $N = 1\,000\,000\,007\times 1\,000\,000\,009$ 与 Carmichael 合数 $561$、$1729$。
+3. 实现带 Floyd 快慢指针周期检测的 Pollard-$\rho$ 算法，递归分解 $60$ 位大半素数 $N = 1\,000\,000\,007\times 1\,000\,000\,009$ 与 Carmichael 合数 $561$（并对 $1729$ 作确定性 Miller–Rabin 证伪）。
 
 ### Rust 迭代 NTT、负包裹卷积、64 位 Miller–Rabin 与 Pollard-$\rho$
 

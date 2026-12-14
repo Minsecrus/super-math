@@ -36,7 +36,7 @@
 >     \end{cases}
 > $$
 >
->   特别地，当 $p = 2$ 时记 $H^k(\Omega) \coloneqq W^{k,2}(\Omega)$，它配内积 $\langle u, v \rangle_{H^k} \coloneqq \sum_{|\alpha|\le k} \int_\Omega D^\alpha u\,\overline{D^\alpha v}\,\mathrm{d} x$ 构成 Hilbert 空间。
+>   特别地，当 $p = 2$ 时记 $H^k(\Omega) \coloneqq W^{k,2}(\Omega)$，它配内积 $\langle u, v \rangle_{H^k} \coloneqq \sum_{|\alpha|\le k} \int_\Omega \overline{D^\alpha u}\,D^\alpha v\,\mathrm{d} x$ 构成 Hilbert 空间。
 
 #### 例 15.2（有尖角者可弱微，有跳跃者不可弱微）
 
@@ -293,26 +293,19 @@ $$
 > $$
 >
 >     在有界 Lipschitz（或 $C^1$）边界 $\partial\Omega$ 上，借局部图卡拉直与光滑单位分解即可将 $W^{\sigma,p}(\mathbb{R}^{n-1})$ 移植为 $W^{\sigma,p}(\partial\Omega)$；特别地，对 $1 < p < \infty$，定理 15.5 的迹算子是满射有界线性算子 $T : W^{1,p}(\Omega) \twoheadrightarrow W^{1 - 1/p, p}(\partial\Omega)$（向余维 $1$ 边界限制恰好损失 $1/p$ 阶正则性，$p = 2$ 时即 $H^{1/2}(\partial\Omega)$）。
-> 3. **非齐次 Besov 空间**（Besov space）：承接第 10 章 Littlewood–Paley 频率分解与定义 10.11，取径向光滑截断 $\varphi \in C_c^\infty(\{|\xi| \le 2\})$（在 $|\xi| \le 1$ 上恒为 $1$），令 $\psi_j(\xi) \coloneqq \varphi(2^{-j}\xi) - \varphi(2^{-j+1}\xi)$（$j \ge 1$，支集于二进圆环 $2^{j-1} \le |\xi| \le 2^{j+1}$），记非齐次频率投影 $P_0 f \coloneqq \mathcal{F}^{-1}(\varphi\widehat{f})$ 与 $P_j f \coloneqq \mathcal{F}^{-1}(\psi_j\widehat{f})$（$j \ge 1$），满足 $f = \sum_{j=0}^\infty P_j f$ 于 $\mathcal{S}'(\mathbb{R}^n)$。对 $s \in \mathbb{R}$ 与 $1 \le p, q \le \infty$，定义
+> 3. **非齐次 Besov 空间**（Besov space）：直接沿用第 10 章定义 10.11 的非齐次 Littlewood–Paley 频率块算子 $\{\Delta_j\}_{j=0}^\infty$（$\Delta_0$ 为低频球截断，$\Delta_j = P_j$ 为 $j \ge 1$ 的二进圆环截断，满足 $f = \sum_{j=0}^\infty \Delta_j f$ 于 $\mathcal{S}'(\mathbb{R}^n)$）。对 $s \in \mathbb{R}$ 与 $1 \le p, q \le \infty$，其范数可紧致地写为
 >
 > $$
-> \begin{aligned}
-> B^s_{p,q}(\mathbb{R}^n) &\coloneqq \bigl\{f \in \mathcal{S}'(\mathbb{R}^n) \;\big|\; \|f\|_{B^s_{p,q}} < \infty\bigr\}, \\
->       \|f\|_{B^s_{p,q}} &\coloneqq \Bigl\|\bigl(2^{js}\|P_j f\|_{L^p(\mathbb{R}^n)}\bigr)_{j=0}^\infty\Bigr\|_{\ell^q(\mathbb{N}_0)}.
-> \end{aligned}
+> B^s_{p,q}(\mathbb{R}^n) \coloneqq \Bigl\{f \in \mathcal{S}'(\mathbb{R}^n) \;\Big|\; \|f\|_{B^s_{p,q}} \coloneqq \bigl\|(2^{js}\|\Delta_j f\|_{L^p(\mathbb{R}^n)})_{j=0}^\infty\bigr\|_{\ell^q(\mathbb{N}_0)} < \infty\Bigr\}.
 > $$
 
-Besov 空间族 $B^s_{p,q}(\mathbb{R}^n)$ 在统一标尺下囊括了现代分析中绝大多数正则函数空间（不同的光滑二进分解给出等价 Banach 范数）：
-
-- $B^s_{2,2}(\mathbb{R}^n) = H^s(\mathbb{R}^n)$（$\forall s \in \mathbb{R}$，直接由 Plancherel 恒等式与 $\sum_j 2^{2js}\psi_j(\xi)^2 \asymp \langle\xi\rangle^{2s}$ 得出）；
-- $B^s_{p,p}(\mathbb{R}^n) = W^{s,p}(\mathbb{R}^n)$（当 $s \in (0, \infty) \setminus \mathbb{N}$ 且 $1 \le p < \infty$）；
-- $B^s_{\infty,\infty}(\mathbb{R}^n) = C^{\lfloor s\rfloor, s - \lfloor s\rfloor}(\mathbb{R}^n)$（当 $s > 0$ 非整数时恰为 Hölder 空间；当 $s \in \mathbb{N}$ 时为严格包含 $C^s$ 的 Zygmund 空间 $\mathcal{C}^s_*$；当 $s < 0$ 时定义负阶 Hölder–Besov 分布空间 $\mathcal{C}^s$，直接用于第 21 章奇异 SPDE 的白噪声正则性度量）。
+结合第 10 章命题 10.12 与本节新引入的分数阶 Sobolev–Slobodeckij 空间，$B^s_{p,q}(\mathbb{R}^n)$ 将经典正则空间统一于同一尺度谱系：除 $B^s_{2,2}(\mathbb{R}^n) = H^s(\mathbb{R}^n)$（$\forall s \in \mathbb{R}$）与 $B^s_{\infty,\infty}(\mathbb{R}^n) = C^{\lfloor s\rfloor, s - \lfloor s\rfloor}(\mathbb{R}^n)$（非整数 $s > 0$；整数阶为 Zygmund 空间 $\mathcal{C}^s_*$）外，对非整数 $s \in (0, \infty) \setminus \mathbb{N}$ 与 $1 \le p < \infty$ 亦精确有**对角等同** $B^s_{p,p}(\mathbb{R}^n) = W^{s,p}(\mathbb{R}^n)$；而当 $s < 0$ 时，$B^s_{\infty,\infty}(\mathbb{R}^n)$ 给出负阶 Hölder–Besov 分布空间 $\mathcal{C}^s$，直接用于第 21 章奇异 SPDE 的白噪声正则性度量。
 
 > [!IMPORTANT] 定理 15.11（分数阶 Sobolev 与 Besov 嵌入定理）
 > 1. **Besov 标度嵌入**：设 $1 \le p_1 \le p_2 \le \infty$、$1 \le q_1 \le q_2 \le \infty$、$s_1, s_2 \in \mathbb{R}$ 满足标度等式 $s_1 - \frac{n}{p_1} = s_2 - \frac{n}{p_2}$。则存在连续嵌入 $B^{s_1}_{p_1, q_1}(\mathbb{R}^n) \hookrightarrow B^{s_2}_{p_2, q_2}(\mathbb{R}^n)$。特别地，若 $s > \frac{n}{p}$（或临界情形 $s = \frac{n}{p}$ 且 $q = 1$），则 $B^s_{p,q}(\mathbb{R}^n) \hookrightarrow C_b(\mathbb{R}^n) \subset L^\infty(\mathbb{R}^n)$；若 $s - \frac{n}{p} = \gamma \in (0, 1)$，则 $B^s_{p,q}(\mathbb{R}^n) \hookrightarrow C^{0,\gamma}(\mathbb{R}^n)$。
 > 2. **分数阶 Sobolev 嵌入**：对 $H^s(\mathbb{R}^n)$，若 $0 < s < \frac{n}{2}$，则 $H^s(\mathbb{R}^n) \hookrightarrow L^{p_s}(\mathbb{R}^n)$（其中 $\frac{1}{p_s} = \frac{1}{2} - \frac{s}{n}$）；若 $s > \frac{n}{2} + k$（$k \in \mathbb{N}_0$），则 $H^s(\mathbb{R}^n) \hookrightarrow C_0^k(\mathbb{R}^n)$。对 $W^{s,p}(\mathbb{R}^n)$（$s \in (0, 1),\; 1 \le p < \infty$），当 $sp < n$ 时有 $W^{s,p}(\mathbb{R}^n) \hookrightarrow L^{\frac{np}{n-sp}}(\mathbb{R}^n)$，当 $sp > n$ 时有 $W^{s,p}(\mathbb{R}^n) \hookrightarrow C^{0, s - n/p}(\mathbb{R}^n)$。在有界 Lipschitz 域 $\Omega$ 上，对一切 $s_1 > s_2$ 均有紧嵌入 $H^{s_1}(\Omega) \subset\subset H^{s_2}(\Omega)$。
 
-**核心证明（Bernstein 频率缩放与 Fourier 绝对可积）.** **(1)** 沿用第 10 章的 **Bernstein 不等式**：因 $\widehat{P_j f}$ 支集在 $|\xi| \lesssim 2^j$，对每个 $j \ge 0$ 与 $p_1 \le p_2$ 均有 $\|P_j f\|_{L^{p_2}} \lesssim 2^{jn(\frac{1}{p_1} - \frac{1}{p_2})}\|P_j f\|_{L^{p_1}}$。两边同乘 $2^{j s_2}$ 并利用 $s_2 + n(\frac{1}{p_1} - \frac{1}{p_2}) = s_1$，即得 $2^{j s_2}\|P_j f\|_{L^{p_2}} \lesssim 2^{j s_1}\|P_j f\|_{L^{p_1}}$。再由序列空间单调嵌入 $\ell^{q_1}(\mathbb{N}_0) \hookrightarrow \ell^{q_2}(\mathbb{N}_0)$（$q_1 \le q_2$），立刻得到 $\|f\|_{B^{s_2}_{p_2, q_2}} \lesssim \|f\|_{B^{s_1}_{p_1, q_1}}$。当 $s > \frac{n}{p}$ 时取 $p_2 = \infty,\; s_2 = s - \frac{n}{p} > 0$，由 Hölder 不等式知 $\sum_{j=0}^\infty \|P_j f\|_{L^\infty} \lesssim \|f\|_{B^{s_2}_{\infty, q}} \lesssim \|f\|_{B^s_{p,q}}$；因每个 $P_j f \in C^\infty \cap C_b$，级数 $\sum_j P_j f$ 一致收敛于有界连续函数（临界 $s = n/p,\; q = 1$ 直接给 $\sum_j \|P_j f\|_{L^\infty} \lesssim \|f\|_{B^{n/p}_{p,1}}$）。当 $s - \frac{n}{p} = \gamma \in (0, 1)$ 时，上述嵌入直接给出 $B^s_{p,q} \hookrightarrow B^\gamma_{\infty,\infty} = C^{0,\gamma}$。
+**核心证明（Bernstein 频率缩放与 Fourier 绝对可积）.** **(1)** 沿用第 10 章的 **Bernstein 不等式**：因 $\widehat{\Delta_j f}$ 支集在 $|\xi| \lesssim 2^j$，对每个 $j \ge 0$ 与 $p_1 \le p_2$ 均有 $\|\Delta_j f\|_{L^{p_2}} \lesssim 2^{jn(\frac{1}{p_1} - \frac{1}{p_2})}\|\Delta_j f\|_{L^{p_1}}$。两边同乘 $2^{j s_2}$ 并利用 $s_2 + n(\frac{1}{p_1} - \frac{1}{p_2}) = s_1$，即得 $2^{j s_2}\|\Delta_j f\|_{L^{p_2}} \lesssim 2^{j s_1}\|\Delta_j f\|_{L^{p_1}}$。再由序列空间单调嵌入 $\ell^{q_1}(\mathbb{N}_0) \hookrightarrow \ell^{q_2}(\mathbb{N}_0)$（$q_1 \le q_2$），立刻得到 $\|f\|_{B^{s_2}_{p_2, q_2}} \lesssim \|f\|_{B^{s_1}_{p_1, q_1}}$。当 $s > \frac{n}{p}$ 时取 $p_2 = \infty,\; s_2 = s - \frac{n}{p} > 0$，由 Hölder 不等式知 $\sum_{j=0}^\infty \|\Delta_j f\|_{L^\infty} \lesssim \|f\|_{B^{s_2}_{\infty, q}} \lesssim \|f\|_{B^s_{p,q}}$；因每个 $\Delta_j f \in C^\infty \cap C_b$，级数 $\sum_j \Delta_j f$ 一致收敛于有界连续函数（临界 $s = n/p,\; q = 1$ 直接给 $\sum_j \|\Delta_j f\|_{L^\infty} \lesssim \|f\|_{B^{n/p}_{p,1}}$）。当 $s - \frac{n}{p} = \gamma \in (0, 1)$ 时，上述嵌入直接给出 $B^s_{p,q} \hookrightarrow B^\gamma_{\infty,\infty} = C^{0,\gamma}$。
 
   **(2)** 证 $H^s(\mathbb{R}^n) \hookrightarrow C_0^k(\mathbb{R}^n)$（$s > \frac{n}{2} + k$）：对任意 $|\alpha| \le k$，由 Cauchy–Schwarz 不等式，
   

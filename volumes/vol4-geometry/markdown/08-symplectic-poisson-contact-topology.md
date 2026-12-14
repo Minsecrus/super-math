@@ -89,7 +89,7 @@ X_H = \sum_{i=1}^n \left(\frac{\partial H}{\partial p_i}\frac{\partial}{\partial
       - \frac{\partial f}{\partial p_i}\frac{\partial g}{\partial q_i}\right),
 $$
 
-积曲线恰满足经典 Hamilton 方程 $\dot q_i = \partial_{p_i} H,\,\dot p_i = -\partial_{q_i} H$，且任意可观测量满足 $\dot f = \{f, H\}$。此外，$X_{\{f,g\}} = -[X_f, X_g]$（习题 8.3），辛向量场与 Hamilton 向量场的整体差别由 $H^1_{\mathrm{dR}}(M)$ 度量。
+积分曲线恰满足经典 Hamilton 方程 $\dot q_i = \partial_{p_i} H,\,\dot p_i = -\partial_{q_i} H$，且任意可观测量满足 $\dot f = \{f, H\}$。此外，$X_{\{f,g\}} = -[X_f, X_g]$（习题 8.3），辛向量场与 Hamilton 向量场的整体差别由 $H^1_{\mathrm{dR}}(M)$ 度量。
 
 对一般退化 Poisson 流形 $(P, \pi)$，定义丛映射 $\pi^\#\colon T^*P \to TP$，$\beta(\pi^\#(\alpha)) \coloneqq \pi(\beta, \alpha)$，并将 Hamilton 向量场定义为 $X_H \coloneqq \pi^\#(\mathrm{d} H)$（于是 $X_H(f) = \pi(\mathrm{d} f, \mathrm{d} H) = \{f, H\}$，在辛情形与上文约定一致）。由 $[\pi,\pi]=0$ 推出的**特征辛叶分解定理**表明：像分布 $\operatorname{im}(\pi^\#) \subset TP$ 是广义可积的，其极大积分流形把 $P$ 分解为两两不交的浸入辛子流形（**辛叶**）；每个 Hamilton 流都被严格限制在单张辛叶内部，而与所有函数括号为零的**Casimir 函数**在每张辛叶上取常值。
 

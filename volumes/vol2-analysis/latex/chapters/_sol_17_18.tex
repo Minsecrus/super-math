@@ -218,9 +218,9 @@ if __name__ == "__main__":
   对任意 $u, v \in \Sch(\R^n)$，由 $D_{x_j} = \frac{1}{2\pi i}\partial_{x_j}$ 与分部积分计算 $L^2$ 内积：
   \begin{align*}
     \langle x_j D_{x_j} u,\, v \rangle_{L^2}
-    &= \int_{\R^n} \frac{1}{2\pi i}(\partial_{x_j} u)(x)\, x_j\overline{v(x)}\,\dd x
-    = -\frac{1}{2\pi i}\int_{\R^n} u(x)\,\partial_{x_j}\bigl(x_j \overline{v(x)}\bigr)\,\dd x \\
-    &= \int_{\R^n} u(x)\,\overline{\frac{1}{2\pi i}\partial_{x_j}\bigl(x_j v(x)\bigr)}\,\dd x
+    &= \int_{\R^n} \overline{x_j D_{x_j} u(x)}\,v(x)\,\dd x
+    = \int_{\R^n} \left(-\frac{1}{2\pi i}\partial_{x_j}\overline{u(x)}\right) x_j v(x)\,\dd x \\
+    &= \int_{\R^n} \overline{u(x)}\,\frac{1}{2\pi i}\partial_{x_j}\bigl(x_j v(x)\bigr)\,\dd x
     = \bigl\langle u,\, D_{x_j}(x_j v) \bigr\rangle_{L^2}.
   \end{align*}
   于是 $\operatorname{Op}(x_j\xi_j)^* v = D_{x_j}(x_j v) = x_j D_{x_j} v + \frac{1}{2\pi i} v \neq \operatorname{Op}(x_j\xi_j) v$（恰与定理~\ref{thm:ch18-composition}(1) 的形式伴随符号 $a^* = x_j\xi_j + \partial_{\xi_j} D_{x_j}(x_j\xi_j) = x_j\xi_j + \frac{1}{2\pi i}$ 吻合）。
