@@ -269,7 +269,7 @@ Buchberger 算法总会终止，但代价可能很高。Mayr 与 Meyer 构造了
 > ${\mathbb{R}}^n$ 的**柱形代数分解**（cylindrical algebraic decomposition，CAD）是把 ${\mathbb{R}}^n$ 分成有限个两两不交的半代数集（称为胞腔）的分解，递归定义如下：$n = 1$ 时由有限个点 $r_1 < \cdots < r_m$ 与它们分出的 $m + 1$ 个开区间组成；$n > 1$ 时，存在 ${\mathbb{R}}^{n-1}$ 的柱形代数分解，使对其每个胞腔 $C$，有连续半代数函数 $\xi_1 < \cdots < \xi_l : C \to {\mathbb{R}}$，而 $C \times {\mathbb{R}}$ 中的胞腔恰为图像 $\{(c, \xi_j(c))\}$ 与带形 $\{(c, y) : \xi_j(c) < y < \xi_{j+1}(c)\}$（$\xi_0 = -\infty$，$\xi_{l+1} = +\infty$）。给定有限集 $\mathcal F \subseteq {\mathbb{R}}[x_1, \dots, x_n]$，若每个 $f \in \mathcal F$ 在每个胞腔上符号不变，称该分解**适配于**（adapted to）$\mathcal F$。
 
 > [!IMPORTANT] 定理 19.34（Collins）
-> 对每个有限集 $\mathcal F \subseteq {\mathbb{Q}}[x_1, \dots, x_n]$，存在适配于 $\mathcal F$ 的柱形代数分解，且可以能行地算出各胞腔的样本点与定义条件；若 $\mathcal F$ 含 $s$ 个次数不超过 $d$ 的多项式，胞腔个数不超过 $(sd)^{2^{O(n)}}$。
+> 对每个有限集 $\mathcal F \subseteq {\mathbb{Q}}[x_1, \dots, x_n]$，存在适配于 $\mathcal F$ 的柱形代数分解，且可以能行地算出各胞腔的样本点与定义条件；若 $\mathcal F$ 含 $s \ge 1$ 个次数不超过 $d \ge 1$ 的多项式，则胞腔个数不超过 $(2sd)^{2^{O(n)}}$。
 
 **证明要点.** *投影阶段*：令 $\operatorname{Proj}(\mathcal F) \subseteq {\mathbb{R}}[x_1, \dots, x_{n-1}]$ 由各 $f \in \mathcal F$ 关于 $x_n$ 的系数、判别式 $\operatorname{Res}_{x_n}(f, \partial f/\partial x_n)$、两两结式 $\operatorname{Res}_{x_n}(f, g)$ 以及相应的子结式系数组成。关键引理是：在 ${\mathbb{R}}^{n-1}$ 的连通半代数集 $C$ 上，若 $\operatorname{Proj}(\mathcal F)$ 中各多项式符号不变，则各 $f(c, x_n)$ 的实根个数不变，并由互不相交的连续函数给出（可描绘性）。递归地对 $\operatorname{Proj}(\mathcal F)$ 构造 ${\mathbb{R}}^{n-1}$ 的分解。*提升阶段*：在每个底胞腔的样本点 $c$ 处，用 Sturm 序列隔离 $\prod_ff(c, x_n)$ 的实根，得到其上方的胞腔。每次投影使多项式的个数与次数大致平方，$n$ 次递归给出双指数界。 $\blacksquare$
 

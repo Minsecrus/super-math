@@ -228,9 +228,13 @@
 若要追寻光滑几何结构，则需将目光聚焦于切于各谱子空间的\textbf{不变流形}。将 $\R^n$ 按 $A = Df(x^*)$ 的广义特征空间分解为 $\R^n = E^s \oplus E^u \oplus E^c$，分别对应 $\operatorname{Re}\lambda < 0$、$\operatorname{Re}\lambda > 0$ 与 $\operatorname{Re}\lambda = 0$。
 
 \begin{theorem}[稳定、不稳定与中心流形定理]\label{thm:ch14-invariant-manifolds}
-  \idxtarget{idx:invariant_manifold}设 $f \in C^r(U, \R^n)$（$r \ge 1$），$f(x^*) = 0$。则在 $x^*$ 某小邻域 $V$ 内：
+  \idxtarget{idx:invariant_manifold}设 $f \in C^r(U, \R^n)$（$r \ge 1$），$f(x^*) = 0$，记 $A = Df(x^*)$。则在 $x^*$ 某小邻域 $V$ 内：
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
-    \item 存在唯一的局部 $C^r$ \textbf{稳定流形} $W_{\Loc}^s(x^*) = \{x \in V \mid \forall t \ge 0,\; \varphi_t(x) \in V \text{ 且 } \varphi_t(x) \to x^*\}$（相切于 $E^s$）与唯一的局部 $C^r$ \textbf{不稳定流形} $W_{\Loc}^u(x^*)$（时间反演定义，相切于 $E^u$），且流在其上呈指数收缩/扩张；
+    \item 存在唯一的局部 $C^r$ \textbf{强稳定流形} $W_{\Loc}^s(x^*)$ 与唯一的局部 $C^r$ \textbf{强不稳定流形} $W_{\Loc}^u(x^*)$，在 $x^*$ 处分别相切于 $E^s$ 与 $E^u$，且流在其上分别呈指数收缩与指数扩张。具体地，当 $E^s \neq \{0\}$ 时，任取小于 $\min\{-\operatorname{Re}\lambda \mid \lambda \in \sigma(A),\; \operatorname{Re}\lambda < 0\}$ 的正指数率 $\alpha$，均有
+    \[
+      W_{\Loc}^s(x^*) = \bigl\{x \in V \;\big|\; \forall t \ge 0,\; \varphi_t(x) \in V \text{ 且 } \sup_{t \ge 0} e^{\alpha t}\|\varphi_t(x) - x^*\| < \infty\bigr\},
+    \]
+    而 $W_{\Loc}^u(x^*)$ 由时间反演 $t \mapsto -t$ 对称刻画；当 $E^s = \{0\}$ 或 $E^u = \{0\}$ 时，对应流形退化为单点 $\{x^*\}$。在双曲平衡点情形 $E^c = \{0\}$ 下，该指数衰减条件自动等价于普通的渐近收敛条件 $\varphi_t(x) \to x^*$，此时 $W_{\Loc}^s(x^*)$ 与 $W_{\Loc}^u(x^*)$ 亦简称局部稳定流形与局部不稳定流形；而在非双曲情形下，流形之外的轨道仍可能沿中心方向按次指数速率趋于 $x^*$；
     \item 当 $r < \infty$ 时，存在局部 $C^r$ 不变\textbf{中心流形} $W_{\Loc}^c(x^*)$ 在 $x^*$ 处相切于 $E^c$（$W_{\Loc}^c$ 一般\textbf{不唯一}；若 $f \in C^\infty$，则对每个有限 $k \ge 1$ 存在依赖 $k$ 的邻域 $V_k$ 上的 $C^k$ 中心流形，但未必存在局部 $C^\infty$ 中心流形）。当 $E^u = \{0\}$ 时，$x^*$ 在原系统中的稳定性完全等价于流限制在低维中心流形 $W_{\Loc}^c$ 上的稳定性（中心流形约化原理）。
   \end{enumerate}
 \end{theorem}
@@ -333,7 +337,7 @@
 \textbf{三、Poincar\'e--Dulac 正规形理论}。在非双曲或共振平衡点附近，Hartman--Grobman 拓扑线性化失效或无法保持光滑性；\textbf{正规形理论}通过近恒等光滑坐标变换尽可能消除非线性项，仅保留由特征值代数共振锁定的核心项（例如定理~\ref{thm:ch14-hopf} 中的 Hopf 极坐标范式）。
 
 \begin{theorem}[Poincar\'e--Dulac 共振正规形定理]\label{thm:ch14-poincare-dulac}
-  \idxtarget{idx:poincare_dulac}考察解析（或 $C^\infty$）自治系统 $x' = Ax + f(x)$（$x \in \C^n,\; f(x) = O(|x|^2)$），设 $A$ 可对角化且特征值为 $\lambda = (\lambda_1, \dots, \lambda_n)$（取特征基使 $A = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$）。对多重指标 $m = (m_1, \dots, m_n) \in \N_0^n$（$|m| \ge 2$）与分量 $j \in \{1, \dots, n\}$，若满足\textbf{共振关系}
+  \idxtarget{idx:poincare_dulac}考察原点邻域内的自治系统 $x' = Ax + f(x)$，其中 $f(x) = O(|x|^2)$ 要么是 $\C^n$ 上的局部全纯映射，要么是由 $\R^n$ 上实 $C^\infty$ 系统的 Taylor 展开经特征基复化至 $\C^n$ 所得的映射。设 $A$ 在 $\C^n$ 上可对角化且特征值为 $\lambda = (\lambda_1, \dots, \lambda_n)$，取特征基使 $A = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$。对多重指标 $m = (m_1, \dots, m_n) \in \N_0^n$（$|m| \ge 2$）与分量 $j \in \{1, \dots, n\}$，若满足\textbf{共振关系}
   \[
     \lambda_j = m \cdot \lambda \coloneqq \sum_{k=1}^{n} m_k \lambda_k,
   \]
@@ -356,7 +360,7 @@
   因此 $L_A$ 在 $k$ 次齐次向量多项式空间上自动对角化，特征值恰为 $m \cdot \lambda - \lambda_j$。对一切非共振项（$m\cdot\lambda - \lambda_j \neq 0$），取 $h_k$ 的对应系数为 $(m\cdot\lambda - \lambda_j)^{-1}$ 倍的 $f_k$ 系数即可将其精确消去；仅在共振核 $\ker L_A$（$m\cdot\lambda = \lambda_j$）中保留余项 $w_k$。重复至 $k = N$ 即证。
 \end{proof}
 
-正规形定理直接揭示了局部分岔与 KAM 小分母的统一根源：(1) 在定理~\ref{thm:ch14-hopf} 的 Hopf 临界点处，$\lambda_{1,2} = \pm i\omega_0$ 满足恒定共振 $i\omega_0 = (p+1)(i\omega_0) + p(-i\omega_0)$（$p \ge 1$），因此在复坐标 $z = x_1 + i x_2$ 下，全部偶数次项均可消去，仅存奇数次共振项 $z' = i\omega_0 z + c_1 z|z|^2 + c_2 z|z|^4 + \cdots$，化为极坐标即得 $r' = \operatorname{Re}(c_1)r^3 + O(r^5)$；(2) 若 $\lambda$ 无共振且位于 \textbf{Poincar\'e 域}（$\{\lambda_j\}$ 凸包不含原点），则 $|m\cdot\lambda - \lambda_j|$ 远离零，形式级数收敛为局部解析线性化（Poincar\'e 线性化定理）；而在保守哈密顿系统等 \textbf{Siegel 域}情形（原点落入凸包内），即便无精确共振，分母 $|m\cdot\lambda - \lambda_j|$ 仍可任意趋近于零，须借助 Diophantine 条件与快速迭代控制小分母——这正是下文定理~\ref{thm:ch14-kam}（KAM 理论）的核心主题。
+正规形定理直接揭示了局部分岔与 KAM 小分母的统一根源：(1) 在定理~\ref{thm:ch14-hopf} 的 Hopf 临界点处，$\lambda_{1,2} = \pm i\omega_0$ 满足恒定共振 $i\omega_0 = (p+1)(i\omega_0) + p(-i\omega_0)$（$p \ge 1$），因此在复坐标 $z = x_1 + i x_2$ 下，全部偶数次项均可消去，仅存奇数次共振项 $z' = i\omega_0 z + c_1 z|z|^2 + c_2 z|z|^4 + \cdots$，化为极坐标即得 $r' = \operatorname{Re}(c_1)r^3 + O(r^5)$；(2) 若原系统全纯解析，且 $\lambda$ 无共振并位于 $\{\lambda_j\}$ 凸包不含原点的 \textbf{Poincar\'e 域}，则 $|m\cdot\lambda - \lambda_j|$ 一致远离零，由 Poincar\'e 线性化定理可知形式级数收敛为局部解析线性化；而对处于原点落入凸包内的 \textbf{Siegel 域}的解析系统，例如保守哈密顿系统，即便无精确共振，分母 $|m\cdot\lambda - \lambda_j|$ 仍可任意趋近于零，须借助 Diophantine 条件与快速迭代控制小分母——这正是下文定理~\ref{thm:ch14-kam}（KAM 理论）的核心主题。
 
 % ============================================================================
 \section{光滑动力系统、符号动力学与混沌}\label{sec:ch14-chaos-kam}

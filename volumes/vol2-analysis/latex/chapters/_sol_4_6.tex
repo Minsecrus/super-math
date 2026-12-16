@@ -106,7 +106,7 @@ def demo_fatou_vs_scheffe() -> None:
         # Fatou 严格空隙列: 尖峰质量恒为 1, 逐点极限为 0
         fn = np.where((x > 0.0) & (x < 1.0 / n), float(n), 0.0)
         int_spike = float(np.trapezoid(fn, x))
-        # Scheffe 强收敛列: 逐点趋于 1 且积分恒为 1
+        # Scheffe 强收敛列: 在 (0, 1] 逐点趋于 1 (a.e.), 积分恒为 1
         gn = (1.0 + 1.0 / n) * (x ** (1.0 / n))
         l1_err = float(np.trapezoid(np.abs(gn - 1.0), x))
         print(
@@ -260,28 +260,46 @@ def demo_cantor_moments() -> None:
     for m in range(1, 7):
         est = float(np.mean(pts ** m))
         err = abs(M[m] - est)
-        print(f"m={m}: exact={M[m]:.8f}, atomic={est:.8f}, err={err:.2e}")
+        print(
+            f"m={m}: exact={M[m]:.8f}, "
+            f"atomic={est:.8f}, err={err:.3e}"
+        )
+
+def exp1_w1_exact(s: np.ndarray) -> float:
+    # 精确分段计算 Exp(1) 分位数绝对差积分 W1
+    n = len(s)
+    k = np.arange(1, n + 1, dtype=float)
+    a, b = 1.0 - k / n, 1.0 - (k - 1.0) / n
+    v0 = np.clip(np.exp(-s), a, b)
+
+    def prim(v: np.ndarray, xv: np.ndarray) -> np.ndarray:
+        with np.errstate(divide="ignore", invalid="ignore"):
+            vlnv = np.where(v > 0.0, v * np.log(v), 0.0)
+        return (xv - 1.0) * v + vlnv
+
+    vals = prim(b, s) + prim(a, s) - 2.0 * prim(v0, s)
+    return float(np.sum(vals))
 
 def demo_exp_w1_rate() -> None:
     rng = np.random.default_rng(7)
-    u = np.linspace(1e-4, 1.0 - 1e-4, 20000)
-    q_true = -np.log(1.0 - u)
+    trials = 400
+    lim = np.sqrt(np.pi / 2.0)
+    print(f"Theory E[sqrt(N)*W1] -> sqrt(pi/2)={lim:.4f}")
     for n in [100, 400, 1600, 6400]:
-        w1_list = []
-        for _ in range(30):
+        vals = []
+        for _ in range(trials):
             samp = np.sort(rng.exponential(1.0, size=n))
-            idx = np.clip((u * n).astype(int), 0, n - 1)
-            dist = float(np.trapezoid(np.abs(samp[idx] - q_true), u))
-            w1_list.append(dist)
-        avg = float(np.mean(w1_list))
-        scaled = np.sqrt(n) * avg
-        print(f"N={n:4d}: avg W1={avg:.5f}, sqrt(N)*W1={scaled:.3f}")
+            vals.append(np.sqrt(n) * exp1_w1_exact(samp))
+        arr = np.array(vals)
+        mean = float(np.mean(arr))
+        se = float(np.std(arr, ddof=1) / np.sqrt(trials))
+        print(f"N={n:4d}: mean={mean:.4f} +/- {se:.4f}")
 
 if __name__ == "__main__":
     demo_cantor_moments()
     demo_exp_w1_rate()
 \end{pythoncode}
-  数值结果显示：Cantor 测度前六阶矩分别为 $0.50000000$、$0.37500000$、$0.31250000$、$0.27187500$、$0.24218750$ 与 $0.21924365$，$k=12$ 阶中点原子逼近误差全部低于 $1.8 \times 10^{-12}$；而 $\mathrm{Exp}(1)$ 经验测度的 $\sqrt{N}\,W_1$ 在 $N = 100 \sim 6400$ 跨度内稳定在 $1.15 \sim 1.31$ 附近，精确确认 $O(N^{-1/2})$ 收敛率。
+  数值结果显示：Cantor 测度前六阶矩分别为 $0.50000000$、$0.37500000$、$0.31250000$、$0.27187500$、$0.24218750$ 与 $0.21924365$，$k=12$ 阶中点原子逼近误差均低于 $2 \times 10^{-12}$，其中六阶矩误差最大，实测为 $1.805 \times 10^{-12}$。对于指数分布经验测度，由 Donsker 定理可知随机变量 $\sqrt{N}\,W_1(\hat{\mu}_N, \mathrm{Exp}(1))$ 弱收敛至非退化随机变量 $\int_0^1 \frac{|B(u)|}{1-u}\,\dd u$，其本身不趋于确定常数，而其数学期望趋于 $\sqrt{\pi/2} \approx 1.2533$；对各规模独立重复 $400$ 次精确分段分位数积分后，实测均值与标准误依次为 $1.2346 \pm 0.0224$、$1.2607 \pm 0.0237$、$1.2459 \pm 0.0220$ 与 $1.2653 \pm 0.0233$，均落于理论极限 $\sqrt{\pi/2}$ 的一个标准误之内，在期望意义下确认了 $O(N^{-1/2})$ 收敛率。
 \end{solution}
 
 % ============================================================================
@@ -379,9 +397,9 @@ if __name__ == "__main__":
     由 $L^p$ 对偶定理~\ref{thm:ch6-lp-duality}，伴随算子满足 $\|H^*\|_{L^{p'} \to L^{p'}} = \|H\|_{L^p \to L^p} = \frac{p}{p-1} = p'$。记 $q \coloneqq p' \in (1, \infty)$，即得尖锐对偶 Hardy 不等式 $\|H^* g\|_{L^q(0,\infty)} \le q\,\|g\|_{L^q(0,\infty)}$。
   \end{itemize}
 
-  \textbf{(b) 端点性质与 Marcinkiewicz 常数渐近对比}。在 $L^1(0, \infty)$ 上取 $f = \mathbf{1}_{(0, 1]}$，当 $x > 1$ 时 $(Hf)(x) = 1/x$，故 $\int_0^\infty (Hf)(x)\,\dd x \ge \int_1^\infty \frac{\dd x}{x} = +\infty$，$H$ 不在 $L^1$ 上有界。但对任意 $f \in L^1(0,\infty)$ 与 $\alpha > 0$，恒有 $(Hf)(x) \le \frac{\|f\|_1}{x}$，故 $\{x > 0 \mid (Hf)(x) > \alpha\} \subseteq (0, \|f\|_1 / \alpha)$，立得弱型 $(1,1)$ 界
+  \textbf{(b) 端点性质与 Marcinkiewicz 常数渐近对比}。在 $L^1(0, \infty)$ 上取 $f = \mathbf{1}_{(0, 1]}$，当 $x > 1$ 时 $(Hf)(x) = 1/x$，故 $\int_0^\infty (Hf)(x)\,\dd x \ge \int_1^\infty \frac{\dd x}{x} = +\infty$，$H$ 不在 $L^1$ 上有界。但对任意 $f \in L^1(0, \infty)$ 与 $\alpha > 0$，由积分三角不等式恒有 $|(Hf)(x)| \le \frac{1}{x}\int_0^x |f(t)|\,\dd t \le \frac{\|f\|_1}{x}$，故 $\{x > 0 \mid |(Hf)(x)| > \alpha\} \subseteq (0, \|f\|_1 / \alpha)$，立得弱型 $(1, 1)$ 界
   \[
-    m\bigl(\{Hf > \alpha\}\bigr) \le \frac{\|f\|_1}{\alpha} \implies \|Hf\|_{L^{1,\infty}} \le \|f\|_{L^1} \quad (A_0 = 1).
+    m\bigl(\{|Hf| > \alpha\}\bigr) \le \frac{\|f\|_1}{\alpha} \implies \|Hf\|_{L^{1,\infty}} \le \|f\|_{L^1} \quad (A_0 = 1).
   \]
   又显然 $|(Hf)(x)| \le \frac{1}{x}\int_0^x \|f\|_\infty\,\dd t = \|f\|_\infty$（强型 $(\infty, \infty)$，$A_1 = 1$）。代入 Marcinkiewicz 定理~\ref{thm:ch6-marcinkiewicz}（$p_0=1, p_1=\infty$）得 $\|Hf\|_p \le C_{\mathrm{M}}(p)\,\|f\|_p$，其中 $C_{\mathrm{M}}(p) = 2\bigl(\frac{p}{p-1}\bigr)^{1/p}$。对比尖锐常数 $C_{\mathrm{sharp}}(p) = \frac{p}{p-1}$：
   \begin{itemize}[leftmargin=1.6em]
@@ -406,7 +424,11 @@ def demo_sharp_hardy_constant() -> None:
         for eps in [0.2, 0.05, 0.01]:
             alpha = -1.0 / p + eps
             f = t ** alpha
-            cum = integrate.cumulative_trapezoid(f * t, s, initial=0.0)
+            # 计入 [0, t0] 解析初值积分, 消除左端边界层亏损
+            init = (t[0] ** (1.0 + alpha)) / (1.0 + alpha)
+            cum = init + integrate.cumulative_trapezoid(
+                f * t, s, initial=0.0
+            )
             hf = cum / t
             norm_f = (np.trapezoid((f ** p) * t, s)) ** (1.0 / p)
             norm_hf = (np.trapezoid((hf ** p) * t, s)) ** (1.0 / p)
@@ -441,5 +463,5 @@ if __name__ == "__main__":
     demo_sharp_hardy_constant()
     demo_dft_riesz_thorin()
 \end{pythoncode}
-  实验结果清晰证实：(a) 随 $\varepsilon = 0.2, 0.05, 0.01$ 递降，测试族 $f_\varepsilon(x) = x^{-1/p + \varepsilon}$ 的 Hardy 范数比单调逼近解析尖锐常数 $p/(p-1)$（$p=1.5$：$1.8750 \to 2.6087 \to 2.9066 \uparrow 3.0$；$p=2$：$1.4286 \to 1.8182 \to 1.9597 \uparrow 2.0$；$p=3$：$1.1539 \to 1.3954 \to 1.4777 \uparrow 1.5$）；(b) 归一化 DFT 矩阵 $F_{16}$ 满足两端界 $\|F_{16}\|_{1\to\infty} = 0.25$ 与 $\|F_{16}\|_{2\to 2} = 1.0$，所有中间指标随机向量的比值均严格落入 Riesz--Thorin 上界 $16^{\frac{1}{2}-\frac{1}{p}}$（依次为 $0.2500, 0.4353, 0.6300, 0.8203, 1.0000$）之下，且标准基向量 $e_0$ 精确取达等号（离散 Hausdorff--Young 极值性）。
+  实验结果清晰证实：(a) 计入 $[0, e^{-200}]$ 上的解析初值积分后，随 $\varepsilon = 0.2, 0.05, 0.01$ 递降，测试族 $f_\varepsilon(x) = x^{-1/p + \varepsilon}$ 在 $(0, 1]$ 上的 Hardy 范数比精确复现解析值 $(1 - 1/p + \varepsilon)^{-1}$ 并单调逼近尖锐常数 $p/(p-1)$，实测为 $p=1.5$ 对应 $1.8750 \to 2.6087 \to 2.9126 \uparrow 3.0$，$p=2$ 对应 $1.4286 \to 1.8182 \to 1.9608 \uparrow 2.0$，$p=3$ 对应 $1.1539 \to 1.3954 \to 1.4778 \uparrow 1.5$；(b) 归一化 DFT 矩阵 $F_{16}$ 满足两端界 $\|F_{16}\|_{1\to\infty} = 0.25$ 与 $\|F_{16}\|_{2\to 2} = 1.0$，所有中间指标随机向量的比值均严格落入 Riesz--Thorin 上界 $16^{\frac{1}{2}-\frac{1}{p}}$（依次为 $0.2500, 0.4353, 0.6300, 0.8203, 1.0000$）之下，且标准基向量 $e_0$ 精确取达等号（离散 Hausdorff--Young 极值性）。
 \end{solution}

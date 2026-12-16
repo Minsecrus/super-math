@@ -242,7 +242,7 @@
 \begin{definition}[H\"older 光滑类与 Sobolev 函数类]\label{def:ch19-holder-sobolev}
 设 $\beta > 0$，记 $s \coloneqq \lfloor\beta\rfloor$（当 $\beta\in\N$ 时取 $s = \beta - 1$），$L > 0$。
 \begin{enumerate}
-  \item \textbf{H\"older 类} $\Sigma(\beta, L)$：由 $[0,1]^d$ 上所有 $s$ 阶连续可微且最高阶偏导满足 $(\beta-s)$-H\"older 条件的函数构成：对任意多重指标 $|\alpha|=s$ 与 $x,y\in[0,1]^d$，
+  \item \textbf{H\"older 类} $\Sigma(\beta, L)$：由 $[0,1]^d$ 上所有 $s$ 阶连续可微、各阶偏导一致有界且最高阶偏导满足 $(\beta-s)$-H\"older 条件的函数构成：对任意多重指标 $|\alpha|\le s$ 与 $x\in[0,1]^d$ 皆有 $\bigl|D^\alpha f(x)\bigr| \le L$，且对任意 $|\alpha|=s$ 与 $x,y\in[0,1]^d$ 皆有
   \[
     \bigl|D^\alpha f(x) - D^\alpha f(y)\bigr| \le L\|x - y\|_2^{\beta - s}.
   \]
@@ -254,7 +254,7 @@
 
 \begin{proposition}[核密度估计（KDE）与局部多项式回归]\label{prop:ch19-kde-localpoly}
 \begin{enumerate}
-  \item \textbf{核密度估计}（Kernel Density Estimation, KDE）：设 $X_1,\dots,X_n\stackrel{\mathrm{i.i.d.}}{\sim} f\in\Sigma(\beta, L)$（支集在 $\R^d$ 上光滑），选取带宽 $h > 0$ 与满足 $\int_{\R^d} K(u)\,\dd u = 1$、$\int K(u)^2\,\dd u < \infty$ 且 $1\le |\alpha|\le s$ 阶矩全为零的 $s$ 阶核函数 $K$（$s = \lceil\beta\rceil - 1$ 如定义~\ref{def:ch19-holder-sobolev}），构造估计量
+  \item \textbf{核密度估计}（Kernel Density Estimation, KDE）：设 $X_1,\dots,X_n\stackrel{\mathrm{i.i.d.}}{\sim} f$，其中密度 $f$ 在 $\R^d$ 上满足与定义~\ref{def:ch19-holder-sobolev}(1) 相同的 $\Sigma(\beta, L)$ 光滑与有界条件。选取带宽 $h > 0$ 与满足 $\int_{\R^d} K(u)\,\dd u = 1$、$\int_{\R^d} K(u)^2\,\dd u < \infty$、$\beta$ 阶绝对矩有限 $\int_{\R^d}\|u\|_2^\beta |K(u)|\,\dd u < \infty$ 且 $1\le |\alpha|\le s$ 阶矩全为零的 $s$ 阶核函数 $K$，其中 $s = \lceil\beta\rceil - 1$ 如定义~\ref{def:ch19-holder-sobolev} 所示，构造估计量
   \[
     \widehat{f}_h(x) \coloneqq \frac{1}{n h^d}\sum_{i=1}^n K\!\left(\frac{x - X_i}{h}\right).
   \]
@@ -262,20 +262,20 @@
   \[
     \E\bigl[\|\widehat{f}_{h^*} - f\|_{L^2}^2\bigr] = O\!\left(n^{-\frac{2\beta}{2\beta + d}}\right).
   \]
-  \item \textbf{局部多项式回归}（Local Polynomial Regression）：对非参数回归观测 $Y_i = f(X_i) + \varepsilon_i$（$\E[\varepsilon_i\mid X_i]=0$，$\Var(\varepsilon_i\mid X_i)\le\sigma^2$，$f\in\Sigma(\beta,L)$），在每个查询点 $x$ 处用核权重 $K_h(X_i - x) \coloneqq h^{-d} K\bigl(\frac{X_i - x}{h}\bigr)$ 拟合 $s$ 阶局部加权多项式：
+  \item \textbf{局部多项式回归}（Local Polynomial Regression）：设 $[0,1]^d$ 上的独立同分布回归观测 $(X_i, Y_i)_{i=1}^n$ 满足 $Y_i = f(X_i) + \varepsilon_i$，其中 $f\in\Sigma(\beta,L)$，噪声满足 $\E[\varepsilon_i\mid X_i]=0$ 与 $\Var(\varepsilon_i\mid X_i)\le\sigma^2$，且设计点 $X_i$ 的边缘密度 $p_X$ 在 $[0,1]^d$ 上满足一致双边正界 $0 < p_{\min} \le p_X(x) \le p_{\max} < \infty$。选取紧支有界且在原点某球邻域内一致为正的非负核函数 $K$，如箱核或 Epanechnikov 核，在每个查询点 $x\in[0,1]^d$ 处用核权重 $K_h(X_i - x) \coloneqq h^{-d} K\bigl(\frac{X_i - x}{h}\bigr)$ 拟合 $s$ 阶局部加权多项式：
   \begin{align*}
     \widehat{a}(x)
     &\coloneqq \argmin_{a} \sum_{i=1}^n \left(Y_i - \sum_{|\alpha|\le s} a_\alpha (X_i - x)^\alpha\right)^2 K_h(X_i - x), \\
     \widehat{f}_h(x) &\coloneqq \widehat{a}_0(x).
   \end{align*}
-  当 $s=0$ 时退化为 \textbf{Nadaraya--Watson 核回归}（但在边界处产生 $O(h)$ 额外边界偏差）；当 $s\ge 1$ 时自动消除边界偏差，取 $h^* \asymp n^{-1/(2\beta+d)}$ 同样达到 $O\bigl(n^{-2\beta/(2\beta+d)}\bigr)$ 的 $L^2$ 均方误差。
+  当局部加权设计矩阵奇异或最小特征值低于预设正阈值时，将估计值截断至 $[-L,L]$ 或置零以规避极小概率事件下的数值发散。当 $s=0$ 时退化为 \textbf{Nadaraya--Watson 核回归}，但在区域边界处会产生 $O(h)$ 额外边界偏差；当 $s\ge 1$ 时局部多项式自动消除边界偏差，取最优带宽 $h^* \asymp n^{-1/(2\beta+d)}$ 同样达到 $O\bigl(n^{-2\beta/(2\beta+d)}\bigr)$ 的 $L^2([0,1]^d)$ 均方误差。
 \end{enumerate}
 \end{proposition}
 
 运用本节已证的 Assouad 超立方体引理（定理~\ref{thm:ch19-assouad}），即可证明 $n^{-2\beta/(2\beta+d)}$ 在极小极大意义下不可逾越。
 
 \begin{theorem}[H\"older 光滑类上的非参数极小极大最优率]\label{thm:ch19-nonparam-minimax}\idxtarget{idx:ch19-nonparametric-minimax}
-考虑 $[0,1]^d$ 上的非参数高斯回归模型 $Y_i = f(X_i) + \varepsilon_i$（$X_i\stackrel{\mathrm{i.i.d.}}{\sim}\mathrm{Unif}([0,1]^d)$，$\varepsilon_i\stackrel{\mathrm{i.i.d.}}{\sim}\mathcal{N}(0,\sigma^2)$ 独立于 $X_i$，$f\in\Sigma(\beta,L)$）。存在仅依赖于 $(\beta,d,L,\sigma)$ 的正常数 $c_1, c_2 > 0$，使 $L^2$ 平方损失下的极小极大风险满足双边紧界
+考虑 $[0,1]^d$ 上的非参数高斯回归模型 $Y_i = f(X_i) + \varepsilon_i$（$X_i\stackrel{\mathrm{i.i.d.}}{\sim}\mathrm{Unif}([0,1]^d)$，$\varepsilon_i\stackrel{\mathrm{i.i.d.}}{\sim}\mathcal{N}(0,\sigma^2)$ 独立于 $X_i$，$f\in\Sigma(\beta,L)$）。存在仅依赖于 $(\beta,d,L,\sigma)$ 的正常数 $c_1, c_2 > 0$，使对所有样本量 $n\ge 1$，$L^2$ 平方损失下的极小极大风险均满足双边紧界
 \begin{equation}\label{eq:ch19-nonparam-rate}
   c_1\, n^{-\frac{2\beta}{2\beta + d}}
   \le \inf_{\widehat{f}}\ \sup_{f\in\Sigma(\beta, L)}\ \E_f\bigl[\|\widehat{f} - f\|_{L^2([0,1]^d)}^2\bigr]
@@ -285,11 +285,11 @@
 \end{theorem}
 
 \begin{proof}[利用 Assouad 引理的完整下界证明]
-上界已由命题~\ref{prop:ch19-kde-localpoly}(2) 的局部多项式回归给出，下证匹配下界。固定光滑紧支隆起函数 $\phi\in C_c^\infty\bigl((-\frac{1}{2},\frac{1}{2})^d\bigr)$（非恒为零），并令分辨率整数 $m\ge 1$ 待定。将单位超立方体 $[0,1]^d$ 均匀划分为 $M \coloneqq m^d$ 个边长为 $1/m$ 的互不相交小立方体，记其中心为 $x_1,\dots,x_M$。在每个小块上构造缩放置位隆起函数
+上界由命题~\ref{prop:ch19-kde-localpoly}(2) 的截断局部多项式回归给出：均匀设计满足 $p_X\equiv 1$，在大样本下局部加权设计阵以 $1 - O(e^{-c n h^d})$ 的概率一致良态，极小概率病态事件上借助 $\Sigma(\beta,L)$ 的一致界 $\|f\|_\infty\le L$ 仅贡献 $O(L^2 e^{-c n h^d}) = o(n^{-2\beta/(2\beta+d)})$；而对有界小样本量，零估计量 $\widehat{f}\equiv 0$ 亦直接具有有限风险上界 $L^2$。下证匹配下界。固定光滑紧支隆起函数 $\phi\in C_c^\infty\bigl((-\frac{1}{2},\frac{1}{2})^d\bigr)$（非恒为零），并令分辨率整数 $m\ge 1$ 待定。将单位超立方体 $[0,1]^d$ 均匀划分为 $M \coloneqq m^d$ 个边长为 $1/m$ 的互不相交小立方体，记其中心为 $x_1,\dots,x_M$。在每个小块上构造缩放置位隆起函数
 \[
   \psi_j(x) \coloneqq c_0\, m^{-\beta}\, \phi\bigl(m(x - x_j)\bigr), \qquad j = 1,\dots,M.
 \]
-对任意符号顶点 $\omega\in\{-1,+1\}^M$，定义候选函数 $f_\omega(x) \coloneqq \sum_{j=1}^M \omega_j \psi_j(x)$。因为各 $\psi_j$ 支集互不相交，且对任意 $|\alpha|=s$ 有 $D^\alpha\psi_j(x) = c_0 m^{-(\beta-s)} (D^\alpha\phi)(m(x-x_j))$，其 $(\beta-s)$-H\"older 半范数由 $c_0 m^{-(\beta-s)}\cdot m^{\beta-s}\|\phi\|_{\Sigma(\beta)} = c_0\|\phi\|_{\Sigma(\beta)}$ 一致控制；故取充分小的常数 $c_0 = c_0(\beta,d,L) > 0$ 即保证全部 $2^M$ 个函数 $f_\omega \in \Sigma(\beta, L)$。
+对任意符号顶点 $\omega\in\{-1,+1\}^M$，定义候选函数 $f_\omega(x) \coloneqq \sum_{j=1}^M \omega_j \psi_j(x)$。因为各 $\psi_j$ 支集互不相交，对一切 $|\alpha|\le s$ 有 $|D^\alpha\psi_j(x)| \le c_0 m^{-(\beta-|\alpha|)}\|D^\alpha\phi\|_\infty \le c_0\|D^\alpha\phi\|_\infty$，且对任意 $|\alpha|=s$ 其 $(\beta-s)$-H\"older 半范数由 $c_0 m^{-(\beta-s)}\cdot m^{\beta-s}\|\phi\|_{\Sigma(\beta)} = c_0\|\phi\|_{\Sigma(\beta)}$ 一致控制；故取充分小的常数 $c_0 = c_0(\beta,d,L) > 0$ 即保证全部 $2^M$ 个函数 $f_\omega \in \Sigma(\beta, L)$。
 
 计算任意两顶点 $\omega,\omega'\in\{-1,+1\}^M$ 的 $L^2$ 距离平方：由支集不相交与变量替换 $u = m(x - x_j)$（$\dd x = m^{-d}\dd u$），
 \begin{align*}
@@ -505,14 +505,14 @@ Rademacher 复杂度与 VC 维是现代\textbf{经验过程理论}（empirical p
 
 Dudley 熵积分立即带来两项推论：(1) 结合 Haussler 覆盖数界 $\log N(\varepsilon, \mathcal{H}, d_n) = O(V\log(1/\varepsilon))$（对 $\VC(\mathcal{H})=V$），取 $\alpha=0$ 积分收敛得 $\Rad_n(\mathcal{H}) = O(\sqrt{V/n})$，成功消除了定理~\ref{thm:ch19-sauer} 中的多余因子 $\sqrt{\log n}$；(2) 若函数类 $\mathcal{F}$（具平方可积包络 $F$）满足\textbf{一致熵积分条件} $\int_0^\infty \sup_Q \sqrt{\log N(\varepsilon\|F\|_{L^2(Q)}, \mathcal{F}, L^2(Q))}\,\dd\varepsilon < \infty$，则 $\mathcal{F}$ 必为 $P$-Donsker 类。
 
-另一方面，全局 Rademacher 泛化界 \eqref{eq:ch19-rad-bound} 只能给出 $O(n^{-1/2})$ 慢速率；当损失函数满足方差受期望控制的几何曲率时，只需在最优假设附近的小邻域内评估复杂度，即可获得 $O(1/n)$ 快收敛率。
+另一方面，全局 Rademacher 泛化界 \eqref{eq:ch19-rad-bound} 只能给出 $O(n^{-1/2})$ 慢速率；当损失函数满足方差受期望控制的几何曲率时，只需在最优假设附近的小邻域内评估复杂度，即可获得 $O(1/n)$ 或至多相差对数因子的快收敛率。
 
-\begin{proposition}[局部 Rademacher 复杂度与 $O(1/n)$ 快收敛率]\label{prop:ch19-local-rad}\idxtarget{idx:ch19-local-rademacher}
+\begin{proposition}[局部 Rademacher 复杂度与快收敛率]\label{prop:ch19-local-rad}\idxtarget{idx:ch19-local-rademacher}
 设损失函数类 $\mathcal{L} \subseteq [0,1]^{\mathcal{Z}}$ 具有最优解 $f^*\in\argmin_{f\in\mathcal{L}} Pf$，记超额损失类 $\mathcal{G} \coloneqq \{g_f = f - f^* : f\in\mathcal{L}\}$。假设满足 \textbf{Bernstein 方差--期望条件}：存在常数 $B > 0$ 使对一切 $f\in\mathcal{L}$ 均有 $P(f - f^*)^2 \le B\, P(f - f^*)$（例如有界凸类上的平方损失、强凸损失或满足 Tsybakov 间隔条件的分类问题）。定义方差截断局部类 $\mathcal{G}_r \coloneqq \{g\in\mathcal{G} : P g^2 \le r\}$，设非负次根（sub-root）函数 $\psi(r)$（满足 $\psi(r)/\sqrt{r}$ 单调非增）控制局部复杂度：$\psi(r) \ge B\,\Rad_n(\mathcal{G}_r)$，记其唯一正不动点为 $r^*$（$\psi(r^*) = r^*$）。则以至少 $1-\delta$ 的概率，经验风险极小化器 $\widehat{f}_n$ 满足快收敛超额风险界：
 \begin{equation}\label{eq:ch19-fast-rate}
   P(\widehat{f}_n - f^*) \le C_1\, r^* + C_2\,\frac{\log(1/\delta)}{n},
 \end{equation}
-其中 $C_1, C_2$ 为仅依赖 $B$ 的绝对常数。特别地，对 VC 维或线性维数为 $V$ 的函数类，由 Dudley 熵积分有局部复杂度 $\Rad_n(\mathcal{G}_r) \lesssim \sqrt{\frac{V r}{n}}$，解不动点方程 $B\sqrt{\frac{V r^*}{n}} = r^*$ 立得 $r^* \asymp \frac{B^2 V}{n}$，将泛化速率由全局的 $O(\sqrt{V/n})$ 提升至快收敛率 $O(V/n)$。
+其中 $C_1, C_2$ 为仅依赖 $B$ 的绝对常数。特别地，对于 $V$ 维线性函数类，半径 $\sqrt{r}$ 的 $L^2$ 球覆盖数满足齐次缩放 $\log N(\varepsilon,\mathcal{G}_r,L^2)\lesssim V\log(2\sqrt{r}/\varepsilon)$，经 Dudley 熵积分立得 $\Rad_n(\mathcal{G}_r)\lesssim\sqrt{\frac{Vr}{n}}$，解不动点方程 $B\sqrt{\frac{Vr^*}{n}}=r^*$ 得 $r^*\asymp\frac{B^2 V}{n}$，从而将泛化速率提升至 $O(V/n)$。而对于一般的 VC 维为 $V$ 的函数类，Haussler 覆盖数界 $\log N(\varepsilon,\mathcal{G}_r,L^2)\lesssim V\log(2/\varepsilon)$ 在 $[0,\sqrt{r}]$ 上积分保留了对数因子，经局部化链化得到 $\Rad_n(\mathcal{G}_r)\lesssim\sqrt{\frac{Vr\log(2/r)}{n}} + \frac{V\log(2/r)}{n}$；当 $n\ge 2V$ 时对应不动点为 $r^*\asymp\frac{B^2 V\log(n/V)}{n}$，使 ERM 超额风险达到带对数因子的快收敛率 $O\bigl(\frac{V\log(n/V)}{n}\bigr)$，且该对数因子对一般 VC 类不可消除。
 \end{proposition}
 
 \subsection{PAC--Bayes 泛化界与算法稳定性}\label{subsec:ch19-pac-stability}
@@ -521,11 +521,11 @@ Dudley 熵积分立即带来两项推论：(1) 结合 Haussler 覆盖数界 $\lo
 
 \begin{theorem}[Donsker--Varadhan 变分原理与 PAC--Bayes 泛化定理]\label{thm:ch19-pac-bayes}\idxtarget{idx:ch19-prior-distribution}\idxtarget{idx:ch19-posterior-distribution}
 \begin{enumerate}
-  \item \textbf{Donsker--Varadhan 变分公式}：设 $\pi$ 为假设空间 $\mathcal{H}$ 上的概率测度，$g:\mathcal{H}\to\R$ 可测且 $\E_\pi[e^g]<\infty$。则对一切满足 $Q\ll\pi$ 的概率测度 $Q$ 恒有
+  \item \textbf{Donsker--Varadhan 变分公式}：设 $\pi$ 为假设空间 $\mathcal{H}$ 上的概率测度，$g:\mathcal{H}\to\R$ 可测且 $\E_\pi[e^g]<\infty$。则对一切满足 $Q\ll\pi$、$\KL(Q\|\pi)<\infty$ 且 $g\in L^1(Q)$ 的概率测度 $Q$ 恒有
   \begin{equation}\label{eq:ch19-dv}
-    \E_Q[g(h)] - \KL(Q\|\pi) \le \log\E_\pi\bigl[e^{g(h)}\bigr],
+    \E_Q[g(h)] - \KL(Q\|\pi) \le \log\E_\pi\bigl[e^{g(h)}\bigr].
   \end{equation}
-  等号在 Gibbs 测度 $\frac{\dd Q^*}{\dd\pi}(h) = \frac{e^{g(h)}}{\E_\pi[e^g]}$ 处取到。
+  当进一步满足 $\E_\pi[|g|e^g]<\infty$ 时，Gibbs 测度 $\frac{\dd Q^*}{\dd\pi}(h) = \frac{e^{g(h)}}{\E_\pi[e^g]}$ 满足 $\KL(Q^*\|\pi)<\infty$ 与 $g\in L^1(Q^*)$，并精确取到上式等号。
   \item \textbf{PAC--Bayes 泛化界}：设损失 $\ell(h,z)\in[0,1]$，固定与样本 $S$ 无关的\term{先验分布} $\pi\in\mathcal{P}(\mathcal{H})$ 与参数 $\lambda>0$。则对任意 $\delta\in(0,1)$，以至少 $1-\delta$ 的样本概率，对\emph{所有}（可任意依赖样本 $S$ 选取的）\term{后验分布} $Q\in\mathcal{P}(\mathcal{H})$ 一致成立
   \begin{equation}\label{eq:ch19-pac-bayes}
     \E_{h\sim Q}[L(h)]
@@ -535,7 +535,7 @@ Dudley 熵积分立即带来两项推论：(1) 结合 Haussler 覆盖数界 $\lo
 \end{theorem}
 
 \begin{proof}
-(1) 若 $\KL(Q\|\pi)=\infty$ 则 \eqref{eq:ch19-dv} 平凡成立。设 $\KL(Q\|\pi)<\infty$，记 $q(h)\coloneqq\frac{\dd Q}{\dd\pi}(h)$，在集合 $\{q>0\}$ 上对严格凹函数 $\log$ 应用 Jensen 不等式：
+(1) 在 $\KL(Q\|\pi)<\infty$ 与 $g\in L^1(Q)$ 条件下，式~\eqref{eq:ch19-dv} 左端两项均有限，避免了 $\infty-\infty$ 不定式。记 $q(h)\coloneqq\frac{\dd Q}{\dd\pi}(h)$，在集合 $\{q>0\}$ 上对严格凹函数 $\log$ 应用 Jensen 不等式：
 \begin{align*}
   \E_Q[g(h)] - \KL(Q\|\pi)
   &= \E_Q\!\left[\log\frac{e^{g(h)}}{q(h)}\right]
@@ -543,7 +543,7 @@ Dudley 熵积分立即带来两项推论：(1) 结合 Haussler 覆盖数界 $\lo
   &= \log \int_{\{q>0\}} e^{g(h)}\,\dd\pi(h)
    \le \log \E_\pi\bigl[e^{g(h)}\bigr].
 \end{align*}
-将 $Q^*$ 直接代入左端即验证取等。
+当 $\E_\pi[|g|e^g]<\infty$ 时，直接验证 Gibbs 测度 $Q^*$ 满足 $\E_{Q^*}[|g|] = \E_\pi[|g|e^g]/\E_\pi[e^g] < \infty$ 与 $\KL(Q^*\|\pi) = \E_{Q^*}[g] - \log\E_\pi[e^g] < \infty$，代入左端即精确取等。
 
 (2) 对任一固定假设 $h\in\mathcal{H}$，记泛化差 $G(h,S) \coloneqq L(h) - \widehat{L}_n(h) = \frac{1}{n}\sum_{i=1}^n \bigl(\E[\ell(h,Z)] - \ell(h,Z_i)\bigr)$。由于每一项均值为 $0$ 且取值于长度为 $1$ 的区间内，由第~15 章 Hoeffding 引理得矩母函数界 $\E_S\bigl[e^{\lambda G(h,S)}\bigr] \le e^{\lambda^2/(8n)}$。因为先验 $\pi$ 不依赖样本 $S$，由 Tonelli/Fubini 定理交换期望次序：
 \[
@@ -555,7 +555,7 @@ Dudley 熵积分立即带来两项推论：(1) 结合 Haussler 覆盖数界 $\lo
 \[
   \log\E_{h\sim\pi}\bigl[e^{\lambda G(h,S)}\bigr] \le \log\frac{1}{\delta} + \frac{\lambda^2}{8n}.
 \]
-在该高概率事件上，对\emph{任意}后验分布 $Q$（可任意依赖样本 $S$）将 $g(h)=\lambda G(h,S)$ 代入变分不等式 \eqref{eq:ch19-dv} 得 $\lambda\E_Q[G(h,S)] - \KL(Q\|\pi) \le \log(1/\delta) + \frac{\lambda^2}{8n}$；两边同除以 $\lambda>0$ 并移项立得 \eqref{eq:ch19-pac-bayes}。
+在该高概率事件上，对任意后验分布 $Q$（可任意依赖样本 $S$）：若 $\KL(Q\|\pi)=\infty$，则 \eqref{eq:ch19-pac-bayes} 右端为 $+\infty$ 而平凡成立；若 $\KL(Q\|\pi)<\infty$，因 $g(h)=\lambda G(h,S)$ 一致有界故自动满足 $g\in L^1(Q)$，将其代入变分不等式 \eqref{eq:ch19-dv} 得 $\lambda\E_Q[G(h,S)] - \KL(Q\|\pi) \le \log(1/\delta) + \frac{\lambda^2}{8n}$；两边同除以 $\lambda>0$ 并移项立得 \eqref{eq:ch19-pac-bayes}。
 \end{proof}
 
 除 PAC--Bayes 之外，另一条绕开函数族一致收敛、直接刻画具体优化算法泛化能力的基石理论是 \textbf{Bousquet--Elisseeff 算法稳定性}：只要替换训练集中单个样本对算法输出预测损失的影响足够小，算法便自动具有良好的泛化能力。
@@ -752,7 +752,7 @@ Bounds   : PB=0.312 (gap=0.108) Rad_gap=0.486
   \item \label{ex:ch19-1}\easy 验证若两个不同参数 $\theta_0\neq\theta_1$ 对应完全相同的观测分布（$P_{\theta_0}=P_{\theta_1}$，即模型不可辨识），Le Cam 两点法 \eqref{eq:ch19-lecam} 给出何种极小极大下界？再利用 Le Cam 两点法与 Pinsker 不等式，证明估算一元 Bernoulli 均值 $p\in[0,1]$ 在平方损失下的极小极大下界为 $\Omega(1/n)$。
   \item \label{ex:ch19-2}\easy 证明 $\ell_2$ 范数有界线性函数族 $\mathcal{F}_B \coloneqq \{x\mapsto \langle w, x\rangle : \|w\|_2\le B\}$ 在样本 $X=[x_1,\dots,x_n]^T\in\R^{n\times d}$ 上的经验 Rademacher 复杂度满足紧界 $\widehat{\Rad}_n(\mathcal{F}_B; X) \le \frac{B\|X\|_F}{n}$；当所有样本满足 $\|x_i\|_2\le R$ 时，指出其对维数 $d$ 的独立性。
   \item \label{ex:ch19-3}\med 证明：(i) 一维实轴上的单边阈值分类器族 $\mathcal{H}_{\mathrm{thr}} \coloneqq \{x\mapsto \mathbf{1}\{x\ge t\} : t\in\R\}$ 的 VC 维恰为 $1$；(ii) $\R^d$ 中的仿射半空间分类器族 $\mathcal{H}_{\mathrm{lin}} \coloneqq \{x\mapsto \mathbf{1}\{\langle w,x\rangle + b\ge 0\}\}$ 的 VC 维恰为 $d+1$（利用 Radon 定理证明任何 $d+2$ 个点均无法被打散）。
-  \item \label{ex:ch19-4}\med 结合 Fano 不等式 \eqref{eq:ch19-fano} 与参考分布互信息上界 \eqref{eq:ch19-mi-upper}，考察 $d$ 维 $1$-稀疏高斯均值估计问题 $\Theta_1 \coloneqq \{\theta\in\R^d : \|\theta\|_0\le 1\}$（$X_1,\dots,X_n\stackrel{\mathrm{i.i.d.}}{\sim}\mathcal{N}(\theta,\sigma^2 I_d)$，$d\ge 4$）。取候选集 $\theta_j = r e_j$（$j=1,\dots,d$）与参考分布 $Q=\mathcal{N}(0,\sigma^2 I_d)^{\otimes n}$，选取合适的半径 $r$ 证明极小极大下界 $\mathfrak{M}_n(\Theta_1,\|\cdot\|_2^2) = \Omega\bigl(\frac{\sigma^2 \log d}{n}\bigr)$，并与第~18 章 $s=1$ 时的 Lasso 上界对比。
+  \item \label{ex:ch19-4}\med 结合 Fano 不等式 \eqref{eq:ch19-fano} 与参考分布互信息上界 \eqref{eq:ch19-mi-upper}，考察 $d$ 维 $1$-稀疏高斯均值估计问题 $\Theta_1 \coloneqq \{\theta\in\R^d : \|\theta\|_0\le 1\}$（$X_1,\dots,X_n\stackrel{\mathrm{i.i.d.}}{\sim}\mathcal{N}(\theta,\sigma^2 I_d)$，$d\ge 4$）。取候选集 $\theta_j = r e_j$（$j=1,\dots,d$）与参考分布 $Q=\mathcal{N}(0,\sigma^2 I_d)^{\otimes n}$，选取合适的半径 $r$ 证明极小极大下界 $\mathfrak{M}_n(\Theta_1,\|\cdot\|_2^2) = \Omega\bigl(\frac{\sigma^2 \log d}{n}\bigr)$，并与第~18 章 $s=1$ 时的 Lasso 上界作速率对比，阐明该高斯序列模型与稀疏回归以及期望下界与高概率上界之间的衔接关系。
   \item \label{ex:ch19-5}\hard 证明精细化 Fano 不等式：对均匀指标 $J\sim\mathrm{Unif}\{1,\dots,M\}$ 与错误率 $p_e=\Prob(\Psi(X)\neq J)$，严格成立 $\log M - I(J;X) \le h_2(p_e) + p_e\log(M-1)$，其中 $h_2(t)\coloneqq-t\log t-(1-t)\log(1-t)$ 为二元熵。进一步证明：(i) 对 $M=2$ 且 $X$ 与 $J$ 独立时，该精细界精确还原随机猜测下界 $p_e\ge 1/2$（而放缩为 $\log 2$ 的粗界退化为 $0$）；(ii) 证明函数 $\varphi(t)\coloneqq h_2(t)+t\log(M-1)$ 在 $(0,1-\frac{1}{M})$ 上严格单调递增，从而可通过反演 $\varphi$ 数值求解紧确错误率下界。
   \item \label{ex:ch19-6}\codeex 编写自包含 Python 程序，实证例~\ref{ex:ch19-coin-minimax} 中 $n=16$ 次抛币的精确极小极大估计与精细 Fano 下界反演：（a）精确枚举二项分布全部 $17$ 种观测，比较样本比例 $S/16$ 与平滑估计 $(S+2)/20$ 在 $p\in[0,1]$ 上的风险曲线，并用 Gauss--Legendre 积分验证在 $\mathrm{Beta}(2,2)$ 先验下 $(S+2)/20$ 的 Bayes 平均风险精确等于 $0.01$ 且任何偏移均严格增大平均风险；（b）用二分法反演题~\ref{ex:ch19-5} 的精细 Fano 方程，对比 $M\in\{2,8,32\}$ 下精细界与粗界的紧致度差距。
 \end{exercises}

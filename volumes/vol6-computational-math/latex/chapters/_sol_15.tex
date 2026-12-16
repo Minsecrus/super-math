@@ -46,7 +46,7 @@ Bernstein 界比 Hoeffding 界锐利超过 $1000$ 倍：因为 Hoeffding 引理�
   = \left(1 - \frac{\ln d}{d}\right)^d
   \le \exp\bigl(-\ln d\bigr) = \frac{1}{d}.
 \]
-两式合并说明，高维立方体中绝大多数点同时满足 $\|U\|_2 \approx \sqrt{d/3}$ 且至少一个坐标紧贴边界 $\pm 1$，体积高度集中于角点。
+两式合并说明，高维立方体中绝大多数点同时满足 $\|U\|_2 \approx \sqrt{d/3}$ 且至少一个坐标紧贴边界超面 $|x_i|=1$，即体积高度集中于距原点约 $\sqrt{d/3}$ 的边界薄壳层，而几乎完全落在内切单位球之外。需要区分的是，这并不意味着点集中在立方体顶点附近：由于 $1-|U_i|\stackrel{d}{=}|U_i|\sim\mathrm{Unif}(0,1)$，随机点 $U$ 到最近顶点 $\{\pm 1\}^d$ 的欧氏距离 $\bigl(\sum_{i=1}^d(1-|U_i|)^2\bigr)^{1/2}$ 与 $\|U\|_2$ 同分布，同样集中在 $\sqrt{d/3}\to\infty$，故典型点紧贴的是某 $(d-1)$ 维超面而非任何顶点。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch15-3}]
@@ -64,29 +64,36 @@ Bernstein 界比 Hoeffding 界锐利超过 $1000$ 倍：因为 Hoeffding 引理�
 \end{solution}
 
 \begin{solution}[\ref{ex:ch15-4}]
-(a) 若 $R=0$，所有 $j\neq i$ 均有 $x_j=0$，查询恒精确，结论平凡。设 $R>0$，由命题~\ref{prop:ch15-count-sketch} 知 $\E[\widehat{x}_i]=x_i$ 且 $\Var(\widehat{x}_i)=R^2/b$。应用 Chebyshev 不等式：
-\[
-  \Prob\!\left(|\widehat{x}_i - x_i| \ge \frac{2R}{\sqrt{b}}\right)
-  \le \frac{\Var(\widehat{x}_i)}{(2R/\sqrt{b})^2}
-  = \frac{R^2/b}{4 R^2/b}
-  = \frac{1}{4}.
-\]
+(a) 若 $R=0$，则对所有 $j\neq i$ 均有 $x_j=0$，此时 $\widehat{x}_i \equiv x_i$ 恒精确成立，故严格越界事件 $\{|\widehat{x}_i - x_i| > 0\}$ 为空集，其概率为 $0 \le \frac{1}{4}$；注意在此退化情形下非严格事件 $\{|\widehat{x}_i - x_i| \ge 0\}$ 的概率为 $1$，因而非严格界仅在 $R>0$ 时成立。当 $R>0$ 时，由命题~\ref{prop:ch15-count-sketch} 知 $\E[\widehat{x}_i]=x_i$ 且 $\Var(\widehat{x}_i)=R^2/b > 0$，直接应用 Chebyshev 不等式即得
+\begin{align*}
+  \Prob\!\left(|\widehat{x}_i - x_i| > \frac{2R}{\sqrt{b}}\right)
+  &\le \Prob\!\left(|\widehat{x}_i - x_i| \ge \frac{2R}{\sqrt{b}}\right) \\
+  &\le \frac{\Var(\widehat{x}_i)}{(2R/\sqrt{b})^2}
+   = \frac{R^2/b}{4 R^2/b}
+   = \frac{1}{4}.
+\end{align*}
 
-(b) 设 $m=5$ 张草图彼此独立，记每张草图超限事件为 $B_r \coloneqq \{|\widehat{x}_i^{(r)} - x_i| \ge 2R/\sqrt{b}\}$，其概率 $p \coloneqq \Prob(B_r)\le \frac{1}{4}$。中位数 $\widetilde{x}_i$ 落出区间 $[x_i - 2R/\sqrt{b},\, x_i + 2R/\sqrt{b}]$，当且仅当至少有 $\lceil 5/2\rceil = 3$ 个独立估计同时落出该区间，即 $Z \coloneqq \sum_{r=1}^5 \mathbf{1}_{B_r} \ge 3$。因二项尾概率 $\sum_{j=3}^5\binom{5}{j}p^j(1-p)^{5-j}$ 关于 $p\in[0,1]$ 单调递增，代入 $p=\frac{1}{4}$ 得
+(b) 记阈值 $\varepsilon \coloneqq 2R/\sqrt{b}$，设 $m=5$ 张草图彼此独立，记每张草图越界事件为 $B_r \coloneqq \{|\widehat{x}_i^{(r)} - x_i| > \varepsilon\}$，其概率满足 $p \coloneqq \Prob(B_r)\le \frac{1}{4}$，并记越界总数为 $Z \coloneqq \sum_{r=1}^5 \mathbf{1}_{B_r}$。若中位数 $\widetilde{x}_i$ 落出闭区间 $[x_i - \varepsilon,\, x_i + \varepsilon]$，则或者有 $\widetilde{x}_i > x_i + \varepsilon$，迫使至少 $3$ 个估计同时大于 $x_i + \varepsilon$；或者有 $\widetilde{x}_i < x_i - \varepsilon$，迫使至少 $3$ 个估计同时小于 $x_i - \varepsilon$。无论哪种情形，均蕴含至少有 $3$ 个估计落入越界事件 $B_r$，即成立单向事件包含关系
 \[
-  \Prob(Z \ge 3)
-  \le \binom{5}{3}\frac{3^2}{4^5} + \binom{5}{4}\frac{3}{4^5} + \binom{5}{5}\frac{1}{4^5}
-  = \frac{90 + 15 + 1}{1024}
-  = \frac{106}{1024} = \frac{53}{512}.
+  \bigl\{|\widetilde{x}_i - x_i| > \varepsilon\bigr\} \subseteq \{Z \ge 3\}.
 \]
+反向包含一般并不成立：例如当各有 $2$ 个估计分别偏出上下界而居中估计落在区间内部时，虽有 $Z=4\ge 3$，中位数仍在闭区间内。由于二项尾概率 $\sum_{j=3}^5\binom{5}{j}p^j(1-p)^{5-j}$ 关于 $p\in[0,1]$ 单调递增，利用上述单向包含关系并代入 $p\le\frac{1}{4}$ 即得
+\begin{align*}
+  \Prob\bigl(|\widetilde{x}_i - x_i| > \varepsilon\bigr)
+  &\le \Prob(Z \ge 3)
+   \le \binom{5}{3}\frac{3^2}{4^5} + \binom{5}{4}\frac{3}{4^5} + \binom{5}{5}\frac{1}{4^5} \\
+  &= \frac{90 + 15 + 1}{1024}
+   = \frac{106}{1024} = \frac{53}{512}.
+\end{align*}
 
-(c) 对一般奇数 $m$，中位数失败要求 $Z \ge m/2$。因 $\E[Z] = m p \le m/4$，故 $Z - \E[Z] \ge m/4$。对独立 $[0,1]$ 指示变量应用 Hoeffding 不等式 \eqref{eq:ch15-hoeffding}：
-\[
-  \Prob(Z \ge m/2)
-  \le \Prob\bigl(Z - \E[Z] \ge m/4\bigr)
-  \le \exp\!\left(-\frac{2(m/4)^2}{m}\right)
-  = e^{-m/8}.
-\]
+(c) 对一般正整数 $m$，同上可知中位数越界仍满足单向包含关系 $\{|\widetilde{x}_i - x_i| > \varepsilon\} \subseteq \{Z \ge m/2\}$：当 $m$ 为奇数时须至少有 $\lceil m/2\rceil > m/2$ 个估计同侧越界；当 $m=2k$ 为偶数时，第 $k$ 与第 $k+1$ 顺序统计量均值越界迫使两者之一越界，从而至少有 $k=m/2$ 个估计同侧越界。因 $\E[Z] = m p \le m/4$，故 $Z \ge m/2$ 蕴含 $Z - \E[Z] \ge m/4$。对独立 $[0,1]$ 指示变量应用 Hoeffding 不等式 \eqref{eq:ch15-hoeffding}：
+\begin{align*}
+  \Prob\bigl(|\widetilde{x}_i - x_i| > \varepsilon\bigr)
+  &\le \Prob(Z \ge m/2)
+   \le \Prob\bigl(Z - \E[Z] \ge m/4\bigr) \\
+  &\le \exp\!\left(-\frac{2(m/4)^2}{m}\right)
+   = e^{-m/8}.
+\end{align*}
 取 $m \ge 8\ln(1/\delta)$ 即可确保失败概率不超过 $\delta$。
 \end{solution}
 

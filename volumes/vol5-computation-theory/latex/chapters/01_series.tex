@@ -615,7 +615,7 @@ Cube face colorings: q=2 -> 10, q=3 -> 57
 \begin{exercises}
   \item \label{ex:ch1-1}\easy 设 $A(z)=(1-z)^{-3}\in\Q[[z]]$，求 $[z^n]A(z)$ 的通项公式与 $[z^5]A(z)$；并利用形式导数与卷积验证 $A(z)=\tfrac12 D^2\!\bigl((1-z)^{-1}\bigr)$。
   \item \label{ex:ch1-2}\easy 利用指数公式推导含 $n$ 个标号顶点的 $2$-正则简单无向图（即顶点度均为 $2$ 的标号图）之个数 $g_n$ 的指数生成函数 $\widehat{G}(z)$，并算出 $g_3, g_4, g_5$。
-  \item \label{ex:ch1-3}\med 设 $P$ 为有限偏序集。证明：若 $A_1, A_2$ 均是 $P$ 的最大反链，定义 $A_1\vee A_2$ 为 $A_1\cup A_2$ 中的极大元集，$A_1\wedge A_2$ 为 $A_1\cup A_2$ 中的极小元集，则 $A_1\vee A_2$ 与 $A_1\wedge A_2$ 均为最大反链（即最大反链族构成分配格）。
+  \item \label{ex:ch1-3}\med 设 $P$ 为有限偏序集，记 $\mathcal{A}_{\max}(P)$ 为 $P$ 的全体最大反链之族，其上赋予偏序 $A_1\preceq A_2$ 当且仅当对任意 $x\in A_1$ 均存在 $y\in A_2$ 满足 $x\le y$。对任意 $A_1, A_2\in\mathcal{A}_{\max}(P)$，定义 $A_1\vee A_2$ 为 $A_1\cup A_2$ 中的极大元集、$A_1\wedge A_2$ 为 $A_1\cup A_2$ 中的极小元集。证明：$A_1\vee A_2$ 与 $A_1\wedge A_2$ 均为最大反链，且 $(\mathcal{A}_{\max}(P),\preceq,\vee,\wedge)$ 构成一个分配格。
   \item \label{ex:ch1-4}\med 证明在布尔子集格 $B_n$ 中，由任意两个相邻层 $\binom{[n]}{k}$ 与 $\binom{[n]}{k+1}$ 构成的诱导子偏序集内，任意反链的基数均不超过 $\max\!\left(\binom{n}{k},\binom{n}{k+1}\right)$；并由此构造 $B_n$ 中大小恰为 $\binom{n}{\lfloor n/2\rfloor}$ 的最大反链唯一性判准（区分 $n$ 奇偶）。
   \item \label{ex:ch1-5}\hard 设 $p$ 为素数，$q\ge 1$ 为颜色数。利用循环群 $C_p$ 作用于 $q$ 色 $p$-元字，计算轨道大小恰为 $p$ 的颈链个数并顺带给出 Fermat 小定理的组合证明；进而判断：当允许翻转（改用二面体群 $D_p$）且 $p$ 为奇素数时，这 $(q^p-q)/p$ 条非单色颈链是否会在翻转下两两合并为一半？对 $p=5, q=2$ 给出精确分类验证。
   \item \label{ex:ch1-6}\codeex 扩展本章 Rust 程序：利用 \texttt{fps\_inv} 结合形式积分实现 $\exp(B)$ 的 Newton 迭代（满足 $F' = B' F$ 与 $F_{k+1}\equiv F_k(1 - \log F_k + B)\pmod{z^{2^{k+1}}}$），在模 $998\,244\,353$ 下从 $\widehat{D}(z)=e^z-1$ 恢复 Bell 数 $B_0,\dots,B_9$，并与递推 $B_{n+1}=\sum_{k=0}^n\binom{n}{k}B_k$ 交叉核验。

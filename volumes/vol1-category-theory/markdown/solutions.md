@@ -1368,19 +1368,19 @@ $$
   *显式反例*：取二元离散范畴 $\mathcal{C} = \{a, b\}$（只有对象 $a, b$ 与恒等态射 $\mathrm{id}_a, \mathrm{id}_b$），考察空图 $D : \emptyset \to \mathcal{C}$。在 $[\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]$ 中，空图的极限是终预层 $1$（满足 $1(a) = \{*\},\; 1(b) = \{*\}$），它确实存在；但 $\mathcal{C}$ 没有终对象（因为 $\mathcal{C}(a, b) = \mathcal{C}(b, a) = \emptyset$，所以无论是 $\mathbf{y}(a)$ 还是 $\mathbf{y}(b)$ 都有某点取空集，绝不同构于 $1$）。因此终预层无法提升至 $\mathcal{C}$，$\mathbf{y}$ 不创造极限。
 - **为何不保持余极限及显式反例**：预层范畴中的余极限是逐点计算的，即 $(\operatorname{colim}_j \mathbf{y}(D(j)))(R) \cong \operatorname{colim}_j \mathcal{C}(R, D(j))$，而 $\mathbf{y}(\operatorname{colim}_j D(j))(R) = \mathcal{C}(R, \operatorname{colim}_j D(j))$；一般协变可表函子 $\mathcal{C}(R, -)$ 不保持余极限（从 $R$ 映入余极限的态射未必能分解通过某一个分支 $D(j)$）。
 
-  *显式反例*：取 $\mathcal{C} = \mathbf{Set}$（或为严格保证小性取 $\mathcal{C} = \mathbf{FinSet}$），考察二元余积 $1 \sqcup 1 \cong 2 = \{0, 1\}$。在对象 $2$ 处比较两个预层的取值：
+  *显式反例*：按题目提示可在 $\mathcal{C} = \mathbf{Set}$ 中计算，若要严格保证小性则取例 3.15(2) 中的有限集范畴骨架 $\mathcal{C} = \mathbf{FinSet}_{\mathrm{sk}}$，其对象集为 $\{\underline{n} \mid n \in \mathbb{N}\}$，因而是严格小范畴。记其中的单点集与二元集分别为 $1$ 与 $2$，考察二元余积 $1 \sqcup 1 \cong 2$，并在对象 $2$ 处比较两个预层的取值：
   
 $$
-\bigl|\mathbf{y}(1 \sqcup 1)(2)\bigr| = |\mathbf{Set}(2, 2)| = 2^2 = 4,
+\bigl|\mathbf{y}(1 \sqcup 1)(2)\bigr| = |\mathcal{C}(2, 2)| = 2^2 = 4,
 $$
 
   而逐点计算的预层余积给出
   
 $$
-\bigl|(\mathbf{y}(1) \sqcup \mathbf{y}(1))(2)\bigr| = |\mathbf{Set}(2, 1) \sqcup \mathbf{Set}(2, 1)| = 1 + 1 = 2 \neq 4.
+\bigl|(\mathbf{y}(1) \sqcup \mathbf{y}(1))(2)\bigr| = |\mathcal{C}(2, 1) \sqcup \mathcal{C}(2, 1)| = 1 + 1 = 2 \neq 4.
 $$
 
-  （后者丢失了把 $2$ 的两个元素分别映至 $0$ 与 $1$ 的两条非恒常映射。）故 $\mathbf{y}(1 \sqcup 1) \ncong \mathbf{y}(1) \sqcup \mathbf{y}(1)$，$\mathbf{y}$ 不保持余极限。
+  后者丢失了把 $2$ 的两个元素分别映至不同余积分支的两条非恒常映射。故 $\mathbf{y}(1 \sqcup 1) \ncong \mathbf{y}(1) \sqcup \mathbf{y}(1)$，$\mathbf{y}$ 不保持余极限。
 
 **(b) 典范比较态射与协变幂集函子 $\mathcal{P}$ 的不可表性。**
 设 $(X \times Y, p_1, p_2)$ 与 $(FX \times FY, q_1, q_2)$ 分别为二元积。施加函子 $F$ 得到态射对 $Fp_1 : F(X \times Y) \to FX$ 与 $Fp_2 : F(X \times Y) \to FY$。由积 $FX \times FY$ 的泛性质，存在唯一典范比较态射
@@ -2635,15 +2635,19 @@ $$
 
 因此 $(T^G, \eta, \mu)$ 与伴随诱导单子 $(GF, \eta', G\varepsilon' F)$ 作为单子同构。
 
-**8.6.** 下面采用 TypeScript 完整实现两项实验，并给出背后的范畴论原理解释。为避免在 $10^5$ 次 `fmap` 嵌套时触发 JavaScript 引擎调用栈溢出，`Coyoneda` 将连续复合的映射保存在线性函数管道中（在数学上与高阶函数复合 $f_n \circ \cdots \circ f_1$ 完全等价），从而在 $O(1)$ 栈空间内做到**零中间二叉树节点分配**。
+**8.6.** 下面采用 TypeScript 完整实现两项实验，并给出背后的范畴论原理解释。为避免在 $10^5$ 次 `fmap` 嵌套或处理深度退化二叉树时触发 JavaScript 引擎调用栈溢出，`Coyoneda` 将连续复合的映射保存在线性函数管道中（在数学上与函数复合 $f_n \circ \cdots \circ f_1$ 等价），并在最终 `lower()` 阶段采用显式堆栈迭代版 `mapTree` 遍历底层二叉树，从而在 $O(1)$ 调用栈空间内完成求值（辅助堆空间与树高和融合步数线性相关），并在映射融合阶段实现**零中间二叉树节点分配**。
 
 ```typescript
-// =====================================================================
-// (a) 二叉树上的 Coyoneda 自由函子与 $10^5$ 次 fmap 零中间结构融合实验
-// =====================================================================
+// ========================================================
+// (a) Coyoneda 自由函子与 $10^5$ 次 fmap 零中间结构融合实验
+// ========================================================
 type Tree<A> =
   | { readonly tag: "Leaf"; readonly val: A }
-  | { readonly tag: "Node"; readonly left: Tree<A>; readonly right: Tree<A> };
+  | {
+      readonly tag: "Node";
+      readonly left: Tree<A>;
+      readonly right: Tree<A>;
+    };
 
 let allocCount = 0; // 统计实际构造的 Tree 节点总数
 
@@ -2655,10 +2659,36 @@ function node<A>(left: Tree<A>, right: Tree<A>): Tree<A> {
   allocCount++;
   return { tag: "Node", left, right };
 }
-function mapTree<A, B>(f: (a: A) => B, t: Tree<A>): Tree<B> {
-  return t.tag === "Leaf"
-    ? leaf(f(t.val))
-    : node(mapTree(f, t.left), mapTree(f, t.right));
+
+// 显式堆栈迭代版 mapTree: $O(1)$ 调用栈, 深树不溢出
+function mapTree<A, B>(
+  f: (a: A) => B,
+  root: Tree<A>
+): Tree<B> {
+  type Frame =
+    | { readonly tag: "visit"; readonly t: Tree<A> }
+    | { readonly tag: "build" };
+  const frames: Frame[] = [{ tag: "visit", t: root }];
+  const vals: Tree<B>[] = [];
+  while (frames.length > 0) {
+    const fr = frames.pop()!;
+    if (fr.tag === "visit") {
+      if (fr.t.tag === "Leaf") {
+        vals.push(leaf(f(fr.t.val)));
+      } else {
+        frames.push(
+          { tag: "build" },
+          { tag: "visit", t: fr.t.right },
+          { tag: "visit", t: fr.t.left }
+        );
+      }
+    } else {
+      const r = vals.pop()!;
+      const l = vals.pop()!;
+      vals.push(node(l, r));
+    }
+  }
+  return vals[0];
 }
 
 // 不可变链表节点记录复合步骤, 保证每次 map 为严格 $O(1)$ 时间
@@ -2669,16 +2699,22 @@ interface StepNode {
 
 // Coyoneda 编码余端 $\int^I \Hom(I, A) \times \mathrm{Tree}(I)$
 class CoyonedaTree<A> {
+  private readonly base: Tree<unknown>;
+  private readonly head: StepNode | null;
+
   private constructor(
-    private readonly base: Tree<unknown>,
-    private readonly head: StepNode | null
-  ) {}
+    base: Tree<unknown>,
+    head: StepNode | null
+  ) {
+    this.base = base;
+    this.head = head;
+  }
 
   static lift<A>(t: Tree<A>): CoyonedaTree<A> {
     return new CoyonedaTree<A>(t, null);
   }
 
-  // $O(1)$ 融合映射: 绝不遍历或复制底层 Tree!
+  // $O(1)$ 融合映射: 绝不遍历或复制底层 Tree
   map<B>(g: (a: A) => B): CoyonedaTree<B> {
     return new CoyonedaTree<B>(this.base, {
       fn: g as (x: unknown) => unknown,
@@ -2686,16 +2722,16 @@ class CoyonedaTree<A> {
     });
   }
 
-  // 最终仅遍历底层 Tree 一次, 迭代应用全部融合函数 (无调用栈溢出风险)
+  // 仅遍历底层 Tree 一次, 迭代应用融合函数 ($O(1)$ 调用栈)
   lower(): Tree<A> {
-    const pipeline: Array<(x: unknown) => unknown> = [];
-    for (let cur = this.head; cur !== null; cur = cur.prev) {
-      pipeline.push(cur.fn);
+    const pipe: Array<(x: unknown) => unknown> = [];
+    for (let c = this.head; c !== null; c = c.prev) {
+      pipe.push(c.fn);
     }
-    pipeline.reverse();
+    pipe.reverse();
     const fused = (x: unknown): A => {
       let acc = x;
-      for (const fn of pipeline) acc = fn(acc);
+      for (const fn of pipe) acc = fn(acc);
       return acc as A;
     };
     return mapTree(fused, this.base);
@@ -2704,57 +2740,123 @@ class CoyonedaTree<A> {
 
 function runCoyonedaBench(): void {
   allocCount = 0;
-  const sample = node(node(leaf(1), leaf(2)), leaf(3)); // 5 个初始节点
-  const initialNodes = allocCount;
+  const sample = node(node(leaf(1), leaf(2)), leaf(3));
+  const initNodes = allocCount; // 5 个初始节点
 
   let cy = CoyonedaTree.lift(sample);
   for (let i = 0; i < 100_000; i++) {
     cy = cy.map((n) => n + 1);
   }
-  const allocDuringMaps = allocCount - initialNodes; // 精确为 0 !
-  const result = cy.lower();                         // 仅分配 5 个最终节点
-  const allocAfterLower = allocCount - initialNodes; // 精确为 5 (普通 mapTree 需 500000!)
-  console.log({ allocDuringMaps, allocAfterLower, result });
+  const duringMaps = allocCount - initNodes; // 精确为 0
+  const res = cy.lower();
+  const afterLower = allocCount - initNodes; // 精确为 5
+
+  // 深度 30,000 左斜退化树校验, 验证 $O(1)$ 调用栈不溢出
+  let deep: Tree<number> = leaf(0);
+  for (let i = 1; i <= 30_000; i++) {
+    deep = node(deep, leaf(i));
+  }
+  let deepCy = CoyonedaTree.lift(deep);
+  for (let i = 0; i < 100; i++) {
+    deepCy = deepCy.map((n) => n + 1);
+  }
+  let cur: Tree<number> = deepCy.lower();
+  let depth = 0;
+  while (cur.tag === "Node") {
+    cur = cur.left;
+    depth++;
+  }
+  const rightVal =
+    res.tag === "Node" && res.right.tag === "Leaf"
+      ? res.right.val
+      : -1;
+  console.log(
+    "Coyoneda: mapsAlloc=" + duringMaps +
+    ", lowerAlloc=" + afterLower +
+    ", right=" + rightVal
+  );
+  console.log(
+    "DeepTree: depth=" + depth +
+    ", leftLeaf=" + cur.val
+  );
 }
 
-// =====================================================================
-// (b) Codensity 单子 ($\Ran_M M$) 将左嵌套绑定从 $O(n^2)$ 加速至 $O(n)$
-// =====================================================================
+// ========================================================
+// (b) Codensity 单子 ($\Ran_M M$) 将左嵌套绑定降至 $O(n)$
+// ========================================================
 type Free<A> =
   | { readonly tag: "Pure"; readonly val: A }
-  | { readonly tag: "Emit"; readonly item: number; readonly next: Free<A> };
+  | {
+      readonly tag: "Emit";
+      readonly item: number;
+      readonly next: Free<A>;
+    };
 
-function bindFree<A, B>(m: Free<A>, f: (a: A) => Free<B>): Free<B> {
+function bindFree<A, B>(
+  m: Free<A>,
+  f: (a: A) => Free<B>
+): Free<B> {
   if (m.tag === "Pure") return f(m.val);
-  return { tag: "Emit", item: m.item, next: bindFree(m.next, f) };
+  return {
+    tag: "Emit",
+    item: m.item,
+    next: bindFree(m.next, f),
+  };
 }
-const emitFree = (x: number): Free<null> =>
-  ({ tag: "Emit", item: x, next: { tag: "Pure", val: null } });
+const emitFree = (x: number): Free<null> => ({
+  tag: "Emit",
+  item: x,
+  next: { tag: "Pure", val: null },
+});
 
 // Codensity Free A = $\forall R.\, (A \to \mathrm{Free}\,R) \to \mathrm{Free}\,R$
 type CodFree<A> = <R>(k: (a: A) => Free<R>) => Free<R>;
 const pureCF = <A>(a: A): CodFree<A> => (k) => k(a);
-const bindCF = <A, B>(m: CodFree<A>, f: (a: A) => CodFree<B>): CodFree<B> =>
-  (k) => m((a) => f(a)(k));
-const emitCF = (x: number): CodFree<null> =>
-  (k) => ({ tag: "Emit", item: x, next: k(null) });
-const lowerCF = <A>(m: CodFree<A>): Free<A> => m((a) => ({ tag: "Pure", val: a }));
+const bindCF = <A, B>(
+  m: CodFree<A>,
+  f: (a: A) => CodFree<B>
+): CodFree<B> => (k) => m((a) => f(a)(k));
+const emitCF = (x: number): CodFree<null> => (k) => ({
+  tag: "Emit",
+  item: x,
+  next: k(null),
+});
+const lowerCF = <A>(m: CodFree<A>): Free<A> =>
+  m((a) => ({ tag: "Pure", val: a }));
 
 function runCodensityBench(n = 2000): void {
   const t0 = performance.now();
   let direct: Free<null> = { tag: "Pure", val: null };
-  for (let i = 0; i < n; i++) direct = bindFree(direct, () => emitFree(i));
+  for (let i = 0; i < n; i++) {
+    direct = bindFree(direct, () => emitFree(i));
+  }
   const t1 = performance.now();
 
   let cod: CodFree<null> = pureCF(null);
-  for (let i = 0; i < n; i++) cod = bindCF(cod, () => emitCF(i));
+  for (let i = 0; i < n; i++) {
+    cod = bindCF(cod, () => emitCF(i));
+  }
   const fast = lowerCF(cod);
   const t2 = performance.now();
 
-  console.log("Free direct (ms):", (t1 - t0).toFixed(2),
-              "Codensity (ms):", (t2 - t1).toFixed(2),
-              "heads match:", direct.tag === fast.tag);
+  console.log(
+    "Codensity (n=" + n + "): direct=" +
+    (t1 - t0).toFixed(2) + "ms, cod=" +
+    (t2 - t1).toFixed(2) + "ms, match=" +
+    (direct.tag === fast.tag)
+  );
 }
+
+runCoyonedaBench();
+runCodensityBench(2000);
+```
+
+实测运行输出（Node.js v26）：
+
+```text
+Coyoneda: mapsAlloc=0, lowerAlloc=5, right=100003
+DeepTree: depth=30000, leftLeaf=100
+Codensity (n=2000): direct=15.76ms, cod=1.51ms, match=true
 ```
 
 **加速背后的范畴原理解释（基于定义 8.13）**：
@@ -3135,7 +3237,7 @@ $$
   
 - 由第 1 步，任何满足 $f \circ g = 0$ 的 $g \colon Z \to A$ 必为 $0$，从而唯一分解通过零态射 $0 \to A$，故 $0 \to A$ 是 $f$ 的核（$\operatorname{ker}(f) \cong 0$）。考察余像 $\operatorname{coim}(f) = \operatorname{coker}(0 \to A)$：任何态射 $p \colon A \to W$ 均自动满足 $p \circ (0 \to A) = 0$，故 $\mathrm{id}_A \colon A \to A$ 满足余核的泛性质，由此典范满态射 $q \colon A \twoheadrightarrow \operatorname{coim}(f)$ 是**同构**。
 - 对偶地，因 $f$ 是满态射，任何满足 $h \circ f = 0$ 的 $h \colon B \to W$ 必满足 $h \circ f = 0 \circ f \implies h = 0$，故 $B \to 0$ 是 $f$ 的余核（$\operatorname{coker}(f) \cong 0$）。于是 $\operatorname{im}(f) = \operatorname{ker}(B \to 0)$ 满足 $\mathrm{id}_B \colon B \to B$ 为核，典范单态射 $j \colon \operatorname{im}(f) \hookrightarrow B$ 是**同构**。
-- 按阿贝尔范畴公理 (AB3)（定义 10.8），典范分解 $f = j \circ \bar{f} \circ q$ 中的诱导态射 $\bar{f} \colon \operatorname{coim}(f) \to \operatorname{im}(f)$ 亦是**同构**。
+- 按阿贝尔范畴公理 (A3)（定义 10.8），典范分解 $f = j \circ \bar{f} \circ q$ 中的诱导态射 $\bar{f} \colon \operatorname{coim}(f) \to \operatorname{im}(f)$ 亦是**同构**。
 
   作为三个同构的复合，$f = j \circ \bar{f} \circ q$ 必为同构。
 
@@ -3167,7 +3269,7 @@ $$
 $$
 
   故 $S_2$ 不是 $S_3$ 的正规子群，从而 $\iota \colon S_2 \hookrightarrow S_3$ **不可能是任何群同态的核**。
-  更具体地，$S_2$ 在 $S_3$ 中的正规闭包包含全部对换 $(1\,2), (2\,3), (1\,3)$，即等于整个 $S_3$，因而 $\operatorname{coker}(\iota) = S_3 / S_3 = \{e\}$，继而 $\operatorname{im}(\iota) = \operatorname{ker}(S_3 \to \{e\}) = S_3 \ncong S_2 = \operatorname{coim}(\iota)$，直接违背注 10.9 的纯范畴刻画与公理 (AB3)（此外 $\mathbf{Grp}$ 中积与自由积不同构，亦非加性范畴）。
+  更具体地，$S_2$ 在 $S_3$ 中的正规闭包包含全部对换 $(1\,2), (2\,3), (1\,3)$，即等于整个 $S_3$，因而 $\operatorname{coker}(\iota) = S_3 / S_3 = \{e\}$，继而 $\operatorname{im}(\iota) = \operatorname{ker}(S_3 \to \{e\}) = S_3 \ncong S_2 = \operatorname{coim}(\iota)$，直接违背注 10.9 的纯范畴刻画与公理 (A3)（此外 $\mathbf{Grp}$ 中积与自由积不同构，亦非加性范畴）。
 
 **10.4.** 记 $d \coloneqq \gcd(m, n)$，写作 $m = d m',\; n = d n'$，其中 $\gcd(m', n') = 1$。所给 $\mathbb{Z}/m\mathbb{Z}$ 的投射分解 $P_\bullet \to \mathbb{Z}/m\mathbb{Z} \to 0$ 为
 
@@ -3236,7 +3338,7 @@ $$
 
 **10.5.** 设 $0 \to A_\bullet \xrightarrow{f} B_\bullet \xrightarrow{g} C_\bullet \to 0$ 是 $\mathbf{Ch}(\mathcal{A})$ 中的短正合列，即对每个整数 $k$，行 $0 \to A_k \xrightarrow{f_k} B_k \xrightarrow{g_k} C_k \to 0$ 在 $\mathcal{A}$ 中正合（$f_k = \operatorname{ker}(g_k),\; g_k = \operatorname{coker}(f_k)$），且 $f, g$ 与边界态射交换。
 
-先明确记号：记 $i_k^A \colon \operatorname{ker}(d_k^A) \hookrightarrow A_k$ 为核嵌入，$q_k^A \colon A_k \twoheadrightarrow \operatorname{coker}(d_{k+1}^A)$ 为余核投影（$B, C$ 同理）。因为由公理 (AB3)，$d_{k+1}^A$ 分解为满态射 $A_{k+1} \twoheadrightarrow \operatorname{coim}(d_{k+1}^A) \xrightarrow{\cong} \operatorname{im}(d_{k+1}^A)$ 接单态射 $\operatorname{im}(d_{k+1}^A) \hookrightarrow A_k$，故一个态射 $p \colon A_k \to W$ 满足 $p \circ d_{k+1}^A = 0$ 当且仅当 $p \circ (\operatorname{im}(d_{k+1}^A) \hookrightarrow A_k) = 0$，从而 $A_k/\operatorname{im}(d_{k+1}^A) \coloneqq \operatorname{coker}(\operatorname{im}(d_{k+1}^A) \hookrightarrow A_k) \cong \operatorname{coker}(d_{k+1}^A)$。
+先明确记号：记 $i_k^A \colon \operatorname{ker}(d_k^A) \hookrightarrow A_k$ 为核嵌入，$q_k^A \colon A_k \twoheadrightarrow \operatorname{coker}(d_{k+1}^A)$ 为余核投影（$B, C$ 同理）。因为由公理 (A3)，$d_{k+1}^A$ 分解为满态射 $A_{k+1} \twoheadrightarrow \operatorname{coim}(d_{k+1}^A) \xrightarrow{\cong} \operatorname{im}(d_{k+1}^A)$ 接单态射 $\operatorname{im}(d_{k+1}^A) \hookrightarrow A_k$，故一个态射 $p \colon A_k \to W$ 满足 $p \circ d_{k+1}^A = 0$ 当且仅当 $p \circ (\operatorname{im}(d_{k+1}^A) \hookrightarrow A_k) = 0$，从而 $A_k/\operatorname{im}(d_{k+1}^A) \coloneqq \operatorname{coker}(\operatorname{im}(d_{k+1}^A) \hookrightarrow A_k) \cong \operatorname{coker}(d_{k+1}^A)$。
 
 以下给出**两种完全严格的纯范畴证明**：先给出直接基于泛性质的初等证明（完全独立，不借用蛇引理），再指出用蛇引理的一行快捷推导，最后补全竖直态射 $\bar{d}_n$ 与同调的识别，完成定理 10.24 的证明。
 
@@ -3592,30 +3694,40 @@ $$
 
 综上，$\mathcal{E}/B$ 满足全部 Giraud 公理，故仍为 Grothendieck Topos。
 
-**11.6.** 以下扩展第 11 章的 TypeScript 位掩码实现，穷举验证 Heyting 伴随律、三重否定恒等式并判定布尔性，同时在题目指定的四个拓扑上运行测试：
+**11.6.** 以下扩展第 11 章的 TypeScript 实现：采用任意精度整数 `bigint` 作为开子集位掩码（避免 JavaScript `number` 按位运算受限于有符号 32 位截断而在点数 $\ge 32$ 时出错），穷举验证 Heyting 伴随律、三重否定恒等式并判定布尔性，同时在题目指定的四个拓扑以及 32 点、35 点大有限拓扑上执行测试：
 
 ```typescript
 class FiniteTopologyHeyting {
-  constructor(
-    readonly name: string,
-    readonly opens: readonly number[], // 位掩码表示全部开子集
-    readonly whole: number
-  ) {}
+  readonly name: string;
+  readonly opens: readonly bigint[]; // bigint 位掩码
+  readonly whole: bigint;
 
-  leq(a: number, b: number): boolean { return (a & ~b) === 0; }
-  meet(a: number, b: number): number { return a & b; }
-  join(a: number, b: number): number { return a | b; }
+  constructor(
+    name: string,
+    opens: readonly bigint[],
+    whole: bigint
+  ) {
+    this.name = name;
+    this.opens = opens;
+    this.whole = whole;
+  }
+
+  leq(a: bigint, b: bigint): boolean {
+    return (a & b) === a;
+  }
+  meet(a: bigint, b: bigint): bigint { return a & b; }
+  join(a: bigint, b: bigint): bigint { return a | b; }
 
   // $U \Rightarrow V = \bigcup \{ R \in \mathrm{Open}(X) \mid R \land U \le V \}$
-  implies(u: number, v: number): number {
-    let acc = 0;
+  implies(u: bigint, v: bigint): bigint {
+    let acc = 0n;
     for (const r of this.opens) {
       if (this.leq(this.meet(r, u), v)) acc |= r;
     }
     return acc;
   }
 
-  not(u: number): number { return this.implies(u, 0); }
+  not(u: bigint): bigint { return this.implies(u, 0n); }
 
   // 1. 穷举验证伴随律: $c \le (a \Rightarrow b) \iff (a \land c) \le b$
   verifyAdjunction(): boolean {
@@ -3639,52 +3751,75 @@ class FiniteTopologyHeyting {
     );
   }
 
-  // 3. 判定是否退化为布尔代数 (排中律 $a \lor \neg a = \top$, 等价于 $\neg\neg a = a$)
+  // 3. 判定布尔性 (排中律 $a \lor \neg a = \top$, 等价于 $\neg\neg a = a$)
   isBooleanAlgebra(): boolean {
-    const lemHolds = this.opens.every(
+    const lem = this.opens.every(
       (a) => this.join(a, this.not(a)) === this.whole
     );
-    const dneHolds = this.opens.every(
+    const dne = this.opens.every(
       (a) => this.not(this.not(a)) === a
     );
-    if (lemHolds !== dneHolds) {
+    if (lem !== dne) {
       throw new Error("Heyting algebra inconsistency!");
     }
-    return lemHolds;
+    return lem;
   }
 }
 
-// 四个典型有限拓扑测试 (位 0..2 依次编码元素 1, 2, 3)
+const bit = (i: number): bigint => 1n << BigInt(i);
+const mask32 = (1n << 32n) - 1n;
+const mask35 = (1n << 35n) - 1n;
+
+// 四个典型有限拓扑与 32/35 点大有限拓扑测试
 const topologies: FiniteTopologyHeyting[] = [
-  // 1. 离散拓扑 $\{1, 2\}$: 四元布尔代数
   new FiniteTopologyHeyting(
-    "Discrete {1,2}", [0b00, 0b01, 0b10, 0b11], 0b11
+    "Discrete {1,2}", [0b00n, 0b01n, 0b10n, 0b11n], 0b11n
   ),
-  // 2. 平庸拓扑 $\{1, 2\}$: 二元布尔代数!
   new FiniteTopologyHeyting(
-    "Indiscrete {1,2}", [0b00, 0b11], 0b11
+    "Indiscrete {1,2}", [0b00n, 0b11n], 0b11n
   ),
-  // 3. Sierpinski 拓扑 $\{0, 1\}$: 三元全序链, 非布尔
   new FiniteTopologyHeyting(
-    "Sierpinski {0,1}", [0b00, 0b10, 0b11], 0b11
+    "Sierpinski {0,1}", [0b00n, 0b10n, 0b11n], 0b11n
   ),
-  // 4. 三开集链 $\{1, 2, 3\}$: 四元全序链, 非布尔
   new FiniteTopologyHeyting(
-    "Chain {1,2,3}", [0b000, 0b001, 0b011, 0b111], 0b111
+    "Chain {1,2,3}",
+    [0b000n, 0b001n, 0b011n, 0b111n],
+    0b111n
+  ),
+  new FiniteTopologyHeyting(
+    "Indiscrete (32pts)", [0n, mask32], mask32
+  ),
+  new FiniteTopologyHeyting(
+    "Indiscrete (35pts)", [0n, mask35], mask35
+  ),
+  new FiniteTopologyHeyting(
+    "Sierpinski (35pts)", [0n, bit(34), mask35], mask35
   ),
 ];
 
 for (const topo of topologies) {
-  console.log({
-    name: topo.name,
-    adjunction: topo.verifyAdjunction(), // 全部为 true
-    tripleNeg: topo.verifyTripleNegation(), // 全部为 true
-    isBoolean: topo.isBooleanAlgebra(), // true, true, false, false
-  });
+  console.log(
+    topo.name +
+    ": adj=" + topo.verifyAdjunction() +
+    ", tNeg=" + topo.verifyTripleNegation() +
+    ", bool=" + topo.isBooleanAlgebra()
+  );
 }
 ```
 
-**运行结果分析**：四个拓扑的伴随律与三重否定恒等式均返回 `true`。其中**离散拓扑**与**平庸拓扑**均返回 `isBoolean: true`（因为每个开集同时也是闭集，即开集格的补集仍在开集格中）；而 **Sierpiński 拓扑**与**三开集链**均返回 `isBoolean: false`（存在非闭开集，如 $\{1\}$，其边界点导致排中律与双重否定消去律同时失效）。一般地，有限拓扑 $\mathrm{Open}(X)$ 为布尔代数当且仅当其中所有开集皆为闭开集（即底层拓扑是若干平庸连通分支的不交并）。
+实测运行输出（Node.js v26）：
+
+```text
+Discrete {1,2}: adj=true, tNeg=true, bool=true
+Indiscrete {1,2}: adj=true, tNeg=true, bool=true
+Sierpinski {0,1}: adj=true, tNeg=true, bool=false
+Chain {1,2,3}: adj=true, tNeg=true, bool=false
+Indiscrete (32pts): adj=true, tNeg=true, bool=true
+Indiscrete (35pts): adj=true, tNeg=true, bool=true
+Sierpinski (35pts): adj=true, tNeg=true, bool=false
+```
+
+**运行结果分析**：全部七组测试的伴随律与三重否定恒等式均返回 `true`。其中**离散拓扑**与**平庸拓扑**（包括 32 点与 35 点平庸拓扑）均返回 `bool=true`，因为每个开集同时也是闭集；而 **Sierpiński 拓扑**、**三开集链**与 35 点非布尔拓扑均返回 `bool=false`，因为存在非闭开集使排中律与双重否定消去律同时失效。借助 `bigint` 位掩码，程序对任意大小的有限集合均不会遭遇有符号 32 位截断错误。一般地，有限拓扑 $\mathrm{Open}(X)$ 为布尔代数当且仅当其中所有开集皆为闭开集，即底层空间是若干平庸连通分支的不交并。
 
 ## 第 12 章
 
@@ -4363,7 +4498,7 @@ mkUserEither name age =
 -- mkUserVal "Ada" 28 == Success (User "Ada" 28)
 ```
 
-（注：`Validation e` 无法配备与此 `Applicative` 相容的 `Monad` 实例：若 `ap` 由 `(>>=)` 导出，则 `Failure e1 >>= k` 在没有 `a` 可传给 `k` 时只能立即短路返回 `Failure e1`，绝无可能得到 `Failure (e1 <> e2)`。）
+值得注意的是，对一般半群 `e` 而言，不存在统一的 `Semigroup e => Monad (Validation e)` 实例使其导出的 `ap` 与上述错误累积 `Applicative` 相容：一旦 `ap` 由 `(>>=)` 导出，`Failure e1 >>= k` 在没有 `a` 可传给 `k` 时只能立即短路返回 `Failure e1`，而在诸如日志列表等满足 `e1 <> e2 /= e1` 的半群中，这与累积结果 `Failure (e1 <> e2)` 直接矛盾。
 
 **(2)TypeScript 复数紧闭矩阵引擎、全 4 支 Pauli 隐形传态与自动断言：**
 

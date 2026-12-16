@@ -420,9 +420,9 @@ $$
 
 #### 例 12.17（紧闭弦图下的量子隐形传态协议与 ZX-演算）
 
-  在 $\mathbf{FHilb}$ 中，对单量子比特 $H = \mathbb{C}^2$ 取计算基 $\{|0\rangle, |1\rangle\}$（$H^* \cong H$）。杯 $\eta = |00\rangle + |11\rangle : \mathbb{C} \to H \otimes H$ 是最大纠缠 Bell 态 $|\Phi^+\rangle$，帽 $\varepsilon = \eta^\dagger = \langle 00| + \langle 11|$ 是 Bell 投影测量。
+  在 $\mathbf{FHilb}$ 中，对单量子比特 $H = \mathbb{C}^2$ 取计算基 $\{|0\rangle, |1\rangle\}$ 并认同 $H^* \cong H$。杯 $\eta = |00\rangle + |11\rangle : \mathbb{C} \to H \otimes H$ 是未归一化的最大纠缠 Bell 态 $\sqrt{2}\,|\Phi^+\rangle$，其归一化形式为 $|\Phi^+\rangle = \frac{1}{\sqrt{2}}\eta$；对偶的帽 $\varepsilon = \eta^\dagger = \langle 00| + \langle 11| : H \otimes H \to \mathbb{C}$ 则是未归一化的 Bell 态**效应**（即线性泛函 $\sqrt{2}\,\langle\Phi^+|$），经归一化后对应在 Bell 基中测得 $|\Phi^+\rangle$ 分支的后选择效应，而相应的正交投影算子为 $|\Phi^+\rangle\langle\Phi^+| = \frac{1}{2}\eta \circ \varepsilon$。
 
-  在**量子隐形传态**中，Alice 手持未知态 $|\psi\rangle : \mathbb{C} \to H$ 并与 Bob 共享归一化 Bell 态 $\frac{1}{\sqrt{2}}\eta$。Alice 实施 4 组 Bell 基联合测量，对应 4 个 Pauli 幺正门 $U_k \in \{I, X, Z, XZ\}$ 扭转的帽效应 $\frac{1}{\sqrt{2}}\varepsilon \circ (U_k \otimes \mathrm{id}_H)$。一旦测得结果 $k$（等概率 $1/4$），由蛇形等式，Bob 端状态立刻化为：
+  在**量子隐形传态**中，Alice 手持未知态 $|\psi\rangle : \mathbb{C} \to H$ 并与 Bob 共享归一化 Bell 态 $|\Phi^+\rangle = \frac{1}{\sqrt{2}}\eta$。Alice 实施 4 组 Bell 基联合投影测量，四个测量分支对应的归一化帽效应分别为 $\frac{1}{\sqrt{2}}\varepsilon \circ (U_k \otimes \mathrm{id}_H)$，其中 $U_k \in \{I, X, Z, XZ\}$ 为 Pauli 幺正门。一旦测得结果 $k$，由蛇形等式，Bob 端得到的未归一化分支态为：
   
 $$
 \begin{aligned}
@@ -431,7 +431,7 @@ $$
 \end{aligned}
 $$
 
-  Alice 经经典信道告知 2 比特结果 $k$，Bob 施加幺正校正 $U_k^\dagger$ 即精确还原 $U_k^\dagger U_k |\psi\rangle = |\psi\rangle$。进一步，在紧闭弦图上引入一对互补的 Frobenius 蜘蛛代数（绿 $Z$-蜘蛛与红 $X$-蜘蛛，参见第 15 章），可建立完备的**ZX-演算**，用作量子线路化简与纠错编译的形式系统，其核心重写规则汇总于表 12.1。
+  该向量范数的平方 $\bigl\|\tfrac{1}{2} U_k |\psi\rangle\bigr\|^2 = \tfrac{1}{4}$ 恰给出分支 $k$ 的 Born 测量概率，归一化后 Bob 端处于态 $U_k |\psi\rangle$。Alice 经经典信道告知 2 比特结果 $k$，Bob 施加幺正校正 $U_k^\dagger$ 即精确还原 $U_k^\dagger U_k |\psi\rangle = |\psi\rangle$。进一步，在紧闭弦图上引入一对互补的 Frobenius 蜘蛛代数（绿 $Z$-蜘蛛与红 $X$-蜘蛛，参见第 15 章），可建立完备的**ZX-演算**，用作量子线路化简与纠错编译的形式系统，其核心重写规则汇总于表 12.1。
 
   
   

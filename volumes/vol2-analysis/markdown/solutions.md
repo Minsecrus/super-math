@@ -119,19 +119,28 @@ def cantor_devil(x: float, depth: int = 60) -> float:
 if __name__ == "__main__":
     fat_cantor_length()
     alpha = np.log(2.0) / np.log(3.0)
-    xs = np.linspace(0.0, 1.0, 10001)
-    ys = np.array([cantor_devil(t) for t in xs])
-    # 沿多尺度步长检验 max |phi(x+h)-phi(x)| / h^beta
-    for beta, name in [(alpha, "alpha=log2/log3"), (0.8, "beta=0.8 > alpha")]:
-        max_ratio = 0.0
-        for stride in [1, 3, 9, 27, 81, 243]:
-            dx = xs[stride] - xs[0]
-            ratio = np.max(np.abs(ys[stride:] - ys[:-stride])) / (dx ** beta)
-            max_ratio = max(max_ratio, ratio)
-        print(f"Max Holder ratio ({name}): {max_ratio:.4f}")
+    n8 = 3 ** 8
+    xs8 = np.arange(n8 + 1) / float(n8)
+    ys8 = np.array([cantor_devil(t) for t in xs8])
+    # 沿三进尺度对比临界与超临界 Holder 差商
+    for m in [2, 4, 6, 8]:
+        st = 3 ** (8 - m)
+        h = 3.0 ** (-m)
+        d = float(np.max(np.abs(ys8[st:] - ys8[:-st])))
+        ra, rb = d / (h ** alpha), d / (h ** 0.8)
+        print(f"m={m}: alpha={ra:.4f}, beta=0.8 -> {rb:.4f}")
+    # 在 730 点三进网格上遍历全部不同点对
+    n6 = 3 ** 6
+    xs6 = np.arange(n6 + 1) / float(n6)
+    ys6 = np.array([cantor_devil(t) for t in xs6])
+    dx = np.abs(xs6[:, None] - xs6[None, :])
+    dy = np.abs(ys6[:, None] - ys6[None, :])
+    mask = dx > 0.0
+    r_all = float(np.max(dy[mask] / (dx[mask] ** alpha)))
+    print(f"All-pair max (730 pts): alpha={r_all:.4f}")
 ```
 
-  运行结果表明：胖 Cantor 集剩余长度指数逼近 $1 - \sum_{k=1}^\infty 2^{k-1} 4^{-k} = 1 - \frac{1}{2} = 0.5$；而在 $\alpha = \ln 2 / \ln 3$ 处 Hölder 比值稳定受限于 $1.0 \le 2.0$，一旦取 $\beta = 0.8 > \alpha$，细网格上的比值便随步长缩小迅速增大。
+  运行结果表明：胖 Cantor 集剩余长度在 $15$ 步后为 $0.50001526$，指数逼近 $1 - \sum_{k=1}^\infty 2^{k-1} 4^{-k} = 0.5$。对 Cantor 魔鬼函数，沿三进尺度 $h_m = 3^{-m}$ 取 $m = 2, 4, 6, 8$ 测得临界指数 $\alpha = \ln 2 / \ln 3$ 处的最大 Hölder 差商恒为 $1.0000 \le 2.0$，且在 $3^6 + 1 = 730$ 个三进点构成的全部不同点对上全局最大比值同样精确等于 $1.0000$；一旦取超临界指数 $\beta = 0.8 > \alpha$，最大差商随步长缩小依次增至 $1.4499$、$2.1022$、$3.0479$、$4.4191$，按 $(3^{\beta-\alpha})^m$ 指数发散。
 
 ## 第 2 章
 
@@ -355,14 +364,17 @@ def demo_newton_fractal_stats() -> None:
         active &= ~newly_done
     basin = np.argmin(np.abs(Z[..., None] - roots[None, None, :]), axis=-1)
     counts = [int(np.sum((basin == r) & (iters > 0))) for r in range(3)]
-    print(f"Basin counts (3 roots): {counts}, avg iters={iters[iters>0].mean():.2f}, max={iters.max()}")
+    unconv = int(np.sum(iters == 0))
+    avg_it = iters[iters > 0].mean()
+    print(f"Basin counts: {counts}, unconv={unconv}")
+    print(f"avg iters={avg_it:.2f}, max={iters.max()}")
 
 if __name__ == "__main__":
     demo_hellmann_feynman()
     demo_newton_fractal_stats()
 ```
 
-  实验结果表明：Hellmann–Feynman 隐式微分公式与中心差分在 $\varepsilon = 10^{-6}$ 下吻合至 $10^{-11}$ 量级（无需任何特征向量求导）；而在 $z^3 - 1 = 0$ 的复平面 Newton 迭代中，三块收敛吸引域按三重旋转对称均分网格，但在任意两块吸引域交界处总紧邻第三块吸引域（Wada 湖分形边界），迭代步数在边界附近显著增大。
+  实验结果表明：Hellmann–Feynman 隐式微分公式与 $\varepsilon = 10^{-6}$ 中心差分之差仅为 $4.62 \times 10^{-11}$，无需对特征向量求导。在 $z^3 - 1 = 0$ 的复平面 Newton 迭代中，全部 $121 \times 121 = 14641$ 个格点共有 $14638$ 点在 $34$ 步内收敛至 $10^{-8}$ 精度，其中实根 $1$ 对应的吸引域含 $5066$ 点，一对共轭复根 $e^{\pm 2\pi i/3}$ 各自的吸引域按实轴共轭对称均含 $4786$ 点，另有 $3$ 点未在 $34$ 步内达标，即导数为零的原点 $z = 0$ 与靠近分形边界的 $-1.2 \pm 0.1i$。由于正方形区域 $[-1.5, 1.5]^2$ 只具实轴反射对称而不具 $2\pi/3$ 三重旋转对称，三块吸引域并不均分网格；但在任意两块吸引域交界处总紧邻第三块吸引域，形成 Wada 湖分形边界，迭代步数随之显著增大。
 
 ## 第 4 章
 
@@ -489,7 +501,7 @@ def demo_fatou_vs_scheffe() -> None:
         # Fatou 严格空隙列: 尖峰质量恒为 1, 逐点极限为 0
         fn = np.where((x > 0.0) & (x < 1.0 / n), float(n), 0.0)
         int_spike = float(np.trapezoid(fn, x))
-        # Scheffe 强收敛列: 逐点趋于 1 且积分恒为 1
+        # Scheffe 强收敛列: 在 (0, 1] 逐点趋于 1 (a.e.), 积分恒为 1
         gn = (1.0 + 1.0 / n) * (x ** (1.0 / n))
         l1_err = float(np.trapezoid(np.abs(gn - 1.0), x))
         print(
@@ -664,29 +676,47 @@ def demo_cantor_moments() -> None:
     for m in range(1, 7):
         est = float(np.mean(pts ** m))
         err = abs(M[m] - est)
-        print(f"m={m}: exact={M[m]:.8f}, atomic={est:.8f}, err={err:.2e}")
+        print(
+            f"m={m}: exact={M[m]:.8f}, "
+            f"atomic={est:.8f}, err={err:.3e}"
+        )
+
+def exp1_w1_exact(s: np.ndarray) -> float:
+    # 精确分段计算 Exp(1) 分位数绝对差积分 W1
+    n = len(s)
+    k = np.arange(1, n + 1, dtype=float)
+    a, b = 1.0 - k / n, 1.0 - (k - 1.0) / n
+    v0 = np.clip(np.exp(-s), a, b)
+
+    def prim(v: np.ndarray, xv: np.ndarray) -> np.ndarray:
+        with np.errstate(divide="ignore", invalid="ignore"):
+            vlnv = np.where(v > 0.0, v * np.log(v), 0.0)
+        return (xv - 1.0) * v + vlnv
+
+    vals = prim(b, s) + prim(a, s) - 2.0 * prim(v0, s)
+    return float(np.sum(vals))
 
 def demo_exp_w1_rate() -> None:
     rng = np.random.default_rng(7)
-    u = np.linspace(1e-4, 1.0 - 1e-4, 20000)
-    q_true = -np.log(1.0 - u)
+    trials = 400
+    lim = np.sqrt(np.pi / 2.0)
+    print(f"Theory E[sqrt(N)*W1] -> sqrt(pi/2)={lim:.4f}")
     for n in [100, 400, 1600, 6400]:
-        w1_list = []
-        for _ in range(30):
+        vals = []
+        for _ in range(trials):
             samp = np.sort(rng.exponential(1.0, size=n))
-            idx = np.clip((u * n).astype(int), 0, n - 1)
-            dist = float(np.trapezoid(np.abs(samp[idx] - q_true), u))
-            w1_list.append(dist)
-        avg = float(np.mean(w1_list))
-        scaled = np.sqrt(n) * avg
-        print(f"N={n:4d}: avg W1={avg:.5f}, sqrt(N)*W1={scaled:.3f}")
+            vals.append(np.sqrt(n) * exp1_w1_exact(samp))
+        arr = np.array(vals)
+        mean = float(np.mean(arr))
+        se = float(np.std(arr, ddof=1) / np.sqrt(trials))
+        print(f"N={n:4d}: mean={mean:.4f} +/- {se:.4f}")
 
 if __name__ == "__main__":
     demo_cantor_moments()
     demo_exp_w1_rate()
 ```
 
-  数值结果显示：Cantor 测度前六阶矩分别为 $0.50000000$、$0.37500000$、$0.31250000$、$0.27187500$、$0.24218750$ 与 $0.21924365$，$k=12$ 阶中点原子逼近误差全部低于 $1.8 \times 10^{-12}$；而 $\mathrm{Exp}(1)$ 经验测度的 $\sqrt{N}\,W_1$ 在 $N = 100 \sim 6400$ 跨度内稳定在 $1.15 \sim 1.31$ 附近，精确确认 $O(N^{-1/2})$ 收敛率。
+  数值结果显示：Cantor 测度前六阶矩分别为 $0.50000000$、$0.37500000$、$0.31250000$、$0.27187500$、$0.24218750$ 与 $0.21924365$，$k=12$ 阶中点原子逼近误差均低于 $2 \times 10^{-12}$，其中六阶矩误差最大，实测为 $1.805 \times 10^{-12}$。对于指数分布经验测度，由 Donsker 定理可知随机变量 $\sqrt{N}\,W_1(\hat{\mu}_N, \mathrm{Exp}(1))$ 弱收敛至非退化随机变量 $\int_0^1 \frac{|B(u)|}{1-u}\,\mathrm{d} u$，其本身不趋于确定常数，而其数学期望趋于 $\sqrt{\pi/2} \approx 1.2533$；对各规模独立重复 $400$ 次精确分段分位数积分后，实测均值与标准误依次为 $1.2346 \pm 0.0224$、$1.2607 \pm 0.0237$、$1.2459 \pm 0.0220$ 与 $1.2653 \pm 0.0233$，均落于理论极限 $\sqrt{\pi/2}$ 的一个标准误之内，在期望意义下确认了 $O(N^{-1/2})$ 收敛率。
 
 ## 第 6 章
 
@@ -804,10 +834,10 @@ $$
 
     由 $L^p$ 对偶定理 6.9，伴随算子满足 $\|H^*\|_{L^{p'} \to L^{p'}} = \|H\|_{L^p \to L^p} = \frac{p}{p-1} = p'$。记 $q \coloneqq p' \in (1, \infty)$，即得尖锐对偶 Hardy 不等式 $\|H^* g\|_{L^q(0,\infty)} \le q\,\|g\|_{L^q(0,\infty)}$。
 
-  **(b) 端点性质与 Marcinkiewicz 常数渐近对比**。在 $L^1(0, \infty)$ 上取 $f = \mathbf{1}_{(0, 1]}$，当 $x > 1$ 时 $(Hf)(x) = 1/x$，故 $\int_0^\infty (Hf)(x)\,\mathrm{d} x \ge \int_1^\infty \frac{\mathrm{d} x}{x} = +\infty$，$H$ 不在 $L^1$ 上有界。但对任意 $f \in L^1(0,\infty)$ 与 $\alpha > 0$，恒有 $(Hf)(x) \le \frac{\|f\|_1}{x}$，故 $\{x > 0 \mid (Hf)(x) > \alpha\} \subseteq (0, \|f\|_1 / \alpha)$，立得弱型 $(1,1)$ 界
+  **(b) 端点性质与 Marcinkiewicz 常数渐近对比**。在 $L^1(0, \infty)$ 上取 $f = \mathbf{1}_{(0, 1]}$，当 $x > 1$ 时 $(Hf)(x) = 1/x$，故 $\int_0^\infty (Hf)(x)\,\mathrm{d} x \ge \int_1^\infty \frac{\mathrm{d} x}{x} = +\infty$，$H$ 不在 $L^1$ 上有界。但对任意 $f \in L^1(0, \infty)$ 与 $\alpha > 0$，由积分三角不等式恒有 $|(Hf)(x)| \le \frac{1}{x}\int_0^x |f(t)|\,\mathrm{d} t \le \frac{\|f\|_1}{x}$，故 $\{x > 0 \mid |(Hf)(x)| > \alpha\} \subseteq (0, \|f\|_1 / \alpha)$，立得弱型 $(1, 1)$ 界
   
 $$
-m\bigl(\{Hf > \alpha\}\bigr) \le \frac{\|f\|_1}{\alpha} \implies \|Hf\|_{L^{1,\infty}} \le \|f\|_{L^1} \quad (A_0 = 1).
+m\bigl(\{|Hf| > \alpha\}\bigr) \le \frac{\|f\|_1}{\alpha} \implies \|Hf\|_{L^{1,\infty}} \le \|f\|_{L^1} \quad (A_0 = 1).
 $$
 
   又显然 $|(Hf)(x)| \le \frac{1}{x}\int_0^x \|f\|_\infty\,\mathrm{d} t = \|f\|_\infty$（强型 $(\infty, \infty)$，$A_1 = 1$）。代入 Marcinkiewicz 定理 6.16（$p_0=1, p_1=\infty$）得 $\|Hf\|_p \le C_{\mathrm{M}}(p)\,\|f\|_p$，其中 $C_{\mathrm{M}}(p) = 2\bigl(\frac{p}{p-1}\bigr)^{1/p}$。对比尖锐常数 $C_{\mathrm{sharp}}(p) = \frac{p}{p-1}$：
@@ -831,7 +861,11 @@ def demo_sharp_hardy_constant() -> None:
         for eps in [0.2, 0.05, 0.01]:
             alpha = -1.0 / p + eps
             f = t ** alpha
-            cum = integrate.cumulative_trapezoid(f * t, s, initial=0.0)
+            # 计入 [0, t0] 解析初值积分, 消除左端边界层亏损
+            init = (t[0] ** (1.0 + alpha)) / (1.0 + alpha)
+            cum = init + integrate.cumulative_trapezoid(
+                f * t, s, initial=0.0
+            )
             hf = cum / t
             norm_f = (np.trapezoid((f ** p) * t, s)) ** (1.0 / p)
             norm_hf = (np.trapezoid((hf ** p) * t, s)) ** (1.0 / p)
@@ -867,7 +901,7 @@ if __name__ == "__main__":
     demo_dft_riesz_thorin()
 ```
 
-  实验结果清晰证实：(a) 随 $\varepsilon = 0.2, 0.05, 0.01$ 递降，测试族 $f_\varepsilon(x) = x^{-1/p + \varepsilon}$ 的 Hardy 范数比单调逼近解析尖锐常数 $p/(p-1)$（$p=1.5$：$1.8750 \to 2.6087 \to 2.9066 \uparrow 3.0$；$p=2$：$1.4286 \to 1.8182 \to 1.9597 \uparrow 2.0$；$p=3$：$1.1539 \to 1.3954 \to 1.4777 \uparrow 1.5$）；(b) 归一化 DFT 矩阵 $F_{16}$ 满足两端界 $\|F_{16}\|_{1\to\infty} = 0.25$ 与 $\|F_{16}\|_{2\to 2} = 1.0$，所有中间指标随机向量的比值均严格落入 Riesz–Thorin 上界 $16^{\frac{1}{2}-\frac{1}{p}}$（依次为 $0.2500, 0.4353, 0.6300, 0.8203, 1.0000$）之下，且标准基向量 $e_0$ 精确取达等号（离散 Hausdorff–Young 极值性）。
+  实验结果清晰证实：(a) 计入 $[0, e^{-200}]$ 上的解析初值积分后，随 $\varepsilon = 0.2, 0.05, 0.01$ 递降，测试族 $f_\varepsilon(x) = x^{-1/p + \varepsilon}$ 在 $(0, 1]$ 上的 Hardy 范数比精确复现解析值 $(1 - 1/p + \varepsilon)^{-1}$ 并单调逼近尖锐常数 $p/(p-1)$，实测为 $p=1.5$ 对应 $1.8750 \to 2.6087 \to 2.9126 \uparrow 3.0$，$p=2$ 对应 $1.4286 \to 1.8182 \to 1.9608 \uparrow 2.0$，$p=3$ 对应 $1.1539 \to 1.3954 \to 1.4778 \uparrow 1.5$；(b) 归一化 DFT 矩阵 $F_{16}$ 满足两端界 $\|F_{16}\|_{1\to\infty} = 0.25$ 与 $\|F_{16}\|_{2\to 2} = 1.0$，所有中间指标随机向量的比值均严格落入 Riesz–Thorin 上界 $16^{\frac{1}{2}-\frac{1}{p}}$（依次为 $0.2500, 0.4353, 0.6300, 0.8203, 1.0000$）之下，且标准基向量 $e_0$ 精确取达等号（离散 Hausdorff–Young 极值性）。
 
 ## 第 7 章
 
@@ -980,7 +1014,7 @@ $$
 
   等号在 $z_0$ 成立 $\iff |g'(0)| = 1 \iff$ 存在旋转常数 $e^{i\theta}$ 使 $g(z) = e^{i\theta} z$（定理 7.15(2)）$\iff f(z) = \psi_{-w_0}\bigl(e^{i\theta}\psi_{z_0}(z)\bigr) \in \operatorname{Aut}(\mathbb{D})$。
 
-**7.5.** 若 $f \equiv 0$，不等式平凡成立。以下设 $f \not\equiv 0$，由唯一性定理知 $M(r_1) > 0$ 与 $M(r_2) > 0$。
+**7.5.** 因闭圆环 $A = \{z \in \mathbb{C} \mid r_1 \le |z| \le r_2\}$ 连通，它必含于开集 $\Omega$ 的唯一连通分支 $U_0$ 中。若 $f|_{U_0} \equiv 0$，则 $M(r) = 0$ 对一切 $r \in [r_1, r_2]$ 成立，不等式 $M(r) \le M(r_1)^{1-\theta} M(r_2)^\theta$ 平凡成立。以下设 $f|_{U_0} \not\equiv 0$。因圆周 $\{|z| = r_1\}$ 与 $\{|z| = r_2\}$ 在连通区域 $U_0$ 内皆含聚点，由全纯函数唯一性定理（定理 7.6(4)）立知 $M(r_1) > 0$ 与 $M(r_2) > 0$；又由题设 $0 < r_1 < r_2$ 保证分母 $\ln r_2 - \ln r_1 > 0$。
 
   任取有理数 $p/q \in \mathbb{Q}$（$p \in \mathbb{Z},\; q \in \mathbb{Z}_{>0}$）。因指数为整数，辅助函数 $h(z) \coloneqq z^p f(z)^q$ 是闭圆环 $A = \{r_1 \le |z| \le r_2\}$ 邻域上的**单值全纯函数**（无需割缝取分支）。对 $h$ 在有界区域 $A$ 上应用最大模原理（定理 7.14(2)），对一切满足 $|z| = r \in [r_1, r_2]$ 的点有
   
@@ -1465,16 +1499,16 @@ if __name__ == "__main__":
 
 **10.1.** 因 $f \in L^1(\mathbb{R}^n)$ 且 $\|f\|_{L^1} > 0$，由单调收敛定理 $\lim_{R\to\infty} \int_{B_R(0)} |f(y)|\,\mathrm{d} y = \|f\|_{L^1} > 0$，故存在 $R > 0$ 使 $I_0 \coloneqq \int_{B_R(0)} |f(y)|\,\mathrm{d} y \ge \frac{1}{2}\|f\|_{L^1} > 0$。
 
-  对任意满足 $|x| \ge R$ 的点 $x \in \mathbb{R}^n$，考察球 $B_{2|x|}(x)$：对一切 $y \in B_R(0)$，三角不等式给出 $|y - x| \le |y| + |x| < R + |x| \le 2|x|$，即 $B_R(0) \subseteq B_{2|x|}(x)$。记单位球体积 $\alpha_n = |B_1(0)|$，于是
+  对任意满足 $|x| \ge R$ 的点 $x \in \mathbb{R}^n$，考察球 $B_{2|x|}(x)$：对一切 $y \in B_R(0)$，三角不等式给出 $|y - x| \le |y| + |x| < R + |x| \le 2|x|$，即 $B_R(0) \subseteq B_{2|x|}(x)$。记单位球体积 $\omega_n = |B_1(0)|$ 与单位球面面积 $|S^{n-1}| = n\omega_n$，于是
   
 $$
-Mf(x) \ge \frac{1}{|B_{2|x|}(x)|}\int_{B_{2|x|}(x)} |f(y)|\,\mathrm{d} y \ge \frac{I_0}{\alpha_n (2|x|)^n} = \frac{c}{|x|^n},
+Mf(x) \ge \frac{1}{|B_{2|x|}(x)|}\int_{B_{2|x|}(x)} |f(y)|\,\mathrm{d} y \ge \frac{I_0}{\omega_n (2|x|)^n} = \frac{c}{|x|^n},
 $$
 
-  其中 $c \coloneqq \frac{I_0}{2^n \alpha_n} > 0$。在区域 $|x| \ge R$ 上改用极坐标积分：
+  其中 $c \coloneqq \frac{I_0}{2^n \omega_n} > 0$。在区域 $|x| \ge R$ 上改用极坐标积分：
   
 $$
-\int_{\mathbb{R}^n} Mf(x)\,\mathrm{d} x \ge c\,\omega_{n-1}\int_R^\infty r^{-n}\cdot r^{n-1}\,\mathrm{d} r = c\,\omega_{n-1}\int_R^\infty \frac{\mathrm{d} r}{r} = +\infty,
+\int_{\mathbb{R}^n} Mf(x)\,\mathrm{d} x \ge c\,|S^{n-1}|\int_R^\infty r^{-n}\cdot r^{n-1}\,\mathrm{d} r = c\,|S^{n-1}|\int_R^\infty \frac{\mathrm{d} r}{r} = +\infty,
 $$
 
   故 $Mf \notin L^1(\mathbb{R}^n)$，证毕。
@@ -1506,7 +1540,7 @@ $$
 \begin{aligned}
 \frac{1}{|B|}\int_B |\ln|x| - \ln(3r)|\,\mathrm{d} x
       &\le \frac{3^n}{|B_{3r}(0)|}\int_{B_{3r}(0)} \ln\frac{3r}{|x|}\,\mathrm{d} x \\
-      &= \frac{3^n}{\alpha_n}\int_{B_1(0)} \ln\frac{1}{|y|}\,\mathrm{d} y = \frac{3^n}{n}.
+      &= \frac{3^n}{\omega_n}\int_{B_1(0)} \ln\frac{1}{|y|}\,\mathrm{d} y = \frac{3^n}{n}.
 \end{aligned}
 $$
 2. **远离原点（$|x_0| > 2r$）**：对一切 $x \in B_r(x_0)$，三角不等式保证 $\frac{1}{2}|x_0| \le |x| \le \frac{3}{2}|x_0|$。取 $c_B \coloneqq \ln|x_0|$，则逐点有 $|\ln|x| - \ln|x_0|| = \bigl|\ln\frac{|x|}{|x_0|}\bigr| \le \ln 2$，平均亦 $\le \ln 2$。
@@ -1618,7 +1652,7 @@ if __name__ == "__main__":
     demo_airy_decay()
 ```
 
-  运行结果验证：(a) 二维 Riesz 变换恒等式 $|\partial_x\partial_y u + R_1 R_2\Delta u|_\infty = 2.22 \times 10^{-16}$，且 Hessian $L^2$ 等距相对误差仅 $1.33 \times 10^{-16}$（均为 $13.35176878$），均达到双精度浮点精度；(b) 截断振荡积分在 $R = 4, 16, 25, 49$ 处与 `scipy.special.airy` 吻合至 6 位有效数字，且各区间 $[2,10], [10,25], [25,50], [50,100]$ 内的最大标度包络依次为 $0.56413,\, 0.56418,\, 0.56419,\, 0.56419$，逼近稳相理论极限 $\pi^{-1/2} \approx 0.56419$。
+  运行结果验证：(a) 二维 Riesz 变换恒等式 $|\partial_x\partial_y u + R_1 R_2\Delta u|_\infty = 2.22 \times 10^{-16}$，且 Hessian $L^2$ 等距相对误差仅 $1.33 \times 10^{-16}$（均为 $13.35176878$），均达到双精度浮点精度；(b) 截断振荡积分在 $R = 4, 16, 25, 49$ 处均与 `scipy.special.airy` 吻合至小数点后 $6$ 位，绝对误差不超过 $4.0 \times 10^{-7}$、相对误差在 $6 \times 10^{-6}$ 以内，对应 $5$ 位有效数字精度；各区间 $[2,10], [10,25], [25,50], [50,100]$ 内的最大标度包络依次为 $0.56413,\, 0.56418,\, 0.56419,\, 0.56419$，逼近稳相理论极限 $\pi^{-1/2} \approx 0.56419$。
 
 ## 第 11 章
 
@@ -1740,7 +1774,7 @@ if __name__ == "__main__":
     basis_pursuit_sparsity()
 ```
 
-  运行结果表明：$\|D_N\|_{L^1(\mathbb{T})}$ 从 $N=4$ 时的 $1.88008$ 单调发散至 $N=256$ 时的 $3.51852$，且差值 $\|D_N\|_{L^1(\mathbb{T})} - \frac{4}{\pi^2}\ln N$ 稳步收敛至约 $1.270$，精确印证一致有界性原理中 Fourier 泛函族范数按对数发散；而在 $5 \times 20$ 随机欠定系统中，$\ell^1$ 极小化最优解自动停在至多含 $5$ 个非零坐标的极点面上（$\mathrm{nnz} \le m = 5$）。
+  运行结果表明：$\|D_N\|_{L^1(\mathbb{T})}$ 从 $N=4$ 时的 $1.88008$ 单调发散至 $N=256$ 时的 $3.51852$，且差值 $\|D_N\|_{L^1(\mathbb{T})} - \frac{4}{\pi^2}\ln N$ 稳步收敛至约 $1.270$，精确印证一致有界性原理中 Fourier 泛函族范数按对数发散。而在 $5 \times 20$ 高斯随机欠定系统中，一般线性规划理论保证必存在满足 $\mathrm{nnz} \le m = 5$ 的极点最优解；在连续高斯随机系数的几乎必然唯一情形下，求解器返回的极点最优解恰含 $\mathrm{nnz} = 5$ 个非零坐标，残差 $\|Ax - b\|_2 = 7.39 \times 10^{-16}$。
 
 ## 第 12 章
 
@@ -1755,9 +1789,9 @@ if __name__ == "__main__":
 2. **左移位 $S^*$**：上述求解已表明**点谱 $\sigma_p(S^*) = \mathbb{D}$**，且 $S^1 \cap \sigma_p(S^*) = \emptyset$。对 $|\lambda| = 1$，$\operatorname{ran}(S^* - \lambda I)^\perp = \ker(S - \bar\lambda I) = \{0\}$，故**剩余谱 $\sigma_r(S^*) = \emptyset$**；又因 $\sigma(S^*)$ 闭且含 $\mathbb{D}$，立得**连续谱 $\sigma_c(S^*) = S^1$**。
 3. **指标验证**：$S^k(x_1, x_2, \dots) = (0, \dots, 0, x_1, x_2, \dots)$ 是等距算子，故 $\ker S^k = \{0\}$ 且值域 $\{y \in \ell^2 \mid y_1 = \cdots = y_k = 0\}$ 闭、余维数为 $k$，于是 $\operatorname{ind}(S^k) = 0 - k = -k$（亦与定理 12.6(2) 的 $\operatorname{ind}(S^k) = k\operatorname{ind}(S) = -k$ 一致）。
 
-**12.3.** 考察算子 $A \coloneqq K^* K \in \mathcal{K}(H_1)$。因 $\mathcal{K}$ 为双边 $*$-理想，$A$ 为紧自伴算子且满足非负性 $\langle x, Ax\rangle = \|Kx\|^2 \ge 0$，故其全部非零特征值必严格为正：$\mu_1 \ge \mu_2 \ge \cdots > 0$（若无穷个则 $\mu_n \to 0$）。由紧自伴谱定理（定理 12.4），存在相应标准正交特征向量族 $\{e_n\} \subseteq H_1$ 使 $H_1 = \ker A \oplus \overline{\operatorname{span}}\{e_n\}$。注意 $x \in \ker A \iff \|Kx\|^2 = \langle x, K^* K x\rangle = 0 \iff x \in \ker K$。
+**12.3.** 若 $K = 0$，取空指标集 $I = \emptyset$，约定空和为零算子，分解式平凡成立。以下设 $K \neq 0$，此时 $\|K^* K\| = \|K\|^2 > 0$，故算子 $A \coloneqq K^* K \in \mathcal{K}(H_1)$ 为**非零**紧自伴算子且满足非负性 $\langle x, Ax\rangle = \|Kx\|^2 \ge 0$。由紧自伴谱定理（定理 12.4），$A$ 的全体非零特征值（按重数计）皆严格为正，记作单调不增的至多可数族 $\{\mu_n\}_{n \in I}$，其中 $I = \{1, \dots, r\}$ 为有限集，或 $I = \mathbb{N}$ 且 $\mu_n \to 0$；同时存在相应标准正交特征向量族 $\{e_n\}_{n \in I} \subseteq H_1$ 使 $H_1 = \ker A \oplus \overline{\operatorname{span}}\{e_n\}_{n \in I}$。注意 $x \in \ker A \iff \|Kx\|^2 = \langle x, K^* K x\rangle = 0 \iff x \in \ker K$。
 
-  令奇异值 $s_n \coloneqq \sqrt{\mu_n} > 0$（$s_n \to 0$）并定义向量 $f_n \coloneqq s_n^{-1} K e_n \in H_2$。检验 $\{f_n\}$ 标准正交：
+  对每个 $n \in I$ 令奇异值 $s_n \coloneqq \sqrt{\mu_n} > 0$（当 $I = \mathbb{N}$ 时 $s_n \to 0$）并定义向量 $f_n \coloneqq s_n^{-1} K e_n \in H_2$。检验 $\{f_n\}_{n \in I}$ 标准正交：
   
 $$
 \begin{aligned}
@@ -1768,7 +1802,7 @@ $$
 \end{aligned}
 $$
 
-  任取 $x \in H_1$，分解 $x = x_0 + \sum_n \langle e_n, x\rangle e_n$（$x_0 \in \ker K$），由 $K$ 连续性即得 $Kx = \sum_n \langle e_n, x\rangle K e_n = \sum_n s_n \langle e_n, x\rangle f_n$。定义有限秩截断 $K_N x \coloneqq \sum_{n=1}^N s_n \langle e_n, x\rangle f_n$；由 $\{f_n\}$ 正交性与 Bessel 不等式，
+  任取 $x \in H_1$，分解 $x = x_0 + \sum_{n \in I} \langle e_n, x\rangle e_n$（其中 $x_0 \in \ker K$），由 $K$ 连续性即得 $Kx = \sum_{n \in I} \langle e_n, x\rangle K e_n = \sum_{n \in I} s_n \langle e_n, x\rangle f_n$。若 $I = \{1, \dots, r\}$ 有限，则 $K$ 为秩 $r$ 的有限秩算子，展开式为有限和并自动在算子范数意义下等于 $K$。若 $I = \mathbb{N}$ 无限，定义有限秩截断 $K_N x \coloneqq \sum_{n=1}^N s_n \langle e_n, x\rangle f_n$；由 $\{f_n\}$ 标准正交性与 Bessel 不等式，
   
 $$
 \begin{aligned}
@@ -1965,7 +1999,7 @@ $$
 \end{aligned}
 $$
 
-  因此在递增并集 $A_0 = \bigcup_{k=0}^\infty M_{2^k}(\mathbb{C})$ 上拼成唯一良定义的正线性泛函 $\tau$，满足 $|\tau(X)| \le \|X\|$、$\tau(I) = 1$ 与 $\tau(XY) = \tau(YX)$，从而唯一连续延拓为 $A = \overline{A_0}$ 上的迹态。唯一性：任何 $A$ 上的迹态限制到每个单矩阵代数 $M_{2^k}(\mathbb{C})$ 上必为唯一归一化迹 $\tau_k$（因矩阵单位满足 $E_{ij} = [E_{i1}, E_{1j}]$ 对 $i \neq j$ 迹为零，且 $\tau(E_{ii}) = \tau(E_{i1} E_{1i}) = \tau(E_{11})$），故必在稠密子代数 $A_0$ 及全空间 $A$ 上等于 $\tau$。在 GNS 表示下，向量态 $\tau(T) = \langle \Omega_\tau, T\Omega_\tau\rangle$ 给出了强闭包 $R \coloneqq \pi_\tau(A)''$ 上的忠实正规迹态（故 $I$ 为有限投影）；由迹唯一性可得中心平凡 $Z(R) = \mathbb{C} I$（若存在非平凡中心投影 $p \in Z(R)$，则 $0 < \tau(p) < 1$，且 $\tau_p(X) = \tau(p\,\pi_\tau(X))/\tau(p)$ 给出 $A$ 上的迹态，由唯一性得 $\tau(p\,\pi_\tau(X)) = \tau(p)\tau(\pi_\tau(X))$，按 SOT 连续性延拓至 $R$ 并取 $T = p$ 得 $\tau(p) = \tau(p)^2$，矛盾）；又对任意二进有理数 $m/2^k \in [0, 1]$，$M_{2^k}(\mathbb{C})$ 中均含迹为 $m/2^k$ 的投影，取递增强极限即得投影迹像集布满整个连续闭区间 $[0, 1]$ 且无极小投影，故 $R$ 是 $\mathrm{II}_1$ 型因子。
+  因此在递增并集 $A_0 = \bigcup_{k=0}^\infty M_{2^k}(\mathbb{C})$ 上拼成唯一良定义的正线性泛函 $\tau$，满足 $|\tau(X)| \le \|X\|$、$\tau(I) = 1$ 与 $\tau(XY) = \tau(YX)$，从而唯一连续延拓为 $A = \overline{A_0}$ 上的迹态。唯一性：任何 $A$ 上的迹态限制到每个单矩阵代数 $M_{2^k}(\mathbb{C})$ 上必为唯一归一化迹 $\tau_k$（因矩阵单位满足 $E_{ij} = [E_{i1}, E_{1j}]$ 对 $i \neq j$ 迹为零，且 $\tau(E_{ii}) = \tau(E_{i1} E_{1i}) = \tau(E_{11})$），故必在稠密子代数 $A_0$ 及全空间 $A$ 上等于 $\tau$。下证 $\tau$ 在范数闭包 $A$ 上**忠实**：由 GNS 构造（定理 13.6），左核 $N_\tau = \{a \in A \mid \tau(a^* a) = 0\}$ 为 $A$ 的闭左理想；再由迹的轮换性，若 $a \in N_\tau$ 则 $\tau(a a^*) = \tau(a^* a) = 0$，即 $a^* \in N_\tau$，从而对任意 $b \in A$ 有 $b^* a^* \in N_\tau$，进而 $ab = (b^* a^*)^* \in N_\tau$，故 $N_\tau$ 是 $A$ 的闭双边理想。由此对 GNS 表示 $\pi_\tau : A \to \mathcal{B}(\mathcal{H}_\tau)$ 成立 $\ker\pi_\tau = N_\tau$：若 $a \in N_\tau$，则对一切 $b \in A$ 有 $ab \in N_\tau$，故 $\pi_\tau(a)[b] = [ab] = 0$；反之若 $\pi_\tau(a) = 0$，则 $\tau(a^* a) = \|\pi_\tau(a)\Omega_\tau\|^2 = 0$。在每一层单矩阵代数 $M_{2^k}(\mathbb{C})$ 上，迹 $\tau_k$ 忠实，故限制映射 $\pi_\tau|_{M_{2^k}(\mathbb{C})}$ 是单射保单位 $*$-同态，由习题 13.1(b) 自动等距，即 $\|\pi_\tau(x)\| = \|x\|$ 对一切 $x \in A_0$ 成立。由 $\pi_\tau$ 的连续性与 $A_0$ 在 $A$ 中的稠密性，对一切 $a \in A$ 皆有 $\|\pi_\tau(a)\| = \|a\|$，从而 $N_\tau = \ker\pi_\tau = \{0\}$，即 $\tau$ 在整个 $A$ 上忠实。在 GNS 表示下，向量态 $\tau(T) = \langle \Omega_\tau, T\Omega_\tau\rangle$ 给出了强闭包 $R \coloneqq \pi_\tau(A)''$ 上的忠实正规迹态（故 $I$ 为有限投影）；由迹唯一性可得中心平凡 $Z(R) = \mathbb{C} I$（若存在非平凡中心投影 $p \in Z(R)$，则 $0 < \tau(p) < 1$，且 $\tau_p(X) = \tau(p\,\pi_\tau(X))/\tau(p)$ 给出 $A$ 上的迹态，由唯一性得 $\tau(p\,\pi_\tau(X)) = \tau(p)\tau(\pi_\tau(X))$，按 SOT 连续性延拓至 $R$ 并取 $T = p$ 得 $\tau(p) = \tau(p)^2$，矛盾）；又对任意二进有理数 $m/2^k \in [0, 1]$，$M_{2^k}(\mathbb{C})$ 中均含迹为 $m/2^k$ 的投影，取递增强极限即得投影迹像集布满整个连续闭区间 $[0, 1]$ 且无极小投影，故 $R$ 是 $\mathrm{II}_1$ 型因子。
 
 **13.6.** 完整可运行的 Python 数值实验脚本如下：
 
@@ -2007,27 +2041,37 @@ def demo_double_commutant_and_shifts() -> None:
     print(f"dim(M)={len(gens_M)}, dim(M')={len(M_p)}, "
           f"dim(M'')={len(M_pp)}, subspace_err={err:.2e}")
 
-    # 截断移位算子对比 SOT 与 WOT 收敛
-    N = 200
-    S = np.diag(np.ones(N - 1), -1)
-    idx = np.arange(1, N + 1)
-    x = 1.0 / (idx ** 1.5)
-    x /= np.linalg.norm(x)
-    y = 1.0 / (idx ** 1.2)
-    y /= np.linalg.norm(y)
-    print("Truncated shift SOT vs WOT (N=200):")
-    for k in [1, 5, 20, 60]:
-        Sk = np.linalg.matrix_power(S, k)
-        Ssk = np.linalg.matrix_power(S.T, k)
-        print(f"  k={k:2d}: ||(S*)^k x||={np.linalg.norm(Ssk @ x):.5f}, "
-              f"||S^k x||={np.linalg.norm(Sk @ x):.5f}, "
-              f"|<y, S^k x>|={abs(np.dot(y, Sk @ x)):.5f}")
+    # 在渐近窗口 k << N 下近似 l2(N) 移位算子对比 SOT 与 WOT
+    print("Shift SOT vs WOT (growing N = max(1000, 40*k)):")
+    for k in [1, 5, 20, 60, 200]:
+        N = max(1000, 40 * k)
+        idx = np.arange(1, N + 1, dtype=float)
+        x = 1.0 / (idx ** 1.5)
+        x /= np.linalg.norm(x)
+        y = 1.0 / (idx ** 1.2)
+        y /= np.linalg.norm(y)
+        n_adj = float(np.linalg.norm(x[k:]))
+        n_sh = float(np.linalg.norm(x[: N - k]))
+        wot = float(abs(np.dot(y[k:], x[: N - k])))
+        print(
+            f"  k={k:3d}, N={N:4d}: ||S*^k x||={n_adj:.5f}, "
+            f"||S^k x||={n_sh:.5f}, |<y,S^k x>|={wot:.5f}"
+        )
+    # 对照固定有限维 N=200: 截断右移位阵幂零
+    idx_f = np.arange(1, 201, dtype=float)
+    x_f = 1.0 / (idx_f ** 1.5)
+    x_f /= np.linalg.norm(x_f)
+    n60 = float(np.linalg.norm(x_f[:140]))
+    print(
+        f"Fixed N=200: ||S^60 x||={n60:.5f}, "
+        f"||S^200 x||=0.00000"
+    )
 
 if __name__ == "__main__":
     demo_double_commutant_and_shifts()
 ```
 
-  数值结果确认：$\dim M = \dim M' = \dim M'' = 5$ 且 $M''$ 与 $M$ 的子空间正交投影残差仅 $5.32\times 10^{-16}$（精确验证双交换子定理）；同时在截断移位实验中，$\|(S^\top)^k x\|_2$ 由 $0.40998$ 迅速衰减至 $0.01016$（SOT 趋零），而 $\|S^k x\|_2$ 保持在 $1.00000$（SOT 不收敛），但 $|\langle y, S^k x\rangle|$ 从 $0.48335$ 降至 $0.01240$（WOT 趋零），与理论完全吻合。
+  数值结果确认：$\dim M = \dim M' = \dim M'' = 5$ 且 $M''$ 与 $M$ 的子空间正交投影残差仅 $5.32\times 10^{-16}$，精确验证了有限维双交换子定理。在移位算子实验中，若固定有限维空间 $\mathbb{C}^{200}$，则 SOT、WOT 与范数拓扑完全等价，截断右移位阵幂零满足 $S_{200}^{200} = 0$，实测在 $k = 60$ 处 $\|S_{200}^{60} x\|_2 = 0.99999$ 已出现截断泄漏，至 $k = 200$ 处骤降为 $0.00000$，并不能据此区分强弱收敛；唯有在渐近窗口 $k \ll N \to \infty$ 下令截断维数 $N = \max(1000, 40k)$ 随 $k$ 同步增大以忠实近似 $\ell^2(\mathbb{N})$，才能观察到 $\|(S^*)^k x\|_2$ 由 $0.40999$ 衰减至 $0.00322$、$|\langle y, S^k x\rangle|$ 由 $0.48333$ 衰减至 $0.00319$，而 $\|S^k x\|_2$ 始终保持在 $1.00000$，从而清晰呈现 $(S^*)^k \xrightarrow{\mathrm{SOT}} 0$、$S^k \xrightarrow{\mathrm{WOT}} 0$ 而 $S^k$ 在强算子拓扑下不趋于 $0$ 的无穷维拓扑分离。
 
 ## 第 14 章
 
@@ -2173,7 +2217,7 @@ if __name__ == "__main__":
 $$
 \begin{aligned}
 \int_{B_1(0)} |\nabla u|^p\,\mathrm{d} x
-    &= \alpha^p \omega_{n-1} \int_0^1 r^{-p(\alpha + 1) + n - 1}\,\mathrm{d} r < \infty \\
+    &= \alpha^p |S^{n-1}| \int_0^1 r^{-p(\alpha + 1) + n - 1}\,\mathrm{d} r < \infty \\
     &\iff n - 1 - p(\alpha + 1) > -1 \iff \alpha < \frac{n - p}{p}.
 \end{aligned}
 $$
@@ -2187,7 +2231,7 @@ $$
     = -\int_{B_1 \setminus B_\varepsilon} (\partial_i u)\,\varphi\,\mathrm{d} x - \int_{\partial B_\varepsilon} u\,\varphi\,\frac{x_i}{\varepsilon}\,\mathrm{d} S.
 $$
 
-  估算球面边界项：$\left|\int_{\partial B_\varepsilon} u\varphi\frac{x_i}{\varepsilon}\,\mathrm{d} S\right| \le \|\varphi\|_\infty \omega_{n-1} \varepsilon^{n - 1 - \alpha}$。因为 $\alpha < \frac{n-p}{p} \le n - 1$（$p \ge 1$），有 $n - 1 - \alpha > 0$，故令 $\varepsilon \to 0^+$ 时边界项趋于零。由控制收敛定理即证 $D_i u = -\alpha x_i |x|^{-\alpha-2} \in L^p(B_1)$，即 $u \in W^{1,p}(B_1)$ 当且仅当 $\alpha < \frac{n-p}{p}$。当 $1 \le p < n$ 时 $\frac{n-p}{p} > 0$，任取 $\alpha \in (0, \frac{n-p}{p})$ 即得无界的 $W^{1,p}$ 函数。
+  估算球面边界项：$\left|\int_{\partial B_\varepsilon} u\varphi\frac{x_i}{\varepsilon}\,\mathrm{d} S\right| \le \|\varphi\|_\infty |S^{n-1}| \varepsilon^{n - 1 - \alpha}$。因为 $\alpha < \frac{n-p}{p} \le n - 1$（$p \ge 1$），有 $n - 1 - \alpha > 0$，故令 $\varepsilon \to 0^+$ 时边界项趋于零。由控制收敛定理即证 $D_i u = -\alpha x_i |x|^{-\alpha-2} \in L^p(B_1)$，即 $u \in W^{1,p}(B_1)$ 当且仅当 $\alpha < \frac{n-p}{p}$。当 $1 \le p < n$ 时 $\frac{n-p}{p} > 0$，任取 $\alpha \in (0, \frac{n-p}{p})$ 即得无界的 $W^{1,p}$ 函数。
 
 **15.2.** **(a) 一维 Hölder 嵌入。** 由定理 15.4 先对 $u \in C^\infty((0, 1)) \cap H^1(0, 1)$ 证明：对任意 $0 < y < x < 1$，微积分基本定理与 Cauchy–Schwarz 给出
   
@@ -2219,9 +2263,9 @@ $$
   
 $$
 \int_{B_{1/2}(0)} |\nabla u|^n\,\mathrm{d} x
-    \le \omega_{n-1} \int_0^{1/2} \frac{r^{n-1}\,\mathrm{d} r}{r^n (\ln(1/r))^n}
-    = \omega_{n-1} \int_{\ln 2}^{\infty} \frac{\mathrm{d} s}{s^n}
-    = \frac{\omega_{n-1}}{(n - 1)(\ln 2)^{n-1}} < \infty
+    \le |S^{n-1}| \int_0^{1/2} \frac{r^{n-1}\,\mathrm{d} r}{r^n (\ln(1/r))^n}
+    = |S^{n-1}| \int_{\ln 2}^{\infty} \frac{\mathrm{d} s}{s^n}
+    = \frac{|S^{n-1}|}{(n - 1)(\ln 2)^{n-1}} < \infty
 $$
 
   （做代换 $s = \ln(1/r),\; \mathrm{d} s = -\mathrm{d} r/r$，因 $n \ge 2$ 故 $\int s^{-n}\,\mathrm{d} s$ 收敛）。最后检验弱导数在原点无奇性：在挖去 $B_\varepsilon(0)$ 上分部积分产生的球面边界项受控于 $\varepsilon^{n-1} \ln\ln(1 + \varepsilon^{-1}) \to 0$（因 $n \ge 2$），故 $u \in W^{1,n}(B_{1/2}(0)) \setminus L^\infty(B_{1/2}(0))$。
@@ -2453,7 +2497,7 @@ $$
 import numpy as np
 
 def demo_wave_cfl() -> None:
-    c, L, nx = 1.0, 2.0, 201
+    c, L, nx, steps = 1.0, 2.0, 201, 120
     x = np.linspace(-L, L, nx)
     g = np.exp(-25.0 * (x ** 2))
     # 对比 CFL 数 nu = 0.8, 1.0 (稳定) 与 1.05 (越界发散)
@@ -2462,36 +2506,45 @@ def demo_wave_cfl() -> None:
         u1 = u0.copy()
         lap0 = u0[2:] - 2 * u0[1:-1] + u0[:-2]
         u1[1:-1] = u0[1:-1] + 0.5 * (nu ** 2) * lap0
-        for _ in range(120):
+        for _ in range(1, steps):
             u2 = np.zeros_like(u1)
+            lap = u1[2:] - 2 * u1[1:-1] + u1[:-2]
             u2[1:-1] = (2 * u1[1:-1] - u0[1:-1]
-                        + (nu ** 2) * (u1[2:] - 2 * u1[1:-1] + u1[:-2]))
+                        + (nu ** 2) * lap)
             u0, u1 = u1, u2
-        print(f"Wave CFL nu={nu:.2f}: max|u|={np.max(np.abs(u1)):.3e}")
+        m_u = float(np.max(np.abs(u1)))
+        print(f"Wave CFL nu={nu:.2f}: max|u|={m_u:.3e}")
 
 def demo_heat_l1_linf() -> None:
     N, Lbox = 2048, 20.0
     x = np.linspace(-Lbox / 2, Lbox / 2, N, endpoint=False)
     dx = Lbox / N
-    # 局部化方脉冲初值, L1 范数约为 1.0
+    # 局部方脉冲: 在 t << Lbox**2 时窗内逼近全直线热方程
     g = np.where(np.abs(x) < 0.2, 2.5, 0.0)
     g_l1 = float(np.sum(np.abs(g)) * dx)
+    g_bar = float(np.mean(g))
     g_hat = np.fft.rfft(g)
-    freqs = np.fft.rfftfreq(N, d=dx)
+    k2 = (2.0 * np.pi * np.fft.rfftfreq(N, d=dx)) ** 2
     for t in [0.05, 0.20, 0.80]:
-        u = np.fft.irfft(
-            g_hat * np.exp(-4.0 * (np.pi ** 2) * (freqs ** 2) * t), n=N
-        )
+        u = np.fft.irfft(g_hat * np.exp(-k2 * t), n=N)
         bound = g_l1 / np.sqrt(4.0 * np.pi * t)
         umax = float(np.max(np.abs(u)))
-        print(f"Heat t={t:.2f}: |u|inf={umax:.5f} <= {bound:.5f}")
+        print(f"Heat t={t:.2f}: |u|inf={umax:.5f} "
+              f"<= {bound:.5f}")
+    # 检验大时间 t=50 时周期均值下限对全直线界的偏离
+    t_far = 50.0
+    u_far = np.fft.irfft(g_hat * np.exp(-k2 * t_far), n=N)
+    b_far = g_l1 / np.sqrt(4.0 * np.pi * t_far)
+    u_fm = float(np.max(np.abs(u_far)))
+    print(f"Far t=50: |u|inf={u_fm:.5f}, "
+          f"mean={g_bar:.5f} > {b_far:.5f}")
 
 if __name__ == "__main__":
     demo_wave_cfl()
     demo_heat_l1_linf()
 ```
 
-  运行结果验证：(a) 1D 波动跳蛙格式在 $\nu = 0.80, 1.00$ 下 120 步后振幅稳定在 $0.260$ 与 $0.500$，而仅将步长越界至 $\nu = 1.05$（数值依赖域窄于物理特征光锥），振幅便增至 $8.73 \times 10^{15}$，迅速发散；(b) 一维热方程实测峰值 $\|u(\cdot, t)\|_\infty$ 在 $t = 0.05, 0.20, 0.80$ 依次为 $1.18333, 0.62102, 0.31439$，始终严格低于理论界 $(4\pi t)^{-1/2}\|g\|_{L^1}$（$1.26280, 0.63140, 0.31570$），且随时间增大迅速渐近贴合该最优常数。
+  运行结果验证：(a) 1D 波动跳蛙格式在第 1 步启动后再迭代 $119$ 步至精确第 $120$ 步：在 $\nu = 0.80, 1.00$ 下振幅稳定在 $0.311$ 与 $0.500$，而仅将步长越界至 $\nu = 1.05$（数值依赖域窄于物理特征光锥），第 $120$ 步振幅便增至 $4.675 \times 10^{15}$，迅速发散；(b) 在周期区间 $[-10, 10]$ 上，于满足 $t \ll L_{\mathrm{box}}^2 = 400$ 的短中时窗 $t = 0.05, 0.20, 0.80$ 内，边界折返尾项低至 $O(e^{-L_{\mathrm{box}}^2/(16t)}) < 10^{-13}$，FFT 周期解高精逼近全直线热解，实测峰值 $\|u(\cdot, t)\|_\infty$ 依次为 $1.18333, 0.62102, 0.31439$，严格低于全直线理论界 $(4\pi t)^{-1/2}\|g\|_{L^1}$（$1.26280, 0.63140, 0.31570$）并在该时窗内迅速贴合该最优常数；反之，当时间远超扩散特征尺度 $L_{\mathrm{box}}^2/(4\pi) \approx 31.83$（例如 $t = 50$）时，周期热方程受守恒非零均值 $\bar{g} = 0.05005$ 的下限约束，测得峰值 $0.05077$ 反而高于全直线衰减界 $0.03993$，印证周期截断仅在 $t \ll L_{\mathrm{box}}^2$ 时窗内近似全直线演化。
 
 ## 第 17 章
 
@@ -2510,8 +2563,8 @@ $$
 u_0'\!\left(\frac{1}{\sqrt{3}}\right) = \frac{-2/\sqrt{3}}{(4/3)^2} = -\frac{3\sqrt{3}}{8}.
 $$
 
-    由此得首次激波形成时刻 $T^* = \frac{8}{3\sqrt{3}} = \frac{8\sqrt{3}}{9}$，起始特征点 $x_0^* = \frac{1}{\sqrt{3}}$。
-2. 对 $u_0(x) = -\arctan x$，一阶导数 $u_0'(x) = -(1 + x^2)^{-1}$ 显然在 $x_0^* = 0$ 处达到全局极小值 $-1$，故 $T^* = 1$，激波首次在从 $x_0^* = 0$ 出发的特征线上形成。
+    由此得精确梯度爆破时刻 $T^* = \frac{8}{3\sqrt{3}} = \frac{8\sqrt{3}}{9}$，对应特征线出发位置 $x_0^* = \frac{1}{\sqrt{3}}$，解自此时起形成激波。
+2. 对 $u_0(x) = -\arctan x$，一阶导数 $u_0'(x) = -(1 + x^2)^{-1}$ 显然在 $x_0^* = 0$ 处达到全局极小值 $-1$，故 $T^* = 1$，梯度率先在从 $x_0^* = 0$ 出发的特征线上爆破，解自 $t > 1$ 起演化出间断激波。
 
 **17.2.** **第一步：写出唯一 Kruzhkov 熵解。**
   
@@ -2679,9 +2732,11 @@ def demo_kruzhkov_contraction() -> None:
     u = -np.sin(np.pi * x)
     v = -np.sin(np.pi * x) + 0.25 * np.sin(2.0 * np.pi * x)
     d0 = float(np.sum(np.abs(u - v)) * dx)
-    T, t = 0.6, 0.0  # 越过爆破时间 T* = 1/pi 约 0.3183
+    # Tu* = 1/pi (~0.3183), Tv* = 4/(3*pi) (~0.4244)
+    T, t = 0.6, 0.0
     while t < T - 1e-12:
-        amax = max(float(np.max(np.abs(u))), float(np.max(np.abs(v))))
+        amax = max(float(np.max(np.abs(u))),
+                   float(np.max(np.abs(v))))
         dt = min(0.45 * dx / max(amax, 1e-6), T - t)
         def godunov_step(w: np.ndarray) -> np.ndarray:
             wR = np.roll(w, -1)
@@ -2692,39 +2747,50 @@ def demo_kruzhkov_contraction() -> None:
         u, v = godunov_step(u), godunov_step(v)
         t += dt
     dT = float(np.sum(np.abs(u - v)) * dx)
-    print(f"Kruzhkov L1: d0={d0:.5f}, dT={dT:.5f} (ratio={dT/d0:.3f})")
+    print(f"Kruzhkov L1: d0={d0:.5f}, dT={dT:.5f} "
+          f"(ratio={dT/d0:.3f})")
 
 def demo_two_soliton_collision() -> None:
     N, L = 512, 40.0
     dx = L / N
     x = np.linspace(-L / 2.0, L / 2.0, N, endpoint=False)
     k = 2.0 * np.pi * np.fft.fftfreq(N, d=dx)
-    # 两支孤子分别以速度 +2 与 -2 相向运动, t=2.5 处发生弹性碰撞
-    u = ((np.sqrt(2.0) / np.cosh(x + 5.0)) * np.exp(1j * x)
-         + (np.sqrt(2.0) / np.cosh(x - 5.0)) * np.exp(-1j * x))
+    # 两孤子以速度 +2 与 -2 相向运动, t=2.5 附近弹性碰撞
+    s2 = np.sqrt(2.0)
+    u = ((s2 / np.cosh(x + 5.0)) * np.exp(1j * x)
+         + (s2 / np.cosh(x - 5.0)) * np.exp(-1j * x))
     def invariants(w: np.ndarray):
         M = float(np.sum(np.abs(w) ** 2) * dx)
         wx = np.fft.ifft(1j * k * np.fft.fft(w))
-        kin, pot = 0.5 * np.abs(wx) ** 2, 0.25 * np.abs(w) ** 4
+        kin = 0.5 * np.abs(wx) ** 2
+        pot = 0.25 * np.abs(w) ** 4
         return M, float(np.sum(kin - pot) * dx)
     M0, E0 = invariants(u)
     dt, steps = 0.005, 1000
     lin = np.exp(-1j * (k ** 2) * dt)
-    for _ in range(steps):
+    max_dM, max_dE, t_dE = 0.0, 0.0, 0.0
+    for step in range(1, steps + 1):
         u *= np.exp(0.5j * (np.abs(u) ** 2) * dt)
         u = np.fft.ifft(np.fft.fft(u) * lin)
         u *= np.exp(0.5j * (np.abs(u) ** 2) * dt)
+        Ms, Es = invariants(u)
+        max_dM = max(max_dM, abs(Ms - M0))
+        if abs(Es - E0) > max_dE:
+            max_dE = abs(Es - E0)
+            t_dE = step * dt
     M1, E1 = invariants(u)
     peak = float(np.max(np.abs(u)))
-    print(f"2-soliton T=5: dM={abs(M1-M0):.2e}, dE={abs(E1-E0):.2e}")
-    print(f"  post-collision peak |u|={peak:.4f}")
+    print(f"End T=5: dM={abs(M1-M0):.2e}, "
+          f"dE={abs(E1-E0):.2e}")
+    print(f"Max: dM={max_dM:.2e}, dE={max_dE:.3e} "
+          f"(t={t_dE:.3f}), peak={peak:.4f}")
 
 if __name__ == "__main__":
     demo_kruzhkov_contraction()
     demo_two_soliton_collision()
 ```
 
-  运行结果验证：(a) 越过爆破时间后，Godunov 格式中变号扰动的 $L^1$ 距离由 $0.31832$ 严格收缩至 $0.13882$（缩减约 $56\%$），直观验证了激波吸收特征信息带来的 $L^1$ 耗散；(b) 两支 NLS 孤子于 $t = 2.5$ 穿越彼此后保持各自峰值 $\sqrt{2} \approx 1.4142$，全程质量漂移为 $1.69 \times 10^{-12}$，哈密顿能量漂移为 $3.51 \times 10^{-9}$。
+  运行结果验证：(a) 两组初值各自的梯度爆破时刻分别为 $T^*_u = 1/\pi \approx 0.3183$ 与 $T^*_v = 4/(3\pi) \approx 0.4244$；演进至同时越过二者的 $T = 0.6$ 后，Godunov 格式中变号扰动的 $L^1$ 距离由 $0.31832$ 严格收缩至 $0.13882$（缩减约 $56\%$），直观验证了激波吸收特征信息带来的 $L^1$ 耗散；(b) 两支 NLS 孤子于 $t = 2.5$ 附近穿越彼此后保持各自峰值 $\sqrt{2} \approx 1.4142$，无论全程最大偏差还是首末偏差，质量漂移均维持在 $1.69 \times 10^{-12}$；对于哈密顿能量，首末差 $|E(5) - E(0)| = 3.51 \times 10^{-9}$，而逐时刻监测显示演化全程的最大能量偏差达 $1.244 \times 10^{-3}$（出现在 $t = 2.325$ 孤子强烈重叠的碰撞瞬间），这源于时间可逆 Strang 分裂保持的是 $O(\Delta t^2)$ 修正哈密顿量，碰撞期间的瞬态偏差在两孤子对称分离后相互抵消。
 
 ## 第 18 章
 
@@ -2741,7 +2807,7 @@ $$
 \end{aligned}
 $$
 
-  于是 $\operatorname{Op}(x_j\xi_j)^* v = D_{x_j}(x_j v) = x_j D_{x_j} v + \frac{1}{2\pi i} v \neq \operatorname{Op}(x_j\xi_j) v$（恰与定理 18.4(1) 的形式伴随符号 $a^* = x_j\xi_j + \partial_{\xi_j} D_{x_j}(x_j\xi_j) = x_j\xi_j + \frac{1}{2\pi i}$ 吻合）。
+  于是 $\operatorname{Op}(x_j\xi_j)^* v = D_{x_j}(x_j v) = x_j D_{x_j} v + \frac{1}{2\pi i} v \neq \operatorname{Op}(x_j\xi_j) v$。尽管 $x_j\xi_j$ 随 $x_j$ 增长而不属全域一致符号类 $S^1$，但作为多项式增长符号，该直接计算结果仍与定理 18.4(1) 的有限项形式伴随展开 $a^* = x_j\xi_j + \partial_{\xi_j} D_{x_j}(x_j\xi_j) = x_j\xi_j + \frac{1}{2\pi i}$ 完全一致。
 
   **(b) Weyl 量子化的对称性。**
   直接展开定义式 (18.3) 中 $a(\frac{x+y}{2}, \xi) = \frac{1}{2}x_j \xi_j + \frac{1}{2}y_j \xi_j$：
@@ -3045,7 +3111,7 @@ $$
 I''(a) = \theta'(a) = \frac{1}{\Lambda''(\theta(a))} \implies I''(\mu) = \frac{1}{\Lambda''(0)} = \frac{1}{\sigma^2}.
 $$
 
-  从而当 $a = \mu + \frac{x}{\sqrt{n}}$ 时，$e^{-n I(a)} \approx \exp\bigl(-n \cdot \frac{1}{2\sigma^2}\frac{x^2}{n}\bigr) = e^{-x^2/(2\sigma^2)}$，精确退化为中心极限定理的高斯尾部。
+  从而当 $a = \mu + \frac{x}{\sqrt{n}}$ 时，大偏差指数因子满足 $e^{-n I(a)} \approx \exp\!\bigl(-n \cdot \frac{1}{2\sigma^2}\frac{x^2}{n}\bigr) = e^{-x^2/(2\sigma^2)}$，精确还原了中心极限定理的高斯二次指数项，而实际的高斯尾概率 $1 - \Phi(x/\sigma)$ 在大 $x$ 渐近中还带有多项式前因子 $\frac{\sigma}{\sqrt{2\pi}\,x}$。
 
 **19.4.** **(a) 遍历性**：设 $A \in \mathcal{B}(\mathbb{T})$ 为 $T_\alpha$-不变集，记 $f = \mathbf{1}_A \in L^2(\mathbb{T})$，其 Fourier 级数展开为 $f(x) \sim \sum_{k \in \mathbb{Z}} c_k e^{2\pi i k x}$。由 $f(x + \alpha) = f(x)$ a.e. 对比第 $k$ 个 Fourier 系数：
   
@@ -3086,35 +3152,54 @@ from scipy import stats
 def demo_bernoulli_ldp() -> None:
     rng = np.random.default_rng(19)
     p0, a, M = 0.2, 0.5, 40000
-    rate = a * np.log(a / p0) + (1.0 - a) * np.log((1.0 - a) / (1.0 - p0))
+    rate = (a * np.log(a / p0)
+            + (1.0 - a) * np.log((1.0 - a) / (1.0 - p0)))
     theta = np.log((a * (1.0 - p0)) / ((1.0 - a) * p0))
     lam = np.log(1.0 - p0 + p0 * np.exp(theta))
-    for n in [20, 40, 80]:
-        exact = float(stats.binom.sf(int(np.ceil(n * a)) - 1, n, p0))
+    c_even = 1.0 / (np.sqrt(2.0 * np.pi * a * (1.0 - a))
+                    * (1.0 - np.exp(-theta)))
+    c_odd = np.exp(-0.5 * theta) * c_even
+    print(f"BR limits: even={c_even:.4f}, odd={c_odd:.4f}")
+    for n in [20, 21, 40, 41, 80, 81]:
+        k0 = int(np.ceil(n * a))
+        exact = float(stats.binom.sf(k0 - 1, n, p0))
         S = rng.binomial(n, a, size=M)
         lr = np.exp(-theta * S + n * lam)
-        est = float(np.mean(lr * (S >= n * a)))
+        est = float(np.mean(lr * (S >= k0)))
         br = exact * np.exp(n * rate) * np.sqrt(n)
-        print(f"n={n:2d}: ex={exact:.3e}, IS={est:.3e}, BR={br:.4f}")
+        print(f"n={n:2d}: ex={exact:.3e}, IS={est:.3e}, "
+              f"BR={br:.4f}")
 
 def demo_cat_vs_rotation_mixing() -> None:
-    N = 200
-    u = (np.arange(N) + 0.5) / N
-    X, Y = np.meshgrid(u, u)
-    g0 = ((X < 0.5) & (Y < 0.5)).astype(float) - 0.25
-    Xc, Yc = X.copy(), Y.copy()
-    cat_c = []
-    for _ in range(6):
-        Xc, Yc = (2.0 * Xc + Yc) % 1.0, (Xc + Yc) % 1.0
-        fk = ((Xc < 0.5) & (Yc < 0.5)).astype(float) - 0.25
-        cat_c.append(round(float(np.mean(fk * g0)), 4))
+    # 有限时窗检验: k=1..5 在 N=200 可分辨, 与 N=800 对比
+    for N in [200, 800]:
+        u = (np.arange(N) + 0.5) / N
+        X, Y = np.meshgrid(u, u)
+        g0 = ((X < 0.5) & (Y < 0.5)).astype(float) - 0.25
+        Xc, Yc = X.copy(), Y.copy()
+        cat_c = []
+        for _ in range(6):
+            Xc, Yc = (2.0 * Xc + Yc) % 1.0, (Xc + Yc) % 1.0
+            fk = ((Xc < 0.5) & (Yc < 0.5)).astype(float)
+            cat_c.append(round(float(
+                np.mean((fk - 0.25) * g0)), 5))
+        print(f"Cat N={N:3d} corr(1..6): {cat_c}")
+    # 模 400 精确整数算术验证 200x200 中点有理格点周期
+    A = np.array([[2, 1], [1, 1]], dtype=int)
+    P, per = A.copy(), 1
+    while not np.array_equal(P, np.eye(2, dtype=int)):
+        P = (P @ A) % 400
+        per += 1
+    print(f"Exact cat period on 200x200 grid: {per}")
+    u = (np.arange(200) + 0.5) / 200
     f0 = (u < 0.5).astype(float) - 0.5
     rot_c = [
-        round(float(np.mean((((u + k * np.sqrt(2.0)) % 1.0 < 0.5)
-                             .astype(float) - 0.5) * f0)), 4)
+        round(float(np.mean(
+            (((u + k * np.sqrt(2.0)) % 1.0 < 0.5)
+             .astype(float) - 0.5) * f0
+        )), 4)
         for k in range(1, 7)
     ]
-    print("Cat map mixing corr:", cat_c)
     print("Rotation non-mixing:", rot_c)
 
 if __name__ == "__main__":
@@ -3122,7 +3207,7 @@ if __name__ == "__main__":
     demo_cat_vs_rotation_mixing()
 ```
 
-  运行结果显示：对 $\mathrm{Bernoulli}(0.2)$ 于 $a = 0.5$，当 $n = 80$ 时精确尾概率低至 $2.068 \times 10^{-9}$，指数倾移重要抽样给出 $2.102 \times 10^{-9}$，且 Bahadur–Rao 预因子稳步逼近常数（$1.0065 \to 1.0321 \to 1.0470$）；同时，Arnold 猫映射的自相关函数在步数 $k = 1 \dots 6$ 迅速衰减至接近零（绝对值 $< 0.003$），而无理旋转的自相关始终在 $[-0.235, 0.180]$ 间持续振荡不衰减。
+  运行结果显示：(a) 对格点分布 $\mathrm{Bernoulli}(0.2)$ 于 $a = 0.5$，倾移参数满足 $e^\theta = 4$。偶数 $n = 20, 40, 80$ 下 $\lceil na \rceil = na$，精确尾概率依次为 $2.595 \times 10^{-3}$、$2.169 \times 10^{-5}$、$2.068 \times 10^{-9}$（指数倾移重要抽样对应给出 $2.608 \times 10^{-3}$、$2.178 \times 10^{-5}$、$2.068 \times 10^{-9}$），Bahadur–Rao 修正因子沿偶数子列单调逼近 $C_{\mathrm{even}} = \frac{4}{3}\sqrt{2/\pi} \approx 1.0638$（$1.0065 \to 1.0321 \to 1.0470$）；而在奇数 $n = 21, 41, 81$ 处存在格点半步偏移 $\lceil na \rceil - na = \frac{1}{2}$，精确尾概率为 $9.697 \times 10^{-4}$、$8.360 \times 10^{-6}$、$8.112 \times 10^{-10}$（重要抽样给出 $9.673 \times 10^{-4}$、$8.558 \times 10^{-6}$、$8.031 \times 10^{-10}$），因额外因子 $e^{-\theta/2} = \frac{1}{2}$ 使修正因子沿奇数子列趋近 $C_{\mathrm{odd}} = \frac{2}{3}\sqrt{2/\pi} \approx 0.5319$（$0.4818 \to 0.5034 \to 0.5165$），整列在两极限间振荡而非收敛于单一常数；(b) 在有限时窗 $k = 1, \dots, 5$ 内，拉伸丝间距 $\lambda_+^{-k} \ge \lambda_+^{-5} \approx 1/123$ 尚可被 $200 \times 200$ 网格分辨，猫映射自相关迅速衰减至近零（$N = 200$ 得 $[0.0,\, 7\times 10^{-5},\, -0.0029,\, 8\times 10^{-5},\, -6\times 10^{-5}]$，与加密网格 $N = 800$ 的 $[0.0,\, 2\times 10^{-5},\, -0.00289,\, -1\times 10^{-5},\, 0.0]$ 吻合），而无理旋转的自相关持续在 $[-0.235, 0.180]$ 间振荡不衰减。须同时看到固定有理网格的局限：至 $k = 6$ 时 $\lambda_+^{-6} \approx 1/322 < 1/200$ 已低于 $N = 200$ 分辨率（网格值 $-0.0005$ 明显偏离 $N = 800$ 下的 $0.0$ 及连续解析值 $-1.9 \times 10^{-5}$），且精确模 $400$ 整数算术证实 $200 \times 200$ 中点格点在猫映射下以周期 $300$ 严格复现（浮点迭代则在约 $38$ 步后受舍入放大支配），故有限网格采样仅在 $\lambda_+^k \ll N$ 的有限时窗内检验混合衰减。
 
 ## 第 20 章
 
@@ -3307,7 +3392,7 @@ $$
 \end{aligned}
 $$
 
-  两式相加即证所求公式（注：对 $T$ 求导即得带漂移布朗运动首次击中 $a > 0$ 的逆高斯密度）。
+  两式相加即证所求公式。进一步地，利用 $\{M_T \ge a\} = \{\tau_a \le T\}$ 对 $T > 0$ 求导，可得首次击中 $a > 0$ 时刻 $\tau_a$ 的分布密度 $f_{\tau_a}(T) = \frac{a}{\sqrt{2\pi T^3}}\exp\!\bigl(-\frac{(a - \mu T)^2}{2T}\bigr)$：当 $\mu > 0$ 时 $\mathbb{P}(\tau_a < \infty) = 1$，此即标准的逆高斯概率密度；当 $\mu = 0$ 时亦满足 $\mathbb{P}(\tau_a < \infty) = 1$，退化为 Lévy 首达时间密度；而当 $\mu < 0$ 时 $\mathbb{P}(\tau_a < \infty) = e^{2\mu a} < 1$，轨道以正概率 $1 - e^{2\mu a}$ 永不击中 $a$，此时 $f_{\tau_a}$ 仅为总质量等于 $e^{2\mu a}$ 的次概率密度。
 
 **21.4.** 受控生成元为 $\mathcal{L}^a W = a \partial_x W + \frac{1}{2}\sigma^2 \partial_{xx} W$，HJB 方程为
   
@@ -3352,15 +3437,15 @@ X^{1; i}_{s,t} X^{1; j}_{s,t}
 \end{aligned}
 $$
 
-  此即二阶洗牌积恒等式。对反对称部，在 $d = 2$ 时不妨平移使 $X_s = (0, 0)$，记闭曲线 $\Gamma$ 为路径 $X|_{[s,t]}$ 接上从 $X_t$ 回到原点的直弦 $L$。直弦满足 $x^1 \mathrm{d} x^2 - x^2 \mathrm{d} x^1 \equiv 0$（沿径向直线参数化 $(1-\tau)X_t$ 验证立得），故由平面 Green 公式，
+  此即二阶洗牌积恒等式。对反对称部，在 $d = 2$ 时不妨平移使 $X_s = (0, 0)$，记有向闭曲线 $\Gamma$ 为路径 $X|_{[s,t]}$ 接上从 $X_t$ 回到原点的直弦 $L$。沿径向直弦参数化 $(1 - \tau)X_t$ 验证立得 $x^1\,\mathrm{d} x^2 - x^2\,\mathrm{d} x^1 \equiv 0$。当 $\Gamma$ 为简单闭曲线时，平面 Green 公式直接给出 $\frac{1}{2}\oint_\Gamma (x^1\,\mathrm{d} x^2 - x^2\,\mathrm{d} x^1) = \pm\iint_{\mathrm{int}(\Gamma)} \mathrm{d} x^1\,\mathrm{d} x^2$，其中逆时针绕行取正号、顺时针绕行取负号；对允许自交或多重绕行的一般分段光滑闭曲线 $\Gamma$，按 $\mathbb{R}^2 \setminus \Gamma$ 各连通分支上的环绕数 $\operatorname{wind}(\Gamma; x) \in \mathbb{Z}$ 运用 Green 公式，即得
   
 $$
 A^{1,2}_{s,t} = \frac{1}{2}\int_s^t \bigl(X^1_r\,\mathrm{d} X^2_r - X^2_r\,\mathrm{d} X^1_r\bigr)
     = \frac{1}{2}\oint_\Gamma \bigl(x^1\,\mathrm{d} x^2 - x^2\,\mathrm{d} x^1\bigr)
-    = \iint_{\mathrm{int}(\Gamma)} \mathrm{d} x^1\,\mathrm{d} x^2,
+    = \iint_{\mathbb{R}^2 \setminus \Gamma} \operatorname{wind}(\Gamma; x)\,\mathrm{d} x^1\,\mathrm{d} x^2,
 $$
 
-  精确等于路径与首尾弦围成的有向 Lévy 面积。
+  精确等于路径与首尾弦围成的按环绕数加权的有向 Lévy 面积。
 
 **21.6.** 下面给出完整的 Python 验证代码：
 

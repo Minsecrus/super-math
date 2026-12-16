@@ -248,7 +248,7 @@ $$
 \end{aligned}
 $$
 
-  亦即精确算子恒等式 $\partial_j \partial_k u = -R_j R_k(\Delta u)$（在空间域显式写作 $\partial_j\partial_k u = \operatorname{p.v.} K_{jk} * \Delta u + \frac{1}{n}\delta_{jk}\Delta u$，其中 $K_{jk}(x) = \frac{1}{\omega_{n-1}|x|^n}(\delta_{jk} - n\frac{x_j x_k}{|x|^2})$ 球面平均为零）。复合有界性立得椭圆 PDE 正则性的基石——**Calder\'on–Zygmund $L^p$ 先验估计**（直供第 15–16 章）：
+  亦即精确算子恒等式 $\partial_j \partial_k u = -R_j R_k(\Delta u)$（在空间域显式写作 $\partial_j\partial_k u = \operatorname{p.v.} K_{jk} * \Delta u + \frac{1}{n}\delta_{jk}\Delta u$，其中 $K_{jk}(x) = \frac{1}{|S^{n-1}|\,|x|^n}(\delta_{jk} - n\frac{x_j x_k}{|x|^2})$ 球面平均为零，$|S^{n-1}| = n\omega_n$ 为单位球面面积）。复合有界性立得椭圆 PDE 正则性的基石——**Calder\'on–Zygmund $L^p$ 先验估计**（直供第 15–16 章）：
   
 $$
 \|\partial_j \partial_k u\|_{L^p(\mathbb{R}^n)} \le C_{n,p}\|\Delta u\|_{L^p(\mathbb{R}^n)}, \qquad \forall 1 < p < \infty.
@@ -361,7 +361,7 @@ $$
 > 1. **$L^2$-Sobolev 空间**：对一切 $s \in \mathbb{R}$，有 $B^s_{2, 2}(\mathbb{R}^n) = F^s_{2, 2}(\mathbb{R}^n) = H^s(\mathbb{R}^n)$（直接由 Plancherel 定理即见）；
 > 2. **$L^p$-Sobolev 与 Bessel 位势空间**：对 $1 < p < \infty$ 与 $s \in \mathbb{R}$，由定理 10.9 与定理 10.10 得 $F^s_{p, 2}(\mathbb{R}^n) = (I - \Delta)^{-s/2} L^p(\mathbb{R}^n)$；特别地，对任意整数 $k \in \mathbb{N}_0$ 与 $1 < p < \infty$ 有 $F^k_{p, 2}(\mathbb{R}^n) = W^{k, p}(\mathbb{R}^n)$；
 > 3. **Hölder–Zygmund 空间**：对非整数 $s > 0$，有 $B^s_{\infty, \infty}(\mathbb{R}^n) = C^{\lfloor s\rfloor,\, s - \lfloor s\rfloor}(\mathbb{R}^n)$（整数阶 $B^k_{\infty,\infty}$ 给出 Zygmund 空间 $\mathcal{C}^k_*$）；
-> 4. **临界嵌入**：由 Bernstein 不等式，若 $1 \le p_1 \le p_2 \le \infty$ 且 $s_1 - \frac{n}{p_1} = s_2 - \frac{n}{p_2}$，则 $B^{s_1}_{p_1, q}(\mathbb{R}^n) \hookrightarrow B^{s_2}_{p_2, q}(\mathbb{R}^n)$；特别在临界阶处对 $1 \le p < \infty$ 有 $B^{n/p}_{p, 1}(\mathbb{R}^n) \hookrightarrow C_0(\mathbb{R}^n) \cap L^\infty(\mathbb{R}^n)$（$p = \infty$ 时为 $B^0_{\infty,1}(\mathbb{R}^n) \hookrightarrow C_b(\mathbb{R}^n)$），弥补了 $W^{n/p, p} \not\hookrightarrow L^\infty$ 的端点缺口。
+> 4. **临界嵌入**：由 Bernstein 不等式，若 $1 \le p_1 \le p_2 \le \infty$ 且 $s_1 - \frac{n}{p_1} = s_2 - \frac{n}{p_2}$，则 $B^{s_1}_{p_1, q}(\mathbb{R}^n) \hookrightarrow B^{s_2}_{p_2, q}(\mathbb{R}^n)$。特别在临界阶处，对 $1 \le p < \infty$ 有 $B^{n/p}_{p, 1}(\mathbb{R}^n) \hookrightarrow C_0(\mathbb{R}^n) \cap L^\infty(\mathbb{R}^n)$，而 $p = \infty$ 时有 $B^0_{\infty,1}(\mathbb{R}^n) \hookrightarrow C_b(\mathbb{R}^n)$。当 $1 < p < \infty$ 时，经典临界 Sobolev 空间满足 $W^{n/p, p}(\mathbb{R}^n) \not\hookrightarrow L^\infty(\mathbb{R}^n)$，上述 $q = 1$ 精细 Besov 嵌入恰好弥补了这一端点缺口；相比之下，在 $p = 1$ 处沿 $n$ 个坐标依次积分即可直接给出 $W^{n, 1}(\mathbb{R}^n) \hookrightarrow C_0(\mathbb{R}^n) \cap L^\infty(\mathbb{R}^n)$。
 
 当非线性偏微分方程或随机偏微分方程中出现两个低正则函数的乘积 $f g$ 时，借助非齐次二进块将其按频率高低关系拆分为三项，即为 **Bony 仿积分解**（paraproduct decomposition）：
 
@@ -385,20 +385,22 @@ $$
 >   则成立如下频率局域化与正则估计（设 $1 \le p, p_1, p_2, q, q_1, q_2 \le \infty$ 且 $\frac{1}{p} = \frac{1}{p_1} + \frac{1}{p_2},\; \frac{1}{q} = \frac{1}{q_1} + \frac{1}{q_2}$）：
 >
 > 1. **仿积无条件良定义**：每项 $(S_{k-2} f)(\Delta_k g)$ 的频率支集仍严格落在二进圆环 $\{2^{k-2} \le |\zeta| \le \frac{9}{4} \cdot 2^k\}$ 内。对一切 $s \in \mathbb{R}$ 有 $\|T_f g\|_{B^s_{p,q}} \lesssim \|f\|_{L^\infty}\|g\|_{B^s_{p,q}}$；更一般地，当 $s_1 < 0$ 时有 $\|T_f g\|_{B^{s_1 + s_2}_{p, q}} \lesssim \|f\|_{B^{s_1}_{p_1, q_1}} \|g\|_{B^{s_2}_{p_2, q_2}}$。
-> 2. **共振项需正正则度之和**：每项 $(\Delta_j f)(\Delta_k g)$（$|j-k| \le 2$）的频率支集落入包含原点的球 $\{|\zeta| \le 5 \cdot 2^{\min(j,k)+1}\}$（高频相互抵消产生低频）。当且仅当**正则度之和严格为正** $s_1 + s_2 > 0$ 时，共振级数绝对收敛并满足
+> 2. **共振项需正正则度之和**：每项 $(\Delta_j f)(\Delta_k g)$（$|j-k| \le 2$）的频率支集落入包含原点的球 $\{|\zeta| \le 5 \cdot 2^{\min(j,k)+1}\}$——高频相互抵消可落回低频。只要**正则度之和严格为正** $s_1 + s_2 > 0$，共振级数便绝对收敛并满足
 >
 > $$
 > \|R(f, g)\|_{B^{s_1 + s_2}_{p, q}} \lesssim \|f\|_{B^{s_1}_{p_1, q_1}}\,\|g\|_{B^{s_2}_{p_2, q_2}}.
 > $$
+>
+>     在临界情形 $s_1 + s_2 = 0$ 且 $\frac{1}{q_1} + \frac{1}{q_2} \ge 1$ 时，级数仍在 $L^p(\mathbb{R}^n)$ 中绝对收敛并映入 $B^0_{p, \infty}(\mathbb{R}^n)$；而当 $s_1 + s_2 < 0$ 时，对一般 $f \in B^{s_1}_{p_1, q_1}$ 与 $g \in B^{s_2}_{p_2, q_2}$，共振级数即使在分布意义下也未必收敛。
 
 **证明核心机制.** (1) 由卷积频率支集加法，$(S_{k-2} f)(\Delta_k g)$ 的 Fourier 支集位于 $\{|\xi| \le 2^{k-2}\} + \{2^{k-1} \le |\eta| \le 2^{k+1}\} \subseteq \{2^{k-2} \le |\zeta| \le \frac{9}{4}\cdot 2^k\}$，故对每个固定的 $\ell$，$\Delta_\ell(T_f g)$ 至多与有限个相邻指标 $|k - \ell| \le 3$ 相互作用。利用 Hölder 不等式与 $\|S_{k-2} f\|_{L^\infty} \lesssim \|f\|_{L^\infty}$（当 $s_1 < 0$ 时，由 $2^{k s_1}\|S_{k-2} f\|_{L^{p_1}} \le \sum_{j < k-2} 2^{(k-j)s_1}\bigl(2^{j s_1}\|\Delta_j f\|_{L^{p_1}}\bigr)$ 对 $k$ 施用离散 Young 卷积得 $\ell^{q_1}$ 界，再与 $\Delta_k g$ 的 $\ell^{q_2}$ 界作 Hölder 配对）即得仿积界。
-  (2) 对共振项，$\Delta_\ell(R(f, g))$ 仅接收满足 $2^{\min(j,k)} \gtrsim 2^\ell$ 的高频对贡献。于是 $2^{\ell(s_1+s_2)}\|\Delta_\ell R(f,g)\|_{L^p} \lesssim \sum_{k \ge \ell - 4} 2^{(\ell - k)(s_1 + s_2)} \bigl(2^{k s_1}\|\Delta_k f\|_{L^{p_1}}\bigr)\bigl(2^{k s_2}\|\widetilde{\Delta}_k g\|_{L^{p_2}}\bigr)$；因 $s_1 + s_2 > 0$，离散卷积核 $2^{-m(s_1+s_2)}\mathbf{1}_{m \ge -4} \in \ell^1$，应用 Young 离散卷积不等式即证。 $\blacksquare$
+  (2) 对共振项，$\Delta_\ell(R(f, g))$ 仅接收满足 $2^{\min(j,k)} \gtrsim 2^\ell$ 的高频对贡献。于是 $2^{\ell(s_1+s_2)}\|\Delta_\ell R(f,g)\|_{L^p} \lesssim \sum_{k \ge \ell - 4} 2^{(\ell - k)(s_1 + s_2)} \bigl(2^{k s_1}\|\Delta_k f\|_{L^{p_1}}\bigr)\bigl(2^{k s_2}\|\widetilde{\Delta}_k g\|_{L^{p_2}}\bigr)$；当 $s_1 + s_2 > 0$ 时，离散卷积核 $2^{-m(s_1+s_2)}\mathbf{1}_{m \ge -4} \in \ell^1$，应用 Young 离散卷积不等式即证估计。当 $s_1 + s_2 = 0$ 且 $\frac{1}{q_1} + \frac{1}{q_2} \ge 1$ 时，由 Hölder 不等式与 $\ell^{q}$ 嵌套得 $\sum_{|j-k|\le 2} \|\Delta_j f\,\Delta_k g\|_{L^p} \lesssim \|f\|_{B^{s_1}_{p_1, q_1}}\|g\|_{B^{s_2}_{p_2, q_2}}$，故级数在 $L^p \hookrightarrow B^0_{p, \infty}$ 中绝对收敛。反之，若 $s_1 + s_2 < 0$，取频域支集靠近原点的非零实函数 $\chi \in \mathcal{S}(\mathbb{R}^n)$，令 $f = \sum_{k\ge 4} 2^{-k s_1} k^{-2} e^{2\pi i 2^k e_1\cdot x}\chi(x)$ 与 $g = \sum_{k\ge 4} 2^{-k s_2} k^{-2} e^{-2\pi i 2^k e_1\cdot x}\chi(x)$，则 $f \in B^{s_1}_{p_1, q_1}$、$g \in B^{s_2}_{p_2, q_2}$，但对角共振和 $\sum_{k\ge 4} 2^{-k(s_1+s_2)} k^{-4}\chi(x)^2$ 在分布意义下发散至 $+\infty$，证实 $s_1 + s_2 > 0$ 为尖锐阈值。 $\blacksquare$
 
 Bony 分解在现代非线性分析中具有两项标志性推论：(1) 对 $s > 0$，合并三项立得第 17 章非线性 PDE 常用的**温和乘积估计（Moser 估计）** $\|fg\|_{H^s} \lesssim \|f\|_{L^\infty}\|g\|_{H^s} + \|g\|_{L^\infty}\|f\|_{H^s}$（从而 $H^s(\mathbb{R}^n)$ 在 $s > n/2$ 时构成 Banach 代数）；(2) 当 $s_1 + s_2 \le 0$ 时，仿积 $T_f g$ 与 $T_g f$ 仍无障碍良定义，全部奇异性仅集中于共振项 $R(f, g)$——例如对正则度为 $\alpha$ 的随机路径与 $\alpha - 1$ 阶导数的乘积，条件 $s_1 + s_2 = 2\alpha - 1 > 0 \iff \alpha > \frac{1}{2}$ 正是第 21 章 Young 积分与粗糙路径理论的精确临界阈值。
 
 ### 10.3.3 端点空间 $H^1(\mathbb{R}^n)$ 与 $\mathrm{BMO}(\mathbb{R}^n)$ 及其 Fefferman 对偶
 
-奇异积分算子在 $p = 1$ 与 $p = \infty$ 端点处均不再强有界，例如 $H(\mathbf{1}_{[0,1]})(x) = \frac{1}{\pi}\ln\left|\frac{x}{x-1}\right|$ 既无界又不可积。为此，现代调和分析引入以下两个端点替代空间：
+一般而言，Calder\'on–Zygmund 奇异积分算子在 $p = 1$ 与 $p = \infty$ 端点处未必强有界，典型例子如 Hilbert 变换满足 $H(\mathbf{1}_{[0,1]})(x) = \frac{1}{\pi}\ln\left|\frac{x}{x-1}\right|$，既无界又不可积。为此，现代调和分析引入以下两个端点替代空间：
 
 > [!NOTE] 定义 10.14（有界平均振荡空间 $\mathrm{BMO}(\mathbb{R}^n)$ 与实变 Hardy 空间 $H^1(\mathbb{R}^n)$）
 > 1. 对 $f \in L^1_{\mathrm{loc}}(\mathbb{R}^n)$ 与立方体 $Q \subset \mathbb{R}^n$，记均值 $f_Q \coloneqq \frac{1}{|Q|}\int_Q f$。称 $f \in \mathrm{BMO}(\mathbb{R}^n)$（**有界平均振荡**），若

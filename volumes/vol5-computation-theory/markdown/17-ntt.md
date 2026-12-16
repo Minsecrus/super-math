@@ -205,7 +205,7 @@ $$
 
 考察 $N=561=3\cdot 11\cdot 17$，有 $N-1=560=2^4\cdot 35$（$h=4, t=35$）与 $\varphi(561)=2\cdot 10\cdot 16=320$。因为 $2, 10, 16$ 全部整除 $560$，全部 $320$ 个互素底数都通过 Fermat 检验（$L_{561}={\mathbb{Z}}_{561}^\times$）。而在 Miller–Rabin 检验中，记 $a\in{\mathbb{Z}}_{561}^\times$ 在 ${\mathbb{Z}}_3^\times\times{\mathbb{Z}}_{11}^\times\times{\mathbb{Z}}_{17}^\times$ 中的像为 $(a_1,a_2,a_3)$。因 $a_1\in\{\pm 1\}$ 平方一次即恒为 $1$，对所有 $j\ge 1$ 皆有 $a_1^{2^j\cdot 35}=1\not\equiv -1\pmod 3$，故 $a\in L'_{561}$ 当且仅当 $a^{35}\equiv 1$ 或 $a^{35}\equiv -1\pmod{561}$。按循环分量解 $a_i^{35}=1$ 的解数依次为 $\gcd(35,2)=1$、$\gcd(35,10)=5$、$\gcd(35,16)=1$，共 $5$ 解；因指数 $35$ 为奇数，映射 $a\mapsto -a$ 将正号解一一映为负号 $5$ 解，故 $|L'_{561}|=10$，在 ${\mathbb{Z}}_{561}^\times$ 中通过率仅为 $10/320 = 1/32$（若在 $\{2,\dots,559\}$ 内均匀抽样并剔除 $\pm 1$，通过率为 $8/558$），远严于一般上界 $1/4$。在工程实现中，经穷举验证，仅用前 $12$ 个素底数 $\{2,3,5,7,11,13,17,19,23,29,31,37\}$ 作 Miller–Rabin 检验即可对全体 $64$ 位无符号整数实现确定性精确判素。
 
-Miller–Rabin 给出了高效的 $\mathsf{coNP}$ 随机化算法（$\mathrm{PRIMES}\in\mathsf{BPP}$）；在广义 Riemann 猜想下测试前 $O(\log^2 N)$ 个底数即可去随机化。真正无条件确立 $\mathrm{PRIMES}\in\mathsf{P}$ 的里程碑则是基于多项式环 Fermat 恒等式的**AKS 素性检验**。
+Miller–Rabin 检验对素数零误判、对奇合数单侧误判率不超过 $1/4$，由此确立了 $\mathrm{PRIMES}\in\mathsf{coRP}\subseteq\mathsf{BPP}$；在广义 Riemann 猜想下测试前 $O(\log^2 N)$ 个底数即可去随机化。真正无条件确立 $\mathrm{PRIMES}\in\mathsf{P}$ 的里程碑则是基于多项式环 Fermat 恒等式的**AKS 素性检验**。
 
 > [!IMPORTANT] 命题 17.12（多项式 Fermat 判准与 AKS 确定性多项式骨架）
 > 设 $N\ge 2$ 且整数 $a$ 满足 $\gcd(a,N)=1$。则在环 ${\mathbb{Z}}_N[X]$ 中成立多项式恒等式

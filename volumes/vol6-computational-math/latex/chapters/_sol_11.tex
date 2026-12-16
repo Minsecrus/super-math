@@ -66,7 +66,7 @@
   \qquad\text{s.t.}\qquad
   Ax = b,\quad 0\le x\le u.
 \]
-将约束改写为不等式系统 $\tilde{A}x\le\tilde{b},\ x\ge 0$，其中 $\tilde{A} = (A^T, -A^T, I_n)^T$ 且 $\tilde{b} = (b^T, -b^T, u^T)^T\in\Z^{2m+n}$。由上述封闭性，$\tilde{A}$ 仍为全幺模矩阵。根据定理~\ref{thm:ch11-hoffman-kruskal}，可行多面体 $P(\tilde{b})$ 的所有顶点皆为整数向量；由于 $0\le x\le u$ 使可行域有界（只要可行必有界），线性目标必在至少一个顶点处达到最小值，因此最小费用网络流的 LP 松弛必存在精确整数最优解，无需任何整数规划分支操作。
+将约束改写为不等式系统 $\tilde{A}x\le\tilde{b},\ x\ge 0$，其中 $\tilde{A} = (A^T, -A^T, I_n)^T$ 且 $\tilde{b} = (b^T, -b^T, u^T)^T\in\Z^{2m+n}$。由上述封闭性，$\tilde{A}$ 仍为全幺模矩阵。根据定理~\ref{thm:ch11-hoffman-kruskal}，可行多面体 $P(\tilde{b})$ 的所有顶点皆为整数向量。由题设网络流问题存在可行解且容量约束 $0\le x\le u$ 保证 $P(\tilde{b})$ 非空有界，线性目标 $c^T x$ 必在至少一个顶点处达到全局最小值，因此最小费用网络流的 LP 松弛必存在精确整数最优解，无需任何整数规划分支操作。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch11-4}]

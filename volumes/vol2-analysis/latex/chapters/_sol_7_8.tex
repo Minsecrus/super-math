@@ -93,7 +93,7 @@
 \end{solution}
 
 \begin{solution}[7.5]
-  若 $f \equiv 0$，不等式平凡成立。以下设 $f \not\equiv 0$，由唯一性定理知 $M(r_1) > 0$ 与 $M(r_2) > 0$。
+  因闭圆环 $A = \{z \in \C \mid r_1 \le |z| \le r_2\}$ 连通，它必含于开集 $\Omega$ 的唯一连通分支 $U_0$ 中。若 $f|_{U_0} \equiv 0$，则 $M(r) = 0$ 对一切 $r \in [r_1, r_2]$ 成立，不等式 $M(r) \le M(r_1)^{1-\theta} M(r_2)^\theta$ 平凡成立。以下设 $f|_{U_0} \not\equiv 0$。因圆周 $\{|z| = r_1\}$ 与 $\{|z| = r_2\}$ 在连通区域 $U_0$ 内皆含聚点，由全纯函数唯一性定理（定理~\ref{thm:ch7-rigidity-suite}(4)）立知 $M(r_1) > 0$ 与 $M(r_2) > 0$；又由题设 $0 < r_1 < r_2$ 保证分母 $\ln r_2 - \ln r_1 > 0$。
 
   任取有理数 $p/q \in \Q$（$p \in \Z,\; q \in \Z_{>0}$）。因指数为整数，辅助函数 $h(z) \coloneqq z^p f(z)^q$ 是闭圆环 $A = \{r_1 \le |z| \le r_2\}$ 邻域上的\textbf{单值全纯函数}（无需割缝取分支）。对 $h$ 在有界区域 $A$ 上应用最大模原理（定理~\ref{thm:ch7-max-mod}(2)），对一切满足 $|z| = r \in [r_1, r_2]$ 的点有
   \[

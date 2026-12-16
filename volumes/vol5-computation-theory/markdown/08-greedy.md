@@ -406,11 +406,15 @@ $$
 在许多实时场景中，算法必须在看到完整输入之前作出不可撤销的决策。
 
 > [!NOTE] 定义 8.18（在线算法与竞争比）
-> 面对依次到达的请求序列 $\sigma=(\sigma_1,\dots,\sigma_N)$，在线算法 $\mathrm{ALG}$ 在第 $t$ 步仅依前缀 $(\sigma_1,\dots,\sigma_t)$ 作出决策并付出代价，离线最优算法 $\mathrm{OPT}$ 则预知完整序列 $\sigma$。称（允许随机化的）$\mathrm{ALG}$ 在**盲对手**（oblivious adversary，即序列 $\sigma$ 不依赖算法内部随机比特）下为**$c$-竞争的**，若存在与 $\sigma$ 无关的常数 $b$，使得对一切输入序列 $\sigma$ 均有
+> 面对依次到达的请求序列 $\sigma=(\sigma_1,\dots,\sigma_N)$，在线算法 $\mathrm{ALG}$ 在第 $t$ 步仅依前缀 $(\sigma_1,\dots,\sigma_t)$ 作出决策并付出代价，离线最优算法 $\mathrm{OPT}$ 则预知完整序列 $\sigma$。称允许随机化的在线算法 $\mathrm{ALG}$ 在**盲对手**（oblivious adversary，即序列 $\sigma$ 不依赖算法内部随机比特）下为**$c$-竞争的**，若存在与 $\sigma$ 无关的常数 $b$，使得对一切输入序列 $\sigma$ 均有
 >
 > $$
 > \mathbb{E}\bigl[\mathrm{ALG}(\sigma)\bigr] \le c\cdot\mathrm{OPT}(\sigma) + b.
 > $$
+>
+> 当进一步要求 $b=0$，即对一切输入序列 $\sigma$ 均成立 $\mathbb{E}[\mathrm{ALG}(\sigma)] \le c\cdot\mathrm{OPT}(\sigma)$ 时，称 $\mathrm{ALG}$ 为**严格 $c$-竞争的**。
+
+对最优代价可随请求长度无界增长的问题（如分页与 $k$-服务器），允许加性常数 $b$ 可吸收初始配置差异而不影响渐近竞争力；而在固定买价 $B$ 的滑雪租赁等最优代价一致有界的问题中，若允许任意加性常数 $b$，立即购买策略满足 $\mathrm{ALG}(T)=B\le 0\cdot\mathrm{OPT}(T)+B$ 便会退化为 $0$-竞争，因此此类问题的竞争分析一概采用不带加性项的严格竞争比口径。
 
 > [!IMPORTANT] 定理 8.19（在线分页的确定性 $k$-竞争下界与 LRU 上界）
 > 设缓存容量为 $k\ge 1$，每次缺页代价为 $1$，命中代价为 $0$。
@@ -420,11 +424,16 @@ $$
 
 **证明.** (1) 设确定性在线算法 $\mathrm{ALG}$ 初始缓存与 $\mathrm{OPT}$ 相同（装满前 $k$ 页）。在含 $k+1$ 个页面的集合中，每步必恰有 $1$ 个页面不在 $\mathrm{ALG}$ 的缓存中。对手在每一步总是请求这个恰好缺失的页面，迫使 $\mathrm{ALG}$ 在长为 $N$ 的序列上发生 $N$ 次缺页。另一方面，离线最优策略（Belady 最远未来淘汰法）每当缺页时，从当前缓存中淘汰下一次请求时刻最靠后的页面。因为缓存有 $k$ 页而全集仅 $k+1$ 页，被淘汰页面之后至少须经过 $k-1$ 个其他页面才可能再次出现（最坏每 $k$ 步才再出现一次），故 $\mathrm{OPT}$ 至多发生 $\lceil N/k\rceil$ 次缺页。令 $N\to\infty$，对任意加性常数 $b$ 均有 $\mathrm{ALG}(\sigma)/\mathrm{OPT}(\sigma)\ge k - o(1)$。
 
-(2) 以 `LRU` 为例（`FIFO` 同理）。从首次缺页起，将请求序列贪心地划分为若干极大连续阶段 $P_1,P_2,\dots,P_m$，使每个阶段 $P_i$ 内至多出现 $k$ 个互异页面（除末段外，每段下一请求 $p_{i+1}$ 均不在 $P_i$ 中）。在任一阶段 $P_i$ 内，同一页面首次被访问进入缓存后，其后至多再出现 $k-1$ 个其他不同页面，因此 `LRU`（与 `FIFO`）绝不会在本阶段内将其再次淘汰，故每阶段至多缺页 $k$ 次，总缺页数 $\le km$。对 $\mathrm{OPT}$ 而言，考察每个 $i\in\{1,\dots,m-1\}$：在 $P_i$ 首个请求 $p_i$ 刚被服务完后，$p_i$ 位于 $\mathrm{OPT}$ 的缓存中；随后在 $P_i$ 剩余部分连同 $P_{i+1}$ 首请求 $p_{i+1}$ 之间，共出现 $k$ 个不同于 $p_i$ 的互异页面，而 $\mathrm{OPT}$ 缓存仅有 $k-1$ 个其余槽位，故在此半开区间内 $\mathrm{OPT}$ 至少缺页 $1$ 次。各区间互不相交，从而 $\mathrm{OPT}(\sigma)\ge m-1$，立得 $\mathrm{ALG}(\sigma)\le k\,\mathrm{OPT}(\sigma)+k$。 $\blacksquare$
+(2) 从首次缺页起，将请求序列贪心地划分为若干极大连续阶段 $P_1,P_2,\dots,P_m$，使每个阶段 $P_i$ 内至多出现 $k$ 个互异页面，且除末段外每段的下一请求 $p_{i+1}$ 均不在 $P_i$ 中。分别证明 `LRU` 与 `FIFO` 在每个阶段 $P_i$ 内均至多缺页 $k$ 次：
 
-确定性下界 $k$ 与缓存容量呈线性关系，而随机化在盲对手下可将其改进至对数阶：对分页问题，随机标记算法（`Marking`）的竞争比降至 $2H_k=\Theta(\ln k)$（习题 8.6 将作数值实测）；在最经典的租买权衡模型——**滑雪租赁问题**中，随机化则将确定性最优竞争比 $2$ 精确压低至 $\frac{e}{e-1}\approx 1.582$。
+- 对 `LRU`，任一页面在 $P_i$ 中首次被访问后即成为最近使用页，其后在 $P_i$ 内至多再出现 $k-1$ 个其他不同页面，因此 `LRU` 绝不会在本阶段内将其淘汰，每个互异页面在 $P_i$ 内至多缺页 $1$ 次，故每阶段至多缺页 $k$ 次。
+- 对 `FIFO`，阶段内命中缓存中已有旧页并不会刷新队列次序，因而旧页可能先命中后被换出并在本阶段缺页一次；但同一页面在 $P_i$ 内绝不可能*缺页两次*。反设存在页面在 $P_i$ 内发生第二次缺页，取 $P_i$ 中最早发生第二次缺页的时刻 $t_2$ 及其对应页面 $x$，记 $x$ 在 $P_i$ 中的首次缺页时刻为 $t_1<t_2$。在时刻 $t_1$ 载入 $x$ 后，设此时队列长度为 $r\le k$ 且 $x$ 位于队尾第 $r$ 位。因 `FIFO` 仅在缺页时推进队列，须再经历 $k-r$ 次缺页填满缓存、再经 $r$ 次缺页方能将 $x$ 从队首挤出，故在严格区间 $(t_1,t_2)$ 内必至少发生 $k$ 次缺页。由 $t_2$ 的极小性，这至少 $k$ 次缺页涉及的页面必两两互异且均不同于 $x$，连同 $x$ 在内迫使 $P_i$ 含有至少 $k+1$ 个互异页面，矛盾。因此 `FIFO` 对 $P_i$ 中每个互异页面同样至多缺页 $1$ 次，每阶段至多缺页 $k$ 次。
 
-> [!IMPORTANT] 定理 8.20（连续随机滑雪租赁的 $\frac{e}{e-1}$-竞争定理）
+由此两种算法的总缺页数均不超过 $km$。对 $\mathrm{OPT}$ 而言，考察每个 $i\in\{1,\dots,m-1\}$：在 $P_i$ 首个请求 $p_i$ 刚被服务完后，$p_i$ 位于 $\mathrm{OPT}$ 的缓存中；随后在 $P_i$ 剩余部分连同 $P_{i+1}$ 首请求 $p_{i+1}$ 之间，共出现 $k$ 个不同于 $p_i$ 的互异页面，而 $\mathrm{OPT}$ 缓存仅有 $k-1$ 个其余槽位，故在此半开区间内 $\mathrm{OPT}$ 至少缺页 $1$ 次。各区间互不相交，从而 $\mathrm{OPT}(\sigma)\ge m-1$，立得 $\mathrm{ALG}(\sigma)\le k\,\mathrm{OPT}(\sigma)+k$。 $\blacksquare$
+
+确定性下界 $k$ 与缓存容量呈线性关系，而随机化在盲对手下可将其改进至对数阶：对分页问题，随机标记算法（`Marking`）的竞争比降至 $2H_k=\Theta(\ln k)$（习题 8.6 将作数值实测）；在最经典的租买权衡模型——**滑雪租赁问题**中，随机化则将确定性最优严格竞争比 $2$ 精确压低至 $\frac{e}{e-1}\approx 1.582$。
+
+> [!IMPORTANT] 定理 8.20（连续随机滑雪租赁的严格 $\frac{e}{e-1}$-竞争定理）
 > 设滑雪总时长 $T>0$ 未知，单位时间租金为 $1$，一次性购置装备费用为 $B=1$，故离线最优代价为 $\mathrm{OPT}(T)=\min(T,1)$。若在线算法在 $[0,1]$ 上按概率密度
 >
 > $$
@@ -461,16 +470,25 @@ $$
 
 两种情形下比值恒精确等于 $\frac{e}{e-1}$，此即 (8.9)。 $\blacksquare$
 
-由 Yao 极小极大原理（对 $T$ 构造对偶分布），可以进一步证明 $\frac{e}{e-1}$ 也是任意随机滑雪租赁算法的精确下界（离散日租版本见习题 8.5）。
+由 Yao 极小极大原理对 $T$ 构造对偶分布，可以进一步证明在严格竞争比口径下 $\frac{e}{e-1}$ 也是任意随机滑雪租赁算法的精确下界；离散日租版本见习题 8.5。
 
 分页问题是更一般的度量空间在线调度模型——**$k$-服务器问题**（$k$-server problem）——在一致度量 $d(u,v)=\mathbf{1}_{u\neq v}$ 下的特例。给定度量空间 $(X,d)$（$|X|\ge k+1$）及 $k$ 台初始停靠于某 $k$ 点的服务器，面对依次到达的请求点列 $\sigma=(r_1,\dots,r_N)$，每步须移动至少一台服务器至 $r_t$ 并付出移动距离之和作为代价。
 
 > [!IMPORTANT] 定理 8.21（$k$-服务器问题：下界 $k$、直线双覆盖算法与工作函数算法）
 > 1. **确定性竞争比下界 $k$**：在任意含至少 $k+1$ 个点的度量空间 $(X,d)$ 上，任何确定性在线 $k$-服务器算法的竞争比至少为 $k$。
-> 2. **直线与树度量上的双覆盖算法（DC）**：在实数轴 ${\mathbb{R}}$ 上，若请求 $r$ 位于全部服务器之外，移动最近的一台至 $r$；若 $r$ 位于相邻两台服务器 $s_i<r<s_{i+1}$ 之间，则令 $s_i$ 与 $s_{i+1}$ 以相同速率相向移动直至较近者抵达 $r$（树度量上推广为：令所有到 $r$ 路径上无其他服务器遮挡的相邻服务器等速向 $r$ 推进）。则双覆盖算法是严格 $k$-竞争的（达到最优下界）。
+> 2. **直线与树度量上的双覆盖算法（DC）**：在实数轴 ${\mathbb{R}}$ 上，若请求 $r$ 位于全部服务器之外，移动最近的一台至 $r$；若 $r$ 位于相邻两台服务器 $s_i<r<s_{i+1}$ 之间，则令 $s_i$ 与 $s_{i+1}$ 以相同速率相向移动直至较近者抵达 $r$（树度量上推广为：令所有到 $r$ 路径上无其他服务器遮挡的相邻服务器等速向 $r$ 推进）。则双覆盖算法是 $k$-竞争的，达到由 (1) 给出的最优竞争比下界。
 > 3. **一般度量上的工作函数算法（WFA）**：记 $w_t(C)$ 为服务完前缀 $(\sigma_1,\dots,\sigma_t)$ 并停驻于 $k$-配置 $C$ 的离线最小总代价（称为**工作函数**）。第 $t$ 步从 $C_{t-1}$ 移至满足 $r_t\in C_t$ 且极小化 $w_t(C_t)+d(C_{t-1},C_t)$ 的配置 $C_t$（此处 $d(C,C')$ 为两配置间最小权匹配距离）。Koutsoupias–Papadimitriou 定理断言 WFA 在任意度量空间上均为 $(2k-1)$-竞争的。
 
-**证明.** (1) 在 $X$ 中固定一个 $(k+1)$-元子集 $S$，并令对手仅请求 $S$ 中的点（且设 $\mathrm{ALG}$ 初始占据 $S$ 中某 $k$ 点）。第 $t$ 步前，记 $\mathrm{ALG}$ 占据的 $k$-集为 $C_{t-1}\subset S$，对手总是请求 $S$ 中唯一未被覆盖的点 $r_t=x_{t-1}\in S\setminus C_{t-1}$；若 $\mathrm{ALG}$ 移动服务器从 $u_t\in C_{t-1}$ 到 $x_{t-1}$，则新未覆盖点变为 $x_t=u_t$，且 $\mathrm{ALG}$ 付出距离 $d(x_t,x_{t-1})$（若 $\mathrm{ALG}$ 将服务器移至 $S$ 外或移动多台则代价更大，故不妨假设其保持于 $S$ 内单步移动）。同时维护 $k$ 个离线算法 $\mathcal{A}_1,\dots,\mathcal{A}_k$，使第 $t-1$ 步后它们恰好分别停驻于 $k$ 个不同配置 $\{S\setminus\{y\} : y\in C_{t-1}\}$。当请求 $r_t=x_{t-1}$ 到来时，因 $x_{t-1}\notin C_{t-1}$，全部 $k$ 个配置都已覆盖 $r_t$，服务代价为 $0$；随后为使这 $k$ 个配置更新为 $\{S\setminus\{y\} : y\in C_t\}$（其中 $C_t=(C_{t-1}\setminus\{x_t\})\cup\{x_{t-1}\}$），其余 $k-1$ 个离线算法不动，唯有停驻在 $S\setminus\{x_t\}$ 的那 $1$ 台离线算法将其位于 $x_{t-1}$ 的服务器移至 $x_t$，付出恰好 $d(x_{t-1},x_t)$。对 $t=1,\dots,N$ 累加得 $\sum_{j=1}^k \mathrm{cost}(\mathcal{A}_j)\le \mathrm{ALG}(\sigma)+O(1)$，取平均立得 $\mathrm{OPT}(\sigma)\le \min_j\mathrm{cost}(\mathcal{A}_j)\le \frac{1}{k}\mathrm{ALG}(\sigma)+O(1)$，故竞争比至少为 $k$。
+**证明.** (1) 在 $X$ 中取一个包含初始 $k$-配置 $C_0$ 的 $(k+1)$-元子集 $S$，并令对手仅请求 $S$ 中的点。首先通过**惰性算法归约**消去多余移动：给定任意确定性在线算法 $\mathrm{ALG}$，构造与其同步起步的惰性在线算法 $\mathrm{ALG}'$，记第 $t$ 步后 $\mathrm{ALG}$ 与 $\mathrm{ALG}'$ 的第 $j$ 台服务器位置分别为 $p_j^{(t)}$ 与 $q_j^{(t)}$，初始满足 $q_j^{(0)}=p_j^{(0)}$。每当请求 $r_t\in S$ 到达时，$\mathrm{ALG}'$ 在内部模拟 $\mathrm{ALG}$ 服务 $r_t$，任取一台落于 $p_{j_t}^{(t)}=r_t$ 的服务器编号 $j_t$，仅将自己的第 $j_t$ 台服务器从 $q_{j_t}^{(t-1)}$ 直接移至 $r_t$，其余 $k-1$ 台保持不动。对每台服务器 $j\in[k]$，其在 $\mathrm{ALG}'$ 中经历的位置列是 $\mathrm{ALG}$ 轨迹 $(p_j^{(0)},\dots,p_j^{(N)})$ 的一个子列，由整条序列上的三角不等式立即得到 $\mathrm{ALG}'(\sigma)\le\mathrm{ALG}(\sigma)$。
+
+进而，由于 $\mathrm{ALG}'$ 仅将单台服务器移向 $S$ 中的当前请求点，归纳可见每步前 $\mathrm{ALG}'$ 始终占据 $S$ 中某 $k$-元子集 $C_{t-1}\subset S$。对手在第 $t$ 步总是请求 $S$ 中唯一未被 $\mathrm{ALG}'$ 覆盖的点 $r_t=x_{t-1}\in S\setminus C_{t-1}$；$\mathrm{ALG}'$ 将单台服务器从某 $u_t\in C_{t-1}$ 移至 $x_{t-1}$，新未覆盖点变为 $x_t=u_t\neq x_{t-1}$，该步代价恰为 $d(x_t,x_{t-1})$。同时维护 $k$ 个离线算法 $\mathcal{A}_1,\dots,\mathcal{A}_k$，使第 $t-1$ 步后它们恰好分别停驻于 $k$ 个不同配置 $\{S\setminus\{y\} : y\in C_{t-1}\}$。当请求 $r_t=x_{t-1}$ 到来时，因 $x_{t-1}\notin C_{t-1}$，全部 $k$ 个配置都已覆盖 $r_t$，服务代价为 $0$；随后为使这 $k$ 个配置更新为 $\{S\setminus\{y\} : y\in C_t\}$（其中 $C_t=(C_{t-1}\setminus\{x_t\})\cup\{x_{t-1}\}$），其余 $k-1$ 个离线算法不动，唯有停驻在 $S\setminus\{x_t\}$ 的那 $1$ 台离线算法将其位于 $x_{t-1}$ 的服务器移至 $x_t$，付出恰好 $d(x_{t-1},x_t)$。计入初始就位的常代价 $C_{\mathrm{init}}$ 后对 $t=1,\dots,N$ 累加，得 $\sum_{j=1}^k \mathrm{cost}(\mathcal{A}_j)\le \mathrm{ALG}'(\sigma)+C_{\mathrm{init}}$，取平均知 $\mathrm{OPT}(\sigma)\le \min_j\mathrm{cost}(\mathcal{A}_j)\le \frac{1}{k}\mathrm{ALG}'(\sigma)+\frac{C_{\mathrm{init}}}{k}$。若 $\mathrm{ALG}$ 是 $c$-竞争的，即存在常数 $b$ 使 $\mathrm{ALG}(\sigma)\le c\,\mathrm{OPT}(\sigma)+b$，则
+
+$$
+\mathrm{ALG}'(\sigma) \le \mathrm{ALG}(\sigma) \le c\,\mathrm{OPT}(\sigma)+b
+  \le \frac{c}{k}\mathrm{ALG}'(\sigma) + \frac{c\,C_{\mathrm{init}}}{k} + b.
+$$
+
+因 $S$ 有限且每步 $x_t\neq x_{t-1}$，有 $\mathrm{ALG}'(\sigma)\ge N\min_{u\neq v\in S} d(u,v)\to\infty$（$N\to\infty$），两端同除以 $\mathrm{ALG}'(\sigma)$ 并令 $N\to\infty$ 即得 $c\ge k$。
 
 (2) 证直线 ${\mathbb{R}}$ 上 DC 的 $k$-竞争性。记 DC 与 $\mathrm{OPT}$ 的服务器坐标按升序分别排为 $s_1\le\dots\le s_k$ 与 $o_1\le\dots\le o_k$，引入势能
 
@@ -488,7 +506,7 @@ $$
 - 随后 $\mathrm{OPT}$ 已有某台服务器位于 $r$。若 $r<s_1$（$r>s_k$ 对称），必有 $o_1\le r<s_1$，DC 将 $s_1$ 左移 $\delta=s_1-r$：$\Delta M_{\min}=-\delta$，$\Delta\Sigma=(k-1)\delta$，于是 $\Delta\mathrm{DC}+\Delta\Phi=\delta-k\delta+(k-1)\delta=0$。
 - 若 $s_i<r<s_{i+1}$，DC 同时将 $s_i$ 右移 $\delta$、$s_{i+1}$ 左移 $\delta$（$\Delta\mathrm{DC}=2\delta$）。因存在 $m$ 使 $o_m=r$，若 $m\le i$ 则 $o_i\ge r$（$s_i$ 移向 $o_i$ 使 $|s_i-o_i|$ 减 $\delta$），若 $m\ge i+1$ 则 $o_{i+1}\le r$（$s_{i+1}$ 移向 $o_{i+1}$ 使 $|s_{i+1}-o_{i+1}|$ 减 $\delta$）；另一台至多增 $\delta$，故 $\Delta M_{\min}\le 0$。同时对所有 $j<i$ 或 $j>i+1$，$(s_i,s_{i+1})$ 与 $s_j$ 的距离和不变，而 $s_{i+1}-s_i$ 严格减少 $2\delta$，故 $\Delta\Sigma=-2\delta$。从而 $\Delta\mathrm{DC}+\Delta\Phi\le 2\delta+0-2\delta=0$。
 
-累加全程即得 $\mathrm{DC}(\sigma)\le k\,\mathrm{OPT}(\sigma)+\Phi_0$。 $\blacksquare$
+累加全程即得 $\mathrm{DC}(\sigma)\le k\,\mathrm{OPT}(\sigma)+\Phi_0$，其中 $\Phi_0$ 仅依赖初始服务器配置而与请求序列 $\sigma$ 无关，故双覆盖算法是 $k$-竞争的。当初始服务器位置互异时 $\Phi_0=\Sigma_0>0$，该加性常数一般不能省去：例如在实数轴上取 $k=2$、初始配置 $(0,10)$ 与请求序列 $\sigma=(1,10)$，离线最优仅移动左端服务器至 $1$ 而付出 $\mathrm{OPT}(\sigma)=1$，但双覆盖算法先相向移至 $(1,9)$ 再右移至 $(1,10)$ 而付出 $\mathrm{DC}(\sigma)=3>2\,\mathrm{OPT}(\sigma)$。 $\blacksquare$
 
 在更广泛的在线覆盖与装箱问题中，将第 8.3 节开头的原始-对偶思想与乘法权重更新（第 9 章）结合，便形成统一的**在线原始-对偶框架**（online primal-dual framework）。
 
@@ -535,20 +553,20 @@ $$
 
 FRT 嵌入立即将大量树度量上的高效算法（例如把定理 8.21(2) 的树上双覆盖算法与 FRT 结合，或求解多商品割、无感知路由与买整散网络设计）自动推广为一般度量空间上的 $O(\log n)$-近似或随机竞争算法。
 
-最后考察**数据流与草图算法**（streaming and sketching algorithms）：面对依次到达的海量更新流（维护频率向量 $f\in{\mathbb{R}}^n$，第 $t$ 步更新 $f_{i_t}\leftarrow f_{i_t}+\Delta_t$），要求仅用 $O(\operatorname{polylog} n)$ 空间近似计算核心统计量（与卷六·第 15 章的 Count-Sketch 直接衔接）。
+最后考察**数据流与草图算法**（streaming and sketching algorithms）：面对依次到达的海量更新流，维护有界整数频率向量 $f\in{\mathbb{Z}}^n$，初始为 $f=0$，第 $t$ 步执行更新 $f_{i_t}\leftarrow f_{i_t}+\Delta_t$（$\Delta_t\in{\mathbb{Z}}$），并假定累计更新规模满足 $\sum_t |\Delta_t|\le\operatorname{poly}(n)$，从而任意中间计数值均可以 $O(\log n)$ 比特精确存储；其中允许正负增删的流称为**增删流**（turnstile 流），而全部更新满足 $\Delta_t\ge 0$、元素只增不删的流称为**仅插入流**（insertion-only 流）。目标是在 $O(\operatorname{polylog} n)$ 比特空间内近似计算核心统计量，与卷六·第 15 章的 Count-Sketch 直接衔接。
 
 > [!IMPORTANT] 定理 8.24（三大核心流式草图：AMS $F_2$、Flajolet–Martin/HyperLogLog 与 Count-Min 草图）
-> 设流式频率向量 $f=(f_1,\dots,f_n)\in{\mathbb{R}}^n$，记第 $k$ 阶频率矩 $F_k\coloneqq\sum_{i:f_i\neq 0}|f_i|^k$（特别地，$F_0=|\mathrm{supp}(f)|$ 为不同元素数，$F_1=\|f\|_1$，$F_2=\|f\|_2^2$）。
+> 设流式有界整数频率向量 $f=(f_1,\dots,f_n)\in{\mathbb{Z}}^n$ 满足累计更新规模 $\sum_t|\Delta_t|\le\operatorname{poly}(n)$，记第 $k$ 阶频率矩 $F_k\coloneqq\sum_{i:f_i\neq 0}|f_i|^k$，特别地 $F_0=|\mathrm{supp}(f)|$ 为不同元素数，$F_1=\|f\|_1$，$F_2=\|f\|_2^2$。
 >
-> 1. **AMS（Alon–Matias–Szegedy）$F_2$ 估计器**：取 $4$-重独立 Rademacher 哈希函数 $\sigma:[n]\to\{-1,+1\}$（仅需 $O(\log n)$ 比特随机种子，如有限域上三次随机多项式），在线维护线性草图 $Z\coloneqq\sum_{i=1}^n \sigma(i)f_i$。则 $X\coloneqq Z^2$ 满足
+> 1. **AMS（Alon–Matias–Szegedy）$F_2$ 估计器**：在任意有界整数增删流上，取 $4$-重独立 Rademacher 哈希函数 $\sigma:[n]\to\{-1,+1\}$（仅需 $O(\log n)$ 比特随机种子，如有限域上三次随机多项式），在线维护占 $O(\log n)$ 比特的线性草图 $Z\coloneqq\sum_{i=1}^n \sigma(i)f_i\in{\mathbb{Z}}$。则 $X\coloneqq Z^2$ 满足
 >
 > $$
 > \mathbb{E}[X] = F_2, \qquad \operatorname{Var}(X) \le 2\,F_2^2. \tag{8.11}
 > $$
 >
->   并行维护 $t=O(\varepsilon^{-2})$ 组独立副本取均值、再对 $r=O(\log(1/\delta))$ 组均值取中位数，即以 $O(\varepsilon^{-2}\log(1/\delta)\log n)$ 空间在概率 $1-\delta$ 下给出 $F_2$ 的 $(1\pm\varepsilon)$-近似。
-> 2. **Flajolet–Martin 与 HyperLogLog（$F_0$ 基数估计）**：利用哈希函数 $h:[n]\to\{0,1\}^L$ 统计流中出现元素的最大前导零位数 $M\coloneqq\max_{i:f_i>0}\rho(h(i))$，由于 $F_0$ 个独立均匀二进制串的最大前导零期望约为 $\log_2 F_0$，故 $2^M$ 粗略刻画 $F_0$。**HyperLogLog** 将流按哈希前缀分入 $m$ 个桶并各自维护最大前导零 $M_1,\dots,M_m$，以调和平均 $\widehat{F}_0\coloneqq\alpha_m m^2\bigl(\sum_{j=1}^m 2^{-M_j}\bigr)^{-1}$ 抑制极端值方差，仅用 $O(m\log\log n)$ 比特即可实现约 $1.04/\sqrt{m}$ 的相对标准误差。
-> 3. **Count-Min 草图（非负流点查询与重击者）**：设流更新均非负（$f\ge 0$）。选取宽度 $w\coloneqq\lceil e/\varepsilon\rceil$、深度 $d\coloneqq\lceil\ln(1/\delta)\rceil$ 的二维计数表 $C\in{\mathbb{R}}^{d\times w}$ 及 $d$ 个独立两两独立哈希函数 $h_1,\dots,h_d:[n]\to[w]$；更新 $(i,\Delta)$ 时对每行 $r\in[d]$ 执行 $C[r,h_r(i)]\leftarrow C[r,h_r(i)]+\Delta$；查询 $f_i$ 时输出 $\hat{f}_i\coloneqq\min_{1\le r\le d} C[r,h_r(i)]$。则恒有 $\hat{f}_i\ge f_i$，且
+>   并行维护 $t=O(\varepsilon^{-2})$ 组独立副本取均值、再对 $r=O(\log(1/\delta))$ 组均值取中位数，即以 $O(\varepsilon^{-2}\log(1/\delta)\log n)$ 比特空间在概率 $1-\delta$ 下给出 $F_2$ 的 $(1\pm\varepsilon)$-近似。
+> 2. **Flajolet–Martin 与 HyperLogLog（$F_0$ 基数估计）**：在元素只增不删的仅插入流上，取输出位宽 $L=\Theta(\log n)$ 的哈希函数 $h:[n]\to\{0,1\}^L$，维护流中出现元素的最大前导零位数 $M\coloneqq\max_{i:f_i>0}\rho(h(i))\in\{0,\dots,L\}$；由于最大值操作不可逆，该寄存器仅适用于仅插入流而不能处理将频率删回零的一般增删流。因 $F_0$ 个独立均匀二进制串的最大前导零期望约为 $\log_2 F_0$，故 $2^M$ 粗略刻画 $F_0$。**HyperLogLog** 将流按哈希前缀分入 $m$ 个桶并各自维护最大前导零 $M_1,\dots,M_m$，以调和平均 $\widehat{F}_0\coloneqq\alpha_m m^2\bigl(\sum_{j=1}^m 2^{-M_j}\bigr)^{-1}$ 抑制极端值方差，每个寄存器仅需 $\lceil\log_2(L+1)\rceil=O(\log\log n)$ 比特，总体以 $O(m\log\log n)$ 比特即可实现约 $1.04/\sqrt{m}$ 的相对标准误差。
+> 3. **Count-Min 草图（非负频次流点查询与重击者）**：设流在查询时刻的频率向量非负，即 $f\in{\mathbb{Z}}_{\ge 0}^n$，例如仅插入流或严格增删流。选取宽度 $w\coloneqq\lceil e/\varepsilon\rceil$、深度 $d\coloneqq\lceil\ln(1/\delta)\rceil$ 的二维整数计数表 $C\in{\mathbb{Z}}^{d\times w}$（共占 $O(\varepsilon^{-1}\log(1/\delta)\log n)$ 比特）及 $d$ 个独立两两独立哈希函数 $h_1,\dots,h_d:[n]\to[w]$；更新 $(i,\Delta)$ 时对每行 $r\in[d]$ 执行 $C[r,h_r(i)]\leftarrow C[r,h_r(i)]+\Delta$；查询 $f_i$ 时输出 $\hat{f}_i\coloneqq\min_{1\le r\le d} C[r,h_r(i)]$。则恒有 $\hat{f}_i\ge f_i$，且
 >
 > $$
 > \mathbb{P}\!\bigl[\hat{f}_i \le f_i + \varepsilon\|f\|_1\bigr] \ge 1 - \delta. \tag{8.12}
@@ -790,5 +808,5 @@ CaseB: |I*|=4, greedy=4, brute=4
 2. **8.2** **[基础]**  设 $E=\{1,2\}$，归一化集合函数 $f$ 满足 $f(\emptyset)=0,\ f(\{1\})=a,\ f(\{2\})=b,\ f(\{1,2\})=c$。显式写出其 Lov\'asz 延拓 $\hat{f}(x_1,x_2)$ 在 $[0,1]^2$ 上的分段线性表达式，并直接检验：$\hat{f}$ 在 $[0,1]^2$ 上凸当且仅当 $a+b\ge c$。
 3. **8.3** **[进阶]**  考虑单位时长截止期排程问题：有 $n$ 个任务 $J=\{1,\dots,n\}$，每个任务占用 $1$ 个时段，具有截止时刻 $d_j\in{\mathbb{N}}_+$ 与收益 $w_j\ge 0$。记 $D_t\coloneqq\{j\in J : d_j\le t\}$，称任务子集 $S\subseteq J$ 可行当且仅当对一切 $t\ge 1$ 均有 $|S\cap D_t|\le t$。证明全体可行子集族 $\mathcal{I}$ 构成 $J$ 上的拟阵（重点验证增广公理），并说明为何按收益降序贪心必得最大总收益。
 4. **8.4** **[进阶]**  将定理 8.14 推广至**加权集合覆盖**问题：给定元素集 $U$ 与带非负权 $w_j\ge 0$ 的子集族 $S_1,\dots,S_m\subseteq U$，且每个元素 $e\in U$ 至多属于 $f$ 个子集。写出 LP 松弛与对偶，设计原始-对偶算法，并证明其输出覆盖的总权不超过 $f\cdot\mathrm{OPT}$。
-5. **8.5** **[挑战]**  考虑离散滑雪租赁问题：每日租金 $1$，购买价格为正整数 $B\ge 2$。(1) 证明确定性策略“前 $B-1$ 天租赁，第 $B$ 天购买”的竞争比恰为 $2-1/B$，且任何确定性在线策略的竞争比均不小于 $2-1/B$；(2) 设随机策略以概率 $p_j = c\left(1-\frac{1}{B}\right)^{B-j}$（$j=1,\dots,B$）在第 $j$ 天购买，求出归一化常数 $c$ 并证明该随机策略在盲对手下的竞争比恰为 $\bigl(1-(1-1/B)^B\bigr)^{-1}\xrightarrow{B\to\infty}\frac{e}{e-1}$。
+5. **8.5** **[挑战]**  考虑离散滑雪租赁问题：每日租金 $1$，购买价格为正整数 $B\ge 2$，按定义 8.18 的严格竞争比衡量性能。(1) 证明确定性策略“前 $B-1$ 天租赁，第 $B$ 天购买”的严格竞争比恰为 $2-1/B$，且任何确定性在线策略的严格竞争比均不小于 $2-1/B$；(2) 设随机策略以概率 $p_j = c\left(1-\frac{1}{B}\right)^{B-j}$（$j=1,\dots,B$）在第 $j$ 天购买，求出归一化常数 $c$ 并证明该随机策略在盲对手下的严格竞争比恰为 $\bigl(1-(1-1/B)^B\bigr)^{-1}\xrightarrow{B\to\infty}\frac{e}{e-1}$。
 6. **8.6** **[编程]**  编写自包含 Python 程序（固定随机种子），实现缓存容量 $k$ 下的确定性 `LRU`、`FIFO`、随机标记算法 `Marking` 以及离线最优 Belady 策略 `OPT`。分别在：(a) $k+1$ 页循环对抗序列，(b) 阶段性局部突发随机序列（全域 $2k$ 页）上，对 $k=4$ 与 $k=8$ 实测各算法缺页数与经验竞争比，验证确定性 $k$ 下界与随机标记算法的对数级优势。

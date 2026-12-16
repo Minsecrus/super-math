@@ -266,13 +266,14 @@ $$
 对 $j=0,\dots,k-1$ 求和得 $\frac{1}{\delta_k} \ge \frac{1}{\delta_0} + \frac{k}{2\bar{L} R_0^2} \ge \frac{k}{2\bar{L} R_0^2}$，取倒数即证 (12.10)。 $\blacksquare$
 
 > [!IMPORTANT] 定理 12.7（Frank–Wolfe（条件梯度）无投影算法与 $O(1/k)$ 收敛）
-> 设 $\mathcal{X}\subset{\mathbb{R}}^d$ 为有界闭凸集，欧氏直径记作 $D \coloneqq \max_{x,y\in\mathcal{X}}\|x-y\|_2 < \infty$（例如多面体、$\ell_1$ 球或矩阵核范数球 $\{X : \|X\|_* \le \tau\}$），$f:\mathcal{X}\to{\mathbb{R}}$ 凸且 $L$-光滑。**Frank–Wolfe（条件梯度）算法**从任一 $x_0\in\mathcal{X}$ 出发，每步仅调用一次**线性极小化预言机**（LMO），无需任何欧氏投影：
+> 设 $\mathcal{X}\subset{\mathbb{R}}^d$ 为非空有界闭凸集，欧氏直径记作 $D \coloneqq \max_{x,y\in\mathcal{X}}\|x-y\|_2 < \infty$，典型例子包括多面体、$\ell_1$ 球或矩阵核范数球 $\{X : \|X\|_* \le \tau\}$；设 $f:\mathcal{X}\to{\mathbb{R}}$ 凸且 $L$-光滑。**Frank–Wolfe（条件梯度）算法**从任一 $x_0\in\mathcal{X}$ 出发，每步调用一次**线性极小化预言机**（LMO）而不作欧氏投影：依据紧凸集上线性函数必在极点处达到极小值的性质，预言机在可行域极点集 $\operatorname{ext}(\mathcal{X})$ 中选取一个线性极小解 $s_k$，并按凸组合推进迭代：
 >
 > $$
-> s_k \coloneqq \operatorname*{arg\,min}_{s\in\mathcal{X}} \langle \nabla f(x_k),\, s\rangle,
->   \qquad
->   x_{k+1} \coloneqq (1 - \gamma_k) x_k + \gamma_k s_k,
->   \qquad \gamma_k \coloneqq \frac{2}{k + 2}. \tag{12.12}
+> \begin{aligned}
+>   s_k &\in \operatorname{ext}(\mathcal{X}) \cap \operatorname*{arg\,min}_{s\in\mathcal{X}} \langle \nabla f(x_k),\, s\rangle, \\
+>   x_{k+1} &\coloneqq (1 - \gamma_k) x_k + \gamma_k s_k,
+>   \qquad \gamma_k \coloneqq \frac{2}{k + 2}.
+> \end{aligned} \tag{12.12}
 > $$
 >
 > 则：
@@ -281,10 +282,10 @@ $$
 > 2. **全局 $O(1/k)$ 收敛与结构稀疏性**：对一切 $k\ge 1$ 成立
 >
 > $$
-> f(x_k) - f^* \le \frac{2 L D^2}{k + 2}, \tag{12.13}
+> f(x_k) - f^* \le \frac{2 L D^2}{k + 2}. \tag{12.13}
 > $$
 >
->   且迭代点 $x_k$ 天然是至多 $k+1$ 个可行域极点（在 $\ell_1$ 球上即至多 $k+1$ 稀疏向量，在核范数球上即秩不超过 $k+1$ 的低秩矩阵）的凸组合。
+>   此外，由于 $\gamma_0 = 1$ 使首步 $x_1 = s_0$ 即为单个极点，由数学归纳法可知，对一切 $k\ge 1$，迭代点 $x_k$ 天然是至多 $k$ 个极点 $\{s_0,\dots,s_{k-1}\}$ 的凸组合：在 $\ell_1$ 球上至多为 $k$-稀疏向量，在核范数球上为秩不超过 $k$ 的低秩矩阵；若改用一般步长 $\gamma_k\in(0,1]$ 并从极点 $x_0$ 出发，则 $x_k$ 至多为 $k+1$ 个极点的凸组合。
 
 **证明.** (1) 由凸性与 $s_k$ 的极小化定义，对最优解 $x^*\in\mathcal{X}$ 有 $f(x_k) - f^* \le \langle\nabla f(x_k), x_k - x^*\rangle \le \max_{s\in\mathcal{X}}\langle\nabla f(x_k), x_k - s\rangle = \langle\nabla f(x_k), x_k - s_k\rangle = g_{\mathrm{FW}}(x_k)$。
 
@@ -583,7 +584,7 @@ $$
 
 ### 12.3.1 极大单调算子、Douglas–Rachford 分裂与 Chambolle–Pock PDHG
 
-近端梯度法、ADMM 与外梯度法均可统一于更高抽象层级的**极大单调算子包含问题** $0\in (A + B)(x)$ 之中；这一算子视角同时导出在处理成像全变差（TV）等大型不可逆线性算子 $K$ 时无需任何线性方程组求解的 Chambolle–Pock 原始–对偶混合梯度法。
+近端梯度法、ADMM 与外梯度法均可统一于更高抽象层级的**极大单调算子包含问题** $0\in (A + B)(x)$ 之中；这一算子视角同时导出了 Chambolle–Pock 原始–对偶混合梯度法：在处理成像全变差（TV）等含大型不可逆线性算子 $K$ 且对应近端映射具闭式解的问题时，它彻底避免了涉及 $K^T K$ 的线性方程组求解。
 
 > [!NOTE] 定义 12.17（极大单调算子、预解演算与 Douglas–Rachford 分裂）
 > 设集值算子 $T:{\mathbb{R}}^d\rightrightarrows{\mathbb{R}}^d$。
@@ -599,7 +600,7 @@ $$
 >
 >   由于 $R_{\gamma A} R_{\gamma B}$ 非扩张，$T_{\mathrm{DR}}$ 为 $\frac{1}{2}$-平均（强非扩张）算子；由 Krasnosel'skii–Mann 不动点定理，$z_k\to z^*$ 且 $x^* = J_{\gamma B}(z^*)$ 满足 $0\in (A+B)(x^*)$。特别地，定义 12.15 中的 **ADMM 严格等价于在 Fenchel 对偶问题上执行 Douglas–Rachford 分裂**。
 
-当目标形如 $\min_{x\in{\mathbb{R}}^n} f(x) + g(K x)$（如二维图像去噪中的各向同性总变差 $g(\nabla x)$），直接应用 ADMM 须在每步求解线性系统 $(I + \rho K^T K)x = \text{rhs}$；若 $K$ 无快速对角化结构（如非结构网格或 Radon 层析算子），求解线性系统将极其昂贵。**Chambolle–Pock 算法**通过显式解耦 $K$ 与 $K^T$，彻底避免矩阵求逆。
+当目标形如 $\min_{x\in{\mathbb{R}}^n} f(x) + g(K x)$（如二维图像去噪中的各向同性总变差 $g(\nabla x)$），直接应用 ADMM 须在每步求解线性系统 $(I + \rho K^T K)x = \text{rhs}$；若 $K$ 无快速对角化结构（如非结构网格或 Radon 层析算子），求解线性系统将极其昂贵。**Chambolle–Pock 算法**通过显式解耦 $K$ 与 $K^T$，彻底避免了涉及耦合算子 $K^T K$ 的矩阵求逆。
 
 > [!IMPORTANT] 定理 12.18（Chambolle–Pock 原始–对偶混合梯度法（PDHG）收敛定理）
 > 考虑复合凸鞍点问题
@@ -610,7 +611,7 @@ $$
 >   \min_{x\in{\mathbb{R}}^n}\max_{y\in{\mathbb{R}}^m}\; \mathcal{L}(x, y) \coloneqq f(x) + \langle K x, y\rangle - g^*(y),
 > $$
 >
-> 其中 $f, g$ 为正常闭凸函数，$K\in{\mathbb{R}}^{m\times n}$，且存在鞍点 $u^*=(x^*, y^*)$。选定步长 $\tau, \sigma > 0$，**Chambolle–Pock（PDHG）算法**每步仅执行两次近端映射与两次矩阵–向量乘（无任何线性求解）：
+> 其中 $f, g$ 为正常闭凸函数，$K\in{\mathbb{R}}^{m\times n}$，且存在鞍点 $u^*=(x^*, y^*)$。选定步长 $\tau, \sigma > 0$，**Chambolle–Pock（PDHG）算法**每步仅执行两次近端映射与两次矩阵–向量乘，从而彻底回避涉及耦合算子 $K^T K$ 的线性方程求解；当 $\operatorname{prox}_{\tau f}$ 与 $\operatorname{prox}_{\sigma g^*}$ 均具闭式表达时，单步迭代无需任何线性系统求解：
 >
 > $$
 > \begin{aligned}
@@ -819,7 +820,7 @@ Regret/sqrt(T): EG=1.497 OGD=2.062
 
 1. **12.1** **[基础]**  设镜像势函数取欧氏平方 $h(x)=\frac{1}{2}\|x\|_2^2$ 与单纯形负熵 $h(x)=\sum_{i=1}^d x_i\log x_i$。分别计算对应的 Bregman 散度 $D_h(x,y)$，并严格推导式 (12.14) 在两种情形下的闭式迭代公式（欧氏投影梯度与指数权重更新）。
 2. **12.2** **[基础]**  考虑二维病态二次函数 $f(x,y)=\frac{1}{2}(x^2 + \kappa y^2)$（$\kappa>1$），初值 $z_0=(1, 1/\kappa)^T$。求每步精确一维线搜索步长 $\alpha_* = \frac{g^T g}{g^T H g}$ 及第 $k$ 步函数比值 $f(z_k)/f(z_0)$ 的精确闭式表达式；当 $\kappa=100$ 时算出使 $f(z_k)/f(z_0)\le 10^{-6}$ 的最小步数。
-3. **12.3** **[进阶]**  设 Lasso 目标 $F(x)=\frac{1}{2}\|Ax-b\|_2^2+\lambda\|x\|_1$（$\lambda\ge 0$）。用次微分最优性条件求使零向量 $x^*=0$ 成为全局最优解的最小阈值 $\lambda_{\max}$；进一步验证在 $1$-维或正交设计 $A^T A = I$ 下，近端梯度 ISTA 仅需 $1$ 步即可精确命中全局最优解。
+3. **12.3** **[进阶]**  设 Lasso 目标 $F(x)=\frac{1}{2}\|Ax-b\|_2^2+\lambda\|x\|_1$（$\lambda\ge 0$）。用次微分最优性条件求使零向量 $x^*=0$ 成为全局最优解的最小阈值 $\lambda_{\max}$；进一步验证在非退化 $1$-维设计 $A=a\in{\mathbb{R}}^m\setminus\{0\}$ 以及列正交设计 $A^T A = I_d$ 下，取步长 $1/L = 1/\|A^T A\|_2$ 的近端梯度 ISTA 从任意初值出发均仅需 $1$ 步即可精确命中全局最优解。
 4. **12.4** **[进阶]**  证明在无先验总轮数 $T$ 知识时，如何通过对定理 12.10 施用**倍增技巧**（doubling trick，依次在长度 $2^0, 2^1, 2^2,\dots$ 的时段内重启学习率）保持全局 $O(G\sqrt{BT})$ 遗憾界，并求出精确常数放大因子。
 5. **12.5** **[挑战]**  证明凸且 $L$-光滑函数必满足余强制性 $\langle\nabla f(x)-\nabla f(y), x-y\rangle \ge \frac{1}{L}\|\nabla f(x)-\nabla f(y)\|_2^2$；再利用该不等式证明在 $\mu$-强凸且 $L$-光滑条件下，梯度下降取步长 $\eta = \frac{2}{L+\mu}$ 时严格满足 $\|x_{k+1}-x^*\|_2 \le \frac{\kappa-1}{\kappa+1}\|x_k-x^*\|_2$。
 6. **12.6** **[编程]**  编写自包含 Python 程序验证两类典型现象：（a）在二维病态二次谷底 $f(x,y)=\frac{1}{2}(x^2+100y^2)$ 初值 $(1,0.01)$ 上比较精确线搜索 GD、步长越界 $\eta=2.05/L$ 发散与 Nesterov 加速（记录非单调目标反弹次数及加入梯度重启后的加速步数）；（b）在对角病态 Lasso 基准 $a=(1, 0.1), b=(2,1), \lambda=0.02$ 上验证 ISTA 沿弱方向达到 $1\%$ 相对误差的精确首步 $k=459$，并对比 FISTA 与 ADMM 步数。

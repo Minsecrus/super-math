@@ -341,7 +341,7 @@
   \end{enumerate}
 \end{definition}
 
-光滑定向流形族在面积有界下可能出现颈部收缩、支集重叠加倍或拓扑亏格突变，从而逃出经典微分流形范畴；而整流空间 $\mathbf{I}_k(U)$ 在弱拓扑下恰好闭合，这是几何测度论的核心紧性定理：
+光滑定向流形族在面积有界下可能出现颈部收缩、支集重叠加倍或拓扑亏格突变，从而逃出经典微分流形范畴；与之相对，只要整 $k$-流列在每个相对紧开集上同时保持质量与边界质量一致有界，其弱收敛子列必仍落入整流空间 $\mathbf{I}_k(U)$ 之中。这正是几何测度论的核心紧性定理：
 
 \begin{theorem}[Federer--Fleming 紧性定理与广义 Plateau 问题]\label{thm:ch5-federer-fleming-plateau}
   \idxtarget{idx:federer_fleming_plateau}设 $U \subseteq \R^n$ 为开集，$1 \le k \le n$。
@@ -555,5 +555,5 @@ if __name__ == "__main__":
     (b) 若 $\{\mu_n\} \subseteq \mathcal{P}(\R)$ 满足一致 $p$ 阶矩界 $\sup_{n \ge 1} \int_\R |x|^p\,\dd\mu_n(x) \le M < \infty$（某 $p > 0$），证明 $\{\mu_n\}$ 胎紧，从而由 Prokhorov 定理必含弱收敛子列。
 
   \item \codeex
-    编写 Python 脚本完成两项计算实验：(a) 利用 Cantor 测度自相似律（例~\ref{ex:ch5-cantor-measure}(iii)）推导出精确矩递推式 $M_m = \int_0^1 x^m\,\dd\mu_\varphi$，求出 $m = 1, \dots, 6$ 的解析值并与 $k=12$ 阶中点原子逼近误差逐项对照；(b) 对指数分布 $\mathrm{Exp}(1)$ 生成 $N \in \{100, 400, 1600, 6400\}$ 的经验样本（每规模重复 $30$ 次取均值），利用分位数积分 $W_1 = \int_0^1 |F_N^{-1}(u) - F^{-1}(u)|\,\dd u$ 验证 $\sqrt{N}\,W_1$ 趋于稳定常数。
+    编写 Python 脚本完成两项计算实验：(a) 利用 Cantor 测度自相似律（例~\ref{ex:ch5-cantor-measure}(iii)）推导出精确矩递推式 $M_m = \int_0^1 x^m\,\dd\mu_\varphi$，求出 $m = 1, \dots, 6$ 的解析值并与 $k=12$ 阶中点原子逼近误差逐项对照；(b) 对指数分布 $\mathrm{Exp}(1)$ 生成规模为 $N \in \{100, 400, 1600, 6400\}$ 的经验样本，每规模独立重复 $400$ 次并利用分位数积分 $W_1 = \int_0^1 |F_N^{-1}(u) - F^{-1}(u)|\,\dd u$ 估计期望 $\E[\sqrt{N}\,W_1(\hat{\mu}_N, \mathrm{Exp}(1))]$ 及其标准误，验证该期望稳定在 Donsker 理论极限 $\sqrt{\pi/2} \approx 1.2533$ 附近。
 \end{exercises}

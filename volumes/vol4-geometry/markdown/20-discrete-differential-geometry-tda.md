@@ -119,7 +119,7 @@ $$
 - **$kd$-树**（$kd$-tree）轮流按各坐标维度的中位数递归二分点集，预处理耗时 $O(n\log n)$、仅占线性空间 $O(n)$。查询时对完全包含于 $R$ 的子树直接全量报告，仅向被 $R$ 边界切穿的子树递归；在二维情形下，任一条水平或铅直边界线最多同时穿过深度加 $2$ 层的 $4$ 个孙区域中的 $2$ 个，满足递推 $Q(n)\le 2Q(n/4)+O(1)$，解得 $Q(n)=O(\sqrt{n})$，一般 $d$ 维查询时间为 $O(n^{1-1/d}+k)$。
 - **区域树**（range tree）以多级嵌套平衡搜索树换取多对数查询时间：占空间 $O(n\log^{d-1}n)$，支持 $O(\log^d n + k)$ 时间查询；对 $d\ge 2$ 配合**分数级联**（fractional cascading）共享最末维有序指针，查询时间进一步降至 $O(\log^{d-1}n + k)$。
 3. **平面点定位与梯形剖分**：给定具 $n$ 条无内部交叉边的平面直线图（将平面划分为若干多边形面），欲以 $O(\log n)$ 时间定位任意查询点 $q\in{\mathbb{R}}^2$ 所属的面。从每个顶点向上、下发射铅直射线段直至撞击首条线段，便将包围盒细分为至多 $3n+1$ 个**梯形单元**（**梯形剖分**，trapezoidal decomposition）。将 $n$ 条线段按均匀随机排列逐条插入，同时用历史有向无环图（DAG）记录每次插入引发的梯形分裂：由倒向分析（backward analysis），对任意固定查询点 $q$，第 $i$ 步插入的随机线段改变包含 $q$ 的梯形的概率至多为 $4/i$（梯形由至多 $4$ 条线段界定），故 DAG 期望深度为 $\sum_{i=1}^n O(1/i) = O(\log n)$，从而以期望 $O(n\log n)$ 预处理时间与 $O(n)$ 空间实现期望 $O(\log n)$ 点定位查询。
-4. **超平面排列与几何 $\varepsilon$-网**：${\mathbb{R}}^d$ 中 $n$ 个超平面族 $H$ 切分出的胞腔复合体称为**超平面排列**（hyperplane arrangement）$\mathcal{A}(H)$，一般位置下其顶维胞腔数为 $\sum_{j=0}^d\binom{n}{j}=\Theta(n^d)$。**区域定理**（Zone Theorem）断言：任意新增超平面 $h$ 所穿过的全部胞腔的各维面总数仅为 $O(n^{d-1})$，由此增量构造整个排列仅需最优时间 $O(n^d)$。将有限点集 $X\subset{\mathbb{R}}^d$ 与一族几何区域 $\mathcal{R}$（如半空间或欧氏球）组成**区域空间** $(X,\mathcal{R})$，其 **VC 维** $d_{\mathrm{VC}}$ 定义为能被 $\mathcal{R}$ 打散（切出全部 $2^{|A|}$ 个子集）的最大子集 $A\subseteq X$ 的基数（由 Radon 定理，${\mathbb{R}}^d$ 中半空间族与球族皆有 $d_{\mathrm{VC}}=d+1$）。称子集 $N\subseteq X$ 为**$\varepsilon$-网**（$\varepsilon$-net），若对任意满足 $|R\cap X|\ge\varepsilon|X|$ 的区域 $R\in\mathcal{R}$ 均有 $N\cap R\neq\emptyset$。
+4. **超平面排列与几何 $\varepsilon$-网**：${\mathbb{R}}^d$ 中 $n$ 个超平面族 $H$ 切分出的胞腔复合体称为**超平面排列**（hyperplane arrangement）$\mathcal{A}(H)$，一般位置下其顶维胞腔数为 $\sum_{j=0}^d\binom{n}{j}=\Theta(n^d)$。**区域定理**（Zone Theorem）断言：任意新增超平面 $h$ 所穿过的全部胞腔的各维面总数仅为 $O(n^{d-1})$，由此增量构造整个排列仅需最优时间 $O(n^d)$。将底集 $X\subseteq{\mathbb{R}}^d$ 与一族几何区域 $\mathcal{R}$（如半空间族或欧氏球族）组成**区域空间** $(X,\mathcal{R})$，其 **VC 维** $d_{\mathrm{VC}}(X,\mathcal{R})$ 定义为能被 $\mathcal{R}$ 打散——即交集族 $\{R\cap A : R\in\mathcal{R}\}$ 遍取 $A$ 的全部 $2^{|A|}$ 个子集——的最大有限子集 $A\subseteq X$ 的基数。由 Radon 定理，全空间 ${\mathbb{R}}^d$ 上的半空间族与欧氏球族皆精确满足 $d_{\mathrm{VC}}({\mathbb{R}}^d,\mathcal{R}) = d+1$；从而对任意有限点集 $X\subset{\mathbb{R}}^d$，其诱导区域空间的 VC 维必满足上界 $d_{\mathrm{VC}}(X,\mathcal{R})\le d+1$，当样本数不足或点集共线共面退化时该上界可严格成立。对有限点集 $X$，称子集 $N\subseteq X$ 为**$\varepsilon$-网**（$\varepsilon$-net），若对任意满足 $|R\cap X|\ge\varepsilon|X|$ 的区域 $R\in\mathcal{R}$ 均有 $N\cap R\neq\emptyset$。
 
 > [!IMPORTANT] 定理 20.6（Haussler–Welzl 几何 $\varepsilon$-网定理）
 > 设区域空间 $(X,\mathcal{R})$ 具有有限 VC 维 $d_{\mathrm{VC}}$，$\varepsilon,\delta\in(0,1)$。从 $X$ 中独立均匀随机抽样规模满足
@@ -170,20 +170,20 @@ $$
 >
 >   （约定 $0$-单纯形体积 $|v|\coloneqq1$）。
 
-按 (20.1) 与 (20.2)，在二维定向三角网格（$n=2$）上，$0$-形式的离散余微分可写为 $\delta_1 = *_0^{-1} \mathrm{d}_0^{\mathsf T} *_1$，从而正定离散 Hodge–Laplacian 为
+按 (20.1) 与 (20.2)，在二维定向三角网格（$n=2$）上，$0$-形式的离散余微分可写为 $\delta_1 = *_0^{-1} \mathrm{d}_0^{\mathsf T} *_1$，从而离散 $0$-形式 Hodge–Laplacian 为
 
 $$
 \Delta_0 = \delta_1 \mathrm{d}_0 = *_0^{-1} \mathrm{d}_0^{\mathsf T} *_1 \mathrm{d}_0 = M^{-1} L,
 $$
 
-其中 $M \coloneqq *_0$ 为对角顶点对偶面积质量矩阵，$L \coloneqq \mathrm{d}_0^{\mathsf T} *_1 \mathrm{d}_0$ 为对称半正定刚度矩阵。
+其中 $M \coloneqq *_0$ 为对角正定顶点对偶面积质量矩阵，$L \coloneqq \mathrm{d}_0^{\mathsf T} *_1 \mathrm{d}_0$ 为对称半正定刚度矩阵。无 Dirichlet 边界约束时，常向量 $\mathbf{1}$ 满足 $L\mathbf{1}=0$，故 $L$ 带有常数零核而仅半正定，$\Delta_0$ 亦关于 $M$-内积自伴半正定且核空间由各连通分支上的常函数张成。
 
 ### 20.2.2 余切 Laplacian 的 DEC 与 FEM 双重推导
 
 > [!IMPORTANT] 定理 20.8（二维余切 Laplacian 公式及 FEM 等价性）
 > 设 $K$ 为二维定向三角网格（每条内部边 $e_{ij}$ 由两个三角形共享，其相对的两个内角记为 $\alpha_{ij}$ 与 $\beta_{ij}$）。则：
 >
-> 1. 在外心对偶网格下，每条对偶边 $e_{ij}^\star$ 垂直平分原始边 $e_{ij}$，且其有向长度比精确等于余切权重：
+> 1. 在外心对偶网格下，每条连接相邻外心的对偶边 $e_{ij}^\star$ 所在直线恰为原始边 $e_{ij}$ 的垂直平分线；当相邻两三角形皆为锐角三角形时线段 $e_{ij}^\star$ 穿过 $e_{ij}$ 中点，而存在钝角或四点共圆时两外心可落于 $e_{ij}$ 同侧乃至重合。无论哪种情形，其有向长度比均精确等于余切权重：
 >
 > $$
 > \frac{|e_{ij}^\star|}{|e_{ij}|}
@@ -205,7 +205,7 @@ $$
   \implies \frac{|c_1 m|}{|e_{ij}|} = \frac{1}{2}\cot\alpha_{ij}.
 $$
 
-当 $\alpha_{ij} > \frac{\pi}{2}$ 时，外心 $c_1$ 位于边 $e_{ij}$ 外侧，按外心连线定向取负有向距离 $-|c_1 m|$，而 $\angle v_i c_1 m = \pi-\alpha_{ij}$ 给出 $-\frac{|c_1 m|}{|e_{ij}|} = -\frac{1}{2}\cot(\pi-\alpha_{ij}) = \frac{1}{2}\cot\alpha_{ij}$，公式依然严格成立。对邻接的另一三角形 $T_2$（对角 $\beta_{ij}$）同理得 $\frac{|m c_2|}{|e_{ij}|} = \frac{1}{2}\cot\beta_{ij}$。相加即证 (20.3)。将 $(\mathrm{d}_0 u)_{ij} = u_j - u_i$ 代入 $L = \mathrm{d}_0^{\mathsf T} *_1 \mathrm{d}_0$，由于 $(\mathrm{d}_0^{\mathsf T}\eta)_i = \sum_{j\sim i}(-\eta_{ij})$（当边由 $i$ 指向 $j$），立得
+当 $\alpha_{ij} > \frac{\pi}{2}$ 时，外心 $c_1$ 位于边 $e_{ij}$ 外侧，按外心连线定向取负有向距离 $-|c_1 m|$，而 $\angle v_i c_1 m = \pi-\alpha_{ij}$ 给出 $-\frac{|c_1 m|}{|e_{ij}|} = -\frac{1}{2}\cot(\pi-\alpha_{ij}) = \frac{1}{2}\cot\alpha_{ij}$，公式依然严格成立。对邻接的另一三角形 $T_2$（对角 $\beta_{ij}$）同样计算 $m$ 到外心 $c_2$ 的有向距离比 $\frac{1}{2}\cot\beta_{ij}$，两段有向距离相加即证 (20.3)；特别当 $\alpha_{ij}+\beta_{ij}=\pi$ 即四点共圆时，两外心重合，有向对偶边长为零，与 $\cot\alpha_{ij}+\cot\beta_{ij}=0$ 一致。将 $(\mathrm{d}_0 u)_{ij} = u_j - u_i$ 代入 $L = \mathrm{d}_0^{\mathsf T} *_1 \mathrm{d}_0$，由于 $(\mathrm{d}_0^{\mathsf T}\eta)_i = \sum_{j\sim i}(-\eta_{ij})$（当边由 $i$ 指向 $j$），立得
 
 $$
 (Lu)_i = -\sum_{j\sim i} \frac{|e_{ij}^\star|}{|e_{ij}|}(u_j - u_i)
@@ -285,9 +285,9 @@ $$
 
 1. **一步短时热扩散**：取时间步长 $t = h^2$（$h$ 为网格平均边长），求解隐式 Euler 热方程 $(M + t L) u = \delta_p$；
 2. **归一化梯度场**：在每个三角形面片 $f$ 上计算分段线性函数 $u$ 的常梯度 $\nabla u|_f$，归一化得单位切向量场 $X|_f = -\nabla u / |\nabla u|$；
-3. **Poisson 距离重建**：计算离散散度 $(\operatorname{div} X)_i = \frac{1}{2}\sum_{T\ni i}\bigl(\cot\theta_{k}\langle e_{ij},X_T\rangle + \cot\theta_{j}\langle e_{ik},X_T\rangle\bigr)$，求解稀疏对称线性方程 $L\phi = -\operatorname{div} X$（符号源于正定 $L=-\operatorname{div}\operatorname{grad}$），平移使 $\phi(p)=0$ 即得全网格测地距离。
+3. **Poisson 距离重建**：计算离散散度 $(\operatorname{div} X)_i = \frac{1}{2}\sum_{T\ni i}\bigl(\cot\theta_{k}\langle e_{ij},X_T\rangle + \cot\theta_{j}\langle e_{ik},X_T\rangle\bigr)$，求解稀疏对称线性方程 $L\phi = -\operatorname{div} X$，其中右端负号源于半正定约定 $L = -\operatorname{div}\operatorname{grad}$。在连通闭网格或 Neumann 边界网格上，$L$ 具有一维常数零核 $\operatorname{span}\{\mathbf{1}\}$ 而奇异不可逆，但离散散度场自动满足相容条件 $\mathbf{1}^{\mathsf T}\operatorname{div} X = 0$；因此通过施加规范条件——例如钉住单个参考顶点 $\phi(v_0)=0$ 并消去对应行列得对称正定约化矩阵 $L_{\mathrm{red}}$，或在零均值子空间 $\mathbf{1}^\perp$ 上求解——即可唯一求出 $\phi$，再整体平移使 $\phi(p)=0$ 即得全网格测地距离。
 
-预分解矩阵 $(M+tL)$ 与 $L$ 后，切换任意新源点只需线性时间回代，兼具速度与稳健性（习题 20.6 将在 $S^2$ 网格上直接编程验证）。
+预先对对称正定矩阵 $(M+tL)$ 与固定参考点后的约化刚度矩阵 $L_{\mathrm{red}}$ 作稀疏 Cholesky 分解，切换任意新源点 $p$ 便只需线性时间回代并平移 $\phi \leftarrow \phi - \phi(p)$，兼具速度与稳健性；习题 20.6 将在 $S^2$ 网格上直接编程验证。
 
 ## 20.3 Vietoris–Rips 滤过、持续同调与稳定性定理
 
@@ -376,7 +376,7 @@ $$
 注意每个有限点 $p=(b,d)$ 到对角线 $\Delta$ 的最近 $\ell_\infty$ 距离恰为其半寿命 $\frac{1}{2}(d-b)$（投影点为 $(\frac{b+d}{2}, \frac{b+d}{2})$）。因此若微扰引入一条极短的噪声条，双射 $\gamma$ 可将其以极小代价 $\frac{1}{2}(d-b)$ 直接配对到对角线上，而不会破坏全局距离。
 
 > [!IMPORTANT] 定理 20.14（持续同调稳定性定理）
-> 设 $f, g: K \to {\mathbb{R}}$ 是有限单纯复形 $K$ 上的两个单调滤过函数（或可三角化紧空间上的两个驯服函数），记 $\|f-g\|_\infty \coloneqq \max_{\sigma\in K}|f(\sigma)-g(\sigma)|$。则对一切阶数 $k\ge 0$，恒有
+> 设 $f, g: K \to {\mathbb{R}}$ 是有限单纯复形 $K$ 上的两个单调滤过函数，记 $\|f-g\|_\infty \coloneqq \max_{\sigma\in K}|f(\sigma)-g(\sigma)|$。则对一切阶数 $k\ge 0$，恒有
 >
 > $$
 > d_{\mathrm{B}}\bigl(\mathrm{Dgm}_k(f),\, \mathrm{Dgm}_k(g)\bigr) \le \|f - g\|_\infty. \tag{20.8}
@@ -384,7 +384,7 @@ $$
 >
 > 特别地，对同一指标集上具有不同距离矩阵 $d_X, d_Y$ 的有限度量点云 $X, Y$，其 Vietoris–Rips 持续图满足 $d_{\mathrm{B}}\bigl(\mathrm{Dgm}_k(\operatorname{VR}(X)), \mathrm{Dgm}_k(\operatorname{VR}(Y))\bigr) \le \max_{i,j}|d_X(i,j)-d_Y(i,j)|$。
 
-**证明.** 给出通过**代数 $\delta$-交织**（$\delta$-interleaving）**与线性插值**的证明核心。记 $\delta \coloneqq \|f-g\|_\infty$。对任意实数 $t\in{\mathbb{R}}$，记子水平复形 $K_t^f = f^{-1}(-\infty, t]$、$K_t^g = g^{-1}(-\infty, t]$，并记 $\mathbb{U} = \{H_k(K_t^f;\mathbb{F})\}_{t\in{\mathbb{R}}}$ 与 $\mathbb{V} = \{H_k(K_t^g;\mathbb{F})\}_{t\in{\mathbb{R}}}$ 为对应的实参数持续模（内部转移映射记为 $u_s^t, v_s^t$）。
+**证明.** 记 $\delta \coloneqq \|f-g\|_\infty$。对任意实数 $t\in{\mathbb{R}}$，记子水平复形 $K_t^f = f^{-1}(-\infty, t]$、$K_t^g = g^{-1}(-\infty, t]$，并记 $\mathbb{U} = \{H_k(K_t^f;\mathbb{F})\}_{t\in{\mathbb{R}}}$ 与 $\mathbb{V} = \{H_k(K_t^g;\mathbb{F})\}_{t\in{\mathbb{R}}}$ 为对应的实参数持续模（内部转移映射记为 $u_s^t, v_s^t$）。
 
 **第一步（诱导 $\delta$-交织）**：因对一切 $\sigma\in K$ 有 $|f(\sigma)-g(\sigma)|\le\delta$，故对所有 $t\in{\mathbb{R}}$ 均有包含关系 $K_t^f \subseteq K_{t+\delta}^g$ 与 $K_t^g \subseteq K_{t+\delta}^f$。包含映射在 $k$ 阶同调上诱导一族线性映射 $\Phi_t: \mathbb{U}_t \to \mathbb{V}_{t+\delta}$ 与 $\Psi_t: \mathbb{V}_t \to \mathbb{U}_{t+\delta}$，它们与内部转移交换，且由复合包含 $K_t^f \hookrightarrow K_{t+\delta}^g \hookrightarrow K_{t+2\delta}^f$ 及对称式自动满足
 
@@ -395,16 +395,9 @@ $$
   \quad (\forall t\in{\mathbb{R}}).
 $$
 
-这正是持续模 $\mathbb{U}$ 与 $\mathbb{V}$ 之间的**$\delta$-交织**（代数交织距离 $d_I(\mathbb{U},\mathbb{V}) \le \delta$）。
+这正是持续模 $\mathbb{U}$ 与 $\mathbb{V}$ 之间的**$\delta$-交织**，表明代数交织距离满足 $d_I(\mathbb{U},\mathbb{V}) \le \delta$。
 
-**第二步（盒引理与单步匹配）**：对任意矩形区域 $R = [a,b]\times[c,d]$（$a<b<c<d$），记 $\mathrm{Dgm}(f)$ 中落入 $R$ 的点总数（计重数）为 $\#_R(f)$，令其 $\delta$-膨胀矩形为 $R^\delta \coloneqq [a-\delta, b+\delta]\times[c-\delta, d+\delta]$。利用交织映射的复合分解
-
-$$
-H_k(K_b^f) \xrightarrow{\Phi_b} H_k(K_{b+\delta}^g)
-  \to H_k(K_{c-\delta}^g) \xrightarrow{\Psi_{c-\delta}} H_k(K_c^f),
-$$
-
-在商空间像维数上可得 $\#_R(f) \le \#_{R^\delta}(g)$（当 $b+\delta < c-\delta$ 时）；对区间分解中每个区间模而言，交织在有限条形码间诱导如下局部移动界：考虑线性插值族 $h_s \coloneqq (1-s)f + s g$（$s\in[0,1]$），则 $\|h_{s_1} - h_{s_2}\|_\infty = |s_1 - s_2|\,\delta$。由于 $K$ 有限，当 $s$ 在 $[0,1]$ 变动时，只有有限个临界时刻 $0 = s_0 < s_1 < \cdots < s_L = 1$ 会发生某两个单纯形的滤过值次序交换；在任意开区间 $(s_{r-1}, s_r)$ 内，单纯形排列顺序保持恒定，故 $\mathbb{F}_2$ 列约简产生的生灭配对索引 $(\sigma_i, \sigma_j)$ 恒定不变，每个持续点 $(h_s(\sigma_i), h_s(\sigma_j))$ 随 $s$ 线性连续移动，其 $\ell_\infty$ 位移严格受控于
+**第二步（线性插值与分段匹配）**：在有限单纯复形 $K$ 上考虑单调滤过函数的线性插值族 $h_s \coloneqq (1-s)f + s g$（$s\in[0,1]$），则 $\|h_{s_1} - h_{s_2}\|_\infty = |s_1 - s_2|\,\delta$。对任意两个不恒相等的单纯形 $\sigma, \sigma'\in K$，线性方程 $h_s(\sigma) = h_s(\sigma')$ 至多有一个根；因 $K$ 有限，存在有限个临界时刻 $0 = s_0 < s_1 < \cdots < s_L = 1$，使任意开区间 $(s_{r-1}, s_r)$ 内全体单纯形的滤过值严格偏序保持不变。在 $(s_{r-1}, s_r)$ 上按 $(h_s(\sigma), \dim\sigma)$ 并以固定次序打破恒等平局，得到一个固定全序 $\pi_r$；由连续性，该全序 $\pi_r$ 对两端点 $h_{s_{r-1}}$ 与 $h_{s_r}$ 依然是合法的滤过排序。在 $\pi_r$ 下执行标准 $\mathbb{F}_2$ 列约简，由于边缘矩阵完全相同，$h_{s_{r-1}}$ 与 $h_{s_r}$ 产生完全相同的有限配对索引 $(\sigma_i, \sigma_j)$ 与本质单形索引 $\sigma_i$；又由定义 20.12(3) 区间分解的唯一性，持续图不依赖同值单形的平局排序，只是将端点重合的零寿命对归入对角线 $\Delta$。由此构造 $\mathrm{Dgm}_k(h_{s_{r-1}})$ 与 $\mathrm{Dgm}_k(h_{s_r})$ 间的直接双射，将 $(h_{s_{r-1}}(\sigma_i), h_{s_{r-1}}(\sigma_j))$ 映至 $(h_{s_r}(\sigma_i), h_{s_r}(\sigma_j))$ 且将本质点 $(h_{s_{r-1}}(\sigma_i), \infty)$ 映至 $(h_{s_r}(\sigma_i), \infty)$，每对匹配点的 $\ell_\infty$ 位移均受控于
 
 $$
 \max\bigl(|h_{s_r}(\sigma_i)-h_{s_{r-1}}(\sigma_i)|,\,
@@ -412,7 +405,7 @@ $$
   \le \|h_{s_r}-h_{s_{r-1}}\|_\infty = (s_r - s_{r-1})\delta.
 $$
 
-而在相邻单纯形恰好发生值相等（次序交换）的临界点 $s_r$ 处，任何交换前后的两套配对仅对应重数相同、坐标重合的点集（至多将零寿命点与对角线互换），故瓶颈距离在该点连续。按三角不等式沿分段路径求和：
+从而 $d_{\mathrm{B}}\bigl(\mathrm{Dgm}_k(h_{s_{r-1}}), \mathrm{Dgm}_k(h_{s_r})\bigr) \le (s_r - s_{r-1})\delta$。按瓶颈距离的三角不等式沿分段路径求和：
 
 $$
 d_{\mathrm{B}}\bigl(\mathrm{Dgm}_k(f),\mathrm{Dgm}_k(g)\bigr)
@@ -421,6 +414,8 @@ d_{\mathrm{B}}\bigl(\mathrm{Dgm}_k(f),\mathrm{Dgm}_k(g)\bigr)
 $$
 
 对于 Vietoris–Rips 滤过，滤过函数 $f_X(\sigma) = \max_{i,j\in\sigma} d_X(i,j)$ 与 $f_Y(\sigma) = \max_{i,j\in\sigma} d_Y(i,j)$ 在完全单纯复形 $2^V\setminus\{\emptyset\}$ 上满足 $\|f_X - f_Y\|_\infty = \max_{i,j}|d_X(i,j)-d_Y(i,j)|$，直接代入即得推论。 $\blacksquare$
+
+上述分段线性插值证明充分利用了有限单纯复形的有限性。更一般地，对可三角化紧空间 $X$ 上的两个驯服连续函数 $f, g\colon X\to{\mathbb{R}}$，取一致范数 $\|f-g\|_\infty \coloneqq \sup_{x\in X}|f(x)-g(x)|$，第一步中的子水平集包含同样在实参数持续模之间诱导出 $\delta$-交织；由 Chazal 等人的**代数稳定性定理**，借助诱导匹配与 Hall 婚姻定理可直接证得 $d_{\mathrm{B}} \le d_I$，无需依赖有限次单形交换，因而稳定性上界 (20.8) 对一般驯服连续函数同样成立。
 
 ### 20.3.4 现代 TDA 与离散曲率：Mapper、多参数持续性、离散 Morse 与图 Ricci 曲率
 
@@ -462,7 +457,7 @@ $$
 > \kappa_{\mathrm{OR}}(x,y) \coloneqq 1 - \frac{W_1(\mu_x^\alpha,\mu_y^\alpha)}{d(x,y)}. \tag{20.9}
 > $$
 >
->   $\kappa_{\mathrm{OR}}>0$ 刻画邻域测度的正曲率收缩（如完全图与社区内部边），$\kappa_{\mathrm{OR}}=0$ 对应平坦格点 ${\mathbb{Z}}^d$，$\kappa_{\mathrm{OR}}<0$ 识别双曲瓶颈与跨社区桥边（如树结构）；当全局满足 $\kappa_{\mathrm{OR}}\ge\kappa_0>0$ 时，成立离散版 Bonnet–Myers 直径上界与 Lichnerowicz 谱隙下界。
+>   正曲率 $\kappa_{\mathrm{OR}}>0$ 刻画邻域测度的收缩行为，典型地出现在完全图与稠密社区内部边上；平坦格点 ${\mathbb{Z}}^d$ 满足 $\kappa_{\mathrm{OR}}=0$；而负曲率 $\kappa_{\mathrm{OR}}<0$ 用于识别双曲瓶颈、连接高分支社区的桥边以及树中的内部分支边——对树边 $(x,y)$，当两端度数满足 $\deg(x),\deg(y)\ge 2$ 且至少一端不小于 $3$ 时，对一切 $\alpha\in[0,1)$ 恒有 $\kappa_{\mathrm{OR}}(x,y)<0$，而两端度数皆为 $2$ 的路径内部边曲率为零，叶边在 $\alpha\in(0,1)$ 时反而具有正曲率。当图上全局满足 $\kappa_{\mathrm{OR}}\ge\kappa_0>0$ 时，成立离散版 Bonnet–Myers 直径上界与 Lichnerowicz 谱隙下界。
 > 2. **Forman–Ricci 曲率**（Forman–Ricci curvature）：通过对 CW 复形上离散 Bochner–Weitzenböck 分解 $\Delta_1 = \nabla^*\nabla + \operatorname{Ric}$ 直接提取组合曲率项，在无权纯图上每条边 $e=(u,v)$ 的 Forman–Ricci 曲率为
 >
 > $$
@@ -660,4 +655,4 @@ $$
 $$
 4. **20.4** **[进阶]**  设 $P=\{p_1,p_2,p_3\}\subset{\mathbb{R}}^2$ 为边长为 $1$ 的正三角形的三个顶点。显式写出所有 $\varepsilon\ge 0$ 下的 Čech 复形 $\check{C}_\varepsilon(P)$ 与 Vietoris–Rips 复形 $\operatorname{VR}_\varepsilon(P)$，指出 $2$-单纯形 $\{p_1,p_2,p_3\}$ 分别在何临界阈值出现，从而检验命题 20.11 的夹逼关系 $\check{C}_\varepsilon(P) \subseteq \operatorname{VR}_{2\varepsilon}(P) \subseteq \check{C}_{2\varepsilon}(P)$（并说明为何在欧氏平面上右端因子 $2$ 可由 Jung 定理改进为 $\frac{2}{\sqrt{3}}$，但对一般抽象度量空间不可改进）。
 5. **20.5** **[挑战]**  考虑由 $4$ 个顶点 $\{0,1,2,3\}$（滤过值皆为 $0$）、$5$ 条边及 $2$ 个三角形构成的滤过单纯复形 $K$，滤过值依次为 $e_{01}:1,\ e_{12}:1,\ e_{23}:2,\ e_{30}:2,\ e_{02}:3,\ t_{012}:4,\ t_{023}:5$。(a) 写出该滤过在 $\mathbb{F}_2$ 上的边缘矩阵 $\partial_1$ 与 $\partial_2$，手动逐步执行标准列约简算法，标出每个非零列的 $\mathrm{low}(j)$ 及全部生灭配对，写出完整的 $H_0$ 与 $H_1$ 持续图；(b) 若将对角边 $e_{02}$ 的滤过值由 $3$ 微扰至 $3.4$（其余单形值不变），重新求出新的 $H_1$ 持续图，计算新旧 $H_1$ 持续图之间的精确瓶颈距离 $d_{\mathrm{B}}$，并与定理 20.14 的上界 $\|f-g\|_\infty = 0.4$ 对比。
-6. **20.6** **[编程]**  利用自包含的 `numpy`/`scipy` 代码，在单位球面 $S^2$ 的 $2, 3, 4$ 级正八面体细分网格上实现第 20.2 节的测地线热方法（Heat Method）：以北极点 $p_0=(0,0,1)$ 为源点，组装余切 Laplacian $L$ 与质量矩阵 $M$，取 $t=h^2$（$h$ 为平均边长）依次求解隐式热方程 $(M+tL)u=\delta_{p_0}$、归一化面梯度 $X=-\nabla u/|\nabla u|$ 与稀疏 Poisson 方程 $L\phi = -\operatorname{div} X$，将所得测地距离 $\phi$ 与解析大圆距离 $\arccos(z)$ 对比，报告各层级网格的平均误差、最大误差与南极点逼近值。
+6. **20.6** **[编程]**  利用自包含的 `numpy`/`scipy` 代码，在单位球面 $S^2$ 的 $2, 3, 4$ 级正八面体细分网格上实现第 20.2 节的测地线热方法（Heat Method）：以北极点 $p_0=(0,0,1)$ 为源点，组装余切 Laplacian $L$ 与质量矩阵 $M$，取 $t=h^2$（$h$ 为平均边长）依次求解隐式热方程 $(M+tL)u=\delta_{p_0}$、归一化面梯度 $X=-\nabla u/|\nabla u|$ 与固定参考点消除常数零模后的稀疏 Poisson 方程 $L\phi = -\operatorname{div} X$，平移使 $\phi(p_0)=0$ 后将所得测地距离 $\phi$ 与解析大圆距离 $\arccos(z)$ 对比，报告各层级网格的平均误差、最大误差与南极点逼近值。

@@ -460,7 +460,7 @@ Bellman 动态规划原理指出，最优轨迹的任意后半段对中间状态
     \qquad
     \|v^{\pi_v} - v^*\|_\infty \le \frac{2\gamma}{1-\gamma}\|v - v^*\|_\infty.
   \end{equation}
-  \item \textbf{策略迭代单调有限收敛}：从任意确定性策略 $\pi_0$ 出发，交替执行策略评价（解线性系统 $(I-\gamma P^{\pi_k})v^{\pi_k} = r^{\pi_k}$）与贪心改进（$\pi_{k+1} = \pi_{v^{\pi_k}}$），则逐坐标单调不降 $v^{\pi_{k+1}}\ge v^{\pi_k}$，且至多经有限步必收敛至全局最优策略 $\pi^*$。
+  \item \textbf{策略迭代单调有限收敛}：从任意确定性策略 $\pi_0$ 出发，交替执行策略评价——解线性系统 $(I-\gamma P^{\pi_k})v^{\pi_k} = r^{\pi_k}$——与带平局保持规则的贪心改进：在每个状态 $s$ 处选取 $\pi_{k+1}(s)\in\argmax_a\{r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)v^{\pi_k}(s')\}$，且当原动作 $\pi_k(s)$ 已达到该最大值时维持 $\pi_{k+1}(s)=\pi_k(s)$ 不变。则值函数逐坐标单调不降 $v^{\pi_{k+1}}\ge v^{\pi_k}$，且至多经有限步必停机并收敛至全局最优策略 $\pi^*$。
 \end{enumerate}
 \end{theorem}
 
@@ -488,7 +488,7 @@ Bellman 动态规划原理指出，最优轨迹的任意后半段对中间状态
 \end{align*}
 移项除以 $1-\gamma$ 即得第二式。
 
-(3) 由贪心定义 $T^{\pi_{k+1}} v^{\pi_k} = T v^{\pi_k} \ge T^{\pi_k} v^{\pi_k} = v^{\pi_k}$。重复应用保序算子 $T^{\pi_{k+1}}$ 得 $(T^{\pi_{k+1}})^m v^{\pi_k} \ge v^{\pi_k}$，令 $m\to\infty$ 即得 $v^{\pi_{k+1}} \ge v^{\pi_k}$。若 $v^{\pi_{k+1}} = v^{\pi_k}$，则 $T v^{\pi_k} = T^{\pi_{k+1}} v^{\pi_k} = T^{\pi_{k+1}} v^{\pi_{k+1}} = v^{\pi_{k+1}} = v^{\pi_k}$，由不动点唯一性必有 $v^{\pi_k}=v^*$。因有限确定性策略总数 $|\mathcal{A}|^{|\mathcal{S}|}$ 有限且严格改进不可循环，策略迭代必于有限步终止于最优解。
+(3) 由贪心定义 $T^{\pi_{k+1}} v^{\pi_k} = T v^{\pi_k} \ge T^{\pi_k} v^{\pi_k} = v^{\pi_k}$。重复应用保序算子 $T^{\pi_{k+1}}$ 得 $(T^{\pi_{k+1}})^m v^{\pi_k} \ge v^{\pi_k}$，令 $m\to\infty$ 即得 $v^{\pi_{k+1}} \ge v^{\pi_k}$。若 $v^{\pi_{k+1}} = v^{\pi_k}$，则 $v^{\pi_k} \le T v^{\pi_k} = T^{\pi_{k+1}} v^{\pi_k} = T^{\pi_{k+1}} v^{\pi_{k+1}} = v^{\pi_{k+1}} = v^{\pi_k}$，由此不仅有 $T v^{\pi_k} = v^{\pi_k}$ 进而由不动点唯一性得 $v^{\pi_k}=v^*$，而且在每个状态 $s$ 处均有 $(T^{\pi_k} v^{\pi_k})(s) = (T v^{\pi_k})(s)$，即原动作 $\pi_k(s)$ 已达最大值，按平局保持规则立得 $\pi_{k+1}=\pi_k$ 并终止。反之，只要 $\pi_{k+1}\neq\pi_k$，值函数就至少在一个状态上严格增大，故在停机前绝不会重复访问同一策略；由有限确定性策略总数 $|\mathcal{A}|^{|\mathcal{S}|}$ 有限，策略迭代必经有限步停机于全局最优策略 $\pi^*$。
 \end{proof}
 
 当状态或动作空间庞大甚至连续时，显式维护值表不再可行，转向直接优化参数化可微策略 $\pi_\theta(a\mid s)$（$\theta\in\R^d$）。令目标函数为给定初始状态分布 $\rho_0$ 下的期望折扣回报 $J(\theta) \coloneqq \sum_s \rho_0(s) v^{\pi_\theta}(s)$。表面上看，$\grad_\theta J(\theta)$ 似乎需要通过未知环境转移核 $P$ 对稳态状态分布求导，而下面这一定理直接消除了状态分布导数项。
@@ -529,7 +529,13 @@ Bellman 动态规划原理指出，最优轨迹的任意后半段对中间状态
   = b(x)\,\grad_\theta\!\left(\sum_{a\in\mathcal{A}}\pi(a\mid x)\right)
   = b(x)\,\grad_\theta 1 = 0.
 \]
-两式相减即证 \eqref{eq:ch14-pg}。特别地，取基线 $b(s)=v^\pi(s)$ 时，$q^\pi(s,a)-v^\pi(s)$ 即为优势函数 $A^\pi(s,a)$，它在不引入偏差的前提下显著降低蒙特卡洛梯度估计的方差。
+两式相减即证 \eqref{eq:ch14-pg}。既然基线 $b(s)$ 不改变期望梯度，对固定状态 $s$ 极小化单步估计的迹方差等价于极小化二阶矩 $\E_{a\sim\pi_\theta(\cdot\mid s)}\bigl[\|\grad_\theta\ln\pi_\theta(a\mid s)\|_2^2\,(q^\pi(s,a)-b(s))^2\bigr]$，令其关于 $b(s)$ 求导为零即得严格最优的最小方差基线
+\[
+  b^*(s)
+  = \frac{\E_{a\sim\pi_\theta}\bigl[\|\grad_\theta\ln\pi_\theta(a\mid s)\|_2^2\, q^\pi(s,a)\bigr]}
+         {\E_{a\sim\pi_\theta}\bigl[\|\grad_\theta\ln\pi_\theta(a\mid s)\|_2^2\bigr]}.
+\]
+实践中常以状态价值函数 $b(s)=v^\pi(s)$ 作为易于估计的近似基线，使加权因子成为优势函数 $A^\pi(s,a)=q^\pi(s,a)-v^\pi(s)$；该选择可完全消除与状态相关的公共回报偏移并在多数高偏置回报场景下有效降噪，但并非一般意义下的最小方差基线，甚至不保证对一切策略皆优于零基线。例如在单状态二动作问题中取 $q=(1,0)$ 与 logistic 策略 $\pi_\theta(a_1)=p\in(0,1)$，直接计算可得 $\Var(g;b=v^\pi)-\Var(g;b=0)=p^2(1-p)(3p-2)$，当 $p>\frac{2}{3}$ 时减去 $v^\pi$ 反而增大方差，而上述最优基线给出 $b^*=1-p$ 并使该例方差严格归零。
 \end{proof}
 
 当试图把值函数估计（时序差分 TD 学习）推广到函数逼近与离策略数据时，压缩映射保证不再成立，构成强化学习中最典型的数值失稳现象。
@@ -545,7 +551,7 @@ Bellman 动态规划原理指出，最优轨迹的任意后半段对中间状态
   w_{k+1} = w_k + \alpha\,\Phi^T D_b\bigl(\gamma P^\pi - I\bigr)\Phi\,w_k
   \eqqcolon (I + \alpha M)\,w_k,
 \]
-可以显式计算矩阵 $M = \Phi^T D_b(\gamma P^\pi - I)\Phi$ 的特征值。对向量 $u = (1,1,1,1,1,1,1,1)^T$（或 $w$ 在共享权重 $w_8$ 方向），因为 $v_w(7) = w_7 + 2w_8$ 中 $w_8$ 系数为 $2$，经 $\gamma P^\pi$ 回传给全部 $6$ 个上部状态后产生正向强化 $\gamma\cdot 2w_8$，而每个上部状态自身特征 $w_8$ 系数仅为 $1$。直接计算可知 $M$ 具有严格正实特征值 $\lambda_{\max}(M) \approx +0.2393 > 0$，因而对\emph{任意正步长} $\alpha > 0$，迭代阵 $I+\alpha M$ 谱半径严格大于 $1$，参数向量 $\|w_k\|_2$ 必呈指数级发散至无穷大。
+可以显式计算矩阵 $M = \Phi^T D_b(\gamma P^\pi - I)\Phi$ 的特征值。对向量 $u = (1,1,1,1,1,1,1,1)^T$（或 $w$ 在共享权重 $w_8$ 方向），因为 $v_w(7) = w_7 + 2w_8$ 中 $w_8$ 系数为 $2$，经 $\gamma P^\pi$ 回传给全部 $6$ 个上部状态后产生正向强化 $\gamma\cdot 2w_8$，而每个上部状态自身特征 $w_8$ 系数仅为 $1$。直接谱分析表明，$M$ 具有五重负特征值 $-4/7$、一重零特征值（对应特征零空间 $\ker\Phi$）以及两个严格正实特征值 $+0.0222$ 与 $\lambda_{\max}(M) \approx +0.2393$。因而对\emph{任意正步长} $\alpha > 0$，迭代阵 $I+\alpha M$ 的谱半径均严格大于 $1$。虽然严格落入稳定不变子空间或零空间的特殊初值不会发散——例如 $w_0=(1,-1,0,0,0,0,0,0)^T$ 在 $0<\alpha<7/2$ 下指数收敛至零，而 $w_0=(1,1,1,1,1,1,4,-2)^T\in\ker\Phi$ 对一切 $\alpha>0$ 恒定不动——但对几乎所有一般初值而言，只要其在正特征方向上具有非零分量，例如经典测试初值 $w_0=(1,1,1,1,1,1,10,1)^T$，参数向量 $\|w_k\|_2$ 便必呈指数级发散至无穷大。
 \end{example}
 
 \begin{pitfall}[死亡三角：离策略、自举与函数逼近不可兼得的稳定性]
@@ -852,5 +858,5 @@ Baird TD: lam_max=0.2393 |w0|=10.34 |w200|=431.3
   \item \label{ex:ch14-3}\med 设对抗老虎机某轮选择概率向量为 $p_t\in\Delta_K$（所有 $p_{t,i}>0$），损失向量 $\ell_t\in[0,1]^K$ 固定。证明重要性加权估计 $\widehat{\ell}_{t,i} = \mathbf{1}_{\{A_t=i\}}\ell_{t,i}/p_{t,i}$ 的无偏性，计算其精确条件方差 $\Var(\widehat{\ell}_{t,i}\mid\mathcal{F}_{t-1})$，并分析为何当 $p_{t,i}$ 极小时引入 $\gamma$-均匀探索混合 $p'_{t,i}=(1-\gamma)p_{t,i}+\gamma/K$ 能压制方差却引入 $O(\gamma)$ 偏差。
   \item \label{ex:ch14-4}\med 对章首的维修 MDP（运行获利 $3$ 后终止，检修获利 $1$ 并留在本状态，折扣因子 $\gamma=0.9$），考虑参数化平稳策略：以概率 $p(\theta) = (1+e^{-\theta})^{-1}$ 选择检修、$1-p(\theta)$ 选择运行至停机。先直接求闭式值函数 $v(\theta)$ 及其导数 $\frac{\dd v}{\dd\theta}$，再在 $\theta=0$（即 $p=\frac{1}{2}$）处用定理~\ref{thm:ch14-pg} 的式~\eqref{eq:ch14-pg} 逐项核对，验证两者精确相等。
   \item \label{ex:ch14-5}\hard 设固定平稳策略 $\pi$ 诱导的有限 Markov 链不可约且具有严格正平稳分布 $d^\pi$（即 $(d^\pi)^T P^\pi = (d^\pi)^T$，$d^\pi(s)>0$）。令 $D_\pi \coloneqq \diag(d^\pi)$，定义加权内积 $\langle u,v\rangle_{D_\pi} \coloneqq u^T D_\pi v$ 与范数 $\|u\|_{D_\pi} \coloneqq \sqrt{u^T D_\pi u}$。证明：（a）策略评价算子 $T^\pi$ 在 $\|\cdot\|_{D_\pi}$ 下为 $\gamma$-压缩；（b）若 $\Pi_{D_\pi}$ 是到线性子空间 $\mathcal{V}=\Range(\Phi)$ 的 $D_\pi$-正交投影，则投影 Bellman 算子 $\Pi_{D_\pi} T^\pi$ 仍为 $\gamma$-压缩；（c）构造一个 $2$ 状态反例说明若将平稳权重 $d^\pi$ 换为非平稳离策略权重 $w$，则 $T^\pi$ 在 $\|\cdot\|_W$ 下可能扩张（从而解释 Baird 反例的深层根源）。
-  \item \label{ex:ch14-6}\codeex 编写自包含 Python 程序完成两项定量对比：（a）在例~\ref{ex:ch14-pendulum} 的连续倒立摆 LQR 中，将控制权重 $R$ 由 $1$ 增至 $4$，用 \texttt{scipy.linalg.solve\_continuous\_are} 核验 Riccati 残差、闭环特征值以及角度增益变为 $1+\frac{\sqrt{5}}{2}$ 的解析结论；（b）在例~\ref{ex:ch14-baird} 的 Baird 反例上对比离策略半梯度 TD（发散）与残差梯度法（直接最小化均方 Bellman 误差 $\frac{1}{2}\|\Phi w - \gamma P^\pi\Phi w\|_{D_b}^2$）的权重范数演化，输出第 $0, 100, 400$ 步的 $\|w_k\|_2$ 与残差。
+  \item \label{ex:ch14-6}\codeex 编写自包含 Python 程序完成两项定量对比：（a）在例~\ref{ex:ch14-pendulum} 的连续倒立摆 LQR 中，将控制权重 $R$ 由 $1$ 增至 $4$，用 \texttt{scipy.linalg.solve\_continuous\_are} 核验 Riccati 残差、闭环特征值以及角度增益变为 $1+\frac{\sqrt{5}}{2}$ 的解析结论；（b）在例~\ref{ex:ch14-baird} 的 Baird 反例上，从经典初值 $w_0=(1,1,1,1,1,1,10,1)^T$ 出发、取步长 $\alpha=0.05$，对比离策略半梯度 TD 与残差梯度法——即直接最小化均方 Bellman 误差 $\frac{1}{2}\|\Phi w - \gamma P^\pi\Phi w\|_{D_b}^2$ 的梯度迭代——的权重范数演化，输出第 $0, 100, 400$ 步的 $\|w_k\|_2$ 与残差 $\|\Phi w - \gamma P^\pi\Phi w\|_{D_b}$。
 \end{exercises}

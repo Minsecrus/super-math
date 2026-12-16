@@ -90,7 +90,7 @@
 在 $(m-1)$-正则哑铃图 $D_m$（例~\ref{ex:ch6-dumbbell}）上，上述 $h^{-2}$ 依赖并\textbf{不紧致}：
 \begin{itemize}
   \item 由例~\ref{ex:ch6-dumbbell}，$D_m$ 的电导为 $h(D_m)=\Theta(m^{-2})$，故通用界 $\frac{4}{h^2}\ln\frac{\sqrt{n}}{2\varepsilon}$ 会给出高达 $\Theta(m^4\ln m)$ 步的过度保守估计；
-  \item 然而 $D_m$ 的真实谱隙满足 $\lambda_2(D_m)=\Theta(m^{-2})=\Theta(h(D_m))$（贴近 Cheeger 线性上界而非二次下界），直接套用谱隙界 $\frac{2}{\lambda_2}\ln\frac{\sqrt{n}}{2\varepsilon}$ 仅需 $O(m^2\ln m)$ 步；且由于每次跨团概率为 $\Theta(m^{-2})$、团内一步即近乎均匀，真实混合步数恰为 $\Theta(m^2)$，与 $h(D_m)^{-2}=\Theta(m^4)$ 相差一个 $\Theta(m^2)$ 因子。
+  \item 然而 $D_m$ 的真实谱隙满足 $\lambda_2(D_m)=\Theta(m^{-2})=\Theta(h(D_m))$，贴近 Cheeger 线性上界而非二次下界，直接套用谱隙界 $\frac{2}{\lambda_2}\ln\frac{\sqrt{n}}{2\varepsilon}$ 仅需 $O(m^2\ln m)$ 步。更精确地，对懒惰游走而言，从桥边端点 $u_1$ 或 $u_2$ 出发的单步跨团概率为 $\frac{1}{2(m-1)}=\Theta(m^{-1})$，但除 $\mu_1=1$ 与 $\mu_2=1-\Theta(m^{-2})$ 外，转移矩阵其余全部 $2m-2$ 个特征值均为 $\frac{1}{2}+O(m^{-1})$，游走经 $O(1)$ 步即在单团内部近似均匀，此后均摊单步跨团概率为 $\frac{2}{m}\cdot\frac{1}{2(m-1)}=\frac{1}{m(m-1)}=\Theta(m^{-2})$；且对应 $\mu_2$ 的单位特征向量各分量均为 $\Theta(m^{-1/2})$，由此抵消了谱界中的 $\sqrt{n}$ 因子，故对固定 $\varepsilon\in(0,1/2)$ 真实混合步数恰为 $\Theta(m^2)$，与 $h(D_m)^{-2}=\Theta(m^4)$ 相差一个 $\Theta(m^2)$ 因子。
 \end{itemize}
 真正令 $h^{-2}$ 紧致的图族是 $n$-圈 $C_n$：其 $h(C_n)=\Theta(n^{-1})$ 而 $\lambda_2(C_n)=\Theta(n^{-2})=\Theta(h^2)$，懒惰游走扩散至全环确需 $\Theta(n^2)$ 步。
 \end{solution}

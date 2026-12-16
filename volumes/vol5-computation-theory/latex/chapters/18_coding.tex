@@ -112,7 +112,21 @@ AEP 揭示出：尽管噪声空间共有 $2^n$ 个二元串，但 $\mathrm{BSC}_
   \le e^{-2\eta^2 n} + 2\cdot 2^{-\delta n} \eqqcolon \varepsilon_n.
 \]
 
-\textbf{第三步（存在性与剔除转最坏消息界）}：由概率方法，必存在某个确定性码本 $\mathcal{C}^*$ 使平均错误率 $\frac{1}{2M}\sum_{j=1}^{2M} P_{\mathrm{err}}(j;\mathcal{C}^*)\le \varepsilon_n$。按 $P_{\mathrm{err}}(j;\mathcal{C}^*)$ 从小到大排序并仅保留前半部分共 $M$ 个最佳码字：若其中最大错误率超过 $2\varepsilon_n$，则后半部分全部 $M$ 个码字错误率皆超过 $2\varepsilon_n$，导致总平均大于 $\frac{1}{2}\cdot 2\varepsilon_n=\varepsilon_n$，矛盾。故留下的 $M=2^{\lfloor Rn\rfloor}$ 个码字满足对\emph{每个}消息 $j$ 均有 $P_{\mathrm{err}}(j)\le 2\varepsilon_n \le 2^{-\gamma n}$（取 $\gamma < \min(\delta, 2\eta^2/\ln 2)$ 即可）。一般 DMC 的可达性将 Hamming 球替换为联合典型集，而逆定理通过 Fano 不等式 $H(M\mid Y^n)\le h_2(P_e)+P_e\log|\mathcal{M}|$ 与数据处理不等式 $I(M;Y^n)\le n C$（两者的完整证明见卷六·第~19 章，换算至本卷 $\log_2$／比特口径即可）立得 $P_e\to 0\implies R\le C$。
+\textbf{第三步（存在性与剔除转最坏消息界）}：由概率方法，必存在某个确定性码本 $\mathcal{C}^*$ 使平均错误率 $\frac{1}{2M}\sum_{j=1}^{2M} P_{\mathrm{err}}(j;\mathcal{C}^*)\le \varepsilon_n$。按 $P_{\mathrm{err}}(j;\mathcal{C}^*)$ 从小到大排序并仅保留前半部分共 $M$ 个最佳码字：若其中最大错误率超过 $2\varepsilon_n$，则后半部分全部 $M$ 个码字错误率皆超过 $2\varepsilon_n$，导致总平均大于 $\frac{1}{2}\cdot 2\varepsilon_n=\varepsilon_n$，矛盾。故留下的 $M=2^{\lfloor Rn\rfloor}$ 个码字满足对\emph{每个}消息 $j$ 均有 $P_{\mathrm{err}}(j)\le 2\varepsilon_n \le 2^{-\gamma n}$（取 $\gamma < \min(\delta, 2\eta^2/\ln 2)$ 即可）。
+
+一般 DMC 的可达性将 Hamming 球替换为联合典型集。对于逆定理，设均匀消息 $M\in\mathcal{M}$（$|\mathcal{M}|=2^{\lfloor Rn\rfloor}$）经编码映射为码字 $X^n$，再经无记忆信道得输出 $Y^n$，构成马尔可夫链 $M\to X^n\to Y^n$。由卷六·第~19 章的数据处理不等式（换算至本卷 $\log_2$ 比特口径）先得 $I(M;Y^n)\le I(X^n;Y^n)$；尽管码字各分量 $X_1,\dots,X_n$ 一般彼此相关，但无记忆性 $W^n(y^n\mid x^n)=\prod_{i=1}^n W(y_i\mid x_i)$ 保证在给定 $X_i$ 时 $Y_i$ 条件独立于 $(Y^{i-1}, X_{\setminus i})$，结合链式法则与条件化不增熵即完成单字母化分解：
+\begin{align*}
+  I(X^n; Y^n)
+  &= H(Y^n) - H(Y^n\mid X^n) \\
+  &= \sum_{i=1}^{n}\bigl(H(Y_i\mid Y^{i-1}) - H(Y_i\mid X_i)\bigr) \\
+  &\le \sum_{i=1}^{n}\bigl(H(Y_i) - H(Y_i\mid X_i)\bigr)
+   = \sum_{i=1}^{n} I(X_i; Y_i) \le n C.
+\end{align*}
+再联立卷六·第~19 章的 Fano 不等式 $H(M\mid Y^n)\le h_2(P_e)+P_e\log|\mathcal{M}|$ 与恒等式 $\log|\mathcal{M}|=H(M)=I(M;Y^n)+H(M\mid Y^n)$，推出
+\[
+  (1 - P_e)\,\frac{\log|\mathcal{M}|}{n} \le C + \frac{h_2(P_e)}{n}.
+\]
+当 $R > C$ 时，令 $n\to\infty$ 立得 $\liminf_{n\to\infty} P_e \ge 1 - C/R > 0$，平均译码错误率不可能趋于 $0$。
 \end{proof}
 
 点对点无损压缩与可靠通信之外，Shannon 信息论还向两个方向延伸：一是允许有界误差的\term{有损压缩}（率失真理论），二是多终端协同或含窃听者的\term{网络信息论}。
@@ -150,7 +164,7 @@ AEP 揭示出：尽管噪声空间共有 $2^n$ 个二元串，但 $\mathrm{BSC}_
   \begin{equation}\label{eq:ch18-slepian-wolf}
     R_1 \ge H(X\mid Y), \qquad R_2 \ge H(Y\mid X), \qquad R_1 + R_2 \ge H(X,Y).
   \end{equation}
-  总和速率与两信源联合编码所需的 $H(X,Y)$ 完全相同（核心构造为\term{随机分箱}（random binning）：将每个 $x^n$ 随机哈希至 $2^{n R_1}$ 个桶中并只发送桶号；联合译码器在同桶内寻找唯一与观测联合典型的序列对，只要 $R_1 > H(X\mid Y)$，同桶碰撞概率即指数趋零）。
+  总和速率与两信源联合编码所需的 $H(X,Y)$ 完全相同。其核心构造为双侧\term{随机分箱}（random binning）：两编码器分别将每个 $x^n$ 独立均匀映射至 $2^{n R_1}$ 个桶之一、将每个 $y^n$ 独立均匀映射至 $2^{n R_2}$ 个桶之一，并仅发送各自桶号；联合译码器在收到的桶对内寻找唯一一对联合典型序列 $(\hat{x}^n,\hat{y}^n)$。消除译码碰撞须同时压制三类坏事件：其一，固定真实 $y^n$ 时约有 $2^{n H(X\mid Y)}$ 条与其联合典型的异序列 $\hat{x}^n\neq x^n$，落入 $x^n$ 所在桶的概率为 $2^{-n R_1}$，需 $R_1 > H(X\mid Y)$；其二，对称地，固定 $x^n$ 时排除 $\hat{y}^n\neq y^n$ 碰撞需 $R_2 > H(Y\mid X)$；其三，两分量均错时约有 $2^{n H(X,Y)}$ 对联合典型序列，同时命中对应桶对的概率为 $2^{-n(R_1+R_2)}$，需 $R_1+R_2 > H(X,Y)$。三项条件同时成立时，联合译码错误率随 $n\to\infty$ 趋于零。
   \item \textbf{多址接入信道（MAC）容量五边形}：两名互不通信的发送者同时经无记忆信道 $W(y\mid x_1, x_2)$ 向同一接收者发送独立消息。对任意固定乘积输入分布 $p(x_1)p(x_2)$，可达速率对 $(R_1, R_2)$ 构成一个\term{五边形区域}：
   \begin{equation}\label{eq:ch18-mac}
     R_1 \le I(X_1;Y\mid X_2),\quad
@@ -362,7 +376,7 @@ Reed--Solomon 码的短板在于码长受限 $n\le q$（大码长迫使字母表
 
 \begin{pitfall}[擦除与错误混淆及最坏/随机模型错位]
 \begin{enumerate}
-  \item \textbf{混淆擦除纠错与未知错误纠错}：最小距离 $d=3$ 的码（如 $[7,4,3]_2$ Hamming 码）能无歧义恢复 $2$ 处已知位置的擦除，却只能纠正 $1$ 个未知位置的翻转错误；一旦出现 $2$ 个未知错误，接收字便越过中垂面落入另一合法码字的半径 $1$ 球内，译码器反而将其“纠正”到错误码字。
+  \item \textbf{混淆擦除纠错与未知错误纠错}：最小距离 $d=3$ 的码能无歧义恢复 $2$ 处已知位置的擦除，却只能保证纠正 $1$ 个未知位置的翻转错误。一旦出现 $2$ 个未知错误，对一般非完美 $d=3$ 码，部分错误图样会落入半径 $1$ 球隙而被有界距离译码器检出报错，但最坏错误图样仍会越过中垂面落入另一合法码字的半径 $1$ 球内，使译码器将其“纠正”到错误码字；而在 $[7,4,3]_2$ Hamming 码这类半径 $1$ 球恰好铺满全空间的完美码中，任何 $2$ 位翻转都必然落入另一码字的半径 $1$ 球并触发误纠。
   \item \textbf{把最坏距离界当作随机信道容量}：$\mathrm{BSC}_p$ 的 Shannon 容量为 $1-h_2(p)$，而二元码的 GV 相对距离仅允许约 $\delta/2$（唯一译码）的错误比例，对应速率远低于 $1-h_2(p)$；二者的鸿沟并非编码低效，而是对抗噪声（可专挑两码字中点攻击）与随机独立噪声（高维正交集中）在数学模型上的本质差异。
 \end{enumerate}
 \end{pitfall}
@@ -385,7 +399,7 @@ Reed--Solomon 码的短板在于码长受限 $n\le q$（大码长迫使字母表
 更进一步，若直接要求二分 Tanner 图具备第~6 章的\term{无损顶点扩张性}，则无须借助随机信道假设，便可在最坏对抗错误模型下同时证明常数相对距离与严格线性时间 $O(n)$ 确定性译码——这便是 Sipser--Spielman 扩图码。
 
 \begin{theorem}[Sipser--Spielman 扩图码与线性时间比特翻转译码]\label{thm:ch18-sipser-spielman}\idxtarget{idx:ch18-expander-code}
-设二分 Tanner 图 $G=(L, R, E)$ 满足 $|L|=n,\ |R|=m<n$，左侧正则度为常数 $d_L$ 且右侧最大度为常数 $d_R$，定义其对应二元线性码 $C\coloneqq\Ker(H)\le\F_2^n$（码率 $R(C)\ge 1-m/n$）。称 $G$ 为\term{$(\alpha,\gamma)$-左顶点扩图}，若对任意满足 $|S|\le \alpha n$ 的左部子集 $S\subseteq L$，其右部邻域满足 $|N(S)| > \gamma d_L |S|$。若扩张系数满足 $\gamma > \frac{3}{4}$，则：
+设二分 Tanner 图 $G=(L, R, E)$ 满足 $|L|=n,\ |R|=m<n$，左侧正则度为常数 $d_L$ 且右侧最大度为常数 $d_R$，定义其对应二元线性码 $C\coloneqq\Ker(H)\le\F_2^n$（码率 $R(C)\ge 1-m/n$）。称 $G$ 为\term{$(\alpha,\gamma)$-左顶点扩图}，若对任意满足 $1\le |S|\le \alpha n$ 的非空左部子集 $S\subseteq L$，其右部邻域满足 $|N(S)| > \gamma d_L |S|$。若扩张系数满足 $\gamma > \frac{3}{4}$，则：
 \begin{enumerate}
   \item \textbf{线性最小距离}：$d(C) > \alpha n$；
   \item \textbf{线性时间比特翻转译码}：定义贪心\term{比特翻转算法}（Flip）：输入接收字 $y\in\F_2^n$，只要存在左部变量节点 $v\in L$ 关联的\emph{不满足}校验数严格超过 $d_L/2$，便翻转位 $y_v$，重复直至不存在此类节点。则对任意最坏错误数 $|E_0| < (2\gamma - 1)\lfloor\alpha n\rfloor$（因 $\gamma>\frac{3}{4}$，容错比例严格大于 $\frac{\alpha}{2}$），算法在至多 $O(n)$ 次翻转内必收敛回唯一正确码字；因每步至多更新 $d_L d_R=O(1)$ 个相邻变量计数，维护待翻转队列时总时间为严格线性 $O(n)$。

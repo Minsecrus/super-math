@@ -230,7 +230,7 @@ $$
 
 #### 例 13.20（代数几何码）
 
-  设 $C$ 为 ${\mathbb{F}}_q$ 上亏格 $g$ 的曲线，$P_1, \dots, P_n \in C({\mathbb{F}}_q)$ 互异，除子 $G$ 的支集不含 $P_i$，且 $\deg G < n$。赋值映射 $\mathrm{ev}\colon L(G) \to {\mathbb{F}}_q^n$，$f \mapsto (f(P_1), \dots, f(P_n))$ 的像称为**代数几何码**（algebraic-geometric code）。若非零 $f \in L(G)$ 在 $S \subseteq \{P_i\}$ 处为零，则 $f \in L(G - \sum_{P \in S} P)$，故 $|S| \le \deg G$。于是码的最小距离 $d \ge n - \deg G$，$\mathrm{ev}$ 单射，维数 $\ell(G) \ge \deg G + 1 - g$（$\deg G > 2g - 2$ 时取等号），从而 $\dim + d \ge n + 1 - g$。这一下界与 Singleton 界 $\dim + d \le n + 1$ 相差 $g$。取 $C={\mathbb{P}}^1$、$G=(k-1)[\infty]$、$1\le k\le n$，并在仿射直线上选取互异的 $P_i$，则 $L(G)$ 由次数小于 $k$ 的多项式组成，求值后恰得卷五·第 18 章的 Reed–Solomon 码。
+  设 $C$ 为 ${\mathbb{F}}_q$ 上亏格 $g$ 的曲线，$P_1, \dots, P_n \in C({\mathbb{F}}_q)$ 互异，除子 $G$ 的支集不含 $P_i$，且满足 $\deg G < n$ 与 $L(G) \ne 0$。赋值映射 $\mathrm{ev}\colon L(G) \to {\mathbb{F}}_q^n$，$f \mapsto (f(P_1), \dots, f(P_n))$ 的像是一个非零线性码，称为**代数几何码**（algebraic-geometric code）。若非零 $f \in L(G)$ 在 $S \subseteq \{P_i\}$ 处为零，则 $f \in L(G - \sum_{P \in S} P)$，故 $|S| \le \deg G$。于是 $\mathrm{ev}$ 单射，码的维数 $\dim = \ell(G) \ge \deg G + 1 - g$（当 $\deg G > 2g - 2$ 时取等号），且最小距离满足 $d \ge n - \deg G$，从而 $\dim + d \ge n + 1 - g$。这一下界与 Singleton 界 $\dim + d \le n + 1$ 相差 $g$。取 $C={\mathbb{P}}^1$、$G=(k-1)[\infty]$、$1\le k\le n$，并在仿射直线上选取互异的 $P_i$，则 $L(G)$ 由次数小于 $k$ 的多项式组成，求值后恰得卷五·第 18 章的 Reed–Solomon 码。
 
 ### 13.2.4 Riemann–Hurwitz 公式与平面曲线的亏格
 
@@ -448,7 +448,7 @@ Poincaré 对偶、真基变换与 Lefschetz 迹公式的统一范畴框架是 *
 > H^i_c(X, {\mathbb{Q}}_\ell)^\vee \cong H^{2d-i}(X, {\mathbb{Q}}_\ell(d)).
 > $$
 
-证明从略。当 $X$ 真时 $Rf_! = Rf_*$，即回退到第 13.3.2 小节的平展 Poincaré 对偶；在拓扑空间的可构造层上同样的公式成立；在凝聚层导出范畴 $D^b_{\mathrm{coh}}(X)$ 上对应的 Grothendieck 对偶则把定理 13.9 的 Serre 对偶推广至任意真态射 $f \colon X \to Y$（此时光滑相对 $d$ 维态射的 $f^!\mathcal{G} \cong f^*\mathcal{G} \otimes \omega_{X/Y}[d]$）。在 $D^b_c(X, {\mathbb{Q}}_\ell)$ 上由 $\mathbb{D}_X$ 保持的自对偶 $t$-结构之心称为**反常层**（perverse sheaves）范畴，它经第 16.3 节的 Riemann–Hilbert 对应与正则完整 $D$-模等价。
+证明从略。当 $X$ 真时 $Rf_! = Rf_*$，即回退到第 13.3.2 小节的平展 Poincaré 对偶；在复代数簇 $X$ 的解析空间 $X^{\mathrm{an}}$ 上，${\mathbb{C}}$-系数可构造层的有界导出范畴 $D^b_c(X^{\mathrm{an}}, {\mathbb{C}})$ 同样满足上述六函子形式与 Verdier 对偶公式。在凝聚层的下有界导出范畴 $D^+_{\mathrm{coh}}$ 上，对应的 Grothendieck 对偶将定理 13.9 的 Serre 对偶推广至任意真态射 $f \colon X \to Y$，给出 $Rf_*$ 的右伴随 $f^! \colon D^+_{\mathrm{coh}}(Y) \to D^+_{\mathrm{coh}}(X)$；当 $f$ 具有有限 $\operatorname{Tor}$-维数时，例如 $f$ 平坦或 $Y$ 正则，$f^!$ 保持有界导出范畴 $D^b_{\mathrm{coh}}$，特别地对相对 $d$ 维光滑真态射满足 $f^!\mathcal{G} \cong f^*\mathcal{G} \otimes \omega_{X/Y}[d]$。无论在 $D^b_c(X, {\mathbb{Q}}_\ell)$ 还是复解析情形的 $D^b_c(X^{\mathrm{an}}, {\mathbb{C}})$ 中，由 $\mathbb{D}_X$ 保持的典范自对偶 $t$-结构之心均称为**反常层**（perverse sheaves）范畴；当 $k = {\mathbb{C}}$ 且 $X$ 为光滑复代数簇时，$X^{\mathrm{an}}$ 上 ${\mathbb{C}}$-系数反常层范畴 $\mathrm{Perv}(X^{\mathrm{an}}, {\mathbb{C}})$ 经第 16.3 节的 Riemann–Hilbert 对应与 $X$ 上正则完整 $\mathcal{D}_X$-模范畴等价。
 
 ### 13.3.5 模空间与代数叠
 
@@ -463,7 +463,7 @@ Poincaré 对偶、真基变换与 Lefschetz 迹公式的统一范畴框架是 *
 - **Hilbert 概形**（Hilbert scheme）$\operatorname{Hilb}^P_{X/S}$：对射影态射 $X \to S$ 与多项式 $P \in {\mathbb{Q}}[t]$，它表示“$X_T \to T$ 中平坦于 $T$、纤维具有 Hilbert 多项式 $P$ 的闭子概形”之函子，且在 $S$ 上射影；
 - **Picard 概形**（Picard scheme）$\mathbf{Pic}_{X/S}$：对具有截面的光滑射影曲线（或一般满足良好条件的真平坦族）$X \to S$，它表示相对可逆层模基拉回的函子；对曲线 $C/k$，其零次连通分支 $\mathbf{Pic}^0_{C/k}$ 即 $g$ 维 Jacobi 簇（第 13.3.2 小节）。
 
-然而，当被分类的对象带有非平凡自同构时（例如任意椭圆曲线有 $[-1]$ 自同构），可借非平凡自同构粘合出局部平凡但整体非平凡的族（如二次扭曲族），其对应的分类映射 $S \to M$ 却为常值，从而阻碍精细模空间的存在；此时只能退到粗模空间（如椭圆曲线的 $j$-直线 ${\mathbb{A}}^1_j$，见第 18.1 节）。
+不同于 $\mathbf{Pic}_{X/S}$ 借助截面或模去基拉回消去标量自同构的情形，当模函子直接分类带非平凡自同构的对象、且允许经有效平展下降构造出整体非平凡的局部平凡族时，精细模空间便不存在。例如对任意复椭圆曲线 $E_0$，借助 $[-1]$ 自同构沿平展二重覆盖 $S' = \operatorname{Spec} {\mathbb{C}}[t^{\pm 1/2}] \to S = \operatorname{Spec} {\mathbb{C}}[t^{\pm 1}]$ 粘合，可得一个在 $S'$ 上拉回为常值族 $E_0 \times S'$、但在 $S$ 上整体非平凡的二次扭曲族；若存在精细模空间 $M$，该族对应的分类态射 $f \colon S \to M$ 经 $S' \to S$ 拉回后为常值，由忠实平坦下降（引理 13.28）迫使 $f$ 本身亦为常值，从而该族必为常值族，矛盾。此时在概形范畴内只能退到粗模空间，例如椭圆曲线的 $j$-直线 ${\mathbb{A}}^1_j$（见第 18.1 节）。
 
 根治之道是保留自同构信息：把集合值函子升级为群胚值伪函子，即卷一·第 16 章在纤维范畴与 Grothendieck 下降框架下定义的**叠**（stack，要求对象与同构态射在平展或 fppf 拓扑下皆满足有效下降）。
 
@@ -473,7 +473,7 @@ Poincaré 对偶、真基变换与 Lefschetz 迹公式的统一范畴框架是 *
 > 1. 若存在概形 $U$ 及满射**平展**态射 $U \to \mathcal{X}$（平展图册），称 $\mathcal{X}$ 为 **Deligne–Mumford 叠**（Deligne–Mumford stack，简称 DM 叠）。
 > 2. 若存在概形 $U$ 及满射**光滑**态射 $U \to \mathcal{X}$（光滑图册），称 $\mathcal{X}$ 为 **Artin 叠**（Artin stack，或代数叠）。
 
-DM 叠的几何点具有有限非分歧自同构群：典范例子包括带基点椭圆曲线的模叠 $\mathcal{M}_{1,1}$ 以及亏格 $g \ge 2$ 光滑曲线的模叠 $\mathcal{M}_g$（维数 $3g - 3$，其 Deligne–Mumford 紧化 $\overline{\mathcal{M}}_g$ 参数化稳定结点曲线）；Keel–Mori 定理断言，带有限惯性群的分离 DM 叠总存在粗模空间。Artin 叠则允许正维数自同构群：典范例子是代数群 $G$ 作用在概形 $X$ 上构成的**商叠**（quotient stack）$[X/G]$（其 $S$-点为带 $G$-等变态射 $P \to X$ 的主 $G$-丛 $P \to S$），以及曲线 $C$ 上秩 $r$ 向量丛的模叠 $\operatorname{Bun}_r(C)$。第 16.1 节的几何不变量理论（GIT）商 $X/\!\!/G$ 则是在稳定性条件下用概形逼近商叠 $[X/G]$ 的核心工具。
+一般 DM 叠的对角态射非分歧，故其几何点具有非分歧自同构群；当对角态射拟紧时，例如对分离或具有有限惯性群的 DM 叠，每个几何点的自同构群进一步是有限非分歧群。典范例子包括带基点椭圆曲线的模叠 $\mathcal{M}_{1,1}$ 以及亏格 $g \ge 2$ 光滑曲线的模叠 $\mathcal{M}_g$（维数 $3g - 3$，其 Deligne–Mumford 紧化 $\overline{\mathcal{M}}_g$ 参数化稳定结点曲线）。若将定义 13.40(2) 中的粗模空间从概形范畴放宽至**代数空间**（algebraic space，即自同构群处处平凡的 DM 叠，可由概形按平展等价关系粘合而成），则 Keel–Mori 定理断言，具有有限惯性群的局部有限表现代数叠——包括一切分离的局部有限表现 DM 叠——总存在粗模代数空间，但该空间一般未必是概形。Artin 叠则允许正维数自同构群：典范例子是代数群 $G$ 作用在概形 $X$ 上构成的**商叠**（quotient stack）$[X/G]$（其 $S$-点为带 $G$-等变态射 $P \to X$ 的主 $G$-丛 $P \to S$），以及曲线 $C$ 上秩 $r$ 向量丛的模叠 $\operatorname{Bun}_r(C)$。第 16.1 节的几何不变量理论（GIT）商 $X/\!\!/G$ 则是在稳定性条件下用概形逼近商叠 $[X/G]$ 的核心工具。
 
 ## 13.4 符号镜像：有限域上的点数与 zeta 函数
 

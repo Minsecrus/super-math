@@ -30,7 +30,7 @@
 全体小范畴与函子在常规复合下构成大范畴 $\mathbf{Cat}$（类似地，局部小范畴与函子构成 $\mathbf{CAT}$）。由函子律可直接推出函子保持同构与分裂单/满态射：
 
 > [!IMPORTANT] 引理 3.2（函子保持同构与分裂单/满态射）
-> 设 $F : \mathcal{C} \to \mathcal{D}$ 为函子。若 $f : X \to Y$ 是 $\mathcal{C}$ 中的同构（或分裂单态射、分裂满态射），则 $Ff : FX \to FY$ 在 $\mathcal{D}$ 中仍是同构（或分裂单态射、分裂满态射），且 $(Ff)^{-1} = F(f^{-1})$。
+> 设 $F : \mathcal{C} \to \mathcal{D}$ 为函子，$f : X \to Y$ 为 $\mathcal{C}$ 中的态射。若 $f$ 是分裂单态射或分裂满态射，则 $Ff : FX \to FY$ 在 $\mathcal{D}$ 中相应地仍是分裂单态射或分裂满态射，且其单边逆被 $F$ 映为 $Ff$ 的单边逆；特别地，若 $f$ 是同构，则 $Ff$ 也是同构，且 $(Ff)^{-1} = F(f^{-1})$。
 
 **证明.** 若 $g : Y \to X$ 满足 $g \circ f = \mathrm{id}_X$，由函子律立得
   
@@ -154,7 +154,7 @@ $$
 
     故 $\operatorname{ev} : \mathrm{id}_{\mathbf{Vect}_k} \Rightarrow (-)^{**}$ 是自然变换；限制到有限维向量空间 $\mathbf{FdVect}_k$ 时每个分量都是同构，因而 $\operatorname{ev} : \mathrm{id}_{\mathbf{FdVect}_k} \cong (-)^{**}$ 是**自然同构**，不依赖任何基的选择。相反，对一次对偶，不仅 $(-)^*$ 是逆变函子（变性冲突），更本质地，任何同构 $V \cong V^*$ 均依赖基的选择，改变坐标后不再保持不变。
 2. **行列式 $\det : M_n \Rightarrow U$**：将交换环 $R \in \mathbf{CRing}$ 映至 $n \times n$ 矩阵乘法幺半群 $M_n(R)$ 及乘法幺半群 $U(R)$ 得到两个函子 $M_n, U : \mathbf{CRing} \to \mathbf{Mon}$。行列式 $\det_R : M_n(R) \to U(R)$ 因为对一切交换环都由同一套多项式公式定义，与任意环同态诱导的矩阵映射交换，从而精确构成自然变换 $\det : M_n \Rightarrow U$。
-3. **群等变映射与偏序逐点序**：两个左 $G$-集（或 $G$-线性表示）$R, S : BG \rightrightarrows \mathbf{Vect}_k$ 之间的自然变换，恰为满足 $\alpha(g \cdot v) = g \cdot \alpha(v)$ 的**$G$-等变映射**。两个偏序集间保序映射 $f, g : (P,\le) \rightrightarrows (Q,\le)$ 之间存在（唯一）自然变换当且仅当逐点满足 $f(p) \le g(p)$。
+3. **群等变映射与偏序逐点序**：两个左 $G$-集 $X, Y : BG \rightrightarrows \mathbf{Set}$ 之间的自然变换，恰为满足 $\alpha(g \cdot x) = g \cdot \alpha(x)$ 的**$G$-等变映射**；类似地，两个 $G$-线性表示 $R, S : BG \rightrightarrows \mathbf{Vect}_k$ 之间的自然变换，恰为与群作用交换的**$G$-等变线性映射**（亦称缠结映射）。两个偏序集间保序映射 $f, g : (P,\le) \rightrightarrows (Q,\le)$ 之间存在自然变换当且仅当逐点满足 $f(p) \le g(p)$，且若存在则该自然变换唯一。
 4. **不可克隆性质的范畴体现**：对自函子 $F(V) = V \otimes_k V$，任何企图按基写成 $\sum v^i e_i \mapsto \sum v^i e_i \otimes e_i$ 的“克隆”映射都依赖基的选择；事实上，从 $\mathrm{id}_{\mathbf{Vect}_k}$ 到 $(-\otimes-)$ 仅存在**零自然变换**。
 
 然而，**逐对象同构 $\nRightarrow$ 自然同构**：

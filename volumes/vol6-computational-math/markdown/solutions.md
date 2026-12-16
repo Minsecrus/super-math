@@ -169,14 +169,25 @@ def sum_kahan(xs):
 
 # 实验 1: 交错调和级数 (N = 100000)
 N = 100_000
-harm = np.array([((-1.0) ** (k - 1)) / k for k in range(1, N + 1)])
-exact_h = float(sum(Decimal((-1) ** (k - 1)) / Decimal(k)
-                    for k in range(1, N + 1)))
-e_seq = abs(sum_seq(harm) - exact_h)
-e_pw  = abs(sum_pairwise(harm) - exact_h)
-e_kah = abs(sum_kahan(harm) - exact_h)
+harm = np.array(
+    [((-1.0) ** (k - 1)) / k for k in range(1, N + 1)]
+)
+exact_h = sum(
+    Decimal((-1) ** (k - 1)) / Decimal(k)
+    for k in range(1, N + 1)
+)
+def h_err(v):
+    ae = abs(Decimal.from_float(v) - exact_h)
+    return float(ae), float(ae / abs(exact_h))
+
+a_seq, r_seq = h_err(sum_seq(harm))
+a_pw,  r_pw  = h_err(sum_pairwise(harm))
+a_kah, r_kah = h_err(sum_kahan(harm))
 print(f"Alternating harmonic (N={N}):")
-print(f"  seq={e_seq:.3e}  pair={e_pw:.3e}  kahan={e_kah:.3e}")
+print(f"  abs: seq={a_seq:.3e} "
+      f"pair={a_pw:.3e} kahan={a_kah:.3e}")
+print(f"  rel: seq={r_seq:.3e} "
+      f"pair={r_pw:.3e} kahan={r_kah:.3e}")
 
 # 实验 2: 病态相消序列 [1e16, 1, ..., 1, -1e16]
 bad = np.empty(N + 2, dtype=np.float64)
@@ -187,22 +198,24 @@ b_pw  = abs(sum_pairwise(bad) - exact_b) / exact_b
 b_kah = abs(sum_kahan(bad) - exact_b) / exact_b
 b_srt = abs(sum_seq(sorted(bad, key=abs)) - exact_b) / exact_b
 print(f"Ill-conditioned cancellation (exact={exact_b:.0f}):")
-print(f"  seq={b_seq:.3e}  pair={b_pw:.3e}")
-print(f"  kahan={b_kah:.3e}  sort={b_srt:.3e}")
-assert e_kah <= e_seq and b_kah < 1e-12 and b_srt == 0.0
+print(f"  rel: seq={b_seq:.3e} pair={b_pw:.3e}")
+print(f"       kahan={b_kah:.3e} sort={b_srt:.3e}")
+assert a_kah < a_seq and a_kah < 1e-16
+assert b_kah < 1e-12 and b_srt == 0.0
 ```
 
 **实际运行输出与解读**：
 
 ```text
 Alternating harmonic (N=100000):
-  seq=3.630e-14  pair=0.000e+00  kahan=0.000e+00
+  abs: seq=3.625e-14 pair=5.388e-17 kahan=5.388e-17
+  rel: seq=5.230e-14 pair=7.773e-17 kahan=7.773e-17
 Ill-conditioned cancellation (exact=100000):
-  seq=1.000e+00  pair=2.000e-05
-  kahan=0.000e+00  sort=0.000e+00
+  rel: seq=1.000e+00 pair=2.000e-05
+       kahan=0.000e+00 sort=0.000e+00
 ```
 
-在交错调和级数中，顺序累加产生了 $3.63\times 10^{-14}$ 的累计舍入误差，而平衡二叉求和与 Kahan 补偿均将误差压至 $0$。在病态相消序列 $[10^{16}, 1,\dots,1, -10^{16}]$ 中，顺序累加因 $10^{16}+1=10^{16}$ 吸收全部 $10^5$ 个 $1$（相对误差 $100\%$）；平衡二叉求和因绝大部分 $1$ 先在底层树枝配对汇总，仅首尾两叶分别与 $+10^{16}$、$-10^{16}$ 直接配对的两个 $1$ 被吸收（次层起配对和均为 $\operatorname{ulp}(10^{16})=2$ 的整数倍而精确累加，故相对误差为 $2/10^5=2.0\times 10^{-5}$）；而 Kahan 补偿与按绝对值排序累加均将相对误差降至 $0$。
+在交错调和级数中，程序通过 `Decimal.from_float` 直接在 $50$ 位十进制精度下将双精度结果与精确真值 $S_{10^5}$ 做差，避免把真值先截回 `float64` 而掩盖亚 $\mathrm{ulp}$ 舍入误差。实测表明，顺序累加产生了 $3.625\times 10^{-14}$ 的绝对误差与 $5.230\times 10^{-14}$ 的相对误差；平衡二叉求和与 Kahan 补偿均精准命中精确和的最邻近 `float64` 浮点数，故二者相对于精确有理和仅残留不可消除的表示舍入误差 $5.388\times 10^{-17}\approx 0.485\,\mathrm{ulp}$，对应相对误差 $7.773\times 10^{-17} < u$。在病态相消序列 $[10^{16}, 1,\dots,1, -10^{16}]$ 中，真值 $10^5$ 本身可被双精度无损表示：顺序累加因 $10^{16}+1=10^{16}$ 吸收全部 $10^5$ 个 $1$，相对误差达 $100\%$；平衡二叉求和因绝大部分 $1$ 先在底层树枝配对汇总，仅首尾两叶分别与 $+10^{16}$、$-10^{16}$ 直接配对的两个 $1$ 被吸收，次层起配对和均为 $\operatorname{ulp}(10^{16})=2$ 的整数倍而精确累加，故绝对误差为 $2$、相对误差为 $2/10^5=2.0\times 10^{-5}$；而 Kahan 补偿与按绝对值排序累加均精确恢复 $10^5$，误差降至 $0$。
 
 ## 第 2 章\quad稠密分解与非线性求解
 
@@ -397,10 +410,14 @@ ev = np.linalg.eigvals(Cp)
 ev_sorted = ev[np.argsort(ev.real)]
 max_imag = np.max(np.abs(ev_sorted.imag))
 n_complex = int(np.sum(np.abs(ev_sorted.imag) > 1e-6))
-shift_15 = np.min(np.abs(ev_sorted - 15.0))
+idx = np.arange(1.0, 21.0)
+max_re = np.max(np.abs(ev_sorted.real - idx))
+re_15 = np.min(np.abs(ev_sorted.real - 15.0))
+dist_15 = np.min(np.abs(ev_sorted - 15.0))
 assert max_imag > 2.5 and n_complex >= 10
 print(f"Wilkinson d=-2^-23: complex_roots={n_complex}")
-print(f"  max|Im|={max_imag:.4f}, dist_to_15={shift_15:.4f}")
+print(f"  max|Im|={max_imag:.4f} max|Re-k|={max_re:.4f}")
+print(f"  min|Re-15|={re_15:.4f} dist_15={dist_15:.4f}")
 ```
 
 **实际运行输出与解读**：
@@ -412,10 +429,11 @@ Lauchli LS relative error scan:
   e=1e-08: NE=SINGULAR QR=1.90e-16 SVD=3.30e-16
   e=1e-10: NE=SINGULAR QR=1.61e-16 SVD=7.19e-17
 Wilkinson d=-2^-23: complex_roots=10
-  max|Im|=2.8126, dist_to_15=2.7129
+  max|Im|=2.8126 max|Re-k|=1.5024
+  min|Re-15|=1.0077 dist_15=2.7129
 ```
 
-（a）在双精度下临界阈值为 $\sqrt{u}\approx 1.05\times 10^{-8}$：当 $\varepsilon=10^{-5}$ 时正规方程相对误差已达 $1.25\times 10^{-7}$；到 $\varepsilon=10^{-7}$ 误差按 $\varepsilon^{-2}$ 增至 $7.31\times 10^{-3}$；至 $\varepsilon=10^{-8}$ 以下 $1+\varepsilon^2$ 在尾数中完全舍入为 $1$，正规方程完全奇异失效，而 QR 与 SVD 即使在 $\varepsilon=10^{-10}$ 下仍保持 $10^{-16}$ 量级的高精度。（b）Wilkinson 多项式仅对 $x^{19}$ 系数施加 $-2^{-23}\approx -1.19\times 10^{-7}$ 的微小扰动，便有 $10$ 个实根分裂为五对复共轭根，最大虚部达 $2.8126$，与原根 $15$ 的最近距离偏移达 $2.7129$，直观印证了多项式求根的极端病态性。
+（a）在双精度下临界阈值为 $\sqrt{u}\approx 1.05\times 10^{-8}$：当 $\varepsilon=10^{-5}$ 时正规方程相对误差已达 $1.25\times 10^{-7}$；到 $\varepsilon=10^{-7}$ 误差按 $\varepsilon^{-2}$ 增至 $7.31\times 10^{-3}$；至 $\varepsilon=10^{-8}$ 以下 $1+\varepsilon^2$ 在尾数中完全舍入为 $1$，正规方程完全奇异失效，而 QR 与 SVD 即使在 $\varepsilon=10^{-10}$ 下仍保持 $10^{-16}$ 量级的高精度。（b）Wilkinson 多项式仅对 $x^{19}$ 系数施加 $-2^{-23}\approx -1.19\times 10^{-7}$ 的微小扰动，便有 $10$ 个实根分裂为五对复共轭根，最大虚部达 $2.8126$；按实部排序后的最大实部偏移 $\max_k |\operatorname{Re}(\tilde{\lambda}_k) - k|$ 达 $1.5024$，距原根 $15$ 最近的实部偏移 $\min_k |\operatorname{Re}(\tilde{\lambda}_k) - 15|$ 为 $1.0077$，而在复平面上到 $15$ 的欧氏距离则达 $2.7129$，直观印证了多项式求根的极端病态性。
 
 ## 第 3 章\quad稀疏系统、Krylov 与多重网格
 
@@ -575,7 +593,7 @@ for j in range(n):
             A[idx, idx + n] = -an
         if j > 0:
             A[idx, idx - n] = -as_
-A = A.tocsr()
+A = A.tocsr() / (h * h)
 b = np.ones(N)
 d = A.diagonal()
 L = tril(A, format="csr")
@@ -609,15 +627,21 @@ Ty = diags([-1.0, 2.0, -1.0], [-1, 0, 1], (m, m))
 B = (kron(eye(m), Tx) + kron(Ty, eye(m))).tocsr()
 rhs = np.ones(m * m)
 print("2D Adv-Diff GMRES(m) (budget 120 mv):")
-for rst in (3, 15, 40):
-    cnt = [0]
-    cb = lambda _: cnt.__setitem__(0, cnt[0] + 1)
+for rst, cyc in ((3, 30), (15, 7), (40, 3)):
+    mv = [0]
+    def mv_fn(v, c=mv):
+        c[0] += 1
+        return B @ v
+    B_op = LinearOperator(
+        B.shape, matvec=mv_fn, dtype=float
+    )
     u, info = gmres(
-        B, rhs, restart=rst, maxiter=120 // rst, rtol=1e-8,
-        atol=0.0, callback_type="pr_norm", callback=cb,
+        B_op, rhs, restart=rst, maxiter=cyc,
+        rtol=1e-8, atol=0.0,
     )
     rel = np.linalg.norm(rhs - B @ u) / np.linalg.norm(rhs)
-    print(f"  m={rst:2d}: mv={cnt[0]:3d} rel_res={rel:.2e}")
+    assert mv[0] <= 120
+    print(f"  m={rst:2d}: mv={mv[0]:3d} rel_res={rel:.2e}")
 assert rel < 1e-8
 ```
 
@@ -627,12 +651,12 @@ assert rel < 1e-8
 Var-coeff 2D SPD (n=31, a=1+50x^2):
   CG=252  Jacobi= 95  SSOR-PCG=42
 2D Adv-Diff GMRES(m) (budget 120 mv):
-  m= 3: mv=120 rel_res=2.45e-06
-  m=15: mv=120 rel_res=5.64e-07
-  m=40: mv=111 rel_res=7.98e-09
+  m= 3: mv=120 rel_res=5.32e-05
+  m=15: mv=112 rel_res=6.98e-06
+  m=40: mv=114 rel_res=7.98e-09
 ```
 
-（a）在扩散系数跨度达 $51$ 倍的变系数椭圆问题中，无预条件 CG 需 $252$ 步；仅做 $O(N)$ 对角缩放的 Jacobi-PCG 立刻将步数削减至 $95$ 步（加速 $2.65$ 倍）；严格对称正定的对称 Gauss–Seidel 预条件子 $M_{\mathrm{SSOR}} = L D^{-1} L^T$ 进一步捕获相邻耦合，仅用 $42$ 步收敛（较无预条件加速 $6$ 倍）。（b）在强对流占优（网格 Péclet 数 $6$）的非对称系统中，$120$ 次矩阵-向量乘预算内，$m=3$ 与 $m=15$ 因频繁清空正交基均未达标（残差停滞在 $2.45\times 10^{-6}$ 与 $5.64\times 10^{-7}$），唯有将重启周期提高至 $m=40$ 才在 $111$ 次乘法内成功降至 $7.98\times 10^{-9}$。
+（a）在将五点有限体积刚度阵除以 $h^2$ 后，离散系统 $Au=b$ 精确对应变系数椭圆方程 $-\nabla\cdot(a\nabla u)=1$，其扩散系数跨度达 $51$ 倍。在相对残差容差 $10^{-8}$ 下，无预条件 CG 需 $252$ 步；仅做 $O(N)$ 对角缩放的 Jacobi-PCG 将步数削减至 $95$ 步，加速 $2.65$ 倍；严格对称正定的对称 Gauss–Seidel 预条件子 $M_{\mathrm{SSOR}} = L D^{-1} L^T$ 进一步捕获相邻耦合，仅用 $42$ 步收敛，较无预条件加速 $6$ 倍。（b）在强对流占优、网格 Péclet 数为 $6$ 的非对称系统中，SciPy 的重启 `gmres` 在每个完整重启周期内除执行 $m$ 次 Arnoldi 矩阵-向量乘外，还须在周期末额外执行 $1$ 次真实残差乘法 $b - B u$，因此每轮完整重启共消耗 $m+1$ 次矩阵-向量乘；借助带计数器的 `LinearOperator` 包装算子可精确统计真实乘法次数。在严格不超过 $120$ 次矩阵-向量乘的预算下，$m=3$ 完成 $30$ 轮重启共耗 $120$ 次乘法，残差停滞在 $5.32\times 10^{-5}$；$m=15$ 至多执行 $7$ 轮完整重启共耗 $112$ 次乘法，因为继续第 $8$ 轮将达 $128$ 次而超出预算，残差停滞在 $6.98\times 10^{-6}$；唯有将重启周期提高至 $m=40$，才在第 $3$ 轮内提前收敛，总计仅耗 $114$ 次矩阵-向量乘即将相对残差降至 $7.98\times 10^{-9}$。
 
 ## 第 4 章\quad随机数值线代与张量分解
 
@@ -804,7 +828,7 @@ Exact 2^8: mean=4.00 var=2.00 vals=[0,2,4,6,8]
 MC s=32 (4000 runs): mean=3.9940 std=0.2503
 ```
 
-（a）对 $100$ 维余弦张量，直接存储需指数规模的条目，而基于旋转矩阵连乘的秩 $2$ 张量列车仅需维护 $2$ 个实状态并在 $100$ 步标量乘法内即恢复 $\cos(50) \approx 0.964966028492$，绝对误差仅 $2.22\times 10^{-16}$（双精度机器极限）。（b）环形平滑算子的二次型可化简为 $Q = 4 + \frac{1}{2}\sum_{i=1}^8 z_i z_{i+1} = 8 - D$（$D$ 为相邻符号跳变次数，闭环上必为偶数），穷举全部 $256$ 个符号向量零抽样误差地验证了 $\mathbb{E}[Q]=4.00$、$\operatorname{Var}(Q)=2.00$ 与取值集 $\{0,2,4,6,8\}$；独立平均 $s=32$ 次探针经 $4000$ 次蒙特卡罗重复测得均值 $3.9940$、标准差 $0.2503$，与理论值 $4$ 及 $\sqrt{2/32} = 0.25$ 高度吻合，仅需矩阵-向量乘黑盒即可准确估计有效自由度。
+（a）对 $100$ 维余弦张量，直接存储需指数规模的条目，而基于旋转矩阵连乘的秩 $2$ 张量列车仅需维护 $2$ 个实状态，经 $100$ 次二维平面旋转、共计 $400$ 次标量乘法即恢复 $\cos(50) \approx 0.964966028492$，绝对误差仅 $2.22\times 10^{-16}$（双精度机器极限）。（b）环形平滑算子的二次型可化简为 $Q = 4 + \frac{1}{2}\sum_{i=1}^8 z_i z_{i+1} = 8 - D$（$D$ 为相邻符号跳变次数，闭环上必为偶数），穷举全部 $256$ 个符号向量零抽样误差地验证了 $\mathbb{E}[Q]=4.00$、$\operatorname{Var}(Q)=2.00$ 与取值集 $\{0,2,4,6,8\}$；独立平均 $s=32$ 次探针经 $4000$ 次蒙特卡罗重复测得均值 $3.9940$、标准差 $0.2503$，与理论值 $4$ 及 $\sqrt{2/32} = 0.25$ 高度吻合，仅需矩阵-向量乘黑盒即可准确估计有效自由度。
 
 ## 第 5 章\quad多项式、有理逼近、样条与数值求积
 
@@ -895,13 +919,49 @@ $$
 \rho(a) - 1 = \frac{1}{a} + \frac{1}{2a^2} + O(a^{-4}) \sim \frac{1}{a}.
 $$
 
-由定理 5.6，Chebyshev 插值误差按 $\rho(a)^{-n}$ 衰减。欲令 $\rho(a)^{-n}\le \varepsilon$，取对数并利用 $\ln\rho(a) = \ln(1+a^{-1}+O(a^{-2}))\sim a^{-1}$ 得
+注意临界椭圆 $E_{\rho(a)}$ 的边界恰穿过极点 $\pm i/a$，因此 $f_a$ 在 $E_{\rho(a)}$ 内部无界，不能直接把 $\rho=\rho(a)$ 代入定理 5.6 的有界估计。对该定理而言，可对任意满足 $1<\tilde{\rho}<\rho(a)$ 的严格内部椭圆 $E_{\tilde{\rho}}$ 应用，从而得到几何上界 $O(\tilde{\rho}^{-n})$。为进一步同时给出以精确底数 $\rho(a)$ 刻画的充分与必要次数，我们直接通过 Joukowski 变换 $x = \frac{1}{2}(z+z^{-1})$ 展开 $f_a$ 的精确 Chebyshev 级数。利用 $\rho(a) - \rho(a)^{-1} = \frac{2}{a}$ 推出 $\rho(a)^2 + \rho(a)^{-2} = 2 + \frac{4}{a^2}$ 与 $\rho(a)^2 - \rho(a)^{-2} = \frac{4\sqrt{1+a^2}}{a^2}$，在单位圆 $|z|=1$ 上作部分分式分解并按几何级数展开：
 
 $$
-n \ge \frac{\ln(1/\varepsilon)}{\ln\rho(a)} \sim a\ln(1/\varepsilon).
+\begin{aligned}
+f_a(x)
+  &= \frac{4/a^2}{(z^2 + \rho(a)^2)(1 + \rho(a)^{-2} z^{-2})} \\
+  &= \frac{1}{\sqrt{1+a^2}}\left(\frac{1}{1+\rho(a)^{-2}z^2} + \frac{1}{1+\rho(a)^{-2}z^{-2}} - 1\right) \\
+  &= \frac{1}{\sqrt{1+a^2}}\left(1 + 2\sum_{m=1}^{\infty} (-1)^m \rho(a)^{-2m} T_{2m}(x)\right).
+\end{aligned}
 $$
 
-因此当极点到实轴的距离 $1/a$ 缩小 $10$ 倍时，多边形/多项式插值所需的次数 $n$ 必须同比放大约 $10$ 倍；而有理函数仅需在分母安置二次因子 $1+a^2x^2$，次数完全与 $a$ 无关。
+据此可建立双边定量界：
+
+- **充分上界**：由定理 5.6(2) 证明中的混叠系数界与 $1-\rho(a)^{-2} = \frac{2}{a\rho(a)}$，第二类 Chebyshev 插值 $p_n$ 满足
+
+$$
+\|f_a - p_n\|_\infty
+    \le 2\sum_{2m>n} |a_{2m}|
+    = \frac{2a}{\sqrt{1+a^2}}\,\rho(a)^{-2\lfloor n/2\rfloor - 1}
+    \le 2\rho(a)^{-n}.
+$$
+
+  故取 $n \ge \frac{\ln(2/\varepsilon)}{\ln\rho(a)}$ 即可保证 $\|f_a - p_n\|_\infty \le \varepsilon$；由 $\ln\rho(a) = \ln(1+a^{-1}+O(a^{-2})) \sim a^{-1}$，所需充分次数按 $a\ln(2/\varepsilon)$ 线性增长。
+- **必要下界**：利用 Chebyshev 多项式关于权 $(1-x^2)^{-1/2}$ 的正交性，对任意 $n$ 次多项式 $p\in\mathcal{P}_n$ 皆有
+
+$$
+\begin{aligned}
+\|f_a - p\|_\infty^2
+    &\ge \frac{1}{\pi}\int_{-1}^{1} \frac{|f_a(x)-p(x)|^2}{\sqrt{1-x^2}}\,\mathrm{d} x
+     \ge \frac{1}{2}\sum_{2m>n} a_{2m}^2 \\
+    &= \frac{a^2}{2(1+a^2)^{3/2}}\,\rho(a)^{-4\lfloor n/2\rfloor - 2}
+     \ge \frac{a^2}{2(1+a^2)^{3/2}}\,\rho(a)^{-2(n+1)}.
+\end{aligned}
+$$
+
+  因此在满足 $\varepsilon \ll a^{-1/2}$ 且 $\ln(1/\varepsilon)$ 主导 $\frac{1}{2}\ln a$ 的高精度区内，任何达到误差不超过 $\varepsilon$ 的多项式逼近或插值均必然满足
+
+$$
+n \ge \frac{\ln(1/\varepsilon) - \frac{1}{2}\ln\bigl(2(1+a^2)^{3/2}/a^2\bigr)}{\ln\rho(a)} - 1
+    \sim a\ln(1/\varepsilon).
+$$
+
+结合上下界可见，在高精度区中，当极点到实轴的距离 $1/a$ 缩小 $10$ 倍时，多项式插值所需的次数 $n$ 必然同比放大约 $10$ 倍；而有理函数仅需在分母安置二次因子 $1+a^2x^2$，次数完全与 $a$ 无关。
 
 ### 5.5
 
@@ -1275,7 +1335,7 @@ R_{\mathrm{EE}}(-50) &= 1 - 50 = -49, \\
 \end{aligned}
 $$
 
-由此清晰可见例 7.7 的全部机制：显式 Euler 每步放大 $49$ 倍，$10$ 步即达 $49^{10}\approx 7.98\times 10^{16}$；隐式中点法因 $|R_{\mathrm{Mid}}(-50)|\approx 0.9231$ 接近 $1$ 且带负号，推进 $20$ 步后初始刚性瞬态仍残留 $(-12/13)^{20}\approx 0.202$ 的大幅交错振荡；而 L-稳定的隐式 Euler 与两级 Radau IIA 的放大因子模长均不足 $0.035$，两三步之内即可将快瞬态衰减至机器精度以下。
+由此清晰可见例 7.7 的全部机制：显式 Euler 每步放大 $49$ 倍，$10$ 步即达 $49^{10}\approx 7.98\times 10^{16}$；隐式中点法因 $|R_{\mathrm{Mid}}(-50)|\approx 0.9231$ 接近 $1$ 且带负号，推进 $20$ 步后初始刚性瞬态仍残留 $(-12/13)^{20}\approx 0.202$ 的大幅交错振荡；而 L-稳定的隐式 Euler 与两级 Radau IIA 的放大因子模长均不足 $0.035$，推进 $3$ 步后快瞬态便分别降至 $7.54\times 10^{-6}$ 与 $4.19\times 10^{-5}$；若要进一步压低至双精度单位舍入 $u = 2^{-53}\approx 1.11\times 10^{-16}$ 以及机器精度 $\varepsilon_{\mathrm{mach}} = 2^{-52}\approx 2.22\times 10^{-16}$ 以下，由于 $(1/51)^9\approx 4.28\times 10^{-16} > \varepsilon_{\mathrm{mach}} > (1/51)^{10}\approx 8.40\times 10^{-18}$ 且 $(47/1353)^{10}\approx 2.56\times 10^{-15} > \varepsilon_{\mathrm{mach}} > (47/1353)^{11}\approx 8.89\times 10^{-17}$，二者分别严格需要 $10$ 步与 $11$ 步。
 
 ### 7.2
 
@@ -1441,7 +1501,7 @@ MS h=0.50: emp=4.453e-03 theory=3.906e-03
 MS h=0.85: emp=7.705e+00 theory=1.040e+01
 ```
 
-在指标 $1$ DAE 中，步长每次减半终点误差精确减半（观测阶 $0.98\to 0.99$，严格验证隐式 Euler $O(h)$ 收敛），且每步代数残差 $|z_n-y_n^2|$ 严格保持为 $0.0\times 10^0$ 无任何约束漂移。在乘性 SDE 均方稳定实验中，取稳定区内步长 $h=0.50<0.75$ 时 $8$ 步后经验二阶矩迅速衰减至 $4.453\times 10^{-3}$（理论值 $3.906\times 10^{-3}$）；而一旦越过边界取 $h=0.85>0.75$（虽仍小于确定性极限 $1$），仅 $8$ 步后二阶矩即跃升至 $7.705$（理论值 $10.40$），直接证实了命题 7.17 的均方稳定阈值。
+在指标 $1$ DAE 中，步长每次减半时终点误差近似减半，两次加密对应的误差比分别为 $1.97$ 与 $1.99$，观测收敛阶由 $0.98$ 渐近升至 $0.99$，与隐式 Euler 的一阶收敛理论吻合；同时每步代数残差 $|z_n-y_n^2|$ 精确保持为 $0.0\times 10^0$，无任何约束漂移。在乘性 SDE 均方稳定实验中，取稳定区内步长 $h=0.50<0.75$ 时，$8$ 步后经验二阶矩衰减至 $4.453\times 10^{-3}$，接近理论值 $3.906\times 10^{-3}$；而越过阈值取 $h=0.85>0.75$ 时，尽管步长仍小于确定性稳定上限 $1$，仅 $8$ 步后经验二阶矩便增长至 $7.705$，理论值达 $10.40$。由于随机乘积的二阶矩分布具有明显重尾，在 $40000$ 条轨迹的有限样本估计下经验值与理论值之间存在可见的抽样偏差，但由衰减转为增长的定性反转已从数值上印证了命题 7.17 的均方稳定阈值。
 
 ## 第 8 章\quad有限差分、有限体积与双曲守恒律
 
@@ -1838,9 +1898,13 @@ def sing_energy_err(n, p):
 
 print("Singular Poisson u=x^(3/4)-x energy rates:")
 for p, target in ((1, 0.25), (6, 1.0)):
-    errs = [sing_energy_err(n, p) for n in (32, 64, 128, 256)]
-    rate = np.log2(errs[-2] / errs[-1])
-    print(f"p={p} n=256 err={errs[-1]:.4e} rate={rate:.3f}")
+    prev = None
+    for n in (32, 64, 128, 256):
+        err = sing_energy_err(n, p)
+        rate = np.log2(prev / err) if prev else 0.0
+        prev = err
+        r_s = f"{rate:.3f}" if n > 32 else "  -  "
+        print(f"p={p} n={n:3d}: err={err:.4e} rate={r_s}")
     assert abs(rate - target) < 0.03
 ```
 
@@ -1852,11 +1916,17 @@ N= 10 Pe=5.00 Gmin=-0.70 eG=6.96e-01 eS=9.09e-02
 N= 40 Pe=1.25 Gmin=-0.11 eG=1.93e-01 eS=2.04e-01
 N=100 Pe=0.50 Gmin=+0.00 eG=3.45e-02 eS=1.32e-01
 Singular Poisson u=x^(3/4)-x energy rates:
-p=1 n=256 err=8.9031e-02 rate=0.250
-p=6 n=256 err=3.0983e-03 rate=0.996
+p=1 n= 32: err=1.4973e-01 rate=  -
+p=1 n= 64: err=1.2591e-01 rate=0.250
+p=1 n=128: err=1.0588e-01 rate=0.250
+p=1 n=256: err=8.9031e-02 rate=0.250
+p=6 n= 32: err=2.4282e-02 rate=  -
+p=6 n= 64: err=1.2285e-02 rate=0.983
+p=6 n=128: err=6.1785e-03 rate=0.992
+p=6 n=256: err=3.0983e-03 rate=0.996
 ```
 
-结果清晰呈现了两类核心现象：(a) 当 $N=10$（$\mathrm{Pe}_h=5.00>1$）时，标准 Galerkin 出现剧烈非物理负值下冲（最小值达 $-0.70$，节点最大误差 $0.696$）；当加密至 $N=100$ 使 $\mathrm{Pe}_h=0.50<1$ 后振荡完全消失且二阶收敛优势显现（误差降至 $3.45\times 10^{-2}$）；而人工扩散稳定化在一切网格上严格保极值 $[0,1]$，代价是一阶过度耗散使细网格误差仍为 $O(h)$（$N=100$ 时为 $1.32\times 10^{-1}$）；(b) 面对端点奇性解，等距网格（$p=1$）收敛阶受限于 $0.250$（$n=256$ 时误差高达 $8.90\times 10^{-2}$），而分级自适应网格（$p=6$）以完全相同的自由度数将收敛阶恢复至最优一阶 $0.996$，误差降低逾 $28$ 倍至 $3.10\times 10^{-3}$。
+结果清晰呈现了两类核心现象：(a) 当 $N=10$ 且网格 Péclet 数 $\mathrm{Pe}_h=5.00>1$ 时，标准 Galerkin 出现剧烈非物理负值下冲，最小值达 $-0.70$，节点最大误差为 $0.696$；当加密至 $N=100$ 使 $\mathrm{Pe}_h=0.50<1$ 后振荡完全消失且二阶收敛优势显现，误差降至 $3.45\times 10^{-2}$；而人工扩散稳定化在一切网格上严格保极值 $[0,1]$，代价是一阶过度耗散使细网格误差仍为 $O(h)$，$N=100$ 时为 $1.32\times 10^{-1}$。(b) 面对端点奇性解，等距网格 $p=1$ 在四档网格 $n=32,64,128,256$ 上的能量误差由 $1.4973\times 10^{-1}$ 仅缓慢降至 $1.2591\times 10^{-1}$、$1.0588\times 10^{-1}$ 与 $8.9031\times 10^{-2}$，各段收敛阶恒为 $0.250$；而先验分级网格 $p=6$ 以完全相同的自由度数，使四档能量误差依次降至 $2.4282\times 10^{-2}$、$1.2285\times 10^{-2}$、$6.1785\times 10^{-3}$ 与 $3.0983\times 10^{-3}$，逐段观测收敛阶由 $0.983$、$0.992$ 渐近恢复至最优一阶 $0.996$，在 $n=256$ 时误差较等距网格降低逾 $28$ 倍；这里节点分布 $x_j=(j/n)^6$ 是依据已知的奇性指数 $3/4$ 解析预设的先验分级网格，与由后验残差估计子动态驱动的自适应网格加密（AMR）属于不同机制。
 
 ## 第 10 章\quad高维数值积分、方差缩减、QMC 与 UQ
 
@@ -1939,7 +2009,7 @@ $$
   \exp\!\left(\frac{(\mu - 5)^2}{2} - 25\right).
 $$
 
-指数项 $(\mu - 5)^2 / 2 - 25$ 关于 $\mu$ 在 $\mu = 5$ 处达到全局极小值 $-25$（与 $p^2 \propto e^{-25}$ 同阶，故 $\mathbb{E}_{q_5}[W^2]/p^2 = O(1)$，将相对方差相比朴素 MC 降低了逾 $10^6$ 倍）。而若继续把均值推远至 $\mu = 10$，则 $(\mu-5)^2/2 = +12.5$，二阶矩反而增大 $e^{12.5} \approx 2.7\times 10^5$ 倍：原因是真实积分质量集中在刚刚越过阈值 $y \in [5, 5.5]$ 的窄带内，而 $q_{10}$ 在该处密度极稀薄，偶发落入该窄带的样本携带极大权重 $\exp(-10\cdot 5 + 50) = 1 \gg p$，导致方差急剧增大。
+指数项 $(\mu - 5)^2 / 2 - 25$ 在 $\mu = 5$ 处达到全局极小值 $-25$，与 $p^2 \propto e^{-25}$ 同阶。精确代入标准正态尾概率可得 $p = \mathbb{P}(X > 5) \approx 2.8665\times 10^{-7}$，朴素 MC 单样本方差为 $p(1-p)\approx 2.8665\times 10^{-7}$；而 $\mu = 5$ 时 $\mathbb{E}_{q_5}[W^2] = e^{25}\mathbb{P}(X > 10) \approx 5.4867\times 10^{-13}$，对应单样本方差 $\operatorname{Var}_{q_5}(W) = \mathbb{E}_{q_5}[W^2] - p^2 \approx 4.6650\times 10^{-13}$，由此将单样本方差与相对方差相比朴素 MC 均压缩了约 $6.145\times 10^5$ 倍，即约 $61.45$ 万倍。反之，若继续把提议均值推远至 $\mu = 10$，由于 $(\mu-5)^2/2 = 12.5$ 且前置系数 $1/(5+\mu)$ 之比为 $\frac{5+5}{5+10} = \frac{2}{3}$，渐近公式给出二阶矩之比约为 $\frac{2}{3}e^{12.5} \approx 1.789\times 10^5$；精确计算得 $\mathbb{E}_{q_{10}}[W^2] = e^{100}\mathbb{P}(X > 15) \approx 9.8680\times 10^{-8}$，相对 $\mu=5$ 放大了约 $1.80\times 10^5$ 倍，对应方差亦反弹约 $2.12\times 10^5$ 倍。其根源在于真实积分质量集中在刚刚越过阈值 $y \in [5, 5.5]$ 的窄带内，而 $q_{10}$ 在该处密度极稀薄，偶发落入该窄带的样本携带极大权重 $\exp(-10\cdot 5 + 50) = 1 \gg p$，导致二阶矩与方差急剧增大。
 
 ### 10.4
 
@@ -2000,7 +2070,7 @@ $$
 
 因 $L = \Theta(\log\varepsilon^{-1})$ 且 $2^{L+1} < 4\sqrt{2}\varepsilon^{-1} = o(\varepsilon^{-2})$，上式第一项占主导，精确给出 $C_{\mathrm{tot}} = O\bigl(\varepsilon^{-2}(\log\varepsilon)^2\bigr)$。
 
-**第三步：单层 MC 的 $\Omega(\varepsilon^{-3})$ 下界**。若仅在单层 $L$ 上用 $N$ 个独立样本估计 $\mathbb{E}[P_L]$（假设离散偏差确阶 $\Theta(2^{-L})$ 且方差 $\operatorname{Var}(P_L) \ge v_0 > 0$）：要使 $\mathrm{MSE} = (\mathbb{E}[P_L-P])^2 + \operatorname{Var}(P_L)/N \le \varepsilon^2$，偏差项迫使 $2^{-L} = O(\varepsilon)$ 即单样本成本 $C_L = 2^L = \Omega(\varepsilon^{-1})$，同时方差项迫使 $v_0/N \le \varepsilon^2$ 即样本数 $N = \Omega(\varepsilon^{-2})$。二者相乘，总成本必不低于 $N C_L = \Omega(\varepsilon^{-3})$。
+**第三步：单层 MC 的 $\Omega(\varepsilon^{-3})$ 下界**。考虑仅在单一层 $L$ 上用 $N$ 个独立样本估计 $\mathbb{E}[P_L]$ 的朴素 MC 估计量。由题设下界匹配条件 $|\mathbb{E}[P_L-P]| \ge c_0 2^{-L}$ 与 $\operatorname{Var}(P_L) \ge v_0 > 0$，要使 $\mathrm{MSE} = (\mathbb{E}[P_L-P])^2 + \operatorname{Var}(P_L)/N \le \varepsilon^2$，两项非负误差必须分别不超过 $\varepsilon^2$：偏差项迫使 $c_0 2^{-L} \le \varepsilon$，从而单样本成本 $C_L = 2^L \ge c_0\varepsilon^{-1} = \Omega(\varepsilon^{-1})$；方差项迫使 $v_0 / N \le \varepsilon^2$，从而样本数 $N \ge v_0\varepsilon^{-2} = \Omega(\varepsilon^{-2})$。二者相乘，总成本必不低于 $N C_L \ge c_0 v_0 \varepsilon^{-3} = \Omega(\varepsilon^{-3})$。
 
 ### 10.6
 
@@ -2060,14 +2130,15 @@ Ks = rbf(x_tr, x_te, sf_opt, ell_opt)
 mu_te = Ks.T @ alpha
 v = cho_solve((c, low), Ks)
 var_te = (sf_opt ** 2) - np.sum(Ks * v, axis=0)
+gap = float(sf_opt ** 2 - var_te[1])
 print(f"GP opt: sf={sf_opt:.3f} ell={ell_opt:.3f}")
 y_true0 = np.sin(0.8 * np.pi)
 print(f"x=0.4: mu={mu_te[0]:+.3f} (true={y_true0:+.3f}) "
       f"var={var_te[0]:.4f}")
 print(f"x=2.0: mu={mu_te[1]:+.3f} var={var_te[1]:.4f} "
-      f"(prior={sf_opt**2:.4f})")
+      f"prior={sf_opt**2:.4f} gap={gap:.2e}")
 assert abs(mu_te[0] - y_true0) < 0.15
-assert abs(var_te[1] - sf_opt ** 2) < 1e-4
+assert 0.0 < gap < 1e-9
 assert var_te[0] < 0.05
 ```
 
@@ -2081,10 +2152,10 @@ d= 40 emp=0.1420 theory=0.1408
 d=100 emp=0.0073 theory=0.0074
 GP opt: sf=0.795 ell=0.240
 x=0.4: mu=+0.650 (true=+0.588) var=0.0042
-x=2.0: mu=-0.000 var=0.6318 (prior=0.6318)
+x=2.0: mu=-0.000 var=0.6318 prior=0.6318 gap=7.21e-11
 ```
 
-两项诊断结果与理论高度一致：(a) 在仅 $20\%$ 标准差偏差下，实测 $\mathrm{ESS}/N$ 从 $d=2$ 的 $90.67\%$ 沿理论指数曲线降至 $d=100$ 的 $0.73\%$（理论 $0.74\%$），直观警示了高维重要性采样与粒子滤波的退化风险；(b) 通过极大化对数边缘似然自动标定出 $\sigma_f = 0.795,\ \ell = 0.240$，在内插点 $x=0.4$ 处预测均值 $+0.650$ 紧贴含噪真值 $+0.588$ 且后验方差缩窄至 $0.0042$，而在远离观测区的外推点 $x=2.0$ 处后验均值平滑归零、后验方差精确恢复至先验方差 $0.6318$。
+两项诊断结果与理论高度一致：(a) 在仅 $20\%$ 标准差偏差下，实测 $\mathrm{ESS}/N$ 从 $d=2$ 的 $90.67\%$ 沿理论指数曲线降至 $d=100$ 的 $0.73\%$（理论 $0.74\%$），直观警示了高维重要性采样与粒子滤波的退化风险；(b) 通过极大化对数边缘似然自动标定出 $\sigma_f = 0.795,\ \ell = 0.240$，在内插点 $x=0.4$ 处预测均值 $+0.650$ 紧贴含噪真值 $+0.588$ 且后验方差缩窄至 $0.0042$；在远离观测区的外推点 $x=2.0$ 处，后验均值平滑趋近于 $0$，后验方差在 $4$ 位小数精度下高度逼近先验方差 $0.6318$，而因 RBF 核处处严格为正且 $K_y\succ 0$，二者仍存在严格正的微小差值 $k_*^T K_y^{-1} k_* = 7.21\times 10^{-11}$，仅在 $|x_*|\to\infty$ 时渐近收敛至先验方差。
 
 ## 第 11 章\quad凸分析、Fenchel 对偶、单纯形与锥/整数规划
 
@@ -2162,7 +2233,7 @@ $$
   Ax = b,\quad 0\le x\le u.
 $$
 
-将约束改写为不等式系统 $\tilde{A}x\le\tilde{b},\ x\ge 0$，其中 $\tilde{A} = (A^T, -A^T, I_n)^T$ 且 $\tilde{b} = (b^T, -b^T, u^T)^T\in{\mathbb{Z}}^{2m+n}$。由上述封闭性，$\tilde{A}$ 仍为全幺模矩阵。根据定理 11.20，可行多面体 $P(\tilde{b})$ 的所有顶点皆为整数向量；由于 $0\le x\le u$ 使可行域有界（只要可行必有界），线性目标必在至少一个顶点处达到最小值，因此最小费用网络流的 LP 松弛必存在精确整数最优解，无需任何整数规划分支操作。
+将约束改写为不等式系统 $\tilde{A}x\le\tilde{b},\ x\ge 0$，其中 $\tilde{A} = (A^T, -A^T, I_n)^T$ 且 $\tilde{b} = (b^T, -b^T, u^T)^T\in{\mathbb{Z}}^{2m+n}$。由上述封闭性，$\tilde{A}$ 仍为全幺模矩阵。根据定理 11.20，可行多面体 $P(\tilde{b})$ 的所有顶点皆为整数向量。由题设网络流问题存在可行解且容量约束 $0\le x\le u$ 保证 $P(\tilde{b})$ 非空有界，线性目标 $c^T x$ 必在至少一个顶点处达到全局最小值，因此最小费用网络流的 LP 松弛必存在精确整数最优解，无需任何整数规划分支操作。
 
 ### 11.4
 
@@ -2332,20 +2403,47 @@ $$
 
 函数 $F(x)=\frac{1}{2}\|Ax-b\|_2^2 + \lambda\|x\|_1$ 为全局凸函数，故 $x^*=0$ 全局最优当且仅当 $0\in\partial F(0) = -A^T b + \lambda\partial\|0\|_1$。由第 11 章 $\partial\|0\|_1 = [-1,1]^d$，该包含关系等价于 $A^T b \in [-\lambda,\lambda]^d$，即 $\lambda \ge \|A^T b\|_\infty$。因此使零解全局最优的最小阈值为 $\lambda_{\max} = \|A^T b\|_\infty$。
 
-当设计矩阵满足列正交条件 $A^T A = I_d$ 时，光滑项的 Lipschitz 常数为 $L = \|A^T A\|_2 = 1$，梯度为 $\nabla f(x) = x - A^T b$。展开目标函数并配方得
+下面分两种情形验证 ISTA 单步收敛。先考察非退化 $1$-维设计 $A = a\in{\mathbb{R}}^m\setminus\{0\}$：光滑项 $f(x)=\frac{1}{2}\|ax-b\|_2^2$ 的梯度为 $\nabla f(x) = \|a\|_2^2 x - a^T b$，精确光滑常数为 $L = \|a\|_2^2 > 0$。将目标配方改写为
+
+$$
+F(x)
+  = \frac{\|a\|_2^2}{2}\!\left(x - \frac{a^T b}{\|a\|_2^2}\right)^2
+    + \lambda|x|
+    + \frac{1}{2}\!\left(\|b\|_2^2 - \frac{(a^T b)^2}{\|a\|_2^2}\right).
+$$
+
+从任意初值 $x_0\in{\mathbb{R}}$ 出发，取步长 $1/L = 1/\|a\|_2^2$ 执行一步 ISTA，初值 $x_0$ 精确抵消：
+
+$$
+\begin{aligned}
+x_1
+  &= \mathcal{S}_{\lambda/\|a\|_2^2}\!\left(
+       x_0 - \frac{\|a\|_2^2 x_0 - a^T b}{\|a\|_2^2}\right)
+   = \mathcal{S}_{\lambda/\|a\|_2^2}\!\left(\frac{a^T b}{\|a\|_2^2}\right) \\
+  &= \operatorname*{arg\,min}_{z\in{\mathbb{R}}}\left\{
+       \frac{\|a\|_2^2}{2}\!\left(z - \frac{a^T b}{\|a\|_2^2}\right)^2
+       + \lambda|z|\right\},
+\end{aligned}
+$$
+
+恰为原目标的唯一全局极小点。再考察高维列正交设计 $A^T A = I_d$：光滑常数为 $L = \|A^T A\|_2 = 1$，梯度为 $\nabla f(x) = x - A^T b$，展开目标函数并配方得
 
 $$
 F(x) = \frac{1}{2}\|x - A^T b\|_2^2 + \lambda\|x\|_1 + \frac{1}{2}\bigl(\|b\|_2^2 - \|A^T b\|_2^2\bigr).
 $$
 
-于是从任意初值 $x_0$ 出发，取步长 $1/L=1$ 执行一步 ISTA：
+从任意初值 $x_0\in{\mathbb{R}}^d$ 出发，取步长 $1/L=1$ 执行一步 ISTA：
 
 $$
-x_1 = \mathcal{S}_\lambda\bigl(x_0 - (x_0 - A^T b)\bigr) = \mathcal{S}_\lambda(A^T b)
-  = \operatorname*{arg\,min}_{z\in{\mathbb{R}}^d}\left\{\frac{1}{2}\|z - A^T b\|_2^2 + \lambda\|z\|_1\right\},
+\begin{aligned}
+x_1
+  &= \mathcal{S}_\lambda\bigl(x_0 - (x_0 - A^T b)\bigr)
+   = \mathcal{S}_\lambda(A^T b) \\
+  &= \operatorname*{arg\,min}_{z\in{\mathbb{R}}^d}\left\{\frac{1}{2}\|z - A^T b\|_2^2 + \lambda\|z\|_1\right\},
+\end{aligned}
 $$
 
-恰为原目标的精确唯一全局极小点，单步收敛。
+同样单步精确命中全局最优解。
 
 ### 12.4
 
@@ -2518,17 +2616,24 @@ $$
 
 令 $s\coloneqq(a\eta)^2 > 0$，收缩因子为 $\phi(s) = 1 - s + s^2 = \bigl(s-\frac{1}{2}\bigr)^2 + \frac{3}{4}$。因此严格收缩 $\phi(s)<1$ 等价于 $0<s<1$，即稳定步长区间为 $0 < \eta < \frac{1}{|a|}$；当 $s=\frac{1}{2}$ 即最优步长 $\eta^* = \frac{1}{\sqrt{2}\,|a|}$ 时，取得最小单步收缩因子 $\frac{3}{4}$。
 
-(2) 交替 GDA 迭代矩阵为 $M_{\mathrm{alt}} = \begin{pmatrix}1 & -\eta a \\ \eta a & 1-\eta^2 a^2\end{pmatrix}$，其行列式 $\det M_{\mathrm{alt}} = 1$，特征多项式为 $\lambda^2 - (2-\eta^2 a^2)\lambda + 1 = 0$。当判别式 $(2-\eta^2 a^2)^2 - 4 = \eta^2 a^2(\eta^2 a^2 - 4) < 0$ 即 $0 < \eta < \frac{2}{|a|}$ 时，两特征值为共轭单位模复根，轨道有界。直接代入检验二次型 $Q(x,y)\coloneqq x^2 + y^2 - \eta a x y$：
+(2) 交替 GDA 迭代矩阵为 $M_{\mathrm{alt}} = \begin{pmatrix}1 & -\eta a \\ \eta a & 1-\eta^2 a^2\end{pmatrix}$，其行列式 $\det M_{\mathrm{alt}} = 1$，特征多项式为 $\lambda^2 - (2-\eta^2 a^2)\lambda + 1 = 0$。对正步长 $\eta > 0$ 分三种情形讨论：
+
+- 当 $0 < \eta < \frac{2}{|a|}$ 时，判别式 $(2-\eta^2 a^2)^2 - 4 = \eta^2 a^2(\eta^2 a^2 - 4) < 0$，两特征值为共轭复根且模长均为 $1$，矩阵可对角化，故全体轨道一致有界；
+- 当 $\eta = \frac{2}{|a|}$ 时，令 $s \coloneqq \eta a \in \{\pm 2\}$，两特征值重合为 $-1$，但 $N \coloneqq M_{\mathrm{alt}} + I = \begin{pmatrix}2 & -s \\ s & -2\end{pmatrix} \neq 0$ 且 $N^2 = 0$，具有非平凡 Jordan 块，从而 $M_{\mathrm{alt}}^k = (-I + N)^k = (-1)^k I + k(-1)^{k-1} N$ 的范数按 $\Theta(k)\to\infty$ 线性发散，存在无界轨道；
+- 当 $\eta > \frac{2}{|a|}$ 时，判别式严格为正且两实根之积为 $1$、之和为 $2-\eta^2 a^2 < -2$，必有一实特征值严格小于 $-1$，轨道呈指数发散。
+
+因此保持全体轨道有界的精确正步长区间为 $0 < \eta < \frac{2}{|a|}$。直接代入检验二次型 $Q(x,y)\coloneqq x^2 + y^2 - \eta a x y$：
 
 $$
 \begin{aligned}
 Q(x^+, y^+)
-  &= (x-\eta a y)^2 + \bigl(y+\eta a(x-\eta a y)\bigr)^2 - \eta a(x-\eta a y)\bigl(y+\eta a(x-\eta a y)\bigr) \\
+  &= (x-\eta a y)^2 + \bigl(y+\eta a(x-\eta a y)\bigr)^2 \\
+  &\quad - \eta a(x-\eta a y)\bigl(y+\eta a(x-\eta a y)\bigr) \\
   &= x^2 + y^2 - \eta a x y = Q(x,y),
 \end{aligned}
 $$
 
-可见 $Q(x,y)$ 精确守恒，当 $0<\eta<\frac{2}{|a|}$ 时为正定椭圆，迫使轨迹永久困于极限环。
+可见 $Q(x,y)$ 精确守恒。当 $0<\eta<\frac{2}{|a|}$ 时该二次型严格正定，非零初值被永久困于同心不变椭圆族上作周期或拟周期绕行。
 
 ### 13.2
 
@@ -2571,15 +2676,15 @@ $$
   = \nabla f(x_t),
 $$
 
-故 $\tilde{v}_t$ 仍为无偏估计。然而计算其在 $x_t=\tilde{x}=x^*$ 处的方差时，记单样本梯度在 $x^*$ 处的方差为 $\sigma_*^2 \coloneqq \mathbb{E}_i\|\nabla f_i(x^*)-\nabla f(x^*)\|_2^2$（一般严格为正，除非各样本在 $x^*$ 同时梯度为零）。由独立性，两独立随机变量之差的方差等于方差之和：
+故 $\tilde{v}_t$ 仍为无偏估计。记单样本梯度在最优点 $x^*$ 处的方差为 $\sigma_*^2 \coloneqq \mathbb{E}_i\|\nabla f_i(x^*)-\nabla f(x^*)\|_2^2 = \mathbb{E}_i\|\nabla f_i(x^*)\|_2^2$，此处用到了 $\nabla f(x^*)=0$。在 $x_t=\tilde{x}=x^*$ 处，由于 $i_t$ 与 $j_t$ 相互独立且两项期望均为零，两独立随机变量之差的方差等于方差之和：
 
 $$
 \mathbb{E}\|\tilde{v}_t - \nabla f(x^*)\|_2^2
   = \mathbb{E}\|\nabla f_{i_t}(x^*)\|_2^2 + \mathbb{E}\|\nabla f_{j_t}(x^*)\|_2^2
-  = 2\sigma_*^2 > 0.
+  = 2\sigma_*^2.
 $$
 
-可见独立抽样不但未能消去方差，反而使最优解处的噪声方差加倍为 $2\sigma_*^2$。具体地，若采用定步长 $\eta$，迭代误差平方的期望将在半径 $O(\eta\sigma_*^2/\mu)$ 的噪声球外停滞不前，完全退化为比普通 SGD 方差还差两倍的慢算法。相反，共享同一样本 $i_t$ 时，$\nabla f_{i_t}(x_t) - \nabla f_{i_t}(\tilde{x})$ 在 $x_t\to\tilde{x}\to x^*$ 时逐样本严格趋于零，结合分量 $L$-光滑性得方差界
+由此可见，在通常的非插值有限和问题中，各样本分量梯度在全局极小点 $x^*$ 处并不同时为零，即 $\sigma_*^2 > 0$；此时独立抽样不但未能消去方差，反而使最优解处的梯度噪声方差加倍为 $2\sigma_*^2 > 0$，导致定步长 $\eta$ 下的迭代误差平方期望停滞在半径 $O(\eta\sigma_*^2/\mu)$ 的噪声球外，退化为比普通 SGD 方差还大一倍的慢算法。唯有在插值情形下全部样本同时满足 $\nabla f_i(x^*)=0$ 使 $\sigma_*^2 = 0$ 时，独立抽样在 $x^*$ 处的方差才会同步归零。相反，共享同一样本 $i_t$ 时，无论 $\sigma_*^2$ 是否为零，$\nabla f_{i_t}(x_t) - \nabla f_{i_t}(\tilde{x})$ 在 $x_t,\tilde{x}\to x^*$ 时均逐样本趋于零，结合分量 $L$-光滑性得方差界
 
 $$
 \mathbb{E}\bigl\|\nabla f_{i_t}(x_t) - \nabla f_{i_t}(\tilde{x}) + \nabla f(\tilde{x}) - \nabla f(x_t)\bigr\|_2^2
@@ -2587,7 +2692,7 @@ $$
   \le L^2\|x_t - \tilde{x}\|_2^2,
 $$
 
-从而梯度方差随迭代点趋近最优点自动趋零，保证常数步长下的线性收敛。
+从而在一般非插值问题中确保梯度方差随迭代点趋近最优点自动趋零，保证常数步长下的线性收敛。
 
 ### 13.4
 
@@ -2614,7 +2719,24 @@ $$
 
 作全奇异值分解 $B = U\Sigma V^T$（$U=[U_1, U_2]\in O(m)$，$V\in O(n)$，$\Sigma = \binom{\Sigma_1}{0}$，$\Sigma_1=\operatorname{diag}(\sigma_1,\dots,\sigma_n)$ 且 $\sigma_1\ge\dots\ge\sigma_n>0$，其中 $U_2$ 的列张成 $\operatorname{null}(B^T)$）。作正交变量变换 $\tilde{x}_1 \coloneqq U_1^T x\in{\mathbb{R}}^n$、$\tilde{x}_2 \coloneqq U_2^T x\in{\mathbb{R}}^{m-n}$ 与 $\tilde{y} \coloneqq V^T y\in{\mathbb{R}}^n$。因 $B^T U_2=0$，每步外梯度更新中 $\tilde{x}_2$ 的梯度分量恒为零，故 $\tilde{x}_2^{(k)}\equiv\tilde{x}_2^{(0)}$ 保持不变，即 $P_{\operatorname{null}(B^T)} x_k \equiv P_{\operatorname{null}(B^T)} x_0$。
 
-对其余 $n$ 对耦合标量 $(\tilde{x}_{1,j}, \tilde{y}_j)$（$j=1,\dots,n$），目标完全解耦为 $n$ 个独立的标量双线性博弈 $\sigma_j \tilde{x}_{1,j}\tilde{y}_j$。由习题 13.1，当 $0<\eta<1/\sigma_1 = 1/\|B\|_2$ 时，每对坐标平方和按因子 $r_j \coloneqq 1 - \eta^2\sigma_j^2 + \eta^4\sigma_j^4 \in (0,1)$ 严格收缩，从而 $(\tilde{x}_1^{(k)}, \tilde{y}^{(k)})\to(0,0)$，原空间迭代点必线性收敛至唯一极限 $(P_{\operatorname{null}(B^T)}x_0,\, 0)$。记 $\rho_{\max} \coloneqq \max_{1\le j\le n}(1-\eta^2\sigma_j^2+\eta^4\sigma_j^4)$，当 $\sigma_n \ll \sigma_1$ 且取 $\eta\approx \frac{1}{\sqrt{2}\sigma_1}$ 时，最慢方向对应最小奇异值 $\sigma_n=\sigma_{\min}(B)$，其单步收缩因子为 $r_n \approx 1 - \frac{1}{2\kappa(B)^2}$，故收敛步数按条件数平方 $O(\kappa(B)^2\log(1/\varepsilon))$ 增长。
+对其余 $n$ 对耦合标量 $(\tilde{x}_{1,j}, \tilde{y}_j)$（$j=1,\dots,n$），目标完全解耦为 $n$ 个独立的标量双线性博弈 $\sigma_j \tilde{x}_{1,j}\tilde{y}_j$。由习题 13.1，当 $0<\eta<1/\sigma_1 = 1/\|B\|_2$ 时，令 $s_j \coloneqq \eta^2\sigma_j^2 \in (0,1)$，每对坐标平方和按因子 $\phi(s_j) \coloneqq 1 - s_j + s_j^2 = (s_j-\frac{1}{2})^2 + \frac{3}{4} \in [\frac{3}{4}, 1)$ 严格收缩，从而 $(\tilde{x}_1^{(k)}, \tilde{y}^{(k)})\to(0,0)$，原空间迭代点必线性收敛至唯一极限 $(P_{\operatorname{null}(B^T)}x_0,\, 0)$。
+
+因为二次函数 $\phi(s)$ 在 $(0,\frac{1}{2}]$ 上严格递减、在 $[\frac{1}{2},1)$ 上严格递增，其在区间 $[s_n, s_1]$ 上的最大值必于两端点之一取到，故最慢单步平方收缩因子精确为
+
+$$
+\rho_{\max}(\eta)
+  = \max\bigl(\phi(\eta^2\sigma_1^2),\; \phi(\eta^2\sigma_n^2)\bigr).
+$$
+
+直接作差得 $\phi(s_1) - \phi(s_n) = \eta^2(\sigma_1^2 - \sigma_n^2)\bigl(\eta^2(\sigma_1^2+\sigma_n^2) - 1\bigr)$。由此可见：当 $0 < \eta \le (\sigma_1^2+\sigma_n^2)^{-1/2}$ 时有 $\phi(s_n) \ge \phi(s_1)$，最慢方向由最小奇异值 $\sigma_n = \sigma_{\min}(B)$ 主导；而当 $(\sigma_1^2+\sigma_n^2)^{-1/2} < \eta < \sigma_1^{-1}$ 且 $\sigma_1 > \sigma_n$ 时，反而有 $\phi(s_1) > \phi(s_n)$，最慢方向转为由最大奇异值 $\sigma_1 = \|B\|_2$ 主导。进一步注意到当 $\eta$ 增至 $\eta^* \coloneqq (\sigma_1^2+\sigma_n^2)^{-1/2}$ 时 $\phi(\eta^2\sigma_n^2)$ 严格递减至两曲线交点，越过 $\eta^*$ 后 $\phi(\eta^2\sigma_1^2)$ 严格递增，故 $\eta^*$ 唯一极小化 $\rho_{\max}(\eta)$，相应的最优单步平方收缩因子为
+
+$$
+\rho_{\max}(\eta^*)
+  = 1 - \frac{\sigma_1^2\sigma_n^2}{(\sigma_1^2+\sigma_n^2)^2}
+  = 1 - \frac{\kappa(B)^2}{\bigl(\kappa(B)^2+1\bigr)^2},
+$$
+
+在病态情形 $\kappa(B)\gg 1$ 下渐近为 $1 - \kappa(B)^{-2}$，故收敛步数按条件数平方 $O(\kappa(B)^2\log(1/\varepsilon))$ 增长。
 
 ### 13.6
 
@@ -2625,23 +2747,28 @@ import numpy as np
 
 rng = np.random.default_rng(13)
 
-# (a) 32 维两点 Rademacher 零阶估计: 方差与非线性偏差
-d, m_dir, trials = 32, 64, 1000
-z = rng.choice([-1.0, 1.0], size=(trials, m_dir, d))
+# (a) 32 维两点 Rademacher 零阶估计: 1/m 衰减与非线性偏差
+d, trials = 32, 2000
 a = np.eye(d)[0]
+z = rng.choice([-1.0, 1.0], size=(trials, 256, d))
 g_est = (z @ a)[:, :, None] * z  # 线性目标内积梯度估计
 assert np.allclose(g_est[:, :, 0], 1.0)
 assert np.allclose(((g_est - a) ** 2).sum(axis=2), d - 1)
-avg_err = g_est.mean(axis=1) - a
-emp_mse = float(np.mean(np.sum(avg_err ** 2, axis=1)))
-th_mse = (d - 1) / m_dir
-assert abs(emp_mse - th_mse) < 0.03
-print(f"ZO MSE (d={d},m={m_dir}): emp={emp_mse:.4f} "
-      f"theory={th_mse:.4f}")
+mses = []
+for m_dir in (16, 64, 256):
+    avg_err = g_est[:, :m_dir, :].mean(axis=1) - a
+    emp_mse = float(np.mean(np.sum(avg_err ** 2, axis=1)))
+    th_mse = (d - 1) / m_dir
+    mses.append(emp_mse)
+    assert abs(emp_mse - th_mse) / th_mse < 0.05
+    print(f"ZO MSE m={m_dir:3d}: emp={emp_mse:.4f} "
+          f"th={th_mse:.4f} m*emp={m_dir*emp_mse:.2f}")
+assert abs(mses[0] / mses[1] - 4.0) < 0.3
+assert abs(mses[1] / mses[2] - 4.0) < 0.3
 
 # 非线性三次函数在原点处的中心差分二次偏差
 for h in (0.1, 0.05):
-    t = z[:, :, 0]
+    t = z[:, :64, 0]
     q = ((h * t + (h * t) ** 3)
          - (-h * t + (-h * t) ** 3)) * t / (2.0 * h)
     bias = float(np.mean(q) - 1.0)
@@ -2672,14 +2799,16 @@ print(f"PCA eps=1e-3: v=({v_esc[0]:.4f},{v_esc[1]:.4f}) "
 **实际运行输出与解读**：
 
 ```text
-ZO MSE (d=32,m=64): emp=0.4791 theory=0.4844
+ZO MSE m= 16: emp=1.9224 th=1.9375 m*emp=30.76
+ZO MSE m= 64: emp=0.4796 th=0.4844 m*emp=30.69
+ZO MSE m=256: emp=0.1208 th=0.1211 m*emp=30.92
 ZO bias h=0.10: emp=0.0100 h2=0.0100
 ZO bias h=0.05: emp=0.0025 h2=0.0025
 PCA eps=0: v=(0.0000,1.0000) val=1.0000
 PCA eps=1e-3: v=(1.0000,0.0000) val=3.0000
 ```
 
-实验结果精确印证了两类核心现象：(a) 在 $d=32$ 维两点 Rademacher 零阶估计中，尽管第 $1$ 个坐标逐次无偏精确为 $1$，其余 $31$ 个正交噪声坐标使单次全向量平方误差恒为 $31$；平均 $m=64$ 个独立方向（耗费 $128$ 次查询）后，$1000$ 组重复试验的经验均方误差为 $0.4791$，紧密吻合理论预测 $31/64=0.4844$；而在三次非线性函数 $x_1+x_1^3$ 上，步长 $h$ 从 $0.10$ 减半至 $0.05$ 使中心差分偏差精确按 $h^2$ 从 $0.0100$ 降至 $0.0025$。(b) 在单位圆主成分最大化问题上，极小特征向量 $(0,1)$ 的切投影梯度恒为零，无微扰时黎曼梯度上升停滞于最小 Rayleigh 商 $1.0000$；一旦向主方向施加 $10^{-3}$ 微扰，该驻点作为流形上的严格鞍点在 $50$ 步内迅速被逃离，精确收敛至最大特征向量 $(1.0000,0.0000)$ 与最大 Rayleigh 商 $3.0000$。
+实验结果精确印证了两类核心现象：(a) 在 $d=32$ 维两点 Rademacher 零阶估计中，尽管第 $1$ 个坐标逐次无偏精确为 $1$，其余 $31$ 个正交噪声坐标使单次全向量平方误差恒为 $31$；将独立方向数依次按四倍递增取 $m\in\{16, 64, 256\}$，经验均方误差分别测得 $1.9224, 0.4796, 0.1208$，与理论预测 $(d-1)/m = 1.9375, 0.4844, 0.1211$ 高度吻合，乘积 $m\cdot\mathrm{MSE}$ 稳定在 $30.76, 30.69, 30.92 \approx 31$，直观验证了严格的 $1/m$ 衰减规律；而在三次非线性函数 $x_1+x_1^3$ 上，步长 $h$ 从 $0.10$ 减半至 $0.05$ 使中心差分偏差精确按 $h^2$ 从 $0.0100$ 降至 $0.0025$。(b) 在单位圆主成分最大化问题上，极小特征向量 $(0,1)$ 处切投影梯度恒为零，既是 $f$ 的极小值点，也是等价极小化目标 $-f$ 在流形上的负曲率严格鞍点；无微扰时黎曼梯度上升永久停滞于最小 Rayleigh 商 $1.0000$，一旦向主方向施加 $10^{-3}$ 微扰，便沿正曲率上升方向在 $50$ 步内迅速逃离，精确收敛至最大特征向量 $(1.0000,0.0000)$ 与最大 Rayleigh 商 $3.0000$。
 
 ## 第 14 章\quad最优控制、多臂老虎机与强化学习数学
 
@@ -2916,7 +3045,7 @@ k=100: SG |w|= 100.38 RG |w|= 8.76 RG_err=7.378e-03
 k=400: SG |w|=5159.18 RG |w|= 8.76 RG_err=7.375e-03
 ```
 
-输出精确证实：(1) 控制代价增至 $4$ 倍后，Riccati 残差为 $4.29\times 10^{-14}$，角度反馈增益为 $2.118034 = 1+\frac{\sqrt{5}}{2}$，两闭环极点为 $-1.1180$ 与 $-1.0000$，均严格稳定；(2) 在 Baird 反例中，半梯度 TD 的权重范数在 $400$ 步内由 $10.34$ 增至 $5159.18$，而残差梯度法将权重范数平稳收敛于 $8.76$，均方 Bellman 误差由 $8.221$ 降至 $7.375\times 10^{-3}$。
+输出精确证实：(1) 控制代价增至 $4$ 倍后，Riccati 残差为 $4.29\times 10^{-14}$，角度反馈增益为 $2.118034 = 1+\frac{\sqrt{5}}{2}$，两闭环极点为 $-1.1180$ 与 $-1.0000$，均严格稳定；(2) 在 Baird 反例中，从经典初值 $w_0=(1,1,1,1,1,1,10,1)^T$ 出发，半梯度 TD 因 $w_0$ 在正特征方向上有非零分量，权重范数在 $400$ 步内由 $10.34$ 增至 $5159.18$，而残差梯度法将权重范数平稳收敛于 $8.76$，$D_b$-加权 Bellman 误差范数由 $8.221$ 降至 $7.375\times 10^{-3}$。
 
 ## 第 15 章\quad集中不等式、高维几何与随机矩阵
 
@@ -2973,7 +3102,7 @@ $$
   \le \exp\bigl(-\ln d\bigr) = \frac{1}{d}.
 $$
 
-两式合并说明，高维立方体中绝大多数点同时满足 $\|U\|_2 \approx \sqrt{d/3}$ 且至少一个坐标紧贴边界 $\pm 1$，体积高度集中于角点。
+两式合并说明，高维立方体中绝大多数点同时满足 $\|U\|_2 \approx \sqrt{d/3}$ 且至少一个坐标紧贴边界超面 $|x_i|=1$，即体积高度集中于距原点约 $\sqrt{d/3}$ 的边界薄壳层，而几乎完全落在内切单位球之外。需要区分的是，这并不意味着点集中在立方体顶点附近：由于 $1-|U_i|\stackrel{d}{=}|U_i|\sim\mathrm{Unif}(0,1)$，随机点 $U$ 到最近顶点 $\{\pm 1\}^d$ 的欧氏距离 $\bigl(\sum_{i=1}^d(1-|U_i|)^2\bigr)^{1/2}$ 与 $\|U\|_2$ 同分布，同样集中在 $\sqrt{d/3}\to\infty$，故典型点紧贴的是某 $(d-1)$ 维超面而非任何顶点。
 
 ### 15.3
 
@@ -2993,31 +3122,46 @@ $$
 
 ### 15.4
 
-(a) 若 $R=0$，所有 $j\neq i$ 均有 $x_j=0$，查询恒精确，结论平凡。设 $R>0$，由命题 15.10 知 $\mathbb{E}[\widehat{x}_i]=x_i$ 且 $\operatorname{Var}(\widehat{x}_i)=R^2/b$。应用 Chebyshev 不等式：
+(a) 若 $R=0$，则对所有 $j\neq i$ 均有 $x_j=0$，此时 $\widehat{x}_i \equiv x_i$ 恒精确成立，故严格越界事件 $\{|\widehat{x}_i - x_i| > 0\}$ 为空集，其概率为 $0 \le \frac{1}{4}$；注意在此退化情形下非严格事件 $\{|\widehat{x}_i - x_i| \ge 0\}$ 的概率为 $1$，因而非严格界仅在 $R>0$ 时成立。当 $R>0$ 时，由命题 15.10 知 $\mathbb{E}[\widehat{x}_i]=x_i$ 且 $\operatorname{Var}(\widehat{x}_i)=R^2/b > 0$，直接应用 Chebyshev 不等式即得
 
 $$
-\mathbb{P}\!\left(|\widehat{x}_i - x_i| \ge \frac{2R}{\sqrt{b}}\right)
-  \le \frac{\operatorname{Var}(\widehat{x}_i)}{(2R/\sqrt{b})^2}
-  = \frac{R^2/b}{4 R^2/b}
-  = \frac{1}{4}.
+\begin{aligned}
+\mathbb{P}\!\left(|\widehat{x}_i - x_i| > \frac{2R}{\sqrt{b}}\right)
+  &\le \mathbb{P}\!\left(|\widehat{x}_i - x_i| \ge \frac{2R}{\sqrt{b}}\right) \\
+  &\le \frac{\operatorname{Var}(\widehat{x}_i)}{(2R/\sqrt{b})^2}
+   = \frac{R^2/b}{4 R^2/b}
+   = \frac{1}{4}.
+\end{aligned}
 $$
 
-(b) 设 $m=5$ 张草图彼此独立，记每张草图超限事件为 $B_r \coloneqq \{|\widehat{x}_i^{(r)} - x_i| \ge 2R/\sqrt{b}\}$，其概率 $p \coloneqq \mathbb{P}(B_r)\le \frac{1}{4}$。中位数 $\widetilde{x}_i$ 落出区间 $[x_i - 2R/\sqrt{b},\, x_i + 2R/\sqrt{b}]$，当且仅当至少有 $\lceil 5/2\rceil = 3$ 个独立估计同时落出该区间，即 $Z \coloneqq \sum_{r=1}^5 \mathbf{1}_{B_r} \ge 3$。因二项尾概率 $\sum_{j=3}^5\binom{5}{j}p^j(1-p)^{5-j}$ 关于 $p\in[0,1]$ 单调递增，代入 $p=\frac{1}{4}$ 得
+(b) 记阈值 $\varepsilon \coloneqq 2R/\sqrt{b}$，设 $m=5$ 张草图彼此独立，记每张草图越界事件为 $B_r \coloneqq \{|\widehat{x}_i^{(r)} - x_i| > \varepsilon\}$，其概率满足 $p \coloneqq \mathbb{P}(B_r)\le \frac{1}{4}$，并记越界总数为 $Z \coloneqq \sum_{r=1}^5 \mathbf{1}_{B_r}$。若中位数 $\widetilde{x}_i$ 落出闭区间 $[x_i - \varepsilon,\, x_i + \varepsilon]$，则或者有 $\widetilde{x}_i > x_i + \varepsilon$，迫使至少 $3$ 个估计同时大于 $x_i + \varepsilon$；或者有 $\widetilde{x}_i < x_i - \varepsilon$，迫使至少 $3$ 个估计同时小于 $x_i - \varepsilon$。无论哪种情形，均蕴含至少有 $3$ 个估计落入越界事件 $B_r$，即成立单向事件包含关系
 
 $$
-\mathbb{P}(Z \ge 3)
-  \le \binom{5}{3}\frac{3^2}{4^5} + \binom{5}{4}\frac{3}{4^5} + \binom{5}{5}\frac{1}{4^5}
-  = \frac{90 + 15 + 1}{1024}
-  = \frac{106}{1024} = \frac{53}{512}.
+\bigl\{|\widetilde{x}_i - x_i| > \varepsilon\bigr\} \subseteq \{Z \ge 3\}.
 $$
 
-(c) 对一般奇数 $m$，中位数失败要求 $Z \ge m/2$。因 $\mathbb{E}[Z] = m p \le m/4$，故 $Z - \mathbb{E}[Z] \ge m/4$。对独立 $[0,1]$ 指示变量应用 Hoeffding 不等式 (15.1)：
+反向包含一般并不成立：例如当各有 $2$ 个估计分别偏出上下界而居中估计落在区间内部时，虽有 $Z=4\ge 3$，中位数仍在闭区间内。由于二项尾概率 $\sum_{j=3}^5\binom{5}{j}p^j(1-p)^{5-j}$ 关于 $p\in[0,1]$ 单调递增，利用上述单向包含关系并代入 $p\le\frac{1}{4}$ 即得
 
 $$
-\mathbb{P}(Z \ge m/2)
-  \le \mathbb{P}\bigl(Z - \mathbb{E}[Z] \ge m/4\bigr)
-  \le \exp\!\left(-\frac{2(m/4)^2}{m}\right)
-  = e^{-m/8}.
+\begin{aligned}
+\mathbb{P}\bigl(|\widetilde{x}_i - x_i| > \varepsilon\bigr)
+  &\le \mathbb{P}(Z \ge 3)
+   \le \binom{5}{3}\frac{3^2}{4^5} + \binom{5}{4}\frac{3}{4^5} + \binom{5}{5}\frac{1}{4^5} \\
+  &= \frac{90 + 15 + 1}{1024}
+   = \frac{106}{1024} = \frac{53}{512}.
+\end{aligned}
+$$
+
+(c) 对一般正整数 $m$，同上可知中位数越界仍满足单向包含关系 $\{|\widetilde{x}_i - x_i| > \varepsilon\} \subseteq \{Z \ge m/2\}$：当 $m$ 为奇数时须至少有 $\lceil m/2\rceil > m/2$ 个估计同侧越界；当 $m=2k$ 为偶数时，第 $k$ 与第 $k+1$ 顺序统计量均值越界迫使两者之一越界，从而至少有 $k=m/2$ 个估计同侧越界。因 $\mathbb{E}[Z] = m p \le m/4$，故 $Z \ge m/2$ 蕴含 $Z - \mathbb{E}[Z] \ge m/4$。对独立 $[0,1]$ 指示变量应用 Hoeffding 不等式 (15.1)：
+
+$$
+\begin{aligned}
+\mathbb{P}\bigl(|\widetilde{x}_i - x_i| > \varepsilon\bigr)
+  &\le \mathbb{P}(Z \ge m/2)
+   \le \mathbb{P}\bigl(Z - \mathbb{E}[Z] \ge m/4\bigr) \\
+  &\le \exp\!\left(-\frac{2(m/4)^2}{m}\right)
+   = e^{-m/8}.
+\end{aligned}
 $$
 
 取 $m \ge 8\ln(1/\delta)$ 即可确保失败概率不超过 $\delta$。
@@ -3374,7 +3518,7 @@ $$
 \operatorname{Var}(\nu_t) = m^2 + \sigma^2 - (2t-1)^2 m^2 = \sigma^2 + 4t(1-t)m^2.
 $$
 
-在 $t=1/2$ 处，两者均值同为 $0$，但位移中点 $\mu_{1/2}=\mathcal{N}(0,\sigma^2)$ 保持原有紧凑单峰（方差 $\sigma^2$），而线性混合 $\nu_{1/2}$ 呈现两峰分离于 $\pm m$ 的双峰结构，方差增至 $\sigma^2+m^2$（当 $m>\sigma$ 时在原点 $0$ 处甚至为局部极小值）。
+在 $t=1/2$ 处，两者均值同为 $0$，但位移中点 $\mu_{1/2}=\mathcal{N}(0,\sigma^2)$ 保持原有紧凑单峰与恒定方差 $\sigma^2$，而线性混合 $\nu_{1/2}$ 的方差增至 $\sigma^2+m^2$。进一步考察 $\nu_{1/2}$ 的密度 $p(x)=\frac{1}{\sqrt{2\pi}\sigma}e^{-(x^2+m^2)/(2\sigma^2)}\cosh(mx/\sigma^2)$，其一阶导数满足 $p'(x)\propto \cosh(mx/\sigma^2)\bigl[m\tanh(mx/\sigma^2)-x\bigr]$。由于对一切 $u>0$ 恒有 $\tanh u < u$ 且 $\tanh u < 1$，当 $0 < m \le \sigma$ 时驻点方程 $x=m\tanh(mx/\sigma^2)$ 仅有唯一解 $x=0$，此时 $\nu_{1/2}$ 仍为原点处的宽平单峰分布；仅当 $m>\sigma$ 时原点转为局部极小值，$\nu_{1/2}$ 呈现双峰结构，且两个对称峰值 $\pm x^*$ 严格位于 $(-m,m)$ 内部并仅在 $m/\sigma\to\infty$ 时趋近于 $\pm m$。
 
 ### 17.3
 
@@ -3686,9 +3830,9 @@ $$
 import numpy as np
 
 rng = np.random.default_rng(186)
-n, r, p_obs = 40, 2, 0.45
+n, r, p_obs, n_trials = 40, 2, 0.45, 20
 
-def admm_complete(M_true, mask, steps=300, rho=0.2):
+def admm_complete(M_true, mask, steps=350, rho=0.2):
     M = np.zeros_like(M_true)
     Z = M_true * mask
     U = np.zeros_like(M_true)
@@ -3704,33 +3848,50 @@ def admm_complete(M_true, mask, steps=300, rho=0.2):
     rk = int(np.sum(sv > 1e-3 * sv[0])) if sv[0] > 0 else 0
     return err, rk
 
-mask = rng.random((n, n)) < p_obs
-# 1. 非相干秩-2 矩阵 (高斯随机奇异子空间)
+# 1. 低相干秩-2 矩阵(行归一化)与尖峰矩阵 e1*e1.T
 U0 = rng.normal(size=(n, r))
 V0 = rng.normal(size=(n, r))
+U0 /= np.linalg.norm(U0, axis=1, keepdims=True)
+V0 /= np.linalg.norm(V0, axis=1, keepdims=True)
 M_inc = U0 @ V0.T
-# 2. 极端相干尖峰秩-1 矩阵 (令 (0,0) 恰好未观测)
 M_spk = np.zeros((n, n))
 M_spk[0, 0] = 1.0
-mask_spk = mask.copy()
-mask_spk[0, 0] = False
 
-err_inc, rk_inc = admm_complete(M_inc, mask)
-err_spk, rk_spk = admm_complete(M_spk, mask_spk)
-print(f"Incoherent r=2: rel_err={err_inc:.2e} rank={rk_inc}")
-print(f"Spiky e1e1^T  : rel_err={err_spk:.2e} rank={rk_spk}")
-assert err_inc < 1e-10 and rk_inc == 2
-assert err_spk > 0.99 and rk_spk == 0
+# 2. 独立抽取多组观测率 0.45 随机掩码, 统计命中与漏观情形
+inc_e, inc_k = [], []
+hit_e, hit_k, miss_e, miss_k = [], [], [], []
+for _ in range(n_trials):
+    mask = rng.random((n, n)) < p_obs
+    ei, ki = admm_complete(M_inc, mask)
+    es, ks = admm_complete(M_spk, mask)
+    inc_e.append(ei); inc_k.append(ki)
+    if mask[0, 0]:
+        hit_e.append(es); hit_k.append(ks)
+    else:
+        miss_e.append(es); miss_k.append(ks)
+
+n_inc = sum(e < 1e-10 and k == r
+            for e, k in zip(inc_e, inc_k))
+print(f"Incoh r=2 : succ={n_inc:2d}/{n_trials} "
+      f"max_err={max(inc_e):.2e} rk={max(inc_k)}")
+print(f"Spiky hit : n={len(hit_e):2d}/{n_trials} "
+      f"max_err={max(hit_e):.2e} rk={max(hit_k)}")
+print(f"Spiky miss: n={len(miss_e):2d}/{n_trials} "
+      f"min_err={min(miss_e):.2e} rk={max(miss_k)}")
+assert n_inc == n_trials and max(inc_e) < 1e-12
+assert len(hit_e) > 0 and max(hit_e) < 1e-12
+assert len(miss_e) > 0 and min(miss_e) > 0.99
 ```
 
 **实际运行输出与解读**：
 
 ```text
-Incoherent r=2: rel_err=3.80e-13 rank=2
-Spiky e1e1^T  : rel_err=1.00e+00 rank=0
+Incoh r=2 : succ=20/20 max_err=1.06e-15 rk=2
+Spiky hit : n= 9/20 max_err=0.00e+00 rk=1
+Spiky miss: n=11/20 min_err=1.00e+00 rk=0
 ```
 
-实验结果直观验证了命题 18.22 的两大支柱：对于能量均匀分散的 $40\times 40$ 非相干秩-$2$ 矩阵，即便缺失了 $55\%$ 的矩阵元素，核范数 ADMM–SVT 求解器仍在 $300$ 步内以 $3.80\times 10^{-13}$ 的机器精度精确恢复出原矩阵及准确秩 $2$；而对于仅在单个未观测位置 $(0,0)$ 非零的极端相干尖峰矩阵 $e_1 e_1^T$，所有观测条目全为 $0$，核范数最小解只能输出零矩阵（相对误差 $100\%$、秩 $0$），确证非相干条件是低秩补全可辨识性的硬前提。
+实验结果精确阐明了命题 18.22 中非相干条件的真正角色：对于行归一化后能量均匀分散的 $40\times 40$ 低相干秩-$2$ 矩阵，在全部 $20$ 组独立 $45\%$ 随机掩码下，核范数 ADMM–SVT 求解器均以不超过 $1.06\times 10^{-15}$ 的相对误差精确恢复出原矩阵及准确秩 $2$。相反，对极端相干的尖峰矩阵 $e_1 e_1^T$，可恢复性完全取决于唯一非零条目 $(0,0)$ 是否落入随机掩码 $\Omega$：当 $(0,0)\in\Omega$ 时（$20$ 次中出现 $9$ 次，接近理论概率 $p_{\mathrm{obs}}=0.45$），任意满足 $M_{00}=1$ 的矩阵皆有 $\|M\|_*\ge\sigma_1(M)\ge |M_{00}|=1=\|e_1 e_1^T\|_*$ 且仅在 $M=e_1 e_1^T$ 处取等，故核范数极小化以严格零误差与准确秩 $1$ 唯一恢复原矩阵；而当 $(0,0)\notin\Omega$ 时（$20$ 次中出现 $11$ 次，理论失败概率为 $1-p_{\mathrm{obs}}=0.55$），所有观测条目全为零，最小核范数解只能输出零矩阵（误差 $100\%$、秩 $0$）。可见单一掩码下的低秩恢复并不逐例排除相干矩阵，但一旦采样率 $p_{\mathrm{obs}}=m/n^2\ll 1$，相干矩阵 $e_1 e_1^T$ 的失败概率 $1-m/n^2\to 1$，因此非相干条件是均匀随机欠采样下保证*高概率*精确补全的必要前提。
 
 ## 第 19 章\quad信息论极小极大下界与统计学习理论
 
@@ -3814,7 +3975,7 @@ p_e \ge 1 - \frac{\frac{1}{4}\log d + \frac{1}{2}\log d}{\log d} = \frac{1}{4},
   \mathfrak{M}_n(\Theta_1,\|\cdot\|_2^2) \ge a^2 p_e = \frac{r^2}{2}\cdot\frac{1}{4} = \frac{\sigma^2\log d}{16 n}.
 $$
 
-对照第 18 章定理 18.21 在 $s=1$（正交设计 $\kappa=1$）时给出的 Lasso 平方误差上界 $O\bigl(\frac{\sigma^2\log d}{n}\bigr)$，可见二者仅差常数因子，从而证明 Lasso 在 $1$-稀疏回归中达到极小极大最优速率（区别于稠密全坐标估计的 $\Theta(\sigma^2 d/n)$）。
+将此结果与第 18 章定理 18.21 在 $s=1$ 时给出的 Lasso 上界 $O\bigl(\frac{\sigma^2\log(2d/\delta)}{n}\bigr)$ 对比时，需注意两处技术衔接：首先，本例 $n$ 重复的 $d$ 维高斯均值模型经充分统计量 $\bar{X}_n\sim\mathcal{N}(\theta,\frac{\sigma^2}{n}I_d)$ 对应正交设计 $\frac{1}{n_{\mathrm{reg}}}X^T X = I_d$ 下的高斯序列模型，即 $n_{\mathrm{reg}}=d$ 且有效噪声方差为 $\sigma^2/n$，而非直接对应 $d\gg n_{\mathrm{reg}}$ 的欠定回归，不过上述 Fano 构造经列归一化设计阵同样可扩展至欠定情形；其次，定理 18.21 给出的是正则系数 $\lambda$ 显式依赖 $\delta$ 的固定置信度高概率上界，并未直接控制小概率失败事件对期望风险的贡献，因此不能径直与期望平方风险下界配对。严格配对有两条标准途径：一是直接由上述 Fano 推导中的 $a^2 = \frac{\sigma^2\log d}{4n}$ 与 $p_e \ge \frac{1}{4}$ 得到依概率极小极大下界 $\inf_{\widehat\theta}\sup_{\theta\in\Theta_1} P_\theta\bigl(\|\widehat\theta-\theta\|_2^2 \ge \frac{\sigma^2\log d}{4n}\bigr) \ge \frac{1}{4}$，从而与定理 18.21 在常数置信度下严格匹配；二是在正交高斯序列模型中取与 $\delta$ 无关的固定软阈值 $\lambda = 2\sigma\sqrt{\frac{2\log d}{n}}$，对 $d-1$ 个零坐标上的高斯尾误差逐项积分即得正交 Lasso 的期望平方风险上界 $\mathbb{E}\|\widehat\theta_{\mathrm{Lasso}}-\theta\|_2^2 = O\bigl(\frac{\sigma^2\log d}{n}\bigr)$。两条途径共同确证了 Lasso 在 $1$-稀疏估计中达到极小极大最优速率 $\Theta\bigl(\frac{\sigma^2\log d}{n}\bigr)$，显著优于稠密全坐标估计的 $\Theta(\sigma^2 d/n)$。
 
 ### 19.5
 
@@ -4013,7 +4174,7 @@ $$
 
 ### 20.6
 
-(a) 在无信号各向同性高斯模型中，定理 20.10 预测的精确期望风险在欠参数区为 $\frac{p}{n-p-1}$、过参数区为 $\frac{n}{p-n-1}$。(b) 对线性可分二维数据，精确硬间隔 SVM 归结为凸二次规划 $\min \frac{1}{2}\|w\|_2^2$ s.t. $y_i x_i^T w \ge 1$，可用 `scipy.optimize.minimize`（SLSQP）求解并与逻辑回归梯度下降方向对比。自包含验证程序如下：
+(a) 在无信号各向同性高斯模型中，伪逆估计 $\widehat\theta=X^\dagger y$ 在欠参数区 $p<n$ 为普通最小二乘解，在过参数区 $p>n$ 为最小范数插值解，定理 20.10 预测的精确期望风险分别为 $\frac{p}{n-p-1}$ 与 $\frac{n}{p-n-1}$。(b) 对线性可分二维数据，精确硬间隔 SVM 归结为凸二次规划 $\min \frac{1}{2}\|w\|_2^2$ s.t. $y_i x_i^T w \ge 1$，可用 `scipy.optimize.minimize`（SLSQP）求解，并与逻辑损失、指数损失及对数指数损失的固定步长离散梯度下降方向对比，同时在第 $2$ 步测量离散方向差异以区分题20.5 的连续时间流同轨性与固定步长离散动力学。自包含验证程序如下：
 
 ```python
 import numpy as np
@@ -4022,7 +4183,7 @@ from scipy.special import expit
 
 rng = np.random.default_rng(206)
 
-# (a) 无信号标准高斯设计 (n=40): 精确双下降期望公式核对
+# (a) 无信号高斯设计 (n=40): 伪逆估计双下降核对
 n = 40
 for p in (10, 30, 36, 44, 60, 120):
     risks = []
@@ -4036,7 +4197,7 @@ for p in (10, 30, 36, 44, 60, 120):
     print(f"p={p:3d}: emp={emp:6.2f} theory={thy:6.2f}")
     assert abs(emp - thy) / thy < 0.25
 
-# (b) 线性可分逻辑回归与对数指数梯度下降 -> 硬间隔 SVM 方向
+# (b) 逻辑、指数与对数指数离散 GD -> 硬间隔 SVM
 X_c = np.array([
     [1.0, 0.4], [0.6, 1.0], [2.6, 1.2], [1.4, 2.8],
     [-1.0, -0.4], [-0.6, -1.0], [-2.4, -0.8], [-1.8, -2.6]
@@ -4055,32 +4216,50 @@ assert res.success
 u_svm = res.x / np.linalg.norm(res.x)
 gam_star = float(np.min(y_c * (X_c @ u_svm)))
 
-w = np.zeros(2)
+# 1. 逻辑与指数损失固定步长 GD: ||w|| 按 O(log k) 增长
+w_l, w_e = np.zeros(2), np.zeros(2)
 for k in range(1, 5001):
-    # 原生逻辑损失梯度下降: ||w|| 仅按 O(log k) 缓慢增长
-    z = y_c * (X_c @ w)
-    w += 0.4 * (X_c.T @ (y_c * expit(-z)))
+    zl = y_c * (X_c @ w_l)
+    ze = y_c * (X_c @ w_e)
+    w_l += 0.4 * (X_c.T @ (y_c * expit(-zl)))
+    w_e += 0.05 * (X_c.T @ (y_c * np.exp(-ze)))
+    if k == 2:
+        ul2 = w_l / np.linalg.norm(w_l)
+        ue2 = w_e / np.linalg.norm(w_e)
     if k in (10, 200, 5000):
-        u_gd = w / np.linalg.norm(w)
+        nw = np.linalg.norm(w_l)
+        u_gd = w_l / nw
         cos_s = float(u_gd @ u_svm)
         m_gap = gam_star - float(np.min(y_c * (X_c @ u_gd)))
-        nw = np.linalg.norm(w)
         print(f"LogGD k={k:4d}: ||w||={nw:5.2f} "
               f"cos={cos_s:.5f} gap={m_gap:.4f}")
+ne = np.linalg.norm(w_e)
+u_e = w_e / ne
+cos_e = float(u_e @ u_svm)
+gap_e = gam_star - float(np.min(y_c * (X_c @ u_e)))
+print(f"ExpGD k=5000: ||w||={ne:5.2f} "
+      f"cos={cos_e:.5f} gap={gap_e:.4f}")
 
-# 对数指数损失梯度下降 (时间重参数化加速, 线性增长 ||w||)
+# 2. 对数指数损失离散 GD: 归一化梯度致 ||w|| 线性增长
 wg = np.zeros(2)
 for k in range(1, 301):
     z = -y_c * (X_c @ wg)
     a = np.exp(z - np.max(z))
     a /= np.sum(a)
     wg += 0.3 * (X_c.T @ (y_c * a))
-u_ge = wg / np.linalg.norm(wg)
+    if k == 2:
+        ug2 = wg / np.linalg.norm(wg)
+ng = np.linalg.norm(wg)
+u_ge = wg / ng
 cos_g = float(u_ge @ u_svm)
 gap_g = gam_star - float(np.min(y_c * (X_c @ u_ge)))
-print(f"LogExp k=300: ||w||={np.linalg.norm(wg):5.2f} "
+print(f"LogExp k=300: ||w||={ng:5.2f} "
       f"cos={cos_g:.6f} gap={gap_g:.5f}")
-assert cos_s > 0.995 and cos_g > 0.9999 and gap_g < 5e-3
+d_le = float(np.linalg.norm(ul2 - ue2))
+d_eg = float(np.linalg.norm(ue2 - ug2))
+print(f"Step-2 diff: log-exp={d_le:.4f} exp-lge={d_eg:.4f}")
+assert cos_s > 0.995 and cos_e > 0.995 and cos_g > 0.9999
+assert gap_g < 5e-3 and d_le > 1e-3 and d_eg > 1e-3
 ```
 
 **实际运行输出与解读**：
@@ -4095,7 +4274,9 @@ p=120: emp=  0.50 theory=  0.51
 LogGD k=  10: ||w||= 3.52 cos=0.99116 gap=0.0388
 LogGD k= 200: ||w||= 5.61 cos=0.99417 gap=0.0301
 LogGD k=5000: ||w||= 8.60 cos=0.99617 gap=0.0234
+ExpGD k=5000: ||w||= 6.63 cos=0.99606 gap=0.0238
 LogExp k=300: ||w||=95.43 cos=0.999931 gap=0.00269
+Step-2 diff: log-exp=0.0054 exp-lge=0.0073
 ```
 
-实验结果双向印证了定理 20.10、定理 20.9 与题20.5：(1) 在无信号高斯回归（$n=40$）中，最小范数插值经验风险紧贴理论公式（如 $p=10,30,60,120$ 实测 $0.35,3.39,2.11,0.50$ 对理论 $0.34,3.33,2.11,0.51$），在插值阈值两侧 $p=36,44$ 处升至 $12.44$ 与 $12.00$，精确呈现对称双下降峰；(2) 无显式正则的原生逻辑回归梯度下降在 $k=10,200,5000$ 步间权重范数仅按对数缓慢增长（$3.52\to 5.61\to 8.60$），与硬间隔 SVM 方向的余弦相似度单调升至 $0.99617$、间隔误差降至 $0.0234$；而采用题20.5 对数指数损失（时间重参数化加速）仅 $300$ 步权重范数即线性推进至 $95.43$，余弦相似度达 $0.999931$、间隔误差降至 $0.00269$。
+实验结果从两方面印证了定理 20.10、定理 20.9 与题20.5：(1) 在无信号高斯回归（$n=40$）中，伪逆估计 $\widehat\theta=X^\dagger y$ 在欠参数普通最小二乘区（$p=10,30$）与过参数最小范数插值区（$p=60,120$）的经验风险紧贴理论公式（实测 $0.35,3.39,2.11,0.50$ 对理论 $0.34,3.33,2.11,0.51$），在插值阈值 $p=40$ 两侧 $p=36,44$ 处攀升至 $12.44$ 与 $12.00$，与理论双侧非对称尖峰 $12.00$ 和 $13.33$ 相吻合；(2) 无显式正则的逻辑损失与指数损失固定步长梯度下降在 $5000$ 步内权重范数均仅按对数缓慢增长（逻辑损失由 $3.52\to 5.61\to 8.60$，指数损失达 $6.63$），与硬间隔 SVM 方向的余弦相似度分别升至 $0.99617$ 与 $0.99606$、间隔误差降至 $0.0234$ 与 $0.0238$；而对数指数损失经软最大归一化梯度仅 $300$ 步即令权重范数线性推进至 $95.43$、余弦相似度达 $0.999931$、间隔误差降至 $0.00269$。同时，第 $2$ 步的方向欧氏差（逻辑与指数间 $0.0054$、指数与对数指数间 $0.0073$）清晰表明：逻辑损失与指数损失在有限 $w$ 处梯度并不共线（仅在大间隔区渐近一致），且题20.5 的连续时间流时间重参数化同轨性并不直接保持于固定步长离散梯度下降，三者是在不同的离散轨迹上共同渐近收敛于同一最大间隔方向 $u^*$。

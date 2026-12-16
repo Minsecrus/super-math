@@ -203,7 +203,7 @@
 \begin{pitfall}[MLMC 失去耦合与重要性采样过偏的隐蔽失效]
 \begin{enumerate}
   \item \textbf{独立粗细样本使 MLMC 失效}：望远镜恒等式 $\E[P_L] = \E[P_0] + \sum_{\ell=1}^L \E[P_\ell - P_{\ell-1}]$ 仅靠期望线性性即可成立，但若在层 $\ell$ 内用\emph{独立}随机数分别模拟 $P_\ell$ 与 $P_{\ell-1}$，则层差方差变为 $\Var(P_\ell)+\Var(P_{\ell-1}) = O(1)$（即 $\beta = 0$），不仅没有加速效果，反而慢于单层 MC。对第~7 章的 SDE 路径，正确耦合方式是先生成细步布朗增量 $\delta W_k$，再把相邻两步增量相加作为粗步布朗增量 $\Delta W = \delta W_{2k} + \delta W_{2k+1}$，严格保持边缘分布且使路径强贴合。
-  \item \textbf{稀有事件过度平移提议分布}：对标准正态尾概率 $\Prob(X>5)$ 采用平移提议 $\cat{N}(\mu,1)$ 时，取 $\mu=5$ 将方差压缩百万倍；但若过度取 $\mu=10$ 追求近 $100\%$ 命中率，反而把权重最大的临界区 $x\approx 5^+$ 推入提议分布遥远的左尾，导致权重出现大幅尖峰、方差显著回升。
+  \item \textbf{稀有事件过度平移提议分布}：对标准正态尾概率 $\Prob(X>5)$ 采用平移提议 $\cat{N}(\mu,1)$ 时，取 $\mu=5$ 可将方差压缩约 $61.45$ 万倍；但若过度取 $\mu=10$ 追求近 $100\%$ 命中率，反而把权重最大的临界区 $x\approx 5^+$ 推入提议分布遥远的左尾，导致权重出现大幅尖峰、方差剧烈反弹逾 $2\times 10^5$ 倍。
 \end{enumerate}
 \end{pitfall}
 
@@ -331,10 +331,10 @@
 (2) 由于边缘分布为 $y \sim \cat{N}(0, K_y)$，直接取多元高斯密度函数 $(2\pi)^{-n/2}(\det K_y)^{-1/2}\exp(-\frac{1}{2}y^T K_y^{-1} y)$ 的自然对数即得 \eqref{eq:ch10-gp-lml}。计算中对 $K_y = L L^T$ 作第~2 章的 Cholesky 分解，即可在 $O(n^3)$ 代价下稳定求得 $K_y^{-1} y$ 与 $\log\det K_y = 2\sum_{i=1}^n \log L_{ii}$。
 \end{proof}
 
-若已知随机输入 $\xi = (\xi_1,\dots,\xi_d)$ 的精确概率分布（各分量独立），则可在 $L^2(\Prob)$ 空间中构造与输入分布正交的多项式基，实现谱精度的前向 UQ 代理。
+若独立随机输入 $\xi = (\xi_1,\dots,\xi_d)$ 的各分量概率分布满足矩唯一决定条件，例如具有紧支集或有限指数矩，则可在 $L^2(\Prob)$ 空间中构造与输入分布正交的完备多项式基，实现谱精度的前向 UQ 代理。
 
 \begin{proposition}[广义多项式混沌展开（PCE）与全局敏感度]\label{prop:ch10-pce}\idxtarget{idx:ch10-polynomial-chaos-expansion}
-设独立随机输入 $\xi=(\xi_1,\dots,\xi_d)$ 各分量配备匹配其概率测度的标准正交多项式族（如高斯分布配 Hermite 多项式、均匀分布配 Legendre 多项式，见第~5 章），张量积构成多指标标准正交基 $\{\Psi_\alpha(\xi)\}$：$\E[\Psi_\alpha(\xi)\Psi_\beta(\xi)] = \delta_{\alpha\beta}$ 且 $\Psi_0 \equiv 1$。将响应 $Y = g(\xi)\in L^2(\Prob)$ 截断展开为 $Y_P \coloneqq \sum_{|\alpha|\le P} c_\alpha \Psi_\alpha(\xi)$（系数 $c_\alpha = \E[g(\xi)\Psi_\alpha(\xi)]$ 由稀疏求积或回归求得）。则输出均值、方差及第 $j$ 个输入变量的一阶 Sobol 敏感度指标直接由展开系数解析给出：
+设独立随机输入 $\xi=(\xi_1,\dots,\xi_d)$ 的各分量具有各阶有限矩，且其边缘分布由矩序列唯一决定——例如紧支集分布或满足 Carleman 条件的分布，典型如高斯分布配 Hermite 多项式、均匀分布配 Legendre 多项式，见第~5 章。将各分量匹配其概率测度的标准正交多项式族作张量积，便在 $L^2(\Prob)$ 中构成完备的多指标标准正交基 $\{\Psi_\alpha(\xi)\}$，满足 $\E[\Psi_\alpha(\xi)\Psi_\beta(\xi)] = \delta_{\alpha\beta}$ 且 $\Psi_0 \equiv 1$。将响应 $Y = g(\xi)\in L^2(\Prob)$ 截断展开为 $Y_P \coloneqq \sum_{|\alpha|\le P} c_\alpha \Psi_\alpha(\xi)$，其中系数 $c_\alpha = \E[g(\xi)\Psi_\alpha(\xi)]$ 可由稀疏求积或回归求得。则截断代理 $Y_P$ 的均值、方差，以及当 $\Var(Y_P)>0$ 时第 $j$ 个输入变量的一阶 Sobol 敏感度指标，均可直接由展开系数解析给出：
 \[
   \E[Y_P] = c_0, \qquad
   \Var(Y_P) = \sum_{0 < |\alpha| \le P} c_\alpha^2, \qquad
@@ -349,7 +349,7 @@
   = \sum_{0<|\alpha|,|\beta|\le P} c_\alpha c_\beta \E[\Psi_\alpha\Psi_\beta]
   = \sum_{0<|\alpha|\le P} c_\alpha^2.
 \]
-进一步，由输入分量独立性，对 $\xi_j$ 取条件期望将所有含其他变量的多项式消去：$\E[Y_P\mid \xi_j] - c_0 = \sum_{\supp(\alpha)=\{j\}} c_\alpha \Psi_\alpha(\xi_j)$，其方差 $\Var(\E[Y_P\mid \xi_j])$ 恰为所有仅含 $\xi_j$ 的非零项系数平方和，除以总方差即得一阶 Sobol 敏感度 $S_j$。
+进一步，由输入分量独立性，对 $\xi_j$ 取条件期望将所有含其他变量的多项式消去：$\E[Y_P\mid \xi_j] - c_0 = \sum_{\supp(\alpha)=\{j\}} c_\alpha \Psi_\alpha(\xi_j)$，其方差 $\Var(\E[Y_P\mid \xi_j])$ 恰为所有仅含 $\xi_j$ 的非零项系数平方和，当 $\Var(Y_P)>0$ 时除以总方差即得一阶 Sobol 敏感度 $S_j$。需要说明的是，上述关于有限截断 $Y_P$ 的均值、方差与 Sobol 指标公式仅依赖多项式族的标准正交性；而矩唯一决定条件保证 $\{\Psi_\alpha\}$ 在 $L^2(\Prob)$ 中完备，从而使 $Y_P$ 随 $P\to\infty$ 在均方意义下收敛至原响应 $Y$。相反，像对数正态分布虽各阶矩有限并存在正交多项式族，却不满足矩唯一性，其正交多项式在 $L^2(\Prob)$ 中并不完备。
 \end{proof}
 
 转向动态时间演化系统的\term{序贯数据同化}：考虑状态空间模型 $x_t = \cat{M}(x_{t-1}) + \eta_t$（动力学演化）与含噪观测 $y_t = \cat{H}(x_t) + \varepsilon_t$（$\varepsilon_t \sim \cat{N}(0, R)$），目标是在每个时刻 $t$ 递归更新滤波后验分布 $p(x_t \mid y_{1:t})$。下面剖析两类现代非线性滤波方法。
@@ -366,7 +366,14 @@
 \begin{proof}
 (1) 一方面，由 $0 \le w_i \le 1$ 得 $w_i^2 \le w_i$，求和得 $\sum_{i=1}^M w_i^2 \le \sum_{i=1}^M w_i = 1$，取倒数即 $\mathrm{ESS} \ge 1$（等号当且仅当某一项为 $1$、其余为 $0$）。另一方面，由 Cauchy--Schwarz 不等式 $1 = \bigl(\sum_{i=1}^M w_i \cdot 1\bigr)^2 \le \bigl(\sum_{i=1}^M w_i^2\bigr)\cdot M$，整理即 $\mathrm{ESS} \le M$（等号当且仅当全部 $w_i$ 相等为 $1/M$）。
 
-(2) 记重采样后第 $j$ 个粒子索引为 $A_j$，其边缘分布满足 $\Prob(A_j = i \mid \{w_k\}) = w_i$，故 $\E[\varphi(x_t^{(A_j)})\mid \{x_t^{(i)}, w_t^{(i)}\}] = \sum_{i=1}^M w_t^{(i)}\varphi(x_t^{(i)})$，对 $j=1,\dots,M$ 取平均立证无偏性。
+(2) 记重采样后原粒子 $x_t^{(i)}$ 被复制的总次数为 $N_i$，满足 $\sum_{i=1}^M N_i = M$，则重采样经验平均可改写为 $\frac{1}{M}\sum_{j=1}^M \varphi(\tilde{x}_t^{(j)}) = \frac{1}{M}\sum_{i=1}^M N_i\,\varphi(x_t^{(i)})$，于是只需验证条件期望复制数满足 $\E[N_i\mid \{w_k\}] = M w_t^{(i)}$。对多项重采样，每次独立按权重 $w_t$ 抽样，故 $N_i \sim \mathrm{Binomial}(M, w_t^{(i)})$，直接有 $\E[N_i\mid \{w_k\}] = M w_t^{(i)}$。对低方差系统重采样，记累积权重 $F_0 \coloneqq 0$、$F_i \coloneqq \sum_{k=1}^i w_t^{(k)}$，抽取单一均匀随机变量 $U\sim\mathrm{Unif}(0,1)$ 并置网格点 $u_j = (U+j-1)/M$（其中 $j=1,\dots,M$），令落入区间 $(F_{i-1}, F_i]$ 的网格点数作为 $N_i$。尽管此时单个位置 $j$ 的抽中索引并不服从边缘分布 $w_t$，但对总复制数作变量代换 $v = (u+j-1)/M$ 立得
+\begin{align*}
+  \E[N_i\mid \{w_k\}]
+  &= \sum_{j=1}^{M} \int_0^1 \mathbf{1}_{(F_{i-1}, F_i]}\!\left(\frac{u+j-1}{M}\right)\dd u \\
+  &= M\sum_{j=1}^{M} \int_{(j-1)/M}^{j/M} \mathbf{1}_{(F_{i-1}, F_i]}(v)\,\dd v
+   = M(F_i - F_{i-1}) = M w_t^{(i)}.
+\end{align*}
+代入经验平均取条件期望，立证两种重采样方案皆严格无偏。
 \end{proof}
 
 为缓解粒子滤波的维数灾难，地球物理、气象预报与高维 PDE 同化广泛采用\term{集合卡尔曼滤波}（EnKF）：不再为粒子赋标量权重，而是通过样本集合估计协方差并对每个集合成员施加仿射卡尔曼平移校正。
@@ -383,7 +390,7 @@
 \end{equation}
 在线性高斯极限下（$x_f \sim \cat{N}(\mu_f, P_f)$，令固定增益 $K = P_f H^T(H P_f H^T + R)^{-1}$）：
 \begin{enumerate}
-  \item 若\textbf{省略}观测扰动（$\varepsilon^{(i)} \equiv 0$），更新后集合协方差退化为 $(I - K H) P_f (I - K H)^T$，系统性低估真实后验不确定度，导致滤波发散；
+  \item 若\textbf{省略}观测扰动而取 $\varepsilon^{(i)} \equiv 0$，更新后集合协方差退化为 $(I - K H) P_f (I - K H)^T$，相比精确后验协方差严格缺少正半定项 $K R K^T$，从而系统性低估后验不确定度；在多步序贯同化中，这种持续低估会使滤波过度信任先验预测、逐步削弱新观测权重，进而极易诱发滤波发散；
   \item 加入与 $x_f$ 独立的随机扰动 $\varepsilon \sim \cat{N}(0, R)$ 后，更新状态的真实协方差精确恢复为最优卡尔曼后验协方差 $P_a = (I - K H) P_f$。
 \end{enumerate}
 \end{proposition}
@@ -400,7 +407,7 @@
   &= (I - K H) P_f - (I - K H) P_f H^T K^T + K R K^T \\
   &= (I - K H) P_f - \bigl(P_f H^T - K(H P_f H^T + R)\bigr) K^T.
 \end{align*}
-代入增益定义 $K(H P_f H^T + R) = P_f H^T$，括号内项精确归零，故 $\Cov(x_a) = (I - K H) P_f = P_a$。因为 EnKF 只需维护几十至数百个集合成员（并常配合小幅协方差膨胀与局地化压制有限样本伪相关），它能在百万维大气海洋 PDE 上稳定运行，但须注意在强非高斯或多峰后验下，线性仿射更新仅匹配前二阶矩。
+代入增益定义 $K(H P_f H^T + R) = P_f H^T$，括号内项精确归零，故 $\Cov(x_a) = (I - K H) P_f = P_a$。因为 EnKF 只需维护几十至数百个集合成员，并在实践中配合小幅协方差膨胀与局地化压制有限样本伪相关，它能在百万维大气海洋 PDE 上稳定运行。但须注意，EnKF 仅依托预测状态与预测观测的前二阶联合矩构造线性仿射更新；一旦先验显著非高斯或观测算子非线性，即便在无限集合极限下，更新后的集合一般也无法精确匹配真实后验的均值与协方差，在对称多峰后验下甚至可能完全丧失校正能力，具体反例见习题~\ref{ex:ch10-4}。
 \end{proof}
 
 \begin{example}[一维标量高斯同化的扰动观测方差检验]\label{ex:ch10-enkf-variance}
@@ -687,6 +694,6 @@ L63 EnKF=0.48 PF40=0.79(ESS=23.0) PF400=0.63
   \item \label{ex:ch10-2}\easy 考虑两层 MLMC 估计量：粗层与层差的方差分别为 $V_0 = 4, V_1 = 1$，单次样本成本分别为 $C_0 = 1, C_1 = 4$，总计算预算 $B = 80$。用定理~\ref{thm:ch10-mlmc-complexity} 的最优分配比例求 $(N_0, N_1)$ 及所能达到的最小抽样方差，并与仅在细层直接抽样（$V=4, C=4$）对比方差缩减倍数。
   \item \label{ex:ch10-3}\med 设 $X\sim\cat{N}(0,1)$，欲用平移正态提议分布 $q_\mu = \cat{N}(\mu, 1)$（$\mu > 0$）通过重要性采样估计稀有事件概率 $p = \Prob(X > 5)$。推导无偏重要性权重 $W(Y) = \mathbf{1}_{\{Y>5\}}\exp(-\mu Y + \mu^2/2)$（$Y\sim q_\mu$）的精确二阶矩闭式 $\E_{q_\mu}[W^2] = e^{\mu^2}\Prob(X > 5+\mu)$；据此说明为何取 $\mu = 5$ 时方差大幅缩减，而继续增大至 $\mu = 10$ 时方差反而显著反弹。
   \item \label{ex:ch10-4}\med 在一维非线性观测模型 $y = x^2 + \varepsilon$（$\varepsilon\sim\cat{N}(0, 0.01)$）下，考察先验集合 $x = (-3,-2,-1,0,1,2,3)$。（a）计算样本互协方差 $\widehat{P}_{xy}$ 与集合卡尔曼增益 $\widehat{K} = \widehat{P}_{xy}/(\widehat{P}_{yy}+R)$，解释为何观测到 $y=4$ 时该对称集合完全不做更新；（b）将集合整体右移 $1$ 变为 $x+1$，重新计算 $\widehat{P}_{xy}$ 与增益 $\widehat{K}$，据此说明 EnKF 对称多峰后验的局限性。
-  \item \label{ex:ch10-5}\hard 设 MLMC 近似序列在层 $\ell=0,1,\dots,L$ 上满足偏差 $|\E[P_L-P]| \le 2^{-L}$、层差方差 $V_\ell \le 2^{-\ell}$、单样本成本 $C_\ell = 2^\ell$（即临界情形 $\alpha=\beta=\gamma=1$）。对给定容差 $\varepsilon\in(0,e^{-1})$，显式构造最细层数 $L$ 与各层整数样本量 $N_\ell$，完整证明 $\mathrm{MSE} \le \varepsilon^2$ 且总计算成本为 $O(\varepsilon^{-2}(\log \varepsilon)^2)$；再证明任何仅在单层 $L$ 上独立抽样的朴素 MC 达到同等均方误差至少耗费 $\Omega(\varepsilon^{-3})$ 成本。
-  \item \label{ex:ch10-6}\codeex 编写自包含 Python（NumPy / SciPy）程序完成两项数值诊断：（a）验证例~\ref{ex:ch10-is-ess-collapse} 的高维重要性采样 ESS 衰减：取 $p=\cat{N}(0,I_d)$、$q=\cat{N}(0,1.2^2 I_d)$，在 $d\in\{2, 10, 40, 100\}$ 上抽取 $N=20000$ 个样本（固定随机种子），比较实测 $\mathrm{ESS}/N$ 与理论闭式 \eqref{eq:ch10-ess-collapse}；（b）对带噪正弦数据 $y_i = \sin(2\pi x_i) + \varepsilon_i$（$n=10$ 个训练点位于 $[0,0.8]$，$\sigma_n=0.1$）从零实现 RBF 核高斯过程后验预测与对数边缘似然计算，用 \texttt{scipy.optimize.minimize} 极大化对数边缘似然标定长度尺度 $\ell$，并验证在远离训练区的外推点 $x_* = 2.0$ 处后验方差收敛回先验方差。
+  \item \label{ex:ch10-5}\hard 设 MLMC 近似序列在层 $\ell=0,1,\dots,L$ 上满足偏差上界 $|\E[P_L-P]| \le 2^{-L}$、层差方差 $V_\ell \le 2^{-\ell}$、单样本成本 $C_\ell = 2^\ell$，对应临界参数 $\alpha=\beta=\gamma=1$。对给定容差 $\varepsilon\in(0,e^{-1})$，显式构造最细层数 $L$ 与各层整数样本量 $N_\ell$，完整证明 $\mathrm{MSE} \le \varepsilon^2$ 且总计算成本为 $O(\varepsilon^{-2}(\log \varepsilon)^2)$。进一步假设该近似族满足下界匹配条件：存在常数 $c_0, v_0 > 0$ 使离散偏差满足 $|\E[P_L - P]| \ge c_0 2^{-L}$ 且单层方差满足 $\Var(P_L) \ge v_0$，证明在此条件下任何仅在单一层 $L$ 上独立抽样的朴素 MC 达到同等均方误差至少耗费 $\Omega(\varepsilon^{-3})$ 成本。
+  \item \label{ex:ch10-6}\codeex 编写自包含 Python（NumPy / SciPy）程序完成两项数值诊断：（a）验证例~\ref{ex:ch10-is-ess-collapse} 的高维重要性采样 ESS 衰减：取 $p=\cat{N}(0,I_d)$、$q=\cat{N}(0,1.2^2 I_d)$，在 $d\in\{2, 10, 40, 100\}$ 上抽取 $N=20000$ 个样本（固定随机种子），比较实测 $\mathrm{ESS}/N$ 与理论闭式 \eqref{eq:ch10-ess-collapse}；（b）对带噪正弦数据 $y_i = \sin(2\pi x_i) + \varepsilon_i$（$n=10$ 个训练点位于 $[0,0.8]$，$\sigma_n=0.1$）从零实现 RBF 核高斯过程后验预测与对数边缘似然计算，用 \texttt{scipy.optimize.minimize} 极大化对数边缘似然标定长度尺度 $\ell$，并验证在远离训练区的外推点 $x_* = 2.0$ 处后验方差高度逼近先验方差。
 \end{exercises}

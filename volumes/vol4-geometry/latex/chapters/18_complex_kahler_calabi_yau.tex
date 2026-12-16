@@ -386,7 +386,7 @@ K\"ahler 恒等式的另一项重要推论是将代数上的 $\fsl_2(\C)$ 表示
 与控制内部同调对称性的 Lefschetz 硬定理相伴，\term{Lefschetz 超平面定理}（Lefschetz hyperplane theorem）揭示了光滑射影超曲面与环境空间在低维同伦与同调上的高度刚性。
 
 \begin{theorem}[Lefschetz 超平面定理]\label{thm:ch18-lefschetz-hyperplane}\idxtarget{idx:ch18-lefschetz-hyperplane}
-设 $M\subset\CP^N$ 为复 $n$ 维光滑射影代数流形，$H\subset\CP^N$ 为与 $M$ 横截相交的超平面，记光滑超平面截面为 $Y \coloneqq M\cap H$（更一般地，设 $Y$ 为紧复流形 $M$ 上正全纯线丛 $L>0$ 的横截全纯截面零点集）。则包含映射 $\iota\colon Y\into M$ 诱导的同伦群与整系数同调群同态
+设 $M\subset\CP^N$ 为复 $n$ 维光滑射影代数流形，$H\subset\CP^N$ 为与 $M$ 横截相交的超平面，记光滑超平面截面为 $Y \coloneqq M\cap H$。则包含映射 $\iota\colon Y\into M$ 诱导的同伦群与整系数同调群同态
 \[
   \iota_*\colon \pi_k(Y)\longrightarrow \pi_k(M),
   \qquad
@@ -413,7 +413,7 @@ K\"ahler 恒等式的另一项重要推论是将代数上的 $\fsl_2(\C)$ 表示
 取充分大的正则值 $R$，使 $M\setminus\operatorname{int}(U^R)$ 恰同胚于 $Y$ 在 $M$ 中的闭管状邻域 $N(Y)\simeq Y$。在 $U^R$ 上考察反号 Morse 函数 $g \coloneqq -f$：其每个临界点的 Morse 指标变为 $2n - \lambda(p) \ge n$。由第~17 章第二 Morse 基本定理，$M = N(Y)\cup U^R$ 同伦等价于在 $Y$ 上依次附着若干维数 $\ge n$ 的胞腔所得的 CW 复形。由此立即得相对同伦群与相对同调群在低维全部消失：$\pi_k(M,Y)=0$ 与 $H_k(M,Y;\Z)=0$（$\forall\,k\le n-1$）。代入空间对 $(M,Y)$ 的同伦与同调长正合列即证定理结论。
 \end{proof}
 
-特别地，任意 $d$ 次光滑射影超曲面 $X_d\subset\CP^N$ 经 $d$ 次 Veronese 嵌入 $\CP^N\into\CP^{\binom{N+d}{d}-1}$ 可实现为线性超平面截面；当 $N\ge 3$（即 $\dim_\C X_d = N-1\ge 2$）时，定理~\ref{thm:ch18-lefschetz-hyperplane} 给出 $\pi_1(X_d)\cong\pi_1(\CP^N)=0$，严格保证了下节中 $K3$ 曲面与五次 Calabi--Yau 三折的单连通性。
+特别地，任意 $d$ 次光滑射影超曲面 $X_d\subset\CP^N$ 经 $d$ 次 Veronese 嵌入 $\CP^N\into\CP^{\binom{N+d}{d}-1}$ 可实现为线性超平面截面；当 $N\ge 3$（即 $\dim_\C X_d = N-1\ge 2$）时，定理~\ref{thm:ch18-lefschetz-hyperplane} 给出 $\pi_1(X_d)\cong\pi_1(\CP^N)=0$，严格保证了下节中 $K3$ 曲面与五次 Calabi--Yau 三折的单连通性。这一结论同样推广至下节定义~\ref{def:ch18-chern-positive} 中的一般正全纯线丛 $L>0$：若 $Y = s^{-1}(0)$ 为全纯截面 $s\in H^0(M,L)$ 的光滑横截零点集，可直接在 $U=M\setminus Y$ 上取正曲率度规 $h$ 构造内蕴穷竭函数 $f \coloneqq -\ln|s|_h^2$。由 $s$ 在 $U$ 上无零点且全纯立得其复 Levi 型满足 $i\partial\dbar f = i\Theta_h > 0$；对 $f$ 在紧子水平集上作充分小的 $C^2$ 扰动即可在保持复 Levi 型严格正定的前提下化为 Morse 函数，上述指标界 $\lambda(p)\le n$ 与胞腔附着论证遂原样成立。等价地，借助下节 Kodaira 嵌入定理~\ref{thm:ch18-kodaira-embed} 取充分高次幂 $L^{\otimes k}$ 将 $M$ 全纯嵌入射影空间，亦可使 $s^{\otimes k}$ 的零点集 $Y$ 化为超平面截集，从而直接归约至射影情形。
 
 % ============================================================================
 \section{Kodaira 消没、射影嵌入与 Calabi--Yau 流形}\label{sec:ch18-kodaira-cy}
@@ -725,5 +725,5 @@ print(f'int_CP2 omega_FS^2={i_cp2:.12f}')
     \det\!\Bigl(I_2 + \frac{1}{2}\Hess_x(\varphi)\Bigr) = e^{F(x_1,x_2)},
     \qquad \int_{T^2}\varphi\,\dd x_1\dd x_2 = 0,
   \]
-  其中 $F$ 满足归一化条件 $\int_{T^2}e^F\,\dd x_1\dd x_2=1$。取光滑周期源函数 $F_{\mathrm{raw}} = 0.25\cos(2\pi x_1)+0.20\sin(2\pi x_2)+0.10\cos(2\pi(x_1+x_2))$ 并归一化，在 $16\times 16$ 均匀周期网格上编写纯 \texttt{numpy}/\texttt{scipy} 代码，利用二维 FFT 谱导数与 Newton 法（\texttt{scipy.optimize.root}）求解 $\varphi$，检验方程最大点态残差 $<10^{-12}$、零均值条件及矩阵 $I_2+\frac{1}{2}\Hess_x(\varphi)$ 处处正定。
+  其中 $F$ 满足归一化条件 $\int_{T^2}e^F\,\dd x_1\dd x_2=1$。取光滑周期源函数 $F_{\mathrm{raw}} = 0.25\cos(2\pi x_1)+0.20\sin(2\pi x_2)+0.10\cos(2\pi(x_1+x_2))$ 并归一化，在 $16\times 16$ 均匀周期网格上编写纯 \texttt{numpy}/\texttt{scipy} 代码，利用二维 FFT 谱导数与 Newton 法（\texttt{scipy.optimize.root}）求得离散数值解 $\varphi$，在全部采样节点上检验方程最大点态残差 $<10^{-12}$、离散零均值条件以及离散度规矩阵 $I_2+\frac{1}{2}\Hess_x(\varphi)$ 的正定性。
 \end{exercises}

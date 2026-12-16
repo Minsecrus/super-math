@@ -8,7 +8,7 @@
 > 1. **圆周 $S^1$**：最简单的一维闭定向流形，切丛平凡，Euler 示性数 $\chi(S^1)=0$；
 > 2. **二维球面 $S^2$**：紧致、单连通且可定向，但切丛非平凡（毛球定理），$\chi(S^2)=2$；
 > 3. **二维环面 $T^2=S^1\times S^1$**：紧致可定向且存在全局标架场，$\chi(T^2)=0$；
-> 4. **实射影空间 ${\mathbb{RP}}^n$**：由过原点直线构成的紧致商流形，偶维不可定向、奇维可定向。
+> 4. **实射影空间 ${\mathbb{RP}}^n$**：由 ${\mathbb{R}}^{n+1}$ 中过原点直线构成的紧致商流形，正偶维不可定向而奇维可定向。
 >
 > 我们将从图册与单位分解出发，建立切丛、正则值原像与横截性工具，并利用 Sard 定理与带边一维流形的分类，将局部 Jacobian 符号升格为整体同伦不变量——Brouwer 映射度与 Poincaré–Hopf 向量场指标。
 
@@ -35,7 +35,7 @@
 >
 > 覆盖 $M$ 的一族两两光滑相容的图卡 $\mathcal{A}=\{(U_\alpha,\varphi_\alpha)\}_{\alpha\in I}$ 称为**光滑图册**（smooth atlas）。称图册 $\mathcal{A}$ 为**极大光滑图册**（亦称**光滑结构**），若任何与 $\mathcal{A}$ 中所有图卡光滑相容的图卡都已属于 $\mathcal{A}$。配备极大光滑图册的拓扑流形称为**光滑流形**（或**微分流形**）。
 
-容易验证，每个光滑图册 $\mathcal{A}$ 都唯一确定一个包含它的极大光滑图册 $\overline{\mathcal{A}}$（只需收录一切与 $\mathcal{A}$ 相容的图卡，相容性的传递性由复合光滑映射的光滑性保证）。因此在实际构造流形时，只需给出一套覆盖 $M$ 的光滑相容图卡即可。
+每个光滑图册 $\mathcal{A}$ 都唯一确定一个包含它的极大光滑图册 $\overline{\mathcal{A}}$：只需收录一切与 $\mathcal{A}$ 中所有图卡皆光滑相容的图卡。需要留意的是，单张图卡之间的光滑相容性本身并不具有传递性；保证 $\overline{\mathcal{A}}$ 构成光滑图册的关键在于 $\mathcal{A}$ 覆盖整个 $M$ 与光滑性的局部性。具体而言，对 $\overline{\mathcal{A}}$ 中任意两张相交图卡 $(V,\psi)$ 与 $(W,\chi)$ 及任意重叠点 $p\in V\cap W$，可取 $\mathcal{A}$ 中含 $p$ 的图卡 $(U_\alpha,\varphi_\alpha)$，则在 $\psi(p)$ 的开邻域 $\psi(V\cap W\cap U_\alpha)$ 上，转移映射分解为光滑复合 $\chi\circ\psi^{-1}=(\chi\circ\varphi_\alpha^{-1})\circ(\varphi_\alpha\circ\psi^{-1})$，从而 $\chi\circ\psi^{-1}$ 与其逆均光滑。任何包含 $\mathcal{A}$ 的光滑图册必含于 $\overline{\mathcal{A}}$，故 $\overline{\mathcal{A}}$ 极大且唯一。因此在实际构造流形时，只需给出一套覆盖 $M$ 的光滑相容图卡即可。
 
 此外，有时起点仅是一个集合 $M$ 及一族双射 $\varphi_\alpha:U_\alpha\to \varphi_\alpha(U_\alpha)\subseteq{\mathbb{R}}^n$，满足 $M=\bigcup_\alpha U_\alpha$、$\varphi_\alpha(U_\alpha\cap U_\beta)$ 开且转移映射 $\varphi_\beta\circ\varphi_\alpha^{-1}$ 光滑。此时规定 $V\subseteq M$ 为开集当且仅当对所有 $\alpha$，集合 $\varphi_\alpha(V\cap U_\alpha)$ 在 ${\mathbb{R}}^n$ 中开。在此拓扑下，对任意开集 $W\subseteq\varphi_\alpha(U_\alpha)$ 及任意 $\beta$，恒有
 
@@ -410,7 +410,7 @@ $$
   = \bigl(\{0\}\times f_0^{-1}(q)\bigr)\sqcup\bigl(\{1\}\times f_1^{-1}(q)\bigr).
 $$
 
-在每点 $w\in W$，切向量 $v_w\in T_w W=\ker\mathrm{d} F_w$ 的定向由规则“$(v_w, \tilde{e}_1,\dots,\tilde{e}_n)$ 为 $[0,1]\times M$ 的正基 $\iff (\mathrm{d} F_w(\tilde{e}_1),\dots,\mathrm{d} F_w(\tilde{e}_n))$ 为 $T_qN$ 的正基”唯一确定。在此定向下检验边界点处的定向符号：在 $t=1$ 处外法向为 $+\partial_t$，与 $[0,1]\times M$ 的乘积定向 $(\partial_t, e_1,\dots,e_n)$ 比较得诱导符号恰为 $+\operatorname{sgn}\det(\mathrm{d}(f_1)_p)$；在 $t=0$ 处外法向为 $-\partial_t$，诱导符号为 $-\operatorname{sgn}\det(\mathrm{d}(f_0)_p)$。紧致带边 1 维流形 $W$ 的每个连通分支只能微分同胚于圆周 $S^1$（无边界）或闭区间 $[0,1]$（两端点诱导符号恰为一正一负，和为零）。对所有分支求和即得
+在每点 $w\in W$，切向量 $v_w\in T_w W=\ker\mathrm{d} F_w$ 的定向由规则“$(v_w, \tilde{e}_1,\dots,\tilde{e}_n)$ 为 $[0,1]\times M$ 的正基 $\iff (\mathrm{d} F_w(\tilde{e}_1),\dots,\mathrm{d} F_w(\tilde{e}_n))$ 为 $T_qN$ 的正基”唯一确定。下检验边界点处的诱导定向符号：在 $w=(1,p)\in\{1\}\times f_1^{-1}(q)$ 处，因 $\mathrm{d}(f_1)_p:T_pM\to T_qN$ 是同构，存在唯一向量 $u=-(\mathrm{d}(f_1)_p)^{-1}(\partial_t F(1,p))\in T_pM$ 使得 $\nu_W\coloneqq\partial_t+u\in\ker\mathrm{d} F_w=T_w W$，它恰是 $W$ 在 $w$ 处指向外部的切向量。取 $T_pM$ 的正定向基 $(e_1,\dots,e_n)$，因 $u\in\operatorname{span}(e_1,\dots,e_n)$，基底 $(\nu_W,e_1,\dots,e_n)$ 与乘积定向正基 $(\partial_t,e_1,\dots,e_n)$ 同向，且 $\mathrm{d} F_w(e_j)=\mathrm{d}(f_1)_p(e_j)$，故按上述规则 $\nu_W$ 在 $T_w W$ 中正定向当且仅当 $\operatorname{sgn}\det(\mathrm{d}(f_1)_p)=+1$，从而边界诱导符号恰为 $+\operatorname{sgn}\det(\mathrm{d}(f_1)_p)$。同理，在 $w=(0,p)\in\{0\}\times f_0^{-1}(q)$ 处，取 $u'=(\mathrm{d}(f_0)_p)^{-1}(\partial_t F(0,p))\in T_pM$，则 $W$ 的外向切向量为 $\nu_W=-\partial_t+u'\in\ker\mathrm{d} F_w$；此时基底 $(-\nu_W,e_1,\dots,e_n)=(\partial_t-u',e_1,\dots,e_n)$ 与乘积定向同向，故 $\nu_W$ 在 $T_w W$ 中的定向符号反转，边界诱导符号为 $-\operatorname{sgn}\det(\mathrm{d}(f_0)_p)$。紧致带边 1 维流形 $W$ 的每个连通分支只能微分同胚于无边圆周 $S^1$ 或闭区间 $[0,1]$，其中闭区间两端点的诱导符号一正一负、其和为零。对所有分支求和即得
 
 $$
 \sum_{p\in f_1^{-1}(q)} \operatorname{sgn}\det(\mathrm{d}(f_1)_p)
@@ -453,14 +453,20 @@ $$
 若切向量场允许出现孤立零点，则每个零点周围的“缠绕方式”可用球面映射度量化，其总和完全由流形的全局拓扑（Euler 示性数）决定。
 
 > [!NOTE] 定义 1.22（孤立零点的指标）
-> 设 $X\in{\mathfrak{X}}(M)$ 为 $n$ 维流形上的光滑向量场，$p\in M$ 为 $X$ 的孤立零点。在 $p$ 的局部图卡 $(U,\varphi)$（$\varphi(p)=0$）下将 $X$ 视作映射 $\tilde{X}:\varphi(U)\to{\mathbb{R}}^n$，在充分小的球面 $S_\varepsilon^{n-1}=\{x\in{\mathbb{R}}^n:\|x\|=\varepsilon\}$ 上定义归一化映射
+> 设 $M$ 为 $n\ge 1$ 维光滑流形，$X\in{\mathfrak{X}}(M)$ 为光滑向量场，$p\in M$ 为 $X$ 的孤立零点。在 $p$ 的局部图卡 $(U,\varphi)$ 下取 $\varphi(p)=0$，将 $X$ 的局部主部记作映射 $\tilde{X}:\varphi(U)\to{\mathbb{R}}^n$，并在充分小的球面 $S_\varepsilon^{n-1}=\{x\in{\mathbb{R}}^n:\|x\|=\varepsilon\}$ 上定义归一化映射
 >
 > $$
 > g_X : S_\varepsilon^{n-1}\longrightarrow S^{n-1},
 >   \qquad g_X(x) = \frac{\tilde{X}(x)}{\|\tilde{X}(x)\|}.
 > $$
 >
-> 定义 $X$ 在 $p$ 处的**指标**为 $\operatorname{ind}_p(X)\coloneqq\deg(g_X)\in{\mathbb{Z}}$。该整数与充分小半径 $\varepsilon$ 及局部图卡选取无关（改变图卡时，若反定向则域与值域同时反定向，映射度不变）。特别地，若线性化矩阵 $D\tilde{X}_0$ 可逆（称 $p$ 为**非退化零点**），则 $\tilde{X}$ 经线性同伦可化为 $x\mapsto D\tilde{X}_0 x$，从而 $\operatorname{ind}_p(X)=\operatorname{sgn}\det(D\tilde{X}_0)\in\{\pm 1\}$。
+> 当 $n\ge 2$ 时，$S_\varepsilon^{n-1}$ 与 $S^{n-1}$ 均为紧致连通定向无边流形，依定理 1.20 定义 $X$ 在 $p$ 处的**指标**为 $\operatorname{ind}_p(X)\coloneqq\deg(g_X)\in{\mathbb{Z}}$。当 $n=1$ 时，$S_\varepsilon^0=\{-\varepsilon,+\varepsilon\}$ 与 $S^0=\{-1,+1\}$ 不连通，不能直接套用定理 1.20，此时改为直接定义
+>
+> $$
+> \operatorname{ind}_p(X) \coloneqq \frac{1}{2}\bigl(\operatorname{sgn}\tilde{X}(+\varepsilon)-\operatorname{sgn}\tilde{X}(-\varepsilon)\bigr)\in\{-1,0,+1\},
+> $$
+>
+> 它恰是带定向边界映射 $g_X:\partial[-\varepsilon,\varepsilon]\to\partial[-1,1]$ 在任一点 $q\in S^0$ 处的带号原像数。无论 $n\ge 2$ 还是 $n=1$，该整数均与充分小半径 $\varepsilon$ 及局部图卡选取无关：更换图卡时若反转定向，域与值域同时反定向，指标保持不变。特别地，若线性化矩阵 $D\tilde{X}_0$ 可逆，称 $p$ 为**非退化零点**，此时 $\tilde{X}$ 经线性同伦可化为 $x\mapsto D\tilde{X}_0 x$，从而 $\operatorname{ind}_p(X)=\operatorname{sgn}\det(D\tilde{X}_0)\in\{\pm 1\}$。
 
 > [!IMPORTANT] 定理 1.23（Poincaré–Hopf 向量场指标定理）
 > 设 $M$ 为紧致无边光滑流形，$X\in{\mathfrak{X}}(M)$ 仅有有限个孤立零点。则所有零点的指标之和与向量场 $X$ 的选取无关，恒等于 $M$ 的 Euler 示性数：

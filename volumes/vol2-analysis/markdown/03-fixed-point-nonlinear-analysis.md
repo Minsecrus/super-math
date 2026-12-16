@@ -113,7 +113,7 @@ $$
 实际 PDE 中很难凭空猜出一个满足 $T(K) \subseteq K$ 的紧凸不变集 $K$。Jean Leray 与 Julius Schauder 在 1934 年用无穷维紧微扰算子 $I - K$ 的**拓扑度**（Leray–Schauder degree） $\deg(I - K, \Omega, 0)$ 建立了著名的同伦延拓判准：设 $\Omega \subseteq X$ 为含原点的有界开集，若沿着同伦族 $I - \lambda K$（$\lambda \in [0, 1]$）在边界 $\partial\Omega$ 上始终不出现零点，则拓扑度守恒 $\deg(I - K, \Omega, 0) = \deg(I, \Omega, 0) = 1 \neq 0$，从而必有解。由此得到非线性分析中常用的先验估计判准：
 
 > [!IMPORTANT] 定理 3.6（Leray–Schauder / Schaefer 择一定理）
-> 设 $X$ 为 Banach 空间，$K : X \to X$ 为**全连续（紧）映射**（即连续且将任意有界集映入相对紧集）。则以下两件事必居其一：
+> 设 $X$ 为 Banach 空间，$K : X \to X$ 为**全连续（紧）映射**（即连续且将任意有界集映入相对紧集）。则以下两条结论至少成立其一：
 >
 > 1. 集合 $\mathcal{S} \coloneqq \{x \in X \mid \exists \lambda \in [0, 1],\; x = \lambda K(x)\}$ 无界；
 > 2. $K$ 至少存在一个不动点 $x^* = K(x^*)$。

@@ -43,7 +43,7 @@
   \[
     I''(a) = \theta'(a) = \frac{1}{\Lambda''(\theta(a))} \implies I''(\mu) = \frac{1}{\Lambda''(0)} = \frac{1}{\sigma^2}.
   \]
-  从而当 $a = \mu + \frac{x}{\sqrt{n}}$ 时，$e^{-n I(a)} \approx \exp\bigl(-n \cdot \frac{1}{2\sigma^2}\frac{x^2}{n}\bigr) = e^{-x^2/(2\sigma^2)}$，精确退化为中心极限定理的高斯尾部。
+  从而当 $a = \mu + \frac{x}{\sqrt{n}}$ 时，大偏差指数因子满足 $e^{-n I(a)} \approx \exp\!\bigl(-n \cdot \frac{1}{2\sigma^2}\frac{x^2}{n}\bigr) = e^{-x^2/(2\sigma^2)}$，精确还原了中心极限定理的高斯二次指数项，而实际的高斯尾概率 $1 - \Phi(x/\sigma)$ 在大 $x$ 渐近中还带有多项式前因子 $\frac{\sigma}{\sqrt{2\pi}\,x}$。
 \end{solution}
 
 \begin{solution}[19.4]
@@ -82,42 +82,61 @@ from scipy import stats
 def demo_bernoulli_ldp() -> None:
     rng = np.random.default_rng(19)
     p0, a, M = 0.2, 0.5, 40000
-    rate = a * np.log(a / p0) + (1.0 - a) * np.log((1.0 - a) / (1.0 - p0))
+    rate = (a * np.log(a / p0)
+            + (1.0 - a) * np.log((1.0 - a) / (1.0 - p0)))
     theta = np.log((a * (1.0 - p0)) / ((1.0 - a) * p0))
     lam = np.log(1.0 - p0 + p0 * np.exp(theta))
-    for n in [20, 40, 80]:
-        exact = float(stats.binom.sf(int(np.ceil(n * a)) - 1, n, p0))
+    c_even = 1.0 / (np.sqrt(2.0 * np.pi * a * (1.0 - a))
+                    * (1.0 - np.exp(-theta)))
+    c_odd = np.exp(-0.5 * theta) * c_even
+    print(f"BR limits: even={c_even:.4f}, odd={c_odd:.4f}")
+    for n in [20, 21, 40, 41, 80, 81]:
+        k0 = int(np.ceil(n * a))
+        exact = float(stats.binom.sf(k0 - 1, n, p0))
         S = rng.binomial(n, a, size=M)
         lr = np.exp(-theta * S + n * lam)
-        est = float(np.mean(lr * (S >= n * a)))
+        est = float(np.mean(lr * (S >= k0)))
         br = exact * np.exp(n * rate) * np.sqrt(n)
-        print(f"n={n:2d}: ex={exact:.3e}, IS={est:.3e}, BR={br:.4f}")
+        print(f"n={n:2d}: ex={exact:.3e}, IS={est:.3e}, "
+              f"BR={br:.4f}")
 
 def demo_cat_vs_rotation_mixing() -> None:
-    N = 200
-    u = (np.arange(N) + 0.5) / N
-    X, Y = np.meshgrid(u, u)
-    g0 = ((X < 0.5) & (Y < 0.5)).astype(float) - 0.25
-    Xc, Yc = X.copy(), Y.copy()
-    cat_c = []
-    for _ in range(6):
-        Xc, Yc = (2.0 * Xc + Yc) % 1.0, (Xc + Yc) % 1.0
-        fk = ((Xc < 0.5) & (Yc < 0.5)).astype(float) - 0.25
-        cat_c.append(round(float(np.mean(fk * g0)), 4))
+    # 有限时窗检验: k=1..5 在 N=200 可分辨, 与 N=800 对比
+    for N in [200, 800]:
+        u = (np.arange(N) + 0.5) / N
+        X, Y = np.meshgrid(u, u)
+        g0 = ((X < 0.5) & (Y < 0.5)).astype(float) - 0.25
+        Xc, Yc = X.copy(), Y.copy()
+        cat_c = []
+        for _ in range(6):
+            Xc, Yc = (2.0 * Xc + Yc) % 1.0, (Xc + Yc) % 1.0
+            fk = ((Xc < 0.5) & (Yc < 0.5)).astype(float)
+            cat_c.append(round(float(
+                np.mean((fk - 0.25) * g0)), 5))
+        print(f"Cat N={N:3d} corr(1..6): {cat_c}")
+    # 模 400 精确整数算术验证 200x200 中点有理格点周期
+    A = np.array([[2, 1], [1, 1]], dtype=int)
+    P, per = A.copy(), 1
+    while not np.array_equal(P, np.eye(2, dtype=int)):
+        P = (P @ A) % 400
+        per += 1
+    print(f"Exact cat period on 200x200 grid: {per}")
+    u = (np.arange(200) + 0.5) / 200
     f0 = (u < 0.5).astype(float) - 0.5
     rot_c = [
-        round(float(np.mean((((u + k * np.sqrt(2.0)) % 1.0 < 0.5)
-                             .astype(float) - 0.5) * f0)), 4)
+        round(float(np.mean(
+            (((u + k * np.sqrt(2.0)) % 1.0 < 0.5)
+             .astype(float) - 0.5) * f0
+        )), 4)
         for k in range(1, 7)
     ]
-    print("Cat map mixing corr:", cat_c)
     print("Rotation non-mixing:", rot_c)
 
 if __name__ == "__main__":
     demo_bernoulli_ldp()
     demo_cat_vs_rotation_mixing()
 \end{pythoncode}
-  运行结果显示：对 $\mathrm{Bernoulli}(0.2)$ 于 $a = 0.5$，当 $n = 80$ 时精确尾概率低至 $2.068 \times 10^{-9}$，指数倾移重要抽样给出 $2.102 \times 10^{-9}$，且 Bahadur--Rao 预因子稳步逼近常数（$1.0065 \to 1.0321 \to 1.0470$）；同时，Arnold 猫映射的自相关函数在步数 $k = 1 \dots 6$ 迅速衰减至接近零（绝对值 $< 0.003$），而无理旋转的自相关始终在 $[-0.235, 0.180]$ 间持续振荡不衰减。
+  运行结果显示：(a) 对格点分布 $\mathrm{Bernoulli}(0.2)$ 于 $a = 0.5$，倾移参数满足 $e^\theta = 4$。偶数 $n = 20, 40, 80$ 下 $\lceil na \rceil = na$，精确尾概率依次为 $2.595 \times 10^{-3}$、$2.169 \times 10^{-5}$、$2.068 \times 10^{-9}$（指数倾移重要抽样对应给出 $2.608 \times 10^{-3}$、$2.178 \times 10^{-5}$、$2.068 \times 10^{-9}$），Bahadur--Rao 修正因子沿偶数子列单调逼近 $C_{\mathrm{even}} = \frac{4}{3}\sqrt{2/\pi} \approx 1.0638$（$1.0065 \to 1.0321 \to 1.0470$）；而在奇数 $n = 21, 41, 81$ 处存在格点半步偏移 $\lceil na \rceil - na = \frac{1}{2}$，精确尾概率为 $9.697 \times 10^{-4}$、$8.360 \times 10^{-6}$、$8.112 \times 10^{-10}$（重要抽样给出 $9.673 \times 10^{-4}$、$8.558 \times 10^{-6}$、$8.031 \times 10^{-10}$），因额外因子 $e^{-\theta/2} = \frac{1}{2}$ 使修正因子沿奇数子列趋近 $C_{\mathrm{odd}} = \frac{2}{3}\sqrt{2/\pi} \approx 0.5319$（$0.4818 \to 0.5034 \to 0.5165$），整列在两极限间振荡而非收敛于单一常数；(b) 在有限时窗 $k = 1, \dots, 5$ 内，拉伸丝间距 $\lambda_+^{-k} \ge \lambda_+^{-5} \approx 1/123$ 尚可被 $200 \times 200$ 网格分辨，猫映射自相关迅速衰减至近零（$N = 200$ 得 $[0.0,\, 7\times 10^{-5},\, -0.0029,\, 8\times 10^{-5},\, -6\times 10^{-5}]$，与加密网格 $N = 800$ 的 $[0.0,\, 2\times 10^{-5},\, -0.00289,\, -1\times 10^{-5},\, 0.0]$ 吻合），而无理旋转的自相关持续在 $[-0.235, 0.180]$ 间振荡不衰减。须同时看到固定有理网格的局限：至 $k = 6$ 时 $\lambda_+^{-6} \approx 1/322 < 1/200$ 已低于 $N = 200$ 分辨率（网格值 $-0.0005$ 明显偏离 $N = 800$ 下的 $0.0$ 及连续解析值 $-1.9 \times 10^{-5}$），且精确模 $400$ 整数算术证实 $200 \times 200$ 中点格点在猫映射下以周期 $300$ 严格复现（浮点迭代则在约 $38$ 步后受舍入放大支配），故有限网格采样仅在 $\lambda_+^k \ll N$ 的有限时窗内检验混合衰减。
 \end{solution}
 
 % ============================================================================
@@ -278,7 +297,7 @@ if __name__ == "__main__":
     &= e^{2\mu a}\int_{-\infty}^{a} \frac{1}{\sqrt{2\pi T}}\exp\!\left(-\frac{(x - 2a - \mu T)^2}{2T}\right)\dd x \\
     &= e^{2\mu a}\,\Phi\!\left(\frac{a - (2a + \mu T)}{\sqrt{T}}\right) = e^{2\mu a}\,\Phi\!\left(\frac{-a - \mu T}{\sqrt{T}}\right).
   \end{align*}
-  两式相加即证所求公式（注：对 $T$ 求导即得带漂移布朗运动首次击中 $a > 0$ 的逆高斯密度）。
+  两式相加即证所求公式。进一步地，利用 $\{M_T \ge a\} = \{\tau_a \le T\}$ 对 $T > 0$ 求导，可得首次击中 $a > 0$ 时刻 $\tau_a$ 的分布密度 $f_{\tau_a}(T) = \frac{a}{\sqrt{2\pi T^3}}\exp\!\bigl(-\frac{(a - \mu T)^2}{2T}\bigr)$：当 $\mu > 0$ 时 $\Prob(\tau_a < \infty) = 1$，此即标准的逆高斯概率密度；当 $\mu = 0$ 时亦满足 $\Prob(\tau_a < \infty) = 1$，退化为 L\'evy 首达时间密度；而当 $\mu < 0$ 时 $\Prob(\tau_a < \infty) = e^{2\mu a} < 1$，轨道以正概率 $1 - e^{2\mu a}$ 永不击中 $a$，此时 $f_{\tau_a}$ 仅为总质量等于 $e^{2\mu a}$ 的次概率密度。
 \end{solution}
 
 \begin{solution}[21.4]
@@ -314,13 +333,13 @@ if __name__ == "__main__":
     &= \int_s^t (X^i_r - X^i_s)\,\dd X^j_r + \int_s^t (X^j_r - X^j_s)\,\dd X^i_r
      = X^{2; i,j}_{s,t} + X^{2; j,i}_{s,t},
   \end{align*}
-  此即二阶洗牌积恒等式。对反对称部，在 $d = 2$ 时不妨平移使 $X_s = (0, 0)$，记闭曲线 $\Gamma$ 为路径 $X|_{[s,t]}$ 接上从 $X_t$ 回到原点的直弦 $L$。直弦满足 $x^1 \dd x^2 - x^2 \dd x^1 \equiv 0$（沿径向直线参数化 $(1-\tau)X_t$ 验证立得），故由平面 Green 公式，
+  此即二阶洗牌积恒等式。对反对称部，在 $d = 2$ 时不妨平移使 $X_s = (0, 0)$，记有向闭曲线 $\Gamma$ 为路径 $X|_{[s,t]}$ 接上从 $X_t$ 回到原点的直弦 $L$。沿径向直弦参数化 $(1 - \tau)X_t$ 验证立得 $x^1\,\dd x^2 - x^2\,\dd x^1 \equiv 0$。当 $\Gamma$ 为简单闭曲线时，平面 Green 公式直接给出 $\frac{1}{2}\oint_\Gamma (x^1\,\dd x^2 - x^2\,\dd x^1) = \pm\iint_{\mathrm{int}(\Gamma)} \dd x^1\,\dd x^2$，其中逆时针绕行取正号、顺时针绕行取负号；对允许自交或多重绕行的一般分段光滑闭曲线 $\Gamma$，按 $\R^2 \setminus \Gamma$ 各连通分支上的环绕数 $\operatorname{wind}(\Gamma; x) \in \Z$ 运用 Green 公式，即得
   \[
     A^{1,2}_{s,t} = \frac{1}{2}\int_s^t \bigl(X^1_r\,\dd X^2_r - X^2_r\,\dd X^1_r\bigr)
     = \frac{1}{2}\oint_\Gamma \bigl(x^1\,\dd x^2 - x^2\,\dd x^1\bigr)
-    = \iint_{\mathrm{int}(\Gamma)} \dd x^1\,\dd x^2,
+    = \iint_{\R^2 \setminus \Gamma} \operatorname{wind}(\Gamma; x)\,\dd x^1\,\dd x^2,
   \]
-  精确等于路径与首尾弦围成的有向 L\'evy 面积。
+  精确等于路径与首尾弦围成的按环绕数加权的有向 L\'evy 面积。
 \end{solution}
 
 \begin{solution}[21.6]

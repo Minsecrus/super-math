@@ -152,7 +152,7 @@
 \end{theorem}
 
 \begin{proof}
-(1) 令 $x=\frac{1}{2}(z+z^{-1})$，将 $f$ 提升为圆环 $\rho^{-1}<|z|<\rho$ 上的偶解析函数 $F(z) \coloneqq f\bigl(\frac{z+z^{-1}}{2}\bigr) = F(z^{-1})$。当 $z=e^{i\theta}$ 在单位圆上时，$T_k(x)=\cos(k\theta)=\frac{1}{2}(z^k+z^{-k})$，故 $F$ 的 Laurent 展开为 $F(z) = a_0 + \frac{1}{2}\sum_{k=1}^\infty a_k(z^k+z^{-k})$。由 Cauchy 积分公式（卷二·第~7 章），对任意 $1<r<\rho$ 将积分路径从单位圆连续形变至 $|z|=r$：
+(1) 令 $x=\frac{1}{2}(z+z^{-1})$，将 $f$ 提升为圆环 $\rho^{-1}<|z|<\rho$ 上满足倒数对称性 $F(z^{-1}) = F(z)$ 的解析函数 $F(z) \coloneqq f\bigl(\frac{z+z^{-1}}{2}\bigr)$。当 $z=e^{i\theta}$ 在单位圆上时，它关于辐角 $\theta$ 为偶函数，且 $T_k(x)=\cos(k\theta)=\frac{1}{2}(z^k+z^{-k})$，故 $F$ 的 Laurent 展开为 $F(z) = a_0 + \frac{1}{2}\sum_{k=1}^\infty a_k(z^k+z^{-k})$。由 Cauchy 积分公式（卷二·第~7 章），对任意 $1<r<\rho$ 将积分路径从单位圆连续形变至 $|z|=r$：
 \[
   a_k = \frac{1}{\pi i}\oint_{|z|=1} F(z) z^{-k-1}\,\dd z
   = \frac{1}{\pi i}\oint_{|z|=r} F(z) z^{-k-1}\,\dd z,\qquad k\ge 1.
@@ -475,16 +475,16 @@ Chebyshev 节点 $x_j=\cos(j\pi/n)$ 上的展开系数 $c_k$ 与 Clenshaw--Curti
 \begin{proposition}[径向基函数（RBF）、条件正定性与原生空间最小范数性]\label{prop:ch5-rbf-native}\idxtarget{idx:ch5-radial-basis-function}
 给定散乱中心集 $X=\{x_1,\dots,x_n\}\subset\R^d$（互异）与径向核 $\Phi(x) = \phi(\|x\|_2)$：
 \begin{enumerate}
-  \item \textbf{严格正定核与原生空间最优性}：若 $\Phi$ 为连续对称严格正定核（采用对称 Fourier 变换 $\widehat{f}(\omega)\coloneqq (2\pi)^{-d/2}\int_{\R^d} f(x)e^{-\mathrm{i}\omega^T x}\,\dd x$，由 Bochner 定理，当 $\widehat{\Phi}(\omega)>0$ 处处为正时即严格正定，如高斯核 $\phi(r)=e^{-(\varepsilon r)^2}$、逆多二次核 $(1+(\varepsilon r)^2)^{-1/2}$ 与 Wendland 紧支核），则 Gram 插值矩阵 $A_{ij} = \Phi(x_i - x_j)$ 对任意互异点集均对称正定，唯一确定插值函数 $s(x) = \sum_{j=1}^n c_j \Phi(x - x_j)$。定义其\textbf{原生空间}（native space，即第~6 章的 RKHS）$\mathcal{N}_\Phi$ 为满足范数
+  \item \textbf{严格正定核与原生空间最优性}：设连续对称径向核 $\Phi\in C(\R^d)\cap L^1(\R^d)$ 的对称 Fourier 变换 $\widehat{\Phi}(\omega)\coloneqq (2\pi)^{-d/2}\int_{\R^d} \Phi(x)e^{-\mathrm{i}\omega^T x}\,\dd x$ 在 $\R^d$ 上处处严格为正。由 Bochner 定理知 $\Phi$ 严格正定，典型例子包括高斯核 $\phi(r)=e^{-(\varepsilon r)^2}$、参数 $\beta > d/2$ 的广义逆多二次核 $\phi(r)=(1+(\varepsilon r)^2)^{-\beta}$ 以及 Wendland 紧支核。此时 Gram 插值矩阵 $A_{ij} = \Phi(x_i - x_j)$ 对任意互异点集均对称正定，唯一确定插值函数 $s(x) = \sum_{j=1}^n c_j \Phi(x - x_j)$。在这一可积且频谱处处为正的设定下，其\textbf{原生空间}（native space，即第~6 章的 RKHS）$\mathcal{N}_\Phi$ 由满足频域范数
   \[
     \|f\|_{\mathcal{N}_\Phi}^2
     \coloneqq (2\pi)^{-d/2}\int_{\R^d} \frac{|\widehat{f}(\omega)|^2}{\widehat{\Phi}(\omega)}\,\dd\omega < \infty
   \]
-  的函数空间。则对任意满足插值条件 $f(x_j)=s(x_j)$ 的 $f\in\mathcal{N}_\Phi$，精确成立正交勾股等式
+  的函数 $f\in C(\R^d)\cap L^2(\R^d)$ 构成。则对任意满足插值条件 $f(x_j)=s(x_j)$ 的 $f\in\mathcal{N}_\Phi$，精确成立正交勾股等式
   \begin{equation}\label{eq:ch5-rbf-pyth}
     \|f\|_{\mathcal{N}_\Phi}^2 = \|s\|_{\mathcal{N}_\Phi}^2 + \|f - s\|_{\mathcal{N}_\Phi}^2,
   \end{equation}
-  因而 $s$ 是 $\mathcal{N}_\Phi$ 中唯一的最小范数插值函数，且逐点误差满足 $|f(x)-s(x)| \le P_{\Phi,X}(x)\|f\|_{\mathcal{N}_\Phi}$，其中幂函数 $P_{\Phi,X}(x) \coloneqq \bigl(\Phi(0) - \mathbf{k}(x)^T A^{-1}\mathbf{k}(x)\bigr)^{1/2}$ 仅依赖核与节点填充距。
+  因而 $s$ 是 $\mathcal{N}_\Phi$ 中唯一的最小范数插值函数，且逐点误差满足 $|f(x)-s(x)| \le P_{\Phi,X}(x)\|f\|_{\mathcal{N}_\Phi}$。其中的幂函数 $P_{\Phi,X}(x) \coloneqq \bigl(\Phi(0) - \mathbf{k}(x)^T A^{-1}\mathbf{k}(x)\bigr)^{1/2}$ 仅依赖核 $\Phi$、具体节点配置 $X$ 与求值点 $x$，而与目标函数 $f$ 无关；在有界区域 $\Omega$ 上，其一致上界可进一步由节点填充距 $h_{X,\Omega} \coloneqq \sup_{x\in\Omega}\min_{x_j\in X}\|x - x_j\|_2$ 加以控制。
   \item \textbf{条件正定核与薄板样条}：对\textbf{$m$ 阶条件正定核}（conditionally positive definite of order $m$，即对所有满足 $\sum_{j=1}^n c_j p(x_j)=0,\ \forall p\in\cat{P}_{m-1}(\R^d)$ 的非零向量 $c$ 有 $c^T A c > 0$，典型如二维薄板样条 $\phi(r)=r^2\log r$ 取 $m=2$ 或多二次核 $-\sqrt{1+(\varepsilon r)^2}$ 取 $m=1$），增广插值形式为
   \[
     s(x) = \sum_{j=1}^n c_j \Phi(x - x_j) + \sum_{\ell=1}^Q d_\ell p_\ell(x),
@@ -495,7 +495,7 @@ Chebyshev 节点 $x_j=\cos(j\pi/n)$ 上的展开系数 $c_k$ 与 Clenshaw--Curti
 \end{proposition}
 
 \begin{proof}
-在原生空间内积 $\langle f,g\rangle_{\mathcal{N}_\Phi} \coloneqq (2\pi)^{-d/2}\int_{\R^d} \frac{\widehat{f}(\omega)\overline{\widehat{g}(\omega)}}{\widehat{\Phi}(\omega)}\,\dd\omega$ 下，由 Fourier 逆变换有再生恒等式 $\langle f, \Phi(\cdot - x_j)\rangle_{\mathcal{N}_\Phi} = (2\pi)^{-d/2}\int_{\R^d} \widehat{f}(\omega) e^{\mathrm{i}\omega^T x_j}\,\dd\omega = f(x_j)$。对任意插值函数 $f\in\mathcal{N}_\Phi$，余项 $e \coloneqq f - s$ 满足 $e(x_j)=0$（$j=1,\dots,n$），故与每个基函数 $\Phi(\cdot - x_j)$ 正交，从而 $\langle f-s, s\rangle_{\mathcal{N}_\Phi} = \sum_{j=1}^n c_j e(x_j) = 0$，立得勾股等式 \eqref{eq:ch5-rbf-pyth}。进一步，将 Lagrange 基函数记为 $u_j(x) = (A^{-1}\mathbf{k}(x))_j$（其中 $\mathbf{k}(x)_i = \Phi(x-x_i)$），由再生性与 Cauchy--Schwarz 不等式得
+由于 $\Phi\in C(\R^d)\cap L^1(\R^d)$ 且 $\widehat{\Phi}>0$ 处处成立，由 Bochner 定理与 Fourier 反演知 $\widehat{\Phi}\in L^1(\R^d)$；对任意 $f\in\mathcal{N}_\Phi$，Cauchy--Schwarz 不等式进一步保证 $\widehat{f}\in L^1(\R^d)$，从而逐点 Fourier 逆变换成立。在原生空间内积 $\langle f,g\rangle_{\mathcal{N}_\Phi} \coloneqq (2\pi)^{-d/2}\int_{\R^d} \frac{\widehat{f}(\omega)\overline{\widehat{g}(\omega)}}{\widehat{\Phi}(\omega)}\,\dd\omega$ 下，由 Fourier 逆变换有再生恒等式 $\langle f, \Phi(\cdot - x_j)\rangle_{\mathcal{N}_\Phi} = (2\pi)^{-d/2}\int_{\R^d} \widehat{f}(\omega) e^{\mathrm{i}\omega^T x_j}\,\dd\omega = f(x_j)$。对任意插值函数 $f\in\mathcal{N}_\Phi$，余项 $e \coloneqq f - s$ 满足 $e(x_j)=0$（$j=1,\dots,n$），故与每个基函数 $\Phi(\cdot - x_j)$ 正交，从而 $\langle f-s, s\rangle_{\mathcal{N}_\Phi} = \sum_{j=1}^n c_j e(x_j) = 0$，立得勾股等式 \eqref{eq:ch5-rbf-pyth}。进一步，将 Lagrange 基函数记为 $u_j(x) = (A^{-1}\mathbf{k}(x))_j$（其中 $\mathbf{k}(x)_i = \Phi(x-x_i)$），由再生性与 Cauchy--Schwarz 不等式得
 \[
   |f(x) - s(x)|
   = \Bigl|\Bigl\langle f - s,\, \Phi(\cdot - x) - \sum_{j=1}^n u_j(x)\Phi(\cdot - x_j)\Bigr\rangle_{\mathcal{N}_\Phi}\Bigr|

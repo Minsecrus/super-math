@@ -50,7 +50,7 @@
 在严格集合论基础中，通常借助真类（proper classes）或 Grothendieck 宇宙来严谨化“小”与“大”。本书中遇到的大多数常见范畴（如 $\mathbf{Set}, \mathbf{Grp}, \mathbf{Top}$）都不是小范畴，但均为局部小范畴。
 
 > [!NOTE] 大小问题与 Grothendieck 宇宙防线
-> 若允许构造“所有范畴之范畴”并对其自身取函子范畴 $[\mathcal{C}^{\mathrm{op}},\mathbf{Set}]$，将触发 Russell 悖论；同时米田引理与小极限要求 $\mathcal{C}(A,B)$ 是真正集合。标准防线是 **Grothendieck 宇宙公理**：每个集合皆属于某个传递且对配对、幂集及 $\mathcal{U}$-索引并（对任意 $I\in\mathcal{U}$ 与 $\{x_i\}_{i\in I}\subseteq\mathcal{U}$ 有 $\bigcup_{i\in I}x_i\in\mathcal{U}$）封闭的集合 $\mathcal{U}$（在 ZFC 中等价于存在任意大的强不可达基数 $\kappa$，使不可数宇宙具层级形态 $\mathcal{U}=V_\kappa$）。称 $\mathcal{U}$ 的元素为 $\mathcal{U}$-小集合，则 $\mathbf{Set}_{\mathcal{U}},\mathbf{Cat}_{\mathcal{U}}$ 只是更高层宇宙 $\mathcal{U}'\ni\mathcal{U}$ 中的小范畴，借层级塔 $\mathcal{U}_0\in\mathcal{U}_1\in\cdots$ 即可安全处理大构造。
+> 若允许构造“所有范畴之范畴”并对其自身取函子范畴 $[\mathcal{C}^{\mathrm{op}},\mathbf{Set}]$，将触发 Russell 悖论；同时米田引理以及极限的可表函子刻画都要求态射汇集 $\mathcal{C}(A,B)$ 构成真正的集合，而小极限与预层范畴也必须明确限定索引范畴为小范畴。标准防线是 **Grothendieck 宇宙公理**：每个集合皆属于某个传递且对配对、幂集及 $\mathcal{U}$-索引并（对任意 $I\in\mathcal{U}$ 与 $\{x_i\}_{i\in I}\subseteq\mathcal{U}$ 有 $\bigcup_{i\in I}x_i\in\mathcal{U}$）封闭的集合 $\mathcal{U}$（在 ZFC 中等价于存在任意大的强不可达基数 $\kappa$，使不可数宇宙具层级形态 $\mathcal{U}=V_\kappa$）。称 $\mathcal{U}$ 的元素为 $\mathcal{U}$-小集合，则 $\mathbf{Set}_{\mathcal{U}},\mathbf{Cat}_{\mathcal{U}}$ 只是更高层宇宙 $\mathcal{U}'\ni\mathcal{U}$ 中的小范畴，借层级塔 $\mathcal{U}_0\in\mathcal{U}_1\in\cdots$ 即可安全处理大构造。
 
 范畴论最强大的推演工具是**交换图**（commutative diagrams）。非正式地说，范畴 $\mathcal{C}$ 中的一个**图**（diagram）是由 $\mathcal{C}$ 的若干对象（作顶点）与态射（作有向边）组成的有向多重图（同一对象或态射可多次出现，且每个顶点的恒等态射及沿路径的复合隐式存在）。
 
@@ -126,7 +126,7 @@ flowchart LR
 - $\mathbf{Set}$：对象为集合，态射为函数；$\mathbf{FinSet}$ 为有限集合与函数的范畴；$\mathbf{Set}_*$ 为带基点的集合与保基点函数。
 - $\mathbf{Grp}$（群与群同态）、$\mathbf{Ab}$（阿贝尔群与群同态）、$\mathbf{Mon}$（幺半群与幺半群同态）、$\mathbf{Ring}$（带单位元的结合环与保单位元的环同态）、$\mathbf{CRing}$（交换幺环与环同态）。
 - 对固定的域 $k$，$\mathbf{Vect}_k$ 为 $k$-向量空间与线性映射的范畴，$\mathbf{FdVect}_k$ 为有限维 $k$-向量空间与线性映射的范畴；更一般地，对幺环 $R$，$\mathbf{Mod}_R$ 为左 $R$-模与模同态的范畴（当 $R = \mathbb{Z}$ 时即 $\mathbf{Ab}$）。
-- $\mathbf{Top}$（拓扑空间与连续映射）、$\mathbf{Top}_*$（带基点空间与保基点连续映射）、$\mathbf{Pos}$（偏序集与单调保序映射）、$\mathbf{Grph}$（无向/有向图与保邻接关系的图同态）、$\mathbf{Ch}_R$（$R$-模链复形与链同态）。
+- $\mathbf{Top}$（拓扑空间与连续映射）、$\mathbf{Top}_*$（带基点空间与保基点连续映射）、$\mathbf{Pos}$（偏序集与单调保序映射）、$\mathbf{Grph}$（允许自环与重边的有向多重图与图同态，亦称箭图范畴）、$\mathbf{SGrph}$（无自环的简单无向图与保邻接图同态）、$\mathbf{Ch}_R$（$R$-模链复形与链同态）。
 
 #### 例 1.6（非“集合与函数”的抽象范畴）
 

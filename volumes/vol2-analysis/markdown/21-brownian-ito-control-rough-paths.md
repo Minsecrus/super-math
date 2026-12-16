@@ -150,7 +150,7 @@ $$
 
   而轨道在 $[0, t]$ 上一致连续蕴含 $\max_k |\Delta B_k| \to 0$，但左端趋于 $t > 0$，迫使全变差 $\sum_k |\Delta B_k| \to +\infty$ a.s.。
 
-  **(1)–(2) 思路**：因 $\mathbb{E}[|B_t - B_s|^{2m}] = (2m-1)!!\,|t - s|^m$，Kolmogorov–Chentsov 连续性定理（定理 21.3）对任意 $\alpha < \frac{m-1}{2m}$ 给出 $\alpha$-Hölder 连续性，令 $m \to \infty$ 覆盖全部 $\alpha < 1/2$。对于处处不可微性，若某点 $t_0 \in [0, 1)$ 处导数有限（$|B'(t_0)| < M$），则对充分大 $n$，紧邻 $t_0$ 右侧的三段长度为 $1/n$ 的网格区间 $I_{k}, I_{k+1}, I_{k+2}$ 上的增量均受限于 $7M/n$；然而三段独立增量同时落入 $[-7M/n, 7M/n]$ 的概率至多为 $\bigl(\frac{14M}{\sqrt{2\pi n}}\bigr)^3 = O(n^{-3/2})$，对全部 $n$ 个起点 $k$ 求并集界仍有概率 $\le C n \cdot n^{-3/2} = O(n^{-1/2}) \to 0$，故处处不可微概率为 $1$。 $\blacksquare$
+  **(1)–(2) 思路**：因 $\mathbb{E}[|B_t - B_s|^{2m}] = (2m-1)!!\,|t - s|^m$，Kolmogorov–Chentsov 连续性定理（定理 21.3）对任意 $\alpha < \frac{m-1}{2m}$ 给出局部 $\alpha$-Hölder 连续性，令 $m \to \infty$ 覆盖全部 $\alpha < 1/2$。为排除临界阶 $\alpha = 1/2$ 在任意非退化区间上的 Hölder 连续性，固定任意有理区间 $[p, q]$（$p < q$）及常数 $M > 0$，将 $[p, q]$ 等分为 $n$ 段步长 $h = (q - p)/n$ 的子区间；归一化增量 $Z_j \coloneqq \Delta B_j / \sqrt{h}$ 独立同分布于 $\mathcal{N}(0, 1)$，于是 $\mathbb{P}(\max_{1 \le j \le n} |Z_j| \le M) = \mathbb{P}(|Z_1| \le M)^n \to 0$（$n \to \infty$），对全体有理对 $(p, q)$ 与 $M \in \mathbb{N}$ 取可数并即知轨道几乎必然不在任何非退化区间上满足 $1/2$-Hölder 连续。对于任意 $\alpha \in (1/2, 1]$ 的处处不局部 $\alpha$-Hölder 连续性（特别当 $\alpha = 1$ 即 Paley–Wiener–Zygmund 处处不可微性），取正整数 $m > (\alpha - 1/2)^{-1}$：若某点 $t_0 \in [0, 1)$ 满足局部 $\alpha$-Hölder 条件 $|B_t - B_{t_0}| \le M|t - t_0|^\alpha$，则对充分大 $n$，紧邻 $t_0$ 右侧的连续 $m$ 段长度为 $1/n$ 的网格区间 $I_k, \dots, I_{k+m-1}$ 上的增量均受限于 $C_{m,\alpha} M n^{-\alpha}$；然而单段独立增量落入该区间的概率至多为 $O(n^{1/2 - \alpha})$，$m$ 段同时满足的概率为 $O(n^{-m(\alpha - 1/2)})$，对全部 $n$ 个起点 $k$ 求并集界仍有总概率 $\le C n^{1 - m(\alpha - 1/2)} \to 0$（如 $\alpha = 1$ 取 $m = 3$ 即得 $O(n^{-1/2}) \to 0$），故几乎必然处处不局部 $\alpha$-Hölder 连续且处处不可微。 $\blacksquare$
 
 在独立平稳增量基础上，布朗运动具备精细的随机时不变性与强烈的空间维数依赖现象：
 
@@ -531,7 +531,7 @@ $$
 
 ### 21.4.1 Lyons 粗糙路径与路径 Signature 代数
 
-当驱动噪声不再是半鞅——例如长程相关分数布朗运动 $B^H$（Hurst 指数 $H \in (1/3, 1/2)$）——鞅论与 It\^o 等距便不再适用。古典 Young 积分定理指出：对 $X \in C^\alpha,\, Y \in C^\beta$，当 $\alpha + \beta > 1$ 时 Riemann–Stieltjes 积分 $(X, Y) \mapsto \int Y\,\mathrm{d} X$ 可连续定义，但当 $\alpha \le 1/2$（如布朗运动 $C^{1/2-\varepsilon}$）时，朴素路径积分一般不再能作为连续双线性映射延拓。Lyons 粗糙路径理论的核心思想在于：若希望受控微分方程 $\mathrm{d} Y_t = f(Y_t)\,\mathrm{d} X_t$ 的解映射 $X \mapsto Y$ 恢复**确定性连续性**，只需在 Hölder 指数 $\alpha \in (1/3, 1/2]$ 时为路径 $X$ **补充二阶迭代面积**。
+当驱动噪声不再是半鞅时——例如 Hurst 指数 $H \in (1/3, 1/2)$ 的反持续性负相关分数布朗运动 $B^H$，其轨道比布朗运动更粗糙，也不同于 $H \in (1/2, 1)$ 时的长程正相关情形——鞅论与 It\^o 等距便不再适用。古典 Young 积分定理指出：对 $X \in C^\alpha,\, Y \in C^\beta$，当 $\alpha + \beta > 1$ 时 Riemann–Stieltjes 积分 $(X, Y) \mapsto \int Y\,\mathrm{d} X$ 可连续定义，但当 $\alpha \le 1/2$（如布朗运动 $C^{1/2-\varepsilon}$）时，朴素路径积分一般不再能作为连续双线性映射延拓。Lyons 粗糙路径理论的核心思想在于：若希望受控微分方程 $\mathrm{d} Y_t = f(Y_t)\,\mathrm{d} X_t$ 的解映射 $X \mapsto Y$ 恢复**确定性连续性**，只需在 Hölder 指数 $\alpha \in (1/3, 1/2]$ 时为路径 $X$ **补充二阶迭代面积**。
 
 > [!NOTE] 定义 21.19（$\alpha$-粗糙路径与路径 Signature）
 > 1. 设 $\alpha \in (1/3, 1/2]$。称二元组 $\mathbf{X} = (X, \mathbb{X})$ 为 $\mathbb{R}^d$ 上的 **$\alpha$-粗糙路径**，若一阶增量 $X_{s,t} = X_t - X_s \in \mathbb{R}^d$ 与二阶张量场 $\mathbb{X}_{s,t} \in \mathbb{R}^d \otimes \mathbb{R}^d$（直观代表 $\int_s^t X_{s,u}\otimes\mathrm{d} X_u$）满足解析界 $|X_{s,t}| \lesssim |t-s|^\alpha$、$|\mathbb{X}_{s,t}| \lesssim |t-s|^{2\alpha}$，以及代数拼接律——**Chen 恒等式**：
@@ -545,7 +545,7 @@ $$
 > S(X)^{i_1, \dots, i_k}_{a,b} \coloneqq \int_{a < u_1 < \dots < u_k < b} \mathrm{d} X^{i_1}_{u_1} \cdots \mathrm{d} X^{i_k}_{u_k}.
 > $$
 
-在增强路径 $\mathbf{X} = (X, \mathbb{X})$ 上，对满足局域模型展开 $Y_t = Y_s + Y'_s X_{s,t} + O(|t-s|^{2\alpha})$ 的**受控粗糙路径** $(Y, Y')$，补偿 Riemann 和 $\sum (Y_{t_k} X_{t_k, t_{k+1}} + Y'_{t_k} \mathbb{X}_{t_k, t_{k+1}})$ 的相邻误差降至 $O(|t_{k+1}-t_k|^{3\alpha})$（因 $3\alpha > 1$ 而收敛），这正是 **Lyons 万有极限定理**的核心机制：It\^o 积分与 Stratonovich 积分的分野，在粗糙路径视角下不过是对同一条布朗轨道选取了两种相差 $\frac{1}{2}(t-s)I_d$ 的二阶提升 $\mathbb{B}^{\text{Strat}}_{s,t} = \mathbb{B}^{\text{Itô}}_{s,t} + \frac{1}{2}(t-s)I_d$（二者反对称 **Lévy 有向面积**完全相同）。
+在增强路径 $\mathbf{X} = (X, \mathbb{X})$ 上，对满足 Gubinelli 导数 $Y' \in C^\alpha$ 且具有局域展开 $Y_t = Y_s + Y'_s X_{s,t} + R^Y_{s,t}$ 及余项界 $|R^Y_{s,t}| = O(|t-s|^{2\alpha})$ 的**受控粗糙路径** $(Y, Y')$，结合 Chen 恒等式可得补偿局域近似 $\Xi_{s,t} \coloneqq Y_s X_{s,t} + Y'_s \mathbb{X}_{s,t}$ 的三点拼接误差为 $\Xi_{s,t} - \Xi_{s,u} - \Xi_{u,t} = -R^Y_{s,u} X_{u,t} - (Y'_u - Y'_s)\mathbb{X}_{u,t} = O(|t-s|^{3\alpha})$。因 $3\alpha > 1$，由缝合引理知补偿 Riemann 和 $\sum (Y_{t_k} X_{t_k, t_{k+1}} + Y'_{t_k} \mathbb{X}_{t_k, t_{k+1}})$ 必然收敛，这正是 **Lyons 万有极限定理**的核心机制：It\^o 积分与 Stratonovich 积分的分野，在粗糙路径视角下不过是对同一条布朗轨道选取了两种相差 $\frac{1}{2}(t-s)I_d$ 的二阶提升 $\mathbb{B}^{\text{Strat}}_{s,t} = \mathbb{B}^{\text{Itô}}_{s,t} + \frac{1}{2}(t-s)I_d$（二者反对称 **Lévy 有向面积**完全相同）。
 
 对于几何路径的 Signature，不仅满足张量乘法形式的 Chen 恒等式 $S(X)_{a,c} = S(X)_{a,b} \otimes S(X)_{b,c}$，还满足如下**洗牌积恒等式**（Shuffle Product）：对任意两个词 $I = (i_1,\dots,i_k)$ 与 $J = (j_1,\dots,j_m)$，
 
@@ -565,13 +565,22 @@ $$
 \mathrm{d} X_t = \bigl(A X_t + F(X_t)\bigr)\,\mathrm{d} t + B(X_t)\,\mathrm{d} W_t, \qquad X_0 = x_0 \in H, \tag{21.5}
 $$
 
-其中 $A : D(A) \subseteq H \to H$ 生成 $C_0$-半群 $\{S(t)\}_{t \ge 0}$。由于随机轨道通常不落入无界算子 $A$ 的定义域 $D(A)$，标准解概念是 **Da Prato–Zabczyk 温和解**（mild solution），即满足随机 Duhamel 积分方程的连续适应 $H$-值过程：
+其中 $A : D(A) \subseteq H \to H$ 生成 $C_0$-半群 $\{S(t)\}_{t \ge 0}$。由于随机轨道通常不落入无界算子 $A$ 的定义域 $D(A)$，标准解概念是 **Da Prato–Zabczyk 温和解**（mild solution），即满足随机 Duhamel 积分方程的适应 $H$-值过程：
 
 $$
 X_t = S(t)x_0 + \int_0^t S(t - s)F(X_s)\,\mathrm{d} s + \int_0^t S(t - s)B(X_s)\,\mathrm{d} W_s.
 $$
 
-当线性随机卷积 $W_A(t) \coloneqq \int_0^t S(t - s)\,\mathrm{d} W_s$ 满足 Hilbert–Schmidt 有限性条件 $\int_0^T \|S(s)Q^{1/2}\|_{\mathrm{HS}}^2\,\mathrm{d} s < \infty$，且非线性映射 $F, B$ 在 $H$ 上满足全局 Lipschitz 与线性增长条件时，照搬定理 21.11 的 Banach 不动点与 Bielecki 范数论证，即可证得 (21.5) 存在唯一连续 $H$-值温和解。
+当漂移项 $F$ 在 $H$ 上满足全局 Lipschitz 与线性增长条件，且合成噪声核 $S(s)B(x)Q^{1/2}$ 对某平方可积权函数 $\kappa \in L^2(0, T)$ 满足 Hilbert–Schmidt 界
+
+$$
+\begin{aligned}
+\bigl\|S(s)\bigl(B(x) - B(y)\bigr)Q^{1/2}\bigr\|_{\mathrm{HS}} &\le \kappa(s)\|x - y\|_H, \\
+  \bigl\|S(s)B(x)Q^{1/2}\bigr\|_{\mathrm{HS}} &\le \kappa(s)\bigl(1 + \|x\|_H\bigr)
+\end{aligned}
+$$
+
+时，在 $C([0, T]; L^2(\Omega; H))$ 中采用与定理 21.11 平行的 Banach 不动点与 Bielecki 范数论证，即可证得 (21.5) 存在唯一均方连续的温和解；特别在加性噪声 $B \equiv I$ 情形，上述核条件简化为线性随机卷积 $W_A(t) \coloneqq \int_0^t S(t - s)\,\mathrm{d} W_s$ 的有限性条件 $\int_0^T \|S(s)Q^{1/2}\|_{\mathrm{HS}}^2\,\mathrm{d} s < \infty$。需注意随机卷积的被积核显含终点时间 $t$，过程本身一般并非鞅，不能直接套用定理 21.11 中的 Doob 极大不等式；若进一步存在 $\alpha \in (0, 1/2)$ 满足加权条件 $\int_0^T s^{-2\alpha}\kappa(s)^2\,\mathrm{d} s < \infty$，则可借助 Da Prato–Kwapie\'n–Zabczyk 随机因子分解法将温和解提升为具有几乎必然连续轨道的 $H$-值过程。
 
 #### 例 21.20（随机热方程（SHE）与函数值解的维数临界 $d = 1$）
 

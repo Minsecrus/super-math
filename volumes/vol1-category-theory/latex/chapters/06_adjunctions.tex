@@ -115,7 +115,7 @@
     $\Set \rightleftarrows \Vect_k$ & 自由向量空间 $F(S)$ & 遗忘函子 $U$ & $\eta_S$: 嵌入基; $\varepsilon_V$: 形式线性组合求值 \\
     $\Set \rightleftarrows \Grp$ & 自由群 $F(S)$ & 遗忘函子 $U$ & $\eta_S$: 单字母词; $\varepsilon_G$: 词在群中相乘 \\
     $\Grp \rightleftarrows \Ab$ & 阿贝尔化 $G/[G,G]$ & 满包含 $i$ & $\eta_G$: 商投影; $\varepsilon_A$: 同构 $A^{\mathrm{ab}} \iso A$ \\
-    $\mathbf{MGraph} \rightleftarrows \Cat$ & 自由路径范畴 $P(G)$ & 底层有向图 $U$ & $\eta_G$: 嵌入 1-链; $\varepsilon_{\cat{D}}$: 执行箭头复合 \\
+    $\Grph \rightleftarrows \Cat$ & 自由路径范畴 $P(G)$ & 底层有向图 $U$ & $\eta_G$: 嵌入 1-链; $\varepsilon_{\cat{D}}$: 执行箭头复合 \\
     $\Set \rightleftarrows \Top$ & 离散拓扑 $D$ / 遗忘 $U$ & 遗忘 $U$ / 平凡拓扑 $I$ & 伴随三元组 $D \adj U \adj I$ \\
     $\Mon \rightleftarrows \Grp$ & 群完备化 $F$ / 包含 $U$ & 包含 $U$ / 可逆元群 $R$ & 伴随三元组 $F \adj U \adj R$ \\
     $[\cat{J}, \cat{C}] \rightleftarrows \cat{C}$ & 余极限 $\Colim_{\cat{J}}$ / 对角 $\Delta$ & 对角 $\Delta$ / 极限 $\lim_{\cat{J}}$ & 伴随三元组 $\Colim_{\cat{J}} \adj \Delta \adj \lim_{\cat{J}}$ \\
@@ -131,7 +131,7 @@
 \begin{example}[代数结构藏在余单位里：自由--遗忘与自由路径范畴]\label{ex:ch6-free-forget}
 \begin{enumerate}[leftmargin=1.8em]
   \item \textbf{向量空间 $\Vect_k \rightleftarrows \Set$}：对集合 $S$，自由空间 $F(S)$ 由形式线性组合 $\sum_{s\in S} \lambda_s s$ 组成。单位 $\eta_S : S \to UF(S)$ 将每个元素映为单个基向量 $1\cdot s$；余单位 $\varepsilon_V : FU(V) \to V$ 将 $V$ 中向量的\emph{形式}线性组合映至它在 $V$ 中的\emph{实际运算结果}——例如对 $V = \R$，形式表达式“$2\cdot 3 + 2\cdot 1$”与“$8$”在 $FU(\R)$ 中是两个完全不同的元素，而 $\varepsilon_{\R}(2\cdot 3 + 2\cdot 1) = 8$ 真正执行了线性运算。可见，余单位 $\varepsilon_V$ 本身正编码着 $V$ 之所以成为向量空间的代数结构（这将在第 7 章升级为“单子代数”理论）。
-  \item \textbf{有向多重图与小范畴 $P \adj U : \mathbf{MGraph} \rightleftarrows \Cat$}：遗忘函子 $U : \Cat \to \mathbf{MGraph}$ 忘掉恒等态射与复合律，只留下点与边。左伴随 $P(G)$（\textbf{自由路径范畴}）以 $G$ 的顶点为对象，以有限首尾相接边链 $(e_1, \dots, e_n)$（含长度为 0 的空链）为态射，以链拼接为复合。单位 $\eta_G : G \to UP(G)$ 把每条原始边 $e$ 嵌入为 1-链 $(e)$；余单位 $\varepsilon_{\cat{D}} : PU(\cat{D}) \to \cat{D}$ 把可复合态射链 $(f_1, \dots, f_n)$ 映为其在 $\cat{D}$ 中的真正复合 $f_n \circ \dots \circ f_1$。两条三角恒等式的验证十分直观：
+  \item \textbf{有向多重图与小范畴 $P \adj U : \Grph \rightleftarrows \Cat$}：遗忘函子 $U : \Cat \to \Grph$ 忘掉恒等态射与复合律，只留下点与边。左伴随 $P(G)$（\textbf{自由路径范畴}）以 $G$ 的顶点为对象，以有限首尾相接边链 $(e_1, \dots, e_n)$（含长度为 0 的空链）为态射，以链拼接为复合。单位 $\eta_G : G \to UP(G)$ 把每条原始边 $e$ 嵌入为 1-链 $(e)$；余单位 $\varepsilon_{\cat{D}} : PU(\cat{D}) \to \cat{D}$ 把可复合态射链 $(f_1, \dots, f_n)$ 映为其在 $\cat{D}$ 中的真正复合 $f_n \circ \dots \circ f_1$。两条三角恒等式的验证十分直观：
     \begin{itemize}[leftmargin=1.6em]
       \item $(\varepsilon_{P(G)} \circ P\eta_G)(e_1, \dots, e_n) = \varepsilon_{P(G)}\bigl(((e_1), \dots, (e_n))\bigr) = (e_1, \dots, e_n)$（把单边链拼回原链）；
       \item $(U\varepsilon_{\cat{D}} \circ \eta_{U\cat{D}})(f) = U\varepsilon_{\cat{D}}((f)) = f$（单箭头的平凡复合仍是自身）。

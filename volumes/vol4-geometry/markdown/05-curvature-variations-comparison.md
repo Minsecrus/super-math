@@ -3,7 +3,7 @@
 > [!TIP] 从局部弯曲到整体拓扑：四个标本的曲率指纹
 > 在前一章中，Levi-Civita 联络刻画了流形上向量沿曲线平行移动的一阶几何。若仅观察单条测地线，任何光滑 Riemann 流形在足够小的邻域内都几乎难以与欧氏空间区分；真正的几何信息藏在二阶近似之中——即向量沿微小闭合回路平行移动一周后的偏转，这正是 Riemann 曲率张量所度量的核心对象。
 >
-> 回到本卷的四类基准标本，曲率给出了它们截然不同的指纹：圆周 $S^1$ 是一维流形，不存在二维切平面，故内蕴曲率恒为零；平坦环面 $T^2 = {\mathbb{R}}^2/{\mathbb{Z}}^2$ 处处局部等距于欧氏平面，截面曲率 $K \equiv 0$，但整体上存在不可缩闭测地线；单位球面 $S^2$ 具有常正曲率 $K \equiv +1$，任何两条从北极出发的经线必在距离 $\pi$ 处的南极重新聚焦（共轭点），迫使空间有限且紧致；实射影空间 ${\mathbb{RP}}^n = S^n/\{\pm 1\}$ 继承了常正曲率 $K \equiv +1$，直径减半至 $\pi/2$，基本群为有限群 ${\mathbb{Z}}/2{\mathbb{Z}}$。本章将在统一的变分与比较框架下，系统揭示局部曲率如何控制极小曲面、测地线聚焦、完备性与体积增长，并最终锁定流形的整体拓扑。
+> 回到本卷的四类基准标本，曲率给出了它们截然不同的指纹：圆周 $S^1$ 是一维流形，不存在二维切平面，故内蕴曲率恒为零；平坦环面 $T^2 = {\mathbb{R}}^2/{\mathbb{Z}}^2$ 处处局部等距于欧氏平面，截面曲率 $K \equiv 0$，但整体上存在不可缩闭测地线；单位球面 $S^2$ 具有常正曲率 $K \equiv +1$，任何两条从北极出发的经线必在距离 $\pi$ 处的南极重新聚焦（共轭点），迫使空间有限且紧致；当 $n \ge 2$ 时，实射影空间 ${\mathbb{RP}}^n = S^n/\{\pm 1\}$ 继承了常正截面曲率 $K \equiv +1$，直径减半至 $\pi/2$，基本群为有限群 ${\mathbb{Z}}/2{\mathbb{Z}}$，而在一维退化情形下 ${\mathbb{RP}}^1 \cong S^1$ 是周长为 $\pi$ 的圆周，无二维切平面且基本群为无限循环群 ${\mathbb{Z}}$。本章将在统一的变分与比较框架下，系统揭示局部曲率如何控制极小曲面、测地线聚焦、完备性与体积增长，并最终锁定流形的整体拓扑。
 
 ## 5.1 曲率张量、Gauss–Codazzi 方程与极小曲面
 
@@ -256,20 +256,20 @@ $$
 > 若 $H \equiv 0$，称 $M^m$ 为**极小子流形**（当 $m=2$ 时称**极小曲面**，minimal surface）。对 ${\mathbb{R}}^3$ 中带单位法向 $\nu$ 的曲面，记标量平均曲率 $H_{\mathrm{sc}} = \frac{1}{2}(\kappa_1 + \kappa_2)$，则 $H = 2 H_{\mathrm{sc}}\nu$，极小性等价于 $\kappa_1 + \kappa_2 \equiv 0$，从而必有 $K = \kappa_1\kappa_2 = -\kappa_1^2 \le 0$。
 
 > [!IMPORTANT] 定理 5.8（面积的第一与第二变分公式）
-> 设 $F_s : M^m \to (\bar M, \bar g)$（$s \in (-\varepsilon, \varepsilon)$）是紧支集于 $M$ 内部的光滑单参数变分族，$F_0 = F$，变分向量场 $V = \left.\partial_s F_s\right|_{s=0}$。
+> 设 $F : M^m \to (\bar M, \bar g)$ 为浸入，$F_s : M^m \to (\bar M, \bar g)$（$s \in (-\varepsilon, \varepsilon)$）是紧支集于 $M$ 内部的光滑单参数变分族，$F_0 = F$，变分向量场为 $V = \left.\partial_s F_s\right|_{s=0}$。任取包含变分支集于其内部的紧致区域 $K \subset M$，定义有限的局部面积泛函 $\operatorname{Area}_K(F_s) \coloneqq \int_K \mathrm{d} V_{g_s}$；当 $M$ 紧致时可直接取 $K = M$。
 >
-> 1. **第一变分公式**：诱导面积泛函 $\operatorname{Area}(F_s) = \int_M \mathrm{d} V_{g_s}$ 满足
+> 1. **第一变分公式**：局部面积泛函的一阶导数与 $K$ 的选取无关，且满足
 >
 > $$
-> \left.\frac{\mathrm{d}}{\mathrm{d} s}\right|_{s=0} \operatorname{Area}(F_s) = -\int_M \langle V, H \rangle\,\mathrm{d} V_g. \tag{5.11}
+> \left.\frac{\mathrm{d}}{\mathrm{d} s}\right|_{s=0} \operatorname{Area}_K(F_s) = -\int_M \langle V, H \rangle\,\mathrm{d} V_g. \tag{5.11}
 > $$
 >
->   因而 $F$ 为面积泛函的临界点当且仅当 $M$ 是极小子流形（$H \equiv 0$）。
-> 2. **第二变分与稳定性算子**：设 $M^m \subset \bar M^{m+1}$ 是双侧极小超曲面（$H \equiv 0$），单位法向为 $\nu$，取法向变分 $V = \phi\nu$（$\phi \in C_c^\infty(M)$），则
+>   因而 $F$ 对一切内部紧支变分均为面积临界点，当且仅当 $M$ 是极小子流形（$H \equiv 0$）。
+> 2. **第二变分与稳定性算子**：设 $M^m \subset \bar M^{m+1}$ 是双侧极小超曲面（$H \equiv 0$），单位法向为 $\nu$，取支集落于 $K$ 内部的法向变分 $V = \phi\nu$（$\phi \in C_c^\infty(M)$），则
 >
 > $$
 > \begin{aligned}
-> \left.\frac{\mathrm{d}^2}{\mathrm{d} s^2}\right|_{s=0} \operatorname{Area}(F_s)
+> \left.\frac{\mathrm{d}^2}{\mathrm{d} s^2}\right|_{s=0} \operatorname{Area}_K(F_s)
 >   &= \int_M \Big(|\nabla\phi|^2 - \big(|\mathrm{I\!I}|^2 + \overline{\operatorname{Ric}}(\nu, \nu)\big)\phi^2\Big)\,\mathrm{d} V_g \\
 >   &= -\int_M \phi\, L\phi\,\mathrm{d} V_g,
 > \end{aligned} \tag{5.12}
@@ -290,12 +290,12 @@ $$
 = \big(\operatorname{div}_M(V^\top) - \langle V^\perp, H \rangle\big)\,\mathrm{d} V_g.
 $$
 
-因 $V$ 在 $M$ 内部紧支，由散度定理 $\int_M \operatorname{div}_M(V^\top)\,\mathrm{d} V_g = 0$，即证 (5.11)。
+因 $V$ 紧支于 $K$ 内部，由散度定理得 $\int_K \operatorname{div}_M(V^\top)\,\mathrm{d} V_g = 0$，且被积函数 $\langle V, H\rangle$ 在 $M\setminus K$ 上恒为零，积分区域可直接写作 $M$，即证 (5.11)。
 
-(2) 对法向测地变分 $F_s(x) = \exp^{\bar M}_{F(x)}(s\phi(x)\nu(x))$，满足 $\bar\nabla_V V = 0$。记 $g_s$ 的平均曲率标量 $h(s) = \langle H_s, \nu_s \rangle$，由 (1) 知 $\frac{\mathrm{d}}{\mathrm{d} s}\operatorname{Area}(F_s) = -\int_M \langle \partial_s F_s, H_s \rangle\,\mathrm{d} V_{g_s}$，再求导并在 $s=0$ 处利用 $H_0 = 0$ 得
+(2) 对法向测地变分 $F_s(x) = \exp^{\bar M}_{F(x)}(s\phi(x)\nu(x))$，满足 $\bar\nabla_V V = 0$。记 $g_s$ 的平均曲率标量 $h(s) = \langle H_s, \nu_s \rangle$，由 (1) 知 $\frac{\mathrm{d}}{\mathrm{d} s}\operatorname{Area}_K(F_s) = -\int_K \langle \partial_s F_s, H_s \rangle\,\mathrm{d} V_{g_s}$，再求导并在 $s=0$ 处利用 $H_0 = 0$ 与 $\operatorname{supp}\phi \subset K$ 得
 
 $$
-\left.\frac{\mathrm{d}^2}{\mathrm{d} s^2}\right|_{s=0} \operatorname{Area}(F_s) = -\int_M \phi\, (\partial_s h|_0)\,\mathrm{d} V_g.
+\left.\frac{\mathrm{d}^2}{\mathrm{d} s^2}\right|_{s=0} \operatorname{Area}_K(F_s) = -\int_M \phi\, (\partial_s h|_0)\,\mathrm{d} V_g.
 $$
 
 记 $e_i(s) = (F_s)_* e_i$，则 $\partial_s g_{ij}|_0 = -2\phi\langle S_\nu e_i, e_j \rangle$，由此 $\partial_s g^{ij}|_0 = +2\phi\langle S_\nu e_i, e_j \rangle$。再由 $\langle \nu_s, e_i(s) \rangle = 0$ 求导得 $\bar\nabla_V \nu|_0 = -\operatorname{grad}_M \phi$，从而计算第二基本形式分量的变分：
@@ -332,7 +332,7 @@ $$
 >     \frac{\bigl|(x - x_0)^\perp\bigr|^2}{|x - x_0|^{k+2}}\,\mathrm{d} V_\Sigma \ge 0. \tag{5.13}
 > $$
 >
-> 特别地，密度比 $r \mapsto r^{-k}\operatorname{Area}(\Sigma \cap B_r(x_0))$ 在 $(0, R)$ 上单调不减（即几乎处处有 $\frac{\mathrm{d}}{\mathrm{d} r}\bigl(r^{-k}A(r)\bigr) \ge 0$），且等号成立当且仅当 $\Sigma$ 是以 $x_0$ 为顶点的锥面。若 $x_0 \in \Sigma$，则对一切 $0 < r < R$ 恒有面积下界
+> 特别地，密度比 $r \mapsto r^{-k}\operatorname{Area}(\Sigma \cap B_r(x_0))$ 在 $(0, R)$ 上单调不减，即几乎处处有 $\frac{\mathrm{d}}{\mathrm{d} r}\bigl(r^{-k}A(r)\bigr) \ge 0$。对固定半径 $0 < \rho < r < R$，式 (5.13) 取等号当且仅当在球环 $B_r(x_0)\setminus\overline{B_\rho(x_0)}$ 上恒有 $(x - x_0)^\perp \equiv 0$，即 $\Sigma$ 在该球环内的非空部分是以 $x_0$ 为顶点的径向锥面；更进一步，密度比在整个区间 $(0, R)$ 上为正定常数当且仅当 $\Sigma \cap B_R(x_0)$ 是以 $x_0$ 为顶点的非空锥面，且当 $\Sigma$ 在全空间 ${\mathbb{R}}^N$ 中真浸入并使 $r^{-k}A(r)$ 在 $(0,\infty)$ 上为正定常数时，$\Sigma$ 整体即为以 $x_0$ 为顶点的锥面。若 $x_0 \in \Sigma$，则对一切 $0 < r < R$ 恒有面积下界
 >
 > $$
 > \operatorname{Area}\bigl(\Sigma \cap B_r(x_0)\bigr) \ge \alpha_k r^k, \tag{5.14}
@@ -370,7 +370,7 @@ $$
 \end{aligned}
 $$
 
-对 $t \in [\rho, r]$ 积分并反向应用余面积公式，即得式 (5.13)。等号成立迫使 $x^\perp \equiv 0$，即位置向量处处切于 $\Sigma$，从而 $\Sigma$ 为锥面。最后，若 $0 \in \Sigma$，由浸入的切平面近似得 $\lim_{\rho\to 0^+} \rho^{-k}A(\rho) = m(0)\,\alpha_k \ge \alpha_k$（$m(0)\ge 1$ 为原点处浸入重数），代入单调性立得式 (5.14)。 $\blacksquare$
+对 $t \in [\rho, r]$ 积分并反向应用余面积公式，即得式 (5.13)。对固定一对 $\rho < r$，等号成立当且仅当 $x^\perp \equiv 0$ 在 $\Sigma \cap (B_r \setminus \overline{B_\rho})$ 上处处成立，即位置向量在球环内处处切于 $\Sigma$，从而 $\Sigma$ 在该球环内的非空部分是以原点为顶点的径向锥面；若密度比在整段 $(0, R)$ 上为正定常数，则 $x^\perp \equiv 0$ 在 $\Sigma \cap (B_R \setminus \{0\})$ 上处处成立，结合真浸入性沿径向积分曲线向两端延拓即知 $\Sigma \cap B_R$ 是以原点为顶点的非空锥面，而当 $R = \infty$ 时整个 $\Sigma$ 即为锥面。最后，若 $0 \in \Sigma$，由浸入的切平面近似得 $\lim_{\rho\to 0^+} \rho^{-k}A(\rho) = m(0)\,\alpha_k \ge \alpha_k$（$m(0)\ge 1$ 为原点处浸入重数），代入单调性立得式 (5.14)。 $\blacksquare$
 
 > **注 5.11（Weierstrass–Enneper 表示、Bernstein 问题与 Simons 锥）**：
 极小曲面理论在二维与高维之间展现出深刻的结构分化：
@@ -382,7 +382,7 @@ X(z) = \operatorname{Re}\!\int_{z_0}^z
       \Bigl(\frac{1}{2}f(1 - g^2),\; \frac{i}{2}f(1 + g^2),\; fg\Bigr)\,\mathrm{d}\zeta.
 $$
 
-  在 ${\mathbb{C}}^*$ 上取 $(f, g) = (\zeta^{-2}, \zeta)$ 与 $(i\zeta^{-2}, \zeta)$ 分别给出例 5.9 中的悬链面与螺旋面；在 ${\mathbb{C}}$ 上取 $(f, g) = (1, \zeta)$ 则给出经典的 Enneper 极小曲面。
+  在非单连通域 ${\mathbb{C}}^*$ 上取 $(f, g) = (\zeta^{-2}, \zeta)$ 时，三个分量的实周期均为零，从而直接定义出例 5.9 中的单值悬链面；与之相对，取 $(f, g) = (i\zeta^{-2}, \zeta)$ 时，第三分量微分 $fg\,\mathrm{d}\zeta = i\zeta^{-1}\,\mathrm{d}\zeta$ 绕原点一周的实周期为 $\operatorname{Re}\oint_{|\zeta|=1} i\zeta^{-1}\,\mathrm{d}\zeta = -2\pi \neq 0$，因此积分在 ${\mathbb{C}}^*$ 上是多值的，必须经 $\zeta = e^w$ 提升至万有覆叠 ${\mathbb{C}}$，即在 ${\mathbb{C}}$ 上改取 $(f(w), g(w)) = (i e^{-w}, e^w)$，或限制在单连通割裂区域上，方可给出单值螺旋面。此外，在 ${\mathbb{C}}$ 上取 $(f, g) = (1, \zeta)$ 则给出经典的 Enneper 极小曲面。
 2. **Bernstein 定理与 Simons 锥（$n \ge 8$）**：考察定义于全空间 ${\mathbb{R}}^m$ 上的极小超曲面图像 $\Sigma = \{(x, u(x))\} \subset {\mathbb{R}}^{m+1}$，其满足极小曲面方程 $\operatorname{div}\bigl(\nabla u/\sqrt{1+|\nabla u|^2}\bigr) = 0$。**Bernstein 定理**（经 Bernstein、De Giorgi、Almgren 与 Simons 逐维建立）断言：当 $m \le 7$ 时，任何整体极小图像 $u : {\mathbb{R}}^m \to {\mathbb{R}}$ 必为仿射超平面。这一维数临界点的几何根源在于奇异极小锥的存在性：在 ${\mathbb{R}}^n$ 中，面积极小超曲面在 $n \le 7$ 时处处光滑；但当 $n = 8$ 时，七维的**Simons 锥**
   
 $$
@@ -583,7 +583,7 @@ $$
 在单位球面 $S^2$ 上，从北极出发沿大圆经线，正交 Jacobi 方程化为 $j''(t) + j(t) = 0$，解为 $j(t) = \sin t$，首个正零点为 $t_1 = \pi$（南极）。越过南极的大圆弧长度大于 $\pi$，正如定理 5.16 所断言，可在侧向扰动变短。
 
 > [!WARNING] 易错警示：割点与共轭点并不等同
-> 测地线停止极小化的时刻称为**割点**（cut point），其距离常严格小于首个共轭点距离。最简反例是圆周 $S^1$ 或平坦环面 $T^2$（$K \equiv 0$）：它们处处没有共轭点（$j(t) = t$ 无正零点），但由紧致性每条测地线都在有限时刻遇到割点：圆周 $S^1$ 上行进半周即与反向测地线相遇；平坦环面 $[0,1]^2/{\mathbb{Z}}^2$ 上沿水平方向行进 $t = 1/2$ 后即遇到另一条等长最短测地线，从而不再极小。另一典范例是实射影空间 ${\mathbb{RP}}^n$：共轭点距离为 $\pi$，而割点距离为 $\pi/2$。一般地，点 $\gamma(t_0)$ 为割点当且仅当以下两者至少其一发生：(1) $\gamma(t_0)$ 是 $\gamma(0)$ 沿 $\gamma$ 的首个共轭点；或 (2) 存在另一条不同的极小测地线连接 $\gamma(0)$ 与 $\gamma(t_0)$。
+> 测地线停止极小化的时刻称为**割点**（cut point），其距离常严格小于首个共轭点距离。最简反例是圆周 $S^1$ 或平坦环面 $T^2$（$K \equiv 0$）：它们处处没有共轭点（$j(t) = t$ 无正零点），但由紧致性每条测地线都在有限时刻遇到割点：圆周 $S^1$ 上行进半周即与反向测地线相遇；平坦环面 $[0,1]^2/{\mathbb{Z}}^2$ 上沿水平方向行进 $t = 1/2$ 后即遇到另一条等长最短测地线，从而不再极小。另一典范例是维数 $n \ge 2$ 的实射影空间 ${\mathbb{RP}}^n = S^n/\{\pm 1\}$：每条测地线的共轭点距离为 $\pi$，而割点距离仅为 $\pi/2$；相比之下，一维情形 ${\mathbb{RP}}^1 \cong S^1$ 是周长为 $\pi$ 的平坦圆周，处处无共轭点，割点距离同样为 $\pi/2$。一般地，在完备 Riemann 流形上，设单位速测地线 $\gamma$ 在 $[0, t_0]$ 上保持极小并实现距离 $d_g(\gamma(0), \gamma(t_0)) = t_0$，则点 $\gamma(t_0)$ 为割点当且仅当以下两者至少其一发生：(1) $\gamma(t_0)$ 是 $\gamma(0)$ 沿 $\gamma$ 的首个共轭点；或 (2) 存在另一条不同的极小测地线连接 $\gamma(0)$ 与 $\gamma(t_0)$。缺少“$\gamma|_{[0, t_0]}$ 为极小测地线”的前提时，上述充分性并不成立——正如在 $n \ge 2$ 的 ${\mathbb{RP}}^n$ 中，$\gamma(\pi)$ 虽为首个共轭点，但测地线早在 $t = \pi/2$ 处已失去极小性，故 $\gamma(\pi)$ 并非割点。
 
 ## 5.3 Hopf–Rinow 完备性、Bonnet–Myers 与 Bishop–Gromov
 
@@ -1028,7 +1028,7 @@ $$
 并推导法坐标下体积元展开式 $\sqrt{\det g_{ij}(x)} = 1 - \frac{1}{6}R_{ij}(0) x^i x^j + O(|x|^3)$。
 5. **5.5** **[挑战]**  **正 Ricci 曲率空间中极小超曲面的不稳定性。**
 (a) 设 $(\bar M^{m+1}, \bar g)$ 满足 $\overline{\operatorname{Ric}} > 0$，$M^m \subset \bar M^{m+1}$ 是闭的双侧极小超曲面（即存在整体单位法向量场；例如 $M$ 与 $\bar M$ 均可定向时）。利用面积第二变分公式 (5.12) 证明 $M^m$ 必然不稳定（存在 $\phi \in C^\infty(M)$ 使 $-\int_M \phi L\phi\,\mathrm{d} V_g < 0$）。
-(b) 对单位球面 $S^3$ 中的全测地赤道 $S^2 \subset S^3$，写出稳定性算子 $L = \Delta_{S^2} + 2$，利用球谐函数特征值 $\lambda_\ell = \ell(\ell+1)$（重数 $2\ell + 1$）确定该极小曲面的 Morse 指标（负特征值个数）与零度（$\operatorname{ker} L$ 维数），并给出零空间的几何解释。
+(b) 对单位球面 $S^3$ 中的全测地赤道 $S^2 \subset S^3$，写出稳定性算子 $L = \Delta_{S^2} + 2$ 与对应面积二阶变分二次型的自伴算子 $-L = -\Delta_{S^2} - 2$，利用 $-\Delta_{S^2}$ 的球谐函数特征值 $\lambda_\ell = \ell(\ell+1)$ 及其重数 $2\ell + 1$，计算 $-L$ 的负特征值总重数（即该极小曲面的 Morse 指标）与零度 $\dim\operatorname{ker} L$，并给出零空间的几何解释。
 6. **5.6** **[编程]**  **旋转椭球经线 Jacobi 场与 Sturm–Bonnet–Myers 界验证。**
 考虑旋转椭球 $M_a : x^2 + y^2 + z^2/a^2 = 1$，参数化为 $X(u, v) = (\sin u\cos v, \sin u\sin v, a\cos u)$。沿经线 $v = 0$，其弧长元为 $\mathrm{d} s = \sqrt{\cos^2 u + a^2\sin^2 u}\,\mathrm{d} u$，Gauss 曲率为 $K(u) = \frac{a^2}{(\cos^2 u + a^2\sin^2 u)^2}$。编写自包含 Python 代码：
 (a) 对扁椭球 $a = 0.7$、单位球面 $a = 1.0$、长椭球 $a = 1.5$，从赤道 $u(0) = \pi/2$ 出发沿经线数值联立积分 $u'(s) = E(u)^{-1/2}$ 与法向 Jacobi 方程 $j''(s) + K(u(s))j(s) = 0$（$j(0)=0, j'(0)=1$），定位首个共轭点距离 $s_{\mathrm{conj}}(a)$；

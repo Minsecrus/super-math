@@ -507,19 +507,19 @@ $$
 > $$
 
 > [!IMPORTANT] 定理 15.22（Hitchin–Simpson 非阿贝尔 Hodge 对应）
-> 在紧 Riemann 曲面 $\Sigma_g$（$g\ge 2$）上（以及一般紧致 Kähler 流形上满足 $c_1(E)=c_2(E)=0$ 的情形），以下三类对象的等价类之间存在典范一一对应（模空间的实解析微分同胚）：
+> 设 $\Sigma_g$ 为亏格 $g\ge 2$ 的紧 Riemann 曲面，在秩 $r$ 复向量丛 $E\to\Sigma_g$ 上，以下三类对象的等价类之间存在典范一一对应，它在全模空间上诱导同胚，并在稳定 Higgs 丛与不可约平坦联络构成的光滑开轨迹上升级为实解析微分同胚；该对应亦推广至一般紧致 Kähler 流形上满足 $c_1(E)=c_2(E)=0$ 的情形：
 >
 > 1. 零度多稳定 Higgs 丛 $(E,\Phi)$；
 > 2. Hitchin 方程 (15.21) 的解 $(A,\Phi)$ 模去酉规范变换；
 > 3. $E$ 上的完全可约平坦 $\mathrm{GL}_r({\mathbb{C}})$-联络 $\nabla \coloneqq \mathrm{d}_A + \Phi + \Phi^{*_h}$（等价于基本群的半单复表示 $\rho\colon\pi_1(\Sigma_g)\to\mathrm{GL}_r({\mathbb{C}})$）。
 
-在 $\Sigma_g$ 上直接展开得 $\nabla^2 = (F_A + [\Phi,\Phi^{*_h}]) + (\mathrm{d}'_A\Phi^{*_h} + \bar{\partial}_A\Phi)$；结合调和度规条件 $\mathrm{d}_A^*(\Phi+\Phi^{*_h})=0$（等价于 $\mathrm{d}'_A\Phi^{*_h}-\bar{\partial}_A\Phi=0$），即见 Hitchin 方程等价于 $\nabla$ 平坦且度规 $h$ 调和（特别地，由 $\bar{\partial}_A\Phi=0$ 取共轭立得 $\mathrm{d}'_A\Phi^{*_h}=0$，故 Hitchin 解必给出平坦联络）。进一步，取 Higgs 场特征多项式系数诱导出**Hitchin 纤维化** $\mathcal{M}_{\mathrm{Higgs}} \to \bigoplus_{j=1}^r H^0(\Sigma_g, K_{\Sigma_g}^{\otimes j})$，赋予 Higgs 丛模空间以超 Kähler 度规与代数完全可积系统结构，将规范场论、辛几何与表示簇深层融为一体。
+在 $\Sigma_g$ 上直接展开得 $\nabla^2 = (F_A + [\Phi,\Phi^{*_h}]) + (\mathrm{d}'_A\Phi^{*_h} + \bar{\partial}_A\Phi)$；结合调和度规条件 $\mathrm{d}_A^*(\Phi+\Phi^{*_h})=0$（等价于 $\mathrm{d}'_A\Phi^{*_h}-\bar{\partial}_A\Phi=0$），即见 Hitchin 方程等价于 $\nabla$ 平坦且度规 $h$ 调和（特别地，由 $\bar{\partial}_A\Phi=0$ 取共轭立得 $\mathrm{d}'_A\Phi^{*_h}=0$，故 Hitchin 解必给出平坦联络）。进一步，取 Higgs 场特征多项式系数诱导出**Hitchin 纤维化** $\mathcal{M}_{\mathrm{Higgs}} \to \bigoplus_{j=1}^r H^0(\Sigma_g, K_{\Sigma_g}^{\otimes j})$。由于零度高秩模空间在严格多稳定对象处存在奇点，光滑超 Kähler 度规与代数完全可积系统结构定义于稳定 Higgs 丛构成的光滑开轨迹之上；若转而考察秩 $r$ 与度数 $d$ 互素的扭曲模空间，则一切半稳定对象皆稳定，整个模空间皆为光滑超 Kähler 流形。这一结构将规范场论、辛几何与表示簇深层融为一体。
 
 > [!NOTE] 无坐标整体观、局部规范势与跨章贯通
 > 主丛联络展现了一个贯通全卷的双重框架：
 >
 > - **无坐标 vs.\ 坐标**：在总空间 $P$ 上，联络 $\omega$ 与曲率 $\Omega = \mathrm{d}\omega + \frac{1}{2}[\omega\wedge\omega]$ 均为整体对象，Bianchi 恒等式 $D\Omega=0$ 仅是三行代数推论；在底流形 $M$ 上，局部势 $A_\alpha$ 便于直接计算，但需在交叠上附带非齐次项 $g_{\alpha\beta}^{-1}\mathrm{d} g_{\alpha\beta}$。
-> - **跨章桥梁**：当 $G=\mathrm{SO}(n)$ 且 $P=F_{\mathrm{SO}}(M)$，主丛联络回归第 4 章 Levi-Civita 联络；当曲率代入不变多项式，第 16 章的 Chern–Weil 理论便从曲率提取出与联络无关的拓扑示性类（如式 (15.17) 中的整数荷 $k$）；而瞬子方程 $F_A^+ = 0$ 的线性化椭圆复形（习题 15.5）的指标可借助第 19 章的 Atiyah–Singer 指标定理算出，给出 Donaldson 模空间的期望维数（$G = \mathrm{SU}(2)$ 时为 $8c_2(P) - 3(1 - b_1 + b_2^+)$）。
+> - **跨章桥梁**：当 $G=\mathrm{SO}(n)$ 且 $P=F_{\mathrm{SO}}(M)$ 时，一般主丛联络对应第 4 章的度规相容联络，而唯一满足无挠条件 $\Theta = \mathrm{d}\theta + \omega\wedge\theta = 0$ 的主丛联络正回归为 Levi-Civita 联络；当曲率代入不变多项式，第 16 章的 Chern–Weil 理论便从曲率提取出与联络无关的拓扑示性类（如式 (15.17) 中的整数荷 $k$）；而瞬子方程 $F_A^+ = 0$ 的线性化椭圆复形（习题 15.5）的指标可借助第 19 章的 Atiyah–Singer 指标定理算出，给出 Donaldson 模空间的期望维数（$G = \mathrm{SU}(2)$ 时为 $8c_2(P) - 3(1 - b_1 + b_2^+)$）。
 
 ## 15.4 几何镜像：二维非阿贝尔 $\mathrm{SU}(2)$ 格点规范场与 Wilson 作用量
 
@@ -648,5 +648,5 @@ for N in [8, 16, 32, 64]:
 4. **15.4** **[进阶]**  证明在定向四维黎曼流形 $(M^4, g)$ 上，对任意正光滑函数 $e^{2f}$，共形度量 $\tilde g = e^{2f}g$ 诱导的 Hodge 星算子在 2-形式上满足 $\tilde * = *$；由此推出 Yang–Mills 泛函 $\mathcal{YM}(A)$ 及瞬子方程 $F_A = \pm *F_A$ 在四维共形变换下严格不变，并利用球极投影说明例 15.19 中的 BPST 1-瞬子在标准圆球面 $S^4$ 上亦为光滑自对偶瞬子。
 5. **15.5** **[挑战]**  设 $(M^4, g)$ 为闭定向四维黎曼流形，$A\in\mathcal{A}(P)$ 为反自对偶瞬子（$F_A^+ = 0$）。定义线性化算子 $\mathrm{d}_A^+\colon \Omega^1(M;\operatorname{Ad} P)\to \Omega^2_+(M;\operatorname{Ad} P)$ 为 $\mathrm{d}_A^+ a \coloneqq (\mathrm{d}_A a)^+ = \frac{1}{2}(1+*)\mathrm{d}_A a$。证明：
   (a) $\mathrm{d}_A^+ a = 0$ 恰是 $F_{A+ta}^+ = 0$ 在 $t=0$ 处的一阶线性化方程；
-  (b) $\Omega^0(M;\operatorname{Ad} P) \xrightarrow{\mathrm{d}_A} \Omega^1(M;\operatorname{Ad} P) \xrightarrow{\mathrm{d}_A^+} \Omega^2_+(M;\operatorname{Ad} P)$ 构成复形（即 $\mathrm{d}_A^+\circ \mathrm{d}_A = 0$），且 $H^1_A \coloneqq \ker\mathrm{d}_A^+ / \operatorname{im}\mathrm{d}_A$ 对应瞬子模空间在 $[A]$ 处的切空间。
+  (b) $\Omega^0(M;\operatorname{Ad} P) \xrightarrow{\mathrm{d}_A} \Omega^1(M;\operatorname{Ad} P) \xrightarrow{\mathrm{d}_A^+} \Omega^2_+(M;\operatorname{Ad} P)$ 构成椭圆上链复形，即 $\mathrm{d}_A^+\circ \mathrm{d}_A = 0$；并说明当 $A$ 不可约且无障碍——即 $H^0_A \coloneqq \ker\mathrm{d}_A = 0$ 且 $H^2_A \coloneqq \operatorname{coker}\mathrm{d}_A^+ = 0$——时，商空间 $H^1_A \coloneqq \ker\mathrm{d}_A^+ / \operatorname{im}\mathrm{d}_A$ 恰为瞬子模空间 $\mathcal{M}_{\mathrm{ASD}}$ 在光滑正则点 $[A]$ 处的切空间。
 6. **15.6** **[编程]**  编写纯 `numpy`/`scipy` 程序数值验证例 15.19 中 ${\mathbb{R}}^4$ 上 BPST 1-瞬子（$\lambda = 1$）的性质：(a) 用中心有限差分计算非阿贝尔曲率 $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu + [A_\mu, A_\nu]$，在采样点验证自对偶误差 $\|F - *F\|_\infty < 10^{-8}$ 及与解析模方 $48/(r^2+1)^4$ 的吻合度，同时对比删去 $[A_\mu, A_\nu]$ 后自对偶性的破坏；(b) 利用 $\mathrm{SO}(4)$ 径向对称性与 `scipy.integrate.quad` 数值积分计算 $\mathcal{YM}(A)$ 与拓扑荷 $k = -\frac{1}{8\pi^2}\int_{{\mathbb{R}}^4}\operatorname{tr}(F\wedge F)$，验证 $\mathcal{YM}(A) = 4\pi^2$ 与 $k = 1$（误差 $< 10^{-8}$）。

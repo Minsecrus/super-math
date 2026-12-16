@@ -28,10 +28,10 @@ flowchart LR
     n1_0 -.->|"\chi_m"| n1_1
 ```
 
-注意在任意带终对象 $1$ 的范畴中，任何从 $1$ 出发的态射都是单态射，且单态射沿任意态射的拉回仍是单态射。因此拉回操作 $\chi \mapsto \chi^*(\mathrm{true})$ 给出了态射集 $\operatorname{Hom}_{\mathcal{E}}(X, \Omega)$ 与 $X$ 的子对象集合 $\operatorname{Sub}_{\mathcal{E}}(X)$（即切片范畴 $\mathcal{E}/X$ 中单态射的同构类）之间的自然对应。
+注意在任意带终对象 $1$ 的范畴中，任何从 $1$ 出发的态射都是单态射，且单态射的拉回一旦存在必仍为单态射。因此，只要 $\mathcal{E}$ 中任意态射 $\chi : X \to \Omega$ 沿 $\mathrm{true} : 1 \to \Omega$ 的拉回皆存在，拉回操作 $\chi \mapsto \chi^*(\mathrm{true})$ 便给出 $X \to \Omega$ 的态射与 $X$ 的子对象之间的一一对应，其中子对象指切片范畴 $\mathcal{E}/X$ 中单态射的同构类。当 $\mathcal{E}$ 具备全部拉回、局部小且良幂时，这一对应便可严格表述为如下米田刻画：
 
 > [!IMPORTANT] 命题 11.2（子对象分类子的米田刻画）
-> 设 $\mathcal{E}$ 具有拉回与终对象 $1$ 且良幂（每个 $\operatorname{Sub}_{\mathcal{E}}(X)$ 为集合）。记拉回诱导的逆变子对象函子为 $\operatorname{Sub}_{\mathcal{E}} : \mathcal{E}^{\mathrm{op}} \to \mathbf{Set}$。则 $\mathcal{E}$ 存在子对象分类子 $(\Omega, \mathrm{true})$，当且仅当函子 $\operatorname{Sub}_{\mathcal{E}}$ 是**可表函子**，即存在自然同构
+> 设 $\mathcal{E}$ 为局部小范畴，具有拉回与终对象 $1$ 且良幂（每个 $\operatorname{Sub}_{\mathcal{E}}(X)$ 为集合）。记拉回诱导的逆变子对象函子为 $\operatorname{Sub}_{\mathcal{E}} : \mathcal{E}^{\mathrm{op}} \to \mathbf{Set}$。则 $\mathcal{E}$ 存在子对象分类子 $(\Omega, \mathrm{true})$，当且仅当函子 $\operatorname{Sub}_{\mathcal{E}}$ 是**可表函子**，即存在自然同构
 >
 > $$
 > \operatorname{Sub}_{\mathcal{E}}(X) \cong \operatorname{Hom}_{\mathcal{E}}(X, \Omega) \qquad (\text{关于 } X \in \mathcal{E} \text{ 自然}).
@@ -110,13 +110,13 @@ $$
 
   直观地说，$\chi_A(x)$ 精确记录了“沿着哪些态射 $f$ 限制后，截面 $x$ 会落入子预层 $A$ 中”。显然 $x \in A(c) \iff \mathrm{id}_c \in (\chi_A)_c(x) \iff (\chi_A)_c(x) = t_c = \mathrm{true}_c(*)$，这恰好等价于 $A$ 是 $\mathrm{true} : 1 \to \Omega$ 沿 $\chi_A$ 的拉回；自然性与唯一性均可逐点直接核验（亦可不借 $\Omega$ 的可表性，直接由 $\mathbf{Set}$ 中余极限逐点拉回稳定且有效得到 $\operatorname{Sub}(\operatorname{colim} D) \cong \lim \operatorname{Sub}(D)$，再结合 $F$ 是可表预层的余极限推出）。 $\blacksquare$
 
-#### 例 11.8（四大预层 Topos 与有向图分类子 $\Omega_{\mathbf{Grph}}$）
+#### 例 11.8（四大预层 Topos 与有向多重图分类子 $\Omega_{\mathbf{Grph}}$）
 
   
 - $\mathcal{C} = \mathbf{1}$（单对象平凡范畴）：$\widehat{\mathbf{1}} \cong \mathbf{Set}$，$\Omega(*) = \{\emptyset, \{\mathrm{id}_*\}\} = 2$，回归经典二值集合宇宙；类似地，有限集合范畴 $\mathbf{FinSet}$ 也是初等 Topos（但非完备）。
 - $\mathcal{C} = I$（离散集合）：$\widehat{I} = \mathbf{Set}^I$（$I$-指标集族），$\Omega$ 为常值族 $(2)_{i \in I}$。特别地 $\mathbf{Set}^{\mathbb{N}}$ 可视为随离散时间演化的集合。
 - $\mathcal{C} = BG$（群 $G$ 视为单对象范畴）：$\widehat{BG} \simeq G\text{-}\mathbf{Set}$（$G$-作用集合），因每个态射可逆，筛只有空筛与全筛，$\Omega = 2$（带平凡 $G$-作用）。但若换成非群幺半群 $M$（如时间流逝 $(\mathbb{N}, +, 0)$），筛就对应 $M$ 的右理想，于是真值不再只有两个。
-- **有向图范畴 $\mathbf{Grph} = [\mathbf{ArShp}^{\mathrm{op}}, \mathbf{Set}]$**：底范畴 $\mathbf{ArShp}$ 有两个对象 $V, E$ 与两个平行箭头 $s, t : V \rightrightarrows E$。计算筛立得 $\Omega_{\mathbf{Grph}}(V)$ 有 $2$ 个顶点（真/假：顶点是否在子图 $H$ 内），而 $\Omega_{\mathbf{Grph}}(E)$ 有 **$5$ 条边**。因为一条边 $e$ 若在 $H$ 中，其源与靶必在 $H$ 中，记作 $(V, V; A)$；若 $e$ 不在 $H$ 中，仍需区分四种部分成立情形：源在靶在 $(V,V;0)$、仅源在 $(V,0;0)$、仅靶在 $(0,V;0)$、皆不在 $(0,0;0)$。可见在图 Topos 中，真值分裂为五级。
+- **有向多重图范畴 $\mathbf{Grph} = [\mathbf{Par}^{\mathrm{op}}, \mathbf{Set}]$**：底范畴 $\mathbf{Par}$（即第 4 章引入的平行箭头范畴）有两个对象 $V, E$ 与两个平行箭头 $s, t : V \rightrightarrows E$。计算筛立得 $\Omega_{\mathbf{Grph}}(V)$ 有 $2$ 个顶点（真/假：顶点是否在子图 $H$ 内），而 $\Omega_{\mathbf{Grph}}(E)$ 有 **$5$ 条边**。因为一条边 $e$ 若在 $H$ 中，其源与靶必在 $H$ 中，记作 $(V, V; A)$；若 $e$ 不在 $H$ 中，仍需区分四种部分成立情形：源在靶在 $(V,V;0)$、仅源在 $(V,0;0)$、仅靶在 $(0,V;0)$、皆不在 $(0,0;0)$。可见在图 Topos 中，真值分裂为五级。
 
 ## 11.2 从预层到层与 Grothendieck Topos
 
@@ -413,23 +413,29 @@ instance Heyting SierpOpen where
   **TypeScript 实现**（一般有限拓扑的 Heyting 运算与层粘合函数）：
 
 ```typescript
-// 用 bitmask 表示有限集上的开子集
+// 用 bigint 位掩码表示任意有限集上的开子集
 class FiniteTopologyHeyting {
-  constructor(readonly opens: number[], readonly whole: number) {}
+  readonly opens: readonly bigint[];
+  readonly whole: bigint;
 
-  meet(u: number, v: number): number { return u & v; }
-  join(u: number, v: number): number { return u | v; }
+  constructor(opens: readonly bigint[], whole: bigint) {
+    this.opens = opens;
+    this.whole = whole;
+  }
 
-  // U => V = 并集 { R in Open | (R \& U) subseteq V }
-  implies(u: number, v: number): number {
-    let acc = 0;
+  meet(u: bigint, v: bigint): bigint { return u & v; }
+  join(u: bigint, v: bigint): bigint { return u | v; }
+
+  // U => V = 并集 { R in Open | (R \& U) <= V }
+  implies(u: bigint, v: bigint): bigint {
+    let acc = 0n;
     for (const r of this.opens) {
-      if (((r & u) & ~v) === 0) acc |= r;
+      if (((r & u) & v) === (r & u)) acc |= r;
     }
     return acc;
   }
 
-  not(u: number): number { return this.implies(u, 0); }
+  not(u: bigint): bigint { return this.implies(u, 0n); }
 }
 
 // 离散有限空间上的函数截面层: 校验重叠相容性并执行唯一粘合

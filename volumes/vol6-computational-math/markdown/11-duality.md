@@ -308,7 +308,7 @@ $$
 >   f_1(x,y) = \frac{x^2}{y} \le 0.
 > $$
 >
-> 函数 $f_0$ 显然凸，而 $f_1(x,y)=x^2/y$ 的 Hessian 矩阵为 $\frac{2}{y^3}\binom{y}{-x}\binom{y}{-x}^T\succeq 0$，故在开凸集 $\mathcal{D}$ 上严格为凸问题。然而对一切 $(x,y)\in\mathcal{D}$ 皆有 $x^2/y\ge 0$，不存在严格可行点（Slater 条件失效）。可行集为 $\{(0,y):y>0\}$，因而原始最优值为 $p^* = e^0 = \mathbf{1}$。
+> 函数 $f_0$ 显然为凸函数，而 $f_1(x,y)=x^2/y$ 的 Hessian 矩阵为 $\frac{2}{y^3}\binom{y}{-x}\binom{y}{-x}^T\succeq 0$，故该问题在开凸集 $\mathcal{D}$ 上确为凸规划问题，尽管目标与约束函数均非严格凸。然而对一切 $(x,y)\in\mathcal{D}$ 皆有 $x^2/y\ge 0$，不存在严格可行点（Slater 条件失效）。可行集为 $\{(0,y):y>0\}$，因而原始最优值为 $p^* = e^0 = \mathbf{1}$。
 >
 > 反观其 Lagrange 对偶函数：对任意 $\lambda\ge 0$，
 >
@@ -423,12 +423,12 @@ $$
 >
 > 称 $\phi$ 为**$\nu$-自协调障碍函数**。典型实例包括：非负象限 ${\mathbb{R}}^n_{++}$ 上的 $\phi(x)=-\sum_{i=1}^n\log x_i$（$\nu=n$），以及正定锥 $\mathbb{S}^n_{++}$ 上的 $\phi(X)=-\log\det X$（$\nu=n$）。
 >
-> 给定障碍参数 $t>0$（或对偶尺度 $\mu=1/t>0$），线性目标 $c^T x$ 的**中心路径**定义为极小点轨迹 $x^*(t)\coloneqq\operatorname*{arg\,min}\{t c^T x + \phi(x) : Ax=b,\, x\in\Omega\}$。
+> 设可行域 $\mathcal{F}\coloneqq\{x\in\overline{\Omega}: Ax=b\}$ 具有严格内点 $\mathcal{F}\cap\Omega\neq\emptyset$，且 $\mathcal{F}$ 有界或障碍目标 $t c^T x + \phi(x)$ 在 $\mathcal{F}\cap\Omega$ 上严格凸并强制——例如在标准形 LP 与 SDP 中同时满足原始与对偶严格可行时即自动成立。此时对任意障碍参数 $t>0$ 及对应对偶尺度 $\mu=1/t>0$，子问题存在唯一极小点 $x^*(t)\coloneqq\operatorname*{arg\,min}\{t c^T x + \phi(x) : Ax=b,\, x\in\Omega\}$，其随 $t$ 变化描出的光滑轨迹称为线性目标 $c^T x$ 的**中心路径**。
 
 自协调条件 (11.9) 的核心性质在于*仿射不变性*：在任意可逆线性变换下，三阶导数与二阶导数的 $3/2$ 次幂之比保持不变，从而保证 Newton 法的局部收敛邻域不依赖问题的欧氏条件数。
 
 > [!IMPORTANT] 命题 11.17（中心路径对偶间隙与内点法多项式复杂度）
-> 设 $\phi$ 为凸可行域 $\mathcal{F}=\{x\in\overline{\Omega}: Ax=b\}$ 上的 $\nu$-自协调对数障碍（满足 $\langle \nabla\phi(x), z-x\rangle \le \nu$ 对一切 $x\in\Omega, z\in\mathcal{F}$；特别地对 LP 的 $\phi(x)=-\sum_{i=1}^n\log x_i$ 与 SDP 的 $\phi(X)=-\log\det X$ 精确成立）。则：
+> 设 $\phi$ 为凸可行域 $\mathcal{F}=\{x\in\overline{\Omega}: Ax=b\}$ 上的 $\nu$-自协调对数障碍，对一切 $x\in\Omega$ 与 $z\in\mathcal{F}$ 满足 $\langle \nabla\phi(x), z-x\rangle \le \nu$，这一不等式对 LP 的 $\phi(x)=-\sum_{i=1}^n\log x_i$ 与 SDP 的 $\phi(X)=-\log\det X$ 精确成立。进一步假设 $\mathcal{F}\cap\Omega\neq\emptyset$ 且 $\mathcal{F}$ 有界，或者满足原始与对偶严格可行以保证对每个 $t>0$ 中心路径点 $x^*(t)\in\Omega$ 唯一存在且 $\nabla^2\phi(x)$ 在 $\ker A$ 上正定。则：
 >
 > 1. **精确对偶间隙界**：中心路径点 $x^*(t)$ 满足
 >
@@ -722,7 +722,7 @@ Exact=12 GW_best=12 GW_mean=11.00 ratio=0.8798
 
 1. **11.1** **[基础]**  设 $1\le p\le\infty$ 且 $\frac{1}{p}+\frac{1}{q}=1$。计算范数函数 $f(x)=\|x\|_p$ 的 Fenchel 共轭 $f^*(s)$ 与原点次微分 $\partial f(0)$；再求二次函数 $h(x)=\frac{1}{2}\|x\|_2^2$ 的共轭 $h^*(s)$ 及其 Fenchel–Young 取等条件。
 2. **11.2** **[基础]**  对标量正则项 $f(x)=\lambda|x|$（$\lambda>0$）与参数 $\tau>0$，显式求出其近端映射 $\operatorname{prox}_{\tau f}(x)$ 与 Moreau 包络 $e_\tau f(x)$（Huber 损失），并直接验证 Moreau 分解恒等式 (11.4) 与梯度公式 $\nabla e_\tau f(x)=\frac{1}{\tau}(x-\operatorname{prox}_{\tau f}(x))$。
-3. **11.3** **[进阶]**  设 $A\in\{-1,0,+1\}^{m\times n}$ 为有向图的顶点-边关联矩阵（每列恰含一个 $+1$ 与一个 $-1$，其余为 $0$）。用对子阵阶数的数学归纳法证明 $A$ 全幺模，并结合定理 11.20 说明整数供给下的最小费用网络流 LP 松弛必有整数最优解。
+3. **11.3** **[进阶]**  设 $A\in\{-1,0,+1\}^{m\times n}$ 为有向图的顶点-边关联矩阵，即每列恰含一个 $+1$ 与一个 $-1$、其余元素均为 $0$。用对子阵阶数的数学归纳法证明 $A$ 全幺模；再结合定理 11.20 说明，只要带有整数供给向量 $b\in{\mathbb{Z}}^m$ 与整数容量上界 $u\in{\mathbb{Z}}_+^n$ 的最小费用网络流线性规划 $\min\{c^T x : Ax=b,\, 0\le x\le u\}$ 存在可行解，其最优解中必包含精确的整数流。
 4. **11.4** **[进阶]**  设纯整数规划的最优松弛单纯形表包含一行 $x_B + \sum_{j\in N} a_j x_j = b$（所有变量非负整数且 $b\notin{\mathbb{Z}}$）。严格证明 Gomory 割 (11.11) 对一切可行整数解成立且排除当前分数基本可行解，并对具体约束行 $x_1 + \frac{5}{4}x_3 - \frac{2}{3}x_4 = \frac{7}{4}$ 写出显式割平面。
 5. **11.5** **[挑战]**  考察一维凸规划 $\min_{x\in{\mathbb{R}}} x$，约束 $x^2\le 0$。求其原始最优值 $p^*$、Lagrange 对偶函数 $g(\lambda)$ 与对偶最优值 $d^*$，证明该问题虽然强对偶成立（$p^*=d^*$）却不存在任何有限 KKT 乘子 $\lambda^*\ge 0$，并与正文中 Slater 失效导致 $p^*>d^*$ 的反例比较机制差异。
 6. **11.6** **[编程]**  编写自包含 Python 程序实现两项验证：（a）对奇环 $C_5$ 与偶环 $C_6$ 顶点覆盖问题，计算关联阵行列式 $|\det A_n|$、LP 松弛最优值、穷举 $\{0,1\}^n$ 所得精确整数最优值以及加入 Chv\'atal–Gomory 割 $\sum x_i\ge\lceil n/2\rceil$ 后的松弛值；（b）在例 11.7 的标量与多维 Lasso 问题上，由原始残差缩放构造对偶可行点并检验原始-对偶间隙严格控制真值误差。

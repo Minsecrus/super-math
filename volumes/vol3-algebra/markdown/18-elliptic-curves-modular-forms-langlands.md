@@ -190,7 +190,7 @@ $$
 
 复乘理论把第 11.3 节的抽象类域论具体化为显式生成元（**Kronecker 青春之梦**）：对有理数域 ${\mathbb{Q}}$，最大阿贝尔扩张 ${\mathbb{Q}}^{\mathrm{ab}}$ 由指数函数 $e^{2\pi i z}$ 的挠值 $\zeta_n$ 生成；对虚二次域 $K$，**复乘主定理**（陈述）断言：若复椭圆曲线 $E$ 的自同态环为极大整数环 ${\mathcal{O}}_K$，则 $j(E)$ 是代数整数，且 $K(j(E))$ 恰为 $K$ 的 Hilbert 类域 $H_K$（第 11.3 节）；进一步添加 $E$ 的挠点经 Weber 函数的坐标，即可生成 $K$ 的全部射线类域，从而构造出 $K^{\mathrm{ab}}$。例如 $h_K = 1$ 的九个虚二次域（第 11.4 节）对应九个有理整数 $j$-不变量（如 $K = {\mathbb{Q}}(\sqrt{-163})$ 对应 $j\bigl(\frac{1 + \sqrt{-163}}{2}\bigr) = -640320^3$）。
 
-另一方面，当曲线亏格 $g \ge 2$ 时，其有理点行为与 $g = 0$（空或同构于 ${\mathbb{P}}^1$）及 $g = 1$（有限生成阿贝尔群，秩可为正）截然不同：
+另一方面，当数域 $K$ 上光滑射影曲线 $C$ 的亏格 $g \ge 2$ 时，其有理点行为与低亏格情形截然不同：亏格 $g = 0$ 时 $C(K)$ 或为空集，或令 $C \cong {\mathbb{P}}^1_K$ 而含无穷多有理点；亏格 $g = 1$ 时 $C(K)$ 同样可能为空，正如前文的 Selmer 曲线 $3x^3 + 4y^3 + 5z^3 = 0$，仅在 $C(K)$ 非空并选定基点使其成为椭圆曲线后，$C(K)$ 才构成秩可为正的有限生成阿贝尔群。对于 $g \ge 2$，情形则由以下定理刻画：
 
 > [!IMPORTANT] 定理 18.19（Faltings 定理 / Mordell 猜想，陈述）
 > 设 $C$ 为数域 $K$ 上亏格 $g \ge 2$ 的光滑射影曲线。则 $K$-有理点集 $C(K)$ 是有限集。
@@ -386,7 +386,7 @@ $$
 f_{11} = \eta(z)^2\eta(11z)^2 = q\prod_{n \ge 1}(1 - q^n)^2(1 - q^{11n})^2
 $$
 
-  属于 $S_2(\Gamma_0(11))$。水平 $1$ 没有权 $2$ 尖点形式，故 $f_{11}$ 是新形式，各 Hecke 算子以它为特征向量，其系数 $c(n)$ 满足推论 18.30 中的乘法关系（第 18.4 节数值验证）。展开为 $f_{11} = q - 2q^2 - q^3 + 2q^4 + q^5 + 2q^6 - 2q^7 - 2q^9 - 2q^{10} + q^{11} + \cdots$（$q^8$ 的系数为 $0$）。
+  属于 $S_2(\Gamma_0(11))$。水平 $1$ 没有权 $2$ 尖点形式，故 $f_{11}$ 是新形式，对一切 $T_p$（$p \ne 11$）与 $U_{11}$ 均为特征向量。按定理 18.31，其系数 $c(n)$ 满足互素乘法性 $c(mn) = c(m)c(n)$，对好素数 $p \ne 11$ 满足 $c(p^{r+1}) = c(p)c(p^r) - p\,c(p^{r-1})$，而在坏素数 $p = 11$ 处满足 $c(11^{r+1}) = c(11)c(11^r)$，这些关系将在第 18.4 节作数值验证。展开为 $f_{11} = q - 2q^2 - q^3 + 2q^4 + q^5 + 2q^6 - 2q^7 - 2q^9 - 2q^{10} + q^{11} + \cdots$，其中 $q^8$ 的系数为 $0$。
 
 ## 18.3 $L$-函数、Galois 表示与 Langlands 纲领
 
@@ -430,7 +430,7 @@ $$
 > [!NOTE] 定义 18.36（Tate 模）
 > 设 $E$ 为 $k$ 上的椭圆曲线，$\ell \ne \operatorname{char} k$ 为素数。**Tate 模**（Tate module）是逆极限 $T_\ell(E) = \varprojlim_n E[\ell^n]$，转移映射为乘 $\ell$。由定理 18.8，$T_\ell(E) \cong {\mathbb{Z}}_\ell^2$。$G_k = \operatorname{Gal}(\bar k/k)$ 作用在每个 $E[\ell^n]$ 上并与转移映射相容，给出连续表示 $\rho_{E,\ell}\colon G_k \to \operatorname{Aut}_{{\mathbb{Z}}_\ell}(T_\ell(E)) \cong \mathrm{GL}_2({\mathbb{Z}}_\ell)$。记 $V_\ell(E) = T_\ell(E) \otimes_{{\mathbb{Z}}_\ell}{\mathbb{Q}}_\ell$。
 
-对 $k = {\mathbb{C}}$，$E({\mathbb{C}}) = {\mathbb{C}}/\Lambda$，$E[\ell^n] = \ell^{-n}\Lambda/\Lambda \cong \Lambda/\ell^n\Lambda$，故 $T_\ell(E) = \Lambda \otimes {\mathbb{Z}}_\ell$，而 $\Lambda = H_1(E({\mathbb{C}}), {\mathbb{Z}})$；对偶地，$H^1_{\text{ét}}(E_{\bar k}, {\mathbb{Q}}_\ell) \cong \operatorname{Hom}(V_\ell(E), {\mathbb{Q}}_\ell)$（第 13.3 节）。**Weil 配对**（Weil pairing）$e_n\colon E[n] \times E[n] \to \mu_n$ 是双线性、交错、非退化且 Galois 等变的，且 $e_n(\alpha P, \alpha Q) = e_n(P, Q)^{\deg\alpha}$ 对自同态 $\alpha$ 成立。由此 $\det\rho_{E,\ell} = \chi_\ell$ 为 $\ell$-进分圆特征标（$\sigma\zeta = \zeta^{\chi_\ell(\sigma)}$，$\zeta \in \mu_{\ell^\infty}$），并且 $\deg\alpha = \det(\alpha \mid T_\ell(E))$。
+对 $k = {\mathbb{C}}$，$E({\mathbb{C}}) = {\mathbb{C}}/\Lambda$，$E[\ell^n] = \ell^{-n}\Lambda/\Lambda \cong \Lambda/\ell^n\Lambda$，故 $T_\ell(E) = \Lambda \otimes {\mathbb{Z}}_\ell$，而 $\Lambda = H_1(E({\mathbb{C}}), {\mathbb{Z}})$；对偶地，$H^1_{\text{ét}}(E_{\bar k}, {\mathbb{Q}}_\ell) \cong \operatorname{Hom}(V_\ell(E), {\mathbb{Q}}_\ell)$（第 13.3 节）。对一切满足 $\operatorname{char} k \nmid n$ 的正整数 $n$，**Weil 配对**（Weil pairing）$e_n\colon E[n] \times E[n] \to \mu_n$ 是双线性、交错、非退化且 Galois 等变的，且对任意自同态 $\alpha$ 满足 $e_n(\alpha P, \alpha Q) = e_n(P, Q)^{\deg\alpha}$。将此配对应用于 $n = \ell^r$ 并取逆极限，便得 $\det\rho_{E,\ell} = \chi_\ell$ 为 $\ell$-进分圆特征标（$\sigma\zeta = \zeta^{\chi_\ell(\sigma)}$，$\zeta \in \mu_{\ell^\infty}$），并且 $\deg\alpha = \det(\alpha \mid T_\ell(E))$。
 
 > [!IMPORTANT] 定理 18.37（Frobenius 的迹）
 > 设 $E/{\mathbb{Q}}$ 的导子为 $N$，$\ell$ 为素数，$p \nmid N\ell$。则 $\rho_{E,\ell}$ 在 $p$ 处非分歧，且
@@ -450,7 +450,7 @@ $$
 > [!IMPORTANT] 定理 18.38（模性定理）
 > 设 $E/{\mathbb{Q}}$ 的导子为 $N$。则存在权 $2$、水平 $N$ 的新形式 $f = \sum c(n)q^n \in S_2(\Gamma_0(N))$，使 $c(p) = a_p(E)$ 对一切素数 $p$ 成立；等价地，$L(E, s) = L(f, s)$，又等价地，存在 ${\mathbb{Q}}$ 上的非常值态射 $X_0(N) \to E$。因此 $\Lambda(E, s) = N^{s/2}(2\pi)^{-s}\Gamma(s)L(E, s)$ 延拓为整函数，且 $\Lambda(E, 2 - s) = w_E\Lambda(E, s)$，$w_E \in \{\pm 1\}$。
 
-证明从略。半稳定情形由 Wiles 与 Taylor–Wiles 完成，一般情形由其后的工作完成。证明的关键是比较 $\rho_{E,\ell}$ 模 $\ell$ 的剩余表示的形变环与 Hecke 代数，证明二者同构（$R = \mathbb{T}$）。反方向由 Eichler–Shimura 构造给出：有理系数的新形式 $f$ 通过 $X_0(N)$ 的 Jacobi 簇的商给出椭圆曲线 $E_f$，满足 $L(E_f, s) = L(f, s)$；其关键是同余关系 $T_p = \varphi_p + \varphi_p^{\mathrm{tr}}$（$X_0(N)$ 模 $p$ 约化上的 Hecke 对应等于 Frobenius 与其转置之和）。对例 18.3 的 $E$，与之对应的就是例 18.32 的 $f_{11}$，第 18.4 节对 $p \le 50$ 逐一核对 $a_p = c(p)$。模性定理还给出 Fermat 大定理：若 $a^\ell + b^\ell = c^\ell$ 有非平凡解（$\ell \ge 5$ 为素数），适当规范化 $a, b$ 后，Frey 曲线 $y^2 = x(x - a^\ell)(x + b^\ell)$ 半稳定，由 Ribet 的水平下降定理，它对应的新形式水平可降到 $2$，但 $S_2(\Gamma_0(2)) = 0$。
+证明从略。半稳定情形由 Wiles 与 Taylor–Wiles 完成，一般情形由其后的工作完成。证明的关键是比较 $\rho_{E,\ell}$ 模 $\ell$ 的剩余表示的形变环与 Hecke 代数，证明二者同构（$R = \mathbb{T}$）。反方向由 Eichler–Shimura 构造给出：$\Gamma_0(N)$ 上每个有理系数的权 $2$ 新形式 $f \in S_2(\Gamma_0(N))$ 通过 $X_0(N)$ 的 Jacobi 簇的商给出 ${\mathbb{Q}}$ 上的椭圆曲线 $E_f$，满足 $L(E_f, s) = L(f, s)$；其关键是同余关系 $T_p = \varphi_p + \varphi_p^{\mathrm{tr}}$（$X_0(N)$ 模 $p$ 约化上的 Hecke 对应等于 Frobenius 与其转置之和）。对例 18.3 的 $E$，与之对应的就是例 18.32 的 $f_{11}$，第 18.4 节对 $p \le 50$ 逐一核对 $a_p = c(p)$。模性定理还给出 Fermat 大定理：若 $a^\ell + b^\ell = c^\ell$ 有非平凡解（$\ell \ge 5$ 为素数），适当规范化 $a, b$ 后，Frey 曲线 $y^2 = x(x - a^\ell)(x + b^\ell)$ 半稳定，由 Ribet 的水平下降定理，它对应的新形式水平可降到 $2$，但 $S_2(\Gamma_0(2)) = 0$。
 
 > **注 18.39（Birch–Swinnerton-Dyer 猜想）**：
   设 $E/{\mathbb{Q}}$ 的秩为 $r$。BSD 猜想断言：(1) $\operatorname{ord}_{s=1}L(E, s) = r$；(2) $\text{Ш}(E/{\mathbb{Q}})$ 有限，且
@@ -466,20 +466,20 @@ $$
 
 ### 18.3.4 Langlands 纲领鸟瞰
 
-**自守表示。**记 ${\mathbb{A}}_{\mathbb{Q}} = {\mathbb{R}} \times \prod'_p{\mathbb{Q}}_p$ 为 Adèle 环（限制积：几乎所有分量在 ${\mathbb{Z}}_p$ 中），${\mathbb{Q}}$ 对角嵌入其中。$\mathrm{GL}_n({\mathbb{A}}_{\mathbb{Q}})$ 右作用于 $L^2(\mathrm{GL}_n({\mathbb{Q}})\backslash\mathrm{GL}_n({\mathbb{A}}_{\mathbb{Q}}))$（固定中心特征标），其离散谱中的不可约成分（以及以适当方式定义的连续谱成分）称为**自守表示**（automorphic representation）。它分解为局部表示的限制张量积 $\pi = \bigotimes'_v\pi_v$；对几乎所有 $p$，$\pi_p$ 非分歧，由 Satake 同构，它由 $\mathrm{GL}_n({\mathbb{C}})$ 中的一个半单共轭类 $A_p(\pi)$（**Satake 参数**，Satake parameter）决定，Hecke 算子在 $\pi_p$ 的球向量上的特征值是 $A_p(\pi)$ 的对称函数。标准 $L$-函数为 $L(s, \pi) = \prod_p\det(1 - A_p(\pi)p^{-s})^{-1}$（几乎所有 $p$）。
+**自守表示。**记 ${\mathbb{A}}_{\mathbb{Q}} = {\mathbb{R}} \times \prod'_p{\mathbb{Q}}_p$ 为 Adèle 环（限制积：几乎所有分量在 ${\mathbb{Z}}_p$ 中），${\mathbb{Q}}$ 对角嵌入其中，记 $Z$ 为 $\mathrm{GL}_n$ 的中心。固定酉中心特征标 $\omega \colon Z({\mathbb{Q}})\backslash Z({\mathbb{A}}_{\mathbb{Q}}) \to S^1$，考虑所有在 $z \in Z({\mathbb{A}}_{\mathbb{Q}})$ 下按 $f(zg) = \omega(z)f(g)$ 变换、且 $|f|$ 在有限体积商空间 $Z({\mathbb{A}}_{\mathbb{Q}})\mathrm{GL}_n({\mathbb{Q}})\backslash\mathrm{GL}_n({\mathbb{A}}_{\mathbb{Q}})$ 上平方可积的函数构成的 Hilbert 空间 $L^2(\mathrm{GL}_n({\mathbb{Q}})\backslash\mathrm{GL}_n({\mathbb{A}}_{\mathbb{Q}}), \omega)$；$\mathrm{GL}_n({\mathbb{A}}_{\mathbb{Q}})$ 以右平移作用于其上，其离散谱中的不可约成分以及以适当方式定义的连续谱与非酉扭曲成分统称为**自守表示**（automorphic representation）。它分解为局部表示的限制张量积 $\pi = \bigotimes'_v\pi_v$；对几乎所有 $p$，$\pi_p$ 非分歧，由 Satake 同构，它由 $\mathrm{GL}_n({\mathbb{C}})$ 中的一个半单共轭类 $A_p(\pi)$（**Satake 参数**，Satake parameter）决定，Hecke 算子在 $\pi_p$ 的球向量上的特征值是 $A_p(\pi)$ 的对称函数。标准 $L$-函数为 $L(s, \pi) = \prod_p\det(1 - A_p(\pi)p^{-s})^{-1}$（几乎所有 $p$）。
 
 #### 例 18.40（$\mathrm{GL}_2$ 与新形式）
 
-  权 $k$ 的新形式 $f$ 给出 $\mathrm{GL}_2({\mathbb{A}}_{\mathbb{Q}})$ 的尖自守表示 $\pi_f$，$p \nmid N$ 处 Satake 参数的特征值 $\alpha, \beta$ 满足 $\alpha + \beta = c(p)p^{-(k-1)/2}$，$\alpha\beta = 1$。Ramanujan 猜想 $|\alpha| = |\beta| = 1$ 即 $|c(p)| \le 2p^{(k-1)/2}$，对 $k = 2$ 与 $f_E$ 就是 Hasse 界，对 $\Delta$ 就是 Deligne 的结果。
+  权 $k$ 的新形式 $f$ 给出 $\mathrm{GL}_2({\mathbb{A}}_{\mathbb{Q}})$ 的酉归一化尖自守表示 $\pi_f$，$p \nmid N$ 处 Satake 参数的特征值 $\alpha, \beta$ 满足 $\alpha + \beta = c(p)p^{-(k-1)/2}$，$\alpha\beta = 1$，从而其标准 $L$-函数与经典 $L$-函数相差平移 $L(s, \pi_f) = L\bigl(f, s + \tfrac{k-1}{2}\bigr)$，亦即 $L(f, s) = L\bigl(s - \tfrac{k-1}{2}, \pi_f\bigr)$。Ramanujan 猜想 $|\alpha| = |\beta| = 1$ 即 $|c(p)| \le 2p^{(k-1)/2}$，对 $k = 2$ 与 $f_E$ 就是 Hasse 界，对 $\Delta$ 就是 Deligne 的结果。
 
 > **注 18.41（互反猜想）**：
-  Langlands 互反猜想断言：在 ${\overline{\mathbb{Q}}}_\ell$ 上几乎处处非分歧、在 $\ell$ 处满足 de Rham 条件的不可约 $n$ 维 Galois 表示 $\rho\colon G_{\mathbb{Q}} \to \mathrm{GL}_n({\overline{\mathbb{Q}}}_\ell)$，与 $\mathrm{GL}_n({\mathbb{A}}_{\mathbb{Q}})$ 的代数尖自守表示 $\pi$ 一一对应，使得对几乎所有 $p$，$\rho(\operatorname{Frob}_p)$ 的特征多项式与（适当平移的）$A_p(\pi)$ 的特征多项式相同，从而 $L(s, \rho) = L(s, \pi)$。模性定理是 $n = 2$、$\rho = V_\ell(E)$ 的情形；反方向（由权 $k \ge 2$ 的新形式构造 $\rho_f$）由 Eichler–Shimura 与 Deligne 完成。
+  Langlands 互反猜想断言：在 ${\overline{\mathbb{Q}}}_\ell$ 上几乎处处非分歧、在 $\ell$ 处满足 de Rham 条件的不可约 $n$ 维 Galois 表示 $\rho\colon G_{\mathbb{Q}} \to \mathrm{GL}_n({\overline{\mathbb{Q}}}_\ell)$，与 $\mathrm{GL}_n({\mathbb{A}}_{\mathbb{Q}})$ 的代数尖自守表示 $\pi$ 一一对应。在算术归一化的 Galois 侧与酉归一化的自守侧之间相差权平移 $p^{w/2}$：对几乎所有 $p$，$\rho(\operatorname{Frob}_p)$ 与 $p^{w/2}A_p(\pi)$ 具有相同的特征多项式，从而 $L(s, \rho) = L\bigl(s - \tfrac{w}{2}, \pi\bigr)$；若改用代数归一化将 $p^{w/2}$ 吸收进 $\pi$，则直接写作 $L(s, \rho) = L(s, \pi)$。例如在 $n = 2$ 情形，权 $k \ge 2$ 的新形式 $f$ 经 Eichler–Shimura 与 Deligne 构造出 Galois 表示 $\rho_f$，对应 $w = k - 1$，满足 $L(s, \rho_f) = L(f, s) = L\bigl(s - \tfrac{k-1}{2}, \pi_f\bigr)$；模性定理恰为 $k = 2$、$\rho = V_\ell(E)$ 的情形，此时 $L(E, s) = L\bigl(s - \tfrac12, \pi_{f_E}\bigr)$。
 
 **$\mathrm{GL}_1$ 情形即类域论。**$\mathrm{GL}_1({\mathbb{A}}_{\mathbb{Q}})$ 的自守表示是 Hecke 特征标 $\chi\colon {\mathbb{Q}}^\times\backslash{\mathbb{A}}_{\mathbb{Q}}^\times \to {\mathbb{C}}^\times$。有限阶 Hecke 特征标对应于 Dirichlet 特征标，而 ${\mathbb{Q}}^\times\backslash{\mathbb{A}}_{\mathbb{Q}}^\times/{\mathbb{R}}_{>0} \cong \widehat{\mathbb{Z}}^\times \cong \operatorname{Gal}({\mathbb{Q}}^{\mathrm{ab}}/{\mathbb{Q}})$（Kronecker–Weber 定理），在适当的规范化下，$p$ 分量为 $p$、其余分量为 $1$ 的 idèle 对应于 $\operatorname{Frob}_p$。于是一维 Galois 表示与 $\mathrm{GL}_1$ 的自守表示之间的对应，就是 Artin 互反律（第 11.3 节）：$\chi(p) = \chi(\operatorname{Frob}_p)$。对一般数域 $K$，整体类域论给出 $\operatorname{Gal}(K^{\mathrm{ab}}/K) \cong \pi_0(K^\times\backslash{\mathbb{A}}_K^\times)$。互反猜想把这个 Abel 理论推广到非 Abel 的 $G_{\mathbb{Q}}$。
 
 **函子性。**对一般约化群 $G$，Langlands 对偶群 ${}^LG$ 的连通部分由交换 $G$ 的根数据中的特征标与余特征标、根与余根得到（根与余根见第 14.3 节）：例如 $\mathrm{GL}_n$ 的对偶群为 $\mathrm{GL}_n({\mathbb{C}})$，$\mathrm{SL}_n$ 的为 $\mathrm{PGL}_n({\mathbb{C}})$，$\mathrm{SO}_{2n+1}$ 的为 $\mathrm{Sp}_{2n}({\mathbb{C}})$。**函子性原理**（functoriality）断言：每个 L-同态 ${}^LH \to {}^LG$ 应诱导从 $H$ 的自守表示到 $G$ 的自守表示的转移，且在几乎所有 $p$ 处 Satake 参数沿该同态对应。典型例子是对称幂 $\operatorname{Sym}^m\colon \mathrm{GL}_2({\mathbb{C}}) \to \mathrm{GL}_{m+1}({\mathbb{C}})$：$m = 2, 3, 4$ 的转移较早建立，一切 $m$ 的潜在自守性导出了 Sato–Tate 定理，近年对全纯新形式又证明了一切 $m$ 的转移。基变换、自守诱导与 Jacquet–Langlands 对应也是函子性的实例。
 
-**函数域与几何 Langlands。**把 ${\mathbb{Q}}$ 换成有限域上曲线 $X$ 的函数域 ${\mathbb{F}}_q(X)$，$\mathrm{GL}_n$ 的 Langlands 对应已被证明（$n = 2$ 由 Drinfeld，一般 $n$ 由 L. Lafforgue），它是双射，并使 Satake 参数与 Frobenius 特征值相匹配。几何化之后，$X$ 取为复曲线：Galois 表示换成 ${}^LG$-平坦丛（即 $\pi_1(X) \to {}^LG$），自守函数换成 $G$-主丛模叠 $\mathrm{Bun}_G$ 上的层，Hecke 算子换成 Hecke 函子 $H_V$（$V \in {\mathbf{Rep}}({}^LG)$，由几何 Satake 等价给出）。几何 Langlands 对应把平坦丛 $\mathcal{E}$ 对应到 Hecke 特征层 $\mathcal{F}_{\mathcal{E}}$，满足 $H_V(\mathcal{F}_{\mathcal{E}}) \cong V_{\mathcal{E}} \boxtimes \mathcal{F}_{\mathcal{E}}$。$\mathrm{GL}_1$ 情形中 $\mathrm{Bun}_{\mathrm{GL}_1}$ 是 Picard 簇，秩 $1$ 局部系统对应 Picard 簇上的特征层，这是几何类域论。其范畴形式（导出范畴之间的等价）在 de Rham 设定下的非分歧情形已于 2024 年宣布完整证明。
+**函数域与几何 Langlands。**把 ${\mathbb{Q}}$ 换成有限域上曲线 $X$ 的函数域 ${\mathbb{F}}_q(X)$，$\mathrm{GL}_n$ 的 Langlands 对应已被证明（$n = 2$ 由 Drinfeld，一般 $n$ 由 L. Lafforgue），它是双射，并使 Satake 参数与 Frobenius 特征值相匹配。几何化之后，$X$ 取为复曲线：Galois 表示换成 ${}^LG$-平坦丛（即 $\pi_1(X) \to {}^LG$），自守函数换成 $G$-主丛模叠 $\mathrm{Bun}_G$ 上的层，Hecke 算子换成 Hecke 函子 $H_V$（$V \in {\mathbf{Rep}}({}^LG)$，由几何 Satake 等价给出）。几何 Langlands 对应把平坦丛 $\mathcal{E}$ 对应到 Hecke 特征层 $\mathcal{F}_{\mathcal{E}}$，满足 $H_V(\mathcal{F}_{\mathcal{E}}) \cong V_{\mathcal{E}} \boxtimes \mathcal{F}_{\mathcal{E}}$。$\mathrm{GL}_1$ 情形中 $\mathrm{Bun}_{\mathrm{GL}_1}(X)$ 是线丛的 Picard 叠：它因每条线丛均带有标量自同构群 ${\mathbb{G}_m}$ 而是 Artin 叠，刚性化消去 $B{\mathbb{G}_m}$ 后方得到按次数分枝的 Picard 概形 $\mathbf{Pic}_X = \bigsqcup_{d \in {\mathbb{Z}}} \mathbf{Pic}^d_X$，其零次分支才是通常的 Picard 簇 $\mathbf{Pic}^0_X$。在这一情形下，$X$ 上的秩 $1$ 局部系统经 Abel–Jacobi 映射对应于 $\mathrm{Bun}_{\mathrm{GL}_1}(X)$ 上的特征层，这就是几何类域论。其范畴形式（导出范畴之间的等价）在 de Rham 设定下的非分歧情形已于 2024 年宣布完整证明。
 
 ### 18.3.5 Iwasawa 理论、$p$-进 Hodge 理论与 Shimura 簇鸟瞰
 
@@ -495,7 +495,7 @@ $$
 
 **Iwasawa 主猜想**（对 ${\mathbb{Q}}$ 由 Mazur–Wiles 证明，对全实域由 Wiles 证明，椭圆曲线情形由 Skinner–Urban 取得突破）断言：算术侧模块 $X_\infty$（或其椭圆曲线对应物：Selmer 群的 Pontryagin 对偶）的特征理想，恰由解析侧的 **$p$-进 $L$-函数**（插值复 $L$-函数在负整数或中心点处的特殊值，如 Kubota–Leopoldt $p$-进 $L$-函数）作为 $\Lambda$ 中主理想生成。这可视为解析类数公式与 BSD 猜想在 $p$-进无限塔中的代数等价物。
 
-**$p$-进 Hodge 理论与类完美空间。**对局部域 $K/{\mathbb{Q}}_p$ 上的光滑射影簇 $X$，其 $p$-进平展上同调 $H^i_{\text{ét}}(X_{\bar K}, {\mathbb{Q}}_p)$ 承载 $G_K = \operatorname{Gal}(\bar K/K)$ 的连续作用，与代数 de Rham 上同调 $H^i_{\mathrm{dR}}(X/K)$ 的比较构成复 Hodge 理论（卷四·第 18 章）的 $p$-进类比。Fontaine 构造了一列带有额外结构（滤过、Frobenius 与单值化算子）的**周期环**（period rings）$B_{\mathrm{cris}} \subset B_{\mathrm{st}} \subset B_{\mathrm{dR}}$，对 $G_K$ 的 $p$-进表示划出层级：晶体（对应好约化）$\subset$ 半稳定 $\subset$ de Rham（这正是注 18.41 中几何 Galois 表示在 $p$ 处应满足的条件），并由比较同构 $H^i_{\text{ét}}(X_{\bar K}, {\mathbb{Q}}_p) \otimes_{{\mathbb{Q}}_p} B_{\mathrm{dR}} \cong H^i_{\mathrm{dR}}(X/K) \otimes_K B_{\mathrm{dR}}$ 联系两套上同调。进一步，Scholze 引入的**类完美空间**（perfectoid space）在混合特征完备非阿基米德域（如 ${\mathbb{C}}_p$）与等特征 $p$ 完备域（其**倾斜** ${\mathbb{C}}_p^\flat$，环层由逆极限 $A^\flat = \varprojlim_{x \mapsto x^p} A/pA$ 构造）之间建立了保持平展景等价（$X_{\text{ét}} \simeq X^\flat_{\text{ét}}$）的**倾斜等价**（tilting equivalence），统一了 $p$-进局部 Langlands、高维权重–单值化问题与棱柱上同调的现代研究。
+**$p$-进 Hodge 理论与类完美空间。**对局部域 $K/{\mathbb{Q}}_p$ 上的光滑射影簇 $X$，其 $p$-进平展上同调 $H^i_{\text{ét}}(X_{\bar K}, {\mathbb{Q}}_p)$ 承载 $G_K = \operatorname{Gal}(\bar K/K)$ 的连续作用，与代数 de Rham 上同调 $H^i_{\mathrm{dR}}(X/K)$ 的比较构成复 Hodge 理论（卷四·第 18 章）的 $p$-进类比。Fontaine 构造了一列带有额外结构（滤过、Frobenius 与单值化算子）的**周期环**（period rings）$B_{\mathrm{cris}} \subset B_{\mathrm{st}} \subset B_{\mathrm{dR}}$，对 $G_K$ 的 $p$-进表示划出层级：晶体（对应好约化）$\subset$ 半稳定 $\subset$ de Rham（这正是注 18.41 中几何 Galois 表示在 $p$ 处应满足的条件），并由比较同构 $H^i_{\text{ét}}(X_{\bar K}, {\mathbb{Q}}_p) \otimes_{{\mathbb{Q}}_p} B_{\mathrm{dR}} \cong H^i_{\mathrm{dR}}(X/K) \otimes_K B_{\mathrm{dR}}$ 联系两套上同调。进一步，Scholze 引入的**类完美空间**（perfectoid space）在诸如 ${\mathbb{C}}_p$ 的混合特征完备非阿基米德域 $K$ 与等特征 $p$ 完备域 $K^\flat$ 之间建立了保持平展景等价 $X_{\text{ét}} \simeq X^\flat_{\text{ét}}$ 的**倾斜等价**（tilting equivalence）：其倾斜先由整数环经逆极限 ${\mathcal{O}}_K^\flat = \varprojlim_{x \mapsto x^p} {\mathcal{O}}_K/p{\mathcal{O}}_K$ 构造，再倒置伪一致化子 $\varpi^\flat \in {\mathcal{O}}_K^\flat$ 得到 $K^\flat = {\mathcal{O}}_K^\flat[1/\varpi^\flat]$；对一般类完美 $K$-代数 $A$ 则先对其幂有界子环 $A^\circ$ 取 $A^{\circ\flat} = \varprojlim_{x \mapsto x^p} A^\circ/pA^\circ$，再局部化得 $A^\flat = A^{\circ\flat}[1/\varpi^\flat]$。这一工具统一了 $p$-进局部 Langlands、高维权重–单值化问题与棱柱上同调的现代研究。
 
 **Shimura 簇。**上半平面商 $Y_0(N) = \Gamma_0(N)\backslash\mathfrak{H}$ 是 $\mathrm{GL}_2$ 对应的最低维特例。对 ${\mathbb{Q}}$ 上连通约化群 $G$ 与 Hermitian 对称空间 $X$ 组成的 **Shimura 数据** $(G, X)$（满足 Deligne 公理），以及开紧子群 $K \subset G({\mathbb{A}}_{{\mathbb{Q}}, f})$（${\mathbb{A}}_{{\mathbb{Q}}, f} = \prod'_p {\mathbb{Q}}_p$ 为有限 Adèle 环），复流形双陪集空间
 
@@ -513,7 +513,7 @@ $$
 
 #### 数值与代码镜像：Python / SymPy：$y^2 + y = x^3 - x^2$ 的点数、Hasse 界与模性
 
-脚本做四件事：(1) 由 Weierstrass 系数计算 $c_4$、$\Delta$、$j$，复核例 18.3；(2) 用整数数组展开 $q\prod_{n \ge 1}(1 - q^n)^2(1 - q^{11n})^2$ 至 $q^{50}$；(3) 对 $p \le 50$ 用平方表数出约化曲线的全部射影点（$p = 11$ 时包括结点），得到 $a_p = p + 1 - \#\tilde E({\mathbb{F}}_p)$，与乘积的系数逐一比较，检验 Hasse 界，并用弦切法求 $(0, 0)$ 在 $\tilde E({\mathbb{F}}_p)$ 中的阶；(4) 检验系数的 Hecke 乘法关系，并求 $\tilde E({\mathbb{F}}_{47})$ 中出现的全部点阶。输出中 `N` 表示 $\#\tilde E({\mathbb{F}}_p)$，`coeff` 为乘积展开的第 $p$ 个系数。
+脚本做四件事：(1) 由 Weierstrass 系数计算 $c_4$、$\Delta$、$j$，复核例 18.3；(2) 用整数数组展开 $q\prod_{n \ge 1}(1 - q^n)^2(1 - q^{11n})^2$ 至 $q^{121}$；(3) 对 $p \le 50$ 用平方表数出约化曲线的全部射影点（$p = 11$ 时包括结点），得到 $a_p = p + 1 - \#\tilde E({\mathbb{F}}_p)$，与乘积的系数逐一比较，检验 Hasse 界，并用弦切法求 $(0, 0)$ 在 $\tilde E({\mathbb{F}}_p)$ 中的阶；(4) 检验系数的互素乘法性、好素数与坏素数 $p = 11$ 处的 Hecke 递推，并求 $\tilde E({\mathbb{F}}_{47})$ 中出现的全部点阶。输出中 `N` 表示 $\#\tilde E({\mathbb{F}}_p)$，`coeff` 为乘积展开的第 $p$ 个系数。
 
 ```python
 from sympy import Rational, primerange, factorint
@@ -526,13 +526,13 @@ c4 = b2**2 - 24*b4
 Delta = -b2**2*b8 - 8*b4**3 - 27*b6**2 + 9*b2*b4*b6
 print("c4 =", c4, " Delta =", Delta, " j =", Rational(c4**3, Delta))
 
-N = 50                                  # 展开 $q\prod(1-q^n)^2(1-q^{11n})^2$
-f = [0] * (N + 1); f[1] = 1
-for n in range(1, N + 1):
+N, M = 50, 121                          # 展开至 $q^{121}$
+f = [0] * (M + 1); f[1] = 1
+for n in range(1, M + 1):
     for m in (n, 11 * n):
         for _ in range(2):
-            if m <= N:
-                for i in range(N, m - 1, -1):
+            if m <= M:
+                for i in range(M, m - 1, -1):
                     f[i] -= f[i - m]
 
 def count(p):                           # 模 p 约化曲线的射影点数
@@ -563,10 +563,13 @@ for p in primerange(2, N + 1):
     print(f"p={p:2d} N={Np:2d} a_p={ap:3d} coeff={f[p]:3d} "
           f"|a_p|/2sqrt(p)={abs(ap) / (2 * p**0.5):.3f} ord(0,0)={order((0, 0), p)}")
 print("a_p = coefficient and Hasse bound for all p <= 50:", ok)
-hecke = all(f[m*n] == f[m]*f[n] for m in range(1, N + 1)
-            for n in range(1, N // m + 1) if gcd(m, n) == 1)
+hecke = all(f[m*n] == f[m]*f[n] for m in range(1, M + 1)
+            for n in range(1, M // m + 1) if gcd(m, n) == 1)
 hecke &= all(f[p*p] == f[p]**2 - p for p in (2, 3, 5, 7))
-print("c(mn) = c(m)c(n) for gcd 1, c(p^2) = c(p)^2 - p:", hecke)
+u11 = (f[121] == f[11]**2)
+print("gcd=1 mult & c(p^2)=c(p)^2-p (p!=11):", hecke)
+print(f"bad p=11: c(11)={f[11]}, c(121)={f[121]}, "
+      f"c(121)=c(11)^2: {u11}")
 
 p = 47
 pts = [(x, y) for x in range(p) for y in range(p) if (y*y + y - x**3 + x*x) % p == 0]
@@ -594,11 +597,12 @@ p=41 N=50 a_p= -8 coeff= -8 |a_p|/2sqrt(p)=0.625 ord(0,0)=5
 p=43 N=50 a_p= -6 coeff= -6 |a_p|/2sqrt(p)=0.457 ord(0,0)=5
 p=47 N=40 a_p=  8 coeff=  8 |a_p|/2sqrt(p)=0.583 ord(0,0)=5
 a_p = coefficient and Hasse bound for all p <= 50: True
-c(mn) = c(m)c(n) for gcd 1, c(p^2) = c(p)^2 - p: True
+gcd=1 mult & c(p^2)=c(p)^2-p (p!=11): True
+bad p=11: c(11)=1, c(121)=1, c(121)=c(11)^2: True
 p=47: N=40 = {2: 3, 5: 1}, point orders [1, 2, 4, 5, 10, 20]
 ```
 
-  **结果解读**：(1) $c_4 = 16$、$\Delta = -11$、$j = -4096/11$ 与例 18.3 一致。(2) 对全部 $15$ 个素数 $p \le 47$，由点数得到的 $a_p$ 与 $q\prod(1 - q^n)^2(1 - q^{11n})^2$ 的第 $p$ 个系数相同，包括坏素数 $p = 11$：约化曲线有 $11$ 个射影点（$10$ 个光滑点构成 ${\mathbb{F}}_{11}^\times$，另加结点），$a_{11} = 1$ 对应分裂乘性约化。这是定理 18.38 对 $E$ 与 $f_{11}$ 的数值体现。(3) 比值 $|a_p|/(2\sqrt p)$ 的最大值为 $p = 2$ 时的 $0.707$，均不超过 $1$，即 Hasse 界；$a_{19} = a_{29} = 0$。(4) $(0, 0)$ 在每个 $\tilde E({\mathbb{F}}_p)$ 中的阶都是 $5$，好素数处各 $\#\tilde E({\mathbb{F}}_p)$ 都被 $5$ 整除（$p = 11$ 时 $5$ 整除光滑点的个数 $10$），与例 18.17 的同余 $a_p \equiv 1 + p \pmod 5$ 相符。(5) 系数满足 $c(mn) = c(m)c(n)$ 与 $c(p^2) = c(p)^2 - p$（$p \le 7$），这是 $f_{11}$ 为 Hecke 特征形式的表现（推论 18.30 在水平 $11$ 的类比）。(6) $\#\tilde E({\mathbb{F}}_{47}) = 40 = 2^3 \cdot 5$，点阶的最大值为 $20$，故该群不是循环群；阶 $40$、指数 $20$ 的阿贝尔群只能是 ${\mathbb{Z}}/2 \times {\mathbb{Z}}/20$。这与 $E({\mathbb{F}}_q) \cong {\mathbb{Z}}/n_1 \times {\mathbb{Z}}/n_2$（$n_1 \mid n_2$，$n_1 \mid q - 1$）的一般结构相符，$n_1 = 2 \mid 46$。
+  **结果解读**：(1) $c_4 = 16$、$\Delta = -11$、$j = -4096/11$ 与例 18.3 一致。(2) 对全部 $15$ 个素数 $p \le 47$，由点数得到的 $a_p$ 与 $q\prod(1 - q^n)^2(1 - q^{11n})^2$ 的第 $p$ 个系数相同，包括坏素数 $p = 11$：约化曲线有 $11$ 个射影点（$10$ 个光滑点构成 ${\mathbb{F}}_{11}^\times$，另加结点），$a_{11} = 1$ 对应分裂乘性约化。这是定理 18.38 对 $E$ 与 $f_{11}$ 的数值体现。(3) 比值 $|a_p|/(2\sqrt p)$ 的最大值为 $p = 2$ 时的 $0.707$，均不超过 $1$，即 Hasse 界；$a_{19} = a_{29} = 0$。(4) $(0, 0)$ 在每个 $\tilde E({\mathbb{F}}_p)$ 中的阶都是 $5$，好素数处各 $\#\tilde E({\mathbb{F}}_p)$ 都被 $5$ 整除（$p = 11$ 时 $5$ 整除光滑点的个数 $10$），与例 18.17 的同余 $a_p \equiv 1 + p \pmod 5$ 相符。(5) 系数满足 $mn \le 121$ 时的互素乘法性 $c(mn) = c(m)c(n)$，在好素数 $p \in \{2, 3, 5, 7\}$ 处满足 $c(p^2) = c(p)^2 - p$，而在坏素数 $p = 11$ 处满足 $U_{11}$ 递推 $c(121) = c(11)^2 = 1$，而非水平 $1$ 公式给出的 $c(11)^2 - 11 = -10$，这与定理 18.31 关于水平 $11$ 新形式的描述完全相符。(6) $\#\tilde E({\mathbb{F}}_{47}) = 40 = 2^3 \cdot 5$，点阶的最大值为 $20$，故该群不是循环群；阶 $40$、指数 $20$ 的阿贝尔群只能是 ${\mathbb{Z}}/2 \times {\mathbb{Z}}/20$。这与 $E({\mathbb{F}}_q) \cong {\mathbb{Z}}/n_1 \times {\mathbb{Z}}/n_2$（$n_1 \mid n_2$，$n_1 \mid q - 1$）的一般结构相符，$n_1 = 2 \mid 46$。
 
 ——
 

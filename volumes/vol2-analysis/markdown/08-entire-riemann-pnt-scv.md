@@ -668,7 +668,7 @@ $$
 >     \ge 0 \qquad (\forall z \in \Omega,\; a \in \mathbb{C}^n).
 > $$
 >
->   若对一切非零 $a \in \mathbb{C}^n$ 严格有 $H_\varphi(z; a) > 0$，称 $\varphi$ 为**严格多次调和函数**（例如 $\varphi(z) = |z|^2$，而对全纯函数 $f$ 有 $\ln|f|$ 为 PSH）。区域 $\Omega$ 是伪凸域，当且仅当 $\Omega$ 上存在光滑严格多次调和**穷竭函数** $\varphi : \Omega \to \mathbb{R}$（即对一切 $c \in \mathbb{R}$ 子水平集 $\{\varphi < c\} \subset\subset \Omega$）。
+>   若对一切非零 $a \in \mathbb{C}^n$ 严格有 $H_\varphi(z; a) > 0$，称 $\varphi$ 为**严格多次调和函数**，例如 $\varphi(z) = |z|^2$；而对在 $\Omega$ 的每个连通分支上均不恒为零的全纯函数 $f \in \mathcal{O}(\Omega)$，函数 $\ln|f|$ 均为多次调和函数。区域 $\Omega$ 是伪凸域，当且仅当 $\Omega$ 上存在光滑严格多次调和**穷竭函数** $\varphi : \Omega \to \mathbb{R}$（即对一切 $c \in \mathbb{R}$ 子水平集 $\{\varphi < c\} \subset\subset \Omega$）。
 
 > [!IMPORTANT] 定理 8.25（Hörmander 加权 $L^2$ $\overline{\partial}$-存在性定理）
 > 设 $\Omega \subseteq \mathbb{C}^n$ 为伪凸域，$\varphi \in C^2(\Omega, \mathbb{R})$ 为严格多次调和权函数，且存在连续正函数 $c : \Omega \to (0, \infty)$ 使复 Hessian 满足曲率下界 $H_\varphi(z; a) \ge c(z)|a|^2$（$\forall z \in \Omega,\; a \in \mathbb{C}^n$）。则对任意满足 $\overline{\partial} g = 0$（分布意义）且加权可积的 $(0, 1)$-形式 $g = \sum_{j=1}^n g_j\,\mathrm{d}\bar{z}_j$，即

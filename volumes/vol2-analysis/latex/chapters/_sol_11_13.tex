@@ -115,7 +115,7 @@ if __name__ == "__main__":
     dirichlet_l1_norms()
     basis_pursuit_sparsity()
 \end{pythoncode}
-  运行结果表明：$\|D_N\|_{L^1(\T)}$ 从 $N=4$ 时的 $1.88008$ 单调发散至 $N=256$ 时的 $3.51852$，且差值 $\|D_N\|_{L^1(\T)} - \frac{4}{\pi^2}\ln N$ 稳步收敛至约 $1.270$，精确印证一致有界性原理中 Fourier 泛函族范数按对数发散；而在 $5 \times 20$ 随机欠定系统中，$\ell^1$ 极小化最优解自动停在至多含 $5$ 个非零坐标的极点面上（$\mathrm{nnz} \le m = 5$）。
+  运行结果表明：$\|D_N\|_{L^1(\T)}$ 从 $N=4$ 时的 $1.88008$ 单调发散至 $N=256$ 时的 $3.51852$，且差值 $\|D_N\|_{L^1(\T)} - \frac{4}{\pi^2}\ln N$ 稳步收敛至约 $1.270$，精确印证一致有界性原理中 Fourier 泛函族范数按对数发散。而在 $5 \times 20$ 高斯随机欠定系统中，一般线性规划理论保证必存在满足 $\mathrm{nnz} \le m = 5$ 的极点最优解；在连续高斯随机系数的几乎必然唯一情形下，求解器返回的极点最优解恰含 $\mathrm{nnz} = 5$ 个非零坐标，残差 $\|Ax - b\|_2 = 7.39 \times 10^{-16}$。
 \end{solution}
 
 % ============================================================================
@@ -139,16 +139,16 @@ if __name__ == "__main__":
 \end{solution}
 
 \begin{solution}[12.3]
-  考察算子 $A \coloneqq K^* K \in \mathcal{K}(H_1)$。因 $\mathcal{K}$ 为双边 $*$-理想，$A$ 为紧自伴算子且满足非负性 $\langle x, Ax\rangle = \|Kx\|^2 \ge 0$，故其全部非零特征值必严格为正：$\mu_1 \ge \mu_2 \ge \cdots > 0$（若无穷个则 $\mu_n \to 0$）。由紧自伴谱定理（定理~\ref{thm:ch12-compact-spectral}），存在相应标准正交特征向量族 $\{e_n\} \subseteq H_1$ 使 $H_1 = \ker A \oplus \overline{\operatorname{span}}\{e_n\}$。注意 $x \in \ker A \iff \|Kx\|^2 = \langle x, K^* K x\rangle = 0 \iff x \in \ker K$。
+  若 $K = 0$，取空指标集 $I = \emptyset$，约定空和为零算子，分解式平凡成立。以下设 $K \neq 0$，此时 $\|K^* K\| = \|K\|^2 > 0$，故算子 $A \coloneqq K^* K \in \mathcal{K}(H_1)$ 为\textbf{非零}紧自伴算子且满足非负性 $\langle x, Ax\rangle = \|Kx\|^2 \ge 0$。由紧自伴谱定理（定理~\ref{thm:ch12-compact-spectral}），$A$ 的全体非零特征值（按重数计）皆严格为正，记作单调不增的至多可数族 $\{\mu_n\}_{n \in I}$，其中 $I = \{1, \dots, r\}$ 为有限集，或 $I = \N$ 且 $\mu_n \to 0$；同时存在相应标准正交特征向量族 $\{e_n\}_{n \in I} \subseteq H_1$ 使 $H_1 = \ker A \oplus \overline{\operatorname{span}}\{e_n\}_{n \in I}$。注意 $x \in \ker A \iff \|Kx\|^2 = \langle x, K^* K x\rangle = 0 \iff x \in \ker K$。
 
-  令奇异值 $s_n \coloneqq \sqrt{\mu_n} > 0$（$s_n \to 0$）并定义向量 $f_n \coloneqq s_n^{-1} K e_n \in H_2$。检验 $\{f_n\}$ 标准正交：
+  对每个 $n \in I$ 令奇异值 $s_n \coloneqq \sqrt{\mu_n} > 0$（当 $I = \N$ 时 $s_n \to 0$）并定义向量 $f_n \coloneqq s_n^{-1} K e_n \in H_2$。检验 $\{f_n\}_{n \in I}$ 标准正交：
   \begin{align*}
     \langle f_m, f_n\rangle_{H_2}
     &= \frac{1}{s_m s_n}\langle K e_m, K e_n\rangle
      = \frac{1}{s_m s_n}\langle e_m, A e_n\rangle \\
     &= \frac{s_n^2}{s_m s_n}\delta_{mn} = \delta_{mn}.
   \end{align*}
-  任取 $x \in H_1$，分解 $x = x_0 + \sum_n \langle e_n, x\rangle e_n$（$x_0 \in \ker K$），由 $K$ 连续性即得 $Kx = \sum_n \langle e_n, x\rangle K e_n = \sum_n s_n \langle e_n, x\rangle f_n$。定义有限秩截断 $K_N x \coloneqq \sum_{n=1}^N s_n \langle e_n, x\rangle f_n$；由 $\{f_n\}$ 正交性与 Bessel 不等式，
+  任取 $x \in H_1$，分解 $x = x_0 + \sum_{n \in I} \langle e_n, x\rangle e_n$（其中 $x_0 \in \ker K$），由 $K$ 连续性即得 $Kx = \sum_{n \in I} \langle e_n, x\rangle K e_n = \sum_{n \in I} s_n \langle e_n, x\rangle f_n$。若 $I = \{1, \dots, r\}$ 有限，则 $K$ 为秩 $r$ 的有限秩算子，展开式为有限和并自动在算子范数意义下等于 $K$。若 $I = \N$ 无限，定义有限秩截断 $K_N x \coloneqq \sum_{n=1}^N s_n \langle e_n, x\rangle f_n$；由 $\{f_n\}$ 标准正交性与 Bessel 不等式，
   \begin{align*}
     \|(K - K_N)x\|^2
     &= \sum_{n > N} s_n^2 |\langle e_n, x\rangle|^2 \\
@@ -323,7 +323,7 @@ if __name__ == "__main__":
     &= \frac{1}{2^{k+1}}\operatorname{Tr}\operatorname{diag}(X, X) \\
     &= \frac{2\operatorname{Tr}(X)}{2^{k+1}} = \tau_k(X).
   \end{align*}
-  因此在递增并集 $A_0 = \bigcup_{k=0}^\infty M_{2^k}(\C)$ 上拼成唯一良定义的正线性泛函 $\tau$，满足 $|\tau(X)| \le \|X\|$、$\tau(I) = 1$ 与 $\tau(XY) = \tau(YX)$，从而唯一连续延拓为 $A = \overline{A_0}$ 上的迹态。唯一性：任何 $A$ 上的迹态限制到每个单矩阵代数 $M_{2^k}(\C)$ 上必为唯一归一化迹 $\tau_k$（因矩阵单位满足 $E_{ij} = [E_{i1}, E_{1j}]$ 对 $i \neq j$ 迹为零，且 $\tau(E_{ii}) = \tau(E_{i1} E_{1i}) = \tau(E_{11})$），故必在稠密子代数 $A_0$ 及全空间 $A$ 上等于 $\tau$。在 GNS 表示下，向量态 $\tau(T) = \langle \Omega_\tau, T\Omega_\tau\rangle$ 给出了强闭包 $R \coloneqq \pi_\tau(A)''$ 上的忠实正规迹态（故 $I$ 为有限投影）；由迹唯一性可得中心平凡 $Z(R) = \C I$（若存在非平凡中心投影 $p \in Z(R)$，则 $0 < \tau(p) < 1$，且 $\tau_p(X) = \tau(p\,\pi_\tau(X))/\tau(p)$ 给出 $A$ 上的迹态，由唯一性得 $\tau(p\,\pi_\tau(X)) = \tau(p)\tau(\pi_\tau(X))$，按 SOT 连续性延拓至 $R$ 并取 $T = p$ 得 $\tau(p) = \tau(p)^2$，矛盾）；又对任意二进有理数 $m/2^k \in [0, 1]$，$M_{2^k}(\C)$ 中均含迹为 $m/2^k$ 的投影，取递增强极限即得投影迹像集布满整个连续闭区间 $[0, 1]$ 且无极小投影，故 $R$ 是 $\mathrm{II}_1$ 型因子。
+  因此在递增并集 $A_0 = \bigcup_{k=0}^\infty M_{2^k}(\C)$ 上拼成唯一良定义的正线性泛函 $\tau$，满足 $|\tau(X)| \le \|X\|$、$\tau(I) = 1$ 与 $\tau(XY) = \tau(YX)$，从而唯一连续延拓为 $A = \overline{A_0}$ 上的迹态。唯一性：任何 $A$ 上的迹态限制到每个单矩阵代数 $M_{2^k}(\C)$ 上必为唯一归一化迹 $\tau_k$（因矩阵单位满足 $E_{ij} = [E_{i1}, E_{1j}]$ 对 $i \neq j$ 迹为零，且 $\tau(E_{ii}) = \tau(E_{i1} E_{1i}) = \tau(E_{11})$），故必在稠密子代数 $A_0$ 及全空间 $A$ 上等于 $\tau$。下证 $\tau$ 在范数闭包 $A$ 上\textbf{忠实}：由 GNS 构造（定理~\ref{thm:ch13-gns}），左核 $N_\tau = \{a \in A \mid \tau(a^* a) = 0\}$ 为 $A$ 的闭左理想；再由迹的轮换性，若 $a \in N_\tau$ 则 $\tau(a a^*) = \tau(a^* a) = 0$，即 $a^* \in N_\tau$，从而对任意 $b \in A$ 有 $b^* a^* \in N_\tau$，进而 $ab = (b^* a^*)^* \in N_\tau$，故 $N_\tau$ 是 $A$ 的闭双边理想。由此对 GNS 表示 $\pi_\tau : A \to \mathcal{B}(\mathcal{H}_\tau)$ 成立 $\ker\pi_\tau = N_\tau$：若 $a \in N_\tau$，则对一切 $b \in A$ 有 $ab \in N_\tau$，故 $\pi_\tau(a)[b] = [ab] = 0$；反之若 $\pi_\tau(a) = 0$，则 $\tau(a^* a) = \|\pi_\tau(a)\Omega_\tau\|^2 = 0$。在每一层单矩阵代数 $M_{2^k}(\C)$ 上，迹 $\tau_k$ 忠实，故限制映射 $\pi_\tau|_{M_{2^k}(\C)}$ 是单射保单位 $*$-同态，由习题~13.1(b) 自动等距，即 $\|\pi_\tau(x)\| = \|x\|$ 对一切 $x \in A_0$ 成立。由 $\pi_\tau$ 的连续性与 $A_0$ 在 $A$ 中的稠密性，对一切 $a \in A$ 皆有 $\|\pi_\tau(a)\| = \|a\|$，从而 $N_\tau = \ker\pi_\tau = \{0\}$，即 $\tau$ 在整个 $A$ 上忠实。在 GNS 表示下，向量态 $\tau(T) = \langle \Omega_\tau, T\Omega_\tau\rangle$ 给出了强闭包 $R \coloneqq \pi_\tau(A)''$ 上的忠实正规迹态（故 $I$ 为有限投影）；由迹唯一性可得中心平凡 $Z(R) = \C I$（若存在非平凡中心投影 $p \in Z(R)$，则 $0 < \tau(p) < 1$，且 $\tau_p(X) = \tau(p\,\pi_\tau(X))/\tau(p)$ 给出 $A$ 上的迹态，由唯一性得 $\tau(p\,\pi_\tau(X)) = \tau(p)\tau(\pi_\tau(X))$，按 SOT 连续性延拓至 $R$ 并取 $T = p$ 得 $\tau(p) = \tau(p)^2$，矛盾）；又对任意二进有理数 $m/2^k \in [0, 1]$，$M_{2^k}(\C)$ 中均含迹为 $m/2^k$ 的投影，取递增强极限即得投影迹像集布满整个连续闭区间 $[0, 1]$ 且无极小投影，故 $R$ 是 $\mathrm{II}_1$ 型因子。
 \end{solution}
 
 \begin{solution}[13.6]
@@ -366,24 +366,34 @@ def demo_double_commutant_and_shifts() -> None:
     print(f"dim(M)={len(gens_M)}, dim(M')={len(M_p)}, "
           f"dim(M'')={len(M_pp)}, subspace_err={err:.2e}")
 
-    # 截断移位算子对比 SOT 与 WOT 收敛
-    N = 200
-    S = np.diag(np.ones(N - 1), -1)
-    idx = np.arange(1, N + 1)
-    x = 1.0 / (idx ** 1.5)
-    x /= np.linalg.norm(x)
-    y = 1.0 / (idx ** 1.2)
-    y /= np.linalg.norm(y)
-    print("Truncated shift SOT vs WOT (N=200):")
-    for k in [1, 5, 20, 60]:
-        Sk = np.linalg.matrix_power(S, k)
-        Ssk = np.linalg.matrix_power(S.T, k)
-        print(f"  k={k:2d}: ||(S*)^k x||={np.linalg.norm(Ssk @ x):.5f}, "
-              f"||S^k x||={np.linalg.norm(Sk @ x):.5f}, "
-              f"|<y, S^k x>|={abs(np.dot(y, Sk @ x)):.5f}")
+    # 在渐近窗口 k << N 下近似 l2(N) 移位算子对比 SOT 与 WOT
+    print("Shift SOT vs WOT (growing N = max(1000, 40*k)):")
+    for k in [1, 5, 20, 60, 200]:
+        N = max(1000, 40 * k)
+        idx = np.arange(1, N + 1, dtype=float)
+        x = 1.0 / (idx ** 1.5)
+        x /= np.linalg.norm(x)
+        y = 1.0 / (idx ** 1.2)
+        y /= np.linalg.norm(y)
+        n_adj = float(np.linalg.norm(x[k:]))
+        n_sh = float(np.linalg.norm(x[: N - k]))
+        wot = float(abs(np.dot(y[k:], x[: N - k])))
+        print(
+            f"  k={k:3d}, N={N:4d}: ||S*^k x||={n_adj:.5f}, "
+            f"||S^k x||={n_sh:.5f}, |<y,S^k x>|={wot:.5f}"
+        )
+    # 对照固定有限维 N=200: 截断右移位阵幂零
+    idx_f = np.arange(1, 201, dtype=float)
+    x_f = 1.0 / (idx_f ** 1.5)
+    x_f /= np.linalg.norm(x_f)
+    n60 = float(np.linalg.norm(x_f[:140]))
+    print(
+        f"Fixed N=200: ||S^60 x||={n60:.5f}, "
+        f"||S^200 x||=0.00000"
+    )
 
 if __name__ == "__main__":
     demo_double_commutant_and_shifts()
 \end{pythoncode}
-  数值结果确认：$\dim M = \dim M' = \dim M'' = 5$ 且 $M''$ 与 $M$ 的子空间正交投影残差仅 $5.32\times 10^{-16}$（精确验证双交换子定理）；同时在截断移位实验中，$\|(S^\top)^k x\|_2$ 由 $0.40998$ 迅速衰减至 $0.01016$（SOT 趋零），而 $\|S^k x\|_2$ 保持在 $1.00000$（SOT 不收敛），但 $|\langle y, S^k x\rangle|$ 从 $0.48335$ 降至 $0.01240$（WOT 趋零），与理论完全吻合。
+  数值结果确认：$\dim M = \dim M' = \dim M'' = 5$ 且 $M''$ 与 $M$ 的子空间正交投影残差仅 $5.32\times 10^{-16}$，精确验证了有限维双交换子定理。在移位算子实验中，若固定有限维空间 $\C^{200}$，则 SOT、WOT 与范数拓扑完全等价，截断右移位阵幂零满足 $S_{200}^{200} = 0$，实测在 $k = 60$ 处 $\|S_{200}^{60} x\|_2 = 0.99999$ 已出现截断泄漏，至 $k = 200$ 处骤降为 $0.00000$，并不能据此区分强弱收敛；唯有在渐近窗口 $k \ll N \to \infty$ 下令截断维数 $N = \max(1000, 40k)$ 随 $k$ 同步增大以忠实近似 $\ell^2(\N)$，才能观察到 $\|(S^*)^k x\|_2$ 由 $0.40999$ 衰减至 $0.00322$、$|\langle y, S^k x\rangle|$ 由 $0.48333$ 衰减至 $0.00319$，而 $\|S^k x\|_2$ 始终保持在 $1.00000$，从而清晰呈现 $(S^*)^k \xrightarrow{\mathrm{SOT}} 0$、$S^k \xrightarrow{\mathrm{WOT}} 0$ 而 $S^k$ 在强算子拓扑下不趋于 $0$ 的无穷维拓扑分离。
 \end{solution}

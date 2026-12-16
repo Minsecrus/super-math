@@ -182,7 +182,7 @@ flowchart LR
 > 在 $K(\mathcal{A})$ 中，$\mathrm{Qis}$ 同时容许左、右分式演算。定义**导出范畴**为 $D(\mathcal{A}) \coloneqq K(\mathcal{A})[\mathrm{Qis}^{-1}]$（配 $\gamma : K(\mathcal{A}) \to D(\mathcal{A})$），则：
 >
 > 1. $D(\mathcal{A})$ 继承典范三角范畴结构，且 $\mathbf{Ch}(\mathcal{A})$ 中每个短正合列 $0 \to X \to Y \to Z \to 0$ 成为 $D(\mathcal{A})$ 中的特异三角形 $X \to Y \to Z \to X[1]$（因 $\operatorname{Cone}(X \to Y) \xrightarrow{\sim} Z$ 为拟同构）。
-> 2. 对三角函子 $F : K(\mathcal{A}) \to K(\mathcal{B})$，其**全左导出函子** $\mathbf{L}F : D(\mathcal{A}) \to D(\mathcal{B})$ 正是右 Kan 扩张 $\operatorname{Ran}_{\gamma_{\mathcal{A}}}(\gamma_{\mathcal{B}} \circ F)$，**全右导出函子** $\mathbf{R}F$ 正是左 Kan 扩张 $\operatorname{Lan}_{\gamma_{\mathcal{A}}}(\gamma_{\mathcal{B}} \circ F)$（汇通第 8、10 章）。
+> 2. 对三角函子 $F : K(\mathcal{A}) \to K(\mathcal{B})$，只要右 Kan 扩张 $\operatorname{Ran}_{\gamma_{\mathcal{A}}}(\gamma_{\mathcal{B}} \circ F)$ 存在，它便构成 $F$ 的**全左导出函子** $\mathbf{L}F : D(\mathcal{A}) \to D(\mathcal{B})$；对偶地，只要左 Kan 扩张 $\operatorname{Lan}_{\gamma_{\mathcal{A}}}(\gamma_{\mathcal{B}} \circ F)$ 存在，它便构成 $F$ 的**全右导出函子** $\mathbf{R}F : D(\mathcal{A}) \to D(\mathcal{B})$。当 $K(\mathcal{A})$ 具备足够多 $K$-投射或 $K$-内射复形等适应对象时，相应的全导出函子均自动存在，由此汇通第 8、10 章。
 > 3. 若 $\mathcal{A}$ 具足够多投射或内射对象，则对 $A, B \in \mathcal{A}$ 及一切 $n \ge 0$ 有
 >
 > $$
@@ -190,7 +190,7 @@ flowchart LR
 > $$
 
 > **注 17.8（三角范畴的根本缺陷：锥的非函子性与稳定 $\infty$-范畴）**：
-  公理 (TR3) 的核心局限在于填补态射 $h : Z \to Z'$ 仅**存在而不唯一**：在 $K(\mathcal{A})$ 与 $D(\mathcal{A})$ 中，不同的链同伦见证 $gu \sim u'f$ 会诱导出不等价的 $h : \operatorname{Cone}(u) \to \operatorname{Cone}(u')$，故**映射锥在三角范畴上不具函子性**。其根源在于商去链同伦时丢弃了高阶同伦信息；因此三角范畴只是预三角 dg-范畴或第 18 章**稳定 $\infty$-范畴的同伦范畴**。
+  公理 (TR3) 的核心局限在于填补态射 $h : Z \to Z'$ 仅**存在而不唯一**：在 $K(\mathcal{A})$ 与 $D(\mathcal{A})$ 中，不同的链同伦见证 $gu \sim u'f$ 会诱导出不等价的 $h : \operatorname{Cone}(u) \to \operatorname{Cone}(u')$，故**映射锥在三角范畴上不具函子性**。其根源在于商去链同伦时丢弃了高阶同伦信息；代数与几何中绝大多数自然出现的三角范畴都源自预三角 dg-范畴或第 18 章**稳定 $\infty$-范畴的同伦范畴**，在这些高阶增强中映射锥恢复了完全的函子性。需要留意的是，这一关系并非双向等价：例如谱的同伦范畴 $\mathrm{Ho}(\mathbf{Sp})$ 具有稳定 $\infty$-范畴增强却无 dg-增强，而 Muro–Schwede–Strickland 更构造出了不具备任何稳定 $\infty$-范畴或模型范畴增强的奇异三角范畴。
 
 ### 17.2.1 Verdier 商范畴、$t$-结构与阿贝尔心
 

@@ -483,14 +483,14 @@ $$
 称 $G$ 为 $P(\partial)$ 的**基本解**（fundamental solution / 自由空间 Green 函数）。于是对任意紧支源项 $f \in C_c^\infty(\mathbb{R}^n)$，卷积 $u \coloneqq G * f$ 满足 $P(\partial) u = (P(\partial)G) * f = \delta * f = f$。Fourier 变换将方程化为代数方程 $P(2\pi i \xi)\widehat{G}(\xi) = 1$；对椭圆算子 $-\Delta$，特征多项式 $4\pi^2|\xi|^2$ 仅在原点为零，我们用 Green 恒等式直接严格导出全维数 Newton 位势与对数位势：
 
 > [!IMPORTANT] 定理 9.20（Laplace 算子 $-\Delta$ 在 $\mathbb{R}^n$ 中的基本解）
-> 记单位球面 $S^{n-1} \subset \mathbb{R}^n$ 的面积为 $\omega_{n-1} = \frac{2\pi^{n/2}}{\Gamma(n/2)}$。定义局部可积缓增分布 $G \in L^1_{\mathrm{loc}}(\mathbb{R}^n) \cap \mathcal{S}'(\mathbb{R}^n)$ 为
+> 记单位球面 $S^{n-1} \subset \mathbb{R}^n$ 的表面积为 $|S^{n-1}| = n\omega_n = \frac{2\pi^{n/2}}{\Gamma(n/2)}$，其中 $\omega_n = \frac{\pi^{n/2}}{\Gamma(n/2+1)}$ 为第 5 章定义的单位 $n$ 维欧氏球体积。定义局部可积缓增分布 $G \in L^1_{\mathrm{loc}}(\mathbb{R}^n) \cap \mathcal{S}'(\mathbb{R}^n)$ 为
 >
 > $$
 > G(x) \coloneqq
 >     \begin{cases}
 >       -\dfrac{1}{2}|x|, & n = 1, \\[6pt]
 >       -\dfrac{1}{2\pi}\ln|x|, & n = 2, \\[8pt]
->       \dfrac{1}{(n-2)\omega_{n-1}}\,|x|^{2-n}, & n \ge 3.
+>       \dfrac{1}{(n-2)|S^{n-1}|}\,|x|^{2-n}, & n \ge 3.
 >     \end{cases}
 > $$
 >
@@ -500,12 +500,12 @@ $$
   
 $$
 \begin{aligned}
-\nabla G(x) &= -\frac{1}{\omega_{n-1}}\frac{x}{|x|^n}, \\
-    \Delta G(x) &= -\frac{1}{\omega_{n-1}}\left(\frac{n}{|x|^n} - \frac{n|x|^2}{|x|^{n+2}}\right) = 0,
+\nabla G(x) &= -\frac{1}{|S^{n-1}|}\frac{x}{|x|^n}, \\
+    \Delta G(x) &= -\frac{1}{|S^{n-1}|}\left(\frac{n}{|x|^n} - \frac{n|x|^2}{|x|^{n+2}}\right) = 0,
 \end{aligned}
 $$
 
-  （$n = 2$ 时 $\omega_1 = 2\pi$，两式同样成立）。任取 $\varphi \in \mathcal{S}(\mathbb{R}^n)$。由于 $G\Delta\varphi \in L^1(\mathbb{R}^n)$，由控制收敛定理，
+  （$n = 2$ 时 $|S^1| = 2\pi$，两式同样成立）。任取 $\varphi \in \mathcal{S}(\mathbb{R}^n)$。由于 $G\Delta\varphi \in L^1(\mathbb{R}^n)$，由控制收敛定理，
   
 $$
 \begin{aligned}
@@ -525,7 +525,7 @@ $$
   其中 $\nu$ 为 $A_{\varepsilon, R}$ 的外单位法向量。当 $R \to \infty$ 时，因 $\varphi, \nabla\varphi \in \mathcal{S}(\mathbb{R}^n)$ 速降而 $G, \nabla G$ 至多对数增长，外球面 $|x| = R$ 上的积分趋于 $0$。在内球面 $|x| = \varepsilon$ 上，外法向指向原点：$\nu = -\frac{x}{\varepsilon}$，故法向导数恰为
   
 $$
-\left.\frac{\partial G}{\partial\nu}\right|_{|x|=\varepsilon} = -\nabla G(x)\cdot\frac{x}{\varepsilon} = +\frac{1}{\omega_{n-1}\varepsilon^{n-1}}.
+\left.\frac{\partial G}{\partial\nu}\right|_{|x|=\varepsilon} = -\nabla G(x)\cdot\frac{x}{\varepsilon} = +\frac{1}{|S^{n-1}|\,\varepsilon^{n-1}}.
 $$
 
   于是剩余两项中，第二项满足
@@ -533,7 +533,7 @@ $$
 $$
 \begin{aligned}
 \left|\int_{|x|=\varepsilon} G\frac{\partial\varphi}{\partial\nu}\,\mathrm{d} S\right|
-    &\le \|\nabla\varphi\|_\infty\,\omega_{n-1}\varepsilon^{n-1}|G(\varepsilon)| \\
+    &\le \|\nabla\varphi\|_\infty\,|S^{n-1}|\,\varepsilon^{n-1}|G(\varepsilon)| \\
     &\xrightarrow{\varepsilon\to 0^+} 0
 \end{aligned}
 $$
@@ -542,7 +542,7 @@ $$
   
 $$
 \begin{aligned}
-\int_{|x|=\varepsilon} \varphi(x)\,\frac{1}{\omega_{n-1}\varepsilon^{n-1}}\,\mathrm{d} S(x)
+\int_{|x|=\varepsilon} \varphi(x)\,\frac{1}{|S^{n-1}|\,\varepsilon^{n-1}}\,\mathrm{d} S(x)
     &\xrightarrow{\varepsilon\to 0^+} \varphi(0) = \langle \delta, \varphi\rangle.
 \end{aligned}
 $$

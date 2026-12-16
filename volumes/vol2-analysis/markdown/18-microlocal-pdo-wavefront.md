@@ -5,7 +5,7 @@
 >
 >   **微局部分析**（Microlocal Analysis）的核心思想是将分析对象提升至余切丛**相空间** $T^*\mathbb{R}^n = \mathbb{R}^n_x \times \mathbb{R}^n_\xi$：
 >
-> - **算子代数层面**：常系数微分算子的逆（如 $(1 - \Delta)^{-1}$）不再是微分算子，而是频率乘子 $(1 + 4\pi^2|\xi|^2)^{-1}$。将乘子推广为同时依赖位置与动量的符号 $a(x, \xi)$，便构造出闭合的**拟微分算子代数 $\Psi^m$**：复合主符号为符号乘积，交换子主符号对应古典力学的 **Poisson 括号**，而椭圆算子均可递归求得近似逆（**参量 Parametrix**）。
+> - **算子代数层面**：常系数微分算子的逆（如 $(1 - \Delta)^{-1}$）不再是微分算子，而是频率乘子 $(1 + 4\pi^2|\xi|^2)^{-1}$。将乘子推广为同时依赖位置与动量的符号 $a(x, \xi)$，便构造出按阶数分次且对复合封闭的**拟微分算子滤子代数 $\Psi^\infty = \bigcup_{m \in \mathbb{R}}\Psi^m$**：复合主符号为符号乘积，交换子主符号对应古典力学的 **Poisson 括号**，而椭圆算子均可递归求得近似逆（**参量 Parametrix**）。
 > - **奇性几何层面**：用方向锥中的局部 Fourier 快降定义**波前集 $\operatorname{WF}(u) \subset T^*\mathbb{R}^n \setminus 0$**，它给出了分布乘积存在的充分条件，并通过 **Hörmander 奇性传播定理**刻画了线性 PDE 解的奇性沿主符号哈密顿流（**双特征线**）的传播规律。
 
 本章全程延续全卷统一的 Fourier 归一化约定 $\widehat{f}(\xi) = \int_{\mathbb{R}^n} f(x) e^{-2\pi i x\cdot\xi}\,\mathrm{d} x$ 与逆变换 $f(x) = \int_{\mathbb{R}^n} \widehat{f}(\xi) e^{2\pi i x\cdot\xi}\,\mathrm{d}\xi$，并记**归一化微分算子**与**日本括号**为
@@ -70,7 +70,7 @@ $$
 >       = \iint_{\mathbb{R}^n\times\mathbb{R}^n} e^{2\pi i(x-y)\cdot\xi} a(x, \xi)\,u(y)\,\mathrm{d} y\,\mathrm{d}\xi. \tag{18.2}
 > $$
 >
->     记 $\Psi^m_{\rho,\delta} \coloneqq \{\operatorname{Op}(a) \mid a \in S^m_{\rho,\delta}\}$、$\Psi^m \coloneqq \Psi^m_{1,0}$、$\Psi^{-\infty} \coloneqq \bigcap_m \Psi^m$。
+>     记 $\Psi^m_{\rho,\delta} \coloneqq \{\operatorname{Op}(a) \mid a \in S^m_{\rho,\delta}\}$、$\Psi^m \coloneqq \Psi^m_{1,0}$、$\Psi^{-\infty} \coloneqq \bigcap_m \Psi^m$ 以及全体有限阶算子组成的滤子代数 $\Psi^\infty \coloneqq \bigcup_{m \in \mathbb{R}} \Psi^m$。
 > 2. **Weyl 对称量子化**（振荡积分意义下）：
 >
 > $$
@@ -95,7 +95,7 @@ $$
   \text{故 } a \text{ 为实值符号} \iff \operatorname{Op}^w(a) \text{ 形式自伴}.
 $$
 
-例如 $a(x, \xi) = x_j \xi_j$ 在左量子化下给出非对称算子 $x_j D_{x_j}$，而在 Weyl 量子化下给出对称化算子 $\frac{1}{2}(x_j D_{x_j} + D_{x_j} x_j)$（见习题 18.1）。
+值得指出，尽管定义 18.1 为确保全局一致估计要求符号关于 $x$ 一致有界，积分表达式 (18.2)–(18.3) 以及上述实符号形式自伴性同样直接适用于关于 $(x, \xi)$ 呈多项式增长的光滑符号，在 $\mathcal{S}(\mathbb{R}^n)$ 上良定义并满足相同的有限项形式伴随与复合代数展开。例如多项式符号 $a(x, \xi) = x_j \xi_j$ 虽不属全域一致符号类 $S^1$，但在 $\mathcal{S}(\mathbb{R}^n)$ 上其左量子化给出非对称算子 $x_j D_{x_j}$，而 Weyl 量子化给出对称化算子 $\frac{1}{2}(x_j D_{x_j} + D_{x_j} x_j)$，详见习题 18.1。
 
 ### 18.1.3 Kohn–Nirenberg 复合演算与 Calder\'on–Vaillancourt $L^2$ 有界性
 
@@ -454,7 +454,7 @@ if __name__ == "__main__":
 ## 本章习题
 
 1. **18.1** **[基础]**
-    考察线性符号 $a(x, \xi) = x_j \xi_j$（$1 \le j \le n$，固定指标不求和）。在全卷归一化 $D_{x_j} = \frac{1}{2\pi i}\partial_{x_j}$ 下：
+    固定指标 $j \in \{1, \dots, n\}$，考察多项式符号 $a(x, \xi) = x_j \xi_j$。该符号随 $x_j$ 线性无界增长而不属全域一致符号类 $S^1$，但在 $\mathcal{S}(\mathbb{R}^n)$ 上仍可通过式 (18.2) 与 (18.3) 良定义左量子化与 Weyl 量子化。在全卷归一化 $D_{x_j} = \frac{1}{2\pi i}\partial_{x_j}$ 下：
     (a) 计算左量子化 $\operatorname{Op}(a) u = x_j D_{x_j} u$ 的形式 $L^2$ 伴随 $\operatorname{Op}(a)^*$，验证其不等于 $\operatorname{Op}(a)$；
     (b) 直接依据 (18.3) 算出 Weyl 量子化 $\operatorname{Op}^w(a) u = \frac{1}{2}(x_j D_{x_j} + D_{x_j} x_j) u$，并验证其严格形式自伴。
 2. **18.2** **[基础]**

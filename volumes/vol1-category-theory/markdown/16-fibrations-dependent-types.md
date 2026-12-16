@@ -575,5 +575,5 @@ $$
     \Pi_{g'} \circ (f')^* \;\cong\; f^* \circ \Pi_g.
 $$
 
-  （提示：第一式利用拉回拼接引理，第二式对第一式取右伴随的唯一性。）
+  （提示：第一式利用拉回拼接引理；第二式先将拉回方块转置，互换 $(f, f')$ 与 $(g, g')$ 得到 $\Sigma_{f'} \circ (g')^* \cong g^* \circ \Sigma_f$，再对两端取右伴随并利用右伴随的唯一性。）
 6. **16.6** **[编程]**  **编程实现有限 Heyting 超教义与 Lawvere 等词检验**：扩展本章的 TypeScript 代码镜像，在有限集范畴 $\mathbf{FinSet}$ 上实现子对象超教义 $\operatorname{Sub}(\mathbf{FinSet})$ 中的 $\forall_f$（全称像）与 Heyting 蕴含 $A \Rightarrow B = (I \setminus A) \cup B$；按命题 16.14 用 $\exists_{\Delta_X}(\top_X)$ 构造三元集 $X = \{0, 1, 2\}$ 上的等词谓词 $\mathrm{Eq}_X$，并遍历 $X$ 上全部 $2^3 = 8$ 个谓词 $\psi$，编程自动验证自反性与 Leibniz 代换律 $\mathrm{Eq}_X \land \pi_1^*(\psi) \le \pi_2^*(\psi)$。

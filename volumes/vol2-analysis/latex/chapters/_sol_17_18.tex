@@ -16,8 +16,8 @@
     \[
       u_0'\!\left(\frac{1}{\sqrt{3}}\right) = \frac{-2/\sqrt{3}}{(4/3)^2} = -\frac{3\sqrt{3}}{8}.
     \]
-    由此得首次激波形成时刻 $T^* = \frac{8}{3\sqrt{3}} = \frac{8\sqrt{3}}{9}$，起始特征点 $x_0^* = \frac{1}{\sqrt{3}}$。
-    \item 对 $u_0(x) = -\arctan x$，一阶导数 $u_0'(x) = -(1 + x^2)^{-1}$ 显然在 $x_0^* = 0$ 处达到全局极小值 $-1$，故 $T^* = 1$，激波首次在从 $x_0^* = 0$ 出发的特征线上形成。
+    由此得精确梯度爆破时刻 $T^* = \frac{8}{3\sqrt{3}} = \frac{8\sqrt{3}}{9}$，对应特征线出发位置 $x_0^* = \frac{1}{\sqrt{3}}$，解自此时起形成激波。
+    \item 对 $u_0(x) = -\arctan x$，一阶导数 $u_0'(x) = -(1 + x^2)^{-1}$ 显然在 $x_0^* = 0$ 处达到全局极小值 $-1$，故 $T^* = 1$，梯度率先在从 $x_0^* = 0$ 出发的特征线上爆破，解自 $t > 1$ 起演化出间断激波。
   \end{enumerate}
 \end{solution}
 
@@ -163,9 +163,11 @@ def demo_kruzhkov_contraction() -> None:
     u = -np.sin(np.pi * x)
     v = -np.sin(np.pi * x) + 0.25 * np.sin(2.0 * np.pi * x)
     d0 = float(np.sum(np.abs(u - v)) * dx)
-    T, t = 0.6, 0.0  # 越过爆破时间 T* = 1/pi 约 0.3183
+    # Tu* = 1/pi (~0.3183), Tv* = 4/(3*pi) (~0.4244)
+    T, t = 0.6, 0.0
     while t < T - 1e-12:
-        amax = max(float(np.max(np.abs(u))), float(np.max(np.abs(v))))
+        amax = max(float(np.max(np.abs(u))),
+                   float(np.max(np.abs(v))))
         dt = min(0.45 * dx / max(amax, 1e-6), T - t)
         def godunov_step(w: np.ndarray) -> np.ndarray:
             wR = np.roll(w, -1)
@@ -176,38 +178,49 @@ def demo_kruzhkov_contraction() -> None:
         u, v = godunov_step(u), godunov_step(v)
         t += dt
     dT = float(np.sum(np.abs(u - v)) * dx)
-    print(f"Kruzhkov L1: d0={d0:.5f}, dT={dT:.5f} (ratio={dT/d0:.3f})")
+    print(f"Kruzhkov L1: d0={d0:.5f}, dT={dT:.5f} "
+          f"(ratio={dT/d0:.3f})")
 
 def demo_two_soliton_collision() -> None:
     N, L = 512, 40.0
     dx = L / N
     x = np.linspace(-L / 2.0, L / 2.0, N, endpoint=False)
     k = 2.0 * np.pi * np.fft.fftfreq(N, d=dx)
-    # 两支孤子分别以速度 +2 与 -2 相向运动, t=2.5 处发生弹性碰撞
-    u = ((np.sqrt(2.0) / np.cosh(x + 5.0)) * np.exp(1j * x)
-         + (np.sqrt(2.0) / np.cosh(x - 5.0)) * np.exp(-1j * x))
+    # 两孤子以速度 +2 与 -2 相向运动, t=2.5 附近弹性碰撞
+    s2 = np.sqrt(2.0)
+    u = ((s2 / np.cosh(x + 5.0)) * np.exp(1j * x)
+         + (s2 / np.cosh(x - 5.0)) * np.exp(-1j * x))
     def invariants(w: np.ndarray):
         M = float(np.sum(np.abs(w) ** 2) * dx)
         wx = np.fft.ifft(1j * k * np.fft.fft(w))
-        kin, pot = 0.5 * np.abs(wx) ** 2, 0.25 * np.abs(w) ** 4
+        kin = 0.5 * np.abs(wx) ** 2
+        pot = 0.25 * np.abs(w) ** 4
         return M, float(np.sum(kin - pot) * dx)
     M0, E0 = invariants(u)
     dt, steps = 0.005, 1000
     lin = np.exp(-1j * (k ** 2) * dt)
-    for _ in range(steps):
+    max_dM, max_dE, t_dE = 0.0, 0.0, 0.0
+    for step in range(1, steps + 1):
         u *= np.exp(0.5j * (np.abs(u) ** 2) * dt)
         u = np.fft.ifft(np.fft.fft(u) * lin)
         u *= np.exp(0.5j * (np.abs(u) ** 2) * dt)
+        Ms, Es = invariants(u)
+        max_dM = max(max_dM, abs(Ms - M0))
+        if abs(Es - E0) > max_dE:
+            max_dE = abs(Es - E0)
+            t_dE = step * dt
     M1, E1 = invariants(u)
     peak = float(np.max(np.abs(u)))
-    print(f"2-soliton T=5: dM={abs(M1-M0):.2e}, dE={abs(E1-E0):.2e}")
-    print(f"  post-collision peak |u|={peak:.4f}")
+    print(f"End T=5: dM={abs(M1-M0):.2e}, "
+          f"dE={abs(E1-E0):.2e}")
+    print(f"Max: dM={max_dM:.2e}, dE={max_dE:.3e} "
+          f"(t={t_dE:.3f}), peak={peak:.4f}")
 
 if __name__ == "__main__":
     demo_kruzhkov_contraction()
     demo_two_soliton_collision()
 \end{pythoncode}
-  运行结果验证：(a) 越过爆破时间后，Godunov 格式中变号扰动的 $L^1$ 距离由 $0.31832$ 严格收缩至 $0.13882$（缩减约 $56\%$），直观验证了激波吸收特征信息带来的 $L^1$ 耗散；(b) 两支 NLS 孤子于 $t = 2.5$ 穿越彼此后保持各自峰值 $\sqrt{2} \approx 1.4142$，全程质量漂移为 $1.69 \times 10^{-12}$，哈密顿能量漂移为 $3.51 \times 10^{-9}$。
+  运行结果验证：(a) 两组初值各自的梯度爆破时刻分别为 $T^*_u = 1/\pi \approx 0.3183$ 与 $T^*_v = 4/(3\pi) \approx 0.4244$；演进至同时越过二者的 $T = 0.6$ 后，Godunov 格式中变号扰动的 $L^1$ 距离由 $0.31832$ 严格收缩至 $0.13882$（缩减约 $56\%$），直观验证了激波吸收特征信息带来的 $L^1$ 耗散；(b) 两支 NLS 孤子于 $t = 2.5$ 附近穿越彼此后保持各自峰值 $\sqrt{2} \approx 1.4142$，无论全程最大偏差还是首末偏差，质量漂移均维持在 $1.69 \times 10^{-12}$；对于哈密顿能量，首末差 $|E(5) - E(0)| = 3.51 \times 10^{-9}$，而逐时刻监测显示演化全程的最大能量偏差达 $1.244 \times 10^{-3}$（出现在 $t = 2.325$ 孤子强烈重叠的碰撞瞬间），这源于时间可逆 Strang 分裂保持的是 $O(\Delta t^2)$ 修正哈密顿量，碰撞期间的瞬态偏差在两孤子对称分离后相互抵消。
 \end{solution}
 
 % ============================================================================
@@ -223,7 +236,7 @@ if __name__ == "__main__":
     &= \int_{\R^n} \overline{u(x)}\,\frac{1}{2\pi i}\partial_{x_j}\bigl(x_j v(x)\bigr)\,\dd x
     = \bigl\langle u,\, D_{x_j}(x_j v) \bigr\rangle_{L^2}.
   \end{align*}
-  于是 $\operatorname{Op}(x_j\xi_j)^* v = D_{x_j}(x_j v) = x_j D_{x_j} v + \frac{1}{2\pi i} v \neq \operatorname{Op}(x_j\xi_j) v$（恰与定理~\ref{thm:ch18-composition}(1) 的形式伴随符号 $a^* = x_j\xi_j + \partial_{\xi_j} D_{x_j}(x_j\xi_j) = x_j\xi_j + \frac{1}{2\pi i}$ 吻合）。
+  于是 $\operatorname{Op}(x_j\xi_j)^* v = D_{x_j}(x_j v) = x_j D_{x_j} v + \frac{1}{2\pi i} v \neq \operatorname{Op}(x_j\xi_j) v$。尽管 $x_j\xi_j$ 随 $x_j$ 增长而不属全域一致符号类 $S^1$，但作为多项式增长符号，该直接计算结果仍与定理~\ref{thm:ch18-composition}(1) 的有限项形式伴随展开 $a^* = x_j\xi_j + \partial_{\xi_j} D_{x_j}(x_j\xi_j) = x_j\xi_j + \frac{1}{2\pi i}$ 完全一致。
 
   \textbf{(b) Weyl 量子化的对称性。}
   直接展开定义式~\eqref{eq:ch18-op-weyl} 中 $a(\frac{x+y}{2}, \xi) = \frac{1}{2}x_j \xi_j + \frac{1}{2}y_j \xi_j$：

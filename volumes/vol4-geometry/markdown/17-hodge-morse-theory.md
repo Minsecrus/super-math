@@ -753,7 +753,15 @@ $$
 一维谐振子 $-\partial_i^2 + 4t^2(y^i)^2$ 的特征值为 $2t(2m_i+1)$（$m_i\in{\mathbb{Z}}_{\ge 0}$），叠加自旋项 $\pm 2t$ 后总特征值为 $2t\sum_{i=1}^n(2m_i + 1 \pm 1)\ge 0$。零特征值当且仅当所有 $m_i=0$ 且每个 $i$ 均取负号（即 $i\in I \iff \varepsilon_i=-1$）时唯一取到——恰对应唯一的 $\lambda$-形式高斯基态 $\psi_p = e^{-t|y|^2}\mathrm{d} y^1\wedge\cdots\wedge\mathrm{d} y^\lambda$。因此每个指标为 $k$ 的临界点精确贡献一个近似零特征形式，而所有激发态能量均 $\ge 4t$，由此得到 $\dim\Omega^k_{\mathrm{small}}(t)=c_k(f)$ 与有限维复形 $(\Omega^\bullet_{\mathrm{small}}(t),\mathrm{d}_t)$。 $\blacksquare$
 
 > **注 17.24（奇异分层空间上的相交同调与反常层桥梁）**：
-定理 17.6 与 Poincaré 对偶均以流形光滑无奇点为前提；在带奇点的代数簇或分层伪流形 $X$（如奇异射影超曲面、圆锥空间）上，普通奇异同调与上同调一般不再满足 Poincaré 对偶与硬 Lefschetz 定理。Goresky 与 MacPherson 通过引入**反常度**（perversity）函数 $\bar p\colon{\mathbb{Z}}_{\ge 2}\to{\mathbb{Z}}_{\ge 0}$（满足 $\bar p(2)=0$ 与 $\bar p(c)\le \bar p(c+1)\le \bar p(c)+1$），将链复形限制为与各余维 $c$ 奇异层 $S_{n-c}$ 满足维数截断 $\dim(\sigma\cap S_{n-c}) \le k - c + \bar p(c)$ 的容许链，构造了**相交同调**（intersection homology）$IH^{\bar p}_k(X;{\mathbb{Q}})$。它不仅为互补反常度 $\bar p+\bar q=\bar t$（$\bar t(c)=c-2$）精确恢复了广义 Poincaré 对偶 $IH^{\bar p}_k(X;{\mathbb{Q}})\cong IH^{\bar q}_{n-k}(X;{\mathbb{Q}})$，而且在可构层导出范畴 $D^b_c(X)$（参见卷一·第 17 章与卷三·第 13 章）中，中反常度相交上同调对应于对象 $\mathrm{IC}_X$——它们恰是 $D^b_c(X)$ 中由中反常 $t$-结构切出的阿贝尔子范畴**反常层范畴**（perverse sheaves）$\mathrm{Perv}(X)$ 的单对象。Beilinson–Bernstein–Deligne–Gabber 分解定理进一步将光滑 Kähler 流形的 Hodge 理论与硬 Lefschetz 定理整体推广到了奇异射影簇的 $\mathrm{IC}_X$ 上。
+定理 17.6 与 Poincaré 对偶均以流形光滑无奇点为前提；在带奇点的代数簇或 $n$ 维分层伪流形 $X$（如奇异射影超曲面、圆锥空间）上，普通奇异同调与上同调一般不再满足 Poincaré 对偶与硬 Lefschetz 定理。Goresky 与 MacPherson 引入**反常度**（perversity）函数 $\bar p\colon{\mathbb{Z}}_{\ge 2}\to{\mathbb{Z}}_{\ge 0}$ 满足 $\bar p(2)=0$ 与 $\bar p(c)\le \bar p(c+1)\le \bar p(c)+1$，将普通链复形限制为**容许链**构成的子复形：一条 $k$-链 $\xi$ 称为 $\bar p$-容许的，当且仅当 $\xi$ 本身及其边界 $\partial\xi$ 对每个余维 $c\ge 2$ 的奇异层 $S_{n-c}$ 同时满足维数截断
+
+$$
+\dim\bigl(|\xi|\cap S_{n-c}\bigr) \le k - c + \bar p(c),
+  \qquad
+  \dim\bigl(|\partial\xi|\cap S_{n-c}\bigr) \le (k-1) - c + \bar p(c),
+$$
+
+由此保证边缘算子 $\partial$ 保持容许性并定义**相交同调**（intersection homology）$IH^{\bar p}_k(X;{\mathbb{Q}})$。它不仅为满足 $\bar p+\bar q=\bar t$（$\bar t(c)=c-2$）的互补反常度精确恢复了广义 Poincaré 对偶 $IH^{\bar p}_k(X;{\mathbb{Q}})\cong IH^{\bar q}_{n-k}(X;{\mathbb{Q}})$，而且在可构层导出范畴 $D^b_c(X)$（参见卷一·第 17 章与卷三·第 13 章）中，由中反常 $t$-结构切出的阿贝尔子范畴构成**反常层范畴**（perverse sheaves）$\mathrm{Perv}(X)$。$\mathrm{Perv}(X)$ 的全部单对象正是由 $X$ 中任意光滑不可约局部闭子簇 $Z\subseteq X$ 及其上任意不可约局部系统 $\mathcal{L}$ 决定的相交上同调复形 $\mathrm{IC}(\overline{Z},\mathcal{L})$；特别地，当 $X$ 不可约时，常系数中反常度相交上同调对应的 $\mathrm{IC}_X = \mathrm{IC}(X,{\mathbb{Q}})$ 是支撑于全空间的典型单对象。Beilinson–Bernstein–Deligne–Gabber 分解定理进一步将光滑 Kähler 流形的 Hodge 理论与硬 Lefschetz 定理整体推广到了奇异射影簇的 $\mathrm{IC}(\overline{Z},\mathcal{L})$ 上。
 
 > [!NOTE] 从 Hodge 与 Morse 到 Morse–Smale 复形、Floer 同调与 Witten 形变
 > Hodge 理论与 Morse 理论看似分别来自分析与拓扑两个方向，但在以下两方面密切贯通：

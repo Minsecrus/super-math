@@ -361,7 +361,7 @@ Morita 等价保持中心（$Z(R) \cong \End(\id_{R\text{-}\Mod}) \cong Z(S)$，
 $e_i$ 是两两正交的幂等元，$1 = \sum_i e_i$；$kQ$ 有限维当且仅当 $Q$ 无有向圈。一个顶点一个环的箭图给出 $k[T]$，一个顶点 $r$ 个环给出自由代数 $k\langle T_1, \dots, T_r \rangle$。对线性定向的 $A_n$ 箭图 $1 \to 2 \to \cdots \to n$，从 $i$ 到 $j$ 的路当 $i \le j$ 时恰有一条，把它映为矩阵单位 $E_{ji}$ 给出 $kQ$ 与下三角矩阵代数的同构，后者又经反序置换矩阵共轭同构于 $T_n(k)$。
 
 \begin{definition}[箭图表示]\label{def:ch4-quiver-rep}
-  $Q$ 的 $k$-\textbf{表示}（representation）$V$ 由每个顶点 $i$ 处的有限维向量空间 $V_i$ 与每个箭头 $\alpha$ 处的线性映射 $V_\alpha : V_{s(\alpha)} \to V_{t(\alpha)}$ 组成；态射 $\varphi : V \to W$ 是一族线性映射 $\varphi_i : V_i \to W_i$，满足 $W_\alpha \varphi_{s(\alpha)} = \varphi_{t(\alpha)} V_\alpha$。它们构成 $k$-线性范畴 $\Rep_k(Q)$。$\underline{\dim}\, V = (\dim V_1, \dots, \dim V_n)$ 称为\textbf{维数向量}（dimension vector）；$S(i)$ 表示仅在顶点 $i$ 处为 $k$、其余为零的表示。表示称为\textbf{不可分解的}（indecomposable），若它非零且不同构于两个非零表示的直和。
+  $Q$ 的 $k$-\textbf{表示}（representation）$V$ 由每个顶点 $i$ 处的有限维向量空间 $V_i$ 与每个箭头 $\alpha$ 处的线性映射 $V_\alpha : V_{s(\alpha)} \to V_{t(\alpha)}$ 组成；态射 $\varphi : V \to W$ 是一族线性映射 $\varphi_i : V_i \to W_i$，满足 $W_\alpha \varphi_{s(\alpha)} = \varphi_{t(\alpha)} V_\alpha$。它们构成 $k$-线性范畴 $\Rep_k(Q)$。$\underline{\dim}\, V = (\dim V_1, \dots, \dim V_n)$ 称为\textbf{维数向量}（dimension vector）；$S(i)$ 表示在顶点 $i$ 处取空间 $k$、其余顶点处均为零空间，且对全体箭头 $\alpha \in Q_1$ 均取零映射 $S(i)_\alpha = 0$ 的单表示。表示称为\textbf{不可分解的}（indecomposable），若它非零且不同构于两个非零表示的直和。
 \end{definition}
 
 函子 $V \mapsto \bigoplus_i V_i$（路 $\alpha_m \cdots \alpha_1$ 作用为 $V_{\alpha_m} \circ \cdots \circ V_{\alpha_1}$，$e_i$ 作用为到 $V_i$ 的投影）与 $M \mapsto (e_i M)_i$ 互为拟逆，给出 $\Rep_k(Q)$ 与有限维左 $kQ$-模范畴的等价（卷一·第~3 章）。

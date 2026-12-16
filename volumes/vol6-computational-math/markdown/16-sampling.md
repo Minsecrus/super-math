@@ -655,13 +655,13 @@ $$
 
 （$\beta>0$ 为逆温度，$h\in{\mathbb{R}}$ 为外磁场）。
 
-1. **Curie–Weiss 平均场模型**：在完全图 $K_n$ 上取缩放耦合 $\beta/n$ 与 $h=0$，平均场磁化强度 $m = \frac{1}{n}\sum_i \mathbb{E}[X_i]$ 满足自洽方程 $m = \tanh(\beta m)$。当 $\beta \le \beta_c = 1$（高温无序相）时仅有唯一解 $m=0$；一旦 $\beta > 1$（低温铁磁相），解分岔为一对对称非零稳态 $\pm m^*(\beta)$，出现自发对称破缺。
-2. **二维方格点阵与 MCMC 电导瓶颈**：在二维格点 ${\mathbb{Z}}^2$（$h=0$）上，Onsager 精确临界逆温度为 $\beta_c = \frac{1}{2}\ln(1+\sqrt{2}) \approx 0.4407$。当 $\beta < \beta_c$ 时，系统满足强空间混合性，单点 Gibbs（Glauber）动力学实现 $O(n\log n)$ 快速混合（其中 Dobrushin 唯一性仅在 $\beta < \frac{1}{4}\ln 3 \approx 0.2747$ 内成立，有环 BP 仅在 Bethe 阈值 $\beta < \frac{1}{2}\ln 2 \approx 0.3466$ 内收敛至唯一顺磁解，越过该阈值即提前分岔出伪铁磁不动点）；一旦 $\beta > \beta_c$，全正与全负两宏观相之间隔着能量代价正比于界面周长的自由能势垒，导致定理 16.4 的电导 $\Phi_\star \sim e^{-\Omega(\sqrt{n})}$，Glauber 采样器的混合时间呈指数发散，同时 Bethe 自由能出现多个局部极小值。
+1. **Curie–Weiss 平均场模型**：在完全图 $K_n$ 上取缩放耦合 $\beta/n$ 与外场 $h$。当零外场 $h=0$ 且顶点数 $n$ 有限时，由自旋反转对称性 $p_\beta(-x)=p_\beta(x)$，精确期望磁化强度 $\mathbb{E}[\bar{X}_n] = \frac{1}{n}\sum_{i=1}^n \mathbb{E}[X_i]$ 对任意 $\beta>0$ 恒严格为零。然而在大规模极限下，以独立乘积族近似所得的平均场变分不动点，以及在热力学极限中先令 $n\to\infty$ 再令外场 $h\to 0^\pm$ 所得的纯相自发磁化强度 $m = \lim_{h\to 0^\pm}\lim_{n\to\infty}\mathbb{E}_{\beta,h}[\bar{X}_n]$，均满足自洽方程 $m = \tanh(\beta m)$。当 $\beta \le \beta_c = 1$ 处于高温无序相时，方程仅有唯一解 $m=0$；一旦 $\beta > 1$ 进入低温铁磁相，解分岔为一对对称非零稳态 $\pm m^*(\beta)$，零外场经验磁化强度 $\bar{X}_n$ 的分布渐近集中于两纯相的等权混合 $\frac{1}{2}\delta_{-m^*(\beta)} + \frac{1}{2}\delta_{+m^*(\beta)}$，出现自发对称破缺。
+2. **二维方格点阵与 MCMC 电导瓶颈**：在二维格点 ${\mathbb{Z}}^2$ 的零外场情形 $h=0$ 下，Onsager 精确临界逆温度为 $\beta_c = \frac{1}{2}\ln(1+\sqrt{2}) \approx 0.4407$。将模型限制在含 $n=L^2$ 个顶点的有限方块 $\Lambda_L\subset{\mathbb{Z}}^2$ 上并配自由或周期边界条件：当 $\beta < \beta_c$ 时，系统满足强空间混合性，有限状态链上的单点 Gibbs（Glauber）动力学实现 $O(n\log n)$ 快速混合；相比之下，Dobrushin 唯一性判据仅覆盖 $\beta < \frac{1}{4}\ln 3 \approx 0.2747$，而有环 BP 仅在 Bethe 阈值 $\beta < \frac{1}{2}\ln 2 \approx 0.3466$ 内收敛至唯一顺磁解，越过该阈值即提前分岔出伪铁磁不动点。一旦 $\beta > \beta_c$，在自由或周期边界条件下，正负两宏观相之间隔着能量代价正比于界面周长 $\Theta(L)=\Theta(\sqrt{n})$ 的自由能势垒，导致有限链在定理 16.4 中的电导满足 $\Phi_\star \le e^{-\Omega(\sqrt{n})}$，Glauber 采样器的混合时间随之呈 $e^{\Omega(\sqrt{n})}$ 指数级发散，同时 Bethe 自由能出现多个局部极小值。
 
 当因子图不是稀疏树、而是高维稠密随机线性测量图（每个观测与全部 $d$ 个未知量弱耦合）时，直接运行 BP 需维护 $O(nd)$ 条连续密度消息。借助中心极限定理将消息高斯化并精确保留二阶记忆修正，便得到高维统计物理推断的核心算法——**近似消息传递**（AMP）。
 
 > [!IMPORTANT] 命题 16.22（近似消息传递（AMP）与状态演化）
-> 考虑高维线性观测模型 $y = A x^* + w$，其中设计矩阵 $A\in{\mathbb{R}}^{n\times d}$ 的元素独立同分布于 $\mathcal{N}(0, 1/n)$，噪声 $w\sim\mathcal{N}(0,\sigma^2 I_n)$，采样比 $n/d \to \delta\in(0,\infty)$，且真信号坐标经验分布弱收敛于先验 $X^*$。给定一列逐坐标可微去噪器 $\eta_t:{\mathbb{R}}\to{\mathbb{R}}$（例如对应 $\ell_1$ 稀疏回归的软阈值函数，或贝叶斯最优后验均值 $\eta_t(r)=\mathbb{E}[X^*\mid X^*+\tau_t Z = r]$），**近似消息传递（AMP）算法**自 $x^0=0,\, z^0=y$ 起按如下递推更新：
+> 考虑高维线性观测模型 $y = A x^* + w$，其中设计矩阵 $A\in{\mathbb{R}}^{n\times d}$ 的元素独立同分布于 $\mathcal{N}(0, 1/n)$，独立噪声 $w\sim\mathcal{N}(0,\sigma^2 I_n)$，采样比 $n/d \to \delta\in(0,\infty)$。设真信号 $x^*\in{\mathbb{R}}^d$ 的坐标经验分布 $\frac{1}{d}\sum_{j=1}^d \delta_{x_j^*}$ 在 $2$-Wasserstein 距离 $W_2$ 下收敛至具有有限二阶矩的先验分布 $X^*$，即同时满足弱收敛与二阶矩收敛 $\frac{1}{d}\|x^*\|_2^2 \to \mathbb{E}[(X^*)^2] < \infty$。给定一列逐坐标作用的 Lipschitz 连续去噪器 $\eta_t:{\mathbb{R}}\to{\mathbb{R}}$，例如对应 $\ell_1$ 稀疏回归的软阈值函数或贝叶斯最优后验均值 $\eta_t(r)=\mathbb{E}[X^*\mid X^*+\tau_t Z = r]$，其导数 $\eta'_t$ 几乎处处存在；**近似消息传递（AMP）算法**自 $x^0=0,\, z^0=y$ 起按如下递推更新：
 >
 > $$
 > \begin{aligned}
@@ -670,7 +670,7 @@ $$
 > \end{aligned} \tag{16.18}
 > $$
 >
-> 其中 $\langle u\rangle \coloneqq \frac{1}{d}\sum_{j=1}^d u_j$，附加项 $\frac{1}{\delta} z^{t-1}\langle\eta'_{t-1}\rangle$ 称为 **Onsager 反应项**（Onsager reaction term）。在 $n,d\to\infty$ 极限下，Onsager 项精确抵消了迭代变量 $x^t$ 与固定随机矩阵 $A$ 之间累积的统计相关性，使有效观测向量 $r^t \coloneqq x^t + A^T z^t$ 在每步渐近解耦为加性高斯噪声模型 $r^t \stackrel{d}{\approx} x^* + \tau_t Z$（$Z\sim\mathcal{N}(0,I_d)$），其有效噪声方差严格遵循一维确定性**状态演化**（state evolution）方程：
+> 其中 $\langle u\rangle \coloneqq \frac{1}{d}\sum_{j=1}^d u_j$，附加项 $\frac{1}{\delta} z^{t-1}\langle\eta'_{t-1}\rangle$ 称为 **Onsager 反应项**（Onsager reaction term）。在 $n,d\to\infty$ 极限下，对任意固定迭代步 $t\ge 0$，Onsager 项精确抵消了迭代变量 $x^t$ 与固定随机矩阵 $A$ 之间累积的统计相关性，使有效观测向量 $r^t \coloneqq x^t + A^T z^t$ 与真信号 $x^*$ 的坐标经验联合分布按 $W_2$ 收敛至加性高斯噪声模型 $(X^*, X^* + \tau_t Z)$（$Z\sim\mathcal{N}(0,1)$ 独立于 $X^*$），其有效噪声方差严格遵循一维确定性**状态演化**（state evolution）方程：
 >
 > $$
 > \tau_{t+1}^2 = \sigma^2 + \frac{1}{\delta}\,\mathbb{E}\!\left[\bigl(\eta_t(X^* + \tau_t Z) - X^*\bigr)^2\right],
@@ -685,7 +685,7 @@ $$
 本节以纯 Python（NumPy，固定随机种子）在两个经典二维基准分布上同台量化评测五类核心算法：
 
 1. **二维强相关高斯（$\rho=0.9$，均值 $0$，边际方差 $1$）**：同台对比随机游走 MH、ULA（$h=0.12$）、MALA（$h=0.12$）、HMC（$\varepsilon=0.16, L=8$）与平均场 CAVI（精确迭代解），统计均值误差 $\|\widehat{\mu}\|_2$、协方差 Frobenius 误差 $\|\widehat{\Sigma}-\Sigma\|_F$、接受率与估计有效样本量（ESS）；
-2. **二维对称双峰高斯混合（峰心 $(\pm 2.0, 0)$，$\sigma=0.8$，等权重 $0.5/0.5$）**：对比窄步长 MH（困锁于单峰）、HMC（能够跨越能量谷地）与平均场 CAVI（集中于单一模态），直观检验左峰停留比例与均值误差。
+2. **二维坐标耦合双峰高斯混合（对角峰心 $(-1.6,-1.6)$ 与 $(+1.6,+1.6)$，$\sigma=0.75$，等权重 $0.5/0.5$）**：因为两坐标强耦合，对比窄步长 MH（困锁于单峰）、HMC（跨越能量谷地）与在网格上直接执行式 (16.13) 的平均场 CAVI（$q(x_1,x_2)=q_1(x_1)q_2(x_2)$ 塌缩至单一模态），数值计算各自左半平面概率 $p_{\mathrm{left}}=\mathbb{P}(X_1<0)$ 与均值误差。
 
 ### 2D 相关高斯与双峰混合分布上 MH、ULA、MALA、HMC 与 CAVI 对比
 
@@ -811,10 +811,10 @@ hm_ce = np.linalg.norm(np.cov(s_hm[burn:].T) - Sig)
 print(f"CAVI: var={v_vi[0]:.2f} covE={vi_ce:.3f} (no corr)")
 assert v_vi[0] < 0.20 and hm_ce < 0.15
 
-# --- 基准 2: 2D 对称双峰混合 (+-2.0, 0), sigma=0.8 ---
-sd_m = 0.8
+# --- 基准 2: 2D 耦合双峰 (+-1.6, +-1.6), sd=0.75 ---
+sd_m = 0.75
 iv = 1.0 / (sd_m ** 2)
-mL, mR = np.array([-2.0, 0.0]), np.array([2.0, 0.0])
+mL, mR = np.array([-1.6, -1.6]), np.array([1.6, 1.6])
 
 def U_bi(x):
     a = -0.5 * iv * np.sum((x - mL) ** 2)
@@ -829,17 +829,32 @@ def gU_bi(x):
     wL = 1.0 / (1.0 + np.exp(np.clip(b - a, -50.0, 50.0)))
     return iv * (wL * (x - mL) + (1.0 - wL) * (x - mR))
 
-xb0 = np.array([2.0, 0.0])
+xb0 = mR.copy()
 b_mh, _ = run_mh(U_bi, xb0, 0.25, 5000)
 b_hm, _ = run_hmc(U_bi, gU_bi, xb0, 0.35, 10, 5000)
-# 单峰高斯平均场 CAVI (从右峰启动, 局部 EM/VI 不动点)
-mu_c = np.array([2.0, 0.0])
+
+# 真实平均场 CAVI (16.13): 网格迭代 q1(x1)q2(x2)
+grid = np.linspace(-6.0, 6.0, 240)
+X1, X2 = np.meshgrid(grid, grid, indexing="ij")
+a2 = -0.5 * iv * ((X1 - mL[0]) ** 2 + (X2 - mL[1]) ** 2)
+b2 = -0.5 * iv * ((X1 - mR[0]) ** 2 + (X2 - mR[1]) ** 2)
+m2 = np.maximum(a2, b2)
+logP = m2 + np.log(
+    0.5 * (np.exp(a2 - m2) + np.exp(b2 - m2))
+)
+q2 = np.exp(-0.5 * (grid - 0.5) ** 2)
+q2 /= q2.sum()
 for _ in range(30):
-    dL = np.sum((mu_c - mL) ** 2)
-    dR = np.sum((mu_c - mR) ** 2)
-    rL = 1.0 / (1.0 + np.exp(0.5 * iv * (dL - dR)))
-    mu_c = rL * mL + (1.0 - rL) * mR
-print("--- 2D Bimodal Mixture (modes +-2.0) ---")
+    lq1 = logP @ q2
+    lq1 -= lq1.max()
+    q1 = np.exp(lq1); q1 /= q1.sum()
+    lq2 = logP.T @ q1
+    lq2 -= lq2.max()
+    q2 = np.exp(lq2); q2 /= q2.sum()
+cavi_mx = float(grid @ q1)
+cavi_pL = float(q1[grid < 0.0].sum())
+
+print("--- 2D Coupled Bimodal (modes +-1.6) ---")
 pairs = (
     ("MH-narrow", b_mh[1000:]),
     ("HMC      ", b_hm[1000:]),
@@ -848,8 +863,9 @@ for name, arr in pairs:
     pL = float(np.mean(arr[:, 0] < 0.0))
     mx = float(arr[:, 0].mean())
     print(f"{name}: mean_x={mx:+.3f} p_left={pL:.3f}")
-print(f"CAVI-1mod: mean_x={mu_c[0]:+.3f} p_left=0.000")
-assert abs(b_hm[1000:, 0].mean()) < 0.45 and mu_c[0] > 1.9
+print(f"CAVI-MF  : mean_x={cavi_mx:+.3f} p_left={cavi_pL:.3f}")
+assert abs(b_hm[1000:, 0].mean()) < 0.45
+assert cavi_mx > 1.5 and 0.01 < cavi_pL < 0.03
 ```
 
 **实际运行输出与解读**：
@@ -861,13 +877,13 @@ ULA : muE=0.049 covE=0.159 acc=1.00 ESS=  171
 MALA: muE=0.084 covE=0.110 acc=0.73 ESS=  143
 HMC : muE=0.017 covE=0.060 acc=0.98 ESS= 1365
 CAVI: var=0.19 covE=1.712 (no corr)
---- 2D Bimodal Mixture (modes +-2.0) ---
-MH-narrow: mean_x=+1.160 p_left=0.241
-HMC      : mean_x=+0.260 p_left=0.430
-CAVI-1mod: mean_x=+2.000 p_left=0.000
+--- 2D Coupled Bimodal (modes +-1.6) ---
+MH-narrow: mean_x=+1.707 p_left=0.024
+HMC      : mean_x=+0.079 p_left=0.471
+CAVI-MF  : mean_x=+1.591 p_left=0.019
 ```
 
-实验结果量化展示了五类方法在强相关性与多峰性下的差异：(1) 在 $\rho=0.9$ 的强相关高斯上，HMC 借助辛动量沿狭长等高线长步滑行，以 $0.98$ 接受率取得 $1365$ 的最高有效样本量（超过 MH 的 $12$ 倍），均值误差低至 $0.017$、协方差误差仅 $0.060$；MALA（接受率 $0.73$，协方差误差 $0.110$）经 MH 校正消除了同步长 ULA（协方差误差 $0.159$）的渐近偏差；而平均场 CAVI 边际方差低估至 $0.19$ 且丢失全部非对角相关性，协方差误差达 $1.712$；(2) 在 $(\pm 2.0, 0)$ 对称双峰混合分布上，单峰平均场 CAVI 完全集中于右峰（均值 $+2.000$，左峰概率 $0.000$），窄步长 MH 跨峰缓慢（左峰占比仅 $0.241$，均值偏置 $+1.160$），而 HMC 频繁越过势垒将左峰占比恢复至 $0.430$、均值拉回 $+0.260$。
+实验结果量化展示了五类方法在强相关性与多峰性下的差异：(1) 在 $\rho=0.9$ 的强相关高斯上，HMC 借助辛动量沿狭长等高线长步滑行，以 $0.98$ 接受率取得 $1365$ 的最高有效样本量（超过 MH 的 $12$ 倍），均值误差低至 $0.017$、协方差误差仅 $0.060$；MALA（接受率 $0.73$，协方差误差 $0.110$）经 MH 校正消除了同步长 ULA（协方差误差 $0.159$）的渐近偏差；而平均场 CAVI 边际方差低估至 $0.19$ 且丢失全部非对角相关性，协方差误差达 $1.712$；(2) 在对角耦合双峰混合分布上，坐标 $x_1$ 与 $x_2$ 强烈关联，在网格上直接按式 (16.13) 迭代平均场因子 $q_1(x_1)q_2(x_2)$ 时，即便从温和偏右初态启动仍塌缩至右峰，数值积分给出均值 $+1.591$、左半平面尾概率 $0.019$（与单峰右支高斯左尾 $\Phi(-1.6/0.75)\approx 0.016$ 同量级，远偏离真实值 $0.500$）；窄步长 MH 同样困锁在右峰附近（均值 $+1.707$，左半平面占比仅 $0.024$），而 HMC 频繁越过势垒将左半平面占比恢复至 $0.471$、均值拉回 $+0.079$。
 
 > [!NOTE] 多维视角与跨卷贯通：随机动力学、辛几何与最优传输的汇流
 > 本章综合运用了概率论、微分方程与最优化方法，与全书前后章节紧密衔接：

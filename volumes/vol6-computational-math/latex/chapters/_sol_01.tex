@@ -141,14 +141,25 @@ def sum_kahan(xs):
 
 # 实验 1: 交错调和级数 (N = 100000)
 N = 100_000
-harm = np.array([((-1.0) ** (k - 1)) / k for k in range(1, N + 1)])
-exact_h = float(sum(Decimal((-1) ** (k - 1)) / Decimal(k)
-                    for k in range(1, N + 1)))
-e_seq = abs(sum_seq(harm) - exact_h)
-e_pw  = abs(sum_pairwise(harm) - exact_h)
-e_kah = abs(sum_kahan(harm) - exact_h)
+harm = np.array(
+    [((-1.0) ** (k - 1)) / k for k in range(1, N + 1)]
+)
+exact_h = sum(
+    Decimal((-1) ** (k - 1)) / Decimal(k)
+    for k in range(1, N + 1)
+)
+def h_err(v):
+    ae = abs(Decimal.from_float(v) - exact_h)
+    return float(ae), float(ae / abs(exact_h))
+
+a_seq, r_seq = h_err(sum_seq(harm))
+a_pw,  r_pw  = h_err(sum_pairwise(harm))
+a_kah, r_kah = h_err(sum_kahan(harm))
 print(f"Alternating harmonic (N={N}):")
-print(f"  seq={e_seq:.3e}  pair={e_pw:.3e}  kahan={e_kah:.3e}")
+print(f"  abs: seq={a_seq:.3e} "
+      f"pair={a_pw:.3e} kahan={a_kah:.3e}")
+print(f"  rel: seq={r_seq:.3e} "
+      f"pair={r_pw:.3e} kahan={r_kah:.3e}")
 
 # 实验 2: 病态相消序列 [1e16, 1, ..., 1, -1e16]
 bad = np.empty(N + 2, dtype=np.float64)
@@ -159,18 +170,20 @@ b_pw  = abs(sum_pairwise(bad) - exact_b) / exact_b
 b_kah = abs(sum_kahan(bad) - exact_b) / exact_b
 b_srt = abs(sum_seq(sorted(bad, key=abs)) - exact_b) / exact_b
 print(f"Ill-conditioned cancellation (exact={exact_b:.0f}):")
-print(f"  seq={b_seq:.3e}  pair={b_pw:.3e}")
-print(f"  kahan={b_kah:.3e}  sort={b_srt:.3e}")
-assert e_kah <= e_seq and b_kah < 1e-12 and b_srt == 0.0
+print(f"  rel: seq={b_seq:.3e} pair={b_pw:.3e}")
+print(f"       kahan={b_kah:.3e} sort={b_srt:.3e}")
+assert a_kah < a_seq and a_kah < 1e-16
+assert b_kah < 1e-12 and b_srt == 0.0
 \end{pythoncode}
 
 \textbf{实际运行输出与解读}：
 \begin{verbatim}
 Alternating harmonic (N=100000):
-  seq=3.630e-14  pair=0.000e+00  kahan=0.000e+00
+  abs: seq=3.625e-14 pair=5.388e-17 kahan=5.388e-17
+  rel: seq=5.230e-14 pair=7.773e-17 kahan=7.773e-17
 Ill-conditioned cancellation (exact=100000):
-  seq=1.000e+00  pair=2.000e-05
-  kahan=0.000e+00  sort=0.000e+00
+  rel: seq=1.000e+00 pair=2.000e-05
+       kahan=0.000e+00 sort=0.000e+00
 \end{verbatim}
-在交错调和级数中，顺序累加产生了 $3.63\times 10^{-14}$ 的累计舍入误差，而平衡二叉求和与 Kahan 补偿均将误差压至 $0$。在病态相消序列 $[10^{16}, 1,\dots,1, -10^{16}]$ 中，顺序累加因 $10^{16}+1=10^{16}$ 吸收全部 $10^5$ 个 $1$（相对误差 $100\%$）；平衡二叉求和因绝大部分 $1$ 先在底层树枝配对汇总，仅首尾两叶分别与 $+10^{16}$、$-10^{16}$ 直接配对的两个 $1$ 被吸收（次层起配对和均为 $\operatorname{ulp}(10^{16})=2$ 的整数倍而精确累加，故相对误差为 $2/10^5=2.0\times 10^{-5}$）；而 Kahan 补偿与按绝对值排序累加均将相对误差降至 $0$。
+在交错调和级数中，程序通过 \texttt{Decimal.from\_float} 直接在 $50$ 位十进制精度下将双精度结果与精确真值 $S_{10^5}$ 做差，避免把真值先截回 \texttt{float64} 而掩盖亚 $\mathrm{ulp}$ 舍入误差。实测表明，顺序累加产生了 $3.625\times 10^{-14}$ 的绝对误差与 $5.230\times 10^{-14}$ 的相对误差；平衡二叉求和与 Kahan 补偿均精准命中精确和的最邻近 \texttt{float64} 浮点数，故二者相对于精确有理和仅残留不可消除的表示舍入误差 $5.388\times 10^{-17}\approx 0.485\,\mathrm{ulp}$，对应相对误差 $7.773\times 10^{-17} < u$。在病态相消序列 $[10^{16}, 1,\dots,1, -10^{16}]$ 中，真值 $10^5$ 本身可被双精度无损表示：顺序累加因 $10^{16}+1=10^{16}$ 吸收全部 $10^5$ 个 $1$，相对误差达 $100\%$；平衡二叉求和因绝大部分 $1$ 先在底层树枝配对汇总，仅首尾两叶分别与 $+10^{16}$、$-10^{16}$ 直接配对的两个 $1$ 被吸收，次层起配对和均为 $\operatorname{ulp}(10^{16})=2$ 的整数倍而精确累加，故绝对误差为 $2$、相对误差为 $2/10^5=2.0\times 10^{-5}$；而 Kahan 补偿与按绝对值排序累加均精确恢复 $10^5$，误差降至 $0$。
 \end{solution}

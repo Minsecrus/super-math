@@ -326,9 +326,15 @@ B_1 = [X_1,X_2] = (0,0,-\sec^2\phi,0), \quad
   B_2 = [X_1,B_1] = (-\sin\theta\sec^2\phi,\cos\theta\sec^2\phi,0,0).
 $$
 
-在原点 $q_0=(0,0,0,0)$ 处四向量依次为 $e_1,e_4,-e_3,e_2$，构成满秩矩阵（秩为 $4$），这意味着前轮转向汽车仅靠前进与打方向盘即可到达任意姿态（Chow–Rashevskii 可达性）。
+在构型空间 ${\mathbb{R}}^2\times S^1\times(-\tfrac{\pi}{2},\tfrac{\pi}{2})$ 的任意点 $q=(x,y,\theta,\phi)$ 处，将这四个向量排成列矩阵，直接按行展开算得其行列式为
 
-由于侧移 $B_2=[X_1,[X_1,X_2]]$ 属二阶嵌套括号，令一阶交换子 $C(\varepsilon)=\Phi_{X_2}^{-\varepsilon}\Phi_{X_1}^{-\varepsilon}\Phi_{X_2}^{\varepsilon}\Phi_{X_1}^{\varepsilon}$（近似 $\Phi_{B_1}^{\varepsilon^2}$），再构造 10 段嵌套控制环路 $C^{-1}(\varepsilon)\circ\Phi_{X_1}^{-\varepsilon}\circ C(\varepsilon)\circ\Phi_{X_1}^{\varepsilon}(q_0)$，其主导位移恰为 $+\varepsilon^3[X_1,B_1]_{q_0}=(0,+\varepsilon^3,0,0)$。自包含代码如下：
+$$
+\det[X_1, X_2, B_1, B_2] = \sec^4\phi \ge 1 > 0.
+$$
+
+特别在原点 $q_0=(0,0,0,0)$ 处四向量依次为 $e_1,e_4,-e_3,e_2$，矩阵满秩为 $4$。由于 $\{X_1,X_2,B_1,B_2\}$ 在连通构型空间上处处满秩，控制分布处处满足 Hörmander 括号生成条件；由定理 2.17 知，前轮转向汽车仅靠前进与打方向盘即可在全局上到达任意目标姿态。
+
+由于侧移 $B_2=[X_1,[X_1,X_2]]$ 属二阶嵌套括号，令一阶交换子 $C(\varepsilon)=\Phi_{X_2}^{-\varepsilon}\Phi_{X_1}^{-\varepsilon}\Phi_{X_2}^{\varepsilon}\Phi_{X_1}^{\varepsilon}$（近似 $\Phi_{B_1}^{\varepsilon^2}$），再构造 10 段嵌套控制环路 $C^{-1}(\varepsilon)\circ\Phi_{X_1}^{-\varepsilon}\circ C(\varepsilon)\circ\Phi_{X_1}^{\varepsilon}(q_0)$。解析积分可知其精确终点满足 $\Delta x=\varepsilon\bigl(1-\cos(\varepsilon\tan\varepsilon)\bigr)=\tfrac{1}{2}\varepsilon^5+O(\varepsilon^7)$、$\Delta y=\varepsilon\sin(\varepsilon\tan\varepsilon)=\varepsilon^3+O(\varepsilon^5)$ 与 $\Delta\theta=\Delta\phi=0$，主导位移恰为 $+\varepsilon^3[X_1,B_1]_{q_0}=(0,+\varepsilon^3,0,0)$。自包含代码如下：
 
 ```python
 import numpy as np
@@ -378,14 +384,15 @@ def comm_inv(p, e):
         p = rk4(vf, p, sgn * e)
     return p
 
-# 10 段嵌套交换子环路生成三阶侧移
+# 10 段嵌套交换子环路生成三阶主导侧移
+print("eps   dx        dy        dy/e3    dth      dphi")
 for eps in [0.4, 0.2, 0.1, 0.05]:
     p = rk4(XC, q0, eps)
     p = comm(p, eps)
     p = rk4(XC, p, -eps)
     p = comm_inv(p, eps)
-    print(f"eps={eps:.2f}: dy={p[1]:+.8f}, "
-          f"dy/e3={p[1]/eps**3:+.6f}, dth={p[2]:+.2e}")
+    print(f"{eps:.2f}  {p[0]:+.2e} {p[1]:+.6f} "
+          f"{p[1]/eps**3:.6f} {p[2]:+.1e} {p[3]:+.1e}")
 ```
 
 **实际运行输出与解读**：
@@ -397,13 +404,14 @@ Lie basis matrix at 0:
  [ 0.  0. -1.  0.]
  [ 0.  1.  0.  0.]]
 Rank = 4
-eps=0.40: dy=+0.06732492, dy/e3=+1.051952, dth=+2.08e-17
-eps=0.20: dy=+0.00810618, dy/e3=+1.013273, dth=+7.81e-18
-eps=0.10: dy=+0.00100333, dy/e3=+1.003330, dth=+2.17e-19
-eps=0.05: dy=+0.00012510, dy/e3=+1.000833, dth=+2.17e-19
+eps   dx        dy        dy/e3    dth      dphi
+0.40  +5.71e-03 +0.067325 1.051952 +2.1e-17 -4.3e-17
+0.20  +1.64e-04 +0.008106 1.013273 +7.8e-18 -2.2e-17
+0.10  +5.03e-06 +0.001003 1.003330 +2.2e-19 -1.1e-17
+0.05  +1.57e-07 +0.000125 1.000833 +2.2e-19 -5.4e-18
 ```
 
-数值结果完全印证理论预测：矩阵满秩为 $4$，10 段闭合环路结束后车头朝向误差 $\Delta\theta$ 与方向盘转角误差 $\Delta\phi$ 均在机器零精度 $10^{-17}$–$10^{-19}$ 量级，而净侧移 $\Delta y$ 严格满足三次方标度律 $\Delta y/\varepsilon^3\to +1$（由 $\varepsilon=0.20$ 到 $0.10$ 再到 $0.05$，高阶误差按 $1/4$ 倍衰减，呈现 $O(\varepsilon^2)$ 修正），从计算层面精确解释了为何实际汽车平行泊车比理想独轮车需要更复杂的三阶“揉库”动作。
+数值结果完全印证解析预测：矩阵满秩为 $4$，10 段闭合环路结束后车头朝向误差 $\Delta\theta$ 与方向盘转角误差 $\Delta\phi$ 均落于机器零精度 $10^{-17}$–$10^{-19}$ 量级；净侧移 $\Delta y$ 满足三次方标度律 $\Delta y/\varepsilon^3\to +1$，步长减半时高阶偏差按 $1/4$ 倍衰减；纵向残差 $\Delta x$ 并非精确为零，而是按五次方律 $\tfrac{1}{2}\varepsilon^5$ 快速衰减，步长减半时约缩为 $1/32$。这从计算层面精确解释了为何实际汽车平行泊车比理想独轮车需要更复杂的三阶“揉库”动作。
 
 ## 第 3 章
 
@@ -474,7 +482,7 @@ $$
 
 每个偶置换给出 $-\frac{1}{4}$，每个奇置换给出 $+\frac{1}{4}$（因 $E_a E_b = -E_b E_a$ 对 $a \neq b$），故 $\eta_e(E_1, E_2, E_3) = 3(-\frac{1}{4}) - 3(\frac{1}{4}) = -\frac{3}{2} \neq 0$。因为 $\eta$ 左不变，所以 $\eta$ 是 $\mathrm{SU}(2) \cong S^3$ 上处处非零的体积形式；由推论 3.14(1) 知 $\int_{\mathrm{SU}(2)}\eta \neq 0$，因此 $[\eta] \neq 0$ 生成 $H^3_{\mathrm{dR}}(\mathrm{SU}(2)) \cong {\mathbb{R}}$。
 
-**3.4.** 记 $v(x) \coloneqq x - F(x) \neq 0$，单位方向向量 $u(x) \coloneqq v(x)/\|v(x)\|$。自 $F(x)$ 经 $x$ 延伸的射线可写作 $r(x) = x + s(x)\,u(x)$，其中取非负根
+**3.4.** 记 $v(x) \coloneqq x - F(x) \neq 0$，单位方向向量 $u(x) \coloneqq v(x)/\|v(x)\|$。从 $x$ 出发沿方向 $u(x)$ 作射线 $\{x + s\,u(x) : s \ge 0\}$，其与 $S^{n-1}$ 的唯一交点写作 $r(x) = x + s(x)\,u(x)$，其中唯一非负根为
 
 $$
 s(x) = -\langle x, u(x)\rangle + \sqrt{\langle x, u(x)\rangle^2 + 1 - \|x\|^2}
@@ -707,6 +715,8 @@ g(R(X, Y)Y, X) &= -\frac{1}{4}g([[X, Y], Y], X) = \frac{1}{4}g([Y, [X, Y]], X) \
                  &= -\frac{1}{4}g([X, Y], [Y, X]) = \frac{1}{4}|[X, Y]|_g^2 \ge 0.
 \end{aligned}
 $$
+
+因此对任意线性无关的 $X, Y \in {\mathfrak{g}}$，所张二维平面的截面曲率 $K(X, Y) = \frac{g(R(X, Y)Y, X)}{|X|_g^2 |Y|_g^2 - g(X, Y)^2} \ge 0$；特别当 $(X, Y)$ 为标准正交向量对时，直接有 $K(X, Y) = g(R(X, Y)Y, X) = \frac{1}{4}|[X, Y]|_g^2 \ge 0$。
 
 **4.5.** (a) 将 $\tilde g = e^{2u} g$ 代入 Koszul 公式 (4.4)，利用 $X(e^{2u} g(Y,Z)) = e^{2u}\bigl(2X(u)g(Y,Z) + X g(Y,Z)\bigr)$ 及其轮换，消去公因子 $e^{2u}$ 得
 
@@ -1079,7 +1089,7 @@ for a in [0.7, 1.0, 1.5]:
 - `a=1.00`（单位球面）：$s_{\mathrm{conj}} = 3.141593$，$L_{\mathrm{merid}} = 3.141593$，界 $[3.14159, 3.14159]$；
 - `a=1.50`（长椭球）：$s_{\mathrm{conj}} = 2.701423$，$L_{\mathrm{merid}} = 3.966360$，界 $[2.09440, 4.71239]$。
 
-所有算例中 $s_{\mathrm{conj}}(a)$ 均严格落在比较区间 $[\pi/\sqrt{K_{\max}}, \pi/\sqrt{K_{\min}}]$ 内。几何解释如下：从赤道出发沿经线越过极点到对跖赤道点的距离恰为 $L_{\mathrm{merid}}(a)$。对长椭球（$a = 1.5$），极点处尖锐（$K_{\mathrm{pole}} = a^2 = 2.25$ 很大），经线经过极区时强烈汇聚，导致首个共轭点早在 $s_{\mathrm{conj}} = 2.701 < L_{\mathrm{merid}} = 3.966$ 处就提前出现；相反，对扁椭球（$a = 0.7$），极点附近平坦（$K_{\mathrm{pole}} = 0.49$ 较小），汇聚减弱，首个共轭点推迟至越过对跖点之后的 $s_{\mathrm{conj}} = 3.334 > L_{\mathrm{merid}} = 2.691$（但该经线在对跖点处即与经另一极点的对称经线等长交汇，因而对跖点已是割点，割点早于共轭点出现）。
+所有算例中 $s_{\mathrm{conj}}(a)$ 均落在比较闭区间 $[\pi/\sqrt{K_{\max}}, \pi/\sqrt{K_{\min}}]$ 内；在常曲率球面 $a = 1.00$ 处该区间退化为单点 $[\pi, \pi]$ 且取等，而在 $a \neq 1$ 的非均质椭球上 $s_{\mathrm{conj}}(a)$ 严格落于开区间内部。几何解释如下：从赤道点 $p = (1,0,0)$ 出发沿经线越过极点抵达对跖赤道点 $-p = (-1,0,0)$ 的经线弧长为 $L_{\mathrm{merid}}(a)$，但它未必等于两点的黎曼距离。对长椭球 $a = 1.5 > 1$，极点处尖锐且 $K_{\mathrm{pole}} = a^2 = 2.25$ 很大，经线经过极区时强烈汇聚，导致首个共轭点早在 $s_{\mathrm{conj}} = 2.701 < L_{\mathrm{merid}} = 3.966$ 处即提前出现，故经线远未抵达 $-p$ 就已丧失极小性；实际上，映射 $\Psi(x,y,z) = \bigl(x, \sqrt{y^2 + z^2/a^2}, 0\bigr)$ 将 $M_a$ 映至连接 $\pm p$ 的半赤道且因 $a^{-2} < 1$ 在 ${\mathbb{R}}^3$ 中为 $1$-Lipschitz 映射，不增加曲线弧长，由此立得 $p$ 与 $-p$ 的真实黎曼距离是半赤道弧长 $\pi \approx 3.141593 < L_{\mathrm{merid}}(1.5)$。相反，对扁椭球 $a = 0.7 < 1$，极区平坦且 $K_{\mathrm{pole}} = a^2 = 0.49$ 较小，汇聚减弱，首个共轭点推迟至越过对跖点之后的 $s_{\mathrm{conj}} = 3.334 > L_{\mathrm{merid}} = 2.691$。此时映射 $\Phi(x,y,z) = \bigl(x, 0, \sqrt{a^2 y^2 + z^2}\bigr)$ 将 $M_a$ 映至连接 $\pm p$ 的上半经线且因 $a^2 < 1$ 在 ${\mathbb{R}}^3$ 中为 $1$-Lipschitz 映射，故 $M_a$ 上任意连接 $p$ 与 $-p$ 的曲线长度均不小于 $L_{\mathrm{merid}}(a)$，从而严密证明南北两条对称半经线均实现真实黎曼距离 $d(p, -p) = L_{\mathrm{merid}}(0.7)$；经线在 $s = L_{\mathrm{merid}}(0.7)$ 前保持极小并于 $-p$ 处与另一条最短经线交汇，因此 $-p$ 确为该经线的割点，且割点严格早于首个共轭点出现。
 
 ## 第 6 章
 
@@ -1144,7 +1154,7 @@ $$
 \tau(c) = \int_0^T \sqrt{1 - |\dot{\mathbf{x}}(t)|^2}\,\mathrm{d} t \le \int_0^T 1\,\mathrm{d} t = T = \tau(\gamma_0),
 $$
 
-等号成立当且仅当几乎处处 $\dot{\mathbf{x}}(t) = 0$，由连续性即 $\mathbf{x}(t) \equiv \mathbf{0}$，故直线测地段唯一极大化固有时。
+等号成立当且仅当几乎处处 $\dot{\mathbf{x}}(t) = 0$，由连续性即 $\mathbf{x}(t) \equiv \mathbf{0}$，故直线测地段在保定向重参数化意义下唯一极大化固有时。
 
 **6.3.** (a) 将 $g(t) = e^{2u(t)} g_0$ 代入归一化二维 Ricci 流 $\partial_t g = 2(\bar K - K_g)g$，左侧为 $2(\partial_t u) e^{2u} g_0$，右侧为 $2(\bar K - K_g) e^{2u} g_0$，消去 $2 e^{2u} g_0$ 并代入 $K_g = e^{-2u}(K_0 - \Delta_0 u)$ 即得
 
@@ -1198,36 +1208,50 @@ $$
 
 当 $T_{\mu\nu} = 0$（真空）时，迹反演方程立化为 $\operatorname{Ric} = \Lambda g$，即 $(M, g)$ 为 Einstein 常数等于 $\Lambda$ 的 Einstein 流形。若进一步要求常截面曲率 $K$，则 $(4 - 1)K = \Lambda \implies K = \Lambda/3$：$\Lambda > 0$ 对应常正曲率 de Sitter 时空，$\Lambda < 0$ 对应常负曲率反 de Sitter 时空。
 
-**6.5.** (a) 先设 $\tau = 1/2$，兼容条件为 $\int_{{\mathbb{R}}^n} (2\pi)^{-n/2} e^{-f}\,\mathrm{d} x = 1$。令 $v(x) \coloneqq e^{|x|^2/4 - f(x)/2}$，则 $v^2\,\mathrm{d}\mu = (2\pi)^{-n/2} e^{-f}\,\mathrm{d} x$，故 $\int_{{\mathbb{R}}^n} v^2\,\mathrm{d}\mu = 1$。计算梯度模长：
+**6.5.** (a) 先设 $\tau = 1/2$，记归一化密度 $u(x) \coloneqq (2\pi)^{-n/2} e^{-f(x)}$，满足 $\int_{{\mathbb{R}}^n} u\,\mathrm{d} x = 1$，并先在有限二阶矩 $\int_{{\mathbb{R}}^n} |x|^2 u\,\mathrm{d} x < \infty$ 与有限梯度能量 $\int_{{\mathbb{R}}^n} |\nabla f|^2 u\,\mathrm{d} x < \infty$ 下推导。令 $v(x) \coloneqq e^{|x|^2/4 - f(x)/2}$，则 $v^2\,\mathrm{d}\mu = u\,\mathrm{d} x$，故 $\int_{{\mathbb{R}}^n} v^2\,\mathrm{d}\mu = 1$。计算梯度模长：
 
 $$
 \nabla v = \frac{1}{2}(x - \nabla f) v \implies |\nabla v|^2\,\mathrm{d}\mu
-= \left(\frac{|x|^2}{4} - \frac{x \cdot \nabla f}{2} + \frac{|\nabla f|^2}{4}\right) e^{-f} \frac{\mathrm{d} x}{(2\pi)^{n/2}}.
+= \left(\frac{|x|^2}{4} - \frac{x \cdot \nabla f}{2} + \frac{|\nabla f|^2}{4}\right) u\,\mathrm{d} x.
 $$
 
-对中间交叉项利用 $\operatorname{div}(x) = n$ 分部积分：
+由 Cauchy–Schwarz 不等式有 $|x \cdot \nabla f|\,u \le \frac{1}{2}(|x|^2 + |\nabla f|^2)u \in L^1({\mathbb{R}}^n)$，故上式三项均绝对可积且 $|\nabla v| \in L^2({\mathbb{R}}^n, \mathrm{d}\mu)$。为严格处理交叉项的分部积分，任取径向光滑截断函数 $\chi \in C_c^\infty({\mathbb{R}}^n)$ 满足 $0 \le \chi \le 1$、在 $B_1(0)$ 上 $\chi \equiv 1$ 且支集含于 $B_2(0)$，置 $\chi_R(x) \coloneqq \chi(x/R)$。在紧支集上分部积分得
 
 $$
--\frac{1}{2}\int_{{\mathbb{R}}^n} (x \cdot \nabla f) e^{-f}\,\mathrm{d} x
-= \frac{1}{2}\int_{{\mathbb{R}}^n} x \cdot \nabla(e^{-f})\,\mathrm{d} x
-= -\frac{n}{2}\int_{{\mathbb{R}}^n} e^{-f}\,\mathrm{d} x.
+-\frac{1}{2}\int_{{\mathbb{R}}^n} \chi_R(x \cdot \nabla f) u\,\mathrm{d} x
+= \frac{1}{2}\int_{{\mathbb{R}}^n} \chi_R (x \cdot \nabla u)\,\mathrm{d} x
+= -\frac{1}{2}\int_{{\mathbb{R}}^n} \bigl(n\chi_R + x \cdot \nabla\chi_R\bigr) u\,\mathrm{d} x.
 $$
 
-代入 Gross 对数 Sobolev 不等式 $\int v^2\ln v\,\mathrm{d}\mu \le \int |\nabla v|^2\,\mathrm{d}\mu$：
+因 $|x \cdot \nabla\chi_R(x)| = \bigl|(x/R)\cdot(\nabla\chi)(x/R)\bigr| \le 2\|\nabla\chi\|_\infty$ 一致有界且逐点趋于 $0$，而 $u$ 与 $(x\cdot\nabla f)u$ 均属 $L^1({\mathbb{R}}^n)$，令 $R \to \infty$ 并应用控制收敛定理即得
 
 $$
-\int_{{\mathbb{R}}^n} \left(\frac{|x|^2}{4} - \frac{f}{2}\right)\frac{e^{-f}\,\mathrm{d} x}{(2\pi)^{n/2}}
-\le \int_{{\mathbb{R}}^n} \left(\frac{|x|^2}{4} - \frac{n}{2} + \frac{|\nabla f|^2}{4}\right)\frac{e^{-f}\,\mathrm{d} x}{(2\pi)^{n/2}}.
+-\frac{1}{2}\int_{{\mathbb{R}}^n} (x \cdot \nabla f) u\,\mathrm{d} x = -\frac{n}{2}\int_{{\mathbb{R}}^n} u\,\mathrm{d} x = -\frac{n}{2}.
 $$
 
-消去共同的 $\frac{|x|^2}{4}$ 项并同乘 $2$，移项整理即得
+此外，$v^2\ln v \ge -\frac{1}{2e}$ 且 $\mu$ 为概率测度，结合 Gross 对数 Sobolev 不等式 $\int v^2\ln v\,\mathrm{d}\mu \le \int |\nabla v|^2\,\mathrm{d}\mu < \infty$ 可知 $v^2\ln v \in L^1({\mathbb{R}}^n,\mathrm{d}\mu)$，从而 $f u\,\mathrm{d} x = \frac{|x|^2}{2}u\,\mathrm{d} x - 2v^2\ln v\,\mathrm{d}\mu$ 给出 $f u \in L^1({\mathbb{R}}^n)$。此时 Gross 不等式两端均为有限实数：
+
+$$
+\int_{{\mathbb{R}}^n} \left(\frac{|x|^2}{4} - \frac{f}{2}\right) u\,\mathrm{d} x
+\le \int_{{\mathbb{R}}^n} \left(\frac{|x|^2}{4} - \frac{n}{2} + \frac{|\nabla f|^2}{4}\right) u\,\mathrm{d} x.
+$$
+
+因 $\int_{{\mathbb{R}}^n} \frac{|x|^2}{4} u\,\mathrm{d} x < \infty$，从两端合法消去该有限项并同乘 $2$，移项整理即得
 
 $$
 \mathcal{W}\!\left(g_{\mathrm{Euc}}, f, \frac{1}{2}\right)
-= \int_{{\mathbb{R}}^n} \left(\frac{1}{2}|\nabla f|^2 + f - n\right)\frac{e^{-f}\,\mathrm{d} x}{(2\pi)^{n/2}} \ge 0,
+= \int_{{\mathbb{R}}^n} \left(\frac{1}{2}|\nabla f|^2 + f - n\right) u\,\mathrm{d} x \ge 0.
 $$
 
-因 $v > 0$，等号成立当且仅当 $v = e^{a\cdot x - |a|^2}$（$a \in {\mathbb{R}}^n$；Gaussian 对数 Sobolev 不等式的全部正极值函数，$v \equiv 1$ 为 $a = 0$ 情形），即 $f(x) = \frac{|x - x_0|^2}{2}$（$x_0 = 2a$）。对一般 $\tau > 0$，由标度不变性 $\mathcal{W}(g_{\mathrm{Euc}}, f, \tau) = \mathcal{W}\!\left(\frac{1}{2\tau} g_{\mathrm{Euc}}, f, \frac{1}{2}\right)$ 及 ${\mathbb{R}}^n$ 对缩放等距（坐标缩放 $\tilde x = x/\sqrt{2\tau}$），立即得 $\mathcal{W}(g_{\mathrm{Euc}}, f, \tau) \ge 0$，等号当且仅当 $f(x) = \frac{|x - x_0|^2}{4\tau}$（平移不变性亦直接说明 $x_0$ 任意）。
+因 $v > 0$，等号成立当且仅当 $v = e^{a\cdot x - |a|^2}$（$a \in {\mathbb{R}}^n$），即 $f(x) = \frac{|x - x_0|^2}{2}$（$x_0 = 2a$）。对一般 $\tau > 0$，由标度不变性 $\mathcal{W}(g_{\mathrm{Euc}}, f, \tau) = \mathcal{W}\!\left(\frac{1}{2\tau} g_{\mathrm{Euc}}, f, \frac{1}{2}\right)$ 及坐标缩放 $\tilde x = x/\sqrt{2\tau}$，立得 $\mathcal{W}(g_{\mathrm{Euc}}, f, \tau) \ge 0$，等号当且仅当 $f(x) = \frac{|x - x_0|^2}{4\tau}$。
+
+最后去除有限二阶矩假定：对任意满足 $\int u\,\mathrm{d} x = 1$ 与 $\int |\nabla f|^2 u\,\mathrm{d} x < \infty$ 的光滑 $f$，记 $w \coloneqq \sqrt{u} \in H^1({\mathbb{R}}^n)$，用上述截断构造紧支归一化函数 $w_R \coloneqq c_R\chi_R w \in C_c^\infty({\mathbb{R}}^n)$，其中 $c_R = \bigl(\int \chi_R^2 u\,\mathrm{d} x\bigr)^{-1/2} \to 1^+$。对 $v_R \coloneqq (2\pi)^{n/4} e^{|x|^2/4} w_R \in C_c^\infty({\mathbb{R}}^n)$ 重复上述推导，紧支集保证二阶矩有限且边界项为零，从而得到
+
+$$
+\int_{{\mathbb{R}}^n} \Bigl(2|\nabla w_R|^2 - w_R^2\ln(w_R^2) - \frac{n}{2}\ln(2\pi) - n\Bigr)\,\mathrm{d} x \ge 0.
+$$
+
+当 $R \to \infty$ 时，由 $|\nabla\chi_R| \le C/R$ 得 $\int |\nabla w_R|^2\,\mathrm{d} x \to \int |\nabla w|^2\,\mathrm{d} x = \frac{1}{4}\int |\nabla f|^2 u\,\mathrm{d} x$；对熵项将 $u\ln u$ 拆为正负部，由 Sobolev 嵌入知 $u(\ln u)_+ \in L^1({\mathbb{R}}^n)$ 且 $\chi_R^2\ln(\chi_R^2) \in [-e^{-1}, 0]$ 逐点趋于 $0$，于是控制收敛与单调收敛定理共同给出 $\int w_R^2\ln(w_R^2)\,\mathrm{d} x \to \int u\ln u\,\mathrm{d} x \in [-\infty, +\infty)$，取极限即证 $\mathcal{W}(g_{\mathrm{Euc}}, f, 1/2) \ge 0$ 对无二阶矩限制的一般光滑 $f$ 依然成立，再由标度不变性推广至任意 $\tau > 0$。
 
 (b) 在局部坐标 $(u, v)$ 下，$g_{uu} = g_{vv} = 0$，$g_{uv} = g_{vu} = \frac{1}{u^2 + v^2}$，逆度规 $g^{uu} = g^{vv} = 0$，$g^{uv} = g^{vu} = u^2 + v^2$。计算沿 $v = 0$ 的 Christoffel 符号：
 
@@ -2721,20 +2745,22 @@ $$
 
 在以 $V_2$ 为首柄体（经圈 $\alpha = \mu_2$、纬圈 $\lambda_2$）的 Heegaard 图下，第二柄体 $V_1'$ 的经圈恰为 $\beta = p\lambda_2 + q\mu_2$，这正是透镜空间 $L(p,q)$ 的定义。
 
-**13.5.** 取 ${\mathbb{H}}^2$ 中一条测地线 $l$，在其上选取两点 $A, B$，并在 $l$ 的同一侧分别作过 $A, B$ 垂直于 $l$ 的射线，沿两射线截取长度为 $a/2$ 与 $b/2$ 的线段 $AA'$ 与 $BB'$。再分别过 $A'$、$B'$ 作垂直于 $AA'$、$BB'$ 的测地线 $r$ 与 $s$（设其分别指向 $l$ 两侧的无穷远点 $P, Q \in \partial{\mathbb{H}}^2$）。
+**13.5.** 取 ${\mathbb{H}}^2$ 中一条测地线 $l$，在其上选取相距 $d = d(A,B) > 0$ 的两点 $A, B$，并在 $l$ 的同一侧分别作过 $A, B$ 垂直于 $l$ 的射线，沿两射线截取长度为 $a/2$ 与 $b/2$ 的线段 $AA'$ 与 $BB'$。再分别过 $A'$、$B'$ 作垂直于 $AA'$、$BB'$ 的测地线 $r$ 与 $s$；因 $r, s$ 与 $l$ 分别有公垂线段 $AA', BB'$，二者皆位于 $l$ 的同一侧。
 
-考察 $r$ 与 $s$ 的相对位置：过 $P$（相应地，$Q$）作垂直于 $l$ 的唯一测地线，交 $l$ 于点 $T$（相应地，$U$）。由双曲直角理想三角形（平行角公式）知线段长 $d(A,T)$ 仅依赖于 $a/2$（$\sinh d(A,T)\sinh(a/2) = 1$），$d(B,U)$ 仅依赖于 $b/2$。令 $x = d(A,B) - d(A,T) - d(B,U)$：
+考察 $r$ 与 $s$ 的相对位置：记 $P, Q \in \partial{\mathbb{H}}^2$ 分别为 $r$ 朝向 $B$ 侧、$s$ 朝向 $A$ 侧的无穷远端点，过 $P$、$Q$ 分别作垂直于 $l$ 的唯一测地线，交 $l$ 于点 $T, U$。由双曲直角理想三角形的平行角公式，$d_{AT} \coloneqq d(A,T)$ 与 $d_{BU} \coloneqq d(B,U)$ 仅分别依赖于 $a/2$ 与 $b/2$，满足 $\sinh d_{AT}\sinh(a/2) = 1$ 与 $\sinh d_{BU}\sinh(b/2) = 1$。在上半平面模型中置 $l = i{\mathbb{R}}_{>0}$、$A = i$、$B = ie^d$ 且取 $l$ 右侧半平面，则 $r$ 与 $s$ 在 ${\mathbb{R}}_{>0}$ 上的无穷远端点对分别为 $(e^{-d_{AT}}, e^{d_{AT}})$ 与 $(e^{d-d_{BU}}, e^{d+d_{BU}})$。令 $x \coloneqq d - d_{AT} - d_{BU}$，按两对端点的相对位置分情形如下：
 
-- 当 $x < 0$ 时，$r$ 与 $s$ 在 ${\mathbb{H}}^2$ 内相交；当 $x = 0$ 时，$r$ 与 $s$ 在 $\partial{\mathbb{H}}^2$ 上相切（渐近平行）；
-- 当 $x > 0$ 时，$r$ 与 $s$ 超平行，故存在唯一的公垂线段，记其长度为 $f(x) > 0$。
+- 当 $x > 0$ 即 $d > d_{AT} + d_{BU}$ 时，两段区间互不相交且 $e^{d_{AT}} < e^{d-d_{BU}}$，故 $r$ 与 $s$ 超平行，存在唯一的公垂线段位于 $r, s$ 之间，记其长度为 $f(x) > 0$；
+- 当 $x = 0$ 即 $d = d_{AT} + d_{BU}$ 时，$P = Q$，$r$ 与 $s$ 在 $\partial{\mathbb{H}}^2$ 上渐近平行；
+- 当 $-2\min(d_{AT}, d_{BU}) < x < 0$ 即 $|d_{AT} - d_{BU}| < d < d_{AT} + d_{BU}$ 时，两对端点严格交错，故 $r$ 与 $s$ 在 ${\mathbb{H}}^2$ 内唯一相交；
+- 当 $x = -2\min(d_{AT}, d_{BU})$ 时两测地线在另一侧渐近平行，而当 $x < -2\min(d_{AT}, d_{BU})$ 即 $0 < d < |d_{AT} - d_{BU}|$ 时一测地线的端点区间严格嵌套于另一测地线之内，两线再度超平行而不相交，且其公垂线段无法与 $AA', AB, BB'$ 围成所需凸直角六边形。
 
-由双曲直角六边形余弦律（在双曲面模型中对相邻边法向量做 Lorentz 内积可得）：
+在 $x > 0$ 区间上，由双曲直角六边形余弦律（在双曲面模型中对相邻边法向量作 Lorentz 内积可得）：
 
 $$
-\cosh f(x) = \sinh(a/2)\sinh(b/2)\cosh d(A,B) - \cosh(a/2)\cosh(b/2).
+\cosh f(x) = \sinh(a/2)\sinh(b/2)\cosh d - \cosh(a/2)\cosh(b/2).
 $$
 
-当 $d(A,B)$ 从临界值 $d(A,T)+d(B,U)$（对应 $\cosh f(0) = 1$ 即 $f(0^+) = 0$）严格单调递增至 $+\infty$ 时，$\cosh f(x)$ 从 $1$ 连续严格递增至 $+\infty$。由介值定理，对任意 $c/2 > 0$，存在唯一的 $x > 0$ 使 $f(x) = c/2$。此公垂线段与 $AA', BB', AB$ 及 $r,s$ 上对应段围成所求直角六边形，且由 $d(A,B)$ 唯一性及 $\operatorname{Isom}({\mathbb{H}}^2)$ 在标架上的传递性知该六边形在等距下唯一。
+当 $d$ 从临界值 $d_{AT}+d_{BU}$（对应 $\cosh f(0) = 1$ 即 $f(0^+) = 0$）严格单调递增至 $+\infty$ 时，$\cosh f(x)$ 从 $1$ 连续严格递增至 $+\infty$。由介值定理，对任意 $c/2 > 0$，存在唯一的 $x > 0$ 使 $f(x) = c/2$。此公垂线段与 $AA', BB', AB$ 及 $r,s$ 上对应段围成所求直角六边形，且由 $d$ 的唯一性及 $\operatorname{Isom}({\mathbb{H}}^2)$ 在标架上的传递性知该六边形在等距下唯一。
 
 将两份全等直角六边形沿非 $(a/2,b/2,c/2)$ 的三条边对应粘合，即得三条测地边界长为 $(a,b,c)$ 的唯一双曲裤子 $\Sigma_{0,3}$。对闭曲面 $\Sigma_g$（$g\ge 2$），设其裤子分解含 $P$ 条裤子与 $C$ 条内部缝合闭曲线。因每条裤子 $\chi(\Sigma_{0,3})=-1$ 而缝合圈 $\chi(S^1)=0$，由 Euler 示性数可加性得
 
@@ -2968,11 +2994,14 @@ V_pad = np.vstack([V0, np.zeros((6, 2))])
 V_ev = np.zeros((12, 2)); V_ev[1::2, :] = V0
 E_od = np.zeros((12, 2)); E_od[0, 0] = 1.0; E_od[2, 1] = 1.0
 sv = lambda M: np.linalg.svd(M, compute_uv=False)[-1]
-s1 = min(sv((1 - t) * V_pad + t * V_ev)
-         for t in np.linspace(0, 1, 101))
-s2 = min(sv((1 - t) * V_ev + t * E_od)
-         for t in np.linspace(0, 1, 101))
-print(f"V2(R12) min sv: H1={s1:.6f}, H2={s2:.6f}")
+gs = lambda M: np.linalg.qr(M)[0]
+ts = np.linspace(0, 1, 101)
+s1 = min(sv((1 - t) * V_pad + t * V_ev) for t in ts)
+s2 = min(sv((1 - t) * V_ev + t * E_od) for t in ts)
+q1 = min(sv(gs((1 - t) * V_pad + t * V_ev)) for t in ts)
+q2 = min(sv(gs((1 - t) * V_ev + t * E_od)) for t in ts)
+print(f"pre-GS min sv: L={s1:.6f}, U={s2:.6f}")
+print(f"post-GS min sv: H1={q1:.6f}, H2={q2:.6f}")
 ```
 
 实测运行输出：
@@ -2980,10 +3009,11 @@ print(f"V2(R12) min sv: H1={s1:.6f}, H2={s2:.6f}")
 ```text
 |det H| in [1.000000, 1.000000], e0=0.00e+00, e1=1.73e-16
 Gr2(R4) idem=3.87e-16, sym=0.00e+00, tr=2.000000
-V2(R12) min sv: H1=0.589135, H2=0.707107
+pre-GS min sv: L=0.589135, U=0.707107
+post-GS min sv: H1=1.000000, H2=1.000000
 ```
 
-解读：在 $41 \times 96$ 网格上，$|\det H(t,\theta)|$ 严格锁定在 $1.000000$，两端误差不超 $1.73\times 10^{-16}$，精确实现题 14.5(b) 的贴合同伦。对 $\operatorname{Gr}_2({\mathbb{R}}^4)$ 中随机 2 维子空间，正交投影 $P = QQ^\top$ 在 $10^{-16}$ 精度内满足幂等性、对称性与 $\operatorname{tr} P = 2$（这正是 $\operatorname{Gr}_k({\mathbb{R}}^N)$ 嵌入对称矩阵空间作为万有分类空间的显式矩阵模型）。在 $V_2({\mathbb{R}}^{12})$ 中，$H_1$ 与 $H_2$ 的最小奇异值全程分别为 $0.589135 > 0$ 与 $0.707107 > 0$，保证标架永不降秩；特别地，因 $V_{\mathrm{ev}}$ 与 $E_{\mathrm{od}}$ 的列空间分居偶/奇坐标而严格正交，对任意单位向量 $u \in {\mathbb{R}}^2$ 有 $\|(1-t)V_{\mathrm{ev}}u + t E_{\mathrm{od}}u\| = \sqrt{(1-t)^2 + t^2}$，在 $t = \frac{1}{2}$ 处取精确极小值 $1/\sqrt{2} \approx 0.707107$，与数值结果完全吻合。
+解读：在 $41 \times 96$ 网格上，$|\det H(t,\theta)|$ 严格锁定在 $1.000000$，两端误差不超 $1.73\times 10^{-16}$，精确实现题 14.5(b) 的贴合同伦。对 $\operatorname{Gr}_2({\mathbb{R}}^4)$ 中随机 2 维子空间，正交投影 $P = QQ^\top$ 在 $10^{-16}$ 精度内满足幂等性、对称性与 $\operatorname{tr} P = 2$（这正是 $\operatorname{Gr}_k({\mathbb{R}}^N)$ 嵌入对称矩阵空间作为万有分类空间的显式矩阵模型）。在截断空间 ${\mathbb{R}}^{12}$ 中，Gram–Schmidt 正交化之前的两段线性插值标架 $L_t(V_0) = (1-t)V_{\mathrm{pad}} + tV_{\mathrm{ev}}$ 与 $U_t(V_0) = (1-t)V_{\mathrm{ev}} + tE_{\mathrm{od}}$ 的最小奇异值全程分别为 $0.589135 > 0$ 与 $0.707107 > 0$，保证插值标架永不降秩，从而 Gram–Schmidt 正交化算子 $\mathrm{GS}$ 在整个同伦区间上良定义且连续；特别地，因 $V_{\mathrm{ev}}$ 与 $E_{\mathrm{od}}$ 的列空间分居偶、奇坐标而严格正交，对任意单位向量 $u \in {\mathbb{R}}^2$ 有 $\|U_t(V_0)u\| = \sqrt{(1-t)^2 + t^2}$，在 $t = \frac{1}{2}$ 处取精确极小值 $1/\sqrt{2} \approx 0.707107$，与数值结果完全吻合。施加正交化之后，所得标准正交标架 $H_1 = \mathrm{GS}(L_t(V_0))$ 与 $H_2 = \mathrm{GS}(U_t(V_0)) \in V_2({\mathbb{R}}^{12})$ 满足 $Q^\top Q = I_2$，其全部奇异值自然恒等于 $1.000000$。
 
 ## 第 15 章
 
@@ -3150,7 +3180,7 @@ $$
 (\mathrm{d}_A^+\circ \mathrm{d}_A)\xi = P_+(\mathrm{d}_A^2\xi) = P_+([F_A, \xi]) = [P_+(F_A), \xi] = [F_A^+, \xi] = 0.
 $$
 
-故 $0\to\Omega^0(M;\operatorname{Ad} P)\xrightarrow{\mathrm{d}_A}\Omega^1(M;\operatorname{Ad} P)\xrightarrow{\mathrm{d}_A^+}\Omega^2_+(M;\operatorname{Ad} P)\to 0$ 构成三项上链复形（ASD 瞬子变形复形）。几何上，单参数规范变换 $u_t = \exp(t\xi)$ 在 $A$ 处诱导出切向量 $\left.\frac{\mathrm{d}}{\mathrm{d} t}\right|_{t=0}(u_t^*A) = \mathrm{d}\xi + [A,\xi] = \mathrm{d}_A\xi$，故 $\operatorname{im}\mathrm{d}_A$ 正是规范轨道 ${\mathcal{G}}(P)\cdot A$ 在 $A$ 处的切空间；而 $\ker\mathrm{d}_A^+$ 是所有保持一阶 ASD 条件的联络切向量。商空间 $H^1_A = \ker\mathrm{d}_A^+ / \operatorname{im}\mathrm{d}_A$ 消去了无穷小规范冗余，从而在正则点处精确刻画了 ASD 瞬子模空间 $\mathcal{M}_{\mathrm{ASD}} = \{F_A^+=0\}/{\mathcal{G}}(P)$ 在 $[A]$ 处的切空间。
+故 $0\to\Omega^0(M;\operatorname{Ad} P)\xrightarrow{\mathrm{d}_A}\Omega^1(M;\operatorname{Ad} P)\xrightarrow{\mathrm{d}_A^+}\Omega^2_+(M;\operatorname{Ad} P)\to 0$ 构成三项椭圆上链复形，称为 ASD 瞬子变形复形。几何上，单参数规范变换 $u_t = \exp(t\xi)$ 在 $A$ 处诱导出切向量 $\left.\frac{\mathrm{d}}{\mathrm{d} t}\right|_{t=0}(u_t^*A) = \mathrm{d}\xi + [A,\xi] = \mathrm{d}_A\xi$，故 $\operatorname{im}\mathrm{d}_A$ 正是规范轨道 ${\mathcal{G}}(P)\cdot A$ 在 $A$ 处的切空间；而 $\ker\mathrm{d}_A^+$ 是所有保持一阶 ASD 条件的联络切向量。要使商空间 $H^1_A = \ker\mathrm{d}_A^+ / \operatorname{im}\mathrm{d}_A$ 精确成为瞬子模空间 $\mathcal{M}_{\mathrm{ASD}} = \{F_A^+=0\}/{\mathcal{G}}(P)$ 在 $[A]$ 处的切空间，须满足两项正则性条件：第一，$A$ 不可约，即 $H^0_A = \ker\mathrm{d}_A = 0$，保证规范群稳定子离散（在半单群如 $\mathrm{SU}(2)$ 下仅为群中心），从而规范商在 $[A]$ 附近不出现可约奇点；第二，$A$ 无障碍，即 $H^2_A = \operatorname{coker}\mathrm{d}_A^+ = 0$，保证线性化算子 $\mathrm{d}_A^+$ 满射而消去 Kuranishi 障碍，使 Banach 隐函数定理确保任意一阶 ASD 变形均可积分为真实 ASD 联络族。在这两项条件下，$\mathcal{M}_{\mathrm{ASD}}$ 在 $[A]$ 邻域内光滑且 $T_{[A]}\mathcal{M}_{\mathrm{ASD}} \cong H^1_A$。
 
 **15.6.** 取四元数基矩阵 $q_0 = I_2$，$q_k = -i\sigma_k$（$k=1,2,3$），按例 15.19 写出 $A_\mu(x) = \frac{1}{2}(M_\mu - M_\mu^\dagger)/(|x|^2+\lambda^2)$，其中 $M_\mu = x\cdot \partial_\mu\bar x$。因 $|F(x)|^2$ 与 $\operatorname{tr}(F\wedge F)$ 均关于 $\mathrm{SO}(4)$ 球对称，在四维球坐标下体积元为 $2\pi^2 r^3\,\mathrm{d} r$，沿径向 $(r,0,0,0)$ 积分即可高效计算总能量与拓扑荷。
 
@@ -3455,15 +3485,15 @@ for tag, sh in specs:
             d2_err = max(d2_err, diff)
     eigs.sort(key=lambda x: (abs(x), x))
     n0 = sum(abs(x) < 1e-12 for x in eigs)
-    low6 = [round(x, 4) for x in eigs[:6]]
-    print(f"T2 {tag}: ker={n0} low6={low6} err={d2_err:.2e}")
+    sm6 = [round(x, 4) + 0.0 for x in eigs[:6]]
+    print(f"T2 {tag}: ker={n0} sm6={sm6} err={d2_err:.2e}")
 ```
 
 **实测输出与解读**：
 
 - 四维 $\operatorname{C\ell}_4$ 反对易关系最大误差为 $0.00\times 10^0$，手征算子 $\Gamma = \mathrm{diag}(+1,+1,-1,-1)$ 将 ${\mathbb{C}}^4$ 分解为正负手征旋量 $\Delta_4^+\oplus\Delta_4^-$，满足 $\|\Gamma^2 - I_4\| = 0.00\times 10^0$。
 - 在 $(e_1,e_2)$ 平面旋转 $2\pi$ 后，Spin 群元满足 $\|s(2\pi)+I_4\| = 2.45\times 10^{-16}$（即 $s(2\pi)=-I_4$，需旋转 $4\pi$ 才复原），但它在 $\mathrm{SO}(4)$ 中的投影满足 $\|\lambda(s(2\pi))-I_4\| = 3.46\times 10^{-16}$（复原为单位旋转），且 $\lambda(s(\frac{\pi}{2}))$ 的前 $2\times 2$ 块为标准 $90^\circ$ 旋转矩阵 $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$。
-- 在平坦 $T^2$（$\operatorname{Scal}\equiv 0$）上，全部模态精确满足 $D_{\mathbf{k}}^2 = (k_1^2+k_2^2)I_2$（误差 $0.00$），验证 $D^2 = -\Delta$。周期 $\mathrm{Spin}$ 结构 $(0,0)$ 在 $\mathbf{k}=(0,0)$ 处有 2 维零空间（正负手征常值旋量各一，最低 6 个特征值为 $0,0,-1,-1,-1,-1$），而反周期 $\mathrm{Spin}$ 结构 $(\frac{1}{2},\frac{1}{2})$ 零模维数为 $0$（最低 6 个特征值为 $-\frac{\sqrt{2}}{2}\approx -0.7071$（四重）与 $+\frac{\sqrt{2}}{2}\approx +0.7071$（二重）），直观显示同一黎曼流形的不同 $\mathrm{Spin}$ 结构可产生截然不同的 Dirac 谱。
+- 在平坦 $T^2$ 上标量曲率恒为零，全部模态精确满足 $D_{\mathbf{k}}^2 = (k_1^2+k_2^2)I_2$，误差为 $0.00\times 10^0$，直接验证了 $D^2 = -\Delta$。由于 Dirac 算子的谱 $\lambda = \pm\sqrt{k_1^2+k_2^2}$ 关于零点对称且向正负无穷双向无界，并不存在代数值意义上的最低特征值，因此程序按 $(|\lambda|,\lambda)$ 升序提取绝对值最小的 6 个特征值。周期 $\mathrm{Spin}$ 结构 $(0,0)$ 在 $\mathbf{k}=(0,0)$ 处具有 2 维零空间，由正负手征常值旋量张成，输出 `sm6=[0.0, 0.0, -1.0, -1.0, -1.0, -1.0]`，其中 4 个 $-1$ 来自 $|\mathbf{k}|=1$ 处 8 个模态中的负特征值；反周期 $\mathrm{Spin}$ 结构 $(\frac{1}{2},\frac{1}{2})$ 的零模维数为 $0$，最小模长特征值为 $\pm\frac{\sqrt{2}}{2}\approx\pm 0.7071$ 且正负各四重，输出 `sm6=[-0.7071, -0.7071, -0.7071, -0.7071, 0.7071, 0.7071]`。这一对比直观展示了同一黎曼流形的不同 $\mathrm{Spin}$ 结构会诱导出截然不同的 Dirac 谱。
 
 ## 第 17 章
 
@@ -3864,8 +3894,8 @@ print(f'min_eig={min_ev:.4f}, mean(phi)={np.mean(phi):.2e}')
 
 实测运行输出：
 
-- 收敛性与残差：`ok = True`，标量乘子 `c = 8.51e-17`（由归一化条件 $\int e^F = \int \det(I_2+\frac{1}{2}\operatorname{Hess}\varphi) = 1$ 自动归零），方程最大点态残差 $\max|\det(I_2+\frac{1}{2}\operatorname{Hess}\varphi)-e^F| = 4.77\times 10^{-14} \ll 10^{-12}$。
-- 正定性与规范化：全网格最小特征值 `min_eig = 0.7148 > 0`，证明所得度规 $\omega_\varphi = \omega_0 + i\partial\bar{\partial}\varphi$ 处处严格正定（保持在 Kähler 锥内）；且均值 `mean(phi) = -1.08e-19`。数值实验直观印证了 Yau 定理中复 Monge–Ampère 方程解的存在、唯一与正定保锥特性。
+- 收敛性与残差：`ok = True`，标量乘子 `c = 8.51e-17` 与归一化相容条件 $\int_{T^2} e^F = \int_{T^2}\det(I_2+\frac{1}{2}\operatorname{Hess}\varphi) = 1$ 相符，全部 $16\times 16$ 采样节点上的最大点态残差为 $\max|\det(I_2+\frac{1}{2}\operatorname{Hess}\varphi)-e^F| = 4.77\times 10^{-14} \ll 10^{-12}$。
+- 离散正定性与规范化：全部网格节点上的最小特征值为 `min_eig = 0.7148 > 0`，离散均值 `mean(phi) = -1.08e-19`。这表明所求离散谱解在全部采样节点上满足正定性与零均值规范；若要严格导出连续解在全环面上处处正定，仍须补充 Fourier 截断误差与网格点间振荡界估计，且单初值 Newton 迭代本身并不检验解的唯一性——连续解的存在唯一性与全局 Kähler 保锥性质仍由定理 18.18 的解析证明保证。
 
 ## 第 19 章
 
@@ -4378,7 +4408,8 @@ def heat_geodesic(V, F, src=4):
             c2 = cot_vec(V[a] - V[b], V[c] - V[b])
             divX[a] += 0.5 * (c1 * np.dot(V[b] - V[a], X) +
                               c2 * np.dot(V[c] - V[a], X))
-    free = [idx for idx in range(n) if idx != src]
+    # 固定参考点 0 消去常数零模，得正定约化矩阵
+    free = list(range(1, n))
     phi = np.zeros(n)
     phi[free] = spsolve(L[free][:, free], -divX[free])
     return phi - phi[src]
@@ -4398,4 +4429,4 @@ for lv in [2, 3, 4]:
 - `lv=3 |V|= 258 mean=0.04919 max=0.10432 south=3.03728`
 - `lv=4 |V|=1026 mean=0.02628 max=0.05595 south=3.08564`
 
-随着球面网格每次细分边长 $h$ 减半，全网格平均测地距离误差与最大误差同步减半（稳定一阶线性收敛 $O(h)$），南极点测地距离由 $2.93903 \to 3.03728 \to 3.08564$ 稳步逼近精确大圆距离 $\pi \approx 3.14159$，表明仅需两次稀疏线性求解即可将热核短时渐近转化为实用的全局测地距离求解器。
+由于闭球面网格上的余切刚度矩阵 $L$ 仅半正定且满足 $L\mathbf{1}=0$，代码固定参考顶点 $0$ 并将求解限制在其余自由顶点上，使约化矩阵 `L[free][:, free]` 成为与源点无关的对称正定可逆矩阵，解出后再整体平移 `phi - phi[src]` 以满足 $\phi(p_0)=0$。随着球面网格每次细分边长 $h$ 减半，全网格平均测地距离误差与最大误差同步减半（稳定一阶线性收敛 $O(h)$），南极点测地距离由 $2.93903 \to 3.03728 \to 3.08564$ 稳步逼近精确大圆距离 $\pi \approx 3.14159$，表明仅需两次稀疏线性求解即可将热核短时渐近转化为实用的全局测地距离求解器。

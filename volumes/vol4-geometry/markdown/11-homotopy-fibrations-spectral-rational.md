@@ -180,7 +180,7 @@ $$
 [\Sigma X,K]_*\cong [X,\Omega K]_*.
 $$
 
-取 $X=S^k$ 得 $\pi_k(\Omega K)\cong\pi_{k+1}(K)$，因而 $\Omega K(G,n+1)\simeq K(G,n)$。利用环路拼接及其二次迭代 $\Omega^2 K(G,n+2)$，集合 $[X,K(G,n)]_*$ 天然成为阿贝尔群。
+取 $X=S^k$ 得 $\pi_k(\Omega K)\cong\pi_{k+1}(K)$。因此，当 $G$ 为阿贝尔群且 $n\ge 1$ 时，$K(G,n+1)$ 与 $K(G,n+2)$ 均存在且满足 $\Omega K(G,n+1)\simeq K(G,n)$；利用环路拼接及其二次迭代 $\Omega^2 K(G,n+2)$，集合 $[X,K(G,n)]_*$ 天然成为阿贝尔群。相反，当 $n=1$ 且 $G$ 非交换时，$K(G,2)$ 并不存在，且 $[S^1, K(G,1)]_*\cong G$ 并非阿贝尔群。
 
 > [!IMPORTANT] 定理 11.9（上同调的可表性定理）
 > 对任意 CW 复形 $X$、阿贝尔群 $G$ 与整数 $n\ge 1$，存在自然群同构
@@ -263,7 +263,13 @@ flowchart LR
 > $$
 >
 >   当各 $H^q(F;R)$ 为有限生成自由 $R$-模（例如 $R$ 为域且各 $H^q(F;R)$ 有限维），或 $B$ 的整系数同调在各维均为有限生成自由阿贝尔群（例如 $B=S^n,{\mathbb{CP}}^n$）时，$E_2^{p,q}\cong H^p(B;R)\otimes_R H^q(F;R)$。
-> 3. **收敛性**：对每个 $n\ge 0$ 存在递降滤过 $H^n(E;R)=F^0H^n\supseteq F^1H^n\supseteq\cdots\supseteq F^{n+1}H^n=0$，满足 $F^pH^n/F^{p+1}H^n\cong E_\infty^{p,n-p}$；特别地，边同态 $H^p(B;R)=E_2^{p,0}\twoheadrightarrow E_\infty^{p,0}\hookrightarrow H^p(E;R)$ 与 $H^q(E;R)\twoheadrightarrow E_\infty^{0,q}\hookrightarrow E_2^{0,q}=H^q(F;R)$ 分别即 $p^*$ 与 $i^*$。
+> 3. **收敛性**：对每个 $n\ge 0$ 存在递降滤过 $H^n(E;R)=F^0H^n\supseteq F^1H^n\supseteq\cdots\supseteq F^{n+1}H^n=0$，满足 $F^pH^n/F^{p+1}H^n\cong E_\infty^{p,n-p}$。纵边同态 $H^q(E;R)\twoheadrightarrow E_\infty^{0,q}\hookrightarrow E_2^{0,q}=H^q(F;R)$ 即纤维包含诱导的 $i^*$；横边同态由常数上链诱导的系数映射与谱序列边缘复合给出：
+>
+> $$
+> H^p(B;R)\longrightarrow H^p\bigl(B;\,H^0(F;R)\bigr)=E_2^{p,0}\twoheadrightarrow E_\infty^{p,0}\hookrightarrow H^p(E;R),
+> $$
+>
+>   它恰与投影拉回 $p^*$ 重合，且当纤维 $F$ 道路连通时 $H^0(F;R)\cong R$，第一支箭头成为恒等同构 $H^p(B;R)=E_2^{p,0}$。
 > 4. **乘法结构与 Leibniz 律**：每页 $E_r$ 装备结合分次双线性乘积 $E_r^{p,q}\times E_r^{s,t}\to E_r^{p+s,q+t}$，按总次数 $p+q$ 分次交换，在 $E_2$ 页上为 $(-1)^{qs}$ 倍系数杯积，诱导 $E_{r+1}$ 及 $E_\infty$ 乘积（并与 $H^*(E;R)$ 滤过相容），且每个微分 $\mathrm{d}_r$ 满足总次数 **Leibniz 导子律**：
 >
 > $$

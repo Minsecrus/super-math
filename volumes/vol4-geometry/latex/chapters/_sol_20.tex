@@ -236,7 +236,8 @@ def heat_geodesic(V, F, src=4):
             c2 = cot_vec(V[a] - V[b], V[c] - V[b])
             divX[a] += 0.5 * (c1 * np.dot(V[b] - V[a], X) +
                               c2 * np.dot(V[c] - V[a], X))
-    free = [idx for idx in range(n) if idx != src]
+    # 固定参考点 0 消去常数零模，得正定约化矩阵
+    free = list(range(1, n))
     phi = np.zeros(n)
     phi[free] = spsolve(L[free][:, free], -divX[free])
     return phi - phi[src]
@@ -256,5 +257,5 @@ for lv in [2, 3, 4]:
   \item \texttt{lv=3 |V|= 258 mean=0.04919 max=0.10432 south=3.03728}
   \item \texttt{lv=4 |V|=1026 mean=0.02628 max=0.05595 south=3.08564}
 \end{itemize}
-随着球面网格每次细分边长 $h$ 减半，全网格平均测地距离误差与最大误差同步减半（稳定一阶线性收敛 $O(h)$），南极点测地距离由 $2.93903 \to 3.03728 \to 3.08564$ 稳步逼近精确大圆距离 $\pi \approx 3.14159$，表明仅需两次稀疏线性求解即可将热核短时渐近转化为实用的全局测地距离求解器。
+由于闭球面网格上的余切刚度矩阵 $L$ 仅半正定且满足 $L\mathbf{1}=0$，代码固定参考顶点 $0$ 并将求解限制在其余自由顶点上，使约化矩阵 \texttt{L[free][:, free]} 成为与源点无关的对称正定可逆矩阵，解出后再整体平移 \texttt{phi - phi[src]} 以满足 $\phi(p_0)=0$。随着球面网格每次细分边长 $h$ 减半，全网格平均测地距离误差与最大误差同步减半（稳定一阶线性收敛 $O(h)$），南极点测地距离由 $2.93903 \to 3.03728 \to 3.08564$ 稳步逼近精确大圆距离 $\pi \approx 3.14159$，表明仅需两次稀疏线性求解即可将热核短时渐近转化为实用的全局测地距离求解器。
 \end{solution}

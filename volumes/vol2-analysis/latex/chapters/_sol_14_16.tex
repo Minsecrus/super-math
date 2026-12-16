@@ -136,7 +136,7 @@ if __name__ == "__main__":
   在穿孔球 $B_1(0) \setminus \{0\}$ 上，$u(x) = |x|^{-\alpha}$ 光滑且经典梯度为 $\nabla u(x) = -\alpha |x|^{-\alpha - 2} x$，模长 $|\nabla u(x)| = \alpha |x|^{-\alpha - 1}$。先用极坐标检验 $u, |\nabla u| \in L^p(B_1(0))$ 的充要条件：
   \begin{align*}
     \int_{B_1(0)} |\nabla u|^p\,\dd x
-    &= \alpha^p \omega_{n-1} \int_0^1 r^{-p(\alpha + 1) + n - 1}\,\dd r < \infty \\
+    &= \alpha^p |S^{n-1}| \int_0^1 r^{-p(\alpha + 1) + n - 1}\,\dd r < \infty \\
     &\iff n - 1 - p(\alpha + 1) > -1 \iff \alpha < \frac{n - p}{p}.
   \end{align*}
   注意 $\alpha < \frac{n-p}{p}$ 自动蕴含 $\alpha p < n - p < n$，故 $u \in L^p(B_1(0))$ 亦自动成立。
@@ -146,7 +146,7 @@ if __name__ == "__main__":
     \int_{B_1 \setminus B_\varepsilon} u\,\partial_i \varphi\,\dd x
     = -\int_{B_1 \setminus B_\varepsilon} (\partial_i u)\,\varphi\,\dd x - \int_{\partial B_\varepsilon} u\,\varphi\,\frac{x_i}{\varepsilon}\,\dd S.
   \]
-  估算球面边界项：$\left|\int_{\partial B_\varepsilon} u\varphi\frac{x_i}{\varepsilon}\,\dd S\right| \le \|\varphi\|_\infty \omega_{n-1} \varepsilon^{n - 1 - \alpha}$。因为 $\alpha < \frac{n-p}{p} \le n - 1$（$p \ge 1$），有 $n - 1 - \alpha > 0$，故令 $\varepsilon \to 0^+$ 时边界项趋于零。由控制收敛定理即证 $D_i u = -\alpha x_i |x|^{-\alpha-2} \in L^p(B_1)$，即 $u \in W^{1,p}(B_1)$ 当且仅当 $\alpha < \frac{n-p}{p}$。当 $1 \le p < n$ 时 $\frac{n-p}{p} > 0$，任取 $\alpha \in (0, \frac{n-p}{p})$ 即得无界的 $W^{1,p}$ 函数。
+  估算球面边界项：$\left|\int_{\partial B_\varepsilon} u\varphi\frac{x_i}{\varepsilon}\,\dd S\right| \le \|\varphi\|_\infty |S^{n-1}| \varepsilon^{n - 1 - \alpha}$。因为 $\alpha < \frac{n-p}{p} \le n - 1$（$p \ge 1$），有 $n - 1 - \alpha > 0$，故令 $\varepsilon \to 0^+$ 时边界项趋于零。由控制收敛定理即证 $D_i u = -\alpha x_i |x|^{-\alpha-2} \in L^p(B_1)$，即 $u \in W^{1,p}(B_1)$ 当且仅当 $\alpha < \frac{n-p}{p}$。当 $1 \le p < n$ 时 $\frac{n-p}{p} > 0$，任取 $\alpha \in (0, \frac{n-p}{p})$ 即得无界的 $W^{1,p}$ 函数。
 \end{solution}
 
 \begin{solution}[15.2]
@@ -175,9 +175,9 @@ if __name__ == "__main__":
   转入球坐标计算 $L^n$ 积分（关键在于 $n \ge 2$ 时 $r^{-n}\cdot r^{n-1} = r^{-1}$）：
   \[
     \int_{B_{1/2}(0)} |\nabla u|^n\,\dd x
-    \le \omega_{n-1} \int_0^{1/2} \frac{r^{n-1}\,\dd r}{r^n (\ln(1/r))^n}
-    = \omega_{n-1} \int_{\ln 2}^{\infty} \frac{\dd s}{s^n}
-    = \frac{\omega_{n-1}}{(n - 1)(\ln 2)^{n-1}} < \infty
+    \le |S^{n-1}| \int_0^{1/2} \frac{r^{n-1}\,\dd r}{r^n (\ln(1/r))^n}
+    = |S^{n-1}| \int_{\ln 2}^{\infty} \frac{\dd s}{s^n}
+    = \frac{|S^{n-1}|}{(n - 1)(\ln 2)^{n-1}} < \infty
   \]
   （做代换 $s = \ln(1/r),\; \dd s = -\dd r/r$，因 $n \ge 2$ 故 $\int s^{-n}\,\dd s$ 收敛）。最后检验弱导数在原点无奇性：在挖去 $B_\varepsilon(0)$ 上分部积分产生的球面边界项受控于 $\varepsilon^{n-1} \ln\ln(1 + \varepsilon^{-1}) \to 0$（因 $n \ge 2$），故 $u \in W^{1,n}(B_{1/2}(0)) \setminus L^\infty(B_{1/2}(0))$。
 \end{solution}
@@ -380,7 +380,7 @@ if __name__ == "__main__":
 import numpy as np
 
 def demo_wave_cfl() -> None:
-    c, L, nx = 1.0, 2.0, 201
+    c, L, nx, steps = 1.0, 2.0, 201, 120
     x = np.linspace(-L, L, nx)
     g = np.exp(-25.0 * (x ** 2))
     # 对比 CFL 数 nu = 0.8, 1.0 (稳定) 与 1.05 (越界发散)
@@ -389,33 +389,42 @@ def demo_wave_cfl() -> None:
         u1 = u0.copy()
         lap0 = u0[2:] - 2 * u0[1:-1] + u0[:-2]
         u1[1:-1] = u0[1:-1] + 0.5 * (nu ** 2) * lap0
-        for _ in range(120):
+        for _ in range(1, steps):
             u2 = np.zeros_like(u1)
+            lap = u1[2:] - 2 * u1[1:-1] + u1[:-2]
             u2[1:-1] = (2 * u1[1:-1] - u0[1:-1]
-                        + (nu ** 2) * (u1[2:] - 2 * u1[1:-1] + u1[:-2]))
+                        + (nu ** 2) * lap)
             u0, u1 = u1, u2
-        print(f"Wave CFL nu={nu:.2f}: max|u|={np.max(np.abs(u1)):.3e}")
+        m_u = float(np.max(np.abs(u1)))
+        print(f"Wave CFL nu={nu:.2f}: max|u|={m_u:.3e}")
 
 def demo_heat_l1_linf() -> None:
     N, Lbox = 2048, 20.0
     x = np.linspace(-Lbox / 2, Lbox / 2, N, endpoint=False)
     dx = Lbox / N
-    # 局部化方脉冲初值, L1 范数约为 1.0
+    # 局部方脉冲: 在 t << Lbox**2 时窗内逼近全直线热方程
     g = np.where(np.abs(x) < 0.2, 2.5, 0.0)
     g_l1 = float(np.sum(np.abs(g)) * dx)
+    g_bar = float(np.mean(g))
     g_hat = np.fft.rfft(g)
-    freqs = np.fft.rfftfreq(N, d=dx)
+    k2 = (2.0 * np.pi * np.fft.rfftfreq(N, d=dx)) ** 2
     for t in [0.05, 0.20, 0.80]:
-        u = np.fft.irfft(
-            g_hat * np.exp(-4.0 * (np.pi ** 2) * (freqs ** 2) * t), n=N
-        )
+        u = np.fft.irfft(g_hat * np.exp(-k2 * t), n=N)
         bound = g_l1 / np.sqrt(4.0 * np.pi * t)
         umax = float(np.max(np.abs(u)))
-        print(f"Heat t={t:.2f}: |u|inf={umax:.5f} <= {bound:.5f}")
+        print(f"Heat t={t:.2f}: |u|inf={umax:.5f} "
+              f"<= {bound:.5f}")
+    # 检验大时间 t=50 时周期均值下限对全直线界的偏离
+    t_far = 50.0
+    u_far = np.fft.irfft(g_hat * np.exp(-k2 * t_far), n=N)
+    b_far = g_l1 / np.sqrt(4.0 * np.pi * t_far)
+    u_fm = float(np.max(np.abs(u_far)))
+    print(f"Far t=50: |u|inf={u_fm:.5f}, "
+          f"mean={g_bar:.5f} > {b_far:.5f}")
 
 if __name__ == "__main__":
     demo_wave_cfl()
     demo_heat_l1_linf()
 \end{pythoncode}
-  运行结果验证：(a) 1D 波动跳蛙格式在 $\nu = 0.80, 1.00$ 下 120 步后振幅稳定在 $0.260$ 与 $0.500$，而仅将步长越界至 $\nu = 1.05$（数值依赖域窄于物理特征光锥），振幅便增至 $8.73 \times 10^{15}$，迅速发散；(b) 一维热方程实测峰值 $\|u(\cdot, t)\|_\infty$ 在 $t = 0.05, 0.20, 0.80$ 依次为 $1.18333, 0.62102, 0.31439$，始终严格低于理论界 $(4\pi t)^{-1/2}\|g\|_{L^1}$（$1.26280, 0.63140, 0.31570$），且随时间增大迅速渐近贴合该最优常数。
+  运行结果验证：(a) 1D 波动跳蛙格式在第 1 步启动后再迭代 $119$ 步至精确第 $120$ 步：在 $\nu = 0.80, 1.00$ 下振幅稳定在 $0.311$ 与 $0.500$，而仅将步长越界至 $\nu = 1.05$（数值依赖域窄于物理特征光锥），第 $120$ 步振幅便增至 $4.675 \times 10^{15}$，迅速发散；(b) 在周期区间 $[-10, 10]$ 上，于满足 $t \ll L_{\mathrm{box}}^2 = 400$ 的短中时窗 $t = 0.05, 0.20, 0.80$ 内，边界折返尾项低至 $O(e^{-L_{\mathrm{box}}^2/(16t)}) < 10^{-13}$，FFT 周期解高精逼近全直线热解，实测峰值 $\|u(\cdot, t)\|_\infty$ 依次为 $1.18333, 0.62102, 0.31439$，严格低于全直线理论界 $(4\pi t)^{-1/2}\|g\|_{L^1}$（$1.26280, 0.63140, 0.31570$）并在该时窗内迅速贴合该最优常数；反之，当时间远超扩散特征尺度 $L_{\mathrm{box}}^2/(4\pi) \approx 31.83$（例如 $t = 50$）时，周期热方程受守恒非零均值 $\bar{g} = 0.05005$ 的下限约束，测得峰值 $0.05077$ 反而高于全直线衰减界 $0.03993$，印证周期截断仅在 $t \ll L_{\mathrm{box}}^2$ 时窗内近似全直线演化。
 \end{solution}

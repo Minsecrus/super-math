@@ -83,7 +83,7 @@ Lawvere 理论要求一切运算皆\textbf{全定义}（total）；若运算只�
 
 \begin{example}[小范畴是有限极限草图的模型，却不是 Lawvere 理论的模型]
   \label{ex:ch14-cat-sketch}
-  构造有限极限草图 $\cat{S}_{\Cat} = (\cat{A}, \mathcal{L}, \emptyset)$：在 $\cat{A}$ 中放入对象 $C_0$（对象）、$C_1$（态射）、$C_2$（可复合对）、$C_3$（可复合三元组），态射 $d_0, d_1 : C_1 \to C_0$、$i : C_0 \to C_1$ 与 $m : C_2 \to C_1$，在 $\mathcal{L}$ 中指定拉回锥 $C_2 = C_1 \times_{C_0} C_1$ 与 $C_3 = C_1 \times_{C_0} C_1 \times_{C_0} C_1$，并施加结合律与单位律等式。则 $\Mod(\cat{S}_{\Cat}, \Set) \eqv \Cat$，且对任意具有限极限范畴 $\cat{E}$，$\Mod(\cat{S}_{\Cat}, \cat{E})$ 恰为\textbf{内部范畴}。因为 $m$ 的定义域本质依赖拉回 $C_2$，$\Cat$ 无法被任何 Lawvere 理论刻画。
+  构造有限极限草图 $\cat{S}_{\Cat} = (\cat{A}, \mathcal{L}, \emptyset)$：在 $\cat{A}$ 中放入对象 $C_0$（对象）、$C_1$（态射）、$C_2$（可复合对）、$C_3$（可复合三元组），态射 $d_0, d_1 : C_1 \to C_0$、$i : C_0 \to C_1$ 与 $m : C_2 \to C_1$，在 $\mathcal{L}$ 中指定拉回锥 $C_2 = C_1 \times_{C_0} C_1$ 与 $C_3 = C_1 \times_{C_0} C_1 \times_{C_0} C_1$，并施加结合律与单位律等式。则 $\Mod(\cat{S}_{\Cat}, \Set) \eqv \Cat$，且对任意具有限极限范畴 $\cat{E}$，$\Mod(\cat{S}_{\Cat}, \cat{E})$ 恰为\textbf{内部范畴}。从直觉上看，复合运算 $m$ 的定义域依赖拉回 $C_2$；严格地讲，排除 $\Cat$ 等价于任何 Lawvere 理论模型范畴需要借助等价不变的范畴障碍。由第~\ref{sec:ch14-regular-exact}~节可知，任意 $\Mod(\cat{T})$ 必为正则范畴，其中正则满态射对拉回稳定；但 $\Cat$ 并非正则范畴：将两段孤立箭头的末端与始端粘合而成的余等化子 $e : \mathbf{2} \sqcup \mathbf{2} \to \mathbf{3}$ 是正则满态射，将它沿映至复合箭头 $0 \to 2$ 的包含函子 $j : \mathbf{2} \hookrightarrow \mathbf{3}$ 拉回后，由于 $e$ 的像不含复合箭头 $0 \to 2$，拉回态射退化为离散二点包含 $\mathbf{1} \sqcup \mathbf{1} \hookrightarrow \mathbf{2}$，连满态射都不是，因此 $\Cat$ 不可能等价于任何 Lawvere 理论的模型范畴。
 \end{example}
 
 % ============================================================================
@@ -378,7 +378,7 @@ Lawvere 理论依赖笛卡尔积，从而隐含变量\textbf{复制}（$\Delta :
 
 \begin{pitfall}[代数结构与良态范畴中的三大陷阱]
   \begin{enumerate}[leftmargin=1.8em]
-    \item \textbf{为何 $\Top$ 不是局部可表示范畴？} 对任意正则基数 $\lambda$，$\Top$ 中的 $\lambda$-可表示对象必为\textbf{离散空间}。以 Sierpiński 空间 $\mathbb{S} = \{0, 1\}$（仅 $\{1\}$ 开）为例：构造 Hausdorff 空间 $Y_0 = \lambda \cup \{a, b\}$（$\lambda \cup \{b\}$ 孤立，$a$ 的开邻域补集基数 $< \lambda$），对每个基数 $< \lambda$ 的子集 $A \subseteq \lambda$ 作商空间 $Y_A$ 将 $A \cup \{b\}$ 粘为一点 $[b]_A$。此时 $\{Y_A\}$ 构成 $\lambda$-有向图表且每个 $Y_A$ 皆为 Hausdorff 空间（故任意连续映射 $\mathbb{S} \to Y_A$ 必常值），但其过滤余极限 $\Colim_A Y_A$ 将整个 $\lambda \cup \{b\}$ 粘成一点，恰好同胚于 $\mathbb{S}$。因此 $\id_{\mathbb{S}}$ 无法通过任何 $Y_A$ 分解。由于离散空间对一切余极限封闭，非离散空间不能表为可表示对象的余极限。且 $\Top$ 中商映射对拉回不稳定，故 $\Top$ 连正则范畴都不是。
+    \item \textbf{为何 $\Top$ 不是局部可表示范畴？} 对任意正则基数 $\lambda$，$\Top$ 中的 $\lambda$-可表示对象必为\textbf{离散空间}。事实上，设 $X$ 为任意非离散空间，则存在一点 $x_0 \in X$ 使单点集 $\{x_0\}$ 在 $X$ 中不开。取正则基数 $\mu > \max(\lambda, |X|)$，在集合 $Z \coloneqq \{x_0\} \cup \bigl((X \setminus \{x_0\}) \times \mu\bigr)$ 上赋拓扑：记各切片为 $W_\alpha \coloneqq \{x \in X \setminus \{x_0\} \mid (x,\alpha) \in W\} \cup (W \cap \{x_0\})$，规定 $W \subseteq Z$ 开当且仅当不含 $x_0$ 时每个 $W_\alpha$ 皆在 $X$ 中开，含 $x_0$ 时除基数 $< \mu$ 的例外指标集 $E \subseteq \mu$ 外每个 $W_\alpha$ 皆在 $X$ 中开且对 $\alpha \in E$ 有 $W_\alpha \setminus \{x_0\}$ 在 $X$ 中开。对每个满足 $0 \in A \subseteq \mu$ 且 $|A| < \mu$ 的子集 $A$，作商空间 $Z_A$ 将每个 $x \in X \setminus \{x_0\}$ 的纤维 $\{x\} \times A$ 粘为一点 $[x]_A$。因 $\mu > \lambda$ 正则，族 $\{Z_A\}$ 构成 $\lambda$-有向图表，且自然投影 $\pi : Z \to X$ 诱导出同胚 $\Colim_A Z_A \iso X$。若 $\id_X$ 通过某个 $Z_A$ 分解为 $q_A \circ f = \id_X$，则 $f(x_0) = x_0$，且落在 $Z_A$ 未粘合分支上的指标集 $B \coloneqq \{\alpha \in \mu \setminus A \mid \exists x,\, f(x) = (x,\alpha)\}$ 满足 $|B| \le |X| < \mu$；令 $F \coloneqq A \cup B$，则 $|F| < \mu$，开集 $W = \{x_0\} \cup \bigl((X \setminus \{x_0\}) \times (\mu \setminus F)\bigr)$ 饱和且在 $Z_A$ 中的像 $U$ 开，却给出 $f^{-1}(U) = \{x_0\}$，与 $\{x_0\}$ 不开矛盾。故任何非离散空间皆非 $\lambda$-可表示；而离散空间函子 $D \adj U$ 保一切余极限，从而离散空间的余极限仍是离散空间，非离散空间无法表为 $\lambda$-可表示对象的余极限。此外 $\Top$ 中商映射对拉回不稳定，故 $\Top$ 连正则范畴都不是。
     \item \textbf{为何 $(\mathrm{Epi}, \mathrm{Mono})$ 在 $\Ring$ 与 $\Top$ 中不是 OFS？} 任何 OFS 必满足 $\mathcal{E} \cap \mathcal{M} = \mathrm{Iso}$。然而在 $\Ring$ 中，包含 $\Z \hookrightarrow \Q$ 既是单态射又是满态射（任意环同态 $\Q \to R$ 由其在 $\Z$ 上取值唯一决定）却非同构。故 $(\mathrm{Epi}, \mathrm{Mono})$ 非 OFS（正确 OFS 是 $(\mathrm{RegEpi}, \mathrm{Mono}) = (\mathrm{Surj}, \mathrm{Inj})$）。同理，$\Top$ 中连续双射 $X_{\mathrm{disc}} \to X$ 同为满、单态射却非同胚。
     \item \textbf{Lawvere 理论 vs 有限极限草图}：切勿试图用 Lawvere 理论刻画偏定义运算（如 $\Cat$ 的复合，需升至 FL-草图）或带析取公理的结构（如域论 $x=0 \lor \exists y.\, xy=1$，需升至几何草图与一般可及范畴）。
   \end{enumerate}
@@ -386,7 +386,7 @@ Lawvere 理论依赖笛卡尔积，从而隐含变量\textbf{复制}（$\Delta :
 
 \begin{masterbox}[从泛代数到 Topos 与高阶代数的统一框架]
   \begin{itemize}[leftmargin=1.8em]
-    \item \textbf{横向统一}：代数簇 $\Mod(\cat{T})$、阿贝尔范畴（第~10 章）与 Grothendieck Topos（第~11 章）全部共享 Barr-正合性与局部可表示性；只需“保余极限即左伴随”，即可直接得到层化函子、自由代数函子与张量--Hom 伴随。
+    \item \textbf{横向统一}：代数簇 $\Mod(\cat{T})$、Grothendieck 阿贝尔范畴（第~10 章）与 Grothendieck Topos（第~11 章）全部共享 Barr-正合性与局部可表示性；只需“保余极限即左伴随”，即可直接得到层化函子、自由代数函子与张量--Hom 伴随。
     \item \textbf{纵向升维}：把 $\Set$-算畴换作拓扑/单纯算畴，即进入高阶代数中的\textbf{$\infty$-算畴}（$E_n$-代数统一结合、交换与同伦环路代数）；把局部可表示范畴推广为\textbf{可表示 $\infty$-范畴} $\mathrm{Pr}^L$ 后，定理~\ref{thm:ch14-gu-aft} 的伴随函子定理在 $\infty$-范畴意义下依然成立。
   \end{itemize}
 \end{masterbox}

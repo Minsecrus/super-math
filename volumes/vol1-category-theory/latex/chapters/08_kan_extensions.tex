@@ -340,7 +340,7 @@ Fc \iso \Colim\bigl((\cat{C} / c) \xrightarrow{\Pi} \cat{C} \xrightarrow{F} \cat
   \item 单位 $\eta \colon \id_{\cat{C}} \Rightarrow T^G$ 是 $\id_G \colon \id_{\cat{C}} \circ G \Rightarrow G$ 经由 $\varepsilon$ 的唯一分解（$\varepsilon \circ (\eta G) = \id_G$）；
   \item 乘法 $\mu \colon T^G T^G \Rightarrow T^G$ 是复合 $\varepsilon \circ (T^G \varepsilon) \colon T^G T^G G \Rightarrow T^G G \Rightarrow G$ 经由 $\varepsilon$ 的唯一分解（$\varepsilon \circ (\mu G) = \varepsilon \circ (T^G \varepsilon)$）。
 \end{itemize}
-由定理~\ref{thm:ch8-kan-coend}，其显式端公式为 $T^G(c) \iso \int_{d \in \cat{D}} \bigl[\cat{C}(c, Gd),\, Gd\bigr]$。
+当 $\cat{C}$ 局部小且下述余张量与端对一切 $c \in \cat{C}$ 均存在时，定理~\ref{thm:ch8-kan-coend} 保证 $\Ran_G G$ 存在且为逐点右 Kan 扩张，并给出显式端公式 $T^G(c) \iso \int_{d \in \cat{D}} \bigl[\cat{C}(c, Gd),\, Gd\bigr]$。
 \end{definition}
 
 当 $F \adj G$ 存在时，$G$ 作为右伴随保持右 Kan 扩张，故 $\Ran_G G \iso G \circ \Ran_G \id_{\cat{D}} \iso GF$，恰好复原了第 7 章的伴随诱导单子。当左伴随不存在时，余稠密单子依然可以非平凡地存在：

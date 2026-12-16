@@ -371,7 +371,7 @@ $$
 | $\mathrm{Sol}$ | 非 Seifert（Anosov 丛） | $\|\operatorname{tr} A\|>2$ 的 $T^2$ 映射环面 $M_A$ |
 
 > [!IMPORTANT] 定理 13.18（Thurston–Perelman 几何化定理）
-> 任意闭定向三维流形经 Kneser–Milnor 素分解与 JSJ 环面分解后，所得每一内部块均容许有限体积的完备局部齐性度量，其模型恰为上述八大三维几何之一。特别地，若 $M$ 单连通闭，则其只能容许 $S^3$ 几何，从而 $M \cong S^3$（Poincaré 猜想）。
+> 任意闭定向三维流形 $M$ 经 Kneser–Milnor 素分解为素直和项 $P_1 \# \dots \# P_m$ 后，每个非不可约素项 $S^1\times S^2$ 自带 $S^2\times{\mathbb{R}}$ 几何，而每个不可约素项 $P$ 均容许典范的**几何分解**：当 $P$ 为闭 $\mathrm{Sol}$ 流形——即 Anosov 环面丛或两份 Klein 瓶上可定向扭曲 $I$-丛沿边界环面经 Anosov 映射粘合而成的非 Seifert 流形——时，无需沿 JSJ 环面切开即整体容许闭 $\mathrm{Sol}$ 几何；对其余不可约素项，取其极小 JSJ 环面族，并将其中任何同胚于 Klein 瓶上可定向扭曲 $I$-丛之块的边界环面替换为其核心单侧 Klein 瓶，则沿该曲面族切开所得的每一内部块均容许有限体积的完备局部齐性度量，其模型恰为上述八大三维几何之一。特别地，若 $M$ 闭且单连通，则它不含不可压缩环面与单侧 Klein 瓶，也不容许基本群无限的几何模型，因而只能容许 $S^3$ 几何，从而 $M \cong S^3$，这便是 Poincaré 猜想。
 
 如第 6 章所述，几何化定理的完备证明由带手术的 Ricci 流 $\partial_t g = -2\operatorname{Ric}$ 与 Perelman 熵泛函实现。在八大几何中，双曲几何 ${\mathbb{H}}^3$ 占据主体地位，并呈现出二维所不具备的刚性：
 
@@ -500,13 +500,13 @@ $$
 
 Donaldson 的证明开创了规范场拓扑：不妨设 $Q_M$ 负定（正定情形反转定向即可），在 $M$ 上 $c_2 = 1$ 的主 $\mathrm{SU}(2)$-丛上考察反自对偶（ASD）Yang–Mills 方程 $F_A^+ = 0$（见第 15 章）的模空间 $\mathcal{M}_{\mathrm{ASD}}$。$b_2^+ = 0$ 保证除可约联络外模空间是光滑 $5$ 维流形，其一端为 $M$ 本身，可约联络（与满足 $e^2 = -1$ 的类对 $\pm e$ 一一对应）处的锥点截面为反定向的 $\overline{{\mathbb{CP}}^2}$；于是 $M$ 与若干 $\overline{{\mathbb{CP}}^2}$ 拷贝配边，比较符号差即知这样的类对恰有 $\operatorname{rank} Q_M$ 个，从而 $Q_M$ 必可对角化为 $-I$。由此立即得到两条重要推论：其一，Freedman 构造的 $E_8$ 拓扑 $4$-流形**不存在任何光滑结构**；其二，结合 $K3$ 曲面与 Freedman 的拓扑 $h$-配边定理，可构造出与标准 ${\mathbb{R}}^4$ 同胚但**互不微分同胚**的**怪异 ${\mathbb{R}}^4$**（且有不可数多个），而对所有 $n \neq 4$，${\mathbb{R}}^n$ 的光滑结构唯一。
 
-20 世纪 90 年代，Seiberg–Witten 方程用阿贝尔 $\mathrm{U}(1)$ 规范场与 $\mathrm{Spin}^c$ 旋量场（见第 16 章）大幅简化了四维光滑不变量理论：给定定向闭黎曼 $4$-流形 $(M,g)$ 上的 $\mathrm{Spin}^c$ 结构（附带行列式复线丛 $L$ 与正手性旋量丛 $W^+$），对 $L$ 上的 $\mathrm{U}(1)$-联络 $A$ 与正旋量截面 $\Phi \in \Gamma(W^+)$，**Seiberg–Witten 方程**写为
+20 世纪 90 年代，Seiberg–Witten 方程用阿贝尔 $\mathrm{U}(1)$ 规范场与 $\mathrm{Spin}^c$ 旋量场大幅简化了四维光滑不变量理论（旋量与 $\mathrm{Spin}^c$ 结构详述见第 16 章）。设 $(M,g)$ 为定向闭黎曼 $4$-流形，配备 $\mathrm{Spin}^c$ 结构 $\mathfrak{s}$，其行列式复线丛为 $L$、正手性旋量丛为 $W^+$。对 $L$ 上的 $\mathrm{U}(1)$-联络 $A$ 与正旋量截面 $\Phi \in \Gamma(W^+)$，引入实自对偶扰动 $2$-形式 $\eta \in \Omega^2_+(M;{\mathbb{R}})$，**扰动 Seiberg–Witten 方程**写为
 
 $$
-D_A \Phi = 0, \qquad F_A^+ = q(\Phi),
+D_A \Phi = 0, \qquad F_A^+ = q(\Phi) + i\eta,
 $$
 
-其中 $D_A$ 为 $\mathrm{Spin}^c$ Dirac 算子，$q(\Phi)$ 为旋量的二次无迹自对偶 $2$-形式。其解模空间自动紧致（无需瞬子冒泡紧化），计数带符号解给出光滑不变量 $\mathrm{SW}_M(\mathfrak{s}) \in {\mathbb{Z}}$，不仅数页之内重证 Donaldson 对角化定理，更证明了 Thom 猜想（${\mathbb{CP}}^2$ 中光滑代数曲线在同调类中使亏格极小）。
+其中 $D_A$ 为 $\mathrm{Spin}^c$ Dirac 算子，$q(\Phi)$ 为旋量构造的纯虚自对偶 $2$-形式。其解模空间 $\mathcal{M}_{\mathrm{SW}}(\mathfrak{s})$ 自动紧致，无需瞬子冒泡紧化，期望维数为 $d(\mathfrak{s}) = \frac{1}{4}\bigl(c_1(L)^2 - (2\chi(M) + 3\sigma(M))\bigr)$。当 $b_2^+(M) > 1$ 且选取泛自对偶扰动 $\eta$ 时，模空间不含约化解（$\Phi \equiv 0$）且光滑地具有期望维数；再选定 $M$ 的同调定向以赋予模空间定向后，在零维情形 $d(\mathfrak{s}) = 0$ 下对解作带符号计数便得到不依赖度规与扰动的光滑不变量 $\mathrm{SW}_M(\mathfrak{s}) \in {\mathbb{Z}}$；当 $d(\mathfrak{s}) > 0$ 为偶数时则通过对模空间上典范类的幂作积分来定义，而当 $b_2^+(M) = 1$ 时不变量呈现穿墙依赖性。该理论不仅数页之内重证了 Donaldson 对角化定理，更证明了 Thom 猜想：${\mathbb{CP}}^2$ 中任意光滑代数曲线在其同调类中使亏格取极小。
 
 > [!WARNING] 低维拓扑中的三类常见误区
 > 1. **Alexander 多项式盲区**：$\Delta_K(t) = \Delta_K(t^{-1})$ 恒对称，且存在非平凡纽结（如 Kinoshita–Terasaka 11 交叉结）满足 $\Delta_K(t) = 1$；Jones 多项式虽能识别三叶结手性，但仍未知 $V_K(t)=1$ 是否等价于 $K$ 为平凡结。

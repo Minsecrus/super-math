@@ -408,12 +408,12 @@ $$
 > - $0$-类型称**集合**（`hSet`）：平行路径彼此唯一相等（满足 UIP，如 $\mathbb{N}, \mathbb{Z}$）；
 > - $1$-类型对应 1-群胚（如圆周 $S^1$ 与分类空间 $BG$），一般 $n$-类型对应 $n$-群胚。
 >
->   借助高阶归纳类型，每个类型 $A$ 皆可作**$n$-截断** $\|A\|_n$（杀掉所有 $> n$ 维同伦信息，左伴随于 $n$-类型子宇宙包含）；特别地，$\|A\|_{-1}$ 给出直觉主义存在量词，$\|A\|_0$ 给出连通分支集合，从而定义带基点类型的**基本群** $\pi_1(A, a_0) \coloneqq \|\Omega(A, a_0)\|_0$（其中 $\Omega(A, a_0) \coloneqq (a_0 =_A a_0)$）。
+>   借助高阶归纳类型，每个类型 $A$ 皆可作**$n$-截断** $\|A\|_n$（杀掉所有 $> n$ 维同伦信息，左伴随于 $n$-类型子宇宙包含）；特别地，$\|A\|_{-1}$ 给出直觉主义存在量词，$\|A\|_0$ 给出连通分支集合，从而定义带基点类型的**基本群** $\pi_1(A, a_0) \coloneqq \|\Omega(A, a_0)\|_0$（其中 $\Omega(A, a_0) \coloneqq (a_0 =_A a_0)$），其群乘法由路径串联经 $0$-截断诱导给出。
 
 引入允许同时自由生成点与高阶路径的**高阶归纳类型**（HITs）——以圆周 $S^1$（由点构造子 $\mathrm{base} : S^1$ 与路径构造子 $\mathrm{loop} : \mathrm{base} =_{S^1} \mathrm{base}$ 自由生成）为原型——利用单价公理与编码–解码法，无需实数或点集拓扑即可在纯类型论中严格证明代数拓扑的以下基础定理（对照卷四·第 9 章拓扑证法）：
 
-> [!IMPORTANT] 定理 18.30（圆周基本群 $\pi_1(S^1) \simeq \mathbb{Z}$（Encode–Decode 证明））
-> 在配备单价公理与圆周高阶归纳类型 $S^1$ 的同伦类型论中，成立环路空间等价 $\Omega(S^1, \mathrm{base}) \simeq \mathbb{Z}$，从而基本群满足 $\pi_1(S^1, \mathrm{base}) \simeq \mathbb{Z}$。
+> [!IMPORTANT] 定理 18.30（圆周基本群 $\pi_1(S^1) \cong \mathbb{Z}$（Encode–Decode 证明））
+> 在配备单价公理与圆周高阶归纳类型 $S^1$ 的同伦类型论中，成立环路空间类型等价 $\Omega(S^1, \mathrm{base}) \simeq \mathbb{Z}$，且该等价将路径串联映为整数加法，从而诱导基本群的群同构 $\pi_1(S^1, \mathrm{base}) \cong \mathbb{Z}$。
 
 **编码–解码（Encode–Decode）完整证明.** 1. **构造万有覆叠纤维化 $\mathrm{Code} : S^1 \to \mathcal{U}$**：利用 $S^1$ 的递归原理与单价公理 $\mathrm{ua}$，定义
     
@@ -431,8 +431,17 @@ $$
 $$
 3. **解码映射 $\mathrm{decode}$**：借 $S^1$-归纳构造 $\mathrm{decode}_x : \mathrm{Code}(x) \to (\mathrm{base} =_{S^1} x)$：在 $\mathrm{base}$ 处令 $\mathrm{decode}_{\mathrm{base}}(n) \coloneqq \mathrm{loop}^n$（对 $n \ge 0$ 为 $n$ 次串联 $\mathrm{loop}$，对 $n < 0$ 为 $|n|$ 次串联 $\mathrm{loop}^{-1}$）；沿 $\mathrm{loop}$ 的依值路径相干条件（结合单价公理导出的函数外延性）化为验证对一切 $n : \mathbb{Z}$ 均有 $\mathrm{loop}^{n-1} \cdot \mathrm{loop} = \mathrm{loop}^n$，由串联定义与群胚律直接成立。
 4. **双向互逆**：一方面，欲证 $\prod_{x:S^1}\prod_{p:\mathrm{base}=x} \mathrm{decode}_x(\mathrm{encode}_x(p)) = p$，由**路径归纳 $J$**（定义 18.27）只需检验 $x \equiv \mathrm{base},\, p \equiv \mathrm{refl}_{\mathrm{base}}$，而 $\mathrm{decode}_{\mathrm{base}}(\mathrm{encode}_{\mathrm{base}}(\mathrm{refl})) = \mathrm{decode}_{\mathrm{base}}(0) = \mathrm{refl}$ 平凡成立；另一方面，对任意 $n : \mathbb{Z}$，由整数归纳（$n = 0$ 及 $\pm 1$ 步进）结合 $\mathrm{transport}^{\mathrm{Code}}(\mathrm{loop}^{\pm 1}, k) = k \pm 1$ 立得 $\mathrm{encode}_{\mathrm{base}}(\mathrm{loop}^n) = n$。
+5. **群同构验证**：在 $\mathrm{base}$ 处固定任意 $m : \mathbb{Z}$，对 $n : \mathbb{Z}$ 施整数归纳验证 $\mathrm{decode}_{\mathrm{base}}(m + n) = \mathrm{decode}_{\mathrm{base}}(m) \cdot \mathrm{decode}_{\mathrm{base}}(n)$。当 $n = 0$ 时，由路径串联右单位律即有 $\mathrm{loop}^m = \mathrm{loop}^m \cdot \mathrm{refl}_{\mathrm{base}}$；利用第 3 步的 $\mathrm{loop}^{k-1} \cdot \mathrm{loop} = \mathrm{loop}^k$（两端右并 $\mathrm{loop}^{-1}$ 即得 $\mathrm{loop}^{k-1} = \mathrm{loop}^k \cdot \mathrm{loop}^{-1}$）与路径串联结合律，归纳步 $n \mapsto n \pm 1$ 立即给出
+    
+$$
+\mathrm{loop}^{m + (n \pm 1)} = \mathrm{loop}^{m+n} \cdot \mathrm{loop}^{\pm 1}
+      = (\mathrm{loop}^m \cdot \mathrm{loop}^n) \cdot \mathrm{loop}^{\pm 1}
+      = \mathrm{loop}^m \cdot \mathrm{loop}^{n \pm 1}.
+$$
 
-  故 $(\mathrm{base} =_{S^1} \mathrm{base}) \simeq \mathbb{Z}$；又因 $\mathbb{Z}$ 是 $0$-类型（`hSet`），取 $0$-截断即得 $\pi_1(S^1, \mathrm{base}) = \|\Omega(S^1, \mathrm{base})\|_0 \simeq \mathbb{Z}$。 $\blacksquare$
+    结合第 4 步的双向互逆性，对任意环路 $p, q : \Omega(S^1, \mathrm{base})$ 均有 $\mathrm{encode}_{\mathrm{base}}(p \cdot q) = \mathrm{encode}_{\mathrm{base}}(p) + \mathrm{encode}_{\mathrm{base}}(q)$ 与 $\mathrm{encode}_{\mathrm{base}}(\mathrm{refl}_{\mathrm{base}}) = 0$。
+
+  故 $(\mathrm{base} =_{S^1} \mathrm{base}) \simeq \mathbb{Z}$ 为保持乘法与单位元的等价；又因 $\mathbb{Z}$ 是 $0$-类型（`hSet`），$0$-截断映射 $\Omega(S^1, \mathrm{base}) \to \|\Omega(S^1, \mathrm{base})\|_0$ 本身已是等价，由此即得群同构 $\pi_1(S^1, \mathrm{base}) = \|\Omega(S^1, \mathrm{base})\|_0 \cong \mathbb{Z}$。 $\blacksquare$
 
 > [!WARNING] 高阶范畴论三大认知陷阱
 > 1. **“恶”性质**（evil）**与等价不变性**：在 2-与 $\infty$-范畴中，**0-胞只谈等价，1-胞只谈可逆 2-胞**。断言“对象恰有 1 个”或“两函子严格相等”皆属等价下不保持的**“恶”性质**（evil）；合法高阶定义必具等价不变性，单价公理则从基础层排除了此类性质。

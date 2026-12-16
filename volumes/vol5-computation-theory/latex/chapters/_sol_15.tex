@@ -73,9 +73,9 @@
 
 保留重复约束的重数至关重要：若两条不同随机串 $\omega_1\neq\omega_2$ 恰好导出相同的约束真值表，在验证者的均匀随机抽样下该约束实际占有 $2/M$ 的概率权；若合并去重，将会改变不同约束的相对权重，从而破坏“约束满足比例精确等于验证者接受概率”这一恒等关系。
 
-(b) \textbf{FGLSS 冲突图构造}：设 $L\in\mathsf{PCP}_{1,s}[r(n), q]$（$M=2^{r(n)}=\poly(n)$）。构造无向图 $G_x=(V,E)$：对每条随机串 $\omega\in\{0,1\}^{r(n)}$ 及每一种能使 $V(x;\omega)$ 接受的局部回答元组 $a\in\{0,1\}^q$，建立一个顶点 $(\omega, a)$（顶点数 $|V|\le M\cdot 2^q=\poly(n)$）。在两顶点 $(\omega_1, a_1)$ 与 $(\omega_2, a_2)$ 之间连冲突边，当且仅当：(1) $\omega_1=\omega_2$ 且 $a_1\neq a_2$；或 (2) 两串查询了同一个证明位置 $i$，但 $a_1$ 与 $a_2$ 对位置 $i$ 给出了矛盾比特。
+(b) \textbf{FGLSS 冲突图构造}：设 $L\in\mathsf{PCP}_{1,s}[r(n), q]$，记 $M\coloneqq 2^{r(n)}=\poly(n)$。构造无向图 $G_x=(V,E)$：对每条随机串 $\omega\in\{0,1\}^{r(n)}$，沿 $V(x;\omega)$ 至多 $q$ 次自适应查询的决策树遍历全部\emph{内部自洽}的接受路径——即若在运行过程中同一证明位置 $i$ 被多次查询，后续查询必须返回与首次一致的比特值，剔除一切自相矛盾的回答元组。每条这样的自洽接受路径对应一个去重后的局部赋值 $\tau:Q_{\omega,\tau}\to\{0,1\}$（$|Q_{\omega,\tau}|\le q$），为其建立顶点 $(\omega, \tau)$，故每条 $\omega$ 至多贡献 $2^q$ 个顶点，总顶点数 $|V|\le M\cdot 2^q=\poly(n)$。在两顶点 $(\omega_1, \tau_1)$ 与 $(\omega_2, \tau_2)$ 之间连冲突边，当且仅当：(1) $\omega_1=\omega_2$ 且 $\tau_1\neq \tau_2$；或 (2) 存在公共查询位置 $i\in Q_{\omega_1,\tau_1}\cap Q_{\omega_2,\tau_2}$ 使 $\tau_1(i)\neq\tau_2(i)$。
 
-容易验证：任何证明 $\pi$ 在所有接受串 $\omega$ 上诱导出一个无冲突独立集，大小恰为 $M\cdot \Prob_\omega[V^\pi(x;\omega)=1]$；反之，任意独立集 $I\subseteq V$ 在每条 $\omega$ 至多含一点且所有公共证明位取值一致，故可补全为合法证明 $\pi$，接受概率至少 $|I|/M$。因此最大独立集大小精确满足 $\alpha(G_x) = M\cdot\max_\pi\Prob_\omega[V^\pi(x;\omega)=1]$：当 $x\in L$ 时 $\alpha(G_x)=M$，当 $x\notin L$ 时 $\alpha(G_x)\le sM$。由此以优于 $s$ 的常数比率近似最大独立集已是 $\cNP$-困难（经图幂放大还可推至 $n^{1-\varepsilon}$ 不可近似性）。
+容易验证：任何静态证明 $\pi$ 在所有接受串 $\omega$ 上均诱导出唯一的自洽接受顶点 $(\omega, \tau_\omega^\pi)$，且两两在公共位置上皆取 $\pi_i$ 而无冲突边，从而形成大小为 $M\cdot \Prob_\omega[V^\pi(x;\omega)=1]$ 的独立集；反之，任意独立集 $I\subseteq V$ 由条件 (1) 在每条 $\omega$ 上至多含一点，由顶点自身的内部自洽性与条件 (2) 在全部被查询位置上取值互不冲突，故将其局部赋值取并并对其余未涉位置任意补零即得合法静态证明 $\pi$，其接受概率至少为 $|I|/M$。因此最大独立集大小精确满足 $\alpha(G_x) = M\cdot\max_\pi\Prob_\omega[V^\pi(x;\omega)=1]$：当 $x\in L$ 时 $\alpha(G_x)=M$，当 $x\notin L$ 时 $\alpha(G_x)\le sM$。由此，以优于 $s$ 的常数比率近似最大独立集已是 $\cNP$-困难。进一步地，对 $G_x$ 作常数次图幂可将不可近似比放大为任意大的常数，但标准图幂保持 $\frac{\log(\text{gap})}{\log|V|}$ 不变而无法直接得出 $|V|^{1-\varepsilon}$ 不可近似性；要推进至 $|V|^{1-\varepsilon}$ 的紧不可近似性，需结合 H\aa{}stad 的低自由比特长码 PCP 与 Zuckerman 去随机化。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch15-6}]

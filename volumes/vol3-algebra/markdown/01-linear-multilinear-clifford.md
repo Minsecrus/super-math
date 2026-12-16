@@ -388,15 +388,15 @@ $$
 为刻画一般域上 Witt 环的滤过 $W(k) \supset I(k) \supset I(k)^2 \supset \cdots$，引入两类核心对象：Pfister 型与 Hasse–Witt 不变量。记 $D(q) \coloneqq \{q(v) : v \in V\} \cap k^\times$ 为二次型 $q$ 表示的非零元集合。
 
 > [!NOTE] 定义 1.43（Pfister 型）
-> 设 $a_1, \dots, a_m \in k^\times$。$2^m$ 维二次型
+> 设 $m \ge 1$，$a_1, \dots, a_m \in k^\times$。$2^m$ 维二次型
 >
 > $$
 > \langle\!\langle a_1, \dots, a_m \rangle\!\rangle \coloneqq \langle 1, -a_1 \rangle \otimes \cdots \otimes \langle 1, -a_m \rangle
 > $$
 >
->   称为**$m$-重 Pfister 型**（$m$-fold Pfister form），约定 $0$-重 Pfister 型为 $\langle 1 \rangle$。基本理想的幂 $I(k)^m$ 正是由全体 $m$-重 Pfister 型在 $W(k)$ 中加法生成的。
+>   称为**$m$-重 Pfister 型**（$m$-fold Pfister form）；另约定 $0$-重 Pfister 型为 $\langle 1 \rangle$。对任意 $m \ge 1$，基本理想的幂 $I(k)^m$ 正是由全体 $m$-重 Pfister 型在 $W(k)$ 中加法生成的；而 $I(k)^0 = W(k)$ 则由全体非退化一维型 $\langle a \rangle$ 加法生成。
 
-低重情形恰好给出经典代数结构的范数型：$\langle\!\langle a \rangle\!\rangle = \langle 1, -a \rangle$ 是二次扩域 $k(\sqrt{a})$ 的范数型（例 1.26），$\langle\!\langle a, b \rangle\!\rangle = \langle 1, -a, -b, ab \rangle$ 是四元数代数 $(a, b)_k$ 的约化范数型（第 4.2 节），$\langle\!\langle a, b, c \rangle\!\rangle$ 是八元数代数的范数型。
+低重情形恰好给出经典代数结构的范数型：对任意 $a \in k^\times$，$\langle\!\langle a \rangle\!\rangle = \langle 1, -a \rangle$ 是二次平展代数 $k[t]/(t^2 - a)$ 的范数型——当 $a \notin k^{\times 2}$ 时它就是二次扩域 $k(\sqrt{a})$ 的范数型（例 1.26），而当 $a \in k^{\times 2}$ 时该代数分裂为 $k \times k$，其范数型成为双曲平面；$\langle\!\langle a, b \rangle\!\rangle = \langle 1, -a, -b, ab \rangle$ 是四元数代数 $(a, b)_k$ 的约化范数型（第 4.2 节）；$\langle\!\langle a, b, c \rangle\!\rangle$ 则是八元数代数的范数型。
 
 > [!IMPORTANT] 定理 1.44（Pfister 型的可乘性与双曲二分律）
 > 设 $\varphi = \langle\!\langle a_1, \dots, a_m \rangle\!\rangle$ 为 $m$-重 Pfister 型。则：

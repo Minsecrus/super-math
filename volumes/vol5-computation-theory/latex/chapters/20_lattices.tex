@@ -160,7 +160,7 @@
     < \sqrt{\delta}.
   \]
 \end{itemize}
-即每执行一次交换，势能 $D(B)$ 至少乘以严格小于 $1$ 的常数 $\sqrt{\delta}$。
+因 $0<\sqrt{\delta}<1$，每执行一次交换，势能 $D(B)$ 均严格缩小至不足原来的 $\sqrt{\delta}$ 倍。
 
 最后上下定界：由于每步基 $B$ 均为满秩整矩阵，每个前缀 Gram 矩阵 $G_k \coloneqq B_k^\top B_k$ 均为正定整矩阵，其行列式 $d_k(B)^2 = \det(G_k)$ 为正整数，故 $d_k(B)\ge 1$，从而始终有 $D(B)\ge 1$。而初始势能满足
 \[
@@ -168,7 +168,7 @@
   \le \prod_{i=1}^n \|b_i^{(0)}\|_2^{n-i+1}
   \le M^{n(n+1)/2}.
 \]
-设共发生 $S$ 次交换，则 $1 \le D(B^{(S)}) < (\sqrt{\delta})^S D(B^{(0)}) \le \delta^{S/2} M^{n(n+1)/2}$，两边取对数立得 \eqref{eq:ch20-lll-swaps}。配合整系数 Gram 行列式分数表示（防有理数位长膨胀），每步算术位长亦受输入多项式控制，故 LLL 为严格多项式时间算法。
+设共发生 $S\ge 0$ 次交换，对每次交换累乘上述衰减界即得 $1 \le D(B^{(S)}) \le (\sqrt{\delta})^S D(B^{(0)}) \le \delta^{S/2} M^{n(n+1)/2}$，两边取对数立得 \eqref{eq:ch20-lll-swaps}。配合整系数 Gram 行列式分数表示（防有理数位长膨胀），每步算术位长亦受输入多项式控制，故 LLL 为严格多项式时间算法。
 \end{proof}
 
 \begin{example}[LLL 求解低密度子集和（背包）密码]\label{ex:ch20-knapsack}

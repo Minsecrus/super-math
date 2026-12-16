@@ -191,7 +191,7 @@ Dahlquist 第二障碍解释了数值计算中的两项关键设计选择：其�
       & + h^3\Bigl(\frac{1}{12}[B,[B,A]] - \frac{1}{24}[A,[A,B]]\Bigr)\Bigr),
   \end{aligned}
   \end{equation}
-  因而局部截断误差为 $O(h^3)$、全局收敛阶严格为 $2$ 阶。
+  因而局部截断误差为 $O(h^3)$、全局收敛阶至少为 $2$ 阶：当三阶主导误差对易子 $\frac{1}{12}[B,[B,A]] - \frac{1}{24}[A,[A,B]]$ 非零时，全局收敛阶恰为 $2$ 阶；若该三阶项抵消，由于偶次幂误差恒为零，全局收敛阶自动提升至至少 $4$ 阶；特别地，当 $[A,B]=0$ 或二步幂零条件 $[A,[A,B]]=[B,[B,A]]=0$ 成立时，该对称分裂精确无误差。
 \end{enumerate}
 \end{proposition}
 
@@ -346,7 +346,7 @@ Dahlquist 第二障碍解释了数值计算中的两项关键设计选择：其�
 \section{数值随机微分方程：强/弱收敛与均方稳定性}\label{sec:ch7-sde}
 % ----------------------------------------------------------------------------
 
-现在考虑一维（及多维）自治 It\^o 随机微分方程（SDE，见卷二·第~21 章）：
+本节先针对标量状态与单一标准布朗运动驱动，考察自治 It\^o 随机微分方程（SDE，见卷二·第~21 章），多维推广与 Lévy 面积障碍则留待本节末注~\ref{rem:ch7-stratonovich-levy} 展开：
 \begin{equation}\label{eq:ch7-ito-sde}
   \dd X_t = a(X_t)\,\dd t + b(X_t)\,\dd W_t,
   \qquad t\in[0,T],\quad X_0 = x_0,
@@ -399,7 +399,7 @@ Milstein 修正项中的系数 $\frac{1}{2}((\Delta W_n)^2-h)$ 来源于 It\^o �
 借助该引理，可直接由 It\^o--Taylor 展开读出 EM 与 Milstein 强/弱收敛阶的精确来源，并在几何布朗运动上给出无渐近含糊的闭式验证。
 
 \begin{theorem}[It\^o--Taylor 展开与 EM / Milstein 强弱收敛阶]\label{thm:ch7-ito-taylor-orders}
-设 SDE \eqref{eq:ch7-ito-sde} 的漂移与扩散系数 $a,b$ 光滑且满足全局 Lipschitz 与有界导数条件。
+设一维单噪声 SDE \eqref{eq:ch7-ito-sde} 的漂移与扩散系数 $a,b$ 光滑且满足全局 Lipschitz 与有界导数条件。
 \begin{enumerate}
   \item 在单步区间 $[t,t+h]$ 上，精确解满足 \term{It\^o--Taylor 展开}：
   \begin{equation}\label{eq:ch7-ito-taylor}
@@ -407,7 +407,7 @@ Milstein 修正项中的系数 $\frac{1}{2}((\Delta W_n)^2-h)$ 来源于 It\^o �
     + \frac{1}{2}b(X_t)b'(X_t)\bigl((\Delta W)^2 - h\bigr) + R_{\mathrm{loc}},
   \end{equation}
   其中余项满足 $|\E[R_{\mathrm{loc}}\mid\cat{F}_t]|=O(h^2)$ 且 $\E[R_{\mathrm{loc}}^2\mid\cat{F}_t]=O(h^3)$。
-  \item \textbf{Euler--Maruyama} 丢弃了零均值但方差为 $\Theta(h^2)$ 的修正项 $\frac{1}{2}bb'((\Delta W)^2-h)$，故其全局\term{强收敛阶为 $1/2$}（$O(h^{1/2})$），而全局\term{弱收敛阶为 $1$}（$O(h)$）。
+  \item \textbf{Euler--Maruyama} 丢弃了条件均值为零、在非加性噪声 $bb'\not\equiv 0$ 下条件方差与无条件方差均为 $\Theta(h^2)$ 的修正项 $\frac{1}{2}bb'((\Delta W)^2-h)$，故一般仅具全局\term{强收敛阶 $1/2$}（$O(h^{1/2})$），而全局\term{弱收敛阶为 $1$}（$O(h)$）。
   \item \textbf{Milstein 格式}保留了该修正项，将局部均方误差压至 $O(h^3)$，从而将全局\term{强收敛阶提升至 $1$}（$O(h)$）；特别地，当扩散系数为加性常数（$b'(x)\equiv 0$）时，EM 与 Milstein 重合且自动达到强 $1$ 阶。
 \end{enumerate}
 \end{theorem}

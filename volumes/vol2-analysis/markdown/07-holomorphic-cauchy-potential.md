@@ -569,7 +569,7 @@ if __name__ == "__main__":
 > [!NOTE] 多维视角贯通：全纯刚性、拓扑绕数与位势对偶
 > - **微分与椭圆视角**：Cauchy–Riemann 方程 $\partial_{\bar{z}} f = 0$ 是最原型的一阶椭圆系统；全纯刚性（一次可微 $\Rightarrow C^\infty$ 与解析性）正是第 16 章椭圆正则性的二维典型情形。
 > - **拓扑与计数视角**：Cauchy 定理把积分变成同伦不变量，留数定理与辐角原理把连续积分转化为离散整数绕数（直连卷四·第 3 章 de Rham 上同调与卷五·第 2 章解析组合学主奇点渐近分析）。
-> - **几何与位势视角**：Schwarz 引理揭示双曲圆盘自同构群 $\operatorname{Aut}(\mathbb{D})$，Riemann 映射定理将单连通平面区域的共形分类收归唯一模型 $\mathbb{D}$，而 Poisson 核与 Perron 方法架起了复分析通向高维调和位势与椭圆 Green 函数的桥梁。
+> - **几何与位势视角**：Schwarz 引理揭示双曲圆盘自同构群 $\operatorname{Aut}(\mathbb{D})$，Riemann 映射定理将复平面上所有非空单连通真区域的共形分类收归唯一模型 $\mathbb{D}$，而 Poisson 核与 Perron 方法架起了复分析通向高维调和位势与椭圆 Green 函数的桥梁。
 
 ## 本章习题
 
@@ -594,7 +594,7 @@ $$
 
     且等号在某点 $z_0 \in \mathbb{D}$ 成立当且仅当 $f \in \operatorname{Aut}(\mathbb{D})$（表明全纯自映射在 Poincaré 双曲度规 $\mathrm{d} s = \frac{2|\mathrm{d} z|}{1-|z|^2}$ 下恒为距离不增压缩）。
 5. **7.5** **[挑战]**
-    **Hadamard 三圆定理**：设 $f$ 在包含闭圆环 $\{z \in \mathbb{C} \mid 0 < r_1 \le |z| \le r_2\}$ 的开集上全纯，记 $M(r) \coloneqq \max_{|z|=r} |f(z)|$。证明 $\ln M(r)$ 是 $\ln r$ 的凸函数，即对任意 $r \in [r_1, r_2]$，
+    **Hadamard 三圆定理**：设 $0 < r_1 < r_2$，函数 $f$ 在包含闭圆环 $A \coloneqq \{z \in \mathbb{C} \mid r_1 \le |z| \le r_2\}$ 的开集 $\Omega$ 上全纯，记 $M(r) \coloneqq \max_{|z|=r} |f(z)|$。证明当 $f$ 在包含 $A$ 的连通分支上不恒为零时，$\ln M(r)$ 是 $\ln r$ 的凸函数，并且对一切情形与任意 $r \in [r_1, r_2]$ 均成立
     
 $$
 M(r) \le M(r_1)^{1-\theta} M(r_2)^{\theta},

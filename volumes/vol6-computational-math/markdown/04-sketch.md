@@ -254,31 +254,31 @@ $$
 当矩阵来自大规模稀疏数据行或核方法中的对称半正定（PSD）Gram 矩阵 $K\in{\mathbb{R}}^{n\times n}$ 时，往往希望直接抽取原矩阵的少数代表性行/列（保持可解释性与稀疏性），而非形成稠密随机线性组合。然而均匀抽样在面对非均匀重要行时可能严重失真，决定行重要性的内在几何不变量正是**统计杠杆分数**。
 
 > [!NOTE] 定义 4.7（杠杆分数、相干度与重要性行采样）
-> 设 $A\in{\mathbb{R}}^{m\times n}$ 的秩为 $r$，精简 SVD 为 $A = U\Sigma V^T$（$U\in{\mathbb{R}}^{m\times r}$ 满足 $U^T U = I_r$）。
+> 设非零矩阵 $A\in{\mathbb{R}}^{m\times n}$ 的秩为 $r \ge 1$，精简 SVD 为 $A = U\Sigma V^T$，其中 $U\in{\mathbb{R}}^{m\times r}$ 满足 $U^T U = I_r$。
 >
-> 1. 第 $i$ 行的**统计杠杆分数**定义为 $\ell_i(A) \coloneqq \|U_{i,:}\|_2^2 = (U U^T)_{ii}$（$i=1,\dots,m$），满足 $\sum_{i=1}^m \ell_i(A) = \|U\|_F^2 = r$。
+> 1. 第 $i$ 行的**统计杠杆分数**定义为 $\ell_i(A) \coloneqq \|U_{i,:}\|_2^2 = (U U^T)_{ii}$（$i=1,\dots,m$），满足 $\sum_{i=1}^m \ell_i(A) = \|U\|_F^2 = r$。记非零行指标集为 $I_+ \coloneqq \{i\in\{1,\dots,m\} : \ell_i(A) > 0\}$。
 > 2. $A$ 的列空间**相干度（coherence）**定义为 $\mu(A) \coloneqq \frac{m}{r}\max_{1\le i\le m} \ell_i(A) \in [1,\, m/r]$。当信息均匀分布于所有行时 $\mu(A)\approx 1$；若存在极少数承载独特方向的异常高杠杆行，则 $\mu(A)\gg 1$。
-> 3. 给定行采样概率分布 $p=(p_1,\dots,p_m)$（$p_i > 0, \sum_i p_i = 1$），独立有放回抽取 $s$ 个行标 $i_1,\dots,i_s\sim p$，定义缩放行采样矩阵 $S\in{\mathbb{R}}^{s\times m}$ 为第 $t$ 行等于 $\frac{1}{\sqrt{s p_{i_t}}} e_{i_t}^T$。
+> 3. 给定满足 $p_i \ge 0$、$\sum_{i=1}^m p_i = 1$ 且在全部非零行上严格为正的行采样概率分布 $p=(p_1,\dots,p_m)$，即对所有 $i\in I_+$ 皆有 $p_i > 0$，独立有放回抽取 $s$ 个行标 $i_1,\dots,i_s\sim p$，定义缩放行采样矩阵 $S\in{\mathbb{R}}^{s\times m}$ 为第 $t$ 行等于 $\frac{1}{\sqrt{s p_{i_t}}} e_{i_t}^T$。由于取到零概率行的概率为零，缩放系数几乎必然良定义。
 
 > [!IMPORTANT] 命题 4.8（杠杆分数采样的无偏性与方差最优性）
 > 在定义 4.7 下：
 >
-> 1. 杠杆分数 $\ell_i(A)$ 与 $\operatorname{range}(A)$ 标准正交基的选取无关，且恒满足 $0\le \ell_i(A)\le 1$。
-> 2. 对任意正采样分布 $p$，采样 Gram 矩阵严格无偏：$\mathbb{E}[(SA)^T(SA)] = A^T A$。
+> 1. 杠杆分数 $\ell_i(A)$ 与 $\operatorname{range}(A)$ 标准正交基的选取无关，且恒满足 $0\le \ell_i(A)\le 1$；进一步地，$\ell_i(A)=0$ 当且仅当 $A$ 的第 $i$ 行为零行。
+> 2. 对定义 4.7(3) 中任意容许行采样分布 $p$，采样 Gram 矩阵严格无偏：$\mathbb{E}[(SA)^T(SA)] = A^T A$。
 > 3. 在标准化列空间基 $U$ 上，近似正交性均方误差精确等于
 >
 > $$
 > \mathbb{E}\|U^T S^T S U - I_r\|_F^2
->     = \frac{1}{s}\left(\sum_{i=1}^{m} \frac{\ell_i^2}{p_i} - r\right), \tag{4.8}
+>     = \frac{1}{s}\left(\sum_{i\in I_+} \frac{\ell_i^2}{p_i} - r\right), \tag{4.8}
 > $$
 >
->   该方差在且仅在**杠杆分数分布** $p_i^* = \ell_i / r$ 处取得全局极小值 $\frac{r^2 - r}{s}$（消去了对相干度 $\mu(A)$ 的依赖）。
+>   该方差在全部容许分布中在且仅在**杠杆分数分布** $p_i^* = \ell_i / r$（$i=1,\dots,m$）处取得全局极小值 $\frac{r^2 - r}{s}$，从而彻底消去对相干度 $\mu(A)$ 的依赖。特别地，当 $A$ 不含零行时 $p_i^*$ 处处严格为正；若 $A$ 含零行且额外限定全体 $p_i > 0$，则该极小值成为严格下确界，仅在分配给零行的概率趋于零时渐近逼近。
 
-**证明.** (1) 若 $\widetilde{U} = U Q$（$Q\in O(r)$）为另一组正交基，则 $\|\widetilde{U}_{i,:}\|_2^2 = \|U_{i,:} Q\|_2^2 = \|U_{i,:}\|_2^2$；且 $\ell_i = e_i^T (U U^T) e_i = \|P_{\operatorname{range}(A)} e_i\|_2^2 \in [0, \|e_i\|_2^2] = [0,1]$。
+**证明.** (1) 若 $\widetilde{U} = U Q$（$Q\in O(r)$）为另一组正交基，则 $\|\widetilde{U}_{i,:}\|_2^2 = \|U_{i,:} Q\|_2^2 = \|U_{i,:}\|_2^2$；且 $\ell_i = e_i^T (U U^T) e_i = \|P_{\operatorname{range}(A)} e_i\|_2^2 \in [0, \|e_i\|_2^2] = [0,1]$。又由 $A = U\Sigma V^T$ 可得第 $i$ 行 $a_i^T = u_i^T \Sigma V^T$（$u_i^T = U_{i,:}$），因 $\Sigma\succ 0$ 且 $V$ 列正交，故 $\|a_i\|_2 = \|u_i^T\Sigma\|_2 = 0 \iff u_i = 0 \iff \ell_i = 0$。
 
-(2) 记 $a_i^T$ 为 $A$ 的第 $i$ 行，则 $(SA)^T(SA) = \frac{1}{s}\sum_{t=1}^s \frac{1}{p_{i_t}} a_{i_t} a_{i_t}^T$。每项期望为 $\sum_{i=1}^m p_i \frac{1}{p_i} a_i a_i^T = \sum_{i=1}^m a_i a_i^T = A^T A$，平均后仍为 $A^T A$。
+(2) 记 $a_i^T$ 为 $A$ 的第 $i$ 行，则 $(SA)^T(SA) = \frac{1}{s}\sum_{t=1}^s \frac{1}{p_{i_t}} a_{i_t} a_{i_t}^T$。因非零行皆落在 $I_+$ 中且满足 $p_i > 0$，单次采样期望为 $\sum_{i: p_i>0} p_i \frac{1}{p_i} a_i a_i^T = \sum_{i\in I_+} a_i a_i^T = \sum_{i=1}^m a_i a_i^T = A^T A$，平均后仍为 $A^T A$。
 
-(3) 令随机对称矩阵 $X_t \coloneqq \frac{1}{p_{i_t}} u_{i_t} u_{i_t}^T - I_r$（$u_i^T = U_{i,:}$），则 $U^T S^T S U - I_r = \frac{1}{s}\sum_{t=1}^s X_t$ 且各 $X_t$ 独立零均值。故
+(3) 令随机对称矩阵 $X_t \coloneqq \frac{1}{p_{i_t}} u_{i_t} u_{i_t}^T - I_r$，则 $U^T S^T S U - I_r = \frac{1}{s}\sum_{t=1}^s X_t$ 且各 $X_t$ 独立零均值。故
 
 $$
 \mathbb{E}\|U^T S^T S U - I_r\|_F^2
@@ -286,14 +286,15 @@ $$
   = \frac{1}{s}\Bigl(\mathbb{E}\Bigl\|\frac{1}{p_{i_1}} u_{i_1} u_{i_1}^T\Bigr\|_F^2 - \|I_r\|_F^2\Bigr).
 $$
 
-因 $\|u_i u_i^T\|_F^2 = \|u_i\|_2^4 = \ell_i^2$ 且 $\|I_r\|_F^2 = r$，直接求期望得 $\frac{1}{s}\bigl(\sum_{i=1}^m p_i \frac{\ell_i^2}{p_i^2} - r\bigr) = \frac{1}{s}\bigl(\sum_{i=1}^m \frac{\ell_i^2}{p_i} - r\bigr)$，即 (4.8)。由 Cauchy–Schwarz 不等式，
+因对所有 $i\notin I_+$ 皆有 $u_i=0$，而对 $i\in I_+$ 有 $\|u_i u_i^T\|_F^2 = \|u_i\|_2^4 = \ell_i^2$ 且 $\|I_r\|_F^2 = r$，直接求期望得 $\frac{1}{s}\bigl(\sum_{i\in I_+} p_i \frac{\ell_i^2}{p_i^2} - r\bigr) = \frac{1}{s}\bigl(\sum_{i\in I_+} \frac{\ell_i^2}{p_i} - r\bigr)$，即 (4.8)。由 Cauchy–Schwarz 不等式及 $\sum_{i\in I_+} p_i \le 1$，
 
 $$
-\left(\sum_{i=1}^{m} \frac{\ell_i^2}{p_i}\right)\left(\sum_{i=1}^{m} p_i\right)
-  \ge \left(\sum_{i=1}^{m} \ell_i\right)^2 = r^2,
+\sum_{i\in I_+} \frac{\ell_i^2}{p_i}
+  \ge \left(\sum_{i\in I_+} \frac{\ell_i^2}{p_i}\right)\left(\sum_{i\in I_+} p_i\right)
+  \ge \left(\sum_{i\in I_+} \ell_i\right)^2 = r^2.
 $$
 
-等号成立当且仅当 $\frac{\ell_i}{p_i}$ 为常数，即 $p_i^* = \ell_i / r$。 $\blacksquare$
+两处不等号同时取等当且仅当 $\sum_{i\in I_+} p_i = 1$ 且在 $I_+$ 上 $\frac{\ell_i}{p_i}$ 为常数，即所有零行取 $p_i = 0$ 而非零行取 $p_i = \ell_i / r$，这唯一确定 $p_i^* = \ell_i / r$（$i=1,\dots,m$）。若 $A$ 含零行而强制要求全体 $p_i > 0$，则 $\sum_{i\in I_+} p_i < 1$ 导致第一处不等号严格成立，极小值 $\frac{r^2-r}{s}$ 不可达但可任意逼近。 $\blacksquare$
 
 在核机器、高斯过程（第 10 章，核方法另见第 6 章）与图谱学习中，面对对称半正定核矩阵 $K\succeq 0$，无需对 $K$ 做两遍扫描，单次采样列或高斯草图即可生成保持半正定性的 Nyström 低秩逼近。
 

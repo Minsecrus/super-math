@@ -429,7 +429,7 @@ $$
 > 1. **$\liminf$ 不等式**：对任意收敛序列 $u_\varepsilon \to u$ 于 $(X, d)$，均有 $F(u) \le \liminf_{\varepsilon \to 0^+} F_\varepsilon(u_\varepsilon)$；
 > 2. **恢复序列**（recovery sequence）：存在序列 $\bar{u}_\varepsilon \to u$ 于 $(X, d)$，使得 $\limsup_{\varepsilon \to 0^+} F_\varepsilon(\bar{u}_\varepsilon) \le F(u)$。
 >
->   进一步，称族 $\{F_\varepsilon\}$ 是**等强制的**（equi-coercive），若对任意 $t \in \mathbb{R}$ 均存在紧子集 $K_t \subseteq X$，使得对一切 $\varepsilon > 0$ 有 $\{u \in X \mid F_\varepsilon(u) \le t\} \subseteq K_t$。
+>   进一步，称族 $\{F_\varepsilon\}$ 是**等强制的**（equi-coercive），若对任意 $t \in \mathbb{R}$ 均存在阈值 $\varepsilon_t > 0$ 与紧子集 $K_t \subseteq X$，使得对一切 $\varepsilon \in (0, \varepsilon_t]$ 均有 $\{u \in X \mid F_\varepsilon(u) \le t\} \subseteq K_t$。
 
 > [!IMPORTANT] 定理 15.18（$\Gamma$-收敛基本定理）
 > 设 $(X, d)$ 非空，$F_\varepsilon \xrightarrow{\Gamma} F$ 于 $(X, d)$ 且 $\{F_\varepsilon\}$ 等强制。则：
@@ -439,7 +439,7 @@ $$
 > $$
 > \min_{u \in X} F(u) = \lim_{\varepsilon \to 0^+} \inf_{u \in X} F_\varepsilon(u);
 > $$
-> 2. 若进一步有 $\inf_X F < +\infty$，且序列 $(u_\varepsilon)$ 满足 $\lim_{\varepsilon\to 0^+} F_\varepsilon(u_\varepsilon) = \lim_{\varepsilon\to 0^+} \inf_X F_\varepsilon$（特别地，当 $\inf_X F_\varepsilon > -\infty$ 时即 $\lim_{\varepsilon\to 0^+}\bigl(F_\varepsilon(u_\varepsilon) - \inf_X F_\varepsilon\bigr) = 0$），则 $(u_\varepsilon)$ 相对紧，且其任意聚点 $u^*$ 必为 $F$ 的全局极小元。
+> 2. 若进一步有 $\min_X F < +\infty$，且族 $(u_\varepsilon)$ 满足 $\lim_{\varepsilon\to 0^+} F_\varepsilon(u_\varepsilon) = \lim_{\varepsilon\to 0^+} \inf_X F_\varepsilon$，则对任意 $\varepsilon_k \to 0^+$，序列 $(u_{\varepsilon_k})$ 相对紧且其任意聚点 $u^*$ 必为 $F$ 的全局极小元。特别当极限极小值有限，即 $-\infty < \min_X F < +\infty$ 时，这一渐近极小化条件恰好等价于 $\lim_{\varepsilon\to 0^+}\bigl(F_\varepsilon(u_\varepsilon) - \inf_X F_\varepsilon\bigr) = 0$。
 
 **证明.** 先对任意 $v \in X$ 取恢复序列 $\bar{v}_\varepsilon \to v$，则 $\limsup_{\varepsilon\to 0^+} \inf_X F_\varepsilon \le \limsup_{\varepsilon\to 0^+} F_\varepsilon(\bar{v}_\varepsilon) \le F(v)$；对 $v \in X$ 取下确界得 $\limsup_{\varepsilon\to 0^+} \inf_X F_\varepsilon \le \inf_X F$。若 $\liminf_{\varepsilon\to 0^+} \inf_X F_\varepsilon = +\infty$，则立得 $\lim_{\varepsilon\to 0^+} \inf_X F_\varepsilon = +\infty = \inf_X F$，故 $F \equiv +\infty$ 在非空空间 $X$ 上处处取达最小值 $+\infty$，(1) 成立而 (2) 前提不触发。否则，记 $\alpha \coloneqq \liminf_{\varepsilon\to 0^+} \inf_X F_\varepsilon < +\infty$，取子列 $\varepsilon_k \to 0^+$ 与 $u_k \in X$ 使 $F_{\varepsilon_k}(u_k) \to \alpha$。选实数 $t > \alpha$，由等强制性知充分大 $k$ 的 $u_k$ 均落入紧集 $K_t$，抽子列（仍记为 $u_k$）收敛于某 $u^* \in X$。结合 $\liminf$ 不等式得
   
@@ -464,13 +464,13 @@ F_\varepsilon(u) \coloneqq
     \end{cases}
 $$
 
-  当 $\varepsilon \to 0^+$ 时，强势能惩罚迫使 $u_\varepsilon$ 几乎处处趋向两相极小值 $\pm 1$，而梯度项 $\varepsilon|\nabla u|^2$ 在厚度 $O(\varepsilon)$ 的过渡层中与之平衡。由算术–几何均值不等式，令原函数 $\Phi(t) \coloneqq 2\int_0^t \sqrt{W(s)}\,\mathrm{d} s$，恒有
+  对能量一致有界的构型列 $(u_\varepsilon)$，当 $\varepsilon \to 0^+$ 时势能惩罚项迫使 $\int_\Omega W(u_\varepsilon)\,\mathrm{d} x = O(\varepsilon) \to 0$，从而 $u_\varepsilon$ 依测度集中于两相极小值 $\{-1, 1\}$，其任意 $L^1$ 聚点几乎处处仅取 $\pm 1$；而梯度项 $\varepsilon|\nabla u|^2$ 则在厚度 $O(\varepsilon)$ 的过渡层中与之平衡。由算术–几何均值不等式，令原函数 $\Phi(t) \coloneqq 2\int_0^t \sqrt{W(s)}\,\mathrm{d} s$，恒有
   
 $$
 \varepsilon|\nabla u|^2 + \frac{1}{\varepsilon}W(u) \ge 2\sqrt{W(u)}\,|\nabla u| = \bigl|\nabla(\Phi \circ u)\bigr|,
 $$
 
-  等号沿一维最优过渡剖面 $\varepsilon u' = \sqrt{W(u)}$（即 $u_\varepsilon(s) = \tanh(s/\varepsilon)$）取达。借由第 5 章 $\mathrm{BV}$ 空间与 Caccioppoli 有限周长集理论（以及 $\mathrm{BV}(\Omega) \subset\subset L^1(\Omega)$ 紧性），**Modica–Mortola 定理**证明 $F_\varepsilon$ 在 $L^1(\Omega)$ 中等强制且 $\Gamma$-收敛于锐界面周长泛函：
+  等号沿一维最优过渡剖面 $\varepsilon u' = \sqrt{W(u)}$（即 $u_\varepsilon(s) = \tanh(s/\varepsilon)$）取达。借由第 5 章 $\mathrm{BV}$ 空间与 Caccioppoli 有限周长集理论以及 $\mathrm{BV}(\Omega) \subset\subset L^1(\Omega)$ 紧性，**Modica–Mortola 定理**证明族 $\{F_\varepsilon\}_{0 < \varepsilon \le 1}$ 在 $L^1(\Omega)$ 中等强制，且当 $\varepsilon \to 0^+$ 时 $\Gamma$-收敛于锐界面周长泛函：
   
 $$
 F(u) =
@@ -498,7 +498,7 @@ A_{\mathrm{hom}}\xi \cdot \xi
 \end{aligned}
 $$
 
-当 $\varepsilon \to 0^+$ 时，$F_\varepsilon$ 在 $L^2(\Omega)$ 中 $\Gamma$-收敛于均匀化泛函 $F_{\mathrm{hom}}(u) = \int_\Omega A_{\mathrm{hom}}\nabla u \cdot \nabla u\,\mathrm{d} x$，且解列满足弱收敛 $u_\varepsilon \rightharpoonup u_0$ 于 $H_0^1(\Omega)$，其中 $u_0$ 满足均匀化方程 $-\nabla\cdot(A_{\mathrm{hom}}\nabla u_0) = f$。特别地，在一维情形可直接积分单胞问题得 $A_{\mathrm{hom}} = \bigl(\int_0^1 a(y)^{-1}\,\mathrm{d} y\bigr)^{-1}$，恰为系数的**调和平均**（严格小于算术平均 $\int_0^1 a(y)\,\mathrm{d} y$，反映层状复合介质串联导热的物理规律）。
+当 $\varepsilon \to 0^+$ 时，$F_\varepsilon$ 在 $L^2(\Omega)$ 中 $\Gamma$-收敛于均匀化泛函 $F_{\mathrm{hom}}(u) = \int_\Omega A_{\mathrm{hom}}\nabla u \cdot \nabla u\,\mathrm{d} x$，且解列满足弱收敛 $u_\varepsilon \rightharpoonup u_0$ 于 $H_0^1(\Omega)$，其中 $u_0$ 满足均匀化方程 $-\nabla\cdot(A_{\mathrm{hom}}\nabla u_0) = f$。特别地，在一维情形可直接积分单胞问题得 $A_{\mathrm{hom}} = \bigl(\int_0^1 a(y)^{-1}\,\mathrm{d} y\bigr)^{-1}$，恰为系数的**调和平均**；只要 $a$ 不几乎处处为常数，该有效系数便严格小于算术平均 $\int_0^1 a(y)\,\mathrm{d} y$，直观反映了层状复合介质串联导热的物理规律。
 
 周期均匀化与一般非线性 PDE 中“弱收敛序列乘积何时保持极限”的根本判准，由 Murat 与 Tartar 的**补偿紧性**（compensated compactness）给出：
 

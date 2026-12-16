@@ -169,40 +169,57 @@
   \item \textbf{三精度迭代精化}（three-precision iterative refinement）：先在低精度 $u_f$ 下计算部分选主元分解 $PA \approx \widehat{L}\widehat{U}$ 并求初解 $x_0$；随后对 $k=0,1,\dots$ 依次执行：
   \begin{align*}
     r_k &= \fl_{u_r}(b - A x_k), && \text{（高精度 $u_r$ 计算残差）} \\
-    A d_k &= r_k, && \text{（利用 $\widehat{L},\widehat{U}$ 近似求校正量 $d_k$）} \\
+    A d_k &= r_k, && \text{（工作精度 $u$ 下借助 $\widehat{L},\widehat{U}$ 求校正量 $d_k$）} \\
     x_{k+1} &= \fl_u(x_k + d_k). && \text{（工作精度 $u$ 更新解）}
   \end{align*}
-  \item \textbf{GMRES 预条件迭代精化}（GMRES-IR）：若直接用低精度三角因子回代求 $d_k = \widehat{U}^{-1}\widehat{L}^{-1}P r_k$，称为标准 LU-IR；若改以 $M \coloneqq \widehat{U}^{-1}\widehat{L}^{-1}P$ 作左预条件子，在工作精度 $u$ 下对预条件系统 $MA d_k = M r_k$ 运行第~3 章的重启 GMRES（其中 $M$ 的应用通过工作精度三角回代完成），则称为 \textbf{GMRES-IR}。
+  \item \textbf{标准 LU-IR 与 GMRES-IR}：若将低精度三角因子 $\widehat{L},\widehat{U}$ 提升至工作精度 $u$ 并直接执行三角回代求得 $\widehat{d}_k \approx \widehat{U}^{-1}\widehat{L}^{-1}P r_k$，称为标准 LU-IR；若改以 $M \coloneqq \widehat{U}^{-1}\widehat{L}^{-1}P$ 作左预条件子，在工作精度 $u$ 下对预条件系统 $MA d_k = M r_k$ 运行第~3 章的重启 GMRES，且 $M$ 的作用通过工作精度三角回代完成，则称为 \textbf{GMRES-IR}。
 \end{enumerate}
 \end{definition}
 
 \begin{proposition}[三精度迭代精化与 GMRES-IR 的收敛与误差界]\label{prop:ch1-ir-convergence}
-设低精度分解满足 $\widehat{L}\widehat{U} = PA + \Delta A$，其中 $\|\Delta A\|_\infty \le c_n u_f \|A\|_\infty$（$c_n$ 为与维度温和相关的常数），记 $\cond_\infty(A) \coloneqq \|A\|_\infty \|A^{-1}\|_\infty$。
+设低精度分解满足 $\widehat{L}\widehat{U} = PA + \Delta A$，其中 $\|\Delta A\|_\infty \le c_n u_f \|A\|_\infty$，且分解增长受控，使得工作精度 $u$ 下的三角回代满足 $(\widehat{L}+\Delta L_k)(\widehat{U}+\Delta U_k)\widehat{d}_k = P r_k$，其等价扰动 $F_k \coloneqq \widehat{L}\Delta U_k + \Delta L_k\widehat{U} + \Delta L_k\Delta U_k$ 满足 $\|F_k\|_\infty \le c'_n u \|A\|_\infty$；记 $\tilde{c}_n \coloneqq c_n + c'_n$（$c_n, c'_n$ 为仅与维度温和相关的常数），$\cond_\infty(A) \coloneqq \|A\|_\infty \|A^{-1}\|_\infty$。
 \begin{enumerate}
-  \item \textbf{标准 LU-IR 收缩条件}：令误差放大矩阵 $G \coloneqq I - (\widehat{L}\widehat{U})^{-1}PA = (\widehat{L}\widehat{U})^{-1}\Delta A$。当条件数满足 $c_n \cond_\infty(A) u_f < \frac{1}{2}$ 时，有 $\|G\|_\infty \le \frac{c_n \cond_\infty(A) u_f}{1 - c_n \cond_\infty(A) u_f} < 1$，标准三精度 LU-IR 线性收敛，极限相对前向误差满足
+  \item \textbf{标准 LU-IR 收缩条件}：令第 $k$ 步有效误差放大矩阵 $G_k \coloneqq (\widehat{L}\widehat{U}+F_k)^{-1}(\Delta A+F_k)$，对应精确回代情形的理想放大矩阵记为 $G \coloneqq (\widehat{L}\widehat{U})^{-1}\Delta A$。当条件数满足 $\tilde{c}_n \cond_\infty(A) u_f < \frac{1}{2}$ 时，对所有 $k$ 一致成立 $\|G_k\|_\infty \le \frac{\tilde{c}_n \cond_\infty(A) u_f}{1 - \tilde{c}_n \cond_\infty(A) u_f} < 1$，标准三精度 LU-IR 线性收敛，极限相对前向误差满足
   \begin{equation}\label{eq:ch1-ir-fwd}
     \frac{\|\widehat{x} - x\|_\infty}{\|x\|_\infty}
     = O\bigl(u + \cond_\infty(A)\, u_r\bigr),
   \end{equation}
-  且相对后向误差降至工作精度 $O(u)$。特别地，取 $u_r = u^2$ 时，在整个收敛区间 $c_n \cond_\infty(A) u_f < \frac{1}{2}$ 内均有 $\cond_\infty(A) u_r = \cond_\infty(A) u^2 \le \cond_\infty(A) u_f u < \frac{u}{2 c_n} = O(u)$（在经典二精度分解 $u_f = u$ 下可涵盖接近 $(2 c_n u)^{-1}$ 的病态条件数），前向误差仍可收敛至工作精度 $O(u)$。
-  \item \textbf{GMRES-IR 的 Higham--Mary 放宽条件}：在 GMRES-IR 中，无需单步矩阵 $G$ 严格压缩，只要满足 $c_n \cond_\infty(A) u_f < 1$（使预条件算子 $MA = I - (\widehat{L}\widehat{U})^{-1}\Delta A = I - G$ 非奇异且有效条件数受控；若高精度 $u_r = u^2$ 同时用于预条件矩阵-向量乘且低精度因子不奇异，Carson--Higham 与 Higham--Mary 的进一步分析可将条件数容忍范围放宽至 $\cond_\infty(A) \ll u_f^{-1} u^{-1/2}$），工作精度 GMRES 即能消除低精度因子中的孤立病态误差模态，在常数步内使后向误差降至 $O(u)$、极限前向误差同样达到式 \eqref{eq:ch1-ir-fwd}。当 $u_f$ 取半精度、$u$ 取双精度、$u_r$ 取四倍精度时，可在 $O(n^3)$ 主导开销全部落于半精度的前提下，稳定求解条件数接近 $u_f^{-1}$ 甚至更高量级的线性系统。
+  且范数意义下的相对后向误差 $\frac{\|b - A\widehat{x}\|_\infty}{\|A\|_\infty\|\widehat{x}\|_\infty + \|b\|_\infty}$ 降至工作精度 $O(u)$。特别地，取 $u_r = u^2$ 时，在整个收敛区间 $\tilde{c}_n \cond_\infty(A) u_f < \frac{1}{2}$ 内均有 $\cond_\infty(A) u_r = \cond_\infty(A) u^2 \le \cond_\infty(A) u_f u < \frac{u}{2\tilde{c}_n} = O(u)$，前向误差仍可收敛至工作精度 $O(u)$；在经典二精度分解 $u_f = u$ 下，这涵盖接近 $(2\tilde{c}_n u)^{-1}$ 的病态条件数。
+  \item \textbf{GMRES-IR 的条件数放宽机制}：在 GMRES-IR 中，无需单步矩阵 $G_k$ 严格按范数压缩。设存在与 $A$ 无关的常数 $\theta\in(0,1)$ 使 $c_n \cond_\infty(A) u_f \le \theta < 1$，则预条件算子 $MA = (I + A^{-1}P^T\Delta A)^{-1}$ 非奇异，条件数一致受控于 $\cond_\infty(MA) \le \frac{1+\theta}{1-\theta}$，且其全部特征值落于严格远离原点的闭圆盘 $\bigl|z - \frac{1}{1-\theta^2}\bigr| \le \frac{\theta}{1-\theta^2}$ 内。此时工作精度 GMRES 对预条件系统 $MA d_k = M r_k$ 求解至足够残差精度后，即可保持极限后向误差 $O(u)$ 与极限前向误差界 \eqref{eq:ch1-ir-fwd}。进一步地，若 $A$ 仅含少数孤立小奇异值且低精度因子保持非奇异，GMRES 可自适应消去对应的孤立误差模态；Carson--Higham 与 Higham--Mary 的精细分析表明，当高精度 $u_r = u^2$ 同时用于预条件矩阵-向量乘时，条件数容忍范围可进一步放宽至 $\cond_\infty(A) \ll u_f^{-1} u^{-1/2}$。因此当 $u_f$ 取半精度、$u$ 取双精度、$u_r$ 取四倍精度时，可在 $O(n^3)$ 主导开销全部落于半精度的前提下，稳定求解条件数接近 $u_f^{-1}$ 甚至更高量级的线性系统。
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(1) 由 $\widehat{L}\widehat{U} = PA + \Delta A = PA\bigl(I + A^{-1}P^T \Delta A\bigr)$ 且 $\|A^{-1}P^T \Delta A\|_\infty \le \cond_\infty(A) c_n u_f < \frac{1}{2}$，按 Neumann 级数引理可知 $\widehat{L}\widehat{U}$ 非奇异，且
+(1) 记第 $k$ 步综合扰动 $\Delta A_k \coloneqq \Delta A + F_k$，由 $u \le u_f$ 知 $\|\Delta A_k\|_\infty \le (c_n u_f + c'_n u)\|A\|_\infty \le \tilde{c}_n u_f \|A\|_\infty$。于是 $\widehat{L}\widehat{U} + F_k = PA + \Delta A_k = PA(I + A^{-1}P^T \Delta A_k)$，且 $\|A^{-1}P^T \Delta A_k\|_\infty \le \tilde{c}_n \cond_\infty(A) u_f < \frac{1}{2}$。按 Neumann 级数引理可知 $\widehat{L}\widehat{U} + F_k$ 非奇异，满足 $\|(\widehat{L}\widehat{U} + F_k)^{-1}\|_\infty \le \frac{\|A^{-1}\|_\infty}{1 - \tilde{c}_n \cond_\infty(A) u_f} < 2\|A^{-1}\|_\infty$，并且
 \[
-  \|G\|_\infty
-  = \bigl\|(I + A^{-1}P^T\Delta A)^{-1} A^{-1}P^T\Delta A\bigr\|_\infty
-  \le \frac{c_n \cond_\infty(A) u_f}{1 - c_n \cond_\infty(A) u_f} < 1.
+  \|G_k\|_\infty
+  = \bigl\|(I + A^{-1}P^T\Delta A_k)^{-1} A^{-1}P^T\Delta A_k\bigr\|_\infty
+  \le \frac{\tilde{c}_n \cond_\infty(A) u_f}{1 - \tilde{c}_n \cond_\infty(A) u_f} < 1.
 \]
-在每步迭代中，精确残差 $b - A x_k = A(x - x_k)$ 在精度 $u_r$ 下求值满足 $r_k = A(x - x_k) + \delta r_k$，其中 $\|\delta r_k\|_\infty \le \gamma_{n+1}^{(r)}(\|b\|_\infty + \|A\|_\infty\|x_k\|_\infty) = O(u_r\|A\|_\infty\|x\|_\infty)$。将 $d_k = (\widehat{L}\widehat{U})^{-1} P r_k + \delta d_k$ 代入 $x_{k+1} = x_k + d_k + \delta x_k$（其中加法舍入 $\|\delta x_k\|_\infty \le u(\|x_k\|_\infty + \|d_k\|_\infty)$），并记 $e_k \coloneqq x - x_k$，得误差递推
+在每步迭代中，精度 $u_r$ 下的残差满足 $r_k = A e_k + \delta r_k$，其中 $e_k \coloneqq x - x_k$，舍入项满足 $\|\delta r_k\|_\infty \le \gamma_{n+1}^{(r)}(\|b\|_\infty + \|A\|_\infty\|x_k\|_\infty)$。将 $PA = \widehat{L}\widehat{U} + F_k - \Delta A_k$ 代入工作精度三角回代方程 $(\widehat{L}\widehat{U} + F_k)\widehat{d}_k = P r_k = PA e_k + P \delta r_k$，两端左乘 $(\widehat{L}\widehat{U} + F_k)^{-1}$ 得
 \[
-  e_{k+1} = G e_k - (\widehat{L}\widehat{U})^{-1} P \delta r_k - \delta d_k - \delta x_k.
+  \widehat{d}_k = e_k - G_k e_k + (\widehat{L}\widehat{U} + F_k)^{-1} P \delta r_k,
 \]
-由于 $\|G\|_\infty < 1$，线性递推稳定收缩，不动点误差受强迫项范数控制：残差舍入项经 $\|(\widehat{L}\widehat{U})^{-1}\|_\infty = O(\|A^{-1}\|_\infty)$ 放大为 $O(\cond_\infty(A) u_r \|x\|_\infty)$，而最终加法舍入项为 $O(u\|x\|_\infty)$，由此立得 \eqref{eq:ch1-ir-fwd}。
+可见三角回代舍入误差 $\delta d_k \coloneqq \widehat{d}_k - (\widehat{L}\widehat{U})^{-1} P r_k$ 已精确吸收进矩阵扰动 $F_k$ 中，仅把收缩矩阵由 $G$ 微扰为 $G_k$，而不会引入 $O(\cond_\infty(A)u\|x\|_\infty)$ 阶的强迫底噪。将其代入更新式 $x_{k+1} = x_k + \widehat{d}_k + \delta x_k$（其中加法舍入满足 $\|\delta x_k\|_\infty \le u(\|x_k\|_\infty + \|\widehat{d}_k\|_\infty)$），即得误差递推
+\[
+  e_{k+1} = G_k e_k - (\widehat{L}\widehat{U} + F_k)^{-1} P \delta r_k - \delta x_k.
+\]
+由于 $\|G_k\|_\infty \le q < 1$ 一致成立，线性递推稳定收缩，极限误差由强迫项范数控制：残差舍入项经 $\|(\widehat{L}\widehat{U} + F_k)^{-1}\|_\infty < 2\|A^{-1}\|_\infty$ 放大为 $O(\cond_\infty(A) u_r \|x\|_\infty)$，最终加法舍入项为 $O(u\|x\|_\infty)$，由此立得前向误差界 \eqref{eq:ch1-ir-fwd}。
 
-(2) 当 $c_n\cond_\infty(A) u_f < 1$（且 $\|\Delta A\|_\infty \le c_n u_f \|A\|_\infty$）时，预条件算子 $MA = (I + A^{-1}P^T\Delta A)^{-1} = I - (\widehat{L}\widehat{U})^{-1}\Delta A$ 非奇异且谱与奇异值聚集于 $1$ 的有界邻域内，不存在零特征值。尽管当 $c_n\cond_\infty(A)u_f \in [\frac{1}{2},1)$ 时可能存在少量偏离 $1$ 较远的误差方向使 $\|I - MA\|_\infty = \|G\|_\infty \ge 1$（导致固定点迭代 LU-IR 发散），GMRES 通过构造在 $MA$ 谱上自适应消零的极小多项式（第~3 章），在少数步内即可将校正方程残差降至工作精度水平，从而保持与 (1) 相同的极限前向与后向精度界。
+为证明后向误差降至 $O(u)$，对上述误差递推两端左乘 $A$ 以追踪真实残差 $r_k^{\mathrm{true}} \coloneqq b - A x_k = A e_k$。由 $\widehat{L}\widehat{U} + F_k = (I + \Delta A_k A^{-1} P^T)PA$ 可得 $A(\widehat{L}\widehat{U} + F_k)^{-1} = P^T(I + \Delta A_k A^{-1} P^T)^{-1}$，进而
+\[
+  r_{k+1}^{\mathrm{true}}
+  = H_k r_k^{\mathrm{true}}
+    - P^T(I + \Delta A_k A^{-1} P^T)^{-1} P \delta r_k
+    - A \delta x_k,
+\]
+其中 $H_k \coloneqq A G_k A^{-1} = P^T(I + \Delta A_k A^{-1} P^T)^{-1}\Delta A_k A^{-1}$。因为 $\|\Delta A_k A^{-1}\|_\infty \le \tilde{c}_n \cond_\infty(A) u_f < \frac{1}{2}$，同样有 $\|H_k\|_\infty \le \frac{\tilde{c}_n \cond_\infty(A) u_f}{1 - \tilde{c}_n \cond_\infty(A) u_f} < 1$ 与 $\|(I + \Delta A_k A^{-1} P^T)^{-1}\|_\infty < 2$。此时两项强迫项均不受 $\cond_\infty(A)$ 放大，范数之和为 $O\bigl((u_r + u)(\|A\|_\infty\|x_k\|_\infty + \|b\|_\infty)\bigr)$。由于 $u_r \le u$ 且 $c_n \cond_\infty(A) u_r < \frac{1}{2}$ 保证收敛解 $\widehat{x}$ 与真解 $x$ 同量级，迭代收敛后必有 $\|b - A\widehat{x}\|_\infty = O\bigl(u(\|A\|_\infty\|\widehat{x}\|_\infty + \|b\|_\infty)\bigr)$。取单位向量 $z \coloneqq \operatorname{sign}(\widehat{x}_j) e_j$（其中 $|\widehat{x}_j| = \|\widehat{x}\|_\infty$），令 $\eta \coloneqq \frac{\|b - A\widehat{x}\|_\infty}{\|A\|_\infty\|\widehat{x}\|_\infty + \|b\|_\infty}$，并构造 $\Delta A_{\mathrm{bwd}} \coloneqq \frac{\|A\|_\infty}{\|A\|_\infty\|\widehat{x}\|_\infty + \|b\|_\infty}(b - A\widehat{x}) z^T$ 与 $\Delta b_{\mathrm{bwd}} \coloneqq -\frac{\|b\|_\infty}{\|A\|_\infty\|\widehat{x}\|_\infty + \|b\|_\infty}(b - A\widehat{x})$，即精确满足 $(A + \Delta A_{\mathrm{bwd}})\widehat{x} = b + \Delta b_{\mathrm{bwd}}$ 且 $\max\bigl(\frac{\|\Delta A_{\mathrm{bwd}}\|_\infty}{\|A\|_\infty},\, \frac{\|\Delta b_{\mathrm{bwd}}\|_\infty}{\|b\|_\infty}\bigr) = \eta = O(u)$。
+
+(2) 令 $E \coloneqq A^{-1} P^T \Delta A$，已知 $\|E\|_\infty \le c_n\cond_\infty(A) u_f \le \theta < 1$。由 Neumann 级数知 $I + E$ 与预条件算子 $MA = (I + E)^{-1}$ 均非奇异，且 $\|(MA)^{-1}\|_\infty = \|I + E\|_\infty \le 1 + \theta$、$\|MA\|_\infty \le (1 - \theta)^{-1}$，因此 $\cond_\infty(MA) \le \frac{1+\theta}{1-\theta}$ 一致有界。对 $MA$ 的任意特征值 $\lambda$，$\lambda^{-1}$ 为 $I + E$ 的特征值，故 $|\lambda^{-1} - 1| \le \rho(E) \le \|E\|_\infty \le \theta$。展开 $|1 - \lambda|^2 \le \theta^2 |\lambda|^2$ 并配方即得
+\[
+  \left|\lambda - \frac{1}{1 - \theta^2}\right| \le \frac{\theta}{1 - \theta^2},
+\]
+表明 $MA$ 的全部特征值位于严格远离原点的有界右半平面圆盘内；这一界依赖常数 $\theta$ 与 $1$ 保持严格分离，若 $\theta \to 1^-$，圆盘半径与 $\cond_\infty(MA)$ 均可能无界发散。当 $\tilde{c}_n\cond_\infty(A)u_f \in [\frac{1}{2}, 1)$ 时，标准 LU-IR 的范数收缩充分条件 $\|G_k\|_\infty < 1$ 不再成立；尽管 $\|G\|_\infty \ge 1$ 本身并不必然排除线性收敛（只要谱半径 $\rho(G) < 1$ 迭代仍可收敛），一旦谱半径达到 $\rho(G) \ge 1$，固定点迭代 LU-IR 即必然发散。相比之下，GMRES 不依赖 $\|I - MA\|_\infty < 1$，而是借助在 $MA$ 谱上自适应极小化的 Krylov 多项式（第~3 章）求解预条件校正系统 $MA d_k = M r_k$，从而在更宽的条件数范围内保持与 (1) 相同的前向与后向极限精度界。
 \end{proof}
 
 迭代精化致力于将点估计逼近真值，而\textbf{验证数值计算}（validated numerics）则反其道而行之：通过维护实数集合的严谨上下界，在有限精度计算机上输出具有数学证明效力的确定性包含区间。
@@ -331,7 +348,7 @@
 由此可见，无论哪个门，反向阶段每个前向门最多引入 $4$ 次额外算术运算。连同前向求值本身的 $S$ 次运算，总运算次数严格不超过 $S + 4S = 5S$（且每个输入节点至多被作为父节点累加，无需再额外遍历维数 $n$）。
 \end{proof}
 
-反向模式的代价并不在时间而在\term{内存}：计算局部偏导 $\frac{\partial\varphi_k}{\partial v_j}$ 往往需要前向中间值 $v_j$（如乘法 $v_a v_b$），故朴素反向模式需保存长度为 $L$ 的全部前向磁带，空间复杂度为 $O(L)$。当深度 $L$ 极大时，采用\term{检查点重算}\idxtarget{idx:ch1-checkpointing}（checkpointing）：仅缓存 $\sqrt{L}$ 个分段检查点，回扫至某段时从该段检查点重新前向演进，即可把内存降至 $O(\sqrt{L})$ 而仅增加一倍前向时间（更优的二项树排布可将内存压至 $O(\log L)$，代价为 $O(L\log L)$）。表~\ref{tab:ch1-diff-compare} 汇总了四类求导范式的量化对比（标量输出 $f:\R^n\to\R$，单次前向时间 $T$、深度 $L$）。
+反向模式的代价并不在时间而在\term{内存}：计算局部偏导 $\frac{\partial\varphi_k}{\partial v_j}$ 往往需要保留前向中间值 $v_j$（如乘法 $v_a v_b$），因此朴素反向模式需保存整个前向磁带，其额外存储量与计算图中所有中间节点值的总大小同阶。对标量算术门构成的 $L$ 节点图，该存储量为 $O(L)$；对由 $D$ 层网络或 $D$ 个时间步串联而成、每步状态大小为 $W$ 的顺序链式计算，前向磁带存储量为 $O(D\cdot W)$。当链长 $D$ 极大时，可采用\term{检查点重算}\idxtarget{idx:ch1-checkpointing}（checkpointing）：沿顺序链仅缓存 $O(\sqrt{D})$ 个分段状态检查点，回扫至某段时从该段检查点重新前向演进，即可把内存降至 $O(\sqrt{D}\cdot W)$ 而仅增加约一倍前向时间；更优的二项树排布则可将链式内存压至 $O(W\log D)$，代价为 $O(\log D)$ 次额外前向演进。对于非链式的一般宽浅有向无环图，内存开销由中间状态宽度与图割宽决定，不能简单按总节点数的平方根压缩。此外，自动微分虽彻底消除了有限差分的截断误差，但导数计算图中的浮点运算仍受舍入误差与导数问题自身条件数制约，并非在任何病态表达式上都能无条件达到 $O(u)$ 相对前向精度。表~\ref{tab:ch1-diff-compare} 汇总了四类求导范式的量化对比，记标量输出 $f:\R^n\to\R$ 的单次前向时间为 $T$，前向活跃状态大小为 $W$，磁带总存储量为 $M_{\mathrm{tape}}$。
 
 \begin{table}[H]
   \centering
@@ -341,10 +358,10 @@
     \toprule
     求导范式 & 梯度时间复杂度 & 额外内存 & 精度与主要局限 \\
     \midrule
-    中心差分\idxtarget{idx:ch1-central-difference} & $2n\cdot T$ & $O(1)$ & $O(h^2)+O(u/h)$，最佳约 $u^{2/3}\approx 10^{-11}$ \\
-    符号微分 & 表达式可指数膨胀 & 依赖化简 & 精确，但难处理循环与条件分支 \\
-    前向 AD & $O(n\cdot T)$ & $O(1)$ & 机器精度 $O(u)$；适合 $n\ll m$（多输出） \\
-    反向 AD & $\le 5T$（与 $n$ 无关） & $O(L)$（检查点可降） & 机器精度 $O(u)$；适合 $n\gg m$（标量损失） \\
+    中心差分\idxtarget{idx:ch1-central-difference} & $2n\cdot T$ & $O(W)$ & $O(h^2)+O(u/h)$，最佳约 $u^{2/3}\approx 10^{-11}$ \\
+    符号微分 & 表达式可指数膨胀 & 依赖化简 & 解析精确，但难处理循环与条件分支 \\
+    前向 AD & $O(n\cdot T)$ & $O(W)$ & 无截断误差，仅含导数图舍入；适合 $n\ll m$ \\
+    反向 AD & $\le 5T$（与 $n$ 无关） & $O(M_{\mathrm{tape}})$（链式可检查点降存） & 无截断误差，仅含导数图舍入；适合 $n\gg m$ \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -394,26 +411,26 @@
 那么，将不动点迭代 $z_{k+1}=T(z_k,\theta)$ 展开 $k$ 步直接做反向 AD（称为\term{展开求导}，unrolling），其导数与真实隐式导数 $\partial_\theta z^*$ 之间有多大偏差？下面的命题给出精确的收敛率刻画。
 
 \begin{proposition}[展开求导与隐式导数的定量收敛比较]\label{prop:ch1-unroll-vs-implicit}
-设不动点算子 $T:\R^d\times\R^p\to\R^d$ 在闭球内 $C^2$ 且对所有 $(z,\theta)$ 一致满足收缩条件 $\|\partial_z T(z,\theta)\|\le q < 1$，并设 $\partial_z T, \partial_\theta T$ 均关于 $z$ 满足 Lipschitz 连续。记 $z_{k+1}(\theta)=T(z_k(\theta),\theta)$（初值 $z_0$ 与 $\theta$ 无关），$J_k \coloneqq \partial_\theta z_k(\theta)$，$J_* \coloneqq \partial_\theta z^*(\theta)$。则：
+设闭球 $\overline{B} \coloneqq \overline{B}_R(\bar{z})\subset\R^d$ 与参数开邻域 $\Theta\subset\R^p$ 给定，不动点算子 $T:\overline{B}\times\Theta\to\R^d$ 为 $C^2$ 映射且对每个 $\theta\in\Theta$ 保持闭球不变，即 $T(\overline{B},\theta)\subseteq\overline{B}$。进一步设在 $\overline{B}\times\Theta$ 上一致满足收缩条件 $\|\partial_z T(z,\theta)\|\le q < 1$，且 $\partial_z T, \partial_\theta T$ 关于 $z$ 在 $\overline{B}$ 上满足 Lipschitz 连续。取与 $\theta$ 无关的初值 $z_0\in\overline{B}$，定义迭代列 $z_{k+1}(\theta)=T(z_k(\theta),\theta)$，并记 $J_k \coloneqq \partial_\theta z_k(\theta)$ 与唯一不动点 $z^*(\theta)\in\overline{B}$ 的隐式导数 $J_* \coloneqq \partial_\theta z^*(\theta)$。则：
 \begin{enumerate}
-  \item 在线性特例 $T(z,\theta)=Mz + C\theta$（$\|M\|\le q<1$，$z_0=0$）下，精确成立
+  \item 在全局线性特例 $T(z,\theta)=Mz + C\theta$ 中，若 $\|M\|\le q<1$ 且取 $z_0=0$，任意充分大的闭球 $\overline{B}_R(0)$ 均满足不变性，且精确成立
   \[
     J_k - J_* = -M^k (I - M)^{-1} C,
     \qquad
     \|J_k - J_*\| \le \frac{q^k}{1-q}\|C\|.
   \]
-  \item 在一般非线性收缩情形下，若 $q\in(0,1)$，存在常数 $c>0$ 使对一切 $k\ge 1$ 成立 $\|J_k - J_*\| \le c\, k\, q^{k-1}$（若 $q=0$ 则对一切 $k\ge 1$ 精确有 $J_k = J_*$）；即展开导数虽最终线性收敛至隐式导数，但比状态误差 $O(q^k)$ 多出一个线性因子 $k$，且收敛速度受收缩率 $q$ 强烈拖累。
+  \item 在一般非线性收缩情形下，若 $q\in(0,1)$，存在常数 $c>0$ 使对一切 $k\ge 1$ 成立 $\|J_k - J_*\| \le c\, k\, q^{k-1}$；若 $q=0$，则对一切 $k\ge 1$ 精确有 $J_k = J_*$。由此可见，展开导数虽最终线性收敛至隐式导数，但比状态误差 $O(q^k)$ 多出一个线性因子 $k$，且收敛速度受收缩率 $q$ 强烈拖累。
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
 (1) 逐步微分 $z_{k+1}=Mz_k+C\theta$ 得 $J_{k+1}=MJ_k+C$（$J_0=0$），直接展开即 $J_k = \sum_{j=0}^{k-1} M^j C$。而精确隐式导数为 $J_*=(I-M)^{-1}C = \sum_{j=0}^\infty M^j C$，两式相减即得 $J_k - J_* = -\sum_{j=k}^\infty M^j C = -M^k(I-M)^{-1}C$，取范数立得误差界。
 
-(2) 对迭代式微分得 $J_{k+1} = A_k J_k + B_k$，其中 $A_k\coloneqq\partial_z T(z_k,\theta), B_k\coloneqq\partial_\theta T(z_k,\theta)$；而 $J_* = A_* J_* + B_*$。相减并插入交叉项得
+(2) 由 $z_0\in\overline{B}$ 与不变性 $T(\overline{B},\theta)\subseteq\overline{B}$ 归纳可知，整个迭代列 $z_k(\theta)$ 始终留于 $\overline{B}$ 内；由完备度量空间 $\overline{B}$ 上的 Banach 压缩定理（卷二·第~3 章），对每个 $\theta\in\Theta$ 存在唯一不动点 $z^*(\theta)\in\overline{B}$，且 $\|z_k(\theta) - z^*(\theta)\|\le q^k \|z_0 - z^*(\theta)\|$。对迭代式微分得 $J_{k+1} = A_k J_k + B_k$，其中 $A_k\coloneqq\partial_z T(z_k,\theta),\ B_k\coloneqq\partial_\theta T(z_k,\theta)$；而 $J_* = A_* J_* + B_*$。相减并插入交叉项得
 \[
   J_{k+1} - J_* = A_k(J_k - J_*) + (A_k - A_*)J_* + (B_k - B_*).
 \]
-由 Banach 压缩定理（卷二·第~3 章），$\|z_k - z^*\|\le q^k \|z_0 - z^*\|$；结合 $A_k, B_k$ 关于 $z$ 的 Lipschitz 连续性，存在常数 $M_1>0$ 使 $\|(A_k-A_*)J_* + (B_k-B_*)\| \le M_1 q^k$。若 $q=0$，则 $\partial_z T\equiv 0$ 使 $T(z,\theta)$ 与 $z$ 无关，对一切 $k\ge 1$ 立即有 $z_k=z^*$ 与 $J_k=J_*$。当 $q\in(0,1)$ 时，令 $e_k \coloneqq \|J_k - J_*\|$，则 $e_{k+1} \le q e_k + M_1 q^k$；对 $k\ge 1$ 直接归纳可得 $e_k \le q^k e_0 + k M_1 q^{k-1} = (q e_0 + k M_1) q^{k-1}$，取 $c \coloneqq q e_0 + M_1$ 即得对一切 $k\ge 1$ 成立 $e_k \le c\, k\, q^{k-1}$。
+结合 $A_k, B_k$ 关于 $z$ 在 $\overline{B}$ 上的 Lipschitz 连续性与 $\|z_k - z^*\|\le q^k\|z_0 - z^*\|$，存在常数 $M_1>0$ 使 $\|(A_k-A_*)J_* + (B_k-B_*)\| \le M_1 q^k$。若 $q=0$，则 $\partial_z T\equiv 0$ 使 $T(z,\theta)$ 在凸集 $\overline{B}$ 上与 $z$ 无关，对一切 $k\ge 1$ 立即有 $z_k=z^*$ 与 $J_k=J_*$。当 $q\in(0,1)$ 时，令 $e_k \coloneqq \|J_k - J_*\|$，则 $e_{k+1} \le q e_k + M_1 q^k$；对 $k\ge 1$ 直接归纳可得 $e_k \le q^k e_0 + k M_1 q^{k-1} = (q e_0 + k M_1) q^{k-1}$，取 $c \coloneqq q e_0 + M_1$ 即得对一切 $k\ge 1$ 成立 $e_k \le c\, k\, q^{k-1}$。
 \end{proof}
 
 \begin{pitfall}[按状态残差早停导致的单步梯度失真]

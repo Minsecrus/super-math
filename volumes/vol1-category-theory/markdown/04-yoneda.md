@@ -59,7 +59,7 @@
 | $(-)^\times : \mathbf{Ring} \to \mathbf{Set}$ | 协 | $\mathbb{Z}[x, x^{-1}]$ | 环同态将 $x$ 映到可逆元 $R^\times$ |
 | $\{(a,b)\in R^2 \mid a^2+b^2=1\}$ | 协 | $\mathbb{Z}[x,y]/(x^2+y^2-1)$ | 交换环 $R$ 中方程解即该商环的广义元素$^*$ |
 | $\operatorname{Ob}, \operatorname{Mor}, \operatorname{Iso} : \mathbf{Cat} \to \mathbf{Set}$ | 协 | $\mathbf{1}, \mathbf{2}, \mathbf{I}$ | 自由对象、行走箭头 $\mathbf{2}$、行走同构 $\mathbf{I}$ |
-| $\operatorname{Vert}, \operatorname{Edge} : \mathbf{MGraph} \to \mathbf{Set}$ | 协 | $G_0, G_1$ | 用单点/单边图探测有向多重图顶点与边 |
+| $\operatorname{Vert}, \operatorname{Edge} : \mathbf{Grph} \to \mathbf{Set}$ | 协 | $G_0, G_1$ | 用单点/单边图探测有向多重图顶点与边 |
 | $\operatorname{Bilin}(V, W; -)$ | 协 | $V \otimes_k W$ | 双线性映射 $V\times W \to U$ 即 $V\otimes_k W \to U$ |
 | 幂集 $\mathcal{P} : \mathbf{Set}^{\mathrm{op}} \to \mathbf{Set}$ | 逆 | $\Omega = \{\top, \bot\}$ | 子集 $A' \subseteq A$ 对应特征函数 $\chi_{A'}$ |
 | 开/闭集 $\mathcal{O}, \mathcal{C}$ | 逆 | Sierpinski $S$ | 开集与闭集均由连续映射 $X \to S$ 分类 |
@@ -71,7 +71,7 @@
 
 一个典型例子是 Sierpinski 空间 $S = \{0, 1\}$（其开集为 $\{\emptyset, \{1\}, \{0,1\}\}$，即 $1$ 是开点而 $0$ 是闭点）。连续映射 $f : X \to S$ 既由开点原像 $f^{-1}(1) \in \mathcal{O}(X)$ 唯一决定，也由闭点原像 $f^{-1}(0) \in \mathcal{C}(X)$ 唯一决定。于是两条自然同构复合 $\mathcal{O} \cong \mathbf{Top}(-, S) \cong \mathcal{C}$ 恰好给出“开集取补得闭集”的自然同构。
 
-反面例子同样富有启发性：拓扑空间和多重图的**连通分支函子** $\pi_0 : \mathbf{Top} \to \mathbf{Set}$ 与 $\pi_0 : \mathbf{MGraph} \to \mathbf{Set}$ 都*不是*可表函子，因为任意单射（例如把两个孤立点嵌入线段 $[0,1]$）经 $\pi_0$ 后可能坍缩为非单射，违反可表函子必保单态射的性质（见习题 4.3）。
+反面例子同样富有启发性：拓扑空间和有向多重图的**连通分支函子** $\pi_0 : \mathbf{Top} \to \mathbf{Set}$ 与 $\pi_0 : \mathbf{Grph} \to \mathbf{Set}$ 都*不是*可表函子，因为任意单射（例如把两个孤立点嵌入线段 $[0,1]$）经 $\pi_0$ 后可能坍缩为非单射，违反可表函子必保单态射的性质（见习题 4.3）。
 
 随机挑选一个集合值函子通常并不可表，但代数与拓扑中绝大多数**遗忘函子**都可表，其背后正是将在第 6 章深入展开的“自由–遗忘伴随”：
 
@@ -333,10 +333,10 @@ $$
 $$
 a \le b \quad \Longleftrightarrow \quad \forall x \in P,\; (x \le a \implies x \le b).
 $$
-2. **有向多重图**：记范畴 $\mathbf{Par}$ 包含两对象 $V, E$ 及两条平行非恒等态射 $s, t : V \rightrightarrows E$。预层范畴 $[\mathbf{Par}^{\mathrm{op}}, \mathbf{Set}]$ 正是有向多重图范畴 $\mathbf{MGraph}$（其中 $G(V)$ 为顶点集、$G(E)$ 为边集、$G(s), G(t)$ 取起点与终点）。容易验证可表预层 $H_V$ 恰好对应单点无边图 $G_0$，$H_E$ 对应两点一有向边图 $G_1$。对任意多重图 $G$ 应用米田引理，立刻复原几何直觉：
+2. **有向多重图**：记范畴 $\mathbf{Par}$ 包含两对象 $V, E$ 及两条平行非恒等态射 $s, t : V \rightrightarrows E$。预层范畴 $[\mathbf{Par}^{\mathrm{op}}, \mathbf{Set}]$ 正是有向多重图范畴 $\mathbf{Grph}$（亦常记作 $\mathbf{Quiv}$），其中 $G(V)$ 为顶点集、$G(E)$ 为边集、$G(s), G(t)$ 取起点与终点。容易验证可表预层 $H_V$ 恰好对应单点无边图 $G_0$，$H_E$ 对应两点一有向边图 $G_1$。对任意有向多重图 $G$ 应用米田引理，立刻复原几何直觉：
     
 $$
-\mathbf{MGraph}(G_0, G) \cong \operatorname{Vert}(G), \qquad \mathbf{MGraph}(G_1, G) \cong \operatorname{Edge}(G).
+\mathbf{Grph}(G_0, G) \cong \operatorname{Vert}(G), \qquad \mathbf{Grph}(G_1, G) \cong \operatorname{Edge}(G).
 $$
 
 ## 4.4 泛元素与元素范畴：泛性质的统一刻画

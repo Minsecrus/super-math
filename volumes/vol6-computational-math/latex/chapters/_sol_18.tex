@@ -133,9 +133,9 @@ Poisson 分布的概率质量函数为 $p_\lambda(x) = \frac{\lambda^x e^{-\lamb
 import numpy as np
 
 rng = np.random.default_rng(186)
-n, r, p_obs = 40, 2, 0.45
+n, r, p_obs, n_trials = 40, 2, 0.45, 20
 
-def admm_complete(M_true, mask, steps=300, rho=0.2):
+def admm_complete(M_true, mask, steps=350, rho=0.2):
     M = np.zeros_like(M_true)
     Z = M_true * mask
     U = np.zeros_like(M_true)
@@ -151,29 +151,46 @@ def admm_complete(M_true, mask, steps=300, rho=0.2):
     rk = int(np.sum(sv > 1e-3 * sv[0])) if sv[0] > 0 else 0
     return err, rk
 
-mask = rng.random((n, n)) < p_obs
-# 1. 非相干秩-2 矩阵 (高斯随机奇异子空间)
+# 1. 低相干秩-2 矩阵(行归一化)与尖峰矩阵 e1*e1.T
 U0 = rng.normal(size=(n, r))
 V0 = rng.normal(size=(n, r))
+U0 /= np.linalg.norm(U0, axis=1, keepdims=True)
+V0 /= np.linalg.norm(V0, axis=1, keepdims=True)
 M_inc = U0 @ V0.T
-# 2. 极端相干尖峰秩-1 矩阵 (令 (0,0) 恰好未观测)
 M_spk = np.zeros((n, n))
 M_spk[0, 0] = 1.0
-mask_spk = mask.copy()
-mask_spk[0, 0] = False
 
-err_inc, rk_inc = admm_complete(M_inc, mask)
-err_spk, rk_spk = admm_complete(M_spk, mask_spk)
-print(f"Incoherent r=2: rel_err={err_inc:.2e} rank={rk_inc}")
-print(f"Spiky e1e1^T  : rel_err={err_spk:.2e} rank={rk_spk}")
-assert err_inc < 1e-10 and rk_inc == 2
-assert err_spk > 0.99 and rk_spk == 0
+# 2. 独立抽取多组观测率 0.45 随机掩码, 统计命中与漏观情形
+inc_e, inc_k = [], []
+hit_e, hit_k, miss_e, miss_k = [], [], [], []
+for _ in range(n_trials):
+    mask = rng.random((n, n)) < p_obs
+    ei, ki = admm_complete(M_inc, mask)
+    es, ks = admm_complete(M_spk, mask)
+    inc_e.append(ei); inc_k.append(ki)
+    if mask[0, 0]:
+        hit_e.append(es); hit_k.append(ks)
+    else:
+        miss_e.append(es); miss_k.append(ks)
+
+n_inc = sum(e < 1e-10 and k == r
+            for e, k in zip(inc_e, inc_k))
+print(f"Incoh r=2 : succ={n_inc:2d}/{n_trials} "
+      f"max_err={max(inc_e):.2e} rk={max(inc_k)}")
+print(f"Spiky hit : n={len(hit_e):2d}/{n_trials} "
+      f"max_err={max(hit_e):.2e} rk={max(hit_k)}")
+print(f"Spiky miss: n={len(miss_e):2d}/{n_trials} "
+      f"min_err={min(miss_e):.2e} rk={max(miss_k)}")
+assert n_inc == n_trials and max(inc_e) < 1e-12
+assert len(hit_e) > 0 and max(hit_e) < 1e-12
+assert len(miss_e) > 0 and min(miss_e) > 0.99
 \end{pythoncode}
 
 \textbf{实际运行输出与解读}：
 \begin{verbatim}
-Incoherent r=2: rel_err=3.80e-13 rank=2
-Spiky e1e1^T  : rel_err=1.00e+00 rank=0
+Incoh r=2 : succ=20/20 max_err=1.06e-15 rk=2
+Spiky hit : n= 9/20 max_err=0.00e+00 rk=1
+Spiky miss: n=11/20 min_err=1.00e+00 rk=0
 \end{verbatim}
-实验结果直观验证了命题~\ref{prop:ch18-matrix-comp} 的两大支柱：对于能量均匀分散的 $40\times 40$ 非相干秩-$2$ 矩阵，即便缺失了 $55\%$ 的矩阵元素，核范数 ADMM--SVT 求解器仍在 $300$ 步内以 $3.80\times 10^{-13}$ 的机器精度精确恢复出原矩阵及准确秩 $2$；而对于仅在单个未观测位置 $(0,0)$ 非零的极端相干尖峰矩阵 $e_1 e_1^T$，所有观测条目全为 $0$，核范数最小解只能输出零矩阵（相对误差 $100\%$、秩 $0$），确证非相干条件是低秩补全可辨识性的硬前提。
+实验结果精确阐明了命题~\ref{prop:ch18-matrix-comp} 中非相干条件的真正角色：对于行归一化后能量均匀分散的 $40\times 40$ 低相干秩-$2$ 矩阵，在全部 $20$ 组独立 $45\%$ 随机掩码下，核范数 ADMM--SVT 求解器均以不超过 $1.06\times 10^{-15}$ 的相对误差精确恢复出原矩阵及准确秩 $2$。相反，对极端相干的尖峰矩阵 $e_1 e_1^T$，可恢复性完全取决于唯一非零条目 $(0,0)$ 是否落入随机掩码 $\Omega$：当 $(0,0)\in\Omega$ 时（$20$ 次中出现 $9$ 次，接近理论概率 $p_{\mathrm{obs}}=0.45$），任意满足 $M_{00}=1$ 的矩阵皆有 $\|M\|_*\ge\sigma_1(M)\ge |M_{00}|=1=\|e_1 e_1^T\|_*$ 且仅在 $M=e_1 e_1^T$ 处取等，故核范数极小化以严格零误差与准确秩 $1$ 唯一恢复原矩阵；而当 $(0,0)\notin\Omega$ 时（$20$ 次中出现 $11$ 次，理论失败概率为 $1-p_{\mathrm{obs}}=0.55$），所有观测条目全为零，最小核范数解只能输出零矩阵（误差 $100\%$、秩 $0$）。可见单一掩码下的低秩恢复并不逐例排除相干矩阵，但一旦采样率 $p_{\mathrm{obs}}=m/n^2\ll 1$，相干矩阵 $e_1 e_1^T$ 的失败概率 $1-m/n^2\to 1$，因此非相干条件是均匀随机欠采样下保证\emph{高概率}精确补全的必要前提。
 \end{solution}

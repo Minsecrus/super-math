@@ -47,9 +47,9 @@
 \end{theorem}
 
 \begin{proof}
-(1) 构造确定多带对角化机 $D$：在输入 $x\in\{0,1\}^*$（设 $|x|=n$）上，将 $x$ 解析为 $\langle M\rangle 10^k$（把末尾的 $10^k$ 视作任意长度填充，若格式不合则拒绝）。$D$ 首先在 $O(g(n))$ 时间内算出步数预算 $B \coloneqq g(n)$，随后用两带通用模拟机（第~11 章）在时钟计数不超过 $B$ 步的前提下模拟 $M(x)$。若 $M(x)$ 在预算内停机并输出 $b\in\{0,1\}$，则 $D$ 翻转输出 $1-b$；若预算耗尽仍未停机，$D$ 直接输出 $0$。由设计显然 $L(D)\in\mathsf{DTIME}(g(n))$。
+(1) 构造配备只读输入带的确定多带对角化机 $D$：在输入 $x\in\{0,1\}^*$（设 $|x|=n$）上，$D$ 先用 $O(n)\le O(g(n))$ 步扫描输入带，将 $x$ 解析为 $\langle M\rangle 10^k$（把末尾的 $10^k$ 视作任意长度填充，若格式不合则拒绝），把转移表 $\langle M\rangle$ 抄入专用表带并将只读输入带读写头复位至 $x$ 首位，同时在 $O(g(n))$ 时间内算出步数预算 $B \coloneqq g(n)$。随后 $D$ 调用定理~\ref{thm:ch11-utm} 中带按需懒读输入带的多带通用模拟机，在以二进制时钟计数不超过 $B$ 步的前提下模拟 $M(x)$：每步递减时钟均摊仅耗 $O(1)$ 步，且仅当 $M$ 实际访问到 $x$ 的新位置时才懒读该位，避免在预算内预先重写长为 $n$ 的整串输入。若 $M(x)$ 在预算内停机并输出 $b\in\{0,1\}$，则 $D$ 翻转输出 $1-b$；若预算耗尽仍未停机，$D$ 直接输出 $0$。预处理与受限模拟均耗时 $O(g(n))$，故 $L(D)\in\mathsf{DTIME}(g(n))$。
 
-反设 $L(D)\in\mathsf{DTIME}(f(n))$，则存在确定机 $M$ 在不超过 $c_M f(n)$ 步内判定 $L(D)$。模拟 $M(x)$ 的两带通用开销至多为 $c_U c_M f(n)\log(f(n)+2)$（其中 $c_U$ 仅依赖 $\langle M\rangle$ 的字母表、状态数与常数 $c_M$）。因 $g(n)\ge n\to\infty$ 且 $f(n)\log f(n)=o(g(n))$，故亦有 $f(n)\log(f(n)+2)=o(g(n))$；只要填充 $0^k$ 足够长使 $n=|\langle M\rangle 10^k|$ 满足 $c_U c_M f(n)\log(f(n)+2) < g(n)$，则 $D$ 在输入 $x^*\coloneqq\langle M\rangle 10^k$ 上必在预算内完整模拟 $M(x^*)$ 并翻转其答案，即 $D(x^*)=1-M(x^*)$，与 $L(M)=L(D)$ 矛盾。
+反设 $L(D)\in\mathsf{DTIME}(f(n))$，则存在确定多带机 $M$ 在不超过 $c_M f(n)$ 步内判定 $L(D)$。按定理~\ref{thm:ch11-utm}，懒读模拟 $M(x)$ 的总步数开销至多为 $c_U c_M\bigl(f(n)+1\bigr)\log\bigl(f(n)+2\bigr)$，其中常数 $c_U$ 仅依赖 $\langle M\rangle$ 的带数、字母表与状态数，不含 $\Theta(n)$ 项。因 $g(n)\ge n\to\infty$ 且 $f(n)\log f(n)=o(g(n))$，分 $f(n)=1$ 与 $f(n)\ge 2$ 即知 $\bigl(f(n)+1\bigr)\log\bigl(f(n)+2\bigr)=o(g(n))$；只要填充 $0^k$ 足够长使 $n=|\langle M\rangle 10^k|$ 满足 $c_U c_M\bigl(f(n)+1\bigr)\log\bigl(f(n)+2\bigr) < g(n)$，则 $D$ 在输入 $x^*\coloneqq\langle M\rangle 10^k$ 上必在预算内完整模拟 $M(x^*)$ 并翻转其答案，即 $D(x^*)=1-M(x^*)$，与 $L(M)=L(D)$ 矛盾。
 
 (2) 空间情形的构造完全平行：机 $D$ 先用 $O(g(n))$ 空间在工作带上标出 $g(n)$ 个格子的界标，再模拟 $M(x)$。与时间模拟不同，工作带每格仅需将 $M$ 的带符用常数位编码，故模拟开销为线性 $c_M f(n)$ 而无对数因子；同时需另设长 $O(g(n))$ 位的步数计数器以防 $M(x)$ 陷入死循环（超过 $2^{c' g(n)}$ 步必已重复格局，直接强停输出 $0$）。取充分长填充使 $c_M f(n) < g(n)$，在 $x^*=\langle M\rangle 10^k$ 上再次推出 $D(x^*)=1-M(x^*)$ 的矛盾。
 \end{proof}
@@ -677,6 +677,6 @@ CDCL 求解器借两监视文字单元传播仅经 $6$ 次决策、零次冲突�
   \item \label{ex:ch12-2}\easy 严格验证例~\ref{ex:ch12-subset-sum} 中 $\mathrm{3SAT}\le_p\mathrm{SUBSET\text{-}SUM}$ 的归约正确性与多项式时间开销，并解释为何 $\mathrm{SUBSET\text{-}SUM}$ 存在 $O(nW)$ 时间的动态规划算法并不违背 $\cP\neq\cNP$ 猜想。
   \item \label{ex:ch12-3}\med 证明有向图可达性问题 $\mathrm{PATH}$ 在对数空间归约下是 $\cNL$-完全的；并解释定理~\ref{thm:ch12-savitch}（Savitch 定理）中 $\mathrm{Reach}(u,v,k)$ 的基例 $k=0$ 为何必须允许 $0$ 步（即 $u=v$），再推导中点二分法的确定性最坏时间上界 $2^{O(s(n)^2)}$。
   \item \label{ex:ch12-4}\med 独立给出命题~\ref{prop:ch12-ph-collapse} 中“若 $\cNP=\ccoNP$ 则 $\cPH=\cNP$”的完整证明，并进一步证明：若 $\cP=\cPSPACE$，则对于一切 $k\ge 1$ 均有 $\Sigma_k^{\cP}=\Pi_k^{\cP}=\cP$。
-  \item \label{ex:ch12-5}\hard 证明对任意固定整数 $k\ge 1$，有限无向图的“$k$-可着色性”可由一条 $\exists\mathrm{SO}$ 语句定义；再证明“图连通性”不能由任何纯一阶逻辑（$\mathrm{FO}$）语句定义（提示：利用第~10 章一阶逻辑紧致性定理构造含不可达两点的非标准模型），但可在无需内置线序的最小不动点逻辑 $\mathrm{FO}(\mathrm{LFP})$ 中定义。
+  \item \label{ex:ch12-5}\hard 证明对任意固定整数 $k\ge 1$，有限无向图的“$k$-可着色性”可由一条 $\exists\mathrm{SO}$ 语句定义；再针对有限无向图类证明“图连通性”不能由任何纯一阶逻辑（$\mathrm{FO}$）语句定义，说明为何第~10 章的一阶紧致性定理无法直接否定有限图上的 $\mathrm{FO}$ 可定义性，并借助第~10 章的 Ehrenfeucht--Fra\"iss\'e 博弈在单圈与双不交圈之间构造复制者的显式必胜策略；最后证明图连通性可在无需内置线序的最小不动点逻辑 $\mathrm{FO}(\mathrm{LFP})$ 中定义。
   \item \label{ex:ch12-6}\codeex 编写自包含 Rust 2021 程序实现两项空间算法验证：(1) 实现 Savitch 中点递归 \texttt{reach(u,v,k)} 并统计递归调用次数，在 $5$ 顶点有向链加入回边 $(4,1)$ 后检验反向可达性与调用树膨胀；(2) 按定理~\ref{thm:ch12-is} 模拟 Immerman--Szelepcs\'enyi 归纳计数，在含两个分量（$0\to 1\to 2\to 3\to 1$ 与 $4\to 5$）的有向图上逐轮算出精确可达点数序列 $c_0,\dots,c_5$，认证 $5$ 不可达并与 BFS 交叉核验。
 \end{exercises}

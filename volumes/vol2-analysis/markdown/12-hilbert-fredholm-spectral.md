@@ -637,13 +637,13 @@ if __name__ == "__main__":
 2. **12.2** **[基础]**
     在 $\ell^2(\mathbb{N})$ 上考察右移位算子 $S(x_1, x_2, \dots) = (0, x_1, x_2, \dots)$ 与左移位算子 $S^*(x_1, x_2, \dots) = (x_2, x_3, \dots)$。精确求出 $S$ 与 $S^*$ 各自的点谱 $\sigma_p$、连续谱 $\sigma_c$ 与剩余谱 $\sigma_r$，并验证对一切正整数 $k$ 均有 $\operatorname{ind}(S^k) = -k$。
 3. **12.3** **[进阶]**
-    （**紧算子的奇异值 / Schmidt 分解**）设 $K \in \mathcal{K}(H_1, H_2)$ 是任意紧算子（*不必自伴*）。对紧自伴正算子 $K^* K \in \mathcal{K}(H_1)$ 应用定理 12.4，证明存在两套标准正交族 $\{e_n\} \subseteq H_1$、$\{f_n\} \subseteq H_2$ 与趋于 $0$ 的正奇异值序列 $s_1 \ge s_2 \ge \cdots > 0$，使得
+    （**紧算子的奇异值 / Schmidt 分解**）设 $K \in \mathcal{K}(H_1, H_2)$ 是任意紧算子，不必假设自伴。对紧自伴正算子 $K^* K \in \mathcal{K}(H_1)$ 应用定理 12.4，证明存在两套至多可数的标准正交族 $\{e_n\}_{n \in I} \subseteq H_1$ 与 $\{f_n\}_{n \in I} \subseteq H_2$，以及单调不增的正奇异值族 $\{s_n\}_{n \in I}$，使得
     
 $$
-K x = \sum_n s_n \langle e_n, x\rangle f_n \qquad (\forall x \in H_1)
+K x = \sum_{n \in I} s_n \langle e_n, x\rangle f_n \qquad (\forall x \in H_1)
 $$
 
-    在算子范数意义下收敛（由此立得每个紧算子都是有限秩算子的范数极限；有限维矩阵 SVD 与最佳低秩逼近 Eckart–Young 定理见卷六·第 2 章）。
+    在算子范数意义下收敛；其中当 $K = 0$ 时指标集 $I$ 为空并约定空和为零算子，当 $K$ 为秩 $r$ 的有限秩算子时 $I = \{1, \dots, r\}$，而当 $K$ 为无限秩算子时 $I = \mathbb{N}$ 且 $s_n \to 0$。由此可知每个紧算子都是有限秩算子的范数极限；有限维矩阵 SVD 与最佳低秩逼近 Eckart–Young 定理见卷六·第 2 章。
 4. **12.4** **[进阶]**
     在 $H = L^2(\mathbb{R})$ 上考察**位置算子** $(Q\psi)(x) = x\psi(x)$，其定义域为 $\mathcal{D}(Q) = \{\psi \in L^2(\mathbb{R}) \mid x\psi \in L^2(\mathbb{R})\}$。
     (a) 证明 $Q$ 是自伴算子，具有纯连续谱 $\sigma(Q) = \sigma_c(Q) = \mathbb{R}$（无特征值），并显式写出其投影值测度 $E(\Delta)$ 与 Stone 酉群 $e^{-itQ}$。

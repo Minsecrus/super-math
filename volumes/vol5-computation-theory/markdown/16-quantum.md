@@ -322,7 +322,7 @@ $$
 已知基本包含链为 $\mathsf{P}\subseteq\mathsf{BPP}\subseteq\mathsf{BQP}\subseteq\mathsf{P}^{\sharpP}\subseteq\mathsf{PSPACE}$，而在量子见证验证层面，$k$-局域哈密顿量问题扮演着量子版 $\mathrm{SAT}$ 的核心完全问题角色（定理 16.17）。下面先给出 $\mathsf{BQP}$ 经典上界的 Feynman 路径求和证明，再给出 Kitaev 时钟构造的 $\mathsf{QMA}$-完全性证明。
 
 > [!IMPORTANT] 命题 16.16（Feynman 路径求和与 $\mathsf{BQP}\subseteq\mathsf{P}^{\sharpP}\subseteq\mathsf{PSPACE}$）
-> 任意多项式规模量子线路的接受概率均可归约为多项式项有理路径振幅之和，从而 $\mathsf{BQP}\subseteq\mathsf{P}^{\sharpP}\subseteq\mathsf{PSPACE}$。
+> 任意多项式规模量子线路的接受概率均可展开为指数多条计算路径的振幅之和，其中每条路径的有理振幅均可由确定性多项式时间精确算出，从而 $\mathsf{BQP}\subseteq\mathsf{P}^{\sharpP}\subseteq\mathsf{PSPACE}$。
 
 **证明.** 不失一般性选用实通用门集 $\{H, \mathrm{Toffoli}\}$（将复数振幅拆为实部与虚部仅增 $1$ 比特，其中 $H$ 门矩阵元乘以 $\sqrt{2}$ 后与 $\mathrm{Toffoli}$ 门矩阵元均落入 $\{-1,0,1\}$）。设 $m$-比特量子线路含 $T=\operatorname{poly}(n)$ 个基本门 $U_1,\dots,U_T$，由矩阵乘法展开末态在计算基 $\ket{z}$ 上的振幅：
 
@@ -449,7 +449,7 @@ $$
 > \mathcal{C}(\mathcal{S}) \coloneqq \bigl\{\ket{\psi}\in({\mathbb{C}}^2)^{\otimes n} : g\ket{\psi}=\ket{\psi},\ \forall g\in\mathcal{S}\bigr\}.
 > $$
 >
-> 码空间投影算子为 $P_{\mathcal{C}}=\frac{1}{2^r}\prod_{j=1}^r(I+g_j)$；因非单位 Pauli 算子迹皆为 $0$，展开取迹立得 $\dim\mathcal{C}(\mathcal{S})=\operatorname{Tr}(P_{\mathcal{C}})=2^{n-r}$，可编码 $k\coloneqq n-r$ 个逻辑量子比特。记 $\mathcal{S}$ 在 $\mathcal{P}_n$ 中的中心化子为 $N(\mathcal{S})$，令 $\langle iI\rangle\mathcal{S}\coloneqq\{\pm 1,\pm i\}\mathcal{S}$；当 $k\ge 1$ 时码距定义为 $d\coloneqq\min\{\mathrm{wt}(E) : E\in N(\mathcal{S})\setminus\langle iI\rangle\mathcal{S}\}$（记作 $[[n,k,d]]$ 码）。若 Pauli 误差 $E$ 与某个生成元 $g_j$ 反对易，则 $g_j(E\ket{\psi})=-E\ket{\psi}$，测量症状向量 $(s_1,\dots,s_r)\in\mathbb{F}_2^r$ 直接标定误差而不坍缩逻辑态。
+> 码空间投影算子可写为 $P_{\mathcal{C}}=\frac{1}{2^r}\prod_{j=1}^r(I+g_j)=\frac{1}{2^r}\sum_{g\in\mathcal{S}} g$。由于 $-I\notin\mathcal{S}$ 且 $(\pm iI)^2=-I$，稳定子群 $\mathcal{S}$ 不含任何非平凡标量阵 $-I,\pm iI$，因此除单位元 $I$ 外，$\mathcal{S}$ 中每个元素都至少含有一个取自 $\{X,Y,Z\}$ 的无迹张量因子，其迹必为 $0$；对 $P_{\mathcal{C}}$ 取迹立得 $\dim\mathcal{C}(\mathcal{S})=\operatorname{Tr}(P_{\mathcal{C}})=2^{n-r}$，可编码 $k\coloneqq n-r$ 个逻辑量子比特。记 $\mathcal{S}$ 在 $\mathcal{P}_n$ 中的中心化子为 $N(\mathcal{S})$，令 $\langle iI\rangle\mathcal{S}\coloneqq\{\pm 1,\pm i\}\mathcal{S}$；当 $k\ge 1$ 时码距定义为 $d\coloneqq\min\{\mathrm{wt}(E) : E\in N(\mathcal{S})\setminus\langle iI\rangle\mathcal{S}\}$（记作 $[[n,k,d]]$ 码）。若 Pauli 误差 $E$ 与某个生成元 $g_j$ 反对易，则 $g_j(E\ket{\psi})=-E\ket{\psi}$；测量全部生成元所得症状向量 $(s_1,\dots,s_r)\in\mathbb{F}_2^r$ 不坍缩逻辑态，并唯一确定误差在 $\mathcal{P}_n/N(\mathcal{S})$ 中的陪集。在非退化可纠误差集内，不同误差对应互异症状；在退化码中，相差稳定子因子的不同误差共享同一症状且对码空间作用等价，施加同陪集中的任一代表元即可修复，但若误差权重越界，则可能与相差非平凡逻辑算子的另一误差产生相同症状而引发误纠。
 
 > [!IMPORTANT] 命题 16.21（稳定子码的 Knill–Laflamme 纠错判准）
 > 设 $\mathcal{C}(\mathcal{S})$ 为稳定子码，$\mathcal{E}\subseteq\mathcal{P}_n$ 为一组 Pauli 误差。若对一切 $E_a, E_b\in\mathcal{E}$ 均满足
@@ -511,7 +511,7 @@ $$
 稳定子形式化不仅支撑了量子纠错码构造，还从反面精确界定了“何种量子线路能被经典计算机高效模拟”，进而指明容错通用量子计算必须跨越的代数与物理门槛。
 
 > [!IMPORTANT] 定理 16.23（Gottesman–Knill 定理）
-> 定义 $n$ 比特**Clifford 群**（Clifford group）$\mathcal{C}_n \coloneqq \{U\in\mathrm{U}(2^n) : U\mathcal{P}_n U^\dagger = \mathcal{P}_n\}$ 为 Pauli 群的正规化子，它由基本门集 $\{H, S=\mathrm{diag}(1,i), \mathrm{CNOT}\}$ 生成。则任何仅由计算基初态 $\ket{0}^{\otimes n}$、$T$ 个 Clifford 门、Pauli 计算基测量以及依赖测量结果的经典条件控制构成的量子线路，均可在经典计算机上以 $O(n^2 T)$ 多项式时间精确模拟（精确按量子分布采样全部测量输出）。
+> 定义 $n$ 比特**Clifford 群**（Clifford group）$\mathcal{C}_n \coloneqq \{U\in\mathrm{U}(2^n) : U\mathcal{P}_n U^\dagger = \mathcal{P}_n\}$ 为 Pauli 群在酉群中的正规化子；在模去不可观测的整体相位中心 $\mathrm{U}(1)\cdot I = \{e^{i\theta}I : \theta\in{\mathbb{R}}\}$ 之后，商群 $\mathcal{C}_n/\mathrm{U}(1)$ 恰由有限基本门集 $\{H, S=\mathrm{diag}(1,i), \mathrm{CNOT}\}$ 生成。则任何仅由计算基初态 $\ket{0}^{\otimes n}$、$T$ 个 Clifford 门、Pauli 计算基测量以及依赖测量结果的经典条件控制构成的量子线路，均可在经典计算机上以 $O(n^2 T)$ 多项式时间精确模拟（精确按量子分布采样全部测量输出）。
 
 **证明.** 采用海森堡绘景下的**稳定子表**（stabilizer tableau）追踪。纯态 $\ket{\psi}$ 若唯一由 $n$ 个对易独立 Pauli 生成元 $\mathcal{S}=\langle g_1,\dots,g_n\rangle$ 稳定，则无需记录 $2^n$ 个复振幅，只需把每个生成元 $g_j = (-1)^{r_j} i^{\alpha}\bigotimes_{q=1}^n X_q^{x_{j,q}} Z_q^{z_{j,q}}$（其中 $\alpha=\sum_{q=1}^n x_{j,q} z_{j,q}\bmod 2$ 由 $g_j^2=I$ 唯一确定）存为 $2n+1$ 比特行向量 $(x_{j,1},\dots,x_{j,n},\, z_{j,1},\dots,z_{j,n},\, r_j)\in\mathbb{F}_2^{2n+1}$，全表仅占 $n(2n+1)=O(n^2)$ 比特。
 
@@ -714,5 +714,5 @@ $$
 \sum_{j=0}^{t} 3^j \binom{n}{j} \le 2^{n-k},
 $$
 
-  并由此验证：若要编码 $k=1$ 个逻辑比特且纠正任意单比特错误（$t=1$），物理量子比特数的绝对下界是 $n\ge 5$（即著名的 Laflamme $[[5,1,3]]$ 完美量子码达到紧界）。
+  由此验证非退化 $[[n,1,3]]$ 码必满足 $n\ge 5$；再结合定理 16.18（不可克隆定理）与定理 16.19 证明：即便允许退化码，编码 $k=1$ 个逻辑比特且纠正任意单比特错误（$t=1$）时物理量子比特数的绝对下界仍是 $n\ge 5$，即 Laflamme $[[5,1,3]]$ 完美量子码达到紧界。
 6. **16.6** **[编程]**  编写自包含 Python（NumPy）程序完成两项数值验证：(a) 在例 16.5 的含噪 Werner 态 $\rho_v$ 上，先穷举全部 $16$ 种经典确定性 CHSH 策略验证最大经典胜率为 $0.75$，再用密度矩阵迹公式计算 $v\in\{0, 0.7, 1/\sqrt{2}, 0.8, 1\}$ 的量子胜率，确认其在 $v=1/\sqrt{2}$ 处精确跨过经典界；(b) 在 $N=4$ 维空间上模拟含 $M=2$ 个标记目标的 Grover 迭代，核对 $k=1$ 步后总命中概率仍保持 $0.5$，并从旋转角 $\theta=\pi/4$ 给出几何解释。

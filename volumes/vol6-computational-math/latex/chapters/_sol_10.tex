@@ -63,7 +63,7 @@
   = \frac{1}{(5+\mu)\sqrt{2\pi}}
   \exp\!\left(\frac{(\mu - 5)^2}{2} - 25\right).
 \]
-指数项 $(\mu - 5)^2 / 2 - 25$ 关于 $\mu$ 在 $\mu = 5$ 处达到全局极小值 $-25$（与 $p^2 \propto e^{-25}$ 同阶，故 $\E_{q_5}[W^2]/p^2 = O(1)$，将相对方差相比朴素 MC 降低了逾 $10^6$ 倍）。而若继续把均值推远至 $\mu = 10$，则 $(\mu-5)^2/2 = +12.5$，二阶矩反而增大 $e^{12.5} \approx 2.7\times 10^5$ 倍：原因是真实积分质量集中在刚刚越过阈值 $y \in [5, 5.5]$ 的窄带内，而 $q_{10}$ 在该处密度极稀薄，偶发落入该窄带的样本携带极大权重 $\exp(-10\cdot 5 + 50) = 1 \gg p$，导致方差急剧增大。
+指数项 $(\mu - 5)^2 / 2 - 25$ 在 $\mu = 5$ 处达到全局极小值 $-25$，与 $p^2 \propto e^{-25}$ 同阶。精确代入标准正态尾概率可得 $p = \Prob(X > 5) \approx 2.8665\times 10^{-7}$，朴素 MC 单样本方差为 $p(1-p)\approx 2.8665\times 10^{-7}$；而 $\mu = 5$ 时 $\E_{q_5}[W^2] = e^{25}\Prob(X > 10) \approx 5.4867\times 10^{-13}$，对应单样本方差 $\Var_{q_5}(W) = \E_{q_5}[W^2] - p^2 \approx 4.6650\times 10^{-13}$，由此将单样本方差与相对方差相比朴素 MC 均压缩了约 $6.145\times 10^5$ 倍，即约 $61.45$ 万倍。反之，若继续把提议均值推远至 $\mu = 10$，由于 $(\mu-5)^2/2 = 12.5$ 且前置系数 $1/(5+\mu)$ 之比为 $\frac{5+5}{5+10} = \frac{2}{3}$，渐近公式给出二阶矩之比约为 $\frac{2}{3}e^{12.5} \approx 1.789\times 10^5$；精确计算得 $\E_{q_{10}}[W^2] = e^{100}\Prob(X > 15) \approx 9.8680\times 10^{-8}$，相对 $\mu=5$ 放大了约 $1.80\times 10^5$ 倍，对应方差亦反弹约 $2.12\times 10^5$ 倍。其根源在于真实积分质量集中在刚刚越过阈值 $y \in [5, 5.5]$ 的窄带内，而 $q_{10}$ 在该处密度极稀薄，偶发落入该窄带的样本携带极大权重 $\exp(-10\cdot 5 + 50) = 1 \gg p$，导致二阶矩与方差急剧增大。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch10-4}]
@@ -111,7 +111,7 @@
 \end{align*}
 因 $L = \Theta(\log\varepsilon^{-1})$ 且 $2^{L+1} < 4\sqrt{2}\varepsilon^{-1} = o(\varepsilon^{-2})$，上式第一项占主导，精确给出 $C_{\mathrm{tot}} = O\bigl(\varepsilon^{-2}(\log\varepsilon)^2\bigr)$。
 
-\textbf{第三步：单层 MC 的 $\Omega(\varepsilon^{-3})$ 下界}。若仅在单层 $L$ 上用 $N$ 个独立样本估计 $\E[P_L]$（假设离散偏差确阶 $\Theta(2^{-L})$ 且方差 $\Var(P_L) \ge v_0 > 0$）：要使 $\mathrm{MSE} = (\E[P_L-P])^2 + \Var(P_L)/N \le \varepsilon^2$，偏差项迫使 $2^{-L} = O(\varepsilon)$ 即单样本成本 $C_L = 2^L = \Omega(\varepsilon^{-1})$，同时方差项迫使 $v_0/N \le \varepsilon^2$ 即样本数 $N = \Omega(\varepsilon^{-2})$。二者相乘，总成本必不低于 $N C_L = \Omega(\varepsilon^{-3})$。
+\textbf{第三步：单层 MC 的 $\Omega(\varepsilon^{-3})$ 下界}。考虑仅在单一层 $L$ 上用 $N$ 个独立样本估计 $\E[P_L]$ 的朴素 MC 估计量。由题设下界匹配条件 $|\E[P_L-P]| \ge c_0 2^{-L}$ 与 $\Var(P_L) \ge v_0 > 0$，要使 $\mathrm{MSE} = (\E[P_L-P])^2 + \Var(P_L)/N \le \varepsilon^2$，两项非负误差必须分别不超过 $\varepsilon^2$：偏差项迫使 $c_0 2^{-L} \le \varepsilon$，从而单样本成本 $C_L = 2^L \ge c_0\varepsilon^{-1} = \Omega(\varepsilon^{-1})$；方差项迫使 $v_0 / N \le \varepsilon^2$，从而样本数 $N \ge v_0\varepsilon^{-2} = \Omega(\varepsilon^{-2})$。二者相乘，总成本必不低于 $N C_L \ge c_0 v_0 \varepsilon^{-3} = \Omega(\varepsilon^{-3})$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch10-6}]
@@ -171,14 +171,15 @@ Ks = rbf(x_tr, x_te, sf_opt, ell_opt)
 mu_te = Ks.T @ alpha
 v = cho_solve((c, low), Ks)
 var_te = (sf_opt ** 2) - np.sum(Ks * v, axis=0)
+gap = float(sf_opt ** 2 - var_te[1])
 print(f"GP opt: sf={sf_opt:.3f} ell={ell_opt:.3f}")
 y_true0 = np.sin(0.8 * np.pi)
 print(f"x=0.4: mu={mu_te[0]:+.3f} (true={y_true0:+.3f}) "
       f"var={var_te[0]:.4f}")
 print(f"x=2.0: mu={mu_te[1]:+.3f} var={var_te[1]:.4f} "
-      f"(prior={sf_opt**2:.4f})")
+      f"prior={sf_opt**2:.4f} gap={gap:.2e}")
 assert abs(mu_te[0] - y_true0) < 0.15
-assert abs(var_te[1] - sf_opt ** 2) < 1e-4
+assert 0.0 < gap < 1e-9
 assert var_te[0] < 0.05
 \end{pythoncode}
 
@@ -191,7 +192,7 @@ d= 40 emp=0.1420 theory=0.1408
 d=100 emp=0.0073 theory=0.0074
 GP opt: sf=0.795 ell=0.240
 x=0.4: mu=+0.650 (true=+0.588) var=0.0042
-x=2.0: mu=-0.000 var=0.6318 (prior=0.6318)
+x=2.0: mu=-0.000 var=0.6318 prior=0.6318 gap=7.21e-11
 \end{verbatim}
-两项诊断结果与理论高度一致：(a) 在仅 $20\%$ 标准差偏差下，实测 $\mathrm{ESS}/N$ 从 $d=2$ 的 $90.67\%$ 沿理论指数曲线降至 $d=100$ 的 $0.73\%$（理论 $0.74\%$），直观警示了高维重要性采样与粒子滤波的退化风险；(b) 通过极大化对数边缘似然自动标定出 $\sigma_f = 0.795,\ \ell = 0.240$，在内插点 $x=0.4$ 处预测均值 $+0.650$ 紧贴含噪真值 $+0.588$ 且后验方差缩窄至 $0.0042$，而在远离观测区的外推点 $x=2.0$ 处后验均值平滑归零、后验方差精确恢复至先验方差 $0.6318$。
+两项诊断结果与理论高度一致：(a) 在仅 $20\%$ 标准差偏差下，实测 $\mathrm{ESS}/N$ 从 $d=2$ 的 $90.67\%$ 沿理论指数曲线降至 $d=100$ 的 $0.73\%$（理论 $0.74\%$），直观警示了高维重要性采样与粒子滤波的退化风险；(b) 通过极大化对数边缘似然自动标定出 $\sigma_f = 0.795,\ \ell = 0.240$，在内插点 $x=0.4$ 处预测均值 $+0.650$ 紧贴含噪真值 $+0.588$ 且后验方差缩窄至 $0.0042$；在远离观测区的外推点 $x=2.0$ 处，后验均值平滑趋近于 $0$，后验方差在 $4$ 位小数精度下高度逼近先验方差 $0.6318$，而因 RBF 核处处严格为正且 $K_y\succ 0$，二者仍存在严格正的微小差值 $k_*^T K_y^{-1} k_* = 7.21\times 10^{-11}$，仅在 $|x_*|\to\infty$ 时渐近收敛至先验方差。
 \end{solution}

@@ -174,7 +174,7 @@ print(f'min_eig={min_ev:.4f}, mean(phi)={np.mean(phi):.2e}')
 
 实测运行输出：
 \begin{itemize}[leftmargin=1.5em]
-  \item 收敛性与残差：\texttt{ok = True}，标量乘子 \texttt{c = 8.51e-17}（由归一化条件 $\int e^F = \int \det(I_2+\frac{1}{2}\Hess\varphi) = 1$ 自动归零），方程最大点态残差 $\max|\det(I_2+\frac{1}{2}\Hess\varphi)-e^F| = 4.77\times 10^{-14} \ll 10^{-12}$。
-  \item 正定性与规范化：全网格最小特征值 \texttt{min\_eig = 0.7148 > 0}，证明所得度规 $\omega_\varphi = \omega_0 + i\partial\dbar\varphi$ 处处严格正定（保持在 K\"ahler 锥内）；且均值 \texttt{mean(phi) = -1.08e-19}。数值实验直观印证了 Yau 定理中复 Monge--Amp\`ere 方程解的存在、唯一与正定保锥特性。
+  \item 收敛性与残差：\texttt{ok = True}，标量乘子 \texttt{c = 8.51e-17} 与归一化相容条件 $\int_{T^2} e^F = \int_{T^2}\det(I_2+\frac{1}{2}\Hess\varphi) = 1$ 相符，全部 $16\times 16$ 采样节点上的最大点态残差为 $\max|\det(I_2+\frac{1}{2}\Hess\varphi)-e^F| = 4.77\times 10^{-14} \ll 10^{-12}$。
+  \item 离散正定性与规范化：全部网格节点上的最小特征值为 \texttt{min\_eig = 0.7148 > 0}，离散均值 \texttt{mean(phi) = -1.08e-19}。这表明所求离散谱解在全部采样节点上满足正定性与零均值规范；若要严格导出连续解在全环面上处处正定，仍须补充 Fourier 截断误差与网格点间振荡界估计，且单初值 Newton 迭代本身并不检验解的唯一性——连续解的存在唯一性与全局 K\"ahler 保锥性质仍由定理~\ref{thm:ch18-calabi-yau} 的解析证明保证。
 \end{itemize}
 \end{solution}

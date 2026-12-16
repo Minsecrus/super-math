@@ -86,7 +86,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch20-6}]
-(a) 在无信号各向同性高斯模型中，定理~\ref{thm:ch20-double-descent} 预测的精确期望风险在欠参数区为 $\frac{p}{n-p-1}$、过参数区为 $\frac{n}{p-n-1}$。(b) 对线性可分二维数据，精确硬间隔 SVM 归结为凸二次规划 $\min \frac{1}{2}\|w\|_2^2$ s.t. $y_i x_i^T w \ge 1$，可用 \texttt{scipy.optimize.minimize}（SLSQP）求解并与逻辑回归梯度下降方向对比。自包含验证程序如下：
+(a) 在无信号各向同性高斯模型中，伪逆估计 $\widehat\theta=X^\dagger y$ 在欠参数区 $p<n$ 为普通最小二乘解，在过参数区 $p>n$ 为最小范数插值解，定理~\ref{thm:ch20-double-descent} 预测的精确期望风险分别为 $\frac{p}{n-p-1}$ 与 $\frac{n}{p-n-1}$。(b) 对线性可分二维数据，精确硬间隔 SVM 归结为凸二次规划 $\min \frac{1}{2}\|w\|_2^2$ s.t. $y_i x_i^T w \ge 1$，可用 \texttt{scipy.optimize.minimize}（SLSQP）求解，并与逻辑损失、指数损失及对数指数损失的固定步长离散梯度下降方向对比，同时在第 $2$ 步测量离散方向差异以区分题~\ref{ex:ch20-5} 的连续时间流同轨性与固定步长离散动力学。自包含验证程序如下：
 
 \begin{pythoncode}
 import numpy as np
@@ -95,7 +95,7 @@ from scipy.special import expit
 
 rng = np.random.default_rng(206)
 
-# (a) 无信号标准高斯设计 (n=40): 精确双下降期望公式核对
+# (a) 无信号高斯设计 (n=40): 伪逆估计双下降核对
 n = 40
 for p in (10, 30, 36, 44, 60, 120):
     risks = []
@@ -109,7 +109,7 @@ for p in (10, 30, 36, 44, 60, 120):
     print(f"p={p:3d}: emp={emp:6.2f} theory={thy:6.2f}")
     assert abs(emp - thy) / thy < 0.25
 
-# (b) 线性可分逻辑回归与对数指数梯度下降 -> 硬间隔 SVM 方向
+# (b) 逻辑、指数与对数指数离散 GD -> 硬间隔 SVM
 X_c = np.array([
     [1.0, 0.4], [0.6, 1.0], [2.6, 1.2], [1.4, 2.8],
     [-1.0, -0.4], [-0.6, -1.0], [-2.4, -0.8], [-1.8, -2.6]
@@ -128,32 +128,50 @@ assert res.success
 u_svm = res.x / np.linalg.norm(res.x)
 gam_star = float(np.min(y_c * (X_c @ u_svm)))
 
-w = np.zeros(2)
+# 1. 逻辑与指数损失固定步长 GD: ||w|| 按 O(log k) 增长
+w_l, w_e = np.zeros(2), np.zeros(2)
 for k in range(1, 5001):
-    # 原生逻辑损失梯度下降: ||w|| 仅按 O(log k) 缓慢增长
-    z = y_c * (X_c @ w)
-    w += 0.4 * (X_c.T @ (y_c * expit(-z)))
+    zl = y_c * (X_c @ w_l)
+    ze = y_c * (X_c @ w_e)
+    w_l += 0.4 * (X_c.T @ (y_c * expit(-zl)))
+    w_e += 0.05 * (X_c.T @ (y_c * np.exp(-ze)))
+    if k == 2:
+        ul2 = w_l / np.linalg.norm(w_l)
+        ue2 = w_e / np.linalg.norm(w_e)
     if k in (10, 200, 5000):
-        u_gd = w / np.linalg.norm(w)
+        nw = np.linalg.norm(w_l)
+        u_gd = w_l / nw
         cos_s = float(u_gd @ u_svm)
         m_gap = gam_star - float(np.min(y_c * (X_c @ u_gd)))
-        nw = np.linalg.norm(w)
         print(f"LogGD k={k:4d}: ||w||={nw:5.2f} "
               f"cos={cos_s:.5f} gap={m_gap:.4f}")
+ne = np.linalg.norm(w_e)
+u_e = w_e / ne
+cos_e = float(u_e @ u_svm)
+gap_e = gam_star - float(np.min(y_c * (X_c @ u_e)))
+print(f"ExpGD k=5000: ||w||={ne:5.2f} "
+      f"cos={cos_e:.5f} gap={gap_e:.4f}")
 
-# 对数指数损失梯度下降 (时间重参数化加速, 线性增长 ||w||)
+# 2. 对数指数损失离散 GD: 归一化梯度致 ||w|| 线性增长
 wg = np.zeros(2)
 for k in range(1, 301):
     z = -y_c * (X_c @ wg)
     a = np.exp(z - np.max(z))
     a /= np.sum(a)
     wg += 0.3 * (X_c.T @ (y_c * a))
-u_ge = wg / np.linalg.norm(wg)
+    if k == 2:
+        ug2 = wg / np.linalg.norm(wg)
+ng = np.linalg.norm(wg)
+u_ge = wg / ng
 cos_g = float(u_ge @ u_svm)
 gap_g = gam_star - float(np.min(y_c * (X_c @ u_ge)))
-print(f"LogExp k=300: ||w||={np.linalg.norm(wg):5.2f} "
+print(f"LogExp k=300: ||w||={ng:5.2f} "
       f"cos={cos_g:.6f} gap={gap_g:.5f}")
-assert cos_s > 0.995 and cos_g > 0.9999 and gap_g < 5e-3
+d_le = float(np.linalg.norm(ul2 - ue2))
+d_eg = float(np.linalg.norm(ue2 - ug2))
+print(f"Step-2 diff: log-exp={d_le:.4f} exp-lge={d_eg:.4f}")
+assert cos_s > 0.995 and cos_e > 0.995 and cos_g > 0.9999
+assert gap_g < 5e-3 and d_le > 1e-3 and d_eg > 1e-3
 \end{pythoncode}
 
 \textbf{实际运行输出与解读}：
@@ -167,7 +185,9 @@ p=120: emp=  0.50 theory=  0.51
 LogGD k=  10: ||w||= 3.52 cos=0.99116 gap=0.0388
 LogGD k= 200: ||w||= 5.61 cos=0.99417 gap=0.0301
 LogGD k=5000: ||w||= 8.60 cos=0.99617 gap=0.0234
+ExpGD k=5000: ||w||= 6.63 cos=0.99606 gap=0.0238
 LogExp k=300: ||w||=95.43 cos=0.999931 gap=0.00269
+Step-2 diff: log-exp=0.0054 exp-lge=0.0073
 \end{verbatim}
-实验结果双向印证了定理~\ref{thm:ch20-double-descent}、定理~\ref{thm:ch20-implicit-bias} 与题~\ref{ex:ch20-5}：(1) 在无信号高斯回归（$n=40$）中，最小范数插值经验风险紧贴理论公式（如 $p=10,30,60,120$ 实测 $0.35,3.39,2.11,0.50$ 对理论 $0.34,3.33,2.11,0.51$），在插值阈值两侧 $p=36,44$ 处升至 $12.44$ 与 $12.00$，精确呈现对称双下降峰；(2) 无显式正则的原生逻辑回归梯度下降在 $k=10,200,5000$ 步间权重范数仅按对数缓慢增长（$3.52\to 5.61\to 8.60$），与硬间隔 SVM 方向的余弦相似度单调升至 $0.99617$、间隔误差降至 $0.0234$；而采用题~\ref{ex:ch20-5} 对数指数损失（时间重参数化加速）仅 $300$ 步权重范数即线性推进至 $95.43$，余弦相似度达 $0.999931$、间隔误差降至 $0.00269$。
+实验结果从两方面印证了定理~\ref{thm:ch20-double-descent}、定理~\ref{thm:ch20-implicit-bias} 与题~\ref{ex:ch20-5}：(1) 在无信号高斯回归（$n=40$）中，伪逆估计 $\widehat\theta=X^\dagger y$ 在欠参数普通最小二乘区（$p=10,30$）与过参数最小范数插值区（$p=60,120$）的经验风险紧贴理论公式（实测 $0.35,3.39,2.11,0.50$ 对理论 $0.34,3.33,2.11,0.51$），在插值阈值 $p=40$ 两侧 $p=36,44$ 处攀升至 $12.44$ 与 $12.00$，与理论双侧非对称尖峰 $12.00$ 和 $13.33$ 相吻合；(2) 无显式正则的逻辑损失与指数损失固定步长梯度下降在 $5000$ 步内权重范数均仅按对数缓慢增长（逻辑损失由 $3.52\to 5.61\to 8.60$，指数损失达 $6.63$），与硬间隔 SVM 方向的余弦相似度分别升至 $0.99617$ 与 $0.99606$、间隔误差降至 $0.0234$ 与 $0.0238$；而对数指数损失经软最大归一化梯度仅 $300$ 步即令权重范数线性推进至 $95.43$、余弦相似度达 $0.999931$、间隔误差降至 $0.00269$。同时，第 $2$ 步的方向欧氏差（逻辑与指数间 $0.0054$、指数与对数指数间 $0.0073$）清晰表明：逻辑损失与指数损失在有限 $w$ 处梯度并不共线（仅在大间隔区渐近一致），且题~\ref{ex:ch20-5} 的连续时间流时间重参数化同轨性并不直接保持于固定步长离散梯度下降，三者是在不同的离散轨迹上共同渐近收敛于同一最大间隔方向 $u^*$。
 \end{solution}

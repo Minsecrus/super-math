@@ -315,7 +315,13 @@ $$
 Alexandrov 空间 $\mathrm{CBB}(k)$ 刻画了截面曲率下界在 $d_{\mathrm{GH}}$ 极限下的稳定性；但对推论 7.12 中的 Ricci 曲率下界流形族，极限空间一般不再满足截面曲率比较。如何以纯度量测度语言刻画“$\operatorname{Ric} \ge K$ 且维数 $\le N$”，并使其在极限下稳定？答案来自最优传输（参见卷六·第 17 章）与熵泛函的凸性。
 
 > [!NOTE] 定义 7.14（度量测度空间与 2-Wasserstein 空间）
-> 三元组 $(X, d, \mathfrak{m})$ 称为**度量测度空间**（metric measure space），若 $(X, d)$ 为紧测地空间（或完备可分固有测地空间），$\mathfrak{m}$ 为 $X$ 上的 Borel 概率测度（一般情形为局部有限 Radon 测度）。记 $\mathcal{P}(X)$ 为 $X$ 上全体 Borel 概率测度。对 $\mu_0, \mu_1 \in \mathcal{P}(X)$，定义**2-Wasserstein 距离**为
+> 三元组 $(X, d, \mathfrak{m})$ 称为**度量测度空间**（metric measure space），若 $(X, d)$ 为完备可分固有测地空间（特别包括紧测地空间），$\mathfrak{m}$ 为 $X$ 上的非零局部有限 Borel 测度（在紧情形常归一化为概率测度）。记 $\mathcal{P}(X)$ 为 $X$ 上全体 Borel 概率测度；固定任一基点 $x_0 \in X$，定义**有限二阶矩概率测度空间**
+>
+> $$
+> \mathcal{P}_2(X) \coloneqq \left\{\mu \in \mathcal{P}(X) : \int_X d(x, x_0)^2\,\mathrm{d}\mu(x) < \infty\right\},
+> $$
+>
+> 由三角不等式知该定义与基点 $x_0$ 的选取无关。对任意 $\mu_0, \mu_1 \in \mathcal{P}_2(X)$，定义**2-Wasserstein 距离**为
 >
 > $$
 > W_2(\mu_0, \mu_1)
@@ -325,10 +331,10 @@ Alexandrov 空间 $\mathrm{CBB}(k)$ 刻画了截面曲率下界在 $d_{\mathrm{G
 >
 > 其中 $\Pi(\mu_0,\mu_1)$ 为全体边际分别为 $\mu_0, \mu_1$ 的耦合（传输计划）$\pi \in \mathcal{P}(X \times X)$。
 
-当 $(X, d)$ 紧时，记 $\mathcal{P}_2(X) \coloneqq (\mathcal{P}(X), W_2)$，其拓扑恰为弱-$*$ 拓扑，且 $\mathcal{P}_2(X)$ 本身仍是紧测地空间：记 $\Gamma$ 为 $X$ 上全体常速极小测地线 $\gamma\colon [0,1]\to X$ 组成的紧空间，$e_t(\gamma) \coloneqq \gamma(t)$ 为求值映射。任一 $\mathcal{P}_2(X)$ 中的常速极小测地线 $\{\mu_t\}_{t\in[0,1]}$ 均可表示为**位移插值**（displacement interpolation）：存在 $\Gamma$ 上的概率测度 $\Pi$（**最优动态传输计划**），使得 $(e_0, e_1)_*\Pi$ 达到 (7.7) 的最小值，且 $\mu_t = (e_t)_*\Pi$。在光滑紧黎曼流形上，若 $\mu_0 \ll \mathrm{d}\operatorname{Vol}_g$，则由 Brenier–McCann 定理，最优传输由某个 $(d^2/2)$-凹势函数 $\varphi$ 的梯度映射 $F_t(x) = \exp_x(-t\nabla\varphi(x))$ 唯一实现，即 $\mu_t = (F_t)_*\mu_0$（在欧氏情形下，本节的 $(d^2/2)$-凹势 $\varphi$ 与卷六·第 17 章的凸势 $\phi$ 满足 $\phi(x)=\frac{1}{2}|x|^2-\varphi(x)$）。
+在 $\mathcal{P}_2(X)$ 上，$W_2$ 处处有限并赋予 $\mathcal{P}_2(X)$ 完备可分测地空间结构；特别当 $(X, d)$ 紧致时，所有 Borel 概率测度自动具有有限二阶矩，从而 $\mathcal{P}_2(X) = \mathcal{P}(X)$，其 $W_2$-拓扑恰为弱-$*$ 拓扑，且 $(\mathcal{P}_2(X), W_2)$ 本身仍是紧测地空间。记 $\Gamma$ 为 $X$ 上全体常速极小测地线 $\gamma\colon [0,1]\to X$ 组成的空间，$e_t(\gamma) \coloneqq \gamma(t)$ 为求值映射。任一 $\mathcal{P}_2(X)$ 中的常速极小测地线 $\{\mu_t\}_{t\in[0,1]}$ 均可表示为**位移插值**（displacement interpolation）：存在 $\Gamma$ 上的概率测度 $\Pi$（**最优动态传输计划**），使得 $(e_0, e_1)_*\Pi$ 达到 (7.7) 的最小值，且 $\mu_t = (e_t)_*\Pi$。在完备光滑黎曼流形上，若 $\mu_0, \mu_1 \in \mathcal{P}_2(M)$ 且 $\mu_0 \ll \mathrm{d}\operatorname{Vol}_g$，则由 Brenier–McCann 定理，最优传输由某个 $(d^2/2)$-凹势函数 $\varphi$ 的梯度映射 $F_t(x) = \exp_x(-t\nabla\varphi(x))$ 唯一实现，即 $\mu_t = (F_t)_*\mu_0$（在欧氏情形下，本节的 $(d^2/2)$-凹势 $\varphi$ 与卷六·第 17 章的凸势 $\phi$ 满足 $\phi(x)=\frac{1}{2}|x|^2-\varphi(x)$）。
 
 > [!NOTE] 定义 7.15（Boltzmann 熵与 $\mathrm{CD}(K,\infty)$ 条件）
-> 设 $(X, d, \mathfrak{m})$ 为紧度量测度空间。对 $\mu \in \mathcal{P}_2(X)$ 作 Lebesgue 分解 $\mu = \rho\mathfrak{m} + \mu^s$，定义**相对 Boltzmann 熵泛函**
+> 设 $(X, d, \mathfrak{m})$ 为度量测度空间。对 $\mu \in \mathcal{P}_2(X)$ 作 Lebesgue 分解 $\mu = \rho\mathfrak{m} + \mu^s$；当 $\mu \ll \mathfrak{m}$ 且负部 $(\rho\ln\rho)_-$ 关于 $\mathfrak{m}$ 可积时，例如当 $\mu$ 具紧支集或 $\mathfrak{m}(X) < \infty$ 时，定义**相对 Boltzmann 熵泛函**
 >
 > $$
 > \operatorname{Ent}_{\mathfrak{m}}(\mu)
@@ -338,7 +344,7 @@ Alexandrov 空间 $\mathrm{CBB}(k)$ 刻画了截面曲率下界在 $d_{\mathrm{G
 > \end{cases}
 > $$
 >
-> 给定 $K \in {\mathbb{R}}$，称 $(X, d, \mathfrak{m})$ 满足**综合曲率-维数条件 $\mathrm{CD}(K, \infty)$**，若对任意满足 $\operatorname{Ent}_{\mathfrak{m}}(\mu_0), \operatorname{Ent}_{\mathfrak{m}}(\mu_1) < \infty$ 的 $\mu_0, \mu_1 \in \mathcal{P}_2(X)$，均存在连接 $\mu_0, \mu_1$ 的 $W_2$-测地线 $\{\mu_t\}_{t\in[0,1]}$ 满足**$K$-位移凸性**：
+> 给定 $K \in {\mathbb{R}}$，称 $(X, d, \mathfrak{m})$ 满足**综合曲率-维数条件 $\mathrm{CD}(K, \infty)$**，若对任意紧支集且满足 $\operatorname{Ent}_{\mathfrak{m}}(\mu_0), \operatorname{Ent}_{\mathfrak{m}}(\mu_1) < \infty$ 的概率测度 $\mu_0, \mu_1 \in \mathcal{P}_2(X)$，均存在连接 $\mu_0, \mu_1$ 的 $W_2$-测地线 $\{\mu_t\}_{t\in[0,1]}$ 满足**$K$-位移凸性**：
 >
 > $$
 > \operatorname{Ent}_{\mathfrak{m}}(\mu_t)
@@ -346,6 +352,8 @@ Alexandrov 空间 $\mathrm{CBB}(k)$ 刻画了截面曲率下界在 $d_{\mathrm{G
 >   + t\operatorname{Ent}_{\mathfrak{m}}(\mu_1)
 >   - \frac{K}{2}t(1-t)W_2(\mu_0,\mu_1)^2. \tag{7.8}
 > $$
+>
+> 在紧空间或 $\mathfrak{m}$ 满足二次指数体积增长控制 $\int_X e^{-c\,d(x,x_0)^2}\mathrm{d}\mathfrak{m} < \infty$ 的情形下，该条件自动推广至全体有限熵测度 $\mu_0, \mu_1 \in \mathcal{P}_2(X)$。
 
 为了同时编码“维数上界 $\le N$”（从而推导有限维 Bishop–Gromov 与 Bonnet–Myers 定理），需要将 Boltzmann 熵替换为有限维 Rényi 熵泛函，并引入常曲率模型空间的体积变形系数。
 
@@ -370,7 +378,7 @@ Alexandrov 空间 $\mathrm{CBB}(k)$ 刻画了截面曲率下界在 $d_{\mathrm{G
 > \coloneqq t^{1/N}\bigl(\sigma^{(t)}_{K,N-1}(\theta)\bigr)^{1-1/N}.
 > $$
 >
-> 对每个 $N' \ge N$，定义**Rényi 熵泛函** $\mathcal{S}_{N'}(\mu|\mathfrak{m}) \coloneqq -\int_X \rho^{1-1/N'}\,\mathrm{d}\mathfrak{m}$（其中 $\mu = \rho\mathfrak{m} + \mu^s$）。称 $(X, d, \mathfrak{m})$ 满足**$\mathrm{CD}(K, N)$ 条件**，若对任意绝对连续测度 $\mu_0 = \rho_0\mathfrak{m},\, \mu_1 = \rho_1\mathfrak{m} \in \mathcal{P}_2(X)$，存在最优动态传输计划 $\Pi$（令 $\pi = (e_0,e_1)_*\Pi,\,\mu_t = (e_t)_*\Pi$），使得对一切 $N' \ge N$ 与 $t \in [0,1]$ 成立：
+> 对每个 $N' \ge N$ 以及紧支集测度 $\mu = \rho\mathfrak{m} + \mu^s \in \mathcal{P}_2(X)$，定义有限值的**Rényi 熵泛函** $\mathcal{S}_{N'}(\mu|\mathfrak{m}) \coloneqq -\int_X \rho^{1-1/N'}\,\mathrm{d}\mathfrak{m}$，由 Hölder 不等式恒有 $-\mathfrak{m}(\operatorname{supp}\mu)^{1/N'} \le \mathcal{S}_{N'}(\mu|\mathfrak{m}) \le 0$。称 $(X, d, \mathfrak{m})$ 满足**$\mathrm{CD}(K, N)$ 条件**，若对任意紧支集绝对连续测度 $\mu_0 = \rho_0\mathfrak{m},\, \mu_1 = \rho_1\mathfrak{m} \in \mathcal{P}_2(X)$，存在最优动态传输计划 $\Pi$（令 $\pi = (e_0,e_1)_*\Pi,\,\mu_t = (e_t)_*\Pi$），使得对一切 $N' \ge N$ 与 $t \in [0,1]$ 成立：
 >
 > $$
 > \begin{aligned}
@@ -495,13 +503,20 @@ $$
 > [!IMPORTANT] 定理 7.20（Brunn–Minkowski 不等式、混合体积与 Steiner 公式）
 > 记 $\mathcal{K}^n$ 为 ${\mathbb{R}}^n$ 中全体非空紧凸体，$A + B \coloneqq \{a+b : a\in A, b\in B\}$ 为 Minkowski 和。
 >
-> 1. **Brunn–Minkowski 不等式**：对任意非空紧集 $A, B \subset {\mathbb{R}}^n$，恒有
+> 1. **Brunn–Minkowski 不等式**：对任意非空紧集 $A, B \subset {\mathbb{R}}^n$，或更一般地对任意使 $A + B$ 可测的非空可测集，恒有
 >
 > $$
-> \operatorname{Vol}_n(A + B)^{1/n} \ge \operatorname{Vol}_n(A)^{1/n} + \operatorname{Vol}_n(B)^{1/n}, \tag{7.13}
+> \operatorname{Vol}_n(A + B)^{1/n} \ge \operatorname{Vol}_n(A)^{1/n} + \operatorname{Vol}_n(B)^{1/n}. \tag{7.13}
 > $$
 >
->   当 $\operatorname{Vol}_n(A), \operatorname{Vol}_n(B) > 0$ 时等号成立当且仅当 $A, B$ 在差零测集意义下为位似凸体（$B = \lambda A + v$）。直接取 $B = \varepsilon B_1^n$ 并令 $\varepsilon \to 0^+$，立得**欧氏等周不等式** $\operatorname{Area}(\partial A) \ge n\,\alpha_n^{1/n}\operatorname{Vol}_n(A)^{(n-1)/n}$（$\alpha_k \coloneqq \operatorname{Vol}_k(B_1^k)$）。同时，等价形式 $\operatorname{Vol}_n((1-t)A+tB)^{1/n} \ge (1-t)\operatorname{Vol}_n(A)^{1/n} + t\operatorname{Vol}_n(B)^{1/n}$ 正是欧氏空间满足 $\mathrm{CD}(0,n)$ 条件 (7.9) 的几何源头。
+>   当 $\operatorname{Vol}_n(A), \operatorname{Vol}_n(B) > 0$ 时，对紧集 $A, B$，等号成立当且仅当 $A, B$ 本身严格为位似凸体，即存在 $\lambda > 0$ 与 $v \in {\mathbb{R}}^n$ 使 $B = \lambda A + v$；对一般可测集，等号成立当且仅当存在位似凸体 $K_A, K_B \in \mathcal{K}^n$ 满足 $A \subseteq K_A$、$B \subseteq K_B$ 且 $\operatorname{Vol}_n(K_A \setminus A) = \operatorname{Vol}_n(K_B \setminus B) = 0$，即只能从位似凸体中删去零测集，而不能在凸体外增添哪怕单个孤立点。取 $B = \varepsilon B_1^n$ 并令 $\varepsilon \to 0^+$，立即给出外 Minkowski 容度的下界：
+>
+> $$
+> \liminf_{\varepsilon \to 0^+} \frac{\operatorname{Vol}_n(A + \varepsilon B_1^n) - \operatorname{Vol}_n(A)}{\varepsilon}
+>     \ge n\,\alpha_n^{1/n}\operatorname{Vol}_n(A)^{(n-1)/n},
+> $$
+>
+>   其中 $\alpha_k \coloneqq \operatorname{Vol}_k(B_1^k)$；当 $A$ 为凸体或具光滑、分片光滑边界的紧致区域时，左端外 Minkowski 容度恰等于边界面积 $\operatorname{Area}(\partial A)$，由此得到经典的**欧氏等周不等式** $\operatorname{Area}(\partial A) \ge n\,\alpha_n^{1/n}\operatorname{Vol}_n(A)^{(n-1)/n}$。同时，等价形式 $\operatorname{Vol}_n((1-t)A+tB)^{1/n} \ge (1-t)\operatorname{Vol}_n(A)^{1/n} + t\operatorname{Vol}_n(B)^{1/n}$ 正是欧氏空间满足 $\mathrm{CD}(0,n)$ 条件 (7.9) 的几何源头。
 > 2. **混合体积与 Steiner 公式**：对 $K_1,\dots,K_m \in \mathcal{K}^n$ 与 $\lambda_1,\dots,\lambda_m \ge 0$，体积展开为 $n$ 次齐次多项式
 >
 > $$
@@ -544,14 +559,14 @@ $$
 最后，用欧氏刚体群 $\mathrm{ISO}(n)$ 的不变测度对几何相交数求平均，可得连接度量几何、凸几何与调和分析的积分几何核心定理。
 
 > [!IMPORTANT] 定理 7.22（积分几何：Crofton 公式、Hadwiger 赋值定理与 Radon 变换）
-> 1. **Crofton 公式**：在 ${\mathbb{R}}^2$ 上用 $(\theta, p) \in [0,\pi)\times{\mathbb{R}}$ 参数化仿射直线 $L(\theta, p) = \{x\cos\theta + y\sin\theta = p\}$，其刚体不变测度为 $\mathrm{d} L = \mathrm{d} p\,\mathrm{d}\theta$。对任意可求长曲线 $\gamma \subset {\mathbb{R}}^2$，记交点数 $n_\gamma(L) \coloneqq \#(\gamma \cap L)$，则
+> 1. **Crofton 公式**：在 ${\mathbb{R}}^2$ 上用 $(\theta, p) \in [0,\pi)\times{\mathbb{R}}$ 参数化仿射直线 $L(\theta, p) = \{x\cos\theta + y\sin\theta = p\}$，其刚体不变测度为 $\mathrm{d} L = \mathrm{d} p\,\mathrm{d}\theta$。对任意可求长参数曲线 $\gamma\colon [a, b] \to {\mathbb{R}}^2$，记计重数的交点数 $n_\gamma(L) \coloneqq \#\{t \in [a, b] : \gamma(t) \in L\}$，则
 >
 > $$
 > \operatorname{Length}(\gamma) = \frac{1}{2}\int_0^\pi\int_{-\infty}^\infty
 >       n_\gamma\bigl(L(\theta, p)\bigr)\,\mathrm{d} p\,\mathrm{d}\theta.
 > $$
 >
->   高维推广中，关于仿射 $(n-k)$-平面的刚体不变测度积分交点/相交示性数即可精确重构第 $k$ 内蕴体积 $V_k$。
+>   特别当 $\gamma$ 为简单可求长曲线时，$n_\gamma(L)$ 即像集交点数 $\#(\gamma([a,b]) \cap L)$，左端亦等于一维 Hausdorff 测度 $\mathcal{H}^1(\gamma([a,b]))$。高维推广中，关于仿射 $(n-k)$-平面的刚体不变测度积分交点/相交示性数即可精确重构第 $k$ 内蕴体积 $V_k$。
 > 2. **Hadwiger 赋值定理**：称泛函 $\mu\colon \mathcal{K}^n \to {\mathbb{R}}$ 为**赋值**（valuation），若对一切满足 $K\cup L \in \mathcal{K}^n$ 的凸体成立有限可加律 $\mu(K\cup L) + \mu(K\cap L) = \mu(K) + \mu(L)$（含 $\mu(\emptyset)=0$）。则任意关于 Hausdorff 度量连续且在欧氏刚体群 $\mathrm{ISO}(n)$ 下不变的赋值 $\mu$，必唯一表示为 $(n+1)$ 个内蕴体积 (7.14) 的线性组合：
 >
 > $$
@@ -589,7 +604,7 @@ $$
 > }
 >
 >
-> 需要警惕的是，单纯的 $\mathrm{CD}(K,N)$ 允许**非黎曼的 Finsler 空间**：例如赋以 $\ell_\infty$ 范数的欧氏空间 $({\mathbb{R}}^n, \|\cdot\|_\infty, \mathcal{L}^n)$ 满足 $\mathrm{CD}(0, n)$（因为平行平移仍是最优传输且体积元为常数），但其度量并不由内积诱导，Cheeger 能量并非二次型。为在非光滑世界精确分离出“无穷小 Hilbert 型”的广义黎曼空间，现代理论在 $\mathrm{CD}(K,N)$ 上追加**无穷小 Hilbert 条件**（即 Sobolev 空间 $W^{1,2}(X,d,\mathfrak{m})$ 是 Hilbert 空间），从而定义**$\mathrm{RCD}(K,N)$ 空间**；在此框架下，Cheeger–Gromoll 分裂定理与光滑 Ricci 极限空间的结构理论得以完整重建。
+> 需要警惕的是，单纯的 $\mathrm{CD}(K,N)$ 允许**非黎曼的 Finsler 空间**：例如赋以 $\ell_\infty$ 范数的欧氏空间 $({\mathbb{R}}^n, \|\cdot\|_\infty, \mathcal{L}^n)$ 亦满足 $\mathrm{CD}(0, n)$——事实上，对任意严格凸范数 $\|\cdot\|_p$（$1 < p < \infty$），最优传输均沿仿射直线进行，由线性空间中的 Brunn–Minkowski 与 Borell–Brascamp–Lieb 不等式可推出 $({\mathbb{R}}^n, \|\cdot\|_p, \mathcal{L}^n)$ 满足 $\mathrm{CD}(0, n)$，令 $p \to \infty$ 并借助直线最优传输计划的弱极限与 $\mathrm{CD}(0, n)$ 的稳定性，立知 $({\mathbb{R}}^n, \|\cdot\|_\infty, \mathcal{L}^n)$ 同样满足 $\mathrm{CD}(0, n)$；但其度量并不由内积诱导，Cheeger 能量并非二次型。为在非光滑世界精确分离出“无穷小 Hilbert 型”的广义黎曼空间，现代理论在 $\mathrm{CD}(K,N)$ 上追加**无穷小 Hilbert 条件**（即 Sobolev 空间 $W^{1,2}(X,d,\mathfrak{m})$ 是 Hilbert 空间），从而定义**$\mathrm{RCD}(K,N)$ 空间**；在此框架下，Cheeger–Gromoll 分裂定理与光滑 Ricci 极限空间的结构理论得以完整重建。
 
 ## 7.4 几何镜像：Gromov–Hausdorff 塌缩与 $\mathrm{CAT}(0)$ 比较检验
 

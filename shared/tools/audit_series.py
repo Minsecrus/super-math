@@ -11,9 +11,9 @@ from urllib.parse import unquote
 import pymupdf as pdf
 
 if __package__:
-    from .build_book import exercise_heading
+    from .build_book import collect_exercise_boxes, collect_solution_boxes, exercise_heading
 else:
-    from build_book import exercise_heading
+    from build_book import collect_exercise_boxes, collect_solution_boxes, exercise_heading
 
 ROOT = Path(__file__).resolve().parents[2]
 COUNTS = (18, 21, 20, 20, 20, 20)
@@ -141,8 +141,31 @@ def main():
         expected = [front + sum(main_pages[:i]) + 1 for i in range(6)]
         require(roots == expected, f"Volume bookmarks {roots} vs {expected}")
         status = check_links(book) + check_links(answers, book)
-        require(status["remote"] == sum(c["remote"] for c in counters), "Lost answer links")
-        print(f"Omnibus {len(book)}+{len(answers)} {dict(status)}")
+        require(status["remote"] >= sum(c["remote"] for c in counters), "Lost answer links")
+        # Verify every single one of the 714 solutions has a back-link landing on its exact exercise page.
+        vol_ex_boxes = []
+        vol_sol_boxes = []
+        for d in volumes:
+            m_pdf, = [f for f in d.glob("*.pdf") if "_" not in f.name]
+            s_pdf = d / (m_pdf.stem + "_习题全解.pdf")
+            with pdf.open(m_pdf) as md, pdf.open(s_pdf) as sd:
+                vol_ex_boxes.append(collect_exercise_boxes(md))
+                vol_sol_boxes.append(collect_solution_boxes(sd))
+        total_pairs = sum(len(b) for b in vol_ex_boxes)
+        require(total_pairs == sum(COUNTS) * 6, f"Expected {sum(COUNTS)*6} exercise boxes, got {total_pairs}")
+        for vi, (ex_b, sol_b) in enumerate(zip(vol_ex_boxes, vol_sol_boxes)):
+            m_off = front + sum(main_pages[:vi])
+            s_off = 1 + sum(sol_pages[:vi])
+            for ck, (sol_pg, sol_rect) in sol_b.items():
+                ex_pg, _ = ex_b[ck]
+                matches = [
+                    lk for lk in answers[s_off + sol_pg].get_links()
+                    if lk["kind"] == pdf.LINK_GOTOR
+                    and lk["page"] == m_off + ex_pg
+                    and lk["from"].intersects(sol_rect)
+                ]
+                require(len(matches) == 1, f"Solutions omnibus back-link mismatch vol{vi+1} {ck}")
+        print(f"Omnibus {len(book)}+{len(answers)} {dict(status)} · {total_pairs} exact back-links")
         if args.combined:
             with pdf.open(args.combined) as combined:
                 require(len(combined) == len(book) + sum(sol_pages), "Combined page count")
@@ -162,9 +185,28 @@ def main():
                                and link["from"].intersects(box)]
                     require(len(matches) == 1 and abs(matches[0]["to"] - key[3]["to"]) < 0.5,
                             f"Wrong answer link p.{item[2]} → {key[1]} p.{key[2]}")
-                require(merged["internal"] == status["internal"] + status["remote"] + len(keys),
+                for vi, (ex_b, sol_b) in enumerate(zip(vol_ex_boxes, vol_sol_boxes)):
+                    m_off = front + sum(main_pages[:vi])
+                    s_off = len(book) + sum(sol_pages[:vi])
+                    for ck, (ex_pg, ex_rect) in ex_b.items():
+                        sol_pg, sol_rect = sol_b[ck]
+                        fwd = [
+                            lk for lk in combined[m_off + ex_pg].get_links()
+                            if lk["kind"] == pdf.LINK_GOTO
+                            and lk["page"] == s_off + sol_pg
+                            and lk["from"].intersects(ex_rect)
+                        ]
+                        bwd = [
+                            lk for lk in combined[s_off + sol_pg].get_links()
+                            if lk["kind"] == pdf.LINK_GOTO
+                            and lk["page"] == m_off + ex_pg
+                            and lk["from"].intersects(sol_rect)
+                        ]
+                        require(len(fwd) == 1 and len(bwd) == 1,
+                                f"Combined bidirectional exercise link mismatch vol{vi+1} {ck}")
+                require(merged["internal"] == status["internal"] + status["remote"] + len(keys) + total_pairs,
                         "Link count changed when combining editions")
-                print(f"Combined {len(combined)} {dict(merged)} · {len(keys)} exercise links")
+                print(f"Combined {len(combined)} {dict(merged)} · {len(keys)} chapter + {total_pairs} bidirectional exercise links")
 
 
 if __name__ == "__main__":

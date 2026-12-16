@@ -10,7 +10,7 @@
 \]
 因为映射 $\langle M,w\rangle\mapsto 1^n$ 可计算（反之亦然），若 $U_{\mathrm{HALT}}$ 可判定则 $\mathrm{HALT}_{\mathrm{TM}}$ 可判定，故 $U_{\mathrm{HALT}}\notin\mathsf{R}$。
 
-然而 $U_{\mathrm{HALT}}\in\cPpoly$。事实上\emph{任何}一元语言 $U\subseteq\{1\}^*$ 都属于 $\cPpoly$：对每个输入长度 $n\ge 1$，若 $1^n\in U$，则令电路 $C_n$ 为常值逻辑与门 $x_1\land x_2\land\cdots\land x_n$（仅在全 $1$ 串上输出 $1$，规模 $n-1$）；若 $1^n\notin U$，则令 $C_n$ 为恒输出 $0$ 的单门电路（规模 $1$）。因为非一致电路定义只要求每个长度 $n$ \emph{存在}小电路 $C_n$，不要求存在统一算法由 $n$ 生成 $C_n$，于是电路族本身充当了无穷多不可计算建议位。反之，由时间层级定理存在可判定却需超多项式电路（甚至结合 Shannon 计数在对角化中于 $\mathsf{EXPSPACE}$ 构造显式高复杂度可判定语言）的语言，故 $\mathsf{R}$ 与 $\cPpoly$ 互不包含。
+然而 $U_{\mathrm{HALT}}\in\cPpoly$。事实上\emph{任何}一元语言 $U\subseteq\{1\}^*$ 都属于 $\cPpoly$：对每个输入长度 $n\ge 1$，若 $1^n\in U$，则令电路 $C_n$ 为常值逻辑与门 $x_1\land x_2\land\cdots\land x_n$（仅在全 $1$ 串上输出 $1$，规模 $n-1$）；若 $1^n\notin U$，则令 $C_n$ 为恒输出 $0$ 的单门电路（规模 $1$）。因为非一致电路定义只要求每个长度 $n$ \emph{存在}小电路 $C_n$，不要求存在统一算法由 $n$ 生成 $C_n$，于是电路族本身充当了无穷多不可计算建议位。反之，为证存在属于 $\mathsf{R}\setminus\cPpoly$ 的语言，仅凭一致时间层级定理无法直接导出非一致电路下界，但可借助定理~\ref{thm:ch13-shannon} 的 Shannon 计数下界构造显式可判定语言 $L_{\mathrm{hard}}$：对每个长度 $n<9$ 规定拒绝一切输入；对每个 $n\ge 9$，按字典序遍历全部 $2^{2^n}$ 张 $n$ 元布尔函数真值表，并逐一枚举规模不超过 $\lfloor 2^n/(4n)\rfloor$ 的全部二元扇入布尔电路以检验该真值表是否可被计算。由定理~\ref{thm:ch13-shannon} 必存在无法被上述小电路计算的函数，取字典序首个此类函数记作 $f_n^*$，并规定 $x\in L_{\mathrm{hard}}\iff f_{|x|}^*(x)=1$。该穷举过程对任意输入 $x$ 均在有限步内停机且仅耗 $O(2^{|x|})$ 工作空间，故 $L_{\mathrm{hard}}\in\mathsf{EXPSPACE}\subseteq\mathsf{R}$；另一方面，$L_{\mathrm{hard}}$ 在一切长度 $n\ge 9$ 上均需规模严格大于 $2^n/(4n)$ 的电路，从而 $L_{\mathrm{hard}}\notin\cPpoly$。由此 $\mathsf{R}$ 与 $\cPpoly$ 互不包含。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch13-2}]
@@ -40,7 +40,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch13-5}]
-\textbf{深度 $2$ 计算 $\mathrm{PARITY}_n$ 的精确下界}：先设 $D = T_1\lor T_2\lor\cdots\lor T_m$ 是计算 $\mathrm{PARITY}_n$ 的 DNF，每个项 $T_j$ 是若干文字的合取。若某项 $T_j$ 宽度严格小于 $n$，则至少缺失某个变元 $x_i$；任取满足 $T_j$ 的赋值 $a$，将 $a$ 的第 $i$ 位翻转得 $a'$，则 $a'$ 仍满足 $T_j$ 从而 $D(a)=D(a')=1$，但 $\mathrm{PARITY}_n(a)\neq\mathrm{PARITY}_n(a')$，矛盾。故每项 $T_j$ 必须包含全部 $n$ 个变元（宽度恰为 $n$），因此每项至多仅被唯一的真值赋值满足。由于 $\mathrm{PARITY}_n^{-1}(1)$ 恰有 $2^{n-1}$ 个输入，DNF 至少需 $2^{n-1}$ 个项。对 CNF，考察 $\neg\mathrm{PARITY}_n$ 经 De Morgan 律化为计算奇偶取反的 DNF，同理每子句宽 $n$ 且至少需 $2^{n-1}$ 个子句。
+\textbf{深度 $2$ 计算 $\mathrm{PARITY}_n$ 的精确下界}：先设 $D = T_1\lor T_2\lor\cdots\lor T_m$ 是计算 $\mathrm{PARITY}_n$ 的任意 DNF，每个项 $T_j$ 是若干文字的合取。若某项 $T_j$ 同时包含某变元的互补文字 $x_i$ 与 $\neg x_i$，则 $T_j$ 恒假且不覆盖任何真值赋值，删去该项不改变 $D$ 所计算的函数。对其余可满足的合取项 $T_j$，设其至少缺失某个变元 $x_i$：因 $T_j$ 可满足，必存在使 $T_j$ 为真的赋值 $a\in\{0,1\}^n$；将 $a$ 的第 $i$ 位翻转得 $a'$，由于 $x_i$ 未在 $T_j$ 中出现，$a'$ 仍满足 $T_j$ 从而 $D(a)=D(a')=1$，但 $\mathrm{PARITY}_n(a)\neq\mathrm{PARITY}_n(a')$，矛盾。故每个可满足项 $T_j$ 均须包含全部 $n$ 个变元且不含互补文字，去重化简后宽度恰为 $n$，并恰好仅被唯一的真值赋值满足；而恒假项覆盖 $0$ 个赋值。由于 $\mathrm{PARITY}_n^{-1}(1)$ 恰有 $2^{n-1}$ 个输入，DNF 至少需 $2^{n-1}$ 个可满足项，总项数亦不少于 $2^{n-1}$。对计算 $\mathrm{PARITY}_n$ 的任意 CNF，取否定并经 De Morgan 律化为计算 $\neg\mathrm{PARITY}_n$ 的 DNF，其中恒真子句化为恒假合取项、非恒真子句化为可满足合取项，同理每个非恒真子句必包含全部 $n$ 个变元、化简去重后宽度恰为 $n$，且总子句数至少为 $2^{n-1}$。
 
 \textbf{从判定电路到见证电路的自归约构造}：设 $C_m$ 为判定长度至多 $m$ 的 $\mathrm{SAT}$ 实例的布尔电路（规模 $p(m)$）。对含 $n$ 个待定变元 $v_1,\dots,v_n$ 的公式 $\phi(u,v)$，串联 $n$ 级电路块：第 $j$ 级接收前缀 $(v_1,\dots,v_{j-1})$，将当前已定比特与 $v_j=1$ 硬连线代入公式 $\phi(u,\cdot)$（用常数大小的布尔门替换固定文字），送入电路 $C_m$ 输出一位比特，直接作为 $v_j$ 的取值并传入后续各级。总电路规模为 $n\cdot(p(m)+O(|\phi|))=\poly(|\phi|)$；按 $j=1,\dots,n$ 归纳可知，只要 $\exists v\,\phi(u,v)=1$，每一步所选的 $v_j$ 均保持剩余子公式可满足，最终输出合法见证 $v$。
 \end{solution}

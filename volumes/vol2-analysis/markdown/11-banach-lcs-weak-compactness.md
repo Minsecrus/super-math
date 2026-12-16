@@ -409,8 +409,8 @@ $$
 
 在任意 Hausdorff 局部凸空间中，严格几何分离定理 11.4(2) 依旧成立，由此可得紧致凸集的极点表示定理——**Krein–Milman 定理**：
 
-> [!NOTE] 定义 11.19（极子集（面）与极点）
-> 设 $K$ 为向量空间 $X$ 中的凸集。非空子集 $F \subseteq K$ 称为 $K$ 的**极子集**（extreme subset / 面），若对一切 $x, y \in K$ 与 $t \in (0, 1)$，只要 $t x + (1-t)y \in F$ 就必有 $x, y \in F$。若单点集 $\{e\}$ 是 $K$ 的极子集（即 $e$ 不落在 $K$ 中任何非退化开线段内部），则称 $e$ 为 $K$ 的**极点**（extreme point），全体极点记为 $\operatorname{ext}(K)$。
+> [!NOTE] 定义 11.19（极子集、面与极点）
+> 设 $K$ 为向量空间 $X$ 中的凸集。非空子集 $F \subseteq K$ 称为 $K$ 的**极子集**（extreme subset），若对一切 $x, y \in K$ 与 $t \in (0, 1)$，只要 $t x + (1-t)y \in F$ 就必有 $x, y \in F$；若极子集 $F$ 本身也是凸集，则称其为 $K$ 的一个**面**（face）。若单点集 $\{e\}$ 是 $K$ 的极子集，即 $e$ 不落在 $K$ 中任何非退化开线段内部，则称 $e$ 为 $K$ 的**极点**（extreme point），全体极点记为 $\operatorname{ext}(K)$。
 
 > [!IMPORTANT] 定理 11.20（Krein–Milman 极点定理）
 > 设 $X$ 为 Hausdorff 局部凸空间，$K \subseteq X$ 为非空**紧致凸子集**。则 $\operatorname{ext}(K) \neq \emptyset$，且 $K$ 等于其全体极点凸包的闭包：
@@ -420,7 +420,7 @@ $$
 > $$
 
 **证明.** **第一步：证 $K$ 的任意非空紧极子集 $F$ 必含 $K$ 的一个极点。**
-  考虑由 $K$ 的全部含于 $F$ 的非空紧极子集构成的族 $\mathcal{E}$，赋予**反向包含**偏序（$E_1 \preceq E_2 \iff E_2 \subseteq E_1$）。显然 $F \in \mathcal{E}$。对任意全序链 $\mathcal{C} \subseteq \mathcal{E}$，由于其成员皆为紧空间 $F$ 的非空闭子集且满足有限交性质（命题 2.11(ii)），交集 $E^* \coloneqq \bigcap_{E\in\mathcal{C}} E$ 非空且紧；易验极子集之交仍为极子集，故 $E^* \in \mathcal{E}$ 是链之上界。由 Zorn 引理（定理 1.4），$\mathcal{E}$ 存在极小成员 $F_0$（关于包含关系最小）。
+  考虑由 $K$ 的全部含于 $F$ 的非空紧极子集构成的族 $\mathcal{E}$，赋予**反向包含**偏序（$E_1 \preceq E_2 \iff E_2 \subseteq E_1$）。显然 $F \in \mathcal{E}$。对任意全序链 $\mathcal{C} \subseteq \mathcal{E}$，由于其成员皆为紧空间 $F$ 的非空闭子集且满足有限交性质（命题 2.11(ii)），交集 $E^* \coloneqq \bigcap_{E\in\mathcal{C}} E$ 非空且紧；易验极子集之交仍为极子集，故 $E^* \in \mathcal{E}$ 是链之上界。由 Zorn 引理（定理 1.4），$\mathcal{E}$ 存在关于包含关系的极小元 $F_0$，即 $\mathcal{E}$ 中不存在严格真含于 $F_0$ 的成员。
 
   断言 $F_0$ 必为单点集。反证：若存在 $x_1 \neq x_2 \in F_0$，因 $X$ 为 Hausdorff 局部凸空间，由严格分离定理 11.4(2) 存在 $\varphi \in X^*$ 使 $\operatorname{Re}\varphi(x_1) < \operatorname{Re}\varphi(x_2)$。记实连续函数 $u \coloneqq \operatorname{Re}\varphi$ 在紧集 $F_0$ 上的最大值 $M \coloneqq \max_{z \in F_0} u(z)$，令支撑切片
   
@@ -568,4 +568,4 @@ $$
 6. **11.6** **[编程]**
     编写 Python 脚本完成以下两项数值实验：
     (a) 对 $N \in \{4, 8, 16, 32, 64, 128, 256\}$，用高精度复合梯形求积计算环面 Dirichlet 核的 $L^1$-范数 $\|D_N\|_{L^1(\mathbb{T})} = \int_{-1/2}^{1/2} \bigl|\frac{\sin((2N+1)\pi t)}{\sin(\pi t)}\bigr|\,\mathrm{d} t$，并数值检验差值 $\|D_N\|_{L^1(\mathbb{T})} - \frac{4}{\pi^2}\ln N$ 趋于稳定常数（约 $1.270$），为一致有界性原理驱动的 Fourier 级数发散提供定量证据；
-    (b) 利用 `scipy.optimize.linprog` 求解随机欠定线性系统 $Ax = b$（$A \in \mathbb{R}^{5\times 20}$）的 $\ell^1$ 极小解，统计非零元个数并与线性方程数 $m = 5$ 对比，验证 Krein–Milman 极点面上的稀疏性。
+    (b) 利用 `scipy.optimize.linprog` 求解高斯随机欠定线性系统 $Ax = b$（$A \in \mathbb{R}^{5\times 20}$）的 $\ell^1$ 极小解，统计所得极点最优解的非零元个数并与线性方程数 $m = 5$ 对比，验证 Krein–Milman 极点最优解的稀疏性。

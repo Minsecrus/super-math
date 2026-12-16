@@ -74,7 +74,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch8-5}]
-(1) 任何确定性在线策略唯一等价于选择一个购买日 $t\in\N_+\cup\{\infty\}$（前 $t-1$ 天租，若持续至第 $t$ 天则买入；$t=\infty$ 表示永不买）。若 $t=\infty$，当实际天数 $T\to\infty$ 时比值 $T/B\to\infty$。对有限 $t\ge 1$，取对手序列 $T=t$，此时算法总费用为 $t-1+B$，离线最优为 $\min(t,B)$，比值为
+(1) 在固定买价 $B$ 下采用不带加性常数的严格竞争比 $\sup_{T\ge 1}\mathrm{ALG}(T)/\mathrm{OPT}(T)$。任何确定性在线策略唯一等价于选择一个购买日 $t\in\N_+\cup\{\infty\}$（前 $t-1$ 天租，若持续至第 $t$ 天则买入；$t=\infty$ 表示永不买）。若 $t=\infty$，当实际天数 $T\to\infty$ 时比值 $T/B\to\infty$。对有限 $t\ge 1$，取对手序列 $T=t$，此时算法总费用为 $t-1+B$，离线最优为 $\min(t,B)$，比值为
 \[
   \rho(t) \coloneqq \frac{t-1+B}{\min(t,B)}
   = \begin{cases}
@@ -82,7 +82,7 @@
       1 + \frac{t-1}{B}, & t > B.
     \end{cases}
 \]
-显然 $\rho(t)$ 在 $t\le B$ 上严格递减、在 $t\ge B$ 上严格递增，故在 $t=B$ 处取得唯一最小值 $2-1/B$。反过来，当 $t=B$ 时检验一切 $T\ge 1$：若 $T<B$，算法仅付租金 $T=\mathrm{OPT}(T)$（比值 $1$）；若 $T\ge B$，算法付 $2B-1$ 而 $\mathrm{OPT}(T)=B$（比值 $2-1/B$）。故 $t=B$ 达到精确最优竞争比 $2-1/B$。
+显然 $\rho(t)$ 在 $t\le B$ 上严格递减、在 $t\ge B$ 上严格递增，故在 $t=B$ 处取得唯一最小值 $2-1/B$。反过来，当 $t=B$ 时检验一切 $T\ge 1$：若 $T<B$，算法仅付租金 $T=\mathrm{OPT}(T)$，比值为 $1$；若 $T\ge B$，算法付 $2B-1$ 而 $\mathrm{OPT}(T)=B$，比值为 $2-1/B$。故 $t=B$ 达到精确最优严格竞争比 $2-1/B$。
 
 (2) 记 $q\coloneqq1-\frac{1}{B}$。由归一化条件 $1=\sum_{j=1}^B c\,q^{B-j} = c\,\frac{1-q^B}{1-q} = c\,B(1-q^B)$，得 $c=\frac{1}{B(1-q^B)}$。对任意实际天数 $T\in\{1,\dots,B\}$，算法期望代价为
 \begin{align*}
@@ -96,7 +96,7 @@
   &= c\Bigl(B q^{B-T-1} + \frac{1-q^{B-T-1}}{1-q}\Bigr)
    = c B = \frac{1}{1-q^B}.
 \end{align*}
-又当 $T=1$ 时，$\E[\mathrm{ALG}(1)] = B p_1 + \sum_{j=2}^B p_j = B p_1 + (1-p_1) = 1 + (B-1)c q^{B-1} = 1 + B c q^B = \frac{1-q^B+q^B}{1-q^B} = \frac{1}{1-q^B}$。由归纳法，对一切 $T\in\{1,\dots,B\}$ 均有 $\E[\mathrm{ALG}(T)] = \frac{T}{1-q^B} = \frac{1}{1-q^B}\mathrm{OPT}(T)$；当 $T>B$ 时，算法至迟在第 $B$ 天购买，期望代价仍等于 $\E[\mathrm{ALG}(B)] = \frac{B}{1-q^B} = \frac{1}{1-q^B}\mathrm{OPT}(T)$。故竞争比恒为 $\bigl(1-(1-1/B)^B\bigr)^{-1}\xrightarrow{B\to\infty}\frac{e}{e-1}$。
+又当 $T=1$ 时，$\E[\mathrm{ALG}(1)] = B p_1 + \sum_{j=2}^B p_j = B p_1 + (1-p_1) = 1 + (B-1)c q^{B-1} = 1 + B c q^B = \frac{1-q^B+q^B}{1-q^B} = \frac{1}{1-q^B}$。由归纳法，对一切 $T\in\{1,\dots,B\}$ 均有 $\E[\mathrm{ALG}(T)] = \frac{T}{1-q^B} = \frac{1}{1-q^B}\mathrm{OPT}(T)$；当 $T>B$ 时，算法至迟在第 $B$ 天购买，期望代价仍等于 $\E[\mathrm{ALG}(B)] = \frac{B}{1-q^B} = \frac{1}{1-q^B}\mathrm{OPT}(T)$。故严格竞争比恒为 $\bigl(1-(1-1/B)^B\bigr)^{-1}\xrightarrow{B\to\infty}\frac{e}{e-1}$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch8-6}]

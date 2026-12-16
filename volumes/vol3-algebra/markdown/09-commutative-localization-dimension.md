@@ -9,7 +9,7 @@
 > - **几何**：$k[x_1, \dots, x_n]$ 在点 $a$ 处的局部化描述 $a$ 的任意小邻域；$(x^2, xy) = (x) \cap (x^2, y)$ 描述“直线 $x = 0$ 加上原点处的嵌入点”；$\dim k[x_1, \dots, x_n] = n$ 是独立参数的个数。
 > - **非交换线性**：方阵 $T \in M_n(k)$ 生成的交换子代数 $k[T] \cong k[t]/(m_T)$ 是零维环。若 $m_T = \prod_i (t - \lambda_i)^{e_i}$，则 $(m_T)$ 的准素分解经中国剩余定理把 $k[T]$ 分解为局部环之积，对应 $k^n$ 的广义特征子空间分解；Cayley–Hamilton 定理说明 $T$ 在 $k$ 上是整的，它是本章行列式技巧的原型。
 
-本章中“环”指交换含幺环，环同态保幺。$\operatorname{Jac}(A)$ 表示 $A$ 的 Jacobson 根，即全体极大理想之交（见第 4.1 节）；$\ell_A(M)$ 表示 $A$-模 $M$ 的长度；对理想 $I$ 与 $a \in A$ 记 $(I : a) = \{x \in A \mid xa \in I\}$，$\sqrt I$ 为 $I$ 的根。
+本章中“环”指交换含幺环，环同态保幺。$\operatorname{Jac}(A)$ 表示 $A$ 的 Jacobson 根，即全体极大理想之交（见第 4.1 节）；$\ell_A(M)$ 表示 $A$-模 $M$ 的长度；对理想 $I$ 与 $a \in A$ 记 $(I : a) = \{x \in A \mid xa \in I\}$，$\sqrt I$ 为 $I$ 的根；满足 $\sqrt 0 = 0$、即不含非零幂零元的环称为**约化环**（reduced ring），本卷统一以“约化”对译 reduced，而将“不可约”与“既约”保留用于 irreducible。
 
 ## 9.1 局部化、Nakayama 引理与准素分解
 
@@ -570,7 +570,7 @@ report("twisted cubic", [x*z - y**2, y*w - z**2, x*w - y*z], (x, y, z, w))
 ## 本章习题
 
 1. **9.1** **[基础]**
-    设 $S$ 为 $A$ 的乘法子集，$I$ 为理想。(a) 证明 $S^{-1}\sqrt I = \sqrt{S^{-1}I}$。(b) 由此证明：$A$ 是约化环（无非零幂零元）当且仅当对每个极大理想 ${\mathfrak{m}}$，$A_{\mathfrak{m}}$ 是约化环。(c) 说明 $A = k \times k$ 在两个极大理想处的局部化都是域，但 $A$ 不是整环。
+    设 $S$ 为 $A$ 的乘法子集，$I$ 为理想。(a) 证明 $S^{-1}\sqrt I = \sqrt{S^{-1}I}$。(b) 由此证明：$A$ 是约化环当且仅当对每个极大理想 ${\mathfrak{m}}$，$A_{\mathfrak{m}}$ 是约化环。(c) 说明 $A = k \times k$ 在两个极大理想处的局部化都是域，但 $A$ 不是整环。
 2. **9.2** **[基础]**
     设 $A = k[x,y]/(y^2 - x^3)$。(a) 证明 $x \mapsto t^2$、$y \mapsto t^3$ 给出同构 $A \cong k[t^2, t^3] \subseteq k[t]$（提示：$A$ 的元素可唯一地写成 $p(x) + yq(x)$）。(b) 证明 $\operatorname{Frac}(A) = k(t)$，$t$ 在 $A$ 上整，$A$ 的整闭包是 $k[t]$，且 $k[t]$ 作为 $A$-模由 $1, t$ 生成。
 3. **9.3** **[进阶]**

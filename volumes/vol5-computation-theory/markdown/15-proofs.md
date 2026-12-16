@@ -443,12 +443,12 @@ $$
 因子 $(1-2\varepsilon)^{|S|}$ 对高次 Fourier 谱施加指数阻尼，迫使任何显著优于随机猜测 $\tfrac12$ 的作弊表都必须把谱质量集中在极少数低阶坐标上；与并行重复定理（Raz 定理）拼装后，便产生最优的 3-比特线性 PCP。
 
 > [!IMPORTANT] 定理 15.20（Hå{}stad 3-比特线性 PCP 与 $\mathsf{Max\text{-}3SAT}$ 紧不可近似性）
-> 对任意常数 $\varepsilon>0$：
+> 以下紧不可近似阈值成立：
 >
-> 1. **Hå{}stad 3-比特 PCP**：$\mathsf{NP} = \mathsf{PCP}_{1-\varepsilon,\ 1/2+\varepsilon}[O(\log n), 3]$，且验证者每次测试均为 $\mathbb{F}_2$ 上的 $3$-元线性奇偶检验 $\pi_{i_1}\oplus\pi_{i_2}\oplus\pi_{i_3}=b$（由此以优于 $\tfrac12+\varepsilon$ 的近似比求解 $\mathsf{Max\text{-}E3LIN}$ 是 $\mathsf{NP}$-困难的）。
-> 2. **$\mathsf{Max\text{-}3SAT}$ 紧不可近似性**：以优于 $\tfrac78+\varepsilon$ 的近似比在多项式时间内近似求解 $\mathsf{Max\text{-}3SAT}$ 是 $\mathsf{NP}$-困难的（若 $\mathsf{P}\neq\mathsf{NP}$，则随机赋值达到的期望比例 $\tfrac78$ 已不可超越）。
+> 1. **Hå{}stad 3-比特 PCP**：对任意常数 $\varepsilon\in(0, 1/4)$，有 $\mathsf{NP} = \mathsf{PCP}_{1-\varepsilon,\ 1/2+\varepsilon}[O(\log n), 3]$，且验证者每次测试均为 $\mathbb{F}_2$ 上涉及 $3$ 个互异证明位置的线性奇偶检验 $\pi_{i_1}\oplus\pi_{i_2}\oplus\pi_{i_3}=b$；由此以优于 $\tfrac12+\varepsilon$ 的近似比求解 $\mathsf{Max\text{-}E3LIN}$ 是 $\mathsf{NP}$-困难的。
+> 2. **$\mathsf{Max\text{-}E3SAT}$ 与 $\mathsf{Max\text{-}3SAT}$ 的紧不可近似性**：对任意常数 $\varepsilon\in(0, 1/8)$，以优于 $\tfrac78+\varepsilon$ 的近似比在多项式时间内近似求解每条子句恰含 $3$ 个互异变元文字的 $\mathsf{Max\text{-}E3SAT}$ 问题（进而对一般 $\mathsf{Max\text{-}3SAT}$ 问题）是 $\mathsf{NP}$-困难的。在 $\mathsf{Max\text{-}E3SAT}$ 上，均匀随机赋值满足每条子句的期望比例恰为 $\tfrac78$，故只要 $\mathsf{P}\neq\mathsf{NP}$，该阈值已不可超越。
 
-**证明.** 承接 (1) 证明(2)。由 (1) 与定理 15.17 的相同归约框架，对任意 $\delta>0$，区分一个 $\mathbb{F}_2$ 上 $3$-元线性方程组系统 $\mathcal{L}=\{e_1,\dots,e_M\}$ 究竟满足“至少 $(1-\delta)M$ 个方程同时可满足”还是“至多 $(\tfrac12+\delta)M$ 个方程同时可满足”是 $\mathsf{NP}$-困难的。
+**证明.** 承接 (1) 证明(2)。任取常数 $\varepsilon\in(0, 1/8)$，由 (1) 与定理 15.17 的相同归约框架，对任意 $\delta\in(0, 1/4)$，区分一个每方程含 $3$ 个互异变量的 $\mathbb{F}_2$ 线性方程组系统 $\mathcal{L}=\{e_1,\dots,e_M\}$ 究竟满足“至少 $(1-\delta)M$ 个方程同时可满足”还是“至多 $(\tfrac12+\delta)M$ 个方程同时可满足”是 $\mathsf{NP}$-困难的。
 
 将每个方程 $e_j$ 等价改写为 $4$ 条恰好含 $3$ 个互异变量的 3CNF 子句。具体而言，对偶校验方程 $x\oplus y\oplus z=0$，其全部 $4$ 个不满足赋值为 $(1,0,0),(0,1,0),(0,0,1),(1,1,1)$，对应 $4$ 条子句
 
@@ -461,19 +461,21 @@ $$
 - 若赋值 $(x,y,z)$ 满足方程 $e_j$，则 $4$ 条子句全部为真（贡献 $4$）；
 - 若赋值 $(x,y,z)$ 违背方程 $e_j$，则它恰好命中 $4$ 个禁止模式之一，从而恰好满足 $3$ 条子句（贡献 $3$）。
 
-汇总全部 $4M$ 条子句构成 3CNF 公式 $\Phi$。若某赋值满足 $\alpha M$ 个线性方程，则它满足的 3CNF 子句比例精确为
+汇总全部 $4M$ 条子句构成 $\mathsf{Max\text{-}E3SAT}$ 实例 $\Phi$。若某赋值满足 $\alpha M$ 个线性方程，则它满足的子句比例精确为
 
 $$
 \frac{4(\alpha M) + 3(1-\alpha)M}{4M} = \frac{3+\alpha}{4}.
 $$
 
-于是：当 $\mathcal{L}$ 属于是例（$\alpha\ge 1-\delta$）时，$\mathrm{val}(\Phi)\ge 1-\frac{\delta}{4}$；当 $\mathcal{L}$ 属于否例（$\alpha\le \tfrac12+\delta$）时，$\mathrm{val}(\Phi)\le \frac{7}{8}+\frac{\delta}{4}$。两情形之比为
+取 $\delta \coloneqq \varepsilon \in (0, 1/8)$。当 $\mathcal{L}$ 属于是例（$\alpha\ge 1-\delta$）时，$\mathrm{val}(\Phi)\ge 1-\frac{\delta}{4}$；当 $\mathcal{L}$ 属于否例（$\alpha\le \tfrac12+\delta$）时，$\mathrm{val}(\Phi)\le \frac{7}{8}+\frac{\delta}{4}$。两情形之比满足
 
 $$
-\frac{\tfrac78+\tfrac{\delta}{4}}{1-\tfrac{\delta}{4}} < \frac{7}{8} + \varepsilon
+\frac{\tfrac78+\tfrac{\delta}{4}}{1-\tfrac{\delta}{4}} - \frac{7}{8}
+  = \frac{\tfrac{15}{32}\delta}{1-\tfrac{\delta}{4}}
+  < \frac{15}{31}\varepsilon < \varepsilon,
 $$
 
-（取 $\delta=\varepsilon/2$ 对小 $\varepsilon$ 即满足）。故任何 $(\tfrac78+\varepsilon)$-近似算法皆可区分 $\mathcal{L}$ 的两类情形，导致 $\mathsf{P}=\mathsf{NP}$。 $\blacksquare$
+从而比值严格小于 $\tfrac78+\varepsilon$。故任何针对 $\mathsf{Max\text{-}E3SAT}$（或一般 $\mathsf{Max\text{-}3SAT}$）的 $(\tfrac78+\varepsilon)$-近似算法皆可区分 $\mathcal{L}$ 的两类情形，导致 $\mathsf{P}=\mathsf{NP}$。 $\blacksquare$
 
 从 PCP 到紧不可近似性的逻辑链条可凝练为如下归约图：
 

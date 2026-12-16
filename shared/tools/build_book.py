@@ -353,6 +353,7 @@ def copy_links_with_offset(
     xr_main_offset: int = 0,
     xr_main_heights: list[float] | None = None,
     xr_external_file: str | None = None,
+    skip_rects_by_page: dict[int, list[pymupdf.Rect]] | None = None,
 ) -> tuple[int, int]:
     """将 src_doc 全部超链接无损写入 dst_doc 对应页，返回 (internal_links, external_links)。"""
     internal_cnt = 0
@@ -361,10 +362,13 @@ def copy_links_with_offset(
 
     for src_page in src_doc:
         dst_page = dst_doc[page_offset + src_page.number]
+        skip_rects = skip_rects_by_page.get(src_page.number, ()) if skip_rects_by_page else ()
         for lk in src_page.get_links():
             kind = lk.get("kind")
             rect = lk.get("from")
             if rect is None:
+                continue
+            if skip_rects and any(rect.intersects(sr) for sr in skip_rects):
                 continue
 
             if kind == pymupdf.LINK_URI:
@@ -452,6 +456,79 @@ def exercise_heading(page: pymupdf.Page) -> pymupdf.Rect:
     if len(boxes) != 1:
         raise ValueError(f"{page.parent.name} p.{page.number + 1}: 习题标题匹配数为 {len(boxes)}")
     return boxes[0]
+
+
+def collect_exercise_boxes(
+    source: pymupdf.Document,
+) -> dict[tuple[int, int], tuple[int, pymupdf.Rect]]:
+    """Locate the exact printed page and bounding box of every exercise C.K in a volume PDF."""
+    flags = pymupdf.TEXTFLAGS_DICT & ~pymupdf.TEXT_PRESERVE_IMAGES
+    toc = source.get_toc(False)
+    ex_tocs = [x for x in toc if x[1].strip() == "本章习题"]
+    boxes: dict[tuple[int, int], tuple[int, pymupdf.Rect]] = {}
+    for ch, item in enumerate(ex_tocs, 1):
+        p_start = item[2] - 1
+        next_pages = [t[2] - 1 for t in toc if t[0] <= 2 and t[2] > item[2]]
+        p_end = min(next_pages) if next_pages else len(source) - 1
+        pat = re.compile(rf"{ch}\.([1-6])")
+        for pno in range(p_start, min(p_end + 1, len(source))):
+            for blk in source[pno].get_text("dict", flags=flags)["blocks"]:
+                for ln in blk.get("lines", []):
+                    spans = ln.get("spans", [])
+                    line_txt = "".join(s["text"] for s in spans)
+                    if not any(tag in line_txt for tag in ("[基础]", "[进阶]", "[挑战]", "[编程]")):
+                        continue
+                    for sp in spans:
+                        m = pat.fullmatch(sp["text"].strip())
+                        if not m:
+                            continue
+                        is_bold = bool(sp["flags"] & 16) or any(
+                            tok in sp.get("font", "") for tok in ("Bold", "BX", "Hei")
+                        )
+                        if is_bold:
+                            boxes.setdefault((ch, int(m.group(1))), (pno, pymupdf.Rect(sp["bbox"])))
+        for k in range(1, 7):
+            if (ch, k) not in boxes:
+                raise ValueError(f"{source.name}: 未找到习题 {ch}.{k} 的精确排版位置")
+    return boxes
+
+
+def collect_solution_boxes(
+    answer: pymupdf.Document,
+) -> dict[tuple[int, int], tuple[int, pymupdf.Rect]]:
+    """Locate the exact printed page and bounding box of every solution C.K in a solutions PDF."""
+    flags = pymupdf.TEXTFLAGS_DICT & ~pymupdf.TEXT_PRESERVE_IMAGES
+    toc = answer.get_toc(False)
+    sol_tocs = [x for x in toc if re.search(r"第\s*\d+\s*章", x[1])]
+    boxes: dict[tuple[int, int], tuple[int, pymupdf.Rect]] = {}
+    for idx, item in enumerate(sol_tocs):
+        ch = int(re.search(r"第\s*(\d+)\s*章", item[1])[1])
+        p_start = item[2] - 1
+        p_end = (sol_tocs[idx + 1][2] - 1) if idx + 1 < len(sol_tocs) else len(answer) - 1
+        pat = re.compile(rf"{ch}\.([1-6])")
+        for pno in range(p_start, min(p_end + 1, len(answer))):
+            for blk in answer[pno].get_text("dict", flags=flags)["blocks"]:
+                for ln in blk.get("lines", []):
+                    non_empty = [s for s in ln.get("spans", []) if s["text"].strip()]
+                    if not non_empty:
+                        continue
+                    sp = non_empty[0]
+                    m = pat.fullmatch(sp["text"].strip())
+                    if m and sp.get("color", 0) != 0:
+                        boxes.setdefault((ch, int(m.group(1))), (pno, pymupdf.Rect(sp["bbox"])))
+        for k in range(1, 7):
+            if (ch, k) not in boxes:
+                raise ValueError(f"{answer.name}: 未找到解答 {ch}.{k} 的精确排版位置")
+    return boxes
+
+
+def _group_boxes_by_page(
+    boxes: dict[tuple[int, int], tuple[int, pymupdf.Rect]],
+) -> dict[int, list[pymupdf.Rect]]:
+    grouped: dict[int, list[pymupdf.Rect]] = {}
+    for pg, rect in boxes.values():
+        grouped.setdefault(pg, []).append(rect)
+    return grouped
 
 
 def link_chapters(doc, volumes, solutions):
@@ -549,6 +626,7 @@ def link_chapters(doc, volumes, solutions):
     # Only embed jumps to answers that actually reside in this very PDF.
     answer_map = {b.spec.key: (base, source) for b, base, source in solutions}
     linked = 0
+    pair_linked = 0
     for bundle, base, source in volumes:
         if bundle.spec.key not in answer_map:
             continue
@@ -565,8 +643,29 @@ def link_chapters(doc, volumes, solutions):
             page.insert_link({"kind": pymupdf.LINK_GOTO, "from": exercise_heading(page),
                               "page": offset + key[2] - 1, "to": pt})
             linked += 1
+        ex_boxes = collect_exercise_boxes(source)
+        sol_boxes = collect_solution_boxes(answer)
+        for ck, (ex_pg, ex_rect) in sorted(ex_boxes.items()):
+            sol_pg, sol_rect = sol_boxes[ck]
+            ex_page = doc[base + ex_pg]
+            sol_page = doc[offset + sol_pg]
+            ex_page.insert_link({
+                "kind": pymupdf.LINK_GOTO,
+                "from": ex_rect,
+                "page": offset + sol_pg,
+                "to": pymupdf.Point(sol_rect.x0, max(0.0, sol_rect.y0 - 6.0)),
+                "zoom": 0.0,
+            })
+            sol_page.insert_link({
+                "kind": pymupdf.LINK_GOTO,
+                "from": sol_rect,
+                "page": base + ex_pg,
+                "to": pymupdf.Point(ex_rect.x0, max(0.0, ex_rect.y0 - 6.0)),
+                "zoom": 0.0,
+            })
+            pair_linked += 1
     if linked:
-        print(f"[LINK] 习题标题直达各章全解 {linked} 处")
+        print(f"[LINK] 习题标题直达各章全解 {linked} 处；逐题双向跳转 {pair_linked} 对")
 
 
 def append_shifted_bookmarks(
@@ -663,8 +762,8 @@ def assemble_main_omnibus(
     soft_gate: bool,
     include_solutions: bool,
     build_dir: pathlib.Path,
-) -> dict[str, tuple[int, dict[str, dict[str, Any]], list[float]]]:
-    """构建主书合订本《超级数学.pdf》，返回各卷主书在合订本中的页偏移与命名目标索引。"""
+) -> dict[str, tuple[int, dict[str, dict[str, Any]], list[float], dict[tuple[int, int], tuple[int, pymupdf.Rect]]]]:
+    """构建主书合订本《超级数学.pdf》，返回各卷主书在合订本中的页偏移、命名目标与精确习题位置索引。"""
     print(f"\n=== 正在编译主书合订本卷首（总封面 + 总前言，catcompact={0 if single_column else 1}） ===")
     fm_pdf = compile_frontmatter(
         "series_frontmatter",
@@ -674,7 +773,7 @@ def assemble_main_omnibus(
     )
 
     out_doc = pymupdf.open()
-    vol_main_index: dict[str, tuple[int, dict[str, dict[str, Any]], list[float]]] = {}
+    vol_main_index: dict[str, tuple[int, dict[str, dict[str, Any]], list[float], dict[tuple[int, int], tuple[int, pymupdf.Rect]]]] = {}
     opened_vols: list[tuple[VolumeBundle, int, pymupdf.Document]] = []
     opened_sols: list[tuple[VolumeBundle, int, pymupdf.Document]] = []
 
@@ -690,6 +789,7 @@ def assemble_main_omnibus(
                 cursor,
                 vdoc.resolve_names(),
                 [p.rect.height for p in vdoc],
+                collect_exercise_boxes(vdoc),
             )
             opened_vols.append((b, cursor, vdoc))
             cursor += len(vdoc)
@@ -712,7 +812,8 @@ def assemble_main_omnibus(
         for b, offset, vdoc in opened_vols:
             copy_links_with_offset(vdoc, out_doc, offset)
         for b, offset, sdoc in opened_sols:
-            m_off, m_names, m_heights = vol_main_index[b.spec.key]
+            m_off, m_names, m_heights, _ = vol_main_index[b.spec.key]
+            sol_boxes = collect_solution_boxes(sdoc)
             copy_links_with_offset(
                 sdoc,
                 out_doc,
@@ -721,6 +822,7 @@ def assemble_main_omnibus(
                 xr_main_offset=m_off,
                 xr_main_heights=m_heights,
                 xr_external_file=None,
+                skip_rects_by_page=_group_boxes_by_page(sol_boxes),
             )
 
         toc_out: list[list[Any]] = [
@@ -819,7 +921,7 @@ def assemble_solutions_omnibus(
     bundles: list[VolumeBundle],
     output_pdf: pathlib.Path,
     main_pdf_name: str,
-    vol_main_index: dict[str, tuple[int, dict[str, dict[str, Any]], list[float]]],
+    vol_main_index: dict[str, tuple[int, dict[str, dict[str, Any]], list[float], dict[tuple[int, int], tuple[int, pymupdf.Rect]]]],
     *,
     single_column: bool,
     soft_gate: bool,
@@ -857,8 +959,10 @@ def assemble_solutions_omnibus(
         expected_pages = cursor
 
         copy_links_with_offset(fm_doc, out_doc, 0)
+        back_linked = 0
         for b, offset, sdoc in opened_sols:
-            m_off, m_names, m_heights = vol_main_index.get(b.spec.key, (0, {}, []))
+            m_off, m_names, m_heights, ex_boxes = vol_main_index.get(b.spec.key, (0, {}, [], {}))
+            sol_boxes = collect_solution_boxes(sdoc) if ex_boxes else {}
             copy_links_with_offset(
                 sdoc,
                 out_doc,
@@ -867,7 +971,22 @@ def assemble_solutions_omnibus(
                 xr_main_offset=m_off,
                 xr_main_heights=m_heights,
                 xr_external_file=main_pdf_name,
+                skip_rects_by_page=_group_boxes_by_page(sol_boxes) if sol_boxes else None,
             )
+            if ex_boxes:
+                for ck, (sol_pg, sol_rect) in sorted(sol_boxes.items()):
+                    ex_pg, ex_rect = ex_boxes[ck]
+                    dst_page = out_doc[offset + sol_pg]
+                    dst_page.insert_link({
+                        "kind": pymupdf.LINK_GOTOR,
+                        "from": sol_rect,
+                        "file": main_pdf_name,
+                        "page": m_off + ex_pg,
+                        "to": pymupdf.Point(ex_rect.x0, max(0.0, ex_rect.y0 - 6.0)),
+                    })
+                    back_linked += 1
+        if back_linked:
+            print(f"[LINK] 习题全解合订本逐题精确回链主书 {back_linked} 处")
 
         toc_out: list[list[Any]] = [
             [

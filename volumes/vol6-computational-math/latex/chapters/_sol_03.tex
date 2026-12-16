@@ -131,7 +131,7 @@ for j in range(n):
             A[idx, idx + n] = -an
         if j > 0:
             A[idx, idx - n] = -as_
-A = A.tocsr()
+A = A.tocsr() / (h * h)
 b = np.ones(N)
 d = A.diagonal()
 L = tril(A, format="csr")
@@ -165,15 +165,21 @@ Ty = diags([-1.0, 2.0, -1.0], [-1, 0, 1], (m, m))
 B = (kron(eye(m), Tx) + kron(Ty, eye(m))).tocsr()
 rhs = np.ones(m * m)
 print("2D Adv-Diff GMRES(m) (budget 120 mv):")
-for rst in (3, 15, 40):
-    cnt = [0]
-    cb = lambda _: cnt.__setitem__(0, cnt[0] + 1)
+for rst, cyc in ((3, 30), (15, 7), (40, 3)):
+    mv = [0]
+    def mv_fn(v, c=mv):
+        c[0] += 1
+        return B @ v
+    B_op = LinearOperator(
+        B.shape, matvec=mv_fn, dtype=float
+    )
     u, info = gmres(
-        B, rhs, restart=rst, maxiter=120 // rst, rtol=1e-8,
-        atol=0.0, callback_type="pr_norm", callback=cb,
+        B_op, rhs, restart=rst, maxiter=cyc,
+        rtol=1e-8, atol=0.0,
     )
     rel = np.linalg.norm(rhs - B @ u) / np.linalg.norm(rhs)
-    print(f"  m={rst:2d}: mv={cnt[0]:3d} rel_res={rel:.2e}")
+    assert mv[0] <= 120
+    print(f"  m={rst:2d}: mv={mv[0]:3d} rel_res={rel:.2e}")
 assert rel < 1e-8
 \end{pythoncode}
 
@@ -182,9 +188,9 @@ assert rel < 1e-8
 Var-coeff 2D SPD (n=31, a=1+50x^2):
   CG=252  Jacobi= 95  SSOR-PCG=42
 2D Adv-Diff GMRES(m) (budget 120 mv):
-  m= 3: mv=120 rel_res=2.45e-06
-  m=15: mv=120 rel_res=5.64e-07
-  m=40: mv=111 rel_res=7.98e-09
+  m= 3: mv=120 rel_res=5.32e-05
+  m=15: mv=112 rel_res=6.98e-06
+  m=40: mv=114 rel_res=7.98e-09
 \end{verbatim}
-（a）在扩散系数跨度达 $51$ 倍的变系数椭圆问题中，无预条件 CG 需 $252$ 步；仅做 $O(N)$ 对角缩放的 Jacobi-PCG 立刻将步数削减至 $95$ 步（加速 $2.65$ 倍）；严格对称正定的对称 Gauss--Seidel 预条件子 $M_{\mathrm{SSOR}} = L D^{-1} L^T$ 进一步捕获相邻耦合，仅用 $42$ 步收敛（较无预条件加速 $6$ 倍）。（b）在强对流占优（网格 P\'eclet 数 $6$）的非对称系统中，$120$ 次矩阵-向量乘预算内，$m=3$ 与 $m=15$ 因频繁清空正交基均未达标（残差停滞在 $2.45\times 10^{-6}$ 与 $5.64\times 10^{-7}$），唯有将重启周期提高至 $m=40$ 才在 $111$ 次乘法内成功降至 $7.98\times 10^{-9}$。
+（a）在将五点有限体积刚度阵除以 $h^2$ 后，离散系统 $Au=b$ 精确对应变系数椭圆方程 $-\nabla\cdot(a\nabla u)=1$，其扩散系数跨度达 $51$ 倍。在相对残差容差 $10^{-8}$ 下，无预条件 CG 需 $252$ 步；仅做 $O(N)$ 对角缩放的 Jacobi-PCG 将步数削减至 $95$ 步，加速 $2.65$ 倍；严格对称正定的对称 Gauss--Seidel 预条件子 $M_{\mathrm{SSOR}} = L D^{-1} L^T$ 进一步捕获相邻耦合，仅用 $42$ 步收敛，较无预条件加速 $6$ 倍。（b）在强对流占优、网格 P\'eclet 数为 $6$ 的非对称系统中，SciPy 的重启 \texttt{gmres} 在每个完整重启周期内除执行 $m$ 次 Arnoldi 矩阵-向量乘外，还须在周期末额外执行 $1$ 次真实残差乘法 $b - B u$，因此每轮完整重启共消耗 $m+1$ 次矩阵-向量乘；借助带计数器的 \texttt{LinearOperator} 包装算子可精确统计真实乘法次数。在严格不超过 $120$ 次矩阵-向量乘的预算下，$m=3$ 完成 $30$ 轮重启共耗 $120$ 次乘法，残差停滞在 $5.32\times 10^{-5}$；$m=15$ 至多执行 $7$ 轮完整重启共耗 $112$ 次乘法，因为继续第 $8$ 轮将达 $128$ 次而超出预算，残差停滞在 $6.98\times 10^{-6}$；唯有将重启周期提高至 $m=40$，才在第 $3$ 轮内提前收敛，总计仅耗 $114$ 次矩阵-向量乘即将相对残差降至 $7.98\times 10^{-9}$。
 \end{solution}

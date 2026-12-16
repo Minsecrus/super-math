@@ -160,13 +160,13 @@ if __name__ == "__main__":
 \begin{solution}[10.1]
   因 $f \in L^1(\R^n)$ 且 $\|f\|_{L^1} > 0$，由单调收敛定理 $\lim_{R\to\infty} \int_{B_R(0)} |f(y)|\,\dd y = \|f\|_{L^1} > 0$，故存在 $R > 0$ 使 $I_0 \coloneqq \int_{B_R(0)} |f(y)|\,\dd y \ge \frac{1}{2}\|f\|_{L^1} > 0$。
 
-  对任意满足 $|x| \ge R$ 的点 $x \in \R^n$，考察球 $B_{2|x|}(x)$：对一切 $y \in B_R(0)$，三角不等式给出 $|y - x| \le |y| + |x| < R + |x| \le 2|x|$，即 $B_R(0) \subseteq B_{2|x|}(x)$。记单位球体积 $\alpha_n = |B_1(0)|$，于是
+  对任意满足 $|x| \ge R$ 的点 $x \in \R^n$，考察球 $B_{2|x|}(x)$：对一切 $y \in B_R(0)$，三角不等式给出 $|y - x| \le |y| + |x| < R + |x| \le 2|x|$，即 $B_R(0) \subseteq B_{2|x|}(x)$。记单位球体积 $\omega_n = |B_1(0)|$ 与单位球面面积 $|S^{n-1}| = n\omega_n$，于是
   \[
-    Mf(x) \ge \frac{1}{|B_{2|x|}(x)|}\int_{B_{2|x|}(x)} |f(y)|\,\dd y \ge \frac{I_0}{\alpha_n (2|x|)^n} = \frac{c}{|x|^n},
+    Mf(x) \ge \frac{1}{|B_{2|x|}(x)|}\int_{B_{2|x|}(x)} |f(y)|\,\dd y \ge \frac{I_0}{\omega_n (2|x|)^n} = \frac{c}{|x|^n},
   \]
-  其中 $c \coloneqq \frac{I_0}{2^n \alpha_n} > 0$。在区域 $|x| \ge R$ 上改用极坐标积分：
+  其中 $c \coloneqq \frac{I_0}{2^n \omega_n} > 0$。在区域 $|x| \ge R$ 上改用极坐标积分：
   \[
-    \int_{\R^n} Mf(x)\,\dd x \ge c\,\omega_{n-1}\int_R^\infty r^{-n}\cdot r^{n-1}\,\dd r = c\,\omega_{n-1}\int_R^\infty \frac{\dd r}{r} = +\infty,
+    \int_{\R^n} Mf(x)\,\dd x \ge c\,|S^{n-1}|\int_R^\infty r^{-n}\cdot r^{n-1}\,\dd r = c\,|S^{n-1}|\int_R^\infty \frac{\dd r}{r} = +\infty,
   \]
   故 $Mf \notin L^1(\R^n)$，证毕。
 \end{solution}
@@ -195,7 +195,7 @@ if __name__ == "__main__":
     \begin{align*}
       \frac{1}{|B|}\int_B |\ln|x| - \ln(3r)|\,\dd x
       &\le \frac{3^n}{|B_{3r}(0)|}\int_{B_{3r}(0)} \ln\frac{3r}{|x|}\,\dd x \\
-      &= \frac{3^n}{\alpha_n}\int_{B_1(0)} \ln\frac{1}{|y|}\,\dd y = \frac{3^n}{n}.
+      &= \frac{3^n}{\omega_n}\int_{B_1(0)} \ln\frac{1}{|y|}\,\dd y = \frac{3^n}{n}.
     \end{align*}
     \item \textbf{远离原点（$|x_0| > 2r$）}：对一切 $x \in B_r(x_0)$，三角不等式保证 $\frac{1}{2}|x_0| \le |x| \le \frac{3}{2}|x_0|$。取 $c_B \coloneqq \ln|x_0|$，则逐点有 $|\ln|x| - \ln|x_0|| = \bigl|\ln\frac{|x|}{|x_0|}\bigr| \le \ln 2$，平均亦 $\le \ln 2$。
   \end{enumerate}
@@ -301,5 +301,5 @@ if __name__ == "__main__":
     demo_riesz_2d()
     demo_airy_decay()
 \end{pythoncode}
-  运行结果验证：(a) 二维 Riesz 变换恒等式 $|\partial_x\partial_y u + R_1 R_2\Delta u|_\infty = 2.22 \times 10^{-16}$，且 Hessian $L^2$ 等距相对误差仅 $1.33 \times 10^{-16}$（均为 $13.35176878$），均达到双精度浮点精度；(b) 截断振荡积分在 $R = 4, 16, 25, 49$ 处与 \texttt{scipy.special.airy} 吻合至 6 位有效数字，且各区间 $[2,10], [10,25], [25,50], [50,100]$ 内的最大标度包络依次为 $0.56413,\, 0.56418,\, 0.56419,\, 0.56419$，逼近稳相理论极限 $\pi^{-1/2} \approx 0.56419$。
+  运行结果验证：(a) 二维 Riesz 变换恒等式 $|\partial_x\partial_y u + R_1 R_2\Delta u|_\infty = 2.22 \times 10^{-16}$，且 Hessian $L^2$ 等距相对误差仅 $1.33 \times 10^{-16}$（均为 $13.35176878$），均达到双精度浮点精度；(b) 截断振荡积分在 $R = 4, 16, 25, 49$ 处均与 \texttt{scipy.special.airy} 吻合至小数点后 $6$ 位，绝对误差不超过 $4.0 \times 10^{-7}$、相对误差在 $6 \times 10^{-6}$ 以内，对应 $5$ 位有效数字精度；各区间 $[2,10], [10,25], [25,50], [50,100]$ 内的最大标度包络依次为 $0.56413,\, 0.56418,\, 0.56419,\, 0.56419$，逼近稳相理论极限 $\pi^{-1/2} \approx 0.56419$。
 \end{solution}

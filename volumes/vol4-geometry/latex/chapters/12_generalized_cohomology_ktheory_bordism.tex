@@ -111,15 +111,15 @@
 \[
   \pi_k(X)\xleftarrow[\;\sim\;]{\partial}\pi_{k+1}(C_+X,X)\longrightarrow\pi_{k+1}(\Sigma X,C_-X)\xleftarrow[\;\sim\;]{}\pi_{k+1}(\Sigma X)
 \]
-中箭头在 $k+1<2n$ 时同构、$k+1=2n$ 时满射。特取 $X=S^n$，对固定整数 $m\ge 0$，序列
+中箭头在 $k+1<2n$ 时同构、$k+1=2n$ 时满射。特取 $X=S^n$，对任意固定整数 $m\in\Z$，在 $n>\max(m+1,-m)$ 之后悬置序列
 \[
-  \pi_m(S^0)\xrightarrow{\Sigma}\pi_{m+1}(S^1)\xrightarrow{\Sigma}\cdots\xrightarrow{\Sigma}\pi_{m+n}(S^n)\xrightarrow{\Sigma}\cdots
+  \cdots\xrightarrow{\Sigma}\pi_{m+n}(S^n)\xrightarrow{\Sigma}\pi_{m+n+1}(S^{n+1})\xrightarrow{\Sigma}\cdots
 \]
-在 $n>m+1$ 后全部成为同构。定义第 $m$ \term{球面稳定同伦群}（stable stem）为直极限
+全部成为同构，由此定义第 $m$ \term{球面稳定同伦群}（stable stem）为直极限
 \[
   \pi_m^S=\varinjlim_{n\to\infty}\pi_{n+m}(S^n).
 \]
-低维稳定同伦群为 $\pi_0^S\iso\Z$、$\pi_1^S\iso\Z/2$（由复 Hopf 映射 $\eta$ 生成）、$\pi_2^S\iso\Z/2$（$\eta^2$）、$\pi_3^S\iso\Z/24$（由四元数 Hopf 映射 $\nu$ 生成）、$\pi_4^S=\pi_5^S=0$、$\pi_6^S\iso\Z/2$、$\pi_7^S\iso\Z/240$（由八元数 Hopf 映射 $\sigma$ 生成）。
+当 $m<0$ 时，对充分大的 $n$ 有 $0\le n+m<n$ 而 $\pi_{n+m}(S^n)=0$，故全部负维稳定同伦群皆为零。非负低维稳定同伦群为 $\pi_0^S\iso\Z$、$\pi_1^S\iso\Z/2$（由复 Hopf 映射 $\eta$ 生成）、$\pi_2^S\iso\Z/2$（$\eta^2$）、$\pi_3^S\iso\Z/24$（由四元数 Hopf 映射 $\nu$ 生成）、$\pi_4^S=\pi_5^S=0$、$\pi_6^S\iso\Z/2$、$\pi_7^S\iso\Z/240$（由八元数 Hopf 映射 $\sigma$ 生成）。
 
 稳定同伦现象与广义上同调理论共享同一核心载体——\term{谱}（参见卷一·第~18 章稳定 $\infty$-范畴）。
 
@@ -127,7 +127,7 @@
 \idxtarget{idx:ch12-spectrum}%
 \begin{enumerate}
   \item 一个\term{预谱} $E=\{E_n,s_n\}_{n\in\Z}$ 是一列带基点空间 $E_n$ 及结构映射 $s_n:\Sigma E_n\to E_{n+1}$（伴随为 $\tilde s_n:E_n\to\Omega E_{n+1}$）。若每个 $\tilde s_n$ 都是弱同伦等价，称 $E$ 为\term{$\Omega$-谱}。谱 $E$ 的第 $k$ 同伦群定义为 $\pi_k(E)=\varinjlim_{n\to\infty}\pi_{k+n}(E_n)$。
-  \item 典型例子：\term{球面谱} $\mathbb{S}=\{S^n\}$ 满足 $\pi_k(\mathbb{S})=\pi_k^S$；\term{Eilenberg--MacLane 谱} $HG=\{K(G,n)\}$ 满足 $\pi_0(HG)=G$ 且其余全为零。
+  \item 典型例子：\term{球面谱} $\mathbb{S}$ 对 $n\ge 0$ 取 $\mathbb{S}_n = S^n$、对 $n<0$ 取单点 $\pt$，其结构映射在 $n\ge 0$ 时为典范同胚 $\Sigma S^n\xrightarrow{\sim} S^{n+1}$、在 $n<0$ 时为常值映射，满足 $\pi_k(\mathbb{S})=\pi_k^S$；对任意阿贝尔群 $G$，\term{Eilenberg--MacLane 谱} $HG$ 对 $n\ge 1$ 取 $K(G,n)$、对 $n=0$ 取离散群 $G$、对 $n<0$ 取单点 $\pt$，其伴随结构映射皆为弱同伦等价，构成 $\Omega$-谱且满足 $\pi_0(HG)=G$、其余各维同伦群全为零。
   \item \textbf{广义上同调与 Brown 可表性定理}：若序列 $\{\tilde h^n\}_{n\in\Z}$ 是带基点 CW 复形范畴上的逆变函子，满足同伦不变性、空间对长正合列、悬置同构 $\tilde h^n(X)\iso\tilde h^{n+1}(\Sigma X)$ 与楔和公理（\emph{放弃}普通上同调的维数公理 $\tilde h^n(S^0)=0,n\ne 0$），则称其为\term{约化广义上同调理论}。Brown 可表性定理断言：每个约化广义上同调理论都由某个 $\Omega$-谱 $E$ 表出（$E$ 在弱同伦等价意义下唯一，但表示同构一般不是典范唯一的）：
   \[
     \tilde h^n(X)\iso [X,E_n]_*\qquad (\forall n\in\Z).

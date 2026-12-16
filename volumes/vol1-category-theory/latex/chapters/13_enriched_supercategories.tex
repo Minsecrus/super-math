@@ -141,7 +141,7 @@
 \end{proof}
 
 \begin{example}[带权有向图与热带矩阵最短路]\label{ex:ch13-tropical-graph}
-  Lawvere 度量特意放宽对称性与有限性以适配单行道耗时、登山能耗与不可达点（$d = \infty$）。任意非负边权有向图 $G$ 均经最短路径自由生成 Lawvere 度量空间：取邻接矩阵 $M_G$（对角元 $0$、无边处 $\infty$），在\textbf{热带半环}（min-plus）上做矩阵乘法 $(A \star B)_{ij} \coloneqq \min_k (A_{ik} + B_{kj})$，反复平方有限步即收敛至精确距离矩阵 $d_G$。例如三顶点有向图 $Y$（$x \xrightarrow{4} y,\; x \xrightarrow{3} z,\; y \xrightarrow{3} x,\; z \xrightarrow{4} y$）：
+  Lawvere 度量特意放宽对称性与有限性以适配单行道耗时、登山能耗与不可达点（$d = \infty$）。任意非负边权有向图 $G$ 都通过取两点间所有有限有向路径权重的下确界自由生成 Lawvere 度量空间 $d_G(u, v) = \inf_{\gamma : u \rightsquigarrow v} w(\gamma)$，无可达路径时取 $\infty$。特别地，当 $G$ 为具有 $n \ge 1$ 个顶点的\textbf{有限}非负权有向图时，取邻接矩阵 $M_G$（对角元 $0$、无边处 $\infty$），在\textbf{热带半环}（min-plus）上做矩阵乘法 $(A \star B)_{ij} \coloneqq \min_k (A_{ik} + B_{kj})$；因无负权环的最短路径至多包含 $n - 1$ 条边，对 $M_G$ 反复平方至多 $\lceil \log_2 \max(n - 1, 1) \rceil$ 步即收敛至精确距离矩阵 $d_G$。例如三顶点有向图 $Y$（$x \xrightarrow{4} y,\; x \xrightarrow{3} z,\; y \xrightarrow{3} x,\; z \xrightarrow{4} y$）：
   \[
     M_Y = \begin{pmatrix} 0 & 4 & 3 \\ 3 & 0 & \infty \\ \infty & 4 & 0 \end{pmatrix}
     \quad\Longrightarrow\quad

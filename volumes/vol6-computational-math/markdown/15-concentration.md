@@ -172,7 +172,7 @@ $$
 
 设 Pareto 变量 $X\ge 1$ 满足尾概率 $\mathbb{P}(X > t) = t^{-\alpha}$（$\alpha > 2$），则均值 $\mu = \frac{\alpha}{\alpha-1}$ 与方差均有限；但对任意 $\lambda > 0$，由于 $e^{\lambda x} x^{-\alpha-1} \to +\infty$（$x\to\infty$），矩母函数 $\mathbb{E}[e^{\lambda(X-\mu)}] \equiv +\infty$。此时指数矩法完全失效，独立和 $\sum_{i=1}^n(X_i-\mu)$ 的远尾仅按多项式阶 $n t^{-\alpha}$ 衰减而非指数衰减，单个极端样本即可主导整批样本均值。
 
-#### 例 15.6（反例二：高维立方体体积集中于角点）
+#### 例 15.6（反例二：高维立方体体积集中于边界薄壳而非内切球或顶点）
 
 考察 $d$ 维立方体 $Q_d = [-1,1]^d$ 与其内切单位球 $B_2^d$。由体积比公式与 Stirling 近似，
 
@@ -182,7 +182,7 @@ $$
   \sim \frac{1}{\sqrt{\pi d}}\left(\frac{\pi e}{2 d}\right)^{d/2} \xrightarrow{d\to\infty} 0
 $$
 
-呈超指数衰减（当 $d=10$ 时已不足 $0.25\%$）。同时，若 $U\sim\mathrm{Unif}(Q_d)$，则 $\mathbb{E}[\|U\|_2^2] = d/3$，而 $\|U\|_2^2 = \sum_{i=1}^d U_i^2$ 经 Hoeffding 界高度集中于 $d/3 \pm O(\sqrt{d})$，半径约为 $\sqrt{d/3}\gg 1$——高维立方体几乎全部体积都集中在远离内切球的细长角点区域。
+呈超指数衰减，当 $d=10$ 时已不足 $0.25\%$。同时，若 $U\sim\mathrm{Unif}(Q_d)$，则 $\mathbb{E}[\|U\|_2^2] = d/3$，由 Hoeffding 界知 $\|U\|_2^2 = \sum_{i=1}^d U_i^2$ 高度集中于 $d/3 \pm O(\sqrt{d})$，故典型点的欧氏半径约为 $\sqrt{d/3}\gg 1$，远远落在内切单位球之外，且高概率满足 $\max_{1\le i\le d}|U_i| \ge 1 - \frac{\ln d}{d}$，即紧贴某个 $(d-1)$ 维边界超面。然而须纠正一个常见几何误区：高维立方体的体积并非集中于顶点附近。由于每个坐标满足 $1 - |U_i| \stackrel{d}{=} |U_i| \sim \mathrm{Unif}(0,1)$，随机点 $U$ 到最近顶点 $\{\pm 1\}^d$ 的欧氏距离 $\bigl(\sum_{i=1}^d(1-|U_i|)^2\bigr)^{1/2}$ 与 $\|U\|_2$ 精确同分布，同样集中在 $\sqrt{d/3}\to\infty$——典型点距所有顶点都与距原点同样遥远，全部体积实则高度集中于半径约 $\sqrt{d/3}$ 且紧邻边界超面的极薄表面壳层之中。
 
 ## 15.2 矩阵 Bernstein、Johnson–Lindenstrauss 引理与 Count-Sketch
 
@@ -563,7 +563,7 @@ $$
 > $$
 > d^{2/3}\bigl(\lambda_{\max}(H_d) - 2\bigr) \xrightarrow{d} \mathrm{TW}_\beta. \tag{15.13}
 > $$
-> 2. **样本协方差边缘普适性**：在定理 15.15 的亚指数矩假设下（实矩阵 $\beta=1$），设 $c_n\coloneqq d/n\to c\in(0,\infty)$，记有限样本谱右端 $\lambda_{+,n} \coloneqq (1+\sqrt{c_n})^2$ 与边缘涨落尺度 $\sigma_{n,d} \coloneqq \frac{(1+\sqrt{c_n})^{4/3}}{c_n^{1/6}}\, n^{-2/3}$。则
+> 2. **样本协方差边缘普适性**：在定理 15.15 的实随机矩阵设定下进一步假设元素满足亚指数尾条件，对应 $\beta=1$。设 $c_n\coloneqq d/n\to c\in(0,\infty)$，记有限样本谱右端 $\lambda_{+,n} \coloneqq (1+\sqrt{c_n})^2$ 与边缘涨落尺度 $\sigma_{n,d} \coloneqq \frac{(1+\sqrt{c_n})^{4/3}}{c_n^{1/6}}\, n^{-2/3}$。则
 >
 > $$
 > \frac{\lambda_{\max}(S_n) - \lambda_{+,n}}{\sigma_{n,d}} \xrightarrow{d} \mathrm{TW}_1. \tag{15.14}
@@ -789,7 +789,7 @@ MatBern t=0.65: emp=0.0000 bd=0.1663 max=0.471
 1. **15.1** **[基础]**  设 $X_1,\dots,X_{1000}$ 独立同分布于 $\mathrm{Bernoulli}(0.01)$，总次数 $S=\sum_{i=1}^{1000} X_i$ 的均值为 $10$、方差为 $9.9$。分别用 Hoeffding 不等式 (15.1) 与 Bernstein 不等式 (15.2) 计算单侧偏差概率 $\mathbb{P}(S - 10 \ge 15)$ 的上界，并定量解释小方差情形下 Bernstein 界为何比 Hoeffding 界锐利数个数量级。
 2. **15.2** **[基础]**  对 $d$ 维立方体 $Q_d=[-1,1]^d$ 与随机向量 $U\sim\mathrm{Unif}(Q_d)$：（a）利用精确体积公式与 Stirling 近似 $\Gamma(k+1)\sim\sqrt{2\pi k}(k/e)^k$ 验证当 $d=2m$ 为偶数时 $\mathrm{Vol}(B_2^d)/\mathrm{Vol}(Q_d) \sim (\pi d)^{-1/2}(\frac{\pi e}{2d})^{d/2}$；（b）证明对任意 $\varepsilon\in(0,1)$，$\mathbb{P}\bigl(\bigl|\frac{1}{d}\|U\|_2^2 - \frac{1}{3}\bigr| \ge \varepsilon\bigr) \le 2 e^{-2 d\varepsilon^2}$ 且 $\mathbb{P}(\max_{1\le i\le d}|U_i| \le 1 - \frac{\ln d}{d}) \le d^{-1}$。
 3. **15.3** **[进阶]**  （a）解释为何任意降维线性映射 $G:{\mathbb{R}}^d\to{\mathbb{R}}^k$（$k<d$）都不可能同时保持 ${\mathbb{R}}^d$ 中*所有*向量的长度；（b）利用定理 15.21 的 $\varepsilon$-网结论与定理 15.9 的单向量保距界，证明对任意固定的 $r$ 维线性子空间 $V\subseteq{\mathbb{R}}^d$，只要高斯投影维数 $k = O\bigl(\varepsilon^{-2}(r + \ln(1/\delta))\bigr)$，便以至少 $1-\delta$ 的概率同时对*所有* $v\in V$ 成立 $(1-\varepsilon)\|v\|_2^2 \le \|Gv\|_2^2 \le (1+\varepsilon)\|v\|_2^2$（子空间嵌入）。
-4. **15.4** **[进阶]**  结合命题 15.10 的单桶 Count-Sketch 碰撞方差 $\operatorname{Var}(\widehat{x}_i)=R^2/b$（记 $R^2 \coloneqq \sum_{j\neq i} x_j^2$）：（a）用 Chebyshev 不等式证明单张草图表满足 $\mathbb{P}(|\widehat{x}_i - x_i| \ge 2R/\sqrt{b}) \le \frac{1}{4}$；（b）独立构造 $m=5$ 张草图并取中位数 $\widetilde{x}_i = \mathrm{median}(\widehat{x}_i^{(1)},\dots,\widehat{x}_i^{(5)})$，精确计算其失败概率上界 $\frac{53}{512}$；（c）对一般 $m$，用 Chernoff/Hoeffding 界证明取 $m = O(\ln(1/\delta))$ 即可将失败概率压至 $\delta$ 以下。
+4. **15.4** **[进阶]**  结合命题 15.10 的单桶 Count-Sketch 碰撞方差 $\operatorname{Var}(\widehat{x}_i)=R^2/b$，其中 $R^2 \coloneqq \sum_{j\neq i} x_j^2$：（a）对任意 $R\ge 0$，证明单张草图表满足 $\mathbb{P}(|\widehat{x}_i - x_i| > 2R/\sqrt{b}) \le \frac{1}{4}$，并说明当 $R>0$ 时由 Chebyshev 不等式同样成立非严格界 $\mathbb{P}(|\widehat{x}_i - x_i| \ge 2R/\sqrt{b}) \le \frac{1}{4}$；（b）独立构造 $m=5$ 张草图并取中位数 $\widetilde{x}_i = \mathrm{median}(\widehat{x}_i^{(1)},\dots,\widehat{x}_i^{(5)})$，严格证明事件包含关系并计算失败概率 $\mathbb{P}(|\widetilde{x}_i - x_i| > 2R/\sqrt{b})$ 的上界 $\frac{53}{512}$；（c）对一般正整数 $m$，用 Hoeffding 界证明取 $m = O(\ln(1/\delta))$ 即可将失败概率压至 $\delta$ 以下。
 5. **15.5** **[挑战]**  设 $X\in{\mathbb{R}}^{d\times n}$ 的元素独立同分布于 $\mathcal{N}(0,1)$，样本协方差矩阵为 $S = \frac{1}{n} X X^T$。直接展开迹 $\operatorname{Tr}(S^2)$ 并精确计算有限样本期望归一化二阶谱矩
 
 $$

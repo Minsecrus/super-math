@@ -195,14 +195,14 @@ for tag, sh in specs:
             d2_err = max(d2_err, diff)
     eigs.sort(key=lambda x: (abs(x), x))
     n0 = sum(abs(x) < 1e-12 for x in eigs)
-    low6 = [round(x, 4) for x in eigs[:6]]
-    print(f"T2 {tag}: ker={n0} low6={low6} err={d2_err:.2e}")
+    sm6 = [round(x, 4) + 0.0 for x in eigs[:6]]
+    print(f"T2 {tag}: ker={n0} sm6={sm6} err={d2_err:.2e}")
 \end{pythoncode}
 
 \textbf{实测输出与解读}：
 \begin{itemize}
   \item 四维 $\Cliff_4$ 反对易关系最大误差为 $0.00\times 10^0$，手征算子 $\Gamma = \mathrm{diag}(+1,+1,-1,-1)$ 将 $\C^4$ 分解为正负手征旋量 $\Delta_4^+\oplus\Delta_4^-$，满足 $\|\Gamma^2 - I_4\| = 0.00\times 10^0$。
   \item 在 $(e_1,e_2)$ 平面旋转 $2\pi$ 后，Spin 群元满足 $\|s(2\pi)+I_4\| = 2.45\times 10^{-16}$（即 $s(2\pi)=-I_4$，需旋转 $4\pi$ 才复原），但它在 $\SO(4)$ 中的投影满足 $\|\lambda(s(2\pi))-I_4\| = 3.46\times 10^{-16}$（复原为单位旋转），且 $\lambda(s(\frac{\pi}{2}))$ 的前 $2\times 2$ 块为标准 $90^\circ$ 旋转矩阵 $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$。
-  \item 在平坦 $T^2$（$\Scal\equiv 0$）上，全部模态精确满足 $D_{\mathbf{k}}^2 = (k_1^2+k_2^2)I_2$（误差 $0.00$），验证 $D^2 = -\Delta$。周期 $\Spin$ 结构 $(0,0)$ 在 $\mathbf{k}=(0,0)$ 处有 2 维零空间（正负手征常值旋量各一，最低 6 个特征值为 $0,0,-1,-1,-1,-1$），而反周期 $\Spin$ 结构 $(\frac{1}{2},\frac{1}{2})$ 零模维数为 $0$（最低 6 个特征值为 $-\frac{\sqrt{2}}{2}\approx -0.7071$（四重）与 $+\frac{\sqrt{2}}{2}\approx +0.7071$（二重）），直观显示同一黎曼流形的不同 $\Spin$ 结构可产生截然不同的 Dirac 谱。
+  \item 在平坦 $T^2$ 上标量曲率恒为零，全部模态精确满足 $D_{\mathbf{k}}^2 = (k_1^2+k_2^2)I_2$，误差为 $0.00\times 10^0$，直接验证了 $D^2 = -\Delta$。由于 Dirac 算子的谱 $\lambda = \pm\sqrt{k_1^2+k_2^2}$ 关于零点对称且向正负无穷双向无界，并不存在代数值意义上的最低特征值，因此程序按 $(|\lambda|,\lambda)$ 升序提取绝对值最小的 6 个特征值。周期 $\Spin$ 结构 $(0,0)$ 在 $\mathbf{k}=(0,0)$ 处具有 2 维零空间，由正负手征常值旋量张成，输出 \texttt{sm6=[0.0, 0.0, -1.0, -1.0, -1.0, -1.0]}，其中 4 个 $-1$ 来自 $|\mathbf{k}|=1$ 处 8 个模态中的负特征值；反周期 $\Spin$ 结构 $(\frac{1}{2},\frac{1}{2})$ 的零模维数为 $0$，最小模长特征值为 $\pm\frac{\sqrt{2}}{2}\approx\pm 0.7071$ 且正负各四重，输出 \texttt{sm6=[-0.7071, -0.7071, -0.7071, -0.7071, 0.7071, 0.7071]}。这一对比直观展示了同一黎曼流形的不同 $\Spin$ 结构会诱导出截然不同的 Dirac 谱。
 \end{itemize}
 \end{solution}

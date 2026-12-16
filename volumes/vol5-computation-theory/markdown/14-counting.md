@@ -76,8 +76,8 @@ $$
 *第一阶段：归约至小整数权有向图圈覆盖*。给定含 $n$ 个变量与 $m$ 个子句的 3CNF 公式 $\varphi$（不失一般性设每子句恰含 $3$ 个文字），构造带权有向图 $G'$（边权取自 $\{-1,0,1,2,3\}$），使 $\operatorname{perm}(G') = 4^{3m}\cdot\#\varphi$。该图由三类部件拼装：
 
 - **变量部件**：每个变量 $x_i$ 对应一条由“真轨道”和“假轨道”并联而成的环，轨道上各带若干条外边，分别对应该变量的正文字与负文字在子句中的每次出现；轨道中每个内部顶点附带权 $1$ 自环。该部件仅有两类圈覆盖：选择真轨道外边（对应 $x_i=1$）或选择假轨道外边（对应 $x_i=0$），其余未选轨道顶点皆走自环，权均为 $+1$。
-- **子句部件**：每个 3-文字子句对应一个含 $3$ 条外边（逐一对应子句的 $3$ 个文字）的小图，其内部结构使得：若 $3$ 条外边全被选中，则不存在任何圈覆盖；而对任意真子集（至少漏掉 $1$ 条外边），恰好存在唯一一个权为 $+1$ 的圈覆盖。
-- **异或（XOR）耦合部件**：对子句中每个文字出现，用异或部件将对应变量轨道的外边 $(u,u')$ 与子句部件的外边 $(v,v')$ 耦合。该部件由 $4$ 个内部顶点构成，加权邻接矩阵为
+- **子句部件**：每个 3-文字子句对应一个由 $4$ 个顶点 $\{v_1,v_2,v_3,v_4\}$ 构成的权 $+1$ 有向小图：三个顶点 $v_1,v_2,v_3$ 各带一条*外边*自环 $e_j=(v_j,v_j)$（逐一对应子句的 $3$ 个文字），枢纽点 $v_4$ 不带自环；内部有向弧由双向星边 $(v_4,v_j),(v_j,v_4)$（$j\in\{1,2,3\}$）以及严格递增弧 $(v_1,v_2),(v_1,v_3),(v_2,v_3)$ 组成。下面逐一核验外边选中子集 $S\subseteq\{e_1,e_2,e_3\}$ 的全部 $2^3=8$ 种情形：记未被外边覆盖的顶点集为 $T\coloneqq\{v_j : e_j\notin S\}$。若 $S=\{e_1,e_2,e_3\}$，则 $T=\emptyset$，余下孤立点 $v_4$ 无自环，不存在任何圈覆盖；若 $S$ 为任意真子集，则 $T=\{v_{i_1},\dots,v_{i_k}\}$（$i_1<\cdots<i_k,\ 1\le k\le 3$）非空。因 $T$ 内部仅有下标严格递增的弧而无环，任何覆盖 $T\cup\{v_4\}$ 的有向圈必经 $v_4$，而 $v_4$ 出入度均为 $1$，故只存在唯一一个沿递增序穿过 $T$ 的单圈 $v_4\to v_{i_1}\to\cdots\to v_{i_k}\to v_4$，其权精确为 $+1$。
+- **异或（XOR）耦合部件**：对子句中每个文字出现，用异或部件将对应变量轨道的外边 $(u,u')$ 与子句部件的外边 $(v,v')$ 耦合；对上述子句自环外边 $e_j=(v_j,v_j)$ 即取 $v=v'=v_j$，将原自环替换为入弧 $v_j\to 4$ 与出弧 $1\to v_j$。该部件由 $4$ 个内部顶点构成，加权邻接矩阵为
 
 $$
 W = \begin{pmatrix}
@@ -115,7 +115,7 @@ $$
 
 #### 例 14.5（判定易而计数难的反差：匹配与 $\mathsf{2SAT}$）
 
-1. **二分图完美匹配**：判定是否存在完美匹配可在 $O(|E|\sqrt{|V|})$ 时间内解决（$\in\mathsf{P}$），但由定理 14.4，计算完美匹配数 $\operatorname{perm}(A)$ 是 $\sharpP$-完全的。以去对角全一阵 $A=J_n-I_n$ 为例，其积和式恰为第 1 章中的错排数 $D_n=n!\sum_{k=0}^n(-1)^k/k!$，而其行列式却可闭式写成 $\det(J_n-I_n)=(-1)^{n-1}(n-1)$，两者的增长阶与计算复杂度存在本质差异。
+1. **二分图完美匹配**：判定是否存在完美匹配可在 $O(|E|\sqrt{|V|})$ 时间内解决（$\in\mathsf{P}$），但由定理 14.4，计算一般二分图的完美匹配数 $\operatorname{perm}(A)$ 是 $\sharpP$-完全的，而计算行列式 $\det(A)$ 仅需多项式时间。以去对角全一阵 $A=J_n-I_n$ 为例，尽管该特例的积和式对应错排数 $D_n=n!\sum_{k=0}^n(-1)^k/k!$ 且仍可借简短递推高效求出，但其阶乘级增长已与行列式 $\det(J_n-I_n)=(-1)^{n-1}(n-1)$ 的线性量级形成鲜明对照。
 2. **2-可满足性**：判定 2CNF 公式可满足性仅需在蕴涵图中求强连通分量（线性时间，$\in\mathsf{P}$）；但 $\mathsf{\#2SAT}$ 乃至单调 $\mathsf{\#2SAT}$（等价于计算一般无向图的独立集个数）均是 $\sharpP$-完全的。
 
 若仅知 $\sharpP$ 包含 $\mathsf{NP}$，仍不足以判断计数能力与多项式层级 $\mathsf{PH}=\bigcup_{c\ge 1}\Sigma_c^p$（见第 12 章）的强弱关系。Toda 定理表明，计数能力完整覆盖了任意常深度交替量词。证明的核心桥梁是奇偶计数类 $\oplus\mathsf{P}$ 与随机唯一化技术。
@@ -281,23 +281,60 @@ $$
 > [!IMPORTANT] 定理 14.11（Jerrum–Valiant–Vazirani（JVV）等价定理）
 > 设关系 $R$ 是自归约的（为简明计设二元分支 $k=2$，深度至多 $m=\operatorname{poly}(|x|)$）。则 $|W(x)|$ 存在 FPRAS 当且仅当 $R$ 存在 FPAUS。
 
-**证明.** *方向一：近似计数 $\implies$ 几乎均匀采样*。给定 FPRAS $\mathcal{A}$ 与目标偏差 $\varepsilon\in(0,1)$。若要从非空集 $W(x)$ 采样，沿自归约树从根 $x^{(0)}=x$ 向下逐层决策 $m$ 步：在第 $t$ 层面对两个子实例 $x^{(t)}_0, x^{(t)}_1$，以精度 $\eta\coloneqq\frac{\varepsilon}{4m}$、失败率 $\delta'\coloneqq\frac{\varepsilon}{4m}$ 调用放大后的 $\mathcal{A}$ 分别得到估计值 $\widehat{Z}_0, \widehat{Z}_1$，并以概率 $\widehat{q}_b \coloneqq \widehat{Z}_b / (\widehat{Z}_0 + \widehat{Z}_1)$ 选定分支 $b\in\{0,1\}$（记 $x^{(t+1)}\coloneqq x^{(t)}_b$）。
+**证明.** *方向一：近似计数 $\implies$ 几乎均匀采样*。给定 FPRAS $\mathcal{A}$ 与目标偏差 $\varepsilon\in(0,1)$，设非空见证集 $W(x)$ 对应自归约树深度 $m\ge 1$（若 $m=0$ 则直接输出唯一见证）。关键在于仅向 $\mathcal{A}$ 请求与 $\varepsilon$ 无关的相对精度 $\eta\coloneqq\frac{1}{8m}$，而将 $\varepsilon$ 仅放入对数级的失败率与独立重复轮数中，配合叶端拒绝采样抵消路径权值偏差。
 
-由并集界，全部 $2m$ 次估计同时落在 $(1\pm\eta)$ 相对误差带内的概率至少 $1-2m\delta'=1-\varepsilon/2$。在此好事件下，每步真实转移概率 $q_b\coloneqq|W(x^{(t)}_b)|/|W(x^{(t)})|$ 与采样概率 $\widehat{q}_b$ 满足
+首先以相对精度 $\eta=\frac{1}{8m}$、失败率 $\delta_0\coloneqq\frac{\varepsilon}{4}$ 调用放大后的 $\mathcal{A}(x)$ 得根节点估计 $\widehat{Z}_{\mathrm{root}}$，并设定全局阈值 $M\coloneqq\frac{1}{2\widehat{Z}_{\mathrm{root}}}$（若 $\widehat{Z}_{\mathrm{root}}\le 0$ 则直接中止）。单次*路径—拒绝试验*按如下步骤执行：从根 $x^{(0)}=x$ 出发，维护路径分支概率累乘值 $P\leftarrow 1$；在第 $t$ 层面对子实例 $x^{(t)}_0, x^{(t)}_1$，以相对精度 $\eta=\frac{1}{8m}$、失败率 $\delta'\coloneqq\frac{\varepsilon}{8m}$ 调用放大后的 $\mathcal{A}$ 得估计值 $\widehat{Z}_0, \widehat{Z}_1$（若 $\widehat{Z}_0+\widehat{Z}_1=0$ 则本轮拒绝并返回 $\bot$），以概率 $\widehat{q}_b\coloneqq\widehat{Z}_b/(\widehat{Z}_0+\widehat{Z}_1)$ 选定分支 $b_t\in\{0,1\}$，更新 $x^{(t+1)}\coloneqq x^{(t)}_{b_t}$ 与 $P\leftarrow P\cdot\widehat{q}_{b_t}$。抵达深度 $0$ 的叶节点后，若其不含合法见证则返回 $\bot$；否则记该唯一见证为 $y\in W(x)$，若 $P\ge M$ 则以精确概率 $M/P\in(0,1]$ 接受并输出 $y$，若 $P<M$ 则拒绝并返回 $\bot$。
+
+分析单次试验的输出分布：条件于根估计落入好事件 $E_{\mathrm{root}}\coloneqq\{\widehat{Z}_{\mathrm{root}}\in[(1-\eta)|W(x)|,(1+\eta)|W(x)|]\}$（其概率至少为 $1-\frac{\varepsilon}{4}$）。固定任意叶解 $y\in W(x)$，将沿通向 $y$ 的唯一路径上全部至多 $2m$ 次 $\mathcal{A}$ 调用的随机带记作 $\omega$，则条件于 $\omega$ 时该轮抵达 $y$ 的概率恰为路径累乘值 $P_\omega(y)$，经拒绝步骤后输出 $y$ 的条件概率为 $P_\omega(y)\cdot\frac{M}{P_\omega(y)}\mathbf{1}_{P_\omega(y)\ge M}=M\cdot\mathbf{1}_{P_\omega(y)\ge M}$。对 $\omega$ 取期望立得
 
 $$
-\frac{1-\eta}{1+\eta}\,q_b \le \widehat{q}_b \le \frac{1+\eta}{1-\eta}\,q_b.
+p_y \coloneqq \mathbb{P}\bigl[\text{单次试验输出 }y\bigr]
+  = M\cdot\mathbb{P}_\omega\bigl[P_\omega(y)\ge M\bigr] \le M.
 $$
 
-沿通向任意叶解 $y\in W(x)$ 的唯一路径作望远镜乘积，真实路径概率 $\prod_{t=0}^{m-1} q_{b_t} = \frac{1}{|W(x)|}$；实际采样概率 $\widehat{\mu}(y)=\prod_{t=0}^{m-1}\widehat{q}_{b_t}$ 落在 $\bigl(1\pm\frac{\varepsilon}{2}\bigr)\frac{1}{|W(x)|}$ 之内（因 $\bigl(\frac{1+\eta}{1-\eta}\bigr)^m \le e^{3m\eta}\le e^{3\varepsilon/4}$ 稍调常数因子即可使偏差 $\le\varepsilon/2$）。叠加好事件补集至多 $\varepsilon/2$ 的全变差贡献，总全变差距离 $d_{\mathrm{TV}}\le \varepsilon$，且每步所需精度 $\eta^{-1}=O(m/\varepsilon)$ 仍为多项式级，但注意此处若要求严格 $\operatorname{poly}(\log(1/\varepsilon))$ 的 FPAUS，须结合拒绝采样修正路径权值或放宽全变差阶；经典 JVV 构造在随机化叶权调整下对全变差 $\varepsilon$ 亦保持 $\operatorname{poly}(|x|,\log(1/\varepsilon))$ 时间。
+另一方面，记 $\mathcal{G}_y$ 为沿通向 $y$ 的至多 $2m$ 次估计同时落在 $(1\pm\eta)$ 相对误差带内的好事件；由并集界有 $\mathbb{P}_\omega(\mathcal{G}_y)\ge 1-2m\delta'=1-\frac{\varepsilon}{4}$。在 $\mathcal{G}_y$ 上，每步真实转移概率 $q_{b_t}=|W(x^{(t+1)})|/|W(x^{(t)})|$ 满足 $\widehat{q}_{b_t}\ge \frac{1-\eta}{1+\eta}\,q_{b_t}$，沿至多 $m$ 步作望远镜乘积并由 Bernoulli 不等式得
 
-*方向二：几乎均匀采样 $\implies$ 近似计数*。给定 FPAUS $\mathcal{S}$ 与目标相对误差 $\varepsilon\in(0,1)$。若 $W(x)=\emptyset$ 则返回 $0$；否则沿自归约树向下构造一条“重分支”链 $x=x^{(0)}, x^{(1)},\dots,x^{(m)}$，使终叶 $|W(x^{(m)})|=1$。记 $p_t \coloneqq |W(x^{(t+1)})|/|W(x^{(t)})|$，由望远镜恒等式立得
+$$
+\begin{aligned}
+P_\omega(y)
+  &\ge \left(\frac{1-\eta}{1+\eta}\right)^m \frac{1}{|W(x)|} \\
+  &\ge (1 - 2m\eta)\frac{1}{|W(x)|}
+   = \frac{3}{4\,|W(x)|}.
+\end{aligned}
+$$
+
+而在 $E_{\mathrm{root}}$ 上有 $M = \frac{1}{2\widehat{Z}_{\mathrm{root}}} \le \frac{1}{2(1-\eta)|W(x)|}\le\frac{4}{7\,|W(x)|} < \frac{3}{4\,|W(x)|}$，故 $\mathcal{G}_y$ 必然蕴含 $P_\omega(y)\ge M$，从而对每个 $y\in W(x)$ 均有 $M(1-\frac{\varepsilon}{4})\le p_y\le M$。由此单轮接受总概率满足
+
+$$
+\begin{aligned}
+p_{\mathrm{acc}} \coloneqq \sum_{y\in W(x)} p_y
+  &\ge |W(x)|M\Bigl(1-\frac{\varepsilon}{4}\Bigr) \\
+  &\ge \frac{1}{2(1+\eta)}\cdot\frac{3}{4}
+   \ge \frac{4}{9}\cdot\frac{3}{4} = \frac{1}{3}.
+\end{aligned}
+$$
+
+记条件于接受时的输出分布为 $\tilde{\mu}(y)\coloneqq p_y/p_{\mathrm{acc}}$。因 $p_{\mathrm{acc}}\le |W(x)|M$，对一切 $y\in W(x)$ 皆有 $\tilde{\mu}(y)\ge\frac{1-\varepsilon/4}{|W(x)|}$，故其全变差距离满足
+
+$$
+\begin{aligned}
+d_{\mathrm{TV}}(\tilde{\mu}, U_{W(x)})
+  &= \sum_{y\in W(x)}\max\!\Bigl(0,\ \frac{1}{|W(x)|}-\tilde{\mu}(y)\Bigr) \\
+  &\le \frac{\varepsilon}{4}.
+\end{aligned}
+$$
+
+最后独立重复上述试验至多 $K\coloneqq\lceil 3\ln(4/\varepsilon)\rceil$ 次并输出首次接受的见证（全部拒绝则输出 $\bot$）：在 $E_{\mathrm{root}}$ 下全部拒绝的概率至多 $(1-p_{\mathrm{acc}})^K\le e^{-K/3}\le\frac{\varepsilon}{4}$。累加根失败、全部拒绝与条件分布偏差三项贡献，总全变差距离至多 $\frac{\varepsilon}{4}+\frac{\varepsilon}{4}+\frac{\varepsilon}{4}=\frac{3}{4}\varepsilon<\varepsilon$。因所有 FPRAS 调用均取精度 $\eta=\frac{1}{8m}=\operatorname{poly}(|x|)^{-1}$ 与失败率 $\ge\frac{\varepsilon}{8m}$，单次调用耗时 $\operatorname{poly}(|x|,\log(1/\varepsilon))$，总轮数 $K=O(\log(1/\varepsilon))$，故全算法在 $\operatorname{poly}(|x|,\log(1/\varepsilon))$ 时间内运行，构成严格的 FPAUS。
+
+*方向二：几乎均匀采样 $\implies$ 近似计数*。给定 FPAUS $\mathcal{S}$ 与目标相对误差 $\varepsilon\in(0,1)$。记定义 14.9(2) 对非空实例保证的多项式运行时间上界为 $T(|x|,\log(1/\eta))$。首先进行*判空检测*：独立运行 $3$ 次 $\mathcal{S}(x, 1/4)$，每次若超过时间界 $T(|x|,\log 4)$ 则强制截断中止，并用关系 $R$ 的多项式时间验证器检验输出 $y$ 是否满足 $(x,y)\in R$。若 $3$ 次均未获合法见证则直接返回 $0$。若 $W(x)=\emptyset$，任何输出皆无法通过验证，算法以概率 $1$ 返回精确值 $0$；若 $W(x)\neq\emptyset$，单次运行返回合法见证的概率至少 $1-1/4=3/4$，故误判为空的概率至多 $(1/4)^3=\frac{1}{64}$。
+
+当判空检测找到合法见证（从而确知 $W(x)\neq\emptyset$）后，沿自归约树向下构造一条“重分支”链 $x=x^{(0)}, x^{(1)},\dots,x^{(m)}$，使终叶 $|W(x^{(m)})|=1$。记 $p_t \coloneqq |W(x^{(t+1)})|/|W(x^{(t)})|$，由望远镜恒等式立得
 
 $$
 |W(x)| = \prod_{t=0}^{m-1} \frac{|W(x^{(t)})|}{|W(x^{(t+1)})|} = \prod_{t=0}^{m-1} p_t^{-1}. \tag{14.5}
 $$
 
-关键难点在于：若某步选入极小分支（$p_t\ll 1$），用随机采样估计 $p_t$ 的相对方差将显著增大。为此在每层 $t$ 调用精度 $\eta\coloneqq\frac{\varepsilon}{16m}$ 的 $\mathcal{S}(x^{(t)}, \eta)$ 独立抽取 $N$ 个样本，统计落入左支 $W(x^{(t)}_0)$ 与右支 $W(x^{(t)}_1)$ 的频率 $\widehat{p}_{t,0}, \widehat{p}_{t,1}$，并*主动选择频率较大者*作为下一节点 $x^{(t+1)}$。既然 $p_{t,0}+p_{t,1}=1$，较大分支的真实比例必有 $p_t \ge \tfrac12 - O(\varepsilon/m) \ge \tfrac13$。取 $N=\lceil 200\,m^2\varepsilon^{-2}\ln(8m)\rceil=\operatorname{poly}(m,1/\varepsilon)$，由 Hoeffding/Chernoff 界，每层经验频率 $\widehat{p}_t$ 以至少 $1-\frac{1}{4m}$ 的概率满足 $|\widehat{p}_t - p_t|\le \frac{\varepsilon}{8m} p_t$（扣除分布偏差 $\eta$ 后仍有 $(1-\frac{\varepsilon}{4m})p_t\le\widehat{p}_t\le (1+\frac{\varepsilon}{4m})p_t$）。由并集界，全部 $m$ 层同时成功的概率 $\ge \frac{3}{4}$，此时
+关键难点在于：若某步选入极小分支（$p_t\ll 1$），用随机采样估计 $p_t$ 的相对方差将显著增大。为此在每层 $t$ 以时间界 $T(|x^{(t)}|,\log(1/\eta))$ 截断调用精度 $\eta\coloneqq\frac{\varepsilon}{16m}$ 的 $\mathcal{S}(x^{(t)}, \eta)$ 独立抽取 $N\coloneqq\lceil 1200\,m^2\varepsilon^{-2}\ln(32m)\rceil=\operatorname{poly}(m,1/\varepsilon)$ 个样本，经自归约分解规则与验证器统计落入左支 $W(x^{(t)}_0)$ 与右支 $W(x^{(t)}_1)$ 的合法样本频率 $\widehat{p}_{t,0}, \widehat{p}_{t,1}$，并*主动选择频率较大者*作为下一节点 $x^{(t+1)}$（记 $\widehat{p}_t\coloneqq\max(\widehat{p}_{t,0},\widehat{p}_{t,1})$）。在条件 $W(x^{(t)})\neq\emptyset$ 下，采样分布落入两支的真实概率 $p'_{t,b}$ 满足 $|p'_{t,b}-p_{t,b}|\le\eta=\frac{\varepsilon}{16m}$；由 Hoeffding 不等式与并集界，以至少 $1-4\exp\!\bigl(-2N(\frac{\varepsilon}{48m})^2\bigr)\ge 1-\frac{1}{8m}$ 的概率，两支同时满足 $|\widehat{p}_{t,b}-p'_{t,b}|\le\frac{\varepsilon}{48m}$，从而 $|\widehat{p}_{t,b}-p_{t,b}|\le\frac{\varepsilon}{12m}$。由此较大经验分支的真实比例必满足 $p_t\ge\frac12-\frac{\varepsilon}{6m}\ge\frac13>0$（保证下一层 $W(x^{(t+1)})\neq\emptyset$ 归纳成立），且 $\frac{\varepsilon}{12m}\le\frac{\varepsilon}{4m}p_t$，即 $(1-\frac{\varepsilon}{4m})p_t\le\widehat{p}_t\le(1+\frac{\varepsilon}{4m})p_t$。对判空检测与全部 $m$ 层取并集界，全过程同时成功的概率至少为 $1-\frac{1}{64}-m\cdot\frac{1}{8m}=\frac{55}{64}>\frac34$，此时
 
 $$
 \widehat{Z} \coloneqq \prod_{t=0}^{m-1} \widehat{p}_t^{-1}
@@ -444,15 +481,17 @@ $$
 > 3. 当 $\mathrm{char}(\mathbb{F})=2$ 时，$-1=1$ 使符号因子消失，故 $\operatorname{perm}_n=\det_n\in\mathsf{VP}_{\mathbb{F}_2}$。
 
 **证明.** (1) 对 $\det\in\mathsf{VP}_{\mathbb{F}}$，尽管经典高斯消元使用除法，但可利用闭步道（clow sequence）动态规划或 Samuelson–Berkowitz 特征多项式展开构造规模 $O(n^4)$ 的无除法算术电路（亦可由 Strassen 消除法定理：对任意总次数 $d$、规模 $s$ 的带除法电路，在非零常数点处作截断至 $d$ 次的 Newton 幂级数展开，可将所有除法消去，规模增至 $O(d^2 s)$）。
-(2) 为证 $\operatorname{perm}\in\mathsf{VNP}_{\mathbb{F}}$，既可取 $t(n)=n$ 借助 Ryser 公式 (14.1)，记 $w=(w_1,\dots,w_n)\in\{0,1\}^n$ 为列子集 $S$ 的示性向量，直接写出
+(2) 为证 $\operatorname{perm}\in\mathsf{VNP}_{\mathbb{F}}$，可取 $t(n)=n$ 并借助 Ryser 公式 (14.1)，将列子集 $S$ 的示性向量记作 $w=(w_1,\dots,w_n)\in\{0,1\}^n$，写出
 
 $$
-\operatorname{perm}_n(X)
-  = \sum_{w\in\{0,1\}^n} \Bigl(\prod_{j=1}^n (2w_j - 1)\Bigr)
-    \prod_{i=1}^n \Bigl(\sum_{j=1}^n x_{ij} w_j\Bigr)
+\begin{aligned}
+\operatorname{perm}_n(X) &= \sum_{w\in\{0,1\}^n} g_n(X, w), \\
+  g_n(X, w) &\coloneqq \Bigl(\prod_{j=1}^n (2w_j - 1)\Bigr)
+    \prod_{i=1}^n \Bigl(\sum_{j=1}^n x_{ij} w_j\Bigr).
+\end{aligned}
 $$
 
-（检验：$w_j=0$ 贡献因子 $-1$，$w_j=1$ 贡献 $+1$，故 $\prod_j(2w_j-1)=(-1)^{n-|S|}$。右侧内部多项式显然具 $O(n^2)$ 规模算术电路且总次数 $2n$，立证 $\operatorname{perm}\in\mathsf{VNP}_{\mathbb{F}}$）；而当 $\mathrm{char}(\mathbb{F})\neq 2$ 时，将任意算术公式的门求值归约为有向图权和（代数版 Valiant 部件）即得 $\operatorname{perm}$ 的 $\mathsf{VNP}_{\mathbb{F}}$-完全性。
+当 $w_j=0$ 时 $2w_j-1=-1$，当 $w_j=1$ 时 $2w_j-1=1$，故 $\prod_{j=1}^n(2w_j-1)=(-1)^{n-|S|}$，上式逐项还原 Ryser 公式。关于全部变元 $(X,w)$，内部多项式 $g_n(X,w)$ 显然具 $O(n^2)$ 规模算术电路：当 $\mathrm{char}(\mathbb{F})\neq 2$ 时，前积关于 $w$ 次数为 $n$、后积关于 $X$ 与 $w$ 次数各为 $n$，故 $g_n$ 总次数为 $3n$；当 $\mathrm{char}(\mathbb{F})=2$ 时前积恒为 $1$，总次数降为 $2n$。两种情形下总次数均不超过 $3n$，从而 $\{g_n\}\in\mathsf{VP}_{\mathbb{F}}$ 且 $\operatorname{perm}\in\mathsf{VNP}_{\mathbb{F}}$。进一步，当 $\mathrm{char}(\mathbb{F})\neq 2$ 时，借助代数版 Valiant 部件将任意算术公式的门求值归约为有向图权和，即得 $\operatorname{perm}$ 的 $\mathsf{VNP}_{\mathbb{F}}$-完全性。
 (3) 在特征 $2$ 域上，$\mathrm{sgn}(\pi)\equiv 1$，故 $\operatorname{perm}_n$ 与 $\det_n$ 逐项相等。 $\blacksquare$
 
 布尔复杂度与代数复杂度之间的结构对偶可概括为如下对照图：

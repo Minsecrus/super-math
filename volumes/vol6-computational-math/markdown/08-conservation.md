@@ -255,7 +255,7 @@ $$
 > 1. 一致有界性：存在常数 $M>0$ 使 $\|U_h\|_{L^\infty} \le M$；
 > 2. 强收敛性：存在函数 $u\in L^\infty({\mathbb{R}}\times[0,\infty))$ 使 $U_h \to u$ 在 $L^1_{\mathrm{loc}}({\mathbb{R}}\times[0,\infty))$ 中强收敛（且在紧集上几乎处处收敛），并且初值离散 $U_h(\cdot,0)\to u_0$ 于 $L^1_{\mathrm{loc}}({\mathbb{R}})$。
 >
-> 则极限函数 $u$ 必为守恒律 (8.7) 的弱解（满足 (8.8)），因而其所有间断必服从 Rankine–Hugoniot 条件 (8.9)。
+> 则极限函数 $u$ 必为守恒律 (8.7) 的弱解，满足弱形式 (8.8)。特别地，若该弱解沿光滑间断曲线 $x=x_s(t)$ 存在左右极限 $u_L(t)$ 与 $u_R(t)$，则其间断传播速度必然服从 Rankine–Hugoniot 条件 (8.9)；更一般地，当 $u\in BV_{\mathrm{loc}}({\mathbb{R}}\times[0,\infty))$ 时，该跳跃条件在其跳跃集上关于一维 Hausdorff 测度 $\mathcal{H}^1$ 几乎处处对左右近似迹成立。
 
 **证明.** 任取紧支光滑测试函数 $\varphi \in C_c^\infty({\mathbb{R}}\times[0,\infty))$，记网格采样值 $\varphi_j^n \coloneqq \varphi(x_j, t_n)$。为清晰起见以两点数值通量 $F_{j+1/2}^n = F(U_j^n, U_{j+1}^n)$ 为例（多点模板完全相同）。将守恒式 (8.10) 两端乘以 $\varphi_j^n \Delta x$，并对所有 $n\ge 0$ 与 $j\in{\mathbb{Z}}$ 求和（因 $\varphi$ 紧支，仅有限项非零）：
 
@@ -299,7 +299,7 @@ $$
   \qquad (\Delta x \to 0).
 $$
 
-结合 $\|U_h\|_{L^\infty}\le M$ 及 $f$ 在 $[-M,M]$ 上连续，控制收敛定理保证 $f(U_h) \to f(u)$ 于 $L^1(K)$，进而分段常值通量 $F_h \to f(u)$ 于 $L^1(K)$。令 $\Delta x, \Delta t \to 0$，式 (8.11) 的三项分别收敛至 (8.8) 的三项积分，故 $u$ 为弱解。 $\blacksquare$
+结合 $\|U_h\|_{L^\infty}\le M$ 及 $f$ 在 $[-M,M]$ 上连续，控制收敛定理保证 $f(U_h) \to f(u)$ 于 $L^1(K)$，进而分段常值通量 $F_h \to f(u)$ 于 $L^1(K)$。令 $\Delta x, \Delta t \to 0$，式 (8.11) 的三项分别收敛至 (8.8) 的三项积分，故 $u$ 为弱解。结合定义 8.6 的分部积分推导，即得任意具左右极限的光滑间断曲线皆服从 Rankine–Hugoniot 跳跃条件 (8.9)；在局部有界变差情形 $u\in BV_{\mathrm{loc}}({\mathbb{R}}\times[0,\infty))$ 下，由 Vol'pert 链式法则与散度定理可同理得出跳跃集上 $\mathcal{H}^1$-几乎处处的近似迹跳跃条件。 $\blacksquare$
 
 若放弃守恒形式 (8.10) 而直接离散拟线性形式 $u_t + f'(u)u_x = 0$，即使格式对光滑解完全相容且稳定，在激波处也会得出严重的伪解。
 
@@ -558,12 +558,13 @@ $$ $\blacksquare$
 利用 Harten 引理，可通过**通量限制器**（flux limiter）或 **MUSCL 分段线性重构**将低阶单调通量与高阶通量非线性融合。
 
 > [!IMPORTANT] 命题 8.19（通量限制器与 Sweby TVD 区域、MUSCL 重构）
-> 考虑线性对流方程 $u_t + c u_x = 0$（$c>0$，$0 < \nu \le 1$）的高分辨率守恒通量：将迎风通量 $F_L = c U_j$ 与 Lax–Wendroff 通量 $F_H = c U_j + \frac{c(1-\nu)}{2}(U_{j+1}-U_j)$ 以光滑度比值 $r_j \coloneqq \frac{U_j - U_{j-1}}{U_{j+1} - U_j}$ 驱动的**限制器函数** $\phi(r)$ 融合：
+> 考虑线性对流方程 $u_t + c u_x = 0$（$c>0$，$0 < \nu \le 1$）的高分辨率守恒通量：将迎风通量 $F_L = c U_j$ 与 Lax–Wendroff 通量 $F_H = c U_j + \frac{c(1-\nu)}{2}(U_{j+1}-U_j)$ 以**限制器函数** $\phi(r)$ 融合：
 >
 > $$
 > F_{j+1/2}^n = c U_j^n + \frac{c(1-\nu)}{2}\,\phi(r_j^n)\,(U_{j+1}^n - U_j^n). \tag{8.20}
 > $$
 >
+> 此处当 $U_{j+1}^n \neq U_j^n$ 时定义光滑度比值 $r_j^n \coloneqq \frac{U_j^n - U_{j-1}^n}{U_{j+1}^n - U_j^n}$；当相邻网格值相等即 $U_{j+1}^n = U_j^n$ 时，直接约定式 (8.20) 中的通量修正项 $\phi(r_j^n)(U_{j+1}^n - U_j^n) = 0$，从而避免常值区与平台边缘的除零奇异。
 >
 > 1. 若 $\phi(r) = 0$（$r\le 0$）且对所有 $r>0$ 满足 $0 \le \phi(r) \le \min(2r, 2)$（称 **Sweby TVD 区域**），则格式 (8.20) 对一切 $0<\nu\le 1$ 严格 TVD；若进一步在 $r=1$ 处满足 $\phi(1)=1$ 且 Lipschitz 连续，则在光滑非极值区达到二阶精度。
 > 2. 典型 TVD 限制器包括：**minmod** $\phi_{\mathrm{mm}}(r) = \max(0, \min(1, r))$、**superbee** $\phi_{\mathrm{sb}}(r) = \max(0, \min(2r,1), \min(r,2))$ 与 **van Leer** $\phi_{\mathrm{vL}}(r) = \frac{r+|r|}{1+|r|}$。
@@ -576,13 +577,21 @@ $$ $\blacksquare$
 >
 >   只要前向 Euler 步在 $\Delta t \le \Delta t_{\mathrm{FE}}$ 下 TVD，SSP-RK2 作为两步 TVD 更新的凸组合必保持 $\mathrm{TV}(U^{n+1}) \le \mathrm{TV}(U^n)$。
 
-**证明.** 将 (8.20) 代入守恒更新 $U_j^{n+1} = U_j^n - \mu(F_{j+1/2}^n - F_{j-1/2}^n)$，利用恒等式 $\Delta U_{j+1/2}^n = \Delta U_{j-1/2}^n / r_j^n$ 改写为 Harten 增量形式 (8.18)（取 $D_{j+1/2} \equiv 0$）：
+**证明.** 记修正增量 $\psi_j^n \coloneqq \phi(r_j^n)\Delta U_{j+1/2}^n$，依上述约定当 $\Delta U_{j+1/2}^n = 0$ 时 $\psi_j^n = 0$。将 (8.20) 代入守恒更新得
 
 $$
-C_{j-1/2} = \nu\left[1 + \frac{1-\nu}{2}\left(\frac{\phi(r_j^n)}{r_j^n} - \phi(r_{j-1}^n)\right)\right].
+U_j^{n+1} - U_j^n
+  = -\nu\,\Delta U_{j-1/2}^n
+    - \frac{\nu(1-\nu)}{2}\bigl(\psi_j^n - \psi_{j-1}^n\bigr).
 $$
 
-当 $0 \le \phi(r) \le 2$ 且 $0 \le \phi(r)/r \le 2$（对 $r\le 0$ 约定 $\phi(r)=0$ 及 $\phi(r)/r = 0$）时，括号内差值满足 $-2 \le \frac{\phi(r_j)}{r_j} - \phi(r_{j-1}) \le 2$，于是
+将其改写为 Harten 增量形式 (8.18) 并取 $D_{j+1/2}\equiv 0$。当 $\Delta U_{j-1/2}^n = 0$ 时，必有 $\psi_{j-1}^n = 0$；至于 $\psi_j^n$，若 $\Delta U_{j+1/2}^n = 0$ 则依约定为零，若 $\Delta U_{j+1/2}^n \neq 0$ 则 $r_j^n = 0$ 从而 $\phi(0)=0$，故恒有 $\psi_j^n = 0$ 与 $U_j^{n+1}-U_j^n = 0$，任取 $C_{j-1/2} = \nu\in[0,1]$ 即满足增量形式。当 $\Delta U_{j-1/2}^n \neq 0$ 时，令 $\theta_j^n \coloneqq \psi_j^n / \Delta U_{j-1/2}^n$：若 $\Delta U_{j+1/2}^n \neq 0$ 则 $\theta_j^n = \phi(r_j^n)/r_j^n$，若 $\Delta U_{j+1/2}^n = 0$ 则 $\theta_j^n = 0$，这与由 $|\phi(r)|\le 2$ 导出的极限 $\lim_{|r|\to\infty}\phi(r)/r = 0$ 完全相容；同时 $\psi_{j-1}^n/\Delta U_{j-1/2}^n = \phi(r_{j-1}^n)$。于是系数统一写为
+
+$$
+C_{j-1/2} = \nu\left[1 + \frac{1-\nu}{2}\bigl(\theta_j^n - \phi(r_{j-1}^n)\bigr)\right].
+$$
+
+当 $0 \le \phi(r) \le 2$ 且对一切 $r>0$ 有 $0 \le \phi(r)/r \le 2$、对 $r\le 0$ 有 $\phi(r)=0$ 时，恒满足 $\theta_j^n\in[0,2]$ 与 $\phi(r_{j-1}^n)\in[0,2]$，故 $-2 \le \theta_j^n - \phi(r_{j-1}^n) \le 2$，进而
 
 $$
 C_{j-1/2} \ge \nu\bigl(1 - (1-\nu)\bigr) = \nu^2 \ge 0, \qquad
@@ -641,7 +650,7 @@ $$ $\blacksquare$
 > \end{aligned}
 > $$
 >
->   取极小正参数 $\varepsilon \sim 10^{-6}$ 防除零，定义非线性权重
+>   取极小正参数 $\varepsilon > 0$ 防止分母为零，定义非线性权重
 >
 > $$
 > \alpha_k \coloneqq \frac{d_k}{(\varepsilon + \beta_k)^2},
@@ -651,15 +660,17 @@ $$ $\blacksquare$
 >     u_{j+1/2}^- \coloneqq \sum_{k=0}^2 \omega_k\, u_{j+1/2}^{(k)}. \tag{8.21}
 > $$
 >
->   则：(a) 在无间断且 $u'(x_j)\neq 0$ 的光滑区域，$\omega_k = d_k + O(\Delta x^2)$，重构 (8.21) 严格保持**五阶精度** $u_{j+1/2}^- = u(x_{j+1/2}) + O(\Delta x^5)$；(b) 若某子模板 $S_k$ 跨过激波间断而另一子模板 $S_r$ 保持光滑，则 $\beta_k = O(1)$ 而 $\beta_r = O(\Delta x^2)$，于是 $\omega_k / \omega_r = O(\Delta x^4)\to 0$，格式自动屏蔽跨激波模板、退化至光滑侧的本质无振荡三阶重构。
+>   在渐近收敛分析中选取与网格尺度匹配的 $\varepsilon = O(\Delta x^2)$，则：(a) 在无间断且 $u'(x_j)\neq 0$ 的光滑区域，$\omega_k = d_k + O(\Delta x^2)$，重构 (8.21) 严格保持**五阶精度** $u_{j+1/2}^- = u(x_{j+1/2}) + O(\Delta x^5)$；(b) 若某子模板 $S_k$ 跨过激波间断使 $\beta_k = \Theta(1)$，而另一子模板 $S_r$ 保持光滑使 $\beta_r = O(\Delta x^2)$，则 $\omega_k / \omega_r = O(\Delta x^4)\to 0$，格式自动屏蔽跨激波模板、退化至光滑侧的本质无振荡三阶重构。实际固定网格计算中常直接取极小常数 $\varepsilon \sim 10^{-6}$：在 $\varepsilon \ll \beta_r \ll \beta_k$ 的预渐近区权重比仍按 $O(\Delta x^4)$ 衰减，而在 $\Delta x\to 0$ 极限或分段常值激波两侧的 $\beta_r=0$ 情形下，权重比收敛于极小的正常数 $\frac{d_k}{d_r}\bigl(\frac{\varepsilon}{\varepsilon+\beta_k}\bigr)^2 = O(\varepsilon^2)$，虽非严格趋零却已在数值上实质压制跨激波振荡。
 
-**证明.** 在光滑区域将各单元均值在 $x_j$ 处作 Taylor 展开，易验证三个子重构均满足 $u_{j+1/2}^{(k)} = u(x_{j+1/2}) + c_k \Delta x^3 + O(\Delta x^4)$，且线性最优组合满足 $\sum_{k=0}^2 d_k u_{j+1/2}^{(k)} = u(x_{j+1/2}) + O(\Delta x^5)$。对三个光滑度指标展开主项：因二阶差分为 $u''(x_j)\Delta x^2 + O(\Delta x^3)$、一阶差分为 $\pm 2u'(x_j)\Delta x + O(\Delta x^3)$，三者均共享相同首项
+**证明.** 在光滑区域将各单元均值在 $x_j$ 处作 Taylor 展开，易验证三个子重构均满足 $u_{j+1/2}^{(k)} = u(x_{j+1/2}) + c_k \Delta x^3 + O(\Delta x^4)$，且线性最优组合满足 $\sum_{k=0}^2 d_k u_{j+1/2}^{(k)} = u(x_{j+1/2}) + O(\Delta x^5)$。对三个光滑度指标展开主项：二阶差分为 $u''(x_j)\Delta x^2 + O(\Delta x^3)$，而三个一阶导数差分中 $\Delta x^2$ 项精确抵消、皆为 $\pm 2u'(x_j)\Delta x + O(\Delta x^3)$，因此三者共享相同首项
 
 $$
-\beta_k = \bigl(u'(x_j)\,\Delta x\bigr)^2\bigl(1 + O(\Delta x^2)\bigr) \qquad (u'(x_j)\neq 0).
+\beta_k = \bigl(u'(x_j)\,\Delta x\bigr)^2 + O(\Delta x^4)
+  = \bigl(u'(x_j)\,\Delta x\bigr)^2\bigl(1 + O(\Delta x^2)\bigr)
+  \qquad (u'(x_j)\neq 0).
 $$
 
-代入 (8.21)（在 $\varepsilon \ll \beta_k$ 渐近区），分母同除以 $(u'\Delta x)^4$ 后得 $\omega_k = d_k + O(\Delta x^2)$。结合 $\sum_{k=0}^2(\omega_k - d_k) = 1 - 1 = 0$，计算总重构误差：
+当 $\varepsilon = c\,\Delta x^2$（$c\ge 0$）且 $u'(x_j)\neq 0$ 时，$\varepsilon + \beta_k = \bigl(c + u'(x_j)^2\bigr)\Delta x^2\bigl(1 + O(\Delta x^2)\bigr)$ 的首项与 $k$ 无关，代入 (8.21) 消去公因子后立得 $\omega_k = d_k + O(\Delta x^2)$；即使取固定常数 $\varepsilon > 0$，由于各 $\beta_k$ 之差为 $O(\Delta x^4)$，同样满足 $\omega_k = d_k + O(\Delta x^2)$。结合 $\sum_{k=0}^2(\omega_k - d_k) = 1 - 1 = 0$，计算总重构误差：
 
 $$
 \begin{aligned}
@@ -670,7 +681,7 @@ u_{j+1/2}^- - u(x_{j+1/2})
 \end{aligned}
 $$
 
-当间断穿越 $S_k$ 时，差分跳变为 $O(1)$ 使 $\beta_k = \Theta(1)$，而完全处于光滑侧的子模板 $S_r$ 保持 $\beta_r = O(\Delta x^2)$，故权重比 $\frac{\omega_k}{\omega_r} = \frac{d_k}{d_r}\bigl(\frac{\varepsilon+\beta_r}{\varepsilon+\beta_k}\bigr)^2 = O(\Delta x^4)$，跨间断振荡被自动压制。实用中将 WENO5 空间重构（向量方程组沿 Roe 局部特征方向逐分量执行）与三阶强稳定保持 Runge–Kutta（SSP-RK3）配对，并在光滑极值点处可改用 WENO-Z 全局指示子 $\tau_5 \coloneqq |\beta_0-\beta_2|$ 避免退阶。 $\blacksquare$
+当间断穿越 $S_k$ 时，差分跳变为 $O(1)$ 使 $\beta_k = \Theta(1)$，而完全处于光滑侧的子模板 $S_r$ 保持 $\beta_r = O(\Delta x^2)$，此时精确有 $\frac{\omega_k}{\omega_r} = \frac{d_k}{d_r}\bigl(\frac{\varepsilon+\beta_r}{\varepsilon+\beta_k}\bigr)^2$。若取尺度相关参数 $\varepsilon = O(\Delta x^2)$，则分子为 $O(\Delta x^2)$ 而分母为 $\Theta(1)$，故 $\omega_k/\omega_r = O(\Delta x^4)\to 0$；若 $\varepsilon > 0$ 保持固定常数，则在 $\varepsilon \ll \beta_r \ll \beta_k$ 区域呈现 $O(\Delta x^4)$ 衰减，而在 $\Delta x\to 0$ 或 $\beta_r=0$ 时趋于正定小量 $\frac{d_k}{d_r}\bigl(\frac{\varepsilon}{\varepsilon+\beta_k}\bigr)^2 = O(\varepsilon^2)$。实用中将 WENO5 空间重构（向量方程组沿 Roe 局部特征方向逐分量执行）与三阶强稳定保持 Runge–Kutta（SSP-RK3）配对，并在光滑极值点处可改用 WENO-Z 全局指示子 $\tau_5 \coloneqq |\beta_0-\beta_2|$ 避免退阶。 $\blacksquare$
 
 ## 8.4 数值镜像：无粘 Burgers 激波、稀疏波与高分辨率格式对比
 

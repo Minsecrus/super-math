@@ -61,7 +61,7 @@
   T \vdash \neg\exists y\,\Bigl(\mathrm{Prf}_T(y,\overline{\ulcorner\bot\urcorner})
   \land \forall z\le y\,\neg\mathrm{Prf}_T(z,\overline{\ulcorner\neg\bot\urcorner})\Bigr),
 \]
-即 $T\vdash \neg\mathrm{Prov}_T^R(\overline{\ulcorner\bot\urcorner})$。这与第二不完备定理并不矛盾，因为 Rosser 谓词 $\Box^R$ 破坏了 Hilbert--Bernays--L\"ob 条件中的 \textbf{(D2)}（分离封闭性）与 \textbf{(D3)}（形式化正内省）：若 (D1)–(D3) 同时对 $\Box^R$ 成立，则定理~\ref{thm:ch10-second-lob} 的证明照样适用并会导出 $T\vdash\bot$ 的矛盾。
+即 $T\vdash \neg\mathrm{Prov}_T^R(\overline{\ulcorner\bot\urcorner})$。记 $\Box^R\varphi\coloneqq\mathrm{Prov}_T^R(\overline{\ulcorner\varphi\urcorner})$。先验证条件 \textbf{(D1)} 仍对 $\Box^R$ 成立：若 $T\vdash\varphi$，取 $\varphi$ 的一个形式证明编码 $p\in\N$，由 $\mathrm{Prf}_T$ 的表示性有 $T\vdash\mathrm{Prf}_T(\overline{p},\overline{\ulcorner\varphi\urcorner})$；又因 $T$ 一致，对所有 $k\le p$ 均有 $k$ 不是 $\neg\varphi$ 的证明编码，故 $T\vdash\forall z\le\overline{p}\,\neg\mathrm{Prf}_T(z,\overline{\ulcorner\neg\varphi\urcorner})$，由此存在引入即得 $T\vdash\Box^R\varphi$，推理与定理~\ref{thm:ch10-first-incomp} 第一步完全一致。注意定理~\ref{thm:ch10-second-lob} 的证明仅依赖对角引理与三条可导性条件 (D1)–(D3)。若 \textbf{(D2)} 与 \textbf{(D3)} 同时对 $\Box^R$ 成立，则结合已证的 (D1) 与 $T\vdash\neg\Box^R\bot$，套用定理~\ref{thm:ch10-second-lob} 便会导出 $T\vdash\bot$，与 $T$ 一致性矛盾。因此对 Rosser 谓词 $\Box^R$ 而言，(D2) 与 (D3) 至少有一条必然失效，故 $T\vdash\neg\Box^R\bot$ 与第二不完备定理毫无矛盾；特别地，在不固定具体编码方案的抽象表示下，该反证确立的是 $\neg(\mathrm{D2}\land\mathrm{D3})$ 而非两者各自必败，而在标准编码下 (D2) 因拼接证明后无法排除中间插入否定证明而典型失效。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch10-6}]

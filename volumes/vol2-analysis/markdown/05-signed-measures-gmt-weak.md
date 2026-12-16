@@ -361,7 +361,7 @@ $$
 >     此时 $\mathbf{M}_W(T) = \int_{M \cap W} \theta\,\mathrm{d}\mathcal{H}^k$。若 $T \in \mathcal{R}_k(U)$ 且 $\partial T \in \mathcal{R}_{k-1}(U)$（均具局部有限质量），则称 $T$ 为**整 $k$-流**（integral current），全体记为 $\mathbf{I}_k(U)$。
 > 3. **$k$ 维变分流形**（varifold）：为摆脱定向要求（例如容纳 Möbius 带或交角为 $120^\circ$ 的三重接缝肥皂膜），定义 $U$ 上的**一般 $k$-变分流形**为 Grassmann 丛 $G_k(U) \coloneqq U \times G(n, k)$ 上的正 Radon 测度 $V$；特别地，**整重可求长变分流形** $\mathbf{v}(M, \theta)$ 由 $V(\varphi) \coloneqq \int_M \varphi(x, T_x M)\,\theta(x)\,\mathrm{d}\mathcal{H}^k(x)$ 给出。沿任意紧支光滑向量场 $X \in C_c^1(U, \mathbb{R}^n)$ 的**一阶变分**定义为 $\delta V(X) \coloneqq \int_{G_k(U)} \operatorname{div}_S X(x)\,\mathrm{d} V(x, S)$（$\operatorname{div}_S$ 为沿 $k$-平面 $S$ 的切向散度）；满足 $\delta V \equiv 0$ 者称为**驻定变分流形**（stationary varifold），即广义极小曲面。
 
-光滑定向流形族在面积有界下可能出现颈部收缩、支集重叠加倍或拓扑亏格突变，从而逃出经典微分流形范畴；而整流空间 $\mathbf{I}_k(U)$ 在弱拓扑下恰好闭合，这是几何测度论的核心紧性定理：
+光滑定向流形族在面积有界下可能出现颈部收缩、支集重叠加倍或拓扑亏格突变，从而逃出经典微分流形范畴；与之相对，只要整 $k$-流列在每个相对紧开集上同时保持质量与边界质量一致有界，其弱收敛子列必仍落入整流空间 $\mathbf{I}_k(U)$ 之中。这正是几何测度论的核心紧性定理：
 
 > [!IMPORTANT] 定理 5.17（Federer–Fleming 紧性定理与广义 Plateau 问题）
 > 设 $U \subseteq \mathbb{R}^n$ 为开集，$1 \le k \le n$。
@@ -572,4 +572,4 @@ $$
     (a) 设 $\mu_n, \mu \in \mathcal{P}(\mathbb{R})$ 对应的累积分布函数为 $F_n(x) \coloneqq \mu_n((-\infty, x])$ 与 $F(x) \coloneqq \mu((-\infty, x])$。利用 Portmanteau 定理 5.20 证明：$\mu_n \Rightarrow \mu$ 当且仅当在 $F$ 的每一个连续点 $x \in \mathbb{R}$ 处均有 $\lim_{n\to\infty} F_n(x) = F(x)$。
     (b) 若 $\{\mu_n\} \subseteq \mathcal{P}(\mathbb{R})$ 满足一致 $p$ 阶矩界 $\sup_{n \ge 1} \int_\mathbb{R} |x|^p\,\mathrm{d}\mu_n(x) \le M < \infty$（某 $p > 0$），证明 $\{\mu_n\}$ 胎紧，从而由 Prokhorov 定理必含弱收敛子列。
 6. **5.6** **[编程]**
-    编写 Python 脚本完成两项计算实验：(a) 利用 Cantor 测度自相似律（例 5.9(iii)）推导出精确矩递推式 $M_m = \int_0^1 x^m\,\mathrm{d}\mu_\varphi$，求出 $m = 1, \dots, 6$ 的解析值并与 $k=12$ 阶中点原子逼近误差逐项对照；(b) 对指数分布 $\mathrm{Exp}(1)$ 生成 $N \in \{100, 400, 1600, 6400\}$ 的经验样本（每规模重复 $30$ 次取均值），利用分位数积分 $W_1 = \int_0^1 |F_N^{-1}(u) - F^{-1}(u)|\,\mathrm{d} u$ 验证 $\sqrt{N}\,W_1$ 趋于稳定常数。
+    编写 Python 脚本完成两项计算实验：(a) 利用 Cantor 测度自相似律（例 5.9(iii)）推导出精确矩递推式 $M_m = \int_0^1 x^m\,\mathrm{d}\mu_\varphi$，求出 $m = 1, \dots, 6$ 的解析值并与 $k=12$ 阶中点原子逼近误差逐项对照；(b) 对指数分布 $\mathrm{Exp}(1)$ 生成规模为 $N \in \{100, 400, 1600, 6400\}$ 的经验样本，每规模独立重复 $400$ 次并利用分位数积分 $W_1 = \int_0^1 |F_N^{-1}(u) - F^{-1}(u)|\,\mathrm{d} u$ 估计期望 $\mathbb{E}[\sqrt{N}\,W_1(\hat{\mu}_N, \mathrm{Exp}(1))]$ 及其标准误，验证该期望稳定在 Donsker 理论极限 $\sqrt{\pi/2} \approx 1.2533$ 附近。

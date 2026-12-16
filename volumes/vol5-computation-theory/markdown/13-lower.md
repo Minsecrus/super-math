@@ -157,11 +157,11 @@ $$
 >
 > 1. **可构造性**：给定 $f$ 的真值表（长 $N=2^n$），可在 $\operatorname{poly}(N)$ 时间内判定 $f\in\mathcal{C}_n$；
 > 2. **大测度性**：均匀随机布尔函数 $f$ 满足 $\mathbb{P}_f[f\in\mathcal{C}_n] \ge 2^{-O(n)}$；
-> 3. **有用性**：$\Lambda$ 中的任何函数皆不属于 $\mathcal{C}_n$。
+> 3. **有用性**：对 $\Lambda$ 中的任意布尔函数族 $\{f_n\}_{n\ge 1}$，当 $n$ 充分大时均有 $f_n\notin\mathcal{C}_n$。当 $\Lambda=\mathsf{P}/\mathsf{poly}$ 时，这一渐近条件等价于对任意固定多项式 $p(n)$，只要 $n$ 充分大，$\mathcal{C}_n$ 便不含任何可由规模不超过 $p(n)$ 的电路计算的 $n$ 元布尔函数。
 >
 > 若 $\mathsf{P}/\mathsf{poly}$ 中存在抗次指数时间攻击的伪随机函数族（PRF），则*不存在*任何针对 $\mathsf{P}/\mathsf{poly}$ 的自然证明。
 
-**证明.** 反设存在针对 $\mathsf{P}/\mathsf{poly}$ 的自然性质 $\mathcal{C}=\{\mathcal{C}_n\}$。将可构造性判定算法视作区分器 $D$：输入某个待测函数 $f:\{0,1\}^n\to\{0,1\}$ 的完整真值表，耗时 $2^{c_1 n}$ 输出 $1$ 当且仅当 $f\in\mathcal{C}_n$。设 $\{f_k\}$ 是安全参数 $\kappa$ 下抗 $2^{\kappa^\varepsilon}$-时间攻击且可由 $\operatorname{poly}(\kappa)$ 规模电路计算的伪随机函数族，取输入长度 $n \coloneqq \lceil \kappa^{\varepsilon/(2 c_1)}\rceil$。对真随机函数 $R$，大测度性给出 $\mathbb{P}[D(R)=1]\ge 2^{-c_2 n}$；对伪随机函数 $f_k\in\mathsf{P}/\mathsf{poly}$，有用性强制 $\mathbb{P}[D(f_k)=1]=0$。于是 $D$ 在次指数时间 $2^{c_1 n} \ll 2^{\kappa^\varepsilon}$ 内以显著优势 $\ge 2^{-c_2 n}$ 区分了 $f_k$ 与真随机函数，与伪随机函数族的密码学安全性矛盾。 $\blacksquare$
+**证明.** 反设存在针对 $\mathsf{P}/\mathsf{poly}$ 的自然性质 $\mathcal{C}=\{\mathcal{C}_n\}$。将可构造性判定算法视作区分器 $D$：输入某个待测函数 $f:\{0,1\}^n\to\{0,1\}$ 的完整真值表，耗时 $2^{c_1 n}$ 输出 $1$ 当且仅当 $f\in\mathcal{C}_n$。设 $\{f_k\}$ 是安全参数 $\kappa$ 下抗 $2^{\kappa^\varepsilon}$-时间攻击、可由 $\operatorname{poly}(\kappa)$ 规模电路计算的伪随机函数族，并取输入长度 $n \coloneqq \lceil \kappa^{\varepsilon/(2 c_1)}\rceil$。令 $f_k$ 仅在前 $n$ 位输入变化而将其余输入位固定为零，则对每个密钥 $k$ 所得 $n$ 元函数均可由规模不超过同一多项式 $p(n)=\operatorname{poly}(\kappa)$ 的电路计算。当 $\kappa$ 与 $n$ 充分大时，大测度性对真随机函数 $R$ 给出 $\mathbb{P}[D(R)=1]\ge 2^{-c_2 n}$，而有用性强制对全部密钥 $k$ 皆有 $f_k\notin\mathcal{C}_n$，即 $\mathbb{P}_k[D(f_k)=1]=0$。于是 $D$ 在次指数时间 $2^{c_1 n} \ll 2^{\kappa^\varepsilon}$ 内以显著优势 $\ge 2^{-c_2 n}$ 区分了 $f_k$ 与真随机函数，与伪随机函数族的密码学安全性矛盾。 $\blacksquare$
 
 Hå{}stad 切换引理本质上属于自然证明（随机函数在随机限制下高概率不简化为浅决策树，具有大测度与可构造性），它之所以不触发矛盾，恰恰因为 $\mathsf{AC}^0$ 弱到无法计算伪随机函数；而欲证 $\mathsf{NP}\not\subseteq\mathsf{P}/\mathsf{poly}$，证明技术必须绕开相对化障碍、自然证明障碍以及下文刻画的**代数化障碍**——三者合称复杂度下界理论的**三大障碍**。
 
@@ -172,7 +172,7 @@ Hå{}stad 切换引理本质上属于自然证明（随机函数在随机限制�
 > 2. 存在神谕 $A$ 与低次代数扩张 $\widetilde{A}$ 使 $\mathsf{NP}^{\widetilde{A}}\subseteq\mathsf{P}^A\subseteq\mathsf{P}/\mathsf{poly}^A$，亦存在神谕 $B$ 使其低次代数扩张 $\widetilde{B}$ 满足 $\mathsf{NP}^B\not\subseteq\mathsf{P}^{\widetilde{B}}$（乃至 $\mathsf{NP}^B\not\subseteq\mathsf{P}/\mathsf{poly}^{\widetilde{B}}$）。因此，任何能够代数化的证明技术（包括纯算术化与和校验方法）既无法证明分离 $\mathsf{P}\neq\mathsf{NP}$ 或 $\mathsf{NP}\not\subseteq\mathsf{P}/\mathsf{poly}$，也无法证明包含 $\mathsf{P}=\mathsf{NP}$ 或 $\mathsf{NP}\subseteq\mathsf{P}/\mathsf{poly}$。
 
 **证明.** （证明要点）(1) 在 Shamir 协议与 Toda 定理中，算术化仅要求将神谕 $A$ 替换为低次多线性扩张 $\widetilde{A}$，从而验证者可在 $\mathbb{F}_q^n$ 任意点查询 $\widetilde{A}$ 并沿用原有和校验证明，故其自然代数化。
-(2) 令神谕 $A$ 取为 $\mathsf{PSPACE}$-完全语言 $\mathrm{TQBF}$，并取其可在 $\mathsf{PSPACE}$ 内直接计算的多线性扩张 $\widetilde{A}$，立得 $\mathsf{NP}^{\widetilde{A}}\subseteq\mathsf{PSPACE}=\mathsf{P}^A\subseteq\mathsf{P}/\mathsf{poly}^A$，故任何代数化分离都无法证得 $\mathsf{P}\neq\mathsf{NP}$ 或 $\mathsf{NP}\not\subseteq\mathsf{P}/\mathsf{poly}$。反之，取随机神谕 $B$ 及其多线性扩张 $\widetilde{B}$，借助低次多项式在少量查询下的局部限制（或由通信复杂度中 $\mathrm{DISJ}$ 的多项式协议下界），可证 $\mathsf{NP}^B\not\subseteq\mathsf{P}^{\widetilde{B}}$ 与 $\mathsf{NP}^B\not\subseteq\mathsf{P}/\mathsf{poly}^{\widetilde{B}}$，故任何代数化包含也无法证得 $\mathsf{P}=\mathsf{NP}$ 或 $\mathsf{NP}\subseteq\mathsf{P}/\mathsf{poly}$。定理 13.5(4) 的 Williams 证明之所以成功突破，正是因为其依赖了图灵机非确定时间层级与具体电路可满足性算法的非代数化组合。 $\blacksquare$
+(2) 令神谕 $A$ 取为 $\mathsf{PSPACE}$-完全语言 $\mathrm{TQBF}$，并取其可在 $\mathsf{PSPACE}$ 内直接计算的多线性扩张 $\widetilde{A}$，立得 $\mathsf{NP}^{\widetilde{A}}\subseteq\mathsf{PSPACE}=\mathsf{P}^A\subseteq\mathsf{P}/\mathsf{poly}^A$，故任何代数化分离都无法证得 $\mathsf{P}\neq\mathsf{NP}$ 或 $\mathsf{NP}\not\subseteq\mathsf{P}/\mathsf{poly}$。反之，利用双人通信复杂度中的集合不相交问题 $\mathrm{DISJ}_{2^n}$ 构造神谕 $B$ 及其多线性扩张 $\widetilde{B}$：首先，对一致类 $\mathsf{P}^{\widetilde{B}}$，在每个长度 $n$ 上将一对布尔向量 $X_n, Y_n\in\{0,1\}^{2^n}$ 分别编码为 $B(1^n,y,0)=X_n(y)$ 与 $B(1^n,y,1)=Y_n(y)$，定义 $L_B\coloneqq\{1^n : \exists y\in\{0,1\}^n,\, B(1^n,y,0)=B(1^n,y,1)=1\}\in\mathsf{NP}^B$。因多线性扩张关于末位坐标呈线性组合，甲乙双方仅交换 $O(\log q)=\operatorname{poly}(n)$ 比特即可精确模拟对 $\widetilde{B}$ 在 $\mathbb{F}_q$ 上的一次查询，故任何 $\mathsf{P}^{\widetilde{B}}$ 算法均诱导 $\mathrm{DISJ}_{2^n}$ 的多项式比特确定性通信协议，与定理 13.13 的 $\Omega(2^n)$ 下界矛盾。其次，为将分离推进至非一致类 $\mathsf{P}/\mathsf{poly}^{\widetilde{B}}$，单个一元实例 $1^n$ 不再奏效——依赖神谕 $B$ 的建议串 $\alpha_n$ 仅需 $1$ 比特即可硬编码该实例答案。为此须在每个长度 $n$ 上对全部 $2^n$ 个输入 $x\in\{0,1\}^n$ 独立编码一份由 $\mathrm{DISJ}_{2^n}$ 困难分布抽得的稀疏随机实例 $(X_x,Y_x)$，定义 $L_B\coloneqq\{x\in\{0,1\}^n : \exists y\in\{0,1\}^n,\, B(x,y,0)=B(x,y,1)=1\}\in\mathsf{NP}^B$。对任意固定规模 $s=\operatorname{poly}(n)$ 的神谕电路 $C$，在全部 $2^n$ 个输入上模拟 $C^{\widetilde{B}}$ 仅耗总通信量 $O(2^n s^2)\ll 2^n\cdot 2^n$；由 $\mathrm{DISJ}_{2^n}$ 的直积通信下界，单个固定电路同时答对全部 $2^n$ 个实例的概率至多为 $2^{-\Omega(2^n)}$。对全部至多 $2^{O(s\log s)}=2^{\operatorname{poly}(n)}$ 个规模不超过 $s$ 的电路取并界，存在多项式电路计算 $L_B$ 的概率趋于零，由 Borel–Cantelli 引理立得满足 $\mathsf{NP}^B\not\subseteq\mathsf{P}/\mathsf{poly}^{\widetilde{B}}$ 的神谕 $B$，故任何代数化包含也无法证得 $\mathsf{P}=\mathsf{NP}$ 或 $\mathsf{NP}\subseteq\mathsf{P}/\mathsf{poly}$。定理 13.5(4) 的 Williams 证明之所以成功突破，正是因为其依赖了图灵机非确定时间层级与具体电路可满足性算法的非代数化组合。 $\blacksquare$
 
 > **注 13.10（元复杂度与最小电路规模问题（$\mathrm{MCSP}$））**：
 自然证明障碍（定理 13.8）促使理论界直接把“判定一个函数的电路复杂度”本身作为核心研究对象，形成**元复杂度**（meta-complexity）方向。定义**最小电路规模问题**（Minimum Circuit Size Problem, $\mathrm{MCSP}$）：输入为 $n$ 元布尔函数 $f:\{0,1\}^n\to\{0,1\}$ 的完整真值表（长度 $N=2^n$）与阈值 $s$（一元编码），判定 $f$ 是否可由规模不超过 $s$ 的布尔电路计算。显然 $\mathrm{MCSP}\in\mathsf{NP}$（以电路为证书并在全部 $N$ 个输入上核验），但其是否属于 $\mathsf{P}$ 或 $\mathsf{NP}$-完全至今仍是重大公开问题：一方面，若 $\mathrm{MCSP}\in\mathsf{P}$，则“电路规模 $>s$”本身即构成针对 $\mathsf{P}/\mathsf{poly}$ 的自然性质，从而直接攻破一切拟多项式安全伪随机函数；另一方面，近期关于 $\mathrm{MCSP}$ 及第 11 章时间有界 Kolmogorov 复杂度 $K^t$ 的平均情形困难性研究证明，密码学单向函数的存在性与 $K^t$ 的平均情形难解性严格等价（见第 19 章）。
@@ -224,15 +224,15 @@ $$
 由此直接得出：等值函数 $\mathrm{EQ}_n(x,y)\coloneqq\mathbf{1}_{x=y}$ 的矩阵是 $2^n$ 阶单位阵 $I_{2^n}$，秩为 $2^n$，故 $D(\mathrm{EQ}_n)\ge n$；模 $2$ 内积 $\mathrm{IP}_n(x,y)\coloneqq\langle x,y\rangle\bmod 2$ 的相位矩阵为 $2^n$ 阶 Hadamard 阵 $H_n$，满足 $H_n H_n^\top = 2^n I_{2^n}$，满秩 $2^n$，故 $D(\mathrm{IP}_n)\ge n$。相比之下，只要允许公开随机性与任意小的错误率，$\mathrm{EQ}_n$ 的通信复杂度便从线性 $n$ 位降至常数。
 
 > [!IMPORTANT] 命题 13.15（公开随机指纹与 $\mathrm{EQ}_n$ 的指数分离）
-> 对任意错误率 $\epsilon\in(0,1)$ 与任意输入长度 $n\ge 1$，等值问题的公开随机通信复杂度满足
+> 在定义 13.11 双方均知晓输出的标准模型下，对任意错误率 $\epsilon\in(0,1)$ 与任意输入长度 $n\ge 1$，等值问题的公开随机通信复杂度满足
 >
 > $$
-> R_\epsilon^{\mathrm{pub}}(\mathrm{EQ}_n) \le \lceil\log_2(1/\epsilon)\rceil,
+> R_\epsilon^{\mathrm{pub}}(\mathrm{EQ}_n) \le \lceil\log_2(1/\epsilon)\rceil + 1,
 > $$
 >
-> 独立于输入长度 $n$。（相比之下，集合不相交即便允许双边随机误差仍需 $R_{1/3}^{\mathrm{pub}}(\mathrm{DISJ}_n)=\Omega(n)$。）
+> 独立于输入长度 $n$；若仅要求乙单方输出，则上界进一步降为 $\lceil\log_2(1/\epsilon)\rceil$。相比之下，集合不相交即便允许双边随机误差仍需 $R_{1/3}^{\mathrm{pub}}(\mathrm{DISJ}_n)=\Omega(n)$。
 
-**证明.** 取 $k\coloneqq\lceil\log_2(1/\epsilon)\rceil$。甲乙利用公开随机串取出 $k$ 个独立均匀随机向量 $r_1,\dots,r_k\in\mathbb{F}_2^n$。甲计算 $k$ 位指纹 $h(x)\coloneqq(\langle x,r_1\rangle,\dots,\langle x,r_k\rangle)\bmod 2$ 并发送给乙，乙比对 $h(x)=h(y)$ 否并输出。若 $x=y$ 则必输出 $1$（零误差）。若 $x\neq y$，记非零差向量 $\Delta\coloneqq x\oplus y$ 并固定一个使 $\Delta_j=1$ 的坐标 $j$；对任意向量 $r\in\mathbb{F}_2^n$，将其与翻转第 $j$ 位的 $r'\coloneqq r\oplus e_j$ 配对，由于 $\langle \Delta, r'\rangle = \langle \Delta, r\rangle \oplus 1$，每对中恰有一者使 $\langle \Delta, r\rangle=0$，故单次碰撞概率精确为 $\frac12$。$k$ 次独立重复的误判概率为 $2^{-k}\le\epsilon$。 $\blacksquare$
+**证明.** 取 $k\coloneqq\lceil\log_2(1/\epsilon)\rceil$。甲乙利用公开随机串取出 $k$ 个独立均匀随机向量 $r_1,\dots,r_k\in\mathbb{F}_2^n$。甲计算 $k$ 位指纹 $h(x)\coloneqq(\langle x,r_1\rangle,\dots,\langle x,r_k\rangle)\bmod 2$ 并发送给乙，乙比对 $h(x)=h(y)$ 并将 $1$ 位判定结果回传给甲，使双方共同获知输出，总通信为 $k+1$ 位；若仅要求乙单方输出，则省去末位回传，通信量为 $k$ 位。若 $x=y$ 则必输出 $1$（零误差）。若 $x\neq y$，记非零差向量 $\Delta\coloneqq x\oplus y$ 并固定一个使 $\Delta_j=1$ 的坐标 $j$；对任意向量 $r\in\mathbb{F}_2^n$，将其与翻转第 $j$ 位的 $r'\coloneqq r\oplus e_j$ 配对，由于 $\langle \Delta, r'\rangle = \langle \Delta, r\rangle \oplus 1$，每对中恰有一者使 $\langle \Delta, r\rangle=0$，故单次碰撞概率精确为 $\frac12$。$k$ 次独立重复的误判概率为 $2^{-k}\le\epsilon$。 $\blacksquare$
 
 #### 例 13.16（单向查表的 Hamming 压缩与矩阵秩的数域敏感性）
 
@@ -645,5 +645,5 @@ Nice TW-DP MIS (n=10, w=2): dp=4, brute=4
 2. **13.2** **[基础]**  证明归结规则 $\frac{C\lor x,\ D\lor\neg x}{C\lor D}$ 的可靠性（即任意满足两前提的真值赋值必满足结论）；并为 $\mathrm{PHP}_2^3$（$3$ 只鸽子放入 $2$ 个洞，变元 $p_{i,j}$）写出一条不超过 $10$ 步推导的显式归结反驳。
 3. **13.3** **[进阶]**  在不借助矩阵秩的前提下，直接利用引理 13.12（单色矩形剖分）证明：当 $n\ge 1$ 且甲乙双方均需知晓输出时，$D(\mathrm{EQ}_n)\ge n+1$，并给出匹配上界的 $(n+1)$ 位协议；再说明若仅要求乙输出，下界为何降为 $n$。
 4. **13.4** **[进阶]**  严格证明例 13.21 中 $k$-顶点覆盖的 Buss 规约构成有效多项式核（至多 $2k^2$ 顶点与 $k^2$ 条边，且保持是非等价）；并说明为何传统归约 $(G,k)\text{-IS}\mapsto (G,n-k)\text{-VC}$ 无法导出 $k$-独立集的 $\mathsf{FPT}$ 算法。
-5. **13.5** **[挑战]**  证明任何深度为 $2$ 的布尔电路（即任意 DNF 或 CNF）若精确计算 $n$ 元奇偶函数 $\mathrm{PARITY}_n$，则必包含至少 $2^{n-1}$ 个合取项（或析取子句），且每项宽度必恰为 $n$；再结合第 12 章与定理 13.3 探讨：若仅假设 $\mathrm{SAT}$ 存在多项式规模*判定*电路，搜索-判定自归约如何将其升级为见证输出电路？
+5. **13.5** **[挑战]**  证明任何精确计算 $n$ 元奇偶函数 $\mathrm{PARITY}_n$ 的 DNF 必包含至少 $2^{n-1}$ 个合取项，且其中每个可满足的合取项均须包含全部 $n$ 个变元；对偶地，任何精确计算 $\mathrm{PARITY}_n$ 的 CNF 必包含至少 $2^{n-1}$ 个析取子句，且每个非恒真的子句均须包含全部 $n$ 个变元，故化简去重后每条有效项的宽度恰为 $n$。再结合第 12 章与定理 13.3 探讨：若仅假设 $\mathrm{SAT}$ 存在多项式规模*判定*电路，搜索-判定自归约如何将其升级为见证输出电路？
 6. **13.6** **[编程]**  编写自包含 Python（NumPy）程序完成两项实验：(1) 实现 $k$-顶点覆盖的 Buss 多项式核化与 $O(2^k)$ 有界搜索树，在一张 $12$ 顶点无向图上求最小顶点覆盖并与全量 $2^{12}$ 暴力枚举核验；(2) 实现定理 13.18 的 $\mathrm{3SAT}\to\mathrm{OV}$ 中间相遇归约，将一个 $6$ 变元 $3$-CNF 拆为两组各 $N=8$ 个向量，核验正交向量对集合与全部满足真值赋值严格一一对应。

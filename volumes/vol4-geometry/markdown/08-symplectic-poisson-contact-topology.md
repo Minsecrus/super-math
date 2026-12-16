@@ -95,13 +95,13 @@ $$
 
 #### 例 8.5（${\mathfrak{g}}^*$ 上的 Lie–Poisson 结构与 Euler 刚体）
 
-设 $G$ 为李群，${\mathfrak{g}}$ 为其李代数，${\mathfrak{g}}^*$ 为对偶空间。利用典范等同 $({\mathfrak{g}}^*)^* \cong {\mathfrak{g}}$，对 $f, g \in C^\infty({\mathfrak{g}}^*)$ 在 $\xi \in {\mathfrak{g}}^*$ 处将微分 $\mathrm{d} f_\xi, \mathrm{d} g_\xi$ 视为 ${\mathfrak{g}}$ 中元素，定义**Lie–Poisson 括号**
+设 $G$ 为连通李群，${\mathfrak{g}}$ 为其李代数，${\mathfrak{g}}^*$ 为对偶空间。利用典范等同 $({\mathfrak{g}}^*)^* \cong {\mathfrak{g}}$，对 $f, g \in C^\infty({\mathfrak{g}}^*)$ 在 $\xi \in {\mathfrak{g}}^*$ 处将微分 $\mathrm{d} f_\xi, \mathrm{d} g_\xi$ 视为 ${\mathfrak{g}}$ 中元素，定义**Lie–Poisson 括号**
 
 $$
 \{f, g\}_{\pm}(\xi) \coloneqq \pm\bigl\langle \xi,\; [\mathrm{d} f_\xi, \mathrm{d} g_\xi]\bigr\rangle.
 $$
 
-该结构的辛叶恰为 $G$ 在 ${\mathfrak{g}}^*$ 上的**余伴随轨道** $\mathcal{O}_\xi = \operatorname{Ad}^*_G(\xi)$，其上诱导**Kirillov–Kostant–Souriau（KKS）辛形式** $\omega^{\mathrm{KKS}}_\xi(X^\#, Y^\#) = \pm\langle \xi, [X, Y]\rangle$。
+该结构的辛叶恰为 $G$ 在 ${\mathfrak{g}}^*$ 上的**余伴随轨道** $\mathcal{O}_\xi = \operatorname{Ad}^*_G(\xi)$；若 $G$ 不连通，则每片辛叶是余伴随轨道的连通分支，即单位连通分支 $G_0$ 的余伴随轨道 $\operatorname{Ad}^*_{G_0}(\xi)$。每片辛叶上均诱导**Kirillov–Kostant–Souriau（KKS）辛形式** $\omega^{\mathrm{KKS}}_\xi(X^\#, Y^\#) = \pm\langle \xi, [X, Y]\rangle$。
 
 取 $G = \mathrm{SO}(3)$，等同 ${\mathfrak{so}}(3) \cong {\mathfrak{so}}(3)^* \cong {\mathbb{R}}^3$（李括号为向量叉积）。体坐标系下的自由刚体由负 Lie–Poisson 括号 $\{f, g\}_-(L) = -\langle L, \nabla f \times \nabla g\rangle$ 与动能 Hamilton 量 $H(L) = \frac{1}{2}\langle L, I^{-1}L\rangle$（$I = \operatorname{diag}(I_1,I_2,I_3)$ 为主转动惯量）刻画。由 $\dot f = \{f, H\}_-$ 立得**Euler 刚体方程**
 
@@ -109,7 +109,7 @@ $$
 \dot{L} = L \times \bigl(I^{-1} L\bigr). \tag{8.2}
 $$
 
-此时 $C(L) = \frac{1}{2}\|L\|^2$ 是 Casimir 函数，余伴随辛叶正是原点与同心角动量球面 $S^2_r = \{\|L\| = r\}$，刚体轨迹必为球面 $S^2_r$ 与能量椭球 $H(L)=E$ 的交线。
+此时 $C(L) = \frac{1}{2}\|L\|^2$ 是 Casimir 函数，余伴随辛叶正是原点与同心角动量球面 $S^2_r = \{\|L\| = r\}$。由于角动量模长与动能同时守恒，刚体轨迹必位于球面 $S^2_r$ 与能量椭球 $H(L)=E$ 的交集之中；当主转动惯量互异且能量值 $E$ 非临界时，单条周期轨迹恰为该交线的一支连通分支，而在球对称退化情形 $I_1=I_2=I_3$、对称陀螺赤道平衡集或中间轴分界线处，轨道则退化为静止平衡点或连接不稳定平衡点的异宿轨。
 
 在具有充分多对合守恒量的辛流形上，Hamilton 动力学可以完全线性化。
 
@@ -251,7 +251,7 @@ $$
 
 > [!NOTE] 定义 8.14（Legendrian 纽结、Thurston–Bennequin 数与紧/过扭接触结构）
 > 1. 在 $(2n+1)$ 维接触流形 $(M,\xi)$ 中，处处切于接触分布 $\xi$ 的极大维数（$n$ 维）浸入或嵌入子流形 $L^n$ 称为**Legendrian 子流形**（$T_p L \subset \xi_p$）。当 $n=1$ 时，三维接触流形中的闭嵌入 Legendrian 曲线称为**Legendrian 纽结**。
-> 2. 在标准接触空间 $({\mathbb{R}}^3, \xi_{\mathrm{std}} = \ker(\mathrm{d} z - y\,\mathrm{d} x))$ 中，将定向 Legendrian 纽结 $K$ 沿 Reeb 方向 $\partial_z$ 微小平移得平行副本 $K'$，定义**Thurston–Bennequin 数** $\operatorname{tb}(K) \coloneqq \operatorname{lk}(K, K') \in {\mathbb{Z}}$（度量接触平面沿 $K$ 的扭转圈数），并定义**旋转数** $\operatorname{rot}(K) \in {\mathbb{Z}}$ 为切向量在 $\xi_{\mathrm{std}}$ 中的缠绕数。在前面投影（$(x,z)$-平面，因 $y = \mathrm{d} z/\mathrm{d} x$ 无垂直切线而代之以左右尖点）中，二者有显式组合公式：
+> 2. 设 $(M^3, \xi = \ker\alpha)$ 为余定向接触三维流形，由 $\mathrm{d}\alpha|_\xi$ 赋予二维平面丛 $\xi$ 典范定向，并设 $K = \partial\Sigma$ 为界定紧致连通定向 Seifert 曲面 $\Sigma\subset M$ 的零调定向 Legendrian 纽结。将 $K$ 沿 Reeb 向量场等横截于 $\xi$ 的方向微小平移得平行副本 $K'$，定义**Thurston–Bennequin 数** $\operatorname{tb}(K) \coloneqq K' \cdot \Sigma \in {\mathbb{Z}}$，它度量接触标架相对 Seifert 曲面标架的扭转圈数且不依赖 $\Sigma$ 的选取；进而取定向二维丛 $\xi|_\Sigma$ 的整体平凡化，定义**旋转数** $\operatorname{rot}_\Sigma(K) \in {\mathbb{Z}}$ 为 $K$ 的定向切向量场在该平凡化下的缠绕数。在一般余定向接触三维流形上，更换 Seifert 曲面为 $\Sigma'$ 会使旋转数改变 $\langle e(\xi), [\Sigma' - \Sigma]\rangle$，因而当 Euler 类 $e(\xi)\neq 0$ 时 $\operatorname{rot}_\Sigma(K)$ 依赖于 $\Sigma$ 的同调类。特取标准接触空间 $({\mathbb{R}}^3, \xi_{\mathrm{std}} = \ker(\mathrm{d} z - y\,\mathrm{d} x))$，由于 $\xi_{\mathrm{std}}$ 全局平凡且 $e(\xi_{\mathrm{std}})=0$，$\operatorname{tb}(K)$ 化为链环数 $\operatorname{lk}(K, K')$ 且旋转数 $\operatorname{rot}(K)$ 与 $\Sigma$ 无关；在 $(x,z)$-平面的前面投影中，因 $y = \mathrm{d} z/\mathrm{d} x$ 排除了垂直切线而代之以左右尖点，二者有显式组合公式：
 >
 > $$
 > \operatorname{tb}(K) = \operatorname{wr}(D) - \frac{1}{2}\#(\text{尖点}),
@@ -261,14 +261,12 @@ $$
 > 3. 在三维接触流形 $(M^3, \xi)$ 中，若存在嵌入圆盘 $D^2 \subset M$，其边界 $\partial D^2$ 为 Legendrian 闭曲线且沿 $\partial D^2$ 接触平面 $\xi$ 处处与圆盘切平面 $TD^2$ 重合（边界接触标架等于圆盘标架），称 $D^2$ 为**过扭盘**（overtwisted disk）。包含过扭盘的接触结构称为**过扭的**（overtwisted）；不含任何过扭盘的接触结构称为**紧的**（tight）。
 
 > [!IMPORTANT] 定理 8.15（Bennequin 不等式与 Eliashberg 紧/过扭二分定理）
-> 1. **Bennequin 不等式**：在紧接触三维流形（如 $({\mathbb{R}}^3, \xi_{\mathrm{std}})$ 或 $(S^3, \xi_{\mathrm{std}})$）中，任意界定紧致定向 Seifert 曲面 $\Sigma$（亏格 $g(\Sigma)$）的零调 Legendrian 纽结 $K = \partial\Sigma$ 均满足刚性上界
+> 1. **Bennequin–Eliashberg 不等式**：首先，在标准接触空间 $({\mathbb{R}}^3, \xi_{\mathrm{std}})$ 与 $(S^3, \xi_{\mathrm{std}})$ 上，Bennequin 无需预先假定紧性便借助辫理论直接证得：任意界定紧致连通定向 Seifert 曲面 $\Sigma$ 的定向 Legendrian 纽结 $K = \partial\Sigma$ 皆满足 $\operatorname{tb}(K) + |\operatorname{rot}(K)| \le -\chi(\Sigma)$。特别对界定嵌入圆盘的平凡纽结恒有 $\operatorname{tb}(K) \le -1$，由此排除了边界满足 $\operatorname{tb} = 0$ 的过扭盘，首次严格证明 $({\mathbb{R}}^3, \xi_{\mathrm{std}})$ 确为紧接触结构。此后 Eliashberg 将该刚性上界推广至任意余定向的紧接触三维流形 $(M^3, \xi)$：对其中任意零调定向 Legendrian 纽结 $K = \partial\Sigma$ 及其所界定的紧致连通定向 Seifert 曲面 $\Sigma$，设曲面亏格为 $g(\Sigma)$，则恒有
 >
 > $$
-> \operatorname{tb}(K) + \bigl|\operatorname{rot}(K)\bigr|
+> \operatorname{tb}(K) + \bigl|\operatorname{rot}_\Sigma(K)\bigr|
 >     \le -\chi(\Sigma) = 2g(\Sigma) - 1. \tag{8.4}
 > $$
->
->   特别对平凡纽结恒有 $\operatorname{tb}(K) \le -1$，从而直接排除了过扭盘（其边界满足 $\operatorname{tb} = 0$），证得 $({\mathbb{R}}^3, \xi_{\mathrm{std}})$ 确为紧接触结构。
 > 2. **Eliashberg 分类定理**：在任意闭定向三维流形 $M^3$ 上，过扭接触结构的同痕类与 $M^3$ 上定向二维平面场的同伦类一一对应（服从柔性 $h$-原理，完全由代数拓扑决定）；相反，紧接触结构具有高度拓扑刚性（例如 $S^3$ 上仅存在唯一的正紧接触结构，而某些三维流形上不存在任何紧接触结构）。
 
 ## 8.3 现代辛拓扑前沿：拉格朗日子流形、Gromov 非挤压、伪全纯曲线与 Floer 同调
@@ -312,7 +310,14 @@ E(u) \coloneqq \frac{1}{2}\int_\Sigma \bigl(|\partial_s u|_{g_J}^2 + |\partial_t
 = \int_\Sigma |\bar{\partial}_J u|_{g_J}^2\,\mathrm{d} s\,\mathrm{d} t + \int_\Sigma u^*\omega. \tag{8.6}
 $$
 
-因此每条 $J$-全纯曲线都是能量极小者（调和与极小曲面），且其 $g_J$-面积恒等于拓扑辛面积 $\int_\Sigma u^*\omega$。
+另一方面，由 $g_J$ 的正定性与 Wirtinger 型不等式，任意光滑映射在局部共形坐标下均满足
+
+$$
+u^*\omega \le \bigl|\partial_s u \wedge \partial_t u\bigr|_{g_J}\,\mathrm{d} s\,\mathrm{d} t
+\le \frac{1}{2}\bigl(|\partial_s u|_{g_J}^2 + |\partial_t u|_{g_J}^2\bigr)\,\mathrm{d} s\,\mathrm{d} t,
+$$
+
+积分即得 $\int_\Sigma u^*\omega \le \operatorname{Area}_{g_J}(u) \le E(u)$。当 $u$ 为 $J$-全纯曲线时，$\bar{\partial}_J u = 0$ 迫使 $\partial_t u = J\partial_s u$，映射自动弱共形且两处不等式均取等号，故 $E(u) = \operatorname{Area}_{g_J}(u) = \int_\Sigma u^*\omega$。因 $\omega$ 闭，当 $\Sigma$ 闭且在固定同调类内变分，或当 $\Sigma$ 带边并固定边界值或拉格朗日边界条件及相对同调类时，积分 $\int_\Sigma u^*\omega$ 在变分下保持不变；因而在所规定的变分类中，每条 $J$-全纯曲线同时使 Dirichlet 能量与 $g_J$-面积取到全局极小，既是调和映射又是弱共形极小曲面。
 
 > **注 8.20（Gromov 非挤压定理的证明骨架）**：设 $\varphi\colon B^{2n}(r) \hookrightarrow B^2(R) \times {\mathbb{R}}^{2n-2}$ 为辛嵌入。任取略大的 $R' > R$，将包含像集的区域紧化到闭辛流形 $W \coloneqq S^2(R') \times {\mathbb{T}}^{2n-2}$（其中球面因子辛面积为 $\pi (R')^2$）。在 $\varphi(B^{2n}(r))$ 上把 ${\mathbb{R}}^{2n}$ 的标准复结构 $J_0$ 推前为 $\varphi_* J_0$，并利用 $\mathcal{J}$ 的可缩性将其延拓为 $W$ 上的相容殆复结构 $J$。对于同调类 $A = [S^2 \times \{\mathrm{pt}\}] \in H_2(W; {\mathbb{Z}})$，由于 $A$ 是最小正辛面积类（阻止能量冒泡分裂），Gromov 紧致性定理与 Fredholm 指标计算表明：对任意 $J \in \mathcal{J}(W, \omega)$，过点 $p = \varphi(0)$ 的同调类 $A$ 中 $J$-全纯球面 $u\colon {\mathbb{CP}}^1 \to W$ 模空间具有非零度（标准乘积结构下恰有唯一一条直线球面），故至少存在一条过 $\varphi(0)$ 的 $J$-全纯球面 $u$。由 (8.6)，其总面积恰为 $\operatorname{Area}_{g_J}(u) = \int_{{\mathbb{CP}}^1} u^*\omega = \pi (R')^2$。另一方面，拉回曲片 $S \coloneqq \varphi^{-1}(u({\mathbb{CP}}^1) \cap \varphi(B^{2n}(r)))$ 是标准欧氏球 $B^{2n}(r)$ 中过球心 $0$ 的真 $J_0$-全纯曲面（因而是欧氏极小曲面）。由极小曲面的经典**单调性公式**（第 5.1 节），过球心的真极小曲面面积至少等于赤道圆盘面积 $\pi r^2$。于是 $\pi r^2 \le \operatorname{Area}(S) \le \operatorname{Area}_{g_J}(u) = \pi (R')^2$，令 $R' \to R$ 即得 $r \le R$。
 
@@ -325,7 +330,7 @@ $$
 这远强于代数拓扑的 Lefschetz 不动点下界 $|\chi(M)| = |\sum (-1)^k b_k|$（例如环面 $T^2$ 的 $\chi(T^2)=0$，而 $\sum b_k = 4$）。
 
 > [!NOTE] 定义 8.21（辛作用量泛函与 Hamilton Floer 同调导引）
-> 在 $M$ 的可缩自由环路空间 $\mathcal{L}_0 M$ 上（简化起见设 $\omega|_{\pi_2(M)} = 0$），对可缩环路 $\gamma\colon S^1 \to M$ 任取张成圆盘 $\bar\gamma\colon D^2 \to M$（$\bar\gamma|_{\partial D^2} = \gamma$），定义**辛作用量泛函**
+> 为使作用量与整数分次均不依赖封口圆盘的选取，下面假定 $[\omega]|_{\pi_2(M)} = 0$ 且第一 Chern 类满足 $c_1(TM)|_{\pi_2(M)} = 0$。在 $M$ 的可缩自由环路空间 $\mathcal{L}_0 M$ 上，对可缩环路 $\gamma\colon S^1 \to M$ 任取张成圆盘 $\bar\gamma\colon D^2 \to M$ 使 $\bar\gamma|_{\partial D^2} = \gamma$，定义**辛作用量泛函**
 >
 > $$
 > \mathcal{A}_H(\gamma)
@@ -339,14 +344,14 @@ $$
 > = \int_0^1 \omega\bigl(\dot\gamma(t) - X_{H_t}(\gamma(t)),\; \xi(t)\bigr)\,\mathrm{d} t,
 > $$
 >
-> 故临界点集 $\operatorname{Crit}(\mathcal{A}_H)$ 恰为 $X_{H_t}$ 的可缩 $1$-周期轨道。在相容度量 $g_J$ 诱导的 $L^2$ 内积下，负梯度流方程 $\partial_s u = -\nabla \mathcal{A}_H(u)$ 化为带 Hamilton 摄动的椭圆形**Floer 方程**：
+> 故临界点集 $\operatorname{Crit}(\mathcal{A}_H)$ 恰为 $X_{H_t}$ 的可缩 $1$-周期轨道。在时间 $1$-周期相容殆复结构族 $J_t$ 诱导的度量 $g_{J_t}$ 及其 $L^2$ 内积下，负梯度流方程 $\partial_s u = -\nabla \mathcal{A}_H(u)$ 化为带 Hamilton 摄动的椭圆形**Floer 方程**：
 >
 > $$
-> \partial_s u + J(u)\bigl(\partial_t u - X_{H_t}(u)\bigr) = 0,
+> \partial_s u + J_t(u)\bigl(\partial_t u - X_{H_t}(u)\bigr) = 0,
 > \qquad u\colon {\mathbb{R}} \times S^1 \to M. \tag{8.8}
 > $$
 
-与第 17 章有限维 Morse 理论的本质区别在于：$\mathcal{A}_H$ 的 Hessian 具有无穷多个正特征值与无穷多个负特征值，经典 Morse 指标均为 $\infty$，但任意两个临界轨道 $x, y$ 之间可通过谱流定义有限的**相对 Conley–Zehnder 指标** $\mu_{\mathrm{CZ}}(x) - \mu_{\mathrm{CZ}}(y) \in {\mathbb{Z}}$。以临界点集自由生成链复形 $CF_*(M, H)$，以连接相对指标差为 $1$ 的轨道的有限能量 Floer 柱面 (8.8) 的带符号计数定义边缘算子 $\partial_{\mathrm{Fl}}$（由 Gromov 紧致性与粘合定理保证 $\partial_{\mathrm{Fl}}^2 = 0$）。Floer 证明其同调 $HF_*(M, H)$ 与 $(H_t, J)$ 的选取无关；取 $C^2$-小的定常 Morse 函数 $H$ 时，有限能量 Floer 柱面不依赖 $t$ 且满足 $\partial_s u = J X_H(u) = \nabla H(u)$，即退化为 $-H$ 的普通 Morse 负梯度流线，由此得到典范同构 $HF_*(M, H) \cong H_*(M)$，直接导出 Arnold 猜想下界 (8.7)。
+与第 17 章有限维 Morse 理论的本质区别在于：$\mathcal{A}_H$ 的 Hessian 具有无穷多个正特征值与无穷多个负特征值，经典 Morse 指标均为 $\infty$，但在条件 $c_1(TM)|_{\pi_2(M)} = 0$ 下，任意两个临界轨道 $x, y$ 之间可通过谱流定义与封口圆盘无关的有限整数**相对 Conley–Zehnder 指标** $\mu_{\mathrm{CZ}}(x) - \mu_{\mathrm{CZ}}(y) \in {\mathbb{Z}}$；若无此 Chern 类消失条件，改变封口会使指标偏移 $2\langle c_1(TM), [S]\rangle$，仅能获得 ${\mathbb{Z}}/2N{\mathbb{Z}}$-分次。以临界点集自由生成链复形 $CF_*(M, H)$，并选取满足横截正则性的泛 $1$-周期相容殆复结构族 $J_t$，使得连接 $x, y$ 的有限能量解空间 $\mathcal{M}(x, y)$ 成为维数为 $\mu_{\mathrm{CZ}}(x) - \mu_{\mathrm{CZ}}(y)$ 的光滑流形。由于 Floer 方程 (8.8) 关于柱面坐标 $s\in{\mathbb{R}}$ 自治，非恒定解携带自由的 ${\mathbb{R}}$-平移作用；商去该平移群后所得约化模空间 $\widehat{\mathcal{M}}(x, y) \coloneqq \mathcal{M}(x, y)/{\mathbb{R}}$ 的维数为 $\mu_{\mathrm{CZ}}(x) - \mu_{\mathrm{CZ}}(y) - 1$。当相对指标差为 $1$ 时，$\widehat{\mathcal{M}}(x, y)$ 为有限带符号点集，其带符号计数定义边缘算子 $\partial_{\mathrm{Fl}}$，而 Gromov 紧致性与粘合定理保证 $\partial_{\mathrm{Fl}}^2 = 0$。Floer 证明其同调 $HF_*(M, H)$ 与正则对 $(H_t, J_t)$ 的选取无关；取 $C^2$-小的定常 Morse 函数 $H$ 与定常相容殆复结构 $J$ 时，有限能量 Floer 柱面不依赖 $t$ 且满足 $\partial_s u = J X_H(u) = \nabla H(u)$，即退化为 $-H$ 的普通 Morse 负梯度流线，由此得到典范同构 $HF_*(M, H) \cong H_*(M)$，直接导出 Arnold 猜想下界 (8.7)。
 
 在伪全纯曲线与 Floer 理论的推动下，现代辛拓扑进一步延伸出三大与复代数几何、表示论及量子物理深度交织的前沿结构。
 
@@ -369,13 +374,13 @@ $$
 $$
 
   亏格 $0$ 三点不变量将经典杯积形变为结合的**量子上同调积** $\alpha \star \beta$，其结合律等价于非线性偏微分方程组 WDVV 方程（在枚举几何中给出 ${\mathbb{CP}}^2$ 上过 $3d-1$ 个一般点的 $d$ 次有理曲线递推计数）。
-3. **同调镜像对称**（Homological Mirror Symmetry，HMS）：Kontsevich 猜想在辛几何（A-模型）与复代数几何（B-模型，见第 18 章 Calabi–Yau 流形）之间存在导出三角范畴等价
+3. **同调镜像对称**（Homological Mirror Symmetry，HMS）：对镜像 Calabi–Yau 对 $(X, X^\vee)$，Kontsevich 猜想在辛几何（A-模型）与复代数几何（B-模型，见第 18 章 Calabi–Yau 流形）之间存在导出三角范畴等价
   
 $$
 D^\pi\operatorname{Fuk}(X, \omega) \;\simeq\; D^b\operatorname{Coh}(X^\vee),
 $$
 
-  其中左侧为 Fukaya 范畴的分裂闭导出范畴，右侧为镜像 Calabi–Yau 流形 $X^\vee$ 上凝聚层的有界导出范畴。该等价已在椭圆曲线、四次 K3 曲面、五次 Calabi–Yau 三维流形及 Fano 环面流形等基准情形得到严格建立。
+  其中左侧为 Fukaya 范畴的分裂闭导出范畴，右侧为镜像 Calabi–Yau 流形 $X^\vee$ 上凝聚层的有界导出范畴。这一 Calabi–Yau 型等价已在椭圆曲线、四次 K3 曲面以及五次 Calabi–Yau 三维流形等基准情形得到严格建立。超越 Calabi–Yau 情形后，Fano 环面流形的镜像不再是紧致 Calabi–Yau 流形，而是配备全纯超势 $W\colon Y^\vee\to{\mathbb{C}}$ 的 Landau–Ginzburg 模型 $(Y^\vee, W)$；其同调镜像对称同样已获严格确立，此时两端的等价分别联系着 B-模型凝聚层导出范畴 $D^b\operatorname{Coh}(X)$ 与 A-模型定向 Fukaya–Seidel 范畴 $D^\pi\operatorname{FS}(Y^\vee, W)$，以及对偶方向的 Fukaya 范畴与奇点导出范畴或矩阵分解范畴 $\mathrm{MF}(Y^\vee, W)$。
 
 > **注 8.23（Kontsevich 形变量子化展望）**：
 回到第 8.1 节的一般 Poisson 流形 $(P, \pi)$，**形变量子化**（deformation quantization）寻求在形式幂级数空间 $C^\infty(P)[[\hbar]]$ 上构造结合但非交换的**星积**（star product）

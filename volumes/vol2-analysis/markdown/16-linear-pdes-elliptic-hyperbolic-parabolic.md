@@ -87,7 +87,7 @@ Lax–Milgram 交付的弱解起初仅属 $H^1(\Omega)$——二阶弱导数是�
 对方向 $e_k$ 与步长 $h \neq 0$，定义**差分商** $D_k^h u(x) \coloneqq \frac{u(x + h e_k) - u(x)}{h}$。标准基础引理断言：(a) 离散分部积分 $\int u\,(D_k^{-h} v)\,\mathrm{d} x = -\int (D_k^h u)\,v\,\mathrm{d} x$（若至少其一紧支于 $\Omega$）；(b) 若 $u \in L^2(\Omega)$ 且在 $V \subset\subset \Omega$ 上满足一致界 $\|D_k^h u\|_{L^2(V)} \le C$（$|h| < \frac{1}{2}\operatorname{dist}(V, \partial\Omega)$），则弱导数 $\partial_k u \in L^2(V)$ 存在且 $\|\partial_k u\|_{L^2(V)} \le C$（反之若 $u \in H^1(\Omega)$ 则 $\|D_k^h u\|_{L^2(V)} \le \|\partial_k u\|_{L^2(\Omega)}$）。
 
 > [!IMPORTANT] 定理 16.3（椭圆内部 $H^2$ 正则性提升）
-> 设 $a_{ij} \in C^1(\Omega)$、$b_i, c \in L^\infty(\Omega)$、$f \in L^2(\Omega)$，且 $u \in H^1(\Omega)$ 为一致椭圆方程 $Lu = f$ 的弱解。则 $u \in H^2_{\mathrm{loc}}(\Omega)$；进一步，对任意紧包含子域 $V \subset\subset \Omega$，存在仅依赖 $V, \Omega, \theta$ 与系数上界的常数 $C$ 使
+> 设 $a_{ij} \in C^1(\Omega)$、$b_i, c \in L^\infty(\Omega)$、$f \in L^2(\Omega)$，且 $u \in H^1(\Omega)$ 为一致椭圆方程 $Lu = f$ 的弱解。则 $u \in H^2_{\mathrm{loc}}(\Omega)$；进一步，对任意紧包含子域 $V \subset\subset \Omega$ 及任一中间开子域 $V \subset\subset W \subset\subset \Omega$，存在仅依赖维数 $n$、区域 $V, W, \Omega$、椭圆常数 $\theta, \Lambda$、主部梯度界 $\|\nabla a_{ij}\|_{L^\infty(W)}$ 与低阶系数界 $\|b_i\|_{L^\infty(\Omega)}, \|c\|_{L^\infty(\Omega)}$ 的常数 $C$ 使
 >
 > $$
 > \|u\|_{H^2(V)} \le C\bigl(\|f\|_{L^2(\Omega)} + \|u\|_{L^2(\Omega)}\bigr).
@@ -99,7 +99,7 @@ $$
 \sum_{i,j=1}^{n} \int_\Omega a_{ij}\,\partial_j u\,\partial_i v\,\mathrm{d} x = \int_\Omega \tilde{f}\,v\,\mathrm{d} x, \qquad \forall v \in H_0^1(\Omega). \tag{16.2}
 $$
 
-  取中间开集 $V \subset\subset W_1 \subset\subset W \subset\subset \Omega$ 及光滑截断函数 $\zeta \in C_c^\infty(W_1)$ 满足 $0 \le \zeta \le 1$ 且 $\zeta \equiv 1$ 于 $V$。对充分小 $|h| < \frac{1}{2}\operatorname{dist}(W_1, \partial W)$，构造合法检验函数（注意到差分商保持 $H_0^1$）：
+  在 $V$ 与 $W$ 之间取中间开集 $V \subset\subset W_1 \subset\subset W$ 及光滑截断函数 $\zeta \in C_c^\infty(W_1)$ 满足 $0 \le \zeta \le 1$ 且 $\zeta \equiv 1$ 于 $V$。对充分小 $|h| < \frac{1}{2}\operatorname{dist}(W_1, \partial W)$，构造合法检验函数（注意到差分商保持 $H_0^1$）：
   
 $$
 v \coloneqq -D_k^{-h}\bigl(\zeta^2 D_k^h u\bigr) \in H_0^1(W) \subset H_0^1(\Omega).
@@ -123,7 +123,7 @@ I_2 \coloneqq \sum_{i,j} \int_\Omega \Bigl[&\zeta^2 (D_k^h a_{ij})\partial_j u\,
 \end{aligned}
 $$
 
-  由一致椭圆性，主项下界立得 $I_1 \ge \theta \int_\Omega \zeta^2 |\nabla D_k^h u|^2\,\mathrm{d} x$。由于 $a_{ij} \in C^1(\overline{W})$，系数与差分商 $|D_k^h a_{ij}|$ 一致有界；对 $I_2$ 中每一项施以带参数 $\varepsilon > 0$ 的 Cauchy–Schwarz 与 Young 不等式（$|ab| \le \varepsilon a^2 + \frac{1}{4\varepsilon}b^2$），可将二阶差分商项 $\zeta|\nabla D_k^h u|$ 的权重压至任意小：
+  由一致椭圆性，主项下界立得 $I_1 \ge \theta \int_\Omega \zeta^2 |\nabla D_k^h u|^2\,\mathrm{d} x$。由于 $a_{ij} \in C^1(\overline{W})$，系数受 $\Lambda$ 控制且一阶差分商满足一致界 $|D_k^h a_{ij}| \le \|\nabla a_{ij}\|_{L^\infty(W)}$；对 $I_2$ 中每一项施以带参数 $\varepsilon > 0$ 的 Cauchy–Schwarz 与 Young 不等式（$|ab| \le \varepsilon a^2 + \frac{1}{4\varepsilon}b^2$），可将二阶差分商项 $\zeta|\nabla D_k^h u|$ 的权重压至任意小：
   
 $$
 |I_2| \le \varepsilon \int_\Omega \zeta^2 |\nabla D_k^h u|^2\,\mathrm{d} x + C_\varepsilon \int_W |\nabla u|^2\,\mathrm{d} x.
@@ -275,7 +275,7 @@ $$ $\blacksquare$
 > u(x, t_1) \le \left(\frac{t_2}{t_1}\right)^{n/2} \exp\!\left(\frac{|x - y|^2}{4(t_2 - t_1)}\right) u(y, t_2).
 > $$
 >
->     一般地，对有界连通域 $\Omega$ 上一致抛物方程 $u_t - \nabla\cdot(A\nabla u) = 0$ 的任意非负弱解及 $V \subset\subset \Omega$、$0 < t_1 < t_2 \le T$，均有 $\sup_{V} u(\cdot, t_1) \le C(n, \Lambda/\theta, V, \Omega, t_1, t_2)\inf_{V} u(\cdot, t_2)$（Moser 抛物 Harnack 定理）。
+>     一般地，Moser 抛物 Harnack 定理断言：对有界连通域 $\Omega$ 上一致抛物方程 $u_t - \nabla\cdot(A\nabla u) = 0$ 的任意非负弱解及 $V \subset\subset \Omega$、$0 < t_1 < t_2 \le T$，均有 $\sup_{V} u(\cdot, t_1) \le C(n, \theta, \Lambda, V, \Omega, t_1, t_2)\inf_{V} u(\cdot, t_2)$，其中常数分别依赖扩散上下界 $\theta$ 与 $\Lambda$ 而非仅依赖椭圆比 $\Lambda/\theta$。
 
 **证明.** **(1)** 先对球 $B_R(x_0) \subset\subset \Omega$ 证明局部尖锐界。任取 $x, y \in B_{R/4}(x_0)$，由三角不等式有包含关系 $B_{R/4}(x) \subset B_{3R/4}(y) \subset B_R(x_0)$。对调和函数调用球平均值性质并利用非负性 $u \ge 0$：
   
@@ -285,7 +285,7 @@ u(x) = \overline{\int}_{B_{R/4}(x)} u\,\mathrm{d} z
     = 3^n u(y).
 $$
 
-  对一般连通紧子域 $V \subset\subset \Omega$，取 $r < \frac{1}{4}\operatorname{dist}(V, \partial\Omega)$，用有限个半径为 $r$ 的开球 $\{B_r(x_k)\}_{k=1}^N$ 覆盖 $V$（满足 $B_{4r}(x_k) \subset\subset \Omega$）。因 $V$ 连通，任意两点 $p, q \in V$ 可由至多 $N$ 个两两相交的球链连接，沿链逐球叠乘因子 $3^n$ 即得 $u(p) \le 3^{nN} u(q)$。
+  对一般连通紧子域 $V \subset\subset \Omega$，取 $r < \frac{1}{4}\operatorname{dist}(V, \partial\Omega)$，用有限个半径为 $r$ 的开球 $\{B_r(x_k)\}_{k=1}^N$ 覆盖 $V$（满足 $B_{4r}(x_k) \subset\subset \Omega$）。因 $V$ 连通，任意两点 $p, q \in V$ 可由至多 $N$ 个相邻两球相交的球链连接，沿链逐球叠乘因子 $3^n$ 即得 $u(p) \le 3^{nN} u(q)$。
 
   **(2)** 设 $0 < t_1 < t_2$，记 $\delta \coloneqq (t_2 - t_1)/t_1 > 0$，则 $1 + \delta = t_2 / t_1$ 且 $1 + \delta^{-1} = t_2 / (t_2 - t_1)$。对任意 $x, y, z \in \mathbb{R}^n$，将 $y - z = (x - z) + (y - x)$ 展开并应用 Cauchy–Schwarz 与 Young 不等式 $2a\cdot b \le \delta|a|^2 + \delta^{-1}|b|^2$：
   
@@ -670,4 +670,4 @@ $$
    (b) 证明其无穷小生成元为 $Af = f'$，精确定义域为 $D(A) = \{f \in C^1([0, \infty)) \cap C_0([0, \infty)) \mid f' \in C_0([0, \infty))\}$；
    (c) 对任意 $\lambda > 0$，显式求解预解方程 $(\lambda I - A)f = g$ 得 $(R(\lambda, A)g)(x) = \int_x^\infty e^{-\lambda(s-x)} g(s)\,\mathrm{d} s$，并直接验证 Hille–Yosida 压缩预解界 $\|R(\lambda, A)\| \le \lambda^{-1}$。
 6. **16.6** **[编程]**
-    编写 Python 脚本：(a) 在 $[-2, 2]$ 上对一维波动跳蛙格式测试 CFL 比 $\nu = c\Delta t/\Delta x \in \{0.8, 1.0, 1.05\}$，验证 $\nu \le 1$ 保持数值稳定而 $\nu = 1.05$（数值依赖域窄于真实光锥）在 120 步内指数发散；(b) 在大区间 $[-10, 10]$ 上用 FFT 求解一维热方程，对照检验习题 16.4 的 $L^1 \to L^\infty$ 衰减上界 $\|u(\cdot, t)\|_\infty \le (4\pi t)^{-1/2}\|g\|_{L^1}$ 在 $t = 0.05, 0.20, 0.80$ 时的紧致度。
+    编写 Python 脚本：(a) 在 $[-2, 2]$ 上对一维波动跳蛙格式测试 CFL 比 $\nu = c\Delta t/\Delta x \in \{0.8, 1.0, 1.05\}$，验证 $\nu \le 1$ 保持数值稳定而 $\nu = 1.05$（数值依赖域窄于真实光锥）在 120 步内指数发散；(b) 在大周期区间 $[-10, 10]$ 上用 FFT 求解一维热方程，在周期折返误差可忽略的短中时窗 $t = 0.05, 0.20, 0.80 \ll L^2$ 内逼近全直线热解，对照检验习题 16.4 的 $L^1 \to L^\infty$ 衰减上界 $\|u(\cdot, t)\|_\infty \le (4\pi t)^{-1/2}\|g\|_{L^1}$ 的紧致度，并在大时间 $t = 50$ 处验证固定周期盒的均值下限如何偏离全直线衰减界。

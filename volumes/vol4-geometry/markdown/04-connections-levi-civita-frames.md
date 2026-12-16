@@ -446,7 +446,7 @@ $$
 
 （最后等号即 Girard 球面面积公式，也是局部 Gauss–Bonnet 公式 $\Delta\theta = \iint_{\triangle} K\,\mathrm{d} A$ 的特例。）若将闭环缩为由两正交切向量 $X, Y$ 张成的边长为 $\varepsilon$ 的无穷小平行四边形，其面积为 $\varepsilon^2$，旋转角偏移为 $\varepsilon^2 K + O(\varepsilon^3)$，一般地 $P_{\partial\square_{\varepsilon}} = I - \varepsilon^2 R(X, Y) + O(\varepsilon^3)$——这从几何上阐明了**曲率正是无穷小完整**。对比之下，平坦环面 $T^2$ 完整群平凡 $\operatorname{Hol}_p(T^2) = \{I\}$，而不可定向流形 ${\mathbb{RP}}^2$（配备球面诱导圆度规）绕非零伦闭环翻转定向，故 $\operatorname{Hol}^0_p({\mathbb{RP}}^2) = \mathrm{SO}(2)$ 而 $\operatorname{Hol}_p({\mathbb{RP}}^2) = \mathrm{O}(2)$。
 
-完整群不仅度量局部弯曲，还能在整体上对所有黎曼流形的几何结构作出纲领性分类。首先，若完整群在切空间上的表示可约，流形便会分裂为黎曼乘积。
+完整群不仅度量局部弯曲，还能在整体上对所有黎曼流形的几何结构作出纲领性分类。首先，当连通、单连通且测地完备的黎曼流形在切空间上的完整群表示可约时，该流形便整体分裂为黎曼乘积。
 
 > [!IMPORTANT] 定理 4.20（de Rham 完整群分解定理）
 > 设 $(M^n, g)$ 为连通、单连通且测地完备的黎曼流形。将 $T_p M$ 在 $\operatorname{Hol}_p(M, g)$ 作用下正交分解为
@@ -469,9 +469,9 @@ $$
 
 > [!NOTE] 定义 4.21（黎曼对称空间与 Cartan 对偶）
 > 1. 若黎曼流形 $(M, g)$ 的曲率张量整体平行，即 $\nabla R \equiv 0$，称 $(M, g)$ 为**局部对称空间**（locally symmetric space，等价于每点 $p$ 处的测地反射 $s_p(\exp_p v) = \exp_p(-v)$ 为局部等距）。
-> 2. 若对每点 $p \in M$ 均存在整体等距对合 $s_p \in \operatorname{Isom}(M, g)$ 满足 $s_p(p) = p$ 且 $\mathrm{d}(s_p)_p = -\mathrm{id}_{T_p M}$，称 $(M, g)$ 为**黎曼对称空间**（Riemannian symmetric space）。
+> 2. 若**连通**黎曼流形 $(M, g)$ 对每点 $p \in M$ 均存在整体等距对合 $s_p \in \operatorname{Isom}(M, g)$ 满足 $s_p(p) = p$ 且 $\mathrm{d}(s_p)_p = -\mathrm{id}_{T_p M}$，称 $(M, g)$ 为**黎曼对称空间**（Riemannian symmetric space）。
 
-任意黎曼对称空间必测地完备（沿测地反射可无限延拓测地线），且等距群单位分支 $G = \operatorname{Isom}^0(M, g)$ 传递作用，使 $M \cong G/K$（$K$ 为紧稳定子群）。对合共轭 $\sigma(g) = s_o g s_o$ 在李代数上诱导出**对称分解** ${\mathfrak{g}} = \mathfrak{k} \oplus \mathfrak{p}$（$\mathfrak{k}, \mathfrak{p}$ 分别为 $\mathrm{d}\sigma$ 的 $+1, -1$ 特征空间），满足
+任意连通黎曼对称空间必测地完备，沿测地反射即可无限延拓测地线；对任意两点 $p, q \in M$，沿连接它们的测地线作中点反射复合可得等距群单位分支 $G = \operatorname{Isom}^0(M, g)$ 中的元素将 $p$ 映至 $q$，故 $G$ 在 $M$ 上传递作用，使 $M \cong G/K$，其中 $K$ 为紧稳定子群。对合共轭 $\sigma(g) = s_o g s_o$ 在李代数上诱导出**对称分解** ${\mathfrak{g}} = \mathfrak{k} \oplus \mathfrak{p}$（$\mathfrak{k}, \mathfrak{p}$ 分别为 $\mathrm{d}\sigma$ 的 $+1, -1$ 特征空间），满足
 
 $$
 [\mathfrak{k}, \mathfrak{k}] \subseteq \mathfrak{k}, \qquad
@@ -479,7 +479,7 @@ $$
   [\mathfrak{p}, \mathfrak{p}] \subseteq \mathfrak{k},
 $$
 
-且在 $T_o(G/K) \cong \mathfrak{p}$ 处曲率张量退化为纯代数双括号 $R(X, Y)Z = -[[X, Y], Z]$。进一步，对任意非平坦不可约对称分解 ${\mathfrak{g}} = \mathfrak{k} \oplus \mathfrak{p}$，在复化李代数 ${\mathfrak{g}}_{\mathbb{C}}$ 中取**Cartan 对偶** ${\mathfrak{g}}^* \coloneqq \mathfrak{k} \oplus i\mathfrak{p}$，则 $[\mathfrak{p}^*, \mathfrak{p}^*]$ 变号，将**紧型**对称空间（$K \ge 0$）与**非紧型**对称空间（$K \le 0$）一一配对：例如球面 $S^n = \mathrm{SO}(n+1)/\mathrm{SO}(n)$ 对偶于双曲空间 ${\mathbb{H}}^n = \mathrm{SO}^+(n,1)/\mathrm{SO}(n)$，复射影空间 ${\mathbb{CP}}^m = \mathrm{SU}(m+1)/\mathrm{S}(\mathrm{U}(m)\times\mathrm{U}(1))$ 对偶于复双曲空间 ${\mathbb{C}}{\mathbb{H}}^m = \mathrm{SU}(m,1)/\mathrm{S}(\mathrm{U}(m)\times\mathrm{U}(1))$。
+且在 $T_o(G/K) \cong \mathfrak{p}$ 处曲率张量退化为纯代数双括号 $R(X, Y)Z = -[[X, Y], Z]$。进一步，对任意非平坦不可约对称分解 ${\mathfrak{g}} = \mathfrak{k} \oplus \mathfrak{p}$，在复化李代数 ${\mathfrak{g}}_{\mathbb{C}}$ 中取**Cartan 对偶** ${\mathfrak{g}}^* \coloneqq \mathfrak{k} \oplus i\mathfrak{p}$，则 $[\mathfrak{p}^*, \mathfrak{p}^*]$ 变号。这一对偶在正交对称李代数与**单连通**黎曼对称空间层面上，将**紧型**对称空间（$K \ge 0$）与**非紧型**对称空间（$K \le 0$）一一配对：例如球面 $S^n = \mathrm{SO}(n+1)/\mathrm{SO}(n)$ 对偶于双曲空间 ${\mathbb{H}}^n = \mathrm{SO}^+(n,1)/\mathrm{SO}(n)$，复射影空间 ${\mathbb{CP}}^m = \mathrm{SU}(m+1)/\mathrm{S}(\mathrm{U}(m)\times\mathrm{U}(1))$ 对偶于复双曲空间 ${\mathbb{C}}{\mathbb{H}}^m = \mathrm{SU}(m,1)/\mathrm{S}(\mathrm{U}(m)\times\mathrm{U}(1))$。在整体非单连通情形下，多个紧型对称空间可共享同一非紧型对偶，例如当 $n \ge 2$ 时 $S^n$ 与 ${\mathbb{RP}}^n$ 的对偶均为 ${\mathbb{H}}^n$。
 
 排除了局部对称空间之后，不可约完整群的可能候选严格收束为一张仅有七族的完备清单。
 
@@ -610,7 +610,7 @@ print(f'Holonomy: norm={np.hypot(c1,c2):.12f}, '
 4. **4.4** **[进阶]**  设连通李群 $G$ 配备双不变黎曼度规 $g$（即左、右平移均为等距；对连通 $G$ 这等价于对任意左不变向量场 $X, Y, Z \in {\mathfrak{g}}$ 有反对称性 $g([X, Y], Z) + g(Y, [X, Z]) = 0$）。利用 Koszul 公式 (4.4) 证明：
 (a) 对一切 $X, Y \in {\mathfrak{g}}$，Levi-Civita 联络满足 $\nabla_X Y = \frac{1}{2}[X, Y]$；
 (b) 过单位元 $e \in G$ 的测地线恰好是单参数子群 $\gamma(t) = \exp(tX)$；
-(c) 曲率算子满足 $R(X, Y)Z = -\frac{1}{4}[[X, Y], Z]$，由此推知双不变度规的截面曲率 $g(R(X, Y)Y, X) = \frac{1}{4}|[X, Y]|_g^2 \ge 0$。
+(c) 曲率算子满足 $R(X, Y)Z = -\frac{1}{4}[[X, Y], Z]$，对任意 $X, Y \in {\mathfrak{g}}$ 成立 $g(R(X, Y)Y, X) = \frac{1}{4}|[X, Y]|_g^2 \ge 0$；特别对标准正交向量对 $(X, Y)$，所张二维切平面的截面曲率为 $K(X, Y) = \frac{1}{4}|[X, Y]|_g^2 \ge 0$。
 5. **4.5** **[挑战]**  设 $(M, g)$ 为黎曼流形，$u \in C^\infty(M)$，考虑共形变换后的度规 $\tilde g = e^{2u} g$。
 (a) 利用 Koszul 公式证明新旧 Levi-Civita 联络满足
 

@@ -137,7 +137,7 @@
   \begin{itemize}[leftmargin=1.8em]
     \item $\Ab$（阿贝尔群）、$\Mod_R$（环 $R$ 上的左模）、$\Vect_k$（域 $k$ 上的向量空间）与 $\Mat_k$（自然数与 $k$-矩阵范畴）都是加性范畴；任意带单位元环 $R$ 视为单对象预加性范畴（态射集为 $R$，复合为乘法），但一般不具备非平凡直和，故未必是加性范畴。
     \item $\Grp$（所有群）虽有零对象 $\{e\}$，但二元积 $G \times H$ 与二元余积（自由积 $G * H$）并不同构，且两个群同态之和未必是群同态，因此 $\Grp$ \textbf{不是}加性范畴。
-    \item 有限生成自由 $R$-模范畴 $\mathbf{Free}_R^{\mathrm{fg}}$ 是加性范畴，但当 $R$ 不是域时一般不是阿贝尔范畴：例如取 $R = \Z/4\Z$，映射 $\Z/4\Z \xrightarrow{\cdot 2} \Z/4\Z$ 在其中既无核亦无余核（若核为 $R^r$，施加 $\Hom_R(R, -)$ 即得 $R^r \iso \Z/2\Z$，与 $4^r \neq 2$ 矛盾；由自对偶性 $\Hom_R(-, R)$ 亦无余核）；而在主理想整环 $\Z$ 上，$\mathbf{Free}_\Z^{\mathrm{fg}}$ 实际上拥有全部核与全部余核（$\Z \xrightarrow{\cdot 2} \Z$ 在其中的余核为 $0$ 而非 $\Z/2\Z$，一般映射的余核是其 $\Ab$-余核商去挠子群后的自由部分），但它违背下节的公理 (AB3)。
+    \item 有限生成自由 $R$-模范畴 $\mathbf{Free}_R^{\mathrm{fg}}$ 是加性范畴，但当 $R$ 不是域时一般不是阿贝尔范畴：例如取 $R = \Z/4\Z$，映射 $\Z/4\Z \xrightarrow{\cdot 2} \Z/4\Z$ 在其中既无核亦无余核（若核为 $R^r$，施加 $\Hom_R(R, -)$ 即得 $R^r \iso \Z/2\Z$，与 $4^r \neq 2$ 矛盾；由自对偶性 $\Hom_R(-, R)$ 亦无余核）；而在主理想整环 $\Z$ 上，$\mathbf{Free}_\Z^{\mathrm{fg}}$ 实际上拥有全部核与全部余核（$\Z \xrightarrow{\cdot 2} \Z$ 在其中的余核为 $0$ 而非 $\Z/2\Z$，一般映射的余核是其 $\Ab$-余核商去挠子群后的自由部分），但它违背下节的公理 (A3)。
   \end{itemize}
 \end{example}
 
@@ -172,9 +172,9 @@
   \label{def:ch10-abelian}
   \idxtarget{idx:abelian_cat}称范畴 $\cat{A}$ 为\textbf{阿贝尔范畴}（abelian category），如果满足以下三条公理：
   \begin{enumerate}[leftmargin=2em]
-    \item[(AB1)] $\cat{A}$ 是加性范畴；
-    \item[(AB2)] $\cat{A}$ 中每个态射都存在核与余核；
-    \item[(AB3)] 对 $\cat{A}$ 中每个态射 $f : x \to y$，典范态射 $\bar{f} : \Coim(f) \to \Img(f)$ 都是同构。
+    \item[(A1)] $\cat{A}$ 是加性范畴；
+    \item[(A2)] $\cat{A}$ 中每个态射都存在核与余核；
+    \item[(A3)] 对 $\cat{A}$ 中每个态射 $f : x \to y$，典范态射 $\bar{f} : \Coim(f) \to \Img(f)$ 都是同构。
   \end{enumerate}
 \end{definition}
 
@@ -184,11 +184,11 @@
 \end{remark}
 
 \begin{pitfall}[加性 + 核与余核存在 $\not\Rightarrow$ 阿贝尔范畴]
-  初学者常误以为“只要一个加性范畴里所有态射都有核和余核，它就是阿贝尔范畴”，忘记了关键公理 (AB3)：$\Coim(f) \xrightarrow{\iso} \Img(f)$。
+  初学者常误以为“只要一个加性范畴里所有态射都有核和余核，它就是阿贝尔范畴”，忘记了关键公理 (A3)：$\Coim(f) \xrightarrow{\iso} \Img(f)$。
   \begin{enumerate}[leftmargin=1.8em]
     \item \textbf{滤过向量空间范畴}：设 $k$ 为域，取 $V = W = k$，赋以递降滤过 $F^i V = V\ (i<0),\ 0\ (i\ge 0)$ 及 $F^i W = W\ (i\le 0),\ 0\ (i>0)$。底层为恒等映射的滤过态射 $f : V \to W$ 满足 $\Ker(f) = 0$ 且 $\Coker(f) = 0$，于是 $\Coim(f) = V$、$\Img(f) = W$，但 $f$ 的逆不保持滤过，因而 $f$ \textbf{不是同构}。
     \item \textbf{拓扑阿贝尔群范畴 $\mathbf{TopAb}$}：考虑连续双射 $\id : \R_{\mathrm{disc}} \to \R_{\mathrm{std}}$（从离散实数群到通常拓扑实数群）。它的核与余核都是 $0$，既是单态射又是满态射，但不是同胚（同构），故 $\mathbf{TopAb}$ 不是阿贝尔范畴。
-    \item \textbf{非凝聚环上的有限表示模}：取域 $K$ 上添加无穷多变元并令 $X_i X_j = 0$ 所得的环 $R$，则在有限表示 $R$-模范畴中，乘 $X_1$ 映射的核不是有限生成的，从而在范畴内根本不存在核，违背 (AB2)。
+    \item \textbf{非凝聚环上的有限表示模}：取域 $K$ 上添加无穷多变元并令 $X_i X_j = 0$ 所得的环 $R$，则在有限表示 $R$-模范畴中，乘 $X_1$ 映射的核不是有限生成的，从而在范畴内根本不存在核，违背 (A2)。
   \end{enumerate}
 \end{pitfall}
 
@@ -211,7 +211,7 @@
 \begin{proof}
   (1) 由核的泛性质，$\Ker(f)$ 表出函子 $z \mapsto \Ker\bigl(\Hom_{\cat{A}}(z, x) \to \Hom_{\cat{A}}(z, y)\bigr)$。因此 $\Ker(f) = 0$ 当且仅当对一切 $z$，群同态 $f_* : \Hom_{\cat{A}}(z, x) \to \Hom_{\cat{A}}(z, y)$ 为单射，这正是 $f$ 为单态射的定义。第二句由对偶性即得。
 
-  (2) 同构显然既是单态射又是满态射。反之，若 $f$ 同时为单、满态射，则由 (1) 得 $\Ker(f) = 0$ 且 $\Coker(f) = 0$。于是 $x \to \Coim(f) = \Coker(0 \to x)$ 是同构，且 $\Img(f) = \Ker(y \to 0) \to y$ 是同构；再结合公理 (AB3) 即 $\bar{f} : \Coim(f) \xrightarrow{\iso} \Img(f)$，知复合 $f : x \xrightarrow{\iso} \Coim(f) \xrightarrow{\iso} \Img(f) \xrightarrow{\iso} y$ 为同构。
+  (2) 同构显然既是单态射又是满态射。反之，若 $f$ 同时为单、满态射，则由 (1) 得 $\Ker(f) = 0$ 且 $\Coker(f) = 0$。于是 $x \to \Coim(f) = \Coker(0 \to x)$ 是同构，且 $\Img(f) = \Ker(y \to 0) \to y$ 是同构；再结合公理 (A3) 即 $\bar{f} : \Coim(f) \xrightarrow{\iso} \Img(f)$，知复合 $f : x \xrightarrow{\iso} \Coim(f) \xrightarrow{\iso} \Img(f) \xrightarrow{\iso} y$ 为同构。
 
   (3) 由第 5 章极限构造定理，具有有限积与等化子的范畴具有一切有限极限。$\cat{A}$ 已具有限积，而对任意态射 $h : w \to x$，条件 $a \circ h = b \circ h$ 等价于 $(a - b) \circ h = 0$，故 $\Ker(a - b)$ 正是 $(a, b)$ 的等化子。同理，在拉回定义中要求 $u : w \to x$、$v : w \to z$ 满足 $a \circ u = b \circ v$，等价于 $(u, v)^T : w \to x \oplus z$ 满足 $(a, -b) \circ (u, v)^T = a \circ u - b \circ v = 0$，恰即 $\Ker(a, -b)$。有限余极限与推出由对偶性立得。
 \end{proof}
@@ -382,7 +382,7 @@
 \subsection{Grothendieck 阿贝尔范畴、Baer 判准与足够多内射对象}
 \label{subsec:ch10-grothendieck-baer}
 
-一般阿贝尔范畴（如 $\Ab\op$ 或某些几何层范畴）未必存在足够多投射对象，因此现代代数几何（如层上同调）高度依赖\textbf{内射分解}。Grothendieck 通过引入无穷余极限正合公理 (AB5)，一举确立了层范畴与模范畴拥有足够多内射对象的统一框架。
+一般阿贝尔范畴未必存在足够多投射对象——例如挠阿贝尔群范畴 $\Ab_{\mathrm{tors}}$ 中根本没有非零投射对象，许多几何空间上的阿贝尔群层范畴 $\Sh_{\Ab}(X)$ 亦然——因此现代代数几何与层上同调理论高度依赖\textbf{内射分解}。Grothendieck 通过引入无穷余极限正合公理 (AB5)，一举确立了层范畴与模范畴拥有足够多内射对象的统一框架。
 
 \begin{definition}[Grothendieck 公理 AB3--AB5 与 Grothendieck 阿贝尔范畴]
   \label{def:ch10-grothendieck-abelian}

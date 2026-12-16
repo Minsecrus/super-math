@@ -456,19 +456,19 @@ $$
 
 定理 4.18 处理了有限个空间的乘积测度。要严格构造随机序列 $(X_1, X_2, \dots)$ 或连续时间随机过程 $(X_t)_{t \in [0, \infty)}$（第 19–21 章），必须在任意指标集 $T$ 的无穷乘积空间 $\Omega \coloneqq \prod_{t \in T} S_t$ 上，从相容的有限维分布拼装出唯一的全局概率测度。
 
-对每个非空有限有序元组 $F = (t_1, \dots, t_k) \subseteq T$，记有限乘积 $S_F \coloneqq \prod_{j=1}^k S_{t_j}$ 及典范投影 $\pi_F : \Omega \to S_F$（以及 $F \subseteq G$ 时的坐标投影 $\pi_{G, F} : S_G \to S_F$）。无穷乘积 $\sigma$-代数 $\bigotimes_{t \in T} \mathcal{B}(S_t)$ 定义为由全部**可测柱集**（cylinder sets）$\pi_F^{-1}(B)$（$F \subset\subset T,\; B \in \mathcal{B}(S_F)$）生成的 $\sigma$-代数。
+对 $T$ 中每个由两两互异元素组成的非空有限有序元组 $F = (t_1, \dots, t_k)$，记有限乘积 $S_F \coloneqq \prod_{j=1}^k S_{t_j}$ 及典范投影 $\pi_F : \Omega \to S_F$；当 $F$ 的全部坐标均出现于互异元组 $G$ 中时，记相应坐标投影为 $\pi_{G, F} : S_G \to S_F$。无穷乘积 $\sigma$-代数 $\bigotimes_{t \in T} \mathcal{B}(S_t)$ 定义为由全部**可测柱集**（cylinder sets）$\pi_F^{-1}(B)$ 生成的 $\sigma$-代数，其中 $F$ 遍历 $T$ 中所有由两两互异指标组成的非空有限元组，$B \in \mathcal{B}(S_F)$。
 
 > [!IMPORTANT] 定理 4.20（Kolmogorov 扩张（相容性）定理）
-> 设 $T$ 为任意非空指标集，对每个 $t \in T$ 设 $(S_t, d_t)$ 为 **Polish 空间**（完备可分度量空间，如 $\mathbb{R}^d$），配 Borel $\sigma$-代数 $\mathcal{B}(S_t)$。假设对每个有限有序元组 $F = (t_1, \dots, t_k) \subseteq T$ 均给定概率测度 $\mu_F$ 于 $(S_F, \mathcal{B}(S_F))$ 上，满足以下两条**相容性条件**：
+> 设 $T$ 为任意非空指标集，对每个 $t \in T$ 设 $(S_t, d_t)$ 为 **Polish 空间**（完备可分度量空间，如 $\mathbb{R}^d$），配 Borel $\sigma$-代数 $\mathcal{B}(S_t)$。假设对 $T$ 中每个由两两互异指标组成的非空有限有序元组 $F = (t_1, \dots, t_k)$ 均给定概率测度 $\mu_F$ 于 $(S_F, \mathcal{B}(S_F))$ 上，满足以下两条**相容性条件**：
 >
 > 1. **置换不变性**：对任意置换 $\sigma \in S_k$，坐标重排映射 $\tau_\sigma(x_1, \dots, x_k) \coloneqq (x_{\sigma(1)}, \dots, x_{\sigma(k)})$ 满足 $(\tau_\sigma)_* \mu_{(t_1,\dots,t_k)} = \mu_{(t_{\sigma(1)},\dots,t_{\sigma(k)})}$；
-> 2. **边缘相容性**：对任意 $F = (t_1, \dots, t_k)$ 与新增指标 $t_{k+1} \notin F$，边缘投影满足
+> 2. **边缘相容性**：对任意两两互异的有限元组 $F = (t_1, \dots, t_k)$ 与任一不在 $F$ 中的新增指标 $t_{k+1}$，边缘投影满足
 >
 > $$
 > \mu_{(t_1,\dots,t_k, t_{k+1})}(B \times S_{t_{k+1}}) = \mu_F(B), \qquad \forall B \in \mathcal{B}(S_F).
 > $$
 >
->   则存在**唯一的**概率测度 $\mathbb{P}$ 于 $\bigl(\prod_{t\in T} S_t,\, \bigotimes_{t\in T} \mathcal{B}(S_t)\bigr)$ 上，使得对一切有限元组 $F \subseteq T$ 均有 $(\pi_F)_* \mathbb{P} = \mu_F$。
+>   则存在**唯一的**概率测度 $\mathbb{P}$ 于 $\bigl(\prod_{t\in T} S_t,\, \bigotimes_{t\in T} \mathcal{B}(S_t)\bigr)$ 上，使得对一切由两两互异指标组成的非空有限元组 $F$ 均有 $(\pi_F)_* \mathbb{P} = \mu_F$。
 
 **证明.** 令 $\mathcal{A}_0$ 为全部可测柱集 $\pi_F^{-1}(B)$ 构成的布尔代数。由两条相容性条件，集合函数 $\mathbb{P}_0(\pi_F^{-1}(B)) \coloneqq \mu_F(B)$ 不依赖表示元组 $F$ 的选取，在 $\mathcal{A}_0$ 上良定义且有限可加，并满足 $\mathbb{P}_0(\Omega) = 1$。若能证明 $\mathbb{P}_0$ 是 $\mathcal{A}_0$ 上的预测度（等价于对递降柱集列 $C_1 \supseteq C_2 \supseteq \cdots$，若 $\bigcap_{m=1}^\infty C_m = \emptyset$ 则 $\lim_{m\to\infty} \mathbb{P}_0(C_m) = 0$），则由 Hahn–Kolmogorov 扩张（定理 4.4）立得 $\sigma(\mathcal{A}_0) = \bigotimes_{t\in T}\mathcal{B}(S_t)$ 上的扩张 $\mathbb{P}$，且因 $\mathcal{A}_0$ 是 $\pi$-系，由 Dynkin $\pi$-$\lambda$ 引理 4.17 立得唯一性。
 
@@ -596,4 +596,4 @@ $$
 
     (b) 利用 DCT 证明当 $R \to \infty$ 时右端余项趋于 $0$。
 6. **4.6** **[编程]**
-    编写 Python 脚本完成两项数值验证：(a) 在 $[0,1]$ 上对比 Fatou 严格空隙列 $f_n(x) = n\,\mathbf{1}_{(0, 1/n)}(x)$ 与 Scheffé 强收敛列 $g_n(x) = (1 + 1/n) x^{1/n}$（极限为 $1$），量化检验两者的积分与 $L^1$ 误差；(b) 对 $R \in \{10, 50, 200\}$ 用 `scipy.integrate.quad` 数值核对习题 4.5 中的 Fubini 精确恒等式，确认左右两端吻合至双精度机器误差（$< 10^{-14}$）。
+    编写 Python 脚本完成两项数值验证：(a) 在 $[0,1]$ 上对比 Fatou 严格空隙列 $f_n(x) = n\,\mathbf{1}_{(0, 1/n)}(x)$ 与在 $(0, 1]$ 上逐点收敛于 $1$ 的 Scheffé 强收敛列 $g_n(x) = (1 + 1/n) x^{1/n}$，量化检验两者的积分与 $L^1$ 误差；(b) 对 $R \in \{10, 50, 200\}$ 用 `scipy.integrate.quad` 数值核对习题 4.5 中的 Fubini 精确恒等式，确认左右两端吻合至双精度机器误差（$< 10^{-14}$）。

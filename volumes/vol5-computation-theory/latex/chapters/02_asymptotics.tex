@@ -198,7 +198,16 @@
 \]
 将 $\mathcal{H}$ 截断为近端 $\mathcal{H}'=\{t\in\mathcal{H} : \operatorname{Re} t \le \ln^2 n\}$ 与远尾 $\mathcal{H}''=\{t\in\mathcal{H} : \operatorname{Re} t > \ln^2 n\}$：
 \begin{enumerate}
-  \item \textbf{远尾衰减}：在 $\mathcal{H}''$ 上，$|1+t/n| \ge 1 + (\operatorname{Re} t)/n$。当 $\operatorname{Re} t \in [\ln^2 n, n]$ 时，$(1+\operatorname{Re} t/n)^{-n} \le \exp(-c\operatorname{Re} t)$（取 $c=\ln 2$）；当 $\operatorname{Re} t > n$ 时，衰减更快如 $(\operatorname{Re} t/n)^{-n}$。因而远尾积分被 $O\bigl(\exp(-\tfrac{1}{2}\ln^2 n)\bigr)$ 压制，低于 $n$ 的任意负幂。
+  \item \textbf{远尾衰减}：在 $\mathcal{H}''$ 的两条水平射线 $t=u\pm i$ 上满足 $u>\ln^2 n$。记 $r\coloneqq\operatorname{Re}\alpha$ 与 $r_-\coloneqq\max(0,-r)$。当 $n$ 充分大时 $\ln^2 n\ge 1$ 且 $n>r_-$，于是在 $\mathcal{H}''$ 上有 $u\le |t|\le\sqrt{2}u$，从而存在仅依赖 $\alpha$ 的常数 $C_\alpha>0$ 使 $|(-t)^{-\alpha}|\le C_\alpha u^{-r}$；同时 $|1+t/n|\ge 1+u/n$。按 $u\le n$ 与 $u>n$ 将远尾积分分为两段：
+  对 $u\in[\ln^2 n, n]$，由凹函数不等式对一切 $x\in[0,1]$ 成立的 $\ln(1+x)\ge (\ln 2)x$，得 $(1+u/n)^{-n-1}\le (1+u/n)^{-n}\le e^{-(\ln 2)u}$。于是两条射线在该段上的总积分绝对值受控于 $2C_\alpha\max(1,n^{-r})\int_{\ln^2 n}^{n} e^{-(\ln 2)u}\,\dd u = O\bigl(\max(1,n^{-r})e^{-(\ln 2)\ln^2 n}\bigr)$；因 $\ln 2>\tfrac{1}{2}$，多项式因子被指数余量吸收，故此段为 $O\bigl(\exp(-\tfrac{1}{2}\ln^2 n)\bigr)$。
+  对 $u>n$，作换元 $s=u/n\ge 1$，对一切 $s\ge 1$ 皆有 $s^{-r}\le (1+s)^{r_-}$；保留因子 $1+s$ 直接积分即得
+  \begin{align*}
+    \int_n^\infty u^{-r}\!\left(1+\frac{u}{n}\right)^{-n-1}\dd u
+    &\le n^{1-r}\int_1^\infty (1+s)^{-(n-r_-)-1}\,\dd s \\
+    &= \frac{n^{1-r}}{n-r_-}\,2^{-(n-r_-)}
+     = O(n^{-r} 2^{-n}).
+  \end{align*}
+  合并两段可知，整个远尾积分受控于 $O\bigl(\exp(-\tfrac{1}{2}\ln^2 n)\bigr)$，衰减速度快于 $n$ 的任意负幂。
   \item \textbf{近端展开}：在 $\mathcal{H}'$ 上 $|t|/n = O(\ln^2 n/n)\to 0$，一致展开得
   \[
     \left(1+\frac{t}{n}\right)^{-n-1}

@@ -252,7 +252,7 @@ $$
 
 #### 例 15.21（${\mathfrak{sl}}_2$ 主块 $\mathcal{O}_0$）
 
-  对 ${\mathfrak{g}} = {\mathfrak{sl}}_2$，主块 $\mathcal{O}_0$（与平凡表示 $L(0)$ 同中心特征标）含两个单对象 $L(0)$ 与 $L(-2) = M(-2)$，以及非分裂短正合列 $0 \to M(-2) \to M(0) \to L(0) \to 0$。由于 $0$ 在 $W \cdot 0 = \{0, -2\}$ 中极大，$M(0)$ 在 $\mathcal{O}_0$ 中投射，即 $P(0) = M(0)$，对应 $(P(0):M(0)) = 1 = [M(0):L(0)]$ 与 $(P(0):M(-2)) = 0 = [M(-2):L(0)]$；而 $L(-2)$ 的投射覆盖 $P(-2)$ 位于非分裂正合列 $0 \to M(0) \to P(-2) \to M(-2) \to 0$ 中，其 Verma 旗重数 $(P(-2):M(-2)) = (P(-2):M(0)) = 1$ 恰与合成重数 $[M(-2):L(-2)] = [M(0):L(-2)] = 1$ 一致。对一般半单李代数，合成重数 $[M(w \cdot 0) : L(y \cdot 0)]$ 由第 16.3 节 Kazhdan–Lusztig 多项式在 $q = 1$ 处的值给出（Kazhdan–Lusztig 猜想，由 Beilinson–Bernstein 局部化与 $D$-模理论证明）。
+  对 ${\mathfrak{g}} = {\mathfrak{sl}}_2$，与平凡表示 $L(0)$ 具有相同广义中心特征标 $\chi_0$ 的主块 $\mathcal{O}_0$ 含两个单对象 $L(0)$ 与 $L(-2) = M(-2)$，以及非分裂短正合列 $0 \to M(-2) \to M(0) \to L(0) \to 0$。由于 $0$ 在 $W \cdot 0 = \{0, -2\}$ 中极大，$M(0)$ 在 $\mathcal{O}_0$ 中投射，即 $P(0) = M(0)$，对应 $(P(0):M(0)) = 1 = [M(0):L(0)]$ 与 $(P(0):M(-2)) = 0 = [M(-2):L(0)]$；而 $L(-2)$ 的投射覆盖 $P(-2)$ 位于非分裂正合列 $0 \to M(0) \to P(-2) \to M(-2) \to 0$ 中，其 Verma 旗重数 $(P(-2):M(-2)) = (P(-2):M(0)) = 1$ 恰与合成重数 $[M(-2):L(-2)] = [M(0):L(-2)] = 1$ 一致，且 Casimir 元 $C = ef + fe + \frac12 h^2$ 在 $P(-2)$ 上满足 $C \ne 0$ 而 $C^2 = 0$，可见 $P(-2)$ 仅具有广义中心特征标 $\chi_0$。对一般半单李代数，合成重数 $[M(w \cdot 0) : L(y \cdot 0)]$ 由第 16.3 节 Kazhdan–Lusztig 多项式在 $q = 1$ 处的值给出（Kazhdan–Lusztig 猜想，由 Beilinson–Bernstein 局部化与 $D$-模理论证明）。
 
 ## 15.3 最高权理论与紧李群
 
@@ -398,7 +398,7 @@ $$
 3. **离散系列表示**（discrete series）$\mathcal{D}_n^+$ 与 $\mathcal{D}_n^-$（整数 $n \ge 2$，实现为 $L^2(\mathrm{SL}_2({\mathbb{R}}))$ 的不可约闭子表示）：$\mathcal{D}_n^+$ 的 $K$-权为 $n, n+2, n+4, \dots$（最低权向量被 $F$ 零化），$\mathcal{D}_n^-$ 的 $K$-权为 $-n, -n-2, -n-4, \dots$（最高权向量被 $E$ 零化）；另有极限离散系列 $\mathcal{D}_1^\pm$；
 4. 平凡表示 ${\mathbb{C}}$（唯一有限维酉表示）。
 
-在紧情形的 Peter–Weyl 定理（定理 15.30）处，$L^2(K)$ 是纯离散直和；对非紧群 $\mathrm{SL}_2({\mathbb{R}})$，Plancherel 分解将 $L^2(\mathrm{SL}_2({\mathbb{R}}))$ 拆为离散系列 $\mathcal{D}_n^\pm$ 的直和加上主系列 $\mathcal{P}_{\varepsilon, i\tau}$ 的连续直积分。在算术中，第 18.2 节权 $n$ 的全纯模形式恰对应于 $L^2(\Gamma \backslash \mathrm{SL}_2({\mathbb{R}}))$ 中由离散系列 $\mathcal{D}_n^+$ 产生的自守表示。
+在紧情形的 Peter–Weyl 定理（定理 15.30）处，$L^2(K)$ 是纯离散直和；对非紧群 $\mathrm{SL}_2({\mathbb{R}})$，Plancherel 分解将 $L^2(\mathrm{SL}_2({\mathbb{R}}))$ 拆为离散系列 $\mathcal{D}_n^\pm$ 的直和加上主系列 $\mathcal{P}_{\varepsilon, i\tau}$ 的连续直积分。在算术中，第 18.2 节权 $n \ge 2$ 的全纯尖点形式恰对应于 $L^2(\Gamma \backslash \mathrm{SL}_2({\mathbb{R}}))$ 的尖点离散谱中由离散系列 $\mathcal{D}_n^+$ 产生的自守表示；而诸如 Eisenstein 级数之类的非尖点形式在尖点处不衰减，并不属于 $L^2(\Gamma \backslash \mathrm{SL}_2({\mathbb{R}}))$。
 
 ## 15.4 符号镜像：Freudenthal 重数公式
 

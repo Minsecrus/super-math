@@ -43,16 +43,35 @@
 \begin{solution}[\ref{ex:ch12-3}]
 函数 $F(x)=\frac{1}{2}\|Ax-b\|_2^2 + \lambda\|x\|_1$ 为全局凸函数，故 $x^*=0$ 全局最优当且仅当 $0\in\subdiff F(0) = -A^T b + \lambda\subdiff\|0\|_1$。由第~11 章 $\subdiff\|0\|_1 = [-1,1]^d$，该包含关系等价于 $A^T b \in [-\lambda,\lambda]^d$，即 $\lambda \ge \|A^T b\|_\infty$。因此使零解全局最优的最小阈值为 $\lambda_{\max} = \|A^T b\|_\infty$。
 
-当设计矩阵满足列正交条件 $A^T A = I_d$ 时，光滑项的 Lipschitz 常数为 $L = \|A^T A\|_2 = 1$，梯度为 $\grad f(x) = x - A^T b$。展开目标函数并配方得
+下面分两种情形验证 ISTA 单步收敛。先考察非退化 $1$-维设计 $A = a\in\R^m\setminus\{0\}$：光滑项 $f(x)=\frac{1}{2}\|ax-b\|_2^2$ 的梯度为 $\grad f(x) = \|a\|_2^2 x - a^T b$，精确光滑常数为 $L = \|a\|_2^2 > 0$。将目标配方改写为
+\[
+  F(x)
+  = \frac{\|a\|_2^2}{2}\!\left(x - \frac{a^T b}{\|a\|_2^2}\right)^2
+    + \lambda|x|
+    + \frac{1}{2}\!\left(\|b\|_2^2 - \frac{(a^T b)^2}{\|a\|_2^2}\right).
+\]
+从任意初值 $x_0\in\R$ 出发，取步长 $1/L = 1/\|a\|_2^2$ 执行一步 ISTA，初值 $x_0$ 精确抵消：
+\begin{align*}
+  x_1
+  &= \mathcal{S}_{\lambda/\|a\|_2^2}\!\left(
+       x_0 - \frac{\|a\|_2^2 x_0 - a^T b}{\|a\|_2^2}\right)
+   = \mathcal{S}_{\lambda/\|a\|_2^2}\!\left(\frac{a^T b}{\|a\|_2^2}\right) \\
+  &= \argmin_{z\in\R}\left\{
+       \frac{\|a\|_2^2}{2}\!\left(z - \frac{a^T b}{\|a\|_2^2}\right)^2
+       + \lambda|z|\right\},
+\end{align*}
+恰为原目标的唯一全局极小点。再考察高维列正交设计 $A^T A = I_d$：光滑常数为 $L = \|A^T A\|_2 = 1$，梯度为 $\grad f(x) = x - A^T b$，展开目标函数并配方得
 \[
   F(x) = \frac{1}{2}\|x - A^T b\|_2^2 + \lambda\|x\|_1 + \frac{1}{2}\bigl(\|b\|_2^2 - \|A^T b\|_2^2\bigr).
 \]
-于是从任意初值 $x_0$ 出发，取步长 $1/L=1$ 执行一步 ISTA：
-\[
-  x_1 = \mathcal{S}_\lambda\bigl(x_0 - (x_0 - A^T b)\bigr) = \mathcal{S}_\lambda(A^T b)
-  = \argmin_{z\in\R^d}\left\{\frac{1}{2}\|z - A^T b\|_2^2 + \lambda\|z\|_1\right\},
-\]
-恰为原目标的精确唯一全局极小点，单步收敛。
+从任意初值 $x_0\in\R^d$ 出发，取步长 $1/L=1$ 执行一步 ISTA：
+\begin{align*}
+  x_1
+  &= \mathcal{S}_\lambda\bigl(x_0 - (x_0 - A^T b)\bigr)
+   = \mathcal{S}_\lambda(A^T b) \\
+  &= \argmin_{z\in\R^d}\left\{\frac{1}{2}\|z - A^T b\|_2^2 + \lambda\|z\|_1\right\},
+\end{align*}
+同样单步精确命中全局最优解。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch12-4}]

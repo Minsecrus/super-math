@@ -94,14 +94,14 @@
 \begin{theorem}[一维单调重排最优性与 $W_p$ 闭式公式]\label{thm:ch17-1d-ot}
 设 $\mu,\nu\in\mathcal{P}(\R)$，记其累积分布函数为 $F_\mu(x)\coloneqq\mu((-\infty,x])$、$F_\nu(y)\coloneqq\nu((-\infty,y])$，左连续广义逆（分位数函数）为 $F_\mu^{-1}(u)\coloneqq\inf\{x\in\R : F_\mu(x)\ge u\}$（$u\in(0,1)$）。设代价函数为 $c(x,y)=h(x-y)$，其中 $h:\R\to[0,+\infty)$ 为严格凸偶函数（特别地 $h(z)=|z|^p,\,p>1$）。则：
 \begin{enumerate}
-  \item 由均匀随机变量 $U\sim\mathrm{Unif}(0,1)$ 构造的\term{同单调耦合} $\pi_{\mathrm{mon}} \coloneqq \bigl(F_\mu^{-1}, F_\nu^{-1}\bigr)_\#\mathrm{Unif}(0,1)$ 是 \eqref{eq:ch17-kantorovich} 的最优耦合；
-  \item 对一切 $p\ge 1$（具 $p$ 阶矩时），一维 $p$-Wasserstein 距离有闭式表达
+  \item 由均匀随机变量 $U\sim\mathrm{Unif}(0,1)$ 构造的\term{同单调耦合} $\pi_{\mathrm{mon}} \coloneqq \bigl(F_\mu^{-1}, F_\nu^{-1}\bigr)_\#\mathrm{Unif}(0,1)$ 是 \eqref{eq:ch17-kantorovich} 的最优耦合；只要存在有限代价耦合使得 $\mathrm{OT}_c(\mu,\nu)<\infty$，该最优耦合还是唯一的；
+  \item 对一切 $p\ge 1$ 与具有有限 $p$ 阶矩的测度 $\mu,\nu\in\mathcal{P}_p(\R)$，一维 $p$-Wasserstein 距离有闭式表达
   \begin{equation}\label{eq:ch17-1d-wp}
     \Wass_p(\mu,\nu)
     = \left(\int_0^1 \bigl|F_\mu^{-1}(u) - F_\nu^{-1}(u)\bigr|^p\,\dd u\right)^{1/p},
   \end{equation}
   且当 $p=1$ 时亦等价于 $\Wass_1(\mu,\nu) = \int_{-\infty}^{+\infty} |F_\mu(x)-F_\nu(x)|\,\dd x$；
-  \item 若 $\mu$ 无原子，则 $T(x) \coloneqq F_\nu^{-1}(F_\mu(x))$ 为几乎处处唯一的非减 Monge 最优映射。
+  \item 当 $\mu$ 无原子且存在有限代价耦合时，$T(x) \coloneqq F_\nu^{-1}(F_\mu(x))$ 为几乎处处唯一的 Monge 最优映射，且在 $\R$ 上非减。
 \end{enumerate}
 \end{theorem}
 
@@ -114,8 +114,8 @@
 \end{align*}
 因此任何 $c$-循环单调集 $\Gamma\subseteq\R^2$ 均不能包含满足 $x_1<x_2$ 且 $y_1>y_2$ 的严格交叉点对 $(x_1,y_1),(x_2,y_2)$（否则取 $m=2$ 即违背 \eqref{eq:ch17-c-cm}）。
 
-设 $\pi^*\in\Pi(\mu,\nu)$ 为最优耦合，故其支集 $\Gamma=\supp(\pi^*)$ 单调无交叉。对任意 $(x,y)\in\R^2$，考虑两区域 $A_1\coloneqq(-\infty,x]\times(y,+\infty)$ 与 $A_2\coloneqq(x,+\infty)\times(-\infty,y]$。若 $\Gamma$ 同时与 $A_1,A_2$ 相交，则可分别取点 $(x_1,y_1)\in\Gamma\cap A_1$ 与 $(x_2,y_2)\in\Gamma\cap A_2$，满足 $x_1\le x < x_2$ 与 $y_1 > y \ge y_2$，与无交叉性矛盾。故 $\pi^*(A_1)=0$ 或 $\pi^*(A_2)=0$。而由边缘条件 $\pi^*((-\infty,x]\times(-\infty,y]) = F_\mu(x)-\pi^*(A_1) = F_\nu(y)-\pi^*(A_2)$，两式中至少一个减项为 $0$ 且 $\pi^*(A_1),\pi^*(A_2)\ge 0$，故必精确成立 Fr\'echet--Hoeffding 上界 $F_{\pi^*}(x,y) = \min\{F_\mu(x),\, F_\nu(y)\}$。
-另一方面，对同单调耦合 $\pi_{\mathrm{mon}}$，由广义逆性质 $F_\mu^{-1}(u)\le x \iff u\le F_\mu(x)$，直接算得 $\Prob(F_\mu^{-1}(U)\le x,\ F_\nu^{-1}(U)\le y) = \Prob(U\le \min\{F_\mu(x),F_\nu(y)\}) = \min\{F_\mu(x),F_\nu(y)\}$。二维联合分布函数唯一确定 Borel 测度，故 $\pi^* = \pi_{\mathrm{mon}}$。这就证明了 (1) 与 $p>1$ 时的 \eqref{eq:ch17-1d-wp}。对 $p=1$ 情形（$\mu,\nu\in\mathcal{P}_1(\R)$），利用 $|x-y|=\int_\R|\mathbf{1}_{\{x\le t\}}-\mathbf{1}_{\{y\le t\}}|\,\dd t$ 与 Tonelli 定理，任意耦合 $(X,Y)\sim\pi\in\Pi(\mu,\nu)$ 满足 $\E_\pi|X-Y|=\int_\R\E_\pi|\mathbf{1}_{\{X\le t\}}-\mathbf{1}_{\{Y\le t\}}|\,\dd t \ge \int_\R |F_\mu(t)-F_\nu(t)|\,\dd t$；而对 $\pi_{\mathrm{mon}}$，事件 $\{F_\mu^{-1}(U)\le t\}=\{U\le F_\mu(t)\}$ 与 $\{F_\nu^{-1}(U)\le t\}=\{U\le F_\nu(t)\}$ 相互嵌套使不等号处处取等，立得 $\Wass_1(\mu,\nu)=\int_\R|F_\mu(t)-F_\nu(t)|\,\dd t=\E_{\pi_{\mathrm{mon}}}|X-Y|=\int_0^1|F_\mu^{-1}(u)-F_\nu^{-1}(u)|\,\dd u$。当 $\mu$ 无原子时，$F_\mu(X)\sim\mathrm{Unif}(0,1)$，于是 $(X, F_\nu^{-1}(F_\mu(X)))$ 的分布恰为 $\pi_{\mathrm{mon}}$，即得 (3)。
+若不存在有限代价耦合，即 $\mathrm{OT}_c(\mu,\nu)=+\infty$，则一切耦合代价皆为 $+\infty$，$\pi_{\mathrm{mon}}$ 平凡最优。下设 $\mathrm{OT}_c(\mu,\nu)<\infty$ 并任取最优耦合 $\pi^*\in\Pi(\mu,\nu)$。反设其支集 $\Gamma=\supp(\pi^*)$ 含有满足 $x_1<x_2$ 且 $y_1>y_2$ 的交叉点对 $(x_1,y_1),(x_2,y_2)$。由严格凸函数 $h$ 在 $\R$ 上的连续性与上述次模不等式，存在有界开邻域 $U_1\times V_1\ni(x_1,y_1)$ 与 $U_2\times V_2\ni(x_2,y_2)$（满足 $U_1<U_2$ 且 $V_1>V_2$）以及常数 $\delta>0$，使得其上恒有 $h(u_1-v_1)+h(u_2-v_2)-h(u_1-v_2)-h(u_2-v_1)\ge\delta$。因两块皆与支集相交，限制测度 $\pi_k\coloneqq\pi^*|_{U_k\times V_k}$ 具有正质量 $m_k>0$（$k=1,2$）；记其边缘为 $\mu_k,\nu_k$，取 $0<\varepsilon\le\min(m_1,m_2)$ 并构造扰动 $\Delta\pi\coloneqq -\frac{\varepsilon}{m_1}\pi_1 - \frac{\varepsilon}{m_2}\pi_2 + \frac{\varepsilon}{m_1 m_2}(\mu_1\otimes\nu_2 + \mu_2\otimes\nu_1)$。直接核验可知 $\pi^*+\Delta\pi\in\Pi(\mu,\nu)$，且有限总代价严格下降至少 $\varepsilon\delta>0$，与 $\pi^*$ 最优矛盾。由此 $\Gamma=\supp(\pi^*)$ 必单调无交叉。对任意 $(x,y)\in\R^2$，考虑两区域 $A_1\coloneqq(-\infty,x]\times(y,+\infty)$ 与 $A_2\coloneqq(x,+\infty)\times(-\infty,y]$。若 $\Gamma$ 同时与 $A_1,A_2$ 相交，则可分别取点 $(x_1,y_1)\in\Gamma\cap A_1$ 与 $(x_2,y_2)\in\Gamma\cap A_2$，满足 $x_1\le x < x_2$ 与 $y_1 > y \ge y_2$，与无交叉性矛盾。故 $\pi^*(A_1)=0$ 或 $\pi^*(A_2)=0$。而由边缘条件 $\pi^*((-\infty,x]\times(-\infty,y]) = F_\mu(x)-\pi^*(A_1) = F_\nu(y)-\pi^*(A_2)$，两式中至少一个减项为 $0$ 且 $\pi^*(A_1),\pi^*(A_2)\ge 0$，故必精确成立 Fr\'echet--Hoeffding 上界 $F_{\pi^*}(x,y) = \min\{F_\mu(x),\, F_\nu(y)\}$。
+另一方面，对同单调耦合 $\pi_{\mathrm{mon}}$，由广义逆性质 $F_\mu^{-1}(u)\le x \iff u\le F_\mu(x)$，直接算得 $\Prob(F_\mu^{-1}(U)\le x,\ F_\nu^{-1}(U)\le y) = \Prob(U\le \min\{F_\mu(x),F_\nu(y)\}) = \min\{F_\mu(x),F_\nu(y)\}$。二维联合分布函数唯一确定 Borel 测度，故任意有限代价最优耦合均满足 $\pi^* = \pi_{\mathrm{mon}}$，同时确立了最优性与唯一性。这就证明了 (1) 与 $p>1$ 时的 \eqref{eq:ch17-1d-wp}。对 $p=1$ 情形（$\mu,\nu\in\mathcal{P}_1(\R)$），利用 $|x-y|=\int_\R|\mathbf{1}_{\{x\le t\}}-\mathbf{1}_{\{y\le t\}}|\,\dd t$ 与 Tonelli 定理，任意耦合 $(X,Y)\sim\pi\in\Pi(\mu,\nu)$ 满足 $\E_\pi|X-Y|=\int_\R\E_\pi|\mathbf{1}_{\{X\le t\}}-\mathbf{1}_{\{Y\le t\}}|\,\dd t \ge \int_\R |F_\mu(t)-F_\nu(t)|\,\dd t$；而对 $\pi_{\mathrm{mon}}$，事件 $\{F_\mu^{-1}(U)\le t\}=\{U\le F_\mu(t)\}$ 与 $\{F_\nu^{-1}(U)\le t\}=\{U\le F_\nu(t)\}$ 相互嵌套使不等号处处取等，立得 $\Wass_1(\mu,\nu)=\int_\R|F_\mu(t)-F_\nu(t)|\,\dd t=\E_{\pi_{\mathrm{mon}}}|X-Y|=\int_0^1|F_\mu^{-1}(u)-F_\nu^{-1}(u)|\,\dd u$。当 $\mu$ 无原子时，$F_\mu(X)\sim\mathrm{Unif}(0,1)$，于是 $(X, F_\nu^{-1}(F_\mu(X)))$ 的分布恰为 $\pi_{\mathrm{mon}}$；在存在有限代价耦合时由 $\pi_{\mathrm{mon}}$ 的唯一性立得 (3)。
 \end{proof}
 
 一维中“非减函数”恰是凸函数的导数。推广至高维欧氏空间 $\R^d$，Brenier 定理指出：只要源测度对 Lebesgue 测度绝对连续，二次成本下的最优耦合即退化为一个几乎处处唯一的 Monge 映射，而且它恰是某个凸函数的梯度。
@@ -272,7 +272,7 @@ Benamou--Brenier 公式揭示了一个深刻的形式黎曼几何结构（称为
 
 \subsection{熵正则传输与对数域 Sinkhorn 缩放}\label{subsec:ch17-sinkhorn}
 
-经典离散线性规划 \eqref{eq:ch17-kantorovich} 在支持规模为 $n$ 时时间复杂度高达 $O(n^3\log n)$，且目标对输入分布不可微。引入熵正则项不仅将复杂度降至 $O(n^2)$ 并带来光滑可微性，还与路径空间上的随机扩散桥存在直接对应。
+经典离散线性规划 \eqref{eq:ch17-kantorovich} 在支持规模为 $n$ 时的完整求解复杂度高达 $O(n^3\log n)$，且目标对输入分布不可微。引入熵正则项不仅赋予目标光滑可微性，还将每轮 Sinkhorn 矩阵--向量缩放的迭代开销降至 $O(n^2)$ 并天然适配并行计算，从而使完整求解总复杂度化为每轮 $O(n^2)$ 与迭代轮数之积；当以熵正则逼近原始离散传输至加性精度 $\eta$ 时，计入依赖于 $\varepsilon$、$\|C\|_\infty$ 与 $\eta$ 的迭代轮数后总复杂度为 $\widetilde{O}(n^2/\eta^2)$，同时该正则框架还与路径空间上的随机扩散桥存在直接对应。
 
 \begin{definition}[熵正则最优传输与去偏 Sinkhorn 散度]\label{def:ch17-entropic-ot}\idxtarget{idx:ch17-transport}\idxtarget{idx:ch17-sinkhorn-divergence}
 设有限离散边缘 $a\in\Delta_n^+$、$b\in\Delta_m^+$（逐项严格为正且和为 $1$），代价矩阵 $C\in\R^{n\times m}$，正则强度 $\varepsilon>0$。定义\term{熵正则最优传输代价}为
@@ -534,13 +534,13 @@ Sinkhorn 迭代对任意正核 $K$ 均全局几何收敛，其原因可借助正
              + \varepsilon\,\KL(\pi \Vert \mu_0\otimes\mu_1)\right\}
   \]
   的唯一最优耦合。
-  \item \textbf{Schr\"odinger 势系统与受控扩散 SDE}：存在一对正函数 $(\varphi_t,\widehat{\varphi}_t)$ 分别求解反向与正向热方程
+  \item \textbf{Schr\"odinger 势系统与受控扩散 SDE}：存在势系统 $(\varphi_t,\widehat{\varphi}_t)$，其在任意内部时刻 $t\in(0,1)$ 均为光滑且处处严格为正的函数，分别求解反向与正向热方程
   \begin{equation}\label{eq:ch17-sb-pde}
     \partial_t \varphi_t + \frac{\varepsilon}{2}\Delta\varphi_t = 0,
     \qquad
-    \partial_t \widehat{\varphi}_t - \frac{\varepsilon}{2}\Delta\widehat{\varphi}_t = 0,
+    \partial_t \widehat{\varphi}_t - \frac{\varepsilon}{2}\Delta\widehat{\varphi}_t = 0.
   \end{equation}
-  并满足耦合边值条件 $\varphi_0\widehat{\varphi}_0 = \mu_0$ 与 $\varphi_1\widehat{\varphi}_1 = \mu_1$。最优桥的边缘密度分解为 $p_t^*(x) = \varphi_t(x)\widehat{\varphi}_t(x)$，其正向与反向动力学分别由受控 SDE 给出：
+  在端点处，$\widehat{\varphi}_0$ 为支集含于 $\supp(\mu_0)$ 的非负测度，$\varphi_1\ge 0$ 为在 $\supp(\mu_1)$ 外为零的非负可测函数，而热核平滑保证 $\varphi_0$ 与 $\widehat{\varphi}_1$ 处处严格为正；有限熵条件自动蕴含 $\mu_1$ 对 Lebesgue 测度绝对连续，两者分别在测度意义下满足初值条件 $\varphi_0\,\widehat{\varphi}_0 = \mu_0$，并在几乎处处意义下满足终值条件 $\varphi_1\widehat{\varphi}_1 = \frac{\dd\mu_1}{\dd x}$。对一切内部时刻 $t\in(0,1)$，最优桥的边缘密度分解为 $p_t^*(x) = \varphi_t(x)\widehat{\varphi}_t(x)$，其正向与反向动力学分别由受控 SDE 给出：
   \[
     \dd X_t = \varepsilon\grad\log\varphi_t(X_t)\,\dd t + \sqrt{\varepsilon}\,\dd W_t,
     \qquad
@@ -571,7 +571,7 @@ Sinkhorn 迭代对任意正核 $K$ 均全局几何收敛，其原因可借助正
 \]
 其中常数项仅依赖 $\mu_1$ 与 $\varepsilon$ 而与 $\pi$ 无关。由此静态熵正则 OT 与动态 Schr\"odinger 桥完全等价。
 
-(2) 类比定理~\ref{thm:ch17-sinkhorn-form}，最优耦合的密度必具乘积缩放形式 $\frac{\dd\pi^*}{\dd\mathbb{W}_{\varepsilon;0,1}}(x,y) = f(x)g(y)$（$f,g>0$），故 $\frac{\dd\mathbb{P}^*}{\dd\mathbb{W}_\varepsilon}(\omega) = f(X_0)g(X_1)$。令 $\varphi_t(x)\coloneqq\E_{\mathbb{W}_\varepsilon}[g(X_1)\mid X_t=x]$，由 Kolmogorov 后向方程立知 $\partial_t\varphi_t + \frac{\varepsilon}{2}\Delta\varphi_t = 0$；令 $\widehat{\varphi}_t$ 为以 $\widehat{\varphi}_0 = f\mu_0$ 为初值的正向热方程 $\partial_t\widehat{\varphi}_t - \frac{\varepsilon}{2}\Delta\widehat{\varphi}_t = 0$ 之解。直接检验乘积密度 $p_t^* = \varphi_t\widehat{\varphi}_t$ 满足正向受控 SDE 的 Fokker--Planck 方程：利用 $p_t^*\grad\log\varphi_t = \widehat{\varphi}_t\grad\varphi_t$ 与乘积求导，
+(2) 类比定理~\ref{thm:ch17-sinkhorn-form}，由有限熵条件知 $\mu_1\ll\mathbb{W}_{\varepsilon;1}$ 对 Lebesgue 测度绝对连续，且最优耦合的 Radon--Nikodym 导数具非负乘积分解 $\frac{\dd\pi^*}{\dd\mathbb{W}_{\varepsilon;0,1}}(x,y) = f(x)g(y)$，其中 $f,g\ge 0$ 为非负可测函数且 $g$ 在 $\supp(\mu_1)$ 外为零，从而 $\frac{\dd\mathbb{P}^*}{\dd\mathbb{W}_\varepsilon}(\omega) = f(X_0)g(X_1)$。令终端函数 $\varphi_1 \coloneqq g \ge 0$ 并定义 $\varphi_t(x)\coloneqq\E_{\mathbb{W}_\varepsilon}[g(X_1)\mid X_t=x]$；对一切 $t\in[0,1)$，高斯热核的处处严格正性与光滑性保证 $\varphi_t\in C^\infty(\R^d)$ 处处严格为正，并由 Kolmogorov 后向方程满足 $\partial_t\varphi_t + \frac{\varepsilon}{2}\Delta\varphi_t = 0$。对称地，令初值非负测度 $\widehat{\varphi}_0(\dd x) \coloneqq f(x)\,\mu_0(\dd x)$ 并经热半群前推得 $\widehat{\varphi}_t(x) \coloneqq \int_{\R^d} p_{\varepsilon t}(x\mid z)\,\widehat{\varphi}_0(\dd z)$，则对一切 $t\in(0,1]$ 有 $\widehat{\varphi}_t\in C^\infty(\R^d)$ 处处严格为正且满足正向热方程 $\partial_t\widehat{\varphi}_t - \frac{\varepsilon}{2}\Delta\widehat{\varphi}_t = 0$。在两端点处直接核验边缘即得测度等式 $\varphi_0\,\widehat{\varphi}_0 = \mu_0$ 与几乎处处密度等式 $\varphi_1\widehat{\varphi}_1 = \frac{\dd\mu_1}{\dd x}$。在内部时刻 $t\in(0,1)$，直接检验乘积密度 $p_t^* = \varphi_t\widehat{\varphi}_t > 0$ 满足正向受控 SDE 的 Fokker--Planck 方程：利用 $p_t^*\grad\log\varphi_t = \widehat{\varphi}_t\grad\varphi_t$ 与乘积求导，
 \begin{align*}
   -\divv\bigl(p_t^*\cdot\varepsilon\grad\log\varphi_t\bigr) + \frac{\varepsilon}{2}\Delta(\varphi_t\widehat{\varphi}_t)
   &= -\varepsilon\bigl(\langle\grad\widehat{\varphi}_t,\grad\varphi_t\rangle + \widehat{\varphi}_t\Delta\varphi_t\bigr) \\
@@ -608,7 +608,7 @@ Sinkhorn 迭代对任意正核 $K$ 均全局几何收敛，其原因可借助正
     范式 & 核心数学对象 & 求解 / 训练机制 & 主要优势与局限 \\
     \midrule
     静态 OT / LP & 最优耦合 $\pi^*$、Brenier 映射 & 线性规划、单调重排 & 精确几何距离；高维 $O(n^3)$ 难扩展 \\
-    熵正则 Sinkhorn & $P^*=\diag(u)K\diag(v)$、$S_\varepsilon$ & 对数域交替缩放 & $O(n^2)$ 线性收敛；须去偏防方差坍缩 \\
+    熵正则 Sinkhorn & $P^*=\diag(u)K\diag(v)$、$S_\varepsilon$ & 对数域交替缩放 & 每轮 $O(n^2)$ 线性收敛，总开销视 $\varepsilon$ 与精度而定；须去偏防方差坍缩 \\
     反向扩散 SDE & 得分 $\grad\log p_t$、反向漂移 & 去噪得分匹配 & 生成多样稳健；需多步随机离散 \\
     条件流匹配 & 边际速度 $\E[u_t(\cdot\mid Z)\mid X_t]$ & 回归 $X_1-X_0$ + ODE & 直线轨道步数少；无需前向加噪至高斯 \\
     随机插值 & $I(t,X_0,X_1)+\gamma(t)Z$ & 联合回归 $b_t$ 与 $s_t$ & 统一扩散与流匹配；自由调节 $\varepsilon(t)$ \\

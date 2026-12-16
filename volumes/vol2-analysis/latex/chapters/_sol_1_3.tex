@@ -115,18 +115,27 @@ def cantor_devil(x: float, depth: int = 60) -> float:
 if __name__ == "__main__":
     fat_cantor_length()
     alpha = np.log(2.0) / np.log(3.0)
-    xs = np.linspace(0.0, 1.0, 10001)
-    ys = np.array([cantor_devil(t) for t in xs])
-    # 沿多尺度步长检验 max |phi(x+h)-phi(x)| / h\^{}beta
-    for beta, name in [(alpha, "alpha=log2/log3"), (0.8, "beta=0.8 > alpha")]:
-        max_ratio = 0.0
-        for stride in [1, 3, 9, 27, 81, 243]:
-            dx = xs[stride] - xs[0]
-            ratio = np.max(np.abs(ys[stride:] - ys[:-stride])) / (dx ** beta)
-            max_ratio = max(max_ratio, ratio)
-        print(f"Max Holder ratio ({name}): {max_ratio:.4f}")
+    n8 = 3 ** 8
+    xs8 = np.arange(n8 + 1) / float(n8)
+    ys8 = np.array([cantor_devil(t) for t in xs8])
+    # 沿三进尺度对比临界与超临界 Holder 差商
+    for m in [2, 4, 6, 8]:
+        st = 3 ** (8 - m)
+        h = 3.0 ** (-m)
+        d = float(np.max(np.abs(ys8[st:] - ys8[:-st])))
+        ra, rb = d / (h ** alpha), d / (h ** 0.8)
+        print(f"m={m}: alpha={ra:.4f}, beta=0.8 -> {rb:.4f}")
+    # 在 730 点三进网格上遍历全部不同点对
+    n6 = 3 ** 6
+    xs6 = np.arange(n6 + 1) / float(n6)
+    ys6 = np.array([cantor_devil(t) for t in xs6])
+    dx = np.abs(xs6[:, None] - xs6[None, :])
+    dy = np.abs(ys6[:, None] - ys6[None, :])
+    mask = dx > 0.0
+    r_all = float(np.max(dy[mask] / (dx[mask] ** alpha)))
+    print(f"All-pair max (730 pts): alpha={r_all:.4f}")
 \end{pythoncode}
-  运行结果表明：胖 Cantor 集剩余长度指数逼近 $1 - \sum_{k=1}^\infty 2^{k-1} 4^{-k} = 1 - \frac{1}{2} = 0.5$；而在 $\alpha = \ln 2 / \ln 3$ 处 H\"older 比值稳定受限于 $1.0 \le 2.0$，一旦取 $\beta = 0.8 > \alpha$，细网格上的比值便随步长缩小迅速增大。
+  运行结果表明：胖 Cantor 集剩余长度在 $15$ 步后为 $0.50001526$，指数逼近 $1 - \sum_{k=1}^\infty 2^{k-1} 4^{-k} = 0.5$。对 Cantor 魔鬼函数，沿三进尺度 $h_m = 3^{-m}$ 取 $m = 2, 4, 6, 8$ 测得临界指数 $\alpha = \ln 2 / \ln 3$ 处的最大 H\"older 差商恒为 $1.0000 \le 2.0$，且在 $3^6 + 1 = 730$ 个三进点构成的全部不同点对上全局最大比值同样精确等于 $1.0000$；一旦取超临界指数 $\beta = 0.8 > \alpha$，最大差商随步长缩小依次增至 $1.4499$、$2.1022$、$3.0479$、$4.4191$，按 $(3^{\beta-\alpha})^m$ 指数发散。
 \end{solution}
 
 % ============================================================================
@@ -342,11 +351,14 @@ def demo_newton_fractal_stats() -> None:
         active &= ~newly_done
     basin = np.argmin(np.abs(Z[..., None] - roots[None, None, :]), axis=-1)
     counts = [int(np.sum((basin == r) & (iters > 0))) for r in range(3)]
-    print(f"Basin counts (3 roots): {counts}, avg iters={iters[iters>0].mean():.2f}, max={iters.max()}")
+    unconv = int(np.sum(iters == 0))
+    avg_it = iters[iters > 0].mean()
+    print(f"Basin counts: {counts}, unconv={unconv}")
+    print(f"avg iters={avg_it:.2f}, max={iters.max()}")
 
 if __name__ == "__main__":
     demo_hellmann_feynman()
     demo_newton_fractal_stats()
 \end{pythoncode}
-  实验结果表明：Hellmann--Feynman 隐式微分公式与中心差分在 $\varepsilon = 10^{-6}$ 下吻合至 $10^{-11}$ 量级（无需任何特征向量求导）；而在 $z^3 - 1 = 0$ 的复平面 Newton 迭代中，三块收敛吸引域按三重旋转对称均分网格，但在任意两块吸引域交界处总紧邻第三块吸引域（Wada 湖分形边界），迭代步数在边界附近显著增大。
+  实验结果表明：Hellmann--Feynman 隐式微分公式与 $\varepsilon = 10^{-6}$ 中心差分之差仅为 $4.62 \times 10^{-11}$，无需对特征向量求导。在 $z^3 - 1 = 0$ 的复平面 Newton 迭代中，全部 $121 \times 121 = 14641$ 个格点共有 $14638$ 点在 $34$ 步内收敛至 $10^{-8}$ 精度，其中实根 $1$ 对应的吸引域含 $5066$ 点，一对共轭复根 $e^{\pm 2\pi i/3}$ 各自的吸引域按实轴共轭对称均含 $4786$ 点，另有 $3$ 点未在 $34$ 步内达标，即导数为零的原点 $z = 0$ 与靠近分形边界的 $-1.2 \pm 0.1i$。由于正方形区域 $[-1.5, 1.5]^2$ 只具实轴反射对称而不具 $2\pi/3$ 三重旋转对称，三块吸引域并不均分网格；但在任意两块吸引域交界处总紧邻第三块吸引域，形成 Wada 湖分形边界，迭代步数随之显著增大。
 \end{solution}

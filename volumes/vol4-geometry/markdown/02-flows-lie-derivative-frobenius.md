@@ -618,4 +618,4 @@ $$
 $$
 
 从而在 $p$ 附近任意局部坐标下满足 $c(t) = p + t^2[X,Y]_p + O(t^3)$。
-6. **2.6** **[编程]**  考虑四维前轮转向汽车的运动学模型（轴距 $L=1$），构型空间坐标 $(x,y,\theta,\phi)\in{\mathbb{R}}^2\times S^1\times(-\tfrac{\pi}{2},\tfrac{\pi}{2})$，容许控制向量场为前进 $X_1=\cos\theta\,\partial_x+\sin\theta\,\partial_y+\tan\phi\,\partial_\theta$ 与转动方向盘 $X_2=\partial_\phi$。编写自包含的纯 `numpy` 程序：(a) 在原点 $q_0=0$ 处数值计算一阶括号 $B_1=[X_1,X_2]$ 与二阶嵌套括号 $B_2=[X_1,[X_1,X_2]]$，验证向量组 $\{X_1,X_2,B_1,B_2\}$ 满秩（秩为 $4$）；(b) 构造对应于 $[X_1,[X_1,X_2]]$ 的 10 段嵌套交换子闭合控制环路，用 RK4 数值积分验证终点纯侧移满足 $\Delta y/\varepsilon^3\to +1$ 且姿态偏移 $\Delta\theta,\Delta\phi\approx 0$。
+6. **2.6** **[编程]**  考虑四维前轮转向汽车的运动学模型（轴距 $L=1$），构型空间坐标 $(x,y,\theta,\phi)\in{\mathbb{R}}^2\times S^1\times(-\tfrac{\pi}{2},\tfrac{\pi}{2})$，容许控制向量场为前进 $X_1=\cos\theta\,\partial_x+\sin\theta\,\partial_y+\tan\phi\,\partial_\theta$ 与转动方向盘 $X_2=\partial_\phi$。编写自包含的纯 `numpy` 程序：(a) 在原点 $q_0=0$ 处数值计算一阶括号 $B_1=[X_1,X_2]$ 与二阶嵌套括号 $B_2=[X_1,[X_1,X_2]]$，验证向量组 $\{X_1,X_2,B_1,B_2\}$ 满秩（秩为 $4$）；(b) 构造对应于 $[X_1,[X_1,X_2]]$ 的 10 段嵌套交换子闭合控制环路，用 RK4 数值积分验证该环路产生以侧移为主导的渐近位移，满足 $\Delta y/\varepsilon^3\to +1$、纵向残差 $\Delta x=O(\varepsilon^5)$，且姿态角复原至 $\Delta\theta,\Delta\phi\approx 0$。

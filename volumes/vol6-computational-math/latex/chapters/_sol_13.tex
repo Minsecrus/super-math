@@ -10,13 +10,20 @@
 \]
 令 $s\coloneqq(a\eta)^2 > 0$，收缩因子为 $\phi(s) = 1 - s + s^2 = \bigl(s-\frac{1}{2}\bigr)^2 + \frac{3}{4}$。因此严格收缩 $\phi(s)<1$ 等价于 $0<s<1$，即稳定步长区间为 $0 < \eta < \frac{1}{|a|}$；当 $s=\frac{1}{2}$ 即最优步长 $\eta^* = \frac{1}{\sqrt{2}\,|a|}$ 时，取得最小单步收缩因子 $\frac{3}{4}$。
 
-(2) 交替 GDA 迭代矩阵为 $M_{\mathrm{alt}} = \begin{pmatrix}1 & -\eta a \\ \eta a & 1-\eta^2 a^2\end{pmatrix}$，其行列式 $\det M_{\mathrm{alt}} = 1$，特征多项式为 $\lambda^2 - (2-\eta^2 a^2)\lambda + 1 = 0$。当判别式 $(2-\eta^2 a^2)^2 - 4 = \eta^2 a^2(\eta^2 a^2 - 4) < 0$ 即 $0 < \eta < \frac{2}{|a|}$ 时，两特征值为共轭单位模复根，轨道有界。直接代入检验二次型 $Q(x,y)\coloneqq x^2 + y^2 - \eta a x y$：
+(2) 交替 GDA 迭代矩阵为 $M_{\mathrm{alt}} = \begin{pmatrix}1 & -\eta a \\ \eta a & 1-\eta^2 a^2\end{pmatrix}$，其行列式 $\det M_{\mathrm{alt}} = 1$，特征多项式为 $\lambda^2 - (2-\eta^2 a^2)\lambda + 1 = 0$。对正步长 $\eta > 0$ 分三种情形讨论：
+\begin{itemize}
+  \item 当 $0 < \eta < \frac{2}{|a|}$ 时，判别式 $(2-\eta^2 a^2)^2 - 4 = \eta^2 a^2(\eta^2 a^2 - 4) < 0$，两特征值为共轭复根且模长均为 $1$，矩阵可对角化，故全体轨道一致有界；
+  \item 当 $\eta = \frac{2}{|a|}$ 时，令 $s \coloneqq \eta a \in \{\pm 2\}$，两特征值重合为 $-1$，但 $N \coloneqq M_{\mathrm{alt}} + I = \begin{pmatrix}2 & -s \\ s & -2\end{pmatrix} \neq 0$ 且 $N^2 = 0$，具有非平凡 Jordan 块，从而 $M_{\mathrm{alt}}^k = (-I + N)^k = (-1)^k I + k(-1)^{k-1} N$ 的范数按 $\Theta(k)\to\infty$ 线性发散，存在无界轨道；
+  \item 当 $\eta > \frac{2}{|a|}$ 时，判别式严格为正且两实根之积为 $1$、之和为 $2-\eta^2 a^2 < -2$，必有一实特征值严格小于 $-1$，轨道呈指数发散。
+\end{itemize}
+因此保持全体轨道有界的精确正步长区间为 $0 < \eta < \frac{2}{|a|}$。直接代入检验二次型 $Q(x,y)\coloneqq x^2 + y^2 - \eta a x y$：
 \begin{align*}
   Q(x^+, y^+)
-  &= (x-\eta a y)^2 + \bigl(y+\eta a(x-\eta a y)\bigr)^2 - \eta a(x-\eta a y)\bigl(y+\eta a(x-\eta a y)\bigr) \\
+  &= (x-\eta a y)^2 + \bigl(y+\eta a(x-\eta a y)\bigr)^2 \\
+  &\quad - \eta a(x-\eta a y)\bigl(y+\eta a(x-\eta a y)\bigr) \\
   &= x^2 + y^2 - \eta a x y = Q(x,y),
 \end{align*}
-可见 $Q(x,y)$ 精确守恒，当 $0<\eta<\frac{2}{|a|}$ 时为正定椭圆，迫使轨迹永久困于极限环。
+可见 $Q(x,y)$ 精确守恒。当 $0<\eta<\frac{2}{|a|}$ 时该二次型严格正定，非零初值被永久困于同心不变椭圆族上作周期或拟周期绕行。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch13-2}]
@@ -51,19 +58,19 @@
   = \grad f(x_t) - \grad f(\tilde{x}) + \grad f(\tilde{x})
   = \grad f(x_t),
 \]
-故 $\tilde{v}_t$ 仍为无偏估计。然而计算其在 $x_t=\tilde{x}=x^*$ 处的方差时，记单样本梯度在 $x^*$ 处的方差为 $\sigma_*^2 \coloneqq \E_i\|\grad f_i(x^*)-\grad f(x^*)\|_2^2$（一般严格为正，除非各样本在 $x^*$ 同时梯度为零）。由独立性，两独立随机变量之差的方差等于方差之和：
+故 $\tilde{v}_t$ 仍为无偏估计。记单样本梯度在最优点 $x^*$ 处的方差为 $\sigma_*^2 \coloneqq \E_i\|\grad f_i(x^*)-\grad f(x^*)\|_2^2 = \E_i\|\grad f_i(x^*)\|_2^2$，此处用到了 $\grad f(x^*)=0$。在 $x_t=\tilde{x}=x^*$ 处，由于 $i_t$ 与 $j_t$ 相互独立且两项期望均为零，两独立随机变量之差的方差等于方差之和：
 \[
   \E\|\tilde{v}_t - \grad f(x^*)\|_2^2
   = \E\|\grad f_{i_t}(x^*)\|_2^2 + \E\|\grad f_{j_t}(x^*)\|_2^2
-  = 2\sigma_*^2 > 0.
+  = 2\sigma_*^2.
 \]
-可见独立抽样不但未能消去方差，反而使最优解处的噪声方差加倍为 $2\sigma_*^2$。具体地，若采用定步长 $\eta$，迭代误差平方的期望将在半径 $O(\eta\sigma_*^2/\mu)$ 的噪声球外停滞不前，完全退化为比普通 SGD 方差还差两倍的慢算法。相反，共享同一样本 $i_t$ 时，$\grad f_{i_t}(x_t) - \grad f_{i_t}(\tilde{x})$ 在 $x_t\to\tilde{x}\to x^*$ 时逐样本严格趋于零，结合分量 $L$-光滑性得方差界
+由此可见，在通常的非插值有限和问题中，各样本分量梯度在全局极小点 $x^*$ 处并不同时为零，即 $\sigma_*^2 > 0$；此时独立抽样不但未能消去方差，反而使最优解处的梯度噪声方差加倍为 $2\sigma_*^2 > 0$，导致定步长 $\eta$ 下的迭代误差平方期望停滞在半径 $O(\eta\sigma_*^2/\mu)$ 的噪声球外，退化为比普通 SGD 方差还大一倍的慢算法。唯有在插值情形下全部样本同时满足 $\grad f_i(x^*)=0$ 使 $\sigma_*^2 = 0$ 时，独立抽样在 $x^*$ 处的方差才会同步归零。相反，共享同一样本 $i_t$ 时，无论 $\sigma_*^2$ 是否为零，$\grad f_{i_t}(x_t) - \grad f_{i_t}(\tilde{x})$ 在 $x_t,\tilde{x}\to x^*$ 时均逐样本趋于零，结合分量 $L$-光滑性得方差界
 \[
   \E\bigl\|\grad f_{i_t}(x_t) - \grad f_{i_t}(\tilde{x}) + \grad f(\tilde{x}) - \grad f(x_t)\bigr\|_2^2
   \le \E\|\grad f_{i_t}(x_t) - \grad f_{i_t}(\tilde{x})\|_2^2
   \le L^2\|x_t - \tilde{x}\|_2^2,
 \]
-从而梯度方差随迭代点趋近最优点自动趋零，保证常数步长下的线性收敛。
+从而在一般非插值问题中确保梯度方差随迭代点趋近最优点自动趋零，保证常数步长下的线性收敛。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch13-4}]
@@ -88,7 +95,20 @@
 
 作全奇异值分解 $B = U\Sigma V^T$（$U=[U_1, U_2]\in O(m)$，$V\in O(n)$，$\Sigma = \binom{\Sigma_1}{0}$，$\Sigma_1=\diag(\sigma_1,\dots,\sigma_n)$ 且 $\sigma_1\ge\dots\ge\sigma_n>0$，其中 $U_2$ 的列张成 $\Null(B^T)$）。作正交变量变换 $\tilde{x}_1 \coloneqq U_1^T x\in\R^n$、$\tilde{x}_2 \coloneqq U_2^T x\in\R^{m-n}$ 与 $\tilde{y} \coloneqq V^T y\in\R^n$。因 $B^T U_2=0$，每步外梯度更新中 $\tilde{x}_2$ 的梯度分量恒为零，故 $\tilde{x}_2^{(k)}\equiv\tilde{x}_2^{(0)}$ 保持不变，即 $P_{\Null(B^T)} x_k \equiv P_{\Null(B^T)} x_0$。
 
-对其余 $n$ 对耦合标量 $(\tilde{x}_{1,j}, \tilde{y}_j)$（$j=1,\dots,n$），目标完全解耦为 $n$ 个独立的标量双线性博弈 $\sigma_j \tilde{x}_{1,j}\tilde{y}_j$。由习题~\ref{ex:ch13-1}，当 $0<\eta<1/\sigma_1 = 1/\|B\|_2$ 时，每对坐标平方和按因子 $r_j \coloneqq 1 - \eta^2\sigma_j^2 + \eta^4\sigma_j^4 \in (0,1)$ 严格收缩，从而 $(\tilde{x}_1^{(k)}, \tilde{y}^{(k)})\to(0,0)$，原空间迭代点必线性收敛至唯一极限 $(P_{\Null(B^T)}x_0,\, 0)$。记 $\rho_{\max} \coloneqq \max_{1\le j\le n}(1-\eta^2\sigma_j^2+\eta^4\sigma_j^4)$，当 $\sigma_n \ll \sigma_1$ 且取 $\eta\approx \frac{1}{\sqrt{2}\sigma_1}$ 时，最慢方向对应最小奇异值 $\sigma_n=\sigma_{\min}(B)$，其单步收缩因子为 $r_n \approx 1 - \frac{1}{2\cond(B)^2}$，故收敛步数按条件数平方 $O(\cond(B)^2\log(1/\varepsilon))$ 增长。
+对其余 $n$ 对耦合标量 $(\tilde{x}_{1,j}, \tilde{y}_j)$（$j=1,\dots,n$），目标完全解耦为 $n$ 个独立的标量双线性博弈 $\sigma_j \tilde{x}_{1,j}\tilde{y}_j$。由习题~\ref{ex:ch13-1}，当 $0<\eta<1/\sigma_1 = 1/\|B\|_2$ 时，令 $s_j \coloneqq \eta^2\sigma_j^2 \in (0,1)$，每对坐标平方和按因子 $\phi(s_j) \coloneqq 1 - s_j + s_j^2 = (s_j-\frac{1}{2})^2 + \frac{3}{4} \in [\frac{3}{4}, 1)$ 严格收缩，从而 $(\tilde{x}_1^{(k)}, \tilde{y}^{(k)})\to(0,0)$，原空间迭代点必线性收敛至唯一极限 $(P_{\Null(B^T)}x_0,\, 0)$。
+
+因为二次函数 $\phi(s)$ 在 $(0,\frac{1}{2}]$ 上严格递减、在 $[\frac{1}{2},1)$ 上严格递增，其在区间 $[s_n, s_1]$ 上的最大值必于两端点之一取到，故最慢单步平方收缩因子精确为
+\[
+  \rho_{\max}(\eta)
+  = \max\bigl(\phi(\eta^2\sigma_1^2),\; \phi(\eta^2\sigma_n^2)\bigr).
+\]
+直接作差得 $\phi(s_1) - \phi(s_n) = \eta^2(\sigma_1^2 - \sigma_n^2)\bigl(\eta^2(\sigma_1^2+\sigma_n^2) - 1\bigr)$。由此可见：当 $0 < \eta \le (\sigma_1^2+\sigma_n^2)^{-1/2}$ 时有 $\phi(s_n) \ge \phi(s_1)$，最慢方向由最小奇异值 $\sigma_n = \sigma_{\min}(B)$ 主导；而当 $(\sigma_1^2+\sigma_n^2)^{-1/2} < \eta < \sigma_1^{-1}$ 且 $\sigma_1 > \sigma_n$ 时，反而有 $\phi(s_1) > \phi(s_n)$，最慢方向转为由最大奇异值 $\sigma_1 = \|B\|_2$ 主导。进一步注意到当 $\eta$ 增至 $\eta^* \coloneqq (\sigma_1^2+\sigma_n^2)^{-1/2}$ 时 $\phi(\eta^2\sigma_n^2)$ 严格递减至两曲线交点，越过 $\eta^*$ 后 $\phi(\eta^2\sigma_1^2)$ 严格递增，故 $\eta^*$ 唯一极小化 $\rho_{\max}(\eta)$，相应的最优单步平方收缩因子为
+\[
+  \rho_{\max}(\eta^*)
+  = 1 - \frac{\sigma_1^2\sigma_n^2}{(\sigma_1^2+\sigma_n^2)^2}
+  = 1 - \frac{\cond(B)^2}{\bigl(\cond(B)^2+1\bigr)^2},
+\]
+在病态情形 $\cond(B)\gg 1$ 下渐近为 $1 - \cond(B)^{-2}$，故收敛步数按条件数平方 $O(\cond(B)^2\log(1/\varepsilon))$ 增长。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch13-6}]
@@ -99,23 +119,28 @@ import numpy as np
 
 rng = np.random.default_rng(13)
 
-# (a) 32 维两点 Rademacher 零阶估计: 方差与非线性偏差
-d, m_dir, trials = 32, 64, 1000
-z = rng.choice([-1.0, 1.0], size=(trials, m_dir, d))
+# (a) 32 维两点 Rademacher 零阶估计: 1/m 衰减与非线性偏差
+d, trials = 32, 2000
 a = np.eye(d)[0]
+z = rng.choice([-1.0, 1.0], size=(trials, 256, d))
 g_est = (z @ a)[:, :, None] * z  # 线性目标内积梯度估计
 assert np.allclose(g_est[:, :, 0], 1.0)
 assert np.allclose(((g_est - a) ** 2).sum(axis=2), d - 1)
-avg_err = g_est.mean(axis=1) - a
-emp_mse = float(np.mean(np.sum(avg_err ** 2, axis=1)))
-th_mse = (d - 1) / m_dir
-assert abs(emp_mse - th_mse) < 0.03
-print(f"ZO MSE (d={d},m={m_dir}): emp={emp_mse:.4f} "
-      f"theory={th_mse:.4f}")
+mses = []
+for m_dir in (16, 64, 256):
+    avg_err = g_est[:, :m_dir, :].mean(axis=1) - a
+    emp_mse = float(np.mean(np.sum(avg_err ** 2, axis=1)))
+    th_mse = (d - 1) / m_dir
+    mses.append(emp_mse)
+    assert abs(emp_mse - th_mse) / th_mse < 0.05
+    print(f"ZO MSE m={m_dir:3d}: emp={emp_mse:.4f} "
+          f"th={th_mse:.4f} m*emp={m_dir*emp_mse:.2f}")
+assert abs(mses[0] / mses[1] - 4.0) < 0.3
+assert abs(mses[1] / mses[2] - 4.0) < 0.3
 
 # 非线性三次函数在原点处的中心差分二次偏差
 for h in (0.1, 0.05):
-    t = z[:, :, 0]
+    t = z[:, :64, 0]
     q = ((h * t + (h * t) ** 3)
          - (-h * t + (-h * t) ** 3)) * t / (2.0 * h)
     bias = float(np.mean(q) - 1.0)
@@ -145,11 +170,13 @@ print(f"PCA eps=1e-3: v=({v_esc[0]:.4f},{v_esc[1]:.4f}) "
 
 \textbf{实际运行输出与解读}：
 \begin{verbatim}
-ZO MSE (d=32,m=64): emp=0.4791 theory=0.4844
+ZO MSE m= 16: emp=1.9224 th=1.9375 m*emp=30.76
+ZO MSE m= 64: emp=0.4796 th=0.4844 m*emp=30.69
+ZO MSE m=256: emp=0.1208 th=0.1211 m*emp=30.92
 ZO bias h=0.10: emp=0.0100 h2=0.0100
 ZO bias h=0.05: emp=0.0025 h2=0.0025
 PCA eps=0: v=(0.0000,1.0000) val=1.0000
 PCA eps=1e-3: v=(1.0000,0.0000) val=3.0000
 \end{verbatim}
-实验结果精确印证了两类核心现象：(a) 在 $d=32$ 维两点 Rademacher 零阶估计中，尽管第 $1$ 个坐标逐次无偏精确为 $1$，其余 $31$ 个正交噪声坐标使单次全向量平方误差恒为 $31$；平均 $m=64$ 个独立方向（耗费 $128$ 次查询）后，$1000$ 组重复试验的经验均方误差为 $0.4791$，紧密吻合理论预测 $31/64=0.4844$；而在三次非线性函数 $x_1+x_1^3$ 上，步长 $h$ 从 $0.10$ 减半至 $0.05$ 使中心差分偏差精确按 $h^2$ 从 $0.0100$ 降至 $0.0025$。(b) 在单位圆主成分最大化问题上，极小特征向量 $(0,1)$ 的切投影梯度恒为零，无微扰时黎曼梯度上升停滞于最小 Rayleigh 商 $1.0000$；一旦向主方向施加 $10^{-3}$ 微扰，该驻点作为流形上的严格鞍点在 $50$ 步内迅速被逃离，精确收敛至最大特征向量 $(1.0000,0.0000)$ 与最大 Rayleigh 商 $3.0000$。
+实验结果精确印证了两类核心现象：(a) 在 $d=32$ 维两点 Rademacher 零阶估计中，尽管第 $1$ 个坐标逐次无偏精确为 $1$，其余 $31$ 个正交噪声坐标使单次全向量平方误差恒为 $31$；将独立方向数依次按四倍递增取 $m\in\{16, 64, 256\}$，经验均方误差分别测得 $1.9224, 0.4796, 0.1208$，与理论预测 $(d-1)/m = 1.9375, 0.4844, 0.1211$ 高度吻合，乘积 $m\cdot\mathrm{MSE}$ 稳定在 $30.76, 30.69, 30.92 \approx 31$，直观验证了严格的 $1/m$ 衰减规律；而在三次非线性函数 $x_1+x_1^3$ 上，步长 $h$ 从 $0.10$ 减半至 $0.05$ 使中心差分偏差精确按 $h^2$ 从 $0.0100$ 降至 $0.0025$。(b) 在单位圆主成分最大化问题上，极小特征向量 $(0,1)$ 处切投影梯度恒为零，既是 $f$ 的极小值点，也是等价极小化目标 $-f$ 在流形上的负曲率严格鞍点；无微扰时黎曼梯度上升永久停滞于最小 Rayleigh 商 $1.0000$，一旦向主方向施加 $10^{-3}$ 微扰，便沿正曲率上升方向在 $50$ 步内迅速逃离，精确收敛至最大特征向量 $(1.0000,0.0000)$ 与最大 Rayleigh 商 $3.0000$。
 \end{solution}

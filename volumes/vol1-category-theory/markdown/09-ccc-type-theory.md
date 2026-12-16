@@ -48,7 +48,7 @@ flowchart LR
   
 - 求值态射存在即 $(\neg a \vee b) \wedge a = (\neg a \wedge a) \vee (b \wedge a) = 0 \vee (b \wedge a) \le b$；
 - 柯里化存在即若 $c \wedge a \le b$，则 $c = c \wedge (a \vee \neg a) = (c \wedge a) \vee (c \wedge \neg a) \le b \vee \neg a = [a \to b]$（唯一性在偏序范畴中自动成立）。
-3. **有向图范畴 $\mathbf{Grph}$ 与 $\omega$-CPO 范畴**：有向图与图同态范畴 $\mathbf{Grph}$ 是 CCC（它其实是预层范畴的特例，见下定理）；记 $\mathrm{No}$ 为单顶点无边图（即第 4 章的 $G_0$）、$\mathrm{Ar}$ 为单有向边图（即 $G_1$），则指数图 $[G \to H]$ 的顶点集是 $\operatorname{Hom}_{\mathbf{Grph}}(G \times \mathrm{No}, H)$（即从 $G$ 顶点集到 $H$ 顶点集的普通函数，而非图同态），边集是 $\operatorname{Hom}_{\mathbf{Grph}}(G \times \mathrm{Ar}, H)$。此外，用于编程语言指称语义的 $\omega$-完备偏序集（$\omega$-CPO）与连续映射范畴也是 CCC（尽管严格 $\omega$-CPO 与严格连续映射子范畴不是）。
+3. **有向多重图范畴 $\mathbf{Grph}$ 与 $\omega$-CPO 范畴**：有向多重图与图同态范畴 $\mathbf{Grph} = [\mathbf{Par}^{\mathrm{op}}, \mathbf{Set}]$ 是 CCC（它正是预层范畴的特例，见下定理）；记 $\mathrm{No}$ 为单顶点无边图（即第 4 章的 $G_0$）、$\mathrm{Ar}$ 为单有向边图（即 $G_1$），则指数图 $[G \to H]$ 的顶点集是 $\operatorname{Hom}_{\mathbf{Grph}}(G \times \mathrm{No}, H)$（即从 $G$ 顶点集到 $H$ 顶点集的普通函数，而非图同态），边集是 $\operatorname{Hom}_{\mathbf{Grph}}(G \times \mathrm{Ar}, H)$。此外，用于编程语言指称语义的 $\omega$-完备偏序集（$\omega$-CPO）与连续映射范畴也是 CCC（尽管严格 $\omega$-CPO 与严格连续映射子范畴不是）。
 4. **经典反例：$\mathbf{Vect}_k$ 不是笛卡尔闭范畴**：$\mathbf{Vect}_k$ 的有限积是直和 $\oplus$，终对象是零空间 $\{0\}$，同时 $\{0\}$ 也是始对象。假如 $\mathbf{Vect}_k$ 是 CCC，则对任意向量空间 $B$，左伴随 $(- \oplus B)$ 必保持始对象，导致 $\{0\} \oplus B \cong \{0\}$——对 $B \ne \{0\}$ 显然矛盾。虽然线性映射空间 $\operatorname{Hom}_k(V, W)$ 本身是向量空间，但它的左伴随是**张量积** $- \otimes_k V$ 而非笛卡尔积 $- \oplus V$，因此 $\mathbf{Vect}_k$ 是**幺半闭范畴**而非笛卡尔闭范畴。
 
 > [!IMPORTANT] 定理 9.3（预层范畴是笛卡尔闭范畴）
@@ -383,7 +383,7 @@ const fact = Z<number, number>((rec) => (n) => (n <= 1 ? 1 : n * rec(n - 1)));
 
 > [!WARNING] 编程语言的 $\bot$ 漏洞与“内化 Hom”的误判
 > 1. **为什么 Haskell 与 TypeScript 不是可靠的定理证明器？**Haskell 的 `fix id :: a` 或 TypeScript 的 `const loop = (): never => loop()` 能够为*任何*类型（包括空类型 `Void`/`never`）提供“居民”，从而在逻辑上对应“证明了假命题 $\bot$”，导致系统不一致。只有禁绝无界递归、保证所有程序皆强规范化（停机）的类型系统（如简单类型 $\lambda$-演算、System F，以及带停机检查的 Agda/Coq/Lean），其 Curry–Howard 对应才构成可靠的数学证明系统。
-> 2. **切勿仅凭“能不能给 $\operatorname{Hom}(A,B)$ 赋予同种结构”判断是否 CCC**：在 $\mathbf{Vect}_k$ 中 $\operatorname{Hom}(V,W)$ 明明天然是向量空间，但 $\mathbf{Vect}_k$ 却*不是* CCC（因为直和不对空余积吸收）；相反，在有向图范畴 $\mathbf{Grph}$ 与一般预层范畴 $\widehat{\mathcal{A}}$ 中，指数对象 $Z^Y$ 的底层元素*并非* $\operatorname{Hom}(Y, Z)$，它们却都是真正的 CCC。检验 CCC 的充要标准始终是伴随 $(- \times A) \dashv (-)^A$。
+> 2. **切勿仅凭“能不能给 $\operatorname{Hom}(A,B)$ 赋予同种结构”判断是否 CCC**：在 $\mathbf{Vect}_k$ 中 $\operatorname{Hom}(V,W)$ 明明天然是向量空间，但 $\mathbf{Vect}_k$ 却*不是* CCC（因为直和不对空余积吸收）；相反，在有向多重图范畴 $\mathbf{Grph}$ 与一般预层范畴 $\widehat{\mathcal{A}}$ 中，指数对象 $Z^Y$ 的底层元素*并非* $\operatorname{Hom}(Y, Z)$，它们却都是真正的 CCC。检验 CCC 的充要标准始终是伴随 $(- \times A) \dashv (-)^A$。
 
 > [!NOTE] 笛卡尔闭范畴的三重视角
 > **形式语法与指称语义视角**从演绎系统的范畴化出发，严格建立内部 Hom 函子、指数律、简单类型 $\lambda$-演算及 Lambek 等价定理，以 $x^2+3xy$ 透视无变量箭矢与带变量项在变量捕获和并行性上的分歧，并以 $\omega$-CPO 最小不动点理论为递归计算奠基；**纯范畴伴随与米田视角**以伴随保始对象简明否定了 $\mathbf{Vect}_k$ 的 CCC 性，并用米田同构链证明全体预层范畴皆为 CCC，为第 11 章的 Topos 理论埋下伏笔；**编程与构造性逻辑视角**则借由查找表类比、代数数据类型指数法则与函数式程序，将“写程序即写构造性证明”的 Curry–Howard–Lambek 对应落到实处。

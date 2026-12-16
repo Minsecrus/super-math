@@ -1237,15 +1237,15 @@ const fused = lowerCoyonedaArray(
   \emph{显式反例}：取二元离散范畴 $\cat{C} = \{a, b\}$（只有对象 $a, b$ 与恒等态射 $\id_a, \id_b$），考察空图 $D : \emptyset \to \cat{C}$。在 $[\cat{C}\op, \Set]$ 中，空图的极限是终预层 $1$（满足 $1(a) = \{*\},\; 1(b) = \{*\}$），它确实存在；但 $\cat{C}$ 没有终对象（因为 $\cat{C}(a, b) = \cat{C}(b, a) = \emptyset$，所以无论是 $\yon(a)$ 还是 $\yon(b)$ 都有某点取空集，绝不同构于 $1$）。因此终预层无法提升至 $\cat{C}$，$\yon$ 不创造极限。
   \item \textbf{为何不保持余极限及显式反例}：预层范畴中的余极限是逐点计算的，即 $(\Colim_j \yon(D(j)))(R) \iso \Colim_j \cat{C}(R, D(j))$，而 $\yon(\Colim_j D(j))(R) = \cat{C}(R, \Colim_j D(j))$；一般协变可表函子 $\cat{C}(R, -)$ 不保持余极限（从 $R$ 映入余极限的态射未必能分解通过某一个分支 $D(j)$）。
 
-  \emph{显式反例}：取 $\cat{C} = \Set$（或为严格保证小性取 $\cat{C} = \FinSet$），考察二元余积 $1 \sqcup 1 \iso 2 = \{0, 1\}$。在对象 $2$ 处比较两个预层的取值：
+  \emph{显式反例}：按题目提示可在 $\cat{C} = \Set$ 中计算，若要严格保证小性则取例~\ref{ex:ch3-equiv-zoo}(2) 中的有限集范畴骨架 $\cat{C} = \FinSet_{\mathrm{sk}}$，其对象集为 $\{\underline{n} \mid n \in \N\}$，因而是严格小范畴。记其中的单点集与二元集分别为 $1$ 与 $2$，考察二元余积 $1 \sqcup 1 \iso 2$，并在对象 $2$ 处比较两个预层的取值：
   \[
-    \bigl|\yon(1 \sqcup 1)(2)\bigr| = |\Set(2, 2)| = 2^2 = 4,
+    \bigl|\yon(1 \sqcup 1)(2)\bigr| = |\cat{C}(2, 2)| = 2^2 = 4,
   \]
   而逐点计算的预层余积给出
   \[
-    \bigl|(\yon(1) \sqcup \yon(1))(2)\bigr| = |\Set(2, 1) \sqcup \Set(2, 1)| = 1 + 1 = 2 \neq 4.
+    \bigl|(\yon(1) \sqcup \yon(1))(2)\bigr| = |\cat{C}(2, 1) \sqcup \cat{C}(2, 1)| = 1 + 1 = 2 \neq 4.
   \]
-  （后者丢失了把 $2$ 的两个元素分别映至 $0$ 与 $1$ 的两条非恒常映射。）故 $\yon(1 \sqcup 1) \ncong \yon(1) \sqcup \yon(1)$，$\yon$ 不保持余极限。
+  后者丢失了把 $2$ 的两个元素分别映至不同余积分支的两条非恒常映射。故 $\yon(1 \sqcup 1) \ncong \yon(1) \sqcup \yon(1)$，$\yon$ 不保持余极限。
 \end{itemize}
 
 \textbf{(b) 典范比较态射与协变幂集函子 $\mathcal{P}$ 的不可表性。}

@@ -377,7 +377,7 @@ $$
 > - 单位 $\eta \colon \mathrm{id}_{\mathcal{C}} \Rightarrow T^G$ 是 $\mathrm{id}_G \colon \mathrm{id}_{\mathcal{C}} \circ G \Rightarrow G$ 经由 $\varepsilon$ 的唯一分解（$\varepsilon \circ (\eta G) = \mathrm{id}_G$）；
 > - 乘法 $\mu \colon T^G T^G \Rightarrow T^G$ 是复合 $\varepsilon \circ (T^G \varepsilon) \colon T^G T^G G \Rightarrow T^G G \Rightarrow G$ 经由 $\varepsilon$ 的唯一分解（$\varepsilon \circ (\mu G) = \varepsilon \circ (T^G \varepsilon)$）。
 >
-> 由定理 8.10，其显式端公式为 $T^G(c) \cong \int_{d \in \mathcal{D}} \bigl[\mathcal{C}(c, Gd),\, Gd\bigr]$。
+> 当 $\mathcal{C}$ 局部小且下述余张量与端对一切 $c \in \mathcal{C}$ 均存在时，定理 8.10 保证 $\operatorname{Ran}_G G$ 存在且为逐点右 Kan 扩张，并给出显式端公式 $T^G(c) \cong \int_{d \in \mathcal{D}} \bigl[\mathcal{C}(c, Gd),\, Gd\bigr]$。
 
 当 $F \dashv G$ 存在时，$G$ 作为右伴随保持右 Kan 扩张，故 $\operatorname{Ran}_G G \cong G \circ \operatorname{Ran}_G \mathrm{id}_{\mathcal{D}} \cong GF$，恰好复原了第 7 章的伴随诱导单子。当左伴随不存在时，余稠密单子依然可以非平凡地存在：
 

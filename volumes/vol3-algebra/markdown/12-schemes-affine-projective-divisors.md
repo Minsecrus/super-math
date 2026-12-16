@@ -90,7 +90,7 @@ $$
 
 > [!WARNING] 开子概形未必仿射，函数未必由值决定
 > (1) 令 $U = {\mathbb{A}}^2_k \setminus \{0\} = D(x) \cup D(y)$，其中 $0$ 是原点，即极大理想 $(x, y)$。$U$ 上的函数是 $k[x, y, x^{-1}]$ 与 $k[x, y, y^{-1}]$ 中在 $k[x, y, (xy)^{-1}]$ 里相等的元素对；比较 Laurent 单项式得 $\Gamma(U, {\mathcal{O}}) = k[x, y]$。若 $U$ 仿射，包含映射 $U \to {\mathbb{A}}^2_k$ 在整体截面上是同构，由定理 12.8 它本身是同构，但它不是满射。所以 $U$ 是概形而非仿射概形。度量这一失效的是第 13 章的层上同调：$H^1(U, {\mathcal{O}}_U)$ 是以 $x^{-i}y^{-j}$（$i, j \ge 1$）为基的无穷维 $k$-空间，而仿射概形上准凝聚层的高阶上同调为零。
->   (2) 在 $\operatorname{Spec} k[x]/(x^2)$ 上，$x$ 处处取值为零却不为零。对约化环 $R$，元素由它在全部点处的值决定（处处取值为零的元素属于一切素理想，因而幂零）；若 $R$ 还是有限型 $k$-代数，只看闭点处的值已经足够（第 9 章零点定理：此时 Jacobson 根等于诣零根）。
+>   (2) 在 $\operatorname{Spec} k[x]/(x^2)$ 上，$x$ 处处取值为零却不为零。对约化环 $R$，元素由它在全部点处的值决定（处处取值为零的元素属于一切素理想，因而幂零）；若 $R$ 还是有限型 $k$-代数，只看闭点处的值已经足够（第 9 章零点定理：此时 Jacobson 根等于诣零根）。相应地，每点茎 ${\mathcal{O}}_{X,x}$ 均为约化环的概形称为**约化概形**（reduced scheme）。
 >   (3) 两个仿射开集之交未必仿射：在双原点平面中，两个仿射平面之交是 ${\mathbb{A}}^2 \setminus \{0\}$。
 
 ### 12.1.4 仿射概形与环的反等价、点函子
@@ -230,15 +230,27 @@ $$
 ### 12.2.4 Grassmannian 与 Plücker 嵌入
 
 > [!NOTE] 定义 12.21（Grassmannian 与 Plücker 坐标）
-> 设 $0 < r < n$。$k^n$ 的全体 $r$ 维子空间之集记为 $\operatorname{Gr}(r, n)$（常记作 $\operatorname{Gr}(k, n)$，此处 $k$ 已用于表示域）。对秩为 $r$ 的 $r \times n$ 矩阵 $M$，其行空间 $W$ 的 **Plücker 坐标**是全部 $r$ 阶子式 $p_J(M)$（$J \subseteq \{1, \dots, n\}$，$|J| = r$），即 $w_1 \wedge \cdots \wedge w_r$ 在 $\bigwedge^r k^n$ 的基 $e_J$ 下的坐标（第 1.3 节），$w_i$ 为 $M$ 的行。换基 $M \mapsto gM$（$g \in \mathrm{GL}_r(k)$）使全部子式乘以 $\det g$，故得良定义的 **Plücker 映射** $\operatorname{Gr}(r, n) \to {\mathbb{P}}^N_k$，$N = \binom{n}{r} - 1$。其在实域上的光滑流形构造（记作 $\operatorname{Gr}_k({\mathbb{R}}^N)$）见卷四·第 14 章，在流形优化中的应用见卷六·第 13 章（后者记作 $\operatorname{Gr}(n, p)$，两个参数次序与本卷相反）。
+> 设 $0 < r < n$。$k^n$ 的全体 $r$ 维子空间之集记为 $\operatorname{Gr}(r, n)(k)$，下文将借闭浸入赋予其 $k$-概形结构 $\operatorname{Gr}(r, n)$（文献常记作 $\operatorname{Gr}(k, n)$，此处 $k$ 已用于表示域）。对秩为 $r$ 的 $r \times n$ 矩阵 $M$，其行空间 $W$ 的 **Plücker 坐标**是全部 $r$ 阶子式 $p_J(M)$（$J \subseteq \{1, \dots, n\}$，$|J| = r$），即 $w_1 \wedge \cdots \wedge w_r$ 在 $\bigwedge^r k^n$ 的基 $e_J$ 下的坐标（第 1.3 节），$w_i$ 为 $M$ 的行。换基 $M \mapsto gM$（$g \in \mathrm{GL}_r(k)$）使全部子式乘以 $\det g$，故得良定义的 **Plücker 映射** $\operatorname{Gr}(r, n)(k) \to {\mathbb{P}}^N_k(k)$，$N = \binom{n}{r} - 1$。其在实域上的光滑流形构造（记作 $\operatorname{Gr}_k({\mathbb{R}}^N)$）见卷四·第 14 章，在流形优化中的应用见卷六·第 13 章（后者记作 $\operatorname{Gr}(n, p)$，两个参数次序与本卷相反）。
 
 > [!IMPORTANT] 命题 12.22
-> (1) 若 $\omega = w_1 \wedge \cdots \wedge w_r \ne 0$，则 $W = \{v \in k^n : v \wedge \omega = 0\}$；因而 Plücker 映射是单射。
->   (2) 若 $p_J(M) \ne 0$，则 $W$ 有唯一的生成矩阵 $M'$ 使其第 $J$ 列构成单位矩阵，其余 $r(n - r)$ 个元素为 $\pm p_{J'}(M)/p_J(M)$，$J'$ 取遍与 $J$ 恰差一个元素的指标集。于是 Plücker 像与 $D_+(p_J)$ 之交是 ${\mathbb{A}}^{r(n-r)}_k$ 的同构像。
+> (1) 若 $\omega = w_1 \wedge \cdots \wedge w_r \ne 0$，则 $W = \{v \in k^n : v \wedge \omega = 0\}$；因而 $k$-点上的 Plücker 映射是单射。
+>   (2) 对每个 $r$ 元指标集 $J \subseteq \{1, \dots, n\}$，令 $R_J = k[x_{ij} : 1 \le i \le r,\ j \notin J]$，构造第 $J$ 列为单位矩阵 $I_r$、其余列元素为不定元 $x_{ij}$ 的 $r \times n$ 矩阵 $M_J(x)$。记 $D_+(p_J) = \operatorname{Spec} S_J$，其中 $S_J = k[p_K/p_J : K \ne J]$；将 $p_K/p_J$ 映至 $M_J(x)$ 的第 $K$ 列子式 $\det(M_J(x)_K)$ 给出满 $k$-代数同态 $\varphi_J^\sharp \colon S_J \twoheadrightarrow R_J$，从而诱导闭浸入 $\varphi_J \colon {\mathbb{A}}^{r(n-r)}_k = \operatorname{Spec} R_J \hookrightarrow D_+(p_J)$。诸闭子概形 $Z_J \coloneqq \varphi_J({\mathbb{A}}^{r(n-r)}_k) \subseteq D_+(p_J)$ 在一切交集 $D_+(p_J p_{J'})$ 上一致，粘合为 ${\mathbb{P}}^N_k$ 的闭子概形 $\operatorname{Gr}(r, n)$；它与每个 $D_+(p_J)$ 之交同构于 ${\mathbb{A}}^{r(n-r)}_k$，且其 $k$-点集恰为 Plücker 映射的像。
 
-**证明.** (1) $v \in W$ 时显然 $v \wedge \omega = 0$。若 $v \notin W$，把 $w_1, \dots, w_r, v$ 扩充为 $k^n$ 的基，则 $v \wedge w_1 \wedge \cdots \wedge w_r$ 是 $\bigwedge^{r+1} k^n$ 的基向量，不为零。(2) 用 $M$ 的第 $J$ 列构成的可逆子矩阵之逆左乘 $M$ 即得 $M'$；行空间相同且第 $J$ 列固定，故 $M'$ 唯一。$p_J(M') = 1$，而 $M'$ 第 $i$ 行第 $j$ 列（$j \notin J$）的元素等于把 $J$ 的第 $i$ 个指标换成 $j$ 所得子式（至多差一个符号）。 $\blacksquare$
+**证明.** (1) $v \in W$ 时显然 $v \wedge \omega = 0$。若 $v \notin W$，把 $w_1, \dots, w_r, v$ 扩充为 $k^n$ 的基，则 $v \wedge w_1 \wedge \cdots \wedge w_r$ 是 $\bigwedge^{r+1} k^n$ 的基向量，不为零。
+  (2) 对每个 $1 \le i \le r$ 与 $j \notin J$，将 $J$ 的第 $i$ 个指标换为 $j$ 并重排为递增指标集 $J_{i \to j}$，则子矩阵 $M_J(x)_{J_{i \to j}}$ 经列置换即为单位矩阵的某列替换为第 $j$ 列，故 $\varphi_J^\sharp(p_{J_{i \to j}}/p_J) = \det(M_J(x)_{J_{i \to j}}) = \pm x_{ij}$。因此 $R_J$ 的全部生成元均落入 $\varphi_J^\sharp$ 的像中，$\varphi_J^\sharp$ 为满同态，由定理 12.8 诱导闭浸入 $\varphi_J \colon {\mathbb{A}}^{r(n-r)}_k \hookrightarrow D_+(p_J)$。
 
-可以证明 Plücker 像是由一族二次 Plücker 关系切出的闭子簇（一般情形证明从略），于是 $\operatorname{Gr}(r, n)$ 是被 $\binom nr$ 个仿射空间 ${\mathbb{A}}^{r(n-r)}$ 覆盖的 $r(n - r)$ 维光滑射影簇。最小的非平凡情形可以完整计算：
+  考察两指标集 $J, J'$ 的交集 $D_+(p_J p_{J'})$。在 $R_J$ 中令 $d = \det(M_J(x)_{J'})$，于局部化 $(R_J)_d$ 上子矩阵 $A = M_J(x)_{J'}$ 可逆，左乘 $A^{-1}$ 所得矩阵 $A^{-1}M_J(x)$ 的第 $J'$ 列为单位矩阵。将 $R_{J'}$ 的不定元映至 $A^{-1}M_J(x)$ 在 $J'$ 以外各列的元素，并对 $d' = \det(M_{J'}(x')_J)$ 局部化，得到环同构 $\psi \colon (R_{J'})_{d'} \xrightarrow{\sim} (R_J)_d$，其逆同构由对称构造给出。对任意 $r$ 元指标集 $K$，
+  
+$$
+\begin{aligned}
+      \psi\bigl(\det(M_{J'}(x')_K)\bigr) &= \det\bigl((A^{-1}M_J(x))_K\bigr) \\
+      &= d^{-1}\det(M_J(x)_K),
+    \end{aligned}
+$$
+
+  恰好等于 $\varphi_J^\sharp$ 局部化后 $p_K/p_{J'} = (p_K/p_J)/(p_{J'}/p_J)$ 的像。于是 $\varphi_J^\sharp$ 与 $\varphi_{J'}^\sharp$ 在 ${\mathcal{O}}_{{\mathbb{P}}^N_k}(D_+(p_J p_{J'}))$ 上的局部化具有相同的核，即 $Z_J \cap D_+(p_{J'}) = Z_{J'} \cap D_+(p_J)$；诸理想层粘合出 ${\mathbb{P}}^N_k$ 的闭子概形 $\operatorname{Gr}(r, n)$。对 $k$-点，若 $p_J(M) \ne 0$，则用 $M$ 的第 $J$ 列可逆子矩阵之逆左乘 $M$ 唯一地化为第 $J$ 列为 $I_r$ 的生成矩阵 $M'$，其 Plücker 坐标恰为 $\varphi_J(M')$，故 $\operatorname{Gr}(r, n)(k)$ 与 Plücker 像重合。 $\blacksquare$
+
+由此 $\operatorname{Gr}(r, n)$ 是被 $\binom nr$ 个仿射空间 ${\mathbb{A}}^{r(n-r)}_k$ 覆盖的 $r(n - r)$ 维光滑射影概形，从而也是射影簇；进一步可以证明，它在 ${\mathbb{P}}^N_k$ 中的齐次定义理想正是由一族二次 Plücker 关系生成的（一般情形证明从略）。最小的非平凡情形可以完整计算：
 
 > [!IMPORTANT] 定理 12.23（$\operatorname{Gr}(2,4)$ 是二次超曲面）
 > 在 ${\mathbb{P}}^5_k$（坐标 $p_{12}, p_{13}, p_{14}, p_{23}, p_{24}, p_{34}$）中令
@@ -247,7 +259,7 @@ $$
 > Q = V_+(q), \qquad q = p_{12}p_{34} - p_{13}p_{24} + p_{14}p_{23} .
 > $$
 >
->   则 $\operatorname{Gr}(2, 4)$ 的 Plücker 像恰为 $Q$ 的 $k$-点集，且每个 $Q \cap D_+(p_{ij}) \cong {\mathbb{A}}^4_k$ 恰为 $\operatorname{Gr}(2, 4)$ 的相应坐标卡。特别地 $Q$ 是光滑二次超曲面；此结论对任意特征成立。
+>   则作为 ${\mathbb{P}}^5_k$ 的闭子概形有 $\operatorname{Gr}(2, 4) = Q$，特别地 $\operatorname{Gr}(2, 4)(k) = Q(k)$，且每个 $Q \cap D_+(p_{ij}) \cong {\mathbb{A}}^4_k$ 恰为 $\operatorname{Gr}(2, 4)$ 的相应坐标卡。特别地 $Q$ 是光滑二次超曲面；此结论对任意特征成立。
 
 **证明.** 先看 $D_+(p_{12})$。其中的子空间唯一地是矩阵
   
@@ -437,14 +449,14 @@ $$
 一般吹胀是高维奇点消解与双有理分类的基本手术。
 
 > [!IMPORTANT] 定理 12.41（Hironaka 奇点消解定理）
-> 设 $k$ 为特征 $0$ 域，$X$ 为 $k$ 上既约有限型分离概形。则存在光滑 $k$-概形 $\widetilde X$ 与真双有理态射 $\pi \colon \widetilde X \to X$（称为**奇点消解**，resolution of singularities），使 $\pi$ 在光滑轨迹 $X_{\mathrm{sm}}$ 上为同构，且 $\pi$ 可分解为有限次沿光滑闭中心的吹胀之复合（并可进一步使 $\pi^{-1}(X_{\mathrm{sing}})$ 为简单正规交叉除子）。
+> 设 $k$ 为特征 $0$ 域，$X$ 为 $k$ 上约化有限型分离概形。则存在光滑 $k$-概形 $\widetilde X$ 与真双有理态射 $\pi \colon \widetilde X \to X$（称为**奇点消解**，resolution of singularities），使 $\pi$ 在光滑轨迹 $X_{\mathrm{sm}}$ 上为同构，且 $\pi$ 可分解为有限次沿光滑闭中心的吹胀之复合（并可进一步使 $\pi^{-1}(X_{\mathrm{sing}})$ 为简单正规交叉除子）。
 
 证明从略（核心是对奇点局部重数与 Hilbert–Samuel 函数的字典序不变量作诱导下降；特征 $p > 0$ 时曲线、曲面与三维簇已解决，四维及以上仍是公开问题）。
 
-对光滑射影簇的双有理分类，曲面上收缩自交数为 $-1$ 的有理曲线（Castelnuovo 收缩定理）在高维推广为**极小模型纲领**（Minimal Model Program，MMP）。设 $X$ 为特征 $0$ 域上的光滑射影簇，$N_1(X)_{\mathbb{R}} \coloneqq (Z_1(X)/\equiv_{\mathrm{num}}) \otimes_{\mathbb{Z}} {\mathbb{R}}$ 为 $1$-循环模数值等价的有限维实向量空间（两循环数值等价指它们与一切 Cartier 除子的相交数相同），$\overline{\mathrm{NE}}(X) \subseteq N_1(X)_{\mathbb{R}}$ 为有效曲线类张成的闭凸锥（**Mori 锥**，Mori cone of curves），$K_X$ 为典范除子（见第 13.1 节）。
+对光滑射影簇的双有理分类，曲面上收缩自交数为 $-1$ 的有理曲线（Castelnuovo 收缩定理）在高维推广为**极小模型纲领**（Minimal Model Program，MMP）。设 $X$ 为特征 $0$ 代数闭域 $k$ 上的光滑射影簇，$N_1(X)_{\mathbb{R}} \coloneqq (Z_1(X)/\equiv_{\mathrm{num}}) \otimes_{\mathbb{Z}} {\mathbb{R}}$ 为 $1$-循环模数值等价的有限维实向量空间（两循环数值等价指它们与一切 Cartier 除子的相交数相同），$\overline{\mathrm{NE}}(X) \subseteq N_1(X)_{\mathbb{R}}$ 为有效曲线类张成的闭凸锥（**Mori 锥**，Mori cone of curves），$K_X$ 为典范除子（见第 13.1 节）。
 
 > [!IMPORTANT] 定理 12.42（Mori 锥定理与极小模型纲领概述）
-> 对特征 $0$ 光滑射影簇 $X$，闭锥 $\overline{\mathrm{NE}}(X)$ 在 $K_X < 0$ 一侧局部多面体：
+> 设 $X$ 为特征 $0$ 代数闭域上的光滑射影簇。则闭锥 $\overline{\mathrm{NE}}(X)$ 在 $K_X < 0$ 一侧局部多面体：
 >
 > $$
 > \overline{\mathrm{NE}}(X) = \overline{\mathrm{NE}}(X)_{K_X \ge 0} + \sum\nolimits_i {\mathbb{R}}_{\ge 0}[C_i],
@@ -452,7 +464,7 @@ $$
 >
 >   其中每条极射线 $R = {\mathbb{R}}_{\ge 0}[C_i]$ 均由满足 $0 < -K_X \cdot C_i \le \dim X + 1$ 的有理曲线 $C_i$ 张成，且对应一个正规射影收缩态射 $c_R \colon X \to Y$（恰将类落入 $R$ 的曲线压成点）。
 
-按例外轨迹的维数，极值收缩 $c_R$ 分三类：(1) $\dim Y < \dim X$，得**Mori 纤维空间**（如 ${\mathbb{P}}^n$ 或有理直纹面，纲领终止）；(2) 例外轨迹余维数为 $1$（**除子收缩**，曲面情形即 $(-1)$-曲线收缩）；(3) 例外轨迹余维数 $\ge 2$（**小收缩**，small contraction），此时 $K_Y$ 不再 ${\mathbb{Q}}$-Cartier，须实施**翻转**（flip）替换小收缩轨迹并继续迭代。在允许温和奇点（终端奇点）的范畴内，翻转的存在性与对一般型簇的终止性已由 Birkar–Cascini–Hacon–McKernan 证明：极小模型纲领旨在将每个射影簇双有理地归结为 $K_X$ 数值有效（即对一切有效曲线 $C$ 有 $K_X \cdot C \ge 0$）的**极小模型**或 Mori 纤维空间。
+按例外轨迹的维数，极值收缩 $c_R$ 分三类：(1) $\dim Y < \dim X$，得**Mori 纤维空间**（如 ${\mathbb{P}}^n$ 或有理直纹面，纲领终止）；(2) 例外轨迹余维数为 $1$（**除子收缩**，曲面情形即 $(-1)$-曲线收缩）；(3) 例外轨迹余维数 $\ge 2$（**小收缩**，small contraction），此时 $K_Y$ 不再 ${\mathbb{Q}}$-Cartier，须实施**翻转**（flip）替换小收缩轨迹并继续迭代。在允许终端奇点或更一般的 klt 对 $(X, \Delta)$ 的范畴内，Birkar–Cascini–Hacon–McKernan 证明了翻转的存在性，并证明对一般型簇以及一切 $K_X + \Delta$ 为大除子或非伪有效的 klt 对 $(X, \Delta)$，带丰沛除子缩放的极小模型程序（MMP with scaling）必在有限步内终止；四维及以上任意翻转序列的终止性则仍是公开问题。极小模型纲领旨在将每个射影簇双有理地归结为 $K_X$ 数值有效（即对一切有效曲线 $C$ 有 $K_X \cdot C \ge 0$）的**极小模型**或 Mori 纤维空间。
 
 ### 12.3.6 环面簇：扇与组合代数几何
 

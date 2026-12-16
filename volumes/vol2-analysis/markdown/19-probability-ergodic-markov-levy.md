@@ -238,7 +238,7 @@ Cramér 定理处于大偏差理论的“第一层级”（样本均值）；将
 >       \end{cases}
 > $$
 >
->     即对任意闭集 $F \subseteq \mathcal{P}(E)$ 与开集 $G \subseteq \mathcal{P}(E)$ 均有 $\limsup \frac{1}{n}\ln\mathbb{P}(L_n \in F) \le -\inf_F I_{\mathrm{Sanov}}$ 及 $\liminf \frac{1}{n}\ln\mathbb{P}(L_n \in G) \ge -\inf_G I_{\mathrm{Sanov}}$（当 $X_1$ 有界时，$\nu \mapsto \int x\,\mathrm{d}\nu$ 在弱拓扑下连续，借压缩原理 $L_n \mapsto \int x\,\mathrm{d} L_n = \bar{X}_n$ 立可还原定理 19.7：$I(a) = \inf\{D_{\mathrm{KL}}(\nu\|\mu) \mid \int x\,\mathrm{d}\nu = a\}$；一般满足指数矩条件的无界情形可经截断的指数逼近导出）。
+>     即对任意闭集 $F \subseteq \mathcal{P}(E)$ 与开集 $G \subseteq \mathcal{P}(E)$ 均有 $\limsup_{n\to\infty} \frac{1}{n}\ln\mathbb{P}(L_n \in F) \le -\inf_F I_{\mathrm{Sanov}}$ 及 $\liminf_{n\to\infty} \frac{1}{n}\ln\mathbb{P}(L_n \in G) \ge -\inf_G I_{\mathrm{Sanov}}$。特别地，若实随机变量 $X_1$ 几乎必然取值于紧区间 $E = [-M, M]$，则坐标函数在 $E$ 上有界连续，从而均值映射 $\nu \mapsto \int_E x\,\mathrm{d}\nu$ 在 $\mathcal{P}([-M, M])$ 的弱拓扑下连续；借压缩原理将 $L_n$ 映为 $\bar{X}_n = \int_E x\,\mathrm{d} L_n$，立可还原定理 19.7 并得变分恒等式 $I(a) = \inf\bigl\{D_{\mathrm{KL}}(\nu\,\|\,\mu) \;\big|\; \nu \in \mathcal{P}([-M, M]),\; \int_E x\,\mathrm{d}\nu = a\bigr\}$。对满足指数矩条件的一般无界变量，则可通过截断的指数逼近导出相同结论。
 > 2. **Freidlin–Wentzell 小噪声扩散大偏差**：考察第 21 章中的小噪声随机微分方程 $\mathrm{d} X^\varepsilon_t = b(X^\varepsilon_t)\,\mathrm{d} t + \sqrt{\varepsilon}\,\mathrm{d} B_t$（$X^\varepsilon_0 = x_0 \in \mathbb{R}^d$，$b$ 全局 Lipschitz）。当 $\varepsilon \to 0^+$ 时，路径 $X^\varepsilon$ 的分布在 $C([0, T]; \mathbb{R}^d)$（配一致范数）上以速率 $\varepsilon^{-1}$ 满足大偏差原理，作用量速率函数为
 >
 > $$
@@ -249,7 +249,13 @@ Cramér 定理处于大偏差理论的“第一层级”（样本均值）；将
 >       \end{cases}
 > $$
 >
->     特别地，对梯度势阱系统 $b(x) = -\nabla V(x)$，轨道逃离局部吸引域的首出时间 $\tau^\varepsilon$ 满足经典的 Arrhenius–Kramers 指数律 $\lim_{\varepsilon\to 0^+} \varepsilon\ln\mathbb{E}[\tau^\varepsilon] = \inf_\varphi I(\varphi) = 2\Delta V$（势垒高度的两倍）。
+>     特别地，对梯度势阱系统 $b(x) = -\nabla V(x)$，设 $D$ 为以严格局部极小点 $x_{\min}$ 为唯一平衡点且边界满足向内漂移 $-\nabla V \cdot \nu < 0$ 的有界光滑吸引子域，记势垒高度 $\Delta V \coloneqq \min_{y \in \partial D} V(y) - V(x_{\min})$，则从 $x_{\min}$ 出发的轨道首出 $D$ 的时间 $\tau^\varepsilon \coloneqq \inf\{t \ge 0 \mid X^\varepsilon_t \notin D\}$ 满足经典的 Arrhenius–Kramers 指数律：
+>
+> $$
+> \lim_{\varepsilon\to 0^+} \varepsilon\ln\mathbb{E}[\tau^\varepsilon]
+>       = \inf\bigl\{I_{[0,T]}(\varphi) \;\big|\; T > 0,\; \varphi(0) = x_{\min},\; \varphi(T) \in \partial D\bigr\}
+>       = 2\Delta V.
+> $$
 
 > [!WARNING] 重尾分布下的大偏差失效与稳定极限
 > Cramér 大偏差原理高度依赖指数矩条件 $\Lambda(\theta) < \infty$（$\theta > 0$）。对于**重尾分布**（例如 Pareto 尾部 $\mathbb{P}(X_1 > x) \sim x^{-\alpha}$ 或标准 Cauchy 分布），一切 $\theta > 0$ 均有 $\Lambda(\theta) = +\infty$，于是 $I(a) \equiv 0$：罕见大偏离不再由所有样本“共同小幅偏大”实现，而是由**单一极端大跳** $\max_{k\le n} X_k \ge n(a - \mu)$ 主导（$\alpha > 1$ 时呈幂律衰减 $\mathbb{P}(\bar{X}_n \ge a) \sim n \mathbb{P}(X_1 \ge n(a-\mu)) \propto n^{1-\alpha}$）；当 $\alpha < 2$ 时，标准 CLT 亦被第 19.3 节的 $\alpha$-稳定分布取代。
@@ -405,7 +411,7 @@ $$
 > h_{\mathrm{top}}(T) = \sup_{\mu \in \mathcal{M}_T(X)} h_\mu(T).
 > $$
 
-**(1) 完整证明与 (2)–(3) 机制说明.** **(1)** 只需对任意有限可测划分 $\beta$ 证明 $h_\mu(T, \beta) \le h_\mu(T, \alpha)$。对任意固定正整数 $m$ 与 $n \ge 1$，由细化单调性与条件熵链式法则（注意到 $T$ 保测）：
+**(1) 完整证明与 (2)–(3) 机制说明.** **(1)** 只需对任意有限可测划分 $\beta$ 证明 $h_\mu(T, \beta) \le h_\mu(T, \alpha)$。先证单侧生成情形：对任意固定正整数 $m$ 与 $n \ge 1$，由细化单调性与条件熵链式法则（注意到 $T$ 保测）：
   
 $$
 \begin{aligned}
@@ -417,9 +423,15 @@ H_\mu(\beta_0^{n-1})
 \end{aligned}
 $$
 
-  两边同除以 $n$ 并令 $n \to \infty$，得 $h_\mu(T, \beta) \le h_\mu(T, \alpha) + H_\mu(\beta \mid \alpha_0^{m-1})$。因为 $\alpha$ 是生成划分，递增子 $\sigma$-代数 $\sigma(\alpha_0^{m-1}) \uparrow \mathcal{B}$，由第 20 章鞅收敛定理知 $\beta$ 中每个原子均可由 $\sigma(\alpha_0^{m-1})$ 中集合以任意小对称差逼近，从而 $\lim_{m\to\infty} H_\mu(\beta \mid \alpha_0^{m-1}) = 0$，即证 $h_\mu(T, \beta) \le h_\mu(T, \alpha)$。
+  两边同除以 $n$ 并令 $n \to \infty$，得 $h_\mu(T, \beta) \le h_\mu(T, \alpha) + H_\mu(\beta \mid \alpha_0^{m-1})$。因单侧递增子 $\sigma$-代数满足 $\sigma(\alpha_0^{m-1}) \uparrow \mathcal{B}$，由第 20 章鞅收敛定理知 $\beta$ 中每个原子均可由 $\sigma(\alpha_0^{m-1})$ 中集合以任意小对称差逼近，从而 $\lim_{m\to\infty} H_\mu(\beta \mid \alpha_0^{m-1}) = 0$，即证 $h_\mu(T, \beta) \le h_\mu(T, \alpha)$。当 $T$ 可逆且 $\alpha$ 仅满足双侧生成 $\sigma(\bigcup_{k \in \mathbb{Z}} T^{-k}\alpha) = \mathcal{B}$ 时，将上述辅助细化替换为双侧划分 $\alpha_{-m}^{n+m-1} \coloneqq \bigvee_{k=-m}^{n+m-1} T^{-k}\alpha$：因为对每个 $0 \le k \le n - 1$ 均有 $T^{-k}\alpha_{-m}^{m} = \alpha_{k-m}^{k+m}$ 粗于 $\alpha_{-m}^{n+m-1}$，且由 $T^{-m}$ 保测平移得 $H_\mu(\alpha_{-m}^{n+m-1}) = H_\mu(\alpha_0^{n+2m-1})$，同样链式法则给出
+  
+$$
+H_\mu(\beta_0^{n-1}) \le H_\mu(\alpha_0^{n+2m-1}) + n\,H_\mu(\beta \mid \alpha_{-m}^{m}).
+$$
 
-  **(2)–(3) 机制**：在 (2) 中，分解 $-\ln\mu(\alpha_0^{n-1}(x)) = \sum_{k=0}^{n-1} I_\mu(\alpha \mid \alpha_1^{n-1-k})(T^k x)$，利用条件信息函数序列随 $m \to \infty$ 借鞅收敛趋于极限函数 $g(x) \coloneqq I_\mu(\alpha \mid \bigvee_{j=1}^\infty T^{-j}\alpha)(x)$，再调用 Birkhoff 遍历定理（定理 19.13）立得时间平均收敛于 $\int g\,\mathrm{d}\mu = h_\mu(T, \alpha)$；它表明绝大多数概率质量均匀集中在约 $e^{n h_\mu(T, \alpha)}$ 个典型长度-$n$ 符号轨上（与卷五·第 18 章无损信源编码定理同源）。在 (3) 中，上界 $h_\mu(T) \le h_{\mathrm{top}}(T)$ 源于小直径划分的柱集数目受 $(n, \varepsilon)$-分离集基数控制，而逼近上确界的不变测度则沿极大分离集构造经验平均测度的弱$^*$ 聚点（Krylov–Bogolyubov 构造）获得。 $\blacksquare$
+  两边同除以 $n$ 并先后令 $n \to \infty$ 与 $m \to \infty$，利用 $\sigma(\alpha_{-m}^{m}) \uparrow \mathcal{B}$ 与 $\lim_{m\to\infty} H_\mu(\beta \mid \alpha_{-m}^{m}) = 0$，亦得 $h_\mu(T, \beta) \le h_\mu(T, \alpha)$。
+
+  **(2)–(3) 机制**：在 (2) 中，分解 $-\ln\mu(\alpha_0^{n-1}(x)) = \sum_{k=0}^{n-1} I_\mu(\alpha \mid \alpha_1^{n-1-k})(T^k x)$，利用条件信息函数序列随 $m \to \infty$ 借鞅收敛趋于极限函数 $g(x) \coloneqq I_\mu(\alpha \mid \bigvee_{j=1}^\infty T^{-j}\alpha)(x)$，再调用 Birkhoff 遍历定理（定理 19.13）立得时间平均收敛于 $\int g\,\mathrm{d}\mu = h_\mu(T, \alpha)$；它表明绝大多数概率质量均匀集中在约 $e^{n h_\mu(T, \alpha)}$ 个典型长度-$n$ 符号轨上（与卷五·第 18 章无损信源编码定理同源）。在 (3) 中，上界 $h_\mu(T) \le h_{\mathrm{top}}(T)$ 须通过紧内逼近、开覆盖与迭代幂次消去常数误差获得：对任意有限可测划分 $\alpha$，用两两不交的紧子集从内部逼近各原子，得到与 $\alpha$ 条件熵差任意小的划分 $\beta = \{K_0, K_1, \dots, K_r\}$ 及相应开覆盖 $\mathcal{U} = \{K_0 \cup K_i\}_{i=1}^r$；因 $\mathcal{U}$ 的每个成员仅与 $\beta$ 中两个原子相交，取小于 $\mathcal{U}$ 之 Lebesgue 数一半的 $\delta > 0$，由极大 $(n, \delta)$-分离集覆盖全空间可知 $\beta_0^{n-1}$ 的非空原子数至多为 $2^n s(n, \delta)$，从而导出 $h_\mu(T) \le h_{\mathrm{top}}(T) + \ln 2$；再将此估计施于幂映射 $T^m$ 并利用 $h_\mu(T^m) = m h_\mu(T)$ 与 $h_{\mathrm{top}}(T^m) = m h_{\mathrm{top}}(T)$ 令 $m \to \infty$，即消去常数 $\ln 2$。反之，逼近上确界的不变测度则沿极大 $(n, \varepsilon)$-分离集构造经验平均测度的弱$^*$ 聚点（Krylov–Bogolyubov 构造）获得。 $\blacksquare$
 
 直接应用定理 19.15 可检视三类典范系统：(i) 对概率向量 $(p_1, \dots, p_r)$ 驱动的 Bernoulli 移位 $\sigma$，第 $0$ 坐标划分 $\alpha$ 是生成划分且各步独立，故 $h_\mu(\sigma) = -\sum_{i=1}^r p_i\ln p_i$——由此严格证明 $B(1/2, 1/2)$（熵 $\ln 2$）与 $B(1/3, 1/3, 1/3)$（熵 $\ln 3$）绝不同构，且均匀测度唯一取达拓扑熵 $\ln r$；(ii) 圆周无理旋转 $T_\alpha$ 的动态细化划分数仅线性增长，故 $h_\mu(T_\alpha) = h_{\mathrm{top}}(T_\alpha) = 0$；(iii) 第 14 章例 14.18 中的二维环面 Arnold 猫映射 $f_A$ 在 Lebesgue 测度 $\lambda$ 下满足 Pesin 熵公式，其测度熵恰等于正 Lyapunov 指数 $h_\lambda(f_A) = \ln\frac{3+\sqrt{5}}{2} = h_{\mathrm{top}}(f_A)$。
 
@@ -562,13 +574,13 @@ X_t &= bt + \sigma B_t + \int_0^t \int_{|y| \ge 1} y\,N(\mathrm{d} s, \mathrm{d}
 \end{aligned}
 $$
 
-即将路径拆解为四块独立叠加：确定性漂移 $bt$、连续高斯布朗运动 $\sigma B_t$（见第 21 章）、大跳（$|y| \ge 1$，因 $\nu(|y|\ge 1) < \infty$ 构成有限活动复合 Poisson 过程），以及无穷多小跳（$|y| < 1$，经补偿 $\widetilde{N}$ 与 $\int_{|y|<1} y^2\,\nu(\mathrm{d} y) < \infty$ 借 $L^2$ 等距收敛为纯跳跃平方可积鞅）。在 Fourier 侧，该 Lévy 过程的 Feller 生成元在 Schwartz 函数 $f \in \mathcal{S}(\mathbb{R})$ 上恰是第 18 章的常系数拟微分算子
+即将路径拆解为四块独立叠加：确定性漂移 $bt$、连续高斯布朗运动 $\sigma B_t$（见第 21 章）、大跳（$|y| \ge 1$，因 $\nu(|y|\ge 1) < \infty$ 构成有限活动复合 Poisson 过程），以及无穷多小跳（$|y| < 1$，经补偿 $\widetilde{N}$ 与 $\int_{|y|<1} y^2\,\nu(\mathrm{d} y) < \infty$ 借 $L^2$ 等距收敛为纯跳跃平方可积鞅）。在 Fourier 侧，该 Lévy 过程的 Feller 生成元在 Schwartz 函数 $f \in \mathcal{S}(\mathbb{R})$ 上可表示为常系数 Fourier 乘子算子
 
 $$
 (\mathcal{L} f)(x) = \int_\mathbb{R} \psi(2\pi\xi)\,\widehat{f}(\xi)\,e^{2\pi i x \xi}\,\mathrm{d}\xi.
 $$
 
-特别地，当 $b = \sigma = 0$ 且 $\nu(\mathrm{d} y) = c_\alpha |y|^{-1-\alpha}\,\mathrm{d} y$（$\alpha \in (0, 2)$）时，得到**对称 $\alpha$-稳定 Lévy 过程**，其特征指数为 $\psi(u) = -c|u|^\alpha$，具有严格自相似标度 $X_{at} \stackrel{d}{=} a^{1/\alpha} X_t$（$\alpha = 2$ 退化为布朗扩散，$\alpha = 1$ 为 Cauchy 过程）。
+这一形式与第 18 章的常系数拟微分算子结构相通，但特征指数 $\psi(2\pi\xi)$ 一般仅连续且至多二次增长，在零频 $\xi = 0$ 处未必光滑，因此未必属于第 18 章全域光滑的 Hörmander 符号类，而需在更宽的广义拟微分算子框架下理解。特别地，当 $b = \sigma = 0$ 且 $\nu(\mathrm{d} y) = c_\alpha |y|^{-1-\alpha}\,\mathrm{d} y$（$\alpha \in (0, 2)$）时，得到**对称 $\alpha$-稳定 Lévy 过程**，其特征指数 $\psi(u) = -c|u|^\alpha$ 在 $u = 0$ 处不光滑，过程具有严格自相似标度 $X_{at} \stackrel{d}{=} a^{1/\alpha} X_t$（$\alpha = 2$ 退化为布朗扩散，$\alpha = 1$ 为 Cauchy 过程）。
 
 **更新理论与排队论基础（M/M/1 与 Little 定律）**。将 Poisson 过程的指数间隔放宽为一般独立同分布正随机变量列 $\{T_k\}_{k=1}^\infty$（均值 $\mu \coloneqq \mathbb{E}[T_1] \in (0, \infty)$），记到达时刻 $S_n \coloneqq \sum_{k=1}^n T_k$（$S_0 = 0$）、计数过程 $N(t) \coloneqq \sup\{n \ge 0 \mid S_n \le t\}$ 与**更新函数** $m(t) \coloneqq \mathbb{E}[N(t)]$，即得**更新过程**（renewal process），它是计算可靠性与排队网络的基本模型：
 
@@ -662,7 +674,7 @@ if __name__ == "__main__":
 > [!NOTE] 多维视角贯通：概率、遍历与半群的统一
 > - **Fourier 与凸对偶视角**：特征函数把独立和卷积变为乘积，支撑 Lévy 连续性与 CLT；而对数矩母函数的 Legendre–Fenchel 共轭则把指数倾移转化为 Cramér 速率函数（直连第 6 章凸不等式与信息论相对熵）。
 > - **算子谱与遍历视角**：von Neumann 定理揭示时间平均本质是 Koopman 算子向特征值 $1$ 空间的正交投影；Birkhoff 定理将其下放至 $L^1$ 逐点极限，连接第 14 章混沌动力系统与统计力学。
-> - **半群与拟微分视角**：Feller 生成元将 Markov 过程直连第 16 章 Hille–Yosida 理论，而 Lévy–Khintchine 特征指数直接成为第 18 章非局部拟微分算子的符号。
+> - **半群与拟微分视角**：Feller 生成元将 Markov 过程直连第 16 章 Hille–Yosida 理论，而 Lévy–Khintchine 特征指数直接充当非局部 Fourier 乘子与广义拟微分算子的符号，与第 18 章的符号演算遥相呼应。
 
 ## 本章习题
 
@@ -681,4 +693,4 @@ $$
 5. **19.5** **[挑战]**
     （**二倍映射的强混合性与 Borel 正规数定理**）在 $([0, 1), \mathcal{B}, \lambda)$ 上考察保测二倍映射 $T(x) = 2x \bmod 1$。(a) 先验证对一切三角基元 $e_k(x) = e^{2\pi i k x}$ 有 $\langle e_k \circ T^n, e_\ell \rangle \to \langle e_k, 1\rangle \langle 1, e_\ell\rangle$，再由稠密性证明 $T$ 强混合（从而遍历）；(b) 将任意 $x \in [0, 1)$ 的二进制展开 $x = \sum_{j=1}^\infty \omega_j(x) 2^{-j}$ 与轨道 $\{T^n x\}$ 联系起来，应用 Birkhoff 逐点遍历定理证明：对 Lebesgue 几乎所有 $x \in [0, 1)$，数字 $0$ 与 $1$ 出现的渐近频率均为 $1/2$。
 6. **19.6** **[编程]**
-    编写 Python 脚本：(a) 对 $\mathrm{Bernoulli}(0.2)$ 部分和在 $a = 0.5$ 处（$n = 20, 40, 80$）运行指数倾移重要抽样并与精确二项尾概率比较，同时验证次指数 Bahadur–Rao 修正因子 $\sqrt{n}\,\mathbb{P}(\bar{X}_n \ge a)\,e^{n I(a)}$ 趋近有限正极限；(b) 在 $200 \times 200$ 网格上计算 Arnold 猫映射对示性函数 $\mathbf{1}_{[0, 1/2)^2} - \frac{1}{4}$ 的自相关衰减，并与圆周无理旋转的不衰减振荡对照。
+    编写 Python 脚本：(a) 对 $\mathrm{Bernoulli}(0.2)$ 部分和在 $a = 0.5$ 处分别对偶数 $n \in \{20, 40, 80\}$ 与奇数 $n \in \{21, 41, 81\}$ 运行指数倾移重要抽样并与精确二项尾概率比较，验证格点分布的 Bahadur–Rao 修正因子 $\sqrt{n}\,\mathbb{P}(\bar{X}_n \ge a)\,e^{n I(a)}$ 按奇偶子列分裂并分别趋近 $C_{\mathrm{even}} = \frac{4}{3}\sqrt{2/\pi}$ 与 $C_{\mathrm{odd}} = \frac{1}{2}C_{\mathrm{even}}$；(b) 在 $200 \times 200$ 与加密后的 $800 \times 800$ 网格上对比计算 Arnold 猫映射对示性函数 $\mathbf{1}_{[0, 1/2)^2} - \frac{1}{4}$ 在有限时窗 $k = 1, \dots, 6$ 内的自相关衰减，与圆周无理旋转的不衰减振荡对照，并用精确模 $400$ 整数算术检验 $200 \times 200$ 中点有理网格在猫映射下的严格周期性。

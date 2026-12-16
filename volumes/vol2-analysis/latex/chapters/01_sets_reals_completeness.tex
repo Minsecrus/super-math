@@ -376,5 +376,5 @@ if __name__ == "__main__":
     (b) 证明不存在任何 $\beta > \ln 2 / \ln 3$ 使 $\varphi$ 是 $\beta$-H\"older 连续的，且 $\varphi$ 在 $\mathcal{C}$ 的任意点处（含所有端点）均不可微（即不存在有限导数）。
 
   \item \codeex
-    编写 Python 脚本完成两项实验：(a) 构造 $k$ 阶“胖 Cantor 集”（Smith--Volterra--Cantor 集，第 $k$ 步从剩余 $2^{k-1}$ 段中每段挖去长度为 $4^{-k}$ 的中心开区间），数值验证其剩余总长度收敛至 $1/2$ 而非 $0$；(b) 在 $[0,1]$ 上生成 $10^4$ 个网格点，通过计算 $\max_{x \neq y} |\varphi(x)-\varphi(y)| / |x-y|^\alpha$ 数值验证习题 1.5 中的 H\"older 常数界与临界指数 $\alpha = \ln 2 / \ln 3$。
+    编写 Python 脚本完成两项实验：(a) 构造 $k$ 阶“胖 Cantor 集”（Smith--Volterra--Cantor 集，第 $k$ 步从剩余 $2^{k-1}$ 段中每段挖去长度为 $4^{-k}$ 的中心开区间），数值验证其剩余总长度收敛至 $1/2$ 而非 $0$；(b) 在 $[0, 1]$ 上构造三进网格 $x_j = j \cdot 3^{-8}$，对 $m = 2, 4, 6, 8$ 沿步长 $h_m = 3^{-m}$ 分别计算临界指数 $\alpha = \ln 2 / \ln 3$ 与超临界指数 $\beta = 0.8$ 下的最大 H\"older 差商，再在网格 $x_j = j \cdot 3^{-6}$ 上遍历全部不同点对 $x \neq y$，验证 $\max_{x \neq y} |\varphi(x) - \varphi(y)| / |x - y|^\alpha$ 满足习题~1.5 中的 H\"older 常数界。
 \end{exercises}

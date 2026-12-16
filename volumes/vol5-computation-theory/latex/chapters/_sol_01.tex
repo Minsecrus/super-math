@@ -42,21 +42,22 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch1-3}]
-设 $w=w(P)$，则 $|A_1|=|A_2|=w$。根据定义，$A_1\vee A_2$ 由 $A_1\cup A_2$ 中的极大元组成，显然任意两元素不可比，故 $A_1\vee A_2$ 是反链；同理 $A_1\wedge A_2$ 也是反链。因此 $|A_1\vee A_2|\le w$ 且 $|A_1\wedge A_2|\le w$。
+记 $w=w(P)$ 为偏序集 $P$ 的宽度。由定理~\ref{thm:ch1-dilworth}（Dilworth 链覆盖定理），可将 $P$ 划分为 $w$ 条两两不相交的链 $C_1,\dots,C_w$。任意大小为 $w$ 的最大反链与每条链 $C_i$ 至多交于一点，从而恰交于唯一一点。对给定最大反链 $A_1, A_2\in\mathcal{A}_{\max}(P)$ 及每个 $i\in\{1,\dots,w\}$，分别记 $a_i$ 与 $b_i$ 为 $A_1\cap C_i$ 与 $A_2\cap C_i$ 的唯一元素。由于 $a_i,b_i$ 位于同一条链 $C_i$ 上，二者必可比，令 $u_i\coloneqq\max(a_i,b_i)$、$v_i\coloneqq\min(a_i,b_i)$。
 
-另一方面，考察并集 $A_1\cup A_2$ 中的任意元素 $x$：因为 $A_1$ 和 $A_2$ 各自都是反链，任何包含 $x$ 的严格链在 $A_1\cup A_2$ 中至多有 $2$ 个元素（一个来自 $A_1$，一个来自 $A_2$）。由此可得两条包含关系：
+\textbf{第一步：证明 $A_1\vee A_2$ 与 $A_1\wedge A_2$ 均为最大反链}。显然 $A_1\cup A_2=\bigcup_{i=1}^w\{u_i,v_i\}$。对每个 $i$，不妨设 $v_i=a_i\le b_i=u_i$。若存在 $z\in A_1\cup A_2$ 满足 $u_i<z$，则当 $z\in A_2$ 时有 $b_i<z$ 与 $A_2$ 为反链矛盾，当 $z\in A_1$ 时有 $a_i\le b_i<z$ 与 $A_1$ 为反链矛盾；故每个 $u_i$ 均是 $A_1\cup A_2$ 的极大元，而严格小于 $u_i$ 的 $v_i$ 必非极大元。由此得 $A_1\vee A_2=\{u_1,\dots,u_w\}$。因 $C_1,\dots,C_w$ 两两不相交，$u_1,\dots,u_w$ 互异，且作为 $A_1\cup A_2$ 的极大元集必构成反链，故 $|A_1\vee A_2|=w$，即 $A_1\vee A_2\in\mathcal{A}_{\max}(P)$。对偶地，若存在 $z\in A_1\cup A_2$ 满足 $z<v_i$，则无论 $z\in A_1$ 或 $z\in A_2$ 均会导出 $A_1$ 或 $A_2$ 内有可比对而矛盾，故每个 $v_i$ 均是 $A_1\cup A_2$ 的极小元，而严格大于 $v_i$ 的 $u_i$ 必非极小元，从而 $A_1\wedge A_2=\{v_1,\dots,v_w\}$ 同样是大小为 $w$ 的最大反链。
+
+\textbf{第二步：证明 $(\mathcal{A}_{\max}(P),\preceq,\vee,\wedge)$ 构成一个分配格}。记 $J(P)$ 为 $P$ 的全体下理想（满足 $x\in I, y\le x\Rightarrow y\in I$ 的子集 $I\subseteq P$）之族。由于下理想的并集与交集仍为下理想，$(J(P),\subseteq,\cup,\cap)$ 是幂集布尔格 $(2^P,\subseteq,\cup,\cap)$ 的子格，因而为分配格。对任意反链 $A$，定义其生成的下理想
+\[
+  L(A) \coloneqq \{x\in P : \exists a\in A,\ x\le a\} \in J(P).
+\]
+直接验证可知 $A_1\preceq A_2$ 当且仅当 $L(A_1)\subseteq L(A_2)$。此外映射 $A\mapsto L(A)$ 单射，因为 $A$ 恰好等于 $L(A)$ 中的全体极大元：若 $a\in A$ 满足 $a<y\le a'\in A$，则 $a<a'$ 与 $A$ 为反链矛盾；而 $L(A)\setminus A$ 中的任何元素均严格小于某个 $a\in A$。由此可见 $\preceq$ 确为 $\mathcal{A}_{\max}(P)$ 上的偏序，且 $L:\mathcal{A}_{\max}(P)\to J(P)$ 为保序嵌入。
+
+下面验证 $L$ 将最大反链上的 $\vee$ 与 $\wedge$ 分别映为 $J(P)$ 中的并集与交集：
 \begin{enumerate}
-  \item $A_1\cup A_2 = (A_1\vee A_2)\cup (A_1\wedge A_2)$：每个 $x\in A_1\cup A_2$ 在 $A_1\cup A_2$ 中要么上方无元素（属于极大元集 $A_1\vee A_2$），要么下方无元素（属于极小元集 $A_1\wedge A_2$），不可能上下同时存在其他元素（否则会形成长为 $3$ 的链，鸽笼原理推出同一反链 $A_1$ 或 $A_2$ 内有可比对，矛盾）。
-  \item $A_1\cap A_2 \subseteq (A_1\vee A_2)\cap (A_1\wedge A_2)$：若 $x\in A_1\cap A_2$，则 $x$ 与 $A_1$ 及 $A_2$ 中所有其他元素都不可比，故在 $A_1\cup A_2$ 中同时是极大元与极小元。
+  \item $L(A_1\vee A_2)=L(A_1)\cup L(A_2)$：每个 $u_i$ 属于 $A_1\cup A_2$，故 $L(A_1\vee A_2)\subseteq L(A_1)\cup L(A_2)$；反之若 $x\in L(A_1)\cup L(A_2)$，则存在某链 $C_i$ 中的元素 $z\in\{a_i,b_i\}$ 使 $x\le z\le u_i\in A_1\vee A_2$，故 $x\in L(A_1\vee A_2)$。
+  \item $L(A_1\wedge A_2)=L(A_1)\cap L(A_2)$：每个 $v_i=\min(a_i,b_i)$ 同时满足 $v_i\le a_i\in A_1$ 与 $v_i\le b_i\in A_2$，故 $L(A_1\wedge A_2)\subseteq L(A_1)\cap L(A_2)$。反之设 $x\in L(A_1)\cap L(A_2)$，则存在 $a\in A_1$ 与 $b\in A_2$ 使 $x\le a$ 且 $x\le b$。设 $x$ 落入链 $C_j$，则 $x$ 与 $a_j\in A_1\cap C_j$ 可比；若 $a_j<x$，则 $a_j<x\le a$ 与 $A_1$ 为反链矛盾，故必有 $x\le a_j$。同理可得 $x\le b_j$，于是 $x\le\min(a_j,b_j)=v_j\in A_1\wedge A_2$，从而 $x\in L(A_1\wedge A_2)$。
 \end{enumerate}
-结合上述两式作容斥计数：
-\begin{align*}
-  |A_1\vee A_2| + |A_1\wedge A_2|
-  &= |(A_1\vee A_2)\cup (A_1\wedge A_2)| + |(A_1\vee A_2)\cap (A_1\wedge A_2)| \\
-  &\ge |A_1\cup A_2| + |A_1\cap A_2|
-   = |A_1| + |A_2| = 2w.
-\end{align*}
-结合 $|A_1\vee A_2|\le w$ 与 $|A_1\wedge A_2|\le w$，迫使 $|A_1\vee A_2|=|A_1\wedge A_2|=w$，即二者皆为最大反链。
+注意，对一般非最大反链，极小元集并不满足 $L(\min(A_1\cup A_2))=L(A_1)\cap L(A_2)$，上述链覆盖分解恰是最大性发挥作用的关键。由于 $L(\mathcal{A}_{\max}(P))$ 在 $J(P)$ 中对 $\cup$ 与 $\cap$ 封闭，在 $(\mathcal{A}_{\max}(P),\preceq)$ 中 $A_1\vee A_2$ 与 $A_1\wedge A_2$ 正是 $A_1,A_2$ 的最小上界与最大下界，且 $L$ 给出 $(\mathcal{A}_{\max}(P),\preceq,\vee,\wedge)$ 到分配格 $(J(P),\subseteq,\cup,\cap)$ 某子格的格同构。分配格的任意子格仍为分配格，因此 $(\mathcal{A}_{\max}(P),\preceq,\vee,\wedge)$ 构成一个分配格。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch1-4}]

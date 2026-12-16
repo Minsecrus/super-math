@@ -94,10 +94,10 @@ $$
 有了 Householder QR，我们可以严格比较正交投影法与正规方程在最小二乘问题中的精度差异。
 
 > [!IMPORTANT] 定理 2.5（最小二乘解的 QR 求解、一阶灵敏度与正规方程 $\kappa_2(A)^2$ 退化）
-> 设 $A\in{\mathbb{R}}^{m\times n}$（$m\ge n$）列满秩，$b\in{\mathbb{R}}^m$。记最优解 $x^* = \operatorname*{arg\,min}_x\|Ax-b\|_2$，最优残差 $r \coloneqq b - Ax^*$，残差角 $\theta\in[0,\pi/2)$ 满足 $\cos\theta = \frac{\|Ax^*\|_2}{\|b\|_2}$（$b\neq 0$）。则：
+> 设 $A\in{\mathbb{R}}^{m\times n}$（$m\ge n$）列满秩，$b\in{\mathbb{R}}^m$。记最优解 $x^* = \operatorname*{arg\,min}_x\|Ax-b\|_2$ 与最优残差 $r \coloneqq b - Ax^*$。则：
 >
 > 1. $x^*$ 唯一满足正规方程 $A^T A x^* = A^T b$；若 $A = Q\begin{pmatrix}R_1\\ 0\end{pmatrix}$ 为完全 QR 分解，令 $Q^T b = \begin{pmatrix}c_1\\ c_2\end{pmatrix}$（$c_1\in{\mathbb{R}}^n$），则 $x^*$ 等价于求解上三角系统 $R_1 x^* = c_1$，且最小残差范数为 $\|r\|_2 = \|c_2\|_2$。
-> 2. 当系数矩阵与右端同时受微小扰动 $(A+\Delta A, b+\Delta b)$ 且相对扰动满足 $\frac{\|\Delta A\|_2}{\|A\|_2}\le\varepsilon$、$\frac{\|\Delta b\|_2}{\|b\|_2}\le\varepsilon$（$\kappa_2(A)\varepsilon \ll 1$）时，扰动解 $\widehat{x}$ 的一阶相对误差界为
+> 2. 进一步假设 $A^T b \neq 0$，从而 $x^*\neq 0$ 且 $b\neq 0$，并由此良定义残差角 $\theta\in[0,\pi/2)$ 满足 $\cos\theta = \frac{\|Ax^*\|_2}{\|b\|_2} > 0$。当系数矩阵与右端同时受微小扰动 $(A+\Delta A, b+\Delta b)$ 且相对扰动满足 $\frac{\|\Delta A\|_2}{\|A\|_2}\le\varepsilon$、$\frac{\|\Delta b\|_2}{\|b\|_2}\le\varepsilon$ 且 $\kappa_2(A)\varepsilon \ll 1$ 时，扰动解 $\widehat{x}$ 的一阶相对误差界为
 >
 > $$
 > \frac{\|\widehat{x} - x^*\|_2}{\|x^*\|_2}
@@ -106,7 +106,7 @@ $$
 >       + \kappa_2(A)^2\,\frac{\|r\|_2}{\|A\|_2\|x^*\|_2}
 >     \right) + O(\varepsilon^2). \tag{2.3}
 > $$
-> 3. 若通过*显式构造*正规方程 $A^T A x = A^T b$ 并用 Cholesky 求解，即使原问题为零残差（$r=0$，问题自身条件数仅为 $\kappa_2(A)$），算子条件数也被人为平方为 $\kappa_2(A^T A) = \kappa_2(A)^2$，相对前向误差恶化为 $O(\kappa_2(A)^2 u)$；而 Householder QR 对零残差或小残差问题严格保持 $O(\kappa_2(A)u)$ 精度。
+> 3. 在 $A^T b \neq 0$ 下，若通过*显式构造*正规方程 $A^T A x = A^T b$ 并用 Cholesky 求解，算子条件数会被人为平方为 $\kappa_2(A^T A) = \kappa_2(A)^2$；即便原问题为零残差相容系统 $r=0$、其固有灵敏度仅为 $\kappa_2(A)$，相对前向误差仍恶化为 $O(\kappa_2(A)^2 u)$。相反，Householder QR 具有 $O(u)$ 级后向稳定性，只要残差满足小残差尺度条件 $\frac{\|r\|_2}{\|A\|_2\|x^*\|_2} = O\bigl(\kappa_2(A)^{-1}\bigr)$，便能严格保持 $O(\kappa_2(A)u)$ 的相对前向精度；零残差问题正是这一条件的特例。
 
 **证明.** (1) 目标函数 $\frac{1}{2}\|Ax-b\|_2^2$ 为严格凸二次函数（因 $A$ 列满秩故 $A^T A \succ 0$），一阶充要条件即 $A^T(Ax^*-b)=0$。利用正交矩阵 $Q$ 的保范性：
 
@@ -116,7 +116,7 @@ $$
 
 由于 $A$ 列满秩蕴含 $R_1$ 可逆，极小值唯一在 $R_1 x^* = c_1$ 处取得，此时 $\|r\|_2 = \|c_2\|_2$。
 
-(2) 记 $\Delta x \coloneqq \widehat{x} - x^*$。扰动解满足正规方程 $(A+\Delta A)^T\bigl(b+\Delta b - (A+\Delta A)(x^*+\Delta x)\bigr) = 0$。展开并利用 $A^T r = 0$，忽略 $O(\varepsilon^2)$ 高阶小项得 $A^T A\,\Delta x = A^T(\Delta b - \Delta A\,x^*) + (\Delta A)^T r + O(\varepsilon^2)$。左乘 $(A^T A)^{-1}$ 并记伪逆 $A^+ \coloneqq (A^T A)^{-1} A^T$，注意到 $\|A^+\|_2 = \sigma_n(A)^{-1}$ 且 $\|(A^T A)^{-1}\|_2 = \sigma_n(A)^{-2}$，故
+(2) 由于 $A^T A$ 可逆且 $A^T b \neq 0$，由正规方程可知 $x^* = (A^T A)^{-1}A^T b \neq 0$，从而 $Ax^*\neq 0$ 且 $b\neq 0$，残差角 $\theta\in[0,\pi/2)$ 良定义。记 $\Delta x \coloneqq \widehat{x} - x^*$。扰动解满足正规方程 $(A+\Delta A)^T\bigl(b+\Delta b - (A+\Delta A)(x^*+\Delta x)\bigr) = 0$。展开并利用 $A^T r = 0$，忽略 $O(\varepsilon^2)$ 高阶小项得 $A^T A\,\Delta x = A^T(\Delta b - \Delta A\,x^*) + (\Delta A)^T r + O(\varepsilon^2)$。左乘 $(A^T A)^{-1}$ 并记伪逆 $A^+ \coloneqq (A^T A)^{-1} A^T$，注意到 $\|A^+\|_2 = \sigma_n(A)^{-1}$ 且 $\|(A^T A)^{-1}\|_2 = \sigma_n(A)^{-2}$，故
 
 $$
 \Delta x = A^+(\Delta b - \Delta A\,x^*) + (A^T A)^{-1}(\Delta A)^T r + O(\varepsilon^2).
@@ -136,9 +136,9 @@ $$
 \end{aligned}
 $$
 
-两边除以 $\|x^*\|_2$ 即得式 (2.3)。特别地，当 $r=0$（相容系统）时，$\kappa_2(A)^2$ 项完全消失，真实敏感度仅随 $\kappa_2(A)$ 线性增长。
+因 $\|x^*\|_2 > 0$，两边除以 $\|x^*\|_2$ 即得式 (2.3)。特别地，当 $r=0$ 时，$\kappa_2(A)^2$ 项完全消失，真实敏感度仅随 $\kappa_2(A)$ 线性增长。
 
-(3) 显式计算 Gram 矩阵 $G = \operatorname{fl}(A^T A)$ 引入扰动 $\|\Delta G\|_2 = O(u\|A\|_2^2)$。对扰动正规方程 $(A^T A + \Delta G)\widehat{x} = A^T b$ 应用第 1 章习题 1.5 的线性系统扰动界，误差因子为 $\kappa_2(A^T A)\frac{\|\Delta G\|_2}{\|A^T A\|_2} = O(\kappa_2(A)^2 u)$，与残差 $r$ 是否为零完全无关。 $\blacksquare$
+(3) 显式计算 Gram 矩阵 $G = \operatorname{fl}(A^T A)$ 引入扰动 $\|\Delta G\|_2 = O(u\|A\|_2^2)$。对扰动正规方程 $(A^T A + \Delta G)\widehat{x} = A^T b$ 应用第 1 章习题 1.5 的线性系统扰动界，误差因子为 $\kappa_2(A^T A)\frac{\|\Delta G\|_2}{\|A^T A\|_2} = O(\kappa_2(A)^2 u)$，与残差 $r$ 是否为零无关。反之，Householder QR 计算解等价于对满足 $\varepsilon = O(u)$ 的微扰数据 $(A+\Delta A, b+\Delta b)$ 精确求解最小二乘问题；由三角不等式有 $\frac{\|b\|_2}{\|A\|_2\|x^*\|_2} \le 1 + \frac{\|r\|_2}{\|A\|_2\|x^*\|_2}$，故当 $\frac{\|r\|_2}{\|A\|_2\|x^*\|_2} = O\bigl(\kappa_2(A)^{-1}\bigr)$ 时，将其与 $\varepsilon = O(u)$ 代入式 (2.3) 立得相对前向误差为 $O(\kappa_2(A)u)$。 $\blacksquare$
 
 #### 例 2.6（直线拟合斜率灵敏度与 Läuchli 矩阵的正规方程退化）
 
@@ -302,7 +302,7 @@ $$
 在线性微分方程求解、控制论稳定性分析（第 14 章）以及指数积分器（第 7 章）中，核心算子不仅包括求逆与特征值分解，还包括计算一般解析**矩阵函数**（matrix function）$f(A)$（尤以矩阵指数 $\exp(A)$ 最为关键）以及求解线性矩阵方程。
 
 > [!NOTE] 定义 2.12（矩阵函数 $f(A)$、Sylvester 方程与 Lyapunov 方程）
-> 1. **矩阵函数**：设 $A\in{\mathbb{C}}^{n\times n}$，标量函数 $f$ 在包含谱 $\Lambda(A)$ 的开区域内解析。通过围道包含 $\Lambda(A)$ 的正向简单闭曲线 $\Gamma$，由 Cauchy 积分公式定义
+> 1. **矩阵函数**：设 $A\in{\mathbb{C}}^{n\times n}$，标量函数 $f$ 在包含谱 $\Lambda(A)$ 的开区域 $\Omega\subseteq{\mathbb{C}}$ 内解析。在 $\Omega$ 中取一条围绕 $\Lambda(A)$ 的正向简单闭曲线 $\Gamma$，或当 $\Omega$ 不连通时取有限条互不相交的正向简单闭曲线之并，使得 $\Gamma$ 及其所围内部完全包含于 $\Omega$ 且覆盖全部谱点 $\Lambda(A)$，则由 Cauchy 积分公式定义
 >
 > $$
 > f(A) \coloneqq \frac{1}{2\pi\mathrm{i}} \oint_{\Gamma} f(z)\,(zI - A)^{-1}\,\mathrm{d} z.
@@ -437,7 +437,7 @@ $$
 > $$
 > \|x_{k+1} - x^*\|_2 \le \beta L\,\|x_k - x^*\|_2^2, \qquad \forall k\ge 0. \tag{2.14}
 > $$
-> 2. **Newton–Kantorovich 半局部定理**：若仅在初值 $x_0$ 处已知 $J_F(x_0)$ 可逆，$\|J_F(x_0)^{-1}\|_2\le\beta_0$，首步步长 $\|J_F(x_0)^{-1}F(x_0)\|_2\le \eta_0$，且无量纲判据 $h_0 \coloneqq \beta_0 L \eta_0 \le \frac{1}{2}$，记 $r_- \coloneqq \frac{1-\sqrt{1-2h_0}}{h_0}\eta_0$。只要 $\overline{B}_{r_-}(x_0)\subseteq U$，则无需预先假设根存在，Newton 迭代即保证良定义并收敛至 $\overline{B}_{r_-}(x_0)$ 内的唯一根 $x^*$，且满足先验误差界 $\|x_k - x^*\|_2 \le \frac{(2h_0)^{2^k - 1}}{2^{k-1}}\eta_0$（该半局部判据与卷二·第 3 章压缩映射及 Newton 迭代代码镜像相互印证）。
+> 2. **Newton–Kantorovich 半局部定理**：若仅在初值 $x_0$ 处已知 $J_F(x_0)$ 可逆，$\|J_F(x_0)^{-1}\|_2\le\beta_0$，首步步长 $\|J_F(x_0)^{-1}F(x_0)\|_2\le \eta_0$，且无量纲判据 $h_0 \coloneqq \beta_0 L \eta_0 \le \frac{1}{2}$，定义无奇点半径 $r_- \coloneqq \frac{2\eta_0}{1+\sqrt{1-2h_0}}$；当 $h_0 > 0$ 时它等价于 $\frac{1-\sqrt{1-2h_0}}{h_0}\eta_0$，而当 $L=0$ 或 $\eta_0=0$ 导致 $h_0=0$ 时则直接给出 $r_- = \eta_0$。只要 $\overline{B}_{r_-}(x_0)\subseteq U$，则无需预先假设根存在，Newton 迭代即保证良定义并收敛至 $\overline{B}_{r_-}(x_0)$ 内的唯一根 $x^*$，满足初值界 $\|x_0 - x^*\|_2 \le r_- \le 2\eta_0$ 以及对一切 $k\ge 1$ 成立的先验误差界 $\|x_k - x^*\|_2 \le \frac{(2h_0)^{2^k - 1}}{2^{k-1}}\eta_0$（该半局部判据与卷二·第 3 章压缩映射及 Newton 迭代代码镜像相互印证）。
 
 **证明.** 证明 (1)。记误差 $e_k \coloneqq x_k - x^*$，对 $k$ 归纳证明 $\|e_k\|_2 \le \delta$ 且 (2.14) 成立。初始步 $\|e_0\|_2 \le \delta$ 已知。设第 $k$ 步满足 $\|e_k\|_2\le\delta$。首先由 Lipschitz 条件得
 

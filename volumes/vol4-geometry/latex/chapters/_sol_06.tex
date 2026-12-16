@@ -49,7 +49,7 @@
 \[
 \tau(c) = \int_0^T \sqrt{1 - |\dot{\mathbf{x}}(t)|^2}\,\dd t \le \int_0^T 1\,\dd t = T = \tau(\gamma_0),
 \]
-等号成立当且仅当几乎处处 $\dot{\mathbf{x}}(t) = 0$，由连续性即 $\mathbf{x}(t) \equiv \mathbf{0}$，故直线测地段唯一极大化固有时。
+等号成立当且仅当几乎处处 $\dot{\mathbf{x}}(t) = 0$，由连续性即 $\mathbf{x}(t) \equiv \mathbf{0}$，故直线测地段在保定向重参数化意义下唯一极大化固有时。
 \end{solution}
 
 \begin{solution}[6.3]
@@ -95,28 +95,38 @@ R_{\mu\nu} = 8\pi G T_{\mu\nu} + \frac{1}{2}(4\Lambda - 8\pi G T) g_{\mu\nu} - \
 \end{solution}
 
 \begin{solution}[6.5]
-(a) 先设 $\tau = 1/2$，兼容条件为 $\int_{\R^n} (2\pi)^{-n/2} e^{-f}\,\dd x = 1$。令 $v(x) \coloneqq e^{|x|^2/4 - f(x)/2}$，则 $v^2\,\dd\mu = (2\pi)^{-n/2} e^{-f}\,\dd x$，故 $\int_{\R^n} v^2\,\dd\mu = 1$。计算梯度模长：
+(a) 先设 $\tau = 1/2$，记归一化密度 $u(x) \coloneqq (2\pi)^{-n/2} e^{-f(x)}$，满足 $\int_{\R^n} u\,\dd x = 1$，并先在有限二阶矩 $\int_{\R^n} |x|^2 u\,\dd x < \infty$ 与有限梯度能量 $\int_{\R^n} |\nabla f|^2 u\,\dd x < \infty$ 下推导。令 $v(x) \coloneqq e^{|x|^2/4 - f(x)/2}$，则 $v^2\,\dd\mu = u\,\dd x$，故 $\int_{\R^n} v^2\,\dd\mu = 1$。计算梯度模长：
 \[
 \nabla v = \frac{1}{2}(x - \nabla f) v \implies |\nabla v|^2\,\dd\mu
-= \left(\frac{|x|^2}{4} - \frac{x \cdot \nabla f}{2} + \frac{|\nabla f|^2}{4}\right) e^{-f} \frac{\dd x}{(2\pi)^{n/2}}.
+= \left(\frac{|x|^2}{4} - \frac{x \cdot \nabla f}{2} + \frac{|\nabla f|^2}{4}\right) u\,\dd x.
 \]
-对中间交叉项利用 $\divv(x) = n$ 分部积分：
+由 Cauchy--Schwarz 不等式有 $|x \cdot \nabla f|\,u \le \frac{1}{2}(|x|^2 + |\nabla f|^2)u \in L^1(\R^n)$，故上式三项均绝对可积且 $|\nabla v| \in L^2(\R^n, \dd\mu)$。为严格处理交叉项的分部积分，任取径向光滑截断函数 $\chi \in C_c^\infty(\R^n)$ 满足 $0 \le \chi \le 1$、在 $B_1(0)$ 上 $\chi \equiv 1$ 且支集含于 $B_2(0)$，置 $\chi_R(x) \coloneqq \chi(x/R)$。在紧支集上分部积分得
 \[
--\frac{1}{2}\int_{\R^n} (x \cdot \nabla f) e^{-f}\,\dd x
-= \frac{1}{2}\int_{\R^n} x \cdot \nabla(e^{-f})\,\dd x
-= -\frac{n}{2}\int_{\R^n} e^{-f}\,\dd x.
+-\frac{1}{2}\int_{\R^n} \chi_R(x \cdot \nabla f) u\,\dd x
+= \frac{1}{2}\int_{\R^n} \chi_R (x \cdot \nabla u)\,\dd x
+= -\frac{1}{2}\int_{\R^n} \bigl(n\chi_R + x \cdot \nabla\chi_R\bigr) u\,\dd x.
 \]
-代入 Gross 对数 Sobolev 不等式 $\int v^2\ln v\,\dd\mu \le \int |\nabla v|^2\,\dd\mu$：
+因 $|x \cdot \nabla\chi_R(x)| = \bigl|(x/R)\cdot(\nabla\chi)(x/R)\bigr| \le 2\|\nabla\chi\|_\infty$ 一致有界且逐点趋于 $0$，而 $u$ 与 $(x\cdot\nabla f)u$ 均属 $L^1(\R^n)$，令 $R \to \infty$ 并应用控制收敛定理即得
 \[
-\int_{\R^n} \left(\frac{|x|^2}{4} - \frac{f}{2}\right)\frac{e^{-f}\,\dd x}{(2\pi)^{n/2}}
-\le \int_{\R^n} \left(\frac{|x|^2}{4} - \frac{n}{2} + \frac{|\nabla f|^2}{4}\right)\frac{e^{-f}\,\dd x}{(2\pi)^{n/2}}.
+-\frac{1}{2}\int_{\R^n} (x \cdot \nabla f) u\,\dd x = -\frac{n}{2}\int_{\R^n} u\,\dd x = -\frac{n}{2}.
 \]
-消去共同的 $\frac{|x|^2}{4}$ 项并同乘 $2$，移项整理即得
+此外，$v^2\ln v \ge -\frac{1}{2e}$ 且 $\mu$ 为概率测度，结合 Gross 对数 Sobolev 不等式 $\int v^2\ln v\,\dd\mu \le \int |\nabla v|^2\,\dd\mu < \infty$ 可知 $v^2\ln v \in L^1(\R^n,\dd\mu)$，从而 $f u\,\dd x = \frac{|x|^2}{2}u\,\dd x - 2v^2\ln v\,\dd\mu$ 给出 $f u \in L^1(\R^n)$。此时 Gross 不等式两端均为有限实数：
+\[
+\int_{\R^n} \left(\frac{|x|^2}{4} - \frac{f}{2}\right) u\,\dd x
+\le \int_{\R^n} \left(\frac{|x|^2}{4} - \frac{n}{2} + \frac{|\nabla f|^2}{4}\right) u\,\dd x.
+\]
+因 $\int_{\R^n} \frac{|x|^2}{4} u\,\dd x < \infty$，从两端合法消去该有限项并同乘 $2$，移项整理即得
 \[
 \mathcal{W}\!\left(g_{\mathrm{Euc}}, f, \frac{1}{2}\right)
-= \int_{\R^n} \left(\frac{1}{2}|\nabla f|^2 + f - n\right)\frac{e^{-f}\,\dd x}{(2\pi)^{n/2}} \ge 0,
+= \int_{\R^n} \left(\frac{1}{2}|\nabla f|^2 + f - n\right) u\,\dd x \ge 0.
 \]
-因 $v > 0$，等号成立当且仅当 $v = e^{a\cdot x - |a|^2}$（$a \in \R^n$；Gaussian 对数 Sobolev 不等式的全部正极值函数，$v \equiv 1$ 为 $a = 0$ 情形），即 $f(x) = \frac{|x - x_0|^2}{2}$（$x_0 = 2a$）。对一般 $\tau > 0$，由标度不变性 $\mathcal{W}(g_{\mathrm{Euc}}, f, \tau) = \mathcal{W}\!\left(\frac{1}{2\tau} g_{\mathrm{Euc}}, f, \frac{1}{2}\right)$ 及 $\R^n$ 对缩放等距（坐标缩放 $\tilde x = x/\sqrt{2\tau}$），立即得 $\mathcal{W}(g_{\mathrm{Euc}}, f, \tau) \ge 0$，等号当且仅当 $f(x) = \frac{|x - x_0|^2}{4\tau}$（平移不变性亦直接说明 $x_0$ 任意）。
+因 $v > 0$，等号成立当且仅当 $v = e^{a\cdot x - |a|^2}$（$a \in \R^n$），即 $f(x) = \frac{|x - x_0|^2}{2}$（$x_0 = 2a$）。对一般 $\tau > 0$，由标度不变性 $\mathcal{W}(g_{\mathrm{Euc}}, f, \tau) = \mathcal{W}\!\left(\frac{1}{2\tau} g_{\mathrm{Euc}}, f, \frac{1}{2}\right)$ 及坐标缩放 $\tilde x = x/\sqrt{2\tau}$，立得 $\mathcal{W}(g_{\mathrm{Euc}}, f, \tau) \ge 0$，等号当且仅当 $f(x) = \frac{|x - x_0|^2}{4\tau}$。
+
+最后去除有限二阶矩假定：对任意满足 $\int u\,\dd x = 1$ 与 $\int |\nabla f|^2 u\,\dd x < \infty$ 的光滑 $f$，记 $w \coloneqq \sqrt{u} \in H^1(\R^n)$，用上述截断构造紧支归一化函数 $w_R \coloneqq c_R\chi_R w \in C_c^\infty(\R^n)$，其中 $c_R = \bigl(\int \chi_R^2 u\,\dd x\bigr)^{-1/2} \to 1^+$。对 $v_R \coloneqq (2\pi)^{n/4} e^{|x|^2/4} w_R \in C_c^\infty(\R^n)$ 重复上述推导，紧支集保证二阶矩有限且边界项为零，从而得到
+\[
+\int_{\R^n} \Bigl(2|\nabla w_R|^2 - w_R^2\ln(w_R^2) - \frac{n}{2}\ln(2\pi) - n\Bigr)\,\dd x \ge 0.
+\]
+当 $R \to \infty$ 时，由 $|\nabla\chi_R| \le C/R$ 得 $\int |\nabla w_R|^2\,\dd x \to \int |\nabla w|^2\,\dd x = \frac{1}{4}\int |\nabla f|^2 u\,\dd x$；对熵项将 $u\ln u$ 拆为正负部，由 Sobolev 嵌入知 $u(\ln u)_+ \in L^1(\R^n)$ 且 $\chi_R^2\ln(\chi_R^2) \in [-e^{-1}, 0]$ 逐点趋于 $0$，于是控制收敛与单调收敛定理共同给出 $\int w_R^2\ln(w_R^2)\,\dd x \to \int u\ln u\,\dd x \in [-\infty, +\infty)$，取极限即证 $\mathcal{W}(g_{\mathrm{Euc}}, f, 1/2) \ge 0$ 对无二阶矩限制的一般光滑 $f$ 依然成立，再由标度不变性推广至任意 $\tau > 0$。
 
 (b) 在局部坐标 $(u, v)$ 下，$g_{uu} = g_{vv} = 0$，$g_{uv} = g_{vu} = \frac{1}{u^2 + v^2}$，逆度规 $g^{uu} = g^{vv} = 0$，$g^{uv} = g^{vu} = u^2 + v^2$。计算沿 $v = 0$ 的 Christoffel 符号：
 \begin{align*}

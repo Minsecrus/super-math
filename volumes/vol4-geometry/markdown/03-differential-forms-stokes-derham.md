@@ -356,7 +356,7 @@ $$
 > (2) （光滑 Brouwer 不动点定理）任意光滑映射 $F : B^n \to B^n$（$B^n = \{x \in {\mathbb{R}}^n : \|x\| \le 1\}$）必有不动点。
 
 **证明.** (1) 若 $\mu = \mathrm{d}\omega$，因 $M$ 紧致无边，定理 3.12 给出 $\int_M \mu = \int_M \mathrm{d}\omega = 0$，与 $\int_M \mu > 0$ 矛盾。
-(2) 反证：设 $F(x) \neq x$ 对一切 $x \in B^n$ 成立。从 $F(x)$ 出发过 $x$ 作射线，与边界 $S^{n-1} = \partial B^n$ 交于唯一点 $r(x)$，直接解二次方程 $\|F(x) + t(x-F(x))\|^2 = 1$（取 $t \ge 1$ 的正根）知 $r : B^n \to S^{n-1}$ 光滑且 $r|_{S^{n-1}} = \mathrm{id}_{S^{n-1}}$。取 $S^{n-1}$ 上满足 $\int_{S^{n-1}}\mu = 1$ 的体积形式 $\mu$（必满足 $\mathrm{d}\mu = 0$），则由定理 3.12 与自然性得
+(2) 反证：设 $F(x) \neq x$ 对一切 $x \in B^n$ 成立。从 $x$ 出发沿远离 $F(x)$ 的方向 $v(x) \coloneqq x - F(x)$ 作射线 $\{x + s\,v(x) : s \ge 0\}$，该射线与边界 $S^{n-1} = \partial B^n$ 交于唯一点 $r(x)$。直接解二次方程 $\|x + s\,v(x)\|^2 = 1$ 并取唯一的非负根 $s(x) \ge 0$，由习题 3.4 的判别式检验可知 $r : B^n \to S^{n-1}$ 处处光滑且满足 $r|_{S^{n-1}} = \mathrm{id}_{S^{n-1}}$。取 $S^{n-1}$ 上满足 $\int_{S^{n-1}}\mu = 1$ 的体积形式 $\mu$，因 $\dim S^{n-1} = n - 1$ 必有 $\mathrm{d}\mu = 0$，则由定理 3.12 与自然性得
 
 $$
 1 = \int_{S^{n-1}} \mu = \int_{\partial B^n} i^*(r^*\mu)

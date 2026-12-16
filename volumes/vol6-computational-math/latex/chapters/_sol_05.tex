@@ -70,11 +70,38 @@
 \[
   \rho(a) - 1 = \frac{1}{a} + \frac{1}{2a^2} + O(a^{-4}) \sim \frac{1}{a}.
 \]
-由定理~\ref{thm:ch5-bernstein-ellipse}，Chebyshev 插值误差按 $\rho(a)^{-n}$ 衰减。欲令 $\rho(a)^{-n}\le \varepsilon$，取对数并利用 $\ln\rho(a) = \ln(1+a^{-1}+O(a^{-2}))\sim a^{-1}$ 得
-\[
-  n \ge \frac{\ln(1/\varepsilon)}{\ln\rho(a)} \sim a\ln(1/\varepsilon).
-\]
-因此当极点到实轴的距离 $1/a$ 缩小 $10$ 倍时，多边形/多项式插值所需的次数 $n$ 必须同比放大约 $10$ 倍；而有理函数仅需在分母安置二次因子 $1+a^2x^2$，次数完全与 $a$ 无关。
+注意临界椭圆 $E_{\rho(a)}$ 的边界恰穿过极点 $\pm i/a$，因此 $f_a$ 在 $E_{\rho(a)}$ 内部无界，不能直接把 $\rho=\rho(a)$ 代入定理~\ref{thm:ch5-bernstein-ellipse} 的有界估计。对该定理而言，可对任意满足 $1<\tilde{\rho}<\rho(a)$ 的严格内部椭圆 $E_{\tilde{\rho}}$ 应用，从而得到几何上界 $O(\tilde{\rho}^{-n})$。为进一步同时给出以精确底数 $\rho(a)$ 刻画的充分与必要次数，我们直接通过 Joukowski 变换 $x = \frac{1}{2}(z+z^{-1})$ 展开 $f_a$ 的精确 Chebyshev 级数。利用 $\rho(a) - \rho(a)^{-1} = \frac{2}{a}$ 推出 $\rho(a)^2 + \rho(a)^{-2} = 2 + \frac{4}{a^2}$ 与 $\rho(a)^2 - \rho(a)^{-2} = \frac{4\sqrt{1+a^2}}{a^2}$，在单位圆 $|z|=1$ 上作部分分式分解并按几何级数展开：
+\begin{align*}
+  f_a(x)
+  &= \frac{4/a^2}{(z^2 + \rho(a)^2)(1 + \rho(a)^{-2} z^{-2})} \\
+  &= \frac{1}{\sqrt{1+a^2}}\left(\frac{1}{1+\rho(a)^{-2}z^2} + \frac{1}{1+\rho(a)^{-2}z^{-2}} - 1\right) \\
+  &= \frac{1}{\sqrt{1+a^2}}\left(1 + 2\sum_{m=1}^{\infty} (-1)^m \rho(a)^{-2m} T_{2m}(x)\right).
+\end{align*}
+据此可建立双边定量界：
+\begin{itemize}
+  \item \textbf{充分上界}：由定理~\ref{thm:ch5-bernstein-ellipse}(2) 证明中的混叠系数界与 $1-\rho(a)^{-2} = \frac{2}{a\rho(a)}$，第二类 Chebyshev 插值 $p_n$ 满足
+  \[
+    \|f_a - p_n\|_\infty
+    \le 2\sum_{2m>n} |a_{2m}|
+    = \frac{2a}{\sqrt{1+a^2}}\,\rho(a)^{-2\lfloor n/2\rfloor - 1}
+    \le 2\rho(a)^{-n}.
+  \]
+  故取 $n \ge \frac{\ln(2/\varepsilon)}{\ln\rho(a)}$ 即可保证 $\|f_a - p_n\|_\infty \le \varepsilon$；由 $\ln\rho(a) = \ln(1+a^{-1}+O(a^{-2})) \sim a^{-1}$，所需充分次数按 $a\ln(2/\varepsilon)$ 线性增长。
+  \item \textbf{必要下界}：利用 Chebyshev 多项式关于权 $(1-x^2)^{-1/2}$ 的正交性，对任意 $n$ 次多项式 $p\in\cat{P}_n$ 皆有
+  \begin{align*}
+    \|f_a - p\|_\infty^2
+    &\ge \frac{1}{\pi}\int_{-1}^{1} \frac{|f_a(x)-p(x)|^2}{\sqrt{1-x^2}}\,\dd x
+     \ge \frac{1}{2}\sum_{2m>n} a_{2m}^2 \\
+    &= \frac{a^2}{2(1+a^2)^{3/2}}\,\rho(a)^{-4\lfloor n/2\rfloor - 2}
+     \ge \frac{a^2}{2(1+a^2)^{3/2}}\,\rho(a)^{-2(n+1)}.
+  \end{align*}
+  因此在满足 $\varepsilon \ll a^{-1/2}$ 且 $\ln(1/\varepsilon)$ 主导 $\frac{1}{2}\ln a$ 的高精度区内，任何达到误差不超过 $\varepsilon$ 的多项式逼近或插值均必然满足
+  \[
+    n \ge \frac{\ln(1/\varepsilon) - \frac{1}{2}\ln\bigl(2(1+a^2)^{3/2}/a^2\bigr)}{\ln\rho(a)} - 1
+    \sim a\ln(1/\varepsilon).
+  \]
+\end{itemize}
+结合上下界可见，在高精度区中，当极点到实轴的距离 $1/a$ 缩小 $10$ 倍时，多项式插值所需的次数 $n$ 必然同比放大约 $10$ 倍；而有理函数仅需在分母安置二次因子 $1+a^2x^2$，次数完全与 $a$ 无关。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch5-5}]

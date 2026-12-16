@@ -299,8 +299,8 @@ Jordan--H\"older 定理（定理~\ref{thm:ch2-jordan-holder}）将有限群拆�
   \midrule
   素数阶循环群 & $\Z/p$（$p$ 素数） & 唯一的交换有限单群；阶为 $p$ \\
   交错群 & $A_n$（$n \ge 5$） & 偶置换群，阶为 $n!/2$（定理~\ref{thm:ch2-a5-simple}、习题~2.5） \\
-  Lie 型单群（无扭，9 族） & 经典：$A_n(q), B_n(q), C_n(q), D_n(q)$；例外：$G_2(q), F_4(q), E_6(q), E_7(q), E_8(q)$（$q = p^f$） & Chevalley 群，对应第~14 章单李代数 Dynkin 图；如 $A_n(q) = \PSL_{n+1}(\F_q)$，除去低阶可解情形（如 $\PSL_2(\F_2), \PSL_2(\F_3)$） \\
-  Lie 型单群（扭转，7 族） & Steinberg：${}^2 A_n, {}^2 D_n, {}^3 D_4, {}^2 E_6$；Suzuki--Ree：${}^2 B_2, {}^2 G_2, {}^2 F_4$（及 Tits 群 ${}^2 F_4(2)'$） & 由 Dynkin 图自同构与 Frobenius 自同构组合构造，如 ${}^2 A_n(q^2) = \mathrm{PSU}_{n+1}(q)$ \\
+  Lie 型单群（无扭，9 族） & 经典：$A_n(q), B_n(q), C_n(q), D_n(q)$；例外：$G_2(q), F_4(q), E_6(q), E_7(q), E_8(q)$（$q = p^f$） & Chevalley 群，对应第~14 章单李代数 Dynkin 图，如 $A_n(q) = \PSL_{n+1}(\F_q)$；须除去四个低阶非单例外：可解的 $A_1(2), A_1(3)$ 与不可解的 $B_2(2) \cong C_2(2) \cong S_6$、$G_2(2)$ \\
+  Lie 型单群（扭转，7 族） & Steinberg：${}^2 A_n, {}^2 D_n, {}^3 D_4, {}^2 E_6$；Suzuki--Ree：${}^2 B_2, {}^2 G_2, {}^2 F_4$（及 Tits 群 ${}^2 F_4(2)'$） & Steinberg 族由 Dynkin 图自同构与 Frobenius 自同构组合构造，如 ${}^2 A_n(q^2) = \mathrm{PSU}_{n+1}(q)$；Suzuki--Ree 族则在特征 $p = 2, 3$ 下由交换长短根且平方为 Frobenius 态射的特殊同源构造 \\
   散在单群（26 个） & 5 个 Mathieu 群 $M_{11}, \dots, M_{24}$；15 个魔群子商（含 Conway、Fischer、Baby Monster $\mathbb{B}$、魔群 $\mathbb{M}$）；6 个独立群 $J_1, J_3, J_4, \mathrm{Ru}, \mathrm{Ly}, \mathrm{O'N}$ & 不落入任何无限参数族；最小者 $|M_{11}| = 7920$，最大者魔群 $|\mathbb{M}| \approx 8.08 \times 10^{53}$ \\
   \bottomrule
 \end{tabularx}
@@ -510,7 +510,7 @@ $F(X)$ 模去全体平方生成的子群后同构于以 $X$ 为基的 $\F_2$-向
   (3) 性质 (T) 对商群遗传，若 $G^{\mathrm{ab}}$ 无限，则它作为顺从的无限群不具性质 (T)（由 (2)），矛盾；有限生成性可通过对 $G$ 的全体有限生成子群的商空间 $\bigoplus_{H}\ell^2(G/H)$ 构造具几乎不变向量的表示推出。
 \end{proof}
 
-高秩算术格 $\SL_n(\Z)$（$n \ge 3$）具有性质 (T)，而 $\SL_2(\Z)$（含有限指数自由子群 $F_2$，见定理~\ref{thm:ch2-sl2z}）则不具性质 (T)。性质 (T) 群的有限商群族对应的 Cayley 图自动构成常度\textbf{扩张图}（expander graph）族，在随机游走混合时间与编码理论中有重要应用（卷五、卷六）。
+高秩算术格 $\SL_n(\Z)$（$n \ge 3$）具有性质 (T)，而 $\SL_2(\Z)$（含有限指数自由子群 $F_2$，见定理~\ref{thm:ch2-sl2z}）则不具性质 (T)。若对具有性质 (T) 的离散群 $G$ 固定一个有限对称生成集 $S$，并取 $G$ 的一列阶数趋于无穷的有限商群 $G/N_i$，以 $S$ 在各商群中的像为生成集，则所得 Cayley 图序列度数一致有界且沿整族共享来自 $(G, S)$ 的一致 Kazhdan 常数，自动构成\textbf{扩张图}（expander graph）族，在随机游走混合时间与编码理论中有重要应用（卷五、卷六）。
 
 另一类基本拟等距不变量刻画 Cayley 图中球的体积增长。对有限生成群 $G = \langle S \rangle$，定义\textbf{增长函数}（growth function）$\beta_{G, S}(r) \coloneqq |\{g \in G : |g|_S \le r\}|$。在由预序 $\beta_1 \preceq \beta_2$（存在 $C \ge 1$ 使对一切 $r \ge 1$ 有 $\beta_1(r) \le C\beta_2(Cr)$）诱导的等价关系 $\beta_1 \sim \beta_2$（即 $\beta_1 \preceq \beta_2$ 且 $\beta_2 \preceq \beta_1$）下，增长型是拟等距不变量：若存在 $C, d > 0$ 使对一切 $r \ge 1$ 有 $\beta_{G,S}(r) \le C r^d$，称 $G$ 具有\textbf{多项式增长}（polynomial growth）；若 $\lim_{r\to\infty}\beta_{G,S}(r)^{1/r} > 1$，称 $G$ 具有\textbf{指数增长}（exponential growth，如 $F_2$ 与非初等双曲群）。此外，Grigorchuk 构造了既非多项式亦非指数的\textbf{中间增长}群。
 
@@ -531,7 +531,7 @@ $F(X)$ 模去全体平方生成的子群后同构于以 $X$ 为基的 $\F_2$-向
   当 $\Char k = 0$ 时，上述二分对任意（不必有限生成的）线性群 $G \le \GL_n(k)$ 均成立。
 \end{theorem}
 
-Tits 择一定理的证明在线性群的 Zariski 闭包非可解时，通过局部域完备化在射影空间上寻找一对邻近变换（proximal elements），并用乒乓引理（引理~\ref{lem:ch2-ping-pong}，推广例~\ref{ex:ch2-sanov}）生成 $F_2$。结合顺从性推论可知：有限生成线性群顺从当且仅当它几乎可解；而在非线性的无限群中，存在既不顺从亦不含 $F_2$ 的群（如 Ol'shanskii 构造的 Tarski 怪兽群）。
+Tits 择一定理的证明先考察 $G$ 的 Zariski 闭包 $\overline{G}$ 及其有限指数的单位连通分支 $\overline{G}^\circ$：若 $\overline{G}^\circ$ 可解，则 $G \cap \overline{G}^\circ$ 构成 $G$ 的有限指数可解子群，故 $G$ 几乎可解；若 $\overline{G}^\circ$ 不可解，则将 $G$ 换为有限指数子群 $G \cap \overline{G}^\circ$ 并模去可解根基化归至连通半单情形，再通过恰当的局部域完备化在射影空间上寻找一对邻近变换（proximal elements），借乒乓引理（引理~\ref{lem:ch2-ping-pong}，推广例~\ref{ex:ch2-sanov}）生成 $F_2$。结合顺从性推论可知：有限生成线性群顺从当且仅当它几乎可解；而在非线性的无限群中，存在既不顺从亦不含 $F_2$ 的群（如 Ol'shanskii 构造的 Tarski 怪兽群）。
 
 % ============================================================================
 \section{形式化与符号镜像}\label{sec:ch2-code}
