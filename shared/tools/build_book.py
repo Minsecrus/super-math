@@ -13,6 +13,8 @@
      - 自动将各卷《习题全解》中的 xr-hyper 跨书引用升级为指向主书合订本精确页码与坐标的跳转链接
        （在 --include-solutions 单册模式下转为册内精确内部跳转）。
   4. 落盘后自动重新打开成品 PDF 执行页数、书签与全量链接完整性校验。
+
+--toc-only 模式只抽取总封面与各卷封面、目录页，输出《超级数学_封面与目录.pdf》，不改动其他合订本。
 """
 
 from __future__ import annotations
@@ -252,8 +254,18 @@ def compile_frontmatter(
     return pdf_path
 
 
-def render_main_frontmatter_tex(single_column: bool) -> str:
+def render_main_frontmatter_tex(single_column: bool, include_preface: bool = True) -> str:
     compact_flag = 0 if single_column else 1
+    preface = (
+        r"""
+% 2. 统领全书总前言
+\clearpage
+\pagestyle{plain}
+\input{../preface.tex}
+"""
+        if include_preface
+        else ""
+    )
     doc_cls = (
         r"\documentclass[UTF8,fontset=none,twocolumn,openany]{ctexbook}"
         if not single_column
@@ -278,12 +290,7 @@ def render_main_frontmatter_tex(single_column: bool) -> str:
 
 % 1. 全六卷总封面
 \input{{../cover.tex}}
-
-% 2. 统领全书总前言
-\clearpage
-\pagestyle{{plain}}
-\input{{../preface.tex}}
-
+{preface}
 \end{{document}}
 """
 
@@ -1039,6 +1046,76 @@ def assemble_solutions_omnibus(
     print(f"[OK] 习题全解合订本已输出至：{output_pdf}")
 
 
+def find_toc_pages(doc: pymupdf.Document) -> tuple[int, int]:
+    """返回分卷目录的首末页（0 起，含末页）。
+
+    目录本身没有书签，且卷一末页的页码标签已切到正文编号，故以页首“目录”标题定起点，
+    以前言之后第一个书签（第一编）的前一页定终点。
+    """
+    body = next((t[2] - 1 for t in doc.get_toc() if t[1].strip() != "前言"), None)
+    if body is None:
+        raise ValueError(f"{doc.name}: 缺少正文书签，无法确定目录终点")
+    for pno in range(1, body):
+        first_line = doc[pno].get_text().strip().partition("\n")[0]
+        if "".join(first_line.split()) == "目录":
+            return pno, body - 1
+    raise ValueError(f"{doc.name}: 正文之前未找到目录页")
+
+
+def assemble_toc_omnibus(
+    bundles: list[VolumeBundle],
+    output_pdf: pathlib.Path,
+    *,
+    single_column: bool,
+    soft_gate: bool,
+    build_dir: pathlib.Path,
+) -> None:
+    """构建只含总封面与各卷封面、目录的《超级数学_封面与目录.pdf》。
+
+    目录条目指向的正文不在本册内，因此不复制原有链接，仅以书签导航。
+    """
+    print(f"\n=== 正在编译总封面（catcompact={0 if single_column else 1}） ===")
+    cover_pdf = compile_frontmatter(
+        "series_cover",
+        render_main_frontmatter_tex(single_column, include_preface=False),
+        build_dir,
+        soft_gate,
+    )
+
+    title = "超级数学（Super Math）封面与目录" + ("（单栏精读版）" if single_column else "")
+    with pymupdf.open() as out_doc:
+        with pymupdf.open(cover_pdf) as cover_doc:
+            out_doc.insert_pdf(cover_doc, links=False, annots=False)
+        toc_out: list[list[Any]] = [[1, "总封面", 1]]
+
+        for b in bundles:
+            with pymupdf.open(b.main_pdf) as vdoc:
+                first, last = find_toc_pages(vdoc)
+                cover_page = len(out_doc) + 1
+                out_doc.insert_pdf(vdoc, from_page=0, to_page=0, links=False, annots=False)
+                out_doc.insert_pdf(vdoc, from_page=first, to_page=last, links=False, annots=False)
+            toc_out.append([1, f"{b.spec.num}《{b.spec.name}》", cover_page])
+            toc_out.append([2, "目录", cover_page + 1])
+            print(f"[TOC] {b.spec.num}《{b.spec.name}》封面 1 页 + 目录 {last - first + 1} 页")
+
+        expected_pages = len(out_doc)
+        out_doc.set_toc(toc_out)
+        out_doc.set_metadata(
+            {
+                "title": title,
+                "author": "汇集诸家原著综合编订",
+                "subject": "超级数学封面与目录：" + "、".join(f"{b.spec.num}《{b.spec.name}》" for b in bundles),
+                "keywords": "超级数学, Super Math, 目录",
+                "creator": "XeLaTeX + supermath-core.tex + shared/tools/build_book.py",
+            }
+        )
+        output_pdf.parent.mkdir(parents=True, exist_ok=True)
+        out_doc.save(str(output_pdf), garbage=4, deflate=True)
+
+    verify_assembled_pdf(output_pdf, expected_pages)
+    print(f"[OK] 封面与目录已输出至：{output_pdf}")
+
+
 # ---------------------------------------------------------------------------
 # CLI 入口
 # ---------------------------------------------------------------------------
@@ -1079,6 +1156,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="将各卷《习题全解》直接合订进《超级数学_含习题全解.pdf》（支持册内精确跳转）",
     )
     parser.add_argument(
+        "--toc-only",
+        action="store_true",
+        help="仅输出总封面与各卷封面、目录（超级数学_封面与目录.pdf），不构建其他合订本",
+    )
+    parser.add_argument(
         "--soft-gate",
         action="store_true",
         help="忽略轻度 XeLaTeX 日志告警继续执行",
@@ -1106,6 +1188,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.rebuild_volumes and args.skip_volume_build:
         print("[ERR] --rebuild-volumes 与 --skip-volume-build 不能同时指定。", file=sys.stderr)
         return 2
+    if args.toc_only and args.include_solutions:
+        print("[ERR] --toc-only 与 --include-solutions 不能同时指定。", file=sys.stderr)
+        return 2
 
     spec_by_key = {v.key: v for v in VOLUMES}
     if args.volumes.strip().lower() == "all":
@@ -1121,7 +1206,7 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         selected_specs = [spec_by_key[k] for k in keys]
 
-    need_solutions = (not args.main_only) or args.include_solutions
+    need_solutions = not args.toc_only and (not args.main_only or args.include_solutions)
     ready_specs: list[VolumeSpec] = []
 
     for v in selected_specs:
@@ -1163,36 +1248,49 @@ def main(argv: list[str] | None = None) -> int:
         main_pdf_name = main_pdf_name.replace("超级数学", "超级数学_含习题全解")
     main_out = args.output_dir / main_pdf_name
     sol_out = args.output_dir / sol_pdf_name
+    toc_out = args.output_dir / (
+        "超级数学_封面与目录_单栏精读版.pdf" if args.single_column else "超级数学_封面与目录.pdf"
+    )
 
     # 3. 编译卷首并合订输出
     if TMP_BUILD_DIR.exists():
         shutil.rmtree(TMP_BUILD_DIR)
     try:
-        vol_main_index = assemble_main_omnibus(
-            bundles,
-            main_out,
-            single_column=args.single_column,
-            soft_gate=args.soft_gate,
-            include_solutions=args.include_solutions,
-            build_dir=TMP_BUILD_DIR,
-        )
-
-        if not args.main_only and not args.include_solutions:
-            assemble_solutions_omnibus(
+        if args.toc_only:
+            assemble_toc_omnibus(
                 bundles,
-                sol_out,
-                main_pdf_name,
-                vol_main_index,
+                toc_out,
                 single_column=args.single_column,
                 soft_gate=args.soft_gate,
                 build_dir=TMP_BUILD_DIR,
             )
+        else:
+            vol_main_index = assemble_main_omnibus(
+                bundles,
+                main_out,
+                single_column=args.single_column,
+                soft_gate=args.soft_gate,
+                include_solutions=args.include_solutions,
+                build_dir=TMP_BUILD_DIR,
+            )
+
+            if not args.main_only and not args.include_solutions:
+                assemble_solutions_omnibus(
+                    bundles,
+                    sol_out,
+                    main_pdf_name,
+                    vol_main_index,
+                    single_column=args.single_column,
+                    soft_gate=args.soft_gate,
+                    build_dir=TMP_BUILD_DIR,
+                )
     finally:
         if not args.keep_temp and TMP_BUILD_DIR.exists():
             shutil.rmtree(TMP_BUILD_DIR, ignore_errors=True)
 
     elapsed = time.perf_counter() - t0
-    print(f"\n[DONE] 整本《超级数学》合订构建完成！（收录 {len(bundles)} 卷，耗时 {elapsed:.1f}s）")
+    label = "《超级数学》封面与目录" if args.toc_only else "整本《超级数学》合订"
+    print(f"\n[DONE] {label}构建完成！（收录 {len(bundles)} 卷，耗时 {elapsed:.1f}s）")
     return 0
 
 

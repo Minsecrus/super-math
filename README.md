@@ -91,6 +91,7 @@ python -m pip install "pymupdf>=1.26"
 .\build-book.ps1                  # 等价于 .\build.ps1 -Volume book
 .\build-book.ps1 -SkipVolumeBuild # 复用现有分卷 PDF 快速合订
 .\build-book.ps1 -IncludeSolutions # 另存《超级数学_含习题全解.pdf》，保留双册版
+.\build-book.ps1 -TocOnly         # 仅输出总封面与各卷封面、目录《超级数学_封面与目录.pdf》
 .\build-book.ps1 -SingleColumn    # 输出单栏精读版合订本
 
 # 输出单卷单栏精读版 PDF
