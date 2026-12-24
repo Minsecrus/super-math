@@ -1,0 +1,249 @@
+\section*{第~12 章\texorpdfstring{\quad}{ }Ising/Potts 格点模型、反射正性与重正化群（RG）}
+
+\begin{solution}[\ref{ex:ch12-1}]
+\textbf{一、星--三角变换（$Y$--$\Delta$ 关系）。}记 $v \coloneqq e^\beta - 1$，使得每条边权重写作 $1 + v\mathbf{1}_{\{\sigma_x = \sigma_y\}}$。考察蜂窝格 $\mathbb{H}$ 上的一个三叉星形单元（中心自旋 $\sigma_0$ 连接外围三顶点 $\sigma_a, \sigma_b, \sigma_c$，边权 $v_H$），对中心自旋 $\sigma_0 \in \{1,\dots,q\}$ 求和，依外围三个自旋的相等模式分三种情形：
+\begin{align*}
+  W_3(v_H) &\coloneqq (1 + v_H)^3 + (q - 1) = v_H^3 + 3v_H^2 + 3v_H + q && (\sigma_a = \sigma_b = \sigma_c), \\
+  W_2(v_H) &\coloneqq (1 + v_H)^2 + (1 + v_H) + (q - 2) = v_H^2 + 3v_H + q && (\text{恰有两个相等}), \\
+  W_1(v_H) &\coloneqq 3(1 + v_H) + (q - 3) = 3v_H + q && (\text{三者互异},\ q \ge 3).
+\end{align*}
+另一方面，对三角格 $\mathbb{T}$ 上以 $\sigma_a, \sigma_b, \sigma_c$ 为顶点的三角形单元（三条边权均为 $v_T$），对应三种模式的边权乘积分别为 $(1 + v_T)^3$、$1 + v_T$ 与 $1$。星--三角精确等价要求存在常数 $R > 0$ 使 $W_3 = R(1 + v_T)^3$、$W_2 = R(1 + v_T)$ 与 $W_1 = R$ 同时成立。
+
+由后两式之比立得 $1 + v_T = \frac{W_2}{W_1} = 1 + \frac{v_H^2}{3v_H + q}$，即
+\[
+  v_T = \frac{v_H^2}{3v_H + q}.
+\]
+将此与式~\eqref{eq:ch12-potts-dual} 的平面图 Kramers--Wannier 对偶关系 $v_T v_H = q$（即 $v_H = q / v_T$）联立消去 $v_H$：
+\[
+  v_T = \frac{q^2 / v_T^2}{3q / v_T + q} = \frac{q}{v_T(3 + v_T)}
+  \iff v_T^3 + 3v_T^2 - q = 0.
+\]
+代入 $v_T = q / v_H$ 即得蜂窝格对偶三次方程 $q^3/v_H^3 + 3q^2/v_H^2 - q = 0$，整理为 $v_H^3 - 3q v_H - q^2 = 0$。现核验第一式 $W_3 / W_1 = (1 + v_T)^3$ 在该对偶临界点处是否自动满足：当 $q = v_T^3 + 3v_T^2$ 且 $v_H = v_T^2 + 3v_T$ 时，有 $W_1 = 3v_H + q = v_T(v_T + 3)^2$，且
+\begin{align*}
+  W_3 &= v_H^3 + 3v_H^2 + W_1
+       = v_T^3(v_T + 3)^3 + 3v_T^2(v_T + 3)^2 + v_T(v_T + 3)^2 \\
+      &= v_T(v_T + 3)^2\bigl(v_T^3 + 3v_T^2 + 3v_T + 1\bigr)
+       = W_1 (1 + v_T)^3.
+\end{align*}
+因此星--三角变换在 $(v_T, v_H)$ 处对一切 $q \ge 1$ 严格闭合，将蜂窝格 Potts 模型经星--三角变换映回三角格，再经平面图对偶映回自身，锁定其唯一自映射临界点。
+
+\textbf{二、特例核验。}(1) $q = 1$（键渗流，$v = \frac{p}{1-p}$）：$v_T^3 + 3v_T^2 = 1$ 代入 $v_T = \frac{p}{1-p}$ 化为 $p^3 + 3p^2(1-p) = (1-p)^3$，即 $p^3 - 3p + 1 = 0$。令 $p = 2\sin\theta$，利用三倍角公式 $3\sin\theta - 4\sin^3\theta = \sin 3\theta$ 得 $\sin 3\theta = \frac{1}{2}$，取落在 $(0,1)$ 内的唯一根 $\theta = \frac{\pi}{18}$ 得 $p_c(\mathbb{T}) = 2\sin\frac{\pi}{18} \approx 0.347296$，而对偶蜂窝格 $p_c(\mathbb{H}) = 1 - p_c(\mathbb{T}) \approx 0.652704$。(2) $q = 2$（Ising 模型，$v = e^{2\beta_{\mathrm{Ising}}} - 1$）：$v_T^3 + 3v_T^2 - 2 = (v_T + 1)(v_T^2 + 2v_T - 2) = 0$，取正根 $v_T = \sqrt{3} - 1$，故 $e^{2\beta_c(\mathbb{T})} = \sqrt{3} \implies \beta_c(\mathbb{T}) = \frac{1}{4}\ln 3$；对偶参数 $v_H = \frac{2}{\sqrt{3}-1} = \sqrt{3} + 1$，故 $e^{2\beta_c(\mathbb{H})} = 2 + \sqrt{3}$，从而 $\sinh(2\beta_c(\mathbb{H})) = \frac{(2+\sqrt{3}) - (2-\sqrt{3})}{2} = \sqrt{3}$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch12-2}]
+\textbf{一、精确内能的椭圆积分推导。}记 $c \coloneqq \cosh(2\beta)$、$s \coloneqq \sinh(2\beta)$ 与 $\kappa \coloneqq \frac{2s}{c^2} \in (0, 1]$，注意到 $1 - \kappa^2 = \frac{(c^2 - 2s)(c^2 + 2s)}{c^4} = \bigl(\frac{s^2 - 1}{c^2}\bigr)^2$。令 $\kappa' \coloneqq 2\tanh^2(2\beta) - 1 = \frac{s^2 - 1}{c^2}$（故 $(\kappa')^2 = 1 - \kappa^2$）。将式~\eqref{eq:ch12-onsager-f} 改写为
+\[
+  \psi(\beta) = \ln 2 + \ln c + \frac{1}{2}\int_{[-\pi,\pi]^2}
+  \ln\Bigl[1 - \frac{\kappa}{2}(\cos p_1 + \cos p_2)\Bigr]\,\frac{\dd p_1\,\dd p_2}{(2\pi)^2}.
+\]
+对 $\beta$ 求导得内能 $u(\beta) = -\psi'(\beta)$。利用 $\frac{\dd}{\dd\beta}\ln c = \frac{2s}{c}$、$\frac{\dd\kappa}{\dd\beta} = \frac{4c^3 - 8s^2 c}{c^4} = -\frac{4\kappa'}{c}$ 以及 $\frac{\dd}{\dd\beta}\bigl(\frac{1}{2}\ln[1 - \frac{\kappa}{2}(\cos p_1 + \cos p_2)]\bigr) = \frac{\kappa'}{c}\frac{\cos p_1 + \cos p_2}{1 - \frac{\kappa}{2}(\cos p_1 + \cos p_2)}$，有
+\[
+  u(\beta) = -\frac{2s}{c} - \frac{\kappa'}{c}\int_{[-\pi,\pi]^2}
+  \frac{\cos p_1 + \cos p_2}{1 - \frac{\kappa}{2}(\cos p_1 + \cos p_2)}\,\frac{\dd p_1\,\dd p_2}{(2\pi)^2}.
+\]
+利用恒等式 $\frac{\cos p_1 + \cos p_2}{1 - \frac{\kappa}{2}(\cos p_1 + \cos p_2)} = \frac{2}{\kappa}\bigl(\frac{1}{1 - \frac{\kappa}{2}(\cos p_1 + \cos p_2)} - 1\bigr)$，对变元 $\theta_\pm \coloneqq \frac{p_1 \pm p_2}{2}$ 利用 $\frac{1}{2}(\cos p_1 + \cos p_2) = \cos\theta_+\cos\theta_-$ 与经典积分 $\int_0^\pi \frac{\dd\theta_-}{\pi(1 - a\cos\theta_-)} = \frac{1}{\sqrt{1 - a^2}}$（$|a| < 1$）积出内层积分：
+\[
+  \int_{[-\pi,\pi]^2} \frac{1}{1 - \frac{\kappa}{2}(\cos p_1 + \cos p_2)}\,\frac{\dd p_1\,\dd p_2}{(2\pi)^2}
+  = \frac{2}{\pi}\int_0^{\pi/2}\frac{\dd\theta_+}{\sqrt{1 - \kappa^2\cos^2\theta_+}}
+  = \frac{2}{\pi} K(\kappa).
+\]
+代回 $u(\beta)$ 并注意到 $\frac{2\kappa'}{\kappa c} = \frac{c}{s}\kappa' = \frac{s^2 - 1}{sc}$ 以及 $-2s^2 + (s^2 - 1) = -(s^2 + 1) = -c^2$：
+\begin{align*}
+  u(\beta)
+  &= -\frac{2s}{c} - \frac{2\kappa'}{\kappa c}\Bigl(\frac{2}{\pi}K(\kappa) - 1\Bigr)
+   = \frac{-2s^2 + (s^2 - 1)}{sc} - \frac{2}{\pi}\frac{c}{s}\kappa' K(\kappa) \\
+  &= -\coth(2\beta)\Bigl[1 + \frac{2}{\pi}\bigl(2\tanh^2(2\beta) - 1\bigr)K(\kappa)\Bigr].
+\end{align*}
+
+\textbf{二、临界内能与比热对数发散系数。}当 $\beta \to \beta_c$（$s \to 1,\, c \to \sqrt{2}$）时，$\kappa' = \frac{s^2 - 1}{c^2} = 2\sqrt{2}(\beta - \beta_c) + O((\beta - \beta_c)^2)$，而 $K(\kappa) = \ln\frac{4}{|\kappa'|} + O((\kappa')^2\ln|\kappa'|)$。因 $\kappa'\ln|\kappa'| \to 0$，故 $u(\beta_c) = -\coth(2\beta_c) = -\sqrt{2}$。再对 $u(\beta)$ 求导计算 $c_v(\beta) = -\beta^2 u'(\beta)$：唯一发散项来自对 $\kappa' K(\kappa)$ 求导，
+\[
+  \frac{\dd}{\dd\beta}\bigl(\kappa' K(\kappa)\bigr)
+  = \frac{\dd\kappa'}{\dd\beta}\Bigl(\ln\frac{4}{|\kappa'|} - 1\Bigr) + o(1)
+  = 2\sqrt{2}\ln\frac{1}{|\beta - \beta_c|} + O(1).
+\]
+乘以前置系数 $\beta^2\cdot\frac{2}{\pi}\coth(2\beta) = \frac{2\sqrt{2}}{\pi}\beta_c^2 + O(|\beta - \beta_c|)$，立即得
+\[
+  c_v(\beta)
+  = \frac{2\sqrt{2}}{\pi}\beta_c^2 \cdot 2\sqrt{2}\ln\frac{1}{|\beta - \beta_c|} + O(1)
+  = \frac{8}{\pi}\beta_c^2 \ln\frac{1}{|t|} + O(1),
+\]
+确认比热临界指数 $\alpha = 0$ 且对数发散前因子严格为 $\frac{8}{\pi}\beta_c^2$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch12-3}]
+\textbf{一、GKS 第一不等式。}将玻尔兹曼因子按非负耦合 $J_C \ge 0$ 展开为绝对收敛的幂级数：
+\[
+  Z\,\langle \sigma_A \rangle
+  = \sum_{\sigma\in\{\pm 1\}^V} \sigma_A \prod_{C\subseteq V} \sum_{n_C = 0}^\infty \frac{J_C^{n_C}}{n_C!}\,\sigma_C^{n_C}
+  = \sum_{\{n_C\}} \Bigl(\prod_{C}\frac{J_C^{n_C}}{n_C!}\Bigr) \sum_{\sigma\in\{\pm 1\}^V} \sigma_A \prod_{C} \sigma_C^{n_C}.
+\]
+记对称差集合 $D \coloneqq A \triangle \bigl(\triangle_{n_C \text{ 奇}} C\bigr)$，则因 $\sigma_x^2 = 1$ 有 $\sigma_A\prod_C \sigma_C^{n_C} = \sigma_D$。由正交性 $\sum_{\sigma\in\{\pm 1\}^V} \sigma_D = 2^{|V|}\mathbf{1}_{\{D = \emptyset\}} \ge 0$，且每项系数 $\prod_C \frac{J_C^{n_C}}{n_C!} \ge 0$，故 $Z\langle\sigma_A\rangle \ge 0$；因 $Z > 0$，即证 $\langle \sigma_A \rangle \ge 0$。
+
+\textbf{二、GKS 第二不等式。}引入独立副本 $\sigma' \in \{\pm 1\}^V$，写作
+\[
+  Z^2\bigl(\langle\sigma_A\sigma_B\rangle - \langle\sigma_A\rangle\langle\sigma_B\rangle\bigr)
+  = \sum_{\sigma,\sigma'\in\{\pm 1\}^V} \sigma_A(\sigma_B - \sigma'_B)\,\exp\!\Bigl(\sum_{C\subseteq V} J_C(\sigma_C + \sigma'_C)\Bigr).
+\]
+作双射变量替换 $\tau_x \coloneqq \sigma_x \sigma'_x \in \{\pm 1\}$（于是 $\sigma'_C = \sigma_C\tau_C$），则 $\sigma_A(\sigma_B - \sigma'_B) = \sigma_A\sigma_B(1 - \tau_B)$ 且 $\sigma_C + \sigma'_C = \sigma_C(1 + \tau_C)$。将指数函数按 $J_C \ge 0$ 展开为幂级数：
+\begin{align*}
+  &Z^2\bigl(\langle\sigma_A\sigma_B\rangle - \langle\sigma_A\rangle\langle\sigma_B\rangle\bigr) \\
+  &\quad = \sum_{\{n_C\}} \Bigl(\prod_{C}\frac{J_C^{n_C}}{n_C!}\Bigr)
+     \Bigl(\sum_{\sigma} \sigma_A\sigma_B\prod_C \sigma_C^{n_C}\Bigr)
+     \Bigl(\sum_{\tau} (1 - \tau_B)\prod_C (1 + \tau_C)^{n_C}\Bigr).
+\end{align*}
+考察两重括号因子的符号：(1) 对 $\sigma$ 求和给出 $2^{|V|}\mathbf{1}_{\{A\triangle B \triangle (\triangle_{n_C \text{ 奇}} C) = \emptyset\}} \ge 0$；(2) 对 $\tau$ 求和，记非负函数 $g(\tau) \coloneqq \prod_C (1 + \tau_C)^{n_C} \ge 0$（因对一切 $\tau \in \{\pm 1\}^V$ 皆有 $1 + \tau_C \in \{0, 2\}$），又注意到 $1 - \tau_B \in \{0, 2\}$ 亦处处非负，从而
+\[
+  \sum_{\tau\in\{\pm 1\}^V} (1 - \tau_B)\prod_C (1 + \tau_C)^{n_C}
+  = \sum_{\tau\in\{\pm 1\}^V} (1 - \tau_B)\,g(\tau) \ge 0.
+\]
+级数逐项非负立证 $\langle \sigma_A\sigma_B \rangle - \langle \sigma_A \rangle\langle \sigma_B \rangle \ge 0$。最后直接求导得 $\frac{\partial\langle\sigma_A\rangle}{\partial J_B} = \langle\sigma_A\sigma_B\rangle - \langle\sigma_A\rangle\langle\sigma_B\rangle \ge 0$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch12-4}]
+\textbf{一、Simon--Lieb 不等式的随机电流推导。}在随机电流表示中，$\langle\sigma_x\sigma_y\rangle_G = Z_G(\{x,y\}) / Z_G(\emptyset)$。任取图 $G$ 上一条满足 $\partial\mathbf{n}_1 = \{x, y\}$ 的电流 $\mathbf{n}_1$，令 $C_B(\mathbf{n}_1) \subseteq B$ 为 $x$ 在限制子图电流 $\mathbf{n}_1|_{E(B)}$ 中的连通分支。因 $y \notin B$，顶点 $x$ 是 $\mathbf{n}_1$ 在 $C_B(\mathbf{n}_1)$ 内的唯一奇度源点，且没有 $\mathbf{n}_1|_{E(B)}$ 的开放边跨越 $C_B(\mathbf{n}_1)$ 与 $B \setminus C_B(\mathbf{n}_1)$；由握手引理，跨越边界 $\partial_e B$ 并连向 $C_B(\mathbf{n}_1)$ 的电流总和必为奇数，故至少存在一条边界边 $e = \{u, v\} \in \partial_e B$（$u \in B,\, v \notin B$）同时满足 $u \xleftrightarrow{\mathbf{n}_1|_{E(B)}} x$ 与 $n_{1,e} \ge 1$。对所有 $e \in \partial_e B$ 取并界，并两边乘以诱导子图 $G_B$ 上的无源配分函数 $Z_{G_B}(\emptyset) = \sum_{\partial\mathbf{n}_2 = \emptyset \text{ on } G_B} w(\mathbf{n}_2)$：
+\[
+  Z_G(\{x,y\}) Z_{G_B}(\emptyset)
+  \le \sum_{e=\{u,v\}\in\partial_e B} \sum_{\substack{\partial\mathbf{n}_1 = \{x,y\} \text{ on } G \\ \partial\mathbf{n}_2 = \emptyset \text{ on } G_B}}
+      w(\mathbf{n}_1) w(\mathbf{n}_2)\,\mathbf{1}_{\{u \xleftrightarrow{(\mathbf{n}_1+\mathbf{n}_2)|_{E(B)}} x,\; n_{1,e} \ge 1\}}.
+\]
+对每个固定的边界边 $e = \{u, v\} \in \partial_e B$，保持 $\mathbf{n}_1$ 在 $E(G)\setminus E(B)$ 上的取值（特别包括 $n_{1,e} \ge 1$）不变，仅在子图 $G_B$ 上对电流对 $(\mathbf{n}_1|_{E(B)}, \mathbf{n}_2)$ 施用引理~\ref{lem:ch12-switching}（切换源集 $\{x, u\} \subseteq B$）：切换后所得电流对 $(\tilde{\mathbf{n}}_1, \tilde{\mathbf{n}}_2)$ 满足 $\partial\tilde{\mathbf{n}}_1 = \{x,y\}\triangle\{x,u\} = \{u, y\}$（且仍有 $\tilde{n}_{1,e} = n_{1,e} \ge 1$）以及 $\partial\tilde{\mathbf{n}}_2 = \{x, u\}$（在 $G_B$ 上）。由于 $\tilde{\mathbf{n}}_1$ 与 $\tilde{\mathbf{n}}_2$ 解耦，右端被界定为
+\[
+  \sum_{e=\{u,v\}\in\partial_e B} Z_{G_B}(\{x,u\}) \sum_{\substack{\partial\tilde{\mathbf{n}}_1 = \{u,y\} \\ \tilde{n}_{1,e} \ge 1}} w(\tilde{\mathbf{n}}_1).
+\]
+现对固定边界边 $e = \{u, v\}$ 估计关于 $\tilde{n}_{1,e} \ge 1$ 的求和。固定其余边上电流 $\tilde{\mathbf{n}}_1' \coloneqq \tilde{\mathbf{n}}_1|_{E\setminus\{e\}}$（记其权重 $w'(\tilde{\mathbf{n}}_1')$），按 $\tilde{n}_{1,e}$ 的奇偶性拆分：(1) 若 $\tilde{n}_{1,e}$ 为奇数（$\ge 1$），则 $\partial\tilde{\mathbf{n}}_1' = \{u,y\}\triangle\{u,v\} = \{v,y\}$，对奇数求和得 $\sinh(\beta J_e) w'(\tilde{\mathbf{n}}_1') = \tanh(\beta J_e)\cosh(\beta J_e) w'(\tilde{\mathbf{n}}_1')$，恰好对应 $\partial\hat{\mathbf{n}}_1 = \{v,y\}$ 中 $\hat{n}_{1,e}$ 取遍非负偶数的总权重乘以 $\tanh(\beta J_e)$；(2) 若 $\tilde{n}_{1,e}$ 为正偶数（$\ge 2$），则 $\partial\tilde{\mathbf{n}}_1' = \{u,y\}$，对正偶数求和得 $(\cosh(\beta J_e) - 1)w'(\tilde{\mathbf{n}}_1') = \tanh(\frac{\beta J_e}{2})\sinh(\beta J_e) w'(\tilde{\mathbf{n}}_1') \le \tanh(\beta J_e)\sinh(\beta J_e) w'(\tilde{\mathbf{n}}_1')$，恰好对应 $\partial\hat{\mathbf{n}}_1 = \{v,y\}$ 中 $\hat{n}_{1,e}$ 取遍正奇数的总权重乘以 $\tanh(\beta J_e)$。两类剩余电流 $\tilde{\mathbf{n}}_1'$ 的源集不同故互不相交，合并立得
+\[
+  \sum_{\substack{\partial\tilde{\mathbf{n}}_1 = \{u,y\} \\ \tilde{n}_{1,e} \ge 1}} w(\tilde{\mathbf{n}}_1)
+  \le \tanh(\beta J_e)\,Z_G(\{v, y\}).
+\]
+代入前式并两边除以 $Z_G(\emptyset) Z_{G_B}(\emptyset)$ 即得 Simon--Lieb 不等式。
+
+\textbf{二、指数衰减迭代。}设平移不变格点 $\Z^d$ 上存在半径 $R \ge 1$ 使得 $\theta \coloneqq \sum_{e=\{u,v\}\in\partial_e\Lambda_R} \tanh(\beta J_e)\langle\sigma_0\sigma_u\rangle_{\Lambda_R} < 1$。对任意 $\|y\|_\infty > R$，取 $B = \Lambda_R$ 应用 Simon--Lieb 不等式得 $\langle\sigma_0\sigma_y\rangle \le \theta \max_{v\in\partial_{\mathrm{ext}}\Lambda_R} \langle\sigma_v\sigma_y\rangle$；因每步使 $\|y - v\|_\infty$ 至多减少 $R + 1$，迭代 $k = \lfloor \|y\|_\infty / (R + 1) \rfloor$ 次即得 $\langle\sigma_0\sigma_y\rangle \le \theta^{\lfloor \|y\|_\infty / (R+1)\rfloor} \le \theta^{-1}\exp(-m\|y\|_\infty)$（$m \coloneqq \frac{-\ln\theta}{R+1} > 0$），严格确立高温指数衰减。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch12-5}]
+\textbf{(1) 反射正性验证。}在 $\T_L^3$（$L = 2M$）上，质量 $m > 0$ 的自由场哈密顿量为 $H_m(\phi) = \frac{1}{2}\sum_{\{x,y\}\in E}(\phi_x - \phi_y)^2 + \frac{m^2}{2}\sum_{x\in\T_L^3}\phi_x^2$。由于离散算子 $A \coloneqq -\Delta + m^2 I \ge m^2 I > 0$ 严格正定，配分函数 $Z_m(\mathbf{0}) = (2\pi/\beta)^{L^3/2}(\det A)^{-1/2} < \infty$ 良定义。任取切边反射超平面 $\Pi$ 划分 $\T_L^3 = \T_+ \sqcup \T_-$，将 $-H_m(\phi)$ 拆分为
+\[
+  -H_m(\phi) = A_+(\phi_+) + (\Theta A_+)(\phi_-) + \sum_{\substack{\{x,\vartheta x\}\in\Pi \\ x\in\T_+}} \phi_x\,(\Theta\phi_x),
+\]
+其中 $A_+(\phi_+) \coloneqq -\frac{1}{2}\sum_{\{x,y\}\subset\T_+}(\phi_x - \phi_y)^2 - \frac{1}{2}\sum_{\{x,\vartheta x\}\in\Pi, x\in\T_+}\phi_x^2 - \frac{m^2}{2}\sum_{x\in\T_+}\phi_x^2 \in \mathcal{F}_+$。全部跨面交叉项形如 $+c_\alpha C_\alpha\Theta C_\alpha$（系数 $c_\alpha = 1 > 0$），且 Lebesgue 测度为反射不变乘积测度，故由定义~\ref{def:ch12-rp} 的充分判准知该高斯自由场关于所有切边反射面均满足反射正性。
+
+\textbf{(2) 平移配分函数精确闭式与高斯支配。}记 $B \coloneqq -\Delta$ 与 $A \coloneqq B + m^2 I$。平移配分函数的指数项为 $-\frac{\beta}{2}\langle\phi - h, B(\phi - h)\rangle - \frac{\beta m^2}{2}\langle\phi, \phi\rangle$。对 $\phi$ 配方（利用 $A$ 与 $B$ 可交换）：
+\[
+  \langle\phi, A\phi\rangle - 2\langle\phi, Bh\rangle + \langle h, Bh\rangle
+  = \langle\phi - A^{-1}Bh, A(\phi - A^{-1}Bh)\rangle + \langle h, (B - BA^{-1}B)h\rangle.
+\]
+化简二次型算子得 $B - B(B + m^2 I)^{-1}B = m^2 B(B + m^2 I)^{-1}$。作平移变量替换 $\tilde{\phi} = \phi - A^{-1}Bh$（不改变 Lebesgue 测度）并在 Fourier 基下对角化，得到精确闭式
+\[
+  \frac{Z_m(\mathbf{h})}{Z_m(\mathbf{0})}
+  = \exp\!\Bigl(-\frac{\beta m^2}{2}\langle h,\, B A^{-1} h\rangle\Bigr)
+  = \exp\!\Bigl(-\frac{\beta m^2}{2 L^3}\sum_{k\in\T_L^*} \frac{\varepsilon(k)}{\varepsilon(k) + m^2}\,|\widehat{h}(k)|^2\Bigr) \le 1.
+\]
+因为 $\varepsilon(k) \ge 0$ 且 $m > 0$，立即验证高斯支配不等式 $Z_m(\mathbf{h}) \le Z_m(\mathbf{0})$（等号当且仅当 $h$ 为常函数时成立）。
+
+\textbf{(3) 无质量极限红外界饱和与三维有限方差。}高斯测度 $\exp(-\frac{\beta}{2}\langle\phi, A\phi\rangle)$ 的协方差矩阵为 $(\beta A)^{-1}$，故对每个动量 $k \in \T_L^*$ 有精确 Fourier 两点函数 $\widehat{G}_{\beta, m, L}(k) = \frac{1}{\beta(\varepsilon(k) + m^2)}$（亦可通过对上述精确比值 $\ln Z_m(\varepsilon h)$ 在 $\varepsilon = 0$ 求二阶导直接读出）。令 $m \to 0^+$，对一切非零动量 $k \in \T_L^* \setminus \{0\}$ 立得
+\[
+  \lim_{m \to 0^+} \widehat{G}_{\beta, m, L}(k) = \frac{1}{\beta\,\varepsilon(k)},
+\]
+严格饱和式~\eqref{eq:ch12-infrared}（$N = 1$）的红外上界。在零平均子空间 $\{\sum_x \phi_x = 0\}$（即剔除 $k = 0$ 零模）上，由离散 Parseval 恒等式，单点方差为
+\[
+  \operatorname{Var}_{\beta, 0, L}(\phi_0)
+  = \frac{1}{L^3}\sum_{k\in\T_L^*\setminus\{0\}} \frac{1}{\beta\,\varepsilon(k)}
+  \xrightarrow{L\to\infty} \frac{1}{\beta}\int_{[-\pi,\pi]^3}\frac{1}{2\sum_{\mu=1}^3(1 - \cos k_\mu)}\,\frac{\dd^3 k}{(2\pi)^3}
+  = \frac{I_3}{\beta} < \infty,
+\]
+其中 $I_3 \approx 0.252731$，表明三维无质量高斯自由场具有有限的局域涨落方差。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch12-6}]
+自包含 Python（NumPy）程序如下：在 $4\times 4$ 有限方格图上显式构造 $48\times 48$ Kac--Ward 转移矩阵并与全部 $65536$ 个自旋构型的暴力枚举精确对照，同时用 $L = 64$ 周期 $4\times 4$ Fourier 块行列式逼近 Onsager 热力学自由能。
+\begin{pythoncode}
+import numpy as np
+
+bc = 0.5 * np.log(1.0 + np.sqrt(2.0))
+
+def square_grid_edges(L):
+    edges = []
+    for i in range(L):
+        for j in range(L):
+            if i + 1 < L:
+                edges.append(((i, j), (i + 1, j)))
+            if j + 1 < L:
+                edges.append(((i, j), (i, j + 1)))
+    return edges
+
+def brute_force_Z(L, edges, beta):
+    n_sites = L * L
+    idx = {(i, j): i * L + j for i in range(L) for j in range(L)}
+    states = np.arange(1 << n_sites, dtype=np.uint32)
+    bits = (states[:, None] >> np.arange(n_sites, dtype=np.uint32)) & 1
+    spins = bits.astype(np.int8) * 2 - 1
+    energy = np.zeros(1 << n_sites, dtype=np.float64)
+    for u, v in edges:
+        energy += spins[:, idx[u]] * spins[:, idx[v]]
+    shift = np.max(beta * energy)
+    return float(np.exp(shift) * np.sum(np.exp(beta * energy - shift)))
+
+def kac_ward_Z(L, edges, beta):
+    dir_edges = []
+    for u, v in edges:
+        dir_edges.append((u, v))
+        dir_edges.append((v, u))
+    m = len(dir_edges)
+    x = np.tanh(beta)
+    T = np.zeros((m, m), dtype=np.complex128)
+    for a, (u1, v1) in enumerate(dir_edges):
+        ang1 = np.arctan2(v1[1] - u1[1], v1[0] - u1[0])
+        for b, (u2, v2) in enumerate(dir_edges):
+            if v1 == u2 and v2 != u1:
+                ang2 = np.arctan2(v2[1] - u2[1], v2[0] - u2[0])
+                turn = (ang2 - ang1 + np.pi) % (2.0 * np.pi) - np.pi
+                T[a, b] = x * np.exp(0.5j * turn)
+    det_val = np.linalg.det(np.eye(m, dtype=np.complex128) - T)
+    assert abs(det_val.imag) < 1e-14 and det_val.real > 0.0
+    Z_kw = (2.0 ** (L * L)) * (np.cosh(beta) ** len(edges)) * np.sqrt(det_val.real)
+    return float(Z_kw), float(det_val.imag)
+
+# 1. Exact check on 4x4 planar grid (16 sites, 24 edges, 48 directed edges)
+L_small = 4
+edges4 = square_grid_edges(L_small)
+assert len(edges4) == 24
+for beta in (0.20, bc, 0.70):
+    Z_bf = brute_force_Z(L_small, edges4, beta)
+    Z_kw, im_part = kac_ward_Z(L_small, edges4, beta)
+    rel_err = abs(Z_kw - Z_bf) / Z_bf
+    print(f"beta={beta:.6f} | Z_bf={Z_bf:.10e} | rel_err={rel_err:.2e} | imag={abs(im_part):.2e}")
+    assert rel_err < 1e-13
+
+# 2. Anti-periodic 4x4 Fourier block determinant on L=64 torus vs Onsager integral
+L_torus = 64
+ks = 2.0 * np.pi * (np.arange(L_torus) + 0.5) / L_torus
+alpha = np.exp(0.25j * np.pi)
+M = np.array([
+    [1.0, alpha, 0.0, np.conj(alpha)],
+    [np.conj(alpha), 1.0, alpha, 0.0],
+    [0.0, np.conj(alpha), 1.0, alpha],
+    [alpha, 0.0, np.conj(alpha), 1.0],
+], dtype=np.complex128)
+
+for beta in (0.20, bc, 0.70):
+    z = np.tanh(beta)
+    log_det_sum = 0.0
+    for p1 in ks:
+        for p2 in ks:
+            D = np.diag([np.exp(1j * p1), np.exp(1j * p2),
+                         np.exp(-1j * p1), np.exp(-1j * p2)])
+            val = np.linalg.det(np.eye(4, dtype=np.complex128) - z * (D @ M))
+            assert abs(val.imag) < 1e-13 and val.real > 0.0
+            log_det_sum += np.log(val.real)
+    psi_torus = np.log(2.0) + 2.0 * np.log(np.cosh(beta)) + 0.5 * log_det_sum / (L_torus ** 2)
+    # Compare with fine-grid Onsager integral (512x512 midpoint rule)
+    q = (np.arange(512) + 0.5) * (2.0 * np.pi / 512) - np.pi
+    c1, c2 = np.cos(q)[:, None], np.cos(q)[None, :]
+    arg = np.cosh(2.0 * beta) ** 2 - np.sinh(2.0 * beta) * (c1 + c2)
+    psi_ons = np.log(2.0) + 0.5 * float(np.mean(np.log(arg)))
+    diff = abs(psi_torus - psi_ons)
+    print(f"L=64 beta={beta:.6f} | psi_torus={psi_torus:.8f} | psi_ons={psi_ons:.8f} | diff={diff:.2e}")
+    assert diff < 1e-3
+\end{pythoncode}
+\textbf{数值结论}：在 $4\times 4$ 有限平面方格上，对于高温（$\beta = 0.20$）、临界（$\beta = \beta_c$）与低温（$\beta = 0.70$）三种状态，$48\times 48$ Kac--Ward 行列式给出的配分函数与 $65536$ 个构型的精确枚举结果均吻合至机器精度（相对误差 $< 10^{-14}$，行列式虚部 $< 10^{-16}$），而计算代价从指数级 $O(2^{L^2})$ 骤降至多项式级 $O(L^6)$；同时，$L = 64$ 环面反周期主自旋扇区（半整数动量 $p_j = \frac{2\pi}{L}(n_j + \frac{1}{2})$，自然避开 $\beta_c$ 处 $p = 0$ 零模）的 $4\times 4$ 动量块对角化自由能在全部三个逆温度处与 Onsager 精确热力学极限一致，偏差远小于 $10^{-3}$。
+\end{solution}

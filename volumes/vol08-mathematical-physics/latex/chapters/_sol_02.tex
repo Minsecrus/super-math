@@ -1,0 +1,204 @@
+% ============================================================================
+% _sol_02.tex — 第 2 章习题全解
+% ============================================================================
+\section*{第~2 章\texorpdfstring{\quad}{ }经典可积系统：Lax 对、反散射法与孤子方程}
+
+\begin{solution}[\ref{ex:ch2-1}]
+  对任意光滑函数 $f(x)$，由 $Lf = -f'' + u f$ 及高阶 Leibniz 公式 $(uf)''' = u''' f + 3 u'' f' + 3 u' f'' + u f'''$ 得
+  \begin{align*}
+    M(Lf) &= -4\partial_x^3(-f'' + uf) + 6 u\partial_x(-f'' + uf) + 3 u'(-f'' + uf) \\
+          &= 4 f^{(5)} - 4(u''' f + 3 u'' f' + 3 u' f'' + u f''') \\
+          &\quad - 6 u f''' + 6 u(u' f + u f') - 3 u' f'' + 3 u u' f \\
+          &= 4 f^{(5)} - 10 u f''' - 15 u' f'' + (-12 u'' + 6 u^2) f' + (-4 u''' + 9 u u') f.
+  \end{align*}
+  又由 $(uf')'' = u'' f' + 2 u' f'' + u f'''$ 与 $(u' f)'' = u''' f + 2 u'' f' + u' f''$，算得
+  \begin{align*}
+    L(Mf) &= -\partial_x^2(-4 f''' + 6 u f' + 3 u' f) + u(-4 f''' + 6 u f' + 3 u' f) \\
+          &= 4 f^{(5)} - 6(u'' f' + 2 u' f'' + u f''') - 3(u''' f + 2 u'' f' + u' f'') \\
+          &\quad - 4 u f''' + 6 u^2 f' + 3 u u' f \\
+          &= 4 f^{(5)} - 10 u f''' - 15 u' f'' + (-12 u'' + 6 u^2) f' + (-3 u''' + 3 u u') f.
+  \end{align*}
+  两式相减，一至五阶导数系数全部抵消，仅余乘法算子 $[M, L]f = (6 u u_x - u_{xxx}) f$（等价地 $[L, M] = -6 u u_x + u_{xxx}$）。因 $\dot{L} f = u_t f$，Lax 方程 $\dot{L} = [M, L]$ 当且仅当 $u_t - 6 u u_x + u_{xxx} = 0$。对速降解，将方程改写为全散度形式并积分：
+  \begin{align*}
+    \frac{\dd}{\dd t}\int_\R u\,\dd x &= \int_\R \partial_x\bigl(3 u^2 - u_{xx}\bigr)\,\dd x = 0, \\
+    \frac{\dd}{\dd t}\Bigl(\frac{1}{2}\int_\R u^2\,\dd x\Bigr)
+    &= \int_\R \partial_x\Bigl(2 u^3 - u u_{xx} + \frac{1}{2} u_x^2\Bigr)\,\dd x = 0,
+  \end{align*}
+  即质量与动量均严格守恒。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch2-2}]
+  (1) \textbf{单扭结与拓扑荷}：令 $\varphi_0 \equiv 0$ 代入 \eqref{eq:ch2-sg-backlund} 得 $\partial_\xi\varphi_1 = 2 b\sin(\varphi_1/2)$、$\partial_\eta\varphi_1 = \frac{2}{b}\sin(\varphi_1/2)$。利用 $\int\frac{\dd\varphi}{2\sin(\varphi/2)} = \ln|\tan\frac{\varphi}{4}|$ 积分并合并常数得 $\tan\frac{\varphi_1}{4} = \pm\exp(b\xi + b^{-1}\eta - \delta)$。对实参数 $b > 0$，令 $v \coloneqq \frac{1 - b^2}{1 + b^2}\in(-1, 1)$（即 $b = \sqrt{\frac{1-v}{1+v}}$），则
+  \[
+    b\xi + b^{-1}\eta = \frac{b + b^{-1}}{2} x + \frac{b - b^{-1}}{2} t = \frac{x - v t}{\sqrt{1 - v^2}}.
+  \]
+  记 $x_0 \coloneqq \delta\sqrt{1 - v^2}$ 即得单扭结/反扭结解 $\varphi_1(x,t) = 4\arctan\exp\bigl(\pm\frac{x - v t - x_0}{\sqrt{1 - v^2}}\bigr)$。取正号时 $\varphi_1(-\infty, t) = 0$、$\varphi_1(+\infty, t) = 2\pi$，拓扑荷 $Q = \frac{1}{2\pi}\int_\R \varphi_{1,x}\,\dd x = +1$；取负号时 $Q = -1$。
+
+  (2) \textbf{静止呼吸子}：在 Bianchi 公式 \eqref{eq:ch2-bianchi} 中取 $\varphi_0 \equiv 0$ 与复共轭参数 $b_1 = e^{\mathrm{i}\beta}$、$b_2 = e^{-\mathrm{i}\beta}$（$0 < \beta < \frac{\pi}{2}$），记 $\omega \coloneqq \sin\beta\in(0,1)$、$\kappa \coloneqq \cos\beta = \sqrt{1-\omega^2}$。对应复相位为 $\theta_1 = b_1\xi + b_1^{-1}\eta = \kappa x + \mathrm{i}\omega t$、$\theta_2 = \overline{\theta_1} = \kappa x - \mathrm{i}\omega t$。取 $\tan\frac{\varphi_j}{4} = e^{\theta_j}$，由正切差角公式算得
+  \[
+    \tan\!\frac{\varphi_1 - \varphi_2}{4}
+    = \frac{e^{\theta_1} - e^{\theta_2}}{1 + e^{\theta_1 + \theta_2}}
+    = \frac{e^{\kappa x}(e^{\mathrm{i}\omega t} - e^{-\mathrm{i}\omega t})}{1 + e^{2\kappa x}}
+    = \mathrm{i}\frac{\sin(\omega t)}{\cosh(\kappa x)}.
+  \]
+  又 $\frac{b_1 + b_2}{b_1 - b_2} = \frac{\cos\beta}{\mathrm{i}\sin\beta} = -\mathrm{i}\frac{\kappa}{\omega}$，两因子相乘虚数单位抵消：
+  \[
+    \tan\!\frac{\varphi_{\mathrm{br}}(x,t)}{4} = \frac{\sqrt{1 - \omega^2}}{\omega}\,\frac{\sin(\omega t)}{\cosh(\sqrt{1 - \omega^2}\,x)},
+  \]
+  故 $\varphi_{\mathrm{br}}(x,t) = 4\arctan\!\bigl(\frac{\sqrt{1-\omega^2}}{\omega}\frac{\sin(\omega t)}{\cosh(\sqrt{1-\omega^2}\,x)}\bigr)$ 为空间指数局部化、时间周期 $T = 2\pi/\omega$ 的实值呼吸子解，总拓扑荷 $Q = 0$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch2-3}]
+  (1) \textbf{$2\times 2$ GLM 退化核求解}：设 $K(x,y;t) = K_1(x;t) e^{-\kappa_1 y} + K_2(x;t) e^{-\kappa_2 y}$，代入 \eqref{eq:ch2-glm} 并按 $e^{-\kappa_1 y}, e^{-\kappa_2 y}$ 比较系数得 $A(x,t)\begin{pmatrix} K_1 \\ K_2 \end{pmatrix} = -\begin{pmatrix} B_1 \\ B_2 \end{pmatrix}$，其中 $B_m \coloneqq c_m(t) e^{-\kappa_m x}$ 且
+  \[
+    A(x, t) = \begin{pmatrix}
+      1 + \dfrac{c_1(t)}{2\kappa_1} e^{-2\kappa_1 x} & \dfrac{c_1(t)}{\kappa_1 + \kappa_2} e^{-(\kappa_1 + \kappa_2)x} \\[6pt]
+      \dfrac{c_2(t)}{\kappa_1 + \kappa_2} e^{-(\kappa_1 + \kappa_2)x} & 1 + \dfrac{c_2(t)}{2\kappa_2} e^{-2\kappa_2 x}
+    \end{pmatrix}.
+  \]
+  记 $\eta_j(x,t) \coloneqq 2\kappa_j(x - 4\kappa_j^2 t) - \phi_j$（$e^{\phi_j} \coloneqq \frac{c_j(0)}{2\kappa_j} > 0$）与 $a_{12} \coloneqq \bigl(\frac{\kappa_1 - \kappa_2}{\kappa_1 + \kappa_2}\bigr)^2 \in (0, 1)$。由 $\frac{1}{4\kappa_1\kappa_2} - \frac{1}{(\kappa_1+\kappa_2)^2} = \frac{a_{12}}{4\kappa_1\kappa_2}$ 算得
+  \[
+    \det A(x, t) = 1 + e^{-\eta_1} + e^{-\eta_2} + a_{12}\,e^{-\eta_1 - \eta_2} > 1.
+  \]
+  利用 Cramer 法则与 $\partial_x A_{mn} = -B_m e^{-\kappa_n x}$：
+  \begin{align*}
+    K(x, x; t) &= K_1 e^{-\kappa_1 x} + K_2 e^{-\kappa_2 x} \\
+               &= \frac{-B_1 e^{-\kappa_1 x} A_{22} + B_2 e^{-\kappa_1 x} A_{12} + B_1 e^{-\kappa_2 x} A_{21} - B_2 e^{-\kappa_2 x} A_{11}}{\det A} \\
+               &= \frac{\partial_x \det A}{\det A},
+  \end{align*}
+  故双孤子显式解为 $u(x,t) = -2\partial_x K(x,x;t) = -2\partial_x^2\ln\det A(x,t)$。
+
+  (2) \textbf{$t\to\pm\infty$ 渐近相移}：因 $\kappa_1 > \kappa_2 > 0$，快孤子波速 $4\kappa_1^2 > 4\kappa_2^2$。
+  \begin{itemize}[leftmargin=1.4em]
+    \item \textbf{沿快孤子 $\eta_1 = O(1)$}：此时 $\eta_2 = 8\kappa_2(\kappa_1^2 - \kappa_2^2)t + O(1)$。当 $t\to -\infty$ 时 $e^{-\eta_2}\gg 1$，$\det A = e^{-\eta_2}(1 + a_{12}e^{-\eta_1} + O(e^{\eta_2}))$，故 $u \sim -2\kappa_1^2\operatorname{sech}^2\bigl(\kappa_1(x - 4\kappa_1^2 t) - \frac{\phi_1 + \ln a_{12}}{2}\bigr)$，中心轨道 $x_1^{(-)}(t) = 4\kappa_1^2 t + \frac{\phi_1 + \ln a_{12}}{2\kappa_1}$；当 $t\to +\infty$ 时 $e^{-\eta_2}\to 0$，$\det A = 1 + e^{-\eta_1} + O(e^{-\eta_2})$，中心轨道 $x_1^{(+)}(t) = 4\kappa_1^2 t + \frac{\phi_1}{2\kappa_1}$。从而快孤子保持振幅 $2\kappa_1^2$ 与速度 $4\kappa_1^2$，相移为
+    \[
+      \Delta x_1 = x_1^{(+)}(t) - x_1^{(-)}(t) = -\frac{\ln a_{12}}{2\kappa_1} = \frac{1}{\kappa_1}\ln\frac{\kappa_1 + \kappa_2}{\kappa_1 - \kappa_2} > 0.
+    \]
+    \item \textbf{沿慢孤子 $\eta_2 = O(1)$}：此时 $\eta_1 = -8\kappa_1(\kappa_1^2 - \kappa_2^2)t + O(1)$。当 $t\to -\infty$ 时 $e^{-\eta_1}\to 0$，$\det A\sim 1 + e^{-\eta_2}$，中心 $x_2^{(-)}(t) = 4\kappa_2^2 t + \frac{\phi_2}{2\kappa_2}$；当 $t\to +\infty$ 时 $e^{-\eta_1}\gg 1$，$\det A\sim e^{-\eta_1}(1 + a_{12}e^{-\eta_2})$，中心 $x_2^{(+)}(t) = 4\kappa_2^2 t + \frac{\phi_2 + \ln a_{12}}{2\kappa_2}$。故慢孤子相移为
+    \[
+      \Delta x_2 = x_2^{(+)}(t) - x_2^{(-)}(t) = \frac{\ln a_{12}}{2\kappa_2} = -\frac{1}{\kappa_2}\ln\frac{\kappa_1 + \kappa_2}{\kappa_1 - \kappa_2} < 0,
+    \]
+    且满足加权质心守恒 $\kappa_1\Delta x_1 + \kappa_2\Delta x_2 = 0$。
+  \end{itemize}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch2-4}]
+  (1) \textbf{Lax 方程验证}：由 $a_k = \frac{1}{2}e^{(q_k - q_{k+1})/2}$、$b_k = -\frac{1}{2}p_k$ 与 $\dot{q}_k = p_k$、$\dot{p}_k = 4(a_{k-1}^2 - a_k^2)$（$a_0 \equiv a_n \equiv 0$），求导得
+  \[
+    \dot{a}_k = \frac{1}{2}(p_k - p_{k+1}) a_k = a_k(b_{k+1} - b_k), \qquad
+    \dot{b}_k = -\frac{1}{2}\dot{p}_k = 2(a_k^2 - a_{k-1}^2).
+  \]
+  直接计算三对角阵交换子 $[B, L]$ 的各矩阵元（$L_{ij} = b_i\delta_{ij} + a_i\delta_{i+1,j} + a_{i-1}\delta_{i-1,j}$，$B_{ij} = a_i\delta_{i+1,j} - a_{i-1}\delta_{i-1,j}$）：
+  \begin{itemize}[leftmargin=1.4em]
+    \item 对角元：$(BL - LB)_{kk} = (a_k^2 - a_{k-1}^2) - (-a_k^2 + a_{k-1}^2) = 2(a_k^2 - a_{k-1}^2) = \dot{b}_k$；
+    \item 次对角元：$(BL - LB)_{k,k+1} = a_k b_{k+1} - b_k a_k = a_k(b_{k+1} - b_k) = \dot{a}_k$（由对称性 $(BL - LB)_{k+1,k} = \dot{a}_k$）；
+    \item 其余非对角元：$(BL - LB)_{k,k+2} = a_k a_{k+1} - a_k a_{k+1} = 0$，且 $|i-j|\ge 3$ 元显然为零。
+  \end{itemize}
+  故 Toda 正则方程精确等价于 $\dot{L} = [B, L]$。
+
+  (2) \textbf{互异特征值与守恒}：由定理~\ref{thm:ch2-lax-isospectral}(1) 知实对称阵 $L(t)$ 的谱守恒。对任一特征值 $\lambda$ 及非零特征向量 $v = (v_1, \dots, v_n)^T$，$(L - \lambda I_n) v = 0$ 给出三项递推 $a_1 v_2 = (\lambda - b_1) v_1$ 与 $a_k v_{k+1} = (\lambda - b_k) v_k - a_{k-1} v_{k-1}$（$2\le k < n$）。因 $a_k > 0$，给定 $v_1$ 即唯一决定全部 $v_2, \dots, v_n$（且 $v_1 = 0 \implies v \equiv 0$），故每个特征空间一维，$n$ 个实特征值严格互异：$\lambda_1 > \lambda_2 > \dots > \lambda_n$。
+
+  (3) \textbf{渐近速度}：考察部分和 $S_m(t) \coloneqq \sum_{k=1}^m b_k(t)$（$1\le m < n$），伸缩求和得 $\dot{S}_m = 2 a_m^2 > 0$。由等谱性 $\sum_{k=1}^n b_k^2 + 2\sum_{k=1}^{n-1} a_k^2 = \Tr(L^2) = \sum_{j=1}^n\lambda_j^2$ 恒定，故 $a_k, b_k, \dot{a}_k$ 一致有界且 $S_m(t)$ 单调有界，极限 $S_m(\pm\infty)$ 存在，于是 $\int_{-\infty}^\infty a_m(t)^2\,\dd t = \frac{1}{2}(S_m(+\infty) - S_m(-\infty)) < \infty$。结合 $(a_m^2)\dot{}$ 一致有界（Barbalat 引理），得 $\lim_{t\to\pm\infty} a_m(t) = 0$，且 $L(t) \to \diag(b_1(\pm\infty), \dots, b_n(\pm\infty))$，对角元必为 $\{\lambda_1, \dots, \lambda_n\}$ 的排列。由 $\frac{\dd}{\dd t}\ln a_k = b_{k+1} - b_k$：若 $b_{k+1}(+\infty) > b_k(+\infty)$ 则 $a_k(t)\to +\infty$ 矛盾，故 $b_1(+\infty) > \dots > b_n(+\infty)$，即 $b_k(+\infty) = \lambda_k$；对称地 $b_1(-\infty) < \dots < b_n(-\infty)$，即 $b_k(-\infty) = \lambda_{n+1-k}$。换回动量 $p_k = -2 b_k$，得 $p_k(+\infty) = -2\lambda_k$（升序）与 $p_k(-\infty) = -2\lambda_{n+1-k}$（降序）。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch2-5}]
+  (1) \textbf{相似约化}：记 $\tau \coloneqq (3t)^{1/3}$，则 $z = x/\tau$、$u = \tau^{-2} U(z)$。由 $\partial_x = \tau^{-1}\frac{\dd}{\dd z}$ 与 $\partial_t\tau = \tau^{-2}$ 得 $u_t = -\tau^{-5}(2 U + z U')$、$u u_x = \tau^{-5} U U'$、$u_{xxx} = \tau^{-5} U'''$。代入 $u_t - 6 u u_x + u_{xxx} = 0$ 并同乘 $\tau^5$ 得
+  \begin{equation}\label{eq:ch2-sol-kdv-ode}
+    U''' - 6 U U' - z U' - 2 U = 0.
+  \end{equation}
+
+  (2) \textbf{首次积分}：对 $I(z) \coloneqq (2 U + z) U'' - (U')^2 - U' - U(2 U + z)^2$ 求导并合并：
+  \begin{align*}
+    I'(z) &= (2 U' + 1) U'' + (2 U + z) U''' - (2 U' + 1) U'' \\
+          &\quad - U'(2 U + z)^2 - 2 U(2 U + z)(2 U' + 1) \\
+          &= (2 U + z)\bigl(U''' - 6 U U' - z U' - 2 U\bigr).
+  \end{align*}
+  故 $(2 U + z)$ 是 \eqref{eq:ch2-sol-kdv-ode} 的精确积分因子；将守恒常数记为 $-\alpha(\alpha + 1)$，即得
+  \begin{equation}\label{eq:ch2-sol-p34}
+    (2 U + z) U'' - (U')^2 - U' - U(2 U + z)^2 = -\alpha(\alpha + 1).
+  \end{equation}
+
+  (3) \textbf{与 $\mathrm{P_{II}}$ 的双有理等价}：若 $V$ 满足 $\mathrm{P_{II}}$：$V'' = z V + 2 V^3 + \alpha$，令 $U \coloneqq V^2 + V'$，求导并消去 $V''$ 得 $U' = 2 V(U - V^2) + z V + 2 V^3 + \alpha = (2 U + z) V + \alpha$，立得逆式 $V = \frac{U' - \alpha}{2 U + z}$。再对 $U' = (2 U + z) V + \alpha$ 求导并代入 $V' = U - V^2$、$(2 U + z) V = U' - \alpha$，得
+  \[
+    (2 U + z) U'' = (2 U' + 1)(U' - \alpha) + U(2 U + z)^2 - (U' - \alpha)^2,
+  \]
+  化简 $(2 U' + 1)(U' - \alpha) - (U' - \alpha)^2 = (U')^2 + U' - \alpha(\alpha + 1)$ 即得 \eqref{eq:ch2-sol-p34}，求导即得 \eqref{eq:ch2-sol-kdv-ode}。反之，设 $U$ 满足 \eqref{eq:ch2-sol-kdv-ode}（$2U + z \not\equiv 0$），故对某 $\alpha$ 满足 \eqref{eq:ch2-sol-p34}。定义 $V \coloneqq \frac{U' - \alpha}{2 U + z}$，求导并代入 \eqref{eq:ch2-sol-p34} 中解出的 $(2 U + z) U''$：
+  \begin{align*}
+    V' &= \frac{\bigl[(U')^2 + U' + U(2U+z)^2 - \alpha(\alpha+1)\bigr] - (U'-\alpha)(2U'+1)}{(2 U + z)^2} \\
+       &= \frac{U(2U+z)^2 - (U'-\alpha)^2}{(2 U + z)^2} = U - V^2,
+  \end{align*}
+  由此反推出 $U = V^2 + V'$；再求导得 $V'' = U' - 2 V V' = (2 U + z) V + \alpha - 2 V(U - V^2) = z V + 2 V^3 + \alpha$，精确等价于 $\mathrm{P_{II}}$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch2-6}]
+  将聚焦 NLS 方程 $\mathrm{i}\psi_t + \psi_{xx} + 2|\psi|^2\psi = 0$ 按对称二阶 Strang 顺序分裂为“半步线性色散 $\hat{\psi}\mapsto e^{-\mathrm{i}k^2\Delta t/2}\hat{\psi}$ $\to$ 整步非线性相位 $\psi\mapsto e^{2\mathrm{i}|\psi|^2\Delta t}\psi$ $\to$ 半步线性色散”。对速度 $v_1 > v_2$、振幅 $\eta_1, \eta_2 > 0$ 的两枚亮孤子 $\psi_j(x,0) = \eta_j\operatorname{sech}(\eta_j(x - x_{0j})) e^{\mathrm{i}v_j(x - x_{0j})/2}$，AKNS 离散谱为 $\lambda_j = \frac{v_j}{4} + \mathrm{i}\frac{\eta_j}{2}$，解析碰撞相移为
+  \[
+    \Delta x_1 = \frac{1}{\eta_1}\ln\frac{(v_1 - v_2)^2 + 4(\eta_1 + \eta_2)^2}{(v_1 - v_2)^2 + 4(\eta_1 - \eta_2)^2} > 0, \qquad
+    \Delta x_2 = -\frac{\eta_1}{\eta_2}\Delta x_1 < 0.
+  \]
+  完整 Python 验证代码如下：
+\begin{pythoncode}
+import numpy as np
+
+# 1D 聚焦 NLS 方程双亮孤子碰撞仿真
+L_h, N = 40.0, 1024
+x = np.linspace(-L_h, L_h, N, endpoint=False)
+dx = 2.0 * L_h / N
+k = 2.0 * np.pi * np.fft.fftfreq(N, d=dx)
+
+def bright_sol(xv, eta, v, x0):
+    return (eta / np.cosh(eta * (xv - x0))) * np.exp(0.5j * v * (xv - x0))
+
+def nls_inv(p):
+    px = np.fft.ifft(1j * k * np.fft.fft(p))
+    return (float(np.sum(np.abs(p) ** 2) * dx),
+            float(np.sum(np.imag(np.conj(p) * px)) * dx),
+            float(np.sum(np.abs(px) ** 2 - np.abs(p) ** 4) * dx))
+
+def refine_peak(arr, idx):
+    ym, y0, yp = arr[(idx - 1) % N], arr[idx], arr[(idx + 1) % N]
+    delta = 0.5 * (ym - yp) / (ym - 2.0 * y0 + yp)
+    return x[idx] + delta * dx, y0 - 0.25 * (ym - yp) * delta
+
+eta1, v1, x01 = 1.2, 2.0, -10.0
+eta2, v2, x02 = 0.8, -1.5, 10.0
+psi = bright_sol(x, eta1, v1, x01) + bright_sol(x, eta2, v2, x02)
+inv0 = nls_inv(psi)
+
+T_end, dt = 11.0, 2e-3
+n_steps = int(round(T_end / dt))
+lin_h = np.exp(-0.5j * (k ** 2) * dt)
+max_rel = [0.0, 0.0, 0.0]
+
+for step in range(1, n_steps + 1):
+    # 对称二阶 Strang 分裂步
+    psi = np.fft.ifft(np.fft.fft(psi) * lin_h)
+    psi = psi * np.exp(2.0j * (np.abs(psi) ** 2) * dt)
+    psi = np.fft.ifft(np.fft.fft(psi) * lin_h)
+    if step % 250 == 0 or step == n_steps:
+        cur = nls_inv(psi)
+        for j in range(3):
+            drift = abs(cur[j] - inv0[j]) / abs(inv0[j])
+            max_rel[j] = max(max_rel[j], drift)
+
+amp = np.abs(psi)
+i1 = int(np.argmax(np.where(x > 0.0, amp, 0.0)))
+i2 = int(np.argmax(np.where(x < 0.0, amp, 0.0)))
+x1_e, a1_e = refine_peak(amp, i1)
+x2_e, a2_e = refine_peak(amp, i2)
+
+dx1_num = (x1_e - x01) - v1 * T_end
+dx2_num = (x2_e - x02) - v2 * T_end
+ratio = (((v1 - v2) ** 2 + 4.0 * (eta1 + eta2) ** 2)
+         / ((v1 - v2) ** 2 + 4.0 * (eta1 - eta2) ** 2))
+dx1_th, dx2_th = np.log(ratio) / eta1, -np.log(ratio) / eta2
+
+assert max_rel[0] < 1e-10 and max_rel[1] < 1e-10 and max_rel[2] < 1e-4
+assert abs(a1_e - eta1) < 1e-3 and abs(a2_e - eta2) < 1e-3
+assert abs(dx1_num - dx1_th) < 1e-3 and abs(dx2_num - dx2_th) < 1e-3
+print(f"Drifts: I1={max_rel[0]:.2e}, I2={max_rel[1]:.2e}, "
+      f"I3={max_rel[2]:.2e}")
+print(f"Amps: {a1_e:.5f}, {a2_e:.5f} | dx1={dx1_num:.5f} (th {dx1_th:.5f})")
+\end{pythoncode}
+  实验结果印证：(1) 全程粒子数 $I_1$ 与动量 $I_2$ 的相对漂移处于 $10^{-12}$ 量级，能量 $I_3$ 在孤子重叠峰处最大瞬时相对偏移约为 $5.65\times 10^{-5}$（分离后回落至 $3.2\times 10^{-6}$）；(2) 碰撞后两孤子峰值振幅精确恢复至 $1.2000$ 与 $0.8000$；(3) 数值相移 $\Delta x_1 \approx +0.6539$、$\Delta x_2 \approx -0.9808$ 与解析公式吻合至 $10^{-5}$ 量级，且满足加权质心守恒 $\eta_1\Delta x_1 + \eta_2\Delta x_2 = 0$。
+\end{solution}

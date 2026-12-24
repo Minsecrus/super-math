@@ -46,10 +46,10 @@ def run(volume: int, temp: Path, chapter: int | None = None) -> int:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--volume", type=int, choices=(2, 6, 7, 9, 10), help="Run only one volume")
+    parser.add_argument("--volume", type=int, choices=(2, 6, 7, 8, 9, 10), help="Run only one volume")
     parser.add_argument("--chapter", type=int, choices=range(1, 21), metavar="N", help="Run only chapter N (1..20)")
     args = parser.parse_args()
     with TemporaryDirectory() as tmp:
-        volumes = [args.volume] if args.volume else [2, 6, 7, 9, 10]
+        volumes = [args.volume] if args.volume else [2, 6, 7, 8, 9, 10]
         passed = sum(run(v, Path(tmp), args.chapter) for v in volumes)
     print(f"{passed} examples passed")

@@ -1,0 +1,250 @@
+% ============================================================================
+% _sol_10.tex — 第 10 章习题全解
+% ============================================================================
+\section*{第~10 章\texorpdfstring{\quad}{ }点过程、行列式点过程（DPP）与随机几何}
+
+\begin{solution}[\ref{ex:ch10-1}]
+由 Slivnyak--Mecke 定理~\ref{thm:ch10-slivnyak-mecke}，齐次 Poisson 点过程 $\Phi\sim\mathrm{PPP}(\lambda\,\dd x)$ 的 Palm 分布满足 $\Prob_\Phi^0 = \Law(\Phi+\delta_0)$，即在典型点移至原点后，其余点构型 $\Phi\setminus\{0\}$ 在 $\Prob_\Phi^0$ 下与原始 $\mathrm{PPP}(\lambda\,\dd x)$ 同分布。因此对任意 $r\ge 0$，最近邻距离 $D_1$ 的生存函数恰等于半径 $r$ 闭圆盘 $B_r(0)$ 的空隙概率：$\Prob_\Phi^0(D_1 > r) = \Prob(\Phi(B_r(0)) = 0) = \exp(-\lambda\pi r^2)$。由此得分布函数 $F_{D_1}(r) = 1 - e^{-\lambda\pi r^2}$（$r\ge 0$），求导得 Rayleigh 概率密度 $f_{D_1}(r) = 2\lambda\pi r\, e^{-\lambda\pi r^2}$（$r\ge 0$）。令 $u=\lambda\pi r^2$ 计算前两阶矩：
+\begin{align*}
+  \E^0[D_1]
+  &= \int_0^\infty e^{-\lambda\pi r^2}\,\dd r = \frac{1}{2\sqrt{\lambda}}, \\
+  \E^0[D_1^2]
+  &= \int_0^\infty 2r\,e^{-\lambda\pi r^2}\,\dd r
+   = \frac{1}{\lambda\pi}\int_0^\infty e^{-u}\,\dd u = \frac{1}{\lambda\pi},
+\end{align*}
+于是方差为 $\Var^0(D_1) = \E^0[D_1^2] - (\E^0[D_1])^2 = \frac{4 - \pi}{4\pi\lambda}$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch10-2}]
+(a) 将总点数写为 $|\Phi| = \sum_{i=1}^N \mathbf{1}_{\{i\in\Phi\}}$。由定义~\ref{def:ch10-dpp}，$\Prob(i\in\Phi)=K_{ii}$，对 $i\neq j$ 有 $\Prob(i,j\in\Phi) = K_{ii}K_{jj} - |K_{ij}|^2$，故一阶矩 $\E[|\Phi|] = \sum_{i=1}^N K_{ii} = \Tr(K)$。利用 Hermitian 性 $K_{ji}=\overline{K_{ij}}$ 计算二阶矩：
+\begin{align*}
+  \E\bigl[|\Phi|^2\bigr]
+  &= \sum_{i=1}^N K_{ii} + \sum_{i\neq j}\bigl(K_{ii}K_{jj} - |K_{ij}|^2\bigr) \\
+  &= \bigl(\Tr(K)\bigr)^2 + \Tr(K) - \sum_{i,j=1}^N K_{ij}K_{ji}
+   = \bigl(\Tr(K)\bigr)^2 + \Tr\bigl(K - K^2\bigr).
+\end{align*}
+减去 $(\Tr(K))^2$ 即得 $\Var(|\Phi|) = \Tr(K(I - K)) = \sum_{j=1}^N \lambda_j(1 - \lambda_j)$，其中 $\lambda_j\in[0,1]$ 为 $K$ 的特征值（亦可对 \eqref{eq:ch10-dpp-pgf} 令 $z_1=\cdots=z_N=z$ 得 $\E[z^{|\Phi|}] = \prod_{j=1}^N (1 - \lambda_j + \lambda_j z)$ 后求导验证）。
+
+(b) 若 $K$ 为正交投影阵（特征值全为 $0$ 或 $1$，即 $K^2 = K$），则 $K(I-K)=0$，由 (a) 立得 $\Var(|\Phi|)=0$ 且 $\E[|\Phi|] = \Tr(K) = \rank(K)$。方差为零的随机变量几乎必然等于其期望，故 $\Prob(|\Phi|=\rank(K))=1$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch10-3}]
+先验证函数系 $\psi_j(z) \coloneqq \frac{z^j}{\sqrt{\pi j!}}e^{-|z|^2/2}$（$j=0,1,\dots,n-1$）在 $L^2(\C,\dd^2 z)$ 中标准正交：用极坐标 $z=re^{i\theta}$，
+\begin{align*}
+  \int_\C \psi_j(z)\overline{\psi_k(z)}\,\dd^2 z
+  &= \frac{1}{\pi\sqrt{j!\,k!}}\int_0^\infty r^{j+k+1}e^{-r^2}\,\dd r
+     \int_0^{2\pi} e^{i(j-k)\theta}\,\dd\theta \\
+  &= \frac{\delta_{jk}}{j!}\int_0^\infty 2r^{2j+1}e^{-r^2}\,\dd r
+   = \frac{\delta_{jk}}{j!}\int_0^\infty u^j e^{-u}\,\dd u
+   = \delta_{jk}.
+\end{align*}
+构造 $n\times n$ 矩阵 $M = \bigl(\psi_{a-1}(z_b)\bigr)_{a,b=1}^n$。提出第 $a$ 行公因子 $(\pi(a-1)!)^{-1/2}$ 及第 $b$ 列公因子 $e^{-|z_b|^2/2}$，余下为 Vandermonde 矩阵 $(z_b^{a-1})_{a,b=1}^n$，故
+\[
+  \det(M)
+  = \left(\prod_{j=0}^{n-1}\frac{1}{\sqrt{\pi\,j!}}\right)
+    \left(\prod_{b=1}^n e^{-|z_b|^2/2}\right)
+    \prod_{1\le j<k\le n}(z_k - z_j).
+\]
+注意到矩阵乘积 $M^* M$ 的 $(j,k)$ 元恰为
+\[
+  (M^* M)_{jk}
+  = \sum_{a=0}^{n-1}\overline{\psi_a(z_j)}\psi_a(z_k)
+  = K_n^{\mathrm{Gin}}(z_k, z_j)
+  = \overline{K_n^{\mathrm{Gin}}(z_j, z_k)},
+\]
+从而
+\begin{align*}
+  \det\bigl(K_n^{\mathrm{Gin}}(z_j,z_k)\bigr)_{j,k=1}^n
+  &= \det(M^* M) = |\det(M)|^2 \\
+  &= \frac{1}{\pi^n \prod_{j=0}^{n-1} j!}
+     \prod_{1\le j<k\le n}|z_j-z_k|^2
+     \prod_{j=1}^n e^{-|z_j|^2}.
+\end{align*}
+对上式在 $\C^n$ 上积分，反复调用引理~\ref{lem:ch10-gaudin}（从 $m=n$ 降到 $m=1$）得
+\[
+  \int_{\C^n}\det\bigl(K_n^{\mathrm{Gin}}(z_j,z_k)\bigr)_{j,k=1}^n\,\dd^2 z_1\cdots\dd^2 z_n
+  = 1\cdot 2\cdots n = n!.
+\]
+因此归一化常数必为 $Z_n = \pi^n n!\prod_{j=0}^{n-1} j!$，且对称联合概率密度精确写作 $p_n(z_1,\dots,z_n) = \frac{1}{n!}\det(K_n^{\mathrm{Gin}}(z_j,z_k))_{j,k=1}^n$。再次应用引理~\ref{lem:ch10-gaudin} 积分消去 $z_{k+1},\dots,z_n$，立得对一切 $1\le k\le n$ 有 $\rho_k(z_1,\dots,z_k) = \det(K_n^{\mathrm{Gin}}(z_i,z_j))_{i,j=1}^k$（对 $k>n$ 显然 $\rho_k\equiv 0$ 且 $\rank(K_n^{\mathrm{Gin}})=n$ 致行列式亦为零），证毕。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch10-4}]
+(a) 记窗口 $W_L \coloneqq [-L,L]^2$（面积 $4L^2$）。对任意点 $x\in\Phi$，若其 Voronoi 胞腔 $C(x,\Phi)$ 含某点 $y$ 满足 $\|y-x\|_2 > r$，则在以 $x$ 为心、张角为 $\pi/3$ 的 $6$ 个扇形中至少存在一个半径 $r$ 扇形 $S_k(x,r)$ 内不含任何 $\Phi\setminus\{x\}$ 的点（反证：若 $6$ 个扇形各含一点，则任意距 $x$ 超过 $r$ 的点 $y$ 必落在某扇形内，其到该扇形内点的距离严格小于 $\|y-x\|_2$，与 $y\in C(x,\Phi)$ 矛盾）。对每个扇形面积 $\frac{\pi}{6}r^2$ 应用 Slivnyak--Mecke 与并界，得典型胞腔外接半径 $R(C_0)$ 具高斯型尾界：
+\[
+  \Prob_\Phi^0\bigl(R(C_0) > r\bigr)
+  \le 6\exp\!\left(-\frac{\lambda\pi}{6}r^2\right).
+\]
+由此，所有与边界 $\partial W_L$ 相交的胞腔集合 $\mathcal{F}_{\partial}(L)$ 满足期望上界（令 $d(x)\coloneqq \dist(x,\partial W_L)$）：
+\begin{align*}
+  \E\bigl[|\mathcal{F}_{\partial}(L)|\bigr]
+  &= \lambda \int_{\R^2}\Prob_\Phi^0\bigl(R(C_0) \ge d(x)\bigr)\,\dd x \\
+  &\le 6\lambda \int_{\R^2} e^{-\frac{\lambda\pi}{6}d(x)^2}\,\dd x
+   = O(L),
+\end{align*}
+因距周长为 $8L$ 的边界 $\partial W_L$ 距离为 $s$ 的带状区域面积密度为 $O(L+s)$，乘以 $e^{-c s^2}$ 积分后精确为 $O(L)$。类似地，每个胞腔的顶点数 $N(x)$ 满足 $\E^0[N_0^2]<\infty$（由三点 Mecke 亦可证），故跨越 $\partial W_L$ 的边与顶点数期望亦受控于 $O(L)$。
+
+(b) 构造包含全部与 $W_L$ 相交之胞腔及其全部顶点和边的有限连通平面图 $G_L = (V_L, E_L, F_L)$（含无界外表面计入 $F_L$）。由平面 Euler 公式，$V_L - E_L + F_L = 2$。记严格落入 $W_L$ 内部的顶点数、边中点数与核点数分别为 $\widetilde{V}_L, \widetilde{E}_L, \widetilde{F}_L$，则由 (a) 可知 $|\E[V_L]-\E[\widetilde{V}_L]|$、$|\E[E_L]-\E[\widetilde{E}_L]|$ 与 $|\E[F_L]-\E[\widetilde{F}_L]|$ 均为 $O(L)$。由平稳性，$\E[\widetilde{V}_L]=4L^2\lambda_V$、$\E[\widetilde{E}_L]=4L^2\lambda_E$、$\E[\widetilde{F}_L]=4L^2\lambda$。对 $\E[V_L-E_L+F_L]=2$ 两侧同除 $4L^2$ 并令 $L\to\infty$：
+\[
+  \lambda_V - \lambda_E + \lambda
+  = \lim_{L\to\infty}\frac{2 + O(L)}{4L^2}
+  = 0.
+\]
+又因几乎必然每个 Voronoi 顶点度数为 $3$、每条边关联 $2$ 个顶点，对 $W_L$ 内部顶点-边关联双重计数（边界误差仍为 $O(L)$）得 $3\lambda_V = 2\lambda_E$。联立两式解得 $\lambda_V = 2\lambda$ 与 $\lambda_E = 3\lambda$。最后，在 Palm 测度定义下对 $W_L$ 内胞腔-边关联双重计数（每条内部边恰被 $2$ 个胞腔共享）：
+\[
+  \lambda\,\E[N_0]
+  = \lim_{L\to\infty}\frac{1}{4L^2}\E\!\left[\sum_{x\in\Phi\cap W_L} N(x)\right]
+  = 2\lambda_E = 6\lambda,
+\]
+即证 $\E[N_0]=6$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch10-5}]
+(a) \textbf{孤立点数 $I_n\xrightarrow{d}\mathrm{Poisson}(e^{-c})$}：记 $A_i \coloneqq \{\forall j\neq i,\, d_{\T^2}(X_i,X_j)>r_n\}$，则 $I_n = \sum_{i=1}^n\mathbf{1}_{A_i}$。对任意固定正整数 $k\ge 1$，其 $k$-阶阶乘矩为
+\[
+  \E[(I_n)_k]
+  = (n)_k \int_{(\T^2)^k}
+    \Bigl(1 - \operatorname{Area}\!\Bigl(\bigcup_{j=1}^k B(x_j,r_n)\Bigr)\Bigr)^{n-k}
+    \mathbf{1}_{\{\min_{a\neq b} d(x_a,x_b)>r_n\}}\,\dd x.
+\]
+将积分域按点间 $2r_n$-邻近图（距离 $\le 2r_n$ 连边）的连通分量结构拆分：
+\begin{enumerate}
+  \item \textbf{全分离情形}（$\min_{a\neq b} d(x_a,x_b) > 2r_n$）：$k$ 个圆盘两两不交，并集面积恰为 $k\pi r_n^2$，且该区域在 $(\T^2)^k$ 中的体积为 $1 - O(k^2 r_n^2) = 1 - o(1)$。其贡献为
+  \[
+    (n)_k\bigl(1-o(1)\bigr)\left(1 - \frac{k(\ln n+c)}{n}\right)^{n-k}
+    \xrightarrow{n\to\infty} e^{-kc}.
+  \]
+  \item \textbf{含重叠圆盘情形}：设 $2r_n$-邻近图有 $s_1$ 个单点团簇和 $s_2\ge 1$ 个非单点团簇（大小分别为 $m_1,\dots,m_{s_2}\ge 2$，满足 $s_1+\sum m_\ell=k$）。不同团簇间圆盘不交；对任意非单点团簇，任取其中两点（间距 $>r_n$），其两圆盘交集面积至多为间距恰为 $r_n$ 时的透镜面积 $(\frac{2}{3}-\frac{\sqrt{3}}{2\pi})\pi r_n^2$，故该团簇圆盘并集面积至少为 $(1+\delta)\pi r_n^2$，其中 $\delta \coloneqq \frac{1}{3}+\frac{\sqrt{3}}{2\pi} > 0.608$。于是总并集面积 $\ge (s_1+s_2+\delta s_2)\pi r_n^2$。同时，每个大小 $m_\ell$ 的团簇除首点外其余 $m_\ell-1$ 点须逐次落入半径 $2r_n$ 邻域内，故该类构型体积至多为 $O\bigl((r_n^2)^{k-s_1-s_2}\bigr)$。总贡献受控于
+  \[
+    O\!\left(n^k\cdot \left(\frac{\ln n}{n}\right)^{k-s_1-s_2}
+      \cdot n^{-(s_1+s_2+\delta s_2)}\right)
+    = O\bigl(n^{-\delta s_2}(\ln n)^k\bigr) \to 0.
+  \]
+\end{enumerate}
+从而对一切 $k\ge 1$ 有 $\E[(I_n)_k]\to e^{-kc}$，即 $\mathrm{Poisson}(e^{-c})$ 的全部阶乘矩，故 $I_n\xrightarrow{d}\mathrm{Poisson}(e^{-c})$。
+
+(b) \textbf{排除非孤立真连通分量}：令 $K_0\coloneqq 20$，分直径两区讨论。
+\begin{enumerate}
+  \item \textbf{小直径分量}（$|C|\ge 2$ 且 $d\coloneqq\diam(C)\le K_0 r_n$）：取实现直径的两点 $x_a,x_b\in C$（$d(x_a,x_b)=d$），建立局域直角坐标使 $x_a=(0,0)$、$x_b=(d,0)$。所有 $x\in C$ 必满足 $x\in B(x_a,d)\cap B(x_b,d)\subset [0,d]\times\R$（否则距另一端点超 $d$），且所有 $x'\in\mathcal{X}_n\setminus C$ 落在 $B(x_a,r_n)\cup B(x_b,r_n)$ 之外。
+  \begin{itemize}[leftmargin=1.4em]
+    \item 若 $0<d\le r_n/2$：禁区 $E(x_a,x_b) \coloneqq (B(x_a,r_n)\cup B(x_b,r_n))\setminus(B(x_a,d)\cap B(x_b,d))$ 不含其余 $n-2$ 个点。利用 $\frac{\dd}{\dd u}\operatorname{Area}(B(0,r_n)\cup B(ue_1,r_n)) = 2\sqrt{r_n^2-u^2/4}\ge 1.93 r_n$（$u\le r_n/2$）与 $\operatorname{Area}(B(x_a,d)\cap B(x_b,d))\le 1.23 d^2\le 0.62 dr_n$，得 $\operatorname{Area}(E(x_a,x_b))\ge \pi r_n^2 + 1.3 dr_n$。对 $\binom{n}{2}$ 对点取并界并作极坐标积分：
+    \[
+      \binom{n}{2}\int_0^{r_n/2} 2\pi d\, e^{-(n-2)(\pi r_n^2+1.3dr_n)}\,\dd d
+      = O\!\left(\frac{n}{(n r_n)^2}\right)
+      = O\!\left(\frac{1}{\ln n}\right) \to 0.
+    \]
+    \item 若 $r_n/2 < d \le K_0 r_n$：取 $C$ 中纵坐标最大点 $x_t=(x_{t,1},y_{\max})$（可能与 $x_a$ 或 $x_b$ 重合）。左半盘 $H_a^-=\{y\in B(x_a,r_n):y_1<0\}$、右半盘 $H_b^+=\{y\in B(x_b,r_n):y_1>d\}$ 以及竖带内上半盘 $H_t^+\cap\{0\le y_1\le d\}$（$H_t^+=\{y\in B(x_t,r_n):y_2>y_{\max}\}$）三者两两不交且均不含任何其他点。因 $x_{t,1}\in[0,d]$，区间 $[0,x_{t,1}]$ 与 $[x_{t,1},d]$ 至少其一长度 $\ge d/2 \ge r_n/4$，故 $H_t^+\cap\{0\le y_1\le d\}$ 面积至少为 $\frac{r_n}{4}\cdot\frac{\sqrt{15}}{4}r_n = \eta\pi r_n^2$（$\eta\coloneqq \frac{\sqrt{15}}{16\pi}>0.077$），三者总空洞面积 $\ge (1+\eta)\pi r_n^2$。对 $2$-元组（$x_t\in\{x_a,x_b\}$）与 $3$-元组（$x_t\notin\{x_a,x_b\}$）取并界：
+    \[
+      O\!\left(n^2 r_n^2 e^{-(1+\eta)\ln n} + n^3 r_n^4 e^{-(1+\eta)\ln n}\right)
+      = O\bigl(n^{-\eta}(\ln n)^2\bigr) \to 0.
+    \]
+  \end{itemize}
+  \item \textbf{大直径分离分量}：若图不连通、无孤立点且无小直径分量，则存在两个分量 $C_1,C_2$ 满足 $\diam(C_1),\diam(C_2)>K_0 r_n$。将 $\T^2$ 剖分为 $M_n\times M_n$ 网格，边长 $a_n = 1/M_n \le r_n/7$（$M_n = \lceil 7/r_n\rceil$）。令 $U^*$ 为与连通开集 $D^\circ \coloneqq \bigcup_{x\in C_1} B^\circ(x,\frac{2}{3}r_n)$ 相交的网格集合，则 $U^*$ 是 $4$-连通网格集。对任意与 $U^*$ 四邻接的外边界网格 $q\in\partial_4 U^*$，其内任一点距某 $x\in C_1$ 的距离严格小于 $\frac{2}{3}r_n+\sqrt{5}a_n < 0.99 r_n < r_n$，故 $q$ 既不含 $C_2$（乃至 $\mathcal{X}_n\setminus C_1$）也不含 $C_1$——全部 $q\in\partial_4 U^*$ 皆为空格。取含 $C_2$ 所在连通补域的最小分离边界，其必含一个 $8$-连通空格集 $\Gamma_0\subseteq\partial_4 U^*$：若 $\Gamma_0$ 绕环面不可缩，则 $|\Gamma_0|\ge M_n$；若可缩，因内外两侧分量直径均超过 $20r_n$，其周长满足 $|\Gamma_0| \ge \frac{2\cdot 20 r_n}{\sqrt{2}\,a_n} \ge 190$。每个大小为 $L$ 的 $8$-连通网格集至多有 $M_n^2\cdot 64^L$ 种（由生成树深度优先遍历界定），且全空概率 $\le e^{-L n a_n^2}$（$n a_n^2\sim \frac{\ln n}{49\pi}$）。故出现大直径分离的概率至多为
+  \[
+    \sum_{L\ge 190} M_n^2\bigl(64 e^{-n a_n^2}\bigr)^L
+    = O\!\left(n^{1 - 190/(49\pi)}\right) \to 0
+  \]
+  （因 $190/(49\pi)>1.23>1$）。
+\end{enumerate}
+综上，事件 $\{G(\mathcal{X}_n,r_n)\text{ 不连通且 }I_n=0\}$ 的概率趋于 $0$，因此 $\Prob(G(\mathcal{X}_n,r_n)\text{ 连通}) = \Prob(I_n=0) + o(1) \to \exp(-e^{-c})$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch10-6}]
+对按 $1/\sqrt{n}$ 缩放的 $n\times n$ 复 Ginibre 矩阵（$n=100$），截断 Bargmann--Fock 核给出归一化一点密度 $\frac{1}{n}\widetilde{\rho}_n(w) = \frac{1}{\pi}e^{-n|w|^2}\sum_{j=0}^{n-1}\frac{(n|w|^2)^j}{j!}$。内部 $|w|<1$ 趋于圆盘定律常数 $1/\pi\approx 0.3183$，边界 $|w|\approx 1$ 处按 $\frac{1}{2\pi}\operatorname{erfc}(\sqrt{2n}(r-1))$ 过渡，而微观间距 $s=\sqrt{n}|w_i-w_j|$ 的对相关函数满足 $g(s)=1-e^{-s^2}$。自包含验证程序如下：
+
+\begin{pythoncode}
+import numpy as np
+from scipy.special import erfc
+
+rng = np.random.default_rng(106)
+
+# 1. 采样 60 个 $100\times 100$ 缩放复 Ginibre 矩阵特征值
+n, trials = 100, 60
+all_w = np.empty((trials, n), dtype=np.complex128)
+for t in range(trials):
+    A = rng.normal(size=(n, n))
+    B = rng.normal(size=(n, n))
+    all_w[t] = np.linalg.eigvals((A + 1j * B) / np.sqrt(2.0 * n))
+
+r_all = np.abs(all_w.ravel())
+frac_in = float(np.mean(r_all <= 1.0))
+
+# 2. 在 $100\times 100$ 网格上评估截断核一点密度并验证归一化
+gn = 100
+lin = np.linspace(-1.25, 1.25, gn)
+dx = lin[1] - lin[0]
+X, Y = np.meshgrid(lin, lin, indexing='ij')
+u = n * (X ** 2 + Y ** 2)
+term = np.exp(-u)
+acc = term.copy()
+for j in range(1, n):
+    term = term * (u / j)
+    acc += term
+rho_grid = acc / np.pi
+grid_mass = float(np.sum(rho_grid) * (dx ** 2))
+assert abs(grid_mass - 1.0) < 1e-3
+
+# 3. 核对圆盘体域均匀密度与边界 erfc 剖面
+edges = np.array([0.0, 0.4, 0.7, 0.85, 0.92,
+                  0.96, 1.00, 1.04, 1.08, 1.15, 1.25])
+cnt, _ = np.histogram(r_all, bins=edges)
+s_area = np.pi * (edges[1:] ** 2 - edges[:-1] ** 2)
+emp_d = cnt / (trials * n * s_area)
+rmid = 0.5 * (edges[:-1] + edges[1:])
+erfc_d = 0.5 / np.pi * erfc(np.sqrt(2.0 * n) * (rmid - 1.0))
+bulk_err = float(np.max(np.abs(emp_d[:3] - 1.0 / np.pi)))
+edge_err = float(np.max(np.abs(emp_d[4:9] - erfc_d[4:9])))
+assert bulk_err < 0.03 and edge_err < 0.04
+assert 0.90 < frac_in < 0.98
+
+# 4. 检验体域微观对相关函数 $g(s)=1-e^{-s^2}$ 的短程排斥
+s_ed = np.linspace(0.0, 2.5, 11)
+s_acc = np.zeros(len(s_ed) - 1)
+n_core = 0
+for t in range(trials):
+    z = np.sqrt(n) * all_w[t]
+    core = z[np.abs(z) <= 0.65 * np.sqrt(n)]
+    n_core += len(core)
+    dm = np.abs(core[:, None] - z[None, :])
+    h, _ = np.histogram(dm[dm > 0.0], bins=s_ed)
+    s_acc += h
+ring = np.pi * (s_ed[1:] ** 2 - s_ed[:-1] ** 2)
+g_emp = s_acc / (n_core * (1.0 / np.pi) * ring)
+s_mid = 0.5 * (s_ed[:-1] + s_ed[1:])
+g_th = 1.0 - np.exp(-(s_mid ** 2))
+g_err = float(np.max(np.abs(g_emp - g_th)))
+assert g_emp[0] < 0.15 and g_err < 0.08
+
+print(f"Ginibre n={n} ({gn}x{gn} grid): "
+      f"in_disk={frac_in:.3f} mass={grid_mass:.4f}")
+print(f"bulk_err={bulk_err:.4f} edge_err={edge_err:.4f} "
+      f"g_err={g_err:.4f}")
+print("Edge radial profile (r: emp vs erfc):")
+for rv, ev, fv in zip(rmid[3:9], emp_d[3:9], erfc_d[3:9]):
+    bar = "*" * int(round(ev * 40))
+    print(f"  r={rv:.2f}: emp={ev:.3f} erfc={fv:.3f} |{bar}")
+print("Microscopic pair correlation g(s):")
+for sv, gv, tv in zip(s_mid[:6], g_emp[:6], g_th[:6]):
+    print(f"  s={sv:.2f}: emp={gv:.3f} th={tv:.3f}")
+\end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+Ginibre n=100 (100x100 grid): in_disk=0.962 mass=1.0000
+bulk_err=0.0025 edge_err=0.0137 g_err=0.0479
+Edge radial profile (r: emp vs erfc):
+  r=0.89: emp=0.316 erfc=0.315 |*************
+  r=0.94: emp=0.285 erfc=0.282 |***********
+  r=0.98: emp=0.195 erfc=0.209 |********
+  r=1.02: emp=0.107 erfc=0.110 |****
+  r=1.06: emp=0.033 erfc=0.037 |*
+  r=1.11: emp=0.005 erfc=0.003 |
+Microscopic pair correlation g(s):
+  s=0.12: emp=0.063 th=0.016
+  s=0.38: emp=0.144 th=0.131
+  s=0.62: emp=0.355 th=0.323
+  s=0.88: emp=0.505 th=0.535
+  s=1.12: emp=0.748 th=0.718
+  s=1.38: emp=0.835 th=0.849
+\end{verbatim}
+实验完整印证了定理~\ref{thm:ch10-classic-dpp}(2)：(1) $100\times 100$ 网格上精确截断核积分质量为 $1.0000$，体域经验密度与圆盘定律 $1/\pi\approx 0.3183$ 的最大误差仅 $0.0025$，且 $96.2\%$ 的特征值落于单位圆盘内；(2) 在边界 $|w|=1$ 附近宽 $O(n^{-1/2})=0.1$ 的过渡带内，经验径向密度由 $0.316$ 光滑跌落至 $0.005$，与 $\frac{1}{2\pi}\operatorname{erfc}(\sqrt{2n}(r-1))$ 的最大误差仅为 $0.0137$；(3) 微观对相关函数在 $s=0.12$ 处骤降至 $0.063$，随后沿 $1-e^{-s^2}$ 单调爬升至 $1$（全段最大误差 $0.0479$），直观呈现复平面特征值间的费米排斥与边缘刚性。
+\end{solution}

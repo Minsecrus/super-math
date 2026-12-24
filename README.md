@@ -8,7 +8,7 @@
 ## 阅读与下载
 
 <!-- SERIES_SUMMARY:START -->
-当前全部 11 个分卷共规划 **209 章**（其中 10 个分卷已有完稿正文，已完稿 **166 章、996 道习题与完整解答**，余 **43 章**为 TODO 蓝图骨架），详见决策记录 [`docs/adr/0001-ten-volume-v2-and-compact-typography.md`](./docs/adr/0001-ten-volume-v2-and-compact-typography.md) 与[总前言](./PREFACE.md)。
+全部 11 个分卷共 **209 章、1254 道习题与完整解答**已全部完稿，详见决策记录 [`docs/adr/0001-ten-volume-v2-and-compact-typography.md`](./docs/adr/0001-ten-volume-v2-and-compact-typography.md) 与[总前言](./PREFACE.md)。
 <!-- SERIES_SUMMARY:END -->
 
 - [含全解合订本（超级数学_含习题全解.pdf）](./超级数学_含习题全解.pdf)：适合单文件内往返查阅，点击各章“本章习题”标题可直达对应章节全解，点击解答题号可返回主书原题。
@@ -26,9 +26,9 @@
 | **第三卷** | **《超级分析学》** | 22 章 / 132 题 | 拓扑、测度与 GMT、复/调和分析、泛函谱论、动力系统、Sobolev、PDE 与微局部分析 | Python (NumPy / SciPy / JAX) | [`volumes/vol03-analysis/`](./volumes/vol03-analysis/) | 已完稿 |
 | **第四卷** | **《超级代数学》** | 22 章 / 132 题 | 多重线性、群表示、环模同调、Galois 与实闭域、交换代数、概形、李理论、同伦代数、Gröbner 与 Lean 4 | Lean 4 / SymPy | [`volumes/vol04-algebra/`](./volumes/vol04-algebra/) | 已完稿 |
 | **第五卷** | **《超级几何学》** | 22 章 / 132 题 | 光滑流形、黎曼几何、度量与辛拓扑、代数/低维拓扑、规范场、示性类、Hodge/Morse、Kähler、指标定理、Floer/Fukaya 与 NCG | Python (NumPy / SciPy) | [`volumes/vol05-geometry/`](./volumes/vol05-geometry/) | 已完稿 |
-| **第六卷** | **《超级数论》** | 9/20 章 / 54 题 | 代数/解析数论、椭圆曲线与模形式、数域算法、素性/分解/DLP、格与球填充、二次型与丢番图逼近（待补类域论/筛法/圆法/算术张量几何） | Python / SymPy / Rust / Lean 4 | [`volumes/vol06-number-theory/`](./volumes/vol06-number-theory/) | 完稿 9/20（待扩写） |
-| **第七卷** | **《超级概率统计》** | 6/19 章 / 36 题 | 测度概率、遍历与鞅论、Itô 与粗糙路径、高维集中与随机矩阵、统计推断与极小极大下界（待补大偏差/SPDE/SLE/因果/代数统计） | Python (NumPy / SciPy / JAX) | [`volumes/vol07-probability-statistics/`](./volumes/vol07-probability-statistics/) | 完稿 6/19（待扩写） |
-| **第八卷** | **《超级数学物理》** | 0/19 章 / 0 题 | 规划分析力学、流体/弹性、严格量子与统计力学、QFT/CFT、规范场、TQFT 与同调镜像对称 | Python (SciPy / JAX) | [`volumes/vol08-mathematical-physics/`](./volumes/vol08-mathematical-physics/) | 骨架待写 |
+| **第六卷** | **《超级数论》** | 20 章 / 120 题 | 代数/解析/算法/几何数论、类域论、筛法与圆法、算术几何前沿及张量渐近谱与算术张量几何 | Python / SymPy / Rust / Lean 4 | [`volumes/vol06-number-theory/`](./volumes/vol06-number-theory/) | 已完稿 |
+| **第七卷** | **《超级概率统计》** | 19 章 / 114 题 | 测度概率、鞅论与 Itô/SPDE、大偏差与渗流/SLE/KPZ/自旋玻璃、高维 RMT、因果/时序/生存/非参数贝叶斯与代数统计 | Python (NumPy / SciPy / JAX) | [`volumes/vol07-probability-statistics/`](./volumes/vol07-probability-statistics/) | 已完稿 |
+| **第八卷** | **《超级数学物理》** | 19 章 / 114 题 | 分析力学与可积系统、流体/弹性/动理学、严格量子与 KMS 统计、Gibbs/RG/QFT/CFT、规范场/TQFT 与同调镜像对称 | Python (SciPy / JAX) | [`volumes/vol08-mathematical-physics/`](./volumes/vol08-mathematical-physics/) | 已完稿 |
 | **第九卷** | **《超级计算理论》** | 20 章 / 120 题 | 解析组合、极值/概率/加性/谱图论、组合优化与博弈、自动机与可计算性、复杂度谱系、量子信息、NTT/编码/ZK/格密码与算术电路 | Rust / Python | [`volumes/vol09-computation-theory/`](./volumes/vol09-computation-theory/) | 已完稿 |
 | **第十卷** | **《超级计算数学》** | 17 章 / 102 题 | 浮点与 AD、数值线代、逼近与小波、数值 PDE 与积分、凸/非凸流形优化、控制与 RL、MCMC、最优传输与深度学习理论 | Python (NumPy / SciPy / JAX) | [`volumes/vol10-computational-math/`](./volumes/vol10-computational-math/) | 已完稿 |
 <!-- SERIES_TABLE:END -->

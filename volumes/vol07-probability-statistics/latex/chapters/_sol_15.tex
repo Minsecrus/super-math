@@ -1,0 +1,298 @@
+% ============================================================================
+% 第 15 章习题全解
+% ============================================================================
+\section*{第~15 章\texorpdfstring{\quad}{ }因果推断：潜在结果框架、结构因果图与不变预测}
+
+\begin{solution}[\ref{ex:ch15-1}]
+构造总样本量 $N=1000$ 的二元变量 $(Z,A,Y)\in\{0,1\}^3$ 列联表（分层概率 $\Prob(Z=0)=\Prob(Z=1)=0.5$）：
+\begin{itemize}
+  \item \textbf{分层 $Z=0$（共 $500$ 人）}：处理组 $A=1$ 共 $100$ 人，其中 $Y=1$ 有 $90$ 人，故 $\Prob(Y=1\mid A=1,Z=0)=0.90$；对照组 $A=0$ 共 $400$ 人，其中 $Y=1$ 有 $320$ 人，故 $\Prob(Y=1\mid A=0,Z=0)=0.80$。该层条件风险差为 $0.90 - 0.80 = +0.10$。
+  \item \textbf{分层 $Z=1$（共 $500$ 人）}：处理组 $A=1$ 共 $400$ 人，其中 $Y=1$ 有 $200$ 人，故 $\Prob(Y=1\mid A=1,Z=1)=0.50$；对照组 $A=0$ 共 $100$ 人，其中 $Y=1$ 有 $40$ 人，故 $\Prob(Y=1\mid A=0,Z=1)=0.40$。该层条件风险差亦为 $0.50 - 0.40 = +0.10$。
+\end{itemize}
+合并两层计算总体边际概率：处理组 $A=1$ 共 $500$ 人，共有 $90+200=290$ 人取得 $Y=1$，故 $\Prob(Y=1\mid A=1) = 290/500 = 0.58$；对照组 $A=0$ 共 $500$ 人，共有 $320+40=360$ 人取得 $Y=1$，故 $\Prob(Y=1\mid A=0) = 360/500 = 0.72$。总体边际风险差为 $0.58 - 0.72 = -0.14 < 0$，与两层内部的 $+0.10$ 方向严格相反，构成辛普森悖论。
+
+依据因果图的不同，同一张列联表对应截然不同的真实平均处理效应：
+\begin{enumerate}
+  \item \textbf{(a) 混杂图（$Z\to A, Z\to Y, A\to Y$）}：$Z$ 不是 $A$ 的后代且阻断唯一后门路径 $A\leftarrow Z\to Y$，满足定理~\ref{thm:ch15-caus-do-calc} 的后门准则。由后门调整公式 \eqref{eq:ch15-caus-backdoor} 得
+  \begin{align*}
+    \mathrm{ATE}
+    &= \sum_{z\in\{0,1\}} \bigl(\Prob(Y=1\mid A=1,Z=z) - \Prob(Y=1\mid A=0,Z=z)\bigr)\Prob(Z=z) \\
+    &= 0.5\times 0.10 + 0.5\times 0.10 = +0.10.
+  \end{align*}
+  处理具有净正向因果效应 $+0.10$；边际差之所以呈负值，是因为 $Z=1$（例如重症患者）更易被分配到处理组（$\Prob(Z=1\mid A=1)=0.80$ vs $\Prob(Z=1\mid A=0)=0.20$）且基础恢复率低 $0.40$，从而产生了 $-0.24$ 的混杂偏倚。
+  \item \textbf{(b) 中介图（$A\to Z\to Y, A\to Y$）}：此时 $A$ 到 $Y$ 不存在任何后门路径（空集 $\varnothing$ 即为有效后门集），而 $Z$ 是 $A$ 的后代中介变量，若对 $Z$ 分层会错误截断经由 $A\to Z\to Y$ 的间接通路。因此真实总平均处理效应恰为未调整的边际风险差：
+  \[
+    \mathrm{ATE}
+    = \Prob(Y=1\mid A=1) - \Prob(Y=1\mid A=0)
+    = 0.58 - 0.72 = -0.14.
+  \]
+  从机制分解看，尽管在固定 $Z$ 时处理的直接效应为 $+0.10$，但处理使不良中介状态 $Z=1$ 的概率净增加 $0.80 - 0.20 = 0.60$，后者又使恢复概率下降 $0.40$，导致间接负效应为 $-0.60\times 0.40 = -0.24$，总效应为 $+0.10 - 0.24 = -0.14$。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch15-2}]
+将 AIPW 影响得分拆分为处理组部分与对照组部分之差：
+\[
+  \psi_1(W;\widetilde\mu_1,\widetilde e) \coloneqq \widetilde\mu_1(X) + \frac{A\bigl(Y - \widetilde\mu_1(X)\bigr)}{\widetilde e(X)},
+  \quad
+  \psi_0(W;\widetilde\mu_0,\widetilde e) \coloneqq \widetilde\mu_0(X) + \frac{(1-A)\bigl(Y - \widetilde\mu_0(X)\bigr)}{1 - \widetilde e(X)}.
+\]
+由一致性 $AY = AY(1)$ 与条件可忽略性 $Y(1)\perp A\mid X$，先对给定 $X$ 取条件期望：
+\begin{align*}
+  \E\bigl[\psi_1(W;\widetilde\mu_1,\widetilde e) \mid X\bigr]
+  &= \widetilde\mu_1(X) + \frac{\E[A(Y(1) - \widetilde\mu_1(X))\mid X]}{\widetilde e(X)} \\
+  &= \widetilde\mu_1(X) + \frac{\E[A\mid X]\,\bigl(\E[Y(1)\mid X] - \widetilde\mu_1(X)\bigr)}{\widetilde e(X)} \\
+  &= \widetilde\mu_1(X) + \frac{e(X)}{\widetilde e(X)}\bigl(\mu_1(X) - \widetilde\mu_1(X)\bigr),
+\end{align*}
+其中用到 $\mu_1(X)=\E[Y\mid A=1,X]=\E[Y(1)\mid X]$。两端减去 $\mu_1(X)$ 并合并同类项：
+\[
+  \E\bigl[\psi_1(W;\widetilde\mu_1,\widetilde e) - \mu_1(X) \mid X\bigr]
+  = \left(1 - \frac{e(X)}{\widetilde e(X)}\right)\bigl(\widetilde\mu_1(X) - \mu_1(X)\bigr)
+  = \frac{\widetilde e(X) - e(X)}{\widetilde e(X)}\bigl(\widetilde\mu_1(X) - \mu_1(X)\bigr).
+\]
+类似地，由 $(1-A)Y = (1-A)Y(0)$、$\E[1-A\mid X]=1-e(X)$ 与 $\E[Y(0)\mid X]=\mu_0(X)$，对 $\psi_0$ 得
+\begin{align*}
+  \E\bigl[\psi_0(W;\widetilde\mu_0,\widetilde e) - \mu_0(X) \mid X\bigr]
+  &= \left(1 - \frac{1 - e(X)}{1 - \widetilde e(X)}\right)\bigl(\widetilde\mu_0(X) - \mu_0(X)\bigr) \\
+  &= -\frac{\widetilde e(X) - e(X)}{1 - \widetilde e(X)}\bigl(\widetilde\mu_0(X) - \mu_0(X)\bigr).
+\end{align*}
+因 $\tau = \E[\mu_1(X) - \mu_0(X)]$，将上述两式相减并对 $X$ 取全期望即得精确乘积恒等式 \eqref{eq:ch15-caus-dr-prod}：
+\[
+  \E\bigl[\psi_{\mathrm{AIPW}}(W;\widetilde\mu,\widetilde e)\bigr] - \tau
+  = \E\!\left[\frac{\widetilde e(X)-e(X)}{\widetilde e(X)}\bigl(\widetilde\mu_1(X)-\mu_1(X)\bigr)\right]
+    + \E\!\left[\frac{\widetilde e(X)-e(X)}{1-\widetilde e(X)}\bigl(\widetilde\mu_0(X)-\mu_0(X)\bigr)\right].
+\]
+由此立见：只要结果模型正确（$\widetilde\mu_1=\mu_1$ 且 $\widetilde\mu_0=\mu_0$ a.s.）或倾向得分模型正确（$\widetilde e = e$ a.s.），被积函数逐点为零，期望偏差严格为零；仅当两类模型同时存在系统性误设且误差在 $X$ 上相关时，乘积项期望才可能非零。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch15-3}]
+(a) 在含隐变量 $U$ 的全图 Markov 分解 $p(u,x,m,y) = p(u)\,p(x\mid u)\,p(m\mid x)\,p(y\mid m, u)$ 中，施加干预 $\mathrm{do}(X=x)$ 即删去因子 $p(x\mid u)$ 并将 $X$ 固定为 $x$，按截断因子分解 \eqref{eq:ch15-caus-trunc} 对 $(u,m)$ 求和得
+\begin{equation}\label{eq:ch15-caus-sol3-1}
+  p\bigl(y\mid\mathrm{do}(x)\bigr)
+  = \sum_m p(m\mid x) \sum_u p(y\mid m, u)\,p(u).
+\end{equation}
+核心目标是用纯观测分布表达 $\sum_u p(y\mid m, u)\,p(u)$。在观测分布中，先对任意 $(x', m)$ 计算 $p(y\mid m, x')$：利用图中 $Y\perp X\mid (M, U)$（由因子分解知 $p(y\mid m, x', u) = p(y\mid m, u)$）与 $M\perp U\mid X$（由 $p(m\mid x', u) = p(m\mid x')$ 推出 $p(u\mid m, x') = p(u\mid x')$）：
+\[
+  p(y\mid m, x')
+  = \sum_u p(y\mid m, x', u)\,p(u\mid m, x')
+  = \sum_u p(y\mid m, u)\,p(u\mid x').
+\]
+两端同乘观测边际概率 $p(x')$ 并对所有 $x'$ 求和，再利用全概率公式 $\sum_{x'} p(u\mid x')p(x') = p(u)$：
+\[
+  \sum_{x'} p(y\mid m, x')\,p(x')
+  = \sum_u p(y\mid m, u)\sum_{x'} p(u\mid x')\,p(x')
+  = \sum_u p(y\mid m, u)\,p(u).
+\]
+将此恒等式代回 \eqref{eq:ch15-caus-sol3-1}，立即得到前门调整公式
+\[
+  p\bigl(y\mid\mathrm{do}(x)\bigr)
+  = \sum_m p(m\mid x)\sum_{x'} p(y\mid m, x')\,p(x').
+\]
+
+(b) 若额外添加直接有向边 $X\to Y$，则全图因子分解中 $p(y\mid m, u)$ 变为 $p(y\mid x, m, u)$，从而干预分布变为
+\[
+  p\bigl(y\mid\mathrm{do}(x)\bigr) = \sum_m p(m\mid x)\sum_u p(y\mid x, m, u)\,p(u),
+\]
+而上述推导中 $p(y\mid m, x', u) = p(y\mid m, u)$ 的条件独立性中断：现在对 $x'$ 加权平均得到 $\sum_{x',u} p(y\mid x', m, u)\,p(u, x')$，其中 $x'$ 同时耦合了 $u$ 与直接路径 $X\to Y$，无法分离出固定为 $x$ 的 $p(y\mid x, m, u)$ 与边际 $p(u)$ 之积。事实上，此时子图 $X\to Y$ 与 $X\leftarrow U\to Y$ 构成弓形图树篱障碍（例~\ref{ex:ch15-caus-bow-simpson}），干预分布 $p(y\mid\mathrm{do}(x))$ 非参数不可识别。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch15-4}]
+(a) 因 $Z\in\{0,1\}$ 为二元随机变量，第一阶段条件期望 $\widehat A \coloneqq \E[A\mid Z]$ 必为 $Z$ 的严格仿射函数：
+\[
+  \widehat A = \alpha_0 + \alpha_1 Z,
+  \qquad
+  \alpha_0 = \E[A\mid Z=0], \quad
+  \alpha_1 = \E[A\mid Z=1] - \E[A\mid Z=0].
+\]
+由相关性条件知 $\alpha_1 \neq 0$。直接计算 2SLS 总体斜率：
+\[
+  \tau_{\mathrm{2SLS}}
+  = \frac{\Cov(\widehat A, Y)}{\Var(\widehat A)}
+  = \frac{\Cov(\alpha_0 + \alpha_1 Z, Y)}{\Var(\alpha_0 + \alpha_1 Z)}
+  = \frac{\alpha_1 \Cov(Z, Y)}{\alpha_1^2 \Var(Z)}
+  = \frac{\Cov(Z, Y)}{\alpha_1 \Var(Z)}.
+\]
+又因对任意随机变量 $W$ 与二元 $Z$（记 $q=\Prob(Z=1)\in(0,1)$），有 $\Var(Z)=q(1-q)$ 且 $\Cov(Z, W) = \E[ZW] - q\E[W] = q(1-q)\bigl(\E[W\mid Z=1] - \E[W\mid Z=0]\bigr)$，代入上式立得
+\[
+  \tau_{\mathrm{2SLS}}
+  = \frac{q(1-q)\bigl(\E[Y\mid Z=1] - \E[Y\mid Z=0]\bigr)}{\alpha_1 q(1-q)}
+  = \frac{\E[Y\mid Z=1] - \E[Y\mid Z=0]}{\E[A\mid Z=1] - \E[A\mid Z=0]}
+  = \frac{\Cov(Z, Y)}{\Cov(Z, A)}.
+\]
+再由排他限制 $Y(a,z)=Y(a)$、独立性与单调性 $A(1)-A(0) = \mathbf{1}_{\{A(1)>A(0)\}}$：
+\begin{align*}
+  \E[Y\mid Z=1] - \E[Y\mid Z=0]
+  &= \E\bigl[Y(A(1)) - Y(A(0))\bigr]
+   = \E\Bigl[\bigl(A(1)-A(0)\bigr)\bigl(Y(1)-Y(0)\bigr)\Bigr] \\
+  &= \Prob\bigl(A(1)>A(0)\bigr)\,\E\bigl[Y(1)-Y(0)\mid A(1)>A(0)\bigr],
+\end{align*}
+而分母 $\alpha_1 = \E[A(1)-A(0)] = \Prob(A(1)>A(0)) > 0$，相除即证 $\tau_{\mathrm{2SLS}} = \mathrm{LATE}$。
+
+(b) 令指示变量 $A Y$ 与 $(1-A) Y$ 分别替代上述证明中的 $Y$，利用主分层在无违逆者条件下的性质：
+\begin{itemize}
+  \item 当 $Z=1$ 时 $AY = A(1)Y(1)$，当 $Z=0$ 时 $AY = A(0)Y(1)$，故两者之差为 $\bigl(A(1)-A(0)\bigr)Y(1) = \mathbf{1}_{\{A(1)>A(0)\}} Y(1)$。取期望即得
+  \[
+    \E\bigl[Y(1)\mid A(1)>A(0)\bigr]
+    = \frac{\E[AY\mid Z=1] - \E[AY\mid Z=0]}{\E[A\mid Z=1] - \E[A\mid Z=0]}.
+  \]
+  \item 同理，$(1-A)Y$ 在 $Z=0$ 与 $Z=1$ 下之差为 $\bigl((1-A(0)) - (1-A(1))\bigr)Y(0) = \mathbf{1}_{\{A(1)>A(0)\}} Y(0)$，故
+  \[
+    \E\bigl[Y(0)\mid A(1)>A(0)\bigr]
+    = \frac{\E[(1-A)Y\mid Z=0] - \E[(1-A)Y\mid Z=1]}{\E[A\mid Z=1] - \E[A\mid Z=0]}.
+  \]
+\end{itemize}
+两式相减恰好还原 Wald 比值 \eqref{eq:ch15-caus-late}，且可由此识别依从者的两个反事实潜在均值本身。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch15-5}]
+(a) 在部分线性模型 $Y = \tau A + g(X) + \varepsilon$ 中，$\E[\varepsilon\mid A,X]=0$ 且 $\E[\varepsilon^2\mid A,X]\equiv\sigma^2$。令观测变量 $W=(X,A,Y)$ 的对数似然在局部高斯（或任意零均值二阶矩正则误差密度 $f_\varepsilon$）参数子模型 $p_{\tau, g_t}(x,a,y) = p_X(x)\,p_{A\mid X}(a\mid x)\,f_\varepsilon\bigl(y - \tau a - g_t(x)\bigr)$（其中 $g_t(x) = g_0(x) + t h(x)$，$h\in L^2(P_X)$）下关于 $(\tau, t)$ 求导。以高斯误差 $f_\varepsilon(u) \propto \exp(-u^2/(2\sigma^2))$（同方差下的最小有利子模型）为例，参数 $\tau$ 的得分函数为 $S_\tau = \frac{1}{\sigma^2} A \varepsilon$，沿方向 $h(X)$ 扰动非参数函数 $g$ 的干扰得分函数为 $S_g[h] = \frac{1}{\sigma^2} h(X) \varepsilon$，从而干扰切空间为 $\Lambda_g = \{h(X)\varepsilon : h\in L^2(P_X)\}$。
+
+将 $S_\tau$ 在 $L^2(P)$ 中向 $\Lambda_g$ 作正交投影，需寻找 $h^*(X)$ 使对一切 $h\in L^2(P_X)$ 满足
+\[
+  0 = \E\bigl[(S_\tau - S_g[h^*])\,h(X)\varepsilon\bigr]
+    = \frac{1}{\sigma^2}\E\Bigl[\bigl(A - h^*(X)\bigr) h(X)\,\E[\varepsilon^2\mid A, X]\Bigr]
+    = \E\bigl[(A - h^*(X))\,h(X)\bigr].
+\]
+唯一解恰为 $h^*(X) = \E[A\mid X] = m_0(X)$。因此有效得分函数为
+\[
+  S_{\mathrm{eff}}(W) = S_\tau - S_g[m_0] = \frac{1}{\sigma^2}\bigl(A - m_0(X)\bigr)\varepsilon = \frac{1}{\sigma^2} V\varepsilon,
+\]
+其中注意到 $\varepsilon = Y - \tau_0 A - g_0(X) = Y - \ell_0(X) - \tau_0 V$。半参数有效信息为 $I_{\mathrm{eff}} = \E[S_{\mathrm{eff}}^2] = \frac{1}{\sigma^4}\E[V^2\E[\varepsilon^2\mid A,X]] = \frac{\E[V^2]}{\sigma^2}$，故有效影响函数为
+\[
+  \phi_{\mathrm{eff}}(W)
+  = I_{\mathrm{eff}}^{-1} S_{\mathrm{eff}}(W)
+  = \frac{V\bigl(Y - \ell_0(X) - \tau_0 V\bigr)}{\E[V^2]}
+\]
+（对于一般满足 $\E[\varepsilon\mid A,X]=0$ 与同方差的半参数模型，可直接对路径泛函 $\tau(P) = \frac{\E_P[(A-m(X))(Y-\ell(X))]}{\E_P[(A-m(X))^2]}$ 求路径导数验证所得 EIF 与此式完全一致）。半参数有效方差下界为
+\[
+  V_{\mathrm{eff}} = \Var\bigl(\phi_{\mathrm{eff}}(W)\bigr) = \frac{\sigma^2}{\E[(A - m_0(X))^2]}.
+\]
+
+(b) 将 $Y - \ell(X) = \varepsilon + \tau_0 V + (\ell_0(X) - \ell(X))$ 与 $A - m(X) = V + (m_0(X) - m(X))$ 代入 Robinson 得分 $\psi(W;\tau_0,(\ell,m))$：
+\begin{align*}
+  \psi\bigl(W;\tau_0,(\ell,m)\bigr)
+  &= \Bigl(\varepsilon + \bigl(\ell_0(X)-\ell(X)\bigr) - \tau_0\bigl(m_0(X)-m(X)\bigr)\Bigr) \\
+  &\quad \times \Bigl(V + \bigl(m_0(X)-m(X)\bigr)\Bigr).
+\end{align*}
+利用 $\E[\varepsilon\mid A,X]=0$ 与 $\E[V\mid X]=0$，所有含 $\varepsilon$ 的项以及 $V$ 与仅依赖 $X$ 的函数之乘积项在取期望后全部精确消去，仅剩纯二阶项：
+\begin{equation}\label{eq:ch15-caus-sol5-bias}
+\begin{aligned}
+  \E\bigl[\psi\bigl(W;\tau_0,(\ell,m)\bigr)\bigr]
+  &= \E\Bigl[\bigl(\ell_0(X)-\ell(X)\bigr)\bigl(m_0(X)-m(X)\bigr)\Bigr] \\
+  &\quad - \tau_0\,\E\Bigl[\bigl(m_0(X)-m(X)\bigr)^2\Bigr].
+\end{aligned}
+\end{equation}
+令 $\ell = \ell_0 + r(\widetilde\ell - \ell_0)$、$m = m_0 + r(\widetilde m - m_0)$，式~\eqref{eq:ch15-caus-sol5-bias} 关于 $r$ 精确为 $O(r^2)$，因此在 $r=0$ 处 Gateaux 导数恒等于 $0$，即证 Neyman 正交性 \eqref{eq:ch15-caus-neyman-orth}。由 Cauchy--Schwarz 不等式，该二阶偏差的绝对值不超过
+\[
+  \|\ell - \ell_0\|_{L^2}\,\|m - m_0\|_{L^2} + |\tau_0|\,\|m - m_0\|_{L^2}^2.
+\]
+在 $K$-折交叉拟合 DML 展开中，需将此二阶偏差乘以 $\sqrt{n}$ 使其趋于 $0$；因此只要非参数干扰估计满足 $\|\widehat\ell^{(-k)} - \ell_0\|_{L^2} = o_{\Prob}(n^{-1/4})$ 且 $\|\widehat m^{(-k)} - m_0\|_{L^2} = o_{\Prob}(n^{-1/4})$，上述乘积与平方误差均为 $o_{\Prob}(n^{-1/2})$，从而彻底消除干扰估计正则化偏差并恢复 $\sqrt{n}$-渐近正态性。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch15-6}]
+构造 5 节点线性结构因果模型：$X_0\to X_1, X_0\to X_2$，$Y = 1.5 X_1 - 1.2 X_2 + \varepsilon_Y$（真实因果父节点集 $S^*=\{1,2\}$，噪声 $\varepsilon_Y\sim\mathcal{N}(0, 0.7^2)$ 跨环境严格不变），以及受 $Y$ 直接驱动的子节点 $X_3 = 1.2 Y + 0.4 X_1 + \varepsilon_3$。设计 4 个环境（每环境 $n_e=500$）：$e=0$ 为观测基准环境，$e=1,2,3$ 分别对 $(X_0, X_1)$、$X_2$ 与子节点 $X_3$ 施加软干预（平移均值与改变噪声尺度/系数）。
+
+对每个候选子集 $S\subseteq\{0,1,2,3\}$，以 Chow $F$-检验检验各环境回归系数与截距一致（$p_{\mathrm{Chow}}$），以池化残差跨全部 $\binom{4}{2}=6$ 对环境的两样本 Kolmogorov--Smirnov 检验（加 Bonferroni 校正得 $p_{\mathrm{KS}}$）检验残差分布一致，再用 $p_S = \min\bigl(1, 2\min(p_{\mathrm{Chow}}, p_{\mathrm{KS}})\bigr)$ 在 $\alpha=0.05$ 下判定是否拒绝 $H_{0,S}(\mathcal{E})$，取未拒绝子集之交即得 $\widehat S(\mathcal{E})$。自包含验证程序如下：
+
+\begin{pythoncode}
+import numpy as np
+from scipy import stats
+from itertools import combinations
+
+rng = np.random.default_rng(1506)
+
+# 构造 4 环境 5 节点线性 SCM: X0 影响 X1 与 X2, (X1, X2) 影响 Y, Y 影响 X3
+# 真实因果父集为 (1, 2), 真实系数 (1.5, -1.2)
+def sim_env(e, n, rng_loc):
+    if e == 0:
+        x0 = rng_loc.normal(0.0, 1.0, n)
+        x1 = 0.8 * x0 + rng_loc.normal(0.0, 1.0, n)
+        x2 = -0.6 * x0 + rng_loc.normal(0.0, 1.0, n)
+        y = 1.5 * x1 - 1.2 * x2 + rng_loc.normal(0.0, 0.7, n)
+        x3 = 1.2 * y + 0.4 * x1 + rng_loc.normal(0.0, 0.5, n)
+    elif e == 1:
+        x0 = rng_loc.normal(1.8, 1.6, n)
+        x1 = 0.8 * x0 + rng_loc.normal(-1.2, 1.8, n)
+        x2 = -0.6 * x0 + rng_loc.normal(0.0, 1.0, n)
+        y = 1.5 * x1 - 1.2 * x2 + rng_loc.normal(0.0, 0.7, n)
+        x3 = 1.2 * y + 0.4 * x1 + rng_loc.normal(0.0, 0.5, n)
+    elif e == 2:
+        x0 = rng_loc.normal(0.0, 1.0, n)
+        x1 = 0.8 * x0 + rng_loc.normal(0.0, 1.0, n)
+        x2 = -0.6 * x0 + rng_loc.normal(2.0, 2.2, n)
+        y = 1.5 * x1 - 1.2 * x2 + rng_loc.normal(0.0, 0.7, n)
+        x3 = 1.2 * y + 0.4 * x1 + rng_loc.normal(0.0, 0.5, n)
+    else:
+        x0 = rng_loc.normal(0.0, 1.0, n)
+        x1 = 0.8 * x0 + rng_loc.normal(0.0, 1.0, n)
+        x2 = -0.6 * x0 + rng_loc.normal(0.0, 1.0, n)
+        y = 1.5 * x1 - 1.2 * x2 + rng_loc.normal(0.0, 0.7, n)
+        x3 = 0.6 * y + 0.4 * x1 + rng_loc.normal(1.8, 1.1, n)
+    return np.column_stack([x0, x1, x2, x3]), y
+
+E, n_e = 4, 500
+Xs, Ys = zip(*[sim_env(e, n_e, rng) for e in range(E)])
+X_all = np.vstack(Xs)
+Y_all = np.concatenate(Ys)
+env_id = np.repeat(np.arange(E), n_e)
+
+def fit_ols(X, y):
+    D = np.column_stack([np.ones(len(y)), X])
+    b, _, _, _ = np.linalg.lstsq(D, y, rcond=None)
+    r = y - D @ b
+    return b, r, float(np.sum(r ** 2))
+
+def icp_pval(S):
+    k = len(S) + 1
+    Xs_sub = X_all[:, S] if S else np.empty((len(Y_all), 0))
+    _, r_pool, rss_p = fit_ols(Xs_sub, Y_all)
+    rss_s = sum(
+        fit_ols(Xs_sub[env_id == e], Y_all[env_id == e])[2]
+        for e in range(E)
+    )
+    df1, df2 = (E - 1) * k, len(Y_all) - E * k
+    f_val = ((rss_p - rss_s) / df1) / (rss_s / df2)
+    p_chow = float(stats.f.sf(max(f_val, 0.0), df1, df2))
+    res_e = [r_pool[env_id == e] for e in range(E)]
+    pairs = list(combinations(range(E), 2))
+    p_ks = min(
+        1.0,
+        len(pairs) * min(
+            float(stats.ks_2samp(res_e[i], res_e[j]).pvalue)
+            for i, j in pairs
+        ),
+    )
+    return min(1.0, 2.0 * min(p_chow, p_ks)), p_chow, p_ks
+
+alpha = 0.05
+acc = []
+for r in range(5):
+    for sub in combinations(range(4), r):
+        pv, pc, pk = icp_pval(list(sub))
+        if pv >= alpha:
+            acc.append(set(sub))
+            print(f"Accept S={list(sub)}: p={pv:.3f} "
+                  f"(Chow={pc:.3f}, KS={pk:.3f})")
+
+s_hat = set.intersection(*acc) if acc else set()
+b_full = fit_ols(X_all, Y_all)[0][1:]
+b_icp = fit_ols(X_all[:, sorted(s_hat)], Y_all)[0][1:]
+
+assert s_hat == {1, 2}
+assert abs(b_full[3]) > 0.20 and abs(b_full[1] - 1.5) > 0.30
+assert abs(b_icp[0] - 1.5) < 0.08 and abs(b_icp[1] + 1.2) < 0.08
+print(f"ICP parents: {sorted(s_hat)}")
+print(f"Full OLS (X0..X3): {np.round(b_full, 3)}")
+print(f"ICP OLS (X1, X2):  {np.round(b_icp, 3)}")
+\end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+Accept S=[1, 2]: p=0.545 (Chow=0.272, KS=0.776)
+Accept S=[0, 1, 2]: p=0.336 (Chow=0.168, KS=1.000)
+ICP parents: [1, 2]
+Full OLS (X0..X3): [ 0.043  1.013 -0.858  0.239]
+ICP OLS (X1, X2):  [ 1.514 -1.208]
+\end{verbatim}
+实验清晰展示了不变因果预测的识别机制：(1) 在全部 $16$ 个候选子集中，凡遗漏 $X_1$ 或 $X_2$ 的子集在环境 $1,2$ 的干预下残差均值与方差剧烈漂移，凡纳入子节点 $X_3$ 的子集则在环境 $3$ 的干预下破坏回归系数不变性，唯有真实父集 $\{1,2\}$ 及其超集 $\{0,1,2\}$（因 $X_0\perp Y\mid (X_1,X_2)$，系数为 $0$）通过检验；(2) 取交集 $\widehat S(\mathcal{E})=\{1,2\}\cap\{0,1,2\}=\{1,2\}$ 精确剔除了祖先冗余变量 $X_0$ 与强相关子节点 $X_3$，估计因果系数 $(1.514, -1.208)$ 高度贴近真值 $(1.5, -1.2)$；(3) 反观池化全变量 OLS，因 $X_3$ 与 $Y$ 高度相关而为其赋予虚假正权重 $0.239$，并将真实因果效应严重扭曲为 $(1.013, -0.858)$。
+\end{solution}

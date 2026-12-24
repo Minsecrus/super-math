@@ -1,0 +1,215 @@
+\section*{第~9 章\texorpdfstring{\quad}{ }量子多体系统、Hartree--Fock 近似与密度泛函理论（DFT）}
+
+\begin{solution}[\ref{ex:ch9-1}]
+记 $\ket{\Phi} = a_{i_1}^*\cdots a_{i_N}^*\ket{\Omega}$（占据指标集 $O \coloneqq \{i_1,\dots,i_N\}$），由 CAR 关系 \eqref{eq:ch9-ccr-car}，数算符 $n_p \coloneqq a_p^* a_p$ 满足 $n_p\ket{\Phi} = \ket{\Phi}$（$p \in O$）与 $n_p\ket{\Phi} = 0$（$p \notin O$）；对 $p \neq q \in O$ 有 $a_p^* a_q^* a_q a_p = n_p n_q$、$a_p^* a_q^* a_p a_q = -n_p n_q$。
+
+\textbf{(1) 相同行列式（$\ket{\Phi'} = \ket{\Phi}$）。}对 $\hat{O}_1 = \sum_{p,q} h_{pq} a_p^* a_q$，仅 $p = q \in O$ 保占据集不变，故 $\langle \Phi \vert \hat{O}_1 \vert \Phi \rangle = \sum_{i \in O} h_{ii}$。对 $\hat{O}_2 = \frac{1}{2}\sum_{p,q,r,s} w_{pqrs} a_p^* a_q^* a_s a_r$，须 $\{r, s\} = \{p, q\} \subset O$ 且 $p \neq q$；直接配对 $(r,s) = (p,q)$ 贡献 $+w_{pqpq}$，交换配对 $(r,s) = (q,p)$ 贡献 $-w_{pqqp}$，故
+\[
+  \langle \Phi \vert \hat{O}_2 \vert \Phi \rangle
+  = \frac{1}{2}\sum_{i, j \in O}\bigl(w_{ijij} - w_{ijji}\bigr)
+  = \frac{1}{2}\sum_{i, j \in O}\langle ij \| ij \rangle
+\]
+（$i = j$ 时相消为零，求和可无限制）。代入 $\gamma(z; z') = \sum_{i \in O}\phi_i(z)\overline{\phi_i(z')}$ 与 $\rho_\gamma(x) = \sum_\sigma\gamma(x,\sigma; x,\sigma)$，立得 $\sum_i h_{ii} = \Tr(h\gamma)$、$\frac{1}{2}\sum_{i,j} w_{ijij} = D(\rho_\gamma,\rho_\gamma)$ 及 $-\frac{1}{2}\sum_{i,j} w_{ijji} = -K[\gamma]$，严格验证 \eqref{eq:ch9-hf-func}。
+
+\textbf{(2) 相差 $1$ 个轨道（$\ket{\Phi'} = a_a^* a_i \ket{\Phi}$，$i \in O,\ a \notin O$）。}对 $\hat{O}_1$ 仅 $(p, q) = (a, i)$ 非零：$\langle \Phi' \vert \hat{O}_1 \vert \Phi \rangle = h_{ai}$。对 $\hat{O}_2$，须将 $i$ 换为 $a$ 并保留一旁观轨道 $j \in O \setminus \{i\}$；四种指标分配 $(a,j,i,j), (j,a,j,i), (a,j,j,i), (j,a,i,j)$ 利用 $w_{pqrs} = w_{qpsr}$ 与算符反对易变号合并为
+\[
+  \langle \Phi' \vert \hat{O}_2 \vert \Phi \rangle
+  = \sum_{j \in O}\bigl(w_{ajij} - w_{ajji}\bigr)
+  = \sum_{j \in O}\langle aj \| ij \rangle,
+\]
+故总单激发矩阵元恰为 Fock 矩阵元 $\langle \Phi_i^a \vert H \vert \Phi \rangle = \langle \phi_a \vert F_\gamma \vert \phi_i \rangle$（Brillouin 定理）。
+
+\textbf{(3) 相差 $2$ 个轨道（$\ket{\Phi'} = a_a^* a_b^* a_j a_i\ket{\Phi}$，$i \neq j \in O,\ a \neq b \notin O$）。}单体算符至多改 $1$ 个轨道故 $\langle \Phi' \vert \hat{O}_1 \vert \Phi \rangle = 0$；对 $\hat{O}_2$ 须 $\{p, q\} = \{a, b\}$ 且 $\{r, s\} = \{i, j\}$，四种排列化简为 $\langle \Phi' \vert \hat{O}_2 \vert \Phi \rangle = \frac{1}{2}(2w_{abij} - 2w_{abji}) = \langle ab \| ij \rangle$。
+
+\textbf{(4) 相差 $\ge 3$ 个轨道。}因 $\hat{O}_1, \hat{O}_2$ 至多激发 $1$ 或 $2$ 个粒子，故 $\langle \Phi' \vert \hat{O}_1 \vert \Phi \rangle = \langle \Phi' \vert \hat{O}_2 \vert \Phi \rangle = 0$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch9-2}]
+在周期立方箱 $[0, L]^3$ 上，自由动能 $-\frac{1}{2}\Delta$ 的正交特征基为平面波 $L^{-3/2}e^{i\mathbf{k}_{\mathbf{n}}\cdot x}\chi_\sigma$（$\mathbf{k}_{\mathbf{n}} = \frac{2\pi}{L}\mathbf{n},\ \mathbf{n} \in \Z^3,\ \sigma = 1,\dots,q$），对应单粒子能量 $\varepsilon_{\mathbf{n}} = \frac{2\pi^2}{L^2}\abs{\mathbf{n}}^2$。由 Pauli 不相容原理，基态按能量递增填满费米球 $\abs{\mathbf{n}} \le R$。球内整数格点数满足 Gauss 体积估计 $M(R) \coloneqq \#\{\mathbf{n} \in \Z^3 : \abs{\mathbf{n}} \le R\} = \frac{4\pi}{3}R^3 + O(R^2)$。由 $q M(R-1) < N \le q M(R)$ 得 $R = \bigl(\frac{3N}{4\pi q}\bigr)^{1/3}\bigl(1 + O(N^{-1/3})\bigr)$。
+
+求和计算基态总动能（不完整外球壳至多贡献 $O(R^4 L^{-2})$）：
+\begin{align*}
+  T_0(N, L)
+  &= q\frac{2\pi^2}{L^2}\sum_{\abs{\mathbf{n}} \le R}\abs{\mathbf{n}}^2 + O\!\left(\frac{R^4}{L^2}\right) \\
+  &= q\frac{2\pi^2}{L^2}\left(\frac{4\pi}{5}R^5 + O(R^4)\right)
+   = \frac{3}{10}(6\pi^2)^{2/3} q^{-2/3}\frac{N^{5/3}}{L^2}\bigl(1 + o(1)\bigr),
+\end{align*}
+其中已验算系数 $q\frac{8\pi^3}{5}\bigl(\frac{3}{4\pi q}\bigr)^{5/3} = \frac{3}{10}(6\pi^2)^{2/3}q^{-2/3}$。记体积 $V = L^3$ 与数密度 $\rho = N/V$，因 $T_0 \propto V^{-2/3}$，零温费米简并压为
+\[
+  P = -\frac{\partial T_0}{\partial V} = \frac{2}{3}\frac{T_0}{V}
+  = \frac{1}{5}(6\pi^2)^{2/3} q^{-2/3}\rho^{5/3} > 0.
+\]
+\textbf{与玻色子对照}：无相互作用玻色子可全部凝聚于最低单粒子态，周期边界条件下 $T_0^{\mathrm{bos}} = 0$（Dirichlet 边界条件下最低态 $\mathbf{n} = (1,1,1)$ 能量 $\frac{3\pi^2}{2L^2}$，故 $T_0^{\mathrm{bos}} = \frac{3\pi^2}{2}\frac{N}{L^2} \propto N L^{-2}$），远弱于费米子的 $N^{5/3}L^{-2}$。费米动量球半径 $k_F \propto \rho^{1/3}$ 导致单位体积动能正比于 $\rho^{5/3}$，这正是 Lieb--Thirring 不等式 \eqref{eq:ch9-lt-kinetic} 幂次的微观来源。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch9-3}]
+\textbf{(1) 核电荷 $Z^{7/3}$ 标度律。}作双射 $\rho(x) = Z^2\rho_1(Z^{1/3}x)$ 并令 $y = Z^{1/3}x$（$\dd x = Z^{-1}\dd y$），得 $\int \rho\,\dd x = Z\int \rho_1\,\dd y$，故 $\rho \in \mathcal{D}_{\le Z}^{\mathrm{TF}} \iff \rho_1 \in \mathcal{D}_{\le 1}^{\mathrm{TF}}$。将三项逐一代入 \eqref{eq:ch9-tf-func}：
+\begin{align*}
+  c_{\mathrm{TF}}\int\rho(x)^{5/3}\,\dd x &= Z^{10/3-1} c_{\mathrm{TF}}\int\rho_1(y)^{5/3}\,\dd y = Z^{7/3} T^{\mathrm{TF}}[\rho_1], \\
+  -\int\frac{Z}{\abs{x}}\rho(x)\,\dd x &= -Z^{1 + 1/3 + 2 - 1}\int\frac{\rho_1(y)}{\abs{y}}\,\dd y = Z^{7/3} V_{\mathrm{ne}}^{\mathrm{TF}}[\rho_1; 1], \\
+  D(\rho, \rho) &= \frac{1}{2} Z^{4 + 1/3 - 2}\iint\frac{\rho_1(y)\rho_1(y')}{\abs{y-y'}}\,\dd y\,\dd y' = Z^{7/3} D(\rho_1, \rho_1).
+\end{align*}
+因此 $\mathcal{E}^{\mathrm{TF}}_Z[\rho] = Z^{7/3}\mathcal{E}^{\mathrm{TF}}_1[\rho_1]$，取下确界立得 $E^{\mathrm{TF}}(Z) = Z^{7/3}E^{\mathrm{TF}}(1) \eqqcolon -c_0 Z^{7/3}$ 与 $\rho^{\mathrm{TF}}_Z(x) = Z^2\rho^{\mathrm{TF}}_1(Z^{1/3}x)$，特征电子云半径按 $Z^{-1/3}$ 收缩。取试探密度 $\lambda^3\rho_0(\lambda x)$（$\rho_0(y) = \frac{1}{4\pi}e^{-\abs{y}}$），当 $\lambda \to 0^+$ 时线性吸引项压倒二次动能项，故 $E^{\mathrm{TF}}(1) < 0$ 即 $c_0 > 0$。
+
+\textbf{(2) Thomas--Fermi 位力定理。}对唯一极小元 $\rho^{\mathrm{TF}}$ 施加保质量伸缩 $\rho_\lambda(x) \coloneqq \lambda^3\rho^{\mathrm{TF}}(\lambda x)$（$\lambda > 0$，$\int\rho_\lambda = Z$），变量代换 $y = \lambda x$ 给出
+\[
+  \mathcal{E}^{\mathrm{TF}}[\rho_\lambda]
+  = \lambda^2 T^{\mathrm{TF}} + \lambda\bigl(V_{\mathrm{ne}}^{\mathrm{TF}} + V_{\mathrm{ee}}^{\mathrm{TF}}\bigr).
+\]
+因 $\lambda = 1$ 为全局极小点，一阶条件 $\left.\frac{\dd}{\dd\lambda}\right|_{\lambda=1}\mathcal{E}^{\mathrm{TF}}[\rho_\lambda] = 0$ 立即给出 $2 T^{\mathrm{TF}} + V_{\mathrm{ne}}^{\mathrm{TF}} + V_{\mathrm{ee}}^{\mathrm{TF}} = 0$；结合 $E^{\mathrm{TF}} = T^{\mathrm{TF}} + V_{\mathrm{ne}}^{\mathrm{TF}} + V_{\mathrm{ee}}^{\mathrm{TF}}$ 即得 $E^{\mathrm{TF}} = -T^{\mathrm{TF}}$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch9-4}]
+令 $\bar{\omega} \coloneqq \frac{\omega_1 + \omega_2}{2} > 0$、$\delta \coloneqq \frac{\omega_1 - \omega_2}{2}$，则 $H = \bar{\omega}(a_1^* a_1 + a_2^* a_2) + \delta(a_1^* a_1 - a_2^* a_2) + g(a_1^* a_2^* + a_1 a_2)$。由 $b_1 = u a_1 + v a_2^*$、$b_2 = u a_2 + v a_1^*$（$u = \cosh\theta,\ v = \sinh\theta$）反解得 $a_1 = u b_1 - v b_2^*$、$a_2 = u b_2 - v b_1^*$，直接验证保持 CCR 且 $a_1^* a_1 - a_2^* a_2 = b_1^* b_1 - b_2^* b_2$ 不变。代入 $H$ 并用 $u^2 + v^2 = \cosh(2\theta)$、$2uv = \sinh(2\theta)$ 整理得
+\begin{align*}
+  H &= \bigl(\bar{\omega}\cosh(2\theta) - g\sinh(2\theta)\bigr)(b_1^* b_1 + b_2^* b_2 + 1) - \bar{\omega} \\
+    &\quad + \delta(b_1^* b_1 - b_2^* b_2) + \bigl(g\cosh(2\theta) - \bar{\omega}\sinh(2\theta)\bigr)(b_1^* b_2^* + b_1 b_2).
+\end{align*}
+当 $\abs{g} < \bar{\omega}$ 时，取 $\tanh(2\theta) = g/\bar{\omega}$ 消去非对角项，得 $H = \tilde{\omega}_1 b_1^* b_1 + \tilde{\omega}_2 b_2^* b_2 + E_0$，其中
+\[
+  \tilde{\omega}_{1,2} = \sqrt{\bar{\omega}^2 - g^2} \pm \delta,
+  \qquad E_0 = \sqrt{\bar{\omega}^2 - g^2} - \bar{\omega}.
+\]
+两准粒子频率均严格为正当且仅当 $\sqrt{\bar{\omega}^2 - g^2} > \abs{\delta} \iff g^2 < \bar{\omega}^2 - \delta^2 = \omega_1\omega_2 \iff \abs{g} < \sqrt{\omega_1\omega_2}$。此时唯一离散基态 $\ket{\Omega_\theta}$（$b_1\ket{\Omega_\theta} = b_2\ket{\Omega_\theta} = 0$）具精确能量 $E_0 < 0$，且平均原始玻色子数为
+\[
+  \langle \Omega_\theta \vert a_1^* a_1 + a_2^* a_2 \vert \Omega_\theta \rangle
+  = 2v^2 = \cosh(2\theta) - 1 = \frac{\bar{\omega}}{\sqrt{\bar{\omega}^2 - g^2}} - 1.
+\]
+当 $\abs{g} = \sqrt{\omega_1\omega_2}$ 时，若 $\omega_1 \neq \omega_2$ 则 $\abs{g} < \bar{\omega}$，一模频率为零、另一模为 $2\abs{\delta} > 0$，故 $H \ge -\min(\omega_1,\omega_2)$ 下有界；若 $\omega_1 = \omega_2 = \omega$ 则 $H = \omega(a_1^* \pm a_2)(a_1 \pm a_2^*) - \omega \ge -\omega$ 亦下有界。反之，若 $\abs{g} > \sqrt{\omega_1\omega_2}$，在双模相干态 $\ket{\alpha_1,\alpha_2}$ 上期望为实二次型 $\omega_1\abs{\alpha_1}^2 + \omega_2\abs{\alpha_2}^2 + 2g\operatorname{Re}(\bar{\alpha}_1\bar{\alpha}_2)$，其行列式 $\omega_1\omega_2 - g^2 < 0$，沿负特征方向令振幅趋于无穷即证 $H$ 下无界。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch9-5}]
+\textbf{(1) 凸性与弱下半连续性。}对每个固定 $v \in X^*$，$\ell_v(\rho) \coloneqq E(v) - \int_{\R^3} v\rho$ 在 $X$ 上既仿射又 $\sigma(X, X^*)$-连续。作为一族仿射弱连续泛函的逐点上确界，$F_{\mathrm{L}}(\rho) = \sup_{v \in X^*}\ell_v(\rho)$ 满足 $F_{\mathrm{L}}(t\rho_1 + (1-t)\rho_2) \le t F_{\mathrm{L}}(\rho_1) + (1-t)F_{\mathrm{L}}(\rho_2)$（凸性），且任意下水平集 $\{\rho \in X : F_{\mathrm{L}}(\rho) \le c\} = \bigcap_{v \in X^*}\{\rho : \ell_v(\rho) \le c\}$ 为弱闭集之交从而弱闭，即 $F_{\mathrm{L}}$ 关于 $\sigma(X, X^*)$ 下半连续。
+
+\textbf{(2) 质量归一化与非负性。}若 $\int_{\R^3}\rho \neq N$，取常势 $v \equiv c \in L^\infty(\R^3) \subset X^*$，因 $H(c) = H_0 + Nc$ 且 $E(0) = 0$ 得 $E(c) = Nc$，于是 $F_{\mathrm{L}}(\rho) \ge \sup_{c\in\R}\{c(N - \int\rho)\} = +\infty$。若存在正测度集 $A$ 使 $\rho|_A < 0$，取 $v_\lambda \coloneqq \lambda\mathbf{1}_A \in X^*$（$\lambda > 0$）；因 $H(v_\lambda) \ge 0$ 故 $E(v_\lambda) \ge 0$，从而 $F_{\mathrm{L}}(\rho) \ge \sup_{\lambda>0}\{\lambda\int_A\abs{\rho}\} = +\infty$。
+
+\textbf{(3) von Weizs\"acker 动能下界。}取 $v = 0$ 得 $F_{\mathrm{L}}(\rho) \ge 0$。设 $F_{\mathrm{L}}(\rho) < \infty$，由 (2) 已有 $\rho \ge 0$ 与 $\int\rho = N$。任取光滑函数 $u \ge \delta > 0$ 满足 $u - \delta \in C_c^\infty(\R^3)$，置紧支有界势 $v_u \coloneqq \frac{\Delta u}{2u} \in C_c^\infty(\R^3) \subset X^*$。对任意 $\phi \in C_c^\infty(\R^3)$ 写作 $\phi = u\eta$，利用 $\abs{\nabla(u\eta)}^2 = u^2\abs{\nabla\eta}^2 + \nabla u\cdot\nabla(u\abs{\eta}^2)$ 分部积分得基态表示恒等式：
+\[
+  \int_{\R^3}\Bigl(\frac{1}{2}\abs{\nabla\phi}^2 + \frac{\Delta u}{2u}\abs{\phi}^2\Bigr)\dd x
+  = \frac{1}{2}\int_{\R^3} u^2\abs{\nabla\eta}^2\,\dd x \ge 0.
+\]
+结合 $V_{\mathrm{ee}} \ge 0$ 知 $H(v_u) \ge 0$ 故 $E(v_u) \ge 0$，代入 \eqref{eq:ch9-flieb} 得 $F_{\mathrm{L}}(\rho) \ge -\int_{\R^3}\frac{\Delta u}{2u}\rho\,\dd x$。取非负光滑磨光核 $\eta_\varepsilon$ 记 $\rho_\varepsilon \coloneqq \rho * \eta_\varepsilon$；由 $F_{\mathrm{L}}$ 的平移不变性与凸性（Jensen 不等式），有 $F_{\mathrm{L}}(\rho_\varepsilon) \le F_{\mathrm{L}}(\rho)$。选截断函数 $\chi_R \in C_c^\infty(B_{2R})$（在 $B_R$ 上为 $1$），令 $u_{\varepsilon,\delta,R} \coloneqq \sqrt{\chi_R^2\rho_\varepsilon + \delta^2}$ 代入对 $\rho_\varepsilon$ 的下界并分部积分，依次令 $\delta \downarrow 0$、$R \to \infty$ 得
+\[
+  F_{\mathrm{L}}(\rho) \ge F_{\mathrm{L}}(\rho_\varepsilon)
+  \ge -\lim_{R\to\infty}\lim_{\delta\downarrow 0}\int_{\R^3}\frac{\Delta u_{\varepsilon,\delta,R}}{2 u_{\varepsilon,\delta,R}}\rho_\varepsilon\,\dd x
+  = \frac{1}{2}\int_{\R^3}\abs{\nabla\sqrt{\rho_\varepsilon}}^2\,\dd x.
+\]
+由此 $\{\nabla\sqrt{\rho_\varepsilon}\}$ 在 $L^2(\R^3)$ 中一致有界，配合 $\sqrt{\rho_\varepsilon} \to \sqrt{\rho}$ 于 $L^2(\R^3)$ 与范数弱下半连续性即证 $\sqrt{\rho} \in H^1(\R^3)$（即 $\rho \in \mathcal{I}_N$）且 $F_{\mathrm{L}}(\rho) \ge \frac{1}{2}\int_{\R^3}\abs{\nabla\sqrt{\rho}}^2\,\dd x$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch9-6}]
+自包含 Python（NumPy / SciPy）程序如下：在 STO-3G 基组（$\zeta = 1.24$）下同步求解 $\mathrm{H}_2$ 的 RHF 与破缺对称 UHF，二分定位 Coulson--Fischer 分岔点，并量化大键长下的离解能量与自旋污染 $\langle \hat{S}^2 \rangle = 1 - \Tr(P^\alpha S P^\beta S)$。
+\begin{pythoncode}
+import numpy as np
+from scipy.linalg import eigh
+from scipy.special import erf
+
+A0 = np.array([0.109818, 0.405771, 2.22766])
+C0 = np.array([0.444635, 0.535328, 0.154329])
+
+def boys0(t):
+    t = np.asarray(t, dtype=float)
+    out = np.ones_like(t)
+    m = t > 1e-10
+    s = np.sqrt(t[m])
+    out[m] = 0.5 * np.sqrt(np.pi) * erf(s) / s
+    return out
+
+def h2_integrals(R, zeta=1.24):
+    pos = np.array([[0.0, 0.0, 0.0], [0.0, 0.0, R]])
+    aa = np.vstack([A0, A0]) * (zeta * zeta)
+    dd = C0 * (2.0 * aa / np.pi) ** 0.75
+    p = aa[:, None, :, None] + aa[None, :, None, :]
+    q = aa[:, None, :, None] * aa[None, :, None, :] / p
+    R2 = np.sum((pos[:, None, :] - pos[None, :, :]) ** 2, axis=-1)
+    W2 = dd[:, None, :, None] * dd[None, :, None, :] * np.exp(-q * R2[:, :, None, None])
+    ov = (np.pi / p) ** 1.5
+    S = np.sum(W2 * ov, axis=(2, 3))
+    H = np.sum(W2 * q * (3.0 - 2.0 * q * R2[:, :, None, None]) * ov, axis=(2, 3))
+    Rp = (aa[:, None, :, None, None] * pos[:, None, None, None, :]
+          + aa[None, :, None, :, None] * pos[None, :, None, None, :]) / p[..., None]
+    for Rc in pos:
+        Rpc2 = np.sum((Rp - Rc) ** 2, axis=-1)
+        H -= np.sum(W2 * (2.0 * np.pi / p) * boys0(p * Rpc2), axis=(2, 3))
+    p9, W9, Rp9 = p.reshape(2, 2, 9), W2.reshape(2, 2, 9), Rp.reshape(2, 2, 9, 3)
+    ERI = np.zeros((2, 2, 2, 2))
+    for i in range(2):
+        for j in range(2):
+            for k in range(2):
+                for l in range(2):
+                    pp, qq = p9[i, j, :, None], p9[k, l, None, :]
+                    Rpq2 = np.sum((Rp9[i, j, :, None, :] - Rp9[k, l, None, :, :]) ** 2, axis=-1)
+                    pref = 2.0 * np.pi ** 2.5 / (pp * qq * np.sqrt(pp + qq))
+                    ERI[i, j, k, l] = np.sum(
+                        W9[i, j, :, None] * W9[k, l, None, :] * pref
+                        * boys0(pp * qq / (pp + qq) * Rpq2)
+                    )
+    return S, H, ERI
+
+def solve_h2(R):
+    S, Hcore, ERI = h2_integrals(R)
+    Enn = 1.0 / R
+    # RHF self-consistent field
+    P, E_rhf = np.zeros((2, 2)), 0.0
+    for _ in range(100):
+        F = Hcore + np.einsum("ls,ijls->ij", P, ERI) - 0.5 * np.einsum("ls,iljs->ij", P, ERI)
+        _, C = eigh(F, S)
+        P = 2.0 * np.outer(C[:, 0], C[:, 0])
+        E_n = 0.5 * float(np.sum(P * (Hcore + F))) + Enn
+        if abs(E_n - E_rhf) < 1e-12:
+            E_rhf = E_n
+            break
+        E_rhf = E_n
+    # UHF with broken-symmetry initial guess
+    Pa, Pb, E_uhf = np.array([[1.0, 0.0], [0.0, 0.0]]), np.array([[0.0, 0.0], [0.0, 1.0]]), 0.0
+    for it in range(300):
+        Pt = Pa + Pb
+        J = np.einsum("ls,ijls->ij", Pt, ERI)
+        Fa = Hcore + J - np.einsum("ls,iljs->ij", Pa, ERI)
+        Fb = Hcore + J - np.einsum("ls,iljs->ij", Pb, ERI)
+        _, Ca = eigh(Fa, S)
+        _, Cb = eigh(Fb, S)
+        Pa = 0.5 * Pa + 0.5 * np.outer(Ca[:, 0], Ca[:, 0])
+        Pb = 0.5 * Pb + 0.5 * np.outer(Cb[:, 0], Cb[:, 0])
+        E_n = 0.5 * float(np.sum(Pt * Hcore) + np.sum(Pa * Fa) + np.sum(Pb * Fb)) + Enn
+        if it > 10 and abs(E_n - E_uhf) < 1e-12:
+            E_uhf = E_n
+            break
+        E_uhf = E_n
+    s2 = 1.0 - float(np.trace(Pa @ S @ Pb @ S))
+    return E_rhf, E_uhf, s2
+
+# Isolated H atom energy in STO-3G (zeta=1.24)
+a = A0 * (1.24 ** 2)
+d = C0 * (2.0 * a / np.pi) ** 0.75
+p1 = a[:, None] + a[None, :]
+q1 = a[:, None] * a[None, :] / p1
+w1 = d[:, None] * d[None, :]
+Sh = float(np.sum(w1 * (np.pi / p1) ** 1.5))
+Th = float(np.sum(w1 * 3.0 * q1 * (np.pi / p1) ** 1.5))
+Vh = -float(np.sum(w1 * 2.0 * np.pi / p1))
+E_2H = 2.0 * (Th + Vh) / Sh
+
+res = {}
+for R in (1.0, 1.4, 2.0, 2.2, 2.4, 3.0, 5.0, 10.0):
+    er, eu, s2 = solve_h2(R)
+    res[R] = (er, eu, s2)
+    print(f"R={R:4.1f} | RHF={er:.6f} | UHF={eu:.6f} | <S2>={s2:.4f}")
+
+# Bisection for Coulson-Fischer bifurcation point
+lo, hi = 2.0, 2.5
+for _ in range(25):
+    mid = 0.5 * (lo + hi)
+    if solve_h2(mid)[2] > 1e-4:
+        hi = mid
+    else:
+        lo = mid
+R_cf = 0.5 * (lo + hi)
+print(f"2*E(H)={E_2H:.6f}, Coulson-Fischer R={R_cf:.4f} Bohr")
+assert 2.10 < R_cf < 2.20
+assert abs(res[1.4][0] - res[1.4][1]) < 1e-10 and res[1.4][2] < 1e-8
+assert res[10.0][0] - E_2H > 0.33
+assert abs(res[10.0][1] - E_2H) < 1e-5 and res[10.0][2] > 0.999
+\end{pythoncode}
+\textbf{数值结论}：在平衡键长 $R = 1.4$ Bohr 处，RHF 与 UHF 严格重合（$E = -1.116714$ Hartree，$\langle \hat{S}^2 \rangle = 0$）；当键长越过 Coulson--Fischer 分岔点 $R_{\mathrm{CF}} \approx 2.13$ Bohr 后，UHF 通过自旋对称性破缺将 $\alpha, \beta$ 电子分别定域于左右两氢核，至 $R = 10.0$ Bohr 精确收敛至双孤立氢原子极限 $2E_{\mathrm{STO-3G}}(\mathrm{H}) = -0.933164$ Hartree（误差 $< 10^{-6}$ Hartree），而 RHF 滞留于 $-0.595971$ Hartree，高估逾 $0.337$ Hartree；代价是 UHF 波函数退化为单重态与三重态等权混合，自旋污染 $\langle \hat{S}^2 \rangle \to 1$。
+\end{solution}

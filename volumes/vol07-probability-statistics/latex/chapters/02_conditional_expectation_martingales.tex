@@ -342,7 +342,7 @@ Doob 极大不等式表明：鞅全路径极大值的 $L^p$ 范数完全受控�
   \end{enumerate}
 \end{theorem}
 
-\begin{proof}[Hilbert 空间正交补证明骨架]
+\begin{proof}[Hilbert 空间正交补证明主干]
   记 $\mathcal{V} \coloneqq \bigl\{c + \int_0^T H_s\cdot\dd B_s \;\big|\; c \in \R,\; H \in L^2_{\mathrm{prog}}\bigr\} \subseteq L^2(\Omega, \mathcal{F}_T^B, \Prob)$。由第~3 章 It\^o 等距（定理~\ref{thm:ch21-ito-integral}）知 $\mathcal{V}$ 是 $L^2(\mathcal{F}_T^B)$ 的\textbf{闭线性子空间}（亦同时保证表示元 $H$ 的唯一性）。只需证明正交补 $\mathcal{V}^\perp = \{0\}$。任取确定性分段常值函数 $f \in L^2([0, T]; \R^d)$，其 Dol\'eans--Dade 指数 $\mathcal{E}(f)_t \coloneqq \exp\!\bigl(\int_0^t f_s\cdot\dd B_s - \frac{1}{2}\int_0^t |f_s|^2\,\dd s\bigr)$ 由 It\^o 公式满足 $\mathcal{E}(f)_T = 1 + \int_0^T \mathcal{E}(f)_s f_s\cdot\dd B_s \in \mathcal{V}$。若 $Z \in \mathcal{V}^\perp$，则对任意分划 $0 = t_0 < t_1 < \dots < t_m = T$ 与实向量 $\alpha_1, \dots, \alpha_m \in \R^d$ 均有
   \[
     \E\!\left[Z \exp\!\left(\sum_{k=1}^{m} \alpha_k \cdot (B_{t_k} - B_{t_{k-1}})\right)\right] = 0.

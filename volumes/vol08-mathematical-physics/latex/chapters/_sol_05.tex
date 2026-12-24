@@ -1,0 +1,232 @@
+\section*{第~5 章\texorpdfstring{\quad}{ }连续介质力学与弹性理论：应力张量、本构律与守恒律}
+
+\begin{solution}[\ref{ex:ch5-1}]
+  在现时构型中任取光滑物质子体 $V_t \subset \Omega_t$。由 Reynolds 输运定理及质量守恒 $\rho\,\dd v = \rho_0\,\dd V$，注意到 $\dot{x} = v$ 故 $\dot{x} \times v = 0$，角动量变化率化为 $\frac{\dd}{\dd t}\int_{V_t} x \times \rho v\,\dd v = \int_{V_t} x \times \rho\dot{v}\,\dd v$。将 $t(x, n) = \sigma(x) n$ 代入角动量平衡方程 \eqref{eq:ch5-ang-mom}，写为指标形式并对边界项施用 Gauss 散度定理：
+  \begin{align*}
+    \int_{V_t} \varepsilon_{ijk} x_j \rho(\dot{v}_k - b_k)\,\dd v
+    &= \int_{\partial V_t} \varepsilon_{ijk} x_j \sigma_{kl} n_l\,\dd a \\
+    &= \int_{V_t} \varepsilon_{ijk}\bigl(\delta_{jl}\sigma_{kl} + x_j\,\partial_{x_l}\sigma_{kl}\bigr)\,\dd v
+     = \int_{V_t} \varepsilon_{ijk}\sigma_{kj}\,\dd v + \int_{V_t} \varepsilon_{ijk} x_j (\divv_x\sigma)_k\,\dd v.
+  \end{align*}
+  由局部线动量方程 $\rho(\dot{v}_k - b_k) = (\divv_x\sigma)_k$（定理~\ref{thm:ch5-cauchy-tetrahedron}(1)），左端与右端第二项抵消，余下 $\int_{V_t} \varepsilon_{ijk}\sigma_{kj}\,\dd v = 0$。由 $V_t$ 任意性与 $\sigma$ 连续性得 $\varepsilon_{ijk}\sigma_{kj} = 0$（$i = 1, 2, 3$），即 $\sigma = \sigma^\top$。
+
+  对第一 Piola--Kirchhoff 应力 $P = J\sigma F^{-\top}$（$J = \det F > 0$），右乘 $F^\top$ 并用 $\sigma = \sigma^\top$ 得 $P F^\top = J\sigma = J\sigma^\top = (P F^\top)^\top = F P^\top$（一般 $P$ 不对称）。对第二 Piola--Kirchhoff 应力 $S \coloneqq F^{-1} P = J F^{-1}\sigma F^{-\top}$，取转置立得 $S^\top = J F^{-1}\sigma^\top F^{-\top} = S$，故 $S$ 恒对称。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch5-2}]
+  单轴均匀拉伸形变 $\varphi(X) = (\lambda X_1, \lambda^{-1/2} X_2, \lambda^{-1/2} X_3)$ 的形变梯度为 $F = \diag(\lambda, \lambda^{-1/2}, \lambda^{-1/2})$，满足 $J = \det F = 1$；相应有 $F^{-\top} = \diag(\lambda^{-1}, \lambda^{1/2}, \lambda^{1/2})$ 及 $B = F F^\top = \diag(\lambda^2, \lambda^{-1}, \lambda^{-1})$。
+
+  对不可压缩 Neo-Hookean 势能 $W(F) = \frac{\mu}{2}(\tr(F^\top F) - 3)$ 附加约束 $\det F - 1 = 0$，构造增广势能 $\widetilde{W}(F) = W(F) - p(\det F - 1)$。利用 $\frac{\partial\det F}{\partial F} = J F^{-\top} = F^{-\top}$，得
+  \[
+    P = \frac{\partial\widetilde{W}}{\partial F} = \mu F - p F^{-\top}, \qquad
+    \sigma = J^{-1} P F^\top = \mu B - p I.
+  \]
+  由此 $\sigma_{11} = \mu\lambda^2 - p$、$\sigma_{22} = \sigma_{33} = \mu\lambda^{-1} - p$，剪应力全为零。由侧面自由条件 $\sigma_{22} = \sigma_{33} = 0$ 解得静水压力 $p = \mu\lambda^{-1}$，回代得精确应力—伸长率关系：
+  \[
+    \sigma_{11}(\lambda) = \mu\bigl(\lambda^2 - \lambda^{-1}\bigr), \qquad
+    P_{11}(\lambda) = \lambda^{-1}\sigma_{11}(\lambda) = \mu\bigl(\lambda - \lambda^{-2}\bigr).
+  \]
+  令 $\lambda = 1 + \varepsilon$（$|\varepsilon| \ll 1$），展开得 $\lambda^2 - \lambda^{-1} = 3\varepsilon + O(\varepsilon^2)$ 与 $\lambda - \lambda^{-2} = 3\varepsilon + O(\varepsilon^2)$，故 $\sigma_{11}, P_{11} = 3\mu\varepsilon + O(\varepsilon^2)$，与不可压缩线性弹性（$\nu = \frac{1}{2}$）的 Young 模量 $E = 2\mu(1 + \nu) = 3\mu$ 完全吻合。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch5-3}]
+  \textbf{(1) 散度形式}：记 $F_{i\alpha} = \partial_\alpha\varphi_i$，余因子分量 $(\operatorname{cof} F)_{i\alpha} = \frac{1}{2}\sum_{j,k,\beta,\gamma}\varepsilon_{ijk}\varepsilon_{\alpha\beta\gamma}\,\partial_\beta\varphi_j\,\partial_\gamma\varphi_k$。按乘积法则展开 $\partial_\beta\bigl(\frac{1}{2}\varepsilon_{ijk}\varepsilon_{\alpha\beta\gamma}\varphi_j\partial_\gamma\varphi_k\bigr)$，因二阶偏导 $\partial_\beta\partial_\gamma\varphi_k$ 对称而 $\varepsilon_{\alpha\beta\gamma}$ 反对称，二阶导数项归零，余下即 $(\operatorname{cof} F)_{i\alpha}$：
+  \[
+    (\operatorname{cof} F)_{i\alpha} = \partial_\beta\!\left(\frac{1}{2}\varepsilon_{ijk}\varepsilon_{\alpha\beta\gamma}\,\varphi_j\,\partial_\gamma\varphi_k\right).
+  \]
+  同理对 $(\operatorname{cof} F)_{i\alpha}$ 取 $\partial_\alpha$ 得 Piola 恒等式 $\partial_\alpha(\operatorname{cof} F)_{i\alpha} = 0$。结合 Laplace 展开 $\det F = \sum_\alpha (\partial_\alpha\varphi_1)(\operatorname{cof} F)_{1\alpha}$，立得
+  \[
+    \det F = \sum_{\alpha=1}^3 \partial_\alpha\bigl(\varphi_1\,(\operatorname{cof} F)_{1\alpha}\bigr)
+    = \frac{1}{3}\operatorname{Div}_X\bigl((\operatorname{cof} F)^\top \varphi\bigr).
+  \]
+  二者在固定边界值的紧支扰动下积分不变，皆为零拉格朗日量。
+
+  \textbf{(2) 弱连续性}：设 $p > 3$ 且 $\varphi_m \rightharpoonup \varphi$ 于 $W^{1,p}(\Omega; \R^3)$，则 $\|\nabla\varphi_m\|_{L^p} \le M$。由 $|\operatorname{cof} F| \le C|F|^2$、$|\det F| \le C|F|^3$ 及 H\"older 不等式，知 $\{\operatorname{cof}\nabla\varphi_m\}$ 在自反空间 $L^{p/2}(\Omega; \R^{3\times 3})$ 中有界，$\{\det\nabla\varphi_m\}$ 在自反空间 $L^{p/3}(\Omega)$ 中有界（$p/2 > \frac{3}{2} > 1,\, p/3 > 1$），故只需证二者在 $\mathcal{D}'(\Omega)$ 中分别收敛至 $\operatorname{cof}\nabla\varphi$ 与 $\det\nabla\varphi$。
+
+  因 $p > 3$，由 Morrey--Rellich 紧嵌入（卷三·第~15 章）知 $\varphi_m \to \varphi$ 一致收敛（从而强收敛于任意 $L^r(\Omega)$）。经光滑逼近验证 (1) 的分部积分在 $W^{1,p}$ 上成立，对任意 $\eta \in C_c^\infty(\Omega)$ 有
+  \[
+    \int_\Omega (\operatorname{cof}\nabla\varphi_m)_{i\alpha}\,\eta\,\dd X
+    = -\frac{1}{2}\int_\Omega \varepsilon_{ijk}\varepsilon_{\alpha\beta\gamma}\,\varphi_{m,j}\,(\partial_\gamma\varphi_{m,k})\,\partial_\beta\eta\,\dd X.
+  \]
+  由 $\varphi_{m,j}\partial_\beta\eta \to \varphi_j\partial_\beta\eta$ 强收敛于 $L^{p'}$ 且 $\partial_\gamma\varphi_{m,k} \rightharpoonup \partial_\gamma\varphi_k$ 弱收敛于 $L^p$（亦可按卷三·第~20 章 div--curl 引理直接处理），得 $\operatorname{cof}\nabla\varphi_m \to \operatorname{cof}\nabla\varphi$ 于 $\mathcal{D}'(\Omega)$，从而弱收敛于 $L^{p/2}(\Omega; \R^{3\times 3})$。进而对行列式分部积分：
+  \[
+    \int_\Omega (\det\nabla\varphi_m)\,\eta\,\dd X
+    = -\int_\Omega \varphi_{m,1}\,(\operatorname{cof}\nabla\varphi_m)_{1\cdot}\cdot\nabla\eta\,\dd X.
+  \]
+  由 $\varphi_{m,1}\nabla\eta \to \varphi_1\nabla\eta$ 强收敛于 $L^{(p/2)'}$ 且 $(\operatorname{cof}\nabla\varphi_m)_{1\cdot} \rightharpoonup (\operatorname{cof}\nabla\varphi)_{1\cdot}$ 弱收敛于 $L^{p/2}$（或对无旋场 $\nabla\varphi_{m,1}$ 与无散场 $(\operatorname{cof}\nabla\varphi_m)_{1\cdot}$ 调用 div--curl 引理，$\frac{1}{p} + \frac{2}{p} < 1$），得 $\det\nabla\varphi_m \to \det\nabla\varphi$ 于 $\mathcal{D}'(\Omega)$，结合 $L^{p/3}$ 有界性即证 $\det\nabla\varphi_m \rightharpoonup \det\nabla\varphi$ 于 $L^{p/3}(\Omega)$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch5-4}]
+  令 $V \coloneqq \{v \in H^1(\Omega; \R^3) : v|_{\Gamma_D} = 0\}$，配 $H^1$ 范数，由迹算子连续性知 $V$ 为 Hilbert 空间。分部积分得弱形式 $a(u, v) = \ell(v)$（$\forall v \in V$），其中
+  \[
+    a(u, v) \coloneqq \int_\Omega \bigl(2\mu\,e(u):e(v) + \lambda\,(\divv u)(\divv v)\bigr)\,\dd x, \qquad
+    \ell(v) \coloneqq \int_\Omega f\cdot v\,\dd x + \int_{\Gamma_N} g\cdot v\,\dd a.
+  \]
+
+  \textbf{(1) 连续性}：由 $|e(u)| \le |\nabla u|$ 及 $|\divv u| \le \sqrt{3}|e(u)|$，Cauchy--Schwarz 不等式给出 $|a(u, v)| \le (2\mu + 3|\lambda|)\|u\|_{H^1}\|v\|_{H^1}$。记迹算子范数为 $C_{\mathrm{tr}}$，则 $|\ell(v)| \le (\|f\|_{L^2(\Omega)} + C_{\mathrm{tr}}\|g\|_{L^2(\Gamma_N)})\|v\|_{H^1}$，故 $a$ 连续、$\ell \in V^*$。
+
+  \textbf{(2) 强制性（含 $\lambda < 0$）}：作球量—偏量正交分解 $e(v) = e_{\mathrm{dev}}(v) + \frac{1}{3}(\divv v)I$（$\tr e_{\mathrm{dev}}(v) = 0$），故 $|e(v)|^2 = |e_{\mathrm{dev}}(v)|^2 + \frac{1}{3}(\divv v)^2$。代入得
+  \[
+    2\mu|e(v)|^2 + \lambda(\divv v)^2
+    = 2\mu|e_{\mathrm{dev}}(v)|^2 + (3\lambda + 2\mu)\cdot\frac{1}{3}(\divv v)^2
+    \ge \alpha_0 |e(v)|^2,
+  \]
+  其中 $\alpha_0 \coloneqq \min(2\mu,\, 3\lambda + 2\mu) > 0$（仅需 $\mu > 0$ 且 $3\lambda + 2\mu > 0$，无需 $\lambda \ge 0$）。因 $\mathcal{H}^2(\Gamma_D) > 0$ 消去全部非零刚体模态，由第二 Korn 不等式（定理~\ref{thm:ch5-korn}(3)）存在 $c_K(\Omega, \Gamma_D) > 0$ 使 $\|e(v)\|_{L^2} \ge c_K\|v\|_{H^1}$（$\forall v \in V$），于是 $a(v, v) \ge \alpha_0 c_K^2 \|v\|_{H^1}^2$。
+
+  \textbf{(3) 适定性与先验界}：由 Lax--Milgram 定理存在唯一弱解 $u \in V$。取 $v = u$ 得 $\alpha_0 c_K^2\|u\|_{H^1}^2 \le a(u, u) = \ell(u) \le (\|f\|_{L^2(\Omega)} + C_{\mathrm{tr}}\|g\|_{L^2(\Gamma_N)})\|u\|_{H^1}$，消去 $\|u\|_{H^1}$ 即得
+  \[
+    \|u\|_{H^1(\Omega)} \le \frac{1}{\alpha_0 c_K^2}\Bigl(\|f\|_{L^2(\Omega)} + C_{\mathrm{tr}}\|g\|_{L^2(\Gamma_N)}\Bigr).
+  \]
+\end{solution}
+
+\begin{solution}[\ref{ex:ch5-5}]
+  \textbf{(1)} 任取 $F_0 \in \GL^+(3)$ 与 $Q_\pi \coloneqq \diag(-1, -1, 1) \in \SO(3)$，则 $W(Q_\pi F_0) = W(F_0) < +\infty$。沿线段 $F(t) \coloneqq (1 - t)F_0 + t Q_\pi F_0 = \diag(1 - 2t, 1 - 2t, 1)F_0$（$t \in [0, \frac{1}{2})$），有 $\det F(t) = (1 - 2t)^2 \det F_0 \to 0^+$ 当 $t \to \frac{1}{2}^-$，从而 $W(F(t)) \to +\infty$。但若 $W$ 为凸函数，则 $W(F(t)) \le (1 - t)W(F_0) + t W(Q_\pi F_0) = W(F_0) < +\infty$，矛盾。
+
+  \textbf{(2)} 取 Klein 四元旋转子群
+  \[
+    G_4 \coloneqq \bigl\{I,\; \diag(1, -1, -1),\; \diag(-1, 1, -1),\; \diag(-1, -1, 1)\bigr\} \subset \SO(3).
+  \]
+  逐项相加立得 $\frac{1}{4}\sum_{Q \in G_4} Q = 0$。对任意 $F \in \R^{3\times 3}$，由 $W$ 的凸性与材质客观性 $W(Q F) = W(F)$ 得
+  \[
+    W(0) = W\!\left(\frac{1}{4}\sum_{Q \in G_4} Q F\right)
+    \le \frac{1}{4}\sum_{Q \in G_4} W(Q F) = W(F),
+  \]
+  故 $W$ 必在完全坍缩态 $F = 0$ 处取全局极小值。进一步，对任意 $0 \le t_1 < t_2$，记 $\theta \coloneqq t_1 / t_2 \in [0, 1)$，将 $t_1 F$ 写为 $(1-\theta)\cdot 0 + \theta(t_2 F)$，结合凸性与 $W(0) \le W(t_2 F)$ 得
+  \[
+    W(t_1 F) \le (1 - \theta)W(0) + \theta W(t_2 F) \le W(t_2 F),
+  \]
+  即 $t \mapsto W(t F)$ 在 $[0, \infty)$ 上单调不减。若势能要求在 $F = I$ 处严格极小（$W(F) > W(I)$，$\forall F \notin \SO(3)$），取 $F = 0 \notin \SO(3)$ 便应有 $W(0) > W(I)$，与 $W(0) \le W(I)$ 矛盾，故此类物理势能绝非全局凸函数。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch5-6}]
+  下面给出完整的 Python 验证代码，实现平面应力 P1 与二次 P2 三角形单元求解纯弯曲悬臂梁，量化细长比增大时的剪切锁死现象及 P1 加密收敛阶：
+\begin{pythoncode}
+import numpy as np
+from scipy.sparse import coo_matrix
+from scipy.sparse.linalg import spsolve
+
+
+def plane_stress_D(E, nu):
+    c = E / (1.0 - nu * nu)
+    return c * np.array([[1.0, nu, 0.0], [nu, 1.0, 0.0],
+                         [0.0, 0.0, 0.5 * (1.0 - nu)]])
+
+
+def assemble_K(n_dof, blocks):
+    rs, cs, vs = [], [], []
+    for d, Ke in blocks:
+        m = len(d)
+        rs.append(np.repeat(d, m))
+        cs.append(np.tile(d, m))
+        vs.append(Ke.ravel())
+    return coo_matrix((np.concatenate(vs),
+                       (np.concatenate(rs), np.concatenate(cs))),
+                      shape=(n_dof, n_dof)).tocsc()
+
+
+def solve_bending_p1(L, H, nx, ny, E=1e3, nu=0.3, M0=1.0):
+    xs = np.linspace(0.0, L, nx + 1)
+    ys = np.linspace(-0.5 * H, 0.5 * H, ny + 1)
+    X, Y = np.meshgrid(xs, ys, indexing="ij")
+    pts = np.column_stack([X.ravel(), Y.ravel()])
+    D, n_dof, blocks = plane_stress_D(E, nu), 2 * len(pts), []
+    for i in range(nx):
+        for j in range(ny):
+            a, b = i * (ny + 1) + j, (i + 1) * (ny + 1) + j
+            pair = (([a, b, b + 1], [a, b + 1, a + 1])
+                    if (i + j) % 2 == 0
+                    else ([a, b, a + 1], [b, b + 1, a + 1]))
+            for tri in pair:
+                x1, y1, x2, y2, x3, y3 = pts[tri].ravel()
+                a2 = (x2 - x1) * (y3 - y1) - (x3 - x1) * (y2 - y1)
+                g = np.array([[y2 - y3, x3 - x2], [y3 - y1, x1 - x3],
+                              [y1 - y2, x2 - x1]]) / a2
+                B = np.zeros((3, 6))
+                B[0, 0::2], B[1, 1::2] = g[:, 0], g[:, 1]
+                B[2, 0::2], B[2, 1::2] = g[:, 1], g[:, 0]
+                d = np.array([2 * n + k for n in tri for k in (0, 1)])
+                blocks.append((d, 0.5 * a2 * (B.T @ D @ B)))
+    K = assemble_K(n_dof, blocks)
+    I_b, f = H**3 / 12.0, np.zeros(n_dof)
+    for j in range(ny):
+        n0 = nx * (ny + 1) + j
+        y0, y1 = pts[n0, 1], pts[n0 + 1, 1]
+        s0, s1 = -M0 * y0 / I_b, -M0 * y1 / I_b
+        f[2 * n0] += (y1 - y0) * (2.0 * s0 + s1) / 6.0
+        f[2 * (n0 + 1)] += (y1 - y0) * (s0 + 2.0 * s1) / 6.0
+    fixed = [2 * j for j in range(ny + 1)] + [2 * (ny // 2) + 1]
+    free = np.setdiff1d(np.arange(n_dof), fixed)
+    u = np.zeros(n_dof)
+    u[free] = spsolve(K[free][:, free], f[free])
+    return u[2 * (nx * (ny + 1) + ny // 2) + 1], M0 * L * L / (2 * E * I_b)
+
+
+def solve_bending_p2(L, H, nx, ny, E=1e3, nu=0.3, M0=1.0):
+    mx, my = 2 * nx, 2 * ny
+    xs = np.linspace(0.0, L, mx + 1)
+    ys = np.linspace(-0.5 * H, 0.5 * H, my + 1)
+    X, Y = np.meshgrid(xs, ys, indexing="ij")
+    pts = np.column_stack([X.ravel(), Y.ravel()])
+    nid = lambda ix, iy: ix * (my + 1) + iy
+    gp = [(1 / 6, 1 / 6), (2 / 3, 1 / 6), (1 / 6, 2 / 3)]
+    D, n_dof, blocks = plane_stress_D(E, nu), 2 * len(pts), []
+    for i in range(nx):
+        for j in range(ny):
+            ix, iy = 2 * i, 2 * j
+            c = [[nid(ix + p, iy + q) for q in range(3)] for p in range(3)]
+            for tri in ([c[0][0], c[2][0], c[2][2], c[1][0], c[2][1], c[1][1]],
+                        [c[0][0], c[2][2], c[0][2], c[1][1], c[1][2], c[0][1]]):
+                xy = pts[tri[:3]]
+                J = np.column_stack([xy[1] - xy[0], xy[2] - xy[0]])
+                detJ, invJ = np.linalg.det(J), np.linalg.inv(J)
+                Ke = np.zeros((12, 12))
+                for xi, eta in gp:
+                    l1, l2, l3 = 1.0 - xi - eta, xi, eta
+                    dNr = np.array([
+                        [1 - 4 * l1, 1 - 4 * l1], [4 * l2 - 1, 0.0],
+                        [0.0, 4 * l3 - 1], [4 * (l1 - l2), -4 * l2],
+                        [4 * l3, 4 * l2], [-4 * l3, 4 * (l1 - l3)],
+                    ])
+                    dN = dNr @ invJ
+                    B = np.zeros((3, 12))
+                    B[0, 0::2], B[1, 1::2] = dN[:, 0], dN[:, 1]
+                    B[2, 0::2], B[2, 1::2] = dN[:, 1], dN[:, 0]
+                    Ke += (detJ / 6.0) * (B.T @ D @ B)
+                d = np.array([2 * n + k for n in tri for k in (0, 1)])
+                blocks.append((d, Ke))
+    K = assemble_K(n_dof, blocks)
+    I_b, f = H**3 / 12.0, np.zeros(n_dof)
+    for j in range(ny):
+        ns = (nid(mx, 2 * j), nid(mx, 2 * j + 1), nid(mx, 2 * j + 2))
+        hy = pts[ns[2], 1] - pts[ns[0], 1]
+        for s_p, sw in [(-1.0, 1 / 3), (0.0, 4 / 3), (1.0, 1 / 3)]:
+            y = 0.5 * (pts[ns[0], 1] + pts[ns[2], 1]) + 0.5 * hy * s_p
+            sig = -M0 * y / I_b
+            Ne = [0.5 * s_p * (s_p - 1), 1.0 - s_p**2, 0.5 * s_p * (s_p + 1)]
+            for idx_n, nv in zip(ns, Ne):
+                f[2 * idx_n] += 0.5 * hy * sw * sig * nv
+    fixed = [2 * nid(0, iy) for iy in range(my + 1)] + [2 * nid(0, my // 2) + 1]
+    free = np.setdiff1d(np.arange(n_dof), fixed)
+    u = np.zeros(n_dof)
+    u[free] = spsolve(K[free][:, free], f[free])
+    return u[2 * nid(mx, my // 2) + 1], M0 * L * L / (2 * E * I_b)
+
+
+if __name__ == "__main__":
+    ratios = []
+    for asp in (4.0, 10.0, 20.0):
+        v1, vex = solve_bending_p1(asp, 1.0, 8, 2)
+        v2, _ = solve_bending_p2(asp, 1.0, 4, 2)
+        ratios.append(v1 / vex)
+        err2 = abs(v2 - vex) / abs(vex)
+        assert err2 < 1e-10
+        print(f"L/H={asp:4.1f}: P1/exact={v1/vex:.4f}, P2 err={err2:.2e}")
+    assert ratios[0] > ratios[1] > ratios[2] and ratios[2] < 0.15
+    errs = [abs(v1 - vex) / abs(vex) for k in (1, 2, 4, 8)
+            for v1, vex in [solve_bending_p1(10.0, 1.0, 8 * k, 2 * k)]]
+    rate = float(np.log2(errs[-2] / errs[-1]))
+    assert errs[-1] < 0.04 and rate > 1.7
+    print(f"P1 refine errs={[round(float(e), 4) for e in errs]}, rate={rate:.2f}")
+\end{pythoncode}
+  \textbf{数值结果与机理分析}：(1) 固定粗网格 $8\times 2$ 时，随细长比 $L/H$ 由 $4 \to 10 \to 20$ 增大，P1 单元数值挠度与精确解的比值急剧坍缩（$0.6232 \to 0.3282 \to 0.1185$），在 $L/H = 20$ 时误差高达 $88.2\%$，呈现典型\term{剪切锁死}；而二次 P2 单元在 $4\times 2$ 网格上即达机器精度（相对误差 $< 10^{-10}$）。(2) 固定 $L/H = 10$ 逐级加密（$8\times 2 \to 16\times 4 \to 32\times 8 \to 64\times 16$），P1 相对误差由 $67.18\%$ 依次降至 $33.87\%$、$11.35\%$ 与 $3.10\%$，跨越锁死区后渐近收敛阶恢复至约 $1.87$（趋近二阶）。其根本原因在于：纯弯曲精确位移 $u_x = -\frac{M_0}{EI} x y$、$u_y = \frac{M_0}{2EI}(x^2 + \nu y^2)$ 为二次多项式且满足零剪应变 $\gamma_{xy} \equiv 0$；P1 单元常应变空间无法在表征线性弯曲曲率的同时保持 $\gamma_{xy} = 0$，致使寄生剪应变能按 $(L/H)^2 / n_x^2$ 主导总刚度，而 P2 二次空间精确包含该位移场，从而彻底消除锁死。
+\end{solution}

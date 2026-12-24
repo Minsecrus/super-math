@@ -1,0 +1,293 @@
+\section*{第~15 章\texorpdfstring{\quad}{ }二维共形场论（CFT）、Virasoro 表示与顶点算子代数（VOA）}
+
+\begin{solution}[\ref{ex:ch15-1}]
+对全纯准主场 $\phi_i(z_i)$（权 $h_i$），全局 M\"obius 生成元 $L_{-1}, L_0, L_1$ 对应的无穷小变换为 $\varepsilon(z) = 1, z, z^2$，由式~\eqref{eq:ch15-ward}（要求 $T(z) = O(z^{-4})$ 在 $z \to \infty$ 处正则，故无围道边界项）给出三条线性偏微分方程：
+\begin{align*}
+  \sum_{i=1}^n \partial_{z_i} G_n &= 0, \qquad
+  \sum_{i=1}^n \bigl(z_i \partial_{z_i} + h_i\bigr) G_n = 0, \\
+  \sum_{i=1}^n \bigl(z_i^2 \partial_{z_i} + 2h_i z_i\bigr) G_n &= 0.
+\end{align*}
+
+\textbf{一、二点函数（$n = 2$）。}平移不变性表明 $G_2(z_1, z_2) = f(z_{12})$（$z_{12} = z_1 - z_2$）。伸缩方程化为 $z_{12} f'(z_{12}) + (h_1 + h_2)f(z_{12}) = 0$，解得 $f(z_{12}) = d_{12} z_{12}^{-(h_1+h_2)}$。代入特殊共形方程：
+\[
+  \bigl[(z_1^2 - z_2^2) f'(z_{12}) + 2(h_1 z_1 + h_2 z_2) f(z_{12})\bigr]
+  = (h_1 - h_2) z_{12}\,f(z_{12}) = 0.
+\]
+因而当 $h_1 \neq h_2$ 时必有 $d_{12} = 0$，即 $G_2(z_1, z_2) = \delta_{h_1, h_2}\,d_{12}\,z_{12}^{-2h_1}$。
+
+\textbf{二、三点函数（$n = 3$）。}由平移不变性，记 $G_3 = F(z_{12}, z_{23}, z_{13})$。设齐次幂次拟设 $G_3 = C_{123}\,z_{12}^{-\alpha} z_{23}^{-\beta} z_{13}^{-\gamma}$。代入伸缩方程得 $\alpha + \beta + \gamma = h_1 + h_2 + h_3$。再代入特殊共形方程，利用 $(z_i^2 \partial_{z_i} + z_j^2 \partial_{z_j}) z_{ij}^{-a} = -a(z_i + z_j)z_{ij}^{-a}$ 整理得
+\[
+  (2h_1 - \alpha - \gamma)z_1 + (2h_2 - \alpha - \beta)z_2 + (2h_3 - \beta - \gamma)z_3 = 0.
+\]
+由于 $z_1, z_2, z_3$ 独立，三个系数全为零，唯一解出 $\alpha = h_1 + h_2 - h_3$、$\beta = h_2 + h_3 - h_1$、$\gamma = h_1 + h_3 - h_2$。又因 M\"obius 群 $\mathrm{PSL}_2(\C)$ 在 $\widehat{\C}$ 的有序三元组上严可迁，任意解与该幂次因子的比值必为常数 $C_{123}$。
+
+\textbf{三、四点函数（$n = 4$）。}由于 $\dim_\C \mathrm{PSL}_2(\C) = 3$，任意四个互异点总能由唯一 M\"obius 变换映至 $(\eta, 0, \infty, 1)$，其中交比 $\eta \coloneqq \frac{z_{12}z_{34}}{z_{13}z_{24}}$ 是唯一的独立 M\"obius 不变量。选取任意满足 $\sum_{j \neq i} \mu_{ij} = 2h_i$（$\mu_{ij} = \mu_{ji}$）的幂次组合（例如 $\mu_{ij} = \frac{1}{3}\sum_k h_k - h_i - h_j$ 的负值，或全同权时的 $(z_{13}z_{24})^{-2h}$），其与任意仅依赖 $\eta$ 的函数 $g(\eta)$ 的乘积皆满足全部三条全局 Ward 方程，故全球共形对称性仅能把四点函数锁定至待定单变量函数 $g(\eta)$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch15-2}]
+\textbf{一、$\widehat{\fsu}(2)_k$ 的 Sugawara 中心荷与共形权。}对 $\fg = \fsu(2)_\C = \fsl_2(\C)$，有 $\dim\fg = 3$、对偶 Coxeter 数 $h^\vee = 2$。代入定理~\ref{thm:ch15-sugawara} 的式~\eqref{eq:ch15-sugawara-c} 得
+\[
+  c(k) = \frac{k \cdot 3}{k + 2} = \frac{3k}{k + 2}.
+\]
+对自旋 $j$ 不可约表示（最高权 $\lambda = 2j\omega_1$，维数 $2j + 1$），在归一化基 $H, E, F$（$(H\mid H) = 2$，$(E\mid F) = 1$）下二次 Casimir 算子为 $C_2 = \frac{1}{2}H^2 + EF + FE = \frac{1}{2}H^2 + H + 2FE$。作用于最高权态 $\ket{j}$（$H\ket{j} = 2j\ket{j}$，$E\ket{j} = 0$）得 $C_2(j) = 2j^2 + 2j = 2j(j+1)$。因此由定理~\ref{thm:ch15-sugawara}(3) 得
+\[
+  h_j = \frac{C_2(j)}{2(k + h^\vee)} = \frac{2j(j + 1)}{2(k + 2)} = \frac{j(j + 1)}{k + 2}.
+\]
+当 $k = 1$ 时，$c(1) = \frac{3}{3} = 1$，可积表示仅限 $j \in \{0, \frac{1}{2}\}$，其中基本自旋场共形权为 $h_{1/2} = \frac{\frac{1}{2}\cdot\frac{3}{2}}{1 + 2} = \frac{1}{4}$（等价于紧化半径 $R = \sqrt{2}$ 的自对偶自由玻色子理论）。
+
+\textbf{二、GKO 陪集中心荷。}考虑对角嵌入 $\widehat{\fsu}(2)_{k+1} \hookrightarrow \widehat{\fsu}(2)_k \oplus \widehat{\fsu}(2)_1$（对角流 $J^{\mathrm{diag}} = J^{(k)} + J^{(1)}$ 的水平为 $k + 1$）。记 $L_m^{\mathrm{coset}} \coloneqq L_m^{(k)} + L_m^{(1)} - L_m^{\mathrm{diag}}$，由 $[L_m^{\mathrm{coset}}, J_n^{\mathrm{diag}}] = 0$ 可知 $L_m^{\mathrm{coset}}$ 与 $L_n^{\mathrm{diag}}$ 严格对易，从而生成中心荷等于差值的独立 Virasoro 代数。令 $m \coloneqq k + 2 \ge 3$（对 $k \in \Z_{\ge 1}$），直接通分计算：
+\begin{align*}
+  c_{\mathrm{coset}}(k)
+  &= \frac{3k}{k + 2} + 1 - \frac{3(k + 1)}{k + 3}
+   = 1 + \frac{3k(k + 3) - 3(k + 1)(k + 2)}{(k + 2)(k + 3)} \\
+  &= 1 + \frac{3(k^2 + 3k - k^2 - 3k - 2)}{(k + 2)(k + 3)}
+   = 1 - \frac{6}{(k + 2)(k + 3)} = 1 - \frac{6}{m(m + 1)},
+\end{align*}
+恰好遍历全部幺正最小模型中心荷~\eqref{eq:ch15-fqs}。因为 $\widehat{\fsu}(2)_k$（$k \in \Z_{\ge 1}$）的可积最高权表示均为幺正表示，其张量积的陪集分解自然赋权 $L(c_m, h_{r,s}^{(m)})$ 以正定内积，从而严格实现 FQS 离散系列的幺正性。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch15-3}]
+\textbf{一、二级 Gram 矩阵与 Kac 行列式。}第 $2$ 级 PBW 基为 $v_1 \coloneqq L_{-2}\ket{h}$、$v_2 \coloneqq L_{-1}^2\ket{h}$。逐元利用式~\eqref{eq:ch15-virasoro} 与 $L_n\ket{h} = 0$（$n > 0$）：
+\begin{align*}
+  G^{(2)}_{11} &= \bra{h}[L_2, L_{-2}]\ket{h} = \bra{h}\bigl(4L_0 + \tfrac{c}{2}\bigr)\ket{h} = 4h + \tfrac{c}{2}, \\
+  G^{(2)}_{12} &= \bra{h}[L_2, L_{-1}]L_{-1}\ket{h} = 3\bra{h}L_1 L_{-1}\ket{h} = 6h = G^{(2)}_{21}, \\
+  G^{(2)}_{22} &= \bra{h}L_1\bigl([L_1, L_{-1}]L_{-1} + L_{-1}[L_1, L_{-1}]\bigr)\ket{h} \\
+               &= \bra{h}L_1\bigl(2L_0 L_{-1} + 2L_{-1}L_0\bigr)\ket{h} = 2(2h + 1)\cdot 2h = 4h(2h + 1).
+\end{align*}
+故
+\[
+  G^{(2)}(c, h) = \begin{pmatrix} 4h + \frac{c}{2} & 6h \\ 6h & 4h(2h + 1) \end{pmatrix},
+\]
+行列式为
+\[
+  \det G^{(2)}(c, h) = 4h(2h+1)\Bigl(4h + \frac{c}{2}\Bigr) - 36h^2
+  = 2h\bigl(16h^2 + 2(c - 5)h + c\bigr).
+\]
+
+\textbf{二、$c = \frac{1}{2}$ 的奇异向量。}在 $1$ 级处，$\det G^{(1)} = 2h = 0 \implies h = 0$（奇异向量 $L_{-1}\ket{0}$）。在 $2$ 级处代入 $c = \frac{1}{2}$：
+\[
+  \det G^{(2)}\Bigl(\frac{1}{2}, h\Bigr) = 2h\Bigl(16h^2 - 9h + \frac{1}{2}\Bigr)
+  = 32h\Bigl(h - \frac{1}{2}\Bigr)\Bigl(h - \frac{1}{16}\Bigr) = 0,
+\]
+解得 $h \in \{0, \frac{1}{2}, \frac{1}{16}\}$。对非零根，求解 $G^{(2)}\binom{1}{\alpha} = 0$ 得 $\alpha = -\frac{3}{2(2h+1)}$：
+\begin{itemize}[leftmargin=1.6em]
+  \item $h = \frac{1}{2}$：$\alpha = -\frac{3}{4}$，奇异向量 $\ket{\chi_2^{(\varepsilon)}} = \bigl(L_{-2} - \frac{3}{4}L_{-1}^2\bigr)\ket{\frac{1}{2}}$。验算：
+  $L_1\ket{\chi_2^{(\varepsilon)}} = \bigl(3 - \frac{3}{4}\cdot 4\bigr)L_{-1}\ket{\frac{1}{2}} = 0$，
+  $L_2\ket{\chi_2^{(\varepsilon)}} = \bigl(4\cdot\frac{1}{2} + \frac{1}{4} - \frac{3}{4}\cdot 3\bigr)\ket{\frac{1}{2}} = 0$。
+  \item $h = \frac{1}{16}$：$\alpha = -\frac{4}{3}$，奇异向量 $\ket{\chi_2^{(\sigma)}} = \bigl(L_{-2} - \frac{4}{3}L_{-1}^2\bigr)\ket{\frac{1}{16}}$。验算：
+  $L_1\ket{\chi_2^{(\sigma)}} = \bigl(3 - \frac{4}{3}\cdot\frac{9}{4}\bigr)L_{-1}\ket{\frac{1}{16}} = 0$，
+  $L_2\ket{\chi_2^{(\sigma)}} = \bigl(\frac{1}{4} + \frac{1}{4} - \frac{4}{3}\cdot\frac{3}{8}\bigr)\ket{\frac{1}{16}} = 0$。
+\end{itemize}
+
+\textbf{三、核验 Ising 超几何方程解。}令 $u \coloneqq \sqrt{1 - \eta}$（故 $\eta = 1 - u^2$，$\frac{\dd u}{\dd\eta} = -\frac{1}{2u}$），设 $f_\pm(\eta) = (1 \pm u)^{1/2}$。直接求导：
+\[
+  f_\pm' = \mp\frac{1}{4u\sqrt{1 \pm u}}, \qquad
+  f_\pm'' = \frac{1}{4u^2\sqrt{1 \pm u}}\left(\mp\frac{1}{2u} - \frac{1}{4(1 \pm u)}\right).
+\]
+代入算子 $\mathcal{D}f \coloneqq \eta(1-\eta)f'' + (\frac{1}{2} - \eta)f' + \frac{1}{16}f$，利用 $\eta(1-\eta) = (1 - u^2)u^2$ 与 $\frac{1}{2} - \eta = u^2 - \frac{1}{2}$ 得
+\begin{align*}
+  \mathcal{D}f_\pm
+  &= \frac{1}{\sqrt{1 \pm u}}\left[
+      \frac{1 - u^2}{4}\left(\mp\frac{1}{2u} - \frac{1}{4(1 \pm u)}\right)
+      \mp \frac{u^2 - \frac{1}{2}}{4u} + \frac{1 \pm u}{16}
+    \right] \\
+  &= \frac{1}{\sqrt{1 \pm u}}\left[
+      \mp\frac{1 - u^2 + 2u^2 - 1}{8u} - \frac{1 \mp u}{16} + \frac{1 \pm u}{16}
+    \right]
+  = \frac{1}{\sqrt{1 \pm u}}\left(\mp\frac{u}{8} \pm \frac{u}{8}\right) = 0,
+\end{align*}
+严格验证 $f_+$ 与 $f_-$ 均为精确解。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch15-4}]
+由题设，对任意有序对 $(u, v) \in \{(a, b), (a, c), (b, c)\}$ 均有 $(z - w)^N [u(z), v(w)] = 0$。
+
+\textbf{一、一般情形的指数上界 $M = 3N$。}下面分别通过 Bakalov 公式与直接留数分解两种方式导出 $M = 3N$。
+
+\emph{方法一（Bakalov 公式与 Dong 引理）：}令 $F(z_1, z_2) \coloneqq (z_1 - z_2)^N a(z_1)b(z_2)$。对正规序乘积 $:a(z_2)b(z_2): = a(z_2)_{(-1)}b(z_2)$，在引理~\ref{lem:ch15-dong} 中取 $n = -1$，对应 $k = N - 1 - (-1) = N$，由 Bakalov 公式~\eqref{eq:ch15-bakalov} 得
+\[
+  :a(z_2)b(z_2): = \frac{1}{N!}\,\partial_{z_1}^N\bigl((z_1 - z_2)^N a(z_1)b(z_2)\bigr)\big|_{z_1 = z_2}.
+\]
+对 $(z_2 - z_3)^{3N} :a(z_2)b(z_2): c(z_3)$ 应用 Leibniz 展开并将 $(z_2 - z_3)^{3N}$ 拆为 $(z_2 - z_3)^N (z_1 - z_3)^{2N}\big|_{z_1 = z_2}$：
+\begin{align*}
+  &(z_2 - z_3)^{3N} :a(z_2)b(z_2): c(z_3) \\
+  &\quad= \sum_{i=0}^N \binom{N}{i} \left.(z_2 - z_3)^N (z_1 - z_3)^{2N} (z_1 - z_2)^{N-i}
+    \frac{\partial_{z_1}^{N-i} a(z_1)}{(N-i)!}\,b(z_2)c(z_3)\right|_{z_1 = z_2}.
+\end{align*}
+首先利用 $(z_2 - z_3)^N b(z_2)c(z_3) = (z_2 - z_3)^N c(z_3)b(z_2)$ 将 $c(z_3)$ 越过 $b(z_2)$；其次对 $(z_1 - z_3)^N[a(z_1), c(z_3)] = 0$ 关于 $z_1$ 连续求导 $r \coloneqq N - i \le N$ 次并乘以 $(z_1 - z_3)^r$，经归纳立知 $(z_1 - z_3)^{N+r}[\partial_{z_1}^r a(z_1), c(z_3)] = 0$。由于 $N + r \le 2N$，因子 $(z_1 - z_3)^{2N}$ 保证可将 $c(z_3)$ 继续越过 $\partial_{z_1}^{N-i}a(z_1)$ 移至最左端。最后令 $z_1 = z_2$ 合并，即得
+\[
+  (z_2 - z_3)^{3N}\bigl[:a(z_2)b(z_2):,\, c(z_3)\bigr] = 0.
+\]
+
+\emph{方法二（形式 Cauchy 留数分解）：}由式~\eqref{eq:ch15-nth-product}（$n = -1$）写出
+\begin{align*}
+  :a(z_2)b(z_2):
+  &= \Res_{z_1}\Bigl(a(z_1)b(z_2)\,i_{z_1, z_2}\frac{1}{z_1 - z_2} \\
+  &\qquad\quad - b(z_2)a(z_1)\,i_{z_2, z_1}\frac{1}{z_1 - z_2}\Bigr)\dd z_1.
+\end{align*}
+计算 $(z_2 - z_3)^{3N}[:a(z_2)b(z_2):, c(z_3)]$：将 $(z_2 - z_3)^{3N}$ 拆为 $(z_2 - z_3)^N \cdot (z_2 - z_3)^{2N}$。利用 Leibniz 律展开 $[a(z_1)b(z_2), c(z_3)] = a(z_1)[b(z_2), c(z_3)] + [a(z_1), c(z_3)]b(z_2)$，首因子 $(z_2 - z_3)^N$ 立即湮灭全部含 $[b(z_2), c(z_3)]$ 的项。对余下的 $[a(z_1), c(z_3)]$ 项，作二项展开
+\[
+  (z_2 - z_3)^{2N} = \sum_{s=0}^{2N} \binom{2N}{s}(z_2 - z_1)^s (z_1 - z_3)^{2N-s}.
+\]
+对 $0 \le s \le N$，有 $2N - s \ge N$，故 $(z_1 - z_3)^{2N-s}[a(z_1), c(z_3)] = 0$；对 $N + 1 \le s \le 2N$，因 $s - 1 \ge N \ge 1$，有 $(z_2 - z_1)^s i_{z_1, z_2}(z_1 - z_2)^{-1} = (z_2 - z_1)^s i_{z_2, z_1}(z_1 - z_2)^{-1} = (-1)^s(z_1 - z_2)^{s-1}$，于是两展开域合并为对易子：
+\[
+  (-1)^s (z_2 - z_3)^N (z_1 - z_3)^{2N-s}(z_1 - z_2)^{s-1}\bigl[[a(z_1), c(z_3)],\, b(z_2)\bigr].
+\]
+由 Jacobi 恒等式 $\bigl[[a(z_1), c(z_3)], b(z_2)\bigr] = [[a(z_1), b(z_2)], c(z_3)] + [a(z_1), [c(z_3), b(z_2)]]$：前项乘以 $(z_1 - z_2)^{s-1}$（$s - 1 \ge N$）因 $(z_1 - z_2)^N[a(z_1), b(z_2)] = 0$ 而为零；后项乘以 $(z_2 - z_3)^N$ 因 $(z_2 - z_3)^N[c(z_3), b(z_2)] = 0$ 而为零。因而整个被积表达式恒为零，再次证明 $M = 3N$。
+
+\textbf{二、中心对易子情形的精化界 $M = 2N$。}若额外假定 $[a(z_1), b(z_2)]$ 为标量中心分布（即对任意场 $c(z_3)$ 恒有 $[[a(z_1), b(z_2)], c(z_3)] = 0$），则直接取指数 $2N$ 并将 $(z_2 - z_3)^{2N}$ 拆为 $(z_2 - z_3)^N \sum_{s=0}^N \binom{N}{s}(z_2 - z_1)^s (z_1 - z_3)^{N-s}$：
+\begin{itemize}[leftmargin=1.6em]
+  \item 首因子 $(z_2 - z_3)^N$ 仍先湮灭所有 $[b(z_2), c(z_3)]$ 项；
+  \item 在余项中，$s = 0$ 时 $(z_1 - z_3)^N[a(z_1), c(z_3)] = 0$；
+  \item 当 $1 \le s \le N$ 时，$(z_2 - z_1)^s$ 仍足以消去 $(z_1 - z_2)^{-1}$ 极点使两域合并为
+  \[
+    (-1)^s (z_2 - z_3)^N (z_1 - z_3)^{N-s}(z_1 - z_2)^{s-1}\bigl[[a(z_1), c(z_3)],\, b(z_2)\bigr].
+  \]
+  由 Jacobi 恒等式，由于 $[[a(z_1), b(z_2)], c(z_3)] = 0$ 且 $(z_2 - z_3)^N[c(z_3), b(z_2)] = 0$，无需借助 $(z_1 - z_2)^N$ 即可判定每一项严格为零。
+\end{itemize}
+因此在该情形下 $(z_2 - z_3)^{2N}[:a(z_2)b(z_2):, c(z_3)] = 0$，局域指数严格压缩至 $M = 2N$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch15-5}]
+\textbf{一、Jacobi $\theta$-函数与自由费米子乘积表示。}令 $q^\alpha \coloneqq e^{2\pi i\alpha\tau}$（$\operatorname{Im}\tau > 0$）。由 Jacobi 三重积公式与 Dedekind $\eta(\tau) = q^{1/24}\prod_{n=1}^\infty(1 - q^n)$，三个比值平方根具有无分支歧义的无穷乘积表示：
+\begin{align*}
+  f_3(\tau) &\coloneqq \sqrt{\frac{\theta_3(\tau)}{\eta(\tau)}}
+             = q^{-1/48}\prod_{n=1}^\infty \bigl(1 + q^{n-1/2}\bigr), \\
+  f_4(\tau) &\coloneqq \sqrt{\frac{\theta_4(\tau)}{\eta(\tau)}}
+             = q^{-1/48}\prod_{n=1}^\infty \bigl(1 - q^{n-1/2}\bigr), \\
+  f_2(\tau) &\coloneqq \sqrt{\frac{\theta_2(\tau)}{2\eta(\tau)}}
+             = q^{1/24}\prod_{n=1}^\infty \bigl(1 + q^n\bigr).
+\end{align*}
+在二维自由 Majorana 费米子（$c = \frac{1}{2}$）表述中，$f_3, f_4$ 分别为 Neveu--Schwarz（反周期）扇区的配分迹与含费米子宇称 $(-1)^F$ 的迹，$f_2$ 为 Ramond（周期）扇区的迹。按费米子宇称投影至偶/奇子空间，恰好给出临界 Ising 模型的三个不可约 Virasoro 特征标（与 Rocha--Caridi 公式~\eqref{eq:ch15-rocha-caridi} 在 $p = 4, p' = 3$ 处逐阶吻合）：
+\[
+  \chi_0(\tau) = \frac{f_3(\tau) + f_4(\tau)}{2}, \qquad
+  \chi_{1/2}(\tau) = \frac{f_3(\tau) - f_4(\tau)}{2}, \qquad
+  \chi_{1/16}(\tau) = f_2(\tau).
+\]
+
+\textbf{二、$T : \tau \mapsto \tau + 1$ 变换。}在 $\tau \mapsto \tau + 1$ 下，有 $q^{1/2} \mapsto -q^{1/2}$、$q^{-1/48} \mapsto e^{-i\pi/24} q^{-1/48}$、$q^{1/24} \mapsto e^{i\pi/12} q^{1/24}$。代入上述乘积公式立得
+\[
+  f_3(\tau + 1) = e^{-i\pi/24} f_4(\tau), \quad
+  f_4(\tau + 1) = e^{-i\pi/24} f_3(\tau), \quad
+  f_2(\tau + 1) = e^{i\pi/12} f_2(\tau).
+\]
+由此直接读出特征标变换：
+\begin{align*}
+  \chi_0(\tau + 1) &= e^{-i\pi/24}\chi_0(\tau), \\
+  \chi_{1/2}(\tau + 1) &= -e^{-i\pi/24}\chi_{1/2}(\tau) = e^{2\pi i(1/2 - 1/48)}\chi_{1/2}(\tau), \\
+  \chi_{1/16}(\tau + 1) &= e^{i\pi/12}\chi_{1/16}(\tau) = e^{2\pi i(1/16 - 1/48)}\chi_{1/16}(\tau).
+\end{align*}
+故 $T_{\mathrm{Ising}} = \diag\bigl(e^{-i\pi/24}, -e^{-i\pi/24}, e^{i\pi/12}\bigr)$，它是对角幺正矩阵（$T_{\mathrm{Ising}}^\dagger T_{\mathrm{Ising}} = I_3$）。
+
+\textbf{三、$S : \tau \mapsto -1/\tau$ 变换。}由一维高斯函数的 Poisson 求和公式与 Dedekind 模律，在 $\mathbb{H}$ 上取主支 $\operatorname{Re}\sqrt{-i\tau} > 0$ 有
+\begin{align*}
+  \eta(-1/\tau) &= \sqrt{-i\tau}\,\eta(\tau), &
+  \theta_3(-1/\tau) &= \sqrt{-i\tau}\,\theta_3(\tau), \\
+  \theta_2(-1/\tau) &= \sqrt{-i\tau}\,\theta_4(\tau), &
+  \theta_4(-1/\tau) &= \sqrt{-i\tau}\,\theta_2(\tau).
+\end{align*}
+取比值时 $\sqrt{-i\tau}$ 严格相消；由于 $f_2, f_3, f_4$ 在纯虚轴 $\tau = it$（$t > 0$）上严格为正，由解析延拓唯一性确定正号平方根：
+\[
+  f_3(-1/\tau) = f_3(\tau), \qquad
+  f_4(-1/\tau) = \sqrt{2}\,f_2(\tau), \qquad
+  f_2(-1/\tau) = \frac{1}{\sqrt{2}}\,f_4(\tau).
+\]
+代入 $\chi_0, \chi_{1/2}, \chi_{1/16}$ 的定义立即算出：
+\begin{align*}
+  \chi_0(-1/\tau) &= \frac{1}{2}\bigl(f_3 + \sqrt{2}\,f_2\bigr)
+                   = \frac{1}{2}\chi_0 + \frac{1}{2}\chi_{1/2} + \frac{1}{\sqrt{2}}\chi_{1/16}, \\
+  \chi_{1/2}(-1/\tau) &= \frac{1}{2}\bigl(f_3 - \sqrt{2}\,f_2\bigr)
+                       = \frac{1}{2}\chi_0 + \frac{1}{2}\chi_{1/2} - \frac{1}{\sqrt{2}}\chi_{1/16}, \\
+  \chi_{1/16}(-1/\tau) &= \frac{1}{\sqrt{2}} f_4
+                        = \frac{1}{\sqrt{2}}\chi_0 - \frac{1}{\sqrt{2}}\chi_{1/2}.
+\end{align*}
+因此
+\[
+  S_{\mathrm{Ising}} = \frac{1}{2}\begin{pmatrix}
+    1 & 1 & \sqrt{2} \\
+    1 & 1 & -\sqrt{2} \\
+    \sqrt{2} & -\sqrt{2} & 0
+  \end{pmatrix},
+\]
+直接验证 $S_{\mathrm{Ising}}^\dagger S_{\mathrm{Ising}} = S_{\mathrm{Ising}}^2 = I_3$。
+
+\textbf{四、环面配分函数模不变性。}记列向量 $\vec{\chi}(\tau) \coloneqq (\chi_0, \chi_{1/2}, \chi_{1/16})^T$，则 $Z_{\mathrm{Ising}}(\tau, \bar\tau) = \vec{\chi}(\tau)^\dagger \vec{\chi}(\tau)$。在 $T$ 与 $S$ 作用下，由 $T_{\mathrm{Ising}}^\dagger T_{\mathrm{Ising}} = I_3$ 与 $S_{\mathrm{Ising}}^\dagger S_{\mathrm{Ising}} = I_3$ 得
+\begin{align*}
+  Z_{\mathrm{Ising}}(\tau + 1, \bar\tau + 1) &= \vec{\chi}^\dagger T_{\mathrm{Ising}}^\dagger T_{\mathrm{Ising}}\vec{\chi} = Z_{\mathrm{Ising}}(\tau, \bar\tau), \\
+  Z_{\mathrm{Ising}}(-1/\tau, -1/\bar\tau) &= \vec{\chi}^\dagger S_{\mathrm{Ising}}^\dagger S_{\mathrm{Ising}}\vec{\chi} = Z_{\mathrm{Ising}}(\tau, \bar\tau).
+\end{align*}
+因为 $S, T$ 生成整个 $\mathrm{SL}_2(\Z)$，故 $Z_{\mathrm{Ising}}$ 严格模不变。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch15-6}]
+自包含 Python（NumPy）程序如下：对任意整数 $m \ge 3$，按反射等价 $(r, s) \sim (m - r, m + 1 - s)$ 自动枚举 $\mathcal{M}(m + 1, m)$ 的全部 $\frac{m(m-1)}{2}$ 个独立主场，计算其共形权、模 $S$ 与 $T$ 矩阵及 Verlinde 融合张量 $N_{ij}^k$，并在 $m = 3, 4, 5, 6$ 上对所有模群关系与融合环结合律作机器精度断言验证。
+\begin{pythoncode}
+from fractions import Fraction
+import numpy as np
+
+
+def minimal_model_data(m: int):
+    """Build Kac primaries, S, T matrices and Verlinde fusion tensor."""
+    assert m >= 3
+    p, pp = m + 1, m
+    c_frac = Fraction(1) - Fraction(6, m * (m + 1))
+    reps = []
+    for r in range(1, pp):
+        for s in range(1, p):
+            if (r, s) < (pp - r, p - s):
+                h_val = Fraction((p * r - pp * s) ** 2 - 1, 4 * p * pp)
+                reps.append((h_val, r, s))
+    reps.sort(key=lambda x: (x[0], x[1], x[2]))
+    n = len(reps)
+    assert n == m * (m - 1) // 2
+
+    S = np.zeros((n, n), dtype=np.float64)
+    for i, (_, r, s) in enumerate(reps):
+        for j, (_, rp, sp_) in enumerate(reps):
+            S[i, j] = (
+                2.0 * np.sqrt(2.0 / (p * pp))
+                * ((-1) ** (1 + r * sp_ + rp * s))
+                * np.sin(np.pi * p * r * rp / pp)
+                * np.sin(np.pi * pp * s * sp_ / p)
+            )
+    T = np.diag([
+        np.exp(2j * np.pi * float(hv - c_frac / 24)) for hv, _, _ in reps
+    ])
+    N_raw = np.einsum("il,jl,kl,l->ijk", S, S, S, 1.0 / S[0])
+    N_int = np.rint(N_raw).astype(int)
+    return c_frac, reps, S, T, N_raw, N_int
+
+
+def main() -> None:
+    for m in (3, 4, 5, 6):
+        c_f, reps, S, T, N_raw, N_int = minimal_model_data(m)
+        n = len(reps)
+        assert np.all(S[0] > 0.0)
+        assert np.allclose(S, S.T, atol=1e-13)
+        assert np.allclose(S @ S, np.eye(n), atol=1e-13)
+        assert np.allclose(np.linalg.matrix_power(S @ T, 3),
+                           np.eye(n), atol=1e-13)
+        assert np.max(np.abs(N_raw - N_int)) < 1e-12
+        assert np.min(N_int) >= 0
+        # Verify fusion ring associativity
+        for i in range(n):
+            for j in range(n):
+                lhs = N_int[i] @ N_int[j]
+                rhs = sum(N_int[i, j, k] * N_int[k] for k in range(n))
+                assert np.array_equal(lhs, rhs)
+        weights = [str(x[0]) for x in reps]
+        print(f"m={m} M({m+1},{m}) c={c_f} n={n}: h={weights}")
+        if m in (4, 5):
+            # Print fusion of lowest non-trivial field with itself
+            idx = 1
+            terms = [f"{N_int[idx, idx, k]}*[{reps[k][0]}]"
+                     for k in range(n) if N_int[idx, idx, k] > 0]
+            print(f"  [{reps[idx][0]}] x [{reps[idx][0]}] = "
+                  + " + ".join(terms))
+
+
+if __name__ == "__main__":
+    main()
+\end{pythoncode}
+\textbf{数值结果}：程序在机器精度（$< 10^{-12}$）下全部通过断言检验，确认 $m = 3, 4, 5, 6$（独立主场数 $3, 6, 10, 15$）均满足 $S^T = S$、$S^2 = I$、$(ST)^3 = I$、$N_{ij}^k \in \Z_{\ge 0}$ 及融合矩阵结合律。在三临界 Ising 模型（$m = 4, c = \frac{7}{10}$）中，最低非平凡磁化场 $[3/80]$ 满足 $[3/80] \times [3/80] = [0] + [1/10] + [3/5] + [3/2]$；在 $m = 5$（$c = \frac{4}{5}$）模型中，最低非平凡权场 $[1/40]$ 满足 $[1/40] \times [1/40] = [0] + [1/15] + [2/3] + [7/5]$。
+\end{solution}

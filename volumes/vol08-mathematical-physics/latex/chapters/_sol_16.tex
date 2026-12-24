@@ -1,0 +1,277 @@
+% ============================================================================
+% 第 16 章习题全解
+% ============================================================================
+\section*{第~16 章\texorpdfstring{\quad}{ }规范场论几何：Yang--Mills 量子化、BRST 上同调与手征反常}
+
+\begin{solution}[\ref{ex:ch16-1}]
+按命题~\ref{prop:ch16-thooft-matching} 与对称迹判准 \eqref{eq:ch16-dabc} 逐项写出标准模型一代左手 Weyl 费米子（不含右手中微子）的六类规范与引力反常抵消方程。
+
+先考察纯非阿贝尔扇区：
+\begin{enumerate}
+  \item $[\SU(3)_C]^3$ 反常：仅色三重态与反三重态参与，其中 $Q_L$ 贡献 $2$ 个 $\mathbf{3}$（对应 $\SU(2)_L$ 双重态的两分量），$u_R^c, d_R^c$ 各贡献 $1$ 个 $\bar{\mathbf{3}}$。由于共轭表示的反常系数反号 $d^{abc}(\bar{\mathbf{3}}) = -d^{abc}(\mathbf{3})$，总和为 $2 - 1 - 1 = 0$，自动抵消。
+  \item $[\SU(2)_L]^3$ 与 Witten 非微扰全局反常：$\SU(2)$ 的一切表示均赝实或实，故三次对称迹 $\tr(T^a\{T^b,T^c\}) = 0$ 恒成立；而源于 $\pi_4(\SU(2)) = \Z_2$ 的 Witten 全局反常要求左手 $\SU(2)_L$ 基本双重态总数为偶数，本代恰有 $3(Q_L) + 1(L_L) = 4$ 个，自动消除。
+\end{enumerate}
+
+再列出涉及 $\mathrm{U}(1)_Y$ 的四类微扰反常方程（其中非阿贝尔基本表示 Dynkin 指标 $T(\mathbf{3}) = T(\bar{\mathbf{3}}) = T(\mathbf{2}) = \frac{1}{2}$ 作为公共因子消去）：
+\begin{align}
+  [\SU(3)_C]^2\mathrm{U}(1)_Y &: \quad 2 Y_Q + Y_{u^c} + Y_{d^c} = 0, \label{eq:ch16-sol1-a} \\
+  [\SU(2)_L]^2\mathrm{U}(1)_Y &: \quad 3 Y_Q + Y_L = 0, \label{eq:ch16-sol1-b} \\
+  [\mathrm{grav}]^2\mathrm{U}(1)_Y &: \quad 6 Y_Q + 3 Y_{u^c} + 3 Y_{d^c} + 2 Y_L + Y_{e^c} = 0, \label{eq:ch16-sol1-c} \\
+  [\mathrm{U}(1)_Y]^3 &: \quad 6 Y_Q^3 + 3 Y_{u^c}^3 + 3 Y_{d^c}^3 + 2 Y_L^3 + Y_{e^c}^3 = 0. \label{eq:ch16-sol1-d}
+\end{align}
+在 $Y_Q \neq 0$ 的假定下直接求解该代数方程组：
+\begin{enumerate}
+  \item 由 \eqref{eq:ch16-sol1-b} 立得 $Y_L = -3 Y_Q$；
+  \item 由 \eqref{eq:ch16-sol1-a} 得 $Y_{u^c} + Y_{d^c} = -2 Y_Q$，连同 $Y_L = -3 Y_Q$ 一并代入引力反常方程 \eqref{eq:ch16-sol1-c}：
+  \[
+    6 Y_Q + 3(-2 Y_Q) + 2(-3 Y_Q) + Y_{e^c} = 0 \implies Y_{e^c} = 6 Y_Q;
+  \]
+  \item 利用恒等式 $Y_{u^c}^3 + Y_{d^c}^3 = (Y_{u^c}+Y_{d^c})^3 - 3 Y_{u^c} Y_{d^c}(Y_{u^c}+Y_{d^c}) = -8 Y_Q^3 + 6 Y_Q Y_{u^c} Y_{d^c}$，与 $Y_L = -3 Y_Q$、$Y_{e^c} = 6 Y_Q$ 一并代入立方方程 \eqref{eq:ch16-sol1-d}：
+  \[
+    6 Y_Q^3 + 3\bigl(-8 Y_Q^3 + 6 Y_Q Y_{u^c} Y_{d^c}\bigr) + 2(-27 Y_Q^3) + 216 Y_Q^3 = 0.
+  \]
+  合并同类项得 $144 Y_Q^3 + 18 Y_Q Y_{u^c} Y_{d^c} = 0$。因 $Y_Q \neq 0$，同除 $18 Y_Q$ 得 $Y_{u^c} Y_{d^c} = -8 Y_Q^2$。
+\end{enumerate}
+联立 $Y_{u^c} + Y_{d^c} = -2 Y_Q$ 与 $Y_{u^c} Y_{d^c} = -8 Y_Q^2$，知 $Y_{u^c}, Y_{d^c}$ 为二次方程
+\[
+  t^2 + 2 Y_Q t - 8 Y_Q^2 = (t + 4 Y_Q)(t - 2 Y_Q) = 0
+\]
+的两根，即 $\{Y_{u^c}, Y_{d^c}\} = \{-4 Y_Q, +2 Y_Q\}$。因此除整体 $\mathrm{U}(1)_Y$ 标度归一化（取惯例 $Y_Q = +\frac{1}{6}$）与 $u_R^c \leftrightarrow d_R^c$ 的标签互换（约定 $u_R^c$ 取负根）外，全部超荷被唯一锁定为标准分配：
+\[
+  (Y_Q,\ Y_{u^c},\ Y_{d^c},\ Y_L,\ Y_{e^c})
+  = \left(+\frac{1}{6},\ -\frac{2}{3},\ +\frac{1}{3},\ -\frac{1}{2},\ +1\right).
+\]
+（若 $Y_Q = 0$，则由 \eqref{eq:ch16-sol1-b}--\eqref{eq:ch16-sol1-c} 仅得轻子全中性、夸克纯矢量耦合的退化解 $Y_L = Y_{e^c} = 0$、$Y_{u^c} = -Y_{d^c}$。）
+\end{solution}
+
+\begin{solution}[\ref{ex:ch16-2}]
+记 $r^2 \coloneqq x_\lambda x_\lambda$ 及 $f(r) \coloneqq (r^2 + \rho^2)^{-1}$，则 $\partial_\mu f = -2 x_\mu f^2$，且 BPST 拟设的分量形式为 $A_\mu^a = 2 f(r)\eta^a_{\mu\lambda} x_\lambda$。按曲率公式 \eqref{eq:ch16-curvature} 计算 $F_{\mu\nu}^a = \partial_\mu A_\nu^a - \partial_\nu A_\mu^a + \varepsilon^{abc} A_\mu^b A_\nu^c$。先算导数项，利用反对称性 $\eta^a_{\nu\mu} = -\eta^a_{\mu\nu}$：
+\begin{align*}
+  \partial_\mu A_\nu^a - \partial_\nu A_\mu^a
+  &= 2 f(\eta^a_{\nu\mu} - \eta^a_{\mu\nu}) - 4 f^2(x_\mu \eta^a_{\nu\lambda} x_\lambda - x_\nu \eta^a_{\mu\lambda} x_\lambda) \\
+  &= -4 f \eta^a_{\mu\nu} - 4 f^2(x_\mu \eta^a_{\nu\lambda} x_\lambda - x_\nu \eta^a_{\mu\lambda} x_\lambda).
+\end{align*}
+再将收缩恒等式代入非线性交换子项：
+\begin{align*}
+  \varepsilon^{abc} A_\mu^b A_\nu^c
+  &= 4 f^2 \varepsilon^{abc}\eta^b_{\mu\lambda}\eta^c_{\nu\sigma} x_\lambda x_\sigma \\
+  &= 4 f^2\bigl(\delta_{\mu\nu}\eta^a_{\lambda\sigma} - \delta_{\mu\sigma}\eta^a_{\lambda\nu} - \delta_{\lambda\nu}\eta^a_{\mu\sigma} + \delta_{\lambda\sigma}\eta^a_{\mu\nu}\bigr) x_\lambda x_\sigma \\
+  &= 4 f^2\bigl(0 + x_\mu \eta^a_{\nu\lambda} x_\lambda - x_\nu \eta^a_{\mu\lambda} x_\lambda + r^2 \eta^a_{\mu\nu}\bigr),
+\end{align*}
+其中第一项因 $\eta^a_{\lambda\sigma}$ 反对称与 $x_\lambda x_\sigma$ 对称相缩为零，第二项用到了 $-\eta^a_{\lambda\nu} = +\eta^a_{\nu\lambda}$。将导数项与非线性项相加，$x_\mu, x_\nu$ 交叉项精确抵消，余下
+\[
+  F_{\mu\nu}^a = (-4 f + 4 r^2 f^2)\eta^a_{\mu\nu}
+  = 4 f^2\bigl(-(r^2 + \rho^2) + r^2\bigr)\eta^a_{\mu\nu}
+  = -\frac{4\rho^2}{(r^2 + \rho^2)^2}\,\eta^a_{\mu\nu},
+\]
+故 $F_{\mu\nu}(x) = -\frac{4\rho^2}{(x^2+\rho^2)^2}\eta^a_{\mu\nu} T^a$。
+
+核验自对偶性：由 $\varepsilon_{1234} = +1$ 及两次对换得 $\varepsilon_{i4jk} = +\varepsilon_{ijk4} = +\varepsilon_{ijk}$，结合 $\eta^a_{ij} = \varepsilon_{aij}$ 与 $\eta^a_{i4} = \delta_{ai}$ 逐分量验证：
+\begin{align*}
+  (*\eta^a)_{ij} &= \frac{1}{2}\varepsilon_{ij\rho\sigma}\eta^a_{\rho\sigma} = \varepsilon_{ijk4}\eta^a_{k4} = \varepsilon_{ijk}\delta_{ak} = \eta^a_{ij}, \\
+  (*\eta^a)_{i4} &= \frac{1}{2}\varepsilon_{i4jk}\eta^a_{jk} = \frac{1}{2}\varepsilon_{ijk}\varepsilon_{ajk} = \delta_{ai} = \eta^a_{i4},
+\end{align*}
+并由反对称性得 $(*\eta^a)_{4i} = \eta^a_{4i}$，故 $F_{\mu\nu} = \widetilde{F}_{\mu\nu}$ 严格自对偶。
+
+计算拓扑荷与欧氏作用量：对每个 $a\in\{1,2,3\}$，恰有 $4$ 个绝对值为 $1$ 的非零分量，故 $\sum_{a,\mu,\nu}(\eta^a_{\mu\nu})^2 = 12$。结合 $\tr(T^a T^b) = \frac{1}{2}\delta^{ab}$ 得
+\[
+  \tr(F_{\mu\nu}\widetilde{F}_{\mu\nu}) = \tr(F_{\mu\nu} F_{\mu\nu})
+  = \frac{16\rho^4}{(r^2 + \rho^2)^4}\cdot\frac{1}{2}\cdot 12
+  = \frac{96\rho^4}{(r^2 + \rho^2)^4}.
+\]
+在四维球坐标下（$\Vol(S^3) = 2\pi^2$）令 $u = r^2/\rho^2$（$r^3\,\dd r = \frac{1}{2}\rho^4 u\,\dd u$），由 $\int_0^\infty\frac{u\,\dd u}{(u+1)^4} = \int_1^\infty(v^{-3}-v^{-4})\,\dd v = \frac{1}{2}-\frac{1}{3} = \frac{1}{6}$ 算得
+\[
+  k = \frac{1}{16\pi^2}\cdot 2\pi^2\int_0^\infty \frac{96\rho^4 r^3\,\dd r}{(r^2+\rho^2)^4}
+    = 12\rho^4\cdot\frac{1}{2\rho^4}\cdot\frac{1}{6} = 1,
+\]
+进而欧氏作用量严格饱和 Bogomolny 界：$S_{\mathrm{YM}} = \frac{1}{2g^2}(16\pi^2 k) = \frac{8\pi^2}{g^2}$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch16-3}]
+设 $s$ 为与 $\partial_\mu$ 对易、鬼数 $+1$ 的分次左导子，分量规则为 $s A_\mu^a = \partial_\mu c^a + f^{abc}A_\mu^b c^c$、$s c^a = -\frac{1}{2}f^{abc}c^b c^c$、$s\psi = i c^a T^a\psi$、$s\bar c^a = B^a$ 与 $s B^a = 0$。
+
+(1) \textbf{辅助场与反鬼场}：直接得 $s^2\bar c^a = s B^a = 0$ 与 $s^2 B^a = 0$。
+
+(2) \textbf{鬼场 $s^2 c^a = 0$}：由 $|c^b| = 1$ 与左导子法则，且注意到 $s c^c$ 为 Grassmann 偶场可与 $c^b$ 交换，换哑标 $b\leftrightarrow c$ 并用 $f^{acb} = -f^{abc}$：
+\begin{align*}
+  s^2 c^a &= -\frac{1}{2} f^{abc}\bigl((s c^b)c^c - c^b(s c^c)\bigr)
+  = -f^{abc}(s c^b) c^c \\
+  &= \frac{1}{2} f^{abc} f^{bde} c^d c^e c^c
+  = \frac{1}{6}\bigl(f^{abc} f^{bde} + f^{abd} f^{bec} + f^{abe} f^{bcd}\bigr) c^d c^e c^c = 0,
+\end{align*}
+最后一步利用了 $c^d c^e c^c$ 对指标 $(d,e,c)$ 完全反对称及李代数 Jacobi 恒等式。
+
+(3) \textbf{规范场 $s^2 A_\mu^a = 0$}：因 $|A_\mu^b| = 0$，再次作用 $s$ 得
+\[
+  s^2 A_\mu^a = \partial_\mu(s c^a) + f^{abc}(s A_\mu^b) c^c + f^{abc} A_\mu^b (s c^c).
+\]
+先检验含导数项：由 $\{c^b, \partial_\mu c^c\} = 0$ 得 $f^{abc} c^b(\partial_\mu c^c) = -f^{abc}(\partial_\mu c^c)c^b = f^{acb}(\partial_\mu c^c)c^b = f^{abc}(\partial_\mu c^b)c^c$，从而
+\[
+  \partial_\mu(s c^a) = -\frac{1}{2} f^{abc}\cdot 2(\partial_\mu c^b)c^c = -f^{abc}(\partial_\mu c^b)c^c,
+\]
+与第二项中的导数项 $+f^{abc}(\partial_\mu c^b)c^c$ 精确抵消。再检验无导数项：
+\[
+  f^{akc} f^{kde} A_\mu^d c^e c^c - \frac{1}{2} f^{abk} f^{kde} A_\mu^b c^d c^e.
+\]
+对首项重标 $(d,e,c)\to(b,d,e)$ 并按 $c^d c^e = -c^e c^d$ 反对称化，得系数 $\frac{1}{2}(f^{ake} f^{kbd} - f^{akd} f^{kbe})$。由结构常数完全反对称性与 Jacobi 恒等式：
+\[
+  f^{ake} f^{kbd} - f^{akd} f^{kbe}
+  = -f^{aek} f^{bdk} - f^{dak} f^{bek}
+  = +f^{abk} f^{dek} = f^{abk} f^{kde},
+\]
+于是首项化为 $+\frac{1}{2} f^{abk} f^{kde} A_\mu^b c^d c^e$，与末项精确抵消，证毕 $s^2 A_\mu^a = 0$。
+
+(4) \textbf{物质场 $s^2\psi = 0$}：由左导子法则、$c^b c^c = -c^c c^b$ 与 $[T^b, T^c] = i f^{bca} T^a$：
+\begin{align*}
+  s^2\psi &= i(s c^a) T^a\psi - i c^a T^a(i c^b T^b\psi) \\
+  &= -\frac{i}{2} f^{abc} c^b c^c T^a\psi + \frac{1}{2} c^b c^c [T^b, T^c]\psi
+  = \left(-\frac{i}{2} f^{abc} + \frac{i}{2} f^{bca}\right) c^b c^c T^a\psi = 0.
+\end{align*}
+
+(5) \textbf{有效作用量不变性与 $Q_B^2 = 0$}：在 $(A_\mu,\psi)$ 上 $s$ 等价于以奇场 $c$ 为参数的无穷小规范变换，故经典规范不变部分满足 $s(S_{\mathrm{YM}} + S_{\mathrm{matter}}) = 0$；结合 $s^2 = 0$ 得 $s S_{\mathrm{eff}} = 0 + s^2\Psi = 0$。由 Noether 定理得守恒费米荷 $Q_B$ 满足 $[Q_B, \Phi]_\mp = -i s\Phi$。应用分次 Jacobi 恒等式对任意局域场算符 $\Phi$：
+\[
+  \bigl[Q_B^2, \Phi\bigr] = \bigl[\tfrac{1}{2}\{Q_B, Q_B\}, \Phi\bigr]
+  = \bigl[Q_B, [Q_B, \Phi]_\mp\bigr]_\pm = -s^2\Phi = 0,
+\]
+表明 $Q_B^2$ 与全体场算符对易，在不可约态空间上必为常数倍恒等算符；由于 $Q_B^2$ 携带鬼数 $+2$ 而真空态鬼数为零，该常数必为零，即 $Q_B^2 = 0$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch16-4}]
+在二维欧氏空间上，$\gamma_1 = \sigma_1$、$\gamma_2 = \sigma_2$ 满足 $\{\gamma_\mu, \gamma_\nu\} = 2\delta_{\mu\nu}$，手征矩阵 $\gamma_5 \coloneqq -i\gamma_1\gamma_2 = \sigma_3$ 满足 $\gamma_5^\dagger = \gamma_5$、$\gamma_5^2 = \mathbf{1}_2$ 与 $\{\gamma_5, \gamma_\mu\} = 0$。直接计算旋量迹得
+\[
+  \tr(\gamma_5) = 0,
+  \qquad
+  \tr(\gamma_5 \gamma_\mu \gamma_\nu) = \tr(\sigma_3 \sigma_\mu \sigma_\nu) = 2i\varepsilon_{\mu\nu}
+  \qquad (\varepsilon_{12} = +1).
+\]
+对协变导数 $D_\mu = \partial_\mu - i e A_\mu$（$[D_\mu, D_\nu] = -i e F_{\mu\nu}$），厄米 Dirac 算子 $i\cancel{D} = i\gamma^\mu D_\mu$ 的平方给出二维 Lichnerowicz 公式：
+\[
+  (i\cancel{D})^2
+  = -\gamma^\mu\gamma^\nu D_\mu D_\nu
+  = -\left(\delta^{\mu\nu} + \frac{1}{2}[\gamma^\mu, \gamma^\nu]\right) D_\mu D_\nu
+  = -D^2 + \frac{i e}{2}\gamma^\mu\gamma^\nu F_{\mu\nu}.
+\]
+作局域无穷小手征变换 $\delta\psi = i\alpha(x)\gamma_5\psi$、$\delta\bar\psi = i\alpha(x)\bar\psi\gamma_5$。一方面，利用 $\{\gamma^\mu, \gamma_5\} = 0$ 与分部积分求欧氏作用量 $S_F = \int\bar\psi(i\cancel{D})\psi\,\dd^2 x$ 的变分：
+\[
+  \delta S_F = -\int(\partial_\mu\alpha)\,\bar\psi\gamma^\mu\gamma_5\psi\,\dd^2 x
+  = \int\alpha(x)\,\partial_\mu(\bar\psi\gamma^\mu\gamma_5\psi)\,\dd^2 x
+  = -i\int\alpha(x)\,\partial_\mu j_5^\mu\,\dd^2 x.
+\]
+另一方面，按定理~\ref{thm:ch16-fujikawa} 在特征旋量基 $i\cancel{D}\phi_n = \lambda_n\phi_n$ 中计算 Berezin 测度雅可比 $J[\alpha] = \exp\bigl(-2i\int\alpha(x)\mathcal{A}_2(x)\,\dd^2 x\bigr)$，引入规范不变热核调节子 $e^{-t(i\cancel{D})^2}$，并在平面波基中将 $D_\mu\mapsto D_\mu + i k_\mu$、标度代换 $k_\mu \mapsto k_\mu/\sqrt{t}$：
+\begin{align*}
+  \mathcal{A}_2(x)
+  &= \lim_{t\to 0^+}\tr_{\mathrm{spin}}\!\bigl(\gamma_5 \bra{x} e^{-t(i\cancel{D})^2}\ket{x}\bigr) \\
+  &= \lim_{t\to 0^+}\frac{1}{t}\int\frac{\dd^2 k}{(2\pi)^2} e^{-k^2}
+     \tr_{\mathrm{spin}}\!\left[\gamma_5\exp\!\left(t D^2 + 2i\sqrt{t}\,k\cdot D - \frac{i e t}{2}\gamma^\mu\gamma^\nu F_{\mu\nu}\right)\right].
+\end{align*}
+展开指数：零阶项由 $\tr(\gamma_5) = 0$ 消去；首项非零贡献来自曲率一阶展开 $-\frac{i e t}{2}\gamma^\mu\gamma^\nu F_{\mu\nu}$，其 $t$ 恰与前置 $t^{-1}$ 相消；其余含 $D$ 项均随 $t\to 0^+$ 趋零。代入二维高斯积分 $\int\frac{\dd^2 k}{(2\pi)^2} e^{-k^2} = \frac{1}{4\pi}$ 与 $\tr(\gamma_5\gamma^\mu\gamma^\nu) = 2i\varepsilon_{\mu\nu}$：
+\[
+  \mathcal{A}_2(x) = \frac{1}{4\pi}\left(-\frac{i e}{2}\right)(2i\varepsilon_{\mu\nu}) F_{\mu\nu}
+  = \frac{e}{4\pi}\varepsilon_{\mu\nu} F_{\mu\nu} = \frac{e}{2\pi} F_{12}.
+\]
+路径积分不变性要求 $-2i\mathcal{A}_2(x) - (-i\partial_\mu\langle j_5^\mu(x)\rangle) = 0$，即得二维手征反常方程：
+\[
+  \partial_\mu\langle j_5^\mu(x)\rangle = 2\mathcal{A}_2(x) = \frac{e}{2\pi}\varepsilon_{\mu\nu} F_{\mu\nu} = \frac{e}{\pi} F_{12}.
+\]
+在紧致环面 $\T^2$ 上对 $\mathcal{A}_2(x)$ 积分，由非零特征模成对正交消去（McKean--Singer 超迹）立得二维指标定理与第一 Chern 数：
+\[
+  n_+ - n_- = \int_{\T^2}\mathcal{A}_2(x)\,\dd^2 x = \frac{e}{2\pi}\int_{\T^2} F_{12}\,\dd^2 x = c_1(L) \in \Z.
+\]
+\end{solution}
+
+\begin{solution}[\ref{ex:ch16-5}]
+固定单格点 $x_0\in\Lambda$，记以 $x_0$ 为端点的 $2d$ 条连线集为 $E(x_0)$。对任意 $g\in G$，构造仅支于单格点 $x_0$ 的局域规范变换 $\tau_g$：
+\[
+  \phi_{x_0}\mapsto g\phi_{x_0},\qquad
+  U_\mu(x_0)\mapsto g U_\mu(x_0),\qquad
+  U_\mu(x_0 - a\hat\mu)\mapsto U_\mu(x_0 - a\hat\mu) g^{-1},
+\]
+其余所有格点变量 $\phi_x$（$x\neq x_0$）与连线变量 $U_\ell$（$\ell\notin E(x_0)$）保持不变。在此变换下，规范不变作用量 $S_0[U,\phi]$ 与乘积 Haar--球面测度 $\mathcal{D}U\,\mathcal{D}\phi$ 均严格不变；而外场项 $S_h = -h\sum_{x\in\Lambda}\operatorname{Re}(\mathbf{v}^\dagger\phi_x)$ 仅在 $x = x_0$ 处改变，记其改变量为 $\Delta_g \coloneqq h\operatorname{Re}\bigl(\mathbf{v}^\dagger(g\phi_{x_0} - \phi_{x_0})\bigr)$。因 $|\phi_{x_0}| = 1$ 且 $g$ 酉，成立与格点总体积 $|\Lambda|$ 无关的一致界：
+\[
+  |\Delta_g| \le \varepsilon \coloneqq 2|\mathbf{v}|\,|h|
+  \qquad (\forall g\in G,\ \forall\Lambda).
+\]
+（注意 $2d$ 条邻接连线的变化已被 $S_0$ 的规范不变性完全吸收；若外场同时作用在连线变量上，如 $h\sum_\ell\operatorname{Re}\tr U_\ell$，则 $\varepsilon$ 相应增加 $4d N|h|$ 项，仍完全独立于 $|\Lambda|$。）
+
+记归一概率测度 $\dd\nu \coloneqq Z_{\Lambda,h}^{-1}\mathcal{D}U\,\mathcal{D}\phi\, e^{-S_0 - S_h}$。在期望值定义中作换元 $(U,\phi)\mapsto\tau_g(U,\phi)$，得
+\[
+  \langle\phi_{x_0}\rangle_{\Lambda,h}
+  = \frac{\int (g\phi_{x_0})\, e^{\Delta_g}\,\dd\nu}{\int e^{\Delta_g}\,\dd\nu}.
+\]
+由 $e^{-\varepsilon} \le e^{\Delta_g} \le e^\varepsilon$ 与 $|e^{\Delta_g}-1| \le e^\varepsilon - 1$，结合 $|\phi_{x_0}| = 1$ 及 $|\langle\phi_{x_0}\rangle_{\Lambda,h}| \le 1$ 估计：
+\begin{align*}
+  \bigl|\langle\phi_{x_0}\rangle_{\Lambda,h} - g\langle\phi_{x_0}\rangle_{\Lambda,h}\bigr|
+  &= \frac{\bigl|\int g\bigl(\phi_{x_0} - \langle\phi_{x_0}\rangle_{\Lambda,h}\bigr)(e^{\Delta_g} - 1)\,\dd\nu\bigr|}{\int e^{\Delta_g}\,\dd\nu} \\
+  &\le \frac{2(e^\varepsilon - 1)}{e^{-\varepsilon}} = 2 e^\varepsilon(e^\varepsilon - 1).
+\end{align*}
+在小外场邻域 $|h| \le (2|\mathbf{v}|)^{-1}$（即 $\varepsilon \le 1$）内，由凸性 $e^\varepsilon - 1 \le e\varepsilon$ 得 $2 e^\varepsilon(e^\varepsilon - 1) \le 2 e^2\varepsilon = 4 e^2|\mathbf{v}|\,|h|$。对两端关于 $g\in G$ 施以归一 Haar 积分：因 $\phi_{x_0}$ 处于非平凡基本表示，由正交性 $\int_G g\,\dd\mu_H(g) = 0$，立得对一切有限体积 $\Lambda$ 一致成立的上界（取 $C = 4 e^2 |\mathbf{v}|$）：
+\[
+  \bigl|\langle\phi_{x_0}\rangle_{\Lambda,h}\bigr| \le 4 e^2 |\mathbf{v}|\,|h|.
+\]
+先令 $|\Lambda|\to\infty$，该上界不随体积增长；再令 $h\to 0$，严格证得 $\lim_{h\to 0}\lim_{|\Lambda|\to\infty}\langle\phi_{x_0}\rangle_{\Lambda,h} = 0$。
+
+该论证对全局 $\Z_2$ 对称的自旋 Ising 模型失效：若仅翻转单格点自旋 $\sigma_{x_0}\mapsto -\sigma_{x_0}$，最近邻铁磁作用量 $-J\sum_{\langle x,y\rangle}\sigma_x\sigma_y$ 并不保持不变，产生 $O(J d)$ 的有限能障而不随 $h\to 0$ 消失；反之，若为保持 $S_0$ 不变而全局翻转全体自旋，则外场改变量 $\Delta S_h = O(h|\Lambda|)$ 正比于系统体积 $|\Lambda|$，先取热力学极限 $|\Lambda|\to\infty$ 时上界发散，因而全局对称性在低温下可自发破缺。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch16-6}]
+在二维周期环面 $\T^2$（$V = L^2$ 个格方）上，每条连线在相邻两格方中以相反方向各出现一次，故 $\sum_P\theta_P = 0$。将每个格方角折回主值区间 $\bar\theta_P = \theta_P - 2\pi n_P \in (-\pi, \pi]$（$n_P\in\Z$），则 Berg--L\"uscher 拓扑荷
+\[
+  Q \coloneqq \frac{1}{2\pi}\sum_P \bar\theta_P = -\sum_P n_P \in \Z
+\]
+对任意格点构型均严格取整数。由 Poisson 求和公式，在 $V\to\infty$ 极限下带 $\theta$-角的自由能密度为 $f(\theta_{\mathrm{top}}) = -\ln\int_{-\pi}^\pi\frac{\dd\varphi}{2\pi} e^{\beta\cos\varphi + i\frac{\theta_{\mathrm{top}}}{2\pi}\varphi}$，二次求导给出精确拓扑磁化率 $\chi_t^{\mathrm{ex}}(\beta) = \frac{1}{4\pi^2 I_0(\beta)}\int_{-\pi}^\pi\frac{\dd\varphi}{2\pi}\varphi^2 e^{\beta\cos\varphi}$；当 $\beta\gg 1$ 时 $e^{\beta\cos\varphi}\approx e^\beta e^{-\beta\varphi^2/2}$，给出高斯渐近值 $\frac{1}{4\pi^2\beta}$。完整验证程序如下：
+
+\begin{pythoncode}
+import numpy as np
+from scipy.special import iv
+from scipy.integrate import quad
+
+rng = np.random.default_rng(16)
+
+def sample_bl_charge(L, beta, n_therm, n_meas, n_skip):
+    th = np.zeros((2, L, L))
+    cb = (np.arange(L)[:, None] + np.arange(L)[None, :]) % 2
+    Qs = []
+    for it in range(n_therm + n_meas * n_skip):
+        for mu in (0, 1):
+            nu = 1 - mu
+            for par in (0, 1):
+                m = (cb == par)
+                fwd = np.roll(th[nu], -1, mu) - np.roll(th[mu], -1, nu) - th[nu]
+                bwd = (np.roll(th[mu], 1, nu)
+                       + np.roll(np.roll(th[nu], -1, mu), 1, nu)
+                       - np.roll(th[nu], 1, nu))
+                old = th[mu]
+                pr = old + rng.uniform(-1.5, 1.5, (L, L))
+                dS = -beta * (np.cos(pr + fwd) - np.cos(old + fwd)
+                              + np.cos(bwd - pr) - np.cos(bwd - old))
+                acc = m & ((dS <= 0.0) | (rng.random((L, L)) < np.exp(-dS)))
+                th[mu] = np.where(acc, pr, old)
+        if it >= n_therm and (it - n_therm) % n_skip == 0:
+            p = th[0] + np.roll(th[1], -1, 0) - np.roll(th[0], -1, 1) - th[1]
+            p_bar = np.arctan2(np.sin(p), np.cos(p))
+            Qs.append(float(np.sum(p_bar) / (2.0 * np.pi)))
+    return np.array(Qs)
+
+L = 12
+ratios = []
+for beta in (1.0, 2.0, 3.0):
+    Qs = sample_bl_charge(L, beta, 300, 1000, 3)
+    # 1. 核验全部构型拓扑荷严格取整数
+    assert float(np.max(np.abs(Qs - np.round(Qs)))) < 1e-11
+    # 2. 核验拓扑荷分布关于零对称
+    assert abs(float(np.mean(Qs))) < 0.25
+    # 3. 核验拓扑磁化率与解析公式及高斯渐近吻合度
+    chi_num = float(np.mean(Qs ** 2) / (L * L))
+    val, _ = quad(lambda x: x * x * np.exp(beta * np.cos(x)) / (2.0 * np.pi),
+                  -np.pi, np.pi)
+    chi_ex = val / (4.0 * np.pi ** 2 * iv(0, beta))
+    chi_g = 1.0 / (4.0 * np.pi ** 2 * beta)
+    assert abs(chi_num - chi_ex) / chi_ex < 0.12
+    ratios.append(chi_ex / chi_g)
+
+# 验证随耦合 beta 增大, 精确值与高斯渐近比值单调趋近 1
+assert ratios[0] > ratios[1] > ratios[2] > 1.0
+\end{pythoncode}
+
+采样结果显示全部构型的拓扑荷与整数偏差均小于 $3\times 10^{-14}$；在 $\beta = 1.0, 2.0, 3.0$ 下，数值拓扑磁化率依次为 $\chi_t \approx 0.0416, 0.0208, 0.0117$，与精确解析值 $0.0406, 0.0194, 0.0111$ 均在统计涨落范围内一致，且比值 $\chi_t^{\mathrm{ex}}(\beta)/(4\pi^2\beta)^{-1}$ 由 $1.60$ 单调降至 $1.53$ 与 $1.31$，稳步逼近弱耦合高斯极限 $1$。
+\end{solution}

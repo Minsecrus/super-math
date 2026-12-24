@@ -1,0 +1,230 @@
+\section*{第~13 章\texorpdfstring{\quad}{ }Hardy--Littlewood 圆法、自守形式谱论与 Selberg/Arthur 迹公式入门}
+
+\begin{solution}[\ref{ex:ch13-1}]
+定义数论函数 $g(q) \coloneqq \frac{\mu(q)}{\varphi(q)^3} c_q(N)$（$q \in \Z_{>0}$），其中 Ramanujan 和 $c_q(N) = \sum_{\substack{a=1\\(a,q)=1}}^q e(aN/q)$。
+
+\textbf{第一步（乘法性与绝对收敛）}：设 $\gcd(q_1, q_2) = 1$。当 $a_1, a_2$ 分别遍历 $(\Z/q_1\Z)^\times$ 与 $(\Z/q_2\Z)^\times$ 时，由中国剩余定理 $a = a_1 q_2 + a_2 q_1$ 恰遍历 $(\Z/q_1 q_2\Z)^\times$，故
+\[
+  c_{q_1 q_2}(N) = \sum_{\substack{a_1\bmod q_1\\(a_1,q_1)=1}} \sum_{\substack{a_2\bmod q_2\\(a_2,q_2)=1}} e\!\left(\frac{a_1 N}{q_1} + \frac{a_2 N}{q_2}\right)
+  = c_{q_1}(N)\, c_{q_2}(N).
+\]
+又 $\mu$ 与 $\varphi$ 皆为乘性函数，故 $g(q)$ 是乘性函数。由于对一切 $q$ 有 $|c_q(N)| \le \varphi(q)$ 且 $\varphi(q) \gg q/\ln\ln(q+3)$，有
+\[
+  \sum_{q=1}^\infty |g(q)| \le \sum_{q=1}^\infty \frac{|\mu(q)|}{\varphi(q)^2} < \infty.
+\]
+级数绝对收敛，因此可展开为 Euler 乘积 $\mathfrak{S}_3(N) = \prod_p \bigl(1 + g(p) + g(p^2) + \cdots\bigr)$。因 $k \ge 2$ 时 $\mu(p^k) = 0$，仅余 $1 + g(p)$。
+
+\textbf{第二步（素数因子计算）}：对每个素数 $p$，有 $\mu(p) = -1$、$\varphi(p) = p - 1$。
+\begin{itemize}[leftmargin=1.6em]
+  \item 若 $p \mid N$，则对全部 $1 \le a \le p-1$ 均有 $e(aN/p) = 1$，故 $c_p(N) = p - 1$，从而
+  \[
+    1 + g(p) = 1 + \frac{-1}{(p-1)^3}(p - 1) = 1 - \frac{1}{(p-1)^2}.
+  \]
+  \item 若 $p \nmid N$，则 $aN$ 跑遍 $\F_p^\times$，由单位根之和为零得 $c_p(N) = \sum_{r=1}^{p-1} e(r/p) = -1$，从而
+  \[
+    1 + g(p) = 1 + \frac{-1}{(p-1)^3}(-1) = 1 + \frac{1}{(p-1)^3}.
+  \]
+\end{itemize}
+由此即证 \eqref{eq:ch13-three-primes-ss}。
+
+\textbf{第三步（偶数为零与奇数一致正下界）}：当 $N$ 为偶数时，$2 \mid N$，素数 $p = 2$ 处因子为 $1 - \frac{1}{(2-1)^2} = 0$，故 $\mathfrak{S}_3(N) = 0$。当 $N$ 为奇数时，$2 \nmid N$，$p = 2$ 处因子为 $1 + \frac{1}{1^3} = 2$；对所有奇素数 $p \ge 3$ 均有 $1 + \frac{1}{(p-1)^3} > 1 > 1 - \frac{1}{(p-1)^2} > 0$，故
+\begin{align*}
+  \mathfrak{S}_3(N)
+  &\ge 2 \prod_{p \ge 3}\!\left(1 - \frac{1}{(p-1)^2}\right)
+  = 2\cdot\frac{3}{4}\cdot\frac{15}{16}\prod_{p \ge 7}\!\left(1 - \frac{1}{(p-1)^2}\right) \\
+  &\ge \frac{45}{32}\Bigl(1 - \sum_{m=6}^\infty \frac{1}{m^2}\Bigr)
+  > \frac{45}{32}\Bigl(1 - \int_5^\infty \frac{\dd t}{t^2}\Bigr)
+  = \frac{45}{32}\cdot\frac{4}{5} = \frac{9}{8} = 1.125.
+\end{align*}
+取 $c_0 \coloneqq \frac{9}{8} > 1$（精确下界为两倍孪生素数常数 $2C_2 \approx 1.32032$），即对一切奇数 $N \ge 1$ 成立 $\mathfrak{S}_3(N) \ge c_0$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch13-2}]
+\textbf{第一步（一次 Weyl 微分）}：展开模平方并令 $h \coloneqq n_2 - n_1$：
+\[
+  |S_2(\alpha)|^2 = \sum_{n_1=1}^N \sum_{n_2=1}^N e\bigl(\alpha(n_2^2 - n_1^2)\bigr)
+  = N + \sum_{1 \le |h| \le N-1} \sum_{\substack{1 \le n \le N \\ 1 \le n + h \le N}} e\bigl(\alpha(2hn + h^2)\bigr).
+\]
+注意到 $-h$ 项恰是 $+h$ 项的复共轭，且对 $1 \le h \le N-1$ 内层变量范围为 $1 \le n \le N - h$，故
+\[
+  |S_2(\alpha)|^2 \le N + 2\sum_{h=1}^{N-1} \Bigl|\sum_{n=1}^{N-h} e(2h\alpha\, n)\Bigr|.
+\]
+对任意实数 $\theta$ 与正整数 $L$，一方面由三角不等式有 $|\sum_{n=1}^L e(\theta n)| \le L$；另一方面当 $\theta \notin \Z$ 时，等比求和给出
+\[
+  \Bigl|\sum_{n=1}^L e(\theta n)\Bigr| = \frac{|e(\theta L) - 1|}{|e(\theta) - 1|}
+  \le \frac{2}{2|\sin(\pi\theta)|} = \frac{1}{|\sin(\pi\|\theta\|)|} \le \frac{1}{2\|\theta\|},
+\]
+此处用到凹函数不等式 $\sin(\pi u) \ge 2u$（$u \in [0, 1/2]$）。取 $L = N - h \le N$ 与 $\theta = 2h\alpha$，立得
+\[
+  |S_2(\alpha)|^2 \le N + 2\sum_{h=1}^{N-1} \min\!\left(N,\, \frac{1}{2\|2h\alpha\|}\right).
+\]
+
+\textbf{第二步（利用有理逼近估和）}：设 $|\alpha - a/q| \le q^{-2}$（$\gcd(a,q)=1$），写作 $\alpha = \frac{a}{q} + \frac{\theta}{q^2}$（$|\theta| \le 1$）。记 $m = 2h$，将 $1 \le m \le 2N$ 分为不超过 $\lfloor 2N/q\rfloor + 1$ 个长度为 $q$ 的连续整段 $m = jq + r$（$1 \le r \le q$）。在单个整段内，
+\[
+  m\alpha = \frac{ar + j\theta}{q} + \frac{r\theta}{q^2} \pmod 1.
+\]
+由于 $\gcd(a, q) = 1$，当 $r$ 跑遍 $\{1, \dots, q\}$ 时，$ar \bmod q$ 跑遍模 $q$ 完全剩余系，而偏移项满足 $|r\theta/q^2| \le 1/q$。因此在每个长度为 $q$ 的段中，至多有 $3$ 个 $r$ 落入 $\|m\alpha\| < \frac{1}{2q}$ 的邻域（每项以 $N$ 控制），其余每个 $r$ 可依其所在刻度 $k \in \{1, \dots, \lfloor q/2\rfloor\}$ 满足 $\|m\alpha\| \ge \frac{k}{2q}$（且每个 $k$ 至多对应 $6$ 个 $r$）。于是单个整段的贡献不超过
+\[
+  3N + 6\sum_{k=1}^{\lfloor q/2\rfloor} \frac{q}{k} \ll N + q\ln(2q).
+\]
+对不超过 $\frac{2N}{q} + 1$ 个整段求和，代回第一步不等式得
+\[
+  |S_2(\alpha)|^2 \ll N + \Bigl(\frac{2N}{q} + 1\Bigr)\bigl(N + q\ln(2q)\bigr)
+  \ll \Bigl(\frac{N^2}{q} + N + q\Bigr)\ln(2q).
+\]
+两边开平方即证 $|S_2(\alpha)| \ll \bigl(N q^{-1/2} + N^{1/2} + q^{1/2}\bigr)(\ln(2q))^{1/2}$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch13-3}]
+\textbf{(1) 互素换元恒等式}：当 $\gcd(m, c) = 1$ 时，存在模 $c$ 逆元 $\bar m$，且映射 $a \mapsto u \coloneqq ma \bmod c$ 是群 $(\Z/c\Z)^\times$ 的自同构。由于 $u\bar u \equiv 1 \pmod c$，有 $\bar a \equiv m \bar u \pmod c$，从而 $ma + n\bar a \equiv u + (mn)\bar u \pmod c$。于是
+\[
+  S(m, n; c) = \sum_{u \in (\Z/c\Z)^\times} e\!\left(\frac{u + mn\bar u}{c}\right) = S(1, mn; c).
+\]
+再作对合换元 $u \mapsto \bar u$，立得 $S(1, mn; c) = S(mn, 1; c)$。
+
+\textbf{(2) 扭曲乘法性与 Weil 界归约}：设 $c = c_1 c_2$ 且 $\gcd(c_1, c_2) = 1$，取整数 $\bar c_1, \bar c_2$ 使 $c_1\bar c_1 \equiv 1\pmod{c_2}$ 与 $c_2\bar c_2 \equiv 1\pmod{c_1}$。由中国剩余定理，群同构 $(\Z/c_1 c_2\Z)^\times \cong (\Z/c_1\Z)^\times \times (\Z/c_2\Z)^\times$ 将任意 $(a_1, a_2)$ 映为
+\[
+  a \equiv a_1 c_2 \bar c_2 + a_2 c_1 \bar c_1 \pmod{c_1 c_2}.
+\]
+直接核验 $a\cdot(\bar a_1 c_2 \bar c_2 + \bar a_2 c_1 \bar c_1) \equiv a_1\bar a_1(c_2\bar c_2)^2 \equiv 1 \pmod{c_1}$ 且模 $c_2$ 亦同余于 $1$，故逆元满足 $\bar a \equiv \bar a_1 c_2 \bar c_2 + \bar a_2 c_1 \bar c_1 \pmod{c_1 c_2}$。代入指数分子分母并利用恒等式 $\frac{c_2\bar c_2}{c_1 c_2} = \frac{\bar c_2}{c_1}$ 与 $\frac{c_1\bar c_1}{c_1 c_2} = \frac{\bar c_1}{c_2}$：
+\[
+  \frac{ma + n\bar a}{c_1 c_2}
+  \equiv \frac{(m\bar c_2)a_1 + (n\bar c_2)\bar a_1}{c_1}
+       + \frac{(m\bar c_1)a_2 + (n\bar c_1)\bar a_2}{c_2} \pmod 1.
+\]
+于是双重和完全分离为乘积：
+\begin{align*}
+  S(m, n; c_1 c_2)
+  &= \sum_{a_1\in(\Z/c_1\Z)^\times} e\!\left(\frac{m\bar c_2 a_1 + n\bar c_2\bar a_1}{c_1}\right)
+     \sum_{a_2\in(\Z/c_2\Z)^\times} e\!\left(\frac{m\bar c_1 a_2 + n\bar c_1\bar a_2}{c_2}\right) \\
+  &= S(m\bar c_2, n\bar c_2; c_1)\, S(m\bar c_1, n\bar c_1; c_2).
+\end{align*}
+设一般合数分解为 $c = \prod_{j=1}^r p_j^{e_j}$，重复应用上述扭曲乘法性得 $|S(m, n; c)| = \prod_{j=1}^r |S(m_j, n_j; p_j^{e_j})|$，其中 $m_j = m\overline{(c/p_j^{e_j})}$、$n_j = n\overline{(c/p_j^{e_j})}$。因 $c/p_j^{e_j}$ 与 $p_j$ 互素，故 $\gcd(m_j, n_j, p_j^{e_j}) = \gcd(m, n, p_j^{e_j})$。再注意到除数函数 $\tau(c) = \prod_j \tau(p_j^{e_j})$、$\gcd(m,n,c)^{1/2} = \prod_j \gcd(m,n,p_j^{e_j})^{1/2}$ 与 $c^{1/2} = \prod_j p_j^{e_j/2}$ 均为严格或通常乘性函数，因此只要对每个素数幂模 $p^e$ 成立 $|S(m', n'; p^e)| \le \tau(p^e)\gcd(m', n', p^e)^{1/2} p^{e/2}$，逐项相乘即得合数模 Weil 界 \eqref{eq:ch13-weil-bound}。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch13-4}]
+考虑交换 Lie 群 $G = \R$（极大紧子群 $K = \{0\}$）、余紧格 $\Gamma = \Z$ 与紧商圆周 $\Gamma\backslash G = \Z\backslash\R \cong S^1$（体积 $\Vol(\Z\backslash\R) = 1$）。平移不变 Laplacian $\Delta_\R \coloneqq -\frac{\dd^2}{\dd x^2}$ 在 $L^2(\Z\backslash\R)$ 上拥有完备规范正交特征基 $e_n(x) = e^{2\pi i n x}$（$n \in \Z$），对应特征值 $\lambda_n = (2\pi n)^2$。
+
+任取实偶速降函数 $g \in \mathcal{S}(\R)$，将其视作点对不变量核 $k(x, y) \coloneqq g(x - y)$，并构造 $\Z$-自守核与积分算子
+\[
+  K(x, y) \coloneqq \sum_{m \in \Z} g(x - y - m), \qquad
+  (L_g f)(x) \coloneqq \int_0^1 K(x, y) f(y)\,\dd y.
+\]
+\textbf{谱侧计算}：直接将 $L_g$ 作用于特征函数 $e_n(x)$：
+\[
+  (L_g e_n)(x) = \int_{-\infty}^\infty g(x - y) e^{2\pi i n y}\,\dd y
+  = \Bigl(\int_{-\infty}^\infty g(u) e^{-2\pi i n u}\,\dd u\Bigr) e_n(x)
+  = \hat g(2\pi n)\, e_n(x).
+\]
+因此 $L_g$ 是迹类算子，其谱侧迹为 $\Tr(L_g) = \sum_{n \in \Z} \hat g(2\pi n)$。
+
+\textbf{几何侧计算}：另一方面，沿对角线积分并按 $\Z$ 的共轭类（因 $\Z$ 交换，每个元素 $m \in \Z$ 自成一类，中心化子即 $\Z$ 本身）拆分：
+\[
+  \Tr(L_g) = \int_0^1 K(x, x)\,\dd x
+  = \sum_{m \in \Z} \int_0^1 g(-m)\,\dd x
+  = g(0) + \sum_{m \in \Z\setminus\{0\}} g(m).
+\]
+由 Fourier 反演 $g(0) = \frac{1}{2\pi}\int_{-\infty}^\infty \hat g(\xi)\,\dd\xi$，即得经典 Poisson 求和公式
+\[
+  \sum_{n \in \Z} \hat g(2\pi n) = \frac{\Vol(\Z\backslash\R)}{2\pi}\int_{-\infty}^\infty \hat g(\xi)\,\dd\xi + \sum_{m \neq 0} g(m).
+\]
+它与紧曲面 Selberg 迹公式 \eqref{eq:ch13-selberg-compact} 形成逐项精确对应：
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    结构成分 & 交换群 $\Z\backslash\R$（Poisson） & 非交换群 $\Gamma\backslash\mathbb{H}$（Selberg） \\
+    \midrule
+    谱参数与变换 & $\xi_n = 2\pi n$，$\hat g(\xi)$ & $r_j$（$\lambda_j = \frac{1}{4}+r_j^2$），Selberg 变换 $h(r)$ \\
+    单位类体积项 & $\frac{\Vol(\Z\backslash\R)}{2\pi}\int \hat g(\xi)\,\dd\xi$ & $\frac{\Vol(\Gamma\backslash\mathbb{H})}{4\pi}\int r\tanh(\pi r) h(r)\,\dd r$ \\
+    非平凡轨道项 & 闭测地线长 $|m|$（平直权重 $1$），$\sum_{m\neq 0} g(m)$ & 本原闭测地线 $m\ell(\gamma_0)$（双曲失稳权重 $\frac{\ell(\gamma_0)}{2\sinh(m\ell(\gamma_0)/2)}$） \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+\noindent 由此可见，Selberg 迹公式正是用非交换对称空间 $\SL_2(\R)/\SO(2)$ 上的球函数变换与双曲轨道积分替换了 $\R$ 上的欧氏 Fourier 变换。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch13-5}]
+展开 $|S_2(\alpha)|^4 = S_2(\alpha)^2 \overline{S_2(\alpha)}^2$ 并应用圆周正交关系 \eqref{eq:ch13-ortho}，四阶均值积分精确等于丢番图方程的解数：
+\[
+  I_4(N) \coloneqq \int_0^1 |S_2(\alpha)|^4\,\dd\alpha
+  = \#\bigl\{(n_1, n_2, n_3, n_4) \in \{1,\dots,N\}^4 : n_1^2 + n_2^2 = n_3^2 + n_4^2\bigr\}.
+\]
+将全部解按是否满足 $n_1 = n_3$ 分为两类：
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{对角解（$n_1 = n_3$）}：此时必有 $n_2 = n_4$，共有精确 $N^2$ 组解。
+  \item \textbf{非对角解（$n_1 \neq n_3$）}：由对称性 $(n_1, n_3) \leftrightarrow (n_3, n_1)$，非对角解总数为满足 $n_1 > n_3$（从而 $n_4 > n_2$）的解数之两倍。将方程改写为因式分解形式
+  \[
+    (n_1 - n_3)(n_1 + n_3) = (n_4 - n_2)(n_4 + n_2) \eqqcolon m > 0.
+  \]
+  固定一对满足 $1 \le n_3 < n_1 \le N$ 的整数，令 $u \coloneqq n_1 - n_3 \in [1, N-1]$ 与 $v \coloneqq n_1 + n_3 \in [3, 2N-1]$，则 $m = uv$ 随之确定。对于给定的正整数 $m$，每组满足 $n_4^2 - n_2^2 = m$（$1 \le n_2 < n_4 \le N$）的解对应正因子分解 $m = d_1 d_2$（置 $d_1 = n_4 - n_2,\ d_2 = n_4 + n_2$，唯一还原 $n_4 = (d_1+d_2)/2,\ n_2 = (d_2-d_1)/2$），故 $(n_4, n_2)$ 的个数不超过除数函数 $\tau(m) = \tau(uv)$。
+\end{enumerate}
+现利用初等次乘性不等式 $\tau(uv) \le \tau(u)\tau(v)$（$uv$ 的任意正因子 $d$ 均可表为 $d = a b$，其中 $a = \gcd(d, u) \mid u$、$b = d/a \mid v$，故映射 $(a, b) \mapsto ab$ 满射到 $uv$ 的全体因子集合）。因不同 $(n_1, n_3)$ 唯一对应不同 $(u, v)$，对非对角解求和得
+\[
+  I_4(N) \le N^2 + 2\sum_{1\le n_3 < n_1 \le N} \tau(n_1^2 - n_3^2)
+  \le N^2 + 2\sum_{u=1}^N \sum_{v=1}^{2N} \tau(u)\tau(v).
+\]
+调用初等除数和估计 $\sum_{m=1}^M \tau(m) = \sum_{d=1}^M \lfloor M/d\rfloor \le M\sum_{d=1}^M \frac{1}{d} \le M(\ln M + 1)$，代回上式即得
+\[
+  I_4(N) \le N^2 + 2\cdot N(\ln N + 1)\cdot 2N\bigl(\ln(2N) + 1\bigr) \ll N^2 (\ln N)^2 \ll_\varepsilon N^{2+\varepsilon}.
+\]
+这就给出了 Hua 引理在 $k = 2$ 时的完整自包含证明。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch13-6}]
+Sato--Tate 半圆密度 $f_{\mathrm{ST}}(\theta) = \frac{2}{\pi}\sin^2\theta$（$\theta \in [0, \pi]$）具有闭式累积分布函数
+\[
+  F_{\mathrm{ST}}(\theta) = \int_0^\theta \frac{2}{\pi}\sin^2 t\,\dd t = \frac{1}{\pi}\Bigl(\theta - \frac{1}{2}\sin(2\theta)\Bigr).
+\]
+下面给出自包含 Python（\texttt{NumPy}/\texttt{SciPy}）脚本，计算全部奇素数 $p \le 200$ 与 $p \le 500$ 的 Kloosterman 和 $S(1, 1; p)$，核验 Weil 界并完成 $6$ 格直方图与 Kolmogorov--Smirnov 统计检验：
+\begin{pythoncode}
+import math
+import numpy as np
+from scipy import stats
+
+def primes_up_to(limit):
+    sieve = np.ones(limit + 1, dtype=bool)
+    sieve[:2] = False
+    for p in range(2, math.isqrt(limit) + 1):
+        if sieve[p]:
+            sieve[p * p : limit + 1 : p] = False
+    return [int(p) for p in np.flatnonzero(sieve) if p >= 3]
+
+def kloosterman_11(p):
+    a = np.arange(1, p, dtype=np.int64)
+    ainv = np.array([pow(int(t), p - 2, p) for t in a], dtype=np.int64)
+    return float(np.sum(np.cos(2.0 * np.pi * ((a + ainv) % p) / p)))
+
+def sato_tate_cdf(theta):
+    return (theta - 0.5 * np.sin(2.0 * theta)) / np.pi
+
+for limit in (200, 500):
+    ps = primes_up_to(limit)
+    thetas = []
+    ratios = []
+    for p in ps:
+        s_val = kloosterman_11(p)
+        bound = 2.0 * math.sqrt(p)
+        assert abs(s_val) <= bound + 1e-9
+        u = max(-1.0, min(1.0, s_val / bound))
+        thetas.append(math.acos(u))
+        ratios.append(abs(s_val) / bound)
+
+    th = np.array(thetas)
+    edges = np.linspace(0.0, np.pi, 7)
+    counts, _ = np.histogram(th, bins=edges)
+    emp = counts / len(th)
+    theo = np.diff(sato_tate_cdf(edges))
+    ks_res = stats.kstest(th, sato_tate_cdf)
+
+    print(f"=== Kloosterman S(1,1;p) for 3 <= p <= {limit} (n={len(ps)}) ===")
+    print(f"  max |S|/(2sqrt(p)) = {max(ratios):.4f} <= 1.0")
+    for k in range(6):
+        print(f"  bin {k+1} [{edges[k]:.2f}, {edges[k+1]:.2f}]: "
+              f"emp={emp[k]:.3f}, ST={theo[k]:.3f}, count={counts[k]}")
+    print(f"  KS stat = {ks_res.statistic:.4f}, p-value = {ks_res.pvalue:.4f}")
+    assert ks_res.pvalue > 0.05
+\end{pythoncode}
+\textbf{结果说明}：全部奇素数均严格满足 Weil 界 $|S(1,1;p)| \le 2\sqrt{p}$；在 $p \le 200$（$45$ 个奇素数）与 $p \le 500$（$94$ 个奇素数）下，$\theta_p$ 的分箱频率已呈现中间高、两端低的半圆形特征，与 Sato--Tate 理论概率 $(0.029, 0.167, 0.304, 0.304, 0.167, 0.029)$ 高度一致，双侧 KS 检验无显著偏离。
+\end{solution}

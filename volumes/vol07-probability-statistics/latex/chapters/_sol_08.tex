@@ -1,0 +1,235 @@
+% ============================================================================
+% 第 8 章习题全解
+% ============================================================================
+\section*{第~8 章\texorpdfstring{\quad}{ }分枝过程、Kingman 合并过程与可逆 Markov 链截断}
+
+\begin{solution}[\ref{ex:ch8-1}]
+由几何分布 $p_k = (1-p)p^k$（$k\ge 0$，$0<p<1$），概率生成函数在 $s\in[0,1]$ 上为
+\[
+  f(s) = \sum_{k=0}^\infty (1-p)(ps)^k = \frac{1-p}{1-ps}.
+\]
+求导得均值 $m = f'(1) = \frac{p}{1-p}$，二阶因子矩 $f''(1) = \frac{2p^2}{(1-p)^2} = 2m^2$，故方差 $\sigma^2 = f''(1) + m - m^2 = m(m+1) = \frac{p}{(1-p)^2}$。分两种情形求 $f_n(s)$：
+\begin{enumerate}
+  \item \textbf{临界情形 $m = 1$（即 $p = 1/2$，$\sigma^2 = 2$）}：此时 $f(s) = \frac{1}{2-s}$，作线性分式变换得
+  \[
+    \frac{1}{1 - f(s)} = \frac{2-s}{1-s} = 1 + \frac{1}{1-s}.
+  \]
+  对 $n$ 归纳立得 $\frac{1}{1 - f_n(s)} = n + \frac{1}{1-s}$，解出显式迭代公式
+  \[
+    f_n(s) = 1 - \frac{1-s}{1 + n(1-s)} = \frac{n - (n-1)s}{n + 1 - ns}.
+  \]
+  代入 $s=0$ 得精确存续概率 $\Prob(Z_n > 0) = 1 - f_n(0) = \frac{1}{n+1}$，从而灭绝概率 $q = \lim_{n\to\infty} f_n(0) = 1$，且 $n\,\Prob(Z_n>0) = \frac{n}{n+1} \to 1 = \frac{2}{\sigma^2}$，与定理~\ref{thm:ch8-kolmogorov-yaglom} 完全吻合。
+  \item \textbf{非临界情形 $m \neq 1$（即 $p \neq 1/2$）}：不动点方程 $f(s) = s$ 等价于 $ps^2 - s + (1-p) = (s-1)(ps - (1-p)) = 0$，两根为 $s_1 = 1$ 与 $s_0 \coloneqq \frac{1-p}{p} = \frac{1}{m}$。直接计算 M\"obius 比值：
+  \[
+    \frac{f(s) - s_0}{f(s) - 1}
+    = \frac{(1-p)(s - s_0)/(1-ps)}{p(s-1)/(1-ps)}
+    = \frac{1}{m}\cdot\frac{s - s_0}{s - 1}.
+  \]
+  由归纳法得 $\frac{f_n(s) - s_0}{f_n(s) - 1} = m^{-n}\frac{s - s_0}{s - 1}$，整理（利用 $s_0 = 1/m$）解得
+  \[
+    f_n(s) = \frac{(m^n - 1) - m(m^{n-1} - 1)s}{(m^{n+1} - 1) - m(m^n - 1)s}.
+  \]
+  代入 $s=0$ 得 $f_n(0) = \frac{m^n - 1}{m^{n+1} - 1}$。若 $m < 1$（$p < 1/2$），则 $m^n\to 0$，故 $q = \lim_{n\to\infty} f_n(0) = 1$；若 $m > 1$（$p > 1/2$），则 $f_n(0) = \frac{1 - m^{-n}}{m - m^{-n}} \to \frac{1}{m} = \frac{1-p}{p} < 1$，故 $q = \frac{1-p}{p}$，与定理~\ref{thm:ch8-extinction} 一致。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch8-2}]
+(a) 由于 $T_k \sim \mathrm{Exp}\bigl(\binom{k}{2}\bigr)$ 的期望为 $\E[T_k] = \binom{k}{2}^{-1} = \frac{2}{k(k-1)} = 2\bigl(\frac{1}{k-1} - \frac{1}{k}\bigr)$，对 $n$ 个样本的最近共同祖先时间 $T_{\mathrm{MRCA}}^{(n)} = \sum_{k=2}^n T_k$ 作裂项求和：
+\[
+  \E\bigl[T_{\mathrm{MRCA}}^{(n)}\bigr]
+  = 2\sum_{k=2}^n \left(\frac{1}{k-1} - \frac{1}{k}\right)
+  = 2\left(1 - \frac{1}{n}\right).
+\]
+因为非负随机变量列 $T_{\mathrm{MRCA}}^{(n)} \uparrow T_{\mathrm{MRCA}} = \sum_{k=2}^\infty T_k$，由单调收敛定理得从无穷块汇聚至 $1$ 个祖先的总期望时间为
+\[
+  \E[T_{\mathrm{MRCA}}] = \lim_{n\to\infty} 2\left(1 - \frac{1}{n}\right) = 2.
+\]
+
+(b) 验证恒等式：
+\[
+  \frac{1}{k^2(k-1)^2}
+  = \left(\frac{1}{k-1} - \frac{1}{k}\right)^2
+  = \frac{1}{(k-1)^2} + \frac{1}{k^2} - \frac{2}{k-1} + \frac{2}{k}.
+\]
+由于各 $T_k$ 相互独立且 $\Var(T_k) = \binom{k}{2}^{-2} = \frac{4}{k^2(k-1)^2}$，结合 Basel 级数 $\sum_{j=1}^\infty \frac{1}{j^2} = \frac{\pi^2}{6}$ 与裂项求和，得
+\begin{align*}
+  \Var(T_{\mathrm{MRCA}})
+  &= 4\sum_{k=2}^\infty \frac{1}{k^2(k-1)^2} \\
+  &= 4\left[\sum_{k=2}^\infty \frac{1}{(k-1)^2}
+     + \sum_{k=2}^\infty \frac{1}{k^2}
+     - 2\sum_{k=2}^\infty \left(\frac{1}{k-1} - \frac{1}{k}\right)\right] \\
+  &= 4\left[\frac{\pi^2}{6} + \left(\frac{\pi^2}{6} - 1\right) - 2\right]
+   = 4\left(\frac{\pi^2}{3} - 3\right) \approx 1.1595 < \infty.
+\end{align*}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch8-3}]
+在连通 Hamming 图上，两构型 $x,y\in\mathcal{X}=\{1,\dots,q\}^V$ 相邻（$\rho(x,y)=1$）当且仅当它们仅在唯一顶点 $v\in V$ 处取值不同（$x(v)\neq y(v)$），其余顶点全同。记 $N(v)$ 为 $v$ 的邻点集，对任意顶点 $w$ 记其可用色集为 $A_w(x) \coloneqq \{1,\dots,q\}\setminus\{x(u) : u\in N(w)\}$，显然 $|A_w(x)| \ge q - \deg(w) \ge q - \Delta > \Delta \ge 1$。
+
+构造 $P(x,\cdot)$ 与 $P(y,\cdot)$ 的一步耦合 $(X_1,Y_1)$：两链同时均匀选取同一待更新顶点 $w\in V$，按 $w$ 分类：
+\begin{enumerate}
+  \item \textbf{$w \notin N(v)$}（包含 $w = v$）：此时 $x$ 与 $y$ 在 $N(w)$ 上完全一致，故 $A_w(x) = A_w(y)$。抽取同一均匀随机色 $U\sim\mathrm{Unif}(A_w(x))$ 并同时赋给 $X_1(w)=Y_1(w)=U$。特别地，若 $w = v$（概率 $1/n$），则 $X_1=Y_1$，距离降至 $\rho(X_1,Y_1)=0$；若 $w\notin N(v)\cup\{v\}$，则 $\rho(X_1,Y_1)=1$。
+  \item \textbf{$w \in N(v)$}：不妨设 $|A_w(x)| \le |A_w(y)|$。因 $x,y$ 仅在 $v$ 处不同，任何颜色 $c\in A_w(y)\setminus\{x(v)\}$ 均未在 $x$ 的 $N(w)$ 中出现，故 $A_w(y)\setminus\{x(v)\} \subseteq A_w(x)$。抽 $U\sim\mathrm{Unif}(A_w(y))$ 令 $Y_1(w)=U$，并规定 $X_1(w)$：
+  \begin{itemize}[leftmargin=1.4em]
+    \item 若 $U\neq x(v)$，令 $X_1(w) = U$（此时 $X_1(w)=Y_1(w)$，距离保持 $1$）；
+    \item 若 $U = x(v)$ 且 $|A_w(x)| = |A_w(y)|$，此时必有 $A_w(x)\setminus A_w(y) = \{y(v)\}$，令 $X_1(w) = y(v)$；
+    \item 若 $U = x(v)$ 且 $|A_w(x)| < |A_w(y)|$，此时必有 $|A_w(y)| = |A_w(x)| + 1$ 且 $A_w(x) = A_w(y)\setminus\{x(v)\}$，独立均匀抽取 $X_1(w)\sim\mathrm{Unif}(A_w(x))$。
+  \end{itemize}
+\end{enumerate}
+检验边缘分布正确性：当 $|A_w(x)|=|A_w(y)|=m$ 时，每个 $c\in A_w(x)\cap A_w(y)$ 被选概率为 $1/m$，而 $y(v)$ 被选概率为 $\Prob(U=x(v))=1/m$；当 $|A_w(y)|=m+1$ 且 $|A_w(x)|=m$ 时，每个 $c\in A_w(x)$ 被选概率为 $\frac{1}{m+1} + \frac{1}{m+1}\cdot\frac{1}{m} = \frac{1}{m}$，故 $X_1(w)\sim\mathrm{Unif}(A_w(x))$ 精确成立。
+
+在 $w\in N(v)$ 情形下，距离由 $1$ 增至 $2$ 仅可能发生在 $U = x(v)$ 时，其条件概率至多为 $\frac{1}{|A_w(y)|} \le \frac{1}{q-\Delta}$。综合全部 $w\in V$，
+\begin{align*}
+  \E\bigl[\rho(X_1,Y_1)\bigr]
+  &\le 1 - \frac{1}{n} + \frac{\deg(v)}{n}\cdot\frac{1}{q-\Delta} \\
+  &\le 1 - \frac{1}{n}\left(1 - \frac{\Delta}{q-\Delta}\right)
+   = 1 - \frac{q-2\Delta}{n(q-\Delta)}
+   \le \exp\!\left(-\frac{q-2\Delta}{n(q-\Delta)}\right).
+\end{align*}
+因 $q > 2\Delta$，收缩率 $\alpha \coloneqq \frac{q-2\Delta}{n(q-\Delta)} > 0$，且 $\diam_\rho(\mathcal{X}) = n$。由定理~\ref{thm:ch8-path-coupling} 知延拓链具唯一平稳分布（恰为正常 $q$-着色上的均匀分布 $\pi$），且混合时间满足
+\[
+  t_{\mathrm{mix}}(\varepsilon)
+  \le \left\lceil\frac{\ln(n/\varepsilon)}{\alpha}\right\rceil
+   = \left\lceil\frac{q-\Delta}{q-2\Delta}\,n\ln\!\left(\frac{n}{\varepsilon}\right)\right\rceil
+   = O(n\ln n).
+\]
+\end{solution}
+
+\begin{solution}[\ref{ex:ch8-4}]
+(a) 追踪原底牌下方牌数 $K_t\in\{0,1,\dots,n-1\}$ 的递增过程。当 $K_t = k$（$0\le k\le n-2$）时，牌堆位于原底牌下方（含紧贴其下）的空位共有 $k+1$ 个，在全部 $n$ 个等概率空位中占比 $\frac{k+1}{n}$。故每步洗牌使原底牌上升一位的概率独立地恒为 $\frac{k+1}{n}$，所需步数 $G_k \sim \mathrm{Geom}\bigl(\frac{k+1}{n}\bigr)$ 彼此独立。当 $K_t$ 首次达到 $n-1$（原底牌升至牌顶）后，再经确定性 $1$ 步 $G_{n-1} \equiv 1 \sim \mathrm{Geom}(n/n)$ 将其随机插回牌堆，即到达 $\tau_{\mathrm{top}}$。因此
+\[
+  \tau_{\mathrm{top}} = \sum_{k=0}^{n-1} G_k, \qquad
+  G_k \stackrel{\text{indep.}}{\sim} \mathrm{Geom}\!\left(\frac{k+1}{n}\right).
+\]
+令 $j = n - 1 - k$，则 $G_k$ 恰与收集 $n$ 种等概率赠券时从已有 $j$ 种增至 $j+1$ 种的等待时间 $\mathrm{Geom}\bigl(\frac{n-j}{n}\bigr)$ 同分布，故 $\tau_{\mathrm{top}}$ 与赠券收集时间精确同分布。
+
+(b) 借助上述同分布表示，将 $\tau_{\mathrm{top}}$ 视为独立均匀抽取 $\{1,\dots,n\}$ 集全所有元素所需次数。记 $B_i(t)$ 为前 $t$ 次抽样均未抽中编号 $i$ 的事件，则由并界与 $1-x\le e^{-x}$：
+\[
+  \Prob(\tau_{\mathrm{top}} > t)
+  = \Prob\!\left(\bigcup_{i=1}^n B_i(t)\right)
+  \le \sum_{i=1}^n \Prob(B_i(t))
+  = n\left(1 - \frac{1}{n}\right)^t
+  \le n e^{-t/n}.
+\]
+对任意 $c > 0$ 与满足 $t \ge n\ln n + cn$ 的正整数 $t$，立得 $\Prob(\tau_{\mathrm{top}} > t) \le n e^{-\ln n - c} = e^{-c}$。
+
+(c) 由例~\ref{ex:ch8-top-to-random} 知 $\tau_{\mathrm{top}}$ 是强平稳时；又因顶牌插入是群 $S_n$ 上的随机游走，全变差距离与初态无关。结合命题~\ref{prop:ch8-coupling-sst}(2) 并取 $c = \ln(1/\varepsilon)$，对 $t = \lceil n\ln n + n\ln(1/\varepsilon)\rceil$ 有
+\[
+  d(t) = \|P^t(\mathrm{id},\cdot) - \pi\|_{\TV}
+  \le \Prob_{\mathrm{id}}(\tau_{\mathrm{top}} > t)
+  \le e^{-\ln(1/\varepsilon)} = \varepsilon,
+\]
+从而 $t_{\mathrm{mix}}(\varepsilon) \le \lceil n\ln n + n\ln(1/\varepsilon)\rceil$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch8-5}]
+(a) \textbf{上界（Fourier $\ell^2$ 谱界）}：由定理~\ref{thm:ch8-hypercube-cutoff}(1) 取 $\alpha=1/2$，半懒惰游走的特征值为 $\lambda_S = 1 - |S|/n$（对 $|S|=k$ 重数为 $\binom{n}{k}$）。因链顶点传递，应用命题~\ref{prop:ch8-spectral-lsi}(1) 与 $1-u\le e^{-u}$ 得
+\begin{align*}
+  4 d_n(t)^2
+  &\le \sum_{k=1}^n \binom{n}{k}\left(1 - \frac{k}{n}\right)^{2t}
+   \le \sum_{k=1}^n \binom{n}{k} e^{-2kt/n} \\
+  &= \left(1 + e^{-2t/n}\right)^n - 1.
+\end{align*}
+取 $t = \lceil\frac{1}{2}n\ln n + cn\rceil$（$c>0$），有 $e^{-2t/n} \le n^{-1} e^{-2c}$，从而 $4 d_n(t)^2 \le (1 + e^{-2c}/n)^n - 1 \le \exp(e^{-2c}) - 1$，两边开方得
+\[
+  d_n\!\left(\left\lceil\tfrac{1}{2}n\ln n + cn\right\rceil\right)
+  \le \frac{1}{2}\sqrt{\exp(e^{-2c}) - 1}
+  \xrightarrow{c\to+\infty} 0.
+\]
+
+(b) \textbf{下界（Hamming 权重方差界与 CLT 轮廓）}：从 $X_0 = \mathbf{1}$ 出发，设 $R_t \coloneqq \sum_{i=1}^n U_i$ 为前 $t$ 步中从未被选中的坐标个数，其中 $U_i = \mathbf{1}_{\{\text{坐标 }i\text{ 未被刷新}\}}$。给定 $R_t = r$，未刷新的 $r$ 个坐标保持为 $1$，其余 $n-r$ 个已刷新坐标为独立均匀比特，故条件分布满足
+\[
+  W(X_t) \mid R_t \stackrel{d}{=} R_t + B_{n-R_t},
+  \qquad B_m \sim \mathrm{Bin}(m, 1/2).
+\]
+于是 $\E_{\mathbf{1}}[W(X_t)\mid R_t] = \frac{n + R_t}{2}$，$\Var_{\mathbf{1}}(W(X_t)\mid R_t) = \frac{n - R_t}{4}$。因 $\E[R_t] = n(1 - 1/n)^t$，立得 $\E_{\mathbf{1}}[W(X_t)] = \frac{n}{2}\bigl(1 + (1-1/n)^t\bigr)$。
+
+对任意 $i\neq j$，由于 $1 - \frac{2}{n} < (1 - \frac{1}{n})^2$，有非正相关性：
+\[
+  \Cov(U_i, U_j)
+  = \left(1 - \frac{2}{n}\right)^t - \left(1 - \frac{1}{n}\right)^{2t} \le 0,
+\]
+由此 $\Var(R_t) \le \sum_{i=1}^n \Var(U_i) \le \sum_{i=1}^n \E[U_i] = \E[R_t]$。代入全方差公式：
+\[
+  \Var_{\mathbf{1}}\bigl(W(X_t)\bigr)
+  = \frac{1}{4}\Var(R_t) + \frac{n - \E[R_t]}{4}
+  \le \frac{n}{4}.
+\]
+现取 $t_n \coloneqq \lfloor\frac{1}{2}n\ln n - cn\rfloor$（$c>0$），则 $\E[R_{t_n}] = n(1-1/n)^{t_n} = e^c\sqrt{n}\,(1 + o(1))$，而 $\Var(R_{t_n}/\sqrt{n}) \le \E[R_{t_n}]/n = O(n^{-1/2}) \to 0$，由 Chebyshev 不等式得 $R_{t_n}/\sqrt{n} \xrightarrow{\Prob} e^c$ 且 $(n - R_{t_n})/n \xrightarrow{\Prob} 1$。对特征函数取条件期望并应用控制收敛定理，得归一化二项项 $\frac{B_{n-R_{t_n}} - (n-R_{t_n})/2}{\sqrt{n}/2} \xrightarrow{d} \mathcal{N}(0,1)$。由 Slutsky 定理，
+\[
+  \frac{W(X_{t_n}) - n/2}{\sqrt{n}/2}
+  = \frac{R_{t_n}}{\sqrt{n}} + \frac{B_{n-R_{t_n}} - (n-R_{t_n})/2}{\sqrt{n}/2}
+  \xrightarrow{\;d\;} \mathcal{N}(e^c, 1),
+\]
+而在平稳分布下 $\frac{W - n/2}{\sqrt{n}/2} \xrightarrow{d} \mathcal{N}(0,1)$。考察测试集 $A_n \coloneqq \bigl\{x\in Q_n : W(x) > \frac{n}{2} + \frac{1}{4}e^c\sqrt{n}\bigr\}$，得
+\begin{align*}
+  \liminf_{n\to\infty} d_n(t_n)
+  &\ge \lim_{n\to\infty}\bigl(\Prob_{\mathbf{1}}(X_{t_n}\in A_n) - \pi(A_n)\bigr) \\
+  &= \bigl(1 - \Phi(-e^c/2)\bigr) - \bigl(1 - \Phi(e^c/2)\bigr) \\
+  &= 1 - 2\Phi(-e^c/2) \xrightarrow{c\to+\infty} 1.
+\end{align*}
+综合 (a) 与 (b)，半懒惰游走在 $\frac{1}{2}n\ln n$ 处呈现窗宽 $O(n)$ 的 Cutoff。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch8-6}]
+利用 Eulerian 数递推与精确大整数分数算术计算 $n=52$ 张牌在 $k=5,6,7,8,9$ 步后的精确全变差距离，并以稳定排序模拟 $2000$ 次逆鸽尾洗牌验证平均上升序列数。自包含程序如下：
+
+\begin{pythoncode}
+import math
+from fractions import Fraction
+import numpy as np
+
+rng = np.random.default_rng(86)
+n = 52
+
+def eulerian_row(m_max):
+    row = [0, 1]
+    for m in range(2, m_max + 1):
+        nxt = [0] * (m + 1)
+        for r in range(1, m + 1):
+            pr = row[r] if r < m else 0
+            nxt[r] = r * pr + (m - r + 1) * row[r - 1]
+        row = nxt
+    return row[1:]
+
+eul = eulerian_row(n)
+nf = math.factorial(n)
+assert sum(eul) == nf
+
+# 逐项计算精确 TV、渐近截断轮廓与逆洗牌模拟均值
+for k in (5, 6, 7, 8, 9):
+    a = 1 << k
+    an = a ** n
+    num = 0
+    probs_r = []
+    for r, cnt in enumerate(eul, 1):
+        top = a + n - r
+        cv = math.comb(top, n) if top >= n else 0
+        num += cnt * abs(nf * cv - an)
+        probs_r.append(float(Fraction(cnt * cv, an)))
+    tv = float(Fraction(num, 2 * an * nf))
+    c = a / (n ** 1.5)
+    asymp = math.erf(1.0 / (4.0 * math.sqrt(6.0) * c))
+    assert abs(sum(probs_r) - 1.0) < 1e-12
+    assert abs(tv - asymp) < 0.02
+    # 模拟 2000 次逆 $a$-洗牌, 统计下降数加 1 即上升序列数
+    reps = 2000
+    digits = rng.integers(0, a, size=(reps, n))
+    order = np.argsort(digits, axis=1, kind="stable")
+    r_emp = 1 + np.sum(order[:, :-1] > order[:, 1:], axis=1)
+    r_th = sum(r * p for r, p in enumerate(probs_r, 1))
+    assert abs(float(r_emp.mean()) - r_th) < 0.35
+    print(f"k={k}: TV={tv:.5f} asymp={asymp:.5f} "
+          f"E[R]={r_emp.mean():.2f}({r_th:.2f})")
+\end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+k=5: TV=0.92373 asymp=0.90923 E[R]=19.59(19.61)
+k=6: TV=0.61355 asymp=0.60227 E[R]=22.98(22.95)
+k=7: TV=0.33406 asymp=0.32759 E[R]=24.70(24.71)
+k=8: TV=0.16716 asymp=0.16744 E[R]=25.65(25.60)
+k=9: TV=0.08542 asymp=0.08419 E[R]=26.04(26.05)
+\end{verbatim}
+实验结果精确复现了定理~\ref{thm:ch8-riffle-shuffle} 的结论：(1) 在 $k=5$ 次洗牌时精确全变差距离仍高达 $0.92373$，而跨越 $k=6,7,8$ 时发生骤降（$0.61355 \to 0.33406 \to 0.16716$），此后每增加一次洗牌全变差距离近似减半（$0.16716 \to 0.08542$）；(2) 即使对有限样本 $n=52$，渐近截断轮廓 $\operatorname{erf}\bigl(\frac{1}{4\sqrt{6}\,c}\bigr)$ 已与精确值高度吻合（最大误差不足 $0.015$）；(3) $2000$ 次逆鸽尾洗牌模拟所得平均上升序列数 $E[R]$ 与精确理论期望的偏差不超过 $0.05$，随 $k$ 增大稳步逼近均匀置换期望 $(52+1)/2 = 26.50$。
+\end{solution}

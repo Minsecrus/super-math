@@ -9,16 +9,18 @@
   L1 (p.12): 5 Successive Minima and lattice point enumerator
   L1 (p.14): 6 An application: Bombieri-Vaaler extension of Siegel's lemma
 
-## chambert_loir_arakelov.txt (892 lines, 6 pp)
+## chambert_loir_arakelov.txt (1710 lines, 29 pp)
 
-  L1 (p.1): Angular dependence of the upper critical field in the high-pressure 1T' phase of MoTe2
-  L1 (p.1): Abstract
-  L1 (p.1): I Introduction
-  L1 (p.2): II Experiment
-  L1 (p.2): III Results and discussion
-  L1 (p.5): IV Conclusions
-  L1 (p.5): Acknowledgments
-  L1 (p.5): References
+  L1 (p.1): 1. Introduction
+  L1 (p.2): 2. Arithmetic intersection numbers
+  L1 (p.5): 3. The height of a variety
+  L1 (p.8): 4. Adelic metrics
+  L1 (p.12): 5. Arithmetic ampleness
+  L1 (p.15): 6. Measures
+  L1 (p.17): 7. Volumes
+  L1 (p.20): 8. Equidistribution
+  L1 (p.22): 9. The Bogomolov conjecture
+  L1 (p.27): Bibliography
 
 ## clark_abstract_gon.txt (2680 lines, 38 pp)
 

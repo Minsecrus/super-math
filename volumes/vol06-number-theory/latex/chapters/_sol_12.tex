@@ -1,0 +1,360 @@
+\section*{第~12 章\texorpdfstring{\quad}{ }筛法理论：Brun 筛、Selberg 筛、大筛法与素数间隔}
+
+\begin{solution}[\ref{ex:ch12-1}]
+对任意容许 $k$-元组 $\mathcal{H} = \{h_1, \dots, h_k\}$（$h_1 < \cdots < h_k$），平移不变性允许假定 $h_1 = 0$。当 $k \ge 2$ 时，模 $2$ 的容许条件 $\nu_{\mathcal{H}}(2) < 2$ 迫使 $\mathcal{H}$ 中所有元素同奇偶，因而全部为偶数，最小可能直径不小于 $2(k - 1)$。
+
+\textbf{检验 $(0, 2, 4)$ 与 $(0, 2, 6, 8)$}：
+\begin{itemize}[leftmargin=1.6em]
+  \item 对 $(0, 2, 4)$，模 $3$ 的剩余集合为 $\{0, 2, 1\} = \Z/3\Z$，故 $\nu(3) = 3$，违反容许性定义，非容许。
+  \item 对 $(0, 2, 6, 8)$，只需检验素数 $p \le 4$ 即 $p \in \{2, 3\}$：模 $2$ 仅取 $\{0\}$（$\nu(2) = 1 < 2$），模 $3$ 仅取 $\{0, 2\}$（$\nu(3) = 2 < 3$），故 $(0, 2, 6, 8)$ 容许。
+\end{itemize}
+
+\textbf{求最小容许直径 $H(3), H(4), H(5)$}：
+\begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+  \item $k = 3$：全偶三元组直径必为偶数且 $\ge 4$。直径为 $4$ 的唯一全偶三元组为 $(0, 2, 4)$，已证非容许。直径为 $6$ 时，$(0, 2, 6)$ 模 $2$ 占 $\{0\}$、模 $3$ 占 $\{0, 2\}$，容许（另一极值元组为 $(0, 4, 6)$）。故 $H(3) = 6$。
+  \item $k = 4$：全偶四元组直径 $\ge 6$。直径为 $6$ 的唯一全偶四元组为 $(0, 2, 4, 6)$，包含 $(0, 2, 4)$ 从而覆盖模 $3$ 全部剩余类，非容许。直径为 $8$ 时，$(0, 2, 6, 8)$ 已证容许。故 $H(4) = 8$。
+  \item $k = 5$：全偶五元组直径 $\ge 8$。直径为 $8$ 的唯一全偶五元组 $(0, 2, 4, 6, 8)$ 含 $(0, 2, 4)$ 而非容许。考察直径为 $10$ 的任意全偶五元组：它必是从六元偶集 $\{0, 2, 4, 6, 8, 10\}$ 中删去一个元素所得。将该六元集按模 $3$ 分类：
+  \[
+    0 \pmod 3:\ \{0, 6\}, \qquad
+    1 \pmod 3:\ \{4, 10\}, \qquad
+    2 \pmod 3:\ \{2, 8\}.
+  \]
+  每个模 $3$ 剩余类均恰含 $2$ 个元素，故无论删去其中哪一个元素，剩余的五元组在模 $3$ 的三个剩余类中各至少保留 $1$ 个元素，必满足 $\nu(3) = 3$，全部非容许。因此 $H(5) \ge 12$。直径为 $12$ 时，检验 $(0, 2, 6, 8, 12)$：模 $2$ 占 $\{0\}$（$< 2$），模 $3$ 占 $\{0, 2\}$（$< 3$），模 $5$ 占 $\{0, 2, 1, 3\}$（缺 $4$，$\nu(5) = 4 < 5$），故容许（另一极值元组为 $(0, 4, 6, 10, 12)$）。综上 $H(5) = 12$。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch12-2}]
+对充分大的 $x$，令 $\mathcal{A} \coloneqq \{n(n + 2) : x \le n \le 2x\}$（规模 $X = x + O(1)$），$\mathcal{P}$ 为全体素数，并取筛参数 $z = D \coloneqq x^{1/4}$。因对一切 $n \in [x, 2x]$ 均有 $n \ge x > D$，若 $n$ 与 $n + 2$ 同时为素数，必有 $\gcd(n(n + 2), P(D)) = 1$，从而
+\[
+  \pi_2(2x) - \pi_2(x) \;\le\; S(\mathcal{A}, \mathcal{P}, D).
+\]
+对每个无平方因子正整数 $d \mid P(D)$，同余方程 $n(n + 2) \equiv 0 \pmod p$ 当 $p = 2$ 时恰有 $\omega(2) = 1$ 个解，当奇素数 $p \ge 3$ 时恰有 $\omega(p) = 2$ 个解（$n \equiv 0, -2 \pmod p$）。由中国剩余定理，置 $\omega(d) \coloneqq \prod_{p \mid d} \omega(p)$，则在长度约 $x$ 的区间上恰有
+\[
+  |\mathcal{A}_d| = x\, g(d) + r_d, \qquad
+  g(d) = \frac{\omega(d)}{d}, \qquad
+  |r_d| \le \omega(d) \le \tau(d).
+\]
+调用 Selberg $\Lambda^2$-上界筛（定理~\ref{thm:ch12-selberg}），有
+\[
+  S(\mathcal{A}, \mathcal{P}, D)
+  \;\le\; \frac{x}{G(D)} + \sum_{d_1, d_2 \le D} |\lambda_{d_1}\lambda_{d_2}|\,|r_{[d_1, d_2]}|,
+\]
+其中 $G(D) = \sum_{m \le D} \mu^2(m) h(m)$，而乘性函数 $h$ 在素数处取值为
+\[
+  h(2) = \frac{1/2}{1 - 1/2} = 1 = \frac{2}{2}, \qquad
+  h(p) = \frac{2/p}{1 - 2/p} = \frac{2}{p - 2} > \frac{2}{p} \quad (p \ge 3).
+\]
+由此对任意无平方因子正整数 $m \ge 1$ 均成立 $h(m) = \prod_{p \mid m} h(p) \ge \frac{2^{\omega(m)}}{m} = \frac{\tau(m)}{m}$。
+
+\textbf{主项分母 $G(D)$ 的下界}：将每个正整数 $n \le D$ 唯一写作 $n = m s^2$，其中 $m \le D$ 无平方因子、$s \ge 1$。利用除数函数的次乘性 $\tau(m s^2) \le \tau(m)\tau(s^2)$，可得
+\[
+  \sum_{n \le D} \frac{\tau(n)}{n}
+  \le \Bigl(\sum_{m \le D} \mu^2(m) \frac{\tau(m)}{m}\Bigr)
+      \Bigl(\sum_{s = 1}^\infty \frac{\tau(s^2)}{s^2}\Bigr)
+  \le C\, G(D),
+\]
+其中级数常数由 Euler 乘积精确收敛：
+\[
+  C \coloneqq \sum_{s = 1}^\infty \frac{\tau(s^2)}{s^2}
+  = \prod_p \sum_{e = 0}^\infty \frac{2e + 1}{p^{2e}}
+  = \prod_p \frac{1 + p^{-2}}{(1 - p^{-2})^2}
+  = \frac{\zeta(2)^3}{\zeta(4)} = \frac{5\pi^2}{12} < \infty.
+\]
+另一方面，展开 $\tau(n) = \sum_{ab = n} 1$ 并限制到子区域 $a, b \le \sqrt{D}$ 得
+\[
+  \sum_{n \le D} \frac{\tau(n)}{n}
+  = \sum_{a b \le D} \frac{1}{ab}
+  \ge \Bigl(\sum_{a \le \sqrt{D}} \frac{1}{a}\Bigr)^2
+  \ge (\ln \sqrt{D})^2 = \frac{1}{4}(\ln D)^2.
+\]
+联立立得 $G(D) \ge \frac{3}{5\pi^2}(\ln D)^2 = \frac{3}{80\pi^2}(\ln x)^2$，从而主项满足 $\frac{x}{G(D)} \ll \frac{x}{(\ln x)^2}$。
+
+\textbf{余项估计}：因 $|\lambda_d| \le 1$ 且 $|r_{[d_1, d_2]}| \le \omega([d_1, d_2]) \le \omega(d_1)\omega(d_2) \le \tau(d_1)\tau(d_2)$，
+\[
+  \sum_{d_1, d_2 \le D} |\lambda_{d_1}\lambda_{d_2}|\,|r_{[d_1, d_2]}|
+  \le \Bigl(\sum_{d \le D} \tau(d)\Bigr)^2
+  \ll (D \ln D)^2 = x^{1/2}(\ln x)^2 = o\!\Bigl(\frac{x}{(\ln x)^2}\Bigr).
+\]
+合并主项与余项即证 $\pi_2(2x) - \pi_2(x) \ll \frac{x}{(\ln x)^2}$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch12-3}]
+记指标集 $\mathcal{D} \coloneqq \{d \le D : d \mid P(z)\}$（按升序排列，$|\mathcal{D}| = K$）。按题设定义 $K \times K$ 对称矩阵 $M$ 为 $M_{d_1, d_2} \coloneqq g([d_1, d_2])$，并定义上三角矩阵 $U$ 与正对角矩阵 $\Lambda$ 如下：
+\[
+  U_{m, d} \coloneqq \begin{cases}
+    g(d), & m \mid d, \\
+    0, & m \nmid d,
+  \end{cases}
+  \qquad
+  \Lambda \coloneqq \operatorname{diag}\bigl(h(m)\bigr)_{m \in \mathcal{D}},
+\]
+其中 $h(m) = \prod_{p \mid m} \frac{g(p)}{1 - g(p)} > 0$。
+
+\textbf{(1) 矩阵分解与求逆}：对任意 $d_1, d_2 \in \mathcal{D}$，直接计算 $(U^\top \Lambda^{-1} U)_{d_1, d_2}$：
+\begin{align*}
+  (U^\top \Lambda^{-1} U)_{d_1, d_2}
+  &= \sum_{\substack{m \in \mathcal{D} \\ m \mid d_1,\, m \mid d_2}} \frac{g(d_1) g(d_2)}{h(m)}
+   = g(d_1) g(d_2) \sum_{m \mid \gcd(d_1, d_2)} \frac{1}{h(m)} \\
+  &= g(d_1) g(d_2)\prod_{p \mid \gcd(d_1, d_2)} \Bigl(1 + \frac{1 - g(p)}{g(p)}\Bigr)
+   = \frac{g(d_1) g(d_2)}{g(\gcd(d_1, d_2))} = M_{d_1, d_2}.
+\end{align*}
+故 $M = U^\top \Lambda^{-1} U$（特别地 $M$ 严格正定）。验证上三角矩阵 $V_{d, m} \coloneqq \frac{\mu(m/d)}{g(d)}\mathbf{1}_{d \mid m}$ 即为 $U^{-1}$：
+\[
+  (VU)_{d, k} = \sum_{\substack{m \in \mathcal{D} \\ d \mid m \mid k}} \frac{\mu(m/d)}{g(d)} g(k)
+  = \frac{g(k)}{g(d)} \sum_{t \mid (k/d)} \mu(t) = \delta_{d, k}.
+\]
+
+\textbf{(2) 二次型极小化与 $|\lambda_d| \le 1$}：令向量 $y \coloneqq U\lambda$（即 $y_m = \sum_{m \mid d} \lambda_d g(d)$），则 $Q(\lambda) = \lambda^\top M \lambda = y^\top \Lambda^{-1} y = \sum_{m \in \mathcal{D}} y_m^2 / h(m)$。约束 $\lambda_1 = (U^{-1} y)_1 = 1$ 即 $\sum_{m \in \mathcal{D}} \mu(m) y_m = 1$。在加权内积 $\langle u, v \rangle_{\Lambda^{-1}} = \sum u_m v_m / h(m)$ 下，由 Cauchy--Schwarz 不等式，极小值 $1 / G(D, z)$ 在 $y_m = \frac{\mu(m) h(m)}{G(D, z)}$ 处唯一取得。代回 $\lambda = U^{-1} y$，记 $m = dr$（因 $m$ 无平方因子，必有 $\gcd(r, d) = 1$ 且 $h(dr) = h(d) h(r)$），得
+\[
+  \lambda_d = \frac{1}{g(d) G(D, z)} \sum_{\substack{r \le D/d,\, (r, d) = 1 \\ r \mid P(z)}} \mu(r)\,\mu(dr) h(d) h(r)
+  = \frac{\mu(d)}{G(D, z)\prod_{p \mid d}(1 - g(p))} \sum_{\substack{r \le D/d,\, (r, d) = 1 \\ r \mid P(z)}} h(r),
+\]
+此处用到 $\mu(r)\mu(dr) = \mu(r)^2 \mu(d) = \mu(d)$ 以及 $h(d)/g(d) = \prod_{p \mid d}(1 - g(p))^{-1}$。
+
+为证 $|\lambda_d| \le 1$，展开乘积 $\prod_{p \mid d}(1 - g(p))^{-1} = \prod_{p \mid d}(1 + h(p)) = \sum_{k \mid d} h(k)$，乘以右端和式得
+\[
+  \Bigl(\sum_{k \mid d} h(k)\Bigr)\sum_{\substack{r \le D/d,\, (r, d) = 1 \\ r \mid P(z)}} h(r)
+  = \sum_{\substack{k \mid d,\, r \le D/d \\ (r, d) = 1,\, r \mid P(z)}} h(kr).
+\]
+由于 $\gcd(k, r) = 1$ 且 $k \le d$，每个乘积 $m = kr$ 均唯一对应数对 $(k, r)$（$k = \gcd(m, d),\, r = m / k$），且满足 $m = kr \le d \cdot (D/d) = D$ 与 $m \mid P(z)$。故上式是 $G(D, z) = \sum_{m \in \mathcal{D}} h(m)$ 的正子集和，不大于 $G(D, z)$。两边同除以 $G(D, z)$ 立得 $|\lambda_d| \le 1$。
+
+\textbf{(3) 具体算例 $D = 6,\, g(d) = 1/d,\, P(z) = 30$}：$\mathcal{D} = \{1, 2, 3, 5, 6\}$，$h(m) = 1 / \varphi(m)$，故
+\[
+  h(1) = 1,\quad h(2) = 1,\quad h(3) = \frac{1}{2},\quad
+  h(5) = \frac{1}{4},\quad h(6) = \frac{1}{2},
+\]
+总和 $G(6) = 1 + 1 + \frac{1}{2} + \frac{1}{4} + \frac{1}{2} = \frac{13}{4}$。逐一按显式公式计算：
+\begin{align*}
+  \lambda_1 &= 1, &
+  \lambda_2 &= \frac{-1}{\frac{1}{2}\cdot\frac{13}{4}}\bigl(h(1) + h(3)\bigr) = -\frac{8}{13}\cdot\frac{3}{2} = -\frac{12}{13}, \\
+  \lambda_3 &= \frac{-1}{\frac{2}{3}\cdot\frac{13}{4}}\bigl(h(1) + h(2)\bigr) = -\frac{6}{13}\cdot 2 = -\frac{12}{13}, &
+  \lambda_5 &= \frac{-1}{\frac{4}{5}\cdot\frac{13}{4}} h(1) = -\frac{5}{13}, \\
+  \lambda_6 &= \frac{+1}{\frac{1}{3}\cdot\frac{13}{4}} h(1) = \frac{12}{13}.
+\end{align*}
+全部满足 $|\lambda_d| \le 1$。核验对角坐标 $y = U\lambda$：
+\begin{align*}
+  y_1 &= 1 - \frac{6}{13} - \frac{4}{13} - \frac{1}{13} + \frac{2}{13} = \frac{4}{13}, &
+  y_2 &= -\frac{6}{13} + \frac{2}{13} = -\frac{4}{13}, \\
+  y_3 &= -\frac{4}{13} + \frac{2}{13} = -\frac{2}{13}, &
+  y_5 &= -\frac{1}{13}, \qquad y_6 = \frac{2}{13}.
+\end{align*}
+确有 $y_m = \frac{\mu(m) h(m)}{13/4}$，且
+\[
+  Q(\lambda^*) = \sum_{m \in \mathcal{D}} \frac{y_m^2}{h(m)}
+  = \frac{16 + 16 + 8 + 4 + 8}{169} = \frac{52}{169} = \frac{4}{13} = \frac{1}{G(6)}.
+\]
+\end{solution}
+
+\begin{solution}[\ref{ex:ch12-4}]
+令中心位置 $c \coloneqq M + \frac{N + 1}{2}$，定义相移指数和
+\[
+  \widetilde{S}(\alpha) \coloneqq e(-c\alpha)\, S(\alpha)
+  = \sum_{n = M + 1}^{M + N} a_n\, e\bigl((n - c)\alpha\bigr).
+\]
+显然 $|\widetilde{S}(\alpha)| = |S(\alpha)|$ 逐点成立，且所有频率偏移均满足 $|n - c| \le \frac{N - 1}{2}$。
+
+记 $f(\alpha) \coloneqq |\widetilde{S}(\alpha)|^2 = \widetilde{S}(\alpha)\overline{\widetilde{S}(\alpha)} \in C^\infty(\R/\Z)$，其导数满足
+\[
+  |f'(\alpha)| = \bigl|2\operatorname{Re}\bigl(\widetilde{S}'(\alpha)\overline{\widetilde{S}(\alpha)}\bigr)\bigr|
+  \;\le\; 2\,|\widetilde{S}(\alpha)|\,|\widetilde{S}'(\alpha)|.
+\]
+由于点集 $\{\alpha_r\}_{r=1}^R$ 在 $\R/\Z$ 上 $\delta$-分离，各闭区间 $I_r \coloneqq [\alpha_r - \delta/2, \alpha_r + \delta/2]$（模 $1$）至多在端点处相交，互不重叠。对每个 $r$ 应用 Gallagher 微分引理（引理~\ref{lem:ch12-gallagher}(1)）并对 $r = 1, \dots, R$ 求和，得
+\begin{align*}
+  \sum_{r = 1}^R |S(\alpha_r)|^2
+  &= \sum_{r = 1}^R f(\alpha_r)
+   \le \sum_{r = 1}^R \Bigl(\frac{1}{\delta}\int_{I_r} f(\alpha)\,\dd\alpha
+       + \frac{1}{2}\int_{I_r} |f'(\alpha)|\,\dd\alpha\Bigr) \\
+  &\le \frac{1}{\delta}\int_0^1 |\widetilde{S}(\alpha)|^2\,\dd\alpha
+       + \int_0^1 |\widetilde{S}(\alpha)|\,|\widetilde{S}'(\alpha)|\,\dd\alpha.
+\end{align*}
+对右端第二项应用 Cauchy--Schwarz 不等式，并结合 Parseval 恒等式计算两个 $L^2(\R/\Z)$ 范数：
+\begin{align*}
+  \int_0^1 |\widetilde{S}(\alpha)|^2\,\dd\alpha &= \sum_{n = M + 1}^{M + N} |a_n|^2, \\
+  \int_0^1 |\widetilde{S}'(\alpha)|^2\,\dd\alpha
+  &= \sum_{n = M + 1}^{M + N} \bigl|2\pi i (n - c)\bigr|^2 |a_n|^2
+   \le \pi^2 (N - 1)^2 \sum_{n = M + 1}^{M + N} |a_n|^2.
+\end{align*}
+因此
+\[
+  \int_0^1 |\widetilde{S}(\alpha)|\,|\widetilde{S}'(\alpha)|\,\dd\alpha
+  \le \Bigl(\int_0^1 |\widetilde{S}|^2\Bigr)^{1/2}\Bigl(\int_0^1 |\widetilde{S}'|^2\Bigr)^{1/2}
+  \le \pi (N - 1) \sum_{n = M + 1}^{M + N} |a_n|^2.
+\]
+代回即得所求不等式
+\[
+  \sum_{r = 1}^R |S(\alpha_r)|^2
+  \;\le\; \bigl(\pi(N - 1) + \delta^{-1}\bigr)\sum_{n = M + 1}^{M + N} |a_n|^2.
+\]
+对于全体 Farey 分数 $a/q$（$1 \le q \le Q,\, 1 \le a \le q,\, \gcd(a, q) = 1$），任意两个相异既约分数满足 $|a/q - a'/q'| = \frac{|aq' - a'q|}{q q'} \ge \frac{1}{q q'} \ge Q^{-2}$（同样对模 $1$ 距离成立），故可取 $\delta = Q^{-2}$，立得 $\bigl(\pi(N - 1) + Q^2\bigr)\sum |a_n|^2 \le (\pi N + Q^2)\sum |a_n|^2$。
+
+\textbf{关于常数 $\pi$ 的优化}：Gallagher 证明逐点用绝对值放大了导数项 $2\pi(n - c)$ 且未利用全局频谱相位相消，故在 $N$ 项前引入因子 $\pi$；定理~\ref{thm:ch12-analytic-large-sieve} 通过对偶与 Beurling--Selberg 带限极值函数（在 $[-L, L]$ 外缓慢衰减但 Fourier 变换严格截断于 $[-\delta, \delta]$），避免了局部求导引入的因子 $\pi$，从而将上界常数精准改善至最优值 $N - 1 + Q^2$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch12-5}]
+\textbf{(1) 幂函数特例 $P(u) = (1 - u)^\ell$（$\ell \ge 0$）}：在 $k$-维单纯形 $\Delta_k$ 上，设 $u = t_1 + \cdots + t_k \in [0, 1]$，横截面体积元为 $\frac{u^{k - 1}}{(k - 1)!}\,\dd u$。利用 Beta 积分得
+\[
+  I_k(F) = \frac{1}{(k - 1)!}\int_0^1 u^{k - 1}(1 - u)^{2\ell}\,\dd u
+  = \frac{1}{(k - 1)!}\frac{\Gamma(k)\,\Gamma(2\ell + 1)}{\Gamma(k + 2\ell + 1)}
+  = \frac{\Gamma(2\ell + 1)}{\Gamma(k + 2\ell + 1)}.
+\]
+对 $J_k^{(1)}(F)$，记 $s \coloneqq t_2 + \cdots + t_k \in [0, 1]$，先对 $t_1 \in [0, 1 - s]$ 积分：
+\[
+  \int_0^{1 - s} (1 - s - t_1)^\ell\,\dd t_1 = \frac{(1 - s)^{\ell + 1}}{\ell + 1}.
+\]
+再在 $(k - 1)$-维单纯形 $\Delta_{k - 1}$ 上积分其平方（$k \ge 2$，横截面体积元为 $\frac{s^{k - 2}}{(k - 2)!}\,\dd s$）：
+\begin{align*}
+  J_k^{(1)}(F)
+  &= \frac{1}{(\ell + 1)^2 (k - 2)!} \int_0^1 s^{k - 2}(1 - s)^{2\ell + 2}\,\dd s \\
+  &= \frac{1}{(\ell + 1)^2}\frac{\Gamma(2\ell + 3)}{\Gamma(k + 2\ell + 2)}.
+\end{align*}
+由对称性 $M_k(F) = k J_k^{(1)}(F) / I_k(F)$，利用 $\Gamma(z + 1) = z\Gamma(z)$ 约分得
+\[
+  M_k(F) = k\cdot\frac{(2\ell + 2)(2\ell + 1)}{(\ell + 1)^2 (k + 2\ell + 1)}
+  = \frac{2k(2\ell + 1)}{(\ell + 1)(k + 2\ell + 1)}.
+\]
+令 $y \coloneqq 2\ell + 1 \ge 1$，则 $\ell + 1 = (y + 1)/2$，化为
+\[
+  M_k(F) = \frac{4 k y}{(y + 1)(k + y)}
+  = \frac{4}{1 + \frac{1}{y} + \frac{y}{k} + \frac{1}{k}}.
+\]
+由均值不等式 $\frac{1}{y} + \frac{y}{k} \ge \frac{2}{\sqrt{k}}$，故对一切 $k \ge 2$ 与 $\ell \ge 0$ 均有
+\[
+  M_k(F) \;\le\; \frac{4}{\bigl(1 + 1/\sqrt{k}\bigr)^2} \;<\; 4.
+\]
+
+\textbf{(2) 任意连续函数 $P \in C([0, 1])$ 的严格上界 $M_k(F) < 4$}：令 $g(t) \coloneqq \int_t^1 P(u)\,\dd u$，则 $g \in C^1([0, 1])$、$g(1) = 0$ 且 $g'(t) = -P(t)$。同 (1) 用单纯形横截面体积元化简：
+\[
+  I_k(F) = \frac{1}{(k - 1)!}\int_0^1 t^{k - 1} g'(t)^2\,\dd t, \qquad
+  k J_k^{(1)}(F) = \frac{k}{(k - 2)!}\int_0^1 t^{k - 2} g(t)^2\,\dd t,
+\]
+故权重比等于
+\[
+  M_k(F) = k(k - 1)\,\frac{\int_0^1 t^{k - 2} g(t)^2\,\dd t}{\int_0^1 t^{k - 1} g'(t)^2\,\dd t}.
+\]
+作变量代换 $t = x^2$（$x \in [0, 1]$，$\dd t = 2x\,\dd x$），记 $f(x) \coloneqq g(x^2)$，则 $f(1) = 0$ 且 $f'(x) = 2x g'(x^2)$。代入两积分分别得
+\begin{align*}
+  \int_0^1 t^{k - 2} g(t)^2\,\dd t &= 2\int_0^1 x^{2k - 3} f(x)^2\,\dd x, \\
+  \int_0^1 t^{k - 1} g'(t)^2\,\dd t &= \frac{1}{2}\int_0^1 x^{2k - 3} f'(x)^2\,\dd x,
+\end{align*}
+从而
+\[
+  M_k(F) = 4k(k - 1)\,\frac{\int_0^1 x^{2k - 3} f(x)^2\,\dd x}{\int_0^1 x^{2k - 3} f'(x)^2\,\dd x}.
+\]
+现取光滑函数 $h(x) \coloneqq \frac{k x}{2 - x^2}$（在 $[0, 1]$ 上无奇点），展开非负积分并对交叉项分部积分：
+\begin{align*}
+  0 &\le \int_0^1 x^{2k - 3}\bigl(f'(x) + h(x) f(x)\bigr)^2\,\dd x \\
+    &= \int_0^1 x^{2k - 3} f'(x)^2\,\dd x + \Bigl[x^{2k - 3} h(x) f(x)^2\Bigr]_0^1 \\
+    &\quad + \int_0^1 \Bigl(x^{2k - 3} h(x)^2 - \bigl(x^{2k - 3} h(x)\bigr)'\Bigr) f(x)^2\,\dd x.
+\end{align*}
+检查边界项：在 $x = 1$ 处因 $f(1) = 0$ 为零；在 $x = 0$ 处因 $x^{2k - 3} h(x) = \frac{k x^{2k - 2}}{2 - x^2}$ 且 $2k - 2 \ge 2$ 亦为零。计算 $f(x)^2$ 的系数函数：
+\[
+  \frac{\bigl(x^{2k - 3} h(x)\bigr)'}{x^{2k - 3}} - h(x)^2
+  = h'(x) + \frac{2k - 3}{x} h(x) - h(x)^2.
+\]
+代入 $h(x) = \frac{kx}{2 - x^2}$ 与 $h'(x) = \frac{k(2 + x^2)}{(2 - x^2)^2}$ 通分整理：
+\begin{align*}
+  h' + \frac{2k - 3}{x} h - h^2
+  &= \frac{k(2 + x^2) + k(2k - 3)(2 - x^2) - k^2 x^2}{(2 - x^2)^2} \\
+  &= \frac{4k(k - 1) - k(3k - 4)x^2}{(2 - x^2)^2} \\
+  &= k(k - 1) + \frac{k x^2\bigl(k - (k - 1)x^2\bigr)}{(2 - x^2)^2}.
+\end{align*}
+由于对一切 $x \in (0, 1]$ 均有 $k - (k - 1)x^2 \ge 1 > 0$，且 $f \not\equiv 0$（否则 $P = -g' \equiv 0$），故严格不等式成立：
+\[
+  \int_0^1 x^{2k - 3} f'(x)^2\,\dd x \;>\; k(k - 1)\int_0^1 x^{2k - 3} f(x)^2\,\dd x.
+\]
+代回即证对任意非零 $P \in C([0, 1])$ 与一切 $k \ge 2$ 恒有 $M_k(F) < 4$。在 Bombieri--Vinogradov 分布水平 $\theta = 1/2$ 下，门槛条件 $\frac{\theta}{2} M_k(F) > 1$ 即 $M_k(F) > 4$，故任何一维 GPY 权重均在 $\theta = 1/2$ 处严格失效。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch12-6}]
+下面的自包含 Python（\texttt{NumPy}/\texttt{SciPy}）程序在 $k = 5$ 时精确组装一维 GPY 基与多维全对称单项式基 $\{m_\lambda(t_1, \dots, t_5)\}$（总次数 $\le 3, 4, 5$）对应的矩阵 $(M_I, M_J)$，求解广义特征值并与一维 Bessel 理论上限比对：
+\begin{pythoncode}
+import math
+from itertools import permutations
+import numpy as np
+from scipy.linalg import eigh
+from scipy.special import jn_zeros
+
+k = 5
+
+# (1) 1D GPY basis powers of (1 - sum t) for deg 0..6 and Bessel ceiling
+deg_gpy = 6
+A_gpy = np.zeros((deg_gpy + 1, deg_gpy + 1))
+B_gpy = np.zeros((deg_gpy + 1, deg_gpy + 1))
+for i in range(deg_gpy + 1):
+    for j in range(deg_gpy + 1):
+        B_gpy[i, j] = math.factorial(i + j) / math.factorial(k + i + j)
+        A_gpy[i, j] = k * math.factorial(i + j + 2) / ((i + 1) * (j + 1) * math.factorial(k + i + j + 1))
+M5_gpy = float(eigh(A_gpy, B_gpy, eigvals_only=True)[-1])
+j31 = float(jn_zeros(k - 2, 1)[0])
+M5_bessel = 4.0 * k * (k - 1) / (j31 ** 2)
+
+# (2) Full symmetric monomial basis on 5D simplex up to degree maxDeg
+def partitions_bounded(max_sum, max_len):
+    res = [()]
+    def gen(rem, max_v, cur):
+        if len(cur) == max_len:
+            return
+        for v in range(min(rem, max_v), 0, -1):
+            nxt = cur + (v,)
+            res.append(nxt)
+            gen(rem - v, v, nxt)
+    gen(max_sum, max_sum, ())
+    return res
+
+def solve_full_sym_M5(max_deg):
+    parts = partitions_bounded(max_deg, k)
+    mons = [sorted(set(permutations(lam + (0,) * (k - len(lam))))) for lam in parts]
+    fact = [math.factorial(i) for i in range(2 * max_deg + k + 5)]
+
+    # Integrate each symmetric monomial wrt t1 over [0, 1 - S']
+    J_terms, J_sym = [], []
+    for mlist in mons:
+        acc, sym_acc = {}, {}
+        for tup in mlist:
+            a1, rest = tup[0], tup[1:]
+            key = (a1 + 1, rest)
+            acc[key] = acc.get(key, 0.0) + 1.0 / (a1 + 1)
+            skey = (a1 + 1, tuple(sorted(rest, reverse=True)))
+            sym_acc[skey] = sym_acc.get(skey, 0.0) + 1.0 / (a1 + 1)
+        J_terms.append(list(acc.items()))
+        J_sym.append(list(sym_acc.items()))
+
+    n = len(parts)
+    M_I, M_J = np.zeros((n, n)), np.zeros((n, n))
+    for i in range(n):
+        ci, ti = len(mons[i]), mons[i][0]
+        for j in range(i, n):
+            s_i = 0.0
+            for tj in mons[j]:
+                num, deg = 1, 0
+                for a, b in zip(ti, tj):
+                    num *= fact[a + b]
+                    deg += a + b
+                s_i += num / fact[k + deg]
+            M_I[i, j] = M_I[j, i] = ci * s_i
+
+            s_j = 0.0
+            for (b1, r1), c1 in J_sym[i]:
+                for (b2, r2), c2 in J_terms[j]:
+                    B = b1 + b2
+                    num, deg = fact[B], B
+                    for a, b in zip(r1, r2):
+                        num *= fact[a + b]
+                        deg += a + b
+                    s_j += c1 * c2 * num / fact[(k - 1) + deg]
+            M_J[i, j] = M_J[j, i] = k * s_j
+
+    vals = eigh(M_J, M_I, eigvals_only=True)
+    return float(vals[-1]), n
+
+print(f"1D GPY (deg 6): M5 = {M5_gpy:.6f}, Bessel ceiling = {M5_bessel:.6f} (< 2)")
+prev = M5_bessel
+for deg in (3, 4, 5):
+    val, nb = solve_full_sym_M5(deg)
+    print(f"Full sym deg<={deg} ({nb:2d} basis): M5 >= {val:.6f}")
+    assert val > prev
+    prev = val
+assert M5_gpy < M5_bessel < 2.0 < prev and prev > 2.006
+\end{pythoncode}
+\textbf{结果说明}：一维 GPY 基的极大权重比严格收敛于 Bessel 理论上限 $4\cdot 5\cdot 4 / j_{3, 1}^2 \approx 1.965290 < 2$，在 Elliott--Halberstam 猜想（$\theta = 1$）下依然无法以 $k = 5$ 证明有界间隔；改用多维对称单项式基后，仅取总次数 $\le 3$（$7$ 个基函数）即给出 $M_5 \ge 2.002887 > 2$，推进至总次数 $\le 5$（$19$ 个基函数）则达到 $M_5 \ge 2.006794 > 2$，直接推出条件有界间隔 $\liminf(p_{n+1} - p_n) \le H(5) = 12$。
+\end{solution}

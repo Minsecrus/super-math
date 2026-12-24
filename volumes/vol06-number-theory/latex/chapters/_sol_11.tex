@@ -1,0 +1,248 @@
+\section*{第~11 章\texorpdfstring{\quad}{ }Dirichlet \texorpdfstring{$L$}{L}-函数、零点密度估计与临界线矩问题}
+
+\begin{solution}[\ref{ex:ch11-1}]
+设 $\chi \pmod q$（$q > 1$）为原特征。先利用加法特征正交性 $\sum_{n\bmod q} e\bigl((a-b)n/q\bigr) = q\,\mathbf{1}_{a\equiv b\pmod q}$ 计算模长平方和：
+\begin{align*}
+  \sum_{n\bmod q} |\tau(n, \chi)|^2
+  &= \sum_{a, b \bmod q} \chi(a)\overline{\chi(b)}
+     \sum_{n\bmod q} e\!\left(\frac{(a-b)n}{q}\right) \\
+  &= q\sum_{a\bmod q} |\chi(a)|^2 = q\,\varphi(q).
+\end{align*}
+另一方面，由命题~\ref{prop:ch11-dirl-gauss-pv}(1) 的可分离性，对一切 $n \in \Z$ 均有 $\tau(n, \chi) = \overline{\chi(n)}\,\tau(\chi)$（当 $\gcd(n,q)=1$ 时由变量替换 $b \equiv an\pmod q$ 得证；当 $d = \gcd(n,q) > 1$ 时因 $q/d < q$ 非诱导模，存在与 $q$ 互素的 $c \equiv 1 \pmod{q/d}$ 使 $\chi(c)\neq 1$，令 $a \mapsto ca$ 得 $\tau(n,\chi) = \chi(c)\tau(n,\chi)$ 从而为零）。将可分离性代入上式左侧得
+\[
+  \sum_{n\bmod q} |\tau(n, \chi)|^2
+  = |\tau(\chi)|^2 \sum_{n\bmod q} |\chi(n)|^2
+  = \varphi(q)\,|\tau(\chi)|^2.
+\]
+两式比较并约去 $\varphi(q) \ge 1$，立得 $|\tau(\chi)|^2 = q$，即 $|\tau(\chi)| = \sqrt{q}$。
+
+\textbf{非原特征反例}：
+\begin{itemize}[leftmargin=1.6em]
+  \item 取 $q = 4$ 的主特征 $\chi_0^{(4)}$（导子 $q^* = 1$）：$\tau(\chi_0^{(4)}) = e(1/4) + e(3/4) = i + (-i) = 0 \neq \sqrt{4} = 2$。
+  \item 取 $q = 8$ 上由原特征 $\chi_{-4} \pmod 4$ 诱导的非主特征 $\psi$（$\psi(1)=\psi(5)=1,\ \psi(3)=\psi(7)=-1$）：
+  \[
+    \tau(\psi) = e(1/8) - e(3/8) + e(5/8) - e(7/8) = \bigl(e(1/8) - e(3/8)\bigr)\bigl(1 + e(1/2)\bigr) = 0 \neq \sqrt{8}.
+  \]
+  \item 取 $q = 12$ 上由 $\chi_{-4}$ 诱导的非主特征 $\eta$（$\eta(1)=\eta(5)=1,\ \eta(7)=\eta(11)=-1$）：
+  \[
+    \tau(\eta) = 2i\left(\sin\frac{\pi}{6} + \sin\frac{5\pi}{6}\right) = 2i,
+    \qquad |\tau(\eta)| = 2 = \sqrt{4} \neq \sqrt{12}.
+  \]
+\end{itemize}
+一般地，由原特征 $\chi^* \pmod{q^*}$ 诱导的模 $q$ 特征 $\psi$ 满足 $\tau(\psi) = \mu(q/q^*)\chi^*(q/q^*)\tau(\chi^*)$，故只要 $q^* < q$ 便恒有 $|\tau(\psi)| \le \sqrt{q^*} < \sqrt{q}$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch11-2}]
+\textbf{情形 1：$\chi \pmod q$ 为原特征（$q \ge 3$）}。在 $\tau(n, \bar\chi) = \chi(n)\tau(\bar\chi)$ 中除以非零量 $\tau(\bar\chi)$（由习题~\ref{ex:ch11-1} 知 $|\tau(\bar\chi)| = \sqrt{q}$），得反演式 $\chi(n) = \frac{1}{\tau(\bar\chi)}\sum_{a=1}^{q-1}\overline{\chi(a)} e(an/q)$。对 $n \in (M, M+N]$ 求和并交换求和次序：
+\[
+  \sum_{n=M+1}^{M+N} \chi(n)
+  = \frac{1}{\tau(\bar\chi)}\sum_{a=1}^{q-1} \overline{\chi(a)}\sum_{n=M+1}^{M+N} e\!\left(\frac{an}{q}\right).
+\]
+对每个 $1 \le a \le q - 1$，等比级数满足
+\[
+  \left|\sum_{n=M+1}^{M+N} e\!\left(\frac{an}{q}\right)\right|
+  = \left|\frac{e(aN/q) - 1}{e(a/q) - 1}\right|
+  \le \frac{2}{2\sin(\pi a/q)} = \frac{1}{\sin(\pi a/q)}.
+\]
+由 $\sin(\pi u)$ 在 $[0, 1/2]$ 上的凹性知 $\sin(\pi u) \ge 2u$，再结合对称性 $\sin(\pi(q-a)/q) = \sin(\pi a/q)$，得
+\begin{align*}
+  \sum_{a=1}^{q-1}\frac{1}{\sin(\pi a/q)}
+  &\le 2\sum_{a=1}^{\lfloor q/2\rfloor}\frac{q}{2a}
+  = q\sum_{a=1}^{\lfloor q/2\rfloor}\frac{1}{a} \\
+  &\le q\left(1 + \int_1^{q/2}\frac{\dd t}{t}\right)
+  = q(\ln q + 1 - \ln 2).
+\end{align*}
+因 $q \ge 3$ 时有 $1 - \ln 2 \approx 0.307 < \ln 3 \le \ln q$，故上式不超过 $2q\ln q$。取模并除以 $|\tau(\bar\chi)| = \sqrt{q}$，即证
+\[
+  \left|\sum_{n=M+1}^{M+N}\chi(n)\right| \le \frac{2q\ln q}{\sqrt{q}} = 2\sqrt{q}\ln q.
+\]
+
+\textbf{情形 2：一般非主特征 $\chi \pmod q$（$q \ge 3$）}。设 $\chi$ 由导子 $q^* \ge 3$ 的原特征 $\chi^* \pmod{q^*}$ 诱导，记 $k \coloneqq q/q^*$。因 $\gcd(n, q^*) > 1$ 时 $\chi^*(n) = 0$，由 M\"obius 反演有恒等式 $\chi(n) = \chi^*(n)\mathbf{1}_{\gcd(n,k)=1} = \chi^*(n)\sum_{d\mid \gcd(n,k)}\mu(d)$。代入区间求和并令 $n = dm$：
+\[
+  \sum_{n=M+1}^{M+N}\chi(n)
+  = \sum_{d\mid k}\mu(d)\chi^*(d)\sum_{\frac{M}{d} < m \le \frac{M+N}{d}}\chi^*(m).
+\]
+每个内层和由情形 1 界以 $2\sqrt{q^*}\ln q^* \le 2\sqrt{q^*}\ln q$，而无平方因子 $d\mid k$ 至多有 $2^{\omega(k)}$ 个。注意到对一切素数 $p \ge 5$ 皆有 $2/\sqrt{p} < 1$，故
+\[
+  \frac{2^{\omega(k)}}{\sqrt{k}}
+  = \prod_{p\mid k}\frac{2}{p^{v_p(k)/2}}
+  \le \frac{2}{\sqrt{2}}\cdot\frac{2}{\sqrt{3}}
+  = \sqrt{\frac{8}{3}} < 2,
+\]
+即 $2^{\omega(k)} \le 2\sqrt{k}$。由此得 $\left|\sum_{n=M+1}^{M+N}\chi(n)\right| \le 2\sqrt{k}\cdot 2\sqrt{q^*}\ln q = 4\sqrt{q}\ln q$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch11-3}]
+设 $D < 0$ 为基本判别式，$q \coloneqq |D|$，则 $\chi_D \pmod q$ 为奇实原特征（$\chi_D(-1) = -1$、$\bar\chi_D = \chi_D$、$\tau(\chi_D) = i\sqrt{q}$）。由原特征反演式 $\chi_D(n) = \frac{1}{\tau(\chi_D)}\sum_{a=1}^{q-1}\chi_D(a)e(an/q)$ 及 Dirichlet 判别法（对 $1 \le a \le q-1$，部分和 $\sum_{n\le N} e(an/q)$ 一致有界，允许交换有限和与极限），得
+\begin{align*}
+  L(1, \chi_D)
+  &= \frac{1}{i\sqrt{q}}\sum_{a=1}^{q-1}\chi_D(a)\sum_{n=1}^{\infty}\frac{e(an/q)}{n} \\
+  &= \frac{1}{i\sqrt{q}}\sum_{a=1}^{q-1}\chi_D(a)\left[-\ln\!\left(2\sin\frac{\pi a}{q}\right) + i\pi\!\left(\frac{1}{2} - \frac{a}{q}\right)\right].
+\end{align*}
+作替换 $a \mapsto q - a$：因 $\chi_D(q-a) = -\chi_D(a)$ 而 $\ln(2\sin(\pi a/q))$ 保持不变，故对数项求和恒为零；同时 $\sum_{a=1}^{q-1}\chi_D(a) = 0$ 消去 $\frac{1}{2}i\pi$ 项。整理即得有限和公式
+\[
+  L(1, \chi_D) = -\frac{\pi}{q^{3/2}}\sum_{a=1}^{q-1} a\,\chi_D(a)
+  = -\frac{\pi}{|D|^{3/2}}\,S(D),
+  \qquad S(D) \coloneqq \sum_{a=1}^{|D|-1} a\,\chi_D(a).
+\]
+下面对六个基本判别式逐一计算 $S(D)$ 并核验类数公式 $L(1,\chi_D) = \frac{2\pi h(D)}{w(D)\sqrt{|D|}}$：
+\begin{itemize}[leftmargin=1.6em]
+  \item $D = -3$（$w=6, h=1$）：$\chi_{-3}(1)=1, \chi_{-3}(2)=-1$，$S(-3) = 1 - 2 = -1$，得 $L(1,\chi_{-3}) = \frac{\pi}{3\sqrt{3}} = \frac{2\pi\cdot 1}{6\sqrt{3}}$。
+  \item $D = -4$（$w=4, h=1$）：$\chi_{-4}(1)=1, \chi_{-4}(3)=-1$，$S(-4) = 1 - 3 = -2$，得 $L(1,\chi_{-4}) = \frac{2\pi}{8} = \frac{\pi}{4} = \frac{2\pi\cdot 1}{4\sqrt{4}}$。
+  \item $D = -7$（$w=2, h=1$）：模 $7$ 二次剩余为 $\{1,2,4\}$、非剩余为 $\{3,5,6\}$，$S(-7) = 7 - 14 = -7$，得 $L(1,\chi_{-7}) = \frac{\pi}{\sqrt{7}} = \frac{\pi\cdot 1}{\sqrt{7}}$。
+  \item $D = -8$（$w=2, h=1$）：$\chi_{-8}(1)=\chi_{-8}(3)=1$、$\chi_{-8}(5)=\chi_{-8}(7)=-1$，$S(-8) = 4 - 12 = -8$，得 $L(1,\chi_{-8}) = \frac{\pi}{\sqrt{8}} = \frac{\pi\cdot 1}{\sqrt{8}}$。
+  \item $D = -11$（$w=2, h=1$）：模 $11$ 二次剩余为 $\{1,3,4,5,9\}$（和 $22$）、非剩余和 $55 - 22 = 33$，$S(-11) = -11$，得 $L(1,\chi_{-11}) = \frac{\pi}{\sqrt{11}}$。
+  \item $D = -23$（$w=2, h=3$）：模 $23$ 二次剩余为 $\{1,2,3,4,6,8,9,12,13,16,18\}$（和为 $92$），总和 $\frac{22\cdot 23}{2} = 253$，非剩余和为 $161$，故 $S(-23) = 92 - 161 = -69 = -3\cdot 23$，得
+  \[
+    L(1, \chi_{-23}) = \frac{69\pi}{23\sqrt{23}} = \frac{3\pi}{\sqrt{23}},
+  \]
+  精确核验 $h(-23) = 3$（与第~8 章三个约化二元型 $x^2+xy+6y^2$ 与 $2x^2\pm xy+3y^2$ 吻合）。
+\end{itemize}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch11-4}]
+在 $\operatorname{Re} s > 1$ 上，将 $F(s) = \sum_{m\le U}\Lambda(m)m^{-s}$ 与 $G(s) = \sum_{d\le V}\mu(d)d^{-s}$ 代入 \eqref{eq:ch11-dirl-vaughan-ds} 右端展开：
+\begin{align*}
+  &F - \zeta' G - \zeta F G + \left(-\frac{\zeta'}{\zeta} - F\right)(1 - \zeta G) \\
+  &\quad = F - \zeta' G - \zeta F G - \frac{\zeta'}{\zeta} + \zeta' G - F + \zeta F G
+  = -\frac{\zeta'}{\zeta},
+\end{align*}
+故 Dirichlet 级数恒等式精确成立。逐项计算右端四项中 $n^{-s}$ 的系数：
+\begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+  \item $F(s)$ 的第 $n$ 项系数为 $\Lambda(n)\mathbf{1}_{n\le U}$，当 $n > U$ 时为零；
+  \item 因 $-\zeta'(s) = \sum_{\ell=1}^\infty (\ln\ell)\ell^{-s}$，故 $-\zeta'(s)G(s)$ 的第 $n$ 项系数为 $a_1(n) = \sum_{d\ell=n,\, d\le V}\mu(d)\ln\ell$；
+  \item $-\zeta(s)F(s)G(s)$ 的第 $n$ 项系数为 $a_2(n) = -\sum_{dmk=n,\, d\le V,\, m\le U}\mu(d)\Lambda(m)$；
+  \item 末项中 $-\frac{\zeta'(s)}{\zeta(s)} - F(s) = \sum_{m>U}\Lambda(m)m^{-s}$，而
+  \[
+    1 - \zeta(s)G(s) = \sum_{k=1}^{\infty} \left(\mathbf{1}_{k=1} - \sum_{\substack{d\mid k\\ d\le V}}\mu(d)\right) k^{-s}.
+  \]
+  若 $1 \le k \le V$，则 $d\mid k$ 自动满足 $d \le V$，由 M\"obius 反演 $\sum_{d\mid k}\mu(d) = \mathbf{1}_{k=1}$ 知系数严格为零；若 $k > V$，则 $\mathbf{1}_{k=1} = 0$，系数恰为 $-b_k$（其中 $b_k \coloneqq \sum_{d\mid k,\, d\le V}\mu(d)$）。故末项第 $n$ 项系数恰为 $a_3(n) = -\sum_{mk=n,\, m>U,\, k>V}\Lambda(m)b_k$。
+\end{enumerate}
+比较 $n > U$ 时两端 $n^{-s}$ 系数即得 $\Lambda(n) = a_1(n) + a_2(n) + a_3(n)$。
+
+进而将 $\sum_{n\le x}\Lambda(n)\chi(n)$ 拆为 $\sum_{n\le U}\Lambda(n)\chi(n) + S_1 + S_2 + S_3$：
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{I 型和 $S_1$}：
+  \[
+    S_1 = \sum_{d\le V}\mu(d)\chi(d)\sum_{\frac{U}{d} < \ell \le \frac{x}{d}} (\ln\ell)\,\chi(\ell).
+  \]
+  \item \textbf{I 型和 $S_2$}：合并乘积 $t \coloneqq dm \le UV$ 并记 $c_t \coloneqq \sum_{dm=t,\, d\le V,\, m\le U}\mu(d)\Lambda(m)$，得
+  \[
+    S_2 = -\sum_{t\le UV} c_t\,\chi(t)\sum_{\frac{U}{t} < k \le \frac{x}{t}} \chi(k),
+  \]
+  其系数满足 $|c_t| \le \sum_{m\mid t}|\mu(t/m)|\Lambda(m) \le \sum_{m\mid t}\Lambda(m) = \ln t$。
+  \item \textbf{II 型双线性二进和 $S_3$}：令 $M_j \coloneqq 2^j U$（$0 \le j \le \lfloor\log_2(x/(UV))\rfloor$），拆为
+  \[
+    S_3 = -\sum_{j} \sum_{M_j < m \le \min(2M_j,\, x/V)} \Lambda(m)\chi(m)
+      \sum_{V < k \le x/m} b_k\,\chi(k),
+  \]
+  其系数满足 $|b_k| = \bigl|\sum_{d\mid k,\, d\le V}\mu(d)\bigr| \le \sum_{d\mid k} 1 = \tau(k)$。
+\end{itemize}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch11-5}]
+由定理~\ref{thm:ch11-dirl-page}(1)，存在有效常数 $c_1 > 0$，使得对一切导子 $q \le Q$ 的原特征 $\chi \pmod q$，在区域 $\sigma \ge 1 - \frac{c_1}{\ln(Q(|t|+2))}$ 内任何零点必为实特征的实单零点。因此只需证明：存在有效常数 $c_2 \in (0, c_1]$，使得不可能存在两个互异实原特征 $\chi_1 \pmod{q_1}$ 与 $\chi_2 \pmod{q_2}$（$q_1, q_2 \le Q$）同时拥有实零点 $\beta_1, \beta_2 > 1 - \frac{c_2}{\ln Q}$。
+
+反设存在这样的两个实原特征 $\chi_1 \neq \chi_2$ 及其各自实零点 $\beta_1, \beta_2 \in (1/2, 1)$。因 $\chi_1, \chi_2$ 为互异实原特征，乘积 $\chi_3 \coloneqq \chi_1\chi_2 \pmod{q_1 q_2}$ 是模 $q_1 q_2$ 的\textbf{非主}实特征；记诱导 $\chi_3$ 的原特征为 $\chi_3^* \pmod{q_3}$，则 $1 < q_3 \mid q_1 q_2 \le Q^2$。构造乘积
+\[
+  F(s) \coloneqq \zeta(s)\,L(s,\chi_1)\,L(s,\chi_2)\,L(s,\chi_3).
+\]
+对一切实数 $\sigma \in (1, 2]$，展开对数导数得非负级数：
+\[
+  0 \le -\frac{F'(\sigma)}{F(\sigma)}
+  = \sum_{n=1}^{\infty} \frac{\Lambda(n)\bigl(1+\chi_1(n)\bigr)\bigl(1+\chi_2(n)\bigr)}{n^\sigma}.
+\]
+另一方面，按 \eqref{eq:ch11-dirl-induce} 将非原特征 $L(s,\chi_3)$ 过渡至原特征 $L(s,\chi_3^*)$：
+\[
+  -\frac{L'(\sigma,\chi_3)}{L(\sigma,\chi_3)}
+  = -\frac{L'(\sigma,\chi_3^*)}{L(\sigma,\chi_3^*)}
+    + \sum_{p\mid q_1 q_2} \frac{\chi_3^*(p)\ln p}{p^\sigma - \chi_3^*(p)}.
+\]
+对每个素因子 $p \mid q_1 q_2$，因 $\sigma > 1$ 有 $|p^\sigma - \chi_3^*(p)| > p - 1 \ge 1$，故 $\left|\frac{\chi_3^*(p)\ln p}{p^\sigma - \chi_3^*(p)}\right| \le \frac{\ln p}{p - 1} \le \ln p$，由此有限 Euler 因子总误差满足
+\[
+  \left|\sum_{p\mid q_1 q_2} \frac{\chi_3^*(p)\ln p}{p^\sigma - \chi_3^*(p)}\right|
+  \le \sum_{p\mid q_1 q_2}\ln p \le \ln(q_1 q_2) \le 2\ln Q.
+\]
+对 $\chi_1, \chi_2, \chi_3^*$ 分别调用 \eqref{eq:ch11-dirl-logderiv-bound}（保留 $\beta_1$ 与 $\beta_2$ 两项，舍去其余全部负项 $-\operatorname{Re}\frac{1}{\sigma-\rho} < 0$），并结合 $-\frac{\zeta'(\sigma)}{\zeta(\sigma)} \le \frac{1}{\sigma-1} + C_0$（$1 < \sigma \le 2$），得到
+\begin{align*}
+  0 &\le \frac{1}{\sigma - 1} + C_0 + C_0(\ln q_1 + \ln q_2 + \ln q_3) + 2\ln Q \\
+    &\quad - \frac{1}{\sigma - \beta_1} - \frac{1}{\sigma - \beta_2}.
+\end{align*}
+因 $q_1, q_2 \le Q$ 且 $q_3 \le Q^2$，令有效常数 $C_3 \coloneqq 5C_0 + 2$（对 $Q \ge 2$ 吸收常数 $C_0 \le 2C_0\ln Q$ 则取 $C_3 \coloneqq 6C_0 + 2$），并置 $\beta \coloneqq \min(\beta_1, \beta_2)$。由 $\sigma - \beta_j \le \sigma - \beta$（$j=1,2$）即得
+\[
+  \frac{2}{\sigma - \beta}
+  \le \frac{1}{\sigma - \beta_1} + \frac{1}{\sigma - \beta_2}
+  \le \frac{1}{\sigma - 1} + C_3 \ln Q.
+\]
+现取 $\sigma \coloneqq 1 + \frac{\delta}{\ln Q}$（取定最优参数 $\delta \coloneqq \frac{\sqrt{2} - 1}{C_3}$，满足 $\sigma \le 2$ 因 $C_3 \ge 2$ 且 $\ln Q \ge \ln 2$）。代入上式：
+\[
+  \sigma - \beta \ge \frac{2\delta}{(1 + C_3\delta)\ln Q}
+  \implies
+  1 - \beta \ge \frac{\delta(1 - C_3\delta)}{(1 + C_3\delta)\ln Q}
+  = \frac{3 - 2\sqrt{2}}{C_3 \ln Q}.
+\]
+由此可见，取有效常数 $c_2 \coloneqq \min\bigl(c_1,\ \frac{3 - 2\sqrt{2}}{2C_3}\bigr) > 0$，即可确保 $\min(\beta_1, \beta_2) < 1 - \frac{c_2}{\ln Q}$，从而全体导子 $q \le Q$ 的原特征 $L$-函数在该区域内至多拥有一个实单零点。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch11-6}]
+自包含 Python（NumPy）验证程序如下：通过 Eratosthenes 筛提取素数幂与 $\Lambda(n)$ 权值，逐模 $1 \le q \le 100$ 统计 $\max_{(a,q)=1}|\psi(x;q,a) - x/\varphi(q)|$ 并与 $\sqrt{x}$ 标度及平方根启发和对比：
+\begin{pythoncode}
+import math
+import numpy as np
+
+def bv_error_stats(x, Q=100):
+    is_p = np.ones(x + 1, dtype=bool)
+    is_p[:2] = False
+    for p in range(2, math.isqrt(x) + 1):
+        if is_p[p]:
+            is_p[p * p :: p] = False
+    primes = np.nonzero(is_p)[0]
+    ns_list = [primes]
+    ws_list = [np.log(primes.astype(float))]
+    for p in primes:
+        if p * p > x:
+            break
+        pk, lp = int(p) * int(p), math.log(int(p))
+        ex_n, ex_w = [], []
+        while pk <= x:
+            ex_n.append(pk)
+            ex_w.append(lp)
+            pk *= int(p)
+        ns_list.append(np.array(ex_n, dtype=np.int64))
+        ws_list.append(np.array(ex_w, dtype=float))
+    all_n = np.concatenate(ns_list)
+    all_w = np.concatenate(ws_list)
+
+    err_sum, heur_sum = 0.0, 0.0
+    worst = (0.0, 1, 0)
+    for q in range(1, Q + 1):
+        cnt = np.bincount(all_n % q, weights=all_w, minlength=q)
+        cop = np.array([math.gcd(a, q) == 1 for a in range(q)], dtype=bool)
+        phi = int(np.sum(cop))
+        diffs = np.abs(cnt[cop] - x / phi)
+        idx = int(np.argmax(diffs))
+        emax = float(diffs[idx])
+        err_sum += emax
+        heur_sum += math.sqrt(x / phi)
+        if emax > worst[0]:
+            a_bad = int(np.nonzero(cop)[0][idx])
+            worst = (emax, q, a_bad)
+    return err_sum, heur_sum, worst
+
+ratios = []
+for x in (10000, 50000, 100000):
+    es, hs, worst = bv_error_stats(x, 100)
+    r_sqrt = es / math.sqrt(x)
+    r_log = es / (math.sqrt(x) * math.log(x))
+    r_heur = es / hs
+    ratios.append(r_sqrt)
+    print(f"x={x:6d}: E={es:8.1f}, E/sqrt(x)={r_sqrt:5.2f}, "
+          f"E/(sqrt(x)*ln x)={r_log:4.2f}, E/heur={r_heur:.3f}, "
+          f"max=(q={worst[1]}, a={worst[2]}, err={worst[0]:.1f})")
+
+# Verify stable sqrt(x) scaling across an order of magnitude in x
+assert all(35.0 < r < 45.0 for r in ratios)
+assert es / 100000 < 0.15
+\end{pythoncode}
+\textbf{数值结果解读}：固定 $Q = 100$，当 $x$ 从 $10^4$ 增至 $5\times 10^4$ 与 $10^5$ 时，总误差分别为 $E \approx 4087.3,\ 9387.2,\ 12497.0$；相对主项比值 $E/x$ 从 $0.409$ 单调下降至 $0.125$，而规范化比值 $E(x, 100)/\sqrt{x}$ 始终稳定在 $39.5\text{--}42.0$ 区间，且与逐模平方根启发和 $\sum_{q\le 100}\sqrt{x/\varphi(q)}$ 的比值稳定于 $1.59\text{--}1.69$。这直观印证了在平均意义下各模误差遵循平方根抵消律（对应定理~\ref{thm:ch11-dirl-bv} 的分布水平 $\theta = 1/2$）。
+\end{solution}

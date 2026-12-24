@@ -1,35 +1,802 @@
 % ============================================================================
-% 15_causal_inference_potential_outcomes.tex — 第 15 章 因果推断（骨架）
-% 参考归档：hernan_robins_whatif.pdf, peters_invariant_causal.pdf
+% 15_causal_inference_potential_outcomes.tex — 第 15 章 因果推断
 % ============================================================================
 \chapter{因果推断：潜在结果框架、结构因果图与不变预测}\label{ch:15}
 
-\begin{intuition}[从观察性条件分布跃迁至干预分布与反事实识别]
-  本章将第~5 章传统统计推断（描述关联 $\Prob(Y\mid X)$）严格提升到因果层级（干预 $\Prob(Y\mid do(X))$ 与反事实）：融合 Rubin 潜在结果框架（倾向得分、双重稳健 AIPW、工具变量与断点回归）、Pearl DAG 结构因果模型（d-分离与 $do$-演算完备性）、半参数影响函数/Double ML，以及跨环境不变因果预测（ICP）。待补齐完整证明、Python 镜像与 6 道分层习题及解答。
+\begin{intuition}[从观察性关联分布跃迁至干预分布与反事实识别]
+第~5 章建立的统计推断理论围绕观测联合分布 $\Prob(X, A, Y)$ 与条件期望 $\E[Y\mid A=a, X=x]$ 展开，旨在回答“看到处理状态 $A=a$ 时，结果 $Y$ 通常如何表现”。然而科学决策与政策评估追问的是本质不同的问题：“若通过外部干预将整个总体的处理强制设为 $A=a$，结果分布 $\Prob(Y\mid \mathrm{do}(A=a))$ 将如何变化？对已观测到 $(A=0, Y=y)$ 的个体，若当初接受了 $A=1$，结果本会是多少？”从关联迈向因果，必须显式引入数据生成之外的结构性识别假设，并将“非参数可识别性”与“有限样本统计估计”清晰分离。
+
+本章循着现代因果推断的三条核心主线系统展开：
+\begin{enumerate}
+  \item \textbf{潜在结果框架与准实验识别}：以 Neyman--Rubin 潜在结果定义因果效应，建立 SUTVA、条件可忽略性与重叠性三大公理，证明 Rosenbaum--Rubin 倾向得分定理与增广逆概率加权（AIPW）的双重稳健乘积偏差恒等式，并在无随机化混杂情形下推导工具变量（IV / LATE）、双重差分（DID）与断点回归（RDD）的精确识别公式；
+  \item \textbf{结构因果图、$do$-演算与反事实}：形式化 Pearl 结构因果模型（SCM）与 $d$-分离准则，剖析混杂、中介与碰撞节点陷阱（Berkson 悖论与 M-偏倚），由 $do$-演算三条规则证明后门与前门调整公式，给出非参数可识别性的图论完备判据（ID 算法与树篱障碍），并阐明三阶因果梯、反事实三步法、辛普森悖论本质与 Rosenbaum 灵敏度分析；
+  \item \textbf{半参数效率、去偏机器学习与不变预测}：将第~5 章参数 Cram\'er--Rao 下界推广为路径导数意义下的有效影响函数（EIF），证明交叉拟合与 Neyman 正交性使非参数干扰估计仅需 $o_{\Prob}(n^{-1/4})$ 速率即可实现 $\sqrt{n}$-渐近正态，进而建立多环境干预下的不变因果预测（ICP）理论、有限样本覆盖保证与分布外稳健接口。
+\end{enumerate}
 \end{intuition}
 
-\section{潜在结果、可识别性与准实验方法}\label{sec:ch15-po}
-\begin{itemize}[leftmargin=1.6em]
-  \item TODO：Neyman--Rubin 潜在结果 $(Y(0), Y(1))$、因果推断根本困境、SUTVA 一致性、条件可忽略性（Unconfoundedness）与重叠假设（Positivity）。
-  \item TODO：倾向得分定理（Rosenbaum--Rubin）、逆概率加权（IPW）、增广逆概率加权双重稳健估计量（AIPW，只要结果模型或倾向模型其一正确即一致！）。
-  \item TODO：非随机化混淆处理：工具变量（IV / Wald 估计与 Angrist--Imbens--Rubin LATE）、双重差分（DID）与断点回归（RDD）。
-\end{itemize}
+% ----------------------------------------------------------------------------
+\section{潜在结果、可识别性与准实验识别策略}\label{sec:ch15-caus-po}
+% ----------------------------------------------------------------------------
 
-\section{结构因果图（DAG）、\texorpdfstring{$do$}{do}-演算与反事实}\label{sec:ch15-dag}
-\begin{itemize}[leftmargin=1.6em]
-  \item TODO：结构因果模型（SCM）、d-分离（碰撞节点 Collider 陷阱 vs 混杂/中介！）、马尔可夫兼容性。
-  \item TODO：后门（Back-door）与前门（Front-door）调整公式；Pearl $do$-演算三条规则与 Huang--Valtorta/Shpitser--Pearl 完备识别算法（含 ID 算法判据）。
-  \item TODO：Pearl 三阶因果梯（关联 $\to$ 干预 $\to$ 反事实 Abduction--Action--Prediction）、辛普森悖论本质与 Rosenbaum 灵敏度分析。
-\end{itemize}
+在 Neyman--Rubin 框架下，因果效应被定义为同一研究个体在不同反事实处理水平下的结果之差。设样本空间中每个个体 $i$ 关联二元处理 $A_i\in\{0,1\}$、处理前协变量向量 $X_i\in\mathcal{X}\subseteq\R^p$ 以及一对\term{潜在结果}（potential outcomes）\idxtarget{idx:ch15-caus-potential-outcomes}$\bigl(Y_i(0), Y_i(1)\bigr)\in\R^2$，分别表示个体 $i$ 在未接受处理与接受处理时的结果。个体因果效应定义为 $\tau_i \coloneqq Y_i(1) - Y_i(0)$。由于现实中每个个体至多被观测到一种处理状态，$Y_i(0)$ 与 $Y_i(1)$ 永远无法同时实现，这被称为\term{因果推断的根本困境}（fundamental problem of causal inference）。因此统计推断通常转向总体层面的因果泛函：
+\begin{align*}
+  \tau &\coloneqq \E\bigl[Y(1) - Y(0)\bigr] && \text{（平均处理效应，ATE）}, \\
+  \tau_{\mathrm{ATT}} &\coloneqq \E\bigl[Y(1) - Y(0)\mid A=1\bigr] && \text{（处理组平均效应，ATT）}, \\
+  \tau(x) &\coloneqq \E\bigl[Y(1) - Y(0)\mid X=x\bigr] && \text{（条件平均处理效应，CATE）}.
+\end{align*}
+从观测数据 $W_i \coloneqq (X_i, A_i, Y_i) \stackrel{\mathrm{i.i.d.}}{\sim} P$ 非参数识别上述因果泛函，依赖三项结构公理。
 
-\section{半参数有效界、Double ML 与不变因果预测}\label{sec:ch15-dml}
-\begin{itemize}[leftmargin=1.6em]
-  \item TODO：有效影响函数（EIF）与半参数 Cram\'er--Rao 方差下界（衔接第~5 章）；AIPW 的 Neyman 正交性与 Chernozhukov 等双重/去偏机器学习（DML 交叉拟合使非参数 ML  nuisance 仅需 $o(n^{-1/4})$ 速率！）。
-  \item TODO：Peters--B\"uhlmann--Meinshausen 不变因果预测（ICP）：利用多环境干预下真因果机制的条件分布不变性给出置信因果父节点集合（与分布外泛化稳健性接口）。
-\end{itemize}
+\begin{definition}[SUTVA、条件可忽略性与重叠性]\label{def:ch15-caus-po}\idxtarget{idx:ch15-caus-sutva}
+设每个个体的完整随机向量为 $\bigl(X, A, Y(0), Y(1)\bigr)$，观测样本为 $W=(X,A,Y)$。定义\term{倾向得分}（propensity score）为条件处理概率 $e(x) \coloneqq \Prob(A=1\mid X=x)$。称观测分布满足强可忽略识别公理，若以下三条同时成立：
+\begin{enumerate}
+  \item \textbf{稳定个体处理值假设（SUTVA）与一致性}：不同个体间不存在处理溢出或交互干扰，且每种处理水平无隐藏多版本差异，从而观测结果与潜在结果由\term{一致性}（consistency）精确关联：
+  \begin{equation}\label{eq:ch15-caus-consistency}
+    Y = A\,Y(1) + (1-A)\,Y(0) = Y(A).
+  \end{equation}
+  \item \textbf{条件可忽略性 / 条件可交换性}（unconfoundedness / conditional exchangeability）：给定可观测协变量 $X$ 后，处理分配与潜在结果条件独立：
+  \begin{equation}\label{eq:ch15-caus-unconf}
+    \bigl(Y(0),\, Y(1)\bigr) \perp A \mid X.
+  \end{equation}
+  \item \textbf{重叠性 / 正性}（overlap / positivity）：存在常数 $\eta \in (0, 1/2)$，使得倾向得分几乎必然远离边界 $0$ 与 $1$：
+  \begin{equation}\label{eq:ch15-caus-positivity}
+    \eta \le e(X) \le 1 - \eta \qquad \text{a.s.}
+  \end{equation}
+\end{enumerate}
+\end{definition}
 
-\section{代码镜像与习题规划（待补）}\label{sec:ch15-plan}
-\begin{itemize}[leftmargin=1.6em]
-  \item TODO（代码）：Python (NumPy/SciPy) (a) 实现合成强混杂非线性数据上的 naive 回归、IPW、结果回归、AIPW 与交叉拟合 DML 估计量对照（验证单项模型误设时 AIPW 仍无偏且呈现 $n^{-1/2}$ 收敛）；(b) 实现 DAG d-分离算法与最小后门调整集枚举器，并演示错误控制碰撞节点（Berkson 悖论）引发虚假负相关。
-  \item TODO（习题，对应 \texttt{\_sol\_15.tex}）：(1) 易：构造显式数值辛普森悖论并分别按“混杂”与“中介”两种因果图给出正确效应；(2) 易：证明 AIPW 估计量的双重稳健性（条件期望拆解）；(3) 中：验证前门调整公式（含不可观测混杂 $U$ 情形）；(4) 中：推导二元工具变量下 2SLS 恰好识别依从者局部平均处理效应（LATE）；(5) 难：证明部分线性模型 ATE 的有效影响函数与 Neyman 正交性消除一阶偏差；(6) 编：实现 4 环境合成 SCM 上的 ICP 不变性假设检验（残差跨环境 Chow/KS 检验）准确识别真因果父集。
+在随机对照试验中，$A$ 独立于 $\bigl(Y(0),Y(1)\bigr)$ 且 $\Prob(A=1)\in(0,1)$，公理 (2)--(3) 自动成立，观测组均值差 $\E[Y\mid A=1] - \E[Y\mid A=0]$ 直接等于 $\tau$。但在观测研究中，若协变量 $X$ 维数 $p$ 较高，直接按 $X$ 精确分层匹配将遭遇维数灾难。Rosenbaum--Rubin 倾向得分定理表明，标量函数 $e(X)$ 构成了恢复条件可忽略性的最粗充分降维统计量。
+
+\begin{theorem}[Rosenbaum--Rubin 倾向得分定理与 ATE 识别]\label{thm:ch15-caus-ps}\idxtarget{idx:ch15-caus-propensity-score}
+称可测映射 $b:\mathcal{X}\to\R^q$ 为\term{平衡得分}（balancing score），若满足 $X \perp A \mid b(X)$。在定义~\ref{def:ch15-caus-po} 的假设下，记真实条件结果均值 $\mu_a(x) \coloneqq \E[Y\mid A=a, X=x]$（$a\in\{0,1\}$）。则：
+\begin{enumerate}
+  \item \textbf{平衡性与最粗性}：倾向得分 $e(X)$ 是平衡得分；进一步，$b(X)$ 为平衡得分当且仅当存在可测函数 $f$ 使得 $e(X) = f(b(X))$ 几乎必然成立。
+  \item \textbf{倾向得分可忽略性}：若 $\bigl(Y(0), Y(1)\bigr)\perp A\mid X$，则对任意平衡得分 $b(X)$（特别是标量 $e(X)$）均有
+  \[
+    \bigl(Y(0),\, Y(1)\bigr) \perp A \mid b(X).
+  \]
+  \item \textbf{标准化与逆概率加权识别}：平均处理效应 $\tau$ 可等价地经由\term{g-公式标准化}（g-formula / outcome regression）或\term{逆概率加权}（IPW）从观测分布唯一识别：
+  \begin{equation}\label{eq:ch15-caus-g-ipw}
+    \tau
+    = \E\bigl[\mu_1(X) - \mu_0(X)\bigr]
+    = \E\!\left[\frac{A Y}{e(X)} - \frac{(1-A) Y}{1-e(X)}\right].
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 为证 $X\perp A\mid e(X)$，因 $A\in\{0,1\}$，只需证明 $\Prob(A=1\mid X, e(X)) = \Prob(A=1\mid e(X))$。左端因 $e(X)$ 是 $X$ 的确定性函数而等于 $\Prob(A=1\mid X)=e(X)$；对右端应用条件期望的塔性质：
+\[
+  \Prob(A=1\mid e(X))
+  = \E\bigl[\Prob(A=1\mid X)\mid e(X)\bigr]
+  = \E\bigl[e(X)\mid e(X)\bigr]
+  = e(X),
+\]
+故 $X\perp A\mid e(X)$。若 $b(X)$ 为任意平衡得分，则 $e(X) = \Prob(A=1\mid X) = \Prob(A=1\mid X, b(X)) = \Prob(A=1\mid b(X))$，后者正是 $b(X)$ 的可测函数。反之若 $e(X)=f(b(X))$，同理得 $\Prob(A=1\mid b(X)) = \E[e(X)\mid b(X)] = e(X) = \Prob(A=1\mid X, b(X))$，从而 $X\perp A\mid b(X)$。
+
+(2) 固定平衡得分 $b(X)$，联合运用塔性质、条件可忽略性 \eqref{eq:ch15-caus-unconf} 与 $e(X)=f(b(X))$：
+\begin{align*}
+  \Prob\bigl(A=1\mid Y(0), Y(1), b(X)\bigr)
+  &= \E\bigl[\Prob\bigl(A=1\mid Y(0), Y(1), X\bigr) \mid Y(0), Y(1), b(X)\bigr] \\
+  &= \E\bigl[e(X) \mid Y(0), Y(1), b(X)\bigr]
+   = f\bigl(b(X)\bigr)
+   = \Prob\bigl(A=1\mid b(X)\bigr),
+\end{align*}
+即证 $\bigl(Y(0),Y(1)\bigr)\perp A\mid b(X)$。
+
+(3) 由一致性 \eqref{eq:ch15-caus-consistency} 与条件可忽略性 \eqref{eq:ch15-caus-unconf}，在正性条件 \eqref{eq:ch15-caus-positivity} 保证条件期望良定义的条件下，$\mu_1(X) = \E[Y(1)\mid A=1, X] = \E[Y(1)\mid X]$，外层取期望即得 $\E[Y(1)] = \E[\mu_1(X)]$；对 $a=0$ 同理，推出标准化公式。对于 IPW 表达式，再次利用一致性与塔性质：
+\[
+  \E\!\left[\frac{A Y}{e(X)}\right]
+  = \E\!\left[\frac{\E[A\, Y(1)\mid X]}{e(X)}\right]
+  = \E\!\left[\frac{\E[A\mid X]\,\E[Y(1)\mid X]}{e(X)}\right]
+  = \E\bigl[Y(1)\bigr],
+\]
+对 $(1-A)Y/(1-e(X))$ 同理，两式相减即得 \eqref{eq:ch15-caus-g-ipw}。
+\end{proof}
+
+在有限样本估计中，直接替换未知干扰函数得到\term{结果回归估计量} $\widehat\tau_{\mathrm{OR}} = \frac{1}{n}\sum_{i=1}^n \bigl(\widehat\mu_1(X_i) - \widehat\mu_0(X_i)\bigr)$ 与 Horvitz--Thompson 型 IPW 估计量 $\widehat\tau_{\mathrm{IPW}} = \frac{1}{n}\sum_{i=1}^n \bigl(\frac{A_i Y_i}{\widehat e(X_i)} - \frac{(1-A_i)Y_i}{1-\widehat e(X_i)}\bigr)$（工程上常归一化权重为 H\'ajek 稳定化 IPW，以降低极端权重方差并保持平移等变性）。然而 $\widehat\tau_{\mathrm{OR}}$ 在结果模型误设时不一致，$\widehat\tau_{\mathrm{IPW}}$ 在倾向模型误设时不一致且在近似违背重叠性时方差剧增。将两者结合并对结果回归残差施以逆概率加权纠偏，便得到兼具稳健性与效率的\term{增广逆概率加权}（AIPW）估计量。
+
+\begin{theorem}[增广逆概率加权（AIPW）与双重稳健性]\label{thm:ch15-caus-aipw}\idxtarget{idx:ch15-caus-aipw}
+在定义~\ref{def:ch15-caus-po} 的假设下，对任意确定性（或基于独立辅助样本训练的）候选结果函数 $\widetilde\mu = (\widetilde\mu_0,\widetilde\mu_1)$ 与满足 $\widetilde e(X)\in[\eta',1-\eta']$（$\eta'>0$）的候选倾向得分 $\widetilde e$，定义 AIPW 影响得分
+\begin{equation}\label{eq:ch15-caus-aipw}
+\begin{aligned}
+  \psi_{\mathrm{AIPW}}(W;\widetilde\mu,\widetilde e)
+  &\coloneqq \widetilde\mu_1(X) - \widetilde\mu_0(X) \\
+  &\quad + \frac{A\bigl(Y - \widetilde\mu_1(X)\bigr)}{\widetilde e(X)}
+    - \frac{(1-A)\bigl(Y - \widetilde\mu_0(X)\bigr)}{1 - \widetilde e(X)}.
+\end{aligned}
+\end{equation}
+则其期望与真实 ATE 之差满足精确的\term{乘积误差恒等式}：
+\begin{equation}\label{eq:ch15-caus-dr-prod}
+\begin{aligned}
+  \E\bigl[\psi_{\mathrm{AIPW}}(W;\widetilde\mu,\widetilde e)\bigr] - \tau
+  &= \E\!\left[\frac{\widetilde e(X) - e(X)}{\widetilde e(X)}\bigl(\widetilde\mu_1(X) - \mu_1(X)\bigr)\right] \\
+  &\quad + \E\!\left[\frac{\widetilde e(X) - e(X)}{1 - \widetilde e(X)}\bigl(\widetilde\mu_0(X) - \mu_0(X)\bigr)\right].
+\end{aligned}
+\end{equation}
+由此成立\term{双重稳健性}（double robustness）：只要结果模型（$\widetilde\mu_a = \mu_a$，$a\in\{0,1\}$）或倾向模型（$\widetilde e = e$）二者之一正确指定，式~\eqref{eq:ch15-caus-dr-prod} 右端即精确为零。采用样本分裂或 $K$-折交叉拟合计算经验均值 $\widehat\tau_{\mathrm{AIPW}}$ 时，只要两干扰估计收敛至有界极限且至少其一在 $L^2$ 意义下一致于真值，$\widehat\tau_{\mathrm{AIPW}}$ 即为 $\tau$ 的一致估计量。
+\end{theorem}
+
+\begin{proof}
+由定理~\ref{thm:ch15-caus-ps}(3)，$\tau = \E[\mu_1(X) - \mu_0(X)]$。先处理 $a=1$ 对应分量：由一致性与条件可忽略性，$\E[AY\mid X] = \E[A\mid X]\,\E[Y(1)\mid X] = e(X)\mu_1(X)$。固定 $X$ 取条件期望：
+\begin{align*}
+  &\E\!\left[\widetilde\mu_1(X) + \frac{A\bigl(Y - \widetilde\mu_1(X)\bigr)}{\widetilde e(X)} - \mu_1(X) \,\middle|\, X\right] \\
+  &\quad = \bigl(\widetilde\mu_1(X) - \mu_1(X)\bigr) + \frac{e(X)\bigl(\mu_1(X) - \widetilde\mu_1(X)\bigr)}{\widetilde e(X)} \\
+  &\quad = \left(1 - \frac{e(X)}{\widetilde e(X)}\right)\bigl(\widetilde\mu_1(X) - \mu_1(X)\bigr)
+   = \frac{\widetilde e(X) - e(X)}{\widetilde e(X)}\bigl(\widetilde\mu_1(X) - \mu_1(X)\bigr).
+\end{align*}
+对称地，对 $a=0$ 对应分量利用 $\E[(1-A)Y\mid X] = (1-e(X))\mu_0(X)$，有
+\begin{align*}
+  &\E\!\left[\widetilde\mu_0(X) + \frac{(1-A)\bigl(Y - \widetilde\mu_0(X)\bigr)}{1 - \widetilde e(X)} - \mu_0(X) \,\middle|\, X\right] \\
+  &\quad = \left(1 - \frac{1 - e(X)}{1 - \widetilde e(X)}\right)\bigl(\widetilde\mu_0(X) - \mu_0(X)\bigr)
+   = \frac{e(X) - \widetilde e(X)}{1 - \widetilde e(X)}\bigl(\widetilde\mu_0(X) - \mu_0(X)\bigr).
+\end{align*}
+两式相减并对 $X$ 取全期望，即证精确乘积恒等式 \eqref{eq:ch15-caus-dr-prod}。由 Cauchy--Schwarz 不等式，误差上界受控于 $\frac{1}{\eta'}\|\widetilde e - e\|_{L^2}\bigl(\|\widetilde\mu_1 - \mu_1\|_{L^2} + \|\widetilde\mu_0 - \mu_0\|_{L^2}\bigr)$，故任一干扰模型一致即保证估计量一致。
+\end{proof}
+
+当存在未观测混杂 $U$ 同时影响处理 $A$ 与结果 $Y$ 时，条件可忽略性 \eqref{eq:ch15-caus-unconf} 失效，上述依赖可观测协变量调整的方法（OR、IPW、AIPW）均产生不可消除的渐近偏倚。此时须借助外部准实验变异源——工具变量、面板差分或外生分配断点——实现局部或子群体因果识别。
+
+\begin{theorem}[二元工具变量与局部平均处理效应（LATE）]\label{thm:ch15-caus-iv-late}\idxtarget{idx:ch15-caus-late}
+设二元工具变量 $Z\in\{0,1\}$、二元处理 $A\in\{0,1\}$ 与结果 $Y\in\R$ 满足外延潜在结果表示：每个个体具有潜在处理 $\bigl(A(0), A(1)\bigr)\in\{0,1\}^2$ 与潜在结果 $Y(a,z)$，观测满足 $A=A(Z)$ 与 $Y=Y(A,Z)$。将总体按 $\bigl(A(0),A(1)\bigr)$ 划分为四类\term{主分层}（principal strata）：\term{依从者}（compliers，$(0,1)$）、\term{总接受者}（always-takers，$(1,1)$）、\term{总拒绝者}（never-takers，$(0,0)$）与\term{违逆者}（defiers，$(1,0)$）。假设以下四条 Angrist--Imbens--Rubin 工具变量条件成立：
+\begin{enumerate}
+  \item \textbf{随机独立性}：$\bigl(Y(0,0), Y(0,1), Y(1,0), Y(1,1), A(0), A(1)\bigr) \perp Z$；
+  \item \textbf{排他限制}（exclusion restriction）：$Z$ 仅经由 $A$ 影响 $Y$，即对一切 $a,z\in\{0,1\}$ 几乎必然有 $Y(a,z) = Y(a)$；
+  \item \textbf{相关性}（relevance）：第一阶段效应非零，$\E[A\mid Z=1] - \E[A\mid Z=0] \neq 0$；
+  \item \textbf{单调性}（monotonicity / 无违逆者）：$A(1) \ge A(0)$ 几乎必然成立。
+\end{enumerate}
+则 Wald 比值与二元两阶段最小二乘（2SLS）总体系数精确识别依从者的\term{局部平均处理效应}（LATE）：
+\begin{equation}\label{eq:ch15-caus-late}
+  \tau_{\mathrm{LATE}}
+  \coloneqq \E\bigl[Y(1) - Y(0)\mid A(1) > A(0)\bigr]
+  = \frac{\E[Y\mid Z=1] - \E[Y\mid Z=0]}{\E[A\mid Z=1] - \E[A\mid Z=0]}
+  = \frac{\Cov(Z, Y)}{\Cov(Z, A)}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+由排他限制与一致性，$Y(A(z), z) = Y(A(z)) = Y(0) + A(z)\bigl(Y(1) - Y(0)\bigr)$。借助随机独立性计算意向治疗（ITT）分子：
+\begin{align*}
+  \E[Y\mid Z=1] - \E[Y\mid Z=0]
+  &= \E\bigl[Y(A(1)) - Y(A(0))\bigr] \\
+  &= \E\Bigl[\bigl(A(1) - A(0)\bigr)\bigl(Y(1) - Y(0)\bigr)\Bigr].
+\end{align*}
+由单调性，$A(1) - A(0) \in \{0, 1\}$ 几乎必然成立，且 $A(1) - A(0) = 1$ 当且仅当个体为依从者（$A(1)=1, A(0)=0$）。按主分层展开全期望得
+\[
+  \E[Y\mid Z=1] - \E[Y\mid Z=0]
+  = \Prob\bigl(A(1) > A(0)\bigr)\,\E\bigl[Y(1) - Y(0)\mid A(1) > A(0)\bigr].
+\]
+同理，分母满足 $\E[A\mid Z=1] - \E[A\mid Z=0] = \E[A(1) - A(0)] = \Prob(A(1) > A(0))$，由相关性知该概率严格为正。两式相除即得第一个等号。最后，对二元随机变量 $Z\in\{0,1\}$（记 $q = \Prob(Z=1)\in(0,1)$），直接计算得 $\Cov(Z, Y) = q(1-q)\bigl(\E[Y\mid Z=1] - \E[Y\mid Z=0]\bigr)$，对 $A$ 同理，因子 $q(1-q)$ 在分子分母精确抵消，证得 $\frac{\Cov(Z,Y)}{\Cov(Z,A)}$ 亦等于 $\tau_{\mathrm{LATE}}$。
+\end{proof}
+
+除工具变量外，面板时间维度与确定性分配阈值提供了另外两类核心准实验识别机制。
+
+\begin{proposition}[双重差分（DID）与断点回归（RDD）识别]\label{prop:ch15-caus-did-rdd}\idxtarget{idx:ch15-caus-did-rdd}
+\begin{enumerate}
+  \item \textbf{两期两组双重差分（DID）}：设个体归属处理组（$G=1$）或对照组（$G=0$），在干预期前（$t=0$）两组均未受处理，干预期后（$t=1$）仅处理组接受处理，观测结果为 $Y_0 = Y_0(0)$ 与 $Y_1 = G Y_1(1) + (1-G) Y_1(0)$（\term{无预期效应}）。若满足\term{平行趋势假设}（parallel trends）：
+  \[
+    \E\bigl[Y_1(0) - Y_0(0)\mid G=1\bigr]
+    = \E\bigl[Y_1(0) - Y_0(0)\mid G=0\bigr],
+  \]
+  则处理组在 $t=1$ 期的平均处理效应 $\tau_{\mathrm{ATT}} \coloneqq \E[Y_1(1)-Y_1(0)\mid G=1]$ 可由观测双重差分精确识别：
+  \begin{equation}\label{eq:ch15-caus-did}
+    \tau_{\mathrm{ATT}}
+    = \bigl(\E[Y_1\mid G=1] - \E[Y_0\mid G=1]\bigr)
+      - \bigl(\E[Y_1\mid G=0] - \E[Y_0\mid G=0]\bigr).
+  \end{equation}
+  \item \textbf{精确与模糊断点回归（RDD）}：设连续驱动变量 $R\in\R$ 在已知阈值 $c$ 处触发处理分配，且条件均值函数 $r\mapsto\E[Y(a)\mid R=r]$（$a\in\{0,1\}$）在 $r=c$ 处连续。
+  \begin{itemize}
+    \item \textbf{精确 RDD}（Sharp RDD）：若 $A = \mathbf{1}_{\{R\ge c\}}$，则断点处条件平均处理效应 $\tau_{\mathrm{SRD}} \coloneqq \E[Y(1)-Y(0)\mid R=c]$ 由左右单侧极限之差识别：
+    \begin{equation}\label{eq:ch15-caus-srd}
+      \tau_{\mathrm{SRD}}
+      = \lim_{r\downarrow c}\E[Y\mid R=r] - \lim_{r\uparrow c}\E[Y\mid R=r].
+    \end{equation}
+    \item \textbf{模糊 RDD}（Fuzzy RDD）：若处理概率在 $c$ 处发生非零跳跃 $\lim_{r\downarrow c}\E[A\mid R=r] \neq \lim_{r\uparrow c}\E[A\mid R=r]$，将阈值跨越指示量 $Z = \mathbf{1}_{\{R\ge c\}}$ 视为局部工具变量；在潜在处理单调性及各类主分层条件均值于 $r=c$ 连续的条件下，极限 Wald 商识别断点处依从者局部处理效应：
+    \begin{equation}\label{eq:ch15-caus-frd}
+      \tau_{\mathrm{FRD}}
+      = \frac{\lim_{r\downarrow c}\E[Y\mid R=r] - \lim_{r\uparrow c}\E[Y\mid R=r]}{\lim_{r\downarrow c}\E[A\mid R=r] - \lim_{r\uparrow c}\E[A\mid R=r]}.
+    \end{equation}
+  \end{itemize}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) 在 $\tau_{\mathrm{ATT}} = \E[Y_1(1)\mid G=1] - \E[Y_1(0)\mid G=1]$ 中加减 $\E[Y_0(0)\mid G=1]$，并利用平行趋势假设将反事实增量 $\E[Y_1(0)-Y_0(0)\mid G=1]$ 替换为对照组可观测增量 $\E[Y_1(0)-Y_0(0)\mid G=0] = \E[Y_1\mid G=0] - \E[Y_0\mid G=0]$，再由一致性与无预期效应代换即证 \eqref{eq:ch15-caus-did}。
+
+(2) 对精确 RDD，当 $r\ge c$ 时 $A=1$ 故 $\E[Y\mid R=r] = \E[Y(1)\mid R=r]$，由右连续性得 $\lim_{r\downarrow c}\E[Y\mid R=r] = \E[Y(1)\mid R=c]$；当 $r<c$ 时 $A=0$，由左连续性得 $\lim_{r\uparrow c}\E[Y\mid R=r] = \E[Y(0)\mid R=c]$，相减即得 \eqref{eq:ch15-caus-srd}。对模糊 RDD，在阈值邻域 $R\in(c-\delta, c+\delta)$ 内对潜在结果按局部主分层展开，利用各分层条件均值在 $r=c$ 处的连续性令 $\delta\downarrow 0$，分子收敛至 $\Prob\bigl(A^+(c) > A^-(c)\mid R=c\bigr)\,\tau_{\mathrm{FRD}}$，分母收敛至 $\Prob\bigl(A^+(c) > A^-(c)\mid R=c\bigr) > 0$，相除即证 \eqref{eq:ch15-caus-frd}。
+\end{proof}
+
+\begin{example}[准实验失效边界：弱工具变量偏差放大与非平行趋势]\label{ex:ch15-caus-weak-iv}
+(1) \textbf{弱工具变量偏差放大}：在线性结构模型 $Y = \tau A + \varepsilon$ 中，即使排他限制仅受微小扰动 $\Cov(Z, \varepsilon) = \delta \neq 0$，工具变量估计量渐近收敛至 $\tau + \frac{\Cov(Z,\varepsilon)}{\Cov(Z,A)} = \tau + \frac{\delta}{\Cov(Z,A)}$。当工具变量较弱（$\Cov(Z,A)$ 接近 $0$，如临床试验依从率不足 $5\%$）时，分母趋近零会将极微弱的外生性偏离 $\delta$ 放大数十倍，有限样本中 2SLS 估计量亦向有偏 OLS 严重偏移。
+(2) \textbf{DID 与 RDD 的可检验脆弱性}：若处理组在干预前本身具有高于对照组的增长斜率（违反平行趋势），或个体能够主动操控驱动变量 $R$ 越过 RDD 阈值 $c$（引发 $R$ 密度在 $c$ 处出现跃迁），式~\eqref{eq:ch15-caus-did} 与 \eqref{eq:ch15-caus-srd} 均失效。因此实证中需分别辅以多期事前趋势检验与阈值处驱动变量密度连续性检验。
+\end{example}
+
+% ----------------------------------------------------------------------------
+\section{结构因果图（DAG）、\texorpdfstring{$do$}{do}-演算与反事实推理}\label{sec:ch15-caus-dag}
+% ----------------------------------------------------------------------------
+
+潜在结果框架擅长刻画静态处理对比与半参数统计估计，但对复杂多变量系统的条件可忽略性判定（究竟应当控制哪些协变量、不可控制哪些协变量）缺乏透明的图论语法。Pearl 结构因果模型（SCM）用有向无环图（DAG）显式编码变量间的机制依赖，为非参数识别与反事实推理提供完备代数工具。
+
+\begin{definition}[结构因果模型、截断因子分解与 $d$-分离]\label{def:ch15-caus-scm}\idxtarget{idx:ch15-caus-scm}\idxtarget{idx:ch15-caus-d-separation}
+\begin{enumerate}
+  \item \textbf{结构因果模型（SCM）}：四元组 $\mathcal{M} = (U, V, F, P(U))$，其中 $U$ 为外生隐变量集合，$V = (V_1,\dots,V_m)$ 为内生观测变量集合，$F = (f_1,\dots,f_m)$ 为确定性结构方程组，沿有向无环图（因果 DAG）$G=(V,E)$ 的拓扑序依次生成内生变量：
+  \[
+    V_i = f_i(\mathrm{pa}_i, U_i), \qquad i = 1,\dots,m,
+  \]
+  其中 $\mathrm{pa}_i \subseteq V$ 为 $V_i$ 在 $G$ 中的父节点集。若各 $U_i$ 相互独立，称 $\mathcal{M}$ 为\term{Markovian 模型}，其观测分布满足\term{Markov 兼容性}（Markov factorization）：$p(v) = \prod_{i=1}^m p(v_i\mid \mathrm{pa}_i)$。若某些 $U_i, U_j$ 存在未观测共同混杂因子，则称 $\mathcal{M}$ 为\term{半 Markovian 模型}，在图 $G$（无环有向混合图，ADMG）中以双向虚边 $V_i \leftrightarrow V_j$ 标记隐变量混杂。
+  \item \textbf{$do$-干预与截断因子分解}：对子集 $X\subseteq V$ 施加原子干预 $\mathrm{do}(X=x)$，对应将 $X$ 中各节点的结构方程替换为常数赋值 $X\coloneqq x$、删去 $G$ 中所有指向 $X$ 的入边得到截断图 $G_{\overline{X}}$。在 Markovian 模型中，干预分布由\term{截断因子分解}（g-公式）给出：
+  \begin{equation}\label{eq:ch15-caus-trunc}
+    p\bigl(v\mid\mathrm{do}(X=x)\bigr)
+    = \begin{cases}
+      \displaystyle \prod_{V_i\notin X} p(v_i\mid\mathrm{pa}_i), & v_X = x, \\
+      0, & v_X \neq x.
+    \end{cases}
+  \end{equation}
+  在潜在结果语言中，对节点 $X$ 分裂为随机部分 $X$ 与固定干预部分 $x$ 所得的\term{单世界干预图}（SWIG）将 $Y_{\mathrm{do}(X=x)}$ 与潜在结果 $Y(x)$ 严格对齐，使条件可忽略性直接转化为图上的 $d$-分离判定。
+  \item \textbf{$d$-分离与三类基本路径结构}：设 $\pi$ 为 $G$ 中连接节点 $a,b$ 的一条无向路径，$Z\subseteq V\setminus\{a,b\}$。称 $\pi$ 被 $Z$ \term{阻断}（blocked），若 $\pi$ 上存在节点 $w$ 满足下述两者之一：
+  \begin{itemize}
+    \item $w$ 为\term{链（中介）} $u\to w\to v$ 或\term{分叉（混杂）} $u\leftarrow w\to v$，且 $w\in Z$；
+    \item $w$ 为\term{碰撞节点}（collider）$u\to w\leftarrow v$（在 ADMG 中亦包括 $u\to w\leftrightarrow v$ 等双箭头汇入结构），且 $w$ 本身及其全部后代节点均不属于 $Z$。
+  \end{itemize}
+  若不相交节点集 $A,B$ 间所有路径均被 $Z$ 阻断，称 $Z$ 在 $G$ 中\term{$d$-分离} $A$ 与 $B$，记作 $(A\perp B\mid Z)_G$。在 Markov 兼容分布中，$(A\perp B\mid Z)_G$ 严格蕴含概率条件独立 $A\perp B\mid Z$。
+\end{enumerate}
+\end{definition}
+
+上述三类基本路径（分叉混杂、链式中介、碰撞节点）及含未观测混杂的前门结构对比如下：
+\[
+\begin{tikzcd}[column sep=1.05em, row sep=1.0em, font=\scriptsize]
+  & Z \arrow[dl] \arrow[dr] & & & M \arrow[dr] & & & C & \\
+  X \arrow[rr] & & Y & X \arrow[ur] & & Y & X \arrow[ur] & & Y \arrow[ul]
+\end{tikzcd}
+\]
+三图从左至右依次展示了\textbf{混杂}（$Z\to X, Z\to Y$，须对 $Z$ 条件化阻断后门）、\textbf{中介}（$X\to M\to Y$，对 $M$ 条件化会截断因果效应）与\textbf{碰撞}（$X\to C\leftarrow Y$，默认阻断，对 $C$ 或其后代条件化反而打开虚假相关路径）。
+
+记 $G_{\overline{X}}$ 为删去 $G$ 中所有指向 $X$ 的入边所得之图，$G_{\underline{X}}$ 为删去自 $X$ 出发的所有出边所得之图，$G_{\overline{X}\underline{Z}}$ 为同时删去指向 $X$ 的入边与自 $Z$ 出发的出边所得之图。凭借这组图手术与 $d$-分离，Pearl 建立了由观测分布代数化简干预分布的 $do$-演算公理。
+
+\begin{theorem}[Pearl $do$-演算三条规则、后门准则与前门准则]\label{thm:ch15-caus-do-calc}\idxtarget{idx:ch15-caus-do-calculus}
+设因果图 $G$（可含双向隐变量边）与观测分布 $p(v)$ 相容，对任意互不相交子集 $X,Y,Z,W\subseteq V$，记 $Z(W)$ 为 $Z$ 中在 $G_{\overline{X}}$ 里不是 $W$ 中任何节点祖先的子集。
+\begin{enumerate}
+  \item \textbf{$do$-演算三条规则}：
+  \begin{itemize}
+    \item \textbf{规则 1（观测插入/删除）}：若 $(Y\perp Z\mid X, W)_{G_{\overline{X}}}$，则
+    \[
+      p\bigl(y\mid\mathrm{do}(x), z, w\bigr) = p\bigl(y\mid\mathrm{do}(x), w\bigr).
+    \]
+    \item \textbf{规则 2（干预与观测互换）}：若 $(Y\perp Z\mid X, W)_{G_{\overline{X}\underline{Z}}}$，则
+    \[
+      p\bigl(y\mid\mathrm{do}(x), \mathrm{do}(z), w\bigr) = p\bigl(y\mid\mathrm{do}(x), z, w\bigr).
+    \]
+    \item \textbf{规则 3（干预插入/删除）}：若 $(Y\perp Z\mid X, W)_{G_{\overline{X}\overline{Z(W)}}}$，则
+    \[
+      p\bigl(y\mid\mathrm{do}(x), \mathrm{do}(z), w\bigr) = p\bigl(y\mid\mathrm{do}(x), w\bigr).
+    \]
+  \end{itemize}
+  \item \textbf{后门准则}（Back-door Criterion）：若变量集 $Z$ 不含 $X$ 的任何后代，且阻断了 $X$ 与 $Y$ 间所有以指向 $X$ 之箭头起始的路径（即 $(Y\perp X\mid Z)_{G_{\underline{X}}}$），则干预分布可识别为
+  \begin{equation}\label{eq:ch15-caus-backdoor}
+    p\bigl(y\mid\mathrm{do}(x)\bigr) = \sum_z p(y\mid x, z)\,p(z).
+  \end{equation}
+  \item \textbf{前门准则}（Front-door Criterion）：即便 $X$ 与 $Y$ 间存在未观测混杂 $U$，若中介集 $M$ 满足：(a) 拦截所有 $X\to\cdots\to Y$ 的有向路径；(b) $X$ 到 $M$ 无未阻断后门路径；(c) $X$ 阻断 $M$ 到 $Y$ 的全部后门路径，且 $p(x,m)>0$，则干预分布可识别为
+  \begin{equation}\label{eq:ch15-caus-frontdoor}
+    p\bigl(y\mid\mathrm{do}(x)\bigr)
+    = \sum_m p(m\mid x)\sum_{x'} p(y\mid m, x')\,p(x').
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[由 $do$-演算三条规则推导后门与前门调整公式]
+先证 (2)：按 $Z$ 展开全概率公式得 $p(y\mid\mathrm{do}(x)) = \sum_z p(y\mid\mathrm{do}(x), z)\,p(z\mid\mathrm{do}(x))$。因 $Z$ 不含 $X$ 的后代，在 $G_{\overline{X}}$ 中 $X$ 无入边且无通往 $Z$ 的有向路，故 $(Z\perp X)_{G_{\overline{X}}}$，令规则 3 中 $W=\varnothing$ 即得 $p(z\mid\mathrm{do}(x)) = p(z)$。再由后门阻断条件 $(Y\perp X\mid Z)_{G_{\underline{X}}}$，直接应用规则 2 得 $p(y\mid\mathrm{do}(x), z) = p(y\mid x, z)$，代回即证 \eqref{eq:ch15-caus-backdoor}。
+
+再证 (3)：按中介变量 $M$ 展开：
+\[
+  p\bigl(y\mid\mathrm{do}(x)\bigr)
+  = \sum_m p\bigl(y\mid\mathrm{do}(x), m\bigr)\,p\bigl(m\mid\mathrm{do}(x)\bigr).
+\]
+由条件 (b)，$(M\perp X)_{G_{\underline{X}}}$，应用规则 2 得 $p(m\mid\mathrm{do}(x)) = p(m\mid x)$。对首项因子，由条件 (a) 与 (c)，在删去指向 $X$ 的入边与自 $M$ 出发的出边之图 $G_{\overline{X}\underline{M}}$ 中，$M$ 到 $Y$ 的全部路径均须经由指向 $M$ 的入边且被 $X$ 阻断，故 $(Y\perp M\mid X)_{G_{\overline{X}\underline{M}}}$，由规则 2 得 $p(y\mid\mathrm{do}(x), m) = p(y\mid\mathrm{do}(x), \mathrm{do}(m))$。接着在 $G_{\overline{M}\overline{X}}$ 中，因 $M$ 拦截全部 $X\to Y$ 有向路且 $X,M$ 入边均已删去，$(Y\perp X\mid M)_{G_{\overline{M}\overline{X}}}$，由规则 3 消去 $\mathrm{do}(x)$ 得 $p(y\mid\mathrm{do}(x),\mathrm{do}(m)) = p(y\mid\mathrm{do}(m))$。最后按条件 (c)，$X$ 构成 $M\to Y$ 的有效后门调整集（$X$ 非 $M$ 后代且阻断 $M$ 至 $Y$ 全部后门路），直接套用已证的后门公式 \eqref{eq:ch15-caus-backdoor} 得 $p(y\mid\mathrm{do}(m)) = \sum_{x'} p(y\mid m, x')\,p(x')$，合并两项即证 \eqref{eq:ch15-caus-frontdoor}。
+\end{proof}
+
+自然要问：面对任意含未观测双向边的半 Markovian 因果图 $G$，$do$-演算三条规则是否足以判定一切可识别的干预分布？Huang--Valtorta 与 Shpitser--Pearl 独立给出了肯定的完备解答，并将不可识别的唯一图论障碍刻画为“树篱”结构。
+
+\begin{definition}[$c$-分量、$C$-森林与树篱障碍]\label{def:ch15-caus-hedge}
+设 $G=(V,E)$ 为半 Markovian 图（含双向虚边集 $E_{\leftrightarrow}$）。
+\begin{enumerate}
+  \item 将 $V$ 按双向虚边连通性划分为等价类，每个极大双向连通分量称为一个\term{$c$-分量}（confounded component / district），记 $G$ 的 $c$-分量划分为 $\mathcal{C}(G)$。
+  \item 称子图 $F$ 为以非空节点集 $R\subseteq V$ 为根的\term{$R$-根 $C$-森林}（$R$-rooted $C$-forest），若 $F$ 仅构成单个 $c$-分量，且 $F$ 中每个非根节点均有向路径指向 $R$，同时 $F$ 中所有节点的有向父节点均包含在 $F$ 中（无孤立根外终端）。
+  \item 设 $F, F'$ 为两个具有相同根集 $R$ 的 $C$-森林满足 $F'\subsetneq F$，且 $R\subseteq\mathrm{An}_{G_{\overline{X}}}(Y)$、$F\cap X \neq \varnothing$、$F'\cap X = \varnothing$。称有序对 $(F, F')$ 为针对干预查询 $p(y\mid\mathrm{do}(x))$ 的一个\term{树篱}（hedge）。
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[非参数可识别性的完备图论判据与 ID 算法]\label{thm:ch15-caus-id-complete}
+对任意半 Markovian 因果图 $G$ 与不相交节点集 $X,Y\subseteq V$，以下四个命题严格等价：
+\begin{enumerate}
+  \item 干预分布 $p(y\mid\mathrm{do}(x))$ 可由图 $G$ 与任意与之兼容的正观测分布 $p(v)$ 非参数唯一识别；
+  \item $p(y\mid\mathrm{do}(x))$ 可经由有限步应用定理~\ref{thm:ch15-caus-do-calc} 中的 $do$-演算三条规则与标准概率恒等式化简为纯观测泛函；
+  \item 递归分解 $c$-分量的 \textbf{ID 算法}在输入 $(y, x, P, G)$ 时不触发失败条件并输出显式识别公式；
+  \item 图 $G$ 中不存在针对查询 $(X, Y)$ 的任何树篱障碍 $(F, F')$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[证明要点]
+核心归约依赖于半 Markovian 分布的\term{$c$-因子分解}（Tian--Pearl factorization）：定义每个子集 $S\subseteq V$ 对应的因果因子 $Q[S](v) \coloneqq p\bigl(v_S \mid \mathrm{do}(v_{V\setminus S})\bigr)$，则全图观测分布分解为各 $c$-分量因子之积 $p(v) = \prod_{S\in\mathcal{C}(G)} Q[S](v)$，且若 $S$ 为单个 $c$-分量，则对拓扑序末节点 $v_k$ 可直接边际化消去（$Q[S\setminus\{v_k\}] = \sum_{v_k} Q[S]$），而对任意祖先子集 $A$，其各 $c$-分量因子均满足 $Q[S_i] = \prod_{v_j\in S_i} p(v_j\mid v_{<j})$。ID 算法将目标 $p(y\mid\mathrm{do}(x))$ 转化为 $\sum_{v\setminus(x\cup y)} \prod_{S\in\mathcal{C}(G_{V\setminus X})} Q[S]$，在每层递归中缩减非祖先节点并将各 $c$-分量 $S$ 沿含它的上层 $c$-分量 $S'$ 逐步剥离；每一步合法化简都严格对应 $do$-演算三条规则的显式推导，从而证明 $(3)\Rightarrow(2)\Rightarrow(1)$。反之，当递归停滞于 $S\subsetneq S'$ 且无法继续化简时，恰可在停滞分量内部抽取出树篱 $(F, F')$；在任意树篱上，利用 $F'$ 与 $F\setminus F'$ 之间双向隐边诱导的二元奇偶检验（XOR）噪声耦合，可显式构造两个具有完全相同观测分布 $p(v)$ 却拥有不同 $p(y\mid\mathrm{do}(x))$ 的 SCM 反例，证得 $(1)\Rightarrow(4)\Rightarrow(3)$。
+\end{proof}
+
+\begin{example}[反例：弓形图不可识别与辛普森悖论的因果本质]\label{ex:ch15-caus-bow-simpson}
+(1) \textbf{最简树篱——弓形图（Bow Graph）不可识别反例}：考虑含一条有向边 $X\to Y$ 与一条双向隐边 $X\leftrightarrow Y$（即 $X\leftarrow U\to Y$）的二元图，取 $F=\{X,Y\}, F'=\{Y\}$ 即构成树篱。构造两个二元 SCM（均取 $U\sim\mathrm{Bernoulli}(1/2)$，观测变量 $X,Y\in\{0,1\}$）：
+\begin{itemize}
+  \item 模型 $\mathcal{M}_1$：$X = U$，$Y = U$（$X$ 对 $Y$ 无任何真实因果效应）；
+  \item 模型 $\mathcal{M}_2$：$X = U$，$Y = X$（$X$ 对 $Y$ 具有完全决定性因果效应）。
 \end{itemize}
+两模型生成完全一致的观测联合分布 $\Prob(X=0,Y=0)=\Prob(X=1,Y=1)=1/2$（略微添加相同独立翻转噪声即可满足严格正性），然而干预分布截然不同：在 $\mathcal{M}_1$ 中 $\Prob(Y=1\mid\mathrm{do}(X=1)) = 1/2$，而在 $\mathcal{M}_2$ 中 $\Prob(Y=1\mid\mathrm{do}(X=1)) = 1$。这从根本上说明弓形图上不存在仅凭观测分布即可识别的因果效应公式。
+
+(2) \textbf{辛普森悖论（Simpson's Paradox）的因果本质}：在三元列联表 $(Z, A, Y)$ 中，完全可能出现两个分层内的条件均值差 $\E[Y\mid A=1, Z=z] - \E[Y\mid A=0, Z=z]$（$z\in\{0,1\}$）均为正，而边际均值差 $\E[Y\mid A=1] - \E[Y\mid A=0]$ 严格为负。纯概率论无法决定究竟应当采信分层效应还是总体效应，因为答案完全由因果图决定：若 $Z$ 是\textbf{混杂因子}（$Z\to A, Z\to Y$），则 $Z$ 满足后门准则，真实 ATE 等于加权分层平均 $\sum_z \bigl(\E[Y\mid A=1,Z=z]-\E[Y\mid A=0,Z=z]\bigr)\Prob(Z=z)$；若 $Z$ 是\textbf{中介变量}（$A\to Z\to Y$），则不存在后门路径，真实总因果效应恰为未调整的边际差 $\E[Y\mid A=1] - \E[Y\mid A=0]$（具体数值构造见习题~\ref{ex:ch15-1}）。
+\end{example}
+
+干预分布回答“如果全体施加 $X=x$ 会怎样”，但仍处于\term{因果梯}（Ladder of Causation）的第二层级。要回答个体层面的回溯性“假若当初”问题，必须进入第三层级——反事实推断；同时，在无法确信无未观测混杂的观测研究中，须通过灵敏度分析定量刻画结论对隐藏偏倚的稳健边界。
+
+\begin{definition}[三阶因果梯、反事实三步法与 Rosenbaum 灵敏度分析]\label{def:ch15-caus-cf-sens}
+\begin{enumerate}
+  \item \textbf{三阶因果梯}：按信息层级严格递增：(a) \textbf{关联}（第一阶），查询观测分布 $P(y\mid x)$；(b) \textbf{干预}（第二阶），查询手术图分布 $P(y\mid\mathrm{do}(x))$；(c) \textbf{反事实}（第三阶），在已观测事实 $E = \{X=x', Y=y'\}$ 下查询另一假设干预下的结果 $P(Y_x = y \mid X=x', Y=y')$。
+  \item \textbf{反事实三步算法（溯因—干预—预测）}：给定完整 SCM $\mathcal{M}=(U,V,F,P(U))$ 与观测证据 $E$，反事实分布 $P(Y_x = y\mid E)$ 由三步唯一确定：
+  \begin{itemize}
+    \item \textbf{溯因}（Abduction）：利用贝叶斯公式将外生先验 $P(U)$ 更新为后验分布 $P(U\mid E)$；
+    \item \textbf{干预}（Action）：将结构方程中 $X$ 的方程替换为 $X\coloneqq x$，得修改模型 $\mathcal{M}_x$；
+    \item \textbf{预测}（Prediction）：在后验 $P(U\mid E)$ 下沿 $\mathcal{M}_x$ 前向求值，输出 $Y$ 的分布。
+  \end{itemize}
+  典型反事实指标包括\term{必要概率} $\mathrm{PN} \coloneqq \Prob(Y_0 = 0\mid X=1, Y=1)$（“若当初未处理，结果是否不会发生”）与\term{充分概率} $\mathrm{PS} \coloneqq \Prob(Y_1 = 1\mid X=0, Y=0)$；即使给定全部干预分布，一般 SCM 的反事实概率也仅能由 Fr\'echet 不等式定出部分识别区间，除非额外假定单调性（如 $Y_1 \ge Y_0$ 时 $\mathrm{PN} = \frac{\Prob(Y=1)-\Prob(Y_0=1)}{\Prob(X=1, Y=1)}$ 精确可识别）。
+  \item \textbf{Rosenbaum 灵敏度分析}：针对配对观测研究（协变量相同 $X_i=X_j=x$ 但可能存在未观测混杂 $U_i\neq U_j$），引入灵敏度参数 $\Gamma \ge 1$，限制同一协变量层内任意两个体处理胜算比的最大偏离：
+  \begin{equation}\label{eq:ch15-caus-rosenbaum}
+    \frac{1}{\Gamma}
+    \le \frac{e(x, u) / \bigl(1 - e(x, u)\bigr)}{e(x, u') / \bigl(1 - e(x, u')\bigr)}
+    \le \Gamma.
+  \end{equation}
+  当 $\Gamma=1$ 时退化为无未观测混杂。在 \eqref{eq:ch15-caus-rosenbaum} 约束下，Wilcoxon 符号秩检验统计量的分布受上下两个已知偏斜二项分布随机占优，从而可精确计算最坏 $p$-值上界 $p_{\max}(\Gamma)$，并报告使统计显著性消失的临界值 $\Gamma^*$（亦可通过边际灵敏度模型将 \eqref{eq:ch15-caus-rosenbaum} 直接转化为 IPW/AIPW 估计量的最坏识别区间，或用 E-值刻画足以解释掉观测风险比所需的最小混杂关联强度）。
+\end{enumerate}
+\end{definition}
+
+\begin{pitfall}[“控制尽可能多的协变量”并非良策：碰撞偏倚、M-偏倚与工具变量偏倚放大]
+实践中常误以为将所有可用预处理或事后变量全部纳入回归方程即可消除混杂，这一直觉在因果图论下存在三类严重陷阱：
+\begin{enumerate}
+  \item \textbf{碰撞节点陷阱（Berkson 悖论 / 选择偏倚）}：若两个本相互独立的因素 $X, Y$ 共同导致事件 $C$（$X\to C\leftarrow Y$，例如严重疾病与无关基础病均提高住院概率 $C$），在住院样本（$C=1$）内条件化将诱发强烈的虚假负相关；同理，若控制处理与结果的共同后代，将在原本无混杂的试验中人为制造选择偏倚。
+  \item \textbf{预处理 M-偏倚（M-bias）}：即便 $B$ 严格早于处理 $X$ 观测，若图结构为 $X\leftarrow U_1\to B\leftarrow U_2\to Y$（$U_1, U_2$ 未观测），则空集 $\varnothing$ 已满足后门准则，强行控制预处理碰撞节点 $B$ 反而打开了原本阻断的非因果路径，引入净偏倚。
+  \item \textbf{工具变量偏倚放大}：若存在未观测混杂 $U\to X, U\to Y$，此时若把只影响处理 $X$ 的纯工具变量 $Z$（$Z\to X$）当作协变量放入回归调整，给定 $Z$ 后 $X$ 的外生变异被剥离，剩余变异中来自 $U$ 的比重上升，导致条件估计的渐近偏倚比不控制 $Z$ 时反而更大。
+\end{enumerate}
+因此调整集的选择必须以因果图 $d$-分离与后门准则为依据，而非仅凭预测相关性筛选变量。
+\end{pitfall}
+
+% ----------------------------------------------------------------------------
+\section{半参数有效界、双重去偏机器学习与不变因果预测}\label{sec:ch15-caus-dml-icp}
+% ----------------------------------------------------------------------------
+
+当协变量 $X$ 维度较高或函数关系高度非线性时，须借助现代机器学习方法（如正则化回归、核方法或树集成）非参数估计干扰函数 $(\mu_0,\mu_1,e)$。经典参数理论（第~5 章）给出的 Cram\'er--Rao 下界不再直接适用，而朴素将机器学习预测代入插件（plug-in）估计量又会因为正则化偏差与过拟合导致估计量收敛慢于 $n^{-1/2}$ 甚至渐近有偏。本节先建立非参数 ATE 泛函的半参数效率极限与去偏机器学习（DML）理论，再转向不依赖固定图假设的多环境不变因果预测（ICP）。
+
+\subsection{有效影响函数与半参数 Cram\'er--Rao 方差下界}\label{subsec:ch15-caus-eif}
+
+设观测数据 $W=(X,A,Y)\sim P$ 属于非参数分布族 $\mathcal{P}$，目标为实值泛函 $\tau:\mathcal{P}\to\R$。考虑通过真分布 $P$ 的任意一维正则参数子模型 $\{P_t\}_{|t|<\varepsilon}$，其密度满足 $p_t(w) = p(w)\bigl(1 + t\,s(w)\bigr) + o(t)$，其中得分函数 $s\in L^2_0(P) \coloneqq \{h\in L^2(P):\E_P[h(W)]=0\}$ 构成该处的\term{切空间}（tangent space）。若存在唯一零均值函数 $\phi_{\mathrm{eff}}(\cdot; P)\in L^2_0(P)$，使对一切正则参数子模型均有路径导数表示
+\begin{equation}\label{eq:ch15-caus-pathwise}
+  \left.\frac{\dd}{\dd t}\tau(P_t)\right|_{t=0}
+  = \E_P\bigl[\phi_{\mathrm{eff}}(W; P)\, s(W)\bigr],
+\end{equation}
+则称 $\phi_{\mathrm{eff}}(W; P)$ 为泛函 $\tau$ 在 $P$ 处的\term{有效影响函数}（efficient influence function, EIF）。由第~5 章参数 Cram\'er--Rao 下界应用于一切一维子模型并取上确界（Cauchy--Schwarz 在 $s\propto\phi_{\mathrm{eff}}$ 处取等），任何正则渐近线性（RAL）估计量的渐近方差均不小于\term{半参数有效方差界} $V_{\mathrm{eff}} \coloneqq \Var_P\bigl(\phi_{\mathrm{eff}}(W; P)\bigr)$。
+
+\begin{theorem}[ATE 的有效影响函数与半参数方差下界]\label{thm:ch15-caus-eif}\idxtarget{idx:ch15-caus-eif}
+在定义~\ref{def:ch15-caus-po} 成立的非参数模型中，平均处理效应泛函 $\tau(P) = \E_P[\mu_1(X) - \mu_0(X)]$ 是路径可微的，其有效影响函数恰为中心化 AIPW 得分：
+\begin{equation}\label{eq:ch15-caus-eif}
+\begin{aligned}
+  \phi_{\mathrm{eff}}(W; P)
+  &= \mu_1(X) - \mu_0(X) - \tau(P) \\
+  &\quad + \frac{A\bigl(Y - \mu_1(X)\bigr)}{e(X)}
+    - \frac{(1-A)\bigl(Y - \mu_0(X)\bigr)}{1 - e(X)}.
+\end{aligned}
+\end{equation}
+记条件残差方差 $\sigma_a^2(x) \coloneqq \Var(Y\mid A=a, X=x)$（$a\in\{0,1\}$），则非参数 ATE 估计的半参数 Cram\'er--Rao 方差下界为
+\begin{equation}\label{eq:ch15-caus-veff}
+  V_{\mathrm{eff}}
+  = \E\!\left[\bigl(\mu_1(X)-\mu_0(X)-\tau\bigr)^2 + \frac{\sigma_1^2(X)}{e(X)} + \frac{\sigma_0^2(X)}{1 - e(X)}\right].
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+由线性性只需推导 $\theta_1(P) \coloneqq \E_P[\mu_1(X)]$ 的有效影响函数（$\theta_0(P)=\E_P[\mu_0(X)]$ 完全对称）。沿任意正则路径 $p_t(w) = p(w)(1+t s(w))$（得分分解为 $s(x,a,y) = s(x) + s(a\mid x) + s(y\mid a,x)$，三者分别满足 $\E[s(X)]=0$、$\E[s(A\mid X)\mid X]=0$ 与 $\E[s(Y\mid A,X)\mid A,X]=0$），对 $\theta_1(P_t) = \int \mu_{1,t}(x) p_t(x)\,\dd x$ 在 $t=0$ 处应用乘积求导法则：
+\[
+  \left.\frac{\dd}{\dd t}\theta_1(P_t)\right|_{t=0}
+  = \E\bigl[\mu_1(X)\,s(X)\bigr] + \E\!\left[\left.\frac{\dd}{\dd t}\mu_{1,t}(X)\right|_{t=0}\right].
+\]
+对第一项，因 $\E[(\mu_1(X)-\theta_1)(s(A\mid X)+s(Y\mid A,X))]=0$ 且 $\E[\theta_1 s(X)]=0$，有 $\E[\mu_1(X)s(X)] = \E\bigl[(\mu_1(X)-\theta_1) s(W)\bigr]$。对第二项，因 $\mu_{1,t}(x) = \int y\, p_t(y\mid A=1, x)\,\dd y$，求导得
+\[
+  \left.\frac{\dd}{\dd t}\mu_{1,t}(x)\right|_{t=0}
+  = \E\bigl[Y\, s(Y\mid A=1, X)\mid A=1, X=x\bigr]
+  = \E\bigl[(Y - \mu_1(X))\, s(Y\mid A, X)\mid A=1, X=x\bigr],
+\]
+其中用到 $\E[s(Y\mid A,X)\mid A=1,X]=0$。利用指示变量与倾向得分重写该条件期望：
+\[
+  \E\!\left[\left.\frac{\dd}{\dd t}\mu_{1,t}(X)\right|_{t=0}\right]
+  = \E\!\left[\frac{A\bigl(Y - \mu_1(X)\bigr)}{e(X)}\, s(Y\mid A, X)\right]
+  = \E\!\left[\frac{A\bigl(Y - \mu_1(X)\bigr)}{e(X)}\, s(W)\right],
+\]
+最后一步利用 $\E\bigl[\frac{A(Y-\mu_1(X))}{e(X)}\bigl(s(X)+s(A\mid X)\bigr)\bigr] = 0$（对 $Y$ 先取给定 $(A,X)$ 的条件期望即消去）。合并两项得 $\theta_1$ 的 EIF 为 $\mu_1(X)-\theta_1 + \frac{A(Y-\mu_1(X))}{e(X)}$；减去 $\theta_0$ 对应项即证 \eqref{eq:ch15-caus-eif}。计算 $\Var(\phi_{\mathrm{eff}}(W;P))$ 时，注意到三项 $\mu_1(X)-\mu_0(X)-\tau$、$\frac{A(Y-\mu_1(X))}{e(X)}$ 与 $-\frac{(1-A)(Y-\mu_0(X))}{1-e(X)}$ 两两正交（因 $A(1-A)=0$ 且残差条件均值为零），逐项取平方期望立得 \eqref{eq:ch15-caus-veff}。
+\end{proof}
+
+\subsection{Neyman 正交性与交叉拟合双重去偏机器学习（DML）}\label{subsec:ch15-caus-dml}
+
+有效影响函数不仅给出方差下界，而且自动具备\term{Neyman 正交性}：对干扰函数的一阶扰动不敏感。结合 $K$-折\term{交叉拟合}（cross-fitting），即可在使用高维或非线性黑箱学习器估计干扰函数时彻底消除正则化偏倚与经验过程 Donsker 限制。
+
+\begin{theorem}[Neyman 正交性与交叉拟合 DML 渐近效率]\label{thm:ch15-caus-dml}\idxtarget{idx:ch15-caus-dml}
+设目标参数 $\tau_0\in\R$ 由零均值矩方程 $\E[\psi(W; \tau_0, \eta_0)] = 0$ 唯一刻画，其中 $\eta_0$ 为高维或非参数干扰函数（如 ATE 的 $\eta_0 = (\mu_0,\mu_1,e)$，或部分线性模型 $Y = \tau_0 A + g_0(X) + \varepsilon$ 中的 $\eta_0 = (\ell_0, m_0)$，记 $\ell_0(x)=\E[Y\mid X=x]$、$m_0(x)=\E[A\mid X=x]$）。
+\begin{enumerate}
+  \item \textbf{Neyman 正交性}：称得分 $\psi$ 在真值 $\eta_0$ 处沿扰动集 $\mathcal{T}$ 满足 Neyman 正交性，若 Gateaux 方向导数恒为零：
+  \begin{equation}\label{eq:ch15-caus-neyman-orth}
+    \left.\partial_r\,\E\bigl[\psi\bigl(W;\,\tau_0,\,\eta_0 + r(\eta - \eta_0)\bigr)\bigr]\right|_{r=0} = 0,
+    \qquad \forall\,\eta\in\mathcal{T}.
+  \end{equation}
+  中心化 AIPW 得分 $\psi(W;\tau,(\mu,e)) \coloneqq \psi_{\mathrm{AIPW}}(W;\mu,e) - \tau$ 与部分线性模型的 Robinson 消去得分
+  \[
+    \psi_{\mathrm{PLR}}\bigl(W;\tau,(\ell,m)\bigr)
+    \coloneqq \bigl(Y - \ell(X) - \tau(A - m(X))\bigr)\bigl(A - m(X)\bigr)
+  \]
+  均满足 \eqref{eq:ch15-caus-neyman-orth}。
+  \item \textbf{交叉拟合 DML 渐近正态与半参数有效}：将 $n$ 个独立同分布样本随机均分为 $K\ge 2$ 折 $I_1,\dots,I_K$，对每折 $k$ 仅利用折外样本 $I_k^c$ 拟合干扰估计 $\widehat\eta^{(-k)} = (\widehat\mu_0^{(-k)}, \widehat\mu_1^{(-k)}, \widehat e^{(-k)})$，定义交叉拟合 DML--AIPW 估计量
+  \begin{equation}\label{eq:ch15-caus-dml-est}
+    \widehat\tau_{\mathrm{DML}}
+    \coloneqq \frac{1}{n}\sum_{k=1}^K \sum_{i\in I_k} \psi_{\mathrm{AIPW}}\bigl(W_i;\,\widehat\mu^{(-k)},\, \widehat e^{(-k)}\bigr).
+  \end{equation}
+  设 $\widehat e^{(-k)}\in[\eta',1-\eta']$（$\eta'>0$），结果残差二阶矩一致有界，且干扰估计满足一致收敛与\term{乘积速率条件}：
+  \begin{equation}\label{eq:ch15-caus-prod-rate}
+    \|\widehat\mu_a^{(-k)} - \mu_a\|_{L^2} \xrightarrow{\Prob} 0,\quad
+    \|\widehat e^{(-k)} - e\|_{L^2} \xrightarrow{\Prob} 0,\quad
+    \|\widehat\mu_a^{(-k)} - \mu_a\|_{L^2}\,\|\widehat e^{(-k)} - e\|_{L^2} = o_{\Prob}(n^{-1/2})
+  \end{equation}
+  （特别地，当两干扰估计各自仅达慢速率 $o_{\Prob}(n^{-1/4})$ 时自动满足）。则 $\widehat\tau_{\mathrm{DML}}$ 具有渐近线性展开并达到定理~\ref{thm:ch15-caus-eif} 的半参数有效方差界：
+  \[
+    \sqrt{n}\bigl(\widehat\tau_{\mathrm{DML}} - \tau_0\bigr)
+    = \frac{1}{\sqrt{n}}\sum_{i=1}^n \phi_{\mathrm{eff}}(W_i; P) + o_{\Prob}(1)
+    \xrightarrow{d} \mathcal{N}\bigl(0,\, V_{\mathrm{eff}}\bigr).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 将 $\widetilde\mu_a = \mu_a + r\Delta\mu_a$、$\widetilde e = e + r\Delta e$ 代入精确乘积恒等式 \eqref{eq:ch15-caus-dr-prod}，右端关于 $r$ 为 $O(r^2)$，故在 $r=0$ 处一阶导数严格为零（Robinson 得分的正交性验证留作习题~\ref{ex:ch15-5}）。
+
+(2) 将 $\sqrt{n}(\widehat\tau_{\mathrm{DML}} - \tau_0)$ 按折分解为三项之和：
+\[
+  \sqrt{n}\bigl(\widehat\tau_{\mathrm{DML}} - \tau_0\bigr)
+  = \frac{1}{\sqrt{n}}\sum_{i=1}^n \phi_{\mathrm{eff}}(W_i; P)
+    + \sum_{k=1}^K \bigl(R_{1,k} + R_{2,k}\bigr),
+\]
+其中经验过程余项与二阶偏差余项分别为（记 $\Delta_k(W) \coloneqq \psi_{\mathrm{AIPW}}(W;\widehat\mu^{(-k)},\widehat e^{(-k)}) - \psi_{\mathrm{AIPW}}(W;\mu,e)$）：
+\begin{align*}
+  R_{1,k} &\coloneqq \frac{1}{\sqrt{n}}\sum_{i\in I_k}\Bigl(\Delta_k(W_i) - \E\bigl[\Delta_k(W)\mid I_k^c\bigr]\Bigr), \\
+  R_{2,k} &\coloneqq \frac{|I_k|}{\sqrt{n}}\,\E\bigl[\Delta_k(W)\mid I_k^c\bigr].
+\end{align*}
+对于 $R_{1,k}$，由于 $\widehat\eta^{(-k)}$ 仅依赖折外样本 $I_k^c$，给定 $I_k^c$ 后 $I_k$ 上各加项条件独立、零均值，故条件方差为
+\[
+  \Var(R_{1,k}\mid I_k^c)
+  = \frac{|I_k|}{n}\,\Var\bigl(\Delta_k(W)\mid I_k^c\bigr)
+  \le \frac{1}{K}\,\E\bigl[\Delta_k(W)^2\mid I_k^c\bigr].
+\]
+在正性界与残差二阶矩有界条件下，直接利用三角不等式可得 $\E[\Delta_k(W)^2\mid I_k^c] = O\bigl(\sum_{a=0}^1\|\widehat\mu_a^{(-k)}-\mu_a\|_{L^2}^2 + \|\widehat e^{(-k)}-e\|_{L^2}^2\bigr) = o_{\Prob}(1)$。由条件 Chebyshev 不等式立得 $R_{1,k} = o_{\Prob}(1)$，全程无需对机器学习函数类施加 Donsker 复杂度假设。
+
+对于 $R_{2,k}$，在给定 $I_k^c$ 下直接应用定理~\ref{thm:ch15-caus-aipw} 的乘积误差恒等式 \eqref{eq:ch15-caus-dr-prod} 及 Cauchy--Schwarz 不等式：
+\[
+  |R_{2,k}|
+  \le \frac{\sqrt{n}}{K\eta'}\,\|\widehat e^{(-k)} - e\|_{L^2}\sum_{a=0}^1 \|\widehat\mu_a^{(-k)} - \mu_a\|_{L^2}
+  = o_{\Prob}(1),
+\]
+由乘积速率条件 \eqref{eq:ch15-caus-prod-rate} 直接推出。由于 $K$ 固定有限，$\sum_{k=1}^K(R_{1,k}+R_{2,k}) = o_{\Prob}(1)$，再由标准中心极限定理即证渐近正态性与半参数有效性。
+\end{proof}
+
+\subsection{多环境干预下的不变因果预测（ICP）}\label{subsec:ch15-caus-icp}
+
+前述方法均假定因果图或可忽略协变量集 $X$ 已知，进而估计给定处理的效应。相反，若观测到多个不同实验或环境 $e\in\mathcal{E}$ 下目标变量 $Y^e\in\R$ 与协变量向量 $X^e = (X_1^e,\dots,X_p^e)\in\R^p$ 的数据，却\textbf{事先不知因果图结构}，能否反向识别哪些变量是 $Y$ 的直接因果父节点？\term{不变因果预测}（Invariant Causal Prediction, ICP）\idxtarget{idx:ch15-caus-icp}的核心洞见是\textbf{因果机制自治性}（modularity / autonomy）：当不同环境源自对非目标变量的未知干预时，目标变量 $Y$ 给定其真实直接因果父集 $S^*=\mathrm{pa}(Y)$ 的条件机制在所有环境下保持严格不变，而包含子节点或遗漏父节点的预测模型将在环境切换时发生漂移。
+
+\begin{proposition}[不变因果预测假设与线性 SEM 模块化]\label{prop:ch15-caus-icp-inv}
+设 $\mathcal{E}$ 为有限环境指标集，每个环境 $e\in\mathcal{E}$ 上随机向量 $(X^e, Y^e)\in\R^p\times\R$ 具有依赖环境的联合分布。对任意候选子集 $S\subseteq\{1,\dots,p\}$，定义线性\term{不变性原假设}（截距已并入常量特征，或显式保留常数项 $\mu$）：
+\begin{equation}\label{eq:ch15-caus-icp-h0}
+  H_{0,S}(\mathcal{E}):\;\exists\,\gamma\in\R^p,\;\mathrm{supp}(\gamma)\subseteq S,\;\exists\,F_\varepsilon,\;
+  \forall\,e\in\mathcal{E}:\;
+  Y^e = X^e\gamma + \varepsilon^e,\; \varepsilon^e\sim F_\varepsilon,\; \varepsilon^e\perp X_S^e.
+\end{equation}
+（在一般非线性模型中，相应不变性假设写为条件分布跨环境恒等：$P^e(Y^e\mid X_S^e) \equiv P(Y\mid X_S)$。）
+\begin{enumerate}
+  \item \textbf{线性 SEM 模块化}：设各环境数据由无环线性 SEM 生成，$Y^e = \sum_{j\in\mathrm{pa}(Y)}\gamma^*_j X_j^e + \varepsilon_Y^e$，且噪声 $\varepsilon_Y^e$ 在一切 $e\in\mathcal{E}$ 上同分布并独立于 $Y$ 全部祖先的噪声。若每个环境 $e\in\mathcal{E}$ 仅由对非目标变量 $\{X_1,\dots,X_p\}$ 施加的任意硬干预（$\mathrm{do}$-干预）或软干预（噪声平移、缩放或结构系数变动）产生，且\textbf{不对 $Y$ 本身直接干预}，则真实因果父节点集 $S^* \coloneqq \mathrm{pa}(Y)$ 必满足 $H_{0,S^*}(\mathcal{E})$。
+  \item \textbf{可识别因果父集交集}：定义环境族 $\mathcal{E}$ 下的\term{可识别因果预测子集}为全部满足不变性的子集之交：
+  \begin{equation}\label{eq:ch15-caus-icp-se}
+    S(\mathcal{E}) \coloneqq \bigcap_{S:\,H_{0,S}(\mathcal{E})\text{ 成立}} S.
+  \end{equation}
+  只要存在某真实不变集 $S^*$ 满足 $H_{0,S^*}(\mathcal{E})$，必恒有 $S(\mathcal{E})\subseteq S^*$；且 $S(\mathcal{E})$ 关于环境族单调递增：$\mathcal{E}_1\subseteq\mathcal{E}_2 \implies S(\mathcal{E}_1)\subseteq S(\mathcal{E}_2)$。特别地，若仅含单个观测环境（$|\mathcal{E}|=1$），空集 $S=\varnothing$ 亦满足不变性，故 $S(\mathcal{E})=\varnothing$（保守而不作虚假因果宣称）。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) 因所有干预均不作用于 $Y$ 的结构方程且图无环，$Y$ 的父节点 $X_{\mathrm{pa}(Y)}^e$ 仅是 $Y$ 祖先外生噪声的函数，故在所有环境 $e\in\mathcal{E}$ 中恒有 $\varepsilon_Y^e\perp X_{\mathrm{pa}(Y)}^e$ 且 $\varepsilon_Y^e\sim F_{\varepsilon_Y}$ 分布不变，从而 $\gamma^*$ 与 $S^*=\mathrm{pa}(Y)$ 满足 \eqref{eq:ch15-caus-icp-h0}。
+(2) 因 $S^*$ 属于式~\eqref{eq:ch15-caus-icp-se} 的求交指标族，交集自动包含于 $S^*$；若 $\mathcal{E}_1\subseteq\mathcal{E}_2$，则满足 $H_{0,S}(\mathcal{E}_2)$ 的子集必满足 $H_{0,S}(\mathcal{E}_1)$，更少集合求交结果更大，即 $S(\mathcal{E}_1)\subseteq S(\mathcal{E}_2)$。
+\end{proof}
+
+基于式~\eqref{eq:ch15-caus-icp-se} 的交集构造，即便同时遍历全部 $2^p$ 个子集检验 $H_{0,S}(\mathcal{E})$，ICP 亦无需任何多重检验校正即可享有严格的有限样本错误发现控制。
+
+\begin{theorem}[ICP 有限样本置信覆盖、完全可识别性与隐混杂推广]\label{thm:ch15-caus-icp-cov}
+假定存在 $(S^*, \gamma^*)$ 满足不变性假设 \eqref{eq:ch15-caus-icp-h0}。对每个子集 $S\subseteq\{1,\dots,p\}$ 构造显著性水平为 $\alpha\in(0,1)$ 的有效假设检验（即当 $H_{0,S}(\mathcal{E})$ 为真时拒绝概率不超过 $\alpha$），定义经验交集估计量与系数置信区域：
+\begin{equation}\label{eq:ch15-caus-icp-hat}
+  \widehat S(\mathcal{E})
+  \coloneqq \bigcap_{S:\,H_{0,S}(\mathcal{E})\text{ 未被拒绝}} S,
+  \qquad
+  \widehat\Gamma(\mathcal{E})
+  \coloneqq \bigcup_{S:\,H_{0,S}(\mathcal{E})\text{ 未被拒绝}} \widehat C(S),
+\end{equation}
+其中当所有子集均被拒绝时约定 $\widehat S(\mathcal{E})=\varnothing$，$\widehat C(S)\subseteq\{\gamma:\mathrm{supp}(\gamma)\subseteq S\}$ 为合并样本下针对 $\gamma$ 的 $1-\alpha$ 有效置信集。则：
+\begin{enumerate}
+  \item \textbf{有限样本覆盖保证}：无需对 $2^p$ 个子集作任何多重检验校正，恒成立
+  \[
+    \Prob\bigl(\widehat S(\mathcal{E}) \subseteq S^*\bigr) \ge 1 - \alpha,
+    \qquad
+    \Prob\bigl(\gamma^* \in \widehat\Gamma(\mathcal{E})\bigr) \ge 1 - 2\alpha.
+  \]
+  \item \textbf{线性高斯 SEM 完全可识别性}：设 $e=1$ 为观测线性高斯 SEM，$Y=X_1$，其余变量为 $X_2,\dots,X_{p+1}$。只要干预环境满足下述三类充分条件之一，即实现总体完全识别 $S(\mathcal{E}) = \mathrm{pa}(Y)$：
+  \begin{itemize}
+    \item 对每个非目标节点 $j\in\{2,\dots,p+1\}$ 至少存在一个单节点硬干预环境 $\mathrm{do}(X_j = a_j^e)$，且 $a_j^e \neq \E[X_j^1]$；
+    \item 对每个非目标节点至少存在一个单节点软噪声干预（方差缩放因子 $A_j^e$ 满足 $1\neq\E[(A_j^e)^2]<\infty$，或加性平移 $C_j^e$ 满足 $\E[C_j^e]\neq 0$ 或 $0<\Var(C_j^e)<\infty$）；
+    \item 两环境同时噪声干预（$|\mathcal{E}|=2$，对所有非目标节点噪声同时施加独立的连续随机尺度缩放或平移）。
+  \end{itemize}
+  \item \textbf{隐混杂推广与分布外泛化稳健性}：当存在未观测混杂 $H$ 与反馈结构 $Y^e = X^e\gamma^* + g(H^e,\varepsilon^e)$（$H^e,\varepsilon^e$ 分布跨环境不变，且环境指标独立于 $(H,\varepsilon)$）时，将 \eqref{eq:ch15-caus-icp-h0} 放宽为“残差 $Y^e - X^e\gamma$ 的边际分布跨环境不变”（$H_{0,S,\mathrm{hidden}}(\mathcal{E})$），其交集估计量依然精确保持 $\Prob(\widehat S(\mathcal{E})\subseteq S^*)\ge 1-\alpha$。此外，在允许对非目标变量施加任意强度干预的环境族 $\mathcal{E}_{\mathrm{all}}$ 上，真因果系数 $\gamma^*$ 唯一达到\term{分布外极小极大最优风险}：
+  \[
+    \gamma^* = \argmin_{\beta\in\R^p}\;\sup_{e\in\mathcal{E}_{\mathrm{all}}}\,\E_e\bigl[(Y^e - X^e\beta)^2\bigr].
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 因为 $H_{0,S^*}(\mathcal{E})$ 为真，事件 $\{H_{0,S^*}(\mathcal{E})\text{ 未被拒绝}\}$ 发生时，$S^*$ 必位于式~\eqref{eq:ch15-caus-icp-hat} 的交集集合族之中，从而自动蕴含 $\widehat S(\mathcal{E}) \subseteq S^*$。因此
+\[
+  \Prob\bigl(\widehat S(\mathcal{E})\subseteq S^*\bigr)
+  \ge \Prob\bigl(H_{0,S^*}(\mathcal{E})\text{ 未被拒绝}\bigr)
+  \ge 1 - \alpha.
+\]
+同理，由并界得 $\Prob(\gamma^*\notin\widehat\Gamma(\mathcal{E})) \le \Prob(H_{0,S^*}(\mathcal{E})\text{ 被拒绝}) + \Prob(\gamma^*\notin\widehat C(S^*)) \le \alpha + \alpha = 2\alpha$。
+
+(2) [证明要点] 对任意不包含某真实父节点 $j_0\in\mathrm{pa}(Y)$ 的候选子集 $S$，在针对 $j_0$ 施加非退化均值或方差扰动的环境 $e$ 中，$Y^e - \E[Y^e\mid X_S^e]$ 的条件均值或残差方差随 $X_{j_0}^e$ 的自由波动而严格改变（高斯线性回归系数或残差方差跨环境无法同时保持恒等），故 $H_{0,S}(\mathcal{E})$ 为假；由此一切满足 $H_{0,S}(\mathcal{E})$ 的子集均必包含全部 $\mathrm{pa}(Y)$，从而交集 $S(\mathcal{E}) = \mathrm{pa}(Y)$。
+
+(3) 隐混杂覆盖证明与 (1) 相同，只需注意到 $Y^e - X^e\gamma^* = g(H^e,\varepsilon^e)$ 的边际分布跨环境不变，故 $H_{0,S^*,\mathrm{hidden}}(\mathcal{E})$ 为真。对于分布外极小极大性，对任意 $\beta\neq\gamma^*$，记非零差向量 $\delta = \gamma^*-\beta$，则 $\E_e[(Y^e - X^e\beta)^2] = \Var(\varepsilon) + \E_e[(X^e\delta)^2]$（当 $\beta$ 仅依赖非后代时）或随对子节点/非父节点的任意大方差干预使均方误差趋于 $+\infty$，而取 $\beta=\gamma^*$ 时风险恒有界等于 $\Var(\varepsilon)$。
+\end{proof}
+
+\begin{example}[反例：非一般性路径抵消破坏 ICP 完全可识别性]\label{ex:ch15-caus-icp-nonid}
+定理~\ref{thm:ch15-caus-icp-cov}(2) 中的条件 $a_j^e\neq \E[X_j^1]$ 不可随意删去。考察三个环境下的线性 SEM（$e=1$ 观测，$e=2$ 施加 $\mathrm{do}(X_2=0)$，$e=3$ 施加 $\mathrm{do}(X_3=0)$），其中外生噪声 $\varepsilon_2,\varepsilon_3$ 独立同分布且零均值：
+\[
+\begin{aligned}
+  e=1:&\quad X_2^1 = \varepsilon_2,\quad X_3^1 = -X_2^1 + \varepsilon_3,\quad Y^1 = X_2^1 + X_3^1 + \varepsilon_Y, \\
+  e=2:&\quad X_2^2 = 0,\quad X_3^2 = -X_2^2 + \varepsilon_3,\quad Y^2 = X_2^2 + X_3^2 + \varepsilon_Y, \\
+  e=3:&\quad X_2^3 = \varepsilon_2,\quad X_3^3 = 0,\quad Y^3 = X_2^3 + X_3^3 + \varepsilon_Y.
+\end{aligned}
+\]
+代入计算立得 $Y^1 = \varepsilon_3 + \varepsilon_Y$，$Y^2 = \varepsilon_3 + \varepsilon_Y$，$Y^3 = \varepsilon_2 + \varepsilon_Y \stackrel{d}{=} \varepsilon_3 + \varepsilon_Y$。由于 $e=1$ 中路径 $X_2\to Y$ 与 $X_2\to X_3\to Y$ 精确抵消（违背忠实性）且干预值恰好等于观测均值 $0$，空集 $S=\varnothing$ 在全部三个环境下均满足 $H_{0,\varnothing}(\mathcal{E})$，导致 $S(\mathcal{E})=\varnothing \subsetneq \{2,3\}$。然而只要 $\widehat S(\mathcal{E})=\varnothing\subseteq S^*$，定理~\ref{thm:ch15-caus-icp-cov}(1) 的覆盖保证依然成立——ICP 在信息不足时选择保守弃权而非错判伪因果。
+\end{example}
+
+% ----------------------------------------------------------------------------
+\section{数值镜像：AIPW/DML 双重稳健对照与 DAG 碰撞陷阱}\label{sec:ch15-caus-code}
+% ----------------------------------------------------------------------------
+
+本节以纯 Python（NumPy 与 SciPy，固定随机种子）完成两项自包含因果推断实验：
+\begin{enumerate}
+  \item \textbf{强混杂非线性数据上的 ATE 估计对照}：在协变量 $X\in[-1.5,1.5]^2$ 上构造同时含二次项 $x_0^2$ 与交互项 $x_0 x_1$ 的非线性倾向得分与条件结果（真实 ATE 为 $\tau=2.0$），系统对比朴素均值差（Naive）、线性误设结果回归（ORbad）、线性误设 IPW（IPWbad）、正确基函数 OR/IPW、仅单项模型正确的交叉拟合 AIPW（验证双重稳健性），以及 5 折交叉拟合 DML--AIPW，并在样本量 $n\in\{400, 1600\}$ 上通过 40 次蒙特卡洛重复检验 $n^{-1/2}$ 均方根误差收敛阶；
+  \item \textbf{DAG $d$-分离算法、最小后门集枚举与 Berkson 碰撞陷阱}：实现基于双向可达性（Bayes-Ball）的精确 $d$-分离判定与最小后门调整集枚举器，在同时包含混杂链 $Z\to V\to Y$、预处理 M-偏倚碰撞节点 $B$（$X\leftarrow U_1\to B\leftarrow U_2\to Y$）、中介 $M$ 与共同后果碰撞节点 $C$ 的 9 节点图上自动识别全部最小后门集，并模拟独立双因经碰撞节点 $C$ 条件化引发的 Berkson 虚假负相关。
+\end{enumerate}
+
+\begin{codemirror}[AIPW/DML 双重稳健对照、$d$-分离后门枚举与 Berkson 碰撞陷阱]
+\begin{pythoncode}
+import numpy as np
+from scipy.optimize import minimize
+from itertools import combinations
+
+rng = np.random.default_rng(1501)
+
+# 1. 非线性强混杂 ATE 对照: Naive / OR / IPW / AIPW / DML
+def expit(z):
+    return 1.0 / (1.0 + np.exp(-np.clip(z, -20.0, 20.0)))
+
+def fit_logit(Phi, a, l2=1e-4):
+    d = Phi.shape[1]
+    def obj(w):
+        z = Phi @ w
+        loss = np.mean(np.logaddexp(0.0, z) - a * z)
+        return loss + 0.5 * l2 * np.dot(w[1:], w[1:])
+    def grad(w):
+        p = expit(Phi @ w)
+        g = (Phi.T @ (p - a)) / len(a)
+        g[1:] += l2 * w[1:]
+        return g
+    return minimize(obj, np.zeros(d), jac=grad, method="BFGS").x
+
+def fit_ridge(Phi, y, l2=1e-3):
+    pen = l2 * np.eye(Phi.shape[1])
+    pen[0, 0] = 0.0
+    return np.linalg.solve(Phi.T @ Phi + pen, Phi.T @ y)
+
+def b_lin(X):
+    return np.column_stack([np.ones(len(X)), X])
+
+def b_poly(X):
+    x0, x1 = X[:, 0], X[:, 1]
+    return np.column_stack([
+        np.ones(len(X)), x0, x1, x0 ** 2, x1 ** 2,
+        x0 * x1, np.sin(x0),
+    ])
+
+def gen_dgp(n, rng_loc):
+    X = rng_loc.uniform(-1.5, 1.5, size=(n, 2))
+    x0, x1 = X[:, 0], X[:, 1]
+    e_tr = expit(
+        0.45 * x0 - 0.4 * x1
+        + 0.75 * (x0 ** 2 - 0.75) - 0.6 * x0 * x1
+    )
+    A = rng_loc.binomial(1, e_tr).astype(float)
+    m0 = (
+        1.0 + 0.8 * x0 + 1.8 * (x0 ** 2 - 0.75)
+        - 1.5 * x0 * x1 + 0.6 * np.sin(x0)
+    )
+    Y = m0 + A * (2.0 + 0.6 * x0) + rng_loc.normal(0.0, 0.8, n)
+    return X, A, Y
+
+def dml_aipw(X, A, Y, fn_e, fn_m, K=5):
+    n = len(Y)
+    psi = np.empty(n)
+    folds = np.arange(n) % K
+    for k in range(K):
+        tr, te = folds != k, folds == k
+        we = fit_logit(fn_e(X[tr]), A[tr])
+        eh = np.clip(expit(fn_e(X[te]) @ we), 0.03, 0.97)
+        wm1 = fit_ridge(fn_m(X[tr & (A == 1)]), Y[tr & (A == 1)])
+        wm0 = fit_ridge(fn_m(X[tr & (A == 0)]), Y[tr & (A == 0)])
+        m1, m0 = fn_m(X[te]) @ wm1, fn_m(X[te]) @ wm0
+        psi[te] = (
+            m1 - m0 + A[te] * (Y[te] - m1) / eh
+            - (1.0 - A[te]) * (Y[te] - m0) / (1.0 - eh)
+        )
+    return float(psi.mean()), float(psi.std(ddof=1) / np.sqrt(n))
+
+X, A, Y = gen_dgp(4000, rng)
+tau = 2.0
+naive = float(Y[A == 1].mean() - Y[A == 0].mean())
+or_bad = float(
+    fit_ridge(np.column_stack([np.ones(len(X)), A, X]), Y)[1]
+)
+eb = np.clip(expit(b_lin(X) @ fit_logit(b_lin(X), A)), 0.03, 0.97)
+ipw_bad = float(np.mean(A * Y / eb - (1.0 - A) * Y / (1.0 - eb)))
+eo = np.clip(
+    expit(b_poly(X) @ fit_logit(b_poly(X), A)), 0.03, 0.97
+)
+ipw_ok = float(np.mean(A * Y / eo - (1.0 - A) * Y / (1.0 - eo)))
+wm1 = fit_ridge(b_poly(X[A == 1]), Y[A == 1])
+wm0 = fit_ridge(b_poly(X[A == 0]), Y[A == 0])
+or_ok = float(np.mean(b_poly(X) @ (wm1 - wm0)))
+dr_e, se_e = dml_aipw(X, A, Y, b_poly, b_lin)
+dr_m, se_m = dml_aipw(X, A, Y, b_lin, b_poly)
+dml, se_d = dml_aipw(X, A, Y, b_poly, b_poly)
+
+rmses = []
+for n_mc in (400, 1600):
+    errs = [
+        dml_aipw(*gen_dgp(n_mc, rng), b_poly, b_poly)[0] - tau
+        for _ in range(40)
+    ]
+    rmses.append(float(np.sqrt(np.mean(np.square(errs)))))
+ratio = rmses[0] / rmses[1]
+
+assert abs(naive - tau) > 0.8 and abs(or_bad - tau) > 0.6
+assert abs(ipw_bad - tau) > 0.6 and abs(or_ok - tau) < 0.08
+assert abs(dr_e - tau) < 0.10 and abs(dr_m - tau) < 0.08
+assert abs(dml - tau) < 0.08 and 1.6 < ratio < 2.5
+print(f"True={tau:.2f} Naive={naive:.3f} "
+      f"ORbad={or_bad:.3f} IPWbad={ipw_bad:.3f}")
+print(f"ORok={or_ok:.3f} IPWok={ipw_ok:.3f} "
+      f"DML={dml:.3f}+-{se_d:.3f}")
+print(f"AIPW(eok)={dr_e:.3f}+-{se_e:.3f} "
+      f"AIPW(mok)={dr_m:.3f}+-{se_m:.3f}")
+print(f"RMSE: n=400:{rmses[0]:.3f} n=1600:{rmses[1]:.3f} "
+      f"ratio={ratio:.2f}")
+
+# 2. DAG d-分离、最小后门集枚举与 Berkson 碰撞陷阱
+obs_cov = ["Z", "V", "B", "M", "C"]
+edges = [
+    ("Z", "X"), ("Z", "V"), ("V", "Y"),
+    ("U1", "X"), ("U1", "B"), ("U2", "B"), ("U2", "Y"),
+    ("X", "M"), ("M", "Y"), ("X", "C"), ("Y", "C"),
+]
+
+def reach(seeds, adj):
+    vis, st = set(seeds), list(seeds)
+    while st:
+        u = st.pop()
+        for v in adj.get(u, []):
+            if v not in vis:
+                vis.add(v)
+                st.append(v)
+    return vis
+
+def is_dsep(src, dst, cond, elist):
+    pa, ch = {}, {}
+    for u, v in elist:
+        ch.setdefault(u, []).append(v)
+        pa.setdefault(v, []).append(u)
+    cond = set(cond)
+    anc_c = reach(cond, pa)
+    vis = {(src, "up"), (src, "down")}
+    q = [(p, "up") for p in pa.get(src, [])]
+    q += [(c, "down") for c in ch.get(src, [])]
+    while q:
+        u, d = q.pop()
+        if (u, d) in vis:
+            continue
+        vis.add((u, d))
+        if u == dst:
+            return False
+        if d == "up" and u not in cond:
+            q += [(p, "up") for p in pa.get(u, [])]
+            q += [(c, "down") for c in ch.get(u, [])]
+        elif d == "down":
+            if u not in cond:
+                q += [(c, "down") for c in ch.get(u, [])]
+            if u in anc_c:
+                q += [(p, "up") for p in pa.get(u, [])]
+    return True
+
+def valid_bd(S, x, y, elist):
+    ch = {}
+    for u, v in elist:
+        ch.setdefault(u, []).append(v)
+    desc_x = reach([x], ch) - {x}
+    if set(S) & desc_x:
+        return False
+    g_u = [(u, v) for u, v in elist if u != x]
+    return is_dsep(x, y, S, g_u)
+
+all_bd = [
+    set(s) for r in range(len(obs_cov) + 1)
+    for s in combinations(obs_cov, r)
+    if valid_bd(s, "X", "Y", edges)
+]
+min_bd = [
+    sorted(s) for s in all_bd
+    if not any(t < s for t in all_bd)
+]
+assert min_bd == [["Z"], ["V"]]
+assert not valid_bd(["Z", "B"], "X", "Y", edges)
+assert not valid_bd(["Z", "M"], "X", "Y", edges)
+assert not valid_bd(["Z", "C"], "X", "Y", edges)
+
+# Berkson 碰撞陷阱: 独立双因 X 与 Y 经共同结果 C 条件化后负相关
+xb = rng.normal(size=20000)
+yb = rng.normal(size=20000)
+cb = (xb + yb + rng.normal(0.0, 0.5, 20000)) > 1.2
+r0 = float(np.corrcoef(xb, yb)[0, 1])
+r1 = float(np.corrcoef(xb[cb], yb[cb])[0, 1])
+assert abs(r0) < 0.03 and r1 < -0.35
+print(f"Min backdoor: {min_bd} "
+      f"Valid(Z,B)={valid_bd(['Z', 'B'], 'X', 'Y', edges)}")
+print(f"Berkson corr: uncond={r0:.4f} cond(C=1)={r1:.4f}")
+\end{pythoncode}
+\end{codemirror}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+True=2.00 Naive=3.308 ORbad=2.953 IPWbad=3.038
+ORok=2.057 IPWok=2.090 DML=2.051+-0.029
+AIPW(eok)=2.070+-0.095 AIPW(mok)=2.057+-0.027
+RMSE: n=400:0.091 n=1600:0.038 ratio=2.39
+Min backdoor: [['Z'], ['V']] Valid(Z,B)=False
+Berkson corr: uncond=0.0116 cond(C=1)=-0.5254
+\end{verbatim}
+数值结果精确验证了本章核心命题：(1) 朴素均值差（$3.308$）、线性误设结果回归（$2.953$）与线性误设 IPW（$3.038$）均出现接近 $+1.0$ 的严重混杂偏倚，而仅有一项干扰模型正确时 AIPW 仍稳健贴近真值（$2.070$ 与 $2.057$），5 折交叉拟合 DML 进一步达到极低标准误（$0.029$），样本量翻四倍时 RMSE 近似减半（$0.091\to 0.038$），呼应定理~\ref{thm:ch15-caus-dml} 的 $\sqrt{n}$-渐近效率；(2) $d$-分离枚举器准确识别出全部最小后门调整集 $\{Z\}$ 与 $\{V\}$，自动否决含 M-偏倚节点 $B$、中介 $M$ 或碰撞节点 $C$ 的非法集合；(3) 在两完全独立的高斯变量上（无条件相关系数 $0.0116$），一旦限定于共同后果事件 $C=1$，样本相关系数剧烈偏移至 $-0.5254$，直观印证 Berkson 碰撞陷阱。
+
+\begin{masterbox}[多维视角与跨卷贯通：从干预几何、图分解到分布外稳健泛化]
+因果推断将概率测度、图论算法与半参数统计推向决策与反事实维度，并与全书多卷主干紧密咬合：
+\begin{enumerate}
+  \item \textbf{半参数几何与经典统计接口}：定理~\ref{thm:ch15-caus-eif} 的有效影响函数是第~5 章参数得分函数与 Fisher--Rao 切空间几何在无穷维非参数流形上的自然延拓；而随机化试验设计与序贯/多重检验控制将在第~16 章进一步展开，衔接观测研究模拟目标试验（target trial）的设计原则。
+  \item \textbf{图模型与代数统计接口}：DAG 的 Markov 分解与 $d$-分离直接衔接第~19 章有向与无向图模型的代数理想与条件独立约束，同时呼应卷十·第~15 章贝叶斯网络与变分推断的消息传递机制。
+  \item \textbf{现代机器学习与分布外泛化接口}：交叉拟合 DML 为高维机器学习模型接入严格统计置信区间提供通用去偏引擎，而不变因果预测（ICP）将因果机制的自治性直接转化为跨环境分布外（OOD）极小极大最优性，为卷十·第~17 章深度表征学习中的虚假相关消除与不变风险最小化奠定数学基础。
+\end{enumerate}
+\end{masterbox}
+
+\begin{exercises}
+  \item \label{ex:ch15-1}\easy 构造一个由 $N=1000$ 名个体构成的显式数值三元列联表 $(Z,A,Y)\in\{0,1\}^3$（按 $Z=0$ 与 $Z=1$ 各 $500$ 人分层），使其呈现严格的\term{辛普森悖论}：在两个分层内部条件风险差 $\Prob(Y=1\mid A=1, Z=z) - \Prob(Y=1\mid A=0, Z=z)$ 均为正值 $+0.10$，而总体边际风险差 $\Prob(Y=1\mid A=1) - \Prob(Y=1\mid A=0)$ 严格为负。分别在“(a) 混杂图 $Z\to A, Z\to Y, A\to Y$”与“(b) 中介图 $A\to Z\to Y, A\to Y$”两种因果结构下，计算并解释正确的平均处理效应 ATE。
+  \item \label{ex:ch15-2}\easy 在定义~\ref{def:ch15-caus-po} 的强可忽略识别假设下，设 $(\widetilde\mu_0,\widetilde\mu_1)$ 与 $\widetilde e\in[\eta',1-\eta']$ 为固定候选函数，不直接引用定理~\ref{thm:ch15-caus-aipw}，通过逐层条件期望拆解独立证明 AIPW 估计量满足乘积误差恒等式 \eqref{eq:ch15-caus-dr-prod}，并据此说明为何当且仅当结果模型与倾向模型同时误设时才会产生一阶期望偏差。
+  \item \label{ex:ch15-3}\med 考察含不可观测混杂 $U$ 的经典前门因果图（有向边 $U\to X, U\to Y, X\to M, M\to Y$，其中 $U$ 不可观测，$X,M,Y$ 离散且联合分布严格为正）。(a) 直接从全图 Markov 因子分解 $p(u,x,m,y) = p(u)p(x\mid u)p(m\mid x)p(y\mid m,u)$ 与截断因子分解 \eqref{eq:ch15-caus-trunc} 出发（不调用 $do$-演算规则），消去隐变量 $U$ 推导前门调整公式 $p(y\mid\mathrm{do}(x)) = \sum_m p(m\mid x)\sum_{x'} p(y\mid m, x')p(x')$；(b) 若在图中额外添加一条直接有向边 $X\to Y$，指出上述推导哪一步中断，并说明此时 $p(y\mid\mathrm{do}(x))$ 为何不再满足前门公式。
+  \item \label{ex:ch15-4}\med 在二元工具变量模型 $(Z,A,Y)$ 中，设定理~\ref{thm:ch15-caus-iv-late} 的四项条件（独立性、排他限制、相关性与单调性 $A(1)\ge A(0)$）全部成立。(a) 证明二元工具变量下两阶段最小二乘（2SLS）总体斜率估计量 $\tau_{\mathrm{2SLS}} = \Cov(\widehat A, Y)/\Var(\widehat A)$（其中 $\widehat A = \E[A\mid Z]$）与 Wald 比值完全相等，且精确识别依从者局部平均处理效应 $\mathrm{LATE}$；(b) 进一步推导出依从者群体中处理组与对照组潜在结果均值 $\E[Y(1)\mid A(1)>A(0)]$ 与 $\E[Y(0)\mid A(1)>A(0)]$ 各自的观测识别公式。
+  \item \label{ex:ch15-5}\hard 考察部分线性模型 $Y = \tau_0 A + g_0(X) + \varepsilon$，其中 $\E[\varepsilon\mid A, X] = 0$，记 $m_0(X) \coloneqq \E[A\mid X]$、$\ell_0(X) \coloneqq \E[Y\mid X] = \tau_0 m_0(X) + g_0(X)$，并记 $V \coloneqq A - m_0(X)$（假设 $\E[V^2]>0$）。(a) 在同方差条件 $\E[\varepsilon^2\mid A, X] \equiv \sigma^2$ 下，通过构造保持部分线性模型结构的一维正则参数子模型（或计算参数 $\tau$ 的得分函数向干扰切空间的投影残差），证明 $\tau_0$ 的半参数有效影响函数为 $\phi_{\mathrm{eff}}(W) = \frac{V\bigl(Y - \ell_0(X) - \tau_0 V\bigr)}{\E[V^2]}$，并写出其有效方差下界；(b) 证明 Robinson 消去得分 $\psi(W;\tau,(\ell,m)) \coloneqq \bigl(Y - \ell(X) - \tau(A - m(X))\bigr)(A - m(X))$ 满足 Neyman 正交性 \eqref{eq:ch15-caus-neyman-orth}，精确计算任意固定候选函数 $(\ell, m)$ 处的期望偏差 $\E[\psi(W;\tau_0,(\ell,m))]$，说明为何非参数干扰估计仅需 $o_{\Prob}(n^{-1/4})$ 速率即可保证交叉拟合 DML 估计量的 $\sqrt{n}$-渐近正态性。
+  \item \label{ex:ch15-6}\codeex 编写自包含 Python 程序，在 4 个不同环境（1 个观测环境与 3 个对非目标变量实施均值平移或方差缩放的软干预环境）上构造 5 节点线性结构因果模型（包含目标变量 $Y$ 的祖先节点 $X_0$、两个真实因果父节点 $X_1, X_2$ 与受 $Y$ 影响的子节点 $X_3$）。对全部 $2^4=16$ 个候选特征子集 $S\subseteq\{0,1,2,3\}$，以水平 $\alpha=0.05$ 联合执行跨环境回归系数不变性检验（Chow $F$-检验）与池化残差跨环境分布不变性检验（两样本 Kolmogorov--Smirnov 检验加 Bonferroni 校正），计算未被拒绝子集的交集 $\widehat S(\mathcal{E})$，验证其精确恢复真实因果父集 $S^*=\{1,2\}$ 且准确估计因果系数，并与将 4 个环境直接合并的池化全变量 OLS 回归（错误纳入子节点 $X_3$ 并扭曲父节点系数）作定量对比。
+\end{exercises}

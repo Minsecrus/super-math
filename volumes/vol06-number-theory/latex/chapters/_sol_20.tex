@@ -1,0 +1,246 @@
+\section*{第~20 章\texorpdfstring{\quad}{ }算术张量几何应用：Schanuel、Vojta、abc/弱 BSD 路线与 Lean 4 核验}
+
+\begin{solution}[\ref{ex:ch20-1}]
+  在定理~\ref{thm:ch20-atgapp-schanuel} 中取 $m = 2$ 及复数元组 $(z_1, z_2) \coloneqq (1, i\pi)$。先验证有理线性无关性：设 $q_1 \cdot 1 + q_2(i\pi) = 0$（$q_1, q_2 \in \Q$），比较实部与虚部立刻得 $q_1 = 0$ 且 $q_2 \pi = 0$，因 $\pi \neq 0$ 故 $q_2 = 0$。于是 $\mathrm{rk}_\Q(1, i\pi) = 2$。
+
+  计算对应指数值：$e^{z_1} = e$，$e^{z_2} = e^{i\pi} = -1$。代入复 Schanuel 不等式 \eqref{eq:ch20-atgapp-schanuel} 得
+  \[
+    \mathrm{tr.deg}_\Q \Q(1, i\pi, e, -1) \ge 2.
+  \]
+  注意到 $1, -1 \in \Q$ 且 $i$ 是 $T^2 + 1 = 0$ 的根（在 $\Q$ 上代数），故域扩张 $\Q(i, \pi, e)/\Q(\pi, e)$ 为次数至多 $2$ 的代数扩张，从而不改变超越次数：
+  \[
+    \mathrm{tr.deg}_\Q \Q(e, \pi)
+    = \mathrm{tr.deg}_\Q \Q(i, e, \pi)
+    = \mathrm{tr.deg}_\Q \Q(1, i\pi, e, -1) \ge 2.
+  \]
+  另一方面，$\Q(e, \pi)$ 仅由两个元素生成，故 $\mathrm{tr.deg}_\Q \Q(e, \pi) \le 2$。因此 $\mathrm{tr.deg}_\Q \Q(e, \pi) = 2$，即 $e$ 与 $\pi$ 在 $\Q$ 上代数无关。
+
+  进一步，置 $s_1 \coloneqq e + \pi$、$s_2 \coloneqq e\pi$。因 $e$ 与 $\pi$ 均满足首一多项式 $T^2 - s_1 T + s_2 = 0 \in \Q(s_1, s_2)[T]$，故 $\Q(e, \pi)$ 是 $\Q(s_1, s_2)$ 的有限代数扩张（次数至多 $2$）。由此
+  \[
+    \mathrm{tr.deg}_\Q \Q(e + \pi, e\pi) = \mathrm{tr.deg}_\Q \Q(e, \pi) = 2,
+  \]
+  故 $e + \pi$ 与 $e\pi$ 同样在 $\Q$ 上代数无关（特别地，二者均为超越数）。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch20-2}]
+  取 $K = \Q$、光滑射影直线 $X = \PP^1_\Q$、约化除子 $D = [0] + [1] + [\infty]$、排除位集 $S = \{\infty\}$（即标准整模型 $\PP^1_\Z$ 上不排除任何有限素数）以及大（实则极丰富）线丛 $A = \OO_{\PP^1}(1)$。
+
+  \textbf{第一步（线丛度数与高度认同）}：在 $\PP^1$ 上，典范线丛为 $K_{\PP^1} \iso \OO_{\PP^1}(-2)$，而 $\deg D = 3$，故对数典范线丛满足
+  \[
+    K_{\PP^1} + D \iso \OO_{\PP^1}(-2 + 3) = \OO_{\PP^1}(1) = A.
+  \]
+  选用标准射影对数 Weil 高度 $h([x_0 : x_1]) = \ln\max(|x_0|, |x_1|)$（对互素整坐标 $(x_0, x_1) \in \Z^2$）同时作为 $h_{K_{\PP^1}+D}$ 与 $h_A$ 的代表元。
+
+  \textbf{第二步（将互素三元组映入 $\PP^1(\Q)\setminus D$）}：对任意互素正整数三元组 $a + b = c$，令有理点 $x \coloneqq [a : c] \in (\PP^1 \setminus \{0, 1, \infty\})(\Q)$（其仿射坐标为 $t = a/c \in (0, 1)$）。由于 $0 < a < c$ 且 $\gcd(a, c) = 1$，有
+  \[
+    h(x) = \ln\max(a, c) = \ln c.
+  \]
+  因 $F = \Q(x) = \Q$，对数根判别式 $d(\Q) = \ln|\disc(\Q/\Q)| = 0$。现计算标准模型 $\PP^1_\Z$ 上的截断计数函数 $N_\varnothing^{(1)}(D, x)$：在素数 $p$ 处将 $x = [a : c]$ 约化模 $p$，
+  \begin{itemize}[leftmargin=1.6em]
+    \item $x \equiv [0 : 1] \pmod p \iff p \mid a$（因 $\gcd(a, c) = 1$）；
+    \item $x \equiv [1 : 1] \pmod p \iff p \mid (c - a) = b$；
+    \item $x \equiv [1 : 0] \pmod p \iff p \mid c$。
+  \end{itemize}
+  又因 $a, b, c$ 两两互素，上述三类素数两两不交，其并恰好是整除 $abc$ 的全部互异素数。每个这样的素数在截断计数中仅计重数 $1$ 且 $\ln\#\kappa(p) = \ln p$，故精确有
+  \[
+    N_\varnothing^{(1)}(D, x) = \sum_{p \mid abc} \ln p = \ln\operatorname{rad}(abc).
+  \]
+
+  \textbf{第三步（套用截断 Vojta 并吸收例外集）}：给定任意 $\varepsilon > 0$，置 $\delta \coloneqq \frac{\varepsilon}{1 + \varepsilon} \in (0, 1)$，对 $r = 1$ 与容差 $\delta$ 调用定理~\ref{thm:ch20-atgapp-vojta}。得到真闭 $\Q$-子集 $Z \subsetneq \PP^1$（有限点集）与常数 $C_1 > 0$，使对一切 $x \in (\PP^1 \setminus Z)(\Q)$ 均有
+  \[
+    h(x) \le 0 + N_\varnothing^{(1)}(D, x) + \delta h(x) + C_1.
+  \]
+  由于 $Z \setminus D$ 是有限集（在标准仿射坐标下满足某个非零整系数多项式，其有理根高度有限），记 $C_2 \coloneqq \max\bigl(C_1,\; \max_{y \in (Z\setminus D)(\Q)} (1 - \delta)h(y)\bigr)$，则对\textbf{全部} $x \in (\PP^1 \setminus D)(\Q)$ 均有 $(1 - \delta)h(x) \le N_\varnothing^{(1)}(D, x) + C_2$。两端除以 $1 - \delta = \frac{1}{1+\varepsilon}$ 并代入 $h(x) = \ln c$ 与 $N_\varnothing^{(1)}(D, x) = \ln\operatorname{rad}(abc)$，得
+  \[
+    \ln c \le (1 + \varepsilon)\ln\operatorname{rad}(abc) + (1 + \varepsilon)C_2.
+  \]
+  取指数并令 $C(\varepsilon) \coloneqq e^{(1+\varepsilon)C_2}$ 即得 $c \le C(\varepsilon)\operatorname{rad}(abc)^{1+\varepsilon}$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch20-3}]
+  设存在固定 $\varepsilon \in (0, 1)$ 与常数 $C_\varepsilon > 0$，使一切互素正整数三元组 $a + b = c$ 满足 $c \le C_\varepsilon \operatorname{rad}(abc)^{1+\varepsilon}$。
+
+  假设正整数 $x, y, z$ 两两互素并满足 $x^n + y^n = z^n$（$n \ge 3$）。显然 $1 \le x, y < z$，故 $z \ge 2$。令 $a \coloneqq x^n,\ b \coloneqq y^n,\ c \coloneqq z^n$，则 $a + b = c$ 且 $\gcd(a, b, c) = 1$。注意到素因子集合在取正整数次幂下不变，故
+  \[
+    \operatorname{rad}(abc) = \operatorname{rad}(x^n y^n z^n) = \operatorname{rad}(xyz) \le xyz < z^3.
+  \]
+  将此估计代入 $abc$ 不等式得
+  \[
+    z^n = c \le C_\varepsilon \operatorname{rad}(abc)^{1+\varepsilon}
+    < C_\varepsilon z^{3(1 + \varepsilon)}.
+  \]
+  移项整理为
+  \[
+    z^{n - 3(1 + \varepsilon)} < C_\varepsilon.
+  \]
+  因 $z \ge 2$，只要 $n > 3(1 + \varepsilon)$，两端取对数即得
+  \[
+    n - 3(1 + \varepsilon) < \frac{\ln C_\varepsilon}{\ln z} \le \frac{\max(0, \ln C_\varepsilon)}{\ln 2}.
+  \]
+  因此置显式阈值
+  \[
+    n_0 \coloneqq \left\lfloor 3(1 + \varepsilon) + \frac{\max(0, \ln C_\varepsilon)}{\ln 2} \right\rfloor + 1,
+  \]
+  则对一切 $n \ge n_0$ 上述不等式不可能成立，故方程 $x^n + y^n = z^n$ 不存在两两互素的正整数解（从而无任何正整数解，因公因子可先约去）。
+
+  \textbf{显式界 $c < \operatorname{rad}(abc)^2$ 的推论}：将 $\varepsilon = 1, C_1 = 1$ 代入上述推导（注意严格不等号 $\operatorname{rad}(xyz) \le xyz < z^3$ 同样保持严格性），立即得到
+  \[
+    z^n < \operatorname{rad}(xyz)^2 < (z^3)^2 = z^6.
+  \]
+  因 $z \ge 2$，当 $n \ge 6$ 时 $z^n \ge z^6$，立刻矛盾，从而一举排除所有 $n \ge 6$ 的解（再结合经典初等情形 $n = 3, 4, 5$ 即完整复现费马大定理）。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch20-4}]
+  (1) \textbf{等式与互素性核验}：直接计算各方幂：
+  \begin{align*}
+    3^{10} &= (3^5)^2 = 243^2 = 59\,049, \\
+    b &= 3^{10}\cdot 109 = 59\,049 \times 109 = 6\,436\,341, \\
+    c &= 23^5 = 23^2 \cdot 23^3 = 529 \times 12\,167 = 6\,436\,343.
+  \end{align*}
+  故 $a + b = 2 + 6\,436\,341 = 6\,436\,343 = c$。又 $2, 3, 23, 109$ 是四个两两不同的素数（易验 $109$ 不能被 $2, 3, 5, 7$ 整除且 $11^2 = 121 > 109$，故 $109$ 为素数），且 $a, b, c$ 分别仅含素因子 $\{2\}$、$\{3, 109\}$ 与 $\{23\}$，因而两两互素，满足 $\gcd(a, b, c) = 1$。
+
+  (2) \textbf{根基与品质计算}：
+  \[
+    \operatorname{rad}(abc) = 2 \times 3 \times 23 \times 109 = 15\,042.
+  \]
+  取自然对数（$\ln 6\,436\,343 = 5\ln 23 \approx 5 \times 3.1354942 = 15.677471$，$\ln 15\,042 \approx 9.618602$），算得品质
+  \[
+    q(a, b, c) = \frac{\ln c}{\ln\operatorname{rad}(abc)}
+    = \frac{5\ln 23}{\ln(2\cdot 3\cdot 23\cdot 109)}
+    \approx \frac{15.677471}{9.618602} \approx 1.629912.
+  \]
+  等价地，$\operatorname{rad}(abc) \approx c^{0.61353}$，远低于 $c$ 本身。
+
+  (3) \textbf{超额接触整除量核验}：四个素因子在 $abc = 2^1 \cdot 3^{10} \cdot 109^1 \cdot 23^5$ 中的阶次减去 $1$ 分别为 $0, 9, 0, 4$，故
+  \begin{align*}
+    \Delta_{\mathrm{exc}}(a, b, c)
+    &\coloneqq \sum_{p \mid abc} (\ord_p(abc) - 1)\ln p
+     = 9\ln 3 + 4\ln 23 \\
+    &= \ln(abc) - \ln\operatorname{rad}(abc)
+     = \ln(ab) + \ln c - \ln\operatorname{rad}(abc).
+  \end{align*}
+  移项即得恒等式
+  \[
+    \Delta_{\mathrm{exc}}(a, b, c) - \ln(ab)
+    = \ln c - \frac{\ln c}{q(a, b, c)}
+    = \bigl(1 - q^{-1}\bigr)\ln c \approx 6.058869 > 0.
+  \]
+  这精确验证了第~\ref{sec:ch20-atgapp-vojta} 节中超额接触整除增益（对应 Witt 喷射矩阵对 $(S_1, S_2)$ 的公因子裕度）严格为正且正比于 $(1 - q^{-1})\ln c$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch20-5}]
+  \textbf{第一步（$\Q$-线性无关性）}：设存在有理数 $q_1, q_2, q_3 \in \Q$ 使得
+  \[
+    q_1 \ln 2 + q_2 \ln 3 + q_3 \ln 5 = 0.
+  \]
+  乘以公分母 $D \in \Z_{>0}$ 化为整数关系 $m_1 \ln 2 + m_2 \ln 3 + m_3 \ln 5 = 0$（$m_j = D q_j \in \Z$）。两端取指数得 $2^{m_1} 3^{m_2} 5^{m_3} = 1$。将负指数项移至等号右端，由整数唯一素因子分解（算术基本定理）立刻得出 $m_1 = m_2 = m_3 = 0$，从而 $q_1 = q_2 = q_3 = 0$。故 $\ln 2, \ln 3, \ln 5$ 在 $\Q$ 上线性无关。
+
+  \textbf{第二步（套用复 Schanuel 猜想）}：在定理~\ref{thm:ch20-atgapp-schanuel} 中取 $m = 3$ 与 $(z_1, z_2, z_3) \coloneqq (\ln 2, \ln 3, \ln 5)$。由第一步有 $\mathrm{rk}_\Q(z) = 3$，而对应指数元组为 $(e^{z_1}, e^{z_2}, e^{z_3}) = (2, 3, 5) \in \Q^3$。代入 \eqref{eq:ch20-atgapp-schanuel} 得
+  \[
+    \mathrm{tr.deg}_\Q \Q(\ln 2, \ln 3, \ln 5)
+    = \mathrm{tr.deg}_\Q \Q(\ln 2, \ln 3, \ln 5, 2, 3, 5) \ge 3.
+  \]
+  由于生成元仅有 $3$ 个，故 $\mathrm{tr.deg}_\Q \Q(\ln 2, \ln 3, \ln 5) = 3$，即 $\ln 2, \ln 3, \ln 5$ 在 $\Q$ 上代数无关。
+
+  \textbf{第三步（与第~9 章 Baker 对数线性型定理的对比）}：第~9 章的 Baker 定理在\textbf{无条件}情形下证明：若 $\ln\alpha_1, \dots, \ln\alpha_n$（$\alpha_j \in \Qbar^\times$）在 $\Q$ 上线性无关，则它们连同 $1$ 在 $\Qbar$ 上\textbf{线性无关}，并且任意非零线性型 $\Lambda = \beta_0 + \beta_1\ln 2 + \beta_2\ln 3 + \beta_3\ln 5$（$\beta_j \in \Qbar$）满足显式有效下界 $|\Lambda| > B^{-C}$。然而：
+  \begin{enumerate}[leftmargin=1.8em, label=(\arabic*)]
+    \item Baker 方法构造的辅助函数只针对一次线性型 $\sum \beta_j \ln\alpha_j$（对应的单项式为 $\alpha_1^{z_1}\cdots\alpha_n^{z_n}$），不能处理对数乘积（如二次关系 $(\ln 2)(\ln 3) - (\ln 5)^2 = 0$，其本质是判定三个一次型构成的 $2 \times 2$ 行列式或高次对称式是否为零）；
+    \item 对于两个数 $\ln 2, \ln 3$，Baker 定理（或更早的 Gelfond--Schneider 定理）已能推出 $\ln 2 / \ln 3$ 为超越数（因若 $\ln 2 / \ln 3 = \beta \in \Qbar$ 则 $\ln 2 - \beta\ln 3 = 0$ 违背 $\Qbar$-线性无关）；但对三个数 $\ln 2, \ln 3, \ln 5$，Baker 定理只能排除形如 $\beta_1 \ln 2 + \beta_2 \ln 3 + \beta_3 \ln 5 = \beta_0$（$\beta_j \in \Qbar$）的线性关系，完全无法排除二次关系 $(\ln 2)(\ln 3) = (\ln 5)^2$ 或一般高次多项式关系 $P(\ln 2, \ln 3, \ln 5) = 0$（$\deg P \ge 2$）；
+    \item Schanuel 猜想通过将所有 $2n$ 个量置于统一超越次数下界中，因 $e^{z_j} = \alpha_j \in \Qbar$ 贡献 $0$ 超越次数，一次性将全部 $n$ 维超越自由度压到对数坐标 $(\ln\alpha_1, \dots, \ln\alpha_n)$ 上，从而同时排除\textbf{一切任意次数}的非零多项式关系。
+  \end{enumerate}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch20-6}]
+  承接第~\ref{sec:ch20-atgapp-code} 节的 \texttt{TensorSemiring} 与 \texttt{SpectralPoint} 定义（并在模型 \texttt{Prod Nat Nat} 上补充第二坐标投影 \texttt{proj2}），以下 Lean~4 核心代码在零 \texttt{sorry}、零 \texttt{native\_decide}、零自定义 \texttt{axiom} 下严格验证：(1) 逐点最小值满足超乘性、逐点最大值满足次乘性，以及最小值不满足次乘性的具体反例；(2) 两个谱点等权凸组合破坏乘性的反例（取 $x = (1, 3)$，验证 $2(\pi_1(x^2)+\pi_2(x^2)) = 20 \neq 16 = (\pi_1(x)+\pi_2(x))^2$）：
+\begin{leancode}
+-- Assumes TensorSemiring, SpectralPoint, Prod Nat Nat, proj1
+-- from Section 20.4; add second coordinate projection proj2
+def proj2 : SpectralPoint (Prod Nat Nat) where
+  toFun p := p.2; map_zero := rfl; map_one := rfl
+  map_add _ _ := rfl; map_mul _ _ := rfl; mono _ _ h := h.2
+
+def natMin (a b : Nat) : Nat := if a <= b then a else b
+def natMax (a b : Nat) : Nat := if a <= b then b else a
+
+theorem natMin_le_left (a b : Nat) : natMin a b <= a := by
+  unfold natMin; split <;> omega
+theorem natMin_le_right (a b : Nat) : natMin a b <= b := by
+  unfold natMin; split <;> omega
+theorem le_natMin {c a b : Nat} (h1 : c <= a) (h2 : c <= b) :
+    c <= natMin a b := by unfold natMin; split <;> omega
+theorem left_le_natMax (a b : Nat) : a <= natMax a b := by
+  unfold natMax; split <;> omega
+theorem right_le_natMax (a b : Nat) : b <= natMax a b := by
+  unfold natMax; split <;> omega
+theorem natMax_le {a b c : Nat} (h1 : a <= c) (h2 : b <= c) :
+    natMax a b <= c := by unfold natMax; split <;> omega
+
+def specMin {S : Type} [TensorSemiring S] (p1 p2 : SpectralPoint S) (x : S) : Nat :=
+  natMin (p1.toFun x) (p2.toFun x)
+def specMax {S : Type} [TensorSemiring S] (p1 p2 : SpectralPoint S) (x : S) : Nat :=
+  natMax (p1.toFun x) (p2.toFun x)
+
+-- (1a) Pointwise min is supermultiplicative
+theorem specMin_supermul {S : Type} [TensorSemiring S]
+    (p1 p2 : SpectralPoint S) (x y : S) :
+    specMin p1 p2 x * specMin p1 p2 y <= specMin p1 p2 (TensorSemiring.mul x y) := by
+  apply le_natMin
+  . rw [p1.map_mul]; exact Nat.mul_le_mul (natMin_le_left _ _) (natMin_le_left _ _)
+  . rw [p2.map_mul]; exact Nat.mul_le_mul (natMin_le_right _ _) (natMin_le_right _ _)
+
+-- (1b) Pointwise max is submultiplicative
+theorem specMax_submul {S : Type} [TensorSemiring S]
+    (p1 p2 : SpectralPoint S) (x y : S) :
+    specMax p1 p2 (TensorSemiring.mul x y) <= specMax p1 p2 x * specMax p1 p2 y := by
+  apply natMax_le
+  . rw [p1.map_mul]; exact Nat.mul_le_mul (left_le_natMax _ _) (left_le_natMax _ _)
+  . rw [p2.map_mul]; exact Nat.mul_le_mul (right_le_natMax _ _) (right_le_natMax _ _)
+
+-- (1c) Counterexample: pointwise min is NOT submultiplicative
+theorem specMin_not_submul :
+    Not (specMin proj1 proj2 (TensorSemiring.mul (1, 4) (4, 1)) <=
+         specMin proj1 proj2 (1, 4) * specMin proj1 proj2 (4, 1)) := by decide
+
+-- (2) Counterexample: midpoint convex combination fails mul (20 != 16)
+theorem convex_comb_not_mul :
+    Not (2 * (proj1.toFun (TensorSemiring.mul (1, 3) (1, 3)) +
+              proj2.toFun (TensorSemiring.mul (1, 3) (1, 3))) =
+         (proj1.toFun (1, 3) + proj2.toFun (1, 3)) *
+         (proj1.toFun (1, 3) + proj2.toFun (1, 3))) := by decide
+
+#print axioms specMin_supermul
+#print axioms specMax_submul
+#print axioms specMin_not_submul
+#print axioms convex_comb_not_mul
+\end{leancode}
+  下列自包含 Python 脚本对上述谱点极值不等式、反例及一般凸组合严格缺口 $\lambda(1-\lambda)(\phi_1(x) - \phi_2(x))^2 > 0$ 作数值与符号复验：
+\begin{pythoncode}
+from fractions import Fraction
+
+mul = lambda x, y: (x[0] * y[0], x[1] * y[1])
+phi1, phi2 = (lambda x: x[0]), (lambda x: x[1])
+smin = lambda x: min(phi1(x), phi2(x))
+smax = lambda x: max(phi1(x), phi2(x))
+
+# Exhaustive check on pairs in 0..5 squared
+pts = [(a, b) for a in range(6) for b in range(6)]
+for x in pts:
+    for y in pts:
+        assert smin(x) * smin(y) <= smin(mul(x, y))
+        assert smax(mul(x, y)) <= smax(x) * smax(y)
+
+# Counterexample: min fails submultiplicativity at (1,4) and (4,1)
+x0, y0 = (1, 4), (4, 1)
+assert smin(mul(x0, y0)) == 4 > 1 == smin(x0) * smin(y0)
+print(f"min counterexample: min(xy)={smin(mul(x0, y0))}, min(x)min(y)={smin(x0)*smin(y0)}")
+
+# Counterexample: convex combination fails multiplicativity at (1,3)
+x1 = (1, 3)
+for num, den in ((1, 2), (1, 3), (2, 5)):
+    lam = Fraction(num, den)
+    psi = lambda x: lam * phi1(x) + (1 - lam) * phi2(x)
+    gap = psi(mul(x1, x1)) - psi(x1) ** 2
+    assert gap == lam * (1 - lam) * (phi1(x1) - phi2(x1)) ** 2 > 0
+    print(f"lam={lam}: psi(x^2)={psi(mul(x1, x1))}, psi(x)^2={psi(x1)**2}, gap={gap}")
+\end{pythoncode}
+\end{solution}

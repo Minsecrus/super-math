@@ -1,0 +1,246 @@
+% ============================================================================
+% 第 6 章习题全解
+% ============================================================================
+\section*{第~6 章\texorpdfstring{\quad}{ }动理学理论：Boltzmann/Landau/Vlasov 方程与 H-定理}
+
+\begin{solution}[\ref{ex:ch6-1}]
+对任意快速衰减光滑函数 $f>0$ 与测试函数 $\varphi(v)$，令
+\[
+  I[\varphi] \coloneqq \int_{\R^{2d}\times\mathbb{S}^{d-1}}
+  B(|v-v_*|,\cos\theta)\,(f'f_*' - ff_*)\,\varphi(v)\,\dd\sigma\,\dd v_*\,\dd v.
+\]
+依次作两类保测对合变换：(1) 交换粒子标签 $(v, v_*, \sigma)\mapsto(v_*, v, -\sigma)$，因 $v'\leftrightarrow v_*'$、$|v-v_*|$ 与 $\cos\theta$ 均不变，得 $I[\varphi] = \iiint B\,(f'f_*'-ff_*)\varphi(v_*)\,\dd\sigma\,\dd v_*\,\dd v$；(2) 碰撞前后对合 $(v,v_*,\sigma)\mapsto(v',v_*',k)$（其中 $k=(v-v_*)/|v-v_*|$），该变换在质心系中仅交换单位向量 $k\leftrightarrow\sigma$，Jacobian 绝对值为 $1$，保持 $B$ 不变并将 $f'f_*'-ff_*$ 反号，得 $I[\varphi] = -\iiint B\,(f'f_*'-ff_*)\varphi(v')\,\dd\sigma\,\dd v_*\,\dd v$。复合 (1) 与 (2) 得含 $-\varphi(v_*')$ 之式。四式平均即得对称恒等式 \eqref{eq:ch6-weak-sym}：
+\[
+  I[\varphi] = \frac{1}{4}\int_{\R^{2d}\times\mathbb{S}^{d-1}}
+  B\,(f'f_*' - ff_*)\bigl(\varphi + \varphi_* - \varphi' - \varphi_*'\bigr)\,\dd\sigma\,\dd v_*\,\dd v.
+\]
+当 $\varphi\in\{1, v_1,\dots,v_d, |v|^2\}$ 时，由弹性碰撞的质量、动量与动能守恒，括号内恒为零，故 $I[\varphi] = 0$。
+
+取 $\varphi = \ln f$，得熵耗散
+\[
+  D(f) = -I[\ln f]
+  = \frac{1}{4}\int_{\R^{2d}\times\mathbb{S}^{d-1}}
+  B\,(f'f_*' - ff_*)\ln\frac{f'f_*'}{ff_*}\,\dd\sigma\,\dd v_*\,\dd v \ge 0.
+\]
+因 $B > 0$ 几乎处处严格为正，且 $(a-b)\ln(a/b) \ge 0$ 仅当 $a=b$ 取等，故 $D(f)=0$ 当且仅当几乎所有碰撞满足 $g(v)+g(v_*)=g(v')+g(v_*')$，其中 $g \coloneqq \ln f$ 光滑。对光滑函数 $g$ 可直接用微分法求解该泛函方程：固定 $(v, v_*)$，沿碰撞球面切方向 $\tau \perp (v'-v_*')$ 对参数化 $v'(\theta) = \frac{v+v_*}{2} + \frac{|v-v_*|}{2}\sigma(\theta)$ 求导，得 $(\nabla g(v') - \nabla g(v_*'))\cdot\tau = 0$ 对一切 $\tau\perp(v'-v_*')$ 成立。故 $\nabla g(v') - \nabla g(v_*')$ 必平行于 $v'-v_*'$，即对任意 $w, w_*\in\R^d$ 存在标量 $\alpha(w,w_*)$ 使
+\[
+  \nabla g(w) - \nabla g(w_*) = \alpha(w, w_*)(w - w_*).
+\]
+在 $w_*\neq w$ 处两边取关于 $w$ 的旋度（或比较混合偏导 $\partial_i(\nabla g)_j = \partial_j(\nabla g)_i$），并在 $w_*\to w$ 时可见 $\nabla^2 g(w)$ 为标量矩阵 $2c(w) I_d$。当 $d\ge 2$ 时，由 $\partial_j(2c\,\delta_{ik}) = \partial_k(2c\,\delta_{ij})$（取 $i=k\neq j$）立即推出 $\partial_j c = 0$，故 $c$ 为常数（$d=1$ 情形由二体一维弹性碰撞仅交换速度，严格而言一维需结合高维或碰撞几何，此处默认 $d\ge 2$）。积分两次得 $g(v) = a + b\cdot v + c|v|^2$；由 $\int f\,\dd v < \infty$ 必有 $c < 0$，配方即得唯一形式 $f(v) = M_{\rho,u,T}(v)$。反之，任何 Maxwellian 满足 $f'f_*'=ff_*$，显然 $D(M)=0$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch6-2}]
+按定义，$M[f]$ 与 $f$ 具有完全相同的零阶、一阶与二阶速度矩：对任意 $\varphi\in\{1, v, |v|^2\}$ 恒有 $\int_{\R^d} (M[f](v) - f(t,v))\varphi(v)\,\dd v = 0$。将 BGK 方程 $\partial_t f = \nu(M[f] - f)$ 两端乘以 $\varphi(v)$ 并关于 $v$ 积分，立得
+\[
+  \frac{\dd}{\dd t}\int_{\R^d} f(t,v)\varphi(v)\,\dd v
+  = \nu\int_{\R^d}\bigl(M[f](v) - f(t,v)\bigr)\varphi(v)\,\dd v = 0.
+\]
+因此质量 $\rho(t)\equiv\rho_0$、体速度 $u(t)\equiv u_0$ 与温度 $T(t)\equiv T_0$ 均与时间无关，进而局部 Maxwellian $M[f(t)] \equiv M[f_0] \eqqcolon M_0$ 是不随时间变化的固定分布。
+
+由此非线性 BGK 方程在空间齐次情形退化为常系数线性 ODE $\partial_t(f - M_0) = -\nu(f - M_0)$，直接积分得唯一精确解：
+\[
+  f(t,v) = e^{-\nu t} f_0(v) + \bigl(1 - e^{-\nu t}\bigr) M_0(v).
+\]
+为证相对熵的指数衰减，利用凸函数 $\Phi(s) \coloneqq s\ln s - s + 1 \ge 0$（$s > 0$，且 $\Phi(1)=0$），将相对熵写为
+\[
+  H\bigl(f(t)\mid M_0\bigr)
+  = \int_{\R^d} M_0(v)\,\Phi\!\left(\frac{f(t,v)}{M_0(v)}\right)\dd v.
+\]
+将精确解改写为凸组合 $\frac{f(t)}{M_0} = e^{-\nu t}\frac{f_0}{M_0} + (1 - e^{-\nu t})\cdot 1$，直接应用 $\Phi$ 的凸性及 $\Phi(1)=0$：
+\begin{align*}
+  \Phi\!\left(\frac{f(t,v)}{M_0(v)}\right)
+  &\le e^{-\nu t}\,\Phi\!\left(\frac{f_0(v)}{M_0(v)}\right) + (1 - e^{-\nu t})\,\Phi(1) \\
+  &= e^{-\nu t}\,\Phi\!\left(\frac{f_0(v)}{M_0(v)}\right).
+\end{align*}
+乘以 $M_0(v) > 0$ 并对 $v\in\R^d$ 积分，立即得到全局指数衰减估计 $H(f(t)\mid M_0) \le e^{-\nu t} H(f_0\mid M_0)$。亦可直接求导验证：由 $\ln(f/M_0)$ 与 $(M_0 - f)$ 异号及 $(1-s)\ln s \le -(s\ln s - s + 1)$（令 $h(s)=s\ln s - s + 1 + (1-s)\ln s = \ln s - s + 1 \le 0$），得
+\[
+  \frac{\dd}{\dd t} H(f\mid M_0)
+  = \nu\int_{\R^d} (M_0 - f)\ln\frac{f}{M_0}\,\dd v
+  \le -\nu H(f\mid M_0),
+\]
+由 Gr\"onwall 引理同样证得相对熵以不低于 $\nu$ 的指数速率单调衰减。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch6-3}]
+将 $f_\varepsilon = f_0 + \varepsilon f_1 + \varepsilon^2 f_2 + \cdots$ 代入 $\partial_t f_\varepsilon + v\cdot\nabla_x f_\varepsilon = \varepsilon^{-1} Q(f_\varepsilon, f_\varepsilon)$，比较 $\varepsilon^{-1}$ 与 $\varepsilon^0$ 阶系数分别得 $Q(f_0,f_0)=0$（故 $f_0 = M_{\rho,u,T}$）以及
+\[
+  \partial_t M_{\rho,u,T} + v\cdot\nabla_x M_{\rho,u,T}
+  = Q(M_{\rho,u,T}, f_1) + Q(f_1, M_{\rho,u,T}).
+\]
+由引理~\ref{lem:ch6-invariants}，对碰撞不变量 $\varphi\in\{1, v_i, \frac{1}{2}|v|^2\}$ 积分右端恒为零，得到闭合矩方程：
+\[
+  \partial_t \langle \varphi \rangle + \sum_{j=1}^d \partial_{x_j}\langle v_j \varphi \rangle = 0,
+  \qquad \langle\psi\rangle \coloneqq \int_{\R^d} \psi(v)\,M_{\rho,u,T}(v)\,\dd v.
+\]
+作变换 $v = u + \sqrt{T}\,V$，其中 $V\sim\mathcal{N}(0, I_d)$，其各阶矩满足 $\E[1]=1$、$\E[V_i]=0$、$\E[V_i V_j]=\delta_{ij}$、$\E[V_i V_j V_k]=0$、$\E[|V|^2]=d$ 及 $\E[V_j |V|^2]=0$。逐项计算所需速度矩：
+\begin{enumerate}
+  \item 零阶与一阶矩：$\langle 1\rangle = \rho$，$\langle v_i\rangle = \rho u_i$；代入 $\varphi=1$ 得连续性方程 $\partial_t\rho + \divv_x(\rho u) = 0$。
+  \item 二阶矩：
+  \[
+    \langle v_i v_j\rangle
+    = \rho\,\E\bigl[(u_i+\sqrt{T}V_i)(u_j+\sqrt{T}V_j)\bigr]
+    = \rho u_i u_j + \rho T\delta_{ij}.
+  \]
+  记理想气体压强 $p \coloneqq \rho T$，代入 $\varphi=v_i$ 得动量方程 $\partial_t(\rho u) + \divv_x(\rho u\otimes u + p I_d) = 0$。
+  \item 能量密度与能量通量：
+  \begin{align*}
+    \Bigl\langle\frac{|v|^2}{2}\Bigr\rangle
+    &= \frac{\rho}{2}\,\E\bigl[|u|^2 + 2\sqrt{T}\,u\cdot V + T|V|^2\bigr]
+     = \frac{1}{2}\rho|u|^2 + \frac{d}{2}\rho T, \\
+    \Bigl\langle\frac{|v|^2}{2} v_j\Bigr\rangle
+    &= \frac{\rho}{2}\,\E\Bigl[\bigl(|u|^2 + 2\sqrt{T}\sum_k u_k V_k + T|V|^2\bigr)(u_j + \sqrt{T}V_j)\Bigr] \\
+    &= \Bigl(\frac{1}{2}\rho|u|^2 + \frac{d}{2}\rho T\Bigr) u_j + \rho T \sum_k u_k\delta_{kj}
+     = \Bigl(\frac{1}{2}\rho|u|^2 + \frac{d+2}{2}\rho T\Bigr) u_j.
+  \end{align*}
+  代入 $\varphi = \frac{1}{2}|v|^2$ 即得 $d$ 维可压 Euler 方程组 \eqref{eq:ch6-euler}。
+\end{enumerate}
+在三维（$d=3$）中，将连续性与动量方程代入能量方程可化为熵方程 $(\partial_t + u\cdot\nabla_x)(\rho T^{-3/2}) = 0$，结合 $p = \rho T$ 得绝热关系 $p \rho^{-5/3} = \mathrm{const}$，即绝热指数 $\gamma_{\mathrm{ad}} = \frac{5}{3}$。围绕静止均匀态 $(\bar{\rho}, 0, \bar{T})$ 线性化，有 $\delta p = \gamma_{\mathrm{ad}}\bar{T}\,\delta\rho = \frac{5}{3}\bar{T}\,\delta\rho$，联立 $\partial_t\delta\rho + \bar{\rho}\divv_x\delta u = 0$ 与 $\bar{\rho}\partial_t\delta u + \nabla_x\delta p = 0$ 消去 $\delta u$，得波动方程 $\partial_{tt}\delta\rho = \frac{5}{3}\bar{T}\Delta_x\delta\rho$，故线性声速为 $c_s = \sqrt{\frac{5}{3}\bar{T}}$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch6-4}]
+一维周期域 $[0,L]$ 上的线性化 Vlasov--Poisson 方程为 $\partial_t h + v\partial_x h + E[h](f^0)'(v) = 0$，其中 $\partial_x E[h] = \int_\R h\,\dd v$。对空间作 Fourier 级数展开 $\widetilde{h}_k(t,v) \coloneqq \frac{1}{L}\int_0^L e^{-ikx} h(t,x,v)\,\dd x$（模态 $k\neq 0$），Poisson 方程给出 $ik\widetilde{E}_k = \widetilde{\rho}_k \implies \widetilde{E}_k = -\frac{i}{k}\widetilde{\rho}_k$。再对 $t\ge 0$ 作 Laplace 变换 $\widehat{h}_k(\omega,v) \coloneqq \int_0^\infty e^{i\omega t}\widetilde{h}_k(t,v)\,\dd t$（$\operatorname{Im}\omega > 0$）：
+\[
+  (-i\omega + i k v)\widehat{h}_k(\omega,v) - \frac{i}{k}\widehat{\rho}_k(\omega)(f^0)'(v)
+  = \widetilde{h}_k(0,v).
+\]
+因 $\operatorname{Im}(\omega/k) \neq 0$，两端除以 $i(kv - \omega)$ 并对 $v\in\R$ 积分：
+\[
+  \widehat{\rho}_k(\omega) - \frac{1}{k^2}\widehat{\rho}_k(\omega)\int_{-\infty}^{+\infty}\frac{(f^0)'(v)}{v-\omega/k}\,\dd v
+  = i\int_{-\infty}^{+\infty}\frac{\widetilde{h}_k(0,v)}{\omega - kv}\,\dd v,
+\]
+从而色散函数为 $D(k,\omega) = 1 - \frac{1}{k^2} G(\omega/k)$，其中 $G(\zeta) \coloneqq \int_\R \frac{(f^0)'(v)}{v-\zeta}\,\dd v$（设 $k>0$，则 $\operatorname{Im}\zeta > 0$）。
+
+为判定 $D(k,\omega)=0$ 在上半平面 $\mathbb{H}_+ = \{\operatorname{Im}\zeta > 0\}$ 是否有根，将 $\zeta = c + i\epsilon$ 取边界极限 $\epsilon\to 0^+$。由 Sokhotski--Plemelj 公式，
+\[
+  G(c + i0^+) = \mathrm{p.v.}\int_{-\infty}^{+\infty}\frac{(f^0)'(v)}{v-c}\,\dd v + i\pi (f^0)'(c) \eqqcolon \Lambda(c),
+\]
+且 $|\zeta|\to\infty$ 时 $G(\zeta)\to 0$。将闭曲线 $\Gamma \coloneqq \Lambda(\R)\cup\{0\}$ 视作 $\mathbb{H}_+$ 边界在全纯映射 $G$ 下的像，由辐角原理，$G(\zeta) = k^2$ 在 $\mathbb{H}_+$ 存在根当且仅当 $\Gamma$ 相对正实点 $k^2$ 的卷绕数严格为正。由于 $\operatorname{Im}\Lambda(c) = \pi(f^0)'(c)$，曲线仅在临界点 $(f^0)'(v_0)=0$ 处穿越实轴；在任一临界点 $v_0$，因 $f^0(v)-f^0(v_0)=O((v-v_0)^2)$，分部积分消除主值奇性：
+\[
+  \Lambda(v_0)
+  = \mathrm{p.v.}\int_{-\infty}^{+\infty}\frac{\dd}{\dd v}\bigl(f^0(v)-f^0(v_0)\bigr)\frac{\dd v}{v-v_0}
+  = \int_{-\infty}^{+\infty}\frac{f^0(v)-f^0(v_0)}{(v-v_0)^2}\,\dd v.
+\]
+当 $c$ 递增越过局部极大值点时，$(f^0)'(c)$ 由正变负（曲线由上向下穿实轴）；越过局部极小值点 $v_0$ 时，$(f^0)'(c)$ 由负变正（曲线由下向上穿实轴），从而在右侧围出正卷绕区域。因此正实点 $k^2$ 落入 $\Gamma$ 内部当且仅当至少存在一个极小值点 $v_0$ 满足 $\Lambda(v_0) > k^2$，即 Penrose 判准 \eqref{eq:ch6-penrose}。
+
+对对称双峰分布（如两对称偏移的高斯峰），$v_0 = 0$ 为唯一局部极小值点且其余两峰为极大值点。随着两峰间距 $2u_0$ 增大，中央谷底 $f^0(0)$ 骤降，使 Penrose 积分 $P \coloneqq \Lambda(0) = \int_\R \frac{f^0(v)-f^0(0)}{v^2}\,\dd v > 0$。此时 $\Gamma$ 在正实轴上的最右交点恰为 $P$，故临界波数为 $k_{\mathrm{crit}} = \sqrt{P}$：一切满足 $0 < |k| < k_{\mathrm{crit}}$ 的长波模态均位于曲线内部而指数增长，而短波模态 $|k| > k_{\mathrm{crit}}$ 落在曲线外部保持稳定。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch6-5}]
+对 $K_\delta(x) = \frac{1}{2\pi}\frac{x}{|x|^2+\delta^2}$（$x\in\R^2$），求偏导得 Jacobian 矩阵：
+\[
+  \partial_j (K_\delta)_i(x)
+  = \frac{1}{2\pi}\left(\frac{\delta_{ij}}{|x|^2+\delta^2} - \frac{2 x_i x_j}{(|x|^2+\delta^2)^2}\right).
+\]
+对任意 $x\neq 0$，记 $r = |x|$，取沿径向 $e_1 = x/r$ 与切向 $e_2 \perp e_1$ 的标准正交基，该对称矩阵在此基下对角化为 $\diag(\lambda_1, \lambda_2)$，其中
+\[
+  \lambda_1(r) = \frac{1}{2\pi}\frac{\delta^2 - r^2}{(r^2+\delta^2)^2},
+  \qquad
+  \lambda_2(r) = \frac{1}{2\pi}\frac{1}{r^2+\delta^2}.
+\]
+因 $|\delta^2 - r^2| \le r^2 + \delta^2$，恒有 $|\lambda_1(r)| \le \lambda_2(r) \le \lambda_2(0) = \frac{1}{2\pi\delta^2}$，且在原点 $r=0$ 处 $\nabla K_\delta(0) = \frac{1}{2\pi\delta^2} I_2$ 取到最大值。由此精确得到全局 Lipschitz 常数
+\[
+  L_\delta = \sup_{x\in\R^2} \|\nabla K_\delta(x)\|_2 = \frac{1}{2\pi\delta^2}.
+\]
+
+注意到 $K_\delta(0)=0$，直接应用定理~\ref{thm:ch6-dobrushin} 的 Dobru\v{s}in $W_1$ 稳定性估计 \eqref{eq:ch6-dobrushin}：对任意正则化 Vlasov 方程的两条测度解 $\mu_t^\delta, \nu_t^\delta$，在 $\delta$ 充分小使 $2L_\delta = \frac{1}{\pi\delta^2} \ge 1$ 时，成立
+\[
+  W_1(\mu_t^\delta, \nu_t^\delta)
+  \le \exp\!\left(\frac{t}{\pi\delta^2}\right) W_1(\mu_0, \nu_0),
+  \qquad \forall t \in [0, T].
+\]
+特别地，取 $\mu_t^\delta = \mu_N^\delta(t)$ 为 $N$-体截断系统的经验测度、$\nu_t^\delta = f^\delta(t)$ 为连续解，并代入初值误差界 $W_1(\mu_N(0), f_0) \le C N^{-\alpha}$，得
+\[
+  \sup_{t\in[0,T]} W_1\bigl(\mu_N^{\delta_N}(t),\, f^{\delta_N}(t)\bigr)
+  \le C \exp\!\left(\frac{T}{\pi\delta_N^2} - \alpha\ln N\right).
+\]
+欲使右端在 $N\to\infty$ 时趋于零，须令指数部分趋于 $-\infty$，这给出对数型截断下界：
+\[
+  \delta_N > \sqrt{\frac{T}{\pi\alpha\ln N}},
+  \qquad\text{且}\qquad
+  \alpha\ln N - \frac{T}{\pi\delta_N^2} \longrightarrow +\infty
+\]
+（例如取 $\delta_N = (\ln N)^{-\beta}$ 且 $0 < \beta < \frac{1}{2}$）。
+
+这一对数瓶颈的根源在于：Dobru\v{s}in 估计是纯 $L^\infty$ 逐点最坏情形下的 Gr\"onwall 论证，将力核最大梯度 $L_\delta = O(\delta^{-2})$ 直接放进指数因子 $\exp(2 L_\delta T)$，而未利用粒子在空间中近均匀分布时几乎所有粒子对的距离远大于 $\delta$ 的统计平均效应。要突破对数限制达到幂律截断 $\delta_N = N^{-\gamma}$ 乃至无截断真库仑核，需要引入结合微观密度 $L^\infty$ 传播与库仑调制能量的更精细分析方法。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch6-6}]
+对对称双高斯分布 $f^0(v) = \frac{1}{2\sqrt{2\pi}\sigma}\bigl(e^{-(v-u_0)^2/(2\sigma^2)} + e^{-(v+u_0)^2/(2\sigma^2)}\bigr)$，由对称性，不稳定模态为纯增长模 $\omega = i\gamma$（$\gamma > 0$）。作变换 $\zeta_\pm \coloneqq \frac{i\gamma/k \mp u_0}{\sqrt{2}\sigma}$，直接将例~\ref{ex:ch6-eg3} 中的等离子体色散函数 $Z(\zeta) = i\sqrt{\pi} w(\zeta)$ 叠加即得色散方程：
+\[
+  D(k, i\gamma)
+  = 1 + \frac{1}{2k^2\sigma^2}\bigl(2 + \zeta_+ Z(\zeta_+) + \zeta_- Z(\zeta_-)\bigr) = 0,
+\]
+其在纯虚轴上恒取实值，可用 Brent 求根法高精度求解。当 $u_0=1.5,\,\sigma=0.4,\,k=0.5$ 时，Penrose 积分给出 $P \approx 0.6106$、临界波数 $k_{\mathrm{crit}} \approx 0.7814 > 0.5$，理论增长率 $\gamma_{\mathrm{th}} \approx 0.3055$。采用 Strang 分裂半拉格朗日求解器验证如下：
+
+\begin{pythoncode}
+import numpy as np
+from scipy.special import wofz
+from scipy.optimize import brentq
+
+u0, sig, k = 1.5, 0.4, 0.5
+
+def f0_fun(v):
+    c = 0.5 / (np.sqrt(2.0 * np.pi) * sig)
+    g1 = np.exp(-0.5 * ((v - u0) / sig) ** 2)
+    g2 = np.exp(-0.5 * ((v + u0) / sig) ** 2)
+    return c * (g1 + g2)
+
+# 1. 计算 Penrose 积分与临界波数
+vv = np.linspace(-10.0, 10.0, 200000)
+dvv = vv[1] - vv[0]
+m = np.abs(vv) > 1e-6
+P_val = float(np.sum((f0_fun(vv[m]) - f0_fun(0.0)) / vv[m] ** 2) * dvv)
+k_crit = np.sqrt(P_val)
+assert k < k_crit
+
+# 2. 求解精确色散方程得理论增长率
+def disp_ts(gam):
+    zp = (1j * gam / k - u0) / (np.sqrt(2.0) * sig)
+    zm = (1j * gam / k + u0) / (np.sqrt(2.0) * sig)
+    Zp = 1j * np.sqrt(np.pi) * wofz(zp)
+    Zm = 1j * np.sqrt(np.pi) * wofz(zm)
+    D = 1.0 + 0.5 / (k ** 2 * sig ** 2) * (2.0 + zp * Zp + zm * Zm)
+    return float(D.real)
+
+gam_th = brentq(disp_ts, 0.05, 1.5)
+
+# 3. 1D1V 半拉格朗日 Vlasov-Poisson 模拟
+L, vmax = 2.0 * np.pi / k, 6.0
+nx, nv, dt, nsteps = 32, 128, 0.1, 260
+x = np.linspace(0.0, L, nx, endpoint=False)
+v = np.linspace(-vmax, vmax, nv, endpoint=False)
+dx, dv = L / nx, 2.0 * vmax / nv
+kx = 2.0 * np.pi * np.fft.fftfreq(nx, d=dx)
+kv = 2.0 * np.pi * np.fft.fftfreq(nv, d=dv)
+f = f0_fun(v)[None, :] * (1.0 + 1e-5 * np.cos(k * x[:, None]))
+sx = np.exp(-1j * kx[:, None] * v[None, :] * (0.5 * dt))
+
+def get_E(arr):
+    rk = np.fft.fft(np.sum(arr, axis=1) * dv - 1.0)
+    Ek = np.zeros_like(rk)
+    nz = kx != 0
+    Ek[nz] = -1j * rk[nz] / kx[nz]
+    return np.fft.ifft(Ek).real
+
+En = np.empty(nsteps + 1)
+l2 = np.empty(nsteps + 1)
+for n in range(nsteps + 1):
+    E = get_E(f)
+    En[n] = np.sqrt(np.sum(E * E) * dx)
+    l2[n] = np.sum(f * f) * dx * dv
+    if n < nsteps:
+        f = np.fft.ifft(np.fft.fft(f, axis=0) * sx, axis=0).real
+        E = get_E(f)
+        sv = np.exp(-1j * E[:, None] * kv[None, :] * dt)
+        f = np.fft.ifft(np.fft.fft(f, axis=1) * sv, axis=1).real
+        f = np.fft.ifft(np.fft.fft(f, axis=0) * sx, axis=0).real
+
+t = np.arange(nsteps + 1) * dt
+win = (t >= 16.0) & (t <= 26.0)
+gam_num, _ = np.polyfit(t[win], np.log(En[win]), 1)
+rel_err = abs(gam_num - gam_th) / gam_th
+assert rel_err < 0.01
+assert abs(l2[-1] - l2[0]) / l2[0] < 1e-9
+\end{pythoncode}
+在 $t\in[16,26]$ 的纯指数增长窗口内，数值拟合增长率 $\gamma_{\mathrm{num}}\approx 0.3054$ 与色散方程精确根 $\gamma_{\mathrm{th}}\approx 0.3055$ 的相对误差低于 $0.1\%$，同时微观 $L^2$ 范数相对漂移在 $10^{-10}$ 以下，印证了无碰撞双流不稳定性在饱和前仍严格保相空间体积与 Casimir 守恒律。
+\end{solution}

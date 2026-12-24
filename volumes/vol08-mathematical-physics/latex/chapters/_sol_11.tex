@@ -1,0 +1,189 @@
+% ============================================================================
+% 第 11 章习题全解
+% ============================================================================
+\section*{第~11 章\texorpdfstring{\quad}{ }经典统计力学：Gibbs 测度、DLR 方程与相变存在性}
+
+\begin{solution}[\ref{ex:ch11-1}]
+将周期链 Hamilton 量对称分摊至各边：$H_N(\sigma) = -\sum_{i=1}^N \bigl[J\sigma_i\sigma_{i+1} + \frac{h}{2}(\sigma_i + \sigma_{i+1})\bigr]$。按指标 $(+1,-1)$ 定义对称严格正转移矩阵
+\[
+  T \coloneqq \begin{pmatrix} e^{\beta(J+h)} & e^{-\beta J} \\ e^{-\beta J} & e^{\beta(J-h)} \end{pmatrix},
+  \qquad Z_N(\beta,h) = \Tr(T^N) = \lambda_+^N + \lambda_-^N.
+\]
+特征方程 $\lambda^2 - 2e^{\beta J}\cosh(\beta h)\lambda + (e^{2\beta J} - e^{-2\beta J}) = 0$ 的判别式为 $4D \coloneqq 4\bigl(e^{2\beta J}\sinh^2(\beta h) + e^{-2\beta J}\bigr) > 0$，求得两实特征值
+\[
+  \lambda_\pm(\beta, h) = e^{\beta J}\cosh(\beta h) \pm \sqrt{D}.
+\]
+因 $T$ 元素严格为正，Perron--Frobenius 定理保证 $\lambda_+ > |\lambda_-|$ 对一切 $(\beta,h)\in(0,\infty)\times\R$ 恒成立，故热力学极限气压（相对计数测度）为 $\psi(\beta,h) = \lim_{N\to\infty} N^{-1}\ln(\lambda_+^N+\lambda_-^N) = \ln\lambda_+(\beta,h)$。对 $\beta h$ 求偏导得 $\partial_{\beta h}\lambda_+ = e^{\beta J}\sinh(\beta h) + \frac{e^{2\beta J}\sinh(\beta h)\cosh(\beta h)}{\sqrt{D}} = \frac{e^{\beta J}\sinh(\beta h)}{\sqrt{D}}\lambda_+$，故平衡磁化强度为
+\[
+  m(\beta, h) = \frac{1}{\beta}\frac{\partial\psi}{\partial h}
+  = \frac{\sinh(\beta h)}{\sqrt{\sinh^2(\beta h) + e^{-4\beta J}}},
+\]
+对任意有限 $\beta > 0$ 皆有 $\lim_{h\to 0^\pm} m(\beta, h) = 0$（无自发磁化）。
+
+在零场 $h=0$ 处，$\lambda_+ = 2\cosh(\beta J)$、$\lambda_- = 2\sinh(\beta J)$，对应标准正交特征向量 $v_\pm = \frac{1}{\sqrt{2}}(1,\pm 1)^\top$。对角算子 $\sigma_z = \diag(1,-1)$ 满足 $\sigma_z v_\pm = v_\mp$，故对 $1\le r < N$，
+\[
+  \langle\sigma_0\sigma_r\rangle_N
+  = \frac{\Tr(\sigma_z T^r \sigma_z T^{N-r})}{\Tr(T^N)}
+  = \frac{\lambda_+^{N-r}\lambda_-^r + \lambda_-^{N-r}\lambda_+^r}{\lambda_+^N + \lambda_-^N}
+  \xrightarrow{N\to\infty} \bigl(\tanh\beta J\bigr)^r = e^{-r/\xi(\beta)},
+\]
+关联长度 $\xi(\beta) \coloneqq (-\ln\tanh(\beta J))^{-1}\in(0,\infty)$（仅当 $\beta\to\infty$ 时 $\xi(\beta)\sim\frac{1}{2}e^{2\beta J}$ 发散）。由 Perron--Frobenius 定理，严格正转移矩阵主特征值 $\lambda_+$ 在 $(0,\infty)\times\R$ 恒为孤立单根，故 $\psi(\beta,h)=\ln\lambda_+$ 处处实解析，任意正温度下均无相变。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch11-2}]
+在 $\Z^d$ 上，记 $S_i(\eta) \coloneqq \sum_{k\sim i}\eta_k$，单点核为 $\gamma_{\{i\}}(\sigma_i=+1\mid\eta) = \frac{1}{2}[1 + \tanh(\beta J S_i(\eta)+\beta h)]$。当 $j\not\sim i$ 时 $C_{ij}=0$。当 $j\sim i$ 时，记其余 $2d-1$ 个邻点之和 $s \coloneqq \sum_{k\sim i,\,k\neq j}\eta_k \in \mathcal{S}_d \coloneqq \{\pm 1,\pm 3,\dots,\pm(2d-1)\}$。因 $E=\{-1,+1\}$ 仅含两点，全变差距离等于 $+1$ 概率之差的绝对值；翻转 $\eta_j$ 使 $S_i$ 由 $s-1$ 变至 $s+1$，故
+\[
+  C_{ij} = \max_{s\in\mathcal{S}_d} g(\beta Js+\beta h),
+  \qquad g(x) \coloneqq \frac{1}{2}\bigl[\tanh(x+\beta J) - \tanh(x-\beta J)\bigr].
+\]
+由 $g'(x) = \frac{1}{2}[\operatorname{sech}^2(x+\beta J) - \operatorname{sech}^2(x-\beta J)]$ 及 $\operatorname{sech}^2(t)$ 偶对称且在 $[0,\infty)$ 严格递减，知 $g(x)$ 仅依赖 $|x|$ 且关于 $|x|$ 严格递减。
+
+(1) \textbf{一般外场 $h\in\R$}：全局最大值在 $x=0$ 处取到，$g(0)=\tanh(\beta J)$（如 $h=-J$ 时达到），故 $C_{ij}\le\tanh(\beta J)$ 且 $\alpha \le 2d\tanh(\beta J)$。在 $d=2$ 中，条件 $4\tanh(\beta J)<1$ 等价于
+\[
+  \beta J < \operatorname{artanh}(1/4) = \frac{1}{2}\ln\frac{5}{3} \approx 0.25541,
+\]
+保证一切外场 $h\in\R$ 下皆具唯一 Gibbs 测度。
+
+(2) \textbf{零外场 $h=0$}：此时 $x=\beta Js$ 为 $\beta J$ 的奇数倍，最小 $|x|=\beta J$（$s=\pm 1$），精确得 $C_{ij}|_{h=0} = g(\beta J) = \frac{1}{2}\tanh(2\beta J)$，故 $\alpha = d\tanh(2\beta J)$。在 $d=2$ 中，$2\tanh(2\beta J)<1$ 等价于
+\[
+  \beta J < \frac{1}{2}\operatorname{artanh}(1/2) = \frac{1}{4}\ln 3 \approx 0.27465.
+\]
+与 Onsager 精确临界点 $\beta_c J = \frac{1}{2}\ln(1+\sqrt{2}) \approx 0.44069$ 相比，全外场与零场 Dobrushin 上界分别占精确阈值的 $58.0\%$ 与 $62.3\%$，差异源于单点最坏情形估计未计入多步耦合的几何抵消。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch11-3}]
+设 $\gamma$ 为对偶格点 $(\Z^2)^* = \Z^2+(\frac{1}{2},\frac{1}{2})$ 上按东北--西南圆角规则分解得到、包围原点 $(0,0)$ 且长度为 $L$（$L\ge 4$ 偶数）的闭合 Peierls 等高线。由 Jordan 曲线定理，$\gamma$ 必穿越正水平射线 $R_+ = \{(t,0):t>0\}$，交点皆为竖直对偶边 $e_k = \{(k-\frac{1}{2},y):|y|\le\frac{1}{2}\}$（$k\ge 1$）。取最右交边 $e_k$；因 $\gamma$ 亦须穿越负半轴（横坐标 $\le -\frac{1}{2}$），其水平跨度至少 $k$，往返至少需 $2k$ 条水平边与 $2$ 条竖直边，故 $2k+2\le L$，即 $1\le k\le \frac{L}{2}-1 < \frac{L}{2}$。
+\begin{itemize}
+  \item \textbf{经典界 $N(L)\le L\cdot 3^{L-1}$}：起点边 $e_k$（至多 $L/2$ 种）及穿越方向（上下 $2$ 种）合共至多 $L$ 种选法；余下 $L-1$ 步由圆角规则无立即折返，每步至多 $3$ 种方向，故 $N(L)\le L\cdot 3^{L-1}$。
+  \item \textbf{改进界 $N(L)\le\frac{L}{2}\cdot 3^{L-2}$}：统一约定沿最右交边 $e_k$ 向上出发，则起点与首步一并固定（至多 $\frac{L}{2}-1<\frac{L}{2}$ 种）；中间 $L-2$ 步每步至多 $3$ 种非折返选择，最后一步由闭合条件唯一决定，得 $N(L)\le(\frac{L}{2}-1)\cdot 3^{L-2}<\frac{L}{2}\cdot 3^{L-2}$。
+\end{itemize}
+
+将 $N(L)\le L\cdot 3^{L-1}$ 代入式~\eqref{eq:ch11-peierls-energy}，令 $L=2k$（$k\ge 2$）与 $q\coloneqq 9e^{-4\beta J} < 1$（即 $\beta J > \frac{1}{2}\ln 3$），由 $\sum_{k=2}^\infty k q^k = \frac{2q^2-q^3}{(1-q)^2}$ 对一切含原点的有限盒 $\Lambda\subset_{\mathrm{fin}}\Z^2$ 一致得
+\[
+  \mu_\Lambda^+(\sigma_0 = -1)
+  \le \sum_{k=2}^\infty (2k)\cdot 3^{2k-1}\,e^{-4\beta J k}
+  = \frac{2(2q^2 - q^3)}{3(1-q)^2}.
+\]
+取闭式充分条件 $q\le\frac{1}{3}$，即 $\beta J \ge \frac{1}{4}\ln 27 = \frac{3}{4}\ln 3 \approx 0.82396$，右端不超过 $\frac{5}{18} < \frac{1}{2}$，立得 $\mu^+(\sigma_0) \ge \frac{4}{9} > 0$（精确求解右端 $<\frac{1}{2}$ 得 $q<0.40715$，即 $\beta J > 0.77408$）。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch11-4}]
+记 $M_\Lambda(\sigma)\coloneqq\sum_{x\in\Lambda}\sigma_x$ 与正则共轭参数 $\tilde h\coloneqq\beta h$，则自由边界配分函数为 $Z_\Lambda(\beta,\tilde h) = \int \exp(-\beta H_\Lambda^0 + \tilde h M_\Lambda)\,\dd\nu_\Lambda$。
+
+(1) \textbf{凸性与不可微点至多可数}：对 $(\beta_t,\tilde h_t)\coloneqq t(\beta_1,\tilde h_1)+(1-t)(\beta_2,\tilde h_2)$（$t\in[0,1]$），由指数线性性与 H\"older 不等式，
+\[
+  Z_\Lambda(\beta_t,\tilde h_t)
+  = \int \bigl(e^{-\beta_1 H_\Lambda^0 + \tilde h_1 M_\Lambda}\bigr)^t
+         \bigl(e^{-\beta_2 H_\Lambda^0 + \tilde h_2 M_\Lambda}\bigr)^{1-t}\,\dd\nu_\Lambda
+  \le Z_\Lambda(\beta_1,\tilde h_1)^t\,Z_\Lambda(\beta_2,\tilde h_2)^{1-t}.
+\]
+取对数除以 $|\Lambda|$ 并令 $\Lambda\uparrow\Z^d$，即证 $\psi$ 关于 $(\beta,\tilde h)$ 联合凸。固定 $\beta>0$ 时 $h\mapsto(\beta,\beta h)$ 仿射，故 $h\mapsto\psi(\beta,h)$ 凸；固定 $h$ 时 $\beta\mapsto(\beta,\beta h)$ 仿射，故 $\beta\mapsto\psi(\beta,h)$ 亦凸（注：因 $\beta h$ 双线性耦合，$\psi$ 关于 $(\beta,h)$ 一般非联合凸，例如单自旋 $\ln\cosh(\beta h)$ 的 Hessian 行列式为负）。对任一有限值一元凸函数 $g:\R\to\R$，左右导数处处存在且 $x<y\Rightarrow g'_-(x)\le g'_+(x)\le g'_-(y)$，故不可微点集 $D=\{x:g'_-(x)<g'_+(x)\}$ 对应两两不相交的非空开区间族 $\{(g'_-(x),g'_+(x)):x\in D\}$，每区间任取一有理数即得单射 $D\hookrightarrow\Q$，从而 $D$ 至多可数。
+
+(2) \textbf{左右导数与平衡态磁化}：固定 $\beta>0,h_0\in\R$。对任意 $\mu\in\mathcal{G}_\theta(\gamma_{h_0})$，由定理~\ref{thm:ch11-variational} 得 $\psi(\beta,h)\ge -\beta u_{\Phi_0}(\mu)+\beta h\mu(\sigma_0)-h(\mu\mid\nu) = \psi(\beta,h_0)+\beta(h-h_0)\mu(\sigma_0)$，分别令 $h\to h_0^\pm$ 得 $\partial_h^-\psi(\beta,h_0) \le \beta\inf_{\mu\in\mathcal{G}_\theta(\gamma_{h_0})}\mu(\sigma_0)$ 与 $\partial_h^+\psi(\beta,h_0) \ge \beta\sup_{\mu\in\mathcal{G}_\theta(\gamma_{h_0})}\mu(\sigma_0)$。
+
+反之，取 $h_n\downarrow h_0$ 及 $\mu_n\in\mathcal{G}_\theta(\gamma_{h_n})$，由弱-$*$ 紧性抽子列 $\mu_{n_k}\Rightarrow\mu^*\in\mathcal{M}_{1,\theta}(\Omega)$。由 $\psi(\beta,\cdot)$ 连续、$f_{\Phi_{h_{n_k}}}\to f_{\Phi_{h_0}}$ 一致收敛及命题~\ref{prop:ch11-pressure} 中 $h(\cdot\mid\nu)$ 的弱-$*$ 下半连续性，
+\[
+  \psi(\beta,h_0) = \lim_{k\to\infty}\bigl[-\beta u_{\Phi_{h_{n_k}}}(\mu_{n_k}) - h(\mu_{n_k}\mid\nu)\bigr]
+  \le -\beta u_{\Phi_{h_0}}(\mu^*) - h(\mu^*\mid\nu) \le \psi(\beta,h_0),
+\]
+依定理~\ref{thm:ch11-variational} 知 $\mu^*\in\mathcal{G}_\theta(\gamma_{h_0})$。又由凸导数单调性，$\partial_h^+\psi(\beta,h_0) \le \partial_h^-\psi(\beta,h_{n_k}) \le \beta\mu_{n_k}(\sigma_0) \to \beta\mu^*(\sigma_0)$，故 $\partial_h^+\psi(\beta,h_0)=\beta\sup_{\mu\in\mathcal{G}_\theta(\gamma_{h_0})}\mu(\sigma_0)$。对称取 $h_n\uparrow h_0$ 证得 $\partial_h^-\psi(\beta,h_0)=\beta\inf_{\mu\in\mathcal{G}_\theta(\gamma_{h_0})}\mu(\sigma_0)$。故 $\psi(\beta,\cdot)$ 在 $h_0$ 可微当且仅当 $\mu(\sigma_0)$ 在 $\mathcal{G}_\theta(\gamma_{h_0})$ 上取常值。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch11-5}]
+不妨设 $r_0 \ge 2$ 且 $L \ge 2r_0$，记 $\Lambda_L \coloneqq \{x\in\Z^2:\|x\|_2\le L\}$。扭转变换 $(T_{\pm\varphi_L}\theta)_x = \theta_x\pm\varphi_L(x)\pmod{2\pi}$ 固定 $\Lambda_L^c$、在 $\Delta\subset B_{r_0}$ 上与 $\mathcal{R}_{\pm\alpha}$ 重合，且保持单格点归一化 Lebesgue 测度 $\lambda_0^{\otimes\Lambda_L}$ 不变。由 DLR 方程 $\mu=\mu\gamma_{\Lambda_L}$ 与相对熵联合凸性，将 $\pm\varphi_L$ 两式相加并利用 $H(\mu\mid\mu\circ T_{-\varphi_L}^{-1})\ge 0$ 得
+\[
+  H\bigl(\mu \mid \mu\circ T_{\varphi_L}^{-1}\bigr)
+  \le \beta\int\bigl[H_{\Lambda_L}(T_{\varphi_L}\theta) + H_{\Lambda_L}(T_{-\varphi_L}\theta) - 2H_{\Lambda_L}(\theta)\bigr]\,\mu(\dd\theta).
+\]
+对每条最近邻边 $\{x,y\}$ 记 $\delta_{xy}\coloneqq\varphi_L(x)-\varphi_L(y)$，由余弦和差化积恒等式与 $1-\cos\delta = 2\sin^2(\delta/2)\le\frac{1}{2}\delta^2$：
+\[
+  -J\bigl[\cos(\theta_x-\theta_y+\delta_{xy}) + \cos(\theta_x-\theta_y-\delta_{xy}) - 2\cos(\theta_x-\theta_y)\bigr]
+  = 2J(1-\cos\delta_{xy})\cos(\theta_x-\theta_y) \le J\,\delta_{xy}^2.
+\]
+从而 $H(\mu\mid\mu\circ T_{\varphi_L}^{-1}) \le \beta J\sum_{\{x,y\}:x\sim y}(\varphi_L(x)-\varphi_L(y))^2$。
+
+记截断半径 $g(x)\coloneqq\min(\max(\|x\|_2,r_0),L)$，则 $\varphi_L(x)=\alpha\bigl(1-\frac{\ln g(x)-\ln r_0}{\ln(L/r_0)}\bigr)$。若 $x\sim y$（$\|x-y\|_2=1$）且 $\varphi_L(x)\neq\varphi_L(y)$，必有 $r_0-1\le\|x\|_2\le L+1$、$|g(x)-g(y)|\le 1$ 及 $\min(g(x),g(y))\ge\max(r_0,\|x\|_2-1)\ge\frac{1}{2}\|x\|_2$（因 $r_0\ge 2$）。由对数凹性 $|\ln a-\ln b|\le|a-b|/\min(a,b)$，立得 $|\varphi_L(x)-\varphi_L(y)|\le \frac{2|\alpha|}{\|x\|_2\ln(L/r_0)}$。每点关联 $4$ 条边，计重复因子 $\frac{1}{2}$ 得
+\[
+  \sum_{\{x,y\}:x\sim y}\bigl(\varphi_L(x)-\varphi_L(y)\bigr)^2
+  \le \frac{8\alpha^2}{(\ln(L/r_0))^2}\sum_{r_0-1\le\|x\|_2\le L+1}\frac{1}{\|x\|_2^2}.
+\]
+对每个满足 $\|x\|_2\ge 1$ 的格点，单位方格 $Q_x = x+[-\frac{1}{2},\frac{1}{2}]^2$ 内任一点 $u$ 满足 $\|u\|_2\le\|x\|_2+\frac{\sqrt{2}}{2}\le 2\|x\|_2$，故 $\|x\|_2^{-2}\le 4\int_{Q_x}\|u\|_2^{-2}\,\dd u$；所有 $Q_x$ 互不相交且含于圆环 $\frac{r_0}{4}\le\|u\|_2\le 2L$ 内。由极坐标积分与 $L\ge 2r_0$ 得 $\sum_{r_0-1\le\|x\|_2\le L+1}\|x\|_2^{-2} \le 4\cdot 2\pi\ln\frac{8L}{r_0} \le 32\pi\ln\frac{L}{r_0}$。结合相对熵在限制子 $\sigma$-代数 $\mathcal{F}_\Delta$ 下的单调性即证所需不等式（显式常数 $C=256\pi$）：
+\[
+  H\bigl(\mu|_{\mathcal{F}_\Delta}\mid(\mu\circ\mathcal{R}_\alpha^{-1})|_{\mathcal{F}_\Delta}\bigr)
+  \le H\bigl(\mu\mid\mu\circ T_{\varphi_L}^{-1}\bigr)
+  \le \frac{256\pi\,\beta J\alpha^2}{\ln(L/r_0)}.
+\]
+令 $L\to\infty$ 并用 Pinsker 不等式知 $\mu|_{\mathcal{F}_\Delta}=(\mu\circ\mathcal{R}_\alpha^{-1})|_{\mathcal{F}_\Delta}$ 对一切 $\Delta\subset_{\mathrm{fin}}\Z^2$ 与 $\alpha\in\R$ 成立，故 $\mu$ 为 $SO(2)$-不变且 $\mu(S_0)=0$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch11-6}]
+在 Edwards--Sokal 耦合（命题~\ref{prop:ch11-es}）下，给定键配置 $\omega$ 及其连通团簇占比 $c_r\coloneqq|C_r|/L^2$（$\sum_{r=1}^k c_r=1$），各团簇获赋独立等概率符号 $\varepsilon_r\in\{\pm 1\}$，单格点磁化 $m=\sum_{r=1}^k c_r\varepsilon_r$ 的条件矩（Rao--Blackwell 降方差估计量）精确为
+\[
+  \E[m^2\mid\omega] = \sum_{r=1}^k c_r^2,
+  \qquad
+  \E[m^4\mid\omega] = \sum_{r=1}^k c_r^4 + 3\sum_{r\neq s} c_r^2 c_s^2
+  = 3\Bigl(\sum_{r=1}^k c_r^2\Bigr)^2 - 2\sum_{r=1}^k c_r^4.
+\]
+对 $L=16,32,64$ 沿 $T\in\{2.18,2.23,2.26,2.28,2.31,2.36\}$ 执行 Swendsen--Wang 模拟并求三条 Binder 曲线两两交点的自包含实现如下：
+
+\begin{pythoncode}
+import numpy as np
+from scipy.sparse import csr_matrix
+from scipy.sparse.csgraph import connected_components
+
+def binder_sw(L, T, n_burn, n_meas, seed):
+    rng = np.random.default_rng(seed)
+    p = 1.0 - np.exp(-2.0 / T)
+    spins = np.ones((L, L), dtype=np.int8)
+    N = L * L
+    idx = np.arange(N).reshape(L, L)
+    ir = np.roll(idx, -1, axis=1)
+    idn = np.roll(idx, -1, axis=0)
+    m2_s, m4_s = 0.0, 0.0
+    for step in range(n_burn + n_meas):
+        ha = (spins == np.roll(spins, -1, 1)) & (rng.random((L, L)) < p)
+        va = (spins == np.roll(spins, -1, 0)) & (rng.random((L, L)) < p)
+        u = np.concatenate([idx[ha], idx[va]])
+        v = np.concatenate([ir[ha], idn[va]])
+        adj = csr_matrix((np.ones(len(u), dtype=np.int8), (u, v)), shape=(N, N))
+        nc, lab = connected_components(adj, directed=False)
+        if step >= n_burn:
+            c = np.bincount(lab, minlength=nc).astype(np.float64) / N
+            s2 = float(np.sum(c * c))
+            s4 = float(np.sum(c ** 4))
+            m2_s += s2
+            m4_s += 3.0 * s2 * s2 - 2.0 * s4
+        flips = rng.choice(np.array([-1, 1], dtype=np.int8), size=nc)
+        spins = flips[lab].reshape(L, L)
+    m2 = m2_s / n_meas
+    m4 = m4_s / n_meas
+    return 1.0 - m4 / (3.0 * m2 * m2)
+
+Tc_exact = 2.0 / np.log(1.0 + np.sqrt(2.0))
+Ts = np.array([2.18, 2.23, 2.26, 2.28, 2.31, 2.36])
+cfg = [(16, 80, 1400), (32, 80, 700), (64, 100, 500)]
+U = {}
+for j, (L, nb, nm) in enumerate(cfg):
+    U[L] = np.array([
+        binder_sw(L, T, nb, nm, 2026 + 31 * j + i) for i, T in enumerate(Ts)
+    ])
+
+def find_cross(T_arr, u1, u2):
+    d = u1 - u2
+    for i in range(len(d) - 1):
+        if d[i] * d[i + 1] <= 0.0:
+            return float(
+                T_arr[i] + d[i] / (d[i] - d[i + 1]) * (T_arr[i + 1] - T_arr[i])
+            )
+    raise RuntimeError("no crossing found")
+
+c12 = find_cross(Ts, U[16], U[32])
+c23 = find_cross(Ts, U[32], U[64])
+c13 = find_cross(Ts, U[16], U[64])
+Tc_hat = (c12 + c23 + c13) / 3.0
+assert abs(Tc_hat - Tc_exact) / Tc_exact < 0.01
+assert U[64][0] > U[32][0] > U[16][0] > 0.60
+assert U[64][-1] < U[32][-1] < U[16][-1]
+\end{pythoncode}
+数值结果给出两两交点 $T_{16,32}\approx 2.2709$、$T_{32,64}\approx 2.2620$、$T_{16,64}\approx 2.2645$，平均估计 $\widehat{T}_c\approx 2.2658$，与 Onsager 精确值 $T_c = 2/\ln(1+\sqrt{2})\approx 2.2692$ 的相对误差约 $0.15\%$；低温端 $T=2.18$ 满足 $U_{64}\approx 0.664 > U_{32}\approx 0.657 > U_{16}\approx 0.648$（趋近有序相极限 $2/3$），高温端 $T=2.36$ 顺序完全反转（$U_{64}\approx 0.215 < U_{32}\approx 0.421 < U_{16}\approx 0.549$），印证了有限尺寸标度交叉行为。
+\end{solution}

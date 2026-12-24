@@ -1,0 +1,251 @@
+\section*{第~18 章\texorpdfstring{\quad}{ }Chern--Simons 理论、拓扑量子场论（TQFT）与配边假说}
+
+\begin{solution}[\ref{ex:ch18-1}]
+  在群代数 $A = k[\Z/n\Z]$ 中取基 $\{e_r \coloneqq t^r \mid r \in \Z/n\Z\}$，乘法为 $e_r e_s = e_{r+s}$，单位元 $1_A = e_0$，显然是有限维交换结合带单位 $k$-代数。由 $\varepsilon(e_r) = \delta_{r, 0}$ 诱导的双线性配对为
+  \[ \langle e_r, e_s \rangle \coloneqq \varepsilon(e_r e_s) = \varepsilon(e_{r+s}) = \delta_{r + s, 0 \pmod n}. \]
+  该配对显然满足结合不变性 $\langle ab, c \rangle = \varepsilon(abc) = \langle a, bc \rangle$；其矩阵在基 $\{e_r\}$ 下为置换矩阵（每行每列恰含一个 $1$），行列式为 $\pm 1 \neq 0$，故在任意域 $k$ 上皆非退化，且 $e_r$ 的对偶基元为 $e^r = e_{-r} = t^{-r}$。由定义~\ref{def:ch18-frob} 后的等价刻画，$A$ 为交换 Frobenius 代数。
+
+  余配对为 $\Delta(1_A) = \sum_{r=0}^{n-1} e_r \otimes e^r = \sum_{r=0}^{n-1} t^r \otimes t^{-r}$。利用 Frobenius 关系 $\Delta(t^a) = (L_{t^a} \otimes \id_A)\Delta(1_A)$，得显式余乘法：
+  \[ \Delta(t^a) = \sum_{r=0}^{n-1} t^{a+r} \otimes t^{-r} = \sum_{\substack{u, v \in \Z/n\Z \\ u + v \equiv a \pmod n}} t^u \otimes t^v. \]
+  直接验证余单位律：$(\varepsilon \otimes \id_A)\Delta(t^a) = \sum_{u+v=a} \delta_{u,0} t^v = t^a$，余结合律由两边同等于 $\sum_{u+v+w=a} t^u \otimes t^v \otimes t^w$ 立见。
+
+  由此计算柄算子元 $H = (\mu \circ \Delta)(1_A)$：
+  \[ H = \mu\!\left(\sum_{r=0}^{n-1} t^r \otimes t^{-r}\right) = \sum_{r=0}^{n-1} t^r \cdot t^{-r} = \sum_{r=0}^{n-1} 1_A = n \cdot 1_A. \]
+  于是 $H^g = n^g \cdot 1_A$（对一切 $g \ge 0$），代入定理~\ref{thm:ch18-2d-classification} 公式~\eqref{eq:ch18-genus-g}，得闭定向亏格 $g$ 曲面上的配分函数
+  \[ Z(\Sigma_g) = \varepsilon(H^g) = n^g\,\varepsilon(1_A) = n^g \]
+  （特别地，$Z(S^2) = 1$，$Z(T^2) = n = \dim_k A$；若 $\operatorname{char} k \mid n$，则 $g \ge 1$ 时 $Z(\Sigma_g) = 0$）。
+
+  当 $k = \C$ 时，记 $\zeta \coloneqq e^{2\pi i/n}$，利用离散 Fourier 变换构造 $n$ 个正交本原幂等元 $p_j \coloneqq \frac{1}{n}\sum_{r=0}^{n-1} \zeta^{-jr} t^r$（$j = 0, \dots, n-1$），满足 $p_i p_j = \delta_{ij} p_i$ 与 $\sum_{j=0}^{n-1} p_j = 1_A$。其 Frobenius 权值为 $\lambda_j \coloneqq \varepsilon(p_j) = \frac{1}{n}\cdot 1 = \frac{1}{n}$。套用例~\ref{ex:ch18-eg1}(1) 公式立得 $Z(\Sigma_g) = \sum_{j=0}^{n-1} \lambda_j^{1-g} = n \cdot (n^{-1})^{1-g} = n^g$，完全吻合。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch18-2}]
+  记左不变 Maurer--Cartan $1$-形式 $\theta \coloneqq g^{-1}\dd g$ 与共轭联络 $\tilde{A} \coloneqq g^{-1} A g$，则 $A^g = \tilde{A} + \theta$。对 $g^{-1} g = I$ 求外微分得 $\dd(g^{-1}) = -\theta g^{-1}$，进而推出结构方程 $\dd\theta = \dd(g^{-1})\wedge \dd g = -\theta \wedge \theta$，以及
+  \[
+    \dd\tilde{A}
+    = \dd(g^{-1})\wedge A g + g^{-1}(\dd A)g - g^{-1} A \wedge \dd g
+    = g^{-1}(\dd A)g - \theta\wedge\tilde{A} - \tilde{A}\wedge\theta.
+  \]
+  因此 $\dd A^g = g^{-1}(\dd A)g - \theta\tilde{A} - \tilde{A}\theta - \theta^2$（省略 $\wedge$）。展开 $\mathrm{CS}(A^g) = \Tr(A^g \dd A^g + \frac{2}{3}(A^g)^3)$ 并利用矩阵 $p,q$-形式的分次迹循环性 $\Tr(\alpha\beta) = (-1)^{pq}\Tr(\beta\alpha)$（$1$-形式与 $2$-形式对换不变号）：
+  \begin{align*}
+    \Tr(A^g \dd A^g)
+    &= \Tr(A\dd A) + \Tr(\theta\, g^{-1}\dd A\, g) - 2\Tr(\tilde{A}^2\theta) - 3\Tr(\tilde{A}\theta^2) - \Tr(\theta^3), \\
+    \frac{2}{3}\Tr\bigl((A^g)^3\bigr)
+    &= \frac{2}{3}\Tr(A^3) + 2\Tr(\tilde{A}^2\theta) + 2\Tr(\tilde{A}\theta^2) + \frac{2}{3}\Tr(\theta^3).
+  \end{align*}
+  相加得 $\mathrm{CS}(A^g) - \mathrm{CS}(A) = \Tr(\theta\, g^{-1}\dd A\, g) - \Tr(\tilde{A}\theta^2) - \frac{1}{3}\Tr(\theta^3)$。另一方面，计算全微分
+  \begin{align*}
+    \dd\Tr(\theta \wedge \tilde{A})
+    &= \Tr\bigl((\dd\theta)\tilde{A} - \theta(\dd\tilde{A})\bigr) \\
+    &= \Tr\bigl(-\theta^2\tilde{A} - \theta g^{-1}\dd A\, g + \theta^2\tilde{A} + \theta\tilde{A}\theta\bigr)
+     = -\Tr(\theta\, g^{-1}\dd A\, g) + \Tr(\tilde{A}\theta^2),
+  \end{align*}
+  且由迹的循环不变性 $\Tr(\theta \wedge \tilde{A}) = \Tr(g^{-1}\dd g \wedge g^{-1} A g) = \Tr(\dd g\, g^{-1} \wedge A)$。代入即证
+  \[ \mathrm{CS}(A^g) = \mathrm{CS}(A) - \dd\Tr(\dd g\, g^{-1} \wedge A) - \frac{1}{3}\Tr\!\left((g^{-1}\dd g)^3\right). \]
+
+  在 $M = S^3 \cong \SU(2)$ 上使用超球面角坐标 $(\psi, \vartheta, \varphi) \in [0,\pi]\times[0,\pi]\times[0,2\pi)$ 参数化 $g_0 = \cos\psi\, I + i\sin\psi\,(n_1\sigma_1 + n_2\sigma_2 + n_3\sigma_3)$（其中单位向量 $(n_1, n_2, n_3) = (\sin\vartheta\cos\varphi, \sin\vartheta\sin\varphi, \cos\vartheta)$）。为避免繁冗展开，利用 $\Tr((g_0^{-1}\dd g_0)^3)$ 的左平移不变性，只需在任意一点——例如 $\psi = 0$（即 $g_0 = I$）处的标准法坐标系 $(x_1, x_2, x_3)$（$g_0 = \sqrt{1 - r^2} I + i\sum_{a=1}^3 x_a\sigma_a$，单位球面体积元 $\mathrm{vol}_{S^3}|_I = \dd x_1 \wedge \dd x_2 \wedge \dd x_3$）——计算一次即可：在 $I$ 点，$g_0^{-1}\dd g_0|_I = i\sum_{a=1}^3 \sigma_a\,\dd x_a$，故
+  \[
+    (g_0^{-1}\dd g_0)^3\big|_I
+    = i^3 \sum_{a,b,c} \sigma_a \sigma_b \sigma_c\, \dd x_a \wedge \dd x_b \wedge \dd x_c
+    = (-i) \cdot 6\, (\sigma_1\sigma_2\sigma_3)\, \mathrm{vol}_{S^3}\big|_I
+    = 6 I\, \mathrm{vol}_{S^3}\big|_I,
+  \]
+  取迹得 $\Tr((g_0^{-1}\dd g_0)^3) = 12\,\mathrm{vol}_{S^3}$ 在整个 $S^3$ 上逐点成立（因 $\mathrm{vol}_{S^3}$ 与 $\Tr((g_0^{-1}\dd g_0)^3)$ 皆左不变）。而 $\Vol(S^3) = \int_0^\pi \sin^2\psi\,\dd\psi \int_0^\pi \sin\vartheta\,\dd\vartheta \int_0^{2\pi}\dd\varphi = \frac{\pi}{2}\cdot 2\cdot 2\pi = 2\pi^2$，从而
+  \[ \int_{S^3} \Tr\!\left((g_0^{-1}\dd g_0)^3\right) = 12 \cdot 2\pi^2 = 24\pi^2. \]
+  对一般闭定向 $3$-流形 $M$ 与光滑映射 $g : M \to \SU(N)$，Stokes 定理消去边界全微分项，且 $\deg(g) = \frac{1}{24\pi^2}\int_M \Tr((g^{-1}\dd g)^3) \in \Z$（通过 $\pi_3(\SU(2)) \xrightarrow{\sim} \pi_3(\SU(N)) \cong \Z$ 取遍一切整数），故
+  \[
+    S_{\mathrm{CS}}(A^g) - S_{\mathrm{CS}}(A)
+    = -\frac{k}{12\pi}\int_M \Tr\!\left((g^{-1}\dd g)^3\right) = -2\pi k \cdot \deg(g).
+  \]
+  路径积分权重 $e^{i S_{\mathrm{CS}}(A)}$ 对一切大规范变换不变当且仅当 $e^{-2\pi i k\cdot\deg(g)} = 1$ 对一切 $\deg(g) \in \Z$ 成立，即 $k \in \Z$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch18-3}]
+  \textbf{(1) 融合同态关系}：记 $\alpha \coloneqq \frac{\pi}{k+2}$，令整数 $m \coloneqq 2j_1 + 1, n \coloneqq 2j_2 + 1 \in \{1, 2, \dots, k+1\}$，不妨设 $m \ge n$。利用裂项和恒等式 $2\sin\alpha \sin(r\alpha) = \cos((r-1)\alpha) - \cos((r+1)\alpha)$ 对公差为 $2$ 的等差数列求和：
+  \begin{align*}
+    2\sin\alpha \sum_{s=0}^{n-1} \sin\bigl((m - n + 1 + 2s)\alpha\bigr)
+    &= \sum_{s=0}^{n-1} \Bigl(\cos\bigl((m - n + 2s)\alpha\bigr) - \cos\bigl((m - n + 2s + 2)\alpha\bigr)\Bigr) \\
+    &= \cos\bigl((m - n)\alpha\bigr) - \cos\bigl((m + n)\alpha\bigr)
+     = 2\sin(m\alpha)\sin(n\alpha).
+  \end{align*}
+  两边除以 $2\sin^2\alpha$ 得未截断恒等式 $d_{j_1} d_{j_2} = \sum_{r = |m-n|+1,\, \text{step } 2}^{m+n-1} \frac{\sin(r\alpha)}{\sin\alpha}$。当 $m + n - 1 \le k + 1$（即 $j_1 + j_2 \le \frac{k}{2}$）时上式已直接为所求；当 $m + n - 1 > k + 1$ 时，记 $N \coloneqq k + 2$，因 $\sin(N\alpha) = \sin\pi = 0$ 且对一切整数 $r$ 有 $\sin((2N - r)\alpha) = \sin(2\pi - r\alpha) = -\sin(r\alpha)$，故对于任意越界指标 $r \in \{N + 1, \dots, m + n - 1\}$，其镜像指标 $r' \coloneqq 2N - r$ 满足 $2N - (m+n-1) \le r' \le N - 1$ 且与 $r$ 同奇偶，两项 $\sin(r\alpha) + \sin(r'\alpha) = 0$ 逐对精确抵消。由于 $2N - (m + n - 1) - 2 = 2(k - j_1 - j_2) + 1$，抵消后剩余上界恰截断为 $r_{\max} = \min\bigl(m + n - 1,\, 2(k - j_1 - j_2) + 1\bigr)$，换回自旋指标 $j = \frac{r - 1}{2}$ 立证
+  \[
+    d_{j_1} d_{j_2} = \sum_{j = |j_1 - j_2|}^{\min(j_1 + j_2,\, k - j_1 - j_2)} d_j.
+  \]
+
+  \textbf{(2) 总量子维数闭式与特例}：记 $N = k + 2 \ge 3$，$\alpha = \pi / N$。利用 $\sin^2(m\alpha) = \frac{1 - \cos(2m\alpha)}{2}$ 与 $\sin^2(0) = 0$，得
+  \[
+    \sum_{m=1}^{N-1} \sin^2(m\alpha)
+    = \sum_{m=0}^{N-1} \frac{1 - \cos(2\pi m / N)}{2}
+    = \frac{N}{2} - \frac{1}{2}\operatorname{Re}\!\left(\sum_{m=0}^{N-1} e^{2\pi i m / N}\right)
+    = \frac{N}{2},
+  \]
+  因 $e^{2\pi i/N} \neq 1$ 使等比级数和 $\frac{1 - e^{2\pi i}}{1 - e^{2\pi i/N}} = 0$。除以 $\sin^2\alpha$ 即证
+  \[
+    \mathcal{D}^2 = \sum_{j=0}^{k/2} d_j^2 = \frac{1}{\sin^2(\pi/(k+2))} \sum_{m=1}^{k+1} \sin^2\!\left(\frac{\pi m}{k+2}\right) = \frac{k + 2}{2\sin^2(\pi/(k+2))}.
+  \]
+  代入 $k = 1, 2, 3$ 逐一核验：
+  \begin{itemize}[leftmargin=1.6em]
+    \item $k = 1$：$\sin\frac{\pi}{3} = \frac{\sqrt{3}}{2}$，$\mathcal{D}^2 = \frac{3}{2\cdot (3/4)} = 2$；与 $d_0^2 + d_{1/2}^2 = 1^2 + 1^2 = 2$ 一致。
+    \item $k = 2$：$\sin\frac{\pi}{4} = \frac{\sqrt{2}}{2}$，$\mathcal{D}^2 = \frac{4}{2\cdot (1/2)} = 4$；与 $d_0^2 + d_{1/2}^2 + d_1^2 = 1 + 2 + 1 = 4$ 一致。
+    \item $k = 3$：$\sin^2\frac{\pi}{5} = \frac{5 - \sqrt{5}}{8}$，$\mathcal{D}^2 = \frac{5}{2\cdot \frac{5-\sqrt{5}}{8}} = \frac{20}{5 - \sqrt{5}} = 5 + \sqrt{5}$；与 $d_0^2 + d_{1/2}^2 + d_1^2 + d_{3/2}^2 = 1 + \phi^2 + \phi^2 + 1 = 2(1 + \frac{3+\sqrt{5}}{2}) = 5 + \sqrt{5}$ 一致。
+  \end{itemize}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch18-4}]
+  \textbf{(1) Pachner 移动的指标缩并证明}：设 $e_i e_j = \sum_r C_{ij}^r e_r$，则 $C_{ijk} = \lambda(e_i e_j e_k) = \sum_r C_{ij}^r g_{rk}$。先证对称性 $\lambda(ab) = \lambda(ba)$ 蕴含 $C_{ijk} = C_{jki} = C_{kij}$，且对任意 $x, y \in B$ 有缩并律 $\sum_{m,n} \lambda(x e_m) g^{mn} \lambda(e_n y) = \lambda(xy)$（将 $x = \sum_r x^r e_r$ 展开即 $\sum_{r,m,n} x^r g_{rm} g^{mn} \lambda(e_n y) = \sum_n x^n \lambda(e_n y) = \lambda(xy)$）。
+  \begin{itemize}[leftmargin=1.6em]
+    \item \textbf{$2$--$2$ 移动}（外边逆时针为 $i, j, k, l$）：两切分的张量缩并依次为
+    \[
+      \sum_{m,n} C_{ijm} g^{mn} C_{nkl}
+      = \sum_{r,m,n} C_{ij}^r g_{rm} g^{mn} C_{nkl}
+      = \sum_r C_{ij}^r \lambda(e_r e_k e_l)
+      = \lambda\bigl((e_i e_j) e_k e_l\bigr),
+    \]
+    \[
+      \sum_{m,n} C_{jkm} g^{mn} C_{nli}
+      = \sum_r C_{jk}^r \lambda(e_r e_l e_i)
+      = \lambda\bigl((e_j e_k) e_l e_i\bigr)
+      = \lambda\bigl(e_i (e_j e_k) e_l\bigr),
+    \]
+    其中末步用了 $\lambda$ 的循环对称性。两式对一切 $i,j,k,l$ 相等当且仅当 $(e_i e_j) e_k = e_i (e_j e_k)$（因 $\lambda$ 非退化），故 $2$--$2$ 不变性等价于\textbf{乘法结合律}。
+    \item \textbf{$1$--$3$ 移动}（将 $(i,j,k)$ 细分为 $(i,b,a')$、$(j,c,b')$、$(k,a,c')$ 并以 $g^{aa'} g^{bb'} g^{cc'}$ 缩并三条内边）：依次应用缩并律消去 $(b, b')$ 与 $(c, c')$：
+    \begin{align*}
+      \sum C_{iba'} C_{jcb'} C_{kac'} g^{aa'} g^{bb'} g^{cc'}
+      &= \sum_{a,a',c,c'} \lambda(e_{a'} e_i e_j e_c) g^{cc'} \lambda(e_{c'} e_k e_a) g^{aa'} \\
+      &= \sum_{a,a'} g^{aa'} \lambda(e_{a'} e_i e_j e_k e_a)
+       = \lambda\Bigl(\Bigl(\sum_{a,a'} g^{aa'} e_a e_{a'}\Bigr) e_i e_j e_k\Bigr).
+    \end{align*}
+    对所有 $(i, j, k)$ 与 $C_{ijk} = \lambda(e_i e_j e_k)$ 相等当且仅当 $w \coloneqq \sum_{a,a'} g^{aa'} e_a e_{a'} = 1_B$，即\textbf{强可分性（$\mu_B \circ \Delta_B = \id_B$）}。
+  \end{itemize}
+
+  \textbf{(2) $B = M_n(\C)$（$\lambda(X) = n\Tr(X)$）的直接剖分求值}：取矩阵单位基 $\{E_{rs}\}_{r,s=1}^n$，易得 $g_{(rs),(tu)} = n\delta_{st}\delta_{ru}$、$g^{(rs),(tu)} = n^{-1}\delta_{st}\delta_{ru}$ 以及 $C_{(rs),(tu),(pq)} = n\delta_{st}\delta_{up}\delta_{qr}$。由此 $w = \sum_{r,s} n^{-1} E_{rs} E_{sr} = I_n$。
+  \begin{itemize}[leftmargin=1.6em]
+    \item \textbf{2-三角形球面剖分}：两三角形 $(a, b, c)$ 与 $(c', b', a')$ 沿三条边粘合（每个指标为一对 $(r,s)$）。先缩并 $c, c'$ 再缩并 $b, b'$：
+    \begin{align*}
+      Z_B(S^2_{2\triangle})
+      &= \sum C_{abc} C_{c'b'a'} g^{aa'} g^{bb'} g^{cc'}
+       = \sum_{a,a',b,b'} \lambda(e_a e_b e_{b'} e_{a'}) g^{aa'} g^{bb'} \\
+      &= \sum_{a,a'} g^{aa'} \lambda(e_a w e_{a'}) = \lambda(w^2) = \lambda(I_n) = n^2.
+    \end{align*}
+    \item \textbf{4-三角形四面体剖分}：四面体即由 2-三角形球面对其中一片执行一次 $1$--$3$ 移动（得 $4$ 个三角形、$6$ 条边、$4$ 个顶点），由 (1) 的 $1$--$3$ 不变性立知 $Z_B(S^2_{\mathrm{tet}}) = Z_B(S^2_{2\triangle}) = n^2$（亦可直接逐边缩并 $6$ 个 $g^{-1}$ 与 $4$ 个 $C$ 验得 $n^4 \cdot n^{-6} \cdot n^4 = n^2$，因为 $4$ 个顶点各自给出一个自由闭指标环贡献因子 $n$）。
+    \item \textbf{2-三角形环面剖分}：将正方形对边认同并沿一条对角线切分为 $(a, b, c)$ 与 $(c', a', b')$，按 $g^{aa'} g^{bb'} g^{cc'}$ 缩并：
+    \[
+      Z_B(T^2_{2\triangle})
+      = \sum C_{abc} C_{c'a'b'} g^{aa'} g^{bb'} g^{cc'}
+      = \sum_{a,a',b,b'} \lambda(e_a e_b e_{a'} e_{b'}) g^{aa'} g^{bb'}.
+    \]
+    在矩阵基 $a = (r,s)$、$a' = (s,r)$、$b = (t,u)$、$b' = (u,t)$ 下，$e_a e_b e_{a'} e_{b'} = E_{rs} E_{tu} E_{sr} E_{ut} = \delta_{st}\delta_{us}\delta_{ru} E_{rt} = \delta_{r=s=t=u} E_{rr}$，其迹 $\lambda(E_{rr}) = n$，乘以 $g^{aa'} g^{bb'} = n^{-2}$ 并对全部 $n$ 个自由指标 $r \in \{1,\dots,n\}$ 求和，得 $Z_B(T^2) = n \cdot n \cdot n^{-2} = 1$。
+  \end{itemize}
+  二者均与公式~\eqref{eq:ch18-2d-ss-genus} 中 $r = 1, n_1 = n$ 的 $n^{2 - 2g}$（$g = 0 \implies n^2$，$g = 1 \implies 1$）精确吻合。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch18-5}]
+  \textbf{(1) 一维配边假说的严格证明}：在 $\mathbf{Bord}_1^{\mathrm{or}}$ 中，对象是带符号有限点集（由正点 $\mathrm{pt}_+$ 与负点 $\mathrm{pt}_-$ 经 $\sqcup$ 生成），态射是紧致定向带边 $1$-流形（定向区间与定向圆周的不相交并）的边界相对微分同胚类。所有连通 $1$-配边仅由恒等区间 $\id_{\mathrm{pt}_\pm}$、对称辫、弯曲区间 $\operatorname{coev} : \varnothing \to \mathrm{pt}_+ \sqcup \mathrm{pt}_-$ 与 $\ev : \mathrm{pt}_- \sqcup \mathrm{pt}_+ \to \varnothing$ 及闭圆周 $S^1 = \ev \circ \beta \circ \operatorname{coev}$ 生成，完备关系仅为两条蛇形三角恒等式。
+
+  设 $Z : \mathbf{Bord}_1^{\mathrm{or}} \to \Vect_k$ 为 1D TQFT，则由命题~\ref{prop:ch18-finiteness}(1) 与 (4)，$U \coloneqq Z(\mathrm{pt}_+)$ 为有限维向量空间，$Z(\mathrm{pt}_-) \cong U^*$，且任意对称幺半自然变换 $\Phi : Z \Rightarrow Z'$ 的分量 $\Phi_{\mathrm{pt}_+} : Z(\mathrm{pt}_+) \to Z'(\mathrm{pt}_+)$ 是线性同构，由此定义求值函子 $\mathrm{Ev}_+ : \Fun^{\otimes,\mathrm{sym}}(\mathbf{Bord}_1^{\mathrm{or}}, \Vect_k) \to (\FdVect_k)^\sim$。
+  \begin{itemize}[leftmargin=1.6em]
+    \item \textbf{本质满性}：任取有限维 $k$-向量空间 $U \in \FdVect_k$，规定 $Z_U(\mathrm{pt}_+) \coloneqq U$、$Z_U(\mathrm{pt}_-) \coloneqq U^*$，置 $Z_U(\ev)(f \otimes u) \coloneqq f(u)$ 与 $Z_U(\operatorname{coev})(1) \coloneqq \sum_{i=1}^d e_i \otimes e^i$（$\{e_i\}, \{e^i\}$ 为互对偶基，与基选择无关）。直接核验两条蛇形恒等式皆成立，从而由 $\mathbf{Bord}_1^{\mathrm{or}}$ 的生成元与关系泛性质唯一延拓为对称幺半函子 $Z_U$，满足 $\mathrm{Ev}_+(Z_U) = U$。
+    \item \textbf{全忠实性}：设 $\Phi, \Psi : Z \Rightarrow Z'$ 为对称幺半自然变换。因自然性要求 $\Phi_{\mathrm{pt}_-}$ 为对偶逆映射 $(\Phi_{\mathrm{pt}_+}^{-1})^*$（利用 $\Phi$ 保 $\ev$ 与 $\operatorname{coev}$），且幺半性决定 $\Phi$ 在一切对象 $\mathrm{pt}_+^{\sqcup p} \sqcup \mathrm{pt}_-^{\sqcup q}$ 上的值，故 $\Phi$ 由 $\Phi_{\mathrm{pt}_+}$ 唯一确定（忠实性）。反之，对任意线性同构 $\alpha : Z(\mathrm{pt}_+) \xrightarrow{\sim} Z'(\mathrm{pt}_+)$，置 $\Phi_{\mathrm{pt}_+} \coloneqq \alpha$、$\Phi_{\mathrm{pt}_-} \coloneqq (\alpha^{-1})^*$（在典范同构 $Z(\mathrm{pt}_-) \cong Z(\mathrm{pt}_+)^*$ 下）并按张量积延拓；因 $(\alpha^{-1})^* \otimes \alpha$ 保持典范配对 $\ev$ 与余配对 $\operatorname{coev}$，$\Phi$ 与 $\mathbf{Bord}_1^{\mathrm{or}}$ 的全部生成态射交换，故为合法对称幺半自然同构（满性）。
+  \end{itemize}
+  综上，$\mathrm{Ev}_+$ 构成群胚等价 $\Fun^{\otimes,\mathrm{sym}}(\mathbf{Bord}_1^{\mathrm{or}}, \Vect_k) \simeq (\FdVect_k)^\sim$。
+
+  \textbf{(2) 2D 扩展 TQFT 与半单性约束}：在 Morita $2$-范畴 $\mathbf{Alg}_\C$ 中，每个结合代数 $B$ 的 $1$-对偶均为反代数 $B^{\mathrm{op}}$，其 $1$-态射 $\ev_B = {}_{B^{\mathrm{op}}\otimes B} B_\C$（将 $B$ 视为左 $B^e \coloneqq B \otimes_\C B^{\mathrm{op}}$-模）与 $\operatorname{coev}_B = {}_\C B_{B \otimes B^{\mathrm{op}}}$ 组成 $1$-对偶数据。依定义~\ref{def:ch18-fully-dualizable}，$B$ 为 $2$-全可对偶对象当且仅当 $\ev_B$ 与 $\operatorname{coev}_B$ 同时存在左、右伴随 $1$-态射。在双模范畴中：
+  \begin{itemize}[leftmargin=1.6em]
+    \item $\ev_B : B^e \to \C$ 有右伴随等价于 $B$ 作为右 $\C$-模（即复向量空间）有限维：$\dim_\C B < \infty$；
+    \item $\ev_B$ 有左伴随等价于 $B$ 作为左 $B^e$-模有限生成投射，这正是\term{可分代数}（separable algebra）的定义：存在可分幂等元 $e = \sum_i x_i \otimes y_i \in B \otimes_\C B^{\mathrm{op}}$ 满足 $\sum_i x_i y_i = 1_B$ 且对一切 $b \in B$ 有 $be = eb$（等价于乘法 $B \otimes_\C B \to B$ 在 $B^e$-模范畴中分裂）。
+  \end{itemize}
+  在特征为零的代数闭域 $\C$ 上，Wedderburn--Malcev 与 Artin--Wedderburn 定理保证有限维代数可分当且仅当它\textbf{半单}，即 $B \cong \bigoplus_{\alpha=1}^r M_{n_\alpha}(\C)$。
+
+  由配边假说，完全扩展二维定向 TQFT $Z : \mathbf{Bord}_{2,1,0}^{\mathrm{or}} \to \mathbf{Alg}_\C$ 必将点映至这样的半单代数 $B$（并由 $\SO(2)$-同伦不动点数据赋予对称强可分 Frobenius 迹，如命题~\ref{prop:ch18-2d-statesum}）。将 $S^1$ 视作复合 $\ev_{\mathrm{pt}} \circ \operatorname{coev}_{\mathrm{pt}}$，得到 $Z$ 在圆周上的取值（对应零阶 Hochschild 同调）：
+  \[ Z(S^1) \cong B \otimes_{B^e} B \cong \mathrm{HH}_0(B) = B / [B, B] \cong Z(B) \cong \C^r, \]
+  必为\textbf{半单}交换 Frobenius 代数。反之，非半单交换 Frobenius 代数 $A = \C[x]/(x^2)$（具非零幂零根 $(x)$）虽按定理~\ref{thm:ch18-2d-classification} 唯一确定非扩展的闭 2D TQFT，却不可能同构于任何半单复代数的中心 $\C^r$，故无法作为完全扩展 2D TQFT 延拓至 $0$-维点。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch18-6}]
+  先简述两种途径相等的代数机制：在偶能级 $m \in 2\Z_{>0}$ 的 $\mathrm{U}(1)_m$ 理论中，$\theta_a = e^{\pi i a^2/m}$ 在 $\Z/m\Z$ 上良定义，$S_{ab} = \frac{1}{\sqrt{m}} e^{-2\pi i ab/m}$，且由经典 Gauss 和知 $p_+ = \sum_{a=0}^{m-1} e^{\pi i a^2/m} = \sqrt{m}\, e^{i\pi/4}$，故 $\Theta = e^{i\pi/4}$。对 $L(p, 1)$（$r = 1, a_1 = p$），手术公式给出 $\Theta^{-1}\bra{0} S T^p S \ket{0} = \frac{e^{-i\pi/4}}{m}\sum_{a=0}^{m-1} e^{\pi i p a^2/m}$，由 Landsberg--Schaar 二次 Gauss 互反律精确化为 $\frac{1}{\sqrt{mp}}\sum_{b=0}^{p-1} e^{-\pi i m b^2/p}$；对一般 $L(p, q)$，迭代应用连分数分解中的二次相位配方法即可将 $r$ 阶手术链精确折合为 $H_1(L(p, q); \Z) \cong \Z/p\Z$ 环绕型上的单重 Gauss 和 $\frac{1}{\sqrt{mp}}\sum_{b=0}^{p-1} e^{-\pi i m q b^2/p}$。下面给出完整的自包含 Python 验证程序：
+
+\begin{pythoncode}
+from math import gcd
+import numpy as np
+
+
+def hj_continued_fraction(p: int, q: int) -> list[int]:
+    # 计算 $p/q$ 的 Hirzebruch-Jung 负连分数展开 ($a_j \ge 2$)
+    assert p >= 1 and gcd(p, q) == 1
+    q_mod = q % p
+    if q_mod == 0:
+        return []
+    coeffs = []
+    num, den = p, q_mod
+    while den > 0:
+        a = (num + den - 1) // den
+        coeffs.append(a)
+        num, den = den, a * den - num
+    return coeffs
+
+
+def u1_cs_surgery(m: int, p: int, q: int) -> complex:
+    # 途径 1: 经 Hirzebruch-Jung 手术矩阵链计算 RT 配分函数
+    assert m > 0 and m % 2 == 0
+    idx = np.arange(m, dtype=np.float64)
+    S = np.exp(-2j * np.pi * np.outer(idx, idx) / m) / np.sqrt(m)
+    theta = np.exp(1j * np.pi * (idx * idx) / m)
+    Theta = np.exp(1j * np.pi / 4.0)
+    a_list = hj_continued_fraction(p, q)
+    M = S.copy()
+    for aj in a_list:
+        M = M @ np.diag(theta ** aj) @ S
+    return complex((Theta ** (-len(a_list))) * M[0, 0])
+
+
+def u1_cs_gauss_sum(m: int, p: int, q: int) -> complex:
+    # 途径 2: 基于 $H_1(L(p, q); \mathbb{Z})$ 环绕型的二次 Gauss 互反和
+    assert m > 0 and m % 2 == 0 and p >= 1 and gcd(p, q) == 1
+    b = np.arange(p, dtype=np.float64)
+    val = np.sum(np.exp(-1j * np.pi * m * q * (b * b) / p))
+    return complex(val / np.sqrt(m * p))
+
+
+def main() -> None:
+    # 1. 在偶能级 m=2,4,6,8 与全部 1<=p<=10 上交叉比对两种算法
+    for m in (2, 4, 6, 8):
+        max_err = 0.0
+        assert abs(u1_cs_surgery(m, 1, 0) - 1.0 / np.sqrt(m)) < 1e-13
+        assert abs(u1_cs_gauss_sum(m, 1, 0) - 1.0 / np.sqrt(m)) < 1e-13
+        for p in range(1, 11):
+            for q in range(1, p + 1):
+                if gcd(p, q) != 1:
+                    continue
+                z1 = u1_cs_surgery(m, p, q)
+                z2 = u1_cs_gauss_sum(m, p, q)
+                err = abs(z1 - z2)
+                if err > max_err:
+                    max_err = err
+                # 检验定向反转共轭 $L(p, p-q) = -L(p, q)$
+                if p > 1:
+                    z_rev = u1_cs_surgery(m, p, p - q)
+                    assert abs(z_rev - np.conj(z1)) < 1e-12
+                # 检验同胚不变性 $L(p, q) \cong L(p, q^{-1} \bmod p)$
+                q_inv = pow(q, -1, p) if p > 1 else 0
+                z_inv = u1_cs_surgery(m, p, q_inv)
+                assert abs(z_inv - z1) < 1e-12
+        assert max_err < 1e-12
+        print(f"U(1)_{m}: all L(p,q) (p<=10) max_err = {max_err:.2e}")
+
+    # 2. 检验实射影空间 $L(2,1) = \mathbb{R}P^3$ 在 U(1) m=2 下的消逝
+    z_rp3_m2 = u1_cs_surgery(2, 2, 1)
+    z_rp3_m4 = u1_cs_surgery(4, 2, 1)
+    assert abs(z_rp3_m2) < 1e-13
+    assert abs(z_rp3_m4 - np.sqrt(2.0 / 4.0)) < 1e-13
+    print(f"Z_U(1)_2(RP^3) = {z_rp3_m2:+.4e}, Z_U(1)_4(RP^3) = {z_rp3_m4:+.6f}")
+
+    # 3. 展示代表性透镜空间配分函数
+    for (p, q) in [(5, 2), (5, 3), (7, 2), (7, 4), (7, 3), (7, 5)]:
+        z = u1_cs_surgery(6, p, q)
+        print(f"U(1)_6 L({p},{q}) HJ={hj_continued_fraction(p, q)} -> {z:+.6f}")
+
+
+if __name__ == "__main__":
+    main()
+\end{pythoncode}
+\end{solution}

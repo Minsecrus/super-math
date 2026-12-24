@@ -1,0 +1,271 @@
+% ============================================================================
+% 第 14 章习题全解
+% ============================================================================
+\section*{第~14 章\texorpdfstring{\quad}{ }微扰量子场论、重正化与构造场论（\texorpdfstring{$\phi^4_2 / \phi^4_3$}{phi4}）导引}
+
+\begin{solution}[\ref{ex:ch14-1}]
+对 $d$ 维标量场，作用量无量纲条件 $\bigl[\int \dd^d x\,|\nabla\phi|^2\bigr] = 0$ 给出场的质量量纲 $[\phi] = \frac{d-2}{2}$；对于 $k$ 次相互作用 $\frac{\lambda_k}{k!}\int \dd^d x\,\phi^k$，裸耦合量纲为 $[\lambda_k] = d - k\frac{d-2}{2}$。
+\begin{enumerate}
+  \item \textbf{六维 $\phi^3_6$ 理论（$d = 6,\, k = 3$）}：$[\phi] = 2$，$[\lambda_3] = 6 - 3 \times 2 = 0$，耦合无量纲。由拓扑恒等式 $L = I - V + 1$ 与 $2I + E = 3V$ 得 $I = \frac{3V - E}{2}$、$L = \frac{V - E}{2} + 1$，代入式~\eqref{eq:ch14-omega}：
+  \[
+    \omega(G) = 6L - 2I
+    = 6\!\left(\frac{V - E}{2} + 1\right) - (3V - E)
+    = 6 - 2E.
+  \]
+  $\omega(G)$ 仅依赖外腿数 $E$ 而与圈数、顶点数无关，故 $\phi^3_6$ 可重正化。全部表面发散（$\omega \ge 0$）情形为：
+  $E = 0$（真空能，$\omega = 6$）；
+  $E = 1$（蝌蚪图，$\omega = 4$，对应局域算符 $\phi$ 抵消项）；
+  $E = 2$（自能，$\omega = 2$，对应二次算符 $\phi^2$ 与 $|\nabla\phi|^2$ 抵消项）；
+  $E = 3$（三点顶点，$\omega = 0$，对应耦合算符 $\phi^3$ 抵消项）。
+  \item \textbf{四维 $\phi^4_4$ 理论（$d = 4,\, k = 4$）}：$[\phi] = 1$，$[\lambda_4] = 4 - 4 \times 1 = 0$，耦合无量纲。由 $2I + E = 4V$ 得 $I = 2V - \frac{E}{2}$、$L = V - \frac{E}{2} + 1$，从而
+  \[
+    \omega(G) = 4L - 2I
+    = 4\!\left(V - \frac{E}{2} + 1\right) - (4V - E)
+    = 4 - E.
+  \]
+  此外因作用量具 $\Z_2$ 对称性 $\phi \mapsto -\phi$，所有奇数外腿 $E$ 的 1PI 图恒为零。故全部表面发散情形为：
+  $E = 0$（真空能，$\omega = 4$）；
+  $E = 2$（自能，$\omega = 2$，对应质量 $\phi^2$ 与场强 $|\nabla\phi|^2$ 抵消项）；
+  $E = 4$（四点顶点，$\omega = 0$，对应四次耦合 $\phi^4$ 抵消项）。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch14-2}]
+在欧氏维数 $d = 4 - \varepsilon$ 下，对单圈泡泡积分应用 Feynman 参数恒等式 $\frac{1}{AB} = \int_0^1 \frac{\dd x}{[x A + (1-x) B]^2}$：
+\[
+  \mu^\varepsilon B(p)
+  = \mu^\varepsilon \int_0^1 \dd x \int_{\R^d} \frac{\dd^d q}{(2\pi)^d}\,
+    \frac{1}{\bigl((q + x p)^2 + \Delta(x)\bigr)^2},
+\]
+其中 $\Delta(x) \coloneqq m^2 + x(1 - x)p^2 > 0$。平移积分变量 $\ell \coloneqq q + x p$，并借 Schwinger 参数化 $\frac{1}{(\ell^2 + \Delta)^2} = \int_0^\infty s\, e^{-s(\ell^2 + \Delta)}\,\dd s$ 与 $d$ 维高斯积分 $\int \frac{\dd^d \ell}{(2\pi)^d} e^{-s\ell^2} = (4\pi s)^{-d/2}$：
+\begin{align*}
+  \int_{\R^d} \frac{\dd^d \ell}{(2\pi)^d}\,\frac{1}{(\ell^2 + \Delta)^2}
+  &= \frac{1}{(4\pi)^{d/2}}\int_0^\infty s^{1 - d/2} e^{-s\Delta}\,\dd s \\
+  &= \frac{1}{(4\pi)^{d/2}}\,\Gamma\!\left(2 - \frac{d}{2}\right)\Delta^{d/2 - 2}.
+\end{align*}
+代入 $d = 4 - \varepsilon$，有 $2 - \frac{d}{2} = \frac{\varepsilon}{2}$ 与 $\mu^\varepsilon \Delta^{-\varepsilon/2} = (\Delta/\mu^2)^{-\varepsilon/2}$，故
+\[
+  \mu^\varepsilon B(p)
+  = \frac{1}{(4\pi)^2}\,\Gamma\!\left(\frac{\varepsilon}{2}\right)
+    \int_0^1 \left(\frac{4\pi\mu^2}{\Delta(x)}\right)^{\varepsilon/2}\,\dd x.
+\]
+利用 Laurent 展开 $\Gamma(\frac{\varepsilon}{2}) = \frac{2}{\varepsilon} - \gamma_E + O(\varepsilon)$ 以及 $A^{\varepsilon/2} = 1 + \frac{\varepsilon}{2}\ln A + O(\varepsilon^2)$，逐项相乘得至 $O(\varepsilon^0)$ 的精确展开：
+\[
+  \mu^\varepsilon B(p)
+  = \frac{1}{(4\pi)^2}\!\left(\frac{2}{\varepsilon} - \gamma_E + \ln(4\pi)
+    - \int_0^1 \ln\frac{m^2 + x(1-x)p^2}{\mu^2}\,\dd x\right) + O(\varepsilon).
+\]
+在高能极限 $p^2 \gg m^2$ 下，直接计算积分 $\int_0^1 \ln\bigl(x(1-x)\bigr)\,\dd x = 2\int_0^1 \ln x\,\dd x = -2$，故有限对数项化为 $-\ln\frac{p^2}{\mu^2} + 2 + O(m^2/p^2)$，由此得高能渐近：
+\[
+  \mu^\varepsilon B(p)
+  = \frac{1}{(4\pi)^2}\!\left(\frac{2}{\varepsilon} - \gamma_E + \ln(4\pi) + 2
+    - \ln\frac{p^2}{\mu^2}\right) + O\!\left(\frac{m^2}{p^2},\,\varepsilon\right).
+\]
+\end{solution}
+
+\begin{solution}[\ref{ex:ch14-3}]
+由欧氏高斯自由场特征泛函 \eqref{eq:ch14-char-func} 解析延拓至复参数，对任意实测试函数 $h \in \Sch(\R^d)$ 与复数 $z \in \C$，成立 $\E_{\mu_C}[e^{z\phi(h)}] = \exp\!\bigl(\frac{1}{2}z^2\langle h, C h\rangle\bigr)$。对 $h = \alpha f + \beta g$（实参数情形，复参数由解析延拓即得）展开二次型：
+\[
+  \langle \alpha f + \beta g,\, C(\alpha f + \beta g)\rangle
+  = \alpha^2\langle f, C f\rangle + 2\alpha\beta\langle f, C g\rangle + \beta^2\langle g, C g\rangle,
+\]
+其中利用了协方差算子 $C$ 的对称性 $\langle f, C g\rangle = \langle g, C f\rangle$。代入定义 $:\!e^{\alpha\phi(f)}\!: \coloneqq e^{-\frac{1}{2}\alpha^2\langle f, C f\rangle} e^{\alpha\phi(f)}$：
+\begin{align*}
+  \E\bigl[:\!e^{\alpha\phi(f)}\!:\,:\!e^{\beta\phi(g)}\!:\bigr]
+  &= e^{-\frac{1}{2}\alpha^2\langle f,Cf\rangle - \frac{1}{2}\beta^2\langle g,Cg\rangle}
+     \E\bigl[e^{\phi(\alpha f + \beta g)}\bigr] \\
+  &= \exp\bigl(\alpha\beta\langle f, C g\rangle\bigr).
+\end{align*}
+将上式左右两边按 $\alpha, \beta$ 作绝对收敛的幂级数展开（由高斯指数矩有限性，允许逐项交换期望与求和）：
+\[
+  \sum_{m,n=0}^\infty \frac{\alpha^m\beta^n}{m!\,n!}\,
+  \E\bigl[:\!\phi(f)^m\!:\,:\!\phi(g)^n\!:\bigr]
+  = \sum_{k=0}^\infty \frac{\alpha^k\beta^k}{k!}\,\langle f, C g\rangle^k.
+\]
+比较 $\alpha^m\beta^n$ 系数立即证得正交关系：
+\[
+  \E\bigl[:\!\phi(f)^m\!:\,:\!\phi(g)^n\!:\bigr]
+  = \delta_{mn}\, n!\,\langle f, C g\rangle^n.
+\]
+为验证三项递归，记 $c_f \coloneqq \langle f, C f\rangle$，对生成函数 $G(\alpha) \coloneqq :\!e^{\alpha\phi(f)}\!: = e^{\alpha\phi(f) - \frac{1}{2}\alpha^2 c_f}$ 关于 $\alpha$ 求导，得恒等式
+\[
+  \frac{\partial G}{\partial\alpha}
+  = \bigl(\phi(f) - \alpha c_f\bigr) G(\alpha).
+\]
+将 $G(\alpha) = \sum_{n=0}^\infty \frac{\alpha^n}{n!}:\!\phi(f)^n\!:$ 代入左右两端：
+\[
+  \sum_{n=0}^\infty \frac{\alpha^n}{n!}\,:\!\phi(f)^{n+1}\!:
+  = \sum_{n=0}^\infty \frac{\alpha^n}{n!}\,\phi(f):\!\phi(f)^n\!:
+    - \sum_{n=1}^\infty \frac{\alpha^n}{(n - 1)!}\, c_f :\!\phi(f)^{n-1}\!:.
+\]
+比较 $\frac{\alpha^n}{n!}$ 的系数即得 $:\!\phi(f)^{n+1}\!: = \phi(f):\!\phi(f)^n\!: - n\langle f, C f\rangle :\!\phi(f)^{n-1}\!:$（$n \ge 1$，且 $n = 0$ 时退化为 $:\!\phi(f)^1\!: = \phi(f)$）。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch14-4}]
+\begin{enumerate}
+  \item 由定义~\ref{def:ch14-wick} 的显式四次 Wick 多项式配方：
+  \[
+    :\!\phi_\kappa^4(x)\!:
+    = \phi_\kappa(x)^4 - 6 c_\kappa \phi_\kappa(x)^2 + 3 c_\kappa^2
+    = \bigl(\phi_\kappa(x)^2 - 3 c_\kappa\bigr)^2 - 6 c_\kappa^2
+    \ge -6 c_\kappa^2,
+  \]
+  等号在 $\phi_\kappa(x) = \pm\sqrt{3 c_\kappa}$ 处精确取到。乘以 $\frac{\lambda}{4!} = \frac{\lambda}{24}$ 并在 $\Lambda$ 上积分，立得精确确定性下界：
+  \[
+    V_{\Lambda,\kappa}(\phi)
+    \ge -\frac{\lambda}{4}|\Lambda|\, c_\kappa^2.
+  \]
+  在二维中 $c_\kappa = \frac{1}{2\pi}\ln\kappa + O(1)$，故存在常数 $B > 0$ 与 $\kappa_0 \ge 2$，使一切 $\kappa \ge \kappa_0$ 均满足 $V_{\Lambda,\kappa}(\phi) \ge -B(\ln\kappa)^2$。
+  \item 因 $V_\Lambda - V_{\Lambda,\kappa} \in \mathcal{P}_{\le 4}$（次数不超过 $M = 4$ 的 Wiener 混沌），对任意偶数阶矩 $q = 2k \ge 2$，由引理~\ref{lem:ch14-hypercontractivity} 的式~\eqref{eq:ch14-chaos-equiv} 立即给出
+  \[
+    \|V_\Lambda - V_{\Lambda,\kappa}\|_{L^{2k}(\mu_C)}
+    \le (2k - 1)^2 \|V_\Lambda - V_{\Lambda,\kappa}\|_{L^2(\mu_C)}
+    \le C_1 (2k - 1)^2 \kappa^{-\alpha}.
+  \]
+  对给定 $t > 2B(\ln\kappa_0)^2$，选取截断尺度 $\kappa(t) \coloneqq \exp\!\bigl(\sqrt{t/(2B)}\bigr)$，于是 $V_{\Lambda,\kappa(t)} \ge -t/2$。若 $V_\Lambda \le -t$，必有 $|V_\Lambda - V_{\Lambda,\kappa(t)}| \ge t/2$。应用 $2k$ 阶 Markov 不等式：
+  \[
+    \mu_C(V_\Lambda \le -t)
+    \le \left(\frac{2}{t}\|V_\Lambda - V_{\Lambda,\kappa(t)}\|_{L^{2k}}\right)^{2k}
+    \le \left(\frac{2 C_1 (2k)^2}{t}\,\kappa(t)^{-\alpha}\right)^{2k}.
+  \]
+  令 $k = k(t) \coloneqq \left\lfloor \frac{1}{2}\sqrt{\frac{t}{2e C_1}}\,\kappa(t)^{\alpha/2} \right\rfloor$；当 $t \ge t_0$ 足够大时 $k(t) \ge 1$ 且满足 $2 C_1 (2k)^2 t^{-1}\kappa(t)^{-\alpha} \le e^{-1}$，且 $2k(t) \ge c_0\sqrt{t}\exp(c_1\sqrt{t})$（其中 $c_1 \coloneqq \frac{\alpha}{2\sqrt{2B}} > 0$，可取 $c_0 \coloneqq \frac{1}{2}(2e C_1)^{-1/2}$）。由此立得双指数尾界：
+  \[
+    \mu_C(V_\Lambda \le -t)
+    \le e^{-2k(t)}
+    \le \exp\!\left(-c_0\sqrt{t}\,\exp(c_1\sqrt{t})\right),
+    \qquad \forall t \ge t_0.
+  \]
+  对任意 $p \ge 1$，因 $c_0\sqrt{t}\,e^{c_1\sqrt{t}} - pt \to +\infty$（$t \to +\infty$），分层积分
+  \[
+    \int e^{-p V_\Lambda}\,\dd\mu_C
+    = \int_0^\infty \mu_C(e^{-p V_\Lambda} > s)\,\dd s
+    \le e^{p t_0} + p\int_{t_0}^\infty e^{pt}\,\mu_C(V_\Lambda \le -t)\,\dd t
+  \]
+  严格有限，即 $e^{-V_\Lambda} \in L^p(\mu_C)$ 对一切 $p \ge 1$ 成立。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch14-5}]
+\begin{enumerate}
+  \item 在被积函数中形式展开 $e^{-\lambda x^4/24} = \sum_{n=0}^\infty \frac{(-\lambda)^n}{n!\,24^n} x^{4n}$ 并利用标准高斯矩 $\frac{1}{\sqrt{2\pi}}\int_\R x^{4n} e^{-x^2/2}\,\dd x = (4n - 1)!! = \frac{(4n)!}{2^{2n}(2n)!}$，得精确微扰系数：
+  \[
+    c_n = \frac{(-1)^n (4n - 1)!!}{n!\,24^n}
+        = \frac{(-1)^n (4n)!}{n!\,(2n)!\,96^n},
+    \qquad n = 0, 1, 2, \dots.
+  \]
+  应用 Stirling 公式 $m! \sim \sqrt{2\pi m}\,(m/e)^m$ 估算 $|c_n|$：
+  \begin{align*}
+    |c_n|
+    &\sim \frac{\sqrt{8\pi n}\,(4n/e)^{4n}}
+               {\sqrt{2\pi n}\,(n/e)^n \cdot \sqrt{4\pi n}\,(2n/e)^{2n} \cdot 96^n} \\
+    &= \frac{1}{\sqrt{\pi n}}
+       \left(\frac{4^4}{2^2 \cdot 96}\right)^n \left(\frac{n}{e}\right)^n
+     = \frac{1}{\pi\sqrt{2}\,n}\left(\frac{2}{3}\right)^n n!.
+  \end{align*}
+  系数的阶乘增长直接表明形式级数 $\sum c_n\lambda^n$ 的收敛半径为零。
+  \item 将双阶乘改写为 Pochhammer 符号 $(a)_n \coloneqq a(a+1)\cdots(a+n-1)$：
+  \[
+    (4n - 1)!! = 4^{2n}\left(\frac{1}{4}\right)_n\left(\frac{3}{4}\right)_n
+               = 16^n\left(\frac{1}{4}\right)_n\left(\frac{3}{4}\right)_n.
+  \]
+  由此立得标准 Borel 变换系数为
+  \[
+    b_n \coloneqq \frac{c_n}{n!}
+    = \frac{(1/4)_n (3/4)_n}{(1)_n\, n!}\left(-\frac{2}{3}\right)^n.
+  \]
+  由比值检验 $\left|\frac{b_{n+1}}{b_n}\right| = \frac{(n + 1/4)(n + 3/4)}{(n + 1)^2}\cdot\frac{2}{3} \to \frac{2}{3}$，故 $\mathcal{B}(t) = \sum_{n=0}^\infty b_n t^n$ 的收敛半径恰为 $R_B = \frac{3}{2}$，且其和函数精确为 Gauss 超几何函数：
+  \[
+    \mathcal{B}(t)
+    = {}_2F_1\!\left(\frac{1}{4},\, \frac{3}{4};\, 1;\, -\frac{2}{3}t\right).
+  \]
+  由 Euler 超几何积分公式及余元公式 $\Gamma(\frac{1}{4})\Gamma(\frac{3}{4}) = \frac{\pi}{\sin(\pi/4)} = \pi\sqrt{2}$，在 $|t| < \frac{3}{2}$ 上成立
+  \[
+    \mathcal{B}(t)
+    = \frac{1}{\pi\sqrt{2}}\int_0^1 u^{-3/4}(1 - u)^{-1/4}
+      \left(1 + \frac{2}{3} t u\right)^{-3/4}\,\dd u.
+  \]
+  当 $t \in \C \setminus (-\infty, -3/2]$ 时，对一切 $u \in [0, 1]$ 均有 $1 + \frac{2}{3} t u \notin (-\infty, 0]$，取主分支使被积函数关于 $t$ 解析且在任意紧子集上受可积函数 $C u^{-3/4}(1-u)^{-1/4}$ 控制，故此积分将 $\mathcal{B}(t)$ 唯一解析延拓至割平面 $\C\setminus(-\infty, -3/2]$。特别地，在正实轴 $t \ge 0$ 上有 $(1 + \frac{2}{3}tu)^{-3/4} \in (0, 1]$，立即得一致界 $0 < \mathcal{B}(t) \le \mathcal{B}(0) = 1$。
+  \item 令 $F(\lambda) \coloneqq \int_0^\infty e^{-t}\mathcal{B}(\lambda t)\,\dd t$（$\operatorname{Re}\lambda > 0$）。在右半平面 $\operatorname{Re} z \ge 0$ 上，对一切 $u \in [0, 1]$ 有 $\operatorname{Re}(1 + \frac{2}{3} z u) \ge 1$，故 $|\mathcal{B}(z)| \le 1$，$F(\lambda)$ 在 $\operatorname{Re}\lambda > 0$ 解析且 $|F(\lambda)| \le 1$。对 $(1 + \zeta)^{-3/4}$（$\operatorname{Re}\zeta \ge 0$）作带积分余项的 $N$ 阶 Taylor 展开，因 $|1 + \theta\zeta| \ge 1$（$\theta \in [0, 1]$）得余项模不超过 $\frac{(3/4)_N}{N!}|\zeta|^N$；令 $\zeta = \frac{2}{3}\lambda t u$ 代入 $\mathcal{B}(\lambda t)$ 的 Euler 积分并关于 $e^{-t}\,\dd t$ 积分，利用 $\frac{1}{\pi\sqrt{2}}\int_0^1 u^{N-3/4}(1-u)^{-1/4}\,\dd u = \frac{(1/4)_N}{N!}$ 与 $\int_0^\infty t^N e^{-t}\,\dd t = N!$，对一切 $\operatorname{Re}\lambda > 0$ 与 $N \ge 1$ 成立
+  \[
+    \left|F(\lambda) - \sum_{n=0}^{N-1} c_n \lambda^n\right|
+    \le |c_N|\,|\lambda|^N.
+  \]
+  同样地，在 $Z(\lambda)$ 中对 $e^{-w}$（$w = \frac{\lambda x^4}{24},\,\operatorname{Re} w \ge 0$）用余项界 $|e^{-w} - \sum_{n=0}^{N-1}\frac{(-w)^n}{n!}| \le \frac{|w|^N}{N!}$ 积分得完全相同的一致余项界 $|Z(\lambda) - \sum_{n=0}^{N-1} c_n\lambda^n| \le |c_N|\,|\lambda|^N$。从而差函数 $h(\lambda) \coloneqq Z(\lambda) - F(\lambda)$ 在 $\operatorname{Re}\lambda > 0$ 全纯有界且满足 $|h(\lambda)| \le 2|c_N||\lambda|^N \le C(\frac{2}{3}|\lambda|)^N N!$。作变量代换 $\zeta \coloneqq \lambda^{-1}$（$\operatorname{Re}\zeta > 0$）并记 $g(\zeta) \coloneqq h(\zeta^{-1})$，取最优阶 $N = \lfloor \frac{3}{2}|\zeta|\rfloor$ 由 Stirling 估计得 $|g(\zeta)| \le C' e^{-\frac{3}{2}|\zeta|}$。任取 $A > 0$，选 $\eta \in (0, \pi/2)$ 使 $A\sin\eta < \frac{3}{2}$。在角域 $\Sigma_\eta \coloneqq \{\zeta : |\arg(\zeta - 1)| \le \frac{\pi}{2} - \eta\}$ 的两条边界射线上，$|e^{A(\zeta - 1)} g(\zeta)| \le C' e^{A\sin\eta} e^{(A\sin\eta - 3/2)|\zeta|} \le C' e^{3/2}$ 一致有界，且域内增长阶不超过 $1 < \frac{\pi}{\pi - 2\eta}$。由 Phragm\'en--Lindel\"of 原理得 $|e^{A(\zeta - 1)} g(\zeta)| \le C' e^{3/2}$ 在 $\Sigma_\eta$ 内恒成立；特别对任意实数 $x > 1$ 有 $|g(x)| \le C' e^{3/2 - A(x - 1)}$。令 $A \to +\infty$ 得 $g(x) = 0$（$\forall x > 1$），由解析延拓唯一性即证 $Z(\lambda) = \int_0^\infty e^{-t}\mathcal{B}(\lambda t)\,\dd t$ 对一切 $\operatorname{Re}\lambda > 0$ 成立。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch14-6}]
+在二维单位间距周期格点 $\Lambda = \{0,\dots,L-1\}^2$ 上，格点作用量与梯度分别为
+\[
+  S[\phi] = \sum_{x\in\Lambda}\!\left[\frac{1}{2}\sum_{\mu=1}^2 (\phi_{x+\hat{\mu}} - \phi_x)^2
+    + \frac{1}{2}m_{\mathrm{b}}^2 \phi_x^2 + \frac{\lambda}{24}\phi_x^4\right],
+  \quad
+  \frac{\partial S}{\partial\phi_x} = -\Delta_{\mathrm{lat}}\phi_x + m_{\mathrm{b}}^2\phi_x + \frac{\lambda}{6}\phi_x^3.
+\]
+引入独立标准正态辅助动量 $\pi_x$，构造 Hamilton 量 $H(\phi,\pi) = S[\phi] + \frac{1}{2}\sum_x \pi_x^2$。每条 HMC 轨迹以时间对称、保相空间体积的蛙跳（leapfrog）辛格式推进 $n_{\mathrm{leap}} = 5$ 步（步长 $\varepsilon = 0.20$），再以 Metropolis 概率 $\min(1, e^{-\Delta H})$ 接收或拒绝，严格保证细致平衡。对自由场（$L = 10,\,m_0^2 = 1.0$），格点单圈蝌蚪值为 $G_0(0) = \frac{1}{L^2}\sum_k (\hat{k}^2 + m_0^2)^{-1} \approx 0.25407$，单圈质量偏移预言为 $\delta m^2 = \frac{\lambda}{2}G_0(0) \approx 0.15244$（计入两圈仙人掌与日落修正后裸作用量理论值为 $1.1399$，而 Wick 抵消后仅余微小日落修正 $-0.0043$，理论值 $0.9957$）。以下并行 48 链采样程序在 4 秒内完成全部验证：
+\begin{pythoncode}
+import numpy as np
+
+def run_hmc_2d(L, m2_b, lam, n_ch=48, n_th=150, n_ms=700,
+               eps=0.20, n_lp=5, seed=42):
+    rng = np.random.default_rng(seed)
+    phi = rng.normal(0.0, 0.3, size=(n_ch, L, L))
+
+    def grad_S(x):
+        lap = (
+            np.roll(x, 1, axis=1) + np.roll(x, -1, axis=1)
+            + np.roll(x, 1, axis=2) + np.roll(x, -1, axis=2)
+            - 4.0 * x
+        )
+        return -lap + m2_b * x + (lam / 6.0) * x**3
+
+    def action(x):
+        dx = np.roll(x, -1, axis=1) - x
+        dy = np.roll(x, -1, axis=2) - x
+        kin = 0.5 * (dx**2 + dy**2)
+        pot = 0.5 * m2_b * x**2 + (lam / 24.0) * x**4
+        return np.sum(kin + pot, axis=(1, 2))
+
+    acc_cnt = 0
+    chi_sum = np.zeros(n_ch)
+    for step in range(n_th + n_ms):
+        p = rng.normal(0.0, 1.0, size=phi.shape)
+        H0 = action(phi) + 0.5 * np.sum(p**2, axis=(1, 2))
+        q = phi.copy()
+        pr = p - 0.5 * eps * grad_S(q)
+        for j in range(n_lp):
+            q = q + eps * pr
+            if j < n_lp - 1:
+                pr = pr - eps * grad_S(q)
+        pr = pr - 0.5 * eps * grad_S(q)
+        H1 = action(q) + 0.5 * np.sum(pr**2, axis=(1, 2))
+        acc = np.log(rng.random(n_ch)) < -(H1 - H0)
+        phi[acc] = q[acc]
+        if step >= n_th:
+            acc_cnt += int(np.sum(acc))
+            s0 = np.sum(phi, axis=(1, 2))
+            chi_sum += (s0**2) / (L * L)
+
+    c_chi = chi_sum / n_ms
+    chi_m = float(np.mean(c_chi))
+    chi_se = float(np.std(c_chi, ddof=1) / np.sqrt(n_ch))
+    return 1.0 / chi_m, chi_se / (chi_m**2), acc_cnt / (n_ms * n_ch)
+
+L, m0_sq, lam = 10, 1.0, 1.2
+n = np.arange(L)
+kh2 = 4.0 * np.sin(np.pi * n / L) ** 2
+G0 = float(np.mean(1.0 / (kh2[:, None] + kh2[None, :] + m0_sq)))
+dm2 = 0.5 * lam * G0
+
+m2_free, se_f, acc_f = run_hmc_2d(L, m0_sq, 0.0, seed=101)
+m2_bare, se_b, acc_b = run_hmc_2d(L, m0_sq, lam, seed=102)
+m2_wick, se_w, acc_w = run_hmc_2d(L, m0_sq - dm2, lam, seed=103)
+
+assert 0.80 < acc_f < 0.99 and 0.80 < acc_b < 0.99 and 0.80 < acc_w < 0.99
+assert abs(m2_free - m0_sq) < 3.0 * se_f
+assert abs((m2_bare - m0_sq) - dm2) < 0.03
+assert abs(m2_wick - m0_sq) < 0.035
+assert (m2_bare - m2_wick) > 0.12
+\end{pythoncode}
+程序给出 $m_{\mathrm{eff,free}}^2 \approx 0.994 \pm 0.011$、裸作用量 $m_{\mathrm{eff,bare}}^2 \approx 1.137 \pm 0.012$（实测质量偏移 $+0.137$ 与单圈预言 $+0.152$ 及两圈预言 $+0.140$ 高度一致）、Wick 抵消后 $m_{\mathrm{eff,wick}}^2 \approx 0.973 \pm 0.011$，三组 HMC 接收率均约 $87\%$，直观印证了二维 $\phi^4_2$ 中单圈质量偏移与 Wick 正规序抵消机制。
+\end{solution}

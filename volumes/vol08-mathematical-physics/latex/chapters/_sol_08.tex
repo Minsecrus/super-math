@@ -1,0 +1,246 @@
+% ============================================================================
+% 第 8 章习题全解
+% ============================================================================
+\section*{第~8 章\texorpdfstring{\quad}{ }量子散射理论：波算子、S-矩阵与半经典渐近}
+
+\begin{solution}[\ref{ex:ch8-1}]
+记阱内波数 $q \coloneqq \sqrt{k^2 + V_0}$（在 $\C_+$ 内取满足 $q(0) = \sqrt{V_0} > 0$ 的主支；对最终 $f_0(k)$ 而言仅依赖 $q^2$，故在全复平面解析）。在 $[0,a]$ 上，满足 $\varphi_0(k,0)=0,\,\varphi_0'(k,0)=1$ 的正则解为 $\varphi_0(k,r) = \frac{\sin(qr)}{q}$；在 $[a,\infty)$ 上，外行 Jost 解为 $f_0(k,r) = e^{ikr}$。由于 Wronskian 与 $r$ 无关且解在 $r=a$ 处 $C^1$ 连续，直接在 $r=a$ 处计算式~\eqref{eq:ch8-jost-fn} 即得精确 Jost 函数：
+\[
+  f_0(k)
+  = W\bigl(f_0(k,\cdot), \varphi_0(k,\cdot)\bigr)\big|_{r=a}
+  = e^{ika}\Bigl(\cos(qa) - \frac{ik}{q}\sin(qa)\Bigr).
+\]
+由此得 $s$-波散射矩阵：
+\[
+  S_0(k) = \frac{f_0(-k)}{f_0(k)}
+  = e^{-2ika}\,\frac{\cos(qa) + \frac{ik}{q}\sin(qa)}{\cos(qa) - \frac{ik}{q}\sin(qa)}
+  = e^{2i\delta_0(k)}.
+\]
+对实波数 $k > 0$，比较辐角得精确相移方程：
+\[
+  \tan\bigl(ka + \delta_0(k)\bigr) = \frac{k}{q}\tan(qa),
+  \qquad\text{即}\qquad
+  q\cot(qa) = k\cot\bigl(ka + \delta_0(k)\bigr),
+\]
+其中 $\delta_0(k)$ 取从 $\lim_{k\to\infty}\delta_0(k) = 0$ 出发的连续支。
+
+在物理上半平面 $\operatorname{Im} k > 0$ 中，$S_0(k)$ 的极点即 $f_0(k) = 0$ 的零点。因自伴算子束缚态能量 $E = k^2 < 0$，设 $k = i\kappa$（$\kappa > 0$），则 $q = \sqrt{V_0 - \kappa^2}$ 须为正实数（若 $\kappa \ge \sqrt{V_0}$ 则 $q = i\beta$ 使 $\cosh(\beta a) + \frac{\kappa}{\beta}\sinh(\beta a) > 0$ 无解）。代入 $f_0(i\kappa)=0$ 得束缚态超越方程：
+\[
+  q\cot(qa) = -\kappa = -\sqrt{V_0 - q^2},
+  \qquad 0 < qa < \sqrt{V_0}\,a.
+\]
+记 $X \coloneqq \sqrt{V_0}\,a$。函数 $y = -x\cot x$ 在每个区间 $\bigl((m-\frac{1}{2})\pi, m\pi\bigr)$（$m\ge 1$）上由 $0$ 严格单调增至 $+\infty$，而圆弧 $y = \sqrt{X^2 - x^2}$ 单调递减至 $0$。因此当 $(n_0 - \frac{1}{2})\pi < X < (n_0 + \frac{1}{2})\pi$（$n_0\in\N_0$）时，方程恰有 $n_0$ 个实根（即 $n_0$ 个束缚态）。
+
+验证 Levinson 定理：固定 $k > 0$，记 $f_0(k) = e^{ika} g(k)$，其中 $g(k) = \cos(qa) - i\frac{k}{q}\sin(qa)$，且 $\delta_0(k) = -\arg f_0(k) = -ka - \arg g(k)$。考察参数 $k$ 从 $+\infty$ 连续降至 $0^+$ 时复向量 $f_0(k)$ 的辐角变化：
+\begin{enumerate}[leftmargin=1.8em]
+  \item 在 $k\to +\infty$ 时，$q = k + \frac{V_0}{2k} + O(k^{-3})$，故 $f_0(k) = 1 + \frac{i V_0 a}{2k} + O(k^{-2}) \to 1$，取 $\arg f_0(\infty) = 0$。
+  \item 令 $\theta(k) \coloneqq qa \in (X, \infty)$。注意到 $g(k)$ 穿越虚轴当且仅当 $\cos(qa) = 0$（此时 $\operatorname{Im} g(k) = -\frac{k}{q}\sin(qa)$）；穿越实轴当且仅当 $\sin(qa) = 0$。因 $\tan(ka+\delta_0) = \frac{k}{q}\tan(qa)$ 且在 $k\to\infty$ 时 $qa - (ka+\delta_0) \to 0$，又 $k/q \in (0, 1)$，故在每个使 $\cos(qa)=0$ 的点处 $\tan(ka+\delta_0)$ 同步发散，使差值 $qa - (ka + \delta_0(k))$ 对一切 $k > 0$ 恒严格保持在 $(-\frac{\pi}{2}, \frac{\pi}{2})$ 内而绝不跨越任何 $\frac{\pi}{2} + m\pi$ 支点。
+  \item 当 $(n_0 - \frac{1}{2})\pi < X < (n_0 + \frac{1}{2})\pi$ 时，$k\to 0^+$ 时 $\frac{k}{q}\tan(qa) \to 0$，而 $qa \to X$ 落入 $\bigl((n_0-\frac{1}{2})\pi, (n_0+\frac{1}{2})\pi\bigr)$，因此同支连续极限迫使 $0 + \delta_0(0^+) = n_0\pi$，即 $\delta_0(0) - \delta_0(\infty) = \pi n_0$。
+  \item 当处于临界点 $X = (m + \frac{1}{2})\pi$（$m\in\N_0$）时，恰有 $n_0 = m$ 个严格负能束缚态，而在 $k\to 0^+$ 时 $\cos(qa) = \cos\bigl(X + \frac{k^2 a}{2\sqrt{V_0}} + \cdots\bigr) = O(k^2)$，同时 $-\frac{ik}{q}\sin(qa) = (-1)^{m+1} i\frac{k}{\sqrt{V_0}} + O(k^3)$，故 $f_0(k) = (-1)^{m+1} i\frac{k}{\sqrt{V_0}} + O(k^2)$ 在原点有一阶零点，且 $\tan(ka + \delta_0(k)) = \frac{k}{q}\tan(qa) \sim \frac{k}{\sqrt{V_0}}\cdot\frac{2\sqrt{V_0}}{-k^2 a} \to -\infty$，由此 $ka + \delta_0(k) \to (m + \frac{1}{2})\pi$，精确验证 $\delta_0(0) - \delta_0(\infty) = \pi(n_0 + \frac{1}{2})$。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch8-2}]
+对高斯初态 $\phi(x) = e^{-|x|^2/2} \in \Sch(\R^3)$，其 Fourier 变换 $\widehat{\phi}(\xi) = (2\pi)^{-3/2}\int_{\R^3} e^{-ix\cdot\xi} e^{-|x|^2/2}\,\dd x = e^{-|\xi|^2/2}$。在动量表象中自由演化为 $\widehat{\psi}(\xi, t) = e^{-it|\xi|^2} e^{-|\xi|^2/2} = e^{-(1+2it)|\xi|^2/2}$。作高斯逆变换即得显式自由演化波包：
+\[
+  \psi(x, t) \coloneqq \bigl(e^{-itH_0}\phi\bigr)(x)
+  = (1 + 2it)^{-3/2}\exp\!\left(-\frac{|x|^2}{2(1 + 2it)}\right).
+\]
+直接求导可验 $i\partial_t\psi = \bigl(\frac{3}{1+2it} - \frac{|x|^2}{(1+2it)^2}\bigr)\psi = -\Delta\psi$。取模平方得
+\[
+  |\psi(x, t)|^2
+  = (1 + 4t^2)^{-3/2}\exp\!\left(-\frac{|x|^2}{1 + 4t^2}\right).
+\]
+下面精确计算库仑权范数平方：作伸缩替换 $y = x / \sqrt{1 + 4t^2}$（$\dd^3 x = (1 + 4t^2)^{3/2}\dd^3 y$），得
+\[
+  \int_{\R^3} \frac{|\psi(x,t)|^2}{|x|^2}\,\dd^3 x
+  = \frac{1}{1 + 4t^2}\int_{\R^3} \frac{e^{-|y|^2}}{|y|^2}\,\dd^3 y
+  = \frac{4\pi}{1 + 4t^2}\int_0^\infty e^{-r^2}\,\dd r
+  = \frac{2\pi^{3/2}}{1 + 4t^2}.
+\]
+对尾区 $|x|\ge R_0$，由于 $r_0(t) \coloneqq R_0/\sqrt{1+4t^2} \to 0$（$|t|\to\infty$），外区积分满足
+\[
+  \int_{|x|\ge R_0} |V(x)\psi(x,t)|^2\,\dd^3 x
+  = \frac{4\pi\gamma^2}{1 + 4t^2}\int_{r_0(t)}^\infty e^{-r^2}\,\dd r
+  \sim \frac{2\pi^{3/2}\gamma^2}{4t^2}.
+\]
+于是 $\|V e^{-itH_0}\phi\|_{L^2(\R^3)} \ge \|V\mathbf{1}_{|x|\ge R_0}\psi(\cdot,t)\|_{L^2} \sim \frac{|\gamma|\,(2\pi^{3/2})^{1/2}}{2|t|}$。因 $\int_1^T t^{-1}\,\dd t = \ln T \to +\infty$，Cook 积分 $\int_1^\infty \|V e^{-itH_0}\phi\|_{L^2}\,\dd t$ 呈对数发散。
+
+更一般地，对任意非零 $\phi\in\Sch(\R^3)$ 与幂律衰减尾 $V(x) \sim \gamma |x|^{-\alpha}$（$\alpha > 0$），自由波包满足大时间渐近表示 $\psi(x,t) \sim (2it)^{-3/2}\widehat{\phi}(x/(2t)) e^{i|x|^2/(4t)}$（群速度分布 $x\approx 2\xi t$），作变量代换 $\xi = x/(2t)$ 得
+\[
+  \bigl\||x|^{-\alpha} e^{-itH_0}\phi\bigr\|_{L^2(\R^3)}
+  \sim \frac{1}{(2|t|)^\alpha}\left(\int_{\R^3}\frac{|\widehat{\phi}(\xi)|^2}{|\xi|^{2\alpha}}\,\dd^3\xi\right)^{1/2}
+  = C_{\phi,\alpha}\,|t|^{-\alpha}.
+\]
+函数 $|t|^{-\alpha}$ 在 $[1,\infty)$ 上 Lebesgue 可积当且仅当 $\alpha > 1$。这正是短程势（$\alpha > 1$）与临界库仑长程势（$\alpha = 1$）的分水岭：在 $\alpha \le 1$ 时沿经典自由逃逸轨线积累的势能相位 $\int^t V(2|\xi|s)\,\dd s$ 发散，普通波算子不复存在，必须引入 Dollard 修正相位（定理~\ref{thm:ch8-cook-dollard}）。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch8-3}]
+在能量壳 $L^2(\mathbb{S}^2)$ 上，由 $S(E) = I + \frac{ik}{2\pi}F(E)$（其中 $(F(E)h)(\omega') = \int_{\mathbb{S}^2} f(k\omega', k\omega) h(\omega)\,\dd\omega$）与幺正性 $S(E)^*S(E) = I$，展开得
+\[
+  I = \Bigl(I - \frac{ik}{2\pi}F(E)^*\Bigr)\Bigl(I + \frac{ik}{2\pi}F(E)\Bigr)
+    = I + \frac{ik}{2\pi}\bigl(F(E) - F(E)^*\bigr) + \frac{k^2}{4\pi^2}F(E)^*F(E).
+\]
+移项并同乘 $\frac{\pi}{k}$ 即得算子恒等式 $\frac{1}{2i}(F(E) - F(E)^*) = \frac{k}{4\pi} F(E)^* F(E)$。将其写成积分核（记 $F^*(E)$ 的核为 $\overline{f(k\omega, k\omega')}$），立得\term{广义光学定理}：
+\[
+  \frac{f(k\omega', k\omega) - \overline{f(k\omega, k\omega')}}{2i}
+  = \frac{k}{4\pi}\int_{\mathbb{S}^2}\overline{f(k\theta, k\omega')}\,f(k\theta, k\omega)\,\dd\theta.
+\]
+令 $\omega' = \omega = \hat{k}$（前向散射），左端化为 $\operatorname{Im} f(k, k)$，右端为 $\frac{k}{4\pi}\sigma_{\mathrm{tot}}(k)$，由此证得标准光学定理 $\sigma_{\mathrm{tot}}(k) = \frac{4\pi}{k}\operatorname{Im} f(k, k)$。
+
+现将势替换作 $g V$（$g\in\R$），对 Lippmann--Schwinger 方程 $\psi_k^+ = \phi_k - g G_0^+(k) V \psi_k^+$（其中 $\phi_k(x) = e^{ik\cdot x}$，$G_0^+(k) = (-\Delta - k^2 - i0)^{-1}$）作 Neumann 展开 $\psi_k^+ = \phi_k - g G_0^+(k) V \phi_k + O(g^2)$，代入式~\eqref{eq:ch8-amp} 得散射振幅幂级数 $f(k',k) = g f^{(1)}(k',k) + g^2 f^{(2)}(k',k) + O(g^3)$：
+\begin{align*}
+  f^{(1)}(k', k) &= -\frac{1}{4\pi}\int_{\R^3} e^{-i(k'-k)\cdot y} V(y)\,\dd y = -\frac{1}{4\pi}\widehat{V}(k' - k), \\
+  f^{(2)}(k', k) &= \frac{1}{4\pi}\int_{\R^3} e^{-ik'\cdot x} V(x) \bigl(G_0^+(k) V\phi_k\bigr)(x)\,\dd x.
+\end{align*}
+因 $V$ 为实值函数，前向一阶振幅 $f^{(1)}(k, k) = -\frac{1}{4\pi}\int_{\R^3} V(y)\,\dd y \in \R$ 恒为实数，故 $\operatorname{Im} f^{(1)}(k, k) = 0$。若仅保留一阶 Born 近似，光学定理左端 $\sigma_{\mathrm{tot}}^{\mathrm{Born}} = g^2\int_{\mathbb{S}^2}|f^{(1)}|^2\,\dd\omega > 0$（对 $V\not\equiv 0$）而右端为零，故一阶近似单独违背精确幺正性。
+
+按耦合常数 $g$ 展开光学定理至 $O(g^2)$ 阶，微扰幺正性要求 $\operatorname{Im} f^{(2)}(k, k) = \frac{k}{4\pi}\int_{\mathbb{S}^2}|f^{(1)}(k\omega, k)|^2\,\dd\omega$。直接借 Parseval 等式在动量空间计算 $f^{(2)}(k, k)$：记 $\eta(y) \coloneqq V(y)e^{ik\cdot y}$，其 Fourier 变换为 $\widehat{\eta}(q) = \widehat{V}(q - k)$，且 $\widehat{G_0^+(k)\eta}(q) = \frac{\widehat{V}(q-k)}{q^2 - k^2 - i0}$。从而
+\[
+  f^{(2)}(k, k)
+  = \frac{1}{4\pi}\int_{\R^3} \frac{\overline{\widehat{V}(q-k)}\,\widehat{V}(q-k)}{q^2 - k^2 - i0}\,\frac{\dd^3 q}{(2\pi)^3}
+  = \frac{1}{32\pi^4}\int_{\R^3} \frac{|\widehat{V}(q-k)|^2}{q^2 - k^2 - i0}\,\dd^3 q.
+\]
+应用 Sokhotski--Plemelj 公式 $\operatorname{Im}\frac{1}{q^2 - k^2 - i0} = \pi\delta(q^2 - k^2) = \frac{\pi}{2k}\delta(|q| - k)$，并在球坐标 $q = r\omega$ 中完成径向积分：
+\begin{align*}
+  \operatorname{Im} f^{(2)}(k, k)
+  &= \frac{1}{32\pi^4}\int_0^\infty r^2\,\dd r \int_{\mathbb{S}^2}\dd\omega\,|\widehat{V}(r\omega - k)|^2\,\frac{\pi}{2k}\delta(r - k) \\
+  &= \frac{k}{64\pi^3}\int_{\mathbb{S}^2} |\widehat{V}(k\omega - k)|^2\,\dd\omega
+   = \frac{k}{4\pi}\int_{\mathbb{S}^2} \left|-\frac{\widehat{V}(k\omega - k)}{4\pi}\right|^2 \dd\omega \\
+  &= \frac{k}{4\pi}\int_{\mathbb{S}^2} |f^{(1)}(k\omega, k)|^2\,\dd\omega.
+\end{align*}
+微扰幺正性在 $O(g^2)$ 阶精确成立。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch8-4}]
+先证对任意 $R > 0$，算子 $\chi_R(H - i)^{-1}$ 为紧算子。由 $V$ 相对 $H_0 = -\Delta$ 有界且相对界小于 $1$，根据第~7 章 Kato--Rellich 定理，$\operatorname{Dom}(H) = \operatorname{Dom}(H_0) = H^2(\R^d)$，由闭图像定理知 $(H_0 + I)(H - i)^{-1} \in \mathcal{B}(L^2(\R^d))$ 有界。分解写作
+\[
+  \chi_R (H - i)^{-1} = \bigl[\chi_R (H_0 + I)^{-1}\bigr]\bigl[(H_0 + I)(H - i)^{-1}\bigr],
+\]
+只需证 $T_R \coloneqq \chi_R (H_0 + I)^{-1}$ 为紧算子。取平滑截断 $\eta \in C_c^\infty(\R^d)$ 满足 $\eta \equiv 1$ 于 $B_R(0)$ 且 $\supp\eta \subset B_{2R}(0)$，则 $\chi_R(H_0+I)^{-1} = \chi_R \bigl[\eta(H_0+I)^{-1}\bigr]$。映射 $u \mapsto \eta(H_0+I)^{-1} u$ 从 $L^2(\R^d)$ 连续映入 $H^2(B_{2R}(0))$（甚至 $H^1_0(B_{2R}(0))$），而由 Rellich--Kondrachov 定理，$H^1_0(B_{2R}(0)) \hookrightarrow L^2(B_{2R}(0))$ 是紧嵌入（亦可直接用截断核在 Fourier 空间的 Hilbert--Schmidt 算子范数逼近验证：取 $g_M(\xi) \coloneqq (|\xi|^2+1)^{-1}\mathbf{1}_{|\xi|\le M}$，则 $\chi_R g_M(-i\nabla)$ 的核为 $(2\pi)^{-d/2}\chi_R(x)\check{g}_M(x-y) \in L^2(\R^d\times\R^d)$ 故为紧算子，且 $\|\chi_R(H_0+I)^{-1} - \chi_R g_M(-i\nabla)\| \le (M^2+1)^{-1} \to 0$）。由此知 $T_R$ 与 $\chi_R(H-i)^{-1}$ 均紧。
+
+现令 $K_n \coloneqq \chi_n$（$n\in\N$）。每个 $K_n$ 均有界且 $H$-相对紧，又对任意 $f\in L^2(\R^d)$ 由控制收敛定理有 $\|(I - \chi_n)f\|_{L^2}^2 = \int_{|x|>n}|f|^2\,\dd x \to 0$，即 $K_n \xrightarrow{\mathrm{s}} I$。直接应用定理~\ref{thm:ch8-rage} 的式~\eqref{eq:ch8-rage-c}，对任意 $\psi\in\cH_{\mathrm{c}}(H)$ 与任意 $R > 0$（取整数 $n \ge R$，有 $\|\chi_R\cdot\|\le\|\chi_n\cdot\|$），立得
+\[
+  \lim_{T\to\infty}\frac{1}{T}\int_0^T \|\chi_R e^{-itH}\psi\|_{L^2}^2\,\dd t = 0.
+\]
+
+进一步，若 $\psi \in \cH_{\mathrm{ac}}(H)$，则对任意 $\phi\in L^2(\R^d)$，谱测度 $\dd\mu_{\phi,\psi}(\lambda)$ 关于 Lebesgue 测度绝对连续，可写为 $h_{\phi,\psi}(\lambda)\,\dd\lambda$（$h_{\phi,\psi}\in L^1(\R)$）。由 Riemann--Lebesgue 引理，
+\[
+  \langle\phi, e^{-itH}\psi\rangle = \int_\R e^{-it\lambda} h_{\phi,\psi}(\lambda)\,\dd\lambda
+  \xrightarrow{|t|\to\infty} 0,
+\]
+即 $e^{-itH}\psi \rightharpoonup 0$（$|t|\to\infty$）。先设 $\psi \in \operatorname{Dom}(H)\cap\cH_{\mathrm{ac}}(H)$，则 $(H-i)\psi \in \cH_{\mathrm{ac}}(H)$，从而 $e^{-itH}(H-i)\psi \rightharpoonup 0$。因为紧算子将弱收敛序列映为强收敛序列，立得
+\[
+  \|\chi_R e^{-itH}\psi\|_{L^2}
+  = \bigl\|\chi_R(H-i)^{-1}\,e^{-itH}(H-i)\psi\bigr\|_{L^2}
+  \xrightarrow{|t|\to\infty} 0.
+\]
+最后，因 $\operatorname{Dom}(H)\cap\cH_{\mathrm{ac}}(H)$ 在 $\cH_{\mathrm{ac}}(H)$ 中稠密且 $\|\chi_R e^{-itH}\| \le 1$ 一致有界，标准的 $\varepsilon/3$ 逼近立得对全体 $\psi\in\cH_{\mathrm{ac}}(H)$ 均有 $\lim_{|t|\to\infty}\|\chi_R e^{-itH}\psi\|_{L^2} = 0$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch8-5}]
+(1) 将波包拆为入射项 $\psi_{\mathrm{in}}(r,t) \coloneqq \int_0^\infty A(k) e^{i\Phi_{\mathrm{in}}(k)}\,\dd k$ 与出射项 $-\psi_{\mathrm{out}}(r,t) \coloneqq -\int_0^\infty A(k) e^{i\Phi_{\mathrm{out}}(k)}\,\dd k$，其中实相位函数分别为
+\[
+  \Phi_{\mathrm{in}}(k) \coloneqq -kr - \frac{E(k)t}{\hbar},
+  \qquad
+  \Phi_{\mathrm{out}}(k) \coloneqq kr + 2\delta(E(k)) - \frac{E(k)t}{\hbar}.
+\]
+设振幅 $A(k) \ge 0$ 尖锐集中在 $k_0 > 0$（能量 $E_0 = \frac{\hbar^2 k_0^2}{2m}$，经典群速度 $v \coloneqq \frac{1}{\hbar}\frac{\dd E}{\dd k}\big|_{k_0} = \frac{\hbar k_0}{m} > 0$）。波包峰值沿驻相条件 $\frac{\partial\Phi}{\partial k}\big|_{k_0} = 0$ 传播：
+\begin{align*}
+  \frac{\partial\Phi_{\mathrm{in}}}{\partial k}\Big|_{k_0} = 0
+  &\implies r_{\mathrm{in}}(t) = -v t \quad (t < 0 \text{ 入射，于 } t_{\mathrm{in}}=0 \text{ 达原点}), \\
+  \frac{\partial\Phi_{\mathrm{out}}}{\partial k}\Big|_{k_0} = 0
+  &\implies r_{\mathrm{out}}(t) = v\bigl(t - 2\hbar\delta'(E_0)\bigr).
+\end{align*}
+因此出射波包峰值离开原点的时刻比自由反射波包（$\delta\equiv 0$ 时在 $t=0$ 离开）推迟了
+\[
+  \tau(E_0) = 2\hbar\frac{\dd\delta}{\dd E}(E_0)
+  = -i\hbar\,e^{-2i\delta(E_0)}\frac{\dd}{\dd E}\bigl(e^{2i\delta(E_0)}\bigr)
+  = -i\hbar\,S(E_0)^* S'(E_0),
+\]
+此即 Eisenbud--Wigner 散射时间延迟公式。
+
+(2) 在孤立 Breit--Wigner 共振（式~\eqref{eq:ch8-bw}）附近，相移写作 $\delta(E) = \delta_{\mathrm{bg}} + \arctan\frac{\Gamma/2}{E_r - E}$（其中背景相移缓慢变化，令 $\delta_{\mathrm{bg}}' \approx 0$）。直接微分得
+\[
+  \frac{\dd\delta}{\dd E}(E) = \frac{\Gamma/2}{(E - E_r)^2 + (\Gamma/2)^2} > 0,
+  \qquad
+  \tau(E) = \frac{\hbar\Gamma}{(E - E_r)^2 + (\Gamma/2)^2}.
+\]
+在共振中心 $E = E_r$ 处取得极大正延迟 $\tau(E_r) = \frac{4\hbar}{\Gamma}$，正比于准稳态寿命 $\hbar/\Gamma$，物理上反映粒子被势垒暂时俘获滞留。
+
+(3) 设 $u_k(r)$ 为方程 $-u_k'' + \frac{2m}{\hbar^2}V(r) u_k = k^2 u_k$ 满足 $u_k(0) = 0$ 且在外部 $r \ge a$ 归一为 $u_k(r) = \sin(kr + \delta(k))$ 的实解。将方程关于 $k$ 求导得 $-(\partial_k u_k)'' + \frac{2m}{\hbar^2}V(\partial_k u_k) = k^2(\partial_k u_k) + 2k u_k$。此式乘以 $u_k$ 减去原方程乘以 $\partial_k u_k$，在 $[0, a]$ 上积分并利用 $u_k(0)=\partial_k u_k(0)=0$，得精确 Wronskian 恒等式：
+\[
+  \bigl[u_k'(\partial_k u_k) - u_k(\partial_k u_k)'\bigr]\big|_{r=a}
+  = 2k\int_0^a u_k(r)^2\,\dd r \ge 0.
+\]
+在 $r=a$ 处代入 $u_k(a) = \sin(ka+\delta)$、$u_k'(a) = k\cos(ka+\delta)$、$\partial_k u_k(a) = (a+\delta'(k))\cos(ka+\delta)$ 及 $(\partial_k u_k)'(a) = \cos(ka+\delta) - k(a+\delta'(k))\sin(ka+\delta)$，左端精确化简为
+\[
+  k\bigl(a + \delta'(k)\bigr) - \frac{1}{2}\sin\bigl(2(ka+\delta)\bigr)
+  = 2k\int_0^a u_k(r)^2\,\dd r \ge 0.
+\]
+移项并用 $|\sin(2(ka+\delta))| \le 1$，得 $\delta'(k) \ge -a - \frac{1}{2k}$。最后由链式法则 $\tau(E) = 2\hbar\frac{\dd\delta}{\dd k}\frac{\dd k}{\dd E} = \frac{2}{v}\delta'(k)$，立得 Wigner 因果下界：
+\[
+  \tau(E) \ge -\frac{2a + k^{-1}}{v}.
+\]
+该不等式表明：尽管窄共振处的正时间延迟 $\tau$ 可任意大，负时间提前受因果律与势场直径 $2a$（加上波长不确定度 $k^{-1}$）严格约束。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch8-6}]
+对径向 $s$-波方程 $-u'' + V(r)u = k^2 u$（$u(0)=0$），作参数变易 $u(r) = A(r)\sin(kr + \delta(r))$、$u'(r) = k A(r)\cos(kr + \delta(r))$，消去 $A'(r)$ 立得一阶非奇异 Calogero 变相方程：
+\[
+  \delta'(r) = -\frac{V(r)}{k}\sin^2\bigl(kr + \delta(r)\bigr),
+  \qquad \delta(0) = 0.
+\]
+尽管 Yukawa 势 $V(r) = g e^{-\mu r}/r$ 在原点具 $r^{-1}$ 奇性，但因 $\sin^2(kr+\delta(r)) = O(r^2)$，右端在 $r\to 0^+$ 为 $O(r)$ 光滑有界，且当 $r\to\infty$ 时 $\delta(r)$ 指数收敛至连续精确相移 $\delta_0(k)$。同时通过 $r_0 = 10^{-6}$ 处的 Frobenius 级数 $u(r) = r + \frac{g}{2}r^2 + O(r^3)$ 直接积分二阶 Schr\"odinger 方程作独立交叉检验，完整程序如下：
+
+\begin{pythoncode}
+import numpy as np
+from scipy.integrate import solve_ivp
+
+g, mu = -1.5, 1.0
+
+def phase_calogero(k, rmax=25.0):
+    def rhs(r, y):
+        if r < 1e-12:
+            return [0.0]
+        V = g * np.exp(-mu * r) / r
+        s = np.sin(k * r + y[0])
+        return [-(V / k) * s * s]
+    sol = solve_ivp(rhs, (0.0, rmax), [0.0], method="DOP853",
+                    rtol=1e-10, atol=1e-12)
+    return float(sol.y[0, -1])
+
+def phase_schrodinger(k, rmax=25.0):
+    r0 = 1e-6
+    y0 = [r0 + 0.5 * g * r0 * r0, 1.0 + g * r0]
+    def rhs(r, y):
+        V = g * np.exp(-mu * r) / r
+        return [y[1], (V - k * k) * y[0]]
+    sol = solve_ivp(rhs, (r0, rmax), y0, method="DOP853",
+                    rtol=1e-10, atol=1e-12)
+    uR, upR = sol.y[0, -1], sol.y[1, -1]
+    phi = np.arctan2(k * uR, upR)
+    return float((phi - k * rmax + 0.5 * np.pi) % np.pi - 0.5 * np.pi)
+
+def phase_born(k):
+    return -(g / (4.0 * k)) * np.log(1.0 + 4.0 * k * k / (mu * mu))
+
+ks = [0.5, 1.0, 2.0, 5.0, 10.0, 20.0]
+rel_errs = []
+for k in ks:
+    d_vp = phase_calogero(k)
+    d_sc = phase_schrodinger(k)
+    d_bn = phase_born(k)
+    diff = abs(((d_vp - d_sc + 0.5 * np.pi) % np.pi) - 0.5 * np.pi)
+    assert diff < 1e-6
+    rel = abs(d_vp - d_bn) / abs(d_vp)
+    rel_errs.append(rel)
+
+# 验证低能误差显著、高频误差单调递减且在 $k=20$ 处低于 0.01
+assert rel_errs[0] > 0.10
+assert all(rel_errs[i + 1] < rel_errs[i] for i in range(len(rel_errs) - 1))
+assert rel_errs[-1] < 0.01
+\end{pythoncode}
+
+在全部测试波数上，变相方程与直接 Schr\"odinger 积分的一致性均达 $10^{-9}$ 量级；一阶 Born 相移 $\delta_0^{\mathrm{Born}}(k)$ 的相对误差在低能 $k=0.5$ 时达 $45.0\%$（$\delta_0 \approx 0.9457$ vs $\delta_0^{\mathrm{Born}} \approx 0.5199$），随后随 $k$ 增大单调降至 $22.2\%$（$k=1$）、$8.33\%$（$k=2$）、$1.79\%$（$k=5$）、$0.51\%$（$k=10$）与 $0.14\%$（$k=20$），定量印证 Born 近似的高频渐近精度。
+\end{solution}

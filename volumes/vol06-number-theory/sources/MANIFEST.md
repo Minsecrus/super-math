@@ -9,7 +9,7 @@
 | 本地文件名 | 作者与书名 | 页数 / 体积 | 官方开放获取来源 |
 | :--- | :--- | :---: | :--- |
 | `aliev_henk_minkowski_minima.pdf` | Iskander Aliev & Martin Henk — *Minkowski's Successive Minima in Convex and Discrete Geometry* | 25 pp / 0.49 MB | [`arXiv:2304.00120`](https://arxiv.org/pdf/2304.00120) |
-| `chambert_loir_arakelov.pdf` | Antoine Chambert-Loir — *Arakelov Geometry, Heights, Equidistribution, and the Bogomolov Conjecture* | 6 pp / 1.10 MB | [`arXiv:1903.05388`](https://arxiv.org/pdf/1903.05388) |
+| `chambert_loir_arakelov.pdf` | Antoine Chambert-Loir — *Arakelov Geometry, Heights, Equidistribution, and the Bogomolov Conjecture* | 29 pp / 0.38 MB | [`arXiv:1904.05630`](https://arxiv.org/pdf/1904.05630) |
 | `clark_abstract_gon.pdf` | Pete L. Clark — *Abstract Geometry of Numbers: Linear Forms* | 38 pp / 0.43 MB | [`arXiv:1405.2119`](https://arxiv.org/pdf/1405.2119) |
 | `cohn_elkies_sphere_packings.pdf` | Henry Cohn & Noam Elkies — *New Upper Bounds on Sphere Packings I* | 26 pp / 0.22 MB | [`arXiv:math/0110009`](https://arxiv.org/pdf/math/0110009) |
 | `cohn_sphere_packing_breakthrough.pdf` | Henry Cohn — *A Conceptual Breakthrough in Sphere Packing* | 24 pp / 1.89 MB | [`arXiv:1611.01685`](https://arxiv.org/pdf/1611.01685) |
