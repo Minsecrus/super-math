@@ -40,7 +40,44 @@
 \makeatother
 \pagestyle{fancy}
 
+\partpage{分析力学与可积系统}{%
+  规划涵盖 Lagrange/Hamilton 力学、Noether 定理与 Hamilton--Jacobi 理论，经典可积系统（Lax 对、反散射法与孤子），以及量子可积系统（Bethe 拟设与 Yangian 代数）（骨架）。%
+}
+\IfFileExists{chapters/01_analytical_mechanics_noether_hj.tex}{\input{chapters/01_analytical_mechanics_noether_hj}}{}
+\IfFileExists{chapters/02_classical_integrable_lax_solitons.tex}{\input{chapters/02_classical_integrable_lax_solitons}}{}
+\IfFileExists{chapters/03_quantum_integrable_bethe_yangian.tex}{\input{chapters/03_quantum_integrable_bethe_yangian}}{}
 
+\partpage{流体力学、连续介质与动理学}{%
+  规划涵盖 Euler/Navier--Stokes 方程、涡量与 Onsager 猜想，连续介质力学与弹性理论，以及 Boltzmann/Landau/Vlasov 动理学方程与 H-定理（骨架）。%
+}
+\IfFileExists{chapters/04_incompressible_fluids_euler_ns.tex}{\input{chapters/04_incompressible_fluids_euler_ns}}{}
+\IfFileExists{chapters/05_elasticity_continuum_mechanics.tex}{\input{chapters/05_elasticity_continuum_mechanics}}{}
+\IfFileExists{chapters/06_kinetic_theory_boltzmann_vlasov.tex}{\input{chapters/06_kinetic_theory_boltzmann_vlasov}}{}
+
+\partpage{严格量子力学与量子统计}{%
+  规划涵盖严格量子力学公理、Weyl 关系与 Kato--Rellich 微扰，量子散射与半经典渐近，多体系统、Hartree--Fock 与 DFT，以及量子统计力学与 KMS 平衡态（骨架）。%
+}
+\IfFileExists{chapters/07_rigorous_qm_axioms_perturbation.tex}{\input{chapters/07_rigorous_qm_axioms_perturbation}}{}
+\IfFileExists{chapters/08_quantum_scattering_spectral_asymp.tex}{\input{chapters/08_quantum_scattering_spectral_asymp}}{}
+\IfFileExists{chapters/09_many_body_hf_dft.tex}{\input{chapters/09_many_body_hf_dft}}{}
+\IfFileExists{chapters/10_quantum_stat_mech_kms.tex}{\input{chapters/10_quantum_stat_mech_kms}}{}
+
+\partpage{统计力学、相变与量子场论}{%
+  规划涵盖 Gibbs 测度、DLR 方程与相变，Ising/Potts、反射正性与重正化群，公理化 QFT（Wightman/OS），微扰重正化与构造场论，以及二维 CFT 与顶点算子代数（骨架）。%
+}
+\IfFileExists{chapters/11_gibbs_measures_phase_transitions.tex}{\input{chapters/11_gibbs_measures_phase_transitions}}{}
+\IfFileExists{chapters/12_ising_potts_renormalization_group.tex}{\input{chapters/12_ising_potts_renormalization_group}}{}
+\IfFileExists{chapters/13_axiomatic_qft_wightman_os.tex}{\input{chapters/13_axiomatic_qft_wightman_os}}{}
+\IfFileExists{chapters/14_perturbative_rg_constructive_qft.tex}{\input{chapters/14_perturbative_rg_constructive_qft}}{}
+\IfFileExists{chapters/15_cft_vertex_operator_algebras.tex}{\input{chapters/15_cft_vertex_operator_algebras}}{}
+
+\partpage{几何与拓扑物理}{%
+  规划涵盖规范场论量子化、BRST 上同调与手征反常，超对称量子力学与 Witten--Morse 理论，Chern--Simons、TQFT 与配边假说，以及 Gromov--Witten 不变量与同调镜像对称（骨架）。%
+}
+\IfFileExists{chapters/16_gauge_theory_brst_anomalies.tex}{\input{chapters/16_gauge_theory_brst_anomalies}}{}
+\IfFileExists{chapters/17_witten_morse_supersymmetry.tex}{\input{chapters/17_witten_morse_supersymmetry}}{}
+\IfFileExists{chapters/18_chern_simons_tqft_cobordism.tex}{\input{chapters/18_chern_simons_tqft_cobordism}}{}
+\IfFileExists{chapters/19_gromov_witten_mirror_symmetry.tex}{\input{chapters/19_gromov_witten_mirror_symmetry}}{}
 
 \onecolumn
 \appendix

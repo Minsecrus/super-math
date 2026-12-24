@@ -39,6 +39,10 @@
 - [第 18 章 现代密码学基石、安全多方计算与零知识证明](./18-privacy.md)
 - [第 19 章 LWE、后量子密码与全同态加密](./19-lattices.md)
 
+## 算术电路与张量复杂度
+
+- [第 20 章 算术电路下界、矩阵乘法指数与 $\mathsf{VP}$ vs $\mathsf{VNP}$](./20-arithmetic-circuits-tensor-complexity.md)
+
 ## 附录与索引
 
 - [附录 A 计算理论核心术语中英对照与“定义—复杂度—代码”速查词典](./app-a-glossary.md)

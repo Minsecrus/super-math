@@ -15,6 +15,8 @@
   4. 落盘后自动重新打开成品 PDF 执行页数、书签与全量链接完整性校验。
 
 --toc-only 模式只抽取总封面与各卷封面、目录页，输出《超级数学_封面与目录.pdf》，不改动其他合订本。
+--toc-text 模式只导出全部选定分卷的详细层级目录纯文本文件《超级数学_详细目录.txt》，不调用 XeLaTeX。
+常规合订与 --toc-only 构建也会顺带刷新《超级数学_详细目录.txt》。
 """
 
 from __future__ import annotations
@@ -1159,6 +1161,63 @@ def assemble_toc_omnibus(
     print(f"[OK] 封面与目录已输出至：{output_pdf}")
 
 
+def _format_toc_title(raw_title: str) -> str:
+    title = re.sub(r"\s+", " ", raw_title).strip()
+    title = re.sub(r"^第\s*(\d+)\s*章\s*", r"第 \1 章 ", title)
+    return title
+
+
+def write_detailed_toc_txt(
+    bundles: list[VolumeBundle],
+    output_txt: pathlib.Path,
+    *,
+    single_column: bool,
+    front_pages: int = 2,
+) -> int:
+    """从各卷成品 PDF 书签树导出纯文本详细目录（含编、章、节、小节、附录与索引）。"""
+    edition = "单栏精读版" if single_column else "双栏紧凑版"
+    vol_entries: list[tuple[VolumeBundle, int, list[list[Any]]]] = []
+    chapter_count = 0
+    total_vol_pages = 0
+
+    for b in bundles:
+        with pymupdf.open(b.main_pdf) as vdoc:
+            pages = len(vdoc)
+            toc = vdoc.get_toc()
+        vol_entries.append((b, pages, toc))
+        total_vol_pages += pages
+        chapter_count += sum(
+            1 for level, title, _ in toc if level == 2 and re.match(r"^第\s*\d+\s*章", title.strip())
+        )
+
+    total_pages = front_pages + total_vol_pages
+    lines: list[str] = [
+        f"《超级数学》详细目录（{edition}）",
+        f"共 {len(bundles)} 卷 · {chapter_count} 章 · 主书 {total_pages} 页",
+        "",
+    ]
+
+    cursor = front_pages
+    for b, pages, toc in vol_entries:
+        start_pg = cursor + 1
+        end_pg = cursor + pages
+        lines.append(f"{b.spec.num}《{b.spec.name}》（第 {start_pg}–{end_pg} 页，共 {pages} 页）")
+        for level, raw_title, vol_page in toc:
+            title = _format_toc_title(raw_title)
+            if not title:
+                continue
+            indent = "  " * max(1, int(level))
+            global_pg = cursor + int(vol_page)
+            lines.append(f"{indent}{title}  (p. {global_pg})")
+        lines.append("")
+        cursor = end_pg
+
+    output_txt.parent.mkdir(parents=True, exist_ok=True)
+    output_txt.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
+    print(f"[OK] 纯文本详细目录已输出至：{output_txt}（{len(bundles)} 卷，{chapter_count} 章，{len(lines)} 行）")
+    return len(lines)
+
+
 # ---------------------------------------------------------------------------
 # CLI 入口
 # ---------------------------------------------------------------------------
@@ -1204,6 +1263,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="仅输出总封面与各卷封面、目录（超级数学_封面与目录.pdf），不构建其他合订本",
     )
     parser.add_argument(
+        "--toc-text",
+        action="store_true",
+        help="仅输出纯文本详细目录（超级数学_详细目录.txt），跳过 XeLaTeX 编译与 PDF 合订",
+    )
+    parser.add_argument(
         "--soft-gate",
         action="store_true",
         help="忽略轻度 XeLaTeX 日志告警继续执行",
@@ -1234,6 +1298,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.toc_only and args.include_solutions:
         print("[ERR] --toc-only 与 --include-solutions 不能同时指定。", file=sys.stderr)
         return 2
+    if args.toc_text and (args.toc_only or args.include_solutions):
+        print("[ERR] --toc-text 不能与 --toc-only 或 --include-solutions 同时指定。", file=sys.stderr)
+        return 2
 
     spec_by_key = {v.key: v for v in VOLUMES}
     if args.volumes.strip().lower() == "all":
@@ -1249,7 +1316,9 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         selected_specs = [spec_by_key[k] for k in keys]
 
-    need_solutions = not args.toc_only and (not args.main_only or args.include_solutions)
+    need_solutions = (
+        not args.toc_only and not args.toc_text and (not args.main_only or args.include_solutions)
+    )
     ready_specs: list[VolumeSpec] = []
 
     for v in selected_specs:
@@ -1297,6 +1366,29 @@ def main(argv: list[str] | None = None) -> int:
     toc_out = args.output_dir / (
         "超级数学_封面与目录_单栏精读版.pdf" if args.single_column else "超级数学_封面与目录.pdf"
     )
+    toc_txt_out = args.output_dir / (
+        "超级数学_详细目录_单栏精读版.txt" if args.single_column else "超级数学_详细目录.txt"
+    )
+
+    if args.toc_text:
+        front_pages = 2
+        if args.volumes.strip().lower() == "all" and main_out.exists():
+            vol_sum = 0
+            for b in bundles:
+                with pymupdf.open(b.main_pdf) as vdoc:
+                    vol_sum += len(vdoc)
+            with pymupdf.open(main_out) as mdoc:
+                if len(mdoc) > vol_sum:
+                    front_pages = len(mdoc) - vol_sum
+        write_detailed_toc_txt(
+            bundles,
+            toc_txt_out,
+            single_column=args.single_column,
+            front_pages=front_pages,
+        )
+        elapsed = time.perf_counter() - t0
+        print(f"\n[DONE] 《超级数学》纯文本详细目录导出完成！（收录 {len(bundles)} 卷，耗时 {elapsed:.1f}s）")
+        return 0
 
     # 3. 编译卷首并合订输出
     if TMP_BUILD_DIR.exists():
@@ -1310,6 +1402,7 @@ def main(argv: list[str] | None = None) -> int:
                 soft_gate=args.soft_gate,
                 build_dir=TMP_BUILD_DIR,
             )
+            write_detailed_toc_txt(bundles, toc_txt_out, single_column=args.single_column)
         else:
             vol_main_index = assemble_main_omnibus(
                 bundles,
@@ -1319,6 +1412,7 @@ def main(argv: list[str] | None = None) -> int:
                 include_solutions=args.include_solutions,
                 build_dir=TMP_BUILD_DIR,
             )
+            write_detailed_toc_txt(bundles, toc_txt_out, single_column=args.single_column)
 
             if not args.main_only and not args.include_solutions:
                 assemble_solutions_omnibus(

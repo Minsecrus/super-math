@@ -1,0 +1,35 @@
+% ============================================================================
+% 08_zfc_ordinals_cardinals_constructible.tex — 第 8 章 ZFC 与可构造宇宙 L（骨架）
+% 参考归档：openlogic_set_theory.pdf
+% ============================================================================
+\chapter{ZFC 公理、序数/基数算术与可构造宇宙 \texorpdfstring{$L$}{L}}\label{ch:8}
+
+\begin{intuition}[为全部经典数学搭建累积层级与相对相容性基准]
+  本章从零严谨建立 ZFC 公理系统（替换、正则、幂集与选择），经由 Mostowski 坍缩、累积层级 $V_\alpha$、反射定理、基数共尾性与 Club/驻留集（Fodor 压下引理），最终完成 G\"odel 可构造宇宙 $L$ 的凝聚引理与 $\mathrm{Con}(\mathrm{ZF}) \implies \mathrm{Con}(\mathrm{ZFC}+\mathrm{GCH})$ 证明。待补齐完整证明、Python/Lean~4 镜像与 6 道分层习题及解答。
+\end{intuition}
+
+\section{ZFC 公理、良基关系与 Mostowski 坍缩}\label{sec:ch8-zfc}
+\begin{itemize}[leftmargin=1.6em]
+  \item TODO：外延、分离、对、并、幂集、无穷、替换、基础（正则）与选择公理；如何避免 Russell/Burali-Forti 悖论。
+  \item TODO：累积层级 $V_\alpha$ 与秩函数；良基外延关系的 Mostowski 坍缩定理完整证明。
+  \item TODO：L\'evy--Montague 反射原理（任意有限组 ZFC 定理在某 $V_\alpha$ 上绝对成立），推论：ZFC 无法有限公理化（若相容）。
+\end{itemize}
+
+\section{序数、基数算术、共尾性与驻留集}\label{sec:ch8-card}
+\begin{itemize}[leftmargin=1.6em]
+  \item TODO：超限归纳/递归定理、Cantor 范式、奇异 vs 正则基数、共尾性 $\operatorname{cf}(\kappa)$ 与 K\"onig 不等式（$\kappa < \kappa^{\operatorname{cf}(\kappa)}$，推出 $\operatorname{cf}(2^{\aleph_0}) > \omega$）。
+  \item TODO：闭无界集（Club）、驻留集（Stationary）、Fodor 压下引理（Pressing Down Lemma）与 Solovay 驻留集分裂定理；Silver 奇异基数定理概览。
+\end{itemize}
+
+\section{绝对性、可构造宇宙 \texorpdfstring{$L$}{L} 与 GCH 相对相容性}\label{sec:ch8-L}
+\begin{itemize}[leftmargin=1.6em]
+  \item TODO：L\'evy 公式层级（$\Delta_0, \Sigma_1, \Pi_1$）、传递模型绝对性与内部 G\"odel 算术/定义幂集算子 $\operatorname{Def}(M)$。
+  \item TODO：G\"odel 凝聚引理（Condensation Lemma：$M \prec L_\theta$ 的 Mostowski 坍缩必为某 $L_\alpha$）。
+  \item TODO：完整证明 $L \models \mathrm{ZF} + V=L$，进而证明 $V=L \implies \mathrm{AC} + \mathrm{GCH} + \diamondsuit$（菱形原理与 Suslin 树存在性）。
+\end{itemize}
+
+\section{代码镜像与习题规划（待补）}\label{sec:ch8-plan}
+\begin{itemize}[leftmargin=1.6em]
+  \item TODO（代码）：Python 实现序数 Cantor 范式加法/乘法/幂运算及遗传有限集合（$V_\omega$）Ackermann 编码解码与 Mostowski 坍缩；对照 Lean~4 \texttt{Ordinal}/\texttt{Cardinal} 接口。
+  \item TODO（习题，对应 \texttt{\_sol\_08.tex}）：(1) 易：用基础公理证明不存在无穷递降 $\in$-链；(2) 易：证明 $\omega^\omega$ 上普通乘法不满足左分配律例外并算 $(\omega+1)\cdot\omega$ vs $\omega\cdot(\omega+1)$；(3) 中：证明 $\omega_1$ 上可数多个 Club 集之交仍是 Club；(4) 中：用 K\"onig 定理证 $\aleph_\omega$ 不能等于 $2^{\aleph_0}$；(5) 难：证明 $V=L$ 蕴含 $\mathrm{GCH}$（凝聚引理 + Skolem 壳基数估计）；(6) 编：编写有限良基有向无环图 Mostowski 坍缩函数并输出其 von Neumann 集合表示。
+\end{itemize}

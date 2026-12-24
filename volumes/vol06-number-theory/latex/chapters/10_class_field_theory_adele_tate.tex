@@ -1,0 +1,36 @@
+% ============================================================================
+% 10_class_field_theory_adele_tate.tex — 第 10 章 类域论、Adèle/Idèle 与 Tate 论文（骨架）
+% 复用归档：vol04/sources/milne_class_field_theory.pdf；衔接第 1 章与卷四·第 6 章群上同调
+% ============================================================================
+\chapter{类域论证明主干、Ad\`ele/Id\`ele 环与 Tate 学位论文}\label{ch:10}
+
+\begin{intuition}[用全局局部调和分析与群上同调完全刻画数域的阿贝尔扩张]
+  本章补齐卷六·第~1 章留下的类域论证明主干：先建立 Ad\`ele/Id\`ele 限制直积拓扑与 Haar 测度，完整呈现 Tate 1950 博士论文用 Ad\`ele Poisson 求和一口气证明所有 Hecke $L$-函数解析延拓与函数方程的杰作；再借群上同调（回调卷四·第~6 章）与 Brauer 群建立局部类域论（含 Lubin--Tate 显式构造）、整体 Artin 互反律、Hilbert 类域及 Chebotarev 密度定理。待补齐完整证明、Python 镜像与 6 道分层习题及解答。
+\end{intuition}
+
+\section{Ad\`ele 环、Id\`ele 群与 Tate 学位论文}\label{sec:ch10-tate}
+\begin{itemize}[leftmargin=1.6em]
+  \item TODO：限制直积 $\A_K$ 与 Id\`ele 群 $\mathbb{I}_K$ 局部紧拓扑；证明 $K \hookrightarrow \A_K$ 离散余紧、乘积公式 $\prod_v |x|_v = 1$ 与强逼近定理（Strong Approximation）。
+  \item TODO：Tate 论文局部部分：局部分析（$\Q_p$ 上局部傅里叶变换、局部 $\zeta$-积分、局部函数方程 $\gamma$-因子）。
+  \item TODO：Tate 论文全局部分：Ad\`ele Poisson 求和公式 $\sum_{x\in K} f(x) = \sum_{x\in K} \widehat{f}(x)$、Iwasawa--Tate $\zeta$-积分拆分完整推出全部 Dedekind/Hecke $L$-函数的亚纯延拓与函数方程（为第~19 章 ATG Ad\`ele 比较奠基！）。
+\end{itemize}
+
+\section{局部类域论与 Brauer 群不变量}\label{sec:ch10-lcft}
+\begin{itemize}[leftmargin=1.6em]
+  \item TODO：非分歧扩张的 Frobenius 生成元与相对 Brauer 群 $\mathrm{Br}(L/K) \cong H^2(\Gal(L/K), L^\times)$；局部不变量同构 $\mathrm{inv}_K : \mathrm{Br}(K) \xrightarrow{\sim} \Q/\Z$。
+  \item TODO：局部互反映射 $\mathrm{rec}_K : K^\times \to \Gal(K^{\mathrm{ab}}/K)$（含 Tate--Nakayama 定理证明主干）、存在定理与局部 Kronecker--Weber 定理。
+  \item TODO：Lubin--Tate 形式群模构造显式生成局部域最大阿贝尔扩张 $K^{\mathrm{ab}}$（对比全局 Hilbert 第十二问题“青春之梦”）。
+\end{itemize}
+
+\section{整体类域论、Artin 互反律与 Chebotarev 密度}\label{sec:ch10-gcft}
+\begin{itemize}[leftmargin=1.6em]
+  \item TODO：第一不等式（Herbrand 商）与第二不等式（局部--整体）主干；整体 Id\`ele 互反律 $\mathrm{rec}_K : \mathbb{I}_K/K^\times \to \Gal(K^{\mathrm{ab}}/K)$ 与古典射类群（Ray Class Group）对应。
+  \item TODO：Hilbert 类域（最大非分歧阿贝尔扩张 $\Gal(H/K) \cong \Cl(K)$）与主理想定理（Principal Ideal Theorem）；Albert--Brauer--Hasse--Noether（ABHN）正合列与全局 Kronecker--Weber。
+  \item TODO：Hecke/Artin $L$-函数、Brauer 诱导定理与 Chebotarev 素理想密度定理。
+\end{itemize}
+
+\section{代码镜像与习题规划（待补）}\label{sec:ch10-plan}
+\begin{itemize}[leftmargin=1.6em]
+  \item TODO（代码）：Python (a) 验证 $\Q(\sqrt{-23})$（类数 3）的 Hilbert 类域 $x^3 - x - 1 = 0$ 在素数 $p \le 500$ 上的分裂类型（惯性、完全分裂、惰性）严格匹配素理想是否为主理想；(b) 在非阿贝尔扩张 $S_3$ 分裂域 $\Q(\sqrt[3]{2}, \omega)$ 上数值统计 Chebotarev 密度 $1/6 : 1/2 : 1/3$。
+  \item TODO（习题，对应 \texttt{\_sol\_10.tex}）：(1) 易：验证 $\A_\Q = \Q + (\R \times \widehat{\Z})$ 并算基本域体积 $1$；(2) 易：计算 $\Q_p$ 上示性函数 $\mathbf{1}_{\Z_p}$ 的局部傅里叶变换与局部 $\zeta$-积分 $(1 - p^{-s})^{-1}$；(3) 中：验证由局部 Kronecker--Weber 与无分歧性推出全局 Kronecker--Weber 定理；(4) 中：证明 $\Q(\sqrt{-5})$ 的 Hilbert 类域为 $\Q(\sqrt{-5}, i)$ 并检验素数 $p=2,3,7,23$ 分裂行为；(5) 难：证明 $\Q_p^\times / (\Q_p^\times)^n$ 的阶与 Hilbert 符号核（局部类域论 $n=2$ 显式验证）；(6) 编：数值计算二次域 $L(s, \chi_D)$ 在 $s=1$ 值验证 Dirichlet 解析类数公式。
+\end{itemize}

@@ -1,7 +1,7 @@
 # 第九卷《超级计算理论：组合、逻辑、复杂度与现代密码》
 
 > **Super Theory of Computation: Combinatorics, Logic, Complexity, and Cryptography**  
-> 规格：**六编 19 章**（按 ADR-0001 迁出一阶逻辑至卷二、数论算法与格基约简至卷六；现存 105 道习题及全解，第 16 章 2 题、第 19 章 1 题） · 镜像语言：**Rust 2021 (`std`) / Python (`NumPy` / `SciPy`)** · 状态：**迁移完成（待重编校验）**
+> 规格：**七编 20 章**（前 19 章迁留完稿，含 105 道习题及全解；第 20 章为 ADR-0001 扩充 TODO 蓝图骨架） · 镜像语言：**Rust 2021 (`std`) / Python (`NumPy` / `SciPy`)** · 状态：**迁移完成（待重编校验）**
 
 [主书 PDF](./超级计算理论.pdf)　·　[全解 PDF](./超级计算理论_习题全解.pdf)　·　[分卷前言](./markdown/00-preface.md)　·　[阅读目录](./markdown/SUMMARY.md)　·　[习题全解](./markdown/solutions.md)
 
@@ -43,6 +43,9 @@
 - **[第 18 章 信息论、信源/信道编码与现代纠错码](./markdown/18-coding.md)**：Shannon 熵与信道编码定理、线性码 Hamming/Singleton/GV 界、Reed–Solomon 码 Berlekamp–Welch 与 Sudan 列表译码、LDPC 和积译码与 Polar 极化码 · Python 镜像。
 - **[第 19 章 现代密码学基石、安全多方计算与零知识证明](./markdown/19-privacy.md)**：OWF/PRG/PRF 与 IND-CPA、Goldreich–Levin、交互零知识、Schnorr $\Sigma$-协议、R1CS/QAP 与 KZG/SNARK 骨架、Shamir 门限共享、不经意传输与 Yao 混淆电路 · Python 镜像。
 - **[第 20 章 格几何算法、后量子密码与全同态加密](./markdown/20-lattices.md)**：欧氏格与 Minkowski 凸体定理、LLL 格基约简与多项式终止性、LWE/Ring-LWE、对偶格与高斯平滑参数、GSW 分层全同态加密与自举 · Python 镜像。
+
+### 第七编 算术电路与张量复杂度（ADR-0001 扩充骨架）
+- **第 20 章** `20_arithmetic_circuits_tensor_complexity.tex` — 算术电路下界、矩阵乘法指数与 $\mathsf{VP}$ vs $\mathsf{VNP}$（骨架，联动卷六·第 17–20 章）
 
 ### 书末附录与索引
 - **[附录 A 核心术语中英对照与“定义—复杂度—代码”速查词典](./markdown/app-a-glossary.md)**

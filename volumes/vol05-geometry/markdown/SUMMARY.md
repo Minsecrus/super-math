@@ -38,6 +38,8 @@
 - [第 18 章 复流形、Kähler 几何与 Calabi–Yau 流形](./18-complex-kahler-calabi-yau.md)
 - [第 19 章 整体几何的终极合流：Atiyah–Singer 指标定理](./19-atiyah-singer-index-theorem.md)
 - [第 20 章 离散微分几何、计算几何与拓扑数据分析](./20-discrete-differential-geometry-tda.md)
+- [第 21 章 现代辛拓扑深入：Floer 同调、Lagrangian 交截与 Fukaya A∞-范畴](./21-floer-homology-fukaya-categories.md)
+- [第 22 章 Connes 非交换几何：谱三元组、循环上同调与 Baum–Connes 鸟瞰](./22-noncommutative-geometry-spectral-triples.md)
 
 ## 附录与索引
 

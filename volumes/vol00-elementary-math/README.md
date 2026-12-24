@@ -4,15 +4,16 @@
 > 规格：**四编 14 章**（目标 84 道习题及全解） · 镜像语言：**Python**（`NumPy` / `SciPy`） · 状态：**已接入合订本流程（第 1–3 章已补厚含 18 题全解，第 4–14 章为骨架）**
 
 ## 定位与原则
-- 作为主系列（Vol 01–10）的桥梁册，**不堆叠应试刷题套路，亦不重复主卷的严格大定理**；`vol00` 编号天然排在 `vol01` 之前，不影响现有十卷编号。
+- 作为主系列（Vol 01–10）的桥梁册，`vol00` 编号天然排在 `vol01` 之前，不影响现有十卷编号。
+- **本卷专用文风约定（仅适用于第零卷）**：保持低密度、易读的教学节奏——具体例子先于定义、短句分步、配必要示意图，证明不跳步；同时**不用**哄读者式开场、自我播报节奏的元旁白（如“这一章放慢脚步”“再去看……就顺畅多了”）以及“其实 / 觉得 / 顺便一提 / 别慌 / 唬人 / 简直 / 惊人”等口癖虚词。
 - 全部骨架文件：`latex/main.tex`、`latex/solutions.tex`、`latex/cover.tex`、`latex/cover_solutions.tex`、`latex/preamble.tex`、`build.ps1`、`sources/MANIFEST.md`。
 
 ## 编章清单
 
 ### 第一编 语言、证明与离散热身
-- **第 1 章** `01_sets_maps_relations.tex` — 朴素集合、映射、关系与商集（已补厚，配 `_sol_01_03.tex`）
-- **第 2 章** `02_logic_proofs_induction.tex` — 逻辑直觉、证明写法与数学归纳法（已补厚，配 `_sol_01_03.tex`）
-- **第 3 章** `03_counting_combinatorics_graphs.tex` — 计数、容斥、鸽巢与基础图论（已补厚，配 `_sol_01_03.tex`）
+- **第 1 章** `01_sets_maps_relations.tex` — 朴素集合、映射、关系与商集（已补厚，配 `_sol_01.tex`）
+- **第 2 章** `02_logic_proofs_induction.tex` — 逻辑直觉、证明写法与数学归纳法（已补厚，配 `_sol_02.tex`）
+- **第 3 章** `03_counting_combinatorics_graphs.tex` — 计数、容斥、鸽巢与基础图论（已补厚，配 `_sol_03.tex`）
 
 ### 第二编 初等数论、代数与具体线代
 - **第 4 章** `04_elementary_number_theory.tex` — 整除、同余与中国剩余定理（骨架）
@@ -32,6 +33,6 @@
 - **第 14 章** `14_finite_probability_statistics.tex` — 有限概率、分布与基础统计直觉（骨架）
 
 ## 待办事项（后续扩写阶段）
-1. 补齐第 4–14 章详尽正文、Python 实测脚本与 `_sol_04_06.tex` / `_sol_07_09.tex` / `_sol_10_14.tex`。
+1. 补齐第 4–14 章详尽正文、Python 实测脚本与逐章解答 `_sol_04.tex`–`_sol_14.tex`。
 2. 随正文同步扩充附录 A/B 与名词索引，执行 `.\build.ps1 -Volume vol00` 并视觉复核两份封面。
 3. 本卷已接入根 `build.ps1`、`shared/tools/build_book.py`、`shared/tools/audit_series.py` 与 `site/scripts/sync-docs.mjs`。

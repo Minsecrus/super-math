@@ -1,7 +1,7 @@
 # 第五卷《超级几何学：流形、曲率、同伦与规范场》
 
 > **Super Geometry: Manifolds, Curvature, Homotopy, and Gauge Fields**  
-> 规格：**五编 20 章**（按 ADR-0001 编号由卷四顺移为卷五；120 道习题及全解） · 镜像语言：**Python**（`NumPy` / `SciPy` 自包含实现测地线、单纯同调、DEC 与持续同调；可对接 `PyDEC` · `Ripser`/`Gudhi` · `Geomstats`） · 状态：**迁移完成（待重编校验）**
+> 规格：**六编 22 章**（前 20 章迁留完稿，含 120 道习题及全解；第 21–22 章为 ADR-0001 扩充 TODO 蓝图骨架） · 镜像语言：**Python**（`NumPy` / `SciPy` 自包含实现测地线、单纯同调、DEC 与持续同调；可对接 `PyDEC` · `Ripser`/`Gudhi` · `Geomstats`） · 状态：**迁移完成（待重编校验）**
 
 ## 前言与定制教学组件
 - 几何学原著蓝本与结构骨架；外微分与曲率符号约定；三套阅读路线。
@@ -39,6 +39,10 @@
 - **第 18 章 复流形、Kähler 几何与 Calabi–Yau 流形**：18.1 复结构、全纯切丛、$\bar{\partial}$ 算子（衔卷二 Ch.8 多复变）与 Dolbeault 上同调 $H^{p,q}_{\bar{\partial}}(M)$；18.2 Hermite 度规、Kähler 条件（$d\omega = 0$）、Kähler 恒等式与紧 Kähler 流形 Hodge 分解、Hodge 菱形及 Lefschetz 硬定理；18.3 Kodaira 消没与射影嵌入定理及 Ricci 平坦 Kähler 度规：Calabi 猜想与 Yau 存在性定理鸟瞰；18.4 几何镜像：$\mathbb{CP}^1$ 上 Fubini–Study 度规与 Kähler 形式数值验证（Python）· 本章习题。
 - **第 19 章 整体几何的终极合流：Atiyah–Singer 指标定理**：19.1 椭圆微分算子的 Fredholm 解析指标 $\mathrm{ind}(D) = \dim\ker D - \dim\mathrm{coker} D$（调用卷二 Ch.12）；19.2 四大经典特例统一：Chern–Gauss–Bonnet、Hirzebruch 符号差、Hirzebruch–Riemann–Roch 与 Dirac 算子 $\hat{A}$-亏格；19.3 热核渐近展开（McKean–Singer 超迹公式，呼应卷一 Ch.13 超范畴与卷二 Ch.16.3 热核）与 Atiyah–Singer 指标定理鸟瞰；19.4 几何镜像：二维曲面 Gauss–Bonnet 积分与离散示性数误差收敛实测（Python）· 本章习题。
 - **第 20 章 离散微分几何、计算几何与拓扑数据分析**：20.1 计算几何地基：凸包、Voronoi 图、Delaunay 三角剖分对偶与 Alpha 复形；20.2 单纯网格上的离散外微积分（DEC）：原始/对偶网格、离散外微分、Hodge 星、余切 Laplacian、离散 Gauss 角亏与测地线热方法；20.3 Vietoris–Rips / Alpha 滤过复形、持续同调（Persistent Homology）与条形码/瓶颈距离稳定性定理；20.4 几何拓扑镜像：Delaunay 网格余切 Laplacian 特征模态与点云持续同调求解（Python：`PyDEC` / `Ripser` / `Gudhi`）· 本章习题。
+
+### 第六编 现代辛拓扑与非交换几何（ADR-0001 扩充骨架）
+- **第 21 章** `21_floer_homology_fukaya_categories.tex` — 现代辛拓扑深入：Floer 同调、Lagrangian 交截与 Fukaya $A_\infty$-范畴（骨架）
+- **第 22 章** `22_noncommutative_geometry_spectral_triples.tex` — Connes 非交换几何：谱三元组、循环上同调与 Baum–Connes 鸟瞰（骨架）
 
 ### 书末附录
 - **附录 A**：几何拓扑核心术语中英对照与“无坐标—坐标—DEC”速查词典

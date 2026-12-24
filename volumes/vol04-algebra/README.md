@@ -1,7 +1,7 @@
 # 第四卷《超级代数学：对称、分类、几何对偶与算术前沿》
 
 > **Super Algebra: Symmetry, Classification, Geometric Duality, and Arithmetic Frontiers**  
-> 规格：**六编 18 章**（按 ADR-0001 迁出数论/椭圆曲线/数域算术至卷六；现存 107 道习题及全解，第 17 章 5 题） · 镜像语言：**Lean 4 (+ Python / SymPy)**（`Mathlib` 类型类形式化 + Gröbner 基算法） · 状态：**迁移完成（待重编校验）**
+> 规格：**七编 22 章**（前 18 章迁留完稿，含 107 道习题及全解；第 19–22 章为 ADR-0001 扩充 TODO 蓝图骨架） · 镜像语言：**Lean 4 (+ Python / SymPy)**（`Mathlib` 类型类形式化 + Gröbner 基算法） · 状态：**迁移完成（待重编校验）**
 
 ## 前言与定制教学组件
 - 代数学原著蓝本与结构骨架；环含幺与左右模约定；三套阅读路线。
@@ -41,6 +41,12 @@
 - **第 18 章 椭圆曲线、模形式与 Langlands 纲领鸟瞰**：18.1 椭圆曲线群律、Weierstrass 方程（衔卷二 Ch.8 $\wp$ 函数）、挠点与 Mordell–Weil 有限生成定理；18.2 上半平面模形式、尖点形式空间维数与 Hecke 算子特征形式；18.3 $L$-函数、$\ell$-进 Galois 表示（衔 Ch.13 平展上同调）、模性定理与 Langlands 互反对应鸟瞰；18.4 符号镜像：有限域与有理数域椭圆曲线点群运算与 $L$-级数系数计算（Python / SymPy）· 本章习题。
 - **第 19 章 计算代数：Gröbner 基、实半代数与数域算法**：19.1 单项式序、多元多项式除法与 Hilbert 理想成员问题；19.2 Gröbner 基、S-多项式、Buchberger 终止算法、消元定理与柱形代数分解（CAD）掠影；19.3 代数数域基础算法（整基、范数、理想分解与多项式因式分解 Berlekamp/Cantor–Zassenhaus）；19.4 代码镜像：手写精简 Buchberger 算法与多元方程组消元实测（Python / SymPy）· 本章习题。
 - **第 20 章 代数结构的形式化工程与 Lean 4 类型类架构**：20.1 依赖类型论中的代数层级设计（从 `Semigroup` 到 `CommRing`、`IsPrincipalIdealRing` 与 `Algebra`）；20.2 忘却路径冲突、菱形继承问题与 Mathlib 解决范式（`outParam` 与 `SMul`）；20.3 自动化代数策略（`ring`、`abel`、`linear_combination`）的底层原理；20.4 形式化镜像：在 Lean 4 中从零搭建并验证一条完整群环定理链 · 本章习题。
+
+### 第七编 代数组合、丛代数与高阶代数几何（ADR-0001 扩充骨架）
+- **第 19 章** `19_algebraic_combinatorics_symmetric_schubert.tex` — 代数组合：对称函数、Schubert 演算与组合 Hodge 理论（骨架）
+- **第 20 章** `20_cluster_algebras_kl_soergel.tex` — 丛代数、Kazhdan–Lusztig 理论与 Soergel 双模（骨架）
+- **第 21 章** `21_higher_k_theory_derived_spectral_ag.tex` — 代数 $K$-理论进阶、导出代数几何与谱代数几何（骨架）
+- **第 22 章** `22_condensed_math_motivic_a1.tex` — 凝缩数学、动机上同调与 $\mathbb{A}^1$-同伦论导引（骨架）
 
 ### 书末附录
 - **附录 A**：代数学核心术语中英对照与“数学—Lean 4”速查词典

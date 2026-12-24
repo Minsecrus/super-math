@@ -49,7 +49,7 @@ $$
 
   **(a) $\Rightarrow$ (b)**：假设 $f$ 单射，任取 $A \subseteq X$。总有 $A \subseteq f^{-1}(f(A))$（若 $x \in A$，则 $f(x) \in f(A)$）。只需反过来证 $f^{-1}(f(A)) \subseteq A$：任取 $x \in f^{-1}(f(A))$，按定义 $f(x) \in f(A)$，这意味着存在 $a \in A$ 满足 $f(x) = f(a)$。因为 $f$ 是单射，被迫得到 $x = a \in A$。双向包含完成，$f^{-1}(f(A)) = A$。
 
-  **(b) $\Rightarrow$ (c)**：假设对一切子集都有 $f^{-1}(f(A)) = A$，任取 $A_1, A_2 \subseteq X$。已知 $f(A_1 \cap A_2) \subseteq f(A_1) \cap f(A_2)$，只需证反向包含。任取 $y \in f(A_1) \cap f(A_2)$，则存在 $a_1 \in A_1$ 使 $f(a_1) = y$，也存在 $a_2 \in A_2$ 使 $f(a_2) = y$。注意到 $a_1 \in f^{-1}(\{y\}) = f^{-1}(f(\{a_2\})) = \{a_2\}$（最后一步用了 (b)！），所以 $a_1 = a_2 \in A_1 \cap A_2$，从而 $y = f(a_1) \in f(A_1 \cap A_2)$。
+  **(b) $\Rightarrow$ (c)**：假设对一切子集都有 $f^{-1}(f(A)) = A$，任取 $A_1, A_2 \subseteq X$。已知 $f(A_1 \cap A_2) \subseteq f(A_1) \cap f(A_2)$，只需证反向包含。任取 $y \in f(A_1) \cap f(A_2)$，则存在 $a_1 \in A_1$ 使 $f(a_1) = y$，也存在 $a_2 \in A_2$ 使 $f(a_2) = y$。注意到 $a_1 \in f^{-1}(\{y\}) = f^{-1}(f(\{a_2\})) = \{a_2\}$（最后一步用了 (b)），所以 $a_1 = a_2 \in A_1 \cap A_2$，从而 $y = f(a_1) \in f(A_1 \cap A_2)$。
 
   **(c) $\Rightarrow$ (a)**：设 $f(A_1 \cap A_2) = f(A_1) \cap f(A_2)$ 对所有子集成立。要证 $f$ 单射，设 $f(x_1) = f(x_2) \eqqcolon y$。取单元素集 $A_1 = \{x_1\}$ 与 $A_2 = \{x_2\}$，那么右边 $f(A_1) \cap f(A_2) = \{y\} \neq \emptyset$。由 (c) 知左边的 $f(\{x_1\} \cap \{x_2\})$ 也不能是空集，所以 $\{x_1\} \cap \{x_2\} \neq \emptyset$，只能是 $x_1 = x_2$。
 
@@ -62,7 +62,7 @@ $$
 - *对称性*：若 $ad = bc$，则 $cb = da$，故 $(c, d) \sim (a, b)$；
 - *传递性*：若 $ad = bc$ 且 $cf = de$，把第一式乘以 $f$ 得 $adf = bcf$，再把第二式乘以 $b$ 代入 $bcf = bde$，得 $adf = bde$，即 $d(af - be) = 0$。由于规定了 $d \neq 0$，可以放心消去 $d$ 得到 $af = be$，即 $(a, b) \sim (e, f)$。
 
-  如果允许分母取 $0$ 并把 $(0, 0)$ 放进来，**传递性**会当场崩溃：因为 $(1, 2) \sim (0, 0)$（$1\cdot 0 = 2\cdot 0$）且 $(0, 0) \sim (1, 3)$（$0\cdot 3 = 0\cdot 1$），但 $(1, 2) \not\sim (1, 3)$（$1\cdot 3 \neq 2\cdot 1$）。
+  如果允许分母取 $0$ 并把 $(0, 0)$ 放进来，**传递性**会失效：因为 $(1, 2) \sim (0, 0)$（$1\cdot 0 = 2\cdot 0$）且 $(0, 0) \sim (1, 3)$（$0\cdot 3 = 0\cdot 1$），但 $(1, 2) \not\sim (1, 3)$（$1\cdot 3 \neq 2\cdot 1$）。
 
   **(b) 验证分数加法良定义。**
   先看输出分母：因为 $b \neq 0$ 且 $d \neq 0$，所以 $bd \neq 0$，结果仍在 ${\mathbb{Z}} \times ({\mathbb{Z}} \setminus \{0\})$ 里。再假设换了另一组等价代表元 $(a', b') \sim (a, b)$ 和 $(c', d') \sim (c, d)$，即 $a'b = ab'$ 且 $c'd = cd'$。直接交叉相乘检查 $(a'd' + b'c', b'd')$ 与 $(ad + bc, bd)$ 是否等价：
@@ -89,12 +89,12 @@ $$
 
   显然 $D \subseteq X$，所以 $D$ 是幂集 $\mathcal{P}(X)$ 中的一个合法成员。因为 $f$ 是满射，一定能在 $X$ 里找到一个元素 $d$，它的标签正好是 $D$，即 $f(d) = D$。
 
-  现在问一个躲不开的问题：**元素 $d$ 到底属不属于 $D$？**
+  现在检查**元素 $d$ 是否属于 $D$**：
 
 - 如果 $d \in D$：按 $D$ 的定义，$d$ 必须满足 $d \notin f(d)$；但 $f(d) = D$，所以推出 $d \notin D$，矛盾。
-- 如果 $d \notin D$：因为 $D = f(d)$，这正是 $d \notin f(d)$，恰好符合 $D$ 的入选条件，所以推出 $d \in D$，还是矛盾。
+- 如果 $d \notin D$：因为 $D = f(d)$，这正是 $d \notin f(d)$，符合 $D$ 的定义，所以推出 $d \in D$，矛盾。
 
-  两种可能全撞死，说明最初“存在满射 $f : X \to \mathcal{P}(X)$”的假设必假。
+  两种情形均导出了矛盾，说明最初“存在满射 $f : X \to \mathcal{P}(X)$”的假设不成立。
 
   **无穷层级**：因为总有显然的单射 $x \mapsto \{x\}$ 把 $X$ 嵌进 $\mathcal{P}(X)$，却永远没有反方向的满射（等价地，没有从 $X$ 到 $\mathcal{P}(X)$ 的双射），所以 $\mathcal{P}(X)$ 的“大小（基数）”严格大于 $X$。把它反复套在自然数集 ${\mathbb{N}}$ 上，就得到了严格递增的无穷阶梯 $|{\mathbb{N}}| < |\mathcal{P}({\mathbb{N}})| < |\mathcal{P}(\mathcal{P}({\mathbb{N}}))| < \cdots$。
 
@@ -302,7 +302,7 @@ $$
 
   故 $\Phi(\gamma) \in \mathcal{Q}$。
 
-  **构造逆映射说明 $\Phi$ 是双射**：对任意路径 $\eta \in \mathcal{Q}$，它的起点 $(0, 0)$ 在直线 $L$ 下方，而终点 $(n - 1, n + 1)$ 满足 $y - x = 2 > 1$，位于 $L$ *严格上方*。因为每步 $y - x$ 仅变 $\pm 1$，所以 $\eta$ 也**必然**在某个唯一的首触点 $P'$ 碰到直线 $L$。把 $P'$ 之后的步子再反射一次（记为 $\Psi(\eta)$），由于对称反射前后不改变 $P'$ 之前走过的部分，首触点 $P'$ 不变，且连续反射两次回到原路径！因此 $\Psi \circ \Phi = \operatorname{id}_{\mathcal{B}}$ 且 $\Phi \circ \Psi = \operatorname{id}_{\mathcal{Q}}$，故 $|\mathcal{B}| = |\mathcal{Q}| = \binom{(n-1)+(n+1)}{n-1} = \binom{2n}{n-1}$。
+  **构造逆映射说明 $\Phi$ 是双射**：对任意路径 $\eta \in \mathcal{Q}$，它的起点 $(0, 0)$ 在直线 $L$ 下方，而终点 $(n - 1, n + 1)$ 满足 $y - x = 2 > 1$，位于 $L$ *严格上方*。因为每步 $y - x$ 仅变 $\pm 1$，所以 $\eta$ 也**必然**在某个唯一的首触点 $P'$ 碰到直线 $L$。把 $P'$ 之后的步子再反射一次（记为 $\Psi(\eta)$），由于对称反射前后不改变 $P'$ 之前走过的部分，首触点 $P'$ 不变，且连续反射两次回到原路径。因此 $\Psi \circ \Phi = \operatorname{id}_{\mathcal{B}}$ 且 $\Phi \circ \Psi = \operatorname{id}_{\mathcal{Q}}$，故 $|\mathcal{B}| = |\mathcal{Q}| = \binom{(n-1)+(n+1)}{n-1} = \binom{2n}{n-1}$。
 
   **化简公式**：
 
@@ -363,7 +363,7 @@ $$
 | $(3, 5)$ | 正二十面体 | $12$ | $30$ | $20$ |
 
 
-  （你会看到它们恰好两两对偶：把正六面体和正八面体、正十二面体和正二十面体的 $(V, F)$ 互换就得到彼此，正四面体则和自己对偶。）
+  （它们恰好两两对偶：把正六面体和正八面体、正十二面体和正二十面体的 $(V, F)$ 互换就得到彼此，正四面体则和自己对偶。）
 
 ### 3.6
 

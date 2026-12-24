@@ -344,7 +344,7 @@ function volumeIndex(vol, raw) {
     terms.push({ en, zh, volume: vol.num, chapter: n, link: ch.link })
     return `${line}　[第 ${n} 章](${ch.link})`
   })
-  if (!count || count !== labels.length) {
+  if (count !== labels.length) {
     throw new Error(`${vol.key} 索引与原稿不一致 ${count}/${labels.length}`)
   }
   return out

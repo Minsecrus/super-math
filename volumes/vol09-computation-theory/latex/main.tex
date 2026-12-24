@@ -99,6 +99,14 @@
 \input{chapters/18_privacy}
 \input{chapters/19_lattices}
 
+% --- 第七编（第 20 章，ADR-0001 扩充骨架） ---
+\IfFileExists{chapters/20_arithmetic_circuits_tensor_complexity.tex}{%
+\partpage{算术电路与张量复杂度}{%
+  本编为 ADR-0001 规划之计算理论扩充骨架，衔接第~13 章代数复杂度与卷六·第~17--20 章张量渐近谱/算术张量几何，涵盖算术电路深度约化与移位偏导下界、矩阵乘法指数 $\omega$ 与激光法，以及 $\mathsf{VP}$ vs $\mathsf{VNP}$ 分离路线。%
+}%
+\input{chapters/20_arithmetic_circuits_tensor_complexity}%
+}{}
+
 % ============================================================================
 % 附录与书末可点击索引（附录 A/B 宽表用单栏；习题全解独立成册 solutions.tex）
 % ============================================================================

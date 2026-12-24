@@ -110,6 +110,17 @@
 \IfFileExists{chapters/18_lean4_typeclass_formalization.tex}{\input{chapters/18_lean4_typeclass_formalization}}{}%
 }{}
 
+% --- 第七编（第 19--22 章，ADR-0001 扩充骨架） ---
+\IfFileExists{chapters/19_algebraic_combinatorics_symmetric_schubert.tex}{%
+\partpage{代数组合、丛代数与高阶代数几何}{%
+  本编为 ADR-0001 规划之代数学扩充骨架，衔接对称群表示、箭图、Grassmannian 与同伦代数：涵盖对称函数、RSK、Schubert 演算与拟阵组合 Hodge 理论，丛代数与 Kazhdan--Lusztig/Soergel 双模，高阶代数 $K$-理论、导出与谱代数几何，以及凝缩数学、动机上同调与 $\mathbb{A}^1$-同伦论。%
+}%
+\input{chapters/19_algebraic_combinatorics_symmetric_schubert}%
+\IfFileExists{chapters/20_cluster_algebras_kl_soergel.tex}{\input{chapters/20_cluster_algebras_kl_soergel}}{}%
+\IfFileExists{chapters/21_higher_k_theory_derived_spectral_ag.tex}{\input{chapters/21_higher_k_theory_derived_spectral_ag}}{}%
+\IfFileExists{chapters/22_condensed_math_motivic_a1.tex}{\input{chapters/22_condensed_math_motivic_a1}}{}%
+}{}
+
 % ============================================================================
 % 附录与书末可点击索引（附录 A/B 宽表用单栏；习题全解独立成册 solutions.tex）
 % ============================================================================

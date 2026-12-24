@@ -41,9 +41,40 @@
 \pagestyle{fancy}
 
 \partpage{一阶逻辑、证明论与形式系统}{%
-  本编接管原第五卷逻辑与证明论核心，并预留模型论、集合论、逆向数学与 Lean 4/HoTT 元理论扩展位置。%
+  本编接管原第五卷一阶逻辑、证明论、SMT 与 G\"odel 不完备核心（第~1 章已完稿），并展开命题矢列演算切消、模态/直觉主义与亚结构逻辑骨架。%
 }
 \IfFileExists{chapters/01_logic.tex}{\input{chapters/01_logic}}{}
+\IfFileExists{chapters/02_propositional_sequent_cut_elim.tex}{\input{chapters/02_propositional_sequent_cut_elim}}{}
+\IfFileExists{chapters/03_modal_intuitionistic_linear_logic.tex}{\input{chapters/03_modal_intuitionistic_linear_logic}}{}
+
+\partpage{模型论与非标准分析}{%
+  规划涵盖紧致性、量词消去与范畴性、稳定理论与分叉、o-极小性与 NIP 模型论群，以及超积与非标准分析（骨架）。%
+}
+\IfFileExists{chapters/04_model_theory_quantifier_elimination.tex}{\input{chapters/04_model_theory_quantifier_elimination}}{}
+\IfFileExists{chapters/05_stability_forking_morley.tex}{\input{chapters/05_stability_forking_morley}}{}
+\IfFileExists{chapters/06_ominimality_nip_model_groups.tex}{\input{chapters/06_ominimality_nip_model_groups}}{}
+\IfFileExists{chapters/07_nonstandard_analysis_ultraproducts.tex}{\input{chapters/07_nonstandard_analysis_ultraproducts}}{}
+
+\partpage{公理集合论、力迫法与描述集合论}{%
+  规划涵盖 ZFC 与可构造宇宙 $L$、Cohen 力迫法与 Martin 公理、大基数与内模型，以及 Borel/射影层级与决定性公理（骨架）。%
+}
+\IfFileExists{chapters/08_zfc_ordinals_cardinals_constructible.tex}{\input{chapters/08_zfc_ordinals_cardinals_constructible}}{}
+\IfFileExists{chapters/09_forcing_independence_martin.tex}{\input{chapters/09_forcing_independence_martin}}{}
+\IfFileExists{chapters/10_large_cardinals_inner_models.tex}{\input{chapters/10_large_cardinals_inner_models}}{}
+\IfFileExists{chapters/11_descriptive_set_theory_determinacy.tex}{\input{chapters/11_descriptive_set_theory_determinacy}}{}
+
+\partpage{证明论、可计算性与逆向数学}{%
+  规划涵盖序数分析、Gentzen 相容性证明与证明挖掘，以及图灵度、算术/解析层级与逆向数学五大基准系统（骨架）。%
+}
+\IfFileExists{chapters/12_ordinal_analysis_proof_mining.tex}{\input{chapters/12_ordinal_analysis_proof_mining}}{}
+\IfFileExists{chapters/13_computability_degrees_reverse_math.tex}{\input{chapters/13_computability_degrees_reverse_math}}{}
+
+\partpage{类型论、HoTT 与形式化证明工程}{%
+  规划涵盖依值类型论与构造演算、同伦类型论与单值公理，以及 Lean~4/Mathlib 元理论与 AI 形式化证明校验（骨架）。%
+}
+\IfFileExists{chapters/14_dependent_type_theory_cic.tex}{\input{chapters/14_dependent_type_theory_cic}}{}
+\IfFileExists{chapters/15_homotopy_type_theory_univalence.tex}{\input{chapters/15_homotopy_type_theory_univalence}}{}
+\IfFileExists{chapters/16_lean4_mathlib_ai_verification.tex}{\input{chapters/16_lean4_mathlib_ai_verification}}{}
 
 
 \onecolumn

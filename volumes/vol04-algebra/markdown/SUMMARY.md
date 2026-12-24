@@ -39,6 +39,10 @@
 - [第 16 章 同伦代数：DGA、Koszul 对偶与 André–Quillen 同调](./16-homotopical-algebra-dga-koszul.md)
 - [第 17 章 计算代数：Gröbner 基与实半代数算法](./17-computational-algebra-groebner.md)
 - [第 18 章 代数结构的形式化工程与 Lean 4 类型类架构](./18-lean4-typeclass-formalization.md)
+- [第 19 章 代数组合：对称函数、Schubert 演算与组合 Hodge 理论](./19-algebraic-combinatorics-symmetric-schubert.md)
+- [第 20 章 丛代数、Kazhdan–Lusztig 理论与 Soergel 双模](./20-cluster-algebras-kl-soergel.md)
+- [第 21 章 代数 K-理论进阶、导出代数几何与谱代数几何](./21-higher-k-theory-derived-spectral-ag.md)
+- [第 22 章 凝缩数学、动机上同调与 A¹-同伦论导引](./22-condensed-math-motivic-a1.md)
 
 ## 附录与索引
 

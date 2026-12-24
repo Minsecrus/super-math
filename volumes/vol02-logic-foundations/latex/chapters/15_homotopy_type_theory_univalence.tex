@@ -1,0 +1,39 @@
+% ============================================================================
+% 15_homotopy_type_theory_univalence.tex — 第 15 章 同伦类型论与单值公理（骨架）
+% 参考归档：hott_book.pdf；衔接卷一·第 18 章高阶范畴与卷五·第 11 章同伦
+% ============================================================================
+\chapter{同伦类型论（HoTT）、单值公理与高阶归纳类型}\label{ch:15}
+
+\begin{intuition}[把类型视作空间、相等视作路径的综合同伦基础]
+  本章将第~14 章内涵依值类型论中的恒等类型赋予拓扑路径语义：建立 Eckmann--Hilton 交换律与 $h$-层级（命题、集合、群胚、$n$-类型），完整展开 Voevodsky 单值公理（$\mathrm{UA}$）及其推论（函数外延性、结构恒等原则 SIP），再用高阶归纳类型（HIT）完成综合代数拓扑经典证明 $\pi_1(S^1) \simeq \Z$，最后介绍计算性立方体类型论（Cubical TT）。待补齐完整证明、Lean~4 镜像与 6 道分层习题及解答。
+\end{intuition}
+
+\section{路径代数、同伦纤维与 \texorpdfstring{$h$}{h}-层级}\label{sec:ch15-paths}
+\begin{itemize}[leftmargin=1.6em]
+  \item TODO：路径拼接、逆路径、$\mathrm{transport}$ 与依赖路径 $\mathrm{ap}_d$；2-路径 Eckmann--Hilton 论点（$\pi_2$ 阿贝尔性）及弱 $\infty$-群胚结构。
+  \item TODO：可缩类型（$\mathrm{isContr}$）、同伦纤维、准逆 vs 半伴随等价（避免准逆类型非命题陷阱）以及 $h$-层级归纳定义（$-2$ 可缩 $\to$ $-1$ 命题 $\to$ $0$ 集合 $\to$ $1$ 群胚）。
+\end{itemize}
+
+\section{单值公理（Univalence）与结构恒等原则}\label{sec:ch15-ua}
+\begin{itemize}[leftmargin=1.6em]
+  \item TODO：$\mathrm{idtoeqv}: (A =_{\mathcal{U}} B) \to (A \simeq B)$ 为等价；单值公理直接推出函数外延性（$\mathrm{funext}$）与结构恒等原则（同构群/环/流形在类型论意义下相等）。
+  \item TODO：Voevodsky 单纯集模型（$\mathbf{sSet}$ 的 Kan 复形纤维化，回调卷一·第~17--18 章）相容性概览与排中律 $\mathrm{LEM}$ 在 $\mathrm{Prop}$ 上和 $\mathrm{UA}$ 相容（但在全类型上矛盾）。
+\end{itemize}
+
+\section{高阶归纳类型（HIT）与综合 \texorpdfstring{$\pi_1(S^1) \simeq \Z$}{pi1(S1) = Z}}\label{sec:ch15-hit}
+\begin{itemize}[leftmargin=1.6em]
+  \item TODO：圆周 $S^1$（点 \texttt{base} + 环路 \texttt{loop}）、悬垂 $\Sigma A$、推合（Pushout）、命题截断 $\|A\|_{-1}$ 与商类型。
+  \item TODO：编码--解码（Encode--Decode）完整证明 $\pi_1(S^1) \simeq \Z$；Freudenthal 悬垂定理、Hopf 纤维化与 $\pi_4(S^3) \simeq \Z/2\Z$ 综合证明路线。
+\end{itemize}
+
+\section{立方体类型论（Cubical TT）与计算性}\label{sec:ch15-cubical}
+\begin{itemize}[leftmargin=1.6em]
+  \item TODO：为何经典 $\mathrm{UA}$ 作为公理会卡住归约（Canonicity 丢失）；CCHM 立方体类型论（区间对象 $\mathbb{I}$、De Morgan 代数、$\mathrm{Glue}$ 类型与 Kan 填充）恢复计算性。
+  \item TODO：与 Lean~4（采用 UIP/K 与商类型/函数外延公理）的设计哲学比较。
+\end{itemize}
+
+\section{代码镜像与习题规划（待补）}\label{sec:ch15-plan}
+\begin{itemize}[leftmargin=1.6em]
+  \item TODO（代码）：Lean~4 实现路径代数、$\mathrm{isContr}$/$\mathrm{isProp}$/$\mathrm{isSet}$ 层级、半伴随等价与 Hedberg 定理（可判定相等的类型必为 $0$-类型/集合），附 Agda/Cubical 风格 $S^1$ 编码--解码对照代码。
+  \item TODO（习题，对应 \texttt{\_sol\_15.tex}）：(1) 易：证 $\mathrm{isContr}(A) \implies \mathrm{isProp}(A)$ 与 $\mathrm{isProp}(A) \implies \mathrm{isSet}(A)$；(2) 易：证明圆周 $S^1$ 的非依赖消去原理导出任何带自环路空间均有映射；(3) 中：证明 $\mathrm{UA}$ 推出 $\mathrm{bool} =_{\mathcal{U}} \mathrm{bool}$ 恰有两个路径（$\mathrm{id}$ 与 $\mathrm{not}$），从而否证 $\mathcal{U}$ 是集合；(4) 中：用编码--解码完成 $\mathrm{Code}(\mathrm{base}) = \Z$ 往返等价；(5) 难：证明 Hedberg 定理（可判定相等 $\implies$ UIP）；(6) 编：在 Lean~4 中无 \texttt{sorry} 证明 Eckmann--Hilton 交换定理。
+\end{itemize}

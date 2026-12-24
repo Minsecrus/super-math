@@ -42,6 +42,8 @@ CHAPTER_SPECS = [
     ("18_complex_kahler_calabi_yau.tex", "18-complex-kahler-calabi-yau.md", 18, "第 18 章 复流形、Kähler 几何与 Calabi–Yau 流形"),
     ("19_atiyah_singer_index_theorem.tex", "19-atiyah-singer-index-theorem.md", 19, "第 19 章 整体几何的终极合流：Atiyah–Singer 指标定理"),
     ("20_discrete_differential_geometry_tda.tex", "20-discrete-differential-geometry-tda.md", 20, "第 20 章 离散微分几何、计算几何与拓扑数据分析"),
+    ("21_floer_homology_fukaya_categories.tex", "21-floer-homology-fukaya-categories.md", 21, "第 21 章 现代辛拓扑深入：Floer 同调、Lagrangian 交截与 Fukaya A∞-范畴"),
+    ("22_noncommutative_geometry_spectral_triples.tex", "22-noncommutative-geometry-spectral-triples.md", 22, "第 22 章 Connes 非交换几何：谱三元组、循环上同调与 Baum–Connes 鸟瞰"),
     ("app_a_glossary.tex", "app-a-glossary.md", "A", "附录 A 几何拓扑核心术语中英对照与“无坐标–坐标–DEC”速查词典"),
     ("app_c_reading_guide.tex", "app-b-reading-guide.md", "B", "附录 B 原著蓝本定位与跨卷接口溯源表"),
     ("app_d_index.tex", "app-d-index.md", None, "名词索引（英中对照）"),
