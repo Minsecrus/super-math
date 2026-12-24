@@ -8,8 +8,7 @@
 \vspace*{0.08cm}
 \noindent{\color{PrimaryNavy}\rule{\linewidth}{1.6pt}}\par
 \vspace{6pt}
-\noindent{\heiti\fontsize{19}{22}\selectfont\bfseries\color{PrimaryNavy} 前\kern0.25em 言}%
-\hfill{\sffamily\fontsize{9}{11}\selectfont\color{MutedText} PREFACE}\par
+\noindent{\heiti\fontsize{19}{22}\selectfont\bfseries\color{PrimaryNavy} 前\kern0.25em 言}\par
 \vspace{4pt}
 \noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par
 \vspace{7pt}
@@ -26,8 +25,10 @@
 \end{tcolorbox}
 
 % --- 中段双栏编辑网格 ---
-\setlength{\columnsep}{7mm}
-\begin{multicols}{2}
+\ifnum\catcompact=1
+  \setlength{\columnsep}{7mm}
+  \begin{multicols}{2}
+\fi
 
 \subsection*{一、全卷脉络与主要参考}
 
@@ -47,7 +48,9 @@
   \item \textbf{如何查阅工具附录}：\textbf{附录~A} 收录术语与收敛阶速查词典，\textbf{附录~B} 整理原典出处与跨卷接口，书末\textbf{名词索引}可直达正文首次定义处。
 \end{itemize}
 
-\columnbreak
+\ifnum\catcompact=1
+  \columnbreak
+\fi
 
 \subsection*{三、记号与约定}
 
@@ -79,7 +82,9 @@
 
 \noindent 作为全书收束卷，本卷把卷三（泛函与 PDE）、卷五（流形与辛几何）、卷七（随机分析与统计推断）、卷八（守恒律与力学）及卷九（图算法与复杂度）的理论工具汇成一套可直接落地的科学计算与智能算法工具箱。
 
-\end{multicols}
+\ifnum\catcompact=1
+  \end{multicols}
+\fi
 
 \vspace{1pt}
 \noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par

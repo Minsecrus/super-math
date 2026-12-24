@@ -29,10 +29,15 @@
 
 \clearpage
 \makeatletter
-\begin{multicols}{2}[\chapter*{\contentsname}\markboth{\contentsname}{\contentsname}]
-  \small
+\ifnum\catcompact=1
+  \begin{multicols}{2}[\chapter*{\contentsname}\markboth{\contentsname}{\contentsname}]
+    \small
+    \@starttoc{toc}
+  \end{multicols}
+\else
+  \chapter*{\contentsname}\markboth{\contentsname}{\contentsname}
   \@starttoc{toc}
-\end{multicols}
+\fi
 \clearpage
 \makeatother
 

@@ -8,8 +8,7 @@
 \vspace*{0.08cm}
 \noindent{\color{PrimaryNavy}\rule{\linewidth}{1.6pt}}\par
 \vspace{6pt}
-\noindent{\heiti\fontsize{19}{22}\selectfont\bfseries\color{PrimaryNavy} 前\kern0.25em 言}%
-\hfill{\sffamily\fontsize{9}{11}\selectfont\color{MutedText} PREFACE}\par
+\noindent{\heiti\fontsize{19}{22}\selectfont\bfseries\color{PrimaryNavy} 前\kern0.25em 言}\par
 \vspace{4pt}
 \noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par
 \vspace{7pt}
@@ -26,8 +25,10 @@
 \end{tcolorbox}
 
 % --- 中段双栏编辑网格 ---
-\setlength{\columnsep}{7mm}
-\begin{multicols}{2}
+\ifnum\catcompact=1
+  \setlength{\columnsep}{7mm}
+  \begin{multicols}{2}
+\fi
 
 \subsection*{一、全卷脉络与主要参考}
 
@@ -48,7 +49,9 @@
   \item \textbf{如何查阅工具附录}：书末\textbf{附录~A} 收录术语与经典不等式速查，\textbf{附录~B} 整理原典出处与跨卷接口，\textbf{名词索引}可直达正文首次定义处。
 \end{itemize}
 
-\columnbreak
+\ifnum\catcompact=1
+  \columnbreak
+\fi
 
 \subsection*{三、记号与 Fourier 归一化约定}
 
@@ -83,7 +86,9 @@
 
 \noindent 本卷是全书连续数学的工具底座：向下支撑卷五（反函数定理、Fredholm 指标、热核与多复变）、卷六（$\zeta(s)$ 与解析数论）、卷七（测度论、随机矩阵与自由概率）、卷八（无界自伴算子、散射与 KMS 态）、卷九（鞍点渐近）与卷十（逼近、数值 PDE、粘性解与反问题）。
 
-\end{multicols}
+\ifnum\catcompact=1
+  \end{multicols}
+\fi
 
 \vspace{1pt}
 \noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par

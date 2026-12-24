@@ -8,8 +8,7 @@
 \vspace*{0.08cm}
 \noindent{\color{PrimaryNavy}\rule{\linewidth}{1.6pt}}\par
 \vspace{6pt}
-\noindent{\heiti\fontsize{19}{22}\selectfont\bfseries\color{PrimaryNavy} 前\kern0.25em 言}%
-\hfill{\sffamily\fontsize{9}{11}\selectfont\color{MutedText} PREFACE}\par
+\noindent{\heiti\fontsize{19}{22}\selectfont\bfseries\color{PrimaryNavy} 前\kern0.25em 言}\par
 \vspace{4pt}
 \noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par
 \vspace{7pt}
@@ -26,8 +25,10 @@
 \end{tcolorbox}
 
 % --- 中段双栏编辑网格 ---
-\setlength{\columnsep}{7mm}
-\begin{multicols}{2}
+\ifnum\catcompact=1
+  \setlength{\columnsep}{7mm}
+  \begin{multicols}{2}
+\fi
 
 \subsection*{一、全卷脉络与主要参考}
 
@@ -47,7 +48,9 @@
   \item \textbf{如何查阅工具附录}：书末\textbf{附录~A} 提供术语速查，\textbf{附录~B} 汇总原典文献与跨卷接口，\textbf{名词索引}可直达首次定义处。
 \end{itemize}
 
-\columnbreak
+\ifnum\catcompact=1
+  \columnbreak
+\fi
 
 \subsection*{三、记号与约定}
 
@@ -79,7 +82,9 @@
 
 \noindent 本卷五编彼此独立，读完第~1 章即可按兴趣直跳任一编。向上衔接卷一的 Topos、纤维化与高阶范畴；向下支撑卷三（超限归纳与非标准测度）、卷四（实闭域判定与 Lean~4 代数工程）、卷五（同伦直觉）及卷九（可计算性、自动机与复杂度理论）。
 
-\end{multicols}
+\ifnum\catcompact=1
+  \end{multicols}
+\fi
 
 \vspace{1pt}
 \noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par

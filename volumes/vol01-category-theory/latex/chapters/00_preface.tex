@@ -8,8 +8,7 @@
 \vspace*{0.08cm}
 \noindent{\color{PrimaryNavy}\rule{\linewidth}{1.6pt}}\par
 \vspace{6pt}
-\noindent{\heiti\fontsize{19}{22}\selectfont\bfseries\color{PrimaryNavy} 前\kern0.25em 言}%
-\hfill{\sffamily\fontsize{9}{11}\selectfont\color{MutedText} PREFACE}\par
+\noindent{\heiti\fontsize{19}{22}\selectfont\bfseries\color{PrimaryNavy} 前\kern0.25em 言}\par
 \vspace{4pt}
 \noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par
 \vspace{7pt}
@@ -26,8 +25,10 @@
 \end{tcolorbox}
 
 % --- 中段双栏编辑网格 ---
-\setlength{\columnsep}{7mm}
-\begin{multicols}{2}
+\ifnum\catcompact=1
+  \setlength{\columnsep}{7mm}
+  \begin{multicols}{2}
+\fi
 
 \subsection*{一、全卷脉络与主要参考}
 
@@ -47,7 +48,9 @@
   \item \textbf{如何查阅工具附录}：\textbf{附录~A} 收录术语中英及“数学--代码”对照速查，\textbf{附录~B} 整理原著出处与延伸阅读，书末\textbf{名词索引}可直达正文首次定义处。
 \end{itemize}
 
-\columnbreak
+\ifnum\catcompact=1
+  \columnbreak
+\fi
 
 \subsection*{三、记号与交换图约定}
 
@@ -80,7 +83,9 @@
 
 \noindent 并不要求先读完本卷再读其他分卷。若你当前的重点在分析、代数、几何或物理，完全可以从对应分卷起步，只在遇到“泛性质、伴随、阿贝尔范畴、Topos、幺半范畴或模型范畴”等概念时，把本卷当作结构词典按需翻查。
 
-\end{multicols}
+\ifnum\catcompact=1
+  \end{multicols}
+\fi
 
 \vspace{2pt}
 \noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par

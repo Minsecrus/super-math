@@ -33,8 +33,7 @@
 \vspace*{0.1cm}
 \noindent{\color{PrimaryNavy}\rule{\linewidth}{1.6pt}}\par
 \vspace{6pt}
-\noindent{\heiti\fontsize{18}{22}\selectfont\bfseries\color{PrimaryNavy} 习题全解目录}%
-\hfill{\sffamily\fontsize{9}{11}\selectfont\color{MutedText} SOLUTIONS CONTENTS}\par
+\noindent{\heiti\fontsize{18}{22}\selectfont\bfseries\color{PrimaryNavy} 习题全解目录}\par
 \vspace{4pt}
 \noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par
 \vspace{7pt}
@@ -50,11 +49,15 @@
 \end{tcolorbox}
 
 \makeatletter
-\setlength{\columnsep}{7mm}
-\begin{multicols}{2}
-  \small
+\ifnum\catcompact=1
+  \setlength{\columnsep}{7mm}
+  \begin{multicols}{2}
+    \small
+    \@starttoc{toc}
+  \end{multicols}
+\else
   \@starttoc{toc}
-\end{multicols}
+\fi
 \clearpage
 \makeatother
 

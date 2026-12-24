@@ -8,8 +8,7 @@
 \vspace*{0.05cm}
 \noindent{\color{PrimaryNavy}\rule{\linewidth}{1.6pt}}\par
 \vspace{5pt}
-\noindent{\heiti\fontsize{19}{22}\selectfont\bfseries\color{PrimaryNavy} 前\kern0.25em 言}%
-\hfill{\sffamily\fontsize{9}{11}\selectfont\color{MutedText} PREFACE}\par
+\noindent{\heiti\fontsize{19}{22}\selectfont\bfseries\color{PrimaryNavy} 前\kern0.25em 言}\par
 \vspace{3pt}
 \noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par
 \vspace{6pt}
@@ -26,8 +25,10 @@
 \end{tcolorbox}
 
 % --- 中段双栏编辑网格 ---
-\setlength{\columnsep}{7mm}
-\begin{multicols}{2}
+\ifnum\catcompact=1
+  \setlength{\columnsep}{7mm}
+  \begin{multicols}{2}
+\fi
 
 \subsection*{一、全卷脉络与主要参考}
 
@@ -47,7 +48,9 @@
   \item \textbf{如何查阅工具附录}：\textbf{附录~A} 收录术语速查词典，\textbf{附录~B} 整理原典文献与跨卷接口，书末\textbf{名词索引}可直达正文首次定义处。
 \end{itemize}
 
-\columnbreak
+\ifnum\catcompact=1
+  \columnbreak
+\fi
 
 \subsection*{三、记号与约定}
 
@@ -80,7 +83,9 @@
 
 \noindent 本卷以卷三的测度与泛函为底座，向下直接支撑卷八（统计力学 Gibbs 测度、相变与重正化）、卷九（概率方法、随机图与扩张图随机游走）以及卷十（数值 SDE、随机线代、MCMC 采样、最优传输与机器学习理论）。
 
-\end{multicols}
+\ifnum\catcompact=1
+  \end{multicols}
+\fi
 
 \vspace{0pt}
 \noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par

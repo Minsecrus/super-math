@@ -8,8 +8,7 @@
 \vspace*{0.08cm}
 \noindent{\color{PrimaryNavy}\rule{\linewidth}{1.6pt}}\par
 \vspace{6pt}
-\noindent{\heiti\fontsize{19}{22}\selectfont\bfseries\color{PrimaryNavy} 前\kern0.25em 言}%
-\hfill{\sffamily\fontsize{9}{11}\selectfont\color{MutedText} PREFACE}\par
+\noindent{\heiti\fontsize{19}{22}\selectfont\bfseries\color{PrimaryNavy} 前\kern0.25em 言}\par
 \vspace{4pt}
 \noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par
 \vspace{7pt}
@@ -26,8 +25,10 @@
 \end{tcolorbox}
 
 % --- 中段双栏编辑网格 ---
-\setlength{\columnsep}{7mm}
-\begin{multicols}{2}
+\ifnum\catcompact=1
+  \setlength{\columnsep}{7mm}
+  \begin{multicols}{2}
+\fi
 
 \subsection*{一、全卷脉络与主要参考}
 
@@ -48,7 +49,9 @@
   \item \textbf{如何查阅工具附录}：\textbf{附录~A} 提供术语与复杂度速查词典，\textbf{附录~B} 整理原典出处与跨卷接口，书末\textbf{名词索引}可直达正文首次定义处。
 \end{itemize}
 
-\columnbreak
+\ifnum\catcompact=1
+  \columnbreak
+\fi
 
 \subsection*{三、记号与约定}
 
@@ -80,7 +83,9 @@
 
 \noindent 本卷三条主线（组合与谱图、算法与复杂度、编码与密码）高度模块化，可按兴趣独立切入；向下与卷六（数论算法与张量渐近谱）、卷七（随机图与高维集中）及卷十（连续优化、采样与学习理论）紧密互补。
 
-\end{multicols}
+\ifnum\catcompact=1
+  \end{multicols}
+\fi
 
 \vspace{1pt}
 \noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par

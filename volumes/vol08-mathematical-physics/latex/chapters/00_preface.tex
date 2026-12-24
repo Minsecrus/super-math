@@ -8,8 +8,7 @@
 \vspace*{0.05cm}
 \noindent{\color{PrimaryNavy}\rule{\linewidth}{1.6pt}}\par
 \vspace{5pt}
-\noindent{\heiti\fontsize{19}{22}\selectfont\bfseries\color{PrimaryNavy} 前\kern0.25em 言}%
-\hfill{\sffamily\fontsize{9}{11}\selectfont\color{MutedText} PREFACE}\par
+\noindent{\heiti\fontsize{19}{22}\selectfont\bfseries\color{PrimaryNavy} 前\kern0.25em 言}\par
 \vspace{3pt}
 \noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par
 \vspace{6pt}
@@ -26,8 +25,10 @@
 \end{tcolorbox}
 
 % --- 中段双栏编辑网格 ---
-\setlength{\columnsep}{7mm}
-\begin{multicols}{2}
+\ifnum\catcompact=1
+  \setlength{\columnsep}{7mm}
+  \begin{multicols}{2}
+\fi
 
 \subsection*{一、全卷脉络与主要参考}
 
@@ -47,7 +48,9 @@
   \item \textbf{如何查阅工具附录}：\textbf{附录~A} 收录术语速查词典，\textbf{附录~B} 整理原典文献与跨卷接口，书末\textbf{名词索引}可直达正文首次定义处。
 \end{itemize}
 
-\columnbreak
+\ifnum\catcompact=1
+  \columnbreak
+\fi
 
 \subsection*{三、记号与约定}
 
@@ -80,7 +83,9 @@
 
 \noindent 本卷五编相对独立，物理背景或数学背景的读者均可按底部路线选读。向下与卷十的辛积分器、有限体积守恒律与变分偏微分方程求解形成数值呼应，同时反哺卷五的辛拓扑、规范场与示性类直觉。
 
-\end{multicols}
+\ifnum\catcompact=1
+  \end{multicols}
+\fi
 
 \vspace{0pt}
 \noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par

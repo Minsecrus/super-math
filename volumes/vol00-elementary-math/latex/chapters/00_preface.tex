@@ -8,8 +8,7 @@
 \vspace*{0.08cm}
 \noindent{\color{PrimaryNavy}\rule{\linewidth}{1.6pt}}\par
 \vspace{6pt}
-\noindent{\heiti\fontsize{19}{22}\selectfont\bfseries\color{PrimaryNavy} 前\kern0.25em 言}%
-\hfill{\sffamily\fontsize{9}{11}\selectfont\color{MutedText} PREFACE}\par
+\noindent{\heiti\fontsize{19}{22}\selectfont\bfseries\color{PrimaryNavy} 前\kern0.25em 言}\par
 \vspace{4pt}
 \noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par
 \vspace{7pt}
@@ -26,8 +25,10 @@
 \end{tcolorbox}
 
 % --- 中段双栏编辑网格 ---
-\setlength{\columnsep}{7mm}
-\begin{multicols}{2}
+\ifnum\catcompact=1
+  \setlength{\columnsep}{7mm}
+  \begin{multicols}{2}
+\fi
 
 \subsection*{一、全卷脉络与主要参考}
 
@@ -46,7 +47,9 @@
   \item \textbf{如何查阅工具附录}：遗忘术语可随时翻查书末\textbf{附录~A}（中英术语速查）与\textbf{名词索引}；想顺藤摸瓜延伸阅读，或查看本章在后续分卷的升级去向，可直接查阅\textbf{附录~B}。
 \end{itemize}
 
-\columnbreak
+\ifnum\catcompact=1
+  \columnbreak
+\fi
 
 \subsection*{三、记号与约定}
 
@@ -78,7 +81,9 @@
 
 \noindent 不必把全卷 14 章逐字读完再进入后续分卷：掌握第~1--3 章即可切入卷一（范畴论）、卷二（逻辑）与卷九（组合与计算）；掌握第~4--6 章可进入卷四（代数）与卷六（数论）；掌握第~7--9 章可对接卷五（几何）；掌握第~10--14 章则足以打开卷三（分析）、卷七（概率统计）、卷八（数学物理）与卷十（计算数学）。
 
-\end{multicols}
+\ifnum\catcompact=1
+  \end{multicols}
+\fi
 
 \vspace{1pt}
 \noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par
