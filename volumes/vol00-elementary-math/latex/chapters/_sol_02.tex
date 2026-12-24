@@ -1,0 +1,112 @@
+% _sol_02.tex — 第零卷第 2 章参考解答
+
+\section*{第 2 章}
+
+\begin{solution}[2.1]
+  一层一层把 $\neg$ 往里推（每跨过一个量词就翻号）：
+  \begin{enumerate}[leftmargin=2.0em, label=(\alph*)]
+    \item 否定：$\exists x \in \R,\; \forall y \in \R,\; x + y \neq 0$。\\
+    \textbf{原命题为真}（给任何实数 $x$，都能挑出它的相反数 $y = -x$ 使 $x + y = 0$）。
+    \item 否定：$\forall y \in \R,\; \exists x \in \R,\; x + y \neq 0$。\\
+    \textbf{否定为真}（无论你固定哪一个实数 $y$，只要挑 $x = 1 - y$，就有 $x + y = 1 \neq 0$）。
+    \item 否定：$\exists\varepsilon > 0,\; \forall N \in \N,\; \exists n \ge N,\; \frac{1}{n+1} \ge \varepsilon$。\\
+    \textbf{原命题为真}（这就是 $\lim_{n\to\infty} \frac{1}{n+1} = 0$：任给 $\varepsilon > 0$，取任意大于 $1/\varepsilon$ 的自然数 $N$，当 $n \ge N$ 时都有 $\frac{1}{n+1} < \frac{1}{N} < \varepsilon$）。
+  \end{enumerate}
+\end{solution}
+
+\begin{solution}[2.2]
+  \textbf{(a) 若 $3 \mid n^2$ 则 $3 \mid n$（逆否证明）。}
+  改证逆否命题：“若 $3 \nmid n$，则 $3 \nmid n^2$”。设 $n$ 不能被 $3$ 整除，按除以 $3$ 的余数分为两类：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 若 $n = 3k + 1$（$k \in \Z$），则 $n^2 = 9k^2 + 6k + 1 = 3(3k^2 + 2k) + 1$，除以 $3$ 余 $1$；
+    \item 若 $n = 3k + 2$（$k \in \Z$），则 $n^2 = 9k^2 + 12k + 4 = 3(3k^2 + 4k + 1) + 1$，除以 $3$ 还是余 $1$。
+  \end{itemize}
+  两种情形下都有 $3 \nmid n^2$，逆否命题证毕，故原命题成立。
+
+  \textbf{(b) $\sqrt{3}$ 是无理数（反证法）。}
+  假设 $\sqrt{3}$ 是有理数，那么可以把它写成\textbf{最简分数} $\sqrt{3} = \frac{a}{b}$，其中 $a, b \in \N^+$ 且 $\gcd(a, b) = 1$（没有大于 $1$ 的公因子）。两边平方去分母得 $a^2 = 3b^2$，可见 $3 \mid a^2$。由 (a) 立得 $3 \mid a$，于是可写 $a = 3k$（$k \in \N^+$）。代回得 $9k^2 = 3b^2$，约去 $3$ 得 $b^2 = 3k^2$，即 $3 \mid b^2$。再次使用 (a) 得 $3 \mid b$。这样 $a$ 和 $b$ 就同时被 $3$ 整除，与最简分数假设矛盾。故 $\sqrt{3}$ 必为无理数。
+\end{solution}
+
+\begin{solution}[2.3]
+  \textbf{(a) 平方和公式。}
+  \emph{基础步}：当 $n = 1$ 时，左边是 $1^2 = 1$，右边是 $\frac{1\cdot 2\cdot 3}{6} = 1$，相等。
+
+  \emph{归纳步}：假设对某个 $n \ge 1$ 成立 $\sum_{k=1}^n k^2 = \frac{n(n+1)(2n+1)}{6}$。看 $n + 1$ 时：
+  \begin{align*}
+    \sum_{k=1}^{n+1} k^2
+    &= \frac{n(n+1)(2n+1)}{6} + (n + 1)^2 \\
+    &= \frac{n + 1}{6}\bigl(n(2n + 1) + 6(n + 1)\bigr) \\
+    &= \frac{n + 1}{6}(2n^2 + 7n + 6)
+     = \frac{(n + 1)(n + 2)(2n + 3)}{6}.
+  \end{align*}
+  右边恰好是公式里把 $n$ 换成 $n + 1$ 的结果，由第一归纳法对一切 $n \ge 1$ 成立。
+
+  \textbf{(b) Bernoulli 不等式 $(1 + x)^n \ge 1 + nx$（$x \ge -1,\; n \ge 0$）。}
+  \emph{基础步}：当 $n = 0$ 时，左边是 $(1 + x)^0 = 1$（约定 $0^0 = 1$），右边是 $1 + 0 = 1$，成立。
+
+  \emph{归纳步}：假设对某个 $n \ge 0$ 有 $(1 + x)^n \ge 1 + nx$。因为已知 $x \ge -1$，所以 \textbf{$1 + x \ge 0$}，在不等式两边同时乘以 $1 + x$ \textbf{不会改变不等号方向}（这里正是用到 $x \ge -1$ 的关键位置）：
+  \[
+    (1 + x)^{n+1} = (1 + x)^n (1 + x) \ge (1 + nx)(1 + x) = 1 + (n + 1)x + n x^2.
+  \]
+  最后因为 $n \ge 0$ 且 $x^2 \ge 0$，所以 $n x^2 \ge 0$，直接舍去这一非负项就得到 $(1 + x)^{n+1} \ge 1 + (n + 1)x$。由第一归纳法证毕。
+\end{solution}
+
+\begin{solution}[2.4]
+  \textbf{(a) 大于 $1$ 的整数均可素分解（强归纳法）。}
+  对 $n \ge 2$ 用强归纳法。基础步 $n = 2$ 本身是素数，即 $1$ 个素数之积，成立。归纳步：给定 $n > 2$，假设 $2, 3, \dots, n - 1$ 中的每个整数都能写成有限个素数之积。分两种情况看 $n$：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 若 $n$ 本身是素数，结论直接成立；
+    \item 若 $n$ 是合数，按定义可以拆成 $n = ab$，其中 $2 \le a < n$ 且 $2 \le b < n$。由强归纳假设，$a$ 和 $b$ 各自都能写成有限个素数的乘积；把两串乘积拼在一起，就得到 $n$ 的素数乘积表示。
+  \end{itemize}
+  （注：素分解的\emph{唯一性}还需要第~4 章的 Euclid 引理。）
+
+  \textbf{(b) $3$ 分和 $5$ 分邮资问题。}
+  因为归纳步需要往回退 $3$ 步（使用 $P(n - 3)$），所以需要手工检查 $3$ 个连续的基础情形：
+  \[
+    8 = 3 + 5, \qquad 9 = 3 + 3 + 3, \qquad 10 = 5 + 5.
+  \]
+  归纳步：对任意整数 $n \ge 11$，假设所有 $8 \le k < n$ 的邮资都能凑出。特别地，因为 $n \ge 11$ 保证了 $n - 3 \ge 8$，所以 $n - 3$ 分邮资能够由若干张 $3$ 分和 $5$ 分邮票凑出；再往信封上多贴一张 $3$ 分邮票，就正好凑出 $n$ 分。由强归纳法，所有 $n \ge 8$ 的整数邮资都可以凑出。
+\end{solution}
+
+\begin{solution}[2.5]
+  用反证法配合良序原理。假设存在正整数解 $(x, y, z)$ 满足 $x^2 + y^2 = 3z^2$。把所有正整数解对应的第三个分量 $z$ 收成一个非空正整数集合，由良序原理取\textbf{最小的 $z$}，以及对应的一组正整数解 $(x, y, z)$。
+
+  先看任何整数平方除以 $3$ 的余数（和习题~2.2 相同）：$3k$ 的平方余 $0$，$3k + 1$ 与 $3k + 2$ 的平方都余 $1$。现在把 $x^2 + y^2$ 除以 $3$，两项余数各从 $\{0, 1\}$ 里挑一个，相加只可能得到 $0$、$1$ 或 $2$。要使总和被 $3$ 整除（等于 $3z^2$），\textbf{唯一的可能是两项余数同时为 $0$}，即 $3 \mid x^2$ 且 $3 \mid y^2$。
+
+  由习题~2.2(a) 知 $3 \mid x$ 且 $3 \mid y$，于是写 $x = 3x_1$、$y = 3y_1$（$x_1, y_1 \in \N^+$）。代回原方程得
+  \[
+    9x_1^2 + 9y_1^2 = 3z^2 \;\Longrightarrow\; 3(x_1^2 + y_1^2) = z^2.
+  \]
+  由此可见 $3 \mid z^2$，再次用习题~2.2(a) 得 $3 \mid z$，写 $z = 3z_1$（$z_1 \in \N^+$）。代入上式并约去 $3$，立刻得到
+  \[
+    x_1^2 + y_1^2 = 3z_1^2.
+  \]
+  这样 $(x_1, y_1, z_1)$ 也是一组正整数解，而且 $0 < z_1 = z/3 < z$，与最初选取的 $z$ “最小”矛盾。故原方程无正整数解。
+
+  \textbf{推论（圆 $x^2 + y^2 = 3$ 无有理点）}：假设存在有理点 $(u, v) \in \Q^2$ 满足 $u^2 + v^2 = 3$。把 $u, v$ 通分成公分母 $z \in \N^+$，即 $u = \frac{a}{z}, v = \frac{b}{z}$（$a, b \in \Z$），则 $a^2 + b^2 = 3z^2$。取绝对值 $x = |a|, y = |b| \ge 0$：若 $x = 0$ 则 $y^2 = 3z^2$ 与 $\sqrt{3}$ 无理矛盾（$y = 0$ 同理），故 $x, y, z$ 全为正整数，与刚才证得的无解结论矛盾。
+\end{solution}
+
+\begin{solution}[2.6]
+  下面纯 Python 脚本检查有限域 $\{1, \dots, 20\}$ 上的两种量词顺序并自动打印反例，同时核验平方和与立方和公式。
+\begin{pythoncode}
+U = list(range(1, 21))
+
+def check_quantifiers(name, pred):
+    ae = all(any(pred(x, y) for y in U) for x in U)
+    ea = any(all(pred(x, y) for x in U) for y in U)
+    print(f"{name}: forall x exists y -> {ae}, exists y forall x -> {ea}")
+    if not ea:
+        # 展示几个代表性 y 的反例 x
+        for y in (1, 12, 20):
+            bad_x = next(x for x in U if not pred(x, y))
+            print(f"  if y={y}, counterexample x={bad_x}")
+
+check_quantifiers("x | y", lambda x, y: y % x == 0)
+check_quantifiers("x <= y", lambda x, y: x <= y)
+
+sq_ok = all(sum(k * k for k in range(1, n + 1)) == n * (n + 1) * (2 * n + 1) // 6 for n in range(1, 501))
+cu_ok = all(sum(k ** 3 for k in range(1, n + 1)) == (n * (n + 1) // 2) ** 2 for n in range(1, 501))
+print("sum of squares (1..500):", sq_ok, "sum of cubes (1..500):", cu_ok)
+\end{pythoncode}
+  运行结果：\texttt{x | y} 下“$\forall x\,\exists y$”为真（每个 $x$ 总能选 $y = x$ 整除自己），而“$\exists y\,\forall x$”为假（没有一个不超过 $20$ 的数能被 $1$ 到 $20$ 所有数同时整除）；\texttt{x <= y} 下两者都为真（因为 $y = 20$ 是最大元，包揽了全部 $x$）。两条求和公式在 $1 \le n \le 500$ 上全部返回 \texttt{True}。
+\end{solution}

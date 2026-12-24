@@ -15,6 +15,7 @@ const PUBLIC_PDF_DIR = path.join(DOCS_DIR, 'public', 'pdfs')
 const SIDEBAR_OUT = path.join(SITE_ROOT, '.vitepress', 'sidebar.generated.json')
 
 const VOLUMES = [
+  { key: 'vol00', dir: 'vol00-elementary-math', num: '第零卷', name: '超级初等数学', subtitle: '证明、代数、几何与微积分桥梁' },
   { key: 'vol01', dir: 'vol01-category-theory', num: '第一卷', name: '超级范畴论', subtitle: '结构、计算与高阶综合' },
   { key: 'vol02', dir: 'vol02-logic-foundations', num: '第二卷', name: '超级逻辑与数学基础', subtitle: '模型、集合、证明与形式化' },
   { key: 'vol03', dir: 'vol03-analysis', num: '第三卷', name: '超级分析学', subtitle: '正则性、对偶、算子与演化' },

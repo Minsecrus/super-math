@@ -84,6 +84,7 @@ class VolumeSpec:
 
 
 VOLUMES: list[VolumeSpec] = [
+    VolumeSpec("vol00", "volumes/vol00-elementary-math", "第零卷", "超级初等数学", "证明、代数、几何与微积分桥梁"),
     VolumeSpec("vol01", "volumes/vol01-category-theory", "第一卷", "超级范畴论", "结构、计算与高阶综合"),
     VolumeSpec("vol02", "volumes/vol02-logic-foundations", "第二卷", "超级逻辑与数学基础", "模型、集合、证明与形式化"),
     VolumeSpec("vol03", "volumes/vol03-analysis", "第三卷", "超级分析学", "正则性、对偶、算子与演化"),

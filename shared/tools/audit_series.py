@@ -26,7 +26,7 @@ else:
     )
 
 ROOT = Path(__file__).resolve().parents[2]
-CROSS = re.compile(r"卷([一二三四五六七八九十])·?\s*(?:第|Ch\.)[~\s]*(\d+(?:(?:、|--|–)\d+)*)")
+CROSS = re.compile(r"卷([零〇一二三四五六七八九十])·?\s*(?:第|Ch\.)[~\s]*(\d+(?:(?:、|--|–)\d+)*)")
 ORDINAL = "〇一二三四五六七八九十"
 
 
@@ -95,8 +95,9 @@ def audit_text(volume, count, chapters):
         )
         require(r"\IfFileExists" not in html_source, f"{volume.name} unexpanded conditional")
     for roman, group in CROSS.findall(corpus):
+        roman_key = "〇" if roman == "零" else roman
         for chapter in re.findall(r"\d+", group):
-            require((roman, int(chapter)) in chapters, f"{volume.name} missing chapter {roman}.{chapter}")
+            require((roman_key, int(chapter)) in chapters, f"{volume.name} missing chapter {roman}.{chapter}")
     print(
         f"{volume.name}: {count} chapters, {len(expected)} pairs ({ex_chapters} ex-ch), "
         f"{len(refs)} refs, {len(index)} terms, {len(CROSS.findall(corpus))} chapter references"
@@ -164,9 +165,9 @@ def main():
     parser.add_argument("--text-only", action="store_true")
     parser.add_argument("--combined", type=Path, help="Also inspect an edition with answers appended")
     args = parser.parse_args()
-    all_vols = [next((ROOT / "volumes").glob(f"vol{i:02d}-*")) for i in range(1, 11)]
+    all_vols = [next((ROOT / "volumes").glob(f"vol{i:02d}-*")) for i in range(0, 11)]
     active = []
-    for v_idx, d in enumerate(all_vols, 1):
+    for v_idx, d in enumerate(all_vols, 0):
         ch_files = sorted(
             f for f in (d / "latex" / "chapters").glob("[0-9][0-9]_*.tex")
             if not f.name.startswith("00_")

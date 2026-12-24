@@ -910,6 +910,20 @@ def convert_tex(
     text = re.sub(r"\\\[\s*\\begin\{tikzcd\}(.*?)\\end\{tikzcd\}\s*\\\]", stash_tikzcd, text, flags=re.S)
     text = re.sub(r"\\begin\{tikzcd\}(.*?)\\end\{tikzcd\}", stash_tikzcd, text, flags=re.S)
 
+    # 6b. 矢量 TikZ 示意图在 Markdown 中降级为简洁提示（完整矢量图保留于 PDF 版）
+    def stash_tikzpic(_m: re.Match) -> str:
+        diagram_slots.append("> *［本处矢量示意图详见配套 PDF 版本］*")
+        return f"\n@@DIAG{len(diagram_slots) - 1}@@\n"
+
+    text = re.sub(
+        r"\\begin\{center\}\s*\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}\s*\\end\{center\}",
+        stash_tikzpic,
+        text,
+        flags=re.S,
+    )
+    text = re.sub(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", stash_tikzpic, text, flags=re.S)
+    text = re.sub(r"\\(?:begin|end)\{center\}", "\n", text)
+
     # 7. \texorpdfstring 展开（保留数学形式）
     def strip_texorpdfstring(src: str) -> str:
         out, i, needle = [], 0, r"\texorpdfstring{"

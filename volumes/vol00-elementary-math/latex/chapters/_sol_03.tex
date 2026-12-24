@@ -1,0 +1,147 @@
+% _sol_03.tex — 第零卷第 3 章参考解答
+
+\section*{第 3 章}
+
+\begin{solution}[3.1]
+  用隔板法公式（$k = 4$ 个变量，需要 $k - 1 = 3$ 根隔板）：
+  \begin{enumerate}[leftmargin=2.0em, label=(\alph*)]
+    \item \textbf{非负整数解}：$\binom{12 + 4 - 1}{4 - 1} = \binom{15}{3} = \frac{15 \cdot 14 \cdot 13}{6} = 455$。
+    \item \textbf{正整数解}：先给四个变量各预留 $1$，剩 $12 - 4 = 8$ 自由分配，答案为 $\binom{8 + 4 - 1}{4 - 1} = \binom{11}{3} = \frac{11 \cdot 10 \cdot 9}{6} = 165$。
+    \item \textbf{$x_1 \ge 2$ 且其余 $\ge 0$}：令 $x_1' = x_1 - 2 \ge 0$，方程化为 $x_1' + x_2 + x_3 + x_4 = 10$ 的非负整数解，答案为 $\binom{10 + 4 - 1}{4 - 1} = \binom{13}{3} = \frac{13 \cdot 12 \cdot 11}{6} = 286$。
+  \end{enumerate}
+\end{solution}
+
+\begin{solution}[3.2]
+  \textbf{(a) 交错和}：在 $(1 + x)^n = \sum_{k=0}^n \binom{n}{k} x^k$ 中代入 $x = -1$，左边为 $(1 - 1)^n = 0^n = 0$（因为 $n \ge 1$），右边恰好为 $\sum_{k=0}^n (-1)^k \binom{n}{k}$，等式立即成立。
+
+  \textbf{(b) 求导算一次矩与二次矩}：对两边求一次导数得
+  \[
+    n(1 + x)^{n-1} = \sum_{k=1}^n k\binom{n}{k} x^{k-1}.
+  \]
+  代入 $x = 1$ 立得 $\sum_{k=0}^n k\binom{n}{k} = n 2^{n-1}$。
+
+  再对上式求一次导数得
+  \[
+    n(n - 1)(1 + x)^{n-2} = \sum_{k=2}^n k(k - 1)\binom{n}{k} x^{k-2}.
+  \]
+  代入 $x = 1$ 得 $\sum_{k=0}^n k(k - 1)\binom{n}{k} = n(n - 1) 2^{n-2}$。把左边拆成 $\sum k^2\binom{n}{k} - \sum k\binom{n}{k}$ 再移项相加：
+  \[
+    \sum_{k=0}^n k^2\binom{n}{k} = n(n - 1)2^{n-2} + n 2^{n-1} = n(n - 1 + 2)2^{n-2} = n(n + 1)2^{n-2}.
+  \]
+  （验算 $n = 2$：$0 + 1\cdot 2 + 4\cdot 1 = 6 = 2\cdot 3\cdot 1$，吻合。）
+\end{solution}
+
+\begin{solution}[3.3]
+  记 $\mathcal{B}$ 为从 $(0, 0)$ 到 $(n, n)$ 的所有“坏路径”（至少触碰一次直线 $L : y = x + 1$），记 $\mathcal{Q}$ 为从 $(0, 0)$ 到 $(n - 1, n + 1)$ 的所有向右/向上格点路径。
+
+  \textbf{定义映射 $\Phi : \mathcal{B} \to \mathcal{Q}$}：对任意坏路径 $\gamma \in \mathcal{B}$，因为起点 $(0, 0)$ 在 $L$ 下方，每步只让 $y - x$ 改变 $\pm 1$，首次越过 $y = x$ 时必恰好落在 $L$ 上某个格点 $P = (a, a + 1)$。保留 $P$ 之前的路径不变，把 $P$ 之后的所有步子做“向右 $\leftrightarrow$ 向上”互换（即沿直线 $L$ 反射）。设原路径在 $P$ 之后还剩 $r$ 步向右和 $u$ 步向上，则 $a + r = n$、$(a + 1) + u = n$，故 $r = n - a$、$u = n - a - 1$。互换之后新终点为
+  \[
+    \bigl(a + u,\; (a + 1) + r\bigr) = (n - 1,\; n + 1),
+  \]
+  故 $\Phi(\gamma) \in \mathcal{Q}$。
+
+  \textbf{构造逆映射说明 $\Phi$ 是双射}：对任意路径 $\eta \in \mathcal{Q}$，它的起点 $(0, 0)$ 在直线 $L$ 下方，而终点 $(n - 1, n + 1)$ 满足 $y - x = 2 > 1$，位于 $L$ \emph{严格上方}。因为每步 $y - x$ 仅变 $\pm 1$，所以 $\eta$ 也\textbf{必然}在某个唯一的首触点 $P'$ 碰到直线 $L$。把 $P'$ 之后的步子再反射一次（记为 $\Psi(\eta)$），由于对称反射前后不改变 $P'$ 之前走过的部分，首触点 $P'$ 不变，且连续反射两次回到原路径！因此 $\Psi \circ \Phi = \operatorname{id}_{\mathcal{B}}$ 且 $\Phi \circ \Psi = \operatorname{id}_{\mathcal{Q}}$，故 $|\mathcal{B}| = |\mathcal{Q}| = \binom{(n-1)+(n+1)}{n-1} = \binom{2n}{n-1}$。
+
+  \textbf{化简公式}：
+  \[
+    C_n = \binom{2n}{n} - \binom{2n}{n-1}
+    = \binom{2n}{n}\left(1 - \frac{n}{n + 1}\right)
+    = \frac{1}{n + 1}\binom{2n}{n}.
+  \]
+\end{solution}
+
+\begin{solution}[3.4]
+  \textbf{(a) 容斥原理计数}。在 $U = \{1, 2, \dots, 1000\}$ 中，记 $A_2, A_3, A_5$ 分别为 $2, 3, 5$ 的倍数集。用向下取整算各交集大小：
+  \begin{align*}
+    |A_2| &= 500, & |A_3| &= \lfloor 1000/3 \rfloor = 333, & |A_5| &= 200, \\
+    |A_2 \cap A_3| &= \lfloor 1000/6 \rfloor = 166, & |A_2 \cap A_5| &= 100, & |A_3 \cap A_5| &= \lfloor 1000/15 \rfloor = 66, \\
+    |A_2 \cap A_3 \cap A_5| &= \lfloor 1000/30 \rfloor = 33.
+  \end{align*}
+  由容斥原理，至少能被 $2, 3, 5$ 之一整除的个数为
+  \[
+    |A_2 \cup A_3 \cup A_5| = (500 + 333 + 200) - (166 + 100 + 66) + 33 = 734.
+  \]
+  因此都不能整除的整数个数为 $1000 - 734 = 266$。
+
+  \textbf{(b) 鸽巢原理证明等和子集}。设选出的 $10$ 个互不相同的数为 $S \subseteq \{1, \dots, 100\}$。考察 $S$ 的所有非空子集：一共有 $2^{10} - 1 = 1023$ 个（去掉空集；甚至去掉 $S$ 本身也还剩 $1022$ 个非空真子集）。
+
+  看它们的元素之和（作为“鸽笼”）：任意一个非空子集的和至少是 $1$，最大不会超过最大的 $9$ 个数之和 $92 + 93 + \cdots + 100 = 864$（如果算上 $S$ 自身最大也不过 $91 + \cdots + 100 = 955$）。因此可能的和值总数至多只有 $955$ 种（如果只取真子集更是只有 $864$ 种），严格小于非空子集个数 $1023$。
+
+  由鸽巢原理，必存在两个不同的非空子集 $A \neq B$ 满足 $\sum_{a\in A} a = \sum_{b\in B} b$。把它们的公共部分 $A \cap B$ 同时从两边剔除，得到 $A' = A \setminus B$ 和 $B' = B \setminus A$：它们显然互不相交，和值依然相等，并且不可能其中一个是空集（因为元素全为正数，若 $A' = \emptyset$ 则 $B'$ 之和也为 $0$，迫使 $B' = \emptyset$，从而 $A = B$ 矛盾）。
+\end{solution}
+
+\begin{solution}[3.5]
+  由双计关系 $pF = 2E = qV$，把 $V$ 和 $F$ 全部用 $E$ 表示：$V = \frac{2E}{q}$，$F = \frac{2E}{p}$。代入 Euler 公式 $V - E + F = 2$：
+  \[
+    \frac{2E}{q} - E + \frac{2E}{p} = 2
+    \;\Longleftrightarrow\;
+    E\left(\frac{2}{p} + \frac{2}{q} - 1\right) = 2
+    \;\Longleftrightarrow\;
+    \frac{1}{p} + \frac{1}{q} = \frac{1}{2} + \frac{1}{E}.
+  \]
+  由于 $E > 0$，立刻得到关键不等式 $\frac{1}{p} + \frac{1}{q} > \frac{1}{2}$。又因 $p \ge 3$ 且 $q \ge 3$，如果 $p \ge 4$ 且 $q \ge 4$ 则 $\frac{1}{p} + \frac{1}{q} \le \frac{1}{2}$ 矛盾，故 $p, q$ 中至少有一个等于 $3$。逐一穷举全部五组整数解并用 $E = \frac{2pq}{2p + 2q - pq}$ 计算 $(V, E, F)$：
+  \begin{center}
+    \footnotesize
+    \begin{tabular}{@{}ccccc@{}}
+      \toprule
+      $(p, q)$ & 正多面体 & 顶点 $V$ & 棱 $E$ & 面 $F$ \\
+      \midrule
+      $(3, 3)$ & 正四面体 & $4$ & $6$ & $4$ \\
+      $(4, 3)$ & 正六面体（立方体） & $8$ & $12$ & $6$ \\
+      $(3, 4)$ & 正八面体 & $6$ & $12$ & $8$ \\
+      $(5, 3)$ & 正十二面体 & $20$ & $30$ & $12$ \\
+      $(3, 5)$ & 正二十面体 & $12$ & $30$ & $20$ \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  （你会看到它们恰好两两对偶：把正六面体和正八面体、正十二面体和正二十面体的 $(V, F)$ 互换就得到彼此，正四面体则和自己对偶。）
+\end{solution}
+
+\begin{solution}[3.6]
+  下面纯 Python 脚本同时核验错排递推与容斥闭式，并在 $5$ 株随机 Pr\"ufer 编码树上检验 $|E| = 19$、连通性与握手引理。
+\begin{pythoncode}
+import math, random
+
+def derang_pie(n: int) -> int:
+    return round(math.factorial(n) * sum(((-1) ** k) / math.factorial(k) for k in range(n + 1)))
+
+D_dp = [1, 0]
+for n in range(2, 13):
+    D_dp.append((n - 1) * (D_dp[n - 1] + D_dp[n - 2]))
+print("DP matches PIE (1..12):", all(D_dp[n] == derang_pie(n) for n in range(1, 13)))
+
+def prufer_to_tree(code):
+    n = len(code) + 2
+    deg = [1] * n
+    for v in code:
+        deg[v] += 1
+    edges = []
+    for v in code:
+        u = next(i for i in range(n) if deg[i] == 1)
+        edges.append((u, v))
+        deg[u] -= 1
+        deg[v] -= 1
+    rem = [i for i in range(n) if deg[i] == 1]
+    edges.append((rem[0], rem[1]))
+    return edges
+
+rng = random.Random(42)
+for t in range(5):
+    code = [rng.randrange(20) for _ in range(18)]
+    es = prufer_to_tree(code)
+    adj = {i: [] for i in range(20)}
+    for u, v in es:
+        adj[u].append(v)
+        adj[v].append(u)
+    seen, stack = {0}, [0]
+    while stack:
+        x = stack.pop()
+        for y in adj[x]:
+            if y not in seen:
+                seen.add(y)
+                stack.append(y)
+    ok = (len(es) == 19 and len(seen) == 20 and sum(len(adj[i]) for i in range(20)) == 2 * len(es))
+    print(f"tree {t + 1}: |E|={len(es)}, connected={len(seen) == 20}, ok={ok}")
+\end{pythoncode}
+  运行结果显示：递推与容斥闭式在 $1 \le n \le 12$ 上逐项相等（\texttt{True}）；$5$ 株随机生成的 $20$ 顶点 Pr\"ufer 树全部满足 $|E| = 19$、全图连通且 $\sum\deg = 2|E| = 38$。
+\end{solution}
