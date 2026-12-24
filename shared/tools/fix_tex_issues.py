@@ -7,7 +7,7 @@ import sys
 DEFAULT_CH_DIR = (
     pathlib.Path(__file__).resolve().parent.parent.parent
     / "volumes"
-    / "vol1-category-theory"
+    / "vol01-category-theory"
     / "latex"
     / "chapters"
 )

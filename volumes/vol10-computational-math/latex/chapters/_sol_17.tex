@@ -1,0 +1,193 @@
+% ============================================================================
+% 第 17 章习题全解
+% ============================================================================
+\section*{第~17 章\texorpdfstring{\quad}{ }深度学习与科学机器学习的数学理论}
+
+\begin{solution}[\ref{ex:ch17-1}]
+对任意向量 $v\in\R^n$，直接代入 $K_\theta = J_\theta J_\theta^T$ 得
+\[
+  v^T K_\theta v = v^T J_\theta J_\theta^T v = \|J_\theta^T v\|_2^2 \ge 0,
+\]
+故 $K_\theta$ 恒对称半正定；进一步，$K_\theta\succ 0$（严格正定）当且仅当 $\ker(J_\theta^T)=\{0\}$，即 Jacobian 矩阵 $J_\theta\in\R^{n\times P}$ 行满秩（各样本梯度线性无关）。
+
+对固定核线性化梯度流 $\dot{r}=-K_0 r$，将残差沿 $K_0$ 的正交本征基展开 $r(t) = c_1(t) q_1 + c_2(t) q_2$，各分量解耦满足 $\dot{c}_j = -\lambda_j c_j$，解为 $c_j(t) = e^{-\lambda_j t} c_j(0)$。令相对幅值 $e^{-\lambda_j t_j} = 0.01$，解得衰减时间 $t_j = \frac{\log 100}{\lambda_j}$。因此
+\[
+  t_1 = \frac{\log 100}{10} \approx 0.461, \qquad
+  t_2 = \frac{\log 100}{1} \approx 4.605, \qquad
+  \frac{t_2}{t_1} = \frac{\lambda_1}{\lambda_2} = 10.
+\]
+大特征值方向收敛快 $10$ 倍。在 PINN 中，NTK 矩阵的大特征值本征函数对应低频光滑分量，而高频分量对应极小特征值，故梯度下降先迅速学出低频背景却在高频细节上停滞不前，即\term{谱偏置}现象。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch17-2}]
+将平移变量 $\delta^{(k)} \coloneqq w^{(k)} - w^{(0)}$ 代入梯度下降递推式（注意 $Xw^{(k)} - y = X\delta^{(k)} - (y - Xw^{(0)})$）：
+\[
+  \delta^{(k+1)} = \delta^{(k)} - \eta X^T\bigl(X\delta^{(k)} - \tilde{y}\bigr),
+  \qquad \tilde{y} \coloneqq y - Xw^{(0)}, \quad \delta^{(0)} = 0.
+\]
+因 $y\in\Range(X)$，必有 $\tilde{y}\in\Range(X)$。直接对 $\delta^{(k)}$ 应用定理~\ref{thm:ch20-implicit-bias}(1)，在 $0<\eta<2/\|X\|_2^2$ 时 $\delta^{(k)}$ 收敛至欠定方程 $X\delta = \tilde{y}$ 的唯一最小 $\ell_2$ 范数解 $\delta^\infty = X^\dagger \tilde{y} = X^\dagger(y - Xw^{(0)})$，其中 $X^\dagger = V\Sigma^{-1}U^T$ 为 Moore--Penrose 伪逆。于是
+\[
+  w^\infty = w^{(0)} + \delta^\infty
+  = X^\dagger y + (I_p - X^\dagger X) w^{(0)}.
+\]
+几何上，$P_{\ker X} \coloneqq I_p - X^\dagger X$ 是向 $\ker(X)$ 的正交投影。因为每步梯度增量始终属于 $\Range(X^T)=\ker(X)^\perp$，梯度下降完整保留了初值在 $\ker(X)$ 中的分量 $P_{\ker X} w^{(0)}$；对任意满足 $Xw=y$ 的解，有 $w - w^\infty \in \ker(X)$ 且 $w^\infty - w^{(0)} = \delta^\infty \in \Range(X^T) \perp (w - w^\infty)$，由勾股定理 $\|w - w^{(0)}\|_2^2 = \|w - w^\infty\|_2^2 + \|w^\infty - w^{(0)}\|_2^2$，故 $w^\infty$ 是唯一距离初值最近的插值解。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch17-3}]
+在 $b>0$ 与 $x=2$ 处，$\max(0, 2b) = 2b$，故 $f_{a,b}(2) = 2ab$，其参数梯度为 $\grad_{(a,b)} f_{a,b}(2) = (2b, 2a)^T$，单点 NTK 为 $K = \|\grad f\|_2^2 = 4(a^2+b^2)$。损失 $L(a,b)=\frac{1}{2}(2ab-1)^2$ 的梯度为 $\grad L = (2br, 2ar)^T$（$r=2ab-1$）。一步更新 $a_+=a-2\eta b r,\,b_+=b-2\eta a r$ 在保持 $b_+>0$ 时，展开新输出：
+\begin{align*}
+  f_{a_+,b_+}(2)
+  &= 2 a_+ b_+
+   = 2(a - 2\eta b r)(b - 2\eta a r) \\
+  &= 2ab - 4\eta(a^2 + b^2) r + 8\eta^2 a b r^2
+   = f_{a,b}(2) - \eta K r + 8\eta^2 a b r^2,
+\end{align*}
+即证增量公式（一次项为冻结切线核的线性预测，二次项来自两层权重同步变动）。
+
+将 $\eta=0.05$ 代入两组初值（两者初始输出均为 $2$、$r=1$、$ab=1$、初始损失均为 $L_0=0.5$）：
+\begin{itemize}
+  \item 初值 $(1,1)$：$K=8$，$a_+=b_+=0.9>0$，增量 $\Delta f = -0.05\times 8 + 8\times 0.0025 = -0.38$，新输出 $1.62$，步后损失 $L_1 = \frac{1}{2}(0.62)^2 = 0.1922 < 0.5$（单调下降）；
+  \item 初值 $(1/4,4)$：$K=4(\frac{1}{16}+16)=64.25$，$a_+=0.25-0.4=-0.15$、$b_+=4-0.025=3.975>0$，增量 $\Delta f = -0.05\times 64.25 + 0.02 = -3.1925$，新输出跨过目标跌至 $-1.1925$，步后损失增至 $L_1 = \frac{1}{2}(-2.1925)^2 \approx 2.4035 \gg 0.5$，因学习率 $\eta=0.05$ 超出了冻结线性稳定极限 $2/K\approx 0.0311$。
+\end{itemize}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch17-4}]
+在薄奇异值分解 $X=U\Sigma V^T$（$X^\dagger = V\Sigma^{-1}U^T$）下，插值解噪声分量为 $\delta\widehat\theta \coloneqq X^\dagger\xi = V\Sigma^{-1}U^T\xi$。固定 $X$，其协方差矩阵为
+\[
+  \Cov(\delta\widehat\theta \mid X)
+  = V\Sigma^{-1} U^T (\sigma^2 I_n) U \Sigma^{-1} V^T
+  = \sigma^2 V\Sigma^{-2} V^T
+  = \sigma^2 \sum_{j} \frac{v_j v_j^T}{\sigma_j^2}.
+\]
+对独立零均值新输入 $x_{\mathrm{new}}$（$\E[x_{\mathrm{new}}x_{\mathrm{new}}^T]=C$），利用迹的循环不变性计算条件预测方差：
+\[
+  \E\bigl[(x_{\mathrm{new}}^T \delta\widehat\theta)^2 \mid X\bigr]
+  = \Tr\!\bigl(C\,\Cov(\delta\widehat\theta\mid X)\bigr)
+  = \sigma^2 \sum_{j} \frac{v_j^T C v_j}{\sigma_j^2}.
+\]
+考察 $2\times 2$ 对角设计 $X=\diag(1,\varepsilon)$（$\varepsilon\ll 1$），有 $\sigma_1=1,\sigma_2=\varepsilon$ 与 $v_1=e_1, v_2=e_2$。若新输入各向同性 $C=I_2$，则预测方差为 $\sigma^2(1+\varepsilon^{-2})\to\infty$（小奇异值引发方差发散）；若测试分布与训练小奇异方向一致衰减，取 $C=\diag(1,\varepsilon^2)$，则预测方差化为 $\sigma^2(1 + \frac{\varepsilon^2}{\varepsilon^2}) = 2\sigma^2$，完全消除 $\varepsilon^{-2}$ 奇异性——这正是命题~\ref{prop:ch20-benign} 良性过拟合中测试协方差抑制尾空间噪声的微观模型。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch17-5}]
+对 $G(w) = \log(\frac{1}{n}F(w))$ 直接应用链式法则得 $\grad G(w) = \frac{1}{F(w)}\grad F(w)$，其中标量因子 $F(w) > 0$ 处处严格为正。考虑原生指数损失梯度流 $\frac{\dd w}{\dd t} = -\grad F(w(t))$，引入严格递增的非线性时间重参数化函数
+\[
+  \tau(t) \coloneqq \int_0^t F\bigl(w(s)\bigr)\,\dd s, \qquad \frac{\dd\tau}{\dd t} = F(w(t)) > 0.
+\]
+令 $\tilde{w}(\tau) \coloneqq w(t(\tau))$，由链式法则立即验证：
+\[
+  \frac{\dd\tilde{w}}{\dd\tau}
+  = \frac{\dd w}{\dd t}\cdot\frac{\dd t}{\dd\tau}
+  = -\grad F(w(t))\cdot\frac{1}{F(w(t))}
+  = -\grad G\bigl(\tilde{w}(\tau)\bigr).
+\]
+可见两条梯度流仅相差正标量时钟速度，在参数空间 $\R^d$ 中严格沿着\emph{同一条几何轨道}演进。进而检查总重参数化时长 $\tau(\infty) = \int_0^\infty F(w(s))\,\dd s$：由定理~\ref{thm:ch20-implicit-bias} 证明中的下界 $\|\grad F(w)\|_2 = F(w)\|\grad G(w)\|_2 \ge \gamma^* F(w)$，反设 $\tau(\infty) < \infty$，则沿轨迹 $\tilde{w}(\tau)$ 停留在有限时刻 $\tau(\infty)$，从而 $F(w(t))\to c > 0$，与 $\int_0^\infty F(w(s))\,\dd s < \infty$ 矛盾。故 $\tau(t)\to +\infty$（$t\to\infty$），从而原生指数梯度流同样满足 $\frac{w(t)}{\|w(t)\|_2}\to u^*$。
+
+最后估计原生时间 $t$ 下的增长速率：沿 $\dot{w}=-\grad F(w)$ 有 $\frac{\dd}{\dd t}F(w(t)) = -\|\grad F(w(t))\|_2^2 \le -(\gamma^*)^2 F(w(t))^2$，解该微分不等式 $\frac{\dd}{\dd t}(F^{-1}) \ge (\gamma^*)^2$ 得 $F(w(t)) \le \frac{1}{F(w(0))^{-1}+(\gamma^*)^2 t} = O(t^{-1})$；同时取 $M \coloneqq \max_i\|x_i\|_2$ 有 $\|\grad F(w)\|_2 \le M F(w)$，同理得 $F(w(t)) \ge \frac{1}{F(w(0))^{-1}+M^2 t} = \Omega(t^{-1})$。于是 $G(w(t)) = \log(\frac{1}{n}F(w(t))) = -\log t + O(1)$，结合定理~\ref{thm:ch20-implicit-bias} 中 $\min_i y_i x_i^T w(t) = -G(w(t)) + O(1) = \log t + O(1)$ 与 $\min_i y_i x_i^T w(t) \sim \gamma^*\|w(t)\|_2$，立得 $\|w(t)\|_2 = \Theta(\log t)$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch17-6}]
+(a) 在无信号各向同性高斯模型中，伪逆估计 $\widehat\theta=X^\dagger y$ 在欠参数区 $p<n$ 为普通最小二乘解，在过参数区 $p>n$ 为最小范数插值解，定理~\ref{thm:ch20-double-descent} 预测的精确期望风险分别为 $\frac{p}{n-p-1}$ 与 $\frac{n}{p-n-1}$。(b) 对线性可分二维数据，精确硬间隔 SVM 归结为凸二次规划 $\min \frac{1}{2}\|w\|_2^2$ s.t. $y_i x_i^T w \ge 1$，可用 \texttt{scipy.optimize.minimize}（SLSQP）求解，并与逻辑损失、指数损失及对数指数损失的固定步长离散梯度下降方向对比，同时在第 $2$ 步测量离散方向差异以区分题~\ref{ex:ch17-5} 的连续时间流同轨性与固定步长离散动力学。自包含验证程序如下：
+
+\begin{pythoncode}
+import numpy as np
+from scipy.optimize import minimize
+from scipy.special import expit
+
+rng = np.random.default_rng(206)
+
+# (a) 无信号高斯设计 (n=40): 伪逆估计双下降核对
+n = 40
+for p in (10, 30, 36, 44, 60, 120):
+    risks = []
+    for _ in range(250):
+        X = rng.normal(size=(n, p))
+        y = rng.normal(size=n)
+        w = np.linalg.lstsq(X, y, rcond=None)[0]
+        risks.append(float(w @ w))
+    emp = float(np.mean(risks))
+    thy = p / (n - p - 1.0) if p < n else n / (p - n - 1.0)
+    print(f"p={p:3d}: emp={emp:6.2f} theory={thy:6.2f}")
+    assert abs(emp - thy) / thy < 0.25
+
+# (b) 逻辑、指数与对数指数离散 GD -> 硬间隔 SVM
+X_c = np.array([
+    [1.0, 0.4], [0.6, 1.0], [2.6, 1.2], [1.4, 2.8],
+    [-1.0, -0.4], [-0.6, -1.0], [-2.4, -0.8], [-1.8, -2.6]
+])
+y_c = np.array([1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, -1.0])
+
+res = minimize(
+    lambda w: 0.5 * float(w @ w),
+    np.array([1.0, 1.0]),
+    constraints={"type": "ineq",
+                 "fun": lambda w: y_c * (X_c @ w) - 1.0},
+    method="SLSQP",
+    options={"ftol": 1e-14}
+)
+assert res.success
+u_svm = res.x / np.linalg.norm(res.x)
+gam_star = float(np.min(y_c * (X_c @ u_svm)))
+
+# 1. 逻辑与指数损失固定步长 GD: ||w|| 按 O(log k) 增长
+w_l, w_e = np.zeros(2), np.zeros(2)
+for k in range(1, 5001):
+    zl = y_c * (X_c @ w_l)
+    ze = y_c * (X_c @ w_e)
+    w_l += 0.4 * (X_c.T @ (y_c * expit(-zl)))
+    w_e += 0.05 * (X_c.T @ (y_c * np.exp(-ze)))
+    if k == 2:
+        ul2 = w_l / np.linalg.norm(w_l)
+        ue2 = w_e / np.linalg.norm(w_e)
+    if k in (10, 200, 5000):
+        nw = np.linalg.norm(w_l)
+        u_gd = w_l / nw
+        cos_s = float(u_gd @ u_svm)
+        m_gap = gam_star - float(np.min(y_c * (X_c @ u_gd)))
+        print(f"LogGD k={k:4d}: ||w||={nw:5.2f} "
+              f"cos={cos_s:.5f} gap={m_gap:.4f}")
+ne = np.linalg.norm(w_e)
+u_e = w_e / ne
+cos_e = float(u_e @ u_svm)
+gap_e = gam_star - float(np.min(y_c * (X_c @ u_e)))
+print(f"ExpGD k=5000: ||w||={ne:5.2f} "
+      f"cos={cos_e:.5f} gap={gap_e:.4f}")
+
+# 2. 对数指数损失离散 GD: 归一化梯度致 ||w|| 线性增长
+wg = np.zeros(2)
+for k in range(1, 301):
+    z = -y_c * (X_c @ wg)
+    a = np.exp(z - np.max(z))
+    a /= np.sum(a)
+    wg += 0.3 * (X_c.T @ (y_c * a))
+    if k == 2:
+        ug2 = wg / np.linalg.norm(wg)
+ng = np.linalg.norm(wg)
+u_ge = wg / ng
+cos_g = float(u_ge @ u_svm)
+gap_g = gam_star - float(np.min(y_c * (X_c @ u_ge)))
+print(f"LogExp k=300: ||w||={ng:5.2f} "
+      f"cos={cos_g:.6f} gap={gap_g:.5f}")
+d_le = float(np.linalg.norm(ul2 - ue2))
+d_eg = float(np.linalg.norm(ue2 - ug2))
+print(f"Step-2 diff: log-exp={d_le:.4f} exp-lge={d_eg:.4f}")
+assert cos_s > 0.995 and cos_e > 0.995 and cos_g > 0.9999
+assert gap_g < 5e-3 and d_le > 1e-3 and d_eg > 1e-3
+\end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+p= 10: emp=  0.35 theory=  0.34
+p= 30: emp=  3.39 theory=  3.33
+p= 36: emp= 12.44 theory= 12.00
+p= 44: emp= 12.00 theory= 13.33
+p= 60: emp=  2.11 theory=  2.11
+p=120: emp=  0.50 theory=  0.51
+LogGD k=  10: ||w||= 3.52 cos=0.99116 gap=0.0388
+LogGD k= 200: ||w||= 5.61 cos=0.99417 gap=0.0301
+LogGD k=5000: ||w||= 8.60 cos=0.99617 gap=0.0234
+ExpGD k=5000: ||w||= 6.63 cos=0.99606 gap=0.0238
+LogExp k=300: ||w||=95.43 cos=0.999931 gap=0.00269
+Step-2 diff: log-exp=0.0054 exp-lge=0.0073
+\end{verbatim}
+实验结果从两方面印证了定理~\ref{thm:ch20-double-descent}、定理~\ref{thm:ch20-implicit-bias} 与题~\ref{ex:ch17-5}：(1) 在无信号高斯回归（$n=40$）中，伪逆估计 $\widehat\theta=X^\dagger y$ 在欠参数普通最小二乘区（$p=10,30$）与过参数最小范数插值区（$p=60,120$）的经验风险紧贴理论公式（实测 $0.35,3.39,2.11,0.50$ 对理论 $0.34,3.33,2.11,0.51$），在插值阈值 $p=40$ 两侧 $p=36,44$ 处攀升至 $12.44$ 与 $12.00$，与理论双侧非对称尖峰 $12.00$ 和 $13.33$ 相吻合；(2) 无显式正则的逻辑损失与指数损失固定步长梯度下降在 $5000$ 步内权重范数均仅按对数缓慢增长（逻辑损失由 $3.52\to 5.61\to 8.60$，指数损失达 $6.63$），与硬间隔 SVM 方向的余弦相似度分别升至 $0.99617$ 与 $0.99606$、间隔误差降至 $0.0234$ 与 $0.0238$；而对数指数损失经软最大归一化梯度仅 $300$ 步即令权重范数线性推进至 $95.43$、余弦相似度达 $0.999931$、间隔误差降至 $0.00269$。同时，第 $2$ 步的方向欧氏差（逻辑与指数间 $0.0054$、指数与对数指数间 $0.0073$）清晰表明：逻辑损失与指数损失在有限 $w$ 处梯度并不共线（仅在大间隔区渐近一致），且题~\ref{ex:ch17-5} 的连续时间流时间重参数化同轨性并不直接保持于固定步长离散梯度下降，三者是在不同的离散轨迹上共同渐近收敛于同一最大间隔方向 $u^*$。
+\end{solution}

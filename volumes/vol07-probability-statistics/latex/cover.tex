@@ -1,0 +1,154 @@
+% ============================================================================
+% cover.tex — 第七卷《超级概率统计》主书封面（瑞士极简黑白几何设计）
+% 用法：
+%   1) 独立预览编译：xelatex cover.tex && xelatex cover.tex
+%   2) 主书引用：在 main.tex 的 \frontmatter\onecolumn 后 \input{cover}
+% ============================================================================
+\ifdefined\term\else
+  \def\smcoverstandalone{1}%
+  \ifdefined\catcompact\else\def\catcompact{1}\fi
+  \documentclass[UTF8,fontset=none,twocolumn,openany]{ctexbook}
+  \input{preamble}
+  \begin{document}
+  \frontmatter
+  \onecolumn
+\fi
+
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{tikzpicture}[remember picture, overlay]
+    % 纯白底色
+    \fill[white] (current page.south west) rectangle (current page.north east);
+
+    % 左侧极简建筑感黑条（系列统一高对比锚点）
+    \fill[black] (current page.south west) rectangle ([xshift=0.55cm]current page.north west);
+
+    % 瑞士网格辅助细线（极克制低对比）
+    \draw[black!12, line width=0.35pt]
+      ([xshift=2.2cm, yshift=-1.6cm]current page.north west) -- ([xshift=2.2cm, yshift=1.8cm]current page.south west);
+    \draw[black!12, line width=0.35pt]
+      ([xshift=10.5cm, yshift=-1.6cm]current page.north west) -- ([xshift=10.5cm, yshift=1.8cm]current page.south west);
+    \draw[black!12, line width=0.35pt]
+      ([xshift=18.8cm, yshift=-1.6cm]current page.north west) -- ([xshift=18.8cm, yshift=1.8cm]current page.south west);
+
+    % 核心视觉图形：Wigner 半圆谱、高斯集中包络、经验直方图、临界渗流团簇、鞅/SLE 路径与置信椭圆
+    \begin{scope}[shift={([xshift=13.1cm, yshift=-10.0cm]current page.north west)}]
+      % 背景构造同心圆与十字准线
+      \draw[black!14, line width=0.45pt] (0,0) circle (5.3cm);
+      \draw[black!10, line width=0.35pt, dashed] (0,0) circle (3.5cm);
+      \draw[black!14, line width=0.45pt] (0,0) circle (1.75cm);
+      \draw[black!11, line width=0.35pt] (-5.9,0) -- (5.7,0);
+      \draw[black!11, line width=0.35pt] (0,-5.7) -- (0,5.7);
+
+      % 右下角负空间黑色几何块（系列统一视觉印记）
+      \fill[black] (2.45,-4.85) rectangle (4.85,-4.55);
+
+      % === 下半域：经验直方图柱列与高斯密度钟形包络 ===
+      \foreach \x/\h in {
+        -3.6/0.22, -3.0/0.46, -2.4/0.86, -1.8/1.44, -1.2/2.08, -0.6/2.62,
+         0.0/2.82,  0.6/2.55,  1.2/2.02,  1.8/1.38,  2.4/0.80,  3.0/0.42, 3.6/0.20
+      } {
+        \fill[black!7] ({\x-0.24}, -3.45) rectangle ({\x+0.24}, {-3.45 + \h});
+        \draw[black!28, line width=0.42pt] ({\x-0.24}, -3.45) rectangle ({\x+0.24}, {-3.45 + \h});
+      }
+      \draw[black!62, line width=0.88pt, domain=-3.90:3.90, samples=140, smooth]
+        plot (\x, {-3.45 + 2.95*exp(-0.18*\x*\x)});
+      % 更窄的高斯集中峰（大样本/LDP 收缩对比）
+      \draw[black!38, line width=0.62pt, dashed, domain=-3.4:3.4, samples=120, smooth]
+        plot (\x, {-3.45 + 3.85*exp(-0.52*\x*\x)});
+      \draw[black!45, line width=0.55pt] (-3.95, -3.45) -- (3.95, -3.45);
+
+      % === 左下微簇：二维 Bernoulli 格点渗流开键集群 ===
+      \begin{scope}[shift={(-4.15, -2.05)}, scale=0.52]
+        \foreach \i in {0,1,2,3} {
+          \foreach \j in {0,1,2,3} {
+            \fill[black!22] (\i, \j) circle (1.3pt);
+          }
+        }
+        \draw[black!65, line width=0.95pt] (0,0) -- (1,0) -- (1,1) -- (2,1) -- (2,2) -- (3,2) -- (3,3);
+        \draw[black!52, line width=0.72pt] (1,1) -- (1,2) -- (0,2);
+        \draw[black!52, line width=0.72pt] (2,1) -- (3,1);
+        \draw[black!45, line width=0.65pt] (2,2) -- (2,3);
+        \fill[black] (0,0) circle (2.2pt);
+        \fill[black] (3,3) circle (2.2pt);
+      \end{scope}
+
+      % === 上半域：Wigner 随机矩阵半圆律与右上信息几何 / Cramér-Rao 置信椭圆 ===
+      \draw[black!26, line width=0.58pt, dashed] (3.10, 0) arc (0:180:3.10cm and 2.85cm);
+      \draw[black!78, line width=0.92pt] (3.10, 0) arc (0:180:3.10cm and 1.98cm);
+
+      \begin{scope}[shift={(1.95, 2.20)}, rotate=24]
+        \draw[black!50, line width=0.68pt, dashed] (0,0) ellipse (1.88cm and 0.96cm);
+        \draw[black!72, line width=0.80pt] (0,0) ellipse (1.12cm and 0.57cm);
+        \fill[black] (0,0) circle (2.5pt);
+      \end{scope}
+
+      % === 布朗运动 / Itô 随机微分方程样本轨迹（细折线） ===
+      \draw[black!48, line width=0.70pt, line join=round]
+        (-4.20, 1.85) -- (-3.85, 2.28) -- (-3.50, 1.72) -- (-3.15, 2.04)
+        -- (-2.80, 1.38) -- (-2.45, 1.76) -- (-2.10, 1.05) -- (-1.75, 1.44)
+        -- (-1.40, 0.88) -- (-1.05, 1.24) -- (-0.70, 0.55) -- (-0.35, 0.82)
+        -- (0, 0) -- (0.42, 0.45) -- (0.85, 0.14) -- (1.28, 0.72)
+        -- (1.72, 0.56) -- (2.15, 1.18) -- (2.60, 0.94) -- (3.08, 1.45);
+      \draw[black, fill=white, line width=1.1pt] (-4.20, 1.85) circle (2.8pt);
+      \fill[black] (3.08, 1.45) circle (2.8pt);
+
+      % === 粗黑主路径：SLE 平面共形界面 / 鞅漂移主轨汇聚至中心靶心 ===
+      \draw[black, line width=2.15pt, -{Stealth[length=7.4pt,width=4.9pt]}, shorten >= 5.4pt]
+        (-3.65, 0.55) .. controls (-2.85, 2.95) and (-1.65, 3.05) .. (-1.15, 1.48)
+        .. controls (-0.82, 0.45) and (-0.42, -0.35) .. (0, 0);
+      \draw[black, line width=1.80pt, -{Stealth[length=6.8pt,width=4.6pt]}]
+        (0,0) .. controls (0.65, 0.85) and (1.15, 1.55) .. (1.95, 2.20);
+
+      % 关键分位点与停时节点（实心/空心交替）
+      \draw[black, fill=white, line width=1.15pt] (-3.65, 0.55) circle (3.2pt);
+      \fill[black] (-1.15, 1.48) circle (3.1pt);
+      \fill[black] (-3.10, 0) circle (2.6pt);
+      \draw[black, fill=white, line width=1.05pt] (3.10, 0) circle (2.6pt);
+      \fill[black] (0, -0.63) circle (2.5pt);
+      \draw[black, fill=white, line width=1.05pt] (-1.20, -1.37) circle (2.5pt);
+      \fill[black] (1.20, -1.43) circle (2.5pt);
+
+      % 中心概率测度靶心
+      \draw[black, fill=white, line width=1.4pt] (0,0) circle (5.4pt);
+      \fill[black] (0,0) circle (2.0pt);
+    \end{scope}
+
+    % 左侧纵列微小概率统计符号序列
+    \node[anchor=north west, align=left, font=\fontsize{8.5}{15}\selectfont, text=black!42]
+      at ([xshift=2.2cm, yshift=-4.4cm]current page.north west)
+      {$\mathbb{P}\;\mathbb{E}[\,\cdot\mid\mathcal{F}_t]\;\mathrm{Var}$\\$\mathrm{d}B_t\;[M]_t\;\tau$\\$I(x)\;\mathrm{LDP}\;\mathrm{SLE}_\kappa$\\$\mathrm{GFF}\;\mathrm{KPZ}\;p_c$\\$\mathrm{KL}(\mu\|\nu)\;I(\theta)$\\$\hat\theta\;\mathrm{do}(x)\;\mathfrak{R}_n$};
+
+    % 底部主标题区（6 字标题用 48pt，视觉体量与卷九/卷十完全对齐）
+    \draw[black, line width=2.2pt]
+      ([xshift=2.2cm, yshift=8.6cm]current page.south west) -- ([xshift=6.8cm, yshift=8.6cm]current page.south west);
+
+    \node[anchor=west, font=\heiti\fontsize{48}{56}\selectfont\bfseries, text=black]
+      at ([xshift=2.12cm, yshift=6.85cm]current page.south west)
+      {超\kern0.10em 级\kern0.10em 概\kern0.10em 率\kern0.10em 统\kern0.10em 计};
+
+    \node[anchor=west, font=\heiti\fontsize{16}{20}\selectfont, text=black!80]
+      at ([xshift=2.20cm, yshift=5.35cm]current page.south west)
+      {测度、随机分析、高维与推断};
+
+    \node[anchor=west, font=\sffamily\fontsize{10.5}{13}\selectfont, text=black!50]
+      at ([xshift=2.22cm, yshift=4.35cm]current page.south west)
+      {SUPER PROBABILITY AND STATISTICS:};
+    \node[anchor=west, font=\sffamily\fontsize{10.5}{13}\selectfont, text=black!50]
+      at ([xshift=2.22cm, yshift=3.85cm]current page.south west)
+      {MEASURE, STOCHASTIC ANALYSIS, HIGH DIMENSIONS, AND INFERENCE};
+
+    % 页脚极简细线与公式标识
+    \draw[black!35, line width=0.5pt]
+      ([xshift=2.2cm, yshift=2.55cm]current page.south west) -- ([xshift=-2.2cm, yshift=2.55cm]current page.south east);
+
+    \node[anchor=east, font=\ttfamily\fontsize{8.5}{10}\selectfont, text=black!72]
+      at ([xshift=-2.2cm, yshift=2.05cm]current page.south east)
+      {$\mathrm{d}X_t = b\,\mathrm{d}t + \sigma\,\mathrm{d}B_t \;\cdot\; \lim_{n\to\infty} n^{-1}\log\mathbb{P}(S_n/n\in A) = -\inf_A I$};
+  \end{tikzpicture}
+  \null
+\end{titlepage}
+
+\ifdefined\smcoverstandalone
+  \end{document}
+\fi

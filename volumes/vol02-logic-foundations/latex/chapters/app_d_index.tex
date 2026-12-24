@@ -1,0 +1,75 @@
+\chapter*{名词索引（英中对照）}
+\addcontentsline{toc}{chapter}{名词索引\texorpdfstring{\quad}{ }（英中对照）}
+\markboth{名词索引}{名词索引}
+
+\begingroup
+\providecommand{\catindexhead}[1]{%
+  \par\addvspace{6pt plus 2pt minus 1pt}%
+  \noindent\begin{minipage}{\linewidth}%
+    \noindent{\large\bfseries\color{PrimaryNavy}#1}\par
+    \nointerlineskip\vspace{2pt}%
+    \noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par
+    \vspace{2pt}%
+  \end{minipage}\par\nobreak
+}
+\providecommand{\catindexitem}[3][]{%
+  \hangindent=1.4em\hangafter=1\noindent #2\quad #3%
+  \if\relax\detokenize{#1}\relax\else
+    {\color{RuleGray}\dotfill}\,{\footnotesize\color{PrimaryNavy}\pageref{#1}}%
+  \fi\par
+}
+\setlength{\columnsep}{2em}
+\begin{multicols}{2}
+\small
+\raggedright
+\setlength{\parskip}{1.6pt plus 0.4pt}
+
+\catindexhead{C}
+\catindexitem[idx:ch10-logic]{Compactness}{紧致性}
+\catindexitem[idx:ch10-compactness-theorem]{Compactness theorem}{紧致性定理}
+\catindexitem[idx:ch10-congruence-closure]{Congruence closure}{同余闭包}
+\catindexitem[idx:ch10-cut-elimination-theorem]{Cut elimination theorem}{切消定理}
+
+\catindexhead{D}
+\catindexitem[idx:ch10-diagonal-lemma]{Diagonal lemma}{对角引理}
+\catindexitem[idx:ch10-dpll-t]{DPLL(T) architecture}{DPLL(T) 求解架构}
+
+\catindexhead{E}
+\catindexitem[idx:ch10-ef-game]{Ehrenfeucht--Fra\"iss\'e game}{Ehrenfeucht--Fra\"iss\'e 往返博弈}
+
+\catindexhead{F}
+\catindexitem[idx:ch10-first-order-completeness]{First-order completeness}{一阶完备性}
+\catindexitem[idx:ch10-cohen-forcing]{Forcing (Cohen) and constructible universe $L$}{Cohen 力迫法与可构造宇宙 $L$}
+
+\catindexhead{G}
+\catindexitem[idx:ch10-godel-rosser-theorem]{G\"odel--Rosser incompleteness theorem}{G\"odel--Rosser 不完备定理}
+
+\catindexhead{L}
+\catindexitem[idx:ch10-lob-theorem]{L\"ob's theorem}{L\"ob 定理}
+\catindexitem[idx:ch10-lowenheim-skolem]{L\"owenheim--Skolem theorem}{L\"owenheim--Skolem 定理}
+
+\catindexhead{M}
+\catindexitem[idx:ch10-morley-categoricity]{Morley's categoricity theorem}{Morley 范畴性定理}
+
+\catindexhead{P}
+\catindexitem[idx:ch10-provability-logic-gl]{Provability logic ($\mathbf{GL}$)}{可证性逻辑 $\mathbf{GL}$}
+\catindexitem[idx:ch10-provability-predicate]{Provability predicate}{可证性谓词}
+
+\catindexhead{Q}
+\catindexitem[idx:ch10-quantifier-elimination]{Quantifier elimination}{量词消去}
+
+\catindexhead{R}
+\catindexitem[idx:ch10-reverse-mathematics]{Reverse mathematics and Gentzen $\varepsilon_0$}{逆向数学与 Gentzen $\varepsilon_0$}
+
+\catindexhead{S}
+\catindexitem[idx:ch10-sequent-calculus]{Sequent calculus}{相继式演算}
+\catindexitem[idx:ch10-soundness]{Soundness}{可靠性}
+
+\catindexhead{T}
+\catindexitem[idx:ch10-tarski-undefinability]{Tarski's undefinability theorem}{Tarski 真理不可定义定理}
+
+\catindexhead{U}
+\catindexitem[idx:ch10-ultraproduct-los]{Ultraproduct and \L{}o\'s's theorem}{超积与 \L{}o\'s 定理}
+
+\end{multicols}
+\endgroup

@@ -1,0 +1,125 @@
+% ============================================================================
+% cover.tex — 第零卷《超级初等数学》主书封面（瑞士极简黑白几何设计）
+% 用法：
+%   1) 独立预览编译：xelatex cover.tex && xelatex cover.tex
+%   2) 主书引用：在 main.tex 的 \frontmatter\onecolumn 后 \input{cover}
+% ============================================================================
+\ifdefined\term\else
+  \def\smcoverstandalone{1}%
+  \ifdefined\catcompact\else\def\catcompact{1}\fi
+  \documentclass[UTF8,fontset=none,twocolumn,openany]{ctexbook}
+  \input{preamble}
+  \begin{document}
+  \frontmatter
+  \onecolumn
+\fi
+
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{tikzpicture}[remember picture, overlay]
+    % 纯白底色
+    \fill[white] (current page.south west) rectangle (current page.north east);
+
+    % 左侧极简建筑感黑条（系列统一高对比锚点）
+    \fill[black] (current page.south west) rectangle ([xshift=0.55cm]current page.north west);
+
+    % 瑞士网格辅助细线（极克制低对比）
+    \draw[black!12, line width=0.35pt]
+      ([xshift=2.2cm, yshift=-1.6cm]current page.north west) -- ([xshift=2.2cm, yshift=1.8cm]current page.south west);
+    \draw[black!12, line width=0.35pt]
+      ([xshift=10.5cm, yshift=-1.6cm]current page.north west) -- ([xshift=10.5cm, yshift=1.8cm]current page.south west);
+    \draw[black!12, line width=0.35pt]
+      ([xshift=18.8cm, yshift=-1.6cm]current page.north west) -- ([xshift=18.8cm, yshift=1.8cm]current page.south west);
+
+    % 核心视觉图形：尺规两圆交弧（Euclid 命题 I.1）、内接正三角形、斜置圆锥曲线椭圆与割线→切线收敛
+    \begin{scope}[shift={([xshift=13.1cm, yshift=-10.0cm]current page.north west)}]
+      % 背景构造同心圆与十字准线
+      \draw[black!14, line width=0.45pt] (0,0) circle (5.3cm);
+      \draw[black!10, line width=0.35pt, dashed] (0,0) circle (3.5cm);
+      \draw[black!14, line width=0.45pt] (0,0) circle (1.75cm);
+      \draw[black!11, line width=0.35pt] (-5.9,0) -- (5.7,0);
+      \draw[black!11, line width=0.35pt] (0,-5.7) -- (0,5.7);
+
+      % 右下角负空间黑色几何块（系列统一视觉印记）
+      \fill[black] (2.45,-4.85) rectangle (4.85,-4.55);
+
+      % === 尺规两圆相交弧（Euclid 命题 I.1 等边三角形基础作图） ===
+      \coordinate (EA) at (-1.50, -0.80);
+      \coordinate (EB) at ( 1.50, -0.80);
+      \coordinate (EC) at ( 0.00,  1.798);
+      \draw[black!28, line width=0.52pt] (EA) circle (3.0cm);
+      \draw[black!28, line width=0.52pt] (EB) circle (3.0cm);
+      \fill[black!4] (EA) -- (EB) -- (EC) -- cycle;
+      \draw[black!78, line width=0.92pt] (EA) -- (EB) -- (EC) -- cycle;
+      % 垂心 / 重心辅助中线
+      \draw[black!42, line width=0.50pt, densely dashed] (0, -3.55) -- (0, 3.65);
+
+      % === 上部圆锥曲线（斜截椭圆）与切线收敛 ===
+      \begin{scope}[rotate=22]
+        \draw[black!52, line width=0.72pt, dashed] (0, 0) ellipse (3.15cm and 1.38cm);
+      \end{scope}
+
+      % === 下部抛物弧与割线族收敛到切线（微积分与斜率直觉） ===
+      \draw[black!62, line width=0.84pt, domain=-2.85:2.85, samples=100, smooth]
+        plot (\x, {-3.45 + 0.34*\x*\x});
+      \draw[black!24, line width=0.45pt] (-2.65, -2.18) -- (2.85, -0.35);
+      \draw[black!36, line width=0.52pt] (-2.65, -2.75) -- (2.65, -0.95);
+      % 精确切线于 x = 1.0: y(1) = -3.11, y'(1) = 0.68
+      \draw[black!78, line width=0.88pt] (-1.65, -4.91) -- (3.15, -1.65);
+
+      % === 粗黑核心路径：作图顶点 EA -> EC -> EB 与原点收敛 ===
+      \draw[black, line width=2.15pt, -{Stealth[length=7.4pt,width=4.9pt]}] (EA) -- (EC);
+      \draw[black, line width=2.15pt, -{Stealth[length=7.4pt,width=4.9pt]}, shorten >= 3.2pt] (EC) -- (EB);
+      \draw[black, line width=1.80pt, -{Stealth[length=6.8pt,width=4.6pt]}, shorten >= 5.4pt] (1.00, -3.11) -- (0, 0);
+
+      % 关键顶点（实心/空心交替）
+      \draw[black, fill=white, line width=1.15pt] (EA) circle (3.2pt);
+      \fill[black] (EB) circle (3.2pt);
+      \fill[black] (EC) circle (3.2pt);
+      \draw[black, fill=white, line width=1.10pt] (1.00, -3.11) circle (2.8pt);
+      \draw[black, fill=white, line width=1.05pt] (-2.00, -2.09) circle (2.5pt);
+      \fill[black] (2.00, -2.09) circle (2.5pt);
+
+      % 中心原点靶心
+      \draw[black, fill=white, line width=1.4pt] (0,0) circle (5.4pt);
+      \fill[black] (0,0) circle (2.0pt);
+    \end{scope}
+
+    % 左侧纵列微小初等数学符号序列
+    \node[anchor=north west, align=left, font=\fontsize{8.5}{15}\selectfont, text=black!42]
+      at ([xshift=2.2cm, yshift=-4.4cm]current page.north west)
+      {$P \Rightarrow Q\;\neg\forall x\,\exists y$\\$\gcd(a,b)\;a\equiv b\pmod{m}$\\$\binom{n}{k}\;(a+b)^n\;\sum_{k=0}^n$\\$A x = \lambda x\;\det A$\\$e^{i\pi}+1=0\;\cos\theta+i\sin\theta$\\$\int_a^b f'(x)\,\dd x = f(b)-f(a)$};
+
+    % 底部主标题区（6 字标题用 48pt，与卷七/八/九/十完全对齐）
+    \draw[black, line width=2.2pt]
+      ([xshift=2.2cm, yshift=8.6cm]current page.south west) -- ([xshift=6.8cm, yshift=8.6cm]current page.south west);
+
+    \node[anchor=west, font=\heiti\fontsize{48}{56}\selectfont\bfseries, text=black]
+      at ([xshift=2.12cm, yshift=6.85cm]current page.south west)
+      {超\kern0.10em 级\kern0.10em 初\kern0.10em 等\kern0.10em 数\kern0.10em 学};
+
+    \node[anchor=west, font=\heiti\fontsize{16}{20}\selectfont, text=black!80]
+      at ([xshift=2.20cm, yshift=5.35cm]current page.south west)
+      {证明、代数、几何与微积分桥梁};
+
+    \node[anchor=west, font=\sffamily\fontsize{10.5}{13}\selectfont, text=black!50]
+      at ([xshift=2.22cm, yshift=4.35cm]current page.south west)
+      {SUPER ELEMENTARY MATHEMATICS:};
+    \node[anchor=west, font=\sffamily\fontsize{10.5}{13}\selectfont, text=black!50]
+      at ([xshift=2.22cm, yshift=3.85cm]current page.south west)
+      {PROOFS, ALGEBRA, GEOMETRY, AND CALCULUS BRIDGE};
+
+    % 页脚极简细线与公式标识
+    \draw[black!35, line width=0.5pt]
+      ([xshift=2.2cm, yshift=2.55cm]current page.south west) -- ([xshift=-2.2cm, yshift=2.55cm]current page.south east);
+
+    \node[anchor=east, font=\ttfamily\fontsize{8.5}{10}\selectfont, text=black!72]
+      at ([xshift=-2.2cm, yshift=2.05cm]current page.south east)
+      {$e^{i\pi} + 1 = 0 \;\cdot\; \int_a^b f'(x)\,\dd x = f(b) - f(a)$};
+  \end{tikzpicture}
+  \null
+\end{titlepage}
+
+\ifdefined\smcoverstandalone
+  \end{document}
+\fi

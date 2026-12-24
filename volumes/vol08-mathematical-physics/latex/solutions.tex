@@ -1,0 +1,86 @@
+% ============================================================================
+% solutions.tex — 第八卷《超级数学物理》独立配套习题全解
+% ============================================================================
+\ifdefined\catcompact\else\def\catcompact{1}\fi
+\ifnum\catcompact=1
+  \documentclass[UTF8,fontset=none,twocolumn,openany]{ctexbook}
+\else
+  \documentclass[UTF8,fontset=none,oneside,openany,zihao=5]{ctexbook}
+\fi
+
+\usepackage{xr-hyper}
+\input{preamble}
+\ifnum\catcompact=1
+  \externaldocument{main}[超级数学物理.pdf]
+\else
+  \externaldocument{main}[超级数学物理_单栏精读版.pdf]
+\fi
+
+\hypersetup{
+  pdftitle={超级数学物理·习题全解},
+  pdfauthor={汇集诸家原著综合编订},
+  pdfsubject={超级数学物理, 力学、流体、量子、场论与拓扑, 习题全解}
+}
+
+\begin{document}
+
+\frontmatter
+\onecolumn
+\input{cover_solutions}
+
+\clearpage
+\pagestyle{plain}
+\vspace*{0.1cm}
+\noindent{\color{PrimaryNavy}\rule{\linewidth}{1.6pt}}\par
+\vspace{6pt}
+\noindent{\heiti\fontsize{18}{22}\selectfont\bfseries\color{PrimaryNavy} 习题全解目录}%
+\hfill{\sffamily\fontsize{9}{11}\selectfont\color{MutedText} SOLUTIONS CONTENTS}\par
+\vspace{4pt}
+\noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par
+\vspace{7pt}
+
+\begin{tcolorbox}[
+  enhanced,
+  colback=SoftNavyBg, colframe=PrimaryNavy,
+  boxrule=0pt, leftrule=2.2pt, arc=0pt,
+  left=9pt, right=9pt, top=5pt, bottom=5pt,
+  before skip=0pt, after skip=8pt
+]
+  \noindent 本卷尚处于目录规划阶段，正文与习题将在后续阶段编写。
+\end{tcolorbox}
+
+\makeatletter
+\setlength{\columnsep}{7mm}
+\begin{multicols}{2}
+  \small
+  \@starttoc{toc}
+\end{multicols}
+\clearpage
+\makeatother
+
+\makeatletter
+\ifnum\catcompact=1
+  \twocolumn
+\else
+  \onecolumn
+\fi
+\@mainmattertrue
+\pagenumbering{arabic}
+\let\cat@orig@section\section
+\renewcommand{\section}{\@ifstar\cat@sol@chap\cat@orig@section}
+\newcommand{\cat@sol@chap}[1]{%
+  \par\addvspace{9pt plus 3pt minus 2pt}%
+  \needspace{4\baselineskip}%
+  \phantomsection
+  \addcontentsline{toc}{section}{#1 参考解答}%
+  \markboth{#1 参考解答}{#1 参考解答}%
+  {\centering\large\bfseries\color{PrimaryNavy} #1\quad 参考解答\par}%
+  \nopagebreak\vspace{2pt}%
+  \noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par\nopagebreak\vspace{4pt}%
+}
+\makeatother
+\pagestyle{fancy}
+
+
+
+\end{document}

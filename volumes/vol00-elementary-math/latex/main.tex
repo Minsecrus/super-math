@@ -1,0 +1,91 @@
+% ============================================================================
+% main.tex — 第零卷《超级初等数学》瑞士网格双栏版主文档（四编 14 章）
+% ============================================================================
+\ifdefined\catcompact\else\def\catcompact{1}\fi
+\ifnum\catcompact=1
+  \documentclass[UTF8,fontset=none,twocolumn,openany]{ctexbook}
+\else
+  \documentclass[UTF8,fontset=none,oneside,openany,zihao=5]{ctexbook}
+\fi
+
+\input{preamble}
+
+\begin{document}
+
+\frontmatter
+\onecolumn
+\input{cover}
+
+\clearpage
+\pagestyle{plain}
+\IfFileExists{chapters/00_preface.tex}{\input{chapters/00_preface}}{}
+
+\clearpage
+\makeatletter
+\begin{multicols}{2}[\chapter*{\contentsname}\markboth{\contentsname}{\contentsname}]
+  \small
+  \@starttoc{toc}
+\end{multicols}
+\clearpage
+\makeatother
+
+\makeatletter
+\ifnum\catcompact=1
+  \twocolumn
+\else
+  \onecolumn
+\fi
+\@mainmattertrue
+\pagenumbering{arabic}
+\makeatother
+\pagestyle{fancy}
+
+% --- 第一编（第 1--3 章） ---
+\partpage{语言、证明与离散热身}{%
+  本编为全系列提供最底层的“数学语法”与组合热身：从朴素集合、映射与商集“粘合”直觉出发，掌握命题量词否定、常见证明策略与数学归纳法，并以计数原理、容斥、鸽巢及基础图论直连卷九《超级计算理论》。%
+}
+\IfFileExists{chapters/01_sets_maps_relations.tex}{\input{chapters/01_sets_maps_relations}}{}
+\IfFileExists{chapters/02_logic_proofs_induction.tex}{\input{chapters/02_logic_proofs_induction}}{}
+\IfFileExists{chapters/03_counting_combinatorics_graphs.tex}{\input{chapters/03_counting_combinatorics_graphs}}{}
+
+% --- 第二编（第 4--6 章） ---
+\partpage{初等数论、代数与具体线代}{%
+  本编围绕“整除、多项式与矩阵”三条计算主线展开：由欧几里得算法、同余与中国剩余定理通向卷六《超级数论》，以复数几何与经典不等式筑牢分析与代数直觉，并通过具体高斯消元、有向体积行列式与实对称阵对角化对接卷四与卷十。%
+}
+\IfFileExists{chapters/04_elementary_number_theory.tex}{\input{chapters/04_elementary_number_theory}}{}
+\IfFileExists{chapters/05_polynomials_complex_inequalities.tex}{\input{chapters/05_polynomials_complex_inequalities}}{}
+\IfFileExists{chapters/06_concrete_linear_algebra.tex}{\input{chapters/06_concrete_linear_algebra}}{}
+
+% --- 第三编（第 7--9 章） ---
+\partpage{欧氏、解析与射影几何}{%
+  本编摒弃冷门辅助线杂技，而以公理、坐标与变换群三重视角串联经典几何：从全等、相似、圆幂与立体 Cavalieri 原理出发，经三角、圆锥曲线与空间向量，迈向反演、M\"obius 变换与无穷远点射影几何，为卷四与卷五提供清晰几何原型。%
+}
+\IfFileExists{chapters/07_euclidean_plane_solid_geometry.tex}{\input{chapters/07_euclidean_plane_solid_geometry}}{}
+\IfFileExists{chapters/08_trig_analytic_space_vectors.tex}{\input{chapters/08_trig_analytic_space_vectors}}{}
+\IfFileExists{chapters/09_transformations_projective_geometry.tex}{\input{chapters/09_transformations_projective_geometry}}{}
+
+% --- 第四编（第 10--14 章） ---
+\partpage{微积分引擎、初等 ODE 与有限概率}{%
+  本编以几何图像和近似估算打通连续分析与随机直觉：涵盖 $\varepsilon$-$\delta$ 极限、微积分基本定理、Taylor 展开与 Euler 公式、多元微积分与 Green/Gauss/Stokes 环量--通量图像、初等常微分方程建模，以及有限概率、Bayes 推断与中心极限可视化，平滑衔接卷三、卷七、卷八与卷十。%
+}
+\IfFileExists{chapters/10_limits_single_calculus.tex}{\input{chapters/10_limits_single_calculus}}{}
+\IfFileExists{chapters/11_taylor_series_elementary_functions.tex}{\input{chapters/11_taylor_series_elementary_functions}}{}
+\IfFileExists{chapters/12_multivariable_vector_calculus.tex}{\input{chapters/12_multivariable_vector_calculus}}{}
+\IfFileExists{chapters/13_elementary_odes_modeling.tex}{\input{chapters/13_elementary_odes_modeling}}{}
+\IfFileExists{chapters/14_finite_probability_statistics.tex}{\input{chapters/14_finite_probability_statistics}}{}
+
+\onecolumn
+\appendix
+\ctexset{
+  chapter = {
+    name = {附录\texorpdfstring{\,}{ },},
+    number = \Alph{chapter},
+  }
+}
+\IfFileExists{chapters/app_a_glossary.tex}{\input{chapters/app_a_glossary}}{}
+\IfFileExists{chapters/app_b_reading_guide.tex}{\input{chapters/app_b_reading_guide}}{}
+
+\backmatter
+\IfFileExists{chapters/app_d_index.tex}{\input{chapters/app_d_index}}{}
+
+\end{document}

@@ -1,0 +1,72 @@
+% ============================================================================
+% main.tex — 第六卷《超级数论》瑞士网格双栏版主文档（ADR-0001 十卷本）
+% ============================================================================
+\ifdefined\catcompact\else\def\catcompact{1}\fi
+\ifnum\catcompact=1
+  \documentclass[UTF8,fontset=none,twocolumn,openany]{ctexbook}
+\else
+  \documentclass[UTF8,fontset=none,oneside,openany,zihao=5]{ctexbook}
+\fi
+
+\input{preamble}
+
+\begin{document}
+
+\frontmatter
+\onecolumn
+\input{cover}
+
+\clearpage
+\pagestyle{plain}
+\IfFileExists{chapters/00_preface.tex}{\input{chapters/00_preface}}{}
+
+\clearpage
+\makeatletter
+\begin{multicols}{2}[\chapter*{\contentsname}\markboth{\contentsname}{\contentsname}]
+  \small
+  \@starttoc{toc}
+\end{multicols}
+\clearpage
+\makeatother
+
+\makeatletter
+\ifnum\catcompact=1
+  \twocolumn
+\else
+  \onecolumn
+\fi
+\@mainmattertrue
+\pagenumbering{arabic}
+\makeatother
+\pagestyle{fancy}
+
+\partpage{代数数论、解析数论与算术几何}{%
+  汇集原第二卷解析数论、原第三卷代数数论与椭圆曲线/模形式/Langlands 核心，作为《超级数论》主干。%
+}
+\IfFileExists{chapters/01_dedekind_local_fields_number_theory.tex}{\input{chapters/01_dedekind_local_fields_number_theory}}{}
+\IfFileExists{chapters/02_pnt_zeta_explicit.tex}{\input{chapters/02_pnt_zeta_explicit}}{}
+\IfFileExists{chapters/03_elliptic_curves_modular_forms_langlands.tex}{\input{chapters/03_elliptic_curves_modular_forms_langlands}}{}
+
+\partpage{算法数论与几何数论}{%
+  汇集原第三卷数域算术与 LLL 多项式分解、原第五卷素性判定/分解/离散对数以及欧氏格、Minkowski 与 LLL 约简。%
+}
+\IfFileExists{chapters/04_number_field_algorithms.tex}{\input{chapters/04_number_field_algorithms}}{}
+\IfFileExists{chapters/05_primality_factoring_dlog.tex}{\input{chapters/05_primality_factoring_dlog}}{}
+\IfFileExists{chapters/06_lattices_minkowski_lll.tex}{\input{chapters/06_lattices_minkowski_lll}}{}
+
+
+\onecolumn
+\appendix
+\ctexset{
+  chapter = {
+    name = {附录\texorpdfstring{\,}{ },},
+    number = \Alph{chapter},
+  }
+}
+\IfFileExists{chapters/app_a_glossary.tex}{\input{chapters/app_a_glossary}}{}
+\IfFileExists{chapters/app_b_reading_guide.tex}{\input{chapters/app_b_reading_guide}}{}
+
+\backmatter
+\IfFileExists{chapters/app_d_index.tex}{\input{chapters/app_d_index}}{}
+
+\end{document}

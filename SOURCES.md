@@ -1,4 +1,6 @@
-# 《超级数学》全六卷原典参考总库（SOURCES）
+# 《超级数学》原典参考总库（SOURCES）
+
+> **ADR-0001 目录映射注记**：以下按原六卷分类归档，现对应目录为：`vol1→vol01`、`vol2→vol03`、`vol3→vol04`、`vol4→vol05`、`vol5→vol09`、`vol6→vol10`（迁入 `vol02`/`vol06`/`vol07` 的章节原典沿用来源卷清单，新增卷扩充原典将分阶段补录）。
 
 本库严格执行“**双层原典架构**”：
 1. **【OA 可入库】**：作者主页、arXiv、Springer OA、TAC Reprint 或大学课程官方合法免费 PDF，可直接下载归档至各卷 `sources/` 目录（由各卷 `sources/MANIFEST.md` 索引，`.gitignore` 排除大文件二进制），作为逐定理与逐证明核校的一手蓝本。

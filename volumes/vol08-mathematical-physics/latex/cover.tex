@@ -1,0 +1,153 @@
+% ============================================================================
+% cover.tex — 第八卷《超级数学物理》主书封面（瑞士极简黑白几何设计）
+% 用法：
+%   1) 独立预览编译：xelatex cover.tex && xelatex cover.tex
+%   2) 主书引用：在 main.tex 的 \frontmatter\onecolumn 后 \input{cover}
+% ============================================================================
+\ifdefined\term\else
+  \def\smcoverstandalone{1}%
+  \ifdefined\catcompact\else\def\catcompact{1}\fi
+  \documentclass[UTF8,fontset=none,twocolumn,openany]{ctexbook}
+  \input{preamble}
+  \begin{document}
+  \frontmatter
+  \onecolumn
+\fi
+
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{tikzpicture}[remember picture, overlay]
+    % 纯白底色
+    \fill[white] (current page.south west) rectangle (current page.north east);
+
+    % 左侧极简建筑感黑条（系列统一高对比锚点）
+    \fill[black] (current page.south west) rectangle ([xshift=0.55cm]current page.north west);
+
+    % 瑞士网格辅助细线（极克制低对比）
+    \draw[black!12, line width=0.35pt]
+      ([xshift=2.2cm, yshift=-1.6cm]current page.north west) -- ([xshift=2.2cm, yshift=1.8cm]current page.south west);
+    \draw[black!12, line width=0.35pt]
+      ([xshift=10.5cm, yshift=-1.6cm]current page.north west) -- ([xshift=10.5cm, yshift=1.8cm]current page.south west);
+    \draw[black!12, line width=0.35pt]
+      ([xshift=18.8cm, yshift=-1.6cm]current page.north west) -- ([xshift=18.8cm, yshift=1.8cm]current page.south west);
+
+    % 核心视觉图形：Hamilton 相空间分界线、一圈 Feynman 传播子、二维配边裤子 TQFT 与经典极值作用量路径
+    \begin{scope}[shift={([xshift=13.1cm, yshift=-10.0cm]current page.north west)}]
+      % 背景构造同心圆与十字准线
+      \draw[black!14, line width=0.45pt] (0,0) circle (5.3cm);
+      \draw[black!10, line width=0.35pt, dashed] (0,0) circle (3.5cm);
+      \draw[black!14, line width=0.45pt] (0,0) circle (1.75cm);
+      \draw[black!11, line width=0.35pt] (-5.9,0) -- (5.7,0);
+      \draw[black!11, line width=0.35pt] (0,-5.7) -- (0,5.7);
+
+      % 右下角负空间黑色几何块（系列统一视觉印记）
+      \fill[black] (2.45,-4.85) rectangle (4.85,-4.55);
+
+      % === Hamilton 相空间分界线（Separatrix 猫眼轨道与内部封闭周期轨） ===
+      \draw[black!52, line width=0.72pt]
+        (-4.55, 0) .. controls (-2.80, 2.55) and (-1.10, 2.40) .. (0, 0)
+        .. controls (1.10, -2.40) and (2.80, -2.55) .. (4.55, 0);
+      \draw[black!52, line width=0.72pt]
+        (-4.55, 0) .. controls (-2.80, -2.55) and (-1.10, -2.40) .. (0, 0)
+        .. controls (1.10, 2.40) and (2.80, 2.55) .. (4.55, 0);
+
+      % 封闭摆动轨道（左、右双稳阱）
+      \draw[black!22, line width=0.48pt] (-2.28, 0) ellipse (1.28cm and 0.86cm);
+      \draw[black!16, line width=0.40pt] (-2.28, 0) ellipse (0.72cm and 0.46cm);
+      \draw[black!22, line width=0.48pt] ( 2.28, 0) ellipse (1.28cm and 0.86cm);
+      \draw[black!16, line width=0.40pt] ( 2.28, 0) ellipse (0.72cm and 0.46cm);
+
+      % 开放高能旋转轨道（上下流线）
+      \draw[black!26, line width=0.46pt, domain=-4.45:4.45, samples=120, smooth]
+        plot (\x, {2.38 + 0.36*cos(deg(1.15*\x))});
+      \draw[black!26, line width=0.46pt, domain=-4.45:4.45, samples=120, smooth]
+        plot (\x, {-2.38 - 0.36*cos(deg(1.15*\x))});
+
+      % === 上半域：二维配边裤子（Pair of Pants / 2D TQFT 乘法 m: V ⊗ V → V） ===
+      \begin{scope}[shift={(0.0, 2.35)}, scale=0.82]
+        \fill[white]
+          (-2.35, 1.85) .. controls (-2.20, 0.25) and (-1.20, -0.35) .. (-1.15, -1.65)
+          arc (180:360:1.15cm and 0.34cm)
+          .. controls (1.20, -0.35) and (2.20, 0.25) .. (2.35, 1.85)
+          -- (0.65, 1.85) .. controls (0.48, 0.72) and (-0.48, 0.72) .. (-0.65, 1.85) -- cycle;
+        % 顶部两输入圆环与底部输出圆环
+        \draw[black!78, fill=black!4, line width=0.85pt] (-1.50, 1.85) ellipse (0.85cm and 0.25cm);
+        \draw[black!78, fill=black!4, line width=0.85pt] ( 1.50, 1.85) ellipse (0.85cm and 0.25cm);
+        \draw[black!34, line width=0.50pt, dashed] (1.15, -1.65) arc (0:180:1.15cm and 0.34cm);
+        \draw[black!78, line width=0.88pt] (-1.15, -1.65) arc (180:360:1.15cm and 0.34cm);
+        % 侧面光滑轮廓
+        \draw[black!78, line width=0.88pt] (-2.35, 1.85) .. controls (-2.20, 0.25) and (-1.20, -0.35) .. (-1.15, -1.65);
+        \draw[black!78, line width=0.88pt] ( 2.35, 1.85) .. controls ( 2.20, 0.25) and ( 1.20, -0.35) .. ( 1.15, -1.65);
+        % 内鞍弧
+        \draw[black!78, line width=0.88pt] (-0.65, 1.85) .. controls (-0.48, 0.72) and ( 0.48, 0.72) .. ( 0.65, 1.85);
+      \end{scope}
+
+      % === 下半域：单圈 Feynman 传播子与虚线玻色子交换（微扰 QFT） ===
+      \coordinate (V1) at (-1.55, -2.10);
+      \coordinate (V2) at ( 1.55, -2.10);
+      \draw[black!78, line width=0.90pt] (-3.75, -2.10) -- (V1);
+      \draw[black!78, line width=0.90pt] (V2) -- ( 3.75, -2.10);
+      \draw[black!82, line width=0.92pt] (0, -2.10) circle (1.55cm);
+      \draw[black!52, line width=0.68pt, densely dashed] (0, -0.55) -- (0, -3.65);
+      \fill[black] (0, -0.55) circle (2.3pt);
+      \fill[black] (0, -3.65) circle (2.3pt);
+      \fill[black] (V1) circle (3.2pt);
+      \fill[black] (V2) circle (3.2pt);
+
+      % === 粗黑主路径：经典驻定作用量轨道 δS = 0 贯通双鞍点与中心平衡 ===
+      \draw[black, line width=2.15pt, -{Stealth[length=7.4pt,width=4.9pt]}, shorten >= 5.4pt]
+        (-4.55, 0) .. controls (-2.80, 2.55) and (-1.10, 2.40) .. (0, 0);
+      \draw[black, line width=2.15pt, -{Stealth[length=7.4pt,width=4.9pt]}]
+        (0, 0) .. controls (1.10, -2.40) and (2.80, -2.55) .. (4.42, -0.14);
+
+      % 中心势阱与鞍点节点（实心/空心交替）
+      \draw[black, fill=white, line width=1.15pt] (-4.55, 0) circle (3.2pt);
+      \fill[black] (4.55, 0) circle (3.3pt);
+      \fill[black] (-2.28, 0) circle (2.8pt);
+      \draw[black, fill=white, line width=1.10pt] ( 2.28, 0) circle (2.8pt);
+      \draw[black, fill=white, line width=1.05pt] (-3.75, -2.10) circle (2.5pt);
+      \fill[black] ( 3.75, -2.10) circle (2.5pt);
+
+      % 中心鞍点 / 量子传播靶心
+      \draw[black, fill=white, line width=1.4pt] (0,0) circle (5.4pt);
+      \fill[black] (0,0) circle (2.0pt);
+    \end{scope}
+
+    % 左侧纵列微小数学物理符号序列
+    \node[anchor=north west, align=left, font=\fontsize{8.5}{15}\selectfont, text=black!42]
+      at ([xshift=2.2cm, yshift=-4.4cm]current page.north west)
+      {$\delta S = 0\;\{f,g\}_{\mathrm{PB}}$\\$\partial_t u + u\cdot\nabla u = -\nabla p$\\$H\psi = E\psi\;\Omega_\pm$\\$\mathcal{Z} = \mathrm{Tr}\,e^{-\beta H}\;T_c$\\$\mathcal{D}\phi\,e^{iS/\hbar}\;T(z)T(w)$\\$Z:\mathbf{Cob}_n\to\mathbf{Vect}$};
+
+    % 底部主标题区（6 字标题用 48pt，与卷七/九/十完全对齐）
+    \draw[black, line width=2.2pt]
+      ([xshift=2.2cm, yshift=8.6cm]current page.south west) -- ([xshift=6.8cm, yshift=8.6cm]current page.south west);
+
+    \node[anchor=west, font=\heiti\fontsize{48}{56}\selectfont\bfseries, text=black]
+      at ([xshift=2.12cm, yshift=6.85cm]current page.south west)
+      {超\kern0.10em 级\kern0.10em 数\kern0.10em 学\kern0.10em 物\kern0.10em 理};
+
+    \node[anchor=west, font=\heiti\fontsize{16}{20}\selectfont, text=black!80]
+      at ([xshift=2.20cm, yshift=5.35cm]current page.south west)
+      {力学、流体、量子、场论与拓扑};
+
+    \node[anchor=west, font=\sffamily\fontsize{10.5}{13}\selectfont, text=black!50]
+      at ([xshift=2.22cm, yshift=4.35cm]current page.south west)
+      {SUPER MATHEMATICAL PHYSICS:};
+    \node[anchor=west, font=\sffamily\fontsize{10.5}{13}\selectfont, text=black!50]
+      at ([xshift=2.22cm, yshift=3.85cm]current page.south west)
+      {MECHANICS, FLUIDS, QUANTUM, FIELD THEORY, AND TOPOLOGY};
+
+    % 页脚极简细线与公式标识
+    \draw[black!35, line width=0.5pt]
+      ([xshift=2.2cm, yshift=2.55cm]current page.south west) -- ([xshift=-2.2cm, yshift=2.55cm]current page.south east);
+
+    \node[anchor=east, font=\ttfamily\fontsize{8.5}{10}\selectfont, text=black!72]
+      at ([xshift=-2.2cm, yshift=2.05cm]current page.south east)
+      {$\delta\!\int L\,\mathrm{d}t = 0 \;\cdot\; Z(M) = \int \mathcal{D}\phi\, e^{iS[\phi]/\hbar}$};
+  \end{tikzpicture}
+  \null
+\end{titlepage}
+
+\ifdefined\smcoverstandalone
+  \end{document}
+\fi

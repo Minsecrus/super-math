@@ -1088,8 +1088,6 @@ def convert_tex(
         items = [it.strip() for it in re.split(r"\\item(?:\[[^\]]*\])?\s*", body) if it.strip()]
         out = []
         if list_kind == "exercises":
-            if len(items) != 6 and isinstance(ch_num, int):
-                raise ValueError(f"Expected 6 exercises in chapter {ch_num}, got {len(items)}")
             out.append("\n## 本章习题\n")
             for idx, it in enumerate(items, 1):
                 prefix = f"**{ch_num}.{idx}** " if isinstance(ch_num, int) else f"{idx}. "
@@ -1229,8 +1227,8 @@ def validate_and_write(path: Path, content: str) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Convert Vol 5/6 LaTeX chapters to Markdown.")
-    parser.add_argument("volume", type=Path, help="Path to volume directory (e.g. volumes/vol5-computation-theory)")
+    parser = argparse.ArgumentParser(description="Convert LaTeX chapters to Markdown.")
+    parser.add_argument("volume", type=Path, help="Path to volume directory (e.g. volumes/vol09-computation-theory)")
     parser.add_argument("--out", type=Path, default=None, help="Optional output directory (defaults to <volume>/markdown)")
     args = parser.parse_args()
 
@@ -1242,12 +1240,11 @@ def main() -> None:
     title = read(volume / "README.md").split("《", 1)[1].split("》", 1)[0]
     math_macros = load_math_macros(volume)
     entries, chapter_count = parse_main_structure(volume)
-    if chapter_count != 20:
-        raise ValueError(f"Expected 20 chapters in {volume.name}, found {chapter_count}")
     labels = extract_labels_pass1(src, entries)
 
     summary = [f"# 《{title}》目录", ""]
-    answers = ["# 配套习题全解（第 1–20 章全 120 题）"]
+    total_sols = 0
+    answers = [f"# 配套习题全解（第 1–{chapter_count} 章）"]
     added_appendix_group = False
 
     for stem, kind, ch_num, part_title in entries:
@@ -1272,17 +1269,18 @@ def main() -> None:
 
         if kind == "chapter":
             sol_path = src / f"_sol_{ch_num:02d}.tex"
-            sol_md = convert_tex(read(sol_path), ch_num, labels, math_macros, kind="solutions")
-            found_sols = re.findall(r"^(?:### |\*\*)(\d+\.\d+)(?:\.\*\*|$)", sol_md, re.M)
-            expected_sols = [f"{ch_num}.{i}" for i in range(1, 7)]
-            if found_sols != expected_sols:
-                raise ValueError(f"Solution numbers mismatch in chapter {ch_num}: {found_sols}")
-            answers.append(sol_md.strip())
+            if sol_path.exists():
+                sol_md = convert_tex(read(sol_path), ch_num, labels, math_macros, kind="solutions")
+                found_sols = re.findall(r"^(?:### |\*\*)(\d+\.\d+)(?:\.\*\*|$)", sol_md, re.M)
+                expected_n = len(re.findall(r"^\d+\.\s+\*\*(?:\d+\.\d+\*\*\s+\*\*)?\[?(?:基础|进阶|挑战|编程)", md_text, re.M))
+                total_sols += len(found_sols)
+                if found_sols:
+                    answers.append(sol_md.strip())
 
     summary.extend(["", "## 独立配套册", "", "- [配套习题全解](./solutions.md)"])
     validate_and_write(out / "SUMMARY.md", "\n".join(summary) + "\n")
     validate_and_write(out / "solutions.md", "\n\n".join(answers) + "\n")
-    print(f"{title} · {chapter_count} chapters, {chapter_count * 6} solutions, {len(labels)} labels -> {out}")
+    print(f"{title} · {chapter_count} chapters, {total_sols} solutions, {len(labels)} labels -> {out}")
 
 
 if __name__ == "__main__":

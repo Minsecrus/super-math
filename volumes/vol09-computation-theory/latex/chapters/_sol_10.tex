@@ -1,0 +1,207 @@
+% ============================================================================
+% 第 10 章习题全解
+% ============================================================================
+\section*{第~10 章\texorpdfstring{\quad}{ }形式语言、时序逻辑、可计算性与 Kolmogorov 复杂度}
+
+\begin{solution}[\ref{ex:ch10-1}]
+定义 $5$ 状态 DFA $M_5=(Q,\{0,1\},\delta,0,\{0\})$，其中 $Q=\{0,1,2,3,4\}$，$\delta(r,b)=(2r+b)\bmod 5$。对串长归纳立知读完串 $w$ 后所处状态恰为 $w$ 的无符号二进制值模 $5$ 的余数，故 $L(M_5)=L_5$，于是 $\mathrm{ind}(\sim_{L_5})\le 5$。
+
+为证 $\mathrm{ind}(\sim_{L_5})\ge 5$，任取 $5$ 个代表前缀 $u_0=\varepsilon, u_1=1, u_2=10, u_3=11, u_4=100$，其数值模 $5$ 依次为 $0,1,2,3,4$。对任意两不同余数 $r,s\in\{0,1,2,3,4\}$（$r\neq s$），取 $3$ 位二进制串 $w_r$ 表示非负整数 $b_r \coloneqq (-8r)\bmod 5 \in\{0,1,2,3,4\}$（因 $4 < 2^3=8$，必可写为恰 $3$ 位二进制串，不足高位补 $0$）。将 $w_r$ 接在余数 $s$ 之后，所得新余数为
+\[
+  (8s + b_r) \bmod 5 = 8(s - r) \bmod 5.
+\]
+由于 $\gcd(8,5)=1$，上式等于 $0$ 当且仅当 $s\equiv r\pmod 5$，即 $s=r$。因此 $u_r w_r\in L_5$ 而 $u_s w_r\notin L_5$，这说明长度为 $3$ 的串 $w_r$ 区分 $u_r$ 与其余一切 $u_s$。故 $\mathrm{ind}(\sim_{L_5})=5$，由定理~\ref{thm:ch11-myhill-nerode} 知 $M_5$ 是唯一极小 DFA。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch10-2}]
+考察无穷前缀族 $\{a^m\}_{m\ge 0}$。对任意 $m\neq n$，后缀 $b^m$ 满足 $a^m b^m\in L_{\mathrm{eq}}$ 而 $a^n b^m\notin L_{\mathrm{eq}}$，故 $a^m\not\sim_{L_{\mathrm{eq}}} a^n$。由此 $\mathrm{ind}(\sim_{L_{\mathrm{eq}}})=\infty$，由定理~\ref{thm:ch11-myhill-nerode} 知 $L_{\mathrm{eq}}$ 不是正则语言。
+
+生成 $L_{\mathrm{eq}}$ 的上下文无关文法为 $G=(\{S\},\{a,b\},P,S)$，产生式仅两条：$S\to aSb \mid \varepsilon$。对推导出步数归纳可知，经 $n+1$ 步推导唯一产生 $a^n b^n$（$n\ge 0$）。
+
+识别 $L_{\mathrm{eq}}$ 的确定下推自动机（按终态接受）构造如下：状态集 $Q=\{q_{\mathrm{init}},q_0,q_1,q_{\mathrm{acc}}\}$，初态 $q_{\mathrm{init}}$，接受态集 $F=\{q_{\mathrm{init}},q_{\mathrm{acc}}\}$，栈字母表 $\Gamma=\{A,\bot\}$，初始栈底为 $\bot$：
+\begin{itemize}
+  \item 在 $(q_{\mathrm{init}},\bot)$ 读取 $a$ 时压入 $A$ 并转入 $q_0$（无 $\varepsilon$-转移，故空串 $\varepsilon$ 停留于 $q_{\mathrm{init}}\in F$ 直接接受）；
+  \item 在 $(q_0,A)$ 读取 $a$ 时压入 $A$ 并留在 $q_0$，读取 $b$ 时弹出 $A$ 并转入 $q_1$；
+  \item 在 $(q_1,A)$ 读取 $b$ 时弹出 $A$ 并留在 $q_1$；在 $(q_1,\bot)$ 无读字符转移，仅作 $\varepsilon$-转移转入 $q_{\mathrm{acc}}$（$q_{\mathrm{acc}}$ 及所有未列情形均无出边，若仍有未读输入则自动拒绝）。
+\end{itemize}
+对每个 $(q,X)\in Q\times\Gamma$，$\varepsilon$-转移与读字符转移互不同时存在，故严格满足 DPDA 确定性条件，且精确接受 $L_{\mathrm{eq}}$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch10-3}]
+（$\Rightarrow$）若 $L$ 可判定，设 $D$ 为 $L$ 的判定器。构造规范枚举器 $E$：按长度-字典序依次生成全部串 $w_1,w_2,\dots\in\Sigma^*$，对每个 $w_i$ 调用判定器 $D(w_i)$，若接受则打印 $w_i$，否则跳过。无论 $L$ 有限还是无限，$E$ 均按严格递增规范序输出 $L$ 的全部元素（若 $L$ 有限且已知全部元素，也可直接硬编码打印后停机）。
+
+（$\Leftarrow$）设 $E$ 为 $L$ 的规范枚举器，分两种情形构造 $L$ 的判定器 $D$：
+\begin{itemize}
+  \item \textbf{情形 1（$L$ 有限）}：任何有限语言均可由有限查表机器直接判定（将 $L$ 的有限个串硬编码进转移表，逐一比对输入 $x$ 后立即停机），无须运行 $E$。
+  \item \textbf{情形 2（$L$ 无限）}：给定输入 $x\in\Sigma^*$，判定器 $D$ 启动 $E$ 并监控其输出流。每当 $E$ 打印一个串 $y$：若 $y=x$，则 $D$ 立即接受；若 $y$ 在规范序中严格大于 $x$（即 $|y|>|x|$，或 $|y|=|x|$ 且字典序 $y>x$），因 $E$ 按严格递增序输出，此后不可能再出现 $x$，故 $D$ 立即拒绝。因为 $L$ 无限且长度不超过 $|x|$ 的字符串总数有限，$E$ 必在有限步内打印出某个不小于 $x$ 的串，故 $D$ 必定停机并正确判定 $L$。
+\end{itemize}
+（注：虽然我们不一定能算法化区分给定枚举器的语言是否有限，但存在性证明只需指出两种情形下各存在一台判定 $L$ 的图灵机即可。）
+\end{solution}
+
+\begin{solution}[\ref{ex:ch10-4}]
+\textbf{(a) $L_{\mathrm{reg}}$ 不可判定}。由于空语言 $\emptyset$ 是正则语言，而上下文无关语言 $\{0^n 1^n : n\ge 0\}\in\mathsf{RE}$ 不是正则语言，故 $\mathcal{P}_{\mathrm{reg}}$ 是 $\mathsf{RE}$ 的非平凡语义子族，由定理~\ref{thm:ch11-rice}（Rice 定理）立知 $L_{\mathrm{reg}}$ 不可判定。给出从 $\mathrm{HALT}_{\mathrm{TM}}$ 的显式归约：给定 $\langle M,w\rangle$，构造新机器 $M'$，在输入 $x$ 上先模拟 $M(w)$；若 $M(w)$ 停机，则检查 $x$ 是否形如 $0^n 1^n$（是则接受，否则拒绝）。于是若 $M(w)$ 停机，则 $L(M')=\{0^n 1^n\}$ 非正则（$\langle M'\rangle\notin L_{\mathrm{reg}}$）；若 $M(w)$ 不停机，则 $L(M')=\emptyset$ 正则（$\langle M'\rangle\in L_{\mathrm{reg}}$）。故若 $L_{\mathrm{reg}}$ 可判定，翻转其输出便判定 $\mathrm{HALT}_{\mathrm{TM}}$，矛盾。
+
+\textbf{(b) $L_{100}$ 可判定}。Rice 定理不适用于 $L_{100}$，因为“前 $100$ 步访问状态 $q^*$”依赖机器的内部执行轨迹与状态名（语法/计算过程性质），而非仅依赖最终语言 $L(M)$——两台识别同一空语言的图灵机完全可能一台在 $100$ 步内经过 $q^*$ 而另一台不经过。其判定器较为简单：在输入 $\langle M\rangle$ 上用通用机 $U$ 模拟 $M(\varepsilon)$ 至多 $100$ 步，实时监控当前状态是否等于 $q^*$；若 $100$ 步内触及 $q^*$ 则接受，否则（含提前停机或满 $100$ 步未触及）一律拒绝。该模拟器总在有限步内终止，故 $L_{100}\in\mathsf{R}$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch10-5}]
+对每个 $x\in\{0,1\}^*$，使 $V(r)=x$ 的合法程序 $r$ 恰好与使 $U(p)=x$ 的程序 $p$ 一一对应（经比特复写映射 $p\mapsto r$），且恒有 $|r|=2|p|$。取最短程序立得 $C_V(x)=2C_U(x)$，从而 $C_V(x)-C_U(x)=C_U(x)$。由定理~\ref{thm:ch11-incompressible}(1)，对任意正整数 $n$ 存在 $n$ 位串 $x_n$ 满足 $C_U(x_n)\ge n$，于是 $C_V(x_n)-C_U(x_n)\ge n\to\infty$，差值无界。这表明：仅有“可计算模拟”并不足以保证常数不变性；加法最优性要求对任意图灵机 $W$ 均存在常数 $c_W$，使 $W$ 的每个程序 $q$ 都能以至多加性长度开销 $|r|\le |q|+c_W$ 翻译为产生相同输出的程序，而非如 $V$ 那样付出乘性开销 $2|q|$。命题~\ref{prop:ch11-invariance} 中以固定长自界定前缀接原样程序执行是实现该加性界的充分构造，却并非必要形式——例如定义通用机 $\widehat{U}(q\,01\,\overline{\langle W\rangle}^{\mathrm{rev}})\coloneqq W(q)$ 将机器编码置于固定后缀，同样满足 $C_{\widehat{U}}(x)\le C_W(x)+2|\langle W\rangle|+2$ 而具加法最优性。
+
+现证忙碌海狸函数的超可计算增长性质。给定任意正整数值全可计算函数 $f:\N\to\N_+$，定义单调严格递增全可计算函数 $F(n)\coloneqq1+\sum_{k=0}^{n} f(k)$，并取一台计算 $F$ 的确定单带图灵机 $M_F$（设其有 $c_1\ge 1$ 个状态，以一元记法 $1^n$ 为输入并输出 $1^{F(n)}$ 后停机）。另构造固定状态数 $c_2\ge 1$ 的翻倍机 $M_{\mathrm{dbl}}$（将 $1^n$ 变为 $1^{2n}$）与空带生成机 $G_n$（用 $n$ 个状态在空白带上连续写 $n$ 个 $1$）。将机器串接为复合单带机 $N_n \coloneqq G_n \to M_{\mathrm{dbl}} \to M_F$：总状态数为 $n + c_f$（其中常数 $c_f\coloneqq c_1+c_2\ge 1$ 仅依赖 $f$）。机器 $N_n$ 从空白带出发必然停机，且停机时至少已向纸带输出 $F(2n)$ 个 $1$，故其步数至少为 $F(2n) \ge F(n) > f(n)$，即对一切 $n\ge 1$ 有 $S(n+c_f) \ge F(2n) > f(n)$。取新正整数值全可计算函数 $\tilde{f}(n)\coloneqq (n+1)\cdot\max_{k\le 2n} f(k)$ 重复上述结论得常数 $c_{\tilde{f}}\ge 1$，使对一切 $n\ge 1$ 有 $S(n+c_{\tilde{f}}) > \tilde{f}(n)$。对所有 $m\ge 2c_{\tilde{f}}$ 令 $n\coloneqq m-c_{\tilde{f}}$，则 $n\ge c_{\tilde{f}}\ge 1$、$n+1 > m/2$ 且 $2n=2m-2c_{\tilde{f}}\ge m$，从而 $S(m)=S(n+c_{\tilde{f}})>\tilde{f}(n)\ge (n+1)f(m)>\frac{m}{2}f(m)$，故 $S(m)/f(m)>m/2\to\infty$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch10-6}]
+自包含 Rust 2021 实现如下：第一部分对标准 $5$ 状态与冗余 $10$ 状态模 $5$ DFA 执行 Moore 分划细化，第二部分对打印任务 Kripke 模型执行 LTL/B\"uchi 嵌套 DFS 检验。
+
+\begin{rustcode}
+fn moore_minimize(
+    trans: &[[usize; 2]], accept: &[bool],
+) -> (usize, Vec<usize>) {
+    let n = trans.len();
+    let mut cls: Vec<usize> = accept.iter()
+        .map(|&a| if a { 1 } else { 0 }).collect();
+    loop {
+        let mut sigs: Vec<(usize, usize, usize)> = (0..n)
+            .map(|s| (cls[s], cls[trans[s][0]],
+                      cls[trans[s][1]]))
+            .collect();
+        let mut uniq = sigs.clone();
+        uniq.sort_unstable();
+        uniq.dedup();
+        let next_cls: Vec<usize> = sigs.drain(..)
+            .map(|k| uniq.binary_search(&k).unwrap())
+            .collect();
+        if next_cls == cls {
+            return (uniq.len(), cls);
+        }
+        cls = next_cls;
+    }
+}
+
+// 否定 NBA: F(start and G not done), q=0(seek), q=1(wait,接受)
+fn nba_step(q: usize, start: bool, done: bool) -> Vec<usize> {
+    match q {
+        0 => if start && !done {
+            vec![0, 1]
+        } else {
+            vec![0]
+        },
+        1 => if !done { vec![1] } else { vec![] },
+        _ => vec![],
+    }
+}
+
+fn find_lasso(
+    adj: &[Vec<usize>], labels: &[(bool, bool)],
+) -> Option<(Vec<usize>, Vec<usize>)> {
+    let n = adj.len();
+    let mut edges = vec![vec![]; n * 2];
+    for s in 0..n {
+        for &ns in &adj[s] {
+            let (st, dn) = labels[ns];
+            for q in 0..2 {
+                for nq in nba_step(q, st, dn) {
+                    edges[s * 2 + q].push(ns * 2 + nq);
+                }
+            }
+        }
+    }
+    let mut v1 = vec![false; n * 2];
+    let mut v2 = vec![false; n * 2];
+    let mut stk = Vec::new();
+    fn dfs2(
+        u: usize, tgt: usize, e: &[Vec<usize>],
+        v2: &mut [bool], cyc: &mut Vec<usize>,
+    ) -> bool {
+        v2[u] = true;
+        cyc.push(u / 2);
+        for &w in &e[u] {
+            if w == tgt { cyc.push(w / 2); return true; }
+            if !v2[w] && dfs2(w, tgt, e, v2, cyc) {
+                return true;
+            }
+        }
+        cyc.pop();
+        false
+    }
+    fn dfs1(
+        u: usize, e: &[Vec<usize>], v1: &mut [bool],
+        v2: &mut [bool], stk: &mut Vec<usize>,
+    ) -> Option<(Vec<usize>, Vec<usize>)> {
+        v1[u] = true;
+        stk.push(u / 2);
+        for &w in &e[u] {
+            if !v1[w] {
+                if let Some(r) = dfs1(w, e, v1, v2, stk) {
+                    return Some(r);
+                }
+            }
+        }
+        if u % 2 == 1 {
+            let mut cyc = Vec::new();
+            if dfs2(u, u, e, v2, &mut cyc) {
+                return Some((stk.clone(), cyc));
+            }
+        }
+        stk.pop();
+        None
+    }
+    let (st0, dn0) = labels[0];
+    for q0 in nba_step(0, st0, dn0) {
+        let u0 = q0;
+        if !v1[u0] {
+            let r = dfs1(
+                u0, &edges, &mut v1, &mut v2, &mut stk,
+            );
+            if r.is_some() { return r; }
+        }
+    }
+    None
+}
+
+fn main() {
+    let t5: Vec<[usize; 2]> = (0..5)
+        .map(|r| [(2 * r) % 5, (2 * r + 1) % 5]).collect();
+    let a5: Vec<bool> = (0..5).map(|r| r == 0).collect();
+    let t10: Vec<[usize; 2]> = (0..10)
+        .map(|r| [(2 * r) % 10, (2 * r + 1) % 10]).collect();
+    let a10: Vec<bool> = (0..10)
+        .map(|r| r % 5 == 0).collect();
+    let (k5, _) = moore_minimize(&t5, &a5);
+    let (k10, cls10) = moore_minimize(&t10, &a10);
+    assert_eq!((k5, k10), (5, 5));
+    for r in 0..5 { assert_eq!(cls10[r], cls10[r + 5]); }
+    println!("Moore min DFA: mod5={}, mod10->{}", k5, k10);
+
+    // 打印任务模型: 0=Wait(start), 1=Proc, 2=Jam, 3=Done
+    let adj_bug = vec![vec![1], vec![2, 3], vec![1], vec![3]];
+    let lab_bug = vec![
+        (true, false), (false, false),
+        (false, false), (false, true),
+    ];
+    let cex = find_lasso(&adj_bug, &lab_bug).unwrap();
+    // 限最多缺纸 1 次: 新增状态 4(重试处理)->3
+    let adj_cap = vec![
+        vec![1], vec![2, 3], vec![4], vec![3], vec![3],
+    ];
+    let lab_cap = vec![
+        (true, false), (false, false), (false, false),
+        (false, true), (false, false),
+    ];
+    let ok = find_lasso(&adj_cap, &lab_cap);
+    assert!(ok.is_none());
+    println!(
+        "Print bug lasso: pref={:?}, cyc={:?}", cex.0, cex.1
+    );
+    println!("Print cap-1 safe: {}", ok.is_none());
+}
+\end{rustcode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+Moore min DFA: mod5=5, mod10->5
+Print bug lasso: pref=[0, 1, 2], cyc=[2, 1, 2]
+Print cap-1 safe: true
+\end{verbatim}
+分划细化确认标准 $5$ 状态与冗余 $10$ 状态模 $5$ 自动机均归约为唯一 $5$ 个等价类（且 $r$ 与 $r+5$ 同类）；打印任务模型在未限制缺纸次数时检出无限重试套索 $0\to (1\to 2)^\omega$，增设重试状态 $4$ 后接受环被消除，验证了 $\mathrm{G}(\text{start}\to\mathrm{F}\,\text{done})$。
+\end{solution}

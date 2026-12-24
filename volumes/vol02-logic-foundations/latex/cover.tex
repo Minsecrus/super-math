@@ -1,0 +1,181 @@
+% ============================================================================
+% cover.tex — 第二卷《超级逻辑与数学基础》主书封面（瑞士极简黑白几何设计）
+% 用法：
+%   1) 独立预览编译：xelatex cover.tex && xelatex cover.tex
+%   2) 主书引用：在 main.tex 的 \frontmatter\onecolumn 后 \input{cover}
+% ============================================================================
+\ifdefined\term\else
+  \def\smcoverstandalone{1}%
+  \ifdefined\catcompact\else\def\catcompact{1}\fi
+  \documentclass[UTF8,fontset=none,twocolumn,openany]{ctexbook}
+  \input{preamble}
+  \begin{document}
+  \frontmatter
+  \onecolumn
+\fi
+
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{tikzpicture}[remember picture, overlay]
+    % 纯白底色
+    \fill[white] (current page.south west) rectangle (current page.north east);
+
+    % 左侧极简建筑感黑条（系列统一高对比锚点）
+    \fill[black] (current page.south west) rectangle ([xshift=0.55cm]current page.north west);
+
+    % 瑞士网格辅助细线（极克制低对比）
+    \draw[black!12, line width=0.35pt]
+      ([xshift=2.2cm, yshift=-1.6cm]current page.north west) -- ([xshift=2.2cm, yshift=1.8cm]current page.south west);
+    \draw[black!12, line width=0.35pt]
+      ([xshift=10.5cm, yshift=-1.6cm]current page.north west) -- ([xshift=10.5cm, yshift=1.8cm]current page.south west);
+    \draw[black!12, line width=0.35pt]
+      ([xshift=18.8cm, yshift=-1.6cm]current page.north west) -- ([xshift=18.8cm, yshift=1.8cm]current page.south west);
+
+    % 核心视觉图形：累积宇宙层谱 V_α、力迫偏序树与泛型滤子、Gentzen 证明树横杠与同伦路径环
+    \begin{scope}[shift={([xshift=13.1cm, yshift=-10.0cm]current page.north west)}]
+      % 背景构造同心圆与十字准线
+      \draw[black!14, line width=0.45pt] (0,0) circle (5.3cm);
+      \draw[black!10, line width=0.35pt, dashed] (0,0) circle (3.5cm);
+      \draw[black!14, line width=0.45pt] (0,0) circle (1.75cm);
+      \draw[black!11, line width=0.35pt] (-5.9,0) -- (5.7,0);
+      \draw[black!11, line width=0.35pt] (0,-5.7) -- (0,5.7);
+
+      % 右下角负空间黑色几何块（系列统一视觉印记）
+      \fill[black] (2.45,-4.85) rectangle (4.85,-4.55);
+
+      % von Neumann 累积宇宙 V_α 锥形层谱（从底部空集 ∅ 逐层展开）
+      \coordinate (Vbot) at (0, -4.15);
+      \fill[black!3] (Vbot) -- (-3.65, 3.65) -- (3.65, 3.65) -- cycle;
+      \draw[black!40, line width=0.68pt] (Vbot) -- (-3.85, 4.05);
+      \draw[black!40, line width=0.68pt] (Vbot) -- (3.85, 4.05);
+
+      % 序数高度刻度横线（V_ω, V_{ω+α}, V_κ 等极简水平基准）
+      \foreach \yy/\hw/\st in {
+        -2.95/0.56/solid,
+        -1.75/1.13/dashed,
+        -0.45/1.74/solid,
+         0.95/2.39/dashed,
+         2.35/3.05/solid,
+         3.65/3.65/solid} {
+        \draw[black!22, line width=0.42pt, \st] (-\hw, \yy) -- (\hw, \yy);
+      }
+
+      % 偏序力迫树 / Cohen 条件分支骨架（自底向上四层）
+      \coordinate (T0)  at (0.00, -4.15);
+      \coordinate (T1L) at (-1.05, -2.55);
+      \coordinate (T1R) at ( 1.05, -2.55);
+      \coordinate (T2A) at (-2.05, -0.95);
+      \coordinate (T2B) at (-0.45, -0.95);
+      \coordinate (T2C) at ( 0.70, -0.95);
+      \coordinate (T2D) at ( 2.15, -0.95);
+      \coordinate (T3A) at (-2.85,  0.95);
+      \coordinate (T3B) at (-1.35,  0.95);
+      \coordinate (T3C) at ( 0.10,  0.95);
+      \coordinate (T3D) at ( 1.55,  0.95);
+      \coordinate (T3E) at ( 2.95,  0.95);
+      \coordinate (T4A) at (-1.85,  2.75);
+      \coordinate (T4B) at (-0.05,  2.75);
+      \coordinate (T4C) at ( 1.75,  2.75);
+
+      % 次要分支边
+      \foreach \p/\q in {
+        T0/T1L, T0/T1R,
+        T1L/T2A, T1L/T2B, T1R/T2C, T1R/T2D,
+        T2A/T3A, T2A/T3B, T2B/T3B, T2B/T3C, T2C/T3C, T2C/T3D, T2D/T3D, T2D/T3E,
+        T3A/T4A, T3B/T4A, T3C/T4B, T3D/T4B, T3D/T4C, T3E/T4C} {
+        \draw[black!30, line width=0.52pt] (\p) -- (\q);
+      }
+
+      % Gentzen 矢列演算推演横杠（右移避开 T4C 与树枝冲突，加白边底衬提升清晰度）
+      \draw[black!78, line width=0.95pt, preaction={draw=white, line width=2.4pt}] (2.05, 1.85) -- (3.85, 1.85);
+      \draw[black!78, line width=0.95pt, preaction={draw=white, line width=2.4pt}] (2.15, 2.55) -- (2.85, 2.55);
+      \draw[black!78, line width=0.95pt, preaction={draw=white, line width=2.4pt}] (3.05, 2.55) -- (3.75, 2.55);
+      \draw[black!52, line width=0.60pt, preaction={draw=white, line width=1.8pt}] (2.50, 1.85) -- (2.50, 2.55);
+      \draw[black!52, line width=0.60pt, preaction={draw=white, line width=1.8pt}] (3.40, 1.85) -- (3.40, 2.55);
+      \draw[black!78, line width=0.95pt, preaction={draw=white, line width=2.4pt}] (2.30, 1.15) -- (3.50, 1.15);
+      \draw[black!52, line width=0.60pt, preaction={draw=white, line width=1.8pt}] (2.90, 1.15) -- (2.90, 1.85);
+
+      % 左侧同伦类型论（HoTT）双路径环（x =_A y 的高阶道路同伦隐喻）
+      \coordinate (HA) at (-3.15, -0.35);
+      \coordinate (HB) at (-1.15,  1.65);
+      \draw[black!48, line width=0.62pt, dashed] (HA) to[bend left=42] (HB);
+      \draw[black!75, line width=0.88pt] (HA) to[bend left=18] (HB);
+      \draw[black!75, line width=0.88pt] (HA) to[bend right=24] (HB);
+      % 2-路径双线填充箭矢
+      \draw[black, line width=0.65pt, double, double distance=1.4pt, -{Implies[length=4.8pt,width=4.8pt]}]
+        (-2.35, 0.90) -- (-1.92, 0.42);
+
+      % 对角引理割线（Gödel 自指与不可判定性边界）
+      \draw[black!52, line width=0.70pt, densely dashed] (-4.45, -2.90) -- (4.35, 3.15);
+
+      % 粗黑核心主路径：泛型滤子 G ⊂ P 穿过力迫层谱抵达模型完备靶心
+      \draw[black, line width=2.15pt, -{Stealth[length=7.4pt,width=4.9pt]}] (T0) -- (T1L);
+      \draw[black, line width=2.15pt, -{Stealth[length=7.4pt,width=4.9pt]}] (T1L) -- (T2B);
+      \draw[black, line width=2.15pt, -{Stealth[length=7.4pt,width=4.9pt]}, shorten >= 5.4pt] (T2B) -- (0,0);
+      \draw[black, line width=1.80pt, -{Stealth[length=6.8pt,width=4.6pt]}] (0,0) -- (T3C);
+      \draw[black, line width=1.80pt, -{Stealth[length=6.8pt,width=4.6pt]}, shorten >= 3.4pt] (T3C) -- (T4B);
+
+      % 节点：实心与空心圆点 + 逻辑真值小方格交替
+      \fill[black] (T1L) circle (3.2pt);
+      \draw[black, fill=white, line width=1.1pt] (T1R) circle (2.9pt);
+      \draw[black, fill=white, line width=1.05pt] (T2A) circle (2.7pt);
+      \fill[black] (T2B) circle (3.3pt);
+      \draw[black, fill=white, line width=1.05pt] (T2C) circle (2.7pt);
+      \fill[black!75] (T2D) circle (2.5pt);
+      \draw[black, fill=white, line width=1.05pt] (T3A) circle (2.6pt);
+      \fill[black!80] (T3B) circle (2.6pt);
+      \fill[black] (T3C) circle (3.3pt);
+      \draw[black, fill=white, line width=1.05pt] (T3D) circle (2.6pt);
+      \fill[black!80] (T3E) circle (2.6pt);
+
+      % 顶层与 HoTT 节点（方格寄存器象征形式化校验项）
+      \draw[black, fill=white, line width=1.1pt] ($(T4A)+(-2.8pt,-2.8pt)$) rectangle ($(T4A)+(2.8pt,2.8pt)$);
+      \fill[black] ($(T4B)+(-3.4pt,-3.4pt)$) rectangle ($(T4B)+(3.4pt,3.4pt)$);
+      \draw[black, fill=white, line width=1.1pt] ($(T4C)+(-2.8pt,-2.8pt)$) rectangle ($(T4C)+(2.8pt,2.8pt)$);
+      \draw[black, fill=white, line width=1.1pt] (HA) circle (3.0pt);
+      \fill[black] (HB) circle (3.1pt);
+      \draw[black, fill=white, line width=1.15pt] (T0) circle (3.2pt);
+
+      % 中心不动点 / 自指对角靶心
+      \draw[black, fill=white, line width=1.4pt] (0,0) circle (5.4pt);
+      \fill[black] (0,0) circle (2.0pt);
+    \end{scope}
+
+    % 左侧纵列微小逻辑与基础符号序列
+    \node[anchor=north west, align=left, font=\fontsize{8.5}{15}\selectfont, text=black!42]
+      at ([xshift=2.2cm, yshift=-4.4cm]current page.north west)
+      {$\forall x\,\exists y\;\mathcal{M}\models\varphi$\\$\Gamma\vdash\varphi\;\lceil\psi\rceil\;\mathrm{ZFC}$\\$p\Vdash\dot{x}\in\dot{y}\;V_\alpha[G]$\\$\mathrm{RCA}_0\;\mathrm{WKL}_0\;\mathrm{ACA}_0$\\$\Pi_{x:A}B(x)\;\Sigma_{x:A}B(x)$\\$A\simeq B\;\mathrm{Id}_A(x,y)$};
+
+    % 底部主标题区（9 字长标题缩至 40pt，严格齐平瑞士网格留出右侧呼吸空间）
+    \draw[black, line width=2.2pt]
+      ([xshift=2.2cm, yshift=8.6cm]current page.south west) -- ([xshift=6.8cm, yshift=8.6cm]current page.south west);
+
+    \node[anchor=west, font=\heiti\fontsize{40}{48}\selectfont\bfseries, text=black]
+      at ([xshift=2.14cm, yshift=6.85cm]current page.south west)
+      {超\kern0.06em 级\kern0.06em 逻\kern0.06em 辑\kern0.06em 与\kern0.06em 数\kern0.06em 学\kern0.06em 基\kern0.06em 础};
+
+    \node[anchor=west, font=\heiti\fontsize{16}{20}\selectfont, text=black!80]
+      at ([xshift=2.20cm, yshift=5.35cm]current page.south west)
+      {模型、集合、证明与形式化};
+
+    \node[anchor=west, font=\sffamily\fontsize{10.5}{13}\selectfont, text=black!50]
+      at ([xshift=2.22cm, yshift=4.35cm]current page.south west)
+      {SUPER LOGIC AND FOUNDATIONS:};
+    \node[anchor=west, font=\sffamily\fontsize{10.5}{13}\selectfont, text=black!50]
+      at ([xshift=2.22cm, yshift=3.85cm]current page.south west)
+      {MODELS, SETS, PROOFS, AND FORMALIZATION};
+
+    % 页脚极简细线与公式标识
+    \draw[black!35, line width=0.5pt]
+      ([xshift=2.2cm, yshift=2.55cm]current page.south west) -- ([xshift=-2.2cm, yshift=2.55cm]current page.south east);
+
+    \node[anchor=east, font=\ttfamily\fontsize{8.5}{10}\selectfont, text=black!72]
+      at ([xshift=-2.2cm, yshift=2.05cm]current page.south east)
+      {$\Gamma \vdash \varphi \iff \Gamma \models \varphi \;\cdot\; (A \simeq B) \simeq (A =_{\mathcal{U}} B)$};
+  \end{tikzpicture}
+  \null
+\end{titlepage}
+
+\ifdefined\smcoverstandalone
+  \end{document}
+\fi

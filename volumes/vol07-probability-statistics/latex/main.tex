@@ -1,0 +1,72 @@
+% ============================================================================
+% main.tex — 第七卷《超级概率统计》瑞士网格双栏版主文档（ADR-0001 十卷本）
+% ============================================================================
+\ifdefined\catcompact\else\def\catcompact{1}\fi
+\ifnum\catcompact=1
+  \documentclass[UTF8,fontset=none,twocolumn,openany]{ctexbook}
+\else
+  \documentclass[UTF8,fontset=none,oneside,openany,zihao=5]{ctexbook}
+\fi
+
+\input{preamble}
+
+\begin{document}
+
+\frontmatter
+\onecolumn
+\input{cover}
+
+\clearpage
+\pagestyle{plain}
+\IfFileExists{chapters/00_preface.tex}{\input{chapters/00_preface}}{}
+
+\clearpage
+\makeatletter
+\begin{multicols}{2}[\chapter*{\contentsname}\markboth{\contentsname}{\contentsname}]
+  \small
+  \@starttoc{toc}
+\end{multicols}
+\clearpage
+\makeatother
+
+\makeatletter
+\ifnum\catcompact=1
+  \twocolumn
+\else
+  \onecolumn
+\fi
+\@mainmattertrue
+\pagenumbering{arabic}
+\makeatother
+\pagestyle{fancy}
+
+\partpage{测度概率、鞅论与随机分析}{%
+  汇集原第二卷第 19--21 章概率论、遍历论、鞅论、It\^o 随机微积分、随机控制与粗糙路径。%
+}
+\IfFileExists{chapters/01_probability_ergodic_markov_levy.tex}{\input{chapters/01_probability_ergodic_markov_levy}}{}
+\IfFileExists{chapters/02_conditional_expectation_martingales.tex}{\input{chapters/02_conditional_expectation_martingales}}{}
+\IfFileExists{chapters/03_brownian_ito_control_rough_paths.tex}{\input{chapters/03_brownian_ito_control_rough_paths}}{}
+
+\partpage{高维概率、随机矩阵与现代统计理论}{%
+  汇集原第六卷集中不等式、随机矩阵谱极限、现代统计推断、信息几何与极小极大泛化下界。%
+}
+\IfFileExists{chapters/04_concentration.tex}{\input{chapters/04_concentration}}{}
+\IfFileExists{chapters/05_inference.tex}{\input{chapters/05_inference}}{}
+\IfFileExists{chapters/06_minimax.tex}{\input{chapters/06_minimax}}{}
+
+
+\onecolumn
+\appendix
+\ctexset{
+  chapter = {
+    name = {附录\texorpdfstring{\,}{ },},
+    number = \Alph{chapter},
+  }
+}
+\IfFileExists{chapters/app_a_glossary.tex}{\input{chapters/app_a_glossary}}{}
+\IfFileExists{chapters/app_b_reading_guide.tex}{\input{chapters/app_b_reading_guide}}{}
+
+\backmatter
+\IfFileExists{chapters/app_d_index.tex}{\input{chapters/app_d_index}}{}
+
+\end{document}

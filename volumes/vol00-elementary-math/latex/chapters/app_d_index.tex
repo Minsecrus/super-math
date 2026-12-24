@@ -1,0 +1,47 @@
+% ============================================================================
+% app_d_index.tex — 名词索引（英中对照，随正文扩充）
+% ============================================================================
+\chapter*{名词索引（英中对照）}
+\addcontentsline{toc}{chapter}{名词索引\texorpdfstring{\quad}{ }（英中对照）}
+\markboth{名词索引}{名词索引}
+
+\begingroup
+\providecommand{\catindexhead}[1]{%
+  \par\addvspace{6pt plus 2pt minus 1pt}%
+  \noindent\begin{minipage}{\linewidth}%
+    \noindent{\large\bfseries\color{PrimaryNavy}#1}\par
+    \nointerlineskip\vspace{2pt}%
+    \noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par
+    \vspace{2pt}%
+  \end{minipage}\par\nobreak
+}
+\providecommand{\catindexitem}[3][]{%
+  \hangindent=1.4em\hangafter=1\noindent #2\quad #3%
+  \if\relax\detokenize{#1}\relax\else
+    {\color{RuleGray}\dotfill}\,{\footnotesize\color{PrimaryNavy}\pageref{#1}}%
+  \fi\par
+}
+\setlength{\columnsep}{2em}
+\begin{multicols}{2}
+\small
+\raggedright
+\setlength{\parskip}{1.6pt plus 0.4pt}
+
+\catindexhead{B}
+\catindexitem[idx:v0_bijection]{bijection (injective / surjective)}{双射、单射与满射}
+
+\catindexhead{E}
+\catindexitem[idx:v0_euler_graph]{Euler's formula \& handshaking lemma}{平面图 Euler 公式与握手引理}
+
+\catindexhead{I}
+\catindexitem[idx:v0_inclusion_exclusion]{inclusion--exclusion principle (PIE)}{容斥原理}
+\catindexitem[idx:v0_induction]{induction \& well-ordering principle}{数学归纳法与良序原理}
+
+\catindexhead{Q}
+\catindexitem[idx:v0_quotient_set]{quotient set \& equivalence relation}{商集与等价关系}
+
+\catindexhead{S}
+\catindexitem[idx:v0_set_ops]{set operations \& De Morgan's laws}{集合运算与 De Morgan 律}
+
+\end{multicols}
+\endgroup

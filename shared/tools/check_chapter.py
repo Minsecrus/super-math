@@ -22,9 +22,19 @@ REPO = Path(__file__).resolve().parents[2]
 GATE = REPO / "shared" / "tools" / "check_tex_log.py"
 
 VOLUME_DIRS = {
-    "vol4": "vol4-geometry",
-    "vol5": "vol5-computation-theory",
-    "vol6": "vol6-computational-math",
+    "vol01": "vol01-category-theory",
+    "vol02": "vol02-logic-foundations",
+    "vol03": "vol03-analysis",
+    "vol04": "vol04-algebra",
+    "vol05": "vol05-geometry",
+    "vol06": "vol06-number-theory",
+    "vol07": "vol07-probability-statistics",
+    "vol08": "vol08-mathematical-physics",
+    "vol09": "vol09-computation-theory",
+    "vol10": "vol10-computational-math",
+    "vol4": "vol05-geometry",
+    "vol5": "vol09-computation-theory",
+    "vol6": "vol10-computational-math",
 }
 
 FORBIDDEN_META = [

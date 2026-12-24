@@ -1,0 +1,28 @@
+\chapter*{名词索引（英中对照）}
+\addcontentsline{toc}{chapter}{名词索引\texorpdfstring{\quad}{ }（英中对照）}
+\markboth{名词索引}{名词索引}
+
+\begingroup
+\providecommand{\catindexhead}[1]{%
+  \par\addvspace{6pt plus 2pt minus 1pt}%
+  \noindent\begin{minipage}{\linewidth}%
+    \noindent{\large\bfseries\color{PrimaryNavy}#1}\par
+    \nointerlineskip\vspace{2pt}%
+    \noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par
+    \vspace{2pt}%
+  \end{minipage}\par\nobreak
+}
+\providecommand{\catindexitem}[3][]{%
+  \hangindent=1.4em\hangafter=1\noindent #2\quad #3%
+  \if\relax\detokenize{#1}\relax\else
+    {\color{RuleGray}\dotfill}\,{\footnotesize\color{PrimaryNavy}\pageref{#1}}%
+  \fi\par
+}
+\setlength{\columnsep}{2em}
+\begin{multicols}{2}
+\small
+\raggedright
+\setlength{\parskip}{1.6pt plus 0.4pt}
+
+\end{multicols}
+\endgroup

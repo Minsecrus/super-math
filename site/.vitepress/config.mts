@@ -30,7 +30,7 @@ export default defineConfig({
   srcDir: './docs',
   lang: 'zh-CN',
   title: '超级数学',
-  description: '《超级数学》六卷本，范畴论、分析学、代数学、几何学、计算理论与计算数学',
+  description: '《超级数学》十卷本（ADR-0001）：范畴论、逻辑基础、分析学、代数学、几何学、数论、概率统计、数学物理、计算理论与计算数学',
   base: '/super-math/',
   cleanUrls: true,
   // 长章节的公式和图表按需加载，目录上的链接不预取整卷。

@@ -1,0 +1,63 @@
+% ============================================================================
+% main.tex — 第二卷《超级逻辑与数学基础》瑞士网格双栏版主文档（ADR-0001 十卷本）
+% ============================================================================
+\ifdefined\catcompact\else\def\catcompact{1}\fi
+\ifnum\catcompact=1
+  \documentclass[UTF8,fontset=none,twocolumn,openany]{ctexbook}
+\else
+  \documentclass[UTF8,fontset=none,oneside,openany,zihao=5]{ctexbook}
+\fi
+
+\input{preamble}
+
+\begin{document}
+
+\frontmatter
+\onecolumn
+\input{cover}
+
+\clearpage
+\pagestyle{plain}
+\IfFileExists{chapters/00_preface.tex}{\input{chapters/00_preface}}{}
+
+\clearpage
+\makeatletter
+\begin{multicols}{2}[\chapter*{\contentsname}\markboth{\contentsname}{\contentsname}]
+  \small
+  \@starttoc{toc}
+\end{multicols}
+\clearpage
+\makeatother
+
+\makeatletter
+\ifnum\catcompact=1
+  \twocolumn
+\else
+  \onecolumn
+\fi
+\@mainmattertrue
+\pagenumbering{arabic}
+\makeatother
+\pagestyle{fancy}
+
+\partpage{一阶逻辑、证明论与形式系统}{%
+  本编接管原第五卷逻辑与证明论核心，并预留模型论、集合论、逆向数学与 Lean 4/HoTT 元理论扩展位置。%
+}
+\IfFileExists{chapters/01_logic.tex}{\input{chapters/01_logic}}{}
+
+
+\onecolumn
+\appendix
+\ctexset{
+  chapter = {
+    name = {附录\texorpdfstring{\,}{ },},
+    number = \Alph{chapter},
+  }
+}
+\IfFileExists{chapters/app_a_glossary.tex}{\input{chapters/app_a_glossary}}{}
+\IfFileExists{chapters/app_b_reading_guide.tex}{\input{chapters/app_b_reading_guide}}{}
+
+\backmatter
+\IfFileExists{chapters/app_d_index.tex}{\input{chapters/app_d_index}}{}
+
+\end{document}

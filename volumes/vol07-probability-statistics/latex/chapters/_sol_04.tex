@@ -1,0 +1,180 @@
+% ============================================================================
+% 第 4 章习题全解
+% ============================================================================
+\section*{第~4 章\texorpdfstring{\quad}{ }集中不等式、高维几何与随机矩阵}
+
+\begin{solution}[\ref{ex:ch4-1}]
+令中心化变量 $Y_i \coloneqq X_i - 0.01 \in [-0.01, 0.99]$（区间长度 $b_i - a_i = 1$，一致绝对值上界 $M = 0.99 < 1$），总方差 $v = \sum_{i=1}^{1000}\Var(X_i) = 1000\times 0.01\times 0.99 = 9.9$，目标偏差 $t = 15$。
+\begin{enumerate}
+  \item \textbf{Hoeffding 不等式} \eqref{eq:ch15-hoeffding}：仅利用区间长度 $b_i-a_i=1$，得
+  \[
+    \Prob(S - 10 \ge 15)
+    \le \exp\!\left(-\frac{2\times 15^2}{1000 \times 1^2}\right)
+    = e^{-0.45} \approx 0.6376.
+  \]
+  \item \textbf{Bernstein 不等式} \eqref{eq:ch15-bernstein}：同时利用小方差 $v=9.9$ 与幅值界 $M=0.99$（或保守取 $M=1$），得
+  \[
+    \Prob(S - 10 \ge 15)
+    \le \exp\!\left(-\frac{15^2 / 2}{9.9 + 0.99\times 15 / 3}\right)
+    = \exp\!\left(-\frac{112.5}{14.85}\right)
+    = e^{-250/33} \approx 5.13\times 10^{-4}
+  \]
+  （若保守代 $M=1$ 则为 $\exp(-112.5/14.9)\approx 5.26\times 10^{-4}$）。
+\end{enumerate}
+Bernstein 界比 Hoeffding 界锐利超过 $1000$ 倍：因为 Hoeffding 引理对支集在 $[0,1]$ 的任意变量默认最坏方差代理 $\frac{1}{4}$（对应 $p=0.5$，总方差代理高达 $250$），忽略了稀有事件 $p=0.01$ 带来 $25$ 倍方差缩减的信息。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch4-2}]
+(a) 单位球 $B_2^d$ 的体积为 $\mathrm{Vol}(B_2^d) = \frac{\pi^{d/2}}{\Gamma(d/2+1)}$，立方体 $Q_d=[-1,1]^d$ 的体积为 $2^d$。当 $d=2m$ 为偶数时，$\Gamma(d/2+1)=\Gamma(m+1)=m!$。代入 Stirling 近似 $m!\sim\sqrt{2\pi m}(m/e)^m = \sqrt{\pi d}\bigl(\frac{d}{2e}\bigr)^{d/2}$：
+\[
+  \frac{\mathrm{Vol}(B_2^d)}{\mathrm{Vol}(Q_d)}
+  = \frac{\pi^{d/2}}{2^d\,m!}
+  \sim \frac{\pi^{d/2}}{2^d\,\sqrt{\pi d}\,(d/(2e))^{d/2}}
+  = \frac{1}{\sqrt{\pi d}}\left(\frac{\pi e}{2 d}\right)^{d/2}.
+\]
+当 $d > \frac{\pi e}{2}\approx 4.27$ 后底数严格小于 $1$，该比值随 $d$ 呈超指数衰减至 $0$。
+
+(b) 设 $U=(U_1,\dots,U_d)\sim\mathrm{Unif}([-1,1]^d)$，则各分量平方 $U_i^2 \in [0,1]$ 相互独立，且 $\E[U_i^2] = \frac{1}{2}\int_{-1}^1 u^2\,\dd u = \frac{1}{3}$。对 $S_d = \sum_{i=1}^d (U_i^2 - \frac{1}{3})$ 应用双侧 Hoeffding 不等式 \eqref{eq:ch15-hoeffding}（每项区间长度 $1$，偏差 $t = d\varepsilon$），立得
+\[
+  \Prob\!\left(\left|\frac{1}{d}\|U\|_2^2 - \frac{1}{3}\right| \ge \varepsilon\right)
+  \le 2\exp\!\left(-\frac{2(d\varepsilon)^2}{d\cdot 1^2}\right)
+  = 2 e^{-2 d\varepsilon^2}.
+\]
+对最大坐标，因 $|U_i|\sim\mathrm{Unif}(0,1)$ 且相互独立，由 $1-x\le e^{-x}$ 得
+\[
+  \Prob\!\left(\max_{1\le i\le d}|U_i| \le 1 - \frac{\ln d}{d}\right)
+  = \left(1 - \frac{\ln d}{d}\right)^d
+  \le \exp\bigl(-\ln d\bigr) = \frac{1}{d}.
+\]
+两式合并说明，高维立方体中绝大多数点同时满足 $\|U\|_2 \approx \sqrt{d/3}$ 且至少一个坐标紧贴边界超面 $|x_i|=1$，即体积高度集中于距原点约 $\sqrt{d/3}$ 的边界薄壳层，而几乎完全落在内切单位球之外。需要区分的是，这并不意味着点集中在立方体顶点附近：由于 $1-|U_i|\stackrel{d}{=}|U_i|\sim\mathrm{Unif}(0,1)$，随机点 $U$ 到最近顶点 $\{\pm 1\}^d$ 的欧氏距离 $\bigl(\sum_{i=1}^d(1-|U_i|)^2\bigr)^{1/2}$ 与 $\|U\|_2$ 同分布，同样集中在 $\sqrt{d/3}\to\infty$，故典型点紧贴的是某 $(d-1)$ 维超面而非任何顶点。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch4-3}]
+(a) 当 $k<d$ 时，线性映射 $G:\R^d\to\R^k$ 的秩至多为 $k<d$，由秩-零度定理其零空间 $\ker(G)$ 维数至少为 $d-k\ge 1$，必存在非零向量 $v\in\ker(G)$。对该向量有 $\|Gv\|_2 = 0 \neq \|v\|_2$，任何相对保距条件均失效。不矛盾之处在于 JL 引理中的点集必须\emph{预先独立于随机矩阵 $G$ 固定}，而 $\ker(G)$ 中的向量依赖 $G$ 的实现。
+
+(b) 固定 $r$ 维子空间 $V\subseteq\R^d$，其单位球面 $S_V \coloneqq \{v\in V : \|v\|_2=1\}$ 等距同构于 $S^{r-1}$。由线性齐次性，全体 $v\in V$ 满足 $(1-\varepsilon)\|v\|_2^2 \le \|Gv\|_2^2 \le (1+\varepsilon)\|v\|_2^2$ 等价于令 $P_V:\R^r\to V$ 为 $V$ 的正交基矩阵、对称矩阵 $M \coloneqq (GP_V)^T(GP_V) - I_r\in\R^{r\times r}$ 满足 $\|M\|_{\mathrm{op}}\le \varepsilon$。
+
+取 $S^{r-1}$ 上的 $\frac{1}{4}$-网 $\mathcal{N}_{1/4}$，由定理~\ref{thm:ch15-nonasymp-sv}(1) 有 $|\mathcal{N}_{1/4}|\le (1+8)^r = 9^r$ 且 $\|M\|_{\mathrm{op}} \le 2\max_{u\in\mathcal{N}_{1/4}} |\langle Mu,u\rangle|$。因此只要对所有 $u\in\mathcal{N}_{1/4}$ 同时成立 $|\|GP_V u\|_2^2 - 1| \le \varepsilon/2$，即保证 $\|M\|_{\mathrm{op}}\le \varepsilon$。由定理~\ref{thm:ch15-jl} 证明中的单向量 $\chi_k^2$ 尾界，单个网点违背 $\varepsilon/2$ 精度（$\varepsilon\in(0,1)$）的概率至多为 $2\exp(-k(\varepsilon/2)^2/8) = 2\exp(-k\varepsilon^2/32)$。对至多 $9^r$ 个网点取并界，令
+\[
+  9^r \cdot 2\exp\!\left(-\frac{k\varepsilon^2}{32}\right) \le \delta
+  \iff k \ge \frac{32}{\varepsilon^2}\left(r\ln 9 + \ln\frac{2}{\delta}\right)
+  = O\!\left(\frac{r + \ln(1/\delta)}{\varepsilon^2}\right),
+\]
+即证高概率子空间嵌入。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch4-4}]
+(a) 若 $R=0$，则对所有 $j\neq i$ 均有 $x_j=0$，此时 $\widehat{x}_i \equiv x_i$ 恒精确成立，故严格越界事件 $\{|\widehat{x}_i - x_i| > 0\}$ 为空集，其概率为 $0 \le \frac{1}{4}$；注意在此退化情形下非严格事件 $\{|\widehat{x}_i - x_i| \ge 0\}$ 的概率为 $1$，因而非严格界仅在 $R>0$ 时成立。当 $R>0$ 时，由命题~\ref{prop:ch15-count-sketch} 知 $\E[\widehat{x}_i]=x_i$ 且 $\Var(\widehat{x}_i)=R^2/b > 0$，直接应用 Chebyshev 不等式即得
+\begin{align*}
+  \Prob\!\left(|\widehat{x}_i - x_i| > \frac{2R}{\sqrt{b}}\right)
+  &\le \Prob\!\left(|\widehat{x}_i - x_i| \ge \frac{2R}{\sqrt{b}}\right) \\
+  &\le \frac{\Var(\widehat{x}_i)}{(2R/\sqrt{b})^2}
+   = \frac{R^2/b}{4 R^2/b}
+   = \frac{1}{4}.
+\end{align*}
+
+(b) 记阈值 $\varepsilon \coloneqq 2R/\sqrt{b}$，设 $m=5$ 张草图彼此独立，记每张草图越界事件为 $B_r \coloneqq \{|\widehat{x}_i^{(r)} - x_i| > \varepsilon\}$，其概率满足 $p \coloneqq \Prob(B_r)\le \frac{1}{4}$，并记越界总数为 $Z \coloneqq \sum_{r=1}^5 \mathbf{1}_{B_r}$。若中位数 $\widetilde{x}_i$ 落出闭区间 $[x_i - \varepsilon,\, x_i + \varepsilon]$，则或者有 $\widetilde{x}_i > x_i + \varepsilon$，迫使至少 $3$ 个估计同时大于 $x_i + \varepsilon$；或者有 $\widetilde{x}_i < x_i - \varepsilon$，迫使至少 $3$ 个估计同时小于 $x_i - \varepsilon$。无论哪种情形，均蕴含至少有 $3$ 个估计落入越界事件 $B_r$，即成立单向事件包含关系
+\[
+  \bigl\{|\widetilde{x}_i - x_i| > \varepsilon\bigr\} \subseteq \{Z \ge 3\}.
+\]
+反向包含一般并不成立：例如当各有 $2$ 个估计分别偏出上下界而居中估计落在区间内部时，虽有 $Z=4\ge 3$，中位数仍在闭区间内。由于二项尾概率 $\sum_{j=3}^5\binom{5}{j}p^j(1-p)^{5-j}$ 关于 $p\in[0,1]$ 单调递增，利用上述单向包含关系并代入 $p\le\frac{1}{4}$ 即得
+\begin{align*}
+  \Prob\bigl(|\widetilde{x}_i - x_i| > \varepsilon\bigr)
+  &\le \Prob(Z \ge 3)
+   \le \binom{5}{3}\frac{3^2}{4^5} + \binom{5}{4}\frac{3}{4^5} + \binom{5}{5}\frac{1}{4^5} \\
+  &= \frac{90 + 15 + 1}{1024}
+   = \frac{106}{1024} = \frac{53}{512}.
+\end{align*}
+
+(c) 对一般正整数 $m$，同上可知中位数越界仍满足单向包含关系 $\{|\widetilde{x}_i - x_i| > \varepsilon\} \subseteq \{Z \ge m/2\}$：当 $m$ 为奇数时须至少有 $\lceil m/2\rceil > m/2$ 个估计同侧越界；当 $m=2k$ 为偶数时，第 $k$ 与第 $k+1$ 顺序统计量均值越界迫使两者之一越界，从而至少有 $k=m/2$ 个估计同侧越界。因 $\E[Z] = m p \le m/4$，故 $Z \ge m/2$ 蕴含 $Z - \E[Z] \ge m/4$。对独立 $[0,1]$ 指示变量应用 Hoeffding 不等式 \eqref{eq:ch15-hoeffding}：
+\begin{align*}
+  \Prob\bigl(|\widetilde{x}_i - x_i| > \varepsilon\bigr)
+  &\le \Prob(Z \ge m/2)
+   \le \Prob\bigl(Z - \E[Z] \ge m/4\bigr) \\
+  &\le \exp\!\left(-\frac{2(m/4)^2}{m}\right)
+   = e^{-m/8}.
+\end{align*}
+取 $m \ge 8\ln(1/\delta)$ 即可确保失败概率不超过 $\delta$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch4-5}]
+将 $X\in\R^{d\times n}$ 按列写为独立同分布的标准高斯向量 $x_1,\dots,x_n\sim\mathcal{N}(0,I_d)$，则 $S = \frac{1}{n}\sum_{i=1}^n x_i x_i^T$。展开 $\Tr(S^2)$：
+\[
+  \Tr(S^2)
+  = \frac{1}{n^2}\sum_{i=1}^n\sum_{j=1}^n \Tr(x_i x_i^T x_j x_j^T)
+  = \frac{1}{n^2}\sum_{i=1}^n \|x_i\|_2^4
+  + \frac{1}{n^2}\sum_{i\neq j} (x_i^T x_j)^2.
+\]
+逐项求精确期望：
+\begin{enumerate}
+  \item \textbf{同列项（$n$ 项）}：$\|x_i\|_2^2 = \sum_{a=1}^d Z_a^2$（$Z_a\stackrel{\text{i.i.d.}}{\sim}\mathcal{N}(0,1)$）。利用 $\E[Z_a^4]=3$ 与 $\E[Z_a^2 Z_b^2]=1$（$a\neq b$）：
+  \[
+    \E\bigl[\|x_i\|_2^4\bigr]
+    = \sum_{a=1}^d \E[Z_a^4] + \sum_{a\neq b}\E[Z_a^2]\E[Z_b^2]
+    = 3d + d(d-1) = d(d + 2).
+  \]
+  \item \textbf{异列项（$n(n-1)$ 项）}：当 $i\neq j$ 时 $x_i,x_j$ 独立，故
+  \[
+    \E\bigl[(x_i^T x_j)^2\bigr]
+    = \E\bigl[x_i^T \E[x_j x_j^T]\, x_i\bigr]
+    = \E\bigl[\|x_i\|_2^2\bigr] = d.
+  \]
+\end{enumerate}
+合并两类期望并除以 $d$：
+\[
+  \frac{1}{d}\E[\Tr(S^2)]
+  = \frac{n\cdot d(d+2) + n(n-1)\cdot d}{d n^2}
+  = \frac{d + 2 + n - 1}{n}
+  = 1 + \frac{d + 1}{n}.
+\]
+当 $d/n = c$ 时，它等于 $1 + c + \frac{1}{n}$，精确比 Marchenko--Pastur 极限二阶矩 $1+c$ 多出一个 $O(1/n)$ 的有限样本正偏差项（源于高斯四阶矩 $\E[Z_a^4]=3$ 与同列对角自交互项；高斯四阶累积量本身为零）。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch4-6}]
+当样本来自 $\mathcal{N}(0, I_d + \theta e_1 e_1^T)$（$c=d/n=0.25$）时，BBP 相变阈值为 $\theta_c = \sqrt{c} = 0.5$：若 $\theta\le 0.5$，最大特征值仍贴合 MP 边缘 $\lambda_+=(1+\sqrt{c})^2=2.25$，主成分向量 $\widehat{v}_1$ 与真方向 $e_1$ 近乎正交；若 $\theta > 0.5$，最大特征值跳离至 $\lambda_{\mathrm{BBP}}=(1+\theta)(1+c/\theta)$，且主成分对齐度满足 $|\langle\widehat{v}_1,e_1\rangle|^2 \to \frac{1-c/\theta^2}{1+c/\theta}$。自包含验证程序如下：
+
+\begin{pythoncode}
+import numpy as np
+
+rng = np.random.default_rng(156)
+d, n = 200, 800
+c = d / n
+lp, lm = (1.0 + c ** 0.5) ** 2, (1.0 - c ** 0.5) ** 2
+
+for th in (0.2, 2.0):
+    X = rng.normal(size=(d, n))
+    X[0, :] *= np.sqrt(1.0 + th)
+    S = (X @ X.T) / n
+    evals, evecs = np.linalg.eigh(S)
+    lam1 = float(evals[-1])
+    align2 = float(evecs[0, -1] ** 2)
+    # 剔除最大特征值后检验主体与 MP 密度拟合
+    bulk = evals[:-1]
+    cnt, ed = np.histogram(bulk, bins=12, range=(lm, lp))
+    emp = cnt / (len(bulk) * np.diff(ed))
+    xc = 0.5 * (ed[:-1] + ed[1:])
+    rad = np.maximum((lp - xc) * (xc - lm), 0.0)
+    pdf = np.sqrt(rad) / (2.0 * np.pi * c * xc)
+    l1 = float(np.sum(np.abs(emp - pdf) * np.diff(ed)))
+    if th <= np.sqrt(c):
+        lam_th, al_th = lp, 0.0
+        assert abs(lam1 - lp) < 0.25 and l1 < 0.12
+    else:
+        lam_th = (1.0 + th) * (1.0 + c / th)
+        al_th = (1.0 - c / th ** 2) / (1.0 + c / th)
+        assert abs(lam1 - lam_th) < 0.35 and align2 > 0.70
+        assert l1 < 0.12
+    print(f"th={th:.1f}: lam1={lam1:.3f} (th={lam_th:.3f})")
+    print(f"  cos2={align2:.3f} (th={al_th:.3f}) "
+          f"L1={l1:.3f}")
+\end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+th=0.2: lam1=2.227 (th=2.250)
+  cos2=0.011 (th=0.000) L1=0.088
+th=2.0: lam1=3.295 (th=3.375)
+  cos2=0.826 (th=0.833) L1=0.069
+\end{verbatim}
+实验精确复现了 BBP 相变：(1) 亚临界 $\theta=0.2 < 0.5$ 时，尖峰完全被高维噪声淹没，最大特征值 $2.227$ 贴近 MP 边缘 $2.250$，主成分与真方向 $e_1$ 的余弦平方仅为 $0.011$（理论渐近值 $0$）；(2) 超临界 $\theta=2.0 > 0.5$ 时，最大特征值跃离连续谱至 $3.295$（理论值 $3.375$），主成分对齐度跃升至 $0.826$（高度贴近理论值 $\frac{5}{6}\approx 0.833$）；(3) 两种情形下剔除最大特征值后的主体谱与 Marchenko--Pastur 密度的 $L^1$ 误差分别为 $0.088$ 与 $0.069$，直接佐证了仅凭经验谱直方图无法排除离群特征值的警示。
+\end{solution}

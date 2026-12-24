@@ -1,0 +1,136 @@
+\section*{第~1 章\texorpdfstring{\quad}{ }现代概率极限定理、遍历论与 Markov/L\'evy 过程}
+
+\begin{solution}[1.1]
+  对任意 $\varepsilon > 0$，分别考察事件列 $A_n \coloneqq \{X_n > (1 + \varepsilon)\ln n\}$ 与 $B_n \coloneqq \{X_n \ge \ln n\}$（$n \ge 2$）。
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item 由 $\Prob(X_n > x) = e^{-x}$ 得 $\Prob(A_n) = e^{-(1+\varepsilon)\ln n} = n^{-(1+\varepsilon)}$，故 $\sum_{n=2}^\infty \Prob(A_n) < \infty$。由第一 Borel--Cantelli 引理（引理~\ref{lem:ch19-borel-cantelli}(1)）知 $\Prob(A_n \text{ i.o.}) = 0$，即几乎必然有 $\limsup_{n\to\infty} \frac{X_n}{\ln n} \le 1 + \varepsilon$。沿 $\varepsilon = 1/m$ 取可数交即得 $\limsup_{n\to\infty}\frac{X_n}{\ln n} \le 1$ a.s.。
+    \item 另一方面，事件列 $\{B_n\}$ 相互独立且 $\Prob(B_n) = e^{-\ln n} = \frac{1}{n}$，满足 $\sum_{n=2}^\infty \Prob(B_n) = \infty$。由第二 Borel--Cantelli 引理（引理~\ref{lem:ch19-borel-cantelli}(2)）知 $\Prob(B_n \text{ i.o.}) = 1$，故 $\limsup_{n\to\infty}\frac{X_n}{\ln n} \ge 1$ a.s.。
+  \end{enumerate}
+  合并上下界即证 $\limsup_{n\to\infty} \frac{X_n}{\ln n} = 1$ a.s.。
+\end{solution}
+
+\begin{solution}[1.2]
+  对 $t = 0$，显然 $\varphi_X(0) = 1$。设 $t > 0$，在复上半平面沿半圆围道 $[-R, R] \cup \{Re^{i\theta} \mid \theta \in [0, \pi]\}$ 积分 $g(z) = \frac{e^{itz}}{\pi(z^2 + 1)}$。围道内仅有单极点 $z = i$，其留数为 $\operatorname{Res}_{z=i} g(z) = \frac{e^{it\cdot i}}{\pi(2i)} = \frac{e^{-t}}{2\pi i}$。由 Jordan 引理，当 $R \to \infty$ 时半圆弧积分趋于 $0$，留数定理给出
+  \[
+    \varphi_X(t) = \int_{-\infty}^{\infty} \frac{e^{itx}}{\pi(1 + x^2)}\,\dd x = 2\pi i \cdot \frac{e^{-t}}{2\pi i} = e^{-t}, \qquad t > 0.
+  \]
+  因 $f$ 偶对称，$\varphi_X(-t) = \varphi_X(t)$，故对一切 $t \in \R$ 均有 $\varphi_X(t) = e^{-|t|}$。若 $X_1, \dots, X_n$ 独立同分布于标准 Cauchy，则样本均值 $\bar{X}_n = \frac{1}{n}\sum_{k=1}^n X_k$ 的特征函数为
+  \[
+    \varphi_{\bar{X}_n}(t) = \prod_{k=1}^n \varphi_{X_k}\!\left(\frac{t}{n}\right) = \bigl(e^{-|t|/n}\bigr)^n = e^{-|t|} = \varphi_{X_1}(t).
+  \]
+  由特征函数唯一性知 $\bar{X}_n \stackrel{d}{=} X_1$（分布不随 $n$ 收缩），故 $\bar{X}_n$ 不依概率收敛于任何常数，大数定律失效（对应 $\E|X_1| = \infty$）。
+\end{solution}
+
+\begin{solution}[1.3]
+  \textbf{(a) $\mathrm{Exp}(1)$}：当 $\theta < 1$ 时 $\Lambda(\theta) = \ln \int_0^\infty e^{(\theta-1)x}\,\dd x = -\ln(1 - \theta)$（$\theta \ge 1$ 时 $+\infty$）。对 $a > 0$，最大化 $g(\theta) = \theta a + \ln(1 - \theta)$：令 $g'(\theta) = a - \frac{1}{1-\theta} = 0$ 得唯一驻点 $\theta^* = 1 - \frac{1}{a} < 1$（且 $g''(\theta) = -(1-\theta)^{-2} < 0$），代入得
+  \[
+    I(a) = \left(1 - \frac{1}{a}\right)a + \ln\frac{1}{a} = a - 1 - \ln a, \qquad a > 0.
+  \]
+
+  \textbf{(b) $\mathrm{Bernoulli}(p)$}：对一切 $\theta \in \R$，$\Lambda(\theta) = \ln(1 - p + p e^\theta)$。对 $a \in (0, 1)$，令 $\frac{\dd}{\dd\theta}(\theta a - \Lambda(\theta)) = a - \frac{p e^\theta}{1 - p + p e^\theta} = 0$，解得 $e^{\theta^*} = \frac{a(1-p)}{(1-a)p}$ 与 $1 - p + p e^{\theta^*} = \frac{1-p}{1-a}$。代回即得二元相对熵：
+  \[
+    I(a) = a \ln\frac{a}{p} + (1 - a)\ln\frac{1 - a}{1 - p} = D_{\mathrm{KL}}\bigl(\mathrm{Ber}(a) \,\|\, \mathrm{Ber}(p)\bigr).
+  \]
+
+  \textbf{(c) 均值处的二阶局域展开}：因 $\Lambda$ 严格凸（$\Lambda'' > 0$）且 $\Lambda(0) = 0,\, \Lambda'(0) = \mu,\, \Lambda''(0) = \sigma^2 > 0$，方程 $\Lambda'(\theta(a)) = a$ 由反函数定理（卷三·第~3.3 节反函数定理）在 $\mu$ 附近确定光滑隐函数 $\theta(a)$，满足 $\theta(\mu) = 0$ 与 $\theta'(a) = \frac{1}{\Lambda''(\theta(a))}$。于是 $I(a) = \theta(a)a - \Lambda(\theta(a))$ 满足：
+  \[
+    I(\mu) = 0, \qquad I'(a) = \theta'(a)a + \theta(a) - \Lambda'(\theta(a))\theta'(a) = \theta(a) \implies I'(\mu) = 0,
+  \]
+  \[
+    I''(a) = \theta'(a) = \frac{1}{\Lambda''(\theta(a))} \implies I''(\mu) = \frac{1}{\Lambda''(0)} = \frac{1}{\sigma^2}.
+  \]
+  从而当 $a = \mu + \frac{x}{\sqrt{n}}$ 时，大偏差指数因子满足 $e^{-n I(a)} \approx \exp\!\bigl(-n \cdot \frac{1}{2\sigma^2}\frac{x^2}{n}\bigr) = e^{-x^2/(2\sigma^2)}$，精确还原了中心极限定理的高斯二次指数项，而实际的高斯尾概率 $1 - \Phi(x/\sigma)$ 在大 $x$ 渐近中还带有多项式前因子 $\frac{\sigma}{\sqrt{2\pi}\,x}$。
+\end{solution}
+
+\begin{solution}[1.4]
+  \textbf{(a) 遍历性}：设 $A \in \mathcal{B}(\T)$ 为 $T_\alpha$-不变集，记 $f = \mathbf{1}_A \in L^2(\T)$，其 Fourier 级数展开为 $f(x) \sim \sum_{k \in \Z} c_k e^{2\pi i k x}$。由 $f(x + \alpha) = f(x)$ a.e. 对比第 $k$ 个 Fourier 系数：
+  \[
+    c_k = \int_\T f(x + \alpha) e^{-2\pi i k x}\,\dd x = e^{2\pi i k \alpha} c_k \implies \bigl(1 - e^{2\pi i k\alpha}\bigr) c_k = 0, \quad \forall k \in \Z.
+  \]
+  因 $\alpha \notin \Q$，对一切 $k \neq 0$ 均有 $k\alpha \notin \Z$，故 $1 - e^{2\pi i k\alpha} \neq 0$，迫使 $c_k = 0$（$\forall k \neq 0$）。由 Parseval 恒等式知 $f = c_0$ 几乎处处为常数。因 $f = \mathbf{1}_A$ 只取 $0$ 或 $1$，必有 $\mu(A) \in \{0, 1\}$，即 $T_\alpha$ 遍历。
+
+  \textbf{(b) 非强混合性}：由 Dirichlet 逼近定理（或鸽巢原理），存在严格递增正整数列 $n_k \to \infty$ 使 $d_\T(n_k \alpha, 0) \to 0$。取区间 $A = [0, 1/2) \subset \T$，则 $\mu(A) = 1/2$，但因 $T_\alpha^{-n_k} A = [0 - n_k\alpha, 1/2 - n_k\alpha) \bmod 1$ 与 $A$ 的对称差测度趋于 $0$，立得
+  \[
+    \lim_{k\to\infty} \mu\bigl(A \cap T_\alpha^{-n_k} A\bigr) = \mu(A) = \frac{1}{2} \neq \frac{1}{4} = \mu(A)^2.
+  \]
+  因此 $T_\alpha$ 不是强混合的。
+\end{solution}
+
+\begin{solution}[1.5]
+  \textbf{(a) 强混合性与遍历性}：先验保测性：对任意区间 $[a, b) \subseteq [0, 1)$，$T^{-1}([a, b)) = [a/2, b/2) \cup [(a+1)/2, (b+1)/2)$，总长度为 $b - a$，故 $T$ 保 Lebesgue 测度 $\lambda$。在 $L^2([0, 1))$ 中取标准正交基 $e_k(x) = e^{2\pi i k x}$（$k \in \Z$）。注意 $(e_k \circ T^n)(x) = e^{2\pi i (2^n k) x} = e_{2^n k}(x)$，故
+  \[
+    \langle e_k \circ T^n, e_\ell \rangle = \delta_{2^n k,\, \ell}.
+  \]
+  若 $k = 0$，上式恒等于 $\delta_{0, \ell} = \langle 1, 1\rangle \langle 1, e_\ell\rangle$；若 $k \neq 0$，由于 $|2^n k| \to \infty$，对一切充分大的 $n$ 必有 $2^n k \neq \ell$，故 $\langle e_k \circ T^n, e_\ell\rangle = 0 = \langle e_k, 1\rangle \langle 1, e_\ell\rangle$。因三角多项式在 $L^2([0, 1))$ 中稠密且 $f \mapsto f \circ T^n$ 为等距算子，三角不等式立得对一切 $f, g \in L^2$ 均有 $\langle f \circ T^n, g\rangle \to \langle f, 1\rangle \langle 1, g\rangle$（取 $f = \mathbf{1}_A, g = \mathbf{1}_B$ 即 $\lambda(T^{-n}A \cap B) \to \lambda(A)\lambda(B)$，故强混合）。若 $A$ 为 $T$-不变集，取 $B = A$ 得 $\lambda(A) = \lambda(A)^2 \implies \lambda(A) \in \{0, 1\}$，故 $T$ 遍历。
+
+  \textbf{(b) Borel 正规数定理}：去掉可数个二进有理点（零测集），每个 $x \in [0, 1)$ 具有唯一二进制展开 $x = \sum_{j=1}^\infty \omega_j(x) 2^{-j}$（$\omega_j \in \{0, 1\}$）。二倍映射 $T$ 恰把二进制小数点左移一位，从而第 $n+1$ 位数字满足 $\omega_{n+1}(x) = \mathbf{1}_{[1/2, 1)}(T^n x)$。对 $f = \mathbf{1}_{[1/2, 1)} \in L^1([0, 1))$ 应用 Birkhoff 逐点遍历定理（定理~\ref{thm:ch19-birkhoff}），立得对 Lebesgue 几乎所有 $x \in [0, 1)$，
+  \[
+    \lim_{n\to\infty} \frac{1}{n}\sum_{j=1}^n \omega_j(x) = \lim_{n\to\infty} \frac{1}{n}\sum_{k=0}^{n-1} f(T^k x) = \int_0^1 \mathbf{1}_{[1/2, 1)}\,\dd\lambda = \frac{1}{2}.
+  \]
+\end{solution}
+
+\begin{solution}[1.6]
+  下面给出完整的 Python 验证代码：
+\begin{pythoncode}
+import numpy as np
+from scipy import stats
+
+def demo_bernoulli_ldp() -> None:
+    rng = np.random.default_rng(19)
+    p0, a, M = 0.2, 0.5, 40000
+    rate = (a * np.log(a / p0)
+            + (1.0 - a) * np.log((1.0 - a) / (1.0 - p0)))
+    theta = np.log((a * (1.0 - p0)) / ((1.0 - a) * p0))
+    lam = np.log(1.0 - p0 + p0 * np.exp(theta))
+    c_even = 1.0 / (np.sqrt(2.0 * np.pi * a * (1.0 - a))
+                    * (1.0 - np.exp(-theta)))
+    c_odd = np.exp(-0.5 * theta) * c_even
+    print(f"BR limits: even={c_even:.4f}, odd={c_odd:.4f}")
+    for n in [20, 21, 40, 41, 80, 81]:
+        k0 = int(np.ceil(n * a))
+        exact = float(stats.binom.sf(k0 - 1, n, p0))
+        S = rng.binomial(n, a, size=M)
+        lr = np.exp(-theta * S + n * lam)
+        est = float(np.mean(lr * (S >= k0)))
+        br = exact * np.exp(n * rate) * np.sqrt(n)
+        print(f"n={n:2d}: ex={exact:.3e}, IS={est:.3e}, "
+              f"BR={br:.4f}")
+
+def demo_cat_vs_rotation_mixing() -> None:
+    # 有限时窗检验: k=1..5 在 N=200 可分辨, 与 N=800 对比
+    for N in [200, 800]:
+        u = (np.arange(N) + 0.5) / N
+        X, Y = np.meshgrid(u, u)
+        g0 = ((X < 0.5) & (Y < 0.5)).astype(float) - 0.25
+        Xc, Yc = X.copy(), Y.copy()
+        cat_c = []
+        for _ in range(6):
+            Xc, Yc = (2.0 * Xc + Yc) % 1.0, (Xc + Yc) % 1.0
+            fk = ((Xc < 0.5) & (Yc < 0.5)).astype(float)
+            cat_c.append(round(float(
+                np.mean((fk - 0.25) * g0)), 5))
+        print(f"Cat N={N:3d} corr(1..6): {cat_c}")
+    # 模 400 精确整数算术验证 200x200 中点有理格点周期
+    A = np.array([[2, 1], [1, 1]], dtype=int)
+    P, per = A.copy(), 1
+    while not np.array_equal(P, np.eye(2, dtype=int)):
+        P = (P @ A) % 400
+        per += 1
+    print(f"Exact cat period on 200x200 grid: {per}")
+    u = (np.arange(200) + 0.5) / 200
+    f0 = (u < 0.5).astype(float) - 0.5
+    rot_c = [
+        round(float(np.mean(
+            (((u + k * np.sqrt(2.0)) % 1.0 < 0.5)
+             .astype(float) - 0.5) * f0
+        )), 4)
+        for k in range(1, 7)
+    ]
+    print("Rotation non-mixing:", rot_c)
+
+if __name__ == "__main__":
+    demo_bernoulli_ldp()
+    demo_cat_vs_rotation_mixing()
+\end{pythoncode}
+  运行结果显示：(a) 对格点分布 $\mathrm{Bernoulli}(0.2)$ 于 $a = 0.5$，倾移参数满足 $e^\theta = 4$。偶数 $n = 20, 40, 80$ 下 $\lceil na \rceil = na$，精确尾概率依次为 $2.595 \times 10^{-3}$、$2.169 \times 10^{-5}$、$2.068 \times 10^{-9}$（指数倾移重要抽样对应给出 $2.608 \times 10^{-3}$、$2.178 \times 10^{-5}$、$2.068 \times 10^{-9}$），Bahadur--Rao 修正因子沿偶数子列单调逼近 $C_{\mathrm{even}} = \frac{4}{3}\sqrt{2/\pi} \approx 1.0638$（$1.0065 \to 1.0321 \to 1.0470$）；而在奇数 $n = 21, 41, 81$ 处存在格点半步偏移 $\lceil na \rceil - na = \frac{1}{2}$，精确尾概率为 $9.697 \times 10^{-4}$、$8.360 \times 10^{-6}$、$8.112 \times 10^{-10}$（重要抽样给出 $9.673 \times 10^{-4}$、$8.558 \times 10^{-6}$、$8.031 \times 10^{-10}$），因额外因子 $e^{-\theta/2} = \frac{1}{2}$ 使修正因子沿奇数子列趋近 $C_{\mathrm{odd}} = \frac{2}{3}\sqrt{2/\pi} \approx 0.5319$（$0.4818 \to 0.5034 \to 0.5165$），整列在两极限间振荡而非收敛于单一常数；(b) 在有限时窗 $k = 1, \dots, 5$ 内，拉伸丝间距 $\lambda_+^{-k} \ge \lambda_+^{-5} \approx 1/123$ 尚可被 $200 \times 200$ 网格分辨，猫映射自相关迅速衰减至近零（$N = 200$ 得 $[0.0,\, 7\times 10^{-5},\, -0.0029,\, 8\times 10^{-5},\, -6\times 10^{-5}]$，与加密网格 $N = 800$ 的 $[0.0,\, 2\times 10^{-5},\, -0.00289,\, -1\times 10^{-5},\, 0.0]$ 吻合），而无理旋转的自相关持续在 $[-0.235, 0.180]$ 间振荡不衰减。须同时看到固定有理网格的局限：至 $k = 6$ 时 $\lambda_+^{-6} \approx 1/322 < 1/200$ 已低于 $N = 200$ 分辨率（网格值 $-0.0005$ 明显偏离 $N = 800$ 下的 $0.0$ 及连续解析值 $-1.9 \times 10^{-5}$），且精确模 $400$ 整数算术证实 $200 \times 200$ 中点格点在猫映射下以周期 $300$ 严格复现（浮点迭代则在约 $38$ 步后受舍入放大支配），故有限网格采样仅在 $\lambda_+^k \ll N$ 的有限时窗内检验混合衰减。
+\end{solution}

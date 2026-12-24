@@ -7,7 +7,7 @@
 #   .\build-book.ps1 -MainOnly            # 仅构建主书《超级数学.pdf》，不构建习题全解合订本
 #   .\build-book.ps1 -IncludeSolutions    # 将各卷习题全解合并进《超级数学_含习题全解.pdf》（册内精确跳转）
 #   .\build-book.ps1 -TocOnly             # 仅输出总封面与各卷封面、目录《超级数学_封面与目录.pdf》
-#   .\build-book.ps1 -Volumes vol1,vol2   # 仅合订指定分卷
+#   .\build-book.ps1 -Volumes vol01,vol02 # 仅合订指定分卷
 #   .\build-book.ps1 -SoftGate            # 忽略轻度日志告警继续执行
 #   .\build-book.ps1 -SyncSite            # 合订完成后同步更新 VitePress 站点文档与 PDF 列表
 param(

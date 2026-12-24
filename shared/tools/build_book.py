@@ -2,14 +2,14 @@
 """build_book.py — 构建整本《超级数学》合订本（主书 + 配套习题全解）引擎。
 
 核心流程：
-  1. 扫描六卷注册表，验证选定分卷及其构建入口（智能增量检查或强制重编）。
+  1. 扫描十卷注册表，验证选定分卷及其构建入口（智能增量检查或强制重编；自动跳过尚无正文章节的空卷）。
   2. 编译全书卷首：
      - 主书合订本：总封面（shared/latex/cover.tex）+ 总前言（shared/latex/preface.tex）；
      - 习题全解合订本：配套册总封面（shared/latex/cover_solutions.tex）；
      并通过 shared/tools/check_tex_log.py 执行 6 项质量门禁。
   3. 基于 PyMuPDF 无损合订各卷完整矢量 PDF（保留各卷原样封面、前言、目录、正文、附录与索引）：
      - 将各卷内全部命名目标超链接（LINK_NAMED）转为带精确页偏移与精确坐标的 LINK_GOTO，彻底消除跨卷同名标签冲突；
-     - 构建规范层级书签树（总封面 / 总前言 / 第一卷..第六卷 -> 前言、编、章、节、附录与索引），供跨卷快速导航；
+     - 构建规范层级书签树（总封面 / 总前言 / 第一卷..第十卷 -> 前言、编、章、节、附录与索引），供跨卷快速导航；
      - 自动将各卷《习题全解》中的 xr-hyper 跨书引用升级为指向主书合订本精确页码与坐标的跳转链接
        （在 --include-solutions 单册模式下转为册内精确内部跳转）。
   4. 落盘后自动重新打开成品 PDF 执行页数、书签与全量链接完整性校验。
@@ -84,12 +84,16 @@ class VolumeSpec:
 
 
 VOLUMES: list[VolumeSpec] = [
-    VolumeSpec("vol1", "volumes/vol1-category-theory", "第一卷", "超级范畴论", "结构、计算与高阶综合"),
-    VolumeSpec("vol2", "volumes/vol2-analysis", "第二卷", "超级分析学", "正则性、对偶、算子与随机演化"),
-    VolumeSpec("vol3", "volumes/vol3-algebra", "第三卷", "超级代数学", "对称、分类、几何对偶与算术前沿"),
-    VolumeSpec("vol4", "volumes/vol4-geometry", "第四卷", "超级几何学", "流形、曲率、同伦与规范场"),
-    VolumeSpec("vol5", "volumes/vol5-computation-theory", "第五卷", "超级计算理论", "组合、逻辑、复杂度与现代密码"),
-    VolumeSpec("vol6", "volumes/vol6-computational-math", "第六卷", "超级计算数学", "逼近、数值、优化与高维随机"),
+    VolumeSpec("vol01", "volumes/vol01-category-theory", "第一卷", "超级范畴论", "结构、计算与高阶综合"),
+    VolumeSpec("vol02", "volumes/vol02-logic-foundations", "第二卷", "超级逻辑与数学基础", "模型、集合、证明与形式化"),
+    VolumeSpec("vol03", "volumes/vol03-analysis", "第三卷", "超级分析学", "正则性、对偶、算子与演化"),
+    VolumeSpec("vol04", "volumes/vol04-algebra", "第四卷", "超级代数学", "对称、分类、几何对偶与同伦"),
+    VolumeSpec("vol05", "volumes/vol05-geometry", "第五卷", "超级几何学", "流形、曲率、同伦与规范场"),
+    VolumeSpec("vol06", "volumes/vol06-number-theory", "第六卷", "超级数论", "代数、几何、解析、算术与张量"),
+    VolumeSpec("vol07", "volumes/vol07-probability-statistics", "第七卷", "超级概率统计", "测度、随机分析、高维与推断"),
+    VolumeSpec("vol08", "volumes/vol08-mathematical-physics", "第八卷", "超级数学物理", "力学、流体、量子、场论与拓扑"),
+    VolumeSpec("vol09", "volumes/vol09-computation-theory", "第九卷", "超级计算理论", "组合、复杂度、量子与现代密码"),
+    VolumeSpec("vol10", "volumes/vol10-computational-math", "第十卷", "超级计算数学", "逼近、数值、优化与生成学习"),
 ]
 
 
@@ -281,14 +285,14 @@ def render_main_frontmatter_tex(single_column: bool, include_preface: bool = Tru
 \hypersetup{{
   pdftitle={{超级数学（Super Math）合订本}},
   pdfauthor={{汇集诸家原著综合编订}},
-  pdfsubject={{超级数学, 范畴论, 分析学, 代数学, 几何学, 计算理论, 计算数学}}
+  pdfsubject={{超级数学, 范畴论, 逻辑与数学基础, 分析学, 代数学, 几何学, 数论, 概率统计, 数学物理, 计算理论, 计算数学}}
 }}
 
 \begin{{document}}
 \frontmatter
 \onecolumn
 
-% 1. 全六卷总封面
+% 1. 全十卷总封面
 \input{{../cover.tex}}
 {preface}
 \end{{document}}
@@ -465,26 +469,43 @@ def exercise_heading(page: pymupdf.Page) -> pymupdf.Rect:
     return boxes[0]
 
 
+def _chapter_exercise_bookmarks(source: pymupdf.Document) -> list[tuple[int, list[Any]]]:
+    """Return (chapter_number, toc_item) for every 本章习题 bookmark in source."""
+    toc = source.get_toc(False)
+    cur_ch: int | None = None
+    out: list[tuple[int, list[Any]]] = []
+    for item in toc:
+        title = item[1].strip()
+        if m := re.search(r"第\s*(\d+)\s*章", title):
+            cur_ch = int(m.group(1))
+        elif title == "本章习题" and cur_ch is not None:
+            out.append((cur_ch, item))
+    return out
+
+
 def collect_exercise_boxes(
     source: pymupdf.Document,
 ) -> dict[tuple[int, int], tuple[int, pymupdf.Rect]]:
     """Locate the exact printed page and bounding box of every exercise C.K in a volume PDF."""
     flags = pymupdf.TEXTFLAGS_DICT & ~pymupdf.TEXT_PRESERVE_IMAGES
     toc = source.get_toc(False)
-    ex_tocs = [x for x in toc if x[1].strip() == "本章习题"]
+    ex_tocs = _chapter_exercise_bookmarks(source)
     boxes: dict[tuple[int, int], tuple[int, pymupdf.Rect]] = {}
-    for ch, item in enumerate(ex_tocs, 1):
+    for ch, item in ex_tocs:
         p_start = item[2] - 1
         next_pages = [t[2] - 1 for t in toc if t[0] <= 2 and t[2] > item[2]]
         p_end = min(next_pages) if next_pages else len(source) - 1
         pat = re.compile(rf"{ch}\.([1-6])")
         for pno in range(p_start, min(p_end + 1, len(source))):
+            tag_rects: list[pymupdf.Rect] = []
+            cand_spans: list[tuple[int, pymupdf.Rect]] = []
             for blk in source[pno].get_text("dict", flags=flags)["blocks"]:
                 for ln in blk.get("lines", []):
                     spans = ln.get("spans", [])
                     line_txt = "".join(s["text"] for s in spans)
-                    if not any(tag in line_txt for tag in ("[基础]", "[进阶]", "[挑战]", "[编程]")):
-                        continue
+                    has_tag = any(tag in line_txt for tag in ("[基础]", "[进阶]", "[挑战]", "[编程]"))
+                    if has_tag:
+                        tag_rects.append(pymupdf.Rect(ln["bbox"]))
                     for sp in spans:
                         m = pat.fullmatch(sp["text"].strip())
                         if not m:
@@ -492,11 +513,22 @@ def collect_exercise_boxes(
                         is_bold = bool(sp["flags"] & 16) or any(
                             tok in sp.get("font", "") for tok in ("Bold", "BX", "Hei")
                         )
-                        if is_bold:
-                            boxes.setdefault((ch, int(m.group(1))), (pno, pymupdf.Rect(sp["bbox"])))
-        for k in range(1, 7):
-            if (ch, k) not in boxes:
-                raise ValueError(f"{source.name}: 未找到习题 {ch}.{k} 的精确排版位置")
+                        if not is_bold:
+                            continue
+                        rect = pymupdf.Rect(sp["bbox"])
+                        if has_tag:
+                            boxes.setdefault((ch, int(m.group(1))), (pno, rect))
+                        else:
+                            cand_spans.append((int(m.group(1)), rect))
+            for k, rect in cand_spans:
+                if (ch, k) in boxes:
+                    continue
+                yc = (rect.y0 + rect.y1) * 0.5
+                if any(
+                    abs(yc - (tr.y0 + tr.y1) * 0.5) < 4.5 and -2.0 <= tr.x0 - rect.x1 <= 28.0
+                    for tr in tag_rects
+                ):
+                    boxes[(ch, k)] = (pno, rect)
     return boxes
 
 
@@ -523,9 +555,6 @@ def collect_solution_boxes(
                     m = pat.fullmatch(sp["text"].strip())
                     if m and sp.get("color", 0) != 0:
                         boxes.setdefault((ch, int(m.group(1))), (pno, pymupdf.Rect(sp["bbox"])))
-        for k in range(1, 7):
-            if (ch, k) not in boxes:
-                raise ValueError(f"{answer.name}: 未找到解答 {ch}.{k} 的精确排版位置")
     return boxes
 
 
@@ -556,10 +585,10 @@ def link_chapters(doc, volumes, solutions):
     # Extract actual glyph boxes inside each single-column vertical run of a block,
     # allowing cross-line matches while never merging adjacent columns.
     ch_pattern = re.compile(
-        r"卷([一二三四五六])·?(?:第|Ch\.)(\d{1,2}(?:(?:[、,，/—–-]|[与和及]第)\d{1,2})*)(?!\d)"
+        r"卷([一二三四五六七八九十])·?(?:第|Ch\.)(\d{1,2}(?:(?:[、,，/—–-]|[与和及]第)\d{1,2})*)(?!\d)"
     )
     env_pattern = re.compile(
-        r"卷([一二三四五六])·?(定理|引理|命题|推论|定义|例|注|习题)(\d{1,2})\.(\d{1,2})(?!\d)"
+        r"卷([一二三四五六七八九十])·?(定理|引理|命题|推论|定义|例|注|习题)(\d{1,2})\.(\d{1,2})(?!\d)"
     )
 
     def insert_span_link(page, glyphs, start, stop, dest):
@@ -638,13 +667,18 @@ def link_chapters(doc, volumes, solutions):
         if bundle.spec.key not in answer_map:
             continue
         offset, answer = answer_map[bundle.spec.key]
-        items = [x for x in source.get_toc(False) if x[1].strip() == "本章习题"]
-        keys = [x for x in answer.get_toc(False) if re.search(r"第\s*\d+\s*章", x[1])]
-        if len(items) != len(keys):
-            raise ValueError(f"{bundle.spec.name} 习题与全解书签数量不一致")
-        for chapter, (item, key) in enumerate(zip(items, keys), 1):
-            if int(re.search(r"第\s*(\d+)\s*章", key[1])[1]) != chapter:
-                raise ValueError(f"{bundle.spec.name} 解答目录章号错位")
+        items_by_ch = dict(_chapter_exercise_bookmarks(source))
+        keys_by_ch = {
+            int(m[1]): x for x in answer.get_toc(False)
+            if (m := re.search(r"第\s*(\d+)\s*章", x[1]))
+        }
+        if sorted(items_by_ch) != sorted(keys_by_ch):
+            raise ValueError(
+                f"{bundle.spec.name} 习题与全解章节不一致：{sorted(items_by_ch)} vs {sorted(keys_by_ch)}"
+            )
+        for chapter in sorted(items_by_ch):
+            item = items_by_ch[chapter]
+            key = keys_by_ch[chapter]
             page = doc[base + item[2] - 1]
             pt = _dest_point_for_mupdf(key[3]["kind"], key[3]["to"], answer[key[2]-1].rect.height)
             page.insert_link({"kind": pymupdf.LINK_GOTO, "from": exercise_heading(page),
@@ -652,6 +686,10 @@ def link_chapters(doc, volumes, solutions):
             linked += 1
         ex_boxes = collect_exercise_boxes(source)
         sol_boxes = collect_solution_boxes(answer)
+        if set(ex_boxes) != set(sol_boxes):
+            raise ValueError(
+                f"{bundle.spec.name} 逐题习题/全解集合不一致：仅题={sorted(set(ex_boxes)-set(sol_boxes))}, 仅解={sorted(set(sol_boxes)-set(ex_boxes))}"
+            )
         for ck, (ex_pg, ex_rect) in sorted(ex_boxes.items()):
             sol_pg, sol_rect = sol_boxes[ck]
             ex_page = doc[base + ex_pg]
@@ -981,6 +1019,10 @@ def assemble_solutions_omnibus(
                 skip_rects_by_page=_group_boxes_by_page(sol_boxes) if sol_boxes else None,
             )
             if ex_boxes:
+                if set(ex_boxes) != set(sol_boxes):
+                    raise ValueError(
+                        f"{b.spec.name} 逐题习题/全解集合不一致：仅题={sorted(set(ex_boxes)-set(sol_boxes))}, 仅解={sorted(set(sol_boxes)-set(ex_boxes))}"
+                    )
                 for ck, (sol_pg, sol_rect) in sorted(sol_boxes.items()):
                     ex_pg, ex_rect = ex_boxes[ck]
                     dst_page = out_doc[offset + sol_pg]
@@ -1128,7 +1170,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--volumes",
         default="all",
-        help="要纳入合订的分卷列表，逗号分隔（如 vol1,vol2），默认 all（自动收录全部已完稿卷）",
+        help="要纳入合订的分卷列表，逗号分隔（如 vol01,vol02），默认 all（自动收录全部有正文章节的分卷）",
     )
     parser.add_argument(
         "--single-column",
@@ -1210,10 +1252,13 @@ def main(argv: list[str] | None = None) -> int:
     ready_specs: list[VolumeSpec] = []
 
     for v in selected_specs:
-        if v.main_tex.exists():
+        has_chapters = any((v.latex_dir / "chapters").glob("01_*.tex"))
+        if v.main_tex.exists() and has_chapters:
             ready_specs.append(v)
+        elif args.volumes.strip().lower() == "all" and v.main_tex.exists() and not has_chapters:
+            print(f"[SKIP] {v.num}《{v.name}》({v.key}) 暂无正文章节，暂不纳入合订")
         else:
-            raise FileNotFoundError(f"缺少分卷主稿：{v.main_tex}")
+            raise FileNotFoundError(f"缺少分卷主稿或正文章节：{v.main_tex}")
 
     if not ready_specs:
         print("[ERR] 未找到任何可构建的完稿分卷（缺少 latex/main.tex）。", file=sys.stderr)

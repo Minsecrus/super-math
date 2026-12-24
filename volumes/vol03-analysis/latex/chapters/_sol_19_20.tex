@@ -1,0 +1,251 @@
+% ============================================================================
+% _sol_19_20.tex — 第六编前半（第 19 至第 20 章）全部 12 道习题完整参考解答
+% ============================================================================
+
+\section*{第 19 章}
+
+\begin{solution}[19.1]
+  \textbf{(a) Koopman 算子的等距性与相关系数表示。}
+  因 $T$ 保测（$\mu(T^{-1}A) = \mu(A)$），对任意非负可测函数 $h$，换元公式给出 $\int_X (h\circ T)\,\dd\mu = \int_X h\,\dd\mu$。取 $h = |f|^2$（$f \in L^2(\mu)$）立得
+  \[
+    \|U_T f\|_{L^2}^2 = \int_X |f \circ T|^2\,\dd\mu = \int_X |f|^2\,\dd\mu = \|f\|_{L^2}^2,
+  \]
+  故 $U_T$ 为线性等距算子。因 $\mathbf{1}_B \circ T^n = \mathbf{1}_{T^{-n}B}$，直接计算内积得 $\langle \mathbf{1}_A, U_T^n \mathbf{1}_B \rangle = \int_X \mathbf{1}_A \mathbf{1}_{T^{-n}B}\,\dd\mu = \mu(A \cap T^{-n}B)$。
+
+  \textbf{(b) 混合层级蕴含与无理旋转反例。}
+  若强混合，则 $a_n \coloneqq |\mu(A \cap T^{-n}B) - \mu(A)\mu(B)| \to 0$，由 Ces\`aro 平均定理知 $\frac{1}{N}\sum_{n=0}^{N-1} a_n \to 0$，即弱混合。若弱混合且 $T^{-1}A = A$，取 $B = A$ 得对一切 $n$ 有 $\mu(A \cap T^{-n}A) = \mu(A)$，于是 $|\mu(A) - \mu(A)^2| = 0$，即 $\mu(A) \in \{0, 1\}$，故 $T$ 遍历。
+
+  对于圆周 $\T = \R/\Z$ 上的无理旋转 $R_\alpha(x) = x + \alpha \pmod{1}$（$\alpha \notin \Q$）：设 $f \in L^2(\T)$ 满足 $f \circ R_\alpha = f$，展开 Fourier 级数 $f(x) = \sum_{k\in\Z} \hat{f}(k) e^{2\pi i k x}$，比较系数得 $\hat{f}(k)(e^{2\pi i k\alpha} - 1) = 0$；因 $\alpha \notin \Q$，对一切 $k \neq 0$ 皆有 $e^{2\pi i k\alpha} \neq 1$，故 $\hat{f}(k) = 0$（$k \neq 0$），$f$ 几乎处处为常数，证得 $R_\alpha$ 遍历。然而取非平凡特征函数 $g(x) = e^{2\pi i x} \in L^2_0(\T)$（$\int g = 0$），则 $U_{R_\alpha} g = e^{2\pi i \alpha} g$ 具有模 $1$ 的非平凡特征值；亦可直接取 $A = [0, 1/2)$，则 $\mu(A \cap R_\alpha^{-n}A) = \frac{1}{2} - d_{\T}(n\alpha, 0)$，当 $n\alpha \bmod 1$ 稠密分布时 Ces\`aro 平均 $|\mu(A \cap R_\alpha^{-n}A) - \frac{1}{4}| \to \frac{1}{8} > 0$，故 $R_\alpha$ 不弱混合。
+\end{solution}
+
+\begin{solution}[19.2]
+  \textbf{(a) 逃逸半径判准。}
+  记 $R \coloneqq \max(|c|, 2)$，假设 $w \coloneqq f^{n_0}(z)$ 满足 $|w| > R$，则存在 $\delta > 0$ 使 $|w| \ge R + \delta \ge 2 + \delta$。利用三角不等式与 $|c| \le R < |w|$：
+  \[
+    |f(w)| = |w^2 + c| \ge |w|^2 - |c| > |w|^2 - |w| = |w|(|w| - 1) \ge (1 + \delta)|w|.
+  \]
+  归纳可得对一切 $k \ge 0$ 皆有 $|f^{n_0+k}(z)| \ge (1 + \delta)^k |w| \to \infty$。由于开集 $U = \{z \mid |f^{n_0}(z)| > R\}$ 上迭代一致趋于 $\infty$（即在球面度量下局部一致收敛于常映射 $\infty$），族 $\{f^n\}$ 在 $U$ 上正规，故 $z \in F(f)$。
+
+  \textbf{(b) 主心形边界。}
+  不动点 $z_0$ 满足 $z_0^2 + c = z_0$，其乘子为 $\lambda = f'(z_0) = 2z_0$，故 $z_0 = \lambda/2$。代回不动点方程立得参数与乘子的显式关系：
+  \[
+    c = z_0 - z_0^2 = \frac{\lambda}{2} - \frac{\lambda^2}{4}.
+  \]
+  该不动点吸引或中性当且仅当 $|\lambda| \le 1$（单位闭圆盘 $\overline{\mathbb{D}}$）。令边界 $\lambda = e^{i\theta}$（$\theta \in [0, 2\pi)$），即得主心形边界曲线 $c(\theta) = \frac{1}{2}e^{i\theta} - \frac{1}{4}e^{2i\theta}$：当 $\theta = 0$ 时 $\lambda = 1$ 得尖点 $c = \frac{1}{4}$；当 $\theta = \pi$ 时 $\lambda = -1$ 得倍周期分岔点 $c = -\frac{3}{4}$。
+\end{solution}
+
+\begin{solution}[19.3]
+  由于 $\phi(\omega) = \log p_{\omega_0}$ 仅依赖首字母，对应的 RPF 转移算子作用为 $(\mathcal{L}_\phi f)(x) = \sum_{a=1}^k e^{\phi(a)} f(ax) = \sum_{a=1}^k p_a f(ax)$。在单字母矩阵化表示下，矩阵元素为 $L_{b, a} = p_a$（行指标为输出、列指标为输入，即秩 $1$ 矩阵 $L = \mathbf{1}\,p^\top$）。因 $p^\top \mathbf{1} = \sum_{i=1}^k p_i = 1$，有 $L\mathbf{1} = \mathbf{1}$ 与 $p^\top L = p^\top$，故唯一主特征值为 $\lambda = 1$，右特征向量 $r = \mathbf{1}$、左特征向量 $\ell = p$。
+  \begin{itemize}[leftmargin=1.6em]
+    \item 拓扑压 $P(\sigma, \phi) = \log\lambda = \log 1 = 0$；
+    \item 平衡态 Markov 转移概率为 $P_{b, a} = \frac{L_{b, a} r_a}{\lambda r_b} = p_a$（各步独立同分布抽样），平稳分布 $\pi_a = \ell_a r_a = p_a$，恰好还原 Bernoulli 乘积测度 $\mu = \prod p_{\omega_n}$！检验其变分等式：$h_\mu(\sigma) + \int \phi\,\dd\mu = (-\sum p_i\log p_i) + (\sum p_i\log p_i) = 0 = P(\sigma, \phi)$，由定理~\ref{thm:ch19-rpf} 知 $\mu$ 是唯一平衡态。
+  \end{itemize}
+  对于常数倍数势 $\beta\phi(\omega) = \beta\log p_{\omega_0}$，转移算子为 $\mathcal{L}_{\beta\phi} f(x) = \sum_{a=1}^k p_a^\beta f(ax)$，作用在常函数 $1$ 上立得特征值 $\lambda(\beta) = \sum_{i=1}^k p_i^\beta$，故拓扑压（自由能）为
+  \[
+    P(\beta) = \log\!\left(\sum_{i=1}^k p_i^\beta\right).
+  \]
+  对 $\beta$ 求导得 $P'(\beta) = \frac{\sum_{i=1}^k p_i^\beta \log p_i}{\sum_{i=1}^k p_i^\beta} = \int \phi\,\dd\mu_\beta$（其中 $\mu_\beta$ 为概率向量 $q_i(\beta) = p_i^\beta / \sum_j p_j^\beta$ 的 Bernoulli 测度，恰好验证线性响应公式！），特别在 $\beta = 1$ 时 $P'(1) = -h_\mu(\sigma)$。
+\end{solution}
+
+\begin{solution}[19.4]
+  \textbf{(a) 3-IET 与圆周旋转的诱导共轭。}
+  记总长为 $1$，置换 $\pi = (3, 2, 1)$ 把三个子区间依次平移为：
+  \[
+    T(x) =
+    \begin{cases}
+      x + \lambda_2 + \lambda_3, & x \in [0, \lambda_1), \\
+      x - \lambda_1 + \lambda_3, & x \in [\lambda_1, \lambda_1 + \lambda_2), \\
+      x - \lambda_1 - \lambda_2, & x \in [\lambda_1 + \lambda_2, 1).
+    \end{cases}
+  \]
+  引入扩充圆周 $S^1_L = \R / L\Z$，总周长 $L \coloneqq 1 + \lambda_2 = \lambda_1 + 2\lambda_2 + \lambda_3$，将 $[0, 1)$ 嵌入其中并把多出的“屋顶”区间 $E = [1, 1 + \lambda_2)$ 放在最右端；考察旋转 $R_\alpha(x) = x + \alpha \pmod{L}$，取旋转角 $\alpha \coloneqq \lambda_2 + \lambda_3$。直接追踪各子区间在 $R_\alpha$ 下的首次返回 $[0, 1)$：
+  \begin{itemize}[leftmargin=1.6em]
+    \item $x \in [0, \lambda_1)$：$R_\alpha(x) = x + \lambda_2 + \lambda_3 \in [\lambda_2 + \lambda_3, 1) \subset [0, 1)$，一步返回；
+    \item $x \in [\lambda_1, \lambda_1 + \lambda_2)$：$R_\alpha(x) = x + \lambda_2 + \lambda_3 \in [1, 1 + \lambda_2) = E$，须再作用一步 $R_\alpha^2(x) = x + 2\lambda_2 + 2\lambda_3 - (\lambda_1 + 2\lambda_2 + \lambda_3) = x - \lambda_1 + \lambda_3 \in [\lambda_3, \lambda_2 + \lambda_3)$，二步返回；
+    \item $x \in [\lambda_1 + \lambda_2, 1)$：$R_\alpha(x) = x + \lambda_2 + \lambda_3 - L = x - \lambda_1 - \lambda_2 \in [0, \lambda_3)$，一步返回。
+  \end{itemize}
+  三段公式与 $T$ 逐点完全吻合！特别当 $\lambda_1 = \lambda_3 = \frac{1 - \lambda_2}{2}$ 时，总周长为 $L = 1 + \lambda_2$，旋转角恰好为 $\alpha = \lambda_2 + \lambda_1 = \frac{1 + \lambda_2}{2} = \frac{L}{2}$（半周对折的周期-2 退化旋转，故不遍历；而当 $\alpha/L \notin \Q$ 时 $T$ 极小且唯一遍历）。
+
+  \textbf{(b) 一次 Rauzy--Veech 诱导。}
+  顶部最右区间为 $I_3$（长度 $\lambda_3$），底部最右区间为 $I_1$（长度 $\lambda_1$）。题设 $\lambda_1 + \lambda_2 > \lambda_2 + \lambda_3 \iff \lambda_1 > \lambda_3$，即“顶部胜出”（type 0）。截去右端区间 $[1 - \lambda_3, 1)$（余长 $1 - \lambda_3 = \lambda_1 + \lambda_2$），原 $I_1$ 被切为左段 $I_1' = [0, \lambda_1 - \lambda_3)$ 与右尾段 $[\lambda_1 - \lambda_3, \lambda_1)$，后者移至底部末端紧跟 $I_1'$ 的新区间之后，得到新长度向量 $\lambda' = (\lambda_1 - \lambda_3,\; \lambda_2,\; \lambda_3)$（按总长 $1 - \lambda_3$ 归一化），并将底部末位元素 $3$ 插入获胜者 $1$ 紧右侧，得到新置换 $\pi' = (3, 1, 2)$（底部次序由 $3,2,1$ 变为 $3,1,2$，仍不可约）。
+\end{solution}
+
+\begin{solution}[19.5]
+  \textbf{(a) 凸性与 $1$-Lipschitz 连续性。}
+  对每个固定不变测度 $\mu \in \mathcal{M}(X, T)$，泛函 $L_\mu(\phi) \coloneqq h_\mu(T) + \int_X \phi\,\dd\mu$ 关于 $\phi$ 仿射。由变分原理 $P(T, \phi) = \sup_{\mu \in \mathcal{M}(X, T)} L_\mu(\phi)$ 为一族仿射函数的逐点上确界，故 $P(T, \cdot)$ 必为凸泛函。又对任意 $\phi, \psi \in C(X, \R)$ 与 $\mu \in \mathcal{M}(X, T)$，有 $\int \phi\,\dd\mu \le \int \psi\,\dd\mu + \|\phi - \psi\|_\infty$，两端加 $h_\mu(T)$ 并取上确界得 $P(T, \phi) \le P(T, \psi) + \|\phi - \psi\|_\infty$，对称交换 $\phi, \psi$ 即证 $|P(T, \phi) - P(T, \psi)| \le \|\phi - \psi\|_\infty$。
+
+  \textbf{(b) 唯一平衡态处的 G\^ateaux 可微性。}
+  记 $g(t) \coloneqq P(T, \phi + t\psi)$，它是 $\R$ 上有限凸函数，故在 $t = 0$ 处左右导数 $g'_-(0) \le g'_+(0)$ 皆存在。一方面，对所有 $t \in \R$ 有 $g(t) \ge h_{\mu_\phi}(T) + \int (\phi + t\psi)\,\dd\mu_\phi = g(0) + t\int \psi\,\dd\mu_\phi$，故
+  \[
+    g'_-(0) \le \int_X \psi\,\dd\mu_\phi \le g'_+(0).
+  \]
+  另一方面，取 $t_k \to 0^+$，由 $\mathcal{M}(X, T)$ 的弱$^*$ 紧性与 $h_\mu(T)$ 上半连续性，对每个 $t_k$ 选出 $\phi + t_k\psi$ 的平衡态 $\mu_k$，并抽弱$^*$ 收敛子列 $\mu_{k_j} \xrightharpoonup{*} \nu \in \mathcal{M}(X, T)$。利用 $\mu_k$ 极值性：
+  \[
+    \frac{g(t_{k_j}) - g(0)}{t_{k_j}}
+    \le \frac{L_{\mu_{k_j}}(\phi + t_{k_j}\psi) - L_{\mu_{k_j}}(\phi)}{t_{k_j}}
+    = \int_X \psi\,\dd\mu_{k_j} \xrightarrow{j\to\infty} \int_X \psi\,\dd\nu.
+  \]
+  同时由 $L_{\mu_{k_j}}(\phi + t_{k_j}\psi) = g(t_{k_j}) \to g(0)$ 与上半连续性得 $L_\nu(\phi) \ge \limsup_j L_{\mu_{k_j}}(\phi) = g(0)$，故 $\nu$ 是 $\phi$ 的平衡态！由唯一性假设必有 $\nu = \mu_\phi$，于是 $g'_+(0) \le \int_X \psi\,\dd\mu_\phi$。同理对 $t_k \to 0^-$ 得 $g'_-(0) \ge \int_X \psi\,\dd\mu_\phi$。合并全部不等式证得 $g'_-(0) = g'_+(0) = \int_X \psi\,\dd\mu_\phi$。
+\end{solution}
+
+\begin{solution}[19.6]
+  下方自包含 Python 脚本精确验证 Arnold 猫映射的 Fourier 模态混合衰减（$C(n) = \sum_{k\neq 0} \hat{f}(k)\overline{\hat{f}((A^\top)^n k)}$）以及 Mandelbrot 集逃逸时间判定。
+\begin{pythoncode}
+import numpy as np
+
+def demo_cat_mixing(M: int = 15, steps: int = 8):
+    # f = indicator of [0, 0.5) x [0, 0.5) exact Fourier coeffs
+    def fhat(kx, ky):
+        sx = 0.5 if kx == 0 else (1.0 - (-1) ** kx) / (2j * np.pi * kx)
+        sy = 0.5 if ky == 0 else (1.0 - (-1) ** ky) / (2j * np.pi * ky)
+        return sx * sy
+
+    A = np.array([[2, 1], [1, 1]], dtype=int)
+    AT = A.T
+    print("Arnold Cat Map autocorrelation C(n):")
+    for n in range(steps + 1):
+        P = np.linalg.matrix_power(AT, n)
+        c_val = 0.0 + 0j
+        for kx in range(-M, M + 1):
+            for ky in range(-M, M + 1):
+                if kx == 0 and ky == 0:
+                    continue
+                qx, qy = P @ np.array([kx, ky])
+                c_val += fhat(kx, ky) * np.conj(fhat(int(qx), int(qy)))
+        print(f"  n={n}: C(n)={c_val.real:+.6e}")
+
+def demo_mandelbrot(nx: int = 240, ny: int = 200, max_it: int = 150):
+    xs = np.linspace(-2.0, 0.7, nx)
+    ys = np.linspace(-1.2, 1.2, ny)
+    C = xs[None, :] + 1j * ys[:, None]
+    Z = np.zeros_like(C)
+    alive = np.ones_like(C, dtype=bool)
+    for _ in range(max_it):
+        Z[alive] = Z[alive] ** 2 + C[alive]
+        alive &= (np.abs(Z) <= 2.0)
+    print(f"Mandelbrot area approx = {alive.mean() * 2.7 * 2.4:.4f}")
+    for c in (0.0, -0.5, -1.0, -1.75, 0.26, -2.02):
+        z = 0j
+        in_M = True
+        for _ in range(400):
+            z = z * z + c
+            if abs(z) > 2.0:
+                in_M = False
+                break
+        print(f"  c={c:+.2f}: in M = {in_M}")
+
+if __name__ == "__main__":
+    demo_cat_mixing()
+    demo_mandelbrot()
+\end{pythoncode}
+  在截断 $M = 15$ 下，实验测得猫映射自相关从 $C(0) = 0.1812$ 迅速衰减至 $C(3) = -2.93\times 10^{-3}$（$n = 1, 2, 4$ 处因偶/奇傅里叶模态在 $A^\top$ 下无重叠截断而接近 $0$），印证其强混合性；参数 $c = 0, -0.5, -1.0, -1.75$ 全部留在 $|z| \le 2$ 内，而 $c = 0.26$（越过主心形尖点 $0.25$）与 $c = -2.02$（越过左端点 $-2$）均快速逃逸。
+\end{solution}
+
+\section*{第 20 章}
+
+\begin{solution}[20.1]
+  \textbf{(a) 调和平均与算术平均。}
+  算术平均显然为 $\bar{a} = \int_0^1 (2 + \cos 2\pi y)\,\dd y = 2$。对调和积分作半角/复围道替换 $z = e^{2\pi i y}$（$\dd y = \frac{\dd z}{2\pi i z}$、$\cos 2\pi y = \frac{z + z^{-1}}{2}$）：
+  \[
+    \int_0^1 \frac{\dd y}{2 + \cos 2\pi y}
+    = \frac{1}{\pi i}\oint_{|z|=1} \frac{\dd z}{z^2 + 4z + 1}.
+  \]
+  单位圆内唯一极点为 $z_+ = -2 + \sqrt{3}$（另一根 $-2 - \sqrt{3}$ 在圆外），留数为 $\frac{1}{2z_+ + 4} = \frac{1}{2\sqrt{3}}$，故积分值等于 $\frac{1}{\sqrt{3}}$，即 $a_{\mathrm{eff}} = \sqrt{3} \approx 1.73205 < 2 = \bar{a}$（严格满足 Cauchy--Schwarz 不等式）。
+
+  \textbf{(b) 一维周期校正子。}
+  由 $\bigl(a(y)(1 + \chi'(y))\bigr)' = 0$ 知通量 $a(y)(1 + \chi'(y)) \equiv C$ 为常数。除以 $a(y)$ 得 $1 + \chi'(y) = \frac{C}{a(y)}$；在 $[0, 1]$ 上积分并由周期性 $\int_0^1 \chi'(y)\,\dd y = 0$ 确定常数 $C = \bigl(\int_0^1 a(y)^{-1}\,\dd y\bigr)^{-1} = \sqrt{3}$。于是
+  \[
+    \chi(y) = \int_0^y \left(\frac{\sqrt{3}}{2 + \cos 2\pi t} - 1\right)\dd t + c_0,
+  \]
+  其中 $c_0$ 由零均值条件 $\int_0^1 \chi(y)\,\dd y = 0$ 唯一决定。直接代入式~\eqref{eq:ch20-aeff} 得 $a_{\mathrm{eff}} = \int_0^1 a(y)(1 + \chi'(y))\,\dd y = \int_0^1 C\,\dd y = \sqrt{3}$。
+\end{solution}
+
+\begin{solution}[20.2]
+  由偶对称性与障碍 $\psi(x) = 1 - 4x^2$ 在中心附近严格为正，接触集必为闭区间 $[-a, a]$（$0 < a < \frac{1}{2}$）。在非接触区 $[a, 1]$ 上 $u$ 调和（即线性函数）且满足 $u(a) = \psi(a) = 1 - 4a^2$、$u(1) = 0$，故
+  \[
+    u(x) = \frac{1 - 4a^2}{1 - a}(1 - x), \qquad x \in [a, 1].
+  \]
+  由 $C^1$ 相切条件 $u'(a^+) = \psi'(a)$ 得
+  \[
+    -\frac{1 - 4a^2}{1 - a} = -8a
+    \;\Longleftrightarrow\;
+    1 - 4a^2 = 8a - 8a^2
+    \;\Longleftrightarrow\;
+    4a^2 - 8a + 1 = 0.
+  \]
+  解得两根 $a = 1 \pm \frac{\sqrt{3}}{2}$，仅 $a^* = 1 - \frac{\sqrt{3}}{2} \in (0, \frac{1}{2})$ 落在区间内。验证变分不等式条件：在 $[-a^*, a^*]$ 上 $u = \psi$ 且 $-u'' = 8 > 0$；在 $(a^*, 1)$ 上 $u'' = 0$ 且由严格凹性知 $u > \psi$。同时一阶导数 $u'$ 连续且 Lipschitz，但二阶导数在 $x = \pm a^*$ 处从内侧 $-8$ 跳跃至外侧 $0$（跳跃幅度 $8$），直接证得 $u \in C^{1,1}(-1, 1) \setminus C^2(-1, 1)$。
+\end{solution}
+
+\begin{solution}[20.3]
+  \textbf{对称性}：对任意 $j, k$，用 $\chi_j$ 测试第 $k$ 个单元方程~\eqref{eq:ch20-cell-problem} 得 $\int_Y \langle A(e_k + \nabla\chi_k), \nabla\chi_j\rangle\,\dd y = 0$，故可将式~\eqref{eq:ch20-aeff} 改写为对称二次型形式：
+  \[
+    (A_{\mathrm{eff}})_{jk} = \int_Y \bigl\langle A(y)(e_k + \nabla\chi_k),\, e_j + \nabla\chi_j\bigr\rangle\,\dd y.
+  \]
+  因 $A(y)$ 对称，立即得出 $(A_{\mathrm{eff}})_{jk} = (A_{\mathrm{eff}})_{kj}$。
+
+  \textbf{Voigt 上界}：由单元方程的 Euler--Lagrange 变分刻画，对任意 $\xi \in \R^n$ 有
+  \[
+    \langle A_{\mathrm{eff}}\xi, \xi\rangle = \min_{\phi \in H^1_{\mathrm{per}}(Y)} \int_Y \bigl\langle A(y)(\xi + \nabla\phi(y)),\, \xi + \nabla\phi(y)\bigr\rangle\,\dd y.
+  \]
+  代入试探函数 $\phi \equiv 0$ 即得 $\langle A_{\mathrm{eff}}\xi, \xi\rangle \le \xi^\top \bigl(\int_Y A(y)\,\dd y\bigr)\xi$。
+
+  \textbf{Reuss 下界}：记 $\bar{\sigma} \coloneqq \bigl(\int_Y A^{-1}\bigr)^{-1}\xi$，则 $\int_Y A^{-1}\bar{\sigma} = \xi$。对任意 $\phi \in H^1_{\mathrm{per}}(Y)$，利用 $A$ 正定对称时的 Cauchy--Schwarz 不等式展开：
+  \[
+    \int_Y \bigl\langle A(\xi + \nabla\phi),\, \xi + \nabla\phi\bigr\rangle\,\dd y
+    \;\ge\; 2\int_Y \langle \bar{\sigma},\, \xi + \nabla\phi\rangle\,\dd y
+    - \int_Y \langle A^{-1}\bar{\sigma},\, \bar{\sigma}\rangle\,\dd y.
+  \]
+  （证明只需把非负项 $\int_Y \langle A(\xi + \nabla\phi - A^{-1}\bar{\sigma}),\, \xi + \nabla\phi - A^{-1}\bar{\sigma}\rangle\,\dd y \ge 0$ 展开！）因 $\bar{\sigma}$ 为常向量且 $\int_Y \nabla\phi = 0$，右端精确化简为 $2\langle\bar{\sigma}, \xi\rangle - \langle \bar{\sigma}, \int_Y A^{-1}\bar{\sigma}\rangle = \langle\bar{\sigma}, \xi\rangle = \xi^\top\bigl(\int_Y A^{-1}\bigr)^{-1}\xi$！取极小即证 Reuss 下界。
+\end{solution}
+
+\begin{solution}[20.4]
+  \textbf{(a) 弱收敛但不强收敛。}
+  显然 $\|u_\varepsilon\|_{L^\infty} = \varepsilon \to 0$。计算梯度得 $\nabla u_\varepsilon(x) = (\cos(x_1/\varepsilon),\, 0)$：它在 $L^2_{\Loc}(\R^2)$ 中一致有界，且对任意 $\varphi = (\varphi_1, \varphi_2) \in C_c^\infty(\R^2; \R^2)$ 分部积分给出 $\int_{\R^2} \nabla u_\varepsilon\cdot\varphi\,\dd x = -\int_{\R^2} u_\varepsilon\operatorname{div}\varphi\,\dd x = O(\varepsilon) \to 0$，故 $\nabla u_\varepsilon \rightharpoonup 0$ 于 $L^2_{\Loc}$。然而 $|\nabla u_\varepsilon|^2 = \cos^2(x_1/\varepsilon) = \frac{1}{2} + \frac{1}{2}\cos(2x_1/\varepsilon) \rightharpoonup \frac{1}{2} \neq 0$，平方极限不等于弱极限的平方。
+
+  \textbf{(b) div--curl 假设检验。}
+  对 $E_\varepsilon = B_\varepsilon = \nabla u_\varepsilon$，有 $\operatorname{curl} E_\varepsilon \equiv 0$（紧性 trivially 成立），但 $\operatorname{div} B_\varepsilon = \Delta u_\varepsilon = -\varepsilon^{-1}\sin(x_1/\varepsilon)$：对任意 $\psi \in H^1_0(B_1)$ 分部积分得 $\langle \operatorname{div} B_\varepsilon, \psi\rangle = \int_{B_1} \cos(x_1/\varepsilon)\partial_1\psi\,\dd x$，它在 $H^{-1}(B_1)$ 中一致有界却仅弱收敛于 $0$ 而不强收敛于 $0$（取测试函数 $\psi_\varepsilon = \varepsilon\sin(x_1/\varepsilon)\chi$ 配对给出极限 $\frac{1}{2}\int \chi > 0$）。故失效的是 \textbf{$\operatorname{div} B_\varepsilon$ 的 $H^{-1}_{\Loc}$ 预紧性}。反之若改取 $B_\varepsilon = \nabla^\perp u_\varepsilon = (0, \cos(x_1/\varepsilon))$，则 $\operatorname{div} B_\varepsilon \equiv 0$，满足 div--curl 引理全部条件，且事实上逐点恒有 $E_\varepsilon \cdot B_\varepsilon \equiv 0 \to 0$（精确匹配弱极限内积 $0 \cdot 0 = 0$）。
+\end{solution}
+
+\begin{solution}[20.5]
+  因系数 $A(y_1, y_2) = a(y_1) I_2$ 与 $y_2$ 无关，可设单元校正子仅依赖 $y_1$：
+  \begin{itemize}[leftmargin=1.6em]
+    \item \textbf{方向 $e_1$（垂直于分层）}：单元方程化为 $-\partial_{y_1}\bigl(a(y_1)(1 + \chi_1'(y_1))\bigr) = 0$。与习题~20.1 完全相同，得 $a(y_1)(1 + \chi_1'(y_1)) \equiv a_{\mathrm{harm}} \coloneqq \bigl(\int_0^1 a(y_1)^{-1}\,\dd y_1\bigr)^{-1}$ 且 $\chi_1'(y_1) = \frac{a_{\mathrm{harm}}}{a(y_1)} - 1$。代回~\eqref{eq:ch20-aeff} 得 $(A_{\mathrm{eff}})_{11} = a_{\mathrm{harm}}$，$(A_{\mathrm{eff}})_{21} = \int_Y 0 = 0$。
+    \item \textbf{方向 $e_2$（平行于分层）}：试探 $\chi_2 \equiv 0$，代入方程 $-\operatorname{div}_y(a(y_1) e_2) = -\partial_{y_2}(a(y_1)) \equiv 0$ 精确满足！由唯一性（差常数）知 $\chi_2 \equiv 0$。代回~\eqref{eq:ch20-aeff} 得 $(A_{\mathrm{eff}})_{22} = \int_0^1 a(y_1)\,\dd y_1 \eqqcolon a_{\mathrm{arith}}$ 与 $(A_{\mathrm{eff}})_{12} = 0$。
+  \end{itemize}
+  综上所述，有效张量为对角各向异性矩阵 $A_{\mathrm{eff}} = \operatorname{diag}(a_{\mathrm{harm}},\, a_{\mathrm{arith}})$：沿垂直分层的串联方向取调和平均（高阻层支配总电流），沿平行分层的并联方向取算术平均（低阻层提供捷径通道）。
+\end{solution}
+
+\begin{solution}[20.6]
+  下方自包含 Python 脚本数值积分 Tao 二进壳层简化级联 ODE，并同时验证无粘能量守恒、能量质心向上壳层快速迁移以及拟能指数增长前兆。
+\begin{pythoncode}
+import numpy as np
+from scipy.integrate import solve_ivp
+
+def run_cascade(nu: float, T: float = 4.0, K: int = 19, lam: float = 2.0):
+    def rhs(_t, X):
+        dX = np.zeros_like(X)
+        for n in range(K):
+            gain = (lam ** (n - 1)) * X[n - 1] ** 2 if n > 0 else 0.0
+            loss = (lam ** n) * X[n] * X[n + 1] if n < K - 1 else 0.0
+            dX[n] = gain - loss - nu * (lam ** (2 * n)) * X[n]
+        return dX
+
+    X0 = np.zeros(K)
+    X0[0] = 1.0
+    ts = np.linspace(0.0, T, 5)
+    sol = solve_ivp(rhs, (0.0, T), X0, t_eval=ts, method="Radau", rtol=1e-9, atol=1e-11)
+    ns = np.arange(K)
+    print(f"=== nu={nu} ===")
+    for j, t in enumerate(sol.t):
+        X = sol.y[:, j]
+        E = 0.5 * float(np.sum(X ** 2))
+        nbar = float(np.sum(ns * X ** 2) / max(2.0 * E, 1e-30))
+        enst = float(np.sum((lam ** (2 * ns)) * X ** 2))
+        print(f"  t={t:.1f}: E={E:.8f}, n_bar={nbar:.3f}, enstrophy={enst:.3e}")
+
+if __name__ == "__main__":
+    run_cascade(nu=0.0, T=3.5)
+    run_cascade(nu=1e-3, T=3.5)
+\end{pythoncode}
+  实测无粘情形（$\nu = 0$）精确守恒 $E(t) \equiv 0.500000$，而在 $t = 0 \to 1.5 \to 3.5$ 期间能量质心 $\bar{n}(t)$ 从 $0.00$ 冲高至 $1.64 \to 13.23$、拟能从 $1.00$ 暴增至 $7.56\times 10^1 \to 4.74\times 10^{10}$；引入小粘性 $\nu = 10^{-3}$ 后，能量在 $t = 1.5$ 仍维持 $0.4890$，随后至 $t = 3.5$ 迅速耗散至 $0.1368$（能量质心停在 $1.98$）。
+\end{solution}

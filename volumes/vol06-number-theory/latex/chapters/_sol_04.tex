@@ -1,0 +1,22 @@
+\section*{第~4 章\texorpdfstring{\quad}{ }数域算术与多项式时间分解}
+
+\begin{solution}[4.1]
+  \textbf{(a)} 由 $\disc(x^3 + ax + b) = -4a^3 - 27b^2$ 得 $\disc(f) = -108 = -2^2\cdot3^3$，只需检查 $p = 2, 3$（式~\eqref{eq:ch19-index}）。$p = 2$：$\bar f = x^3$，$g_1 = x$，$e_1 = 3$，$F = (f - x^3)/2 = -1$，$\bar F = 1$ 不被 $x$ 整除。$p = 3$：$\bar f = x^3 + 1 = (x + 1)^3$，$g_1 = x + 1$，
+  \[ F = \frac{(x^3 - 2) - (x + 1)^3}{3} = -(x^2 + x + 1), \]
+  $\bar F(-1) = -1 \ne 0$，故 $x + 1 \nmid \bar F$。由定理~\ref{thm:ch19-dedekind-criterion}，$\Z[\alpha]$ 是 $2$-极大与 $3$-极大的。又由~\eqref{eq:ch19-index}，$[\OO_K : \Z[\alpha]]^2$ 整除 $108$，其素因子只能是 $2, 3$，所以指数为 $1$，$\OO_K = \Z[\alpha]$，$d_K = \disc(f) = -108$。
+
+  \textbf{(b)} 友矩阵 $C = C_f$ 的三列为 $e_2, e_3, 2e_1$；$C^2$ 是乘以 $\alpha^2$ 的矩阵。由命题~\ref{prop:ch19-norm}，$\beta = a + b\alpha + c\alpha^2$ 的乘法矩阵为
+  \[ M_\beta = aI + bC + cC^2 = \begin{pmatrix} a & 2c & 2b \\ b & a & 2c \\ c & b & a \end{pmatrix}, \]
+  按第一行展开，$\det M_\beta = a(a^2 - 2bc) - 2c(ab - 2c^2) + 2b(b^2 - ac) = a^3 + 2b^3 + 4c^3 - 6abc$，这就是 $\Nm_{K/\Q}(\beta)$。$\OO_K = \Z[\alpha]$ 是以 $1, \alpha, \alpha^2$ 为基的自由 $\Z$-模，$\beta\OO_K$ 是整数矩阵 $M_\beta$ 的像；把 $M_\beta$ 化为 Smith 标准形可知 $|\OO_K/\beta\OO_K| = |\det M_\beta| = |\Nm(\beta)|$（$\beta \ne 0$）。取 $\beta = 1 + \alpha$ 得 $\Nm(1 + \alpha) = 1 + 2 = 3$，故 $\OO_K/(1 + \alpha)$ 是 $3$ 元环，同构于域 $\F_3$，$(1 + \alpha)$ 是范数为 $3$ 的素理想。又
+  \[ \begin{aligned} (1 + \alpha)^3 &= 3 + 3\alpha + 3\alpha^2 = 3(1 + \alpha + \alpha^2), \\ (1 + \alpha + \alpha^2)(\alpha - 1) &= \alpha^3 - 1 = 1, \end{aligned} \]
+  故 $1 + \alpha + \alpha^2$ 是单位，$3\OO_K = (1 + \alpha)^3$：$3$ 完全分歧。这与 Dedekind--Kummer 定理（第~1.2 节）给出的 $3\OO_K = (3, \alpha + 1)^3$ 一致，因为 $3 = (1 + \alpha)^3(\alpha - 1) \in (1 + \alpha)$。
+
+  \textbf{(c)} 由 (a)，$\Z[\alpha] = \OO_K$ 对每个 $p$ 都是 $p$-极大的，故 $p\OO_K$ 的分解由 $\bar f$ 在 $\F_p[x]$ 中的分解读出（第~1.2 节）。
+  \begin{itemize}[leftmargin=1.6em]
+    \item $p = 2$：$\bar f = x^3$，$2\OO_K = (2, \alpha)^3 = (\alpha)^3$，因为 $2 = \alpha^3 \in (\alpha)$；$\Nm(\alpha) = 2$，剩余次数为 $1$，$2$ 完全分歧。
+    \item $p = 5$：$3 \nmid 5 - 1$，立方映射是 $\F_5^\times$ 的双射，$2$ 恰有一个立方根 $3$（$27 \equiv 2$），且 $x^3 - 2 \equiv (x - 3)(x^2 + 3x + 4)$；后者的判别式 $9 - 16 \equiv 3$ 不是模 $5$ 的平方，故不可约。于是 $5\OO_K = \fP_1\fP_2$，$\fP_1 = (5, \alpha - 3)$ 的范数为 $5$，$\fP_2 = (5, \alpha^2 + 3\alpha + 4)$ 的范数为 $25$。由 (b)，$\Nm(1 + \alpha^2) = 1 + 4 = 5$，而 $1 + \alpha^2 = (\alpha - 3)(\alpha + 3) + 10 \in \fP_1$，两个理想的指数都是 $5$，故 $\fP_1 = (1 + \alpha^2)$。
+    \item $p = 31$：$2^{10} = 1024 = 33\cdot31 + 1$，故 $2$ 是模 $31$ 的立方；$4^3 = 64 \equiv 2$，而 $5^3 = 125 \equiv 1$ 是三次单位根，三个立方根为 $4$、$20$、$100 \equiv 7$。于是 $x^3 - 2 \equiv (x - 4)(x - 7)(x - 20) \pmod{31}$，
+    \[ 31\OO_K = (31, \alpha - 4)(31, \alpha - 7)(31, \alpha - 20), \]
+    $31$ 完全分裂为三个范数为 $31$ 的素理想。
+  \end{itemize}
+\end{solution}

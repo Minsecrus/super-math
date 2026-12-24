@@ -1,0 +1,155 @@
+\section*{第~3 章\texorpdfstring{\quad}{ }布朗运动、It\^o 随机分析、随机控制/滤波与粗糙路径}
+
+\begin{solution}[3.1]
+  \textbf{(a) 几何布朗运动}：记 $Y_t = \ln X_t$（由停时局部化或直接验证下方显式解恒正）。套用 It\^o 公式（$f(x) = \ln x,\, f'(x) = 1/x,\, f''(x) = -1/x^2$）：
+  \[
+    \dd(\ln X_t) = \frac{1}{X_t}\dd X_t - \frac{1}{2 X_t^2}(\sigma X_t)^2\,\dd t
+    = \left(\mu - \frac{1}{2}\sigma^2\right)\dd t + \sigma\,\dd B_t.
+  \]
+  两端积分并取指数即得唯一强解 $X_t = x_0 \exp\bigl((\mu - \frac{1}{2}\sigma^2)t + \sigma B_t\bigr)$。
+
+  \textbf{(b) Ornstein--Uhlenbeck 过程}：对 $f(t, u) = e^{\theta t} u$ 用 It\^o 公式（$\partial_{uu} f = 0$）：
+  \[
+    \dd(e^{\theta t} U_t) = \theta e^{\theta t} U_t\,\dd t + e^{\theta t}(-\theta U_t\,\dd t + \sigma\,\dd B_t) = \sigma e^{\theta t}\,\dd B_t.
+  \]
+  两端积分并同乘 $e^{-\theta t}$ 得显式解 $U_t = e^{-\theta t} u_0 + \sigma \int_0^t e^{-\theta(t-s)}\,\dd B_s$。确定性被积函数的 It\^o 积分为高斯变量，由 It\^o 等距立得
+  \[
+    U_t \sim \mathcal{N}\!\left(e^{-\theta t} u_0,\; \sigma^2\int_0^t e^{-2\theta(t-s)}\,\dd s\right)
+    = \mathcal{N}\!\left(e^{-\theta t} u_0,\; \frac{\sigma^2}{2\theta}\bigl(1 - e^{-2\theta t}\bigr)\right).
+  \]
+  当 $t \to \infty$ 时，$U_t$ 弱收敛于平稳高斯分布 $\mathcal{N}\bigl(0, \frac{\sigma^2}{2\theta}\bigr)$。
+\end{solution}
+
+\begin{solution}[3.2]
+  对 $f(t, x) = x^3 - 3tx$ 应用 It\^o 公式：$\partial_t f = -3x,\, \partial_x f = 3x^2 - 3t,\, \partial_{xx} f = 6x$，于是漂移系数 $\partial_t f + \frac{1}{2}\partial_{xx} f = -3x + 3x \equiv 0$，故 $M_t = \int_0^t 3(B_s^2 - s)\,\dd B_s$。因 $\E\bigl[\int_0^T (B_s^2 - s)^2\,\dd s\bigr] < \infty$，由定理~\ref{thm:ch21-ito-integral} 知 $M_t$ 是真鞅。同理对 $g(t, x) = \exp(\lambda x - \frac{1}{2}\lambda^2 t)$ 有 $\partial_t g + \frac{1}{2}\partial_{xx} g = (-\frac{1}{2}\lambda^2 + \frac{1}{2}\lambda^2)g \equiv 0$，且 $\E\bigl[\int_0^T g(s, B_s)^2\,\dd s\bigr] = \int_0^T e^{\lambda^2 s}\,\dd s < \infty$，故 $N_t(\lambda)$ 为真鞅。按 $\lambda$ 展开（Hermite 生成函数）：
+  \begin{align*}
+    N_t(\lambda)
+    &= 1 + \lambda B_t + \frac{\lambda^2}{2!}(B_t^2 - t) + \frac{\lambda^3}{3!}(B_t^3 - 3t B_t) \\
+    &\quad + \frac{\lambda^4}{4!}(B_t^4 - 6t B_t^2 + 3t^2) + \cdots.
+  \end{align*}
+  因对一切 $\lambda \in \R$ 均有 $\E[N_t(\lambda) \mid \mathcal{F}_s] = N_s(\lambda)$，逐阶求导（由控制收敛允许导数与条件期望交换）即得前四阶 Hermite 多项式鞅：$H_1 = B_t$、$H_2 = B_t^2 - t$、$H_3 = B_t^3 - 3t B_t$、$H_4 = B_t^4 - 6t B_t^2 + 3t^2$。
+\end{solution}
+
+\begin{solution}[3.3]
+  取常值过程 $\theta_s \equiv \mu$，显见满足 Novikov 条件。由 Girsanov 定理（定理~\ref{thm:ch21-girsanov}），定义测度 $\dd\mathbb{Q} \coloneqq \exp(-\mu B_T - \frac{1}{2}\mu^2 T)\,\dd\Prob$，则 $X_t = B_t + \mu t$ 在 $\mathbb{Q}$ 下为标准布朗运动，且反演密度为
+  \[
+    \frac{\dd\Prob}{\dd\mathbb{Q}}\Big|_{\mathcal{F}_T} = \exp\!\left(\mu B_T + \frac{1}{2}\mu^2 T\right) = \exp\!\left(\mu X_T - \frac{1}{2}\mu^2 T\right).
+  \]
+  拆分事件 $\{M_T \ge a\} = \{X_T \ge a\} \sqcup \{M_T \ge a,\, X_T < a\}$。第一块由 $X_T \sim \mathcal{N}(\mu T, T)$（在 $\Prob$ 下）直接给出
+  \[
+    \Prob(X_T \ge a) = \Prob\!\left(\frac{X_T - \mu T}{\sqrt{T}} \ge \frac{a - \mu T}{\sqrt{T}}\right) = \Phi\!\left(\frac{-a + \mu T}{\sqrt{T}}\right).
+  \]
+  第二块借 $\mathbb{Q}$ 测度与反射原理 $\mathbb{Q}(M_T \ge a,\, X_T \in \dd x) = \frac{1}{\sqrt{2\pi T}} e^{-(2a-x)^2/(2T)}\,\dd x$（$x < a$）计算：
+  \begin{align*}
+    \Prob(M_T \ge a,\, X_T < a)
+    &= \int_{-\infty}^{a} e^{\mu x - \frac{1}{2}\mu^2 T}\,\frac{1}{\sqrt{2\pi T}} e^{-(2a - x)^2 / (2T)}\,\dd x \\
+    &= e^{2\mu a}\int_{-\infty}^{a} \frac{1}{\sqrt{2\pi T}}\exp\!\left(-\frac{(x - 2a - \mu T)^2}{2T}\right)\dd x \\
+    &= e^{2\mu a}\,\Phi\!\left(\frac{a - (2a + \mu T)}{\sqrt{T}}\right) = e^{2\mu a}\,\Phi\!\left(\frac{-a - \mu T}{\sqrt{T}}\right).
+  \end{align*}
+  两式相加即证所求公式。进一步地，利用 $\{M_T \ge a\} = \{\tau_a \le T\}$ 对 $T > 0$ 求导，可得首次击中 $a > 0$ 时刻 $\tau_a$ 的分布密度 $f_{\tau_a}(T) = \frac{a}{\sqrt{2\pi T^3}}\exp\!\bigl(-\frac{(a - \mu T)^2}{2T}\bigr)$：当 $\mu > 0$ 时 $\Prob(\tau_a < \infty) = 1$，此即标准的逆高斯概率密度；当 $\mu = 0$ 时亦满足 $\Prob(\tau_a < \infty) = 1$，退化为 L\'evy 首达时间密度；而当 $\mu < 0$ 时 $\Prob(\tau_a < \infty) = e^{2\mu a} < 1$，轨道以正概率 $1 - e^{2\mu a}$ 永不击中 $a$，此时 $f_{\tau_a}$ 仅为总质量等于 $e^{2\mu a}$ 的次概率密度。
+\end{solution}
+
+\begin{solution}[3.4]
+  受控生成元为 $\mathcal{L}^a W = a \partial_x W + \frac{1}{2}\sigma^2 \partial_{xx} W$，HJB 方程为
+  \[
+    \partial_t W + \frac{1}{2}\sigma^2 \partial_{xx} W + \inf_{a \in \R}\bigl(a\,\partial_x W + r a^2\bigr) + q x^2 = 0, \qquad W(T, x) = c x^2.
+  \]
+  对 $a$ 求极小，唯一驻点为 $a^* = -\frac{\partial_x W}{2r}$，最小值为 $-\frac{(\partial_x W)^2}{4r}$。代入猜测 $W(t, x) = \alpha(t) x^2 + \beta(t)$（$\partial_x W = 2\alpha x,\, \partial_{xx} W = 2\alpha$），合并 $x^2$ 项与常数项：
+  \[
+    \bigl(\dot{\alpha}(t) - \frac{\alpha(t)^2}{r} + q\bigr) x^2 + \bigl(\dot{\beta}(t) + \sigma^2 \alpha(t)\bigr) = 0,
+  \]
+  匹配终值 $\alpha(T) = c,\, \beta(T) = 0$，解耦得到标量 Riccati ODE 与噪声成本积分：
+  \[
+    \dot{\alpha}(t) = \frac{\alpha(t)^2}{r} - q \quad (\alpha(T) = c), \qquad
+    \beta(t) = \sigma^2 \int_t^T \alpha(s)\,\dd s.
+  \]
+  容易验证 $\alpha(t) \ge 0$ 在 $[0, T]$ 上光滑有界（在 $[0, T)$ 上严格为正，因 $q > 0, c \ge 0$ 阻止有限时间爆破）。最优反馈策略为线性反馈 $u^*(t, x) = -\frac{\alpha(t)}{r} x$；闭环系统 $\dd X_s^* = -\frac{\alpha(s)}{r} X_s^*\,\dd s + \sigma\,\dd B_s$ 是线性高斯 SDE，满足 $\E[\int_0^T |X_s^*|^2\,\dd s] < \infty$，故 $\int_t^\cdot 2\alpha(s) X_s^* \sigma\,\dd B_s$ 为真鞅（$u^* \in \mathcal{K}$）。由验证定理~\ref{thm:ch21-hjb-verification}，$W(t, x) = \alpha(t)x^2 + \beta(t)$ 恰为值函数且 $u^*$ 全局最优。
+\end{solution}
+
+\begin{solution}[3.5]
+  \textbf{(a) Chen 恒等式}：对 $0 \le s \le u \le t \le T$，拆分积分区间 $[s, t] = [s, u] \cup [u, t]$，并在后段写入 $X_r - X_s = (X_r - X_u) + (X_u - X_s)$：
+  \begin{align*}
+    X^2_{s,t}
+    &= \int_s^u (X_r - X_s) \otimes \dd X_r + \int_u^t (X_r - X_u) \otimes \dd X_r
+       + (X_u - X_s) \otimes \int_u^t \dd X_r \\
+    &= X^2_{s,u} + X^2_{u,t} + X^1_{s,u} \otimes X^1_{u,t}.
+  \end{align*}
+
+  \textbf{(b) 洗牌积对称部与 L\'evy 面积}：对光滑分量函数 $(X^i_r - X^i_s)(X^j_r - X^j_s)$ 在 $[s, t]$ 上作经典分部积分：
+  \begin{align*}
+    X^{1; i}_{s,t} X^{1; j}_{s,t}
+    &= \bigl[(X^i_r - X^i_s)(X^j_r - X^j_s)\bigr]_{r=s}^{r=t} \\
+    &= \int_s^t (X^i_r - X^i_s)\,\dd X^j_r + \int_s^t (X^j_r - X^j_s)\,\dd X^i_r
+     = X^{2; i,j}_{s,t} + X^{2; j,i}_{s,t},
+  \end{align*}
+  此即二阶洗牌积恒等式。对反对称部，在 $d = 2$ 时不妨平移使 $X_s = (0, 0)$，记有向闭曲线 $\Gamma$ 为路径 $X|_{[s,t]}$ 接上从 $X_t$ 回到原点的直弦 $L$。沿径向直弦参数化 $(1 - \tau)X_t$ 验证立得 $x^1\,\dd x^2 - x^2\,\dd x^1 \equiv 0$。当 $\Gamma$ 为简单闭曲线时，平面 Green 公式直接给出 $\frac{1}{2}\oint_\Gamma (x^1\,\dd x^2 - x^2\,\dd x^1) = \pm\iint_{\mathrm{int}(\Gamma)} \dd x^1\,\dd x^2$，其中逆时针绕行取正号、顺时针绕行取负号；对允许自交或多重绕行的一般分段光滑闭曲线 $\Gamma$，按 $\R^2 \setminus \Gamma$ 各连通分支上的环绕数 $\operatorname{wind}(\Gamma; x) \in \Z$ 运用 Green 公式，即得
+  \[
+    A^{1,2}_{s,t} = \frac{1}{2}\int_s^t \bigl(X^1_r\,\dd X^2_r - X^2_r\,\dd X^1_r\bigr)
+    = \frac{1}{2}\oint_\Gamma \bigl(x^1\,\dd x^2 - x^2\,\dd x^1\bigr)
+    = \iint_{\R^2 \setminus \Gamma} \operatorname{wind}(\Gamma; x)\,\dd x^1\,\dd x^2,
+  \]
+  精确等于路径与首尾弦围成的按环绕数加权的有向 L\'evy 面积。
+\end{solution}
+
+\begin{solution}[3.6]
+  下面给出完整的 Python 验证代码：
+\begin{pythoncode}
+import numpy as np
+
+def demo_lqr_and_ito_strat_sig() -> None:
+    rng = np.random.default_rng(21)
+    # (a) 逆时 RK4 解 LQR Riccati 方程并作 Monte Carlo 验证
+    q, r_c, c_term, sig, T, x0 = 2.0, 0.5, 0.2, 0.8, 1.5, 1.2
+    N_t = 1500
+    dt = T / N_t
+    alp = np.zeros(N_t + 1)
+    alp[-1] = c_term
+    f_ric = lambda val: q - (val * val) / r_c
+    for k in range(N_t - 1, -1, -1):
+        a_k = alp[k + 1]
+        k1 = f_ric(a_k)
+        k2 = f_ric(a_k + 0.5 * dt * k1)
+        k3 = f_ric(a_k + 0.5 * dt * k2)
+        k4 = f_ric(a_k + dt * k3)
+        alp[k] = a_k + (dt / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4)
+    beta0 = sig * sig * float(np.trapezoid(alp, dx=dt))
+    V0 = alp[0] * x0 * x0 + beta0
+
+    M = 6000
+    dB = rng.normal(0.0, np.sqrt(dt), size=(M, N_t))
+    def eval_ctrl(gain_fn) -> float:
+        X = np.full(M, x0)
+        cost = np.zeros(M)
+        for k in range(N_t):
+            u = -gain_fn(k) * X
+            cost += (q * X * X + r_c * u * u) * dt
+            X = X + u * dt + sig * dB[:, k]
+        return float(np.mean(cost + c_term * X * X))
+
+    J_opt = eval_ctrl(lambda k: alp[k] / r_c)
+    J_sub = eval_ctrl(lambda k: 0.5)
+    print(f"LQR: V0={V0:.4f}, opt={J_opt:.4f}, const0.5={J_sub:.4f}")
+
+    # (b) 二维布朗路径 Ito vs Stratonovich 二阶面积矩阵对比
+    N_s, M_s = 4000, 400
+    dt_s = 1.0 / N_s
+    diff_sym = np.zeros((2, 2))
+    max_anti_diff = 0.0
+    for _ in range(M_s):
+        inc = rng.normal(0.0, np.sqrt(dt_s), size=(N_s, 2))
+        B = np.vstack([np.zeros((1, 2)), np.cumsum(inc, axis=0)])
+        X2_ito = B[:-1].T @ inc
+        X2_str = (0.5 * (B[:-1] + B[1:])).T @ inc
+        d = X2_str - X2_ito
+        diff_sym += 0.5 * (d + d.T) / M_s
+        a_i = 0.5 * (X2_ito[0, 1] - X2_ito[1, 0])
+        a_s = 0.5 * (X2_str[0, 1] - X2_str[1, 0])
+        max_anti_diff = max(max_anti_diff, abs(a_s - a_i))
+    print("Mean (Strat-Ito) sym:", np.round(diff_sym, 4).tolist())
+    print(f"Max |Levy_strat - Levy_ito| = {max_anti_diff:.2e}")
+
+if __name__ == "__main__":
+    demo_lqr_and_ito_strat_sig()
+\end{pythoncode}
+  数值实验印证：(a) Riccati 方程从 $\alpha(T) = 0.2$ 逆时演化至 $\alpha(0) = 0.9967$，叠加噪声成本 $\beta(0) = 0.7971$ 给出精确值函数 $V(0, 1.2) = 2.2323$；最优线性反馈控制的实证期望成本为 $2.2502$，远低于非最优常数增益控制的 $3.5679$；(b) Stratonovich 与 It\^o 二阶矩阵对称部之差均值精准收敛于 $\frac{1}{2} I_2$（实测对角 $0.4993, 0.4998$，非对角 $0.0002$），而反对称 L\'evy 面积逐路径差不超过 $1.78 \times 10^{-15}$，验证了两种积分约定下反对称 L\'evy 面积一致。
+\end{solution}

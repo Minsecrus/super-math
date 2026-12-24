@@ -1,0 +1,173 @@
+% ============================================================================
+% cover.tex — 第六卷《超级数论》主书封面（瑞士极简黑白几何设计）
+% 用法：
+%   1) 独立预览编译：xelatex cover.tex && xelatex cover.tex
+%   2) 主书引用：在 main.tex 的 \frontmatter\onecolumn 后 \input{cover}
+% ============================================================================
+\ifdefined\term\else
+  \def\smcoverstandalone{1}%
+  \ifdefined\catcompact\else\def\catcompact{1}\fi
+  \documentclass[UTF8,fontset=none,twocolumn,openany]{ctexbook}
+  \input{preamble}
+  \begin{document}
+  \frontmatter
+  \onecolumn
+\fi
+
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{tikzpicture}[remember picture, overlay]
+    % 纯白底色
+    \fill[white] (current page.south west) rectangle (current page.north east);
+
+    % 左侧极简建筑感黑条（系列统一高对比锚点）
+    \fill[black] (current page.south west) rectangle ([xshift=0.55cm]current page.north west);
+
+    % 瑞士网格辅助细线（极克制低对比）
+    \draw[black!12, line width=0.35pt]
+      ([xshift=2.2cm, yshift=-1.6cm]current page.north west) -- ([xshift=2.2cm, yshift=1.8cm]current page.south west);
+    \draw[black!12, line width=0.35pt]
+      ([xshift=10.5cm, yshift=-1.6cm]current page.north west) -- ([xshift=10.5cm, yshift=1.8cm]current page.south west);
+    \draw[black!12, line width=0.35pt]
+      ([xshift=18.8cm, yshift=-1.6cm]current page.north west) -- ([xshift=18.8cm, yshift=1.8cm]current page.south west);
+
+    % 核心视觉图形：模群基本域 F、欧氏格 Λ 与 Minkowski 凸体、临界线 ζ 零点、张量渐近谱凸包切片
+    \begin{scope}[shift={([xshift=13.1cm, yshift=-10.0cm]current page.north west)}]
+      % 背景构造同心圆与十字准线
+      \draw[black!14, line width=0.45pt] (0,0) circle (5.3cm);
+      \draw[black!10, line width=0.35pt, dashed] (0,0) circle (3.5cm);
+      \draw[black!14, line width=0.45pt] (0,0) circle (1.75cm);
+      \draw[black!11, line width=0.35pt] (-5.9,0) -- (5.7,0);
+      \draw[black!11, line width=0.35pt] (0,-5.7) -- (0,5.7);
+
+      % 右下角负空间黑色几何块（系列统一视觉印记）
+      \fill[black] (2.45,-4.85) rectangle (4.85,-4.55);
+
+      % === 下半域：几何数论斜格 Λ = Z b1 + Z b2 与中心对称 Minkowski 凸体 ===
+      \begin{scope}
+        \clip (-4.6, -4.6) rectangle (4.6, 0.0);
+        \foreach \j in {-4,...,1} {
+          \draw[black!12, line width=0.34pt]
+            ({-5.2 + \j*0.42}, {\j*0.92}) -- ({5.2 + \j*0.42}, {\j*0.92});
+        }
+        \foreach \i in {-4,...,4} {
+          \draw[black!12, line width=0.34pt]
+            ({\i*1.12 - 2.0}, {-4.6}) -- ({\i*1.12 + 0.3}, {0.4});
+        }
+        \foreach \i in {-3,...,3} {
+          \foreach \j in {-4,...,0} {
+            \fill[black!30] ({\i*1.12 + \j*0.42}, {\j*0.92}) circle (1.15pt);
+          }
+        }
+      \end{scope}
+
+      % 倾斜中心对称凸体（Minkowski 凸体定理与第一/第二极小）
+      \begin{scope}[rotate=18]
+        \fill[black!5] (0,0) ellipse (2.65cm and 1.38cm);
+        \draw[black!62, line width=0.78pt, dashed] (0,0) ellipse (2.65cm and 1.38cm);
+      \end{scope}
+
+      % === 上半域：SL_2(Z) 模群基本域 F 与 Farey 铺砌弧 ===
+      \begin{scope}
+        \clip (0,0) circle (4.85cm);
+        % 实轴基线 y = -0.02（仅辅助）与邻接基本域淡轮廓
+        \fill[black!4] (-1.20, 4.85) -- (-1.20, 2.08) arc (120:60:2.40cm) -- (1.20, 4.85) -- cycle;
+        \draw[black!78, line width=0.95pt] (-1.20, 4.65) -- (-1.20, 2.08) arc (120:60:2.40cm) -- (1.20, 4.65);
+        \draw[black!24, line width=0.48pt] (-3.60, 4.20) -- (-3.60, 2.08) arc (120:60:2.40cm);
+        \draw[black!24, line width=0.48pt] ( 3.60, 4.20) -- ( 3.60, 2.08) arc (60:120:2.40cm);
+        % 半圆单位圆与 Ford 切圆弧（Farey 分数 0, 1/2, 1）
+        \draw[black!30, line width=0.52pt] (2.40, 0) arc (0:180:2.40cm);
+        \draw[black!22, line width=0.44pt] (-1.20, 0.72) circle (0.72cm);
+        \draw[black!22, line width=0.44pt] ( 1.20, 0.72) circle (0.72cm);
+        \draw[black!18, line width=0.38pt] (-2.40, 0.36) circle (0.36cm);
+        \draw[black!18, line width=0.38pt] ( 2.40, 0.36) circle (0.36cm);
+      \end{scope}
+
+      % === 右上象限：张量渐近谱凸包切片（欧氏张量几何 / ATG 多面体） ===
+      \coordinate (K0) at ( 1.55, 1.05);
+      \coordinate (K1) at ( 3.25, 0.65);
+      \coordinate (K2) at ( 4.10, 2.15);
+      \coordinate (K3) at ( 3.10, 3.60);
+      \coordinate (K4) at ( 1.70, 2.90);
+      \coordinate (KC) at ( 2.74, 2.06);
+      \fill[white] (K0) -- (K1) -- (K2) -- (K3) -- (K4) -- cycle;
+      \fill[black!6] (K0) -- (K1) -- (K2) -- (K3) -- (K4) -- cycle;
+      \draw[black!78, line width=0.88pt] (K0) -- (K1) -- (K2) -- (K3) -- (K4) -- cycle;
+      \draw[black!34, line width=0.48pt, dashed] (KC) -- (K0) (KC) -- (K2) (KC) -- (K4);
+      \draw[black!52, line width=0.62pt] (KC) -- (K1) (KC) -- (K3);
+      % 平均宽度支撑超平面切线（相切于顶点 K3=(3.10,3.60)）
+      \draw[black!55, line width=0.68pt, densely dashed] (1.85, 4.05) -- (4.20, 3.20);
+      \fill[black] (K3) circle (2.4pt);
+
+      % === 临界线 Re(s) = 1/2 上的 Riemann ζ 零点序列 ===
+      \draw[black!70, line width=0.72pt, densely dashed] (0, -4.55) -- (0, 4.75);
+      \foreach \zy/\f in {1.15/1, 2.85/0, 3.45/1, 4.22/0, -1.15/1, -2.85/0, -3.45/1} {
+        \ifnum\f=1
+          \fill[black] (0, \zy) circle (2.6pt);
+        \else
+          \draw[black, fill=white, line width=1.0pt] (0, \zy) circle (2.6pt);
+        \fi
+      }
+
+      % === 粗黑主路径：LLL 约简最短向量链 → 原点 → 模群尖点折返路径 ===
+      \coordinate (L1) at (-1.54, -0.92);
+      \coordinate (L2) at ( 1.12, -0.00);
+      \coordinate (M1) at (-1.20,  2.08);
+      \coordinate (M2) at ( 1.20,  2.08);
+      \draw[black, line width=2.15pt, -{Stealth[length=7.4pt,width=4.9pt]}] (-3.08, -1.84) -- (L1);
+      \draw[black, line width=2.15pt, -{Stealth[length=7.4pt,width=4.9pt]}, shorten >= 5.4pt] (L1) -- (0,0);
+      \draw[black, line width=2.15pt, -{Stealth[length=7.4pt,width=4.9pt]}] (0,0) -- (M1);
+      \draw[black, line width=1.75pt, -{Stealth[length=6.6pt,width=4.5pt]}] (M1) arc (120:60:2.40cm);
+
+      % 关键顶点（实心/空心交替）
+      \draw[black, fill=white, line width=1.15pt] (-3.08, -1.84) circle (3.2pt);
+      \fill[black] (L1) circle (3.3pt);
+      \draw[black, fill=white, line width=1.15pt] (M1) circle (3.2pt);
+      \fill[black] (M2) circle (3.1pt);
+      \draw[black, fill=white, line width=1.05pt] (K0) circle (2.5pt);
+      \fill[black] (K2) circle (2.7pt);
+      \draw[black, fill=white, line width=1.05pt] (K4) circle (2.5pt);
+
+      % 中心数论交汇靶心
+      \draw[black, fill=white, line width=1.4pt] (0,0) circle (5.4pt);
+      \fill[black] (0,0) circle (2.0pt);
+    \end{scope}
+
+    % 左侧纵列微小数论符号序列
+    \node[anchor=north west, align=left, font=\fontsize{8.5}{15}\selectfont, text=black!42]
+      at ([xshift=2.2cm, yshift=-4.4cm]current page.north west)
+      {$\mathcal{O}_K\;\mathrm{Cl}(K)\;\mathbb{A}_K$\\$\zeta(s)\;L(s,\chi)\;\Lambda(s)$\\$\lambda_1(\Lambda)\;\mu(\Lambda)\;\mathrm{LLL}$\\$E(\mathbb{Q})\;f(\tau)\;\Gamma_0(N)$\\$\mathbb{Q}_p\;\widehat{\mathcal{O}}\;\mathrm{Spec}\,\mathbb{Z}$\\$\Delta(\mathcal{T})\;w(K)\;\mathrm{ATG}$};
+
+    % 底部主标题区（4 字宽标题用 50pt 加大字距，与五字/六字卷视觉体量等重）
+    \draw[black, line width=2.2pt]
+      ([xshift=2.2cm, yshift=8.6cm]current page.south west) -- ([xshift=6.8cm, yshift=8.6cm]current page.south west);
+
+    \node[anchor=west, font=\heiti\fontsize{50}{58}\selectfont\bfseries, text=black]
+      at ([xshift=2.12cm, yshift=6.85cm]current page.south west)
+      {超\kern0.22em 级\kern0.22em 数\kern0.22em 论};
+
+    \node[anchor=west, font=\heiti\fontsize{16}{20}\selectfont, text=black!80]
+      at ([xshift=2.20cm, yshift=5.35cm]current page.south west)
+      {代数、几何、解析、算术与张量};
+
+    \node[anchor=west, font=\sffamily\fontsize{10.5}{13}\selectfont, text=black!50]
+      at ([xshift=2.22cm, yshift=4.35cm]current page.south west)
+      {SUPER NUMBER THEORY:};
+    \node[anchor=west, font=\sffamily\fontsize{10.5}{13}\selectfont, text=black!50]
+      at ([xshift=2.22cm, yshift=3.85cm]current page.south west)
+      {ALGEBRAIC, GEOMETRIC, ANALYTIC, ARITHMETIC, AND TENSOR};
+
+    % 页脚极简细线与公式标识
+    \draw[black!35, line width=0.5pt]
+      ([xshift=2.2cm, yshift=2.55cm]current page.south west) -- ([xshift=-2.2cm, yshift=2.55cm]current page.south east);
+
+    \node[anchor=east, font=\ttfamily\fontsize{8.5}{10}\selectfont, text=black!72]
+      at ([xshift=-2.2cm, yshift=2.05cm]current page.south east)
+      {$\zeta(s) = \prod_p (1 - p^{-s})^{-1} \;\cdot\; \lambda_1(\Lambda) \le \sqrt{n}\,(\det\Lambda)^{1/n}$};
+  \end{tikzpicture}
+  \null
+\end{titlepage}
+
+\ifdefined\smcoverstandalone
+  \end{document}
+\fi

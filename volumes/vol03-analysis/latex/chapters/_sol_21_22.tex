@@ -1,0 +1,316 @@
+% ============================================================================
+% _sol_21_22.tex — 第六编后半（第 21 至第 22 章）全部 12 道习题完整参考解答
+% ============================================================================
+
+\section*{第 21 章}
+
+\begin{solution}[21.1]
+  固定 $y \in \R$ 与 $\operatorname{Im}\lambda > 0$，记 $g(x) \coloneqq R_0(\lambda)(x, y) = \frac{i}{2\lambda} e^{i\lambda|x - y|}$。因 $\operatorname{Im}\lambda > 0$，$g \in L^1(\R) \cap L^2(\R)$ 且连续。对任意测试函数 $\varphi \in C_c^\infty(\R)$，分两段 $(-\infty, y)$ 与 $(y, +\infty)$ 两次分部积分：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 在各开区间上 $-g'' - \lambda^2 g = -(-\lambda^2)g - \lambda^2 g = 0$，内部积分为零；
+    \item 边界处 $g$ 连续故 $g\varphi'$ 抵消，仅留下导数跳跃项 $-[g'(y^+) - g'(y^-)]\varphi(y)$。
+  \end{itemize}
+  计算导数：$g'(x) = -\frac{1}{2}e^{i\lambda(x-y)}$（$x > y$），$g'(x) = +\frac{1}{2}e^{-i\lambda(x-y)}$（$x < y$），故 $g'(y^+) - g'(y^-) = -1$。于是 $\langle (-g'' - \lambda^2 g), \varphi\rangle = \varphi(y)$，即 $(-\partial_x^2 - \lambda^2) R_0(\lambda)(x, y) = \delta(x - y)$。
+
+  对于任意 $\chi \in C_c^\infty(\R)$，展开核 $\chi(x) R_0(\lambda)(x, y)\chi(y) = \frac{i}{2\lambda}\chi(x)\chi(y) + \frac{i}{2\lambda}\chi(x)\bigl(e^{i\lambda|x-y|} - 1\bigr)\chi(y)$：第二项因 $e^{i\lambda|x-y|} - 1 = O(\lambda|x-y|)$ 可消去分母 $\lambda$ 而成为关于 $\lambda \in \C$ 全纯的算子族；故 $\chi R_0(\lambda)\chi$ 在 $\lambda = 0$ 处有单极点，其留数算子核为 $\frac{i}{2}\chi(x)\chi(y)$，即\textbf{秩为 $1$} 的算子 $u \mapsto \frac{i}{2}\langle u, \bar{\chi}\rangle \chi$（若 $\chi \not\equiv 0$）。
+\end{solution}
+
+\begin{solution}[21.2]
+  在极坐标下，二维 Laplace 方程对模态 $u_m(r) e^{im\theta}$（$m \ge 1$）化为欧拉 ODE：$r^2 u_m'' + r u_m' - m^2 u_m = 0$，通解为 $c_1 r^m + c_2 r^{-m}$。
+  \begin{itemize}[leftmargin=1.6em]
+    \item 内域 $0 \le r \le R$ 由原点有界性必有 $u_m(r) = A r^m$；
+    \item 外域 $R < r \le 1$ 写为 $u_m(r) = B r^m + C r^{-m}$，边界电压归一化 $u_m(1) = B + C = 1$。
+  \end{itemize}
+  在界面 $r = R$ 处匹配连续条件 $u_m(R^-) = u_m(R^+)$ 与通量连续 $\sigma_0 u_m'(R^-) = u_m'(R^+)$：
+  \[
+    A R^m = B R^m + C R^{-m}, \qquad
+    \sigma_0 A R^m = B R^m - C R^{-m}.
+  \]
+  相减得 $C/B = \frac{1 - \sigma_0}{1 + \sigma_0} R^{2m}$。再计算外法向 DtN 特征值 $\lambda_m = \frac{u_m'(1)}{u_m(1)} = m\frac{B - C}{B + C}$：
+  \[
+    \lambda_m(\sigma_0, R) = m\,\frac{1 - \frac{1 - \sigma_0}{1 + \sigma_0}R^{2m}}{1 + \frac{1 - \sigma_0}{1 + \sigma_0}R^{2m}}
+    = m\,\frac{(\sigma_0 + 1) + (\sigma_0 - 1)R^{2m}}{(\sigma_0 + 1) - (\sigma_0 - 1)R^{2m}}.
+  \]
+  当 $m \to \infty$ 时，直接作差得
+  \[
+    \lambda_m(\sigma_0, R) - m = m\,\frac{2(\sigma_0 - 1) R^{2m}}{(\sigma_0 + 1) - (\sigma_0 - 1)R^{2m}} = O(m R^{2m}).
+  \]
+  由于 $R < 1$，内部异常体对第 $m$ 个边界模态的影响按 $R^{2m}$ 指数湮灭：若想从带噪声 $\varepsilon$ 的边界数据分辨半径误差，只能使用满足 $R^{2m} \gtrsim \varepsilon$ 的低频模态 $m \lesssim |\log\varepsilon|/(2|\log R|)$，直接导致重建稳定性呈对数级病态。
+\end{solution}
+
+\begin{solution}[21.3]
+  对纯外行 ansatz $\psi(x) = e^{i\lambda|x|}$（显然在 $x = 0$ 连续且满足 $-\psi'' = \lambda^2 \psi$ 于 $x \neq 0$），计算左右导数：
+  \[
+    \psi'(0^+) = i\lambda, \qquad \psi'(0^-) = -i\lambda.
+  \]
+  代入导数跳跃条件 $\psi'(0^+) - \psi'(0^-) = -\alpha\psi(0)$：
+  \[
+    2i\lambda = -\alpha \;\Longrightarrow\; \lambda = \frac{i\alpha}{2}.
+  \]
+  \begin{itemize}[leftmargin=1.6em]
+    \item \textbf{吸引情形（$\alpha > 0$）}：唯一极点位于物理正虚轴 $\lambda = \frac{i\alpha}{2}$（$\operatorname{Im}\lambda > 0$），对应平方可积束缚态 $\psi(x) = e^{-\alpha|x|/2} \in L^2(\R)$ 与负离散特征值 $E = \lambda^2 = -\frac{\alpha^2}{4} < 0$；
+    \item \textbf{排斥情形（$\alpha < 0$）}：唯一极点位于非物理负虚轴 $\lambda = -i\frac{|\alpha|}{2}$（$\operatorname{Im}\lambda < 0$），此时 $\psi(x) = e^{|\alpha||x|/2}$ 指数发散而不属 $L^2(\R)$，但仍是截断预解式 $\chi R_V(\lambda)\chi$ 的纯散射共振极点。
+  \end{itemize}
+\end{solution}
+
+\begin{solution}[21.4]
+  \textbf{(a) 等距性}：因 $e^{itH}$ 与 $e^{-itH_0}$ 均为酉算子，对任意 $\phi \in L^2(\R^n)$ 皆有 $\|e^{itH}e^{-itH_0}\phi\| = \|\phi\|$。令 $t \to \pm\infty$ 得 $\|\Omega_\pm\phi\| = \|\phi\|$，即 $\Omega_\pm^*\Omega_\pm = I$。
+
+  \textbf{(b) 交织关系与绝对连续谱包含}：对固定 $s \in \R$ 与任意 $\phi \in L^2$，利用群性质与 $e^{isH}$ 的连续性：
+  \[
+    e^{isH}\Omega_\pm\phi = \lim_{t\to\pm\infty} e^{i(t+s)H} e^{-i(t+s)H_0} \bigl(e^{isH_0}\phi\bigr) = \Omega_\pm e^{isH_0}\phi.
+  \]
+  由此对任意有界 Borel 函数 $f$（由 Stone 定理与谱测度唯一性）有 $f(H)\Omega_\pm = \Omega_\pm f(H_0)$。故对任意 $\phi \in L^2$ 与零 Lebesgue 测度 Borel 集 $E$，谱测度满足 $\mu_{\Omega_\pm\phi}^H(E) = \|\mathbf{1}_E(H)\Omega_\pm\phi\|^2 = \|\Omega_\pm\mathbf{1}_E(H_0)\phi\|^2 = \|\mathbf{1}_E(H_0)\phi\|^2 = 0$（因 $H_0 = -\Delta$ 全为绝对连续谱），证得 $\operatorname{Ran}\Omega_\pm \subseteq \mathcal{H}_{\mathrm{ac}}(H)$。
+
+  \textbf{(c) 散射算子与自由哈密顿量对易}：由交织关系及其共轭 $e^{isH_0}\Omega_+^* = \Omega_+^* e^{isH}$，得
+  \[
+    e^{isH_0} S = e^{isH_0}\Omega_+^*\Omega_- = \Omega_+^* e^{isH}\Omega_- = \Omega_+^*\Omega_- e^{isH_0} = S e^{isH_0}.
+  \]
+  对 $s$ 在 $0$ 处求强导数即得 $S H_0 = H_0 S$（于 $\operatorname{Dom}(H_0)$ 上）。
+\end{solution}
+
+\begin{solution}[21.5]
+  考察偶宇称纯外行解：$\psi(x) = A\cos(\lambda x)$（$|x| \le L$），$\psi(x) = e^{i\lambda(|x|-L)}$（$|x| > L$）。在 $x = L$ 处匹配连续性得 $A\cos(\lambda L) = 1$；匹配导数跳跃 $\psi'(L^+) - \psi'(L^-) = \alpha\psi(L)$ 得
+  \[
+    i\lambda + A\lambda\sin(\lambda L) = \alpha \;\Longrightarrow\; \lambda\bigl(\tan(\lambda L) + i\bigr) = \alpha.
+  \]
+  记无量纲参数 $z \coloneqq \lambda L$ 与 $M \coloneqq \alpha L \gg 1$，方程化为精确形式
+  \[
+    \tan z + i = \frac{M}{z}
+    \;\Longleftrightarrow\;
+    \cot z = \frac{z}{M - iz}.
+  \]
+  在硬壁零点 $z_n^{(0)} \coloneqq (n - \frac{1}{2})\pi$ 附近写 $z = z_n^{(0)} + \delta$（$|\delta| \ll 1$），利用展开 $\cot(z_n^{(0)} + \delta) = -\tan\delta = -\delta - \frac{1}{3}\delta^3 + O(\delta^5)$ 与右端大参数展开：
+  \[
+    -\delta + O(\delta^3) = \frac{z_n^{(0)} + \delta}{M}\left(1 + \frac{i(z_n^{(0)} + \delta)}{M} + O(M^{-2})\right).
+  \]
+  逐阶匹配：
+  \begin{itemize}[leftmargin=1.6em]
+    \item $O(M^{-1})$ 项给出实频移 $\delta_1 = -\frac{z_n^{(0)}}{M}$；
+    \item 将 $\delta = \delta_1 + \delta_2$ 代入 $O(M^{-2})$ 项得 $-\delta_2 = \frac{\delta_1}{M} + \frac{i(z_n^{(0)})^2}{M^2}$，从而虚部为 $\operatorname{Im}\delta_2 = -\frac{(z_n^{(0)})^2}{M^2} < 0$！
+  \end{itemize}
+  代回 $\lambda_n = z_n / L$ 立得共振位置与反平方窄化律：
+  \[
+    \lambda_n = \frac{(n - \frac{1}{2})\pi}{L}\left(1 - \frac{1}{\alpha L} + \frac{1}{(\alpha L)^2}\right)
+    - i\,\frac{(n - \frac{1}{2})^2 \pi^2}{\alpha^2 L^3} + O(\alpha^{-3}),
+  \]
+  其中 $\gamma_n \sim c_n \alpha^{-2}$ 且随能级序号 $n$ 按 $n^2$ 展宽（越低能级越难隧穿出高势垒腔体，寿命 $\propto \gamma_n^{-1} \propto \alpha^2$ 越长）。
+\end{solution}
+
+\begin{solution}[21.6]
+  下方自包含 Python 脚本同时绘制/定位方势垒实能透射峰并对比带噪声径向 Calder\'on 反演的无正则化 vs 微弱 Tikhonov 正则化稳定性。
+\begin{pythoncode}
+import numpy as np
+from scipy import optimize, signal
+
+def demo_transmission_peaks(V0: float = 4.0, L: float = 1.0):
+    ks = np.linspace(0.2, 6.0, 2000)
+    q = np.sqrt(ks**2 - V0 + 0j)
+    denom = np.cos(2 * q * L) - 1j * (ks**2 + q**2) / (2 * ks * q) * np.sin(2 * q * L)
+    T2 = 1.0 / (np.abs(denom) ** 2)
+    peaks, _ = signal.find_peaks(T2, height=0.5)
+    print("Transmission peaks |T(k)|^2:")
+    for p in peaks:
+        print(f"  k={ks[p]:.4f}, |T|^2={T2[p]:.6f}")
+
+def demo_noisy_calderon(trials: int = 100, seed: int = 7):
+    def dtn(s0, R, ms):
+        rm = R ** (2 * ms)
+        return ms * ((s0 + 1.0) + (s0 - 1.0) * rm) / ((s0 + 1.0) - (s0 - 1.0) * rm)
+
+    ms = np.arange(1, 9, dtype=float)
+    true_p = np.array([3.5, 0.62])
+    clean = dtn(true_p[0], true_p[1], ms)
+    rng = np.random.default_rng(seed)
+    for eps in (1e-3, 1e-2):
+        for reg in (0.0, 1e-2):
+            recs = []
+            for _ in range(trials):
+                noisy = clean * (1.0 + eps * rng.standard_normal(len(ms)))
+                def res_fn(p):
+                    r = dtn(p[0], p[1], ms) - noisy
+                    if reg > 0:
+                        return np.concatenate([r, reg * (p - np.array([2.0, 0.5]))])
+                    return r
+                sol = optimize.least_squares(res_fn, [2.0, 0.5], bounds=([0.1, 0.05], [20.0, 0.95]))
+                recs.append(sol.x)
+            arr = np.array(recs)
+            std = arr.std(axis=0)
+            print(f"  eps={eps:.0e}, reg={reg:.0e}: std(sigma0)={std[0]:.4f}, std(R)={std[1]:.4f}")
+
+if __name__ == "__main__":
+    demo_transmission_peaks()
+    demo_noisy_calderon()
+\end{pythoncode}
+  实测前三个透射峰（$|T|^2 = 1$）位于 $k = 2.5444, 3.7253, 5.1180$，与共振极点实部（$2.3300, 3.3797, 4.7875$）一一对应并因非共振背景相干而微幅右移；在径向 Calder\'on 反演中，相对噪声从 $10^{-3}$ 增至 $10^{-2}$ 时无正则化 $\hat\sigma_0$ 标准差从 $0.0403$ 放大十倍至 $0.4183$（$\hat R$ 从 $0.0018$ 升至 $0.0182$），说明若需明显抑制方差，须选用与噪声尺度匹配的更强 Tikhonov 权重。
+\end{solution}
+
+\section*{第 22 章}
+
+\begin{solution}[22.1]
+  记 $\rho = \operatorname{diag}(p, 1 - p)$，标准矩阵基满足 $\rho E_{ij}\rho^{-1} = (\rho_{ii}/\rho_{jj}) E_{ij}$。逐一算出模算子 $\Delta$ 的四个特征值与特征向量：
+  \[
+    \Delta(E_{11}) = E_{11},\quad
+    \Delta(E_{22}) = E_{22},\quad
+    \Delta(E_{12}) = \frac{p}{1 - p} E_{12},\quad
+    \Delta(E_{21}) = \frac{1 - p}{p} E_{21}.
+  \]
+  由此模自同构群 $\sigma_t^\varphi(x) = \Delta^{it} x \Delta^{-it} = \rho^{it} x \rho^{-it}$ 给出
+  \[
+    \sigma_t^\varphi(E_{12}) = \left(\frac{p}{1 - p}\right)^{it} E_{12}, \qquad
+    \sigma_t^\varphi(E_{21}) = \left(\frac{1 - p}{p}\right)^{it} E_{21}.
+  \]
+  构造整解析函数 $F(z) \coloneqq \varphi(\sigma_z^\varphi(E_{12}) E_{21})$：因 $E_{12}E_{21} = E_{11}$ 且 $\varphi(E_{11}) = \operatorname{tr}(\rho E_{11}) = p$，得 $F(z) = p\bigl(\frac{p}{1-p}\bigr)^{iz}$。直接检验 $z = t + i$：
+  \[
+    F(t + i) = p\left(\frac{p}{1 - p}\right)^{it - 1} = (1 - p)\left(\frac{p}{1 - p}\right)^{it}.
+  \]
+  另一方面，因 $E_{21} E_{12} = E_{22}$ 且 $\varphi(E_{22}) = 1 - p$，得
+  \[
+    \varphi\bigl(E_{21}\sigma_t^\varphi(E_{12})\bigr)
+    = \left(\frac{p}{1 - p}\right)^{it}\varphi(E_{22})
+    = (1 - p)\left(\frac{p}{1 - p}\right)^{it} = F(t + i).
+  \]
+  KMS 条件对一切 $t \in \R$ 精确成立！
+\end{solution}
+
+\begin{solution}[22.2]
+  由递推 $P_0 = 1,\; P_1 = 1,\; P_{n+1}(\tau) = P_n(\tau) - \tau P_{n-1}(\tau)$ 逐阶展开：
+  \begin{align*}
+    P_1(\tau) &= 1, \\
+    P_2(\tau) &= 1 - \tau, \\
+    P_3(\tau) &= 1 - 2\tau, \\
+    P_4(\tau) &= 1 - 3\tau + \tau^2, \\
+    P_5(\tau) &= 1 - 4\tau + 3\tau^2 = (1 - \tau)(1 - 3\tau).
+  \end{align*}
+  检查首次归零根：
+  \begin{itemize}[leftmargin=1.6em]
+    \item $k = 3$：$P_2(\tau) = 0 \implies \tau = 1 \implies [M:N] = 1 = 4\cos^2(\pi/3)$；
+    \item $k = 4$：$P_3(\tau) = 0 \implies \tau = \frac{1}{2} \implies [M:N] = 2 = 4\cos^2(\pi/4)$；
+    \item $k = 5$：$P_4(\tau) = 0 \implies \tau = \frac{3 - \sqrt{5}}{2}$（最小正根）$\implies [M:N] = \frac{3+\sqrt{5}}{2} = 4\cos^2(\pi/5)$；
+    \item $k = 6$：$P_5(\tau) = 0 \implies \tau = \frac{1}{3}$（小于 $\tau=1$）$\implies [M:N] = 3 = 4\cos^2(\pi/6)$。
+  \end{itemize}
+  现取 $[M:N] = 2.3$，即 $\tau = \frac{10}{23} \approx 0.43478$：代入得 $P_1(\tau) = 1 > 0$，$P_2(\tau) = \frac{13}{23} > 0$，保证 Wenzl 投影 $p_1, p_2$ 合法构造为自伴投影；但下一步算出 $P_3(\tau) = 1 - \frac{20}{23} = \frac{3}{23} > 0$，再算 $P_4(\tau) = P_3 - \tau P_2 = \frac{3}{23} - \frac{130}{529} = -\frac{61}{529} < 0$！（注意在区间 $(2, \frac{3+\sqrt{5}}{2}) \approx (2, 2.618)$ 内是 $P_4$ 而非 $P_3$ 率先变负；在 $(1, 2)$ 内才是 $P_3 < 0$。）无论何种情况，必有首个指标给出非零投影的负迹 $\tau(p_4) = -\frac{61}{529} < 0$，与迹正性矛盾，彻底排除指标 $2.3$。
+\end{solution}
+
+\begin{solution}[22.3]
+  在正交基 $\{\delta_g\}_{g \in G}$ 配备内积 $\langle \delta_g, \delta_h\rangle = \delta_{g,h}$ 上，$\C G$ 以左正则表示作用：$\lambda(g)\delta_h = \delta_{gh}$。正交投影 $e_H : \ell^2(G) \to \ell^2(H)$ 为 $e_H(\delta_g) = \mathbf{1}_{g \in H}\delta_g$。对任意 $x = \sum_{g\in G} c_g \lambda(g) \in \C G$，定义群代数条件期望 $E_H(x) \coloneqq \sum_{h \in H} c_h \lambda(h)$。直接作用在任意基向量 $\delta_k$ 上：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 若 $k \notin H$，则 $e_H\delta_k = 0$，两边均为 $0$；
+    \item 若 $k \in H$，则 $e_H x e_H \delta_k = e_H\sum_{g\in G} c_g \delta_{gk} = \sum_{gk \in H} c_g \delta_{gk} = \sum_{g\in H} c_g \delta_{gk} = E_H(x) e_H \delta_k$（因 $k \in H \implies (gk \in H \iff g \in H)$）。
+  \end{itemize}
+  故精确成立 $e_H x e_H = E_H(x) e_H$。在右 $H$-陪集分解 $G = \bigsqcup_{j=1}^m g_j H$（$m = [G : H]$）下，记规范矩阵迹 $\tau_1(T) \coloneqq \frac{1}{|G|}\operatorname{Tr}_{\ell^2(G)}(T)$：计算 $\tau_1(x e_H) = \frac{1}{|G|}\sum_{h \in H} \langle x\delta_h, \delta_h\rangle = \frac{1}{|G|}\sum_{h\in H} c_e = \frac{|H|}{|G|} c_e = [G : H]^{-1}\tau(x)$！
+\end{solution}
+
+\begin{solution}[22.4]
+  按非交叉划分个数 $|NC(1)| = 1,\; |NC(2)| = 2,\; |NC(3)| = 5$ 逐一列出矩--cumulant 展开（记 $m_k = \varphi(a^k)$）：
+  \begin{itemize}[leftmargin=1.6em]
+    \item $n = 1$：$m_1 = \kappa_1 \implies \kappa_1 = m_1$。
+    \item $n = 2$：$m_2 = \kappa_2 + \kappa_1^2 \implies \kappa_2 = m_2 - m_1^2$。
+    \item $n = 3$：$NC(3)$ 含 $\{123\}$、三个 $(2,1)$ 型划分与 $\{1\}\{2\}\{3\}$，故 $m_3 = \kappa_3 + 3\kappa_2\kappa_1 + \kappa_1^3$，反解得
+    \[
+      \kappa_3 = m_3 - 3m_2 m_1 + 2m_1^3.
+    \]
+    \item $n = 4$（设 $m_1 = \kappa_1 = 0$）：唯有全块 $\{1234\}$ 与两个非交叉对划分 $\{12\}\{34\}, \{14\}\{23\}$ 非零（交叉划分 $\{13\}\{24\}$ 不属 $NC(4)$！），故 $m_4 = \kappa_4 + 2\kappa_2^2 \implies \kappa_4 = m_4 - 2m_2^2$。
+  \end{itemize}
+  \textbf{符号对比}：经典四阶 cumulant 为 $c_4 = m_4 - 3m_2^2$，自由四阶 cumulant 为 $\kappa_4 = m_4 - 2m_2^2$：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 对经典标准高斯（$m_2 = 1, m_4 = 3$）：$c_4 = 0$（高斯自由度基准），但自由 cumulant $\kappa_4 = 3 - 2 = +1 > 0$（重尾相对半圆律）；
+    \item 对 Wigner 半圆律（$m_2 = 1, m_4 = 2$）：$\kappa_4 = 0$（自由基准），但 $c_4 = -1 < 0$；
+    \item 对对称 Bernoulli（$m_2 = 1, m_4 = 1$）：两者均为负（$c_4 = -2,\; \kappa_4 = -1$），表明其尾比高斯与半圆律都更轻（紧支于 $\pm 1$）。
+  \end{itemize}
+\end{solution}
+
+\begin{solution}[22.5]
+  \textbf{(a) $G_\beta$ 与 $R_\beta$。}
+  \[
+    G_\beta(z) = \frac{1}{2}\left(\frac{1}{z - 1} + \frac{1}{z + 1}\right) = \frac{z}{z^2 - 1}.
+  \]
+  解方程 $G_\beta(z) = w \iff w z^2 - z - w = 0$。选取 $w \to 0$ 时满足 $z \sim 1/w$ 的分支：$z = \frac{1 + \sqrt{1 + 4w^2}}{2w}$。于是
+  \[
+    R_\beta(w) = z - \frac{1}{w} = \frac{\sqrt{1 + 4w^2} - 1}{2w}.
+  \]
+
+  \textbf{(b) 反解 $G_{\beta\boxplus\beta}(z)$。}
+  由自由可加性得 $R_{\beta\boxplus\beta}(w) = 2R_\beta(w) = \frac{\sqrt{1 + 4w^2} - 1}{w}$。代入 Voiculescu 恒等式 $R_{\beta\boxplus\beta}(G) + \frac{1}{G} = z$，恰得惊人的抵消：
+  \[
+    \frac{\sqrt{1 + 4G^2}}{G} = z \;\Longleftrightarrow\; 1 + 4G^2 = z^2 G^2 \;\Longleftrightarrow\; G_{\beta\boxplus\beta}(z) = \frac{1}{\sqrt{z^2 - 4}},
+  \]
+  其中根号取使 $z \to +\infty$ 时 $G(z) \sim +1/z$ 的解析分支。
+
+  \textbf{(c) Stieltjes 反演导出 arcsine 律。}
+  令 $z = x + i\varepsilon$（$\varepsilon \to 0^+$）：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 当 $|x| > 2$ 时，$(x + i\varepsilon)^2 - 4 \to x^2 - 4 > 0$，极限 $G$ 为实数，故 $\rho(x) = 0$；
+    \item 当 $x \in (-2, 2)$ 时，因分支满足 $z = +R$ 时 $\arg = 0$，在上半平面解析延拓至 $x \in (-2, 2)$ 期间 $z - 2$ 辐角升至 $+\pi$ 而 $z + 2$ 辐角仍为 $0$，故 $\sqrt{z^2 - 4} \to +i\sqrt{4 - x^2}$。
+  \end{itemize}
+  代回得 $G(x + i0^+) = \frac{1}{i\sqrt{4 - x^2}} = \frac{-i}{\sqrt{4 - x^2}}$，从而
+  \[
+    \rho(x) = -\frac{1}{\pi}\lim_{\varepsilon\to 0^+}\operatorname{Im} G(x + i\varepsilon) = \frac{1}{\pi\sqrt{4 - x^2}}\,\mathbf{1}_{(-2, 2)}(x),
+  \]
+  恰好是标准 arcsine 密度（验算 $\int_{-2}^2 \frac{\dd x}{\pi\sqrt{4-x^2}} = 1$）。
+\end{solution}
+
+\begin{solution}[22.6]
+  下方自包含 Python 脚本同时构造 $n = 3$ 的 $5$ 维 Temperley--Lieb 链路基表示（$A_3$ 在 $\tau^{-1} = \phi^2 = 4\cos^2(\pi/5)$ 处满足全部 TL 关系），并验证两独立 $N = 800$ GUE 矩阵的渐近自由性与半圆卷积放缩律 $R_{H_1+H_2}(w) = 2w$。
+\begin{pythoncode}
+import numpy as np
+from scipy import linalg
+
+def demo_tl_rep():
+    # q = exp(i pi / 5), delta = 2 cos(pi / 5) = phi, tau = 1 / (phi * phi)
+    delta = 2.0 * np.cos(np.pi / 5.0)
+    tau = 1.0 / (delta**2)
+    # 5-dim link-state representation of TL4 on 6-point non-crossing pairings (C3 = 5)
+    # 0: {(1,2),(3,4),(5,6)}, 1: {(1,2),(3,6),(4,5)}, 2: {(1,4),(2,3),(5,6)},
+    # 3: {(1,6),(2,3),(4,5)}, 4: {(1,6),(2,5),(3,4)}
+    def build_e(i):
+        pairings = [
+            {(1, 2), (3, 4), (5, 6)},
+            {(1, 2), (3, 6), (4, 5)},
+            {(1, 4), (2, 3), (5, 6)},
+            {(1, 6), (2, 3), (4, 5)},
+            {(1, 6), (2, 5), (3, 4)},
+        ]
+        # 把匹配归一化为 sorted 元组集合
+        norm = lambda s: frozenset(tuple(sorted(p)) for p in s)
+        idx = {norm(p): k for k, p in enumerate(pairings)}
+        M = np.zeros((5, 5))
+        for col, p in enumerate(pairings):
+            # 在左侧叠加盖帽 (i, i+1) 并将原配对中的 i, i+1 端点重连
+            arcs = dict()
+            for u, v in p:
+                arcs[u], arcs[v] = v, u
+            a, b = arcs[i], arcs[i + 1]
+            if a == i + 1:
+                # 形成闭环，乘以 delta，配对不变
+                M[col, col] = delta
+            else:
+                new_p = {(min(u, v), max(u, v)) for u, v in p if i not in (u, v) and i + 1 not in (u, v)}
+                new_p.add((min(i, i + 1), max(i, i + 1)))
+                new_p.add((min(a, b), max(a, b)))
+                M[idx[norm(new_p)], col] = 1.0
+        return M / delta
+
+    e1, e2, e3 = build_e(1), build_e(2), build_e(3)
+    print("TL_4 relation errors at index phi^2:")
+    print(f"  ||e1^2-e1||={linalg.norm(e1@e1 - e1):.2e}, ||e1 e2 e1 - tau e1||={linalg.norm(e1@e2@e1 - tau*e1):.2e}")
+    print(f"  ||e2 e3 e2 - tau e2||={linalg.norm(e2@e3@e2 - tau*e2):.2e}, ||e1 e3 - e3 e1||={linalg.norm(e1@e3 - e3@e1):.2e}")
+
+def demo_two_gue(N: int = 800, seed: int = 11):
+    rng = np.random.default_rng(seed)
+    def sample_gue():
+        G = rng.standard_normal((N, N)) + 1j * rng.standard_normal((N, N))
+        return (G + G.conj().T) / (2.0 * np.sqrt(N))
+
+    H1, H2 = sample_gue(), sample_gue()
+    ev = linalg.eigvalsh(H1 + H2)
+    m2, m4 = float(np.mean(ev**2)), float(np.mean(ev**4))
+    alt = float(np.trace(H1 @ H2 @ H1 @ H2).real / N)
+    print(f"H1+H2 (exact m2=2, m4=8): m2={m2:.5f}, m4={m4:.5f}, tr(H1 H2 H1 H2)/N={alt:+.5f}")
+
+if __name__ == "__main__":
+    demo_tl_rep()
+    demo_two_gue()
+\end{pythoncode}
+  该脚本在指标 $\phi^2$ 下精确验证 $e_i^2 = e_i$、$e_i e_{i\pm 1} e_i = \tau e_i$ 与远端对易性（误差依次为 $0.00,\; 9.21\times 10^{-17},\; 9.21\times 10^{-17},\; 0.00$），同时显示两个独立 $N = 800$ GUE 矩阵之和满足方差加倍的半圆律（$m_2 = 2.00265,\; m_4 = 7.99731$，理论值 $2, 8$）且交错矩 $\frac{1}{N}\operatorname{tr}(H_1 H_2 H_1 H_2) = +0.00027 \approx 0$。
+\end{solution}

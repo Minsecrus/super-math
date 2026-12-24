@@ -1,0 +1,107 @@
+\section*{第~2 章\texorpdfstring{\quad}{ }条件期望与鞅论}
+
+\begin{solution}[2.1]
+  记 $Y \coloneqq \E[X \mid \mathcal{G}]$、$\mu \coloneqq \E[X] = \E[Y]$。将偏差分解为 $X - \mu = (X - Y) + (Y - \mu)$。因 $Y - \mu$ 是 $\mathcal{G}$-可测且 $\E[X - Y \mid \mathcal{G}] = 0$，由塔性质与取出已知量性质得交叉内积为零：
+  \[
+    \E\bigl[(X - Y)(Y - \mu)\bigr] = \E\Bigl[(Y - \mu)\,\E[X - Y \mid \mathcal{G}]\Bigr] = 0.
+  \]
+  于是展开方差即得全方差公式：
+  \[
+    \Var(X) = \E\bigl[(X - Y)^2\bigr] + \E\bigl[(Y - \mu)^2\bigr] = \E\bigl[\Var(X \mid \mathcal{G})\bigr] + \Var\bigl(\E[X \mid \mathcal{G}]\bigr).
+  \]
+  \textbf{几何意义}：在 Hilbert 空间 $L^2(\Omega, \mathcal{F}, \Prob)$ 中，$Y - \mu$ 是向量 $X - \mu$ 在闭子空间 $L^2(\mathcal{G})$ 上的正交投影，而 $X - Y$ 落在正交补 $L^2(\mathcal{G})^\perp$ 中，故上式正是勾股定理 $\|X - \mu\|_2^2 = \|X - Y\|_2^2 + \|Y - \mu\|_2^2$。
+\end{solution}
+
+\begin{solution}[2.2]
+  显然 $M_n = S_n^2 - V_n$ 是 $\mathcal{F}_n$-可测且 $\E|M_n| \le \E[S_n^2] + V_n = 2V_n < \infty$。利用 $S_n = S_{n-1} + X_n$、$S_{n-1} \in \mathcal{F}_{n-1}$ 以及 $X_n \perp \mathcal{F}_{n-1}$：
+  \begin{align*}
+    \E\bigl[S_n^2 \mid \mathcal{F}_{n-1}\bigr]
+    &= \E\bigl[S_{n-1}^2 + 2 S_{n-1} X_n + X_n^2 \mid \mathcal{F}_{n-1}\bigr] \\
+    &= S_{n-1}^2 + 2 S_{n-1}\E[X_n] + \E[X_n^2] = S_{n-1}^2 + \sigma_n^2.
+  \end{align*}
+  两端同时减去确定数 $V_n = V_{n-1} + \sigma_n^2$，立得 $\E[M_n \mid \mathcal{F}_{n-1}] = S_{n-1}^2 - V_{n-1} = M_{n-1}$，故 $(M_n)$ 为鞅。由于 $V_n$ 为确定性（从而可预测）递增过程且 $V_0 = M_0 = 0$，下鞅 $S_n^2$ 的唯一离散 Doob 分解（定理~\ref{thm:ch20-doob-meyer}(1)）正是 $S_n^2 = M_n + V_n$。
+\end{solution}
+
+\begin{solution}[2.3]
+  记 $r \coloneqq q/p \neq 1$。因 $\xi_n \perp \mathcal{F}_{n-1}$，有 $\E[r^{\xi_n} \mid \mathcal{F}_{n-1}] = p r + q r^{-1} = q + p = 1$，故
+  \[
+    \E\bigl[Z_n \mid \mathcal{F}_{n-1}\bigr] = Z_{n-1}\,\E[r^{\xi_n} \mid \mathcal{F}_{n-1}] = Z_{n-1}, \qquad Z_0 = 1,
+  \]
+  即 $Z_n = r^{S_n}$ 是鞅。对于双边界停时 $\tau$，先证 $\Prob(\tau < \infty) = 1$：在任意连续 $m = a + b$ 步内全取 $+1$ 必越过 $b$，概率 $\ge p^m > 0$，故 $\Prob(\tau > k m) \le (1 - p^m)^k \to 0$（$\tau$ 具指数尾）。再考察停止鞅 $Z_{n \wedge \tau}$：因在停时之前恒有 $-a \le S_{n \wedge \tau} \le b$，故 $|Z_{n \wedge \tau}| \le \max(r^{-a}, r^b) < \infty$ 一致有界。由有界停时可选停时定理（定理~\ref{thm:ch20-optional-stopping}(1)）得 $\E[Z_{n \wedge \tau}] = Z_0 = 1$；令 $n \to \infty$ 并应用控制收敛定理（因一致有界且 $\tau < \infty$ a.s.），得
+  \[
+    1 = \E[Z_\tau] = r^b\,\Prob(S_\tau = b) + r^{-a}\bigl(1 - \Prob(S_\tau = b)\bigr).
+  \]
+  解出 $\Prob(S_\tau = b) = \frac{1 - r^{-a}}{r^b - r^{-a}} = \frac{r^a - 1}{r^{a+b} - 1} = \frac{1 - (q/p)^a}{1 - (q/p)^{a+b}}$。当 $p \to 1/2$ 时 $r = q/p \to 1$，由 L'H\^opital 法则立得极限为 $\lim_{r\to 1}\frac{-a r^{a-1}}{-(a+b)r^{a+b-1}} = \frac{a}{a+b}$。
+\end{solution}
+
+\begin{solution}[2.4]
+  \textbf{(a)} 因 $M_n \ge 0$ 是鞅（亦为非负上鞅），$\sup_n \E[M_n^+] = \sup_n \E[M_n] = 1 < \infty$。由 Doob 鞅收敛定理（定理~\ref{thm:ch20-mart-convergence}），存在 $M_\infty \in L^1$ 使 $M_n \to M_\infty$ a.s.；由 Fatou 引理得 $\E[M_\infty] \le \liminf_{n\to\infty}\E[M_n] = 1$。
+
+  \textbf{(b)} 取对数得 $\ln M_n = \sum_{k=1}^n \ln Y_k$。由于函数 $x \mapsto \ln x$ 在 $(0, \infty)$ 上严格凹且 $Y_1$ 不几乎必然等于常数 $1$，严格 Jensen 不等式给出
+  \[
+    \E[\ln Y_1] < \ln \E[Y_1] = \ln 1 = 0
+  \]
+  （当 $\E[(\ln Y_1)^-] = \infty$ 时该式理解为 $-\infty < 0$，可截断 $\ln(Y_k \vee \varepsilon)$ 处理：对充分小 $\varepsilon > 0$ 仍有 $\E[\ln(Y_1 \vee \varepsilon)] < 0$）。由强大数定律（定理~\ref{thm:ch19-slln}），$\frac{1}{n}\sum_{k=1}^n \ln(Y_k \vee \varepsilon) \to \E[\ln(Y_1 \vee \varepsilon)] < 0$ a.s.，从而 $\ln M_n \le \sum_{k=1}^n \ln(Y_k \vee \varepsilon) \to -\infty$ a.s.，即 $M_n \to 0$ a.s.。但 $\E[M_n] \equiv 1 \not\to 0 = \E[M_\infty]$，由一致可积鞅收敛定理（定理~\ref{thm:ch20-ui-martingale}）知 $\{M_n\}$ 非一致可积。
+\end{solution}
+
+\begin{solution}[2.5]
+  \textbf{(a) 条件 Hoeffding 引理}：固定 $\lambda \in \R$。对任意 $x \in [-c, c]$，写成凸组合 $x = \frac{c + x}{2c}\cdot c + \frac{c - x}{2c}\cdot(-c)$。由 $x \mapsto e^{\lambda x}$ 凸性得
+  \[
+    e^{\lambda x} \le \frac{c + x}{2c} e^{\lambda c} + \frac{c - x}{2c} e^{-\lambda c} = \cosh(\lambda c) + \frac{x}{c}\sinh(\lambda c).
+  \]
+  将 $x = D$ 代入并取条件期望 $\E[\cdot \mid \mathcal{G}]$，利用 $\E[D \mid \mathcal{G}] = 0$ 消去线性项：
+  \[
+    \E\bigl[e^{\lambda D} \mid \mathcal{G}\bigr] \le \cosh(\lambda c) = \sum_{m=0}^\infty \frac{(\lambda c)^{2m}}{(2m)!} \le \sum_{m=0}^\infty \frac{(\lambda c)^{2m}}{2^m m!} = e^{\lambda^2 c^2 / 2},
+  \]
+  其中用到了 $(2m)! \ge 2^m m!$（对一切 $m \ge 0$ 成立）。
+
+  \textbf{(b) Azuma--Hoeffding 界}：记 $D_k \coloneqq M_k - M_{k-1}$，则 $\E[D_k \mid \mathcal{F}_{k-1}] = 0$ 且 $|D_k| \le c_k$ a.s.。对任意 $\lambda > 0$，由塔性质与 (a) 递推：
+  \begin{align*}
+    \E\bigl[e^{\lambda(M_n - M_0)}\bigr]
+    &= \E\!\left[e^{\lambda(M_{n-1} - M_0)}\,\E\bigl[e^{\lambda D_n} \mid \mathcal{F}_{n-1}\bigr]\right] \\
+    &\le e^{\lambda^2 c_n^2 / 2}\,\E\bigl[e^{\lambda(M_{n-1} - M_0)}\bigr]
+     \le \exp\!\left(\frac{\lambda^2}{2}\sum_{k=1}^n c_k^2\right).
+  \end{align*}
+  由 Chernoff 上界，记 $V \coloneqq \sum_{k=1}^n c_k^2$，对一切 $\lambda > 0$ 有
+  \[
+    \Prob(M_n - M_0 \ge t) \le e^{-\lambda t} \E\bigl[e^{\lambda(M_n - M_0)}\bigr] \le \exp\!\left(-\lambda t + \frac{\lambda^2}{2} V\right).
+  \]
+  选取最优点 $\lambda = t / V > 0$ 得 $\Prob(M_n - M_0 \ge t) \le \exp(-t^2 / (2V))$。对对称鞅 $-M_n$ 重复即得下尾界，两式相加证毕。
+\end{solution}
+
+\begin{solution}[2.6]
+  下面给出完整的 Python 验证代码：
+\begin{pythoncode}
+import numpy as np
+
+def demo_azuma_and_unbounded_stop() -> None:
+    rng = np.random.default_rng(20)
+    # (a) 历史状态符号调制步幅的非独立鞅差和 vs Azuma-Hoeffding 界
+    n_az, M_az = 100, 100000
+    D = rng.choice([-1.0, 1.0], size=(M_az, n_az))
+    S_az = np.zeros(M_az)
+    for k in range(n_az):
+        amp = np.where(S_az >= 0.0, 1.0, 0.5)
+        S_az += amp * D[:, k]
+    for t in [10.0, 20.0, 30.0]:
+        emp = float(np.mean(np.abs(S_az) >= t))
+        bnd = float(2.0 * np.exp(-t * t / (2.0 * n_az)))
+        print(f"Azuma t={t:4.1f}: emp={emp:.3e} <= bound={bnd:.3e}")
+
+    # (b) 无界停时首达 1 在截断上限下的守恒与发散
+    N_rw = 10000
+    for T_max in [100, 1000, 10000]:
+        steps = rng.choice([-1, 1], size=(N_rw, T_max))
+        S = np.cumsum(steps, axis=1)
+        hit = np.any(S == 1, axis=1)
+        idx = np.argmax(S == 1, axis=1) + 1
+        tau_c = np.where(hit, idx, T_max)
+        S_st = np.where(hit, 1, S[:, -1])
+        print(f"T={T_max:5d}: hit={hit.mean():.4f}, "
+              f"E[tau^T]={tau_c.mean():.2f}, E[S_stop]={S_st.mean():.4f}")
+
+if __name__ == "__main__":
+    demo_azuma_and_unbounded_stop()
+\end{pythoncode}
+  实验结果清晰印证：(a) 在 $t = 10, 20, 30$ 处，实证尾概率 $0.161,\, 0.0200,\, 1.26 \times 10^{-3}$ 严格落于 Azuma--Hoeffding 理论界 $1.21,\, 0.271,\, 2.22 \times 10^{-2}$ 之内；(b) 随着截断上限 $T_{\max}$ 按 $10$ 倍扩增（$10^2 \to 10^3 \to 10^4$），命中 $+1$ 比例趋近 $1$（$0.9194 \to 0.9764 \to 0.9927$），截断平均停时按 $\sqrt{10} \approx 3.16$ 倍发散（$15.25 \to 47.67 \to 148.87$），而极少数未命中轨道的深幅回撤精确抵消了 $+1$ 盈利，使 $\E[S_{\tau \wedge T_{\max}}] \approx 0$ 始终守恒。
+\end{solution}

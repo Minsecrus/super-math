@@ -10,11 +10,16 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def run(volume: int, temp: Path, chapter: int | None = None) -> int:
-    base = next((ROOT / "volumes").glob(f"vol{volume}-*/latex/chapters"))
-    chapters = [chapter] if chapter is not None else list(range(1, 21))
+    base = next((ROOT / "volumes").glob(f"vol{volume:02d}-*/latex/chapters"))
+    if chapter is not None:
+        chapters = [chapter]
+    else:
+        chapters = sorted(int(p.name[:2]) for p in base.glob("[0-9][0-9]_*.tex") if not p.name.startswith("00_"))
     count = 0
     for i in chapters:
-        for file in (next(base.glob(f"{i:02}_*.tex")), base / f"_sol_{i:02}.tex"):
+        sol = base / f"_sol_{i:02d}.tex"
+        files = [next(base.glob(f"{i:02d}_*.tex"))] + ([sol] if sol.exists() else [])
+        for file in files:
             source = file.read_text(encoding="utf-8")
             blocks = re.findall(r"\\begin\{(python|rust)code\}(?:\[[^\]]*\])?\s*\n(.*?)\\end\{\1code\}", source, re.S)
             if len(blocks) < 1:
@@ -41,10 +46,10 @@ def run(volume: int, temp: Path, chapter: int | None = None) -> int:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--volume", type=int, choices=(5, 6), help="Run only volume 5 or 6")
+    parser.add_argument("--volume", type=int, choices=(2, 6, 7, 9, 10), help="Run only one volume")
     parser.add_argument("--chapter", type=int, choices=range(1, 21), metavar="N", help="Run only chapter N (1..20)")
     args = parser.parse_args()
     with TemporaryDirectory() as tmp:
-        volumes = [args.volume] if args.volume else [5, 6]
+        volumes = [args.volume] if args.volume else [2, 6, 7, 9, 10]
         passed = sum(run(v, Path(tmp), args.chapter) for v in volumes)
     print(f"{passed} examples passed")

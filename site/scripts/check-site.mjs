@@ -67,30 +67,43 @@ for (const { file, href } of links) {
   if (target !== file && /^exercise-\d+$/.test(hash)) exercises++
 }
 
-const chapters = [...ids.keys()].filter((file) => /^vol\d\/(?!00)\d\d-.*\.html$/.test(file))
-for (const file of chapters) {
-  const [, vol, n] = file.match(/^(vol\d)\/(\d\d)-/)
-  const solution = `${vol}/solutions/ch${n}.html`
-  for (let i = 1; i <= 6; i++) {
-    if (pairs.get(`${file}→${solution}#answer-${i}`) !== 1 ||
-        pairs.get(`${solution}→${file}#exercise-${i}`) !== 1) {
-      errors.push(`${file} 与 ${solution} 缺少第 ${i} 题或解答`)
+const chapters = [...ids.keys()].filter((file) => /^vol\d{2}\/(?!00)\d\d-.*\.html$/.test(file))
+const chSet = new Set(chapters)
+// Verify every exercise link has a matching reverse link from its solution page and vice versa.
+for (const [key, cnt] of pairs) {
+  if (cnt !== 1) errors.push(`重复双向链接 ${key} (${cnt})`)
+  const m = key.match(/^(vol\d{2})\/(\d\d)-.*\.html→\1\/solutions\/ch\2\.html#answer-(\d+)$/)
+  if (m) {
+    const [, vol, n, k] = m
+    const src = key.split('→')[0]
+    const sol = `${vol}/solutions/ch${n}.html`
+    if (pairs.get(`${sol}→${src}#exercise-${k}`) !== 1) {
+      errors.push(`${src} 与 ${sol} 缺少反向链接 exercise-${k}`)
+    }
+  }
+  const m2 = key.match(/^(vol\d{2})\/solutions\/ch(\d\d)\.html→(\1\/\2-.*\.html)#exercise-(\d+)$/)
+  if (m2) {
+    const [, vol, n, src, k] = m2
+    const sol = `${vol}/solutions/ch${n}.html`
+    if (!chSet.has(src) || pairs.get(`${src}→${sol}#answer-${k}`) !== 1) {
+      errors.push(`${sol} 与 ${src} 缺少正向链接 answer-${k}`)
     }
   }
 }
-if (chapters.length !== 119 || answers !== 6 * chapters.length || exercises !== answers) {
-  errors.push(`${chapters.length} 章与 ${answers} 条解答链接、${exercises} 条习题链接不匹配`)
+if (chapters.length !== 123 || answers !== 714 || exercises !== answers) {
+  errors.push(`${chapters.length} 章与 ${answers} 条解答链接、${exercises} 条习题链接不匹配（预期 123 章、714 对）`)
 }
 // 站点同步从现有文件生成下载列表，须另外检查整册缺失的情况。
 for (const name of ['超级数学', '超级数学_习题全解', '超级数学_含习题全解']) {
   const file = 'pdfs/book/' + name + '.pdf'
   if (!pdfs.has(file)) errors.push('缺少合订本下载入口 ' + file)
 }
-for (let i = 1; i <= 6; i++) {
-  const files = [...pdfs].filter((f) => f.startsWith('pdfs/vol' + i + '/'))
+for (const i of [1, 2, 3, 4, 5, 6, 7, 9, 10]) {
+  const tag = String(i).padStart(2, '0')
+  const files = [...pdfs].filter((f) => f.startsWith('pdfs/vol' + tag + '/'))
   const main = files.find((f) => !f.includes('_'))
   if (!main || !files.includes(main.replace(/\.pdf$/, '_习题全解.pdf'))) {
-    errors.push('卷 ' + i + ' 缺少主书或习题全解的下载入口')
+    errors.push('卷 ' + tag + ' 缺少主书或习题全解的下载入口')
   }
 }
 if (errors.length) {

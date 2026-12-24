@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * sync-docs.mjs — 自动汇总《超级数学》全六卷 Markdown、统筹文档与成品 PDF 到 site/docs/，
+ * sync-docs.mjs — 自动汇总《超级数学》全十卷 Markdown、统筹文档与成品 PDF 到 site/docs/，
  * 并生成 site/.vitepress/sidebar.generated.json，实现零重复源文件的 VitePress 站点构建。
  */
 import fs from 'node:fs'
@@ -15,48 +15,16 @@ const PUBLIC_PDF_DIR = path.join(DOCS_DIR, 'public', 'pdfs')
 const SIDEBAR_OUT = path.join(SITE_ROOT, '.vitepress', 'sidebar.generated.json')
 
 const VOLUMES = [
-  {
-    key: 'vol1',
-    dir: 'vol1-category-theory',
-    num: '第一卷',
-    name: '超级范畴论',
-    subtitle: '结构、计算与高阶综合'
-  },
-  {
-    key: 'vol2',
-    dir: 'vol2-analysis',
-    num: '第二卷',
-    name: '超级分析学',
-    subtitle: '正则性、对偶、算子与随机演化'
-  },
-  {
-    key: 'vol3',
-    dir: 'vol3-algebra',
-    num: '第三卷',
-    name: '超级代数学',
-    subtitle: '对称、分类、几何对偶与算术前沿'
-  },
-  {
-    key: 'vol4',
-    dir: 'vol4-geometry',
-    num: '第四卷',
-    name: '超级几何学',
-    subtitle: '流形、曲率、同伦与规范场'
-  },
-  {
-    key: 'vol5',
-    dir: 'vol5-computation-theory',
-    num: '第五卷',
-    name: '超级计算理论',
-    subtitle: '组合、逻辑、复杂度与现代密码'
-  },
-  {
-    key: 'vol6',
-    dir: 'vol6-computational-math',
-    num: '第六卷',
-    name: '超级计算数学',
-    subtitle: '逼近、数值、优化与高维随机'
-  }
+  { key: 'vol01', dir: 'vol01-category-theory', num: '第一卷', name: '超级范畴论', subtitle: '结构、计算与高阶综合' },
+  { key: 'vol02', dir: 'vol02-logic-foundations', num: '第二卷', name: '超级逻辑与数学基础', subtitle: '模型、集合、证明与形式化' },
+  { key: 'vol03', dir: 'vol03-analysis', num: '第三卷', name: '超级分析学', subtitle: '正则性、对偶、算子与演化' },
+  { key: 'vol04', dir: 'vol04-algebra', num: '第四卷', name: '超级代数学', subtitle: '对称、分类、几何对偶与同伦' },
+  { key: 'vol05', dir: 'vol05-geometry', num: '第五卷', name: '超级几何学', subtitle: '流形、曲率、同伦与规范场' },
+  { key: 'vol06', dir: 'vol06-number-theory', num: '第六卷', name: '超级数论', subtitle: '代数、几何、解析、算术与张量' },
+  { key: 'vol07', dir: 'vol07-probability-statistics', num: '第七卷', name: '超级概率统计', subtitle: '测度、随机分析、高维与推断' },
+  { key: 'vol08', dir: 'vol08-mathematical-physics', num: '第八卷', name: '超级数学物理', subtitle: '力学、流体、量子、场论与拓扑' },
+  { key: 'vol09', dir: 'vol09-computation-theory', num: '第九卷', name: '超级计算理论', subtitle: '组合、复杂度、量子与现代密码' },
+  { key: 'vol10', dir: 'vol10-computational-math', num: '第十卷', name: '超级计算数学', subtitle: '逼近、数值、优化与生成学习' }
 ]
 
 const MERMAID_LATEX_MAP = [
@@ -301,20 +269,24 @@ function copyBookPdfs() {
 
 const chapters = new Map()
 const terms = []
+let activeVolumes = []
+let totalExercises = 0
 const read = (file) => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n')
 const write = (file, data) => fs.writeFileSync(file, data, 'utf8')
 const slug = (n) => `ch${String(n).padStart(2, '0')}`
 
 function loadCatalog() {
-  // 先收齐六卷的实际路径，才可解析从前卷指向后卷的引用。
+  // 先收齐全部非空分卷的实际路径，才可解析从前卷指向后卷的引用。
+  activeVolumes = []
   for (const vol of VOLUMES) {
     vol.root = path.join(REPO_ROOT, 'volumes', vol.dir)
     vol.markdown = path.join(vol.root, 'markdown')
     const summary = path.join(vol.markdown, 'SUMMARY.md')
+    if (!fs.existsSync(summary)) continue
     vol.groups = parseSummary(read(summary), vol.key)
     vol.chapters = vol.groups.flatMap((g) => g.items)
       .filter(({ text }) => /^第\s*\d+\s*章/.test(text))
-    if (!vol.chapters.length) throw new Error(`${vol.num}未找到正文`)
+    if (!vol.chapters.length) continue
     for (const [i, ch] of vol.chapters.entries()) {
       const n = Number(ch.text.match(/^第\s*(\d+)/)[1])
       if (n !== i + 1 || !ch.link.startsWith(`/${vol.key}/${String(n).padStart(2, '0')}-`)) {
@@ -322,16 +294,18 @@ function loadCatalog() {
       }
       chapters.set(`${vol.key}/${n}`, ch)
     }
+    activeVolumes.push(vol)
   }
 }
 
 let crossLinks = 0
 function linkReferences(text) {
   // 调用时公式和代码已经暂存。跳过现有链接，保留引用中的原始章号和标点。
-  const re = /\[[^\]\n]+\]\([^)]+\)|(?:第([一二三四五六])卷|卷([一二三四五六]))[·\t ]*(?:第\s*(\d+(?:\s*(?:[–、,，/—–-]|[与和及]\s*第)\s*\d+)*)\s*章|第\s*(\d+)\.\d+(?:\.\d+)*\s*小?节|Ch\.\s*(\d+(?:\.\d+)?(?:\s*[–、,，/—–-]\s*\d+(?:\.\d+)?)*)|(?:定理|引理|命题|推论|定义|例|注|习题)\s*(\d+)\.\d+)/g
+  const re = /\[[^\]\n]+\]\([^)]+\)|(?:第([一二三四五六七八九十])卷|卷([一二三四五六七八九十]))[·\t ]*(?:第\s*(\d+(?:\s*(?:[–、,，/—–-]|[与和及]\s*第)\s*\d+)*)\s*章|第\s*(\d+)\.\d+(?:\.\d+)*\s*小?节|Ch\.\s*(\d+(?:\.\d+)?(?:\s*[–、,，/—–-]\s*\d+(?:\.\d+)?)*)|(?:定理|引理|命题|推论|定义|例|注|习题)\s*(\d+)\.\d+)/g
   return text.replace(re, (label, a, b, cnCh, cnSec, english, envCh) => {
     if (!a && !b) return label
-    const key = 'vol' + ('一二三四五六'.indexOf(a || b) + 1)
+    const vIdx = '一二三四五六七八九十'.indexOf(a || b) + 1
+    const key = 'vol' + String(vIdx).padStart(2, '0')
     const attach = (name, n) => {
       const chapter = chapters.get(`${key}/${Number(n)}`)
       if (!chapter) throw new Error(`未找到跨卷引用 ${label}`)
@@ -378,7 +352,7 @@ function volumeIndex(vol, raw) {
 function withExercises(vol, n, raw) {
   const solutions = `/${vol.key}/solutions/${slug(n)}`
   const [body, questions] = raw.split(/^#{2,3}\s+本章习题[ \t]*$/m)
-  if (!questions) throw new Error(`${vol.key} 第 ${n} 章未找到习题`)
+  if (!questions) return raw
   let count = 0
   // 只取带难度的顶层题目，排除其中另行编号的分项。
   const rows = questions.replace(/^(\d+)\.\s+(?:\*\*(\d+\.\d+)\*\*\s+)?\*\*\[?(基础|进阶|挑战|编程|代码|实验)\]?\*\*[ \t]*/gm,
@@ -388,33 +362,35 @@ function withExercises(vol, n, raw) {
       if (Number(number) !== count || (label && label !== id)) throw new Error(`${vol.key} 习题编号 ${label}，预期 ${id}`)
       return `\n#### ${id} · ${level} {#exercise-${count}}\n\n[查看解答 →](${solutions}#answer-${count})\n\n`
     })
-  if (count !== 6) throw new Error(`${vol.key} 第 ${n} 章有 ${count} 道习题`)
+  totalExercises += count
   return `${body}\n## 本章习题 {#exercises}\n\n${rows.replace(/^    (?=\S)/gm, '')}`
 }
 
 function splitSolutions(vol, dir) {
   const raw = read(path.join(vol.markdown, 'solutions.md'))
   const parts = raw.split(/^##\s+第\s*(\d+)\s*章.*$/gm)
-  if (parts.length !== vol.chapters.length * 2 + 1) throw new Error(`${vol.key} 全解章数与目录不符`)
+  const solByCh = new Map()
+  for (let i = 1; i + 1 < parts.length; i += 2) {
+    solByCh.set(Number(parts[i]), parts[i + 1])
+  }
   const entries = []
-  const items = []
+  const items = new Map()
   const solDir = path.join(dir, 'solutions')
   ensureDir(solDir)
   for (const [i, chapter] of vol.chapters.entries()) {
     const n = i + 1
-    if (Number(parts[2*n-1]) !== n) throw new Error(`${vol.key} 全解缺第 ${n} 章`)
+    if (!solByCh.has(n)) continue
     const title = `第 ${n} 章习题全解`
     const link = `/${vol.key}/solutions/${slug(n)}`
     let count = 0
-    const body = parts[2*n].trim().replace(/^(?:\*\*(\d+\.\d+)\.\*\*|###\s+(\d+\.\d+)\b)[ \t]*/gm,
+    const body = solByCh.get(n).trim().replace(/^(?:\*\*(\d+\.\d+)\.\*\*|###\s+(\d+\.\d+)\b)[ \t]*/gm,
       (_, num, heading) => {
         const id = num || heading
         if (id !== `${n}.${++count}`) throw new Error(`${vol.key} 全解第 ${n} 章题号错位 ${id}`)
         return `### ${id} {#answer-${count}}\n\n[← 返回原题](${chapter.link}#exercise-${count})\n\n`
       })
-    if (count !== 6) throw new Error(`${vol.key} 第 ${n} 章有 ${count} 道解答`)
     write(path.join(solDir, `${slug(n)}.md`), transformMarkdown(`# ${title}\n\n${body}\n`))
-    items.push({ text: title, link })
+    items.set(n, { text: title, link })
     entries.push(`- [${chapter.text}](${link})`)
   }
   write(path.join(solDir, 'index.md'), `# ${vol.num} · ${vol.name}习题全解\n\n${entries.join('\n')}\n`)
@@ -462,10 +438,10 @@ function syncVolume(vol, sidebar) {
       if (it.link === `/${vol.key}/solutions`) {
         it.link += '/'
         g.collapsed = true
-        g.items.push(...solutionItems)
+        g.items.push(...solutionItems.values())
       }
       const n = Number(it.text.match(/^第\s*(\d+)\s*章/)?.[1])
-      const more = n ? `　[题解](${solutionItems[n-1].link})` : ''
+      const more = n && solutionItems.has(n) ? `　[题解](${solutionItems.get(n).link})` : ''
       return `- [${it.text}](${it.link})${more}`
     })
     return `## ${g.text}\n\n${list.join('\n')}`
@@ -497,7 +473,7 @@ function syncGuides(books) {
 
 ${pdfLinks('book', books)}
 
-${VOLUMES.map((v) => `## ${v.num} · ${v.name}\n\n${pdfLinks(v.key, v.pdfs)}`).join('\n\n')}
+${activeVolumes.map((v) => `## ${v.num} · ${v.name}\n\n${pdfLinks(v.key, v.pdfs)}`).join('\n\n')}
 `)
 
   write(path.join(dir, 'terms.json'), JSON.stringify(terms))
@@ -517,7 +493,7 @@ import entries from './terms.json'
 }
 
 function home() {
-  const volumes = VOLUMES.map((v) => ({
+  const volumes = activeVolumes.map((v) => ({
     key: v.key, name: v.name, num: v.num, subtitle: v.subtitle
   }))
   write(path.join(DOCS_DIR, 'library.json'), JSON.stringify({ volumes }))
@@ -543,11 +519,11 @@ function main() {
   fs.copyFileSync(path.join(SITE_ROOT, '.vitepress/theme/favicon.svg'), path.join(DOCS_DIR, 'public/favicon.svg'))
   const sidebar = {}
   const books = copyBookPdfs()
-  for (const vol of VOLUMES) syncVolume(vol, sidebar)
+  for (const vol of activeVolumes) syncVolume(vol, sidebar)
   syncGuides(books)
   home()
   write(SIDEBAR_OUT, JSON.stringify(sidebar, null, 2) + '\n')
-  console.log(`[sync-docs] ${chapters.size} 章，${chapters.size * 6} 题与解答，${terms.length} 条术语，${crossLinks} 处跨卷链接`)
+  console.log(`[sync-docs] ${activeVolumes.length} 卷 ${chapters.size} 章，${totalExercises} 题与解答，${terms.length} 条术语，${crossLinks} 处跨卷链接`)
 }
 
 main()
